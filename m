@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797848755;
-	b=Fbo1K+48Z+6ADiW3Y/KJ3xFL/uogmv1RN4GsXVSg+XOc8Y97++tmjUmtlrr6Kh63KhvY
-	 LJX/BpNfkBZywSjd6ovMJg69wEzgvp3sP+oLTSTNkZQn9jGZqxYQUsHw5RbG2WewfCkzV
-	 5mnRlGJeNY4vqqUycYf+wRLuTQ+jFsIdrGleI+LhD1xWHwQP5zQMsORXtpwQipdCufz5p
-	 f6Ar9jx4dFITps519jKx2NXEtMn6ei10P4ZIv3cc/tg1NkNGQsKz3aZtZ0XcvHNIOm/gv
-	 TxvCPluc/kFfYisFO9BmO4bq4x+qlo5hKkkgvwrZbGi0/TRU2bDCi3vb3nHPW9+FXQw==
+	t=1797848777;
+	b=AhJizlwv/nsmifsZe+5VSj4cokXO3+sBZaMSYH60mOQVSbVkT9zPBeh/j74Ph113TUk6
+	 Q6S0/TqID62vH73b1nwIL0fIomo0TYyD+PuS6OnhcdtrCeREQfs0LmJjTtDYcIEeKUVUX
+	 UI0/5kpiBbN5UM2bT79RDbdkE1u3Uh0raNYFK0RxsQUpntu9wETzUOy4Rxxad5kKoEnkE
+	 byJ62OrTiOO6ozx4XroayFK9iNO5b9dCbALSj4dk1bCEGxi5Wk33pgRdg6HnL6OVPzcE5
+	 E68LokFTsk8c6NH6GE5rF3j9j44K4PYtwhdxSyYovxEA7MgcvdX0teqRpdROuYaglwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848755;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IZ2od2PjqUW0ob0JBAi+9jrhUFWThkr8IMEjpc7wOi4=;
-	b=VqjjriwjMljM1I66lzYtCN2Jyu4jJ2XHqkVi+RDyqyuE850CsDqRJUoWFEMCO4ZynNo3
-	 TncuoRLqfX5AYe1OraaAKO47lv/Wu8NZDIE5HaqqLFDC0osYb+WPHnd/GFAb8QQYxOWdv
-	 lzI5968vZRyVHIr77j937SHn1vIVbkaP9Gj55BFEsCEWbP2ULwceb+rgTk7amjjA4OjTg
-	 O78sJUXDnArP0EUvn1B9Kra9OBvFbpYhd0AFndJvbQt/QfrNtvUOrvBYEHSw+fag7VudI
-	 EcXlgIQsbcB6CFmaYIHRUosdXcKUMsWhfvd7L019J7O+r/Fmav5KnXnZ8ijK0DTauoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848777;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=/B4GnwWZ6TNOo5GuGFTlCXWqZpUEi2Wk2suomQLgQo0=;
+	b=zL9X4SacNzxPiqARwmY76+YeHGo7QbUr5Kluw0xWi+JfRILgT3hek1fu+u8F6FZbOdRD
+	 oeOBedZ0w3t9V7VilwY/Qv1H46PJNTA75Ajy6Sf8FgPXahIwIjSW2ZVaKzhFHVv9Q4Jgd
+	 Nncvy2+Pyh0liPinnY0KXEe90tbEBCZOMKdXnkUXdPHXNS05xT6q56kbhl9m6QZQaVjTB
+	 DRZGm9eK9s/S+fG2de8BeMikw9e659OfEOMGf27nVKE3AYPh+aBTOP7qpmkeCGGu+K41G
+	 0b410tebX0eSHinoBbvkkaf3Lpn5eZHdY0YEyTFC642oySUClASekEPDGJta+sipe0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fsL5aJF/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VsIWX7MF;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Cfo0EFxD;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D9C606A31A
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 10:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5943606A332
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 10:26:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5943606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fsL5aJF/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E58C41F000D9;
-	Mon, 21 Dec 2026 10:25:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797848755;
-	bh=IZ2od2PjqUW0ob0JBAi+9jrhUFWThkr8IMEjpc7wOi4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fsL5aJF/2ArA1I35z2dv+3GObIQmx/7TazYdtc69+oUkYJwS+BEEEF0z/MD2fgS4i
-	 DAiE0gnkIvPr/mog+GeWTVWrjptYlkH1tITehkCGp1FyWjGIBr3d8nkPl93aCALwPV
-	 vZaYVc4nMT8ZAiG3FVUElDaJoKgS964p/EIiXcyhJI5FuQAtUMvTZrOF0G+gWaA5a7
-	 ZH/64Cy7t8DR94XI/PJWqeGd3BGuld8F3KKRcweVHW3RUneCOnPXdUI5sMnvckO3Hq
-	 O6/nWntRColOhAQwkctYKNeb9f3rC89kSCcpJnmI4hcDV1spdmWUUkHJiHPkEk+fqw
-	 Aa2Iq/0S9MhLQ==
-Message-ID: <sashiko-outbox-281458@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 03/11] iio: frequency: admv1355: add temperature
- sensor support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rodrigo Alencar" <rodrigo.alencar@analog.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261221-admv1355-driver-v2-3-c8e081967204@analog.com>
-References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
- <20261221-admv1355-driver-v2-3-c8e081967204@analog.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VsIWX7MF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Cfo0EFxD
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL9okBP118655
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 10:26:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	/B4GnwWZ6TNOo5GuGFTlCXWqZpUEi2Wk2suomQLgQo0=; b=VsIWX7MFlmFKJEbw
+	lXuQ1hCs9fbWZUjOrcpLaZYI7tkD5RkORsFuaoRTeOsD3brdoHQVkrlHWzQKteyN
+	ZConK56n+O4qpon0/Pi40Z7hZ72LRCYaFwtDKjbbQlpaH6MRlnSfRCHXziugggke
+	L58WvvG+ersIabJItLjPPgkq7CFQDsNz0yhrvGIR/hgDZwsWMGWHw8YnNMOPDdP6
+	BBIT+AYWUqO+Yes7sVBGe3f3uq78aHMzDgnlAV0t7Mo6hPqu/8KPaMGr6i9FFVXV
+	JDrpO801NjSSNdPN6nqhtxDiqtcYvr895Ju2J8zCId2WptIeaEkmVJ022EsIc1Yq
+	DTL0jw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnk3k5n9g-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 10:26:15 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94cb06009daso102715285a.1
+        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 02:26:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797848775; x=1798453575; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/B4GnwWZ6TNOo5GuGFTlCXWqZpUEi2Wk2suomQLgQo0=;
+        b=Cfo0EFxDbSK22OMCr1iTV+7LgEA4exRbMHWCfdEWJC6B0sCjPJMp1Dpa3VapiR+ko4
+         AfAJOrZ+Belao3CgJBSePnFtJ+Nycdl1TnhQeVAkVu3+nXy61I5egH/QUaP1pDe/AJ2M
+         zji2BEhIniAROeAOQGJVbyvIV72XpBKz8CcIrg7cA92IJDWPHiA2RVNLJMq+bpqvzBUI
+         GG3e2f9I4L24eUvTakRF9ogLRD6nRkIzQEzEWhVQv4hgBxi5gumzbcgubW6ghCkDNbAM
+         zoqNg79AUF6fM+u5lR+M9WqXHc7+qNK88YcXlndFrkb0+lbqreL2dnlmsctflSYSIB8w
+         t90Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797848775; x=1798453575;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/B4GnwWZ6TNOo5GuGFTlCXWqZpUEi2Wk2suomQLgQo0=;
+        b=VcISe/UM1rWCRguj6p6lEMSc4pL/L+Qzop9wpYiXKnxfhSkhKG5v27ds4SRDQ5Ksfy
+         UgkmpPtLmzb0Ce8Ni5s556bP3Qba3kSFWqt3rdBs2yRHJ57sx6IRGR5oG6ZyeOZv6rSI
+         jyTrKTyPwLOkrmNv0a2tgZcMKJVhtXl3f8mZsiPX9JDPQWXbuBFihZkoU+7fz0q/OtXz
+         /UmgmHoLn+S1Ff6rujwvnQbKm8ECHXzOLscg4eY6Vu5J0u9JxEiuLIFQo2qU27a8mPbe
+         RFuEMmZ0Ffx1/+JrpOR/nNbxyeB3llDFPHWoA0nySCUn09ijQgwhO57ffDZ4bz34sByZ
+         p4+A==
+X-Forwarded-Encrypted: i=1; AL+hErEhhih99qiOk8U/lWF+MNToW+UPss7AYCiUrbvWbcCR+L6Re6VtBouwbENxkybyPKLRnLicGw6nFVam@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwdkYoW7ITM80cOapzO24EEzZJmuiQFPCv5+qPvTQJ/bnR2fsG
+	1GSx5IXR1GKCPeC0Q+yUbU9TV2+YaN6JS8OrWIG/ci1LonN+0KTFyiEXD+67xCAeBFXAghOzmzM
+	HrVf/WyddKt4POFple4ucsMFUFtqbTbTz2DlozU4we78zYlDz1fTaza6f1bHcE7EL
+X-Gm-Gg: AZFdTZd1Y5hbw2+nRYzlx8bBtJ3V7fPEdNVNIElGCaiUxY15nafV+ffqGQk7QoeOqqr
+	TbKwXu0G8Dg6VBpfllBbLM1IuZRTtFJkoKdMsASAywLAIhZW0Fxszq36rBsl7lrCjzjV1IBzw4n
+	HAs03PwedUk4TMsPNVV32lUOzXEB47zdNQ/Oe1hA6EljMq84EWj9e3wytccIi3owaeL2L2wzchE
+	gtHAS3RzU8yTn/JHf5GNR63vsicIi1ItZ8cpk2zXYo2Tavv1K2MlEh0Li5OObVoRUb/DF9FmEz5
+	SGKRuiazbKiwmv6wRCdGV9iKOn7Z+FGeclX1O8V/DIhuUfM7DI8pSVSJlzmnAS8gArxcFjYeXvP
+	i5xZ1oDa8JnM7M+3z02veO0HJcH557iEb6IJLyzen0HmUwZI2QoOyEi/mgNSfwXVfF34l4I+Mnn
+	W7s9nb/Q==
+X-Received: by 2002:a05:622a:a290:b0:560:370d:1426 with SMTP id d75a77b69052e-56072e3d0d0mr109625681cf.3.1797848774863;
+        Mon, 21 Dec 2026 02:26:14 -0800 (PST)
+X-Received: by 2002:a05:622a:a290:b0:560:370d:1426 with SMTP id d75a77b69052e-56072e3d0d0mr109625371cf.3.1797848774350;
+        Mon, 21 Dec 2026 02:26:14 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cb4bcsm162770066b.25.2026.12.21.02.26.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 02:26:13 -0800 (PST)
+Message-ID: <0077a5a2-c539-4468-b834-f646b7fb6d4b@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 11:26:10 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,82 +116,89 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 10:25:54 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 6/9] clk: qcom: mmcc-msm8996: configure the PLLs at
+ probe
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Stephen Boyd <sboyd@codeaurora.org>,
+        Andy Gross <andy.gross@linaro.org>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab
+ <mchehab@kernel.org>,
+        Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Stanimir Varbanov <stanimir.varbanov@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-media@vger.kernel.org
+References: <20261219-fix-8996-venus-v2-0-ad8a4f82ac14@oss.qualcomm.com>
+ <20261219-fix-8996-venus-v2-6-ad8a4f82ac14@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261219-fix-8996-venus-v2-6-ad8a4f82ac14@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNyBTYWx0ZWRfX4Z6xkZ1x8aT/
+ JCuHUucA5HWza1KeewBAn5xeWn1K2NrxozDxmTJvTcTxBJKE+711Jg1ME6rKdZEWHsBVBdVY5bH
+ KI85wBumSeYejDHnQsS05VckYydAOS8=
+X-Authority-Analysis: v=2.4 cv=c7Q+0h9l c=1 sm=1 tr=0 ts=6b28fec7 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=fzPj0LnuiPSSRbFblxYA:9 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-ORIG-GUID: Jg1AKxUmRGJK6S8eTO_GeJdAIub2oBT1
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNyBTYWx0ZWRfXwkxRfRmUKtkz
+ wn/bK6nh1ZUuy3loke/t+uzAR4uJ+dhPQ1J+9OvmHk0Gp6GpyG0a4kv/AnUHrgQw491E75dTBiy
+ oUDuEK8r2WaFl4IceCAPc+bsRWw+xh3PwRWvXZJlp9Mbar5C+NWPu4kvULmDMsDSJ5XRoGreYyH
+ FdnnEaLw9bVXjV+VbengS40tE91DTCfv/bbekOfERjRs7isqYV9y/9VWV8VBKfX2aI1RjrzIxbI
+ y9fBlrE5/qqDw2bVwry5tCTwZfQUO3qVCG0PB0cwOAZFwq1X7cWC2Zjk4sna5pSjQBUqMPZsHZc
+ ysYImCoexPqAgRHZHhDek5+s4cXDov5FegIuqEl2BhzwlPeB5vOCTaNIGNrk0tCUizyb9wsErGG
+ d9RnEGhkfgAUPIUX23X+K9Log+JTDVB/zAVFgFyls/5jzRu7g4xzNAIe3dslPwJJEdPhiSrbf2z
+ gbjw4LJfVGxP9LDBMeg==
+X-Proofpoint-GUID: Jg1AKxUmRGJK6S8eTO_GeJdAIub2oBT1
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 clxscore=1015 suspectscore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 adultscore=0 malwarescore=0 impostorscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210027
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] iio: admv1355: admv1355_read_temp() aborts teardown and
-  latches dirty state
---
+On 12/19/26 12:14 PM, Dmitry Baryshkov wrote:
+> The driver never programs its PLLs. Their rates come from the
+> assigned-clock-rates of the mmcc node and their remaining settings from
+> whatever the bootloader leaves behind. On the DB820c the bootloader
+> configures only MMPLL0 and MMPLL1; every other PLL is left at its reset
+> state with a zero L value. Without the assigned rates the first clock
+> switched to such a PLL kills the board: when the display driver moves
+> the MDP clock to MMPLL5 the kernel reports "mmpll5_early failed to
+> enable!" and the SoC resets.
+> 
+> Program the PLLs at probe with the configuration used by the vendor
+> driver, which also sets MMPLL3 to the 1040 MHz that the video clock
+> frequency table expects on v3 and MSM8996 Pro silicon. MMPLL9 is
+> programmed to the 624 MHz the device tree assigns to it today. MMPLL0
+> and MMPLL1 are left alone: they are voted PLLs that the bootloader sets
+> up and may keep running, as on SDM660. A PLL that is already locked at
+> probe is not reprogrammed either, so that a bootloader display using it
+> is not disturbed. Device trees that assign PLL rates still override
+> these after probe.
+> 
+> Fixes: c252659770db ("clk: qcom: Add MSM8996 Multimedia Clock Controller (MMCC) driver")
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
 
-commit 1b434ca414cc8d9f25eabf80458093b9c82cfbeb
-Author: Rodrigo Alencar <rodrigo.alencar@analog.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-iio: frequency: admv1355: add temperature sensor support
-
-This commit adds an in_temp0 IIO channel for the ADMV1355 on-chip temperatu=
-re
-sensor, configuring the shared internal ADC for each read and restoring the
-prior LO nulling and power-down settings afterward.
-
-> diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/adm=
-v1355.c
-> index 81c313f556cb3..6f1104bf09eab 100644
-> --- a/drivers/iio/frequency/admv1355.c
-> +++ b/drivers/iio/frequency/admv1355.c
-
-[ ... ]
-
-> +static int admv1355_read_temp(struct admv1355_state *st, int *val)
-> +{
-> +	unsigned int saved[ARRAY_SIZE(admv1355_temp_saved_regs)];
-> +	unsigned int code, i;
-> +	int ret, ret2;
-> +
-> +	guard(mutex)(&st->lock);
-> +
-> +	for (i =3D 0; i < ARRAY_SIZE(admv1355_temp_saved_regs); i++) {
-> +		ret =3D regmap_read(st->regmap, admv1355_temp_saved_regs[i],
-> +				  &saved[i]);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	ret =3D regmap_multi_reg_write(st->regmap, admv1355_temp_start_seq,
-> +				     ARRAY_SIZE(admv1355_temp_start_seq));
-> +	if (!ret)
-> +		ret =3D regmap_read(st->regmap, ADMV1355_REG_ADC_OUT, &code);
-> +
-> +	/*
-> +	 * Disable the ADC and restore the previous state, which also powers
-> +	 * down the sensor and the ADC reference, even if the conversion failed.
-> +	 */
-> +	ret2 =3D regmap_multi_reg_write(st->regmap, admv1355_temp_stop_seq,
-> +				      ARRAY_SIZE(admv1355_temp_stop_seq));
-> +	for (i =3D 0; i < ARRAY_SIZE(admv1355_temp_saved_regs) && !ret2; i++)
-> +		ret2 =3D regmap_write(st->regmap, admv1355_temp_saved_regs[i],
-> +				    saved[i]);
-
-[Severity: Medium]
-Can a transient SPI error during teardown leave the ADC and temperature sen=
-sor
-powered on indefinitely?
-
-regmap_multi_reg_write() stops on its first write error, and the restore lo=
-op
-bails out as soon as ret2 is non-zero.  A single failure skips the remaining
-teardown writes, including disabling ADMV1355_REG_ADC_CTRL and restoring
-ADMV1355_REG_POWER_DOWN and ADMV1355_REG_ADC_MUX.
-
-Because the next admv1355_read_temp() reads those live hardware registers i=
-nto
-saved[], any un-restored mid-conversion values are captured and written back
-on every subsequent read, permanently latching the sensor and ADC reference
-powered on until reset or re-probe.
-
-Attempting each stop and restore write on a best-effort basis while keeping
-the first error would avoid aborting teardown and latching dirty state.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-admv1355-d=
-river-v2-0-c8e081967204@analog.com?part=3D3
+Konrad
