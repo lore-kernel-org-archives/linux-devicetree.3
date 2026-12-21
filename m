@@ -1,101 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797859610;
-	b=en6iT/Gw5KTMVa8GO6rZ0QhseC+3YczyX/kpppI1cmDy+W8ijwahEK1wdq9RfLhBlibQ
-	 q6co+7dWg+RV4DCCYhUzHrlTWsbhKWY945B022a78g0SZ4ILSJ7881bxbJ8u2bjiGAzp6
-	 fHMeTdobBXV56uaL38XGjEyPJuPYDr88VYsTiHo9CqDImFhyNOPM7hqcvQMOFLWs9dCwV
-	 yBAhDC/SJifM7WBeJzRjBrK+pnNMXTHGMzzCQHUaPW60EccXWSTDMKJ+GW0ztnwFyt0T0
-	 /0GkM0O4rcqs13i73W6JAclUfgXkUxT1BimSJgTlks5qmbADm8iwavAy5Z8CIdFo7Lw==
+	t=1797859643;
+	b=3eYi11+AwLvmNGEm8lOn8KOhcQqfol50Bic4tbMeGggVAUvb2kPPzb9i0JzxZ5N763kt
+	 YOYA8P2SjNYOt1LtVj5T3PoGZ7pDOlAZpstoW/Y65JNsu9DEvR0W2pvd5o7kX3iSMH+Qp
+	 gZtlE5M6Tbw77FVCnT4wSOp7QEPjnoC9TWdtUrQP19ouPoMdIPtU7lTRrWLoqEiyVwDbl
+	 owjvq21et8mMOEqppwlqwrjZgAfSwXwmL9hTB94lacOLfPR3naC834FtogzMsBgiQz1qm
+	 WT2WQlHGRrTnk5tB8JU4jqsK+3C+jul4b70PLPCdwwzlWQ5svJEiQbxlHyHrWr/IlKA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859610;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=v8ZhdUxSNbj2ye8rLXC0il7S3YVjBHRQoVwHw0g+IKA=;
-	b=Mssr8Q3tIufFMPpyzDTU9AuOz8ePn2rAffEuFHp1zrMmzc217Hx8iGDkvYDttpm9mb3C
-	 3DWMWR/MWHD1ry8H8eaii53Hjy005EOkCK+mxJP2r/AmEkI9I4ZFj8wvf3pZOYOducQ3w
-	 0Ij6wamWrAtgiXV5Eik+I59z+LjcA2jwdDdv8LxkeSVz8NV9LK4WD6mqqA48HjQMPhGVF
-	 i8RgRujYpDW7GezC+zbuv5xjEj4hC1bbj0DHhKOAxoCmVUMpxTTH44UzrKSaZAa5KJYr9
-	 WaBegoNSJtV6ncvK2enI3SvjRkmAQOKFPP1+YbkUhHAVuZI2k6BTh6JjpfKgI540Sgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859643;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=IMafA1uvJdfw38j1gUxGE8gS+/hiWh6GnE8wZTGTVsU=;
+	b=tb1ha3t6FrgIyGTdGkxKMpYzHZOZnLaP96WCpVY++PedSjfD8SWNFmoY8pM5uQ0KuH9U
+	 6ZFV6iSq7RI7ec1GKZNEya/vSe98/V+i/VnJ+XfzJioJB1GkrE0nef1jCTEts7AnLGyLI
+	 lIsl+ZuDnx9jiemN9n9HjLxk6NxgOr5zJU0Ox1QKnmA+oMNGPD4UGuH+Mrn94rSm6r018
+	 SQ6kw1sNcqDbZQ37i1tZYUmP252dSUJMCKjqdHsvRdzoobvxZrx4aN2dhKza/v33WcX+/
+	 eZKezJf7L/r6YrZiB7/8QJAB5zGMdyZM9mpnf9aK4kulFgAlPQj2PQJnTlOvqKPF2TQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kc81sPt0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
-Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFcpI7Sp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F45D606A334;
+	Mon, 21 Dec 2026 13:27:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFcpI7Sp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797859643;
+	b=UTYrYOB70WnlfTYFbZlnINvopWvXBLdKNJpFj7vb4kEzOS9a/loHaMSoqgl1H8WdFUP3
+	 vlOm2sLEziRDNjPQaHeZ6j4aap2Ec6+tNPtJe4elVUpHTb9WA8L6wTgDU/Ef6t6WRRD9i
+	 yDTCINTv4jdPNHN/EHBg4U2ikJqVaw7S4pUwWkYE5GAwGVGoE0EaJcA+2BN77csWJk5FX
+	 aT8kRhWOE8USccXNZo0yZrWu5F31lA4UPycsB+e/bLrXkxL7cg8NBbotueAjuAd+xDjJh
+	 b2j8//jGytdMjgZMSCPeURvW5d++HdbDTnzCzCzpk0iq65HULDi3scMTy8PFWLDge/g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797859643;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=IMafA1uvJdfw38j1gUxGE8gS+/hiWh6GnE8wZTGTVsU=;
+	b=dw0WkR2iygTByaGq6CyE6pR49XJLWGWiyviQDW9YpqTbyxAvY1vB21ThhLpCTegSC283
+	 r/IsG5boXnwIEWTwHc/ed9oazfajKF1Zl8OmmvmFcF2Wok+gPqtyTFPku/UfDPvDs+qZV
+	 n1lfrwpuwiOhL1yuWKOt6s5UPqU13e/pBRxID97SwO5Z9CeCUDsg12B9aWgjJSjXP2byL
+	 xlaYdjbtI9Js4ibrdE+PA4SKTAubsuIZ1Q2lQhRqQNmQPCP2ZvRk5AuKvHRY4EsLq2Nvu
+	 7B0couYYXMmZNs+qB6kg5CrGKArftPNxDZ9+PFEo8IsljtxzDQVjucyJZIk2IkPyrbA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 467A8606A334
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:26:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 467A8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kc81sPt0
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c56afafd76so151690e87.0
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 05:26:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797859608; cv=none;
-        d=google.com; s=arc-20260327;
-        b=A4ViuUB/IbVUF7aMmADpYnmEDLv3EYeH30g1/zICI3EzjFFU/gAAyOMo7Qoce0WBII
-         n0uxAPeljQ4L0kZTMVrNRX3SxtbsfMNUsGqOty1HyctjFc/fAPUABzH0md9WbZTA71BD
-         he0274OzSpq9ZMxbeukP3jAb/rOwvhfrpBerIX/wMk2a5hna5HYmaOQoLMeWB+4CLiz8
-         banqmvJSY9BV96KVwQAmQZY6Zv1pYUQzIzPKSa3mA6vu7IFIPSUnVBlLhtWqYe0ft6o2
-         B8OGhqwUv48Akb99grX1ISbFS+QV4R2JN6PchTD0+551kNqEGTNArlJpJaWFNY8vAZff
-         JS0A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=v8ZhdUxSNbj2ye8rLXC0il7S3YVjBHRQoVwHw0g+IKA=;
-        fh=liBWz28TslvAB447MeKX2PvV1MBxedMUP/y+LMmCeKw=;
-        b=NhRZmv84oF0Bx9W8O3gdLHkiSIBTsdCqNyOvMBI3GsyVG9CB2cw5YGEutxPxYlGOhP
-         5EdYipKMX8hDc0Q4ZQiqhTsB3rVHiIpmqmSzzV/RUdI9fNS6ip24QTqKxXuM2sX1Vz21
-         iksZmdQFo4PWOJxZgDzLCEcMbvvb8DAIg4Qm+J1WZM+w8hH8KiRjClsyS9qkmL4Lnfv8
-         txPOJNMwZBflyqnZ5tJEsZFglLCh+qVbyMIATHhA3EKIaUpo/Y6O/OqgWK1VSiKpAxjT
-         MER7noAnFUezNlG2CVcTpyDNcTZJOJyjY1zxDhQuGD/OIbr5Udx3peGlkHQqX64isrcm
-         K1VQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797859608; x=1798464408; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=v8ZhdUxSNbj2ye8rLXC0il7S3YVjBHRQoVwHw0g+IKA=;
-        b=kc81sPt0CFWwlb3NEw8zdDFsgloOSZ5oboPjstq9sVQEl9tFAXpQiRSN3vPKux2WTB
-         qe8NzUqDpkS+Hm/ao7twv9SODSCbPFqqanb5IAUvkgrjjePU09bDoCvsmS/riSOYAXvE
-         +yUf715tttRGWuYQf9cAIQT5YJPKyUOWJWt9MmXAngHltV4vu5HpAckmmIeoVIFpeO7+
-         fLjFJkITdC+a3SnMeoRpjy1jg71cIY8fHkhyfeyFB5wDVH7G8mMbwqOzVJvatPZT9iyQ
-         qoS+qCnJgMLkERhD6IEYXPpnQLdar7OjlAolubiRT8K6LgokuIJYpq5Wpt9bFHvKdeuq
-         Oe2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797859608; x=1798464408;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v8ZhdUxSNbj2ye8rLXC0il7S3YVjBHRQoVwHw0g+IKA=;
-        b=bDaCNvVec6PFGcC+SRn/501zEquUgorNdQlGRf7jacTg509shDrL8QAizRjB4QL//5
-         qKFREAzkkD6cAysBMQ5zumGID+8EO6SWwd9axEtqnmX3Ipq9dvyPPeyknhF4exY09ZKv
-         zi6z6wum6gf5m49GjSAKNveeCk6DZ0o1mazXfeUpC9gibUh0mVrWMmu0eVgT6uZT5V4P
-         j07Qqi65tPn4KJtwDtq7ir/FV4t4TcogArQyOsUrNk/WG1MxZFhUKyEwxqZ9OWiWPnV5
-         FcSyYE+AfgOT635LNq1V1XDr+DQfqoSdOqUKprzOSO6xfDKPmnu/fLsGgL2qRa7u9vgZ
-         E7Og==
-X-Forwarded-Encrypted: i=1; AL+hErHztPaSnU8ZNo7yOmLJY/fpqc9V3Nrsvs/Uw6nU1X4sl/AQiUTbGOAvbp5qTRuowhyJm7NFzNekX6lo@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWiPGGHfa+kzg3BGSfKKeqD+SfQnziZmegAv8icGM8U95lc26M
-	ziTH7WjbETRHUj/wDzkKVXNhMJoSr9rEJX9Gdyw1+ZxKCOVJaGZxHpkRSkW7VK3zhuUsMeiuRsF
-	l2yYxGLZh/4BvLq6+eWyMEGreJqY2GhgB6IyebRM=
-X-Gm-Gg: AZFdTZeBORwWgsI0r1p/WaALHFYvCjDO+z+/odHoDUO7xM5r8TTT609vOzo85mhJkqS
-	j+K3kheUgfjzFk7+EjgXYbc33LSdAuQ7ZO+rnPKWOUtI8W+kykH1QuBsN2lDKLz7Oqge9wEAczb
-	3bX8IP3wxE1LCgKWJtSIb1TR+qeSAZ9cb4nxTA7cdoLrj3Yc6afyWtiZ21fnUo+Z3qwAswLDhc6
-	NfR3LaOaEYr3hmEPYRZCZDRYkivI4FErNhPKZpMR/457Ne27cuh/uO3XEZ/M9BIZU5cxzTIUa/B
-	qKuHh5D28SVgPXQljXzivfllce+OGs2c7SBMy6QRxAAfxLpJpSMBDLhVBJ3Hiar4iIvVt5YOel/
-	FUAiSAdvPakIrQosdC2TI6yAngxuhf+V5dWU70asdMR3IKSfSqo5YrbS8wPUIwHG8B2D/QpZ4zG
-	2xGtN6YpPF04C6QuUQ
-X-Received: by 2002:a05:6512:2306:b0:5c5:827c:5e4d with SMTP id
- 2adb3069b0e04-5c5827c6061mr1160285e87.38.1797859608078; Mon, 21 Dec 2026
- 05:26:48 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id AB71C1F000D9;
+	Mon, 21 Dec 2026 13:27:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797859643;
+	bh=IMafA1uvJdfw38j1gUxGE8gS+/hiWh6GnE8wZTGTVsU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=fFcpI7SpmjSyU4TnyM5l4FtkByeDtQ6sxjEWCe8kpsE/lb2vU062YtOiJx06lpOOy
+	 nT/auSK6sXt2Owk2bw1Hv1yllBwIrChoLkQgZo/LwsSAbKIzlaVjQaZEOfc5HURj2B
+	 5Qj+Fv8EQzHwot9nGfewHdoDtXvbkEEnakYy/Bo0MTZey6guJJ/3SqZGQ5v2XNaeJR
+	 +CO2HC7/3748zDuwS4AzveQYj+qOdiWmwx9lEAS7eGwZYg9Oth1JYnKnBz9k2hF0nT
+	 vKH7++TzNyn+V+b74iuyqO+pTfA66ZjxmsCWC0Lh6L/iWGK468ZKPxTCS9bEMLuHqb
+	 Dz8E3SodUy4QA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0D0AB56272;
+	Mon, 21 Dec 2026 13:27:22 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Subject: [PATCH v4 0/4] clk: samsung: exynos7: Keep peripheral buses
+ accessible and expose MCT and AUD
+Date: Mon, 21 Dec 2026 13:27:19 +0000
+Message-Id: <20261221-clk-exynos7-peric-mct-aud-v4-0-9de60e4c7917@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,171 +84,85 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
- <20261221-k3-flexcan-v2-3-1fbf9acd43e6@gmail.com> <20261221105315-GKA342804@kernel.org>
-In-Reply-To: <20261221105315-GKA342804@kernel.org>
-From: shun peng <pengshun2007@gmail.com>
-Date: Mon, 21 Dec 2026 21:26:10 +0800
-X-Gm-Features: Aa3M54pWs9VJw4FbRvSHHT-xlWBq1oTzS68R1u3duhi6McTdrcZ1Eb-L_Dcxm5k
-Message-ID: <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com>
-Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP CAN controllers
-To: Yixun Lan <dlan@kernel.org>
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol <mailhol@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42RzW7bQAyEX8XQuVvsclek5FPeo+iBfxurje1Uk
+ o0Egd+9G6WHuociFwIDcD4Ohm/d4vPkS7ffvXWzX6dlOp+aKF92nR749OhhsqY7iIAJIAZ9+hn
+ 85fV0Xig8N6+Go66BLxZMkEV1lF68a/7n2ev0srG/ff/Qy0V+uK7vwD8bs/+6tKPrx1onvHjQ8
+ /E4rftdVBAlJ6oDl3a9NzTOxLEMTVUnsyIOZUPxqoeWdb+T7AiDUdaYDEtGl4wmlEeC7LGN0SR
+ KvHeVIbnXEa1aKqgRUY2KqJCVIRYQLD1gpXtXC2TmOFRQLgUYSulZR28UYxbinFjrMNy7yIjA3
+ dmgaMpACQmxj2xMkmrtS0sfmbv31g7Tsp7n1+1B17SV9IlfXFOIgbNAtcFQkz48Hnl6+tqq3ah
+ X+DQJGimPydljw2X4l5T/JqX/kXIjSVbCsSWjeEe63W6/ASq5tN6MAgAA
+X-Change-ID: 20261220-clk-exynos7-peric-mct-aud-db6abcc9b5be
+To: bmasney+clk@redhat.com, s.nawrocki@samsung.com, 
+ jbrunet+clk@baylibre.com, krzk@kernel.org, conor+dt@kernel.org, 
+ sboyd@kernel.org, cw00.choi@samsung.com, robh@kernel.org, 
+ peter.griffin@linaro.org
+Cc: linux-samsung-soc@vger.kernel.org, alim.akhtar@samsung.com, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-clk@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859639; l=2413;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=/QGMBT2YOP6bF8e26wxwTnsekeCk+EgkUJ6Qn4Et9+E=;
+ b=YoirFUDfWjIcYEcMmaO9RS5HQIlR2hvbcA32t6JRxF7TNJCicMSUErcfCcnQt7mXd63dRF93K
+ t0sZmnSfij2CAx568001jk+O8Q4kkkpbbkPew55pPRxyCcQMvaMgmbB
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reply-To: jiangtianyou189@gmail.com
 
-Hi Yixun,
+The first two patches protect the PERIC and PERIS register buses
+independently of the new clock IDs. The last two patches expose the
+MCT and audio clocks. ACLK_SRAMC and ACLK_ADMA supply the SRAM and
+DMA clocks used by Exynos7420 LPASS [1].
 
-> Could you clarify the actual reason behind to choose clock source 0,
-> or what the register bit FLEXCAN_CTRL_CLK_SRC means for SpacemiT IP?
+[1] https://lore.kernel.org/r/20261220-mfd-exynos-lpass-exynos7420-v1-0-76a3c0d303cf@gmail.com
+[2] https://lore.kernel.org/r/20261221-clk-samsung-nr-clks-v1-0-daab0fa130a0@oss.qualcomm.com
 
-I did some experiments on CAN0 to check this:
+Changes in v4
+- Rebase on the four Samsung clock count cleanups [2]. Update the
+  driver-local CLKS_NR_PERIS and CLKS_NR_AUD in the consumer patch.
+- Shorten the binding commit message.
+- Link to v3: https://lore.kernel.org/r/20261221-clk-exynos7-peric-mct-aud-v3-0-b3c769a3b702@gmail.com
 
-I switched the functional clock between 20, 40 and 80 MHz and tested
-both CLKSRC settings, keeping the same number of clock cycles per
-nominal bit. I also verified the CLKSRC bit by reading back CTRL1.
+Changes in v3
+- Split the PERIS fix from the MCT and AUD additions and identify
+  both the TOPC gate and the PERIS mux change in the Fixes tags.
+- Link to v2: https://lore.kernel.org/r/20261220-clk-exynos7-peric-mct-aud-v2-0-391eae0b2f32@gmail.com
 
-The FlexCAN TIMER counted at approximately 250 kHz, 500 kHz and
-1 MHz respectively with either setting.
+Changes in v2
+- Register PCLK_MCT only after the binding defines its ID.
+- Keep the PERIS bus clock enabled and save its gate on suspend.
+- Size PERIS and AUD clock tables locally, preserving existing macros.
+- Link to v1: https://lore.kernel.org/r/20261220-clk-exynos7-peric-mct-aud-v1-0-a3b2fd8d6c1c@gmail.com
 
-I also removed fsl,clk-source from the live DT and verified that
-Classical CAN, CAN FD and CAN FD with BRS all passed internal
-loopback with the driver's default clock source.
+Sashiko flagged issues in v2. OpenAI Codex (GPT-6) assisted with
+review, code, commit messages and local testing. The changes were
+built on v7.4-rc7. They have not been tested on hardware.
 
-I haven't confirmed how the two inputs are wired internally, but
-I couldn't find a reason to override the default. I'll drop
-fsl,clk-source in v3.
+---
+Jiang Tianyou (4):
+      clk: samsung: exynos7: Keep the PERIC bus clocks enabled
+      clk: samsung: exynos7: Keep the PERIS bus clock enabled
+      dt-bindings: clock: exynos7: Add MCT, AUD UART and SRAM clock IDs
+      clk: samsung: exynos7: Expose MCT and AUD clocks
 
-> No need to repeat above, I think it's a default policy that to have
-> device status set as disabled, then enable at board DT level.
+ drivers/clk/samsung/clk-exynos7.c       | 29 ++++++++++++++++++++++-------
+ include/dt-bindings/clock/exynos7-clk.h |  4 ++++
+ 2 files changed, 26 insertions(+), 7 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261220-clk-exynos7-peric-mct-aud-db6abcc9b5be
+prerequisite-patch-id: b3e628d73c01d6436eb36db739723e07239db0b0
+prerequisite-patch-id: 481eef96dfd146c066cd74bcb7d48042b64526f7
+prerequisite-patch-id: d6ddde68f2ca442a2445ac9edfddaab7a31acf88
+prerequisite-patch-id: 7d772eeead24c13271676650ada7b1ff54d730aa
 
-Sure, I'll drop that paragraph too.
+Best regards,
+--  
+Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Thanks,
-Peng Shun
 
-On Mon, Dec 21, 2026 at 6:53=E2=80=AFPM Yixun Lan <dlan@kernel.org> wrote:
->
-> Hi Peng,
->
-> On 16:35 Mon 21 Dec     , Peng Shun via B4 Relay wrote:
-> > From: Peng Shun <pengshun2007@gmail.com>
-> >
-> > Add the five FlexCAN controllers in the application processor
-> > domain. Each has a 16 KiB register window, an APB bus clock, a
-> > functional clock and an APBC reset.
-> >
-> ..
-> > Select protocol clock source 0 as in the vendor device tree. The
-> > driver defaults to source 1 if the property is absent. Leave the
-> > functional clock rate unchanged and use the INT0 interrupt for
-> > each controller, matching the vendor configuration.
-> >
-> Could you clarify the actual reason behind to choose clock source 0,
-> or what the register bit FLEXCAN_CTRL_CLK_SRC means for SpacemiT IP?
-> Not we do like this but copy from vendor.
->
-> > Keep the nodes disabled so boards can enable the controllers they
-> > route to a transceiver.
-> >
-> No need to repeat above, I think it's a default policy that to have
-> device status set as disabled, then enable at board DT level.
->
-> > Signed-off-by: Peng Shun <pengshun2007@gmail.com>
-> > ---
-> >  arch/riscv/boot/dts/spacemit/k3.dtsi | 60 ++++++++++++++++++++++++++++=
-++++++++
-> >  1 file changed, 60 insertions(+)
-> >
-> > diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts=
-/spacemit/k3.dtsi
-> > index e89d2cc5ca8c..716c7515d777 100644
-> > --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-> > +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-> > @@ -1276,6 +1276,66 @@
-> >                       status =3D "disabled";
-> >               };
-> >
-> > +             can0: can@d4028000 {
-> > +                     compatible =3D "spacemit,k3-flexcan", "spacemit,k=
-1-flexcan";
-> > +                     reg =3D <0x0 0xd4028000 0x0 0x4000>;
-> > +                     clocks =3D <&syscon_apbc CLK_APBC_CAN0_BUS>,
-> > +                              <&syscon_apbc CLK_APBC_CAN0>;
-> > +                     clock-names =3D "ipg", "per";
-> > +                     resets =3D <&syscon_apbc RESET_APBC_CAN0>;
-> > +                     interrupts =3D <161 IRQ_TYPE_LEVEL_HIGH>;
-> > +                     fsl,clk-source =3D /bits/ 8 <0>;
-> > +                     status =3D "disabled";
-> > +             };
-> > +
-> > +             can1: can@d402c000 {
-> > +                     compatible =3D "spacemit,k3-flexcan", "spacemit,k=
-1-flexcan";
-> > +                     reg =3D <0x0 0xd402c000 0x0 0x4000>;
-> > +                     clocks =3D <&syscon_apbc CLK_APBC_CAN1_BUS>,
-> > +                              <&syscon_apbc CLK_APBC_CAN1>;
-> > +                     clock-names =3D "ipg", "per";
-> > +                     resets =3D <&syscon_apbc RESET_APBC_CAN1>;
-> > +                     interrupts =3D <163 IRQ_TYPE_LEVEL_HIGH>;
-> > +                     fsl,clk-source =3D /bits/ 8 <0>;
-> > +                     status =3D "disabled";
-> > +             };
-> > +
-> > +             can2: can@d4034000 {
-> > +                     compatible =3D "spacemit,k3-flexcan", "spacemit,k=
-1-flexcan";
-> > +                     reg =3D <0x0 0xd4034000 0x0 0x4000>;
-> > +                     clocks =3D <&syscon_apbc CLK_APBC_CAN2_BUS>,
-> > +                              <&syscon_apbc CLK_APBC_CAN2>;
-> > +                     clock-names =3D "ipg", "per";
-> > +                     resets =3D <&syscon_apbc RESET_APBC_CAN2>;
-> > +                     interrupts =3D <165 IRQ_TYPE_LEVEL_HIGH>;
-> > +                     fsl,clk-source =3D /bits/ 8 <0>;
-> > +                     status =3D "disabled";
-> > +             };
-> > +
-> > +             can3: can@d4038000 {
-> > +                     compatible =3D "spacemit,k3-flexcan", "spacemit,k=
-1-flexcan";
-> > +                     reg =3D <0x0 0xd4038000 0x0 0x4000>;
-> > +                     clocks =3D <&syscon_apbc CLK_APBC_CAN3_BUS>,
-> > +                              <&syscon_apbc CLK_APBC_CAN3>;
-> > +                     clock-names =3D "ipg", "per";
-> > +                     resets =3D <&syscon_apbc RESET_APBC_CAN3>;
-> > +                     interrupts =3D <167 IRQ_TYPE_LEVEL_HIGH>;
-> > +                     fsl,clk-source =3D /bits/ 8 <0>;
-> > +                     status =3D "disabled";
-> > +             };
-> > +
-> > +             can4: can@d403c000 {
-> > +                     compatible =3D "spacemit,k3-flexcan", "spacemit,k=
-1-flexcan";
-> > +                     reg =3D <0x0 0xd403c000 0x0 0x4000>;
-> > +                     clocks =3D <&syscon_apbc CLK_APBC_CAN4_BUS>,
-> > +                              <&syscon_apbc CLK_APBC_CAN4>;
-> > +                     clock-names =3D "ipg", "per";
-> > +                     resets =3D <&syscon_apbc RESET_APBC_CAN4>;
-> > +                     interrupts =3D <169 IRQ_TYPE_LEVEL_HIGH>;
-> > +                     fsl,clk-source =3D /bits/ 8 <0>;
-> > +                     status =3D "disabled";
-> > +             };
-> > +
-> >               spi0: spi@d4040000 {
-> >                       compatible =3D "spacemit,k3-spi", "spacemit,k1-sp=
-i";
-> >                       reg =3D <0x0 0xd4040000 0x0 0x30>;
-> >
-> > --
-> > 2.56.1
-> >
-> >
->
-> --
-> Yixun Lan (dlan)
