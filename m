@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797876745;
-	b=aheG12JlHBbnSFDVBbyv5leCvHFxMSsjoM4vrifpMM0qcE+4HkqLZP4RmWIrmkXfGhVD
-	 T+JB6WIKwxonhzpIy/XQHVVd50aU06yvX0yATKbpUqFseyUWs+oWFrLkx5blJeTA+Ja3X
-	 Mc+Yi07VDJQrNtKhmqh3yPjVHG0GPnMldWr/2lmut/0PzgtaP0KHO+1rme//aXGH7xAgQ
-	 r4BwvmLCfpy1s09UkUN8s434l5M3XDjTF1brYddpSG8CHhr29PBoiH8hxUhiw5R3T40DW
-	 6J0WR7ofJtd8ELAwyO6sidN41+hNk8nZzGvA44dk7UohTZVd8pyM9KDm3Tmx4F9QdPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797876745;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=sWM1SaR1OTwZjiFbPzCwtw68zBcn3U839eDG+uW/lB0=;
-	b=pl04ka7l0SO61gyhuCBo4uUHe2l6Wa8w9mhJlrChYZhqJxyS+gVRxGnILzadfNWN7gHz
-	 hSxdkeJY5yztgG1q+wuJyhF9ilEFPSnmoQBtTZFqBZrWI2V3FtCkJOSQS770paCmhj/kl
-	 YWFSoGHnXHlX+zQhuLq74d50dkAMMN0FtjGzqG/XUnWa8pBBuPgo5uwsocB0i/rSXUmQR
-	 WWInrebETjOWKZ2OpXwDJoKJfZWvmJ/2Fb3M4MAFxDZLMeB4lGZcxNOoQyzwbC3BzincD
-	 VrxiEUTvGow6/QmoPBKu7r1H1wBCSau0V3I0Cbv2Ada3KzgpNUmIFXfBf9p7tROnbIQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wMfiV34b;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797879646;
+	b=5cu2i82VSHowdGSZ1uHL6IfmWMdiYXvn8G7Wtyt8qFHWgfAguYLYxkaHe0L7B9Q1ZHcT
+	 1VGXeBh9v6LwUd/yQ1uXpEg/HHeXeam6DGmtOaKT8lHB67QROxP2qwnUlQhtvw7mi1W6R
+	 exiqmEgXCJ0EVP2ixsQAFjSF5zZCZSTpDRPuRGodasYJ96mQIvvCS9geVtHpFPIsuF6N3
+	 C0RrXSLhOY4Xk7L54eUAXgaSgGNV/O9yyXzl4WRUqR2BXPiEJHteuyza3NOVHoLDWybwA
+	 u/dtQfosgxBDoLZIG5ht0TarXuta4Yoo0HxwdULSorW/jPu8YRlrekjKXuiH7bF3Dyw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797879646;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=mOQTrLOh4slbsj6jSJky9Azs6+GcngwrNYhWfNlfWxM=;
+	b=fsdOoIbAzfV9PN08FYMM2ZM4QYBq7rgOxiRQbrs1LAAUGAvJQ8cgF0b/JwmXR6oiDeC/
+	 JJbQEkaAM9NP8GbWCRuX8tgOJJdZhuQlZujkZp3AaeUCrae//PbmBDQqlEeh5Kr6ui8hW
+	 pKPEJZhh+p3/Sq+i3MUYFn9UyTe/Tfcpav70WZQ3FQew8p+x4S2axaD9rkgs3pBkkHkEA
+	 dRuPaXIHyMDgpL8LCYLFRAj2fKsThKidz9PyWrwKAqdL0vU0/S3WJ19jmrkyceHqMYfwP
+	 sdyutjtjyJDnQaEdzYGF2A0IZraO7HHuMi2NjonvajIRpWuZoxYYTOPZaTYG74upl6Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEf3LZat;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F21F8606EB0D
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 18:12:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F21F8606EB0D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4166D606AB1D;
+	Mon, 21 Dec 2026 19:00:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wMfiV34b
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-681ed1a6cf0so108084d50.0
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 10:12:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797876744; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KznaidKWYN8Ar/K3o+RWhTGzIWUJQEpClUcgPVj2ame3t2/VuKsq5//D1cU9ETws03
-         6vI6u7u3XGU+T/wYQ+k4Sqz1CyvcTNZXuAz1scPQXdNUpoCqBFGXfToASANGGrsGTbiR
-         HUy2/DoPYO0XSdSZu3rFZqd6Yn+7gOmF10/kLJabB/IEavthM4A+ZARpP67MaeVdlh8r
-         lxukNZin0VXT6c+FPSnSyP746XX6SlD+5Vnq29hkzpuk2riXUPHDSAIciSV2drSLuc8C
-         AXIvxD5mE5FtDSlBMGQM+vtqW5Ig/oWT7iZzmyea0tWUOq04YukvzVguLa6Xee5B+YzX
-         SmRA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=sWM1SaR1OTwZjiFbPzCwtw68zBcn3U839eDG+uW/lB0=;
-        fh=bNoQSMgze22lA4v1uZc9HGOsi7qguRqcYwMyrvBJRQc=;
-        b=A1SfaFgRianTA1HtjN1KzD3psuCheHWDUHcnUC48sk4/el/aPvE2cpGQ3VALN+7T7P
-         CRI9rlZt04EXk4e60FJc0ljAmzQSd3dGGm5XQHJYjdDaKl1Lzlz82J0pTS5a4IrWhH4D
-         wa+RYcNlCJGJsd0diTZXI8Bx9yurR4lQA7T2O5DQMiCjfXoOEEigjzSwsnHwAF9g4QzT
-         8ejn74NLdqT4Zb1GvYyavZ5z8x+BWcqZwXl1gqoLuTH5luK9Hk6joHMEMn1IGcxYSKNl
-         6OrUAhDixRJBSwOrmxs8IJF29YZJPYhQr6DI1F+ZfyDr97JrFWz9xyS630Km1KomoriJ
-         RD7Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797876744; x=1798481544; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sWM1SaR1OTwZjiFbPzCwtw68zBcn3U839eDG+uW/lB0=;
-        b=wMfiV34blaU46OYnd6z9ZA7TUbXziyV92rBkcKTcprduZdSAVSNX/1Y1OcjpIQqOVh
-         J1M7U+te9cWoBdXALqVyl047gyicfQ5Q7o7iaqa9mmk+X9Yw+gP625Sth3wk/ZeG7LdV
-         Bk7IBKaWeNvAqQZurvXeE+L3sG68qYFx5rlSjMKaXnG5T2VTZyjvU6bbyHOOt8+gFmC1
-         QuttjTKnCKidvuFNx1pAx/pYAQ/KPBeF+M55wQVXofp97FaroZNxvP6MlhgVK/o/3R45
-         OickVtv//QGZiyZLY6DwvrorWt8QyYXkFndl5xA0au5uF87G3lVOAFo0cF5lVVRwCCQZ
-         WyPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797876744; x=1798481544;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sWM1SaR1OTwZjiFbPzCwtw68zBcn3U839eDG+uW/lB0=;
-        b=GHf8QfLWe+RZgDyyk5WjJTpvNIwJNo+VG0nDzZXnA1QRLNR4mmauQdjbTFGKTzT5HA
-         Dh7WrpeH88OTVgwdv93YXz5pre3cGGCh72o9GECz7OLmwnCXur68sHvw07zvrHd2wQr5
-         VXzqdCXqIf4VuUlq2kgb/1V77cqZGaNyaZcc7apL2yIO/Ewr5/flWUSjE0o2E/yTeH7v
-         4OdX1Mc5uuVOilPATAwi54B4nHcgSVBiFoooJfJI5B84QshiVwdC29WkqCBO8gGpZDfk
-         VaaNRT7fOwLmDFS7WsSGkC12+yRSF09vtHlI1ZewDlVRRZ0m/6D7cWVeFxHAqtDDKxm9
-         6/xQ==
-X-Forwarded-Encrypted: i=1; AL+hErGu4Y6gDaLyyDEKb46UZ4wBT0DN2362we6w7kmpfEnA+dDARX+c5jUhbsB+Nx6wuh2aMapXedGutfs7@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmyKbPOEK9ObEU3iSQWDVAICgL8I/hyJRsskKGiOBk9Uway6U7
-	09QnvSKKXd/Z7k0B7cO31NbGsfnHYczzuFmgOuAYSuGFX+1uuASl64S8GvcAVP2myqrhOTW87wt
-	J/hpRXj/YFjic7fOT3Z8p2poyGLu2uJ4=
-X-Gm-Gg: AZFdTZcW3iFwiev/srYFQJLZZ9NJD3KWySRuQEcHTlrSDNgV1QZXRGfCLNcimw5OsOT
-	/TfNW3Eahs6cEm2qMXBxQkX1JagIZqSCjeTi0zWXqBT/Jrgt/uDSlhbX+5FfyQhKL2o8Navwm1I
-	MCEqywzG4Nj8grMIUQkIW++eiUfBY+60eaTX7i5B5fYqsq/fx0C2hG52cURZSDnm5z2mvBDtOJO
-	KBDc8Z+TlPA3h0BbdOT1LOAelkZVXZE70BPjcKnbSwOLE0I8mVfq0NyTOFqNzDCCV2TsnNRHfnI
-	Ujgq8una3kqbwYIfcdKXwozHzCT9S1lZB3J7phgslfV+0ZCQPiYl0TwoZSXTuIIi916qt1YJIXC
-	LXgq+iCtgxylPewCh1Y2wdU7tvaxo3+1fVc8Dze1P7kxl4AlHU0BtFVs6PQEGxnGr2j6L1vFApj
-	a1PYejEGs1EED1Ww==
-X-Received: by 2002:a05:690e:d53:b0:679:a03c:3cef with SMTP id
- 956f58d0204a3-681da7b2f80mr1672883d50.102.1797876743796; Mon, 21 Dec 2026
- 10:12:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEf3LZat
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD8891F000DD;
+	Mon, 21 Dec 2026 19:00:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797879645;
+	bh=mOQTrLOh4slbsj6jSJky9Azs6+GcngwrNYhWfNlfWxM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=kEf3LZatZ4CS/6DNfC6+Alm+6WpYq+qnKH5JUxXsWq7cXpEOh3T10WkB6qRDKET8I
+	 HLKm6cRCGG69LmQo/v7QrzDujxfH6r5lrovlQT3JlWSUjtr5dd40ID8SS6sLT7V/Qw
+	 bkNYUZu8G4K+o47NbnTdOwKBAppHFAnCHpubzmetu/J24xyZ3gzJMJ7U7oJncq0DDi
+	 X1eBBKkTNBor4dBbTNR/jV7cVcIRRYkNtFggcwH3Pog0En3xYbMh+1MiM0S+FVrMU2
+	 5SBsiWnqDjHrpsEROiHw2/RCu04CluV8H5pxW3VrSp3/vA/lbjWndsydd06ngHKxEV
+	 rH3L70NgsP0fQ==
+Subject:
+ Re: [PATCH net-next v4 1/6] dt-bindings: reset: add HPE GXP reset controller
+From: netdev-bot+sashiko@kernel.org
+To: michal.gorlas@9elements.com
+Cc: verdun@hpe.com, nick.hawkins@hpe.com, p.zabel@pengutronix.de,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, hkallweit1@gmail.com,
+ ratbert@faraday-tech.com, marcello.bauer@9elements.com, linux@armlinux.org.uk,
+ tan.siewert@9elements.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ georg.hackel@9elements.com
+Date: Mon, 21 Dec 2026 19:00:44 +0000
+Message-ID: <179787964439.3147.12386142076949050350@kernel.org>
+In-Reply-To: <20261217-umac-v4-1-5b09ed224277@9elements.com>
+References: <20261217-umac-v4-1-5b09ed224277@9elements.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,50 +68,89 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
- <20261218-max17135-v3-1-812e15abee9d@gmail.com> <20261218162238.765007e8@kemnade.info>
- <CALcvxfH0sdgeO5ODYqEDD_V7W60CR5==WAmE0U6yYV28ksLU5w@mail.gmail.com> <20261221-determined-elusive-smilodon-b91bcb@quoll>
-In-Reply-To: <20261221-determined-elusive-smilodon-b91bcb@quoll>
-From: Michiel van Beers <michielvanbeers@gmail.com>
-Date: Mon, 21 Dec 2026 19:12:13 +0100
-X-Gm-Features: Aa3M54pEEtPLoeukANnH6JowdI8UyyOyAXlY3Nbt0lF_U61iSM_m6ZSr2XBHfGk
-Message-ID: <CALcvxfHqUdZd7XrFsMx4Qzgrq30zxCd-PQC-St1PYwoeTdYTOA@mail.gmail.com>
-Subject: Re: [PATCH v3 1/3] regulator: dt-bindings: Add Maxim MAX17135
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Andreas Kemnade <andreas@kemnade.info>, 
-	Michiel van Beers via B4 Relay <devnull+michielvanbeers.gmail.com@kernel.org>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
-	Pablo Mazzini <pmazzini@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 21, 2026 at 12:47=E2=80=AFPM Krzysztof Kozlowski <krzk@kernel.o=
-rg> wrote:
-> I still don't get why do you need to express internal supply
-> dependencies. I don't see DTS, so tricky to judge overall usage of it.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-The hardware does not need it. It was there because the regulator core
-finds the supply of vcom by name, and my board renames the rails:
+Low priority / nit picks for your consideration:
 
-    regulators {
-            max17135_vposneg: vposneg {
-                    regulator-name =3D "epd_vposneg";
-            };
+- [Low] The binding in Documentation/devicetree/bindings/reset/hpe,gxp-
+  reset.yaml describes one 32-bit register (reg = <0xc00000c0 0x4>, one…
 
-            max17135_vcom: vcom {
-                    regulator-name =3D "epd_vcom";
-                    vposneg-supply =3D <&max17135_vposneg>;
-            };
-    };
+--
 
-I will drop the property in v4 and let the driver follow the
-regulator-name of vposneg, as axp20x-regulator does for its internal
-supplies.
+dt-bindings: reset: add HPE GXP reset controller
 
-Regards,
-Michiel
+This commit adds a devicetree binding for the HPE GXP SoC reset
+controller. The controller is a single register with one reset line
+per bit, and the binding describes it as a standalone device on the
+GXP AHB bus.
+
+> diff --git a/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+> new file mode 100644
+> index 0000000000000..715e26f8fe41a
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+
+[ ... ]
+
+> +properties:
+> +  compatible:
+> +    const: hpe,gxp-reset
+> +
+> +  reg:
+> +    maxItems: 1
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    reset-controller@c00000c0 {
+> +        compatible = "hpe,gxp-reset";
+> +        reg = <0xc00000c0 0x4>;
+> +        #reset-cells = <1>;
+> +    };
+
+[Severity: Low]
+Is this 4-byte register really a separate IP block? It could also be
+one register inside a larger GXP system control region.
+
+The commit message says:
+
+    The reset controller is a standalone device on AHB bus of the GXP SoC.
+
+No register map or block boundaries back this up.
+
+The GXP SoC already has a shared system register block.
+Documentation/devicetree/bindings/mfd/syscon.yaml lists
+hpe,gxp-sysreg, and other GXP peripherals reach their control bits
+through it with a phandle plus an offset. For example, in
+drivers/mmc/host/sdhci-of-dwcmshc.c:
+
+dwcmshc_hpe_gsc_init() {
+    ...
+    soc_ctrl = syscon_regmap_lookup_by_phandle_args(dev->of_node,
+                    "hpe,gxp-sysreg", 1, &reg_offset);
+    ...
+}
+
+drivers/i2c/busses/i2c-gxp.c uses the same block for the shared I2C
+INTSTAT/INTEN registers.
+
+In arch/arm/boot/dts/hpe/hpe-gxp.dtsi, offset 0xc0 under ahb@c0000000
+sits among small sub-blocks, between timer@80 (reg = <0x80 0x16>) and
+serial@e0/e8/f0.
+
+What happens if 0xc00000c0..0xc00000c3 falls inside the hpe,gxp-sysreg
+block or another shared control window? This binding would then add a
+second, overlapping node for the same hardware. The reset driver and
+the syscon users would do uncoordinated read-modify-write on
+neighbouring registers.
+
+Moving the reset function into the sysreg syscon later, as a child
+node or a provider, would change the DT ABI. Could you check the GXP
+register map and confirm this register is not part of hpe,gxp-sysreg?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-umac-v4-0-5b09ed224277%409elements.com
