@@ -1,112 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854156;
-	b=Qa7we8O7BDJ9ScgrPK9YPi4uIBeSJNz5EK2zmjBN6Ser+xxejngAQS/7LvFpqT5sBmS1
-	 wBnxiePd3JT1j+ptrHmzqMivoNlePgNMr0VJziNrRBMauzjywY4gbhhZkU+STTPTS3Iji
-	 y+6rPYofIc1m86Kusvuke73Tu6XH3GnX146V36bClMoBFcYOCboQuogFPxQW5s5SvJ8WE
-	 yHJtwsPhbbmGmPvwaFEFX4zAXiiv/vZioeoOkoG9S73AZPc7o43gR1jZ9qvrSBDJQwtNy
-	 Vj6+jp3AWJfocXDt9ZwGO4r/+RSSFrt6Wa+RbNAFnnm4et+HFq4k7DYr5u4sw+aichQ==
+	t=1797854171;
+	b=UE1vbwrW1B5g0azKaJxww3c57IRtMKu1A55rglPPtwelIfCKZlkj8v9xk3yjghkO1XHb
+	 qxj2Igmd9KM8IabhWCSDAwoY54fDFMuVy6wQe/cg/XmwAPAUrwjqhUqHIetSO6ttVLxei
+	 8JHUIM8wwEEskC8UabDQe+/rXEaG4eVHoE2OdisMzUyjJ7FtT0z8HGo5wUYC7gtz3p4F2
+	 RxAEylh0z9h68Fzsuj2g2waHoDf/nRwpv3CHaj4NzFeX8qGkwO+Vlqf67KTpxLUMcbnRy
+	 RdsVsLXBg6tN2UysZdjK9YQBYt43Xb6Fg6kEhtTgvRb+HeRIDRLCFymQPiT4InGbLhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854156;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=DV2q27Ts5WOR4/bNQqvsmJ9Wial90Gq2X8EmXZe9f0o=;
-	b=qGLA+R99y5gzXh7MzQqaXGpDC5smdU6VqWt0gsNB+UxSqmBEHXp8gupUYNFTvb0DJysO
-	 A5lS7/ZOjrkN64eLZ2er8ABhkvMHwmTaJ6Zo71dfn+HgsIUFicrNIRZT75wwYQADISXnd
-	 T5UjuZS5ErGFxgBmO3ugkWEpgeXrrVeIsg8FhdDz3uBxX8w1qGNeY8B6xnugW0NzQqFFM
-	 2Nqi7F+kpnsc5ZZae6rT+yEjEWKGJNXLDItrVWkl898HFXsGbbVjXNRrxfdYNfsU/Cubs
-	 OKls2WF1I68KaLd0KKVsnLvN8Ed2IJuESRGdz3tHnuZjYrEqN1n8jnXHCDal8Unvu1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854171;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=127DniziWczu8TmROFALSBCz6ppB49EATatTYfYBwas=;
+	b=ubcX18O5yrXOrgXVwkej/3wglrhFsahJFLBCg2ipl9l4b8IbuQHO2tzaKct+Xmigh8nL
+	 X4f6M/+gE/YLqzCLrd4/aB8ugdmdvXnhcF564k/f7BNrHtlUuWUy5npUixOQQpM11poso
+	 aPYkR9Rj6rpxQnFz/ZNR2yWsZFKT3H6kNOnlNi8DCz2wYDLe5kCkMn69tDLDfvNcMlmfa
+	 K6iVOmlD7PfZsAmotE/WE6GJUNkSETfbQOZYe9bFb8k8D5GOkb8Cwst6Phpelppdan0WG
+	 3GxDXYzeU5Ce3Tlh2uzVK97tac+Nn8TL/OMnGVyDSJUsv/7Bz6Eu+CYazh2FvXRm35w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T3dyOxfb;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fW0sYTxw;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XAYdcvCL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F37EE606A336
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 11:55:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F37EE606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD18606A695;
+	Mon, 21 Dec 2026 11:56:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T3dyOxfb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fW0sYTxw
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVC3M4068142
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 11:55:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	DV2q27Ts5WOR4/bNQqvsmJ9Wial90Gq2X8EmXZe9f0o=; b=T3dyOxfbP38mEu+b
-	+Vj2BAh1e7I51egvuLwlcEnVnhH48vgj7XEjUAhuz0gs1cYBa8kL0McXJIyTAJ8C
-	jZj0TVK42hRLL+lpIIt8jhL9n83VwxWT/8Ws0enXmRo8B5R6YvmjMXyhi8/vHu74
-	r6KEQhFn2186SkJnKgn9nZnSJadipbdvqCSkxgKxiag31XtGjnPjOqEStVwsDBGp
-	Lz4P4lLIfCbg/K+5S7iDNZGLMYAxmPEWc9CnVjdlQCndz1k56VGZeA292WqRZWnx
-	37vQHodXAATHWDZ87WsTPM68KPXK2lTK9i8vbOh7Uk05YF6z7kmvR2Y4+Ffaaex3
-	M2TAeA==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpxg6s6ru-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 11:55:54 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bba79ca13cso229338a91.1
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 03:55:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797854154; x=1798458954; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DV2q27Ts5WOR4/bNQqvsmJ9Wial90Gq2X8EmXZe9f0o=;
-        b=fW0sYTxwMERqLPvOB7vwohz0MJoZjdCLL+W7xon4E7L79lzNdFbuRzrhPkT1Wci3LV
-         /hs7c3lTA3nlV9N2WccPaQfFyIGsp+LyGoYC8NE3JQDqWlvCIvEtJ/5SPyMqV8CYwZoZ
-         3KsRHkuKbGBHXGoEc7Mn54uveDT/ZCbBkK7dPIFn1Jk4s8Vn1O2d3f5RijCU5zWWqJL2
-         CVuTTHYvRqWxZE+/kqMFwEP4sT9qXUyDeUGVjrVYL5iGcCTVbN26X042WH019s7gdHDR
-         Ihonf8lOpylxUwgEoBt+C6qDhNld9QJWfgzxijIgCbf6D84FuMZEVTowwADd9EpLEcH6
-         /bHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854154; x=1798458954;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DV2q27Ts5WOR4/bNQqvsmJ9Wial90Gq2X8EmXZe9f0o=;
-        b=fSD9Hu3Mji+CzkEqlfFmYzwvYKLDwKZW9gdLAvOsNwDupYPYP/z1qn0pioC7R/IPUi
-         8qDaCskKCIqSXHwNk4CxCaWzILIqYEzumvVZyM5gFGv4IWtZ9gSeo6fkOikcheBetxkR
-         lo/H6SYnLTpfAyXVX7goFEXZSyP47cijM99EfnTPUy51mxe5hbZAQIIk3bzw4ORh3EIc
-         VlJurboBfiXw0Z6pU29MFwDwNH1Llj2JdK3wW30nJKQ5AFQYPopx4qQce2Vn7ncJaFqH
-         wNJb7aL4vYUo39XCOwoEusdfp9G9lK88crqJDZ2FtWonUEJdnNrsAIR5gviwB9PsEQ/6
-         xkxw==
-X-Forwarded-Encrypted: i=1; AL+hErFABAFbzJ1MecUA9q+tnj0LMpvfcSm2fLLgGtlqcXVoHyXzqYBUPB8lCS5+mG83+ty8QxzKSUJsxhg5@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcfnqo1R7T2wTXPs+J2wZoyUsd6LFCgyoerEzFe0XWMYmpOpW4
-	ULan7NLcsRmrMesACsCfVs2oQfF5sv9uvnta7u2kWX4mDKYQ0YK7DpW04wfuFSfKBkI2CgDdha/
-	4N3KhzGKzZODxVtqnoBZH2f7LeU8fdUYDtlNoUHUQ2hIlaYObC4h94nj7RqhzvktB
-X-Gm-Gg: AZFdTZeBRtMqZwIsfSLoFlufbfB8BN4bs6hgK9InXEa7Q6PPqFtVO2xJFyIdd54oHrn
-	oBWzG0BSDNgyaeY0LBsTX5xrMquFCi8mkrV++Y0Ud8gcyZ5zVE1bh7NaEgarV07nM43nQ4xE/O+
-	RzDIARjyQWxo1sce/euFTx+eQkcK/SEC25XfVQ8AL5LgUQi3fnnbqsy8klizy21yYh+ceZCXqKH
-	7QQ5QxCiP0W53+sFq7vj90Gi8HulX8XdOVXBXI1S8jzgheJ/FOuuGR8Bsf1xRPy4AzSZVUXBXd1
-	KjnDRNtksRMrpwcxh63KjglyctcLeTQ+9aWeCiSvDv0O4E4ytGuGLpQ3sCzql0Ce8Csx2tmow9J
-	afZtQ9nGwIMV9h5bguQO8A7Gic1sHo9wn1rlCjlSmmZqBnOMClq9MPPcXdrRaZBU4nw8K5U5lMk
-	y+Gy4w7Hx2BDqC
-X-Received: by 2002:a17:90b:4f:b0:3bb:a7c0:662 with SMTP id 98e67ed59e1d1-3bba7c0078bmr328835a91.38.1797854153617;
-        Mon, 21 Dec 2026 03:55:53 -0800 (PST)
-X-Received: by 2002:a17:90b:4f:b0:3bb:a7c0:662 with SMTP id 98e67ed59e1d1-3bba7c0078bmr328808a91.38.1797854153076;
-        Mon, 21 Dec 2026 03:55:53 -0800 (PST)
-Received: from [10.206.111.19] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm4967216a91.1.2026.12.21.03.55.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 03:55:52 -0800 (PST)
-Message-ID: <12b050fe-5b7b-4910-9ccd-1dcfd99ccb5f@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 17:25:46 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XAYdcvCL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 074E21F000E4;
+	Mon, 21 Dec 2026 11:56:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797854171;
+	bh=127DniziWczu8TmROFALSBCz6ppB49EATatTYfYBwas=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XAYdcvCLttaD/n1tOeuZsSCHR7bXPvjWKHvib5B0bIES1jSgUHoF1AV8C9WBgZt3l
+	 YFau6+ySkLjeX8Y0y0BfgjhA+2jlkfMTHj1d5y0tu06Zq3SrBs4RNT0Wg6yQJttVgp
+	 yn6qjdYNxN7tp9NBXuK+8fGXSQRqg68qjCMszDXZSsWOBXZUxttqDzvilu/RsKzb25
+	 5YDrCtTCC6EZ7v590zhsWB3PnyFieuDuPPrQEFx9qcD+sRDjpO5YHTs8ZAMI+suTW0
+	 CCpf7v0XqthVTT+AZIspxMg8lU1K//PpQhRSQbDruA6FotUcV/f6drf9xLulwwAXKw
+	 GRP36/W2iUfrg==
+Message-ID: <sashiko-outbox-281585@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/4] leds: flash: leds-qcom-flash: Introduce hardware
+ operations structure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Devon Openheim" <devopenm@proton.me>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261221-pmi8950-flash-led-v2-2-03eea740e2b6@proton.me>
+References: <20261221-pmi8950-flash-led-v2-0-03eea740e2b6@proton.me>
+ <20261221-pmi8950-flash-led-v2-2-03eea740e2b6@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,104 +61,142 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/9] arm64: dts: qcom: hawi-mtp: Enable camera subsystem
- for Hawi MTP
-To: Tyler Baker <tyler.baker@oss.qualcomm.com>,
-        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Suresh Vankadara <svankada@qti.qualcomm.com>,
-        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
-        Tony Jose <tjose@qti.qualcomm.com>
-References: <20261215-hawi-maili-camss-dts-v1-0-7ab989575adb@oss.qualcomm.com>
- <20261215-hawi-maili-camss-dts-v1-4-7ab989575adb@oss.qualcomm.com>
- <20261219011611.77696-1-tyler.baker@oss.qualcomm.com>
-Content-Language: en-US
-From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-In-Reply-To: <20261219011611.77696-1-tyler.baker@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfX0BUxa/PK6TJZ
- 2Umz6BqhbPDwBazKCaon+m34EZkANy4IXjKHGjU6751tIkdg8tRwiX/INOvTQDtp8sDv2jUHK6K
- p2k/U389AUvSabk+hwSwVUGBOOIwFX0=
-X-Authority-Analysis: v=2.4 cv=Ev5HPicA c=1 sm=1 tr=0 ts=6b2913ca cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=cHuVoQywFmDqXmExK7AA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-ORIG-GUID: 5DYlFxJPS3k1WY8MaYTqQA8uYL3Tsu7x
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfX4pFAH0ma2JeA
- tEGzLpbBDDzw2tRDbsS1A/L12OvAOowHOXrusuHr0cXf3W6eSgKtTOUabuFJ0JpuED6Le8Z1uJ6
- jki8huTFsL1u4fEoyFHfAkXAXV/gPvsB7QVNBUSl/6RF1ag+q4bUZDOHcuV8k3X40Dqk8N3yO7n
- PZOSf4zUyUGieCJR0xhgm94V9LTRP7Z54w8VNZYuzj90tx4wua/MjnvdQDn7zTgIm3QrK+vByFY
- fp28J6aFovLathdkVreLntYiLW0giB9NDs+KvcryCdffjeu98q4DarFIRkBmKHBwoBV3rxkuiEy
- pWpIn01EdIK3j4NJkhLv6iK+Di7mqv/FfFQGHAJnbO4o3BfC8K/OjXj9korJDAYEBnGBN7C6N3o
- 0lrQLKywKjI1Ivev5kLqsyXXddk86qCJzAEzF+xpg2LzoF8lSZw90ll0TLrCviGsMHeOdidmNPS
- WaeeCLARl1MWu7URvKw==
-X-Proofpoint-GUID: 5DYlFxJPS3k1WY8MaYTqQA8uYL3Tsu7x
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 suspectscore=0 priorityscore=1501 malwarescore=0 clxscore=1015
- adultscore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210030
+Date: Mon, 21 Dec 2026 11:56:10 +0000
 
-Hi Tyler,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] leds: qcom-flash: Incomplete shutdown serialization in
+  qcom_mvflash_shutdown()
+- [Low] leds: qcom-flash: Unnecessary switch from devm to unmanaged LED
+  registration
+- [Low] leds: qcom-flash: Undisclosed bug fixes and behavior changes in
+  refactor
+--
 
-On 19-12-2026 06:46, Tyler Baker wrote:
->> Enable the camera subsystem on the Hawi MTP along with the S5KJN5 sensor
->> connected to CSIPHY2 through I2C0 CCI1. Add the camera master clock and
-> The S5KJN5 on the Hawi MTP is not on CCI, so it fails to probe here.
-> It sits on QUP i2c9 (gpio4/gpio5).
-> 
+commit c520ad4abb213ef06247e57a2048af520928095a
+Author: Devon Openheim <devopenm@proton.me>
 
-Yes, agreed.
+> leds: flash: leds-qcom-flash: Introduce hardware operations structure
+>
+> Factor out the hardware-specific register programming for 3-channel and
+> 4-channel MVFLASH controllers behind a qcom_flash_hw_ops structure and
+> per-controller current/resolution limits, and add a shutdown callback so
+> active flash channels are disabled on remove and system shutdown.
+>
+> This prepares the driver to support older 2-channel Qualcomm SPMI flash
+> controllers (such as PMI8950) that have a different register layout and
+> current resolution without complicating the existing MVFLASH paths.
+>
+> Signed-off-by: Devon Openheim <devopenm@proton.me>
 
-Hawi MTP has S5KJN5 on QUP i2c9 by default, not CCI. As mentioned in
-cover letter, Hawi needs rework w.r.t. to CCI.
-I will move the sensor node under &i2c9 and also keep CCI use as an 
-overlay path, similar to Kaanapali.
+[Severity: Low]
+Should the bug fixes and behavioral changes in this patch be split out or
+described in the commit message?
 
->> +&cci0_i2c1 {
->> +	camera@10 {
-> This wants to move under &i2c9. At 1 MHz the bus also needs the TLMM
-> strong pull-up, "bias-pull-up = <2200>" on the i2c9 data pins, which
-> pinctrl-hawi does not describe yet:
-> 
-> https://lore.kernel.org/r/20261219011332.67049-1-tyler.baker@oss.qualcomm.com
-> 
+Beyond factoring out qcom_flash_hw_ops and adding shutdown support, the diff
+silently fixes an out-of-bounds flash_data->v4l2_flash[leds_count] read, a
+missed index-0 v4l2_flash_release(), and premature mutex_destroy() ordering
+in probe error and remove paths.
 
-We did not hit the strong-pull issue in our testing. Could you share how
-you reproduced it?
+It also moves REG_TORCH_CLAMP initialization before LED/V4L2 registration,
+stops thermal derating in qcom_mvflash_strobe_set() from permanently
+overwriting the configured flash current, and changes torch and V4L2
+intensity conversions from mA floor division to uA DIV_ROUND_CLOSEST()
+rounding.  Bundling these silently inside a refactor makes review, git
+bisect, and stable backport tracking harder.
 
-For the 1 MHz QUP i2c9 bus, I will add bias-pull-up = <2200> on the
-i2c9 pins in the next revision.
+> diff --git a/drivers/leds/flash/leds-qcom-flash.c b/drivers/leds/flash/le=
+ds-qcom-flash.c
+> index 4e62a210cf98d..3e6580c1ae065 100644
+> --- a/drivers/leds/flash/leds-qcom-flash.c
+> +++ b/drivers/leds/flash/leds-qcom-flash.c
 
-> With both, the sensor probes and streams RAW10 4096x3072 on
-> next-20261218.
-> 
->> +		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK2_CLK>;
-> Outside streaming, runtime resume of the sensor fails with MCLK2
-> stuck off. The MCLK branches need TITAN_TOP powered, but the
-> cambistmclkcc node only votes for MMCX and MX. Should it also take
-> the camcc TITAN_TOP GDSC as a power domain?
+[ ... ]
 
-w.r.t. MCLK2, this will be handled as part of the QUP i2c9 patch.
-The issue is that CAM_BIST_MCLK_CC only votes MMCX/MX today, but it also
-needs the CAMCC/TITAN_TOP vote, similar to Maili.
+> +static void qcom_mvflash_shutdown(struct qcom_flash_data *flash_data)
+> +{
+> +	mutex_lock(&flash_data->lock);
+> +	flash_data->shutting_down =3D true;
+> +	regmap_field_write(flash_data->r_fields[REG_CHAN_EN], 0);
+> +	regmap_field_write(flash_data->r_fields[REG_MODULE_EN], 0);
+> +	flash_data->chan_en_bits =3D 0;
+> +	flash_data->total_ma =3D 0;
+> +	mutex_unlock(&flash_data->lock);
+> +}
 
-This is not needed for the CCI use case, where the CCI path already
-has its own TITAN_TOP GDSC vote.
+[Severity: Medium]
+Can concurrent or post-shutdown LED operations still issue SPMI register
+accesses after qcom_mvflash_shutdown() returns?
 
--- 
-Regards,
-Nihal Kumar Gupta
+qcom_mvflash_strobe_set() and qcom_mvflash_torch_set() drop flash_data->lock
+between sub-helpers, and set_flash_current(), set_flash_timeout(), and
+qcom_mvflash_fault_get() do not take flash_data->lock at all:
 
+CPU0                                CPU1
+----                                ----
+                                    qcom_mvflash_strobe_set(..., true)
+                                      update_allowed_flash_current()
+                                        mutex_lock(&flash_data->lock)
+                                        ...
+                                        mutex_unlock(&flash_data->lock)
+qcom_flash_led_shutdown()
+  qcom_mvflash_shutdown()
+    mutex_lock(&flash_data->lock)
+    shutting_down =3D true
+    regmap_field_write(CHAN_EN, 0)
+    regmap_field_write(MODULE_EN, 0)
+    mutex_unlock(&flash_data->lock)
+                                      set_flash_current()
+                                        <-- SPMI write after shutdown
+
+In addition, set_flash_module_en(), update_allowed_flash_current(), and
+set_flash_strobe() only check flash_data->shutting_down when enabling, so
+post-shutdown disable calls -- as well as the initial disable step of
+qcom_mvflash_strobe_set() and qcom_mvflash_torch_set() -- still write
+REG_CHAN_STROBE, REG_CHAN_EN, and REG_MODULE_EN.
+
+qcom_mvflash_shutdown() also leaves leds[i].enabled and
+leds[i].current_in_use_ma untouched, so qcom_mvflash_strobe_get() can report
+stale enabled =3D true after shutdown.
+
+Holding flash_data->lock across the full hardware callbacks (including
+qcom_mvflash_fault_get()), rejecting all post-shutdown register accesses
+regardless of enable/disable state, and clearing per-LED state in
+qcom_mvflash_shutdown() would close these windows.
+
+[ ... ]
+
+> -	rc =3D devm_led_classdev_flash_register_ext(dev, flash, &init_data);
+> +	rc =3D led_classdev_flash_register_ext(dev, &led->flash, &init_data);
+>  	if (rc < 0) {
+>  		dev_err(dev, "Register flash LED classdev failed, rc=3D%d\n", rc);
+>  		return rc;
+>  	}
+> =20
+> -	return qcom_flash_v4l2_init(dev, led, node);
+> +	led->registered =3D true;
+> +	return qcom_flash_v4l2_init(dev, led, node, index);
+> +}
+> +
+> +static void qcom_flash_led_unregister(struct qcom_flash_data *flash_data)
+
+[Severity: Low]
+Is it necessary to drop devm_led_classdev_flash_register_ext() in favor of
+unmanaged registration and manual teardown?
+
+LED drivers prefer managed registration, and switching to unmanaged
+led_classdev_flash_register_ext() and mutex_init() adds the per-LED
+registered flag, qcom_flash_led_unregister(), qcom_flash_led_remove(), and
+extra probe error unwind paths.
+
+The required LIFO teardown order (v4l2_flash_release(), then LED
+unregistration, then hw_ops->shutdown(), then mutex_destroy()) can be kept
+with devm_mutex_init(), devm_add_action_or_reset() for shutdown after
+hw_ops->init(), devm_led_classdev_flash_register_ext(), and
+devm_add_action_or_reset() for v4l2_flash_release(), matching sibling drive=
+rs
+such as drivers/leds/flash/leds-mt6370-flash.c.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-pmi8950-fl=
+ash-led-v2-0-03eea740e2b6@proton.me?part=3D2
