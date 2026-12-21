@@ -1,70 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875642;
-	b=4vKpCm+TTmn/waJ0JZqj04FKzfRJJ5j8ZQGTG+rnqu9Hjzdsp44e5SQxc3J4B8pvV3xe
-	 iu5CTrwSCMW1JAJC3ZQdge5ByV7HEZtdUtwFo67irzyXw5eZFfwR6o5P2BYydKIMBMi9+
-	 +ySDGRTbkUXDy5AAqh+zUi55m0bPA25LylxihVMmmvO2ezj45rwgzPtPEbJl2CC0241IB
-	 v2HU5j6v1mmLL/Ez2lBYEqhwvSm2n3LOWxh5uHVOPZG/ZC206iMzPyROEU+3YWUSVje5Q
-	 NJ0a2eXgskwrB9xGWsDSOWD224KOSYcqeL4CcLlPrczepk11CSqUIX7dF3wdTKORyXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875642;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=HT7MHSSSMkRg1WT+oqI3yGkI0j8wQhc0Ip+OcSjYbzg=;
-	b=r1/5k/NzUliDJpiJQWmjfylOlGSGv1uIbxjK+i+7SPP0/6g4hBqxraJuYOHxNPyRQH2u
-	 dTktlfbSDB0FEZWngBOBZ1DA/9Rd1/cOcAx+8Cq/xMVcyj3jtGLTJfvKXc7N6ZNHYSsAF
-	 n+prgMxHvFcAYMrl4s+YC/d4GhuY5CsiBER7a1thAKr6tvkHkHNqWzrOUXWouWPr5aMlQ
-	 6+b2VAHn5bhrH3H8YNoRc43JMfejl3O2tOxS9G3e7dmWST3ngA+V6P30CKWeS5aVeQvTo
-	 wvuMAZSbB80R54OR6UWmVbzGfw3Txv5R8aVUUtGaFGeFFSRZ//PJLgCEBaEpw4OnXJQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="jBrP/7e2";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797875646;
+	b=1hTerivJQmsv1pcYkvrwNLaXuMBg2hh1/H2F0bB7qAf64dsgx4Oc8lOjj58qizcwJCNW
+	 y1G970BtRyvSQtWdiYTum8x2Ih7VOdtM7IcXWRkXsbi5mM7+/57m/uWgf3Y90THfLtGIB
+	 LVf1rzFAj+05PG1xcf2xOwcR+eXK7YwJFHBUbGi3XnmZv4YQATWDvPaVQHz/Fag++rApC
+	 fhadb6oSM/e6FWkM9JkRdcwSDQKDPGlHoajHtsWANe+KnY5JC3EeRfnwJ4pNzYqd3w1IP
+	 FLUzSymq3AkEQ+kDVNt1CrW9VwiW9U9Lv3ujohNp/zLfOHkg/yyGnXS1BS59fn8w5kA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875646;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=oJQsrGywEaxlYdbPcycl0+Qnhu2l4pVsGqzzvSmRd+Q=;
+	b=wuw+edyaqNWLWcw3ezoTABt5ABygq6tEd8gIKGRe/aSeJ4JiBlaE93bvd3AFM5/xLSB/
+	 qCtwyy3aoxXvNuX0XGBYce6FfbKvVPfR1RCRv7BpG4WnOLVvMh0StL0eOYuIn3xnb2zEM
+	 C2FmLI98uLlIM9gGlZBmBN4oM4XJsIEfJMaon4A3PoDTQAIZ4mMRdyihdRN0ceKuAtEo8
+	 61OhKG+Vc9L27DcMBraNHXWNep//0vOimeoDTCEwqwC8Foq/k2D/GQ5oK89QdWKqR0ANE
+	 S5JrfT5et+38+Ua+dQxlEPQLBBT2v5ZkpMo0PeBN2UoGNgF36aTc9LjkfMYZEAVBi4Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7kazN95;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B597606C890;
+	Mon, 21 Dec 2026 17:54:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7kazN95
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797875646;
+	b=e43jRSda9qKJGCFR2DW0DYasq0ByfTi0LE8NHkEjA+dA4WTXNbKzAojnTypmvkLdkdJ1
+	 br8m/2ju57sB6J6FAcX+mA2uwDAsm8ArOQ7/1mCx2aa0YuqrY7w6tG09EC06PgUEQ4Bo4
+	 GbL+Jxeych1T2N9GZONWUQmh750cdaW4sOjhVO+x3kv7VsP0AVwkWQJCi0JGwm2HRFlb3
+	 FuB1JnmdpjpnF41XESL/CdEYKTeFLAGXqlDEViy3s/fDsBoQY8P5d2/WhVXD9g/k5aF4Z
+	 Wo0k6OisKeMQrRBqep12hpIYr1UPb0hbq61SknYx6w2pn5D5WvQR6gDjNJoz1JqjR7Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797875646;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=oJQsrGywEaxlYdbPcycl0+Qnhu2l4pVsGqzzvSmRd+Q=;
+	b=OokLBp8Z0xuvC72w3ls/F5Pm2ozljAjSdMYJRVdgdgTQDWQZ/pDtTpYiibEPlCIxiQXW
+	 7BcGLTzQHx0rwx1/Okh+dcfM2stHCD3nHAcBBhPORLvpotSfu90V8GWO3uJbP0fhPySMK
+	 6HPt6xFkornYKrw3kucxz0g6C4KO+yxwBkRsVfl6alYuO1c7z4frSTkNmjiNtaNEPG73W
+	 ePTgt+9qOejquu46SShFkzaYLN0u9pFAJ2jkI0Dh0tjaL8OeGUf6YtKB760z+Tpi0dKVb
+	 M59YspC19YQBjrF9scxst3Jo7qCZ9n02qNBUgK9xcX8eYqqd6GRDjUkI6TDc8+6Bt5Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBEDA606C890
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 17:54:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBEDA606C890
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jBrP/7e2
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id D5C39C10B74;
-	Mon, 21 Dec 2026 17:54:18 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6448C60360;
-	Mon, 21 Dec 2026 17:53:59 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 81197103C1A6A;
-	Mon, 21 Dec 2026 18:53:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797875634; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=HT7MHSSSMkRg1WT+oqI3yGkI0j8wQhc0Ip+OcSjYbzg=;
-	b=jBrP/7e2OzybRYhwiuH1C+kcBecGJm75jTWSihYrrBvVcFconKF8dXRIDIpN6WMJnrDRiW
-	xsWVFqYb+II3muA69n3hukPHTYIjXTOXEK3ZPpRQdDtwre4JxCj2f8a98mhJvq/rj1lzTJ
-	zShD2Y/J8AHuMWrrjFU68mPLaBt53+77Dbdu+ZYg31iFL5COBENxXTb6asxFpmjsjU1ylc
-	peI2vR1DMjAy5co+hmpxHUQCPseErkjazaVIfVZ3OedblnVA1HUDAY2zOcx61VUVj9xVFI
-	F89tht3HBJK4VmPMnSXi8CMtyEmwX2hI2cyF1XDHIh0WFXNwsQ1+G8LBoWx1TA==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v3 21/21] phy: cadence-torrent: allow forcing a PHY
- re-configuration
-Date: Mon, 21 Dec 2026 18:53:51 +0100
-Message-ID: <sCwBGuwJRw2lwIhtKVr5hw@bootlin.com>
-In-Reply-To: <sashiko-outbox-261937@kernel.org>
-References:
- <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-21-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261937@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 1A5FF1F000DA;
+	Mon, 21 Dec 2026 17:54:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797875646;
+	bh=oJQsrGywEaxlYdbPcycl0+Qnhu2l4pVsGqzzvSmRd+Q=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=O7kazN95Gul/pooJvUUMCXSuNZ6gMQ3aIl2Oa8lr7+DwFPbJfh9fUkedyTIFaLbvd
+	 s2Te/AMDtVVcfaCf0BiPnkJdS2Bum113HEkGsd2D6gmMJEo9Mv/58/pV/k3WJnkIss
+	 CKuJ70LyHZHPfEa8b5xXWCe0scPXiPgnA7JEExUgbELgBltT1aw2MnZLduuYG0Xrz9
+	 r575IjKl+62hM9XoKqIw/N6hHTH77YOQ9XomVkR/vbgDsOfuDtGogAJdgJCyfzVq9g
+	 FD06Cxqo3RrpcY2UuFk2wlQtt19nbbzyJLUJZueMR4TLznuWNp1hAnELye8jJOXDQ7
+	 u3KAo96XH/79A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9EAD2563D5;
+	Mon, 21 Dec 2026 17:54:04 +0000 (UTC)
+From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
+Subject: [PATCH v2 0/4] drm/panel: Dedicated driver for the LG
+ LH500WX1-SD03
+Date: Tue, 22 Dec 2026 00:54:03 +0700
+Message-Id: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,91 +84,129 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33Nyw6CMBCF4VdpZs2YdgIirHwPw6LWAcaUS1pED
+ OHdDbh3eZI/31khchCOUKoVAs8SZeihVJQocK3tG0Z5QKmANJ0NkUbfoG8zrd+LwdH27LFgTi8
+ 1O9I2hUTBGLiW5TBv1W/H1/3JbtqhvWglTkP4HKez2bt//mxQI6c2y02RU17ra9NZ8Sc3dFBt2
+ /YFdFSmH8QAAAA=
+X-Change-ID: 20261220-lg-lh500wx1-panel-9ee48fec20a4
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Thierry Reding <thierry.reding@gmail.com>, Sam Ravnborg <sam@ravnborg.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Svyatoslav Ryhel <clamor95@gmail.com>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ Alexandre Hamamdjian <azkali.limited@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797875643; l=4194;
+ i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
+ bh=TgSN1KU4PEX1GCeQddZzwFkZE1sntfXgZba3f3fmo54=;
+ b=rviUbY61WcAK+kaa3nif0NCU3JlLr3IK8wDdbdIFVIQ4T2xKNUjdVx8OB4L+oSVNMefleUrwd
+ wYFSSClESSiB4n/y9WCf7GHbysKWV9EH/idzCXck8VzPnsbT053Ifu/
+X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
+ pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
+X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
+ auth_id=774
+X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Reply-To: azkali.limited@gmail.com
 
-On Thursday, December 10, 2026 at 8:38=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] phy: cadence-torrent: force_reconfigure omits APB/CDB and WIZ
->   reset
-> --
->=20
-> commit 15b9641c81fa8a1dcb9bcfa997ed410743ec4439
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: allow forcing a PHY re-configuration
->=20
-> This commit adds a force_reconfigure module parameter to
-> phy-cadence-torrent so cdns_torrent_phy_probe() ignores the
-> already-configured state and runs the configuration path even when the
-> bootloader has already configured the PHY.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index fb5bacdda3afa..984d89b34df57 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
->=20
-> [ ... ]
->=20
-> > @@ -5132,7 +5137,12 @@ static int cdns_torrent_phy_probe(struct platfor=
-m_device *pdev)
-> >  	if (ret)
-> >  		goto cleanup;
-> > =20
-> > -	tp_data->already_configured =3D tp_is_already_configured(tp_data);
-> > +	/* When forced, ignore a configuration left by the bootloader and alw=
-ays
-> > +	 * re-configure the PHY from scratch.
-> > +	 */
-> > +	if (!tp_force_reconfigure)
-> > +		tp_data->already_configured =3D tp_is_already_configured(tp_data);
-> > +
-> >  	if (!tp_data->already_configured) {
-> >  		bool ref_clk_changed =3D false;
-> > =20
->=20
-> [Severity: Medium]
-> Does forcing already_configured to false actually reset the CDB registers
-> back to hardware defaults?
->=20
-> When tp_force_reconfigure is set, cdns_torrent_phy_probe() asserts lnk_rst
-> and phy_rst before tp_configure_links(), without pulsing apb_rst.  Those
-> resets do not clear the CDB register bank (tp_phy_off() asserts both and
-> tp_phy_on() deasserts them without reprogramming CDB registers).
+The LG LH500WX1-SD03 of the NVIDIA SHIELD Portable (roth) is currently
+handled by panel-simple, which only works while the bootloader setup
+lasts: after a reset or power cycle the picture is smeared.
 
-Indeed, the APB reset will be pulsed in v4 to clear the CDB register bank.
-=20
-> tp_configure_links() relies on power-on defaults and skips registers not
-> used by the target setup, such as unmatched lane registers in
-> tp_find_cfg_write_lanes_reg() and unused PLLs.  If the bootloader program=
-med
-> a different protocol or PLL mapping, stale values remain in those registe=
-rs.
+This follows the same approach as the LG LD070WX3-SL01 (88a18859791e,
+02349a513683): a dedicated binding with both supplies, a driver with the
+downstream init sequence, and the 2.8 V rail handed to the panel instead
+of staying always-on.
 
-That is correct. If the APB reset is not provided in the device tree and the
-bootloader programmed a different protocol, this approach will not work. It
-only works when the bootloader has programmed the same registers, or a subs=
-et
-of them.
-=20
-> On TI K3 platforms, drivers/phy/ti/phy-j721e-wiz.c:wiz_probe() also checks
-> P_ENABLE and P_ENABLE_FORCE independently and skips wiz_init() (including
-> the por_en reset and lane mode setup), so force_reconfigure leaves the
-> parent WIZ wrapper unreset as well.
+Note on complementary drm/tegra fix: switching .clock to the 60 Hz
+timing expression (66347 kHz) lowers Tegra DSI plld from 402 MHz to
+399 MHz. Below 400 MHz, drivers/gpu/drm/tegra/{dsi.c,mipi-phy.c} hits
+integer-ns rounding and a T_CLK-PRE bug (8 ns instead of 8 * UI), causing
+DSI_TIMING_FIELD() to underflow to 0xff and time out (-110) during init.
+A complementary standalone patch ("drm/tegra: dsi: Compute D-PHY timings
+in picoseconds and fix T_CLK-PRE") has been submitted separately [1]
+to fix this in drm/tegra.
 
-This should not be an issue. Again, this option is mainly intended for
-debugging purposes, and in that context the WIZ wrapper is expected to rema=
-in
-in its bootloader-configured state.
+Tested on an NVIDIA SHIELD Portable across boot and DPMS off/on cycles
+together with the drm/tegra D-PHY timing fix. Patches 3 and 4 are for the
+Tegra tree.
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+I wrote the driver and DT changes. An AI assistant was used for code
+review, to help finalize the simple-framebuffer node, to draft the cover
+letter and commit messages, and to run the builds, DT checks, and
+on-device tests.
 
+[1] https://patch.msgid.link/20261222-tegra-dsi-dphy-ps-v1-1-8b21cb036ae1@gmail.com
+
+Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+---
+Changes in v2:
+- Driver: drop top comment, <linux/mod_devicetable.h>, bpc = 8,
+  mipi_dsi_set_drvdata(), and manual remove() callback.
+- Driver: switch to devm_drm_panel_add() and devm_mipi_dsi_attach().
+- Driver: request reset GPIO with GPIOD_OUT_LOW in probe() and pulse it
+  with gpiod_set_value_cansleep() in prepare().
+- Driver: express .clock as (720 + 12 + 4 + 112) * (1280 + 8 + 4 + 12) *
+  60 / 1000 (requires the complementary drm/tegra D-PHY timing fix).
+- Driver: keep MIPI_DSI_MODE_LPM unset — tested on hardware, enabling LPM
+  leaves the panel blank (with backlight on) and triggers -110 on
+  SET_DISPLAY_OFF.
+- DTS: squash v1 patches 3 and 4 into a single patch.
+- DTS: add a simple-framebuffer node and reserved-memory region for
+  smooth bootloader-to-DRM handoff.
+- Link to v1: https://patch.msgid.link/20261220-lg-lh500wx1-panel-v1-0-e4a5719727f0@gmail.com
+
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Alexandre Hamamdjian <azkali.limited@gmail.com>
+To: Thierry Reding <thierry.reding@gmail.com>
+To: Sam Ravnborg <sam@ravnborg.org>
+To: Thierry Reding <thierry.reding@kernel.org>
+To: Jonathan Hunter <jonathanh@nvidia.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-tegra@vger.kernel.org
+
+---
+Alexandre Hamamdjian (4):
+      dt-bindings: display: panel: Document LG LH500WX1-SD03 properly
+      drm/panel: Add LG LH500WX1-SD03 panel driver
+      ARM: tegra: roth: Add panel reset GPIO and power supplies
+      ARM: tegra: roth: Add simple-framebuffer node
+
+ .../bindings/display/panel/lg,lh500wx1-sd03.yaml   |  66 ++++++
+ .../bindings/display/panel/panel-simple-dsi.yaml   |   2 -
+ arch/arm/boot/dts/nvidia/tegra114-roth.dts         |  42 +++-
+ drivers/gpu/drm/panel/Kconfig                      |  12 ++
+ drivers/gpu/drm/panel/Makefile                     |   1 +
+ drivers/gpu/drm/panel/panel-lg-lh500wx1-sd03.c     | 223 +++++++++++++++++++++
+ drivers/gpu/drm/panel/panel-simple.c               |  31 ---
+ 7 files changed, 340 insertions(+), 37 deletions(-)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261220-lg-lh500wx1-panel-9ee48fec20a4
+
+Best regards,
+--  
+Alexandre Hamamdjian <azkali.limited@gmail.com>
 
 
