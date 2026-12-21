@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797853667;
-	b=S4QLOItsfQMqaAXMSwFLWUpwipVScUZPuZcFPMsvAzor4eV2D5yg/nHjdTrhCjViDfr1
-	 ymua4KMBDKgkh4V3ie8zTNyaGkOdsfNrI8+AjUXDoFVWJgJ5UgE7eGX5FD3dtrfIypAxo
-	 rjfkR18BIjMLxhMkdZQc+eiyHq3furjXQLhys75f5wN2tOmgD8bfJoo0eU/0oNnKrrn/6
-	 pcqrwLHdtTqDohXQd9dXfcqd88cUJXHjVrfUYK2cyNPUGQCiC7wVXmy19ge0tGDh0CK6M
-	 cRp71DEqtkJzUfQD/kR1Xupo7aZ5MIBTTu+45TaXZ6TjlMLnhL0sGipy/2e9F1Ngn3w==
+	t=1797853776;
+	b=VDUQMIHbI83/wK7KznrpnoRO45NMZV+NBCj4v+ahFjbaFJU6fB8+09yUV4zoqiPlQNc4
+	 FcNIbXWQDhrjxr/ZdiQc0+Lc4aTcvMVSM350ncSTDFxhuSPdmNANIksMaIJLE5FgdaiXG
+	 o1GuNNWwHUhaM89Tg26DcQA10PdejNHo++Yb2cX3n0YIrKyJ5Wf+DcLqm4vRy4wLC/ZJg
+	 f3aicZutEoEYMRiy2wEUf9eA1Tjwri64i9jx5z1SGnXsSlBlC4sugl0xm9XRyG2hO0nGI
+	 TW0tVQbjCUichL0ZcPkh7Xk7PQKAx9JTZEMLtf0qre/aKw5Z0HgYJmm3Y6YyRFuhGiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797853776;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=RRf0IbRv9BmsJfpQTAKvMorrxKQe7XMgDV151PRtfvA=;
-	b=lGRu/9htiOaic3zny8zix+ePlhOnJRPYv5eH9PlNhsTaHFy1tKOv+Onhe2I68KM7z1VA
-	 SzMyWlh6dgTx6X//D0SIkeWFow03CtS/tGwG6Yrqtncmk+JjUb0zlsfnBcJknI7WlyrF+
-	 E5EyG+6wwO93AQTPQQ/ybZWZQzJB+X0QKq9ZE2z6Mk6r0sZ1yd13ZHgW4Qul7yPl0qMfk
-	 3FUBGaH6FHhSbasw2eZQ1gEV6nDF+71tbMmrFbWpqKWoC1f2ij6q36BQfPK7xTv84ZZdl
-	 5TxJGsGJjvgMUaxYJUDI2ui2rkbnVAQUFnN7Wokw+AMWXtoYoQjK2T5rdPWjIIFOReA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=plzblgdtNHBAxGFGJfx/yTFEHEC7j9heKuwnVVgJe/g=;
+	b=yTgzJrbEwggk7j8fzd/eCnGjHYiU5FO2rIhAhL20TtpESdkNbpNazDchf8EMyPGsbvVm
+	 PrHbDbYPpMb+VyvuhiIssj0g1yTd4urKa1UpYdZfMD5j+llaytQB5uVLGrCDz+HsLdCEg
+	 /5RzFFVQ8gS2uzgdL7mtUyNMfxe6ZqzTlBHvD7WDYz9XTDRleC9THJdw7lC2FhGYZgaXK
+	 aIp9koaoIhSRbV4os839cafrjRAqm81JevmD8diL0d/1JZ5jrhHCKnTq9G7fTP8jLDeG8
+	 Pp+wb6dZQTsLzTVCDblwV+DtU4wly8fVVYS8HgGe15WHfGdMu35HP1f+AhnS6cIhNyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7aqmFi0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XozI/zUW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 374F7606A31A;
-	Mon, 21 Dec 2026 11:47:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51873606A335;
+	Mon, 21 Dec 2026 11:49:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7aqmFi0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4EE1F000D9;
-	Mon, 21 Dec 2026 11:47:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XozI/zUW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DFC31F000DA;
+	Mon, 21 Dec 2026 11:49:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797853666;
-	bh=RRf0IbRv9BmsJfpQTAKvMorrxKQe7XMgDV151PRtfvA=;
+	s=k20260515; t=1797853776;
+	bh=plzblgdtNHBAxGFGJfx/yTFEHEC7j9heKuwnVVgJe/g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R7aqmFi0vl9uz+cn+k6bz8A1SxLrhYi8gV0hjXpCeUakN1eRBEnsDg2z0Zn9UcU2L
-	 uwFh7DMb2sKJB8sTypiVzNBIAzSbqHyrOzB6qw/ccP0qenVNqtcLw3NfLXJ1yJ/pTN
-	 SGpRVbhwU9iumPnWsO6v015HKQcTwi54mVLE1y5GrrcmFKCaGstUkObypkTM2ywhtB
-	 1wDt3j4P1f+gZohQAJbCQ8togrrWLDe+t2oEvclAGzsyJpByZXvpZqsCjUeny4QjQ/
-	 gwen22Ny2hemm2cUF6oWJwAdDJbdaZVEc6i6qzirMx7QFFt+32rvZo4/hojIOsGTKk
-	 FefeKQOgsb8nA==
-Date: Mon, 21 Dec 2026 12:47:43 +0100
+	b=XozI/zUWjoxQNqn6TkR5pfnHZP2CM2Bx4q56clKrblEFd1Gw4SgxDtYVrC72O3bOD
+	 5M+1qEoj7L8NBEOoIw3BEChpahyJ/l3satg4VNep7yNU0SSrDQLBfRm7CT9IOVwfQI
+	 u7QRqKfamGUlJ5vIlN3vJBSW2763ydBKSdpegz4P2HWOzcju3RnxiDmRE4v7pMVQO0
+	 KBsAso/29wXdIx/anxrtDEXTIZyO12OPj6ZcbHoAoOwX5p7K81NIQYAXxv8JW6Sgir
+	 gtNquVbLWu3Ph5XCHjfqe/y9SJu2S7JG7u2Htx49oD3U2aNoOemzM1rb0OZgmzBOSd
+	 fBcE0xxxtmvxw==
+Date: Mon, 21 Dec 2026 12:49:33 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Michiel van Beers <michielvanbeers@gmail.com>
-Cc: Andreas Kemnade <andreas@kemnade.info>, 
-	Michiel van Beers via B4 Relay <devnull+michielvanbeers.gmail.com@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-	linux-doc@vger.kernel.org, Pablo Mazzini <pmazzini@gmail.com>
-Subject: Re: [PATCH v3 1/3] regulator: dt-bindings: Add Maxim MAX17135
-Message-ID: <20261221-determined-elusive-smilodon-b91bcb@quoll>
-References: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
- <20261218-max17135-v3-1-812e15abee9d@gmail.com>
- <20261218162238.765007e8@kemnade.info>
- <CALcvxfH0sdgeO5ODYqEDD_V7W60CR5==WAmE0U6yYV28ksLU5w@mail.gmail.com>
+To: Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, linux-clk@vger.kernel.org, 
+	Rob Herring <robh@kernel.org>, Richard Cochran <richardcochran@gmail.com>, 
+	Stephen Boyd <sboyd@kernel.org>, devicetree@vger.kernel.org, 
+	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+	Imran Shaik <imran.shaik@oss.qualcomm.com>, Abel Vesa <abelvesa@kernel.org>, netdev@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	Ajit Pandey <ajit.pandey@oss.qualcomm.com>, Brian Masney <bmasney+clk@redhat.com>, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 01/14] dt-bindings: clock: qcom: Add PDM GP_MN clock
+ divider
+Message-ID: <20261221-wonderful-gorgeous-buffalo-b4eeaf@quoll>
+References: <20261221-b4-pdm_clk_gp_mnd_v2-v4-0-48b583f54dd6@oss.qualcomm.com>
+ <20261221-b4-pdm_clk_gp_mnd_v2-v4-1-48b583f54dd6@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,23 +68,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <CALcvxfH0sdgeO5ODYqEDD_V7W60CR5==WAmE0U6yYV28ksLU5w@mail.gmail.com>
+In-Reply-To: <20261221-b4-pdm_clk_gp_mnd_v2-v4-1-48b583f54dd6@oss.qualcomm.com>
 
-On Fri, Dec 18, 2026 at 08:12:50PM +0100, Michiel van Beers wrote:
-> On Fri, Dec 18, 2026 at 4:22=E2=80=AFPM Andreas Kemnade <andreas@kemnade.=
-info> wrote:
-> > it is hardwired internally, what about just adding .desc.supply_name
-> > to the driver?
->=20
-> max17135_vcom_desc in patch 2 has .supply_name =3D "vposneg". My board
-> names the rails "epd_vposneg" and "epd_vcom", so the lookup by name
-> fails and vcom gets the dummy regulator as its supply, without an
-> error.
 
-I still don't get why do you need to express internal supply
-dependencies. I don't see DTS, so tricky to judge overall usage of it.
+On Mon, 21 Dec 2026 11:44:59 +0530, Taniya Das wrote:
+> Add device tree bindings for the Qualcomm Peripheral Web's PDM GP_MN
+> clock divider. The hardware generates a fractional output frequency
+> from a fixed input clock (typically TCXO4) using the relation
+> Fout = Fin * (M / N), with duty cycle controlled by a separate D
+> register. The clock output is routed over a gpio controlled pin.
+> 
+> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
+> ---
+>  .../bindings/clock/qcom,sc7280-gp-mnd.yaml         | 96 ++++++++++++++++++++++
+>  1 file changed, 96 insertions(+)
+> 
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
