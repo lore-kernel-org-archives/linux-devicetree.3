@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797886197;
-	b=SeG/1eKly1fkMTEVmns4miYuDaozxC4luqXxyoKPp0nMBK4yy1r2J1OIfup/cyL7m0XF
-	 WwIbh8Skl8f1HYbHUxKaG4b97c5sOiuM9IWG4gvpU2qTsIcMgyPk2csTPjWlhA5cnuln2
-	 maVBI1LNKj1pWtRcoUq1Wy4rO3Bt2miSbhM/23fQdGHpSGDrvGH3X/JlQDMRnf5nik9i4
-	 inm9NiyPdGbxV4l3N58mvm8jp9xCWtzhHkeoIxoHEu97hIyAXEGN0MGOy6eMPFRZEvx66
-	 S2bx3in6pr8KNTdCxCg122H1EnqlzZmWaUqIdnq/QaWMm+ATZ1duK9b6Fse/Nbvopag==
+	t=1797886270;
+	b=AeehWxZjz79nwwNMazqUWUXmYG1ia1hb7KLdZQo7pYur/rBHLgifFzKG+bOR4xzEe3Ne
+	 zLSmjvDnRWe65FhHuz62LnrXtSdpCOHYWjVoj4y73mJ8W8bLqt1ncI1EF7DRwE1VCC6vv
+	 AdtZiUacTCS4NtsQ7w9ehK4HMjfS+Zpc0VEz/P01Pai3nf1mcVKOiJk3Rdv7YfKcX1cFl
+	 nI4/wQeOdZNcqsNW1pZylIcixjAmmlD3vVmznwP3lgz42tlQlWsaq1HjaSzTPbYDkmn4B
+	 fDT8/MaokOMNQBTcB4VIppOQzNFDxdvXu/xQC/fbGURB0GBKev8uExZP7jGzM4CmNCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797886197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797886270;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=meE0o1vgOfto7YfKRtHlGMwmTPUJkWuKcQxV+oKWeL4=;
-	b=o3mivXlvc7WM+JippzAxw06dqxY5QkxWm910oEZ2KYcjCfdYer77QDZTU3Npzn+U+xDZ
-	 F1+etB8qOt0xECa0qR3DO7wfXPLbhEd3Oqlu1QC2rerVoaUEhLrqXV+v9zdNGjuSh6uVQ
-	 RRsCM8ATq/iBP1qWgWB5r7s9t91ALYtZPMmefmcfeA/fGDLelwd3qNbnTB74CXMu6XIY1
-	 iTEg4jwAlh2YQGK6UGGJZOTk88VAX4bSv0PmxaC9Q7N7yMkp6mccLM0TZtmVoL7klMfMz
-	 lk/dsz/Ct6M+a8APzLMXtbSZEmKGgSNjxZCz3N6XGFcLPdE3VEzmmK+TKxFGwhJJgzQ==
+	bh=9MuwzN+mcBpoeLREf9Ls4e24SDtT1O/66guRM6v/G9A=;
+	b=k3WDGNZABNauip55vIA03xTKEWWBpWnK+PNHYFWyMirT+tClaeuAHQu2FirUvZF4K4xn
+	 AWEFTVfpNSrw6MRsAqXesF8SF+n83t4XvMm5omY+L9aUYHjrTachfyS7rcvxS0hM/X/M0
+	 p1CYidd3+YhssHKWEks1zBt8pcWPT5WM01TvUnZHNld7ez5ZkGTAePDEE7jpCtxS3H9sn
+	 cosutG09klxTMZG+HMGLvRIYcZugKWNZyU2JUDS1KNCtDZxtDa92UWWsgxjNT/32maHeN
+	 f/yFcjYTH9n5xYjswjNh3bnAaeajHObqbuDW7o9FZg3TwMgF889rkcbot1Pb1f0sdiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3oElJdg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJO5k6x9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AFD1606A31A
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 20:49:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D9B4606A31A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 20:51:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3oElJdg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D88131F000D9;
-	Mon, 21 Dec 2026 20:49:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJO5k6x9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D51971F000D9;
+	Mon, 21 Dec 2026 20:51:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797886197;
-	bh=meE0o1vgOfto7YfKRtHlGMwmTPUJkWuKcQxV+oKWeL4=;
+	s=k20260515; t=1797886270;
+	bh=9MuwzN+mcBpoeLREf9Ls4e24SDtT1O/66guRM6v/G9A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=a3oElJdga0fFTeRNlicGALwUv8jpFnNKJQcwQqNwnXjpe/ZkOwkn1V9s5Bl5g86iq
-	 mNKfaA+4tF6MjqyJKRIqDUyIm6FlyIabUANFiUoCWhPhoT8IXNiiMtAgpnetBwIbyg
-	 QnTISrURIkfzcoFw2K44wu/5DUTkFJ4mQ3rJ7eV4jgv7LErVh4h6NsuSHpPD/Ipe5j
-	 0HJ4u4P7RI0RugPj6cXC4u+iNj0AlFe5OnAdqCuGriaXpKrkzWnNZLVKTo8PIiGxZZ
-	 B6ucdbiFLo1qSqibp9maEZfrowkBKYyASeCkRYV3ETk979Xy831Rx4bv3DbW9NL2z4
-	 xFKz3NyvLebIQ==
-Message-ID: <sashiko-outbox-283301@kernel.org>
+	b=JJO5k6x9+NqkHXAjMiQuVSDVQ2TP655vbRp4zLSH/fDnNxUoauKpdfa7W9rqK+bA0
+	 trNZX1EAQ3AN3IXn7P+nk92+e2hYSCONWbCzw/uSAXJbUgl6CSH+O7gechihXQoBQw
+	 ywR9mvh5UwtkGq7NnosCTT5sz4O6BsRmVT5Pc4zXogtWa+5SabBsmAJaDd0LpW9r72
+	 7y8AbvUdk5jbPy/gmv0olwiA6OO4kFKy+JxM1SopaJlCQE/zUS3kqRPSmosx3Fr2mt
+	 2CCjewYDa9yModGKILLVB/Bj8nG9d/KkObbYom3XlzadoaR4g/lvH4SW/a1cs2AIDm
+	 xHTKrjCV9f0mw==
+Message-ID: <sashiko-outbox-283304@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/4] ARM: tegra: roth: Add simple-framebuffer node
+Subject: Re: [PATCH v4 5/5] arm64: dts: exynos: Add initial support for
+ Samsung Galaxy Watch FE
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexandre Hamamdjian" <azkali.limited@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222-lg-lh500wx1-panel-v2-4-6d3c57df97a5@gmail.com>
-References: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com>
- <20261222-lg-lh500wx1-panel-v2-4-6d3c57df97a5@gmail.com>
+To: "Aiden Isik" <aidenisik@member.fsf.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261221-for-next-lucky7-v4-5-53db140646c2@member.fsf.org>
+References: <20261221-for-next-lucky7-v4-0-53db140646c2@member.fsf.org>
+ <20261221-for-next-lucky7-v4-5-53db140646c2@member.fsf.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,120 +61,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 20:49:56 +0000
+Date: Mon, 21 Dec 2026 20:51:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] ARM: tegra: non-page-aligned framebuffer_reserved causes WB/WC
-  alias
-- [High] ARM: tegra: clk-tegra114 reparents DISP1 before simpledrm
-  probes
-- [Low] ARM: tegra: redundant reg and memory-region triggers boot
-  warnings
+- [Medium] arm64: dts: exynos: 4K-aligned framebuffer no-map breaks
+  16K/64K ioremap
+- [Low] arm64: dts: exynos: non-generic misc-rmem node names in
+  reserved-memory
 --
 
-commit 566cbe65ad79a6f8602020f3c6c59c78fcaeeee9
-Author: Alexandre Hamamdjian <azkali.limited@gmail.com>
+commit df0d6a756847ffc38290d51cb0ca71ef4a67fb3f
+Author: Aiden Isik <aidenisik@member.fsf.org>
 
-ARM: tegra: roth: Add simple-framebuffer node
+arm64: dts: exynos: Add initial support for Samsung Galaxy Watch FE
 
-This commit adds a simple-framebuffer node under chosen and a matching
-no-map reserved-memory region for the bootloader-initialized 720x1280
-framebuffer on NVIDIA SHIELD (tegra114-roth).
+This commit adds initial device tree support for the Samsung Galaxy
+Watch FE (Exynos5515), describing its memory layout, reserved-memory
+regions, and bootloader simple-framebuffer.
 
-> diff --git a/arch/arm/boot/dts/nvidia/tegra114-roth.dts b/arch/arm/boot/d=
-ts/nvidia/tegra114-roth.dts
-> index dcae5bc66911c..12ae1a658d426 100644
-> --- a/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-> +++ b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-> @@ -9,11 +9,33 @@ / {
->  	compatible =3D "nvidia,roth", "nvidia,tegra114";
-> =20
->  	chosen {
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <1>;
-> +		ranges;
+> diff --git a/arch/arm64/boot/dts/exynos/exynos5515-lucky7.dts b/arch/arm6=
+4/boot/dts/exynos/exynos5515-lucky7.dts
+> new file mode 100644
+> index 0000000000000..0193a5d99f5c2
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/exynos/exynos5515-lucky7.dts
+> @@ -0,0 +1,215 @@
 
 [ ... ]
 
-> +		framebuffer@ace23000 {
-> +			compatible =3D "simple-framebuffer";
-> +			reg =3D <0xace23000 0x713400>;
-> +			memory-region =3D <&framebuffer_reserved>;
-
-[Severity: Low]
-Should both reg and memory-region be present on framebuffer@ace23000?
-
-Both simpledrm (simplefb_get_memory_of()) and simplefb
-(simplefb_parse_dt()) ignore reg when memory-region is set and log a
-boot warning ('preferring "memory-region" over "reg" property').
-
-Dropping reg along with the @ace23000 unit-address and the
-#address-cells/#size-cells/ranges properties on chosen (or dropping
-memory-region) would avoid the warning and duplicated address/size.
-
-[ ... ]
-
-> +			clocks =3D <&tegra_car TEGRA114_CLK_DISP1>,
-> +				 <&tegra_car TEGRA114_CLK_DSIA>,
-> +				 <&tegra_car TEGRA114_CLK_DSIALP>,
-> +				 <&tegra_car TEGRA114_CLK_PLL_D_OUT0>;
-
-[Severity: High]
-Does clk-tegra114 reparent TEGRA114_CLK_DISP1 before simpledrm probes?
-
-drivers/clk/tegra/clk-tegra114.c still lists { TEGRA114_CLK_DISP1,
-TEGRA114_CLK_PLL_P, 0, 0 } in init_table[], which
-tegra_clocks_apply_init_table() applies at arch_initcall.
-
-Because tegra_clk_disp1 has no CLK_SET_PARENT_GATE, clk_set_parent()
-immediately switches CLK_SOURCE_DISP1 from PLL_D_OUT0 to PLL_P while
-DC0 is scanning out to DSIA, desynchronizing the pixel clock from the
-DSI bit clock.
-
-Commit cb98598e68aa ("clk: tegra20/30: Don't pre-initialize displays
-parent clock") removed DISP1 pre-initialization on Tegra20/30; removing
-the TEGRA114_CLK_DISP1 entry from init_table[] in clk-tegra114.c would
-keep the bootloader display active until tegra-drm takes over.
-
-[ ... ]
-
-> @@ -33,6 +55,17 @@ memory@80000000 {
->  		reg =3D <0x80000000 0x79600000>;
->  	};
-> =20
 > +	reserved-memory {
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <1>;
 > +		ranges;
+> +		#address-cells =3D <2>;
+> +		#size-cells =3D <1>;
 > +
-> +		framebuffer_reserved: framebuffer@ace23000 {
-> +			reg =3D <0xace23000 0x713400>;
+> +		/*
+> +		 * Some of these misc-rmem regions belong to memory-mapped
+> +		 * devices, and will be assigned to drivers as support
+> +		 * is added.
+> +		 *
+> +		 * Other regions belong to the TrustZone firmware and should
+> +		 * never be touched.
+> +		 */
+> +		misc-rmem@87000000 {
+> +			reg =3D <0x0 0x87000000 0x200000>;
 > +			no-map;
 > +		};
-> +	};
 
-[Severity: High]
-Does the non-page-aligned size 0x713400 create a WB/WC attribute alias
-on physical page 0xad536000?
+[Severity: Low]
+Should the 30 misc-rmem@<addr> child nodes under reserved-memory use the
+generic memory@<addr> node name instead?  Devicetree guidelines expect
+generic node names, and other Exynos DTS files (such as
+exynos850-e850-96.dts) use memory@<addr> for reserved-memory regions.
 
-early_init_dt_reserve_memory() passes 0x713400 unaligned to
-memblock_mark_nomap(), splitting page 0xad536000..0xad536fff at
-0xad536400.  map_lowmem() then rounds 0xad536400 down to PFN 0xad536
-and maps the full page into the kernel linear map as MT_MEMORY_RW.
+[ ... ]
 
-When simpledrm or simplefb calls ioremap_wc(), __arm_ioremap_pfn_caller()
-rounds 0x713400 up to 0x714000 and only checks memblock_is_map_memory()
-on the starting PFN 0xace23, mapping tail page 0xad536000 as
-MT_DEVICE_WC and risking silent corruption under ARMv7 coherency rules.
+> +		framebuffer@9e0cf000 {
+> +			/*
+> +			 * Reserve up to the end of the final page of the
+> +			 * framebuffer region, to prevent memory aliasing.
+> +			 *
+> +			 * size: align((396 * 396 * 4), 0x1000)
+> +			 */
+> +			reg =3D <0x0 0x9e0cf000 0x9a000>;
+> +			no-map;
+> +		};
 
-In addition, bytes 0xad536400..0xad536fff remain unreserved System RAM
-in memblock and, under CONFIG_FB_SIMPLE, fb_io_mmap() rounds up to
-0x714 pages and maps them read/write into userspace via /dev/fb0.
+[Severity: Medium]
+Does this 4 KiB-aligned no-map reservation break the bootloader
+framebuffer on 16 KiB and 64 KiB page kernels?
 
-Page-aligning the framebuffer size (for example to 0x714000) would
-avoid splitting the tail page.
+early_init_dt_reserve_memory() marks only [0x9e0cf000, 0x9e169000) as
+no-map, leaving the preceding RAM up to 0x9e0cf000 mapped.  When
+simpledrm_device_create() calls devm_ioremap_wc() on 0x9e0cf000, arm64's
+__ioremap_prot() checks pfn_is_map_memory(__phys_to_pfn(0x9e0cf000)).
+
+On CONFIG_ARM64_16K_PAGES or CONFIG_ARM64_64K_PAGES, that pfn rounds
+down to 0x9e0cc000 or 0x9e0c0000 inside mappable RAM.  __ioremap_prot()
+then triggers WARN_ONCE("ioremap attempted on RAM pfn") and returns
+NULL, causing simpledrm probe to fail with -ENOMEM.
+
+Aligning the reserved-memory no-map region to 64 KiB (for example,
+0x9e0c0000 with size 0xb0000) while keeping chosen/framebuffer@9e0cf000
+at 0x9e0cf000 avoids this across all arm64 page sizes.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-lg-lh500wx=
-1-panel-v2-0-6d3c57df97a5@gmail.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-for-next-l=
+ucky7-v4-0-53db140646c2@member.fsf.org?part=3D5
