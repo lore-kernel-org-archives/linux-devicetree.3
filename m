@@ -1,78 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869499;
-	b=x8ZO5VvCkKI/cH05wJjEqOfJBHPHI27I2JC8/NpXvVhT+cD7VzW8fsT3OzZUDxiaIkBW
-	 NI8OSkHTNZbXtWlCK9wc6CCJ3vKXQcsksk+/IR9YxnCmlt/aCCrlybgxrHqNLGguLiRVo
-	 wom5GDbyDRvlzMkM+9/zOZrLdZTDm+Loavk0z77sTQrpxGIsNDAyj3YpT+HeaGNAbgzPG
-	 FsKbPBNO965UZcufOZ+Mm1HzF77JamZ9ZU+ZepGdHIaphXI6NcGsotIM+LppKASEgpHsB
-	 keQRaavZy/fv7TveVrYpKro+9YKHueyIiO5hOrQJ2dcBNMxOpDa7tOVrdoDfGvefLRw==
+	t=1797869823;
+	b=hXxwZyhbxVpyfnxxlO3ecMTh9HSzG4H4E0/3MvHKfZtr5ly+lLXbYW+gijrzNYOXtYdE
+	 4EBZANJj1A5Vm6RTCAO5/sGtoCgSfRCugCCvdnUrIBVZoswzHN7rEyvHnz8EkOoBPuhae
+	 EH8Ljtpj4LphN90NH8Y0+7U+r5Vbji7oZBasL4jdTtsIhF4YZ9/ybRKgdssN3fyrVB8Rj
+	 QqgiGOqnL7D/Xlvf3C5YD7OmxzB56hxh+D9SeAcOt+ZVU1ds1Q77eE7n6RkfkyyYISCAp
+	 d2NpwpAWEusz7SU+F2xsVHMkVJNBeIuej1Hu3zzZEUC3J0fbYsDYwBARhhhhs55QA6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869499;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=TazQOIyTGMk1B5Xj629SmQMoioh9cNRn9yUm39uLngI=;
-	b=oSzp4OVWTlzBiVido8r+D4cszi7V3VWHaJsqxKNt06OMziYFKzdR5329wEwt/H1Vx1C/
-	 NB4IOSO2uUl97Gn2zksbWUx/ugUDc1UQe3ux0iIOeEPbL2Rzu/DWNWokvkagGRH20cKSW
-	 jQbZM+Q19AAPg6tq7Ody4o3vXqxu603j4Fuoj9v7izVpULG5i1LO2CEiXPS4ilCmeXG7T
-	 urVDqjQECx9MGdDg54s9j3/KyIMW5P/LUEERW3hzAJfgzinOQ/+IHKe33HfN8GvWWNdX6
-	 H7ZhF0CblTlgSpWiAyxTdSRhnkv0poiHxzFH1WcaIvKozOGvX0U9rIcT2oCUK/4sXFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869823;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+0W1ULkI4hRuzIc1KbqCQ7UeuOo5SXGZrvnLZ6cxMnM=;
+	b=taGMeYE6R0tFoef02VaIEhVSSLM2Asc2iLSla/QR1qHsfPg6elUfpzRAWLBwNKcu+4hx
+	 AcN+XMWl5p27H0T2j9/kgTxC9Wohrd57qAMw6RBIs2aPbp7cVxWxL/bT27V4EhBLyqoVJ
+	 K7mQqsq9t8Pu4yijKqIezrXlJb5qcLCmSalo6owEbbsH2oBoBVIBZ+bF84n+c+5JNol4c
+	 gi/HyDtVFJIwCvSOMQa70L3Nj7obk8QNy99jFo7rv1GLRCV7nzoUUhtI4AIVUXybC00WZ
+	 lyA4Ohda1KmMNTfC4xL5DhjLiYcbFIux5BXwnvEIvbe+vByU05HCtGDjM5xq4ljH56w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WCF+pfua;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5974606A339;
-	Mon, 21 Dec 2026 16:11:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5974606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crFan7aF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F17F606A31A;
+	Mon, 21 Dec 2026 16:17:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WCF+pfua
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2DA0A1576;
-	Mon, 21 Dec 2026 08:11:35 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6AA023F86F;
-	Mon, 21 Dec 2026 08:11:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797869497; bh=56ZS35fM/PzKs4J9tMyLVkUQKaVZWqDzJut0KnNHMZc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=WCF+pfuapUtLUdL+ytFidEf5vPg6tca3g1vi9bmzTlIjswXgHxA/ukNuyXXrNImXp
-	 BtmofsrTS290VvhhPVYSLrNIv3VYcIKawPBUz+iXuSAOUvhWCI103QSH8DBG8WLUft
-	 gmTx71Z6NDYvoYpavUGjrmeOt/FcicSjPvocjQZo=
-Date: Mon, 21 Dec 2026 16:11:35 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	coresight@lists.linaro.org, regressions@lists.linux.dev,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>,
-	linux-pm@vger.kernel.org, Mike Leach <mike.leach@arm.com>,
-	Christian Loehle <christian.loehle@arm.com>,
-	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>,
-	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>,
-	Fabio Estevam <festevam@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
- ETM nodes
-Message-ID: <20261221161135.GS7232@e132581.arm.com>
-References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
- <20261221101846.GO7232@e132581.arm.com>
- <20261221-new-sage-elephant-bdcd20@sudeepholla>
- <20261221115957.GQ7232@e132581.arm.com>
- <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
- <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crFan7aF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D58E1F000DA;
+	Mon, 21 Dec 2026 16:16:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797869823;
+	bh=+0W1ULkI4hRuzIc1KbqCQ7UeuOo5SXGZrvnLZ6cxMnM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=crFan7aFH81a4Ggg6fIn2Izdz8Bzf7b0UkM5YWo8Phk595DTmGqTU/whABmcuxTBB
+	 UpznqH//wtwtcNojcjB53b684JljCAkDcjGC1ag4CrZiM0dnlUth9PX5RrzsCQjgyX
+	 /4/twXtTyWkD/LY+uIFkZTEcmlxZnrzSKPQR+1AdEtTUuC1GFxJgoCdOVqtJc/rNR2
+	 3lmAxFT+4hcyS6cBoIEogqf6TzXTjmGtpBd0z2zenDkuPzSV/Ks+/0jtUuztauTOXx
+	 uuZdD3eompLTVV0fKcFaQkfXm4jUPxnW39asPp3wpH5YISQX5E3kMr+w3vCr7JWxgo
+	 DxGtWPJly8F2w==
+Date: Mon, 21 Dec 2026 21:46:53 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
+Cc: "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Nitin Rawat <nitin.rawat@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	Ziqi Chen <ziqi.chen@oss.qualcomm.com>
+Subject: Re: [PATCH v3 1/3] scsi: ufs: ufs-qcom: Add specified gear support
+ for multi gear scaling
+Message-ID: <aylPABFq3odoEgmT@debian>
+References: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-0-8811e1b91326@oss.qualcomm.com>
+ <20261209-b4-ufs-qcom-multi-gear-scaling-v3-1-8811e1b91326@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,42 +64,47 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261209-b4-ufs-qcom-multi-gear-scaling-v3-1-8811e1b91326@oss.qualcomm.com>
 
-On Mon, Dec 21, 2026 at 03:31:00PM +0100, Dario Binacchi wrote:
-
-[...]
-
-> > Ideally, it should be just power domain needs to be turned on to read
-> > those registers.
+On Wed, Dec 09, 2026 at 12:33:43PM +0530, Giri Prasad Goriparthi wrote:
+> From: Ziqi Chen <ziqi.chen@oss.qualcomm.com>
 > 
-> That matches what I see. The ETM nodes of imx8mp.dtsi have no
-> power-domains property today.
+> The UFS clock frequency and gear speed do not necessarily have a strict
+> one-to-one correspondence on all platforms. Introduce a device tree
+> based configuration interface that allows specifying the HS gear
+> speed for each supported operating frequency via the "opp-level"
+> property in the OPP table. When this property is not configured, the
+> driver falls back to the default frequency-to-gear mapping table.
+> 
+> Signed-off-by: Ziqi Chen <ziqi.chen@oss.qualcomm.com>
+> Signed-off-by: Nitin Rawat <nitin.rawat@oss.qualcomm.com>
+> Signed-off-by: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
 
-Commit 9e8dff8e0978 ("pmdomain: core: Allow a non-CPU device in a
-CPU PM domain to do power on") allows genpd to wake an idle CPU to
-power on a domain it shares with another device. The Linux PSCI
-idle driver uses genpd to coordinate CPU idle states only in
-OS-initiated (OSI) mode.
+Just a minor comment below. With that fixed,
 
-For platform-coordinated (PC) mode, the PSCI specification
-(DEN0022F.b, section 4.2.3.1) states, "In this mode, the PSCI
-implementation is responsible for coordinating power states."
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-I assume the i.MX8MP uses PSCI PC mode. Its DT describes no PSCI
-power domains, so adding the "power-domains" property to the ETM
-nodes alone wouldn't allow genpd to wake CPU0 for the ID read.
+> ---
+>  drivers/ufs/host/ufs-qcom.c | 22 +++++++++++++++++++++-
+>  1 file changed, 21 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+> index 6afb8498b8c2..472cc4e63932 100644
+> --- a/drivers/ufs/host/ufs-qcom.c
+> +++ b/drivers/ufs/host/ufs-qcom.c
+> @@ -2506,7 +2506,7 @@ static unsigned long ufs_qcom_opp_freq_to_clk_freq(struct ufs_hba *hba,
+>  	bool found = false;
+>  
+>  	opp = dev_pm_opp_find_freq_exact_indexed(hba->dev, freq, 0, true);
+> -	if (IS_ERR(opp)) {
+> +	if (IS_ERR_OR_NULL(opp)) {
 
-Given that we're still some way from supporting power domain
-control in PSCI PC mode, we could revert commit 65705b18162b
-("cpuidle: psci: Move initialization a bit earlier in the boot
-sequence"), although this might delay probing on OSI platforms.
-Another option is to use subsys_initcall() only when OSI is
-enabled and device_initcall() otherwise.
+Spurious change?
 
-Can we agree on this? I'd also like to hear Ulf's thoughts.
+- Mani
 
-Thanks,
-Leo
+-- 
+மணிவண்ணன் சதாசிவம்
