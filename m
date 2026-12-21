@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797859644;
-	b=3QatNW2lRsDAUrJ88JKtGPlkzHUo/DWYzDPjbv4Y/CVRCCVznmDuFvG1SBGrsGpISH4o
-	 COxQpo3wbzpASioE7fVfwtnHGZk3rP0DT9j+/+GrPo3uwY6Ei4o1tIOu1gMyvWi8ckumi
-	 POIEfIgNymcszmKttuGQ/HjJpSDdu7Bc9g5hn+tW5NCctHEZAwYH0+km1NrV4h2HMCTh9
-	 yrcJwtOQLKEg0uNnh5GiMM7ZKpWuAu7SjPwosJkN3YeAaMIs49L05GCUJPFj1W/WHUTtA
-	 b5gq35DzzlWgC+zUDbai9XZZUJow/jLygPSdbhxLU4UnWntSbHvWng7yKpHmYRoNfEQ==
+	t=1797859649;
+	b=JjH2cFlzwGbNRqY2vw1LzVYynigl+EiqR4s5X0GWbe1uoAup1myCE+anPARHUF4aGlvL
+	 3sLvb/tYFLVGKCv1b1H6TCqrxvmmvkkzYVEcSsPxOwwwseDCy1hYySiOXTKW8s7HWpgnq
+	 fxNU/x+IvBySnAhrlpZWfDfubUM3R+8f3yG1zxpKAM0AT4sZzRy4fkevINrwXX+2nd7tA
+	 HlNYOzfO6qAKp8mwjLpKt4P8ffgXiRnKkQZCU6PYe3Z+nOgt+5eSQ/f8JncJUWd0o7UYc
+	 5Vof9sEJzWbV8XI42mleui+eShRQsIYSyYPlBB2rG8AW9BWIcXaiUK2N4YDybVouFZg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859649;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LKeSGW9EatrOuf4q3hBQMtNJlNjmvsGA70ca2pkeOVU=;
-	b=dnE9Q3TsfZ6wFykcuJSER96XRmIUOnO0BFG38HLAL+UIP0i9If0Mn3S3safN3HQauJ6F
-	 E6OiX73dAmcLAmogiJpTJb5Y9a6+WvIT9q2AA46Lnpb1guwjUN+v03OxEIrmV/2+US6IU
-	 LdkvXy7qOkWmuSkpr26qz3Ca2nKaGe+rarEZ9HBQNrMSx+2bR36OXG7U24RJlcujOB2nn
-	 zDNwQ8jqgfyLcxhRdwui+3Dh/6CmAxKG8D32+7iKtTMsVRZxwcQbY4xaB244GgudzR2iB
-	 I4npQ6M+sJQXugM6notcCAe5vvcPQoLBPfIMbi6jUWyv3YLnpDJs/n0dQ6VRLxvZh1A==
+	bh=xSHihXzTdn7rgz2BdhoMZ7a6XeXjrXVY6lDxAQS+TSQ=;
+	b=e9bRXuts4kb9g0TDMrRAfe+Dknsl1QL8DRIIGGoMJ7s9RcgnkWNiyIbbnLUrkyh1M55S
+	 Yf2N8tJknaYWdCoWmRbjD/+muVww+faRDQy38WvlXZN8kOve9P7zfLsNTjlGlzt9iraFL
+	 EJzDeHbCXmRTqO6ZrjB9pxFBUJrfCbfbX3sukOKkI8gc1eaNedbzsdpbq/S3g942Gq7Hq
+	 o8WgAoeYsYyKFDHiHcXaKNTW0O+dD8IpYR6JCL0pnuJ64llJof+NXWs5tSPyrh+M4hwYp
+	 X7gjUA5wC+DoYgTzBaeAXzXBqFsbx1sxydKMADQgDA43PavSqzt6UQJOUg9nbOgxyCA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B+eLy1/8";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hu5T/56+";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C64606A684;
-	Mon, 21 Dec 2026 13:27:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B104606A6B9;
+	Mon, 21 Dec 2026 13:27:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+eLy1/8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hu5T/56+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797859644;
-	b=PGPwyWDQIVZapyXXwzH8Vp0RcU//2bucNqaW8LawkzE1c/+f5m6DWL/NN0df5T+p33aM
-	 VT8JtGl+c1z1XxZK+7wg+oRp3asTWATkEkAIyZPTpyDFtXn+5Hfa8eqK6xvVxSUkcLPXo
-	 /6FptvoRVTYjm+m2LXeweHFKxslFhtwb2/RK7YyVbp/OS53LtJl34WTxUC7Ia0a3e5F3T
-	 Qm4X+TxW1TQ63lo59IDJ96L7mu0o4Vhaqoh2kG/RGUQlE01jcoMORyq9+4HvwldOVADhH
-	 EXCwMaHDMbWEC1HbwvCEUekP3kblqId5KFiMdQaZ2EhlUTLCiYtWyaHpEZBxnznDd9A==
+	t=1797859649;
+	b=Y4Y4MXggrwx+nHfC6rK+FjfwyEgxJrKiIE6/M0dMJ9a94x4uj32IVLVv1ZePUCyXjaam
+	 1uRwkREgSdM4jjHK1eU7MYVqzEKrukF+GGW3/PED3CPaQAk9EIVHjgdXE1oSMwiC2pIEO
+	 rHwMydIXrd5rnKJ9JRQqNHwAilSg6ut9TcJhlcUeXcseMGNA6zsItMwpP9C5aidqiiD2m
+	 LM6FIhqH1w1A4Ta61hUHpvelMorh5k1z2v4jKKmSciJKYMY1Q1lDzVATvs1jvbMZEvAGW
+	 fkurbQdNbCMqGopNdIZKZNnOroDQ/nA+a3qnBmvjVPlNhYdcrqp9V86NF7I6wHX6oig==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797859644;
+	c=relaxed/relaxed; t=1797859649;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LKeSGW9EatrOuf4q3hBQMtNJlNjmvsGA70ca2pkeOVU=;
-	b=vxor0mE8M1QJR48aGW3iSRfxK+z4lisyRVNWcG/BZ+NRZGkZGRCAhi8foJ5X3hWYNk3a
-	 7ZHMUGgnJj1qM69BzcO7eChY377VGvCCd63i2gBLbufPB7BloKkvoP9yroOTtbunLv9lV
-	 BS97trHKU/XEkUgktrJZs9QiRIZ1Nkieij20sDyuHwB1Ba7l+4Veu9xt+65q/I+6WLZ13
-	 /hff0lb6fzbom2igi7g7t06ZJHigOUTxxDMeLsoGOQscUif/5/lRI0GMNNLiEGn3DwYWf
-	 OuvScks2myWFGY9MURTqQCAyK1EQBRvakOhanpt6om2pBZjPyVdYrBOI7C2zCRWpgvw==
+	bh=xSHihXzTdn7rgz2BdhoMZ7a6XeXjrXVY6lDxAQS+TSQ=;
+	b=x8SmpUSFNmgkjvwQ2Z6kW+NvdOOsxzrRXeVEGHIZmI6IK1SMzHSQLR3DGYfle3H84YS3
+	 PJ+rACLrvKGKFNp9zTh8LokCjCSkzWM+RyvAUGb4uDoXjfNv/OwKKQad0/Qg0QdmUlSry
+	 0l1VGHAuQq7n+9qdEPY98iNavnxaRj4998BTNYkoVzmDnptXjCFZVAWwdFBrdJWxy2H5j
+	 qULemXB6gQqwYxbzHvi5TFF8GrrkHrJ01SD+UIIaPDa7225llAMLkABKsixbWVhlqSH6Q
+	 w+NnmXeGYmwSO7xJr+L493CnQMd1y+WEuM5ItgZ7SuclSTv4dmz5XsC/F8pcmdS5VXg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 697721F008B3;
-	Mon, 21 Dec 2026 13:27:23 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 922EC1F000DB;
+	Mon, 21 Dec 2026 13:27:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797859644;
-	bh=LKeSGW9EatrOuf4q3hBQMtNJlNjmvsGA70ca2pkeOVU=;
+	s=k20260515; t=1797859649;
+	bh=xSHihXzTdn7rgz2BdhoMZ7a6XeXjrXVY6lDxAQS+TSQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=B+eLy1/8x0tC7qAjlZ8jq/ojW0+1Ck8bdIjPoaI2T2id0BaKC6wH8MXNqcG50DZ5M
-	 jlARGEQ6MdkKfCL1kRTliNySUXyMXF/qZxbE9sp6amGgOqvb+YfX74g9FEK1+0SO+V
-	 wgPR4S7jG/xiBuIHtiZXCZZYJM9BCI/xxioVOSiFKkIOz1MjoVNoUmgU6VtP6UN1jf
-	 /MjC9yLw9snmXP6PYkhA+GfOyF/3v61uT1vtRPWQWsDvb49OCdTVO1Hvi7qbkd3URY
-	 Q50FfpgCTOwj7Wsbfr7YB1yVU8U1w6RvwnTxhf9n3CpY8Wpc+2vQ9tgWjBcOuPHMN+
-	 xFl6GZIMOBf8Q==
+	b=hu5T/56+YedKGVfVg60cGHmpOVuKUIyrtph7aORpAAcDxP87grRX4Oj4mS6gd+Hv+
+	 R++Eh5vajXIJSItirrA2xTfPyABntpS/gnY8T8+1UEuuc8uzV6uYBEk4UWgDIb/hDg
+	 L1qHoPoaaz1PApjywk4dmB3x9M5svZuKRpshSnnyGdiifg1scLTXWfcEVI43XclJHY
+	 vUTosMB76Ic4p7ecPoJaBUMhU6X4jL4a2Z5I/e0AwigcNYYj8ixiNLQw6vj34XtWGB
+	 d/MVpOPqwOEpgxww3ftB4iG8S2/G9w9rPqDrzzjqGxYQ9XGHvCqKL9NekobCUSFSIs
+	 anEHapEqlOrsQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E9FA15627E;
-	Mon, 21 Dec 2026 13:27:22 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 237CF56282;
+	Mon, 21 Dec 2026 13:27:28 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 13:27:23 +0000
-Subject: [PATCH v4 4/4] clk: samsung: exynos7: Expose MCT and AUD clocks
+Date: Mon, 21 Dec 2026 13:27:27 +0000
+Subject: [PATCH v4 1/2] ASoC: dt-bindings: maxim,max98505: Describe the
+ speaker amplifier
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,22 +84,19 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-clk-exynos7-peric-mct-aud-v4-4-9de60e4c7917@gmail.com>
-References: <20261221-clk-exynos7-peric-mct-aud-v4-0-9de60e4c7917@gmail.com>
-In-Reply-To: <20261221-clk-exynos7-peric-mct-aud-v4-0-9de60e4c7917@gmail.com>
-To: bmasney+clk@redhat.com, s.nawrocki@samsung.com, 
- jbrunet+clk@baylibre.com, krzk@kernel.org, conor+dt@kernel.org, 
- sboyd@kernel.org, cw00.choi@samsung.com, robh@kernel.org, 
- peter.griffin@linaro.org
-Cc: linux-samsung-soc@vger.kernel.org, alim.akhtar@samsung.com, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-clk@vger.kernel.org
+Message-Id: <20261221-asoc-max98505-v4-1-3acdd3927c97@gmail.com>
+References: <20261221-asoc-max98505-v4-0-3acdd3927c97@gmail.com>
+In-Reply-To: <20261221-asoc-max98505-v4-0-3acdd3927c97@gmail.com>
+To: lgirdwood@gmail.com, krzk+dt@kernel.org, broonie@kernel.org, 
+ robh@kernel.org, conor+dt@kernel.org
+Cc: perex@perex.cz, tiwai@suse.com, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859639; l=3390;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859646; l=2210;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=acKT0Yjxv/4uPLLsQggaS/irHj7o+OalZXYM+m+UpX8=;
- b=HjZrv6XVq1LGSHjXT6voL6rY2jE2o7zysUGEvIuPceV4xqwNdwGErMqUVNJsiq2yROzMXsjrx
- OzWbj1POrecBOwWERN4PnX2PO1Le2MpEx+O6rPZDQVcntPj9DNFaHZc
+ bh=jpHRwWLujx6gGnMvsTxckRj/UkJ8Zin+Zyq9sX+oB3Q=;
+ b=Bo3v/9laPotM6i5jUa6Y0U0bfO3O7uEyCVOBKtJ/Mk6+vhw9sMVS9Ci/+v4nAnpFbs5mIhFkg
+ vhCg6WVhPL5B9GkvN8is3P0GkNYkaMW4UTf43MJ19nxfuJNrdM7kY4N
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -109,75 +107,89 @@ Content-Transfer-Encoding: 7bit
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Export the existing AUD UART gates and add the audio SRAM gate next to
-the DMA controller on the AUD bus. The two bus clocks supply the
-Exynos7420 LPASS reset sequence.
+Describe the MAX98505 mono amplifier, its supplies, interrupt and
+optional external reference clock. Boards using the serial bit clock
+do not need to provide MCLK.
 
-Register the MCT APB clock at PERIS bit 5. Older device trees use the
-architected timer without requesting an MCT clock, so leave the firmware
-gate state alone during unused clock cleanup.
-
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/clk/samsung/clk-exynos7.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ .../devicetree/bindings/sound/maxim,max98505.yaml  | 67 ++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
 
-diff --git a/drivers/clk/samsung/clk-exynos7.c b/drivers/clk/samsung/clk-exynos7.c
-index cd86196..cb28b2b 100644
---- a/drivers/clk/samsung/clk-exynos7.c
-+++ b/drivers/clk/samsung/clk-exynos7.c
-@@ -38,11 +38,11 @@
- #define CLKS_NR_CCORE			(PCLK_RTC + 1)
- #define CLKS_NR_PERIC0			(PCLK_ADCIF + 1)
- #define CLKS_NR_PERIC1			(SCLK_SPDIF + 1)
--#define CLKS_NR_PERIS			(SCLK_TMU + 1)
-+#define CLKS_NR_PERIS			(PCLK_MCT + 1)
- #define CLKS_NR_FSYS0			(ACLK_PDMA1 + 1)
- #define CLKS_NR_FSYS1			(MOUT_FSYS1_PHYCLK_SEL1 + 1)
- #define CLKS_NR_MSCL			(PCLK_PMU_MSCL + 1)
--#define CLKS_NR_AUD			(ACLK_ADMA + 1)
-+#define CLKS_NR_AUD			(ACLK_SRAMC + 1)
- 
- static const struct samsung_fixed_factor_clock topc_fixed_factor_clks[] __initconst = {
- 	FFACTOR(0, "ffac_topc_bus0_pll_div2", "mout_topc_bus0_pll", 1, 2, 0),
-@@ -862,6 +862,9 @@ static const struct samsung_mux_clock peris_mux_clks[] __initconst = {
- };
- 
- static const struct samsung_gate_clock peris_gate_clks[] __initconst = {
-+	/* Older DTs use the architected timer without an MCT consumer. */
-+	GATE(PCLK_MCT, "pclk_mct", "mout_aclk_peris_66_user",
-+	     ENABLE_PCLK_PERIS, 5, CLK_IGNORE_UNUSED, 0),
- 	GATE(PCLK_WDT, "pclk_wdt", "mout_aclk_peris_66_user",
- 		ENABLE_PCLK_PERIS, 6, 0, 0),
- 	GATE(PCLK_TMU, "pclk_tmu_apbif", "mout_aclk_peris_66_user",
-@@ -1293,7 +1296,8 @@ static const struct samsung_gate_clock aud_gate_clks[] __initconst = {
- 			ENABLE_SCLK_AUD, 27, CLK_SET_RATE_PARENT, 0),
- 	GATE(SCLK_I2S, "sclk_i2s", "dout_sclk_i2s",
- 			ENABLE_SCLK_AUD, 28, CLK_SET_RATE_PARENT, 0),
--	GATE(0, "sclk_uart", "dout_sclk_uart", ENABLE_SCLK_AUD, 29, 0, 0),
-+	GATE(SCLK_UART, "sclk_uart", "dout_sclk_uart",
-+	     ENABLE_SCLK_AUD, 29, 0, 0),
- 	GATE(0, "sclk_slimbus", "dout_sclk_slimbus",
- 			ENABLE_SCLK_AUD, 30, 0, 0),
- 
-@@ -1302,7 +1306,8 @@ static const struct samsung_gate_clock aud_gate_clks[] __initconst = {
- 	GATE(0, "pclk_wdt1", "dout_aclk_aud", ENABLE_PCLK_AUD, 22, 0, 0),
- 	GATE(0, "pclk_wdt0", "dout_aclk_aud", ENABLE_PCLK_AUD, 23, 0, 0),
- 	GATE(0, "pclk_slimbus", "dout_aclk_aud", ENABLE_PCLK_AUD, 24, 0, 0),
--	GATE(0, "pclk_uart", "dout_aclk_aud", ENABLE_PCLK_AUD, 25, 0, 0),
-+	GATE(PCLK_UART, "pclk_uart", "dout_aclk_aud",
-+	     ENABLE_PCLK_AUD, 25, 0, 0),
- 	GATE(PCLK_PCM, "pclk_pcm", "dout_aclk_aud",
- 			ENABLE_PCLK_AUD, 26, CLK_SET_RATE_PARENT, 0),
- 	GATE(PCLK_I2S, "pclk_i2s", "dout_aclk_aud",
-@@ -1313,6 +1318,7 @@ static const struct samsung_gate_clock aud_gate_clks[] __initconst = {
- 	GATE(0, "aclk_smmu_aud", "dout_aclk_aud", ENABLE_ACLK_AUD, 27, 0, 0),
- 	GATE(0, "aclk_acel_lh_async_si_top", "dout_aclk_aud",
- 			 ENABLE_ACLK_AUD, 28, 0, 0),
-+	GATE(ACLK_SRAMC, "aclk_sramc", "dout_aclk_aud", ENABLE_ACLK_AUD, 30, 0, 0),
- 	GATE(ACLK_ADMA, "aclk_dmac", "dout_aclk_aud", ENABLE_ACLK_AUD, 31, 0, 0),
- };
- 
+diff --git a/Documentation/devicetree/bindings/sound/maxim,max98505.yaml b/Documentation/devicetree/bindings/sound/maxim,max98505.yaml
+new file mode 100644
+index 0000000..f25e1ab
+--- /dev/null
++++ b/Documentation/devicetree/bindings/sound/maxim,max98505.yaml
+@@ -0,0 +1,67 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/maxim,max98505.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Maxim Integrated MAX98505 Class-D speaker amplifier
++
++maintainers:
++  - Jiang Tianyou <jiangtianyou189@gmail.com>
++
++description:
++  Maxim Integrated MAX98505 is an I2C-controlled Class-D mono speaker
++  amplifier with an integrated boost converter. A single digital audio
++  interface receives stereo samples for the mono output.
++
++allOf:
++  - $ref: dai-common.yaml#
++
++properties:
++  compatible:
++    const: maxim,max98505
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++    description: Optional external MCLK input. BCLK can be used instead.
++
++  vbat-supply:
++    description: Battery supply for the boost converter.
++
++  dvdd-supply:
++    description: Digital supply.
++
++  pvdd-supply:
++    description: Power amplifier supply.
++
++  vioc-supply:
++    description: Digital interface supply.
++
++  interrupts:
++    maxItems: 1
++
++  "#sound-dai-cells":
++    const: 0
++
++required:
++  - compatible
++  - reg
++  - "#sound-dai-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        amplifier@31 {
++            compatible = "maxim,max98505";
++            reg = <0x31>;
++            #sound-dai-cells = <0>;
++        };
++    };
 
 -- 
 2.56.1
