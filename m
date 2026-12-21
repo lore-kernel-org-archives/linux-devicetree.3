@@ -1,100 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871005;
-	b=1CE1Gdvn0D0KY08ZQvbmnIB10gaV+N+GDc1fmkLncKmvGH+xWgMrH7Jr0ukbi1n47sOL
-	 B3i4zLmeQdK6kQk7Fgm1qxdNNdNCitXQt34AKD9JOUMIGCeLbaszKsAta3umqYVyHY6q1
-	 7soVwl93d3OH+2b0adbRQyvKQUWgLD9L+KlAuK82W6vLMdyzrCh80t2CwisxsPpMr1WyZ
-	 HkKut5Kf1HTAot2dy0gCtAQKu5KbpAOGx/lyMLk5rN5hz7iRARI71HqUuLiZuXpuoWpy6
-	 CV1BhSdThGWBWqvTERdZ4+8ZU89vGjmDpFiEgwDj8bSjF27md+ehWp6dbI6yMBF70aw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871005;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797871191;
+	b=pcj76rpLWwVCV9oduWrS0jgRvZ+9Ria7NIB4UA/9ZtLMSpN+fSJBWpsApz5YkaiWhD6t
+	 52RiK5C7yQUSTqpNY3VsBUSRxL+VBmJpYsyAJFdKIqlUduYGcCavNps0C5Ou1tUWlyqWP
+	 /xBUUeKJ10cNO9lQX4m3ae4Xu+H50anMBNCVmLCmvMM44qQMSFbdGxYvqHyqHdOXNO4lj
+	 Xdl1NZTS3TW5SXO3cazTj1ApM25ZEfc/vZ15hXsUlDk+yTGqvnm/p7jA4dPQ//eBl45Ne
+	 Lt+3yP4ZGGvX1cZForOIv1n7VHaNoJMnf3nTJPtJnUZdUZuZ/QOTPxDfJaFfaBuNb8A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871191;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lHGmTRU4bH8hGLS4R8yAh5HsFNrHxdc3sq68DPWQJgM=;
-	b=x3xHL72uJJUD0wcZa3uAcSxdxJY4/tSzpOBMJpvwsy4afb30frn2XzFvqnzvocmPNOLl
-	 ofpwFZW4SIhu5GZRvXeO02d0t0rqmxmGdyUOsstyCkObH8mhiCseeZI56kpAZMIV1OPUl
-	 ZJdTIFKEuxxbh9CjHBdIRAFgocY0yvEGjfNNCmGoSIWmTkDqzXW5V8ttLp/TjLRLAx8/S
-	 BGbsrEKmIt8gHuR9zfboA/LrjYEa+dnxUWMUInrBjILKvS25IL2ug2sOKP5juPQ+e44vt
-	 GG4ESAwBehLCc9eu0qd5hLmwV+9df3o85rJ0bysNGSFtkCzBItZHyECjG7lmE3VPRFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KOMMibmj;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=e1nzZ+i2IcgB1TanvtASmUyjp7NfEknOFmTlXJtQEK8=;
+	b=DCQVOHuwU2uu/ULZ6QlWEz7SYmtVDMuEV6KBC9N61e7noRSNAUDYhxzYiyGfoBezr/MR
+	 UuTUlepgZNkCOyOmrNneWkBahIPXm1tnJuC1Tzl1p8iwyNMBdWhbV0tQ8QrR8ReCJ/1oH
+	 fCyG12r8xCCftElxF/m3rdlfL3+UoS+EalsoJmLaEosW69m/SvTsugg9LtvUqathUWthl
+	 bZILEKl31q6pc3oPIzQw1uTr6ngCh3CQj5HRhN6KfFGVeK16XApf1wkTyUa5VECwoqFvz
+	 yZsxNEHagCL+/v8a4cFm1YcwngBSNnxNWRC4f4FYmv2u5hEFiECWGqQw3+2AuUXcTKw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=Gs2lWkvu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B4C606A334
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 16:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2B4C606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 726F1606A330
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 16:39:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 726F1606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KOMMibmj
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ed5ab3b0bfso2723317f8f.2
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 08:36:44 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=Gs2lWkvu
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-681d53ff8f8so1631510d50.3
+        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 08:39:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797871190; cv=none;
+        d=google.com; s=arc-20260327;
+        b=acV5StauHYOUNVtfDkDmGZQJwit/+tHEhNzKCeVyWBuNb9SFoCXgHpWX4SHTkC2Ytw
+         hsO49qWNQo/dGjtwLe32IbeZS6aHdiggBlyxPXuU2PUCP7R8aZj/q4trAVl58u4oIKig
+         r6IRGrEgxnMMsQjldL7FtLehVXwO4VgW87U5+5H1OQT4KYtl+9ExKEkKIapObnN5GfHD
+         /6Tbv6RPpqYzx4dD1Uq94qfu/Ea3MCIAGzLb6PLHe51HQw6W+RsRCVVFc8S0R7ht8L7i
+         zk5H4p2JtfLJP0sumgLrsktNRH9YIftbhgXXeKR4n4qk3GC9q0GW2a72ElRkgFqFp7JB
+         42pw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=e1nzZ+i2IcgB1TanvtASmUyjp7NfEknOFmTlXJtQEK8=;
+        fh=ZYZFicJBmVar2q//vCuDBA38C6phwxH1ZPayH8rraOc=;
+        b=nV42Sa5cKZn5bXtu+u2qSR4idEcKSHDsBoww7BV/7ZCQ/zVp0B3ztnTFhWDH+zPBHk
+         VUXfxXVCSSw994tpe+vT0yVSGD/Bs2nXO3/awwXYFpOBpC4NP1l0MzuWW1t8wEU5kIiQ
+         aoYD9SrIGc9DZDWuXxa0upGytKxeZcCJk9dzrYRhwcHRGSsOh16aLhND/pZtPihahLBP
+         4p+6Ga/L5uW1NzWkw4AAQzD6c7suCEPsQ0A3os7R8Ao7sYugC3LGbRYrQZJEqrm7s0o0
+         Gf0uOV9iGz6c/RBXhaGIxTvDmaRitcrr+SpZnJZjWduQrDf/buX6PTvT20clg8MK6zLq
+         /tRw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797871003; x=1798475803; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lHGmTRU4bH8hGLS4R8yAh5HsFNrHxdc3sq68DPWQJgM=;
-        b=KOMMibmjRPc3G+Rsn6gPkxNMei5AAU7uNSCBa2WH/NnTzVNz0n8E0dshZo3Ot+3TdG
-         l26gTtjiXqdGG55ySvXttv/pgqhQJBSv1oyzfMk9FTz/LIhLo+bxQVlqo5V0GFZzQAXE
-         UCn48CY0P2ozuim4HhgIocg4VcFg7xVAuOJHyAr90ZKWIZjiMmxPEAWbQePUn8+Mnvfa
-         wlN3Ux6Iqc1P1yElJDGuF+LEOCaNSuqXuMA/TluTTqBByFoJnTT5gt8Xyzosy5yXt8Lj
-         Vc8e7oe8s+ytFLeHh1o6DGYfCm61c2KpUWYMcKEc/vzdp7iYD9k8enZv/15n7kBuxlwp
-         5zRQ==
+        d=amarulasolutions.com; s=google; t=1797871190; x=1798475990; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=e1nzZ+i2IcgB1TanvtASmUyjp7NfEknOFmTlXJtQEK8=;
+        b=Gs2lWkvu44ya/+EySyWrGuvsWBxCnSeNgzQUEbPPLia4ta+DF7SP5bP0M/si7pxySb
+         tMSLDH5miXg9ngTXoNHTL/UIJUCkguxfcnGokoKK11k27DYK3nXE+1vpUgZeZ93Hk2eP
+         mL8MuevQEtI57bIIhYlFcMyounS4OPLp/0Ox8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797871003; x=1798475803;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lHGmTRU4bH8hGLS4R8yAh5HsFNrHxdc3sq68DPWQJgM=;
-        b=F3ZaIXcadnEoqkVMLzLYK5oPItVnZlqxYcmHXOi0id7vIuSBe3wSuJqZ+noZboazE0
-         rKiZ/bD1xkfiNO0V+ldE3YPP2o31w1lt0L8Ts6TBVhy52oJg3/+pXSRzLXmjDvPvYuk+
-         hYsNDJD8yolNTQmrfDgU1F26zYvbcvdgbFW7Wb29CCQCp0F8mtwWFzzbP2vepQQ1dStf
-         8lkS/eUdtD2M1rkRXr8HMMwRG6HzfquvnFQ58kOuoW7sd5qPKr+pURNgVO8zmdeomHiz
-         NUfc8IzjPxI+CCdP2Dh/cfllsN+Er47EukLgu7FPSJdDHNhaJ+1SscEiH9ZdyCKOPs7Q
-         on/g==
-X-Forwarded-Encrypted: i=1; AL+hErEKAxzRJ1fQ1xEVcdrkSNpn8iVrGLRpuvzkLI28g1uCwrGdDXtKcz5LD3X/VYiBnyizVumbAgXBAZG4@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdW2XkCY12K7RMpebW5EOAJbJZrC8GHUZbfooI6Ffu92+iFqdn
-	P4nzmK5SaBDPOFfjFW4YfMblyUMly7MpCccHyegHuJLxbPywJuwbVb65
-X-Gm-Gg: AZFdTZd53WerAQkKzj22BImTIDDOlRUOAkecfQwG9G/ET751nUAyrfy7mMVyEIif/Ao
-	8W1QspB1Ilhrpq2qwanvRGNUcUQnneI6afibc5dG32+PI9pveGzi0fRgt0yHcsI8lz/1Vn6umTQ
-	ObXnIqZDX688257ZHa7Q0T1xeAr13cb3OeIPxsk08v4xE/1FaM9QL8C0WJrDJCsMuHf8mnqAIlx
-	HuiLwP/SaezAgieI9yZQo66ytE9CakLwSD7FpZTLsTsMmZ4qjkUkD8WZ6BahU2kTYVh2YoQ6Qfq
-	rv4qSmhYBPDDkngxbPZ4nUQvAktHQ4KGEYLJ43xz8EhmshqjYZbiWI0mgOsjxl/K7tyJzh/kn+z
-	LER/XgOu/jWJ4m3oh1PL2ubmNtHQM2QVHYKq6CFlG/qJc6bfWrQBqcoyrx8CZIq3HXonVl1vQJC
-	BvClPkZKy9y9QZyI35xXlgBBl+FuT9UrmgePmS4quZHhZMXdGj+k0giHXcRXgAJHxJMaNIuf4mr
-	rd12lU/YF8j2ruIcFWP+o9yxowThUJZlZDaN+EOx3l/1ACVn2/n6PBGr2LJLQ7N951j2QXH5a/8
-	4TOLBhlOYLRZrWmjjK0hNAX1ES0+ZXxraeqng5YIUTvXKGRjkTshyXIJDeb0DAllvVEOuQVk1nl
-	ly+Z5y7FabtIc00M/aH53rquzItcXZuyVdUmHT075TOIUkHLDBAaT1X/n2wk=
-X-Received: by 2002:a05:6000:4510:b0:48f:bb92:c5a7 with SMTP id ffacd0b85a97d-4eee103c632mr9220216f8f.9.1797871002552;
-        Mon, 21 Dec 2026 08:36:42 -0800 (PST)
-Received: from salem.tailf58dcc.ts.net ([2a02:2f0d:d408:6400:496d:f2a2:f82:e7fc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm18892975f8f.40.2026.12.21.08.36.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:36:42 -0800 (PST)
-From: Lorena Tanase <tanaselorena3@gmail.com>
-To: rafael@kernel.org,
-	daniel.lezcano@kernel.org,
-	rui.zhang@intel.com,
-	lukasz.luba@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	daniel.baluta@nxp.com,
-	Lorena Tanase <tanaselorena3@gmail.com>
-Subject: [PATCH] dt-bindings: thermal: marvell,dove-thermal: Convert to DT schema
-Date: Mon, 21 Dec 2026 18:38:57 +0200
-Message-ID: <20261221163857.15774-1-tanaselorena3@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1797871190; x=1798475990;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e1nzZ+i2IcgB1TanvtASmUyjp7NfEknOFmTlXJtQEK8=;
+        b=KHtOWjr1Kob7QMFOlpt8pBpUG4H+ZLHjhksuYryzCDmgJgpZXQRTcDe2voJLIzOqFw
+         rH3qD6cwY54Y41I+wA5VeEteSRx/5O1Puiw/z+6Dmi7q5znx4Ix4zRHSjv7CM1QzzzUs
+         StsrqBZNt/inmd2HUeWUlUg8cacKE9nyaPF4yiAM/NdNTmNI8ys+BzSTDTP3lJkBWe1c
+         fZSj7eDzozFJFB8xAjzCaFe22TwCTmcTGEuFgBQ1dwWP53Ol6fAo+ZJbjEnJgJOuLvwP
+         0dWTAK6ERZlfxlKm/SqnF4RGp3IxxN02ue/y6Va5EjPo2xFtByAlMGVFTrwh1bf3WXSm
+         mFsQ==
+X-Forwarded-Encrypted: i=1; AL+hErF4no/RNzT44SXkSpoMYNKPqSBwe031S3wqSMIOsfkGibhHRzVA6Ulp4AjqS/L4eSBQixzM8AtVw12v@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzCF7A+4eQW+SlY8Z6oAFU9GAuJ0WP6ILNbJG8QzoGTWQQxCA2
+	8cslic69rDBza3dxeDplw2N9vr+rh7zoGYezOaFdK+i7a/d5qWPxyXjehi7kO13QqKdwP7HvB8B
+	ksRSyGPQV/whZuOSDeTzOAugw0OkJrYTqwn7ZC50O9A==
+X-Gm-Gg: AZFdTZdWFJPFXCICbU+CNTFgAkhQE2Aszx6JEJiE0aB6SkpY5Q/WrR3KY5FyMz2M74c
+	NLkWOFlRdAWGEkc7lRhgN0+XAoxQips7mnX9PdZi/85T5Tp88wUexRkY88hTH6fANj8m63x2yxD
+	96f9p9DojLUJGcS5SDFF3JTZR4aYCxn/jrOr7UHdoYfikBlNlSIxejkZT8ZObV5cQCoHRqnkPTS
+	zBSR/iYquneQbDTCst5w9sIPAjYZoAs5XsM/rUgSv//Dq9V+Bz7zY0xxQNZvX06BOmjB+3VyEzW
+	9LD+AYx6Y1noyRRRbCbt0J+u75qx35i47Nl2oU2E1RudKb5Yz+Beq4K/k49LmyOieJal/KKgzPm
+	tELZ00EuPb6t3ngNU6tv0DKJNzA6Y7X6FI55jR2Xx8edZIiRlSlty6oLI2QzChp5CcCtCrVYG9y
+	rwF/+ZGxQx+b+kcg==
+X-Received: by 2002:a05:690e:4396:b0:680:b23c:6eae with SMTP id
+ 956f58d0204a3-681da78997cmr1037481d50.68.1797871190398; Mon, 21 Dec 2026
+ 08:39:50 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,83 +102,123 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
+ <20261221101846.GO7232@e132581.arm.com> <20261221-new-sage-elephant-bdcd20@sudeepholla>
+ <20261221115957.GQ7232@e132581.arm.com> <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
+ <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com> <20261221-dragon-of-splendid-renovation-dee2d8@sudeepholla>
+In-Reply-To: <20261221-dragon-of-splendid-renovation-dee2d8@sudeepholla>
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Date: Mon, 21 Dec 2026 17:39:39 +0100
+X-Gm-Features: Aa3M54p5Mht9gzLUKu8cWFKCNBZBDHz97KFlijMhsKmPNTxeNRR5xSJPWfBlLEw
+Message-ID: <CABGWkvo9TmHUO2q14eioNNaMWGcjzJR8xdLhZ95hezX-WwVOWg@mail.gmail.com>
+Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
+ ETM nodes
+To: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Leo Yan <leo.yan@arm.com>, Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org, 
+	regressions@lists.linux.dev, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Thorsten Leemhuis <regressions@leemhuis.info>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>, linux-pm@vger.kernel.org, 
+	Mike Leach <mike.leach@arm.com>, Christian Loehle <christian.loehle@arm.com>, 
+	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>, 
+	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>, 
+	Fabio Estevam <festevam@gmail.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org, 
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Convert the Marvell Dove thermal sensor binding from txt to
-DT schema.
+Hi Sudeep,
 
-Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
----
- .../bindings/thermal/dove-thermal.txt         | 18 ----------
- .../thermal/marvell,dove-thermal.yaml         | 34 +++++++++++++++++++
- 2 files changed, 34 insertions(+), 18 deletions(-)
- delete mode 100644 Documentation/devicetree/bindings/thermal/dove-thermal.txt
- create mode 100644 Documentation/devicetree/bindings/thermal/marvell,dove-thermal.yaml
+On Mon, Dec 21, 2026 at 5:33=E2=80=AFPM Sudeep Holla <sudeep.holla@kernel.o=
+rg> wrote:
+>
+> On Mon, Dec 21, 2026 at 03:31:00PM +0100, Dario Binacchi wrote:
+> > Hi Sudeep,
+> >
+> > On Mon, Dec 21, 2026 at 3:00=E2=80=AFPM Sudeep Holla <sudeep.holla@kern=
+el.org> wrote:
+> > >
+> > > On Mon, Dec 21, 2026 at 11:59:57AM +0000, Leo Yan wrote:
+> > > > On Mon, Dec 21, 2026 at 11:33:54AM +0000, Sudeep Holla wrote:
+> > > >
+> > > > [...]
+> > > >
+> > > > > > The change below uses a CPU hotplug callback to read the ID on =
+that
+> > > > > > CPU, either at device registration or when the CPU comes online=
+.
+> > > > > > Could you confirm if it can fix the issue?
+> > > > > >
+> > > > >
+> > > > > Well that is still not complete solution as we may need to take c=
+are of
+> > > > > the same in CPU suspend/resume path ?
+> > > >
+> > > > If the CPU is already online, cpuhp_state_add_instance() runs the
+> > > > callback on that CPU. If the CPU is idle, it has to wake up to read
+> > > > the ID. So I don't see how the local read could race with CPU
+> > > > suspend or resume. Am I missing anything?
+> > > >
+> > >
+> > > OK, if it is always local read, then it should be fine. I was thinkin=
+g if
+> > > there is any sysfs entry that can be force read on any CPUs.
+> >
+> > On this SoC a local read does not seem to be enough. A read of the etm1
+> > registers done on CPU1 blocks while CPU0 is in cpu-pd-wait, until CPU0
+> > wakes up. With CPU0 offline it never returns. CPU1 powered down does no
+> > harm to a read done on CPU0.
+> >
+> > So here the access depends on the power of CPU0, whatever CPU the ETM
+> > belongs to. I asked Frank and Peng about it in the notes of the patch.
+> >
+>
+> It is clear from the DT, the cpus can independently enter cpu-pd-wait,
+> but if CPU1 is running and shares some power-domain with CPU0, then the
+> platform firmware is expected to keep it on even if CPU0 enters deeper
+> idle state where that shared power domain is powered off. The platform
+> firmware will retain CPU0 at shallower state though the requested state
+> is deeper. This sounds like a platform firmware bug and it just seem to
+> be showing up now but I still wonder how this hasn't happened before the
+> commit that moves idle driver initialisation early.
 
-diff --git a/Documentation/devicetree/bindings/thermal/dove-thermal.txt b/Documentation/devicetree/bindings/thermal/dove-thermal.txt
-deleted file mode 100644
-index 6f474677d472..000000000000
---- a/Documentation/devicetree/bindings/thermal/dove-thermal.txt
-+++ /dev/null
-@@ -1,18 +0,0 @@
--* Dove Thermal
--
--This driver is for Dove SoCs which contain a thermal sensor.
--
--Required properties:
--- compatible : "marvell,dove-thermal"
--- reg : Address range of the thermal registers
--
--The reg properties should contain two ranges. The first is for the
--three Thermal Manager registers, while the second range contains the
--Thermal Diode Control Registers.
--
--Example:
--
--	thermal@10078 {
--		compatible = "marvell,dove-thermal";
--		reg = <0xd001c 0x0c>, <0xd005c 0x08>;
--	};
-diff --git a/Documentation/devicetree/bindings/thermal/marvell,dove-thermal.yaml b/Documentation/devicetree/bindings/thermal/marvell,dove-thermal.yaml
-new file mode 100644
-index 000000000000..cefb698bcfa5
---- /dev/null
-+++ b/Documentation/devicetree/bindings/thermal/marvell,dove-thermal.yaml
-@@ -0,0 +1,34 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/thermal/marvell,dove-thermal.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Marvell Dove Thermal sensor
-+
-+maintainers:
-+  - Lorena Tanase <tanaselorena3@gmail.com>
-+
-+description: Thermal sensor found in Marvell Dove SoCs.
-+
-+properties:
-+  compatible:
-+    const: marvell,dove-thermal
-+
-+  reg:
-+    items:
-+      - description: Thermal Manager Registers
-+      - description: Thermal Diode Control Registers
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    thermal@d001c {
-+      compatible = "marvell,dove-thermal";
-+      reg = <0xd001c 0x0c>, <0xd005c 0x08>;
-+    };
--- 
-2.43.0
+The commit changed the order at boot. The AMBA bus reads the IDs of
+the ETMs in pl330_driver_init. With initcall_debug:
 
+  v7.3       pl330_driver_init 0.837 s, psci_idle_init 1.092 s
+  v7.4-rc2   psci_idle_init 0.609 s, pl330_driver_init 0.972 s
+
+On v7.3 the IDs are read before the idle driver starts, so CPU0 cannot
+be in cpu-pd-wait yet. On v7.4 they are read after it.
+
+The problem is not new. On v7.3, once the system is up and CPU0 is in
+cpu-pd-wait, the same read from CPU1 blocks.
+
+About the firmware, I tried a TF-A that does the whole power down
+sequence of core 0 except the final power cut in the PGC. With it the
+read from CPU1 works. So it is the power cut of core 0 that blocks the
+access.
+
+Thanks and regards,
+Dario
+
+>
+> --
+> Regards,
+> Sudeep
+
+
+
+--=20
+Dario Binacchi
+Senior Embedded Software Engineer
+M. +39 328 0625246
+dario.binacchi@amarulasolutions.com
+=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
+=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
+Amarula Solutions SRL
+ Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
+info@amarulasolutions.com
+www.amarulasolutions.com
