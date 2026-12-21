@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797849799;
-	b=0zSLTf0Qxk+C8HqBncdAAkEBiJN93gEuFssYyeQe8MxdllzU6j4iH34TLa/Ox166E+9K
-	 EJD5BrKgcXr6q9neihzVz1KlfAJt9lIHTV3RnBfVPCYiM9a96KYr1exzuwNxTBvoOG9nn
-	 KECEhl2WDf1iIxfEdqm5uzBl4Uo+czeJs1iVvZJu0t+fj6/cdOOQ0hjXd7uY4KHzxsv/j
-	 ubLOW0CZ687AaVLtRyeEmay5bNqE6Np42M8V7Qgtgq9f405gW1frpLfhapg/V2PIAbk2T
-	 AnvsNI5211vNn/tcVjyOEiAIEOD+Ejm7rjE05JL8jHbt5zi+cOxj1D2HYVwL+5Ag50w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849799;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=NEfSBDXnC5HYyNvrJn9fM3x6/PMW/qfr2hRd78USEaM=;
-	b=YJTv8b3MYJbsQQlnSx5s1IY5LY2xnldzN5q/27j91bMowt5SSOTdfgMau6fk+GehiVYO
-	 glvfkEYjF2yCIld/XMx0xYurDGtscEwj4QpXfgZJLWz4c40rWsX9wl6fMf7zHJUR4Hk17
-	 7BJkCnqiLR0SVgQJJyxwVtCUBsy0QvjFZan52bjllCIZpn4pHljrQQnE0PBxENC4ZTLAB
-	 HRkNR+a6jjh8QizJC8uQ/TDz5j9wm3P0YrJM+wXqzY2M26nkKASIS2YQR6Y5wiKkdW609
-	 keLd5tPIMo+cQeiJ7RhALHZJoXLLPOCkDFIUJbGVJN9+6DKu7iOHkrZj1oQSMBOV8Rw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNm+nBCs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797849828;
+	b=0tgG+RZ5c0tbUeJyhquiYGfkc+1hh9DjQ3xrjM8w0dthPPLmqaZl7nUonoZic39Kkw7e
+	 XSdizGBmcWF/bh3GvhPpyEmSVF9VFfL1o1mNtsF+w4qG3vZnfetiBIkCkydCp5wi1FWyK
+	 DcgxnCFb3ez1mztuADV9se7iyQCV6g+YcAIsUzrPSQG3ZjIg3lV2+rjHUtriGMvhbdk8F
+	 d0TiPYRfzvUhxxyr6ywNGjs1xy026oNN3QfkhVsTYoOsTX/1rxvwAhATNlUD96dAuOkT7
+	 XX5L2qQ9qcniPI9LGvxXebHO8oqPnFCnVA8s6nz7ahl4qu6JzO60dBSXPM43rRfhfrw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849828;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=b4rBEI8nh6c6rjZGMinCJYNuOrsxSPfTJaJV1JZGyeE=;
+	b=w/7LubqCq293cKnYto+IFsIpF4aGPKXp8V+Op49zg4r7fjNziR3YZLfkNbI5BNcLstZu
+	 R4r5TCJKqjlQGwkoM2x5nX0hOZ5+iy/EylR8b/U5CemSiVM19rfW4ezvTTC3ZzFzVd1fS
+	 BvOD2AA1BvUleUpIKU9qd/GZSWIIP78+P22EE4rLBeuH3yIYUEPhSliwOmuKSoCrX/V/C
+	 zQ4dvxuFSHb2k+EN/y9zycACJCCgQNqU7V+fsKFIEEVFTER6rcOZDxMHAkqKygpxBjKQ4
+	 nRVhljH3jUPp+c3EE/Zk4Y3LEKqZG1EdmOWPFHbQi0f2vBdw9yTJwjxn15OYR1Ua0rg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dHiFfTYp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 887FD606A332;
-	Mon, 21 Dec 2026 10:43:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF84606A68D;
+	Mon, 21 Dec 2026 10:43:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CF84606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNm+nBCs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D56A31F000D9;
-	Mon, 21 Dec 2026 10:43:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849799;
-	bh=NEfSBDXnC5HYyNvrJn9fM3x6/PMW/qfr2hRd78USEaM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NNm+nBCsn6+biioJT8eZzztfgstgGk1lcAlFVJ4ELyjwLNeQ+vk/FJCtmFGFVM94R
-	 KbLDvRHMZd105n791a3TDdOwByG1XOkClMW+g16NiOYYJL05eZVNyh6ZeGXGYQIzM+
-	 quysGbqAKYLOLka+sLL0rDj+5X0PD6iWdJxMqf3xiXxy9hCvG9MyQ/P2ymcehFkaKD
-	 ykkFt9mOyFBM534ON8geCTczd7OyS00h2YkAEaygIn7G5bQPGhuz2e0XdFRqZEUNZJ
-	 JPZVjLAHTCb1to7R2VEkXtnBZNQJuFQlnqTfWCmgPYlxIYAv9seOmb2UuCPG7qEE9Z
-	 brwaQ3ouRuMvg==
-Message-ID: <sashiko-outbox-281499@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: leds: qcom,spmi-flash-led: Document
- PMI8950 flash LED
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Devon Openheim" <devopenm@proton.me>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261221-pmi8950-flash-led-v1-1-47b6344ae892@proton.me>
-References: <20261221-pmi8950-flash-led-v1-0-47b6344ae892@proton.me>
- <20261221-pmi8950-flash-led-v1-1-47b6344ae892@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dHiFfTYp
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3A7CF2016D9;
+	Mon, 21 Dec 2026 11:43:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797849825;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b4rBEI8nh6c6rjZGMinCJYNuOrsxSPfTJaJV1JZGyeE=;
+	b=dHiFfTYp7iFHkmQ/ewHJE2/O041MJMbON8fb3lkO6FIScEQvKAL5EEDpP2TPyCZFeBSQT4
+	Gzt6WCj0O9d/kcR9BfuoUNE1PhkuaM22vrLsh34b5z4c4IUkVarBCBSP+Q2a42jPAEuXPd
+	duFDcf81ubxd87Qq4sToGktX5X6siE7xrUSuDEG6eFIQDIXSGyfkW+ybkLTcPStvE6iWFe
+	KMql+rLahMBkW/e8NfeLN6WDKTEnG+VBItAyRV9NV8e6DZ1kmu/HC/lg5xM+43WW0mBeeq
+	o4XiRZqy8nu02RSULCJhPbmT4H4bMSlz0J8OBMI9fG0Lg7eWt7V6s21FOZzwGA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797849825; a=rsa-sha256;
+	cv=none;
+	b=YIWxPOigX/KCcnC7hzQm9OIbzPLvCUt9nO96VV/ilBCBdMgOXpvxJslHFPl2Vs2goN4kr7
+	7Lx3drEDjCPl4jElgk2/SLi+PcijnbOnkvHzVcyWfkDrXHpnqqbGDv+PCVYK+nMtAHepJB
+	z6ihE2eA0lMbQ+CB3HOCSBklSI5aKxfTzHkjVRRZZPacuV5/nbfFgK48OHkA5M+AJXSZuv
+	vVamGLlHrUS14Vqa+aG26BLWH/9RxoNrngGBam8J+ducpADzYGHWuw+gWef0ZpQBqM8Th2
+	UCDQ6u3rk/kWzUZVrn/1BaAzShvJf3+RS3/UPAjK3qeX5F4Ladcmx6ShV/oeRQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797849825;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b4rBEI8nh6c6rjZGMinCJYNuOrsxSPfTJaJV1JZGyeE=;
+	b=Gb1YRUyb/8YV7bGpf4/gRntuEo0aDHbEJBOPOUxrleMRciHAHf37+3lrP2b5OfMmuoqQ+Z
+	leADoD2YQg3MAuR+zKyYFTrklNAGjvKDk8Y0ZvF6eC9FQW8WIzcmX7MgO2Z9m3XCOSbxCd
+	gqaLTB/Q6L3jOiJybskeYVXEmWxSVXegmO7PiTE3kROnu2aDgun16gsYt6V/mpQZIWi+NT
+	vGP+i3JIBjkl0Sklj8UkWzErgwZqlg5ixwDjN5Jqmbwpm48s9ATc5KXCKBQWK/rEOWfWB5
+	d1mnYYED1+p2DNttJ/uPv0DKXs3POKSJUU+M7dcpLMqLo922lKbsBlih2tThwA==
+Date: Mon, 21 Dec 2026 11:43:44 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: zelong dong <zelong.dong@amlogic.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Vincent Mailhol <mailhol@kernel.org>, 
+	linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, linux-can@vger.kernel.org
+Subject: Re: [PATCH v1 1/3] dt-bindings: net: can: flexcan: add amlogic a9
+ support
+Message-ID: <20261221-massive-brass-tuatara-ab378d-mkl@pengutronix.de>
+References: <20261208064513.857997-1-zelong.dong@amlogic.com>
+ <20261208064513.857997-2-zelong.dong@amlogic.com>
+ <20261221-lurking-sticky-tortoise-aeaa7e@quoll>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,102 +93,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 10:43:18 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="o3qmsyiq6yci7hgm"
+Content-Disposition: inline
+In-Reply-To: <20261221-lurking-sticky-tortoise-aeaa7e@quoll>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: leds: qcom,spmi-flash-led allows invalid odd 12.5
-  mA steps
-- [Low] dt-bindings: leds: qcom,spmi-flash-led lacks PMI8950
-  per-compatible limits
---
 
-commit a999ee6241508a0b43cd5ea2338de7e457394d6b
-Author: Devon Openheim <devopenm@proton.me>
-
-dt-bindings: leds: qcom,spmi-flash-led: Document PMI8950 flash LED
-
-This commit adds the qcom,pmi8950-flash-led compatible to the Qualcomm
-SPMI flash LED binding, updates the module description for the 2-channel
-PMI8950 controller, and adds a 12.5 mA step range to led-max-microamp.
-
-> diff --git a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.y=
-aml b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
-> index 3bfa24ff58cd5..cff116d171fad 100644
-> --- a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
-> +++ b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
-> @@ -12,11 +12,12 @@ maintainers:
->  description: |
->    Flash LED controller is present inside some Qualcomm Technologies, Inc=
-. PMICs.
->    The flash LED module can have different number of LED channels support=
-ed
-> -  e.g. 3 or 4. There are some different registers between them but they =
-can
-> -  both support maximum current up to 1.5 A per channel and they can also=
+--o3qmsyiq6yci7hgm
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 1/3] dt-bindings: net: can: flexcan: add amlogic a9
  support
-> -  ganging 2 channels together to supply maximum current up to 2 A. The c=
-urrent
-> -  will be split symmetrically on each channel and they will be enabled a=
-nd
-> -  disabled at the same time.
-> +  e.g. 2, 3 or 4. There are some different registers between them. The 3=
-- and
-> +  4-channel modules support maximum current up to 1.5 A per channel and =
-can
-> +  gang 2 channels together to supply up to 2 A. The 2-channel PMI8950 mo=
-dule
-> +  supports up to 1 A flash current and 200 mA torch current per channel =
-in
-> +  12.5 mA steps. When 2 channels are ganged, the current is split symmet=
-rically
-> +  on each channel and they are enabled and disabled at the same time.
-> =20
->  properties:
->    compatible:
-> @@ -30,6 +31,7 @@ properties:
->            - qcom,pm8350c-flash-led
->            - qcom,pm8550-flash-led
->            - qcom,pmh0101-flash-led
-> +          - qcom,pmi8950-flash-led
->            - qcom,pmi8998-flash-led
->        - const: qcom,spmi-flash-led
+MIME-Version: 1.0
 
-[Severity: Low]
-Should qcom,pmi8950-flash-led be scoped with an allOf if/then/else block
-instead of sharing the global current and channel constraints?
+On 21.12.2026 11:27:11, Krzysztof Kozlowski wrote:
+> On Tue, Dec 08, 2026 at 02:45:11PM +0800, zelong dong wrote:
+> > From: Zelong Dong <zelong.dong@amlogic.com>
+> >
+> > Document the amlogic,a9-flexcan compatible. Besides the regular
+>
+> Why in FSL file? Your have entire commit msg to explain an oddities...
 
-Adding the 12.5 mA branch unconditionally to led-max-microamp lets odd
-multiples of 12500 uA pass validation on the existing 3- and 4-channel
-PMICs, where qcom_flash_register_led_device() silently truncates them to
-5 mA steps.
+Yes :) - FTR:
 
-Conversely, qcom,pmi8950-flash-led still matches the 3- and 4-channel
-branches, allowing 5 mA and 10 mA torch steps up to 1 A, single-channel
-flash-max-microamp values above 1 A, and led-2/led-3 or led-sources
-indices 3 and 4 on a 2-channel controller.
+The flexcan IP core [1] is used in the amlogic SoC.
 
-> @@ -64,6 +66,9 @@ patternProperties:
->            - minimum: 10000
->              maximum: 1000000
->              multipleOf: 10000
-> +          - minimum: 12500
-> +            maximum: 400000
-> +            multipleOf: 12500
+[1] https://www.nxp.com/products/nxp-product-information/ip-block-licensing=
+/flexcan-controller:FLEXCAN-CONTROLLER
 
-[Severity: Low]
-Does this range allow invalid odd multiples of 12500 uA above 200000 uA
-for led-max-microamp?
-
-PMI8950 supports up to 200 mA per channel in 12.5 mA steps and splits
-current symmetrically across 2 ganged channels, so values like 212500 uA
-exceed the single-channel limit and cannot be split into 12.5 mA steps
-per channel, causing the driver to silently truncate them.
-
-Capping the 12500 uA step branch at 200000 uA and adding a separate
-25000..400000 uA branch with multipleOf 25000 would match the hardware
-and the existing two-branch pattern used for the other limits.
+Marc
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-pmi8950-fl=
-ash-led-v1-0-47b6344ae892@proton.me?part=3D1
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--o3qmsyiq6yci7hgm
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaykC3gAKCRDMOmT6rpmt
+0mu8AP9D7lBC+BFxvHc9du7CBo3yPd8R5Pfbvi/B4wISGwcixQD/WH8zY+byc0YL
+qZ4Ny03XUYCLKAMHRQCmR7jikMXZwQg=
+=1WXy
+-----END PGP SIGNATURE-----
+
+--o3qmsyiq6yci7hgm--
