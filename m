@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797959790;
-	b=RL2t22iFhaD96PY3RVBi3+yJqRlIHILUUPLm12SlLTOgv0DcSeMlgrNlZrYaY/8XSdwc
-	 dZ/+6OcbO5coJAxEioF0TOXOYBYO6XCVgOKY4cfQO4OmSnL25xukoW2xthvTtPugcWofH
-	 XPENjyZsSsJpMQgXjK/j5rVZTe34cLTY34MBCpA/166ZM2/IBp/XOXufruHM0A7doXVXQ
-	 i78MiXhLPzw6BhTFt/mxbbyLAswGJC3/6gh3FFzU6x2GmD7FOyU/XXCUmVNJvvkhV/Dpb
-	 GR0jQYSxWi6TT55YND1DPQ6XmxUl2xqQCbK0EB2FfwNX3wiWaQv5mcFKpxgftF46NHQ==
+	t=1797959901;
+	b=2A9HDvE4mAbXX6uGxhivOnkpnFEbsIH1S4IY0cCeUCi0SVTrrSlyOkSR4JdLc0P+ce/l
+	 lN+oDiSzCgJ+AucfwoPYgTy/EAaOYvX9HSU5OfgbLspCUT9Q2mO7rX8iY+Hnl7JnmjP6a
+	 bBKjJmSt2fNB+LcbEO9vkLgjnGU0jGkck2qgtqIalUIqCdMNjtZ5b2tU5dg/lXmMdiJTk
+	 uRFV96YpmiMVJDLjLiNvSmnsvVz0P7FUcDW6syUdPMUeDI+QIPPBvQ7zyIMk2esFSgUtj
+	 6bVN+KANrlpt1VEafpTSt5rtqQlroH63QTBY4YsFrlK9r5SzW9j5bQZr3PeKY7m3NAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797959790;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=n383YIYlSIbQxQhBxL54LqpJS4YJPlXjycpyebqokvQ=;
-	b=dFbD7rc76+q6xiinKSIN4hvdvRyXdu8KWDuT/0oToFZhKWiwAmSR+QKtuI6FZ+6VJ3JI
-	 B6JgLmOzMo3PruCXSEX/5KGHq/jq7gqlcjHCkuQD4qphijeP+Hi6gZ4c3e7Td7/RGJULX
-	 rOnhIwNPVVE5bDToAjbyOZx1KqpzF5rLmqs4+6u6DCDxtm32E7P2NRfh1LZ8iG9se5923
-	 rPwomz4hPadTsjGgY+CPRHdY+isMKTQ3uX8kAGH8nISa/5aZn0Nt3OVukwJ+c8CaBEQm6
-	 cYkFNVyZ8uxqieodIHQWgry8XtNDdVcvwcKz7PD6uqJJH/D7PELEXkGjd3obaY6B6eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797959901;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Priority:Importance:X-Mailer:X-Originating-Client:X-MBO-RS-ID:
+	 X-MBO-RS-META;
+	bh=YxEPAw486fsrAK7T+Cgo9p8huK+qD2Vuu6T5VzEsUuo=;
+	b=q8i497BSItYjhYqNqCGELvt+VkPQ7tUWo/U6HnGQ28K+/iNmobwjGGk+zrIB8g1wPCIh
+	 zg9AzymGrM+j2HPKxNlL+1nSCvnaEj4gpDK4w8EJgimpReZ1eiF1YwKz5ETstM6wxAmYD
+	 CHOFlXMFl+nF9SO+3tZCXrn+7tOCmgsf63Wf4ZJ0nbl04o1sFWkkpjce/4pE+VPgHzfhM
+	 BuSSEXY4qyz3DxEJGl3HNZDbD9euWy4lv2amCxwWbK9RIePqkpKoaKKLvr4jmZ1D4Yi4a
+	 SMLfFPuhDUBd9G2Ahla5sABwkJ0uBQ0yLpGOkXTDuLs1PZl1nqDiOWSP+hegJZ7P6Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqLrBJbI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=vHedkSJ2;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8252B606A31A
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 17:16:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25975606A334
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 17:18:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25975606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqLrBJbI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 095601F000DA;
-	Tue, 22 Dec 2026 17:16:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797959790;
-	bh=n383YIYlSIbQxQhBxL54LqpJS4YJPlXjycpyebqokvQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hqLrBJbI79HyfP1JwP6VdaeMseihu62TBuk7vWoE+98WqjjtxNNqLAEfzPF6yskvn
-	 YGKW/LsiF+bhdPJ3BLpjsKHIKF1T2S3+/NHtZF5AkkdfmjGBGk7nGeRN2hg8tlP+0V
-	 LwFujQ8i/TQjwAeKetCbKZLieGuPEaKyByrR4IeAUo/n/YDFQ85yDjMzWoofesdHuG
-	 mLxsagW+fkR2mp2Uhj8Eta7nNdgxhE9xQcDlw5/ElmaQBt1tixDa57lEEBv7MV+tR5
-	 zujbjWpeyyWFFyoUkbtegCEhLB0z9Oh9CUua2Ejx898r0dhEuAj/9GlKNLSRI4ex6z
-	 gAObmdaHsYo+g==
-Message-ID: <sashiko-outbox-284698@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 06/22] phy: cadence-torrent: replace regmap with
- readw/writew
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Benjamin Robin" <benjamin.robin@bootlin.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261222-phy-cadence-torrent-ng-v4-6-5319a401a2e0@bootlin.com>
-References: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
- <20261222-phy-cadence-torrent-ng-v4-6-5319a401a2e0@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=vHedkSJ2
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jv1zs55s9z8vqr;
+	Tue, 22 Dec 2026 18:18:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797959897;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=YxEPAw486fsrAK7T+Cgo9p8huK+qD2Vuu6T5VzEsUuo=;
+	b=vHedkSJ2k04UKNFZp+ofFteDGJhMcCyWEH22Fln6WHVvYr8lB9Aq6icY9qF/onobyLAZAL
+	Yppqlu0cg6CqzdiNJbPMbzw1NF9kRQ8Ng3y6zkcCDZD+/Tg5bFOpMP6Fxvq8IFNGF4pAnt
+	9BLs5NMkBUYOsJz6P1r5gU55E8+H253v+vNUlTeKzDmeW+xhqiz0zv2eoVFVxMKRZiYIhQ
+	ue315MGqK9O0bd85J+NqUJRh1QGIrw1zcm45XCvA6X1QTE3dn/9pDuN7DzixkwMbxLQVhr
+	D92IGMN7fKWLgRem0+OOxGYc5O85V+CaB7F4veCOOrjGixBHlIfhmXN78Vv72A==
+Date: Tue, 22 Dec 2026 18:18:16 +0100 (CET)
+From: mr-kernel@mailbox.org
+To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+	"linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>
+Message-ID: <1100385695.374079.1797959896732@app.mailbox.org>
+Subject: [PATCH] arm64: dts: rockchip: add gpio-line-names to rk3568-rock-3a
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,56 +71,123 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 17:16:29 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.54.538
+X-Originating-Client: open-xchange-appsuite
+X-MBO-RS-ID: 3539135d51d73ac7a86
+X-MBO-RS-META: rk3a7f8wckrf7r86awctt4yk5pszkssn
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] phy: cadence-torrent: dev_dbg() in tp_reg_read() floods polling
-  loops
---
+From: Maximilian Riedl <mr-kernel@mailbox.org>
 
-commit 777ce733e388ef929c580fa30bf37c467f2dab4e
-Author: Benjamin Robin <benjamin.robin@bootlin.com>
+Add general-purpose header pin names as described in the
+Radxa documentation[1]. Tools like 'gpioinfo' show these
+which will increase convenience for users.
 
-phy: cadence-torrent: replace regmap with readw/writew
+The names follow the pin layout for board revision v1.3+.
+On the following pins routing differs for boards labeled v1.2:
+7, 16, 17, 22, 27, 28 and 37.
 
-This commit removes the regmap and regmap_field abstractions from the Caden=
-ce
-Torrent PHY driver in favor of direct readw()/writew() and readl()/writel()
-helpers, and adds dev_dbg() tracing on each register access.
+[1] https://docs.radxa.com/en/rock3/rock3a/hardware-design/hardware-interface
 
-> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
-nce/phy-cadence-torrent.c
-> index 331269834d17f..3c65f8e35a2f2 100644
-> --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+Signed-off-by: Maximilian Riedl <mr-kernel@mailbox.org>
+---
+checkpatch --strict showed a warning for the URL line.
+W=1 dtb build and dtbs_check are clean.
+gpioinfo shows the named lines as described in the DT.
+dt-check-style adds no new warning.
+The patch was written and tested on hw by myself, an
+AI assistant reviewed the changes and ran the checks.
 
-[ ... ]
+ .../boot/dts/rockchip/rk3568-rock-3a.dts      | 72 +++++++++++++++++++
+ 1 file changed, 72 insertions(+)
 
-> +static u16 tp_reg_read(const struct tp_reg_base *ctx, u32 reg)
-> +{
-> +	u32 offset =3D reg << ctx->reg_offset_shift;
-> +	u16 val =3D readw(ctx->base + offset);
-> +
-> +	dev_dbg(ctx->dev, "read: 0x%08X =3D 0x%04X\n", ctx->block_off + offset,=
- val);
-> +	return val;
-> +}
+diff --git a/arch/arm64/boot/dts/rockchip/rk3568-rock-3a.dts b/arch/arm64/boot/dts/rockchip/rk3568-rock-3a.dts
+index 9214e38648f25..a7fd8a15e4e70 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3568-rock-3a.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3568-rock-3a.dts
+@@ -272,6 +272,78 @@ &gmac1m1_clkinout
+ 	status = "okay";
+ };
+ 
++&gpio0 {
++	gpio-line-names =
++		/* GPIO0_A0 - A7 */
++		"", "", "", "", "", "", "", "",
++		/* GPIO0_B0 - B7 */
++		"",                  "",                  "",
++		"pin-28 [GPIO0_B3]", "pin-27 [GPIO0_B4]", "pin-07 [GPIO0_B5]",
++		"pin-16 [GPIO0_B6]", "",
++		/* GPIO0_C0 - C7 */
++		"pin-15 [GPIO0_C0]", "pin-22 [GPIO0_C1]", "",
++		"", "", "", "", "",
++		/* GPIO0_D0 - D7 */
++		"pin-10 [GPIO0_D0]", "pin-08 [GPIO0_D1]", "",
++		"", "", "", "", "";
++};
++
++&gpio1 {
++	gpio-line-names =
++		/* GPIO1_A0 - A7 */
++		"pin-03 [GPIO1_A0]", "pin-05 [GPIO1_A1]", "", "",
++		"",                  "",                  "", "",
++		/* GPIO1_B0 - B7 */
++		"", "", "", "", "", "", "", "",
++		/* GPIO1_C0 - C7 */
++		"", "", "", "", "", "", "", "",
++		/* GPIO1_D0 - D7 */
++		"", "", "", "", "", "", "", "";
++};
++
++&gpio2 {
++	gpio-line-names =
++		/* GPIO2_A0 - A7 */
++		"", "", "", "", "", "", "", "",
++		/* GPIO2_B0 - B7 */
++		"", "", "", "", "", "", "", "",
++		/* GPIO2_C0 - C7 */
++		"", "", "", "", "", "", "", "",
++		/* GPIO2_D0 - D7 */
++		"", "", "", "",
++		"", "", "", "pin-29 [GPIO2_D7]";
++};
++
++&gpio3 {
++	gpio-line-names =
++		/* GPIO3_A0 - A7 */
++		"pin-31 [GPIO3_A0]", "",                  "pin-36 [GPIO3_A2]",
++		"pin-12 [GPIO3_A3]", "pin-35 [GPIO3_A4]", "pin-40 [GPIO3_A5]",
++		"pin-38 [GPIO3_A6]", "",
++		/* GPIO3_B0 - B7 */
++		"", "", "pin-18 [GPIO3_B2]", "", "", "", "", "",
++		/* GPIO3_C0 - C7 */
++		"",                  "",                  "pin-32 [GPIO3_C2]",
++		"pin-33 [GPIO3_C3]", "pin-11 [GPIO3_C4]", "pin-13 [GPIO3_C5]",
++		"", "",
++		/* GPIO3_D0 - D7 */
++		"", "", "", "", "", "", "", "";
++};
++
++&gpio4 {
++	gpio-line-names =
++		/* GPIO4_A0 - A7 */
++		"", "", "", "", "", "", "", "",
++		/* GPIO4_B0 - B7 */
++		"", "", "", "", "", "", "", "",
++		/* GPIO4_C0 - C7 */
++		"",                  "", "pin-23 [GPIO4_C2]",
++		"pin-19 [GPIO4_C3]", "", "pin-21 [GPIO4_C5]",
++		"pin-24 [GPIO4_C6]", "",
++		/* GPIO4_D0 - D7 */
++		"", "pin-26 [GPIO4_D1]", "", "", "", "", "", "";
++};
++
+ &gpu {
+ 	mali-supply = <&vdd_gpu>;
+ 	status = "okay";
 
-[Severity: Low]
-Will this dev_dbg() flood the kernel log when tp_reg_read() is passed to
-read_poll_timeout()?
-
-In tp_dp_configure_rate(), four read_poll_timeout() loops pass sleep_us =3D=
- 0
-with a 5 ms POLL_TIMEOUT_US, so with dynamic debug enabled they call
-dev_dbg() on every busy-wait iteration.  That evicts earlier register traces
-and, on a slow console, can cause spurious -ETIMEDOUT failures.
-
-tp_phy_on() also polls with tp_reg_read() for up to 100 ms.  Using a quiet
-read helper for polling (like the readl_poll_timeout() loops for DPTX) and
-logging once after the wait completes would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-phy-cadenc=
-e-torrent-ng-v4-0-5319a401a2e0@bootlin.com?part=3D6
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.43.0
