@@ -1,112 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797928536;
-	b=sjqeZnMKB0ydC+8z9TenqnsH+b1n4jbdMSaiFCnO2ja43GpPZTb6gJj4GIMMkkCcjH+w
-	 +4pm1J4qZJWT9yU9Jt4JIzaDN/qWFyXaVO65N9Souk9CfhvGaMfn9PpfojFOzvC7wEEiR
-	 WnanFqWwX1dpPTxvNCTz7y4kYQ3gx+SNx3MS2wYB7RapX6csQhrzmEyBvFeslEeuRXncQ
-	 YKKrO3F2hU9CxMyHZvqxJDrUX74dK4JO2dPe9yQcZf9U5SauDzZirO1wcZgUwNOw7nf2N
-	 5yQQoUcrSjNJJDdnLnJS9JTW3XXB0lycwflV/e89y58vcXgECqxjaUHk3LxKxk9MYag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928536;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=96UQ+RaYydQ8Hy+FO6D40NCxK7yhG05V/8xFqvZWFSs=;
-	b=rG5EcTD46l5uuHeSb14f39PLCFbmBFgcd6wnzErRgwB1dmBbrqTnlXmFDbC2ERQS9Qzm
-	 JxpIFTn/jYsds6hN2e2bzuHElCAfh5hQVptE1u4l2csJN16L+Kah8Opz3ESdJkIXlMRDY
-	 J15IZatMwUxe8OQZFi0KaV9Qt/X2495M9IWShSdD3TWL6Irt2a6azgBmtrkf10/ea5mUI
-	 tfVxHzbPyyWVW8mM1I3ENdewb+16/RheyluC5JC3HNWYEkP1qcwtM+TTJBm4xAe1j9ESz
-	 3m37OnpoEMRFk3WXOMI+LoWLpXM3gzYpVmJsLLWeAQrlFlFwD0bcMcZtTEF5Yqihqrw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=renesas.com;
-	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=PQ6R4Csy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.33
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011033.outbound.protection.outlook.com [52.101.125.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797928567;
+	b=CsyzuYUTyg5ThFhRDjdcuoAYAurLIATV2qwjGoN/1/A8d9Jepledz1quu5bV7ow7JIy6
+	 Zqs9R6bGRjeYiHCAPwC4q3BVnf1i41rwpa3eXvtLyxlC0TpzFvREwjPyeG+m3rgfc9Uz4
+	 4DmmhK+VET+5wvN1F75llQ+nlLx767fMq7vc1NRCwEzyf0UeAts0iwmlbleCKbiw98bgu
+	 /S75oS40RPTweqK371EkNUSzzLeXd6BNo2bhBEILBxs70lyAFd8hA9Cx1ODKX2mRDAYad
+	 PRw4516tUY69dO0jrGNbOWc438KEtLDMgkODiNh5WFSuwL9MyLo1Q2BLyurcpINfMmw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928567;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Q1IpuyDfdq2mKwlPwFvg1+4+PnJeQR0nBPC7fkQN+5U=;
+	b=AZF6Owz4XSAZ47+UY7YA/VMnYRqHs6rZwJTjx2EuzStTymAIoKfOQw1nrfU3maJZ90T4
+	 H4FDBdIz+p50CfQeAK3HmNOXYhCtGWdQMubpwgAABoejyFSrlqhZGodIOKLnspLCHY4Sg
+	 GlMheqZEDouypQxToeZE18dECKfpb4cDn0uXbbqkdR4NrNPVDcJ8Z6eKnosw0/zOf0XfN
+	 SXTTOGu4n3DZFYw4s0rxeTPyc/2xfREtXYtiHAuSr0IB8Xj4y34ItsGrzv9DzD6emOg/i
+	 yXwSctMvb6qU6WVFQnBEZdWYAHieIeXJmV4K7U4C4/gwQt64vjSfJq7DBmYYMOJQecw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJwCx7wI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A2AC606A339;
-	Tue, 22 Dec 2026 08:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A2AC606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0775B606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:36:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=PQ6R4Csy
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LuvY1D2fpjtHcxReXkz8yMQysZX3pi+Koz14OG7B+sSWDgsWbPvLLXlipMAvKCxY3S5ccvgfIK5ghAMjiiLKEozGQPsBqmf6+HWx2cCllLuvRckQatE/glSqGgqR++3dhwlIskoTPnlZZE0MMQgQslFHBjGYjQLXunPAvBGMRXMYKpNJjQ/zDBrFdD0ai7heelzfseCyCcRW9KJdYPzdftq0+X4oJ40pl+YxKYZotz8CX1HjhWec1pAWxlFWeXD7DnG0Xg3aZ2Y+J36Fi6jWLKn+FEnhsGlJRqfoLwycJNkFuKZrrVhcPVFxqP1vGRjGvRaa660Yyc/g+IkxFTKviQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=96UQ+RaYydQ8Hy+FO6D40NCxK7yhG05V/8xFqvZWFSs=;
- b=j1/rtZmhHDrOn7UIeJIhF4HLzfOiTph+w/m+w5u1ap30+vnOW0FqfLO2i5388aQs2HY4PIKpanqJLtDPpOKbPAo0/vjEb2YdfvomOm5+Mx4MCvKlLcD0jxQ7cdFQhZlkAHSYLOkLc6+adb/wdI8x3JMOtujfwcOtXDX1/c5Av/7Nrl0cezG53Jyxs3S9DAzldU82HBk7aGE+fYEcp8BE8t3e7ccjw1bFQ6Mj4/uZr877whtkY97H0hQbMZ9Gb2Oz7o0C+bKo+NcX/7LUMJXhYLToqnhjnocQn9hUiEDh9o7cco3jIOhankwRptFOMfsBbmca/HN0fSdhoXNkxEKtzA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 8.62.32.50) smtp.rcpttodomain=bp.renesas.com smtp.mailfrom=renesas.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=96UQ+RaYydQ8Hy+FO6D40NCxK7yhG05V/8xFqvZWFSs=;
- b=PQ6R4CsymsWN0m54CH9PKHbUVe8skr3CMI1pq4EbjZ3J3wCsaW+nze6JsKlyol8DKZaQwexMn6FEcqF8wCzGjclnaQJMrnvc9HNqodoeYKXyp6WvuYb5RBypVFw8rRu9F9KwLmQEFIBlQpMJ1Mx4Yxw1qf5D6pK5byALNFWlrBw=
-Received: from TY6P286CA0029.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:3b7::19)
- by OS9PR01MB15638.jpnprd01.prod.outlook.com (2603:1096:604:3bc::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 08:35:26 +0000
-Received: from TYO1EPF00005025.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:3b7:cafe::77) by TY6P286CA0029.outlook.office365.com
- (2603:1096:405:3b7::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Tue, 22
- Dec 2026 08:35:26 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=renesas.com;
-Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
- 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
- client-ip=8.62.32.50; helo=ejcrelay005p.adwin.renesas.com; pr=E
-Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
- TYO1EPF00005025.mail.protection.outlook.com (10.167.240.22) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Tue, 22 Dec 2026 08:35:26 +0000
-Received: from ramesh-linux-pc.Home (unknown [10.24.8.81])
-	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id 08CF23000241;
-	Tue, 22 Dec 2026 17:35:21 +0900 (JST)
-From: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
-To: geert+renesas@glider.be,
-	magnus.damm@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	biju.das.jz@bp.renesas.com,
-	daniel.lezcano@kernel.org,
-	tglx@kernel.org
-Cc: cosmin-gabriel.tanislav.xa@renesas.com,
-	linux-renesas-soc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/3] dt-bindings: timer: renesas,rz-mtu3: Document RZ/G3L SoC
-Date: Tue, 22 Dec 2026 08:35:14 +0000
-Message-ID: <20261222083516.148366-2-ramesh.shanmugasundaram.vt@renesas.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222083516.148366-1-ramesh.shanmugasundaram.vt@renesas.com>
-References: <20261222083516.148366-1-ramesh.shanmugasundaram.vt@renesas.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJwCx7wI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64B3B1F000D9;
+	Tue, 22 Dec 2026 08:36:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797928566;
+	bh=Q1IpuyDfdq2mKwlPwFvg1+4+PnJeQR0nBPC7fkQN+5U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OJwCx7wIJJ5SQ/8dF2e+wlkSaPvd9ioQia9EamcXkkyxtq78rr+14yNYVJJvyfN7d
+	 YXnGSty55nVIR/JufAvACMIaTo2987YRyQjS8sBD/4eNJgtumcocFuFsatV3Bw9jb6
+	 G6cRBW8q3IqfXKR+ME3BIgi6qyqne3u0hqzco/H2YSTvhuLmmeKRdV+y8CEqyrGS0+
+	 lULFIUweIDtmYpdLRB5bE3UC+zDpJWu2dBdww7L1F+O7sLp0LBd3fBUNfZvgZSGq7R
+	 3EHDRL6JnEP2CIwZhtsOa7lAOpdiV7LrgcEcH7pYh7p9SveqmfntBbABdTxnPWFswL
+	 R2rszMmhiascQ==
+Message-ID: <sashiko-outbox-284004@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 07/11] drm/tidss: oldi: Add power domain support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tomi Valkeinen" <tomi.valkeinen@ideasonboard.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261222-beagley-ai-display-v8-7-fabb678aefee@ideasonboard.com>
+References: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
+ <20261222-beagley-ai-display-v8-7-fabb678aefee@ideasonboard.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,76 +60,201 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TYO1EPF00005025:EE_|OS9PR01MB15638:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: a3345be8-bce7-4b6a-de5f-08df60068705
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|82310400026|23010399003|36860700016|376014|7416014|22082099003|18002099003|10067099003|261021121427099003|261009223027099003|261102123227099003|261026121527099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	HXaYUryvvixxz4hZcUAoBb2Bsg+WwvEvfn3wpWCOzXwfDoUih+X3CtIaMipdbI+MpAsSE+OcCOIkDmF+aGMeqo8lZfUW6e9dg7F9kdg8w7DzL+r4tvkKov2OM13/b2Vlii9fyBUaxIBhX6EloZ+TFUZz+vpW/Kx7Jb3VxbZXBp/ug3x2oUBJRlBhXz2SUytIKrPgtI2+iFJC1gNQnN67cs07VELVZmSIljGZrUHNUXR/FEzDQd5jLDFNHujOs+VRh8HhagbL/RoywSjdX4U5VHGvsvh1DV7QfUT49HUjNaiHVBnW3xJi2vfffq4Q/B3hEZDUij/vIW1J4puamWNSWCjbXrKhXFAu/oAQLe51l3A5MBBkjiTzjZXHeL8AgluKS+jMkVycZ93hZUN4y+O0xPwpCVbu4JShH4b6WmsljBBF8PG96pr2z3N6Glphvr0FK/YrJMEwcRoEd+S6Q5FefMgkrDZ2keU4LtJBt8cQCibETS7qxnGHxaYNEbSfxjgx4XqVaLSi3j+3sWZTenRSpgVMz6lILo/e2ykxXp2dYyqYg9Xk6pbZg3GGxQZ0/LrM7OT446/wCGF615811wsKYw0X1lVnmsDkRq6WuUjf2aj/nJtNwHIurb2pKBw5XVd2k9tjsAbecWXNNOgP1Qc0J0w4XvD4NiZEKBGr/qxYnVguy1TJIfRbTlVaG0XOswTRsGNvz5DtKj1OmjdEs046sg==
-X-Forefront-Antispam-Report:
-	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(23010399003)(36860700016)(376014)(7416014)(22082099003)(18002099003)(10067099003)(261021121427099003)(261009223027099003)(261102123227099003)(261026121527099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	iyQVIqmz0wQmDQSvwj3gW1kAvSHNlMPOjxOOqY8EMWmHzwTG4GSkYADtNPhQ5MR9GZe8N+crVVYea/8rMrqu5hhWXXkZtMbbunnL0lWCGA+exnTSbK5y/NJyqXYZOurbbGbl6jrHeZZyN/2PrNdiTqFtuHLAt9izjvlbfOwJlJCEzKi+GGxcu3yZb0Sckr0OQPuy3N9N/EFy8byXd9FiaqcsiDV7lwfeCoV3d8SgWDtvdJIU3YCzqnHxz2a5KYLZ41ih9ZHWv+5z0PFDV+00a3Ljg8ASkxpWNqg0lqJqs3v300ZSolasclkwh/XqeNrhElgnjBgmVJx6uJzXX3jTr6n4+pfjeuO6R/5FCo2VP6eJMI7/WdOmxx1ZfxdM0RsJzrDhMZFi5NLjXc5yYcrkL6m8DcqjHfB3bpqfgyaASb4NrTT8Wn4DFfxH09qZBvUc
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:35:26.0764
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a3345be8-bce7-4b6a-de5f-08df60068705
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
-X-MS-Exchange-CrossTenant-AuthSource: TYO1EPF00005025.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB15638
+Date: Tue, 22 Dec 2026 08:36:06 +0000
 
-Document the MTU3a block found on the Renesas RZ/G3L SoC. It has the
-same channels, registers and interrupt sources as RZ/G2L, so the fallback
-compatible "renesas,rz-mtu3" is used and no driver changes are needed.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] drm/tidss: tidss_oldi_create_pd_dev() turns probe deferral
+  into -ENODEV
+- [Medium] drm/tidss: tidss_oldi_create_pd_devs() adds PD devs for
+  unconnected OLDI
+- [Medium] drm/tidss: tidss_oldi_pd_dev_release() can run after module
+  unload
+- [Medium] drm/tidss: fclk leak on tidss_probe() error after OLDI PD
+  child probe
+- [Low] drm/tidss: tidss_oldi_create_pd_dev() leaks auxdev on duplicate
+  reg
+--
 
-Unlike on RZ/G2L, the ICU selects whether each MTU3a interrupt
-reaches its GIC SPI, outside this block. 29 of the 43 SPIs are
-shared with GPT.
+commit 0b7fdd3e55df0536a93c8fe48c91f3a3a169119a
+Author: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 
-Like on RZ/G2L, the MTU3a block has a reset line, so make the resets
-property required.
+drm/tidss: oldi: Add power domain support
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Signed-off-by: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
----
-Patch 2/3 lists the GIC SPIs directly and keeps the reset ICU
-selection, as the PWM and counter drivers use no interrupts.
+This commit creates auxiliary devices for OLDI TX DT child nodes that
+have power domains and uses runtime PM on them when enabling and
+disabling OLDI bridges.
 
- Documentation/devicetree/bindings/timer/renesas,rz-mtu3.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/ti=
+dss_drv.c
+> index 60592efe5407c..a16101fb9ad99 100644
+> --- a/drivers/gpu/drm/tidss/tidss_drv.c
+> +++ b/drivers/gpu/drm/tidss/tidss_drv.c
 
-diff --git a/Documentation/devicetree/bindings/timer/renesas,rz-mtu3.yaml b/Documentation/devicetree/bindings/timer/renesas,rz-mtu3.yaml
-index ecff2912d812..4a7194bbc1bc 100644
---- a/Documentation/devicetree/bindings/timer/renesas,rz-mtu3.yaml
-+++ b/Documentation/devicetree/bindings/timer/renesas,rz-mtu3.yaml
-@@ -112,6 +112,7 @@ properties:
-           - renesas,r9a07g043-mtu3  # RZ/{G2UL,Five}
-           - renesas,r9a07g044-mtu3  # RZ/G2{L,LC}
-           - renesas,r9a07g054-mtu3  # RZ/V2L
-+          - renesas,r9a08g046-mtu3  # RZ/G3L
-           - renesas,r9a09g077-mtu3  # RZ/T2H
-           - renesas,r9a09g087-mtu3  # RZ/N2H
-       - const: renesas,rz-mtu3
-@@ -243,6 +244,7 @@ allOf:
-               - renesas,r9a07g043-mtu3
-               - renesas,r9a07g044-mtu3
-               - renesas,r9a07g054-mtu3
-+              - renesas,r9a08g046-mtu3
-     then:
-       required:
-         - resets
--- 
-2.53.0
+[ ... ]
 
+> @@ -164,18 +173,28 @@ static int tidss_probe(struct platform_device *pdev)
+>  		goto err_runtime_suspend;
+>  	}
+> =20
+> +	/*
+> +	 * The probe must not defer after this point, as deferring after
+> +	 * creating child devices could create probe loops.
+> +	 */
+> +	ret =3D tidss_oldi_create_pd_devs(tidss);
+> +	if (ret) {
+> +		dev_err(dev, "failed to create OLDI PD devices: %d\n", ret);
+> +		goto err_irq_uninstall;
+> +	}
+
+[Severity: Medium]
+Can a probe failure after tidss_oldi_create_pd_devs() leak the
+dispc->fclk enable count?
+
+Synchronous probing of an OLDI auxiliary child device runs
+__driver_probe_device(), which calls pm_runtime_get_sync(dev->parent) on
+tidss->dev (enabling dispc->fclk in dispc_runtime_resume()) and then
+pm_runtime_put(dev->parent).
+
+If a later step such as drm_dev_register() fails once RPM_REQ_AUTOSUSPEND
+is queued on dev->power.work, pm_runtime_dont_use_autosuspend() gets
+-EAGAIN from rpm_idle(), and pm_runtime_disable() cancels the pending work
+without running dispc_runtime_suspend().
+
+really_probe() then resets runtime status to RPM_SUSPENDED in
+pm_runtime_reinit(), leaking the dispc->fclk prepare/enable count.
+Calling pm_runtime_suspend(dev) before pm_runtime_disable(dev) on the
+error path avoids this by suspending synchronously.
+
+> diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/t=
+idss_oldi.c
+> index 9345a10c13d62..e32b858d37262 100644
+> --- a/drivers/gpu/drm/tidss/tidss_oldi.c
+> +++ b/drivers/gpu/drm/tidss/tidss_oldi.c
+
+[ ... ]
+
+> +static DEFINE_IDA(tidss_oldi_pd_ida);
+> +
+> +static void tidss_oldi_pd_dev_release(struct device *dev)
+> +{
+> +	struct auxiliary_device *auxdev =3D to_auxiliary_dev(dev);
+> +	struct tidss_oldi_pd_dev *pd_dev =3D
+> +		container_of(auxdev, struct tidss_oldi_pd_dev, auxdev);
+> +
+> +	ida_free(&tidss_oldi_pd_ida, auxdev->id);
+> +	of_node_put(dev->of_node);
+> +	kfree(pd_dev);
+> +}
+
+[Severity: Medium]
+Can tidss_oldi_pd_dev_release() run after the tidss module has been
+unloaded?
+
+CONFIG_DRM_TIDSS is tristate, so tidss_oldi_pd_dev_release() and
+tidss_oldi_pd_ida live in tidss.ko, while auxiliary_device_destroy() and
+tidss_exit() do not wait for the final put_device() release to finish:
+
+rmmod tidss                       kworker
+tidss_exit()
+  platform_driver_unregister()
+    tidss_remove()
+      auxiliary_device_destroy()
+        put_device(&auxdev->dev)
+          schedule_delayed_work()
+  tidss_oldi_pd_driver_unregister()
+free_module()
+                                  kobject_delayed_cleanup()
+                                    tidss_oldi_pd_dev_release()
+                                      <-- use-after-free
+
+With CONFIG_DEBUG_KOBJECT_RELEASE=3Dy this triggers deterministically on
+module unload, and without it a concurrent get_device(&auxdev->dev)
+holder such as deferred_probe_work_func() can similarly drop the last
+reference after free_module(), jumping into unmapped module text.
+
+[ ... ]
+
+> +	device_set_node(&auxdev->dev, of_fwnode_handle(of_node_get(oldi_tx)));
+> +
+> +	ret =3D auxiliary_device_add(auxdev);
+> +	if (ret) {
+> +		auxiliary_device_uninit(auxdev);
+> +		return ret;
+> +	}
+> +
+> +	scoped_guard(device, &auxdev->dev)
+> +		bound =3D device_is_bound(&auxdev->dev);
+> +
+> +	if (!bound) {
+> +		dev_err(tidss->dev, "OLDI%u: power domain device did not probe\n",
+> +			oldi_instance);
+> +		auxiliary_device_destroy(auxdev);
+> +		return -ENODEV;
+> +	}
+
+[Severity: Medium]
+Can this turn a transient probe deferral of the OLDI power domain into a
+permanent -ENODEV failure of tidss_probe()?
+
+fw_devlink only creates permissive DL_FLAG_SYNC_STATE_ONLY proxy links on
+tidss->dev for suppliers of descendant OLDI nodes, and tidss_oldi_init()
+does not resolve power-domains.  If the power domain provider is not ready
+yet, __genpd_dev_pm_attach() defers during auxiliary_device_add().
+
+Because auxiliary_device_add() still returns 0 with device_is_bound()
+false, returning -ENODEV here permanently aborts tidss_probe() and
+disables the entire DSS instance instead of deferring.
+
+> +
+> +	tidss->oldi_pd_devs[oldi_instance] =3D pd_dev;
+
+[Severity: Low]
+Can this overwrite and leak an already-registered auxiliary_device if a
+malformed DT has two available oldi-transmitters children with the same
+reg property?
+
+tidss_oldi_create_pd_dev() bounds-checks oldi_instance but does not check
+whether tidss->oldi_pd_devs[oldi_instance] is already set.  Overwriting
+the slot orphans the earlier auxiliary_device and leaks its pd_dev, IDA
+entry, and of_node reference on teardown.
+
+[ ... ]
+
+> +int tidss_oldi_create_pd_devs(struct tidss_device *tidss)
+> +{
+> +	int ret;
+> +
+> +	struct device_node *oldi_parent __free(device_node) =3D
+> +		of_get_child_by_name(tidss->dev->of_node, "oldi-transmitters");
+> +	if (!oldi_parent)
+> +		return 0;
+> +
+> +	for_each_available_child_of_node_scoped(oldi_parent, child) {
+> +		ret =3D tidss_oldi_create_pd_dev(tidss, child);
+> +		if (ret) {
+> +			tidss_oldi_destroy_pd_devs(tidss);
+> +			return ret;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Should tidss_oldi_create_pd_devs() skip OLDI nodes that are not connected
+to this DSS?
+
+tidss_oldi_init_one() checks get_parent_dss_vp() before reading reg and
+treats unconnected available nodes (-ENODEV) as benign, whereas this loop
+creates and probes an auxiliary device for every available child under
+oldi-transmitters.
+
+For an unconnected node with power-domains, probing the auxiliary device
+still attaches and powers on that power domain (which can contend with
+the other DSS on AM62P where OLDI1 is listed under both DSS0 and DSS1),
+or fails tidss_probe() if the unconnected node lacks a reg property.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-beagley-ai=
+-display-v8-0-fabb678aefee@ideasonboard.com?part=3D7
