@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797956368;
-	b=vFkBgJAhwsBpYDCUycwlp2yGVKKX5Qiep14SvkDbF7GfEzox2oA6Z6BWDkg//b6plUqB
-	 Q18JUkqleW3IgC6Atw7jeKgfOCdQX9Nl4VsqpcwriuSNw7H40YIQOUvJW8pBM6S8FpcJg
-	 JgcTUX+ZLy9kvMhiLSOOsTqREXUqkLG3loqow/iXazNA0NvlvP4heHxXcO/upWSzpt/N2
-	 BmJrGfzN5/5/SR1TRUa1Z2hMKNcswipce0rgYIyzRRpXBkWE0hKpXNaFoi9pGq31boot0
-	 vyKIPm2zWv6yLVpQ44zO60aFpyL7rpEDdQVFytg5KXF9JlnFJYivignpVUPeEeAAeoQ==
+	t=1797956443;
+	b=H/9WA5+h55AsyDAsy4MlRb9+8mCLG2k0O7lILE3LA7X89B3xw4ZHXH6me2r+fOS2sFcF
+	 CdH/rBySK3FXofek6MJ6oM6kJX9qe69pO11CfxZH1Ha4lgkaKWksPpv9MVVUf1UM/w7LA
+	 Fsedzj0zTUMoQBjVTUxO7H//ATA4vRT/YX4UQoxCxJbNgE3e28YHrtLQxGqV5p8/zt8QG
+	 tl2h+G/Rq4e74BjuT6PTixVNmlf9uZkEyd7bwhJ+Fa8ZuWtykD0wXM7ZX3Ye+xcLe4Xsl
+	 69+6VO7efk8BcAaf9JPNe3I0c95EmYTxxv12I2XA1SJIaQ77mAXtoElXqK8aTS1gY+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797956368;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=vv0FxKOyuXWZ7Q+o7nxJudH+jQV5T9AUZSuWbWtJD20=;
-	b=ml5kTbO9TeBMLyqSoWl/vcbJNuPVJQgregd6DYyQmynLq5i4EwvurGfD3pUu/fPKHl+E
-	 OfIKB4MI4YGCWR/Bsbda1JdLJao/+/wPGmyNylRDH9rWGKU9nxx+h3RdjgttU9dJ8TokV
-	 o8h8W1QeKZvq6pdin1x1fMI5hT7I69yfTUPh0YSZZ/k0+2SHFJSs+ns+i4F+IZ85xJIra
-	 qky8MuQRXwZg/ZEXvCAly9T33DQeUMaigwnHPb80hyatgY4YPjlDASSBWfheiPK4OvnCG
-	 41RczGH66WEBGXRkt9KSxJKMeToqVqeoSVdNhJbvyEKPGoFJKiAAgrL3lQq8HFSuhcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797956443;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=skHk0CNcT0i1z4KdBSLvAsO7MMYv6/ZhFvQ7mytyT/U=;
+	b=N6QsWb+zEFOf3k6VunZCeqKY2PwYEHm/cKfARZWSWjsNWUNc7QkCDTsGtY/FGAsM6ZSq
+	 5kygYy5Zfu5XuuawBpd+UUB+hizVnK3IZjYifquou0IqeOFglmCYQ7cdYCKO8xHRNtM+3
+	 ppXGbNKetB2CrQTL1biqQIqyM/WaNrRLm/fYyYmh2dXoM6pdlhw0vjG5UrqOf7/IFNNJZ
+	 afUEaZj7Av1aQAtqwM8cnjfEvuSem9T9Un3MJDGr58SOX6ZWbH6LPhlMa80sJcYvqHCV0
+	 2mbY5pMjdQH6Tsvro0xUndKAvNsMhv87Wl4a2nC4FRcJ/THbcqB0U/PQPcPUNXxlvSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bXXTvMEq;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iN4ovm8a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 162CF606A682
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 16:19:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 162CF606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B100E606A339;
+	Tue, 22 Dec 2026 16:20:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bXXTvMEq
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so7623605e9.0
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:19:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797956366; x=1798561166; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vv0FxKOyuXWZ7Q+o7nxJudH+jQV5T9AUZSuWbWtJD20=;
-        b=bXXTvMEqWhpw995S99DmP100vo4EYIaPqeweQ8fggaGH2Mtj55WwcDmsGmtbeQhkKQ
-         tGy+XpSjHSadNo6UlEbzBvn4y0HN4Y+Ud5Rc7/7rAecFGoLp6iVDhjkRZIXbK5CzSKrz
-         WRy00WJB5K8iO2/ku3VYKzYvGsPiEAfQHgMjmx9XTmlFYyNa2XRUASQ/TdOjjtieGTSE
-         tiXbNYV8z4OohmaDaCB4TA/IYSJdnc28ymKNv9QVk5K44ajNS3OMRzHN+YN5KdC4YD9F
-         1GmMDyJhUdr8stfDMeduLeQH+DpFlQLVjmE9DM/6pqseWdM4Iywbxmb5aOT2r1Pk+8fW
-         drfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797956366; x=1798561166;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vv0FxKOyuXWZ7Q+o7nxJudH+jQV5T9AUZSuWbWtJD20=;
-        b=rZIEyzHN2lZwei9jEJsAYd7Tz/xKanpj58CCc4LMlkTrXTdsMT3DC0M6a2rpObxZg+
-         wKr3ill2B62tBDf/AKdPO4cHNLCYe3C2V0YuDg9QVwa0hQ5p2kc1nOMR7W7VWrdoOIad
-         P13rcdpZ2TJ+f7nKFpo5mb4vt0SOWkz4HZuYMEz8tEvmUOifT+963tc4Lj3S2HWNpBW0
-         10V5wkLeLrogj66LBae1juCBvcZgZFT8YlnyH2q9Q2TllxNi/EZqRIMOJwXXP0weJFMD
-         8zBxsUWbro3ra4HhyH/scuMdrT7W54Gq3kFzFhghRP/8fHbnRwwz2Xu8HNEbA8+y6bb0
-         OU9A==
-X-Forwarded-Encrypted: i=1; AL+hErHf091dur5YQH66NBu4IJtcMQHAmBNwBYJxiSnPHmod/2lAndBIzr+S+K4IBzEtyAhzGu8RHAaCrqtu@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkr5NPHn0eCjD2ur0Q3//ezwgW7cAzIHpXiSJe4fEVwkmhoKz/
-	B36pEjRG41OT3xqZ61e3GJwlzwGeeitqupaHJeuJOLjGvvkwBKrekGGs
-X-Gm-Gg: AZFdTZdhbANPFCX/j8Lw+rE755nicUnov85rU+CRbz9r6JrL91vFlAPCDLnHp+zZk8F
-	iKxrrpeIQ5kNr0/SdNh/V1Gqe/FGGXumuNdghk0V3/jJB9XkcJoE/j9MRJ3WSOmMoAZj0JrRKKp
-	gaz7r9Qr/mgFSgsN41JAaY9lrnOqh+Tz13DsuDIcbXg0AFUbGyPLcWKkBqdcRgfgSRamZtDd6XX
-	WCcErZGLlqlv8psTO+iUbSYugQGUurlVqDFOE0kocE7e7qlMsz31h59ZuKMzShcit9484w3nr9E
-	VXvKdGQ9U4q5gDb8JlcK/Ea4QvVq0uUYPDp3+t8aeVT6EFWd8AkIZ2BQCvdC5UZ5lmN9WhsHwAS
-	mMkQVKX3M1tAMFL9A6qBQGZank7wwNsd3Qz9FMAAGAOqHUWvl+n2tDU5cifwrhKWyVPEnUqffSP
-	kAugJL2zPAUehTykigk7MzWGo+LMzn7mAjWD8uQn0Skmls0gQ1UCjLIME25wGSidQqM1d00JNnb
-	9FwMYbumlFxpjiZ/PV+3mOO8s3dXKyEQSvhUv1w7/OZiqcUaIZFHrjbijhNKZnuF9MW2ajCkcTt
-	1N2ZZAagikpjlIjTF4a4pgigTV7PIKdfKnYrzinHclrpRGMCU80cNGvw+Jc2HUV4S2EAh9CmKK5
-	nQ3rhzXq7VS6envr8Xvo/lBOo
-X-Received: by 2002:a05:600c:8708:b0:4bd:ac38:3db8 with SMTP id 5b1f17b1804b1-4bdcf8d62e6mr51368495e9.24.1797956366383;
-        Tue, 22 Dec 2026 08:19:26 -0800 (PST)
-Received: from Ansuel-XPS24.localdomain ([109.52.225.136])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4eedde09e1asm20807395f8f.5.2026.12.22.08.19.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:19:26 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-Date: Tue, 22 Dec 2026 17:18:11 +0100
-Subject: [PATCH net-next v27 15/15] net: airoha: add phylink support
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iN4ovm8a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25F5E1F000D9;
+	Tue, 22 Dec 2026 16:20:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797956443;
+	bh=skHk0CNcT0i1z4KdBSLvAsO7MMYv6/ZhFvQ7mytyT/U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iN4ovm8aYmGkzqMMqfmoTx1PtRseIumKNChpGOI4CEJ2j6xriMVIsc/sQDTQ79tap
+	 lIOx0fqAd5KeRQpqHFrjvMmsEDyqkD21PhFAW2JR7UcvKK1Fq/mZgTxEuyH7K69KFD
+	 5VfqS+oUBeDFcLMvXakrGlrY8Z0YttrH8IxuxXV6qEsOouy1lCRVYVEs1uidcmPYeh
+	 1BZ1Ui6n72O2zguAob+s142xM0oYJqvGP1MD2V7mPytreM1srQdu8oCjIgIIc1fDOb
+	 Oviq6dQqf2g5lGzjAh+eBODaO2F796r2HUgFoJn7gsK7/KTKZiunE8nZlXQrtnwDWj
+	 O7DENN2s3c8+w==
+Message-ID: <sashiko-outbox-284583@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 5/8] media: qcom: camss: Add CAMSS Offline
+ Processing Engine driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Loic Poulain" <loic.poulain@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261222-camss-isp-ope-v15-5-ad8c9aa52cef@oss.qualcomm.com>
+References: <20261222-camss-isp-ope-v15-0-ad8c9aa52cef@oss.qualcomm.com>
+ <20261222-camss-isp-ope-v15-5-ad8c9aa52cef@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,416 +61,452 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-phylink-generic-pcs-v27-15-b8ad23a7bcc1@gmail.com>
-References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
-In-Reply-To: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
-To: Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew@lunn.ch>, 
- Heiner Kallweit <hkallweit1@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
- Lorenzo Bianconi <lorenzo@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Christian Marangi <ansuelsmth@gmail.com>, 
- Zhengping Zhang <zhengping.zhang@airoha.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=11990; i=ansuelsmth@gmail.com;
- h=from:subject:message-id; bh=2bWNv0lSjbvZbz9Ivm7BjdtwvgBz6QscMgtmGz1Z7rs=;
- b=kA0DAAoBrAAdCa2/6tcByyZiAGsqosPItnbyl0VdCmNInmoQUBsV2Zf9mW4RA0lBtJUgBd5dr
- YkBMwQAAQoAHRYhBEW63eqdf1tRgry4uawAHQmtv+rXBQJrKqLDAAoJEKwAHQmtv+rXJs0H/2yn
- TXudbmGU7OXNm9E/PMe1tv9+79thPAGUcwIi/39Ovpli4KFYqMwb1VlZOZfwc35DDk6seP2Pi8B
- +9g/I2i/GzBuJu3joL4pNi5Qe6g7u2lP7StuOUOncwLuMy7ryEzocFTvPKYpSKMNLnUr7c1W89I
- YxtF8SmobV1Z1Kzm/pvZXFvf2YjtHyeNzNQboezY8/Yx95VIRoKVz0d4O2sRrm0k56NiALnq4cZ
- 23fv4D9PSqlck9rqh8bFuughzdGI/FGDd2cJs5ClWegXRf7WuecQyLKa4iL/yW0ExzAsbpoiPB6
- HQecc0ALU23NqOEEOUa5nUilQQyP7d1NwGJ6V2k=
-X-Developer-Key: i=ansuelsmth@gmail.com; a=openpgp;
- fpr=45BADDEA9D7F5B5182BCB8B9AC001D09ADBFEAD7
+Date: Tue, 22 Dec 2026 16:20:42 +0000
 
-Add phylink support for each GDM port. For GDM1 add the internal interface
-mode as the only supported mode. For GDM2/3/4 add the required
-configuration of the PCS to make the external PHY or attached SFP cage
-work.
+Thank you for your contribution! Sashiko AI review found 11 potential
+issues to consider:
+- [Medium] media: qcom: camss: ope: destroying shared_ctx on close wipes
+  V4L2 state
+- [Medium] media: qcom: camss: ope: ope_probe() exposes video nodes
+  before ready
+- [Medium] media: qcom: camss: ope: zero-pixel trailing stripe fails
+  with -ERANGE
+- [Medium] media: qcom: camss: ope: ope_proc_adjust_src_compose() breaks
+  OPE_MIN_W
+- [Medium] media: qcom: camss: ope: ope_start_streaming() races with
+  ope_run_work()
+- [Medium] media: qcom: camss: ope: ope_unregister() races on vb2_queue
+  bitfields
+- [Medium] media: qcom: camss: ope: missing ISP params UAPI block
+  validation
+- [Low] media: qcom: camss: ope: ope_state_is_busy() reads vb2_queue
+  unlocked
+- [Low] media: qcom: camss: ope: data race on hw_ctx and GLUT cache vs
+  suspend
+- [Low] media: qcom: camss: camss_isp_params_copy_block() disagrees with
+  UAPI docs
+- [Low] media: qcom: camss: missing Assisted-by trailer requested by
+  maintainer
+--
 
-These needs to be defined in the GDM port node using the pcs-handle
-property.
+commit badcd6ad6e5f2e7afca8c99448f93114ffcb0cf2
+Author: Loic Poulain <loic.poulain@oss.qualcomm.com>
 
-Update and provide a .get/set_link_ksettings function that use phylink
-for ethtool OPs now that we fully support phylink.
+> media: qcom: camss: Add CAMSS Offline Processing Engine driver
+>
+> Add an image processing driver for the Qualcomm Offline Processing Engine
+> (OPE). OPE is a memory-to-memory ISP block that converts raw Bayer
+> frames to YUV, performing white balance, demosaic, chroma enhancement,
+> color correction and downscaling.
+>
+> The hardware architecture consists of Fetch Engines and Write Engines,
+> connected through intermediate pipeline modules for pix processing.
+>
+> The driver exposes three video nodes per pipeline instance:
+>   - ope_input: Bayer RAW input (V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
+>   - ope_disp_output: YUV output     (V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)
+>   - ope_params: ISP parameters (V4L2_BUF_TYPE_META_OUTPUT)
+>
+> Hardware features:
+>   - Stripe-based processing (up to 336 pixels wide per stripe)
+>   - White balance (CLC_WB)
+>   - Demosaic / Bayer-to-RGB (CLC_DEMO)
+>   - Color correction matrix (CLC_CC)
+>   - Gamma LUT (CLC_GAMMA)
+>   - RGB-to-YUV conversion (CLC_CHROMA_ENHAN)
+>   - MN downscaler for chroma and luma planes
+>
+> Default configuration values are based on public standards such as BT.601.
+>
+> Processing Model:
+> OPE processes frames in stripes of up to 336 pixels. Therefore, frames
+> must be split into stripes for processing. Each stripe is configured after
+> the previous one has been acquired (double buffered registers). To minimi=
+ze
+> inter-stripe latency, stripe configurations are generated ahead of time.
+>
+> The driver is split into three source files under the ope/ directory:
+>
+>   - core.c: the OPE m2m driver itself: probe, power management, V4L2/media
+>     device setup, format handling, stripe generation and hardware
+>     programming.
+>
+>   - pipeline.c/.h: a small declarative media-controller topology builder.
+>     Drivers describe their entire media graph, entities (video devices,
+>     subdevs, or base entities), their pads, and the links between them, in
+>     a static descriptor table. The builder validates the table, allocates
+>     and registers all entities, and creates all MC pad links. It is kept
+>     generic but currently only used by OPE.
+>
+>   - params.c/.h: V4L2 ISP parameter buffer validation and dispatch. It
+>     wraps the extensible V4L2 ISP parameters buffer format, validating
+>     the buffer size and each per-block header before forwarding every
+>     block to its driver-supplied handler.
+>
+> A userspace libcamera support can be found at:
+> https://github.com/jwrdegoede/libcamera/tree/master
+>
+> A test tool, camss-isp-m2m, can be found at:
+> https://github.com/loicpoulain/camss-isp-m2m-test
+>
+> Co-developed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+> Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+> Co-developed-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+> Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+> Link: https://github.com/jwrdegoede/libcamera/tree/master
+> Link: https://github.com/loicpoulain/camss-isp-m2m-test
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 
-Tested-by: Zhengping Zhang <zhengping.zhang@airoha.com>
-Acked-by: Lorenzo Bianconi <lorenzo@kernel.org>
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
----
- drivers/net/ethernet/airoha/Kconfig       |   2 +
- drivers/net/ethernet/airoha/airoha_eth.c  | 203 +++++++++++++++++++++++++++++-
- drivers/net/ethernet/airoha/airoha_eth.h  |   5 +
- drivers/net/ethernet/airoha/airoha_regs.h |  12 ++
- 4 files changed, 219 insertions(+), 3 deletions(-)
+[Severity: Low]
+As reported by Bryan O'Donoghue on v7 [1], this commit message is still
+missing an Assisted-by trailer disclosing tool-assisted work.
+Documentation/process/generated-content.rst expects that disclosure in the
+changelog as well as the cover letter, and it was agreed to add it on v7.
 
-diff --git a/drivers/net/ethernet/airoha/Kconfig b/drivers/net/ethernet/airoha/Kconfig
-index 1f6640a15fc9..3c7403870aa8 100644
---- a/drivers/net/ethernet/airoha/Kconfig
-+++ b/drivers/net/ethernet/airoha/Kconfig
-@@ -20,6 +20,8 @@ config NET_AIROHA
- 	depends on NET_DSA || !NET_DSA
- 	select NET_AIROHA_NPU
- 	select PAGE_POOL
-+	select FWNODE_PCS
-+	select PHYLINK
- 	help
- 	  This driver supports the gigabit ethernet MACs in the
- 	  Airoha SoC family.
-diff --git a/drivers/net/ethernet/airoha/airoha_eth.c b/drivers/net/ethernet/airoha/airoha_eth.c
-index 044ad0302ef3..9b57290bfb89 100644
---- a/drivers/net/ethernet/airoha/airoha_eth.c
-+++ b/drivers/net/ethernet/airoha/airoha_eth.c
-@@ -6,6 +6,7 @@
- #include <linux/of.h>
- #include <linux/of_net.h>
- #include <linux/of_reserved_mem.h>
-+#include <linux/pcs/pcs.h>
- #include <linux/platform_device.h>
- #include <linux/tcp.h>
- #include <linux/u64_stats_sync.h>
-@@ -2194,10 +2195,18 @@ static int airoha_dev_open(struct net_device *netdev)
- 		return -EBUSY;
- 	}
- 
-+	err = phylink_of_phy_connect(dev->phylink, netdev->dev.of_node, 0);
-+	if (err) {
-+		netdev_err(netdev, "could not attach PHY: %d\n", err);
-+		return err;
-+	}
-+
-+	phylink_start(dev->phylink);
-+
- 	netif_tx_start_all_queues(netdev);
- 	err = airoha_set_vip_for_gdm_port(dev, true);
- 	if (err)
--		return err;
-+		goto err_phy_stop;
- 
- 	if (netdev_uses_dsa(netdev))
- 		airoha_fe_set(qdma->eth, REG_GDM_INGRESS_CFG(port->id),
-@@ -2219,6 +2228,12 @@ static int airoha_dev_open(struct net_device *netdev)
- 		airoha_dev_lro_enable(dev);
- 
- 	return 0;
-+
-+err_phy_stop:
-+	phylink_stop(dev->phylink);
-+	phylink_disconnect_phy(dev->phylink);
-+
-+	return err;
- }
- 
- static int airoha_dev_stop(struct net_device *netdev)
-@@ -2226,6 +2241,8 @@ static int airoha_dev_stop(struct net_device *netdev)
- 	struct airoha_gdm_dev *dev = netdev_priv(netdev);
- 	struct airoha_gdm_port *port = dev->port;
- 
-+	phylink_stop(dev->phylink);
-+
- 	netif_tx_disable(netdev);
- 	airoha_set_vip_for_gdm_port(dev, false);
- 
-@@ -2239,6 +2256,8 @@ static int airoha_dev_stop(struct net_device *netdev)
- 	if (netdev->features & NETIF_F_LRO)
- 		airoha_dev_lro_disable(dev);
- 
-+	phylink_disconnect_phy(dev->phylink);
-+
- 	return 0;
- }
- 
-@@ -2829,6 +2848,24 @@ airoha_ethtool_get_rmon_stats(struct net_device *netdev,
- 	} while (u64_stats_fetch_retry(&dev->stats.syncp, start));
- }
- 
-+static int
-+airoha_ethtool_get_link_ksettings(struct net_device *netdev,
-+				  struct ethtool_link_ksettings *cmd)
-+{
-+	struct airoha_gdm_dev *dev = netdev_priv(netdev);
-+
-+	return phylink_ethtool_ksettings_get(dev->phylink, cmd);
-+}
-+
-+static int
-+airoha_ethtool_set_link_ksettings(struct net_device *netdev,
-+				  const struct ethtool_link_ksettings *cmd)
-+{
-+	struct airoha_gdm_dev *dev = netdev_priv(netdev);
-+
-+	return phylink_ethtool_ksettings_set(dev->phylink, cmd);
-+}
-+
- static int airoha_qdma_set_chan_tx_sched(struct net_device *netdev,
- 					 int channel, enum tx_sched_mode mode,
- 					 const u16 *weights, u8 n_weights)
-@@ -3696,7 +3733,8 @@ static const struct ethtool_ops airoha_ethtool_ops = {
- 	.get_drvinfo		= airoha_ethtool_get_drvinfo,
- 	.get_eth_mac_stats      = airoha_ethtool_get_mac_stats,
- 	.get_rmon_stats		= airoha_ethtool_get_rmon_stats,
--	.get_link_ksettings	= phy_ethtool_get_link_ksettings,
-+	.get_link_ksettings	= airoha_ethtool_get_link_ksettings,
-+	.set_link_ksettings	= airoha_ethtool_set_link_ksettings,
- 	.get_link		= ethtool_op_get_link,
- };
- 
-@@ -3752,6 +3790,161 @@ bool airoha_is_valid_gdm_dev(struct airoha_eth *eth,
- 	return false;
- }
- 
-+/* Nothing to do in MAC, everything is handled in PCS */
-+static void airoha_mac_config(struct phylink_config *config, unsigned int mode,
-+			      const struct phylink_link_state *state)
-+{
-+}
-+
-+static void airoha_mac_link_up(struct phylink_config *config, struct phy_device *phy,
-+			       unsigned int mode, phy_interface_t interface,
-+			       int speed, int duplex, bool tx_pause, bool rx_pause)
-+{
-+	struct airoha_gdm_dev *dev = container_of(config, struct airoha_gdm_dev,
-+						  phylink_config);
-+	struct airoha_gdm_port *port = dev->port;
-+	struct airoha_eth *eth = dev->eth;
-+	u32 frag_size_tx, frag_size_rx;
-+
-+	/* TX/RX frag is configured only for GDM4 */
-+	if (port->id != AIROHA_GDM4_IDX)
-+		return;
-+
-+	switch (speed) {
-+	case SPEED_10000:
-+	case SPEED_5000:
-+		frag_size_tx = 8;
-+		frag_size_rx = 8;
-+		break;
-+	case SPEED_2500:
-+		frag_size_tx = 2;
-+		frag_size_rx = 1;
-+		break;
-+	default:
-+		frag_size_tx = 1;
-+		frag_size_rx = 0;
-+		break;
-+	}
-+
-+	mutex_lock(&port->link_lock);
-+
-+	/* Configure TX/RX frag based on speed */
-+	if (dev->nbq == 1) {
-+		airoha_fe_rmw(eth, REG_FE_GDM4_TMBI_FRAG,
-+			      GDM4_SGMII1_TX_FRAG_SIZE_MASK,
-+			      FIELD_PREP(GDM4_SGMII1_TX_FRAG_SIZE_MASK,
-+					 frag_size_tx));
-+
-+		airoha_fe_rmw(eth, REG_FE_GDM4_RMBI_FRAG,
-+			      GDM4_SGMII1_RX_FRAG_SIZE_MASK,
-+			      FIELD_PREP(GDM4_SGMII1_RX_FRAG_SIZE_MASK,
-+					 frag_size_rx));
-+	} else {
-+		airoha_fe_rmw(eth, REG_FE_GDM4_TMBI_FRAG,
-+			      GDM4_SGMII0_TX_FRAG_SIZE_MASK,
-+			      FIELD_PREP(GDM4_SGMII0_TX_FRAG_SIZE_MASK,
-+					 frag_size_tx));
-+
-+		airoha_fe_rmw(eth, REG_FE_GDM4_RMBI_FRAG,
-+			      GDM4_SGMII0_RX_FRAG_SIZE_MASK,
-+			      FIELD_PREP(GDM4_SGMII0_RX_FRAG_SIZE_MASK,
-+					 frag_size_rx));
-+	}
-+
-+	mutex_unlock(&port->link_lock);
-+}
-+
-+/* Nothing to do in MAC, everything is handled in PCS */
-+static void airoha_mac_link_down(struct phylink_config *config, unsigned int mode,
-+				 phy_interface_t interface)
-+{
-+}
-+
-+static const struct phylink_mac_ops airoha_phylink_ops = {
-+	.mac_config = airoha_mac_config,
-+	.mac_link_up = airoha_mac_link_up,
-+	.mac_link_down = airoha_mac_link_down,
-+};
-+
-+static int airoha_fill_available_pcs(struct phylink_config *config,
-+				     struct phylink_pcs **available_pcs,
-+				     unsigned int num_possible_pcs)
-+{
-+	struct device *dev = config->dev;
-+
-+	return fwnode_phylink_pcs_parse(dev_fwnode(dev), available_pcs,
-+					num_possible_pcs);
-+}
-+
-+static int airoha_setup_phylink(struct net_device *netdev)
-+{
-+	struct airoha_gdm_dev *dev = netdev_priv(netdev);
-+	struct device_node *np = netdev->dev.of_node;
-+	struct airoha_gdm_port *port = dev->port;
-+	struct phylink_config *config;
-+	phy_interface_t phy_mode;
-+	struct phylink *phylink;
-+	int err;
-+
-+	err = of_get_phy_mode(np, &phy_mode);
-+	if (err) {
-+		dev_err(dev->eth->dev, "incorrect phy-mode\n");
-+		return err;
-+	}
-+
-+	config = &dev->phylink_config;
-+	config->dev = &netdev->dev;
-+	config->type = PHYLINK_NETDEV;
-+
-+	/*
-+	 * GDM1 only supports internal for Embedded Switch
-+	 * and doesn't require a PCS.
-+	 */
-+	if (port->id == AIROHA_GDM1_IDX) {
-+		config->mac_capabilities = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
-+					   MAC_10000FD;
-+
-+		__set_bit(PHY_INTERFACE_MODE_INTERNAL,
-+			  config->supported_interfaces);
-+	} else {
-+		int num_possible_pcs;
-+
-+		config->mac_capabilities = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
-+					   MAC_10 | MAC_100 | MAC_1000 |
-+					   MAC_2500FD | MAC_5000FD | MAC_10000FD;
-+
-+		num_possible_pcs = fwnode_phylink_pcs_count(dev_fwnode(config->dev));
-+		if (num_possible_pcs < 0)
-+			return num_possible_pcs;
-+
-+		config->num_possible_pcs = num_possible_pcs;
-+		config->fill_available_pcs = airoha_fill_available_pcs;
-+
-+		__set_bit(PHY_INTERFACE_MODE_SGMII,
-+			  config->supported_interfaces);
-+		__set_bit(PHY_INTERFACE_MODE_1000BASEX,
-+			  config->supported_interfaces);
-+		__set_bit(PHY_INTERFACE_MODE_2500BASEX,
-+			  config->supported_interfaces);
-+		__set_bit(PHY_INTERFACE_MODE_10GBASER,
-+			  config->supported_interfaces);
-+		__set_bit(PHY_INTERFACE_MODE_USXGMII,
-+			  config->supported_interfaces);
-+
-+		phy_interface_copy(config->pcs_interfaces,
-+				   config->supported_interfaces);
-+	}
-+
-+	phylink = phylink_create(config, of_fwnode_handle(np),
-+				 phy_mode, &airoha_phylink_ops);
-+	if (IS_ERR(phylink))
-+		return PTR_ERR(phylink);
-+
-+	dev->phylink = phylink;
-+
-+	return 0;
-+}
-+
- static int airoha_alloc_gdm_device(struct airoha_eth *eth,
- 				   struct airoha_gdm_port *port,
- 				   int nbq, struct device_node *np)
-@@ -3815,7 +4008,7 @@ static int airoha_alloc_gdm_device(struct airoha_eth *eth,
- 	dev->nbq = nbq;
- 	port->devs[index] = dev;
- 
--	return 0;
-+	return airoha_setup_phylink(netdev);
- }
- 
- static int airoha_alloc_gdm_port(struct airoha_eth *eth,
-@@ -3851,6 +4044,7 @@ static int airoha_alloc_gdm_port(struct airoha_eth *eth,
- 
- 	port->id = id;
- 	spin_lock_init(&port->stats_lock);
-+	mutex_init(&port->link_lock);
- 	eth->ports[p] = port;
- 
- 	err = airoha_metadata_dst_alloc(port);
-@@ -4046,6 +4240,8 @@ static int airoha_probe(struct platform_device *pdev)
- 			netdev = netdev_from_priv(dev);
- 			if (netdev->reg_state == NETREG_REGISTERED)
- 				unregister_netdev(netdev);
-+			if (dev->phylink)
-+				phylink_destroy(dev->phylink);
- 			of_node_put(netdev->dev.of_node);
- 		}
- 		airoha_metadata_dst_free(port);
-@@ -4084,6 +4280,7 @@ static void airoha_remove(struct platform_device *pdev)
- 
- 			netdev = netdev_from_priv(dev);
- 			unregister_netdev(netdev);
-+			phylink_destroy(dev->phylink);
- 			of_node_put(netdev->dev.of_node);
- 		}
- 		airoha_metadata_dst_free(port);
-diff --git a/drivers/net/ethernet/airoha/airoha_eth.h b/drivers/net/ethernet/airoha/airoha_eth.h
-index d270729e22ff..909e75fec279 100644
---- a/drivers/net/ethernet/airoha/airoha_eth.h
-+++ b/drivers/net/ethernet/airoha/airoha_eth.h
-@@ -612,6 +612,9 @@ struct airoha_gdm_dev {
- 	 * QDMA migration.
- 	 */
- 	spinlock_t txq_lock[AIROHA_NUM_NETDEV_TX_RINGS];
-+
-+	struct phylink *phylink;
-+	struct phylink_config phylink_config;
- };
- 
- struct airoha_gdm_port {
-@@ -621,6 +624,8 @@ struct airoha_gdm_port {
- 
- 	/* protect concurrent hw_stats accesses */
- 	spinlock_t stats_lock;
-+	/* protect concurrent GDM4 register access */
-+	struct mutex link_lock;
- 
- 	struct metadata_dst *dsa_meta[AIROHA_MAX_DSA_PORTS];
- };
-diff --git a/drivers/net/ethernet/airoha/airoha_regs.h b/drivers/net/ethernet/airoha/airoha_regs.h
-index 07dd04859fde..94d53d4c3ab7 100644
---- a/drivers/net/ethernet/airoha/airoha_regs.h
-+++ b/drivers/net/ethernet/airoha/airoha_regs.h
-@@ -371,6 +371,18 @@
- #define IP_FRAGMENT_PORT_MASK		GENMASK(8, 5)
- #define IP_FRAGMENT_NBQ_MASK		GENMASK(4, 0)
- 
-+#define REG_FE_GDM4_TMBI_FRAG		0x2028
-+#define GDM4_SGMII1_TX_WEIGHT_MASK	GENMASK(31, 26)
-+#define GDM4_SGMII1_TX_FRAG_SIZE_MASK	GENMASK(25, 16)
-+#define GDM4_SGMII0_TX_WEIGHT_MASK	GENMASK(15, 10)
-+#define GDM4_SGMII0_TX_FRAG_SIZE_MASK	GENMASK(9, 0)
-+
-+#define REG_FE_GDM4_RMBI_FRAG		0x202c
-+#define GDM4_SGMII1_RX_WEIGHT_MASK	GENMASK(31, 26)
-+#define GDM4_SGMII1_RX_FRAG_SIZE_MASK	GENMASK(25, 16)
-+#define GDM4_SGMII0_RX_WEIGHT_MASK	GENMASK(15, 10)
-+#define GDM4_SGMII0_RX_FRAG_SIZE_MASK	GENMASK(9, 0)
-+
- #define REG_MC_VLAN_EN			0x2100
- #define MC_VLAN_EN_MASK			BIT(0)
- 
+> diff --git a/drivers/media/platform/qcom/camss/ope/core.c b/drivers/media=
+/platform/qcom/camss/ope/core.c
+> new file mode 100644
+> index 0000000000000..768c774083285
+> --- /dev/null
+> +++ b/drivers/media/platform/qcom/camss/ope/core.c
+> @@ -0,0 +1,4395 @@
 
--- 
-2.55.0
+[ ... ]
 
+> +		s =3D clamp(s, OPE_STRIPE_MIN_W, last_sw);
+> +		tw +=3D DS_OUTPUT_PIX(s, 0, hs);
+> +		tc +=3D DS_OUTPUT_PIX(s / c_hsub, 0, hs);
+> +
+> +		if (tw =3D=3D dst && tc * c_hsub =3D=3D dst)
+> +			return hs;
+
+[Severity: Medium]
+Can ope_calc_h_scale() and ope_hsplit_output() accept a scale factor whose
+trailing stripe produces zero output pixels, causing ope_gen_stripes() to
+fail every frame with -ERANGE?
+
+Neither function clamps each stripe's output width to at least 1 pixel, but
+ope_gen_stripe_dsc() does:
+
+drivers/media/platform/qcom/camss/ope/core.c:ope_gen_stripe_dsc() {
+	...
+	dsc_y->output_width  =3D max_t(unsigned int, dsc_y->output_width, 1);
+	dsc_y->output_height =3D max_t(unsigned int, dsc_y->output_height, 1);
+	dsc_c->output_width  =3D max_t(unsigned int, dsc_c->output_width, 1);
+	dsc_c->output_height =3D max_t(unsigned int, dsc_c->output_height, 1);
+	...
+}
+
+For example, scaling a 1920-pixel 10-bit Bayer input (6 stripes of 320
+pixels) down to 50 pixels in NV12 selects denom =3D 60 (hs =3D 32 << 21), w=
+here
+the first 5 stripes already emit all 50 Y and 25 C pixels and the trailing
+16-pixel stripe yields 0.  ope_hsplit_valid() accepts that compose width,
+but at runtime ope_gen_stripe_dsc() clamps the trailing stripe to 1 pixel,
+so ope_gen_stripes() accumulates 51 Y and 26 C pixels and rejects every
+queued frame with -ERANGE.
+
+[ ... ]
+
+> +static const struct v4l2_isp_params_block_type_info ope_params_type_info=
+[] =3D {
+> +	[CAMSS_PARAMS_WB_GAIN_V1_4]       =3D { sizeof(struct camss_params_wb_g=
+ain_v1_4) },
+> +	[CAMSS_PARAMS_CHROMA_ENHAN_V1_2]  =3D { sizeof(struct camss_params_chro=
+ma_enhan_v1_2) },
+> +	[CAMSS_PARAMS_COLOR_CORRECT_V1_3] =3D { sizeof(struct camss_params_colo=
+r_correct_v1_3) },
+> +	[CAMSS_PARAMS_GLUT_V1_5]          =3D { sizeof(struct camss_params_glut=
+_v1_5) },
+> +};
+
+[Severity: Medium]
+Should ope_params_type_info[] supply .block_validate callbacks for these
+parameter blocks?
+
+v4l2_isp_params_validate_buffer() only checks block types, sizes, and
+conflicting enable/disable flags.  Without per-block validation, non-zero
+_pad fields (which camss-config.h requires to be zero) and out-of-range
+coefficients or qfactor values are accepted and silently truncated or
+sign-wrapped by FIELD_PREP() instead of returning -EINVAL.
+
+In addition, camss_isp_params_copy_block() copies block->header.flags
+verbatim without rejecting or masking bits outside
+V4L2_ISP_PARAMS_FL_BLOCK_ENABLE and V4L2_ISP_PARAMS_FL_BLOCK_DISABLE, so
+userspace can pass reserved or driver-private flag bits.
+
+[ ... ]
+
+> +	/* From here on a job is allowed to consume this queue's buffers */
+> +	scoped_guard(spinlock_irqsave, &ctx->queues_lock)
+> +		ctx->queues[idx].streaming =3D true;
+> +
+> +	if (idx =3D=3D OPE_QUEUE_FRAME_IN) {
+> +		ctx->fmt_in.sequence =3D 0;
+> +		ope_adjust_power(ctx->ope);
+> +	} else if (idx =3D=3D OPE_QUEUE_DISP_OUT) {
+> +		ctx->fmt_out.sequence =3D 0;
+> +	}
+> +
+> +	ope_try_schedule(ctx);
+
+[Severity: Medium]
+Can ope_run_work() pick up this context before sequence counters are reset
+and before ope_adjust_power() updates the OPP and interconnect votes?
+
+ope_sched_resume() unconditionally queues ope->run_work (for example at the
+end of a prior ope_stop_streaming() or system resume), and ope_run_work()
+does not hold ctx->vbq_lock:
+
+CPU0 (STREAMON)                     kworker (ope_run_work)
+ope_start_streaming()
+  queues[idx].streaming =3D true
+                                    ope_sched_next() -> ope_job_ready()
+                                    ope_run_job()
+                                      ope_start()  <-- before power votes
+  ctx->fmt_in.sequence =3D 0            ope_job_finish()
+  ope_adjust_power()                    fmt_in.sequence++  <-- data race
+
+This races on fmt_in.sequence / fmt_out.sequence and can start DMA while
+interconnect bandwidth and OPP votes are still at their stopped values.
+Resetting the sequence counter before setting streaming =3D true and
+serializing ope_adjust_power() against ope_run_work() would avoid both
+races.
+
+[ ... ]
+
+> +	min =3D (struct v4l2_rect){
+> +		.width  =3D ALIGN(DS_MIN_OUTPUT(sink_crop->width), halign),
+> +		.height =3D ALIGN(DS_MIN_OUTPUT(sink_crop->height), valign),
+> +	};
+> +
+> +	/* Keep the downscaling ratio within the phase step range */
+> +	v4l2_rect_set_min_size(compose, &min);
+> +	ope_sd_adjust_crop_rect(compose, &bounds, halign, valign);
+> +
+> +	/* Round down to a width the stripe split can produce exactly */
+> +	if (!in_fmt)
+> +		return;
+> +
+> +	while (compose->width > min.width &&
+> +	       !ope_hsplit_valid(sink_crop->width, compose->width, in_fmt->alig=
+n, halign))
+> +		compose->width -=3D halign;
+
+[Severity: Medium]
+Can this loop shrink compose->width below OPE_MIN_W and still leave it on
+an invalid width?
+
+Since DS_MAX_RATIO is 512 and OPE_MAX_W is 5376, min.width is at most 12,
+which is always below OPE_MIN_W (24).  For a 5376-pixel 10-bit input with
+NV12 output, ope_hsplit_valid() is false for every even width in 12..28, so
+requesting a compose width in 24..28 drives compose->width down to 12.
+ope_disp_set_fmt() clamps width to OPE_MIN_W, so the ope_proc -> ope_disp
+link can no longer validate and fails with -EPIPE.
+
+Enforcing OPE_MIN_W as the lower bound and searching upward when no smaller
+valid width exists would keep the negotiated width valid for both subdevs.
+
+[ ... ]
+
+> +static bool ope_state_is_busy(struct v4l2_subdev *sd, struct v4l2_subdev=
+_state *state)
+> +{
+> +	struct ope_dev *ope =3D ope_from_subdev(sd);
+> +	struct ope_ctx *ctx;
+> +	bool busy =3D false;
+> +
+> +	if (!ope || state !=3D sd->active_state)
+> +		return false;
+> +
+> +	scoped_guard(spinlock, &ope->ctx_lock)
+> +		list_for_each_entry(ctx, &ope->ctx_list, list)
+> +			busy |=3D ope_ctx_is_busy(ctx);
+> +
+> +	return busy;
+> +}
+
+[Severity: Low]
+Is there a data race here when ope_ctx_is_busy() reads
+vb2_start_streaming_called() without holding ctx->vbq_lock?
+
+In struct vb2_queue, start_streaming_called shares a 32-bit bitfield word
+with sibling flags such as streaming, waiting_in_dqbuf, and is_busy, which
+video-node ioctls update non-atomically under ctx->vbq_lock.  Calling
+ope_state_is_busy() from subdev format or selection ioctls while a video
+node ioctl runs triggers a read-write data race on that bitfield word.
+
+[ ... ]
+
+> +	/* Let a job of this context complete */
+> +	ope_sched_pause(ctx->ope);
+> +
+> +	for (unsigned int i =3D 0; i < OPE_QUEUE_COUNT; i++)
+> +		ope_deinit_vq(ctx, i);
+> +
+> +	/* Do not leave the hardware state pointing at a context about to be fr=
+eed */
+> +	if (ctx->ope->hw_ctx =3D=3D ctx)
+> +		ctx->ope->hw_ctx =3D NULL;
+> +	ope_glut_cache_invalidate(ctx->ope);
+
+[Severity: Low]
+Can ope_ctx_destroy() race with ope_runtime_suspend() on ope->hw_ctx and
+the GLUT cache fields?
+
+When the autosuspend timer expires on pm_wq, ope_runtime_suspend() clears
+ope->hw_ctx and calls ope_glut_cache_invalidate() without holding
+ope->mutex or synchronizing with ope_sched_pause():
+
+CPU0 (close)                        pm_wq (autosuspend)
+ope_ctx_put()
+  mutex_lock(&ope->mutex)
+  ope_ctx_destroy()
+    ope_sched_pause()               ope_runtime_suspend()
+    if (ope->hw_ctx =3D=3D ctx)           ope->hw_ctx =3D NULL;  <-- data r=
+ace
+      ope->hw_ctx =3D NULL;
+    ope_glut_cache_invalidate()       ope_glut_cache_invalidate()
+
+Both sides write the same invalidation values, so this does not corrupt
+hardware state, but it is an unsynchronized data race on those fields.
+
+[ ... ]
+
+> +	if (!ope->shared_ctx) {
+> +		struct ope_ctx *ctx =3D ope_ctx_create(ope);
+> +
+> +		if (IS_ERR(ctx)) {
+> +			ret =3D PTR_ERR(ctx);
+> +			goto err_fh_del;
+> +		}
+> +	}
+> +
+> +	ope->open_count++;
+
+[ ... ]
+
+> +static void ope_ctx_put(struct ope_ctx *ctx)
+> +{
+> +	struct ope_dev *ope =3D ctx->ope;
+> +
+> +	guard(mutex)(&ope->mutex);
+> +
+> +	if (--ope->open_count !=3D 0)
+> +		return;
+> +
+> +	ope->shared_ctx =3D NULL;
+> +	scoped_guard(spinlock, &ope->ctx_lock)
+> +		list_del(&ctx->list);
+> +	ope_ctx_destroy(ctx);
+> +}
+
+[Severity: Medium]
+Does destroying ope->shared_ctx when the last file descriptor closes wipe
+configured V4L2 video-node state?
+
+These are MC-centric video nodes rather than a per-fd M2M device, so
+closing and reopening a node must not reset its configuration
+(Documentation/userspace-api/media/v4l/open.rst).  Because ope_ctx_put()
+destroys shared_ctx when open_count reaches zero, the next open recreates
+it with default formats (24x16 SBGGR10P/NV24), framerate, and ISP params,
+while ope_proc and ope_disp keep their subdev active states.  Separate
+v4l2-ctl or v4l2-compliance calls then lose their format settings and hit
+-EPIPE during link validation.
+
+Keeping the single device-wide context alive for the lifetime of the device
+(or preserving format and parameter state across close/open) would keep
+video-node and subdev state in sync.
+
+[ ... ]
+
+> +	scoped_guard(spinlock, &ope->ctx_lock) {
+> +		list_for_each_entry(ctx, &ope->ctx_list, list) {
+> +			for (unsigned int i =3D 0; i < OPE_QUEUE_COUNT; i++)
+> +				vb2_queue_error(&ctx->queues[i].vq);
+> +		}
+> +	}
+
+[Severity: Medium]
+Can calling vb2_queue_error() here without ctx->vbq_lock race with open
+file handles modifying sibling bitfields in struct vb2_queue?
+
+vb2_queue_error() performs a non-atomic q->error =3D 1 write on the 32-bit
+bitfield word that also holds streaming, waiting_in_dqbuf, and is_busy,
+which are serialized by q->lock (ctx->vbq_lock):
+
+CPU0 (unbind)                       CPU1 (open fd)
+ope_unregister()
+  ope_stop_all_streams()            ope_release()
+  ...                                 mutex_lock(&ctx->vbq_lock)
+  spin_lock(&ope->ctx_lock)           vb2_queue_release()
+  vb2_queue_error(vq)                   ... (writes sibling bitfields)
+    q->error =3D 1  <-- RMW data race
+
+A concurrent read-modify-write can lose updates to sibling bitfields or
+drop q->error =3D 1.  Pinning shared_ctx and calling vb2_queue_error() under
+ctx->vbq_lock (as ope_stop_all_streams() does) would serialize it properly.
+
+[ ... ]
+
+> +	ret =3D ope_v4l2_register(ope);
+> +	if (ret) {
+> +		platform_set_drvdata(pdev, NULL);
+> +		return dev_err_probe(dev, ret, "V4L2 registration failed\n");
+> +	}
+> +
+> +	/* Everything @ope_irq() touches is in place, let interrupts in */
+> +	enable_irq(ope->irq);
+> +
+> +	/* Only now let userspace use the already visible video nodes */
+> +	scoped_guard(mutex, &ope->mutex)
+> +		WRITE_ONCE(ope->ready, true);
+
+[Severity: Medium]
+Can userspace openers such as udev's v4l_id fail with -ENODEV during
+probe?
+
+ope_v4l2_register() calls video_register_device() for all three video nodes
+before registering subdevs, creating links, registering the media device,
+and calling enable_irq(), while ope->ready is still false and ope->mutex is
+not held.  Any open() triggered by the device add uevent before
+WRITE_ONCE(ope->ready, true) hits if (!ope_hw_ready(ope)) in ope_open() and
+fails with -ENODEV, causing udev to miss V4L2 capability properties.
+
+Holding ope->mutex across registration (or enabling the IRQ and setting
+ope->ready before exposing the video nodes) would avoid failing early
+openers.
+
+> diff --git a/drivers/media/platform/qcom/camss/ope/params.h b/drivers/med=
+ia/platform/qcom/camss/ope/params.h
+> new file mode 100644
+> index 0000000000000..e525e8798c82d
+> --- /dev/null
+> +++ b/drivers/media/platform/qcom/camss/ope/params.h
+> @@ -0,0 +1,98 @@
+
+[ ... ]
+
+> +	/* Neither flag: update the parameters, keep the module enabled or disa=
+bled */
+> +	if (!(block->header.flags & state_mask))
+> +		hdr->flags =3D (hdr->flags & ~state_mask) | state;
+
+[Severity: Low]
+Does this handling of flags =3D=3D 0 contradict the prose in
+Documentation/userspace-api/media/v4l/metafmt-qcom-isp.rst?
+
+metafmt-qcom-isp.rst states that a block carrying
+V4L2_ISP_PARAMS_FL_BLOCK_DISABLE bypasses the module and any other block
+updates its configuration and leaves it enabled.  Here, when neither flag
+is set, camss_isp_params_copy_block() preserves the prior disable state (as
+in generic v4l2-isp.rst), so submitting color_correct or glut (which start
+disabled in ope_default_config) with flags =3D=3D 0 leaves the module bypas=
+sed.
+
+[1] https://lore.kernel.org/r/b0bab6df-a9e0-46c9-8a41-7ff22dd8f7f9@linaro.o=
+rg
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-camss-isp-=
+ope-v15-0-ad8c9aa52cef@oss.qualcomm.com?part=3D5
