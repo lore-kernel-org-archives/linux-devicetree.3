@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928115;
-	b=RpRKp2JO3iKg3sKzpaAIqg7Z9v2yZ9/FW2ZDNlol1gXtTyBAYmMPyqa440mr8VyDAqr2
-	 4cAWiAYSDGAIwy8rSeFNFKCj3FqwHz0MCh3vC8vxk05VHqh1QIqi0GpX1YQCjR6KOaLtw
-	 DpPVsaQRfEpiThnYgZAyKNJfRpa/MkWN5Tc6L9wm4+DzCHATlh4upRwPlT6HRzR6sHml7
-	 Ix/g9tTipwUQwEcxvwvnmeh44WoLbL5DLvWiGL9NQ5emMqp/Eymai7+I7E/jLPxaMEWaR
-	 gnpCB1BowqKmLUNBL5TDyAZoSBv/uR9/Q3FUMaEh0Cfh+hKu8OQC1xKHEdUFb67cZNA==
+	t=1797928132;
+	b=O31VmKm2hwh2FbaYMmwoOaSgvx2UcRYnl9ZkZGZhukF3oYshDA0dEWBRhv3H6/1vJhVm
+	 Hp1jeFsdL1f7QF5uwjA1UHgXCwwuz0oNcVhbxTMp4wiFfoK+eVBW0VAw552gSN4wcYumF
+	 qO0o4KEkgAJt8276rnyXTRTyuGlM91VXq4t25MKKDmWCX/KX2PaE27Gey/XOiayfefZFy
+	 Y5uFyZPdH9ZQyF1Ywl4of6QTDqSa9Y+zYZx9loM1/tupjsxD+9Sh1pym7BDndQb6BQjNZ
+	 OoHF4QOqnjMv2pUCE4fcUHHtyrbqYlO2eDPgTFgs1oqk1kO3qvgrkmSYCjF++HXCUNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928132;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7FpEZEhKygWc+ivpFNQ0M6CxchLRVKfuZE2l0+RjZuw=;
-	b=ZkG8l24L8bhjtcPJ6KYT7l9NXQjk73Os4WRtwUuVWzjeWPVDcDWcVBR8XN8h/9J/fY1L
-	 gdbKUsGoDmnRGTGL7NuPc325QblJVHmds1syM4bXbQ/LjTG4OBgpDcJVv9T4FbiTauEye
-	 9W3RN8Au61uE+d4jLuKMMvyP56PkQqzJCie0fL4PuI+TAtofQbXkrMOQSw30smoJ1N42D
-	 PVIoS5qNChdxonEB5uZKbp52MlBc41ToHjLZWa7k+o7NlvS1+Wlbm6WJXBebcmqzx3uZI
-	 fioOilRHxdIZx7ywVvSAKy1y2kyIC9A1hqjaGWSHyFX/1NZDfsadoC0+krB4NMe0kZg==
+	bh=nt1RpmdisYati2AIK79YfQPjQOBL/sDWU57Tl+lISZM=;
+	b=V3ttOBgcKc4g5ZLVU0AIwzdrdzZ+scEqf2DandrPvDRFimzaxQbhxFJoLfe2knf8F3bG
+	 4KE2GjL6TovcVJYsr+hFzfLNr6o1kU67Ywo79UPv9g9g/IHzASNStadBy2Ds+22iJSP+k
+	 e5AX/gYE0CIq/vpx5uCREAbtrJ5kQRBdCupYCnHsF95Fhu6YJFon+aGS0cx4HU/48e10Z
+	 1INLNWCA6V5G8IqWoO9rbcV/r23RAc3PNmDWqD2FFGJ/EZrrN8QXS8uMKe7cXruMm+hkn
+	 FexVUy4EVcJIniSaaQXlW9H7swSCf+p+pYSnivnfHHuvYru3ZSEJVsl3OC9Ab9G2MPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAJifrF9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LEtHxB0e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACC2606A31A;
-	Tue, 22 Dec 2026 08:28:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83890606A333;
+	Tue, 22 Dec 2026 08:28:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAJifrF9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0D421F000D9;
-	Tue, 22 Dec 2026 08:28:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LEtHxB0e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5C311F000D9;
+	Tue, 22 Dec 2026 08:28:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797928114;
-	bh=7FpEZEhKygWc+ivpFNQ0M6CxchLRVKfuZE2l0+RjZuw=;
+	s=k20260515; t=1797928132;
+	bh=nt1RpmdisYati2AIK79YfQPjQOBL/sDWU57Tl+lISZM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IAJifrF9Hu4+bH7HX6lG046YWaIGOu1faAewaFSckQYIwoQNlGM/HOGJDzlvs6Vs/
-	 W7QZ1AVN4QDhk9oix3o4Xqmg67Vzssm/2aepXN0BJtBdC0Nqo4La0OaSG+d7LFjjIQ
-	 TfBVcUibnzXkQ6FYZyM3i1ViAbAxN1FzQlK9/RjmKsQO76SP2W3VslwKrwBVBX+E1Z
-	 58SKVn5AaSaEiC/NRPl/YJzfuL/hAafUbSMhv7zhIAD6/7W9YtWh8mZo453DI472zq
-	 6vu21Wf2+hSeX9KpPPXVwWhRQVBYRjlqWVdi/xTOU5Afu4Yt8NoAV6+OnCTHrRPZEn
-	 1hkHLl3GIzYOg==
-Date: Tue, 22 Dec 2026 09:28:31 +0100
+	b=LEtHxB0eZuqAGwl2GojeRdSAp0REAEi61KpcOidWogql2QadblHdVEpvE0ynWWuh9
+	 TKY2X7g/7NHHZ39+txi0T1BYJ0f6HzbnSfwnWbsjW7d9WmMF74gDoL3SqXB8ecHcbr
+	 v8eCZFPTipi/jlEp3ttV0F7fWD2loN5kHMhzTLk+lkq8cyrkbxbmBR1hRlzE1KTPek
+	 m/K2vM+dRnW9Us4B/ImtmNdvAGsueRK1AKMv6IPXc+u0ivxRkJYk5vEzz0PlvwTPTm
+	 8a/R+CiwkE7JlWk73HxhaxRuZTQKjpeWCWwo8Gh+ds7BhhP/C7674AFbW24KIgRv2Z
+	 22YwrpjK/dnEQ==
+Date: Tue, 22 Dec 2026 09:28:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Aiden Isik <aidenisik@member.fsf.org>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 1/5] dt-bindings: soc: samsung: exynos-sysreg: Add
- compatibles for Exynos5515
-Message-ID: <20261222-weightless-vague-robin-d2ec7a@quoll>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, devicetree@vger.kernel.org, 
+	Peter Griffin <peter.griffin@linaro.org>, Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 3/5] dt-bindings: arm: samsung: Add lucky7 board
+ binding
+Message-ID: <20261222-lovely-impressive-malamute-8abe75@quoll>
 References: <20261221-for-next-lucky7-v4-0-53db140646c2@member.fsf.org>
- <20261221-for-next-lucky7-v4-1-53db140646c2@member.fsf.org>
+ <20261221-for-next-lucky7-v4-3-53db140646c2@member.fsf.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,21 +62,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261221-for-next-lucky7-v4-1-53db140646c2@member.fsf.org>
+In-Reply-To: <20261221-for-next-lucky7-v4-3-53db140646c2@member.fsf.org>
 
-On Mon, Dec 21, 2026 at 08:08:55PM +0000, Aiden Isik wrote:
-> Add Exynos5515 compatibles for the following sysreg controllers:
-> - top
-> - peri
-> - fsys
+
+On Mon, 21 Dec 2026 20:08:57 +0000, Aiden Isik wrote:
+> Add device tree binding for the Samsung Galaxy Watch FE (SM-R861/SM-R866)
+> board, based on the Exynos5515 SoC.
 > 
 > Signed-off-by: Aiden Isik <aidenisik@member.fsf.org>
-
-I won't take these until merge window finishes, so to clear DT patchwork
-backlog:
+> ---
+>  Documentation/devicetree/bindings/arm/samsung/samsung-boards.yaml | 6 ++++++
+>  1 file changed, 6 insertions(+)
+> 
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
