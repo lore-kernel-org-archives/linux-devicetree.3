@@ -1,104 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797923474;
-	b=NL3CchmGEnetplTeT2skHHIKQTXqFtrn/91XFwcvjlt8dtcWoJqiflKQN5r0HfNLg/Sy
-	 h9hQ5J1fvNq1NdYmTa0HLtkhLHaIJlvpKEELosxSTHsjG3oVcwdaBePrL82QsdAYpWQvX
-	 UMsbjfchgG57NWlzwaT05MdodNnzdhNj90IEhMlL7Rc5IdR1yqJIhKO2wn7OAKdLpdUiN
-	 olhBz2Z2975HP3hXNk/WbFw1gEOEm3mig6g4kt/CxE3aFKnYciwvgeeeDYSy13Kw31j86
-	 aO5KzgXjdIGj+LqBv0joPsTGESzNJPY+OBGwQiVpyjq6NhaOBmLMBhMWdQLoJeImfIA==
+	t=1797923586;
+	b=LoyT0phx73HRIhRqLKlyU/V/ZVa9OoGusdgpzbOnMmqRd5uuMF1n95uP8Uwj1Ou7Nmtg
+	 Od3itgOebXBW1g+Qz8a5xaNmA0adyyhINLI6Aam46XBh+99Bw2R3hWKjoeHKauF0Hj5B1
+	 Vv6CxEYI9NIdOMKP3JxHXusfm306CJZWoglXKgvx0M29sAca7IfgBTCKvaLfmiS4XFZKa
+	 qZi89H0eXeqBPuwQS0x5iG8OVds/0dacanaAnNGHddxZBSs6OmR4V5BMlZEI+/IPdSKFr
+	 ITIAcWg89LI8qSDRy68RiNudo8k8N5Z36D+yPZ/poLgFOMShuKjEAmxDjwV47kShl4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797923474;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
-	b=bih1eWZFzLU05LICTq9/rvW24qsPGnuwJLY5/ZE5ndoc6iSOnu5OLDf/+xkZJHCBMR8m
-	 Uz2iLUhLRRq2d4SfZHR1aUAZwhImqoiq3Nn83hHqCscnS/XKHpCZo+qu+46ioZxeNsCV/
-	 FfLvg4y5ev4sZ/6moUCFA2VCofvapTc6gldTOCNnhnYcynAnge8N7RYOVwhiY8+FX5Y9l
-	 ZOCC5YTEnuS8/5rt8x2a4zGmHzaSQV/rDksF2yPhYFVl6f0+VB/JpNd4svMJVwtflYevY
-	 dPkn47u3PNWpjPYkc0Z0NAY5gwd8H+obHvr9Am43PTc881OQFxm3EYq30twIKwLqILw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797923586;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ilWWRYAJpp3Vojv1Hqsr7omwcuClJ+6+dnDmtZ7K/Fk=;
+	b=doXA1UsgACMbPn5D0hXiZI5D08YfgJ70ytG7e/f0LhHxOSBHP0FVWcekKYTzRSyAzIlM
+	 ouSrvlj7WQqN5PEu+wyj9ssIgmSzOqNlRwQqpZeWIlI4BzfbuFVj+llCv4WjfydbCyEx/
+	 XHe1p68gmKobKOxzxwtKU9dgizRS9wo3bPgHpUlBn32em0foNtWEZ5yra96/jGbHKnIIL
+	 2FY+rztnBxib8WsinmAfpQyWklqx34otcm0iQSnwkwvA2u0TPq4LsXOfZkRxwUSyUawHT
+	 ZO54qm285QdZvYHhMAppxlUSODr+Gr9V/7nUac7w4utVKdrQ3HwIlWj5mhFlvYwbRQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jHw30oYY;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.100
+Received: from out28-100.mail.aliyun.com (out28-100.mail.aliyun.com [115.124.28.100])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F24606A680
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 07:11:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02F24606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jHw30oYY
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so703368c88.1
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 23:11:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797923473; x=1798528273; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
-        b=jHw30oYYxKGhtVx7Jt5ByXCx50+MXuSkS6Qjx4+IbAfiElupMcqKOzeXOgZsYQ8mFN
-         3l+Oe0G7AJkyt891ywUR97VvxQmrxom7YX4U6v6p30OZR6kSWt9iMFalhKc0VT/PpTIb
-         x17+u2+vfTBUaBLBGyuOT0XHvsFbkpR3lfkWrSR1M/ItxfYasi1LKOecn10AOGI8S4Oe
-         qGj3MbJ3DY9IAhlMU3EGONjyR59kXx2cb9RdOmMgxx0oVHQ2mAvgxW7uaJyEVrzYKJwH
-         q5NsePw8eBLAlWdigRx9u+8icpF+1Cix1ugyOG/iuOgkLpayFirEDlgtkazvkeKqZ8SO
-         q4HQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797923473; x=1798528273;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R/Qf6mL8vxZ9oN1hZtaJf28flPschXQxvK4pylfgVcw=;
-        b=K+thztNaXVgQACVq+VLSJpRXicuiUQb00fsC5xOgNXdZ9gqkdDCOaWc/hOZ0cRb9kD
-         QJfoc/mq9l7oNFkPMFotVZS1lIe3VZzuDL+aOAyyqoafHf74xxYkxfVSGQWlO5O5US6X
-         +um4L9oNZLQoP46zR5uxiaZQLme8cVHg6cWGCPU4LX0/4FtI0seb8fwm99nJ02pyVFOJ
-         s7WWRq6q32AWW24UUC98wzKZLR4CXsvIbTTrKXPuhzyXGcIcYRssbC8bGUGOC/eSQIGY
-         u7OOsWfyGKA3uaclYItHrzTLoHRqbrtFQeaeud3R2eOOpFTDk+Q7XrQZIf1Rqfx/mUyd
-         C9Cg==
-X-Forwarded-Encrypted: i=1; AL+hErE/VfomSM2MIfROe3UK9O1afqpDzrs+0xuaRg9/6QzDf1XkqSfPuxiBkAxmt9isD9TUJ3URUyjMMgIY@vger.kernel.org
-X-Gm-Message-State: AB4q+uEU2C56l2Aaelvot1HAvlcV33GkF/mBI19mVjKRWxPuWM0za8K0
-	JwFhM8NQOR6mQYxVO+ZXFAkQNSIhIF6NImC7BBaOoxzkdDZxDP1S5P26
-X-Gm-Gg: AZFdTZeK6kE7brDetOKvnIKXCmQb6b3NhRKY+dt64/pAJmmHWE1kNzKuTG5iTR0Zw10
-	MXEiemURVlmX545fc7ZuekvG0MrYzF270LuxkhPmxLCTL19qkywE5aPfkvSHbqRjAjVETtw9oyL
-	AncsLha/Ptv/KgF61SjsDBXgbDi+jCYYt6//PlT34RXTe9rFoC1tiEGTj9yRPgwtkQ6Dr0VRXp9
-	ySNnVSSkLM1fbOae0rN/p7ifRcoOF6GBrgCXuYLYZ3kSw3PY4Dao4c0zulYiED6E0OrQHWmHAOp
-	IdrtJFNb0Yf9TopNzANKLCYK+04EGniB0C1HmFQgLEb8kAEx/5iW/bmIGLMKN9RWl66JH7cxwJB
-	K47YF8Z8pD4aCn5ZAj5GEQACdYyyivRIu9sCN1ZXCMyGg5Y5Vj3U9WB+0cWLPmgpTERIVCL8Z4S
-	2c6UbQLUcdQTkUPFU/x4RYpHif5eXfoWOn8p8DKY30AWMImfbwLqXWgdj5xepDF6oSmCh5aVuHi
-	jrgPn12acWT1HzdD3x3lSYGpzPR8PWceSfE6DNGyoU8XF2m7HlnjvtBQbHpnmke56D+o5wUqjuv
-	3K+SgKMwcqCMMau6cR2S4eiJmKqg5cUbUdS1qzaitWdy9TCq+bUtndK3TNFls9omDPmKmoikonQ
-	W7jExcsoOUUCo+D1mblFP0mjhKkktlwQKAhGmXUN6jwQrdg6HVal1KrVdaTKVlFv9ctgRRAYB
-X-Received: by 2002:a05:7300:504:b0:379:f7aa:1013 with SMTP id 5a478bee46e88-38b182a901cmr1628175eec.15.1797923472985;
-        Mon, 21 Dec 2026 23:11:12 -0800 (PST)
-Received: from Developer ([102.70.111.57])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm36000863c88.11.2026.12.21.23.11.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 23:11:12 -0800 (PST)
-From: Seke Kazuru <kazuruuni@gmail.com>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Alexander Graf <graf@amazon.com>,
-	Chen Pei <cp0613@linux.alibaba.com>,
-	kexec@lists.infradead.org,
-	linux-mm@kvack.org,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	regressions@lists.linux.dev,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5BC7606A684;
+	Tue, 22 Dec 2026 07:13:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5BC7606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436332|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0208765-0.00028719-0.978836;FP=13177425017659203088|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037026024;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kTVD4EV_1797923580;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kTVD4EV_1797923580 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 15:13:00 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew@lunn.ch,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mmyangfl@gmail.com,
+	horms@kernel.org,
+	linux@armlinux.org.uk,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree property name
-Date: Tue, 22 Dec 2026 09:10:54 +0200
-Message-ID: <20261222071055.597-1-kazuruuni@gmail.com>
-X-Mailer: git-send-email 2.51.0.windows.1
-In-Reply-To: <ayesLWYsZz_OB3H1@kernel.org>
-References: <20261216102159.1434-1-kazuruuni@gmail.com> <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com> <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com> <ayesLWYsZz_OB3H1@kernel.org>
+Cc: devicetree@vger.kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	david.laight.linux@gmail.com,
+	ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com,
+	wei.zhang@gl-inet.com,
+	sijia.huang@gl-inet.com,
+	robh@kernel.org,
+	willemb@google.com,
+	mail@tioan.org
+Subject: [PATCH v20 net-next 4/5] net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
+Date: Tue, 22 Dec 2026 15:12:50 +0800
+Message-Id: <20261222071251.3430711-5-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261222071251.3430711-1-kyle.switch@motor-comm.com>
+References: <20261222071251.3430711-1-kyle.switch@motor-comm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -110,30 +75,226 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Mike,
+Add DSA tag support for Motorcomm YT922x switches.  YT922x uses the
+same ETH_P_YT921X EtherType and the same 8-byte tag length as YT921x,
+but the tag layout differs, so a separate tag driver is needed instead
+of extending tag_yt921x.c.
 
-On Sun, Dec 20, 2026 at 12:21:33PM +0200, Mike Rapoport wrote:
-> Please don't top-post on the Linux kernel mailing lists.
+The new driver documents both the to-CPU and from-CPU tag layouts.
 
-Sorry about that.
+Add Kyle as the co-maintainer for the Motorcomm DSA driver.
 
-> https://lore.kernel.org/kexec/20260811162642.3504565-1-pratyush@kernel.org/
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
+---
+ MAINTAINERS          |   2 +
+ include/net/dsa.h    |   2 +
+ net/dsa/Kconfig      |   6 ++
+ net/dsa/Makefile     |   1 +
+ net/dsa/tag_yt922x.c | 128 +++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 139 insertions(+)
+ create mode 100644 net/dsa/tag_yt922x.c
 
-Thanks.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index aefdb00f6a61..1892fa79b196 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -18984,12 +18984,14 @@ F:	drivers/net/phy/motorcomm.c
+ 
+ MOTORCOMM YT921X ETHERNET SWITCH DRIVER
+ M:	David Yang <mmyangfl@gmail.com>
++M:	Kyle Switch <kyle.switch@motor-comm.com>
+ L:	netdev@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
+ F:	Documentation/networking/devlink/yt921x.rst
+ F:	drivers/net/dsa/motorcomm/
+ F:	net/dsa/tag_yt921x.c
++F:	net/dsa/tag_yt922x.c
+ 
+ MOXA SMARTIO/INDUSTIO SERIAL CARD
+ M:	Jiri Slaby <jirislaby@kernel.org>
+diff --git a/include/net/dsa.h b/include/net/dsa.h
+index a81fe7ae4d18..1dc1260e2dc3 100644
+--- a/include/net/dsa.h
++++ b/include/net/dsa.h
+@@ -64,6 +64,7 @@ struct tc_action;
+ #define DSA_TAG_PROTO_KS8995_VALUE		36
+ #define DSA_TAG_PROTO_LAN9645X_VALUE		37
+ #define DSA_TAG_PROTO_RZT2H_ETHSW_VALUE		38
++#define DSA_TAG_PROTO_YT922X_VALUE		39
+ 
+ enum dsa_tag_protocol {
+ 	DSA_TAG_PROTO_NONE		= DSA_TAG_PROTO_NONE_VALUE,
+@@ -105,6 +106,7 @@ enum dsa_tag_protocol {
+ 	DSA_TAG_PROTO_KS8995		= DSA_TAG_PROTO_KS8995_VALUE,
+ 	DSA_TAG_PROTO_LAN9645X		= DSA_TAG_PROTO_LAN9645X_VALUE,
+ 	DSA_TAG_PROTO_RZT2H_ETHSW	= DSA_TAG_PROTO_RZT2H_ETHSW_VALUE,
++	DSA_TAG_PROTO_YT922X		= DSA_TAG_PROTO_YT922X_VALUE,
+ };
+ 
+ struct dsa_switch;
+diff --git a/net/dsa/Kconfig b/net/dsa/Kconfig
+index 3c18314aee95..f2b45933d08d 100644
+--- a/net/dsa/Kconfig
++++ b/net/dsa/Kconfig
+@@ -245,4 +245,10 @@ config NET_DSA_TAG_YT921X
+ 	  Say Y or M if you want to enable support for tagging frames for
+ 	  Motorcomm YT921x switches.
+ 
++config NET_DSA_TAG_YT922X
++	tristate "Tag driver for Motorcomm YT922x switches"
++	help
++	  Say Y or M if you want to enable support for tagging frames for
++	  Motorcomm YT922x switches.
++
+ endif
+diff --git a/net/dsa/Makefile b/net/dsa/Makefile
+index 3cd53124448d..ce53586c7eee 100644
+--- a/net/dsa/Makefile
++++ b/net/dsa/Makefile
+@@ -46,6 +46,7 @@ obj-$(CONFIG_NET_DSA_TAG_TRAILER) += tag_trailer.o
+ obj-$(CONFIG_NET_DSA_TAG_VSC73XX_8021Q) += tag_vsc73xx_8021q.o
+ obj-$(CONFIG_NET_DSA_TAG_XRS700X) += tag_xrs700x.o
+ obj-$(CONFIG_NET_DSA_TAG_YT921X) += tag_yt921x.o
++obj-$(CONFIG_NET_DSA_TAG_YT922X) += tag_yt922x.o
+ 
+ # for tracing framework to find trace.h
+ CFLAGS_trace.o := -I$(src)
+diff --git a/net/dsa/tag_yt922x.c b/net/dsa/tag_yt922x.c
+new file mode 100644
+index 000000000000..f4dd736cb7f5
+--- /dev/null
++++ b/net/dsa/tag_yt922x.c
+@@ -0,0 +1,128 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Motorcomm YT922x Switch Extended CPU Port Tagging
++ *
++ * Copyright (c) 2026 Kyle switch <kyle.switch@motor-comm.com>
++ *
++ */
++
++/*
++ * To define the from cpu tag format 8 bytes.
++ *
++ * To-CPU (RX) tag format, 8 bytes:
++ *
++ *   tag[0]: TPID (default: 0x9988)
++ *   tag[1]: VID lookup
++ *   tag[2]: bit 5:2  - RX source port
++ *   tag[3]: reserved (set to 0)
++ *
++ * From-CPU (TX) tag format, 8 bytes:
++ *
++ *   tag[0]: TPID (default: 0x9988)
++ *   tag[1]:
++ *	bit 8:0 - Dst port mask (bit n maps to port n+1)
++ *	bit 9 - Force Dst Port mask
++ *	bit 12:10 - Inter priority
++ *	bit 13 - Inter priority valid
++ *   tag[2]: bit 15  - Dst port 0
++ *   tag[3]: reserved (set to 0)
++ *
++ */
++
++#include <linux/etherdevice.h>
++
++#include "tag.h"
++
++#define YT922X_TAG_LEN 8
++#define YT922X_TAG_NAME		"yt922x"
++#define YT922X_TAG_PORTMASK_0	BIT(15)
++#define YT922X_TAG_PORTMASK_M	GENMASK(8, 0)
++#define  YT922X_TAG_PORTS(x)		FIELD_PREP(YT922X_TAG_PORTMASK_M, (x))
++#define YT922X_TAG_FORCE_DST	BIT(9)
++#define YT922X_TAG_PRIO_M	GENMASK(12, 10)
++#define YT922X_TAG_PRIO_EN	BIT(13)
++#define  YT922X_TAG_PRIO(x)	(FIELD_PREP(YT922X_TAG_PRIO_M, (x)) | YT922X_TAG_PRIO_EN)
++#define YT922X_TAG_RX_PORT_M	GENMASK(5, 2)
++
++static struct sk_buff *
++yt922x_tag_xmit(struct sk_buff *skb, struct net_device *netdev)
++{
++	unsigned long ports;
++	__be16 *tag;
++	u16 ctrl;
++
++	skb_push(skb, YT922X_TAG_LEN);
++	dsa_alloc_etype_header(skb, YT922X_TAG_LEN);
++	tag = dsa_etype_header_pos_tx(skb);
++
++	tag[0] = htons(ETH_P_YT921X);
++	ports = dsa_xmit_port_mask(skb, netdev);
++	/*To fill in the case where the port index is not 0 */
++	ctrl = YT922X_TAG_PRIO(skb->priority) | YT922X_TAG_FORCE_DST |
++	       YT922X_TAG_PORTS(ports >> 1);
++	tag[1] = htons(ctrl);
++	if (ports & BIT(0)) {
++		/* To fill in the case where the port index is 0 */
++		ctrl = YT922X_TAG_PORTMASK_0;
++		tag[2] = htons(ctrl);
++	} else {
++		tag[2] = 0;
++	}
++	tag[3] = 0;
++
++	return skb;
++}
++
++static struct sk_buff *
++yt922x_tag_rcv(struct sk_buff *skb, struct net_device *netdev)
++{
++	unsigned int port;
++	__be16 *tag;
++	u16 rx;
++
++	if (unlikely(!pskb_may_pull(skb, YT922X_TAG_LEN))) {
++		kfree_skb(skb);
++		return NULL;
++	}
++
++	tag = dsa_etype_header_pos_rx(skb);
++
++	if (unlikely(tag[0] != htons(ETH_P_YT921X))) {
++		dev_warn_ratelimited(&netdev->dev,
++				     "Unexpected EtherType 0x%04x\n",
++				     ntohs(tag[0]));
++		kfree_skb(skb);
++		return NULL;
++	}
++
++	/* Locate which port this is coming from */
++	rx = ntohs(tag[2]);
++	port = FIELD_GET(YT922X_TAG_RX_PORT_M, rx);
++	skb->dev = dsa_conduit_find_user(netdev, 0, port);
++	if (unlikely(!skb->dev)) {
++		dev_warn_ratelimited(&netdev->dev,
++				     "Couldn't decode source port %u\n", port);
++		kfree_skb(skb);
++		return NULL;
++	}
++
++	/* Remove tag and update checksum */
++	skb_pull_rcsum(skb, YT922X_TAG_LEN);
++	dsa_strip_etype_header(skb, YT922X_TAG_LEN);
++
++	return skb;
++}
++
++static const struct dsa_device_ops yt922x_netdev_ops = {
++	.name = YT922X_TAG_NAME,
++	.proto = DSA_TAG_PROTO_YT922X,
++	.xmit = yt922x_tag_xmit,
++	.rcv = yt922x_tag_rcv,
++	.needed_headroom = YT922X_TAG_LEN,
++};
++
++MODULE_DESCRIPTION("DSA tag driver for Motorcomm YT922x switches");
++MODULE_LICENSE("GPL");
++MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_YT922X, YT922X_TAG_NAME);
++
++module_dsa_tag_driver(yt922x_netdev_ops);
+-- 
+2.25.1
 
-> The renaming series should have bumped compatibility string, that's the
-> only fix required.
-
-Agreed that the string should change. One thing on arm64: the
-compatible check is in kho_populate(), and early_init_dt_check_kho()
-returns before calling it when linux,kho-bootmem is missing. So with
-"kho-v5", an update from v7.3 on arm64 would still drop the handover
-with no message. On x86 the receiver would print "incompatible with
-'kho-v5'".
-
-Would a two-patch v2 be acceptable: bump KHO_FDT_COMPATIBLE to "kho-v5",
-and add a pr_warn() in early_init_dt_check_kho() when linux,kho-fdt is
-present without linux,kho-bootmem?
-
-Thanks,
-Seke
