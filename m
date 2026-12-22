@@ -1,81 +1,166 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.151.120
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797899927;
-	b=0Of2vAVNC3rS0PfxKdNunBFjrXR9tOKs5bFordG/Ow8CkfqVYKJ5M9OQrm5BAlMfpQTa
-	 vn1OMWnN2Hl1fAjXS8hLvQr0238/nxcaUV1d6FU97EEU6vLeXHVPtVlSScFlvLy4lKABb
-	 BIG4GNC6mAuP9ikS9LscMaA1rn3PAFzYzMaXRDPi4YhKAUGwDGfbwDLh00xCVodThIbVM
-	 ZuJcIIwxC1U7MrEEj256qHC5M5KLy2U+h5JlbyDL7ezEf3CIqwombnt3itggndI5jOnIs
-	 PQjGeY6YvRWPAj/B7F5l4NPu/+x0zzk1C9vJBQmBKxzmVP2NPAGJikN4w6Y6OP/B47g==
+	t=1797901908;
+	b=Ctv9puSTLw26BvYnCXS6UxjHD78k75U++9AUzBjwEZsohsSNHl9GsPIgb7WnQ9LeLWHG
+	 3+Wuomln2H2I7S3kUaP59NLJiBC8Wr/1yHU9ISGvN/kq7+6imPzdkQgRycJv8kUlCD/Yb
+	 axCLrKc1LcukpTs0xaNyaHqLu0h92tTkkbmeq2t70h4XoR/iMDHtJLr8i2CEfLcG308O5
+	 Uhm3elIURaRUbR0ryP/dZ59mQuWU8ZCQXPJt7AcVTfNiG2wWG9gDkqb1rWP06xvGwTfsI
+	 kYiwBsg4XC4HS1ugt+ItbAsNhb32WdQnB1fj6sIs6m+Yw5JC7WaI7a4pEBmhiMa/NcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797899927;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=IcSvWt82xzjYbM9FWFWaXWeeo4gwDevh6qQdajOEQG0=;
-	b=KxaJt+XwlO+aFKjiOtiRbaUtAKwuMffzCb0w6ybYDgYpcEZw+uzLI8Hdzohk3wHGNnBR
-	 zeK3+fp0Xq3VLsZGevmXNo2vwIdXtvCChH0SpO83eFnE6kF78qGlbDZsXjRHMubYK9PdL
-	 g87udn/Gkks/aN1UTRA8bbhJyCzyLATlJ3z58PM9OPvPPeezk/NIz9X/RVE/QBxOmnRYt
-	 BiMskOlrUm3aa+uaxwpqjwxlzdl8wmrBq7LlxaT90gZ9l+je+VTPm/BYGWH7e43yikZzy
-	 D/la6Tdkizfry5GyKlhmAaOGia1bFPnb/CsArSFHGabXhj/7xTMLjXkh9ot8kOLvsIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797901908;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Language:Content-Type:Content-Transfer-Encoding;
+	bh=80pzAbOYW1DaDZ4D4XFmxvHhwSjncaNJ31xcMRPtWsQ=;
+	b=l1WyIQyb82dcjQzqnRsLcdvwZ+H8MlAlMW3q/A3EyLLe0TgTPU2WnnnmG1K7BhWHmvWX
+	 Q5503GTHKmvewqxHyNrdklmglRFS/Lu7G6N66lNBmkwPUddhob4ZSzon54O+Al6FJNeT2
+	 FBDcX7hrYjXy/4QQpwmBhGluwtaBNXOTu4bZgR93ZivyiAZRKw6LsfAvNjtYAlBkx6doe
+	 aKjy55Ucf5CVV1ctArbAg5Qk2irh4xqy+qsaYGpcY3OPHnajD1L0N5qVHbq4tOwH/tfOT
+	 Ej+CTTxxl6cL+4rAKeCPhzcx13w+CCHZ7tO9Doprp2KLyuxQD8x2HWz9n9EcKJOEVoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=onsemi.com;
+	spf=pass smtp.mailfrom=onsemi.com;
+	dkim=pass header.d=onsemi.com header.i=@onsemi.com header.a=rsa-sha256 header.s=mimecast20250127 header.b=S05otAND;
+	arc=none smtp.remote-ip=170.10.151.120
+Received: from usb-smtp-delivery-120.mimecast.com (usb-smtp-delivery-120.mimecast.com [170.10.151.120])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05FE0606A31A
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 00:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05FE0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6d0207e15b8so309365a12.0
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 16:38:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1797899920; x=1798504720; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IcSvWt82xzjYbM9FWFWaXWeeo4gwDevh6qQdajOEQG0=;
-        b=DBm/cl+zC2epO2Mh0tfafc92pckCvUOux1pMh/DHn1ksy8pJa65uDjilTmHKZzoXfC
-         VrokC0F2gnxri0wPo4V+UR9heu/DimYXGEf7aDmeGgYVDtNO+fWHE1y7U4whHTASITQ2
-         Ds/SAuVkBXwKmgxAXMPo2HsyUhDPkcYuniWw4zydkdc85DRnQzZL7BlztsBWw+k+ztJb
-         W1TZK/i44HZjIEvy8cufg+/DAEy+YNwjvmZ7OIWkT8GgZHaQ19LDWqN5tpyocIv/XrOt
-         fz3eZSYQGHPY9WCE9UUxKZYkGBoBchSlOr7d24ubQoj2bKE5ywxzrPl6Q0c96btcgFVd
-         GCdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797899920; x=1798504720;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IcSvWt82xzjYbM9FWFWaXWeeo4gwDevh6qQdajOEQG0=;
-        b=OMrogHcdz3ng8tM6DMdglqPdOut30H3ImvjW1Zf11V6RoAaoy8D1nbCelNjwSAfLJf
-         F68ERYDfBVcGwldpmvU09kTKF1P5z/ztE951W+FQOKm/bIZdMe/IW3XgTpIXpSRKy5zd
-         Xu6J4uNcv7zUUDhWM3bm5XMWJsI9gVFBpUa1R5xzWV+4vYfvSBG1u49hcHIKmZCmxiaE
-         P51wsDdZdCjNbHsbJdBhIhHpUIUgleC5HmJiInY9G931E1MX9vMcbIe2kwugJc/aCbXN
-         SuRMRkXEF6Z9AoKI2dlzawrXHp3cmSupy8UreQEIYN+cdNRjOJiFi0XZIcgBXXuLkw9q
-         ysjQ==
-X-Forwarded-Encrypted: i=1; AL+hErHP74+HvHjyVUqKNr5r+kJAZq85kIqPadtjhtuaV1WOWpacLd2WxPpQ8Gm/DzvsmdhZuOfOZ1/e4Zkr@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmbebmB0S59s3qU/lfMkiwWmhWIPFVtuyc0kymR9lg1YAi5MJQ
-	SZZHnFnyHbBRNaA0QFJat1N5a8U+KOQZHunvo6yJGT+tcsgf+GWQkjqArgkjZJZr2Q==
-X-Gm-Gg: AZFdTZfFnH9nfCV0xkovQvFII0PaGw04Nn30Sy3WEQ9p8gAJzdfn7bDyMnpBWUARuTV
-	xQG4aXyYjxnnz8unI/k25T6QPWcwMJXAgiOdprE7+LhCK+6BTt8NVoYUJI7WceYGJfhlomDEgxc
-	5lhGrzvk2DZSvCo6bL0FuQy8XMXCMo8D+TjZsDqAZb+3PdHB8+kTz2AUykmXzgalFF/3rLK3PTf
-	RyJM6DhDKcZX4wKYMi4Jsh/rJsjactuGXCuNxKhv/is8kouKGmfs/P11Vss/FpVCNSotXNOulf/
-	8bHACLqooFi0dLxjbfwmhrGTw++KiT97DFL4qOI91ED86E9QJTi8t5JRT12C7pSt0RpMlOZnvRy
-	2V2Zov4NJqhbEzo/on/Qd6Iif979Fl3zmks14v3k35Io5GlJzPogZEcLXJ0saVgMqpM5BI1fTg+
-	7D6BhYprbWt+ghIq6U8U0ejwSAfqmjBX92wcT+jvTL6l8db41fBlvuj/v7URPo/27u3exokBPsK
-	ZxWaJ2zLeac1Jmj/mUpOZY+aJto5EaRbCCXU5IcwjhY5Bb5eRaXGVaMa7XXvcJSu8tHIcol4Ugu
-	MmT8pDSjBPQUsqMjC7+H0lvBPh0nWOndjVQkrvMKUGNpb2Hw95OhFFHgN9MvFqkKmMSSFg==
-X-Received: by 2002:a05:6402:13d5:b0:6b7:1d67:eeec with SMTP id 4fb4d7f45d1cf-6d2ff5e4c19mr167058a12.14.1797899920306;
-        Mon, 21 Dec 2026 16:38:40 -0800 (PST)
-Received: from localhost (c131-94.icpnet.pl. [85.221.131.94])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce43f60cd2sm2117899a12.11.2026.12.21.16.38.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 16:38:39 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EED9606A334
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 01:11:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EED9606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=onsemi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onsemi.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=onsemi.com header.i=@onsemi.com header.a=rsa-sha256 header.s=mimecast20250127 header.b=S05otAND
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onsemi.com;
+	s=mimecast20250127; t=1797901902;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=80pzAbOYW1DaDZ4D4XFmxvHhwSjncaNJ31xcMRPtWsQ=;
+	b=S05otANDCnpOpxUpkEQTnHdfq24iKvmi96umw6DIAJB2JulmduavRmaLaI1Nn2GWQCgqoQ
+	9BISK2sjycBAfCemSsLg55fDOfQDn+ZU7oIQSZZ0Ty4uEZNJxx1K8o8q7JFDY5P1ZqnOaZ
+	PyDW/VrUuCkvkR9/daOb4E+7BE0RbZFh7nnbm8i7rQHlpGpC2DK+v0TlSBCAJLhFiRrTaH
+	U9pT08p3Wg76cFydiEi6wAnqj79sHtvGigNYDvPmpt8fjh/4BIaH70cLYB/eEFkJrbj6cF
+	b4CRINFhSw8tXJKVoAVPuuLzLbEvfYE0JvlV3ihqycWGa56yEF+A0AJvV6aImw==
+Received: from CY3PR05CU001.outbound.protection.outlook.com
+ (mail-westcentralusazon11013008.outbound.protection.outlook.com
+ [40.93.201.8]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ usb-mta-37-Ns7PGC6UOz20WexNXoz0dw-1; Tue, 22 Dec 2026 01:11:26 +0000
+X-MC-Unique: Ns7PGC6UOz20WexNXoz0dw-1
+X-Mimecast-MFC-AGG-ID: Ns7PGC6UOz20WexNXoz0dw_1797901880
+Received: from CH0PR02MB7867.namprd02.prod.outlook.com (2603:10b6:610:110::22)
+ by SJ0PR02MB11799.namprd02.prod.outlook.com (2603:10b6:a03:403::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Tue, 22 Dec
+ 2026 01:11:17 +0000
+Received: from CH0PR02MB7867.namprd02.prod.outlook.com
+ ([fe80::d722:d686:a9cb:6c2e]) by CH0PR02MB7867.namprd02.prod.outlook.com
+ ([fe80::d722:d686:a9cb:6c2e%5]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 01:11:17 +0000
+From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
+	<davem@davemloft.net>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "robh@kernel.org" <robh@kernel.org>,
+	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org"
+	<conor+dt@kernel.org>, "parthiban.veerasooran@microchip.com"
+	<parthiban.veerasooran@microchip.com>, "horms@kernel.org" <horms@kernel.org>,
+	"corbet@lwn.net" <corbet@lwn.net>, "skhan@linuxfoundation.org"
+	<skhan@linuxfoundation.org>, "rdunlap@infradead.org" <rdunlap@infradead.org>,
+	"richardcochran@gmail.com" <richardcochran@gmail.com>, "andrew@lunn.ch"
+	<andrew@lunn.ch>, "hkallweit1@gmail.com" <hkallweit1@gmail.com>,
+	"linux@armlinux.org.uk" <linux@armlinux.org.uk>, "edumazet@kernel.org"
+	<edumazet@kernel.org>, "piergiorgio.beruto@gmail.com"
+	<piergiorgio.beruto@gmail.com>, "willemb@google.com" <willemb@google.com>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+	"jerry.ray@microchip.com" <jerry.ray@microchip.com>,
+	"ciprian.regus@analog.com" <ciprian.regus@analog.com>
+Subject: RE: [PATCH net-next v14 07/15] net: ethernet: oa_tc6: Support for
+ hardware timestamp
+Thread-Topic: [PATCH net-next v14 07/15] net: ethernet: oa_tc6: Support for
+ hardware timestamp
+Thread-Index: AQHdjCRLJZu8SaPri0egPmgyWadwhbdisG0AgAQg64A=
+Date: Tue, 22 Dec 2026 01:11:16 +0000
+Message-ID: <CH0PR02MB786757460F43A3ED08EB86408358A@CH0PR02MB7867.namprd02.prod.outlook.com>
+References: <20261214-s2500-mac-phy-support-v14-7-75475944266b@onsemi.com>
+ <179759393221.3147.16142344910210251831@kernel.org>
+In-Reply-To: <179759393221.3147.16142344910210251831@kernel.org>
+Accept-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CH0PR02MB7867:EE_|SJ0PR02MB11799:EE_
+x-ms-office365-filtering-correlation-id: 77da910f-50a8-421c-eca4-08df5fc87af3
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|7416014|376014|366016|1800799024|261021123027099003|261009223027099003|10067099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|11063799006|56012099006|4143699003|38070700021|22082099003|18002099003
+x-microsoft-antispam-message-info: RondZbVKn3r3nksWbuFv8cUste703baWqk4t1q0Jo3klt+n7PvgH4IPV+JG/0eqku/t46nQ2JpD0Ib6M10YYSl/dgDpKQRdNs1XVUoWszr7nW67JosWWFajxEte7d7WOTWRdH7kQpP60BZqgA7F6Xk/uolG49k4bWTHTnEyzMffgn9QMJGJt8hwUiI6iBN3NsWfVwrZYCwHzaWc5UeIqi1wEzsSqXryDrFdSvljbyu32SiOZk0Dc7JEzfWZGlXd6e2G0SilJMcX676OB5kQCa71TThO34xmYDW3EqMSb/YDl9bK4tu7dBO4Mz5N+j7SS3if6wtstFwaCbzrFul3BXG4WsfMYkYJzcAgzS8S+Zkr+RSf/Dg6EhPBE+3/rcd2iHlbVZzQnPIcHsdoytYefLCVBD28i2J8KOpNW09L9bGvjHj28K60LNOOmvKqO3o3gNoUHMGzuufOzKk4rI6XRVC7cmsUzWP4wp9Y+MfplyFaXirmh5XpkrweCwjVhB8At/Diwv8K/1KofWs8c0zcngzybX/8t1fox3y4PRXbN/rYOztZx/aAMhtB8aofXNplemO85++u7wG/mbNReKCqheEzc1dqLAlVmndJKaMs/4LIst3XRbaV1StVJgcunbarZY59bIenopQs43ysnR2mCVH6VvGngfB48A1545iTp3iE=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR02MB7867.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(366016)(1800799024)(261021123027099003)(261009223027099003)(10067099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(11063799006)(56012099006)(4143699003)(38070700021)(22082099003)(18002099003);DIR:OUT;SFP:1101
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?cHVUZmhMaFlXZWZqdzMrZHZENFEzVld5L0gzNHd2Sjc0WHNrKzhqVklmeVIv?=
+ =?utf-8?B?bTExYnVTNlBPWG1URlJMVjU1THdPUkE0OTI5b3pFenVOQnBnYng0MllJdTVq?=
+ =?utf-8?B?R3RURm5vWGpLK21NTDlSQkpIWHI1UVZPaUZHQUVYdUlGL1VLNi9tVStmNTI1?=
+ =?utf-8?B?UThudTR4STFFYnFKL1FHTGQrTU9iTUJIRnJkY2ZBaEZ6Q2dZeXN3ZEpMUURu?=
+ =?utf-8?B?eWtuOVRBU2s4OUQvU0ovd3pzU1JiQ2wyY0lBekdINkcxU2VGeDNZSUNJbGtx?=
+ =?utf-8?B?QWtOVmR6RU83UVY3VlcxYWtUbXljWjIzYTMrT2JUTHF0OTArUXNwSld1THJ0?=
+ =?utf-8?B?U2FHWWJkTXY4RnY0bzBTeW5rRXJNTFdJYWtQZFlvaWoxZ0ViZ1c3V1Q3WmdT?=
+ =?utf-8?B?bm1hbXR2cFBrc1A5QmxnNWxXWXJYOXdFR3d1ZEN5UVhEQTJ4SUwyMTJvUUZy?=
+ =?utf-8?B?WXNEdGpwTlRNREZwTm84ejBBeU90aVhlZGN2bWJYcCtBTUVLS08wdEZkalNm?=
+ =?utf-8?B?SzFVZE16Mkw0cUkyMktMWnpMMEtET0ZweGhNYTRQNzVZQmtqNjE5anJPaGpH?=
+ =?utf-8?B?UzF1THhLUG9qZzZma3lGblJaMTlaN2o4aHRIaFl2NDhHRnZTZy9mQXh1SG1Q?=
+ =?utf-8?B?cmNucHlRbW12WGZOanFWYVZKYVVMZEJ3anRPeVpnN1ViSm96MEFLQUw3dStB?=
+ =?utf-8?B?QTd6SjI5UG1VbzBpOVpFWXhHd1paQURJRkQ1Z2YxYWtMYmFWL1F6VlgrV2t5?=
+ =?utf-8?B?TFlJczdERE9UaG9tWkovTStkam1jTDBQdUFVcUJlaTd4MUpKVUIrQmJvVnFk?=
+ =?utf-8?B?Q2FvL3d0OGNQRkdSUDd0d2gwcENrM0RVdUpQVXRPdmQ3dWREVnRtV2NnNDRJ?=
+ =?utf-8?B?U3lVNlZUYlFjbUhKekNZeXVneGptTTVRQW0zdXBETHdoRksxUms4OGtONWhK?=
+ =?utf-8?B?U0taSzh5R2RQZlkzaW9NTCtIRk9zenhUdnpHVGUxQmFZUW41eUVJUTVoYXZQ?=
+ =?utf-8?B?MGtVRFJGdTV0Qncrb0l6K1BkN2c3MTh6UjE2ZndGb3JkbWFwSExnaGhxWmky?=
+ =?utf-8?B?UGdhZ0JSMEtFS3RYYVJrS1lwakZTUUdwanFxR1U1UG1PQ29RRzNhQWd4TmZL?=
+ =?utf-8?B?Ym9Zc2ozcGpwMlNUUU85cmtuaFJVeWJFWm1QRVZ0bnBLaFJjRG0wWGdObnVO?=
+ =?utf-8?B?S0RtSEF5SDBORmF5Z2JqaFV4c2FhT29LSE1aNHVhYzhyeTA1TSszUURjWU1N?=
+ =?utf-8?B?dnRVaHROelF3Uis1NjgxRU5OYU5aWjdIQmFQck93TnhEZWx2SDJjNjV6NlV5?=
+ =?utf-8?B?dFFKZjRUa1dGZ3N1bzkvOEpXeXUwY1VURVlnVTJ4d1prL0NPclVZRjRHbjl1?=
+ =?utf-8?B?OExOYnFYRXNDZE5FdEpueHNFYk1IdjlZNU0rb3JkNU1NNXA1R3Ixby8xK1N5?=
+ =?utf-8?B?cnU3LytNZFJCUE0wMWREK2JnMkVSaFhGLzY1a3dIUE94NWhIb2FQaTlhNmcw?=
+ =?utf-8?B?aHhiOUZFSDlCR0traXFyaDY1Zm13MEdlNyt6dDUzdU5vc1QzWjVDU3NJWmdn?=
+ =?utf-8?B?N1B3cUtlR1VFdGdyNzFubml0bGRFdFhyckNXLzU4UjBkUEFYMm5ObWF6a1R5?=
+ =?utf-8?B?WGZteHh1SEVLZW5aeC9BV1FEWFVxVE00UExTWVVITURkZTczaFZYbElKaWFV?=
+ =?utf-8?B?MWFBVkdxcEYzbEZ3RjhFbkoxVnhUVmJjcVNlK2lKOGU3eGFBN0xUL2d3enFF?=
+ =?utf-8?B?bnlBb0pjcVNnRHpuVHVEQXpsSk1NU0RmdVNRMlBWak84K0dZTGJHTGFtY2tR?=
+ =?utf-8?B?YmNwbm1lRWF3VndhVUgweTV4cFB3VU9mcGtMTHFCSFd4TU5WR2VLNVhpWVRW?=
+ =?utf-8?B?dEsrOW1sb0UzRmZQNXNMeHRqU1FvbEhCS2Z4UzlvM3lCd1F3VzlJRWwxNEpn?=
+ =?utf-8?B?aFp0dHlpdVJwSTBHSFJobGJHSWNxb3RVek5xaFZNWW1RZkRqYjlHQ2tjdjRF?=
+ =?utf-8?B?andGQ25nOWxhdHlFejkzUTdjWk5adFZJbmorRmM5VnFUY2xGQ2tjanM0NStw?=
+ =?utf-8?B?eThTMGNwRytFL3hTMzhKNk1qQ3A3RFBGNnNPZE90RHdnVjFMZWl5M085Y3Y3?=
+ =?utf-8?B?U2ErS0FEWTJQd3RPK0M1UWRablpLamhMTlFzWk16SG5NMS8wNWl0SXo5YVpX?=
+ =?utf-8?B?cTlYeUdSVWFmcjNnZjZoUlN2aEZUaysyK3hEZVBzQ1pudEtoWDVZd3Z5KzF5?=
+ =?utf-8?B?QTh2dTc5KzE3dGVxME55Q0UxOW5vSFRVQ0owV2h1eVhGcFRTREFiKyt1aWw1?=
+ =?utf-8?B?NVE5TXhscmE0WjBreXc1ZWtBeTZKOEZxaUxuQ0NpTXZyakE4aUlvQlZjZUZX?=
+ =?utf-8?Q?IGynPWDcvcvAznys=3D?=
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,166 +169,66 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: Wk839BhL7+vAS0/RlGm8YcixILVqKHJzKRAdgNqPmU6uXlGYAtG63peD7NoRHY2pMQ6yg2bWGWmaSUtu1fYLSo0B4KRuLBKZD5hhWd+n8/+b/6axMmf03HhvFJ/too6au2iw9N9gIEG4kFJkVoTDNpxCxOgPGOSDbplzNADjC42JmqYmRDlwWgqsPTl1qrLkg7gSCzjJeiZ4lzw/ymq5bRqQWcKoMN/remRenra9BorWndHzmeo/+rcnjA1xQRDMYKX41YFFpdO+huPm1yEZK5b8HGyK/L+LdSWlB8eYc/+aniXanSkfVI/9oHvIpearyul1chvQ7CoHFZ2hSwofBA==
+X-OriginatorOrg: onsemi.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CH0PR02MB7867.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 77da910f-50a8-421c-eca4-08df5fc87af3
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 01:11:17.0103
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 04e1674b-7af5-4d13-a082-64fc6e42384c
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: A0D5hQqBgQ//w4e+/LiFW3/yo+vWjl2WxL22h1oPfKWE/drt0fYc0fxvLEmd3Rq3LVX8rmtYIHsGtERT+upB9Kst6esTdVdVlHnAFOpEGSM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR02MB11799
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: mkmOtUA0h0p-IsBXyrjK2YMwk5t0RlPGGR1o0GLoML4_1797901880
+X-Mimecast-Originator: onsemi.com
+Content-Language: en-US
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 01:38:38 +0100
-Message-Id: <DNQUBW9A0PT3.1JZ9BFTDCSHUJ@9elements.com>
-Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
- <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
- <ratbert@faraday-tech.com>, <marcello.bauer@9elements.com>,
- <linux@armlinux.org.uk>, <tan.siewert@9elements.com>,
- <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <netdev@vger.kernel.org>, <georg.hackel@9elements.com>
-Subject: Re: [PATCH net-next v4 5/6] net: ethernet: add HPE GXP UMAC driver
-From: "Michal Gorlas" <michal.gorlas@9elements.com>
-To: <netdev-bot+sashiko@kernel.org>
-X-Mailer: aerc 0.22.1
-References: <20261217-umac-v4-5-5b09ed224277@9elements.com>
- <179787964766.3147.16663954144813611385@kernel.org>
-In-Reply-To: <179787964766.3147.16663954144813611385@kernel.org>
+Content-Transfer-Encoding: base64
 
-On Mon Dec 21, 2026 at 8:00 PM CET, netdev-bot+sashiko wrote:
-...
->> +static int umac_drop_tx(struct umac_priv *umac)
->> +{
->> +	int ret;
->> +
->> +	umac_wait_idle(umac, UMAC_STS2_IDLE_MASK);
->> +
->> +	/*
->> +	 * With MAC stopped under load, and rings are re-initialised
->> +	 * afterwards, the first frame after re-enabling may be lost.
->> +	 * Thus reset on every path that drops the rings.
->> +	 */
->> +	mutex_lock(&umac->reset_lock);
->> +	ret =3D reset_control_assert(umac->rst);
->> +	if (!ret) {
->> +		usleep_range(10000, 20000);
->> +		ret =3D reset_control_deassert(umac->rst);
->> +	}
->> +	mutex_unlock(&umac->reset_lock);
->
-> [Severity: Medium]
-> Can this reset break the SGMII PCS that the other UMAC instance uses?
->
-> The hpe,gxp-umac binding says the reset line "also includes UMAC's MDIO
-> controller". It also says "The internal SGMII PCS used by the
-> PHY-connected UMAC sits on the NC-SI UMAC's MDIO bus, which shares that
-> UMAC's reset."
->
-> umac_drop_tx() runs from umac_stop(), from the umac_open() error paths
-> and from umac_tx_timeout_task(). So a normal "ip link set <ncsi-if>
-> down", or a TX timeout on the NC-SI interface, pulses the reset that
-> covers the bus hosting the peer's PCS.
->
-> Nothing tells the PHY-connected instance that the reset happened. That
-> instance writes its PCS (BMCR, advertisement, forced speed/duplex) only
-> from umac_pcs_enable(), umac_pcs_config() and umac_pcs_link_up().
-> umac_pcs_inband_caps() returns LINK_INBAND_DISABLE and pcs.poll isn't
-> set, so phylink runs those again only when the external PHY link changes.
->
-> umac_setup_phy() adds a device link, but it only covers bind/unbind
-> ordering:
->
-> 	if (umac->pcs_phy->bus !=3D umac->mii_bus &&
-> 	    !device_link_add(&umac->pdev->dev,
-> 			     umac->pcs_phy->bus->parent,
-> 			     DL_FLAG_AUTOREMOVE_CONSUMER)) {
->
-> If the reset also clears the PCS registers, would the management port
-> keep reporting carrier at the old speed? Its PCS would stay at reset
-> defaults until the external PHY link flaps.
-
-It does not clear PCS regs. In the previous revision there was the same rem=
-ark,
-and I have checked that case on the board.
-
->
-> reset_lock does serialize MDIO cycles against the reset, so MDIO access
-> itself looks safe. The question is only about the PCS register state,
-> and I couldn't confirm that from the binding or the code.
->
-> The commit message describes the two instances as independent and
-> doesn't mention this coupling. Only the binding patch mentions the
-> shared reset.
-
-It is documented in the commit msg for the bindings, and in the bindings
-description. I think it is fairly enough.
-
->
-> The GXP_UMAC Kconfig help also doesn't say that the PHY-connected port
-> needs the NC-SI instance to probe first. Without it, umac_setup_phy()
-> keeps returning -EPROBE_DEFER when of_mdio_find_device() fails. Should
-> both of these be documented?
-
-Again, all boards "in the wild" are having two UMAC's (phy and ncsi).
-
->
-> [ ... ]
->
->> +	skb_tx_timestamp(skb);
->> +	netdev_tx_sent_queue(txq, skb->len);
->> +
->> +	dma_wmb();
->> +	WRITE_ONCE(ptxdesc->status, cpu_to_le16(UMAC_RING_ENTRY_HW_OWN));
->> +
->> +	WRITE_ONCE(umac->tx_cur, cur + 1);
->
-> [ ... ]
->
->> +static void umac_tx_done(struct net_device *ndev, int budget)
->> +{
->> +	struct netdev_queue *txq =3D netdev_get_tx_queue(ndev, 0);
->> +	struct umac_priv *umac =3D netdev_priv(ndev);
->> +	unsigned int cur =3D READ_ONCE(umac->tx_cur);
->> +	struct umac_tx_desc_entry *ptxdesc;
->> +	unsigned int done =3D umac->tx_done;
->> +	unsigned int pkts =3D 0, bytes =3D 0;
->> +	struct sk_buff *skb;
->> +	unsigned int idx;
->> +
->> +	while (done !=3D cur) {
->> +		idx =3D done % UMAC_MAX_TX_DESC_ENTRIES;
->> +		ptxdesc =3D &umac->tx_descs->entrylist[idx];
->> +
->> +		if (le16_to_cpu(READ_ONCE(ptxdesc->status)) &
->> +		    UMAC_RING_ENTRY_HW_OWN)
->> +			break;
->> +
->> +		dma_rmb();
->> +		skb =3D umac->tx_skb[idx];
->> +		dma_unmap_single(&umac->pdev->dev, umac->tx_dma[idx], skb->len,
->> +				 DMA_TO_DEVICE);
->> +		pkts++;
->> +		bytes +=3D skb->len;
->> +		napi_consume_skb(skb, budget);
->
-> [Severity: Medium]
-> Does anything order the tx_cur load against the descriptor status load?
->
-> In umac_start_xmit(), the dma_wmb() comes before both the HW_OWN status
-> store and the tx_cur store, so nothing orders those two stores against
-> each other.
->
-> Here, the READ_ONCE() of tx_cur and the READ_ONCE() of ptxdesc->status
-> are separated only by the loop condition. That is a control dependency,
-> and it doesn't order a later load.
->
-> On a weakly ordered SMP system, umac_tx_done() could run in NAPI on
-> another CPU, see the new tx_cur, and still read the old status of that
-> slot. HW_OWN would be clear from the previous lap or from the memset in
-> umac_init_ring_descriptors().
->
-> Would it then unmap and free the skb that was just queued, while the MAC
-> is about to DMA from it?
->
-> Would smp_store_release() in umac_start_xmit() paired with
-> smp_load_acquire() here, or smp_wmb()/smp_rmb(), close this?
->
-> The in-tree hpe-gxp.dtsi describes a single Cortex-A9, so this can only
-> happen on an SMP configuration of this IP.
-
-SMP related, also already answered.
+PiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBuZXRkZXYtYm90K3Nhc2hpa29A
+a2VybmVsLm9yZyA8bmV0ZGV2LWJvdCtzYXNoaWtvQGtlcm5lbC5vcmc+DQo+IFNlbnQ6IEZyaWRh
+eSwgRGVjZW1iZXIgMTgsIDIwMjYgMzozOSBBTQ0KPiBTdWJqZWN0OiBSZTogW1BBVENIIG5ldC1u
+ZXh0IHYxNCAwNy8xNV0gbmV0OiBldGhlcm5ldDogb2FfdGM2OiBTdXBwb3J0IGZvciBoYXJkd2Fy
+ZQ0KPiB0aW1lc3RhbXANCj4gDQo+IA0KPiANCj4gW1NldmVyaXR5OiBNZWRpdW1dDQo+IFdoYXQg
+ZnJlZXMgYSBjYXB0dXJlIHJlZ2lzdGVyIGNsYWltIGlmIHRoZSBNQUMtUEhZIG5ldmVyIHJhaXNl
+cyB0aGUgVFRTQw0KPiBldmVudCBmb3IgaXQ/DQoNCkFzIGRpc2N1c3NlZCBpbiB0aGUgcHJldmlv
+dXMgcGF0Y2ggc3VibWlzc2lvbiwgaWYgaGFyZHdhcmUgZ2VuZXJhdGVzIA0KVFRTQyBldmVudHMg
+d2l0aG91dCBtaXNzLCBpdCB3b24ndCBnZXQgc3R1Y2suIFdlIGhhdmVuJ3QgIHNlZW4gYW55IHNj
+ZW5hcmlvIA0Kd2hlcmUgaGFyZHdhcmUgbWlzc2VkIHRvIGRlbGl2ZXIgVFRTQyBldmVudHMuIFNv
+LCB3ZSB3b3VsZCBsaWtlIHRvIHByb2NlZWQgDQp3aXRoIGN1cnJlbnQgbG9naWMsIHdoaWxlIHdl
+IGNvbnRpbnVlIG91ciB0ZXN0aW5nLg0KDQoNCj4gDQo+IEFzIGZhciBhcyBJIGNhbiB0ZWxsLCB0
+aGUgb25seSBwbGFjZSBhIGJpdCBpbiB0dHNjX2hlbGQgZ2V0cyBjbGVhcmVkIGlzIGluDQo+IG9h
+X3RjNl9ldmVudHNfaGFuZGxlKCk6DQo+IA0KPiB0YzYtPnR0c2NfaGVsZCAmPSB+dHRzY19oZWxk
+Ow0KPiANCj4gVGhhdCBuZWVkcyBhIFRUU0Mgc3RhdHVzIGJpdCBmb3IgdGhhdCByZWdpc3Rlci4g
+VGhlcmUgaXMgbm8gdGltZW91dCwgcmVzZXQNCj4gb3Igb3RoZXIgZmFsbGJhY2suIFRoZSBzYW1l
+IGlzIHRydWUgZm9yIHR0c2NfcGVuZGluZyB3aGlsZSB0aGUgbGluayBpcyB1cC4NCj4gDQoNCg0K
+DQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiANCj4gV291bGQgaXQgd29yayB0byBrZWVwIHRoZSBy
+ZXN1bHQgaW4gYSBsb2NhbCB2YXJpYWJsZSwgcmV0dXJuIG9uDQo+IElTX0VSUigpIHdpdGhvdXQg
+dG91Y2hpbmcgdGM2LT5wdHBfY2xvY2ssIGFuZCBwdWJsaXNoIHRoZSBjbG9jayB3aXRoDQo+IFdS
+SVRFX09OQ0UoKSBvbmx5IG9uY2UgaXQgaXMgdmFsaWQsIHdpdGggUkVBRF9PTkNFKCkgb24gdGhl
+IElSUSBzaWRlPw0KPiBDb3VsZCB0aGUga2VybmVsLWRvYyBhbHNvIHNheSB0aGlzIG11c3QgYmUg
+Y2FsbGVkIGJlZm9yZQ0KPiByZWdpc3Rlcl9uZXRkZXYoKT8NCg0KDQoNClRoYW5rcyBmb3IgdGhl
+IHJldmlldy4gVGhlIGNsb2NrIGlzIG5vdyBzdG9yZWQgb25seSBhZnRlciBzdWNjZXNzZnVsIHJl
+Z2lzdHJhdGlvbi4gDQpUaGUgaW50ZXJydXB0IHBhdGggdXNlcyBhIHNlcGFyYXRlIHZhbHVlIGlu
+c3RlYWQgb2YgdGhlIGNsb2NrIHBvaW50ZXIsIHNvIGxhdGUgdGltZXN0YW1wIA0KZXZlbnRzIGFy
+ZSBzdGlsbCBoYW5kbGVkIGFmdGVyIHVucmVnaXN0cmF0aW9uLiBUaGUgb3JkZXIgaXMgbm93IGRv
+Y3VtZW50ZWQuDQoNCg0KDQo+IA0KPiBbU2V2ZXJpdHk6IE1lZGl1bV0NCg0KPiBXb3VsZCBpdCBi
+ZSBiZXR0ZXIgdG8gZGV0YWNoIHRoZSBwb2ludGVyIGludG8gYSBsb2NhbCwgY2xlYXINCj4gdGM2
+LT5wdHBfY2xvY2sgd2l0aCBXUklURV9PTkNFKCkgYmVmb3JlIGNhbGxpbmcNCj4gcHRwX2Nsb2Nr
+X3VucmVnaXN0ZXIoKSwgYW5kIHVzZSBSRUFEX09OQ0UoKSBpbg0KPiBvYV90YzZfcHJvY2Vzc19l
+eHRlbmRlZF9zdGF0dXMoKT8gT3Igc2hvdWxkIHRoZSBQSEMgb25seSBiZSB0b3JuIGRvd24NCj4g
+YWZ0ZXIgb2FfdGM2X2V4aXQoKSBoYXMgZGlzYWJsZWQgdGhlIElSUT8gRWl0aGVyIHdheSwgY291
+bGQgdGhlDQo+IHJlcXVpcmVkIG9yZGVyaW5nIGFnYWluc3QgdW5yZWdpc3Rlcl9uZXRkZXYoKSBh
+bmQgb2FfdGM2X2V4aXQoKSBiZQ0KPiBkb2N1bWVudGVkIGhlcmU/DQoNCg0KVGhpcyBpcyBhbG1v
+c3Qgc2FtZSBhcyB0aGUgcHJldmlvdXMgY29tbWVudCBvciByZWZlcnMgdG8gdGhlIGlzc3Vlcw0K
+YWxyZWFkeSBhZGRyZXNzZWQgaW4gdGhlIGZpeCBmb3IgdGhlIHByZXZpb3VzIGNvbW1lbnQuDQoN
+Cg0KPiANCj4gLS0NCj4gU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9uZXRkZXYtYWkuYm90
+cy5saW51eC5kZXYvc2FzaGlrby8jL3BhdGNoc2V0LzIwMjYxMjE0LXMyNTAwLQ0KPiBtYWMtcGh5
+LXN1cHBvcnQtdjE0LTAtNzU0NzU5NDQyNjZiJTQwb25zZW1pLmNvbQ0KPiA8aHR0cHM6Ly9uZXRk
+ZXYtYWkuYm90cy5saW51eC5kZXYvc2FzaGlrby8jL3BhdGNoc2V0LzIwMjYxMjE0LXMyNTAwLW1h
+Yy1waHktc3VwcG9ydC12MTQtMC03NTQ3NTk0NDI2NmIlNDBvbnNlbWkuY29tDQo+ID1uZXRkZXYt
+YWkuYm90cy5saW51eC5kZXY+DQoNCg==
