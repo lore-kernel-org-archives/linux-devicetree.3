@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957918;
-	b=tT2f7l2COyMtnTC7xdvAVprmn4zJrq3gze1Px4H5g7kxEfTHIN2Kn5ipcH3D/KN7Uw4K
-	 uCPvc1ISfkoR96gvtpzH4pMduEiVasT1UkFXnhzran8VgORT97YrVz4dhX/QCSyDsI9EH
-	 5UXTWog/jORUbROb5E10gXAll1qmfDT1B0hQmJOJbqjO+is+6qtL1xBO/rdlLRomyNct4
-	 JcqRhVbcBI76BzeEB4ID6eg3+YHTU7J8M+hgktZreT5R/SHW5PSp1ye9QpYaWJ7Wmp6hL
-	 IHENpMmMD/v8WzZZK+zVUyiXuBZGUGMuMbxWWp/pnDD5ZdvlkF+pPNca8k/JQjaWItQ==
+	t=1797957926;
+	b=c7sjRzAnbLDYIStpcwXCn1B+vq5OE6xyBp0DuiCPFaUQ++/YDHkpn2hOjg5ZMw5d7y1o
+	 zWEkm+1Z2EBtN62lo36X56YwMz0DR0v8bPnrsiovYVRoF++XiGdEvRO7DczkOKZa2VMql
+	 fzN/ZkpBluqQx1apyqyjvpXsOYqoTYLMivBHxoCiT7T3KMSSksdnN6mctpJc+UwXma2ld
+	 bttFu+FrXjCZq+ZVQiW8OKtVyM+gT1fl+LqFPLEJOPURi3vGLTXsQc7Fo8P3UBHpOA6v6
+	 5N38cUJKjIulgKEDtL8fIi5mUF32KMAf5n2xpq23t/GcEp3Xpa9qwD0FnWWljooYluw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797957926;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=pzt4E+xtthrjcY40ODptXK2H/q3uk0iFHy8laTVxzUw=;
-	b=DPSkIxno8MB8pme2WBCTF5YuHZc7p5gbTYvHvUM9oqGjwttUgCwQKTRphqIngwNZUSzV
-	 FJ6cYWeFxrrOWVXdmS1bCZdizpRJwq4RKAd2oDhTiH0O/cF3UUsjVAX6phlWEPrydQGQ9
-	 7R+4a3Rh8MCYZ0uyYzm9Z04YQe8z5q1fyo8CedbsKa37cZPrfiSva74PV6K1pqTAD0gvy
-	 cBmJjeBM8ug2QMym1089Wl/T9NU8MqYTXMgwm6rBvqzbVNzmdPEgYHivqlJV+XQmt2bM6
-	 59qSsobWDGe7Un/KLONvo/x3/d1EcOd6fYh37EFGIWSPjrpDbrsug/R6T4nBlfJ9WPA==
+	bh=mfJ4ppwZtC6bbTdK0pse9T79r+wDlGB8SQeOJHstPXk=;
+	b=fJQH53OfNrieQsPTiX7XuawlXwns2ZVLUI+t/GVyHQjGhXxgne4yeeJXH+6035NCcCoU
+	 5dVjZlJIXJWsBISNoW1zt5S8iVL6NBuh+/5A3au15C6H28r4rZBSS9T4bPXd+g4JPZ1pM
+	 PY+eUcZj4b1yszrHVJ6pz7NOVN7zYtD75Ek4AimVZTg0PWXSRpvcL7pvScuDCFxGm5pF0
+	 zLEDaWwzw8yt9z0RFrJsxQD1GHj2WoVryE2z9ULYQ2ue2PQ66eL6QTbs0kyGsoONd8My8
+	 LS6BfzKpjZvJczZBNn7NGJ0pKU7suPhcSAiRhwaR4DTRoS/09c8ULDl4wkB4JQhgC9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="Jq3Z8kR/";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rMqDYQ2q;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5412606A683
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 16:45:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5412606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841B4606A339;
+	Tue, 22 Dec 2026 16:45:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 841B4606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Jq3Z8kR/
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rMqDYQ2q
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 768311A1BA6;
-	Tue, 22 Dec 2026 16:45:16 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 284704E41A69;
+	Tue, 22 Dec 2026 16:45:24 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3C650602EC;
-	Tue, 22 Dec 2026 16:45:16 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 884BB103C1215;
-	Tue, 22 Dec 2026 17:45:06 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EFBE9602E5;
+	Tue, 22 Dec 2026 16:45:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A0888103C1953;
+	Tue, 22 Dec 2026 17:45:14 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797957910; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797957918; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=pzt4E+xtthrjcY40ODptXK2H/q3uk0iFHy8laTVxzUw=;
-	b=Jq3Z8kR/I9zSGsLAR4ET6RUvkBSbN7ElcEGotQF8tINRy/8owngXQH1kq/jEXNg8TvOU8K
-	DZkLUKzAqRfmZG2xcBUvChFn8D5g1XqdZ6Ej6F71b++xa5RdbwDcACwW3Jpsd5n+b49gvl
-	ooW+y3YpofDY7wh7JExkdEO3HDM8u5Vh6GTMOuNqut6htkEfBBGk+xOUDZWYC9mwMq5eDE
-	yRyJcAwSsPy++PDjou0UJVQnInATXtQ7hBXAZ7Cv2E6xUjCWqYlyOvbq90QsQp8sD6yGqq
-	8NU/UIuoyKlqB4qYyJhHWBD4MdW/z5RoBacZwR3ayCTjcYPzCaXqbiemuvPaVA==
+	bh=mfJ4ppwZtC6bbTdK0pse9T79r+wDlGB8SQeOJHstPXk=;
+	b=rMqDYQ2qLAM7FmMi8/6dBjWVJr6IW68JfRCiEhyxISg4I1sK/Oq7AhGINGpPwx7kp1FDCJ
+	if9Wbr5tfOlI9TU7mkiUmymbml28Npq7jS4W8CoyP7AP2xhafmRV74z+2sKp+CAV7IKehX
+	UsR0bjz+6EydMQ+6/90tgrSd63JCqjU69dwfB7MtnbOmZrvjfX9etQjUShmDOWr5Ork7K4
+	6UURBTgVcnrDuHTQLqCQLgeYx1/QtXkF3lgL4h0DGKZ0pf7tW+1Dd4jNzC3q6uhrWWRnv0
+	R+XPak3ojULz3EyiP1SbpuSld8yTiXo3GzXocp3FG8YUDRhtYJu6+UqCmsf9Rg==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Tue, 22 Dec 2026 17:44:34 +0100
-Subject: [PATCH v4 01/22] arm64: dts: ti: k3-j7200: Fix QSGMII overlay by
- adding SERDES PHY
+Date: Tue, 22 Dec 2026 17:44:35 +0100
+Subject: [PATCH v4 02/22] drm/bridge: cdns-mhdp8546: Power on/off the PHY
+ in probe/remove
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-phy-cadence-torrent-ng-v4-1-5319a401a2e0@bootlin.com>
+Message-Id: <20261222-phy-cadence-torrent-ng-v4-2-5319a401a2e0@bootlin.com>
 References: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
 In-Reply-To: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -93,68 +93,70 @@ Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
  Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>, 
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
 
-The CPSW5G QSGMII ports in the overlay reference the GMII-SEL PHY, but
-do not reference the SERDES PHY. CPSW expects the SERDES PHY to be
-configured for these ports, but the overlay did not guarantee it.
+From: Abhash Kumar Jha <a-kumar2@ti.com>
 
-Add serdes0_qsgmii_link as the "serdes" PHY for each of the four ports,
-and name the existing GMII-SEL PHY "mac". This lets an enabled port
-request the shared SERDES PHY even if other ports are disabled.
+The driver currently calls phy_init()/phy_exit() but never
+phy_power_on()/phy_power_off().
 
-Fixes: 496cdc82e05f ("arm64: dts: ti: k3-j7200: Add overlay to enable CPSW5G ports in QSGMII mode")
+Follow the PHY API guide's recommendation to call phy_power_on and
+phy_power_off along with phy_init and phy_exit respectively to be
+compatible with different PHYs.
+
+Signed-off-by: Abhash Kumar Jha <a-kumar2@ti.com>
+Reviewed-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- arch/arm64/boot/dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso b/arch/arm64/boot/dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso
-index 6432ca08ee8e..5c4181cf019c 100644
---- a/arch/arm64/boot/dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso
-+++ b/arch/arm64/boot/dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso
-@@ -32,7 +32,8 @@ &cpsw0_port1 {
- 	phy-handle = <&cpsw5g_phy0>;
- 	phy-mode = "qsgmii";
- 	mac-address = [00 00 00 00 00 00];
--	phys = <&cpsw0_phy_gmii_sel 1>;
-+	phys = <&cpsw0_phy_gmii_sel 1>, <&serdes0_qsgmii_link>;
-+	phy-names = "mac", "serdes";
- };
+diff --git a/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c b/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
+index f47717bd1079..86e850a4752d 100644
+--- a/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
++++ b/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
+@@ -2369,6 +2369,12 @@ static int cdns_mhdp_probe(struct platform_device *pdev)
+ 		goto plat_fini;
+ 	}
  
- &cpsw0_port2 {
-@@ -40,7 +41,8 @@ &cpsw0_port2 {
- 	phy-handle = <&cpsw5g_phy1>;
- 	phy-mode = "qsgmii";
- 	mac-address = [00 00 00 00 00 00];
--	phys = <&cpsw0_phy_gmii_sel 2>;
-+	phys = <&cpsw0_phy_gmii_sel 2>, <&serdes0_qsgmii_link>;
-+	phy-names = "mac", "serdes";
- };
++	ret = phy_power_on(mhdp->phy);
++	if (ret < 0) {
++		dev_err(mhdp->dev, "Failed to power on PHY: %d\n", ret);
++		goto phy_exit;
++	}
++
+ 	/* Initialize the work for modeset in case of link train failure */
+ 	INIT_WORK(&mhdp->modeset_retry_work, cdns_mhdp_modeset_retry_fn);
+ 	INIT_WORK(&mhdp->hpd_work, cdns_mhdp_hpd_work);
+@@ -2378,7 +2384,7 @@ static int cdns_mhdp_probe(struct platform_device *pdev)
  
- &cpsw0_port3 {
-@@ -48,7 +50,8 @@ &cpsw0_port3 {
- 	phy-handle = <&cpsw5g_phy2>;
- 	phy-mode = "qsgmii";
- 	mac-address = [00 00 00 00 00 00];
--	phys = <&cpsw0_phy_gmii_sel 3>;
-+	phys = <&cpsw0_phy_gmii_sel 3>, <&serdes0_qsgmii_link>;
-+	phy-names = "mac", "serdes";
- };
+ 	ret = cdns_mhdp_load_firmware(mhdp);
+ 	if (ret)
+-		goto phy_exit;
++		goto power_off;
  
- &cpsw0_port4 {
-@@ -56,7 +59,8 @@ &cpsw0_port4 {
- 	phy-handle = <&cpsw5g_phy3>;
- 	phy-mode = "qsgmii";
- 	mac-address = [00 00 00 00 00 00];
--	phys = <&cpsw0_phy_gmii_sel 4>;
-+	phys = <&cpsw0_phy_gmii_sel 4>, <&serdes0_qsgmii_link>;
-+	phy-names = "mac", "serdes";
- };
+ 	if (mhdp->hdcp_supported)
+ 		cdns_mhdp_hdcp_init(mhdp);
+@@ -2387,6 +2393,8 @@ static int cdns_mhdp_probe(struct platform_device *pdev)
  
- &cpsw5g_mdio {
+ 	return 0;
+ 
++power_off:
++	phy_power_off(mhdp->phy);
+ phy_exit:
+ 	phy_exit(mhdp->phy);
+ plat_fini:
+@@ -2424,6 +2432,7 @@ static void cdns_mhdp_remove(struct platform_device *pdev)
+ 				ERR_PTR(ret));
+ 	}
+ 
++	phy_power_off(mhdp->phy);
+ 	phy_exit(mhdp->phy);
+ 
+ 	if (mhdp->info && mhdp->info->ops && mhdp->info->ops->exit)
 
 -- 
 2.56.1
