@@ -1,66 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965460;
-	b=SAirzUxy0dIC57HMHDqQyHp+Xhm3BiEaDt9kNJp8XEjmK/cyzzTJGYEZ79wS/Hx/8X/f
-	 oSv/rGtjWZmuFl7zI5iaGkUeiAtYyZX8CeO/9FF3wUZ5VeygYtxzXb0EcuqvRPXFUR2yO
-	 0YEwVQQ3A1YjLQ3ZxBGynjWbSwFYnMK3h6a+pMpsha+aWLCJiTnK4dqfRXC3+h4fpk12G
-	 VIWeK7EdAgUMCcYI511FIB3zUKkq2ucNcsAaMzBx0z2lcxuQj/1NyyxIty8oGGXhrg0k5
-	 xxM8hPyBPLX77vW+VFYaxfxecuHujWOsUd168aL5YX3zPM4m2bZHaRSbkNW1J9ViTKQ==
+	t=1797965723;
+	b=z/mNgp+r3zDTUWLrPgJ9MCg+KhkD+36/XFbJWk3LfTm0JhPrno7Bc6Pqo9ty78H0ur5J
+	 3zUYxBPgHdvCYPCrazDVR/Ycd/wNZ2DXtTdNm3jhulzGe/H2dG6Z8KTbg6lVe43ZVnUfE
+	 LyYnpwTDX7tnX3uqAdupa8HEx3aTe1ZfxLbRThq17j5LkfnZGcjKV8qMXenFWmS+owOuq
+	 KEDnyNQ8vEPVWpzqwChvPyVXlZg94nOpiYQky0Nyqd0bBEN6ULDWCrSIUdiNP6u+jjHaH
+	 igBjO2gcJmdUSJEs15l7fL7td1Fg5ZmEPrs1nqtWSvqHWz4rDQ/IaUkxXJ5Vbxu4UGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965460;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=u5hLui92xRguNetGcmE7E+dnAqHGexo9qLBFoDEQbko=;
-	b=zMWh/gqlipX8KD3WB/HzfGjwuHexYqac4dnuyBm24Al1x+ahIWixFY4CGTYxZnMGCAc/
-	 GPwngNnQyHkyWHI60/DBe+TsZbYUbFucR88g3ByVCZMGt/jJyVeirbNFQmF7JaalDdIsJ
-	 iB4ONlWsf1fdOtaJyl5tm0aEnIlkxlfzMt++wRMYl7rxjVsUZ2o2ZIJSgglm0FHGIx+pq
-	 LnQ9NtgAsyAHc+kzMBr/5NgBh+4SCyy7IqPBqu8jmTx8FjJjTox0oWXJRx5xb17FH4rAh
-	 tHUvRsHW0WKmic7ItcMV4UzegFgSfd4jB70iqtPPgBR05EmmRGKN9TqJSLwRRCm4RRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965723;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=d+dLgF2DUWHl0A19MN8Tzmd/lUe/PkRYhxaSh3oFMO0=;
+	b=xJPg1C3I/R+RNI68NmXymY4TphX8EGNl+8BBvsZ8tk3gvvYBSBAdFL1NI0gsN03h54Om
+	 Z7quyPB1y8/WCMzPt9jLdQpKTsWsS9x+XQYhDlh5rd+EOcg3lpVxJb3YYzQhETceBtkav
+	 HrUs+3cDFxJJ76G8Nr6IMDbxEobO8d3gNZtYFYJxPHNVyf8mdpUe4UOYBtVlhmTJw9b4p
+	 wZw+krGwChVi3gYT9DURv+D1qtKEvg72lmBpYzuvIShOyTkI9Hsqe5BloA3LvNQzRAdNo
+	 WoCgjdvZ8YjNCDjFB80ibe86Juyepdee8+uWkRO4sgciiX3027fyHltTneO6r4aiJJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXD54gN0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGS4Zg0I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FD9606A31A;
-	Tue, 22 Dec 2026 18:51:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C8D3606A333;
+	Tue, 22 Dec 2026 18:55:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXD54gN0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 651A01F000D9;
-	Tue, 22 Dec 2026 18:50:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGS4Zg0I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03DF61F000D9;
+	Tue, 22 Dec 2026 18:55:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797965460;
-	bh=u5hLui92xRguNetGcmE7E+dnAqHGexo9qLBFoDEQbko=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=WXD54gN03VBKDJ/Jwebt+pvcaWWAzGhJuCBBzhFJ1VScP7xSBZtwXXqrYSmoP+dCV
-	 K0uqEg2ZX/Yd4/EQzgNfWBJAANorCYfVg7dDSXAmjNIuMoAbcOU1rv7eyoRgtm1Z3K
-	 JRMWigKFsQXdfpkS8Upz+vwQRZzZxURlQtD7IF0IPP7IheO43qjjB4ICI5/AtNIwdq
-	 6wDkO7cB4JXj9ZY04b84OBcrQE8P/Szdv85WEzFpChi13eFhiJnWvl3fnkx+6vtf4R
-	 cT190Q7Dx/Rx/r/N2iPSu3jNZpblJs4Rggn3JP2H8OVO0NHVsUi6lWUq9qsVj7KvZU
-	 otq47JZ6LF7oA==
-Date: Tue, 22 Dec 2026 10:50:58 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Nickolay Goppen <setotau@mainlining.org>
-Cc: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Vinod Koul
- <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>, Bjorn Andersson
- <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa
- <abelvesa@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt
- <rostedt@goodmis.org>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- dmaengine@vger.kernel.org, devicetree@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, Sireesh Kodali <sireeshkodali1@gmail.com>,
- Vladimir Lypak <vladimir.lypak@gmail.com>
-Subject: Re: [PATCH v4 00/16] net: ipa: ipa2 support
-Message-ID: <20261222105058.7e79b6ec@kernel.org>
-In-Reply-To: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
-References: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
+	s=k20260515; t=1797965723;
+	bh=d+dLgF2DUWHl0A19MN8Tzmd/lUe/PkRYhxaSh3oFMO0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dGS4Zg0IYaCkgfXGC+eWJfl3vaIMp+T+CCooAUodKpDhqpuzMfkVJIl8Ndjcw7hB6
+	 Zv0RVLCvXMI8sBUbJww23CBLnP4RtsrllR3tW5HwPq0F0Kqk5/kah8kVcmofJfb9Ju
+	 1hXfUdN/DGE/WKee5yU9joDCwfH1dnCFQpaeWrCQPbZ12g9xRka/WdnJot/uVr8xFg
+	 MCg4oy+AG3cXiX1ApF0KDls76SfuiZgqN1Q0qsNp7kRtCg1y9KxKDOWn6LhI0JjPwF
+	 LJEd3MqSMlLt66s+hAwVbSb1CqRDN/pkp1VwyIlZ+laCAlWfQUqzST0mbhNQxoF2lj
+	 pkR92ks+XB5Wg==
+Message-ID: <sashiko-outbox-284854@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 3/3] arm64: dts: qcom: oneplus-kebab: new device
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Frieder Hannenheim" <git@fhannenheim.net>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261222-kebab_dts-v7-3-e4c102dfe4a9@fhannenheim.net>
+References: <20261222-kebab_dts-v7-0-e4c102dfe4a9@fhannenheim.net>
+ <20261222-kebab_dts-v7-3-e4c102dfe4a9@fhannenheim.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,24 +60,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Tue, 22 Dec 2026 18:55:22 +0000
 
-On Tue, 22 Dec 2026 17:43:14 +0300 Nickolay Goppen wrote:
-> This series adds support for ipa2 to the existing ipa driver
-> It's a modernized version of this series: 
-> https://lore.kernel.org/netdev/09719f6e-a886-68b8-3fb9-cc0a92db41af@ieee.org/T/
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: qcom: pm8008 ldo1/ldo2 max voltage exceeds
+  vreg_s8c_1p3 rail
+- [Medium] arm64: dts: qcom: battery design energy computed from max
+  voltage
+--
 
-## Form letter - net-next-closed
+commit bdaa6df91b77e28fbd4189cc0702ab4ab56e5e61
+Author: Frieder Hannenheim <git@fhannenheim.net>
 
-net-next pull request for v7.5 has already been merged, and therefore
-the net-next tree is closed for new drivers, features, code refactoring
-and optimizations. We are currently accepting bug fixes only.
+arm64: dts: qcom: oneplus-kebab: new device
 
-Please repost when net-next reopens after January 4th.
+This commit adds the initial devicetree for the OnePlus 8T, defining its
+battery, framebuffer, PM8008 PMIC, and BQ28Z610 fuel gauge, and adds the
+new dtb target to the qcom Makefile.
 
-See: https://www.kernel.org/doc/html/next/process/maintainer-netdev.html#development-cycle
--- 
-pw-bot: defer
-pv-bot: closed
+> diff --git a/arch/arm64/boot/dts/qcom/sm8250-oneplus-kebab.dts b/arch/arm=
+64/boot/dts/qcom/sm8250-oneplus-kebab.dts
+> new file mode 100644
+> index 0000000000000..72ee7b5452307
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/sm8250-oneplus-kebab.dts
+> @@ -0,0 +1,125 @@
 
+[ ... ]
+
+> +&battery {
+> +	charge-full-design-microamp-hours =3D <4500000>;
+> +	energy-full-design-microwatt-hours =3D <19575000>;
+> +	voltage-max-design-microvolt =3D <4350000>;
+> +};
+
+[Severity: Medium]
+Is energy-full-design-microwatt-hours computed from the maximum voltage
+instead of the nominal voltage?
+
+4500000 uAh * 4.35 V equals 19575000 uWh, using voltage-max-design-microvolt
+rather than nominal discharge voltage.  Since bq28z610_props omits design
+energy, __power_supply_get_property() falls back to battery_info and exposes
+this overstated energy_full_design value to userspace via sysfs.
+
+[ ... ]
+
+> +	pm8008: pmic@8 {
+> +		compatible =3D "qcom,pm8008";
+> +		reg =3D <0x8>;
+
+[ ... ]
+
+> +		vdd-l1-l2-supply =3D <&vreg_s8c_1p3>;
+
+[ ... ]
+
+> +		regulators {
+> +			ldo1 {
+> +				regulator-name =3D "vreg_l1p";
+> +				regulator-min-microvolt =3D <528000>;
+> +				regulator-max-microvolt =3D <1504000>;
+> +			};
+> +
+> +			ldo2 {
+> +				regulator-name =3D "vreg_l2p";
+> +				regulator-min-microvolt =3D <528000>;
+> +				regulator-max-microvolt =3D <1300000>;
+> +			};
+
+[Severity: Medium]
+Do the regulator-max-microvolt limits on ldo1 and ldo2 exceed what
+vreg_s8c_1p3 can regulate?
+
+In sm8250-oneplus-common.dtsi, vreg_s8c_1p3 is fixed at 1.352 V, while
+qcom-pm8008-regulator.c defines ldo1 and ldo2 as step-down regulators with a
+225 mV min_dropout_uV.  That caps their regulated output at 1.127 V, below
+both ldo1 (1.504 V, above the input rail itself) and ldo2 (1.300 V).
+
+Because vreg_s8c_1p3 is fixed-voltage, of_get_regulation_constraints() leav=
+es
+parent voltage changes disabled and regulator_set_voltage_rdev() skips
+dropout checks.  Consumers requesting unachievable voltages will succeed in
+software while the hardware drops out of regulation.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-kebab_dts-=
+v7-0-e4c102dfe4a9@fhannenheim.net?part=3D3
