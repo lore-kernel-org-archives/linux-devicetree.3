@@ -1,60 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938759;
-	b=vRcR85NqMz4jpTevtHqBV1M7kFET3srCHZnS5mfeatAvmZZcFv0PeEHM7O6LR3rBlBkC
-	 I/8Pj+aqvPG9LYVIYTfru2Ef+tS7mDXMVc7wMWir4khnvsH3hVhzjH1LVESEdTiSMIbxa
-	 We6khO/mdo3ciMXtRYnWWMwwOAnec7lCej2Rnt83poiSyNjAVlepjFS408yKlZOiuBx7O
-	 9dVNAOwMV/OndWJDIiLG88N4bvz8G+6e8SCmjY0kZPsVuMOr1Jm2mJIk2Ih5HZK8sH4fW
-	 SJPJsJpr0NUtdK1gePcX8QeiozcvXJu29fZpCJqudIUSqZKsVXXDyxcrxhNAKlVZM3w==
+	t=1797938840;
+	b=lqn1nTIY+Hu1Go6S6HoswHWJ8cnPPl/LYhlpAEcCYtc0sHhNBTy67J+RAdSDLFLYD2+C
+	 Ws8qhl0+dsdVFJiqAhiLEdrtzLbIWR24iSV8gVO8IhQ/kgJS4Lyd3rvZiygGx8Amei65a
+	 cLQj22bDSi4PUcmSGESCQAZTHp1vW3wzlJNPjXD0mNfqA9y0WmfnrzYZMNYOOBUqq8D6y
+	 Eul/A4Mbb2BFQ/YvS7aQmvLYgPcJE8uYFu4DnlBfskYMkDPi0xyGJjvoudMxNX+Efia7v
+	 EV+c2+/s0P3eJP9gVPXre+rpdVxWoS+aiBiVssIgsN2DT58gw+6C6qKvQ/BlUlbjsLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938759;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Z4ifOULr0N6Ff01FolgYs9bJXE2W9oy92XZaLkE5Dbs=;
-	b=CFMQShFz9H3fL5fapt9Ba0Yqrr6D3CVS3SDSViSZISx+4uncm3s9YU+zXCFTNgdVBzZf
-	 BX9KQmBfoWel3+0iYEQk1z/9D2OiDMCRVgZf5kQYgTn9Beb3NdheLsnc78ka5jtw1M33/
-	 0aMfiScZ799Xhp9UNkpsFHGRS0mrkaG4p+pUEn9tw3psJ73WZewGTk5ZKX4PPnbFrTEKg
-	 jb62W5BcNAcw75U9HE2hwQ2sgMQ0sPnNQ6ZJq9etVfO5EqrQbHQ/ZydqwX9I3FUiietUT
-	 nynnYU/XgOjMPQkKmIr2mvuu8J5T3LGuxvCecj4g+2Wk2Xq0hvtenWOVNpQW2i2CE1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938840;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=2lwF6rRgZsYaFVPSZnHXcGx66TkUAfhWNpnyBRbzZ+0=;
+	b=AafbFD+Kv+6yOLY7YSB8P7LhIELa4qQefbw6TFAXvJG6lZYZ3oFF76V8JZz3o+L5WLVS
+	 h0OFGgJzq9YhZhq58rVzleBmcY0DAZFLLvTygUK1+PlVlzNc0qxGPLAcJbozsmaDqtR5l
+	 u5B03ANDd51E6iGgo5/93jpyy1rwLFtbXmMBD69H5Zt/2UHMTsZ9lKiuF3BSasebSSRxF
+	 hNfJ+jCM+6Rq1T1Mg6d7tkuPZbhmyQsP8tAWUOpjnZuWJS7UKqKWNJKuyAFQKgjL7Jjd6
+	 vHKRhLtRhgzvbSwdh8NA5way0mtXxEDDwW2MGjCnVcqVjbK8+If5XXWjeLiD3TRugDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrB6dL8x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EhVnMiGy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96B6D606A333;
-	Tue, 22 Dec 2026 11:25:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9515B606A31A;
+	Tue, 22 Dec 2026 11:27:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrB6dL8x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8FCB1F000DE;
-	Tue, 22 Dec 2026 11:25:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EhVnMiGy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FD7B1F000D9;
+	Tue, 22 Dec 2026 11:27:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797938759;
-	bh=Z4ifOULr0N6Ff01FolgYs9bJXE2W9oy92XZaLkE5Dbs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NrB6dL8xchXdby/NmNxVG81Q1U1tMDQJVL0etXl48g1ywgzTRkvaa8h0BgbQDgsKh
-	 RbgIkil6DgZe+XeU5N+beWGo9D9oEZ9gZffb1WEppSfHlxmEBbeBW0vkpGPqedlIoT
-	 bpDK/bHk371wISjA55e5wZrqHmLRu4iQR07ryQCMu95FtERyzJeB3EzkMDms2FS2l2
-	 9wbBdpnOGuf6BBjJY1Fe2E+g0lXNLvSJhIZKgjaBldQi6ukvCP3oGWN5pRsJe3luxa
-	 jCuIpzBG0ct5TV5D7g8osmm3qvY2SNvpNS/7N3lc2P0KeXOSsETWrrrOr/LDjyPRxk
-	 h6m1QQkPDeD5Q==
-Date: Tue, 22 Dec 2026 12:25:56 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Mayank Raut <msingh2127@gmail.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Yu Tu <yu.tu@amlogic.com>, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Jian Hu <jian.hu@amlogic.com>
-Subject: Re: [PATCH v2 1/4] dt-bindings: clock: amlogic: Add SC2 PLL and
- peripheral controllers
-Message-ID: <20261222-woodoo-merry-finch-9ebdbb@quoll>
-References: <20261222-sc2-clk-v2-0-028b71d9e1a6@gmail.com>
- <20261222-sc2-clk-v2-1-028b71d9e1a6@gmail.com>
+	s=k20260515; t=1797938840;
+	bh=2lwF6rRgZsYaFVPSZnHXcGx66TkUAfhWNpnyBRbzZ+0=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=EhVnMiGy6PefyAz0dVlsY/TvVCe1uxKiINlfbueXx8GWKobFw2AypWJA25+yfbYAr
+	 7SSDwqeZsxLqqs3+v3C2UFO914ibbjOO0SsETLv92EJsVuXWiUcSByjODmkdFMYnNL
+	 Ni138rMVuPZXZFBcHCiZOLh9oV9gIZZ6nqTxEzt8pw+78dXUp3AztnEdqhrj1jksUQ
+	 y8MKkspqJX/5EalzASaKj03KUyV4bJwUANHchHQcvHkgFOcuRgv3gcgu2EMtuh6ZMX
+	 x9ciGlMP+Bwl2VUPfhOj0wxJL8IyX6WzqRNAa3e2RWeJGeCwdveeQWPgLQPkjvNohM
+	 sRL0zZgJrgNSw==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,24 +49,57 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261222-sc2-clk-v2-1-028b71d9e1a6@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: [PATCH v2 0/2] pinctrl: meson: Add Amlogic SC2 pin controller
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Mayank Raut <msingh2127@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261222-sc2-pinctrl-v2-0-1c5966113162@gmail.com>
+References: <20261220-sc2-pinctrl-v1-0-f736299d0cbe@gmail.com>
+ <20261222-sc2-pinctrl-v2-0-1c5966113162@gmail.com>
+Date: Tue, 22 Dec 2026 12:27:16 +0100
+Message-Id: <179793883682.90035.9773990901917716001.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Tue, Dec 22, 2026 at 09:07:53AM +0000, Mayank Raut wrote:
-> SC2 shares the S4 clock indices for common clocks, but uses a different
-> HiFi PLL fractional base and lacks the demodulator clocks. Give each
-> controller its own compatible without an S4 fallback.
+On 2026-12-22 09:08 +0000, Mayank Raut wrote:
+> Add the 87-pin SC2 peripheral controller using the AXG pinmux
+> driver. The tables are adapted from Amlogic's 5.4 kernel, with
+> the bank D interrupt range and group names corrected.
 > 
-> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+> The SC2 device tree will need the GPIO IDs in patch 1. Please
+> make the binding patch available on an immutable branch if needed.
+> 
+> The GPIO header and the driver tables are adapted from Amlogic's
+> dual-licensed Linux 5.4 sources [1][2], keeping their copyright notices.
+> 
+> Testing: Booted the combined SC2 series on next-20261217 on a Jio
+> JMSC200A. Unused clock and power domain shutdown were disabled.
+> The board booted from eMMC and SDIO enumerated at SDR104. GPIOA_14
+> and GPIOA_15 were unclaimed; I did not measure drive strength.
+> 
+> [1] https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/include/dt-bindings/gpio/meson-sc2-gpio.h
+> [2] https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/drivers/pinctrl/meson/pinctrl-meson-sc2.c
+> 
+> Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
+> review, builds, hardware tests and drafting the submission.
+> 
+> ---
+> Changes in v2:
 
-Can you slow down please and actually allow people to review your code,
-so you will not make the same mistake in 10 separate patchsets?
-
-My last message here and I drop all your other patches.
-
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Slow down. I drop all your remaining paches without reading.
 
 Best regards,
 Krzysztof
 
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
