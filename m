@@ -1,95 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797964852;
-	b=jxpjo0b2nA6Q6JQBs9oezJjNncQc/PfSrzPf169SEgGaLICgO6hMAEjV8o60jrpSUdW8
-	 2TvsXRVR85bI5nInnHkreC9a/NqEZS7cnL+cp8M2+ben5zi5wXot4rSTl/8D5AyrLZ1Xc
-	 SQfxYorjI3NNCRQp4txlD6xY8lnbM+16XQUJ7jmKp7Fu85kaGFjYDI5Cwv0zAx0oX28SS
-	 wmud8OYqFwJCHONuoQqWDUFRK1JvrOgQcDUfQa7K1szigOuX6CzOF91QXHNRBg+SW36Xc
-	 QRjKEf3F9B+d1qtDh6nXaQH1YYYEkmkvWj2Xoou3Q9ahHxRx4Tnefu7+8B7HgYLTmhw==
+	t=1797964890;
+	b=Tq8oMtUGABNIhBWc9j8FiPlMWRm18OojN2aAHpQMxE+tAENSzxI0G3Wg3cmzJtG+IgMj
+	 uJd9fK0Y1WDxjx+5VBbfru5wOG6zIPXAUHKdey9iwizT+hm6B154SPWs69F+IcTniqZ/T
+	 OL7p/k8TeMd1dqtPCN+UttxpoMMSh9P9/6aEtO8lL6HPCr7Bu1ht/Hj3MV1PMONHGK+Wx
+	 W/DtOi9uFHmSzxVtUFYsOmj3SPnFL97OVzjy4t71+UOY46EPq5ctCAuU2qejqvIl/W2uB
+	 AhRtq2dXAfsQsKXpsmDxeyqth6aEyj561UXuVrBgfPT7POV9+nDtI2k8/RRd4EqE7CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797964852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797964890;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
-	bh=nWoDlwO6L50nTNrcOLg2Nb2LTcb7Rvoc8onfcaGZgTY=;
-	b=xxRc/wxLLNga0O2BMTx/+ZhB1/k0QRviIkTSgpsSMTsqu9dSnT3XKe/wihxEyEkmzFr6
-	 T5H7g63Edl9Z4cbreVTX1Jh84dJkJVNN3ZLyMnJS7JBd/ZI5ba4OvpYikJzhBDHKDaNSk
-	 KrDFFEJk4IVqkzRwurmb6K54ULutIxShTDPG82e19pmO9E0yrnuKlmzITEX80HapdlAcx
-	 NO89raW3ggXfyo1RGyvfR8Uu6ACX9AyHAawZ8uvkxFMrV8depPCeYA9gkKxkcA2NLIy+Y
-	 6ojGfA+tEvq0Fz8I/R4YHSG60Iwzy8doqBgapko5tq7f4qbwX4Ijo+neEpugI8cs5Vw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JjiMK2mDjUYqTeLxUSmd50Bm9iJ/qP/zSzZpUONbFQM=;
+	b=3zDZPA7m+CDFxMP3qjmfXJv5G+TdbPKFUH+aHy5xvMIYT7CAa4WhTBCfu66WbVbM9F5m
+	 YFtmDfs2TeW7oKxFfEHAnnzh20gi6s/U82wxUxBoQUrbXeNikpvy335+5uwfd/zMuFOWu
+	 Slp9oOMRxaK40y3m7XTBIGosDE35VxtSrNvDsulTMpReX+h8+6DuU9TMHTOs/5rSER46X
+	 if5IWQevF2okZpeCnAMpNbOQUu84JMmtJrUOlPQm/PppHHnmZh6wARU2ZgAf3dzjIpwHK
+	 WCQErlEEyORA7suP6NU09z1u0ZKFcYN6kGa6zxBUUdrwXwl/4//qcLBA/G2HXP78oCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TFSNof4M;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m3hwCQ7Y;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A56FE606A334
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 18:40:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A56FE606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88D9D606A334
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 18:41:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88D9D606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TFSNof4M
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cd69954c755so972988a12.3
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 10:40:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m3hwCQ7Y
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c530a7692bcso139749866b.2
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 10:41:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797964851; x=1798569651; darn=vger.kernel.org;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nWoDlwO6L50nTNrcOLg2Nb2LTcb7Rvoc8onfcaGZgTY=;
-        b=TFSNof4McUgionzt5CtEWNK0OD98Z72Hw8Se+DF2WECjh3puNiQuCYVkLPKCH07N8m
-         tYXYNPxXeoy5QUscahr3aQ+Q81oeBwdkXh3nmnaJoEtC2kSQUiwSH6CPbK1EBUGV9WxZ
-         8IfHZ4Ogu6Yc0Y94+svvFQMRHJFfWXvs23p0TrZvXdFFNa043C9WRUctteSq/tIjYAP8
-         ulnRM/LAh5Sc6r4tszja4pDImpXdWGRVmJEOzCgVFi3k6/mPXu34a91vxYVrXWDGf2E+
-         g0tRQxFGKvUjEjQEsBk3MAZtd+tTDSMDqq/rXt30XuVMYnjEGML4T3d6yo1m4ggwPAHN
-         66qw==
+        d=gmail.com; s=20260707; t=1797964888; x=1798569688; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JjiMK2mDjUYqTeLxUSmd50Bm9iJ/qP/zSzZpUONbFQM=;
+        b=m3hwCQ7YseiFJncWxUsElzbDWdYPrywMnZKh2/pQaFPTC7tmz9cZjQOe4PN8pHQ4Fj
+         oViBu3bi207fBnibhthhzhhwV9xH0gnRH02yh6sSrlYAPmCTpi7NHhCVOVeIw5WEk+eP
+         ju+O5BvSSy6gRfDW4fQrBd2DHZLA6pQdmurzxVmF9D+7gfRJZ1LEeZh+dAJxgSVSz0fa
+         v+HjfMWigfuakvh9j17p61m8zeuzT0a8UoYxaF40hnZyZvelbnCKKw+rXHYMpS9/nH92
+         l5wxGPyzpYhZPA9GH+W0kamwLmAuyVWV01XsaqXzSF81dD5Q/7q96sjvu83ZlJjPl2Td
+         u/vA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797964851; x=1798569651;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nWoDlwO6L50nTNrcOLg2Nb2LTcb7Rvoc8onfcaGZgTY=;
-        b=ocY8uE3VrT0QTCn1nw8rhtjns4pUT8lJ3efZn57VAFLtnT4VLd35IwBXM2mRwswap3
-         pzG7SLMM641fmLOX9x3IjzSJVF0D2UwQ/Ei77BQSjeBNMFv4v2hr+WYWilWE6V57YtRh
-         v/Cn5rkO2T1c9L1JlXHJ322Y3LJVnVFwvvwIDZSh/iGGRIsnGH1bJcC3bexGThWHCRqF
-         xxf9ypoEAG/fP4q6VOSWywn2mxhxlHMECBX2pjEvb109E0GVwE1Rl8cEFBNWPaH9xa8B
-         A4GSZuQdYX9gNXS7nzieltL/h89PYOW6GBda4ICjCyJpXNOKZtdfMM+ifxwuhUQG3DZ5
-         sRrg==
-X-Gm-Message-State: AB4q+uE/z0XNIRy8ND7ITqrnKzWbHVsAcgM9Yjmoya+tHyVU/6tUTE3z
-	y/5N47FMhC99PKOuIVMZregwtpJKx5GaXlpas2luXRPpoLmeTYRUUCBX
-X-Gm-Gg: AZFdTZcR3qhZfTe846xQ/LkEpiTtpLSa8rqBK7IuW3xiu7pLbfcPg6rV3l23CU1SBD1
-	/D35Z/sS51ryBPd4mVik5i6O1t4uJjBfpnaGXO75dJOsKADtTvfVzfaH2b07E3F8GUtrR45v6qb
-	dY/w1HAWfnnT93uwkJa/wIFSLrh1cmkXSQUJHazEYqPp9FvtFvNF7anD9fs0mAk2i600Kjk+r56
-	kDQJXKNXdq1CjVYa6c5Zon4SZsfmoSDiOWGeUFGkpo1q2XHsptbXXzCx2jAJ2IRtB9KUk/R/WWc
-	a+G2K+mkmPdjaMhJBS3gdUx5O1E9mo0124bUXrV9pS+ZnlJNmuWvECahhOIOMSilSr3xnKgfnwN
-	DFuIUsROwnBdr+EH62mJpExa/+pHMOOcH6x3hJW39NrmocwLB/357GfkGwDNh0Gk1H9ce1dDxa3
-	QYibOwB8Pxfwm7uhoh0oCjm2T6doOthXv4b2bxuAAe1VcpvNLC+86IYCU3O+L4vNVF/4yTqedjV
-	W8tdg7irlCGY0a03tAKj+yJQYyGGF2Dr2r7OQMLPm5VCSlZvNZCs13ieXHb6ghEacgzvwSuEJHk
-	vYuVpcVFYi5EHppnGykH6QiWGJDZi9qykDW/F2HoVVPIuiwuFFWOfk+9ucBmM8M=
-X-Received: by 2002:a17:90b:524d:b0:3b9:b5cf:2ce0 with SMTP id 98e67ed59e1d1-3bbbb4c6805mr2553240a91.36.1797964850760;
-        Tue, 22 Dec 2026 10:40:50 -0800 (PST)
-Received: from silicon.doe.home ([197.250.83.30])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b086e607sm18050439a91.7.2026.12.22.10.40.43
+        d=1e100.net; s=20260707; t=1797964888; x=1798569688;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JjiMK2mDjUYqTeLxUSmd50Bm9iJ/qP/zSzZpUONbFQM=;
+        b=BU+dgNp5iqjdjji6Wpwja7RqoVrw/B7TiqwQg47joMpPIsLXR781uqseQbbTU4j8TH
+         6gvq24q0matbjvtnXUcICNsSnJAsGxYteRXwWfZbC4KC/MW0X2PIMPf9crAz3cGv8nxM
+         dtFgDVy0qlq5ZNBZs8P3tQ1YEJ6v0yGq0YADkUMooUGyknATz+87pFGLmpreNbsd8x56
+         masGEUgn/FiqFCDa8lM30ox/B1OytiDZ4YTz7RHUve9kI95jAJ8ymSaMyYAS3ruecgWK
+         /AUKvGVZ8OmPHt3HuQ3OswR9BDVUKAXhvgbthu98jbxk0sYMto4VCfj6oSBOdqwqcYsb
+         lkOA==
+X-Forwarded-Encrypted: i=1; AL+hErGQilP332ZOHPODIgglIYaFiqK2zQ9O/uHJRvYpqEzE5V5Jou+mzJR1ylKQUtkkaHaPN+8yKsUemq1M@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhwJHMY5ACNgCUjnptwxhxIaeX+zXMM1/PPbJF1a26HfabLPqQ
+	7fldEc45pUMFvYTst9spCZ/JTsoGR4cZGL5avqFYVv+h6PNDnN2ag4I=
+X-Gm-Gg: AZFdTZdEfIGj7nw2T7ta6c9Ljwa4yMi4VtZyJXT3Bq82x970Q+4l7lNABSaSE5hEVQQ
+	Y4qtWC+ZzWgseJf8ipPdqZpmmcW9b8b0Y9Z2UIJxVj9G+6OKxY1R6iQ49JQ2LRW20UANQzg3Bg+
+	Vdp7FvW6v64kVSTokQrJpB4DjQ3MpN+zqtVxNQhAd0HJCS64yQs2A6Y328ThR1xDHuU+wR6MKmm
+	C+SBjL8Tf740NIQH+Nx2/cs9KJ2W1/6ozhAA6+8yU170ZGIHPNnaLBTBIU4osVDs9y1c9t5TvAB
+	F0u5S7JKVy4Kux+YCCm7QICIoEP6bqFbzpMHNWca5SbwXIqlZWotsTQICK6MBAOM2NBbOMj3puQ
+	JtVEVxyOlV92yFg2OJc+cOGYf/vWXv9gY+sJAn6dKNMiVptyBRf94jr8gqCHnrwSMxbXzTkGETi
+	zHt8bOWaGSQZLOCTZ70tK4QK+fnqByhZ8zghTguA3A2ypyjJk+DmngMWbmPMhnva5C8fxDghljR
+	cBNVSdv/ns9nXOTlh+9ntKkq446OS1fHz79txpN1aSpadFH4ob76E5wtS4fifZY5XmMe1v9m41V
+	M6iMUbYo8YhEauoMFnv2NlIIpEiKPwPm9FMJFXZp9reWtQ6fPEWg1fKWGaVWj568oOfqUNTdeAL
+	l3wWPRixetQNXSFV1Dff9KLBSQbYKFSssooZ/aEilSM9sGa1upsPcrzgAeTTQPVfynj7ftSYvyP
+	+munQK8GiePHcGJ/xXRQukQesRUYY53gNHVFUqDuM4QLoZdOEyo4f5l26kKgmb
+X-Received: by 2002:a17:907:94d1:b0:c59:9cbc:e5fc with SMTP id a640c23a62f3a-c59ea9478dcmr184135066b.47.1797964887555;
+        Tue, 22 Dec 2026 10:41:27 -0800 (PST)
+Received: from sohrab-omarchy.taila18b31.ts.net (2a02-a44e-4ae7-1-c0e-6d5a-8ae2-915.fixed6.kpn.net. [2a02:a44e:4ae7:1:c0e:6d5a:8ae2:915])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f789sm265542666b.12.2026.12.22.10.41.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 10:40:50 -0800 (PST)
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com,
- lee@kernel.org, Ulf Hansson <ulfh@kernel.org>
-Subject: Re: [PATCH v2 2/6] mfd: zx297520v3: Add socsys to the mfd host driver
-Date: Tue, 22 Dec 2026 21:40:40 +0300
-Message-ID: <WiwrFokmQWa2Qf9etqY5Bg@gmail.com>
-In-Reply-To: <sashiko-outbox-283369@kernel.org>
-References:
- <20261222-zx29usb-v2-0-24b72874c3e5@gmail.com>
- <20261222-zx29usb-v2-2-24b72874c3e5@gmail.com>
- <sashiko-outbox-283369@kernel.org>
+        Tue, 22 Dec 2026 10:41:26 -0800 (PST)
+From: Majid Hajiheidari <majidhhdri@gmail.com>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: abelvesa@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	barnabas.czeman@mainlining.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] arm64: dts: qcom: sm6125: Add cluster idle states
+Date: Tue, 22 Dec 2026 19:41:24 +0100
+Message-ID: <20261222184124.9888-1-majidhhdri@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -99,54 +103,261 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPartdY8De-C4RV6VyN3pHyOm9A";
- micalg="pgp-sha256"; protocol="application/pgp-signature"
+Content-Transfer-Encoding: 8bit
 
---nextPartdY8De-C4RV6VyN3pHyOm9A
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v2 2/6] mfd: zx297520v3: Add socsys to the mfd host driver
-Date: Tue, 22 Dec 2026 21:40:40 +0300
-Message-ID: <WiwrFokmQWa2Qf9etqY5Bg@gmail.com>
-In-Reply-To: <sashiko-outbox-283369@kernel.org>
-MIME-Version: 1.0
+Switch SM6125 CPUs to hierarchical PSCI power domains so the last active
+CPU in each cluster can request L2 GDHS or L2 power collapse in OSI mode.
 
-Am Dienstag, 22. Dezember 2026, 00:57:04 Ostafrikanische Zeit schrieb sashiko-
-bot@kernel.org:
-> Since the zte,zx297520v3-socsys DT node is a flat syscon node, the power
-> domain driver can bind to it directly for now and migrate to MFD without a
-> DT ABI change once a second subsystem child driver is added.
+Downstream trinket-pm.dtsi specifies CPU mode 3 and cluster modes 2
+and 4 for L2 GDHS and L2 power collapse, respectively. With the cluster
+mode shifted by four bits and affinity level 1, the PSCI suspend
+parameters are 0x41000023 and 0x41000043. Use the entry and exit
+latencies and minimum residency times from trinket-pm.dtsi.
 
-I think this would work for me as long as switching to the MFD parent/child 
-setup when I introduce the ethernet resets doesn't cause problems. I think the 
-MFD and pmdomain changes will have to be properly synchronized, otherwise 
-we'll have two drivers fighting over .compatible="zte,zx297520v3-socsys".
---nextPartdY8De-C4RV6VyN3pHyOm9A
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
+Leave out system power collapse for now. It requires RPM notification
+through MPM, which is not yet described for SM6125.
 
------BEGIN PGP SIGNATURE-----
+Signed-off-by: Majid Hajiheidari <majidhhdri@gmail.com>
+---
+Changes in v2:
+- Drop comparisons with other SoCs and the test paragraph from the
+  commit message (Konrad Dybcio). No device tree changes.
+- Retested on a Xiaomi Mi A3 with next-20261221 and local board support.
+- Link to v1: https://lore.kernel.org/r/20261217161628.18833-1-majidhhdri@gmail.com/
 
-iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsqxCgbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMywyAAoJED0TvMhUTxoiSFoQAKXzhIzTy89CCzyjjzFC
-x404n3hs8B0m/U3Tsfe7n31rve4BQNP2sxe4ZGIz/skHGr1xtRbj4bBWnm/wkLc/
-rKadPY1Ov33mDoi6DDnQJFJp330Yp+4AwvqD+fTn9E9n9Ps647ZBAYIQGB4BGZLc
-RJYJtV8xupeCh6wgWRntjBG5yhywn7iVrE4Op6tU6x+wALpOsHv2QrpLMW1G39vG
-zgEUFzaptsu5RDHjCAzAm8VYIfUySzBIR8FdgCxAy/go74igT9Nd5j5iRSJQpYwH
-sYZHIY9AgrEl2Pyin8IV0bo97BTeTb3I01BaDNIdANokmb3VxylLuOXkNlbABxDC
-YyC8d/mV3QKAnXC9oNVBL5hmKpns2J4ZWm6vKJsl66QUfw6WSrOyWtWN+hG0QzYW
-mZG0sE8TYQpRBmVmjE93Odr05x1p0oSRKGNKDmW1pohlBHydL+SYELL++ign5Uh2
-J137rx4YARBOCwkBIFmap3U820ElHq/YpwB0Scdsj3sPkktDKTIJUM1A6+Yr0ZcW
-3PRdbDSCSehhRp8AhZuAAuxv7mtkHG0xfzAkUDMyvJXLQQThfsNbR3Es9mYD7PN1
-eXkT2bzLAvaZ0xK8lXD4pNPmPxwzqi9947DqY/Vfiigs/a8Ci6WlKSYa9kX1DQj7
-GpaaM9uk7A5p8718068X+YvU
-=U2lJ
------END PGP SIGNATURE-----
+Depends on: [PATCH v2 0/2] arm64: dts: qcom: sm6125: Add cpufreq-hw and
+CPU idle states
+  https://lore.kernel.org/r/20261125215550.1834075-1-majidhhdri@gmail.com/
 
---nextPartdY8De-C4RV6VyN3pHyOm9A--
+Prepared and reviewed with AI assistance (Claude, Gemini, Codex).
 
+ arch/arm64/boot/dts/qcom/sm6125.dtsi | 122 +++++++++++++++++++++++++--
+ 1 file changed, 114 insertions(+), 8 deletions(-)
 
+diff --git a/arch/arm64/boot/dts/qcom/sm6125.dtsi b/arch/arm64/boot/dts/qcom/sm6125.dtsi
+index f30f7b16db6a..4ba29fec58d8 100644
+--- a/arch/arm64/boot/dts/qcom/sm6125.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm6125.dtsi
+@@ -44,10 +44,12 @@ cpu0: cpu@0 {
+ 			reg = <0x0 0x0>;
+ 			enable-method = "psci";
+ 			clocks = <&cpufreq_hw 0>;
+-			cpu-idle-states = <&little_cpu_sleep_0>;
+ 			qcom,freq-domain = <&cpufreq_hw 0>;
+ 			capacity-dmips-mhz = <1024>;
+ 			next-level-cache = <&l2_0>;
++			power-domains = <&cpu_pd0>;
++			power-domain-names = "psci";
++
+ 			l2_0: l2-cache {
+ 				compatible = "cache";
+ 				cache-level = <2>;
+@@ -61,10 +63,11 @@ cpu1: cpu@1 {
+ 			reg = <0x0 0x1>;
+ 			enable-method = "psci";
+ 			clocks = <&cpufreq_hw 0>;
+-			cpu-idle-states = <&little_cpu_sleep_0>;
+ 			qcom,freq-domain = <&cpufreq_hw 0>;
+ 			capacity-dmips-mhz = <1024>;
+ 			next-level-cache = <&l2_0>;
++			power-domains = <&cpu_pd1>;
++			power-domain-names = "psci";
+ 		};
+ 
+ 		cpu2: cpu@2 {
+@@ -73,10 +76,11 @@ cpu2: cpu@2 {
+ 			reg = <0x0 0x2>;
+ 			enable-method = "psci";
+ 			clocks = <&cpufreq_hw 0>;
+-			cpu-idle-states = <&little_cpu_sleep_0>;
+ 			qcom,freq-domain = <&cpufreq_hw 0>;
+ 			capacity-dmips-mhz = <1024>;
+ 			next-level-cache = <&l2_0>;
++			power-domains = <&cpu_pd2>;
++			power-domain-names = "psci";
+ 		};
+ 
+ 		cpu3: cpu@3 {
+@@ -85,10 +89,11 @@ cpu3: cpu@3 {
+ 			reg = <0x0 0x3>;
+ 			enable-method = "psci";
+ 			clocks = <&cpufreq_hw 0>;
+-			cpu-idle-states = <&little_cpu_sleep_0>;
+ 			qcom,freq-domain = <&cpufreq_hw 0>;
+ 			capacity-dmips-mhz = <1024>;
+ 			next-level-cache = <&l2_0>;
++			power-domains = <&cpu_pd3>;
++			power-domain-names = "psci";
+ 		};
+ 
+ 		cpu4: cpu@100 {
+@@ -97,10 +102,12 @@ cpu4: cpu@100 {
+ 			reg = <0x0 0x100>;
+ 			enable-method = "psci";
+ 			clocks = <&cpufreq_hw 1>;
+-			cpu-idle-states = <&big_cpu_sleep_0>;
+ 			qcom,freq-domain = <&cpufreq_hw 1>;
+ 			capacity-dmips-mhz = <1638>;
+ 			next-level-cache = <&l2_1>;
++			power-domains = <&cpu_pd4>;
++			power-domain-names = "psci";
++
+ 			l2_1: l2-cache {
+ 				compatible = "cache";
+ 				cache-level = <2>;
+@@ -114,10 +121,11 @@ cpu5: cpu@101 {
+ 			reg = <0x0 0x101>;
+ 			enable-method = "psci";
+ 			clocks = <&cpufreq_hw 1>;
+-			cpu-idle-states = <&big_cpu_sleep_0>;
+ 			qcom,freq-domain = <&cpufreq_hw 1>;
+ 			capacity-dmips-mhz = <1638>;
+ 			next-level-cache = <&l2_1>;
++			power-domains = <&cpu_pd5>;
++			power-domain-names = "psci";
+ 		};
+ 
+ 		cpu6: cpu@102 {
+@@ -126,10 +134,11 @@ cpu6: cpu@102 {
+ 			reg = <0x0 0x102>;
+ 			enable-method = "psci";
+ 			clocks = <&cpufreq_hw 1>;
+-			cpu-idle-states = <&big_cpu_sleep_0>;
+ 			qcom,freq-domain = <&cpufreq_hw 1>;
+ 			capacity-dmips-mhz = <1638>;
+ 			next-level-cache = <&l2_1>;
++			power-domains = <&cpu_pd6>;
++			power-domain-names = "psci";
+ 		};
+ 
+ 		cpu7: cpu@103 {
+@@ -138,10 +147,11 @@ cpu7: cpu@103 {
+ 			reg = <0x0 0x103>;
+ 			enable-method = "psci";
+ 			clocks = <&cpufreq_hw 1>;
+-			cpu-idle-states = <&big_cpu_sleep_0>;
+ 			qcom,freq-domain = <&cpufreq_hw 1>;
+ 			capacity-dmips-mhz = <1638>;
+ 			next-level-cache = <&l2_1>;
++			power-domains = <&cpu_pd7>;
++			power-domain-names = "psci";
+ 		};
+ 
+ 		cpu-map {
+@@ -182,6 +192,44 @@ core3 {
+ 			};
+ 		};
+ 
++		domain-idle-states {
++			cluster_0_sleep_0: cluster-sleep-0-0 {
++				/* GDHS */
++				compatible = "domain-idle-state";
++				arm,psci-suspend-param = <0x41000023>;
++				entry-latency-us = <360>;
++				exit-latency-us = <421>;
++				min-residency-us = <782>;
++			};
++
++			cluster_0_sleep_1: cluster-sleep-0-1 {
++				/* Power Collapse */
++				compatible = "domain-idle-state";
++				arm,psci-suspend-param = <0x41000043>;
++				entry-latency-us = <800>;
++				exit-latency-us = <2118>;
++				min-residency-us = <7376>;
++			};
++
++			cluster_1_sleep_0: cluster-sleep-1-0 {
++				/* GDHS */
++				compatible = "domain-idle-state";
++				arm,psci-suspend-param = <0x41000023>;
++				entry-latency-us = <314>;
++				exit-latency-us = <345>;
++				min-residency-us = <660>;
++			};
++
++			cluster_1_sleep_1: cluster-sleep-1-1 {
++				/* Power Collapse */
++				compatible = "domain-idle-state";
++				arm,psci-suspend-param = <0x41000043>;
++				entry-latency-us = <640>;
++				exit-latency-us = <1654>;
++				min-residency-us = <8094>;
++			};
++		};
++
+ 		idle-states {
+ 			entry-method = "psci";
+ 
+@@ -228,6 +276,64 @@ pmu {
+ 	psci {
+ 		compatible = "arm,psci-1.0";
+ 		method = "smc";
++
++		cpu_pd0: power-domain-cpu0 {
++			#power-domain-cells = <0>;
++			power-domains = <&cluster_0_pd>;
++			domain-idle-states = <&little_cpu_sleep_0>;
++		};
++
++		cpu_pd1: power-domain-cpu1 {
++			#power-domain-cells = <0>;
++			power-domains = <&cluster_0_pd>;
++			domain-idle-states = <&little_cpu_sleep_0>;
++		};
++
++		cpu_pd2: power-domain-cpu2 {
++			#power-domain-cells = <0>;
++			power-domains = <&cluster_0_pd>;
++			domain-idle-states = <&little_cpu_sleep_0>;
++		};
++
++		cpu_pd3: power-domain-cpu3 {
++			#power-domain-cells = <0>;
++			power-domains = <&cluster_0_pd>;
++			domain-idle-states = <&little_cpu_sleep_0>;
++		};
++
++		cpu_pd4: power-domain-cpu4 {
++			#power-domain-cells = <0>;
++			power-domains = <&cluster_1_pd>;
++			domain-idle-states = <&big_cpu_sleep_0>;
++		};
++
++		cpu_pd5: power-domain-cpu5 {
++			#power-domain-cells = <0>;
++			power-domains = <&cluster_1_pd>;
++			domain-idle-states = <&big_cpu_sleep_0>;
++		};
++
++		cpu_pd6: power-domain-cpu6 {
++			#power-domain-cells = <0>;
++			power-domains = <&cluster_1_pd>;
++			domain-idle-states = <&big_cpu_sleep_0>;
++		};
++
++		cpu_pd7: power-domain-cpu7 {
++			#power-domain-cells = <0>;
++			power-domains = <&cluster_1_pd>;
++			domain-idle-states = <&big_cpu_sleep_0>;
++		};
++
++		cluster_0_pd: power-domain-cpu-cluster0 {
++			#power-domain-cells = <0>;
++			domain-idle-states = <&cluster_0_sleep_0>, <&cluster_0_sleep_1>;
++		};
++
++		cluster_1_pd: power-domain-cpu-cluster1 {
++			#power-domain-cells = <0>;
++			domain-idle-states = <&cluster_1_sleep_0>, <&cluster_1_sleep_1>;
++		};
+ 	};
+ 
+ 	rpm: remoteproc {
+
+base-commit: 457855803966543b2fa0d6407e87df50820ec572
+prerequisite-patch-id: 3fa224cf152930c63b3564eee347d30c16596a6b
+prerequisite-patch-id: a740a349159822f05fcb435999df867154c352a0
+-- 
+2.56.1
 
