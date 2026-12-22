@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797967120;
-	b=RXkqB4aiIYPCfo5rxS7s1G1PGISaebbOv4o6KLWtdxo/hFYnEP5PqMmKs50Q3YaeA3QL
-	 83VaRLkYG2ZYjFiSp79Q1BndaE/XHgvGoFFkX/xFQ5zaGYKvm3p//7XfC1Cw+p6Hcij1E
-	 wLIH03z2l/rhz2xYmHvaF3cj8VbN5JlFeqhAKxAVGdPuGSllHNN8WTbFd1HgFZbar/BFc
-	 Xs1lkoDEOD+VhvnA6zEM+x16P4gx8i8S5zBsfxUt65A2VN3zAxH4gyEAXB/7E1HmGGNVp
-	 wxKIYyMK1OOwq4Ir/kv9s9vBbMwmfpJwbFKrrmerNwsMdkvDliAKXqBOER5R+9PsoiA==
+	t=1797967121;
+	b=yoNeJRLS/MM9l9H/bFCgSYhvoxiB+0+aQSlJA6e58W5HVeA6WuG5n62l9jRfRsrnn61j
+	 4g4sbylw0usd4qwJl0FzYqJ/blcxTTTBXXsqhjckTeOi2f0exVu29bTnnqf3X7UdUtzuV
+	 2fsaQ+COlcd3i4zgR7FlMKGDGV/GOCnuaJquZwjMsOGVPFLHu+LfCa31wGBQpazPUxdEj
+	 Cng2ny3FiTr4f738BhnMqZXiMj4ZbeMWqmxATub2SAJiyWZXL72MYMaujkQJ93aWSJFHY
+	 yYU5JJHArAXwA/t2Z/mV02Iq1lHsKZrDg5RZEHA2OhXjyQ3kmZpAyYK57vd4D49plMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797967120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797967121;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vVfqB+OqOOMrQOjc7ocIaMvtUKJoETLE+EG308hvkTc=;
-	b=mnfh8bvoaQvYdNMxYL93uKioC5ykcnct8L2lIOK9A7VMkqDdaTU9670w3Wa3PicONjV6
-	 yhAa/yq77dwI0PLaegoSxGPNREtFAaiwwtsxELjRxnEapwQzreVE/4BtVJ3COwfdGQRbc
-	 DvskqMdKSKopMVYcUkHrDQCm8qlZ0KbF/mv7ZNGFPAA86mFn0fy4NlcfcoS7CE/Or3w8A
-	 yv7to0rT+ZU9RsO05c8MsaqJG3WfsiU3z95WWE2NhijIxIeYHRySVZ45fwBNaQbReBjk3
-	 1wScUjC/LOIyJvLziic7TtgYo/N8AnZ2AyZgjsrWtpRjNwJzI7LW6XTnGAZCgosas/Q==
+	bh=qWwaHtphPW5XrXaW+0c4iT1PnowUiGhEpOfKnub5q9Q=;
+	b=uY8Qvpnf7BD1V1TDaMtoDhFztjPcyQl2iPAad1EGIMuHBtdsbETGkD0GzOwWE/NLvMH7
+	 sziOi+hF8l0vvmu0w9fyrxprgRh3aVJCB50njd8J++KguZRh8RmdDYOpE3iGpBPuTABwd
+	 KPrIZJJcGH8qKWKhAXRPiecYs7GZ8bEOjsTGpIF/3srPZqqgyvg+qUELJvdCxZY/EMUUl
+	 jBilaVZESO8ohUsRXX5Jeoc2L8TGJNQQC/Xi+NyeqK4N9GT5P+aoIkHnIB8tt0TgQOOnH
+	 Pu1r6Z/+ldvKchcgRuGPQWe8oHWXUgO6/SHlM21FdMaeIaePOxqvPh54Ad6y31F2yng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qtaXsNgM;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=It4LBm5X;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05ACA606A683
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 19:18:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05ACA606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337A7606A6A0
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 19:18:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 337A7606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qtaXsNgM
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso701542f8f.2
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 11:18:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=It4LBm5X
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ee2f54783bso889885f8f.3
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 11:18:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797967118; x=1798571918; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797967120; x=1798571920; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vVfqB+OqOOMrQOjc7ocIaMvtUKJoETLE+EG308hvkTc=;
-        b=qtaXsNgM5ZhtUE0T7k8PbU5cKwrIflfn3J2zUxQ1Jttmfw+XQZHhiK2y8CsaAdqcIY
-         DOUBudinuK6hgjxhSpf3LPSXIFG0VAWH1p0FWR3nTKUCUrtZB4vjjljOFV+GzBDLSdCr
-         l0DPgWJ9JVh8HFhXgJ2R8w+XrNeBOuXTaASiWXwDoPukpazenLrnsvU93/F0tXVJlmen
-         TisNZD7Ei//jHRXF65ysgG6YHSrZ3bDEP/GPFUfZYwFZ7H9icxcuxkiNqM1W90xiAa/u
-         xnPWnzVUEaj+MsUaU8jEsJDigxKbzfTpC9qn51cAG/GK2QIzlCN8n1b1jPKxzRSh7/Hk
-         2BBw==
+        bh=qWwaHtphPW5XrXaW+0c4iT1PnowUiGhEpOfKnub5q9Q=;
+        b=It4LBm5X6d6IJTA/5KDaPQ1FOxc9Gn2eicsaq3RFBttjjWPluf/HeJNBZqe5Y4mF+Z
+         kd2IAu9GneI2rim5ujnXeaFxdwO9w+a71ooa9mG6hcY35iK6fD/zSeFqB8yDNMEbF24Z
+         uW4LosFdvVOHrBx4fnTw7kCGt35U/mml76LLMjh+iQFz9KygrwiEzMK5WHEgwN8U/X3e
+         Sa6ifVqvAqqT068jBAxtuMzTmvAvpZljH+1eB9f8/C6cgQVGDUOSQ6QIRSRV4i7ko3Vm
+         58AnhS5t3n4+nV19JPOYitTJXyTcF4l7DuREXGqMG4wMfrpVPi3bV/7LgdVeWvC+PJje
+         ydZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797967118; x=1798571918;
+        d=1e100.net; s=20260707; t=1797967120; x=1798571920;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vVfqB+OqOOMrQOjc7ocIaMvtUKJoETLE+EG308hvkTc=;
-        b=2h2uIMi/SBPo5YXHBF16UrRAvTWwWO0e9Zcfad3kB3VBj5JwryXg1gzm4p2n4k1dcd
-         FJ8g9zkCUueNGU6NqGYbHkzbUDR8E+Y/RQ0KfBCI/UoxQO65SY6nx+l59iowHxbiymQs
-         JWBQ0H6mYodHGl9msVqTe2pqAMVNZRMUm/7V/E+SUZOPMrjP2YKJS9Wrunt3qsJtYOwX
-         PLS47ntf9nxp1GyBCV2DA7btGMFmpUJpXbkH9hR6r/UihrEEg5yaisusvcYgKv5YM80d
-         sLbulQt//txAswDeWlaDGqJETHT9XSK7EgAz7fDarGx8qeh6+ySDc8MsxYt32jzu1hUp
-         pC1g==
-X-Forwarded-Encrypted: i=1; AL+hErFpnUC4JqD49iFI4Wb1e1dcfuj6XpE7U7K/xP0piZvbCXh1Bk5vkvFWXdik6yJc6D9uNcWCZbJbtjC3@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0q0odAPJ5oh++IpLuCNgbRV+cwuuCr287e5GnrNykgUtV5DD2
-	WLXrI5CbodU3SbPqHtx+SY2HUUeljLFNQl1Xvz5sVTQlooWAWLV2FC5U
-X-Gm-Gg: AZFdTZd0cQVUc9g5P0yU9uweiblz32heZN0M1V0zpAUf9ilNhhMYWmq8u8mS+e9XcN0
-	K6/ZrwSDeiibLS/WgqOv09LXKV1d+7JAUU+V58ZcMAgqJj3l1Nvz2YzR3l+joG/bgejH4vzxFrW
-	TENZG0KWBrhvpSDrfeQQ/oKd9m3eiyUV514z2XTUxzxh8slwUdZLJmbqjxK3+U6bwZJNAAbVZHM
-	S7ly+P3D78ybJuDZbRayic4WecLG7fIPuACEQjlnRWD5gWRinVo4UCvqzuvFmAOyF6eg+VCNklW
-	Bq5oAFOz88ZEbJH7yB2kmEtUZwkKHZACyYUY7FrI9D6WsIXypfBsLUtthKZdeRpWD5NvVGQERE+
-	dPMLUznQoMbBeNSKcybFkyCvwPrTjjchFM45Tgen+XBqC3GVYnq4kN3TW4Pca/0/GdjU0c8qBLv
-	zdbI01t2Ups9sF/xQtLLyMl/8T21Z2ERtmMwBNe78PnCS6qU6kdUZIX1aBl9WKOFJwAIb4JsCWC
-	yZbn1u0nxYhXd8pWnCEIpGQCcVXDHBzVBKyOYcBszgxdnpXP/RVV+oQeUeqGhWSJGWZ7kp5onEy
-	E5CRV83VmmlHfdDib3LSLCmts6HwEXKTmeF21CUnjR1a52YE0eaoThZICuwwk50a0FRjJ+t2i2E
-	RqIRenAIGFcPLXcFcQ8Kf0O0TUO0FUMlIlKX8lTS9Mxayu7eJ2shQzGoZghS2eX/bWAldolwsot
-	wpLMDYhztrqmfsaaJv/Mqx5vQ9gJCLAJVHlpmGZL0gh/aHVWvblEM/
-X-Received: by 2002:a05:600c:8718:b0:4bd:ccb8:fade with SMTP id 5b1f17b1804b1-4bdcf8bfb46mr59707905e9.14.1797967118334;
-        Tue, 22 Dec 2026 11:18:38 -0800 (PST)
+        bh=qWwaHtphPW5XrXaW+0c4iT1PnowUiGhEpOfKnub5q9Q=;
+        b=1Oh9S6hreOhBAwUptOhDPSgPzrBR1k32wCYDSkIAHIQ1mRdBlhjrK+tW1lXm3Ow0dz
+         o/jzyeC92R4pH5a9pdqdiJHgQsfHUKJyFuw80H3dm5CESxFPcOYTTrpcK2ATicr/JMJa
+         lqtZ1QNO7sPhwrtdcLv2LaPYmUa2kqHAw90dtLW7OvluXZwOV6ye7snu1RCdu9ut10tN
+         RKqcAXP+Udc/i8wBmzjtpog1KXtXYvy8ONA59OD5YssBp3VsjfJWBK5OVMLknsJAa+NT
+         MqVuyAy+cukfcOQ9lpUwh0fkmZfS6Gfsvyv7SOY0Cv+YHyhpGcf/OrgoNab2Tx2wNUGU
+         cGjw==
+X-Forwarded-Encrypted: i=1; AL+hErGtSrXsH32khDhfsAU9ELredQU7N4XHM0/y03UM3dTCbFqIl1KIePRqQV2sG4wtkLTwu8KyF+yM4bsh@vger.kernel.org
+X-Gm-Message-State: AB4q+uHA2nVah5YLTRJmqoUrkp2P3HLYJRQMB/Q18dDxW97WLg+Csq6Z
+	TJUc65FmjU0zeS0LczBadnS0erbelI7i8xd/dhVSSyWSsLbRzzcYE85U
+X-Gm-Gg: AZFdTZdzyRGzSpbhHJZ0TlATgeCebdoJXQmwirdcgw3IlxlO/4ROrKwYL8k4U81R3Rc
+	t/KgyjXEZEFfCtPnAI67Bed1iWuSqegQBTMiR2Jca6cW/ntA0SbUMXUqiifJ7zGlbbStOLhdH1B
+	7xYnkukQeQBrN2cjnsOiGYVEY/WpZCedS/k9z3fVtt+GXkeQL7gojcFABIfjeOILZ32i/zzHDjy
+	xHY3J2zAI+F2533pXXA6DHXZtEtre0yFsOkbBEPq11uwjxlOC57HMOX+AWLWYDzhKCNZ29s+k3/
+	iPzg8bXZIJA+zOdN72Xk4bw4qACzLv9f/hroQCAF0fbtPOytSuEMHkOETTeUKCM+EYg07b293wa
+	LEuka6hrcMynM9MOzYVbnX/mUfZ0x6fEGCHNRygV0312afbSn7bwQgS7/4kOIZNB+z6u14pbQk4
+	/4+sXzSczG8wnd8rDFQP30PyOgtCZnJlF2mBhNjgBXcmM3mEmOvePdFAbqRUnj41ZXd3M7T4mRM
+	J43PisfAMN8ZxUqb5YGPC20fbmqLlDVzd30eClozU4LuudIsiTQfDZNCINBY4sqiNazBszt/dxs
+	/bzO6gZ/x5KUnhUJ5DcHZE2X/VOk7jX/rDam5TnN4FPtHbuTz18zwdWj4CjSAL1EPOfn7nIITT5
+	F3s8bfl2agv8eBtrBbffPTMzmtaaZL0+zxRlAetGy0AvzBlOUJoqQIrVMQDRzBgGJ9Vae07wGEv
+	C3Z7OCCfod2Jz5Wbd4Ln6QG2V/cNFGSwP7KlMAGdfeJJu+1lYckObI
+X-Received: by 2002:a05:6000:22c4:b0:48d:ba3b:af36 with SMTP id ffacd0b85a97d-4f00deeee64mr5942986f8f.37.1797967119518;
+        Tue, 22 Dec 2026 11:18:39 -0800 (PST)
 Received: from threadripper-fedora-workstation (cpe-109-60-83-32.zg3.cable.xnet.hr. [109.60.83.32])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff5baad8fsm9947526f8f.34.2026.12.22.11.18.36
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff5baad8fsm9947526f8f.34.2026.12.22.11.18.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 11:18:38 -0800 (PST)
+        Tue, 22 Dec 2026 11:18:39 -0800 (PST)
 From: Robert Marko <robimarko@gmail.com>
 To: robh@kernel.org,
 	krzk+dt@kernel.org,
@@ -98,10 +98,11 @@ To: robh@kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Cc: Robert Marko <robimarko@gmail.com>
-Subject: [PATCH v2 3/6] cpufreq: qcom: attach IPQ8074 CPUs to CPRv4 domain
-Date: Tue, 22 Dec 2026 20:17:06 +0100
-Message-ID: <20261222191825.1086039-4-robimarko@gmail.com>
+Cc: Robert Marko <robimarko@gmail.com>,
+	Julius Bairaktaris <julius@bairaktaris.de>
+Subject: [PATCH v2 4/6] arm64: dts: qcom: ipq8074: describe APSS CPRv4 fuses
+Date: Tue, 22 Dec 2026 20:17:07 +0100
+Message-ID: <20261222191825.1086039-5-robimarko@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222191825.1086039-1-robimarko@gmail.com>
 References: <20261222191825.1086039-1-robimarko@gmail.com>
@@ -116,28 +117,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Attach the CPR power domain while setting up the IPQ8074 CPU OPP
-configuration. The existing SoC ID filter keeps AC and HK frequencies
-separate while both speed grades receive CPR voltage control.
+Add the QFPROM cells for the CPU speed bin and APSS CPRv4 calibration,
+including the ring oscillator selections, initial voltages, target
+quotients, quotient offsets and fusing revision.
 
+Co-developed-by: Julius Bairaktaris <julius@bairaktaris.de>
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 Signed-off-by: Robert Marko <robimarko@gmail.com>
 ---
- drivers/cpufreq/qcom-cpufreq-nvmem.c | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/arm64/boot/dts/qcom/ipq8074.dtsi | 86 +++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
 
-diff --git a/drivers/cpufreq/qcom-cpufreq-nvmem.c b/drivers/cpufreq/qcom-cpufreq-nvmem.c
-index 3f933a434526..74abb3f47081 100644
---- a/drivers/cpufreq/qcom-cpufreq-nvmem.c
-+++ b/drivers/cpufreq/qcom-cpufreq-nvmem.c
-@@ -471,6 +471,8 @@ static const struct qcom_cpufreq_match_data match_data_ipq8064 = {
+diff --git a/arch/arm64/boot/dts/qcom/ipq8074.dtsi b/arch/arm64/boot/dts/qcom/ipq8074.dtsi
+index b1093fbbc15a..d3ac8a6e3493 100644
+--- a/arch/arm64/boot/dts/qcom/ipq8074.dtsi
++++ b/arch/arm64/boot/dts/qcom/ipq8074.dtsi
+@@ -281,6 +281,92 @@ qfprom: efuse@a4000 {
+ 			reg = <0x000a4000 0x2000>;
+ 			#address-cells = <1>;
+ 			#size-cells = <1>;
++
++			cpr_efuse_speedbin: speedbin@125 {
++				reg = <0x125 0x1>;
++				bits = <0 3>;
++			};
++
++			cpr_efuse_ro_sel0: rosel0@249 {
++				reg = <0x249 0x1>;
++				bits = <0 4>;
++			};
++
++			cpr_efuse_ro_sel1: rosel1@248 {
++				reg = <0x248 0x1>;
++				bits = <4 4>;
++			};
++
++			cpr_efuse_ro_sel2: rosel2@248 {
++				reg = <0x248 0x2>;
++				bits = <0 4>;
++			};
++
++			cpr_efuse_ro_sel3: rosel3@249 {
++				reg = <0x249 0x1>;
++				bits = <4 4>;
++			};
++
++			cpr_efuse_init_voltage0: ivoltage0@23a {
++				reg = <0x23a 0x1>;
++				bits = <2 6>;
++			};
++
++			cpr_efuse_init_voltage1: ivoltage1@239 {
++				reg = <0x239 0x2>;
++				bits = <4 6>;
++			};
++
++			cpr_efuse_init_voltage2: ivoltage2@238 {
++				reg = <0x238 0x2>;
++				bits = <6 6>;
++			};
++
++			cpr_efuse_init_voltage3: ivoltage3@238 {
++				reg = <0x238 0x1>;
++				bits = <0 6>;
++			};
++
++			cpr_efuse_quot0: quot0@244 {
++				reg = <0x244 0x2>;
++				bits = <0 12>;
++			};
++
++			cpr_efuse_quot1: quot1@242 {
++				reg = <0x242 0x2>;
++				bits = <4 12>;
++			};
++
++			cpr_efuse_quot2: quot2@241 {
++				reg = <0x241 0x2>;
++				bits = <0 12>;
++			};
++
++			cpr_efuse_quot3: quot3@245 {
++				reg = <0x245 0x2>;
++				bits = <4 12>;
++			};
++
++			cpr_efuse_quot1_offset: quot1-offset@23d {
++				reg = <0x23d 0x2>;
++				bits = <6 7>;
++			};
++
++			cpr_efuse_quot2_offset: quot2-offset@23c {
++				reg = <0x23c 0x2>;
++				bits = <7 7>;
++			};
++
++			cpr_efuse_quot3_offset: quot3-offset@23c {
++				reg = <0x23c 0x1>;
++				bits = <0 7>;
++			};
++
++			cpr_efuse_revision: cpr-revision@23e {
++				reg = <0x23e 0x1>;
++				bits = <5 3>;
++			};
++
+ 		};
  
- static const struct qcom_cpufreq_match_data match_data_ipq8074 = {
- 	.get_version = qcom_cpufreq_ipq8074_name_version,
-+	.pd_names = (const char *[]) { "cpr" },
-+	.num_pd_names = 1,
- };
- 
- static void qcom_cpufreq_suspend_pd_devs(struct qcom_cpufreq_drv *drv, unsigned int cpu)
+ 		prng: rng@e3000 {
 -- 
 2.56.1
 
