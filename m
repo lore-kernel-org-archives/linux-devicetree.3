@@ -1,92 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797912721;
-	b=HfTRXwv/n9VOy3jNl8M7zVuDtmrV+s6dZfgz+g05hYPsVR28GGARbkmJKKgkzDZVcRdm
-	 CQvnpwDdeU9U1g1UH5er2pFqlq6ljuRYg1UToC1R1ymx0IkxeKGgRxIqtwTAOYnx/D6r0
-	 b7ZoUjHJu4UP+MjYKDB/XbG+yRm7Rn3GzSCG3ZdFqIPf+4wEw03eqjEvl38eoCa8bgvfU
-	 shFsiV5FPzni5GC515vXA1AX/WySazRaiwK1gTZzicVXPMMrVLxNQG6EwjIsiBSvZTFmA
-	 Mm0rVLW2hNHEitbVNcxU8krw0iscBtjdCBGupoLakFwDo1wO75sU7KgUA4UIGJ8P1sw==
+	t=1797913085;
+	b=JLuefSenbNaCDsWdiiXS2nbiyakOqEJCGekhXCwoDONheJFGcPlsp2kbsgji8LLdcE6k
+	 molIZv9TBx8LQJmZcNRfxSpFq9Qv9Svr4PJi3rnbEb3QfYh3u3MjjlQ2Kwu2Q1lg3qvQg
+	 J6BZCJXOSGl0SWh2qXNbxdZDDs4dkvVBHv66zpc+6GWQJlWZp6JVJ0eQNWXCbzWb2nLMv
+	 i//RDgQRdtmmD4/NfMTjnEy7sEHL3Rd4mLjz1OhvTJVDGUoiCZgzvblg1qsOl7q/LDOjX
+	 xEqgjg/G4aXqDHtXk6u/8NECXfjn3a/YIfvyVb+oO4pzN4PHm+I6rxvWwju5/mdt8Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797912721;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Date:From:To:Cc:Subject:X-OQ-MSGID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797913085;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Te2JsvfOah/CCYWx3KY6AMuoAs5yYfMsRnFRXsTGHhA=;
-	b=qN6KJv0rb3VEr/pBk6YBgn7AMsLbKlLjgy/nnYQY7x66OsksIYhc+HBRt3m+n40VRZjR
-	 ZuqnXg4+C9oG28Kfhi7ykBD/FsA8KKnDHaJtsZ8XTEztnImUvWddvYdyqhQ+Hwkbmvp3y
-	 XB/x5+biK9O/rOVUxGT/todfaAY52MIIsv3s9Bri9pRgLic7PAKZFzEANSri+fo22Qq4i
-	 XiKZWTO44ttNtOdg0KI5jCAFK1jVK0zIVOzMqQZuurewm85oGkKQ4WcCh8doq8g58/mlV
-	 Cco+BuFvUlA+YvdTKyKCLYqNV5imDDOpmrCThWJ+7Qixc2xKS+8ZcuzUXcJpRCWnDww==
+	bh=mRL85mc4ovpiAs56e/XPUorU0Ig5W0TjKVUnwuIcCJw=;
+	b=F97ECE4fdJ8SXmclvJTo4bua1crsi3jftWbsTP2culoLQ2+acbqIkuzp7mU+sLBbs9nH
+	 UhDeblIepFFJJrIkk0SCUJe4XM9P+u4uZiUfWc7nQhM6qacKj4+QM1F4EeJ+EMzKQ63pJ
+	 RFnCxIn3v7aMvhq1/YSM7w/OShKWIjUOglKcqWDyegGaYaJFSn1CGz3g64pY2Gkd89eb3
+	 LiBBavVAGtWjUCaJZxw9ucml3JLxUhkeu+GcCl6PHUbX+X5wKlxoTzg5v5kSdnGREAb4N
+	 jbCPwAbLknz6s8yp4w8V98GLfxRb+H3xT73V4PFRKUA+z4UUPxyTVbYegT/hJenOYzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yosoro.hk;
-	spf=none smtp.mailfrom=yosoro.hk;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=FQpUcCXQ;
-	arc=none smtp.remote-ip=203.205.221.239
-Received: from out203-205-221-239.mail.qq.com (out203-205-221-239.mail.qq.com [203.205.221.239])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gahingwoo.com;
+	spf=pass smtp.mailfrom=gahingwoo.com;
+	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=Q9BlCe9n;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Qeof859s;
+	arc=none smtp.remote-ip=103.168.172.147
+Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D9B0606A6AA;
-	Tue, 22 Dec 2026 04:11:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D9B0606A6AA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0E0606A69E
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 04:18:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0E0606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=FQpUcCXQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797912710; bh=Te2JsvfOah/CCYWx3KY6AMuoAs5yYfMsRnFRXsTGHhA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FQpUcCXQIpdhRtTIDR9+8UcSm4Kf1sqWNS9eFsOsfim+1IoweKFl0k21LAinSR/r+
-	 +VvTKwXaScdI9cp/K63pahcz3Z1b+CGw+QyqRlazqRtPyVvyfyIrSaZSiMrK3Tz0Bl
-	 pHQbd6fXRqSmQVpJNRKSHSLTku0cW9Bh0YPwW8KM=
-Received: from fedora ([122.191.224.171])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 2EF3C200; Tue, 22 Dec 2026 12:11:47 +0800
-X-QQ-mid: xmsmtpt1797912707t2lcd5541
-Message-ID: <tencent_7F16A95F00D7851E444C03872B9CA2648108@qq.com>
-X-QQ-XMAILINFO: OATpkVjS499uS+y0BFaTUnCNaagV6wztcaHXJUxRRlLTUeWwBcp9h3e62590cE
-	 VOe+4bjqh5KRjCUIxqwtVh2mLKlFpaTjfAf2MueU3cd2gVHEmJg9aJL0k2nob4E+9IU2PfXaMJXw
-	 ufffBV2/E8+odgRbXA/ClGMTT26EiSlBPKuDu7AB/z/3irlp+V48NEHuonNpp38C8HsR87LKUTJn
-	 UUljxnUWvteRrFOq71xkIuHkfNd7vPPmZVadDnTHVAF1Wbjva7HKylF6W5N/o6kEZOFlvqzNJvIn
-	 vDFiFsnZNeEIZTb1DxPlhNsD6x03iI5x9KNB5W4VUfk7DW3EtWMNYrMjf718qvyx/7VZJzWcs3FM
-	 Osj6PsEc53rx66dDecQpihg8YfrfPWcbzllB/EZI3YL39WWSag2/MqiTkbB5OReQKVBzDfTlVHh0
-	 aYcs87ANNsispYX2lgQpB1uQo+bSZm6Q8/NcQ2WoKAi++FHafoFA1XKS0/dPPi8G5ZlNquWPULOu
-	 6ToUr893Ke882oYa38tmxnaJ6zkIGjt3FZnK0D/CHMWxPLlWzqEr7f1TP1kk/71g/+8jCZ7lTrNC
-	 /ufNrmFREsvgGV5mWLT9sp0Y4RLMor6pGyJhICY0HlnoU3NrbZ3j2FRKgP3y6LL56Nn6ZczQ65W3
-	 t4q0eFgqztQnCm3jbR8DcUOfEpQOC8Dvg5c3ZqmDcorhoyBmUMZTenu/DJcDF6e6jxSSQ8JeyPBV
-	 VqK3vW9ZzIKfegM3IACIbXbu8o8uTJJ7LvTR9kPUwHsTfY60wlPNxOm8EXQkmJ2Ma+gvRVFS1DpV
-	 IHFWDvinFqfdOB1Mica+BFKwgi0rbvspV4aR02j4hn/m0IQLKJxfWoXs2prcWCrMZlWghlb9+vrh
-	 tFSbUUUlTg9Z2TdeZtc0VTHxFL/T5+v7HN/qSjmEdEl/pWldLNLtkL7Iv3osWWsg0ZlrfcWnoFGb
-	 PONKSMUlZuGeujXdb99EYWYV2PoYvIUJ/SwQ00bNNwfdjFBdNUBOQQENXMpLJO617C4trnEPN0ho
-	 P4GcoQ7lPU9O/tERAAhtncQ+ea2vy92KaklnSgbEaArZd2x8cI5s46DFMtaLuc3/ns87hx6Ezws2
-	 3T7tQK
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-Date: Tue, 22 Dec 2026 20:11:39 +0800
-From: NanamiKite <nanami@yosoro.hk>
-To: Conor Dooley <conor@kernel.org>
-Cc: Joshua Crofts <crofts@kernel.org>, Krzysztof Kozlowski
- <krzk@kernel.org>, Jonathan Cameron <jic23@kernel.org>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Siratul
- Islam <siratul.islam@linux.dev>, Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?=
- <u.kleine-koenig@baylibre.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-X-OQ-MSGID: <20261222201139.7b14b6e2@fedora>
-In-Reply-To: <20261221-umbilical-oboe-77f809496043@spud>
-References: <20261221-arcane-termite-of-prestige-81caa6@quoll>
- <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
- <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
- <tencent_0710390C1CAF1C895E0462A5C2008015AE0A@qq.com>
- <f67e8ef4-0a97-4a36-a877-0885bb7c2beb@kernel.org>
- <tencent_2F206AAA1C8068A13B91C6C0D0CA97284606@qq.com>
- <df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
- <tencent_B1C0002485A14434034B2B1EA2CB819AA908@qq.com>
- <b933737b-8511-482c-ad7c-bf2fc2d3194c@kernel.org>
- <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
- <20261221-umbilical-oboe-77f809496043@spud>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=Q9BlCe9n;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Qeof859s
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.phl.internal (Postfix) with ESMTP id 3DB66EC039C
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 23:18:04 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Mon, 21 Dec 2026 23:18:04 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm3; t=1797913084; x=1797999484; bh=mRL85mc4ov
+	piAs56e/XPUorU0Ig5W0TjKVUnwuIcCJw=; b=Q9BlCe9npOpHfdVrOkppQxJi6F
+	YnyrabtplzSfTGEakj9QMvoSafsrXOmfhgxOCQtYJLcAqITaorKfXg/QOwcglgjU
+	Y50mA9Whqw7p3qizra9mDn5prhjB61KpfUZIsmk02qSc8j8skJFB+WYD8A485pIs
+	wLcX0hPbrW+ZieVmAIgSZm1VndfKQFQY4uybAH/zpgD2XAlOJKWmACZYmNYaxY0K
+	bnVVuBd0z0LayY+0prwXQIVm/cQqTgGQvfVYOEAbZE0S3EuBw1z+NOhHoZMNZeGZ
+	sZOH/47cRk9fRbalhnmoDRDOdRYZUuX38QTzc/5MCL9OKccDkOuiYdVjM4Dg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797913084; x=1797999484; bh=mRL85mc4ovpiAs56e/XPUorU0Ig5W0TjKVU
+	nwuIcCJw=; b=Qeof859sXsF7lZ45NASgDBK2Aw3roY/9jLgyHFaG4QMk0Uaoop2
+	hXDE+WneXFXm1JnIGmCbBHU8KE2hEJmwjzj0QFvzkpmC2SUjr7UBApEzbgYLHPuG
+	fF63get49VTUYR6CD+4u42H0fYURUPyaM4+fsVgw5KhFBVtRzqbVglWgbzKg+lK5
+	PSRnOx4ztFsrWUsy/UdFv1l41/MfK6s9yqtrTreeLj25Lw6CYnewOFer+qSXz5Ho
+	7oDFeVfhcN7OkzcGHDjEJexJ03VKhoYWghrQkHoxC/hTKqDaacr0JvzL684Etq73
+	wsXUpsVIU/veHCsc3B16Wa/8PzpzhEqu9Pg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=gahingwoo.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797913084; d=gahingwoo.com;
+	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:kgiDybJvRXVrrg5GHTIUcipEND3SGpCjhUzq0s+NAkZzAWZ
+	FmH7vPRjJRV/eWEAdogHIvnTyc2tSVIAJU2QOej+plx0qf0yDK+0JEcDd5Cp7d9M
+	CxFDF6WgNGrLfNRmdv1zZzFDlr7arRf89WWs5WnJix4W8675GXPFUuSql4pTUP0e
+	Qkl8gJFLVfX1KVN8HO/5qFPyVN5limf4Y+zOMjDZWR3sMEAUEUgkUivpbna1vqKQ
+	bIVIQuN+pQeLN86gWka2oY7Hpe1nWS/fJvYyCyg6AW+4XSmfPz7DPn9wa8J+4LEL
+	uwns5BAUe19ba9Z3OW2vrP+By+NpYM4TJIwk75Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:nhm3b5wbItr9y/aALWpIEwxfsKWJZtl2y4yjJXaTPUU=:2db+Ma2jtiUrFA34GkYnWg0xKsmqgrtm97V4kn7KG9E=;
+X-ME-Sender: <xms:-_kpa4KyZOXhQ5mguwH-NX8uR1lg14Q1vZw0Hi6KtGSIBGnRJmfLig>
+    <xme:-_kpa9UUmaDMb71TK4nj0rDH9PhKFMIMJOO1rCkpWEQvJSplgIw_RziAyEz6RGEAq
+    chBXvnjet-c7zd4Zo7pzsi8e7cXWmJ8-wvHdCj86unHFxAnOY4J5o1E>
+X-ME-Received: <xmr:-_kpa8HEq_PV8e7JPpID58IcM4aodguaLligv0FMGEoR4pE_NTyXvXfeNqOyxWLuJo3b7QakYuZCPzX8Pp1UwqH85fdM1hR7udymy41L7A>
+X-ME-Proxy-Cause: dmFkZTGLYLrQBEcRnL97q0J8DNyaDEsRX0EFgMWcCs7yCcjgTNzRBFjPQ5923wrk4hrhux
+    LQ/trBoaJSr1i0LYzP9r8VlQfKswax0WynQvGJKNB3aKfv3lfLITXxA3/B6LT5H5Zq5zgH
+    Oef/+ZVEhkF+vQWDL4q33DvMbq+z7SSA2rwY6xWLz3CGXsoaq0yMuiDqdU1RmmDlKGiWzr
+    2fl/LmC8tLyMtmV+/flvkBJ9naGTCpA3EedOXrRh8iYpswg2LXPngbHjuL8MfkB/QLoayv
+    i8xgSclIXAGkNU5/ETnPylRXMCmbEYnqEYLmXcYmqMaCyxiv5sZAoZ8fo+MmOHNePw4+j2
+    vKD4Ur+hLf+liVF+p7enhZ7YvFiNbvOOtpDVLX91+PpADUHxTAKRtQiW8Wt2nmE1muBr0F
+    5u6OjwB5v2bt9ULA7Yoyy/U9GNZwsGwx6oI+vx1pt3W1rUwOZnjkdEw/fPyFolPyDOseTM
+    1vIHq4xtE2ozq2LbJosQ2lCZyq20CoExm55D7zEpvRf6NaRKx5xuKeWBcOrj8R/hrN9+6C
+    1MEp/hp8s+3X7pPqgzTN5+z81GZrNm3OYjE4g3k7ll35B4lSDDAvY5O/FHMfHwrybmJk9D
+    w/snJuLR5t+uCwTxKxO/dhfb+dLztTuOGdpWFtTepFJCABRpQ5ONIU+297BQ
+X-ME-Proxy: <xmx:-_kpa05r8nCxW8mopYzFfW4j3YXozPH_ljTbdZuGff6Z51sAoESS0Q>
+    <xmx:-_kpa6dXA1bzjyXr-v9SR_589ZRoebl0vsDovPvYnuEgmHyH9FzadQ>
+    <xmx:-_kpawncAIG4rfOQNQZlYnRjY1kmlJ8lbQBN6AYzHdieIO4sTKBKAA>
+    <xmx:-_kpa_9WFZy7UOPNh2x2vKaZuMt1ttBsHhTEmNQWnPfoCAAGYiGpvQ>
+    <xmx:_Pkpa9gezGx7CMQDP2SUIqQtuBvTcBPWJjnQk2Hf3Le_0gI9lFzyd3m7>
+Feedback-ID: i7a5e4b5f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 21 Dec 2026 23:17:59 -0500 (EST)
+From: Jiaxing Hu <gahing@gahingwoo.com>
+To: joro@8bytes.org,
+	will@kernel.org,
+	heiko@sntech.de
+Cc: robin.murphy@arm.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	iommu@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] dt-bindings: iommu: rockchip: describe the RK3576 NPU MMU
+Date: Tue, 22 Dec 2026 17:17:31 +1300
+Message-ID: <20261222041731.2543354-1-gahing@gahingwoo.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -96,14 +130,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Mon, 21 Dec 2026 19:07:49 +0000
-Conor Dooley <conor@kernel.org> wrote:
-> I'm not willing to ack patches submitted under online handles unless
-> someone I think is credible has vouched for them.
+The RK3576 NPU IOMMU is compatible with rk3568-iommu but needs four
+clocks: aclk, iface and the two CBUF clocks. Without any one of them the
+IOMMU reset fails and the NPU does not probe.
 
-Understood, I'will use my real name in v4.
+Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+---
+This was patch 3/8 of v18 of the RK3576 NPU series. Heiko suggested
+sending it on its own. It is unchanged since v18:
+https://lore.kernel.org/all/f44a5cb03bf1ac543d35ff30a8411d1ee95525c3.1795478392.git.gahing@gahingwoo.com/
 
+ .../bindings/iommu/rockchip,iommu.yaml        | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
+index 6ce41d11ff5e..e40c9ac2b463 100644
+--- a/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
++++ b/Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml
+@@ -26,6 +26,7 @@ properties:
+       - items:
+           - enum:
+               - rockchip,rk3576-iommu
++              - rockchip,rk3576-npu-iommu
+               - rockchip,rk3588-iommu
+           - const: rockchip,rk3568-iommu
+ 
+@@ -42,14 +43,20 @@ properties:
+     minItems: 1
+ 
+   clocks:
++    minItems: 2
+     items:
+       - description: Core clock
+       - description: Interface clock
++      - description: Convolution buffer core clock
++      - description: Convolution buffer interface clock
+ 
+   clock-names:
++    minItems: 2
+     items:
+       - const: aclk
+       - const: iface
++      - const: aclk_cbuf
++      - const: hclk_cbuf
+ 
+   "#iommu-cells":
+     const: 0
+@@ -72,6 +79,25 @@ required:
+   - clock-names
+   - "#iommu-cells"
+ 
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: rockchip,rk3576-npu-iommu
++    then:
++      properties:
++        clocks:
++          minItems: 4
++        clock-names:
++          minItems: 4
++    else:
++      properties:
++        clocks:
++          maxItems: 2
++        clock-names:
++          maxItems: 2
++
+ additionalProperties: false
+ 
+ examples:
+
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+-- 
+2.43.0
 
