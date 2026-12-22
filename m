@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797940207;
-	b=iKyGp+wUEL07bqZ+rlvncKr5IL5weiXykd5uEJEv+ppjx+++LCA8N/d1IRL3NJpN1SeC
-	 beRQlmq485iHIarUksHJaYW8zLuorqDUcAVPeJXVLzbUIbOeDqtbfBtJDAOA2u59tKFm3
-	 v63dvuxujX8pDX0+58XlT4tAUVd4BUq+BPCZ5ZJmfhmlbq/I33fXnHnubqByM0eySvF2h
-	 VtjV1xeDYxQpaKWLaxY+4TDtKn5H/7NnkivD3ccwQszTjtzNXeL1K9vKm6GgtdDyfTbtp
-	 AinUBeGm/3zun8Q5d5GmBDHDkv7oThavfpq+3hT7ABJyqPDh+AALDDy5w8yF95IP6uQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940207;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ct2zgAbNYtEVKwTQvLbM48l5n0jxlDcWQkhgtvSvMrg=;
-	b=luysc22ZNw5m3xvED/qcRJmhPy1DHxcixX8CYKqC8NTTbirJSqSNr9EmikmaIH8Eq/JX
-	 nRiXOkmjiAQHBNAOVV4FXJ/9XH5TrWRfhtFmqPz/8HnGJLLYLsrxMJH2CsxZEldoQFBb8
-	 3eT/EU8FLJJTLzYCWfDicGum+/1fox7fdN2tlTtrOMIjnXThOHzTvE0iXhJxSBuMNFgbo
-	 7ywuoVWoo1/ov0+u9l7jvFLYo+Upeg2/baw2jt0ZkyUE1Q9te2sNg6HaMX/qVCSPUQEcH
-	 TGnW/KJmwfTXK5AnRUsaJH9TmHsAf6cXteFcdBFSG/bxwwkYlWKlQbv0O3Nf113rTpQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4siJfrA;
-	arc=fail smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797940305;
+	b=ABoLQnsnLswb9wEt39EQZkPPo7IL2mudJbDyBIDOYpLx/OlsbMCv41KYkRztLV8UCgK8
+	 dzcz5VeqlCcLYuAruqAURcncuoRMCXQ419iH0NyWNN4YTFkV+4G4GZljOjlrRRobVFMf2
+	 wTWEFO9YX1bscfm3Ft8aoMoU3oMxq5M9RhJiHUFa50oxfzHa4MFv+37KKeyFsZomuN6Zc
+	 IBSJj0YqNsMDnb830s+jHyqUwcYBtQbNrwqOWVxXVApKg8vSF4+mKFMNGSx8YIMf1pNoJ
+	 mF0VrABZc908kAQu59BUnhYP+pkk/b+S0NS9piuvB10M1rN7BuY5Kk4YZOy6C7acGdw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940305;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=k8UclxVuVk9RXauE4FO9cBYK0bmQnQJYRAEsvrnhMhc=;
+	b=Gha7vOkW7HU/RzEk9BHEnkz5zlacsA/xcnQ5P7frVt7OOz0t8zkLm3KPH4hhp/aASPOR
+	 tBF4x5JOEfaf+Joga4i4a7msNeQDlK+Oxxt3pPLrndU6Or65EQAvO7MAF30zzyeqxn3NQ
+	 wsrdDl2Ri5Wfh6N5TpO2vXPT/DEzmWnTSvBDDNTNZA3SiJSjbvPOPsu24EsTRu7S7brLo
+	 Yqx5YgyZZU78fKQ2p9+mY2i6wXxL4Jf88ZV+1LvVdrOeJI2e679/os8fPG26SJ26fhqZY
+	 QMq2xZE22Y73i/F35Rx4eQ1D5MPWzin+tEtBZcKswZbOa53fcLbFpbVh7d17BgFBbTg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ck0ILdd2;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B93B606A686;
-	Tue, 22 Dec 2026 11:50:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1113F606A683;
+	Tue, 22 Dec 2026 11:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4siJfrA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797940207;
-	b=VkVbopuNr7mB0O2QKGYif9N5vGXc4IIzSZs8dZub2Q0f9dNqp1ZOn1QdtmbE2jf2uKBh
-	 A+7nZHdae47njlzBVwfE3vLgiUmwmNqQV7uEh/+TwM74f5FeM/zd+maHjSqOezO4w+t4L
-	 bzt9PjZMMrTVHMmmodNIJsb27KrPrwb6y1gz3nYnUtaYvbCFbnfOp0gV2o8KmHVxLIsvj
-	 9k1JkNcohN+wDVelNjEusKh0st11L0Wn2E5Dr/4uJkZPaHscSPuKgg2fP/RCcfXFudQkE
-	 e4pAfXdIGjgBJI18iEDaQi2uq3atzBQu0eqK3dtATSCNAhzLbaMvMsX0Bx2WOZCAGrg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797940207;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ct2zgAbNYtEVKwTQvLbM48l5n0jxlDcWQkhgtvSvMrg=;
-	b=WmT8v8CqnIFYxFp4LSz/enspdH1NbqSGwy1eVMC56ioolxjkBkxJSR8JiPYN2Ms+t/1E
-	 qSnK2+E9QPrMOA/aiZNkWg1Wn7VqVq6vjy/eUNwmJOqB6h/6kvTi2d8DiNEj4x+rwQoNW
-	 x8ozJ6uxWtyZi/2ktjEorL5d92+fd7hfkw7iUPsQokS0fBpCp2puZLQBgEQYSGPd5Yt5X
-	 7KtS9t46eVMTl57wVW8i1DB2YICY3gTVGXjTcDeKM7kD2W4Nr+2mRIRYVhrQ7kiwlCzmB
-	 m61ekcd4Wg6hxF9tkMsyZXrGWXK33Vatbl4BybayAwKKM/eS/cOvmiN00pcADcYsk8w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B92A41F000DB;
-	Tue, 22 Dec 2026 11:50:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ck0ILdd2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A3321F000DA;
+	Tue, 22 Dec 2026 11:51:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797940207;
-	bh=Ct2zgAbNYtEVKwTQvLbM48l5n0jxlDcWQkhgtvSvMrg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=j4siJfrAgYudPtxoj/Itc0CmgCJbpJdWBFy3Ih3TUzIbSu9j2PVXckHMephpjw3S3
-	 89YRlhv35+mWNhOy7RcVOCljHSHWqAims4Cs7GkWWYwH72QsszmUIUldjooJDSzkup
-	 rbXz7zL5pZgnfdFJnFyY/PP7CeJgDD+1hmDhCFkEdr1xl70vnofAeEB7mESuDx8ci0
-	 NboPRy00/817wfndCcYSc+a1Sfz+bcFgU6+xu31PRn6Ur/6y3zWVGZb4ccWaQpZ0jT
-	 V/jNoBNeYiQSnf1/R8IuHK/DRm0kSkKCXab0ehJEqEkTjPSTxTVC4XdKHIMctxbTTN
-	 eSEGQXV/9KC6Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4AF5056754;
-	Tue, 22 Dec 2026 11:50:06 +0000 (UTC)
-From: Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 04:50:03 -0700
-Subject: [PATCH v2 1/2] ARM: dts: ti: omap: overo: use mmc-pwrseq-simple
- for the WiFi nReset
+	s=k20260515; t=1797940304;
+	bh=k8UclxVuVk9RXauE4FO9cBYK0bmQnQJYRAEsvrnhMhc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ck0ILdd2ChfrhjFJxCfJuom0bBDB1OpqZBcoAOeUFYRoH4ZabEiMxjzGV7Pto2dEd
+	 gcHZWBZB0piAcCXSoYm+hU5FYxsmBsXjXhpkUyDC8Zd8zBnyc0xQ4c5BefLVa4iyI+
+	 2Z7qza88EekruGAWVm3JwEW1AjL7wbgzarutuMZ+M3F0Zz0T8VXl85rX731q83ue90
+	 z28/ObK8FXpGC+97cLY2zKelB9HDp6m6t/bxVHctG6qPLo7WDXrKmMSqmTAtO/0MSw
+	 vSVmcXzXoXOIbO8lBOzf6s3VWRCpNJUJ8LX9YYkX03rte2YJ8sMD9pqc1oUcC0rfrj
+	 k69dBsKbmCnBQ==
+Message-ID: <sashiko-outbox-284224@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v14 14/15] ufs: s32n7: Add NXP S32N79 UFS host
+ controller driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Larisa Grigore" <larisa.grigore@oss.nxp.com>
+Cc: linux-scsi@vger.kernel.org, linux-arm-msm@vger.kernel.org, imx@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
+References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
+ <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,96 +61,99 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-overo-fixes-v2-1-8543c7e5609c@gmail.com>
-References: <20261222-overo-fixes-v2-0-8543c7e5609c@gmail.com>
-In-Reply-To: <20261222-overo-fixes-v2-0-8543c7e5609c@gmail.com>
-To: Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-omap@vger.kernel.org, devicetree@vger.kernel.org, 
- stable@vger.kernel.org, Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797940205; l=2609;
- i=andrey.vyetchnost@gmail.com; s=20261221; h=from:subject:message-id;
- bh=VRH88fG3PlIsdtRklPbfZJiOYE+GnDaQlbU9o3DlmlI=;
- b=Yh+82SWlfRTVGFPkrJmTrHDkDfaUvKpryi+6MPNvd7ahsXSDUKRtvLlqvSubVtCTRvHSkQlF/
- rAFsooeJYyADKPwfmWn2e8YHLyuIVPkXMkGMrnhrVhAX9luT+QzFGcU
-X-Developer-Key: i=andrey.vyetchnost@gmail.com; a=ed25519;
- pk=BY/vTaNMJOYvKhLwato2Ci6YRKgX5gQp+diwUL2/zlM=
-X-Endpoint-Received: by B4 Relay for andrey.vyetchnost@gmail.com/20261221
- with auth_id=1954
-X-Original-From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-Reply-To: andrey.vyetchnost@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Tue, 22 Dec 2026 11:51:43 +0000
 
-From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] ufs: s32n7: missing SCM_STATUS readback before reset_config DME
+  writes
+- [Low] ufs: dwc: Missing linux/bits.h include in ufshci-dwc.h
+--
 
-The W3CBW003C WiFi module's nReset line (gpio_16) is described as a
-fixed regulator, used as the vqmmc-supply of mmc2, without
-enable-active-high. A fixed regulator without that property is active
-low, so when the MMC core enables vqmmc to power up the card, it drives
-nReset low and holds the module in reset during initialisation:
+commit 32585d0afcb3729f9d891eea48b53a7e1933970e
+Author: Larisa Grigore <larisa.grigore@oss.nxp.com>
 
-  mmc1: Failed to initialize a non-removable card
+ufs: s32n7: Add NXP S32N79 UFS host controller driver
 
-nReset is a reset line, not a supply. Describe it as one: replace the
-regulator with an mmc-pwrseq-simple node whose reset-gpios is the line,
-active low, keeping its pinctrl and the 10 ms delay after power-on, and
-use it as the mmc-pwrseq of mmc2. The power-on line stays the vmmc-supply
-regulator. With this, the SDIO card is detected, libertas_sdio loads its
-firmware and wlan0 comes up.
+This commit adds a platform driver for the Synopsys DWC-based UFS host
+controller on the NXP S32N79 SoC, along with the required DWC RMMI, M-PHY,
+and BUSTHRTL register definitions.
 
-Tested on a Gumstix Overo FE (OMAP3530 ES3.1) on a Tobi with
-Linux 6.18.67.
+> diff --git a/drivers/ufs/host/ufs-nxp-s32n7.c b/drivers/ufs/host/ufs-nxp-=
+s32n7.c
+> new file mode 100644
+> index 0000000000000..a1d4b2348e7b0
+> --- /dev/null
+> +++ b/drivers/ufs/host/ufs-nxp-s32n7.c
 
-Fixes: 94647a30124e ("ARM: dts: omap3-overo: Enable WiFi/BT combo")
-Cc: stable@vger.kernel.org
-Suggested-by: Andreas Kemnade <andreas@kemnade.info>
-Signed-off-by: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
----
- arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+[ ... ]
 
-diff --git a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi b/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
-index 2793821b2..54b16e9be 100644
---- a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
-+++ b/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
-@@ -61,16 +61,13 @@ w3cbw003c_npoweron: regulator-w3cbw003c-npoweron {
- 		enable-active-high;
- 	};
- 
--	/* Regulator to trigger the nReset signal of the Wifi module */
--	w3cbw003c_wifi_nreset: regulator-w3cbw003c-wifi-nreset {
-+	/* Holds the WiFi module in reset until it is powered */
-+	w3cbw003c_wifi_pwrseq: wifi-pwrseq {
-+		compatible = "mmc-pwrseq-simple";
- 		pinctrl-names = "default";
- 		pinctrl-0 = <&w3cbw003c_pins &w3cbw003c_2_pins>;
--		compatible = "regulator-fixed";
--		regulator-name = "regulator-w3cbw003c-wifi-nreset";
--		regulator-min-microvolt = <3300000>;
--		regulator-max-microvolt = <3300000>;
--		gpio = <&gpio1 16 GPIO_ACTIVE_HIGH>;		/* gpio_16: WiFi nReset */
--		startup-delay-us = <10000>;
-+		reset-gpios = <&gpio1 16 GPIO_ACTIVE_LOW>;	/* gpio_16: WiFi nReset */
-+		post-power-on-delay-ms = <10>;
- 	};
- };
- 
-@@ -179,7 +176,7 @@ &mmc2 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&mmc2_pins>;
- 	vmmc-supply = <&w3cbw003c_npoweron>;
--	vqmmc-supply = <&w3cbw003c_wifi_nreset>;
-+	mmc-pwrseq = <&w3cbw003c_wifi_pwrseq>;
- 	bus-width = <4>;
- 	cap-sdio-irq;
- 	non-removable;
+> +static int ufs_s32n7_link_startup_pre_change(struct ufs_hba *hba)
+> +{
 
--- 
-Git-157)
+[ ... ]
 
+> +	/*
+> +	 * Each MPHY start-up sequence must begin with the PHY held in reset.
+> +	 * The PHY may still be running here (host reset / error recovery), so
+> +	 * first restore the register to its reset value (PHY_RESET =3D 1) befo=
+re
+> +	 * changing the SRAM configuration. No delay or readback is required
+> +	 * between the two writes.
+> +	 */
+> +	writel(SCM_STATUS_PHY_RESET(1), ufs->reg_scm + SCM_STATUS);
+> +
+> +	/*
+> +	 * The M-PHY firmware runs from the internal ROM:
+> +	 *  SCM_STATUS.SRAM_BYPASS =3D 1
+> +	 *  SCM_STATUS.SRAM_EXT_LD_DONE =3D 0
+> +	 */
+> +	writel(SCM_STATUS_PHY_RESET(1) | SCM_STATUS_SRAM_BYPASS(1),
+> +	       ufs->reg_scm + SCM_STATUS);
+> +
+> +	/* MPHY reset configuration: vendor attributes set while PHY in reset. =
+*/
+> +	ret =3D ufshcd_dwc_dme_set_attrs(hba, ufs->soc_data->reset_config,
+> +				       ufs->soc_data->reset_config_count);
 
+[Severity: Low]
+Does this need a readback of SCM_STATUS before calling
+ufshcd_dwc_dme_set_attrs()?
+
+ufshc and scm are separate MMIO blocks, and arm64 ioremap() uses posted
+Device-nGnRE writes that are not ordered across peripherals. During host
+reset or error recovery when the M-PHY is still running, the reset_config
+DME writes could reach UFSHC before PHY_RESET lands in SCM.
+
+A readl(ufs->reg_scm + SCM_STATUS) after the second write would flush the
+posted write before issuing the UIC commands.
+
+[ ... ]
+
+> diff --git a/drivers/ufs/host/ufshci-dwc.h b/drivers/ufs/host/ufshci-dwc.h
+> index 6c290e2721065..a62fa56355e95 100644
+> --- a/drivers/ufs/host/ufshci-dwc.h
+> +++ b/drivers/ufs/host/ufshci-dwc.h
+> @@ -12,9 +12,17 @@
+> =20
+>  /* DWC HC UFSHCI specific Registers */
+>  enum dwc_specific_registers {
+> +	DWC_UFS_REG_BUSTHRTL	=3D 0xC0,
+>  	DWC_UFS_REG_HCLKDIV	=3D 0xFC,
+>  };
+> =20
+> +/* Clock Gating Enable: core generates the ufs_idle_ind signal. */
+> +#define DWC_UFS_BUSTHRTL_CGE		BIT(12)
+> +/* Low-Power Power Gating Enable. */
+> +#define DWC_UFS_BUSTHRTL_LP_PGE		BIT(16)
+> +/* Low Power - AH8 Power Gating Enable. */
+> +#define DWC_UFS_BUSTHRTL_LP_AH8_PGE	BIT(17)
+
+[Severity: Low]
+Should ufshci-dwc.h include linux/bits.h for BIT()? The header currently
+has no includes, so adding BIT() macros makes it no longer self-contained
+and will break builds if included before linux/bits.h.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-ufs-s32=
+n7-v14-0-3de35659645a@oss.nxp.com?part=3D14
