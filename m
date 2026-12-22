@@ -1,89 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972632;
-	b=NUjI/e5/BoTleRZEhVDYgoTjl00CVrGUxSjubqqtVBWEC48LrGuaosufuaT3OlmX7IW4
-	 9wyj5xua7u6PPw7HP//1UwXyGf7aIDpiNhmsqQ08PfSh5rb2p9rx2h3R4cSzL18s727zP
-	 x5ZqHe+UhqvMxwFLpMg2yokdGgeHgeKTM5rDDnpW/y9qfVdbitXzYPHzKGkCEBXWj6ed7
-	 Kbvok5VRecUnq1727FjHmuRxtClUuWzofGbxomyePpzWqGl6aIozAy4jrAyqGSxQbn0kg
-	 ixWexThsrurkQYOAtsJHFo8EOdQOASiShvnMzmUT6r/zEDxaugKl7OiKIIAgtIqAc3g==
+	t=1797972638;
+	b=U/YWq0DspCkZySK0soap98kJNiB3mOXfx8UfFxxmZ88exwmmfHu0wfdZp7oSpoCho7wv
+	 ozUs3h7PL8YDV8xB7okqWBtgva3P6Z8zaUVW/SYUho3Uk9DuT/Z6e/R/GKGHLEorQoZ9j
+	 bCoTS2J9MG08JoM8rM1nCS4zqusLSPxzn0cbaC8fvaVxxNiCpkj1HG+Eo1O05zrCEBzwx
+	 ptWaYQfqImWpQmDzCS/Ndk1Jg/NBkm9zApoL4tEbzNbkH0xBmL3NR9Z5r/6SRf8mZEQLx
+	 GfokQxBWtu7XyH9e8NqfH6bRXczOr6IIlAJqUjnO4pCEWypwLohZ7iWspcS3LeImNmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972638;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xyKmu+q9KBx3OZRmt/cBNMICapmDYQ60ACpHKA1apTY=;
-	b=P55J8txyxHvRRuAwLvkMH5QTz64o16fIOvj12N4CYdRCoI8Z4J1n9YKeGAnqjFah18Ni
-	 qRcs5cw6o45z92O9xasJmaR6FUGQ0nOw/AsGDXrJHvidqgQ6pKPtYluTyPJ0hByt9PsMF
-	 tsysACYUC1AE27h8x9nSnBlT9tD33bRhpNyVQca9vlVUK5TiCsvKE0Gty5W/J5tAPwRKS
-	 LuYKNQKZPDbkv0WDT8mU8AYiWXm5VCABLgeLz5cb3wEGKVy9jeQ/EKF2CunUpxcxo3tOl
-	 /lGIMh26ZeSWduOs2lP29jb3AGp0XfbrH5ZRSQuWJ1cVAHPnTmuORLkwODG1x1qk9TQ==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
+	b=F+R8Ww3yaRBuvX/bpz2mE5zfCnbEgjp+YkQcIZiLoG8LQiHgfbllYt/97jACJx3+e2+K
+	 55voS4mi+pNZSoggdgQ1aWkgt6Rq0xEvvr9fjn/UoAThUxB177xW2gLaKbeGKHPaFqkK8
+	 6bEyzd/PEBM9mBESiBafEjHKecE7sx5GgLmFPl6706IFN6N45FKt+oRhdQkvZSoDwLVDu
+	 wwTIWqQLxS/2ZPDNzNxXgy3Z/C1sO4kC7ZjLoyNNZhQ6bVLaf2pRkCAGzj7VURSNPBsiT
+	 rFlS1OALGvLsG+pSADHHiQCCFDb+pt/atlk3Hfy0HR7d9txto0cLI6IBaWXFlC56Jvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jiHXMHTr;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=npyWqR67;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 082B0606A336
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 20:50:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 082B0606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E473F606A33A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 20:50:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E473F606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jiHXMHTr
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4eade3d8aeaso132598f8f.2
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 12:50:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=npyWqR67
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ef97ca265dso681104f8f.3
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 12:50:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797972630; x=1798577430; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xyKmu+q9KBx3OZRmt/cBNMICapmDYQ60ACpHKA1apTY=;
-        b=jiHXMHTrjStZIcpMpvCAjdZsqjUxlm4t8bfpo3jP5k7S/paS9EjaXw1v3TS64M54kb
-         DOauHIHLqZsi1wj2qs5tJhoUhnYix6+U4WtUoR28n7pTqawJbsXnH7uvB7UICgINesbz
-         lg9xP5Vz6DHsPIOmc6N7awg5hqbm/T1s6D1c28OhSLEqGI/1ZHDiVZRYkJF+cCN6wVSp
-         TvjgBBFoRgAdYi6cHmjl/rWS8Ib9W7q7YE3/TMNH1TZ9A7Bu52gwWNBKCkVPatPGlvNf
-         CNEXkm+gPfI6xApYdxWjyfsqOF+FEu4m3ESaxAeS6h41U2B5MNWIedGxJIVECMw+Qdby
-         K8rw==
+        d=baylibre.com; s=google; t=1797972636; x=1798577436; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
+        b=npyWqR67qv3vF0i7djuurDb6QcSbyDrIfHMM8MqyMXGPgG3Ns9hBp76rjnY/xoNrxO
+         XkRaULsNAZf8IRtD5JozGi1q1ZYgTteWKW2JRYaASIXc2NnI5liu9axZwUr5gyL+Z6qO
+         DMDHenG30EKdXTjwEZukErmTNUB0oW2hUp07Hpo0TH6y1f3oF7t47e+fFjfWQ3IT2HKs
+         Wyjl/z5B2gJV7Ox3aFI+ZO9Q6LHaWIjgN4s7e5uIHgnvRj9pwzjY4pXL8NPaNc/ydn8h
+         wnqwiDA5I0SSmO/XTpsyRGFJZcA5fqtQuBVcwak9x5AQ7sfvhecbMlWAeHZghheVPnL2
+         atRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797972630; x=1798577430;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xyKmu+q9KBx3OZRmt/cBNMICapmDYQ60ACpHKA1apTY=;
-        b=FW+FokDaRV/WrDwFDdL5wtz2N7xOsnNq0UeNcyJzmWPDiLCnmUumyymUlgljrQI98R
-         e1I1a0gqHUzMI9aPrRv5bQPgwrgIf9BvGql3RBmXlEeVFUK35QBiXOfQM3/lL2wPNUfO
-         E/vTwQgFGuWBc0dE19Aqra3rMJZcYeRuJcON94Ce7U+b1TOaGY2AmQ1UAI8EOtNdokqb
-         +pe2q9/CoxZr+l8NMyngK4fS5/ae8o1q1NmF0q3L9EAdO7i488je1BlAAowoRjmWr9Rk
-         R2CzKc7jx67oIlvv4zwx/S2OfXXdDjPBZrYiI4oUSH9q92a4qtBw648eNpHN+zui8Jx7
-         3wpw==
-X-Forwarded-Encrypted: i=1; AL+hErElCgU+lYWrzjPN8nK2GLo0dWTWU9ZEmoqji9KMF1S+WKVbSJhG/t5eHKbC5lb7pa2JeBQt7iq8Fhlv@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEMLIb/7pHam5amSAIkPaw8rIQKXgx+M6pD/IkWQLXtF13ZO3U
-	VVglDrNuOrCwamJXr0vnXlz1pSPZXdt6ozBkje/ZZrjruxsMdZYHu57v
-X-Gm-Gg: AZFdTZeBjnPtiZLLCVGte1o7YISNJUnSyzfOOkRqF9FDbOmsRlru3le3Xz1M9Li5rmq
-	DFBaKQJePoYOv1G8M7O6xsxCT47bF2EmZNgE3AZ/Ydc7Nki/ctDq1Xxr5D576TQBPcfAxI/HE1C
-	U0QaiEDfQXRrBybXvp+MS0IOH0pbGMoITLgqxOqsUNAwUeeWzuds3GGKlIK2+OtmSpao5uJWfI8
-	yOGgOBzfMC1OkLClfa4LFdrFfAtpOt78xcLXkKrz7Lc22uiLlxnSMuN0Zw6jzeSDXLFk6LdMZLJ
-	aUkUb0//5CIjnelXXYnqNvAzY8ANZ4z4TL4EQ4zs0Htv5YimQTujRMd3uWAeKOnDg7/nrfWFWxr
-	zHm7DbjuFgeuc4T0lScWCs5d5bwe6EBg1j41yud9XYEloE5MPTcLelbiJaVLZ8kl8E8HeZs8pcP
-	0mKSrSHnjXBzeZb9U5HBgXGgCUbwld36jHKucKoSNp/Ir1f7nxBgw/YXIH7jSNQZJgWSQOhAh4F
-	C599qGXK3t+YclVP2O3ZsR4GCrWdNUFD2SNBZeM78sHOAUMBtF+lXxUvJ6EBGg7UtRjsLSB58cv
-	FWKfUglBLkcHbwamQiuMZXs837D9AMg3PLDUB1gB926bDyuNXylms/n0zHd2tTgqh5W1rp9ZYA6
-	lxGZKa5y9R5RzPycuLuxzjnJ/TF+rZyCBub4=
-X-Received: by 2002:a05:600c:859a:b0:4bd:8f6a:97ed with SMTP id 5b1f17b1804b1-4bdcf808602mr51939965e9.0.1797972630173;
-        Tue, 22 Dec 2026 12:50:30 -0800 (PST)
-Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm207041975e9.1.2026.12.22.12.50.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 12:50:29 -0800 (PST)
-Message-ID: <3fd8b506-2dfb-4974-9ddd-3b93d9cef4df@gmail.com>
-Date: Tue, 22 Dec 2026 22:50:28 +0200
+        d=1e100.net; s=20260707; t=1797972636; x=1798577436;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
+        b=KgGlJV9eC1wQIs5KQjW1ht731cZ3H+hnuZ4xnkkFJ4GoPybEyKz/vY8H6ajKQzSwGG
+         D4w3NLibMeVW4edpa2x/So9EugNUM2Eax7GF+W21CI7VSSJuildrFnRSLBDbwUQf+PcX
+         PKwcYQ/6jjKg7ceR6JLvOgT2E1Wy/1Nk78p3IYeBMJ9sNSc4zzpCjmwhgG8XWfiIw3lI
+         TtxgQT7fDey2muMByGsxUCypqB94EvHQSztTNN12X2WUNkacUEFg6/jFNc6BMD5B4pv/
+         XH/WrH6N8Lkz+gLH7RR9nNRwBhIs6SDFUdARgTvasNr9GLewhWLzO9Rv/oA08hXF5+bM
+         rRYA==
+X-Forwarded-Encrypted: i=1; AL+hErEBt7EGFRjBc2p0+PCyJ61MWp9w7cKPPeikW3ELvwFXBW4QxS460S4AVnfM1NEsvK2qGhD/M9W78P6a@vger.kernel.org
+X-Gm-Message-State: AB4q+uEi/frSxR4HaLwDTDcEsH/7BL2yq1iRW06GlSyeU7yFF9hSZxge
+	IwUyMq3Y0NfU/EUCSy/Czo2dtnoBnx8hyL05UYzBtroMk0eFCI5HlDlz6G6ytR8DC8c=
+X-Gm-Gg: AZFdTZdCKTE8itW1oCO7h79EI7dMesYq0GwFtglGLwSHwfDTSKY/qQXGX5qajsBAI/C
+	K4iezAdOnARMM4SPIgRk/EbLMWYhxPdrSbX6nvbwwR3kqz0Fzsu/5RBIROSne6USJWN6krkqXtm
+	Kdzl+9dsGRPuEiIEmbee73BDtXQcLB6uU/4PE1vpv+86vEfPa8zTiPxGejTfXPnMN79E68TEA6m
+	Su4dtip0+88Mpx36ASkYLSYo67bGn47cFSizu83A2BKBJoYyo3wystOBl+kNkuAmNrPAJeob6Do
+	84h7qPTrwnZvMuwSkhWfBhSm7QBeNFjHysjG0LPKQITqFMDSW05TCEbaMK20WcOXriiBTtAVm59
+	iCsWs/+o80G4FETeCev8oWehB3z2Y1SMmeTHBWGuUw0pvbZj4CLEkLRq2w4fa2vW8SWShPQ+3Jf
+	DMglwnJDsd75HZ/52y8rOIjyKXe2WhuEBLQwK/NPYXH1rAmBnXpyN98rwQMsUsCNfJOFAcDkv9V
+	X1nFCsqQn/QlaYo8Nb3frJIvGveqWc+DUlCBUgvgOxZkBrwP5LzgKg+AgNojh3tApacR8V4GGuc
+	YCAuQ32ZxBa+VVVDviUnHEbxM3ylK/UEdXAW0DKxm7hix6GY8apoVIw=
+X-Received: by 2002:a05:600c:c83:b0:4bc:38f2:701d with SMTP id 5b1f17b1804b1-4bdcf8a0cddmr61525965e9.12.1797972636152;
+        Tue, 22 Dec 2026 12:50:36 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef510accc5sm26651213f8f.59.2026.12.22.12.50.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 12:50:35 -0800 (PST)
+Date: Tue, 22 Dec 2026 21:50:33 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Larisa Grigore <larisa.grigore@oss.nxp.com>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>, 
+	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
+	Stanley Jhu <stanleyjhu@google.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
+	Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, 
+	Pedro Sousa <pedrom.sousa@synopsys.com>, Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>, 
+	Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Peter Wang <peter.wang@mediatek.com>, Chaotian Jing <chaotian.jing@mediatek.com>, 
+	Stanley Jhu <chu.stanley@gmail.com>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
+	Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-scsi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, imx@lists.linux.dev, 
+	devicetree@vger.kernel.org, clizzi@redhat.com, aruizrui@redhat.com, eballetb@redhat.com, 
+	echanude@redhat.com
+Subject: Re: [PATCH v14 14/15] ufs: s32n7: Add NXP S32N79 UFS host controller
+ driver
+Message-ID: <ayrhfWe9YcS5ggNy@monoceros>
+References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
+ <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,32 +116,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 RESEND 2/3] Input: aw86224 - add driver for Awinic
- AW86224
-To: Gergo Koteles <soyer@irl.hu>, Dmitry Torokhov
- <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- phone-devel@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht
-References: <cover.1797256849.git.soyer@irl.hu>
- <376da0046854828608e85c15b19d003629b57a7c.1797256849.git.soyer@irl.hu>
-Content-Language: en-US
-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-In-Reply-To: <376da0046854828608e85c15b19d003629b57a7c.1797256849.git.soyer@irl.hu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="26wtxk5j2ktwlu6c"
+Content-Disposition: inline
+In-Reply-To: <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
 
-Tested on a Motorola Edge 50 Pro (SM7550) with this driver on top of
-v7.4-rc5 (SM7550 support is not upstream yet). The AW86224 is at 0x58,
-with the reset line on a TLMM GPIO.
 
-The chip ID check passes and the input device registers. A 1 s
-FF_RUMBLE effect at full magnitude takes GLBRD5 (0x3f) from 0x00 to
-0x07 while it plays and back to 0x00 afterwards, and the motor runs.
+--26wtxk5j2ktwlu6c
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v14 14/15] ufs: s32n7: Add NXP S32N79 UFS host controller
+ driver
+MIME-Version: 1.0
 
-Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
+Hello,
+
+On Tue, Dec 22, 2026 at 12:34:04PM +0100, Larisa Grigore wrote:
+> +#include <linux/mod_devicetable.h>
+> +[...]
+> +#include <linux/platform_device.h>
+
+Please don't include <linux/mod_devicetable.h>. You can just drop it as
+<linux/platform_device.h> already gives you of_device_id. That way your
+driver gets less unneeded dependencies and working on removing
+<linux/mod_devicetable.h> I have to handle one driver less.
+
+> [...]
+> +static struct platform_driver ufs_s32n7_driver = {
+> +	.probe = ufs_s32n7_probe,
+> +	.remove = ufshcd_pltfrm_remove,
+> +	.driver	= {
+> +		.name	= "ufs-s32n7",
+> +		.pm	= pm_ptr(&ufs_s32n7_pm_ops),
+> +		.of_match_table	= ufs_s32n7_match,
+
+Don't bother trying to align the = if you don't do it consistently. Just
+use a single space before a = and not the tab and space mix you chose
+here.
+
+> +	},
+> +};
+> +
+> +module_platform_driver(ufs_s32n7_driver);
+
+Typically no empty line between the driver struct and the module_driver
+macro.
+
+Best regards
+Uwe
+
+--26wtxk5j2ktwlu6c
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsq4pYACgkQj4D7WH0S
+/k7PYAgAqLTNAG2frv8awollAms3Ll4ImdsdUrT43OpSCcn2zpDumSuiWQG1SJLO
+aUKtsojU48bELaIz8NTiLr/TNN6g/SarzwEOG66eOtqwFA3tj7eCPrisXucMcILC
+jVlJxGedzpGrBMxKQok/IHtacpr0735TyUC8iFsaqtZafCE+wJEoyCtNuuepRBFG
+og3UTpVFZTAfth2TT/EzHwVpwUq/M+lDLZgJnsVV7XTf0kxWhlaQmpqFM8ONsTBo
+lU4f1gkktu3+Q55suJwbTdQIc0xcfSpNnIuB5242peYO2SC0M4fcHlr5LbXxDxXv
+JUgcN8efHATco0BAflaH83kGBABl4g==
+=L+bF
+-----END PGP SIGNATURE-----
+
+--26wtxk5j2ktwlu6c--
