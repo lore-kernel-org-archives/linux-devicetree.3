@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.61.229.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797963641;
-	b=4c7Ajw+wzPLLDJ6vs5ja5qrzVuE2RvH6a5/Y6B9fCp5eWznBhWV4eQs8yUJcjh6o+gBI
-	 PFArsVlJdJWPYgTLBDagEf3VHli9ZBRTY1gLoDh5ZJeelqpSKyjj/6cTQ4tHkrbTGKxPS
-	 YcNgeDWBOVUZ633daJMW7Vtc+sm8MuYwdA3lwp17ygNGwwki0Pnd2v912MnGOwBv6A76Z
-	 vUr+IlypVwxnFlkKXyne0a9PhhauQcQUm0nqsV+3HwtiLwVp7x5NawbOmtcAs5JUoNZsd
-	 bKaTvPAuF5AIcOJNRL6Uzh7eZuMKSTbu/c2HW7o7eZW+fPdi3hMs4gkM8i8mVjlEmSw==
+	t=1797963795;
+	b=Xufm02Qwvr3iWntPGbnYS44cObp2YUaKSQnJHtyaDJt31bJLbgdCJTt++UWTa7wIGp9R
+	 O72EfrAC5mk0pOi/4SFfOfp2llRUZL1bDqVF47Hy6VxBjBzkMYzBJH863j074d1+N8Oeq
+	 BtrECMAbg2rNfI4FxnSjnQEs158tyh+3PwzI1KHm1Eo4iB1VQMQ5Yz66WeOsSUvwLCljE
+	 lkLwlMIQgk2tMbB18WRIHiAm9KevtOlCYcId22bZuv6q6vBwq4pReF497z6J37/TD6iy1
+	 aje42WkGHKRxRyNuxmWNdXPgFG/evEMgvqcS2f9C5/FYXpHa616YgjNuQipSRXEX45g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797963641;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=s2EVJ6tiVaZFuRRlMqYBn/3hoa4yyaVmOIzNZvgbP9w=;
-	b=Yzl18pR5Knn+xQ8OrFASLrRSMGIS3S51uCZUm2pVbnqvi0HusgaSCXjr/L4ls7im3ZC/
-	 pW1tLFUIfv1KW+sh5T3Ggtddp5IJKUDxf/8J712r2NFQCjh9ksRF7uhcNICPUXahnx8HD
-	 olTnn671shNkQP9nTcmHWb5kYoPIebw+w6k9d4zs3yCe3+Kglk2kgr0igr+ddqcCVCyEA
-	 fKTmceTtklGlRqZ+ugvkrgi11VU4+FhnKNzWkXRQ+MeoSfTywxlMyxFtNZg4ETuSEH0lz
-	 B/0woSQmEcXme14hB5NUBOx1+W0l/jhn1NKbKUp9d0rIsm2xjp7MQJgSqbe6f90f+2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797963795;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=onYvKmU4GjS1AQ8GiSvEeoTVZ4/vM98IpDG2QoHBLEk=;
+	b=RDvEP0rN43b+6qBcVGrKOA159/5TwfyrlW1yJyL5lXUE976JMIF0IPFHebxolRRivna5
+	 Mb0BX/yUl1CN/oO383OqAoCoE76VJ3ARD4jD7v9CNBIoAH6tiawqqBaM8WUejPmHd0UBd
+	 YS/Ugxc1GgAckInkjiYbXFRL+DP+psKVYTr4v5kYvJgwzGelD0pY/ffIeHlBy6bk+h8C9
+	 DPUJN7LZzQ6vno+V6vt1S66pC4SrI30VipSUyBQrBEzZFNEJoTub7jg01F1+di45z0dK0
+	 Xhpwc32BWEXqr8wz4uVfy6aIqOyda+jlifEt0FVYQA99kWlFytYLubpatxF4ZrzN59g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZlzZZeA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nergzd723.xyz;
+	spf=pass smtp.mailfrom=nergzd723.xyz;
+	dkim=pass header.d=nergzd723.xyz header.i=@nergzd723.xyz header.a=rsa-sha256 header.s=clown header.b=Bs55dBuY;
+	arc=none smtp.remote-ip=130.61.229.222
+Received: from mail.nergzd723.xyz (unknown [130.61.229.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB4C1606A31A
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 18:20:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2D36606A31A;
+	Tue, 22 Dec 2026 18:23:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2D36606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nergzd723.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nergzd723.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZlzZZeA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1A071F000DC;
-	Tue, 22 Dec 2026 18:20:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797963641;
-	bh=s2EVJ6tiVaZFuRRlMqYBn/3hoa4yyaVmOIzNZvgbP9w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aZlzZZeAVgRBIEwQuCTvq6vddqc0tMToy90GejONmu5qF1Ffy9DAIz0FUVTusyQt4
-	 1c9SnVX+i+e87/X4PyTRi/LvCc8i/wzONzfVu9VdZejwdkUuL60S1Gs20Bn4rMyOBH
-	 iScRBHw40zOwvT0xHo8LZYW+H+1Dw/24W7DzbyLUcfvOOiujyXlsLv6OOa7sZzeIYf
-	 2bpGU8vXWsmLEdWJnq6zuyTehf8SjG/3ZfU6FYqg5V9cmjlBw7PjI0p3sVjY3Amk+C
-	 gEDT5DLxmgPjJzsBCXq7uljb456e/Er2OeItqxERnLIl9M0ff1/G9+Sg8slDdmVx0m
-	 VtXLOzxh3uuWw==
-Message-ID: <sashiko-outbox-284802@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 20/22] phy: cadence-torrent: rework suspend/resume to
- restore link config
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Benjamin Robin" <benjamin.robin@bootlin.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261222-phy-cadence-torrent-ng-v4-20-5319a401a2e0@bootlin.com>
-References: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
- <20261222-phy-cadence-torrent-ng-v4-20-5319a401a2e0@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=nergzd723.xyz header.i=@nergzd723.xyz header.a=rsa-sha256 header.s=clown header.b=Bs55dBuY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nergzd723.xyz;
+	s=clown; t=1797963785;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=onYvKmU4GjS1AQ8GiSvEeoTVZ4/vM98IpDG2QoHBLEk=;
+	b=Bs55dBuYiBLrCoAIppzPWrS2kKeX6rDqLxRN+1AOqJ9r6LTL+XYjkSbka/4RQS5RxPbQ0V
+	Px1UW13bQWDBBAnCXpmxF63q8hWsLO/G0g3DSmCaC9+DawY5KYzq5WZRBEfP9P9VFFfymV
+	ryqHaNzMXxnUM6M33Hldwk9SDynoDByNWNsCU7Ippffxjm/PWEI8LPETH8KYq9D+y7OE9K
+	yxZvVQynJacr2uxCtcoEYElfpJ1i5Ksqp6l+Fiy37R4uWqcO6hUOU2RKFzWw3wV8cWcYhY
+	TP4VYjAeZkmpP7LOF4c0QQQvpbv0zJTZjRkVWhr8BaT1Ol1vbK1WP9Tu0bYccg==
+Authentication-Results: mail.nergzd723.xyz;
+	auth=pass smtp.auth=nergzd smtp.mailfrom=nergzd@nergzd723.xyz
+Received: from [192.168.1.104] (<unknown> [178.136.40.4])
+	by mail.nergzd723.xyz (OpenSMTPD) with ESMTPSA id e40295db (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 22 Dec 2026 18:23:04 +0000 (UTC)
+Message-ID: <5767c9d8-74cb-4157-93d5-d2f310837df1@nergzd723.xyz>
+Date: Tue, 22 Dec 2026 20:23:04 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,426 +61,98 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 18:20:40 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6/6] arm64: dts: qcom: Add OnePlus Pad 4
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Pengyu Luo <mitltlatltl@gmail.com>
+Cc: Markuss Broks <markuss.broks@gmail.com>, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+References: <20261216-iceland-upstream-v1-0-2476ee171ea2@nergzd723.xyz>
+ <20261216-iceland-upstream-v1-6-2476ee171ea2@nergzd723.xyz>
+ <f076ca13-81b0-4192-80a9-b6d5a9cc4cf2@oss.qualcomm.com>
+Content-Language: en-US
+From: Maksym Holovach <nergzd@nergzd723.xyz>
+Autocrypt: addr=nergzd@nergzd723.xyz; keydata=
+ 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
+In-Reply-To: <f076ca13-81b0-4192-80a9-b6d5a9cc4cf2@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] phy: cadence-torrent: tp_phy_on() breaks already-configured
-  DisplayPort links
-- [Medium] phy: cadence-torrent: tp_resume_noirq() leaves active DP
-  links unstarted
-- [Medium] phy: cadence-torrent: tp_resume_noirq() error paths corrupt
-  reset/clk state
-- [Medium] phy: cadence-torrent: tp_phy_on() error path resets shared
-  phy_rst prematurely
-- [Medium] phy: cadence-torrent: missing rollback on reset error in
-  tp_suspend_noirq()
-- [Medium] phy: cadence-torrent: tp_phy_off() leaves link reset asserted
-  on phy_rst error
-- [Medium] phy: cadence-torrent: unlocked read of private
-  phy->power_count in tp_resume_noirq()
-- [Low] phy: cadence-torrent: tp_ref_clks_init() mutates ref_clk_rate
-  before clk1 init
---
+Hi Konrad,
 
-commit f67500bfb7965789d7c07f5b080ec1692a0dbe23
-Author: Benjamin Robin <benjamin.robin@bootlin.com>
+On 12/21/26 3:44 PM, Konrad Dybcio wrote:
+> On 12/16/26 11:27 AM, Maksym Holovach via B4 Relay wrote:
+>> From: Maksym Holovach <nergzd@nergzd723.xyz>
+>>
+>> Add the device tree for the OnePlus Pad 4 (iceland), a tablet based on
+>> Kaanapali (SM8850). This variant of the SoC has no modem.
+> [...]
+>
+>> +/* Level shifters of the TE lines of both panel links */
+>> +&pmh0110_d_e0_gpios {
+>> +	panel_te_shifter_default: panel-te-shifter-default-state {
+>> +		out-pins {
+>> +			pins = "gpio7", "gpio9";
+>> +			function = "paired";
+> I'm not sure the upstream driver supports this.. although the
+> bindings contain this function
+As I see from latest -next, pinctrl-spmi-gpio handles "paired" function. 
+Additionally, kaanapali-mtp.dts also uses the level shifters for vsync 
+signal in "paired" function.
+>
+> Konrad
 
-phy: cadence-torrent: rework suspend/resume to restore link config
+Thanks,
+-Maksym
 
-This commit tracks PHY and link reset states to avoid tearing down
-reference clocks and resets unnecessarily during suspend, reconfigures
-the PHY on resume when needed, and moves DisplayPort initialization from
-tp_phy_init() to tp_phy_on().
-
-> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
-nce/phy-cadence-torrent.c
-> index 9785c453524ab..915fdca3be7b0 100644
-> --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-
-[ ... ]
-
-> @@ -1579,44 +1585,61 @@ static int tp_phy_configure(struct phy *phy, unio=
-n phy_configure_opts *opts)
-
-[ ... ]
-
->  	if (link->phy_type =3D=3D TYPE_DP) {
-> -		if (!link->already_configured) {
-> +		/*
-> +		 * DPTX registers should not be accessed from resume_noirq. In practic=
-e this
-> +		 * should never happen, either phy_power_off() was called before going=
- to
-> +		 * suspend, or the link does not need to be reconfigured/re-started.
-> +		 */
-> +		if (!link->already_configured && !from_resume) {
->  			ret =3D tp_dp_run(tp_data, link);
->  			if (ret < 0) {
->  				dev_err(tp_data->dev, "Failed to start DisplayPort link\n");
-> -				goto reset_link;
-> +				return ret;
->  			}
->  		}
-
-[Severity: Medium]
-Does skipping tp_dp_run() when from_resume is true leave active
-DisplayPort links unstarted after suspend/resume?
-
-The comment assumes a DP consumer either calls phy_power_off() before
-suspend or does not need reconfiguration on resume, but cdns-mhdp8546
-only calls phy_power_on() in cdns_mhdp_probe() and has no PM
-suspend/resume callbacks.  On TI K3 platforms, parent wiz_resume_noirq()
-resets the SERDES via wiz_init(), so tp_resume_noirq() sees
-!tp_is_already_configured(tp_data), asserts resets, reprograms the CDB
-registers, and calls tp_start_link(..., true), which skips both
-tp_dp_phy_init() and tp_dp_run().  Since cdns-mhdp8546 never calls
-phy_power_on() again, the DisplayPort link stays dead with its PLL and
-lanes disabled while resume returns 0.
-
-Even without hardware state loss, a DP link probed as already_configured
-starts with ref_clk_rate =3D=3D CLK_ANY, so the first tp_resume_noirq() sets
-ref_clk_changed and triggers the same reset and reconfiguration path.
-
-[ ... ]
-
-> @@ -1627,23 +1650,60 @@ static int tp_phy_on(struct phy *phy)
-
-[ ... ]
-
-> +static int tp_phy_on(struct phy *phy)
-> +{
-> +	struct tp_link *link =3D phy_get_drvdata(phy);
-> +	struct tp_data *tp_data =3D dev_get_drvdata(phy->dev.parent);
-> +	int ret;
-> +
-> +	mutex_lock(&tp_data->lock);
-> +
-> +	/*
-> +	 * Initialize the DPTX registers from phy_power_on() rather than phy_in=
-it():
-> +	 * their state may not survive suspend, and phy_init() only runs once a=
-t probe time.
-> +	 */
-> +	if (link->phy_type =3D=3D TYPE_DP) {
-> +		ret =3D tp_dp_phy_init(tp_data, link);
-> +		if (ret)
-> +			goto done;
-> +	}
-
-[Severity: High]
-Will calling tp_dp_phy_init() unconditionally here break
-already-configured DisplayPort links?
-
-Previously tp_phy_init() only called tp_dp_phy_init() when
-!link->already_configured.  When cdns_torrent_phy_probe() detects an
-already-configured PHY, it skips tp_ref_clks_init(), leaving
-tp_data->ref_clk_rate at CLK_ANY (now 0).  When cdns_mhdp_probe() then
-calls phy_power_on(), tp_dp_phy_init() rejects CLK_ANY with -EINVAL,
-failing probe.
-
-Even without the ref clock check, tp_dp_phy_init() calls
-tp_dp_set_lanes(), which pulses lane reset and clears
-PHY_PMA_XCVR_PLLCLK_EN and PHY_PMA_XCVR_POWER_STATE_REQ, while
-tp_start_link() skips tp_dp_run() because link->already_configured is
-still true, tearing down the live DisplayPort link.
-
-[ ... ]
-
->  reset_link:
-> -	reset_control_assert(link->lnk_rst);
-> +	tp_control_link_reset(link, true);
->  phy_reset:
->  	if (tp_data->nb_phy_on =3D=3D 0)
-> -		reset_control_assert(tp_data->phy_rst);
-> +		tp_control_phy_reset(tp_data, true);
->  done:
-
-[Severity: Medium]
-Can the phy_reset error path assert the shared phy_rst while sibling
-bootloader-configured links are still active?
-
-On a multilink already-configured PHY, tp_data->nb_phy_on starts at 0
-while all links have already_configured set.  Unlike tp_phy_off(), which
-checks !has_already_configured_link(tp_data) before asserting
-tp_data->phy_rst, this path only checks tp_data->nb_phy_on =3D=3D 0, so a
-failure in tp_control_link_reset() or tp_start_link() on the first link
-resets the shared PHY and disrupts the other live links.
-
-[ ... ]
-
-> @@ -1666,12 +1726,12 @@ static int tp_phy_off(struct phy *phy)
-> =20
->  	guard(mutex)(&tp_data->lock);
-> =20
-> -	ret =3D reset_control_assert(link->lnk_rst);
-> +	ret =3D tp_control_link_reset(link, true);
->  	if (ret)
->  		return ret;
-> =20
->  	if (tp_data->nb_phy_on =3D=3D 1 && !has_already_configured_link(tp_data=
-)) {
-> -		ret =3D reset_control_assert(tp_data->phy_rst);
-> +		ret =3D tp_control_phy_reset(tp_data, true);
->  		if (ret)
->  			return ret;
->  	}
-
-[Severity: Medium]
-If tp_control_phy_reset(tp_data, true) fails here, does link->lnk_rst
-remain asserted while phy->power_count and tp_data->nb_phy_on stay at 1?
-
-Because phy_power_off() does not decrement phy->power_count when
-ops->power_off() returns an error, returning without rolling back
-tp_control_link_reset(link, true) leaves link->rst_asserted true while
-the link is still accounted as powered on.  Subsequent phy_power_on()
-calls will then skip ops->power_on(), and tp_suspend_noirq() will skip
-ref-clock teardown because nb_phy_on is still non-zero.
-
-[ ... ]
-
-> @@ -2568,27 +2623,38 @@ static int tp_ref_clk_init(const struct tp_data *=
-tp_data, struct clk *clk, const
->  	return ret;
->  }
-> =20
-> -static int tp_ref_clks_init(struct tp_data *tp_data)
-> +static int tp_ref_clks_init(struct tp_data *tp_data, bool *changed)
->  {
-> +	enum cdns_torrent_ref_clk ref_clk_rate;
->  	int ret;
-> =20
->  	if (tp_data->ref_clks_initialized)
->  		return 0;
-> =20
-> -	ret =3D tp_ref_clk_init(tp_data, tp_data->clk, "main", &tp_data->ref_cl=
-k_rate);
-> +	ret =3D tp_ref_clk_init(tp_data, tp_data->clk, "main", &ref_clk_rate);
->  	if (ret)
->  		return ret;
-> =20
-> +	if (ref_clk_rate !=3D tp_data->ref_clk_rate) {
-> +		tp_data->ref_clk_rate =3D ref_clk_rate;
-> +		*changed =3D true;
-> +	}
-> +
->  	if (!tp_data->clk1) {
-> -		tp_data->ref_clk1_rate =3D tp_data->ref_clk_rate;
-> +		ref_clk_rate =3D tp_data->ref_clk_rate;
->  	} else {
-> -		ret =3D tp_ref_clk_init(tp_data, tp_data->clk1, "PLL1", &tp_data->ref_=
-clk1_rate);
-> +		ret =3D tp_ref_clk_init(tp_data, tp_data->clk1, "PLL1", &ref_clk_rate);
->  		if (ret) {
->  			clk_disable_unprepare(tp_data->clk);
->  			return ret;
->  		}
->  	}
-
-[Severity: Low]
-Should tp_data->ref_clk_rate and *changed be updated only after clk1
-initialization succeeds?
-
-If tp_ref_clk_init() fails for tp_data->clk1 after main clk changed
-rate, tp_data->ref_clk_rate is already overwritten while
-ref_clks_initialized stays false.  On a later retry where clk1 succeeds,
-tp_resume_noirq() would not see *changed set and could miss
-reconfiguring the PHY for the new main clock rate.
-
-[ ... ]
-
-> @@ -3091,56 +3159,131 @@ static int tp_suspend_noirq(struct device *dev)
-
-[ ... ]
-
-> +	for (u8 i =3D 0; i < tp_data->nb_links; i++) {
-> +		struct tp_link *link =3D &tp_data->links[i];
-> +
-> +		if (link->already_configured) {
-> +			ret =3D tp_control_link_reset(link, true);
-> +			if (ret)
-> +				return ret;
-> +
-> +			link->already_configured =3D false;
-> +			already_config_link_reset =3D true;
-> +		}
->  	}
-> =20
-> -	tp_ref_clks_uninit(tp_data);
-> -	return 0;
-> +	/* Put the torrent PHY in reset if all links are in reset */
-> +	if (already_config_link_reset && !tp_data->nb_phy_on) {
-> +		ret =3D tp_control_phy_reset(tp_data, true);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-If tp_control_link_reset() fails on a later link or
-tp_control_phy_reset() fails here, shouldn't the already-reset links be
-rolled back?
-
-When suspend_noirq returns an error, device_suspend_noirq() aborts
-suspend without setting is_noirq_suspended, so tp_resume_noirq() never
-runs for this device.  Earlier already-configured links are then left in
-reset with already_configured cleared while tp_data->phy_rst stays
-deasserted and ref_clks_initialized remains false, breaking subsequent
-phy_power_on() calls.
-
-[ ... ]
-
->  static int tp_resume_noirq(struct device *dev)
->  {
-> +	int ret;
-> +	bool ref_clk_changed =3D false;
->  	struct tp_data *tp_data =3D dev_get_drvdata(dev);
-> -	int node =3D tp_data->nb_links;
-> -	int ret, i;
-> =20
->  	mutex_lock(&tp_data->lock);
-> =20
-> -	ret =3D tp_refclk_driver_resume(tp_data);
-> +	/* Enable APB unconditionally */
-> +	ret =3D reset_control_deassert(tp_data->apb_rst);
->  	if (ret)
->  		goto done;
-> =20
-> -	ret =3D tp_ref_clks_init(tp_data);
-> +	ret =3D tp_refclk_driver_resume(tp_data);
->  	if (ret)
-> -		goto done;
-> -
-> -	/* Enable APB */
-> -	reset_control_deassert(tp_data->apb_rst);
-> +		goto failed;
-> =20
-> -	ret =3D tp_configure_links(tp_data);
-> +	ret =3D tp_ref_clks_init(tp_data, &ref_clk_changed);
->  	if (ret)
-> -		goto put_lnk_rst;
-> +		goto failed;
-> =20
-> -	goto done;
-> +	/*
-> +	 * Check if the torrent PHY needs to be reconfigured:
-> +	 *  - If the PHY are in reset, it is safer to force a re-configuration =
-in this case,
-> +	 *  - If the reference clock frequency was initialized or changed,
-> +	 *  - If the configuration was lost.
-> +	 */
-> +	if (tp_data->rst_asserted || !tp_data->nb_phy_on || ref_clk_changed ||
-> +	    !tp_is_already_configured(tp_data)) {
-> +		/* First be sure that all the links and the torrent PHY are in reset */
-> +		for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
-> +			ret =3D reset_control_assert(tp_data->links[i].lnk_rst);
-> +			if (ret)
-> +				goto failed;
-> +		}
-> =20
-> -put_lnk_rst:
-> -	for (i =3D 0; i < node; i++)
-> -		reset_control_assert(tp_data->links[i].lnk_rst);
-> -	reset_control_assert(tp_data->apb_rst);
-> +		ret =3D reset_control_assert(tp_data->phy_rst);
-> +		if (ret)
-> +			goto failed;
-> =20
-> -	tp_ref_clks_uninit(tp_data);
-> +		/* Then configure all the registers */
-> +		ret =3D tp_configure_links(tp_data);
-> +		if (ret)
-> +			goto failed;
-> =20
-> +		/* Restore resets in previous state */
-> +		if (!tp_data->rst_asserted) {
-> +			ret =3D reset_control_deassert(tp_data->phy_rst);
-> +			if (ret)
-> +				goto failed;
-> +		}
-> +
-> +		for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
-> +			struct tp_link *link =3D &tp_data->links[i];
-> +
-> +			if (!link->rst_asserted) {
-> +				ret =3D reset_control_deassert(link->lnk_rst);
-> +				if (ret)
-> +					goto failed;
-> +			}
-> +		}
-> +	}
-> +
-> +	/*
-> +	 * For each link, if it was powered on and not held in reset,
-> +	 * wait for the link to start up.
-> +	 */
-> +	for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
-> +		const struct tp_link *link =3D &tp_data->links[i];
-> +
-> +		if (link->phy->power_count && !link->rst_asserted) {
-> +			ret =3D tp_start_link(tp_data, link, true);
-> +			if (ret)
-> +				goto done;
-> +		}
-> +	}
-
-[Severity: Medium]
-Is reading link->phy->power_count here a data race with phy-core?
-
-phy->power_count is a private phy-core field updated under phy->mutex
-after phy->ops->power_on() or power_off() has released tp_data->lock,
-while tp_resume_noirq() only holds tp_data->lock (and cannot take
-phy->mutex without inverting the lock order).
-
-CPU0                              CPU1
-                                  phy_power_on()
-                                    mutex_lock(&phy->mutex)
-                                    tp_phy_on()
-                                      mutex_unlock(&tp_data->lock)
-tp_resume_noirq()
-  mutex_lock(&tp_data->lock)
-  if (link->phy->power_count ...)   ++phy->power_count  <-- data race
-
-Because of_phy_get() creates no PM device link and devm_of_phy_get()
-ignores device_link_add() failures, an unlinked consumer calling
-phy_power_on() during async noirq resume can race with this read and
-cause tp_start_link() to be skipped or run spuriously.  Tracking a
-per-link powered flag in struct tp_link under tp_data->lock would avoid
-both the race and reaching into struct phy internals.
-
-> +
-> +	goto done;
-> +
-> +failed:
-> +	for (u8 i =3D 0; i < tp_data->nb_links; ++i)
-> +		tp_control_link_reset(&tp_data->links[i], true);
->  done:
->  	mutex_unlock(&tp_data->lock);
->  	return ret;
-
-[Severity: Medium]
-Does the error path in tp_resume_noirq() leave reset and clock state
-desynchronized from the hardware?
-
-If tp_configure_links() or reset_control_deassert(tp_data->phy_rst)
-fails while tp_data->rst_asserted is false and nb_phy_on is non-zero,
-hardware phy_rst stays asserted (from the earlier raw
-reset_control_assert()) while tp_data->rst_asserted stays false.
-Sibling tp_phy_on() calls then skip deasserting phy_rst because
-nb_phy_on !=3D 0 and time out waiting for CMN ready.
-
-There are several related issues on these error paths:
-
-- The failed: label calls tp_control_link_reset(..., true) on every
-  link, setting link->rst_asserted =3D true even for powered-on links so
-  future resumes skip deasserting lnk_rst and skip tp_start_link().
-- The failed: label no longer calls tp_ref_clks_uninit() or
-  reset_control_assert(tp_data->apb_rst), leaving clocks enabled and APB
-  out of reset when resume fails with nb_phy_on =3D=3D 0.
-- A failure in tp_start_link() jumps straight to done:, leaving the
-  failed link out of reset and skipping startup for any remaining
-  powered-on links.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-phy-cadenc=
-e-torrent-ng-v4-0-5319a401a2e0@bootlin.com?part=3D20
