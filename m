@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797926813;
-	b=eFFXiVTFC/E8ZsaFRK7JpnU0QFRN8WTOVydi3EW6GpHDCI7bKuFqE+t5Gu1FxTcFA8Dp
-	 jYwU7CyGNkneiFAOq2dzSjjqM9lpbPcHIHlLwAxoqlI67OQbtgBDxh0BM3mK3T+zAsoGf
-	 fbsW/QorPNQk7vhLch9BWqhAMtKtqGWllFgX9b8zr7CHu/2a35E/nNxd8YNJX0IXGyOaB
-	 1eyWo2ClGyt63eurvrO1fmD5aDpFpWThSumOtNbu2gbZgunRw6mPLrUJfgwdemxrCg0VS
-	 N+CTgNQwilmuhrG9hS7zUCK5Bn3AzSlS7Dh9OULt5tGXB4mbIEPoqvpaqD0MgCyxtTQ==
+	t=1797927084;
+	b=V4JVV2R9s2ccc8XBdP7JEhRxIFJrc5BVnuhExHdd18j8pKn3swUWG+7mwhkWASI/Y/IA
+	 1bOVmpGwHjI4BU8Lhx07Sfu2DB8R6+ar2V9clGWB+JmD43FzCxMmvJ2FAP5tn+EJy5vQ7
+	 Ed3apq7n+KLXMoloCwGF8ejrqJiJt8+7B2O/204mtwUZ4+QcG4iyuEviWyIv0XJhooXCT
+	 /RjsR6QqhVwS7UPXlTf0IKK6//Zt1nv04+vEbIvniBizKc+lwOreeJR5RyCAs9SMGHj7/
+	 RZLcD0LtZl5hQi65d0RtbTEpo5dSAmEi66r5UycfA794gPDNWkt7WJUIl08KanMVJBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797926813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927084;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HmA6NilFy6clpWbcEYRylNPt+ouV2zJKgActtX1FkXI=;
-	b=ggq80SySeyFSh/3gxQrtc+cDDuYmrqK+Ttf9ja9lmMiUqgydfQmWMsbofY+VzymrmJE/
-	 XM5yCN/jla7t5vlhEV3cmmgPpGT4gBC9feB870aZoeFy9u5X3EJoIbQoUrvCJqfsDs8NA
-	 UhDIhOJuXK/rmfbmIpXOYF9Ep+uGVeTkMIC5UerYwNc13bwa2seI1D/g+Qcn6Um2wr4ZG
-	 lebxzwqyo/AMzQ4VIYnd6gj27zZshidW5f26jHQNxBYndmsZW6nZ2sUv3mZyZzRrBSBEs
-	 tdXn5zIHJgAnFzhOOWMEqWZtwk25IQH8rHCVWuxpejC+upht8+9wx33abrVVB0BHIaw==
+	bh=APrYVXxrLiQShyo82BRDrwv6EGPGrZxHW7/RFRM3+A8=;
+	b=ygI5HhosC3eahKR40XIQLPW0bHortQ/6VvhwVuGBNaUUULP7p+8VaAvqgwBPuB+yUXQn
+	 mrOhCBZrvpKNcH75wK1MxtbJneXYYa6gJovHHV5sNW65ejTppY7mlqU+w3nCZTVL6jUK/
+	 /JG6/XcY38ouny5ixrBPv31hS+ZDHSm23dqFLMWukEYu18w2FVQsO/fZ851cTbEWU8SWz
+	 wrI9R9qFSwlv1mQoaZKS8zMBUPGjy0fWPune85Z9YQgsu4PVot4kMOJF/1hQVdpVqCKQj
+	 pb/jhDx6w+6HqPYOWVqgdPGcxqu6AH/hKkICxDkCybEvJteZGcB+E/ex6I4FtrGlCvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqkSYXbt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvTAQURM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9724606A31A
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:06:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325AB606A33F
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:11:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqkSYXbt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D76E1F000DB;
-	Tue, 22 Dec 2026 08:06:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvTAQURM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1FA1F000DB;
+	Tue, 22 Dec 2026 08:11:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797926813;
-	bh=HmA6NilFy6clpWbcEYRylNPt+ouV2zJKgActtX1FkXI=;
+	s=k20260515; t=1797927083;
+	bh=APrYVXxrLiQShyo82BRDrwv6EGPGrZxHW7/RFRM3+A8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iqkSYXbtWOug1G3nXpLdpS/BTphHvPR/KfVcUdSS0fBjXiGLr8gOJoI1x9lv9sXBv
-	 CJHnkGv2U6dKa07tzWRUygXtjvDA4Qm8wPe5WSWnKDex9TisOQz2qQtkPCaT8Yh9l9
-	 hdc7RvFa6vUEzraav0V6ldvPsaPBO8IkoFf+JqQ+g7YsjPT9GED9BAPG8jRCi2+gPL
-	 /5FAn41KwaXzoNwnOLakP/zQUlQxbK6eTkq8val5rWheYBQ0x/r4wilI1HDTEu7Mka
-	 6KWwPk7BmZruXu8e4z7vBMMQFBpSqaIu+S40EjUcf8Wb+PLA6h4XpQ/Pp+8YKUvgQg
-	 QKUNN33luK+Xw==
-Message-ID: <sashiko-outbox-283958@kernel.org>
+	b=JvTAQURMIlzmegJMJiPsXD19NjVIYQGEHRVeeu5FE/bkrLTTKZrAmMQYS+UsukxP0
+	 PxWv6G9jY3tsSvV6evZVtciskzsonFMozXQqrqIfqT4OcxwOlkVqXISxPYeXgslI/C
+	 nL5/oqWI9+KCeiTBLveQubAPLr6E3vOzfJ7oQMYjfPZs26t5UG/X5WALHpz7BXFoL8
+	 SvPCUr6qblwRyumyUzY2baTWMotbSSjWLxcZSo8qM8IIjtvDOrMGzot0t2SqEQLsNg
+	 AmDtTrh/xq5zhy72LlBBeU1Q2tVtWw3TjRQ70e2PQ1EfAOwZWYhty74ClNPgAixD2J
+	 iUYF4n4HBZolA==
+Message-ID: <sashiko-outbox-283962@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v21 05/13] media: mediatek: jpeg: Fix multi-core clk
- suspend and resume setting
+Subject: Re: [PATCH v21 13/13] media: mediatek: jpeg: add jpeg smmu sid
+ setting
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kyrie Wu" <kyrie.wu@mediatek.com>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261222074704.2813744-6-kyrie.wu@mediatek.com>
+In-Reply-To: <20261222074704.2813744-14-kyrie.wu@mediatek.com>
 References: <20261222074704.2813744-1-kyrie.wu@mediatek.com>
- <20261222074704.2813744-6-kyrie.wu@mediatek.com>
+ <20261222074704.2813744-14-kyrie.wu@mediatek.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,213 +61,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 08:06:52 +0000
+Date: Tue, 22 Dec 2026 08:11:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] media: mediatek: jpeg: system suspend deadlock in
-  v4l2_m2m_suspend()
-- [Medium] media: mediatek: jpeg: uncoordinated v4l2_m2m_resume() on
-  shared m2m_dev
-- [Medium] media: mediatek: jpeg: missing PM disable on unbind risks UAF
-  and clk leak
-- [Low] media: mediatek: jpeg: multi-core clocks never enabled with
-  CONFIG_PM=3Dn
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] media: mtk-jpeg: duplicated SMMU init and redundant %pe in
+  dev_err_probe()
 --
 
-commit e98bc5b08ef8307534dc6d0bf0c187af78e44982
+commit 331bc9bbd6b34fec81f75672185e65df980e67e1
 Author: Kyrie Wu <kyrie.wu@mediatek.com>
 
-media: mediatek: jpeg: Fix multi-core clk suspend and resume setting
+media: mediatek: jpeg: add jpeg smmu sid setting
 
-This commit moves multi-core JPEG clock management into component runtime PM
-callbacks and adds system sleep callbacks to the component drivers using
-v4l2_m2m_suspend() and pm_runtime_force_suspend().  Single-core clock
-handling remains on the master device.
-
-> diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c b/drive=
-rs/media/platform/mediatek/jpeg/mtk_jpeg_core.c
-> index 6386f90042864..649b9d9523158 100644
-> --- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
-> +++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
-
-[ ... ]
-
-> @@ -1656,14 +1662,6 @@ static void mtk_jpegenc_worker(struct work_struct =
-*work)
->  		goto enc_end;
->  	}
-> =20
-> -	ret =3D clk_prepare_enable(comp_jpeg[hw_id]->venc_clk.clks->clk);
-> -	if (ret) {
-> -		dev_err(jpeg->dev, "%s : %d, jpegenc clk_prepare_enable fail\n",
-> -			__func__, __LINE__);
-> -		pm_runtime_put(comp_jpeg[hw_id]->dev);
-> -		goto enc_end;
-> -	}
-> -
->  	v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
->  	v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
-
-[Severity: Low]
-Can multi-core encode and decode now touch hardware registers with clocks
-disabled when CONFIG_PM=3Dn?
-
-Removing clk_prepare_enable() from mtk_jpegenc_worker() and
-mtk_jpegdec_worker() leaves pm_runtime_resume_and_get() as the only path
-that enables component clocks.  Because VIDEO_MEDIATEK_JPEG in
-drivers/media/platform/mediatek/jpeg/Kconfig does not depend on PM, pm_ptr()
-evaluates to NULL under CONFIG_PM=3Dn and the runtime PM callbacks never ru=
-n.
-Adding depends on PM to VIDEO_MEDIATEK_JPEG would avoid this.
+This patch configures the JPEG decoder and encoder SMMU stream IDs for
+MT8196 via a syscon regmap, and moves SMMU initialization ahead of
+publishing the child device in probe.
 
 [ ... ]
 
 > diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c b/dri=
 vers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c
-> index 3c22417f4e7c4..b9ba37a880b2d 100644
+> index 6b636ec63434a..508ed4ff53695 100644
 > --- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c
 > +++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c
-
-[ ... ]
-
-> @@ -673,11 +669,67 @@ static int mtk_jpegdec_hw_probe(struct platform_dev=
-ice *pdev)
+> @@ -613,6 +613,25 @@ static int mtk_jpegdec_hw_init_irq(struct mtk_jpegde=
+c_comp_dev *dev)
 >  	return 0;
 >  }
 > =20
-> +static int mtk_jpegdec_pm_suspend(struct device *dev)
+> +static int mtk_jpegdec_smmu_init(struct mtk_jpegdec_comp_dev *dev)
 > +{
-> +	struct mtk_jpegdec_comp_dev *jpeg =3D dev_get_drvdata(dev);
+> +	struct mtk_jpeg_dev *master_dev =3D dev->master_dev;
 > +
-> +	clk_bulk_disable_unprepare(jpeg->jdec_clk.clk_num,
-> +				   jpeg->jdec_clk.clks);
+> +	if (!master_dev->variant->support_smmu)
+> +		return 0;
 > +
-> +	return 0;
-> +}
-> +
-> +static int mtk_jpegdec_pm_resume(struct device *dev)
-> +{
-> +	struct mtk_jpegdec_comp_dev *jpeg =3D dev_get_drvdata(dev);
-> +
-> +	return clk_bulk_prepare_enable(jpeg->jdec_clk.clk_num,
-> +				       jpeg->jdec_clk.clks);
-> +}
-> +
-> +static int mtk_jpegdec_suspend(struct device *dev)
-> +{
-> +	struct mtk_jpegdec_comp_dev *jpeg =3D dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	/* Stop new submissions before checking hardware activity. */
-> +	v4l2_m2m_suspend(jpeg->master_dev->m2m_dev);
-> +
-> +	if (READ_ONCE(jpeg->hw_state) !=3D MTK_JPEG_HW_IDLE)
-> +		ret =3D -EBUSY;
-> +	else
-> +		ret =3D pm_runtime_force_suspend(dev);
-> +	if (ret)
-> +		v4l2_m2m_resume(jpeg->master_dev->m2m_dev);
-> +
-> +	return ret;
-> +}
-
-[Severity: High]
-Can v4l2_m2m_suspend() deadlock permanently here (and in
-mtk_jpegenc_suspend()) when a job is queued onto the frozen
-jpeg->workqueue?
-
-mtk_jpeg_probe() allocates jpeg->workqueue with WQ_FREEZABLE, while
-v4l2_m2m_schedule_next_job() schedules v4l2_m2m_device_run_work() on the
-non-freezable system_percpu_wq:
-
-CPU0 (suspend)                    CPU1 (kworker)
-freeze_workqueues_begin()
-  jpeg->workqueue frozen
-                                  mtk_jpegdec_worker()
-                                    v4l2_m2m_job_finish()
-                                      schedule_work(&m2m_dev->job_work)
-                                  v4l2_m2m_device_run_work()
-                                    v4l2_m2m_try_run()
-                                      curr_ctx->job_flags |=3D TRANS_RUNNING
-                                      queue_work(jpeg->workqueue, ...)
-dpm_suspend()
-  mtk_jpegdec_suspend()
-    v4l2_m2m_suspend()
-      wait_event(..., !TRANS_RUNNING)  <-- deadlocks forever
-
-Because jpeg->workqueue is frozen with no active items,
-freeze_workqueues_busy() completes while ctx->jpeg_work sits inactive.
-TRANS_RUNNING cannot clear until thaw_workqueues() runs after dpm_suspend(),
-so v4l2_m2m_suspend() hangs uninterruptibly.
-
-> +
-> +static int mtk_jpegdec_resume(struct device *dev)
-> +{
-> +	struct mtk_jpegdec_comp_dev *jpeg =3D dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	ret =3D pm_runtime_force_resume(dev);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	v4l2_m2m_resume(jpeg->master_dev->m2m_dev);
+> +	dev->smmu_regmap =3D
+> +		syscon_regmap_lookup_by_phandle(dev->plat_dev->dev.of_node,
+> +						"mediatek,smmu-config");
+> +	if (IS_ERR(dev->smmu_regmap)) {
+> +		return dev_err_probe(dev->dev, PTR_ERR(dev->smmu_regmap),
+> +				     "mmap smmu_base failed(%pe)\n",
+> +				     dev->smmu_regmap);
+> +	}
 > +
 > +	return 0;
 > +}
 
-[Severity: Medium]
-Does calling v4l2_m2m_resume() independently from each component resume and
-suspend error path unpause the shared m2m_dev while sibling cores are still
-suspended?
+[Severity: Low]
+Can mtk_jpegdec_smmu_init() and its identical copy mtk_jpegenc_smmu_init()
+in mtk_jpeg_enc_hw.c be consolidated into a static inline helper in
+mtk_jpeg_core.h?  Both modules already include mtk_jpeg_core.h, and the two
+functions differ only in the component device struct type.
 
-QUEUE_PAUSED in v4l2_m2m_dev is a single non-refcounted bit, and
-v4l2_m2m_resume() clears it and immediately invokes v4l2_m2m_try_run().
-During dpm_resume(), the parent mtk_jpeg_resume() runs before any child and
-clears QUEUE_PAUSED while all component cores are still force-suspended; the
-same happens when one child returns -EBUSY on suspend and calls
-v4l2_m2m_resume() while an already-suspended sibling still has
-hw_state =3D=3D MTK_JPEG_HW_IDLE.
-
-Workers that pick a still-suspended core then fail
-pm_runtime_resume_and_get() with -EACCES and abort queued buffers with
-VB2_BUF_STATE_ERROR.  The same issue applies to mtk_jpegenc_suspend() and
-mtk_jpegenc_resume().
-
-> +
-> +static const struct dev_pm_ops mtk_jpegdec_pm_ops =3D {
-> +	SYSTEM_SLEEP_PM_OPS(mtk_jpegdec_suspend, mtk_jpegdec_resume)
-> +	RUNTIME_PM_OPS(mtk_jpegdec_pm_suspend, mtk_jpegdec_pm_resume, NULL)
-> +};
-> +
->  static struct platform_driver mtk_jpegdec_hw_driver =3D {
->  	.probe =3D mtk_jpegdec_hw_probe,
->  	.driver =3D {
->  		.name =3D "mtk-jpegdec-hw",
->  		.of_match_table =3D mtk_jpegdec_hw_ids,
-> +		.pm             =3D pm_ptr(&mtk_jpegdec_pm_ops),
->  	},
->  };
-
-[Severity: Medium]
-Could wiring runtime PM callbacks without disabling runtime PM on unbind
-cause a use-after-free and leak clock references on both component drivers?
-
-mtk_jpegdec_hw_probe() and mtk_jpegenc_hw_probe() allocate comp_dev and the
-clock bulk array with devm and call raw pm_runtime_enable(), with no .remove
-callback.  On unbind, device_unbind_cleanup() runs devres_release_all()
-before clearing dev->driver and drvdata while runtime PM is still enabled,
-so an async pm_runtime_work() or sysfs runtime PM call can run
-mtk_jpegdec_pm_suspend() or mtk_jpegdec_pm_resume() against freed comp_dev
-and clks.
-
-If the device is unbound while active (for example with an in-flight job or
-power/control set to on), clocks remain prepared and enabled when devres
-frees the clock array, leaking their refcounts.  pm_runtime_reinit() also
-returns early when runtime PM is still enabled, leaving disable_depth
-unbalanced on rebind.  Switching probe to devm_pm_runtime_enable() or adding
-a .remove callback to disable runtime PM and clocks would prevent this.
+Also, both helpers pass "(%pe)" to dev_err_probe(), which already prepends
+the symbolic error code automatically, causing the error to be printed
+twice in probe failure logs and deferred-probe debugfs entries.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222074704.2813=
-744-1-kyrie.wu@mediatek.com?part=3D5
+744-1-kyrie.wu@mediatek.com?part=3D13
