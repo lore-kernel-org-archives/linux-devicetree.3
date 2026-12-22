@@ -1,49 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797969607;
-	b=WRM1qzujnt1HryefdSJ3IWZpXACnL9mCxfv+EWQ6+0rX07RUHIUYYe7ACjXAu6QwgFJ6
-	 JIoKwoZT4bkwOq2TiOyvQQan8iS49ZZyze485xRgrunvZ6OzrXjjZmgNURGUOM/0v+bSm
-	 TIlYaeQi1uU62cFtfJ8aCS9OvhtsOxMSjOcC55Rii8waFsDePe/VbHJvkxd8olD8VIRhD
-	 TotT4isNYVoNP4NLfqtKIRBGEux9gsIaAqvuO+PhfU/SxUwqYQ5AvGqQbODI+iyZtrySv
-	 WmpLavLQXCblDW09WaQsinrNpDg2EmCOOmG4jNUWZcKCaEGOIMXQkrsOvPm/dYuYOFA==
+	t=1797969710;
+	b=t61LDiyUXRyklws+EN5hyfDfaB2zpUEHC1AHS0djhTXKGE6EXqbY/2Bz4vR1UQnYLAaM
+	 /o+SwJH+B4eLA6QjaBjoaLiK1pdjKoadsgmzIcigyVibOlvkKjgReYmOpG5RasCsH2O2v
+	 ZBrgIsyqRf6R3KhQS2HsFxpZihm6pkSTm2XUR2kg6QXQ9N3XhRn6Fxv+yTx5oDB8+Hgzx
+	 r4SujhFrnoAckoisiR9QufP0G2GbFuiDxpR83MUY8cgjJ2g2ISb+I1x7a9jVy0g8ukRj3
+	 YXNy4ImUJYPpJ6DB/UHXcnWfExVs0gzRGXwZ7wN67xbjQPuF90WXMaGqEsEXYnizg1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969607;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=7LpK0giJY76PPEr6A4s/Tec3Ua6PtNXfDvfZGhbIrlQ=;
-	b=a553O076N3GkxG7G5bfIPo/kLRXgNmR+c3HFlLkF2Ptr2QJ+QY4p/IJW+RdnIAUMYnLO
-	 qYQJvFAobHTnP/Dx/DwVWugyxIzAzXO4j94Lg4NWIs+rRupEZ40GBIerVUir64MnijRz/
-	 cX4T9vjdRzxLK0O0P1v5Ebc41WTj9KGr2C8OPdsv2hnR/U7o0ZPVEdE6btgeproN0GUma
-	 f/pwN2SJJkLaRc6WuRJouNmz2TdWicgezdo8rvR9BMF5u2jCCeDZOJQCi5NWbKPD5HlS1
-	 i0YaLHw5W4A8x0Rwzi1IfpI8W/IG1sgEdDlYxg6u/ai6l0ZD91C234WlBcCMM78oRBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797969710;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DkjFgy/umdAAZYGRNjaBaK5Papv/tmXT+07lhGr1EwI=;
+	b=IYVhweXqViFIINNLvNhCbxTPu2TKrlGRoABGKiKZNoDHuCF/bPfRc8b+0K4olNdDMS/v
+	 4bFJQRdUzrCy02J7E/w+eSdNuw/Fq5nC0Wn8aC5dAXPkakjWcroOX1WJWddVYAF1OUc6V
+	 W9Ah/Ldnbb8VfbCkJHIm/4KIqkKbRdEOIGlRncDZ9FaIPu2aLxLsPtUts8gNw272NWyIV
+	 SRK/rj7HqI3nliNqyEbWKpspBd3XTnfFMAN23BNDFKFh/ulZLcOuJXuQkOZ4WMzcJR1sM
+	 ufoP22mFZrdMesd5nhI7QoT47JI7rkz9X+Go7GZXgnfCHCZPsslMV6pZBcaoZTfP6hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ku360Qkj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHysRq8D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5960C606A336;
-	Tue, 22 Dec 2026 20:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2757606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 20:01:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ku360Qkj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34B7C1F000DC;
-	Tue, 22 Dec 2026 20:00:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHysRq8D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 842D81F000D9;
+	Tue, 22 Dec 2026 20:01:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797969607;
-	bh=7LpK0giJY76PPEr6A4s/Tec3Ua6PtNXfDvfZGhbIrlQ=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Ku360QkjSi4O4nW/BjCc1rCHjK1ZaRiepMHyKYn6PKaMds/2ZKRBjShtWZEtjGJU8
-	 IAwpGqbGE4ukH+IKnKR+mI828yD9wzfVMFmrvVV11F18GU19E3GqekZcNu7NNFnWvO
-	 G0nBCuUsihi65sqXau2HlZUqH2Bt71xcV0Gt/H6S9CIGunL1/ALvp9ScMCvabwnlYZ
-	 1fS8FBgWW2jFuiprdya9HUdGSyKqvPQ/qIOsdheZzY1ZkZZuo7tRw42VIFsHeUVu+g
-	 ayGQDLKxrt+hic8WuuiwCgj5mh+6e2JNSQ6BXepCR8BrYkY/5JmhUH2qVYTphLH45s
-	 zTJCLql8euEeA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 263C5380823D;
-	Tue, 22 Dec 2026 20:00:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797969709;
+	bh=DkjFgy/umdAAZYGRNjaBaK5Papv/tmXT+07lhGr1EwI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KHysRq8DlpCJGxnNI50sti+Z8UoiyJiWNB01Hw0MQiyGumRHxSuSswzucwNmiWIaJ
+	 KpNYctwgIigZa9FR807lWLLwgK9QCq73XitGq9NLle4ehiTOH/c2KDNX/qp4Sj+29O
+	 BR/VmxHhmkJ8P8a0WO/owpBZCZsPnSgaJBUWM5E2EVIiXA58+Tc/dJFwGJVwku4oJS
+	 Ftmgz4H71/4/vZH0CGo99rgBAD3jW52SaVK2OV0cxRfoB74FuoKuRgZN+4YWfuu9gQ
+	 GYqmPOhg6qIYonPILnO52/TaNZpyx7T4mRrDemxdAJAabKtdV0bqN0WSKTPByJCnWW
+	 qY6xh0IteLLVQ==
+Message-ID: <sashiko-outbox-284906@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] arm64: dts: amlogic: add Xiaomi TV Stick 4K
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "David Lishchyshen" <david@daika.dev>
+Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261222195107.440675-3-david@daika.dev>
+References: <20261222195107.440675-1-david@daika.dev>
+ <20261222195107.440675-3-david@daika.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,69 +60,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
- bindings that use them
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179796960576.1176163.3628500829197101805.git-patchwork-notify@kernel.org>
-Date: Tue, 22 Dec 2026 20:00:05 +0000
-References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
-In-Reply-To: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, wens@kernel.org, jernej.skrabec@gmail.com,
- samuel@sholland.org, neil.armstrong@linaro.org, khilman@baylibre.com,
- rafal@milecki.pl, olteanv@gmail.com, claudiu.manoil@nxp.com,
- wei.fang@nxp.com, xiaoning.wang@nxp.com, s.hauer@pengutronix.de,
- mohd.anwar@oss.qualcomm.com, heiko@sntech.de, dlan@kernel.org,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
- parthiban.veerasooran@microchip.com, inochiama@gmail.com,
- jbrunet@baylibre.com, martin.blumenstingl@googlemail.com,
- bcm-kernel-feedback-list@broadcom.com, frank.li@nxp.com,
- shenwei.wang@nxp.com, kernel@pengutronix.de, festevam@gmail.com,
- troy.mitchell@linux.spacemit.com, mripard@kernel.org, f.fainelli@gmail.com,
- nicolas.ferre@microchip.com, claudiu.beznea@microchip.com,
- paul@crapouillou.net, gerhard@engleder-embedded.com,
- ratbert@faraday-tech.com, shawnguo@kernel.org, linux-imx@nxp.com,
- marcin.s.wojtas@gmail.com, lorenzo@kernel.org, nbd@nbd.name,
- o.rempel@pengutronix.de, andersson@kernel.org, konradybcio@kernel.org,
- david.wu@rock-chips.com, wangruikang@iscas.ac.cn,
- christophe.roullier@foss.st.com, wahrenst@gmx.net, alchark@flipper.net,
- michal.gorlas@9elements.com, marcello.bauer@9elements.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-amlogic@lists.infradead.org,
- imx@lists.linux.dev, linux-arm-msm@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev, linux-mediatek@lists.infradead.org
+Date: Tue, 22 Dec 2026 20:01:49 +0000
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: amlogic: missing mmc-pwrseq hardware reset path
+  on emmc
+--
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+commit 469030a02bc922a8bac293449f02b62fdb4f0836
+Author: David Lishchyshen <david@daika.dev>
 
-On Tue, 08 Dec 2026 22:47:17 -0500 you wrote:
-> From: Joseph Telaak <joseph@telaak.dev>
-> 
-> ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
-> single mac-address cell, and every Ethernet binding includes it. A
-> device with a cell of its own, such as the factory calibration of the
-> RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
-> common schema rejects any other name, and loosening it would let every
-> binding that does not narrow the properties accept any cell.
-> 
-> [...]
+arm64: dts: amlogic: add Xiaomi TV Stick 4K
 
-Here is the summary with links:
-  - [net-next] dt-bindings: net: Move nvmem-cells into the bindings that use them
-    https://git.kernel.org/netdev/net/c/ac2d0345734b
+This commit adds the initial Device Tree for the Xiaomi TV Stick 4K
+(Amlogic Meson S4 S905Y4), enabling memory, eMMC, PWM status LED, PWM CPU
+voltage regulator, UART_B console, and SARADC.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> diff --git a/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts =
+b/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
+> new file mode 100644
+> index 0000000000000..a98c8ac2a8161
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
+> @@ -0,0 +1,172 @@
 
+[ ... ]
 
+> +&emmc {
+> +	status =3D "okay";
+> +	pinctrl-0 =3D <&emmc_pins>, <&emmc_ds_pins>;
+> +	pinctrl-1 =3D <&emmc_clk_gate_pins>;
+> +	pinctrl-names =3D "default", "clk-gate";
+> +
+> +	bus-width =3D <8>;
+> +	cap-mmc-highspeed;
+> +	mmc-ddr-1_8v;
+> +	mmc-hs200-1_8v;
+> +	max-frequency =3D <200000000>;
+> +	non-removable;
+> +	disable-wp;
+> +
+> +	vmmc-supply =3D <&vddao_3v3>;
+> +	vqmmc-supply =3D <&vddio_ao1v8>;
+> +};
+
+[Severity: Medium]
+Should &emmc reference an mmc-pwrseq-emmc node?
+
+meson_mmc_ops does not implement card_hw_reset, so _mmc_hw_reset() falls
+back to mmc_power_cycle() and mmc_pwrseq_reset().  With always-on fixed
+supplies and no mmc-pwrseq, both are no-ops, and no restart handler is
+registered to pulse RST_n before reboot.
+
+Without a reset path, error recovery can fail and warm reboots can hang in
+the boot ROM if the eMMC remains in HS200 1.8V mode.  If RST_n is wired to
+GPIOB_9 as on meson-s4-s905y4-khadas-vim1s.dts, adding an mmc-pwrseq-emmc
+node on GPIOB_9 and referencing it via mmc-pwrseq would provide reset.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222195107.4406=
+75-1-david@daika.dev?part=3D2
