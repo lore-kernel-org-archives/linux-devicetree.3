@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975001;
-	b=tHo20xcoIcBsdvHDfzGtXjbjBhqCVltbegzKjhB1KpBpkmHYDjXbm/SoxulZQV/ByWAt
-	 /IlYrPtiM+qJZHJcEVEX7OKDbUoQDbZjoufKW3zAwNG3Cb8DNao/MhJAUJDnHxncXZv7P
-	 1nLw5XjNfQgVlrYk8EE/m7yxwqr6ApfElNNkanUGgRZwzsq0vK84GtcvjiJi4gSj3O59b
-	 Ybf6fXfNr1OGgM/PaXFVeKb1jPiS3YFRRUbvGzHE4rmGMnjhiHtHOwrtc1F9cUkweSFI4
-	 1wQPArDAtX0VAOY7ffSXvIH2CEcfxrzCdCT+U5+RXE5aAqKBRQyPk/lqJ9SQi9RJR7Q==
+	t=1797975004;
+	b=YKXwjCAj9D2kmFQcABDjZQabtxcsQIgE0yWdx/Tna7Y4CuAdcTxxLqxv20xAPDA6zCPK
+	 UG5t1Lr9+gsbC7RnDCJ3gdRAgdD3A/bMIw6FKMQWC7iRHZfyIgeOpYMCwS4MbXov4m8KC
+	 xax5BgxywkOIDELDFUOLzWAHr2j4ZwXH6qCnGoFbK1HWq6n0hCiAeBFS5Yh/sq+TgEafV
+	 KkIUm8h0KUz3GH5l3JWLyYRkFCMBHUSmk8iJT0TLQ+cjaZI3XV5iS/PfZOJNM++zuz3ZI
+	 jfWUbbgZrl+zX8CdWafQ85oCFM5W482I4TQK2aScNUpOkSqKPSoatASMs3lDBeU/Kkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975004;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ygKwa3gnoPH7C8sKn7n3J7rTlaNqGDIXBmLpBMsLvzg=;
-	b=4S4+s3rttkk2fsCHN2Yipvf4dJpMcYM/8lGwNRiqpdyNq4ymWVfKt/bqOw77s8bnS+qk
-	 /yMcYm5H9lZoO3dXzTD2aXf+FYVEjA+gx+HKSOHCA6Uj2Lh1yqRM2OU/dTfTa9L+x6lHl
-	 TgFnlNz4K40SySMAXwHk6mAKNi44m8orvLwmmwA4GTNERSGEz8NfA+Ual2V5M0nHny6KS
-	 6UcJ0OBvJyN62rDM5Bo+edoTeikMFI7wayXU4ny9q7RwUKns7yNAs2BPP0KaIJi7d0kSR
-	 YH1GaKUx2bBqKWy6orz05inIhvRjP/H746fwM0Sely17KX+xJUdxv6Ju6ekV7R0J7qg==
+	bh=/dXNOhGvFj0efGVedrBgHf2zW36lgDydPSXLuWY6UTc=;
+	b=F0mjOjJ+DY1lu757r3s21xff+M5qiNPRj/1IMT0TzBvDaI6NB7BVJXjs0SfQFenDiywQ
+	 1nzeSA3y8ux9W56moGjrORHrOKZiN/HknZLODNlzfoXe/dAcQZDodXsPOcnI6bNiUeqog
+	 /453LLlz5odhcBptWDdNgMI6ikbj1HUKkGieqmy55iOLO8is1PBHxmODaJ49Ws0ZYl7Y5
+	 UyZp9rb9YFgVecJg5dUj7kBZTZNz8kd65xiC52DVxrae6vM2kmoud1Q6Jd5yaFA8LlRcb
+	 9b5db7QU+IzaOxRpPMno7TSZrM6gvKD/0ikbsKF5vSL/rVr4OvQ8D7IIIKG++sGq23w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=smkDxx+z;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=C26y85MK;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EF5D606A68A
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 21:30:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EF5D606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EC0606A686
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 21:30:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85EC0606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=smkDxx+z
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6ceed510723so1394864a12.0
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 13:30:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=C26y85MK
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6d3aed79e43so1121358a12.3
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 13:30:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797974999; x=1798579799; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797975002; x=1798579802; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ygKwa3gnoPH7C8sKn7n3J7rTlaNqGDIXBmLpBMsLvzg=;
-        b=smkDxx+zEPsm5ReJYC+rT4IeQmFISxAeMO7/5Q3CZXUkwt3E336mx/V1iO52oLLQpy
-         u2SORMO0WBbbTdOsMf7YSA/JJQI31/1YgykdJkV9pLHLC1pgcjKDL13SDa2WggUBN8KG
-         M11RPZMXbRHUq5K0RPeynpbKkc3AWAZN9U6geTXpfFqEfL369Uqy3wduOUHWYaakkiBH
-         90DxpbQ1qRhs8h+0RfuWpa9LPS5GnhqF6O/hCFLKHdevO6v/OmW45484HDXQqLXlcYVi
-         wP/wvbAHHqG5+1QvUfQDPtMnTcYG/2Wswz9iYBjVGFHpflh7GkcSWlOtOuaXamOz+QT0
-         6Bew==
+        bh=/dXNOhGvFj0efGVedrBgHf2zW36lgDydPSXLuWY6UTc=;
+        b=C26y85MKoakGYf1H8NU32fGvlX57bzOPfiRJ+mHv8oX6gRQ4y7RGodzKlM9YSB4VKl
+         Mb9+oWF0RoC1pYaZeQQi9bTXvyBXdhT1Ljl4rHuGWG/I8YYIkHsyA7oT2pn40/0yzUDb
+         UoiGMtpvPrf+wlYbGkwZRy90NjvhhMTSpjerRyYmr65+CswRqDc+OQDMMcKxC3EYiNpk
+         7lW+XXK8fcLTVk9Fux7lNc5HphzQVPbTTaKxliYSY1xMd92eszFNsI/Q1dbqFNsn1fHg
+         RcZmK9q5/x2/86doSH8vwgjm7dXjG6rMzPGJT6XIKsa6Wac3azxNJqc8HdDgrz2A2Tud
+         wSGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797974999; x=1798579799;
+        d=1e100.net; s=20260707; t=1797975002; x=1798579802;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ygKwa3gnoPH7C8sKn7n3J7rTlaNqGDIXBmLpBMsLvzg=;
-        b=Kdj1HoNejO0MGYjgf5sCzMblYfMDKxfAG6NVLEQFMXvxHbETtmNef8/t186yx9XvT/
-         IgdIZTixDtOjxhVj+I3exiwsjeFOo+5kCiRc0rn+kpSnXX8DnnKuUXHVx3CjQxY12pzy
-         rxyKmlTVnxqnXrEK7qU+ntswSPuC2wHVsjBtfR2nLwy1r9nklx+I+hbO4UC/nYKNRbzp
-         Su1T9QrzdLqP4/MUIe3Drhq6faDAZNBc5A2YEiHcbSlXqU9O+7QcHGJVTQXtrAe7pzTe
-         /cgqMiTWi2k70p3rmIztxLhaPcwv5YXgcvZgFj9ppH2USprS+OtGMizb68RS5A0LUQwr
-         qcOQ==
-X-Forwarded-Encrypted: i=1; AL+hErH7WIl2sGB7JezDJgsB9PIuUrI15PsvAdaejUftskGGtc6wj7uItmzaHvPabTLui1I43d3F92noPyvK@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvVciRWj1qgLqKXMa2fcuIc647XZ73cu7M89ZfzUKmOVHlUd8T
-	umyVgQLu9HV/RkDVeRIpwUohG5b5NzieoISmHr7PS9aEj0ERJzVqOtP7Odlz8yXYew==
-X-Gm-Gg: AZFdTZdXWWs1dcl5dKUlWGOolXnrLm4Wuea6vAaq1LVDFnYsWHUFH3GpovboURMhj1l
-	MlnNYFty19C3CmcOd/IrMoCQH+z89LGUqSLGrS/AdTLKNokB9jNyU1wVAa629qSY0UYLbyXUbgc
-	B49GnDsQjMCghfDdG+y0I2EL8+MLrd+GC/8/qMEv8Az4CSmAERgBEJh2+U56WewukPokU95nODO
-	82+dzzGksAbJ4wU7ObCv9Xrv8Ae3F9bB+eWGk2Huxt+1skh8S+17+WNBJo+FNCldQho6J6DHBN3
-	7r+PeEhf37Yf3M3NPxSaPhxhSrdndcbrQTmmeFxP63Q59SEXgmh/Q04HHwkCNffH9xJATGuGcud
-	RcK0SkADHEZJa6r1ax5pRIMG0tX91FIuDrkNC08uZHksFn3cYwt/qp1yEg+2nW5aHEHbrdTRrX0
-	3srtWYxEEjk1T5/4XBo57PNOOGwGLZM7NJnrf6Dhl6UJBdXjlZfKxHGZc6bi2mBQrgyGiRzovbs
-	edFauXDLDVdtSa88TWY09cBDg2G9xzZYxLmcZvf5wsUUn7PWX0zCABXTlVdhrj410vLP2PG5VUx
-	60M34UOLd8HjXQObAk9nXuo/nyacDF2KimMCgZNK8SyxjCM3hklotJMLuC2YSnoRTlLOmQLDYAF
-	k/pRDVl0SUk8E9jN8cI3+mvhZgYEUAdhky1DtMG7Ob2hS/wKP8FG/7ajskoNxyj1vcv8L/v1GaS
-	C0iuLottO7/OAfKJ76OT3dwTybnkFvfgB4oZXjm5afqGwGYdL8M4bOs+QDo/E41uATrekclJzZ8
-	DRRUGNGbrhJd57ytcPxN18j6Hcl6g29vaIEaWDgptd+8vDNby4m3BGL5Mzy8puy9Clvpi2KtEK6
-	xxVqo9tpWvYhXxV9UPAx3cJ0Q07eThVGHPZ/gu2x4H30QOSvBQWb
-X-Received: by 2002:a05:6402:1e90:b0:6bc:5423:2976 with SMTP id 4fb4d7f45d1cf-6d2fcc616c2mr1938555a12.2.1797974999585;
-        Tue, 22 Dec 2026 13:29:59 -0800 (PST)
+        bh=/dXNOhGvFj0efGVedrBgHf2zW36lgDydPSXLuWY6UTc=;
+        b=UOmIZp+mpVnuhFc7wizizBlGzLUbSfXmttLGWHO0Sr5X1RN9f1Ju7hGWfwWdtwPb9E
+         j6x5lxkr0btwFc0ReAxlT811qWqEOTIQ6Yde2I2qUA1sZqALoc9Sb21U8jp1gJk+6NVT
+         8Uq3Gg6pUePN1+NCDh9ty5ol3d/utbmNebpav5Gep3XmLNu7n/441ixiJsK1xy9pAsgz
+         p6K9Cg8Ac3KevzdMzkCEOgfVHy6b9Fwj7AbmmfCD5RWgNhNEwBIVIowFWSh/vq9ss3Rx
+         VSGrR7ocAUjCPsITuDel2AnqwoeBtq/K7fl5EUxXzTn+53MpsZIDvzCDTE04XV3VU53Q
+         pFcg==
+X-Forwarded-Encrypted: i=1; AL+hErGCyWBov01tK1saDk20gs/ImRZPqN/3uCjxlCVa4Sbr6GHNb+rorM5DOllp6XvIqNNMJ2WTCwyn0QRG@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQ2ASNrsvARnBW7SPkre0jGmbQebp4nweDrBf6RGgGTmQSCfWq
+	iMCwAHtyDEdC1AGiqOSAhS3OYdJcjCA9QKgNisSg3Zbq372ddRY6gejcG4GgQo95bw==
+X-Gm-Gg: AZFdTZcStjl2O1GB8xbccA26mMmxCivaB3LFjWgYhVIBjYnm3Qg1LE0QacghxjfcK3m
+	ZPmGuxD3fy2SxwEj19HMgtiFOG9bys95kGEwskjYgSwNOChPYRGgn12AoHa7b66SRFxPMtxxTXP
+	uichB2mv2Nm2d9sHScMGY16n/lCBpWcZgPSm8KZKzevwN2a2E+MeXtY9L5YEgHqfmbxyk/EVZqN
+	qph2nEVVuVN0CH9FsDojdkahsbQMOs3jPTUM+2Nfax+QcSZWwujyZiL8gt6dH2X6Og6e4JBit/6
+	ZmwW57WTCE5HHEsAJXou2mDkNBwh+NrkeG0vsUOGQLR2edNquGxgX3OQGmVZNYyKtr2f+lvtqr8
+	vLRnsyMm8DV4zzjoSEAdisE09H8wPqVGXDaBVd7gcI0bwMNqeH2IE9JHxOU5rQLrUU8fWUQw+3j
+	wC4Wj5MOMZBxrlNgfeVlG93ZnCx5C/ZeN1SVlvFdNMjj80vmKCx0GGu6wd1ApPjLgkcXsgFl8x6
+	3XnGo3AT4n82ouwlBvxqSmsaYKF/i5DsTdMqRQQdBR9BNGvIA0aHH/9btclvwwAYgDLuwhM0mpQ
+	Qyksq3CizTvnVb7NKJvQQ/nRjyVtrlFBMzBcbW5m4JerbnBCxEr8WyWHflVT3GLN7+CCllV+bJ/
+	kWHc/kDEeQLEjje2NFCkrlQMC5dp6shS12fhqahVOB93toEHEQ4teLULm67aGp9WSKGhUJD+rJ9
+	qTRWSyLXtdh/2dcbt1ZfYsIAfWBfZkUjgEU4pBq9h2lR8wEvSnm08Iw1T3SvZmYQHX3MugroKjd
+	coImk1RAdyLwk/TEPBO3lKAhzpWtDxS6y/4YWrs0dWcVy+WIA2Tw7HYuGV7CHdKuwoJWVrmoqEv
+	tGYHZHMzOC5qJ4Ochqcu7odb2nrI5TU=
+X-Received: by 2002:a05:6402:2489:b0:6d2:99f8:9884 with SMTP id 4fb4d7f45d1cf-6d2ffda175fmr2107673a12.27.1797975001755;
+        Tue, 22 Dec 2026 13:30:01 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d3f3ae0924sm388995a12.8.2026.12.22.13.29.57
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d3f3ae0924sm388995a12.8.2026.12.22.13.29.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:29:58 -0800 (PST)
+        Tue, 22 Dec 2026 13:30:00 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: Johannes Berg <johannes@sipsolutions.net>,
@@ -93,9 +93,9 @@ Cc: Johannes Berg <johannes@sipsolutions.net>,
 	devicetree@vger.kernel.org,
 	ath11k@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH ath-next 1/2] dt-bindings: net: wireless: ath11k: describe the nvmem cells
-Date: Tue, 22 Dec 2026 22:29:53 +0100
-Message-ID: <20261222212954.1594349-2-julius@bairaktaris.de>
+Subject: [PATCH ath-next 2/2] wifi: ath11k: support calibration data from NVMEM
+Date: Tue, 22 Dec 2026 22:29:54 +0100
+Message-ID: <20261222212954.1594349-3-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222212954.1594349-1-julius@bairaktaris.de>
 References: <20261222212954.1594349-1-julius@bairaktaris.de>
@@ -110,43 +110,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The calibration data of the AHB radios is in a flash partition on many
-boards. Describe it as an nvmem cell named "calibration", the name that
-qcom,ath10k.yaml uses for the same data.
+From: Robert Marko <robimarko@gmail.com>
 
-ath11k already takes its MAC address from a "mac-address" cell through
-device_get_mac_address(). List that one as well.
+Allow ath11k devices to supply calibration data through a Device Tree
+NVMEM cell named "calibration". This mirrors ath10k's calibration cell
+support and lets boards use the in-flash calibration data directly,
+without creating a firmware file in userspace.
 
+The NVMEM cell is preferred to the existing per-device and generic
+calibration files. If it is absent (or cannot be read), retain the
+existing fallback behaviour.
+
+Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.12-01460-QCAHKSWPL_SILICONZ-1
+
+Signed-off-by: Robert Marko <robimarko@gmail.com>
+[julius: put the cell after each read, a firmware restart reads it again]
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- .../bindings/net/wireless/qcom,ath11k.yaml         | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ drivers/net/wireless/ath/ath11k/qmi.c | 48 +++++++++++++++++++++++++--
+ 1 file changed, 45 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml b/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml
-index 929a3d60aaefe..35d4c0bc7f922 100644
---- a/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml
-+++ b/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml
-@@ -73,6 +73,20 @@ properties:
+diff --git a/drivers/net/wireless/ath/ath11k/qmi.c b/drivers/net/wireless/ath/ath11k/qmi.c
+index 7dc07339b9579..a7325fc6782c0 100644
+--- a/drivers/net/wireless/ath/ath11k/qmi.c
++++ b/drivers/net/wireless/ath/ath11k/qmi.c
+@@ -15,6 +15,7 @@
+ #include <linux/of_reserved_mem.h>
+ #include <linux/ioport.h>
+ #include <linux/firmware.h>
++#include <linux/nvmem-consumer.h>
+ #include <linux/of_irq.h>
  
-   ieee80211-freq-limit: true
+ #define SLEEP_CLOCK_SELECT_INTERNAL_BIT	0x02
+@@ -2410,14 +2411,45 @@ static int ath11k_qmi_load_file_target_mem(struct ath11k_base *ab,
+ 	return ret;
+ }
  
-+  nvmem-cells:
-+    minItems: 1
-+    maxItems: 2
-+    description:
-+      References to nvmem cells for MAC address and/or calibration data.
++static int ath11k_qmi_get_caldata_nvmem(struct ath11k_base *ab,
++					void **data, u32 *len)
++{
++	struct nvmem_cell *cell;
++	size_t cell_len;
++	void *buf;
 +
-+  nvmem-cell-names:
-+    minItems: 1
-+    maxItems: 2
-+    items:
-+      enum:
-+        - mac-address
-+        - calibration
++	cell = nvmem_cell_get(ab->dev, "calibration");
++	if (IS_ERR(cell))
++		return PTR_ERR(cell);
 +
-   wifi-firmware:
-     type: object
-     description: |
++	buf = nvmem_cell_read(cell, &cell_len);
++	nvmem_cell_put(cell);
++	if (IS_ERR(buf))
++		return PTR_ERR(buf);
++
++	if (cell_len > ab->hw_params.fw.board_size) {
++		ath11k_warn(ab,
++			    "invalid calibration data length in nvmem-cell 'calibration': %zu > %zu\n",
++			    cell_len, ab->hw_params.fw.board_size);
++		kfree(buf);
++		return -EMSGSIZE;
++	}
++
++	*data = buf;
++	*len = cell_len;
++
++	return 0;
++}
++
+ static int ath11k_qmi_load_bdf_qmi(struct ath11k_base *ab,
+ 				   bool regdb)
+ {
+ 	struct device *dev = ab->dev;
+ 	char filename[ATH11K_QMI_MAX_BDF_FILE_NAME_SIZE];
+-	const struct firmware *fw_entry;
+ 	struct ath11k_board_data bd;
+ 	u32 fw_size, file_type;
++	const struct firmware *fw_entry = NULL;
++	void *caldata = NULL;
+ 	int ret = 0, bdf_type;
+ 	const u8 *tmp;
+ 
+@@ -2461,6 +2493,15 @@ static int ath11k_qmi_load_bdf_qmi(struct ath11k_base *ab,
+ 		fw_size = ATH11K_QMI_MAX_BDF_FILE_NAME_SIZE;
+ 	} else {
+ 		file_type = ATH11K_QMI_FILE_TYPE_CALDATA;
++		ret = ath11k_qmi_get_caldata_nvmem(ab, &caldata, &fw_size);
++		if (!ret) {
++			tmp = caldata;
++			goto load_caldata;
++		}
++
++		ath11k_dbg(ab, ATH11K_DBG_QMI,
++			   "failed to load calibration data from nvmem-cell: %d, try file next\n",
++			   ret);
+ 
+ 		/* cal-<bus>-<id>.bin */
+ 		snprintf(filename, sizeof(filename), "cal-%s-%s.bin",
+@@ -2490,6 +2531,7 @@ static int ath11k_qmi_load_bdf_qmi(struct ath11k_base *ab,
+ 		tmp = fw_entry->data;
+ 	}
+ 
++load_caldata:
+ 	ret = ath11k_qmi_load_file_target_mem(ab, tmp, fw_size, file_type);
+ 	if (ret < 0) {
+ 		ath11k_warn(ab, "qmi failed to load caldata\n");
+@@ -2499,9 +2541,9 @@ static int ath11k_qmi_load_bdf_qmi(struct ath11k_base *ab,
+ 	ath11k_dbg(ab, ATH11K_DBG_QMI, "caldata type: %u\n", file_type);
+ 
+ out_qmi_cal:
+-	if (!ab->qmi.target.eeprom_caldata)
+-		release_firmware(fw_entry);
++	release_firmware(fw_entry);
+ out:
++	kfree(caldata);
+ 	ath11k_core_free_bdf(ab, &bd);
+ 	ath11k_dbg(ab, ATH11K_DBG_QMI, "BDF download sequence completed\n");
+ 
 -- 
 2.53.0
 
