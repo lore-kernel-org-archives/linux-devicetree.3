@@ -1,89 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797980331;
-	b=h2nRnejfDAy/8TruXlXqqsMCl/dyXYH9o1lDu/YgbMNwuqZEbjjlVgKYHmUwDBsz20ZR
-	 kBoSiLAWLBNpCUBCStScGQ9MDpCloRarN7O0ZojCujzZv/O7ZZwolzvhbnDKUyVCLKJeP
-	 ro73PloASIEJqqCBFIhmom33vF7LdGuXq7475bq6ACucHOJj0TLDnz1le5W4KBOjG7+G/
-	 +UvJz+jspSQ6MHY4pb83Nu/nuJd/driqCrPdMQxMY9OlonCjQRn4kp1GagAkCIfWhNpXW
-	 AkH/ZhZYdqx3L2mhBJtX3rvbh0PC7Vo28dXlfJx0lf4pAhgtpb4IEucdRD5nr24yqTA==
+	t=1797981452;
+	b=FX4ABXckY2YnqGO9RRodfh/6fRSUAPDUWk4Z7FCha8K4tlxG7NLxCY03HEu0aqh/h49g
+	 4pun0uFmgw8gI47QoHp9Z8JH4u8Ut1+Pj/HiTwCVk4pt65pzPzeXutlO4k2GfOhRFhe6/
+	 /9+MVvWeRSbxsYlwnxmKlhxlQlYXE3Z8v1FPuPnaQFEXUQNSM+UxVQQAXhUCEpjydM62b
+	 Itv8HZ3U23rseMXu1Hxp/lgJjd81LL5h7u007X71eSxcMDIIAH98SquAIOHgmLS8ZX/RR
+	 jLY1RaWxtuLh2v0YwFsd5fnGk00LYqo8uzv1KJ2uaUC+3OWBO87SFGKQxh2yOJ8vplQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797980331;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=s0b5yAjKA8FURbX4CricGZau0Ci1Ym8TWlgisIycH/0=;
-	b=as3lcigt7TqLdM0kLM7P5FEI1k7t0yKFvsiRYs6C8JadLjyhP49v78p7ndEywsUa/LWm
-	 F6AU6K12DMzDypeFRCysfig1Zs2xGpaQlApllbe0bRbCnKulKpKhJHS8hf1AxBktvMHsc
-	 2xhGqlN9LpK3BpDhe2U0ZhTivO/m7QneRaefx+xPAgHfH8NbhFNr9P5xGUr2PScAUzZ+2
-	 4aLLAgjW4PUk2+TVKwQJ40iUAFcI4s/Q1jmlKaKHhzCfgTqObh2O/adezI3WzWG2Owamt
-	 cT9Zm9ejvuQsA0mdmIthT1wBSh7ZhhZtsW/VOgmYVfd1lZHyBUGhuSg0CkJqDq4SHew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797981452;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=Grln8iXMmWvm1/McSq5wulC7UXZhWYt5KmyomAFVoto=;
+	b=imjJf2U4Ag7OEuVi9GWqWATeXbp0g5S8p4EXgt/ec4kSDR11CqOTHouOU8oQYF03qiZL
+	 NeYiV+qs5QAdqgHPTZGw7IPIrCGAcJG8c5TH0248JCFMi1cqf93Su868i63QATDFc9QvA
+	 HqOO0g7MrGB0A84zAhigBtV8tBOE0zYOElvWM/+2CBdeG0lN+ri5h8CrJMEjP4W9azqpr
+	 mdPCiuHuT0nkESt4+CPsboEOKCIYV0eQtt7RkRfKRm/yFm1ngbxEKIRLZyw7HpVpEgbej
+	 5qJ4phE6SjCqzjAMi52RiGW5YZDIukUihch94A2YNuVcwXYOuCsqSz4Al3EaBGsMAeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mJ2lPLte;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=jakkapong.dev;
+	spf=fail smtp.mailfrom=jakkapong.dev;
+	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=lYsAeiG5;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=Mw6jmDCr;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0ED1606A334
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 22:58:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0ED1606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D4D606A337
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 23:17:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D4D606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mJ2lPLte
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so11917015e9.2
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 14:58:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797980329; x=1798585129; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=s0b5yAjKA8FURbX4CricGZau0Ci1Ym8TWlgisIycH/0=;
-        b=mJ2lPLte0z/exjbX7nwZXvTOcAHRjOGshRxvI2Vbnxm5rc2Es29guxS6xxDY4D0NnV
-         l8d/5km25lKvFAzLgaXwp8OUXT/LJ2OqJoPLgP6l858ZsyOgy2yjnokmRDDaahvxPvMz
-         mAurD4wTPTgXhcGttz6uH3CcnNnHIrdGOipmq9mG68OgqcIXO36PciL1SubTjTWJM1rH
-         Pq6RxP7IlBLZi95pxvHQ73AzjG1rxqihw6kQ7ktcav/SuJk/8jmDD+rfxAK2F4yrfOk9
-         3qmqH3Klpbqt01ZVI9apQtZdI2CqsS7mrDli7v/wcuJ031yF9qYpOMu/AAkHwCd0q9+N
-         rvOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797980329; x=1798585129;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s0b5yAjKA8FURbX4CricGZau0Ci1Ym8TWlgisIycH/0=;
-        b=FWu7/MEu+V+bU2DRElF4CvIKylGunyFNctN89DrteVyuD7ZwtbezjR5Ne9TZAtR9Jh
-         y1Qf79iUVddIF/XD52fuLNjSm7o+a04ktXLaG6wDikC/xOIjyVu0dz+QvmcLDK0W9ij2
-         q55gsNAYAEfDXO6Ycs5oxYcf/2pITIxSo2kqHdvH/7R4ejLT40QH5FoOxFGoPYS1TShq
-         k3u7FfH8OfL3XgzETicmOc1RHOtDsfreFiFAQ4w+GLv8nG7z2hxq/il+5WOqdadF4+03
-         HXeuPo3yt4bLt4vrfiIwWsICfpe8Ha+HD2J693krAvNARYPt8dk6L8EOj0fjyNf31yfw
-         ZICw==
-X-Forwarded-Encrypted: i=1; AL+hErEgSNc0/V2rQneR/ipS8zOMCWr3tBq+cM4dsFal0bzXYxob7NSy1URZiCd74L7gvfZYFAtCJ3yakV8v@vger.kernel.org
-X-Gm-Message-State: AB4q+uES6zDvFJiLBFv2WifLtnUIsBkCwJKKKk4eyWX9n1/vBe1DLLjR
-	GvmB46iOWshjlJ0PhjkTJud1ocsLzMopzSf1YUsCWfKF1ROUtTW/O7el7jxeu9VApVo=
-X-Gm-Gg: AZFdTZfelMV577G0pBBajz+olNaaA0hzBR7yOCywqMLygaaZgjEXh4NYuYIbUYNViow
-	7Jc9UEFo0dgpzjEaBhOyIm8bgS7EmiLWHWn/J58nk38rncEuyWaWeFRmmznNUQZOlt+rAq0iHp0
-	A6uP/7YWV6IAtZiNQTqRGPSvsWG8wDNLNfAY+sKfDO8LH7DE2ArqkXwrnXcUXgObid0pl4GQrgF
-	eyC4tBsEDj77f6ctjUZI8Tkc63mumkAmKhcPMaMFErzgh9I65VSpJJufnC4O/UNWeGQyEZ5hnAm
-	p05uZX7po+vF1pxC2xERN4+bSNckrPJ5wg0BKEFfEgSNkCRXtIqLc2ptzAfg5rurQoN0Pji4TCJ
-	01uNMjbwba+Pmqj1wgN9ugdBnWUOiz7AYFkTnZA4syIiZMy9RnCRnnJZdsDzK3bLqeTOH4K/5du
-	3BeGeObYu7CFU0A/sYfj0V+eZwbvMChWwVeaP8lpJGngJEP3co4ngTmf076FrQUipakXnSuCUHi
-	r1JdAybDell6RO4T/bhhw7Rp/hAcCKjXw14FrUREh314IKXb+VNFevHO8Ytkmj2mdK0NXA0npXp
-	AipUdJvICJrTfFRIyd6vx0H7nBOFsDiyylQ63fP8H1IZrUWPjx1fPpz40iPlz9ki4N2ogka0UVx
-	YIkNtBLVYL30pzh4ElenDEnjQjAJW
-X-Received: by 2002:a05:600c:1d20:b0:4bd:c375:cc13 with SMTP id 5b1f17b1804b1-4bdcf8b8af8mr63404565e9.27.1797980329096;
-        Tue, 22 Dec 2026 14:58:49 -0800 (PST)
-Received: from ?IPV6:2a01:e0e:1002:96a3:604:184d:309d:5b88? ([2a01:e0e:1002:96a3:604:184d:309d:5b88])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc8598d1fsm89543295e9.4.2026.12.22.14.58.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 14:58:48 -0800 (PST)
-Message-ID: <0ddf3136-afc7-4b13-b021-ebf0b1e0f51e@linaro.org>
-Date: Tue, 22 Dec 2026 23:58:46 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=lYsAeiG5;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=Mw6jmDCr
+DKIM-Signature: a=rsa-sha256; b=lYsAeiG5DdSCco7x9dP71wlVgHDVe6S59Dcm79n40MjSPKpQcreQPGrFXvCBk368xxjx0jE7T7ks5zhxxcsjKGJn7hXRfmNzFzW3MlekDqFXGL22YPXY1oCjy2oBSywKPn6hYqfD1HL6A9trpAyGLm7qASp+5Knz/C/NVoVjkNMQHF8VyrE7Oa4diok/SZEjHAt+kkevr6rNIIfesZ9XYCkwPG07IUyWQKqe1Ae1OxEMkQjN+Uc6b8IcKWqNnPkCWIhnJo0qyoKajJbsxMHNnDKP0pcoelhnfWDTsMFNh1vautI9KT+DjhGO+XqUYpC4j7uAiI5D/amW59jPQKaI9A==; s=purelymail3; d=jakkapong.dev; v=1; bh=sNxWVm3fpIAfRW6i4z8sBdDELX69z72XnQya5L8sDwc=; h=Received:Date:Message-Id:Subject:From:To;
+DKIM-Signature: a=rsa-sha256; b=Mw6jmDCruNWcSeIKeWstx6NTDQAJbcQSyDoajJTPtRRKXi2W+k89UBgIV4uzERwU5C7Qu8PFk0kKKwzFZaiZhvHZw2tRDl28uVCfNpYTFLAbey03KK4Mh9xNdsmVR4/eE+ueb5BhDsPhs+r85ryHZ/SN+nJ7igJovRVpEGE/pyIeo2+1JbRWhlE/xdhTLP6BK2PkwVO305YIpl521QeI/BGV9SwOP4ZKMkO/I/NF+7PX3uZVPeK3vL03VGNwO1hvnXK7bMAPvr1IvezG7eG/iYSScbbEpT98xu3wqxzwFpstkKCwI4hidin8cmVbOSfBX2bMtqNVAP/f/QRgYGJLIA==; s=purelymail3; d=purelymail.com; v=1; bh=sNxWVm3fpIAfRW6i4z8sBdDELX69z72XnQya5L8sDwc=; h=Feedback-ID:Received:Date:Message-Id:Subject:From:To;
+Feedback-ID: 1845159:69071:null:purelymail
+X-Pm-Original-To: devicetree@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 553645339;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Tue, 22 Dec 2026 23:17:13 +0000 (UTC)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,81 +52,139 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH] ASoC: dt-bindings: qcom,lpass-cpu: allow up to 4 iommu
- entries
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Rohit kumar <quic_rohkumar@quicinc.com>,
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org
-References: <20261218-topic-sm8650-lpass-bindings-iommu-fix-v1-1-06f9585b979f@linaro.org>
- <20261222-devout-mamba-from-lemuria-0d9da6@quoll>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261222-devout-mamba-from-lemuria-0d9da6@quoll>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 23 Dec 2026 06:17:08 +0700
+Message-Id: <DNRN81GWGNVC.3BX75KMD1GYPF@jakkapong.dev>
+Cc: "Jonathan Cameron" <jic23@kernel.org>, "David Lechner"
+ <dlechner@baylibre.com>, =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ "Andy Shevchenko" <andy@kernel.org>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley"
+ <conor+dt@kernel.org>, <linux-iio@vger.kernel.org>,
+ <devicetree@vger.kernel.org>
+Subject: Re: [PATCH 1/2] dt-bindings: iio: magnetometer: Add Bosch BMM350
+From: "Jakkapong Saksrisuwan" <me@jakkapong.dev>
+To: "Krzysztof Kozlowski" <krzk@kernel.org>, "Jakkapong Saksrisuwan"
+ <me@jakkapong.dev>
+X-Mailer: aerc 0.22.0
+References: <cover.1797947225.git.me@jakkapong.dev>
+ <70715da7ca47cc7e530257effd1f0da98d715149.1797947225.git.me@jakkapong.dev>
+ <179795444483.221401.1012248411714220111.b4-reply@b4>
+In-Reply-To: <179795444483.221401.1012248411714220111.b4-reply@b4>
 
-On 12/22/26 11:54, Krzysztof Kozlowski wrote:
-> On Fri, Dec 18, 2026 at 11:06:24AM +0100, Neil Armstrong wrote:
->> The SM8650 LPASS HDMI DMA uses a separate IOMMU SID, allow
->> up to 4 entries to allow the HDMI SID to be declared.
->>
->> Fixes: 72a680046576 ("ASoC: dt-bindings: qcom,lpass-cpu: document the SM8650 LPASS")
->> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+On Tue Dec 22, 2026 at 10:47 PM +07, Krzysztof Kozlowski wrote:
+> On 2026-12-22 21:04 +0700, Jakkapong Saksrisuwan wrote:
+>> Add a devicetree binding for the Bosch BMM350, a three-axis magnetometer
+>> with an I2C interface. The chip needs a VDD and a VDDIO supply, and has =
+one
+>> interrupt pin that signals data ready.
+>>=20
+>> Datasheet: https://www.bosch-sensortec.com/media/boschsensortec/download=
+s/datasheets/bst-bmm350-ds001.pdf
+>> Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
 >> ---
->>   Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml | 2 +-
->>   1 file changed, 1 insertion(+), 1 deletion(-)
->>
->> diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml
->> index f431173a0e88..eee805b96f12 100644
->> --- a/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml
->> +++ b/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml
->> @@ -57,7 +57,7 @@ properties:
->>   
->>     iommus:
->>       minItems: 2
->> -    maxItems: 3
->> +    maxItems: 4
-> 
-> You should rather list the items as the order of entries matter.
+>>=20
+>> Notes:
+>>     AI assistance: a local model (nemochonk-nano, run through the pi age=
+nt)
+>>     wrote the first draft of the binding. Claude reviewed it, added the
+>>     interrupts property and the supplies, and drafted the commit message=
+.
+>>     The author review logics and refactoring for readability.
+>
+>
+> Speaking about this in third person means Claude wrote it, not you. If
+> you cannot even review such trivial sentence, I don't believe you
+> reviewed anything else.
+>
+> So LLM slop?
+>
+A fair push back.
+I find first person writing to be awfully casual in comparison to
+passive voice. I'll keep that in mind for future patches.
 
-The items are currently not listed for any socs, and AFAIK the order doesn't matter.
+>> +  compatible:
+>> +    const: bosch,bmm350
+>> +
+>> +  reg:
+>> +    enum: [0x14, 0x15]
+>> +
+>> +  interrupts:
+>> +    maxItems: 1
+>> +    description: Interrupt pin (INT), which signals that new data is re=
+ady
+>> +
+>> +  vdd-supply:
+>> +    description: Main analog and digital supply (VDD)
+>> +
+>> +  vddio-supply:
+>> +    description: Digital interface supply (VDDIO)a
+>
+> Looks incomplete... and duplicating existing bosch bindings. Why this
+> cannot be part of bmc150 for example?
+>
 
-Neil
+I guess the overly stict address reg can be dropped, as Jonathan
+mentioned it would also allow for a fallback in the future and everything e=
+lse
+should fit with bmc150.
 
-> 
-> 
-> Best regards,
-> Krzysztof
+What I see extra in bmc150 is the mount-matrix and additionalProperties,
+should there be more field?
+
+>> +
+>> +required:
+>> +  - compatible
+>> +  - reg
+>> +  - vdd-supply
+>> +  - vddio-supply
+>> +
+>> +additionalProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    #include <dt-bindings/interrupt-controller/irq.h>
+>> +
+>> +    i2c {
+>> +        #address-cells =3D <1>;
+>> +        #size-cells =3D <0>;
+>> +
+>> +        magnetometer@14 {
+>> +            compatible =3D "bosch,bmm350";
+>> +            reg =3D <0x14>;
+>> +            interrupt-parent =3D <&gpio1>;
+>> +            interrupts =3D <4 IRQ_TYPE_EDGE_RISING>;
+>> +            vdd-supply =3D <&vdd>;
+>> +            vddio-supply =3D <&vddio>;
+>> +        };
+>> +    };
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index db097828036f9..ff1ab117b02ef 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -4953,6 +4953,13 @@ S:	Maintained
+>>  F:	Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
+>>  F:	drivers/iio/imu/bmi323/
+>> =20
+>> +BOSCH SENSORTEC BMM350 MAGNETOMETER DRIVER
+>> +M:	Jakkapong Saksrisuwan <me@jakkapong.dev>
+>
+>> +L:	linux-iio@vger.kernel.org
+>
+> Drop
+Noted
+
+>
+>> +S:	Maintained
+>> +F:	Documentation/devicetree/bindings/iio/magnetometer/bosch,bmm350.yaml
+>> +F:	drivers/iio/magnetometer/bmm350.c
+>
+> No such file?
+File come with patch 2/2, will move the entry to patch 2 in v2.
+For yaml, it will be merged with bmc150 for v2.
+
+--=20
+Best regards,
+Jakkapong Saksrisuwan
 
