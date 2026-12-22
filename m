@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797927084;
-	b=V4JVV2R9s2ccc8XBdP7JEhRxIFJrc5BVnuhExHdd18j8pKn3swUWG+7mwhkWASI/Y/IA
-	 1bOVmpGwHjI4BU8Lhx07Sfu2DB8R6+ar2V9clGWB+JmD43FzCxMmvJ2FAP5tn+EJy5vQ7
-	 Ed3apq7n+KLXMoloCwGF8ejrqJiJt8+7B2O/204mtwUZ4+QcG4iyuEviWyIv0XJhooXCT
-	 /RjsR6QqhVwS7UPXlTf0IKK6//Zt1nv04+vEbIvniBizKc+lwOreeJR5RyCAs9SMGHj7/
-	 RZLcD0LtZl5hQi65d0RtbTEpo5dSAmEi66r5UycfA794gPDNWkt7WJUIl08KanMVJBg==
+	t=1797927269;
+	b=eYUum2Jw77/rTbDPkudIuqLzRphcrdVJ59kqUM3TEBXxihPnAKG2tVTOSgLnrUEQJ8VB
+	 9jH8KWobUBZ7jzUwF9D98lsEXz54CyJEWaNz4TmQKRHItscalsxmmVYHgPyVAIH/C5Bte
+	 3pWWYxVKMMqmptZOKVQ5+CefLtyuSfchRTDE5uRmsj+B9KbGWFnVZ35iozcoc7c/AHKFt
+	 K6oVZ+fuM8RTY87LjAmxys2YtfhmSb3j+BKn2UqD38JZpxM+2x3gIKov9iojOTL+phxMk
+	 fMtdQVMGu9KJ5Shp69YawRwrQ6nrOh24+rHuFiiTjMm/7qf/BhhQDTV32przzLqZUnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927084;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927269;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=APrYVXxrLiQShyo82BRDrwv6EGPGrZxHW7/RFRM3+A8=;
-	b=ygI5HhosC3eahKR40XIQLPW0bHortQ/6VvhwVuGBNaUUULP7p+8VaAvqgwBPuB+yUXQn
-	 mrOhCBZrvpKNcH75wK1MxtbJneXYYa6gJovHHV5sNW65ejTppY7mlqU+w3nCZTVL6jUK/
-	 /JG6/XcY38ouny5ixrBPv31hS+ZDHSm23dqFLMWukEYu18w2FVQsO/fZ851cTbEWU8SWz
-	 wrI9R9qFSwlv1mQoaZKS8zMBUPGjy0fWPune85Z9YQgsu4PVot4kMOJF/1hQVdpVqCKQj
-	 pb/jhDx6w+6HqPYOWVqgdPGcxqu6AH/hKkICxDkCybEvJteZGcB+E/ex6I4FtrGlCvA==
+	bh=CtuTIwvcPV0tYC0MFCu5PWWpzBRCLqRJImWjLVaxoVk=;
+	b=xWmhJ8UxMkj0rkbYQQNDUdni5M8SxCWUozV3X7dM35YEWNGGJM+uWOappJMri1AT+7B+
+	 ByXEZ/KODNLJWDxCGg0YiRsPcvp78UnrjzvykufNLS7Rq9tsBN/4xzO3/3wuIL8SuOdPc
+	 jmc+FP8IjeE4fn8ca9fpr/xvP71F8SeVIuW5RFZEkfAacC6NJTw5qb+9jRQ9U6w9tDVll
+	 DUCZsbNii1wQrXhQw6nc74tt4AsGsPbVg1c+eh20/9+TR+eHbf8bboWUxnUAO3aM+wPh6
+	 G4m/Fln7ef2McJGFic+OohWw3sCUXSs5RUpGLXCJ9KJqpBpDpFID2pFjyUoPq+iXq3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvTAQURM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkrKGHa6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325AB606A33F
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:11:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1C0606A69D
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:14:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvTAQURM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1FA1F000DB;
-	Tue, 22 Dec 2026 08:11:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkrKGHa6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 350341F000DA;
+	Tue, 22 Dec 2026 08:14:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797927083;
-	bh=APrYVXxrLiQShyo82BRDrwv6EGPGrZxHW7/RFRM3+A8=;
+	s=k20260515; t=1797927269;
+	bh=CtuTIwvcPV0tYC0MFCu5PWWpzBRCLqRJImWjLVaxoVk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JvTAQURMIlzmegJMJiPsXD19NjVIYQGEHRVeeu5FE/bkrLTTKZrAmMQYS+UsukxP0
-	 PxWv6G9jY3tsSvV6evZVtciskzsonFMozXQqrqIfqT4OcxwOlkVqXISxPYeXgslI/C
-	 nL5/oqWI9+KCeiTBLveQubAPLr6E3vOzfJ7oQMYjfPZs26t5UG/X5WALHpz7BXFoL8
-	 SvPCUr6qblwRyumyUzY2baTWMotbSSjWLxcZSo8qM8IIjtvDOrMGzot0t2SqEQLsNg
-	 AmDtTrh/xq5zhy72LlBBeU1Q2tVtWw3TjRQ70e2PQ1EfAOwZWYhty74ClNPgAixD2J
-	 iUYF4n4HBZolA==
-Message-ID: <sashiko-outbox-283962@kernel.org>
+	b=SkrKGHa6Sdpwyo0qTHsxsMYqF3mUCfw+fpKRsORlRkKVyahdKXZ2LjBXkvLhF6m+k
+	 dFWQ7IXlKHndc9SfS44iUv5EaLythArAB5cH0n20DYKE2cD/X+o2oo59br48/H8YTO
+	 rogC83QHgiarKjNRVPj0ZxLUlMh37l+opC/Gg71XrgWEXmmfc4zm5BG9pEcyBptwYU
+	 u7mbHRc1xORhXIoCkqCibMSWope1LzWI2ki/6Z8I0smbA7hI/DGT7a0EFUeGdJQ6jI
+	 QZu0NUKpyvOJIBWhE0uI45XKNqCKHAAtCRYi24uoX7WaDlaEnJB5vMLaa9U8OM0Wz1
+	 cpDLa7BmqhusQ==
+Message-ID: <sashiko-outbox-283963@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v21 13/13] media: mediatek: jpeg: add jpeg smmu sid
- setting
+Subject: Re: [PATCH v21 12/13] media: mediatek: jpeg: add jpeg compatible
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kyrie Wu" <kyrie.wu@mediatek.com>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261222074704.2813744-14-kyrie.wu@mediatek.com>
+In-Reply-To: <20261222074704.2813744-13-kyrie.wu@mediatek.com>
 References: <20261222074704.2813744-1-kyrie.wu@mediatek.com>
- <20261222074704.2813744-14-kyrie.wu@mediatek.com>
+ <20261222074704.2813744-13-kyrie.wu@mediatek.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,64 +60,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 08:11:23 +0000
+Date: Tue, 22 Dec 2026 08:14:27 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] media: mtk-jpeg: duplicated SMMU init and redundant %pe in
-  dev_err_probe()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] media: mtk-jpeg: parent-child ARM SMMU v3 IOMMU domain mismatch
+  on MT8196
+- [Low] media: mtk-jpeg: missing const qualifier on
+  mtk8196_jpegenc_drvdata
 --
 
-commit 331bc9bbd6b34fec81f75672185e65df980e67e1
+commit a5c91eb73d2619244a1867dcc149fcbc7e6a64a1
 Author: Kyrie Wu <kyrie.wu@mediatek.com>
 
-media: mediatek: jpeg: add jpeg smmu sid setting
+media: mediatek: jpeg: add jpeg compatible
 
-This patch configures the JPEG decoder and encoder SMMU stream IDs for
-MT8196 via a syscon regmap, and moves SMMU initialization ahead of
-publishing the child device in probe.
+This commit adds MT8196 JPEG encoder and decoder compatible strings and
+variant data, and updates Kconfig to allow enabling the driver with
+ARM_SMMU_V3 and without MTK_SMI.
 
-[ ... ]
-
-> diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c b/dri=
-vers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c
-> index 6b636ec63434a..508ed4ff53695 100644
-> --- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c
-> +++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c
-> @@ -613,6 +613,25 @@ static int mtk_jpegdec_hw_init_irq(struct mtk_jpegde=
-c_comp_dev *dev)
->  	return 0;
->  }
+> diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c b/drive=
+rs/media/platform/mediatek/jpeg/mtk_jpeg_core.c
+> index 7e4fd36dde01d..31a0fbc0769b4 100644
+> --- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
+> +++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
+> @@ -1971,6 +1971,20 @@ static struct mtk_jpeg_variant mtk8195_jpegenc_drv=
+data =3D {
+>  	.jpeg_worker =3D mtk_jpegenc_worker,
+>  };
 > =20
-> +static int mtk_jpegdec_smmu_init(struct mtk_jpegdec_comp_dev *dev)
-> +{
-> +	struct mtk_jpeg_dev *master_dev =3D dev->master_dev;
-> +
-> +	if (!master_dev->variant->support_smmu)
-> +		return 0;
-> +
-> +	dev->smmu_regmap =3D
-> +		syscon_regmap_lookup_by_phandle(dev->plat_dev->dev.of_node,
-> +						"mediatek,smmu-config");
-> +	if (IS_ERR(dev->smmu_regmap)) {
-> +		return dev_err_probe(dev->dev, PTR_ERR(dev->smmu_regmap),
-> +				     "mmap smmu_base failed(%pe)\n",
-> +				     dev->smmu_regmap);
-> +	}
-> +
-> +	return 0;
-> +}
+> +static struct mtk_jpeg_variant mtk8196_jpegenc_drvdata =3D {
 
 [Severity: Low]
-Can mtk_jpegdec_smmu_init() and its identical copy mtk_jpegenc_smmu_init()
-in mtk_jpeg_enc_hw.c be consolidated into a static inline helper in
-mtk_jpeg_core.h?  Both modules already include mtk_jpeg_core.h, and the two
-functions differ only in the component device struct type.
+Can mtk8196_jpegenc_drvdata be declared const?  Both struct of_device_id.da=
+ta
+and struct mtk_jpeg_dev.variant treat it as read-only, like
+mtk8196_jpegdec_drvdata; omitting const puts this table of function and ops
+pointers in writable .data instead of .rodata.
 
-Also, both helpers pass "(%pe)" to dev_err_probe(), which already prepends
-the symbolic error code automatically, causing the error to be printed
-twice in probe failure logs and deferred-probe debugfs entries.
+> +	.formats =3D mtk_jpeg_enc_formats,
+> +	.num_formats =3D MTK_JPEG_ENC_NUM_FORMATS,
+> +	.qops =3D &mtk_jpeg_enc_qops,
+> +	.m2m_ops =3D &mtk_jpeg_multicore_enc_m2m_ops,
+> +	.dev_name =3D "mtk-jpeg-enc",
+> +	.ioctl_ops =3D &mtk_jpeg_enc_ioctl_ops,
+> +	.out_q_default_fourcc =3D V4L2_PIX_FMT_YUYV,
+> +	.cap_q_default_fourcc =3D V4L2_PIX_FMT_JPEG,
+> +	.multi_core =3D true,
+> +	.jpeg_worker =3D mtk_jpegenc_worker,
+> +	.support_34bit =3D true,
+> +};
+
+[Severity: High]
+Does multi-core DMA work on MT8196 under ARM_SMMU_V3 when vb2 buffers are
+mapped on the parent device?
+
+mtk_jpeg_queue_init() sets src_vq->dev and dst_vq->dev to ctx->jpeg->dev, so
+vb2_dma_contig maps buffers into the parent device's IOMMU domain while
+mtk_jpegenc_worker() and mtk_jpegdec_worker() program those IOVAs into the
+child hardware cores.
+
+Unlike MTK_IOMMU, arm_smmu_device_group() uses generic_device_group(), givi=
+ng
+each platform device its own isolated iommu_group and iommu_domain.
+arm_smmu_insert_master() also rejects any StreamID shared between two
+platform devices with -ENODEV.
+
+With iommus on both parent and child nodes, sharing a StreamID fails child
+registration with -ENODEV, while distinct StreamIDs leave parent-mapped
+buffers unmapped in the child's SMMU domain and cause DMA translation fault=
+s.
+The same applies to mtk8196_jpegdec_drvdata.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222074704.2813=
-744-1-kyrie.wu@mediatek.com?part=3D13
+744-1-kyrie.wu@mediatek.com?part=3D12
