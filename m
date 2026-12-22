@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934736;
-	b=IpVNwD5YQvI3XF0aeLvHPkLT1oJGOxeLca7tLeQXSWTgj/XEJn27NyqybWv1R9NB44AQ
-	 u0fMJJfyFNSSe6ZkZ2T3KjmEmaoRDt4OlYkwNUa2E3rC1F6CA5z0ykxyFBe+acxlghQBV
-	 ptHeoUCHv715FsNXWP/6d/lMHBo3R1mwnvs7SQeK/0KTQNJsM0NmjC5VO6EOywo+GcTSe
-	 4mCtVJQ+2qSGpp2wGMUJV1JO25R165o6RKT0gsiMYnT5J9xsMOxuIM5WFAAJ9yk2zRmow
-	 n1WzsM86+9D/okAejIVCjfJzwdKIXalcoHpAun7bo3cLPRvuoXtNtimDx8s2P+okVHQ==
+	t=1797934748;
+	b=b4zF1FcTdG3FpArWTq00GVSgF9opWVZTTOreLQyN0KiljUrTzWGfMKrrBwi86FXAQ7TT
+	 udWsxXKMszLctpZu5DBLTqFrIoMDtKLZAnJc9Ml2azuRvX35iMog946e5ODUD1F4K7FOz
+	 tY72w9HSTnA2b5sSK8qiX51XsgfojTV+AzQgYDVyjzSo1D2BGgSGv4E2Gt9jVlJ31K7qp
+	 d3YCMJlf7zG+w8HcI+a+S9J7g/YrACvCwZ05oYbHQQhxP0FkBJBh4tLgZYxAE3RYF3TJb
+	 z+YX2TQ7agLCjoOEZWm/iUpCyMMkYCuS2MwaO97Dt8+bXHuPsglhzIUdZDujkr+y/zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934748;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=p2/junZIirseepf94ELMiG9sTtI887+EhfPmBZu4ZEQ=;
-	b=1wXT6MMWQVIKYTQNkS1+kCQwsIesqmeROGvp2dAdLaX0t322NPHNAwfqzQSTrYCwHxoF
-	 LsjKpcFqX367XTeZbTOaONLSLJjPHr/om4PFdjc23/vUCYtm6Q5KEPvaYqECbu0nfqym/
-	 ieRKWuukKI0bH44mnuUpNqwp6dVY8m8dzwzPRlVNAT1hi1e/PdbMRZ9oIaj2DxsJOIWc4
-	 4Nh2VOcUCduoE4q9Af3IIABBv2B+2bPrfHQCcuUzEc5CIeH8mn9ChIn6xPaKtXm+7euHB
-	 g9uQ4CIki+ezrKydpLF/7WldeGExKzppQQ7Qi5KS+b1AWI6W4pSBKNpFN/F1Njju0yA==
+	bh=KMt6iIejSccd+Vwa8QgoMUHbCLHmPOpIvGyndy2FTQ4=;
+	b=ia/DdXpcrEoYoNcgPCDF0RH9m15u90l0R72YK4WPH3gWNwm86Qt5Yir0rHCN1HfbWvfz
+	 Td8ccuFm0PogE4sGcskLNRjhcvQbEKrbcfndSig6xIZwED3bpaWvCHVm+BcW/BnRbdoPz
+	 Uz3EyBHi+kwfapUWQcV3lkKPruBdyg/PObDd5cXa/Z73hla+l+52TwVTWfBvBCDR+2zKI
+	 ddDD+o3Qukmn+VQkrr1mHCk/1yQdVHesdRxq2r4CZMrc85qfCHv+kiLdr2ail3i/IZRHT
+	 S2mIL0U8hWnj9HzTQrCIDbTlYxonSl0AnAR0nFUNdlkdue4pQT+I/hHXxD54HMqzmuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6oRTcKE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0VlSSRG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F490606A31A;
-	Tue, 22 Dec 2026 10:18:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 590D7606A31A;
+	Tue, 22 Dec 2026 10:19:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6oRTcKE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 723BF1F000D9;
-	Tue, 22 Dec 2026 10:18:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0VlSSRG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A98371F000D9;
+	Tue, 22 Dec 2026 10:19:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797934736;
-	bh=p2/junZIirseepf94ELMiG9sTtI887+EhfPmBZu4ZEQ=;
+	s=k20260515; t=1797934748;
+	bh=KMt6iIejSccd+Vwa8QgoMUHbCLHmPOpIvGyndy2FTQ4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=h6oRTcKEfRcnHjo6ALrekambQLMthXHNg+6ksmyPL/Y/J27gFY0TG16l5KJuJ8lVb
-	 G9LBBII3cP5tQrNm428CxLEMW25EvCTYX+pRHxOqW6yE6PXovvx6fs3en4g3QE6Vm6
-	 xPsS3PZC3AF5hR8pdGLDeF3qO3OpJ5dMrd/AZStYDMTDuBit7KUKM6ZSaqZk5RbZ9d
-	 457gIJAPvq33QXAhEVzPsXIc9ML4oQqjn8SOOAfpZ4NBd3Zw0nJTVdszLXM7hNLYCv
-	 5i4Wf1frxEuf2s4UtI29a58SpPoCvoOjQYVRNC4uP2AEMjfQOu+ptksxHl5Nj559Ed
-	 af/c1rONCFOlw==
-Date: Tue, 22 Dec 2026 11:18:53 +0100
+	b=I0VlSSRGNtvJIW7mNgho/0IM/IdbOnlvq+oNQbxr8nkmumBd3JXZutcIQXJyYDs2v
+	 ZytnjPLXKW91Te8lq2e6ZbRTiZRRp0wVHUrkVYkd6AfcDQA0rA4OpikPVluIxHLk7w
+	 PBrkk7G8pBu6ILB3PNAjKru7npcn+mjmBuhgdabrVhW212MzgDNPKh1HDI7aEIpN0F
+	 obIWYjFFgwQRXVuT+B6o4YB8F8XBFNihha0mZsj/W/gqvUbwOpuhW37DutTsYcVxdk
+	 4SKh9PWoEr60vqwvNnFfTJJYY1rJGoAYCeMV35hu+ou9xgQ5LG4ema7WKqyY+37li1
+	 wH0+0U+eYG8wg==
+Date: Tue, 22 Dec 2026 11:19:06 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Lucas Tanure <tanure@linux.com>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Yue Wang <yue.wang@amlogic.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Jian Hu <jian.hu@amlogic.com>, Igor Velkov <iav@iav.lv>, linux-pci@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-phy@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org
-Subject: Re: [PATCH 5/7] PCI: meson: add T7 support
-Message-ID: <20261222-abstract-parakeet-of-charisma-fa9ff7@quoll>
-References: <20261215230037.460215-1-tanure@linux.com>
- <20261215230037.460215-6-tanure@linux.com>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Akash Kumar <akash.kumar@oss.qualcomm.com>, 
+	Rob Herring <robh@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	Wesley Cheng <quic_wcheng@quicinc.com>, linux-usb@vger.kernel.org, Wayne Chang <waynec@nvidia.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: Re: [PATCH 1/2] dt-bindings: usb: cypress,cypd4226: document the
+ cypd6239
+Message-ID: <20261222-chirpy-narwhal-of-fantasy-89c26b@quoll>
+References: <20261214-seca-usb-v1-0-f96855d06256@oss.qualcomm.com>
+ <20261214-seca-usb-v1-1-f96855d06256@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,29 +63,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215230037.460215-6-tanure@linux.com>
+In-Reply-To: <20261214-seca-usb-v1-1-f96855d06256@oss.qualcomm.com>
 
-On Tue, Dec 15, 2026 at 11:00:35PM +0000, Lucas Tanure wrote:
-> +	if (device_get_match_data(dev)) {
-> +		ret = meson_pcie_t7_open_dma_window(dev);
-> +		if (ret)
-> +			goto err_phy;
-> +	}
-> +
->  	platform_set_drvdata(pdev, mp);
->  
->  	ret = dw_pcie_host_init(&pci->pp);
-> @@ -467,6 +513,10 @@ static const struct of_device_id meson_pcie_of_match[] = {
->  	{
->  		.compatible = "amlogic,g12a-pcie",
->  	},
-> +	{
-> +		.compatible = "amlogic,t7-pcie",
-> +		.data = (void *)true,
 
-This scales poor and is not really readable. Use some simple enum for
-variants recognition in match data.
+On Mon, 14 Dec 2026 16:43:39 +0100, Bartosz Golaszewski wrote:
+> The CYPD6239 is a dual-port EZ-PD CCG6_CFP Type-C PD controller found on
+> the Seca Ride board. It shares its host interface with the cypd6129 but
+> s not documented.
+> 
+> Add it with the cypd6129 fallback, like the cypd6229.
+> 
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/usb/cypress,cypd4226.yaml | 12 +++++++-----
+>  1 file changed, 7 insertions(+), 5 deletions(-)
+> 
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
