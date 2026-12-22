@@ -1,97 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966998;
-	b=WcaVBtKpGu1Cd3Ug94DJ21jnAoTNN2HEgFNq1QUS9YHRSJY5GZS0o6hw/9hx4MbP3qXZ
-	 GQOplNyGwPyS7hmxAMBFYHtXTh6m88a65P9UxomzaBRIXua6IUsk4KKHqHbm5GK3Ob88s
-	 z87yD4gXqLjz9wXfsCG5fy21yUGPSAbyXsv8BIFjfpfu8l8f9Vkm6vbU15IOlgrchFP+V
-	 /SNoe0A5w4q1Rixhw4mt7qUc7yUW+KKw66OdSqNrjZ3NzA+j7j/nC5GHwzZbMbfIqRm/e
-	 xsiyapqLmQK7OH0Jim8koA8gxupbouZYm8QR32qQ5UehPocoWeJg+dDBeC3sdyUzX1Q==
+	t=1797967115;
+	b=V/Z6LUBUW2LZg+w2qNRuXPRyAvBufGe4ejRME5oDgIFokbHc63OL8Vjkzxk+68XhzkUJ
+	 z4gnYSIRndqn8bBxGReV5K4a+ZYR0lgXAnBrFs5mUx1VRSK2uArACuJn8Ji9UU33gRNTS
+	 gTz6d14hTL5VpterhfnJHP1YgRjMKG8jfYZYh2iSASoniR9cHdMekixa3VXYnRP7EikQJ
+	 83TyY2BT/9mfbXmCOgpiaxLOjmRLfkF+wKdWZ9BHknZbwf09djlKF9PET6AcajhZtTaIS
+	 FqPVAd1qMVGtZAiTiNILeqFpaUGULqNcT91F0ZE3Sed7umev4tWUiwEtBp/nyY1VGGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797967115;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
-	bh=jzve5RSxSYWOVLkooB2FKyxd2zSGH2+SVHsAzHW2efQ=;
-	b=maTKJJcEyuyJ8vkC21PRlJJBeaB0xFziMvPkhxjuDFthMjJoqyzlA9pga4Z6tWeAFbHO
-	 GJDW2uqyvd7uT9SxhMVRgHP1drVUPy3u2wC+Y2iNsoBUTrVzUDuBIh7Cxv9WRKeGFA62+
-	 FUP38ZAE/5o4Ga3jb1/s8j3g7OHZyUb8c8J/SXO37t+ReI9sxp9K06JD5VAXVNZ2xNwWX
-	 9oEZwLiUmv+lBFO9Uzkx+RqLJg6FczAUvQVuQu/uIqsYm+6LPbHcIv6kE1hKqgP8jaDF2
-	 dD+pSIJDiFkOre0ptHyjuhYs1pIU4C6A+ShNVjKu26Rg0KyHPMh7NsLxEjozhpyATbQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lF4xsz509r21LNaqrmlyHVC5GIST+SlnBmYRE8GHlTE=;
+	b=mif3TlwhQhCgY0H8VWc8kFXcP+SAVUnM7KteW/H/qywRbezgVWRX3kE4LqZ+ofDrE9GN
+	 7woBgzmW6nzEB2zaDD19h/1moPT2wavkfjRh2Vh0nrr9WsVjzhinLrmxnkFAxugiZVb85
+	 NfZELs4YDkwBiHQqKZkGjol1poP7D438/xt5fvuKAfQOsylb1WH1JtVhCFJJZLYt8bPJO
+	 7PNxVJBJ6qt2Madd5gDgZoEsSJq+flY0Nx78pu/yd5OqUJfl7y2lQG9GXuCXeFxqopc2R
+	 ab/M8fDx5gIdOnLvoBPemCdunSIYvkyP8uUiDvI2mUuEoeDg8EvvPyidoqCcI2z/qPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kqPcnOqA;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZI8thsZA;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71463606A336
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 19:16:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71463606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69A7606A33A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 19:18:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E69A7606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kqPcnOqA
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f721f49a7eso7108545ad.1
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 11:16:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZI8thsZA
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso532099f8f.2
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 11:18:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797966998; x=1798571798; darn=vger.kernel.org;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jzve5RSxSYWOVLkooB2FKyxd2zSGH2+SVHsAzHW2efQ=;
-        b=kqPcnOqA1vT6yCJtSOwCL+scj/7aEcVQmpiM2UXimU27oQILlP8H+rOI6RLEJ5C+/l
-         /2U5Y3F28WjFdhyOTXlEtGfzIvixRRJ1pq2POU9o8ADs+jMT6LB8p3y5xyP3jKGS9gAl
-         CuM0vbxpJOtPxAfV0KjDB+s/NcCWKsr1Vg6Le9xHuWggTChuwbUkk+CRL0/KA7jrEhrN
-         kWcrRqjKss5Mgn7EZeaBaJLTMsJGv/vFiwRI2/7qGdDrMlFf625sBI3/LuVafQ1iFSWj
-         VFo9NodKhbBiH6rTq0TSkR6uBfGPLLg2l8Qs5lT83Kz1yItni9gzV6usUoL5pX+VHzNU
-         lAzQ==
+        d=gmail.com; s=20260707; t=1797967113; x=1798571913; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lF4xsz509r21LNaqrmlyHVC5GIST+SlnBmYRE8GHlTE=;
+        b=ZI8thsZAl0KTIFxunDU6Ol2eDPjjtYb7qFG6tcqkRb4GgW+6Rr/i+21L5vVtQqWz3C
+         ZGp+jHywU6IuWSnG6+apZI4ycl4tqISUXKQS2NxME0nNH4SSPk2q9LerPdVuAvMmcGEb
+         mdMX/c2OrxMBCn4EADvg5NE47gT3IFqq6o8GJ9bpmbkBwFeXedz5e9h9scmFWYLxUrIM
+         vHB3NvYNIgYAVvA9uFY5tAlNdz3EASqX9gsxMNubmdtx93TczQQB2Enp+R6t22dYsgP3
+         55DNCMN+cPIYTkRBxDaZDIST8G+DaaDdurI8722r2iZGuwscsXgZm4RAB9xVdFzfJ2Kt
+         h6dA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797966998; x=1798571798;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jzve5RSxSYWOVLkooB2FKyxd2zSGH2+SVHsAzHW2efQ=;
-        b=DTL7LQme8+7sP8e56PKeZdbShyOoOnoSI9EHL0Fk0CLk3YHWOOWMDEuah7RZHYyFtO
-         3tG/ajIDlIPx5GPumEuORH9EkDKCOKstCVvckCTWIwXdLqYSzxapc6Z9N9HXcsbO5alD
-         9x0bfdGg89SgPV/92T6J6Yn5j2PqnDF8sIEGz05vUhi/V/lfBj9qFArV+X+cIgs3dOQ0
-         OcR2TOeQMJDzDpF8DU2SyrCmcvFwJB3qS0ztrQmB4CA8Y6EBG+lQhfTmcAj/beAjtz9s
-         jq3A7f9tJoUhrJtVQqK7+SBzl3m4aUsNr11lvqsVoVDKOJ2T051nL+6dmgpkfQC8JqEs
-         eMwQ==
-X-Gm-Message-State: AB4q+uHrxuugdirLfKnSvqcqyZX0bbx1gF3n1/jV6gFortzfVSAAAGuY
-	/5w2dCFrebL13MF007lAFEpoVEedaR74HKD1QdKnNhXiclxzmThtyYlP
-X-Gm-Gg: AZFdTZcbsLUwiHbj3+d6FCpMNdB6gqmN2+sfewITV8hObIl6OmHY10O89w3IQXAjItX
-	XQQXI5EQuYCy3ovutfU5YpfTFa05oL5WwX/OQOoI9Ov8sromvvR24c3PqdLoijg6Ik8zwAjUT0o
-	EEPDFfu+nrDMLJfh32IZ4u3zEBgEUSbdZEhNulKsDmrYpx0cMUCpeIHwd3OIMi73pQhjAQYkKZr
-	qXQj6RTBRps58fY6Iydq1w3m3jZ6wtjC6PMhc8ZcJJrle6XKcEc69/UDLRVeLYlZ+miKht2/5cA
-	dbzpjS7Pbf25XYJnNayeeemf20ED1sG8c42wIt3RbIMEYGfWK+5opscMADLx3oc9mTHCoY8aEpd
-	wONGRNIyaz3cecZ/LPxcvchmWxFBtrqGgAkoPpmA090E7D+AgB+KwtHjgZNQKn9jBcjEt/QzKjD
-	0QZl2resGy6fsP7Fa71teKajfD4N7gBB4TTyvdf4Yy5B7h05luETup0oeFhNL1UGDH8mlj6PqR1
-	TwQPleYZeIowOQbeGiKxLmTvk/WDj6SBAVz94REwHVtGJni+WE8xC20D8JDmPzsFrTRw+6XNNvZ
-	Gv+KuB79YXNKtcfIZ2dF29deRMmokK6eFKdTwi5j3v0rCH3lJd3Uk2LIdz84RJM=
-X-Received: by 2002:a17:902:d58b:b0:2ef:e20f:3eeb with SMTP id d9443c01a7336-2f77237b45cmr25451565ad.20.1797966997544;
-        Tue, 22 Dec 2026 11:16:37 -0800 (PST)
-Received: from silicon.doe.home ([197.250.83.30])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462928c5sm8912724b3a.51.2026.12.22.11.16.30
+        d=1e100.net; s=20260707; t=1797967113; x=1798571913;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lF4xsz509r21LNaqrmlyHVC5GIST+SlnBmYRE8GHlTE=;
+        b=zl/wwfiO5Cs/DAJ1EbhxDj1hRDI532lsd4pQOT/JDk0lsFzpaKlN92sejynHHWIT3Z
+         grXK/AIt23auYocbMOKu/ywr4yWYAK7iZlh0b7mfJ7zpszhnAkG2tmXkS0D8vPofZbhw
+         aRsYK64jkPO88IC9y7P6htkfjP7MvQsgdbbMyREdLt52wyUUlUnxJXSkz+SLuAf+ItPC
+         45ZURglapOYbOKtSiz0GAKqVhXLmuOPdB7PxdHeJ7APmjNnneue7rzbKkhyK7IYDAwT6
+         pHE12idbTbTMEjfwTzf8mQN15OOui1xi3yDIpkqWAhK86hGJNgAcjOuKuZ+/sshfy5Q6
+         t9hg==
+X-Forwarded-Encrypted: i=1; AL+hErEZ8CXGqtMoJksmg6KQewmwCyBBxypzBhctdQfx8VaX3OoCp2zFelw84oOTwajb8Dc9gHJuUqq/weKd@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0JGA3rz5B1vLscRXNqJ+Mnh5X4jrJnkIBMUjMIYVoXl497c1E
+	PCpanfp3THbtLZSpE7InznRvn0ssA7Q1+0LgCxTLQr9ZQh7cZTnTTPn2
+X-Gm-Gg: AZFdTZea95qjqhPxNTrWKHq8FvHJvAtSrmIgB/LZCIlEi1LKUoPNMMlrQhR2jw+WHSd
+	jltCAL64mtyw8u6C8JquUus1EczmeiRhOPZnHA8kbFoKMAG6UvSag/NR4oi4Sw67kfjCdv9C8G5
+	OEDK9sAdFycITWT8w5wMjwyCoO67R2yJI8yD3WJXAhDayRM+0qFkcvYsb6QWMI5qlMZFKYhlCDZ
+	hUG/MxBsdG/hJFYreV+sfbY+9qtfH2JYikkGCcuEhJRaxgoLqnh+J3o0pItvY5pWbC3WZizbWEB
+	lRug79uj7k0U/Wu1hITqLv3jP/0y3ZMGc+iYyGF/RvFCHJvs+290QzfstPl7D1yjHXB3L9O001e
+	C6SvuhthyFjnfJDLLWtWswYtkpHimDkugsENY9nPrK3vK0MSDDacttFKLXCnP1tmm7EZ+KxLg6z
+	TDSnHGSVJfNqiBsCb/E9RPKFinT25B49QbYgiOCdvTTmUFJotWDheq90oWIwrJjcDOZaaz91eT/
+	+QVa2wF0wrsteUNzA4WiJ5j+TzcTWS4jf5fmWsqSl0wxmcPwRvjturIKAzRfszaOWss8f4YPU+b
+	8pRgzs3wEEkTSjroo26HgPV/Dzv5ETD1AqnuU9OFQfhKjZBu00SanrqO0qJ8hJYtSg1p73TGUsj
+	yEySuapVYlARrgKC+JXUvnw3bOh0mHyAgPLLddwmngHIqAWhO1DJ6AelZ1HjD6vAbFSLgpTpf+a
+	vJ+TGcnsxpQCDQmRwaAN1meGrDliD0JT5eDSbAbiulixVOjLz6BcoF
+X-Received: by 2002:a5d:5d86:0:b0:4f1:3785:492a with SMTP id ffacd0b85a97d-4f13785497amr3847667f8f.51.1797967113066;
+        Tue, 22 Dec 2026 11:18:33 -0800 (PST)
+Received: from threadripper-fedora-workstation (cpe-109-60-83-32.zg3.cable.xnet.hr. [109.60.83.32])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff5baad8fsm9947526f8f.34.2026.12.22.11.18.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 11:16:36 -0800 (PST)
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com,
- lee@kernel.org
-Subject:
- Re: [PATCH v2 5/6] ARM: dts: zte: Declare nodes to enable the board's dwc2
- controller
-Date: Tue, 22 Dec 2026 22:16:10 +0300
-Message-ID: <PD7XRT92Qfu6e5sfX04GfQ@gmail.com>
-In-Reply-To: <sashiko-outbox-283381@kernel.org>
-References:
- <20261222-zx29usb-v2-0-24b72874c3e5@gmail.com>
- <20261222-zx29usb-v2-5-24b72874c3e5@gmail.com>
- <sashiko-outbox-283381@kernel.org>
+        Tue, 22 Dec 2026 11:18:32 -0800 (PST)
+From: Robert Marko <robimarko@gmail.com>
+To: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
+	abelvesa@kernel.org,
+	ilia.lin@kernel.org,
+	rafael@kernel.org,
+	viresh.kumar@linaro.org,
+	zhongqiu.han@oss.qualcomm.com,
+	ulfh@kernel.org,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Cc: Robert Marko <robimarko@gmail.com>
+Subject: [PATCH v2 0/6] Add APSS CPRv4 support for IPQ8074
+Date: Tue, 22 Dec 2026 20:17:03 +0100
+Message-ID: <20261222191825.1086039-1-robimarko@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,81 +111,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPartgitm1HOIRTqRcTwntn8BrA";
- micalg="pgp-sha256"; protocol="application/pgp-signature"
+Content-Transfer-Encoding: 8bit
 
---nextPartgitm1HOIRTqRcTwntn8BrA
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Date: Tue, 22 Dec 2026 22:16:10 +0300
-Message-ID: <PD7XRT92Qfu6e5sfX04GfQ@gmail.com>
-In-Reply-To: <sashiko-outbox-283381@kernel.org>
-MIME-Version: 1.0
+Add APSS Core Power Reduction v4 (CPRv4) support for IPQ8074. Connect
+cpufreq to the CPR power domain so each CPU OPP requests the appropriate
+voltage corner. Use the SoC ID for AC and HK OPP selection, and use the
+calibration fuses to set up the software closed loop.
 
-Am Dienstag, 22. Dezember 2026, 01:01:50 Ostafrikanische Zeit schrieb sashiko-
-bot@kernel.org:
+Dmitry Baryshkov's parallel CPR series, provides also CPRv3, CPRh as well
+as GPU support as well, those are not provided by this series.
+https://lore.kernel.org/linux-arm-msm/20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com/
 
-> [Severity: Low]
-> Should usb@1500000 include a SoC-specific compatible (such as
-> "zte,zx297520v3-usb") before the generic "snps,dwc2" fallback?
-> 
-> Per Documentation/devicetree/bindings/writing-bindings.rst, SoC devices
-> should use a SoC-specific compatible before any fallback.  With only
-> "snps,dwc2", future kernels cannot match zx297520v3-specific quirks in
-> dwc2_of_match_table without breaking DTB backwards compatibility.
+Tested on a QNAP 301W (IPQ8072A) with linux-next, and in OpenWrt with
+multiple boards using Hawkeye or Acorn SoC models.
 
-I have no particular opinion either way. Having a zte,zx297520v3-usb 
-compatible for quirks possibly discovered in the future sounds like a 
-reasonable precaution.
+Changes in v2
 
-Is the DTB backwards compatiblity concern true though? An old DTB that uses 
-only "snps,dwc2" would not get a device specific quirk, but it would work just 
-as well as it does before the hardware quirk was discovered and implemented, 
-right?
+- Fold IPQ8074 support into the initial CPRv4 driver patch.
+- Use the vendor fuse adjustments, corner interpolation and TCSR CPR
+  mode. Preserve the last closed-loop voltage for each corner.
+- Move the fixed performance-level to fuse-corner mapping into the
+  driver and use a standard CPR OPP table.
+- Accept a dropped genpd vote at level 0. Release the CPU clock
+  reference after reading the rate, and release the corner table on
+  attach failure and last detach.
+- Register a shared IRQ after controller setup, check ownership before
+  waking the thread, and acknowledge on the originating thread. Fix
+  probe unwind and guard debugfs reads before a corner is initialized.
+- Match the new genpd attach callback and include the HK10 PMIC before
+  introducing the CPR controller's supply reference.
 
-I guess Sashiko is right re "writing-bindings.rst".
-> - DO use a SoC-specific compatible for all SoC devices, followed by a
->   fallback if appropriate. SoC-specific compatibles are also preferred for
->   the fallbacks.
+v1
+https://lore.kernel.org/all/20261201213534.343361-1-robimarko@gmail.com/
 
-So I'll put a SoC-specific compatible in place in v3.
+Used Codex to assist with the genpd, attachment and IRQ review fixes,
+the fuse-corner mapping, and patch preparation.
 
-> [Severity: Low]
-> Should usb@1500000 carry a phandle label and status = "disabled" here,
-> with enablement and dr_mode = "peripheral" moved to the board dts?
+AngeloGioacchino Del Regno (1):
+  pmdomain: qcom: add CPRv4 power domain driver for IPQ8074
 
-I prefer to not add a phandle and extra enablement until I run across a board 
-that does not have a working USB port or otherwise needs a custom 
-implementation. It'd add extra code without a clear need that can be added 
-later (the DTSI/DTS split and per-board enablement aren't ABI as I understand 
-it). That's not a strong opinion though so I can implement Sashiko's 
-suggestion if maintainers prefer it that way.
---nextPartgitm1HOIRTqRcTwntn8BrA
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
+Robert Marko (5):
+  dt-bindings: power: document Qualcomm CPRv4
+  cpufreq: qcom: attach IPQ8074 CPUs to CPRv4 domain
+  arm64: dts: qcom: ipq8074: describe APSS CPRv4 fuses
+  arm64: dts: qcom: ipq8074-hk10: include PMP8074 PMIC
+  arm64: dts: qcom: ipq8074: add APSS CPRv4 and OPPs
 
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsqzHobFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMywyAAoJED0TvMhUTxoi4TsQAJgyRPyVAK4AmpH0l+4E
-RRBsnpPxGQEyA1+iUEmUDfSd8lYXIF8Lzsvc4sARO0dXPZ8IgTNtEVwMGnJt0EHd
-jJAtAtvF4P/sLOI6Ba2JtFjzy4WBi24u5cxCPTS4j7qVZ+sc94joT6ifxLt6X/+p
-Lv+PMsCFuEP0Ad0+X45bB12vTlW2JK2vvEBjfExUoXPTyI7HrTVakqesDDT18DaH
-POFRe7KP1vcrGTlowt0xo8DuNvHm4vZqsNdFVE/KopTs8ztXVrtPWt9n7AER4oJ8
-R2uooS5fktzYJZEzKsbsrKrebceYGfqAYdJGeVWcAaFGHE0GjcVbKZPnWJAA6t27
-7g5lZAmN4KzdKO9nJOEcYBSimMq6DsmAhKHo32msy9WI7aQ7gZtWPXNm2k7w8GCZ
-MO5cSlypDJOaNPRufpbA1cfLX2ttiZ4K0q+H19SjU1XbiiWlNickfM+HtqLCI4Ms
-q15hVka6ZgU81gLInHQoRDlR/Svbh4XsGrLi0ts6NzKwc62VwjBrT9B3qi4T4zzk
-o8NCZyvdzHRIw4J+DF2/K6J+IRbDR1BPFDRVoE1DQ7wp4eOSQyt76rpoBCQy9FLo
-1VvScFD+gWfoQDe769HndOg8PnZziU/NMx+x1uc8KkzZAXNI49MRkz79AAfwl6Na
-MmT2+VRACVplZinFgjtMNbyO
-=hMba
------END PGP SIGNATURE-----
-
---nextPartgitm1HOIRTqRcTwntn8BrA--
+ .../bindings/power/avs/qcom,cpr4.yaml         |  148 ++
+ arch/arm64/boot/dts/qcom/ipq8074-hk10.dtsi    |    1 +
+ arch/arm64/boot/dts/qcom/ipq8074.dtsi         |  222 ++
+ drivers/cpufreq/qcom-cpufreq-nvmem.c          |    2 +
+ drivers/pmdomain/qcom/Kconfig                 |   20 +
+ drivers/pmdomain/qcom/Makefile                |    1 +
+ drivers/pmdomain/qcom/cpr4.c                  | 2268 +++++++++++++++++
+ 7 files changed, 2662 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
+ create mode 100644 drivers/pmdomain/qcom/cpr4.c
 
 
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.56.1
 
