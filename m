@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797959117;
-	b=qYVyjly84OtfhKIHOm+xL2Z5wF8+gVtcVmGCunJWo6Wm9CRwQIT9l0mBzuk52DzYkP/v
-	 nRZfqZOzfUsEzVCsUmkMbnAdgBVKIBIlOL5kLkaC6iBznnVxkcDB+QGlIPqQbb91jj2L2
-	 teyrftdexlRP3oQMSlqPgPgCUfybh2f9aKlVbS9Buy+wUyis5C22oN8Pa41FD1xuGZ0Oa
-	 FthkPQh55TblhTbHuG1qBIrAvkCq/ENjWwShHAp7zX40SGA8gpaHATB1a2cWdeJjtZxDC
-	 kp5U02lzKGsl2Fs5YYQlwDjEE/OgI7/PkPhqJsJ2Jr6lTdJqccuwvCLnIkkDyX5tI1w==
+	t=1797959272;
+	b=BQD7dDnDScN6I9yLaA4Ob7ElpCWZDJX3B3TBfB1F52u26hQdCOaJ1XiELHOZDJrssLMQ
+	 UNcTEt+m/oyGtXeUqXJ5uTw7xTBTpeH80Q1iBEGF1hu4aBNPj4aqe8Thho1qH0i4bc+qA
+	 E7X40G3XsZRyOho1wlUDqbcgkQGT4s+k5fZ3+m1GqnjjqSH7WnCbkRY6pAx53ih+ZjKrE
+	 cGIhBCSPzLF7o/9fygYfmdoarXGt2z596pLlLg9kM9p0WvbiNejyuOzdcz5CsBRHhQveG
+	 zFlP+eClXGEbCQmIsiuCx7Ufux47QctGlL8pNWtbKHijTzwUBU75aCwUZGwnJHOXWcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797959117;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=dlZ/bpHdrYKl2Us8AO2uHlgO65uxRpUm+J4H6wFBykM=;
-	b=GAzsBr9wWXujxpTNNzbXP4vtuC/yo4Hc0IrOSUu0xmtQ7oOBrTTrtSbOk8Tg17bgfIq7
-	 eE8ZCPlL5OIYunCHzG6ENIa4RaD0XMFbT5/dxTa4Fr0l5goDZa/B+C+Q3uMF0sebSvEuj
-	 gfeWx+Ye0W+/wACbRtsfuFV3L/N1oIP3+25eIzg0DoB9obPV5oiwGyhq49ylM2CJUvhLO
-	 Jk1IGrv6wpPGupCNwbjEAL7wePU2zNYXV714nDSjE+bpcEGvXDX5MUUyD9Pi37nImi9JP
-	 XoiUCI1+S/C+/dp9EhGLiVrNKVUZBarSEBDI0E/wy+xTsl8cfyu6fNNMPusPrxgVeqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797959272;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=yEaeZMVF8kurZj8W7/xnE/rU5/bOm7oQ4JstWNdlmuc=;
+	b=Fs6eXQxt6d1LRse6VIAl9Xs5rTjyXpPsnRSr2J0FwZaUfObXLOW4GzImD64wtOBiYOm2
+	 g/2tUBCt0Al0ICZyuJomfdBbB78f3zObpcklkZ8bz/2J71Gu6rNzBgT/vaDJITZnv09y7
+	 RYJyEgVFbCCZQj0kswSmkIX0VZjy0R3lnB8412A5VKkeD/Y4uMFzgZ+/AZ4jLEt576BbJ
+	 6LliLEgwQiWblVI07MAUYL5wETi40VxKWnrAGgE30Es6GJwwki6fxcw7FeeORBZoYN9ak
+	 EBE2MJMxQZgVjE+hgRkXp6GU1wYYQJa1UUGSXm/EwBW5Pj+A3VNsab9O1k0OcrZQX2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=OUrT30Qf;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gtv+uWep;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7726606A336
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 17:05:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7726606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822F0606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 17:07:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=OUrT30Qf
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so9541975e9.1
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 09:05:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797959115; x=1798563915; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dlZ/bpHdrYKl2Us8AO2uHlgO65uxRpUm+J4H6wFBykM=;
-        b=OUrT30QfN7GaDA/YB0kXc2WMBX4v4S+CJzLanGILccdU6WxZzcBulHhhIFvP4PiwdM
-         JzpxDJgGSzbt/5mR/bomSsTBIaMICrfg2NdhLEQ1PlBQXysKm6lJKThK31DphSExx67c
-         RrjkWrG7kM2/ckzVSCbF/QzNSk3zQ+B/g2y/oomcPgq3EjQt6JAwWnh08vyBHz8AKtUd
-         sJ36X8zpUHzPyYwqpe5X6j5x0lwaf4reQn3qPVEGtXOQDrVgO6FFyi4Xaj0xZCpVuatA
-         wsSHCfBjieZEu2N0K2LrRIa3O3y3IizjDruGYxzyhT8mU9/hcW5m/xchxMQCkogaEPN0
-         AJ3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797959115; x=1798563915;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dlZ/bpHdrYKl2Us8AO2uHlgO65uxRpUm+J4H6wFBykM=;
-        b=PiNEB9vA6S9gkYCsHeTj/nLpJ1eQcIFe6LVPAb/GLCml3PgS/S2XD1slrofgm4nxqu
-         9dvaO3yHp4sseKtLz8UZ+6HPBWzrNEz0ojnR43pRSq59lwSPzo7vl6rWQofAtfK8c7aS
-         caSu8RGEp0kpjl4Bb3pY65qofYj/cuhlFlVraoNFYZFVJXusXi9P8Tl6tXl4fp6W23fJ
-         EsXQdY7Oy5uiVD0NbT33CsMpKVctenNyzsC7TSLnmBSvowR8RlMX+XxEvWzWUBD/5DTK
-         q3vPOxtn3daI9ecrA3xbnCeeT2Y2NqfqeMMLPtVkijJhBFDq95qXdOGew8kAiVbU/KS5
-         4R5Q==
-X-Forwarded-Encrypted: i=1; AL+hErFtyoBGyPi6h3tPTg/k3LyaO/7BOKm4SYoq2VTF00nq4PwccTYeo9SqRAKuKtDzWHcwQYJjDiCYapqH@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRpPaLHwwvynk7w1mEWzBPj1jeqF2tCMnew836KGwijihe30DV
-	8PJAFTNieHfe8FlqR3zAv8YGa+kFx90Tbe0o+9UZjIbf9B28utSsy4BUKqgrYm+YXTM=
-X-Gm-Gg: AZFdTZe8dQDxT9iEot3huK/d6viq6ZmozhOf2pZlCgpYwNLBLBql0YKrj7zk7UF3G36
-	2ACWSCZg8JiE8Xhbz6Ktg+yUS5dmwF2XkPzTv2sTbgwYURehT7OH3pkRdBmuN+Trfqh/3S6ht9O
-	WFS9o5WqRg8jTOmpFJQbiEHLYrUwhtJXhXRNDDmOChhuEymUAkJ5M1sZDhCdeOlx1G8qV3iXPjm
-	I8shDtHHYrA4VXImbpKGXBond1f1xK3fjQYfsBCHXti/QeejtmwUqm8IDmLZ+A7QaVH7cfKHc/P
-	7vLVxm22JskHasKHLOPZMrtWj9chtS8DJ3ar7vcDW4mIzSnc554inRUx8E/pouDfrvrQLEwIaQX
-	tzMAe87PE0Kx6xSrnpTrlLluKFGsJjyjLI3WO8xdaM/Q8tq9SiUfM/D0WWSngfDLHTHH7hyxTc2
-	acBrDFuchlTxMNwedMEgi+BFVAKdlbQrne0e0Xo9tmiVNdVYC08Jq0X80n1PPpaaQhE+XgLuj/1
-	aYK4+967GB7AKzS5OLRL82EG9N8S9AM8NMKq5R5n+C1mL4xywnNNVS9ZlKqy3JsvDOMBfKfLEqh
-	75pLCuFiZQwXeZ0U0Lhf3lrx2YY7NOd5gBXFR/sxtkaDG7c=
-X-Received: by 2002:a05:600c:8715:b0:4bd:84ee:f6c7 with SMTP id 5b1f17b1804b1-4bdcf8be67fmr49938155e9.29.1797959115083;
-        Tue, 22 Dec 2026 09:05:15 -0800 (PST)
-Received: from [127.0.1.1] ([151.42.79.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm21368686f8f.19.2026.12.22.09.05.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:05:14 -0800 (PST)
-From: Valerio Setti <vsetti@baylibre.com>
-Date: Tue, 22 Dec 2026 18:05:05 +0100
-Subject: [PATCH v2 2/2] ASoC: meson: audin: extend regmap range to 1KB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gtv+uWep
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0B891F000D9;
+	Tue, 22 Dec 2026 17:07:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797959272;
+	bh=yEaeZMVF8kurZj8W7/xnE/rU5/bOm7oQ4JstWNdlmuc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Gtv+uWepyp4U9nnfWW61SjAgbB12memUjNIaesl/Ya3I/LfX9EbSwZxtsycA/S1Yx
+	 /Gz+14ypX30SEWErW1MKetmCjON24a06ltdm1h5QPcLD1r7K5fGWZs68pcMNvlOSO/
+	 C3yjdJsbgEy5Am+KIoL5N9K6b30fupuh82zCpmyXunOqRUIOnZkGw2Hue66ZZEsNJZ
+	 uJqEiJhRc/HZJIFYOjuhwJTeeXfEw1h5UB/t4tLzvLBhMZXrPqsIx9NVO1xTO4AYMV
+	 A6n2I3mBCQarLti1th8IkyfRAN1u+8eqQEY7K92GU+sodEnEDRSElR/nG9mPQ5sp7V
+	 XLyd6tPunLs1Q==
+Message-ID: <sashiko-outbox-284677@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 04/22] phy: cadence-torrent: make cdns,num-lanes
+ optional again
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Benjamin Robin" <benjamin.robin@bootlin.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261222-phy-cadence-torrent-ng-v4-4-5319a401a2e0@bootlin.com>
+References: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
+ <20261222-phy-cadence-torrent-ng-v4-4-5319a401a2e0@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,58 +61,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-audin-increase-reg-range-v2-2-b2a3fafd59ba@baylibre.com>
-References: <20261222-audin-increase-reg-range-v2-0-b2a3fafd59ba@baylibre.com>
-In-Reply-To: <20261222-audin-increase-reg-range-v2-0-b2a3fafd59ba@baylibre.com>
-To: Jerome Brunet <jbrunet@baylibre.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- Valerio Setti <vsetti@baylibre.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=916; i=vsetti@baylibre.com;
- h=from:subject:message-id; bh=WIZu01LMqKvtqbzvEjmOkiZVj8J4zvJWQfD3OQIoYhI=;
- b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNlaa0/8lmSQyrSZfmiCz8GaI9FHMi94bmeq+nU8ftKxh
- ba2143SO0pZGMS4GGTFFFlYpt/7XVCq9tA44WQBzBxWJpAhDFycAjCRVmlGhk3WlvfiNawF7/68
- vDk2wN+KvezgLf40hgWxZ0MWTL90eCnDf9f0prWlhdmfb5/QzXly9pCLk3ByWc3F6nrTBcnqoVV
- rGAE=
-X-Developer-Key: i=vsetti@baylibre.com; a=openpgp;
- fpr=0497DEFB707526E13360C970DE4B936DD13A0100
+Date: Tue, 22 Dec 2026 17:07:51 +0000
 
-Following an offline discussion with Amlogic engineers, it turned out that
-AUDIN actually takes the full 1KB range. Extend 'max_register' to match
-the full block.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] phy: cadence-torrent: default num-lanes mismatches
+  wiz_get_lane_phy_types()
+--
 
-Fixes: c8874647313b ("ASoC: meson: add AUDIN driver")
-Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
-Signed-off-by: Valerio Setti <vsetti@baylibre.com>
----
- sound/soc/meson/audin.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+commit 7a11d6d472e6aec0e50feec4d55732caab709967
+Author: Benjamin Robin <benjamin.robin@bootlin.com>
 
-diff --git a/sound/soc/meson/audin.c b/sound/soc/meson/audin.c
-index 808e7d4fd31a..88532dccd976 100644
---- a/sound/soc/meson/audin.c
-+++ b/sound/soc/meson/audin.c
-@@ -120,7 +120,7 @@ static const struct regmap_config audin_regmap_cfg = {
- 	.reg_bits	= 32,
- 	.val_bits	= 32,
- 	.reg_stride	= 4,
--	.max_register	= 0x148,
-+	.max_register	= 0x3fc,
- };
- 
- static int audin_probe(struct platform_device *pdev)
+phy: cadence-torrent: make cdns,num-lanes optional again
 
--- 
-2.47.3
+This commit restores the default of four lanes in cdns_torrent_phy_probe()
+when a PHY child node omits the cdns,num-lanes property instead of failing
+probe with -EINVAL.
 
+> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
+nce/phy-cadence-torrent.c
+> index 1e178aa2ffd76..42d60102c0f8c 100644
+> --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+
+[ ... ]
+
+> @@ -3033,13 +3034,8 @@ static int cdns_torrent_phy_probe(struct platform_=
+device *pdev)
+>  			goto put_child;
+>  		}
+> =20
+> -		if (of_property_read_u32(child, "cdns,num-lanes",
+> -					 &cdns_phy->phys[node].num_lanes)) {
+> -			dev_err(dev, "%s: No \"cdns,num-lanes\"-property.\n",
+> -				child->full_name);
+> -			ret =3D -EINVAL;
+> -			goto put_child;
+> -		}
+> +		cdns_phy->phys[node].num_lanes =3D DEFAULT_NUM_LANES;
+> +		of_property_read_u32(child, "cdns,num-lanes", &cdns_phy->phys[node].nu=
+m_lanes);
+> =20
+>  		total_num_lanes +=3D cdns_phy->phys[node].num_lanes;
+
+[Severity: Medium]
+Does defaulting to 4 lanes here mismatch wiz_get_lane_phy_types() in
+drivers/phy/ti/phy-j721e-wiz.c?
+
+On TI K3 platforms using phy-j721e-wiz as the wrapper around a Torrent
+SERDES, wiz_get_lane_phy_types() still defaults to 1 lane when
+cdns,num-lanes is omitted:
+
+drivers/phy/ti/phy-j721e-wiz.c:wiz_get_lane_phy_types() {
+    ...
+	for_each_child_of_node_scoped(serdes, subnode) {
+		u32 reg, num_lanes =3D 1, phy_type =3D PHY_NONE;
+    ...
+		of_property_read_u32(subnode, "cdns,num-lanes", &num_lanes);
+    ...
+}
+
+When cdns,num-lanes is omitted on a Torrent child node, Torrent
+configures 4 lanes while phy-j721e-wiz leaves wiz->lane_phy_type[1..3]
+as PHY_NONE.  wiz_mode_select() and wiz_phy_reset_deassert() then skip
+or misconfigure lanes 1..3, breaking multi-lane operation.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-phy-cadenc=
+e-torrent-ng-v4-0-5319a401a2e0@bootlin.com?part=3D4
