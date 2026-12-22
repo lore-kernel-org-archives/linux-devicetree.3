@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797978753;
-	b=x8VvBBS1g0Hdz0xCQ9OJ5fpODinefu8LxnWJy9JE/9v78+Q3zoY5KmTiO7Qxe2URDE+M
-	 tMjHzGbVkP9dkWM5d4Gp5wDrFdOLdyg2+V0Y+OF1v2eeX2lNbqmIxmb7KASqFjIR+RhGj
-	 tyvml9yzIdnFizJFqNgErV8WE9g9oe7jeMCKurxOrEQAIAS2fJ0yASGvl84L1TLOiJ0wh
-	 VKYwotQpY0p7tp+7l0g4Ls3JVqIIKZtuGelVSgK+fNAXr8j1UTGanJEg2emI3zjf6m0/b
-	 1wJYVFr31nQxBT5xgYRu3LXPlV0DxckYmWJOctP8IaWwZKERu4XMI89/iHBGM7yCxpQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797978753;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QSWQFFCxlXO3xtd1ZEWpOLKSyVdLete0Cx0X5yQteqI=;
-	b=W6lFPBcXXHwLvB7Mw/UezbVUKz+gYtd0jA93CiWhWIlT29e6nwm9iJXS9jMtckxExZcs
-	 XyZ2IP0zE1T9xc0Vf83y4WC+9jAb4J+J7YXbfqSzW6d4YEX9ys65VuiBigIqxTtITLZOh
-	 ifniOEWXfT9zrxspNDoHF/wyfp9t4IPkaWRoNmkAFa6qOUiGcaM6nZw+pzGEeQXrd80a7
-	 PpzaMYqx6odSi3YHZsfMZz1lmHp9UPK6JHJUq+K0sd82EFexZXuVB+T8d/uuhPsla+U84
-	 85MmOx0L6XuIp5XzhAeKUkvhVr28sIyPwq1WizY1/x9/MObGGd1XmBkdT27arA7h3Jw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZCkyibvR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797979220;
+	b=NULh6cyYg/Jk1r7LOKIUdEgkMLLSUVOwQyGprT2tbmICgO0O24Jrvsts/0uVdH63HqdI
+	 X/ibeWgUclsvLXaNWN8FowRlASJWJZTIjgMd2fJNOtUMUHwj5IzgLnbQRtD1CItFeu7nS
+	 4sCh2qlkh1G0mGHqNY1lEpHBPaOjcxWwwL7zY1GFZT+n3FcRJix1E2N/AApDqMa8laikP
+	 hEurU6YPlyqkEYachEQaZubRUica4ABywRQmR7CJPKw3dQYJvhc/XIMohjbgGnNgI5XiP
+	 rff4Q5kDN5Nbycts9tB58nR4pYL6zBK0sedJTQgE6XbD5BiUC7HZCtWN+JZOxz3oiNQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797979220;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1Mj9oL9u4YBamK4h/XYGVtcO8ZMY+l4kdwWx2wOxEaY=;
+	b=kk67RTa1nTQ9Jq3kLRLDum9XOuPHrZzfPjkZShkkV/MN6o7AmY08jEkUp8fokeCnGrSf
+	 wPld3WX2MDA2y4plDKeKykcvd87wOfCCZz64wcrJa1cu98CSGkKKdOs5cPQhKlihWbUeM
+	 wHpY/HFh+G2SMQj9U1XEe0L+JG87tobnhC1A1XqLhj6KphVmJSmSRZdI2B8KuAwfAWehk
+	 y4XLVu9UQLfwkMxbhfEni9iCzndtn5eQTKn+g+NLt3aPAHvfQ7ozE9DEPcCU1JjVwq6Y5
+	 LF1VIq8PYNuqRFA9HDfqY/zSromnrxDm40mhyp/Hf2ULcRzHfyPOVW7pWAltNmeEjyw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6xo3PRu;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47432606A68C;
-	Tue, 22 Dec 2026 22:32:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A2A1606A333
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 22:40:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZCkyibvR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797978752;
-	b=vAqe0CfDOp5qMYLgzL74XNPIQ6fxOMZwb4PTKW0YafYTZrDf0orTBWnCmLp6vGNNui72
-	 5pj/8oEqr3ycOOChPH1MxEvj+EVrg583lwLcSB68jK49q+cashl5M6CxQygWIJ6C+CGwi
-	 o+4/b6f+24c9/L1WvyL7qtivfU1uoteIbCvajeqDcrHQmtVSMLYUqe/i5+4xRFv/7OpDf
-	 QYj6jsfHfZt/1+sG3/D5UL7k9h/gqZfbCOsI9SjerRIubfItYbx2sL1Coh1BWqEUmm15o
-	 NxBVPYZ3Q3dxeEZqT9sct7d1F0N7wNP4x/qvh273nbu1wK9ncQSNM5Uq2gQw90d6s4w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797978752;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QSWQFFCxlXO3xtd1ZEWpOLKSyVdLete0Cx0X5yQteqI=;
-	b=cfJexT7bBuR/skdB3d8gTO3y/f8pEDfjmNeVLqVSg4xx/69wNBsqAd7nxXnTAZNj6AW2
-	 ywopeTJmmrrdKknMYVWveU/uqyMasZdS7ydLsb/DUfxmdhceGSRBvQECaNHro/BSXEBdZ
-	 7bu4CnAi2fsu4nSfT62Fuq5OQOR2snLDl29qRgqnP4wti0lWOFxmx9roKSf6fPvcFMrFK
-	 xvyIgeI9mYfMNqkjvyli/FN73LKXYfblPK4yiJRvDny7QJDouJPfDtwFhNBYn0QxNoUtJ
-	 F2bDCS6fDEIHbLzw7vBLfJYVtTq/1QyFEPVKFH49sXSHy0D/fe1b4CbZ3p/dG+bbPSw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B0F9D1F00AC4;
-	Tue, 22 Dec 2026 22:32:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6xo3PRu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03E511F000D9;
+	Tue, 22 Dec 2026 22:40:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797978752;
-	bh=QSWQFFCxlXO3xtd1ZEWpOLKSyVdLete0Cx0X5yQteqI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZCkyibvRa0qDv3RnCa35SAM6LD++E+uZa9D7tt9jkvAbdmmyxZ1ogLsywwQQbKwiu
-	 F2vpwqJqHOQbGI3fbGVQQsKqJplFFayvYkA7xBCtt74k6K99NV93Lf8NiHzJUMJuy5
-	 pegixb3HTGcD7TirYH3mAbTtBkwDprrLmQQnfrMDioZjruQv4utZtTXQputQJAiQ3d
-	 0j7nKJGe7HDU4yHXjrcaVQ3NIpQxp9s/1/nQqXFzlPgw5d8uy0CK8Zi0INZxU3V6c2
-	 r9PmVWaw0xv0M7smNI5IFfxPYXyRatrBOz5YiSbNAoqTFa3RV5n33UfjZIw/7AQ/8i
-	 tSisyehB7rnfg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3669256BC3;
-	Tue, 22 Dec 2026 22:32:31 +0000 (UTC)
-From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Tue, 22 Dec 2026 23:29:55 +0100
-Subject: [PATCH RFT 6/7] arm64: dts: amlogic: gxbb: add VPU clocks
+	s=k20260515; t=1797979220;
+	bh=1Mj9oL9u4YBamK4h/XYGVtcO8ZMY+l4kdwWx2wOxEaY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=U6xo3PRufuteIrGrxT0xFfkeTpHceAqih9eIE42cRQnvszu/b27h/glEJS+GPJxo6
+	 KnvQFx5wVCFAyBKMZjS1bxcn1wkbxyIvXXHuFwpG2siBudKQ0pY7GS1Y8WwgNreunj
+	 uXasXHzxU69fSRQPCnC05NJnUgaqMWZ0aAWcbMtOWwoekU/AM/e0feUGT3SBIZaQAZ
+	 66cmrMT8ST92BCn5ctb9hTC/HcWR3UDikEwExNj/iL7bt3hc3siJPjeTcL27w9gsjA
+	 EgClxIuRLM7mVXuoPlAh+xnB1t97aMG1bL+pkvJ324gbROj9k5p191d/69WfGvXh2z
+	 xgouzjcwwBXxg==
+Message-ID: <sashiko-outbox-285114@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFT 5/7] arm64: dts: amlogic: g12: add VPU clocks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261222-aml-drm-to-ccf-v1-5-da0a6effd5ab@aliel.fr>
+References: <20261222-aml-drm-to-ccf-v1-0-da0a6effd5ab@aliel.fr>
+ <20261222-aml-drm-to-ccf-v1-5-da0a6effd5ab@aliel.fr>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,84 +60,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-aml-drm-to-ccf-v1-6-da0a6effd5ab@aliel.fr>
-References: <20261222-aml-drm-to-ccf-v1-0-da0a6effd5ab@aliel.fr>
-In-Reply-To: <20261222-aml-drm-to-ccf-v1-0-da0a6effd5ab@aliel.fr>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Lucas Tanure <tanure@linux.com>, dri-devel@lists.freedesktop.org, 
- linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Ronald Claveau <linux-kernel-dev@aliel.fr>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1768;
- i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=DJ/VJ4ml3kF1KSnsA1FSg7lCqBxb/6Xs1cNcf66GdMY=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bWr6p5iWelTCbv35nAf3JKlM/Egoe5vQ88rxs18Cd4f
- Dp2kCeio5SFQYyLQVZMkaV/ruWJd5ePnvm6Rz0FZg4rE8gQBi5OAZjINDWGv5Ju8+2Pra0vuM+j
- b9O53NsiPWvTvyXvvrQFzhRx07mXt4WRYWLrXanIkh9pVYlKc3rcV2iVa204q/wl593s4Nsvv20
- /yAoA
-X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
- fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
-X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
- auth_id=744
-X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Reply-To: linux-kernel-dev@aliel.fr
-Content-Transfer-Encoding: 7bit
+Date: Tue, 22 Dec 2026 22:40:19 +0000
 
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] arm64: dts: amlogic: vpu CLKID_VCLK2_SEL parent conflicts with
+  mipi_dsi
+--
 
-Describe the video clocks the VPU driver configures through the common
-clock framework: the HDMI PLL chain, vid_pll, the VCLK/VCLK2 dividers
-and the ENCI/ENCP/VDAC/HDMI-TX muxes and gates.
+commit 880fb872c6556ad40497aeede4a31e398bfe9214
+Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
----
- arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+arm64: dts: amlogic: g12: add VPU clocks
 
-diff --git a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi b/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
-index 5c2fe9dc4f80..86d201ace240 100644
---- a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
-@@ -895,6 +895,28 @@ &uart_C {
- 
- &vpu {
- 	compatible = "amlogic,meson-gxbb-vpu", "amlogic,meson-gx-vpu";
-+	clocks = <&clkc CLKID_HDMI_PLL_DCO>, <&clkc CLKID_HDMI_PLL_OD>, <&clkc CLKID_HDMI_PLL_OD2>,
-+		 <&clkc CLKID_HDMI_PLL>,
-+		 <&clkc CLKID_VID_PLL_DIV>, <&clkc CLKID_VID_PLL>,
-+		 <&clkc CLKID_VCLK_DIV>, <&clkc CLKID_VCLK2_DIV>,
-+		 <&clkc CLKID_VCLK_DIV1>, <&clkc CLKID_VCLK2_DIV1>,
-+		 <&clkc CLKID_CTS_ENCI_SEL>,
-+		 <&clkc CLKID_CTS_ENCI>, <&clkc CLKID_CTS_ENCP>, <&clkc CLKID_CTS_VDAC>,
-+		 <&clkc CLKID_HDMI_TX>,
-+		 <&clkc CLKID_VPU_INTR>;
-+	clock-names = "hdmi_pll_dco", "hdmi_pll_od", "hdmi_pll_od2",
-+		      "hdmi_pll",
-+		      "vid_pll_div", "vid_pll",
-+		      "vclk_div", "vclk2_div",
-+		      "vclk_div1", "vclk2_div1",
-+		      "cts_enci_sel",
-+		      "cts_enci", "cts_encp", "cts_vdac",
-+		      "hdmi_tx",
-+		      "vsync";
-+	assigned-clocks = <&clkc CLKID_VCLK_SEL>, <&clkc CLKID_VCLK2_SEL>,
-+			  <&clkc CLKID_CTS_VDAC_SEL>;
-+	assigned-clock-parents = <&clkc CLKID_VID_PLL>, <&clkc CLKID_VID_PLL>,
-+				 <&clkc CLKID_VCLK2_DIV1>;
- 	power-domains = <&pwrc PWRC_GXBB_VPU_ID>;
- };
- 
+This commit adds the video clocks and default clock parent assignments to
+the VPU node in meson-g12-common.dtsi for G12A, G12B and SM1 SoCs.
 
--- 
-2.56.1
+> diff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm=
+64/boot/dts/amlogic/meson-g12-common.dtsi
+> index 3135566df8803..ad6bb5d9e0522 100644
+> --- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
+> +++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
+> @@ -2172,6 +2172,30 @@ vpu: vpu@ff900000 {
+[ ... ]
+> +			assigned-clocks =3D <&clkc CLKID_VCLK_SEL>, <&clkc CLKID_VCLK2_SEL>,
+> +					  <&clkc CLKID_CTS_VDAC_SEL>;
+> +			assigned-clock-parents =3D <&clkc CLKID_VID_PLL>, <&clkc CLKID_VID_PL=
+L>,
+> +						 <&clkc CLKID_VCLK2_DIV1>;
 
+[Severity: High]
+Does assigning CLKID_VCLK2_SEL to CLKID_VID_PLL here conflict with the
+mipi_dsi (dsi@7000) node in the same file, which assigns CLKID_VCLK2_SEL
+to CLKID_GP0_PLL?
 
+platform_probe() runs of_clk_set_defaults() on every probe and deferred
+probe retry, so whichever of vpu or mipi_dsi probes last overwrites
+CLKID_VCLK2_SEL.  On DSI boards like meson-g12b-bananapi-cm4-mnt-reform2.dt=
+s,
+vpu can defer until after mipi_dsi has probed and enabled px_clk.
+
+Because g12a_vclk2_sel sets CLK_SET_RATE_NO_REPARENT and omits
+CLK_SET_PARENT_GATE, vpu probing last reparents the active mux to
+CLKID_VID_PLL.  dw_mipi_dsi_phy_init() later calls clk_set_rate() on
+px_clk without reparenting it back, breaking MIPI-DSI output.
+
+Conversely, if mipi_dsi probes last, meson_venci_cvbs_clock_config() does
+not reparent vclk2_sel back to vid_pll, breaking CVBS clocking.  Should
+vclk2_sel be reparented at runtime by the active display pipeline instead?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-aml-drm-to=
+-ccf-v1-0-da0a6effd5ab@aliel.fr?part=3D5
