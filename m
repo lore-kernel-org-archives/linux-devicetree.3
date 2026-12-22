@@ -1,57 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975821;
-	b=sNx+EUhPopO7YWcRfuGAKP/ScACg2k8L9lTKmjY/+Dn11U0RkE3Y0qvXwyRTX6PMJX1K
-	 ApI6Vrws8cP/lMeKObWfCn2VsXoKE9ys+k9cgqk6sICWqUfsNBQe5NaBWZ6/9FB2bDYFM
-	 0uU+MgH92PP0PneItrOQWfh5jLxtyFQyLCEYmVQS6PVHBCkJfAKSHnvEXWKuKvSvrWDGk
-	 1UPUOgV4fRoKM2BclyY4pCqRX4vJvTVVxF+Rf3zV/IYKLINkFRdySEd0fXzjauAs4jSI6
-	 hmTBVY7F613XimyVQlQPUuHRS/nnIYJ3ivorXPuQfd2DTNn//Q0sfSlxHczjWYai9MQ==
+	t=1797975985;
+	b=uNfTxyfa035X8YQwfJS60qZrK+iYdbQaJLZv2NBGdlqgRt6g6Oq2cC6E3yLPfwUTbwwi
+	 qC41/8mnzU43HgqwB2uOb00oXvPj0jVtJwC5Xx/5R1ej/2F47uWiygtYMsJ69yF3/NvOP
+	 kRCKbgEBSvkrHlXrTKE11N/5eWgZ4YMcyqJh/wmdfFx9sqF8VERpqcHJkQd02mUIuFS1H
+	 Yn4Hg07XP5LSs6aKa9uuTf648xn1kA11Y10si+fM7EeWC/Toc7NbJ1Z1qaGd0yw/P+xsg
+	 AokPCaFI6i342bzyKkea0/3KWOAFARYc1a17jAWIXrfLk16rkWtVF86NS9UlacHkQ6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975821;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lu3yqqQX0YruK3kWfPpNFzae1IUWvimekef5uaXhYGU=;
-	b=2eXMDYuSbwXdvxun5nZRiU4NERcufTTvWAKkZFLADhDl/xsq313vwLUwghLnj3lDc2Yi
-	 g6QY4ez+nTN/+oc5fzZpcNFR78B9VpLFYHa+PNCR9MyMKkUMZpr6XbFKOymYebLm1HgmD
-	 9KBWGU20K3O05cy5biDcvq4NXF+T+6UxLyQ+6m4bByJ8+7eNoN2iipSnJCXdaTUy5jVqi
-	 p4FaYrPzXbdh0FRXzNetupk/3zZvEVMFASJ9HbNUeeNKlpwlpfnVq5RcMwGSqfY32x9BD
-	 pUjNp6EsA0TTUAhwTNaKgkxg0nnnwVInoR+o8L4zDLC5iD8loaYHm5aEbGYBIecjhYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975985;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=KWwg9mVy9mKuerprlfZbPdr36G/wXsOrUQZTjUb3098=;
+	b=EbySnRsYNw/Dd3icgf3OL1X1QNoA9Dpodcc6ZSh6h9wMWyDQMkDtgO9Kr2iY8AmrUrYE
+	 D7/EnpQqsbd+p/ocs6mooFyynAC9s+1GisMsxsbMXy8rHuiIxnOoI1QMUXU3Jb3/cKhrV
+	 ujDyeCSVOfECD5WVpwDTa/LQiBRy7wwxa+BFWGC7n+tUfZKPj7K7jfUDcuw7jfKAJPhWG
+	 8vfSPVETkM0FmKAP3IkTqQuFJYDRu3oN/eUkDanl+hvEJbDPa6eFMnCnz8PWImEI3fAlc
+	 wOzqCmSOnrmkESv4G90eT7U+KmuR93N0dTXazwzfXM+l2hXs1hst7ppb7GoAkaIFsgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S53saDTy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=OEcCOJzS;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6F6606A31A
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 21:43:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E7C606A31A;
+	Tue, 22 Dec 2026 21:46:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57E7C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S53saDTy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC0C1F000D9;
-	Tue, 22 Dec 2026 21:43:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797975820;
-	bh=lu3yqqQX0YruK3kWfPpNFzae1IUWvimekef5uaXhYGU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S53saDTyi+B2DPLlIzA6+qGSFUzQNhtSdrZU9c0b+PdWsBdyFfJi+FmTXCGobDFU8
-	 ZX4HsYvCftCAmXGjsyxikyQrgVxilNIdUQrNPOXBHulaAam8XBsankiTXwcQm+mkyQ
-	 rcbJ37tJmuAijcQcNkdt5RyunJgQcWMoedQRFNj1JYEaaF+vjtY2I9sa4GYt0hti3B
-	 13ueAqzJzkSe4r8jK+n3X58v+mw7sudIQCkCgxkuU1CdGqHaGu5HpyR05b42azFdQN
-	 mHGPNF8vQAdE36/bpQOlaua0Qy4rf1q/26Vo0pOFIHXzXSZ8OavYjfdxHDpD1aY1ko
-	 nCIfK0DobP3UQ==
-Message-ID: <sashiko-outbox-285060@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH ath-next 2/2] wifi: ath11k: support calibration data
- from NVMEM
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Julius Bairaktaris" <julius@bairaktaris.de>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222212954.1594349-3-julius@bairaktaris.de>
-References: <20261222212954.1594349-1-julius@bairaktaris.de>
- <20261222212954.1594349-3-julius@bairaktaris.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=OEcCOJzS
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=KWwg9mVy9mKuerprlfZbPdr36G/wXsOrUQZTjUb3098=; b=OEcCOJzSARRnFFU5vtOQzKxtyM
+	u9j32qXN9fz4MaGtN8TeO1uJCVWZlLnegirdnAAUXzue8hppE15c0XmNHkD85H4F0ZwxijeOlDLrD
+	JTSDtpDz3cdTj5LbjD3Blpvvr+6Lo+M2n9W3FVF/ycZ333bBIMPpaJlcnSIHrVNKSXCI=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xg7gL-006de2-Mp; Tue, 22 Dec 2026 22:46:05 +0100
+Date: Tue, 22 Dec 2026 22:46:05 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Michal Gorlas <michal.gorlas@9elements.com>
+Cc: netdev-bot+sashiko@kernel.org, verdun@hpe.com, nick.hawkins@hpe.com,
+	p.zabel@pengutronix.de, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	hkallweit1@gmail.com, ratbert@faraday-tech.com,
+	marcello.bauer@9elements.com, linux@armlinux.org.uk,
+	tan.siewert@9elements.com, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	georg.hackel@9elements.com
+Subject: Re: [PATCH net-next v4 4/6] dt-bindings: net: add HPE GXP UMAC
+ Ethernet controller
+Message-ID: <d47172c8-6f0d-4c63-9c08-65e42ec20eae@lunn.ch>
+References: <20261217-umac-v4-4-5b09ed224277@9elements.com>
+ <179787964602.3147.1865819792049186051@kernel.org>
+ <DNQS97RVBW38.2T8Y0GJN7PB7Q@9elements.com>
+ <e10fb559-4ef5-43d2-a1c4-c69caa7fe58e@lunn.ch>
+ <DNRDFFK56LWU.3USPL92JU0SUK@9elements.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,146 +73,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 21:43:40 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNRDFFK56LWU.3USPL92JU0SUK@9elements.com>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] wifi: ath11k: ath11k_qmi_get_caldata_nvmem() upper bound
-  ignores cal_offset
-- [Medium] wifi: ath11k: async nvmem_cell_get() in QMI swallows
-  -EPROBE_DEFER
-- [Medium] wifi: ath11k: repeated high-order kzalloc via
-  nvmem_cell_read() on FW restart
-- [Low] wifi: ath11k: ath11k_qmi_get_caldata_nvmem() accepts zero-length
-  cell
---
+> The MDIO as independent dev was how HPE's fork modelled these. Tho, the
+> reset line that is used for the umac also covers MDIO buses, thus I modelled
+> them as child nodes of UMAC.
 
-commit 53a1a793b02bc4604dc9c05f2ebf9f0ac23f566f
-Author: Robert Marko <robimarko@gmail.com>
+So it is not clear one way or the another. But a shared reset line is
+always a bad idea, and often forces you to make two otherwise
+independent blocks of hardware one logical device.
 
-wifi: ath11k: support calibration data from NVMEM
+[You should go talk to the hardware design crew and get it fixed for
+the next generation of the hardware.]
 
-This commit adds support for reading ath11k calibration data from a
-Device Tree NVMEM cell named "calibration" in ath11k_qmi_load_bdf_qmi(),
-falling back to the existing calibration files if the cell cannot be
-read.
+> What I *believe* could silence the LLM is to allow
+> the nsci block to yield only the MDIO bus. Not sure if its good idea (my gut
+> tells me its kinda dirty). Do you think it makes sense? Or leaving it as is
+> woudl be fine with you?
 
-> diff --git a/drivers/net/wireless/ath/ath11k/qmi.c b/drivers/net/wireless=
-/ath/ath11k/qmi.c
-> index 7dc07339b9579..a7325fc6782c0 100644
-> --- a/drivers/net/wireless/ath/ath11k/qmi.c
-> +++ b/drivers/net/wireless/ath/ath11k/qmi.c
+I would leave it as it is. As i said, there are other SoCs out there
+with one MAC providing a shared MDIO bus for two MACs. They do tend to
+be symmetrical, both MACs offer the same features, so if you ever only
+need one, you pick the one with the MDIO bus. I would leave it to the
+poor sole who has to support a board with the wrong MAC in uses.
 
-[ ... ]
+[I would also again go talk to the hardware design crew, tell them to
+stop penny pinching gates and make the two MACs identical in the next
+generation. The saved software NRE will probably be cheaper than the
+grains of sand needed for the silicon.]
 
-> @@ -2410,14 +2411,45 @@ static int ath11k_qmi_load_file_target_mem(struct=
- ath11k_base *ab,
->  	return ret;
->  }
-> =20
-> +static int ath11k_qmi_get_caldata_nvmem(struct ath11k_base *ab,
-> +					void **data, u32 *len)
-> +{
-> +	struct nvmem_cell *cell;
-> +	size_t cell_len;
-> +	void *buf;
-> +
-> +	cell =3D nvmem_cell_get(ab->dev, "calibration");
-> +	if (IS_ERR(cell))
-> +		return PTR_ERR(cell);
-> +
-> +	buf =3D nvmem_cell_read(cell, &cell_len);
-> +	nvmem_cell_put(cell);
-> +	if (IS_ERR(buf))
-> +		return PTR_ERR(buf);
+> > however extend the commit message, to try to give it more information,
+> > to avoid the comments. It is just a tool, so don't get
+> 
+> Sure, I just didnt want to make the commit msg overly verbose. 
 
-[Severity: Medium]
-Can calling nvmem_cell_read() on every firmware boot and crash recovery
-fail under memory fragmentation?
+We have an interesting problem here. LLM generated commit messages
+tend to be way too verbose for a human and we ask for them to be
+shorter. Human written ones are sometimes too short, missing important
+details answering questions human reviewers have. And if the commit
+message is to keep an LLM happy, they often need to be more verbose
+due to the lack of context between reviews.
 
-nvmem_cell_read() allocates the entire cell with kzalloc(), unlike the
-firmware-loader path which uses vmalloc().  For typical 64-128 KiB ath11k
-calibration cells, that is an order-4 to order-5 contiguous allocation
-above PAGE_ALLOC_COSTLY_ORDER.
+The happy balance is hard to find.
 
-During a runtime firmware restart on a fragmented system, that allocation
-can stall in compaction or return -ENOMEM, falling through to missing
-calibration files and leaving the device stuck in ATH11K_FLAG_QMI_FAIL.
-Caching the calibration data once during probe would avoid repeated
-high-order allocations on restart.
-
-> +
-> +	if (cell_len > ab->hw_params.fw.board_size) {
-> +		ath11k_warn(ab,
-> +			    "invalid calibration data length in nvmem-cell 'calibration': %zu=
- > %zu\n",
-> +			    cell_len, ab->hw_params.fw.board_size);
-> +		kfree(buf);
-> +		return -EMSGSIZE;
-> +	}
-
-[Severity: High]
-Does this upper bound allow an out-of-bounds MMIO write on fixed_bdf_addr
-targets?
-
-On targets such as IPQ8074 (board_size 256 KiB, cal_offset 128 KiB),
-ath11k_qmi_load_file_target_mem() maps only board_size bytes with
-ioremap(), adds cal_offset to bdf_addr for ATH11K_QMI_FILE_TYPE_CALDATA,
-and copies len bytes with memcpy_toio().
-
-Any calibration cell larger than board_size - cal_offset (for example, a
-256 KiB ART partition) passes this check and writes past the end of the
-ioremap() window, triggering a page fault or corrupting adjacent memory.
-
-> +
-> +	*data =3D buf;
-> +	*len =3D cell_len;
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should this also reject a zero-length NVMEM cell?
-
-For an empty DT cell, nvmem_cell_read() returns ZERO_SIZE_PTR with
-cell_len =3D=3D 0, which passes IS_ERR() and bypasses the calibration file
-fallback.  ath11k_qmi_load_file_target_mem() then skips its
-while (remaining) loop and returns 0 without sending any QMI request.
-
-[ ... ]
-
-> @@ -2461,6 +2493,15 @@ static int ath11k_qmi_load_bdf_qmi(struct ath11k_b=
-ase *ab,
->  		fw_size =3D ATH11K_QMI_MAX_BDF_FILE_NAME_SIZE;
->  	} else {
->  		file_type =3D ATH11K_QMI_FILE_TYPE_CALDATA;
-> +		ret =3D ath11k_qmi_get_caldata_nvmem(ab, &caldata, &fw_size);
-> +		if (!ret) {
-> +			tmp =3D caldata;
-> +			goto load_caldata;
-> +		}
-> +
-> +		ath11k_dbg(ab, ATH11K_DBG_QMI,
-> +			   "failed to load calibration data from nvmem-cell: %d, try file nex=
-t\n",
-> +			   ret);
-
-[Severity: Medium]
-Can -EPROBE_DEFER from nvmem_cell_get() permanently break boot here?
-
-ath11k_qmi_load_bdf_qmi() runs asynchronously from
-ath11k_qmi_driver_event_work() after probe() has already returned 0, and
-any error from ath11k_qmi_get_caldata_nvmem() falls through to the
-calibration file lookup.
-
-If an NVMEM provider or layout driver has not yet populated the cell,
-of_nvmem_cell_get() returns -EPROBE_DEFER.  On a board without userspace
-calibration files, the file fallback fails with -ENOENT and
-ath11k_qmi_driver_event_work() permanently sets ATH11K_FLAG_QMI_FAIL.
-
-Acquiring or reading the calibration cell synchronously during probe()
-would allow -EPROBE_DEFER to propagate to the driver core.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222212954.1594=
-349-1-julius@bairaktaris.de?part=3D2
+    Andrew
