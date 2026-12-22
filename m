@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797967676;
-	b=5VNyWFkIhB+GgIfuBifnV2IHJOffTSR+e1lN74RZOx+gbAeQaQDUjB5I/cUxXxAGQX2g
-	 r5eU575rnHyL1Nch1FMDYHuZCXlmPVmBAtL5rM2yDRt5RsAC0SQboR/YafE8H6LkP6tCv
-	 3qk+5XY4mNmFnQpl9yrrsgKMjiflFIu3zwjVqlXnjb2cgr7DbFowQpQ4YoYwey3G3hx0n
-	 vS4rojLqSPRxoFrXZN/aruBMwyeJTIzr11I1YuwPAhxBNAU8J2qMt2fDSqvaeir1Fg5yB
-	 w3pW7/3WoW/DmmmyPADbBI5iH/KKdfZ9ZkzJyHh62f//fDIfpFv467zCzSnccCII1QA==
+	t=1797967900;
+	b=LUiAbsoZO35Y/AhgB18Spv+HONeero4qDm6W8hQy7aJWCL7T7IhH6Hp7uodKGCLuBr+b
+	 mTyEXJgH+noMBQPMgSG0DtFmFJstpnkBnLw+cB9kcqXYdJG9wK6k0XOpsROnr1riQbKa9
+	 dQe0od/XDIdXPFjOM4MgK2x+Ca70bC1n79FDUy6EZgC9vW2ZlyN93ubJHr4cEPKMzH7/B
+	 Hlac22dRRZfHa1QjM5AWtfYes/kZJejc9Ti8Y89aw7/YsyIn5BjtrNGnjLii6x5EbaCmE
+	 /4cElhD/tT1IyvMHSVgo1hc0AD+p5g7IWwBkP2wyIkamnfLB//c6pw3AGt2xA4sfoGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797967676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797967900;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Is2UJT9jLZYrf39H+lOap6SJycpak3z9eJxQNZtVYGI=;
-	b=jWugLYf+wjE9SjScuNqM7CYmr0N6ARBdPjgyX/tGvycvXRwcT69ZrmEUsRy7xxc9mgU3
-	 tQl3YmgQGWGfFoACIrFvvfdhWjM9hBQ2TwD7dKqG5SPw52St/dZcyY6c6MI236cQ+FGKt
-	 +bA4dtx27UIEzKHKtFuzg6zjeJSaW/h81ksH4bTEF1ro1VzVOSWGF2EG5jkoZBLJm7dAp
-	 3iamBCU5cGD9k0nEqn+6Tlf0mhMo+6JzDHkQXfuzODqN9cEQkZFqqQEcu9TCjH4QROvaZ
-	 OUIYaeg1U0Ymzmsn3pPSPrmsRERhsvUPJdaZFtRNCMumixRyLSMWm2cXkdANiSiUFHA==
+	bh=kbKuQ3ND0m905Vck5p9HzW4669iebP82F3/5xlAPsn0=;
+	b=yxNBAtSvPqEwODqV2ek9MQsGjgS608I/R1vtsal2fAbdfc11kccfdzs0YSmvTCEKdJEx
+	 6ffzPnTEVz4u15EBwaYo+S15Vz1VZ8SThfiGio4Jw0FqalzKRto9gHQKBxlzd6E3+8dCc
+	 GZZ2Tk41rJiiaALQWRfC+P1nyaoBtOwKHV4HxRvmOwtmlqxCboT1fLw5NFPqAupuHmHp4
+	 3y1HdenmKeegV5DU06+tw6+5F3u4kn6TR0P4nJ4iBMrAK8T2k0vT4P8K+defKvjJ4EQly
+	 cchO1RUE4bUXnL1oHvq07VImlGYk9FAcnajCKwHe9Swb+8yuiYJKN70SIwCG+19wDkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cv3OYpXa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBTdA2rM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99EF9606A333;
-	Tue, 22 Dec 2026 19:27:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCC4606A31A;
+	Tue, 22 Dec 2026 19:31:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cv3OYpXa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F7211F000D9;
-	Tue, 22 Dec 2026 19:27:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBTdA2rM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF61A1F000D9;
+	Tue, 22 Dec 2026 19:31:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797967676;
-	bh=Is2UJT9jLZYrf39H+lOap6SJycpak3z9eJxQNZtVYGI=;
+	s=k20260515; t=1797967900;
+	bh=kbKuQ3ND0m905Vck5p9HzW4669iebP82F3/5xlAPsn0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Cv3OYpXavm3U08iGOz3VSXeTRiujyo7iY0fzlYaSJGICdEZRfg8HJkrt7E0MdJ2db
-	 I8MW0NZ4SWCsN8u/QfmnIw6u6H1FXSTnTb065s5BvAWNVM1mNrzBj1BvRFZagXDtme
-	 Pp8pLbiWjl2D9pH//pWRhPmx8Ui/bS7umQodlFQpWqwIepVROEc0b5tshkMlnbMcIF
-	 iyPVa4n2aKiOWOLxNKeHZnwAWNkLIXoulwn3z3bUN1JriqTP0wxIEXLiAdiDD7jw/f
-	 FAF3S1ALIvHgXjNvoVHxBwJrASMQ+fizfDTzRgOUV4NskIJH3hdAFQtX116XMXpnoo
-	 hCWkzgypItwQQ==
-Message-ID: <sashiko-outbox-284881@kernel.org>
+	b=mBTdA2rMbdIufm5PiTDY6mWqghZqw+eJE6hWyeeevsdA7F+fbTTLvIOZSfMJEBloP
+	 lTt25DQJIKn8boSPgDMg03fOtWoX0uSdy9plcV0+dqd81BdlB8ZlbXLNNbBMsRBFic
+	 5oJKEgxF71m7vjFLBbHUEN5+dTY3bPfMaEy1U5+9JyuoPzfRfiwXqhEK2GNyGnLxY1
+	 W7lUGyK9lyFQurMYrfe6lpRY7syqMLqvoGann57j8JCaUiDRxcEfgT9ZY4uaBcgeJS
+	 3ryLDxZdr6HTpkIUycQlBc3fHEt2aXVQxZtikNfh6fWFjfkpKcKfYjGrZR0BJ0MOGN
+	 IW+E2lesBM5lQ==
+Message-ID: <sashiko-outbox-284883@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/6] cpufreq: qcom: attach IPQ8074 CPUs to CPRv4
- domain
+Subject: Re: [PATCH v2 6/6] arm64: dts: qcom: ipq8074: add APSS CPRv4 and
+ OPPs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Robert Marko" <robimarko@gmail.com>, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222191825.1086039-4-robimarko@gmail.com>
+In-Reply-To: <20261222191825.1086039-7-robimarko@gmail.com>
 References: <20261222191825.1086039-1-robimarko@gmail.com>
- <20261222191825.1086039-4-robimarko@gmail.com>
+ <20261222191825.1086039-7-robimarko@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,51 +61,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 19:27:55 +0000
+Date: Tue, 22 Dec 2026 19:31:39 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] cpufreq: qcom: mandatory cpr pd_names breaks IPQ8074
-  qcom_cpufreq_probe()
+- [Low] arm64: dts: qcom: ipq8074: hardcode external PMIC &s3 supply in
+  SoC dtsi
 --
 
-commit 634f7e7aa541396abf0ad373540fd63f01210aff
+commit 3dd2ee20168c5ca1835ab7de966706254e7b5bc3
 Author: Robert Marko <robimarko@gmail.com>
 
-cpufreq: qcom: attach IPQ8074 CPUs to CPRv4 domain
+arm64: dts: qcom: ipq8074: add APSS CPRv4 and OPPs
 
-This commit adds the "cpr" power domain name to match_data_ipq8074 so
-that qcom_cpufreq_probe() attaches the CPR power domain when setting up
-IPQ8074 CPU OPPs.
+This commit adds the APSS CPRv4 power controller node, CPR and CPU OPP
+tables, and connects the four Cortex-A53 CPUs to the APSS clock and CPR
+power domain in ipq8074.dtsi.
 
-> diff --git a/drivers/cpufreq/qcom-cpufreq-nvmem.c b/drivers/cpufreq/qcom-=
-cpufreq-nvmem.c
-> index 3f933a4345262..74abb3f47081a 100644
-> --- a/drivers/cpufreq/qcom-cpufreq-nvmem.c
-> +++ b/drivers/cpufreq/qcom-cpufreq-nvmem.c
-> @@ -471,6 +471,8 @@ static const struct qcom_cpufreq_match_data match_dat=
-a_ipq8064 =3D {
+> diff --git a/arch/arm64/boot/dts/qcom/ipq8074.dtsi b/arch/arm64/boot/dts/=
+qcom/ipq8074.dtsi
+> index d3ac8a6e34935..e240a223b3dcf 100644
+> --- a/arch/arm64/boot/dts/qcom/ipq8074.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/ipq8074.dtsi
+
+[ ... ]
+
+> @@ -848,6 +946,44 @@ watchdog: watchdog@b017000 {
+>  			timeout-sec =3D <30>;
+>  		};
 > =20
->  static const struct qcom_cpufreq_match_data match_data_ipq8074 =3D {
->  	.get_version =3D qcom_cpufreq_ipq8074_name_version,
-> +	.pd_names =3D (const char *[]) { "cpr" },
-> +	.num_pd_names =3D 1,
->  };
+> +		apc_cpr: power-controller@b018000 {
+> +			compatible =3D "qcom,ipq8074-cpr4";
+> +			reg =3D <0x0b018000 0x4000>;
+> +			interrupts =3D <GIC_SPI 15 IRQ_TYPE_EDGE_RISING>;
+> +			clocks =3D <&xo>;
+> +			vdd-supply =3D <&s3>;
 
-[Severity: Medium]
-Can setting pd_names unconditionally on match_data_ipq8074 break
-qcom_cpufreq_probe() on existing IPQ8074 DTBs?
+[Severity: Low]
+Should the SoC-level ipq8074.dtsi reference &s3 directly?
 
-When pd_names is set, qcom_cpufreq_probe() calls
-dev_pm_domain_attach_list() and fails probe on any error.  If the CPU
-nodes lack power-domain-names =3D "cpr", genpd_dev_pm_attach_by_name()
-returns NULL and dev_pm_domain_attach_list() turns that into -ENODEV.
+The s3 label is only defined in pmp8074.dtsi under &spmi_bus, which itself
+depends on ipq8074.dtsi.  Any board DTS that includes ipq8074.dtsi without
+pmp8074.dtsi will fail dtc compilation with an unresolved &s3 phandle, and
+a board defining its own s3 label would silently misbind the CPU supply.
 
-Because qcom,ipq8074 is blocklisted in cpufreq-dt-platdev.c, a failed
-probe leaves IPQ8074 without CPU frequency scaling.  Checking whether
-the CPU DT node declares power-domains before requiring attachment would
-preserve backwards compatibility while still propagating -EPROBE_DEFER.
+Leaving apc_cpr disabled without vdd-supply in ipq8074.dtsi and wiring
+vdd-supply =3D <&s3> in pmp8074.dtsi or the board DTS files (as done in
+ipq8074-hk01.dts and ipq6018-mp5496.dtsi) would keep ipq8074.dtsi
+self-contained.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222191825.1086=
-039-1-robimarko@gmail.com?part=3D3
+039-1-robimarko@gmail.com?part=3D6
