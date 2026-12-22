@@ -1,90 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938939;
-	b=l0ZDPhBgkeuof6wigEimQDTQz5HeV92nI4pMH/nFHD4pBn66Xw7uDSIsOCFx8t1ruh7g
-	 1+zZhRqHOtyuVPzJdO8ByPa9mln5ieYZZMYytPOGnwoM9USVZ8lAgFpYnLHhGtw+M7+hR
-	 XIGbx1bKwJIJtNGdQZ0vsATf1wBA8JPNeIUQsl4p3LHq7DgVZzXCoLYXNAf4bkav1rKbl
-	 531HEvoDEJkHx7AwkENLm/VqOQrx8MufwjCESc8ZDFmcwb4DU1x1A+FCX1x0m4jgDY/VV
-	 6flyHNNg9wz3SpWg/MYO7PichbZQhRVXAemoQ2nxlVHoyobvfy3hPNl+/7fjH1oxI3Q==
+	t=1797939066;
+	b=0aLVT0BoUXzMIQaU2gTfqI32CLDjriA+jUe+s2/y9UHSz7jqcHzCRbGgJshYL2F+oIHx
+	 TNcoUEouo7JEZh7RvnlyMxCiDQLHixaUhogRFdpauUmA/gvs6hLilZfQJPdhrQXZjXHka
+	 +qt4Cm79Zo9sU34JQx7Y80oxHjL/TUITtqrwJa4g4iIwY6x5XswHMfbC9X8KaTNthmNi3
+	 xDLAGNXza4xUfx9Z7pipS5E/T0vH0CeZSrs02IIQ94c/O1b0SmhSqtNuw92uUNRxLUKLi
+	 CYKC9b0SQI8qgYMFPClqym0AgZFqECkWXZrkPtmI+z9BbhXwqE0NoLRlJ9LC76eOp4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938939;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=SnjvgriRXtPhokfecSTUdhjWaX0IsU7dScJSg4Fy/WU=;
-	b=IUFdB7AuqxIHmLPLfwaaYAuzt8/jj+dGkalfEj4j401emun8DEmv/1/elJm/YlBDNgrM
-	 oh+63DgSad5vbMdLoOHZ2d6t6hzScDcAsnzzgj/JbZCftEAUb5iH+KPPBFLiWHMjdLU9H
-	 XpzTMkxfBiEnVeGk/afpujnG/GdzexF4+bsjhrGwvNOMRdMJlMXAIHYyMCSgMlXIgyv1I
-	 uZd5PjSswFWkX3d8r7YvevYAN/8mECBeSyJhLVlqK56wQstyQ67ulSDWPoDDY/Rpj3RTM
-	 v0p1E1h8ouXlwsBdp5lViwkIkPvDauSDeCndYG/MXcpiC9OoVdQ4JxgAvARR0yIchKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939066;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SsT8sLY1w7yQnqPguyFShodKwU3eS//8CUmtoiy8uRs=;
+	b=Sfpm5564skOEWIF0INGiRi35YsKH9MzazAjCAdCCz0WA6c37UsqCbaw4tHo8tM8BkcPb
+	 hZMC+7qBxvVEc1On8GK1ZxfmNudN9VYqd+ktSsd2+cfi+AkyQj0dsejNcT12tspWS2XlJ
+	 PitOaa6tjllJjimnnD90EgsH7KHwbcGyrfn5BQfDshqjtk4fhSQZduBeoYifmxIh1diVQ
+	 lBo4zHymwvElCF/jLg94XRxfALuDLOCljyNgYz/H7i79MZeS1IheLniVgElX7LzztdGS8
+	 ibvx1h2LHyPXDLkkaIBWdVcFg/Z9eCg/b7q5QV5JG5ZCENoSwV2p4uPPO/b95jXxpsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0M5uWEk8;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9ySLDs1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A2E060A2622
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 11:28:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A2E060A2622
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CAD3606A31A;
+	Tue, 22 Dec 2026 11:31:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0M5uWEk8
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4efa69d4cc1so447270f8f.0
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 03:28:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797938938; x=1798543738; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SnjvgriRXtPhokfecSTUdhjWaX0IsU7dScJSg4Fy/WU=;
-        b=0M5uWEk8kAJJ8ztMxgmFJxysh2MqhfjzDLGmlgjp0IAUfrPbyQq/YcgVTKlF3lYDxP
-         TYdmzBRnkY2VQn+7dTpyVlt/7KHTcBIgbQnx7wzOsbUMhrLSZMddgQBMzUsX9+EfeEaq
-         4vWrcBfa+DaFAh+3a8AaI5VwH5UP/dPDnkf43+jyt8ClKuPUWXuqls1EjYoqHKIv9jt3
-         zmjsNJrolshAO60orMPLAvaSAbVUNoxovxL8T5MoOH+xeTi5WyZkQsD5Az67WBKrSax2
-         n2VbaHLI+xDnlyLYVHnsiBTTOaFqYCQmnnapfmLIym8/bmnJUh5dmKLDvmU+ddLIInus
-         HdlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797938938; x=1798543738;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SnjvgriRXtPhokfecSTUdhjWaX0IsU7dScJSg4Fy/WU=;
-        b=L+lMX7xQzQL2VwmrraQzwE+ayaHspVzPoZaLzeNv0/O/dEB7bzswx9MGiAhtVGm4lm
-         iCIFzQKONN+ro14VGnmTb8hahlbLQiOppTyI4gvJ/t4pjk6f0PY8r5oiD5GeP0xP9dLR
-         pbEFzRTNPEzIc5eMZCcQFAQCRBfNe1le5a1zDsMe5R/FPMFwZDn3Zj4KxBnAdSxsXWTw
-         hU4Ji3KobEjVvEah+9PkqZprW8T4RRZjTvWbp1aapgT7YrhKNX7LAX0+54HX1L/8ZO3b
-         hyzHeIbqB4CjB66VTs9N/FOZ8e38k8NV5nPr8mZoh23V4S7iKFbnprG88Iaqw4ean+zR
-         +mvA==
-X-Forwarded-Encrypted: i=1; AL+hErF4zVqJduRa9HDtMRAd25sSdlcIHmsQBXAneIgG2u0EKfE+6i9kYZtjE7Sl3hKPFqFsth7yt/6RPLg0@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZXNDh84PzpJqyLAkKeHbRO1xPtPe9ZZKzxDdVZ5uID0Uq63ZU
-	1/D1oYg4Lt7Pf4c973HaEnQ26mYjsU6tvnZBH4g8bpaWqydmpmgi4Wvb
-X-Gm-Gg: AZFdTZfvCfSRLyo0VlbA2bBNUkr80JmiKLfgdiKuAAeOdYOD40uoowJ2Gwxnv5G4EXt
-	qJNGgUiJp9+9pqAdNXxHj64wQmHYjMT5q+DtalaNEMjEqyygSjvPRbEEO2AR61th/1FSYRLOd0w
-	ICS/Ky9vD/d4NDCy1mmrwmTaBrMQ5hi7TJhnrucsWIkct4xMcx/Q0cY9RCAyjXBTDDeue9bEWT4
-	UM1OwwSDvEoC6JT24AjWFKp9ojuNKAKS5yLFJ7YgqnAd9lGBviejZWTPYTcsGbW4fJKSk8CZohc
-	6hJPhcIN6flNZSgBQ6BtAOWbxqS0zirymSzCs5Y143wD2HYLMMYXxSCkhQjBMQN+elXV4H0Bb35
-	DSHOhRa/HwO7gn9F6QahQqm6bSkFptEktor53bYejukeNuhz0MdDFcK5Pk7/si8ze1qeXTyKAaR
-	TDu7nE6yom4/ZdNFuoVXFnYCJEHL9cyQ+yxn6A56Pr/9eotQNszWksmsbgrzL4XQZUaGJBw3ZMw
-	vlq51QYJZYBy0ML8H5c9SXXygUcn/K8SuBzVZWaiA1HsA/0xs+m5e91JTw/xfE0BUja7vGrdffZ
-	uaPOcZRFCdWr5Ul54lrk9IgtQYUQAoQGpoxxXjVG9TJ0uUM87e8vK9umEIQU9I1E+aHPfJYPGN1
-	gzn8j0pNOxko0bPH6CrD4S0/JBXMYAhY7tA==
-X-Received: by 2002:a05:6000:4702:b0:4e8:eba7:5058 with SMTP id ffacd0b85a97d-4eff7a218d2mr5400003f8f.9.1797938937921;
-        Tue, 22 Dec 2026 03:28:57 -0800 (PST)
-Received: from [127.0.1.1] ([2a00:23c4:a702:d301:7ddb:5f94:bbb8:c0d2])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee141a31dsm23625352f8f.29.2026.12.22.03.28.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 03:28:57 -0800 (PST)
-From: Biju Das <biju.das.au@gmail.com>
-Date: Tue, 22 Dec 2026 11:28:56 +0000
-Subject: [PATCH 6/6] arm64: dts: renesas: rzg3l-smarc-som: Enable XSPI
- flash
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9ySLDs1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A824B1F000D9;
+	Tue, 22 Dec 2026 11:31:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797939066;
+	bh=SsT8sLY1w7yQnqPguyFShodKwU3eS//8CUmtoiy8uRs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=P9ySLDs12syAyVq9g2K0rf6n/R1cdoF3N62threQ2DPScLQV/OwBQcR2wWZZv0/O3
+	 R1JLBvI7GnGSb7CQrilkqRnRdltZUD9bqMhRwL/ho+ok7DfZBvZ6ZM1wja4CU+7iRA
+	 mCPyXJUkKm8c3+4nAp8XBEy14Q3S9Auumx9JkMebNwKEH1WmJWQA3GxSfEO0kYYi4q
+	 nw4nUGCe3G0fdbaUpFXgxZmBr7DtYuoFiW/dQjD3DBqqtn7KCmD2Zyx74G0vXuqaO9
+	 wlTvOaZsyFeBXgj9G7B2UZdAm+1rGxR3OU7Yd+O4COx4P16p9oFHfCT2HfFveEEpOe
+	 LRxL9RYIBrNGg==
+Date: Tue, 22 Dec 2026 12:31:03 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jiang Tianyou <jiangtianyou189@gmail.com>
+Cc: robh@kernel.org, peter.griffin@linaro.org, lee@kernel.org, 
+	krzk+dt@kernel.org, s.nawrocki@samsung.com, conor+dt@kernel.org, mfd@lists.linux.dev, 
+	linux-samsung-soc@vger.kernel.org, alim.akhtar@samsung.com, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: mfd: samsung,exynos5433-lpass: Describe
+ Exynos7420
+Message-ID: <20261222-cherubic-artificial-cockatrice-0fe68d@quoll>
+References: <20261220-mfd-exynos-lpass-exynos7420-v1-0-76a3c0d303cf@gmail.com>
+ <20261220-mfd-exynos-lpass-exynos7420-v1-1-76a3c0d303cf@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,111 +60,122 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-xspi_rzg3l-v1-6-0dce0df2eb7d@bp.renesas.com>
-References: <20261222-xspi_rzg3l-v1-0-0dce0df2eb7d@bp.renesas.com>
-In-Reply-To: <20261222-xspi_rzg3l-v1-0-0dce0df2eb7d@bp.renesas.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>, Rob Herring <robh@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-gpio@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797938932; l=2134;
- i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=LF8+uH9mhT/96OuhG9zgQfa32V+Q57/ajtGSDgJje/0=;
- b=MCaCp6CIIeWIIse+lY/YJkA+ZePi8tkZmbQysdicQcFY0Qok9T5kblxUln3gCFBOA2jhTVJan
- DN67oe9CMYIDzKKT1RK/zH25gaPL0HZF5DVhRiNv+4XNJ4jvp6UZpl2
-X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
- pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261220-mfd-exynos-lpass-exynos7420-v1-1-76a3c0d303cf@gmail.com>
 
-From: Biju Das <biju.das.jz@bp.renesas.com>
+On Sun, Dec 20, 2026 at 09:05:25AM +0000, Jiang Tianyou wrote:
+> Exynos7420 has a single LPASS TOP resource. Use the audio DMA and SRAM
+> bus clocks during reset. Keep the two register ranges and the sfr0_ctrl
+> clock required on Exynos5433. Child devices describe their own
+> registers.
+> 
+> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+> ---
+>  .../bindings/mfd/samsung,exynos5433-lpass.yaml     | 58 +++++++++++++++++++---
+>  1 file changed, 50 insertions(+), 8 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/mfd/samsung,exynos5433-lpass.yaml b/Documentation/devicetree/bindings/mfd/samsung,exynos5433-lpass.yaml
+> index f154103..264391e 100644
+> --- a/Documentation/devicetree/bindings/mfd/samsung,exynos5433-lpass.yaml
+> +++ b/Documentation/devicetree/bindings/mfd/samsung,exynos5433-lpass.yaml
+> @@ -14,3 +14,5 @@ properties:
+>    compatible:
+> -    const: samsung,exynos5433-lpass
+> +    enum:
+> +      - samsung,exynos5433-lpass
+> +      - samsung,exynos7420-lpass
+>  
+> @@ -20,7 +22,8 @@ properties:
+>    clocks:
+> -    maxItems: 1
+> +    minItems: 1
+> +    maxItems: 2
+>  
+>    clock-names:
+> -    items:
+> -      - const: sfr0_ctrl
+> +    minItems: 1
+> +    maxItems: 2
+>  
+> @@ -32,3 +35,3 @@ properties:
+>    reg:
+> -    minItems: 2
+> +    minItems: 1
+>      maxItems: 2
+> @@ -57,2 +60,30 @@ required:
+>  
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: samsung,exynos5433-lpass
+> +    then:
+> +      properties:
+> +        reg:
+> +          minItems: 2
+> +        clocks:
+> +          maxItems: 1
+> +        clock-names:
+> +          items:
+> +            - const: sfr0_ctrl
+> +    else:
+> +      properties:
+> +        reg:
+> +          maxItems: 1
+> +        clocks:
+> +          items:
 
-Add the XSPI pin control group and enable the XSPI controller on the
-RZ/G3L SMARC SoM. A SPI NOR flash is connected to the controller and
-is described with partitions for the bootloader (bl2), the FIP and
-user data.
+You miss PCLK (sfr0_ctrl)
 
-The XSPI I/O pins operate at 1.8V, so set power-source to 1800 in the
-pin group.
 
-Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
----
- arch/arm64/boot/dts/renesas/rzg3l-smarc-som.dtsi | 50 ++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
+> +            - description: Audio DMA controller bus clock
 
-diff --git a/arch/arm64/boot/dts/renesas/rzg3l-smarc-som.dtsi b/arch/arm64/boot/dts/renesas/rzg3l-smarc-som.dtsi
-index c315571cc60c..a88eaa06c6c1 100644
---- a/arch/arm64/boot/dts/renesas/rzg3l-smarc-som.dtsi
-+++ b/arch/arm64/boot/dts/renesas/rzg3l-smarc-som.dtsi
-@@ -428,6 +428,17 @@ sd2-pwen {
- 			pinmux = <RZG3L_PORT_PINMUX(K, 2, 1)>; /* SD2_PWEN */
- 		};
- 	};
-+
-+	xspi_pins: xspi0 {
-+		pinmux = <RZG3L_PORT_PINMUX(L, 0, 0)>, /* XSPI_CKP */
-+			 <RZG3L_PORT_PINMUX(L, 1, 0)>, /* XSPI_CS0# */
-+			 <RZG3L_PORT_PINMUX(M, 0, 0)>, /* XSPI_IO0 */
-+			 <RZG3L_PORT_PINMUX(M, 1, 0)>, /* XSPI_IO1 */
-+			 <RZG3L_PORT_PINMUX(M, 2, 0)>, /* XSPI_IO2 */
-+			 <RZG3L_PORT_PINMUX(M, 3, 0)>; /* XSPI_IO3 */
-+		output-enable;
-+		power-source = <1800>;
-+	};
- };
- 
- #if (SW_SD0_DEV_SEL)
-@@ -482,3 +493,42 @@ &wdt0 {
- 	timeout-sec = <60>;
- 	status = "okay";
- };
-+
-+&xspi {
-+	pinctrl-0 = <&xspi_pins>;
-+	pinctrl-names = "default";
-+
-+	assigned-clocks = <&cpg CPG_CORE R9A08G046_CLK_SPI1>;
-+	assigned-clock-rates = <100000000>;
-+	status = "okay";
-+
-+	flash@0 {
-+		compatible = "jedec,spi-nor";
-+		reg = <0>;
-+		vcc-supply = <&reg_1p8v>;
-+		m25p,fast-read;
-+		spi-tx-bus-width = <4>;
-+		spi-rx-bus-width = <4>;
-+
-+		partitions {
-+			compatible = "fixed-partitions";
-+			#address-cells = <1>;
-+			#size-cells = <1>;
-+
-+			partition@0 {
-+				label = "bl2";
-+				reg = <0x00000000 0x00060000>;
-+			};
-+
-+			partition@60000 {
-+				label = "fip";
-+				reg = <0x00060000 0x007a0000>;
-+			};
-+
-+			partition@800000 {
-+				label = "user";
-+				reg = <0x00800000 0x00800000>;
-+			};
-+		};
-+	};
-+};
+And DMAC looks like you merged DMA controller here.
 
--- 
-2.43.0
+> +            - description: Audio SRAM controller bus clock
+> +        clock-names:
+> +          items:
+> +            - const: dmac
+> +            - const: sramc
+> +
+>  additionalProperties: false
+> @@ -67,2 +98,3 @@ examples:
+>          reg = <0x11400000 0x100>, <0x11500000 0x08>;
+> +        ranges;
+>          clocks = <&cmu_aud CLK_PCLK_SFR0_CTRL>;
+> @@ -72,3 +104,2 @@ examples:
+>          #size-cells = <1>;
+> -        ranges;
+>  
+> @@ -99,4 +130,4 @@ examples:
+>              #clock-cells = <1>;
+> -            pinctrl-names = "default";
+>              pinctrl-0 = <&i2s0_bus>;
+> +            pinctrl-names = "default";
+>              power-domains = <&pd_aud>;
+> @@ -112,4 +143,4 @@ examples:
+>              clock-names = "uart", "clk_uart_baud0";
+> -            pinctrl-names = "default";
+>              pinctrl-0 = <&uart_aud_bus>;
+> +            pinctrl-names = "default";
+>              power-domains = <&pd_aud>;
+> @@ -117 +148,12 @@ examples:
+>      };
+> +
+> +  - |
+> +    audio-subsystem@11400000 {
+> +        compatible = "samsung,exynos7420-lpass";
+> +        reg = <0x11400000 0x100>;
+> +        ranges;
+> +        clocks = <&dmac_clk>, <&sramc_clk>;
+> +        clock-names = "dmac", "sramc";
+> +        #address-cells = <1>;
+> +        #size-cells = <1>;
+
+Quite incomplete.
+
+Best regards,
+Krzysztof
 
