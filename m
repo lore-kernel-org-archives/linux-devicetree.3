@@ -1,73 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797969100;
-	b=RpP5k6tnZMEtBMPV8THRBSmmu0wYBQ/orIqiPruj5xVuTgi8fLhARQSuoNgkj2Dql+px
-	 XJxAUuC75p0eHRCx5kvhtG/OIWh5GKcEGEjcpCKS8/UGvUApXq1dbX5jKwfPIAjIf41hb
-	 2xhjCVleOZsmY3HDy8fWc4+MsXS24KzNHKanqcGRdxSBZQDpnQlP2SBV0Cj0Qkw2qdQOW
-	 CiqwwvuCWGOhereKJQxV7e8byG8Cu+hs6pphoBkXW5WLrU2Tu6k5WA6GmazoSCnjqkZeT
-	 bRla3JT1003eiUbyvVRpx82GOUZ5VNB/qM3Ngj7F+DZFpfh2YAG3Sub4koxq670ankA==
+	t=1797969376;
+	b=PKWl6vGZR2XgjF0CjtJBjyL78jGVIX/q6/EZjtP7jCPo3O0eDkzeVBhk0Fsu5RgZrBQu
+	 a2szpoePdLGbr9l7vq1hAOA6T9P1ht7N7Lr6ScYCa2/NOSB1xsaBIqTrU5MlWvH/zxYDM
+	 MpbQ7M+W3laYK7k1tCC7owklTx2xGez6Qn9IP99lvz8yzeYxxQovljiV/+T5vJ6ZERdmo
+	 U+k0p7DdPZLwC5f2aZT0WQvERpWWSdhHQUTEofVA3BwkS6EaL/IH5VTCqyStE8YVjwy8P
+	 TOFAOuoJcKYK6zwdYZi1SoUlAMGBvZwYowF49t+s6dp/iXM368wx8VCrwVsSOsfMz7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969100;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wKRnZz8yOIbXnMzulRk3nW54tZDnZfqUcZtJkOzBrOI=;
-	b=U2Z4At+dVKWCaaM4xRMiJvCGIDxRoUBoKyY/ohEu8DS/n3saBiHoi1ts6KQrIG0Cb63E
-	 V4G/2wPeNf+tEewYOzc3FQPMcpVZt3veV+9SR7BlyeF8VLii3Clw0n7vxNGwUvWl/wodt
-	 0SJNVP16rSJN7IHVKzsOxoYCEO/TZfbLNtqlyjyMm0JI8NVi6S+jhbeDM6JyCowoHej80
-	 D/nKOzxH/qQ3OOcp0aZDYA6XKgz/48q7HPyVqjA7cEPWY0AXwSgRP4I3ZzkFwjT19HPBs
-	 Uy6jOR0fKzRxbVnM39cvSAJFaFUJXJ8IuJhRvNPRoMN4EFjZ95QlI4IfhSlIT2/+Rxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797969376;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=ylZ1wcaz548opHJZIgSaFEO0vyvq+4WyriiYwp/UWtM=;
+	b=jqUySiA4t9r97J9mEaY5GsqUTyRw9Kdivun9/4MeXQJFwtutCtqd5oXniAXiPgMlIHyJ
+	 ebhoURZVHdIYbIPnKs2jX276feXZI00tvEgnrVKlmyoRWtXIc3sgC6YodysM6Ns6vLGEE
+	 Itnb9X+guVNah3EvdhA6bqs0mMQh4i0HKUTfi8AAXNnQl5Kwmu6JTsKc8N7NSKU7rPPjr
+	 kztaTgvTy0+6HaQ4llYeJ0VL6RlfGB62TaNKZFXTeMeok8EHpKukg64HDPwf2o+EpfVFQ
+	 ghaKeICHccFnR4qO3M+BCOAT8Ir4FFCMz0+xHo7vO3vFGB1lXbwn3VB6NDCfwpSf7tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=daika.dev;
-	spf=pass smtp.mailfrom=daika.dev;
-	dkim=pass header.d=daika.dev header.i=@daika.dev header.a=rsa-sha256 header.s=key1 header.b=KM+Txh+X;
-	arc=none smtp.remote-ip=91.218.175.5
-Received: from mta0.migadu.com (out-5.mta0.migadu.com [91.218.175.5])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KEB5PUap;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08146606A338
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 19:51:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08146606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=daika.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=daika.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABD5606A31A;
+	Tue, 22 Dec 2026 19:56:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=daika.dev header.i=@daika.dev header.a=rsa-sha256 header.s=key1 header.b=KM+Txh+X
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=lP9bx6dRr6p8MIyAbDfUf1fIChGh+YXkEOxvs+EPQn4=;
- c=simple/simple; d=daika.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797969098; v=1; x=1798573898;
- b=KM+Txh+XARQOEWqLjlYUW98nTzCWHyaBsULfi9FXkBV7L/Qrhs81A+nHH3JKsbXoDSGBTsJM
- 0TYhXgEWhCnpscfOw6Kb7q0rAs27sHzlfyCBJ01C70hqH82mJd4MI/rjIhScakNAk8dkLIla9Z5
- iDvXjWrL0Q9yhaCueRSuy3e/i1V8tkac2GAojzmXlW7hnMCwKftKtX4Yb5wbS1mv8kfSf3VQjrT
- 55rkV4HLlymYMyBrp7KgoINvOG2SSlc+aQOun0GwiRtnpCNArdpIWlwrOx34rk7ZzZyAS1iZNyZ
- 7Ys89PdbdL+Mfwzg+REvRoPdEVb6ANqB10zAEd1u0zBaQ==
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 80ee3792eb86d24b;
-	Tue, 22 Dec 2026 19:51:37 +0000
-X-Mizu-Trace-ID: 80ee3792eb86d24b
-X-Migadu-Flow: FLOW_OUT
-From: David Lishchyshen <david@daika.dev>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Jerome Brunet <jbrunet@baylibre.com>
-Cc: David Lishchyshen <david@daika.dev>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: [PATCH v2 2/2] arm64: dts: amlogic: add Xiaomi TV Stick 4K
-Date: Tue, 22 Dec 2026 21:50:57 +0200
-Message-ID: <20261222195107.440675-3-david@daika.dev>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261222195107.440675-1-david@daika.dev>
-References: <20261222195107.440675-1-david@daika.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KEB5PUap
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B52F61F000D9;
+	Tue, 22 Dec 2026 19:56:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797969376;
+	bh=ylZ1wcaz548opHJZIgSaFEO0vyvq+4WyriiYwp/UWtM=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=KEB5PUapaPbhwVvOWL2KzjrRYpL1AH7N3e92ux+HAOb8d2+eHbec3zFSnSguV2Onq
+	 7BbGVyNi3L/aPY1nSNX2FiSpJDsjGJ9og8EjdAcKCabXt/HCgi9xBpJeCX3XcAJhD+
+	 bytGBlJ6bI8SWrYNhSi+HqJlingPr3WqXVlf65Sm26YWCJK6L/YGQZ8aVM0U+MnX2k
+	 Fb6EQw5M+8GsbkGX3brEmNSvhH6QcmdRqpRKnaMCE6TyrPbwgFNIcpUWuokB3GaVo0
+	 s3NpAp7EUV4iMdiMpZow4ormI8y08n9XIGtWY9xf0+3EY2FFYALq3jOc2hrh7fRy5Q
+	 6lTxJug0pwmGw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC8B3808236;
+	Tue, 22 Dec 2026 19:56:16 +0000 (UTC)
+Subject: Re: [GIT PULL] Devicetree updates for v7.5
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261214205130.GA2570604-robh@kernel.org>
+References: <20261214205130.GA2570604-robh@kernel.org>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261214205130.GA2570604-robh@kernel.org>
+X-PR-Tracked-Remote: ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/robh/linux.git tags/devicetree-for-7.5
+X-PR-Tracked-Commit-Id: 5eff4d14b8b39ad211dfcec3bc9f97dcd1ad8747
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 3850b2126add4333cb73b1db02984c549b1b850c
+Message-Id: <179796937519.1166485.12461355605679829307.pr-tracker-bot@kernel.org>
+Date: Tue, 22 Dec 2026 19:56:15 +0000
+To: Rob Herring <robh@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Saravana Kannan <saravanak@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,221 +67,16 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add initial Device Tree for the Xiaomi TV Stick 4K (codename soul,
-model MDZ-27-AA), an Amlogic Meson S4 S905Y4 based streaming stick.
+The pull request you sent on Mon, 14 Dec 2026 14:51:30 -0600:
 
-Hardware features described:
- - 2 GiB LPDDR4 RAM
- - 8 GiB eMMC storage (HS200)
- - White PWM status LED (PWM_G)
- - PWM CPU voltage regulator (PWM_J)
- - UART_B serial console and SARADC
+> ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/robh/linux.git tags/devicetree-for-7.5
 
-Note: USB controller nodes are not yet present in upstream meson-s4.dtsi;
-when USB support is added, the onboard MediaTek MT7663U combo chip will
-need GPIOD_6 (power) and GPIOD_10 (BT reset) managed properly, and the
-Corigine xHCI node will require usb2-lpm-disable.
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/3850b2126add4333cb73b1db02984c549b1b850c
 
-Signed-off-by: David Lishchyshen <david@daika.dev>
----
- arch/arm64/boot/dts/amlogic/Makefile          |   1 +
- .../amlogic/meson-s4-s905y4-xiaomi-soul.dts   | 172 ++++++++++++++++++
- 2 files changed, 173 insertions(+)
- create mode 100644 arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
+Thank you!
 
-diff --git a/arch/arm64/boot/dts/amlogic/Makefile b/arch/arm64/boot/dts/amlogic/Makefile
-index 369c435f03d81..4c60ef19e4f2d 100644
---- a/arch/arm64/boot/dts/amlogic/Makefile
-+++ b/arch/arm64/boot/dts/amlogic/Makefile
-@@ -89,6 +89,7 @@ dtb-$(CONFIG_ARCH_MESON) += meson-gxm-vega-s96.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-wetek-core2.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-s4-s805x2-aq222.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-s4-s905y4-khadas-vim1s.dtb
-+dtb-$(CONFIG_ARCH_MESON) += meson-s4-s905y4-xiaomi-soul.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-sm1-a95xf3-air-gbit.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-sm1-a95xf3-air.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-sm1-bananapi-m2-pro.dtb
-diff --git a/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts b/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
-new file mode 100644
-index 0000000000000..a98c8ac2a8161
---- /dev/null
-+++ b/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
-@@ -0,0 +1,172 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (c) 2026 David Lishchyshen <david@daika.dev>
-+ */
-+
-+/dts-v1/;
-+
-+#include "meson-s4.dtsi"
-+#include <dt-bindings/leds/common.h>
-+
-+/ {
-+	model = "Xiaomi TV Stick 4K (soul)";
-+	compatible = "xiaomi,soul", "amlogic,s905y4", "amlogic,s4";
-+	interrupt-parent = <&gic>;
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+
-+	aliases {
-+		mmc0 = &emmc;
-+		serial0 = &uart_b;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	memory@0 {
-+		device_type = "memory";
-+		reg = <0x0 0x0 0x0 0x80000000>;
-+	};
-+
-+	reserved-memory {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		/* 52 MiB reserved for ARM Trusted Firmware */
-+		secmon_reserved: secmon@5000000 {
-+			reg = <0x0 0x05000000 0x0 0x3400000>;
-+			no-map;
-+		};
-+	};
-+
-+	led-controller {
-+		compatible = "pwm-leds";
-+
-+		led-0 {
-+			color = <LED_COLOR_ID_WHITE>;
-+			function = LED_FUNCTION_STATUS;
-+			default-state = "on";
-+			max-brightness = <255>;
-+			pwms = <&pwm_gh 0 5000000 0>;
-+		};
-+	};
-+
-+	main_5v: regulator-main-5v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "5V";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-always-on;
-+	};
-+
-+	vddao_3v3: regulator-vddao-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "VDDAO_3V3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&main_5v>;
-+		regulator-always-on;
-+	};
-+
-+	vddcpu: regulator-vddcpu {
-+		compatible = "pwm-regulator";
-+		regulator-name = "VDDCPU";
-+		regulator-min-microvolt = <689000>;
-+		regulator-max-microvolt = <1049000>;
-+		pwm-supply = <&main_5v>;
-+
-+		pwms = <&pwm_ij 1 1500 0>;
-+
-+		regulator-boot-on;
-+		regulator-always-on;
-+
-+		/* Voltage Duty-Cycle */
-+		voltage-table = <1049000 0>,
-+				<1039000 3>,
-+				<1029000 6>,
-+				<1019000 9>,
-+				<1009000 12>,
-+				<999000 14>,
-+				<989000 17>,
-+				<979000 20>,
-+				<969000 23>,
-+				<959000 26>,
-+				<949000 29>,
-+				<939000 31>,
-+				<929000 34>,
-+				<919000 37>,
-+				<909000 40>,
-+				<899000 43>,
-+				<889000 45>,
-+				<879000 48>,
-+				<869000 51>,
-+				<859000 54>,
-+				<849000 56>,
-+				<839000 59>,
-+				<829000 62>,
-+				<819000 65>,
-+				<809000 68>,
-+				<799000 70>,
-+				<789000 73>,
-+				<779000 76>,
-+				<769000 79>,
-+				<759000 81>,
-+				<749000 84>,
-+				<739000 87>,
-+				<729000 89>,
-+				<719000 92>,
-+				<709000 95>,
-+				<699000 98>,
-+				<689000 100>;
-+	};
-+
-+	vddio_ao1v8: regulator-vddio-ao1v8 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "VDDIO_AO1V8";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		vin-supply = <&vddao_3v3>;
-+		regulator-always-on;
-+	};
-+};
-+
-+&emmc {
-+	status = "okay";
-+	pinctrl-0 = <&emmc_pins>, <&emmc_ds_pins>;
-+	pinctrl-1 = <&emmc_clk_gate_pins>;
-+	pinctrl-names = "default", "clk-gate";
-+
-+	bus-width = <8>;
-+	cap-mmc-highspeed;
-+	mmc-ddr-1_8v;
-+	mmc-hs200-1_8v;
-+	max-frequency = <200000000>;
-+	non-removable;
-+	disable-wp;
-+
-+	vmmc-supply = <&vddao_3v3>;
-+	vqmmc-supply = <&vddio_ao1v8>;
-+};
-+
-+&pwm_gh {
-+	status = "okay";
-+	pinctrl-0 = <&pwm_g_pins1>;
-+	pinctrl-names = "default";
-+};
-+
-+&pwm_ij {
-+	status = "okay";
-+	pinctrl-0 = <&pwm_j_pins>;
-+	pinctrl-names = "default";
-+};
-+
-+&saradc {
-+	status = "okay";
-+	vref-supply = <&vddio_ao1v8>;
-+};
-+
-+&uart_b {
-+	status = "okay";
-+};
 -- 
-2.98.0
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
