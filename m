@@ -1,102 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797942997;
-	b=dVx37Ayci1l1yeNpAeCn0i8Mhsrw+EQphbas1xvHPrLY5XQ7/3N0SRD4ASYFCnYy3qof
-	 0qjXqtAR91WYsBpXbqOgdJ4UOfv7rCsVkXXYCZz+Mhwn3nCnuYXScWUWtqRMmhzmVuwq/
-	 YEFV0fo0hefFQ5YFXEpCRw2486DEGrtIiRkkbjj9WKzI1t+0GA/P3LXuuHyikUdAOV2kT
-	 n8NGadfs8l4mYT+FwPTys41duARzsfX1APmnR781fMQ3JUVOVgzThj0aFwzR1kichX66/
-	 PgCtbcokKewUtphlm0g+TQX2fS+7ZYtoGeMooCUqCP98e0yAHNVfPlKftSuKnzQKC9g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942997;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Phl+3DRezcjI5UioIkHqf32eYY2py9H34fFUtqFwAu4=;
-	b=kxIsOyg2tT8EXbr5AlVWWtUNojWDT21Yu3lIjPeZE0uhR4432l90dJoORcrqfnm6QcXA
-	 DrL2mZw6sIvkuVoFluyW3+ErHPWJUoCYwJQmXtW98IdzWELlV6rDYK4z/D6Xuzg8Ye86i
-	 u2roHItP8LeW85ilzlOsuUSryXSkWNu51WgaFvDdqD4vji+XNW0IfGL3XdHXhM72ZORSm
-	 /jdonL4fxtF4nqyJPrTkiJT8xGpvblJG0tKFwqgNZ04xdKIcp0EdNTwO6czjCBLH0DZCD
-	 hqqvSd7pl0f0TKDNsamYvRZLTiaHSmGjkeWo/5iNo0NnO88uMP/4c861hXSynbkOBwA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GBHTaCb9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797943062;
+	b=5MWemv0HixRcHS9+MmBj8bpQqSyqKlopUfCDNc/WsxjSdCTWciR7QWiW4U7g5qOezUPo
+	 4XOvBhmSX/9ddpdEXGaRgFgjjEUAKyCQBHPytDsdA2xYUE/liDI1uS6382iJlg/pn3+s0
+	 QHYuzmXlvugtn819UoFQDW5RKhLH0NCjNb3BaD3109v5MgeTf9TaAha7r5fFgfNoNheEU
+	 cGrPi2H9GhQQj7hNvMnDD4M6rpAJBm1Xi/YeWSn3bts+y9k3BjQs4XZ1Q3R1KsGMBdNaB
+	 DsvEyzc/CAYRDgJYNybmNHXq2CLRHDwFTAS5tGj+VpGZQOwj44nT1Q50NC02PTyxbkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943062;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=63xeTDSSkjIU2GOOXkcXsvzl31qY9nMgKpM8IgYmd/0=;
+	b=jfRXBvdAJiYPGsOXzAIZI482uKjU0gffdNPxYP9zQlyg0O9ing057pIjkWOdIY4FCDwy
+	 epsBW1IZopyYZU88LmUn+gu4RisB8J8mFUHAnmTUaLp0xMJjqi8PiLyBexrIEPDvs35i7
+	 zVigth7WQiYPUAcSt+tuR6PBrTeWjuJfIKnHay3+RwDTbm9gKgbLW9i+ddnJxf5MEEuOd
+	 tRvV7r/xyZXwxeIU305J22nyX8rT2RYu8zavsWR62xhcPSeuUDM5+vPkSyTEOvTwsxgGR
+	 U76LP6a/Xm5L2Pz8Gd70OKsQIBZcZEdaq3SWB8B4Jdj7TENgQWdn2Yfj/LW/qcLWzjA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YSRmrPuB;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FsBsaTsN;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33EDF606A333
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 12:36:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33EDF606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85ED6606A333
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 12:37:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85ED6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GBHTaCb9
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso428632f8f.2
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 04:36:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797942994; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Fp+7ozzYdD4cwBqPczd36BV8Vfhwq1DoLnLLA3jLtU0SApvjBJT0YLUYoPIBEtfHxJ
-         XYYNUnJ7ODf4izNZ2JNgaAdBZEDYkWmQdcqERT2SV1eDYbOG1Ysljwa2JcTvYDSxsLSK
-         xYg/HrthH1PMJE/gFmKdF1xojFjKxs8nKL6rvS7Ma+UGZoZGWJGCf2M1W5nx7xD9nawZ
-         r6/fA3Jpgih8qKBwDmhsv48oLr/ASL2/FLbMnzeMhcubRjzffPLRQLgnFncF5Of4tQ41
-         T65PIBgacpn9suW66Hcn9ZFYWloQrzOWkY4h05iawLUmocmM5ysT77bYY+Jr4QyWxlFr
-         WFPg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Phl+3DRezcjI5UioIkHqf32eYY2py9H34fFUtqFwAu4=;
-        fh=NKHo2E4SL+3Q0//ZK5tmjtbGUX/gptyov3rp3i1f4LA=;
-        b=iN6AxR745OuDdCMc0Gq4nhmGAJ1whR/9GfBfoLX/eWv+t8vK5YmNIAhkYmJFHYznEc
-         bztEv+8tWisepYLEDPDH7jDEY1WqufuDjxQXDLu1MCgW2du2R8Nt9fZbfxlSPOgp8sJ4
-         OrQAFVh4lU7hggAXMYudbgtBqVUQcS1MF3XOXWe00DpXQBMlEHC1lwF3VFV55MEpk95B
-         cIqDabFETeheFlYaCjoPB/gQ7rJNRnrfHQ4KxxV08fxbfV5gIc4eK04XAtBSJOwaX+Jt
-         X+/01B0szEteoArhMPZNu6EKJarbUyoLzp2uiET5DGAIvLBpVTYVIydUm7kW84WZg2ZA
-         Sb8w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YSRmrPuB;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FsBsaTsN
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMCZx7E2432085
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 12:37:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=63xeTDSSkjIU2GOOXkcXsv
+	zl31qY9nMgKpM8IgYmd/0=; b=YSRmrPuBn84y1W4V5cdb5uzZid8AI+h72hNOrZ
+	HKKnXet7BtQXkzda+4d8c8kE326yZlncmZoja+1DssV+ymCTV+Vkca9wRyJxZinp
+	dixSDuZp42534uCTEo5sGfgLj87fQOb6F1Zs5NMtnaeNeNJ6xHLcCTAujVoIp30c
+	K24JN3Ihazg6llwaYvvRQdii4njUjiou37SiVx0L0rStxep+0b22zehrNRUUUIO2
+	6KLso37N6SEqWtQJ7Z5STcceeSou7As2fXwGSMP+wRxo9guO7irvQVnoCYbTJt6S
+	YFTuYkgDJTaX6AgR8CwybC3VK2qI9NI8P7ZBBMrImjOPn9Vw==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqr3088c7-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 12:37:41 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9545d18b186so182119485a.2
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 04:37:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797942994; x=1798547794; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Phl+3DRezcjI5UioIkHqf32eYY2py9H34fFUtqFwAu4=;
-        b=GBHTaCb99COT/VkR37L2Fl3WPB2NY5tZRIX6WFF1wlhL0OTGZnCuF7GwWjmifZWuZa
-         OKWqtUyF1EU23Ce9JeWGg7PJDbpF/DWlAkss/ybkaxxRRrm4qK3PYKN48qdRvanhLo8Y
-         saweclkNrAeLYa4e82cZRe5xwwusYqwSFy7OuMunsT2wZmvrNgQ8wu6uLEYnhShNiOQU
-         RgP379hWFjIOZVVXB2v73/Mc6l0AwPG0ozXF+yQMz3b7iFwPPZQIfndPfGicC3YMEuzG
-         +Owi3D/4CzD87rDDhNVDLJ8JdDOPL+fptERFFrlMYGLBx7wPBcvdZava4scNCeAk8veZ
-         EUhw==
+        d=oss.qualcomm.com; s=google; t=1797943061; x=1798547861; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=63xeTDSSkjIU2GOOXkcXsvzl31qY9nMgKpM8IgYmd/0=;
+        b=FsBsaTsN6sMM2LbEA9q7wU8p0rHwTCuvu3/8WZHXTFdqfPkrxRSva5mzmFlzf+jYfI
+         ZgnJpjckqdO+oDLtAEV88o5Oitwj7PZYuEFj7KtlXXajHRA/GwpvOAJ7qqK3RELSWXTr
+         UZ5clL2TN4PLfdLqEjzUs+OmZxVUvgl43Ti+Jiyf0ls35m25IkBUIa+NTyhNJB/m5Wnq
+         SIBOlYwbsidB2GVQIv37SG725S7hJ27mymDL/tnH7BU3OkvUY7mbA6ROHNPErm3bd6Y2
+         rAxbT3Ol1/AxMWVmZ0liQl+G/CZpAsB23WzhGXvNPL5g9gl11DRkjf5YT4VioiWTWhhZ
+         pyBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797942994; x=1798547794;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Phl+3DRezcjI5UioIkHqf32eYY2py9H34fFUtqFwAu4=;
-        b=M6YLuVMmFiWNdfmA3fulLUjmMAMl0aPGO87OrLJ1mLP54y5aRdlCRZqAoo06bn30Z+
-         SeEL7lGY2jXTcuSosb+B6KDW8NVPhDItccn6wYJAuJx6atvRuVgpYNOoLB3knAeDwfG1
-         dkcCwhPtNlYb50mp/VtTOuD2je1NPpodMe4kEvnNQSRTPHk4RiDDt070x/vdWApOg+ZX
-         2P5F9yBKwtGQ4T6sQJLXaXT6Mi8LogP500rc/Yy8mFl1iY92qOgtxA/sKZOFjteaf5Au
-         mDzro8BEVBe6CvPa9rxg1Lbw1oFW4zwjGQAwZa5xstq6RDpFlUrS1XZBhGt5P+vR5aBr
-         g+Vg==
-X-Forwarded-Encrypted: i=1; AL+hErEkzsBjiKsa+9BJnyN5lyTP2nl2SsUiN4eE0qtob9IEob343vBZtim4juRT3AcTw5UDj/2TR27tTN6c@vger.kernel.org
-X-Gm-Message-State: AB4q+uEn6o35O93UyShcwxMw3pKGrNVfkragdolme/JGrqGyfzmErhuH
-	TTd6hS+wHX9m3O0m6v9eOMYErT54ZQRDFkbQfkfwZ68TyPDDsFTF/Rme1P2UpUsYn00k3hGIsED
-	LwvMGHK1Eux8UmEHeKpn5f64Zk6FYUEw=
-X-Gm-Gg: AZFdTZdrTPhY1O8vXwjuZp66fywgMIZzeRwevl0xMxNSj8Clu8XbbQyEHWeZfKlgx19
-	lbd4H6TCLx32OMjarR2X/2hGIyIwJRTmLmkkUVXpjybgwoltOJXjWTlPoxC296zeZIZdByIqdtU
-	5AagBXqKKkT6hrJqdxtx/xT75gBIeuB52h4luec5pHC8lG5erPGVkXfOvWO62uSvrE2IK/ed0Ni
-	XXSbTI0dwgRxPEioKPXR+iJUm5nyEjXDwdvEml2LWSDUbsFPA2fI/xUhrUCFmgSnItLkPy++yt9
-	DGc2EUco1bpXlBRCe8SJFcviukXaXWER8TLr2ZWb05485QfB2ZZHhj9x7Un/9crs8LEqRsyWgmo
-	Xe6Rh/w+NhhCpP3FgoYmz5+pAd/HtyTtf02Q16iqbUfciL3fgp1Lc9ydpkWddGhWoqhYMSqBNTH
-	RKqLv250ulUMfjXsZ9yWPHA/oUxdvd2YhV+y+HJHE8btYniRpy0eXeH4408AQ9HePbxcUDuzvas
-	9VvEeQJtw==
-X-Received: by 2002:adf:ef8a:0:b0:4ef:3c12:8837 with SMTP id
- ffacd0b85a97d-4f00e1d8e68mr2628134f8f.49.1797942994555; Tue, 22 Dec 2026
- 04:36:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797943061; x=1798547861;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=63xeTDSSkjIU2GOOXkcXsvzl31qY9nMgKpM8IgYmd/0=;
+        b=TuSMJx0JEVd64DsW1TCAAHDq/NiVrpq0OjLRrc68kAX0IGej/ExGxc3VRkNS+xM0fT
+         J3fqtXGifwJ25bohr1hppKQYkJMiHF0KXbdLxj5Yp9K+otZBD0FXzq9ih+Bzs1aQfwSt
+         R3E+ocnHvoAIaDTSUVja80mbaeu14Ki8LUNF8NnkETJKE+xYcbhoa50elOYB80Vn9ZLo
+         KKeS3v0Qtr8xjksLYAz7hsLSLE+CypVHs0MJnEM3l64909FjKWosznWed8riI6hoSfaq
+         nqa9s9cUkQ4QHGJ35uIPKRLMo6OHQJ/qyr5BqSW7JFHvuNSlgIFP4D0O7jcDgvgj2buJ
+         bUIQ==
+X-Forwarded-Encrypted: i=1; AL+hErHtTHwTEIQ2JNXEWjnfWovQCNuzGtYMSabFwt/mVJ57uuWZBjphruxupZ9eedp3xRq+1mjeoV9bpwLX@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+BNCx/Gm/JOOOjVmkN0ndfGprjVb1WH92eYciyjIxin7UsNvg
+	RF1poFlwvv2qBC9cBC0Wdt/T1OCLSvtNVsyUH55cf+khWFOqettI/lfG/NrZYSbcgAyFoL5rY4C
+	GFZ6AElqENqXdNX7nkho/b8BHyxb/nSArlcbqBkJuz0M0zzD40Z0vMK8LMuV4y6of
+X-Gm-Gg: AZFdTZfdOU0VogKeIZIWKrjCoz4utTU+3Tqm98oUxiW2HsSS/DNlbkbuf92ZNG+7WU/
+	XIpNgs0Sk8tPhvixYIMUfEeCzjG1zP9lbkV3IPxBRIELzcg57AijaEalSAZSSU8+9rkTUZc2W0E
+	W2nMlsa5POkzbb9TOztH5A0z2ned3STXhW05Fxilh46dR42YzwhjeuO3ddyz2FWYNyrpuVkoH7V
+	9NKoOT/+w+156DYRMS/HtrlubSLUChi5RNdvmT2tZI/V+3hNfGt0ZqcaXRaUL5SEaPOJgPLfRBK
+	OnlMouBCa4ShJeJmelbvLNq18ij1GKQtM4fY1Gve01A33HzGDssY5e1ozNHT+BHWAluAY09tnV7
+	ZLIXjwYHpndUeyuslSe04q+yTRuBpSwihGY/3r2pcws/HUycCx3pm8DX9/CNIGVlGE2srmHuCrA
+	0WuPTIYkJK23rUgDddJpnMATPrOpu2ktj3aZeAFsot8/ljalS8bwSbHkG5WuWerwhJs+bKncRY
+X-Received: by 2002:a05:620a:40cf:b0:953:5ec2:583 with SMTP id af79cd13be357-9562b07b7f0mr321569785a.46.1797943060547;
+        Tue, 22 Dec 2026 04:37:40 -0800 (PST)
+X-Received: by 2002:a05:620a:40cf:b0:953:5ec2:583 with SMTP id af79cd13be357-9562b07b7f0mr321560185a.46.1797943059497;
+        Tue, 22 Dec 2026 04:37:39 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5a7c285dcsm253072e87.65.2026.12.22.04.37.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 04:37:37 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Date: Tue, 22 Dec 2026 14:37:35 +0200
+Subject: [PATCH] arm64: dts: qcom: sc8280xp: use the DISP1 clocks for the
+ second MDSS
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,168 +115,133 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-divo-ssgrlpcsrc-2954-cru-v1-0-c86c73762e16@renesas.com> <20261216-divo-ssgrlpcsrc-2954-cru-v1-6-c86c73762e16@renesas.com>
-In-Reply-To: <20261216-divo-ssgrlpcsrc-2954-cru-v1-6-c86c73762e16@renesas.com>
-From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Date: Tue, 22 Dec 2026 12:36:08 +0000
-X-Gm-Features: Aa3M54onF_y_EIO2RBRHjuAhJdcp4EhE7ALKl8Sn2My2GR15yEHtSzsOdtARc3o
-Message-ID: <CA+V-a8tNF+Ezem_KTh6W2OxD3EJCWvm09Xmry1ZANuBksm-vWA@mail.gmail.com>
-Subject: Re: [PATCH 6/7] media: rzg2l-cru: csi-2: Add RZ/G3L support
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Magnus Damm <magnus.damm@gmail.com>, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, linux-renesas-soc@vger.kernel.org, 
-	linux-clk@vger.kernel.org, linux-media@vger.kernel.org, 
-	devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-sc8280-disp1-v1-1-98fa38d5b153@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAA5vKmsC/yXMQQ5AMBBA0avIrDVpJyKNq4gF7WAsSjqIpHF3x
+ fIt/k8gFJkEmiJBpJOF15BhygLc3IeJFPtsQI21QUQlzqLVyrNsRtl+sFU1OiSNkJMt0sjXt2u
+ 733IMC7n9fcB9P+WaLXxwAAAA
+X-Change-ID: 20261222-sc8280-disp1-8ab844fc2e02
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Pengyu Luo <mitltlatltl@gmail.com>,
+        Tianyu Gao <gty0622@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2811;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=fMaK0xdjHrov2O4L9863mLilqSYOA1FG1Jt4hsQvFGw=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrKm8Q/Qr0umakeoumFjG8eLgSxMVM3du1/GxYA
+ 7uy6lzPsXyJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCaypvEAAKCRCLPIo+Aiko
+ 1crGB/sEBMZRn/o03cumV8odf9tdSMNwDpqN72PeMiGbub9KYbbrYr4wtakI0OSYuXvmhmRg3qK
+ mN05L7anjz5YSGnKt90/5BsWBTy8RVTUxm9iRZmvviNF8OGuBz4CHnrHktKcL/iW8wDtWf03M6X
+ iUdj+Ps/0h3ONsR/3Ppe0KkyAih+3vCEwFySOgaW3pSi5p0U6iebE8+juRv8wbFHSJ8h0nWcItm
+ HQRZ1P3rM8zrlr5Mp/KAIuf0tAn3l+ssxeThEq2ZTDH5r4kQI3tvdhXpFQVKMPQgdFQUN6sd57w
+ oZwvdVsUtfqhTAaE4JDPhwlysbi/vtJA4XYLHeQNPKHY5c04
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Proofpoint-ORIG-GUID: jh5JHT9TFlaB0e69Jrkj5fhgUfEKnr-4
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzNCBTYWx0ZWRfXwJxJK31lSOnX
+ xgGRCGxgXDhszdDkC9O18BbF18Wpak2pHqdtv+Y5EuViylIFZvBam73sem0nv6nVK1HTOU0JUuA
+ CYv/cSbeP5QIIXDYJOAX4TLOCtYUswg=
+X-Proofpoint-GUID: jh5JHT9TFlaB0e69Jrkj5fhgUfEKnr-4
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzNCBTYWx0ZWRfX22y2GTClrH3/
+ GLKCXeRlmZCigO2myiFClFm7sTD07Gkeg4VCnMHAFWHIrHJU1TmF844wKwATWQBsdpJwDzpwEVC
+ OQdwXErkYfCQq7F3kRxIJjW0dcA0OFPA2mTcDm8cQjZpB1Hj+zHd2+Eplzg203ECbYwSGMW8fCQ
+ SfOSqKdLIbjlixfmK5HUzta+6vErs1njMpv1LsKvSdRUC8pFr6AaGgdFowziNG8y/eIxA875fey
+ 08ASIUST7X/kJgkQgff1aa97UH4mqcLsd4A4lq6WEijytZHoC16p6b1X30Sg7FXONzNBfGFLWJ5
+ bvvDQ0NiJG6535R9EqkXbY6unEdul4XkY8IlQCkL9jKs7yNb1s9fLzklHhvprxT1RXCq8aYvVpL
+ KqCtXr1xhjW0hjGLsQg2RX1Ic/RK1L121AboUTXQgEeD9wxVhUayoN4LyZFGBU8KP9zvb+DmeWs
+ CRk5HKAzXAQsKU0dsvw==
+X-Authority-Analysis: v=2.4 cv=CLu/zhrD c=1 sm=1 tr=0 ts=6b2a6f15 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
+ a=219yihRepV4s3D2uJXEA:9 a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 impostorscore=0 malwarescore=0 suspectscore=0 spamscore=0
+ phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220034
 
-On Wed, Dec 16, 2026 at 11:43=E2=80=AFAM Diogo Ivo <diogo.ivo.sx@renesas.co=
-m> wrote:
->
-> Add support for the RZ/G3L SoC to the CSI-2 driver. The CSI-2 IP block
-> on the RZ/G3L is similar to the one found in RZ/G2L platforms but
-> differs in the CSI-2 D-PHY timing values, maximum picture width and
-> height supported and does not have the CSIDPHYSKW0 register.
->
-> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
-> ---
->  .../media/platform/renesas/rzg2l-cru/rzg2l-csi2.c  | 92 ++++++++++++++++=
-++++++
->  1 file changed, 92 insertions(+)
->
-Reviewed-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+The second MDSS, its display and DSI controllers and its clock
+controller are described with the GCC bus clocks of the first MDSS,
+although GCC provides a separate set for it. Nothing then requests the
+AXI clocks that the second MDSS actually uses. Its offline rotator, for
+one, does not complete a job unless GCC_DISP1_SF_AXI_CLK is running.
 
-Cheers,
-Prabhakar
+Use the GCC_DISP1 clocks for the second MDSS.
 
-> diff --git a/drivers/media/platform/renesas/rzg2l-cru/rzg2l-csi2.c b/driv=
-ers/media/platform/renesas/rzg2l-cru/rzg2l-csi2.c
-> index 8f6f5cad0764..5fee793607bc 100644
-> --- a/drivers/media/platform/renesas/rzg2l-cru/rzg2l-csi2.c
-> +++ b/drivers/media/platform/renesas/rzg2l-cru/rzg2l-csi2.c
-> @@ -248,6 +248,81 @@ static const struct rzg2l_csi2_timings rzg2l_csi2_gl=
-obal_timings[] =3D {
->         },
->  };
->
-> +static const struct rzg2l_csi2_timings rzg3l_csi2_global_timings[] =3D {
-> +       {
-> +               .max_hsfreq =3D 100,
-> +               .t_init =3D 79801,
-> +               .tclk_miss =3D 4,
-> +               .tclk_settle =3D 18,
-> +               .ths_settle =3D 20,
-> +               .tclk_prepare =3D 14,
-> +               .ths_prepare =3D 19,
-> +       },
-> +       {
-> +               .max_hsfreq =3D 130,
-> +               .t_init =3D 79801,
-> +               .tclk_miss =3D 4,
-> +               .tclk_settle =3D 18,
-> +               .ths_settle =3D 17,
-> +               .tclk_prepare =3D 14,
-> +               .ths_prepare =3D 17,
-> +       },
-> +       {
-> +               .max_hsfreq =3D 200,
-> +               .t_init =3D 79801,
-> +               .tclk_miss =3D 4,
-> +               .tclk_settle =3D 18,
-> +               .ths_settle =3D 16,
-> +               .tclk_prepare =3D 14,
-> +               .ths_prepare =3D 15,
-> +       },
-> +       {
-> +               .max_hsfreq =3D 300,
-> +               .t_init =3D 79801,
-> +               .tclk_miss =3D 4,
-> +               .tclk_settle =3D 18,
-> +               .ths_settle =3D 15,
-> +               .tclk_prepare =3D 14,
-> +               .ths_prepare =3D 13,
-> +       },
-> +       {
-> +               .max_hsfreq =3D 400,
-> +               .t_init =3D 79801,
-> +               .tclk_miss =3D 4,
-> +               .tclk_settle =3D 18,
-> +               .ths_settle =3D 14,
-> +               .tclk_prepare =3D 14,
-> +               .ths_prepare =3D 12,
-> +       },
-> +       {
-> +               .max_hsfreq =3D 700,
-> +               .t_init =3D 79801,
-> +               .tclk_miss =3D 4,
-> +               .tclk_settle =3D 18,
-> +               .ths_settle =3D 12,
-> +               .tclk_prepare =3D 14,
-> +               .ths_prepare =3D 11,
-> +       },
-> +       {
-> +               .max_hsfreq =3D 1000,
-> +               .t_init =3D 79801,
-> +               .tclk_miss =3D 4,
-> +               .tclk_settle =3D 18,
-> +               .ths_settle =3D 11,
-> +               .tclk_prepare =3D 14,
-> +               .ths_prepare =3D 10,
-> +       },
-> +       {
-> +               .max_hsfreq =3D 1500,
-> +               .t_init =3D 79801,
-> +               .tclk_miss =3D 4,
-> +               .tclk_settle =3D 18,
-> +               .ths_settle =3D 9,
-> +               .tclk_prepare =3D 14,
-> +               .ths_prepare =3D 9,
-> +       },
-> +};
-> +
->  struct rzg2l_csi2_format {
->         u32 code;
->         unsigned int bpp;
-> @@ -455,6 +530,19 @@ static const struct rzg2l_csi2_info rzg2l_csi2_info =
-=3D {
->         .has_skew_reg =3D true,
->  };
->
-> +static const struct rzg2l_csi2_info rzg3l_csi2_info =3D {
-> +       .dphy_enable =3D rzg2l_csi2_dphy_enable,
-> +       .dphy_disable =3D rzg2l_csi2_dphy_disable,
-> +       .timings =3D rzg3l_csi2_global_timings,
-> +       .num_timings =3D ARRAY_SIZE(rzg3l_csi2_global_timings),
-> +       .min_width =3D 320,
-> +       .min_height =3D 240,
-> +       .max_width =3D 4096,
-> +       .max_height =3D 4096,
-> +       .has_system_clk =3D true,
-> +       .has_skew_reg =3D false,
-> +};
-> +
->  static int rzg2l_csi2_dphy_setting(struct v4l2_subdev *sd, bool on)
->  {
->         struct rzg2l_csi2 *csi2 =3D sd_to_csi2(sd);
-> @@ -1067,6 +1155,10 @@ static const struct dev_pm_ops rzg2l_csi2_pm_ops =
-=3D {
->  };
->
->  static const struct of_device_id rzg2l_csi2_of_table[] =3D {
-> +       {
-> +               .compatible =3D "renesas,r9a08g046-csi2",
-> +               .data =3D &rzg3l_csi2_info,
-> +       },
->         {
->                 .compatible =3D "renesas,r9a09g057-csi2",
->                 .data =3D &rzv2h_csi2_info,
->
-> --
-> 2.56.1
->
->
+Fixes: 57d6ef683a15 ("arm64: dts: qcom: sc8280xp: Define some of the display blocks")
+Fixes: 2f4c5dea9a28 ("arm64: dts: qcom: sc8280xp: Add dsi nodes on SC8280XP")
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+ arch/arm64/boot/dts/qcom/sc8280xp.dtsi | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi b/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
+index 6b5d4a065c5f..aec3be8efdba 100644
+--- a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
++++ b/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
+@@ -7511,7 +7511,7 @@ mdss1: display-subsystem@22000000 {
+ 			reg = <0 0x22000000 0 0x1000>;
+ 			reg-names = "mdss";
+ 
+-			clocks = <&gcc GCC_DISP_AHB_CLK>,
++			clocks = <&gcc GCC_DISP1_AHB_CLK>,
+ 				 <&dispcc1 DISP_CC_MDSS_AHB_CLK>,
+ 				 <&dispcc1 DISP_CC_MDSS_MDP_CLK>;
+ 			clock-names = "iface",
+@@ -7540,8 +7540,8 @@ mdss1_mdp: display-controller@22001000 {
+ 				      <0 0x220b0000 0 0x3000>;
+ 				reg-names = "mdp", "vbif";
+ 
+-				clocks = <&gcc GCC_DISP_HF_AXI_CLK>,
+-					 <&gcc GCC_DISP_SF_AXI_CLK>,
++				clocks = <&gcc GCC_DISP1_HF_AXI_CLK>,
++					 <&gcc GCC_DISP1_SF_AXI_CLK>,
+ 					 <&dispcc1 DISP_CC_MDSS_AHB_CLK>,
+ 					 <&dispcc1 DISP_CC_MDSS_MDP_LUT_CLK>,
+ 					 <&dispcc1 DISP_CC_MDSS_MDP_CLK>,
+@@ -7737,7 +7737,7 @@ mdss1_dsi0: dsi@22094000 {
+ 					 <&dispcc1 DISP_CC_MDSS_PCLK0_CLK>,
+ 					 <&dispcc1 DISP_CC_MDSS_ESC0_CLK>,
+ 					 <&dispcc1 DISP_CC_MDSS_AHB_CLK>,
+-					 <&gcc GCC_DISP_HF_AXI_CLK>;
++					 <&gcc GCC_DISP1_HF_AXI_CLK>;
+ 				clock-names = "byte",
+ 					      "byte_intf",
+ 					      "pixel",
+@@ -7819,7 +7819,7 @@ mdss1_dsi1: dsi@22096000 {
+ 					 <&dispcc1 DISP_CC_MDSS_PCLK1_CLK>,
+ 					 <&dispcc1 DISP_CC_MDSS_ESC1_CLK>,
+ 					 <&dispcc1 DISP_CC_MDSS_AHB_CLK>,
+-					 <&gcc GCC_DISP_HF_AXI_CLK>;
++					 <&gcc GCC_DISP1_HF_AXI_CLK>;
+ 				clock-names = "byte",
+ 					      "byte_intf",
+ 					      "pixel",
+@@ -8162,7 +8162,7 @@ dispcc1: clock-controller@22100000 {
+ 			compatible = "qcom,sc8280xp-dispcc1";
+ 			reg = <0 0x22100000 0 0x20000>;
+ 
+-			clocks = <&gcc GCC_DISP_AHB_CLK>,
++			clocks = <&gcc GCC_DISP1_AHB_CLK>,
+ 				 <&rpmhcc RPMH_CXO_CLK>,
+ 				 <0>,
+ 				 <&mdss1_dp0_phy 0>,
+
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261222-sc8280-disp1-8ab844fc2e02
+
+Best regards,
+--  
+With best wishes
+Dmitry
+
