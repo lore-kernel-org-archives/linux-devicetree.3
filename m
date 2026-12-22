@@ -1,52 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797929545;
-	b=QYcJ3hovCRSMAP/rJWbIELybnxcx7pSX6mwbUwO6vVv1THkVUGp1wEz/WELYNx0yAF/L
-	 JE8PkD6kpKU1kq6uLLIz1do5wzHQfAcNgOTKECHheMcsSW0TYpdFWAQ9VxnPM2j1pHFx6
-	 S04yoZ9GMYDAud/etNxGPBvtvuc0jYl+TeNYQmvmo2R4ANw21LT+FpQK/tHh5IUdUc9O5
-	 V0BmdUDnw/p8bYCKwdanOPG0Mhw5U2fghYPv0YAth4stEFBk7Zv/f5+9+yl95YxUOodsW
-	 qkHHA3Lz+QBMN9mU/IMI3HdslhsHsFW2R+wM2eFfxoyRTosmx4bOVr/sDhtecRcpgrw==
+	t=1797929724;
+	b=Yku+QN9+eSFei2OO3urlZw7JFYLrl3y4GZpWlQZ9lhfFbAPndU3jpmVqzP4cRRxTB1Bt
+	 yQ+gWXwza15HrHAkXRhxnJFj+J3yK97sYn6Jacv+7vTm4+DnPQGUW1rKYTYUyzfSTB7Kr
+	 gpz/ECLU5Qrku6Ym3nUcrXmgXvk3RRx38cxgW9As1DAkULDCv6boNBadTr7xHTMII9yBO
+	 oJIYcZTrDqjlSX5kRE0RrJN4M/DF/SOTouZx6wyyNasT/RAoyNL3C29qaj8OmhohbIFJJ
+	 AS/QLBS4iwW+G7JuOMaD/FQ5DB74ZtGp9L4E2Fo2zMixJb53pmaXx7w5+KIwbE6B2pg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929545;
-	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
-	 Subject:X-Mailer:References:In-Reply-To:X-ZohoMailClient;
-	bh=x+yvyhT8eIrZ7RwsqZ7ll7ZCLZsY8Q9MvAAnIFPp6p4=;
-	b=K7oP3FzSgNT3H5+6OngMQxe6PzhYAytG7dIUJTiJlUPjFAOjU0XGjDUUOJXE8IFqePvX
-	 9RPFLMiB0X1BLFftWK91caYIiKAqLwPIhJsBDNJkXWOEXrmEsubD03+O3PGnuX+kB+gIp
-	 qGgG4zmBhBqIhVidcGpjmd1HxQDvHu1nt7m2i3QNRvFOJLwqZzjRpooPWMSwu44ADPdu2
-	 yjHYzbT9JGmAFJntUOoOFXSz8kTwpwa8tymP5bPoCWzFsKbHtvqTDNcFhLsAhatb4BVt6
-	 uzc4JMoTgd8sIf68mZjiP2ABoz/G7dbk2xXDGTRH0yqcuMgv6qhjBM7CKSp71FT6JJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929724;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Kcuepb+SoPKqM8VusDG4MNEu9rIQ7TVZp53TAQ+H8d8=;
+	b=RX01dH8t2ajYDYuv4VeuEUPl5HGdN9sStn/WkHfrl5djKubFZr3SrQMOXRy/oqGirhBe
+	 RHHwEr+LQ0B9kNA+TC7VDrXiXQtzZwxju+JGIIopmjTMf0nVZdEUezBnfH4XqMg4/XseI
+	 Fg2tMQX/GBOm4tfozcomUupt7jDn8VNCOUvZrTxBswkkmIBDG/zlfcKMOLw7f2aNKHnJ0
+	 0QiVjyCCZqKSKmtkpDbHuekg3LGXj/s+mlRmDEUyUGcK5LR0Bz8kw3TRzE6lEhQKGrKnS
+	 8KOaxWeLTNMpzMw1wbVmHcU4KkKSKP18uLLGYM6GtrlOF41u7L6ryrQAp0VQYfroLgw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pigmoral.tech;
-	spf=pass smtp.mailfrom=pigmoral.tech;
-	dkim=pass header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=YL6s9Wdv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=E+4HK9X6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A3A4606A333;
-	Tue, 22 Dec 2026 08:52:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A3A4606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pigmoral.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pigmoral.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DCE606A681;
+	Tue, 22 Dec 2026 08:55:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72DCE606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=YL6s9Wdv
-ARC-Seal: i=1; a=rsa-sha256; t=1797929515; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=ZyCpotvC7Ld2F408dj2Yhqu/ViAa+pP+8AV98DKxrb7BmuGYBzUrE0e9OtPmA+uQ2CVkRVKaXT62Z4B3TO1z1cR7es+rCIR1DQM2g1VJK5Lk/UXPrRSZ6ihZLUYby+xKwSKtyX4f+AXe/y/kRoA4X2peWIEfjivclR8K4QKzah4=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797929515; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=x+yvyhT8eIrZ7RwsqZ7ll7ZCLZsY8Q9MvAAnIFPp6p4=; 
-	b=GNxMz/CbiYsM8K6K0MvQeb68U3jvJ7d6qpqJZrTAnptjw77ZzMYnVlJZ0XAl4MG5ouzuANSXnInfqk4tjhgAe7nbZGVrBxbnFRm5trl7+p7BFPVIeOkOXcjKcEtg+cCZOvjb7UpVZW7dab9ga/43ecDNuBQ0QCtoIXrhWEXEVv4=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=pigmoral.tech;
-	spf=pass  smtp.mailfrom=junhui.liu@pigmoral.tech;
-	dmarc=pass header.from=<junhui.liu@pigmoral.tech>
-DKIM-Signature: a=rsa-sha256; b=YL6s9WdvOLYV2dyVZQIDvPOVvKNQpTgrOH21m0Aj0cxFsosCZ50SVxrgx9TauJrdvMnOMwq6L56VfcBJhYSzQADoCfkd4kmtSWnu/5MVuK9atab87NaUaw0jxN6UWsGA0UAgU5BhwGxnfonHabvCaGNVc7JrXcGfDmVwZTSCtBs=; c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1; bh=x+yvyhT8eIrZ7RwsqZ7ll7ZCLZsY8Q9MvAAnIFPp6p4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797929513838370.46363781947775;
-	Tue, 22 Dec 2026 00:51:53 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=E+4HK9X6
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8FCE620013A;
+	Tue, 22 Dec 2026 09:55:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797929715;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Kcuepb+SoPKqM8VusDG4MNEu9rIQ7TVZp53TAQ+H8d8=;
+	b=E+4HK9X6bQGzid9BtvplIokwHkxtSxza90cBLPs9viFY3p0E9yaiImPCQJ8jnB0zuycNsP
+	Qb8sc8BFy4HzfVI55SbkabQNNXAd7u68zSERp/rxcLDyAsDzWu3ey/jiaCOZhxTkRqvOOE
+	CmE/6I1WJ+WgIse9oYycuYQvpNlxZbes3Bgi18sIO78bESt7JIjio8dLuEcF4xnGqxc/y9
+	cYXgcQGD9Yy+MWJvkJCO3ig/BTzwU9PkvIEZ6ngUrIRd+X8DxaCpFedm5W3KBNA2olCAnP
+	jc87QW/7qN8kdapeS1hlx3VbyF0IWXBE69bNTEUyD/JamfpJUoSxU3CXeswTaQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797929715; a=rsa-sha256;
+	cv=none;
+	b=NcsBSYmMGo4vLSzuJCM2k7Np0CG657BETE1HYw9GG1pVdApIRfpZIVQTy1C/amT+/QOkdN
+	ADpiACqFXSbPxj8iqZzbszitNua1AuykVPTSCBhQkVKZOQ/uFhdQ2zzsQHDHra2EFeESqO
+	8l0SkShd+rkaNB/s/MWX74Gljw2fAh2QyJHNbR0GnpCW+odb/wi7W6Atmo0W+HRtgIg0bz
+	iXeb31aKgE0ApbMGkJQFRkLBqXQR4dzIpOQ+fS/uTZdfzIo/OsOHfy0CXlIPE/p7ajLABE
+	MvLSulMnyP75wM8qtYu5seW3QETtnatbff02vl26vgOl5EjZctOP2PsF3VI/RA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797929715;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Kcuepb+SoPKqM8VusDG4MNEu9rIQ7TVZp53TAQ+H8d8=;
+	b=Z7VuCee9TgIiPcrG5Yfo/5JCArPt7LhsQpd/NYxFAfE0PGTOcDhe5kaD8h/+gC+KOBGi1x
+	3RWoO6m5YnBwJy0KeDh9l2E4hGDj27WOihrpufYEYf/kyS1e3kia/d4jMprdNXlSsD9B8b
+	xBWWXkYE2cPvijoYCr7oC3E1ndTJ+CV3MqDbVZ7fdbsMrHMZmcnhg7P7PuhBcj6tMlVcOi
+	iwl/kXfAAzYAKlEevvmZ8HHPaqQAfmWOsyZclRyUB5xqxrywRlulVPN6eLLqvsDZoL0Gz9
+	/UkNlVXgZ6WxfG70xP9GQ6Y/w8+Q2ZDNRCiA/jdOC9ILi09/wSAbaMr+/YdgMQ==
+Date: Tue, 22 Dec 2026 09:55:14 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: shun peng <pengshun2007@gmail.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>, 
+	Angelo Dureghello <angelo@kernel-space.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, kernel@pengutronix.de, 
+	linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
+	Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>, Haibo Chen <haibo.chen@nxp.com>, 
+	Enric Balletbo i Serra <eballetb@redhat.com>
+Subject: Re: [PATCH v8 1/6] can: flexcan: use dedicated IRQ handlers for
+ multi-IRQ platforms
+Message-ID: <20261222-smooth-sly-cassowary-01d89c-mkl@pengutronix.de>
+References: <20261221-flexcan-s32-v8-0-8c9c843df9ea@pengutronix.de>
+ <20261221-flexcan-s32-v8-1-8c9c843df9ea@pengutronix.de>
+ <CAAYdFTeaWLKq+=aJaPki8iioubmrCwpWpfxfSjmfA5UUnO_whA@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -55,149 +92,87 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ism3d7gxtzg4hmjz"
+Content-Disposition: inline
+In-Reply-To: <CAAYdFTeaWLKq+=aJaPki8iioubmrCwpWpfxfSjmfA5UUnO_whA@mail.gmail.com>
+
+
+--ism3d7gxtzg4hmjz
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:51:46 +0800
-Message-Id: <DNR4TGXE1NZ7.WR72U65FO9I4@pigmoral.tech>
-From: "Junhui Liu" <junhui.liu@pigmoral.tech>
-To: "Han Gao" <rabenda.cn@gmail.com>, "Guodong Xu"
- <guodong.xu@oss.qualcomm.com>
-Cc: "Yixun Lan" <dlan@kernel.org>, "Junhui Liu" <junhui.liu@pigmoral.tech>,
- "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
- <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Paul Walmsley"
- <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert Ou"
- <aou@eecs.berkeley.edu>, "Troy Mitchell"
- <troy.mitchell@linux.spacemit.com>, "Alexandre Ghiti" <alex@ghiti.fr>,
- "Anup Patel" <anup@brainfault.org>, "Inochi Amaoto" <inochiama@gmail.com>,
- <devicetree@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>, <linux-kernel@vger.kernel.org>, "Guodong Xu"
- <guodong.xu@linux.dev>
-Subject: Re: [PATCH v2] riscv: dts: spacemit: k3: Mark the ACLINT SSWI and
- MSWI nodes as reserved
-X-Mailer: aerc 0.22.0
-References: <20261220-k3-dts-sswi-disable-v2-1-cbae055bbde6@oss.qualcomm.com> <20261221150835.1678794-1-rabenda.cn@gmail.com>
-In-Reply-To: <20261221150835.1678794-1-rabenda.cn@gmail.com>
-X-ZohoMailClient: External
+Subject: Re: [PATCH v8 1/6] can: flexcan: use dedicated IRQ handlers for
+ multi-IRQ platforms
+MIME-Version: 1.0
 
-Hi Han,
-
-On Mon Dec 21, 2026 at 11:08 PM CST, Han Gao wrote:
-> On Sun, 20 Dec 2026 07:22:16 -0500 Guodong Xu <guodong.xu@oss.qualcomm.co=
-m> wrote:
+On 22.12.2026 12:55:36, shun peng wrote:
+> Hi Marc, Ciprian,
 >
->> The K3 has two IPI devices in each of S-mode and M-mode: the IMSIC, and
->> the ACLINT SSWI or MSWI [1].
->>=20
->> In S-mode the kernel uses the one whose node comes first in k3.dtsi.
->> Today that is the IMSIC, and with the SSWI driver built in
->> (CONFIG_ACLINT_SSWI=3Dy) the SSWI probe fails on each boot:
->>=20
->> [    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPI=
-s using interrupt 1
->> [    0.000000] irq_aclint_sswi: unable to create muxed IPIs
->> [    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-controller=
-@f181c000 ((____ptrval____)), parent (____ptrval____)
->>=20
->> With the two nodes swapped the IMSIC fails to initialize instead, and
->> the devices behind it get no interrupt.
->>=20
->> The IMSIC is the IPI device of the ratified AIA specification; the
->> ACLINT SSWI specification was never ratified [2].
->>=20
->> In M-mode the firmware uses the IMSIC: U-Boot sets the mimsic and
->> maplic nodes to "okay" for OpenSBI [3], and with both the IMSIC and the
->> MSWI enabled OpenSBI reports [4]:
->>=20
->>   Platform IPI Device         : aia-imsic
->>=20
->> Mark the SSWI and MSWI nodes as reserved, so that the IMSIC is the IPI
->> device in both modes. The MTIMER node is not changed.
+> > The combined flexcan_irq() handler is preserved for single-IRQ
+> > platforms with no functional change.
 >
-> Out of curiosity, why can't OpenSBI handle this dynamically via FDT fixup=
- by
-> marking it as reserved?
-
-I've not checked the OpenSBI code yet, but even if OpenSBI does this, users
-may provide a separate FDT for the kernel rather than reuse the one passed
-by OpenSBI. And U-Boot may not apply the same fixup to the kernel's FDT.
-
-Best regards,
-Junhui Liu
-
+> While testing the series on a SpacemiT K3, I was able to reproduce
+> the ESR double-read issue reported by Sashiko, including in the
+> combined flexcan_irq() handler.
 >
->>=20
->> Suggested-by: Yixun Lan <dlan@kernel.org>
->> Link: https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pig=
-moral.tech [1]
->> Link: https://lore.kernel.org/r/CAAhSdy3Rmhhv5uzOzCT_B3EzQiXgV1FejZQbc5s=
-LpwwFOXd5cg@mail.gmail.com [2]
->> Link: https://patch.msgid.link/20261116102653.36927-2-e@freeshell.de [3]
->> Link: https://lore.kernel.org/r/DNIWWR161JUA.3ERM361S3S0A8@pigmoral.tech=
- [4]
->> Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
->> ---
->> Anup gave the same advice on Inochi's RFC for a priority among the IPI
->> devices [5]: for IMSIC based IPIs, disable the ACLINT SSWI node.
->>=20
->> The MSWI part is not tested on my boards: they run the vendor firmware,
->> which has its own device tree. It relies on Junhui's test [4].
->>=20
->> [5] https://lore.kernel.org/r/CAAhSdy3LxD2-yuvRfbuRxyZdYLQe74PjDi5yDqLpL=
-MdFFq2-KA@mail.gmail.com
->> ---
->> Changes in v2:
->> - Drop the RFC tag.
->> - Use status =3D "reserved" and add a comment (Yixun).
->> - Mark aclint_mswi as reserved too (Yixun, Junhui).
->> - Commit message: updated to state that the node order decides which
->>   device provides the IPIs. In v1 I mentioned an access fault with
->>   irqchip.riscv_imsic_noipi, but it came from the vendor firmware and
->>   is gone since v4.0.7 (Junhui).
->> - Link to v1: https://patch.msgid.link/20261204-k3-dts-sswi-disable-v1-1=
--a852d915128f@oss.qualcomm.com
->> ---
->>  arch/riscv/boot/dts/spacemit/k3.dtsi | 4 ++++
->>  1 file changed, 4 insertions(+)
->>=20
->> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/=
-spacemit/k3.dtsi
->> index e89d2cc5ca8cc..93e10c15a6cba 100644
->> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
->> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
->> @@ -1474,6 +1474,8 @@ aclint_mswi: interrupt-controller@f1810000 {
->>  					      <&cpu2_intc 3>, <&cpu3_intc 3>,
->>  					      <&cpu4_intc 3>, <&cpu5_intc 3>,
->>  					      <&cpu6_intc 3>, <&cpu7_intc 3>;
->> +			/* Not used: the M-mode IMSIC provides the IPIs */
->> +			status =3D "reserved";
->>  		};
->> =20
->>  		aclint_mtimer: timer@f1814000 {
->> @@ -1495,6 +1497,8 @@ aclint_sswi: interrupt-controller@f181c000 {
->>  					      <&cpu2_intc 1>, <&cpu3_intc 1>,
->>  					      <&cpu4_intc 1>, <&cpu5_intc 1>,
->>  					      <&cpu6_intc 1>, <&cpu7_intc 1>;
->> +			/* Not used: the IMSIC provides the IPIs */
->> +			status =3D "reserved";
->>  		};
->>  	};
->>  };
->>=20
->> ---
->> base-commit: 9606889b9da76bfb92eb711088e0b26902b72bdf
->> change-id: 20261204-k3-dts-sswi-disable-ee9df877e306
->>=20
->> Best regards,
->> -- =20
->> Guodong Xu <guodong.xu@oss.qualcomm.com>
->>=20
->>=20
->> _______________________________________________
->> linux-riscv mailing list
->> linux-riscv@lists.infradead.org
->> http://lists.infradead.org/mailman/listinfo/linux-riscv
->>=20
+> K3 has two IRQ lines, so for this test I registered the combined
+> handler on both lines. Only the error IRQ fired during the test.
 >
-> Sent using hkml (https://github.com/sjp38/hackermail)
+> With CAN0 running at 50 kbit/s and berr-reporting enabled, I
+> provoked bit0 errors by muxing only the RX pin and leaving TX
+> unmuxed. I sent a single frame and let the controller retry until
+> it went bus-off.
+>
+> Two consecutive reads of ESR returned:
+>
+>     0x00044042
+>     0x00040042
+>
+> BIT0_ERR was cleared by the first read.
+>
+> I then compared the original driver, the driver with just patch 1/6
+> applied, and a local change passing a single ESR snapshot to both
+> helpers:
+>
+>                             IRQs    BIT0 error frames
+>     Before patch 1/6          32                   32
+>     With patch 1/6            32                    0
+>     With a single ESR read    32                   32
 
+Good work!
+
+> "Single ESR read" means reading ESR once in flexcan_irq() and passing
+> the value to both helpers.
+
+Can you send an incremental patch against patch #1 of v8?
+
+> I ran each test twice with identical results. Warning, passive and
+> bus-off were reported correctly in all runs.
+>
+> I also reproduced the same issue in flexcan_irq_esr() from patch 5/6.
+>
+> These tests were done with the FlexCAN driver built as an external
+> module against the K3 vendor kernel (6.18.3-generic).
+
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--ism3d7gxtzg4hmjz
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayo68AAKCRDMOmT6rpmt
+0i3rAQCb5ifURF5jNZr4LcjP2lKBPLZd+T8Txf3l2VQnmeovpwEAx3994k83XPB6
+zJKxpnzScAYdaw4jCGSXSb5/ojFIngo=
+=z/Ew
+-----END PGP SIGNATURE-----
+
+--ism3d7gxtzg4hmjz--
