@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797927321;
-	b=R25EQzkPcRnh6k1zITBXtekyQ1UTNNkQbWlNjk2grU0e5zbPKXmkabtxSaux4AVeXKlK
-	 lWxz4zw5UGkNQXVLAPzZkzUrcTRQ/EDxjHhRPKHAqzxzrYjLRRRFsv6Yyvza9V4ZsIBaq
-	 /+XZhcjpYdc6hp8d2UmAWhaFX9vxNHeDw/sy9LR2uR54nAe65REmOqFobAH09qHqwUUXC
-	 ktRByA9bdcF5DQ4sJx2GrI7kImjMzym4cewyvARIJWVK+qpxD3IMm1ngH9frAGtn7jSBh
-	 KGKi/Qaw3mMPtA/Ia6ODh/wVuQJuAdagLD3EozFHGCXnpG85B9cXooABw4Lz8ZyRumw==
+	t=1797927317;
+	b=23/OYLZfpNShukLjsYYfqhy9bJCaCd/9b+lalrk0uqY2cN0TFxO5y+94BrlwjWhUzZfi
+	 cgq4tI4Btgbjq48jtfFfwDTAfmlMRniuWhvYCzw6lTLf2inPxen5Zk8Ny0YsOr4dyA6KH
+	 CaOSESxeQv9x+mWyQ8RA0svhHwDJWuUBvyHWqM6vGIHG3EBJBiO4u9RG2+a9zFmMzDMt2
+	 Gqz5L14Y8HzSmS3KqNtDOV/OG0Avqpm6qrz1TRC+aAFnj+qtfQOj+ejvoSGbcAsNMmmIH
+	 eKyJUonUkQGYR6KL7wSv/fk8kKuaP1dnS9KmDzzf/qqX8zJ5j97Zp/qxzgJZK6xikWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927317;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=m/xzZ9fC/Rcf808aaVzVMatPRRktd1T5qVAUY5jkrFI=;
-	b=fjz8evuWeV5Ccf367QZuQHpi+XOI1QEx5y2T07TREiTtVWhoFOSWyF9j+slXvJkNuusN
-	 7Rr7rBZaiUa045T+fYaFD5y4ZoPk5HfqXVr7cEgMEle/H12TB8GIqjKfsXhoAuS3GEBzX
-	 7bEkZleINZN65VnzT88VzNrowLLs0MB8mgV3mjTx5wQvwtY6Al6heEcc0XW7zIsPk6rX3
-	 ORqBhIeyc2iPr58Sz9mlRPzN7Ng+8yN+EFZ70Gcmyn1uXW9ZVunBSsaCuoBS7MBgl2rbn
-	 1l8J77ZH95ci6h4zflVvg1HdXkjwj2lDUXlnzOpFFeifpPPLqRaXHlSZfHSATG3fgXA==
+	bh=7E2gO2dcLm3Dv4HOAaY/NCTgjblDncyksUTyFesFuhs=;
+	b=ym+GWaK0NX5hVuJRbLEAmG765M6rKQ6lGDNZl7c3ebJMNjqCKKGXLHyAWc2RJHxSuBNv
+	 FFtjYZQm5RcfcVRRRnkV0sXc5gpSnOcN4iqCj8Wda+3zY6HsTAaZXL3N1X4tfR9qGmga5
+	 w7rMrYvaEzbeVHxloQyyqvD++5cB0RrBY42jQqByXnLK2FyoLsnj82SZVrqbZuK+Y0bX6
+	 YgIkPnG4k4mwHpVoLwUmNrtT2jtAXWyGBOGhD2XtArwItgGAswmLb9nrmPVsLNsJCmeI9
+	 mcmReUwAmhaBSWoxEgCGmiisSrH7FXhToZEZvosKyYXJ/4xQc0vjN5qrY80+uRZcuvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=oPZliZSB;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=QPsQ2eG+;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C681D606A690;
-	Tue, 22 Dec 2026 08:15:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C681D606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F5C606A686;
+	Tue, 22 Dec 2026 08:15:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F5C606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=oPZliZSB
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=QPsQ2eG+
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 21BF324A;
-	Tue, 22 Dec 2026 09:12:15 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id CB1F6177A;
+	Tue, 22 Dec 2026 09:12:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797927136;
-	bh=fbDqzo3ZbWfxoRsg+1QXv/F7uWp85GFJogxfu2pgOJ8=;
+	s=mail; t=1797927132;
+	bh=CAeEUIpNmV+DzBdHFT0ji1HJI15nVBUu1dThimXNH3w=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=oPZliZSByei0po++/1/MLpLcKK8wTDKBPXwllHQV67j8M0Sx/+BSWk8q20mFnhTBK
-	 OCfBKec1aXv9Lq6sX7PlwJ48NT4YWHd/lWLFyotxtnoXAglWwom/MsfaN7PWYRU416
-	 UgP7t5srToh+dUZ41OIS5sH4eihR2Hn1MmDPDnxA=
+	b=QPsQ2eG+KRLiwBJ7aGNJzY5+qqWiJv8sMS1K0/YfS4WX8idtuGae7ywLC08gPA5lY
+	 mdc+TILJHbHa2Yu5qh1j8C6LM8Iy7yy7VT5zaTOjZ7v7J7E0FVGd/Em6Oje+UcZJfC
+	 dD7ar6c1HJZjCE0KKJSpaElKgmV4EYqe9IMOiFx4=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Tue, 22 Dec 2026 10:14:28 +0200
-Subject: [PATCH v8 11/11] arm64: dts: ti: beagley-ai: Enable HDMI display
- and audio
+Date: Tue, 22 Dec 2026 10:14:25 +0200
+Subject: [PATCH v8 08/11] drm/tidss: Remove the global dispc_common_regmap
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-beagley-ai-display-v8-11-fabb678aefee@ideasonboard.com>
+Message-Id: <20261222-beagley-ai-display-v8-8-fabb678aefee@ideasonboard.com>
 References: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
 In-Reply-To: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -75,265 +74,116 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
- Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>, 
- Andrew Davis <afd@ti.com>
+ Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7359;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3735;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=zRSkDW7+4/rjcD18jSSj/p17MnJNsI4/YLAiKCW/17A=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF71WOGX/zxP63/Na+Yug4jX/dYKepW1aV+H
- xj9g5Aiiw6JAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxewAKCRD6PaqMvJYe
- 9cJIEACYkEwMMy+Crg5x0uDEChN7fwNc82mNva1sAFZ5cGJFSIZpKJFXf2KZC9DGl25f35Rjyj9
- 7aE4nqGj2mOqHKuK6tca6OhlqzBzJp6Eln+GZW+/kfu2dmDcljVHeK+8ogrkTPxbNzqQc7jDRlT
- rO72Z7YfSCaInygtatYlRlfk0ifD2nVZAgAY1cYesvSeopY3ZUD1GE64IlaGMr0/HOHFARjP1ur
- rjBHIAVxrnYisTl5ct41Z7ZxkMXdWsoj69bFHdy/3BYYRletVEpfvlbnyVs4K6FsxVom3mC2Vqv
- fAKGE8ZUbZ80UXt4uYie9DdubNeh+3hnmOP1L1PAB9nqZNC2LiNFHZPHavy6j/wQ2dUnezmXrjy
- QJKmU7BdYHfpFKIWx05G2Xgc14G8fNuCNE7VegQUqGtXh9s6bzMFbW4Va/MMnsfn7gYr8xgblIS
- NFP6hu3Zn61r5wqs2Ud3g/V1VoBhFsnNuW1IjCDwax3C6kPa0sFt6NC2CV5DL6Y7SD6lBqJt3OH
- 7LF4f4CIJnS4cvks3YWkuMp9muyYF675FaWDHxCoG0YUsVZH3A53F968uB11NcFkIcs9xjYKUD9
- JSwpuRm+YT+rlUdCXtj8nDUSeY3l1htNCrNsrs7l2sU0cQOgPeH6dI/xQbRPd2ke8ONg1IW/toF
- tkGar+T3GzHk7iw==
+ bh=CAeEUIpNmV+DzBdHFT0ji1HJI15nVBUu1dThimXNH3w=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF6tSylTZ3o0gJdTNhnEk5MnkT1dpN3x0E93
+ w4x9pUDi/iJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxegAKCRD6PaqMvJYe
+ 9TRVD/4xF6gBILRNasmffVrhOYmhK4PdemTOa+MVfLkwI11s7ilYmQVpYWRdkaS4J5uuBwsOqhW
+ f9PghqBt9n4kVOBOdsvlqzdIQwJAu/7tYcavoGdmZ3BWoEArP/EaXRtffJ/PKxbdPpjdBoXD+l1
+ 18Vc5IwvsR6Ybhd+PPdRV4VatPZIKpkzsbNGJeSCDxh+04qPOGxlbDTVBltoEA1tGYDYO4I6h7M
+ /H/oK71KcnkQX8uPa0qbD717zzXGx5mdLN4L7GVuOXDJnSPjMRbe1F1KP+RQpHw6X2ZyS9U+BTG
+ 0kXDAE9iqf3Mz06LUDkEvG9pUciPailE3clPJRw3AOW3JAk2/FfJthwEd8OHEa2wfcKoYqIRhd6
+ qUBW0bG64skTYMvBhzU6psEanbPkOIW/NiN5KT2Yg/yvzRAhWeItngdWdc8AXTH+EcCGVKTK4a5
+ Ey19qI3lAPx7mqY9PlQXciIBtxE3OJ3vxY0xFdWt6VwfdcGihQmbDM0QDkzS57o2EvB/WpseBqB
+ IYWO9/H2ucSuhP1UAH5M8c7SYfLGgMNaxF6bxyTzY+jJaNa++BEDOpe9g+JS7vyZRay05DjK79e
+ RUNTj+XIs7g8+KNU8LoXoh9p2nFO+9+FT73uuTR0kjXllk17xemoWQSu1CPQaKPnzegsmJQp999
+ HxkJv16kazAqe+w==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 
-From: Andrew Davis <afd@ti.com>
+The offsets of the DSS common registers differ between the DSS versions,
+and the driver handles this with per-version offset tables. The table is
+stored in a global dispc_common_regmap variable, and set during probe.
+This has worked so far as there has only been a single DSS instance per
+SoC.
 
-Enable HDMI support for BeagleY-AI platform. The display controller used is
-TIDSS and the HDMI bridge used is IT66122.
+With AM62P, we have two DSS instances, and while they are identical IPs
+and thus have identical register maps, they both write the same
+dispc_common_regmap. This doesn't cause any issues, but it is rather
+ugly to store per-device data in a global variable.
 
-Based on DT by: Robert Nelson <robertcnelson@gmail.com>
+Clean it up by dropping the global variable, and using the common
+register map from the device's feature data (dispc->feat->common_regs)
+instead. Accessing the registers thus requires having access to the
+dispc_device, and to keep this change small, the register access macro
+is changed to access the struct dispc_device as a local variable
+'dispc'. The only case where a local variable named so is not already
+present is tidss_configure_oldi(), so that function needs a slight
+additional change.
 
-Signed-off-by: Andrew Davis <afd@ti.com>
-Signed-off-by: Swamil Jain <s-jain1@ti.com>
-[tomi.valkeinen: cosmetic fixes]
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts | 179 +++++++++++++++++++++++++
- 1 file changed, 179 insertions(+)
+ drivers/gpu/drm/tidss/tidss_dispc.c      | 11 ++++-------
+ drivers/gpu/drm/tidss/tidss_dispc_regs.h |  8 ++++----
+ 2 files changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts b/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-index 8b4b3b80a29d..4fe8ee3beacf 100644
---- a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-+++ b/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-@@ -159,6 +159,34 @@ dsi_csi_mux: mux-controller {
- 		/* state = SEL + 2*OE : 0 = DSI0, 1 = CSI1, 2,3 = off */
- 		idle-state = <2>;
- 	};
-+
-+	hdmi0: connector-hdmi {
-+		compatible = "hdmi-connector";
-+		label = "hdmi";
-+		type = "d";
-+		port {
-+			hdmi_connector_in: endpoint {
-+				remote-endpoint = <&it66122_out>;
-+			};
-+		};
-+	};
-+
-+	sound0: sound {
-+		compatible = "simple-audio-card";
-+		simple-audio-card,name = "it66122 HDMI";
-+		simple-audio-card,format = "i2s";
-+		simple-audio-card,bitclock-master = <&hdmi_dailink_master>;
-+		simple-audio-card,frame-master = <&hdmi_dailink_master>;
-+
-+		hdmi_dailink_master: simple-audio-card,cpu {
-+			sound-dai = <&mcasp1>;
-+			system-clock-direction-out;
-+		};
-+
-+		simple-audio-card,codec {
-+			sound-dai = <&it66122>;
-+		};
-+	};
+diff --git a/drivers/gpu/drm/tidss/tidss_dispc.c b/drivers/gpu/drm/tidss/tidss_dispc.c
+index 9705e25b4b6b..de218ccf918a 100644
+--- a/drivers/gpu/drm/tidss/tidss_dispc.c
++++ b/drivers/gpu/drm/tidss/tidss_dispc.c
+@@ -383,8 +383,6 @@ const struct dispc_features dispc_am62l_feats = {
+ 	.has_vp_control_dpienable = true,
  };
  
- &main_pmx0 {
-@@ -205,6 +233,13 @@ J722S_IOPAD(0x0240, PIN_INPUT, 7) /* (B24) MMC1_SDCD.GPIO1_48 */
- 		bootph-all;
- 	};
+-static const u16 *dispc_common_regmap;
+-
+ struct dss_vp_data {
+ 	u32 *gamma_table;
+ 	bool dpi_output;
+@@ -475,16 +473,17 @@ static u32 dispc_vp_read(struct dispc_device *dispc, u32 hw_videoport, u16 reg)
+ int tidss_configure_oldi(struct tidss_device *tidss, u32 hw_videoport,
+ 			 u32 oldi_cfg)
+ {
++	struct dispc_device *dispc = tidss->dispc;
+ 	u32 count = 0;
+ 	u32 oldi_reset_bit = BIT(5 + hw_videoport);
  
-+	main_i2c1_pins_default: main-i2c1-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_IOPAD(0x01e8, PIN_INPUT_PULLUP, 0) /* (C24) I2C1_SCL */
-+			J722S_IOPAD(0x01ec, PIN_INPUT_PULLUP, 0) /* (A22) I2C1_SDA */
-+		>;
-+	};
-+
- 	mdio_pins_default: mdio-default-pins {
- 		pinctrl-single,pins = <
- 			J722S_IOPAD(0x0160, PIN_OUTPUT, 0) /* (AC24) MDIO0_MDC */
-@@ -254,6 +289,47 @@ vdd_3v3_sd_pins_default: vdd-3v3-sd-default-pins {
- 			J722S_IOPAD(0x0254, PIN_OUTPUT, 7) /* (E25) USB0_DRVVBUS.GPIO1_50 */
- 		>;
- 	};
-+
-+	dss1_pins_default: dss1-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_IOPAD(0x0100, PIN_OUTPUT, 0) /* (AB23) VOUT0_VSYNC */
-+			J722S_IOPAD(0x00f8, PIN_OUTPUT, 0) /* (AB24) VOUT0_HSYNC */
-+			J722S_IOPAD(0x0104, PIN_OUTPUT, 0) /* (AC26) VOUT0_PCLK */
-+			J722S_IOPAD(0x00fc, PIN_OUTPUT, 0) /* (AC27) VOUT0_DE */
-+			J722S_IOPAD(0x00b8, PIN_OUTPUT, 0) /* (W27) VOUT0_DATA0 */
-+			J722S_IOPAD(0x00bc, PIN_OUTPUT, 0) /* (W25) VOUT0_DATA1 */
-+			J722S_IOPAD(0x00c0, PIN_OUTPUT, 0) /* (W24) VOUT0_DATA2 */
-+			J722S_IOPAD(0x00c4, PIN_OUTPUT, 0) /* (W23) VOUT0_DATA3 */
-+			J722S_IOPAD(0x00c8, PIN_OUTPUT, 0) /* (W22) VOUT0_DATA4 */
-+			J722S_IOPAD(0x00cc, PIN_OUTPUT, 0) /* (W21) VOUT0_DATA5 */
-+			J722S_IOPAD(0x00d0, PIN_OUTPUT, 0) /* (Y26) VOUT0_DATA6 */
-+			J722S_IOPAD(0x00d4, PIN_OUTPUT, 0) /* (Y27) VOUT0_DATA7 */
-+			J722S_IOPAD(0x00d8, PIN_OUTPUT, 0) /* (AA24) VOUT0_DATA8 */
-+			J722S_IOPAD(0x00dc, PIN_OUTPUT, 0) /* (AA27) VOUT0_DATA9 */
-+			J722S_IOPAD(0x00e0, PIN_OUTPUT, 0) /* (AA25) VOUT0_DATA10 */
-+			J722S_IOPAD(0x00e4, PIN_OUTPUT, 0) /* (AB25) VOUT0_DATA11 */
-+			J722S_IOPAD(0x00e8, PIN_OUTPUT, 0) /* (AA23) VOUT0_DATA12 */
-+			J722S_IOPAD(0x00ec, PIN_OUTPUT, 0) /* (AA22) VOUT0_DATA13 */
-+			J722S_IOPAD(0x00f0, PIN_OUTPUT, 0) /* (AB26) VOUT0_DATA14 */
-+			J722S_IOPAD(0x00f4, PIN_OUTPUT, 0) /* (AB27) VOUT0_DATA15 */
-+			J722S_IOPAD(0x005c, PIN_OUTPUT, 1) /* (AC25) GPMC0_AD8.VOUT0_DATA16 */
-+			J722S_IOPAD(0x0060, PIN_OUTPUT, 1) /* (U26) GPMC0_AD9.VOUT0_DATA17 */
-+			J722S_IOPAD(0x0064, PIN_OUTPUT, 1) /* (V27) GPMC0_AD10.VOUT0_DATA18 */
-+			J722S_IOPAD(0x0068, PIN_OUTPUT, 1) /* (V25) GPMC0_AD11.VOUT0_DATA19 */
-+			J722S_IOPAD(0x006c, PIN_OUTPUT, 1) /* (V26) GPMC0_AD12.VOUT0_DATA20 */
-+			J722S_IOPAD(0x0070, PIN_OUTPUT, 1) /* (V24) GPMC0_AD13.VOUT0_DATA21 */
-+			J722S_IOPAD(0x0074, PIN_OUTPUT, 1) /* (V22) GPMC0_AD14.VOUT0_DATA22 */
-+			J722S_IOPAD(0x0078, PIN_OUTPUT, 1) /* (V23) GPMC0_AD15.VOUT0_DATA23 */
-+		>;
-+	};
-+
-+	main_mcasp1_pins_default: main-mcasp1-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_IOPAD(0x0090, PIN_INPUT, 2) /* (P27) GPMC0_BE0n_CLE.MCASP1_ACLKX */
-+			J722S_IOPAD(0x0098, PIN_INPUT, 2) /* (V21) GPMC0_WAIT0.MCASP1_AFSX */
-+			J722S_IOPAD(0x008c, PIN_OUTPUT, 2) /* (N23) GPMC0_WEn.MCASP1_AXR0 */
-+		>;
-+	};
+-	dispc_vp_write(tidss->dispc, hw_videoport, DISPC_VP_DSS_OLDI_CFG, oldi_cfg);
++	dispc_vp_write(dispc, hw_videoport, DISPC_VP_DSS_OLDI_CFG, oldi_cfg);
+ 
+-	while (!(oldi_reset_bit & dispc_read(tidss->dispc, DSS_SYSSTATUS)) &&
++	while (!(oldi_reset_bit & dispc_read(dispc, DSS_SYSSTATUS)) &&
+ 	       count < 10000)
+ 		count++;
+ 
+-	if (!(oldi_reset_bit & dispc_read(tidss->dispc, DSS_SYSSTATUS)))
++	if (!(oldi_reset_bit & dispc_read(dispc, DSS_SYSSTATUS)))
+ 		return -ETIMEDOUT;
+ 
+ 	return 0;
+@@ -2937,8 +2936,6 @@ int dispc_init(struct tidss_device *tidss)
+ 
+ 	dispc->num_fourccs = num_fourccs;
+ 
+-	dispc_common_regmap = dispc->feat->common_regs;
+-
+ 	r = dispc_iomap_resource(pdev, dispc->feat->common,
+ 				 &dispc->base_common);
+ 	if (r)
+diff --git a/drivers/gpu/drm/tidss/tidss_dispc_regs.h b/drivers/gpu/drm/tidss/tidss_dispc_regs.h
+index 13ff00696c2e..d0dfc3ad326c 100644
+--- a/drivers/gpu/drm/tidss/tidss_dispc_regs.h
++++ b/drivers/gpu/drm/tidss/tidss_dispc_regs.h
+@@ -47,12 +47,12 @@ enum dispc_common_regs {
  };
  
- &cpsw3g {
-@@ -334,6 +410,13 @@ J722S_MCU_IOPAD(0x050, PIN_INPUT_PULLUP, 0)	/* (C6) WKUP_I2C1_SDA */
- 		>;
- 		bootph-all;
- 	};
-+
-+	hdmi_gpio_pins_default: hdmi-gpio-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_MCU_IOPAD(0x0038, PIN_INPUT_PULLUP | PIN_DEBOUNCE_CONF6, 7) /* (D8) MCU_MCAN0_RX.MCU_GPIO0_14 HDMI_INTn */
-+			J722S_MCU_IOPAD(0x0034, PIN_OUTPUT_PULLUP, 7) /* (B2) MCU_MCAN0_TX.MCU_GPIO0_13 HDMI_RSTn */
-+		>;
-+	};
- };
+ /*
+- * dispc_common_regmap should be defined as const u16 * and pointing
+- * to a valid dss common register map for the platform, before the
+- * macros below can be used.
++ * The offsets of the common registers differ between the DSS versions. The
++ * macros below look up the offset from the common register map, and they can
++ * only be used where 'struct dispc_device *dispc' is in scope.
+  */
  
- &wkup_uart0 {
-@@ -435,6 +518,54 @@ rtc: rtc@68 {
- 	};
- };
+-#define REG(r) (dispc_common_regmap[r ## _OFF])
++#define REG(r) (dispc->feat->common_regs[r ## _OFF])
  
-+&main_i2c1 {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_i2c1_pins_default>;
-+	clock-frequency = <400000>;
-+
-+	it66122: bridge-hdmi@4c {
-+		compatible = "ite,it66122";
-+		reg = <0x4c>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&hdmi_gpio_pins_default>;
-+		vcn33-supply = <&vdd_3v3>;
-+		vcn18-supply = <&buck2_reg>;
-+		vrf12-supply = <&ldo2_reg>;
-+		reset-gpios = <&mcu_gpio0 13 GPIO_ACTIVE_LOW>;
-+		interrupt-parent = <&mcu_gpio0>;
-+		interrupts = <14 IRQ_TYPE_EDGE_FALLING>;
-+		#sound-dai-cells = <0>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			/*
-+			 * HDMI can be serviced with 3 potential VPs -
-+			 * (DSS0 VP1 / DSS1 VP0 / DSS1 VP1).
-+			 * For now, we will service it with DSS1 VP0.
-+			 */
-+			port@0 {
-+				reg = <0>;
-+
-+				it66122_in: endpoint {
-+					bus-width = <24>;
-+					remote-endpoint = <&dss1_dpi0_out>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+
-+				it66122_out: endpoint {
-+					remote-endpoint = <&hdmi_connector_in>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
- &sdhci1 {
- 	/* SD/MMC */
- 	vmmc-supply = <&vdd_mmc1>;
-@@ -467,4 +598,52 @@ &main_i2c2 {
- 	status = "disabled";
- };
- 
-+&dss1 {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&dss1_pins_default>;
-+
-+	clocks = <&k3_clks 232 8>,
-+		 <&k3_clks 232 0>,
-+		 <&k3_clks 232 4>;
-+
-+	assigned-clocks = <&k3_clks 241 0>, /* DSS1-VP0 */
-+			  <&k3_clks 240 0>, /* DSS1-VP1 */
-+			  <&k3_clks 245 0>; /* DPI Output */
-+
-+	assigned-clock-parents = <&k3_clks 241 2>, /* PLL 17 HDMI */
-+				 <&k3_clks 240 1>, /* PLL 18 DSI */
-+				 <&k3_clks 245 2>; /* DSS1-DPI0 */
-+
-+	ports {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		/* DSS1-VP0: DPI/HDMI Output */
-+		port@0 {
-+			reg = <0>;
-+
-+			dss1_dpi0_out: endpoint {
-+				remote-endpoint = <&it66122_in>;
-+			};
-+		};
-+	};
-+};
-+
-+&mcasp1 {
-+	status = "okay";
-+	#sound-dai-cells = <0>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_mcasp1_pins_default>;
-+	auxclk-fs-ratio = <2177>;
-+	op-mode = <0>; /* MCASP_IIS_MODE */
-+	tdm-slots = <2>;
-+	serial-dir = <  /* 0: INACTIVE, 1: TX, 2: RX */
-+		1 0 0 0
-+		0 0 0 0
-+		0 0 0 0
-+		0 0 0 0
-+	>;
-+};
-+
- #include "k3-j722s-ti-ipc-firmware.dtsi"
+ #define DSS_REVISION			REG(DSS_REVISION)
+ #define DSS_SYSCONFIG			REG(DSS_SYSCONFIG)
 
 -- 
 2.53.0
