@@ -1,91 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.103
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.64
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797932244;
-	b=0D3TonAGSYnr6lYyXVpMe1+gZlfNXNioLFv0ZSjQ+mWhK39ZCwpFrmKYoTcTav5hny3x
-	 FcL69BNQD+TtHqfcwsOSp4NB9EgymNFVG2REgYX7LtXhRt/5jLjUW1fG99w0fZJm5hQs7
-	 kUxD/+sdRxC5O1fNDiqkLL1LPP6Aqw0A/aXXTGqVqDl6yYvwA4o2UPJ0FXHx37WEv9UnF
-	 yZqkYEJXV8mgpV8kAM2EOfTAUrqq9icMfas4hBLQwLRHaGIU/d37TBkeHwQMvlhp/f7Gl
-	 4t/8G3AyQ0znN2dXLlZBMjz+eTIyaUB76lZfRdk3A7dtgonFDkTtJ53We3JIVfaT8NA==
+	t=1797932307;
+	b=jNWDfWJ555ASMlkZLJlaEs56ODxZSVcdNGUWyPO8UhmOtZ9Qf9q9lGyekLk37Q0E1hwI
+	 gN8/fRK+Vb/mDmzJijCWtyoqhpEFpJWFrb32ZmRy2Ca0bfKytrShQPSLX93w50If37/ry
+	 niYrC0vliWzGW/2JAmM/NBxIzgsiaFHKIuhW0SRZhZ+adYcXCjF0UWmU5fdcpPyvw4ObS
+	 Z+7jlhA5PHw9+v4xy543FNG5pQGHrTRZ01cWBd4X75Rr05gekx0inADmf2jXsSnMrkGrC
+	 9OICdmN+gil3Cte80AMJ0iXHZNO0LDEkQrpV0Eo7iv3Su+upW09ckCUrqCxnBBaoTAw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932244;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932307;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Xo8XAjacsM1YDVmCEareJDUtZ6UnLP7hNhZsMPd3O/o=;
-	b=Of/QiUPqVFV8yHEtMBmK4plEQRKQ96FxiAEY+uBgI40PX/3b+SV8hYodGsvQDApmYQJF
-	 9V5ETD+2g5yIKE1mw++/et/BlTiZQqezx0l9PA4XCwbZi8TB4IwNkv3KLfE6BgraKZj6V
-	 MIDWAACcowkSExX4gem5VfNhn/UUYZColcx55yjakWSnmopyi7YnexXO3eTwfpLdiFxys
-	 k1OlfoudRGSe89VBCAHf8ROJ7pfkY4ScE0+olkvJE1+ra8kkHwQgTsy8Z2yWEzPD1ynK8
-	 u230UnODrQsjzfzUgV9mRWqs/bpoJb6UwpMT+5ETWBDRhLPQC5B4eSZ+mKifpnv4QCA==
+	bh=ff0ggbQJMtaSI04KbX0/z2X9r7VZt/gY731UG7GxZYo=;
+	b=HyTcFckJCySfxr7awiRYuqxg2i75TLblztbvV72zhIJvNqv8vO4rqbCaQUlo6QyiYXKe
+	 pMsC/9ChvgNHqL8gV83KipVst9iTTgIQxTFCDN7u21QT/6TCVmUDVpt/CYcTSntLZ7ps/
+	 2mive3nVXmiWB35KaB+/ECKg8QlsAxG8VI/9+v8ZyAPrR+zu07qhruBruUe8EADCCven+
+	 SnMEpjc/Ro3K7wHjde14gNH/Wxj4Je9UlhulsaszC+C7+dAFuEcKRn8+sP7IwUt+ZlzWG
+	 kVgRo7wjphnpuKkIh4U+TgSrCNBxS2uLG4TAIEE/TdBFBJUEFgjfVdrw44wAn7Ip1DA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.103
-Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2103.outbound.protection.partner.outlook.cn [139.219.17.103])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=NpR0ifEa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.64
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013064.outbound.protection.outlook.com [40.107.162.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B7AA606A338;
-	Tue, 22 Dec 2026 09:37:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B7AA606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=i96KXuomtemZ/sRVBCVjn2un5SeJQ0aXPhE93CmkFxswRe4lcGEYKT4Q+PgpAUV+yLWx2GqEUBdOpr8JMK6OTT6R6HFnx4yfNKCZeT4PbCOWw8ndwAmKnC+RUYUC2+W9Tlm1hWjvSREeUjPIKRH2hmRq6m9/wawHqFUThQtbHGJkn9Bt6iQliA6QyC57vIT80icxRJGcLJKU/Us/xPINiY2cujJlCkSF0F24QuebnB+uOdtZT2NOFNHeO16FaOEb7Zm9nKGU9CC5g6ZagpiT5EdEWf/47t0bLuiOKdQetQiHsq2kEMmC4F5IH+4LNxYc1+RuQr6MfqDhg2p0S58bmA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2267F606A33A;
+	Tue, 22 Dec 2026 09:38:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2267F606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=NpR0ifEa
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=XQyOpNu9P0t/v3LxxMXRNN4fhiLJsWBgtIu9ECLNejN6FeEx5b36xyk0dVN9TsG+nb70Ly1/Q/KkOx3ri3SZ2xxf9aStEGNoIAkDVhs97+U+7t+NBjRCIDdW0NtGCHLvLED4ooD6TGRcKQqPLXtlSyXGoHlL6/sgv888GXpB19P9pCWfLAP+hgv16tIExCZAEax+speLVsSdlxW7feXlxb0SFufxD1K8jOnGXNygV4youmQ8w4OcxR5Qu+8afKoswQmnELpVj7SR9yPRy/LTWWUMNfOpEzCBZPzzWaGEtrjSAQXTH5ef/czhupBIW1+wrVwIh6y6ftOl5rOujwzZaA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
+ s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Xo8XAjacsM1YDVmCEareJDUtZ6UnLP7hNhZsMPd3O/o=;
- b=nXX7Pg1mjP5zlUXng2Zd0Uq70Xz+wMhVHIouPGpc9eKvh7FnJc19axAkxWSXqMlsgyiOYnyqY+c5x5LaSis2IBJHcNYn3NucwzLUsViZSAlMRooZTT4M8Ct7tRrbO7LPYqLiajQy8LG5x7OUGR0YKryrEXZIhQjzGV52eEeQuZP87zjNSTpbFrDreXzS6bN6CiN0OdTlvuKlgb1SO1yGAWa6oGckkdd1ylDqkhgPNGQHqJz+K1o4Pa+N7k5D+I+BPUU6s6Cwj4RlXhnY4Nh0/VWlEiEsGS9mAriJtszZ/CIUdRzYlf/K7Z814MIzAjxRmikwrQ+tOolfj2mXvB0VZw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:1f::11) by BJSPR01MB0546.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:d::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Tue, 22 Dec
- 2026 09:37:12 +0000
-Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
- ([fe80::d75f:eae6:f1d7:efe9]) by
- BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn ([fe80::d75f:eae6:f1d7:efe9%4])
- with mapi id 15.21.0688.018; Tue, 22 Dec 2026 09:37:12 +0000
-From: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
-To: Lee Jones <lee@kernel.org>,
-	Markus Elfring <Markus.Elfring@web.de>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-leds@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-Subject: [PATCH v4 1/2] dt-bindings: leds: Add StarFive JHB100 heartbeat LED controller
-Date: Tue, 22 Dec 2026 17:37:03 +0800
-Message-Id: <20261222093704.2513-2-lianfeng.ouyang@starfivetech.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261222093704.2513-1-lianfeng.ouyang@starfivetech.com>
-References: <20261222093704.2513-1-lianfeng.ouyang@starfivetech.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: ZQ0PR01CA0034.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:2::12) To BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:1f::11)
+ bh=ff0ggbQJMtaSI04KbX0/z2X9r7VZt/gY731UG7GxZYo=;
+ b=DseSwwr21i4gouTgHnsHEk1DIF/7WNZZtujggbQ+gACflh0U0LZKkRPtfMowLYlK2Q7HTef3uGf49DxzW0JMLbHa+UzqBrVFvkFg8GQvuwnoPsSDrUN0ErVPWsi1Sp7Ic4hmDiKkN+NqJPhme/4K0ZySWIgItRy9GnI0PMoVrNp/po0LH7K0yuhXz06s5gscP6glinlToAzX8m7QT8x1jFNHY9+UUBCaKW+NfDNnE9DHgZ/saDAYg08XWA8vlHQh9dZNoCA7H2RelalVrm/lrPm1bWpmBo0pQX8ukYxaapIrSOKKlVJ2TcqYXcmEBqVNps+LglDar18aW55WiROU1A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ff0ggbQJMtaSI04KbX0/z2X9r7VZt/gY731UG7GxZYo=;
+ b=NpR0ifEaCSO+h+JOftwGEcrFyC1XuxduwmSbBnm/FIL0VQIukAuk4RbBRNn6tOWRBSZ2mXw5n0AMI9B2d+ckS2sbhRuxGfGTxrPTQLEmEvX7rznJ3tvS8Qsjm1QbpetdWzwUMeS/iYbThKvgul2qMZJxCHE+jHZN2ATHeuDoqnbDa0nHE8MHLspassGBSHQ4axl99mJgw0eXrPg6rx4dtsHhENlX2imPpZjFy0C84RfdiJL9f+5g5KCX5bidihl1PRX9HCEDa6HoOi6Exl3qHlPYQ+PGg9bO9xe2NkE/ua5vhyHT3X803DnTlNUAQ/c52yjR6wHVWlCgp7WHIWTmvg==
+Received: from DB9PR06CA0029.eurprd06.prod.outlook.com (2603:10a6:10:1db::34)
+ by VI0PR10MB9635.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:800:325::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 09:38:19 +0000
+Received: from DB1PEPF000509F8.eurprd02.prod.outlook.com
+ (2603:10a6:10:1db:cafe::19) by DB9PR06CA0029.outlook.office365.com
+ (2603:10a6:10:1db::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
+ 22 Dec 2026 09:38:17 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ DB1PEPF000509F8.mail.protection.outlook.com (10.167.242.154) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13 via Frontend Transport; Tue, 22 Dec 2026 09:38:17 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 22 Dec
+ 2026 10:39:43 +0100
+Received: from [10.252.20.222] (10.252.20.222) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 22 Dec
+ 2026 10:38:15 +0100
+Message-ID: <c209f2d7-ea8c-41de-8fb7-583637a8e782@foss.st.com>
+Date: Tue, 22 Dec 2026 10:38:14 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,142 +104,717 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 01/11] dt-bindings: iio: adc: add stm32mp2 mdf filter
+To: Conor Dooley <conor@kernel.org>
+CC: Jonathan Cameron <jic23@kernel.org>, David Lechner
+	<dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, "Andy
+ Shevchenko" <andy@kernel.org>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>, Philipp Zabel <p.zabel@pengutronix.de>,
+	"Sumit Semwal" <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?=
+	<christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, "Arnaud
+ Pouliquen" <arnaud.pouliquen@foss.st.com>, Liam Girdwood
+	<lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav Kysela
+	<perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Fabrice Gasnier
+	<fabrice.gasnier@foss.st.com>, <linux-iio@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+References: <20261118-upstream_mdf_v2-v2-0-7939d3c3720a@foss.st.com>
+ <20261118-upstream_mdf_v2-v2-1-7939d3c3720a@foss.st.com>
+ <20261123-barbecue-trickily-4ae8d9f01b3d@spud>
+ <a11d734e-3c08-405b-86ac-96cc10bd6a34@foss.st.com>
+ <20261203-acuteness-front-db9dccc3746e@spud>
+ <6c9a9a78-efb2-462d-83ac-459335fab323@foss.st.com>
+ <20261217-slip-perplexed-232c0536bfcd@spud>
+Content-Language: en-US
+From: Olivier MOYSAN <olivier.moysan@foss.st.com>
+In-Reply-To: <20261217-slip-perplexed-232c0536bfcd@spud>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BJSPR01MB0756:EE_|BJSPR01MB0546:EE_
-X-MS-Office365-Filtering-Correlation-Id: f24c485d-401c-41e9-c395-08df600f2821
+X-MS-TrafficTypeDiagnostic: DB1PEPF000509F8:EE_|VI0PR10MB9635:EE_
+X-MS-Office365-Filtering-Correlation-Id: 26835582-e56a-4790-8628-08df600f4f16
 X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|52116014|7416014|56012099006|5023799004|3023799007|18002099003|22082099003|261026121527099003|261026140227099003|261028144727099003|261021121427099003|261022105027099003|261009223027099003|261102123227099003|38350700014|10067099003;
+	BCL:0;ARA:13230040|7416014|376014|1800799024|36860700016|23010399003|82310400026|18002099003|22082099003|261028144727099003|10067099003|261021123027099003|261021121427099003|261102123227099003|261022115727099003|261009223027099003|261022113327099003|261026121527099003|261022075727099003|261021135927099003|261022105027099003|261021130227099003|261026140227099003|261026130827099003|6133799003|56012099006|11063799006|4143699003|5023799004|13003099007|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	R+oc0RZVrTP9XEocXDz4UMJ8tIWMLCbJWmMx60uy3DGQJW+I/pPX4yyokSKWGLBpnGvQYUK64tzeJCYHh4MZljUWVSpwit3pG3jTs9M75awZLP/lfCYGCcMPaYCxrJv4AcyI1yyuys47krBBM9GXZ8NmRoQMYTKYRgNxQAG8n4cO7RtndaMSPnfvCrZDzqVD86mqN3sQ7q9zfUIoBsquNzCN/pjHmtBgLvZmMOyLO5dKZrhMNfcU6vkbBwi6FN8EscaZxFiodo1+lZ+0fZtRDworS91nDR90+Fu6z+bBRqiMcE51roHtmfFTy1RbpRwebx1vaHAGMt/n+1BUZ5I71p02vBpieBdqm7zz6SVUV3d/3/VzItw2kYRSXp6FeqVK6bqqesDp8AM/2XK16IeJta/ka/gqSN9eBWADfrH9ZHeae2uBbfyVL70FdZ4rUMqxS4Qk+tYM284ftn0xP5KEhK2suB4a6tJQKfUq/7REX0f4cM3oSsWugb+jvjcI0y+VuqlxlOu8Nz5qWC53JSE4DH881pb+7UUMgZpocVeB0khyaXZ4iz2/5fKevq85hMT4
+	rN8oo/KIiFj3hdqhUEKQzGDA6lGN/dSMDg+xHi5yFuj5RSosUCidMqKGcxgWZsrQvM3Eu7fh2Tbba/b5qr1QEZujTge+wCurYfUCBniGk8cNkn3wDNx1L2BbCepeu9t8dOg3Xf8A9CTwRKzwETA0zjU8chbbEhleZjvKwIBMycT81tGGNCXPtrwBBEpBtERx1dl8MT162kobDiylslyFOBDjlIPsryKQ8eOwGsnjHDVlsPoMkLb+yP66y8BQ8XBCzxWoVksB0865bvoaMvWNhf13YkEIgPNCer8WX5cQ7Uoadyf+ZqkV2ff8C06/pZuiaW+oWk5dxqnBEbZTwUmmyUQR5MvOlYwL7KmqhK6zLPhqFguhdE0XlWQ5/FclDTXuCbSpZs+l0eaCTacEB5cJdcg6t3MmmDxnTMFFf/yWkLVcPoUTkAvydHToCdnwXQm1RzzUeXR4S/fKYDRBCcq7Mlp6w64jdPwFkejj5/8z5TICTIJHU//PSius85LF4PH2RdJoP+0VrUvp6cKNgyAMXHQZ2jgW6HPQhVBM/cw+D5kA3ufZGM7YxgizMYDpMBlQPrQP0CfuzK/RVLueJUUdwT9vENjbFQDZlePQowidqsg80n2XaTziEMEYuNmEx2JtxxJyFTMixM3TY5r6y/KAwg==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(52116014)(7416014)(56012099006)(5023799004)(3023799007)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021121427099003)(261022105027099003)(261009223027099003)(261102123227099003)(38350700014)(10067099003);DIR:OUT;SFP:1102;
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(18002099003)(22082099003)(261028144727099003)(10067099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022115727099003)(261009223027099003)(261022113327099003)(261026121527099003)(261022075727099003)(261021135927099003)(261022105027099003)(261021130227099003)(261026140227099003)(261026130827099003)(6133799003)(56012099006)(11063799006)(4143699003)(5023799004)(13003099007)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?4gIt7jNpbT1wod2KwSCp16mugtWQb4GpWuavs+BznIH/HfOE4NnU1ypmU9++?=
- =?us-ascii?Q?hnMC1xDfN7OatIz3RbWuUczs/dcFTXKYt+kGzhIKsyyQ9EEs6kgf4Mv+fKKi?=
- =?us-ascii?Q?4UczvWpcxdOs7PCgTKSSORweg4OpO9YF1wTejesaseL5jY1OnaoRGOkO69zI?=
- =?us-ascii?Q?U6VxJfWc2/3oeahcDCDQK3Xr6ANW6tSzcLoVKE370BgSHk1wMYSHwXgtFcK8?=
- =?us-ascii?Q?PCiTSbhwoILofap6QNCb9rv7fqjD2LEovnPDUCEOm7PG6/zIifmYHlns0rWm?=
- =?us-ascii?Q?eqwmy5gPfA1nL0UeSkHqaeCWy2pN1pKtGchq8Kt3x/dz4I4hmaDTEm8insZG?=
- =?us-ascii?Q?r3Wo6vMGBkK8cnOjQMF2tH+oiO96kHd26YRD+1J/RlwG43sdUswKoj9amRE7?=
- =?us-ascii?Q?l3Asl4zprcHUwjIko0CQAA3u+Wvdpk8rKB2TaIh/coQMSOwAK0c7Lc/C9gRF?=
- =?us-ascii?Q?SaFa87ZeDwlOs3rEyUS/PfOS9C14Vn9jUAq+bE2zGLrjmFmkvWk1DscCP7gp?=
- =?us-ascii?Q?YF0EM+SBmpKzKP84HOVUwjjmcTKxu7bmFt/OArgMZIV287j1hUqM/MxNm7JN?=
- =?us-ascii?Q?jM1sO/74FYqN3bVNu7f3tES91uTpMASyTaoY3S99l5fgGL/7Dqt8ZVjD/28l?=
- =?us-ascii?Q?byf7yBWIr61k8fqyLIt+Wg89cIvnWasaVsH/oDbtHZN48jyFWYMuOp8FA6dF?=
- =?us-ascii?Q?T0QqVKRLkHFBHdiLwE8f/DmXmRmz1O1fLB/5DLP8dGE7a7CeIS3l04XSU0TD?=
- =?us-ascii?Q?g7fVI1mvBjPauHMJNDoDJNLTveGOmW8KssyVooMT+pd7Anwd3IHNqbwhE8sX?=
- =?us-ascii?Q?Cwrk9ze3vVIY5oVxbF2uD030LvAdwIhlvycS9hCG4YEV4cMKuwvVVMCZyFZn?=
- =?us-ascii?Q?/sONHJes58IXFCSgC5QrnS03gl/G1hEJ71lAsPBk61FERo52JnvzTlmt1I7V?=
- =?us-ascii?Q?NLttggEJCgV0XEamLzhpK8uVKkV/zoPGeQLStRZIueWyRWxYIkCugA8orvLO?=
- =?us-ascii?Q?8S25JQS7H+xGCsJGXvZLdc/tXeZoQfXm5febza1ALByg9V+5PhMnPNxcDC9Y?=
- =?us-ascii?Q?XkTr9ScCsVRdcGpxf1zDjjEXBNVl1LuLTqoVsklV+RTNPI60VtGR/qIoZSud?=
- =?us-ascii?Q?ONZfaekKhSXvM6S5khjoo51vU4GWcmPsPGajdaJmjKfJeg3/MEaJpv/TmIfr?=
- =?us-ascii?Q?aeLiBFzvGDIc0H4W4dBPuua4A0zqNH/7/GVf/HDh+f29m27pWRGxQHSbWU9m?=
- =?us-ascii?Q?jOvk+z13NAdmbNKYbGD47mHBoLLW1qT1/nAzjLa1LkfuPoaH27qYC3ga3Fa0?=
- =?us-ascii?Q?e1wl905xFpSs4rizOPqoFYUjKPC1t+U0Dy3AYEtKQxMs6Cwd4H04RqAy6UXY?=
- =?us-ascii?Q?Zrf7l2JMOyMTDcoaBudcK4hPRzccG5LYonrIo8wltWmW/iaXPO/g5DATgxuy?=
- =?us-ascii?Q?7mF2ZZULtxJI+DZRyCyOSu0y4fre4R1rotgDGfVeU5BPuFXE5+sJeD+vdZTB?=
- =?us-ascii?Q?sjKbgDy6dBci0OmW69ZzMaiKGqX2bfexV6Yo6pof9zvzxoxdyHly+1CCOk69?=
- =?us-ascii?Q?sm0xl6dcdYRWX2AFphN+LIt0X0ND6JMRAbopzX+pVABmAQ9D+tYYkSj+9LQi?=
- =?us-ascii?Q?4VJ1zzX56UO/q5fjUoGO2iriDFtRXL4w3AQfeu9Nh1x9FmalA7q8hNFTHVxQ?=
- =?us-ascii?Q?/Aqd2Ek4+uJEJADsoHUVqIFQSKHHGzYxu66kZGhY04ahWqZqqnbUhynDgszw?=
- =?us-ascii?Q?4Ft9shMz3Dan0oUCBW2dkToB4naSggvH8IMcHYMNJBLLBs+PtEZ2?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f24c485d-401c-41e9-c395-08df600f2821
-X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 09:37:12.4969
+	e7vmTOYDDttdFW8qHUM29tw1HbeX6fP4T3x9TpdnD4NR95yVe9EXFm/xL/5OuZMe250h/dnQXs/CxBc4UwRRBko3HM0nLNoBGSNi1n+uTBIgWfzDP5JPkyJDCSfe6itr6Y1bh3O6Wrf5gdksi24Fr4p1jrxX73A/DPeXW1Y7TRzoO0SLSMugso8d5qmpRki+45jkgSs4ZLWZKxuuxGoRNsV0zlxeYBFj0CpzaKfTCL5IguRYgtioz/pcP8o03rZsTYVT1AINxqwIbW4nC7uaMTCVkta3aLni2xvS2O3XYBGJomwInA3rtL7dO5w988L+p3tV9CFPEcBowPs7KVvt6KoN6ZhkpMHG7Oy10JBfTBNsGv2CiWNJt6bWZqQSRANu/hxEcYFaoyS+dCFXH+TmyqxDfRY+zfLqeBN6h28oKNolGk2gZ31KjhLb2tZf2qIo
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 09:38:17.6330
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Z4OXg4yE8sPB01sXK6Eq7k54L/+Kn3MQlGl6Rwk1BXru5gXdgr3Qpk0vf3KeNP+ZKJfi46Bj3YrotOpNQrDNGTSI3+prNfAS1oTKda3qOMrfpqtQcFmwRQRCADS/rcVy
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0546
+X-MS-Exchange-CrossTenant-Network-Message-Id: 26835582-e56a-4790-8628-08df600f4f16
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DB1PEPF000509F8.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR10MB9635
 
-From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+Hi Connor,
 
-The StarFive JHB100 SoC has a hardware heartbeat generator that drives a
-single LED. It outputs a pulse with a programmable width and period,
-both derived from its input clock. While the CPUs show no bus activity,
-it uses a second, longer period instead. The output can only blink, it
-cannot be held permanently on.
+>>>>>> +patternProperties:
+>>>>>> +  "^sitf@[0-9]+$":
+>>>>>> +    type: object
+>>>>>> +    description: |
+>>>>>> +      Serial interface configuration, managed by the MDF core. Pin control
+>>>>>> +      states for the serial interface pins belong to the MDF parent node.
+>>>>>> +
+>>>>>> +    properties:
+>>>>>> +      reg:
+>>>>>> +        description: Specify the SITF serial interface instance
+>>>>>> +        maxItems: 1
+>>>>>> +
+>>>>>> +      clocks:
+>>>>>> +        description: |
+>>>>>> +          Serial interface clock (optional depending on interface mode)
+>>>>>> +        maxItems: 1
+>>>>>> +
+>>>>>> +      st,sitf-mode:
+>>>>>> +        description: |
+>>>>>> +          Select serial interface protocol
+>>>>>> +          - spi: SPI mode
+>>>>>> +          - lf_spi: low frequency SPI mode for low power applications
+>>>>>> +        $ref: /schemas/types.yaml#/definitions/string
+>>>>>> +        enum:
+>>>>>> +          - spi
+>>>>>> +          - lf_spi
+>>>>>> +
+>>>>>> +    required:
+>>>>>> +      - reg
+>>>>>> +      - st,sitf-mode
+>>>>>> +
+>>>>>> +    additionalProperties: false
+>>>>>> +
+>>>>>> +  "^filter@[0-9]+$":
+>>>>>> +    type: object
+>>>>>> +    description: Digital filter path child node
+>>>>>> +
+>>>>>> +    properties:
+>>>>>> +      compatible:
+>>>>>> +        enum:
+>>>>>> +          - st,stm32mp25-mdf-dmic
+>>>>>> +          - st,stm32mp25-mdf-adc
+>>>>>
+>>>>> These two compatibles don't represent different hardware, just different
+>>>>> roles from the same hardware, right?
+>>>>>
+>>>>
+>>>> Yes, both compatibles refer to the same MDF filter hardware. They
+>>>> distinguish two uses of that filter: IIO data acquisition and digital
+>>>> microphone audio capture through ASoC framework.
+>>>
+>>> Different compatibles for the same hardware for different use cases like
+>>> this is not something we permit. Seems like you should be able to
+>>> differentiate use case based on whether you have dai or iio properties
+>>> in the node. The main iio or w/e driver should be able to set the kernel
+>>> up to deal with whether not the iio or asoc code paths should be taken
+>>> without probing individual drivers from DT for each node. On top of
+>>> that, compatibles for channels like this isn't something we want either.
+>>>
+>>
+>> Ok. The #sound-dai-cells property is mandatory in audio use case, to declare
+>> the node as a DAI. I think, that this property can be used to discriminate
+>> between audio and analog UC.
+>>
+>>>>
+>>>>>> +
+>>>>>> +      reg:
+>>>>>> +        description: Specify the MDF filter instance
+>>>>>> +        maxItems: 1
+>>>
+>>> I also wonder if this reg property is implemented incorrectly.
+>>> It feels like this should be size cells of 0, address cells of 1, to
+>>> match the numbering in the documentation. Binning compatibles for these
+>>> nodes, and therefore not actually probing a mmio driver based on them,
+>>> means the driver could translate a 1 into whatever offset that actually
+>>> represents.
+>>> It's the same for the SITFs too. Numbers matching the docs are also much
+>>> more natural for anyone actually implementing something using this
+>>> binding, rather than having to look at the register map to figure out
+>>> what the right reg entry is for the setup they have.
+>>>
+>>
+>> SITFs and filters both use hardware indices from 0 to 7.
+> 
+> You're getting the short post-midnight reply, because I had intervals to
+> do and ran out of time earlier...
+> 
+>> I wonder how to preserve this numbering without duplicating unit-addresses.
+>> Would separate sitfs and filters container nodes be acceptable ?
+>> Or may I keep current binding ?
+> 
+> tbh, I have never tested this, I would have assumed that sift@0 and
+> fitler@0 were both okay but I guess not.
+> 
+>> Something like:
+>>      sitf {
+>>          #address-cells = <1>;
+>>          #size-cells = <0>;
+>>
+>>          sitf0: sitf@0 {
+>>          }
+>>      }
+>>
+>>      filters {
+>>          #address-cells = <1>;
+>>          #size-cells = <0>;
+>>
+>>          filter0: filter@0 {
+>>          }
+>>      }
+> 
+> This looks okay to me.
+> 
+> 
+>>>>>> +      st,sitf:
+>>>>>> +        $ref: /schemas/types.yaml#/definitions/phandle-array
+>>>>>> +        items:
+>>>>>> +          - items:
+>>>>>> +              - description: Phandle of the serial interface connected to the digital filter
+>>>>>> +              - description: |
+>>>>>> +                  The phandle's argument selects the bitstream on the falling or rising edge
+>>>>>> +                  of the serial interface clock:
+>>>>>> +                  - 0: rising edge
+>>>>>> +                  - 1: falling edge
+>>>>>> +                enum: [0, 1]
+>>>>>> +                default: 0
+>>>>>> +        description:
+>>>>>> +          Should be phandle/bitstream pair.
+>>>>>
+>>>>> Can this ever be more than a single phandle?
+>>>>>
+>>>>
+>>>> Each MDF filter selects a single bitstream from one serial interface. The
+>>>> property contains only one phandle plus one argument that selects the rising
+>>>> or falling clock edge.
+>>>
+>>> How does this differ from what the channels property is doing? I don't
+>>> understand what the channel property actually represents, since this
+>>> seems to be pointing at the mdf input that this filter uses.
+>>>
+>>
+>> In audio mode, the channel node mainly provides an optional label and
+>> settling time. I plan to remove the explicit IIO provider/consumer link from
+>> the DT. I wonder whether the channel node should also be removed, as its
+>> purpose may indeed be confusing. For audio, perhaps a default settling time
+>> could be hard coded instead.
+> 
+> Could just name the "sitf"* node "channel" instead and import adc.yaml
 
-The LED is described by the controller node itself, so reference
-common.yaml to allow the standard LED properties such as "function",
-"color" and "default-state".
+ From a hardware perspective, it looks an interesting alternative, but I 
+see some limitations:
+A SITF can carry two independent bitstreams, so it represents two 
+potential channels rather than a single one. The same interface would be 
+represented by two nodes with redundant configuration.
+The mux selects one bitstream to feed a filter. So a channel is more 
+closely associated with a filter than with a SITF.
+I left it unchanged for now. What do you think about this point?
 
-Signed-off-by: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> there directly? Although I note that filter/sitf run 0-9 and channel
+> runs 0-7. The docs say there are 8 "DFLTx" and "SITFx". What are
+> filter/sitf 8 and 9?
+> 
+
+Yes, 0–9 is too permissive for the current instance count. Changed to 0-7.
+
+> *or filter node, depends on which this channel actually is - I think
+> it's the sitf but not entirely sure...
+> 
+> Or the other option is just to import the two properties that you want
+> (properties can be referenced individually, and I think label is
+> globally available with just "label: true") without pretending that any
+> part of this device is actually an adc?
+> 
+>>
+>>>>
+>>>>>> +
+>>>>>> +      mdf-dai:
+>>>>>> +        type: object
+>>>>>> +        description: Audio interface for the MDF filter
+>>>>>> +
+>>>>>> +        properties:
+>>>>>> +          compatible:
+>>>>>> +            const: st,stm32mp25-mdf-dai
+>>>
+>>> The "mdf-dai" node doesn't seem like it actually even represents a
+>>> device and exists just as another convenience for probing a linux driver.
+>>>
+>>
+>> Yes, the mdf-dai node does not represent a real hardware.
+>> I will remove the st,stm32mp25-mdf-dai compatible and move audio properties
+>> (e.g. #sound-dai-cells) and audio graph port to the filter node.
+>> This should not avoid to preserve the IIO/ASoC driver separation.
+>>
+>>>>>> +
+>>>>>> +          "#sound-dai-cells":
+>>>>>> +            const: 0
+>>>>>> +
+>>>>>> +          io-channels:
+>>>>>> +            description:
+>>>>>> +              From common IIO binding. Used to pipe external sigma delta
+>>>>>> +              modulator or internal ADC output to MDF channel.
+>>>
+>>> Especially if the example is accurate and this just points to its own
+>>> parent node...
+>>>
+>>
+>> Currently in audio mode, io-channels property allows the AMDF driver to
+>> retrieve the filter’s IIO device and its IIO channel. AMDF driver uses the
+>> IIO consumer APIs to configure the sampling rate, control acquisition and
+>> set the buffer watermark.
+>> An IIO device is associated with each filter to share the acquisition
+>> control between analog and audio use cases. (DMA management ...)
+>>
+>> I think that an internal IIO mapping could replace the self-referencing
+>> io-channels property while retaining the existing consumer APIs.
+> 
+> If you can, that would be neat.
+> 
+> Feel free to dump a new dt-binding here as a reply rather than doing a
+> resubmission if you want feedback on the WIP.
+> 
+
+Please find below the new binding proposal, updated according to your 
+comments. The main changes are:
+
+- Reworked register mapping and indexing: the parent maps the full 
+peripheral register space. Filter and serial interface reg values 
+represent hardware indices rather than memory offsets, within separate 
+filters and sitfs containers.
+
+- Unified filter binding: filter compatible removed. #sound-dai-cells 
+selects audio mode. The mdf-dai child is removed. (DAI properties and 
+the audio graph port moved into the filter node).
+
+- Removed audio channel nodes: inputs are described through filter 
+routing. Channel settling time is replaced by filter st,discard-samples, 
+shared by both modes.
+
+- Removed the self-referencing audio io-channels link (link managed 
+internally in audio mode). #io-channel-cells is still used in analog mode.
+
+- Restricted hardware indices: filter and serial-interface indices are 
+limited to 0–7 on STM32MP25 and 0–3 on STM32MP23.
+
+
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
 ---
- .../bindings/leds/starfive,jhb100-leds.yaml   | 57 +++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/leds/starfive,jhb100-leds.yaml
+$id: http://devicetree.org/schemas/iio/adc/st,stm32mp25-mdf.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
 
-diff --git a/Documentation/devicetree/bindings/leds/starfive,jhb100-leds.yaml b/Documentation/devicetree/bindings/leds/starfive,jhb100-leds.yaml
-new file mode 100644
-index 000000000000..7bc0f4da1e75
---- /dev/null
-+++ b/Documentation/devicetree/bindings/leds/starfive,jhb100-leds.yaml
-@@ -0,0 +1,57 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/leds/starfive,jhb100-leds.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: StarFive JHB100 Heartbeat LED Controller
-+
-+maintainers:
-+  - Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-+
-+description:
-+  Hardware heartbeat generator of the StarFive JHB100 SoC. It drives a
-+  single LED with a programmable pulse width and period derived from its
-+  clock. While the CPUs show no bus activity, the hardware uses a second,
-+  longer period instead. The output can only blink, it cannot be held
-+  permanently on, so a default-state of "on" starts the heartbeat.
-+
-+allOf:
-+  - $ref: common.yaml#
-+
-+properties:
-+  compatible:
-+    const: starfive,jhb100-leds
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    maxItems: 1
-+
-+  resets:
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - resets
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/leds/common.h>
-+
-+    led@13215000 {
-+      compatible = "starfive,jhb100-leds";
-+      reg = <0x13215000 0xc>;
-+      clocks = <&cpucrg 19>;
-+      resets = <&cpucrg 6>;
-+      color = <LED_COLOR_ID_GREEN>;
-+      function = LED_FUNCTION_HEARTBEAT;
-+      default-state = "on";
-+    };
-+
-+...
--- 
-2.43.0
+title: STMicroelectronics STM32 Multi-function Digital Filter (MDF)
+
+maintainers:
+   - Olivier Moysan <olivier.moysan@foss.st.com>
+
+description: |
+   The STM32 Multi-function Digital Filter (MDF) is a digital filter
+   peripheral for external sigma-delta modulators and digital PDM
+   microphones (DMIC). It performs no conversion by itself, but decimates
+   the external data streams into PCM samples.
+
+   Each digital filter operates either as a measurement channel for an
+   external sigma-delta modulator, or as an audio capture interface for
+   digital microphones.
+
+properties:
+   compatible:
+     enum:
+       - st,stm32mp23-mdf
+       - st,stm32mp25-mdf
+
+   reg:
+     maxItems: 1
+
+   clocks:
+     maxItems: 1
+
+   "#clock-cells":
+     const: 1
+     description: |
+       Clock ID from dt-bindings/clock/st,stm32mp25-mdf.h. CCK0 and CCK1
+       can operate as MDF clock inputs or outputs. CLK_SITFn identifies
+       the internal serial clock mux for SITFn, which can select CCK0 or
+       CCK1.
+
+   clock-output-names:
+     description: |
+       CCK0 and CCK1 are optional output clocks, which share the same
+       clock frequency, but can be gated independently to save power.
+     minItems: 1
+     items:
+       - enum: [cck0, cck1]
+       - const: cck1
+
+   sitfs:
+     type: object
+     description: Serial interface index space.
+     properties:
+       "#address-cells":
+         const: 1
+       "#size-cells":
+         const: 0
+     patternProperties:
+       "^sitf@[0-7]$":
+         $ref: "#/$defs/sitf"
+     required:
+       - "#address-cells"
+       - "#size-cells"
+     additionalProperties: false
+
+   filters:
+     type: object
+     description: Digital filter index space.
+     properties:
+       "#address-cells":
+         const: 1
+       "#size-cells":
+         const: 0
+     patternProperties:
+       "^filter@[0-7]$":
+         $ref: "#/$defs/filter"
+     required:
+       - "#address-cells"
+       - "#size-cells"
+     additionalProperties: false
+
+   resets:
+     maxItems: 1
+
+   access-controllers:
+     maxItems: 1
+
+   power-domains:
+     maxItems: 1
+
+   st,interleave:
+     description: |
+       Number of interleaved filters, starting from filter 0. For a value
+       N, filters 0 through N - 1 participate in interleaving. Their
+       samples are multiplexed into a single channel and retrieved
+       through the device associated with filter 0. Filters 1 through
+       N - 1 must be enabled and inherit their configuration from
+       filter 0. If absent,
+       interleaving is disabled.
+     $ref: /schemas/types.yaml#/definitions/uint32
+     minimum: 2
+     maximum: 8
+
+required:
+   - compatible
+   - reg
+   - clocks
+   - sitfs
+   - filters
+
+allOf:
+   - if:
+       properties:
+         compatible:
+           contains:
+             const: st,stm32mp23-mdf
+     then:
+       properties:
+         st,interleave:
+           maximum: 4
+
+         sitfs:
+           patternProperties:
+             "^sitf@[0-3]$":
+               properties:
+                 reg:
+                   items:
+                     - maximum: 3
+             "^sitf@[4-7]$": false
+
+         filters:
+           patternProperties:
+             "^filter@[0-3]$":
+               properties:
+                 reg:
+                   items:
+                     - maximum: 3
+               patternProperties:
+                 "^channel@[0-3]$":
+                   properties:
+                     reg:
+                       maximum: 3
+                 "^channel@[4-7]$": false
+             "^filter@[4-7]$": false
+
+additionalProperties: false
+
+$defs:
+   sitf:
+     type: object
+     description: |
+       Serial interface configuration, managed by the MDF core. Pin
+       control states for the serial interface pins belong to the MDF
+       parent node.
+
+     properties:
+       reg:
+         description: Serial interface index, starting at 0.
+         items:
+           - minimum: 0
+             maximum: 7
+
+       st,sitf-mode:
+         description: |
+           Select serial interface protocol
+           - spi: SPI mode
+           - lf_spi: low frequency SPI mode for low power applications
+         $ref: /schemas/types.yaml#/definitions/string
+         enum:
+           - spi
+           - lf_spi
+
+     required:
+       - reg
+       - st,sitf-mode
+
+     additionalProperties: false
+
+   filter:
+     type: object
+     description: Digital filter path child node
+
+     properties:
+       reg:
+         description: Digital filter index, starting at 0.
+         items:
+           - minimum: 0
+             maximum: 7
+
+       interrupts:
+         maxItems: 1
+
+       dmas:
+         maxItems: 1
+
+       dma-names:
+         items:
+           - const: rx
+
+       "#io-channel-cells":
+         const: 1
+
+       '#address-cells':
+         const: 1
+
+       '#size-cells':
+         const: 0
+
+       st,cic-mode:
+         description: |
+           Cascaded-integrator-comb (CIC) filter configuration
+           - 0: MCIC & ACIC filters in FastSinc mode
+           - [1-3]: MCIC & ACIC filters in Sinc mode order 1 to 3
+           - [4-5]: Single CIC filter in Sinc mode order 4 to 5
+           For audio purpose it is recommended to use CIC Sinc4 or Sinc5
+           This property is mandatory for filter 0 or filters not used in
+           interleave mode.
+         $ref: /schemas/types.yaml#/definitions/uint32
+         minimum: 0
+         maximum: 5
+
+       st,delay:
+         description: Filter delay in samples
+         $ref: /schemas/types.yaml#/definitions/uint32
+         maximum: 127
+
+       st,discard-samples:
+         description: |
+           Number of initial output samples to discard each time
+           acquisition starts.
+         $ref: /schemas/types.yaml#/definitions/uint32
+         maximum: 255
+         default: 0
+
+       st,rs-filter-bypass:
+         description: Bypass RSFLT reshaping filter.
+         $ref: /schemas/types.yaml#/definitions/flag
+
+       st,hpf-filter-cutoff-ppm:
+         description: |
+           High Pass Filter (HPF) cut-off frequency expressed as a
+           fraction of the PCM sampling rate.
+           Cut-off frequency = st,hpf-filter-cutoff-ppm x Fpcm / 1000000.
+           If this property is not defined the HPF is disabled.
+         $ref: /schemas/types.yaml#/definitions/uint32
+         enum: [625, 1250, 2500, 9500]
+
+       st,sync:
+         description: |
+           Synchronize to another filter. Must contain the phandle of the
+           filter providing the synchronization.
+         $ref: /schemas/types.yaml#/definitions/phandle
+
+       st,sitf:
+         $ref: /schemas/types.yaml#/definitions/phandle-array
+         items:
+           - items:
+               - description: |
+                   Phandle of the serial interface connected to the
+                   digital filter
+               - description: |
+                   The phandle's argument selects the bitstream on the
+                   falling or rising edge of the serial interface clock:
+                   - 0: rising edge
+                   - 1: falling edge
+                 enum: [0, 1]
+                 default: 0
+         description:
+           Should be phandle/bitstream pair.
+
+       "#sound-dai-cells":
+         description:
+           Number of argument cells in a Digital Audio Interface (DAI)
+           specifier. The presence of this property selects audio capture
+           mode. If absent, the filter operates in measurement mode for
+           an external sigma-delta modulator.
+         const: 0
+
+       port:
+         $ref: /schemas/sound/audio-graph-port.yaml#
+         unevaluatedProperties: false
+
+     required:
+       - reg
+       - interrupts
+       - st,sitf
+
+     patternProperties:
+       "^channel@([0-7])$":
+         type: object
+         $ref: adc.yaml
+         description: |
+           Acquisition channel corresponding to the input of a digital
+           filter, fed by the serial interface bitstream selected by the
+           input mux.
+           Used only in measurement mode. In interleave mode, all
+           channels from the participating filters are described under
+           filter 0, which provides access to their samples.
+
+         properties:
+           reg:
+             maximum: 7
+
+           io-backends:
+             description:
+               Used to pipe external sigma delta modulator or internal
+               ADC backend to MDF channel.
+             maxItems: 1
+
+         required:
+           - reg
+
+         unevaluatedProperties: false
+
+     allOf:
+       - if:
+           required:
+             - "#sound-dai-cells"
+         then:
+           patternProperties:
+             "^channel@[0-7]$": false
+         else:
+           required:
+             - "#io-channel-cells"
+             - "#address-cells"
+             - "#size-cells"
+           patternProperties:
+             "^channel@[0-7]$":
+               required:
+                 - io-backends
+           properties:
+             port: false
+
+     unevaluatedProperties: false
+
+examples:
+   - |
+     #include <dt-bindings/clock/st,stm32mp25-mdf.h>
+     #include <dt-bindings/clock/st,stm32mp25-rcc.h>
+     #include <dt-bindings/interrupt-controller/arm-gic.h>
+     mdf1: filter@504d0000 {
+       compatible = "st,stm32mp25-mdf";
+       reg = <0x504d0000 0x1000>;
+       clocks = <&rcc CK_KER_MDF1>;
+       #clock-cells = <1>;
+       clock-output-names = "cck0", "cck1";
+       assigned-clocks = <&mdf1 STM32_MDF_CLK_SITF5>,
+             <&mdf1 STM32_MDF_CCK0>;
+       assigned-clock-parents = <&mdf1 STM32_MDF_CCK0>;
+       assigned-clock-rates = <0>, <2048000>;
+
+       sitfs {
+         #address-cells = <1>;
+         #size-cells = <0>;
+
+         sitf5: sitf@5 {
+           reg = <5>;
+           st,sitf-mode = "spi";
+         };
+       };
+
+       filters {
+         #address-cells = <1>;
+         #size-cells = <0>;
+
+         filter0: filter@0 {
+           reg = <0>;
+           #sound-dai-cells = <0>;
+           interrupts = <GIC_SPI 184 IRQ_TYPE_LEVEL_HIGH>;
+           dmas = <&hpdma 63 0x63 0x12 0>;
+           dma-names = "rx";
+           st,cic-mode = <5>;
+           st,sitf = <&sitf5 0>;
+         };
+
+         filter@1 {
+           reg = <1>;
+           #io-channel-cells = <1>;
+           interrupts = <GIC_SPI 185 IRQ_TYPE_LEVEL_HIGH>;
+           dmas = <&hpdma 64 0x63 0x12 0>;
+           dma-names = "rx";
+           st,cic-mode = <2>;
+           st,discard-samples = <32>;
+           st,sitf = <&sitf5 1>;
+           #address-cells = <1>;
+           #size-cells = <0>;
+
+           channel@1 {
+             reg = <1>;
+             io-backends = <&sd_adc1>;
+           };
+         };
+       };
+     };
+
+...
+
+
+
+
+Regards
+Olivier
+
+> Cheers,
+> Conor.
 
