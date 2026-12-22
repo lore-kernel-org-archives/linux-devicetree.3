@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797934748;
-	b=b4zF1FcTdG3FpArWTq00GVSgF9opWVZTTOreLQyN0KiljUrTzWGfMKrrBwi86FXAQ7TT
-	 udWsxXKMszLctpZu5DBLTqFrIoMDtKLZAnJc9Ml2azuRvX35iMog946e5ODUD1F4K7FOz
-	 tY72w9HSTnA2b5sSK8qiX51XsgfojTV+AzQgYDVyjzSo1D2BGgSGv4E2Gt9jVlJ31K7qp
-	 d3YCMJlf7zG+w8HcI+a+S9J7g/YrACvCwZ05oYbHQQhxP0FkBJBh4tLgZYxAE3RYF3TJb
-	 z+YX2TQ7agLCjoOEZWm/iUpCyMMkYCuS2MwaO97Dt8+bXHuPsglhzIUdZDujkr+y/zg==
+	b=4dTwtHQg2yVw0QTDrOwLclWEkZ4APROCkS6MRj9zbOSWrH3DVPrY287QFiBsJPeiBtt5
+	 WcF7zQQuaN5ywRjkgiJHXCUTB3fKrQIuuOMhv5+aMIdbqPFkH6MBdb7fOMfkGMmdCBEbT
+	 4WLLSoaRwfDS+QWSrKSqRwDQovRLKXejK44PT9VjGHfUlK4sgEKvkTnd7Fqz/jdOxuH2W
+	 HA998DV9BEu7a0pmO5fMM+LpJvsg3y+3ltsDKNRc7ett2pvuwfnSc1XJjOB3R+qtTGROg
+	 fy1u/poD8hBQqpYq7VHM2Uas7u2dysPYuaOpmhIiuClu0GT64XhZJHOQMmHDK+xJ8cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797934748;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KMt6iIejSccd+Vwa8QgoMUHbCLHmPOpIvGyndy2FTQ4=;
-	b=ia/DdXpcrEoYoNcgPCDF0RH9m15u90l0R72YK4WPH3gWNwm86Qt5Yir0rHCN1HfbWvfz
-	 Td8ccuFm0PogE4sGcskLNRjhcvQbEKrbcfndSig6xIZwED3bpaWvCHVm+BcW/BnRbdoPz
-	 Uz3EyBHi+kwfapUWQcV3lkKPruBdyg/PObDd5cXa/Z73hla+l+52TwVTWfBvBCDR+2zKI
-	 ddDD+o3Qukmn+VQkrr1mHCk/1yQdVHesdRxq2r4CZMrc85qfCHv+kiLdr2ail3i/IZRHT
-	 S2mIL0U8hWnj9HzTQrCIDbTlYxonSl0AnAR0nFUNdlkdue4pQT+I/hHXxD54HMqzmuQ==
+	bh=pA6tIrU+QxQw25WagnnycpiFPNlzb3S3SofW54/wf8U=;
+	b=3lzPuaNZlP8tupNvA+cqY7IZl3Gqit7Z4wy2d7Ty7zjXcAf2wqDppP1C8ZX0OekhETYm
+	 KlwZKlomcyKbFGcem7JUdiYDAC50RG8zoSbucxndT9NdM4oNLN/dApCval9kwYWeAAkbd
+	 0EclaOxfiDySqxWmEuYf+juz6lifkTD+X2z6nU6+f2ZdF4v43ToHrjKOZZ2hhx/3zXRam
+	 r0JHPVUhvAefRLQwKwr/0uSSd1yyvQK8YNodcQwmUrPNK3wGfc9C5dJixohv3eolG/Az1
+	 WlA61qaOrowyLWAb1hMwemc8B08Y5QiYKZT9Mwo64w0LBbWS7NApugODwmbedxp12wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0VlSSRG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnHDcynF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 590D7606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D52606A338;
 	Tue, 22 Dec 2026 10:19:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0VlSSRG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A98371F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnHDcynF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEEB21F000DB;
 	Tue, 22 Dec 2026 10:19:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797934748;
-	bh=KMt6iIejSccd+Vwa8QgoMUHbCLHmPOpIvGyndy2FTQ4=;
+	bh=pA6tIrU+QxQw25WagnnycpiFPNlzb3S3SofW54/wf8U=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=I0VlSSRGNtvJIW7mNgho/0IM/IdbOnlvq+oNQbxr8nkmumBd3JXZutcIQXJyYDs2v
-	 ZytnjPLXKW91Te8lq2e6ZbRTiZRRp0wVHUrkVYkd6AfcDQA0rA4OpikPVluIxHLk7w
-	 PBrkk7G8pBu6ILB3PNAjKru7npcn+mjmBuhgdabrVhW212MzgDNPKh1HDI7aEIpN0F
-	 obIWYjFFgwQRXVuT+B6o4YB8F8XBFNihha0mZsj/W/gqvUbwOpuhW37DutTsYcVxdk
-	 4SKh9PWoEr60vqwvNnFfTJJYY1rJGoAYCeMV35hu+ou9xgQ5LG4ema7WKqyY+37li1
-	 wH0+0U+eYG8wg==
+	b=HnHDcynFrc03hFTAjNqXdbhuFtKHEFqxezsxd4Xl7peWDQQJOoKIIFAqwE0HOW2lp
+	 BdAozQuDTiU/7FcQ8shPeZe2mb3U1uMHEaggivi5sp8IX2E3+i/xa05F+x8KyHsNp0
+	 4UXwFx4Jk6lONa2EazxzhvmSzoflWBmW+AGaC1RimjgDI/l9YSbjZJMbbTVWETT+8J
+	 tYJmGp8LxgpSzi4ctot4IAhusCDn6J3UX4I1nXKlCLyNHxU+C1bsYsWMX0mlnb9K9Y
+	 NpaCch8MC+ZSzVUCPvFXSlqOu1nziEJgdep9+gpZhcsxA9ZwwO+BT+HFge1ef5y8lt
+	 B9UP9aejqAxOg==
 Date: Tue, 22 Dec 2026 11:19:06 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Akash Kumar <akash.kumar@oss.qualcomm.com>, 
-	Rob Herring <robh@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	Wesley Cheng <quic_wcheng@quicinc.com>, linux-usb@vger.kernel.org, Wayne Chang <waynec@nvidia.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: Re: [PATCH 1/2] dt-bindings: usb: cypress,cypd4226: document the
- cypd6239
-Message-ID: <20261222-chirpy-narwhal-of-fantasy-89c26b@quoll>
-References: <20261214-seca-usb-v1-0-f96855d06256@oss.qualcomm.com>
- <20261214-seca-usb-v1-1-f96855d06256@oss.qualcomm.com>
+To: Michal Gagos <michal.gagos.dev@gmail.com>
+Cc: Conor Dooley <conor+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
+	linux-kernel@vger.kernel.org, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Steven Eckhoff <steven.eckhoff.opensource@gmail.com>, linux-sound@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH] ASoC: dt-bindings: tempo,tscs454: Convert to dtschema
+Message-ID: <20261222-macho-taupe-myna-3ee5b7@quoll>
+References: <20261214214925.7876-1-michal.gagos.dev@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,20 +60,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214-seca-usb-v1-1-f96855d06256@oss.qualcomm.com>
+In-Reply-To: <20261214214925.7876-1-michal.gagos.dev@gmail.com>
 
 
-On Mon, 14 Dec 2026 16:43:39 +0100, Bartosz Golaszewski wrote:
-> The CYPD6239 is a dual-port EZ-PD CCG6_CFP Type-C PD controller found on
-> the Seca Ride board. It shares its host interface with the cypd6129 but
-> s not documented.
+On Mon, 14 Dec 2026 22:49:25 +0100, Michal Gagos wrote:
+> Convert tempo TSCS454 audio codec devicetree binding from .txt to .yaml
 > 
-> Add it with the cypd6129 fallback, like the cypd6229.
-> 
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> Signed-off-by: Michal Gagos <michal.gagos.dev@gmail.com>
 > ---
->  Documentation/devicetree/bindings/usb/cypress,cypd4226.yaml | 12 +++++++-----
->  1 file changed, 7 insertions(+), 5 deletions(-)
+> This is my second kernel patch, feedback is welcome.
+> 
+>  .../bindings/sound/tempo,tscs454.yaml         | 57 +++++++++++++++++++
+>  .../devicetree/bindings/sound/tscs454.txt     | 23 --------
+>  2 files changed, 57 insertions(+), 23 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/sound/tempo,tscs454.yaml
+>  delete mode 100644 Documentation/devicetree/bindings/sound/tscs454.txt
 > 
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
