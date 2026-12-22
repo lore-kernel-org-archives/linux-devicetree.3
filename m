@@ -1,90 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907138;
-	b=KpnRRtVGZOziF3N9xDsW3fzAdEBppRds4tHqp+g3ce+yuxuZhCjC9yO1JjFu/TQko9Eq
-	 kPBnpkdxS2qU1wl+sPvNaSr9znDS4skLS7vRaf688OAcUcnnT49NnxouWwwayLiH5RLOR
-	 f99uTsPBfg9bpk8GJOSz8FUOZivVIhilzL0Y8S3NcYNA5C13F4ZXw+UUTpWkZhHxt7DXA
-	 1iHbqbWqFhJflAWbRWvSiyI9rKP8VjMWT8DRnpH0GA4yI1NdrQ8p32X+HgbUAD4+Wp8QB
-	 xVuUmVwpFMNKh0DDkICossLjUu8MYr14C8vMPcttvQgh3To50DgjDKeG9dLdVZ8pdmA==
+	t=1797907595;
+	b=h2dFrdx3/Jk+jxZas14EBOTfCUulqBthHRpiLQzTwyls38LKzZ0nB+es1j9iFxImHecw
+	 lC8jWb79XweFa20y/GK3fSV37JKHTW7nroCggfkXpdA//c3DMotyeD0gKImPCQDYneYwN
+	 9hXNmBQQsz5IFlEa9EZ7M+peEtDOiZO1kvJHWD6p281yuqMvHM2VZ4DrN8pQdxBnZMaca
+	 hscbtwNi6Kl5M8+5oXwkJTZIY3h3oPeMoY2E6ByGksIPE1J7abK8pE+xhbJn3r3eceArG
+	 I/jE/7Y31/to2Db5qUM3Tt4hrVHZz/L3y5bBi4gMDuLr5F4jJluJ3hLGDWVNC6tmH7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907595;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tY6DiFw+rotEEEqp+zSfG/p39W98TexoQ/3w63QHSsw=;
-	b=EumLKyG9AuCzKIrSwEhaMBSn0Q6sW7ICrANdf35S1hueAe8Dfbww7H85qBlpq/yRgiVs
-	 SR0ZZUKtEhyyi4vhXElb4OKSaSsXBMZzsyrYmii8Ow/TcgGIgM1QDxl9m4lLAGxxE39iY
-	 0LwItPaonDDnNobmNsFud+hFCCPBhoSi6kjTA8gv5NMGL+B6r6fBGb3/yaBN328fyxTll
-	 TaTLokReu5yE8sGwcZjK8e7XYlw6q+xgZRBu6tWzHsedbfq9YIYosPSm2J6rA1Q8cPbjG
-	 N7QTvGUwy+aVShSLNWJrzt8k9hp2TvOFU25NhBQrxvdjHFWQtuavC1acpMsVBtog1og==
+	bh=MwkZp4B6UaoSZ1yTBB3O7PpUa7ppUiybKBnA75BwQ8k=;
+	b=i8GOmGn37NsAO89IMXhpDh9HsnfbeDYlxvURfEBPoLE3j9ok9JyzA3rDp3Rr7ZTGhenz
+	 TOUdpsfHDt5OS9Q1La1r5Tz+7KRdyJJtWz7xcb5MVv0jxMcnjtwfoXPlQS48H4FXEQgPk
+	 LAUKnkhNDekQ/VWkFVCGG+81cyhjxLsNXAMBn6lidakLrlXFQlyhKaMx88FHmO7fTu5nP
+	 x4eWmnoK3UWok+cQFSOIlicUMjUY0Cr6rwgOgtx/RkFQyMJXlaVIZTREfWKHbCKcuZQBR
+	 VnrxQHVUYG1TOa1EY8wp2+CnXkB/0jf/Y10N0mzSCzzjxTl8sKGIVm/s4kh/BOFGk2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lO6q9/xo";
-	arc=none smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
+	dmarc=pass header.from=wkennington.com;
+	spf=pass smtp.mailfrom=wkennington.com;
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=NHpR7jrl;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B75C606A334
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 02:38:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B75C606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83F59606A33B
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 02:46:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83F59606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lO6q9/xo
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-56074c14164so3634091cf.0
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 18:38:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=NHpR7jrl
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so139887b3a.2
+        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 18:46:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797907137; x=1798511937; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tY6DiFw+rotEEEqp+zSfG/p39W98TexoQ/3w63QHSsw=;
-        b=lO6q9/xo0Vqrw/xaUDHOZ9cMtZdYkUNWY5o4GR+1QkIIcxMeRfTve1RNX/lQnlFzd9
-         wHF7qfdiVPAWlwWzsr3OVG4dZbcGp8qo46PcRSFCK0CAP2MjFy0R5UUGkF8IJXjS7CVe
-         M83Z53UydJ2mkhpz2s6clQbj0sBeF3h81TdjebZySqzehygbQt7kyppKcX8xF5gyD+bR
-         gIeHgKKyzHUE189ypXTaQhRQCnL7HBbbexH/QybEhd1SgkJ5wMskjVuSfmKHZzT4vBpf
-         OZlThctgUfJWtDI9nyqeOhzri2r2qfZQiJQF8GD9KdgWLexokIiHphzg8va0TiOJB0I8
-         bzfw==
+        d=wkennington.com; s=google; t=1797907594; x=1798512394; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MwkZp4B6UaoSZ1yTBB3O7PpUa7ppUiybKBnA75BwQ8k=;
+        b=NHpR7jrlNwamHcXe/ZsQMoykrKvi85RIZpzho+56K8HsHW8wm8sjzBKyfQuyPFOSNV
+         a5OonJsAjlmIfbKAO81qmbe9TMivp6v/J2oHby/voNfhHRTvwqiy9Nco9tYfToOSuxWK
+         /5sjrMe+8zQh2Np6sz4TBtiQc7l2FCulW3bzpRAgaVeSQ0dTqEwfH+PvFPMoDLEOi5TK
+         P523Q5tEZYJwJyChsrBInmlD8OaTssiLAatfCzYxagmLU2N2PC2TtTfCTFoU/lAwqAUO
+         zLAgRHDLmirgGfXEtrKnRGZO2hQIPZnNv2Rsy8Go8/g6Cr9Ud9HFPHTX3RNC55y+Jjzu
+         OMHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797907137; x=1798511937;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797907594; x=1798512394;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tY6DiFw+rotEEEqp+zSfG/p39W98TexoQ/3w63QHSsw=;
-        b=nXLPswELReKjTLgOTvTJDmbl+SXXNDVzZhtweHbwbSOjQkHnbpcOM77dkUw7sf1o7u
-         xDlNSih423Y593Vbf7JekyciAkllyX0LRVuZvXcbuDKbc1dIj6Mo6kVwmyGyik/AtSsR
-         Mh7o9pEXrF0ebJ/Cu9u4wd+QhRBRvnip1Ic2bztpq7a48MwRMAnW2gPEAH53YyhYxFUL
-         lOrwgUwcH2UgYzz68qZ+roRV/d/BtgfKlLdQu/CJ8cfpYKVf3A4M9yw155Qe5WHijrJt
-         5i/iAZ3rPJDH+GZG8TvaI9wpKZezUz6Lt4yKaURkYSq2Fiw0mnsn6V7G74peL5GjbYiv
-         P/qg==
-X-Forwarded-Encrypted: i=1; AL+hErH+3vZmBWTt8LIa6UyHT+RGIKA2tD5A8hWl1pv/xGRZ1L94oGZDmxFo0IeH0JdRSZ3cyEzVvVN0XaJi@vger.kernel.org
-X-Gm-Message-State: AB4q+uFaHHxqxtC4IeKNOZTUHkKTZtGwrRpXFRQuTSYrWdhmkMkpdk3d
-	7RZjBc89pFtp4v5Xvpyn3lE0ZiXGQd9RmgYrrAG/81XY1HfCht6BmhzBDDFxWN+UI3w=
-X-Gm-Gg: AZFdTZeyDxzDB3olebwAhkKITcT27swCrOCGoiupYLJ424ctsAAoUVmaYoE0Ec/YQiv
-	WfoxBaxv+me1UEXAQEZhVs2yf0p/BTtuRQBnC/fax8Mczst+OFS8LA3ijuC0QZwCPKLFKHYtlmW
-	j9CL+rSHNNKiPZEW+tnBiaeHSSAqQFQX5Jp40Cw5xqglhX+QqaPDvaeVWRQZ87k4/xZfvwu12h+
-	l7rOpjdSQG7DCKp9sVLNRmFVEFX+mTdinIXMWRwJks1OAqGJUsVh3R+AzmCoF8pFWqFMSH4evgk
-	NnMvGSEz1jjmco4Hn+2mp4ksQmUTca7L7xBhDNVT4eMhw4xkSY/YKdgqT/KYNkCk8Wudue//ZOD
-	0xHuCxOC4qHNMzAOHHPx6jSb0X9s85n1k482KaNC0ZzUaoNYBOpKzleBHsf7a+iyQFoDYx/2P/L
-	UYE2qTdAaCXbCl6OQi6N/7+a8t6uXK6ftN4ahe7OM4o4aqcxyq1oeTyKK0Z3hSGM3wT0594vGMi
-	1HEq9MNhwMKgpp6ZUmf/M/z/Zf8417F8de998cZGaf4U0o54Y86rTrlEe8QrsqQ8R84GWywx6pM
-	fLAK93uyibmPNbaQ/3OLQykikOtgDFphhRHCMbJbTnCUKA/BZPWkoquY2jeqTQjo4A2G0viptL5
-	/ERQo9kXh98Gr4tGN+Ym00+nSXqqZmpTLV7oXpQGrCtjWb8ocnzxTT6tVlI8w2H6jHBxh42SypA
-	==
-X-Received: by 2002:a05:622b:289:20b0:560:7e30:7eb8 with SMTP id d75a77b69052e-5608f4b4707mr12240141cf.77.1797907137169;
-        Mon, 21 Dec 2026 18:38:57 -0800 (PST)
-Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247e60325dsm57240806d6.28.2026.12.21.18.38.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 18:38:56 -0800 (PST)
-Message-ID: <23b857b1-a77f-4cb4-b76e-cd736de01231@gmail.com>
-Date: Mon, 21 Dec 2026 21:38:55 -0500
+        bh=MwkZp4B6UaoSZ1yTBB3O7PpUa7ppUiybKBnA75BwQ8k=;
+        b=bbuOEg8WsS/AufvFA/Z38IRPel3sdzIiUU+WxSgaTbf6aWZjne9aJp3fZxqcAOqT0E
+         mTd0yb5HheRBkZ9wstbmUnve8unbTquOei38kIK5RiihW9h7Gcw9QqSVg1B8/5QKMRsY
+         ZoZkMQ7avHcwvXvLKPcY4KNe5T9ZuG7g/KEeMvv2SwvVMONujLmNz3txw9VwFkwjS5b2
+         XPhWkAxyIkle4j1cPU2HVg+kGgJF5gmTThUmTyJPVRTVTbGT+Jm4KDr56v74XqrAQrAN
+         W/dNYhh60aL+rTQfxKJX1IOnmQtByhrZEu1PMohnjZR+AkCcWzLCweM2Z/vb0Ev1Q/o4
+         UI1w==
+X-Forwarded-Encrypted: i=1; AL+hErEtTMdYen1uwpyqbbHwd/iKK17D0+MoOZ0amQBKqG84dx7K64S8cwZ5ENViMSXkuExs7RmYegTFpvyR@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8nH/Z7cX/tZg3SAFhYJQIvaZxpOxZ/EqPs0hxor8EFj810ZA9
+	fpp3R9Ex7JCu+/R3LsKqLWWxgHSyRDE8EP1MLGU9x9cr/Uhy+wmrSRJyez53WugnXyo=
+X-Gm-Gg: AZFdTZesRlH+KZVZT3EfemqNJJ/YKH5U8fMZPNWmxzu55TlDis30r2QWQ50ffpJyYmo
+	fWRJvQ4DPNT3/Sd94m3UWmIamGP9F92VYbemeNHGalHlglkSvioBZNrY1fVGewpDuWHzvHDvaSD
+	4GE2ojCOhgXkHk6fgPtGDkMOYhg23KKF4afKtcO5jdnkpRBrD5aXU2Am1UL20YFZdygrODP1xxe
+	cJjdb0gvZlCc+/u5sIQraM5WPJQipBw54fm5rfk56DYRtgNqFYhdU+7NoJrEsdGx70+lMkVtLqv
+	3t2ESuU1GlkI//H5pxRjHaKBkB3ipNm/CgpJbn7nd9X8Q9/Lu2FwHkQBbZ3+TEscRpJrVy1Cp0s
+	yGP7liiWGn0AboCC8P7LaWcptp104J+cp83MC6WP8j6gOKJ3BWB4qhGaauvUhehTvdUkrKVvfQW
+	sJ7Er3uf+twKCRkxXLCFGG2MbMLXAEkNzVyf37CnmVK2l0nFX+RwVU/d/kVAFjLynGBhgZRHNCx
+	M30S6G2hwwtvRp2qbtUpPaIIYADZSxDjToMadBhOKuqg7hsRTEhzqhua+xFqIXjmuSxDeTLkSp3
+	MZHDg6NXhqvJW9+hNdc27lzJ4d+hCJtV4bBUS79CafeH34yV28yIKtxEddAwJfhxk8j6xXFYFgV
+	6kQYT8hq6jRDzRXjWMhAdb+59WTqM3nIvZFw=
+X-Received: by 2002:a05:6a00:3011:b0:8f2:39f0:5d77 with SMTP id d2e1a72fcca58-8f274e21ca0mr486210b3a.53.1797907594355;
+        Mon, 21 Dec 2026 18:46:34 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246258b96sm6810895b3a.29.2026.12.21.18.46.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 18:46:33 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>
+Cc: Patrick Venture <venture@google.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	openbmc@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ARM: dts: nuvoton: npcm7xx: Add stmmaceth resets to GMAC nodes
+Date: Tue, 22 Dec 2026 02:46:32 +0000
+Message-ID: <20261222024632.2155150-1-william@wkennington.com>
+X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,54 +106,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 RESEND 2/3] Input: aw86224 - add driver for Awinic
- AW86224
-To: Gergo Koteles <soyer@irl.hu>, Dmitry Torokhov
- <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- phone-devel@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht
-References: <cover.1797256849.git.soyer@irl.hu>
- <376da0046854828608e85c15b19d003629b57a7c.1797256849.git.soyer@irl.hu>
-Content-Language: en-US
-From: Haipeng Lin <jimmie.lin@gmail.com>
-In-Reply-To: <376da0046854828608e85c15b19d003629b57a7c.1797256849.git.soyer@irl.hu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/14/26 9:17 AM, Gergo Koteles wrote:
-> Add support for the I2C-connected Awinic AW86224 LRA haptic driver.
+Wire the IPSRST2 GMAC reset controls into the NPCM7xx gmac0 and gmac1
+nodes so the stmmac driver resets each MAC on probe instead of relying
+on the bootloader to leave the controller initialized.
 
-[...]
-> +/*
-> + * Sine wave representing the magnitude of the drive to be used.
-> + * Data is encoded in two's complement.
-> + *   round(84 * sin(x / 16.25))
-> + */
-> +static const u8 aw86224_waveform[] = {
-> +	0x00, 0x05, 0x0a, 0x0f, 0x14, 0x1a, 0x1f, 0x23, 0x28, 0x2d, 0x31, 0x35,
-> +	0x39, 0x3d, 0x41, 0x44, 0x47, 0x4a, 0x4c, 0x4f, 0x51, 0x52, 0x53, 0x54,
-> +	0x55, 0x55, 0x55, 0x55, 0x55, 0x54, 0x52, 0x51, 0x4f, 0x4d, 0x4a, 0x47,
-> +	0x44, 0x41, 0x3d, 0x3a, 0x36, 0x31, 0x2d, 0x28, 0x24, 0x1f, 0x1a, 0x15,
-> +	0x10, 0x0a, 0x05, 0x00, 0xfc, 0xf6, 0xf1, 0xec, 0xe7, 0xe2, 0xdd, 0xd8,
-> +	0xd4, 0xcf, 0xcb, 0xc7, 0xc3, 0xbf, 0xbc, 0xb9, 0xb6, 0xb4, 0xb1, 0xb0,
-> +	0xae, 0xad, 0xac, 0xab, 0xab, 0xab, 0xab, 0xab, 0xac, 0xae, 0xaf, 0xb1,
-> +	0xb3, 0xb6, 0xb8, 0xbc, 0xbf, 0xc2, 0xc6, 0xca, 0xce, 0xd3, 0xd7, 0xdc,
-> +	0xe1, 0xe6, 0xeb, 0xf0, 0xf5, 0xfb
-> +};
-> +[...]
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+---
+ arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi | 2 ++
+ arch/arm/boot/dts/nuvoton/nuvoton-npcm750.dtsi        | 2 ++
+ 2 files changed, 4 insertions(+)
 
-The best drive frequency seems device dependent, e.g. on the Moto G 
-Power 2026 a 205 Hz (117-sample period) works best with the same 
-aw86224.
+diff --git a/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi b/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi
+index e9765fd..af15079 100644
+--- a/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi
++++ b/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi
+@@ -143,6 +143,8 @@
+ 			ethernet = <0>;
+ 			clocks = <&clk_rg1refck>, <&clk NPCM7XX_CLK_AHB>;
+ 			clock-names = "stmmaceth", "clk_gmac";
++			resets = <&rstc NPCM7XX_RESET_IPSRST2 NPCM7XX_RESET_GMAC1>;
++			reset-names = "stmmaceth";
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&rg1_pins
+ 					&rg1mdio_pins>;
+diff --git a/arch/arm/boot/dts/nuvoton/nuvoton-npcm750.dtsi b/arch/arm/boot/dts/nuvoton/nuvoton-npcm750.dtsi
+index 65fe3a1..59a7333 100644
+--- a/arch/arm/boot/dts/nuvoton/nuvoton-npcm750.dtsi
++++ b/arch/arm/boot/dts/nuvoton/nuvoton-npcm750.dtsi
+@@ -53,6 +53,8 @@
+ 			ethernet = <1>;
+ 			clocks = <&clk_rg2refck>, <&clk NPCM7XX_CLK_AHB>;
+ 			clock-names = "stmmaceth", "clk_gmac";
++			resets = <&rstc NPCM7XX_RESET_IPSRST2 NPCM7XX_RESET_GMAC2>;
++			reset-names = "stmmaceth";
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&rg2_pins
+ 					&rg2mdio_pins>;
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-The built in 235 Hz wave is quite weak for my device. Could this be
-a devicetree property or some other configurable way?
-
-Thanks,
-Haipeng
