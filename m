@@ -1,103 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907596;
-	b=gWMT5FHgQc/n4q8acfb/li56/O5UrnhlzJD2XedBTDT2L4qWjPnKCz8P+W9nly78vz2X
-	 HFzoziMQ12xXq3YlNUgsL8HVxuWbL+YfgKAdaEg5SzOZyq7l7dy7+zeROwe6sW6RPtBHc
-	 R+SEtTW4K7LTtoPApPH4dXSdIUfrWGaXRybRuWJAuS09OKnPLvRTd1soKe+OjTESSk00B
-	 NLihcFuGk/zUVHXRU+/f2B09FN8RfnsNxbyRwJ44aGmjZGSRkPpBV0kukrjYp/Jt6jX0P
-	 IWOc8J3YqRGFeu43o7Ke0HGSKP25fV6VRJOHL45hQiLHu73VBCrXPbPCq91Rm35xCMQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907596;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RE+PfoEivF9yfX4LeCD7Gw3MyEyImiHgaCcA68bzNss=;
-	b=j8zrnGB4/WRZ48GAeP7qSkwUm39BIoaNIdly1FcUNmD532zkHDbVDTVWnCXIobqbZeY8
-	 3Oe5ytlvtglDQ2VcJi3Gat0YF4sCPSX7wUEZjjFFIkIeud5JLbKI4LowtqPvLN9bGGSD7
-	 KYmsxlcjr8BrEvOCi+cNWagbNUUyLvQXI0edIMWfj2kcLqiNjSaxaGbSxW8hlRxNuCpHT
-	 0ctCfqrZM/g2lcBggacsM+QlmfOxG2HDAsKsCNOrBmy4WsL1eFM/4cILVwoWCX46uYFI5
-	 aPujwxbhXjf8WBZ2Fk4iIAS5jYsCojrWnTw9LOBJIZpvj0rhBoi34gHmkbAUHbkgcQw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wkennington.com;
-	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b="ri8t1Wb/";
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797908131;
+	b=aNjsG7yRxn2bleLLTGTB3siyQ6C0Tbe8HNKUApGetA1cM/bkKfLSvjxHedrUE2vYpPIY
+	 o60/jXsDEPdJz7LiiJrK45oaK0+Fb+hWwPyHYEmA6Rwm7fjmlK+3kgJkDTkWpQ8u0LSPk
+	 ransVp0ZEZYDgCEhfYT+AA27NEa+TQ72wZFdko7iKD2vXR0XU7CwKxoDDt3GQscFW6qof
+	 B7M0oyhl/UBHJ2pHuSsl8rVJW9nSQ1JLz8TIQhyeaG/VXkhH/HeYdWulFwfWJEdf6Nu6h
+	 PZMNSruUXPap8KGqilMGoUeiLm6V5Pnf6bn9YG8UFnGZl3ze0OZEaQBcRivXF1QS7nA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908131;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SHKX7GUYxqiJKCuRFQQYBnJvWljwes93+Z/B3sGIb88=;
+	b=UyR8zaYgMJPHy0WcRZqB1iiIaNsIUckS6rxg8orHH2IJ/TjsJBnZJaQn/JHfNw7S9uUK
+	 mZ90uNCuLY4aEuvBNN4SZNpkU2MAxOgSXBYV19OTYLEQ6/4uBZ71b8aVJW9s0I14P+EB2
+	 0rAgK9pPtkOuuvcn6vfRNg1NBYHq4CkA7vRQDxT1DHj9ym1DNbwo6IyfmepihrVA+dCpl
+	 HUDA0xn6IeKO3+Y+3v496pjGoo0Mnw5JmGAWMGnxqcRMdhgjw+Fl7Ek0kjCzhY84T94gM
+	 /zt72Xcdvxm4KNMjoKyA4q/nvHDNIIk5v3xiK6ui97oi6oL71inaUEVr3E8k6mC239w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFzB82c4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E19E606A337;
+	Tue, 22 Dec 2026 02:55:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFzB82c4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797908131;
+	b=YQBU43VjaIf39GDirXii36RpnPy8Y3WO4QKG3MhOzZxu/7QV0vzetLvEmSsbOdJUieM1
+	 /R/IO6ksrXAyTuo31ICnZ78f0Qg3AfpZ7XoQpURLGRGXFwHmQKyYZPvZ0J6sC1jr3aAn+
+	 AH3CeCEsS4NipuRxMm5aJZs+EMbUhGExASNCfYtK9O1z6gLQHIq4iZIp+d++3/wvocfoE
+	 1FQECUzGC6VJoAquxKIMLtEBmStKgGg7oDxT+hySZSB+mRR77K6iuSO8EZb/uk5ji1Ybl
+	 DW8ywGQB9KYkQP+LON6e+m3On8ElPuLaa2rUEuJNIZ0yoKfI2phun16nMSSeaOK1xFg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797908131;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SHKX7GUYxqiJKCuRFQQYBnJvWljwes93+Z/B3sGIb88=;
+	b=N8TDDk06U86Bro7iu5GGTgIPC54iMTtoV2yURR3Vxl0EACPnggmErMQf5a5QJ1YP6mYp
+	 7iZAMiA0cVZ/BFG4ejZQDLP4F29MxsH0lD/NpJSEDihi75FQytl0hfikotUJA+LN9ijsj
+	 MScEJCWk/LDocersorLIfCaGr2WXdF1wTaYmLCTlXoc/JPBEKajDhuCc2cQxRk83NACXH
+	 KGye1mAJ7rm2rf3t0YECMqKgkY9drLjBbmrQhQE9Yrc6cd/zCoTN/BN8XX3akNeFB2/WO
+	 5n7XbpR4Y5oa/g2YhxIHN5NjlazLPZUMJyQ6KSRe+zkC+34lvGSPm2r2jOR+02OI/lA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF069606A339
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 02:46:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF069606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=ri8t1Wb/
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso165039a12.0
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 18:46:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797907595; x=1798512395; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RE+PfoEivF9yfX4LeCD7Gw3MyEyImiHgaCcA68bzNss=;
-        b=ri8t1Wb/s4w76tS84HrqG+jnavI8SHCZNjrAqozE7TKiraR6u148fZFPMlfgXuSCT6
-         fVZJ4a2bAiKIcMCzQmMy9Dz16LVvBomHkTc/aGT4U4ngjI/tb7/J+W7k8Zpd7zC8c2V+
-         3b84lYigqy9YMb7l/WnMhJBkqNGCdUnzz7MR3HD/7h3MsX65nsvTUXAse9I+M7q4Y0Kg
-         iCPqrSmmv8TzXj8/kRpAWvaKWsPr3yuXhyiYPVlHfz+0BQspRPVWkohN0LcCPZk7VP65
-         8vfkumRWSxBEWsvYcBh1LXQCQuSdzY6Mb3Ryn79UxaDZM4udy4A7XmDmg4lWpn8lq25V
-         LyKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797907595; x=1798512395;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RE+PfoEivF9yfX4LeCD7Gw3MyEyImiHgaCcA68bzNss=;
-        b=B8a1SODHgYIEM2n07zj4zJWXgJgWlfT0M+VnSp069FYOR6MmS6jgmVUoXrv3Gc7Hui
-         U42g8p3t2snvxi6vhVKVCpBJpmlE/oakx7IMOvvz5bFbyx2GvT0jmWHsDXi5rzlDQZSK
-         wP+wueMGn6ITFNC3CVHZ4UZ0kTsn37bLzTC85dlYDlVMg/mEeChuhGzOK9c284V8qvtQ
-         uQdfqdXRaQTjlmbwusG+k6FMbAb0G6PQ3Xw+q8/PRCQ7KRTzZdDAPWdXnuyyapWFypjw
-         ++yB15AfWBMdnoiSbwFC17F+OVT86YrmENDkkInLj7Rg8Ad2xLg6UR4TEF721sFjI5lR
-         S9jQ==
-X-Forwarded-Encrypted: i=1; AL+hErFYZbUxrpk/GWywOs1oR+uaDcj8+w/CljQRHGVjKYro85vw2dW3b4OVBPiXB4RzBVnjf+IVvj3gYpdv@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGrb3Se0Z5LIs+2RXgprXWwearTV09a7uI1Xy1T4Yq9ULlmUEe
-	d9KtSQ1Z3Bz2bGdJzOCMSV7jnzRFvx9GjoH0cWn6iFLAra0hphp5WEqNfs7eVLHge4kTI6odNPu
-	i85S2rjQ=
-X-Gm-Gg: AZFdTZc5kH3hAI/YH3CjPh/o/AgcZPWWDLuXkJtTIUeIqCbKXNVC2geCUPOSeJKkHfh
-	3yqC/fvyWr0xrestFNVypFw4V6zbiE/ZfSJ9vDat3O+Q7RxJOho3fvraxvCLWqMiGkhBGtGBkFJ
-	5nG4R/bVbwb6NtZBTYrl+0kmMWMk4ak19A7Jmnw+bxC7pJZ7julRxwexo+db/MtvPdcr3d+e/+6
-	rCHyanhXKWO6anpuItTd34lnEYI2KWo3nsxdQqQ4bWLhTplAqUCAJRqnETFOk6ArTy0pMkL9mM/
-	onbxfc4NTT1PKeyBrR41CCccbZ1NbU2XYYBaG4qYukH8RXAkVDIDLIltJK2Q3fPXUDUUAtd/GBt
-	yZRs+WzdoI+Uaa4nvUzcuf2F9Tk1qLsYIfA8DFsx5/fIA4XDF3NrzKflX9dzl6oFD4ockmbbKJB
-	IXsU8LBOpygwxjiaO6U4ybsx2ycB+k98foBRMpkAUUWa4ZuttwJNgDX8QbOylb6pu2XmjFleDse
-	YObYNgjJ04qHrauOlAo0pA0a4LplpfugjHjrnzpUHdc5OQJfbeAEtcLWTqvvLHo6SdQx6S1mSzf
-	E+mK1y/3UCidvVTNUCocT16AyxHJsoWkLHcS9QqExa8Wz6P+8018cXIdB3PcomkGxnpN5Mek80N
-	7/21Y4zO0/jWWW+hG6q5LbnGiVXDnAJgVDMo=
-X-Received: by 2002:a05:6372:4590:b0:41c:d3a2:4d9f with SMTP id adf61e73a8af0-430dd12c578mr702583637.32.1797907595263;
-        Mon, 21 Dec 2026 18:46:35 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc6csm7238965a12.23.2026.12.21.18.46.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 18:46:34 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>
-Cc: Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	openbmc@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] arm64: dts: nuvoton: npcm8xx: Add stmmaceth resets to GMAC nodes
-Date: Tue, 22 Dec 2026 02:46:34 +0000
-Message-ID: <20261222024634.2155203-1-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+	by smtp.kernel.org (Postfix) with ESMTPS id 207541F000DB;
+	Tue, 22 Dec 2026 02:55:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797908131;
+	bh=SHKX7GUYxqiJKCuRFQQYBnJvWljwes93+Z/B3sGIb88=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=LFzB82c4QuzHfcJj6zZh5UvBXPjUGYj3X9gsZoyRMIUj/UEKd3BKkLQt/tX5wVD6C
+	 Mrwd3958PH/+q5Cux/p90dlfqEspUWL+QYG9EWYVl5aJ4Tl2s9M748rvP6NuMWtYXI
+	 yZW2NSI/YAtbfUdT2aq3SZgEhv2zneKPqz5jOr6LeBshv3VXo0uyJOmtBluLJo//p+
+	 /Elbh2gbNrkZkJAqW0gudKeMUpe5Gpr5Y3ZzDr1FB/CrYiS4lVSOKbKGfE/+WWpfS3
+	 Mmk/jRoumNAOKJ3L/5UCPDu30QY/ILuPxuqG7gyz9GP8wA17f0dr+/cDQYqI0TakYf
+	 FvADAXhGqJlEw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A1399565DF;
+	Tue, 22 Dec 2026 02:55:29 +0000 (UTC)
+From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 21:54:44 -0500
+Subject: [PATCH v2 1/2] dt-bindings: arm: qcom: Document Surface Pro 11 5G
+ variants
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,49 +83,80 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-sp11-5g-dt-v2-1-88a5dc3ecf74@gmail.com>
+References: <20261221-sp11-5g-dt-v2-0-88a5dc3ecf74@gmail.com>
+In-Reply-To: <20261221-sp11-5g-dt-v2-0-88a5dc3ecf74@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Dale Whinham <daleyo@gmail.com>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Haipeng Lin <jimmie.lin@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797908129; l=1549;
+ i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
+ bh=khABAwWLQ3xPGIUT23Sa/d/X8IKuhs3e/JOa4upgKtI=;
+ b=zA5XvqATsZFI+NUAz4OWN3jGnsDK840UjabHzQB1/wIQYCu+IlStQLwzK4pXRQCfN60S+R58R
+ R4Qesjw9027Di2tNMeoCRXWbPWIwF9BUx5I+6zhAuPCpRbHKbUslLJd
+X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
+ pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
+X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
+ auth_id=1164
+X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
+Reply-To: jimmie.lin@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Wire the IPSRST1/IPSRST2 GMAC reset controls into the NPCM8xx gmac1,
-gmac2, and gmac3 nodes (IPSRST2 bit 25, IPSRST1 bit 6, and IPSRST1
-bit 21) so the stmmac driver resets each MAC on probe instead of
-relying on the bootloader to leave the controller initialized.
+From: Haipeng Lin <jimmie.lin@gmail.com>
 
-Signed-off-by: William A. Kennington III <william@wkennington.com>
+Document compatibles for the 5G variants of the Microsoft Surface Pro
+11 (LCD X1P-64-100 and OLED X1E-80-100) with a Snapdragon X65 modem on
+pcie5.
+
+Use separate compatibles so only the 5G variants enable pcie5 and the
+modem power rail.
+
+Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/nuvoton/nuvoton-common-npcm8xx.dtsi | 6 ++++++
- 1 file changed, 6 insertions(+)
+ Documentation/devicetree/bindings/arm/qcom.yaml | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/nuvoton/nuvoton-common-npcm8xx.dtsi b/arch/arm64/boot/dts/nuvoton/nuvoton-common-npcm8xx.dtsi
-index 4d1f8b9..da4796e 100644
---- a/arch/arm64/boot/dts/nuvoton/nuvoton-common-npcm8xx.dtsi
-+++ b/arch/arm64/boot/dts/nuvoton/nuvoton-common-npcm8xx.dtsi
-@@ -65,6 +65,8 @@
- 			interrupt-names = "macirq";
- 			clocks	= <&clk NPCM8XX_CLK_AHB>;
- 			clock-names = "stmmaceth";
-+			resets = <&rstc 0x24 25>;
-+			reset-names = "stmmaceth";
- 			pinctrl-names = "default";
- 			pinctrl-0 = <&rg2_pins
- 					&rg2mdio_pins>;
-@@ -79,6 +81,8 @@
- 			interrupt-names = "macirq";
- 			clocks	= <&clk NPCM8XX_CLK_AHB>;
- 			clock-names = "stmmaceth";
-+			resets = <&rstc 0x20 6>;
-+			reset-names = "stmmaceth";
- 			pinctrl-names = "default";
- 			pinctrl-0 = <&r1_pins
- 					&r1err_pins
-@@ -94,6 +98,8 @@
- 			interrupt-names = "macirq";
- 			clocks	= <&clk NPCM8XX_CLK_AHB>;
- 			clock-names = "stmmaceth";
-+			resets = <&rstc 0x20 21>;
-+			reset-names = "stmmaceth";
- 			pinctrl-names = "default";
- 			pinctrl-0 = <&r2_pins
- 					&r2err_pins
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index 23d12e07e20f..ed33560a3b0b 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -1304,6 +1304,13 @@ properties:
+           - const: qcom,x1p64100
+           - const: qcom,x1e80100
+ 
++      - items:
++          - const: microsoft,denali-lcd-5g
++          - const: microsoft,denali-lcd
++          - const: microsoft,denali
++          - const: qcom,x1p64100
++          - const: qcom,x1e80100
++
+       - items:
+           - enum:
+               - asus,vivobook-s15
+@@ -1347,6 +1354,12 @@ properties:
+           - const: microsoft,denali
+           - const: qcom,x1e80100
+ 
++      - items:
++          - const: microsoft,denali-oled-5g
++          - const: microsoft,denali-oled
++          - const: microsoft,denali
++          - const: qcom,x1e80100
++
+       - items:
+           - const: microsoft,surface-pro-12in
+           - const: qcom,x1p42100
+
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.56.1
+
 
