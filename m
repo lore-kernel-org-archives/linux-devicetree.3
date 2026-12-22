@@ -1,115 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.241.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797919492;
-	b=ID1IGsGiXHsd1vZVIuoo/wvhn6esAhNkH1bV0Me2rCVACTL34djc5P8cKoIRkwEHgHZ7
-	 lkkQ4INTFXL182vuf1wTEcchvVNlKA5efgsHJu1uYMbSwxDMEg5L7wf0SJjR3v6zm83d8
-	 xslEQAEsJ1jNLeBJ/SHmqZfV2NjwjAm+65hO5oOZerZNfo8eAPgfoxm+sOxuirgY9+iCl
-	 JMMJFCthWVHWaSTo1tlOnQH7/mhmY5AfUUSL79M8a17vRYujw8qWHqJNcgqynOYG0E3Y0
-	 wetiqOXssKPLHuIMqYqh1UUO5zq1AT7dujl4I89xGt0XwVx9jQNzL3ryetg8sDXVmrA==
+	t=1797919568;
+	b=XYfB4Vla8PZc1zN681s0plremNuBHYFo3QZQD9nnK4SdM2hTUgNM1Cggl6bjWCBOItAq
+	 2NweUHmQwRrrPX20a/cMwXEXddnmnoeAe/AYmLiHZdTS9zAyK0hhhSJLaj1oy/R/p8lsh
+	 8c7CtSusuJTNhF2twtYkjzWhlqoOqJvh4mpVoQ7Qt06XJo2BNlTEwKSnPF86qG2LHEZnX
+	 LhxXEnB5MZ48ecsG355HJBALpn/ygdOQ3xR/Gefo3JrRgN2bxQqo5hOFvFaxreJBtty7G
+	 Na+5BXKMmPU3eGUTOHE1jqXIJue6qglb3Q0++o7Te641fQI9ybhN1nf+5vGGUctDQFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797919492;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LUyIXd5N3C9JcIADJwsHxSP++3yFJ2knpf69/cI2IzA=;
-	b=hHr5AyCJEgoW30yjayIgzpGD1omggnaGLEKLvMXzei9LFNDLVQ1fhKfFgfvDRLS+ywFh
-	 nv5as78FoxyxSGnazsAgcY+H41hfFZbpglP8/5DF+njUGiCE+uR+GCksFk02uVoXQIYHD
-	 JZi2W26953OLmkIRMsI4zAsDd6UwSSePEAGll8T1TymCUkY3qvXETklpxCwDPUM6Gz7CF
-	 UcToF4p8w38PWFRu0anOIPS1aEXk2mbbgJRbzl6PRMQqfSnOnWTsFOtaxwygkWa6DMVe2
-	 ZIo/6EWY1M9O49WjdgpQ8NroMNbF3NpgHDdpO/PylNXWYkBbz3sTakZwCDfdgIs3XYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797919568;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=oZG+MuRzgnWXqO+LiAVhVSwhDNECRIdvDqTM40ZVt3Y=;
+	b=Q6Wk9lId6wnerkubk3ZDspRRtli7KPnH/gYFZZQRa6wxBfnWA69GGqexFvOvCCtTlccy
+	 QxW/zc2F83JbjA8SvPdxSTP6B+vsPWkcDl5iQnSI4ehNiEbebMtM0IXsBGup2tKUx3FZn
+	 MlpaugyOR6eMB8kysgrsolHdPDl4VjMHwwqsI4GoeabA2h9jiz+G4jq09JMrtaJZAXGe/
+	 2PaDKiDxVjHKoGeJ2MVsQm8HkHFX5UQI0BmO75H4EPgxInnpbJDNcyLAKoqw6J02rZUXe
+	 E9JbVrPVg2/GSyA+/GNTvbg1NmBOJP142ZDEfsPOk351TVnhHiSSdlZ/xLI7CbUh9Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=W52oa5zk;
-	arc=none smtp.remote-ip=106.10.241.166
-Received: from sonic306-46.consmr.mail.sg3.yahoo.com (sonic306-46.consmr.mail.sg3.yahoo.com [106.10.241.166])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCnzE8Zd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA2A606A334
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 06:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA2A606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E649606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 06:06:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=W52oa5zk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797919489; bh=LUyIXd5N3C9JcIADJwsHxSP++3yFJ2knpf69/cI2IzA=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=W52oa5zkTy0Wa3b1lkB4VgzCUnil65atUX+at5s3dbrxPUCeqF3cHLHxDUmpIe5KlAPBwvpyxCP
- OuCfcpcFhgGgOGPCUh18ePBfBakfQV/Mam2pCCFWzfYd2SV7FKHIzclGnPSx08JoOzCJXVAtEQw8l
- E1yFXGwkntHZPRhHtqlNFI5B4f8tOXMqVUYc6C3hpvF6uPob5Kk0Tq5n5YC/aRZ/p22axSvKSSnnX
- FpiYILrqEtc/GBtpjvEGqJVAn9cGS53GNUvCDJRmOrwYQthJ48iPBtOorFRoxwDgEMbaXVRISE/Hg
- GvAJzzIVA5E+rKFHlJ/U5YBEgK3vrbLWMlyA==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797919489; bh=/VZ8iJf7cwBXPkyBbTomqdydzvT4US5ZgnxRFpsoYzR=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=tUdLmOPqnPt/n5DQuJkgUvAHlxR
- cajywiHFZUz+90Vfox1iHHonVzjkulkTdiI3eI1jbJ8RxWbqVwyffbt9Yn0hKiQ3hq+3jSY9TGweX
- f4286zw4ZClVv2y5Wshn43fPgSomg/dIpr3pqIeSs4SFoyqpV2x5XlQlksBP42tH/NgXlZ3PnJJgP
- STbqxmE6iMKaiPpcMnwIHVDYCbL2iECBRlm38Gr+mFbBM7ORumgaqvlqlTxs46d8ojFO1RzL0Z/Zw
- I1JhvAXUmveplmz65EPn8ZDTNy2vWrF8Ff4vjtP3PckmUDfN18dcqR2N2L6AprrVbD50wo2oNhIth
- ipRZSWQ==
-X-YMail-OSG: EgKH2rEVM1lKzpjrNC6rYyNXXq0s8JBzKTM6hRfNo8wx6lEEWZYogXyJ5BFz5E_
- 0Tm88OnZ0XoRnOzu.ZAfHnja1AwfLflYHMKgw7fkFECM7tBrSnw30Q4lCNGOt1JmJGGfoQ1wBp01
- LCS7iY9BDyfm2H4ZHILvdjzlAfneiJqPOFiFglZU3OJ3OE5fQ4Q636YGnaWDyb0vZ5PCHkBqNk1H
- OMTDN3AVfkbUGX2l67AOxyPfXBj4iBQ4mUiUUeImHkFCube5hz97NKXQSf.FBMIb7VjSmWN0f7W8
- J6Ef51T97xXWUCR8EJ8YpFld2X7AmLoAzINCmwA.Hn89830RTFvH8dL8as_8tr5.NvMCDEmXN67I
- vmfWRW3VRWQZC3hTG4QoC2Hk7hc0wndrBZzMl_6S0Rm__NZrQzxyCPo3gEp99EjNurpzAuzkg9cb
- 6_lDAyOS.azOmUo8XqL6UERN2XEvvaTBz47CnE1fq31BmhjbAQQiCk_Pp3BxL9OzPfTHf0IullNb
- HoC1nriWTh9TbZZLpG8dWPaV6x8cKQtSNoaof5ERkMaNUmNf6WvY2rMo_kd9OyCXqQyTiA9JX9Fk
- ZXkd8G0_yCRQ8njZCGfaJTJWbf1Pko2zzh7.7MAtn72tnrYdEHUzk4LcGYiF1_wrqQjqcbfEiCee
- I3MSi2MlhdNM5KwzNceovkM.F_yjPb.BaCkwl114ndpxxL9b5PFGnrNpEg13InY9PCkuOAlTM3eM
- IEiTsMBy8QB7Zf0n_E8lJ5XsH.YOsUHzCxYxL0kYpiDI0rT2EtV6Vx_GkXLscUeMmzyiHiUDBnNa
- a10u_KUH6swLxu9RYf6VktAgmp48WOf1etNWjIwTWI96Iife2P9S3o6heXd7ZX9pWNBXFUXlKUFB
- WenVsJdc7X_dGCF65bH6kU3ZfH3Mvqvc2QA_WkAV7iMH9QzqLzJTDEm9FFK_55xf1uqvCPSIhqNa
- l0E6bMK9U9fQFuTPIU.cpD3aVDez_183Vupl1IuHaESFw0ISeyeoEOboxfFaQwhC1umIkYgyLu_f
- C81Wxo5O6Dsl7oMfCAzv_qlzMCx08rUIXnTZnDht65w8zT0yh3ucJ8PQwL8miLUtfMv2nX3M9lPu
- hXZQhs4ZkNvYISyvPG2u738hMqIOYqLLk01YUMMFRAMpsIxW9jrFJ9hq946z.EbVEduj13XYGhk6
- vV02K7VQSaEP31IAXGNeje8jFrjObQ8XJsFd4KyhoJOYiUZ8oB9ngZti_QzskX_6MDdrusdaARhA
- 8GUnWT.o7w0ZI3fUGlzcrl6nIuUZsAUBbm336CWKko98gju9Ljb_hUfpx6dRo69d8vu.2H9JajAx
- Xs.ae3mPKsAvhtVJk87NG0mz_TnKM2zrJDMzjvkw_fgN2b4Z0sa0WrP0Prhtu.MJpRLRDcewfX1i
- u1FlqBpBSLgeVlCEfGZPzK.PMOYomr.LToZbT9tsOWsxAK9qrCFp1aEEKyAwIb3Eon0fkbzrMMiQ
- BenG8rMxV1_7E5QUGEvotrOSfKI.czGWqoLf0t5OVdK.oiyeNiyfCPHDYJ88UlxLnoroH.2YmxRB
- qGKq9tgGSbomod4mnZnpIh0wbzXk2eNfOURszJEnGbWPTWqVGbaHTtAjpeOTFV8eMIdyVdNZyDy3
- _XsYMc8pgWWCkNvwbnDnDc.qq0jskgGpAvps7JPZ2N2PKqfafDCf8_hE1UGhKE_Y1LfYPOvSNCHL
- HOGai1cZwJG5hOaWrOpZI18EPKPGhDyb2V_JMhhghI9d818bBbeJt736p.LRrk2ytD09qKTRYvUd
- QPvo4FWCOPlJEUsoiE6lhFC.S36Vwg4F6h_s9pdhikPXhgy0MZ0gs2HeIvpreww22Dx0siwZpqiK
- 1H1qalgbqD_wwwPg677Gt2fwHYzBY_TWujdRo_yN3BGOQadbXF4ejGosnmyiYO3aFIdRS36PucGf
- b2l656Yi2xcTRQZup7zrXxWygWsE5TSi6tz96weZfBg1WxzXNCaqGLwxWHCte8fxiTDNCI8hL.Uw
- 8qEn4urXjGZOJJEspBghyr2iP9hQYWwBzToHXVz1NxTCuFt7xyW1gp2jAhI_NvTsoIp1mjNIV1yS
- _gI6yVMIYx8tmjl0N6mUdEZk.UQY4Y1ongeYPFxheSavawmwLtmHF4b1kyCaBTQZR1qfsxzBUAyP
- f1J2ga42REj7vlwPrBJob5Ti.I9Oey2nIpmsnzIbP_J_YpNVXJ0ikekPERd8ByBCiPohN__Pe9fS
- 5QOO_3yqaWCvxyJJhR0Xo2DLVWvQimTLh5XS06dan8Cw5ZV4CUIQaGIVykvK9gJv1D9WivPrV21W
- 8W3yM2OGMqXcY96LDaDQcYJQCXIeQ7cHc0CR_ZUXF
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: e1d0fcd5-045a-4e77-bdfd-c6b6751ff35e
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.sg3.yahoo.com with HTTP; Tue, 22 Dec 2026 06:04:49 +0000
-Received: by hermes--production-sg3-5ff9d6888d-6r2wm (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID fae496711518836824d7d5794d5230bd;
-          Tue, 22 Dec 2026 06:02:48 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Yong Wu <yong.wu@mediatek.com>,
-	Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	iommu@lists.linux.dev,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 0/4] iommu/mediatek: Add MT6983
-Date: Tue, 22 Dec 2026 11:32:36 +0530
-Message-ID: <20261222060238.34499-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <c742ec86-f7d9-4e5d-8131-e30034332af9@kernel.org>
-References: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com> <c742ec86-f7d9-4e5d-8131-e30034332af9@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCnzE8Zd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C40E91F000D9;
+	Tue, 22 Dec 2026 06:06:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797919568;
+	bh=oZG+MuRzgnWXqO+LiAVhVSwhDNECRIdvDqTM40ZVt3Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nCnzE8Zd1gZ7wnItApxvy7/vNxFvtxV0ZTnESw/Clt0N8ad3izLf6Wwncj0rT6UPV
+	 lfGwa0f7+muLZjABKQTlpS0TerNvL8zVpRS4ib1vuosQQELfmr9/uwwd54qyh7ReVA
+	 TPBo22BhKvuipjnsuVL6TvVWfakDMS+5QL8lR1JBrrsZpGism4IenPP6ozqtBSwp/K
+	 2r/z25YufRY+NK9SHq4tdKwK4gfv/DBBZ2qhJL29CbcITYc+GtOgiYMre4J4kI6KsE
+	 TTzKgy++1X8Uss6N1iI0JQTEi2QA8bZtxjDnfjWdc2ezoDgv+ZURnQgYBmo6UE1qJE
+	 TkWUP8lF6x+Vg==
+Message-ID: <sashiko-outbox-283825@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 2/2] drm/bridge: Add ITE IT61620 MIPI DSI to HDMI
+ bridge driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Pet Weng" <pet.weng@ite.com.tw>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261222-it61620-0714-v11-2-99bf1cb8d366@ite.com.tw>
+References: <20261222-it61620-0714-v11-0-99bf1cb8d366@ite.com.tw>
+ <20261222-it61620-0714-v11-2-99bf1cb8d366@ite.com.tw>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -119,12 +61,909 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 06:06:07 +0000
 
-On Mon, Dec 14, 2026 at 09:09:44AM +0100, Krzysztof Kozlowski wrote:
-> Any reason why two subsystems are clamped together into one patchset?
+Thank you for your contribution! Sashiko AI review found 32 potential
+issues to consider:
+- [High] drm/bridge: it61620 ignores regmap/DDC read errors using
+  uninitialized data
+- [High] drm/bridge: it61620 dangling drm and connector pointers cause
+  UAF
+- [High] drm/bridge: it61620 level-low IRQ storms during PM
+  suspend/resume
+- [Medium] drm/bridge: it61620 non-functional with CONFIG_PM=3Dn and
+  missing pm_ptr()
+- [Medium] drm/bridge: it61620 leaves HDCP ENABLED on CRTC detach
+- [Medium] drm/bridge: it61620_hdcp_atomic_check() sets
+  connectors_changed too late
+- [Medium] drm/bridge: it61620 HDCP revocation check fails open on
+  negative errors
+- [Medium] drm/bridge: it61620 atomic enable/disable corrupt state when
+  unpowered
+- [Medium] drm/bridge: it61620 HDCP worker ignores stop state and
+  corrupts hdcp_cp
+- [Medium] drm/bridge: it61620_poweron() unwind skips reset assert and
+  rail sequence
+- [Medium] drm/bridge: it61620_remove() leaks enabled regulators and
+  misbalances IRQ
+- [Medium] drm/bridge: it61620_parse_dt() holds unrefcounted next_bridge
+  pointer
+- [Medium] drm/bridge: it61620_bridge_hpd_notify() can underflow or leak
+  runtime PM
+- [Medium] drm/bridge: HPD teardown races with hpd_work() and
+  powered-off I2C reads
+- [Medium] drm/bridge: unlocked connector_status race in
+  it61620_bridge_hpd_notify()
+- [Medium] drm/bridge: missing locking between modeset, IRQ,
+  hdcp_work(), and poweroff
+- [Medium] drm/bridge: unlocked hdcp_cp race and uncancelled
+  it61620_hdcp_cp_work()
+- [Medium] drm/bridge: unlocked audio/modeset race on TX registers and
+  audio state
+- [Medium] drm/bridge: it61620_remove() cancels work before devres
+  bridge removal (UAF)
+- [Medium] drm/bridge: it61620 queues 5s HDCP DDC poll loop on
+  deprecated system_wq
+- [Medium] drm/bridge: it61620_stop_hdcp_work() stalls IRQF_ONESHOT IRQ
+  and modesets
+- [Medium] drm/bridge: it61620 uses regmap_update_bits() on W1C register
+  TX_REG_INT1
+- [Medium] drm/bridge: it61620 uses incrementing regmap_bulk_read() on
+  DDC FIFO register
+- [Medium] drm/bridge: it61620 loses HDMI audio config on suspend/reset
+  or off-prepare
+- [Medium] drm/bridge: it61620: unchecked of_device_get_match_data() in
+  it61620_probe()
+- [Low] drm/bridge: it61620_probe() omits supported_hdmi_ver and
+  max_tmds_char_rate
+- [Low] drm/bridge: DRM_ITE_IT61620 improperly selects user-visible
+  display connector
+- [Low] drm/bridge: it61620_probe() omits
+  DRM_BRIDGE_OP_HDMI_SPD_INFOFRAME
+- [Low] drm/bridge: uninitialized audsrc in
+  it61620_audio_update_hw_params()
+- [Low] drm/bridge: it61620_load_mipi_pars_from_port() lacks DT array
+  validation
+- [Low] drm/bridge: it61620_driver assigns .pm without pm_ptr()
+- [Low] drm/bridge: it61620_i2c_ids uses positional initializer
+--
 
-No, only that the IOMMUs use the SMI at runtime. I'll split them in v2.
+commit f877b2caadc5dfc252630207cc6b9783baa860da
+Author: Pet Weng <pet.weng@ite.com.tw>
 
-Best regards,
-Venkat
+drm/bridge: Add ITE IT61620 MIPI DSI to HDMI bridge driver
+
+This commit adds the DRM bridge driver for the ITE IT61620 MIPI DSI to
+HDMI bridge chip, including I2C/regmap control, HDMI output and audio
+support, HPD handling, HDCP 1.4 authentication, Kconfig/Makefile wiring,
+and a MAINTAINERS entry.
+
+> diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kcon=
+fig
+> index a02be3d8f3858..2a2a0056ffaf6 100644
+> --- a/drivers/gpu/drm/bridge/Kconfig
+> +++ b/drivers/gpu/drm/bridge/Kconfig
+> @@ -117,6 +117,25 @@ config DRM_ITE_IT6263
+>  	help
+>  	  ITE IT6263 LVDS to HDMI bridge chip driver.
+> =20
+> +config DRM_ITE_IT61620
+> +	tristate "ITE IT61620 DSI/HDMI bridge"
+> +	depends on OF
+
+[Severity: Medium]
+Does this driver work when CONFIG_PM is disabled?
+
+it61620_probe() leaves gpiod_reset asserted, regulators disabled, and the
+IRQ masked with IRQF_NO_AUTOEN, relying exclusively on runtime PM resume
+(it61620_pm_bridge_resume() -> it61620_poweron()) to power up the chip.
+With CONFIG_PM=3Dn, runtime PM helpers compile to stubs so it61620->powered
+stays false, EDID reads fail with -ENODEV, and display and audio output
+never work.
+
+Either depend on PM in Kconfig or explicitly power on the device during
+probe when CONFIG_PM is disabled.
+
+> +	select DRM_DISPLAY_CONNECTOR
+
+[Severity: Low]
+DRM_DISPLAY_CONNECTOR is a user-visible tristate platform driver with its
+own prompt and OF dependency, and ite-it61620.c has no build-time
+dependency on it.  Per kconfig-language.rst, select should only be used
+for non-visible symbols; should this be removed or changed to imply?
+
+> diff --git a/drivers/gpu/drm/bridge/ite-it61620.c b/drivers/gpu/drm/bridg=
+e/ite-it61620.c
+> new file mode 100644
+> index 0000000000000..b53ae04af78b5
+> --- /dev/null
+> +++ b/drivers/gpu/drm/bridge/ite-it61620.c
+
+[ ... ]
+
+> +static int it61620_hdmi_get_ddc_fifo(struct it61620 *it61620, u8 *buf,
+> +				     size_t len)
+> +{
+> +	int err;
+> +	struct device *dev =3D it61620->dev;
+> +
+> +	if (!it61620->powered)
+> +		return -ENODEV;
+> +
+> +	err =3D regmap_bulk_read(it61620->tx_regmap, TX_REG_DDC_FIFO, buf, len);
+
+[Severity: Medium]
+Can regmap_bulk_read() corrupt EDID and HDCP KSV reads on TX_REG_DDC_FIFO?
+
+TX_REG_DDC_FIFO is a fixed-address FIFO port, but regmap_bulk_read()
+assumes auto-incrementing register addresses.  When the I2C adapter
+enforces a max_read_len quirk smaller than the 16- or 32-byte burst (or
+falls back to SMBus byte reads), regmap splits the transfer and advances
+the register address past 0x1A8 into unrelated TX registers.  Using
+regmap_noinc_read() with a rd_noinc_table (or single-byte regmap_read()
+calls) avoids reading past the FIFO register.
+
+[ ... ]
+
+> +	if (drm_hdcp_check_ksvs_revoked(drm, input, down_stream_count) > 0)
+> +		return 0;
+
+[Severity: Medium]
+Does checking "> 0" here (and in it61620_hdmi_start_hdcp()) allow HDCP
+authentication to fail open on SRM errors?
+
+drm_hdcp_check_ksvs_revoked() returns negative errno values such as
+-EINVAL or -ENOMEM when SRM loading or parsing fails.  Testing for
+non-zero instead of "> 0" ensures authentication aborts on SRM errors.
+
+[ ... ]
+
+> +static void it61620_hdcp_cp_work(struct work_struct *work)
+> +{
+> +	struct it61620 *it61620 =3D container_of(work, struct it61620, hdcp_cp_=
+work);
+> +	struct drm_device *drm =3D it61620->drm;
+> +	struct drm_connector *connector =3D it61620->connector;
+> +
+> +	if (!drm || !connector)
+> +		return;
+> +
+> +	drm_modeset_lock(&drm->mode_config.connection_mutex, NULL);
+> +	if (it61620->hdcp_cp !=3D DRM_MODE_CONTENT_PROTECTION_UNDESIRED)
+> +		drm_hdcp_update_content_protection(connector, it61620->hdcp_cp);
+> +	drm_modeset_unlock(&drm->mode_config.connection_mutex);
+> +}
+
+[Severity: Medium]
+Can unlocked access to it61620->hdcp_cp and uncancelled hdcp_cp_work
+clobber connector->state->content_protection or violate
+drm_hdcp_update_content_protection()'s contract?
+
+CPU0 (atomic commit disable)            CPU1 (kworker)
+DRM swaps conn_state->cp =3D UNDESIRED
+unlock(connection_mutex)
+it61620_bridge_atomic_disable()
+  msleep(45)                            it61620_hdcp_cp_work()
+                                          lock(connection_mutex)
+                                          reads stale hdcp_cp =3D=3D ENABLED
+                                          drm_hdcp_update_content_protectio=
+n(
+                                            connector, ENABLED) <-- clobbers
+                                          unlock(connection_mutex)
+  it61620->hdcp_cp =3D UNDESIRED
+
+In addition, it61620_hdcp_cp_work() reads it61620->hdcp_cp twice without a
+lock: if atomic_disable() writes UNDESIRED between the check and the call,
+drm_hdcp_update_content_protection() is called with UNDESIRED, which
+violates its documented contract and emits a spurious uevent.
+it61620_stop_hdcp_work() also never cancels hdcp_cp_work, and
+it61620->connector is read here without synchronization.
+
+[ ... ]
+
+> +	/*
+> +	 * HDCP start requires 100ms for the first part of the authentication
+> +	 * protocol,20ms is used to wait for 61620 HW completion.
+> +	 */
+> +	if (wait_event_timeout(it61620->wq, !it61620->hpd, msecs_to_jiffies(120=
+)))
+> +		return false;
+> +
+> +	regmap_read(it61620->tx_regmap, TX_REG_HDCP_AUTH_CS, &auth_cs);
+> +	auth_cs &=3D M_AUTH_CH;
+> +	if (auth_cs =3D=3D CS_KSVLIST_CHK) {
+> +		it61620_hdmi_hdcp_wait_ksv_list(it61620);
+> +		usleep_range(1000, 2000);
+> +		regmap_read(it61620->tx_regmap, TX_REG_HDCP_AUTH_CS, &auth_cs);
+> +		auth_cs &=3D M_AUTH_CH;
+> +	}
+> +
+> +	if (auth_cs =3D=3D CS_AUTH_DONE) {
+> +		it61620_hdmi_enable_avmute(it61620, false);
+> +		regmap_update_bits(it61620->tx_regmap, TX_REG_INT1, B_INT_AUTH_F,
+> +				   B_INT_AUTH_F);
+> +		regmap_update_bits(it61620->tx_regmap, TX_REG_INT_MASK1, B_INT_AUTH_F,
+> +				   B_INT_AUTH_F);
+> +		drm_dbg(drm, "auth done");
+> +		it61620_update_content_protection(it61620,
+> +						  DRM_MODE_CONTENT_PROTECTION_ENABLED);
+> +		return true;
+> +	}
+
+[Severity: Medium]
+Can an in-flight it61620_hdcp_work() unmute AV and corrupt it61620->hdcp_cp
+while it61620_bridge_atomic_disable() is stopping HDCP?
+
+When atomic_disable() runs with the HDMI cable still plugged in,
+it61620->hpd remains true, so wait_event_timeout() does not return early.
+After the 120 ms timeout (and similarly after readx_poll_timeout() in
+it61620_hdmi_hdcp_wait_ksv_list()), the code never checks
+it61620->hdcp_state !=3D CP_GOING.  If auth_cs reaches CS_AUTH_DONE, it
+clears AVMUTE and overwrites it61620->hdcp_cp from UNDESIRED back to
+ENABLED; it61620_hdmi_reset_hdcp() then sees ENABLED, pushes DESIRED, and
+schedules hdcp_cp_work to flip the connector property back to DESIRED.
+
+[Severity: Medium]
+Is regmap_update_bits() safe on the write-1-to-clear register TX_REG_INT1?
+
+_regmap_update_bits() skips the write when the register already has the
+target bit set, so a previously latched B_INT_AUTH_F will not be cleared
+and will fire a spurious auth-fail IRQ as soon as TX_REG_INT_MASK1 unmasks
+it.  Conversely, when B_INT_AUTH_F is 0, writing back the read value
+clears unrelated pending W1C bits such as B_HPD_CHG or B_RXSEN_CHANGE.
+This should use regmap_write(it61620->tx_regmap, TX_REG_INT1,
+B_INT_AUTH_F), matching it61620_poweron().
+
+[ ... ]
+
+> +static void it61620_start_hdcp_work(struct it61620 *it61620)
+> +{
+> +	if (it61620->hdcp_cp =3D=3D DRM_MODE_CONTENT_PROTECTION_UNDESIRED)
+> +		return;
+> +
+> +	it61620->hdcp_state =3D CP_GOING;
+> +	queue_delayed_work(system_wq, &it61620->hdcp_work,
+> +			   msecs_to_jiffies(2400));
+> +}
+
+[Severity: Medium]
+Should it61620->hdcp_work be queued on system_long_wq or a dedicated
+workqueue instead of system_wq?
+
+it61620_hdcp_work() can block for over 5 seconds in
+it61620_hdmi_hdcp_wait_ksv_list() while polling DDC every 2 ms under
+ddc_lock.  system_wq (deprecated alias for system_percpu_wq) is documented
+for short-running work only, so long polls stall any caller flushing it
+and continuously contend with EDID reads on the I2C bus and ddc_lock.
+
+> +static void it61620_stop_hdcp_work(struct it61620 *it61620)
+> +{
+> +	it61620->hdcp_state =3D CP_NONE;
+> +	cancel_delayed_work_sync(&it61620->hdcp_work);
+> +	it61620_hdmi_disable_hdcp(it61620);
+> +}
+
+[Severity: Medium]
+Can it61620_stop_hdcp_work() stall the IRQF_ONESHOT threaded IRQ handler
+and DRM atomic modesets for hundreds of milliseconds to seconds?
+
+it61620_stop_hdcp_work() is called from it61620_hdmi_irq_hpd(),
+it61620_hdmi_irq_rxsen_chg(), and it61620_bridge_atomic_disable(), but it
+does not wake it61620->wq and wait_event_timeout() in
+it61620_hdmi_enable_hdcp() only checks !it61620->hpd.  On an RXSEN drop or
+atomic_disable() while HPD stays high, cancel_delayed_work_sync() blocks
+for the full 120 ms wait (and any KSV-list / V-prime DDC reads that do not
+check hdcp_state), keeping the chip IRQ masked or holding DRM modeset
+locks.
+
+[ ... ]
+
+> +static void it61620_hdmi_interrupt_handler(struct it61620 *it61620)
+> +{
+> +	unsigned int int_status1, int_status2, int_status3;
+> +
+> +	regmap_read(it61620->tx_regmap, TX_REG_INT1, &int_status1);
+> +	regmap_read(it61620->tx_regmap, TX_REG_INT2, &int_status2);
+> +	regmap_read(it61620->tx_regmap, TX_REG_INT3, &int_status3);
+> +
+> +	regmap_write(it61620->tx_regmap, TX_REG_INT1, int_status1);
+> +	regmap_write(it61620->tx_regmap, TX_REG_INT2, int_status2);
+> +	regmap_write(it61620->tx_regmap, TX_REG_INT3, int_status3);
+
+[Severity: High]
+Can failed regmap or DDC reads cause the driver to consume uninitialized
+stack data here and across the IRQ, probe, DDC, and HDCP paths?
+
+regmap_read() and regmap_bulk_read() leave their output variables
+untouched when an I2C transfer fails.  Here, uninitialized int_status1..3
+are written back to W1C IRQ status registers and used to dispatch IRQ
+handlers.  The same unchecked read pattern appears in
+it61620_mipi_irq_handler(), it61620_enable_devices() (device_id[5]),
+it61620_hdmi_read_ddc_status() and it61620_hdmi_hdcp_read_bcaps() (where
+garbage can prematurely satisfy readx_poll_timeout()), and the HDCP
+helpers (bstatus, bksv, auth_cs, bv, and stale sha1_input bytes on DDC
+failure), where stack garbage can even match CS_AUTH_DONE and falsely
+report DRM_MODE_CONTENT_PROTECTION_ENABLED.
+
+[ ... ]
+
+> +static void it61620_check_audio(struct it61620 *it61620)
+> +{
+> +	u32 clock;
+> +
+> +	if (!it61620->audio_prepared)
+> +		return;
+> +
+> +	/*
+> +	 * Full-packet mode for 2-channel 176.4/192 kHz when the TMDS clock
+> +	 * is below 55 MHz, or between 66 and 74 MHz.
+> +	 */
+> +	clock =3D it61620->tmds_char_rate / 1000;
+> +	if ((clock < 55000 || (clock > 66000 && clock < 74000)) &&
+> +	    it61620->audio_channels =3D=3D 2 &&
+> +	    (it61620->audio_sample_rate =3D=3D 176400 ||
+> +	     it61620->audio_sample_rate =3D=3D 192000))
+> +		regmap_update_bits(it61620->tx_regmap,
+> +				   TX_REG_AUD_FULLPKT, 0x01, 0x01);
+> +	else
+> +		regmap_update_bits(it61620->tx_regmap,
+> +				   TX_REG_AUD_FULLPKT, 0x01, 0x00);
+> +
+> +	it61620_hdmi_audio_set_ncts(it61620, it61620->audio_sample_rate);
+> +}
+
+[Severity: Medium]
+Is there any lock serializing HDMI audio callbacks against modeset
+enable/disable?
+
+ALSA hdmi-codec invokes hdmi_audio_startup(), prepare(), and shutdown()
+without holding DRM modeset locks:
+
+CPU0 (DRM modeset)                      CPU1 (ALSA hdmi-codec)
+it61620_bridge_atomic_enable()          it61620_bridge_hdmi_audio_prepare()
+  it61620->tmds_char_rate =3D rate          it61620_audio_update_hw_params()
+  it61620_hdmi_config_output()              programs TX_REG_AUD_*
+    it61620_hdmi_reset()  <-- resets audio mid-configuration
+
+Concurrent execution can reset the audio block mid-prepare, leave audio
+muted, or compute N/CTS with a stale tmds_char_rate while atomic_enable()
+misses audio_prepared, resulting in silent or broken HDMI audio.
+
+[ ... ]
+
+> +	err =3D it61620_reset_init(it61620);
+> +	if (err < 0)
+> +		goto disable_ovdd33;
+> +
+> +	it61620->powered =3D true;
+> +	it61620->hpd =3D it61620_hdmi_get_hpd_status(it61620);
+> +	if (it61620->it61620_i2c->irq) {
+> +		/*
+> +		 * HPD_CHG may latch during reset/init while the IRQ is still
+> +		 * masked (IRQF_NO_AUTOEN). The pin level is already sampled
+> +		 * above; W1C the status bit so INT# can release before unmask.
+> +		 */
+> +		regmap_write(it61620->tx_regmap, TX_REG_INT1, B_HPD_CHG);
+> +		enable_irq(it61620->it61620_i2c->irq);
+> +		drm_dbg(drm, "enable irq %d\n",
+> +			it61620->it61620_i2c->irq);
+> +	}
+> +	drm_dbg(drm, "it61620 poweron end\n");
+> +	return 0;
+> +
+> +disable_ovdd33:
+> +	regulator_disable(it61620->ovdd33);
+> +disable_ovdd1833:
+> +	regulator_disable(it61620->ovdd1833);
+> +disable_ivdd:
+> +	regulator_disable(it61620->ivdd);
+> +poweron_exit:
+> +	return err;
+
+[Severity: Medium]
+When it61620_reset_init() fails, does this error path violate the chip's
+power-down sequence?
+
+it61620_hw_reset() already deasserted gpiod_reset to 0, so jumping to
+disable_ovdd33 leaves reset deasserted while powering down the rails
+(risking ESD diode back-powering), and disables ovdd1833 before ivdd
+without the 2-3 ms delay that it61620_poweroff() enforces.
+
+[ ... ]
+
+> +static irqreturn_t it61620_int_threaded_handler(int unused, void *data)
+> +{
+> +	struct it61620 *it61620 =3D data;
+> +	struct device *dev =3D it61620->dev;
+> +
+> +	/* Only handle IRQ if already active; never resume from IRQ. */
+> +	if (pm_runtime_get_if_active(dev) <=3D 0)
+> +		return IRQ_NONE;
+
+[Severity: High]
+Can returning IRQ_NONE here trigger a level-low SCHED_FIFO interrupt storm
+during runtime or system suspend/resume?
+
+client->irq is configured as IRQF_TRIGGER_LOW | IRQF_ONESHOT, so
+irq_finalize_oneshot() unmasks the line even when the handler returns
+IRQ_NONE.  During runtime resume, rpm_resume() leaves runtime_status at
+RPM_RESUMING until it61620_pm_bridge_resume() returns, and during system
+suspend/resume pm_runtime_force_suspend()/resume() keeps runtime PM
+disabled while the callbacks run:
+
+CPU0 (SCHED_NORMAL)                     IRQ thread (SCHED_FIFO)
+rpm_resume()
+  status =3D RPM_RESUMING
+  it61620_poweron()
+    enable_irq(irq)
+    (INT# asserted low)                 it61620_int_threaded_handler()
+                                          pm_runtime_get_if_active() =3D=3D=
+ 0
+                                          return IRQ_NONE
+                                        irq_finalize_oneshot() -> unmask
+                                        re-fires immediately <-- storm
+
+The same window exists in rpm_suspend() (status =3D RPM_SUSPENDING before
+disable_irq()) and pm_runtime_force_suspend()/resume().  Because the
+threaded IRQ runs at SCHED_FIFO priority, it can starve the PM transition
+thread or trip the spurious-IRQ detector and permanently disable the IRQ.
+
+[ ... ]
+
+> +	switch (hparms->channels) {
+> +	case 1:
+> +	case 2:
+> +		audsrc =3D 0x01;
+> +		break;
+> +	case 3:
+> +	case 4:
+> +		audsrc =3D 0x03;
+> +		break;
+> +	case 5:
+> +	case 6:
+> +		audsrc =3D 0x07;
+> +		break;
+> +	case 7:
+> +	case 8:
+> +		audsrc =3D 0x0f;
+> +		break;
+> +	}
+> +
+> +	regmap_write(it61620->tx_regmap, TX_REG_EN_AUDIO, audsrc);
+
+[Severity: Low]
+Is audsrc left uninitialized on the missing default branch of this switch?
+
+Although current hdmi-codec callers constrain channels to 2..8, the
+compiler sees an uninitialized fall-through into regmap_write(), which
+triggers Clang -Wsometimes-uninitialized (breaking CONFIG_WERROR=3Dy
+builds).  Validating hparms->channels with a default: return -EINVAL;
+alongside the earlier parameter checks avoids the warning and prevents
+mutating driver state before validation.
+
+[ ... ]
+
+> +	of_property_read_u32_array(endpoint, "data-lanes", data_lanes,
+> +				   dsi_lanes);
+> +	/*
+> +	 * 1-based DSI data lanes. Normal order is <1 2 3 4>. Only a full
+> +	 * reversal is recognized, for example <4 3 2 1>.
+> +	 */
+> +	if (dsi_lanes > 1 && data_lanes[0] =3D=3D (u32)dsi_lanes)
+> +		mipicfg->lane_swap =3D true;
+> +
+> +	of_property_read_u32_array(endpoint, "lane-polarities",
+> +				   lane_polarities, dsi_lanes + 1);
+> +	/* applies Dp/Dn swap globally; mixing polarities across lanes is inval=
+id */
+> +	if (lane_polarities[0] !=3D 0)
+> +		mipicfg->pn_swap =3D true;
+
+[Severity: Low]
+Should it61620_load_mipi_pars_from_port() check the return values of
+of_property_read_u32_array() and validate all elements of data-lanes and
+lane-polarities?
+
+Because return values are ignored and only index 0 is inspected, a
+wrong-length lane-polarities property silently leaves pn_swap false,
+mixed per-lane polarities (e.g. <0 1 1 1 1>) are accepted instead of
+failing with -EINVAL, and invalid data-lanes permutations are not
+rejected.
+
+[ ... ]
+
+> +	it61620->next_bridge =3D devm_drm_of_get_bridge(dev, np, 1, -1);
+> +	if (IS_ERR(it61620->next_bridge))
+> +		return dev_err_probe(dev, PTR_ERR(it61620->next_bridge),
+> +				     "failed to get next bridge\n");
+
+[Severity: Medium]
+Can storing the pointer from devm_drm_of_get_bridge() cause a
+use-after-free if the downstream bridge is removed before attachment?
+
+devm_drm_of_get_bridge() is deprecated and uses of_drm_find_bridge(),
+which drops the bridge reference before returning.  Using
+of_drm_get_bridge_by_endpoint() and storing the refcounted pointer in
+it61620->bridge.next_bridge keeps the downstream bridge alive until this
+bridge is destroyed.
+
+[ ... ]
+
+> +static int it61620_bridge_attach(struct drm_bridge *bridge,
+> +				 struct drm_encoder *encoder,
+> +				 enum drm_bridge_attach_flags flags)
+> +{
+> +	struct it61620 *it61620 =3D bridge_to_it61620(bridge);
+> +	struct drm_device *drm =3D bridge->dev;
+> +
+> +	it61620->drm =3D drm;
+> +
+> +	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
+> +		drm_dbg(drm,
+> +			"DRM_BRIDGE_ATTACH_NO_CONNECTOR must be supplied");
+> +		return -EINVAL;
+> +	}
+> +
+> +	return drm_bridge_attach(bridge->encoder, it61620->next_bridge,
+> +				 bridge, DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+> +}
+
+[Severity: High]
+Can it61620->drm and it61620->connector become dangling pointers and cause
+a use-after-free?
+
+it61620->drm is assigned before the flag check and downstream
+drm_bridge_attach() call, and is never cleared on failure (such as
+-EPROBE_DEFER).  Moreover, it61620_bridge_funcs has no .detach callback to
+cancel hdcp_cp_work/hdcp_work/hpd_work or clear it61620->drm and
+it61620->connector when the display controller unbinds.  Because
+drm_dbg(it61620->drm, ...) unconditionally dereferences drm->dev even when
+debug logging is off, any later power transition, HPD event, or queued
+it61620_hdcp_cp_work() will use freed drm_device or drm_connector memory.
+
+[ ... ]
+
+> +static void it61620_bridge_hpd_disable(struct drm_bridge *bridge)
+> +{
+> +	struct it61620 *it61620 =3D bridge_to_it61620(bridge);
+> +
+> +	cancel_delayed_work(&it61620->hpd_work);
+> +	pm_runtime_put_autosuspend(it61620->dev);
+> +}
+
+[Severity: Medium]
+Can it61620_hpd_work() still run after it61620_bridge_hpd_disable()
+returns and read I2C registers from a powered-off chip?
+
+CPU0 (hpd_disable / autosuspend)        CPU1 (kworker)
+it61620_bridge_hpd_disable()
+  cancel_delayed_work(&hpd_work)        it61620_hpd_work()
+  pm_runtime_put_autosuspend()            if (!it61620->powered)  // false
+...
+it61620_poweroff()
+  asserts reset, disables regulators
+                                          it61620_hdmi_get_hpd_status()
+                                            regmap_read()  <-- chip off
+
+Using cancel_delayed_work_sync() is safe here (drm_bridge_hpd_disable()
+does not hold bridge->hpd_mutex), and it61620_hpd_work() should take
+pm_runtime_get_if_active() instead of an unlocked check on
+it61620->powered.  Also, it61620_hdmi_irq_hpd() unconditionally re-arms
+hpd_work whenever it61620_own_hpd() is true, even after hpd_disable() has
+returned.
+
+> +static void it61620_bridge_hpd_notify(struct drm_bridge *bridge,
+> +				      struct drm_connector *connector,
+> +				      enum drm_connector_status status)
+> +{
+> +	struct it61620 *it61620 =3D bridge_to_it61620(bridge);
+> +	struct drm_device *drm =3D it61620->drm;
+> +	struct device *dev =3D it61620->dev;
+> +	int hpd, ret;
+> +
+> +	hpd =3D (status =3D=3D connector_status_connected) ? 1 : 0;
+> +
+> +	if (it61620->connector_status =3D=3D status) {
+> +		drm_dbg(drm, "GPIO hpd status NO change %d", hpd);
+> +		return;
+> +	}
+> +
+> +	drm_dbg(drm, "GPIO hpd status change %d->%d",
+> +		!hpd, hpd);
+> +
+> +	it61620->connector_status =3D status;
+> +	if (it61620_own_hpd(it61620))
+> +		return;
+> +
+> +	if (hpd) {
+> +		drm_dbg(drm, "HPD_GPIO get to wake up");
+> +		ret =3D pm_runtime_get_sync(dev);
+> +		if (ret < 0)
+> +			dev_err(dev,
+> +				"pm_runtime_get_sync error %d", ret);
+> +	} else {
+> +		drm_dbg(drm, "HPD_GPIO put to sleep");
+> +		pm_runtime_put_autosuspend(dev);
+> +	}
+> +}
+
+[Severity: Medium]
+Can it61620_bridge_hpd_notify() underflow or leak the runtime PM usage
+count in external-HPD mode (!it61620_own_hpd())?
+
+connector_status is a three-state enum, while runtime PM get/put is gated
+on the two-state boolean hpd.  If a downstream bridge reports
+connector_status_unknown (for example disconnected -> unknown, or
+connected -> unknown -> disconnected), the equality check passes with
+hpd =3D=3D 0 and calls pm_runtime_put_autosuspend() without a matching get,
+underflowing usage_count.  Conversely, if the bridge is detached or
+removed while connected, the persistent pm_runtime_get_sync() reference is
+never dropped.
+
+[Severity: Medium]
+Can concurrent calls to it61620_bridge_hpd_notify() race on
+it61620->connector_status and double-get or double-put runtime PM?
+
+drm_bridge_connector_handle_hpd() calls hpd_notify() after dropping
+dev->mode_config.mutex, while drm_bridge_connector_detect_ctx() calls it
+without bridge_hpd->hpd_mutex:
+
+CPU0 (handle_hpd)                       CPU1 (detect_ctx)
+it61620_bridge_hpd_notify(connected)    it61620_bridge_hpd_notify(connected)
+  connector_status !=3D connected           connector_status !=3D connected
+  connector_status =3D connected            connector_status =3D connected
+  pm_runtime_get_sync()                   pm_runtime_get_sync() <-- leaked
+
+Racing on a disconnect transition similarly double-calls
+pm_runtime_put_autosuspend(), underflowing the usage count, and in
+own-HPD mode it61620_hpd_work() reads connector_status without a lock
+while detect_ctx() writes it.
+
+[ ... ]
+
+> +	if (!crtc_state->enable)
+> +		return 0;
+> +
+> +	crtc_state->connectors_changed =3D true;
+> +
+> +	return drm_atomic_add_affected_planes(state, crtc_state->crtc);
+
+[Severity: Medium]
+Is setting crtc_state->connectors_changed =3D true inside bridge
+atomic_check() too late in the drm_atomic_helper_check_modeset() pipeline?
+
+drm_atomic_bridge_chain_check() runs inside mode_fixup(), after
+drm_atomic_helper_check_modeset() has already skipped adding affected
+connectors, clone validation, mode_valid(), and copying mode into
+adjusted_mode.  On a Content Protection property-only commit, upstream
+encoder and CRTC mode_fixup() callbacks then run on the stale
+previously-adjusted mode instead of a fresh copy of mode, and non-modeset
+commits fail with -EINVAL.
+
+[ ... ]
+
+> +	it61620_mipi_set_d2v_video_timing(it61620, mode);
+> +	it61620_hdmi_config_output(it61620, connector, state);
+> +}
+> +
+> +static void it61620_bridge_atomic_disable(struct drm_bridge *bridge,
+> +					  struct drm_atomic_commit *state)
+> +{
+> +	struct it61620 *it61620 =3D bridge_to_it61620(bridge);
+> +
+> +	if (!it61620->powered)
+> +		return;
+> +
+> +	it61620_hdmi_enable_avmute(it61620, true);
+> +	/* wait at least one frame for AVMute to take effect*/
+> +	msleep(45);
+> +	it61620->hdcp_cp =3D DRM_MODE_CONTENT_PROTECTION_UNDESIRED;
+> +	it61620_stop_hdcp_work(it61620);
+> +	it61620_hdmi_disable_afe(it61620);
+> +	it61620_hdmi_powerdown(it61620);
+> +	it61620->video_state =3D it61620_VIDEO_OFF;
+> +}
+
+[Severity: Medium]
+Can a runtime resume failure in atomic_pre_enable() or an early poweroff
+leave video_state and hdcp_cp corrupted across atomic_enable() and
+atomic_disable()?
+
+it61620_bridge_atomic_enable() never checks it61620->powered, so if
+pm_runtime_get_sync() failed in pre_enable(), it still writes registers to
+the chip in reset and sets video_state =3D it61620_VIDEO_ON.  Then
+it61620_bridge_atomic_disable() returns early on !it61620->powered without
+clearing video_state, resetting hdcp_cp, or stopping hdcp_work, allowing
+later HPD/RXSEN IRQs to fire AFE and start HDCP on a disabled display.
+
+[Severity: Medium]
+What serializes atomic_enable() and atomic_disable() against the threaded
+IRQ handler, it61620_hdcp_work(), and it61620_poweroff()?
+
+In it61620_bridge_atomic_disable(), video_state remains it61620_VIDEO_ON
+across msleep(45), it61620_stop_hdcp_work(), and it61620_hdmi_powerdown():
+
+CPU0 (atomic_disable)                   CPU1 (threaded IRQ)
+msleep(45)
+it61620_stop_hdcp_work()
+it61620_hdmi_powerdown()                it61620_hdmi_irq_hpd()
+                                          sees video_state =3D=3D VIDEO_ON
+                                          it61620_hdmi_fire_afe() <-- re-en=
+ables
+                                          it61620_start_hdcp_work()
+video_state =3D VIDEO_OFF
+
+Likewise, a B_INT_AUTH_F IRQ before hdcp_state =3D CP_NONE can re-queue
+hdcp_work, and it61620_hdcp_work() holds no runtime PM reference while
+it61620_poweroff() neither cancels hdcp_work nor wakes it61620->wq, so
+hdcp_work can issue I2C writes to a powered-off chip and re-queue itself
+every 2.4 seconds indefinitely.
+
+[Severity: Medium]
+Does clearing it61620->hdcp_cp to UNDESIRED before calling
+it61620_stop_hdcp_work() violate the DRM Content Protection UAPI contract
+when a connector is detached from its CRTC?
+
+When userspace commits CRTC_ID=3D0 while Content Protection is ENABLED,
+mode_fixup() skips bridge atomic_check() because new_conn_state->crtc is
+NULL, so new_conn_state->content_protection stays ENABLED.  Because
+atomic_disable() overwrites it61620->hdcp_cp to UNDESIRED first, the check
+in it61620_hdmi_reset_hdcp() for hdcp_cp =3D=3D ENABLED is always false,
+turning off HDCP encryption while leaving the connector property stuck at
+ENABLED with no uevent.
+
+[ ... ]
+
+> +static int it61620_bridge_hdmi_audio_prepare(struct drm_bridge *bridge,
+> +					     struct drm_connector *connector,
+> +					     struct hdmi_codec_daifmt *fmt,
+> +					     struct hdmi_codec_params *hparms)
+> +{
+> +	struct it61620 *it61620 =3D bridge_to_it61620(bridge);
+> +	struct device *dev =3D it61620->dev;
+> +	int ret;
+> +
+> +	/* Chip is off: do not write registers or resume. */
+> +	if (pm_runtime_get_if_active(dev) <=3D 0)
+> +		return 0;
+
+[Severity: Medium]
+Does HDMI audio stay permanently silent after a display power cycle, mode
+set, or audio prepare while runtime-suspended?
+
+When audio_prepare() runs while the bridge is runtime-suspended, it
+returns 0 without saving audio parameters, setting audio_prepared, or
+updating the connector audio infoframe.  Even when prepared while active,
+a subsequent blank/suspend cuts power (and it61620_hdmi_config_output()
+calls it61620_hdmi_reset()), yet it61620_check_audio() only restores
+TX_REG_AUD_FULLPKT and N/CTS, leaving TX_REG_AUD_FMT, FIFO, CTRL, STS,
+EN_AUDIO, unmute, and audio reset release at their reset defaults.
+
+[ ... ]
+
+> +	it61620->dev =3D dev;
+> +	it61620->chip_info =3D of_device_get_match_data(dev);
+
+[Severity: Medium]
+Can it61620->chip_info be NULL here and cause a NULL pointer dereference
+in it61620_enable_devices()?
+
+For an OF I2C node whose compatible string binds via the vendor-stripped
+fallback in i2c_of_match_device_sysfs() (or i2c_match_id()), dev->of_node
+is non-NULL so it61620_parse_dt() passes, but of_device_get_match_data()
+returns NULL.  On first power-on, it61620_enable_devices() dereferences
+it61620->chip_info->vid.  Populating .driver_data in it61620_i2c_ids,
+using i2c_get_match_data(client), and checking for NULL prevents this.
+
+[ ... ]
+
+> +	it61620->bridge.ops =3D DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HDMI |
+> +			      DRM_BRIDGE_OP_HDMI_AUDIO;
+> +	if (!(it61620->next_bridge->ops & DRM_BRIDGE_OP_DETECT))
+> +		it61620->bridge.ops |=3D DRM_BRIDGE_OP_DETECT;
+> +	if (!(it61620->next_bridge->ops & DRM_BRIDGE_OP_HPD))
+> +		it61620->bridge.ops |=3D DRM_BRIDGE_OP_HPD;
+> +	it61620->bridge.type =3D DRM_MODE_CONNECTOR_HDMIA;
+> +	it61620->bridge.support_hdcp =3D true;
+> +	it61620->bridge.vendor =3D "ITE";
+> +	it61620->bridge.product =3D "IT61620";
+
+[Severity: Low]
+Does omitting bridge.supported_hdmi_ver and bridge.max_tmds_char_rate
+trigger an unconditional DRM_WARN in drm_bridge_add() on every probe?
+
+drm_bridge_add() warns when DRM_BRIDGE_OP_HDMI is set with
+supported_hdmi_ver =3D=3D HDMI_VERSION_UNKNOWN, and drmm_connector_hdmi_ini=
+t()
+leaves connector->hdmi.max_tmds_char_rate at 0.  Setting
+supported_hdmi_ver =3D HDMI_VERSION_1_4 and max_tmds_char_rate =3D 297000000
+satisfies the bridge contract and replaces the redundant
+hdmi_tmds_char_rate_valid callback.
+
+[Severity: Low]
+Should bridge.ops also include DRM_BRIDGE_OP_HDMI_SPD_INFOFRAME?
+
+it61620_bridge_funcs implements .hdmi_write_spd_infoframe and
+.hdmi_clear_spd_infoframe and sets vendor/product, but
+drm_bridge_connector_init() only wires SPD infoframe ops when
+DRM_BRIDGE_OP_HDMI_SPD_INFOFRAME is advertised, leaving them unwired dead
+code.
+
+[ ... ]
+
+> +static void it61620_remove(struct i2c_client *client)
+> +{
+> +	struct it61620 *it61620 =3D i2c_get_clientdata(client);
+> +
+> +	disable_irq(client->irq);
+> +	cancel_delayed_work_sync(&it61620->hpd_work);
+> +	cancel_delayed_work_sync(&it61620->hdcp_work);
+> +	cancel_work_sync(&it61620->hdcp_cp_work);
+> +	/*
+> +	 * Runtime PM teardown, DSI detach and bridge removal are handled by
+> +	 * devres, which runs after this callback. ddc_lock must stay valid
+> +	 * until then, so do not destroy it here.
+> +	 */
+> +}
+
+[Severity: Medium]
+Does it61620_remove() leak enabled regulators and misbalance the IRQ
+disable depth?
+
+devm_pm_runtime_enable()'s teardown only disables runtime PM without
+invoking it61620_pm_bridge_suspend() when usage_count > 0.  Unbinding
+while active leaves ivdd, ovdd1833, and ovdd33 enabled when devres calls
+_regulator_put(), triggering WARN_ON(regulator->enable_count) three times
+and leaking their enable counts.  In addition, because client->irq uses
+IRQF_NO_AUTOEN and is balanced by poweron/poweroff, calling disable_irq()
+unconditionally double-disables it when already suspended and races with
+autosuspend calling it61620_poweroff().
+
+[Severity: Medium]
+Can cancelling work items in it61620_remove() before devres removes the
+DRM bridge lead to a use-after-free?
+
+CPU0 (i2c remove)                       CPU1 (DRM HPD enable)
+it61620_remove()
+  cancel_delayed_work_sync(&hpd_work)   it61620_bridge_hpd_enable()
+                                          mod_delayed_work(&hpd_work)
+devres_release_all()
+  drm_bridge_remove() (destroys hpd_mutex)
+  frees tx_regmap and tx_i2c
+                                        it61620_hpd_work()
+                                          it61620_hdmi_get_hpd_status()
+                                            <-- use-after-free
+
+In addition, it61620_remove() does not clear hdcp_state to CP_NONE or wake
+it61620->wq before cancel_delayed_work_sync(&it61620->hdcp_work), so an
+in-flight KSV-list poll can stall unbind for up to 5 seconds.
+
+[ ... ]
+
+> +static const struct i2c_device_id it61620_i2c_ids[] =3D {
+> +	{ "it61620", 0 },
+> +	{ },
+> +};
+
+[Severity: Low]
+New struct i2c_device_id entries should use named initializers (for
+example { .name =3D "it61620", .driver_data =3D ... }) per I2C subsystem
+conventions.
+
+> +static struct i2c_driver it61620_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "it61620",
+> +		.of_match_table =3D it61620_dt_ids,
+> +		.pm =3D &it61620_bridge_pm_ops,
+> +	},
+
+[Severity: Low]
+Assigning .pm unconditionally prevents the compiler from dropping
+it61620_bridge_pm_ops when CONFIG_PM is disabled; wrapping it with
+pm_ptr(&it61620_bridge_pm_ops) also removes the need for the redundant
+inline and __maybe_unused qualifiers on it61620_pm_bridge_suspend() and
+it61620_pm_bridge_resume().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-it61620-07=
+14-v11-0-99bf1cb8d366@ite.com.tw?part=3D2
