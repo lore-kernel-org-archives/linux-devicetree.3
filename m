@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928325;
-	b=uVGRGxGKBLHWC+qyQcyc45QQuRVyxFGivG5FDcP1K2PmN2lqSJiT3/NcN7HlDvTjim8t
-	 ZK7DYEilME7GogVflZg+5yH6LEY0N8n4UKhk1/fjTESJNkeSmkjk6CSbqKGOg2lbUsMaR
-	 93aK6RC8D7U1QIx5OdYdod7w4WZMl6TsqilLSG6tqDj7g1BWoZ6BXYTKMIuKqweVkZwJE
-	 dMiR419pc8qUACCYJ9o2E38siuuPbvhFyfs1w2lRAS5eIKqPvtiPsdv4Dbe9q2gZcWNq1
-	 ruy9xpT7Fvh0u8ZIf9FiT62Y1rGFQHy5khYxqKGRD5O6JyZBGIuL9p4eGNdRJE5ktig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928325;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=H1FJ8R4jua+mx8W3EvsJBO8+wCLfdvXEP2Lu8LluU78=;
-	b=HYIqxhNZIyn7DfZIVZO/THLuLRDBqhjU9aIU3bd1otsxChtK18F1BeaahcDBwSznzuLZ
-	 lLigyWVan4MeRe7bQ7WHJ1lKFLQAT0s/lzQeDJ3pFiAdakjRyoVL1dAYs5praS1mFzVeD
-	 uSsufCP667a0P6jUBwmjEBWj44YvmXrY1ZeIBez9BGyuzzu+ao5HuH6f0zyxcjFbqnij0
-	 icZLPFdeZoOhRNsGG53/udPquGunuKCRD5+ES2Lys2xDXUHr08TgbDg4K2WXXy5AqcPlU
-	 j4fnsSjZShmYFG+/8J4P88cFcdzzC7dT3CSRTYLHPCpuUPKLp4qcLDhhJsfhDRKDShA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSuDpQCO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797928354;
+	b=21BeElyMIy+3Y76c8YBKGAKCUPWQFIlBGdXUKTYf7o4cEoaQS4AeNLty2nq0Lm4Rx6IM
+	 cQG+J7mklVr+qbrez/fWBCLAmr47PTdqQIR3Tec8DzQIBvP+jCRlY3WuwPWgBCxMkcwox
+	 WbU2lHQPSBCelN1iTyx3DuFWAaljNldRWRV9awH5TlFPTe69df0pgI+qsFiJvTPeCZK22
+	 xeKC6mjmADyy5iH7iUCzE110xQC3cctZqkzdTwppOmzZlhpcpC5s/Ig/9h+CPuwyHbpxh
+	 F+pyT5BwACRGapJaz4FyeRCNxD8PGucLVdYeXH3MDJJI3XRzE9+BHEqatx2kt6l45rg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928354;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ty1gd2pGTeh+wwQ7HsBs6Otkkmpj7q4oW8pOvCsfpD4=;
+	b=DDNKzi+UAKBNIGV3OcBhkzbEX8msezBMofXlhzFhYiI/FDrBhaF4rHkN4GvTyl5+g5KQ
+	 zPCTNwNQZlGxeAY4x+omqIKZNsd9TJ72rB5CCO4+MaAMV8hm0kBW2Yq2K9MCjOIDH1mQK
+	 0zZJo9qgHXmL35hG2VuFy/P/tV7kue0snppYuWLqOPJ40Dr2gvgBDwGXQyKxrJIqa80/q
+	 X6uM/9bvPLzaSWX4nZKqJBs6gMbvq0dpXJogEgwn3pT1zKJGSrfga/VPszZxORjWY69KP
+	 drBblobd3aWKKdbj6brZgYIkcgksLq0d+hTN+6gokHFBK4IzUOpYIkPrrqn89L42GSQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zP6j1aET;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 072CE606A336;
-	Tue, 22 Dec 2026 08:32:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B0E606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:32:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B0E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSuDpQCO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D1591F000DA;
-	Tue, 22 Dec 2026 08:32:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797928324;
-	bh=H1FJ8R4jua+mx8W3EvsJBO8+wCLfdvXEP2Lu8LluU78=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GSuDpQCOdxo6CYpWJY0kKE7kUHBmkbBy2yOOMlPn59JYHNRjVRE7xefih9NtjLqeE
-	 ESgQz7LK7g4UAJ0n0XsNikDx4kf2k3QmGCx+1wSOljo8CC1+nKHOGOnQEN4lN1gChk
-	 PUWw5HvN+vPUPfxCN6nbUaiTH71GaMuBq5A51tMu8c70wYdgEE3M20yCXi5Zq4dRko
-	 VJ0cz2OblW6y97I2K/u/l1KFbY5H9DVngimUbwuFbIROrU4L9G2OqNVZ2HVg8dUvEy
-	 l82qD/z4rJg2+SewAzIsczIptxlCFu/rpml7DJvQOUj1GByGG1ak3/vYUphlkfO6MR
-	 rY86FTRXx1STQ==
-Message-ID: <sashiko-outbox-283996@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 8/9] arm64: dts: qcom: msm8952: Add camss and CCI
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Muzaffer Kadir" <muzafferkadir@mainlining.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261222-msm8952-camss-support-v1-8-a709c141d393@mainlining.org>
-References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
- <20261222-msm8952-camss-support-v1-8-a709c141d393@mainlining.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zP6j1aET
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3869f03af6aso653001eec.1
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 00:32:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797928353; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XxYVRBuEePv1CHhYA1TIe7H63YVOSBCShXx6FtTfLWB8MIEl/lNaBlgFwcH2MerJhG
+         mm2Fyt7ozJynb+4rieCSOjs02jISPk1N3FPSCF3nBsQClvGtMLqkhuplGDIZ6XLCr+I4
+         JfANdyTIAAh7i0xHgS/Lvb3WfGULPJjbDDHNGh0I8jCH3nPvswjbdnw1df3j24E3lcrR
+         KnBLLdxfkdDXa0idHYIZnWXq4BEedl5A8uIdhghgv4RdNnvyhdDfRGWSjx/FENeFh94B
+         47cuz2EXwqrvBxKv0Oiq1qFpCBm/IiUe6s/c58HM67XTIVAPXXIo7yO9LTTt+YWV1W2V
+         OJcQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ty1gd2pGTeh+wwQ7HsBs6Otkkmpj7q4oW8pOvCsfpD4=;
+        fh=gHMOzJDBhVO3ynjpXRhkkn3xgrt+uWD36uhJek5GyY4=;
+        b=WfrE3Rb26h7/0RtiHCjEQuTAGBSQGIRzKxWHymTzIhQdSkCHqVVgqMI1ypO/xt7ods
+         Zf1gQKYeZi0iBkvxN0B2kYHneFVrjekXv0e5F/lSUIvF7crjrXnY+kcNQlu+vW4A35Tv
+         zKhDiTNjcZEC9nwZ44ICecAHRjyFKQ7Cp1IKjSC810yqElGnpzjOSZVpncY8RgTkgX4R
+         MEdu+koIKKDyH87vHFWA45D4v5t6SAA0D7/cC/WWejolLvu7cCAyv2LRk6D1zLghKbRZ
+         uDFy7VlPNkJDncrU89eRzDglGxk3JFKHBFwtAx5jWlhmFhDF5Na5z9nkljcTy5XpVumj
+         7ruw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797928353; x=1798533153; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ty1gd2pGTeh+wwQ7HsBs6Otkkmpj7q4oW8pOvCsfpD4=;
+        b=zP6j1aET4feWO7nIyo7WsSInLZ2c4fdGHBDoKT0LaVxANxcj8WHxDpZy2TvKShj/XE
+         R012hF1Cg41ofq6J4ryVn8T8uaOhfjQYiBCu9tQJNEw7bi1luzW1TosMLW87ZVo6CzQe
+         mZ3xniP6sLQxNgni94mMz+aqxQJk+Bg6ip4XyXSv9riDBEF9FR5m7tkIBr2TZvXIAT3l
+         jm8LNO9xXk/wTvEoTQg6jhZCcH6GzwHcUpu7qnBpomoS+YbE2RkO3FnqKHKGaUgootpL
+         EnNOef9+aMgorCoHn12X0U7TMOeGjUBut4iYA0VMQWvLQeNy2lS8lmsn+ILsctiCr+t2
+         Wyag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797928353; x=1798533153;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ty1gd2pGTeh+wwQ7HsBs6Otkkmpj7q4oW8pOvCsfpD4=;
+        b=LtpselUVyKsKJ/uzhnpWQSQo51Ww6w6YAmShicE3fmHojUeWwYSO0FoZFRxqwSrAX1
+         spvgnkR+bTBGHav8+scmr5BG/924A54Nq2aRX01f3/gJVNdiJMBeRpRg0rg7Q5kPsn7p
+         Guxa+/Rar7foZd5AejnmpXLBC+6DfthEWA7GknWJCAbMQ/ESXlJlrUMM4jQAOubBeLrM
+         bMTXEVwDlGl0f3FWZFxFSjPKN82rB5azKVFACoz6B2FUDiuJyEaAo/mS/gNixm7ZeXtj
+         aC6muu727Lt22tNaRx9X/dJGUbJnigYZ4WLQTlhnBFLdyi3mQ7FP1Rq9AqUN/SN8IMXE
+         hJeQ==
+X-Forwarded-Encrypted: i=1; AL+hErElegJ7KkBnfI/Nzncf/zRTT3GrBvFsrLXHp19FAA3A0RTb2gY16kV8Yvj9OkCn4Jyeo05sk/SvQKpU@vger.kernel.org
+X-Gm-Message-State: AB4q+uGO2AQFnpwb9bIZKm0/IYD2aJyzEIM9YiweJZ3B7vQsN2QXJjRK
+	NRTZfFUcNdiitXIsDYdS6Zdi4oXisOCX+1Y1Guf9YZdwqLYH5S6RKdxc3tKUZmC493nqEKXJamv
+	9bydwZDItI6v34B/46FXhNICLnuOKvVc=
+X-Gm-Gg: AZFdTZdhSHjMV/b/yR9jE3WGQIGZ1eYdrD7iMkaiKycG3rSAYerejMj2OaBzMGO0bD6
+	wrFvrj3xVqokwyDRF6P/viYyUC4O7OZkUpaGd4Wr8Erki5FbSNPRZQuiCHKJG5nR5CvEDLnp8l2
+	fimPkblVkR+BpzaxSiP5CfzCoqToDJCt+MvCfLfLYsbSnLsu/jExMPc8BMnKNFECndqQVisBQCf
+	08zrXAZBgzqgtubCnGRiGsd1oltK9bF6pl/vvV4AGSAEjr7qmbKeXXnrJmZuPZyBpTOwvdqhjuf
+	sy3eWCH9mxEsRUvaj//jbxw7tAbESEAGqXh+PsQsr1govQzmRhGcNRk5UqjF0IY22JVGpkRBwas
+	RsFjHgH51FO2Jl3LRT2/Gta1PxpkJVGE69PF3tIRcwl+C+AHNSgvMNp6Sjuz0cPpSRRIrHE0bCY
+	6bI3I5HDPg42Lq9Rzgw1VsReFm5X0BiXsiML8n+TSELgPSIQ0nfkND
+X-Received: by 2002:a05:7300:4305:b0:38a:a118:b2bb with SMTP id
+ 5a478bee46e88-38b278ad987mr1944488eec.5.1797928353041; Tue, 22 Dec 2026
+ 00:32:33 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,89 +105,113 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 08:32:04 +0000
+References: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com> <20261222-lg-lh500wx1-panel-v2-4-6d3c57df97a5@gmail.com>
+In-Reply-To: <20261222-lg-lh500wx1-panel-v2-4-6d3c57df97a5@gmail.com>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Tue, 22 Dec 2026 10:32:21 +0200
+X-Gm-Features: Aa3M54oSL2UXiH31XpQ4VEPVtikS9tcQBj1IFDtOLcZtDZvUIn3gg95fXNJIO2M
+Message-ID: <CAPVz0n1Xw-FKr80W+5HoKrPe0bmwLKX07ZNaAi3-YGUwX1Nx8g@mail.gmail.com>
+Subject: Re: [PATCH v2 4/4] ARM: tegra: roth: Add simple-framebuffer node
+To: azkali.limited@gmail.com
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Thierry Reding <thierry.reding@gmail.com>, Sam Ravnborg <sam@ravnborg.org>, 
+	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: qcom: nested cci opp-table causes dev_err() in
-  cci_probe()
---
-
-commit 25fe6345cbb1a76687d3caa27c52875d0a3c3f3a
-Author: Muzaffer Kadir <muzafferkadir@mainlining.org>
-
-arm64: dts: qcom: msm8952: Add camss and CCI support
-
-This commit adds the camss and CCI device tree nodes, along with their
-pinctrl states, to the MSM8952 SoC dtsi.
-
-> diff --git a/arch/arm64/boot/dts/qcom/msm8952.dtsi b/arch/arm64/boot/dts/=
-qcom/msm8952.dtsi
-> index c94abdd244150..77608beb42e7c 100644
-> --- a/arch/arm64/boot/dts/qcom/msm8952.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/msm8952.dtsi
-
-[ ... ]
-
-> @@ -1551,6 +1586,179 @@ mdss_dsi0_phy: phy@1a98300 {
-
-[ ... ]
-
-> +		cci: cci@1b0c000 {
-> +			compatible =3D "qcom,msm8952-cci",
-> +				     "qcom,msm8996-cci";
-
-[ ... ]
-
-> +			operating-points-v2 =3D <&cci_opp_table>;
+=D0=BF=D0=BD, 21 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 19:5=
+4 Alexandre Hamamdjian via B4 Relay
+<devnull+azkali.limited.gmail.com@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+>
+> Describe the bootloader-initialized 720x1280 a8r8g8b8 framebuffer at
+> 0xace23000 with a matching no-map reserved-memory region, along with
+> its display clocks, power domain, and panel supplies so simpledrm can
+> keep the display active until tegra-drm takes over.
+>
+> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+> ---
+>  arch/arm/boot/dts/nvidia/tegra114-roth.dts | 33 ++++++++++++++++++++++++=
+++++++
+>  1 file changed, 33 insertions(+)
+>
+> diff --git a/arch/arm/boot/dts/nvidia/tegra114-roth.dts b/arch/arm/boot/d=
+ts/nvidia/tegra114-roth.dts
+> index dcae5bc66911..12ae1a658d42 100644
+> --- a/arch/arm/boot/dts/nvidia/tegra114-roth.dts
+> +++ b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
+> @@ -9,11 +9,33 @@ / {
+>         compatible =3D "nvidia,roth", "nvidia,tegra114";
+>
+>         chosen {
+> +               #address-cells =3D <1>;
+> +               #size-cells =3D <1>;
+> +               ranges;
 > +
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <0>;
+>                 /* SHIELD's bootloader's arguments need to be overridden =
+*/
+>                 bootargs =3D "console=3DttyS0,115200n8 console=3Dtty1 gpt=
+ fbcon=3Drotate:1";
+>                 /* SHIELD's bootloader will place initrd at this address =
+*/
+>                 linux,initrd-start =3D <0x82000000>;
+>                 linux,initrd-end =3D <0x82800000>;
 > +
-> +			status =3D "disabled";
-> +
-> +			cci_i2c0: i2c-bus@0 {
-> +				reg =3D <0>;
-> +				clock-frequency =3D <400000>;
-> +				#address-cells =3D <1>;
-> +				#size-cells =3D <0>;
-> +			};
-> +
-> +			cci_i2c1: i2c-bus@1 {
-> +				reg =3D <1>;
-> +				clock-frequency =3D <400000>;
-> +				#address-cells =3D <1>;
-> +				#size-cells =3D <0>;
-> +			};
-> +
-> +			cci_opp_table: opp-table {
-> +				compatible =3D "operating-points-v2";
-> +
-> +				opp-19200000 {
-> +					opp-hz =3D /bits/ 64 <19200000>;
-> +					required-opps =3D <&rpmpd_opp_svs>;
-> +				};
-> +
-> +				opp-37500000 {
-> +					opp-hz =3D /bits/ 64 <37500000>;
-> +					required-opps =3D <&rpmpd_opp_svs_plus>;
-> +				};
-> +			};
-> +		};
+> +               framebuffer@ace23000 {
+> +                       compatible =3D "simple-framebuffer";
+> +                       reg =3D <0xace23000 0x713400>;
+> +                       memory-region =3D <&framebuffer_reserved>;
 
-[Severity: Low]
-Does nesting cci_opp_table inside cci@1b0c000 trigger a spurious dev_err()
-in cci_probe()?
+It seems that you have not tested this change, simple framebuffer
+needs reg or memory-region, but not both.
 
-In drivers/i2c/busses/i2c-qcom-cci.c, cci_probe() iterates over every
-available child node with for_each_available_child_of_node_scoped() and
-calls of_property_read_u32(child, "reg", &idx) without filtering out
-non-bus nodes.  Because opp-table has no reg property, probe logs an
-invalid 'reg' property error every time CCI probes on an enabled board.
+If you are aiming for bootloader replacement/chainloading (which I
+strongly recommend), u-boot can add this configuration for framebuffer
+without need in this change.
 
-Moving cci_opp_table outside the cci node avoids the error, since
-devm_pm_opp_of_add_table() looks it up via the operating-points-v2 phandle.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-msm8952-ca=
-mss-support-v1-0-a709c141d393@mainlining.org?part=3D8
+> +                       width =3D <720>;
+> +                       height =3D <1280>;
+> +                       stride =3D <(720 * 4)>;
+> +                       format =3D "a8r8g8b8";
+> +                       clocks =3D <&tegra_car TEGRA114_CLK_DISP1>,
+> +                                <&tegra_car TEGRA114_CLK_DSIA>,
+> +                                <&tegra_car TEGRA114_CLK_DSIALP>,
+> +                                <&tegra_car TEGRA114_CLK_PLL_D_OUT0>;
+> +                       power-domains =3D <&pd_core>;
+> +                       vcc-supply =3D <&vdd_lcd>;
+> +                       vdd-supply =3D <&vdd_2v8_display>;
+> +                       display =3D <&dsia>;
+> +               };
+>         };
+>
+>         aliases {
+> @@ -33,6 +55,17 @@ memory@80000000 {
+>                 reg =3D <0x80000000 0x79600000>;
+>         };
+>
+> +       reserved-memory {
+> +               #address-cells =3D <1>;
+> +               #size-cells =3D <1>;
+> +               ranges;
+> +
+> +               framebuffer_reserved: framebuffer@ace23000 {
+> +                       reg =3D <0xace23000 0x713400>;
+> +                       no-map;
+> +               };
+> +       };
+> +
+>         host1x@50000000 {
+>                 dsi@54300000 {
+>                         status =3D "okay";
+>
+> --
+> 2.56.1
+>
+>
