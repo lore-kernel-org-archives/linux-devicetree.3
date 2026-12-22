@@ -1,105 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797977545;
-	b=lJfkJSApMc6VEfb+ERdDglZOGzG7RQ/y2whPb6IhcCSa1MnBUOxP1g8dBPeFK0Mbn/b3
-	 a2fXStDNys1OhXqqPt+nm6ta4b2rQQcAweF7GQm8iSwOtZGgMm47ayUpcVJ10kqWf0eSP
-	 C0TL27ziVIK1XPivhPSSD0kn+j9vGsKtVAe4o57wLapaQuHJ47xrcRMnNzFpGb+jgEQXM
-	 ZSS3U8QRzIrOsWFs4rMRMY0Ie651stfA1qBnB8Oclml7GFYKheKkecmKlG1B5LWGSSw2/
-	 vkkvDorM6+VwkkQFyhSD8ITfk1V53bynk04u3/W/La5buKnmus85yirS6/t0utJgxVA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797977545;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=bmkbW9n0neOFWmfSrtMF56Hhdy5/LMpiEwnDBVHNWHo=;
-	b=i489tY6HGlu5adG+b2Qwc1f94E65l4lcysPcvyk0UNu5zROMk7fGmi6me2QKX+fQvc+X
-	 iPAWRXreMJ86PgBEVBKM1uzOb7VlHdlC8rhhKRqN0PfPSnA1HAqou7wGR1kVXwpp69+Em
-	 vcY3E2t+m5Jmm26CQ4LCMI586WnP5SjZPT1545210XVAcgCJwtwCBz1wZ8ujnJPHFywNe
-	 3Vg22jF4+i1VfsbKAvHKeEbT2a/ImCtbqOMdcdJKSOHhg1cMisMj2uATJwHCTZrnn+SAh
-	 201TVVgGzUTX/qI25gKu1wjZJEQpXfxxln0fC9b26teFO5vObCkEiWgqI4Lq/JAUT3Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=CSWuJLKr;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797978751;
+	b=3MPoZtnJWPmtcIa6zOOQuN9NdTkUjZEPL08X1MI/dnWQLc1gH+t9mYLwBQ38/zOQbtY1
+	 VrOEJovi4oxGB1R8imuUMlIRm/q/R5zQgwwda7PYG0EQUU/z5KwmSK8eDbIcW6H4M6pVG
+	 ybQIs6GuINtrAynd9MHkt+XR7w5IlJBc42eZu99hFrbT8iNrbmK89FQZvY4b2ZlYFaFvc
+	 1cnUwUPVgdFcLvEoHYlaV0OMytSYwDxpk/L6qkGdxaeqg7tMaegSZU3kmfpwIvMB6iYHY
+	 h2kkeRaEhVrNljV9sLHCxDeF/GW7nRjOuJp6cTi4gHJjkWCrfYGZ7proVjC5W8gabrQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797978751;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=qBE7WoCwGZzQDtDKM4Y7w99sjyEHtBUo54HTCa7dNSk=;
+	b=CqqZu3wjEIIIW6nPcUwMK+ftIh+abf7IyJsyN1DIpWKgeEkTFn4voVrj3KX3PXgxlHKC
+	 Hr8yyqIYaz+EC4jobMaYDmyDenwSWLAAD2h929btUk8K10PbyFD8D/gNYDDhIn6xzS8XZ
+	 1FiC3U+KG1BfzvdW5TwZRZQyyWdNTINO3iVXARQQCL9qoGCosi8EqWnJ9SQ574UmmXWMn
+	 JR7oTdd8Gc05ajaKFuOzJRd6QOxSL9jJbxwhlTJBxYnFZ28Qzco2Ze72zu6CaaXEn3FUi
+	 LpLnXoiW5l5HKwQdMcpsRDV25skSorMY2iMM1pZNL0rsp9BkM3C32o/PApueKL5BLzA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhsYVGF8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21855606A31A;
+	Tue, 22 Dec 2026 22:32:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhsYVGF8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797978750;
+	b=R+u6rbmwNunWYJDEA/4zRu8GvO4D43NkWjQyebd2UBQ8XFD4GxtSxNn58kQT6bFJ0dEB
+	 XXyUJXoufEXbBddHYt/cJvNUrOXrNo9aJ6YXeeISaGq3tm3Y7cgrB0iUb2tP7H6r8bZkX
+	 a/n4RPsq8SVyjMehLJAv9iD1XSfltiRKHDEIX/UQcV0mxv1Q6izMbgMnSidEYd1vmQ2tt
+	 9u/9CrUSB8ftvyojHMWh2VJ+jNwEtJoxxcHTKXRMmPLM61iGDEur0bbbuvHn6CtboX0Jy
+	 zvccPMOoRRAzl65oL92/tRzAAuuRyZ0F6yZH8kHS5+BYaahgA4bpYPoxTvo5nsGzXZg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797978750;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=qBE7WoCwGZzQDtDKM4Y7w99sjyEHtBUo54HTCa7dNSk=;
+	b=Ux5RdGYktfoThTDaBGE18TVTXE4CBgWxzWOLCD2zjqlUhjZ4kGw3dv2Cw2u5waMUSLZj
+	 1SM3q0aup7/omgi7tIe7PVJcPA7Z1TIMPNHhmmC2ywF+0RW3RqrAk7ZBJgGqUzkqouhIF
+	 LzwYivR6L1htKgokzL2t1Wj3Lvru51VWjYT2eR514c3tibKSKdZNc3cFYsiKZrtRnru2m
+	 4y9lxDOouRdUiTJnLtbWUOQcHJ4nRoejs/mtR7YtNOvmUA4epYDkgb4cNfbq0nIYuhjoc
+	 y9GOM/MaUMJzUeTnmx34lNf7hu7i45aITA5cjzW4bkRrASVozbbY3tw7Cs7XuXq1+FQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55B4606A33B
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 22:12:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D55B4606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=CSWuJLKr
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c598e30a5a8so189443266b.2
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 14:12:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797977543; x=1798582343; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bmkbW9n0neOFWmfSrtMF56Hhdy5/LMpiEwnDBVHNWHo=;
-        b=CSWuJLKrQk+oJwYKSvHxLoE9uhwfU1LKKS4wLwtD8bsum3InMT7fiieKTjD8dBsm1I
-         EqrW0/tKq0RXoUIl0WBve65amCNEGp5CYvDqiTwL1U8kRpI0cOEizYS3eXG4+RSBwRVf
-         t9rC/ZVk8a0JdTS7hRJB7PJjmTuUzqVt71gGdt7wfeFNc/AFPlsOdyI2nh9Ty3+5ZrTJ
-         05mPMsWn0RbJ/nyNlU0NUYSfVqqUeZS0qtwNdbf/xNA3SSRIU9NRJJ2usTL6izAYeDxG
-         /AYoG5huwEUI8ElvwwBoeF9+nol8m2nDuy7WrATCy6j3ovLD8FUIu9CXH3cx5Bp2KpuQ
-         iBAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797977543; x=1798582343;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bmkbW9n0neOFWmfSrtMF56Hhdy5/LMpiEwnDBVHNWHo=;
-        b=1/cWIl9lbqU2svg4Sf9e6gyMjM5YgPBjwvE8zvAcuOkXkp0Ra7Y4VNj6y/gwQ7AB3S
-         pXCktyQi/hUWQ0nJ/b2DwvE+H2ym+H0Tm1Arcrex+EHNGmowqVNzO0arxPpAr90bpLXw
-         OmuDgRd8qNT4+a5pyGgOHVgkbY/bGBxcHDJCCPzXfkM4DExaCu+fxMuNfHOQErLFijh4
-         TZ+lpetXYq1v2uD1qfIHVkQHjsUY9svbj49rPnbxaFNNG2q1PWTtxcL3EdrKYCrFGCPM
-         0RARo246PuaokKETTazQYqzNF0jbItjtKYNTPl2Zg5DMbTbTJ2vUZ3hSpBeUfpMWwfrx
-         /sOQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCz1YW0GUKuxh2yg0jpZHcBO3T4QXvOHktpLcWiEZAPMA5DpYELfg/wvFMvsuIRR5BslWBaerhecT5@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuaVpGbggr9siN7DZkgpsMPO8gXDA8l/pjB+8xwEb0cWGIYWFb
-	CCOW+BA84TLuVc7tqxB3meUxl6gDf3K0e39q0otK4t0V2k73KyJ6MUMslWozYz9zPg==
-X-Gm-Gg: AZFdTZfO+ZRsDE3DdfMupzYeSNML97DqT3ueCGxCd2mvE97fE3i3H6L6f/HlRF/+kom
-	NjxElQbqE72c0Azw6trvG0jnAoAkOx2NVFL4sUO/bA2nBk/JSLYcjz3Vx40HR4tKno6znCMVVLX
-	pUe2rnQMNF0BJriqt253/cF1ngw+Qv/xmODLZyjtNIoPEw+GMynK2aJ3nwF2/ZePpTvd6bleiVU
-	4PdnAnqPgpSuQY4NOGwR1OVpehkYshluR9Nh1V0WxqT0fG4SCiKAIEeRzUVfzvJQhno6M7EIuvq
-	c3oZKLFMQqqSPDG/8vqRCzbwCIDRvjaRR9RFE3MMnVELgK1HWYgc+V1u7g5/FntYcbXoZLR98pQ
-	aLxLMek3F4Mc5f4hynBkgNxnZSQuqlLmsydltmZF5k37HC57KD68oaTv3vgmhz8Fra+WedmdO6U
-	42d380+VVb8UlEUxqQJeFp/tu3FIBAg1iFYKL9SWyu7DJPZ65FPrcApNJHHaOPYC7j28vxn0XSI
-	e25ehJ+dtrGoVYbrO7DnX16P2rV/im9zSMa/L5lYgZAyRSLI6aS/mxTkcsdrVcEsNfAw41b+WqR
-	qXt1UyCVyRbYADiuIP8QcsMf8tuKo4Wr95KdH14xoIuiR60SwZ+r5TzAPBv8zwPRc7lrzeMJ7Ne
-	RobYGL0y7guKMbHcLKPjdkB3gtk1Z3L1+sPdnjnWdMsm8PEa7ZQrsZJXe6JJIQseJlveTc3ttPX
-	CBlR45vxrQzeoy2ufc9Sv6sRrKvepSdiXl3vEM4CDRVJ4KMnnHMVuwziKanVoCvh5RdEE+E62wj
-	ZaXF20FUYjWOLM4zEneeaTDqeAOEkksgJVVftNBv47w1gHzPfQDiFG+tp/cqfDIw96vl5uVLdDs
-	pqorMO1TPrUw75kQI+B8CUWg0jcKyVI=
-X-Received: by 2002:a17:907:3f8d:b0:c55:d76e:92be with SMTP id a640c23a62f3a-c59ea807713mr233614066b.19.1797977543249;
-        Tue, 22 Dec 2026 14:12:23 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f593dsm280877166b.43.2026.12.22.14.12.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 14:12:22 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: jjohnson@kernel.org
-Cc: johannes@sipsolutions.net,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	robimarko@gmail.com,
-	linux-wireless@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH ath-next 2/2] wifi: ath11k: support calibration data from NVMEM
-Date: Tue, 22 Dec 2026 23:12:21 +0100
-Message-ID: <20261222221221.3299031-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222212954.1594349-3-julius@bairaktaris.de>
-References: <20261222212954.1594349-1-julius@bairaktaris.de> <20261222212954.1594349-3-julius@bairaktaris.de>
+	by smtp.kernel.org (Postfix) with ESMTPS id 165251F000D9;
+	Tue, 22 Dec 2026 22:32:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797978750;
+	bh=qBE7WoCwGZzQDtDKM4Y7w99sjyEHtBUo54HTCa7dNSk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=UhsYVGF85N2F/JXVibmI2pKXKwcJYcokPmf3cdGnfcsujrGNvUYv6GmxWB5NfvY9R
+	 tAokcvr8lveLNL/l0iqMndWGI8KC1YdX3zBLb7K/CZF/esD6Av7yCwXVGz+Iry/85Y
+	 8MeleSTtPO7+nwasdi8SP701F1KOmW0tR3xyHHrYlI+pMpGeOEGkg3JdRqPUNFRHCP
+	 FAzZAUz9yP+8V/Xj1o3semVvHBFDR5FheUtt0kMQXIduz7sy0u3tPo/Fu+nnTEme5v
+	 5fC4nNr6VpUA5hsXvgKGDXaLY/VLJkJlZaDP3zcI0iO2BLzAQ7X1zgQ3W5DjCusq6f
+	 tGrCvnXsq7bxg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 822C356BB0;
+	Tue, 22 Dec 2026 22:32:29 +0000 (UTC)
+From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
+Subject: [PATCH RFT 0/7] drm/meson: convert video clock handling to CCF
+Date: Tue, 22 Dec 2026 23:29:49 +0100
+Message-Id: <20261222-aml-drm-to-ccf-v1-0-da0a6effd5ab@aliel.fr>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,19 +83,136 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAN75KmsC/3WOzU7DMBCEXyXyGUf+SRqnQqgnHgBxQ1W0dtbBY
+ MfFTiukqu+O21Sc4LYzmv1mziRjcpjJtjqThCeXXZyL4A8VMe8wT0jdWDQRTGy4EIJC8HRMgS6
+ RGmNpKzVXjeW6F0DK0yGhdd834Bt5eX4l+9XMR/2BZrmi7rGEX8dSt9yzAXOGW922elzbOKPFj
+ fNQmGCWmIaZnhrKqOmNYko30MG4K4Pi5ExtYni6ov8ArbOHg/eD8dF8rhQE2WLXsU4xuQPv0Nc
+ 2/YPgTAguVCPrMksywSmnAdLi5lr7Y8A5l3PyuynGyWMA53/3aMhIiwhu2VbQ6N52nZBm7Dcam
+ eqZQm1lLxRabI0EJVulGrK/XH4AKlmpppwBAAA=
+X-Change-ID: 20261222-aml-drm-to-ccf-53b184f1b92a
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: Lucas Tanure <tanure@linux.com>, dri-devel@lists.freedesktop.org, 
+ linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Ronald Claveau <linux-kernel-dev@aliel.fr>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4908;
+ i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
+ bh=Cu+GMkAYG9d9ZgX+Un6YnUO7Xz/e9+/D7lLIBAbR+qY=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bWr4IX7nb/nzSmbX9XPan135Y8k47vj3/we68/Xs35i
+ nX5LTWnjlIWBjEuBlkxRZb+uZYn3l0+eubrHvUUmDmsTCBDGLg4BWAic5QY/kekFO49VLHjYJH/
+ Yzf57/+/TdizmbX+h9+aRY/YZSZyyu9gZHhjfcpw903+lU6Ts/+tbno/zXeR4ZyWn/capF/LOU2
+ f/4MJAA==
+X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
+ fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
+X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
+ auth_id=744
+X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Reply-To: linux-kernel-dev@aliel.fr
 
-On Tue, 22 Dec 2026 22:29:54 +0100, Julius Bairaktaris wrote:
-> +	if (cell_len > ab->hw_params.fw.board_size) {
+The meson DRM driver currently programs the video clock tree (HDMI PLL,
+vid_pll, VCLK/VCLK2 dividers, ENCI/ENCP/VDAC/HDMI-TX muxes and gates)
+through raw HHI register accesses, including open-coded per-SoC PLL
+setup sequences and lock polling. These clocks belong to the clock
+controller, which already exposes them through the common clock
+framework (CCF).
 
-Please skip this version. Sashiko is right on all four points. On targets
-with a fixed board data address the calibration data starts at cal_offset,
-so this limit lets a cell above 128 KiB run past the mapping. The limit for
-calibration files has the same bug today, and v2 fixes that first.
+This series converts the driver to the CCF. The VPU node now describes
+the clocks it uses, and the PLL programming is left to the clock
+controller drivers. The VPU interrupt clock is also handled through the
+CCF instead of poking HHI_GCLK_MPEG2.
 
-v2 also reads the cell once in probe, where a provider that is not ready
-can defer it. A firmware restart then uses the same buffer, and an empty
-cell falls back to the file.
+Device trees without "clocks"/"clock-names" (downstream or
+bootloader-provided) keep working: the driver then looks the clocks up
+in the clock controller node and warns once. This also keeps the series
+bisectable, since the DT updates come after the driver conversion.
 
-Julius
+Patches:
+
+ 1: updates the VPU binding.
+ 2: acquire the clocks.
+ 3: fallback for old DTs.
+ 4: converts the driver to the CCF.
+ 5: describe the clocks for G12A/G12B/SM1
+ 6: same for GXBB
+ 7: same for GXL/GXM.
+
+Tested on GXL Khadas VIM1 HDMI.
+
+Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+---
+Ronald Claveau (7):
+      dt-bindings: display: amlogic,meson-vpu: add clocks and clock-names
+      drm/meson: add clock enum and name table
+      drm/meson: add legacy clkc provider lookup for old DTs
+      drm/meson: vclk: convert to CCF
+      arm64: dts: amlogic: g12: add VPU clocks
+      arm64: dts: amlogic: gxbb: add VPU clocks
+      arm64: dts: amlogic: gxl: add VPU clocks
+
+ .../bindings/display/amlogic,meson-vpu.yaml        |  48 ++
+ arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |  24 +
+ arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi        |  22 +
+ arch/arm64/boot/dts/amlogic/meson-gxl.dtsi         |  22 +
+ drivers/gpu/drm/meson/Makefile                     |   1 +
+ drivers/gpu/drm/meson/meson_crtc.c                 |   8 +-
+ drivers/gpu/drm/meson/meson_drm_g12a.c             |  30 +
+ drivers/gpu/drm/meson/meson_drm_gx.c               |  30 +
+ drivers/gpu/drm/meson/meson_drv.c                  | 127 ++++
+ drivers/gpu/drm/meson/meson_drv.h                  |  41 ++
+ drivers/gpu/drm/meson/meson_encoder_cvbs.c         |   2 +
+ drivers/gpu/drm/meson/meson_encoder_hdmi.c         |   2 +
+ drivers/gpu/drm/meson/meson_vclk.c                 | 702 ++++-----------------
+ drivers/gpu/drm/meson/meson_vclk.h                 |   2 +
+ drivers/gpu/drm/meson/meson_venc.c                 |  25 +-
+ drivers/gpu/drm/meson/meson_venc.h                 |   2 +-
+ 16 files changed, 519 insertions(+), 569 deletions(-)
+---
+base-commit: a4b9f7723cd96be08908ebf3928efe5c3a835884
+change-id: 20261222-aml-drm-to-ccf-53b184f1b92a
+prerequisite-message-id: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
+prerequisite-patch-id: e57efd47f102c875c1352d2ab7f4bd41abaf5dc9
+prerequisite-patch-id: 4c7b6eda67e0586be7749f290843130a569470ce
+prerequisite-patch-id: 10457a93fc1d0697698a612e70c9b07e8e41abb8
+prerequisite-patch-id: ae0b6b910f2a9b4adbabbd557f1e4c5fb8cedcae
+prerequisite-patch-id: 0b9b30d61296fd0a1047374e5b66ce6ba96138e6
+prerequisite-patch-id: 124aa654c0709a75b6fc50a1f9eb90a7c1354b73
+prerequisite-patch-id: 7f372817cbf0f5d102cd9a82403bb05dbd8e5c6e
+prerequisite-patch-id: ea484ab10644ba2dd2f16399e844450b0719117a
+prerequisite-patch-id: feae7bf27ca4812891f3a182989a9f8213aa77d5
+prerequisite-patch-id: 056fa6c49de3d5c912458601951cb358ce3a02f4
+prerequisite-patch-id: e5d0dae078c94167be3811886c67293376fc7a1b
+prerequisite-patch-id: 0f7331fe5205cdb163dc20cdaccff4a027648139
+prerequisite-patch-id: 338a6cfcd47632de0c7e41fdf2df90527be36ad5
+prerequisite-patch-id: 1c25b6602fce7aa5e8ccaa4ca57510551ca775c6
+prerequisite-message-id: <20261222-aml_pll_clock-v4-0-ea35e7707803@aliel.fr>
+prerequisite-patch-id: 6a50055860927886aae02d59a3b38debd4a15eb9
+prerequisite-patch-id: c1798c8d7269c21caec2d80538777179ae1291c2
+prerequisite-patch-id: f930eb6c0343971d130e1d7d42760dea7fad0f5c
+prerequisite-patch-id: fc82b70773eea5ca58075749e3b96a63d1117961
+prerequisite-patch-id: 7da6f023776349a8966f78284277e652c48283c4
+prerequisite-patch-id: c386e0cef3ff284be6d89b37822b380c8cf3e039
+prerequisite-patch-id: c11e17b606fdaa14f165942b7cdb11a07aacc339
+prerequisite-patch-id: adb20cc26790c292a8e05e3d53ec3c7e0c79065d
+prerequisite-patch-id: 3145dc3ada1aca8ddae51feca5df4ddfbb7f53fb
+prerequisite-patch-id: 55d496638cdede9f3cb2cf9ac87f56d7e277dc2a
+prerequisite-patch-id: da21a1211096ab39fa385d265bebb80fdb92c0a5
+prerequisite-patch-id: 31f97ec829f8c277cf030a03ff6420c654eff570
+prerequisite-patch-id: 2e3f1cec283bdf32ddfc0225e45003d64942e457
+prerequisite-message-id: <20261102212843.1213021-1-martin.blumenstingl@googlemail.com>
+prerequisite-patch-id: ec580b7e05f7cda2e89a86f9feab1963a57765d1
+
+Best regards,
+--  
+Ronald Claveau <linux-kernel-dev@aliel.fr>
+
+
