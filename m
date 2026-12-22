@@ -1,66 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=2.58.53.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935740;
-	b=B+OM6hhaCSwrFBoi+M/Kx9w6l93kA7KilZHzCh+ZufoAItesMHZHV7307KoQBdZKIdMZ
-	 bZZEL8o4lh/ZGHwokwlOGMDZg9mN48RZATYOMYaf3/UGNL1TlPKmlP4gb0o4rOk0xUcgr
-	 n1zy8mBL5vIICANO9xTrf2i05wdjl3PiYsWp1lBQMm13/hX+/15yeUHRv/N8WtFl6tBIm
-	 RTvheqISWJ7NsIYoyTqcBbJ+wcTrDaCYMsF2L0u/Du+Y2eC151wURe++G/LmKmezaR4nH
-	 ysBSX+ffEvnEkocchvJo/rxIDRT8J+QxWjNgD4if7LDZ2JGq3GkRJDkCyJ+GiJQwzuA==
+	t=1797935900;
+	b=QxiqYOD1xRdAERk2Y/jNvq0dAT9f90/F/AbgLoIs/LVzNOHzPFsSv36KwznhNrdXuCYI
+	 G+y0eaAfrAz0Vftr3VSCRToJsfA7rUKwjsCylAVyssxSk3Lr4uR2hrxokcR7awxPvSVIn
+	 hY3oNu3i3bg81hr66LLtlEqDyClgmyiqhNMg2P22ecny6URbqkILWbc8cjrYBFiXCZ94t
+	 BVz7QVGaEttLnmBeC4wbX77Oema7O/jEYIz+tkp9gYO0A21xrzZoMB93LkoTTWwApjRkz
+	 ABZBf6ZfDVoVTyRS+Qqn2bECLxcXsR82cpgHjAUiAXA0BxBFUjkFZvb+2frKMlmwU0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935740;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ohfAIzPJO/C3czPyQU8Ev501IJ7kuzR0dfdlVvg7760=;
-	b=une7WhvXAmJz+sOaRezj717v0dhY5ZR9LJyw82we0qkOQA2ScKxRoeI1qhocjfLy6vL0
-	 8OwH/7rs3Rm8bJZoHWK7sIBGDwZMM1mxMuLFPAUcpYLcbLwO4VbpnESllXGtKILYntvaf
-	 0p5wXmwVLChZLt6rwvw6GLuhyRQ0wRL8KdgWSstCMNMJbmb+2yMbTvlTvUX9MXESsv7qd
-	 BcANoxfUCFNdFJUU0J5/aUMIy7TNs3T0rF/Tsqtd1LusKxqLiLDcRgRjg+ZMvifgvla1u
-	 mNaunm8mZeTJIX7Is9RnJpSaWXU8slr4cFSsYHCBafxbpWzfi/DluhBLsKD9OOu/QYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935900;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4rq3KfSdDHXOuwxjvcswBiAJRxiPs1yGqlgvIP5RpJk=;
+	b=png6vQy661yzbvpBrVvPmKzTDRjFCWuzknLUFdm1CS1jymLeXK0vYVOcI0u3XymcFfD8
+	 jHkhbduMFcIeAzTx14Kj5XJUC/ex1GZv6DPSbjZUZNnQcEF1qwWjBYT5vX7bgzKOiTkpS
+	 GbPBBgGh+cKRvGpjwF8C7/NpJE0CH79CtaB+R7F7fJMnYyYMkiloug37Lk6sT6D3Cu89l
+	 +mmPH9BoVz4YiLLAdieasliMfa0PG5AALJjFOXoFnIHaBJbqFUgD563fluLiz196qwcK3
+	 vdCuv88fOWl5CKTvYjMlcZozP8QQOWvOlP2QJX2ySRaBAxuIucqVTDQbjXM4L8tuegA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tioan.org;
-	spf=pass smtp.mailfrom=tioan.org;
-	dkim=pass header.d=tioan.org header.i=@tioan.org header.a=rsa-sha256 header.s=s202612 header.b=OUmPocQd;
-	arc=none smtp.remote-ip=2.58.53.33
-Received: from sunni.dunwyn.xyz (sunni.dunwyn.xyz [2.58.53.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k32iXlM+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 231DD606A31A;
-	Tue, 22 Dec 2026 10:35:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 231DD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tioan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tioan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 497FC606A31A;
+	Tue, 22 Dec 2026 10:38:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key, unprotected) header.d=tioan.org header.i=@tioan.org header.a=rsa-sha256 header.s=s202612 header.b=OUmPocQd
-DKIM-Signature: v=1; a=rsa-sha256; s=s202612; d=tioan.org; c=relaxed/relaxed; r=y;
-	h=Date:Message-ID:Subject:To:From; t=1797935687; bh=ohfAIzPJO/C3czPyQU8Ev50
-	1IJ7kuzR0dfdlVvg7760=; b=OUmPocQd2qYvzesIuCnkrkKbiCO4Do8vbVNYCuUum9fzz51AQB
-	5/p/bozQdb6M+7xX7JEhBi50KhDFiyAz+hPAH+QByLDcJ8PvEO4MLujJ4YEofTbj4k38EZrwfrN
-	rRx0mSFUldISZY7Ny88RThl9Xew5YSos89sXfQGErC5MpRXoztWeE2GlQJSn36PBIwnUOOIAjMR
-	vbG5ccwyxZDY2AaY8bBbOolHbcGciUik5dtPp+0iafZ/mJUUmDn2ZTvly4KUxwyqhACx03Ry488
-	H4LqnPADu7Xe6QGBEAifuTp64mU+oHAjKsnkKw28tJJPyatOOWwgQULgcc0RyvgM440p99/iQqL
-	QubTJ41nz0IGCk9k9SWIy0J2alo896XfdVlYzgL/MWQ12sExVA4WJ4nS6ZITE7qSuyA7cBn3KkQ
-	T8JgA97UtSuaALL1BUUEAyq/j72gxMhaK6IwOad89n1AMAikKGmnjF5G9ZaKM9p1poqNpo1P9Uq
-	s4iP86oWIB/E;
-From: "tioan" <mail@tioan.org>
-To: "Kyle Switch" <kyle.switch@motor-comm.com>, <andrew@lunn.ch>,
- <olteanv@gmail.com>, <davem@davemloft.net>, <edumazet@google.com>,
- <kuba@kernel.org>, <pabeni@redhat.com>, <mmyangfl@gmail.com>,
- <horms@kernel.org>, <linux@armlinux.org.uk>, <netdev@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Cc: <devicetree@vger.kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <david.laight.linux@gmail.com>, <ming.xu@motor-comm.com>,
- <xiaolin.xu@motor-comm.com>, <jianmin.wang@motor-comm.com>,
- <wei.zhang@gl-inet.com>, <sijia.huang@gl-inet.com>, <robh@kernel.org>,
- <willemb@google.com>
-Subject: Re: [PATCH v20 net-next 5/5] net: dsa: motorcomm: Add support for
- Motorcomm YT922x
-Message-ID: <mxykhjb1.e6e31a9c-3ffc-45fc-885e-2bd8e86bade4@tioan.org>
-In-Reply-To: <20261222071251.3430711-6-kyle.switch@motor-comm.com>
-References: <20261222071251.3430711-1-kyle.switch@motor-comm.com>
- <20261222071251.3430711-6-kyle.switch@motor-comm.com>
-Date: Tue, 22 Dec 2026 10:34:47 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k32iXlM+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56FAB1F000D9;
+	Tue, 22 Dec 2026 10:38:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797935900;
+	bh=4rq3KfSdDHXOuwxjvcswBiAJRxiPs1yGqlgvIP5RpJk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=k32iXlM+GkyzOE2V0laDxawGdE+4VcMsjHNgJXEvzE3Wdkg+iqL7vg//q198PFdW5
+	 IiQs9Fj5uzXfQin6AYh2vxe5UpsO8RZSUWtpR01YTaR+10I42O7RaxEPrMPplXZ35Z
+	 e41LrOr9rY7HutE+gU/cFeCMzvVDp8fU5zPMiNaa38Eu3bK9dv6D931bbnxR+Q3LI7
+	 VG42SyKhoqmipckkSWY54bpsATa+WIKaniXOuNUQ/IRWqbiuRCwoY9pnJoc8FxEpOA
+	 PQcYYvFqUkquO8ZTYAakeYQFFhM3y9emWCMJSSfG5FdXwVsATSH4zv8eBrp3sggNX4
+	 gbLUyQMayIU8w==
+Date: Tue, 22 Dec 2026 11:38:16 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Ajit Pandey <ajit.pandey@oss.qualcomm.com>, 
+	Imran Shaik <imran.shaik@oss.qualcomm.com>, Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, 
+	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 01/12] dt-bindings: clock: qcom: nord: Add Seca DPRX
+ support
+Message-ID: <20261222-coucal-of-regular-joviality-b1925b@quoll>
+References: <20261217-seca_clocks-v1-0-9ecfc2684fc9@oss.qualcomm.com>
+ <20261217-seca_clocks-v1-1-9ecfc2684fc9@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,34 +66,20 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261217-seca_clocks-v1-1-9ecfc2684fc9@oss.qualcomm.com>
 
-Hi Kyle,
+On Thu, Dec 17, 2026 at 09:26:03AM +0530, Taniya Das wrote:
+> Seca's Display Port Receiver (DPRX) clock controller is the same IP
+> block as the Qualcomm Nord DPRX: it shares the same register layout, the
+> same input clocks and power domain, and reuses the Nord DPRX
+> clock/reset identifier space. Rather than add a separate binding that
+> duplicates all of this, extend the Nord DPRX binding to also document the
+> "qcom,seca-dprxcc0" compatible.
 
-thanks for v20. I tested the MTU part on a GL-BE14000 (YT9224, CPU port
-on SerDes 1): I copied yt922x_dsa_port_change_mtu(), .port_max_mtu and
-the register defines from this patch into OpenWrt's YT922x driver
-(kernel 6.18.64). I did not test the rest of the series.
+So devices are compatible, on? Entire commit msg is clear about that.
 
-It works now:
-- no "nonfatal error" lines at boot any more
-- lan2-lan5 and sfp report maxmtu 9190
-- "ip link set lan2 mtu 1508" succeeds, and 1508 byte packets pass in
-  both directions without fragmentation
-- 2018, the largest MTU the conduit allows on this board, works as well:
-  3000 of 3000 pings between lan3 and another host
+Best regards,
+Krzysztof
 
-One remark: only the limit of the CPU port's own MAC is written. I read
-the registers back after each change (MTU 1500, 1508 and 2018):
-
-  JUMBO_CTRL 0x800, XGMAC0 0x17, XGMAC1 0x10, GMAC_GLOBAL 0x9000ddfc
-
-So JUMBO_CTRL and XGMAC1 are at 2048, while XGMAC0 (sfp) and the GMAC
-field (lan2-lan5) still have their reset value of 9216. That does no
-harm here, but the user ports depend on the reset value, or on what a
-boot loader left there. Writing the same frame size to JUMBO_CTRL, both
-XGMAC watchdog registers and the GMAC field would avoid that.
-
-Thanks,
-Mattheus
