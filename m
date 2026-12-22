@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965826;
-	b=ZquwI/RU5DxT2q1qWKehYwq28kdhuts39rpeR5JvKmDpABqJoh2huAIPTrRWckAbL646
-	 q/AN2hey7krigDMGmXuMXfP7ITCg71auOWI3DnyerNEF+nZg7AwkbG/XLUX5vO6iQAPUQ
-	 +JvYq7oAGbSEVYIrY2Cbm9HmgP+0u8vZABLOtmviVwZRxyrwxojikP8aQ+as+Igq/mRob
-	 Ry7m/VU1YV6BcSDwOi0lZ4BT5xyqOOzX18u99YVJDvgVednYbfrEF8mqieNu+ZX+iZCa7
-	 w9/dlada6ugccig9+4k3XJLU9hScjPB87nhLmEfQJ3EN/fnNk4Nzk6lIpq78JSwnNfg==
+	t=1797965931;
+	b=APJy+gAMMnEj7E84SIDemlbiC5UmQhVYsCO3Uf1BoGmkV40IUJ0hKIqG9fY6VWthHkVf
+	 9CdA+Gk4F7bzprYpsh0WlGhBEM41ODc0Fecju3TjG8dbArA60I7f1lk88HvmzHqDq8ZNz
+	 Mnej+YOdwR09jWfxGUFS7stX/pdQlKdaZR7UeA2MmizA+3HkO07XIsvbD6Xa0acEYhHNR
+	 ZF4R9kAohZGTDRpmGBf3Z9h+zy8bqeGmMq7OqHp+uc8J9vbrc4A4vgUx8oRlERdLkrmyr
+	 MmgVnd+eifcaqherlJxA2zqznLWdlbc559mLkS6GOqBJ3RGoq9fmbkKaQRAm5ueOJzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965826;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Y8TPmTSwIqAyr1u87fbCTjH7f1yAgrqpuDej/Fd8B7s=;
-	b=n8ObzToEwq6s0xwj+K50mXUGoWc4/1h68SYxWAfHffkjYAXgTbgEprdzXDaq7vzyDgfu
-	 LUj/ZuF83gFcMdQzXo8Z3CSU410oQ0mzhMDYa/Yg5nl5BLgduxKLYzokvxgBCZ+aOrul3
-	 xghmNjqUeUG3XGMKKYD8sXefHPYy4CPFQLsW881Bt53VQglZqOlqMRd0Hoeap+ZfkNGu2
-	 d223LYVRJ7iJ6lxN+iBNDiZF6DUqTl6gNAv8urJTb5p+xNRbDv5pnfvfNB7K/nXCbthBx
-	 zbkNsZD3ZgOOo5y0n+pou6CfEvLEM9rEyPlBPFWUzz7vmsXwFaK3svldpUHIjNTF34g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965931;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
+	bh=cn2i/VWAQyKzs8AbKAykUBc27Iwbix7hlD2F18W8nCA=;
+	b=hysVvgeRENeNMJY+mqBpKKKmSwMF3gN9/JpJEsAo+a9gDpP0oTH5i0ScywoZh/RaeaIL
+	 NIfBY0ksy24Sh5o8D9yBkgNGnXz2JqqqFEvpVoobaAFjFJ4s468BylosuXMsEjI5Sjvl9
+	 tIvJ6V/DJSmLnUTEPdqKaSQwsDx8lqRp29TuQo+qNZiikHWVSQyBhDyWJUA8AoAb0qxqz
+	 JoZWrA5BNB/2tVJ8EscTbNF8XWoQLPXd+SZT7VTJq8A8BqGjyslXswFTkCe045AnWUkVw
+	 A+yHBgUHOSbImXhBOnrwjQfgDa1/S9kfKfdYXozZ4gyrmJwrJY9IKJjQv53NEgxpVMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcGbMzH5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Td+nXxTj;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6FFE606A33D;
-	Tue, 22 Dec 2026 18:57:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2848F606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 18:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2848F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcGbMzH5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 308C91F000DC;
-	Tue, 22 Dec 2026 18:57:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797965826;
-	bh=Y8TPmTSwIqAyr1u87fbCTjH7f1yAgrqpuDej/Fd8B7s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YcGbMzH512+if6i27kwU5NVWeTUoY36P7sWqucLhMvX6uWNzAAGEMZ3cTBvvvc3S0
-	 Xk2fGKdN/+txWiD9WpwuH9nftl7kWukGYsAhje2kTIzcrSxcGGN4IusmqlKovrU3In
-	 8KM/K1Cf7b/3PYoIa0ltl+BfHJigNcCgZCChMVWfnuC+Vb2GrpDBr3YVyVmhanbUSi
-	 GgCh0I2iKI/BsQTgd3V4R4jDfF9IMDHglggXVkbEADANG+JRTQMppXSaySOSfc9Q09
-	 v78AqclZMx8CNa/Uf2Eafu/5MmzdBC7qGFWwNdAiw1bftpkOnFJLKrJ2N3/2Aj1tGy
-	 NvS9YLcePouOA==
-Message-ID: <sashiko-outbox-284857@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 2/3] arm64: dts: qcom: Add sm8250-oneplus-common.dtsi
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Frieder Hannenheim" <git@fhannenheim.net>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222-kebab_dts-v7-2-e4c102dfe4a9@fhannenheim.net>
-References: <20261222-kebab_dts-v7-0-e4c102dfe4a9@fhannenheim.net>
- <20261222-kebab_dts-v7-2-e4c102dfe4a9@fhannenheim.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Td+nXxTj
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5f9938cso645354c88.1
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 10:58:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797965930; x=1798570730; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cn2i/VWAQyKzs8AbKAykUBc27Iwbix7hlD2F18W8nCA=;
+        b=Td+nXxTjWMGLe0y5XC60iY+RJOHdXAXyUhsa6Crj5R9HXpj/ShjCRnqD7HT/tpSZGJ
+         d5/IPBt1kbjdKafOuxFiZXd+bBGlsAUSI+iv5xQSk1yZJEJU6k2rmsgiM9sh7AHDB+ZL
+         oVH3dliG3pGPMzQehr11wAFezgkG8wliI+ObJAzFb2cwZ0F/64GRY7SeMCcfpUej8+rb
+         wmk0aV6QSdqgAHDv/59UOSA2rTi+AojJO7GoeBACUpA7NkfcZJZadE47FbsPqJE6Qcz7
+         SKFaOoSNeuFAZuQv6ayqsMY4unGCenjGooJ9M80yxqkLf0598THI3krtvCuv/o4lDxSp
+         uILg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797965930; x=1798570730;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cn2i/VWAQyKzs8AbKAykUBc27Iwbix7hlD2F18W8nCA=;
+        b=HXeY7IzkuljsWloyo1ol05vT+hl2fVwv0WEsym6SU0GmsmjNVd+fWpyH0ELypqApXy
+         7wAiqsKYi8dI24axVYu97vcM0hjplNDE26ZN4IK9Xn7L/Ks3btOUxN2E9NLf/Bo5hn7j
+         0kJFS12BOyrADS+XTUy73jm56X55OYV/Ra2jgg+VEai0ZLMrHLlWnP4Ij8/iNCq2+QOr
+         WSSVbiuuwLlL0zUE8ewGmHYVsr538mihipsAKE/H/z9Koq++DrYMtjIIkdVHOyNI4O8u
+         IiaE+MWfkQoz1K93/OPVq9/SjqhBCitJTJmlfOKqAWxgBZzwjYzvM7w2glnfd/0nUKAr
+         N0Ig==
+X-Gm-Message-State: AB4q+uH4aMMYfS/QheyEMTJe7hExiF+qp7AgcBVToWUdEIe6nUgCH9BW
+	sghWqQY+PaTkLHAHOf073V2YdM+1NPmrvSHrS3noZVSL4uHBME0M+fA1
+X-Gm-Gg: AZFdTZdVpLxuXJLoowp6+HKkut5ijdScAyCU9GSaJffCtYuJ5EcgDNUjSw6U3fceeZh
+	e/GnV1ciyaJYdolQ/gE54WvZ9NfLqaGeSgBntILCcvNLyNp9wQWijbOdJVa+Y8F1dZKD1RYkKdW
+	RMPDiXUw7GIYxc4t00/PrXsDpPH6UiN4Xsm2NDl6TkwBgdCvRziRBh0n3sDynrZpKwgy5GbvKMk
+	MRNVw4XtyE7Sg7VZ1YlkbOdwj8nqqNdrRvoNSp9E6wJCpyWta2jzMH5heVyUgrq7a88LyFmGEND
+	pJlPrs8Ddq4l8c03nOIiUTaazDuKjASOEMyVNl4D3yS6hiotipTTxFp+Kr3ytRNDGZHie3HoHPP
+	MP771fdTtlmJPg7mfm66d2vm5uuEJFdiZMxyhMUqBsgteRHCpyEVGViYLkA4croxqp2/247RaLh
+	i1BPx9YhA1wCdZP2qSbKYx+CiGPfB34EI7Gfq1abBM599ltcvHKT/oulXdAgz6oUZUndcpUO7Mn
+	AoparRXTqhqTm7Yl+kICXDznAfBC7ftURbnYZTZ6Y3U4QtY63+Cjkw6+5KlyudhJ53iKO2TZyLn
+	fmN9JJ+SafYUhhrVKobxaVjXUrxKecCE/JMwJdmJumPQy9rOg8Wm3nOszrgEhdFR6ZEqgCbHWf6
+	YZc1lS1S2
+X-Received: by 2002:a05:701b:4518:10b0:1b7:7922:68b8 with SMTP id a92af1059eb24-1c9b5de42edmr2688560c88.5.1797965930042;
+        Tue, 22 Dec 2026 10:58:50 -0800 (PST)
+Received: from silicon.doe.home ([197.250.83.30])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm33892034c88.9.2026.12.22.10.58.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 10:58:49 -0800 (PST)
+From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com,
+ lee@kernel.org, Ulf Hansson <ulfh@kernel.org>
+Subject:
+ Re: [PATCH v2 3/6] pmdomain: zte: Add a zx297520v3 power domain driver
+Date: Tue, 22 Dec 2026 21:58:34 +0300
+Message-ID: <IN3scuC5RH2QPvucIgh6UQ@gmail.com>
+In-Reply-To: <sashiko-outbox-283386@kernel.org>
+References:
+ <20261222-zx29usb-v2-0-24b72874c3e5@gmail.com>
+ <20261222-zx29usb-v2-3-24b72874c3e5@gmail.com>
+ <sashiko-outbox-283386@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,74 +101,92 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 18:57:05 +0000
+Content-Type: multipart/signed; boundary="nextPartZU39k-pNRc-TbPaq6fIheQ";
+ micalg="pgp-sha256"; protocol="application/pgp-signature"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] arm64: dts: qcom: use generic regulator-* names for fixed
-  regulators
-- [Low] arm64: dts: qcom: unused serial1 alias and SPI4 pinctrl
-  overrides
---
+--nextPartZU39k-pNRc-TbPaq6fIheQ
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
+From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Subject:
+ Re: [PATCH v2 3/6] pmdomain: zte: Add a zx297520v3 power domain driver
+Date: Tue, 22 Dec 2026 21:58:34 +0300
+Message-ID: <IN3scuC5RH2QPvucIgh6UQ@gmail.com>
+In-Reply-To: <sashiko-outbox-283386@kernel.org>
+MIME-Version: 1.0
 
-commit 4f4c8d4da3059b1b4d31c871a5e3a1d1407c6b41
-Author: Frieder Hannenheim <git@fhannenheim.net>
+Am Dienstag, 22. Dezember 2026, 01:11:02 Ostafrikanische Zeit schrieb sashiko-
+bot@kernel.org:
 
-arm64: dts: qcom: Add sm8250-oneplus-common.dtsi
+> [Severity: Low]
+> Is the dev field in struct zx29_pm_domain needed?  zx29_pd_probe() assigns
+> it, but nothing reads it because zx29_pd_on() and zx29_pd_off() log through
+> &domain->dev instead.
 
-This commit adds the common devicetree include file for OnePlus devices
-based on the Qualcomm SM8250 SoC, defining shared reserved memory
-regions, regulators, keys, UFS, and QUP nodes.
+Ack, I forgot to remove that when I removed the custom devlink
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm8250-oneplus-common.dtsi b/arch/a=
-rm64/boot/dts/qcom/sm8250-oneplus-common.dtsi
-> new file mode 100644
-> index 0000000000000..48d53f612709d
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/sm8250-oneplus-common.dtsi
-> @@ -0,0 +1,515 @@
+> [Severity: High]
+> Can unbinding the driver or unloading the module while a consumer is
+> attached cause a use-after-free on zx29_pd?
 
-[ ... ]
+As mentioned in the patch node, this is a known problem pending a fix in the 
+mfd core.
 
-> +	aliases {
-> +		serial0 =3D &uart12;
-> +		serial1 =3D &uart6;
-> +	};
+If I temporarily let this pmdomain driver bind to the zte,zx297520v3-socsys 
+compatible directly until the Ethernet-related reset driver is added, the 
+issue goes away for now. It will come back again when I add a reset driver (or 
+anything else in the grab bag of registers that socsys is).
 
-[Severity: Low]
-Is the serial1 alias needed here when uart6 remains disabled across the
-series?
+> [Severity: Medium]
+> Can registering the provider on dev->parent->of_node without
+> GENPD_FLAG_NO_STAY_ON leave genpd->stay_on permanently true?
+> 
+> When this driver loads as a module after zx297520v3_crm has bound to socsys,
+> socsys had no sync_state callback at probe time, so state_synced was never
+> created and sync_state was never queued.  of_genpd_add_provider_onecell()
+> only writes dev->driver->sync_state via dev_set_drv_sync_state().
+> 
+> If the domain was powered on at probe time and no consumer of socsys probes
+> afterward, of_genpd_sync_state() never runs and genpd_power_off() keeps
+> returning early because genpd->stay_on stays true.  The same happens after a
+> child unbind and rebind once socsys has already synced state.
+> 
+> In addition, dev_set_drv_sync_state() performs an unlocked write to
+> zx297520v3_crm.driver.sync_state, which is shared across sibling CRM
+> instances.  Setting GENPD_FLAG_NO_STAY_ON or handling sync_state in the
+> parent MFD driver would avoid sticking stay_on.
+To be honest I don't fully understand what Sashiko is saying here. It seems 
+that with some probe orders, power domains will remain enabled even if no 
+consumer gets activated.
 
-Similarly, the &qup_spi4_cs_gpio and &qup_spi4_data_clk pinctrl overrides
-later in this file have no consumers because spi4 remains disabled.  Both
-could be dropped until uart6 and spi4 are enabled.
+The GENPD_FLAG_NO_STAY_ON description doesn't sound like I want the flag, 
+although I can't think of anything that would break either.
 
-[ ... ]
+--nextPartZU39k-pNRc-TbPaq6fIheQ
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
 
-> +	vph_pwr: vph-pwr-regulator {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "vph_pwr";
-> +		regulator-min-microvolt =3D <3700000>;
-> +		regulator-max-microvolt =3D <3700000>;
-> +		regulator-always-on;
-> +	};
-> +
-> +	vreg_s4a_1p8: vreg-s4a-1p8 {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "vreg_s4a_1p8";
-> +		regulator-min-microvolt =3D <1800000>;
-> +		regulator-max-microvolt =3D <1800000>;
-> +		regulator-allow-set-load;
-> +		regulator-always-on;
-> +	};
+-----BEGIN PGP SIGNATURE-----
 
-[Severity: Low]
-Should these fixed regulator nodes use generic regulator-* names, such as
-regulator-vph-pwr and regulator-s4a-1p8?
+iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsqyFobFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMywyAAoJED0TvMhUTxoi/jIQAI94JDlgGmpvqTa6FR/w
+pjfSJ8yO+IC7AZF34ZN3L8PxigGHbOLz0dNTLUPk7ryBeNiC8awBcPY7StEL+QQk
+ND2Yxw/DjAnhk0Uix1fLg1sDro8mhIsSAvC0zUT47e0xRsy+AiDUIIvyAE8FJEF9
+Fv6rWaavEYSi3JuZdC44ZZUrWaw8xGo1DVdV4hknYV16Mo5EpfZC0SeKxERmzQ6I
+cRIUqOzIOznsaCyxokfq+sL8IODW9ImyDEedYVQaDpeAi1+PIzPo2Uao4SmOipmp
+aoT7j5Y+t3iXW75PUHh10DViRdHvYft9mWHSgypNY1Swe1EBY/9V3W6B810Mu82r
+CDpHOhK3zUdqqQg6Xc/2+bfG3cHpuR19Lf95GF0OxqrknDWpxyQqNvWeER4g9ISt
+ykFvVCL0k87CoscAB/Kk9k+rAN5ESax3vg14kyEjoyk60wFtKKr5EegELOJXwAbR
+y2o9boX2d7UxX7a3vAFWLGXrnMcXY9jtxURBkB7B39Imcij/5oMGZ65tOSFx1ayF
+LB5A4SFHYhLUd2IsI0HC3Yz7Hu9l764XZ8+RiVlR/TKz20X4TXfi/F8lSWbK2JSa
+hABGVsQOUtVSsI9UhUUDCUa3hOUIdr9wM8JBRnDopiPr5RFLpPnm/eN8ItGKNKWt
+JnOPZ3mMYN6oLI59ANv8ytHk
+=0dMM
+-----END PGP SIGNATURE-----
 
-Documentation/devicetree/bindings/regulator/fixed-regulator.yaml marks
-any node name not matching the regulator-* pattern as deprecated.
+--nextPartZU39k-pNRc-TbPaq6fIheQ--
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-kebab_dts-=
-v7-0-e4c102dfe4a9@fhannenheim.net?part=3D2
+
+
