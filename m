@@ -1,53 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938638;
-	b=HOPvvpika9vuD6zIHJSAfaZr+7MnI87MJqoOq+sG10ejr3Y1vquWcE+aHVAQzxsI+2sH
-	 iMCXkNbL1szllPO6Z6NScFmKyJVkHbBZuMtWKz3bc4sV4ZUL7l3wvfoAuvtN3ZjOA91Iw
-	 T3XqDPNr5lb2PGZI6Ffl+97XEsJThBIGMMS5xszjjM7XLy4xuBSIzh6tpFVjfCKHax9BP
-	 y9lvCimbZdzo79bfMc2G0vEbtjg1HSK1NVTyUxAJZk8VYIBoXaYc+MrFtoG8OvvlID6sc
-	 v27WoTJPbTe2HC+VgCkkHAKjgro8GbyhGfyEiyydMJdNvD6Lody9OaJFslaPY8qzHyw==
+	t=1797938672;
+	b=PX+I1v666Z6eCpXxZ2gIh5RpUByX9Q7E+JRhuQD+suBTyJlb6xZpgvvOvrxr0JLwyd6o
+	 Tk+yJDJ2uL2yGa5X4jeY+b9sGKM9XoD2UZAL9ecEIkU3zJsyxQ9r3MWWVF+EFpiARBQSb
+	 j7oWhfQ/m2iaIQT/nkXLocvqtqQt8utYvf/eInWzUnsNX4nKdJjArs39hpx352euuT2rp
+	 fqmNBv8sM74Krj+Ym0xvu9eUbR79nB9QtrVHSVRSFLtFf482GQVxPN1Om6EwV+Ld73lEQ
+	 iqvHkW2j+GgMtvW7xbCfgVAkw6eReBKZEv8umfo2VBh0BQqU4zmeDxixNS2rWOm7VNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938672;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jEnhqZCbaZbM1gLfvgPjLVYZPqlS+ClbwD4krlaR+tM=;
-	b=PdEx76WJKA3vnnnhN3Z/0msum+fF6Ku590W6K1qd729FMlkyQNU/zj1HuFw7eXMyLapF
-	 dytzSj72AWGsdjJN2YT+GaWxot2bB69aq043KO4rTMEllkAySszbjRLCGKSUkyy9cMO0C
-	 X6OrMlMD1f+UnR4RBzYitm2or5QoMmhroYh89JOo5lkpjiyzM3KEsk7II+bhirLPZB0Fc
-	 v+gVC8s1ZvYFecKy0n4RRmtHGLGW7FbXJn7VW4jbDgRGqabUybvMQjTzG4I+g+KwhJieP
-	 pW15obruZqbDLmDD5O/5Okc2AEJYrELFqef4PnVOc0TyeQprUWfa77Mijy3g7bCueiw==
+	bh=0VKhXA/EsrUl5ntR67p56UjArLcHgAZTfec7vRNdLvw=;
+	b=CJhskwV544cYtMhO2SwzgKli+9DYjS9tCkVik3MhzpYeROg/LBJyI9X0794j2Jn40DMz
+	 29wMw3bqYIanBPRwgXR4l26QF/Qs8suuoYDNmkOdoCinrTtpUXpkh5218aWQYvNBRFL92
+	 Af03ABBotm9Po6qc8bqXYWxiqDhKShAeCR1ielYGx+6R2h1Dbcq+XS4xatc1VrvyKLf3a
+	 s3zz9wZXN3K2QyYOebaXGEjZ6JQnB/2Bpic008YC1Y3HlwTYEvjIsylbeTXNnpOw8p5rm
+	 fDsa1wyZatLXyVWMUGXz36LmkfB225bhoegkruo+blzafQzWEyfFFTXV0vH25DXmRlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahBfrMqR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PD+6agvU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D96D8606A337;
-	Tue, 22 Dec 2026 11:23:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B25606A31A;
+	Tue, 22 Dec 2026 11:24:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahBfrMqR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1E491F000D9;
-	Tue, 22 Dec 2026 11:23:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PD+6agvU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD2E91F000D9;
+	Tue, 22 Dec 2026 11:24:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797938638;
-	bh=jEnhqZCbaZbM1gLfvgPjLVYZPqlS+ClbwD4krlaR+tM=;
+	s=k20260515; t=1797938671;
+	bh=0VKhXA/EsrUl5ntR67p56UjArLcHgAZTfec7vRNdLvw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ahBfrMqRjADYUFR67O/sky86qZ0ncoylmWMVIZMNorXp0ZdXepyzrm429whG4DoHS
-	 2FB5/WjAgpQ9us0TFMBi4iutN+HYTH2CsIg8sf0je8nPHqI/qeh/SlZHxqLcQXx5N8
-	 TdXL/Eye36g6YOJ+qpO75jabRkmRn9ZXWunL97WrBXMEBxE6y1dg0MO31vlzFB3zO1
-	 5r2cH63cHZwdNgPaL4ghYMWUTzUsc0rSVZz+A5DBVI1oz93OSgaRG5W/UntSUykUlQ
-	 5xnAWRYv6THcvl7KrFIQ+UNeCijIckFaxxz29KwIGS2+hjxn0NTQKfiOFhmDMisgrO
-	 KESYAFkcQuphg==
-Date: Tue, 22 Dec 2026 12:23:55 +0100
+	b=PD+6agvUUUIRqVQzifT/VoiIMNzZmiuVUrVA7zmnIeEJA3KKIvyypTOsKJ5ft4Au8
+	 Yl6OWjqNgtKoNTNDU7mzCT/Ye5OnFGsFLUSiFtm+si2uCXEhZairwAVNwm18+ur1YJ
+	 X3u0GosrP9gOoqUOshwONPP5K+hJ1ikG/dhpVaNmNEK3+P1eO13b0iNupqMBwx++Mt
+	 82lRFR6JYuKjlSUDRJp5AEJNp5a0rzVd9rnPBUckoxLCXlkWG63Vj7mmDj957SbhPP
+	 r33MerRcZCAHF/w54/Db5gPM/FixYEAvSYBptc8UKmKVfll5pJ1eCopqdF6MRZJflZ
+	 gzXQUx5OgCQlw==
+Date: Tue, 22 Dec 2026 12:24:28 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Shenghao Ding <shenghao-ding@ti.com>
-Cc: 13916275206@139.com, lgirdwood@gmail.com, devicetree@vger.kernel.org, 
-	baojun.xu@ti.com, krzk+dt@kernel.org, broonie@kernel.org, k-lu@ti.com, 
-	conor+dt@kernel.org, robh@kernel.org, linux-sound@vger.kernel.org
-Subject: Re: [PATCH v1] ASoC: dt-bindings: ti,tas2781: TAS2573 product link
-Message-ID: <20261222-curvy-lyrebird-of-management-8ccdda@quoll>
-References: <20261218232048.1318-1-shenghao-ding@ti.com>
+To: Mayank Raut <msingh2127@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jianxin Pan <jianxin.pan@amlogic.com>, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: power: amlogic,meson-sec-pwrc: Add SC2
+Message-ID: <20261222-tuscan-axolotl-of-radiance-acfdd6@quoll>
+References: <20261219-sc2-pmdomain-v1-0-2f7aaddbde47@gmail.com>
+ <20261219-sc2-pmdomain-v1-1-2f7aaddbde47@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,25 +64,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261218232048.1318-1-shenghao-ding@ti.com>
+In-Reply-To: <20261219-sc2-pmdomain-v1-1-2f7aaddbde47@gmail.com>
 
-
-On Sat, 19 Dec 2026 07:20:48 +0800, Shenghao Ding wrote:
-> Add the TAS2573 product page to the list of device links in the
-> tas2781 binding description, so the documented family covers
-> TAS2573 as well.
+On Sat, Dec 19, 2026 at 11:05:34AM +0000, Mayank Raut wrote:
+> Add the compatible and the power domain indices for the secure power
+> controller of the Amlogic SC2 (S905X4) SoC. The indices are the domain
+> numbers used by the SC2 firmware.
 > 
-> Signed-off-by: Shenghao Ding <shenghao-ding@ti.com>
+> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
 > ---
->  Documentation/devicetree/bindings/sound/ti,tas2781.yaml | 1 +
->  1 file changed, 1 insertion(+)
+>  .../bindings/power/amlogic,meson-sec-pwrc.yaml      |  1 +
+>  include/dt-bindings/power/amlogic,sc2-pwrc.h        | 21 +++++++++++++++++++++
+>  2 files changed, 22 insertions(+)
 > 
+> diff --git a/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml b/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml
+> index e608a0c75961..a289dbf68034 100644
+> --- a/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml
+> +++ b/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml
+> @@ -20,6 +20,7 @@ properties:
+>      enum:
+>        - amlogic,meson-a1-pwrc
+>        - amlogic,meson-s4-pwrc
+> +      - amlogic,meson-sc2-pwrc
+>        - amlogic,a4-pwrc
+>        - amlogic,a5-pwrc
+>        - amlogic,a9-pwrc
+> diff --git a/include/dt-bindings/power/amlogic,sc2-pwrc.h b/include/dt-bindings/power/amlogic,sc2-pwrc.h
+> new file mode 100644
+> index 000000000000..b95e0b83f63c
+> --- /dev/null
+> +++ b/include/dt-bindings/power/amlogic,sc2-pwrc.h
+> @@ -0,0 +1,21 @@
+> +/* SPDX-License-Identifier: (GPL-2.0+ OR MIT) */
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Odd license. This should be the same as in binding.
+
 
 Best regards,
 Krzysztof
-
-
-
 
