@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797937000;
-	b=D6Zs0lRSDWyPFYLHkwwzucr0pWiQYjI87e2gc0XruvaKMVJcF77ywvT3iHg/eSfM9V+U
-	 LzByU/qxuCl6LMegvUC06fNJ1mZfcd/nasGckfSK/dH8FHOhjeU00sHnRmIaIDj93uHoZ
-	 /gRlOopmJb2SMCe63UxSsy/3Jg3k56D7dJ5UT1xmp7dX0WtlIq/suzJN8Al9Xnkugzdx/
-	 JMR55+CTYUIizIQeXncVsAPagt80tCQkjAKl0nRbxwYQmqnZyuTXz2QuWOpLnIHfB9Alf
-	 8r9CJ9HiRQovbTeVn7qaUBFXZWuWI4350WXfJvdHbrIVyh7IxMlvim0Tc+QeKA2viLA==
+	b=VF3GHS7huuE8TJ7g6tgEVP8bAsAk+qALyql3MrxV0tIQjLuWWUy6lrUeqDNMv6UowAzu
+	 iAVajJ4S6i9AZu1KTcvmcpc+h6m0BhZPJQprem0IjfVxPhOf9CaJ0rPCiPSvJiSjaDsV8
+	 Sh5eawKZxg1RdXBAuiFq4Id70gwkPRZ2aN6urSkzzPWyVWc0CJ4BwvrqFNd57ULn0VM49
+	 G9lgl59WAO0G2cNVqSUWpC9nnN1K3gSlZF3PIWDLgu6W1boG6VyxZfs4Xa/7J/olXvkcs
+	 cledHwMk6ajPfGhVO3AMp9uADBJpDYjVXMyUPaz/qtKSF2hNWJd14n9aOIxlocdAd7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797937000;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=s5ZL614wrOeRyMVxKWOEkXbo5+LSxRscBW6XinzJMNY=;
-	b=YgGFh56lqXE2w3YMfDkGQv9c2MB8X+QzpPYiNvzIjgLwWeNdhMP0zYfVRzKdjdanr5cf
-	 PxBytP37AGqQC0FxphU3MTTWOdyowpSUl4GXtrFmgmXrg0RWD3ZLPRTCd6cH3ll+S05V/
-	 HfCAmQIZlcT7rMIqnlhsNm5SirvyW87eGzKaTmxIOXUeG66rgGXPtxHba607hi9l4dgQ6
-	 30O9a6Zd+lBvA7HJnHAaYTgheP7sQ/ZzD3sbV5EAFri70OXFCTvzaZdRsHDHbHfMw9SQU
-	 NcL6KvWk/7dW+6Ts/TQZPH2+laRrAprkAwgQ5dxwWm1K6iT69+H534Fpl2xFA+2rNcA==
+	bh=QSBHfHsp4iL8Tx3GJ+30TipKNdXyGSoG/RyKqDGifhE=;
+	b=t7Hkcz9LOWk4eLLTQo4epIynzUrYR9lIzR9PXp5g/Ovf6pRtaPVD2iSX7uVcVIVelgvL
+	 FXnzUQjwy9MhG4Ma7w90Q5/+LVUd3PN+YY4dWnhevFFKnz3Wj7zMApXnmAstrMB23aIvr
+	 IretT2tvic6woR8tJftMMW135nlJmsTvVdJx9oVxzTpwSHzNzaeSI0UzHE7WOqjxJSiy2
+	 GcU9inpTfQKb8s0OU7RIDtqvxTIDWMNJ57PfDbKTWhlxohIyCU1s4Qat6r2I6I/mPWJKT
+	 vp5JHnM5Td93KrRYHGRcgBZaFYI2LRPk0rvgfKp61UUnv7ZXFanYdydPPINAfJ+iEHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axEjYFKP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hl6UGycc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983F6606A691;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42438606A31A;
 	Tue, 22 Dec 2026 10:56:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axEjYFKP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAEEB1F000E8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hl6UGycc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E5E81F000DA;
 	Tue, 22 Dec 2026 10:56:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797937000;
-	bh=s5ZL614wrOeRyMVxKWOEkXbo5+LSxRscBW6XinzJMNY=;
+	bh=QSBHfHsp4iL8Tx3GJ+30TipKNdXyGSoG/RyKqDGifhE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=axEjYFKP8ogJZOtcij9he6l60HVKNOyOVeoWA3ie9PJjz0EUVEPk0wnxZIl2RoWwi
-	 aJcgmX8MluSOLrMm7K7boRfs7E1lRU3NDJTfg1/ic4PSSayd+LQeDSCmvkRO2p/CcR
-	 r7QNFyjrs4gZs2WKNcsCEn99FlAikQCsHzLSypRipsbMzIWpLhL3Cgbx39PJTW7mrn
-	 QBEsSEdsz75wXXCKDGzwkotorDjMBy21q1ucR4zYOFCe1wymrYsJEkTUnY1WEanG+T
-	 mUTMxSAXeaPRb1SSKvHxqhcPDnyV21fYRWukx2c0zoL89oJkERSuKepiVRZxEpSEAk
-	 6RZQs+cSDGsrw==
-Date: Tue, 22 Dec 2026 11:56:38 +0100
+	b=hl6UGyccnm+GnQ0YaEM3UKfvDkpvYoJe5Rxp78NdU4HOHZaLusNg/pHPvy16J0zho
+	 03Nfq1oafoEhyuq2nWRYeC/Oy1uKU/rqafaO+/g7UPPc0+r80s9hU07TEhLSBDofFW
+	 B9aOpO+UMCIbZvy0Ih/IKTQ5iw1qEnS5V7FgABzSRFg5lEaJZ8ezaig0bYT74hIh0A
+	 F/iLl1yVngcC+6S/D/Dmk63eizxmYVVbp/nIPg9b0k1HbdJM69M7pJbh8+ceDaoOvR
+	 gX8LYgfQgBD2p18uc+ub7//ezwM5I0wo1KqgOZOkQpWPFznlAPRU1U22l00pgvk+EY
+	 PTt6ZYvWHtg0w==
+Date: Tue, 22 Dec 2026 11:56:37 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Luca Weiss <luca.weiss@fairphone.com>
-Cc: Dmitry Baryshkov <lumag@kernel.org>, 
-	Maxime Ripard <mripard@kernel.org>, phone-devel@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Robert Foss <rfoss@kernel.org>, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
-	Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Lee Jones <lee@kernel.org>, linux-kernel@vger.kernel.org, 
-	David Airlie <airlied@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Simona Vetter <simona@ffwll.ch>, Abel Vesa <abelvesa@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, ~postmarketos/upstreaming@lists.sr.ht, 
-	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	Bjorn Andersson <andersson@kernel.org>
-Subject: Re: [PATCH 3/8] dt-bindings: vendor-prefixes: Add Pixelworks
-Message-ID: <20261222-resilient-pudu-of-prowess-9461b4@quoll>
-References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
- <20261218-px8618-v1-3-ec6569ea3b1c@fairphone.com>
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, Lee Jones <lee@kernel.org>, 
+	Matthias Brugger <mbrugger@suse.com>, linux-mediatek@lists.infradead.org, 
+	Conor Dooley <conor+dt@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-pm@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Subject: Re: [PATCH 2/3] dt-bindings: power: mediatek,power-controller: add
+ mt6768
+Message-ID: <20261222-silent-coyote-of-chaos-fb3678@quoll>
+References: <20261216-6768-pd-v1-0-290fc3556bfb@protonmail.com>
+ <20261216-6768-pd-v1-2-290fc3556bfb@protonmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,19 +65,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261218-px8618-v1-3-ec6569ea3b1c@fairphone.com>
+In-Reply-To: <20261216-6768-pd-v1-2-290fc3556bfb@protonmail.com>
 
 
-On Fri, 18 Dec 2026 17:39:41 +0100, Luca Weiss wrote:
-> Add Pixelworks, Inc. to the vendor prefixes.
+On Wed, 16 Dec 2026 22:31:13 +0200, Roman Vivchar wrote:
+> Add compatible string and binding header for mt6768 power domains.
 > 
-> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+> While here, convert mt8183 to explicit schema with INFRACFG and
+> SMI_COMMON access-controllers order and group with mt6768.
+> 
+> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
 > ---
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  1 file changed, 2 insertions(+)
+>  .../bindings/power/mediatek,power-controller.yaml      | 16 +++++++++++++++-
+>  .../power/mediatek,mt6768-power-controller.h           | 18 ++++++++++++++++++
+>  2 files changed, 33 insertions(+), 1 deletion(-)
 > 
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
