@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797948367;
-	b=2IAoP7MF3A10y+FEG3Nft6qGL5Mzb37vlBYKR6luPoSVu80HgSNoOIpu3YAgBVl8srSS
-	 EhZ3AuhqbJe1cYlyAxV4Ow9TuhobVubf5uYVHgxnt/66NAkzO17lGU3o4LRmbkcNneoMV
-	 MbElJys1BoY0hKAqf/8H0X35UD6OrhqEvHv/qTHRDJaD3bSJvnSDKMDJn+vRY4dAZHTyE
-	 mHhCjBoTUlMfovr1U5isRcBGvPALBViZjCXiS3jDff5W+bOj7kfHLq2sTHviVnUKeRzJF
-	 daQXzNfJuljygMqbRnQN4O+2m+PYDT7ZzzK2UwXO+SMkG6FXSOlOE79aPiUfgFABHSQ==
+	t=1797948368;
+	b=Fd3rjrIbjVcl7PjrZRms0w1ZrzBpHas2IJ4wDg+5US81JRCasuzLnVdS6vdKGGpBbE1j
+	 vFBQjTpqIKjJGaJ9kr62gvmKYu6V+nqqPh7d8rZc9pKI9kKho0+7nH6S6aqdqBirM/GJk
+	 M1FQXTn/7vx+dJV8IPZLq1jr2ZFrlpwvxfkhJuPqzMAuV8AMjJkONQr8/m835PBBbFsYx
+	 C8bzZYxszgmvrvVHBpwMIlk2GLqJA7FRmN/+rT23GsOZMnmHviQTC1n7DZcwLZ2DDFmdm
+	 aPvA7tys3TybzBDGSr2eGt3satJ/LFfdbFD4dF/o8kShnfiyDUmxLu0doTpQvW8MwCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797948367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948368;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-MIME-Autoconverted:
-	 Content-Type;
-	bh=+SA5V0GMRlC1Vjh5lw5+xdBiaQhFx0y1dAe25tCIXXM=;
-	b=gG91MBx4gRC0/c8Gy1NkxIh1eS/BEic2+cPSqLOCkGpbT8eHOPzCBrh/c6FmavBMev5r
-	 TK6TK0dG3jEVr8HJpU0x4eIht51lFBuKu3K/IUdSRmD0CHoX+9edIXH6O4T8stStnrfMj
-	 PxoP/pfUZMJ3QaK0Lnqr8IIhVm/2vQVTsftkOF5O6cx8xQbzKAtkqraooym4F6S0PXTgP
-	 8xIASBmJ+GDThuGa2zzs3rcU/2AQKaSwXXxZMnmJaQEN5uY1cMQ3LXVXuUrYa1zEbTgUS
-	 2cjM9iDSp+i4sAxZbGuYgDWFO41gM/K8I1TS7LnEj9EaXztBH3TjzFblIjq04OUoYkw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-MIME-Autoconverted:Content-Type;
+	bh=EKeHiCLONua02SZDhhKdahYmxlnzTg6yCXNYrird9Hk=;
+	b=thwYsQBWHpSxPj9DbsJUysl3eyG09R8WP7fyAPBFs5fqbW40unI8CCEj0VuoyhwfbAH0
+	 ZQzNqakUPPwVoHBAFt7U6Yc2pl+fzOWQt232RhNyteX3/woW+ljaq/+AhcGDQPc0bFdYa
+	 jlDSRbOYX999gb7uLoEgb25iMBTYraMt0E6D2iDM0ZG1l4MXRKfmfUogT+JAaKoDZpvW5
+	 Sjv+Opj4XRG3mGUlsfZ8LNwgoszfP88OjgfuTCM7yyFJLbBzvjS7vtWPTytzA44TAJIrE
+	 CzfEzP7RRYFixtzp113qwB4Egvr9pHY23Z2N8KKaYc341csoa1kS2Yp9CKCxIM7NHnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=jakkapong.dev;
 	spf=fail smtp.mailfrom=jakkapong.dev;
-	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=gZ4H3+vg;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=T+Lh+M8O;
+	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=YwOJlldJ;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=o5Yvr5IM;
 	arc=none smtp.remote-ip=34.202.193.197
 Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8001A606A31A
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 14:06:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8001A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40682606A337
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 14:06:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40682606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=gZ4H3+vg;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=T+Lh+M8O
-DKIM-Signature: a=rsa-sha256; b=gZ4H3+vgHN+GI7RJ5CC7mKt5XU6w+RdzSf+8+XNHk3V/WO73JYkFTqujGnhpn/9qwyJ7WXFqs9s74TpmP5V7Zv350B4vY2TAC/gP/gkpE4GVVz1xxpEA4yhiPEriM6Vd2lZhqVzHkWpIUI2cEKtr8t+i8NXmzwNWltuDHFeY6gm/WbbYDYFsOsBsAvMUDbm7XmAETJNZNsxncWXh6Q5JxdEQ28IqNMRXoaASXpt4i4nSkyTsIPmvSyUTMIldDWlNHqrwRW9lACLhXwn7c/DZPx4VqlNTZ6Il62G7tZEdkEYa9DiZJ5OqwjI+wHKK/Ik1pldS+sFW7MvxlWlo1WZe/w==; s=purelymail3; d=jakkapong.dev; v=1; bh=vGEMY/rBvXoHwRfNdV8objInPuK7pYq1taHAqFPM1JU=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=T+Lh+M8OHuc1EF4yZjMPuV8x6fDv7vsrJo1oLfwsMaHddieorQ1MV624+chM2CDifuWM5hFluRfedOIo42a3+8qY9DChrFckOA0i2aldC+hCvKbhnPA84tT3wQKr1P+e3/Y5Ho7dLmUDwwe7hugFxk32s6CVj6lzLOtuuGZFt2KpX1QX2mRZ/KaowtEX8T6kd0HGgZhqxEixF3HiZ0hw3bX396tMcqFBCHLarRW5juiSMUYKXlAE5p93yNKmvAtGqyRW2SbLu27Gdy6Cdzt/FTBfII03tBedICSINDuQxXVny0C0zE+S1KLsZC0oVxg0jWn8hbs0jBxNbMiVIMRkuA==; s=purelymail3; d=purelymail.com; v=1; bh=vGEMY/rBvXoHwRfNdV8objInPuK7pYq1taHAqFPM1JU=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=YwOJlldJ;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=o5Yvr5IM
+DKIM-Signature: a=rsa-sha256; b=YwOJlldJt85VdeWYEWfPFUyIhcyaPERG9km78w53OD7BM+eb5GRm/lG30jDf4ccSbTcQkcqsI3xNwl3uXbsBlBq1eWMdZe6K4+EmT6FxqhG6xf5gFRCyJx+MqCHj1Wq9FtavH58sOCdiWuGG9qdR3pftPxwOiLCgUMUFNgN5Knpl0f1WZGogLZ5zvYQyDblTUqABfeMqU5mTbdKhuUfYl+Z5fOROU35dRv+kfz95PYjeJjNpZ/4A9Q44vSAALbb4ltfjr0yoIT6yxJ8lH17Q2ULFxbkhP8++4zAP4aieCBu9TuM/itt98EGbd1enjUMhMBovvIX37A2HH9azgOllWw==; s=purelymail3; d=jakkapong.dev; v=1; bh=d2vRvvbU/x/vLVNzCiUw4wIa6gk06nKaksOjwSFYm/Q=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=o5Yvr5IMN0PKameUHK2Q3LRH7cL0ocs04JjZV1ug1m4mwVOPfzQm+eqZZmWYqmOsCfanjsfrVqDQ4ZdD0dP9kvVjVpz1sr1RxQF7GjFN3zTnz34FnmxLk8mOqiVkE+7f2fZhwu2dJsHuyLQz+qYr5kEmk2TUHd75qi0jUdgMvoNv72hOKNqfdGwFKAa4zmCYVRmqNCQdt7+NOw0xIiDcpLujKI9PYOIi9npRAUinDK3oMfz0ikPonWlRzrLhgkkvBhrLQXelbV2BPIQ4R3yCTxjgdhW0cKqM/Uew8TJG+tg7n2DHDKjchOMXH4Msjc9S4dcW782OtnipqJLIY0KTaA==; s=purelymail3; d=purelymail.com; v=1; bh=d2vRvvbU/x/vLVNzCiUw4wIa6gk06nKaksOjwSFYm/Q=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
 Feedback-ID: 1845159:69071:null:purelymail
 X-Pm-Original-To: devicetree@vger.kernel.org
 Authentication-Results: purelymail.com; auth=pass
 Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1372837456;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Tue, 22 Dec 2026 14:05:39 +0000 (UTC)
+          Tue, 22 Dec 2026 14:05:46 +0000 (UTC)
 From: Jakkapong Saksrisuwan <me@jakkapong.dev>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
@@ -55,10 +55,12 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	linux-iio@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	Jakkapong Saksrisuwan <me@jakkapong.dev>
-Subject: [PATCH 0/2] iio: magnetometer: Add Bosch BMM350 driver
-Date: Tue, 22 Dec 2026 21:04:44 +0700
-Message-ID: <cover.1797947225.git.me@jakkapong.dev>
+Subject: [PATCH 1/2] dt-bindings: iio: magnetometer: Add Bosch BMM350
+Date: Tue, 22 Dec 2026 21:04:45 +0700
+Message-ID: <70715da7ca47cc7e530257effd1f0da98d715149.1797947225.git.me@jakkapong.dev>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <cover.1797947225.git.me@jakkapong.dev>
+References: <cover.1797947225.git.me@jakkapong.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,77 +74,115 @@ Content-Transfer-Encoding: quoted-printable
 X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 Content-Type: text/plain; charset=UTF-8
 
-Add a driver for the Bosch BMM350 three-axis magnetometer, on I2C. There is
-no BMM350 driver in mainline. The chip has its own register map and OTP-bas=
-ed
-compensation, so it is a new driver and does not extend bmc150_magn. I2C
-reads return two dummy bytes before the data, so the registers are accessed
-through regmap with a small custom bus, as the bmi323 driver does.
+Add a devicetree binding for the Bosch BMM350, a three-axis magnetometer
+with an I2C interface. The chip needs a VDD and a VDDIO supply, and has one
+interrupt pin that signals data ready.
 
-The compensation follows the fixed-point flow of the Bosch SensorAPI v1.10.=
-0.
-The OTP layout and the arithmetic are not in the datasheet. Because of that
-the driver file is licensed GPL-2.0-only OR BSD-3-Clause, and keeps the Bos=
-ch
-copyright and attribution.
+Datasheet: https://www.bosch-sensortec.com/media/boschsensortec/downloads/d=
+atasheets/bst-bmm350-ds001.pdf
+Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
+---
 
-This is a first version, kept small on purpose:
-- direct mode only; the interrupt pin is not used, so there is no data-read=
-y
-  interrupt, triggered buffer or event support. The binding already describ=
-es
-  the pin
-- without data-ready a read cannot tell whether the chip has converted a ne=
-w
-  sample; it returns the most recent result
-- output data rate and averaging are fixed at probe (100 Hz, two samples) a=
-nd
-  are read-only
-- no SPI, no temperature channel
+Notes:
+    AI assistance: a local model (nemochonk-nano, run through the pi agent)
+    wrote the first draft of the binding. Claude reviewed it, added the
+    interrupts property and the supplies, and drafted the commit message.
+    The author review logics and refactoring for readability.
 
-Tested on:
-- Hardware: a BMM350 breakout (DFRobot Gravity SEN0619) on a Raspberry Pi 4
-  Model B, I2C address 0x14, kernel 5.10.103-v7l+ (armv7). The driver was
-  built out of tree with W=3D1 for that kernel, with compatibility shims in=
- a
-  test copy only. Probe, remove and re-probe worked, and in_magn_{x,y,z}_ra=
-w,
-  in_magn_scale (0.000010), in_magn_sampling_frequency (100) and
-  in_magn_oversampling_ratio (2) read back as expected. The client had no
-  devicetree node, so vdd and vddio came from dummy regulators.
-- Accuracy: the Bosch SensorAPI fixed-point reference was run on the same
-  chip. By putting the chip in suspend, it stops the conversions and keeps
-  the last sample in the data registers, so the driver then read the same
-  raw sample. The driver gives the same X, Y and Z in nT as the reference,
-  and the same for two further captured raw samples using the chip's own
-  OTP words.
-- Builds and checks: arm64 build of the driver with W=3D1 without warnings
-- Suspend and resume: the Pi's 5.10 kernel has no system suspend, so the
-  driver's own suspend and resume callbacks were called from sysfs in a
-  test build. The chip left normal mode with its reads frozen and came back
-  in normal mode with its configuration kept, over 10 cycles, with no
-  errors in dmesg.
-- Not tested: a real system suspend, running on a current kernel (it was
-  only compiled for arm64), temperature drift, and a devicetree-described
-  board with real supplies. Only I2C address 0x14 was tested, because the
-  breakout ties ADSEL low; the binding also lists 0x15 from the datasheet.
-
-Jakkapong Saksrisuwan (2):
-  dt-bindings: iio: magnetometer: Add Bosch BMM350
-  iio: magnetometer: Add Bosch BMM350 driver
-
- .../iio/magnetometer/bosch,bmm350.yaml        |  60 ++
- MAINTAINERS                                   |   7 +
- drivers/iio/magnetometer/Kconfig              |  11 +
- drivers/iio/magnetometer/Makefile             |   1 +
- drivers/iio/magnetometer/bmm350.c             | 899 ++++++++++++++++++
- 5 files changed, 978 insertions(+)
+ .../iio/magnetometer/bosch,bmm350.yaml        | 60 +++++++++++++++++++
+ MAINTAINERS                                   |  7 +++
+ 2 files changed, 67 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/iio/magnetometer/bosc=
 h,bmm350.yaml
- create mode 100644 drivers/iio/magnetometer/bmm350.c
 
-
-base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
+diff --git a/Documentation/devicetree/bindings/iio/magnetometer/bosch,bmm35=
+0.yaml b/Documentation/devicetree/bindings/iio/magnetometer/bosch,bmm350.ya=
+ml
+new file mode 100644
+index 0000000000000..adec818381777
+--- /dev/null
++++ b/Documentation/devicetree/bindings/iio/magnetometer/bosch,bmm350.yaml
+@@ -0,0 +1,60 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/iio/magnetometer/bosch,bmm350.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Bosch BMM350 three-axis magnetometer
++
++maintainers:
++  - Jakkapong Saksrisuwan <me@jakkapong.dev>
++
++description: |
++  The BMM350 is a three-axis magnetometer with an I2C interface and one
++  interrupt pin. The I2C address is 0x14 when the ADSEL pin is low and 0x1=
+5
++  when it is high.
++  Datasheet at:
++  https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheet=
+s/bst-bmm350-ds001.pdf
++
++properties:
++  compatible:
++    const: bosch,bmm350
++
++  reg:
++    enum: [0x14, 0x15]
++
++  interrupts:
++    maxItems: 1
++    description: Interrupt pin (INT), which signals that new data is ready
++
++  vdd-supply:
++    description: Main analog and digital supply (VDD)
++
++  vddio-supply:
++    description: Digital interface supply (VDDIO)
++
++required:
++  - compatible
++  - reg
++  - vdd-supply
++  - vddio-supply
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c {
++        #address-cells =3D <1>;
++        #size-cells =3D <0>;
++
++        magnetometer@14 {
++            compatible =3D "bosch,bmm350";
++            reg =3D <0x14>;
++            interrupt-parent =3D <&gpio1>;
++            interrupts =3D <4 IRQ_TYPE_EDGE_RISING>;
++            vdd-supply =3D <&vdd>;
++            vddio-supply =3D <&vddio>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index db097828036f9..ff1ab117b02ef 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4953,6 +4953,13 @@ S:=09Maintained
+ F:=09Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
+ F:=09drivers/iio/imu/bmi323/
+=20
++BOSCH SENSORTEC BMM350 MAGNETOMETER DRIVER
++M:=09Jakkapong Saksrisuwan <me@jakkapong.dev>
++L:=09linux-iio@vger.kernel.org
++S:=09Maintained
++F:=09Documentation/devicetree/bindings/iio/magnetometer/bosch,bmm350.yaml
++F:=09drivers/iio/magnetometer/bmm350.c
++
+ BPF JIT for ARC
+ M:=09Shahab Vahedi <list+bpf@vahedi.org>
+ L:=09bpf@vger.kernel.org
 --=20
 2.47.3
 
