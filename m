@@ -1,56 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797927269;
-	b=eYUum2Jw77/rTbDPkudIuqLzRphcrdVJ59kqUM3TEBXxihPnAKG2tVTOSgLnrUEQJ8VB
-	 9jH8KWobUBZ7jzUwF9D98lsEXz54CyJEWaNz4TmQKRHItscalsxmmVYHgPyVAIH/C5Bte
-	 3pWWYxVKMMqmptZOKVQ5+CefLtyuSfchRTDE5uRmsj+B9KbGWFnVZ35iozcoc7c/AHKFt
-	 K6oVZ+fuM8RTY87LjAmxys2YtfhmSb3j+BKn2UqD38JZpxM+2x3gIKov9iojOTL+phxMk
-	 fMtdQVMGu9KJ5Shp69YawRwrQ6nrOh24+rHuFiiTjMm/7qf/BhhQDTV32przzLqZUnA==
+	t=1797927287;
+	b=tV8nO7BTvbr0bGUp0llMrBf5Xm948ApE14NWZxx+/bgVeD3bTygFCINa/lI//wN3hEro
+	 q9CSkahlOzcUzXShR8/RAJXaJcJm4YGPtDzxh6twvZK/YTvGOPZfUOTQ4TXH1LvWf1kjt
+	 Ie5iLePrOS8QzDe9LBEZ5mfGrqtSOKY+v5kj8zbKKxlQZDTpewgheiC2MvAFUhH55dMMQ
+	 VdavuOVFLZDnP4km6kDE/mY5INt+AeDpw7Tlog6MWfbLE0w4BJggvoaC38Ng1k+tWFVlm
+	 f5mrtxKtXitbX2kIPvWjl0XVAf1PZJiuGW2zd6zLeDayiGq4//zIzM7AMMN3EQCH5bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927269;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CtuTIwvcPV0tYC0MFCu5PWWpzBRCLqRJImWjLVaxoVk=;
-	b=xWmhJ8UxMkj0rkbYQQNDUdni5M8SxCWUozV3X7dM35YEWNGGJM+uWOappJMri1AT+7B+
-	 ByXEZ/KODNLJWDxCGg0YiRsPcvp78UnrjzvykufNLS7Rq9tsBN/4xzO3/3wuIL8SuOdPc
-	 jmc+FP8IjeE4fn8ca9fpr/xvP71F8SeVIuW5RFZEkfAacC6NJTw5qb+9jRQ9U6w9tDVll
-	 DUCZsbNii1wQrXhQw6nc74tt4AsGsPbVg1c+eh20/9+TR+eHbf8bboWUxnUAO3aM+wPh6
-	 G4m/Fln7ef2McJGFic+OohWw3sCUXSs5RUpGLXCJ9KJqpBpDpFID2pFjyUoPq+iXq3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927287;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=bXLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=;
+	b=Cv3eZOD/44ezMVt6K6lg1hP6Zhsfh0f/rbpVaPQeqYK2xZa7j0Oeycr1VzPbQTAj/yAe
+	 IFc+ub1f87DgNw2L+yUnukW6krhTaao4XU2xfESUrQnOMaEcP3Ncg40fm0kW2cFz3Qh8Q
+	 gKnEnQzRApDiFW+pmDkFHs+rkXpW2apjfH/Ye7RnEedBUZYfLXKthiudYGVRlq438ETuo
+	 bcaWRgY+BmDZVOg+YTJ7J5MtLBUpduyPB5acTV1VYBg/gzetpL2t7CM9gyENTkHhkgzV2
+	 KPYem+JBaHcqtH57I3kQTAJEdfQBwj6Wzlyg7BI0z5NDWBlbhXdKdBUrNBaagRK5XzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkrKGHa6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gahingwoo.com;
+	spf=pass smtp.mailfrom=gahingwoo.com;
+	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=NMJuz1aG;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="L/5g1cW3";
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1C0606A69D
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:14:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4504B606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:14:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4504B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkrKGHa6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 350341F000DA;
-	Tue, 22 Dec 2026 08:14:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797927269;
-	bh=CtuTIwvcPV0tYC0MFCu5PWWpzBRCLqRJImWjLVaxoVk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SkrKGHa6Sdpwyo0qTHsxsMYqF3mUCfw+fpKRsORlRkKVyahdKXZ2LjBXkvLhF6m+k
-	 dFWQ7IXlKHndc9SfS44iUv5EaLythArAB5cH0n20DYKE2cD/X+o2oo59br48/H8YTO
-	 rogC83QHgiarKjNRVPj0ZxLUlMh37l+opC/Gg71XrgWEXmmfc4zm5BG9pEcyBptwYU
-	 u7mbHRc1xORhXIoCkqCibMSWope1LzWI2ki/6Z8I0smbA7hI/DGT7a0EFUeGdJQ6jI
-	 QZu0NUKpyvOJIBWhE0uI45XKNqCKHAAtCRYi24uoX7WaDlaEnJB5vMLaa9U8OM0Wz1
-	 cpDLa7BmqhusQ==
-Message-ID: <sashiko-outbox-283963@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v21 12/13] media: mediatek: jpeg: add jpeg compatible
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kyrie Wu" <kyrie.wu@mediatek.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261222074704.2813744-13-kyrie.wu@mediatek.com>
-References: <20261222074704.2813744-1-kyrie.wu@mediatek.com>
- <20261222074704.2813744-13-kyrie.wu@mediatek.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=NMJuz1aG;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=L/5g1cW3
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+	by mailfout.stl.internal (Postfix) with ESMTP id BC94A1D00141
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 03:14:45 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-08.internal (MEProxy); Tue, 22 Dec 2026 03:14:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1797927284; x=
+	1798013684; bh=bXLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=; b=N
+	MJuz1aGER7YvaeYrEHa03wuRth4TUWwaYbXn8ZRr45f49UdY80UOnWJ/OlqRklDc
+	qA0aMChMufvoZ2GUWtmZxJQUSXLWegDe5lgxtOBYvsbnml1vYrqWjlipqXsjey04
+	rs3arlXxqOFPCo21Te+3erazpGvjsG8UimMmyFtX+WZt7kMcWImSd0Zqb+R95UrH
+	Y9e8+DN0bRunozxZo+mVLfnD/tVWAJvwkA07wVLJv48VZFqv5sdMNxXDejmQNWe3
+	iJKMSYPzj6O/L1O2FpZ3/HAYMbbOkUI4kZrqqYTAtCjk0UacZW1AfA4bJjEKqnO6
+	oaskLx9uSbpleJ/eCu8sA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797927284; x=1798013684; bh=b
+	XLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=; b=L/5g1cW33db9d/cCu
+	cnywxkjF6Qb2ppPmnSRVN79Be8B73tAvqLESMCq53JM8mKMXkETv7TyNzcAAn7Vv
+	kbMXU77EEoc89zn70fc6sRjGdOSNlTbngU9VSOsUJ3+oDtc8+9ulNnqVmFnTbylQ
+	px34u8EZXKTcNBF0i7ikCeaN0r3wATT+ixTQ4OgCDlKvmfVeMasAHhNla4R/jUyL
+	ut/szB+2QoiuoLPvtt9hSyq19jmB5W54vsiTMQhFQ8FK3ZSnU86VWSVc8zjKVs2W
+	s+HWSKIsf9A2dgS2mAmCzq8oiACWZmHgrhlJkPKeY04sQcClFc04EMWpupjdRUm2
+	dNYlg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=gahingwoo.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797927284; d=gahingwoo.com;
+	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:NywGNh2paGIX5wNFZYmIs5mhppiPzrT/fPhQshldIuAYyDR
+	7tnlZ1XtlAwFHISwscEFNtPgYn983d0EzKz81p+J1DO+xnsHy4GGJgGDihI3DuvP
+	yMDbgggRvNcq56eoAy3FMYo2toHrs4ZGsQW1VSLg08Iu/2oHyOo7yoprkrYmG3kn
+	/LQLa4Rue9OwhucwE4aBDEitDsgqEziHKpvhl5FtuNT8oCbRbQ4Eo3NxhCHToIVd
+	EWLgn3kyKfXcoKed66b/H7nJbTTfbJeinWYxgZdDLIp3OnmgF3t5nx6m+Tzlpqzb
+	fqczbmYrLAzVzgteicK46lljsUTkSrYFf7bWrag==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:jVwNXhUOUXqN7rTs4JdPI+D1UvegbsIJ0f8+oVDkNUc=:bXLu77BCl4bYK85FUH6bPDxPbnG11QT09PGa0mda1Zc=;
+X-ME-Sender: <xms:dDEqayzmde3JAul8G71_uBiPJKCBtGMX5WehTt5MzGiyuYE27549yg>
+    <xme:dDEqa6NH06lUl-A1xrpR3PnFrAH-rdsBs4N9OcMHPgo4da-8RnlYUKSbP0TquJiNW
+    zrBfcEPikfX6fHtANRVqHByvwk6dXng0A33RBB47iEWQZByvMiIN54D>
+X-ME-Received: <xmr:dDEqa6eOd0jVDqHh99IxsIfjJmu4tP5NIaEUEHs7aMgDbLO9hxx-dwrEB6T4hnw2R8jrqMX2Q0fjaYPsQJ6uNrVl9LLn-vn2HMyZP9VEGg>
+X-ME-Proxy-Cause: dmFkZTGwaOaG4lHHJA/R+s8y6MG04C41uJEq2r/BJ6xMAn8qaBwULHgNBsZ4bEuy1qgrsl
+    wwnUUeNnLDwWKGiTax+GTaHQzcAYW4DQOKdICLehOCLof5X6g7D43iWKGdDYqfombVf3ae
+    3DnCPjGRzIDD7q4vhPHiyil5Iirll3yXP1iTW6HuGwTvVdRdnLyyxxtd7F3C8G/BGmN7zc
+    /AkwWjb7cktyGCk5ISh50UlINlp9anI7rdzBAhqAlpVUKphsGTtmNvcqifjbYOmiTWgBln
+    dGN9AkRrzo1llGFDs4hTTjCfSeZeS2tfRlIWFJjGn6qTH2M+jlFw09rUGIcc5zd1Dy/0IY
+    cB9+Oi2GT9c+oAdC8qjnFEq9q8rGg59XnEvOFrSQa2zPStcxrte7ai6MFDcdwiiXzOIXPZ
+    1YlYMqVgWW0hcsz74OH+YUgcKB8q6/tbdIyMPKdYPF86eDagBv9IBNDynGuQSGJLNcWNvL
+    74HurXoLaWNV2/qVL+d2sxe1CMv1bIss0uLT5TWkYIKNxXY4xFjmwVTkvG+/x5AI+wI7jz
+    xEx8smkueMYrLRJihbAGzBUlDeP01aW1z2ckrGkPO/zw+9088uYhBtSTxmeRO9DvJGjVVY
+    p1MZgPYsxpItQreMUiJvuwVAKAgm5qTFEY8AttS9pGKH1KfRrlHL4Po+YLYw
+X-ME-Proxy: <xmx:dDEqa-6fq7uL9tLKvNJYW48m6R0k7XuauDBmVhzFq6thdlwVbfhheA>
+    <xmx:dDEqayKf6vnh6b02gHQpmzRSmodstsXiwbEEvDVgnS-7V0G1jiz5sA>
+    <xmx:dDEqay7pXgChot4iD_gurub_42lrIK6qFzLqi_C2FmbwoG9ysuVJ2g>
+    <xmx:dDEqaxa875KfQ6upe5AOy1H-A-qrK_UhCZdl8pmKZ1eCORD0RB4ZtA>
+    <xmx:dDEqa7T2eK0NvS9owyeOAmwxN7vQIcdqo6UmGnDTgLKt1iu5n1JpZlTu>
+Feedback-ID: i7a5e4b5f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 03:14:39 -0500 (EST)
+From: Jiaxing Hu <gahing@gahingwoo.com>
+To: Dragan Simic <dsimic@manjaro.org>,
+	Midgy BALON <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Joerg Roedel <joro@8bytes.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Simon Xue <xxm@rock-chips.com>
+Subject: Re: [PATCH v11 02/05] arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU
+Date: Tue, 22 Dec 2026 21:14:18 +1300
+Message-ID: <20261222.reply-v11-dt02-rk3566@gahingwoo.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <e1a31f6b-4c24-3202-7256-36e02cbc17ed@manjaro.org>
+References: <20261221115714.99826-1-midgy971@gmail.com> <20261221115714.99826-3-midgy971@gmail.com> <e1a31f6b-4c24-3202-7256-36e02cbc17ed@manjaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,78 +138,22 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 08:14:27 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] media: mtk-jpeg: parent-child ARM SMMU v3 IOMMU domain mismatch
-  on MT8196
-- [Low] media: mtk-jpeg: missing const qualifier on
-  mtk8196_jpegenc_drvdata
---
+Hi Dragan, Midgy,
 
-commit a5c91eb73d2619244a1867dcc149fcbc7e6a64a1
-Author: Kyrie Wu <kyrie.wu@mediatek.com>
+On Monday, December 21, 2026, Dragan Simic wrote:
+> The RK3566 also has an NPU
 
-media: mediatek: jpeg: add jpeg compatible
+Yes, and it works with this driver. On a TaishanPi 1M (RK3566) with
+Armbian's 7.3.9 kernel, which carries an earlier version of this series,
+int8 MobileNetV1 gives the same top-5 as the CPU. The compatible,
+registers, interrupt, clocks, resets and power domain are the same as in
+this patch. The IOMMU there uses rockchip,rk3568-iommu; I have not tried
+rockchip,rk3568-npu-iommu on it.
 
-This commit adds MT8196 JPEG encoder and decoder compatible strings and
-variant data, and updates Kconfig to allow enabling the driver with
-ARM_SMMU_V3 and without MTK_SMI.
+Midgy, could the nodes go back to rk356x-base.dtsi, as in v8? They are
+disabled by default. The commit message also needs fixing: the RK3566 has
+an NPU, and rk3562.dtsi does not include rk356x-base.dtsi.
 
-> diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c b/drive=
-rs/media/platform/mediatek/jpeg/mtk_jpeg_core.c
-> index 7e4fd36dde01d..31a0fbc0769b4 100644
-> --- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
-> +++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
-> @@ -1971,6 +1971,20 @@ static struct mtk_jpeg_variant mtk8195_jpegenc_drv=
-data =3D {
->  	.jpeg_worker =3D mtk_jpegenc_worker,
->  };
-> =20
-> +static struct mtk_jpeg_variant mtk8196_jpegenc_drvdata =3D {
-
-[Severity: Low]
-Can mtk8196_jpegenc_drvdata be declared const?  Both struct of_device_id.da=
-ta
-and struct mtk_jpeg_dev.variant treat it as read-only, like
-mtk8196_jpegdec_drvdata; omitting const puts this table of function and ops
-pointers in writable .data instead of .rodata.
-
-> +	.formats =3D mtk_jpeg_enc_formats,
-> +	.num_formats =3D MTK_JPEG_ENC_NUM_FORMATS,
-> +	.qops =3D &mtk_jpeg_enc_qops,
-> +	.m2m_ops =3D &mtk_jpeg_multicore_enc_m2m_ops,
-> +	.dev_name =3D "mtk-jpeg-enc",
-> +	.ioctl_ops =3D &mtk_jpeg_enc_ioctl_ops,
-> +	.out_q_default_fourcc =3D V4L2_PIX_FMT_YUYV,
-> +	.cap_q_default_fourcc =3D V4L2_PIX_FMT_JPEG,
-> +	.multi_core =3D true,
-> +	.jpeg_worker =3D mtk_jpegenc_worker,
-> +	.support_34bit =3D true,
-> +};
-
-[Severity: High]
-Does multi-core DMA work on MT8196 under ARM_SMMU_V3 when vb2 buffers are
-mapped on the parent device?
-
-mtk_jpeg_queue_init() sets src_vq->dev and dst_vq->dev to ctx->jpeg->dev, so
-vb2_dma_contig maps buffers into the parent device's IOMMU domain while
-mtk_jpegenc_worker() and mtk_jpegdec_worker() program those IOVAs into the
-child hardware cores.
-
-Unlike MTK_IOMMU, arm_smmu_device_group() uses generic_device_group(), givi=
-ng
-each platform device its own isolated iommu_group and iommu_domain.
-arm_smmu_insert_master() also rejects any StreamID shared between two
-platform devices with -ENODEV.
-
-With iommus on both parent and child nodes, sharing a StreamID fails child
-registration with -ENODEV, while distinct StreamIDs leave parent-mapped
-buffers unmapped in the child's SMMU domain and cause DMA translation fault=
-s.
-The same applies to mtk8196_jpegdec_drvdata.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222074704.2813=
-744-1-kyrie.wu@mediatek.com?part=3D12
+Jiaxing
