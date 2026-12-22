@@ -1,64 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797942756;
-	b=MQcyyUHdlK/sv2EAilk2bk9OOE7io/JQ7Fib09PXY1Gx5P4EYkgE+abKU9pBG2yz8jVp
-	 4bCPvrvlpYvT574Pn9dwlAFB0hjBgsYhQfEdgPP56CoJjZn9H1S5iPdOOtoC846sVcYJ1
-	 XrAYIkWv+bPd3SvLN0iCrAglll9CYk/cxqo6eytXxCJ/22kSEFsV4tUPjgCqw/w212e4g
-	 6frJzkyjts9yp/jqCLitzltoFvCyY2CC0KrvZeL6TeS9LnBd9R6lWobQb0Y6Ti7QwlyJ6
-	 04P8b8r0gHJuGBZv5dYS9m0MbYmLBdQ49cux9bLxudTboNh5wdGV17D7xgArqUfSEkw==
+	t=1797942785;
+	b=ZRFldfY7LGfsTGZ135e5frjIBWIrikHB3hM0c5HyYrR/VenkedYp6jvc+6i4OYj1y+DP
+	 61sSY37EQ70bSKm5BdL4Ne/IFQqDPxHHEP02+ArZH7Fdub+u7PyymNUIcdngbPXpI+Dem
+	 lVH+jw/QS3Wb3UMoF9ewj+J9cuoH90iO3W4X9tJcC5efwjxjVSzJSS0TDOSti0Lj6ffX/
+	 RFqOR4XZctHbGRMXBOB7IVkBcTUDdbgs9VQK63PTqIM1uFUWg7dCuDQNfAlvnC+OjA9J2
+	 Q8C3bjEvcbaaEG2LgIUhdtVBd9OE39HI4FyGCWxeLrr8ax9uuCf8/VH525XH/AkHg8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942785;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=zw/wIkjhDzYPEgNSp20EHx5Sy7nFVOzzkEVWkGyrCdk=;
-	b=J1gfzQBtGm780yueY90ipeXkhcnliwaXgKJFNOfmiROFarpbL5PJM7LtrDQFVd+N+WXh
-	 yfr0wRSzhZ5tkWZ2UdiwGWwnYSdMD+fhgxg/CjqT5Ia9a1+mJyHE8xp9rcoFQS9u3mx0R
-	 I4YxWRcUlR5TSk/TD5y4B97NLPvShDqVYTqJnO7OHGuKrfYJY0RH2uuc0emDFv2vSB8pR
-	 01FFJ92K+HeczIH0THLwJP8D6sUwAg249qQ2CMZ8dI+CqJTFwtcSEmxkqMrzRMhERqLsu
-	 xIWF/mxR0H6c5sXtPmCFEAScir+sxBrp1C85Th6Jo895E95xO4g4/O89HPRSKYYgprA==
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=eO+mCocmBrx4zH2CCxkNumaf6uCZIOMvzpgY9kvwqe4=;
+	b=AhuxosioqXzBqsSQObjv1TYuuYkSBBp8CVBrWK8DpqZ/hfoYcj2aoy/oZACi2RUgc80r
+	 aKkdMVecMtg0fxCymMa+GzEpg4jSEbwoveAjtlUmR41k80x9kycstCo7OiIQ5LjG6qjda
+	 JzTDNEUHdGsFpxIYfiLDwWL16xmhnqCtcZjt6uw6hRgVMqgE+gKexHGCFLWYCaJTT+Rrq
+	 BkbvgJrVf1Jqaq2cQjQENL760vlNzdqxhCoz7sRhh62A8tv8rhl/H0l5pxo3FSClydRcg
+	 JND4wnxm5zmmGDv1R/D6ilgKEn+vlBixhDEAhULnciPVa7DE1zB9OgeB7xyC3b1a+0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Udsy771y;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=eyWEZV5f;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D6393606A33C;
-	Tue, 22 Dec 2026 12:32:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6393606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D0787606A31A;
+	Tue, 22 Dec 2026 12:33:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0787606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Udsy771y
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=eyWEZV5f
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=zw/wIkjhDzYPEgNSp20EHx5Sy7nFVOzzkE
-	VWkGyrCdk=; b=Udsy771yvWyi3cO2QKoPyNNdq0smdxnjexqhEFO7DUNMv/BRxc
-	+AR1bB5+pRsjPormGQFb8KeYFoCo/HsyKu4Q6bq/hqwDpofrZoourbE2SPI2YJba
-	EwEWvjdQp6j8udSSwN6kl4VxOENfZTys0v1M2ylQYY7NzqgmMEh7fjqs4=
-Received: from xuqianhui.ustc.edu.cn (unknown [114.214.182.109])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgA3w0fNbSprd9GLAQ--.65S6;
-	Tue, 22 Dec 2026 20:32:17 +0800 (CST)
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=eO+mCocmBrx4zH2CCxkNu
+	maf6uCZIOMvzpgY9kvwqe4=; b=eyWEZV5fOCSdlPYcZdDk/xK2EYYfvgKaADQOq
+	aQnt8YWEU3Pr90M8KUV3PMBWM4N1SyBVY+XpdNJ8AOQ406JwssR+13GHr2tVNlFV
+	/vvA0SCrD1IYKirqb8itss+nM/2A5NC++rEjn1HuFm8/XQWdKQHVRQpXHR58Zfx0
+	uIs5mQ=
+Received: from [127.0.1.1] (unknown [114.214.182.109])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCnMkL5bSprJdKLAQ--.84S2;
+	Tue, 22 Dec 2026 20:32:57 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: broonie@kernel.org
-Cc: marco_giunta@outlook.it,
-	lgirdwood@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 04/11] ASoC: codecs: aw88461: fall back to a default ACF file name
-Date: Tue, 22 Dec 2026 20:32:06 +0800
-Message-ID: <20261222123213.1311302-5-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222123213.1311302-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261222123213.1311302-1-xiaqinghuan@mail.ustc.edu.cn>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: broonie@kernel.org, marco_giunta@outlook.it, lgirdwood@gmail.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, perex@perex.cz,
+ tiwai@suse.com, linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 01/11] ASoC: dt-bindings: awinic,aw88395: drop unneeded
+ AW88461 constraints
+Date: Tue, 22 Dec 2026 20:32:57 +0800
+Message-ID: <179794277741.1339814.2491305399970651067@mail.ustc.edu.cn>
+In-Reply-To: <20261222-gay-tarsier-of-effort-6d988b@quoll>
+References: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261220030550.1032198-2-xiaqinghuan@mail.ustc.edu.cn>
+ <20261222-gay-tarsier-of-effort-6d988b@quoll>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,64 +67,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgA3w0fNbSprd9GLAQ--.65S6
-X-Coremail-Antispam: 1UD129KBjvJXoW7tw15Xry7Cr48trW7Zry8AFb_yoW8Gw1xpF
-	s8GFWqqayqgrs5C3yFqF1UAa4xu3y7JFsrW3Wjv34vy3Z5Xr4SvF4UGF45Wa1YgF9Ykw43
-	XrW7G34rZa15JwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmjb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E
-	87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
-	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
-	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI
-	1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_
-	Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17
-	CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0
-	I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcV
-	C2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kfnx
-	nUUI43ZEXa7IU82FAJUUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sptqZQbQApsY
+X-CM-TRANSID:3pYKCgCnMkL5bSprJdKLAQ--.84S2
+X-Coremail-Antispam: 1UD129KBjvdXoWruF1fXF1xKr4rAw43Ww43trb_yoW3GFc_W3
+	y8C3y8uw1kGFn2gasxWw4FqF1a934UJ345tr9Fvr47u348Jay7CFWkKr10va4xJw17WFyU
+	Kw4rX34UurnFkjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbV8YjsxI4VWxJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWxJr0_GcWl84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY
+	1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8Jw
+	C20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAF
+	wI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjx
+	v20xvEc7CjxVAFwI0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
+	z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvj
+	DU0xZFpf9x07U_HUDUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sptqZQbQAxsA
 
-The ACF image the device needs has a well known name, so a board does not
-have to spell it out.  Use it when firmware-name is absent, as aw88261
-does.
+*** AI-assistance disclosure ***
+This reply was prepared with an LLM coding assistant; I checked the cited
+driver and binding files in the tree, and the decisions and any errors are mine.
 
-Fixes: e316e097ee60 ("ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver")
+The sync-flag rationale was wrong: awinic,sync-flag describes a hardware
+phase-sync input that the AW88461 does not have.  Only aw88261.c:1266,
+aw88081.c:1053 and aw88166.c:1719 parse it; aw88461.c does not, and it
+should not be allowed to spread to a new device.
+
+I restored the awinic,sync-flag: false constraint for aw88461 and kept
+only the reset-gpios/firmware-name drops and the dvdd-supply fix in that
+patch; the corrected series is now sent as v3.
+
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line, checked every quoted claim against the tree,
-and ran the gates quoted in the cover letter; the design decisions and
-any errors are the author's.
----
- sound/soc/codecs/aw88461.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 92d5e13351f1..731925f0db86 100644
---- a/sound/soc/codecs/aw88461.c
-+++ b/sound/soc/codecs/aw88461.c
-@@ -28,6 +28,7 @@
- #define AW88461_I2SCTRL1		0x06
- #define AW88461_NGCTRL3		0x5e
- #define AW88461_CHIP_ID		0x2308
-+#define AW88461_ACF_FILE	"aw88461_acf.bin"
- #define AW88461_SOFT_RESET	0x55aa
- #define AW88461_PWDN		BIT(0)
- #define AW88461_AMPPD		BIT(1)
-@@ -353,7 +354,7 @@ static int aw88461_load_profile(struct aw88461 *amp)
- 
- 	ret = device_property_read_string(aw_dev->dev, "firmware-name", &name);
- 	if (ret)
--		return ret;
-+		name = AW88461_ACF_FILE;
- 	ret = request_firmware(&fw, name, aw_dev->dev);
- 	if (ret)
- 		return ret;
--- 
-2.53.0
+Regards,
+Qianhui Xu
 
