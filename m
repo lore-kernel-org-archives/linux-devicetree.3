@@ -1,58 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797944311;
-	b=EsyOFPfWOH1+Jx/Lv+Pb+rDM9LlTM579QNeVxUqY97dGrARilrKBFUVUBHzFgZVIH4fT
-	 of5Yo4xy+jZStfJE2ncOc6n35WkolaLqHBC6HstUyQjJHsYiLs742SgH8rs2Ac7sbk/oJ
-	 9VK8oJr0EFakxXK8+QNNW0kxg5ORZgAwFNk1Yij4uZ8T5QbmLcwTnlxva0SjQn6Z/g26J
-	 RewLJbCYbmRs8mM/LcqkDudhf2oqsNzBlRd4oT1ZNPy/yGxhup6TI9iHAR9l4od+06DkR
-	 uesYt3fIawMaDmFkQLRqdOjHS0hfCJO9urQkIVhSq9pKe+C/9ZsJGpvPPExw423Qzfg==
+	t=1797945402;
+	b=nkgQFVjfNQ2wFDlW7ZXAZfW74PsAYXoQOkTnIMBiAJyZH/FmpxztBsKd+SV+TXxhhvi5
+	 BmmFNAwpqLfKPg/TDzzWBMEioGTlkDwis7U+MR0C5zEUAhIWfcvy1AJYS7e+6nII6ea8L
+	 xnyb3Z/JavE2kNK0PYsMvUcpeEMSU539ZYkEwkJOdpvhiMiDCFIIrPPalsuJhVeRDOvNt
+	 pbI3IibE+SYM+ndJrZ5Y+o154jEcyjFYV8hN7XOx66D5HHhWpHJHCYXLFIkPnz/SCRRC5
+	 +Z+IprrzDtl1CW0WuSl5/DxSXDAWdKDD+huyum20gljyQw8zzfwMDnNbboVY3PfnaQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944311;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pVt7j9hEvHGccdURN/ka6aTwpBDFvKTBTJsRZALe5Qs=;
-	b=ixlerqQNkAd7Ngo4Mk169l35Zus/iS+gfoxJVSbQp+7HTc+avsHl2FTb0Vgz/yd4zZXq
-	 TTwI10HeKl0OdoHLJ4dFdj8awRjnsB5ibJ0o8nav7jIqq/2KWOlPGoI2WKGsHKUvZF5Wu
-	 9oeEnXL5QgaW8LwGcAVeP2iuFDr201XR4rk0F7+DqBycYtqhGVr4XgWfWjkScp7bZ8Pak
-	 LMLLz64C0AXNMX/MDOnEEdwJXWoiC0tZBn6kDQTg+0wndXGvN46L28Y/9usmKf395ckPf
-	 l+Dx2ZKPiaYpiHBP34TCWxwNolFSr2chr3Y/1fY0fveCtp5XCBjln3NdMxrmjx9nO1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945402;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=nvmSBNDGOv6dzXaZX/SkqAnY9Ty+yzmc1MOmPB0iw7U=;
+	b=ujyOqPIlusf1lo1bsJgPmSf7OKr9aMrVFsq38vuSxr9Z698wm3EIQLT/adXusqMLD9sl
+	 uhW60xw93UCUMG6jYpDLWSPXfSwGO2R54EpzSVmMFHYiHR5z3X2EdBwtdPbkUom/cdPyq
+	 VA1MikCDoKFuiulm0Dx9KnvqrH8ZbkggxQXZil1OCbvXu1tHQPum7m1xD8Zao/BY8fnGI
+	 728ciM8Tygpn5bTQZkdZIt+XGyQ7J9PosxEulaVCtAtkalXPs/cZAb2sTzv05AhQiceHh
+	 nh1xjXAU1IT6tw2W8P7CTb+kM2NaNvpdiCXJ81QGb3OemusUGurRE4YquZqj7/uAxWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBe91+lu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoxLdd2n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3959A606A338;
-	Tue, 22 Dec 2026 12:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34C6606A336;
+	Tue, 22 Dec 2026 13:16:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBe91+lu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 375241F000DA;
-	Tue, 22 Dec 2026 12:58:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoxLdd2n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C15F71F000D9;
+	Tue, 22 Dec 2026 13:16:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797944310;
-	bh=pVt7j9hEvHGccdURN/ka6aTwpBDFvKTBTJsRZALe5Qs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bBe91+lufCiE0W6H8B5+gpW/36N9PexWfL1B81p0o17JeF+DE4y+qVB48rlo2alVl
-	 mSY6RXq3SFd7JTz4RToHl40PRe/5CF9um+gRBwm5V/PQ0k+j9h/3gwh/m9897CbFvL
-	 BIJfqiag4KOL2LwSF/QMybrbkZou8GFq8gvBV4cr7UicMZIRYHQz8HzlpChrEOWzWb
-	 lMqdFJH3xSC7n3Qo7X222YK0KiHl6L26UxNVrdk7NGAIxSPfzgejTDx0zsDCulRQfn
-	 T8NajY4k8eq/lXVE2mPEx6/xEPnMNiogxMVcUb3NIc5lZ7LiMQQ9PEesNGUtByc0KD
-	 bsn1l3UeSclkQ==
-Date: Tue, 22 Dec 2026 13:58:28 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Devon Openheim <devopenm@proton.me>
-Cc: Abel Vesa <abelvesa@kernel.org>, linux-media@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, devicetree@vger.kernel.org, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bryan O'Donoghue <bod@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>, 
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: media: qcom: Document MSM8937 Venus
-Message-ID: <20261222-crafty-mature-gaur-a9ed7b@quoll>
-References: <20261222-b4-msm8937-venus-v1-0-269c86b48b28@proton.me>
- <20261222-b4-msm8937-venus-v1-1-269c86b48b28@proton.me>
+	s=k20260515; t=1797945401;
+	bh=nvmSBNDGOv6dzXaZX/SkqAnY9Ty+yzmc1MOmPB0iw7U=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=KoxLdd2nGVEZXln6XHm+O9ZOqtsukhM4YToUVkMa6dM5F9oD0mKdeIUsgmP5IBy96
+	 z3fhrFG42xWaI1i8Wxsh7ULliO5RWGqliFhGwimuzLEbdGYayfWOsHkDQ4M3wZItV9
+	 XKiRn1zbBsy6/Z8DfoWZtzKRRjR2tIUF1xYhr//Jb2VoKxc+B9TbkpIDmIijpDRnkq
+	 Ayw16Drse8nDB2rk7+pbmvKEBajHOVfCCX4KAwP9GllF9+a5e74JSPRt3YDj4oXf2q
+	 OAIb/mh4nuuJ+l3Jcrovnz7U0zhuZofdT+kDLry/O/dXRcac1/fbFFC6y1zeMaSl+e
+	 kxuPAG2vuIMPg==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,29 +49,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261222-b4-msm8937-venus-v1-1-269c86b48b28@proton.me>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree
+ property name
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Seke Kazuru <kazuruuni@gmail.com>
+Cc: Mike Rapoport <rppt@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ Pratyush Yadav <pratyush@kernel.org>, 
+ Saravana Kannan <saravanak@kernel.org>, Alexander Graf <graf@amazon.com>, 
+ Chen Pei <cp0613@linux.alibaba.com>, kexec@lists.infradead.org, 
+ linux-mm@kvack.org, devicetree@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, regressions@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Pasha Tatashin <tatashin@kernel.org>
+In-Reply-To: <20261222071055.597-1-kazuruuni@gmail.com>
+References: <20261216102159.1434-1-kazuruuni@gmail.com>
+ <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
+ <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com>
+ <ayesLWYsZz_OB3H1@kernel.org> <20261222071055.597-1-kazuruuni@gmail.com>
+Date: Tue, 22 Dec 2026 08:16:39 -0500
+Message-Id: <179794539956.2593083.11726110912018451516.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1031; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=t2jqlMaw+YRWjFOJDjcrs37hZbcLTHeoMwSNnXOokb8=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrKng3WggxJrkXroIQZX1nf131QLFEeLudkbP9m
+ Qmr64Lk+reJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayp4NwAKCRC7dyhM23N6
+ 3rKpD/wJare7Cru2jr0L5siJmvX6iZJPOpJjtLNPj/GyVRpgheYSDYpAqoLNfythjEVaaN58shQ
+ 6ycLO6nwKHnIgl0PIGvzgX1DCw/E78RYlJtN3Q2BT/wMvL4S9DtS2JSCS+j8KulGtPcMBq5P2DT
+ Fk8fD+2vXPjNXATPsnEEhQmq+6wvkH66BgdY7WhbRgYinP9YvXuuG7l8MmYQ4CKZ1JqvQ8+SKJt
+ qLAxgh32otygun87ZUYoRrbpOlnt7xouMIwljOPP6LcdOKNZXnVTMMFE7eFfd4oD+s6g1ohTq5G
+ 4IAXY0GBZABCXXOxZvZLujXVZ135XIQneUeoi6sC6rrMQC4rVSvnVMc0jIf+WEG9qY6suc0qtmb
+ Fe5lI66VkSq5S6zF1ivVF/hFiy2OvHnLA05Wq0uT4zubVbjcaxVXKmz0ShDCkAtSlXNztCzIVq9
+ 7ORX0vLzxvM+Z68jMw+ar4EFPFYjD/9pBNfrp8F5WF2y6szjEZ97qhdo6ALI+TGY+PzEloZYAkz
+ LL3gl4UTbE5IA53vjZi11XVMJSHkcuSt1su2rLxi4K7ksMw/P3Yf86xtyd3Bg3kRugLGQcFJ08V
+ JnxS3KtmHhs/nWS3y/YopLEyU0yZ7OGFDIk5gBysO1Hf4wadL6FbdnAsuDCKR5mVIUDJhslhsGE
+ c9pcDBIqrHg2Jug==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-
-On Tue, 22 Dec 2026 07:46:50 +0100, Devon Openheim wrote:
-> Add a device tree binding schema for the Venus video encode and decode
-> accelerator on Qualcomm MSM8937, modeled on qcom,msm8939-venus.yaml with
-> 4 clocks (core, iface, bus, vcodec0_core), 2 power domains (venus,
-> vcodec0), iommus, memory-region, operating-points-v2, and optional
-> interconnects.
+On 2026-12-22 09:10:54+02:00, Seke Kazuru wrote:
+> Hi Mike,
 > 
-> Signed-off-by: Devon Openheim <devopenm@proton.me>
-> ---
->  .../bindings/media/qcom,msm8937-venus.yaml         | 101 +++++++++++++++++++++
->  1 file changed, 101 insertions(+)
+> On Sun, Dec 20, 2026 at 12:21:33PM +0200, Mike Rapoport wrote:
 > 
+> > Please don't top-post on the Linux kernel mailing lists.
+> 
+> Sorry about that.
+> 
+> > https://lore.kernel.org/kexec/20260811162642.3504565-1-pratyush@kernel.org/
+> 
+> Thanks.
+> 
+> > The renaming series should have bumped compatibility string, that's the
+> > only fix required.
+> 
+> Agreed that the string should change. One thing on arm64: the
+> compatible check is in kho_populate(), and early_init_dt_check_kho()
+> returns before calling it when linux,kho-bootmem is missing. So with
+> "kho-v5", an update from v7.3 on arm64 would still drop the handover
+> with no message. On x86 the receiver would print "incompatible with
+> 'kho-v5'".
+> 
+> Would a two-patch v2 be acceptable: bump KHO_FDT_COMPATIBLE to "kho-v5",
+> and add a pr_warn() in early_init_dt_check_kho() when linux,kho-fdt is
+> present without linux,kho-bootmem?
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+It sounds good, thanks!
 
-Best regards,
-Krzysztof
-
-
-
+-- 
+Pasha
 
