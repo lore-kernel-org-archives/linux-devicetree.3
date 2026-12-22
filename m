@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797926441;
-	b=WfteF/JfWZnUsvqiokdbJurxaQxiJ3h/1pjOQHNwM4fgBmns1+5VdNWFIYzcWa6YbqtP
-	 b/9mYifOe8Dc18UgZMgwz+gZynRUpM9vCZWFzlOhJsRKT1y9/bkiThSwOSeWJ8jg35bej
-	 uRyoCw9k2fryTFtwxVOXnlsYce8Yna6FOzeo2AFyKE1zsRkgiHa/YxfR71P4q8eVhSAq9
-	 NO+zN5/jQHvumqgLIQqe+L5DSnVE1pm6VLhxXnBRw8pfFJNTxJNmlCnIGzm28T0PiXSQA
-	 0l2B5COFgjR9rBrYiCcOg9VuhDYM4LhNFsgvmFmwjr7XJmOxbFl51tPPZu/xayB3O3Q==
+	b=Bldg19KayzeNj7D5rlUjgtEDQhGg4rXLg6LmnRb4utfx9PlGSCzPYG/K7zAHy7kV/Vq4
+	 BxgDcMGnEcK2Zvh+ldQqY3FCs5fLGi53kPzbZKPdoPxtOcTzGMNLNVq8vjgOAfPNaMgGM
+	 hSCXj3n7ssy4Jt6Ogt7/WOrnWPw4Atdi+b4eux4EhUBIhEloUUVqgieI/0bgVYiNo+drx
+	 +Bc+9e+n8z8tFVnrYN4gmdv7VTdEe4O67fQrs7pJmR+GLlC31sgucj5XeWThd1EDqMqoY
+	 sJ+yHjSGaZ+F/2r2mG6piTvMcKoHe8+zWyiTFPSPM3pLjbJYPHu1/cKbXW4WLX0u+GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797926441;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LvzY5+C9yeuek/X3C/0JEw/n3+Enuvxp+azUKXoP32c=;
-	b=wa2ielUOd0kNnmDLNMCJcXPUq0lL9aBwBrajVaiND+Df/hCAGAtcmPzTTYCdF2CasOY+
-	 72aOmELvQc7lnvgB0eSnaykPNr9ja4xOfizYiaMV9t7GmXiGNI+wG8T7uO/2r77jb9OA1
-	 1lm8Fe37BF0AgJ+0Uy61m0FWcO9nJjdlaesHtmP/z2lr9xpzhI3C6yg6EtbRdiNIMK+p0
-	 qVqzNb1jZL0JCzlZZgRhx5bMVmoW1xuKpZ0qWENJq6syV4SgzRgYPsOt/IoGyKAKzjQ2h
-	 gGRGdWS1ZhpqmmecDJaS+Kgy+m8Etbwwhz/3TrLFB8VX/A3B8Dy+ZRTFoxTzWQQs2/A==
+	bh=+5RDkVpfMN7bu9Ycqz9on+CdJGym5BGD8CI93k061A8=;
+	b=V0quQ6BYbyc+3y51IL78OdaqQRMY4nSHNMSathdc1h1EQwaVYfe9xuHR/PcRx1E/ZuqF
+	 l4p7g8jy4PeTO4uOOpL9i/DJwrIDZhsSG8I79TEvmbuHnockEUD9hEw7Ryb7xWwSVw4Dx
+	 aPjvm29TnSoUMpA+NaqKwhlBHbPzHXWVFYt3HOsdATb/1DhyTGo3FQb/WUUG0kADl2dSG
+	 I96LlDy0qp+fvTk4O/n+EubtWkn93clAhAp0M188C8RmgKOdTQ6JqsBFK5HYZoV3A45pv
+	 bjq+zIek2g/CnN3cY44tZxYI4v774y0HgJGu3bc8WeN1dNU3zCItGZ7c+nmjvJf6b9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WH+gIpTg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RI1PCDEN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 113F4606A333
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:00:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C27A606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WH+gIpTg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 915821F000DA;
-	Tue, 22 Dec 2026 08:00:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RI1PCDEN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465411F000DA;
+	Tue, 22 Dec 2026 08:00:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797926440;
-	bh=LvzY5+C9yeuek/X3C/0JEw/n3+Enuvxp+azUKXoP32c=;
+	s=k20260515; t=1797926441;
+	bh=+5RDkVpfMN7bu9Ycqz9on+CdJGym5BGD8CI93k061A8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WH+gIpTgKdLIIV02dflkAg2A5ykOWOp1y2hfa5g65JgAjlfFeR/sEu9x5v8mJAvCt
-	 JUH0xitHqkZls82kHqO1J0cwCsNdnQ70M5sPFka1fhtE/Xgnnb7QMLE1qB8JfZLS1P
-	 fKu5C1Yca8i4iDswYtcVVUdyjJtdaoPug5YEDHVxuAHtWRlqsGLf9FDhxwTRDy0ieA
-	 mqwiMCwTtBwQuZ+zY3T5tzSCFvENzlR9twEafBXBKdyTJorOZLM5HvKywDRKvpOGBt
-	 c7pjyPXf39IJJW5aTGEjwAJSKlwdsT+FTCCk9sYZOEg8xcg3hH4nNlxxNpKyyDC3Sg
-	 8EmRX3GU7iQAA==
-Message-ID: <sashiko-outbox-283949@kernel.org>
+	b=RI1PCDEN5FEftysx/mBvcVfaaMRgB1/fY0L82eKr9qoKtfZsH+tgfMBOi5FhE38Qd
+	 Xt2CrBiAk61ie/WqRAtRCi3aahJMcvnJ3dosaTNtORdp6+w+g3A8YHLtGEJBU70eiy
+	 iVa+6fx7YJubBopWjL07K2nkTOqFnfoPyILlS+4tUuJ6aCa+8UDn4P16bcf6TruWSm
+	 2jbhix99zNGrj7JqFxm+K6Yt54n7ZwDrun22CFPwaYxOGUSTYzKjmwv2HNQGxzYDgo
+	 IkFzmeFY0N/5U66B8krCfAegFa3WbvWMtNkYFPcDS8I0Xvc0PbThO6Y7rYvDLYTmk6
+	 PxjRDdOSJeW8A==
+Message-ID: <sashiko-outbox-283950@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v21 06/13] media: mediatek: jpeg: fix buffer state
- update timing
+Subject: Re: [PATCH v21 03/13] media: mediatek: jpeg: fix buffer structure
+ size and layout
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kyrie Wu" <kyrie.wu@mediatek.com>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261222074704.2813744-7-kyrie.wu@mediatek.com>
+In-Reply-To: <20261222074704.2813744-4-kyrie.wu@mediatek.com>
 References: <20261222074704.2813744-1-kyrie.wu@mediatek.com>
- <20261222074704.2813744-7-kyrie.wu@mediatek.com>
+ <20261222074704.2813744-4-kyrie.wu@mediatek.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -63,42 +63,68 @@ Precedence: list
 MIME-Version: 1.0
 Date: Tue, 22 Dec 2026 08:00:40 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] media: mtk-jpeg: missing Fixes trailers for put_buf() reorder
-  fixes
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] media: mtk-jpeg: mtk_jpeg_src_buf open-codes and aliases
+  v4l2_m2m_buffer.list
+- [Low] media: mediatek: jpeg: commit message says source buffers
+  instead of dst_vq
 --
 
-commit 007a47e6d75387a08b774b8aa49cbb48ea40463f
+commit da0eee2cab050276620262094f5433db8dee6791
 Author: Kyrie Wu <kyrie.wu@mediatek.com>
 
-> media: mediatek: jpeg: fix buffer state update timing
->
-> Publish destination context and frame tracking metadata only after the
-> decoder has selected a hardware core, resumed runtime PM, and prepared
-> the destination. Publish it before arming the timeout or starting hardware
-> so completion observes initialized state.
->
-> Restart the reverse scan of the done queue after completing each
-> expected frame, releasing consecutive completed frames in order.
->
-> Fixes: dedc21500334 ("media: mtk-jpegdec: add jpeg decode worker interfac=
-e")
-> Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
-> Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-> Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collab=
-ora.com>
+media: mediatek: jpeg: fix buffer structure size and layout
+
+This commit updates dst_vq->buf_struct_size in mtk_jpeg_queue_init() to
+sizeof(struct mtk_jpeg_src_buf) and moves frame_num after bs_size so
+struct vb2_v4l2_buffer b is the first member of struct mtk_jpeg_src_buf.
+
+> Updates the `buf_struct_size` in the JPEG driver to use the correct
+> structure `mtk_jpeg_src_buf` instead of `v4l2_m2m_buffer`, ensuring
+> proper handling of source buffers.
 
 [Severity: Low]
-This patch also fixes the missing break in the done-queue reorder loops
-in mtk_jpegdec_put_buf() and mtk_jpegenc_put_buf().  Should the commit
-message also include Fixes tags for the commits that introduced those
-loops?
+Should this say destination (capture) buffers instead of source buffers?
+mtk_jpeg_queue_init() already uses sizeof(struct mtk_jpeg_src_buf) for
+src_vq, and this patch updates dst_vq->buf_struct_size.
 
-  Fixes: 7915282498e3 ("media: mtk-jpegdec: add output pic reorder interfac=
-e")
-  Fixes: 841a58decd87 ("mtk-jpegenc: add output pic reorder interface")
+[ ... ]
+
+> diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.h b/drive=
+rs/media/platform/mediatek/jpeg/mtk_jpeg_core.h
+> index 6be5cf30dea1b..148fd41759b75 100644
+> --- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.h
+> +++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.h
+> @@ -85,10 +85,10 @@ struct mtk_jpeg_variant {
+>  };
+> =20
+>  struct mtk_jpeg_src_buf {
+> -	u32 frame_num;
+>  	struct vb2_v4l2_buffer b;
+>  	struct list_head list;
+>  	u32 bs_size;
+> +	u32 frame_num;
+>  	struct mtk_jpeg_dec_param dec_param;
+> =20
+>  	struct mtk_jpeg_ctx *curr_ctx;
+
+[Severity: Medium]
+Does struct mtk_jpeg_src_buf alias v4l2_m2m_buffer.list here?
+
+v4l2_m2m_buf_queue() casts buffers to struct v4l2_m2m_buffer and links
+them onto q_ctx->rdy_queue via v4l2_m2m_buffer.list.  With b at offset 0,
+mtk_jpeg_src_buf.list sits at the same offset, and mtk_jpegenc_put_buf()
+and mtk_jpegdec_put_buf() reuse it for ctx->dst_done_queue.
+
+Reusing v4l2_m2m_buffer's internal list field breaks if struct
+v4l2_m2m_buffer changes layout, and corrupts both rdy_queue and
+dst_done_queue if a capture buffer is added to dst_done_queue while still
+on rdy_queue or left on dst_done_queue across streamoff.
+
+Should struct mtk_jpeg_src_buf embed struct v4l2_m2m_buffer as its first
+member and keep a separate struct list_head for ctx->dst_done_queue?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222074704.2813=
-744-1-kyrie.wu@mediatek.com?part=3D6
+744-1-kyrie.wu@mediatek.com?part=3D3
