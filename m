@@ -1,89 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974546;
-	b=Tn68bhHxSrpOzJujypfZf01+iUOSAbK3J0p2hRLuw+eZG5qzcn9e01TCyNRVLRM/4fNh
-	 uopDin4BOH3q9jGg6U2ckIqc/Yh/knoQxKPeUmSh6oi9uGg1e+xVDduc6hz3tF6wQACB7
-	 YImHl5Wsjxy5m08iAOfZkeVxFTYK2e6cmnuduVBFtDH+2A4scNNp3SisASCLBdpp6+iHJ
-	 GZXpizUCrg7B2MLNaRcBZx+BluSQsElGc8J+024tI5hI60DXmbcczjoUlEhhg/YsH+tK5
-	 k45nFO1fHYcC4BiajN2A8p3ybuzEHzDcUKijlP9KdDnhQZw6RgBsA8bMzlrghCUDUQQ==
+	t=1797974659;
+	b=gEz57YEPuRctCGVAK+un6DUsx+kZWtIpSg5T694/j04mxk0bt3orRMEGJESHqfaeivBt
+	 Bs6dAu8zmmmLRBqCP+XAPCxPN+H1U/MSYxHbWcbG8jx4BFWBjrVR+MzTLvw0RTFp4qC/b
+	 fxmm707pro9V09gNXCMAc+WPZL1sL0mVTQQ5O+6/JLAxFie+YeL6/xdsynbAZky5JXTWI
+	 qcugA5ChoaHFeRc7wPUEPxWfGBZrriFSfkpztWoO9mTnVo1wpejJhkQ9Z1oj28yhnqjet
+	 FbO0v7YzLTRl2HtgQCrirDWY1TtmjqP4NDI1NByZYnkOtluFT7Wm6ug7IWliRgm2DiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974546;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974659;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=PPjhAJ65/7ksB9lX9lZRUMmITbdGbTkjQ+HuSfi2kv4=;
-	b=4ilCpLAkjviPcSbsTAZCTnqb2qq66djNXIa6IkdSrZVGqfPV9RXaOCGpU3z5jZcDJrWq
-	 iwyew+/RA2qwliBXREiasru1Bw97uONGacyw/3qSxOgCEv2eznVd3hT37MnmWcm9orCYT
-	 quGx3MSlM7GhphVPwd3wmcTkrp3siBCBk+sMIzAY24HNwG5R+TNgejKwXIgE6de/7GPjX
-	 jAtUlh+A+taP/stoPHDEb8MeTjooSjyHU09Z4rIIXmLlTyWTl9RZ8Teb2qZ5QFnGlkrTB
-	 EkkHFbk3VdOHdCa7/apdk8lcD2Jk/iG58CA3CWQnRryzcHYXysLRd+RsAp9/uyF8BlQ==
+	bh=25rLP2JJqZN92yjVV57aTq6OsBFtfg0d31wPZ7QPAz0=;
+	b=J/bYSKOOgSgODJ42hf309mF7EtsGRoVr/3vdJtJFTWaJK3Sy4fOQqUxNUVpKDSGm5lbN
+	 RcS6jwigXXncDwjekxOFFMLmCTAV6PqgrFLA9abYVlHsxzM9ULcdb3sdrtoP2MhC3u3pI
+	 Am6DbBb1TkY9mjVzPUPBrwbaiUuOCIHvVrqyxWq5DN4FOL2xz15oTEwZqAcU7WQwqiNW8
+	 4Kn7ck3CcXG+JvJGuL1fndVqA6UwLS8HQlCDV7W9yUPMfOFA9gB+fU6lhbzUL1v9mKNPA
+	 4AtICIp6ip1gkbbVJ2XEZxgxDVarLGNJF5vdicGsfMWU3z8hx0CKrQozkeuv0CHF0+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OU8D7qAs;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mainlining.org;
+	spf=pass smtp.mailfrom=mainlining.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=ma3Nnvxz;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=h3iwvlxe;
+	arc=none smtp.remote-ip=5.75.144.95
+Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E592606A31A
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 21:22:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E592606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B13606A31A;
+	Tue, 22 Dec 2026 21:24:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97B13606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OU8D7qAs
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdab617ee9so504085e9.3
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 13:22:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797974544; x=1798579344; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PPjhAJ65/7ksB9lX9lZRUMmITbdGbTkjQ+HuSfi2kv4=;
-        b=OU8D7qAsbFLEJQNAUdr0fJL7ef+f/wWbG4+Rv8ivjXFnM0OIRSDv8DF3/7TwzfXZbQ
-         bx7ZH7+N4a8h2ss/wuARKOlwtpqmezQ/e/mP/Sc64RDUvfktgoChTkXTORYHgq48ARck
-         A0bMhblgwPMje/jSoIAR8R1aFXhnzi6e/fyelBt9AV6QsvB0yVLyaRcS8n6aYALPDcAZ
-         txQVHbl6pFYp95S+PSHb/XTCGiK9Fxsf7W3VVkaABWSTtAiFa6s60zPKqFNNFIDhA3bY
-         RbodTKclLsTa5rIwl8OeUinfBns6fSStzU2cPT0sMRFxY2tLtEGegPf8RTJ4emiynas1
-         rEFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797974544; x=1798579344;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PPjhAJ65/7ksB9lX9lZRUMmITbdGbTkjQ+HuSfi2kv4=;
-        b=nzDf6guKwHeHoS2ifdHhyUidGT1wmuZ79YTanW8E4Mftq60V1rct8na++6kgn14gtv
-         shQjUwtc07HPxTNPFOYrL5mvDLh8rhAuL6mkbNjln1v2sRMCL3vOekXuy+QAfFWELujR
-         Ibszb3RT+By2A9vxPowQ7ecPBvIMluOgv4lYwBCIb7GV4Tm9bJ1UCiPAGhAjom9VBFDk
-         EwddqhUiXFq3QH673M5DvkRRsy4bIq/rLoujvydKyUNvSFEUxt8XB1dB0htBaC4IIRXL
-         Vrteg1Yx1UiIkhkcCaUr5nYm4q9B2f3FJpsI0xvJYQJ3fZYdssax+AzLT+9rBQzufyZi
-         7LIQ==
-X-Forwarded-Encrypted: i=1; AL+hErFdk9D0ztyu+DLjXaU/2BAEYir/RXJgRQM0Fo4TPfHVwORrovOVwaD+vnphqjQ4QYqLvk35BhTHf+zI@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHX5xAGVWWKSjD84QeLe6IbeA2/SIfkWYq00XxvxVTSeMEjlsi
-	DdfC0D0iDhgpjzaUvqYKHumx4z/xdS8K7mQqXziGxzlwVXw5ua1lZYVW
-X-Gm-Gg: AZFdTZcqwcyrG7TQedtWwkPdOsGNvLnytghaR5wEeu2kbdAjznCMJHhPvg2QLrKI5LD
-	Fx62f7+CbL+tL4/4zY4IYYxhmLdwDAcc+rIunFmbz3AFSHYh+xFQO/IfhzNaRmnYK2U9rLEacxX
-	DhahrQQbC1NdafKGA01Uo+JfQzDdbmQbo/s3Zt41N5DIa48mQ4FzGlFTB0Cz55gTAT/i/D7Cj/4
-	RdSJw+JoM82LO6s3MO9frV9ZtvtTfH11Sry8JAaey+TTJIIVc4cozR6h1OpmllMuAyr6YnY6DO7
-	Fv00tH4xQnumTVn5br4TJhbQdBh39UlohlK1TGZRLM0pI6gsp/mnJ7bbTdr82VnhGkurNNGGvN2
-	KFk+rOISYobXvy9oP5OM7A9wDp1dL1io/rRLBGcIeet4vDNvCCKK9j1LY0I3MomTkZGcheYR5I2
-	clj4KBuP0aNakb1w2Z5WpR3vjmRVfSz22xPpw7bHVk0yRi9GS2X+L/wXZ2PUlhwsbKin5U76m9t
-	BFaoDJ/MVSmTWirVuwZjNpXTRclo1DeU9AB4GIDLOhn8ANob+FYfDDvxXXvJx+8CxGpyf3NJ+uo
-	2/ovqBkDNORtPpgOn86TcexJmxR+f4dEDv+7F6IsJhoM4GWulM/h6SK1+Hpv61mpXZgsaKWpElb
-	/1V+ADt6YR3RNRhEb4XRJi1IX8MMxPPYRTvVDwCEVufgagJSJBIR11nLS
-X-Received: by 2002:a05:600c:4930:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bdcf89498fmr43958545e9.2.1797974544459;
-        Tue, 22 Dec 2026 13:22:24 -0800 (PST)
-Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f96d9sm405848685e9.8.2026.12.22.13.22.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 13:22:24 -0800 (PST)
-Message-ID: <d0da09a2-6272-467f-b3a4-68abb242c19e@gmail.com>
-Date: Tue, 22 Dec 2026 23:22:22 +0200
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=ma3Nnvxz;
+	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=h3iwvlxe
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=From:To:Subject:Date:Message-ID; t=1797974617; bh=25rLP2JJqZN92yjVV57aTq6
+	OsBFtfg0d31wPZ7QPAz0=; b=ma3NnvxzJlyoY5kCQh2UUcgAyz3HUkQgvlBVrm20wZ32bHrTIN
+	3MKFj44+csI50mLpVa36ZX1X36Q+o/TrBlBA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=From:To:Subject:Date:Message-ID; t=1797974617; bh=25rLP2JJqZN92yjVV57aTq6
+	OsBFtfg0d31wPZ7QPAz0=; b=h3iwvlxec4uzuCmuOWKQMr2FrBVWhPNOgtVa5KrR9UfyK60doi
+	cdSxKsq0KJXpnCm7jh4lpyCj1soRhRnDx8PCX8LKZD/VEePeEJTf8A13XogmYoq6U5Ym6Ai6nez
+	tV7N8p8SDJTYG8ktUGQPyyZO9lrBXxPaTqKkEp1N86bXUH2imXUVnBpt6gyqupGL8PGn/tyJ0P+
+	xY4MVa1cMguXuZpiJaeBlWD45uf3q6UKfKFM6DUZ4ey3r9kEMkOhqbtYdfSBUCF0RvZvi8tzVi8
+	C0+wChEFe959+APJ73ryXVbI2FIpL9pYvgO4b2/sGRsezCKUjIjRsu87IumNznJd3SA==;
+Message-Instance: m=1; h=sha256:heJvDTstF8WVPgaZMNUfopEerzPqVgbSFGz8jx6b
+	dXE=:uTRDHHlKWGJVQrEq2bK7sblBbByJvnVFvH8hzvb3lZ4=;
+DKIM2-Signature: i=1; m=1; t=1797974617; d=mainlining.org; mf=PG11emFmZmVy
+	a2FkaXJAbWFpbmxpbmluZy5vcmc+; rt=PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFuZGVyc3Nv
+	bkBrZXJuZWwub3JnPg==,PGFuZGkuc2h5dGlAa2VybmVsLm9yZz4=,PGJvZEBrZXJuZWwub3Jn
+	Pg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsr
+	ZHRAa2VybmVsLm9yZz4=,PGtyemtAa2VybmVsLm9yZz4=,PG1jaGVoYWJAa2VybmVsLm9yZz4=,
+	PHJmb3NzQGtlcm5lbC5vcmc+,PHJvYmhAa2VybmVsLm9yZz4=,PGJyeWFuLm9kb25vZ2h1ZUBs
+	aW5hcm8ub3JnPg==,PHZsYWRpbWlyLnphcG9sc2tpeUBsaW5hcm8ub3JnPg==,PGxvaWMucG91
+	bGFpbkBvc3MucXVhbGNvbW0uY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,
+	PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWkyY0B2Z2VyLmtlcm5l
+	bC5vcmc+,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LW1lZGlhQHZnZXIu
+	a2VybmVsLm9yZz4=,PHBob25lLWRldmVsQHZnZXIua2VybmVsLm9yZz4=; s=
+	v2-ed25519-20261206:ed25519-sha256:9wccuBZLjhUj+nQzGNQ0tAEYjDIDmGTIPEMP3oLS
+	/U4rJf8f43X1JoO/9HXfu8kyPxZzvvjaty3sYNhUXYQiAA==|v2-mldsa44-20261206:
+	mldsa44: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|
+	v2-rsa-20261206:rsa-sha256:mPP02E8flZMWfa0VTM1o4YsfT39ac+lBn6/OCV5WDK7fCGy/
+	CpcpqFhzYLwJ/drqIt6gLoiSJH5S7snFEC/u3WWjDWC8wJ7DxI6u2+8+zyjm5QM9xD4xJGa9
+	iuwwqNeSYo5N1ljyA2mSbEqP3uZ/xp2xwPZ3dhEs+sY78+aHttqLcX0HJ0h8gJHRBBFUa+hi
+	kLPodXREEjaYFzK+ZyfrShImAptX39pL27rl27CmIYGJ92NPZ4jHsPr1rFTANzRPkh1gnepZ
+	c1HMzchGsqb16iF7Ud5anuWCduHvl5OdLf4e55Z8BwhKbKyAr5aYZhOczBYElnpnt4HFRMeU
+	7yQxPQ==;
+Message-ID: <746842e9-d97e-4046-842c-ff17f5e46510@mainlining.org>
+Date: Wed, 23 Dec 2026 00:23:34 +0300
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,26 +125,106 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] dt-bindings: media: i2c: dongwoon,dw9768: add Giantec
- GT9764
-To: Mingxuan Guo <gmx472@qq.com>, Sakari Ailus
- <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-References: <tencent_D9A0A9BF766957BDB9C77A8EFA5941993908@qq.com>
+Subject: Re: [PATCH 1/9] dt-bindings: i2c: qcom-cci: Document opp table
+ properties
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, Robert Foss <rfoss@kernel.org>,
+ Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Bryan O'Donoghue <bod@kernel.org>, linux-arm-msm@vger.kernel.org,
+ linux-i2c@vger.kernel.org, phone-devel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
+ <20261222-msm8952-camss-support-v1-1-a709c141d393@mainlining.org>
+ <179795397462.221401.4069527757164235286.b4-reply@b4>
+ <c5d37b8c-6495-4bfa-ba48-5f9178a08749@mainlining.org>
+ <CAFEp6-2-jMaT1JXCWXva5Sv_rtu-FSMAR3r37FPGEvnuH-qH_w@mail.gmail.com>
+From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 Content-Language: en-US
-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-In-Reply-To: <tencent_D9A0A9BF766957BDB9C77A8EFA5941993908@qq.com>
+In-Reply-To: <CAFEp6-2-jMaT1JXCWXva5Sv_rtu-FSMAR3r37FPGEvnuH-qH_w@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-For what it is worth, this works on a second device. 
-The Motorola Edge 50 Pro (SM7550) front camera has a GT9764. With
 
-	compatible = "giantec,gt9764", "giantec,gt9769";
 
-the existing dw9768 driver binds through the GT9769 entry and
-moves the lens, with no driver change. This is on
-v7.4-rc5 plus SM7550 support that I have not upstreamed yet.
+On Tue, 22 Dec 2026 21:45:55 +0100, Loic Poulain wrote:
+> On Tue, Dec 22, 2026 at 5:47 PM Muzaffer Kadir
+> <muzafferkadir@mainlining.org> wrote:
+>>
+>> Hi Krzysztof,
+>>
+>> Thanks for review.
+>>
+>> On Tue, 22 Dec 2026 16:39:34 +0100, Krzysztof Kozlowski wrote:
+>>> On 2026-12-22 11:16 +0300, Muzaffer Kadir wrote:
+>>>> CCI support for opp tables were added in this commit:
+>>>> commit fa1eb3af12fa ("i2c: qcom-cci: Enforce the required CCI clock rate")
+>>>>
+>>>
+>>> Hm, so how was it even tested if DTS could not have any opp-table
+>>> reference?
+>>
+>> I can't speak for that commit. I tested it here with the OPP table
+>> from patch 8, on GM 5 Plus (shamrock).
+> 
+> To provide some background, although this was not the primary
+> objective, the mentioned patch does indeed introduce support for
+> DTS-defined OPP tables, as it relies on the dev_pm_opp_set_rate()
+> wrapper to set the clock rate, making it DTS OPP-table ready. However,
+> dev_pm_opp_set_rate() also sets the clock rate when no OPP table is
+> defined in the DTS. In that case, the available OPP rates are
+> determined directly by the clock's capabilities. This is the
+> configuration against which the patch has been tested so far. No
+> DTS-defined OPP table has yet been used for this purpose.
+> 
+> So it's important to double-check that the CCI bus frequencies and
+> voltages are correctly correlated/applied (e.g. by inspecting debugfs)
+> in regards to the DTS-defined OPP table.
+> 
+> Regards,
+> Loic
+> 
+
+Hi Loic,
+
+Thanks for the reply.
+
+I did check the CCI clock rate from debugfs before sending the series
+and it was 19.2 Mhz as expected.
+
+But I can't say anything about voltages as I don't know about it fully.
+Where can I check the voltages?
+
+If it is unwanted I can remove this change from series.
+
+Best regards,
+Muzaffer Kadir
+
+>>
+>>>
+>>>> But wasn't documented.
+>>>
+>>> It is one sentence.
+>>>
+>>>> Document it so we can use operating-points
+>>>> on cci.
+>>>
+>>> Explain why do we want it briefly. We do not accept new bindings just
+>>> because someone sneaked in via driver subsystem without review.
+>>
+>> CCI needs 19.2 MHz or 37.5 MHz depending on the I2C bus speed, and
+>> each rate needs its own VDDCX level. The OPP table describes which
+>> level goes with which rate, so the driver can request it.
+>>
+>> I will improve the commit messages in v2.
+>>
+>> Best Regards,
+>> Muzaffer Kadir
+>>
+
