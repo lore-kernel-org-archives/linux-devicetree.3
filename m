@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797964570;
-	b=kD3OlU7HXC9SebF/0eK7mronuwiHDBG/4I6xPjo90ls+RsMEQbVEvJ0bjhEUXez7p9yu
-	 RE0gGn/908ji4VfdoV++Lauso0NncYVxmGd3nMKGn1me9O9ZA3V6x2kEKAaj3VLmsHo5E
-	 Wsg1aHsnKLsliUkA05NDZEmRckAwRg3Kz/eWdOAtipUQw/KxpKotqz2+r4Opokbw0uY5s
-	 +J4in/qC6L7m2B83YEfZRu9C50TLNVoajvKfZmKMYIpTYR7qqYTE7zlRtAJIusUoxNkSu
-	 xPgSYuNQ3ttZdXAMha7nP4zZYC6scV49OqyBl6MZwZnw0giTTgWBOcbsX9wJadN/XvQ==
+	t=1797964852;
+	b=jxpjo0b2nA6Q6JQBs9oezJjNncQc/PfSrzPf169SEgGaLICgO6hMAEjV8o60jrpSUdW8
+	 2TvsXRVR85bI5nInnHkreC9a/NqEZS7cnL+cp8M2+ben5zi5wXot4rSTl/8D5AyrLZ1Xc
+	 SQfxYorjI3NNCRQp4txlD6xY8lnbM+16XQUJ7jmKp7Fu85kaGFjYDI5Cwv0zAx0oX28SS
+	 wmud8OYqFwJCHONuoQqWDUFRK1JvrOgQcDUfQa7K1szigOuX6CzOF91QXHNRBg+SW36Xc
+	 QRjKEf3F9B+d1qtDh6nXaQH1YYYEkmkvWj2Xoou3Q9ahHxRx4Tnefu7+8B7HgYLTmhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797964570;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=daQg058g+UjQfQ+YmlCQJY7CMGVimVoMVl41eGTI8fY=;
-	b=n8Sw+FYUPS7JzZ2Qs+CZ1rN2QFo9lM6KG/rp2gir1PS+V8HPUh/SaG8s4F/t7DvUwX77
-	 yS2TuFwPDwXiCKCLF/dLFxeki0fJ4DKX6I8ESxu1PIfI0xzFJapnlgKxonP3i4P+ONemi
-	 Af4GRJIbBjdsNI0huCXJPu9/wtgp/8uqLYUOmiP41VKeg5gmbYJuo7Jywm6gKCvyxEIJL
-	 7h0kYE/CYmON46vD05Y6WLe1I22mUuXt75Mq4AB7/cVabvuEHwbBcxKYlNrRo9xEl6yiF
-	 F6lhTrYsaXbExRBS9tX3Wn+Y6MVeMGNztwBwGKH9jLa7ij2SnxXn/OO2/YgMh7O6d7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797964852;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
+	bh=nWoDlwO6L50nTNrcOLg2Nb2LTcb7Rvoc8onfcaGZgTY=;
+	b=xxRc/wxLLNga0O2BMTx/+ZhB1/k0QRviIkTSgpsSMTsqu9dSnT3XKe/wihxEyEkmzFr6
+	 T5H7g63Edl9Z4cbreVTX1Jh84dJkJVNN3ZLyMnJS7JBd/ZI5ba4OvpYikJzhBDHKDaNSk
+	 KrDFFEJk4IVqkzRwurmb6K54ULutIxShTDPG82e19pmO9E0yrnuKlmzITEX80HapdlAcx
+	 NO89raW3ggXfyo1RGyvfR8Uu6ACX9AyHAawZ8uvkxFMrV8depPCeYA9gkKxkcA2NLIy+Y
+	 6ojGfA+tEvq0Fz8I/R4YHSG60Iwzy8doqBgapko5tq7f4qbwX4Ijo+neEpugI8cs5Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WpfPbsli;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TFSNof4M;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B797C606A31A
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 18:36:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A56FE606A334
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 18:40:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A56FE606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WpfPbsli
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29B101F000D9;
-	Tue, 22 Dec 2026 18:36:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797964570;
-	bh=daQg058g+UjQfQ+YmlCQJY7CMGVimVoMVl41eGTI8fY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WpfPbsli1mJ0UV7OK0W8WsMm2R9WizWc2KARJSNm4B2kQ+xAeVdk1Ki9nDNiwHaYO
-	 7tOwOablN3KX7k/Fo37P5HNtgWwVsPxXqfIfEJ9C0idVI1KMSCCpBTRB4itqc0uMce
-	 7rgONFqAQJn16oRe8DQ1icyO4QiO70MIjUNeUPJrT18vrINinbrvehb8x0/ZxTa4Jj
-	 Gu1p4lF83aRWKc9+fLCdLCs4b7nIlJJAjF1Fj5DiCKBXYglnQ7r+kn0Ja61vQzly+2
-	 tddvRPcoFi1BIdmZd4ivkWtDnVQTiyMnZlVoOp68bXbi6exzX9pC+51JpwFn3g/je/
-	 khNx06FybxiUw==
-Message-ID: <sashiko-outbox-284816@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 21/22] phy: cadence-torrent: rewrite Torrent PHY
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Benjamin Robin" <benjamin.robin@bootlin.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261222-phy-cadence-torrent-ng-v4-21-5319a401a2e0@bootlin.com>
-References: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
- <20261222-phy-cadence-torrent-ng-v4-21-5319a401a2e0@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TFSNof4M
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cd69954c755so972988a12.3
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 10:40:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797964851; x=1798569651; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nWoDlwO6L50nTNrcOLg2Nb2LTcb7Rvoc8onfcaGZgTY=;
+        b=TFSNof4McUgionzt5CtEWNK0OD98Z72Hw8Se+DF2WECjh3puNiQuCYVkLPKCH07N8m
+         tYXYNPxXeoy5QUscahr3aQ+Q81oeBwdkXh3nmnaJoEtC2kSQUiwSH6CPbK1EBUGV9WxZ
+         8IfHZ4Ogu6Yc0Y94+svvFQMRHJFfWXvs23p0TrZvXdFFNa043C9WRUctteSq/tIjYAP8
+         ulnRM/LAh5Sc6r4tszja4pDImpXdWGRVmJEOzCgVFi3k6/mPXu34a91vxYVrXWDGf2E+
+         g0tRQxFGKvUjEjQEsBk3MAZtd+tTDSMDqq/rXt30XuVMYnjEGML4T3d6yo1m4ggwPAHN
+         66qw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797964851; x=1798569651;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nWoDlwO6L50nTNrcOLg2Nb2LTcb7Rvoc8onfcaGZgTY=;
+        b=ocY8uE3VrT0QTCn1nw8rhtjns4pUT8lJ3efZn57VAFLtnT4VLd35IwBXM2mRwswap3
+         pzG7SLMM641fmLOX9x3IjzSJVF0D2UwQ/Ei77BQSjeBNMFv4v2hr+WYWilWE6V57YtRh
+         v/Cn5rkO2T1c9L1JlXHJ322Y3LJVnVFwvvwIDZSh/iGGRIsnGH1bJcC3bexGThWHCRqF
+         xxf9ypoEAG/fP4q6VOSWywn2mxhxlHMECBX2pjEvb109E0GVwE1Rl8cEFBNWPaH9xa8B
+         A4GSZuQdYX9gNXS7nzieltL/h89PYOW6GBda4ICjCyJpXNOKZtdfMM+ifxwuhUQG3DZ5
+         sRrg==
+X-Gm-Message-State: AB4q+uE/z0XNIRy8ND7ITqrnKzWbHVsAcgM9Yjmoya+tHyVU/6tUTE3z
+	y/5N47FMhC99PKOuIVMZregwtpJKx5GaXlpas2luXRPpoLmeTYRUUCBX
+X-Gm-Gg: AZFdTZcR3qhZfTe846xQ/LkEpiTtpLSa8rqBK7IuW3xiu7pLbfcPg6rV3l23CU1SBD1
+	/D35Z/sS51ryBPd4mVik5i6O1t4uJjBfpnaGXO75dJOsKADtTvfVzfaH2b07E3F8GUtrR45v6qb
+	dY/w1HAWfnnT93uwkJa/wIFSLrh1cmkXSQUJHazEYqPp9FvtFvNF7anD9fs0mAk2i600Kjk+r56
+	kDQJXKNXdq1CjVYa6c5Zon4SZsfmoSDiOWGeUFGkpo1q2XHsptbXXzCx2jAJ2IRtB9KUk/R/WWc
+	a+G2K+mkmPdjaMhJBS3gdUx5O1E9mo0124bUXrV9pS+ZnlJNmuWvECahhOIOMSilSr3xnKgfnwN
+	DFuIUsROwnBdr+EH62mJpExa/+pHMOOcH6x3hJW39NrmocwLB/357GfkGwDNh0Gk1H9ce1dDxa3
+	QYibOwB8Pxfwm7uhoh0oCjm2T6doOthXv4b2bxuAAe1VcpvNLC+86IYCU3O+L4vNVF/4yTqedjV
+	W8tdg7irlCGY0a03tAKj+yJQYyGGF2Dr2r7OQMLPm5VCSlZvNZCs13ieXHb6ghEacgzvwSuEJHk
+	vYuVpcVFYi5EHppnGykH6QiWGJDZi9qykDW/F2HoVVPIuiwuFFWOfk+9ucBmM8M=
+X-Received: by 2002:a17:90b:524d:b0:3b9:b5cf:2ce0 with SMTP id 98e67ed59e1d1-3bbbb4c6805mr2553240a91.36.1797964850760;
+        Tue, 22 Dec 2026 10:40:50 -0800 (PST)
+Received: from silicon.doe.home ([197.250.83.30])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b086e607sm18050439a91.7.2026.12.22.10.40.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 10:40:50 -0800 (PST)
+From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com,
+ lee@kernel.org, Ulf Hansson <ulfh@kernel.org>
+Subject: Re: [PATCH v2 2/6] mfd: zx297520v3: Add socsys to the mfd host driver
+Date: Tue, 22 Dec 2026 21:40:40 +0300
+Message-ID: <WiwrFokmQWa2Qf9etqY5Bg@gmail.com>
+In-Reply-To: <sashiko-outbox-283369@kernel.org>
+References:
+ <20261222-zx29usb-v2-0-24b72874c3e5@gmail.com>
+ <20261222-zx29usb-v2-2-24b72874c3e5@gmail.com>
+ <sashiko-outbox-283369@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,245 +99,54 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 18:36:09 +0000
+Content-Type: multipart/signed; boundary="nextPartdY8De-C4RV6VyN3pHyOm9A";
+ micalg="pgp-sha256"; protocol="application/pgp-signature"
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] phy: cadence-torrent: wrong PLL for QSGMII rate 1 in
-  tp_link_cfgs
-- [High] phy: cadence-torrent: tp_phy_on() resets already-configured DP
-  link
-- [High] phy: cadence-torrent: tp_write_pll_vco_regs() writes 0x3DDA to
-  FBR PLL1
-- [Medium] phy: cadence-torrent: tp_ref_clk_init() validates each refclk
-  against all links
-- [Medium] phy: cadence-torrent: tp_phy_on() error path resets active
-  preconfigured links
-- [Medium] phy: cadence-torrent: divide-by-zero in
-  tp_dp_update_pll_freq() after resume err
---
+--nextPartdY8De-C4RV6VyN3pHyOm9A
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
+From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v2 2/6] mfd: zx297520v3: Add socsys to the mfd host driver
+Date: Tue, 22 Dec 2026 21:40:40 +0300
+Message-ID: <WiwrFokmQWa2Qf9etqY5Bg@gmail.com>
+In-Reply-To: <sashiko-outbox-283369@kernel.org>
+MIME-Version: 1.0
 
-commit 4f60e161d4e068454d53bb866307a2dae086040f
-Author: Benjamin Robin <benjamin.robin@bootlin.com>
+Am Dienstag, 22. Dezember 2026, 00:57:04 Ostafrikanische Zeit schrieb sashiko-
+bot@kernel.org:
+> Since the zte,zx297520v3-socsys DT node is a flat syscon node, the power
+> domain driver can bind to it directly for now and migrate to MFD without a
+> DT ABI change once a second subsystem child driver is added.
 
-phy: cadence-torrent: rewrite Torrent PHY driver
+I think this would work for me as long as switching to the MFD parent/child 
+setup when I introduce the ethernet resets doesn't cause problems. I think the 
+MFD and pmdomain changes will have to be properly synchronized, otherwise 
+we'll have two drivers fighting over .compatible="zte,zx297520v3-socsys".
+--nextPartdY8De-C4RV6VyN3pHyOm9A
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
 
-This commit replaces the static per-configuration register tables in the
-Cadence Torrent PHY driver with runtime PLL and reference clock register
-calculations and per-register lookup tables keyed by standard, revision,
-and process node.
+-----BEGIN PGP SIGNATURE-----
 
-> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
-nce/phy-cadence-torrent.c
-> index 915fdca3be7b0..70bc6952e7acf 100644
-> --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsqxCgbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMywyAAoJED0TvMhUTxoiSFoQAKXzhIzTy89CCzyjjzFC
+x404n3hs8B0m/U3Tsfe7n31rve4BQNP2sxe4ZGIz/skHGr1xtRbj4bBWnm/wkLc/
+rKadPY1Ov33mDoi6DDnQJFJp330Yp+4AwvqD+fTn9E9n9Ps647ZBAYIQGB4BGZLc
+RJYJtV8xupeCh6wgWRntjBG5yhywn7iVrE4Op6tU6x+wALpOsHv2QrpLMW1G39vG
+zgEUFzaptsu5RDHjCAzAm8VYIfUySzBIR8FdgCxAy/go74igT9Nd5j5iRSJQpYwH
+sYZHIY9AgrEl2Pyin8IV0bo97BTeTb3I01BaDNIdANokmb3VxylLuOXkNlbABxDC
+YyC8d/mV3QKAnXC9oNVBL5hmKpns2J4ZWm6vKJsl66QUfw6WSrOyWtWN+hG0QzYW
+mZG0sE8TYQpRBmVmjE93Odr05x1p0oSRKGNKDmW1pohlBHydL+SYELL++ign5Uh2
+J137rx4YARBOCwkBIFmap3U820ElHq/YpwB0Scdsj3sPkktDKTIJUM1A6+Yr0ZcW
+3PRdbDSCSehhRp8AhZuAAuxv7mtkHG0xfzAkUDMyvJXLQQThfsNbR3Es9mYD7PN1
+eXkT2bzLAvaZ0xK8lXD4pNPmPxwzqi9947DqY/Vfiigs/a8Ci6WlKSYa9kX1DQj7
+GpaaM9uk7A5p8718068X+YvU
+=U2lJ
+-----END PGP SIGNATURE-----
 
-[ ... ]
+--nextPartdY8De-C4RV6VyN3pHyOm9A--
 
-> @@ -401,57 +519,462 @@ enum phy_powerstate {
 
-[ ... ]
 
-> +static const struct tp_link_cfg tp_link_cfgs[] =3D {
-
-[ ... ]
-
-> +	{
-> +		/* PLL 0 M0: PCIe (No SSC), PLL 0 M1: PCIe (No SSC), PLL 1: SGMII */
-> +		.std0 =3D STD0_PCIE_SL,	.std1 =3D STD1_SGMII_1G_5G_US,
-> +		.pll_freq =3D { PLL_10_00_GHZ, PLL_8_00_GHZ, PLL_10_00_GHZ },
-> +		.phy_pll_cfg =3D 0x0003,
-> +		.pll_clk_sel =3D { 0x0601, 0x0400, 0x0601 },
-> +		.xcvr_diag_plldrc_ctrl =3D { 0x0012, 0x091B },
-> +		.xcvr_diag_hsclk_sel =3D { 0x0000, 0x0101 },
-> +		.xcvr_diag_hsclk_div =3D { 0x0001, 0x0003 },
-> +	},
-
-[Severity: High]
-Does nibble 1 of xcvr_diag_plldrc_ctrl[1] and xcvr_diag_hsclk_sel[1]
-route QSGMII to PLL0 instead of PLL1 here?
-
-In drivers/phy/ti/phy-j721e-wiz.c:wiz_mode_select(), PHY_TYPE_QSGMII
-uses LANE_MODE_GEN2 (rate index 1), which is controlled by bits [7:4]
-of these registers.  Setting xcvr_diag_plldrc_ctrl[1] to 0x091B (bit 7
-clear) and xcvr_diag_hsclk_sel[1] to 0x0101 (bits [5:4] clear) selects
-PLL0 for rate 1 instead of PLL1 (unlike 0x0A9B / 0x0111 in the
-STD0_USXGMII + STD1_SGMII_1G_5G entry, or 0x009B / 0x0011 in the
-previous driver).
-
-On boards pairing single-link PCIe Gen3 with QSGMII such as J7200
-(k3-j7200-common-proc-board.dts), this corrupts the QSGMII lane clock
-as soon as PCIe switches PLL0 to 8 GHz for Gen3 or enables independent
-SSC.
-
-[ ... ]
-
-> @@ -606,5125 +1129,4308 @@ static void tp_dptx_deassert_phy_reset(const s=
-truct tp_data *tp_data)
-
-[ ... ]
-
-> +static void tp_write_pll_vco_regs(const struct tp_data *tp_data, enum tp=
-_pll_id pll_id)
-> +{
-
-[ ... ]
-
-> +	/* Check if PCIE_SL is used with a reference clock of 100 MHz */
-> +	bool pcie_sl_with_100mhz =3D (ref_clk_hz =3D=3D 100000000U) && (std0->t=
-ype =3D=3D STD_TYPE_PCIE) &&
-> +				   ((std0->flags & STD_FLAG_PCIE_ML) =3D=3D 0);
-
-[ ... ]
-
-> +	/* VCO cal PLL clock counter start */
-> +	if (!pll->ssc && pcie_sl_with_100mhz &&
-> +	    ((tech_tag & (TECH_TSMC_5 | TECH_SS_5 | TECH_SS_7)) ||
-> +	    ((tech_tag & TECH_TSMC_7) && (rev_msk & REV_MSK_R200P)))) {
-> +		/* Special condition */
-> +		val =3D 0x3DDA;
-
-[Severity: High]
-Can this write the 500 MHz DR-mode counter value 0x3DDA into
-CMN_PLL1_VCOCAL_PLLCNT_START when PLL1_MODE0 is configured in 100 MHz
-FBR mode?
-
-When single-link PCIe is paired with a second standard (std1->type !=3D
-STD_TYPE_NONE), tp_calc_pll_fb_div_modes() sets PLL1_MODE0 to
-PLL_FB_DIV_MODE_FBR, and both tp_write_pll_ctrl_reg() and
-tp_write_pll_lock_regs() program PLL1 for 100 MHz FBR mode.  Because
-pcie_sl_with_100mhz only inspects std0, PLL1_MODE0 without SSC on
-TSMC-5, SS-5, SS-7, or TSMC-7 (REV_R200+) still takes the 0x3DDA
-branch instead of computing 0x0C5F, causing a 5x VCO calibration
-mismatch that prevents PLL1 from locking.
-
-Gating this special condition on pll->fb_div_mode =3D=3D PLL_FB_DIV_MODE_DR
-would keep 0x3DDA for DR-mode PLLs while computing 0x0C5F for FBR-mode
-PLL1.
-
-[ ... ]
-
-> +static int tp_dp_update_pll_freq(struct tp_data *tp_data, const struct t=
-p_standard *std,
-> +				 const struct tp_link *link, enum tp_pll_id pll_id)
-> +{
-> +	const struct tp_link_cfg *link_cfg =3D tp_data->link_cfg;
-> +	struct tp_pll_data *pll =3D &tp_data->plls[pll_id];
-> +	u16 bit_rate =3D link->bit_rate;
-> +	u32 pll_freq_khz =3D 0;
-> +	u16 val;
-> +
-> +	if (link_cfg->pll_freq[pll_id] !=3D PLL_DP)
-> +		return -EINVAL;
-> +
-> +	pll_freq_khz =3D tp_dp_pll_freq_from_bit_rate(bit_rate);
-> +	if (pll_freq_khz =3D=3D 0)
-> +		return -EINVAL;
-> +
-> +	pll->freq_khz =3D pll_freq_khz;
-> +	pll->ssc =3D (std->ssc_mode =3D=3D CDNS_SERDES_INTERNAL_SSC);
-> +	pll->fractional_mode =3D tp_is_pll_fractional_mode_required(pll);
-
-[Severity: Medium]
-Can tp_dp_update_pll_freq() divide by zero if pll->ref_clk_khz has not
-been populated yet?
-
-When cdns_torrent_phy_probe() finds an already-configured PHY, it skips
-tp_ref_clks_init() and tp_configure_links(), leaving
-plls[].ref_clk_khz at 0.  On a later system resume, if
-tp_resume_noirq() succeeds in tp_ref_clks_init() (setting
-ref_clks_initialized =3D true) and then fails in reset_control_assert()
-before tp_configure_links(), the failed: path returns without calling
-tp_ref_clks_uninit() (also leaking the enabled reference clocks) and
-leaves plls[].ref_clk_khz =3D=3D 0.
-
-A subsequent DisplayPort phy_configure() with set_rate then reaches
-tp_dp_update_pll_freq() and divides by zero in
-tp_is_pll_fractional_mode_required() and tp_write_pll_regs().
-Populating pll->ref_clk_khz from tp_data->ref_clk_khz / ref_clk1_khz
-here and calling tp_ref_clks_uninit() on the resume error path would
-prevent both issues.
-
-[ ... ]
-
-> +static int tp_phy_on(struct phy *phy)
-> +{
-> +	struct tp_link *link =3D phy_get_drvdata(phy);
-> +	struct tp_data *tp_data =3D dev_get_drvdata(phy->dev.parent);
-> +	int ret;
-> +
-> +	mutex_lock(&tp_data->lock);
-> +
-> +	/*
-> +	 * Initialize the DPTX registers from phy_power_on() rather than phy_in=
-it():
-> +	 * their state may not survive suspend, and phy_init() only runs once a=
-t probe time.
-> +	 */
-> +	if (link->type =3D=3D STD_TYPE_DP)
-> +		tp_dp_phy_init(tp_data, link);
-
-[Severity: High]
-Does calling tp_dp_phy_init() unconditionally here break a
-bootloader-preconfigured DisplayPort link on its first phy_power_on()?
-
-tp_dp_phy_init() calls tp_dp_set_lanes(), which asserts master lane
-reset and clears PHY_PMA_XCVR_PLLCLK_EN and
-PHY_PMA_XCVR_POWER_STATE_REQ to 0.  Immediately after, tp_start_link()
-skips tp_dp_run() because link->already_configured is still true until
-tp_start_link() returns, leaving the DisplayPort lanes powered down
-with their PLL clock disabled while tp_phy_on() returns 0.
-
-[ ... ]
-
-> +reset_link:
-> +	tp_control_link_reset(link, true);
-> +phy_reset:
-> +	if (tp_data->nb_phy_on =3D=3D 0)
-> +		tp_control_phy_reset(tp_data, true);
-
-[Severity: Medium]
-Should the phy_reset: error path check
-!has_already_configured_link(tp_data) before asserting the shared
-phy_rst, as tp_phy_off() does?
-
-On a multi-link bootloader-preconfigured PHY, all links start with
-already_configured set and nb_phy_on =3D=3D 0.  If powering on the first
-link fails in tp_control_link_reset() or tp_start_link(), asserting the
-global phy_rst here tears down sibling links that are still running
-from bootloader configuration.
-
-[ ... ]
-
-> +static int tp_ref_clk_init(const struct tp_data *tp_data, struct clk *cl=
-k, const char *name,
-> +			   u32 *p_ref_clk_khz)
-> +{
-
-[ ... ]
-
-> +	for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
-> +		if (!tp_is_ref_freq_supported(tp_data->links[i].type, ref_clk_rate)) {
-> +			dev_err(dev, "Invalid %s ref clock rate: %lu Hz\n", name, ref_clk_rat=
-e);
-> +			ret =3D -EINVAL;
-> +			goto disable_clk;
-> +		}
-> +	}
-
-[Severity: Medium]
-Does validating ref_clk_rate against every link break valid dual-refclk
-multi-protocol configurations?
-
-Because tp_is_ref_freq_supported() has non-overlapping frequency tables
-across protocols (for example, STD_TYPE_SATA excludes 156.25 MHz while
-STD_TYPE_USXGMII excludes 150 MHz), a valid setup such as STD0_SATA
-(100 MHz or 150 MHz on refclk) paired with STD1_USXGMII (156.25 MHz on
-pll1_refclk) fails probe and resume with -EINVAL.  When pll1_refclk is
-present, each clock should only be checked against the standard driven
-by its own PLL.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-phy-cadenc=
-e-torrent-ng-v4-0-5319a401a2e0@bootlin.com?part=3D21
