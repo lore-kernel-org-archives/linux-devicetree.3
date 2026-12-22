@@ -1,110 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934154;
-	b=zN21PrQh0lBynwGxG0xq3SVa2exCUEVjYZWOqDuuTq0NwO5CvVLxyz/IsBndymw9aX+q
-	 HMy+zxUhOMNAF6+PUHbaAca2lY/kXBSi2QgNh6FJYzI5RuRrbxL76/UHZUzJ0IyRSLBjK
-	 StkOTzKvpgIcN57+NOZrA6IpzDZSxSxdepBs2ZlOb6kzEHt5KzXTfM+9sQEpeHj4Ycimf
-	 I3pO1dT2b9+XSEli0duvl0h1ZHpim6h4JFbw28RywSMp0t+7RGmUmw53gN2FuG6rKh5h5
-	 PcsjweAe8ApLGgFllXqRFN6bs08ocbvp1wN2EGmb2aQz3WaaeTdFHtNq3qMUfbKmZ6g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934154;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rdZI3xYzL02E4KSeqskT0C8iDUJafHtv8BC6IW7adsE=;
-	b=Z5J74zeXX9azIqpW7xUwcwnIlpzj7QfI8/xEi8fY8fLR4fW8rXxNTdEZTbwB8/25ASDb
-	 smFeb/yzX8fwzPiH451yNsySFBzX2ep1mQ4INrWy4crtSmVNz8EQaEF1AASX136Q6Xgya
-	 gjVKImTItTHBFNqO+L0qqg5Z2vXYjrmpKYYCTc97Rn1a873PmjSxfy9MDHmxCOdD/23Tn
-	 VP0UpVxmOcFTmwchGo9jcPz677qX6L06xaDttDc3Xlp5o8cjXtOS0V1E18nWBve28e5iV
-	 c3a0tAf9Re685DFm66SRFJgLzGWA++gaZp45Y1Jv9wZ949VMd52oXQGznOUQ+C8JbOA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KS85hYUm;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797934184;
+	b=JFl5Btsvnb858b47fpJdc8CIEV71wDjZ6N9AoCuhzVO4CTLo5W77jIhdJ6naiHecraw4
+	 L4wKR8pFDnVm08GllZ6G4eD4kGYfwcbn2QvowDg0T8So/zmrDJTs7n93ZwHAH4jTcWuF0
+	 DiL5in312uXdggzP0pahjk4HKX0LEbouXTt53I709qlxVTnYr+hOl11bRH/5W17iu4rmY
+	 jXo1eAqJBkYj0y9FHA8becc/HUrDFVU/g4MRWAYwpudpQ9Is1+LFE2sGA6phw+NctbV0N
+	 x6i08qhVy7FUBAa4zjEnY83idItrFDanGT7avCBadlUUiitDZog8UvNGJK7Q5bbR8OQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934184;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-ZohoMailClient;
+	bh=LdhY4ty/kTNBt9lsAuhpV0w/Pp9ulmmsj9sFSJ+Y2tY=;
+	b=b+8ONIU1Nso1kVPAJ/yZNdnez8RLI3LviGRtM0wW+e2UQBjmfKWVmQmoQAlNIzDMJqQq
+	 HMFAqD1KhHSmcjNqDk2rJ8qqKyoacyDH50pBuHjcYtxi4Dmlqow+dPB4WmsvA/jZjLzPj
+	 EYtyEF6/m+06ioRYzA8QbP61ExQiKdIY1ix1cEHmhNFSiCaNqQ/PYcmF4eKOlEZSmFWkh
+	 SBaJOytBwdYVl/9AuXI5KwxBK9GI/Db6U0y7o441HYfdbTS3+oxeblUI0L5yICq/KTGZP
+	 1jpsU9AjY2fH494680IBv5Rfo7lrKl96Z55T92qVhst/N8FzrlmirRMHUp2iZAOlHdg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=icenowy.me;
+	spf=pass smtp.mailfrom=icenowy.me;
+	dkim=pass header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=dGNYmecs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6795A606A333
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 10:09:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6795A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2746D606A334;
+	Tue, 22 Dec 2026 10:09:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2746D606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=icenowy.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icenowy.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KS85hYUm
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so443972b3a.3
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 02:09:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797934154; x=1798538954; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rdZI3xYzL02E4KSeqskT0C8iDUJafHtv8BC6IW7adsE=;
-        b=KS85hYUmV6AnucMGx2vWdXD0zNGuEL4UrH5Jsi0odFftlIoMszUojGTpui78gLCC71
-         hSd6aDtYzyOIK8nPJZEL5P5LHx5u9IP/wPyvn2qeIzVzKx+0tO3W9xJzzSXZuCkXrGuv
-         kiTedYXDASrvYx9yO/jssYpU0MDmXQDH+S/GWwfuvXgTprjAnFB9INHWWnOK5Zqw/Ltc
-         s6JqFzE2dH0yWRmmQ0utOtw0mMPGWG/7i68CPSDTOtSYXcbDJxEp3licw+5vbCbMeulw
-         3FfreQFVkxNI0fzlJPhHBDA6sasA3RfuVW1deLTV4VicEATYlY3eIsZaYS4KSpnyTLKY
-         csgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797934154; x=1798538954;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rdZI3xYzL02E4KSeqskT0C8iDUJafHtv8BC6IW7adsE=;
-        b=CGCdJLSgqSkoLHWdi2Hni91D/d2FAAGKpBZd+wkql+xNJeK31Qsm97suaYzh6zliiu
-         Jb7/k18hDiNyQhiammt1gjCuGR8Kz+LAWhv0TgNQovYFOs8Mc79NNGYND8uTYUEQXurM
-         Gnt3gql/wBJ/1Hq4VoHk0XPJjMgglczsXWjQsHOWg2MhoUgPMmwdylVD+Wl1aMMuHgJd
-         EG8j+5/ZRT5DnxHnLpsmRH7bBJAr0VyJ77nUUMKMTyOgl01Tn+AkEP1sa0mWWwzwaHip
-         t4IFTuE62+d2s8k5kBCL0EjfqN7HVgxHX8T2E8K/mmgXjXqRKOkhoDXZ/c5/TY9eboDK
-         c73w==
-X-Forwarded-Encrypted: i=1; AL+hErFZ3bzRBXmqFjFCuPLMQ4P076G2s0Atjt8eRmldPKQrQzPXeekIKJ0gtxQqFnSkH6RpUAdHo9aHrN6W@vger.kernel.org
-X-Gm-Message-State: AB4q+uGYndg3NoXL7vnmyyLa20nPqy74kIYaVKTL3/oD8uhsWsVzzgYp
-	PTzIE3iyXvhwe4qhK5iKzQj1vWhZVessm07EXWXoO2WIWZV5hhi1m1Ro
-X-Gm-Gg: AZFdTZfBvxZpihw92uuR+wjD3lRNcTs5aZX1qXZntwYBlM1Mm2zkk7OLhKO8Ycub/se
-	ocSFbbQZcd6UTB4JHKGDuJvsF8Kn5gMXUzfoAB0jCV8AW0wnMdUJP/VZ20zdUtLVmV39GuO1doC
-	1ajv0nO0fUA13+DoU4BTxgSKnAyJJgO3TfEUVV7h2oiQOQlxTkPgeD/7FKfdMzDGkFpVRX7JvoC
-	F7SPjO5VkbX/smGUJh8X/NjrPKfOyPsBn40umtnq+xbRjcLdasYBB4dA3eAzzxFaIEjFd09T+MG
-	pqZ9yhbxywUxt2lSuu5LPdn14rUI23svqf9kx0CkpmBMJaPRjCXUXRsrbx0RIAJw6LZZhhQjIze
-	UVDoKfTsVa+Zv+gcFOMuyFSp+82iisF+Um/CtVMieYdav4nEqzR2BXNiXOPHcUGvlWFjTtucrwy
-	d+gc2SXFsMhZxZXrsteSX+E0N9Fw9miDzi8OYnt9EWVqg4c6CTxOrSi5E1sb3lb9tviZHez42vp
-	idn/qe0o/NvKDRKtwkZ0x27d0mjNAZJLeL5Y71DmKbXXQ5RVmOkenrQc+5tTTqb3SibBvnf0oqz
-	MSsn1k2nq4Cr66UuowRwQBmw8+cZX38xaC+5BOd3Q+XsXiUyn8BSaIm+OjD3PlXKDvqd4fvrneH
-	qH2g=
-X-Received: by 2002:a05:6a00:4654:b0:8d8:35fe:f54 with SMTP id d2e1a72fcca58-8f274d7997cmr1607705b3a.32.1797934153320;
-        Tue, 22 Dec 2026 02:09:13 -0800 (PST)
-Received: from localhost ([2.27.148.108])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626801bsm7951244b3a.31.2026.12.22.02.09.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:09:12 -0800 (PST)
-From: Han Gao <rabenda.cn@gmail.com>
-To: Han Gao <rabenda.cn@gmail.com>
-Cc: "Junhui Liu" <junhui.liu@pigmoral.tech>,
-	"Guodong Xu" <guodong.xu@oss.qualcomm.com>,
-	"Yixun Lan" <dlan@kernel.org>,
-	"Rob Herring" <robh@kernel.org>,
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
-	"Conor Dooley" <conor+dt@kernel.org>,
-	"Paul Walmsley" <pjw@kernel.org>,
-	"Palmer Dabbelt" <palmer@dabbelt.com>,
-	"Albert Ou" <aou@eecs.berkeley.edu>,
-	"Troy Mitchell" <troy.mitchell@linux.spacemit.com>,
-	"Alexandre Ghiti" <alex@ghiti.fr>,
-	"Anup Patel" <anup@brainfault.org>,
-	"Inochi Amaoto" <inochiama@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	"Guodong Xu" <guodong.xu@linux.dev>
-Subject: Re: [PATCH v2] riscv: dts: spacemit: k3: Mark the ACLINT SSWI and MSWI nodes as reserved
-Date: Tue, 22 Dec 2026 18:09:05 +0800
-Message-ID: <20261222100907.4023978-1-rabenda.cn@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261222100347.4022361-1-rabenda.cn@gmail.com>
-References: 
+	dkim=pass (2048-bit key) header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=dGNYmecs
+ARC-Seal: i=1; a=rsa-sha256; t=1797934163; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=TsUhmlY7ZTT3WkXdXysu3iNKjtBeuRWTPAOnq4Z3/nzm9rpHAF08M8B4t4ZKKSi+yA5IE3Gb1sHJxv99jJYOOE57zfVCI7kl2ero84ZLLKuLEGu1NM/sO16oW0LmzTrt2madZpJ80pSDLYQpCFA+KwcWo63nRrGjPSBROCQ1BVo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797934163; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=LdhY4ty/kTNBt9lsAuhpV0w/Pp9ulmmsj9sFSJ+Y2tY=; 
+	b=SiNS/lL0N9z55MjW6H6MTLJJrCQ9Oq24Q8VktsLH6JicSI6i66SFgC1hVgglrgboxSUl83afMOlvdAGgrDZqlmUSHe9ZFvQT4+8dgIL9on5E1y6tgKjXCqOOmxNL4xnu6PzIWq8hFQkG0UUaShAEp54glFOBAPuXCLWihPgH2f4=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=icenowy.me;
+	spf=pass  smtp.mailfrom=uwu@icenowy.me;
+	dmarc=pass header.from=<uwu@icenowy.me>
+DKIM-Signature: a=rsa-sha256; b=dGNYmecs6YozKYBbFaxN/jD4izOfiZt4cvOrOH6lZVLZZkehvxTOMkxhBLHZrXHEa4lp3c5CL13qiuMGJnlzp1YKcKGe4wO6HkrMZ+bevjXK9v51HTg6usXIFWJjNc6hCbeFu10wtTE4kYo6XMFZGEyxiWKnBleUEEOBk4Fun9eMSgSdxHieUUoInOZmaQAznzsE8q4Qw0SQcKd4dPsq/zoYz4eoIpSi+IhE40qLR8phlpgD5i20OAm4tq/RIqHlrek8SqpfzgL9zdWaTqDbNNDGHmtckrjvvukGHU/fqyDCMqaUdJLWsi3y0duIn2PmfGWKzdAN2LX8BelKyhI+/Q==; c=relaxed/relaxed; s=zmail2; d=icenowy.me; v=1; bh=LdhY4ty/kTNBt9lsAuhpV0w/Pp9ulmmsj9sFSJ+Y2tY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797934161598639.2692575048668;
+	Tue, 22 Dec 2026 02:09:21 -0800 (PST)
+Message-ID: <04cc85c0823856a8c5c5b3f1f770f0bacc5f43ad.camel@icenowy.me>
+Subject: Re: [PATCH 01/12] dt-bindings: mailbox: th1520: add compatibles for
+ other mboxes
+From: Icenowy Zheng <uwu@icenowy.me>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, Fu Wei	
+ <wefu@redhat.com>, Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring	
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
+ <conor+dt@kernel.org>, Michal Wilczynski <m.wilczynski@samsung.com>, Paul
+ Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+ <aou@eecs.berkeley.edu>,  Alexandre Ghiti	 <alex@ghiti.fr>, Han Gao
+ <gaohan@iscas.ac.cn>, linux-riscv@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Date: Tue, 22 Dec 2026 18:09:16 +0800
+In-Reply-To: <20261222-vague-black-urchin-de6250@quoll>
+References: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
+	 <20261214-mailbox-th1520-add-a210-v1-1-248d1d2eb083@iscas.ac.cn>
+	 <20261222-vague-black-urchin-de6250@quoll>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,144 +77,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-On Tue, 22 Dec 2026 18:03:53 +0800 Han Gao <rabenda.cn@gmail.com> wrote:
+=E5=9C=A8 2026-12-22=E4=BA=8C=E7=9A=84 11:05 +0100=EF=BC=8CKrzysztof Kozlow=
+ski=E5=86=99=E9=81=93=EF=BC=9A
+> On Mon, Dec 14, 2026 at 02:31:13PM +0800, Icenowy Zheng wrote:
+> > The TH1520 mailbox has a weird design: for the Nth mailbox, the overall
+> > interrupt control registers is in the Nth 4K page, and the other 4K
+> > pages are 3 individual channels, so mailboxes with different ID behave
+> > differently. Figure 10-1 of the user manual[1] is explaining this
+> > design.
+> >=20
+> > As the user manual assigned names for all individual mailboxes, add
+> > compatible strings for the previously unsupported mailbox with their
+> > name at the end of the compatible string. The currently supported first
+> > mailbox, called C910T, has its compatible string kept unchanged for
+> > compatibility.
+> >=20
+> > Link: https://git.beagleboard.org/beaglev-ahead/beaglev-ahead/-/raw/mai=
+n/docs/TH1520%20System%20User%20Manual.pdf [1]
+> > Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+> > ---
+>=20
+> So that is a v2. Always version your patches.
 
-> Hi, Junhui
-> 
-> On Tue, 22 Dec 2026 16:51:46 +0800 "Junhui Liu" <junhui.liu@pigmoral.tech> wrote:
-> 
-> > Hi Han,
-> > 
-> > On Mon Dec 21, 2026 at 11:08 PM CST, Han Gao wrote:
-> > > On Sun, 20 Dec 2026 07:22:16 -0500 Guodong Xu <guodong.xu@oss.qualcomm.com> wrote:
-> > >
-> > >> The K3 has two IPI devices in each of S-mode and M-mode: the IMSIC, and
-> > >> the ACLINT SSWI or MSWI [1].
-> > >> 
-> > >> In S-mode the kernel uses the one whose node comes first in k3.dtsi.
-> > >> Today that is the IMSIC, and with the SSWI driver built in
-> > >> (CONFIG_ACLINT_SSWI=y) the SSWI probe fails on each boot:
-> > >> 
-> > >> [    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPIs using interrupt 1
-> > >> [    0.000000] irq_aclint_sswi: unable to create muxed IPIs
-> > >> [    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-controller@f181c000 ((____ptrval____)), parent (____ptrval____)
-> > >> 
-> > >> With the two nodes swapped the IMSIC fails to initialize instead, and
-> > >> the devices behind it get no interrupt.
-> > >> 
-> > >> The IMSIC is the IPI device of the ratified AIA specification; the
-> > >> ACLINT SSWI specification was never ratified [2].
-> > >> 
-> > >> In M-mode the firmware uses the IMSIC: U-Boot sets the mimsic and
-> > >> maplic nodes to "okay" for OpenSBI [3], and with both the IMSIC and the
-> > >> MSWI enabled OpenSBI reports [4]:
-> > >> 
-> > >>   Platform IPI Device         : aia-imsic
-> > >> 
-> > >> Mark the SSWI and MSWI nodes as reserved, so that the IMSIC is the IPI
-> > >> device in both modes. The MTIMER node is not changed.
-> > >
-> > > Out of curiosity, why can't OpenSBI handle this dynamically via FDT fixup by
-> > > marking it as reserved?
-> > 
-> > I've not checked the OpenSBI code yet, but even if OpenSBI does this, users
-> > may provide a separate FDT for the kernel rather than reuse the one passed
-> > by OpenSBI. And U-Boot may not apply the same fixup to the kernel's FDT.
-> 
-> When this DT is passed to OpenSBI, what action should OpenSBI take?
-> Should it simply ignore the "reserved" ?
+Considering this is only one patch, I don't think it qualifies to raise the
+whole patchset to v2, considering most of it is new.
 
-My point is that OpenSBI should be the one to decide this, as whether it is
-accessible to S-mode can only be determined by OpenSBI at runtime.
+>=20
+>=20
+> >  Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml | 6 +=
+++++-
+> >  1 file changed, 5 insertions(+), 1 deletion(-)
+> >=20
+> > diff --git a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbo=
+x.yaml b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
+> > index 0971fb97896ef..2d548abe8fd6f 100644
+> > --- a/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
+> > +++ b/Documentation/devicetree/bindings/mailbox/thead,th1520-mbox.yaml
+> > @@ -17,7 +17,11 @@ maintainers:
+> > =20
+> >  properties:
+> >    compatible:
+> > -    const: thead,th1520-mbox
+> > +    enum:
+> > +      - thead,th1520-mbox # C910T
+> > +      - thead,th1520-mbox-e902
+> > +      - thead,th1520-mbox-c906
+> > +      - thead,th1520-mbox-c910r
+>=20
+> My previous comments stand - I see no users of it, unless I missed some
+> code in this patchset (I skimmed briefly). Which patch is the user?
 
-> 
-> Thanks,
-> Han
-> 
-> > 
-> > Best regards,
-> > Junhui Liu
-> > 
-> > >
-> > >> 
-> > >> Suggested-by: Yixun Lan <dlan@kernel.org>
-> > >> Link: https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigmoral.tech [1]
-> > >> Link: https://lore.kernel.org/r/CAAhSdy3Rmhhv5uzOzCT_B3EzQiXgV1FejZQbc5sLpwwFOXd5cg@mail.gmail.com [2]
-> > >> Link: https://patch.msgid.link/20261116102653.36927-2-e@freeshell.de [3]
-> > >> Link: https://lore.kernel.org/r/DNIWWR161JUA.3ERM361S3S0A8@pigmoral.tech [4]
-> > >> Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
-> > >> ---
-> > >> Anup gave the same advice on Inochi's RFC for a priority among the IPI
-> > >> devices [5]: for IMSIC based IPIs, disable the ACLINT SSWI node.
-> > >> 
-> > >> The MSWI part is not tested on my boards: they run the vendor firmware,
-> > >> which has its own device tree. It relies on Junhui's test [4].
-> > >> 
-> > >> [5] https://lore.kernel.org/r/CAAhSdy3LxD2-yuvRfbuRxyZdYLQe74PjDi5yDqLpLMdFFq2-KA@mail.gmail.com
-> > >> ---
-> > >> Changes in v2:
-> > >> - Drop the RFC tag.
-> > >> - Use status = "reserved" and add a comment (Yixun).
-> > >> - Mark aclint_mswi as reserved too (Yixun, Junhui).
-> > >> - Commit message: updated to state that the node order decides which
-> > >>   device provides the IPIs. In v1 I mentioned an access fault with
-> > >>   irqchip.riscv_imsic_noipi, but it came from the vendor firmware and
-> > >>   is gone since v4.0.7 (Junhui).
-> > >> - Link to v1: https://patch.msgid.link/20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com
-> > >> ---
-> > >>  arch/riscv/boot/dts/spacemit/k3.dtsi | 4 ++++
-> > >>  1 file changed, 4 insertions(+)
-> > >> 
-> > >> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-> > >> index e89d2cc5ca8cc..93e10c15a6cba 100644
-> > >> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-> > >> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-> > >> @@ -1474,6 +1474,8 @@ aclint_mswi: interrupt-controller@f1810000 {
-> > >>  					      <&cpu2_intc 3>, <&cpu3_intc 3>,
-> > >>  					      <&cpu4_intc 3>, <&cpu5_intc 3>,
-> > >>  					      <&cpu6_intc 3>, <&cpu7_intc 3>;
-> > >> +			/* Not used: the M-mode IMSIC provides the IPIs */
-> > >> +			status = "reserved";
-> > >>  		};
-> > >>  
-> > >>  		aclint_mtimer: timer@f1814000 {
-> > >> @@ -1495,6 +1497,8 @@ aclint_sswi: interrupt-controller@f181c000 {
-> > >>  					      <&cpu2_intc 1>, <&cpu3_intc 1>,
-> > >>  					      <&cpu4_intc 1>, <&cpu5_intc 1>,
-> > >>  					      <&cpu6_intc 1>, <&cpu7_intc 1>;
-> > >> +			/* Not used: the IMSIC provides the IPIs */
-> > >> +			status = "reserved";
-> > >>  		};
-> > >>  	};
-> > >>  };
-> > >> 
-> > >> ---
-> > >> base-commit: 9606889b9da76bfb92eb711088e0b26902b72bdf
-> > >> change-id: 20261204-k3-dts-sswi-disable-ee9df877e306
-> > >> 
-> > >> Best regards,
-> > >> --  
-> > >> Guodong Xu <guodong.xu@oss.qualcomm.com>
-> > >> 
-> > >> 
-> > >> _______________________________________________
-> > >> linux-riscv mailing list
-> > >> linux-riscv@lists.infradead.org
-> > >> http://lists.infradead.org/mailman/listinfo/linux-riscv
-> > >> 
-> > >
-> > > Sent using hkml (https://github.com/sjp38/hackermail)
-> > 
-> > 
-> > _______________________________________________
-> > linux-riscv mailing list
-> > linux-riscv@lists.infradead.org
-> > http://lists.infradead.org/mailman/listinfo/linux-riscv
-> > 
-> 
-> Sent using hkml (https://github.com/sjp38/hackermail)
-> 
+Well I'm okay to just drop it, however I think other projects are only
+accepting DT usages if the kernel DT binding accepted them, and we do have
+DT bindings that target purely out-of-tree usages (e.g.
+net/wireless/esp,esp8089.yaml ), so lack of mainlined usage seems to be not
+enough a reason to drop compatible strings.
 
-Sent using hkml (https://github.com/sjp38/hackermail)
+Thanks,
+Icenowy
+
+>=20
+>=20
+> Best regards,
+> Krzysztof
