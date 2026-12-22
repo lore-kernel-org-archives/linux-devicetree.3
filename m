@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797939535;
-	b=YdlHQlrEbQPOGAgotfDdECrU01wAFHsnkOInfh/xEFfJbIQwz4EKDWPo5dflHnAao2KT
-	 IaLJTGNR/nCxLPzLEHmG1ddq9SMdihrv9ur6MmmqIPaOUgvss+lAdyKJzFsK+0EUYWOpE
-	 H0z6u+8AN4WIaSED+v8VJXXfwuKdmriJmQoMwdwBEVZdqbxXP6DW0jv40x7SEu2uahJGc
-	 7I6kg32ZYF20cNCdrHAP8PjyT8j/5QMRF771uxAfVox3QWyCm+I/jbKfC+kTPnZGjIsqg
-	 w17L5WOge/HwFcM2xAYRjoH4pSW8wuQ9yZy8AgePX2oWADsVMK4pAihSphXEjD2Dilw==
+	t=1797939631;
+	b=TicqRjj/PjSiRz1vDMccBF3cq6mpeTkJ8I8UUrvV07jMAMtE1BN+SifUWb+mjLTBLRWK
+	 rpmt8c0QDlMUD8GVQwCLAX0UnputeD/Y/ivsMfG849rSWKHIQxXr/mReHlSCRscE4zkh6
+	 Et+c0oBSpdtm44XS2Pa2z+OFS3sAy2rWrCC4HTI8/oSMx2TlMY07XNOfxZNdaZqL5UT8f
+	 BAOM8L/A2UlBRUwmHIC04bDfwRqZ/4E2ucVVXDk2y5btn/AnRGSL0YaGu1M6x1HI0IeCb
+	 +tVm6qKzaG7GWF2b2VgJSeearqtSvthWoL8XWwpILI5ba2ZwVmj0S0N5MXLae/zPVxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939631;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AolmSorCBzOhV9hiAWyMMjtDOU36fu5Q8p33c2iuQrI=;
-	b=SvBUt4d79Be+/UPs3mdYsWE8sZ/LuY01LWtNWap7vIcRSoxBoCxwtuROReJ/PXG6Wq06
-	 iLB3mKEXCqNvQn8AZVfB/NwWaH+ZserDnPx8AUQDX4fKhyymI8MOGQ5cmBDV3I1Zs+8+9
-	 nfOPfQpa+hqyEEqQ5hJ7DUGFlQTb+oSD95gOBw9l//YNDx2XAlKipj6CEuYWaLb2cv8e6
-	 jEUxGtPyNblM/XueJhgq13D4s7suvOd2WS11I6tkXQxpyf+6StHOMO65pBg+jpS80DRoW
-	 fbsG0N6mRQeGWy3M60PGdCuV1opz6NMQWAwNaiUu0yxsf6JqGmZAL1A79fjbJ+tGjFg==
+	bh=q/w/z9MDc/SJWyUX7ARoE1WobC5rDeEuGh08+cJUkYw=;
+	b=HNnWo3NBU+I+Esciy859jQqZCVdi5xUdiK6kMoyCY7zFMURKHV+0atfR73pymDvx0zxJ
+	 xsPPd6SZUp8Wnj5zRC5mvHqh+Zc+LIWMXlQm6N6Hq+eoHFLmRFqfGqZi9dhr/u+UFSwLD
+	 ZmNX0lenZLXZtIAQRAhctCQApAFEGIEBkcFgwf8cYmhz3auOHL9kppxZSA815FrVPiK0T
+	 rcxb756CGfxVek3dygx6QB11S+cwIhWNwtGsd9rmpqWkDQKvQwDAvoPTbr/4IH5rjhZiU
+	 Owj9t5FIAk7KodL3cGktfxt46OIwPXm0l/EqOxNq+Zkx9DEbs8yjrrDfyrzustqKxzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CPPvnOA/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNzHDSS3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35BBB606A69A;
-	Tue, 22 Dec 2026 11:38:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFAE8606A681;
+	Tue, 22 Dec 2026 11:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPPvnOA/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42FDC1F000D9;
-	Tue, 22 Dec 2026 11:38:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNzHDSS3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C78281F000D9;
+	Tue, 22 Dec 2026 11:40:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797939534;
-	bh=AolmSorCBzOhV9hiAWyMMjtDOU36fu5Q8p33c2iuQrI=;
+	s=k20260515; t=1797939630;
+	bh=q/w/z9MDc/SJWyUX7ARoE1WobC5rDeEuGh08+cJUkYw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CPPvnOA/p//UbZtQJg2Y2vKRkIi36IewNWNNsx3uenCBhR8tL7NuooODJKWD/9tZe
-	 fJ9Dfp1G+7Xy0NnOa5Lmi3PIwg4wEPGldRi8M7lJ3WaZefmw34qqGScxKFvKgCR2Pf
-	 6VvfCjYNK2otSSGqPeHERs3oZVhRbqgtpnmFSC8+3ROUUoFa7/46r/vrzdpuHHS0vk
-	 7dadH8td+WQz5YgZ94yHtLseI0QOHz17cRM6k415HQCp0drEN5nGlcgLz+I2KXRdcw
-	 9llu/+ncnhIMICUzxIW8O9olwutO1aeWDjddnkWx3LM0nHBecbAXVco8ofQxdxSdap
-	 6ov9l2HRVn+7g==
-Date: Tue, 22 Dec 2026 12:38:52 +0100
+	b=VNzHDSS3161Fh0tS+jvz1n0vm1SmfEaoz8BabN6paOv4ISnbQ266tQ7XctCjAudeN
+	 wtH4iV7knWKsmWZAtcbvhIORu6JP7CFh8uFQKe+L9pKDTyIe6aHvCdSEFumPNlYQRu
+	 jwlti94APXKt4NxxlaD/tfNQtPQ/fu6AD1eKDpzBaW5oiFA6O7IC4fA1M9XKec3QgO
+	 tEanVKg/NBk/O8KoIpeo5/j0GdIf+qkLY7MmI/nAAlBKwXsGFiGr550nTTIDUclCrO
+	 O/9RVQx4+RCT9Y84kSEUoxMmRfzOwaDLPFIY8qVnWvt0bYTe2v+sl46TgOQoKQsGmn
+	 aosYJHqQUVQaQ==
+Date: Tue, 22 Dec 2026 12:40:28 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Philip <dieselnutjob@tuxtab.com>
-Cc: Andy Shevchenko <andy@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	David Airlie <airlied@gmail.com>, David Lechner <dlechner@baylibre.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Jagan Teki <jagan@edgeble.ai>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Jonathan Cameron <jic23@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Rob Herring <robh@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH RESEND 6/7] dt-bindings: arm: rockchip: Add Higole F8R
-Message-ID: <20261222-speedy-bird-from-atlantis-8fe366@quoll>
-References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
- <20261220223720.483103-7-dieselnutjob@tuxtab.com>
+To: Mikhail Kalashnikov <iuncuim@gmail.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Maxime Ripard <mripard@kernel.org>, 
+	Andre Przywara <andre.przywara@arm.com>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] dt-bindings: arm: sunxi: Add WalnutPi 2B board
+Message-ID: <20261222-favorite-relaxed-angelfish-b08cea@quoll>
+References: <cover.1797812116.git.iuncuim@gmail.com>
+ <4cf8c81c4eaf17a4b0ac9b71d485ee3b6be91e65.1797812116.git.iuncuim@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,22 +63,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261220223720.483103-7-dieselnutjob@tuxtab.com>
+In-Reply-To: <4cf8c81c4eaf17a4b0ac9b71d485ee3b6be91e65.1797812116.git.iuncuim@gmail.com>
 
-On Sun, Dec 20, 2026 at 10:37:19PM +0000, Philip wrote:
-> Add the Higole F8R, an 8" RK3566 tablet.
+On Mon, Dec 21, 2026 at 08:45:32AM +0800, Mikhail Kalashnikov wrote:
+> Document the compatible for the WalnutPi 2B board, which is based on
+> the Allwinner T527 SoC.
 > 
-> Written with the help of an AI assistant (Claude); reviewed and tested
-> on the hardware by the submitter.
+> Assisted-by: OpenCode:DeepSeek-V4.1-Flash
 
-This does not belong to commit msg, but changelog.
-
-Also, you cannot test it on hardware.
-
-> 
-> Signed-off-by: Philip <dieselnutjob@tuxtab.com>
-
-Please use full name.
+Please run scripts/checkpatch.pl on the patches and fix reported
+warnings. After that, run also 'scripts/checkpatch.pl --strict' on the
+patches and (probably) fix more warnings. Some warnings can be ignored,
+especially from --strict run, but the code here looks like it needs a
+fix. Feel free to get in touch if the warning is not clear.
 
 Best regards,
 Krzysztof
