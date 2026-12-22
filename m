@@ -1,105 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797915158;
-	b=B/qN20W8NgD98vP7KOROojwbpemN/oizm5GpKUcIG7U1oaRct61mxg/ALR7sAuAUrqzR
-	 0LJb3Ucv/6wi5ZNa7eWF3ZWyhhNybbhJPXLAe19t3i72ITZ1I1hj9mCRO5yaNgXIKwk4b
-	 6zDG9w+1jO3fksNQnm1XLW7bVlzmYkkdRzJ0KAo0A91Qh/ndcrhHTqfWZ4pp9F++UAUoh
-	 L7VC/B5U0uaMe3TbmeElBv5PlCvnSZUZ8nc/XtaFwCrJG9JA6Ohigu3IWiBofAbAx2xH2
-	 ZrA9f5jcwrhfgMqJyh6WaAd0fZhGmrkFz1HyBtHK8nFEkjHnIJtyt2NP1rYefwNCs0g==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797915376;
+	b=ablnC+IPm8PoJdgvwiVlOTBrdf6ImfXc2Rc+aC3ofPZh3Hnns6sJnm1M1wTUwNlWMPEW
+	 MJFKZDWoHfp3buAI6+qiJJZmAjtG0qZ4tgKCWrUEPAwB9EUlztcArYEb4tm69zuyd66EE
+	 7alk5p9QcHtff8U9LEHWLvNp9AZv4GUwKQvJqILhcCReXBTpKeVvdv97vYJluqKOOM+zI
+	 e3fzhVvMsZ8buHYM4XFTLzkSXHwk1R358ekJt5nfSJYFGqGFKc9NTMtwpPLIgkoOVzRpK
+	 tCsFLGM7FzcNLwQbvYooRF3npS53m0GJMQJ5FaYjNjL0z7C8iVuAAAHVPAwUJsYKGJw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797915158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797915376;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:In-Reply-To:References:Date:X-Gm-Features:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=gNeOE5iZsxvPuHjN/kcvjAuTbPBUwlkQ9+wr1gPMBK4=;
-	b=Qk53zyl2jxiWehaHDSYvcrHrg41m3+L6Wi63MgX1vpPhZTlcfd+6/hywswPbWySfXpUD
-	 C3oHhnLP/78ZLOK6JsTApNasaUPmh19g2kumPmAfr8jT5d503a/FTU7CLov4YjaciRN9E
-	 gNMgrSs5a2dEL6OzuaA1b2iYrTTqXduEy5tgFFhnnQumzECPq/YP5BS7/a/NyNnKf9L0f
-	 7FTSMaWHlbKNDdevQqTWcRl/yoI3z//OT+WEctFVXIZ36UANYowY9Clf1jMVS81nguat2
-	 u1xC/mcg9UikDn5Sb0x3zGon/mn4ksgDC1otf8xULuO21j2cJAjt1NNBRfixL6qp2Mg==
+	bh=srPstGiLI8KkyY+RzKo6jl8e9Ny3lVsfQfLqAggxHwM=;
+	b=RJOLnUT03yivLBBCWAjeK011eCVZ+XNsp4yG3NnZDiD0P83w71CnaA63qmvx8Zz4+bV/
+	 emOoIrfday//6Fu4lkL6g1KowOIFvy3zD/4yRFxore9DBsRN5/vUnu1jh4Z6uFTEkaozu
+	 fbKFajoE7fzKVIDX5vqAJ3k1g7Thf8av/1lVX4hZYEPABFJwxQV+OZs1Ltlx7pTYEmlCL
+	 Z2Y4ryJbo1mOuWyuIFetP34Ze/KHG7gwBXxRhOCZqFJvlMsKV/yAYeXAeMnZwZ7pPVo1z
+	 SEnfaY94MOkuZChTgFR/O7H7fs7g9+fF43FpMB8OeLjxd28dXM0lDK1Eazcb26MbfIg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XKlCR5y2;
-	arc=fail smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y7ZICRoh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68BB9606A334
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 04:52:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68BB9606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8013F606A333
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 04:56:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8013F606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XKlCR5y2
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso376367a12.3
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 20:52:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797915157; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y7ZICRoh
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3c2b7c03566so376461fa.0
+        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 20:56:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797915374; cv=none;
         d=google.com; s=arc-20260327;
-        b=T55+A9XFBTx9+jsl5+gKKo/jsHuDUk4na1MjZi5eGyer8PVLhi26eH2GQAx38CYQrk
-         bIRvyDci0F4Xi/tkW0r83ih39VXqK5ZInhePxv1wIfLCMqYUnLKP+zd+6lM+gSchFq55
-         IwokVU8FXTVe9NCe+oWJoWtEc+TwCMbSgnPBUHSvLbzY6H2DebOeH+0G3HDCg18FJo/E
-         SNpUioVUO12+9xm8ky46x1v+ohfCWcXMNNA/ApgWma/YkmO3VPLtZ0vCXCR/g7xsxW2A
-         SfyRpG3rrieY/MemaZWk3K18vTGGvOGY0D+/WVGgq0FNeGkYI2meuLlGL3+r27HbOPQS
-         lJkA==
+        b=al+tm/1xeBdMO4L7cY7qox3Avy/9ricUSc98M4Yc7JbP4TcWTVd2X/C7eHwY9KUD4Y
+         VPVCz9KarAJixRgrK1mcTaSTuH7Bs4NQ2mtoWwfzP7NREtiIu/aX4pRBdN41BjLC1Ki6
+         dizqsW7veww8q6eZPkcEP0YCwO8K5vVQcbyjmxZLJ+MNZw6Rn1RjHduue8/HzL7kIRWq
+         uLM27CZSftuBlw/Buh9D4Vuu7YEzmzhEJb7iNvnDQ+04vp28sz2YkdglFRd9YItMoJtZ
+         XdX/3yhJ+1SxoYv0HAgOKACsTGdh8KkPtwKQQwQRHGgG+MhIGD9uJsZBj5x8uH47cF5F
+         fOrw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:mime-version
-         :from:dkim-signature;
-        bh=gNeOE5iZsxvPuHjN/kcvjAuTbPBUwlkQ9+wr1gPMBK4=;
-        fh=4QWCViD7BEgWD3xUWI5ipE3GRUg+WwyvLVnGM6XqzmM=;
-        b=IZlAhHHlDYYqLS3XrI/PDWsOPmARSIVuqAs/UWqo+JbA8fg6jameSaMBZmIo6wJPMR
-         yDvbHK+FJbzivrHQIkHE9UZ1hwNxVg8wRa7v22w8M0gTKXe/UXEPvD2k8t9+en3oh1p9
-         taZ7uHmFABX0w6yBu0mu2SjGNvuXOpan2fS2toG9XeRU3ep1hKYa43cXh2lbBUQ3A9dy
-         +l1tx29C5R9HsdP+nRKpqzUmhexkKsX4royjx6bjg7xA5wXSgUCiroq64Am6uu1uu36G
-         55tmKifpIhdswmlz1emtwoCD1SH14/Jd23zROTT7XBkQBO1upSExtPspAuLuAuGNRMey
-         ymfw==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=srPstGiLI8KkyY+RzKo6jl8e9Ny3lVsfQfLqAggxHwM=;
+        fh=e6ZyflDtjQ0fa3i/UMenBQtl2tP/46dvMy3aV/4iM6k=;
+        b=TlIkvhRevQDqwpGRLswLvDYDV6kT1+zvrMSQKP+1PERVXx7NXfB+loXWrcnVfkkOg4
+         OV0tPZLGEzkDNytpTj6MkWlBt+5eQa+r4lHzfigJ1Hx++2zapWTFB7sX/MC6ba9e/+qL
+         4w+69adChAfJaxUyAeZc61G0DkJQB4hSA07NrtcaHbs4fu6fPxdRF2t6J8bOQMfou/k3
+         Y7Del+UWZ05rA1eCZie7rWczX/lhi74HxguXgkKMUDQzCHhv0pSj1ros2WJGSelEFOmH
+         iOgdK33KAP4epYV6xANAa+R1jDhAqJYsfqMZsEm8QP58VFcewNB2DEMefrSz/WKYrlG1
+         VUdQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797915157; x=1798519957; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :mime-version:from:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797915374; x=1798520174; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gNeOE5iZsxvPuHjN/kcvjAuTbPBUwlkQ9+wr1gPMBK4=;
-        b=XKlCR5y2QVgBNkk2Sf0FhjY7TQiE4YyL+W/1GQoQr+CgETljixo2wtJZ4oYaunIVZm
-         eMl9pEyO8I+cvwAQXKKJY7TJoQQH8Kh0LbLSwncPlYTIw68I/cmzSKcIadndVbwsBrXv
-         DeA+1UggATIZ3uKTmn76sLFRmk8mwreNCnFEve7kq315E6pmHxQ/ArLBdL0sLtCw5vfT
-         qCDHfgTnNgRGdGp0k5IPia2CL/Cc9RzEoAH5wrori4ZctTjYzbaQ1VKsTO1yG3SMMv3N
-         +tojlhHqMQKYRQOR9hKjNMmVk8OZFyC5MiYfPrLMeUiOnF+izpnM5oMxD7bnQGjsJCAQ
-         fBYw==
+        bh=srPstGiLI8KkyY+RzKo6jl8e9Ny3lVsfQfLqAggxHwM=;
+        b=y7ZICRohJDoIGvuYqIg548CzlSVFVFslv+ZrgtwwoHr7e6bZ2DfcyOLb0czLtclGrl
+         zKqVCe7QJFkswxzjzBJblwhbxz1bM2KVnpkPaqWB1C0vJuEhpGzNrHygwL2PhgtZFWO+
+         SQ7a4GcjT5439CjvudOCQnS5Os7Qk01gv0FL2cEcgxj/2k8UPhZt01GsGTQ/bE+M4YNw
+         UzLQLLZuA5JuxdTmY9UZme5Owr/ahpybnbYMl8RB996bvyJ++4xaReJfws9+aUkRpw5s
+         RMpFlz11Am8jI9yHb60GP/l8wG/sEAUrQmBAuz6/T+klLiecgZuBSdtCxfRaUajMrEhL
+         qQ4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797915157; x=1798519957;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :mime-version:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gNeOE5iZsxvPuHjN/kcvjAuTbPBUwlkQ9+wr1gPMBK4=;
-        b=qMIcwlEIw635rZkBlxFUJAoje7eGzcjSbc4CQaEjKTHIpKGwmuNzZ4RRhVxl5U8zQ3
-         LMHnOn9bWWlTen2P+R5z7yqt02Y0hzp8DnDLErglaOuBkaO629K244xfy+LYfyQKw3Ep
-         lhMPh7XHFlFCeoBCvWs5hFwkUy12mFIxiuCZjnS9crMiaXiOUdxO0K4h9i83T/MKLB7e
-         r5/QKrQlsoA+wM/7pKXXMoWh/ASGFLxYXLr1wGTnuzFjfEaYnR/+cSb44qp7fY/eCeJt
-         OO4ZJLtzWp3L6q4tD3G01kuWDKVwvAJ+ZTeML08vD4QeuojdidFxKZqXxQjimB9Pwnqg
-         Skrw==
-X-Forwarded-Encrypted: i=1; AL+hErHBw78v3kRNTWuk4pTVUbmNSrBKffIn2tQ90RFpIOZzhfNY0MtsJOG0q6gMwrUgKw+5ZyL12kc05PT4@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvCNkSnHNO8nzvdKsM+dTIlqqXH3MDiGAnt8Rkzgzv5qer/L+1
-	oI1vTcj65Aj9FoZcY/5EC5vAtLvSLfWJzRj5kFWqKYJVQIJBBdt8GaqJo3OuwiMPQK2Xd84Ox99
-	PqTb5CpqWCdjnyS7eNvc9uCLDBMOf9Tc=
-X-Gm-Gg: AZFdTZd3rghuja4GV1fE1LpphwfuQHmsDU4Yu/AmH0N27NifdmAPY+wnrw3kLl9VCnI
-	Gvoa9u96ftq1X7hLaqgHZeovl/F0xAsFdNgsBtTyXuGkO6dr1kic0Zrlr2iQPb8fHF8SqtCyFNJ
-	z1wj9tbpjOuQHgXWIUDv1krY9MRJzRzc5z9zPuq5hXUws89q9mkp6iL+Pz3sTb63n/ur705kiUq
-	1st7oBEPljD7MWmIttlQKq6Lw7mSlHoeqDf0kDF7ALmJlVpcOf21hkEn8/j8A3e8s6Q2PJZ/bqZ
-	Hp1afj3FFhPkZ1NUIwcoQxnr3XyIjvMr1YM+EocjCtHaf/ttrifSA2uO78PCCeVS0o/aG4L0Nxs
-	93rVSAwBpJe7LuG0ObQD/MoRpqLUCltqCuepZ2qbpchSDoTXZREy0dCAxRZknWPEzbu3cONp8om
-	gTaz1QaqwyZQfq2qpLNDEV4C5RMWZ3Hdy8COnn0qcXt8e8QqvFpxBGmigJG1tm0DEj0H9AGzUF8
-	AA5h8+G6EJIyLdfZ682oJEimbBTEbsg5nEM7lr6qKpGEy8RjrFHuep/Def2tCrykj1f2BSAviDR
-	GT8+Uw==
-X-Received: by 2002:a05:6402:2b88:b0:6bc:ab23:9489 with SMTP id
- 4fb4d7f45d1cf-6d2ff4efab6mr434804a12.15.1797915156723; Mon, 21 Dec 2026
- 20:52:36 -0800 (PST)
-Received: from 407408718192 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 21 Dec 2026 20:52:36 -0800
-From: Coldboot48 <fpestudios48@gmail.com>
+        d=1e100.net; s=20260707; t=1797915374; x=1798520174;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=srPstGiLI8KkyY+RzKo6jl8e9Ny3lVsfQfLqAggxHwM=;
+        b=TXHPewelKJYhmKWys8gcbKdzNaOd4Lr03aP1CSdNhs38f1G59VYa56H+fUkc3sRDwz
+         YKihiZ7PxlI/pM/sHxWEAbM6xqNzgJxCfl9RjVJ+6+3kuRJ5J0KA0/2bgLHejhJDWxGN
+         jdOYGnoF6xwpPGB55oai6VY1uM80CG/GYn07aJ6wwHewq6SNun3UdS9PANszuQOJmUuo
+         VM4vGX78j/pWXMNfeWrue+K9eb65PiiTRtcC/BCH7ZOkGIkPY0L/VP1OwXVu+UBp3qBE
+         cj1i0spAi1jS1DsDx8gwCGlUeoFzQ0u1GY6Xyd7OatIGFodyRT4MjqF7VDKf1j5ZNZkV
+         TieA==
+X-Forwarded-Encrypted: i=1; AL+hErFanAvHs4KWea8X3DBHSwuSO3tFgvFhFYk7DASETEXK3uQnBiJZuhZTLEQscDc0qH3wwqP5QbgI7HUU@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVxuQjoEVPrFC9ZDO04xdnJXdExfsu3vYwZH5ys+hj5GS4apDL
+	NJ4fNnhFOW341vsYx5qPEkpXYdB4Xj4fnABgYWs3nSl7YTzsjjU8mhswgHhSaSYXCOX8zZq/oFa
+	3iU+wqpU4kyLaToJtr4k6Q7qRwr18Ho4=
+X-Gm-Gg: AZFdTZdw0aCj6wwPNBC2PNjs5CqMjEYXB+5BsSBg9AwxfIE/CzPQC2G6afjY6Z4XOdE
+	4WQ7YmvBIDsq0hxX1cJPGbum6HJfT0+TRg6aJMgQF3x7xoRvWtI0Y/RUz6FZPxcQDYzomceltN0
+	yTE6tH5DPvDxuLiGX0K96ZQ8OWkqIBKqTpiUevhZju1YmqSARmpg4sAWvOsOYp9ob7qnszhTocP
+	cLrqSsycUFYrRlcSHeCooeFL+SN6GQvKCrBKrVNGOpAOf00AuzrIYVqacG2sYdRj/gt6Al/ovZV
+	MwANGAzdIj5O5Sbk9+nDCn6wS+o85dQYnbxkkPNMRs70MJht7HhOIuBN3CpNOPint18+0BFL8QG
+	N7s5mbP1JhIvHhONYHEDUuRciE4FcG+k3LTCVWxnjGP1W5Bj2PuB4lAf4OL0HfGhzoEmr1NZQQT
+	t7E7RGNuP76CPFp/SBZw==
+X-Received: by 2002:a05:6512:124d:b0:5c3:bbf6:48bb with SMTP id
+ 2adb3069b0e04-5c5a3cfd9bamr210150e87.11.1797915374215; Mon, 21 Dec 2026
+ 20:56:14 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,48 +104,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <CAKtGcbnYUDf-4CTXs--XD-bOLEf_Rfszgg1kHAN27LXOYn+tJg@mail.gmail.com>
-References: <CAKtGcbnYUDf-4CTXs--XD-bOLEf_Rfszgg1kHAN27LXOYn+tJg@mail.gmail.com>
-Date: Mon, 21 Dec 2026 20:52:36 -0800
-X-Gm-Features: Aa3M54puqFGQt2ZwIEFkIbQDdF73UnDZgk3iwjxur2lJxXyTUnWEnc1E5SVhTKA
-Message-ID: <CAKtGcbmRC-HKXRbcCF8PnZAbXy8i-RhB6=UZPsFAK1thTeGK6w@mail.gmail.com>
-Subject: [PATCH 1/2] dt-bindings: soc: qcom: pmic-glink: document OPLUS OTG quirk
-To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+References: <20261221-flexcan-s32-v8-0-8c9c843df9ea@pengutronix.de> <20261221-flexcan-s32-v8-1-8c9c843df9ea@pengutronix.de>
+In-Reply-To: <20261221-flexcan-s32-v8-1-8c9c843df9ea@pengutronix.de>
+From: shun peng <pengshun2007@gmail.com>
+Date: Tue, 22 Dec 2026 12:55:36 +0800
+X-Gm-Features: Aa3M54qXUnxGsXi5A0ZSprnegFaT-T7UWQO0iQbq9dx3xUZnMo13ulJIL71JjRY
+Message-ID: <CAAYdFTeaWLKq+=aJaPki8iioubmrCwpWpfxfSjmfA5UUnO_whA@mail.gmail.com>
+Subject: Re: [PATCH v8 1/6] can: flexcan: use dedicated IRQ handlers for
+ multi-IRQ platforms
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: Vincent Mailhol <mailhol@kernel.org>, Angelo Dureghello <angelo@kernel-space.org>, 
 	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Sebastian Reichel <sre@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+	kernel@pengutronix.de, linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
+	Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>, Haibo Chen <haibo.chen@nxp.com>, 
+	Enric Balletbo i Serra <eballetb@redhat.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Document the OPLUS-specific boolean property used by the charger
-firmware to require vendor USB properties 17 and 24 before OTG host
-mode works. Only boards that set this property are affected.
+Hi Marc, Ciprian,
 
-Signed-off-by: Coldboot48 <fpestudios48@gmail.com>
----
- .../devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml       | 6 ++++++
- 1 file changed, 6 insertions(+)
+> The combined flexcan_irq() handler is preserved for single-IRQ
+> platforms with no functional change.
 
-diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-index 16ad4f5..60187a0 100644
---- a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-+++ b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-@@ -65,6 +65,12 @@ properties:
-       The array should contain a gpio entry for each PMIC Glink
-connector, in reg order.
-       It is defined that GPIO active level means "CC2" or
-Reversed/Flipped orientation.
+While testing the series on a SpacemiT K3, I was able to reproduce
+the ESR double-read issue reported by Sashiko, including in the
+combined flexcan_irq() handler.
 
-+  qcom,oplus-otg-properties:
-+    type: boolean
-+    description:
-+      OnePlus/OPLUS boards need the AP to set vendor USB properties 17 and 24
-+      through the charger firmware before OTG host mode (VBUS output) works.
-+
-   nvmem-cells:
-     minItems: 3
-     maxItems: 3
--- 
-2.56.1
+K3 has two IRQ lines, so for this test I registered the combined
+handler on both lines. Only the error IRQ fired during the test.
+
+With CAN0 running at 50 kbit/s and berr-reporting enabled, I
+provoked bit0 errors by muxing only the RX pin and leaving TX
+unmuxed. I sent a single frame and let the controller retry until
+it went bus-off.
+
+Two consecutive reads of ESR returned:
+
+    0x00044042
+    0x00040042
+
+BIT0_ERR was cleared by the first read.
+
+I then compared the original driver, the driver with just patch 1/6
+applied, and a local change passing a single ESR snapshot to both
+helpers:
+
+                            IRQs    BIT0 error frames
+    Before patch 1/6          32                   32
+    With patch 1/6            32                    0
+    With a single ESR read    32                   32
+
+"Single ESR read" means reading ESR once in flexcan_irq() and passing
+the value to both helpers.
+
+I ran each test twice with identical results. Warning, passive and
+bus-off were reported correctly in all runs.
+
+I also reproduced the same issue in flexcan_irq_esr() from patch 5/6.
+
+These tests were done with the FlexCAN driver built as an external
+module against the K3 vendor kernel (6.18.3-generic).
+
+Thanks,
+Peng Shun
