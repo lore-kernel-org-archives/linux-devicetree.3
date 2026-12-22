@@ -1,57 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934236;
-	b=svDiDWCmDYaS/tjFv/1Qes1gM94MFy6DHYV4QtxmQtx3COQPlX4vm6+2oH3OyxGN3E9U
-	 R+5rmkW3H/rTacAluohPdmxs16CZt6m63vwTyR32Ys03BPTeI+abxo510yLW2/6FapRa8
-	 11O8VdAiskyEH+nB2/v94t85sGfIbZtmEdNpihKuggD2IYj7x8fdYaHyo0hongeUblED6
-	 16/uELD8r82Z0rsXbyf/IZdAEzMFDR9UHIZfDOvNjAE6DjYMLPJqG8hdnsnspbFQRukJ2
-	 Elo1xGn0vqJMDJJjq0h57gj5k1/aP8Pu65Sx/98QtgSWIw/ptIa1/MbrOIc8+PEeXZw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934236;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VveTaEWkmim0uk6r/efmS0gAU858Sf8TCEE7AZHFO6Q=;
-	b=OPempxFYPaliKjHGF4UOraDPLSqOcudGVfOXDvLrsr5jMHhIWBLqpKmfxE0avhsmUqMi
-	 ZXCdJ8OWSs7tCErNa3YaznzNcO/bu6Y9i2H2RMN7UqaYXl1mc9Q3png1hVOLKBXqwEsZq
-	 ovqYaMttW+FReK5zGP0+kMAPsvWZynIERDPVXv6HYA0w/WffLHkrXcjZqy/OGGONkyhGx
-	 FMZovxGRAn7YV7BCYPqW0a/HavhjeH94gxkVz0IYuNBmE7IWIYOBtl1OwuvqLLAZ+Xvid
-	 BLog5HUMEFfR8cHrU6eJUFTjkUTFXexpWIjL3f0UgcxmksPRSN6D5bMxasW0X7Sr9qA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GviVoqcI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797934242;
+	b=YKEJMVxnXhHpqTN88aQU/67kF6t9DOPFOa9N/AiGvysGriyldV2MzoN3zI6ILUFQYi61
+	 95SLl+WV/crkRkGqOBslmYkYWtUEpb4C4B1wjaQUuJWaA3XMg4KyzA0eV4YVfBG7VXGsc
+	 2OUmS1C2nE6FjivBrDo3RvGdHEIF2OkVo5lWGvFTdW73Qr2QFwGc+bbBeUFS9vmbxDjsR
+	 0TSucghJtLCo10fo1Ma9kfvJWBG8hyxq+5UBcoDdbhXlD/ER5WMXIPfXEgj4oUQPXVGNf
+	 CJUX4UAIdKKDsWgy4Yvm3Ezh3Z45s6pPpXJ8RNYCvTxhbIjwlgH2aKP7al2J+IaUT1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934242;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-ZohoMailClient;
+	bh=QENUM3emtufQ9KffQyL1v6Qy9m/3KbonFFBEX75AFL0=;
+	b=paTVO8CWBPTlR6+gtGCbPWdnfIDi/3oKcHpA0NCJA6UrOReCSN8PTbBo0fYoc+i6R6Tc
+	 zoY4VGY226gLv1l3J8UNDk/0MJgGHW+K92QL/ldP03WyGyTmeFQbO7h3AeqbQ4gxDhXzh
+	 FNRsoxjOebPRnLZCKWMpYXKkifrekiCfnkkQDQxoIBgW30JIB48POriR/bY9zY4dCcw1v
+	 kHOlOUVIeAiQUsocmZ+8u4KUa5CaCokdHEQg5LG/xYc9KhQutwg6m17c0zteoCwgfrSPn
+	 Bq9+PS3yYIPwEx/HWPjs1i9pe4+QXpv345+BkQcgEzV5ddhDadNHFenjInvaT7/BppA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=icenowy.me;
+	spf=pass smtp.mailfrom=icenowy.me;
+	dkim=pass header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=nmryALm2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06232606A31A;
-	Tue, 22 Dec 2026 10:10:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6700606A333;
+	Tue, 22 Dec 2026 10:10:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6700606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=icenowy.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icenowy.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GviVoqcI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55A631F000DA;
-	Tue, 22 Dec 2026 10:10:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797934235;
-	bh=VveTaEWkmim0uk6r/efmS0gAU858Sf8TCEE7AZHFO6Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GviVoqcIfcp4CmoUJrn/uGIdtc6Epjsmm4gX+QTw5PX3bHL+8e6zckAU3nslS/ONj
-	 p/+zQaZniCawHIRjkhy+aGV2vkvoIWHEwZ8RxW/g5Y51d+AqgU6BBXXHccmRri6ugJ
-	 /+74kjOUF4RSaKFGv8E0VltiRhJ2l7BT+mgiGxqi1RsMAbvC5d+VU0kp29yUNev49d
-	 gxi8Pbl21n6dj5/tiMPvIA/MdX2gS5ZLRZgWlGFS3rcoC1Uytmhqk+zSPyp7C81Tb3
-	 bjFjQmrbj1/yWPXiNIQF8Z795mAbuUmSiTXGITjwKH/3bDJ7B5V5jVxck2J5enjd9Y
-	 dBUObvpXtVv6Q==
-Date: Tue, 22 Dec 2026 11:10:33 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Wayne Chang <waynec@nvidia.com>, 
-	Akash Kumar <akash.kumar@oss.qualcomm.com>, Wesley Cheng <quic_wcheng@quicinc.com>, 
-	linux-usb@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH 2/2] dt-bindings: usb: qcom,snps-dwc3: document the Seca
- DWC3 controller
-Message-ID: <20261222-cautious-ambrosial-dragon-dfafa0@quoll>
-References: <20261214-seca-usb-v1-0-f96855d06256@oss.qualcomm.com>
- <20261214-seca-usb-v1-2-f96855d06256@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=nmryALm2
+ARC-Seal: i=1; a=rsa-sha256; t=1797934223; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=FhQ5pQvp2PocaVzLnTIY6YpNmKLreybrfGKUu2uy/VvjJCRWotr64tqtN++XmPTKGsGmeCPradnso0nS0SdVX+Cf7+Vbub/q3zUEKG+pUojV7KylMqaRgAVFC+qx0m3lRUKocbtbPjvgvhEs0FyolkgmVl3nqLqUPnrs9W2MYVU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797934223; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=QENUM3emtufQ9KffQyL1v6Qy9m/3KbonFFBEX75AFL0=; 
+	b=nb/U5BibaHto16CFJybv6NQCzUaA3xaXNOg+PkeGFthc1nGgKs8+WZ3sbGTmZzVAK+WSy4njbPdeHqBw84E+jm9EJBAZFo6+LggyEVb6gPfvunir0B8IBVMvrqdeiJp4De3ZfNYdkey6e0TxqF7ZBDmazM/KZ0ZxGRGHtH4KErk=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=icenowy.me;
+	spf=pass  smtp.mailfrom=uwu@icenowy.me;
+	dmarc=pass header.from=<uwu@icenowy.me>
+DKIM-Signature: a=rsa-sha256; b=nmryALm2210ZiQHpN16rwCICunYsRLyJu8EFBMOXfSjvf3LoR/Rivi8xX79N366z+hegVG+Fcvm3x0YHjijm1DoGQQfLC3BNmNoN/JkNPcecY9EMm1CI9VBd2PQvQgh6Kl3YpPSdnXtRxG9Woe/MXV7q1cpA4uLK48Nvzbc6VzCewgEssbKymohrhV/LTp81DEjoWlzNyGvrmHArCfb8p5cDHQR9/yphvR9lD+9Wk6A7gdbrFdTxR3vDIajwbsXMqJGP/Yw0+4eAmg2+LD7bKv5Sxzy9j4oawYMnDCPpP/3CWYuE7yizd+Nzaiuf2lwVn+BYRIrjpHAeVLeN5OIedg==; c=relaxed/relaxed; s=zmail2; d=icenowy.me; v=1; bh=QENUM3emtufQ9KffQyL1v6Qy9m/3KbonFFBEX75AFL0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797934222428374.67444762519176;
+	Tue, 22 Dec 2026 02:10:22 -0800 (PST)
+Message-ID: <d99da626389b3363f978430fff13ac62a3802d8a.camel@icenowy.me>
+Subject: Re: [PATCH 03/12] dt-bindings: mailbox: th1520: add definitions for
+ channel ACK poll flags
+From: Icenowy Zheng <uwu@icenowy.me>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, Fu Wei	
+ <wefu@redhat.com>, Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring	
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
+ <conor+dt@kernel.org>, Michal Wilczynski <m.wilczynski@samsung.com>, Paul
+ Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+ <aou@eecs.berkeley.edu>,  Alexandre Ghiti	 <alex@ghiti.fr>, Han Gao
+ <gaohan@iscas.ac.cn>, linux-riscv@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Date: Tue, 22 Dec 2026 18:10:17 +0800
+In-Reply-To: <20261222-sloppy-satisfied-mussel-a17717@quoll>
+References: <20261214-mailbox-th1520-add-a210-v1-0-248d1d2eb083@iscas.ac.cn>
+	 <20261214-mailbox-th1520-add-a210-v1-3-248d1d2eb083@iscas.ac.cn>
+	 <20261222-sloppy-satisfied-mussel-a17717@quoll>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,48 +77,27 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261214-seca-usb-v1-2-f96855d06256@oss.qualcomm.com>
+X-ZohoMailClient: External
 
-On Mon, Dec 14, 2026 at 04:43:40PM +0100, Bartosz Golaszewski wrote:
-> Document the DWC3 USB controller on Qualcomm Seca. It's compatible with
-> the one on Nord.
-> 
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
-> index dcc60562c58548d2bdc5761d804abb41c7fe240c..895c409d65d3ba73c84d84e865491cb001cdf591 100644
-> --- a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
-> +++ b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
-> @@ -66,6 +66,7 @@ properties:
->            - qcom,sdx55-dwc3
->            - qcom,sdx65-dwc3
->            - qcom,sdx75-dwc3
-> +          - qcom,seca-dwc3
->            - qcom,shikra-dwc3
->            - qcom,sm4250-dwc3
->            - qcom,sm6115-dwc3
-> @@ -372,6 +373,7 @@ allOf:
->                - qcom,sar2130p-dwc3
->                - qcom,sc8180x-dwc3
->                - qcom,sc8180x-dwc3-mp
-> +              - qcom,seca-dwc3
->                - qcom,sm4250-dwc3
->                - qcom,sm6115-dwc3
->                - qcom,sm6125-dwc3
-> @@ -592,6 +594,7 @@ allOf:
->                - qcom,sdx55-dwc3
->                - qcom,sdx65-dwc3
->                - qcom,sdx75-dwc3
-> +              - qcom,seca-dwc3
+=E5=9C=A8 2026-12-22=E4=BA=8C=E7=9A=84 11:05 +0100=EF=BC=8CKrzysztof Kozlow=
+ski=E5=86=99=E9=81=93=EF=BC=9A
+> On Mon, Dec 14, 2026 at 02:31:15PM +0800, Icenowy Zheng wrote:
+> > Add definitions for the channel ACK polling behavior for both sides.
+> >=20
+> > Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+> > ---
+> >  include/dt-bindings/mailbox/thead,th1520-mbox.h | 17 +++++++++++++++++
+> >  1 file changed, 17 insertions(+)
+>=20
+> That's not a separate patch. Where did you add cells=3D2? This is the sam=
+e
+> change.
 
-This should probably go to separate list with fixed length, like Camano
-or other patches in-flight are doing.
+Okay, I will merge them in the next revision.
 
-Best regards,
-Krzysztof
+Thanks,
+Icenowy
 
+>=20
+> Best regards,
+> Krzysztof
