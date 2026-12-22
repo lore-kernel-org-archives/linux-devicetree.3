@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945463;
-	b=GdfVqeeM+ciUmSr7/gxwTw+JNU+A9Vj3F1M7ocasVRRcr7OxbLvyoevs0vYOH1yVvj7q
-	 PWvBigmIoptc7L/w7RwUTH5JP9LeXgjss5dsT/7pQxUMZd/stYEWVQDypk8NgzwvCjCna
-	 JJOJ1WtMp6zCjfzH8rIrZy3GYknSSsiq1Qn+g03mfoNh3fO7ByfxJhl/IMeItwH0T+bIY
-	 WcmuL7Qy8UeC+QXcejiYXKmvhIzA4PfPz62SrXTywv02NdB0JpMnpjg83cGoqWXWYpaUq
-	 qtkmZo8i/1mX1wq0FIye0mCPZ/seYTq7pFBxL/9TkpuO5tsnEOhDguysZjb/V+XFgWQ==
+	t=1797945935;
+	b=jBp4rIOwDt9xpXPfEMzAiz9IrMnnitm6+tE0qMOixsGxq97P0gzMaGdUlDTYLStKXIic
+	 bbqPyN5935r58kbTzPwZbEplFhDF25RmBkt5GPrZpe7w+YadatPeV8jVr8kTCejXO4GBq
+	 0ytMItYlqXdGrMxeC56iXTkj9R4ov6dkRZqudUd2e9tDwuRPFb3SzQmL9bhOr/IJtMYJ5
+	 JXCeQ1ebdg9NsbXldZywWksC6GBAGprjZc2yrqRb1pVy5lr8zLHb8TUSnGqoRWG8u1Nz5
+	 xjNoz5Ey6uUTK7V/sW2NcvBCxHwoBpCCtz5qZmqh77i043uplgAF97E154Bch9Cunjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945463;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bVRtQA2qVpIsgtLfe6Cv7Sxeo3I/OVXdmqLDZQVNWNQ=;
-	b=RRWsF/YIX0BChmCOawR+nF5fWQHtHgydlgK4twWy5/FKZ+riq4oQFd7lENtpUKZqpkY6
-	 3YgLVQ/Aw+/ov7GMexUlumXApH9DFAo7b5yE2Z0ih35qF3rbJISxRxt2w+Y3uLh4JkOHZ
-	 SS0vZFbinDXRrPTm32DgsGh+1u310/tX09xs2u6X4LXbA9Hcpxdu+2ZbscyDmyyR2chf9
-	 FsHfE0Z2L/PNXRl07IutB4h+CC4im0RD0uhhYw2zMt6yqoWpSDQasxgvMdKHUfrPocB/Q
-	 3JX19ZZpOQkcPRfy1rqcWW5vwnVbsCsi6uJF7VnOkWEOcgHIE0H4bLGas8K5uIToPLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945935;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rYXCGryUTDqdkxyw2bGvBXn6WUl0ZVKIgeGQdmY69So=;
+	b=GuRnJKmYBFilHYDMzq0GBOl11ZKeoSCAP0Bl+e9Zp6odUQMrMVg7S2kZm1NbmQx9S433
+	 DbCRxvxGUjEcuKmKanNfQod9vrOf96FlcJnWfe0OrWdSBr7rLdtJUTJ9rkrcfFnmRXLdF
+	 TcWWU/5vi/MJoNDt20fWXgqJAEDKwSy7xh7tQt6o0nAKOukOSPtbBGK4Xah0lm7Nxmxyc
+	 7TvjUWikaugyLYGiJ6Y1VNdZU/efu1sIucrJYOlhqWMf60Y2g1caFslc9vAOnwZ1OSUBW
+	 hWFzV91Xc9DLtnKdh+n+FIGmk8++pSnWK9vns5UbgjQiBkffuD88Bm7CcxCeCBYNzlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKgiQSdX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rf6dV+fT;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F83606A31A
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 13:17:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 283F2606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 13:25:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 283F2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKgiQSdX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331641F000DE
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 13:17:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797945463;
-	bh=bVRtQA2qVpIsgtLfe6Cv7Sxeo3I/OVXdmqLDZQVNWNQ=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=BKgiQSdXEAS2pDy0jySGc6b2Wo0QmFd3PnoyX+9SOvFu8atN6GCbR4wYxZ6Bvckll
-	 3KzRBPSswN0W2Sjk/2xupYRloZDkF2/o4tZNb7Mf1ROKQrnqc/ZSRNUHPKiT+PZYHx
-	 8me4bCnKiV7GbYKBzxn+Fn4WEQNyBmZEnV/WwcFY5RrIczhM8IWp2Ygr5BydV/ODeS
-	 b5nVVpJc0OCr0ZDBOzOYGFZ0Fe5znyU2p+KCis6A6k4OmGCCE6y60M2DTs/uIiWxLG
-	 ltiRbzEJT0UDoFMNxeIYCTi9PwaZ2JPOI2NOVgGwi54TspRea6f94TBrnmw40Vguop
-	 Ryhb8XYwYuOKw==
-Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7dbbe2c9569so236672137.2
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 05:17:43 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEBiKYhAqeC3+H/90AWL4t+B2ZjIKweyl7O8AQ7DwD9SjrNPP6o0EsyF1AjCFBA/ioHm3kCYlYRZViT@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvF+U9MTXgJnRhnN6hlBYgsm30EYeq/6FQremXK6ZEz61+Oqja
-	kaJK5TiBBQqRVrjYYtixnCSGp/iXfdg6p/BnBuwMFrGRea3/vwayW4O2g6Spv/qegXO52fWbfTG
-	rY0Bx3hE3wssQy4nbvO3sfCwgX6umP3c=
-X-Received: by 2002:a05:6102:919:b0:7db:58dd:b9cc with SMTP id
- ada2fe7eead31-7ddc00f7dc9mr536229137.31.1797945462295; Tue, 22 Dec 2026
- 05:17:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rf6dV+fT
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8dfd7870927so483011b3a.1
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 05:25:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797945934; x=1798550734; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rYXCGryUTDqdkxyw2bGvBXn6WUl0ZVKIgeGQdmY69So=;
+        b=rf6dV+fTkJTVDPdlxY/WfMaauSVMkYMhC8KSrWWE1Dyw1zhSTwTLKXa/Z9I4q701Tr
+         30is40TzWqMhaMIjAVIevYHSCxqUsLPej3DP2RYqoV8p/LptI8TOe3n9CtXVpApYB1nG
+         FH7clcE5olqK9YvqElo+GgYDKjQ5z2KESCAhyUvxJs07kH2rEFqWTUONfIdabKcCrNQ+
+         06CAeTKTQa0nTKE6uSbAz4htN40x1W+d1uzKztB1JIKlDXe4UWnQioDMAzZDqEJ3Wi2j
+         +HfVJZgCKSlPj/qb+RT6Y5tKrSYxMTHAPFYf8M1lBECfeuwDpSlWoChZSaRUywiialS8
+         +SrQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797945934; x=1798550734;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rYXCGryUTDqdkxyw2bGvBXn6WUl0ZVKIgeGQdmY69So=;
+        b=rTKKKdeKScwxbmleDOVtyllD1znCOKUH135+pWN7dD/pyzQiFKh0U+J+TtcUZz/6ta
+         /iewqigQvppfpayFwfmpXAFAqMT/puL0oHeDp5dsGXtzLyGR6wLe6k9bbGiRX+gUidPn
+         XqRxG6AcFG4xcq7VpF+wPd06LJ59LAeNRuKxU3oiGj9I8YcGFJf5o1JW+IONLivT37HC
+         zBIJ2Jxs8yMM0w6nKqH6P+c+EWOE9WIJ22UqZLnAeVkp2qSPe8/7F5QKm+IytXUFNkZ+
+         FvFoIceSgGXF2Eg59Y9x//N0cykxeRizXwa++nW1HbNNpmUtDszigX8JS3UJChPyj0eu
+         a50w==
+X-Forwarded-Encrypted: i=1; AL+hErGvwmfhlmdUqetbPu1p6xIpnlBdU1valRw1DHGFTqEaFPU2m1qcYUVHsTeR5H2QItZB3gTq72cwoi3Y@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcUY9JGwNjXijQSquMFk19QkDFJ+nBpZXn83KVI7EptNpWDitV
+	4LP58GFY8ObFWTYrlhTiCEQSE6O2sVgN3vweYaCrH/xdnPY+xEes9OM0
+X-Gm-Gg: AZFdTZdLKY7zTs5hTk0ddunqzA7HzWKXCkMp7+iWc9mHXSt/N976jSuUnFThK/3tW52
+	m9D/uq32qdC4kmiXF+nso7Z/vyQHqL7sgfOFQtxNIszrOENyIuRMwqx4DGT/G7xHMlDfLPIBRuv
+	X28hA/M9NV3ybqgZEpG0WqsSZC2Ns6jv3gWuwUlQLglH2KAwCOXot5zPaZXVt2qI9/P1MW1V5mo
+	qD42t+6O/uTyydIW8ryS1GdCFSItRbZzT/ZpdkbpegxQVBZCeJzfkdG2Za0B4jrFt7UFYtCDZNB
+	8juOXo3wBFTS1yTIW3dSsXSllwnzNIfhMHWn+RRK1PTuiiDDcLtVUtBzxuk+E2hSb8NPkpJ6cyM
+	IPXYN+96Kz2ccY0mGWrDp03dgooJ9a4ef0cUqCHHfJeBjErTaJUYwk2McbIOzkfXg28PpXe3Ftu
+	6bHbgxd/CZZiFFXwwaQQ3NToxGZ52Vk4sRQXMVwLvuEDClKm71eaXSOBxsBzsQqy5XTk7c2Rwky
+	r8QCthy86dpu8Lx2mbKpr3jBd1n162o2jv/l7z7TEVx7gYm3R5KfNFZtX55P+d4yaFs1TjERWkt
+	83P/SY++cT0aIIuUdmWpjmiWFZQARbI/kfvvgljW24IYt6LgD98g7XZCVTrmE2TWaPwEhNU0XgH
+	4O7G68JP55iHy9qm+TIyTlwSH7gWQVljBXMUVGz3TYqtgJni13OLlccFjaL7TbgTTIb7zTfl80N
+	cc
+X-Received: by 2002:a17:90b:3cc4:b0:3ab:afca:1d79 with SMTP id 98e67ed59e1d1-3bbbb43f71bmr2002851a91.21.1797945934356;
+        Tue, 22 Dec 2026 05:25:34 -0800 (PST)
+Received: from arch.localdomain (ec2-18-166-215-70.ap-east-1.compute.amazonaws.com. [18.166.215.70])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm9091501a91.3.2026.12.22.05.25.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 05:25:33 -0800 (PST)
+From: Jun Yan <jerrysteve1101@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jun Yan <jerrysteve1101@gmail.com>
+Subject: [PATCH v2 0/2] dt-bindings: leds: issi,is31fl32xx: Convert to DT schema and document missing features
+Date: Tue, 22 Dec 2026 21:25:04 +0800
+Message-ID: <20261222132506.337248-1-jerrysteve1101@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,195 +102,42 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219203215.343285-1-alexander.sverdlin@gmail.com> <20261219203215.343285-2-alexander.sverdlin@gmail.com>
-In-Reply-To: <20261219203215.343285-2-alexander.sverdlin@gmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Tue, 22 Dec 2026 21:17:30 +0800
-X-Gmail-Original-Message-ID: <CAGb2v67KxcvjwX7t09qL24gO5owmhp6nKA04usqpTqeBu+XhGA@mail.gmail.com>
-X-Gm-Features: Aa3M54pNFVgRE0Pkq4HPEqdc5M195H_na6_Nhf8vqZKTGf6nqpaR-jZwK33OtSU
-Message-ID: <CAGb2v67KxcvjwX7t09qL24gO5owmhp6nKA04usqpTqeBu+XhGA@mail.gmail.com>
-Subject: Re: [PATCH 1/6] ASoC: dt-bindings: Add Allwinner A100 audio codec
-To: Alexander Sverdlin <alexander.sverdlin@gmail.com>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 4:32=E2=80=AFAM Alexander Sverdlin
-<alexander.sverdlin@gmail.com> wrote:
->
-> The audio codec embedded in the Allwinner A100 and A133 SoCs contains its
-> own playback and capture FIFOs, serviced by the DMA controller, two DACs
-> feeding a stereo headphone amplifier and a mono line output, and two ADCs
-> with differential microphone inputs.
->
-> Expose the FIFO interface as DAI 0 and the analog codec as DAI 1. The lin=
-e
-> output can be wired single-ended or as a differential pair, which is
-> described by a property.
+This series updates the IS31FL32xx/SN32xx LED controller binding:
 
-It's one contained block, and the DAI's don't go anywhere outside the block=
-.
-There's no need for this. Please see
+- Convert the text binding to DT schema, use the common LED schema, add
+  per-chip LED channel limits, update the product datasheet links, and
+  update the example.
+- Add the missing IS31FL3236A compatible and datasheet link, and document
+  the optional issi,22khz-pwm property supported only by the
+  IS31FL3236A; the driver already supports the chip and the property
+  (commit 758e743362cd).
 
-> Signed-off-by: Alexander Sverdlin <alexander.sverdlin@gmail.com>
-> ---
->  .../sound/allwinner,sun50i-a100-codec.yaml    | 125 ++++++++++++++++++
->  1 file changed, 125 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/sound/allwinner,sun=
-50i-a100-codec.yaml
->
-> diff --git a/Documentation/devicetree/bindings/sound/allwinner,sun50i-a10=
-0-codec.yaml b/Documentation/devicetree/bindings/sound/allwinner,sun50i-a10=
-0-codec.yaml
-> new file mode 100644
-> index 0000000000000..a4e0aa56a3eb5
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/sound/allwinner,sun50i-a100-codec=
-.yaml
-> @@ -0,0 +1,125 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/sound/allwinner,sun50i-a100-codec.yam=
-l#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Allwinner A100 Audio Codec
-> +
-> +maintainers:
-> +  - Alexander Sverdlin <alexander.sverdlin@gmail.com>
-> +
-> +description:
-> +  The audio codec embedded in the Allwinner A100 and A133 SoCs. It conta=
-ins
-> +  the playback and capture FIFOs as well as two DACs, two ADCs, a headph=
-one
-> +  amplifier, a line output and two microphone inputs.
-> +
-> +allOf:
-> +  - $ref: dai-common.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: allwinner,sun50i-a100-codec
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: Bus clock
-> +      - description: DAC module clock
-> +      - description: ADC module clock
-> +
-> +  clock-names:
-> +    items:
-> +      - const: bus
-> +      - const: dac
-> +      - const: adc
-> +
-> +  resets:
-> +    maxItems: 1
-> +
-> +  dmas:
-> +    items:
-> +      - description: RX DMA channel
-> +      - description: TX DMA channel
-> +
-> +  dma-names:
-> +    items:
-> +      - const: rx
-> +      - const: tx
-> +
-> +  "#sound-dai-cells":
-> +    const: 1
-> +    description:
-> +      The cell selects the DAI, 0 for the FIFO interface and 1 for the
-> +      analog codec.
-> +
-> +  avcc-supply:
-> +    description: Analog supply
-> +
-> +  cpvin-supply:
-> +    description: Headphone amplifier charge pump supply
-> +
-> +  allwinner,lineout-differential:
-> +    type: boolean
-> +    description:
-> +      The line output is wired as a differential pair (LINEOUTLP and
-> +      LINEOUTLN) instead of single-ended.
+This series is a reorganization of the earlier series [1], split out to
+include only the DT binding changes for easier review and merging.
 
-I believe this is a toggle in the registers. You could model it as
-a mixer control, or even expose it as separate pins for the routing,
-and set the register value based on how the routes go.
+[1] https://lore.kernel.org/linux-leds/20260607152002.446617-1-jerrysteve1101@gmail.com/
 
-I don't think there is a reason to have a separate property.
+Changes in v2:
+- Shorten the YAML conversion patch subject to avoid repeating
+  "binding".
+- Add Reviewed-by from Krzysztof Kozlowski to the IS31FL3236A binding
+  patch.
+Link to v1: https://lore.kernel.org/linux-leds/20261219095622.112833-1-jerrysteve1101@gmail.com
 
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts
-> +  - clocks
-> +  - clock-names
-> +  - resets
-> +  - dmas
-> +  - dma-names
-> +  - "#sound-dai-cells"
-> +  - avcc-supply
-> +  - cpvin-supply
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/sun50i-a100-ccu.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/reset/sun50i-a100-ccu.h>
-> +
-> +    codec: codec@5096000 {
-> +        compatible =3D "allwinner,sun50i-a100-codec";
-> +        reg =3D <0x05096000 0x330>;
-> +        interrupts =3D <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH>;
-> +        clocks =3D <&ccu CLK_BUS_AUDIO_CODEC>,
-> +                 <&ccu CLK_AUDIO_DAC>,
-> +                 <&ccu CLK_AUDIO_ADC>;
-> +        clock-names =3D "bus", "dac", "adc";
-> +        resets =3D <&ccu RST_BUS_AUDIO_CODEC>;
-> +        dmas =3D <&dma 7>, <&dma 7>;
-> +        dma-names =3D "rx", "tx";
-> +        #sound-dai-cells =3D <1>;
-> +        avcc-supply =3D <&reg_aldo1>;
-> +        cpvin-supply =3D <&reg_eldo1>;
-> +    };
-> +
-> +    sound {
-> +        compatible =3D "simple-audio-card";
-> +        simple-audio-card,name =3D "sun50i-a100-audio";
-> +        simple-audio-card,widgets =3D "Headphone", "Headphone Jack";
-> +        simple-audio-card,routing =3D "Headphone Jack", "HPOUTL",
-> +                                    "Headphone Jack", "HPOUTR";
-> +
-> +        simple-audio-card,cpu {
-> +            sound-dai =3D <&codec 0>;
-> +        };
-> +
-> +        simple-audio-card,codec {
-> +            sound-dai =3D <&codec 1>;
-> +        };
-> +    };
+No driver changes are included.
 
-It's one contained block, and the DAI's don't go anywhere outside the block=
-.
-There's no need to use simple-audio-card.
+Jun Yan (2):
+  dt-bindings: leds: issi,is31fl32xx: convert to DT schema
+  dt-bindings: leds: issi,is31fl32xx: add support for is31fl3236a
 
-ChenYu
+ .../bindings/leds/issi,is31fl32xx.yaml        | 186 ++++++++++++++++++
+ .../bindings/leds/leds-is31fl32xx.txt         |  54 -----
+ 2 files changed, 186 insertions(+), 54 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml
+ delete mode 100644 Documentation/devicetree/bindings/leds/leds-is31fl32xx.txt
+
+-- 
+2.56.1
+
