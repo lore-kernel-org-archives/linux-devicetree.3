@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797963267;
-	b=Sr8SwezGT/EdSaLpZuhQ1lCVNCrYYSa70m8+/Ve2/98riROFiFWocTutR67Bd5CiLvfS
-	 qAkrQw0/bUBMRHxkYuhLYyKWLDQRO1Yt8HaJPhJk3WsjOMADoFDIpczsCN771C9RNmpFS
-	 vLraZlC5dWm/Foy33ysjEQsJBO4Po2FkU+KcXemGOEpiXoCCSqCe94ZKs7K1iMoHjXtm5
-	 L9Yr9yGD1w53szbF9I/ZCsZro7Q/0Z8lpcq2KCIaBnfK+hhyuUDYPzBQ7d6oTd5ILaifB
-	 78sa2q2nswDqqYImX8cNCrnpZgbBCZ3OqEv7EIwOYXLQCVtWSj0ZWs+dps3kPnQxfXg==
+	t=1797963641;
+	b=4c7Ajw+wzPLLDJ6vs5ja5qrzVuE2RvH6a5/Y6B9fCp5eWznBhWV4eQs8yUJcjh6o+gBI
+	 PFArsVlJdJWPYgTLBDagEf3VHli9ZBRTY1gLoDh5ZJeelqpSKyjj/6cTQ4tHkrbTGKxPS
+	 YcNgeDWBOVUZ633daJMW7Vtc+sm8MuYwdA3lwp17ygNGwwki0Pnd2v912MnGOwBv6A76Z
+	 vUr+IlypVwxnFlkKXyne0a9PhhauQcQUm0nqsV+3HwtiLwVp7x5NawbOmtcAs5JUoNZsd
+	 bKaTvPAuF5AIcOJNRL6Uzh7eZuMKSTbu/c2HW7o7eZW+fPdi3hMs4gkM8i8mVjlEmSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797963267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797963641;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=uHlFe+hzkCBS9qwKCofb7Efq8DRO9S4ZBQuLPl9WUrg=;
-	b=t9CSHiBnaNPytxkMonzl2Z+/y9gmcEfycoEkSRC0ylxlCNk9AUpwG/p53fj2t0W+eldp
-	 CuS6j6lee53pXOLymWaqb+Z+Pvc6PBhcISZash7qwcKMsOam77ZPDR8ikQrSHND6MpP5B
-	 f7xVBjyl2nwG2sO9Eg4SP0Kwsh5HiDWI7cQ94QvYGbND1ypc48sHVUSg2UDuVLaTSZRCl
-	 /3i2Vtzi2q9dL3bDPbJkyj8pyrBF80v55tHAQBrbF/LGgHv9NEclx/8p+JMbue52oFBcf
-	 k7IrFzdVLy5w/gv3y2mhE8HLA19vMPdajE8N2byWkG4+tWO9WaqDz+8SP2oRFjdKkSQ==
+	bh=s2EVJ6tiVaZFuRRlMqYBn/3hoa4yyaVmOIzNZvgbP9w=;
+	b=Yzl18pR5Knn+xQ8OrFASLrRSMGIS3S51uCZUm2pVbnqvi0HusgaSCXjr/L4ls7im3ZC/
+	 pW1tLFUIfv1KW+sh5T3Ggtddp5IJKUDxf/8J712r2NFQCjh9ksRF7uhcNICPUXahnx8HD
+	 olTnn671shNkQP9nTcmHWb5kYoPIebw+w6k9d4zs3yCe3+Kglk2kgr0igr+ddqcCVCyEA
+	 fKTmceTtklGlRqZ+ugvkrgi11VU4+FhnKNzWkXRQ+MeoSfTywxlMyxFtNZg4ETuSEH0lz
+	 B/0woSQmEcXme14hB5NUBOx1+W0l/jhn1NKbKUp9d0rIsm2xjp7MQJgSqbe6f90f+2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lO4A6Y2D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZlzZZeA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66569606A31A
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 18:14:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB4C1606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 18:20:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lO4A6Y2D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16BF81F000D9;
-	Tue, 22 Dec 2026 18:14:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZlzZZeA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1A071F000DC;
+	Tue, 22 Dec 2026 18:20:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797963267;
-	bh=uHlFe+hzkCBS9qwKCofb7Efq8DRO9S4ZBQuLPl9WUrg=;
+	s=k20260515; t=1797963641;
+	bh=s2EVJ6tiVaZFuRRlMqYBn/3hoa4yyaVmOIzNZvgbP9w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lO4A6Y2DawxoUq911CDPknq4gK3ajRUA22HTuxrU8zndgmtbXgUXY+5Cv8Xe5ISTX
-	 EXd4KwyOQ9m8B/y3XbVquKH6KuzVugMOYJIuq5aMnT9u6zSz5kA77DscGltJgixcQR
-	 gjJrcrCAwcey/1zRKH3ay+dXaJDPfryUien3l9BwcyFILOXCcYg7sHzO/fzf4rf2kV
-	 DHO8Z9yaGNU9Dciso6gIYrPqmI55UcItdgmRzzh1YT+ltPMuuja1a2aR2PQgeCIJBO
-	 ACE/0YeWS3GwkDqszohVGZZJ/mxqbKjnm5/4PJCJtln7Pgg2OsM9DGNgLBRWU6YWnp
-	 cGruDTbyJANNg==
-Message-ID: <sashiko-outbox-284787@kernel.org>
+	b=aZlzZZeAVgRBIEwQuCTvq6vddqc0tMToy90GejONmu5qF1Ffy9DAIz0FUVTusyQt4
+	 1c9SnVX+i+e87/X4PyTRi/LvCc8i/wzONzfVu9VdZejwdkUuL60S1Gs20Bn4rMyOBH
+	 iScRBHw40zOwvT0xHo8LZYW+H+1Dw/24W7DzbyLUcfvOOiujyXlsLv6OOa7sZzeIYf
+	 2bpGU8vXWsmLEdWJnq6zuyTehf8SjG/3ZfU6FYqg5V9cmjlBw7PjI0p3sVjY3Amk+C
+	 gEDT5DLxmgPjJzsBCXq7uljb456e/Er2OeItqxERnLIl9M0ff1/G9+Sg8slDdmVx0m
+	 VtXLOzxh3uuWw==
+Message-ID: <sashiko-outbox-284802@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/5] iio: adc: Add support for ADA4355 and similar
- ADCs
+Subject: Re: [PATCH v4 20/22] phy: cadence-torrent: rework suspend/resume to
+ restore link config
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marcelo Schmitt" <marcelo.schmitt@analog.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <1dea198b957440a86489e1848600dd419bf87d74.1797961545.git.marcelo.schmitt@analog.com>
-References: <cover.1797961545.git.marcelo.schmitt@analog.com>
- <1dea198b957440a86489e1848600dd419bf87d74.1797961545.git.marcelo.schmitt@analog.com>
+To: "Benjamin Robin" <benjamin.robin@bootlin.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261222-phy-cadence-torrent-ng-v4-20-5319a401a2e0@bootlin.com>
+References: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
+ <20261222-phy-cadence-torrent-ng-v4-20-5319a401a2e0@bootlin.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,201 +61,426 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 18:14:26 +0000
+Date: Tue, 22 Dec 2026 18:20:40 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [High] iio: adc: ada4355_setup() requests adi,lfp GPIO instead of
-  adi,fsel-gpios
-- [High] iio: adc: stack OOB write and wrong bulk type in
-  ada4355_calibrate_prepare()
-- [High] iio: adc: missing use_single_write in ada4355_regmap_config for
-  bulk write
-- [Medium] iio: adc: incomplete calibration error cleanup in ada4355
-- [Medium] iio: adc: missing rollback on reset/calib error in
-  ada4355_update_clock()
+- [High] phy: cadence-torrent: tp_phy_on() breaks already-configured
+  DisplayPort links
+- [Medium] phy: cadence-torrent: tp_resume_noirq() leaves active DP
+  links unstarted
+- [Medium] phy: cadence-torrent: tp_resume_noirq() error paths corrupt
+  reset/clk state
+- [Medium] phy: cadence-torrent: tp_phy_on() error path resets shared
+  phy_rst prematurely
+- [Medium] phy: cadence-torrent: missing rollback on reset error in
+  tp_suspend_noirq()
+- [Medium] phy: cadence-torrent: tp_phy_off() leaves link reset asserted
+  on phy_rst error
+- [Medium] phy: cadence-torrent: unlocked read of private
+  phy->power_count in tp_resume_noirq()
+- [Low] phy: cadence-torrent: tp_ref_clks_init() mutates ref_clk_rate
+  before clk1 init
 --
 
-commit e762746eb1b8325c3ecf38d78dad6cac4e22a800
-Author: Marcelo Schmitt <marcelo.schmitt@analog.com>
+commit f67500bfb7965789d7c07f5b080ec1692a0dbe23
+Author: Benjamin Robin <benjamin.robin@bootlin.com>
 
-iio: adc: Add support for ADA4355 and similar ADCs
+phy: cadence-torrent: rework suspend/resume to restore link config
 
-This commit adds an IIO ADC driver for the Analog Devices ADA4355 and
-ADA4356 transimpedance receiver modules, using SPI for configuration and
-an IIO backend for buffered LVDS data capture.
+This commit tracks PHY and link reset states to avoid tearing down
+reference clocks and resets unnecessarily during suspend, reconfigures
+the PHY on resume when needed, and moves DisplayPort initialization from
+tp_phy_init() to tp_phy_on().
 
-> diff --git a/drivers/iio/adc/ada4355.c b/drivers/iio/adc/ada4355.c
-> new file mode 100644
-> index 0000000000000..c4462f57ca26c
-> --- /dev/null
-> +++ b/drivers/iio/adc/ada4355.c
-
-[ ... ]
-
-> +static const struct regmap_config ada4355_regmap_config =3D {
-> +	.reg_bits =3D 16,
-> +	.val_bits =3D 8,
-> +	.read_flag_mask =3D BIT(7),
-> +};
-
-[Severity: High]
-Does ada4355_regmap_config need .use_single_write =3D true for
-regmap_bulk_write() in ada4355_calibrate_prepare()?
-
-Without it, regmap_bulk_write() issues a single multi-byte raw SPI write
-with the 2-byte header [0x00, 0x19].  In the ADI AN-877 SPI protocol this
-header encodes a 1-byte transfer (W1:W0 =3D 00), and in default MSB-first
-mode multi-byte streaming decrements addresses rather than incrementing
-them, so registers 0x1A..0x1C are not programmed and LVDS calibration
-fails.  Setting .use_single_write =3D true (or using
-regmap_multi_reg_write()) would split this into single-register writes.
+> diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cade=
+nce/phy-cadence-torrent.c
+> index 9785c453524ab..915fdca3be7b0 100644
+> --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> +++ b/drivers/phy/cadence/phy-cadence-torrent.c
 
 [ ... ]
 
-> +static int ada4355_calibrate_prepare(struct ada4355_state *st)
-> +{
-> +	unsigned int reg_vals[ADA4355_USER_PATT2_MSB_REG - ADA4355_USER_PATT1_L=
-SB_REG];
-> +	struct iio_backend_data_fmt data =3D {
-> +		.enable =3D false,
-> +	};
-> +	int ret;
-> +
-> +	/*
-> +	 * The channel spec already accounts for the 14-bit sample being left
-> +	 * aligned in a 16-bit word, so the backend format conversion stays off
-> +	 * both during and after the calibration.
-> +	 */
-> +	ret =3D iio_backend_data_format_set(st->back, 0, &data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D ada4355_testmode_set(st, ADA4355_TEST_MODE_USER);
-> +	if (ret)
-> +		return ret;
-> +
-> +	reg_vals[0] =3D FIELD_GET(ADA4355_USER_PATT_LSB_MASK, ADA4355_CALIB_PAT=
-TERN);
-> +	reg_vals[1] =3D FIELD_GET(ADA4355_USER_PATT_MSB_MASK, ADA4355_CALIB_PAT=
-TERN);
-> +	reg_vals[2] =3D FIELD_GET(ADA4355_USER_PATT_LSB_MASK, ADA4355_CALIB_PAT=
-TERN);
-> +	reg_vals[3] =3D FIELD_GET(ADA4355_USER_PATT_MSB_MASK, ADA4355_CALIB_PAT=
-TERN);
-> +
-> +	ret =3D regmap_bulk_write(st->regmap, ADA4355_USER_PATT1_LSB_REG, reg_v=
-als,
-> +				ARRAY_SIZE(reg_vals));
-> +	if (ret)
-> +		return ret;
-> +
-> +	return iio_backend_chan_enable(st->back, 0);
-> +}
+> @@ -1579,44 +1585,61 @@ static int tp_phy_configure(struct phy *phy, unio=
+n phy_configure_opts *opts)
 
-[Severity: High]
-Can reg_vals[3] overflow the stack array here?
+[ ... ]
 
-ADA4355_USER_PATT2_MSB_REG - ADA4355_USER_PATT1_LSB_REG is 3 (0x1C - 0x19),
-so reg_vals[] only has three elements.  Writing reg_vals[3] overflows the
-stack buffer by 4 bytes, and ARRAY_SIZE(reg_vals) is 3 so register 0x1C is
-never written.
-
-Because ada4355_regmap_config sets .val_bits =3D 8, regmap_bulk_write() also
-copies val_count single-byte values directly from the buffer.  Passing an
-unsigned int array sends raw bytes of reg_vals[0] instead of the four
-pattern bytes; declaring reg_vals as a 4-element u8 array fixes both
-issues.
-
-> +
-> +static int ada4355_calibrate_stop(struct ada4355_state *st)
-> +{
-> +	int ret;
-> +
-> +	ret =3D iio_backend_calibration_source_set(st->back, IIO_BACKEND_CALIB_=
-SOURCE_NONE, 0);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D iio_backend_chan_disable(st->back, 0);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return ada4355_testmode_set(st, ADA4355_TEST_MODE_OFF);
-> +}
+>  	if (link->phy_type =3D=3D TYPE_DP) {
+> -		if (!link->already_configured) {
+> +		/*
+> +		 * DPTX registers should not be accessed from resume_noirq. In practic=
+e this
+> +		 * should never happen, either phy_power_off() was called before going=
+ to
+> +		 * suspend, or the link does not need to be reconfigured/re-started.
+> +		 */
+> +		if (!link->already_configured && !from_resume) {
+>  			ret =3D tp_dp_run(tp_data, link);
+>  			if (ret < 0) {
+>  				dev_err(tp_data->dev, "Failed to start DisplayPort link\n");
+> -				goto reset_link;
+> +				return ret;
+>  			}
+>  		}
 
 [Severity: Medium]
-Could a calibration error leave the ADC stuck in ADA4355_TEST_MODE_USER or
-the backend channel enabled?
+Does skipping tp_dp_run() when from_resume is true leave active
+DisplayPort links unstarted after suspend/resume?
 
-In ada4355_calibrate_prepare(), if regmap_bulk_write() or
-iio_backend_chan_enable() fails after ada4355_testmode_set(), the error
-returns directly to ada4355_calibrate() without turning test mode back off.
-Similarly, an early return in ada4355_calibrate_stop() skips disabling the
-backend channel or clearing test mode.
+The comment assumes a DP consumer either calls phy_power_off() before
+suspend or does not need reconfiguration on resume, but cdns-mhdp8546
+only calls phy_power_on() in cdns_mhdp_probe() and has no PM
+suspend/resume callbacks.  On TI K3 platforms, parent wiz_resume_noirq()
+resets the SERDES via wiz_init(), so tp_resume_noirq() sees
+!tp_is_already_configured(tp_data), asserts resets, reprograms the CDB
+registers, and calls tp_start_link(..., true), which skips both
+tp_dp_phy_init() and tp_dp_run().  Since cdns-mhdp8546 never calls
+phy_power_on() again, the DisplayPort link stays dead with its PLL and
+lanes disabled while resume returns 0.
 
-When triggered during a runtime sampling frequency change in
-ada4355_update_clock(), the device stays registered while outputting test
-patterns instead of conversion samples.
+Even without hardware state loss, a DP link probed as already_configured
+starts with ref_clk_rate =3D=3D CLK_ANY, so the first tp_resume_noirq() sets
+ref_clk_changed and triggers the same reset and reconfiguration path.
 
 [ ... ]
 
-> +static int ada4355_update_clock(struct ada4355_state *st, long r_clk)
+> @@ -1627,23 +1650,60 @@ static int tp_phy_on(struct phy *phy)
+
+[ ... ]
+
+> +static int tp_phy_on(struct phy *phy)
 > +{
-> +	unsigned long sample_rate;
+> +	struct tp_link *link =3D phy_get_drvdata(phy);
+> +	struct tp_data *tp_data =3D dev_get_drvdata(phy->dev.parent);
 > +	int ret;
 > +
-> +	/* Avoid unnecessary calibration if the clock won't change. */
-> +	sample_rate =3D clk_get_rate(st->clk);
-> +	if (sample_rate =3D=3D r_clk)
-> +		return 0;
-> +
-> +	guard(mutex)(&st->lock);
-> +
-> +	ret =3D clk_set_rate(st->clk, r_clk);
-> +	if (ret)
-> +		return ret;
-> +
-> +	fsleep(ADA4355_DCS_RELOCK_US);
+> +	mutex_lock(&tp_data->lock);
 > +
 > +	/*
-> +	 * Changing the rate under the running state machine counts as clock
-> +	 * instability, so put the digital side back into a known state.
+> +	 * Initialize the DPTX registers from phy_power_on() rather than phy_in=
+it():
+> +	 * their state may not survive suspend, and phy_init() only runs once a=
+t probe time.
 > +	 */
-> +	ret =3D ada4355_digital_reset(st);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (iio_backend_has_caps(st->back, IIO_BACKEND_CAP_CALIBRATION))
-> +		return ada4355_calibrate(st);
-> +
-> +	return 0;
-> +}
+> +	if (link->phy_type =3D=3D TYPE_DP) {
+> +		ret =3D tp_dp_phy_init(tp_data, link);
+> +		if (ret)
+> +			goto done;
+> +	}
 
-[Severity: Medium]
-Should ada4355_update_clock() roll st->clk back to sample_rate if
-ada4355_digital_reset() or ada4355_calibrate() fails?
+[Severity: High]
+Will calling tp_dp_phy_init() unconditionally here break
+already-configured DisplayPort links?
 
-Leaving st->clk at r_clk leaves the ADC uncalibrated at the new rate,
-causes IIO_CHAN_INFO_SAMP_FREQ reads to report the failed rate as active,
-and makes any retry of r_clk hit the sample_rate =3D=3D r_clk early return =
-and
-silently succeed without resetting or calibrating the link.
+Previously tp_phy_init() only called tp_dp_phy_init() when
+!link->already_configured.  When cdns_torrent_phy_probe() detects an
+already-configured PHY, it skips tp_ref_clks_init(), leaving
+tp_data->ref_clk_rate at CLK_ANY (now 0).  When cdns_mhdp_probe() then
+calls phy_power_on(), tp_dp_phy_init() rejects CLK_ANY with -EINVAL,
+failing probe.
+
+Even without the ref clock check, tp_dp_phy_init() calls
+tp_dp_set_lanes(), which pulses lane reset and clears
+PHY_PMA_XCVR_PLLCLK_EN and PHY_PMA_XCVR_POWER_STATE_REQ, while
+tp_start_link() skips tp_dp_run() because link->already_configured is
+still true, tearing down the live DisplayPort link.
 
 [ ... ]
 
-> +	gpio_lfp =3D devm_gpiod_get(dev, "adi,lfp", GPIOD_OUT_LOW);
-> +	if (IS_ERR(gpio_lfp))
-> +		return dev_err_probe(dev, PTR_ERR(gpio_lfp),
-> +				     "Failed to find adi,lfp-gpios\n");
+>  reset_link:
+> -	reset_control_assert(link->lnk_rst);
+> +	tp_control_link_reset(link, true);
+>  phy_reset:
+>  	if (tp_data->nb_phy_on =3D=3D 0)
+> -		reset_control_assert(tp_data->phy_rst);
+> +		tp_control_phy_reset(tp_data, true);
+>  done:
 
-[Severity: High]
-Isn't this GPIO named "adi,fsel" in the binding?
+[Severity: Medium]
+Can the phy_reset error path assert the shared phy_rst while sibling
+bootloader-configured links are still active?
 
-Documentation/devicetree/bindings/iio/adc/adi,ada4355.yaml defines and
-requires adi,fsel-gpios (with unevaluatedProperties: false), so
-ada4355_probe() will fail with -ENOENT on any schema-compliant devicetree.
+On a multilink already-configured PHY, tp_data->nb_phy_on starts at 0
+while all links have already_configured set.  Unlike tp_phy_off(), which
+checks !has_already_configured_link(tp_data) before asserting
+tp_data->phy_rst, this path only checks tp_data->nb_phy_on =3D=3D 0, so a
+failure in tp_control_link_reset() or tp_start_link() on the first link
+resets the shared PHY and disrupts the other live links.
+
+[ ... ]
+
+> @@ -1666,12 +1726,12 @@ static int tp_phy_off(struct phy *phy)
+> =20
+>  	guard(mutex)(&tp_data->lock);
+> =20
+> -	ret =3D reset_control_assert(link->lnk_rst);
+> +	ret =3D tp_control_link_reset(link, true);
+>  	if (ret)
+>  		return ret;
+> =20
+>  	if (tp_data->nb_phy_on =3D=3D 1 && !has_already_configured_link(tp_data=
+)) {
+> -		ret =3D reset_control_assert(tp_data->phy_rst);
+> +		ret =3D tp_control_phy_reset(tp_data, true);
+>  		if (ret)
+>  			return ret;
+>  	}
+
+[Severity: Medium]
+If tp_control_phy_reset(tp_data, true) fails here, does link->lnk_rst
+remain asserted while phy->power_count and tp_data->nb_phy_on stay at 1?
+
+Because phy_power_off() does not decrement phy->power_count when
+ops->power_off() returns an error, returning without rolling back
+tp_control_link_reset(link, true) leaves link->rst_asserted true while
+the link is still accounted as powered on.  Subsequent phy_power_on()
+calls will then skip ops->power_on(), and tp_suspend_noirq() will skip
+ref-clock teardown because nb_phy_on is still non-zero.
+
+[ ... ]
+
+> @@ -2568,27 +2623,38 @@ static int tp_ref_clk_init(const struct tp_data *=
+tp_data, struct clk *clk, const
+>  	return ret;
+>  }
+> =20
+> -static int tp_ref_clks_init(struct tp_data *tp_data)
+> +static int tp_ref_clks_init(struct tp_data *tp_data, bool *changed)
+>  {
+> +	enum cdns_torrent_ref_clk ref_clk_rate;
+>  	int ret;
+> =20
+>  	if (tp_data->ref_clks_initialized)
+>  		return 0;
+> =20
+> -	ret =3D tp_ref_clk_init(tp_data, tp_data->clk, "main", &tp_data->ref_cl=
+k_rate);
+> +	ret =3D tp_ref_clk_init(tp_data, tp_data->clk, "main", &ref_clk_rate);
+>  	if (ret)
+>  		return ret;
+> =20
+> +	if (ref_clk_rate !=3D tp_data->ref_clk_rate) {
+> +		tp_data->ref_clk_rate =3D ref_clk_rate;
+> +		*changed =3D true;
+> +	}
+> +
+>  	if (!tp_data->clk1) {
+> -		tp_data->ref_clk1_rate =3D tp_data->ref_clk_rate;
+> +		ref_clk_rate =3D tp_data->ref_clk_rate;
+>  	} else {
+> -		ret =3D tp_ref_clk_init(tp_data, tp_data->clk1, "PLL1", &tp_data->ref_=
+clk1_rate);
+> +		ret =3D tp_ref_clk_init(tp_data, tp_data->clk1, "PLL1", &ref_clk_rate);
+>  		if (ret) {
+>  			clk_disable_unprepare(tp_data->clk);
+>  			return ret;
+>  		}
+>  	}
+
+[Severity: Low]
+Should tp_data->ref_clk_rate and *changed be updated only after clk1
+initialization succeeds?
+
+If tp_ref_clk_init() fails for tp_data->clk1 after main clk changed
+rate, tp_data->ref_clk_rate is already overwritten while
+ref_clks_initialized stays false.  On a later retry where clk1 succeeds,
+tp_resume_noirq() would not see *changed set and could miss
+reconfiguring the PHY for the new main clock rate.
+
+[ ... ]
+
+> @@ -3091,56 +3159,131 @@ static int tp_suspend_noirq(struct device *dev)
+
+[ ... ]
+
+> +	for (u8 i =3D 0; i < tp_data->nb_links; i++) {
+> +		struct tp_link *link =3D &tp_data->links[i];
+> +
+> +		if (link->already_configured) {
+> +			ret =3D tp_control_link_reset(link, true);
+> +			if (ret)
+> +				return ret;
+> +
+> +			link->already_configured =3D false;
+> +			already_config_link_reset =3D true;
+> +		}
+>  	}
+> =20
+> -	tp_ref_clks_uninit(tp_data);
+> -	return 0;
+> +	/* Put the torrent PHY in reset if all links are in reset */
+> +	if (already_config_link_reset && !tp_data->nb_phy_on) {
+> +		ret =3D tp_control_phy_reset(tp_data, true);
+> +		if (ret)
+> +			return ret;
+> +	}
+
+[Severity: Medium]
+If tp_control_link_reset() fails on a later link or
+tp_control_phy_reset() fails here, shouldn't the already-reset links be
+rolled back?
+
+When suspend_noirq returns an error, device_suspend_noirq() aborts
+suspend without setting is_noirq_suspended, so tp_resume_noirq() never
+runs for this device.  Earlier already-configured links are then left in
+reset with already_configured cleared while tp_data->phy_rst stays
+deasserted and ref_clks_initialized remains false, breaking subsequent
+phy_power_on() calls.
+
+[ ... ]
+
+>  static int tp_resume_noirq(struct device *dev)
+>  {
+> +	int ret;
+> +	bool ref_clk_changed =3D false;
+>  	struct tp_data *tp_data =3D dev_get_drvdata(dev);
+> -	int node =3D tp_data->nb_links;
+> -	int ret, i;
+> =20
+>  	mutex_lock(&tp_data->lock);
+> =20
+> -	ret =3D tp_refclk_driver_resume(tp_data);
+> +	/* Enable APB unconditionally */
+> +	ret =3D reset_control_deassert(tp_data->apb_rst);
+>  	if (ret)
+>  		goto done;
+> =20
+> -	ret =3D tp_ref_clks_init(tp_data);
+> +	ret =3D tp_refclk_driver_resume(tp_data);
+>  	if (ret)
+> -		goto done;
+> -
+> -	/* Enable APB */
+> -	reset_control_deassert(tp_data->apb_rst);
+> +		goto failed;
+> =20
+> -	ret =3D tp_configure_links(tp_data);
+> +	ret =3D tp_ref_clks_init(tp_data, &ref_clk_changed);
+>  	if (ret)
+> -		goto put_lnk_rst;
+> +		goto failed;
+> =20
+> -	goto done;
+> +	/*
+> +	 * Check if the torrent PHY needs to be reconfigured:
+> +	 *  - If the PHY are in reset, it is safer to force a re-configuration =
+in this case,
+> +	 *  - If the reference clock frequency was initialized or changed,
+> +	 *  - If the configuration was lost.
+> +	 */
+> +	if (tp_data->rst_asserted || !tp_data->nb_phy_on || ref_clk_changed ||
+> +	    !tp_is_already_configured(tp_data)) {
+> +		/* First be sure that all the links and the torrent PHY are in reset */
+> +		for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
+> +			ret =3D reset_control_assert(tp_data->links[i].lnk_rst);
+> +			if (ret)
+> +				goto failed;
+> +		}
+> =20
+> -put_lnk_rst:
+> -	for (i =3D 0; i < node; i++)
+> -		reset_control_assert(tp_data->links[i].lnk_rst);
+> -	reset_control_assert(tp_data->apb_rst);
+> +		ret =3D reset_control_assert(tp_data->phy_rst);
+> +		if (ret)
+> +			goto failed;
+> =20
+> -	tp_ref_clks_uninit(tp_data);
+> +		/* Then configure all the registers */
+> +		ret =3D tp_configure_links(tp_data);
+> +		if (ret)
+> +			goto failed;
+> =20
+> +		/* Restore resets in previous state */
+> +		if (!tp_data->rst_asserted) {
+> +			ret =3D reset_control_deassert(tp_data->phy_rst);
+> +			if (ret)
+> +				goto failed;
+> +		}
+> +
+> +		for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
+> +			struct tp_link *link =3D &tp_data->links[i];
+> +
+> +			if (!link->rst_asserted) {
+> +				ret =3D reset_control_deassert(link->lnk_rst);
+> +				if (ret)
+> +					goto failed;
+> +			}
+> +		}
+> +	}
+> +
+> +	/*
+> +	 * For each link, if it was powered on and not held in reset,
+> +	 * wait for the link to start up.
+> +	 */
+> +	for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
+> +		const struct tp_link *link =3D &tp_data->links[i];
+> +
+> +		if (link->phy->power_count && !link->rst_asserted) {
+> +			ret =3D tp_start_link(tp_data, link, true);
+> +			if (ret)
+> +				goto done;
+> +		}
+> +	}
+
+[Severity: Medium]
+Is reading link->phy->power_count here a data race with phy-core?
+
+phy->power_count is a private phy-core field updated under phy->mutex
+after phy->ops->power_on() or power_off() has released tp_data->lock,
+while tp_resume_noirq() only holds tp_data->lock (and cannot take
+phy->mutex without inverting the lock order).
+
+CPU0                              CPU1
+                                  phy_power_on()
+                                    mutex_lock(&phy->mutex)
+                                    tp_phy_on()
+                                      mutex_unlock(&tp_data->lock)
+tp_resume_noirq()
+  mutex_lock(&tp_data->lock)
+  if (link->phy->power_count ...)   ++phy->power_count  <-- data race
+
+Because of_phy_get() creates no PM device link and devm_of_phy_get()
+ignores device_link_add() failures, an unlinked consumer calling
+phy_power_on() during async noirq resume can race with this read and
+cause tp_start_link() to be skipped or run spuriously.  Tracking a
+per-link powered flag in struct tp_link under tp_data->lock would avoid
+both the race and reaching into struct phy internals.
+
+> +
+> +	goto done;
+> +
+> +failed:
+> +	for (u8 i =3D 0; i < tp_data->nb_links; ++i)
+> +		tp_control_link_reset(&tp_data->links[i], true);
+>  done:
+>  	mutex_unlock(&tp_data->lock);
+>  	return ret;
+
+[Severity: Medium]
+Does the error path in tp_resume_noirq() leave reset and clock state
+desynchronized from the hardware?
+
+If tp_configure_links() or reset_control_deassert(tp_data->phy_rst)
+fails while tp_data->rst_asserted is false and nb_phy_on is non-zero,
+hardware phy_rst stays asserted (from the earlier raw
+reset_control_assert()) while tp_data->rst_asserted stays false.
+Sibling tp_phy_on() calls then skip deasserting phy_rst because
+nb_phy_on !=3D 0 and time out waiting for CMN ready.
+
+There are several related issues on these error paths:
+
+- The failed: label calls tp_control_link_reset(..., true) on every
+  link, setting link->rst_asserted =3D true even for powered-on links so
+  future resumes skip deasserting lnk_rst and skip tp_start_link().
+- The failed: label no longer calls tp_ref_clks_uninit() or
+  reset_control_assert(tp_data->apb_rst), leaving clocks enabled and APB
+  out of reset when resume fails with nb_phy_on =3D=3D 0.
+- A failure in tp_start_link() jumps straight to done:, leaving the
+  failed link out of reset and skipping startup for any remaining
+  powered-on links.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797961545.gi=
-t.marcelo.schmitt@analog.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-phy-cadenc=
+e-torrent-ng-v4-0-5319a401a2e0@bootlin.com?part=3D20
