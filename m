@@ -1,49 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.244.238
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797918165;
-	b=DrqAN1R9QofUUkXJpMSsrKdUC2T7q7FQONjy5fqKfBw7qsYJF/94+XFSBJ4d4N9soc6D
-	 WDJND1kFQ9sZ9o6C4V3tilFR9JFl/RgX05309wzRHJh9hNMDSeIH/+IryIz+OIRx6AAcR
-	 v+K+VafLWE0jGGQHIL2cRlNJij+ozSG7Rrxc5TU1Rf+DTqVZkExZP85mS25VXpkmiIuAx
-	 ZDB+5VOHmLHCke1CRErxyXxoFsWOgfPrj0uF2eGz6jNcNRHWNgLA3KMia5rEOo0kJZQKt
-	 dovYpVr0pQRzKnQTvGeFJGYhkAcqBrzhBVVlaxB8qwn2a7CtEab1SYhof/AFoC4VK3w==
+	t=1797918196;
+	b=4DknOPv8ZrNSTGxiorcJNse4+Z4dwMJu23ii/2o/TSpVH08SwHBDe/jrPT1XoTIQA8O6
+	 IJXi7sG2FKsSuH0BdLFWNBmSttl49l2VpQPc2wC1qc77tp5bO3n4olb/g5i7ViaP9aRyy
+	 SWG/i9lROxYxj423Cj/CppQd3J/DB6u7EKYF/RB5g2L2xGp2M1Y4jQMwLmBhhzkPyUHyH
+	 ED853Ci3SfOPzCPoS6ISWus4JZHwVeTnR7U48E2eAq6M+26YbJc2TnwgDcMTsaZfW5cd+
+	 VetPGKTGDbHMj8zLOaq3OxUX3j4KtL05VdNxc1lcOaamsMMZ5SrZVLJvFJ8hlP8tW4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797918165;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=v2oG5AqJAnEbuXr8kdXYL9t2tiNmZqT2j6ZiivSifwM=;
-	b=Cm3kUGxKWe8B5q8qn8uBaKtllUm21trWTiLyh+XtFr+F87c4J4fKegoZI+H17iq1O8RR
-	 /tqumqtrrG6raxdWbOhgibBSTC6Zn3ibb3S8fKmFUSPOZ6cHtdrtQSYlVW4nR0GePEmbb
-	 7lVlvfUee9E/jwe6dfgzGi/QBeZ2XPFHC/WuO9mx7fo8aFOBwYpNdHSOCOipSlThrkFnp
-	 Y6xrl3SbQChaY8FiIw2qI+Rg72K2UcNqL0yQsa97hGo5AvAKUT/pxRzV+5HpzG6TLOaf5
-	 V3lwRsdEtAo41nih79uujw3mkVSgRHRukRaYLsSiMJDqw00O58kGo2qU3qna9iR5C4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797918196;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pQAgPMse95IHw6x4yr1Ll8tA5poRgGa6C1lD6Qqx6fY=;
+	b=t+f2F2SYsGeD21PDsXF2lBcsjTxfLaRsKrEvEIBknneEfxx/PFwrK9Q+peqr3uyyCEfO
+	 eM37uHkMhCs+BimHzf8vYbGmxa4tT02fVbDs5zfwovTxVtXnyB16r3FYajAE55yHzUY6E
+	 GVrTuIx6vs6Ty+TrikEWslMduZ5UE4kXiZIHCBnesyrZZPF5Vt7CQJL3xBcTu+GIM69W7
+	 wpsIKIJZtbv+ksGIJaGfpfoiJpwD2p7MWleW2Cj+YjJKFqfRxTbsNfCIwrzovpeKpFPAZ
+	 aOklpCjrpPcJjFb6iAH1OJ01D+lMUaB9amhBt2oeIJerhsDxgBFxRnmpaubhqBMZ7IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=radxa.com;
-	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.254.200.92
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=qGv1tv2Z;
+	arc=none smtp.remote-ip=106.10.244.238
+Received: from sonic312-48.consmr.mail.sg3.yahoo.com (sonic312-48.consmr.mail.sg3.yahoo.com [106.10.244.238])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F18606A31A;
-	Tue, 22 Dec 2026 05:42:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F18606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip3t1797918129t8403bb37
-X-QQ-Originating-IP: NCqw0UyxXnxwdPEo09EUzmX8ktSi9oORSJRsAsS7Ysk=
-Received: from [192.168.30.32] ( [localhost])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 22 Dec 2026 13:42:07 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 15352304454108161371
-EX-QQ-RecipientCnt: 17
-From: Xilin Wu <sophon@radxa.com>
-Date: Tue, 22 Dec 2026 13:41:49 +0800
-Subject: [PATCH v2 3/3] arm64: dts: qcom: milos: Add the USB3/DP combo PHY
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42269606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 05:43:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42269606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=qGv1tv2Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797918193; bh=pQAgPMse95IHw6x4yr1Ll8tA5poRgGa6C1lD6Qqx6fY=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=qGv1tv2ZIwMq0FXzfDMoNAbP2usa7OOiFSHCODDQ66flsD7xccwzzDDrIxv7DqgsKOiQXUvaoxV
+ 8W+NjNZBcEmMcQp1JZjKDmMHMNle1n/DoYUzQxQQyhx6NpwLZrIj/zeXp5C8kshEq5/m7duwAtkvU
+ Scgihjg5JkM2fLsdiaqfYHWUG78Im6/30uVsIs5PGq/VFar7XvOkwk67BHNBqf+2AIX17m64MfXrG
+ iDNfVz7C4UCvXfdP4SC8fOeAU8BdpV7bGptXhiSnRTFtQPLDoe9gz1ud1nMQGREmae67EAeSzxk1M
+ N9j88uzqJkms8SnyhxK4nCrJtcS3BrlyRM0g==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797918193; bh=hMTgUsWi4Ra2sp/yyZnjRAh+APSjKWad4YKLQFdsHdS=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=AIfFbz2t2CUL8gUh53iG2P3y0Sp
+ JPECO6Fw29C+yS81aQzxYPW7teM32ehHYXlGCY7NxKf0bfyRhUmaoxYBIncc8aVU4nezVMY2DC0D7
+ oBZd+HndGAkFzrhNXyIkfL1iRVQgX7JDp51MV4i15NPvr3T+j5S5r2bZZPLKmEgtDXgdDdmqPZfpU
+ Y+K8jpCvDXEqr/612WdIQR3ZHU7rpgGBFBZtrPbJjO0WkoDS4JhaJdMDuM9pFLnHB0xtd415aXxDl
+ 9/dFifPMyas/UqPdwco3PovGGz7t2JO0jCFAO2dVDMy0tGFCFRRzikOh+kfklpIOD3JvJ4j6wUErV
+ ruiDiaA==
+X-YMail-OSG: RvBzc6UVM1mnjF06PMU3cQ2XS8QqA2NuBniYy21CTgZr5bVcmIjGfXlUUs5sKLS
+ yuRkk4xqfmw.klQaWTI_FWA5pzN_SRSVK2jQ9qPNna3mj3fP8Q7tyUf4QFAePM67TsM4b0XFmzCe
+ doWtDbf6D.odK6W6yHxigVIwQro9PvrrVWgdl_HYgaAs0A9h5xZG5xiG.cT2ITrDoSvpRUI1dg86
+ QbkdqZzQnfchQuz1M9x8HF9tnD40FyPdLBgKNrjozXR_nA5JVl.6Uvcabe_.oucvwQPIviVZqWiG
+ P6gOTrYRq.4B5xHU63T07DLRyfg_jonOVBz9SGTdHxmoDlg_uBh.i1yGOgX6Gn3m2cs_9xhw6lPx
+ PxrfPM1y3CoI.hIliohWI64.1FRn8NT4GFjZ.pKXgNmKhCeyz_c2ZsDP61zfgxMJcSxPMMjlBEar
+ moDkiI7VqgyFJuAfDp5o7U0ZN16YQrUPmx6A_9tKi1GVzNuIiSXYnCbOLXUHJv1OEMp_v0ePY2ix
+ .AdqJDCtVOEQTvmWFC1w9VGl7pf.iOvX18JfZ3ohwR989I1Bt49ZOG7OYLytWE2bTOJ078bKTc3M
+ 9tieEEX_SiJGDwK.n7.XMb4yef6Re1RF6rZehHYs7qCu66q9uhrEq0nj69HHDjp8MS.6E6h7lwId
+ x3COiq0fkRHZGvpiCfNaIDJSRDaOGSEH3KbFNr63iD_6yMfI6DbJEWZiIb0maWsVIuzzVvBn0p0C
+ GpW4jlOFABIvQpb9nxP_ZEUGK1tL2HXiLUhH1PrM6xaL4frkQDJVSjkX3LuGupXsHSSaY.zDIcH.
+ DaBbMxYPvNNlaKpEI2.75LHg4TGr4MU2ogDsutzWw1BMI1wQYF37xl.NhFRtz6wOPVP9JGQMo6s6
+ RsA1eTOUQarBbBb1uiFeXfPHnW4Jpuc.RHr86jaMo_WDLbHJVRomUmI2QfUqX_VKRRqs5KeyeahL
+ hnOP579rRiL_0_se11HsUpBZCRifpALoLa3RPasxhlZii45Hdm27F5CgVB.QlnV5A_doK.S7egYQ
+ QVw6PnohegrVmT0T3eUhhEkHo9LCBuW5wnfshT5pu1sE1g1VjjkzUyaWhHihqkYPz_hLy9K4gHwv
+ Xfy8eNbOO.F2bOE3yqbTGWzOEWuDVXRY8yUqc2bSa1CWT5_U3xsmaf_R6HZZo_zvgY02FOODkHqk
+ zQdR3U.UFT3IT2Vsgz8wQ43aq3zr8vWzDLaRWh5jD1SABaoML36kQsjztzwRRbZ_AlgAMGo1E_YQ
+ O6Axczt3JZq6360UxT1e7TMgaIrSvozBhnBZ5OYtvLQuHSvoLOVdoByeNcfmwMdelcT46qOu2f9e
+ kjpYBncC59cWoSEebeUx0TfyfN.Z9V6hBYGY31RqzSO8FyxAggmbn8mY7s9Wk3r3deVVMqy4UcqL
+ ECYCY6pDngFMuU1PDzNpKL04KzjNWHymiMqbo3oT2pPLWJPYfD6dEBFigo66qTqaAhj5mEEmHR_3
+ P2jGf9Wp7lAnINeFmW1XWcKC51oozr5yw2QVIO.cJ1sUKZttKtVpDf7zHzPvL_Re8bwkD29sXCJc
+ toO2OEymVblGRtOI5nnaWXNkfHE_FdsdleCieqVs15Lm3lZa.bbeBLR40wwd3BJVVnFrbJCykCf6
+ Hd_J9mtWSrItO_4nxcnkfidZ1ZK6WM0E6eXluSK42YD4bOssdCd_pW4NA1VOgb3cMMmquep05tTC
+ aX_B.TKG2aBoQG4eNC702iWT.xM5D1S3IKAY1Ngfw1qfyayczGHO4YOM7v2IecWUSzilMnOSBSfm
+ kkl_ip9c1Znn9qzJ8fJrWOcfddIHwD5ZwXChHL2vPWcCU51xCw5XJNGGsDdJXJjPN49JQA4B7eo9
+ 3kpxzcKKmctAgzJG7sUbchscOOA1zNimKhfT2pAwkJFXZ73x2ekCoU0e999O8lKM3ICOor6nbaQ8
+ atVG5pEoUMjZY1D82rJCWiiY1q.8Eqf7de1f.i9RPI1lNeOliVbh_B6Lj_kEwRy.uAFA0M4nefPs
+ _zRAnlku0v._4zBmxfLCYgs8oRI2Fvxs0zzKHLFHnDTz4GTKccNj0R.7SvrWcaapmwIH5UY6VQ8L
+ AxCIqyYd8Ua.it590.srmajhUZDUAmA8pb6J1sarUO69xEnOZ0V9oND9jb7F0HCOTExjsG_Yxnfx
+ EfRuyEr.dVcI_x8TGX1YPSHVz.baH6Z8rNdrWiEL9kqs.AQivmcHSl04BDDKdE6lR0WSGSjD0DQN
+ OieJN0RTx6V7j3tJa2UY1o2PQTHIKDFBelAX2jxwlpKrSMKA1LpmeglcLm5rVtayL15imnGsC9Rz
+ vDzIpIjTKNUUSPka_331hJNE-
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: b808cf59-7841-42c0-a592-b263c8902e03
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic312.consmr.mail.sg3.yahoo.com with HTTP; Tue, 22 Dec 2026 05:43:13 +0000
+Received: by hermes--production-sg3-5ff9d6888d-46797 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID c2433d5a2063a9d5ae71f214afbe0e8d;
+          Tue, 22 Dec 2026 05:41:11 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Roman Vivchar <rva333@protonmail.com>,
+	Chunfeng Yun <chunfeng.yun@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Neill Kapron <nkapron@google.com>,
+	linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 6/7] usb: mtu3: Support VBUS sensed outside the controller
+Date: Tue, 22 Dec 2026 11:10:59 +0530
+Message-ID: <20261222054106.34228-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <78485f6b-4af9-4205-8a2c-9a5d29cc6c68@collabora.com>
+References: <20261213-aries-usb-v1-0-6760cea7bdb0@yahoo.com> <20261213-aries-usb-v1-6-6760cea7bdb0@yahoo.com> <8ijoRCya5a6Ui6CO0cAqEi1rmh8EvrWV1gMYvhs0EnL1Um84ZcnJiI7j7J5h3IXQSvpiXqemjk93VbIDVGP6TeMqtuUlSwuFICyjjJK57cg=@protonmail.com> <78485f6b-4af9-4205-8a2c-9a5d29cc6c68@collabora.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,211 +122,27 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-milos-combo-phy-v2-3-b9c41cd57e46@radxa.com>
-References: <20261222-milos-combo-phy-v2-0-b9c41cd57e46@radxa.com>
-In-Reply-To: <20261222-milos-combo-phy-v2-0-b9c41cd57e46@radxa.com>
-To: Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
- devicetree@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>, 
- dragon@radxa.com, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Xilin Wu <sophon@radxa.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4816; i=sophon@radxa.com;
- h=from:subject:message-id; bh=v+aasuSsW/ikj4TfHgB25m28Tz+/nUnSfolcYQTxgBg=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlavMvcyl9YXWDZY5PcwP6+zPWPf9z8PftYlkw8rNdo0
- aA1/+2tjlIWBjEuBlkxRRaFeIa57JW5156KlerBzGFlAhnCwMUpABMJ4GdkePV3z/ol7Yqpc4UP
- zK7MOSq0VWx+7f85J+8sL5m1PeC1jAIjw4Hd8kWKj3Y/eqfm/nlb+/+Vq5WUlI7uPmYs9Ezyx6Z
- ab3YA
-X-Developer-Key: i=sophon@radxa.com; a=openpgp;
- fpr=205F009D07796DD6E516752E32C31567AD9E324E
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MYcyYH/A/+tCnB1+iHAR2bgbVdGQ0Irm4JEPTNeBPwQxMKNTHv0qlc5h
-	L53ILrBnXuJZByhPWeIi/KcL/jHa0hDgJh1AIm4/S0Pc0K4d9Zupr2v7fo+pqUa39MYBcmZ
-	LvhP2dT7550n8qeGGEeCRsTe+XBqFNqQHfObCQVR79cYStbqZc1V9t6/ZYP/VFub34mXyxA
-	jo6mCucCK0LQtTiTkzS9ufoSUmq3XzJnJiwSe4IEimqcVdwPGJRIHyID+WFk+fFXRVLIxJ3
-	VKOk14c1QDDdDYVnliuZi1GfAD6zRtshVDlwak+yFk7IvnJ0Jr37FNGRC0NKivXMeSWpINY
-	7DZJ00VYNRA8ga+zNv1QpDgWDtshlrh8OFu9SIH0L7uABxDPLSoV9lhf9mSRnLz7mZKyVIe
-	pWKetQryWMxWPM8hiYhLNDPZ58TiVzTdu1uD/VSixSGTGW8J1EgNdqy9vRXDLpkKWIew6N4
-	26L0AjXLGgZ9hBP7PawBZ6B9sZyM6C4CYAbjzHFvc3pqLlgrYzRZDiEJr30EbMp6bD4IegH
-	N6M+53QUZZT0qlAldVvbr1R0xzAVSxx4H0oNAlLabVSQ9XJUEq4zwsXDWFWOMijnNy9qf1d
-	f33UARLbudFjwaFx1s7eXDpM7/jZQeMlm5ZIrgwb4/liUUoq5G3tJNAQ95xp8BJRJhV12B0
-	/7/tsQJBqy9/4zynwKpYMyMc4FQGjorwFLcCDNzLtjjPirb9nNlHgndJMDpPMnEGkuosSRM
-	15D8f5i+ccSu9SwZ8N9SV/mXuZ40w8Db2LkMXUnks/QMikCkRF9mT6xw/3HF/DDC52nxFw0
-	+aFnB5+JEMbxZos6LGdH9Ys4DpLahjntQ7uHSsk8OyJ7mB3Gp/BpzwV6OFRHcFrZ5Gigp+d
-	MSSRt5TzZpo6Bmdla2AhPV6UduHRJiUEiJ/o7iTtn2P57JapoiojcKScq6FfEfJ6tExL2NS
-	pvHeiEiSyFLlthMIzonTMRQfrWCWgOgLgOneVhPh+0jznFbXvRpQmiOXMGooYuz5XftWqvN
-	O6xtL7JZ7h0suIEVHimMSJ/Mj7RYtt/TSoB6EtDg==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-RECHKSPAM: 0
+Content-Transfer-Encoding: 8bit
 
-Describe the QMP USB3/DP combo PHY on Milos, including its clocks, resets
-and power domain. Connect its PIPE clock output to GCC and provide graph
-endpoints for the connector, USB and DisplayPort controllers.
+Hi Angelo,
 
-Add the USB3 PHY to the USB controller and connect their SuperSpeed graph
-endpoints. Leave the combo PHY disabled for boards to provide supplies and
-external port routing.
+On Mon, 21 Dec 2026 13:01:51 +0100, AngeloGioacchino Del Regno wrote:
+> Roman, you got it mostly right - and I can confirm that the
+> mediatek,force-vbus property is a hack for making right the multiple
+> wrongs in the downstream kernel.
 
-Override the PHY list on the Fairphone 6 and Nothing Phone (3a) to retain
-their USB2-only configuration without depending on the disabled combo PHY.
+v2 [1] moves this from MTU3 to the XS-PHY: MTU3 only sets the PHY mode
+with the role, and the PHY forces a valid session in host and device
+modes, and an ended one in OTG mode.
+It still has mediatek,force-vbus, on the PHY port, for boards that don't
+wire VBUS to the SoC. On this one only the MT6375 senses it, and its
+TCPC driver sets the role switch.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Xilin Wu <sophon@radxa.com>
----
- arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts   |  2 +
- .../boot/dts/qcom/milos-nothing-asteroids.dts      |  2 +
- arch/arm64/boot/dts/qcom/milos.dtsi                | 73 +++++++++++++++++++++-
- 3 files changed, 74 insertions(+), 3 deletions(-)
+What would be the proper way here? I could drop the property and always
+force the session from set_mode(), but then ports with VBUS wired would
+no longer use the real signal.
 
-diff --git a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
-index 0799645a4380..fe699bbe68e7 100644
---- a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
-+++ b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
-@@ -1148,6 +1148,8 @@ &usb_1 {
- 	dr_mode = "otg";
- 
- 	/* USB 2.0 only, HW does not support USB 3.x */
-+	phys = <&usb_1_hsphy>;
-+	phy-names = "usb2-phy";
- 	qcom,select-utmi-as-pipe-clk;
- 
- 	status = "okay";
-diff --git a/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts b/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts
-index 1ffd0aedfa0a..7e13c7143ca4 100644
---- a/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts
-+++ b/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts
-@@ -1210,6 +1210,8 @@ &ufs_mem_phy {
- 
- &usb_1 {
- 	/* USB 2.0 only, HW does not support USB 3.x */
-+	phys = <&usb_1_hsphy>;
-+	phy-names = "usb2-phy";
- 	qcom,select-utmi-as-pipe-clk;
- 
- 	status = "okay";
-diff --git a/arch/arm64/boot/dts/qcom/milos.dtsi b/arch/arm64/boot/dts/qcom/milos.dtsi
-index 216254b51903..05913a38de14 100644
---- a/arch/arm64/boot/dts/qcom/milos.dtsi
-+++ b/arch/arm64/boot/dts/qcom/milos.dtsi
-@@ -20,6 +20,7 @@
- #include <dt-bindings/interconnect/qcom,osm-l3.h>
- #include <dt-bindings/interrupt-controller/arm-gic.h>
- #include <dt-bindings/mailbox/qcom-ipcc.h>
-+#include <dt-bindings/phy/phy-qcom-qmp.h>
- #include <dt-bindings/power/qcom,rpmhpd.h>
- #include <dt-bindings/soc/qcom,gpr.h>
- #include <dt-bindings/soc/qcom,rpmh-rsc.h>
-@@ -1136,7 +1137,7 @@ gcc: clock-controller@100000 {
- 				 <&ufs_mem_phy 0>,
- 				 <&ufs_mem_phy 1>,
- 				 <&ufs_mem_phy 2>,
--				 <0>; /* usb3_phy_wrapper_gcc_usb30_pipe_clk */
-+				 <&usb_dp_qmpphy QMP_USB43DP_USB3_PIPE_CLK>;
- 
- 			power-domains = <&rpmhpd RPMHPD_CX>;
- 
-@@ -2319,6 +2320,62 @@ usb_1_hsphy: phy@88e3000 {
- 			status = "disabled";
- 		};
- 
-+		usb_dp_qmpphy: phy@88e8000 {
-+			compatible = "qcom,milos-qmp-usb3-dp-phy";
-+			reg = <0x0 0x088e8000 0x0 0x3000>;
-+
-+			clocks = <&gcc GCC_USB3_PRIM_PHY_AUX_CLK>,
-+				 <&rpmhcc RPMH_CXO_CLK>,
-+				 <&gcc GCC_USB3_PRIM_PHY_COM_AUX_CLK>,
-+				 <&gcc GCC_USB3_PRIM_PHY_PIPE_CLK>;
-+			clock-names = "aux",
-+				      "ref",
-+				      "com_aux",
-+				      "usb3_pipe";
-+
-+			power-domains = <&gcc USB3_PHY_GDSC>;
-+
-+			resets = <&gcc GCC_USB3_PHY_PRIM_BCR>,
-+				 <&gcc GCC_USB3_DP_PHY_PRIM_BCR>;
-+			reset-names = "phy",
-+				      "common";
-+
-+			#clock-cells = <1>;
-+			#phy-cells = <1>;
-+
-+			mode-switch;
-+			orientation-switch;
-+
-+			status = "disabled";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					usb_dp_qmpphy_out: endpoint {
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					usb_dp_qmpphy_usb_ss_in: endpoint {
-+						remote-endpoint = <&usb_1_dwc3_ss>;
-+					};
-+				};
-+
-+				port@2 {
-+					reg = <2>;
-+
-+					usb_dp_qmpphy_dp_in: endpoint {
-+					};
-+				};
-+			};
-+		};
-+
- 		remoteproc_wpss: remoteproc@8a00000 {
- 			compatible = "qcom,milos-wpss-pas";
- 			reg = <0x0 0x08a00000 0x0 0x10000>;
-@@ -2409,8 +2466,10 @@ &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
- 					 &cnoc_cfg SLAVE_USB3_0 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			interconnect-names = "usb-ddr", "apps-usb";
- 
--			phys = <&usb_1_hsphy>;
--			phy-names = "usb2-phy";
-+			phys = <&usb_1_hsphy>,
-+			       <&usb_dp_qmpphy QMP_USB43DP_USB3_PHY>;
-+			phy-names = "usb2-phy",
-+				    "usb3-phy";
- 
- 			snps,dis-u1-entry-quirk;
- 			snps,dis-u2-entry-quirk;
-@@ -2437,6 +2496,14 @@ port@0 {
- 					usb_1_dwc3_hs: endpoint {
- 					};
- 				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					usb_1_dwc3_ss: endpoint {
-+						remote-endpoint = <&usb_dp_qmpphy_usb_ss_in>;
-+					};
-+				};
- 			};
- 		};
- 
+[1] https://lore.kernel.org/all/20261213-aries-usb-v2-0-0ed499698d2f@yahoo.com/
 
--- 
-2.56.1
-
+Thanks,
+Venkat
