@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928062;
-	b=GNC5pVgY5LVWG12igIm7LiFiO8z6hNm7ulmiXoF23o81OjwU23Japctfy17nOiQi8v9U
-	 kos0Bx7fwDlEDJpE71Qxq0WA7yxeRgwPYc0YnO7zE1AR+ASQpGZ7Nj835GzvyHLGr93x8
-	 VNakOi1CDmz3TrNLeIZQJF/uuTVOcx1BR+YrS0qUPDjAcd5q7URgoc7uWVa6BYIrVIZUR
-	 ptd6DxLuxALpOih9eaD1lOrwOjH6zfcCsZ5jph4CHOvNkJMqK5nqML0pMZ82EU0fizltz
-	 OLIFCaEus7Djwet7l36aGCjvtnX8fHEssxLi0uC/3U8lRtZp+CuH5o/Az3SYp8SjH9w==
+	t=1797928115;
+	b=RpRKp2JO3iKg3sKzpaAIqg7Z9v2yZ9/FW2ZDNlol1gXtTyBAYmMPyqa440mr8VyDAqr2
+	 4cAWiAYSDGAIwy8rSeFNFKCj3FqwHz0MCh3vC8vxk05VHqh1QIqi0GpX1YQCjR6KOaLtw
+	 DpPVsaQRfEpiThnYgZAyKNJfRpa/MkWN5Tc6L9wm4+DzCHATlh4upRwPlT6HRzR6sHml7
+	 Ix/g9tTipwUQwEcxvwvnmeh44WoLbL5DLvWiGL9NQ5emMqp/Eymai7+I7E/jLPxaMEWaR
+	 gnpCB1BowqKmLUNBL5TDyAZoSBv/uR9/Q3FUMaEh0Cfh+hKu8OQC1xKHEdUFb67cZNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928115;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=q/16eQuRSBT5Y+ZBCPh/GjhwpFWmWUVomMKLWgOJt2s=;
-	b=SIr7U126HnUjyuVJrxZuefviIHEDcwTo0vSjryn/ufGaNIHCTHmNhuzPLfgSVIRsUxd2
-	 6Ef5aQIt+XyhU0xSQqw6byohHMCQBn6xXHjs27qSu/6c7sWlkIaPVlZ3iY/Mj12sF67GN
-	 SMJtp6jAUMiEHDZ02ASKSyoqDINFFXd3yq7YskYomZ6+rbOdzio7GZk8IQchQNSm8ShPl
-	 Imp3KZIx4vwdsHlhdg9K98fPTh27k1hOEBuCjpuKiJ3dTAgGYyiC2IG99w4FcaQAUb0/K
-	 HAqAiuYpm+X+gzOHVA6vNHU/qf4rBfC1Esj/NnMVakDQ/IdDs92+06XNw8mHPfid7nQ==
+	bh=7FpEZEhKygWc+ivpFNQ0M6CxchLRVKfuZE2l0+RjZuw=;
+	b=ZkG8l24L8bhjtcPJ6KYT7l9NXQjk73Os4WRtwUuVWzjeWPVDcDWcVBR8XN8h/9J/fY1L
+	 gdbKUsGoDmnRGTGL7NuPc325QblJVHmds1syM4bXbQ/LjTG4OBgpDcJVv9T4FbiTauEye
+	 9W3RN8Au61uE+d4jLuKMMvyP56PkQqzJCie0fL4PuI+TAtofQbXkrMOQSw30smoJ1N42D
+	 PVIoS5qNChdxonEB5uZKbp52MlBc41ToHjLZWa7k+o7NlvS1+Wlbm6WJXBebcmqzx3uZI
+	 fioOilRHxdIZx7ywVvSAKy1y2kyIC9A1hqjaGWSHyFX/1NZDfsadoC0+krB4NMe0kZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwAe9Goh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAJifrF9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D92606A31A;
-	Tue, 22 Dec 2026 08:27:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACC2606A31A;
+	Tue, 22 Dec 2026 08:28:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwAe9Goh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C75151F000DA;
-	Tue, 22 Dec 2026 08:27:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAJifrF9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0D421F000D9;
+	Tue, 22 Dec 2026 08:28:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797928062;
-	bh=q/16eQuRSBT5Y+ZBCPh/GjhwpFWmWUVomMKLWgOJt2s=;
+	s=k20260515; t=1797928114;
+	bh=7FpEZEhKygWc+ivpFNQ0M6CxchLRVKfuZE2l0+RjZuw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gwAe9Gohj1PiqWiZG/Jc13AM5oc5MBUB6cnr5lXpzE785afNnwIle9vgcXnWTVuam
-	 Clv9sLGJp6Mqhsy7LbO9WXX7JtRcrjV/Cl3oEWR/3qtHpQdXVrKCyKG+AJ01owzVqe
-	 l3eVMj/wQ3wRAZaWaZnlA847iNLqFANK3nLeuL4YJC3zAzB6aOQb/yVJUSEkIBQorf
-	 GWO4n0D01UqYTDJwtpZ0cKEX5g0ZZyiwDl8Y9q1hYOwaGsYgjENotHLSuvrYzOH5qE
-	 ZfnJsrw26GXQAb/N09rW9urWTqy8a+zCVu4L1Ryp1pTd4nxCb8cqGJuam2NwhtFWXW
-	 pc5eeTRJbhwcg==
-Date: Tue, 22 Dec 2026 09:27:39 +0100
+	b=IAJifrF9Hu4+bH7HX6lG046YWaIGOu1faAewaFSckQYIwoQNlGM/HOGJDzlvs6Vs/
+	 W7QZ1AVN4QDhk9oix3o4Xqmg67Vzssm/2aepXN0BJtBdC0Nqo4La0OaSG+d7LFjjIQ
+	 TfBVcUibnzXkQ6FYZyM3i1ViAbAxN1FzQlK9/RjmKsQO76SP2W3VslwKrwBVBX+E1Z
+	 58SKVn5AaSaEiC/NRPl/YJzfuL/hAafUbSMhv7zhIAD6/7W9YtWh8mZo453DI472zq
+	 6vu21Wf2+hSeX9KpPPXVwWhRQVBYRjlqWVdi/xTOU5Afu4Yt8NoAV6+OnCTHrRPZEn
+	 1hkHLl3GIzYOg==
+Date: Tue, 22 Dec 2026 09:28:31 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Tim Michals <tcmichals@gmail.com>
-Cc: Samuel Holland <samuel@sholland.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Mathieu Poirier <mathieu.poirier@linaro.org>, 
-	linux-remoteproc@vger.kernel.org, Chen-Yu Tsai <wens@kernel.org>, linux-sunxi@lists.linux.dev, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
-	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 1/7] dt-bindings: mailbox: Add Allwinner A523 message
- box
-Message-ID: <20261222-thankful-daring-caracara-797d15@quoll>
-References: <20261221165702.2096171-1-tcmichals@gmail.com>
- <20261221165702.2096171-2-tcmichals@gmail.com>
+To: Aiden Isik <aidenisik@member.fsf.org>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/5] dt-bindings: soc: samsung: exynos-sysreg: Add
+ compatibles for Exynos5515
+Message-ID: <20261222-weightless-vague-robin-d2ec7a@quoll>
+References: <20261221-for-next-lucky7-v4-0-53db140646c2@member.fsf.org>
+ <20261221-for-next-lucky7-v4-1-53db140646c2@member.fsf.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,37 +63,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261221165702.2096171-2-tcmichals@gmail.com>
+In-Reply-To: <20261221-for-next-lucky7-v4-1-53db140646c2@member.fsf.org>
 
+On Mon, Dec 21, 2026 at 08:08:55PM +0000, Aiden Isik wrote:
+> Add Exynos5515 compatibles for the following sysreg controllers:
+> - top
+> - peri
+> - fsys
+> 
+> Signed-off-by: Aiden Isik <aidenisik@member.fsf.org>
 
-On Mon, 21 Dec 2026 10:56:55 -0600, Tim Michals wrote:
-> The Allwinner A523, A527 and T527 (sun55i) message box connects the
-> Cortex-A55 host with the HiFi4 DSP, the CPUS power management core and
-> the XuanTie E906 RISC-V core. Each processor has its own register bank.
-> A sender writes a message into the receiving processor's bank, and a
-> channel has an 8-entry FIFO in each direction.
-> 
-> The host bank has 12 channels, four for each remote processor. The
-> binding lists all four banks, since the host writes to and reads the
-> FIFO status of the remote banks, and lists the bank interrupts in the
-> same order: the host bank read interrupt and the write interrupts of
-> the three remote banks, which every A523 has. Each bank has its own bus
-> clock and reset, and an unclocked bank drops writes, so all four are
-> described.
-> 
-> Signed-off-by: Tim Michals <tcmichals@gmail.com>
-> 
-> ---
-> Changes in v4:
-> - Drop allwinner,tx-done-irq: it only chose how the driver detects TX
->   done, on hardware every A523 has (Krzysztof, Sashiko)
-> [...]
+I won't take these until merge window finishes, so to clear DT patchwork
+backlog:
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
-
-
-
 
