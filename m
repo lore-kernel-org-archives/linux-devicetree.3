@@ -1,150 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.91
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797943501;
-	b=Mr0t3rrnhAatP+RxpVNC4a6FWDKLgvx8QpOmFH2ICa+a8UxJGnCIW+XuG34LYX4NK8dc
-	 1BKecD+QGsuj963S2vq6Ylzt4HMIZBCFBPxF2VRzos8rxr5aOkxwUY6mX4mSq5TFWgKK4
-	 gQjwGtd7q7Qg+YqCWStuJyrWHPW9bkcL8s9Tdn6zKkjvyC4E4k4HFRyVZC9wh/Kc+2SKE
-	 3ZQYNt8q4cRZl4AFQnUnO4qeRxhuacd9IzN2N0FrNZ8ZZYuqjSAYKrncf4tn7SRmVN3Fb
-	 TPnBq0qn18bOI9rxDD+Rg7zuRTHx3NIx8q1Qk59btc9fMd7FGJz7p55jJAQYLuTyijw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797943501;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:
-	 x-ms-exchange-antispam-messagedata-1:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cN49QMa/E1Ut05sT3yqAOfayM7uSTC5y4quteaR8EUI=;
-	b=eKNakpX0q2VhdY5/J/Y/3H9B4Y19vCAJbxMk6/Pz4+WoXZedXq6OaUqFs02Jv074lBSB
-	 miQz7+iC8q4bZ/EJoJZJE3CLTMfXgADnJ8pj6F6BpJUrWpl9ZNaaJj7P5bFmoADFsD6kI
-	 CkO0Gg0m0d13M8oj4N66aA9OhMZuVlnXIN8z6+Fwueh6VcM1gisXRxmn/2bKoDGgwx0UK
-	 hTTteKmt39GeDXjRu9qq03tPiK1VPRfUzI9V6limBjIZo6Ed0JuXf4rETKyZH4EhaUwbZ
-	 pBUk/Trs28Lm71M3OJukeoqs+GCrkwVa83Kviur/y5AqHMW5a8hbryiFlVUmRUY/kNQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atlr-engineering.com;
-	spf=pass smtp.mailfrom=atlr-engineering.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.91
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11020091.outbound.protection.outlook.com [52.101.69.91])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797943613;
+	b=hCBDcowPkmrnzNV5JCKID4p35XofFOpN5vcjsVVmBbIf5WBn0Ub53nPKvBA19EAgN8Q1
+	 hgJd5d8VD8fPX85VE/VnLde8+OE8q4mDEmpwqOk/K9buoW7h3fmAOe6eFppA49He12L7W
+	 GS9+GszZ3OUrXpU9Ia0tdfEpumn6nPAMiureDum1VNOhVSa8yIZ+S45QnZ6Fl5/mIA0Rd
+	 tlHfWP8NWCJrHY9tz7Fl034wdmWCSLACdnUU/QvPm4Elyztngy+5IUUjstTCv5+JQhze4
+	 NFtAvVRWJYtCEKd+K6Y2kHIzMIVV8bAhlKuyftiVkzvkBwWJNP9WE0zF1dtceXDwEoA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943613;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jLAIn/E/HN69boWbr3Up4f4pR2XESSr3HU1A4hBw49o=;
+	b=K5BGgwTJdDCt5FQCYguLkpLOUAZhCk7I91lYrgiE4kp04kkyRJeTW4Q1IG9dhmF/wzCn
+	 wF+rYH8h1P0c8jOxmZtGu7zwrKLLaDcWk0ATL7mJXfAQoOJVxhT6gwOLwcxryaTCOgpjP
+	 orxVnmrhk4KQ8rutn0z10qx40Q5KH96ovSE2xJEaptJzIBs8tmim3qBn/NGuQeSCiQniu
+	 JUvpatQAr4zSq1Yotqv+4L5ZG6Iu2lJlBBtUV86NG+6HcqNNvt7ASiLi+Q9kCemrI9gtT
+	 AYGCt34P9t0ERTrmpcefEiIy1/30jXhOrdqh7rm0dYSi1u8HfIz/8UO2BIlxAiFHqyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nklwhCzm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CEE5606A338;
-	Tue, 22 Dec 2026 12:44:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CEE5606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=atlr-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atlr-engineering.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QO/3eCjwg8nO0wYM4yAlvPYiEvMpRgtZqO8co22kj5JXjumAERcrP90jjWw6C+ulwVDPC3w/r2JXU5LX9/7r7/fEfR9fh++xhAkpGbcQtLaXrgsWpXg2+vRJyixQVMWOt+I7uKAk3rM/wM/Ko21wRyreivTdoqo7smlqLInDLuFj/Hbkz5BB3cFWTFaBasSGwpYRqbV/YtW437HBF8+Fv9E6gUooLOloQgXf95FfKf//6HiwQYdIm/JsdP/ZT77OSM9CaViX+XIJIiJcxMEWe2iUMeActP6Z68YEQOJKhmURUZgTcg8NJtpcJGTmYKK5Qeqmj6VG6VetWqV23vrpiA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cN49QMa/E1Ut05sT3yqAOfayM7uSTC5y4quteaR8EUI=;
- b=SdtnEjPdATbgdk4x++TNtuCBavLLhaoaHJ7iwHCs++nQjn6u3QIxK8vPpvLPho6CavdjwvG3XI/847Trvttkl7KbArr3zUZAxy5ceykRgocO0MP8rb+R5lT5tW7xmCCwQYaWmbURNKjxZ+Id94dWDBYiJhx7Jvsjk99eakAB2s86ZNlUjT+NESDCuPjDhD3NBymfxVgZh+o47sIg2bxMf38H1yGICIlVI1euJGADm6exjlpd067IxAXA11oEI+L+epkVfY7KTGZ8ZgYEk0p2SROBm5hDslgxNqi4oD9JsdzQiEV3ZHXLwAv9jKxTOJY4Lb0VmANPty3y7K08Te28Rg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=atlr-engineering.com; dmarc=pass action=none
- header.from=atlr-engineering.com; dkim=pass header.d=atlr-engineering.com;
- arc=none
-Received: from VE1PR06MB7086.eurprd06.prod.outlook.com (2603:10a6:800:1b1::24)
- by GVXPR06MB9722.eurprd06.prod.outlook.com with HTTP via P2P; Tue, 22 Dec
- 2026 12:44:54 +0000
-Received: from VE1PR06MB7086.eurprd06.prod.outlook.com
- ([fe80::a84:ce4c:fbd1:4704]) by VE1PR06MB7086.eurprd06.prod.outlook.com
- ([fe80::a84:ce4c:fbd1:4704%5]) with mapi id 15.21.0731.009; Tue, 22 Dec 2026
- 12:44:54 +0000
-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-CC: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Alex Williamson <alex@shazbot.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Konrad
- Dybcio <konradybcio@kernel.org>, Bjorn Andersson <andersson@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, Brian Masney
-	<bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Ulf
- Hansson <ulfh@kernel.org>, Luca Weiss <luca.weiss@fairphone.com>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-clk@vger.kernel.org"
-	<linux-clk@vger.kernel.org>, =?iso-8859-2?Q?Micha=B3_Szczepaniak?=
-	<m.szczepaniak.000@gmail.com>
-Subject: Re: [PATCH v2 17/18] clk: qcom: mmcc-msm8974: power cycle the Oxili
- GX GDSC at probe
-Thread-Topic: [PATCH v2 17/18] clk: qcom: mmcc-msm8974: power cycle the Oxili
- GX GDSC at probe
-Thread-Index: AQHdkhH9RY/p+R2XTUu/3KFD0pQ/Nw==
-Date: Tue, 22 Dec 2026 12:44:54 +0000
-Message-ID:
- <VE1PR06MB7086C7453F5B0A38CB0928DB8558A@VE1PR06MB7086.eurprd06.prod.outlook.com>
-Accept-Language: fr-FR, en-US
-Content-Language: fr-FR
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=atlr-engineering.com;
-x-ms-traffictypediagnostic: VE1PR06MB7086:EE_|GVXPR06MB9722:EE_
-x-ms-publictraffictype: Email
-client-request-id: 0c541465-c86a-45a9-9c44-0abf6aa7913e
-request-id: 55c902ab-6fd3-4ce9-d7d0-08df602960bc
-x-ms-office365-filtering-correlation-id: 55c902ab-6fd3-4ce9-d7d0-08df602960bc
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|10070799003|7416014|376014|1800799024|366016|23010399003|18002099003|10067099003|38070700021|261021121427099003|261022105027099003|261026140227099003|261009223027099003|261102123227099003|261028144727099003|56012099006;
-x-microsoft-antispam-message-info:
- 8hKRyoLILSGplDc9GLxYROh3N/ZDA0hEWvYLUQHTXOEQKWrwaRSDjS8Bk2M8t1hiDiMYMa7UF14JvzGadF1R5S+vOQikOuUvKT5+Cc0BqrBHu3ow3i15yPoPeFhqNp8OC/VhNg5s8FLC0zrLJx5v3I9z/RZgEfzTZrYdI61541vDMNO529YbE6jTrSOgwHyxMu4xqdCAjR+ha6NdI2uHXVXMjHxg1De8Oj2sRgWfBs/A2vlGlkNKCXqHWqUiqGFRWX0s2Dh2XkTp7sbO5sA2pLWlt7+fIz0HSj0cf1KG8GWJiT+Lq2jIRv9KkgGsoTpdpFuMdC+RlQZEpxLzFsUcMEJ7pWx27XuETXHjgtDIkPYZXNDtGrpvR0sPPND+DZhhm9ZEjGLYYtyBq9R010shsrrAoYy5MMVX/+/h6gzI5ePfjsiMZDpqnzA8V/iBWTMnT1UTcz3Ffih/6HvLFcjJZeav6wRk4N3xZ2Ge5x1fI2SmrMqlnixze5JKObn+/CYvu0l9nzH3rDeGNwIFHDsx7f5hDp/NG70sa5AE3kQToYP7o6qnVo4jhfG//DN1Q9hQsIBJabZhobFCWZHrqMfZNprdFE63MczMgNwU2x/wlvV7+CkYOsLRR7c55HauP/tcundRIxUWACVKSmw4P9/UZOwGEoaLC39RivHJilYflqw=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(10067099003)(38070700021)(261021121427099003)(261022105027099003)(261026140227099003)(261009223027099003)(261102123227099003)(261028144727099003)(56012099006);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-2?Q?fUcvCOufbSEYOFbz3EfQfVeHrdbxdy1bbixwCrD0G8CAIFCtnfoy7iYf75?=
- =?iso-8859-2?Q?PFB5MSkcrt0mvZSjysJCBotoBtm384NQaQfeYpn6Ww9jdVHeQlPWfPfj/0?=
- =?iso-8859-2?Q?VTizzvDW7FM/lXGWKKCcuGRaHHW9oiClRb36TD81LM++U5/GXIEndZEhGR?=
- =?iso-8859-2?Q?59Op9iqvrKTJXLxlsqGw/yzTiC7oJrpQiLSjfzJMBhlfu0DzjAcce9oZVF?=
- =?iso-8859-2?Q?C0uWV4eulik0rcwXKxUbcXYSeLjVoVcj7pMHPzNAuY2eUcn87dhETgFWko?=
- =?iso-8859-2?Q?60viSHF97AfayR3tOdZFpVtMHeKo+ZCpYRDhxy0NW4HbRA0rCgoJzrEE4L?=
- =?iso-8859-2?Q?ZCl3NUS+z0SFswKRNzqk6Dt1Zi1NSn0nsx/wZy3S2C6iyoWW2UG9OwhsCR?=
- =?iso-8859-2?Q?Hmd4T1MTUUxZC0zNOtaPkMwpPsslF14AcU8EIq76gfDrEVKbe8Tbuczse8?=
- =?iso-8859-2?Q?vKf76niqZ4TiAYw5sDfuXgyBpniVIl4mBWZb1ZS2PZQBKByP146U5oPlUp?=
- =?iso-8859-2?Q?1V36b5zpaGYlS4dbt46yF2v4xAOh55ANetkemJ1AbYBCOHx62/x/Y/KJ62?=
- =?iso-8859-2?Q?lIqiBdeLaVVTOXGFXHdo+OWJ7lvvsbYJmkkXJjkNI9I/xAWAB6HUS3S7l4?=
- =?iso-8859-2?Q?yz8w2BkVrT5WkE57o1BszjpM+ESn/8v0LfHtU024J9nu6MZklCdOGX5WCO?=
- =?iso-8859-2?Q?wT3QnTwYkP0wXzldpnxdy8FRxnc4M8JFjwCNONtSRagT91t0omxGyI7unk?=
- =?iso-8859-2?Q?3c6JIriTM59xY8VjNIRTH/szfwNr93PuBB7pgGu6tx1zA9yVLSbJdZ96YD?=
- =?iso-8859-2?Q?9HPuG3oOZUBEMO0nIOVSNxG1h6C2oHBr0KTXRm0vLniePoz6rOGK6mRPJV?=
- =?iso-8859-2?Q?cohBc4pLkGye6rfbnsg+0hPOcYEYVlKZ1RlcXNPpYkuEK8OXp7FPb1s4y5?=
- =?iso-8859-2?Q?Hm0rb4f2XEcmK7wwmml+lGYNqGj2s4VRv2dNYrBXSP4r9F6iMGdhO20RU7?=
- =?iso-8859-2?Q?KJFzT0Og08M5e46eyomqApxbzdtc9EwrqxtaEJWx5n0HrLMAQ+Sc5PN9Ie?=
- =?iso-8859-2?Q?Pv1aZGHKn32iyEl40f1fhro3CKbHWL3BL8nx4YWPX/jHNFq+yv2BJF17SY?=
- =?iso-8859-2?Q?OGz1GM6tuPIENq9oLZgG8sJpXQYvtMAdkyyDKOdDHI9Q5YP36B4L58FVVY?=
- =?iso-8859-2?Q?GXhILHJ7eG63heJLBTEYanzTrIvsONXMm+MJY3o7YXY7VL1vwtxoITuK42?=
- =?iso-8859-2?Q?azDYtYyqUvXVdWawC9Umy27EdVRY2B35Y8y3xRHnkLKj9Rfj+b9z/SsXlU?=
- =?iso-8859-2?Q?FT1vI/WV1FgsDHUW8n912ImctD6XhCBo3REltXZHNxGCHDJJOQx35ZOKCB?=
- =?iso-8859-2?Q?XFs3PqQ5pthb8gc7Goc19TCK1kASXjF0xty2RTMNmPZSzHLjcnCX3tCzAc?=
- =?iso-8859-2?Q?UIylWuY/IpWVfAGc8oIm1S1qpds7MeolC/jrsu+zeSxpzDaDYPHnbvLG1X?=
- =?iso-8859-2?Q?Oq1Oq33uvrNCJse65MFiuw2CgP5l3xxjITSzJ2xE4DURQma5SUWykJ7ST1?=
- =?iso-8859-2?Q?acqFeurAe2E3zVF/DEBwXX7iejeiyxm61ByIdRxjcMxXoz/cTvebpp6/8b?=
- =?iso-8859-2?Q?N6sQjcwUxVvbYjnPBfNe0cLyJDXtDDyvoANFpF+vivtPZ3LQuIxNyVfU64?=
- =?iso-8859-2?Q?q+89GkyZlayHdV97+VwT65G7ezGOcSRioNOoGQn5UlRvopve9bU15/3+Yu?=
- =?iso-8859-2?Q?Tepjm8plF1NnRae9sdR5nvz/eY2K/MXtGgs38ODV8WCWARfFK8BPTHAUQc?=
- =?iso-8859-2?Q?fEkKsOIiIjei8mSWDkfVvW0m9caeeDObeJ2v4RR2S5oKVD6sh4ROm1ehzl?=
- =?iso-8859-2?Q?rd?=
-x-ms-exchange-antispam-messagedata-1:
- AMYh5iLEf1ZDo0MYN2g0X8mHNKOu6yjGxUr1cDML405g0l1zTxgT1OPR
-Content-Type: text/plain; charset="iso-8859-2"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D5F606A337
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 12:46:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nklwhCzm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C38281F000D9;
+	Tue, 22 Dec 2026 12:46:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797943612;
+	bh=jLAIn/E/HN69boWbr3Up4f4pR2XESSr3HU1A4hBw49o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nklwhCzmbAWvrIkTQyZWZZnY07zlbDwZyeUYleQh/aqdaYpgnHB2ThCnbk5C/s9Yv
+	 WyxlHI1Z2Ra4a9XaTpT1n0xBW7hOqZim+JmRYOSORp/AUpNDeJYU7zlyQ5x22+f8uU
+	 Hwv5ZWzP39nCCyTXL0+HAbXi4MaZ/sDp2gWjjSgJwbisUsT2AGwBI4gVC2+VXLb7Xj
+	 nV0D00d00MyayrovKSWJX/EtZQStjsNykoNvaiAFLS6V/iRZEJqn3fNc4M713UmJfM
+	 rA1kCl6mQact0u9Y6vm7eP4mrLecNeFk2ztELjSVTOMtfiTnmCnZXQ9xPZgKEToicG
+	 Zz0oO6OD/p40A==
+Message-ID: <sashiko-outbox-284300@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/2] EDAC/riscv-reri: Add RISC-V RERI error bank
+ driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: lianfeng.ouyang <lianfeng.ouyang@starfivetech.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261222122507.3572-3-lianfeng.ouyang@starfivetech.com>
+References: <20261222122507.3572-1-lianfeng.ouyang@starfivetech.com>
+ <20261222122507.3572-3-lianfeng.ouyang@starfivetech.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -155,32 +61,281 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: atlr-engineering.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: VE1PR06MB7086.eurprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 55c902ab-6fd3-4ce9-d7d0-08df602960bc
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 12:44:54.2788
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: ba695f87-644d-4185-a9a0-94d2dfd2f6c9
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: W4MaWdJlp1wKNf5yD8cRqYkOgTuwAjKWVH4g7VW52tKmZAqLeWp9xzdFVoZbLp+VdqNfNi9l+ofJRX9uE0kUzV+RcXsg4UbVnAkjQqCaXqM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR06MB9722
+Date: Tue, 22 Dec 2026 12:46:51 +0000
 
-Needed on the Fairphone 2 too: without it every GPU init fails with=0A=
-rptr/wptr =3D 0/12.=0A=
-=0A=
-With the whole series on next-20261218 and the GPU enabled locally, it=0A=
-rendered offscreen for 30 minutes and through 20 idle/resume cycles, no=0A=
-faults. Display and Venus IOMMUs only probed.=0A=
-=0A=
-The GPU also needs [1] to probe, otherwise mmssnoc fails with -EBUSY.=0A=
-The kernel also had [2], for unrelated resets.=0A=
-=0A=
-Tested-by: Alexandre Rapaille <arapaille@atlr-engineering.com> # Fairphone =
-2, GPU=0A=
-=0A=
-[1] https://lore.kernel.org/r/20261221-mmssnoc-s0-axi-v1-1-60d7b7c6b508@atl=
-r-engineering.com=0A=
-[2] https://lore.kernel.org/r/20261218-smem-msgram-device-v1-1-7866eb6a692d=
-@atlr-engineering.com=
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [Medium] edac/riscv-reri: dropped or undercounted CEs in
+  riscv_reri_check_record()
+- [Medium] edac/riscv-reri: torn status read on retry limit in
+  riscv_reri_read_status()
+- [Medium] EDAC/riscv-reri: writeq() to RERI_RECORD_STATUS clobbers
+  hardware CEC
+- [Medium] edac/riscv-reri: riscv_reri_probe() ignores DT clocks and
+  resets
+- [Low] edac/riscv-reri: stale injected flag on retry in
+  riscv_reri_check_record()
+- [Low] edac/riscv-reri: split writeq() enables ELSE before EID in
+  riscv_reri_inject()
+- [Low] edac/riscv-reri: premature injected flag clear in
+  riscv_reri_inject()
+- [Low] EDAC/riscv-reri: prolonged IRQ-off lock in
+  riscv_reri_check_records()
+- [Low] EDAC/riscv-reri: unverified EID write in riscv_reri_inject()
+--
+
+commit 99d6a5628e8c11c82eb71189a5c9700dcc695be4
+Author: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+
+EDAC/riscv-reri: Add RISC-V RERI error bank driver
+
+This commit adds an EDAC driver for RISC-V RAS Error-record Register
+Interface (RERI) v1.0 error banks, exposing one EDAC block per error
+record and optional debugfs error injection.
+
+> diff --git a/drivers/edac/riscv_reri_edac.c b/drivers/edac/riscv_reri_eda=
+c.c
+> new file mode 100644
+> index 0000000000000..13cb7d5da8b9f
+> --- /dev/null
+> +++ b/drivers/edac/riscv_reri_edac.c
+
+[ ... ]
+
+> +static u64 riscv_reri_read_status(struct riscv_reri_device *reri,
+> +				  unsigned int idx)
+> +{
+> +	void __iomem *reg =3D reri->base + RERI_RECORD_STATUS(idx);
+> +	u32 lo, hi, prev;
+> +	unsigned int i;
+> +
+> +	hi =3D readl(reg + 4);
+> +	for (i =3D 0; i < RERI_MAX_READS; i++) {
+> +		prev =3D hi;
+> +		lo =3D readl(reg);
+> +		hi =3D readl(reg + 4);
+> +		if (hi =3D=3D prev)
+> +			break;
+> +	}
+> +
+> +	return (u64)hi << 32 | lo;
+> +}
+
+[Severity: Medium]
+Can riscv_reri_read_status() return a torn status value when CEC keeps
+incrementing across all RERI_MAX_READS iterations?
+
+If hi !=3D prev on the final iteration and CEC wrapped from 0xffff to 0x0000
+between reading lo and hi, the returned value pairs post-wrap cec =3D=3D 0
+with pre-wrap ceco =3D=3D 0.
+
+In riscv_reri_check_record(), (u16)(cec - record->last_cec) already counts
+that wrap while leaving CECO set in hardware and record->ceco_counted
+false.  The next check then sees CECO set with cec >=3D 0 and adds
+RERI_CEC_OVERFLOW (65536) phantom corrected errors.
+
+[ ... ]
+
+> +		/* Updated while it was read, read the new error instead */
+> +		status =3D riscv_reri_read_status(reri, idx);
+> +		if (!(status & RERI_STATUS_RDIP))
+> +			continue;
+
+[Severity: Low]
+Should this retry path clear record->injected when hardware clears
+RERI_STATUS_RDIP?
+
+If a real hardware error overwrites an injected error while it is being
+read, continuing leaves record->injected set to true.  When the
+overwriting error is later decoded by riscv_reri_error_encoding(), a
+vendor custom error code matching 0x40 or 0x42 will be misreported as a
+manually injected error.
+
+[ ... ]
+
+> +		if (!(status & RERI_STATUS_V))
+> +			writeq(status & ~RERI_STATUS_CECO, status_reg);
+> +
+> +		/*
+> +		 * ceco is still set if hardware dropped the write. It is also
+> +		 * set if cec wrapped around again since status was read, that
+> +		 * overflow is not accounted for yet.
+> +		 */
+> +		recheck =3D riscv_reri_read_status(reri, idx);
+> +		record->ceco_counted =3D (recheck & RERI_STATUS_CECO) &&
+> +				       FIELD_GET(RERI_STATUS_CEC, recheck) >=3D cec;
+
+[Severity: Medium]
+Can clearing RERI_STATUS_CECO with writeq() clobber concurrent hardware
+increments to RERI_STATUS_CEC?
+
+RERI_STATUS_CEC lives in the upper 32 bits of status_reg while
+RERI_STATUS_CECO and all logged error fields are in the lower 32 bits.
+Because hardware can increment CEC while status.v is 0, writing back the
+full 64-bit status overwrites any CEs counted since status was read.
+
+If writeq() is split low-then-high and CEC wraps from 0xffff to 0x0000
+between the two 32-bit writes, the high write rolls CEC back to 0xffff
+while CECO stays set.  The recheck then sees CEC >=3D 0xffff with CECO set
+and marks ceco_counted true, permanently losing that 65536-CE overflow.
+
+riscv_reri_inject() has the same issue when writing status_reg while
+RERI_CONTROL_ELSE is cleared and RERI_CONTROL_CECE stays enabled.  Using
+writel(lower_32_bits(...), status_reg) at both sites avoids touching CEC.
+
+[ ... ]
+
+> +	/* A logged CE that cec did not count, e.g. an injected one */
+> +	if (ce_logged && !ce_count && !record->logged_ce_counted)
+> +		ce_count =3D 1;
+> +
+> +	/*
+> +	 * The record is still valid if hardware kept updating it while it was
+> +	 * read. Its error is reported by the next check, but a CE is already
+> +	 * counted from cec now.
+> +	 */
+> +	record->logged_ce_counted =3D !!(status & RERI_STATUS_V);
+
+[Severity: Medium]
+Can setting record->logged_ce_counted unconditionally when RERI_STATUS_V
+remains set silently drop a pending CE?
+
+On a bank where CEC does not count logged CEs (for example, when optional
+CECE is unimplemented), a burst that keeps RERI_STATUS_V set through all
+RERI_MAX_READS iterations leaves ce_count =3D=3D 0 yet still sets
+record->logged_ce_counted =3D true.  When the next check drains that pending
+CE, !record->logged_ce_counted is false and the CE is dropped.
+
+Also, tracking drained CEs with a boolean ce_logged (and ignoring
+RERI_STATUS_MO) collapses multiple uncounted CE records drained in a
+single check into a count of 1.
+
+[ ... ]
+
+> +static bool riscv_reri_check_records(struct riscv_reri_device *reri)
+> +{
+> +	bool handled =3D false;
+> +	unsigned int i;
+> +
+> +	guard(spinlock_irqsave)(&reri->lock);
+> +
+> +	for (i =3D 0; i < reri->total_record; i++)
+> +		handled |=3D riscv_reri_check_record(reri, i);
+> +
+> +	return handled;
+> +}
+
+[Severity: Low]
+Does holding reri->lock with local IRQs disabled across all records in
+riscv_reri_check_records() introduce unnecessary polling overhead and
+latency?
+
+A bank can have up to 63 records, and on every 1 Hz poll
+riscv_reri_check_record() unconditionally runs readq(control_reg) for
+every healthy record even though control is only used when RERI_STATUS_V
+is set.  During multi-record error bursts, riscv_reri_log_error_info()
+and edac_device_handle_*_count() also emit console messages while IRQs
+remain disabled for the whole bank.
+
+Moving readq(control_reg) under the RERI_STATUS_V check, locking per
+record, and logging diagnostics outside the spinlock would avoid the
+wasted MMIO reads and bound IRQ-off latency.
+
+[ ... ]
+
+> +	control =3D readq(control_reg);
+> +	if (control & RERI_CONTROL_EID)
+> +		reri->records[idx].injected =3D false;
+> +	control &=3D ~RERI_CONTROL_EID;
+> +	writeq(control & ~RERI_CONTROL_ELSE, control_reg);
+> +
+> +	status =3D riscv_reri_read_status(reri, idx);
+> +	if (status & RERI_STATUS_V) {
+> +		writeq(control, control_reg);
+> +		return -EBUSY;
+> +	}
+
+[Severity: Low]
+Can clearing reri->records[idx].injected before stopping EID and checking
+RERI_STATUS_V misdecode a prior injection on the -EBUSY path?
+
+If the earlier injection's EID countdown expires between readq(control_reg)
+and writeq(control & ~RERI_CONTROL_ELSE, control_reg), hardware sets
+RERI_STATUS_V and this function returns -EBUSY with injected already
+cleared.  The subsequent check then reports the completed injected error
+as "Unspecified custom error".
+
+[ ... ]
+
+> +	reri->records[idx].injected =3D true;
+> +
+> +	/*
+> +	 * The record becomes valid once eid has counted down to zero. An UE
+> +	 * is then signalled, a CE is picked up by the next poll.
+> +	 */
+> +	control |=3D FIELD_PREP(RERI_CONTROL_EID, RERI_EID_MAX);
+> +	writeq(control, control_reg);
+
+[Severity: Low]
+On 32-bit builds or split 32-bit buses, can writeq(control, control_reg)
+re-enable RERI_CONTROL_ELSE before arming RERI_CONTROL_EID?
+
+Because the driver includes io-64-nonatomic-lo-hi.h, RV32 expands writeq()
+to lo_hi_writeq(), which writes the low word (RERI_CONTROL_ELSE) before
+the high word (RERI_CONTROL_EID).  A real hardware error arriving between
+the two writes can overwrite the prepared status_reg and set
+RERI_STATUS_V, leaving EID at 0 while record->injected stays true.
+
+Writing the upper 32-bit word (EID) before the lower 32-bit word (ELSE)
+closes that window.
+
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+Should riscv_reri_inject() read back control_reg and status_reg to verify
+that hardware supports optional RERI_CONTROL_EID?
+
+On a generic riscv,reri bank where EID is hardwired to 0, the write is
+ignored, debugfs silently returns 0, and record->injected stays true
+indefinitely.  When a real hardware error later sets RERI_STATUS_V with
+EID =3D=3D 0, riscv_reri_check_record() does not clear record->injected and
+misdecodes vendor custom error codes 0x40 or 0x42 as manual injections.
+
+If neither RERI_CONTROL_EID nor RERI_STATUS_V is set on readback, clearing
+record->injected and returning -EOPNOTSUPP would handle unsupported banks.
+
+[ ... ]
+
+> +	base =3D devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(base))
+> +		return PTR_ERR(base);
+> +
+> +	ret =3D of_property_read_string(dev->of_node, "label", &bank_name);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to read label\n");
+> +
+> +	count =3D riscv_reri_count_records(dev, base);
+
+[Severity: Medium]
+Can riscv_reri_probe() fault on unclocked or reset-held registers, or have
+clk_disable_unused() gate the bank clock out from under the polling driver?
+
+Documentation/devicetree/bindings/edac/riscv,reri.yaml defines optional
+clocks and resets for riscv,reri (and requires both for
+starfive,jhb100-reri) without requiring the clock provider to set
+CLK_IS_CRITICAL or CLK_IGNORE_UNUSED.  Because riscv_reri_probe() never
+enables the clock or deasserts the reset, a platform where firmware leaves
+them off will fault in riscv_reri_count_records(), and on any platform
+without CLK_IS_CRITICAL or CLK_IGNORE_UNUSED, late_initcall_sync
+clk_disable_unused() will gate the clock while riscv_reri_check() keeps
+polling MMIO.
+
+Acquiring and enabling optional clocks and deasserting optional resets in
+probe (without asserting the reset or disabling them on unbind) avoids
+both failures while still letting the bank record errors when unbound.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222122507.3572=
+-1-lianfeng.ouyang@starfivetech.com?part=3D2
