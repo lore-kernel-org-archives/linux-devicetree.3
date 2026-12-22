@@ -1,149 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797917487;
-	b=dAYIKZZMXMhjU4ga7e0oRatjqoiDQufSiZbcQ7/9JHY2zGTHqAy0TegWHhT9FUdpNSJj
-	 5NBvuGVXMh8zOh7dFVnVUBuMUtpRrY4yi4svZm7ZiLIfvHZ/O0GY6G7dm4zJY3F73MeMp
-	 zCncBytS4mqJKM+DEcxkD/ODtPNZy51BCVg+FVaft5mo7TqjT+qXngF3gEtEe2+m/l4K4
-	 V+ZOL0U+fglv0qc3m+hSwMsBA1ArKbodOV9sg/O4HV2a+dCzVKWivMAp4Ih8LWyoIOsMZ
-	 P9nmc1KcWmr0r+j3k26570k/8VeaefAcCx8vDveZKlzHDwWEogVdfnEaMusXSTixzIQ==
+	t=1797917489;
+	b=jj+CKQl+zeSgP7jMyoy+MDvHbC1frzveslNSAAB+YROq+OMGNfxEqKA1JVfq4K0W2gSj
+	 cIxpbT3ijOJtl0vCn+Pt8q5oNEUUuZkCxsbTdmrh72TdUx32EGPjbaRGrQSPyOOt8+JJ6
+	 qm+DLMNh3rFdOWre6LEBpQIYfFRi+3s9uNTmvpQ7aNZIGrpaFyku4Ciat80emcPHmuRi6
+	 TEtxoRIYhXzETwgSdOMlO8GL0o/q4U08K7QegUAvDWP5V/vq+8yHD+iZDgk4qyOGNu6Iq
+	 XRjsai0nN8wSBa1jrAZHipyukPAj+LWLuTOsWsn+lCmg0wS+IrLAxD2AHk7+nxp+MyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797917487;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=sFO/Xc6KSodjeBsKbYG6WopDx9lVXZWk5TCxxb9y9Vo=;
-	b=gj3e6VKSaOqLsuLSHtbR6BVLVr48TyHFNfKjhlGL7yoOc5aA8uYm5VLDGWvqIhXEb+Ze
-	 KNoFxrNzhuYnDeFgI/RRVS9ie07cy+gGp+25beeHk5GeUjH5qNDSwQIdRwZ2t1ci11etJ
-	 Jih4ZAeY0BGdLJPX4gJePu6J4cQ2hm++Q3jXLzstEUB6R1NcHtJNVbyAjBqDewG10Nr2v
-	 XwoF+JOcxaI6GX5zVjDkGf1kcj42z05fTjCwkmhKI2LyQkZiIX7mlzH1qo5eNhEULzRIf
-	 h6bZIbPW7AJV3nB58an1RFS29W4eZSD5o2aE2NDeEBz7BXg9j2ir1BeOHrRn7tRbeZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797917489;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=0neatyLJmT2WRxUntooIltmVFZ7xcgYO3tizmzO5a/U=;
+	b=lFaI2vaInSOBJRyRxCIuQsyG7Od8nN4MY9GDGEqJdAyRKXGvU1xZiUR/fmgjyhfZcqI4
+	 WGtUytujARWpcOjF1o6a1o+l40dtG2xnmt8Ftz1jWVDY3dkRAPySS3LcOtoLWsQInElQF
+	 ewDywbLjNXGO5RW3GAy+zzhr0+ddMWMyzA14d8tHEu7DLgTD9YygxyJVVLohxyB/j/5Fx
+	 iXirLhtxkBvNek3YUXP5qcdqgiPxwQh//9JlcUAuRj7UteqxEVTUpGmohsqHMpbCSOTpA
+	 aTmQrurAu3XrdHIlBBAC1TPFy+B55SiBcm+EISapg31DrzRZk7MgehcBGXsa/CrfMmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gahingwoo.com;
-	spf=pass smtp.mailfrom=gahingwoo.com;
-	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=INl42ofB;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JmPCKEKy;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BzKLB6h3;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eQWxs6yD;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 552EB606A333
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 05:31:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 552EB606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D05606A686
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 05:31:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D05606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=INl42ofB;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=JmPCKEKy
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.phl.internal (Postfix) with ESMTP id 9D9EBEC02D6
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 00:31:25 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 00:31:25 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1797917485; x=
-	1798003885; bh=sFO/Xc6KSodjeBsKbYG6WopDx9lVXZWk5TCxxb9y9Vo=; b=I
-	Nl42ofBENhFB3Qrb1uuVlosfP4JIX4rY57X9176/f4ndhfbtF8QRfLzMmxcXPOww
-	6wekn+EqKCq7DF55A/lTdr5DxlEXSP0JZriIGbme38iEBp1Hkrbpwiifilw4uw3N
-	D3VutO9t03Igo/oJsaG3tChCCnprhZv4Mnpz3FO7SdhVd+fCMDi0HLiGswa0Ckpu
-	cod65cKNEnQ+etVCOBFVNcYQAel9pfuf2qCFgXmEnTtR/pSopgFoTRP6S2njQ9Fj
-	4I1ppVe52T3obf5qr5SS49KQAxTzAqofL7hNHCD8Ut0kcSVQkfMSfUp1IEKB0HlJ
-	HbSaEZ1eQ53P8Gw/7rn7Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797917485; x=1798003885; bh=s
-	FO/Xc6KSodjeBsKbYG6WopDx9lVXZWk5TCxxb9y9Vo=; b=JmPCKEKyiA7XtiWdO
-	MlGVLfHcIUWgs6zvxkmArx1Meg+lBmdjXqMV4Cr5jNXBGBpPaGSnI9e/acdbo58j
-	rqPbNUzQP4GoOyVXZ8nJj+Of90UO2/sn3dUrb5ju/CLZakEQQSsjumxC1fddENfk
-	l/HektMWaMBKrMX4w6iSJqcWw2IAMRZTrFvoDYu5nqaSW7VuSX4gHcwkvQI/Ip7r
-	lZecEg5dFACrzzK+Y4YcW4BbqwmOgCzh0ThyU8eUbja7jpozAGf27onFeNYbK9sx
-	zYPDGhwwkmRuFb9lyOKxUJFc4dWnlTHb0kHrG5Sc/PwEpexnwL1Z4Ytc3IJ78U+2
-	AITNA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797917485; d=gahingwoo.com;
-	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:M3TsKaZLtYMxpYsCT8p2AKiPi85uxpxuofZ9AI3AxxkRosC
-	RSqhycf7y4+YhFP4d/XXbCjtvWLVtWvg3rJlDtJj2Dqi6UTKCg/EpMzjTt/BxEKQ
-	RLXxQ/6QplZDrTnr+RY8MLJrcCBRbXPI6GF7KqILVdKNDLPFA5bYDCPimYFx89zQ
-	xNCkRr/fG5MJzU20APOc+yHTalxSO+brpzFR9k6L3hOPP4zkaY5JRw8SXchISj2a
-	7yiDqWaTd6u4Hz11RdhZwGuV760YYCtvz8QPbzQwq6pxZ3RypfDyRWZJe6rbz49m
-	2eBbTbQ/Y9bN6cpbxN9T79BFjc5ZfDcqUJ8apMg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:avhf0KBTkqlQbGp2WrvtmattiUhFGl9NdWilP8A9Y6I=:GcAJCn0uKaSsSv3b/XbJgROHqqQbc3S93D9Vz79WXq0=;
-X-ME-Sender: <xms:LQsqa_-BDhIwspx46J6dYr_uj7UiYHVo0HCvCd1V2i-TOsWHH3FQ4w>
-    <xme:LQsqa2FbfVBML_ur6Mc-ayB-yBH8YkoaJxrb0qbIYhC1G9X20YilMRI79mByjZJBg
-    Qu6v69Y-RoY0qoYfLOeCHrl5EpgZX266fYREZDInFQNNdOXH59mQV4Y>
-X-ME-Received: <xmr:LQsqa4mPvtxsrDDhXX0dk8K7PjH2W38Jp4fgPMGvabn261glJisvjYGXFJq7GENSsMnqLjFWY9zwqph1hkCBAhqSDa5d7B0YGKxg8ZyhFQ>
-X-ME-Proxy-Cause: dmFkZTEEGDuwBJMoAHgz3zHBrLROyGraQE+NVxnhGUQb7rYYYLSSwERLbKwumTv/n1UrSR
-    q4ptM+y7ep1Uj4WRfKVhighwMqF0TXiio4EhybCSep96cXv6/i2cqDU7YT3c+fWMeeIwUL
-    VqTJBqOVZ+lmeA3jGXF5+DyTJFQZgYuE1VA4PKhj0xwVlG3sZsbdIF1RF2KM2YfMWGtqMb
-    q1NhuLXLJoxTGeO1yS39tWwgSLHSLXwwlwwwywmjVNm25DixtUHkre+pJqpJCPjwDaIVJ3
-    CR2MwpfmDNN/zKRwu438j8bAS0SoJ6NSMYPcBToF0lJ0M9H80cjb5MvdRdpfam7HX61ic9
-    Uoo4tgoi6W+caZYqZ2QLf1nUBXNRJoFoAQ6iHTzBu2NPCuAp/Z5M1717nM02+YQdPu8iCq
-    7ddic9yOgctHcXpWN7EqMv9AuxuwmPSvkFodBQF6nd9y1cE/LZp7cDvsvhoRl3V+BO6Fv5
-    abtsl0fZ9L0pZBRWLuk23C8z1TT4e/CbcmPTxtK2ppoKqC3eONP2U1BUOilyrJPgVzkyaw
-    O1sgVv+J9kQJgK850z6jXJCbbtmumMsj7mIKb+FFAvpklVwEgFYhBnnZQKH1o6tPWLPrOg
-    aNn07EwT6+xBJ6kD9vnKl2NxZ4X6vrymIElBvMX6wwBRcQGVwx9Xk7mS1odw
-X-ME-Proxy: <xmx:LQsqa1fuA6AbMbB6wJqMKpttaWCBUe6r15DeGoQ7EHoG0nEALWvAVg>
-    <xmx:LQsqa-A2O6M4wWS3FICcJicD0_5ZRXU8lV6El_I3aJmzZ_Tzmn-kcA>
-    <xmx:LQsqa8xpK1yxEzygIsxnBKoL0U1UVP4tXt5LEDdccomkPE5lxpBAzw>
-    <xmx:LQsqa-gLgbm48PNYVQEDq-UQu8LAFZ7dkYGeJZqzvdAONMNbD_hpoQ>
-    <xmx:LQsqawoS_tnsnkFXEFzZLZ9KbQTc7Gqg_a2UaaEclK27_lZK31D0Et_U>
-Feedback-ID: i7a5e4b5f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 00:31:17 -0500 (EST)
-From: Jiaxing Hu <gahing@gahingwoo.com>
-To: tomeu@tomeuvizoso.net,
-	heiko@sntech.de,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	joro@8bytes.org,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	p.zabel@pengutronix.de,
-	ogabbay@kernel.org,
-	zhangqing@rock-chips.com
-Cc: ddrake@baylibre.com,
-	royalnet026@gmail.com,
-	sidong.yang@furiosa.ai,
-	ulf.hansson@oss.qualcomm.com,
-	abel.vesa@oss.qualcomm.com,
-	sebastian.reichel@collabora.com,
-	chaoyi.chen@rock-chips.com,
-	shawn.lin@rock-chips.com,
-	finley.xiao@rock-chips.com,
-	diederik@cknow-tech.com,
-	alchark@flipper.net,
-	leonard@lausen.nl,
-	vlwwwwww@gmail.com,
-	jeff.hugo@oss.qualcomm.com,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	iommu@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v19 6/7] arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576
-Date: Tue, 22 Dec 2026 18:29:45 +1300
-Message-ID: <def755476617057024a788c5e8bd7a7ce9030754.1797916149.git.gahing@gahingwoo.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797916149.git.gahing@gahingwoo.com>
-References: <cover.1797916149.git.gahing@gahingwoo.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BzKLB6h3;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eQWxs6yD
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM5Uxc31144802
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 05:31:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	0neatyLJmT2WRxUntooIltmVFZ7xcgYO3tizmzO5a/U=; b=BzKLB6h3KCpXnjlZ
+	dlJpNOvD8suV1zq+afG57OTOY27JqSxjUSU+kA4RpEjgRjNzxuV2JUy2QWd1deS2
+	iwfzI9JzNHAUCjSpaOZvLlzDPuTMvTqTyYt7EvlFerTu0+ejfF+BJUiL0Wvoymn3
+	wMzkohcqWZ8Tlkl4YmLfcCyWrS82Yy0XAlTr8/1iI6ePnxnz3KZaOYRM/UzxpKfy
+	w83eMZhaWz1dnvLCYyrCSGAvqj5Ez7XhbPT647akMoK52dzoMSaromkN9+dNBcrp
+	8aszaJojDEGLuNAOloLHdq7bbfEHT9WFzUSl7d2Ht2zMOlhuZeb209RPEbUJt1Kz
+	vT0CDA==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqbtnh9m6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 05:31:27 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f53a47041bso4214485ad.2
+        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 21:31:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797917487; x=1798522287; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0neatyLJmT2WRxUntooIltmVFZ7xcgYO3tizmzO5a/U=;
+        b=eQWxs6yDF8L7OqktifdkqP6WGibUqGa4eiYvGb8ndXcGqP47KyN34e2V0lvrWqn1xF
+         NB4FZEfQ+6txHf8ZR62knofOpGX+M4ACKsl27BdQJmO1bCUMYDtBpSbYLIuzhlykVqa0
+         44060L3BfhsPCUOis6PExTRrmmNRLjk9RMyLIHdGbXIEEvbAqFV/T7moO3v0kuY8DO4B
+         /1tZ7AJvjPdvwpwX0MZ4I+ap+MPGMMqzirMIFCutesm9gZUruF+rEe0AhBxMAkqK2ldA
+         j2f1freEz/U+rnKfxr/cAIzerneCJ6EQ6dnYqEHOuE/EaVZ30dHjYtFggJOiH2DJwmyI
+         bZeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797917487; x=1798522287;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0neatyLJmT2WRxUntooIltmVFZ7xcgYO3tizmzO5a/U=;
+        b=mscKUSHTbvvZUI6FxM4qlQJ+2H0ZCJSzYb/iJ+lh8A5HL/Ii6YBqPOxVx7ar5ElwfP
+         aJkPagfGj97zFEM2VEtrcBfiTtVhJ+iB/UnJi+55xVQHltsgyOCesxSQyMrT0JEsiZZE
+         2dGIDvJXxIZkyTjSyq+euNxasbBRfitqidd5X6gzWDELPRK8mMNEgSPQqztEZXHlLIZ9
+         GKv3nqNRUFrBXp+URxXXQYx27ZFwni+CHIFjAliCwd+W0QaD6w6ixD4NpMWR4wZLs1+Z
+         gbL4xk65DDFl6l1dZcmVqB+/jJzmUI8mSvPuNW2go9LfU7xeDufqGqDpjLDtzxFheEIz
+         zejA==
+X-Forwarded-Encrypted: i=1; AL+hErGG4Q+xKcSkPBwpWl2Ajuuct5ErgJTiZJ+NxydwUTpJKweG0m72NLjzNndwBIEx9fMN69LRktH7P4mZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uFhGJYSNpcI4wcAU39TTTnAOLZNEDVSNBv6oSLKiaF9jvEELEdL
+	CSXBWo8unnuvJK8EtTewbbx+6WZPhxo/3NWGg5An1TSkx85X6x+dE8lVVNjvSyd/6dlNJLXdUWl
+	xyrhNcOuFSInCZypKSsEMBaLg2E1/XFBhPdOabVue92AF8tbrfMqEVh+ex2dW/VNH
+X-Gm-Gg: AZFdTZeC1GEB+wGMoUqB8DUHd1UA8UHmZtXwftdtBQOwFBBBX0qdpa8bRvQ+ja491tj
+	+skWJjOmb4eCWbVO4r+s25KbXaDy0nThIntLBiIVb+i3FdxucOb9l6zzoDdBT2OdXPVx2VGMxUN
+	u4KnZCBOfta4r6wcUBRSxPYEV8z0r/00QdQ6X6qyZQ1IwbltgFuSlcd7wjUEaFfddK76HCAywVp
+	71D0SvJRGS1JnsYUeJfMPfDqBM8BGJ1it28g6EXlVasZL+HXJW0pxoa2SmgAtE0dJrCJZiet/Iu
+	mjpAPIxQwh+fARNO9y8UpC2vo+ZC1mjJ9yN4xqyzcyACKCR0j9LLNYS6GXrrqGL3JrFZ5ZwsO3Q
+	mLYcHtcq1G2y7FsabUmogOkyEssAtcNvweYxKdURuA29nXz6rgGwi/pTmEUJewMm75Y/VWlGjAl
+	fREwTuh9EIp4Z+oNca
+X-Received: by 2002:a17:902:f687:b0:2f7:5d3d:4398 with SMTP id d9443c01a7336-2f77237ab48mr7302115ad.19.1797917486704;
+        Mon, 21 Dec 2026 21:31:26 -0800 (PST)
+X-Received: by 2002:a17:902:f687:b0:2f7:5d3d:4398 with SMTP id d9443c01a7336-2f77237ab48mr7301805ad.19.1797917486146;
+        Mon, 21 Dec 2026 21:31:26 -0800 (PST)
+Received: from [10.218.20.244] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51bf4dsm59647535ad.66.2026.12.21.21.31.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 21:31:25 -0800 (PST)
+Message-ID: <ae5d3758-7139-49b6-b962-149498cfebc2@oss.qualcomm.com>
+Date: Tue, 22 Dec 2026 11:01:20 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -153,114 +116,225 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 5/6] dmaengine: qcom: gpi: Add QSPI protocol support
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Mark Brown <broonie@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+        Frank Li <Frank.Li@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-spi@vger.kernel.org, dmaengine@vger.kernel.org,
+        devicetree@vger.kernel.org
+References: <20261124-qspi_qup_upstream-v2-0-cd69894107c8@oss.qualcomm.com>
+ <20261124-qspi_qup_upstream-v2-5-cd69894107c8@oss.qualcomm.com>
+ <axHjkp-QKQvKCfX8@SMW015318>
+ <b67314c8-42f0-42d2-94e3-980149d82dbb@oss.qualcomm.com>
+ <ayAI4tXPP59fyYqi@SMW015318>
+ <9e426d3a-1601-4215-a922-99f33ec5e03e@oss.qualcomm.com>
+ <ayAP8I4EMyM6MmoA@SMW015318>
+Content-Language: en-US
+From: Jyothi Kumar Seerapu <jyothi.seerapu@oss.qualcomm.com>
+In-Reply-To: <ayAP8I4EMyM6MmoA@SMW015318>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: hbEhuj3a7Nq_KBS9xpFjKFUx6VArfWmn
+X-Authority-Analysis: v=2.4 cv=UNxIjyfy c=1 sm=1 tr=0 ts=6b2a0b2f cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=TZjOLYJZB8DdvWLLg5gA:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxNSBTYWx0ZWRfX2R4cIhErxP30
+ PVNwwgPszmC1zfie8fmUhXBT2D/NlZr9A3VIYgxn5tzNjZiPMvWRoC8YGyzSjq/0HKKalrl6zfi
+ m0KdtRLNfU5SXaoBd056g0w85lBGSas=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxNSBTYWx0ZWRfX6JfI0bQVkh5T
+ qDZsim6VL8DJl9lmRVe4/bbhdKQLy1w9+2cyZmw2Wv3u5fpLwbWg5+N9Tbh4oDYyv3jWkkZwnyj
+ yA+vbWke1SrHK7E0U6vNFpBDHynyHzWdWuRc8gdrgHKcim0RrMQc4kS50n2OgwBfSqn1k6HcpT1
+ sTTNDNF1i2nKii61cr/ZGmAFz5yRs0R00TAGcEuuGUJKkYif8sXl9LGRl1wA4FjJC5y+s0JvYHO
+ 03zvwJ8Zvc5k6oyFiTArtoyc5lzLbJuvw7KCCWwqCuRpzLCFj2njIoKYm6TrUF6NJUsevbcbtpn
+ sz7WA8JcqmruWsuleJFH+049U3op5fMIWZSyJ2T5oEHHzwDZBX0tVjs6/PBTxztpeV3JQXU+v/Y
+ SyMMP2YwabKnzhc47A8jwM9j6yDebvBa0aoobwD0cJ4LXsAHbuvwwJMfDhub458R64BmAVX0bhq
+ omRuCpgb8fAYv+X8I7Q==
+X-Proofpoint-GUID: hbEhuj3a7Nq_KBS9xpFjKFUx6VArfWmn
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 adultscore=0 priorityscore=1501 suspectscore=0
+ impostorscore=0 bulkscore=0 spamscore=0 malwarescore=0 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220015
 
-Add the two NPU cores and their IOMMUs, disabled by default. Core 0 is
-in PD_NPU0, core 1 in PD_NPU1. Label PD_NPU so that boards can give it
-the NPU supply.
 
-Set CLK_RKNN_DSU0 to 594 MHz for now. The Radxa ROCK 4D boots with this
-clock at 786 MHz and the NPU rail at 750 mV, which gives wrong results;
-the vendor OPP table only goes up to 700 MHz at that voltage. The rocket
-driver does not control the voltage yet, so 594 MHz (GPLL/2) is the
-highest rate the clock tree can give within that operating point.
-Voltage and frequency scaling can be added later to match the vendor
-driver more closely.
 
-Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
-Reviewed-by: Daniel Drake <ddrake@baylibre.com>
----
- arch/arm64/boot/dts/rockchip/rk3576.dtsi | 70 +++++++++++++++++++++++-
- 1 file changed, 69 insertions(+), 1 deletion(-)
+On 12/14/2026 9:19 PM, Frank Li wrote:
+> On Mon, Dec 14, 2026 at 09:11:47PM +0530, Jyothi Kumar Seerapu wrote:
+>>
+>>
+>> On 12/14/2026 8:48 PM, Frank Li wrote:
+>>> On Mon, Dec 14, 2026 at 08:39:34PM +0530, Jyothi Kumar Seerapu wrote:
+>>>>
+>>>>
+>>>> On 12/4/2026 3:18 AM, Frank Li wrote:
+>>>>> On Tue, Nov 24, 2026 at 05:45:26PM +0530, Jyothi Kumar Seerapu wrote:
+>>>>>> QSPI reuses the SPI TRE format but requires protocol-specific handling
+>>>>>> for GO TRE fragmentation, transfer mode selection and dummy cycles.
+>>>>>>
+>>>>>> Translate the QCOM_GPI_QSPI DT client identifier to hardware protocol
+>>>>>> encoding 9 when programming the channel's SCRATCH_0 register. Retain
+>>>>>> the DT identifier for protocol-specific driver operations and leave
+>>>>>> the existing SPI, UART and I2C hardware mappings unchanged.
+>>>>>>
+>>>>>> Add QSPI support to the SPI TRE generation path and extend
+>>>>>> gpi_spi_config with transfer mode and dummy-cycle parameters. Encode
+>>>>>> dummy cycles in CONFIG0 and select the QSPI GO format for single,
+>>>>>> dual and quad SDR transfers, preserving the existing SPI encoding.
+>>>>>>
+>>>>>> Add SPI_TX_RX to the shared DMA interface for sequential TX-then-RX
+>>>>>> transactions. Enable RX end-of-transfer events for QSPI TX-then-RX
+>>>>>> commands so clients can wait for both DMA completions.
+>>>>>>
+>>>>>> Signed-off-by: Jyothi Kumar Seerapu <jyothi.seerapu@oss.qualcomm.com>
+>>>>>> ---
+>>>>>>     drivers/dma/qcom/gpi.c           | 32 ++++++++++++++++++++++++++------
+>>>>>>     drivers/spi/spi-geni-qcom.c      |  1 -
+>>>>>>     include/linux/dma/qcom-gpi-dma.h |  6 ++++++
+>>>>>>     3 files changed, 32 insertions(+), 7 deletions(-)
+>>>>>>
+>>>>>> diff --git a/drivers/dma/qcom/gpi.c b/drivers/dma/qcom/gpi.c
+>>>>>> index f2a2f653cc0b..59d9a393120e 100644
+>>>>>> --- a/drivers/dma/qcom/gpi.c
+>>>>>> +++ b/drivers/dma/qcom/gpi.c
+>>>>>> @@ -36,6 +36,7 @@
+>>>>>>     #define TRE_SPI_C0_CS		BIT(11)
+>>>>>>     #define TRE_SPI_C0_CPHA		BIT(12)
+>>>>>>     #define TRE_SPI_C0_CPOL		BIT(13)
+>>>>>> +#define TRE_SPI_C0_DUMMY_CYCLES	GENMASK(21, 14)
+>>>>>>     #define TRE_SPI_C0_TX_PACK	BIT(24)
+>>>>>>     #define TRE_SPI_C0_RX_PACK	BIT(25)
+>>>>>>
+>>>>>> @@ -48,6 +49,10 @@
+>>>>>>     #define TRE_SPI_GO_CS		GENMASK(10, 8)
+>>>>>>     #define TRE_SPI_GO_FRAG		BIT(26)
+>>>>>>
+>>>>>> +/* QSPI GO WD0 */
+>>>>>> +#define TRE_QSPI_GO_FRAG	BIT(22)
+>>>>>> +#define TRE_QSPI_GO_MODE	GENMASK(31, 28)
+>>>>>> +
+>>>>>>     /* GO WD2 */
+>>>>>>     #define TRE_RX_LEN		GENMASK(23, 0)
+>>>>>>
+>>>>>> @@ -206,6 +211,7 @@ enum CNTXT_OFFS {
+>>>>>>     #define GPII_n_CH_k_QOS_OFFS(n, k)		(0x2005C + (0x4000 * (n)) + (0x80 * (k)))
+>>>>>>
+>>>>>>     /* Scratch registers */
+>>>>>> +#define GPI_QSPI_PROTOCOL_ID		9
+>>>>>>     #define GPII_n_CH_k_SCRATCH_0_OFFS(n, k)	(0x20060 + (0x4000 * (n)) + (0x80 * (k)))
+>>>>>>     #define GPII_n_CH_k_SCRATCH_0_SEID		GENMASK(2, 0)
+>>>>>>     #define GPII_n_CH_k_SCRATCH_0_PROTO		GENMASK(7, 4)
+>>>>>> @@ -482,7 +488,7 @@ struct gchan {
+>>>>>>     	struct virt_dma_chan vc;
+>>>>>>     	u32 chid;
+>>>>>>     	u32 seid;
+>>>>>> -	u32 protocol;
+>>>>>> +	u32 protocol; /* DT client protocol identifier */
+>>>>>>     	struct gpii *gpii;
+>>>>>>     	enum gpi_ch_state ch_state;
+>>>>>>     	enum gpi_pm_state pm_state;
+>>>>>> @@ -1264,6 +1270,7 @@ static int gpi_alloc_chan(struct gchan *chan, bool send_alloc_cmd)
+>>>>>>     	u32 id = gpii->gpii_id;
+>>>>>>     	u32 chid = chan->chid;
+>>>>>>     	u32 pair_chid = !chid;
+>>>>>> +	u32 protocol = chan->protocol;
+>>>>>>
+>>>>>>     	if (send_alloc_cmd) {
+>>>>>>     		ret = gpi_send_cmd(gpii, chan, GPI_CH_CMD_ALLOCATE);
+>>>>>> @@ -1274,6 +1281,10 @@ static int gpi_alloc_chan(struct gchan *chan, bool send_alloc_cmd)
+>>>>>>     		}
+>>>>>>     	}
+>>>>>>
+>>>>>> +	/* Translate the DT client identifier to the hardware protocol encoding. */
+>>>>>> +	if (protocol == QCOM_GPI_QSPI)
+>>>>>> +		protocol = GPI_QSPI_PROTOCOL_ID;
+>>>>>> +
+>>>>>>     	gpi_write_reg(gpii, chan->ch_cntxt_base_reg + CNTXT_0_CONFIG,
+>>>>>>     		      GPII_n_CH_k_CNTXT_0(ring->el_size, 0, chan->dir, GPI_CHTYPE_PROTO_GPI));
+>>>>>>     	gpi_write_reg(gpii, chan->ch_cntxt_base_reg + CNTXT_1_R_LENGTH, ring->len);
+>>>>>> @@ -1283,7 +1294,7 @@ static int gpi_alloc_chan(struct gchan *chan, bool send_alloc_cmd)
+>>>>>>     	gpi_write_reg(gpii, chan->ch_cntxt_db_reg + CNTXT_5_RING_RP_MSB - CNTXT_4_RING_RP_LSB,
+>>>>>>     		      upper_32_bits(ring->phys_addr));
+>>>>>>     	gpi_write_reg(gpii, gpii->regs + GPII_n_CH_k_SCRATCH_0_OFFS(id, chid),
+>>>>>> -		      GPII_n_CH_k_SCRATCH_0(pair_chid, chan->protocol, chan->seid));
+>>>>>> +		      GPII_n_CH_k_SCRATCH_0(pair_chid, protocol, chan->seid));
+>>>>>>     	gpi_write_reg(gpii, gpii->regs + GPII_n_CH_k_SCRATCH_1_OFFS(id, chid), 0);
+>>>>>>     	gpi_write_reg(gpii, gpii->regs + GPII_n_CH_k_SCRATCH_2_OFFS(id, chid), 0);
+>>>>>>     	gpi_write_reg(gpii, gpii->regs + GPII_n_CH_k_SCRATCH_3_OFFS(id, chid), 0);
+>>>>>> @@ -1728,6 +1739,7 @@ static int gpi_create_spi_tre(struct gchan *chan, struct gpi_desc *desc,
+>>>>>>     		tre->dword[0] |= u32_encode_bits(spi->loopback_en, TRE_SPI_C0_LOOPBACK);
+>>>>>>     		tre->dword[0] |= u32_encode_bits(spi->clock_pol_high, TRE_SPI_C0_CPOL);
+>>>>>>     		tre->dword[0] |= u32_encode_bits(spi->data_pol_high, TRE_SPI_C0_CPHA);
+>>>>>> +		tre->dword[0] |= u32_encode_bits(spi->dummy_cycles, TRE_SPI_C0_DUMMY_CYCLES);
+>>>>>>     		tre->dword[0] |= u32_encode_bits(spi->pack_en, TRE_SPI_C0_TX_PACK);
+>>>>>>     		tre->dword[0] |= u32_encode_bits(spi->pack_en, TRE_SPI_C0_RX_PACK);
+>>>>>
+>>>>> I can't understand why need put these control dwords in dma engine drivers.
+>>>>> Suppose it should be prepare at slave side, then pass these information
+>>>>> at prep_sg or other dma APIs.
+>>>>>
+>>>>> A similar case at drivers/mtd/nand/raw/gpmi-nand/gpmi-nand.c
+>>>>>
+>>>>> These implement is also many years ago.
+>>>>>
+>>>>> May use struct dma_slave_config's void *peripheral_config;
+>>>>>
+>>>>> Then use new API dmaengine_prep_config_sg(), which combine config and prep.
+>>>>>
+>>>>> Frank
+>>>> Hi Frank,
+>>>>
+>>>> The GENI SPI driver already supplies the peripheral settings through
+>>>> dma_slave_config.peripheral_config. This patch adds the QSPI dummy-cycle
+>>>> setting to that existing interface.
+>>>> GPI hardware consumes these settings through CONFIG0 TREs, so their
+>>>> hardware-specific encoding remains in the GPI driver.
+>>>> Converting to dmaengine_prep_config_sg() would also affect the existing SPI
+>>>> path, rather than only QSPI.
+>>>
+>>> It becomes more hard to switch after add more options. Convert is not
+>>> difficult as what you image. Try it.
+>>>
+>>> Frank
+>> Hi Frank,
+>> Understood. Are you expecting the conversion to dmaengine_prep_config_sg()
+>> as a prerequisite patch within this QSPI series,
+> 
+> Yes, create a good base firstly.
+> 
+> Frank
+> 
+>> or would a separate series
+>> be acceptable?
+>>
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-index f8bc79ac47ac..e82a3ff923e6 100644
---- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-@@ -1131,7 +1131,7 @@
- 				#address-cells = <1>;
- 				#size-cells = <0>;
- 
--				power-domain@RK3576_PD_NPU {
-+				pd_npu: power-domain@RK3576_PD_NPU {
- 					reg = <RK3576_PD_NPU>;
- 					#power-domain-cells = <1>;
- 					#address-cells = <1>;
-@@ -1350,6 +1350,74 @@
- 			};
- 		};
- 
-+		rknn_core_0: npu@27700000 {
-+			compatible = "rockchip,rk3576-rknn-core";
-+			reg = <0x0 0x27700000 0x0 0x1000>,
-+			      <0x0 0x27701000 0x0 0x1000>,
-+			      <0x0 0x27703000 0x0 0x1000>;
-+			reg-names = "pc", "cna", "core";
-+			interrupts = <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru ACLK_RKNN0>, <&cru HCLK_RKNN_ROOT>,
-+				 <&cru CLK_RKNN_DSU0>, <&cru PCLK_NPUTOP_ROOT>,
-+				 <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;
-+			clock-names = "aclk", "hclk", "npu", "pclk",
-+				      "aclk_cbuf", "hclk_cbuf";
-+			assigned-clocks = <&cru CLK_RKNN_DSU0>;
-+			assigned-clock-rates = <594000000>;
-+			resets = <&cru SRST_A_RKNN0>;
-+			reset-names = "srst_a";
-+			power-domains = <&power RK3576_PD_NPU0>;
-+			iommus = <&rknn_mmu_0>;
-+			status = "disabled";
-+		};
-+
-+		rknn_mmu_0: iommu@27702000 {
-+			compatible = "rockchip,rk3576-npu-iommu", "rockchip,rk3568-iommu";
-+			reg = <0x0 0x27702000 0x0 0x100>,
-+			      <0x0 0x27702100 0x0 0x100>;
-+			interrupts = <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru ACLK_RKNN0>, <&cru HCLK_RKNN_ROOT>,
-+				 <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;
-+			clock-names = "aclk", "iface", "aclk_cbuf", "hclk_cbuf";
-+			#iommu-cells = <0>;
-+			power-domains = <&power RK3576_PD_NPU0>;
-+			status = "disabled";
-+		};
-+
-+		rknn_core_1: npu@27708000 {
-+			compatible = "rockchip,rk3576-rknn-core";
-+			reg = <0x0 0x27708000 0x0 0x1000>,
-+			      <0x0 0x27709000 0x0 0x1000>,
-+			      <0x0 0x2770b000 0x0 0x1000>;
-+			reg-names = "pc", "cna", "core";
-+			interrupts = <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru ACLK_RKNN1>, <&cru HCLK_RKNN_ROOT>,
-+				 <&cru CLK_RKNN_DSU0>, <&cru PCLK_NPUTOP_ROOT>,
-+				 <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;
-+			clock-names = "aclk", "hclk", "npu", "pclk",
-+				      "aclk_cbuf", "hclk_cbuf";
-+			assigned-clocks = <&cru CLK_RKNN_DSU0>;
-+			assigned-clock-rates = <594000000>;
-+			resets = <&cru SRST_A_RKNN1>;
-+			reset-names = "srst_a";
-+			power-domains = <&power RK3576_PD_NPU1>;
-+			iommus = <&rknn_mmu_1>;
-+			status = "disabled";
-+		};
-+
-+		rknn_mmu_1: iommu@2770a000 {
-+			compatible = "rockchip,rk3576-npu-iommu", "rockchip,rk3568-iommu";
-+			reg = <0x0 0x2770a000 0x0 0x100>,
-+			      <0x0 0x2770a100 0x0 0x100>;
-+			interrupts = <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru ACLK_RKNN1>, <&cru HCLK_RKNN_ROOT>,
-+				 <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;
-+			clock-names = "aclk", "iface", "aclk_cbuf", "hclk_cbuf";
-+			#iommu-cells = <0>;
-+			power-domains = <&power RK3576_PD_NPU1>;
-+			status = "disabled";
-+		};
-+
- 		gpu: gpu@27800000 {
- 			compatible = "rockchip,rk3576-mali", "arm,mali-bifrost";
- 			reg = <0x0 0x27800000 0x0 0x20000>;
--- 
-2.43.0
+Hi Frank,
+
+In the current Qualcomm GENI driver architecture, the protocol drivers 
+handle SE FIFO and SE DMA transfers, while the GPI driver handles GPI
+DMA transfers, including the preparation of CONFIG, GO, and DMA TREs, 
+along with other operations required for this transfer path.
+Since these TREs are specific to the GPI DMA hardware, their preparation 
+is handled within the GPI DMA driver.
+
+Our intent is to keep the GPI descriptor format and encoding within the 
+GPI driver. Moving the CONFIG/GO/DMA payload encoding into the SPI 
+driver would introduce knowledge of that format into the peripheral driver.
+
+
+Thanks and Regards,
+JyothiKumar
 
