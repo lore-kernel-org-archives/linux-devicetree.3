@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938601;
-	b=XlZjiTuCyQGysiHdmReFobQMXE4KAeS+1Mfr/vgxCOd1GXdhbKC8e2XJFfPHHyXYfF1G
-	 bpVgwFsWsucR7vbkO4UxInB3WQtAODuwIoq/ou5Xq42IY7oIz453KnjERTBZPSUciSWFO
-	 8J+8GJ5NtvQv/O65ktTUGRldX7v5545gKS7PqE/GJQXjIsuLewUHRPRVIEbtEldncykam
-	 I8p7jNePcGtjagX6SGojOB0kxmVVOhA0SmDgMSnNoKgtsPNUCRbJq0TzbJnppcdfeTmMj
-	 G4IHAOYeuVnzZOHoyj6bZkvvlcpTHR5U9knv6Vu+jDlm0q1Nh7YK+j18Z62UQMj7XBA==
+	t=1797938616;
+	b=2coyu6/+bZba7exRqYgD6FnJeLfTN95ZVNMsBGfYI/5Vgdt8LfWNnbiVxZoQiQCiwxzU
+	 nLAsFvLSIdiCAw/D6ibIfBzgdUIE27Kr6V4tkfMLKfpVLiSnbjCDUiUh3zj25LSyuWL5t
+	 oh98dz0rj8iGN4MUqX6BD+gMtXzd8JEq4qjp9QDEv8scYzuA2AykkQLYqEL6uKlWqZg8b
+	 7pKZtCa/OvTmdUiZI6aehT2qHvbz0baOwmTvTLG7w0TiBTJChsiKcYzkIzfpE6h0a0WxB
+	 gjv0IDZODUB0jgBBhwzd2JQMdRHq77Oau98qe8KCaUEVTPC0KGvYOwhSz4Wn22gqndA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938601;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=fg0CX70UiQNgS6czsYVvObBWKCjfZ/YJJ8z7SeXUcqo=;
-	b=xvLogtGzTjcdR/evtQz3Yy/2gGia6Fn+nBoYLLBVMqgJlicam9NPpj8yGLnse8MXmzOW
-	 Gc4/Fn4dRXStqfuDxiaxER1kzOl9bb1bz/SVFd5VI0XbkrC6+sqPB0y/LvUdn0SwhgE63
-	 CVP3tABA6MU2+RJt/3rcQS3/nOYlXFwsmnidkUcPKNONGJ4w3NGGQESr0YoSy3nxq59bm
-	 0tI/ZvwXGa6cBqxBi9Pg2TAYEPUhlzWA9go6MwhPNWmzzoiuLEBX+XwJGUh2gV4gB0yc5
-	 w5t7S4119+7Aomg2eWYx+VdzjsoKca0VkLzfsAt3ed3yIt1eW4VI5hS29O4QetOcvoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938616;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=y6Wh/8pWpXE2telZGUjYShcusWa9b6Qnk9XbfRp6e7I=;
+	b=pv5GLDA9jHMYLdYUmuTV0rTSiIsQodL/Pr5lWOn+/AI1I/rfCG0dPlySp+6UnUIECZTJ
+	 Sfa42pJFe3sQqjr4BQYIIIhkln4wHCPMutlNmINcHA77KH9oqeqDAWt3w/WbWdR97dZ9G
+	 DMVdFTG32IPhRtH6S8ol1WzeEnM+s/sp2B7hi6ynCBIJLzcqEQuStPIOejf17ZqhdaZUw
+	 V3trTcda6s2aUgjfKHb/L1auwVYWGPVJnn3UuyxSdFqd8tFmWvKGuhqQpl7JV2Wfza6sy
+	 TslNcxAUw7i66wnVOV03XCrTmiSUEOFKwkc5iMGY3hDpY4TUhFJH9acuhbJ1M+qPNDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mt1bbTTa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/aFK1nv";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9754F606A333;
-	Tue, 22 Dec 2026 11:23:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D26606A31A;
+	Tue, 22 Dec 2026 11:23:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mt1bbTTa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BA401F000DB;
-	Tue, 22 Dec 2026 11:23:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/aFK1nv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDD861F000D9;
+	Tue, 22 Dec 2026 11:23:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797938601;
-	bh=fg0CX70UiQNgS6czsYVvObBWKCjfZ/YJJ8z7SeXUcqo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Mt1bbTTaW6PMgLwmNuPU1yaAgxOoheRAGCDS2OVaZKYEYT5lJAEzLKaFs3EfhUnS+
-	 iCH9+aX/NjODKzETSsefbPD/dKJSb7Dgj/ddshBEKMLnZoTW/9zepceHW5zxIyueIw
-	 mNnpXeDuO4g/ebHlAt79euvy8smtisP65uA7gdI/43KAkpj9biVNJzRoeobWlb3ed7
-	 YFOClwz/3SXgM7sJx50G/Jh9Hv1Rhq/Lf2lHe8PMkRayar94bV43dMOXiA1HvJ+hX1
-	 CXXJ0IQOQTkxNp/Uc6LKiAnrxmh9Xxp2fgpkpooS1yQE1CgC2t7TpA10dY1fn92JpV
-	 DKee7f6CO10cQ==
-Message-ID: <sashiko-outbox-284189@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] dt-bindings: hwmon: add DIMM thermal sensor
- properties
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Akshay Gupta" <Akshay.Gupta@amd.com>, linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222111012.35092-3-Akshay.Gupta@amd.com>
-References: <20261222111012.35092-1-Akshay.Gupta@amd.com>
- <20261222111012.35092-3-Akshay.Gupta@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797938616;
+	bh=y6Wh/8pWpXE2telZGUjYShcusWa9b6Qnk9XbfRp6e7I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=i/aFK1nvdZyMYNYeAGrt8dUo9AESy3gqefZEytrOt5ti9OymUgfMuiD/6IyyB6ET1
+	 qkMGGzjCBfgUE5hfEnM6eS2pSfI0RQdiacbXzrlECgSI2AtSmAorwT7o8pT/PB0pBt
+	 z3OCaWGk6vgScHEJ7uXvcqJ7A2IbrcgJ7VXj1cwSbwu4MEM1iO/55GYfr3nYFMQPTt
+	 9S1VLakqcjJ2BC8PCCqSlHWJTLWgiRdXiqiIXCig+egHjqXcZcxskivI7WYYjizew5
+	 TK/FeBwuyyyzEGipNjiWIVNf6XRkCEaoDK/g88CQJMrXXvxIsdyWhcOBMYY2SJrL6c
+	 1LMzeym4D2uYw==
+Date: Tue, 22 Dec 2026 12:23:32 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Mayank Raut <msingh2127@gmail.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Heiner Kallweit <hkallweit1@gmail.com>, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-amlogic@lists.infradead.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: interrupt-controller:
+ amlogic,meson-gpio-intc: Add SC2
+Message-ID: <20261222-lobster-of-glorious-drama-528bfb@quoll>
+References: <20261222-sc2-irqchip-v2-0-7e272c4024ac@gmail.com>
+ <20261222-sc2-irqchip-v2-1-7e272c4024ac@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,107 +63,28 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 11:23:20 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261222-sc2-irqchip-v2-1-7e272c4024ac@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: hwmon: amd,sbrmi caps 2-DPC to channels 0-7 and
-  16 DIMMs
---
+On Tue, Dec 22, 2026 at 09:07:38AM +0000, Mayank Raut wrote:
+> Add a compatible for the GPIO interrupt controller of the Amlogic SC2
+> (S905X4) SoC. It is S4-like with 87 GPIO lines.
+> 
+> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+> ---
+>  .../bindings/interrupt-controller/amlogic,meson-gpio-intc.yaml           | 1 +
+>  1 file changed, 1 insertion(+)
+> 
 
-commit 958527ba4de36d0603dff94df5a1ba71fb55055e
-Author: Prathima Lk <Prathima.Lk@amd.com>
+Do not attach (thread) your patchsets to some other threads (unrelated
+or older versions). This buries them deep in the mailbox and might
+interfere with applying entire sets. See also:
+https://elixir.bootlin.com/linux/v6.16-rc2/source/Documentation/process/submitting-patches.rst#L830
 
-dt-bindings: hwmon: add DIMM thermal sensor properties
 
-This commit adds optional amd,dimms-per-chan and amd,dimm-ids properties to
-the AMD SB-RMI device tree binding to describe the DIMM thermal sensors
-exposed through the SB-RMI mailbox.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-> diff --git a/Documentation/devicetree/bindings/hwmon/amd,sbrmi.yaml b/Doc=
-umentation/devicetree/bindings/hwmon/amd,sbrmi.yaml
-> index 353d81d89bf54..105e5c8768126 100644
-> --- a/Documentation/devicetree/bindings/hwmon/amd,sbrmi.yaml
-> +++ b/Documentation/devicetree/bindings/hwmon/amd,sbrmi.yaml
+Best regards,
+Krzysztof
 
-[ ... ]
-
-> @@ -33,10 +32,58 @@ properties:
->        \[open source SoC register reference\]
->          https://www.amd.com/en/support/tech-docs?keyword=3D55898
-> =20
-> +  amd,dimms-per-chan:
-> +    $ref: /schemas/types.yaml#/definitions/uint8
-> +    enum: [1, 2]
-> +    default: 1
-> +    description: Number of DIMM slots per memory channel.
-> +
-> +  amd,dimm-ids:
-> +    $ref: /schemas/types.yaml#/definitions/uint8-array
-> +    minItems: 1
-> +    maxItems: 32
-> +    uniqueItems: true
-> +    description: |
-> +      Mode 1 SB-RMI DIMM_ADDRESS of each DIMM thermal sensor to report.
-> +      Encoding: bit[7]=3D1 (Mode 1), bit[6] sensor (0=3DTS0, 1=3DTS1), b=
-it[5]
-> +      reserved, bit[4] DIMM slot, bit[3:0] memory channel ID. With one D=
-IMM
-> +      per channel bit[4] is 0; with two, the memory channel ID is 0-7.
-> +      When absent, the TS0 and TS1 sensors of all 16 DIMMs are reported.
-> +
->  required:
->    - compatible
->    - reg
-> =20
-> +allOf:
-> +  - if:
-> +      required:
-> +        - amd,dimms-per-chan
-> +      properties:
-> +        amd,dimms-per-chan:
-> +          const: 2
-> +    then:
-> +      properties:
-> +        amd,dimm-ids:
-> +          items:
-> +            oneOf:
-> +              - minimum: 0x80
-> +                maximum: 0x87
-> +              - minimum: 0x90
-> +                maximum: 0x97
-> +              - minimum: 0xc0
-> +                maximum: 0xc7
-> +              - minimum: 0xd0
-> +                maximum: 0xd7
-> +    else:
-> +      properties:
-> +        amd,dimm-ids:
-> +          items:
-> +            oneOf:
-> +              - minimum: 0x80
-> +                maximum: 0x8f
-> +              - minimum: 0xc0
-> +                maximum: 0xcf
-
-[Severity: Medium]
-Is capping amd,dimm-ids at 32 items and channels 0-7 when amd,dimms-per-chan
-is 2 too restrictive for the generic amd,sbrmi compatible?
-
-The amd,sbrmi compatible in drivers/misc/amd-sbi/rmi-i2c.c covers platforms
-including Turin (12 memory channels) and Venice (16 memory channels), as
-listed in drivers/edac/amd64_edac.c:per_family_init().  Mode 1 DIMM_ADDRESS
-already encodes slot (bit[4]) and channel ID (bit[3:0]) independently.
-
-Because the 2-DPC allOf branch rejects channels above 7 and maxItems is
-capped at 32 (with a 16-DIMM default when absent), a 12-channel or
-16-channel 2-DPC board cannot describe channels 8 and above without failing
-dtbs_check.
-
-Allowing channels 0-15 (0x80-0x8f, 0x90-0x9f, 0xc0-0xcf, 0xd0-0xdf) in 2-DPC
-mode and raising maxItems to 64 would avoid locking a 16-DIMM limit into the
-binding ABI.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222111012.3509=
-2-1-Akshay.Gupta@amd.com?part=3D2
