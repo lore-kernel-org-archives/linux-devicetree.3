@@ -1,73 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797913563;
-	b=hPht+rf1xy1gN7yn64hkWVIDRXm2gTuMhh9Jfg9nbBXLpbtbWi2xJqn6FeXV9vatrb72
-	 5E1s/Cfrjpb+ghbnL2tekgtwhtMoXluPuCUC85z7mqy2qdeMDgSD/k4nYr/DKtifeiFLe
-	 y98SMxIQJey2PYlBEjdbPG186MKt7OMB68OlCmDRhS7PflvYnOUAHs5RtQ/1JF39Mpd31
-	 FiUAF4Ga6qKqE0vO8H+L2+uhwQ98R9x0++o18vIW8YvAxl7l9EzUd5s5SGD92tYyVWdxm
-	 KU55zRjVJd+QwT0faaS/NkEa594CwGGaaUlpHR9zfJfgaj54v8ijLhQeeJkPEzHdBFA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797913563;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=oWgqkhtgmnb72Jpc4j0oMkDmaQ3gscifDgq0Yjs56OE=;
-	b=SH7NYkgyB5pkpWohIxVtZ1k2l368pM8UnKDmAKJbfO3pVx1mnIQKIy7nUgm2kE70u99z
-	 wBawUDXZ77PqbKKhMX6N97oVVchq48kNpjBOjZ1ZAXD8/xkV1nDPaqntr9CrofDkBhZuJ
-	 R4S3uBXZrSOAdZkg6KBhr9M9JklJwGBwrw792XtFf6qmtDGKtxVECM+Qo3oyXSr2/4KwI
-	 60UI5bwGrSygiX2hpzxCUgw4DVz6S5KLgEx04yRPyPsB8eEwBNWetlpj0iDIVzX2Ua+kJ
-	 zlXTyDemQqLbjIPYMK+YBkxPuSWpeaxRmiAe5TKiwBt8MpPZqoUC5tSFo6w+3YZaqCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlPSqNKm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.83
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797914128;
+	b=gixSdB0EnbjfupG/N6YhdD1NhtNyk2QQQ8+TI318PQ+l1pSAq34TXmoVhLbfUHX+ukTO
+	 mCdjkzSXWwbeoQjqEhrHqmSDlK9oxbtO1sfPr88NYcgjhfibvsCIVvQog0ECpVmKwuNM+
+	 OVd75QVuiqziogV9rp8VpthQSTnLmW1u2VsLruX0WwM4Jbcsnl920T5K24vxXB49pXBgP
+	 kahmMy0HcZcOip4zFI33GjbBR33B5lw6tGDlhlgz4SYGHmVOWBTDq1jGj9wry8jQM/RDf
+	 hx+P942l9WrQVfL10kuk3ieKApCiI6CxvP5F0lsWkUG12QkNWB6pWRyOHsQ4WCZ/ghw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797914128;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZfRiYlpAQcs808kaZ0JjNtldEjOvSuv4IMpkyW3zb+o=;
+	b=YiOreLlQ7Pae389ePGcT6XoQGsOFdZcgVqfm3x7aKqArD9lvUNoBjDIyW0kTCmWMZlsf
+	 APkqJyQ5ZkRDWdTs1CIuclHEEuATaMuV/XoifSYDiXT+mBxExaROP0ih28B++QLdedbaM
+	 pjeCqYGOcKDmEIaEjHd90UGynOWWfVLirvtQdtszPlPN+InBOYbc9RrciVP4sMV37bc1A
+	 6J9/VXi6GULaARZztbdVAUXl8fpXC1Ts8E/EbTZwD2qexu4PpvJreqku+ZnurTbfRK0sE
+	 AVfJtkHpegZUm++hXaS2QGySyABomNQ2XH6V/3rSOTifT9O9MflPyx5/D9gm9ZFyBlA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ogifIP6M;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.83
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023083.outbound.protection.outlook.com [52.101.127.83])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6D3606A33A;
-	Tue, 22 Dec 2026 04:26:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D7F606A31A;
+	Tue, 22 Dec 2026 04:35:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11D7F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlPSqNKm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EBCA1F000D9;
-	Tue, 22 Dec 2026 04:26:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797913563;
-	bh=oWgqkhtgmnb72Jpc4j0oMkDmaQ3gscifDgq0Yjs56OE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UlPSqNKmG78xQb22w9m2FB88V007w3b+c9IsJxFi0LoJbFLPkR+vxNN2SzwWtcU3C
-	 bT4xcFGrz5NjkJ9EHuC7tqDT6ASxTuugrjkRsqwfBLb/v92LRhJmYQsbXP8YuL7Wt6
-	 HRSw5CDSbegvWKXXPowQ7Ee8ygWmGolN1hNdX1FW8UyP0iaS6l1uJ9ehVgt6kKY8C2
-	 m3dz7zKriOsenqrsRV48uZvAjaNXAl8vMrxeU5jben1PD+yyjMhDL6znmm5ykG53pj
-	 kbkKQU6rFK88XIrowt/RbbkkS6iug3cLu7JDVbmaGfQpX2BvBLNhsZbJFOlpnPcEkS
-	 P3m7NZtGcfTFA==
-Message-ID: <sashiko-outbox-283761@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 20/21] arm64: dts: qcom: Add initial Camano dtsi
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kernel.org>, "Konrad
- Dybcio" <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Vinod
- Koul" <vkoul@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Thomas
- Gleixner" <tglx@kernel.org>, "Radu Rendec" <radu@rendec.net>, "Will Deacon" <will@kernel.org>, "Robin
- Murphy" <robin.murphy@arm.com>, =?utf-8?b?Sm9lcmcgUm9lZGVsIChBTUQp?= <joro@8bytes.org>, "Jassi
- Brar" <jassisinghbrar@gmail.com>, "Srinivas Kandagatla" <srini@kernel.org>, "Amit
- Kucheria" <amitk@kernel.org>, "Thara Gopinath" <thara.gopinath@gmail.com>, "Rafael
- J. Wysocki" <rafael@kernel.org>, "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Zhang
- Rui" <rui.zhang@intel.com>, "Lukasz Luba" <lukasz.luba@arm.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, "Robert
- Marko" <robimarko@gmail.com>, "Guru Das Srinagesh" <linux@gurudas.dev>, "Viresh
- Kumar" <viresh.kumar@linaro.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Wesley
- Cheng" <quic_wcheng@quicinc.com>, "Frank Li" <Frank.Li@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>, "Georgi
- Djakov" <djakov@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, "Konrad
- Dybcio" <konrad.dybcio@oss.qualcomm.com>, olteanv@gmail.com
-In-Reply-To: <20261222-sm7550-soc-id-v1-v4-20-69333fbc3230@inferno0230.in>
-References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
- <20261222-sm7550-soc-id-v1-v4-20-69333fbc3230@inferno0230.in>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ogifIP6M
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=eawXC5hdFRouUc0fbohOAwgXBFyz8Ex0qn2xjGkGgGT0JrgCp/x76JViXmUyR6TePCpSUJIps3uYfy5bdIl9RCV6FFFqSK6BjhsNTte68CRrU/XOisr5pHfmmZGufQfCQPoIVUhmz+s9sBw+JXcfvYFrna3jEVrIUlmA1TKgdri9WY59/WjT2VQslHay4S3RsFyBERAyg5SXYKNjE+rxNF6wOtBgpij+9lQBMGAZ/lin5glVPe9Xm0J2AG86efCYI5gGUv6ZMvdoruXh23bjksaYbJ8gAFt7RPW1jHRr5x53hII5dO4ooNL5b22FJ4v6q32DMtYDWuVTC/940DDW4w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZfRiYlpAQcs808kaZ0JjNtldEjOvSuv4IMpkyW3zb+o=;
+ b=a5Vl+ZS/7allKhvds7zUGuvWZsbwrdmcLI0u5wsu9WTHogzkI1PvZxq/A0A3Uddj4Qla/6o3clPhK+LoCJtbrhdDaW6N/E4r5oNh0SiBGSDCPlR891Xi5vXbHleDYE0bj5ALV12exlbc8x79oSJRwGS7nanAm661eXCaTf6hFNlU1v5Y0m2b6/qnm1c1B6E7e27ygMnoyf9NcKBCun3uBFDhnq7CvjkX9NiUE8B29wpq5gYBAJ1ZE9lIR4dzXyAuWlPgHEmbQBBuAjyGOoE9eZDOmu7p8id5Etg1ddN/Mwk39EmlCACnMvpt2JLfyyr3peTYFytBtXqCfxGGgk+2aQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZfRiYlpAQcs808kaZ0JjNtldEjOvSuv4IMpkyW3zb+o=;
+ b=ogifIP6MQTTOeHrDkMc9d4gdQWlb8aEatYGZyeUx8SXFr8+xt0N2YmCi8VW5s3fqesUY/g/BuPaVFgcWYt4e62St/+ykGIB7w13VQrutDBbPRZTkv9smLPTLmZZepdq8GO26ipwp+IfM7gjUbNPZpdc+2MdIVJdKcyvCUwUfUHZW72dAPtUYOSkRRAHe4Xe6DuMfEfS2/xzCI0qfqU58Q5irJkljhfXjXDdECokD0nDzSkXf2LUTJnZcj1ZK2aNg+MlaFbo4hZTcymrNkxUxpGmwzVxAXOhZFjDKY9X1Md2PooiPGZqi0Km0+rRl/ECKex8UjDC9bbWhH1o0xfnrAg==
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
+ by KUXPR03MB9931.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 22 Dec
+ 2026 04:35:23 +0000
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506%4]) with mapi id 15.21.0731.010; Tue, 22 Dec 2026
+ 04:35:23 +0000
+Message-ID: <25249fa0-cb0c-4102-be2c-9e37f225ef1b@amlogic.com>
+Date: Tue, 22 Dec 2026 12:35:20 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] clk: meson: Add Amlogic SC2 support
+To: Mayank Raut <msingh2127@gmail.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Yu Tu <yu.tu@amlogic.com>, linux-amlogic@lists.infradead.org,
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261219-sc2-clk-v1-0-89127d2e7feb@gmail.com>
+ <1jqzfc2exd.fsf@starbuckisacylon.baylibre.com>
+ <CAEsGsFkTZiFM98McBHi2SJqmS_NOCCq=sDq-KZhAUSBYdEJi4A@mail.gmail.com>
+ <e6eac847-05cb-4488-af21-0c9c62e297bf@amlogic.com>
+ <CAEsGsFnzw3VU_bUnrABpxLD3zD8zVYiPEz8YSh-TyP-jb4EafQ@mail.gmail.com>
+From: Jian Hu <jian.hu@amlogic.com>
+In-Reply-To: <CAEsGsFnzw3VU_bUnrABpxLD3zD8zVYiPEz8YSh-TyP-jb4EafQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SI3PR01CA0004.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:296::15) To KL1PR03MB7149.apcprd03.prod.outlook.com
+ (2603:1096:820:ca::7)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,150 +103,123 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 04:26:01 +0000
+X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|KUXPR03MB9931:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 3fb3686a-7b18-4238-8713-e580f4534086
+request-id: 1982b91c-9090-46f2-8461-08df5fe4fe57
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|18002099003|22082099003|10067099003|261021123027099003|261022105027099003|261021121427099003|261022075727099003|261009223027099003|261102123227099003|261026140227099003|261026121527099003|261028144727099003|6133799003|56012099006|5023799004|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	DX0wppRZ21xf4xCM1TejOiTAcEmGwYRJnXH3Qm5lyW+rqWx/Ma0RB9hYzku3EB9WVdR77AXJiZK325wjSu5VrpebFdryNAwClmYex6Um+zJjIvnGjRJYkN09q9QIefKZSCwALQrlMXMmaTFDgyf55TZLgifxA81hkTWZoc1IPKVYkXPxUcdrlVaFp+dHGssGV+Ny5qWQqL7mqNxuoQGKi9KHBs0X/6rcHZl/B6J60KOKL4hZEOe9ejxjiZYwI669VIIngPTqfooJRlTwcH/mIPW4bIH9WqeOGE7bfdaWFNMpJ76JZz6wEr8q9LlmkLB/aCt/qMCmV6s2g7N7/XYBNkVe8umA8QTN2mrimpCKSkDgg76LlwpD6zV4zpKeMoTvcxJqRE2HOEi1v7MfOb7MzWA/eIYsvGZKMK/6iVjY+qrxTcu3sJgoFMip2WA8S9ICpnG2PFEGOJK83tjERWktZCbnjAIRMZlD7KP7hpOASwTHBgtN3BGMScjkqTivPsc5FDwakeQHm55ZSpcFvVFOIQT64UVEYkwPxGpWP/2yDPKvDsfIOKubjJHSGkyGnIFfykxb/YhYHK3f6+dbc6nGfw8IvYWvfkB4J0NH6iLWI/beclDBVJnynQ96OcnYuG1Y
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(18002099003)(22082099003)(10067099003)(261021123027099003)(261022105027099003)(261021121427099003)(261022075727099003)(261009223027099003)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(6133799003)(56012099006)(5023799004)(4143699003)(11063799006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VmlwYWRnWlFEekRYZm51Vm1UejUwaU1CeWVvSVUxeFhpMlRqaGtxNk82eCtS?=
+ =?utf-8?B?MS94RlBIV3NMNmhsTXVBd0dOYWtXNUpPY2IvK2ZId1ZKNk95UVczT1F2OXBM?=
+ =?utf-8?B?SkhFaVdYUjc3M0F1alRSV0R3ZkEvcG0zcUI4eXZzR0p2U1l1aUFLcFJIMStR?=
+ =?utf-8?B?UDBISEk2V1NtNUlPME9qNmllaStxVlJ5WHdGYTkyTUNZOVNaTS9PRG14Nldx?=
+ =?utf-8?B?OXRpQk4yM1J2S3Z1SWVZcW5HZHh3SGJhMmMrMVZqMHBGRUphMlRBNE1pZWJ1?=
+ =?utf-8?B?dXFoeHlCM2ZwY0lzaEtGT2ROVEEyMjR2elVRaWpMMTFFNUtjb2M1cDhzOWRk?=
+ =?utf-8?B?SHAzcFB6VUdxK0o1cU5XSXNPaktYZDBpYWhDUTN3RndxMVo3NE9NRDBJNFBS?=
+ =?utf-8?B?cFJMdWlwTXFLWGZ5SlpQcUpraWYwVmI4ZkNTT3hLZGpUaGVub0hpVU1QUWdt?=
+ =?utf-8?B?Z3FnTnNjLzhES1Uyci96bHpkSWwrVU00UERFU2ZvdFpCdE9wSHFNZG1yRnRz?=
+ =?utf-8?B?N0VaWHBwR2Q2cjUrREd1KzlwdzNnV2dSN1FLNnhLNllSS1ZPNmNJWFJmNExV?=
+ =?utf-8?B?UnFZdk9aTHhVT0d0S0xKVWd0bTNqaVlrZ2UwVlNCREdSbXVQeDIrWU1EbjdB?=
+ =?utf-8?B?ZHY1VmQ4bzZsTi9OdjJ5Q09IaUZIeEE2UEZqd0RCREZaM3Z3djU0TFd3MmJy?=
+ =?utf-8?B?QjZsMjZSS1Y2QnI5K2luMjdIdXdmT2Z5MlVxQ2tIOURrV1AxS1pvQlQvdHFM?=
+ =?utf-8?B?MldkYzJhMmRWa3BnSzZ2ZHphZlFLMisyNnZPUzBsUXFCbnArV2w1K0l4VEtL?=
+ =?utf-8?B?b0tybk5PQ0R2alp4SHFJNnNrSHVmTDZ2eWI1WVMvVFFwZm4rOCt0OEUyOEZk?=
+ =?utf-8?B?ZDVRYWdxQjRmSm9TTmNkMzY0UldwNERyaURpY1VQdStLVlRXM2tKREdRYU1Y?=
+ =?utf-8?B?VWk0cXBtTk9CUC9CUU8zRGJaNDRmNklUWXIrUk9ReHk5L1hwU0VmWS93QU1k?=
+ =?utf-8?B?aHRvMU5QRVV6VFhRbXNVOTJzZUxNWGFqcmVOc2NyTlovbUk4Z0V5NUFzM1Bi?=
+ =?utf-8?B?bkZBUDBCYWd4ci9kZUpxcSszM0VKWkFrVmhBS1FXUG5RaXc1cngxeWp0bTVU?=
+ =?utf-8?B?SVlZSkJNZUUrL3J1VHZRNE1QVFYzdHNrSDVYaGpFc0NlRkxRYXVkcENDcC8y?=
+ =?utf-8?B?WDdEZ2d6TFNaV01uRVg3MUdQWVNFUVQ2VU01a3M4RGNidTBEUnc4NnZHRXpM?=
+ =?utf-8?B?aDBmYTYxUmJwak1YWTU4dWd3UVhIaGNpOHB1TWhFd3MySjdSSFJmUHVBZlJE?=
+ =?utf-8?B?V3ZvQlZrS1Jxb1FJU3k3em42TWxrbnIyWmk2UiswMmNvU3NqejdmZlVrYTRB?=
+ =?utf-8?B?emFxRjhnWEQvQUorUi96aUhNRXIvQ3I0OWZReHFpYS9GMjlLdlFqM2tlNk5D?=
+ =?utf-8?B?OWVxRE1WY1QrYkh4YWRKODdSazE5M2g2bGYycnk4MmhSRW5ZaFlJbk9sSkJ0?=
+ =?utf-8?B?TENuZG5uZVJRRUp3RWR0ZWtjRHVUb29WcXNJS0lnQnMvNmZHdW15cHg2UU16?=
+ =?utf-8?B?ZUo5RTlVTVNEU1BWMUlqMW1peHhCR3UrWmZLbGpKQkdtVEgyd2xYOEhJL3Qv?=
+ =?utf-8?B?ckE2dVEwbzB2b3N3QUhtclMxZjVvQkcyTW1TMWk3QjhxT2t5ekVyVkwra280?=
+ =?utf-8?B?U2Z5ZEdkR2N3WU82U0dyQlozbmxNb0JVNlV0WjBqVUh1TGg3dVNkcmxtQlVx?=
+ =?utf-8?B?bFdHditKcUxId1lzaWMrQzljaDIxNy9QTTJMdlUvSXJ0TER5emJKZ21GMVVQ?=
+ =?utf-8?B?bW9pdnU5Z21pYjE5dGRtOHZ1Nk12UVhhalBzYkZGMEFoaXhTY2Y0c3V0dGRR?=
+ =?utf-8?B?NENNcGpwQytlZlBwRFZvL0t6Zmo5RWFtS1JuemRkSVkyNTNNbFA1a1FmUEFH?=
+ =?utf-8?B?YzdXNWdZMEE1TmptaDBnamhSUVNpK1AzWXFxRzZUQm80OEg3QWV0bUU0WkMy?=
+ =?utf-8?B?MkhPSTRjTUdIQzVGWVdVbmNSOHN1RjFMSWdFNDcxdWpNQ2l6UEhaeTlsUE81?=
+ =?utf-8?B?TS9LWVAxM3ZEYU1TN0NqWGRyNUlEOG5OU3ZmbU1TNkM5dlJwUTd6S1h0WGNl?=
+ =?utf-8?B?VitxL1g5cDFxVnl2d3Ntd2ZvczQ1VzVyaTB4d3VCK0lYUlpJV2JjckZHMTJW?=
+ =?utf-8?B?Z0Nia2NGUFpGYlhDS2lXY0pjckcvaTFlZE9lL1BlTk8wV29za2NYL2dOU3M1?=
+ =?utf-8?B?a0Zkd1ZtcVpveDZQZFluTDNRZDVSakx1OUgzMWdjT3J3QU5CQ3pZVjJzUHM2?=
+ =?utf-8?B?UU9UdVZ4ZlFONWNxYk1VQUJXcDBGV1pZVDZ0YTErK09qWUtlQ3NoQT09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1982b91c-9090-46f2-8461-08df5fe4fe57
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 04:35:23.6031
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: iF+NHOyMalE5HvwC8dK87Un4+tbkDuLm8yEj8AcF0FTc5sCSQsByMSdmyM1vc3UeUuEa3j437thy9z+rN92JCw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR03MB9931
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] arm64: dts: qcom: camano: missing rpmhpd binding and driver
-  support
-- [High] arm64: dts: qcom: camano: missing tlmm binding and pinctrl
-  driver
-- [High] arm64: dts: qcom: camano: remoteproc_cdsp lacks binding and
-  driver match
-- [Medium] arm64: dts: qcom: camano: apps_smmu missing from SMMU-500
-  TLBIVAL errata
-- [Low] arm64: dts: qcom: camano: remoteproc PAS nodes violate DT
-  bindings
-- [Low] arm64: dts: qcom: camano: invalid ufs_mem_hc compatible breaks
-  dtbs_check
+
+On 12/21/2026 8:41 PM, Mayank Raut wrote:
+> Hi Jian, Jerome,
+>
+>> So the two controllers cannot just share one set of clock data; sc2
+>> needs its own data while reusing the common code
+> Thanks, Jian, for comparing the two controllers. I'll keep separate
+> SC2 match data for both controllers and reuse the common clock
+> definitions where they match.
+>
+> In particular, v1 incorrectly reuses the S4 HiFi PLL fractional base
+> of 100000. I'll use 2^17 for SC2 and check the system gates against
+> your list. I'll also drop the HDCP clocks from the SC2 table.
+>
+> One detail I'd like to confirm: the SC2 vendor driver still lists an
+> HDCP22 gate at CLKCTRL_SYS_CLK_EN0_REG2 bit 10 [1]. Is that bit
+> unused on SC2, or does it gate a different block?
+
+
+Hi Mayank,
+
+About the HDCP22 gate question - I have to correct my earlier
+statement. Saying "s4 has hdcp, sc2 does not" was imprecise.
+I previously compared the SC2 and S4 vendor clock drivers.
+Comparing them against the hardware documentation is the only
+way to ensure accuracy.
+
+The HDCP22 hardware exists on SC2 as well:
+
+* SC2 has the same dedicated HDCP22_CTRL register block as s4
+   (CLKCTRL_HDCP22_CTRL), which holds the cts_hdcp22_esmclk /
+   cts_hdcp22_skpclk mux/div/gate. The vendor s4 driver models those
+   clocks, but the SC2 vendor driver does not. On SC2 the HDCP22_CTRL
+   register is written in HDCP/HDMI module. This is clearly not the
+   most accurate approach, which is a result of historical reasons.
+
+* The gate at CLKCTRL_SYS_CLK_EN0_REG2 bit 10 is not unused and does
+   not gate a different block. It is the HDCP22 system-level gate,
+   at the same bit position as on s4 (the s4 vendor driver defines
+   the same gate, s4_hdcp22, at REG2 bit 10). The SC2 vendor driver
+   exposes it as CLKID_HDCP22, though nothing in the vendor tree
+   currently claims it.
+
+So for the SC2: the REG2 bit-10 gate is real and worth keeping,
+while the hdcp22_esm/skp mux/div/gate should be added in SC2 table.
+
+> [1] https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/drivers/clk/meson/sc2.c#5432
+>
+> Thanks,
+> Mayank
+
 --
 
-commit fdbc35764986b96e7f4602813454e39c9e8319eb
-Author: Aditya Choudhury <mail@inferno0230.in>
+Jian
 
-arm64: dts: qcom: Add initial Camano dtsi
-
-This commit adds the initial devicetree include file describing the Qualcomm
-Camano SoC, including CPUs, caches, interconnects, clocks, power domains,
-remoteprocs, and peripheral controllers.
-
-> diff --git a/arch/arm64/boot/dts/qcom/camano.dtsi b/arch/arm64/boot/dts/q=
-com/camano.dtsi
-> new file mode 100644
-> index 0000000000000..18042162edc73
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/camano.dtsi
-
-[ ... ]
-
-> +		ufs_mem_hc: ufshc@1d84000 {
-> +			compatible =3D "qcom,camano-ufshc", "qcom,milos-ufshc",
-> +				     "qcom,ufshc";
-> +			reg =3D <0x0 0x01d84000 0x0 0x3000>;
-
-[Severity: Low]
-Does this compatible list pass make dtbs_check?
-
-Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml selects this
-node via qcom,milos-ufshc, but does not document qcom,camano-ufshc, does not
-allow prepending another compatible ahead of qcom,milos-ufshc, and requires
-jedec,ufs-2.0 as a fallback.
-
-[ ... ]
-
-> +		remoteproc_adsp: remoteproc@3000000 {
-> +			compatible =3D "qcom,camano-adsp-pas", "qcom,sm8550-adsp-pas";
-> +			reg =3D <0x0 0x03000000 0x0 0x10000>;
-
-[ ... ]
-
-> +		remoteproc_mpss: remoteproc@4080000 {
-> +			compatible =3D "qcom,camano-mpss-pas", "qcom,milos-mpss-pas";
-> +			reg =3D <0x0 0x04080000 0x0 0x10000>;
-
-[ ... ]
-
-> +		remoteproc_wpss: remoteproc@8a00000 {
-> +			compatible =3D "qcom,camano-wpss-pas", "qcom,milos-wpss-pas";
-> +			reg =3D <0x0 0x08a00000 0x0 0x10000>;
-
-[Severity: Low]
-Are the Camano PAS compatibles for remoteproc_adsp, remoteproc_mpss, and
-remoteproc_wpss missing from the DT bindings?
-
-Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml omits
-qcom,camano-adsp-pas from both compatible and the 6-interrupt allOf branch
-for shutdown-ack.  Similarly, qcom,milos-pas.yaml defines compatible as a
-single-string enum, rejecting the two-element fallback lists and omitting
-qcom,camano-mpss-pas and qcom,camano-wpss-pas, so all three nodes fail
-make dtbs_check.
-
-[ ... ]
-
-> +		tlmm: pinctrl@f100000 {
-> +			compatible =3D "qcom,camano-tlmm";
-> +			reg =3D <0x0 0x0f100000 0x0 0x300000>;
-
-[Severity: High]
-Is driver and binding support for qcom,camano-tlmm missing from the tree?
-
-With no driver matching qcom,camano-tlmm and no fallback compatible, tlmm
-never binds at runtime, leaving all pinctrl and GPIO consumers such as
-uart5, sdhc_2, and ufs_mem_hc in indefinite probe deferral.  The missing
-binding also causes make dtbs_check to fail.
-
-[ ... ]
-
-> +		apps_smmu: iommu@15000000 {
-> +			compatible =3D "qcom,camano-smmu-500", "qcom,smmu-500",
-> +				     "arm,mmu-500";
-> +			reg =3D <0x0 0x15000000 0x0 0x100000>;
-
-[Severity: Medium]
-Does qcom,camano-smmu-500 need to be added to qcom_smmu_500_tlbival_errata[]
-in drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c?
-
-All other SM8550-generation and newer Qualcomm SMMU-500 compatibles are
-listed there following commit e1fc47d7e665 ("iommu/arm-smmu: Work around
-Qualcomm SMMU-500 TLBIVAL granule issue").  If Camano silicon shares this
-erratum, omitting it leaves force_min_tlbival_granule unset in
-arm_smmu_tlb_inv_range_s1(), so large IOMMU unmaps such as
-dma_free_coherent() will leave stale TLB entries pointing to freed pages
-and risk DMA use-after-free.
-
-[ ... ]
-
-> +			rpmhpd: power-controller {
-> +				compatible =3D "qcom,camano-rpmhpd";
-> +				#power-domain-cells =3D <1>;
-> +				operating-points-v2 =3D <&rpmhpd_opp_table>;
-
-[Severity: High]
-Is qcom,camano-rpmhpd missing from both the DT binding and rpmhpd driver?
-
-qcom,camano-rpmhpd is absent from
-Documentation/devicetree/bindings/power/qcom,rpmpd.yaml and from
-rpmhpd_match_table[] in drivers/pmdomain/qcom/rpmhpd.c, with no fallback
-compatible.  This breaks make dtbs_check and leaves rpmhpd unbound, which
-blocks gcc (via RPMHPD_CX) and cascades indefinite probe deferral across
-dependent SoC peripherals.
-
-[ ... ]
-
-> +		remoteproc_cdsp: remoteproc@32300000 {
-> +			compatible =3D "qcom,camano-cdsp-pas";
-> +			reg =3D <0x0 0x32300000 0x0 0x10000>;
-
-[Severity: High]
-Can remoteproc_cdsp bind to any driver with compatible qcom,camano-cdsp-pas?
-
-qcom_pas_of_match[] in drivers/remoteproc/qcom_q6v5_pas.c has no entry for
-qcom,camano-cdsp-pas and there is no fallback compatible or DT binding for
-it, so CDSP never probes and make dtbs_check fails.  Because this node uses
-power-domain-names "cx" and "mxc", which differs from both
-milos_cdsp_resource and sm8550_cdsp_resource, it needs its own driver
-resource entry and binding documentation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-sm7550-soc=
--id-v1-v4-0-69333fbc3230@inferno0230.in?part=3D20
