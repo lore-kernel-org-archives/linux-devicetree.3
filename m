@@ -1,123 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797951440;
-	b=vQFvAFCFIHsp5ySryozn+wCDZXFNQspaZZY4Mm8128bT9UXaWWm8oWNJHal/P8a+8XSd
-	 D2JxFKixPnjK1QrC2idGg/uFFDI0q/NFI/XYMJE1/+i1Y7mtysRonrcPDYcyXttA63qOl
-	 ZeN4ixiqqtFenz1OAHJ9MiKMIjm92AZ2QZfWJnowmzJqIOY9k1hEN2NF1ih5sJIueL6Xe
-	 Rgi2hwc/iQlWxU0KManIh/e5ZggFAVnq0L30KWB0OxCkhzUdD79n50RomScx9LQ0iQ4fc
-	 cgP/StA4EGmCUBBdu3VRZojWqJJzA/TS+mKwPiCfg0n/VQ1/tzb2sTYtUxb9a1pFtIQ==
+	t=1797951478;
+	b=mrePvHbj88FxrX8f5RtqJQfQ/1aSut7d/Q07Jzv/gAPN3qt7JqRfI0XpwSviaT8IRF57
+	 D5N82auKZ5bnZ2ZTaBFQrK00qMvtD4uzaRXN52OmT709SZTzFUsXcZK/wGn2rAE7Mqepp
+	 1Imf4zab+zRstd5WnkkCoqxDuEhHpXB+F419Jm+xIR0a+s50znuPs3G9ajLwumucAAXgv
+	 UH+p2hSCkXr1krlxbYRzjwUB2VE8yCo4Q56XtEPhu+4viLsB5YlrvLtSMWrB11884mCt9
+	 ZM+e3xJXJ6gSQ6/R+YZTW7ihy2WaO08vlUC4CUBSQxy24u+PCSCgn06mxGEmhJR0HPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951440;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=TUABZ3zRSgdDxPuzUMqbNdxZvbwE3oZzk6jiyRcsWo4=;
-	b=eYoRK7bPbdw5a7Do9A1ZujwZ3PyHUSK07b+C4WmWTFwY12AP+hxhoCuotLwtzZFcU1E6
-	 NuGD8OduNz3Xj6Pz0mmKlnhxKhpR5ypk4BFhOYIb+drzJw7XZToISwZHK3wx0sU3DyfDJ
-	 fbVdgbPUtrA/Grfm2a/KnbZ+YA+qUoRbVgPBoMmce6XhJ8/XwzPhHirZlvRi3aCGTGyXN
-	 M0tdhX0yZ6VGe0AZWMTZJP+Nhp2gj4gTZTufDUzNWS4LVrgk8UUsxq9Sf8jnuNnxx+SyR
-	 hPGRvOwPFzWS8OKtHGSJmvKa2zJgjzrAeE5wKRNEi7qRjpRlQLjpQPid9vxxMalKujQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951478;
+	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
+	bh=e5iDcjPA0enZlHGecS7vGvVH7BaEPcCpZ3D+ECzcS1w=;
+	b=0W7bg0WS69lZsoq/UXS1OP3qn+KIXT0Dt5yyu7xOQmnTSOOsOVP9Z9B8fjmryTDjsUcX
+	 CHl9G3lvCdVn9CtjYOpZHdHPxOZDdBmBOz7ThEEk1kqLSoEWKpKglXx2EtkM3wTMVQo4v
+	 y6iuLGy9dnEH/UfS+966j7qYzbttt37G95qYt1D456PSsCePaBtPfcNh1w5bBL0ufeJuG
+	 uJH8+p87XY4nl3HJCFBH6V2628MnTrC+E93tTmi36KWVr1QIec1ORN9OZwdSC+P61gkGY
+	 dvsn8g1m8BshvCzAhWy0Sio3YFGoeW0DX29MatkTjAdsYx6M6hZMxgdELL9JxgrFUQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B0n1EvBS;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XUlw7DC8;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gve+ZfXQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C23606A31A
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 14:57:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7C23606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1DBA606A31A;
+	Tue, 22 Dec 2026 14:57:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B0n1EvBS;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XUlw7DC8
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMELXox465037
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 14:57:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=TUABZ3zRSgdDxPuzUMqbNdxZ
-	vbwE3oZzk6jiyRcsWo4=; b=B0n1EvBSaVzLB/JORwOQd+DvoXQvi4lvhVLZxxwR
-	u4mYkKhOYQ9UoYwumCGselLpgMijaC/cZ3hWejQHm6vFceeXNCc0P4ttN4hrqaeK
-	Obkf9xIncIIZNmdXaftieHpJI3gagmMqr4SPFU3jQp1Bb0GK81enRXYWoVPIIxkG
-	jNSFR+bCF5UAPkcnAubpZVH6LOnCKFSLgIMfTpOV/H8t4fhqAg5gGmxRqwwYY/x2
-	JOk2HEXT1gIpElvyMLs42OJXLSTg67Unw2QpXLZLIGs3meb6LmU1pO5thAXGXoHn
-	hnRMDz8KXfQ52PKfeQy7NIuhhPLfyLvmOoSSutHT8VGCRg==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqm1thnjn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 14:57:18 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so1738630eec.1
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 06:57:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797951438; x=1798556238; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TUABZ3zRSgdDxPuzUMqbNdxZvbwE3oZzk6jiyRcsWo4=;
-        b=XUlw7DC8nQa8DdVGBGlxCvb0m0dShUQ7U+utoLVjox8vcUkaMtckDlseClhcXoKgEs
-         N13PqEtexxA9jFjx7roHtXAJP49RwRa2SVxV3UDbG8do2sZG+JHIcq6uk3rU3eMzcIeE
-         tSmCyl9cvFfECJT4f+rdsWGBmCp5ZUjomrDD99FmyAK0S3nCtBOxVBinH1YsWdNL56/W
-         z20ByCYE1YYHAcZiaetzmXJHBm60Z90skfJk/HKwWAxLeE8yB3AoTwZ3wQslYg6KU+bd
-         L0ErLmIFenVeYPPUphWNLmuQF0//FETdM4PaJM33ztyHa0WwhxOP5wM7bRnvfYbZjKzr
-         DqrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797951438; x=1798556238;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TUABZ3zRSgdDxPuzUMqbNdxZvbwE3oZzk6jiyRcsWo4=;
-        b=0Tz6eTwyBESr4V7+Ucvx8fPZoO47Xxm/oVmyaxnZ6hzuRTJbuG4+v12HtBLttiy7XD
-         t1RIRhp8DXOcezgIarLPqa0jW0VM1KlGTFNf9pGO8zW8MnFcGBsIRJNT2mb+ta15Hh0M
-         ncvAQsmRbGCmvPnZH/hJVeitZGBHY9MRfgVP0z8tXAN7Zae02tclIcezw755xHAit8lB
-         fyfsopMq2D6goaTmEpLV27QA+wEcKVLGjHZaS3fI/uKcPlx/pKxhM3cYGdvZqj5Xtt5X
-         8Qx9sO+o9p7TxG8ginR3HEoktyiLvAG/TC583FAmjbJiQexq0EH7Jnt/LpmOYcZrvETz
-         iqcg==
-X-Forwarded-Encrypted: i=1; AL+hErE48YyIfYTVQvTYlu20Ca5PNdrGaVf+7qpmtarn6ro9KQyyHYM9kFcFCgNKCdvOD5xqjYlNeArRupiA@vger.kernel.org
-X-Gm-Message-State: AB4q+uFieFFTfAWBo0TSO10ZHaPGc88tQzh5ixf+QnACesbGcPlQZ0Kg
-	w0fMwAUbPO63eY5vfx8wJP6LPkykib2/qpxb04uEUy15xj+HU5AeOMvDWKlRuWTd+lz3bfNkG6R
-	mBij6bHm/UQyObIoOd9ah6684ETK9Pq/DFvy9V9j3nv5iFzrnfIjjOffYYCH+Dcs9
-X-Gm-Gg: AZFdTZdOhOSFMvDcBmJlmmDZXWfyF4hPndx8r3I15ZY4ButiiRleB16q8G4yZUAgP+a
-	hH5z0TjC0lbSzhwxaEYyXgyXV6CEn80zr6mLQgp6O5ept+pP670jpZpnBesoQh6yBtJkpaULzDe
-	o/958IDhI5APJOggDRxOmqKaZV/hrr/dcNTv0x6qIpgDy4dc54fudva5ZGRXRAW0fDS7GdHR4WB
-	gG6Um+mS5Ttd75/NHiQA0Gt+vTmq/2mtgqlyEmCuFIpXZ4G7rNhuQoNcp8NFMbo79MUwX4k83v2
-	rTgRNoiBq2GuSp/zGFmBzNr9w6tzsEKmDODpnPaTqL748LM0fzptiwNfX9PtcjfqJ/ODNaxUpmq
-	0doD8I+sjNyILd7mDE0PjcHBAHPtpkNHuNO7R2KVMlH/qUlN++1TMCiT9MrPuX6SSLRcNIqznPS
-	VkG88apDgjUMo7U/jZ99xQw5gKqA==
-X-Received: by 2002:a05:7301:4195:b0:386:c3c2:a37b with SMTP id 5a478bee46e88-38b1487af36mr3575042eec.4.1797951438237;
-        Tue, 22 Dec 2026 06:57:18 -0800 (PST)
-X-Received: by 2002:a05:7301:4195:b0:386:c3c2:a37b with SMTP id 5a478bee46e88-38b1487af36mr3575002eec.4.1797951437554;
-        Tue, 22 Dec 2026 06:57:17 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm35691851eec.19.2026.12.22.06.57.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 06:57:17 -0800 (PST)
-Date: Tue, 22 Dec 2026 22:57:11 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Tyler Baker <tyler.baker@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Deepti Jaggi <deepti.jaggi@oss.qualcomm.com>,
-        Bartosz Golaszewski <brgl@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: nord: add the missing CRYPTO0 stream ID
-Message-ID: <ayqPxxov8N6Kxfkx@QCOM-aGQu4IUr3Y>
-References: <179774152738.10793.9216951725057115256@oss.qualcomm.com>
- <ayjQXbWGSF0i1vPW@QCOM-aGQu4IUr3Y>
- <179786915085.75427.12696942905916941345@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gve+ZfXQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A9EC1F000DA;
+	Tue, 22 Dec 2026 14:57:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797951477;
+	bh=e5iDcjPA0enZlHGecS7vGvVH7BaEPcCpZ3D+ECzcS1w=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=gve+ZfXQUKoKZ+N1ah0s28LlCcodT+xh1vtjXGR08ubAbzGeI/44aAo8nuCng7KXc
+	 UbwT2XJvWBHtM1vgdO/qg/j5765OoLu6SS7kI8KDlNEssT3Yajf1XhoTp0bz5xrnXs
+	 0hkk2qYtp1xYF48ssPvkvl7ji2P/sN/UEm6zy/IiOR8YKpPCSMEbNC9xexJc1cAEj6
+	 LGvoO4ZzQEP6Y6UfK/TmKgTcKwsB7z9sN4qA/IAt3XG2mpkpZ4A4pmh5ZNDDE8+q/f
+	 0Y5YWzKlznmDeaYztcct8woL69ONT5WCLvo6IrO26X8cHq1EwAjOAZL01lLxnxjhAP
+	 a6ixgj7qOYsTA==
+Date: Tue, 22 Dec 2026 08:57:54 -0600
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -127,56 +51,73 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179786915085.75427.12696942905916941345@oss.qualcomm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA0MyBTYWx0ZWRfX4jsqUyjSc1yW
- g9/c//AMGyrjdjgKBYGw7kTJuISmwSjLZu0tKxgAbY3DguIl/C7jLwUMZZmOyv+w2HmvzFSao5a
- NgTn3quBasWj3JbnaBLHqpx7yK3SaMU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA0MyBTYWx0ZWRfX3mq5edwfAVPJ
- 7hIIZFHJV/M5peJSrd3eB34U1Fe8nlQsZMsGhlMeFhrwASAONSDzlZxehSaevo0KyRq0eD8x+X6
- ood9kkjq365U4pHoJU271FADu/lBNb35LGjx18oDe8QfY6pNNsAqTWqM42xfUpCQ1WhDmuhqkZ6
- SDRa0XERtIvdVVGOxY9ULvSzqO2K+IOmAiyCCe3XID1xle5kGdU50dVfThLoyOoLqX/jH6/fhxT
- 4p6SrpdShDGu3hmZHmUe+nKu+/CEuvNSBZDOsOFg9HLn/qC/d9+KwVe6zqcpr/f1bv3WGAyKjwy
- ndeS9fj+3WWnXS8CThF0O0xWY5bdHopmmg30lYu3r9HeLSq6ITvFksXLxPf3nIpImEQPLVy+IKC
- Io88qT13hwVwZlEFAorhlWCgRzJXTxAVaSnaMg8rpcpvYWo3pz6IZ4K5iD66IIU/HHoAxiIA6jx
- 1s/xHGhWr6Tg4pgjoWg==
-X-Authority-Analysis: v=2.4 cv=FpuQbGrq c=1 sm=1 tr=0 ts=6b2a8fce cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=ILBOBYowt44dhA-w9AsA:9 a=CjuIK1q_8ugA:10
- a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-GUID: Tn1s8LOCVwB6NfD8Mzu81YH3xdtOoyok
-X-Proofpoint-ORIG-GUID: Tn1s8LOCVwB6NfD8Mzu81YH3xdtOoyok
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_04,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 bulkscore=0 adultscore=0 malwarescore=0
- spamscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612220043
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: linux@armlinux.org.uk, horms@kernel.org, pabeni@redhat.com, 
+ mail@tioan.org, netdev@vger.kernel.org, davem@davemloft.net, 
+ krzk+dt@kernel.org, andrew@lunn.ch, ming.xu@motor-comm.com, 
+ sijia.huang@gl-inet.com, wei.zhang@gl-inet.com, mmyangfl@gmail.com, 
+ devicetree@vger.kernel.org, conor+dt@kernel.org, olteanv@gmail.com, 
+ edumazet@google.com, david.laight.linux@gmail.com, willemb@google.com, 
+ xiaolin.xu@motor-comm.com, linux-kernel@vger.kernel.org, 
+ jianmin.wang@motor-comm.com, kuba@kernel.org
+To: Kyle Switch <kyle.switch@motor-comm.com>
+In-Reply-To: <20261222071251.3430711-4-kyle.switch@motor-comm.com>
+References: <20261222071251.3430711-1-kyle.switch@motor-comm.com>
+ <20261222071251.3430711-4-kyle.switch@motor-comm.com>
+Message-Id: <179795139914.22312.10468827932307138781.robh@kernel.org>
+Subject: Re: [PATCH v20 net-next 3/5] dt-bindings: net: dsa: motorcomm:
+ merge yt9224 into yt921x schema
 
-On Mon, Dec 21, 2026 at 04:05:50PM -0000, Tyler Baker wrote:
-> On Sun, Dec 21, 2026 at 03:08:13PM +0800, Shawn Guo wrote:
-> > What is the setup this reset is seen? I would like to reproduce it.
+
+On Tue, 22 Dec 2026 15:12:49 +0800, Kyle Switch wrote:
+> The Motorcomm YT9224 is a member of the YT922x Ethernet switch family,
+> and its devicetree binding is structurally identical to the existing
+> YT921x binding: both describe a DSA switch with internal PHYs on an
+> internal MDIO bus, an optional external MDIO bus, and ethernet-ports
+> with the same required properties.
 > 
-> Nord Ride embedded on next-20261218, with both meta-qcom and meta_9_4
-> firmware. Enable crypto and cryptobam in the board dts, build QCE as a
-> module and reload it with the algorithms registered:
+> Merge the YT9224 binding into motorcomm,yt921x.yaml to avoid duplicated
+> schema boilerplate:
 > 
->   rmmod qcrypto
->   modprobe qcrypto do_register_algos=1
+> - Extend the compatible enum with "motorcomm,yt9224".
+> - Update the title and description to cover both the YT921x and YT922x
+>   families, including the YT9224 port layout (4 internal 2.5GbE PHYs on
+>   Port 4-7 and 2 SerDes ports on Port 0 and 8).
+> - Keep the YT9224 example as a second example in the merged schema.
 > 
-> The self-tests push the first request through the engine and the board
-> resets right there. With 0x1681 added they pass.
+> Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
+> ---
+>  .../bindings/net/dsa/motorcomm,yt921x.yaml    | 116 ++++++++++++++++--
+>  1 file changed, 107 insertions(+), 9 deletions(-)
+> 
 
-Thanks Tyler! I can reproduce the reset and the change fixes it.
+My bot found errors running 'make dt_binding_check' on your patch:
 
-Tested-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+yamllint warnings/errors:
+./Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml:288:7: [error] no new line character at the end of file (new-line-at-end-of-file)
 
-As it fixes a hard reset issue, we may want to have Cc stable tag.
+dtschema/dtc warnings/errors:
+Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.example.dts:175.36-177.23: ERROR (duplicate_label): /example-1/mdio/switch@1d/mdio/phy@4: Duplicate label 'sw_phy4' on /example-1/mdio/switch@1d/mdio/phy@4 and /example-0/mdio/switch@1d/mdio/phy@4
+ERROR: Input tree has errors, aborting (use -f to force output)
+make[2]: *** [scripts/Makefile.dtbs:138: Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.example.dtb] Error 2
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [/builds/robherring/linux-dt-review/Makefile:1711: dt_binding_check] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
 
-Shawn
+doc reference errors (make refcheckdocs):
+
+See https://patchwork.kernel.org/project/devicetree/patch/20261222071251.3430711-4-kyle.switch@motor-comm.com
+
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
+
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
+
+pip3 install dtschema --upgrade
+
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
+
