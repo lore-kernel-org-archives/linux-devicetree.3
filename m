@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938936;
-	b=wMEi5V36XoKWl7ZpOrUbNcA4t8y0PbZ1cSlkznS5iay7AmUiOaFfaAKH7YHMaM6tLh+3
-	 du9cYcef4WBTc4yBPABYtUb3p031KyYCDuBaXfzugUSJErvTSKvC9Nnr6s/AID8FcGOGd
-	 Za8WK1REdE7+TYmsYkX5pbHOugJuxQDe4xjCHmJcNWho31LTnBEmRiUrJG56mp9OxN8Fl
-	 pPMErRLE6igMk2Ra6UrN0Uwn1v6ydYnv/lE0zHYJs97ZK7JnfuE1fh4slByTpygI0Sqng
-	 aODF4q1jP78GbO6jjmcgzQ6Uaq7WQiAXU7LJHCWgXdlM+cTydS9oTYtONzjdRVGeeLg==
+	t=1797938937;
+	b=Bw6cwNIc0cyyBNYOanAR8TaWn9/oQTgqG9dyJt7N5mOlBLH9xWdgvVte12+ZpJcCAYGE
+	 R7EzOjFYzJRn1FlMZvgUQTReLUDbJnqvijxLVrtXWdyN2SEdacHVKqMubVIckpO7jtIx/
+	 B2V51RHznQ4iGeqwWphtl+Hv5ilAOgCrkILAUenduhHTL+VBuhiJsFtq1YSFa8E3+abND
+	 qUqJ2PqUExzoj2EssMLD8KoNjaY+OUUBR+w7y3kYPZ5Tje5uLXP4S9rzlLbx1AodycUT1
+	 ys+6agooL7jir2lQ5rCcy/4e2sVogZexy2L5EZSlUh74XCwS8ckdHbX5wlh7lC30NOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938937;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=T1Rqaprts2gCAJuqOV/kwPUbmvGE1c6fl8dRlRHf1ok=;
-	b=CRwJ3VKBFsFMVu4bJttQ+dlDp2JLaG318ATmMREl04uRXlhcqTmCGkL+rNdsXig2bRJ6
-	 OWulCFI+FjQJ9MpwyArhnTZl+iGI0xbLTskpp0LsPSjFcHbjUMsJdK6b7T81MBHRT5ghd
-	 cdd/eP/gNfrm3pGwWb3r4zrJMNlO6+a6N/8/2Gg73GNBf5frVFXUT6CNhQhFI5YoPEmGt
-	 qHJOTq2hf8XsMa2YqIBWSxK3N+P3SL5acC50lBV9S4IGvFyNfXKJ9lVHEgIrVqtIgvnq1
-	 O95crUK1bFKr3sXmPjeNqdTw1Hdka6Pbvtl8goZgEQjh2J2BnNYpxTHu0Z2+Orf79Iw==
+	bh=8xephTE21gO6SSsgPtHn0eC15lObiaqc5bnOkRQxeyM=;
+	b=1yfqtWpbDNi9OiYxTysrqRSWzo+mRi33TO+8Aj5tr4hItQ1456osj+DpZqBjfwYWIa28
+	 LPdG27YlhjHXgW3bImsakQDml7BEPcoFzFfyCftprYbMk/H6VfFmQjRWeyuSnvNztzNnZ
+	 Vwn4eoHAjvuSA3cMfhBoxyhFpK2fj/zrPJyK4WcIOHiGBefrX/beAWor+v7TmF7dUdFVU
+	 mhCmA4xV/LQQYBRlWQuYuQF202JNge4cjbOnKytx9mEmd2YyV8qZeNjFDeGqeK/CVpCc6
+	 fpmeezfjIVu+HAUNVdvbGcHGKsw+J3PESB5zxQcim1umeHjXnoYR8Dz/SzyQpdBBAgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qi9Tdlxm;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAj06lrz;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89559606A698
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 11:28:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89559606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4893C606A6B3
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 11:28:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4893C606A6B3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qi9Tdlxm
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so5664775e9.2
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 03:28:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAj06lrz
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso617316f8f.1
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 03:28:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797938935; x=1798543735; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797938936; x=1798543736; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=T1Rqaprts2gCAJuqOV/kwPUbmvGE1c6fl8dRlRHf1ok=;
-        b=qi9TdlxmF5QGExD3gEshAh3balIPppahiApwVTOHVIZa3ejWMvs08OBB2BbQVymeet
-         afLSJw2Ggh3D91wTHWJQOZKqfLbQzBn+BeKRSsKp6UupMXL/X9lg4/3eiTrJfu/MfKJ+
-         O3fBQpooLe8Os6EL7jLRoOakxxUUj7yn0j7zhI9xTVCbULoqq3s3yCLK+lgW2Tlv0w7v
-         OxCKCfHD342NcK8ffPOp2m4EO1zMG2vZ48WS/uhppNBlLEj6BkBbjo05B4Bmgv+ipiJj
-         8STpRWai/1i/hC2PC0bSVloOuKu/xxljPtp/zXKADUkO+xAQf642pPkY/s/YKpEQRyYk
-         9p/A==
+        bh=8xephTE21gO6SSsgPtHn0eC15lObiaqc5bnOkRQxeyM=;
+        b=yAj06lrzRkdqbyzpX46ptcrYLbsb+AyDjVnLy/kXJ0AgNRhEpAnZ986h7Lv6RVbDn0
+         b4rV3n5QAWOjtwsvO7LdkFArf1YXkREke3kkLwmIWjRqwFjm5dsuyPZlL6ugRM2hixov
+         kyRa4jJMmePVH7iMGy0BHUO5OgiryXgUxbM+L1ZLqzD8bKuBzShrSVDZUzXJuG+RASeU
+         HCpXxoLFABs8sBfosLWhzuWAlSSteq9xKZtuz0qu1WT3zkKGjpA54I1fA05CuXEuqgRc
+         qbfwPxNnGBqTEvovxoWGXedqGJDMChh+B2YfrjFGTkSZT+60aMerENQa5kKR9imMWIu+
+         TLfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797938935; x=1798543735;
+        d=1e100.net; s=20260707; t=1797938936; x=1798543736;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=T1Rqaprts2gCAJuqOV/kwPUbmvGE1c6fl8dRlRHf1ok=;
-        b=wJGuxk5PkX9dXA8vWcf0AAWbJgdyHMVRVI05NKrl/b6wFOd7EwZ1A12WpiP3N8vfgF
-         JyfNqVuhdrMKcECtVRMYpf4FIRzLVP3dKE/tUBlquWpnOoEktI7ecsGni8EAjcnnZzBt
-         Cdz4/rt46iR5gIWiTnKpR/QbowtmyWjs8WAteCFREh+Ibm9MOPrEBFH0pmxxAP5u+K0h
-         xhFdKpHBgv2mBnPS1J289gUWVySayfnCj7EdabNjPHGOYtEWWZrZNx3ftyM/P/uf0W3B
-         mafU9v6Kqcblg0Kb9h5gK+LZ9p8KT0oyuJnoK12fwKhjwtj45Zz/ypfSyCsHSon1hrwm
-         13cw==
-X-Forwarded-Encrypted: i=1; AL+hErGuXSy1nBPnxIw+rXkQDc4hSi+8rcC/0QUtNa7MpRo4iZs3C8EwnCzq8DFj6eKh5ZMtLiG8Fv9su2K+@vger.kernel.org
-X-Gm-Message-State: AB4q+uHR6xTpEA+Dn4pqp6i5nZ322QRV+F5I79Ikv+P+C8bzldkGRaXP
-	DAkM2jvpk2GnIp48mQFd/ES+fE+A93fL7JODJc17Pp7pPboweKWIHmeq
-X-Gm-Gg: AZFdTZf0uLRGdWYfNXcRyKUxvvOUPSC+JmmLzuiUFU6GZg7LIR53dCx7aQOXeZlsJBG
-	8SJOPKu4cXOv6I4+Y4M5tpw59XSI+jBNaJrQiFAq6vFjXilHorH+HuBSG4f2AQFn/VN8Wdtf4TD
-	TLFdhK7vJrcdlil+UzDC5DeOyojvD3egHwZvP1fjmv1tryj9l/SIkrW8YAZPF28MAoWqx4VUEiM
-	KmQf1QmPe/t4A5ow0TUMpZwv1VHBYxv+dwzJYowTowW9kQR4pNbLSPFsQ+7veWwomdT5G6Wz4f1
-	n2GiqJTNktJSentzaqvIT0FQ3k9w2bbO4zuyFxGbTsaAiCJSiMRfe5zje2Y3vJn2oRsa1HtetoB
-	leH5bKrTj5ntqScMKQNb3Wd0Xsyy9rCuM7AVq+D6EtTgtMc5P2FuRCK/8d0/0c7+Nn67wmAMVvL
-	y5SoxFIFPYf8bTkFEyga+P6GAICD5ikB/Cv1cHHquQOhZEXGDsgWwoBPKrNb8+ptBgHPVCW4iaB
-	kP+m1Y/yCRm+ufQufCzFO5MDIuDaaAtNvN8BbasaAuMi7+yUjyEQ7i3y/IFa9PhS4sq1AdT2an0
-	PyvoNrNzgqWs+/mt9kKe9FV/JtdjhHHVbE1YsIsOvbuXg2nfIAO1Za9AHTptT7p/Fh1duok2lsL
-	4XsJyuSOS1Xkj
-X-Received: by 2002:a05:600d:1a:b0:4bd:c6db:18a5 with SMTP id 5b1f17b1804b1-4bdcf80d1a5mr28232835e9.0.1797938934927;
-        Tue, 22 Dec 2026 03:28:54 -0800 (PST)
+        bh=8xephTE21gO6SSsgPtHn0eC15lObiaqc5bnOkRQxeyM=;
+        b=xi/A/+7J3w2n13kcJG13kTL8qRgEAgaEHEWNhYjJNtckDJeW7jKBY72geqEulmcGTI
+         kJ+rH0H9dCMBmq7qa71jVH5vyhWucoddGJvMm8SE6AocyQRpDo4GdIAUBhcTAGiAw27i
+         005JQ6USm8CjveUS+84EUdKS6b5TgOMsLXSJsUlZaGM12+JDuRKDu/l36nV36R4lVVDq
+         WQceOWajDT6zSw9WtnSLuaJMa/ZWrLyarQRelTeq7wViMhNCctCqN0Ca/QaFRCjfcHVI
+         0xyVkE7lk6jUCJfo5iF3KFl/AdgHo9aQ4VkR0Rtzca8zjBqDl8FPHk5YzlSrDtFzKGa7
+         aigQ==
+X-Forwarded-Encrypted: i=1; AL+hErEQECRv7j+B5MmUfNVafZMOMh835wbCT2+8qdtU7IbILEntWwwMNVIZ9in6D2bE4K/rt0Yb+uDtBS1S@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2Zqb3szUN/s3gZECYyjh0sWJOAjgxgqSCJ+RLvzlYMqVqj8ol
+	3pLBsTfDXKk/rUPrGFQO3ba+nD7qwFfBD3orRHQlwZJ2eWW9oNsB/ysr
+X-Gm-Gg: AZFdTZcv1K0l/QlByKERIZVHkcSWhNSvUw+gzUcHN4Bfv2j3ZXlO5Amam0OZvDOm0ft
+	gVqht+CNiD+f3EmMqeEsLUbKhXiUXE+ZAUkssQkds4oAkQiP6BZcQhAhC+08Ov1aGf16pCs4k6v
+	CnazG2Vheuc4/yCw3X5PlrxKukIFHtoj35iyETDXzmeP3iW56AKwi3anGIY1ZInTtNeTWCTqEyV
+	50dVvuUl6iSHcEdId0+crosrHMMJBYoUndVpnbmgdTG9YO1thzcxRdSn36PhWE9mKNrlEflbzEB
+	O6Ze+Mo52TtEiNERcFLNw1qapOZiNZMmQGBrzrEfetx/gd0yDSO/TE+oJBnJozbQGG2hCAKmSPR
+	ACTqrPPdMNNS8rL+dCER1ezz3H2JQc+6D0l50tv4MBXGzvzjwkQX5z5qjD2D2+OfsBWJ1j2cDsX
+	7sxkvBLdeTrFvea43aVT7cnG+YECp8/j0f5N2pG+Ix0OaNOgAVlU+d3l4IpGNbkkGxGrAF8+Pdv
+	0lxKKXV8VbHZm7XRwuEuTPG2IoQPlZtlzFpjvZ1kVlCWABcca/lLmWIYtwV62t2hHOmnQR02uNw
+	PMsTqmuWhf9nmb41FztGVcrCTML6Z0KsE7r6DL/r9xxw7yRQqhMfq509MPq5tIO0zTOjK4iIfOT
+	CcAfQ6uI18cOq
+X-Received: by 2002:a05:6000:22c4:b0:48d:ba3b:af36 with SMTP id ffacd0b85a97d-4f00deeee64mr3233101f8f.37.1797938935650;
+        Tue, 22 Dec 2026 03:28:55 -0800 (PST)
 Received: from [127.0.1.1] ([2a00:23c4:a702:d301:7ddb:5f94:bbb8:c0d2])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee141a31dsm23625352f8f.29.2026.12.22.03.28.54
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee141a31dsm23625352f8f.29.2026.12.22.03.28.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 03:28:54 -0800 (PST)
+        Tue, 22 Dec 2026 03:28:55 -0800 (PST)
 From: Biju Das <biju.das.au@gmail.com>
-Date: Tue, 22 Dec 2026 11:28:53 +0000
-Subject: [PATCH 3/6] pinctrl: renesas: rzg2l: Add XSPI POC support for
- RZ/G3L
+Date: Tue, 22 Dec 2026 11:28:54 +0000
+Subject: [PATCH 4/6] pinctrl: renesas: rzg2l: Add XSPI output enable
+ control for RZ/G3L
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-xspi_rzg3l-v1-3-0dce0df2eb7d@bp.renesas.com>
+Message-Id: <20261222-xspi_rzg3l-v1-4-0dce0df2eb7d@bp.renesas.com>
 References: <20261222-xspi_rzg3l-v1-0-0dce0df2eb7d@bp.renesas.com>
 In-Reply-To: <20261222-xspi_rzg3l-v1-0-0dce0df2eb7d@bp.renesas.com>
 To: Krzysztof Kozlowski <krzk@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -110,132 +110,294 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
  linux-gpio@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797938932; l=4553;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797938932; l=11469;
  i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=od2wsTt1aTFeNatJ+Qg4pnp9gsbzzNUXbao32wVIyYs=;
- b=YdfMl/kOGCVcDO6LC/oHzhDCYgHtrP7Cv+1pmvB4rnN+drgHVI0C1h9mIV6DoRkSCIYUpwkn7
- DkjMYMlvcJIBH9BlT5WdGsJFNoMVfFRtNzOjv+tzxdmKXUGgIQ9CFGA
+ bh=I+KdQCyGf6gwG1s8Wxaf0ZQ2bfMwcIza99iyzvfGRAI=;
+ b=jhBaDEUK3IfFQ/FszJXoiTMMW7UbuC2xBlSTrAeZdNIEGlvHUAbUC9G35w1w+KSjV5gvbhb/5
+ E/i9qzHHP6LDEdPHWHRQWaFbZPV7jgdh6WaX4EJLMysD/vBQBNo7xHG
 X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
  pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
 
 From: Biju Das <biju.das.jz@bp.renesas.com>
 
-The RZ/G3L XSPI interface pins (PL and PM) have a dedicated I/O
-voltage domain selected through the XSPI_POC register
-(offset 0x300c). It supports 1.8V, 2.5V and 3.3V.
+On RZ/G3L the XSPI pins do not use the common OEN register bit mapping.
+Their output Hi-Z state is controlled by the SORST_N bit (bit 0) of the
+XSPI_OEN register (offset 0x3020). Setting the bit unlocks the output.
 
-PL and PM were previously handled as a software power source switch
-(PIN_CFG_SOFT_PS). Switch them to the XSPI_POC register for XSPI
-function.
+The signals are on pins in P7, P8, PG, PK, PL and PM, and XSPI_OEN
+applies only while an xSPI function is selected on the pin. Check PMC
+and PFC before accessing it, and ignore output enable writes for those
+pins otherwise. SORST_N is shared by all of these pins.
+
+Convert P7, P8 and PK to variable pin configurations so that
+PIN_CFG_OEN can be set per pin, and save and restore XSPI_OEN across
+suspend/resume.
 
 Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 ---
- drivers/pinctrl/renesas/pinctrl-rzg2l.c | 25 +++++++++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
+ drivers/pinctrl/renesas/pinctrl-rzg2l.c | 147 ++++++++++++++++++++++++++++++--
+ 1 file changed, 139 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/pinctrl/renesas/pinctrl-rzg2l.c b/drivers/pinctrl/renesas/pinctrl-rzg2l.c
-index e7369527f995..aa78de7b1a09 100644
+index aa78de7b1a09..e7f42e1b4626 100644
 --- a/drivers/pinctrl/renesas/pinctrl-rzg2l.c
 +++ b/drivers/pinctrl/renesas/pinctrl-rzg2l.c
-@@ -71,6 +71,7 @@
- #define PIN_CFG_WDTOVF_N_POC		BIT(21) /* known on RZ/G3L only */
- #define PIN_CFG_IO_VMC_SD2		BIT(22) /* known on RZ/G3L only */
- #define PIN_CFG_IO_VMC_I3C		BIT(23)
-+#define PIN_CFG_IO_VMC_XSPI		BIT(24) /* known on RZ/G3L only */
+@@ -184,6 +184,8 @@
+ #define SD_CH(off, ch)		((off) + (ch) * 4)
+ #define ETH_POC(off, ch)	((off) + (ch) * 4)
  
- #define RZG2L_SINGLE_PIN		BIT_ULL(63)	/* Dedicated pin */
- #define RZG2L_VARIABLE_CFG		BIT_ULL(62)	/* Variable cfg for port pins */
-@@ -258,6 +259,7 @@ static const struct pin_config_item renesas_rzv2h_conf_items[] = {
-  * @qspi: QSPI register offset
++#define XSPI_OEN_SORST_N	BIT(0)  /* 1: Unlock XSPI output Hi-Z control */
++
+ #define PVDD_MASK		0x3
+ 
+ #define PWPR_B0WI		BIT(7)	/* Bit Write Disable */
+@@ -260,6 +262,7 @@ static const struct pin_config_item renesas_rzv2h_conf_items[] = {
   * @other_poc: OTHER_POC register offset
   * @i3c_set: I3C_SET register offset
-+ * @xspi_poc: XSPI_POC register offset
+  * @xspi_poc: XSPI_POC register offset
++ * @xspi_oen: XSPI_OEN register offset
   */
  struct rzg2l_register_offsets {
  	u16 pwpr;
-@@ -268,6 +270,7 @@ struct rzg2l_register_offsets {
- 	u16 qspi;
+@@ -271,6 +274,7 @@ struct rzg2l_register_offsets {
  	u16 other_poc;
  	u16 i3c_set;
-+	u16 xspi_poc;
+ 	u16 xspi_poc;
++	u16 xspi_oen;
  };
  
  /**
-@@ -395,6 +398,7 @@ struct rzg2l_pinctrl_pin_settings {
-  * @other_poc: OTHER_POC register cache
+@@ -399,6 +403,7 @@ struct rzg2l_pinctrl_pin_settings {
   * @qspi: QSPI registers cache
   * @i3c_set: I3C_SET register cache
-+ * @xspi_poc: XSPI_POC register cache
+  * @xspi_poc: XSPI_POC register cache
++ * @xspi_oen: XSPI_OEN register cache
   */
  struct rzg2l_pinctrl_reg_cache {
  	u8	*p;
-@@ -415,6 +419,7 @@ struct rzg2l_pinctrl_reg_cache {
- 	u8	other_poc;
+@@ -420,6 +425,7 @@ struct rzg2l_pinctrl_reg_cache {
  	u8	qspi;
  	u8	i3c_set;
-+	u8	xspi_poc;
+ 	u8	xspi_poc;
++	u8	xspi_oen;
  };
  
  struct rzg2l_pinctrl {
-@@ -487,6 +492,11 @@ static const struct rzg2l_pinctrl_ps_desc available_ps[] = {
- 	RZG2L_PINCTRL_PS_DESC(1800, 1, PIN_CFG_IO_VMC_QSPI, RZG2L_IOLH_IDX_1V8),
- 	RZG2L_PINCTRL_PS_DESC(3300, 0, PIN_CFG_IO_VMC_QSPI, RZG2L_IOLH_IDX_3V3),
+@@ -559,6 +565,26 @@ static u64 rzg2l_pinctrl_get_variable_pin_cfg(struct rzg2l_pinctrl *pctrl,
+ }
  
-+	/* XSPI I/O voltage domains, must precede the POC domains it overrides */
-+	RZG2L_PINCTRL_PS_DESC(1800, 1, PIN_CFG_IO_VMC_XSPI, RZG2L_IOLH_IDX_1V8),
-+	RZG2L_PINCTRL_PS_DESC(2500, 2, PIN_CFG_IO_VMC_XSPI, RZG2L_IOLH_IDX_2V5),
-+	RZG2L_PINCTRL_PS_DESC(3300, 0, PIN_CFG_IO_VMC_XSPI, RZG2L_IOLH_IDX_3V3),
+ static const u64 r9a08g046_variable_pin_cfg[] = {
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_P7, 0, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO)),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_P7, 1, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO)),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_P7, 2, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO)),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_P7, 3, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO)),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_P7, 4, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO) |
++				    PIN_CFG_OEN),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_P7, 5, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO) |
++				    PIN_CFG_OEN),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_P7, 6, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO)),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_P7, 7, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO)),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_P8, 0, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO) |
++				    PIN_CFG_OEN),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_P8, 1, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO)),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_P8, 2, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO) |
++				    PIN_CFG_OEN),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_P8, 3, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO) |
++				    PIN_CFG_OEN),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_P8, 4, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO)),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_P8, 5, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO) |
++				    PIN_CFG_OEN),
+ 	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PA, 0, RZG3L_MPXED_ETH_PIN_FUNCS(ETH0) | PIN_CFG_IEN),
+ 	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PA, 1, RZG3L_MPXED_ETH_PIN_FUNCS(ETH0)),
+ 	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PA, 2, RZG3L_MPXED_ETH_PIN_FUNCS(ETH0)),
+@@ -604,7 +630,8 @@ static const u64 r9a08g046_variable_pin_cfg[] = {
+ 	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PG, 5, RZG2L_MPXED_COMMON_PIN_FUNCS(B) |
+ 				    PIN_CFG_IEN | PIN_CFG_IO_VMC_SD1),
+ 	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PG, 6, RZG3L_MPXED_PIN_FUNCS_POC(B, ISO)),
+-	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PG, 7, RZG3L_MPXED_PIN_FUNCS_POC(B, ISO)),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PG, 7, RZG3L_MPXED_PIN_FUNCS_POC(B, ISO) |
++				    PIN_CFG_OEN),
+ 	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PH, 0, RZG2L_MPXED_COMMON_PIN_FUNCS(B) |
+ 				    PIN_CFG_IO_VMC_SD2),
+ 	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PH, 1, RZG2L_MPXED_COMMON_PIN_FUNCS(B) |
+@@ -622,6 +649,11 @@ static const u64 r9a08g046_variable_pin_cfg[] = {
+ 	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PJ, 2, RZG3L_MPXED_PIN_FUNCS(A)),
+ 	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PJ, 3, RZG3L_MPXED_PIN_FUNCS(A)),
+ 	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PJ, 4, RZG3L_MPXED_PIN_FUNCS(A)),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PK, 0, RZG3L_MPXED_PIN_FUNCS_POC(B, ISO)),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PK, 1, RZG3L_MPXED_PIN_FUNCS_POC(B, ISO)),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PK, 2, RZG3L_MPXED_PIN_FUNCS_POC(B, ISO)),
++	RZG2L_VARIABLE_PIN_CFG_PACK(RZG3L_PK, 3, RZG3L_MPXED_PIN_FUNCS_POC(B, ISO) |
++				    PIN_CFG_OEN),
+ };
+ 
+ static const u64 r9a09g047_variable_pin_cfg[] = {
+@@ -1406,10 +1438,84 @@ static int rzg2l_pin_to_oen_bit(struct rzg2l_pinctrl *pctrl, unsigned int _pin)
+ 	return -EINVAL;
+ }
+ 
++#define RZG3L_XSPI_OEN_PIN_MASK		GENMASK(31, 24)
++#define RZG3L_XSPI_OEN_PORT_MASK	GENMASK(23, 19)
++#define RZG3L_XSPI_OEN_PFC_MASK		GENMASK(15, 0)
++#define RZG3L_XSPI_OEN_DATA(port, pins, pfc) \
++	(FIELD_PREP_CONST(RZG3L_XSPI_OEN_PIN_MASK, (pins)) | \
++	 FIELD_PREP_CONST(RZG3L_XSPI_OEN_PORT_MASK, (port)) | \
++	 FIELD_PREP_CONST(RZG3L_XSPI_OEN_PFC_MASK, (pfc)))
 +
- 	/* AWO I/O voltage domains */
- 	RZG2L_PINCTRL_PS_DESC(1800, 1, PIN_CFG_PVDD1833_OTH_AWO_POC,
- 			      RZG2L_IOLH_IDX_1V8),
-@@ -1194,6 +1204,10 @@ static int rzg2l_caps_to_pwr_reg(const struct rzg2l_register_offsets *regs,
- 		*offset = regs->qspi;
- 		return 0;
- 	}
-+	if (caps & PIN_CFG_IO_VMC_XSPI) {
-+		*offset = regs->xspi_poc;
++/*
++ * XSPI Hi-Z (XSPI_OEN) control applies only when one of the functions in the
++ * PFC bitmask is selected on the pins in the pin bitmask.
++ */
++static const u32 rzg3l_xspi_oen_data[] = {
++	RZG3L_XSPI_OEN_DATA(RZG3L_P7, BIT(4), BIT(10)),
++	RZG3L_XSPI_OEN_DATA(RZG3L_P7, BIT(5), BIT(8) | BIT(9)),
++	RZG3L_XSPI_OEN_DATA(RZG3L_P8, BIT(0), BIT(9) | BIT(10)),
++	RZG3L_XSPI_OEN_DATA(RZG3L_P8, BIT(2), BIT(9)),
++	RZG3L_XSPI_OEN_DATA(RZG3L_P8, BIT(3) | BIT(5), BIT(7)),
++	RZG3L_XSPI_OEN_DATA(RZG3L_PG, BIT(7), BIT(2) | BIT(9)),
++	RZG3L_XSPI_OEN_DATA(RZG3L_PK, BIT(3), BIT(9) | BIT(10)),
++	RZG3L_XSPI_OEN_DATA(RZG3L_PL, BIT(0) | BIT(1) | BIT(3) | BIT(4), BIT(0)),
++	RZG3L_XSPI_OEN_DATA(RZG3L_PL, BIT(2), BIT(0) | BIT(8) | BIT(9)),
++	RZG3L_XSPI_OEN_DATA(RZG3L_PM, GENMASK(7, 0), BIT(0)),
++};
++
++#define RZG3L_XSPI_OEN_NOT_XSPI_PIN	0
++#define RZG3L_XSPI_OEN_FUNC_SELECTED	1
++#define RZG3L_XSPI_OEN_FUNC_UNSELECTED	2
++
++/*
++ * Check if the pin has OEN controlled by XSPI_OEN and, if so, whether one of
++ * its XSPI functions is currently selected.
++ */
++static int rzg3l_xspi_oen_status(struct rzg2l_pinctrl *pctrl, unsigned int _pin)
++{
++	u8 port = RZG2L_PIN_ID_TO_PORT(_pin);
++	u8 pin = RZG2L_PIN_ID_TO_PIN(_pin);
++	u64 *pin_data = pctrl->desc.pins[_pin].drv_data;
++	unsigned int i;
++
++	if (!pctrl->data->hwcfg->regs.xspi_oen)
++		return RZG3L_XSPI_OEN_NOT_XSPI_PIN;
++
++	for (i = 0; i < ARRAY_SIZE(rzg3l_xspi_oen_data); i++) {
++		u32 data = rzg3l_xspi_oen_data[i];
++		u32 off, pfc, func;
++
++		if (FIELD_GET(RZG3L_XSPI_OEN_PORT_MASK, data) != port ||
++		    !(FIELD_GET(RZG3L_XSPI_OEN_PIN_MASK, data) & BIT(pin)))
++			continue;
++
++		off = RZG2L_PIN_CFG_TO_PORT_OFFSET(*pin_data);
++		if (!(readb(pctrl->base + PMC(off)) & BIT(pin)))
++			return RZG3L_XSPI_OEN_FUNC_UNSELECTED;
++
++		pfc = readl(pctrl->base + PFC(off));
++		func = (pfc >> (pin * 4)) & PFC_MASK;
++		if (FIELD_GET(RZG3L_XSPI_OEN_PFC_MASK, data) & BIT(func))
++			return RZG3L_XSPI_OEN_FUNC_SELECTED;
++
++		return RZG3L_XSPI_OEN_FUNC_UNSELECTED;
++	}
++
++	return RZG3L_XSPI_OEN_NOT_XSPI_PIN;
++}
++
+ static int rzg2l_read_oen(struct rzg2l_pinctrl *pctrl, unsigned int _pin)
+ {
+ 	int bit;
+ 
++	switch (rzg3l_xspi_oen_status(pctrl, _pin)) {
++	case RZG3L_XSPI_OEN_FUNC_SELECTED:
++		return !!(readb(pctrl->base + pctrl->data->hwcfg->regs.xspi_oen) &
++			  XSPI_OEN_SORST_N);
++	case RZG3L_XSPI_OEN_FUNC_UNSELECTED:
++		return -EINVAL;
++	}
++
+ 	if (!pctrl->data->pin_to_oen_bit)
+ 		return -ENOTSUPP;
+ 
+@@ -1449,9 +1555,29 @@ static int rzg2l_write_oen(struct rzg2l_pinctrl *pctrl, unsigned int _pin, u8 oe
+ {
+ 	u16 oen_offset = pctrl->data->hwcfg->regs.oen;
+ 	unsigned long flags;
++	u16 xspi_oen;
+ 	int bit;
+ 	u8 val;
+ 
++	switch (rzg3l_xspi_oen_status(pctrl, _pin)) {
++	case RZG3L_XSPI_OEN_FUNC_UNSELECTED:
++		/* XSPI_OEN has no effect unless an xSPI function is selected; nothing to do. */
++		return 0;
++	case RZG3L_XSPI_OEN_FUNC_SELECTED:
++		xspi_oen = pctrl->data->hwcfg->regs.xspi_oen;
++
++		raw_spin_lock_irqsave(&pctrl->lock, flags);
++		val = readb(pctrl->base + xspi_oen);
++		if (oen)
++			val |= XSPI_OEN_SORST_N;
++		else
++			val &= ~XSPI_OEN_SORST_N;
++		writeb(val, pctrl->base + xspi_oen);
++		raw_spin_unlock_irqrestore(&pctrl->lock, flags);
++
 +		return 0;
 +	}
- 	if (caps & PIN_CFG_OTHER_POC_MASK) {
- 		*offset = regs->other_poc;
- 		if (caps & PIN_CFG_PVDD1833_OTH_AWO_POC)
-@@ -2445,8 +2459,10 @@ static const u64 r9a08g046_gpio_configs[] = {
++
+ 	if (!pctrl->data->pin_to_oen_bit)
+ 		return -ENOTSUPP;
+ 
+@@ -2445,8 +2571,8 @@ static const u64 r9a08g046_gpio_configs[] = {
+ 	0x0,
+ 	RZG2L_GPIO_PORT_PACK(7, 0x25, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO)), /* P5 */
+ 	RZG2L_GPIO_PORT_PACK(7, 0x26, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO)), /* P6 */
+-	RZG2L_GPIO_PORT_PACK(8, 0x27, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO)), /* P7 */
+-	RZG2L_GPIO_PORT_PACK(6, 0x28, RZG3L_MPXED_PIN_FUNCS_POC(A, ISO)), /* P8 */
++	RZG2L_GPIO_PORT_PACK_VARIABLE(8, 0x27),				/* P7 */
++	RZG2L_GPIO_PORT_PACK_VARIABLE(6, 0x28),				/* P8 */
+ 	0x0,
+ 	RZG2L_GPIO_PORT_PACK_VARIABLE(8, 0x2a),				/* PA */
+ 	RZG2L_GPIO_PORT_PACK_VARIABLE(8, 0x2b),				/* PB */
+@@ -2458,11 +2584,11 @@ static const u64 r9a08g046_gpio_configs[] = {
+ 	RZG2L_GPIO_PORT_PACK_VARIABLE(6, 0x31),				/* PH */
  	0x0,
  	RZG2L_GPIO_PORT_PACK_VARIABLE(5, 0x33),				/* PJ */
- 	RZG2L_GPIO_PORT_PACK(4, 0x34, RZG3L_MPXED_PIN_FUNCS_POC(B, ISO)), /* PK */
--	RZG2L_GPIO_PORT_PACK(5, 0x35, RZG3L_MPXED_PIN_FUNCS(C)),	/* PL */
--	RZG2L_GPIO_PORT_PACK(8, 0x36, RZG3L_MPXED_PIN_FUNCS(C)),	/* PM */
-+	RZG2L_GPIO_PORT_PACK(5, 0x35, RZG2L_MPXED_COMMON_PIN_FUNCS(C) |
-+				      PIN_CFG_IO_VMC_XSPI),		/* PL */
-+	RZG2L_GPIO_PORT_PACK(8, 0x36, RZG2L_MPXED_COMMON_PIN_FUNCS(C) |
-+				      PIN_CFG_IO_VMC_XSPI),		/* PM */
+-	RZG2L_GPIO_PORT_PACK(4, 0x34, RZG3L_MPXED_PIN_FUNCS_POC(B, ISO)), /* PK */
+-	RZG2L_GPIO_PORT_PACK(5, 0x35, RZG2L_MPXED_COMMON_PIN_FUNCS(C) |
+-				      PIN_CFG_IO_VMC_XSPI),		/* PL */
+-	RZG2L_GPIO_PORT_PACK(8, 0x36, RZG2L_MPXED_COMMON_PIN_FUNCS(C) |
+-				      PIN_CFG_IO_VMC_XSPI),		/* PM */
++	RZG2L_GPIO_PORT_PACK_VARIABLE(4, 0x34),				/* PK */
++	RZG2L_GPIO_PORT_PACK(5, 0x35, RZG2L_MPXED_COMMON_PIN_FUNCS(C) | PIN_CFG_IO_VMC_XSPI |
++				      PIN_CFG_OEN),			/* PL */
++	RZG2L_GPIO_PORT_PACK(8, 0x36, RZG2L_MPXED_COMMON_PIN_FUNCS(C) | PIN_CFG_IO_VMC_XSPI |
++				      PIN_CFG_OEN),			/* PM */
  	0x0,
  	0x0,
  	0x0,
-@@ -3806,6 +3822,8 @@ static int rzg2l_pinctrl_suspend_noirq(struct device *dev)
- 		cache->other_poc = readb(pctrl->base + regs->other_poc);
- 	if (regs->i3c_set)
+@@ -3824,6 +3950,8 @@ static int rzg2l_pinctrl_suspend_noirq(struct device *dev)
  		cache->i3c_set = readb(pctrl->base + regs->i3c_set);
-+	if (regs->xspi_poc)
-+		cache->xspi_poc = readb(pctrl->base + regs->xspi_poc);
+ 	if (regs->xspi_poc)
+ 		cache->xspi_poc = readb(pctrl->base + regs->xspi_poc);
++	if (regs->xspi_oen)
++		cache->xspi_oen = readb(pctrl->base + regs->xspi_oen);
  
  	if (pctrl->syscon) {
  		int ret;
-@@ -3850,6 +3868,8 @@ static int rzg2l_pinctrl_resume_noirq(struct device *dev)
- 		writeb(cache->other_poc, pctrl->base + regs->other_poc);
- 	if (regs->i3c_set)
+@@ -3870,6 +3998,8 @@ static int rzg2l_pinctrl_resume_noirq(struct device *dev)
  		writeb(cache->i3c_set, pctrl->base + regs->i3c_set);
-+	if (regs->xspi_poc)
-+		writeb(cache->xspi_poc, pctrl->base + regs->xspi_poc);
+ 	if (regs->xspi_poc)
+ 		writeb(cache->xspi_poc, pctrl->base + regs->xspi_poc);
++	if (regs->xspi_oen)
++		writeb(cache->xspi_oen, pctrl->base + regs->xspi_oen);
  
  	raw_spin_lock_irqsave(&pctrl->lock, flags);
  	rzg2l_oen_write_with_pwpr(pctrl, cache->oen);
-@@ -3930,6 +3950,7 @@ static const struct rzg2l_hwcfg rzg3l_hwcfg = {
- 		.i3c_set = 0x301c,
+@@ -3951,6 +4081,7 @@ static const struct rzg2l_hwcfg rzg3l_hwcfg = {
  		.oen = 0x3018,
  		.other_poc = 0x3028,
-+		.xspi_poc = 0x300c,
+ 		.xspi_poc = 0x300c,
++		.xspi_oen = 0x3020,
  	},
  	.masks = {
  		.i3c_set_poc = BIT(2),
