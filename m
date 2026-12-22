@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935450;
-	b=Iayd9L/u/ToXwkEyh4jzhSJ4ZI7iNI4PUw+IZVM6i6OycBuI7k+U/yaupJ3u81a5RYTg
-	 8IuVw0hl2ZxCKhyXTtKZKVetJUMmXgdDFra9ZazrUGK3jKnXXu/xrPhbo6NRu4VzfBaBo
-	 7BjYqgux7U07XQJrz7in9KwvSmWdjfgXgpIZe+GtKIuHOztHZS9ayzxHVSOQRoP7c1so8
-	 TM/DWCikD/JcI858tnfiHdyYGZN1fSKbzmga/Lc4sV0uIMkdwvEom8IrhWeECfOCMEbWY
-	 jRYIzlg9vhZZfcSlcJT/hfmwJHPkh5Zm6qlBM4mDvi9KNWrBs1n7gLsmJRRSYSwlBDA==
+	t=1797935462;
+	b=C2ogVYztgiI7mSzOeSw2R311+Ak7GPhimNCuAlLRLjujnXOOuHBKmNxUO/bIjJsUr7nI
+	 UaBiuUUO9nSXzOj/XEEhSHqhWKzVOKOEiSbsGR/9YCfCpyYf67XyXa9M9iTn1CVx3AELP
+	 2Y1wwZmyeBQfF6saAJDJ08775ViARk3fBP8be69MnYWWutZGOe/Xe8W498wnw25lHnk9K
+	 2KwG4eXzii090LPdbwUHE5W8pKx4ht0IF9IYvKq7jiTbnZZlWkqKshd3gNyu0XNnLRqGN
+	 qqw9qexEpsMdo5qgU6Nm8a/fRNe6+69/B2VUL9e8L3bq7gUKcPStMhHQ6uOxsBDlahA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935450;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LrbLW0XP4prhXKf+YT9Bk36QMaWmZEv6tEIX7Vj9gFQ=;
-	b=3dM7t2Zwj2JT842NGoe3mPXTWmrr2F7OoTTTVltEAUpQwdMJ7KrFSvnZyxclnvxi+vFd
-	 xQlYwMuY3a5q/rsgNl+igGyvJ6sy9nQOyau3G8vmsS4uVoyzJp+pYZAlfhCbKLdEv+KeG
-	 9SV4sgCvO0Y8j9pxOnhhbQzk8Arj6CKhjafvNrjQBpTnOYeL5uKuT12VTTvlCzMyWWDFS
-	 y375twT7uu0mn9Gk7LM7BvtWgDEg2IvUb2hoUivk6MUOuGsORzvo/PBicL139MZLVyJjV
-	 jIqzCCJ3902WYubtQXkG+pug6lYUxaba5p+2lPBOddN/Xn04SVhdYDmX3M/Z0iDuBuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935462;
+	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
+	bh=pZZX6BmLi6Dauf64Y3wJVPnB5bVdPUDvzyAyi7x0gjI=;
+	b=kWGuZYMaZY1vO/XnpXd9x9VOwbReDLhugthR6vgmUU1TCoQ+HJplVNSRdR5w6X4XBrbc
+	 qpUajnAFb1xrmyw8wKAn68J6Lgva+boQdB5P6YvqTpiJX8uqUdv/Vn3PV3iw67bhOc0wL
+	 CG5ebgX/vGYeJuYL8C1tk/+WPnMtkfjU0Rn+yRvSrFSpjw+lab7At1Rd7wzAQAYqgu7+q
+	 ecYPTjau5YCR7IcIdFIaoQCU878zWGvl6bUSnCtC8qqcLrZiTG0f0XnBa7EkIR28jsQvS
+	 LWeZ68YFlDGtFTicU9pi5pKYeq/nMEds4TF+WVra/fzC+LfKvjcGjLHmIj3hK4Jxg5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdhJWmV0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=andestech.com;
+	spf=pass smtp.mailfrom=andestech.com;
+	arc=none smtp.remote-ip=220.128.198.184
+Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2811B606A339;
-	Tue, 22 Dec 2026 10:30:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdhJWmV0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E8951F000DD;
-	Tue, 22 Dec 2026 10:30:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797935449;
-	bh=LrbLW0XP4prhXKf+YT9Bk36QMaWmZEv6tEIX7Vj9gFQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XdhJWmV0rXb43r3E+QNE76+u2W8DJTy3CvDDfzCAEmhV5p7N07TR7ct9vbesxu986
-	 innkLerRrmtQwYxy+RTkdfNUX4H7o0LONvEmR3zmVaTeVry2CCUO7+0nCvqts69wdI
-	 Rq9kSLYGsoevtkD2E1ThHN3+8T/U0X9EFDnDJlJ+RMJpe0Ar9tjG+moHBkFFdSvrvL
-	 Lro6aqJXX2bIFXs13D+cTJq3smf4WWJW2K7d0Gg9P3JpPw50FRg+e4zH+4n9AUO0AJ
-	 Mi6UnGKZDB4xGrPruK5iuDjvgGhSXvIjrMs4FGiTtqp08Ikf+DXdVMszqYtVjv2E5x
-	 HjJSVd4TFZlgg==
-Date: Tue, 22 Dec 2026 10:30:42 +0000
-From: Will Deacon <will@kernel.org>
-To: Fabricio Akio <fabricioakio@gmail.com>
-Cc: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Val Packett <val@packett.cool>,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v5 02/21] iommu/arm-smmu: Add interconnect bandwidth
- voting support
-Message-ID: <aypRUlGOmcN63u9-@willie-the-truck>
-References: <20261201-smmu_interconnect_addition-v5-2-4d22c4b85e30@oss.qualcomm.com>
- <20261222015853.1089366-1-fabricioakio@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B76F1606A6A2
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 10:30:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B76F1606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
+Received: from mail.andestech.com (atcpcs53.andestech.com [10.0.1.153])
+	by Atcsqr.andestech.com with ESMTPS id 6BMAUo14009041
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 22 Dec 2026 18:30:50 +0800 (+08)
+	(envelope-from cl634@andestech.com)
+Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs53.andestech.com
+ (10.0.1.153) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Tue, 22 Dec
+ 2026 18:30:50 +0800
+Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
+ (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Tue, 22 Dec
+ 2026 18:30:50 +0800
+From: CL Wang <cl634@andestech.com>
+To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+CC: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+        <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <tim609@andestech.com>,
+        CL Wang
+	<cl634@andestech.com>
+Subject: [PATCH v3 3/3] MAINTAINERS: Add entry for Andes ATCGPIO100 GPIO
+Date: Tue, 22 Dec 2026 18:30:20 +0800
+Message-ID: <20261222103020.557215-4-cl634@andestech.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261222103020.557215-1-cl634@andestech.com>
+References: <20261222103020.557215-1-cl634@andestech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,36 +69,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222015853.1089366-1-fabricioakio@gmail.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
+ ATCPCS34.andestech.com (10.0.1.134)
+X-DKIM-Results: atcpcs53.andestech.com; dkim=none;
+X-DNSRBL: 
+X-SPAM-SOURCE-CHECK: pass
+X-MAIL:Atcsqr.andestech.com 6BMAUo14009041
 
-On Mon, Dec 21, 2026 at 10:58:42PM -0300, Fabricio Akio wrote:
-> On Tue, Dec 01, 2026 at 09:01:32PM +0530, Bibek Kumar Patro wrote:
-> > @@ -659,6 +699,8 @@ static const struct arm_smmu_impl qcom_adreno_smmu_500_impl = {
-> >  	.alloc_context_bank = qcom_adreno_smmu_alloc_context_bank,
-> >  	.write_sctlr = qcom_adreno_smmu_write_sctlr,
-> >  	.tlb_sync = qcom_smmu_tlb_sync,
-> > +	.runtime_resume = qcom_adreno_smmu_runtime_resume,
-> > +	.runtime_suspend = qcom_adreno_smmu_runtime_suspend,
-> >  	.context_fault_needs_threaded_irq = true,
-> >  };
-> 
-> In fc543b428340 as applied, and in next-20261221, these two lines are in
-> qcom_adreno_smmu_v2_impl, not in qcom_adreno_smmu_500_impl. The hunk's
-> context is the same in both structs, and git apply of this mail on
-> fc543b428340^ puts it in the first one (offset 27, the other hunks 33
-> and 37).
-> 
-> So qcom_smmu_500_impl0_data gets the path in icc_init and
-> qcom_adreno_smmu_500_impl never votes on it. I have no SMMU-500 board
-> to test.
+Add MAINTAINERS entry for the Andes ATCGPIO100 GPIO controller driver.
 
-Thanks, this is probably due to a conflict with the identity domain stuff
-which initially broke the build :(
+Signed-off-by: CL Wang <cl634@andestech.com>
+---
+ MAINTAINERS | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-I also can't test any of this stuff, so I'll have to rely on the Qualcomm
-folks to send a fix for this if it's broken, as it's now in Linus' tree.
-I'm also going to be away until the 4th.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 222b7fc2c3aa..ba1930a37596 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2042,6 +2042,12 @@ S:	Supported
+ F:	drivers/clk/analogbits/*
+ F:	include/linux/clk/analogbits*
+ 
++ANDES ATCGPIO100 GPIO DRIVER
++M:	CL Wang <cl634@andestech.com>
++S:	Supported
++F:	Documentation/devicetree/bindings/gpio/andestech,ae350-gpio.yaml
++F:	drivers/gpio/gpio-atcgpio100.c
++
+ ANDES ATCSPI200 SPI DRIVER
+ M:	CL Wang <cl634@andestech.com>
+ S:	Supported
+-- 
+2.34.1
 
-Will
