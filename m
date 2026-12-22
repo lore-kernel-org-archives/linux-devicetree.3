@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797947934;
-	b=4XBNnlEcpICJ1ZF8WGLmpK0sJVWWjQk9Tpz1TcmDyzod+/k7MkdIMN7QB3iO7GoSiAml
-	 eTwG59fqqsRNjfVrzjbpycYrxEvLl6b3bKq3ehLpESmvv/RWV88WIiuPoBlOmy0WraInS
-	 gyjb+VxcDYRkTCzcbeY5t4Ircegv/HNdsaIOHS6wi1F7cMUotzEXyt/lbPM4hWhdqEJ+f
-	 hZv8XY2WPcbvmTVPr1LrExDD8+6nLO3iyVJtmypZ55NFeoJXpYUQ5hx7GmyvphwhoIShJ
-	 6ertFgkCDdrQphO0wxE5WalVr9Bp5sGkuTrz7pkGhZ6t08aXKckubv0Hi5qcFDn9yNw==
+	t=1797948367;
+	b=2IAoP7MF3A10y+FEG3Nft6qGL5Mzb37vlBYKR6luPoSVu80HgSNoOIpu3YAgBVl8srSS
+	 EhZ3AuhqbJe1cYlyAxV4Ow9TuhobVubf5uYVHgxnt/66NAkzO17lGU3o4LRmbkcNneoMV
+	 MbElJys1BoY0hKAqf/8H0X35UD6OrhqEvHv/qTHRDJaD3bSJvnSDKMDJn+vRY4dAZHTyE
+	 mHhCjBoTUlMfovr1U5isRcBGvPALBViZjCXiS3jDff5W+bOj7kfHLq2sTHviVnUKeRzJF
+	 daQXzNfJuljygMqbRnQN4O+2m+PYDT7ZzzK2UwXO+SMkG6FXSOlOE79aPiUfgFABHSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797947934;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=+Q40lFzEnB6zJH3RBZot4LhO6iGslVmUHx9zsveDqxI=;
-	b=4gZSwcWJklpHFSF7+eFSR/MPKdwNgUr+SdHXeEMCTUbpM1RHtyKIP4nmsW3X8pCnBW9W
-	 w6A/brWNZnnKQvZ5DGQ1AmRUCb/yJkz5VowQRXVnAzyMhWTLGkQUH3IaPJOMwNakL4LbE
-	 7wzSNONqsoZz9z+tpS5lWjWBt6B+GeBrJXDKb6S3S571VOSWePW+p4APYbiu/7iWh5TWu
-	 vFWirkyD0SSP9jiLhimh2vxerUWJgSPa724aFi3pfiDoPzfK1UtmQ/2iuVDoVG4sV02Za
-	 WDWTU7YFOzD62y4CcdhpamcE/NSwNeF3lc8JwM5Q9a03hJxb4ASwCatYDqSC/WxsZmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948367;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-MIME-Autoconverted:
+	 Content-Type;
+	bh=+SA5V0GMRlC1Vjh5lw5+xdBiaQhFx0y1dAe25tCIXXM=;
+	b=gG91MBx4gRC0/c8Gy1NkxIh1eS/BEic2+cPSqLOCkGpbT8eHOPzCBrh/c6FmavBMev5r
+	 TK6TK0dG3jEVr8HJpU0x4eIht51lFBuKu3K/IUdSRmD0CHoX+9edIXH6O4T8stStnrfMj
+	 PxoP/pfUZMJ3QaK0Lnqr8IIhVm/2vQVTsftkOF5O6cx8xQbzKAtkqraooym4F6S0PXTgP
+	 8xIASBmJ+GDThuGa2zzs3rcU/2AQKaSwXXxZMnmJaQEN5uY1cMQ3LXVXuUrYa1zEbTgUS
+	 2cjM9iDSp+i4sAxZbGuYgDWFO41gM/K8I1TS7LnEj9EaXztBH3TjzFblIjq04OUoYkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGdwGwHK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=jakkapong.dev;
+	spf=fail smtp.mailfrom=jakkapong.dev;
+	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=gZ4H3+vg;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=T+Lh+M8O;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C52F606A31A;
-	Tue, 22 Dec 2026 13:58:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8001A606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 14:06:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8001A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGdwGwHK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A551F000DA;
-	Tue, 22 Dec 2026 13:58:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797947934;
-	bh=+Q40lFzEnB6zJH3RBZot4LhO6iGslVmUHx9zsveDqxI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iGdwGwHKwwWMxvpi9a9Aat4GUNJ7KcmmpEHBLe3sjIbFAbleVNz1z+mifChyRu/zF
-	 Irvjc0dkWbQVa5Wa8HQ2rQxRovdHDiReThvGfWTMw4cVdB+clGgmxy9L6KGFHJkBtr
-	 jSdhRYpi3A70qKRxdYhnaAemaQQxczQhQFFsS+fhiFbOpuBBgfdWuymNg1ynFjE5Gx
-	 bydoQTPjEhhaPKNANWeTEdQaczxvbhKWNh8eESJpQ85jz4SeaJ5GfAiKdnzTnpZ6cc
-	 5Uk3pG1zKjBThq2S9sSLXp7k5ttsYrSoXSkCCuYbKkQ2s2iM0hZpq/EwJghRX3kcNq
-	 OKzl+U0+EKqCw==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id A4A4739F6CEA; Tue, 22 Dec 2026 13:58:47 +0000 (GMT)
-Date: Tue, 22 Dec 2026 13:58:47 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Karthik S <karthik.s@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=gZ4H3+vg;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=T+Lh+M8O
+DKIM-Signature: a=rsa-sha256; b=gZ4H3+vgHN+GI7RJ5CC7mKt5XU6w+RdzSf+8+XNHk3V/WO73JYkFTqujGnhpn/9qwyJ7WXFqs9s74TpmP5V7Zv350B4vY2TAC/gP/gkpE4GVVz1xxpEA4yhiPEriM6Vd2lZhqVzHkWpIUI2cEKtr8t+i8NXmzwNWltuDHFeY6gm/WbbYDYFsOsBsAvMUDbm7XmAETJNZNsxncWXh6Q5JxdEQ28IqNMRXoaASXpt4i4nSkyTsIPmvSyUTMIldDWlNHqrwRW9lACLhXwn7c/DZPx4VqlNTZ6Il62G7tZEdkEYa9DiZJ5OqwjI+wHKK/Ik1pldS+sFW7MvxlWlo1WZe/w==; s=purelymail3; d=jakkapong.dev; v=1; bh=vGEMY/rBvXoHwRfNdV8objInPuK7pYq1taHAqFPM1JU=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=T+Lh+M8OHuc1EF4yZjMPuV8x6fDv7vsrJo1oLfwsMaHddieorQ1MV624+chM2CDifuWM5hFluRfedOIo42a3+8qY9DChrFckOA0i2aldC+hCvKbhnPA84tT3wQKr1P+e3/Y5Ho7dLmUDwwe7hugFxk32s6CVj6lzLOtuuGZFt2KpX1QX2mRZ/KaowtEX8T6kd0HGgZhqxEixF3HiZ0hw3bX396tMcqFBCHLarRW5juiSMUYKXlAE5p93yNKmvAtGqyRW2SbLu27Gdy6Cdzt/FTBfII03tBedICSINDuQxXVny0C0zE+S1KLsZC0oVxg0jWn8hbs0jBxNbMiVIMRkuA==; s=purelymail3; d=purelymail.com; v=1; bh=vGEMY/rBvXoHwRfNdV8objInPuK7pYq1taHAqFPM1JU=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1845159:69071:null:purelymail
+X-Pm-Original-To: devicetree@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1372837456;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Tue, 22 Dec 2026 14:05:39 +0000 (UTC)
+From: Jakkapong Saksrisuwan <me@jakkapong.dev>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Abel Vesa <abelvesa@kernel.org>, linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/5] ASoC: qcom: Add Shikra IQS LT9611UXD EVK audio
- support
-Message-ID: <f448a3cb-d188-4934-b400-71339df0c9db@sirena.org.uk>
-References: <20261222122256.2708126-1-karthik.s@oss.qualcomm.com>
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Jakkapong Saksrisuwan <me@jakkapong.dev>
+Subject: [PATCH 0/2] iio: magnetometer: Add Bosch BMM350 driver
+Date: Tue, 22 Dec 2026 21:04:44 +0700
+Message-ID: <cover.1797947225.git.me@jakkapong.dev>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,42 +68,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="tcE6T7WXLSVi8bTz"
-Content-Disposition: inline
-In-Reply-To: <20261222122256.2708126-1-karthik.s@oss.qualcomm.com>
-X-Cookie: Phasers locked on target, Captain.
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
+
+Add a driver for the Bosch BMM350 three-axis magnetometer, on I2C. There is
+no BMM350 driver in mainline. The chip has its own register map and OTP-bas=
+ed
+compensation, so it is a new driver and does not extend bmc150_magn. I2C
+reads return two dummy bytes before the data, so the registers are accessed
+through regmap with a small custom bus, as the bmi323 driver does.
+
+The compensation follows the fixed-point flow of the Bosch SensorAPI v1.10.=
+0.
+The OTP layout and the arithmetic are not in the datasheet. Because of that
+the driver file is licensed GPL-2.0-only OR BSD-3-Clause, and keeps the Bos=
+ch
+copyright and attribution.
+
+This is a first version, kept small on purpose:
+- direct mode only; the interrupt pin is not used, so there is no data-read=
+y
+  interrupt, triggered buffer or event support. The binding already describ=
+es
+  the pin
+- without data-ready a read cannot tell whether the chip has converted a ne=
+w
+  sample; it returns the most recent result
+- output data rate and averaging are fixed at probe (100 Hz, two samples) a=
+nd
+  are read-only
+- no SPI, no temperature channel
+
+Tested on:
+- Hardware: a BMM350 breakout (DFRobot Gravity SEN0619) on a Raspberry Pi 4
+  Model B, I2C address 0x14, kernel 5.10.103-v7l+ (armv7). The driver was
+  built out of tree with W=3D1 for that kernel, with compatibility shims in=
+ a
+  test copy only. Probe, remove and re-probe worked, and in_magn_{x,y,z}_ra=
+w,
+  in_magn_scale (0.000010), in_magn_sampling_frequency (100) and
+  in_magn_oversampling_ratio (2) read back as expected. The client had no
+  devicetree node, so vdd and vddio came from dummy regulators.
+- Accuracy: the Bosch SensorAPI fixed-point reference was run on the same
+  chip. By putting the chip in suspend, it stops the conversions and keeps
+  the last sample in the data registers, so the driver then read the same
+  raw sample. The driver gives the same X, Y and Z in nT as the reference,
+  and the same for two further captured raw samples using the chip's own
+  OTP words.
+- Builds and checks: arm64 build of the driver with W=3D1 without warnings
+- Suspend and resume: the Pi's 5.10 kernel has no system suspend, so the
+  driver's own suspend and resume callbacks were called from sysfs in a
+  test build. The chip left normal mode with its reads frozen and came back
+  in normal mode with its configuration kept, over 10 cycles, with no
+  errors in dmesg.
+- Not tested: a real system suspend, running on a current kernel (it was
+  only compiled for arm64), temperature drift, and a devicetree-described
+  board with real supplies. Only I2C address 0x14 was tested, because the
+  breakout ties ADSEL low; the binding also lists 0x15 from the datasheet.
+
+Jakkapong Saksrisuwan (2):
+  dt-bindings: iio: magnetometer: Add Bosch BMM350
+  iio: magnetometer: Add Bosch BMM350 driver
+
+ .../iio/magnetometer/bosch,bmm350.yaml        |  60 ++
+ MAINTAINERS                                   |   7 +
+ drivers/iio/magnetometer/Kconfig              |  11 +
+ drivers/iio/magnetometer/Makefile             |   1 +
+ drivers/iio/magnetometer/bmm350.c             | 899 ++++++++++++++++++
+ 5 files changed, 978 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/iio/magnetometer/bosc=
+h,bmm350.yaml
+ create mode 100644 drivers/iio/magnetometer/bmm350.c
 
 
---tcE6T7WXLSVi8bTz
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
+--=20
+2.47.3
 
-On Tue, Dec 22, 2026 at 05:52:51PM +0530, Karthik S wrote:
-> This series adds audio support for the Shikra IQS EVK board variant
-> that uses the LT9611UXD HDMI bridge as an I2S audio codec instead of
-> the MAX98091 codec used on the base Shikra IQS EVK.
-
-This doesn't apply against current code, please check and resend.
-
-> Dependencies:
-> - https://lore.kernel.org/all/20260910-shikra-machine-v2-v2-0-9bf6bad589d8@oss.qualcomm.com/
->   Shikra IQS base machine driver support (precon)
-> - https://lore.kernel.org/all/20260910231642.1794948-9-mohammad.rafi.shaik@oss.qualcomm.com/
->   LT9611UXD DAI/codec driver support
-
-Do not send things that can't be applied, work to try to help the other
-serieses you depend on progress.
-
---tcE6T7WXLSVi8bTz
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayqCFwAKCRAv73Ows9A4
-ia/zAPwMJMLbqwLPrpfbN4vQLf8gxQIHyiBrscE77xzDRMhoewD/QH/4YnaZWhf3
-/uh1jA9jaW7HKonIAPivn17iFs3jkAM=
-=7D7K
------END PGP SIGNATURE-----
-
---tcE6T7WXLSVi8bTz--
