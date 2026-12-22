@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797929287;
-	b=i4/WTPtKsfF9I7+9+lvJrR9mSvIW4AUiAE0LtJtE2h+eVue+3TKh3qttOb06wcS8jeQg
-	 4dBnJLNZdwmpDMsMQbFOqRKL9zNUWP6NfGwc6meGFnBA1VzTcJ44WcNkacg9APnH1GS41
-	 9ToMwgzvasvSt1ij9UK+U7qoQ6/GrxrK7Y/gw7gHvhs8Y7ZOWc16ENxHVm+1cML7Lni0j
-	 lJdDCi0Ea9AvOkY78ZlAQWmT4uBXozGexjoywVpUAPT5uOopK1SvWotx/3EHAucZ9YVZ7
-	 ev+KAYGIkzTJGhByeR60NqWxyVHZerXPkdwsfJgtohcF0EffjeFfLit269Ds3dum9Nw==
+	t=1797929375;
+	b=BON2tt7USTen7vktN9ob26yyzyoqKz0d3xVG7sJTQ31L+LJm//Od2oVEHTEi/NOkq5jH
+	 YiTfN1brFMU5ejuRoRNswC2qHGGsGiDPv3WNAYakEzQ2LU5nkSXhSQy27XoG1q16YFspg
+	 5FVzDDKpzkmTgZUJfza3BJLw0aggxSbifHYxVgHGNgy09qwp5ehajp5yD06g/ZqLnBzSs
+	 sLgytOlVfICPXrfChEnZax0e9XduV1YG4xpTbTdZI2AhfhIcElBPx+a9aUlcVkZfE4r4H
+	 dN3+QMOhTmdGZTwUw1u8gDNlSDEYmp1Z82GMeacQZ1yeGiRrwbXLRqvnXZXLpiFMymg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929287;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xWkgfIHJB8dcIme8Ji/WSKuP3yqI4c+HJaN7XL+ZYXo=;
-	b=NDQ8a66nIDQybOvpIxsWcfibhhFWgxsB9yHdAkbY3zL6RTxWxnVvIZuBGcg8fzOMDGwG
-	 nXK5P7rpwYQHSOvmJYGSzfMoMkW1szjSm5vX+y/081/Ka7iH3vL2j6Ovnzkb93rYbsFL+
-	 a5RcslfqUYAQDhPYv2kw/EYs5bA3hJXtXZJucR847/OIautl5YX+NmPmlcA92iDLHXhvE
-	 zaLmazyNqxh7SBuNDIc1FM6pLH9cVoANcyV3XT2SagDt9fhDTqtf3/MCclrgJmI7z1aLn
-	 md4RVc5Oexbu4JPCoGl6swg7o1CzddhEBvwe8oXJhjhD4eEyvrgJumXKlf2g3NdcktQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929375;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=BuEP2G3rbM9F5bGdSaqswjZ7W2FE+PycFE2ntCehBAE=;
+	b=bt9TcvwHzfsWR/0qHzAttUU/5xiWOZhlID8wlzkmOhPZ/3aXqaEDhKSfMgFwN07skyVL
+	 X7IPzHyxOc97w4bIzuvE8GnJjwrBVHD09u+diqvPJzH76REnXeUTxSHmLWgXpU8bgh09u
+	 V2Z3NnEjfbjlAMDubdP1xUnYv1xyCZB+kZgD/cyKOyQDJgKBPFnJJN7RgKyhabjfz4t57
+	 6zQkYzmxYRVoXmZspW56R0DqDyw+7EcaQ9WF2mRojvGWpDqIT3z6nFHU/F8PkhK/jjcme
+	 HcVkmfCx/qzJ9OWgK3/TANlbwVrKCEMwBhrCO5OzwlRAGZeR5IyVx8PmFGOOH7CdDtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=qGBgP3D+;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=nSDsUMbq;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F9BE606A31A;
-	Tue, 22 Dec 2026 08:48:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F9BE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90BCC606A336;
+	Tue, 22 Dec 2026 08:49:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90BCC606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=qGBgP3D+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=xWkgfIHJB8dcIme8Ji/WSKuP3yqI4c+HJaN7XL+ZYXo=; t=1797929287; x=1799138887; 
-	b=qGBgP3D+Qp+JIiR+yGt+WrMQm2F7CWA4c5j0mHd0cKt+Omn2PLN7vGmaZbw3Nbjy9jYaBBSgu1n
-	QqxUr6Ss4hVuD4M1ngf1n3JYzolVoxkdGQcCO7TQDuKTncB2VczQ1FfdVTsvupcmCf+q/8JfSVy0F
-	LhnxUzKiCL/GpXKJ99QCRCro/IVyAYBukZtblv5F4qmm0UNe0HZ7GpdYKgCEbWPEL6JOOuq+Kslba
-	9XTVVEfd2Td7f8uvVW1NLEh/dpEtxKGDRy5XjS2tijv7lRpoBoycfUA1MOyfRReKLMrbH9OTfSbcP
-	pamUbmwMTsqIRhplsMllBeBAy1bqxp7og8bw==;
-Date: Tue, 22 Dec 2026 09:47:53 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Andrey Vyetchnost via B4 Relay
- <devnull+andrey.vyetchnost.gmail.com@kernel.org>
-Cc: andrey.vyetchnost@gmail.com, Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin
- Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Tony
- Lindgren <tony@atomide.com>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- linux-omap@vger.kernel.org, devicetree@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] ARM: dts: ti: omap: overo: fix polarity of the WiFi
- nReset regulator
-Message-ID: <20261222094753.57ece96e@kemnade.info>
-In-Reply-To: <20261221-overo-fixes-v1-1-7de627965441@gmail.com>
-References: <20261221-overo-fixes-v1-0-7de627965441@gmail.com>
-	<20261221-overo-fixes-v1-1-7de627965441@gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=nSDsUMbq
+Received: from abreu.molgen.mpg.de (g421.RadioFreeInternet.molgen.mpg.de [141.14.13.166])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id DA61B4C5E4F5A8;
+	Tue, 22 Dec 2026 09:48:42 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Sam Protsenko <semen.protsenko@linaro.org>,
+	David Virag <virag.david003@gmail.com>
+Cc: Umer Uddin <umer.uddin@mentallysanemainliners.org>,
+	Sam Protsenko <joe.skb7@gmail.com>,
+	linux-samsung-soc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Paul Menzel <pmenzel@molgen.mpg.de>
+Subject: [PATCH] arm64: dts: exynos: exynos7885: Use SPI 16 as ALIVE wakeup interrupt
+Date: Tue, 22 Dec 2026 09:48:20 +0100
+Message-ID: <20261222084822.92042-1-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,49 +68,72 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1797929323; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=BuEP2G3rbM9F5bGdSaqswjZ7W2FE+PycFE2ntCehBAE=; 
+	b=nSDsUMbqi2ZYkyQL4VV9BYEZUObXSjCotDgFLfIrgrJ2bBhYfBXh4rPnKO3AiBIZutvmCpH7g2v2
+	Ws93QyXIzPWrdNfA/ib4CfEMlp42rHyCFhjOhxv+tnNpyaS5Dl5LVkWyAVefIj0Mrth5KslgiJs3Kh
+	G7I3wQBvFFytQJaecAc6CpY/Ha04z95BudHgs+jp2CHuPY1ow/lwhMNkAxb1btl0dXHpGvY8HogbM6
+	gkeU2WwPGXHStnB5vHO0mJRddzGTv7/e2m6rkkxEcoGvMFzWKCq0TcC9q4HXdvqA54NMWz8kFg0S9C
+	9PIyLYKqJLffBUtQA9g/fUu4C51/oP+g==
 
-On Mon, 21 Dec 2026 15:41:33 -0700
-Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kernel.org> wrote:
+The external interrupts of the ALIVE banks that have no interrupt per
+pin, gpa2 and gpq0, share one wakeup interrupt. The device tree gives it
+as SPI 130, which is also the interrupt of the DISPAUD pin controller,
+but the vendor device tree of the Galaxy Tab A 10.1 (2019, SM-T510) [1],
+as also read on the device, has SPI 16:
 
-> From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-> 
-> The W3CBW003C WiFi module's nReset line (gpio_16) is dscribed as a
-> fixed regulator, used as the vqmmc-supply of mmc2, but without the
-> enable-active-high property. A fixed regulator without it is active
-> low, so when the MMC core enables vqmmc to power up the card, it drives
-> nReset low and holds the module in reset during initialisation:
-> 
->   mmc1: Failed to initialize a non-removable card
-> 
-> Enabling the regulator has to release the module from reset, so the
-> line must be driven high. Add enable-active-high, which also matches
-> the GPIO_ACTIVE_HIGH flag already in the gpio property. With it, the
-> SDIO card is detected, libertas_sdio loads its firmware and wlan0
-> comes up.
-> 
-> Tested on a Gumstix Overo FE (OMAP3530 ES3.1) on a Tobi with
-> Linux 6.18.67.
-> 
-> Fixes: 94647a30124e ("ARM: dts: omap3-overo: Enable WiFi/BT combo")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-> ---
->  arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi b/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
-> index 2793821b2..dde53b9eb 100644
-> --- a/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
-> +++ b/arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi
-> @@ -70,6 +70,7 @@ w3cbw003c_wifi_nreset: regulator-w3cbw003c-wifi-nreset {
+    $ cd /proc/device-tree/pinctrl@11CB0000/wakeup-interrupt-controller
+    $ xxd interrupts  # cells: 0 = GIC_SPI, 0x10 = SPI 16, 0 = type
+    00000000: 0000 0000 0000 0010 0000 0000            ............
 
-so why it is a regulator in the first place? If you want to fix anything about the reset line,
-you should use mmc-pwrseq-simple.
+SPI 16 follows the interrupts of gpa0 (SPI 0 to 7) and gpa1 (SPI 8 to
+15), and Exynos5433, Exynos7, Exynos7870 and Exynos8895 use it as well.
 
-And while you are on it, you might check whether whether you want a 
-wakeup irq (some extended-interrupts with &omap3_pmx_core)
+With SPI 130, no interrupt of a gpa2 or gpq0 pin arrives. On the SM-T510,
+with a board device tree that is not upstream yet, the interrupt of the
+S2MPU08 PMIC on gpa2-0 never fired for an RTC alarm; with SPI 16 it
+does. No board in the tree uses an interrupt of these banks yet.
 
-Regards
-Andreas
+The sm-t510-ubuntu project found and fixed the same independently [2].
+
+[1]: https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b9481434f9b0b644925a9bb2feaf3940219d/arch/arm64/boot/dts/exynos/dtbo/exynos7885.dts#L648-L653
+     "Vendor kernel source, arch/arm64/boot/dts/exynos/dtbo/exynos7885.dts"
+    
+[2]: https://github.com/chelovechishee/sm-t510-ubuntu/blob/e7c7d61858461500ea708aba72e2315828d6dd55/mainline/patches/0036-arm64-dts-exynos7885-the-ALIVE-wakeup-EINT-mux-is-SP.patch
+     "sm-t510-ubuntu, patch 0036"
+    
+Fixes: 06874015327b ("arm64: dts: exynos: Add initial device tree support for Exynos7885 SoC")
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
+
+Notes:
+    Developed with Claude Code (claude-opus-5-5): found by the tool while
+    testing the S2MPU08 RTC alarm on the SM-T510; the vendor DT value was
+    read on the device. Tested on the SM-T510 with board patches that are
+    not upstream yet: with SPI 16 the PMIC interrupt (gpa2-0) and the fuel
+    gauge interrupt (gpa2-4) arrive; with SPI 130 they never do.
+
+ arch/arm64/boot/dts/exynos/exynos7885.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/exynos/exynos7885.dtsi b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
+index 6b994b487107e..33075eb98c99e 100644
+--- a/arch/arm64/boot/dts/exynos/exynos7885.dtsi
++++ b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
+@@ -273,7 +273,7 @@ wakeup-interrupt-controller {
+ 				compatible = "samsung,exynos7885-wakeup-eint",
+ 					     "samsung,exynos7-wakeup-eint";
+ 				interrupt-parent = <&gic>;
+-				interrupts = <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
++				interrupts = <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH>;
+ 			};
+ 		};
+ 
+
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+-- 
+2.56.1
+
