@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797918160;
-	b=SLRzey+sGsUVA5PFyymo+c5qL9lLzOqILMNcaKbPcElxGsH5kdXl/dcruG5+eQpmh8Pt
-	 0GraIaCF47uoaXEtZt7kxImcvkQqAUBhH4ePWudZEZiiBYbTHEGEGHYcZwWxmCyrZqKUh
-	 1F3RJKqEK39HP2KsWnpITZOE2+2pMJKHuO4t2ph7af9r6ULVfbakFF9SOoeg8KkmNV/Up
-	 c+Um+XDZSgMpNly/g5CqiSdcFK1oO/0/O7voHsi4RPHVusk5i9Vps6qByrNyat6c3QJbq
-	 LPAkUH6JOCtNUHwgl2P6VWhFMXsRBn+TFkqN6QVJfPerk628oKca0ApHt8G7zvt7I8Q==
+	t=1797918165;
+	b=DrqAN1R9QofUUkXJpMSsrKdUC2T7q7FQONjy5fqKfBw7qsYJF/94+XFSBJ4d4N9soc6D
+	 WDJND1kFQ9sZ9o6C4V3tilFR9JFl/RgX05309wzRHJh9hNMDSeIH/+IryIz+OIRx6AAcR
+	 v+K+VafLWE0jGGQHIL2cRlNJij+ozSG7Rrxc5TU1Rf+DTqVZkExZP85mS25VXpkmiIuAx
+	 ZDB+5VOHmLHCke1CRErxyXxoFsWOgfPrj0uF2eGz6jNcNRHWNgLA3KMia5rEOo0kJZQKt
+	 dovYpVr0pQRzKnQTvGeFJGYhkAcqBrzhBVVlaxB8qwn2a7CtEab1SYhof/AFoC4VK3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797918160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797918165;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
 	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=S3Cfd4F9V5rtLsOc4DrNXk2sSQmouTKmOvyI6dklRYA=;
-	b=qnEpsQ+Mu4ZEALIBklbDpHNvkLVMjFis/+r/vj25gX8vF/Wy+FpCEyxp4GOmPyKvQH38
-	 9yCpryddw1/xm/cHd0ejidmj5yuhknbcCpeuvkxJUkcvx42B6sKbHjO8z2uyPKo3cwZWt
-	 3B1ocP8igNNEQeMstlkF+g7rlYOKYpBryDD2LhfRxY3Qg4vfxzc94CcGAgCKrPTVtzIHh
-	 qK9YYdD2j4xe8scPgTO3OWDq8YlAdPRLC9gL5SQdmq6MYUfGi02Nw5W654IwDmEX3cIpg
-	 rXPlCx8Ag9K9qfotTdUmxwFbeAHvo15Cp1dysM9vL400qXixzFmpPSzn2gZQmpBjx/Q==
+	bh=v2oG5AqJAnEbuXr8kdXYL9t2tiNmZqT2j6ZiivSifwM=;
+	b=Cm3kUGxKWe8B5q8qn8uBaKtllUm21trWTiLyh+XtFr+F87c4J4fKegoZI+H17iq1O8RR
+	 /tqumqtrrG6raxdWbOhgibBSTC6Zn3ibb3S8fKmFUSPOZ6cHtdrtQSYlVW4nR0GePEmbb
+	 7lVlvfUee9E/jwe6dfgzGi/QBeZ2XPFHC/WuO9mx7fo8aFOBwYpNdHSOCOipSlThrkFnp
+	 Y6xrl3SbQChaY8FiIw2qI+Rg72K2UcNqL0yQsa97hGo5AvAKUT/pxRzV+5HpzG6TLOaf5
+	 V3lwRsdEtAo41nih79uujw3mkVSgRHRukRaYLsSiMJDqw00O58kGo2qU3qna9iR5C4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=radxa.com;
 	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F83606A333;
-	Tue, 22 Dec 2026 05:42:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35F83606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F18606A31A;
+	Tue, 22 Dec 2026 05:42:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F18606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip3t1797918126tfcf12d8f
-X-QQ-Originating-IP: g9SsMf0SdoettqHkc3dpVmJEj5yySQoTcYNfHrjNFaQ=
+X-QQ-mid: zesmtpip3t1797918129t8403bb37
+X-QQ-Originating-IP: NCqw0UyxXnxwdPEo09EUzmX8ktSi9oORSJRsAsS7Ysk=
 Received: from [192.168.30.32] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 22 Dec 2026 13:42:04 +0800 (CST)
+	id ; Tue, 22 Dec 2026 13:42:07 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 14534319116868052644
-EX-QQ-RecipientCnt: 16
+X-BIZMAIL-ID: 15352304454108161371
+EX-QQ-RecipientCnt: 17
 From: Xilin Wu <sophon@radxa.com>
-Date: Tue, 22 Dec 2026 13:41:48 +0800
-Subject: [PATCH v2 2/3] phy: qcom: qmp-combo: Add Milos support
+Date: Tue, 22 Dec 2026 13:41:49 +0800
+Subject: [PATCH v2 3/3] arm64: dts: qcom: milos: Add the USB3/DP combo PHY
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-milos-combo-phy-v2-2-b9c41cd57e46@radxa.com>
+Message-Id: <20261222-milos-combo-phy-v2-3-b9c41cd57e46@radxa.com>
 References: <20261222-milos-combo-phy-v2-0-b9c41cd57e46@radxa.com>
 In-Reply-To: <20261222-milos-combo-phy-v2-0-b9c41cd57e46@radxa.com>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -66,123 +66,197 @@ To: Vinod Koul <vkoul@kernel.org>,
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
  devicetree@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>, 
- dragon@radxa.com, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Xilin Wu <sophon@radxa.com>
+ dragon@radxa.com, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Xilin Wu <sophon@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3509; i=sophon@radxa.com;
- h=from:subject:message-id; bh=seZgQuI5qkwh7ZGSjkNoo9Pu+fzPPhpZ9GoIiXyE1Ls=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlavMtKfmxWUmH7dZ898exuxrPKh7ZHu32pfPvClm35s
- s/MUzL7OkpZGMS4GGTFFFkU4hnmslfmXnsqVqoHM4eVCWQIAxenAEwkfA4jw6rEbWeK3m0+uVfl
- xN554iv3uzOnLuEJuX6sTqbR6cHC6G5Ghn0TfVdwsMffjjrzL91vw7PdvEdO52vOfnrkX/qyOen
- 6kvwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4816; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=v+aasuSsW/ikj4TfHgB25m28Tz+/nUnSfolcYQTxgBg=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlavMvcyl9YXWDZY5PcwP6+zPWPf9z8PftYlkw8rNdo0
+ aA1/+2tjlIWBjEuBlkxRRaFeIa57JW5156KlerBzGFlAhnCwMUpABMJ4GdkePV3z/ol7Yqpc4UP
+ zK7MOSq0VWx+7f85J+8sL5m1PeC1jAIjw4Hd8kWKj3Y/eqfm/nlb+/+Vq5WUlI7uPmYs9Ezyx6Z
+ ab3YA
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: OSjQccS6YHkHao5KD9EIagVs16Jr+hq9vNsd08UZzo6Hyu9mapKZXALk
-	m/mwGP7xDSa4z/GRRY5RB1nE2STUupv6NKxM/FyoGybGoX1e4/Txk1OiSvMjagA+jwK1qy7
-	dvIc8/uMjAAZVfIuM9JIaERdCVcOK5Ow4Vra0vIK16X4z0xMnrq/2hUrkxa1V3JhSmRs9fX
-	a4Xf/+c4PXNSQrqdHXtpfTJD+7J7LIRrOePgje8oqiWPf6jPAMKjiB34SzjjycjBRY1PdSB
-	rRJ6lZvZAa+xW51OYkoCqeUSa4a8KnBL1OTOxz+EPB3dmTdFeZsP5aKsBN/JmllNHR++fvX
-	stf7kF+o7WfwTqpoMbF/UfU+Og28q9XuBiBtpg5OawD76LR87mjUdDx/X0fOqZRfYo6O80v
-	kqkSICnv7JzcC8Oneu36IBIBfWqPanaYoqQGVS5Y77EXoulxVBdv6OdgKMc1nVw3AFAEE6O
-	8rs8gucAc7H+ymy5BLmo35Ez/pzckmeLrqqnibNz/DSV7X7Sgil7FBhF+TwXHEam2DVZgt5
-	JnPY0f2tbkShXoh0QiYtEawUsRahrkUPIpP8lEBCw5MaR5H7D5X30Fi7A9peWhWh3br1pYZ
-	Q0N4+RWd4+55B3VwVfTfmWbovTvq2f/mu6QMiMD/vhinfFh6JMavl0xtJW8X57fFPIHD+Am
-	MMuakqNCXOzqfSAgYZztvboFry9XgBkproyOZdmvzs6/rJzU2QiejsC74BmrIuBgEpeVtwg
-	GnxpcV3KK2QrffxeG/eTtBLHvMs0ZjFVFOrcUm0/c1NgvJ/miBkvgKh8V8TqOLNxuobb+l7
-	wIlg7gMkinHVwR5mcGXLQ7lXQOxQEdKrL6SZH0nKOTp3FeswLaddA49puNCvFveLoS++ddD
-	aTW+x9+EKWJSwm/1he8GuKuW1kRCcqIURZFnUk7YNOYrTepXww9xzZgjZt1lPBEeyTwafad
-	5nBuy+/PRmCzRS/IXj4mGSds+mBfpPoW2XCoaXY1jsp7Xuia2alIR44tHVjlS9MlGweWN8S
-	911alNFZ+xEdj31BtivT5ZWEYtkUw=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+X-QQ-XMAILINFO: MYcyYH/A/+tCnB1+iHAR2bgbVdGQ0Irm4JEPTNeBPwQxMKNTHv0qlc5h
+	L53ILrBnXuJZByhPWeIi/KcL/jHa0hDgJh1AIm4/S0Pc0K4d9Zupr2v7fo+pqUa39MYBcmZ
+	LvhP2dT7550n8qeGGEeCRsTe+XBqFNqQHfObCQVR79cYStbqZc1V9t6/ZYP/VFub34mXyxA
+	jo6mCucCK0LQtTiTkzS9ufoSUmq3XzJnJiwSe4IEimqcVdwPGJRIHyID+WFk+fFXRVLIxJ3
+	VKOk14c1QDDdDYVnliuZi1GfAD6zRtshVDlwak+yFk7IvnJ0Jr37FNGRC0NKivXMeSWpINY
+	7DZJ00VYNRA8ga+zNv1QpDgWDtshlrh8OFu9SIH0L7uABxDPLSoV9lhf9mSRnLz7mZKyVIe
+	pWKetQryWMxWPM8hiYhLNDPZ58TiVzTdu1uD/VSixSGTGW8J1EgNdqy9vRXDLpkKWIew6N4
+	26L0AjXLGgZ9hBP7PawBZ6B9sZyM6C4CYAbjzHFvc3pqLlgrYzRZDiEJr30EbMp6bD4IegH
+	N6M+53QUZZT0qlAldVvbr1R0xzAVSxx4H0oNAlLabVSQ9XJUEq4zwsXDWFWOMijnNy9qf1d
+	f33UARLbudFjwaFx1s7eXDpM7/jZQeMlm5ZIrgwb4/liUUoq5G3tJNAQ95xp8BJRJhV12B0
+	/7/tsQJBqy9/4zynwKpYMyMc4FQGjorwFLcCDNzLtjjPirb9nNlHgndJMDpPMnEGkuosSRM
+	15D8f5i+ccSu9SwZ8N9SV/mXuZ40w8Db2LkMXUnks/QMikCkRF9mT6xw/3HF/DDC52nxFw0
+	+aFnB5+JEMbxZos6LGdH9Ys4DpLahjntQ7uHSsk8OyJ7mB3Gp/BpzwV6OFRHcFrZ5Gigp+d
+	MSSRt5TzZpo6Bmdla2AhPV6UduHRJiUEiJ/o7iTtn2P57JapoiojcKScq6FfEfJ6tExL2NS
+	pvHeiEiSyFLlthMIzonTMRQfrWCWgOgLgOneVhPh+0jznFbXvRpQmiOXMGooYuz5XftWqvN
+	O6xtL7JZ7h0suIEVHimMSJ/Mj7RYtt/TSoB6EtDg==
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
 X-QQ-RECHKSPAM: 0
 
-Qualcomm Milos has a 4nm QMP USB3/DP combo PHY with a 19.2 MHz reference
-clock, using the V6 register layout and resource offsets.
+Describe the QMP USB3/DP combo PHY on Milos, including its clocks, resets
+and power domain. Connect its PIPE clock output to GCC and provide graph
+endpoints for the connector, USB and DisplayPort controllers.
 
-Its USB3 initialization sequence is a combination of existing tables:
-the SAR2130P SerDes, the SM8475 RX and the SM8550 TX, PCS and PCS_USB
-tables. This only differs from SM8475 in also programming
-POWER_STATE_CONFIG1 from the SM8550 PCS_USB table, so add a separate
-configuration for it.
+Add the USB3 PHY to the USB controller and connect their SuperSpeed graph
+endpoints. Leave the combo PHY disabled for boards to provide supplies and
+external port routing.
 
-The DisplayPort side uses the v6 v1 PLL tables together with the same
-voltage swing and pre-emphasis settings as SM8550.
+Override the PHY list on the Fairphone 6 and Nothing Phone (3a) to retain
+their USB2-only configuration without depending on the disabled combo PHY.
 
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Xilin Wu <sophon@radxa.com>
 ---
- drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 49 +++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
+ arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts   |  2 +
+ .../boot/dts/qcom/milos-nothing-asteroids.dts      |  2 +
+ arch/arm64/boot/dts/qcom/milos.dtsi                | 73 +++++++++++++++++++++-
+ 3 files changed, 74 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-index cd3b30b99335..35ee44f91ab4 100644
---- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-+++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-@@ -2778,6 +2778,51 @@ static const struct qmp_combo_offsets qmp_combo_usb43dp_offsets_v8 = {
- 	.txb		= 0x5000,
- };
+diff --git a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
+index 0799645a4380..fe699bbe68e7 100644
+--- a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
++++ b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
+@@ -1148,6 +1148,8 @@ &usb_1 {
+ 	dr_mode = "otg";
  
-+static const struct qmp_phy_cfg milos_usb3dpphy_cfg = {
-+	.offsets		= &qmp_combo_offsets_v6,
-+
-+	.serdes_tbl		= sar2130p_usb3_serdes_tbl,
-+	.serdes_tbl_num		= ARRAY_SIZE(sar2130p_usb3_serdes_tbl),
-+	.tx_tbl			= sm8550_usb3_tx_tbl,
-+	.tx_tbl_num		= ARRAY_SIZE(sm8550_usb3_tx_tbl),
-+	.rx_tbl			= sm8475_usb3_rx_tbl,
-+	.rx_tbl_num		= ARRAY_SIZE(sm8475_usb3_rx_tbl),
-+	.pcs_tbl		= sm8550_usb3_pcs_tbl,
-+	.pcs_tbl_num		= ARRAY_SIZE(sm8550_usb3_pcs_tbl),
-+	.pcs_usb_tbl		= sm8550_usb3_pcs_usb_tbl,
-+	.pcs_usb_tbl_num	= ARRAY_SIZE(sm8550_usb3_pcs_usb_tbl),
-+
-+	.dp_serdes_tbl		= qmp_v6_dp_v1_serdes_tbl,
-+	.dp_serdes_tbl_num	= ARRAY_SIZE(qmp_v6_dp_v1_serdes_tbl),
-+	.dp_tx_tbl		= qmp_v6_dp_tx_tbl,
-+	.dp_tx_tbl_num		= ARRAY_SIZE(qmp_v6_dp_tx_tbl),
-+
-+	.serdes_tbl_rbr		= qmp_v6_dp_v1_serdes_tbl_rbr,
-+	.serdes_tbl_rbr_num	= ARRAY_SIZE(qmp_v6_dp_v1_serdes_tbl_rbr),
-+	.serdes_tbl_hbr		= qmp_v6_dp_v1_serdes_tbl_hbr,
-+	.serdes_tbl_hbr_num	= ARRAY_SIZE(qmp_v6_dp_v1_serdes_tbl_hbr),
-+	.serdes_tbl_hbr2	= qmp_v6_dp_v1_serdes_tbl_hbr2,
-+	.serdes_tbl_hbr2_num	= ARRAY_SIZE(qmp_v6_dp_v1_serdes_tbl_hbr2),
-+	.serdes_tbl_hbr3	= qmp_v6_dp_v1_serdes_tbl_hbr3,
-+	.serdes_tbl_hbr3_num	= ARRAY_SIZE(qmp_v6_dp_v1_serdes_tbl_hbr3),
-+
-+	.swing_hbr_rbr		= &qmp_dp_v5_voltage_swing_hbr_rbr,
-+	.pre_emphasis_hbr_rbr	= &qmp_dp_v6_pre_emphasis_hbr_rbr,
-+	.swing_hbr3_hbr2	= &qmp_dp_v5_voltage_swing_hbr3_hbr2,
-+	.pre_emphasis_hbr3_hbr2 = &qmp_dp_v5_pre_emphasis_hbr3_hbr2,
-+
-+	.dp_aux_init		= qmp_v4_dp_aux_init,
-+	.configure_dp_tx	= qmp_v4_configure_dp_tx,
-+	.configure_dp_clocks	= qmp_v3_configure_dp_clocks,
-+	.configure_dp_phy	= qmp_v4_configure_dp_phy,
-+
-+	.regs			= qmp_v6_usb3phy_regs_layout,
-+	.reset_list		= msm8996_usb3phy_reset_l,
-+	.num_resets		= ARRAY_SIZE(msm8996_usb3phy_reset_l),
-+	.vreg_list		= qmp_phy_vreg_l,
-+	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
-+};
-+
- static const struct qmp_phy_cfg sar2130p_usb3dpphy_cfg = {
- 	.offsets		= &qmp_combo_offsets_v6,
+ 	/* USB 2.0 only, HW does not support USB 3.x */
++	phys = <&usb_1_hsphy>;
++	phy-names = "usb2-phy";
+ 	qcom,select-utmi-as-pipe-clk;
  
-@@ -5681,6 +5726,10 @@ static const struct of_device_id qmp_combo_of_match_table[] = {
- 		.compatible = "qcom,hawi-qmp-usb3-dp-phy",
- 		.data = &hawi_usb3dpphy_cfg,
- 	},
-+	{
-+		.compatible = "qcom,milos-qmp-usb3-dp-phy",
-+		.data = &milos_usb3dpphy_cfg,
-+	},
- 	{
- 		.compatible = "qcom,nord-qmp-usb3-dp-phy",
- 		.data = &nord_usb3dpphy_cfg,
+ 	status = "okay";
+diff --git a/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts b/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts
+index 1ffd0aedfa0a..7e13c7143ca4 100644
+--- a/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts
++++ b/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts
+@@ -1210,6 +1210,8 @@ &ufs_mem_phy {
+ 
+ &usb_1 {
+ 	/* USB 2.0 only, HW does not support USB 3.x */
++	phys = <&usb_1_hsphy>;
++	phy-names = "usb2-phy";
+ 	qcom,select-utmi-as-pipe-clk;
+ 
+ 	status = "okay";
+diff --git a/arch/arm64/boot/dts/qcom/milos.dtsi b/arch/arm64/boot/dts/qcom/milos.dtsi
+index 216254b51903..05913a38de14 100644
+--- a/arch/arm64/boot/dts/qcom/milos.dtsi
++++ b/arch/arm64/boot/dts/qcom/milos.dtsi
+@@ -20,6 +20,7 @@
+ #include <dt-bindings/interconnect/qcom,osm-l3.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
+ #include <dt-bindings/mailbox/qcom-ipcc.h>
++#include <dt-bindings/phy/phy-qcom-qmp.h>
+ #include <dt-bindings/power/qcom,rpmhpd.h>
+ #include <dt-bindings/soc/qcom,gpr.h>
+ #include <dt-bindings/soc/qcom,rpmh-rsc.h>
+@@ -1136,7 +1137,7 @@ gcc: clock-controller@100000 {
+ 				 <&ufs_mem_phy 0>,
+ 				 <&ufs_mem_phy 1>,
+ 				 <&ufs_mem_phy 2>,
+-				 <0>; /* usb3_phy_wrapper_gcc_usb30_pipe_clk */
++				 <&usb_dp_qmpphy QMP_USB43DP_USB3_PIPE_CLK>;
+ 
+ 			power-domains = <&rpmhpd RPMHPD_CX>;
+ 
+@@ -2319,6 +2320,62 @@ usb_1_hsphy: phy@88e3000 {
+ 			status = "disabled";
+ 		};
+ 
++		usb_dp_qmpphy: phy@88e8000 {
++			compatible = "qcom,milos-qmp-usb3-dp-phy";
++			reg = <0x0 0x088e8000 0x0 0x3000>;
++
++			clocks = <&gcc GCC_USB3_PRIM_PHY_AUX_CLK>,
++				 <&rpmhcc RPMH_CXO_CLK>,
++				 <&gcc GCC_USB3_PRIM_PHY_COM_AUX_CLK>,
++				 <&gcc GCC_USB3_PRIM_PHY_PIPE_CLK>;
++			clock-names = "aux",
++				      "ref",
++				      "com_aux",
++				      "usb3_pipe";
++
++			power-domains = <&gcc USB3_PHY_GDSC>;
++
++			resets = <&gcc GCC_USB3_PHY_PRIM_BCR>,
++				 <&gcc GCC_USB3_DP_PHY_PRIM_BCR>;
++			reset-names = "phy",
++				      "common";
++
++			#clock-cells = <1>;
++			#phy-cells = <1>;
++
++			mode-switch;
++			orientation-switch;
++
++			status = "disabled";
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					usb_dp_qmpphy_out: endpoint {
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					usb_dp_qmpphy_usb_ss_in: endpoint {
++						remote-endpoint = <&usb_1_dwc3_ss>;
++					};
++				};
++
++				port@2 {
++					reg = <2>;
++
++					usb_dp_qmpphy_dp_in: endpoint {
++					};
++				};
++			};
++		};
++
+ 		remoteproc_wpss: remoteproc@8a00000 {
+ 			compatible = "qcom,milos-wpss-pas";
+ 			reg = <0x0 0x08a00000 0x0 0x10000>;
+@@ -2409,8 +2466,10 @@ &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
+ 					 &cnoc_cfg SLAVE_USB3_0 QCOM_ICC_TAG_ACTIVE_ONLY>;
+ 			interconnect-names = "usb-ddr", "apps-usb";
+ 
+-			phys = <&usb_1_hsphy>;
+-			phy-names = "usb2-phy";
++			phys = <&usb_1_hsphy>,
++			       <&usb_dp_qmpphy QMP_USB43DP_USB3_PHY>;
++			phy-names = "usb2-phy",
++				    "usb3-phy";
+ 
+ 			snps,dis-u1-entry-quirk;
+ 			snps,dis-u2-entry-quirk;
+@@ -2437,6 +2496,14 @@ port@0 {
+ 					usb_1_dwc3_hs: endpoint {
+ 					};
+ 				};
++
++				port@1 {
++					reg = <1>;
++
++					usb_1_dwc3_ss: endpoint {
++						remote-endpoint = <&usb_dp_qmpphy_usb_ss_in>;
++					};
++				};
+ 			};
+ 		};
+ 
 
 -- 
 2.56.1
