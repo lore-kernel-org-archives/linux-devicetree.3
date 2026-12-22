@@ -1,109 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975012;
-	b=He/qTtnuN676wioD0wMPi8FZP/C0+a7gVyrdemqC1l3MdrmukkLyRvuHTMYHAEIhn2mc
-	 OH2Ep2q0T7ki7OlkJaE0dL1bire8KVmEyRsHFLrQb4eXyiaWmwJGzeaIWxYEV63oPfD2Q
-	 Oi1nxSTwAxq2TTl4S8hkluCVongCFyCr390AjTtTDY7NLI0eGMSXAiHgL90IqtZ3Fbsi8
-	 45QRWmSBKV/NJ2F+I+oFOvF9gBwb1wOuEnx0KQNtNMboLXtm1Gw2vURCQ7iU/lhfYJeoM
-	 5kXlkAIutII+UEkHM26GCH3XfOEaV5aKdO9zB/58MMLvJpbx0cnCMksqEd3eU5tKk5w==
+	t=1797975821;
+	b=sNx+EUhPopO7YWcRfuGAKP/ScACg2k8L9lTKmjY/+Dn11U0RkE3Y0qvXwyRTX6PMJX1K
+	 ApI6Vrws8cP/lMeKObWfCn2VsXoKE9ys+k9cgqk6sICWqUfsNBQe5NaBWZ6/9FB2bDYFM
+	 0uU+MgH92PP0PneItrOQWfh5jLxtyFQyLCEYmVQS6PVHBCkJfAKSHnvEXWKuKvSvrWDGk
+	 1UPUOgV4fRoKM2BclyY4pCqRX4vJvTVVxF+Rf3zV/IYKLINkFRdySEd0fXzjauAs4jSI6
+	 hmTBVY7F613XimyVQlQPUuHRS/nnIYJ3ivorXPuQfd2DTNn//Q0sfSlxHczjWYai9MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975012;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+Pr7QCqlirmvfdpI7hyBjPTch9ToVxRDlhzsSYiyfo8=;
-	b=tMtB0bDYr2+HKE+vyj3veUMH1Q3ST0/LrjPonH6t9+HBoX1F1GMagqCcQDjSKHgztNfx
-	 LXMqZfXo80fMlGQgewMeuWZR4+eno8EKRDv69KBIw4Vl9sY2WeAi8k4I3YGMCongTio5d
-	 hnkVKo9/Vw5hpi/8vX5fabI/omZb+Vhqu+3dwqvMXvQzic0rLBcoo7UewFottqp6satoZ
-	 v9SKPBvUYGl3HBlmCJggwlRbCL9mwpklrpZ2hz4Av+fhdYC6sT+1KQ3P434mKH3LfmZz2
-	 A6WtwaPrucEfp9wbKhncPJsXE9W8v+khXOLaZvs6wr3uak2SmJwYK5mxuRGMbcvbeMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975821;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lu3yqqQX0YruK3kWfPpNFzae1IUWvimekef5uaXhYGU=;
+	b=2eXMDYuSbwXdvxun5nZRiU4NERcufTTvWAKkZFLADhDl/xsq313vwLUwghLnj3lDc2Yi
+	 g6QY4ez+nTN/+oc5fzZpcNFR78B9VpLFYHa+PNCR9MyMKkUMZpr6XbFKOymYebLm1HgmD
+	 9KBWGU20K3O05cy5biDcvq4NXF+T+6UxLyQ+6m4bByJ8+7eNoN2iipSnJCXdaTUy5jVqi
+	 p4FaYrPzXbdh0FRXzNetupk/3zZvEVMFASJ9HbNUeeNKlpwlpfnVq5RcMwGSqfY32x9BD
+	 pUjNp6EsA0TTUAhwTNaKgkxg0nnnwVInoR+o8L4zDLC5iD8loaYHm5aEbGYBIecjhYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="F2hyFA/R";
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S53saDTy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 712D5606A33B
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 21:30:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 712D5606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6F6606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 21:43:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=F2hyFA/R
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6d0207e15b8so1695310a12.0
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 13:30:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797975011; x=1798579811; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+Pr7QCqlirmvfdpI7hyBjPTch9ToVxRDlhzsSYiyfo8=;
-        b=F2hyFA/R64VrGl5yS/dGUz4KxQaSYRIvIo6SKeMLJdDI3/mX4HuLNdRLR8FErsZWea
-         WjwzRceEYFFiCkE6/NhMdQlTRet69zkyuLbDI3YWHfvnGkUD5M5ybIjgjDqyWNtJlmiI
-         LwVSbZrCSaoqmNGlRbZQoclZdmREYTki3GxAKf3KdbRZUe714NOoZcXoAKxO5HucTyZv
-         3dcF6O9SKBJHMQ14kN6DT4BJqAgXa0/M/8Dd2DAFmOH0x/tav8uKVu/QncePHMCLMQ7s
-         CEz7CHP+9bpYDJEXM0/4hzkV08NfWUA7fu0EiiC+eMY4+iUzX1cOX3FNA0+y6o6cJzvP
-         OViw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797975011; x=1798579811;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+Pr7QCqlirmvfdpI7hyBjPTch9ToVxRDlhzsSYiyfo8=;
-        b=DejQxIX8mOA1kwE5OgJIVmlOD1mFu5bzkDuUgmEUG6WGYhBLM4fwIpLXbUHWe5nJPd
-         qf9PYSzMjbi3lZeYfpR4kLYO/Y9BkrTKp8TmKQ/Q4JufUXXqYelXfhhV3bBJQ12SmG3f
-         xp3kSdVTQB5YuMtcY1tzpf+aTkur7X/oAIYn0d6Hf09f/zoq37cWdJkRNFD+XLTMQ23K
-         NdC9oL5Ij+0rd0KDvJWwIv+Bs4LvRYxXZlQk/Xt6RDr8JHTlsUChRPZyncnxYgpeIPx3
-         QBcX6eSnYielFokWd1dwwtoIpqoLLcxKDpiBPLhGvfLZU9wQJoe3wncTPsMS0s8bHvCn
-         tG2g==
-X-Forwarded-Encrypted: i=1; AL+hErErd11IqJ5pVfwvPOyN/JLqLkVEEVTicRVdckoB9ffmjDM0YF9Za7bJ1m8IVMUn7Rt3BgmBJZh485Ij@vger.kernel.org
-X-Gm-Message-State: AB4q+uElTf/rdV/908o6Apa2J91PMwi7aAKgGe+sbI7RJLCDOXwwQmFq
-	wm3Mhl9e6+YdtZijR7uJ1c199qOLYcbGVWIQlvUY9J8179LFOwN74S1r7mf+islioQ==
-X-Gm-Gg: AZFdTZe+N5cviz1d9pghMG6ap2UiIvWhqU7bxAOddct7T+U6GudR1E4/hafzYtZviRE
-	jV9+a9QYRHhESmmmVGUhlAT1QGCY4syYl/Pd8c9xg0xm2p6OBIIOxHlc8nBSm1i0WGoEOfh82w8
-	g4+fzqzcvxb6+zJedm3lZCzXyJyGjP+eQZCKVyHt5vR+eCRK30zXrzNhCjHNF+ig0ASP5xTxGTO
-	x3l+cSOWuOmsY99soyPNNiFKL3TIHz1mDftgaCmHwJX42fA/O13Xe/aNpD+/VhXw4nNS6F5uhRi
-	H7o6zO5e0A+CS/dkhLnCILFn7UDG3DSzjj/ojPE2PGNMxZy1xNeaWYsjr0YfkpLQU+91NMKlmMl
-	58Kazi/MK7U+BPt6aedJhwJUAqNFUevMvBzwvDiFV6HKd81CRrcwKS2jeD5+7+CsuRmjg6gQr6l
-	/dsATCccWzGjYjUofOQlD9t7YnYvVhtOGP25nbR9uLsGBUDZoJns/tLibIVxSi1G77/qg0jEe7q
-	vpgkPvxvF03jYn10Hx27a3wOBoJmw4t9DkuJCklzVWPuAaBzVYgh5p19BUncJW08yl85uRWAIrM
-	4wapXyFMfuIacfBB3b+UHk4Vl7Zi6bazkozhg01VNI8zsjCyhOifOMRxQr5wxr7TunO27I2SNhS
-	6iWsfwCdzSjoVr51VmAFp/MnYfSZqVbwVRBcGf4PMcut/KEqG4JYqWOtMtx8eTgInqsaMCxKrAT
-	IjBwMRxGl1iTUMFpxmGxBBuZXKqb5kSinCXBEZ9+3c6xP9KjaI3Ju/IVeOFj1u97iiWiSinw3eB
-	TOUcJVMW0hIZR65ZewbmGaIGkA6bF0EKUl2vFn4hZSdC4NHER4wEL/UwYdkabslGZT+g1p6CGN0
-	SHXrnq6In6G+LCEJvl0Wbg48X8NP5yesqw13B+FF1ONk8M6iWQ+M
-X-Received: by 2002:a05:6402:4510:b0:6d0:e82f:de05 with SMTP id 4fb4d7f45d1cf-6d2ff5e4d76mr1932315a12.9.1797975010802;
-        Tue, 22 Dec 2026 13:30:10 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d077ef6f15sm2202864a12.26.2026.12.22.13.30.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:30:09 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>
-Cc: Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Robert Marko <robimarko@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] arm64: dts: qcom: ipq8074: Pass the USB3 PHY PIPE clocks to GCC
-Date: Tue, 22 Dec 2026 22:30:01 +0100
-Message-ID: <20261222213001.1600696-4-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222213001.1600696-1-julius@bairaktaris.de>
-References: <20261222213001.1600696-1-julius@bairaktaris.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S53saDTy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC0C1F000D9;
+	Tue, 22 Dec 2026 21:43:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797975820;
+	bh=lu3yqqQX0YruK3kWfPpNFzae1IUWvimekef5uaXhYGU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=S53saDTyi+B2DPLlIzA6+qGSFUzQNhtSdrZU9c0b+PdWsBdyFfJi+FmTXCGobDFU8
+	 ZX4HsYvCftCAmXGjsyxikyQrgVxilNIdUQrNPOXBHulaAam8XBsankiTXwcQm+mkyQ
+	 rcbJ37tJmuAijcQcNkdt5RyunJgQcWMoedQRFNj1JYEaaF+vjtY2I9sa4GYt0hti3B
+	 13ueAqzJzkSe4r8jK+n3X58v+mw7sudIQCkCgxkuU1CdGqHaGu5HpyR05b42azFdQN
+	 mHGPNF8vQAdE36/bpQOlaua0Qy4rf1q/26Vo0pOFIHXzXSZ8OavYjfdxHDpD1aY1ko
+	 nCIfK0DobP3UQ==
+Message-ID: <sashiko-outbox-285060@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH ath-next 2/2] wifi: ath11k: support calibration data
+ from NVMEM
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Julius Bairaktaris" <julius@bairaktaris.de>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261222212954.1594349-3-julius@bairaktaris.de>
+References: <20261222212954.1594349-1-julius@bairaktaris.de>
+ <20261222212954.1594349-3-julius@bairaktaris.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -113,40 +61,146 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 21:43:40 +0000
 
-GCC finds the PIPE clocks of the two USB3 PHYs by their global names.
-Pass them as inputs instead, like those of the PCIe PHYs.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] wifi: ath11k: ath11k_qmi_get_caldata_nvmem() upper bound
+  ignores cal_offset
+- [Medium] wifi: ath11k: async nvmem_cell_get() in QMI swallows
+  -EPROBE_DEFER
+- [Medium] wifi: ath11k: repeated high-order kzalloc via
+  nvmem_cell_read() on FW restart
+- [Low] wifi: ath11k: ath11k_qmi_get_caldata_nvmem() accepts zero-length
+  cell
+--
 
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
- arch/arm64/boot/dts/qcom/ipq8074.dtsi | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+commit 53a1a793b02bc4604dc9c05f2ebf9f0ac23f566f
+Author: Robert Marko <robimarko@gmail.com>
 
-diff --git a/arch/arm64/boot/dts/qcom/ipq8074.dtsi b/arch/arm64/boot/dts/qcom/ipq8074.dtsi
-index b1093fbbc15a7..ca8f802aa3130 100644
---- a/arch/arm64/boot/dts/qcom/ipq8074.dtsi
-+++ b/arch/arm64/boot/dts/qcom/ipq8074.dtsi
-@@ -390,13 +390,17 @@ gcc: clock-controller@1800000 {
- 				 <&pcie_qmp0>,
- 				 <&pcie_qmp1>,
- 				 <&cmn_pll IPQ8074_BIAS_PLL_CC_CLK>,
--				 <&cmn_pll IPQ8074_BIAS_PLL_NSS_NOC_CLK>;
-+				 <&cmn_pll IPQ8074_BIAS_PLL_NSS_NOC_CLK>,
-+				 <&ssphy_0>,
-+				 <&ssphy_1>;
- 			clock-names = "xo",
- 				      "sleep_clk",
- 				      "pcie0_pipe",
- 				      "pcie1_pipe",
- 				      "bias_pll_cc",
--				      "bias_pll_nss_noc";
-+				      "bias_pll_nss_noc",
-+				      "usb0_pipe",
-+				      "usb1_pipe";
- 			#clock-cells = <1>;
- 			#power-domain-cells = <1>;
- 			#reset-cells = <1>;
--- 
-2.53.0
+wifi: ath11k: support calibration data from NVMEM
 
+This commit adds support for reading ath11k calibration data from a
+Device Tree NVMEM cell named "calibration" in ath11k_qmi_load_bdf_qmi(),
+falling back to the existing calibration files if the cell cannot be
+read.
+
+> diff --git a/drivers/net/wireless/ath/ath11k/qmi.c b/drivers/net/wireless=
+/ath/ath11k/qmi.c
+> index 7dc07339b9579..a7325fc6782c0 100644
+> --- a/drivers/net/wireless/ath/ath11k/qmi.c
+> +++ b/drivers/net/wireless/ath/ath11k/qmi.c
+
+[ ... ]
+
+> @@ -2410,14 +2411,45 @@ static int ath11k_qmi_load_file_target_mem(struct=
+ ath11k_base *ab,
+>  	return ret;
+>  }
+> =20
+> +static int ath11k_qmi_get_caldata_nvmem(struct ath11k_base *ab,
+> +					void **data, u32 *len)
+> +{
+> +	struct nvmem_cell *cell;
+> +	size_t cell_len;
+> +	void *buf;
+> +
+> +	cell =3D nvmem_cell_get(ab->dev, "calibration");
+> +	if (IS_ERR(cell))
+> +		return PTR_ERR(cell);
+> +
+> +	buf =3D nvmem_cell_read(cell, &cell_len);
+> +	nvmem_cell_put(cell);
+> +	if (IS_ERR(buf))
+> +		return PTR_ERR(buf);
+
+[Severity: Medium]
+Can calling nvmem_cell_read() on every firmware boot and crash recovery
+fail under memory fragmentation?
+
+nvmem_cell_read() allocates the entire cell with kzalloc(), unlike the
+firmware-loader path which uses vmalloc().  For typical 64-128 KiB ath11k
+calibration cells, that is an order-4 to order-5 contiguous allocation
+above PAGE_ALLOC_COSTLY_ORDER.
+
+During a runtime firmware restart on a fragmented system, that allocation
+can stall in compaction or return -ENOMEM, falling through to missing
+calibration files and leaving the device stuck in ATH11K_FLAG_QMI_FAIL.
+Caching the calibration data once during probe would avoid repeated
+high-order allocations on restart.
+
+> +
+> +	if (cell_len > ab->hw_params.fw.board_size) {
+> +		ath11k_warn(ab,
+> +			    "invalid calibration data length in nvmem-cell 'calibration': %zu=
+ > %zu\n",
+> +			    cell_len, ab->hw_params.fw.board_size);
+> +		kfree(buf);
+> +		return -EMSGSIZE;
+> +	}
+
+[Severity: High]
+Does this upper bound allow an out-of-bounds MMIO write on fixed_bdf_addr
+targets?
+
+On targets such as IPQ8074 (board_size 256 KiB, cal_offset 128 KiB),
+ath11k_qmi_load_file_target_mem() maps only board_size bytes with
+ioremap(), adds cal_offset to bdf_addr for ATH11K_QMI_FILE_TYPE_CALDATA,
+and copies len bytes with memcpy_toio().
+
+Any calibration cell larger than board_size - cal_offset (for example, a
+256 KiB ART partition) passes this check and writes past the end of the
+ioremap() window, triggering a page fault or corrupting adjacent memory.
+
+> +
+> +	*data =3D buf;
+> +	*len =3D cell_len;
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+Should this also reject a zero-length NVMEM cell?
+
+For an empty DT cell, nvmem_cell_read() returns ZERO_SIZE_PTR with
+cell_len =3D=3D 0, which passes IS_ERR() and bypasses the calibration file
+fallback.  ath11k_qmi_load_file_target_mem() then skips its
+while (remaining) loop and returns 0 without sending any QMI request.
+
+[ ... ]
+
+> @@ -2461,6 +2493,15 @@ static int ath11k_qmi_load_bdf_qmi(struct ath11k_b=
+ase *ab,
+>  		fw_size =3D ATH11K_QMI_MAX_BDF_FILE_NAME_SIZE;
+>  	} else {
+>  		file_type =3D ATH11K_QMI_FILE_TYPE_CALDATA;
+> +		ret =3D ath11k_qmi_get_caldata_nvmem(ab, &caldata, &fw_size);
+> +		if (!ret) {
+> +			tmp =3D caldata;
+> +			goto load_caldata;
+> +		}
+> +
+> +		ath11k_dbg(ab, ATH11K_DBG_QMI,
+> +			   "failed to load calibration data from nvmem-cell: %d, try file nex=
+t\n",
+> +			   ret);
+
+[Severity: Medium]
+Can -EPROBE_DEFER from nvmem_cell_get() permanently break boot here?
+
+ath11k_qmi_load_bdf_qmi() runs asynchronously from
+ath11k_qmi_driver_event_work() after probe() has already returned 0, and
+any error from ath11k_qmi_get_caldata_nvmem() falls through to the
+calibration file lookup.
+
+If an NVMEM provider or layout driver has not yet populated the cell,
+of_nvmem_cell_get() returns -EPROBE_DEFER.  On a board without userspace
+calibration files, the file fallback fails with -ENOENT and
+ath11k_qmi_driver_event_work() permanently sets ATH11K_FLAG_QMI_FAIL.
+
+Acquiring or reading the calibration cell synchronously during probe()
+would allow -EPROBE_DEFER to propagate to the driver core.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222212954.1594=
+349-1-julius@bairaktaris.de?part=3D2
