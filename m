@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797948836;
-	b=z4BxeZcqXPd23eY047fmwa2kCJX6N04453BZ+53KjQQDG9ufPQt6iS92RPALRK7CG/zQ
-	 K49x5hwjaEXKlktbviopu4xWtZRjYrroSMM6oCjjDnRGKzZC37wTISL4/lL+uQZL3ouDi
-	 P78dE6C1mBESbwB9cu545Pv0lyP6+jzVPBGq8VcfSlAEECW5TEPmuURYOMiyILeSTTwHN
-	 JmQYxvbc5oITOlbvhXoaxwHkia+KjOUn2PU4wfbuPah9Hwyso10l5al67SYnxiuCPJoyG
-	 WH0k6GJg+QXRNUQ5hJ/f1tWmvVhuovYnLG7rx4uZ2UcdGqF2aweS5/9Gz8Y5yGA7wIw==
+	t=1797948978;
+	b=3Qjo+SKCEs0s1ReaRwrOIymrauuqnW7ZqRaPfp+9ONX/EJxPIMLczoBlSiUBCv/h9B8X
+	 f5yzvHXQ4twVqlFsjOjJYaCdfdYCJJ7cIzVeYFf9e26YRbetwRpqpTVTpo/t6o/jMv1az
+	 AYihS3orfkRkv4nVM2+n3dxlrTjq1qCUFpzpOUtKxRhpOdBCaVOPWwtiot0Xq4L5iFQXd
+	 dr4BVNF8vPCx/MS50nnYMJrcCnKsyzXbeO9BHItkjY0Nxxw7jp8qfGc89jNjayBePWFp3
+	 u76TTVvbdF5KXCs7wQULoBEkvE8oPgs3vSVrKkwlcJT4vUQAxJqgL1lJRBDQn++74lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797948836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948978;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=OEFRiO4vDX8Rbw73/INo7fSsLZV0RbRf67kkNucBysA=;
-	b=TxwL2AP9R4deYQLMKTeUI6PlUcGT70vDDFW6rxAVYUxyJ+wcUcvn0hFuSsVUN9m6JhKD
-	 LqMqAOnBFyClHQH/3Lg+eqkOdZZIGsmt436Pjb/t9WiWV4VnszgrMuZKQZE78AW5DQKET
-	 wuecWoKOJytVTfKN09ZC3BBNbelSno5X9O280nTaHtaeOxKXPZjvq2wtvClReD/MVk7Yl
-	 Qn3j90j66HZWsXtkIYMTgXE4roEo9rV9waYeSW2quG4kGep83QeiFIVIgY5veKksuieVE
-	 EIfXylC5g4tUv1fMwjuRdb2GdUMkL4aD0yKBFjalnp+g+UTn2MHASV7+/r6Rhj4x9zQ==
+	bh=gOJ8kyCW6McAhHIemaQG7uurh6fS+YhvEXr2K0/m5VE=;
+	b=nG9X8IBWr7t/2VmUTV4ekfvW1jaRpDERx8oCoggtbjTN4b2e08Du+NpsosJfyo7wBc/2
+	 1BzfdOe245x53/cc4FdG08iBxHJtcB6DKunA/Ht9lNaIHef+ISts7r6l8+QOksMmM32X6
+	 vxivdQbBg5B8vGjzmIqwK8txd/o6ThRGiRyxLGaDucLbv70NFiBJ49WF3dws7EVnu2UVv
+	 4O90aKEt08YYtvkk/yzPtrKxOIxmPsAW9naUz1WhNC3zrMTpbzTNyeyHlswM8AfqJ4QH5
+	 HCmDlYcSmP56oFqAzOxdYhNOHO5rcRCJMz6pktkg91IRXaOR5PtVxKhEOvoqqMd2exg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nS7LqTgi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXCZg3EI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D927606A336
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 14:13:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4F7606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 14:16:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nS7LqTgi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A56A01F000DE;
-	Tue, 22 Dec 2026 14:13:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXCZg3EI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B17211F000DA;
+	Tue, 22 Dec 2026 14:16:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797948835;
-	bh=OEFRiO4vDX8Rbw73/INo7fSsLZV0RbRf67kkNucBysA=;
+	s=k20260515; t=1797948977;
+	bh=gOJ8kyCW6McAhHIemaQG7uurh6fS+YhvEXr2K0/m5VE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nS7LqTgi2QLS+KiYXYz69LFZYobZSz00R0hMVRhK2v4x7pEBpl+Iz5Z7mHNQDh9Oz
-	 GP9DFbSKOEhCI3fdj3brQ+1CsigIgzX8npX1/9FGDttv9tfttAe4dV54joUYs+Yx1c
-	 iaGJrOwN+C9U4Fkb1dIwDYNWfl2cZpyblpYBvYkQh7Dk+rdMHKF2JlnzpmGOzGwyI2
-	 rabFmo1dCWXALkWeaVw1aWEddIObDJdQjO+5BwPPxKsBWpLmBZRmhE92ASNC+cCNBq
-	 hHTzQ+zB23WZD6GOkAJYCmWhd2GZ73k8ixo7mpS8/G8mpTjl4CmqKsrhMMOp0OsUFs
-	 ghQWrulSSEq2A==
-Message-ID: <sashiko-outbox-284449@kernel.org>
+	b=dXCZg3EI79CG+c/AmXhv83kCq/94805fvDuS4JObTLd4YVc+QD6144jUPfTd333fp
+	 Q5ezbvefDCy9zwgXVyCp+1nCphUV2JylP1QIa1t0n9/tRAG3a6lybeOGbQ4dX+4Fuu
+	 Cya1yFTZI83gy4HTtQNZBNRfvVyXGZixSDpM5WJ7+Pz9r7vDIiWKXaMgeA/SdvcI0w
+	 nspMomNaKqDgzCJ9c9Fh50rSnbK9R9TT1oYUj3yR8G1n1RyxzcWkM1OHgJ8jgGTBS/
+	 4FaAMaW16nj2yKxvB8RHA+LXCkJ4pvaMvhc+iess0E/wsqjtJWXwgSO7X/VMO/I4q6
+	 lsrIrQplt6nzw==
+Message-ID: <sashiko-outbox-284450@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: iio: magnetometer: Add Bosch BMM350
+Subject: Re: [PATCH 2/2] iio: magnetometer: Add Bosch BMM350 driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jakkapong Saksrisuwan" <me@jakkapong.dev>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <70715da7ca47cc7e530257effd1f0da98d715149.1797947225.git.me@jakkapong.dev>
+In-Reply-To: <893553c2247f0de388dc73965b76af5e66c047ee.1797947225.git.me@jakkapong.dev>
 References: <cover.1797947225.git.me@jakkapong.dev>
- <70715da7ca47cc7e530257effd1f0da98d715149.1797947225.git.me@jakkapong.dev>
+ <893553c2247f0de388dc73965b76af5e66c047ee.1797947225.git.me@jakkapong.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,55 +60,162 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 14:13:55 +0000
+Date: Tue, 22 Dec 2026 14:16:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Low] MAINTAINERS: F: entry references non-existent bmm350.c in
-  dt-bindings commit
-- [Low] MAINTAINERS: redundant linux-iio mailing list in BMM350 driver
-  entry
+- [Medium] iio: bmm350: bmm350_resume() skips chip reinitialization
+  after power loss
+- [Medium] iio: bmm350: missing PMU_CMD_UPD_OAE commit and staging
+  register read
+- [Low] iio: bmm350: use pm_sleep_ptr() for bmm350_pm_ops in
+  bmm350_driver
+- [Low] iio: bmm350: ignored regmap_config.max_raw_read and unchecked
+  rx_buf read size
+- [Low] iio: bmm350: signed 64-bit multiplication overflow in
+  bmm350_q16_div()
 --
 
-commit 881432eb4d93795dbe3a33e81173517df94943d8
+commit 4cabedabab886969967093872f614697bcfd5fac
 Author: Jakkapong Saksrisuwan <me@jakkapong.dev>
 
-dt-bindings: iio: magnetometer: Add Bosch BMM350
+iio: magnetometer: Add Bosch BMM350 driver
 
-This commit adds the devicetree binding schema for the Bosch BMM350
-three-axis I2C magnetometer and registers a MAINTAINERS entry for it.
+This commit adds an IIO driver for the Bosch BMM350 three-axis magnetometer
+over I2C with a custom regmap bus, OTP calibration loading, fixed-point
+compensation, and direct channel reads.
 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index db097828036f9..ff1ab117b02ef 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -4953,6 +4953,13 @@ S:	Maintained
->  F:	Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
->  F:	drivers/iio/imu/bmi323/
-> =20
-> +BOSCH SENSORTEC BMM350 MAGNETOMETER DRIVER
-> +M:	Jakkapong Saksrisuwan <me@jakkapong.dev>
-> +L:	linux-iio@vger.kernel.org
+> diff --git a/drivers/iio/magnetometer/bmm350.c b/drivers/iio/magnetometer=
+/bmm350.c
+> new file mode 100644
+> index 0000000000000..d83e9d08c8130
+> --- /dev/null
+> +++ b/drivers/iio/magnetometer/bmm350.c
+
+[ ... ]
+
+> +	msgs[1].len =3D val_size + BMM350_DUMMY_BYTES;
+> +	msgs[1].buf =3D data->rx_buf;
+
+[ ... ]
+
+> +static const struct regmap_bus bmm350_regmap_bus =3D {
+> +	.read =3D bmm350_regmap_i2c_read,
+> +	.write =3D bmm350_regmap_i2c_write,
+> +};
+> +
+> +static const struct regmap_config bmm350_regmap_config =3D {
+> +	.reg_bits =3D 8,
+> +	.val_bits =3D 8,
+> +	.max_register =3D BMM350_REG_CMD,
+> +	.max_raw_read =3D BMM350_MAX_DATA_LEN,
+> +};
 
 [Severity: Low]
-Should this L: linux-iio@vger.kernel.org line be dropped?  Both file
-patterns are already covered by the IIO subsystem entry, and commit
-17b43afc6bae ("iio: MAINTAINERS: Drop redundant iio list from drivers")
-removed redundant linux-iio lists from individual driver entries.
+Is .max_raw_read in bmm350_regmap_config ignored here?  In __regmap_init(),
+when a regmap_bus is provided, map->max_raw_read is copied only from
+bus->max_raw_read, leaving it at 0 (unlimited) instead of chunking reads to
+BMM350_MAX_DATA_LEN.
 
-> +S:	Maintained
-> +F:	Documentation/devicetree/bindings/iio/magnetometer/bosch,bmm350.yaml
-> +F:	drivers/iio/magnetometer/bmm350.c
+Because bmm350_regmap_i2c_read() also does not check val_size against
+BMM350_MAX_DATA_LEN, any future raw or bulk read larger than 12 bytes would
+overflow the 14-byte data->rx_buf.  Moving .max_raw_read to
+bmm350_regmap_bus and rejecting val_size > BMM350_MAX_DATA_LEN in
+bmm350_regmap_i2c_read() would avoid this.
+
+[ ... ]
+
+> +static int bmm350_q16_div(s64 numerator, s64 denominator, s64 *result)
+> +{
+> +	if (!denominator)
+> +		return -ERANGE;
+> +
+> +	*result =3D div64_s64(numerator * BMM350_Q16_ONE, denominator);
+> +	return 0;
+> +}
 
 [Severity: Low]
-Does this F: entry reference drivers/iio/magnetometer/bmm350.c before
-it exists in the tree?  Running scripts/get_maintainer.pl --self-test
-at this commit warns that no file matches the pattern.
+Can numerator * BMM350_Q16_ONE overflow s64 here?  With extreme or corrupted
+OTP calibration values, bmm350_comp_axis() can divide by a tiny non-zero
+denominator (such as 1) and pass an amplified value larger than
+S64_MAX / BMM350_Q16_ONE into bmm350_comp_cross().
 
-Although the file is added later in commit "iio: magnetometer: Add
-Bosch BMM350 driver", adding this F: line in that commit instead keeps
-each patch self-contained.
+When bmm350_comp_cross() then calls bmm350_q16_div(), the multiplication
+wraps around to a bogus result instead of returning -ERANGE.  Using
+check_mul_overflow() would catch this cleanly.
+
+[ ... ]
+
+> +/* 100 Hz, two-sample averaging, and all three axes. */
+> +static int bmm350_configure(struct bmm350_data *data)
+> +{
+> +	int ret;
+> +
+> +	ret =3D regmap_write(data->regmap, BMM350_REG_PMU_CMD_AGGR_SET,
+> +			   FIELD_PREP(BMM350_AVG_MASK, BMM350_AVG_2) |
+> +			   FIELD_PREP(BMM350_ODR_MASK, BMM350_ODR_100HZ));
+> +	if (ret)
+> +		return ret;
+> +
+> +	return regmap_write(data->regmap, BMM350_REG_PMU_CMD_AXIS_EN,
+> +			    BMM350_AXIS_EN_ALL);
+> +}
+
+[Severity: Medium]
+Does bmm350_configure() ever commit the staged ODR, averaging, and
+axis-enable settings?  On the BMM350, PMU_CMD_AGGR_SET and PMU_CMD_AXIS_EN
+are staging registers that only take effect after writing PMU_CMD_UPD_OAE
+(0x02) to BMM350_REG_PMU_CMD; transitioning directly to normal mode via
+bmm350_set_normal() leaves the chip at its reset default of 1-sample
+averaging instead of BMM350_AVG_2.
+
+In addition, bmm350_read_config() reads the staging register
+BMM350_REG_PMU_CMD_AGGR_SET rather than the active PMU_CMD_STATUS_1 (0x08)
+register, so in_magn_oversampling_ratio reports 2 even when the hardware is
+still using 1-sample averaging.
+
+[ ... ]
+
+> +static int bmm350_resume(struct device *dev)
+> +{
+> +	struct iio_dev *indio_dev =3D i2c_get_clientdata(to_i2c_client(dev));
+> +	struct bmm350_data *data =3D iio_priv(indio_dev);
+> +
+> +	guard(mutex)(&data->lock);
+> +
+> +	return bmm350_set_normal(data);
+> +}
+> +
+> +static DEFINE_SIMPLE_DEV_PM_OPS(bmm350_pm_ops, bmm350_suspend, bmm350_re=
+sume);
+
+[Severity: Medium]
+Will bmm350_resume() leave the chip unconfigured or fail with -EIO after
+power loss?  DEFINE_SIMPLE_DEV_PM_OPS() also wires bmm350_resume() to
+hibernation .restore, and a system sleep state may cut the vdd and vddio
+rails.
+
+After a power-on reset, entering normal mode requires powering off OTP
+(BMM350_OTP_CMD_PWR_OFF_OTP), running bmm350_magnetic_reset(), and
+re-applying bmm350_configure() before bmm350_set_normal().
+
+[ ... ]
+
+> +static struct i2c_driver bmm350_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "bmm350",
+> +		.of_match_table =3D bmm350_of_match,
+> +		.pm =3D &bmm350_pm_ops,
+> +	},
+> +	.probe =3D bmm350_probe,
+> +	.id_table =3D bmm350_id,
+> +};
+
+[Severity: Low]
+Should .pm use pm_sleep_ptr(&bmm350_pm_ops) here?  Taking the address
+directly prevents the compiler from discarding the empty struct dev_pm_ops
+when CONFIG_PM_SLEEP is disabled.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797947225.gi=
-t.me@jakkapong.dev?part=3D1
+t.me@jakkapong.dev?part=3D2
