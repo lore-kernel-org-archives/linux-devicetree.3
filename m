@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934845;
-	b=K2Xt5cKWOjJ8ZdOIjwn4umISQR+dCWbrOTPjeMvAqTOENgJIJNAU8Eh5Cj1erUVRJ4TP
-	 /Tb/ZzvwbP1m2t9z3MfUVLA6O86Z78MFL1J0MvuOwef5Bky6cC9LU0MBZ70zFkkYusDAu
-	 U3VuBDWkFL8iTgyA1XR597wm/wHC3lC8NIbDMvlxC1Q/ZlZvxnsSZVsbzZSqtqd6m8iwx
-	 QspStb+kbGXEMdC9SSBq2hNbjGU9xGpT9hlspUgrpzsQ8YY5FMvKxrGUGSEdltIWGua4Z
-	 AKVEgtqTIfXqMeietPKAsv2YOffRVKbg5iHHhsE96zuzc/03Y+DGdX8MOQ8qBcx0E0A==
+	t=1797935137;
+	b=xXympUHQU7H8/iRaz6ivM/8YYPxOnun4bq2bulcWStZk/uarPOBQh65jaDem51uCtvR5
+	 c9LLww0OB/5PzDeBNtWLrn8lRsn0E0ks1vy9J+XwMEvK9vkSgVM+XZBnzJIK3BS+9oi4Y
+	 g+LmABJtyn9ZuA+h0rLi+SiguYsVpVeYD5/xYYrZx0vR57MTHGxSsJw3fA7fKbxVJ19+b
+	 d3RPzlLlBRk9IOJINFOrXpI4OMNNb3I7I6c823C+aZHl2+/JwKjjR/4fBbDOl25IdEVV4
+	 UiJF1+8YQIlBZTg7aXRfZBJPHDd5IZvE9DsPMUsGvlvOkwmoe/nVuJwqwwt+VuJ5n7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934845;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=hLPKkTalqkWxJuFKfpF/kUKZCzlr/1GCfYqDOtbtia0=;
-	b=WDdyj6ipN7g/64+GJvko0hXemt3bYWPEkufaJNNYBlmrPW/LT3nQWzOVEqoE5O+NVQ39
-	 bPe+VpG4w+Qzj0baVMQqIvtbxedgS8n8toVLSHF+QrhNiGMte6HslWpRHa9rCxEah8WdN
-	 XHv8xqvr1uQmS+6B4PpiAVs9cuG4ds2rBGw4ynbn1EZ6yRsL53df+lplznBVc5FaA6hg9
-	 Q5oYMZILBAq0zK6p7qeNGg/toaCO0DYt9g7j/ZLA4NOFkXg60NqZbCP2OjuaIl+0xS4t0
-	 Ze1tKSBl03H05Hi3ZEZA7klubiNtVb8rKK2ht4wHu3GTpQNZUiASBVVbJXNPEvAVTzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935137;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=JXMq2UPm6OJrD8LAq3jbHL9yJevJ26zuXxAkYul1s7M=;
+	b=YVKhskwteV/dbiwOZC/CoUWbAeMB6x9/W4I8ZWo15ms2MmNRm5vQhQ9HXQ1pSmuQjjHR
+	 q4GC7G87metJ3zORRTfr4EKuhsNHiqnxyXHseg7sO/a8yzZmXAV8zGuKQYmDYX6zIPr4N
+	 EFloDLRxsQLyinOMLELl+5tzVSt6PBykkln9dnLnBzrSJlAkVDIPLcZz35qcFqbz+bz+F
+	 GY78IHskpXRazgjfIKN/TwBuf2knOApsoiHK8nn0Iz04xt1a4OGfT/ZHlfm1apHknSdxf
+	 g7GyTX7mmOeRIokB6AFY5FreiRoAsvHEMlrew4atk96cRz5vIcvGsQWWkFVS2aEhpcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=sLUD+KMH;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0x2P5R2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D63AA606A334;
-	Tue, 22 Dec 2026 10:20:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D63AA606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 145C9606A33B
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 10:25:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=sLUD+KMH
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=hLPKkTalqkWxJuFKfpF/kUKZCzlr/1GCfYqDOtbtia0=; b=sLUD+KMHfzTG3bequeS0dD3ZCU
-	4HKv2Sg4yyl17X0aPp9nb3HfvRITkIU+H4gAGsIjOJ0ooEJmqwNdUUEc7+LlvtOYGvIojo9biTcdg
-	JefaDQir/4J22py2GdawGn2OWdz0UG6srYcDFOAjjIDHY1UBluGOXS8x2lUPC+vQ4Fq0=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xfwyo-006Xug-KY; Tue, 22 Dec 2026 11:20:26 +0100
-Date: Tue, 22 Dec 2026 11:20:26 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Michal Gorlas <michal.gorlas@9elements.com>
-Cc: netdev-bot+sashiko@kernel.org, verdun@hpe.com, nick.hawkins@hpe.com,
-	p.zabel@pengutronix.de, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	hkallweit1@gmail.com, ratbert@faraday-tech.com,
-	marcello.bauer@9elements.com, linux@armlinux.org.uk,
-	tan.siewert@9elements.com, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	georg.hackel@9elements.com
-Subject: Re: [PATCH net-next v4 4/6] dt-bindings: net: add HPE GXP UMAC
- Ethernet controller
-Message-ID: <e10fb559-4ef5-43d2-a1c4-c69caa7fe58e@lunn.ch>
-References: <20261217-umac-v4-4-5b09ed224277@9elements.com>
- <179787964602.3147.1865819792049186051@kernel.org>
- <DNQS97RVBW38.2T8Y0GJN7PB7Q@9elements.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0x2P5R2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF2791F000DD;
+	Tue, 22 Dec 2026 10:25:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797935136;
+	bh=JXMq2UPm6OJrD8LAq3jbHL9yJevJ26zuXxAkYul1s7M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Q0x2P5R24LlBX90shnAo6USx9Z3jUn/Av6Q/PU6q5YMCe7WZv4sZjFHGe60pln+t3
+	 pYxUyW2MjJwIDSeN29edV3PTFlRq3ARVl/73/Cast9fX6wlqcRYLA6+zsIIXWIfc0s
+	 yxWYaQiiVw9kGQTECdOpzEdDOouOXGDSrcF60vSwQGVPOO5UE/pPgJ7WJ4oxEQBMTO
+	 s6UBj5O3yXDXZsR9WHwBrSrWOz0mn8ZylEQv/zMS0xv2thezcl33eER+Fl36FgNsOr
+	 7igeCAVjUH0K7nDD1acwkBcreBQYiWxS3hF9qj9fx9rvgZjwRnhCOQgxwTLlVXEFcv
+	 xVTMqR3LpuK5A==
+Message-ID: <sashiko-outbox-284128@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] dt-bindings: soc: nuvoton: npcm-gcr: Add
+ nuvoton,disable-gfx
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "William A. Kennington III" <william@wkennington.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261222101842.848164-1-william@wkennington.com>
+References: <20261222101842.848164-1-william@wkennington.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,48 +60,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNQS97RVBW38.2T8Y0GJN7PB7Q@9elements.com>
+Date: Tue, 22 Dec 2026 10:25:36 +0000
 
-> > [Severity: Medium]
-> > How would this binding describe a board that uses only the dedicated-PHY
-> > UMAC and has no NC-SI wiring?
-> 
-> Already answered in the previous revision, there exists no such board.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: soc: nuvoton: duplicate gcr label breaks
+  dt_binding_check
+- [Low] dt-bindings: soc: nuvoton: nuvoton,disable-gfx encodes
+  cross-block policy
+--
 
-The review bot tends to consider what is possible, and is not limited
-to what has been done so far. Are there BMCs without NC-SI? Would the
-magic smoke escape from this BMC is such a board were to be built?
+commit a87006777dcf28d1bb7d0337553678fa3e4a4b32
+Author: William A. Kennington III <william@wkennington.com>
 
-> > The PCS for the PHY-connected UMAC can only be described as an
-> > ethernet-pcs@N child of the other UMAC's mdio subnode. The MDIO bus has no
-> > node of its own.
-> >
-> > The if/else above also requires every enabled UMAC node to either set
-> > use-ncsi or provide phy-mode, phy-handle and pcs-handle.
-> >
-> > Suppose such a board sets status = "disabled" on ethernet@c0005000. Its
-> > mdio child and int_pcs0 are then never populated.
-> 
-> *If* such board would exists then, this assumption makes sense. I believe that
-> I have described in cover that this layout is a consequence of the "weirdness"
-> of hardware design, i.e. the internal SGMII PCS instances are both reachable
-> only through the MDIO controller of the second UMAC block. 
+dt-bindings: soc: nuvoton: npcm-gcr: Add nuvoton,disable-gfx
 
-I'm not unhappy with this, there are some FEC based systems which have
-two MACs sharing one MDIO bus etc.
+This patch documents a boolean nuvoton,disable-gfx property on the
+nuvoton,npcm845-gcr binding and adds an example using it.
 
-But what i think it wants is something like having the MDIO bus as a
-totally independent device, so it can be instantiated without the
-MAC. All Linux requires is a phandle pointing to the PCS or PHY. It
-does not care how the MDIO bus was instantiated. That could give you a
-cleaner architecture for the oddness of the hardware.
+> diff --git a/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-g=
+cr.yaml b/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.ya=
+ml
+> index 9f6f009ec991a..8ee3cc69d8763 100644
+> --- a/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.yaml
+> +++ b/Documentation/devicetree/bindings/soc/nuvoton/nuvoton,npcm-gcr.yaml
+> @@ -32,10 +32,28 @@ properties:
+>    reg:
+>      maxItems: 1
+> =20
+> +  nuvoton,disable-gfx:
+> +    type: boolean
+> +    description:
+> +      Disable the host-facing BMC Graphics Core (GFX) via the GCR Module
+> +      Disable Lock Register (MDLR.GFXOFF) and skip GFX pixel clock setup
+> +      on headless boards that do not use BMC graphics.
 
-The LLM does not keep context from one review to another. So don't be
-surprised if it brings the same points up again and again. You can
-however extend the commit message, to try to give it more information,
-to avoid the comments. It is just a tool, so don't get
-upset/frustrated by it.
+[Severity: Low]
+Does nuvoton,disable-gfx belong on the GCR syscon node?
 
-	Andrew
+Devicetree bindings describe hardware rather than firmware initialization
+steps.  On NPCM845, GCR (nuvoton,npcm845-gcr) and the clock/reset
+controller (nuvoton,npcm845-reset) are separate blocks; MDLR is in GCR,
+while GFX_PLL and gfx_pixel_mux are in the clock controller.
+
+MDLR also holds disable-lock bits for other peripherals such as USB
+device blocks, so per-module nuvoton,disable-* flags on the GCR syscon
+do not scale.  Modeling the disabled peripheral or clock setup with
+standard DT properties avoids baking cross-block policy into the ABI.
+
+[ ... ]
+
+> @@ -52,3 +70,9 @@ examples:
+>          idle-states =3D <2>;
+>        };
+>      };
+> +  - |
+> +    gcr: system-controller@f0800000 {
+> +      compatible =3D "nuvoton,npcm845-gcr", "syscon";
+> +      reg =3D <0xf0800000 0x1000>;
+> +      nuvoton,disable-gfx;
+> +    };
+
+[Severity: Medium]
+Does reusing the gcr label here break make dt_binding_check?
+
+dt-extract-example combines all examples into one .example.dts file
+before running dtc, and the first example already defines gcr on
+syscon@800000.  dtc fails on duplicate labels across the tree, and gcr
+is unused in this example anyway, so dropping the label fixes the build.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222101842.8481=
+64-1-william@wkennington.com?part=3D1
