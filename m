@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797955284;
-	b=zmtPH7rgBQVKYSYFxAnl6QGaHXwIN7VV7GbYiTpqB72SB/HIt/iHTFpBPLk16ymff2mh
-	 dGE/ZqOgomEWUZP2FSJnMhuCHYqaB7ERYfUokTXgt1tf7Q4M+paYQi9ITZcpItVjpEScO
-	 kauDzomuVcuPJ9PPn5nRXJsgfxVNzxPTw98RSmomr4L2cHdI/w0D9zlGO6vckcelymoLL
-	 wT/v56KueRaHuT+SCb5bpxUd7DQCR3ECszEAUBxme1Ru+9+0z0C/4NDYq8DRVqeEqiW2H
-	 BDJ8mhG0EsADFJpWcs6+B122tXzkO1mmtmK9PTUESEoJVo1ITSkycLTcd/R4S1Y/lvQ==
+	t=1797955564;
+	b=bbeRJXYaMIZzYusfEmiIvqbU8WJbcz+cJ/33YRsRvNF0PcCcGGLcHig3NJiPiUeSPm5e
+	 8YP10yuFWPbSU1LSLYBjzK4Zs/r1tQ3dmZIvCekys88bDJgrLbZoMGgK6qbAlmBAi/t18
+	 X6dzKVUWn+e3ZH+0EQfuLQ9vQiqgwdd8KqluK5P08GIK7p16H+Mdi9jYZl1B7YoT5u1y6
+	 A9D22bfUvTlh3rnsCecAWDgGxfenU+ceDQLdW+SMNvtVUEcIQ13VIeiWfZf/2yyyPWdtN
+	 cFNFNM9I5wFF8XuAsRaugpTgnHpOQ7qCb3qCmHuXJxwdp7Nl5qwnWG1/oUOuPR/LFYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955284;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9IfAj2WF/cefWSI/R2f21PaThqvIFZ8Y3yUM0ga4iF0=;
-	b=HtEntOdse1HqyWw/Kzcj3Zi+EvmPgD15QH/az/r1m/9LM3ftqgSbCAilfdlpgZXv5klW
-	 bHy+TTWetKVC6lNKa7ZUlJV0zDvemiKdT5vCuZWUWPRaQBXqOc18xGIez/XLtWtiJq/k9
-	 6Qp8C2jcLXSfhxJV5KlyOzw5yvdzp6pvnoKByQl3RG+FoXgarTUtnlY2imE2LSutVtsj8
-	 hE6TT0yGopvUAWbH4/RIfPU5+c+L578CIskaVZr92N/NS+IyLktyAmvp/ncuicVwjyEDg
-	 Zhg3EnhiBR4DkQVkW14pPf+PMxfPP7ZTDjOuUdSMLNJEdor7wLcnhgz5QFZIoUHBVGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955564;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=yUrrEOFEmXIWA2+psy1LkkDikYo08Yt+kT5C0uh2tMk=;
+	b=dBbber5jFZFaBSk92tT8L7XZmF15UvPS/hI9Lt9G8A30ub1GJVatcrddb7ay7muYHt15
+	 ulBatDRQTzAm3Bl/Z1IhxzWKbAuyxcImiPvo8K1e9DpK2Y8vuMMjoCtS3ZkWGjRKLVCr7
+	 tBLscRnwOnTNSwMkXC5eZ4OlqUiHCmDZygEgEVM27OqGlWdiIZNXRDVzHnAmH/QvrjTaP
+	 Y6nc89z/C3wpvknbKtL2wjUj5Oy2IgbYCPiPR1vJtIZASSedckyKKut+XkO4h95f2k10s
+	 4DYHDhhwacBGBf+Xy/1L4GObepqhQScYmQRXCDEuF6gI5vLjvotLL8pe+pdhjHXWVcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksu53odc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=sifive.com;
+	spf=pass smtp.mailfrom=sifive.com;
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=DzODCLhP;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE86606A31A;
-	Tue, 22 Dec 2026 16:01:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73871606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 16:06:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73871606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksu53odc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937D41F000D9;
-	Tue, 22 Dec 2026 16:01:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797955283;
-	bh=9IfAj2WF/cefWSI/R2f21PaThqvIFZ8Y3yUM0ga4iF0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ksu53odcT2spDnKXs9VQoiwlXymKQHD8FbV/z33fMWgAIl+Bynp1lBwresWx+TZcZ
-	 AB9blWlf8lMSuw8jDyjqcVTo3AggXyPIlf9MkxXwvx9zNfpa7aKUxDTpxPJs1KjrlL
-	 vBwa38SMkxv7xvpaLIdi0ubQgj9c5A6jQWxp05TeVBscJVtGqGWcRoJ/Lzt90uFUi/
-	 IL3iC8cG2cHuTu45GxGtohbEVSjlqj2ZsYIm/qr1C2KxaRiqYtNHE254bB4RhJ8Ejo
-	 MfD1R6U2s+M26jlt67V2cLWP+YuFJl2s2qzx07P7A8DxV8Dw27/WN7u4j9rRdyaUxo
-	 8JzIiI5g90e4g==
-Message-ID: <sashiko-outbox-284569@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 4/8] media: Documentation: uapi: Add qcom-camss ISP
- params documentation
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Loic Poulain" <loic.poulain@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261222-camss-isp-ope-v15-4-ad8c9aa52cef@oss.qualcomm.com>
-References: <20261222-camss-isp-ope-v15-0-ad8c9aa52cef@oss.qualcomm.com>
- <20261222-camss-isp-ope-v15-4-ad8c9aa52cef@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=DzODCLhP
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so1154414eec.1
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:06:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sifive.com; s=google; t=1797955563; x=1798560363; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yUrrEOFEmXIWA2+psy1LkkDikYo08Yt+kT5C0uh2tMk=;
+        b=DzODCLhPtT/vT1ZsEyotvCIHPT3RmpmWrPHaaU1IBLEH3+07EvDlL0A8g/1Oixgp8L
+         6XZiUhmN7ay3SS8sJmVRQzQfVZEapj7KdSiSe3weR69icW1ikhHIWUcX9UAKl/Zh+OXC
+         IknODaZiBlDT1fz5FXx2xAoKxvhaxdcB5uZMa8XRBbdnm1g2gLvIv+nAubyPdAL4uxhD
+         VKuz+nuGyOye65fW3CCyleHoI1AaSjHG4jWta231suYHtz6tK2M9ZfEqmjFjLH8s8TSV
+         Wzpt4Efc/sfQCGg8xfZoTeRpy4Tz2d+3qtoa/UwxTLhWik3oZkDk+RxfOFngbLIFpdUI
+         omPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797955563; x=1798560363;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yUrrEOFEmXIWA2+psy1LkkDikYo08Yt+kT5C0uh2tMk=;
+        b=kWCpkLFjK8cBBaDBZPDrsBAXnvqiaEN5cY/OqguhxSe+O/oYqKRRI+v/rAdmXxkNMG
+         HTDT71missbRkqvWaGHfwaVa8rnnrTDV5oeY+fSxaxUph7uouWxyE28SrLSdlLDi7hKh
+         M4uIaWxDI+wHBd2arHn6EXxHyf/lrjRqcUVd6m8op4OPLV9InLFzjjTFX/vHq93RwVzH
+         6vQHXStx722yKx48G5nq8tor0g1r03pL9+ICKeQ++B3DuKHRw7vkRQGhBos1sfp5x5B0
+         YHRpUsZ6RU6117KZODj7CM5wxRz2894AIqaNRclBszw6T1qrKXaHjgn6aZf+gGEKvgv+
+         +bJw==
+X-Gm-Message-State: AB4q+uFZVikFzqmh8SjWw8rcWR4tW+hh35tW6Q0TtTIV6+lZVzcd41zM
+	HWPJF6D3MuQ1onr/SCA8zZOJm/zyDmRYnQkAdjf/ir4MHWfVx567w/7O1Pf+uG5yfm8=
+X-Gm-Gg: AZFdTZfmtUQCrhen4J52IP8bZ3FHPoxg2gXF+z1NqpJhsAS8sfpRYb+RH4ligijJ8Mc
+	C/8J6lYI0TsXm1XMbcxoAZVYZQEgmxXs+I3eGTVTylWU2gXgGRTZsaDrR/FApHm5X6GxRYtAB6r
+	ms/+ycnkZcdn1EY7ewZRWvp9rPm2iq8J39mXbmG6Qb06Z24J27sWsyDYm319WNNEoj5/+cEiBJK
+	iU8kJ+XBDib4tUflQ5E0IOIV+kxnDhwvm/wziSsS4c6BM7vcET//wLmSmFiumRcJFKHuftYg1Ju
+	Khxi9+f19oGzZzQsuoiWb/5w1o8UNygnSq3bZIjpA/aBLV/PIHzDBSJ61XoqY1FO1LvwdSs7VUF
+	H07ADCd+60gwRisNPbsKW105XLjYrCBZaK8CjiLVD2RPGM1Fy0bZ6yHGtZb70+9ipH3lmsFPqAY
+	C64eZOgKdBGL1Mjc+FHKGcB/aghJErXFm7i1bRxWDwfBVFIMfIOQfrcRmCDvfzk2FSe3fB86vpM
+	IfMU5CczFfVTAKaa/TH0yYHTThskGiGSao11vfy7anhBP3/HKyNLZFppJB+q7Bgr1FBx4b55Gxp
+	9S+iHyjTyx+V3+b4H5CUW8FCUUJCyG49F8kG+3HeIhvq39Gh/H7AV+JT3uQNTkkQP5lNIk1g0al
+	cr5ymo2Rt76w=
+X-Received: by 2002:a05:7300:546:b0:369:d8e1:7bb6 with SMTP id 5a478bee46e88-38b2795e9admr2922054eec.25.1797955563494;
+        Tue, 22 Dec 2026 08:06:03 -0800 (PST)
+Received: from sw08.internal.sifive.com ([4.53.31.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36374fsm34189744eec.16.2026.12.22.08.06.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 08:06:03 -0800 (PST)
+From: Leo Yu-Chi Liang <leo.liang@sifive.com>
+To: Mayuresh Chitale <mayuresh.chitale@oss.qualcomm.com>,
+	linux-riscv@lists.infradead.org
+Cc: devicetree@vger.kernel.org,
+	Anup Patel <anup.patel@oss.qualcomm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH v7 01/14] dt-bindings: Add RISC-V trace component bindings
+Date: Tue, 22 Dec 2026 08:05:27 -0800
+Message-ID: <20261222160532.2412435-1-leo.liang@sifive.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <5454076167a828931e198bd167dea1e2a64cdd0b.1795512532.git.mayuresh.chitale@oss.qualcomm.com>
+References: <cover.1795512532.git.mayuresh.chitale@oss.qualcomm.com> <5454076167a828931e198bd167dea1e2a64cdd0b.1795512532.git.mayuresh.chitale@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,111 +102,19 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 16:01:23 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] media: V4L2_META_FMT_QCOM_ISP_PARAMS documented without uAPI
-  definition
-- [Low] media: doc: commit message references nonexistent
-  qcom-camss-config.h
-- [Low] media: doc: block ENABLE/DISABLE flag semantics contradict
-  v4l2-isp and OPE
-- [Low] media: doc: normalised scaling claim contradicts GLUT and CC
-  uAPI blocks
---
+Hi Mayuresh,
 
-commit 282232260acbb049c7ade9b895ed3400a9de955b
-Author: Loic Poulain <loic.poulain@oss.qualcomm.com>
+>   cpus:
+>     maxItems: 1
+>     description:
+>       phandle to the cpu to which the RISC-V trace component is bound.
 
-media: Documentation: uapi: Add qcom-camss ISP params documentation
+Since this property is limited to a single CPU phandle (`maxItems: 1`),
+does it make sense to just use `cpu` instead of `cpus`?
+The CoreSight ETM binding uses `cpu` for the same association.
 
-This commit adds userspace API documentation for the Qualcomm CAMSS ISP
-parameters metadata format (V4L2_META_FMT_QCOM_ISP_PARAMS) and registers
-the new page in the V4L2 metadata formats index and MAINTAINERS.
-
-> extensible ISP parameters system, with per-block structs defined in the
-> qcom-camss-config.h uAPI header, and is designed to be shared by any
-
-[Severity: Low]
-Should this reference include/uapi/linux/media/qcom/camss-config.h
-instead of qcom-camss-config.h?  No qcom-camss-config.h header exists,
-and metafmt-qcom-isp.rst includes kernel-doc from
-include/uapi/linux/media/qcom/camss-config.h.
-
-> diff --git a/Documentation/userspace-api/media/v4l/metafmt-qcom-isp.rst b=
-/Documentation/userspace-api/media/v4l/metafmt-qcom-isp.rst
-> new file mode 100644
-> index 0000000000000..3f893617fdbc6
-> --- /dev/null
-> +++ b/Documentation/userspace-api/media/v4l/metafmt-qcom-isp.rst
-> @@ -0,0 +1,154 @@
-> +.. SPDX-License-Identifier: GPL-2.0
-> +.. c:namespace:: V4L
-> +
-> +.. _v4l2-meta-fmt-qcom-isp-params:
-> +
-> +**************************************
-> +V4L2_META_FMT_QCOM_ISP_PARAMS ('QCIP')
-> +**************************************
-
-[Severity: Medium]
-Where is V4L2_META_FMT_QCOM_ISP_PARAMS ('QCIP') defined?
-
-Neither this commit nor any other patch in the series defines
-V4L2_META_FMT_QCOM_ISP_PARAMS in include/uapi/linux/videodev2.h or adds
-a description entry to v4l_fill_fmtdesc() in
-drivers/media/v4l2-core/v4l2-ioctl.c.
-
-As a result, userspace cannot compile against the documented macro, and
-the follow-up OPE driver patch fails to build when ope_g_fmt_meta() and
-ope_enum_fmt_meta_out() reference it.
-
-[ ... ]
-
-> +module revision accepts the same block. Step revisions of a module are n=
-ot
-> +named, as they only change how many bits a field consumes; blocks expres=
-s such
-> +fields as a normalised value that the driver scales to the module it dri=
-ves. A
-
-[Severity: Low]
-Does the claim that width-varying fields are normalised and scaled by
-the driver hold for all blocks documented on this page?
-
-In include/uapi/linux/media/qcom/camss-config.h, embedded via kernel-doc
-below, struct camss_params_glut_v1_5 documents its LUT entries in raw
-hardware output width (0x00 to 0xFF, with upper bits ignored) rather
-than normalised values.
-
-struct camss_params_color_correct_v1_3 similarly documents its k offsets
-in raw hardware bit-width ("typically 9s effective") without driver
-scaling.
-
-[ ... ]
-
-> +A block carrying ``V4L2_ISP_PARAMS_FL_BLOCK_DISABLE`` bypasses the
-> +corresponding hardware module. Any other block updates the module's
-> +configuration and leaves it enabled. Blocks omitted from a buffer keep t=
-heir
-> +previously programmed configuration and enable state; until userspace su=
-bmits
-> +a block for a given module, the driver's default configuration applies.
-
-[Severity: Low]
-Does this match the V4L2 ISP flag contract and the OPE driver?
-
-v4l2_isp_params_validate_buffer() in drivers/media/v4l2-core/v4l2-isp.c
-rejects a block carrying both V4L2_ISP_PARAMS_FL_BLOCK_ENABLE and
-V4L2_ISP_PARAMS_FL_BLOCK_DISABLE with -EINVAL rather than bypassing the
-module.
-
-Also, v4l2-isp.rst specifies that omitting both flags only updates an
-active block, and the OPE driver's camss_isp_params_copy_block() keeps
-the prior enable state when neither flag is set, so a zero-flag block
-does not re-enable a disabled module.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-camss-isp-=
-ope-v15-0-ad8c9aa52cef@oss.qualcomm.com?part=3D4
+Best regards,
+Leo
