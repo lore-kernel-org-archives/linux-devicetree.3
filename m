@@ -1,98 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797955845;
-	b=f/iOIq2IM4Ga49wdNJecfGWPLsvJQlv4u0ePZgBB6Hywg47KBef6Hetr12cWgKkg5PGb
-	 c3UNYAYeOEPzUrxxa4SgE5EuhhilJUKcSu//2m4WciZfAYvxAWP205Gn3EvDd39KgvgLY
-	 pqlaqWhc1vemJuuZk0dMDBahzX75XBoZF174geupox/nDlUDNVpYv8Sik9C1i+rQrrCIm
-	 ZEmpOHWiW1HRq61J59g28Za3vR3QyPW73A2f1rVpBl7y6YL3AA2boQ8MYPkYj/LyuVOhX
-	 MZfwS6YZ5q+tK/344apmpFmMaZDebdB96C+irr2I1aX6U/HthkBr3G06FWZmt+Tm7gQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955845;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Gsr3eeWRboRSw5NN4uEzEvPytWFfKW5h82KADwx5zKo=;
-	b=kONBRmFxaadzoXtx7SgUUZljdIWWcX2w4wYrmy2Ke5ZZZbNjFtLxdgN3IxP/cAfcHTm6
-	 rRX1+Eh1UuwkBUwWQa1FUYRJ1jPRgyF04fpUCyCDnhzSoeEgBjmKoc2w2HHai1dA6/rvC
-	 Kb4oyRy6UI15f+F7PTJRH+9joec6+qshFWb863MtEiVi6qeDRiP04wBgAaP3xMajCM0na
-	 YVYgHssYiRHS3yOO03//OkFMvsXrb3abnhO05pS6nrIa7WfHTg7xfh1LSw8GZJ2jUzwHB
-	 kloi8DixDtjrbzKoVUePclH8LSPfigkGwh9WCdkPtA5WqsO9n2q6vR43/nzw7T3r6RA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=miK9Rn+F;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797955905;
+	b=FxTsxk55RbRHHCp+AYXWqVY27qsBvu6lHT9RqkbeyrzbrP5psAKfJ+9/6TDvEdafi4ZM
+	 qlVObB8dTx75LHYqbnzL+2I9hoyrH50tpQwJ3/MzJR9z97aOZx/vGFD/R7d2TrCo19f7z
+	 TeDFpeeBdo7TFM+2oC2650P8aD1sJNlbFrB+mx9pF17/SayMgN0GdCbr+p6GbWE8yD6wT
+	 ht0cK07D+rhTAktO8IcGuk2O01axt+4EYvAl9uJLUrD46+4a8fGYAspuFe7y+/5tCdUhH
+	 QRE/hEBN5acsfXiDZzVcfzl22nPANVqSje1ZVV0WF9gN9EHv+Aqjq7mE0zEZ2vU1nwA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955905;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=VeJP6mCoFQvGB1xSylkkWtsdb1fzjBSTCl3sisEg5gg=;
+	b=1qE0ciYJgSu813CI152sRMVhROrENZEI9JHVQalK4KxtLGn1zeXE8WDsR2X+1i8Hmual
+	 lJMZ7VPnkcdy+QA5CRvzxYYDCM80TlAUPeqn7d5h1YoslDsPaYDY01R2F9Gl7UA/azDdJ
+	 sgrqXh7pb6gXWgzF2UU3JTzpEVu+u8kDLCsNX+jYYDEuIeweFltZTLn6W5hj0JCPQtJLR
+	 6sJ4c6ogETzcEelNBbwT0K/RU03prnsJyEvd30PIqemsCqTTk+VAYaWd3ny8og7etY8Wo
+	 GZxvadLHYOnPA22QSu9dKh+4uuqQydObhqTP826QwH32GEA1pgvuBGYq1NAHDAwwuSw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b="J9ho2Jk/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 540A76071B70
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 16:10:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 540A76071B70
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7286606A68F;
+	Tue, 22 Dec 2026 16:11:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7286606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=miK9Rn+F
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso8283255e9.1
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:10:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797955844; x=1798560644; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Gsr3eeWRboRSw5NN4uEzEvPytWFfKW5h82KADwx5zKo=;
-        b=miK9Rn+FR2paFJcGzSFWbNrnSSDpk/YfnE3nWfoy6hHNFuN/svU5+FwH5elciOQOr1
-         MjE0ZBu4wkn2zAtYA8KYzxbwEflco9BkUis7SVFrvoXsMUP7E+HFQm1esJV8Q6HRytLV
-         VphgHgYn5RxPXP98N+DgCwC0JVm0Hb5fOlAsFjEd8cim+f/5Fv1XXsecqcNBdnKcOBg7
-         6wz1+jhi1Cp+FaQdoghakv9ObCHPGKxCZE/4cXUH9lx2IXdMTAtfOMGSOoGOnaRIQNqc
-         HNi4G5/uEO1MDLlAHUdAqtf3sLruTsAgjt/lYI3lDpxQ+yakbSPif78B2XuozvXjhcCx
-         KfDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797955844; x=1798560644;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Gsr3eeWRboRSw5NN4uEzEvPytWFfKW5h82KADwx5zKo=;
-        b=cOg2ZZljceh0aIv8ooJkr2WfAgLopcpRecaBHxQhUSs8lX8UFGyANMBTKSiXBJWhyD
-         kQChkhPIaimBpugBZQpRLsHi8Gwu5/CgLmykp0nRzqgvMxT11M9I0bisDspLCTffUxYC
-         vfbMOlwUcWK7Y8qynh6z5jn5rMwUO2otu9PyHQ775awerbWGhtJ3KBfG+p5A6IRykC5T
-         ZwQrejmDi4NTZEa7lpSSKa+/C6uilZByznTpuWnr85j8Kz1ciapEcW/eS0iV0T5MxC7h
-         Ym1JB0dmFeBD/2PjAzvUwVjeGb51CBL2+Ugn8VpJ0iYmQPpDqTfiyPzAl45rn1QUIaK+
-         NmKA==
-X-Forwarded-Encrypted: i=1; AL+hErFww9qI/dA2bb//qum1icmNQ9YP6m4lwHTOdJSKEa8uUxNe3t0SZWxuOLAKnd1HOFjGx8zpVwdhUnd9@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdqzndxH6W9vXTBetQ/WbxPUtQWx8RVBC8yOSmCiHV5lGV8JDy
-	bL/gnfx3bDSJcdrxInsCZj1T/hloKOesxgU4YlLKfmK886BjPCU13cSQ
-X-Gm-Gg: AZFdTZeRY9Hwk0k6kJLSq24c8ahgySIZlA8dypZDsVLRyPvBQvT+7XamzRBCXAvy+YW
-	zPFcAUpiuVYWZ6QNKrBbpUaUXjR9xxC0HNLzgf7zCX6xHtTx9tTzx3s3mjfKP54WiSbPwznJdgW
-	I7/gVVOF7A1wwdihsF+5y3e0SV17IfKVEf+khk8v8wfksAlProXLaSPZdFcop8+OhnPXNgehOoB
-	4lx5aOSohP0mi9I09Chs54FjVTpC7/q6DcLuQC0gbjwkSPlr5EH+5b7Twck4Z5acgu+ihW/JVAt
-	ZW80BhQZ098QC21IapvngGQNYiXgKFXxC5VSyy3PGTKdiYrs/D1ATuEsFLBnIxrr7JgZLopZkKE
-	MOTB+wYCt6DyQ875uto+/xVk00sfEh69cqIzMYi/Uy1HBt3IWZvjyKvV0dxbsjH664IyBW7GfVN
-	ZECuvWX1KBK8aaS7ycmxd3XcpJz+qXvvT+8Ms2COCHhcPtbN29fteFtko07CbTMUR/kz/WygQOt
-	fIOkDpedNfVshDGH2HjBLFVs0+0lYU538LlqnFTeDa11TID7FkFOYUchrT1wL4+wqVcYSpPYYXa
-	k9H2qmSwMT5KHZK7Rzg5TaDxKsFDgB0eCX0CMDOlk75QJQhAWv/n9AohYzsrxZx75E1KpJd6aua
-	9440IMlo=
-X-Received: by 2002:a05:600c:1d29:b0:4bd:cc48:2506 with SMTP id 5b1f17b1804b1-4bdcf8cc1f5mr43647785e9.15.1797955843402;
-        Tue, 22 Dec 2026 08:10:43 -0800 (PST)
-Received: from biju.lan ([2a00:23c4:a702:d301:7ddb:5f94:bbb8:c0d2])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm194715885e9.1.2026.12.22.08.10.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:10:43 -0800 (PST)
-From: Biju Das <biju.das.au@gmail.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=J9ho2Jk/
+ARC-Seal: i=1; a=rsa-sha256; t=1797955889; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=ccfEnZFWWMxWPAg6c6T9+bxE4lC4bR+df43emY5BLtYDBlYvathrC49RrsfTq88IwgGc1LfF+/BanpquRbE+9/Guvm0Q6MbE1LmShtkCP90loE/bjhVBO2N756oTGKRxYligLPsnOFB3CVw+Estn/RE7yEtHqYP41ZeahcXqnrw=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797955889; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=VeJP6mCoFQvGB1xSylkkWtsdb1fzjBSTCl3sisEg5gg=; 
+	b=bgeTXYThE57DIDiZbWC3UYqoHHIqPEGPNCV5aFQHWSqVpNtp/BkpRl4ne18ZYwlKGI9JEGnIwZxRXEzY3m1XAeUkUbs6vgY1aUwAj9mUznC7KCix6RkTZYnoZHuWSSUsO6zpgwe5L4dlBZ/syDldlAn7w4YAlbHLMikzxdV0jIE=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=J9ho2Jk/RPu3gHDPh4ZpAAkUlKJ5kqBANyUA0gLaO0+lcuUstXVz9KbtkRnY8tVNa8IOrKwQo5FSjd8n4R2Vpb58uxqYspjs4bX9CkEf++to7H9toAcbVaHkEWwjcgyC84fcuLduKiWsi1f9KIpgOHDG9eRfa9FIl1Q914heL0E=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=VeJP6mCoFQvGB1xSylkkWtsdb1fzjBSTCl3sisEg5gg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797955887381766.6949839127517;
+	Tue, 22 Dec 2026 21:41:27 +0530 (IST)
+Date: Tue, 22 Dec 2026 16:11:20 +0000
+From: Aditya Choudhury <mail@inferno0230.in>
+To: Coldboot48 <fpestudios48@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Biju Das <biju.das.jz@bp.renesas.com>,
-	linux-renesas-soc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Prabhakar Mahadev Lad <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Biju Das <biju.das.au@gmail.com>
-Subject: [PATCH] arm64: dts: renesas: rzg3l-smarc-som: Enable HS400
-Date: Tue, 22 Dec 2026 16:10:33 +0000
-Message-ID: <20261222161035.378936-1-biju.das.au@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Conor Dooley <conor+dt@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] Add OPLUS OTG VBUS quirk support
+Message-ID: <ayqhKPmZLg8kAG1X@inferno0230.in>
+References: <CAKtGcbnYUDf-4CTXs--XD-bOLEf_Rfszgg1kHAN27LXOYn+tJg@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,33 +70,73 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAKtGcbnYUDf-4CTXs--XD-bOLEf_Rfszgg1kHAN27LXOYn+tJg@mail.gmail.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.904.56
+X-ZohoMailClient: External
 
-From: Biju Das <biju.das.jz@bp.renesas.com>
+On Mon, Dec 21, 2026 at 08:52:14PM -0800, Coldboot48 wrote:
+> The charger firmware on OnePlus/OPLUS SM8550 boards requires the AP to
+> set vendor USB properties 17 (OTG AP enable) and 24 (VBUS regulator
+> enable) before OTG host mode works.
+> 
+Hi,
 
-The eMMC on the RZ/G3L SMARC SoM is connected with an 8-bit data bus
-and uses 1.8V I/O. Add mmc-hs400-1_8v to enable HS400 mode on SDHI0.
+Thanks for the patches. The OnePlus Nord CE 4 (Camano/SM7550) needs this
+too, its firmware uses the same two properties and the same OTG
+enable/disable notifications.
 
-Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
----
-This patch series depend on [1]
-[1] https://lore.kernel.org/all/20261217-sdhi_hs400-v7-0-16833f932065@bp.renesas.com/
+The patches don't apply on linux-next, can you please rebase them?
+qcom_battmgr changed there recently, for example
+BATTMGR_USB_PROPERTY_SET is already handled since be5e7367bceb ("power:
+supply: qcom_battmgr: Allow setting the USB input current limit"). Your
+mail client also wrapped the long lines, so git am won't take them.
 
- arch/arm64/boot/dts/renesas/rzg3l-smarc-som.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+I couldn't test your patches as they are, so I adapted them to
+next-20261221 and tested that on the Nord CE 4:
 
-diff --git a/arch/arm64/boot/dts/renesas/rzg3l-smarc-som.dtsi b/arch/arm64/boot/dts/renesas/rzg3l-smarc-som.dtsi
-index 7d4d32cd9d33..e69113fda0fc 100644
---- a/arch/arm64/boot/dts/renesas/rzg3l-smarc-som.dtsi
-+++ b/arch/arm64/boot/dts/renesas/rzg3l-smarc-som.dtsi
-@@ -449,6 +449,7 @@ &sdhi0 {
- 	vqmmc-supply = <&reg_1p8v>;
- 	bus-width = <8>;
- 	mmc-hs200-1_8v;
-+	mmc-hs400-1_8v;
- 	non-removable;
- 	fixed-emmc-driver-type = <1>;
- 	status = "okay";
--- 
-2.43.0
+  - a USB DAC works in host mode
+  - an unpowered hub with a mouse and the DAC works too
+  - with a PC, VBUS stays off, the phone charges and gadget mode works
 
+> Property 17 is set when the charger service comes up. Property 24 follows
+> the charger firmware's BC_OTG_ENABLE/BC_OTG_DISABLE notifications, and
+> its last requested state is replayed after service_up so an early
+> notification is not lost.
+> 
+> The requirement was verified on a OnePlus 11 (SM8550, salami): after the
+> AP sets properties 17 and 24 and the port is in host mode, a USB mass
+> storage device (058f:6387) enumerates; without the VBUS property, UCSI
+> reports host/source but no device enumerates.
+> 
+> The sequence is board-specific, so the first patch documents a boolean
+> qcom,oplus-otg-properties property on the pmic-glink device and the
+> second patch implements the quirk in qcom_battmgr. Boards that do not
+> declare the property are unaffected.
+> 
+Maybe use a device-specific compatible instead of the boolean property?
+Xiaomi taoyao also has its own firmware differences, and qcom_battmgr in
+linux-next picks them with "xiaomi,taoyao-pmic-glink", see 385b733ad1a9
+("power: supply: qcom_battmgr: add Xiaomi taoyao support").
+
+This is what I went with for the Nord CE 4, and qcom_battmgr turns the
+quirk on when it sees the first one:
+
+        compatible = "oneplus,benz-pmic-glink",
+                     "qcom,sm8550-pmic-glink",
+                     "qcom,pmic-glink";
+
+Best Regards,
+Aditya Choudhury
+> Coldboot48 (2):
+>   dt-bindings: soc: qcom: pmic-glink: document OPLUS OTG quirk
+>   power: supply: qcom_battmgr: add OPLUS OTG VBUS quirk
+> 
+>  .../bindings/soc/qcom/qcom,pmic-glink.yaml    |  6 ++
+>  drivers/power/supply/qcom_battmgr.c           | 94 ++++++++++++++++++-
+>  2 files changed, 98 insertions(+), 2 deletions(-)
+> 
+> -- 
+> 2.56.1
