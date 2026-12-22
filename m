@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797943613;
-	b=hCBDcowPkmrnzNV5JCKID4p35XofFOpN5vcjsVVmBbIf5WBn0Ub53nPKvBA19EAgN8Q1
-	 hgJd5d8VD8fPX85VE/VnLde8+OE8q4mDEmpwqOk/K9buoW7h3fmAOe6eFppA49He12L7W
-	 GS9+GszZ3OUrXpU9Ia0tdfEpumn6nPAMiureDum1VNOhVSa8yIZ+S45QnZ6Fl5/mIA0Rd
-	 tlHfWP8NWCJrHY9tz7Fl034wdmWCSLACdnUU/QvPm4Elyztngy+5IUUjstTCv5+JQhze4
-	 NFtAvVRWJYtCEKd+K6Y2kHIzMIVV8bAhlKuyftiVkzvkBwWJNP9WE0zF1dtceXDwEoA==
+	t=1797943689;
+	b=B2ElqDIJeGZVtIz3JMynQ1H7WispOIXd3M1qpEEUJiGqA7tup1D0zVwKJgEkjJgLgWTq
+	 1OEAGPoc15IhPrgk2qhFXTFWjznzfWhZh/f8QZGWRNIxtucBSkY7kIMpn1G6p35CyxEgQ
+	 EV7ALsYqDVPEMhKRHyqAETHn4D8xwznCgCP6RwUKfsSpqLZ2gjUfXgfwJZCUPoCbDLNSv
+	 sMhmvke5uVwB0p94hwwzm5JnPKXTHttR2ab21+7FIcWsYQb4+IU8NP+ohWXIQsRlspkjZ
+	 JzNsfpu3pJSl4eQj+oqe3S8VShWOBXuYKCGA4pMKPCV1SF5CFY/bTyDeZIx1Gb5URnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797943613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943689;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jLAIn/E/HN69boWbr3Up4f4pR2XESSr3HU1A4hBw49o=;
-	b=K5BGgwTJdDCt5FQCYguLkpLOUAZhCk7I91lYrgiE4kp04kkyRJeTW4Q1IG9dhmF/wzCn
-	 wF+rYH8h1P0c8jOxmZtGu7zwrKLLaDcWk0ATL7mJXfAQoOJVxhT6gwOLwcxryaTCOgpjP
-	 orxVnmrhk4KQ8rutn0z10qx40Q5KH96ovSE2xJEaptJzIBs8tmim3qBn/NGuQeSCiQniu
-	 JUvpatQAr4zSq1Yotqv+4L5ZG6Iu2lJlBBtUV86NG+6HcqNNvt7ASiLi+Q9kCemrI9gtT
-	 AYGCt34P9t0ERTrmpcefEiIy1/30jXhOrdqh7rm0dYSi1u8HfIz/8UO2BIlxAiFHqyQ==
+	bh=CbB0qbfFh2662TBgH1mPolquNvy3FeoWlK2dp0TfnNE=;
+	b=jDIrA4HlNXz5AQrKxLQEFoRAynKt0dptwdTLHAo1SnmSNLgMhhppmYLtTh6Kx3E4/MXD
+	 SuZ6wEeYEjc3XYiCio7411Ci7UZ31/mxdy4UN0SdDOzn08C3jgcm0OsgK4BAXLbqD6EbC
+	 eaEEjpTwxfS29QE5TU9Ckps8nn4YuTEc3rzSLQ/31J+mvqYA3JG6AUO79cL2ZMbdCm573
+	 hcNrMZ8Ra3ER7Bhl1qc9I7p0zmAmy2ajBOrec10tkWaMhQNojg+h7jwOZ97TXSsaaCtSm
+	 PNX/msmitLGqKRlD1jOdA/42CO64YFHfPwfAz2FnDdufwgHC4DfbFt8KEdrhHkw66LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nklwhCzm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5UWnZPO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D5F606A337
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 12:46:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 276B4606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 12:48:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nklwhCzm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C38281F000D9;
-	Tue, 22 Dec 2026 12:46:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5UWnZPO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D9811F000E7;
+	Tue, 22 Dec 2026 12:48:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797943612;
-	bh=jLAIn/E/HN69boWbr3Up4f4pR2XESSr3HU1A4hBw49o=;
+	s=k20260515; t=1797943688;
+	bh=CbB0qbfFh2662TBgH1mPolquNvy3FeoWlK2dp0TfnNE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nklwhCzmbAWvrIkTQyZWZZnY07zlbDwZyeUYleQh/aqdaYpgnHB2ThCnbk5C/s9Yv
-	 WyxlHI1Z2Ra4a9XaTpT1n0xBW7hOqZim+JmRYOSORp/AUpNDeJYU7zlyQ5x22+f8uU
-	 Hwv5ZWzP39nCCyTXL0+HAbXi4MaZ/sDp2gWjjSgJwbisUsT2AGwBI4gVC2+VXLb7Xj
-	 nV0D00d00MyayrovKSWJX/EtZQStjsNykoNvaiAFLS6V/iRZEJqn3fNc4M713UmJfM
-	 rA1kCl6mQact0u9Y6vm7eP4mrLecNeFk2ztELjSVTOMtfiTnmCnZXQ9xPZgKEToicG
-	 Zz0oO6OD/p40A==
-Message-ID: <sashiko-outbox-284300@kernel.org>
+	b=L5UWnZPOkNhmpFNbZ+mHqEuki7nPdPsq7Wwd86rl+t6dYeXJcdd9DtnyP+b3897LB
+	 BDqceb2j4Z2KTFd6oM53yzIRKCKrt0jzqKHYkpkCd2ekCYkpEwTd6n115S7JP6Q3xh
+	 igommaiFIcyTGSUNiLs0of9WPGZmSFTWx45o3IvqlrcpkTppqXP9DSVQCKcKNWwuvL
+	 6I3/f0hkKQP0/tpy3kARX4kwiTAUm4zoypL17ELZCzNKi460fiM53b+rjQkzl7yeY7
+	 /EMzE6rdOqCp6n6w7Fm7qNdKR3cwepW+ZftRTYY0VhAkRlmtb0UuZVlJEipIgymy3U
+	 EboWZ0TXO+zRw==
+Message-ID: <sashiko-outbox-284302@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] EDAC/riscv-reri: Add RISC-V RERI error bank
- driver
+Subject: Re: [PATCH v12 03/05] arm64: dts: rockchip: rk3568-rock-3b: Enable
+ the NPU
 Reply-To: sashiko-reviews@lists.linux.dev
-To: lianfeng.ouyang <lianfeng.ouyang@starfivetech.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222122507.3572-3-lianfeng.ouyang@starfivetech.com>
-References: <20261222122507.3572-1-lianfeng.ouyang@starfivetech.com>
- <20261222122507.3572-3-lianfeng.ouyang@starfivetech.com>
+To: "Midgy BALON" <midgy971@gmail.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261222123354.89289-4-midgy971@gmail.com>
+References: <20261222123354.89289-1-midgy971@gmail.com>
+ <20261222123354.89289-4-midgy971@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,281 +61,69 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 12:46:51 +0000
+Date: Tue, 22 Dec 2026 12:48:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [Medium] edac/riscv-reri: dropped or undercounted CEs in
-  riscv_reri_check_record()
-- [Medium] edac/riscv-reri: torn status read on retry limit in
-  riscv_reri_read_status()
-- [Medium] EDAC/riscv-reri: writeq() to RERI_RECORD_STATUS clobbers
-  hardware CEC
-- [Medium] edac/riscv-reri: riscv_reri_probe() ignores DT clocks and
-  resets
-- [Low] edac/riscv-reri: stale injected flag on retry in
-  riscv_reri_check_record()
-- [Low] edac/riscv-reri: split writeq() enables ELSE before EID in
-  riscv_reri_inject()
-- [Low] edac/riscv-reri: premature injected flag clear in
-  riscv_reri_inject()
-- [Low] EDAC/riscv-reri: prolonged IRQ-off lock in
-  riscv_reri_check_records()
-- [Low] EDAC/riscv-reri: unverified EID write in riscv_reri_inject()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: rockchip: assigned-clocks runs before PD_NPU and
+  vdd_npu power-on
 --
 
-commit 99d6a5628e8c11c82eb71189a5c9700dcc695be4
-Author: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+commit 3ba525edce2216c65c3f879650f805b01656261b
+Author: Midgy BALON <midgy971@gmail.com>
 
-EDAC/riscv-reri: Add RISC-V RERI error bank driver
+arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU
 
-This commit adds an EDAC driver for RISC-V RAS Error-record Register
-Interface (RERI) v1.0 error banks, exposing one EDAC block per error
-record and optional debugfs error injection.
+This commit enables the NPU and its IOMMU on the ROCK 3B, wires vdd_npu
+as the domain-supply for pd_npu, raises vdd_npu's minimum voltage to
+825 mV, and sets regulator-enable-ramp-delay to 500 us.
 
-> diff --git a/drivers/edac/riscv_reri_edac.c b/drivers/edac/riscv_reri_eda=
-c.c
-> new file mode 100644
-> index 0000000000000..13cb7d5da8b9f
-> --- /dev/null
-> +++ b/drivers/edac/riscv_reri_edac.c
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts b/arch/arm64=
+/boot/dts/rockchip/rk3568-rock-3b.dts
+> index b9f09087b1766..bb3ca4cb69db3 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts
+> +++ b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts
 
 [ ... ]
 
-> +static u64 riscv_reri_read_status(struct riscv_reri_device *reri,
-> +				  unsigned int idx)
-> +{
-> +	void __iomem *reg =3D reri->base + RERI_RECORD_STATUS(idx);
-> +	u32 lo, hi, prev;
-> +	unsigned int i;
-> +
-> +	hi =3D readl(reg + 4);
-> +	for (i =3D 0; i < RERI_MAX_READS; i++) {
-> +		prev =3D hi;
-> +		lo =3D readl(reg);
-> +		hi =3D readl(reg + 4);
-> +		if (hi =3D=3D prev)
-> +			break;
-> +	}
-> +
-> +	return (u64)hi << 32 | lo;
-> +}
+> @@ -721,6 +726,15 @@ &pwm8 {
+>  	status =3D "okay";
+>  };
+> =20
+> +&rknn_core_0 {
+> +	npu-supply =3D <&vdd_npu>;
+> +	status =3D "okay";
+> +};
 
 [Severity: Medium]
-Can riscv_reri_read_status() return a torn status value when CEC keeps
-incrementing across all RERI_MAX_READS iterations?
+Does enabling rknn_core_0 run its assigned-clocks before pd_npu and
+vdd_npu are powered on?
 
-If hi !=3D prev on the final iteration and CEC wrapped from 0xffff to 0x0000
-between reading lo and hi, the returned value pairs post-wrap cec =3D=3D 0
-with pre-wrap ceco =3D=3D 0.
+The commit message states that genpd brings vdd_npu up with pd_npu and
+the PVTPLL compute clock is brought up later by assigned-clocks, but
+platform_probe() runs them in the opposite order:
 
-In riscv_reri_check_record(), (u16)(cec - record->last_cec) already counts
-that wrap while leaving CECO set in hardware and record->ceco_counted
-false.  The next check then sees CECO set with cec >=3D 0 and adds
-RERI_CEC_OVERFLOW (65536) phantom corrected errors.
+drivers/base/platform.c:platform_probe() {
+    ...
+	ret =3D of_clk_set_defaults(_dev->of_node, false);
+	if (ret < 0)
+		return ret;
 
-[ ... ]
+	ret =3D dev_pm_domain_attach(_dev, PD_FLAG_ATTACH_POWER_ON |
+					 PD_FLAG_DETACH_POWER_OFF);
+    ...
+}
 
-> +		/* Updated while it was read, read the new error instead */
-> +		status =3D riscv_reri_read_status(reri, idx);
-> +		if (!(status & RERI_STATUS_RDIP))
-> +			continue;
+Because RK3568_PD_NPU is powered off at probe (need_regulator is set)
+and vdd_npu has no regulator-boot-on or regulator-always-on, both pd_npu
+and vdd_npu can be off when a modular NPU driver probes rknn_core_0
+after late_initcall_sync cleanup.
 
-[Severity: Low]
-Should this retry path clear record->injected when hardware clears
-RERI_STATUS_RDIP?
-
-If a real hardware error overwrites an injected error while it is being
-read, continuing leaves record->injected set to true.  When the
-overwriting error is later decoded by riscv_reri_error_encoding(), a
-vendor custom error code matching 0x40 or 0x42 will be misreported as a
-manually injected error.
-
-[ ... ]
-
-> +		if (!(status & RERI_STATUS_V))
-> +			writeq(status & ~RERI_STATUS_CECO, status_reg);
-> +
-> +		/*
-> +		 * ceco is still set if hardware dropped the write. It is also
-> +		 * set if cec wrapped around again since status was read, that
-> +		 * overflow is not accounted for yet.
-> +		 */
-> +		recheck =3D riscv_reri_read_status(reri, idx);
-> +		record->ceco_counted =3D (recheck & RERI_STATUS_CECO) &&
-> +				       FIELD_GET(RERI_STATUS_CEC, recheck) >=3D cec;
-
-[Severity: Medium]
-Can clearing RERI_STATUS_CECO with writeq() clobber concurrent hardware
-increments to RERI_STATUS_CEC?
-
-RERI_STATUS_CEC lives in the upper 32 bits of status_reg while
-RERI_STATUS_CECO and all logged error fields are in the lower 32 bits.
-Because hardware can increment CEC while status.v is 0, writing back the
-full 64-bit status overwrites any CEs counted since status was read.
-
-If writeq() is split low-then-high and CEC wraps from 0xffff to 0x0000
-between the two 32-bit writes, the high write rolls CEC back to 0xffff
-while CECO stays set.  The recheck then sees CEC >=3D 0xffff with CECO set
-and marks ceco_counted true, permanently losing that 65536-CE overflow.
-
-riscv_reri_inject() has the same issue when writing status_reg while
-RERI_CONTROL_ELSE is cleared and RERI_CONTROL_CECE stays enabled.  Using
-writel(lower_32_bits(...), status_reg) at both sites avoids touching CEC.
-
-[ ... ]
-
-> +	/* A logged CE that cec did not count, e.g. an injected one */
-> +	if (ce_logged && !ce_count && !record->logged_ce_counted)
-> +		ce_count =3D 1;
-> +
-> +	/*
-> +	 * The record is still valid if hardware kept updating it while it was
-> +	 * read. Its error is reported by the next check, but a CE is already
-> +	 * counted from cec now.
-> +	 */
-> +	record->logged_ce_counted =3D !!(status & RERI_STATUS_V);
-
-[Severity: Medium]
-Can setting record->logged_ce_counted unconditionally when RERI_STATUS_V
-remains set silently drop a pending CE?
-
-On a bank where CEC does not count logged CEs (for example, when optional
-CECE is unimplemented), a burst that keeps RERI_STATUS_V set through all
-RERI_MAX_READS iterations leaves ce_count =3D=3D 0 yet still sets
-record->logged_ce_counted =3D true.  When the next check drains that pending
-CE, !record->logged_ce_counted is false and the CE is dropped.
-
-Also, tracking drained CEs with a boolean ce_logged (and ignoring
-RERI_STATUS_MO) collapses multiple uncounted CE records drained in a
-single check into a count of 1.
-
-[ ... ]
-
-> +static bool riscv_reri_check_records(struct riscv_reri_device *reri)
-> +{
-> +	bool handled =3D false;
-> +	unsigned int i;
-> +
-> +	guard(spinlock_irqsave)(&reri->lock);
-> +
-> +	for (i =3D 0; i < reri->total_record; i++)
-> +		handled |=3D riscv_reri_check_record(reri, i);
-> +
-> +	return handled;
-> +}
-
-[Severity: Low]
-Does holding reri->lock with local IRQs disabled across all records in
-riscv_reri_check_records() introduce unnecessary polling overhead and
-latency?
-
-A bank can have up to 63 records, and on every 1 Hz poll
-riscv_reri_check_record() unconditionally runs readq(control_reg) for
-every healthy record even though control is only used when RERI_STATUS_V
-is set.  During multi-record error bursts, riscv_reri_log_error_info()
-and edac_device_handle_*_count() also emit console messages while IRQs
-remain disabled for the whole bank.
-
-Moving readq(control_reg) under the RERI_STATUS_V check, locking per
-record, and logging diagnostics outside the spinlock would avoid the
-wasted MMIO reads and bound IRQ-off latency.
-
-[ ... ]
-
-> +	control =3D readq(control_reg);
-> +	if (control & RERI_CONTROL_EID)
-> +		reri->records[idx].injected =3D false;
-> +	control &=3D ~RERI_CONTROL_EID;
-> +	writeq(control & ~RERI_CONTROL_ELSE, control_reg);
-> +
-> +	status =3D riscv_reri_read_status(reri, idx);
-> +	if (status & RERI_STATUS_V) {
-> +		writeq(control, control_reg);
-> +		return -EBUSY;
-> +	}
-
-[Severity: Low]
-Can clearing reri->records[idx].injected before stopping EID and checking
-RERI_STATUS_V misdecode a prior injection on the -EBUSY path?
-
-If the earlier injection's EID countdown expires between readq(control_reg)
-and writeq(control & ~RERI_CONTROL_ELSE, control_reg), hardware sets
-RERI_STATUS_V and this function returns -EBUSY with injected already
-cleared.  The subsequent check then reports the completed injected error
-as "Unspecified custom error".
-
-[ ... ]
-
-> +	reri->records[idx].injected =3D true;
-> +
-> +	/*
-> +	 * The record becomes valid once eid has counted down to zero. An UE
-> +	 * is then signalled, a CE is picked up by the next poll.
-> +	 */
-> +	control |=3D FIELD_PREP(RERI_CONTROL_EID, RERI_EID_MAX);
-> +	writeq(control, control_reg);
-
-[Severity: Low]
-On 32-bit builds or split 32-bit buses, can writeq(control, control_reg)
-re-enable RERI_CONTROL_ELSE before arming RERI_CONTROL_EID?
-
-Because the driver includes io-64-nonatomic-lo-hi.h, RV32 expands writeq()
-to lo_hi_writeq(), which writes the low word (RERI_CONTROL_ELSE) before
-the high word (RERI_CONTROL_EID).  A real hardware error arriving between
-the two writes can overwrite the prepared status_reg and set
-RERI_STATUS_V, leaving EID at 0 while record->injected stays true.
-
-Writing the upper 32-bit word (EID) before the lower 32-bit word (ELSE)
-closes that window.
-
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should riscv_reri_inject() read back control_reg and status_reg to verify
-that hardware supports optional RERI_CONTROL_EID?
-
-On a generic riscv,reri bank where EID is hardwired to 0, the write is
-ignored, debugfs silently returns 0, and record->injected stays true
-indefinitely.  When a real hardware error later sets RERI_STATUS_V with
-EID =3D=3D 0, riscv_reri_check_record() does not clear record->injected and
-misdecodes vendor custom error codes 0x40 or 0x42 as manual injections.
-
-If neither RERI_CONTROL_EID nor RERI_STATUS_V is set on readback, clearing
-record->injected and returning -EOPNOTSUPP would handle unsupported banks.
-
-[ ... ]
-
-> +	base =3D devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(base))
-> +		return PTR_ERR(base);
-> +
-> +	ret =3D of_property_read_string(dev->of_node, "label", &bank_name);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to read label\n");
-> +
-> +	count =3D riscv_reri_count_records(dev, base);
-
-[Severity: Medium]
-Can riscv_reri_probe() fault on unclocked or reset-held registers, or have
-clk_disable_unused() gate the bank clock out from under the polling driver?
-
-Documentation/devicetree/bindings/edac/riscv,reri.yaml defines optional
-clocks and resets for riscv,reri (and requires both for
-starfive,jhb100-reri) without requiring the clock provider to set
-CLK_IS_CRITICAL or CLK_IGNORE_UNUSED.  Because riscv_reri_probe() never
-enables the clock or deasserts the reset, a platform where firmware leaves
-them off will fault in riscv_reri_count_records(), and on any platform
-without CLK_IS_CRITICAL or CLK_IGNORE_UNUSED, late_initcall_sync
-clk_disable_unused() will gate the clock while riscv_reri_check() keeps
-polling MMIO.
-
-Acquiring and enabling optional clocks and deasserting optional resets in
-probe (without asserting the reset or disabling them on unbind) avoids
-both failures while still letting the bank record errors when unbound.
+If RK3568 TF-A firmware accesses NPU PVTM/PVTPLL registers during
+clk_set_rate() on SCMI_CLK_NPU while pd_npu and vdd_npu are unpowered,
+the rate change could hang or fail silently since __set_clk_rates() only
+logs an error and returns 0 without retrying after power-on.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222122507.3572=
--1-lianfeng.ouyang@starfivetech.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222123354.8928=
+9-1-midgy971@gmail.com?part=3D3
