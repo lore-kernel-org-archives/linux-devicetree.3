@@ -1,104 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.137
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797955798;
-	b=YHkbboJw9rb5QZSrSYsKKpK6Nqh8/ed87s5MstyIJvdc4MVRtXMO3afd+Gsxnt4VZFRw
-	 U/maO9B07WJI3o0dZUhJ4/8vag6Ke8hSarRa6w/aj5MckKHcnS8xEQNJpBuE6w7ImbPvF
-	 7B1OPycFNyT1G+XwQESZOSwA1SzS9gWDiM/Tf9nTCZOFqXkioWUgzTKuJ4fI2carKuU5M
-	 aYuO/Y913plGYk0JU1iETJspU2VJKmt5MUf8Q0jd9tt3ZNPAW8ZE2K3Dse/Kk+alaw26D
-	 A+2Ndw6ylLNf9ek/OrzEOxyhB7FiyxdWA6bAcXG6FlaQ4t7T5XsByr4j1D/36MJI+8g==
+	t=1797955801;
+	b=pNZVeeQbEnanMyXVT7q3JfBxzHEuOpxZbe9EVWSYOGFxJFyKotzUn/2rZFNqMT4dxlDA
+	 XEBs5z44PSWtMHTc/EbuDcwU80MBXk+us0uosc8msTIRVHSwl/4e/CQiX9wKNXHUucf0C
+	 Wd9QkNO11bfBEkfoXGeGp3bwE9PDu4YP1JNwpC9KvB1ot8Sxcu79I/lKQGmOc19yTRGW9
+	 LA1D+UJeBEA0rAm1/R3D8xGQr0nLZur9s8pIwGr1XgAckgpPNIcgWUePy3gN4XKM4ACBd
+	 69VXbK1fGfg+XLZbrELypu5LzBUfh6T1UUD548zPM1z7X/iI6hEwKlvm1Hd9qyYnSjw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955801;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=JkQIV8LsGy6K2hKsEo/Li2M51L9WomPm9fSrKZDuXFI=;
-	b=e+Wik4ixLkBRDTVNTcB8oSTU1CPoRx1sFbx1vbieWjwuNk+1MOqByY2XCE2bp7YRqMnX
-	 gS+4a5vc/p/xYUjoGxu4Ey4KBRAebdFzvgV/vZCDxbGHWYRs3VXj9rrXYZsiImEiQc94e
-	 oRFFv83rp74z9eniqt+9z+Y8lMy+3jiSH8mLc+wyZKu0aAXZsfznvQBaC9FXErq44048J
-	 8ABFMoELwZ5T7AIzWPYc1PMvFhB3a8jmYKtpVIiG1ye3b8MreEB+nZ+T6hIeFrGQ8KyPp
-	 Ia98t9Im3M0ndO81mnG2YO3NsISccGAIhiO7qq77LneCA/Gg3Z2PE3y3x6TlUL2ZIaQ==
+	bh=YfX0qDTEUyAZ2PQy2pl1AkUMigtj2msOAYrkbbZFGY4=;
+	b=sUuS5JAjwQfhYFABwRYXaNa461UNh++vTdZbkO970c6YSoIZ2dE+22STFXap37W9Tags
+	 ZWoxibo+teqyTNzF7w9Uezizwn4H7K2yjSjcjbFqmBYL33DfBIch45qCeq1CvsBw9WodA
+	 K057g1ySF8l8YaOWoO5tskKTM+eWsODZAGvslhKECrDfpwOnOgLH+uxt5x4EPBukXMWdR
+	 RGJrgBud3Cou8qJoNjRf8Sxq1fBJIAUpyMjOi1UwKh3kLg5W8f4/8WIx7ZhtBmgVgginV
+	 Jp7sEZPyeeiVIscGnydaJEyPOrep2074x9XRB9d0ofTvpLlmcXdM0i1AQT/iElmGgig==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jl10PWWh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OH4u9lK/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.137
+Received: from mail-oo2-f9.google.com (mail-oo2-f9.google.com [74.125.231.137])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A303860A6F51
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 16:09:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A303860A6F51
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 642BA606EF37
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 16:10:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 642BA606EF37
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jl10PWWh
-Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71baaabbbb1so326501eaf.1
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:09:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797955796; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OH4u9lK/
+Received: by mail-oo2-f9.google.com with SMTP id 006d021491bc7-71bc47a6759so434388eaf.0
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:10:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797955800; cv=none;
         d=google.com; s=arc-20260327;
-        b=P646U5TCVGlcpgLtNOKLrLuzi/Jrj+24lcMU+sDp8XMi5fjO7l1b9TIchwJc7287K+
-         voq9Xexm5aX6Nezcng3LWCawYFZ/8HZvFAXMhgxAlqll9gG8lCRfdxFH6wXrlTv/Yxj8
-         lpH65+J5xB/JekltOlBFS0DRBcroHg9cM+Czh18TWNXaKLiLTZf8jR0CPqiami1M8EKG
-         OvR3V3BMVJP5cgj3eL/Yr9whXaGcqrUBw5BjxqKHVgefhqvhJLO0yRwmuyi7VhJ5bMzI
-         hcLQxgc8/i19vbRhgcpyU8sUv3WVPaEJldmwFkC/ZvyTF/Z6lI+G6jJVEeXziAQs0a76
-         VXuA==
+        b=i9PFWCp47p6qy4RKD5ln165sLfK6SeCKFDiA7tZuyFeWCSwX7gwkGSy/EvPt8L49b/
+         0/EQGk4Bt6qRB34pYRxIs5tDPSNDtyqYRTY7FoDilL/wBCKG8QYuDjyHLZi5n+RyAP6U
+         MrsYp+SAIderQnSj6xLkuLp/3NFyMLrOSF9ZuDE3qeRvUrADVvQbGGMm6u6o6x8oDjsE
+         CBIcap1DOnTDqlh1lgKTMcah3AUjPoRvrZPwa4CVHx5mYm/9cVFKFARqqSIZTYgAXpQF
+         i3+75qzEwSq2dqNuFUYsDE8S87Dg7kWJaeD6zA8Rx34vqSamvqO6AsHMYDoTfdWgHB4w
+         q5Fw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:references
          :in-reply-to:dkim-signature;
-        bh=JkQIV8LsGy6K2hKsEo/Li2M51L9WomPm9fSrKZDuXFI=;
-        fh=pT1TM1QXz9k5tAy8PPs57KxuuvEjmCD4oZWZBqc8W4E=;
-        b=UoyZhrq+QJaQQw7vN7LKCmwErSkmMeAmurOEZQoQsZyPXssL3iv938g/GQR7musoc9
-         sOfkaavKAnaFE/gUmpnymQgULuXFLAfCC+Y3xx6/24JapIutJHhftW6F45dPwrMy2ZkG
-         7+KmeyESLof4B9pOTNutpEqi60CAJK/BkXyNSxKAew/8q5FydfofRnc3Qtslz5WSw2WC
-         kKJW180Jmy0dAqTlDls8z7gca5eiPULgGY3o/8VKX5wKDr71xCVSGyDwyE2Bbptp2RQd
-         YYVUBS4HwRQNA0Az3HijdGq0tlQ7d4WGKZQH1CwkRiJY8kZJPkr3Yk32kQpHhsA7pypY
-         HN7w==;
+        bh=YfX0qDTEUyAZ2PQy2pl1AkUMigtj2msOAYrkbbZFGY4=;
+        fh=y1yqv/6T/vm0tKbtE/CCahvLPW2P814ruBCqSz1Vl2E=;
+        b=jMy02FXdD5wEHr7XoiGTYikgRygj5AX5q3sdWYh3wbwuzszMqkvRtsVynzhHk/Q/0W
+         A10HFGpA574OoO7H2Q83NSkrUIrMkAwu/sP+K3R6n9HOiefpuZMMmYphrDAyLkg+q2yg
+         qI5n+SHzeAhgwHixXHIgdwUyFSIJcNSketm6RZZAIsFqHMzIKuf7Ugee/qtMyN9hqA6l
+         tOOCMYrphpOeLquOIbbLnLx57CGkXl5Y+WRO1AqdrO6qOGnOpU58qcr9qIKrT83lgcDs
+         oi42/A+63FejOpK2bPMspUJN91BCY79QNFAsdpIQ/yBBmgaM62SnVyni7W1r8Inh4dan
+         DDBA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797955796; x=1798560596; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797955800; x=1798560600; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JkQIV8LsGy6K2hKsEo/Li2M51L9WomPm9fSrKZDuXFI=;
-        b=Jl10PWWhpHvScdf2p2htycLrqtWf6USzrw8oGGIxlk56HaBC4thBpkuUy3gT24Aq+U
-         8PUkM/1oH3EJJZC5lf9uZFub5VuZpotEyYeZmAQG3+6MyAVhIA5PBVhY5dbBLdl7v21x
-         tb1fFL45XnYdKHHomCzsO69Qemw+RcDpQNIRSIj3VItaFmPZVWRISkXTQDZFf0cbi9w8
-         ijopvnHWXW+bHMCCjoUaGI/wgoxYgm16H9GO1oPqoS2Cre3+nPey4vxAEmgBU7L+9ju8
-         dpXJyodkVIi2MBiHiAk5TQVE8a2I9bWwRMwbRw5XkhRRZR7je3w/OEUaO5TEZxKqIhO9
-         jRIA==
+        bh=YfX0qDTEUyAZ2PQy2pl1AkUMigtj2msOAYrkbbZFGY4=;
+        b=OH4u9lK/22wdrgBv0Uoo5hjvQKM9aWPXGnsbfNeeQZvLGGA/udsI1OZz++7Q9wyf8P
+         66dbbVWWC2RlEa85Y2tG9WKxvkuHW17jKuXC3HZrZjce6QPt2tGJFW3Nr3qfhED9oTdY
+         QHEPcjop9dJpXtjAP3qhy932yWQZaJHwV1rNW6N7LDejwnC5ivsUWmx174z2I9T5QhES
+         1M4y0wYmmHDLmymRxapbkJootX7Uw/cterDZ1bXG+wrx/HRB/zfKJbI+VhB+BElk9xso
+         D3QqHLdNT5BWiKyyGk2LC4DTP78dZDqRf2Rulg0vf3BFy9VKG4QbQaaIWuQmPjRhp6Gq
+         nf/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797955796; x=1798560596;
+        d=1e100.net; s=20260707; t=1797955800; x=1798560600;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=JkQIV8LsGy6K2hKsEo/Li2M51L9WomPm9fSrKZDuXFI=;
-        b=pUVSVVE+/aJ1UJ8AiV82SQSdNlq7GDw3fCwkl2OSfKEQzcUEog23E5wAXRaVM3qCv/
-         ph7ZhC1W1386NhqN3cH65d3OkATy8Ndf8phPot0VclkmeebCT9lQu1IuumAru+oYp+Bh
-         jyecl/ChLGmkMrU5J6nGmY38o0X0EAv2fmFCeSYu4JH5W4UY1Vvuyppsh3KCGExD+b4u
-         YqIKaylCJT3MHRCLdx7zyQAh+610QkMptl7SP+7QIeQ5IjdloOX69jtTQ5O46rxmcRkt
-         w+/RE1yg4U1I6VEq57s67p5PaCTWJebjujNArcJMbmBXDn4e6MDEEAeG44zBOCFcVkfi
-         hoGw==
-X-Forwarded-Encrypted: i=1; AL+hErE7IQBM3WHFYQyGzqsj+nevzGgNAjjijFXGnFWAHRX1A3TlAyL/+BPAA638S/I4jegQV300rbuiQgCk@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxdcVVuyklQKG+nj9Fd2K4T6sGn2pcXwU/J+6lzYtezmIYNnu8
-	FtxvzB39ngVlTg4x4KjmoapXDVzjfg1IRpQ9qh/6gPKqS8JYNLObez9i53q6xjMLjckKpyrbU/l
-	2UL4nT3TpFJeaX35KVz8GSneqWM6x/Hw=
-X-Gm-Gg: AZFdTZcq4sPHexsGRJvLaUrCqIKcxn/CK62XlQLNAJK4OgOld54iEuCBxA+BBj3rqf3
-	z3fwCy2hQJY9OnSEHznX+xlXJHhn/uXzttc6v5Dnjl31SZ3t9CoH08r8TzCRzjOMkRQkA/4Nbhu
-	wx6JMd8CfiLaX/viqL9uFpn7SOJHDMVZrNqhURzJf6fMrGMb5j7nJHxD34aDg8R57MU+K85D7yk
-	TM4WTC8nbAjK/M0murS5QyRjRdwGyvT+1DmpCU0mhLUjvAMCFP+a3+kY7uIfFCGnPJW3/Q8L4Vt
-	EtZlJzimu5Tw3Zy2/oMonX6OYghbzOSdHshUByD+UZIMZD9V43t2zl8mqhp0XCIntZdNOcOLtXH
-	zvgAbCM+TusgzMp6M0qtJFDe5ZTPM4rl31M365EaCKCuhHhRBtSsdfe80
-X-Received: by 2002:a05:6820:c746:b0:71e:17e:50cc with SMTP id
- 006d021491bc7-73ac6d3581amr1677164eaf.67.1797955796674; Tue, 22 Dec 2026
- 08:09:56 -0800 (PST)
+        bh=YfX0qDTEUyAZ2PQy2pl1AkUMigtj2msOAYrkbbZFGY4=;
+        b=CDzEJm12nBEstFRq/051EFXeSLqLoSqem8k4HJLxDQjDWKjyK7ZGAAGOwZpNKLDAUz
+         09ty/C4HEA3leSP6qeAegVFFJqJgim8EDGS6UbFnQ0wCJ7fwMREjizq80LHfgsb6nWD3
+         oxxde0CfrcjZUCGrYcvaVnLqsSorrnh61vuOym99mgW6QLEbwbZjia5nbiSlIjoTZN3W
+         in72POuXZpfoaCGclBRHe0JyMPD5z7x38TO536iIfU0ey/Fj4fBl65SLdUS1ALAso26n
+         BBTjUqudIl+vYV9Bk+S4KM40CPisIT2ocycZ/YuLaNEoQdQtgaEeJ+45RLdfbmJXifA4
+         9GRw==
+X-Forwarded-Encrypted: i=1; AL+hErEUHO96Jx3bUIPqhEMZpI1ZY3aZW/8HKcqINNsjFNzpITzhldQuMWfvqNxIu6m8xsJ8UcJVZuNcE2YQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uFixPDcFHfMPIYR2pvCIeL6qD2dMvhFjKkNYQNUNt6CRHPfHL/6
+	WaJf9h27wQgk/aq/RA8VLs4CmkuC+K33hCT0G0RfzCDPj+6sWL1zftfy/fQYIbN5mTThKnw8iUA
+	rx3+WHu55hTX4hEjmPBn7SeHWReEywWk=
+X-Gm-Gg: AZFdTZc5KCS2BVM33Y9HNj9RoQVUgm3rK1n7grHUtIsKHLss54kSmiReVBuWsJ6Nn9T
+	t07zgbIJ1rjk9CvcS93LiKCNgxFrP7kwgaJ1LA872GBu/w5p/8fOlcihTle1wZAhTFeqT0d7XHQ
+	run08x7Y6+/bLyg5MmtUyzQBViMDoUtqLsBYzXyltqPJ3Ig1TvjaV+F4D09FRTncty82dkEbJ0S
+	DFhbSnhFSyQ1b6f1ojKpJIZYiJE14zRMX0n6SY4Fk2DIKmNojJrUfY+oqa8SVrhfvdZq5FOOzfY
+	SOXLtI0OL7A0WnlRqI21aA26Dmc9+PuIfX1hx1NdfQBCC4uWAhRfN+BatRFJ2VbizwcLE3QD15E
+	DFREArV20V0xq49D6svoCikgP2TZj10rk63MtXsq4MfrmIgcJ0Q+SvutXUQ==
+X-Received: by 2002:a05:6820:c0cc:10b0:733:37b6:8d01 with SMTP id
+ 006d021491bc7-73ac68683c1mr1402492eaf.66.1797955800408; Tue, 22 Dec 2026
+ 08:10:00 -0800 (PST)
 Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 22 Dec 2026 08:09:56 -0800
-In-Reply-To: <20261221-brilliant-cricket-of-mastery-6ee0dc@quoll>
-References: <20261221-clk-exynos7-peric-mct-aud-v3-0-b3c769a3b702@gmail.com>
- <20261221-clk-exynos7-peric-mct-aud-v3-3-b3c769a3b702@gmail.com> <20261221-brilliant-cricket-of-mastery-6ee0dc@quoll>
+ HTTPREST; Tue, 22 Dec 2026 08:10:00 -0800
+In-Reply-To: <20261221-educational-stirring-meerkat-a06aea@quoll>
+References: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-0-e13d378aa7ba@gmail.com>
+ <20261221-phy-samsung-usb2-exynos7420-hsic-v3-1-e13d378aa7ba@gmail.com> <20261221-educational-stirring-meerkat-a06aea@quoll>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,38 +109,50 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Date: Tue, 22 Dec 2026 08:09:56 -0800
-X-Gm-Features: Aa3M54rxedAhtwNLBty6ItTza955OMhH8VezGc03ft6r4GZ78sEsbbUOOVpENgU
-Message-ID: <CANiBRxePiDPhM73EN3XRJhQcDhQO-gEe63y5mrcnWqSKTpZrNA@mail.gmail.com>
-Subject: Re: [PATCH v3 3/4] dt-bindings: clock: exynos7: Add MCT, AUD UART and
- SRAM clock IDs
+Date: Tue, 22 Dec 2026 08:10:00 -0800
+X-Gm-Features: Aa3M54qVRkNcrMZ2_BqEtiU9VVUPSJ9pdHu7cbdOPTAl6Iv7RquY-EqL4WGoxmM
+Message-ID: <CANiBRxcXOGJFZf8=NEG+PE0jk+2OKfND=h=0ogYN5iw9-coPHg@mail.gmail.com>
+Subject: Re: [PATCH v3 1/2] dt-bindings: phy: samsung,usb2-phy: Describe
+ Exynos7420 HSIC
 To: krzk@kernel.org
-Cc: jbrunet+clk@baylibre.com, sboyd@kernel.org, s.nawrocki@samsung.com, 
-	bmasney+clk@redhat.com, robh@kernel.org, peter.griffin@linaro.org, 
-	cw00.choi@samsung.com, conor+dt@kernel.org, linux-samsung-soc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	alim.akhtar@samsung.com
+Cc: robh@kernel.org, s.nawrocki@samsung.com, peter.griffin@linaro.org, 
+	conor+dt@kernel.org, krzk+dt@kernel.org, vkoul@kernel.org, 
+	devicetree@vger.kernel.org, neil.armstrong@linaro.org, 
+	linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org, 
+	m.szyprowski@samsung.com, linux-kernel@vger.kernel.org, 
+	alim.akhtar@samsung.com, mani@kernel.org, linux-samsung-soc@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
 Hi Krzysztof,
 
-> I do not understand last sentence. How could you even change any IDs?
-> What is it about?
+> Does it? Where?
 
-I was referring to appending IDs after the existing ones. That is
-already required by the DT ABI. The sentence suggested a change to
-existing IDs and I removed it. No existing ID is renumbered.
+I meant the downstream exynos7420.dtsi [1]. The EHCI, OHCI and USB2
+PHY nodes all list gates 5020 through 5028. I should have cited the
+file directly in reply to your question.
 
-> Please rebase on https://patch.msgid.link/20261221-clk-samsung-nr-clks-v1-0-daab0fa130a0@oss.qualcomm.com
+> Drop "(12 MHz on Exynos7420)"
 
-I applied the four patches from that series, in order, on top of
-v7.4-rc7 and based v4 on the result. The header only adds the new
-IDs. The counts use CLKS_NR_PERIS and CLKS_NR_AUD in the driver.
-I should have replied here before posting v4. Conor has since Acked
-v4 3/4, and I'm holding a local v5 draft (which also completes the
-CMU_TOPC suspend save list and fixes the CLK_OF_DECLARE comment)
-until review settles.
+I removed that parenthesis in v4.
+
+> I have doubts these clocks really are inputs to this device.
+
+I can't establish that from the downstream list. I also overstated
+what the power sequence does. HOSTEHCICTRL is at offset 0x30 in the
+PHY register window. Accessing it doesn't show that the PHY needs
+the host controller's AHB, AHB-to-AXI or AXI upsizer clocks.
+
+The upstream EHCI and OHCI drivers enable usbhost before powering
+on the PHY and power off the PHY before gating usbhost on suspend.
+That ordering is relevant to the 48 MHz host clock too. In my held
+local draft I fixed the misleading <&host_aclk> example phandle to
+<&phy_aclk>, and I'm holding the binding while checking actual
+hardware clock-gating dependencies on the board (there is no public
+Exynos7420 TRM). Once I have that evidence, would moving ahb,
+ahb2axi, axius and usbhost onto the EHCI/OHCI bindings and drivers
+be the direction you prefer before freezing any PHY ABI?
+
+[1] https://github.com/project289/android_kernel_samsung_universal7420/blob/cfd6a2f80d15ff7b8e71a8a3c85b4d174c4bf378/arch/arm64/boot/dts/exynos7420.dtsi#L1127-L1155
 
 Best regards,
 Jiang Tianyou
