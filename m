@@ -1,104 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993285;
-	b=TLjdu4pdl/xfttxXdT8FLa93CM90pvzUH3soQbhS/D7nLI/PU5vHMfMCeLT99pTPilT2
-	 zRy+0L+K0vd5+gCBiPjlZqM1W2fhe8GIqH8msQyq8QrE1v64aSmOd7c2bENO5iLd9QhYL
-	 5XNBB82VmcCtjZL2/9kqHi7iQ1WJiwUQp3ZRYGLoiT16vtHE/3KZxR1TfIYiZ3m7u5EYt
-	 XPnHF2+NYvBV4APDRXUMUkCRG5W9WphdTZ3bs+HsJubyltBnORVwlgpyQqfbVkeTcuAof
-	 qRa/0lJaHRMR8fzWMpixOQ4IPMz7la2CNXY5XNmdZMZIqw96RG6TBF/UcsGsMIjs2Jw==
+	t=1797993306;
+	b=4L1gohAy8yVayKY71nPp9OsTvOLneTgOMEccTbjoerm6Y5XmeCYrLTUybjcpgsQJQcFK
+	 iNJVooHsdsd0Et+GP6lLJCrbpZdEtt15CZSoNpb2ZBvgoVJl5qNRoWeX+35yf5wFXa70i
+	 n2KMsnBy+bd6m4kUyUdn22pcIsidxpgvPtRZvkVUxjoEiudv9bXX8P90poz/C+0bMUDlV
+	 VoPNxNtr3ZwbjFOzeS2APOlkZqHu6whW9SEKaY/nO6GMaixkKHwBQA2K60bfuHbPxOwCt
+	 oZuUcRbW3eYtjZNBgUKQvoHUVhMWQplv16ucXidPgPX3K9vIrrb/8sFM1R3WXhtI4sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993285;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
-	b=dlNU1KL/4Vlw5zMZNfFOn4/SyaKkKE0GK8xl4g68vwn6uzWBwGG7JzWK+5ciBxN2kZ6X
-	 5z+p1dT2VUBpvPSnfWkYLLQyaGSpmXoDI0d5V2hjKbfU/MPqX0+ByHdt7Qh1ajan9j2BI
-	 Qf/WXZdxDH5IQY9GCD5Uwc7Qg0p4eZIaOBTny6Hnu9tm1X1ZpMMcGF6ELAJk9M7UQ6fSf
-	 0rYpPPHJDPkMUKps58mYo8Iiv8LVtPREww5z5gKNhftYP+ZJArdwNhEMHoT1YFyis13wY
-	 NkDTN/22xAhEIWX5RxlQ5pRByiw/omi3c6TTcbDoepsl87yK9ncP/1MPg0L1AAFjAyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993306;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:In-Reply-To:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:X-Mailer:Content-Language:
+	 Thread-Index:X-CMS-MailID:X-Msg-Generator:Content-Type:CMS-TYPE:
+	 X-CPGSPASS:X-Hop-Count:X-CMS-RootMailID:References;
+	bh=2ELezhhGoryNSJS4ayduB1uj4Rjy7a3I+vtrDBtlo08=;
+	b=S4xA+bd0Fz1zD67JMxmZTxL03Tt4m/Ntem0cKP4Svq7Lihr5o9cUlohwxYv2gmhts5Lt
+	 ZMhwpT29kxwjHOFmAAdK4RTgY+SzMErZiBei0NCejSo6Cr3SOBPS589wMNzi1cMg2Je5N
+	 CHDVKfNvF3gB6dN1Lbtwdbe1tm75HABIWhlfhjefGe0+DT50dnQ+V67zuVG69itksUcrH
+	 ghC9uXHzbYK+ZToHuQFVvdYW9k9VVlpMSuUtYsVHo5SaXxzcdLSEblp80GsPOXHQLQvMe
+	 KALZAeKJca0BMGFumiRXRFc57BtqQ7Ce8a11I5jPf3RbPcJ79l6/PViDmZbof8am5bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVcaAKUT;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=GCe6plyN;
+	arc=none smtp.remote-ip=203.254.224.25
+Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E69606A334
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 02:34:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5E69606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E586606A31A
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 02:35:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E586606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVcaAKUT
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1042894c88.1
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 18:34:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797993284; x=1798598084; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
-        b=GVcaAKUTiZS8pr4HmpjqzjLjFvf/kotXZLoBRjWIvcydFJGo8ceBxCGvrOrc69WFaf
-         FkjmoKPMcUasKIu3HFBJCQh79zx/us1BP5QYTdpuSRwcxGnjJFYTKtsfF4a4o4UthCIp
-         iga1Aq+yxhl5tOp5z4y2lSCDhXriywnVOFh6YVsWonCFowMIaUSgATy9BSD9Uq3Q3SU4
-         AAS1G/YejCcqQuBVYOo1jHMQWF0lDm4TBmLiE/yEsrUk4TonhmOnqNTkptoiMSAiiBEb
-         Lrmq7jJPSj9YYKHRhuJLmBzaWW4XrdFbiqYbUiluSBqSU7h0f5/Rydnqrvzn9NVcZIlY
-         1J7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797993284; x=1798598084;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
-        b=n5Tv8jltEa3CiIZAsq7sahnxYzzPLM6Wayvi2Y5Go9ACNOIxkpjAHz3CfjUSuZQg9E
-         BLkHsRONAkWdqyvsgt0fiRMu+jO95InsMM58uRbkAHqGahtbESZvDBxo3S/gbRzWMGcm
-         12rL6t6hPWK6QW1lfMMthXQ/dYaaCzuKV4FE2Df9b4wfMntQqgq1xwSTsHF2++GoMqV2
-         XWwK4GtcMh8htj7b4WXS7kpBC1RNIqe++RYI1qVa1l78AsgaXYQwkyBGKvSZpsOnGGxe
-         bEEmBzPOlR5I08sL0EmzUHhvy1lEW+X0qXs1gg/+3U5W71qxlXxxMIhi7ktq0nQyvueJ
-         053Q==
-X-Forwarded-Encrypted: i=1; AL+hErFCQGZU6xlgtu3tgOTpy8mDDHX3u1501Gpw3Mik0fFeKDg3qF2VqR0uoYTdZXvEELYCwk8kHI5U4nV0@vger.kernel.org
-X-Gm-Message-State: AB4q+uHo/ChyrjZWrhk4X3ASFMhlKvK9VMvBSyej2ykKpB8Krlr2ZAri
-	HyGcnFVYmgpUviFrvg6svqlf/e5U9PfNK+zFQ3/sKVECL95LkS4FAam5
-X-Gm-Gg: AZFdTZdhuAdlHfhaIvFkqM/AyD473RP+sFfNG/Q1PN/SImCJhFOMCPGhGa6RfsncI/1
-	e32dBobP0nhDxYRqx4oif0W2TQvD5JHCK2HcxV6Y14TpkXf1XoF2uLHJl8xsuFyRXBMsKeRMwZ0
-	j4apqcd1zq/VonhU/b41u/K7B78c3WNpOl9SD7hG4tduBAURqimTUQihiKyfeldXZbUqKbQwIiJ
-	vd1Sk7lpmqm7TdexE4awpsE3iFQ6Vq2kduL+6I7SHOJwGvV3u4CxxkkKI/R6BloRFnqlDA+CC4X
-	P84NYR63l+oWdDEGZMPFkwQzUzaK003PwwA4FQp/ZzWd1I/oiKgQ9K+F/raCmEYCCog7DwZXHhL
-	EzGktfp2TITNy4kVRGZqswd5eFqyEvS9HfgMcDimUH+x1i8nONnM/NRaMbyWbRVcuuxAjnhCi+w
-	0f1dpeB2H/ppBObZHQF+aEy3mLehUvkwhrt9y5w+7DBXAjpXzKrxD1u1QRJ7/W3ikTf8PlIeXDT
-	GlO9lBxbPXsuOrjwRgfq7Y/ZcoFTdhmth0+leE5/cgMm4rnx2kpyQw6ogTY6vXukbnuGSiTpNcI
-	r2wwvU+e4dkzD38qRapZDi+RDxXcG8ppvk3YPkjk6JC6kiQfZuCNvoSqxLo5mrbSpIn57B8wvmX
-	Hz2Kn4e7pIizeq+H6wHAL3RJ4ltgCexEkk2x5CA==
-X-Received: by 2002:a05:701a:cbe2:10b0:1b6:195b:e76d with SMTP id a92af1059eb24-1c9b8b31cfdmr3756668c88.22.1797993283821;
-        Tue, 22 Dec 2026 18:34:43 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:805a:cc78:fd7f:8838])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm37463208c88.7.2026.12.22.18.34.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 18:34:43 -0800 (PST)
-Date: Tue, 22 Dec 2026 18:34:40 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: yogo.0917.sabu@gmail.com
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Russell King <linux@armlinux.org.uk>, Arnd Bergmann <arnd@arndb.de>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, Linus Walleij <linusw@kernel.org>, 
-	Drew Fustini <fustini@kernel.org>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, linux-mmc@vger.kernel.org, 
-	linux-doc@vger.kernel.org, soc@lists.linux.dev
-Subject: Re: [PATCH RFC v4 08/13] Input: add polled SiRF AT550 resistive
- touchscreen driver
-Message-ID: <aysx1MHm8LKg3Md3@google.com>
-References: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
- <20261220-at550-rfc-v1-v4-8-15a6f2a10d4e@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=GCe6plyN
+Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261223023502epoutp02b847e42f99dbaacd2799381eeadb4480~zwWIDhNki0187201872epoutp02S
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 02:35:02 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261223023502epoutp02b847e42f99dbaacd2799381eeadb4480~zwWIDhNki0187201872epoutp02S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797993303;
+	bh=2ELezhhGoryNSJS4ayduB1uj4Rjy7a3I+vtrDBtlo08=;
+	h=From:To:Cc:In-Reply-To:Subject:Date:References:From;
+	b=GCe6plyNg0y85FG46wIRJ21Njzu3quHOAOrDk3Vq8W1GjlGbuqlt6GUDlOkX9unDk
+	 sdtZeDU5c3GTeb/bXPqm62iR5ZWADxwaTKQblzU3LD4CgQVlQjF0rEnMrqGu8RhXfD
+	 RWNkb/iRFxNlTuPQXVOhcXZqvKfqvaF2xXXDMHWs=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
+	20261223023502epcas5p1ba0ec57ef18881b87b74a3fa1a40bdb0~zwWHqSu5M1814918149epcas5p1F;
+	Wed, 23 Dec 2026 02:35:02 +0000 (GMT)
+Received: from epcpadp1new (unknown [182.195.40.141]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jvGLG3Ypyz6B9m5; Wed, 23 Dec
+	2026 02:35:02 +0000 (GMT)
+Received: from epsmtip2.samsung.com (unknown [182.195.34.31]) by
+	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
+	20261222162625epcas5p3e209d357fd277ceebdea43ac0495a91f~zoCu8aIO_1774617746epcas5p3s;
+	Tue, 22 Dec 2026 16:26:25 +0000 (GMT)
+Received: from INBRO002756 (unknown [107.122.3.168]) by epsmtip2.samsung.com
+	(KnoxPortal) with ESMTPA id
+	20261222162623epsmtip2dea876ba11f728ef41cdbebabda3f5c7~zoCsjAOuq2761527615epsmtip2O;
+	Tue, 22 Dec 2026 16:26:23 +0000 (GMT)
+From: "Alim Akhtar" <alim.akhtar@samsung.com>
+To: "'Krzysztof Kozlowski'" <krzysztof.kozlowski@oss.qualcomm.com>,
+	"'Krzysztof Kozlowski'" <krzk@kernel.org>, "'Sylwester Nawrocki'"
+	<s.nawrocki@samsung.com>, "'Chanwoo Choi'" <cw00.choi@samsung.com>, "'Peter
+ Griffin'" <peter.griffin@linaro.org>, "'Stephen Boyd'" <sboyd@kernel.org>,
+	"'Brian Masney'" <bmasney+clk@redhat.com>, "'Jerome Brunet'"
+	<jbrunet+clk@baylibre.com>, "'Rob Herring'" <robh@kernel.org>, "'Conor
+ Dooley'" <conor+dt@kernel.org>, "'Sam Protsenko'" <joe.skb7@gmail.com>
+Cc: <linux-samsung-soc@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>
+In-Reply-To: <20261222-clk-samsung-nr-clks-v2-3-331151a43e79@oss.qualcomm.com>
+Subject: RE: [PATCH v2 3/5] dt-bindings: clock: samsung,exynos7-clk: Remove
+ define with number of clocks
+Date: Tue, 22 Dec 2026 21:56:21 +0530
+Message-ID: <360067785.01797993302480.JavaMail.EPCPADP1NEW$@epcpadp1new>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,178 +84,50 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220-at550-rfc-v1-v4-8-15a6f2a10d4e@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Microsoft Outlook 16.0
+Content-Language: en-us
+Thread-Index: AQHnxMsk7f9b8rUkG9pH/MSnx70lNgDxD+dzApOSpke3OLNtwA==
+X-CMS-MailID: 20261222162625epcas5p3e209d357fd277ceebdea43ac0495a91f
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+CMS-TYPE: 105P
+X-CPGSPASS: Y
+X-Hop-Count: 3
+X-CMS-RootMailID: 20261222151833epcas5p428e5fa80338b9923a9213297914eea75
+References: <20261222-clk-samsung-nr-clks-v2-0-331151a43e79@oss.qualcomm.com>
+	<CGME20261222151833epcas5p428e5fa80338b9923a9213297914eea75@epcas5p4.samsung.com>
+	<20261222-clk-samsung-nr-clks-v2-3-331151a43e79@oss.qualcomm.com>
 
-Hi Yuugo,
 
-On Sun, Dec 20, 2026 at 04:02:38PM +0900, Yuugo Yoneda via B4 Relay wrote:
-> From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
-> 
-> Add a polled input driver for the SiRF AT550 resistive touchscreen
-> controller reporting raw ABS_X, ABS_Y, and BTN_TOUCH events.
-> 
-> Preserve firmware settling configuration, explicitly stop acquisition on
-> close before clearing pending interrupts, reject streaming or AUX mode
-> at probe, and rely on standard touchscreen properties with affine
-> calibration handled in userspace.
 
-This looks mostly good. Just a few nits + what Sashiko reported.
+> -----Original Message-----
+> From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Sent: Tuesday, December 22, 2026 8:48 PM
+> To: Krzysztof Kozlowski <krzk@kernel.org>; Sylwester Nawrocki
+> <s.nawrocki@samsung.com>; Chanwoo Choi <cw00.choi@samsung.com>;
+> Peter Griffin <peter.griffin@linaro.org>; Alim Akhtar
+> <alim.akhtar@samsung.com>; Stephen Boyd <sboyd@kernel.org>; Brian
+> Masney <bmasney+clk@redhat.com>; Jerome Brunet
+> <jbrunet+clk@baylibre.com>; Rob Herring <robh@kernel.org>; Conor Dooley
+> <conor+dt@kernel.org>; Sam Protsenko <joe.skb7@gmail.com>
+> Cc: linux-samsung-soc@vger.kernel.org; linux-clk@vger.kernel.org; linux-a=
+rm-
+> kernel@lists.infradead.org; devicetree@vger.kernel.org; Krzysztof Kozlows=
+ki
+> <krzysztof.kozlowski@oss.qualcomm.com>
+> Subject: [PATCH v2 3/5] dt-bindings: clock: samsung,exynos7-clk: Remove
+> define with number of clocks
+>=20
+> Number of clocks supported by Linux drivers might vary - sometimes we add
+> new clocks, not exposed previously.  Therefore these numbers of clocks sh=
+ould
+> not be in the bindings, as that prevents changing them.
+> Remove it entirely from the bindings, once Linux drivers stopped using th=
+em.
+>=20
+> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> ---
+Reviewed-by: Alim Akhtar <alim.akhtar@samsung.com>
 
-> @@ -119,3 +119,5 @@ obj-$(CONFIG_TOUCHSCREEN_IQS5XX)	+= iqs5xx.o
->  obj-$(CONFIG_TOUCHSCREEN_IQS7211)	+= iqs7211.o
->  obj-$(CONFIG_TOUCHSCREEN_ZINITIX)	+= zinitix.o
->  obj-$(CONFIG_TOUCHSCREEN_HIMAX_HX83112B)	+= himax_hx83112b.o
-> +
-> +obj-$(CONFIG_TOUCHSCREEN_AT550) += at550-ts.o
 
-Why empty line?
-
-Also this file is supposed to be sorted alphabetically. I know we did
-not do that for the last few additions but it would be nice to move this
-driver up closer to the beginning of the list.
-
-> diff --git a/drivers/input/touchscreen/at550-ts.c b/drivers/input/touchscreen/at550-ts.c
-> new file mode 100644
-> index 000000000..80cd28047
-> --- /dev/null
-> +++ b/drivers/input/touchscreen/at550-ts.c
-> @@ -0,0 +1,123 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/* SiRF AT550 coordinate acquisition. Layout cross-checked with AT551 draft. */
-> +#include <linux/bits.h>
-> +#include <linux/input.h>
-> +#include <linux/input/touchscreen.h>
-> +#include <linux/io.h>
-> +#include <linux/module.h>
-> +#include <linux/platform_device.h>
-> +
-> +#define AT550_CTRL1 0x00
-> +#define AT550_CTRL2 0x04
-> +#define AT550_INTR 0x08
-> +#define AT550_COORD 0x0c
-> +#define AT550_STREAM 0x44
-> +#define AT550_DOWN BIT(31)
-> +#define AT550_VALID (BIT(29) | BIT(30))
-
-Please aling values with tabs.
-
-> +
-> +struct at550_ts {
-> +	void __iomem *base;
-> +	struct touchscreen_properties prop;
-> +	u32 ctrl1;
-> +	u32 ctrl2;
-> +};
-> +
-> +static void at550_ts_poll(struct input_dev *input)
-> +{
-> +	struct at550_ts *ts = input_get_drvdata(input);
-> +	u32 data = readl(ts->base + AT550_COORD);
-> +
-> +	if (!(data & AT550_DOWN)) {
-> +		input_report_key(input, BTN_TOUCH, 0);
-> +		input_sync(input);
-> +		return;
-> +	}
-> +	if ((data & AT550_VALID) != AT550_VALID)
-> +		return;
-> +	touchscreen_report_pos(input, &ts->prop, data & GENMASK(11, 0),
-> +			       (data >> 12) & GENMASK(11, 0), false);
-
-I think FIELD_GET() will work nicely here.
-
-> +	input_report_key(input, BTN_TOUCH, 1);
-> +	input_sync(input);
-> +}
-> +
-> +static int at550_ts_open(struct input_dev *input)
-> +{
-> +	struct at550_ts *ts = input_get_drvdata(input);
-> +
-> +	/* Polling keeps the interrupt sources disabled. Preserve CE settling. */
-> +	writel(ts->ctrl2 | GENMASK(15, 14), ts->base + AT550_CTRL2);
-> +	writel((ts->ctrl1 & GENMASK(7, 4)) | BIT(11) | BIT(10),
-> +	       ts->base + AT550_CTRL1);
-> +	writel(3, ts->base + AT550_INTR);
-> +
-> +	return 0;
-> +}
-> +
-> +static void at550_ts_close(struct input_dev *input)
-> +{
-> +	struct at550_ts *ts = input_get_drvdata(input);
-> +
-> +	writel(ts->ctrl1 & GENMASK(7, 4), ts->base + AT550_CTRL1);
-> +	writel(ts->ctrl2 & ~GENMASK(15, 14), ts->base + AT550_CTRL2);
-> +	writel(3, ts->base + AT550_INTR);
-> +}
-> +
-> +static int at550_ts_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct at550_ts *ts;
-> +	struct input_dev *input;
-> +	int error;
-> +
-> +	ts = devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
-> +	if (!ts)
-> +		return -ENOMEM;
-
-Please spare a few empty lines to separate logical blocks.
-
-> +	ts->base = devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(ts->base))
-> +		return PTR_ERR(ts->base);
-> +	ts->ctrl1 = readl(ts->base + AT550_CTRL1);
-> +	ts->ctrl2 = readl(ts->base + AT550_CTRL2);
-> +	if ((ts->ctrl1 & ~0xffffU) || (ts->ctrl2 & ~0xc2ffU) ||
-> +	    readl(ts->base + AT550_STREAM))
-> +		return dev_err_probe(dev, -ENODEV, "unexpected TSC state\n");
-> +	input = devm_input_allocate_device(dev);
-> +	if (!input)
-> +		return -ENOMEM;
-> +	input->name = "SiRF AT550 touchscreen";
-> +	input->id.bustype = BUS_HOST;
-> +	input->open = at550_ts_open;
-> +	input->close = at550_ts_close;
-> +	input_set_drvdata(input, ts);
-> +	input_set_capability(input, EV_KEY, BTN_TOUCH);
-> +	input_set_abs_params(input, ABS_X, 0, 4095, 2, 0);
-> +	input_set_abs_params(input, ABS_Y, 0, 4095, 2, 0);
-> +	touchscreen_parse_properties(input, false, &ts->prop);
-> +	error = input_setup_polling(input, at550_ts_poll);
-> +	if (error)
-> +		return error;
-> +	input_set_poll_interval(input, 10);
-> +
-> +	error = input_register_device(input);
-> +	if (error)
-> +		return error;
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct of_device_id at550_ts_of_match[] = {
-> +	{ .compatible = "sirf,at550-ts" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, at550_ts_of_match);
-> +
-> +static struct platform_driver at550_ts_driver = {
-> +	.probe = at550_ts_probe,
-> +	.driver = {
-> +		.name = "at550-ts",
-> +		.of_match_table = at550_ts_of_match,
-> +	},
-> +};
-> +module_platform_driver(at550_ts_driver);
-> +
-> +MODULE_DESCRIPTION("SiRF AT550 resistive touchscreen");
-> +MODULE_LICENSE("GPL");
-
-Thanks.
-
--- 
-Dmitry
