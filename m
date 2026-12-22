@@ -1,67 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.202.87.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797918368;
-	b=B+pYnhYmCOukOFwYpjKKwuBxYRMT+cnKzL4e+zNf+OywZOGBGF89fQs4OQWwo1jEpiD0
-	 LLMRWBBnQTIkiDMA8eLp5GPeVJUGfDrJFxmSto7NfS51SBx1LNZ6cEFTpNZrRk/Mp/XTI
-	 pMg6e/urKrKt3xo6qccjT+KddXjWqJYphDZa9H6ERqRuvKzKktCwDvFCIWmcwwa9wg3V3
-	 HMygwH6DJUd5v1MPnRpdJMnq4qQJ3qo2Rv/hPLvc1wAivDpQPGyzzs0pXouEtuh7q1vEZ
-	 y0E2MWkemPiGYQwfKUXB+Rw6l0BiK01Gy6CJFd7NjyHfWHM4uo8cA8kZj8KIwGepS4g==
+	t=1797918371;
+	b=V+xTfRIq0/wQR0HLSfMiSZCwGvxbTpP+4XpeIhIgdYs9rcwUkKXk6W1QbB2f2TBY4xfN
+	 f2l+/uflPJNkKUCrhkKCrcF2RFME1z5xmLhg+UZd6eA7I1QVRak6ZQEcjphx4Gv90LmyL
+	 Afk6rkEx74suy7unfHYpYeTa1XAlSnMAPPNezdqGaiD2QqyXg2VfU6sVF9BAFeCVV2FBu
+	 /HaaKqBPj7v8LGFckSld0j/5i0XFk3sS4VgVxFPMyADg02TqDtVhcTYTSaEjva4imF5Pr
+	 YZa3eL51KO0BWJUwd4VrQoIVPGWhmewjRg1bwety4hcfhICyTNYRWNGIbghFR+wJ4wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797918368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797918371;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 Received:Received:Received:From:Subject:Date:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 CC:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-ClientProxiedBy:X-TM-SNTS-SMTP:X-MAIL;
-	bh=ZOsRAE++Lzh+uNjPREB8Foynh0CZ01wTTQeUzNovWhE=;
-	b=s76AOjUlpQJXAIyD1JAnW836wMrdNryd30v963q1Cq7LY8eLtLjh4F9YqoBkXRlUHTJl
-	 QloJAjQV4PnJFkNhg529jQw1IzsLKJqZ7q6uPWYvs+k40jecdN4laTKNP4o6heih3x/91
-	 fwwW22q7GtMJfINAPIXWlvG/fmVzZ5d1RN/5JjmofqUNI32TizWHMzGvNHDMJl2vOjoSx
-	 UOqzPKt5cGoHR1S2Zp+i6Z2uFfQ5pmsm4rcYS33/Fjau/GoyRnkUTMWrS6MVSNjysyJ8r
-	 BzifbVUpwgvNRZ/p0mCiw/8TW0KpwptwHEDXhXdu7/ap3QzZtsz+mMYTHpJcgMG5nvw==
+	 Received:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
+	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Originating-IP:X-ClientProxiedBy:X-TM-SNTS-SMTP:X-MAIL;
+	bh=1wHeB2jIGvYBo7j0qZvLzD1O56outKAi5ik6YyXnNLY=;
+	b=raDv3TDhu0pQ9WRd02fKxbh/Hgwt0LQN+u09i+u3ZOG18Wo1Afmg1EYAKjYJSlSohNzu
+	 /zvwr4TK+liGfXrslH3bBBTQ/w0MUmej2leWIyVgZFvzhSuzymlJ+ANdRwXz90zym+qYv
+	 xUcry690SiFreDB5TLy4mGfSurPuaJSkwj/Ckhdy8lK+xzMjBJGeDI+KiWCzntvkBYX+D
+	 g9uDpg/euSAsTZyg0IVaR4oDWIbvhM3lvUZG1CYAH1uuTkL49wlAV4ITVx1OkaQUoBcob
+	 uiPbSQtsxF6qbHj5peAPeEBTZxRWTIoAf8lLE0al9iY04qNiseRrOvjndG7XBwC+BVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ite.com.tw;
 	spf=pass smtp.mailfrom=ite.com.tw;
-	dkim=pass header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=pMHhEjpq;
+	dkim=pass header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=PnrlfdYL;
 	arc=none smtp.remote-ip=210.202.87.179
 Received: from ironport.ite.com.tw (unknown [210.202.87.179])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E83B606A31A;
-	Tue, 22 Dec 2026 05:46:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E83B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03BD606A338;
+	Tue, 22 Dec 2026 05:46:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E03BD606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ite.com.tw
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ite.com.tw
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=pMHhEjpq
+	dkim=pass (2048-bit key) header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=PnrlfdYL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=ite.com.tw; s=dkim;
-  h=from:subject:date:message-id:mime-version:
-   content-transfer-encoding:to:cc;
-  bh=ZOsRAE++Lzh+uNjPREB8Foynh0CZ01wTTQeUzNovWhE=;
-  b=pMHhEjpqFN05vK4jL/MxsZU6IC3aYIZBCxtuwctRXlq7/8iH2BmPL2g2
-   HHRNcnL44Xup24h/ln1Zp6utuk0IF7mdRisY19d537+cSaHb2JviomPpN
-   5U3U0UW7MC78FyyT7AmKleSleXX6DENc/m2VtGk5WyXL5d89Qn9VLTdk/
-   doDdE3uaLtPV8A1MAZ4nRzbVQA6YVOBKFgg1EGxKanqHzAQlh+UmbET3r
-   bI28pl9BNCpooTK7WYwuXsXMISOh3vW88NmSnMAx7QlB+gdlXjBhKyavT
-   Sr4IRwvZDmLnC8yQw1PuqK6lStZq4me3RYfJPbdbp3Z7RS44c4KdWOVu0
-   w==;
-X-CSE-ConnectionGUID: 4VSYMlfRSfmAwR+E8OMg/A==
-X-CSE-MsgGUID: QPh1gJqzQQ+KtKoGmwsa5w==
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:references:in-reply-to:to:cc;
+  bh=1wHeB2jIGvYBo7j0qZvLzD1O56outKAi5ik6YyXnNLY=;
+  b=PnrlfdYLv+oYIxN8dbEPUwwk1xkUh67lFwewPDfdf06yzbAEUbrdLITw
+   Gnlz5CsdrlEW6d7rSk4nfj/ei+K4ztjtl1PiUgNsJ4O0QEXLrYulexFyi
+   fry6ZBZXIFhVYwZnZC413deEvGZg015wSJi1XXlm1s3jNOy43/j7e3fW5
+   JJ0n3UfA5aXari7kHxtOMVxp1HS68QX5ML29cQtpbe4ANwkoWlfk4mZ03
+   6eTzj3srjoQd8FUwM6/ys2airJUYN0uUpGnrLMOH3H9pZyfbuiVqN2Z+w
+   q3hK3V0X/razIUoAvz8m/22QLy+KG9jyTKoxyvW50fo2bBczRQ1HmzP7M
+   g==;
+X-CSE-ConnectionGUID: JgF3TLnITKqZlzgXvqvM2A==
+X-CSE-MsgGUID: w8H1/DCcRz+bnmxxperENQ==
 Received: from unknown (HELO mse.ite.com.tw) ([192.168.35.30])
-  by ironport.ite.com.tw with ESMTP; 22 Dec 2026 13:45:57 +0800
+  by ironport.ite.com.tw with ESMTP; 22 Dec 2026 13:45:59 +0800
 Received: from CSBMAIL1.internal.ite.com.tw (CSBMAIL1.internal.ite.com.tw [192.168.65.58])
-	by mse.ite.com.tw with ESMTP id 6BM5jtTZ002097;
-	Tue, 22 Dec 2026 13:45:55 +0800 (+08)
+	by mse.ite.com.tw with ESMTP id 6BM5juFO002099;
+	Tue, 22 Dec 2026 13:45:56 +0800 (+08)
 	(envelope-from Pet.Weng@ite.com.tw)
 Received: from [127.0.1.1] (192.168.72.6) by CSBMAIL1.internal.ite.com.tw
  (192.168.65.58) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
- 2026 13:45:54 +0800
+ 2026 13:45:55 +0800
 From: Pet Weng <pet.weng@ite.com.tw>
-Subject: [PATCH v11 0/2] Add ITE IT61620 MIPI DSI to HDMI bridge driver
-Date: Tue, 22 Dec 2026 13:44:55 +0800
-Message-ID: <20261222-it61620-0714-v11-0-99bf1cb8d366@ite.com.tw>
+Date: Tue, 22 Dec 2026 13:44:56 +0800
+Subject: [PATCH v11 1/2] dt-bindings: display: Add ITE IT61620 MIPI DSI to
+ HDMI bridge
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,13 +73,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFcOKmsC/3XSzU7DMAwH8FeZeqaT7SROwon3QBzSfLAc2FBbF
- dDUdyedBB2JkHKxpd8/dpRrN8Uxx6l7PFy7MS55ypdzKRAfDp0/ufNr7HMojY6AFGiUfZ4ZmaC
- /FW6Q5fiYEtmukPcxpvx5y3t+KfUpT/Nl/LrFL7h1/wlasIdeaEZkGWCw5inP8egvb8f5o9uSF
- tq1IVNpKloZTsoKGVRqtfjVCGArLTYd2FAAMlJio+WuCbnSsmgbKEWnjdQuNlrdaaJKq6JdGlh
- q64LwrtH8oxlQQKW5aA0uOVaWxKAarXctUFRab2/ODjl4EBy40eZOU323KRqiBtLok3K20fZe6
- 0rbTQuywvjBBtNOjrBzi6r+LrBtLkwkx0we/s6+rus3K7Tf7doCAAA=
-X-Change-ID: 20250714-it61620-0714-ab4ab4ceff29
+Message-ID: <20261222-it61620-0714-v11-1-99bf1cb8d366@ite.com.tw>
+References: <20261222-it61620-0714-v11-0-99bf1cb8d366@ite.com.tw>
+In-Reply-To: <20261222-it61620-0714-v11-0-99bf1cb8d366@ite.com.tw>
 To: Andrzej Hajda <andrzej.hajda@intel.com>,
         Neil Armstrong
 	<neil.armstrong@linaro.org>,
@@ -111,244 +107,241 @@ CC: <dri-devel@lists.freedesktop.org>, <devicetree@vger.kernel.org>,
  Tseng <jau-chih.tseng@ite.com.tw>,
         Pin-yen Lin <treapking@google.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797918304; l=11410;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797918304; l=6855;
  i=pet.weng@ite.com.tw; s=20250702; h=from:subject:message-id;
- bh=XVJmpwmnpBx0FMIaDUXwjHFj058pbzlA7a4Sf6Ml9K8=;
- b=lni2ncDTfUW2gm5c0z6LVGff+ylIfPDtj9NOSXhQNW1fJLFYAXM0LUtniJelLyrzyaOE2RPv1
- xSwuWVXMdPlCEwVcpWWJVIDiS1mAo2Dt+Ge5bm24yrDjEUAeIhvYxK9
+ bh=S4gCg0DEAOAyTd5IwXFEIPo70LoZTl80/f9m9wxu5Vk=;
+ b=+OdYg2eCdx3WDLa4mnS4hwzbC1puz4ikoVCAX2XO2iYN/v3N4t0GGR0Xbyaau9AyyUDiyOizz
+ Bj/NvYTtAXHCSFGa/OslAhxpeAJvNoviPtONN+bAWdnXTgYLowu+wEg
 X-Developer-Key: i=pet.weng@ite.com.tw; a=ed25519;
  pk=wd08uBtTLb93x2ixbKVNsxiZPdMh1Ov4z5klodh2bqo=
 X-ClientProxiedBy: CSBMAIL1.internal.ite.com.tw (192.168.65.58) To
  CSBMAIL1.internal.ite.com.tw (192.168.65.58)
 X-TM-SNTS-SMTP:
-	53EEBF22E1779E9696A0005BF3B327AAC275A606774B63D633A430FE2D1593372002:8
-X-MAIL:mse.ite.com.tw 6BM5jtTZ002097
+	A2F5D52C0AE0EFBEF23245121A7277CD27DB910CA1BE82ABFD64234BFE9021892002:8
+X-MAIL:mse.ite.com.tw 6BM5juFO002099
 
-This patch series adds support for the ITE IT61620 MIPI DSI to HDMI 
-bridge chip.
+This chip receives MIPI DSI input and outputs HDMI, and is commonly
+connected to SoCs via I2C and DSI.
 
-The IT61620 is an I2C-controlled bridge that receives MIPI DSI input 
-and outputs HDMI signals. A single-port MIPI DSI input is converted to 
-an HDMI 1.4 output. This series introduces:
-- A device tree binding YAML file describing the hardware
-- A new DRM bridge driver implementing the basic functionality
+IT61620 is a variant of IT6162.
+The main differences are listed below
+- IT61620 supports only a single MIPI DSI input port, while
+  IT6162 supports dual MIPI DSI ports.
+- IT61620 does not include the internal MCU present in IT6162.
 
-Hotplug may be provided by the next bridge (typically hdmi-connector
-with hpd-gpios). If that bridge already implements OP_HPD / OP_DETECT,
-this driver leaves those ops to it and only receives hpd_notify().
-Otherwise it owns connector status from the chip HPD pin. That pin also
-carries HDCP Ri pulses, so chip HPD IRQs are debounced before
-drm_bridge_hpd_notify().
-
-Tested on: ITE evaluation setup, HDMI output with HPD
+Because of these architectural differences, IT61620 uses a separate
+compatible string even though the external interfaces and bindings
+are largely similar.
 
 Signed-off-by: Pet Weng <pet.weng@ite.com.tw>
 ---
-Changes in v11:
-- New top-level series (not In-Reply-To v10); Link below points at v10
-- Documentation/devicetree/bindings/display/bridge/ite,it61620.yaml:
-  * Limit MIPI endpoint data-lanes to at most four lanes (sashiko on v10)
-  * Use 1-based data-lanes numbering as lane 0 is the D-PHY clock lane;
-    example stays <1 2 3 4> (same approach as ITE IT6162)
-  * Constrain data-lanes to in-order lanes or full reversal <4 3 2 1>
-    (driver only treats full reversal as lane-swap)
-  * Add optional ite,hdmi-afe-mid / ite,hdmi-afe-low (24-byte AFE rows
-    for TMDS clock > 150 MHz and <= 150 MHz; omit to use built-in
-    profiles)
-  * Drop Reviewed-by tags due to the above binding changes
-- drm/bridge:
-  * Drop Reviewed-by tags due to functional changes (please re-review)
-  1. Threaded IRQ: use pm_runtime_get_if_active() instead of
-     pm_runtime_get_if_in_use(); only handle the IRQ when the
-     device is already active and never resume from IRQ context
-     (same deadlock avoidance vs disable_irq() in runtime suspend)
-  2. Optional DT overrides for the two-row HDMI AFE table via
-     ite,hdmi-afe-mid / ite,hdmi-afe-low; omit keeps built-in profiles
-  3. HDCP atomic_check: reject Type 1 content when protection is
-     requested; on modeset downgrade Enabled to Desired; mark
-     connectors_changed for content-protection-only updates
-  4. hdmi_reset_hdcp(): if CP was Enabled, publish Desired before
-     clearing encryption
-  5. hpd_disable(): cancel_delayed_work() instead of
-     cancel_delayed_work_sync() to avoid deadlock with hpd_mutex
-  6. HDMI audio startup / prepare / shutdown: use
-     pm_runtime_get_if_active() and skip register access when the
-     chip is off
-  7. Write HDMI infoframes after HDMI reset / power-on (inside
-     hdmi_config_output), not before the reset in atomic_enable
-  8. Kconfig: select DRM_DISPLAY_HDMI_STATE_HELPER and REGMAP_I2C;
-     drop nonexistent DRM_HDMI_HELPER
-  9. atomic_check may stretch adjusted_mode HFP for the DSI host;
-     program the chip from the original mode
-- Link to v10: https://lore.kernel.org/r/20260915-it61620-0714-v10-0-738e2a662c06@ite.com.tw
+ .../bindings/display/bridge/ite,it61620.yaml       | 197 +++++++++++++++++++++
+ 1 file changed, 197 insertions(+)
 
-Changes in v10:
-- dt-bindings: no change since v9; keep Reviewed-by from Krzysztof
-- drm/bridge: dropped Reviewed-by from Dmitry due to functional changes
-  1. HDMI IRQ: test int_status1 bits, not the TX_REG_INT1 address
-  2. Use pm_runtime_get_if_in_use() in the threaded IRQ to avoid
-     deadlocking with disable_irq() in runtime suspend
-  3. Update HDCP content-protection from work that takes
-     connection_mutex (do not call the helper from IRQ / hdcp_work)
-  4. Serialize DDC abort on HDCP auth fail with ddc_lock
-  5. Clamp KSV FIFO reads; treat an empty FIFO as an error
-  6. Include the 8 M0 bytes in the HDCP SHA-1 input length
-  7. Write AVI infoframe after clearing the AVI packet, not VSIF
-  8. Write A0 pattern-generator registers through tx_regmap
-  9. Parse MIPI endpoint data-lanes / lane-polarities; attach DSI with
-     the parsed lane count instead of a hard-coded 4
- 10. Implement OP_DETECT / OP_HPD when the next bridge does not:
-     detect() and edid_read() resume the chip; hpd_enable() holds
-     runtime PM; HPD IRQs are debounced; power-on W1Cs latched HPD_CHG
-     before enable_irq()
- 11. hpd_notify() does not touch runtime PM when this driver owns OP_HPD
- 12. Use devm_pm_runtime_enable(); cancel HDCP/HPD work on remove and
-     let devres unwind DSI, bridge and PM (no early mutex_destroy)
- 13. Switch to drm_atomic_commit / atomic_create_state
- 14. Use abs_diff() for the MIPI htotal delay; drop redundant
-     pm_runtime_mark_last_busy(); log pre_enable resume failures
-- Link to v9: https://lore.kernel.org/r/20260327-it61620-0714-v9-0-032938cb9d85@ite.com.tw
+diff --git a/Documentation/devicetree/bindings/display/bridge/ite,it61620.yaml b/Documentation/devicetree/bindings/display/bridge/ite,it61620.yaml
+new file mode 100644
+index 0000000000000000000000000000000000000000..49233fb085af36cb50965c1a75c48b899eba0fd7
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/bridge/ite,it61620.yaml
+@@ -0,0 +1,197 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/bridge/ite,it61620.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: ITE IT61620 MIPI DSI to HDMI Bridge
++
++maintainers:
++  - Pet Weng <pet.weng@ite.com.tw>
++
++description: |
++  The ITE IT61620 is a high-performance, low-power HDMI bridge that converts
++  MIPI DSI input to HDMI 1.4b TMDS output. It supports up to 4 lanes of MIPI
++  D-PHY 2.0 input at 2.5Gbps per lane (10Gbps total), compatible with DSI-2
++  v2.0.
++
++  The HDMI transmitter side supports up to 4Kx2K@30Hz resolutions, and is
++  compliant with HDMI 1.4b and HDCP 1.4.
++
++  For audio, the IT61620 supports up to 8-channel LPCM via I2S (multi-line or
++  TDM mode), with optional S/PDIF or DSD (for SACD). It supports audio
++  sampling rates up to 192kHz.
++
++  IT61620 is a variant of IT6162.
++  The main differences are listed below
++  - IT61620 supports only a single MIPI DSI input port, while IT6162 supports
++    dual MIPI DSI ports.
++  - IT61620 does not include the internal MCU present in IT6162.
++
++  Because of these architectural differences, IT61620 uses a separate
++  compatible string even though the external interfaces and bindings are
++  largely similar.
++
++allOf:
++  - $ref: /schemas/sound/dai-common.yaml#
++
++properties:
++  compatible:
++    const: ite,it61620
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  reset-gpios:
++    maxItems: 1
++
++  ivdd-supply:
++    description: core voltage
++
++  ovdd-supply:
++    description: I/O voltage
++
++  ovdd1833-supply:
++    description: flexible I/O voltage
++
++  ite,hdmi-afe-mid:
++    description: |
++      HDMI TX AFE programming bytes when TMDS clock is above 150 MHz.
++      Twenty-four values written in order to registers 0x280-0x297.
++      Boards may need a different AFE profile for layout, connector,
++      or cable. If omitted, the built-in mid-rate profile is used.
++    $ref: /schemas/types.yaml#/definitions/uint32-array
++    minItems: 24
++    maxItems: 24
++    items:
++      minimum: 0
++      maximum: 255
++
++  ite,hdmi-afe-low:
++    description: |
++      HDMI TX AFE programming bytes when TMDS clock is up to 150 MHz.
++      Twenty-four values written in order to registers 0x280-0x297.
++      Boards may need a different AFE profile for layout, connector,
++      or cable. If omitted, the built-in low-rate profile is used.
++    $ref: /schemas/types.yaml#/definitions/uint32-array
++    minItems: 24
++    maxItems: 24
++    items:
++      minimum: 0
++      maximum: 255
++
++  "#sound-dai-cells":
++    const: 0
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/$defs/port-base
++        unevaluatedProperties: false
++        description: Input port for MIPI DSI
++
++        properties:
++          endpoint:
++            $ref: /schemas/media/video-interfaces.yaml#
++            unevaluatedProperties: false
++
++            properties:
++              data-lanes:
++                description: |
++                  Array of physical DSI data lane indexes. Values are
++                  1-based because lane 0 is the D-PHY clock lane.
++                oneOf:
++                  - minItems: 1
++                    items:
++                      - const: 1
++                      - const: 2
++                      - const: 3
++                      - const: 4
++                  - items:
++                      - const: 4
++                      - const: 3
++                      - const: 2
++                      - const: 1
++
++            required:
++              - data-lanes
++
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Output port for HDMI output
++
++      port@2:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Audio input port (I2S)
++
++    required:
++      - port@0
++      - port@1
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - reset-gpios
++  - ivdd-supply
++  - ovdd-supply
++  - ovdd1833-supply
++  - ports
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        bridge@58 {
++            compatible = "ite,it61620";
++            reg = <0x58>;
++            #sound-dai-cells = <0>;
++            interrupt-parent = <&pio>;
++            interrupts = <128 IRQ_TYPE_LEVEL_LOW>;
++            pinctrl-names = "default";
++            pinctrl-0 = <&it61620_pins>;
++            reset-gpios = <&pio 127 GPIO_ACTIVE_LOW>;
++            ivdd-supply = <&pp1000_hdmi_x>;
++            ovdd-supply = <&pp3300_vio28_x>;
++            ovdd1833-supply = <&pp1800_vcamio_x>;
++
++            ports {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                port@0 {
++                    reg = <0>;
++                    it61620_dsi_in: endpoint {
++                        data-lanes = <1 2 3 4>;
++                        remote-endpoint = <&dsi_out>;
++                    };
++                };
++
++                port@1 {
++                    reg = <1>;
++                    it61620_hdmi_out: endpoint {
++                        remote-endpoint = <&hdmi_connector_in>;
++                    };
++                };
++
++                port@2 {
++                    reg = <2>;
++                    it61620_audio_in: endpoint {
++                        remote-endpoint = <&i2s0_out>;
++                    };
++                };
++            };
++        };
++    };
 
-Changes in v9:
-- Fix commit message wrapping to follow kernel style
-- Run checkpatch.pl and address reported issues
-- Restore Reviewed-by from Krzysztof as the change is non-functional
-- Link to v8: https://lore.kernel.org/r/20260320-it61620-0714-v8-0-0e70271cf5a9@ite.com.tw
-
-Changes in v8:
-- dt-binding:
- 1. Clarify the hardware differences between IT6162 and IT61620 in the
-    description (IT61620 is single-port and lacks an internal MCU). 	[Krzysztof]
- 2. Dropped Reviewed-by from Krzysztof due to description changes.
-- Call drm_atomic_helper_connector_hdmi_clear_audio_infoframe() in audio
-  shutdown path								[Dmitry]
-- Link to v7: https://lore.kernel.org/r/20260313-it61620-0714-v7-0-36a16dc036d6@ite.com.tw
-
-Changes in v7:
-- The dt-bindings were previously reviewed by Krzysztof Kozlowski.
-- drm/bridge:								[Dmitry]
- 1. drop redundant register access wrappers and use regmap APIs directly
- 2. use drm_dbg_kms() instead of drm_dbg() when printing display timing information
- 3. use drm_display_mode directly for video timing
- 4. add helper for writing 16-bit timing registers
- 5. simplify HDMI interrupt handling
- 6. add mono audio support
- 7. program audio parameters directly
- 8. inline audio infoframe disable logic
-- MAINTAINERS: squash to driver patch					[Dmitry]
-- Link to v6: https://lore.kernel.org/r/20260130-it61620-0714-v6-0-70afa65923b5@ite.com.tw
-
-Changes in v6:
-- In patch 1								[Luca] 
- 1. Fix a typo in the commit message.
- 2. Remove redundant assignment of bridge.funcs, which is already set by 
-    devm_drm_bridge_alloc().
-- Link to v5: https://lore.kernel.org/r/20251222-it61620-0714-v5-0-afb6479ad3ca@ite.com.tw
-
-Changes in v5:
-- Fix dt_binding_check errors by adding missing unevaluatedProperties constraints
-  for port and endpoint nodes in the device tree binding.		[Rob]
-- Link to v4: https://lore.kernel.org/r/20251216-it61620-0714-v4-0-9d2fea7847ae@ite.com.tw
-
-Changes in v4:
-- In patch 1								[Krzysztof]
- 1. Remove redundant "description" fields from interrupts and regulators
- 2. Drop pinctrl-names and pinctrl-0; driver does not require them
- 3. Remove port/endpoint properties already covered by video interfaces schema
- 4. Fix example indentation to 4 spaces for readability
-- In patch 2								[Jani]
- 1. Use connector->display_info from DRM helper instead of parsing EDID manually
-- In patch 2								[Dmitry]
- 1. Remove redundant powered check in reg access
- 2. Use TMDS character rate instead of pixel clock for N/CTS
- 3. Use consistent lowercase naming for tmds.
- 4. Use test_bit() instead of custom bit-test helper
- 5. Use tmds_char_rate_valid instead of custom mode_valid
- 6. Use custom EDID read instead of DDC bus for segment handling
- 7. Drop redundant atomic feature check
- 8. Pass flags directly to drm_bridge_attach()
- 9. Check DRM_BRIDGE_ATTACH_NO_CONNECTOR flag before drm_bridge_attach()
- 10. Short-circuit HPD update if connector status unchanged
- 11. Remove unnecessary NULL check for connector state
- 12. Rename cached_edid to edid since it's no longer cached
- 13. Remove redundant sample rate checks; rely on hdmi-codec validation
- 14. Remove unsupported 18-bit audio sample size; rely on hdmi-codec
- 15. Remove unnecessary fmt switch; rely on hdmi-codec defaults
- 16. Check and propagate errors from it61620_audio_update_hw_params instead of
-     ignoring them
-- In patch 3								[Krzysztof]
- 1. Remove unnecessary T: field pointing to git; subsystem already defines it
-- Link to v3: https://lore.kernel.org/r/20251009-it61620-0714-v3-0-5d682d028441@ite.com.tw
-
-Changes in v3:
-- Wrapped description lines to comply with 80-character line length limit
-  in patch 1.								[Rob]
-- Renamed node from "it61620@58" to "bridge@58" in patch 1.		[Rob]
-- Add port@2 for I2S audio input in patch 1.				[Dmitry]
-- Updated the Kconfig dependency from CRYPTO and CRYPTO_HASH to 
-  CRYPTO_LIB_SHA1 in patch 2.						[Eric]
-- In patch 2								[Dmitry]
- 1. Audio and InfoFrame
-   - Rename audfmt to i2s_input_format for clarity.
-   - Remove unused infoframe[HDMI_INFOFRAME_SIZE(AUDIO)].
- 2. Platform data and structure
-   - Drop platform data usage; migrate members into struct it61620
- 3. Code organization
-   - Reorder functions to avoid the need for forward declarations.
-   - Add static inline to small helper functions
-     (e.g. bridge_to_it61620()).
- 4. HDCP handling
-   - Make HDCP enable/disable conditional on conn_state->content_protection.
-   - Report authentication result using drm_hdcp_update_content_protection().
- 5. Error handling
-   - Replace manual error path with dev_err_probe().
- 6. Power management
-   - Inline suspend/resume callbacks.
-   - Use DEFINE_RUNTIME_DEV_PM_OPS() instead of explicit struct definition.
- 7. Bridge callbacks
-   - Drop empty bridge_detach().
-   - Inline it61620_bridge_mode_valid().
- 8. EDID handling
-   - Remove unnecessary cached EDID duplication.
- 9. Mode set and pixel clock
-   - Move mode handling to atomic_enable().
-   - Keep only pixelclock for future N/CTS audio calculations.
- 10. Logging
-    - Replace noisy drm_err() calls with drm_dbg().
- 11. InfoFrame support
-    - Add support for SPD and Vendor InfoFrames.
-- Link to v2: https://lore.kernel.org/r/20250828-it61620-0714-v2-0-586f5934d5f8@ite.com.tw
-
-Changes in v2:
-- Call the sha1() library function instead of using the crypto_shash
-  "sha1" in patch 2.
-- Rewrite it61620_hdmi_ddc_wait() with readx_poll_timeout() in patch 2.	[Pin-yen]
-- Rewrite it61620_hdmi_hdcp_wait_ksv_list() with readx_poll_timeout() in
-  patch 2.
-- Replace interrupts-extended with interrupts in patch 1.		[Rob]
-- Replace dsi-lanes with the standard property data-lanes from the graph
-  binding.								[Rob]
-- Replace "#/$defs/port-base" with "#/properties/port" in patch 1.	[Rob]
-- Drop unused labels and "hdmi" for the node name.			[Rob]
-- Drop status in patch 1.						[Rob]
-- Link to v1: https://lore.kernel.org/r/20250714-it61620-0714-v1-0-3761164d0b98@ite.com.tw
-
----
-Pet Weng (2):
-      dt-bindings: display: Add ITE IT61620 MIPI DSI to HDMI bridge
-      drm/bridge: Add ITE IT61620 MIPI DSI to HDMI bridge driver
-
- .../bindings/display/bridge/ite,it61620.yaml       |  197 ++
- MAINTAINERS                                        |    7 +
- drivers/gpu/drm/bridge/Kconfig                     |   19 +
- drivers/gpu/drm/bridge/Makefile                    |    1 +
- drivers/gpu/drm/bridge/ite-it61620.c               | 3016 ++++++++++++++++++++
- 5 files changed, 3240 insertions(+)
----
-base-commit: 1223ebe9604b2eca5d8f56c15a239b03ae332a83
-change-id: 20250714-it61620-0714-ab4ab4ceff29
-
-Best regards,
 -- 
-Pet Weng <pet.weng@ite.com.tw>
+2.34.1
 
