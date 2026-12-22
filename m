@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797956349;
-	b=mxq2mq0eEms/C4VoIpCUaqnRoh2m+f26AdcUEFjOmnFgWZXMH79v8BkBRMOb4zrrtWG4
-	 tHvJAKs9Xs8Tj+ILWEx0LC795lfTiP2p/qlN3TXrVyT+3zi5sr8+s/pN9Yhh+O7DAbhd6
-	 5VTKYG9TtpA4x10IkQtP/gLr5o4Ft9gToKZYaVYIKLvvWtpqtl/+NIVZJ9TMNgwyq70bB
-	 hed43uvQ3yN6Y2zRcF98oIyTC642wOqEpAYOD1lXwkMwlq2BdRpSmqv0enIH24/nA819M
-	 MQF5TRJI2NOIAx8RhqIjx0P1jy91a+T3p+Fhyol9W11jp+g/HnJgy06hF4mAAUXCWoA==
+	t=1797956352;
+	b=PU0EhIfor8DTfydHq/+fxscI/JkpfQX5UNI6o+M5cvuFyDLKVOyrnG294n5r2ouRRTfH
+	 v2UsOHz0aNPqRx0+un81ph6V2RfN7uiklC+DgUHfTpUAgBTmkajhn2gNKFhdr0905BK1T
+	 tgryGh3nvg9QaY1sAJ5WaFWQVC1saXyfQjh0x7hxdCW4bNoDY2C8ixdKzjkZIZC4kh95Y
+	 P/6DFG0Uijc34QXvgpABf46rWhZaABJ9h5QFaArPZnPjo5yUhTxPJ1QHQbttCGM7zdtem
+	 XpULJOOFXKBSEKKaQGao7wZ8Oqof292dtuSMih2gT3VKnJBeHbVxg7fhPd6JK7CK+uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797956349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797956352;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=LXJOOdfOoEmwIK11CkB5SabjagTBNQeegQWMLVGJaGc=;
-	b=QejXFZZltah7RXpzHMsYn4gddXUZAFNS7k4tS8hRWpGMWvYsFvfudjxn7udTJ2PFPlL8
-	 HjGLBfX6Z728C6XXS/3oDMkEBtf0pcJivYslbWECn1KH35zX/VyBByxzq0HaaOJQXMCKG
-	 fuMglLm/3XPddFohfKhaI+QfXbM2Wk1HlStCvFvjbn+WDkpm/ytysLw5wBExY0eVaJLlz
-	 fFCe+VPnpeZfjL8Dk38/UsHGBRuMWeqt6B+HT8vlD1RP92dFnCdBAHeUCj0BNGoP1yJie
-	 2FS9WQvVx8xJT+IEFNrwdPQuK2YvGUBV8sdOvuUAosC3RzyQfa7/mm/eQmELyxZiNew==
+	bh=JP7cdiYl4NvOkD5NK2aI9PeZq+A5wFvRJxPk7H7IPq0=;
+	b=HNF++46dUiT9O9RChVJOFrHzn4jUnx7a0HRBVGG+olpQUiMZToc1b68ieZoUdjI0j4j6
+	 0kcjSs7SLsJEWp3MzA5hBhovWxFJmJ/DXuBKbahWjGgxtIQZDNvAf5/f65KYMM+Lz3LVf
+	 XJE1VMeyukpKAPDcywHJv8vWB7a/bbzRNy7eudfxUYjx1aXKY7tSfAecS7lqqJV22SxkD
+	 eKmPKrtLpzubc4eldQNSTuvdrp7mBppCipFWkusy+AruFw0cZEQo2pPe1BvFtQSSf4wVE
+	 h2am432T874dPiBuVARcVtBDcVDSQD9VFPpf1xd46Jb0ia1DBMYlS2FldCrXjbFCVnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RVYNqlrd;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pJwFUKbc;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE02E606A6A2
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 16:19:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE02E606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDF4B606A338
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 16:19:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDF4B606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RVYNqlrd
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso685414f8f.3
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:19:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pJwFUKbc
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so6957485e9.3
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:19:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797956347; x=1798561147; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797956350; x=1798561150; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LXJOOdfOoEmwIK11CkB5SabjagTBNQeegQWMLVGJaGc=;
-        b=RVYNqlrdwOk4HlUZOgb/CyLPaps9ayATtnkLR12lXNvyz2YlMRkQJ32S9g/vQ2srQX
-         tQD1UgjBBvNiY1UhxvF6u81cmyBJOn/TMxgILVSqwVqdQFz9i4QYDHICYe4y/dbNZQj3
-         yKGCHIMo4EiV2gYzpZAAfpy9JbGpEs7hc688rKt7ChgqLaHGIYUpKDsb9ZnFpHgH+voT
-         +SQbOg7U68cYgHfMRf5o39ZOZckBUui6XQXDcpRHPsOGRrYPV//4B+VPw3/FWbypvueW
-         6OmN0Pvc8WuaEOXs0cS1oKnaT2okqr5eJDfm+g00jDtOgaNfHSqCjz4YC5uzL/MngF/J
-         8ozw==
+        bh=JP7cdiYl4NvOkD5NK2aI9PeZq+A5wFvRJxPk7H7IPq0=;
+        b=pJwFUKbcxKmgDlDZy1O9RH7JM0jE+PUxBVNtSXsHPDQ66Bn33Ha1I/8MdgyLfB3riZ
+         njZlBC9nhzAqpJygXo02ojDB8+gKI2SE0QUizi81tVOIganJOERHVxXAk04IVf4lEoi2
+         JhiEWz8m4UM3JRZnBmJo492dQfS9M1/LwaepuKMyd+1kAVX78y3IHgHXXnjUtCfoMl+q
+         gdhupV5xoYKiwyfgv9mHajTRhBARNg46aMRy8aIrlFu5/MkuJDRwuypAVdNCEghMChjf
+         kA4kguj8KwzwwupVHiwVt2R+wKAj+wY+hgukV0T6rGPy6EsRqecUTtBudD2pClK/0Qwk
+         X3zA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797956347; x=1798561147;
+        d=1e100.net; s=20260707; t=1797956350; x=1798561150;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LXJOOdfOoEmwIK11CkB5SabjagTBNQeegQWMLVGJaGc=;
-        b=fLLgsjb7712+jVCqb1ougXcebDQbLfzBeIFMrzQJhNSofP2XErw3QRu6Hjqfu5BLTt
-         WnSbXWtn1tt0QIw35V1f6VDT+PggpzkhRgV13PVTzxtO2egNAstcFioS7e0jHsmmpcOs
-         d4F7Mql8k8j1+xuL8IU/L+r0wLO8i5BFpAa9Xdbktuas3U/s8O/N9mmLsh/lfZNpZGFa
-         9fY/p/Rsl8hr4B/d8MNu42qDnbfDFah6U06sdQ4pgYgQ5c1Au5AKFbCP60nLrdrFMmfS
-         aGh5Mjj96CnY8Gz7BKOvLKKbzw6CwXFMgWw6rnc7tKvp239DvhzpLIy9Alr3odSrlLDH
-         AD2A==
-X-Forwarded-Encrypted: i=1; AL+hErEhmxUlOaZ1qLAwivb60aoscm6uBmihFYen9VNVT/HsxvvLuPzhGDhpc9uBSJf0KyizjRPwUV+Ey33S@vger.kernel.org
-X-Gm-Message-State: AB4q+uHndJdRfrU36MYzkv//UfkCgp4dOyheYR2mOfJDAEs7HWKmq7v+
-	L3C2o3t4wr9dwVpPRe5z9jhTzwxcba5qoX8i5Y/3h9K7BDiyF9nUO/eV
-X-Gm-Gg: AZFdTZf16lqYf60ncy5g1jPZ6K0mTA1N22+sxIK0HR+gKQ57CX081tCyPkHjqXsmIlI
-	TdzPK2r/H1jivQkU7HLTarPxChBKXx9z2FA0vltvfbpprYKud5OxFZcW+vo6iZP7GwCCqL4Xgr1
-	oWARIKSUVXCiB469P38KZRiZ0Wn6WeHLAXu2Op+d5A2BvSdpVF3/MTx8226yBaNaR3h5fJ9mX16
-	4WdfQO+f2ZKMlMLgfQJUbVOzFn1fUcaYzd8FoQCGxV8Wrg7tTJdab65RLrBUnLzrH6Bd7yUo+rj
-	LSAKv/+nQf2uOUsBMCFgKBmc22So7/ctuqz9anWPs/wxp8XW6hEjDc0xZ5MlyH94Cg5m+GwASTs
-	ZAvFzv0cwhB01p/+K1GSyUT0LCzcrvqjHSGekOMdDoU0H6iZ5gYqY9+9zRmYoZfQsAChpmS5nVW
-	/9PWGc8ss6zWg0oPFt5vxX0TkkCyPHXyjwmV7i/RUnnqDJLUEirDl7M+P7QtRVgOfWC+35oTAl2
-	wxwV0CtngZ6ELNdUu5jzM/qduuuE4tP7N3etp4ZvnVNCAgmoE7A/nQmAjGNOhNTVRJaMS5E/4TD
-	8G2UI6cVWEzZnnd8pcMdzvs1XGdsaFROWBYSVkBTiy3oUKzIuSWJsDyeqLXhPslUCratbZ2Ozmb
-	PPCASsF/MHJhdS5YCI+/XV0toBYt43bwaMUTutSVUYglblg==
-X-Received: by 2002:adf:e00e:0:10b0:4ef:959d:e83f with SMTP id ffacd0b85a97d-4f00def1505mr3603482f8f.42.1797956347009;
-        Tue, 22 Dec 2026 08:19:07 -0800 (PST)
+        bh=JP7cdiYl4NvOkD5NK2aI9PeZq+A5wFvRJxPk7H7IPq0=;
+        b=Khyg5we/XbuU3YjIhOV/KANwCfFO9BOmb40nddEda7yAg/8yrVtk5hVJo12Gdc5p0A
+         unFxjbqpUOiAtIoADJmlx7eGSfz2ZX9R7R/lqs25tvVzwEa76eJlLffe3CuDF0rtDA4w
+         MYICN2okJqoXloo9IMal7j/JOukidh8jX9IefGaA8BaeEiKo/1+HT6WGtufuIIMrDukf
+         9Lzjkkzjwsl+LstCgu4A/87HxzeX8JlBkKYBY5sn2c8mRWnij6I+MUg/9tNnZTkMM3SQ
+         6NGl2aaMzD/S4Ufm8swRXSZe2+58xrexU7HD5syoNljpscPwmmPdiL6eAwWyuZxKdIht
+         5UTA==
+X-Forwarded-Encrypted: i=1; AL+hErGXI0aL/OX7IAubHRrKgDGSA1d1gQ/jtAJU+1RQWHHBFY3bwz93QUY53fPtBYNB25TBh1n93NE4R3bZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4PMgMAoafZZxyik1v1sJmsTGTbNUFf1RKetYwgkG/i9uyGG7i
+	6QxXRoO3HyK13qPPJjHKBO+LqFVBIjRW6hASiUgOa2i8/TVs1Q+4jsn9
+X-Gm-Gg: AZFdTZeLCiAsGLtBZfx/JnAjTJJuZCAI+v0q+vfnQpzlbeRJV8OWcTphtK3A04lhro4
+	atFDYY2xQr34Nlhd/gMu3ydcQ+miRep+jfXb6TcF2qtkHZiSNciC1+XKBSuzir2C6wwZXpP7QBv
+	r6Cj44RjKIa+OoIRmikPa8m0XnqlH5pJYDjTihYMeZ5GS3jFrTsnNw3vU5VG0Is300sG7UNV1TL
+	bl0fiPW/Ozh7O+LtJcEvES/ckBK6oYlvY193DTvzC3euiJmgjyLr8vgZ2WY/YLL19dJCiMfec0u
+	yJLA60tsK4sO7frLBzCJGDv+YpPiZr09ZUI/L+9SWW8wyCy9FupXyVaf5GJYXdEWYqQaT2iwKiO
+	DuzgZgGA42KHypJarFge9keK0YSz8XvQouNWW0y5oVVtHOwzRDiAQiUNUnYvvPjMEH8pQE5sgCb
+	uTZhUFDw29soOr145JpUi18YadCNUyRySzMDV0QNFLEy1IR7vE6WzMbrLPlUd9EGumcOMzqWHRk
+	Ii6I9AAf8vh0N126mX+IifoS9NJtKLXQgENFGTbYdkTzNjl7i3yz0HlGIFL/nmXRylmzua6f4Uo
+	UqbsaTgle0DypaNmZmPK/+9Licat3gSrYH1YT09xaMWqiMJXPQEPZ3lrFEcb9ziHdopV8wgoOqG
+	T7z6CWd5IlPCYWzMA2YyGw6hO
+X-Received: by 2002:a05:600c:4f06:b0:4bb:f74e:eafc with SMTP id 5b1f17b1804b1-4bdcf8bed1fmr50849075e9.31.1797956350225;
+        Tue, 22 Dec 2026 08:19:10 -0800 (PST)
 Received: from Ansuel-XPS24.localdomain ([109.52.225.136])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4eedde09e1asm20807395f8f.5.2026.12.22.08.19.04
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4eedde09e1asm20807395f8f.5.2026.12.22.08.19.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:19:06 -0800 (PST)
+        Tue, 22 Dec 2026 08:19:09 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
-Date: Tue, 22 Dec 2026 17:18:07 +0100
-Subject: [PATCH net-next v27 11/15] MAINTAINERS: add myself as PCS
- subsystem maintainer
+Date: Tue, 22 Dec 2026 17:18:08 +0100
+Subject: [PATCH net-next v27 12/15] net: phylink: add .pcs_link_down PCS OP
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -96,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-phylink-generic-pcs-v27-11-b8ad23a7bcc1@gmail.com>
+Message-Id: <20261222-phylink-generic-pcs-v27-12-b8ad23a7bcc1@gmail.com>
 References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
 In-Reply-To: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
 To: Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew@lunn.ch>, 
@@ -116,46 +115,100 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  Christian Marangi <ansuelsmth@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=811; i=ansuelsmth@gmail.com;
- h=from:subject:message-id; bh=Gz4VjfubrQj+bDC+uHyu/RU0LJYjTfo704Peg5Cy7Bc=;
- b=owEBbQGS/pANAwAKAawAHQmtv+rXAcsmYgBrKqLCONKBfgyhYAt5+zut5i7WbU1nHmHOQRUVe
- 3iwTe0afhGJATMEAAEKAB0WIQRFut3qnX9bUYK8uLmsAB0Jrb/q1wUCayqiwgAKCRCsAB0Jrb/q
- 18SIB/oDlowPdgRxnmEoTnpGaWrBUkhLN/BQVYMzrHEpxmIHBS4UoeQM8XrYfu+g0EcMDUIEish
- nkkZUrurZqdxuGgsUFpQ8oX379riwr1JDaD1bAqO2jAkvgbbquw4sTAg3eF18cXAYZZvC5GI9bO
- BIzYo6FsnBU1QLv2M0Tt8vLeo3LUvUD8+7m3v5R/aUNrCF1EvVobLtLdpoKowbfl3bjPgb8H0Kf
- MwjN+d8PHVVywiSFvE5YXe03X+wZSkXM7ya/MD66FvmeWn0+TNf0nvzmikuef+DgDtcvVHjEFtG
- 4PR1nlPwR/lAZw3MCRq/M7M4tLFm/DA80S6cy5yUFgqJq5nw
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3285; i=ansuelsmth@gmail.com;
+ h=from:subject:message-id; bh=X+4gR1RVd93yd64aIVxXCir1k0LWLbpydYUTxvCAlfc=;
+ b=owEBbQGS/pANAwAKAawAHQmtv+rXAcsmYgBrKqLCI2YBUWsMOpUdzr6PRbs+BwlyXZ6Z/rNOj
+ mIezUlrJs+JATMEAAEKAB0WIQRFut3qnX9bUYK8uLmsAB0Jrb/q1wUCayqiwgAKCRCsAB0Jrb/q
+ 14igB/wLbtvSsgYqrhbuK9SKTn2UVO1xdSWI8vWmIT3pYXwMVgldDVsOMxqITMJ+3lZKHiKtu+5
+ Z9s06wgy+oRajra+XmkK9X33i430DYalq2Xk5gUBT8TcVnh/5+bxnw+lz1ZZljU0mdVtUyuU/vf
+ cGqsiXx+vAv0HsHl2aRxqNxFgq3XnuiGQ1AlQeqtisJAWuN0mdNRUQqMGZTLaKweI7XRdpmDEw4
+ 89n/Ehr1imQc0NBbVhYamn/KxXunaZPDYenGs5v+vtz3hBfc1YqVs6/+vm0e8pIG/6hdB4rqB/d
+ wSWnAfXwu2+m0l+7kBu5HabObEvlu2W0hbZY/ciDztin/oRe
 X-Developer-Key: i=ansuelsmth@gmail.com; a=openpgp;
  fpr=45BADDEA9D7F5B5182BCB8B9AC001D09ADBFEAD7
 
-List all the files of the Ethernet PCS subsystem and add myself as
-maintainer.
+Permit for PCS driver to define specific operation to tear down the link
+between the MAC and the PCS.
+
+This might be needed for some PCS that reset counter or require special
+reset to correctly work if the link needs to be restored later.
+
+On phylink_link_down() call, the additional phylink_pcs_link_down() will
+be called after .mac_link_down to tear down the link.
+
+PCS driver will need to define .pcs_link_down to make use of this.
 
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 ---
- MAINTAINERS | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/net/phy/phylink.c |  9 +++++++++
+ include/linux/phylink.h   | 12 ++++++++++++
+ 2 files changed, 21 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index aefdb00f6a61..0e0e1dbf5c3a 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -10038,6 +10038,15 @@ F:	include/uapi/linux/if_bridge.h
- F:	include/linux/netfilter_bridge/
- F:	net/bridge/
+diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+index 2e6a43e279a2..c8493cd6f295 100644
+--- a/drivers/net/phy/phylink.c
++++ b/drivers/net/phy/phylink.c
+@@ -1396,6 +1396,12 @@ static void phylink_pcs_link_up(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 		pcs->ops->pcs_link_up(pcs, neg_mode, interface, speed, duplex);
+ }
  
-+ETHERNET PCS SUBSYSTEM
-+M:	Christian Marangi <ansuelsmth@gmail.com>
-+L:	netdev@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/networking/pcs.rst
-+F:	drivers/net/pcs/pcs.c
-+F:	include/linux/pcs/pcs-provider.h
-+F:	include/linux/pcs/pcs.h
++static void phylink_pcs_link_down(struct phylink_pcs *pcs)
++{
++	if (pcs && pcs->ops->pcs_link_down)
++		pcs->ops->pcs_link_down(pcs);
++}
 +
- ETHERNET PHY LIBRARY
- M:	Andrew Lunn <andrew@lunn.ch>
- M:	Heiner Kallweit <hkallweit1@gmail.com>
+ static void phylink_pcs_disable_eee(struct phylink_pcs *pcs)
+ {
+ 	if (pcs && pcs->ops->pcs_disable_eee)
+@@ -2058,6 +2064,9 @@ static void phylink_link_down(struct phylink *pl)
+ 
+ 	pl->mac_ops->mac_link_down(pl->config, pl->act_link_an_mode,
+ 				   pl->cur_interface);
++
++	phylink_pcs_link_down(pl->pcs);
++
+ 	phylink_info(pl, "Link is Down\n");
+ }
+ 
+diff --git a/include/linux/phylink.h b/include/linux/phylink.h
+index adc2ad06f6a6..f765e56b6ee7 100644
+--- a/include/linux/phylink.h
++++ b/include/linux/phylink.h
+@@ -535,6 +535,7 @@ struct phylink_pcs {
+  * @pcs_an_restart: restart 802.3z BaseX autonegotiation.
+  * @pcs_link_up: program the PCS for the resolved link configuration
+  *               (where necessary).
++ * @pcs_link_down: tear down link between MAC and PCS.
+  * @pcs_disable_eee: optional notification to PCS that EEE has been disabled
+  *		     at the MAC.
+  * @pcs_enable_eee: optional notification to PCS that EEE will be enabled at
+@@ -562,6 +563,7 @@ struct phylink_pcs_ops {
+ 	void (*pcs_an_restart)(struct phylink_pcs *pcs);
+ 	void (*pcs_link_up)(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 			    phy_interface_t interface, int speed, int duplex);
++	void (*pcs_link_down)(struct phylink_pcs *pcs);
+ 	void (*pcs_disable_eee)(struct phylink_pcs *pcs);
+ 	void (*pcs_enable_eee)(struct phylink_pcs *pcs);
+ 	int (*pcs_pre_init)(struct phylink_pcs *pcs);
+@@ -697,6 +699,16 @@ void pcs_an_restart(struct phylink_pcs *pcs);
+ void pcs_link_up(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 		 phy_interface_t interface, int speed, int duplex);
+ 
++/**
++ * pcs_link_down() - tear down link between MAC and PCS
++ * @pcs: a pointer to a &struct phylink_pcs.
++ *
++ * This call will be made just after mac_link_down() to inform the PCS the
++ * link has gone down. PCS should be configured to stop processing packets
++ * for transmission and reception.
++ */
++void pcs_link_down(struct phylink_pcs *pcs);
++
+ /**
+  * pcs_disable_eee() - Disable EEE at the PCS
+  * @pcs: a pointer to a &struct phylink_pcs
 
 -- 
 2.55.0
