@@ -1,100 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797916322;
-	b=QZZUREAfzOF5l74+bNx1U+QbJoa47Qnj5kEmECSYb9mu3HCy7aT0VLAVKddzjRAtquw6
-	 MpbQKI/3ZcDyAT/uK7b6wOoQCsqDpYE9LlIzVojhDnyL9Y8utRmjcLW8BpdNy2tEWXrbh
-	 CE8wzWQCRsT+mjFL7T/er1QeRNt7EmkuaJWg6oTHdTzshNlR3zyquIoCGr93ZfXvWzHmm
-	 aDf0U8UBDsRqeoOPtDfwbE5tn1vx9byw37Boeqyw43QPSlv+qST+yC/oKzoBnntv7KV4G
-	 k+7AdJ2Bu4bXIBS1EI+7KNWAqNmHjnOhaCKbLGHBOxi924P/R6fPsJovCEzROQ1Nsmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797916322;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=qAEtBeX8P+NuWYTbXnjrOnLHVGj2AFJcavI1H1IPtkQ=;
-	b=wWs2gqZoaNnJG5PHwV/G5mJT/zWQBqKUm3zbwcZRvkgtx8B0LUQJfGs2l6ltkQ3UZwVx
-	 s6EFwcOcwmbgfrhRLNENhbNybWkKPmAxWxxf3PLEELfePvLPgDt2ay1Cj9GJKYHqD3tny
-	 +9ehtHz/Of7ym+kesnCLtU/NBNnzS0mmUc0rYxJM3Fy+AsH2p4v6qQyu6PK9A2e/RnUx3
-	 NSu1mCUhlrcQv+yNEdeIW3dcJC2DM0sYXJbhfZx6KtSNSicMPi27njxWAnGNLU330mzpN
-	 E2P+xfj+9OysUXKg9gQV2hA2HBc/j62Il02bqROAguLMLR8kMyN6I8nMlzDRVBU/0wg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BywkZl4x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797917423;
+	b=NkuNvYjH9sXuPXjOv/zPfcIICe8DLlWCxyWH0/HsKbaOLM/EuTRtOP6Sc5nFRmA4WTGM
+	 E9hRUSY0AtuMz38elvpNRfJ49nsJG4ms9GWFzDlNq50xa6uCx2aHavYFw7xejrYC3jvnC
+	 pTPqHnyVb/XM5+B5wgboB/TyUoqGMDedI55We1EnQlY9t4xRxNNTHElmtlX0xQ8paA1ta
+	 Si006hOzvkssrvZWyYJerI2rDTZeF4VT9fcuiKIGnlaoKjMbXGEmfqI5hCcbjMw2Ckzus
+	 UM1/RvS4/1DFwjZbzTGPPNA8s59AwzDsGQH9QtmUiVm3l0s4hxmIWRoVBh2a3phWNcA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797917423;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=q59AxKHxCfTPJ+BeohcYF+zE/uMQJ/u6SGutsNMXDcw=;
+	b=w0oTj2oOybekcbbKvkK0TWyIV/pAK0PxcyILJTZKoFzcK84asR0l3Mao0mxuo7gpPdz7
+	 3hyReEvKkRKaPedWJ2uxLyaQzd1TCK6CsG9HhSV0g1GK8dqOfkK4QLS6QtOzjoqeA+2Jm
+	 aQBhWKMiv3DkBzw0Wp4liI/mqPqvRXT8zQto3ny1QTEyi6rZcCiok/qZnhq9SNIGG8H8Y
+	 zY5HLvzS+3PQrvvOSCsQlcYCPc4EW9n/k59inUXd/xSpKm7lIyaEjL3w+HEqLyoa+5BBj
+	 U5pAtx7EtZXY8qOLybsLTxlCyBy57UAGVaTP2T0JB70zkNZX7Rysz548pG7WD56uVEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gahingwoo.com;
+	spf=pass smtp.mailfrom=gahingwoo.com;
+	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=IUSHdaS8;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iqNlW+Nc;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CB7606A31A
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 05:12:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5CB7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193BD606A33C
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 05:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 193BD606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BywkZl4x
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3be8dc1fb10so2777631fa.2
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 21:12:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797916320; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AqdEYyING0FdWAP8tu7RLUjA27P97RyG9psEVLxxhac5UW+vvzxIFJHjQ/1sdeRdDq
-         bYQLCHMOMCiR7qDIsQChcASqdMRceh5BEXG2CEcMiwcymjLAcGTdIxHOD0YKAjMzSVGr
-         GGEUT1dRHWdSIYGVF9w4DAnbX1OmlTUNJvWrAPTEJtqvGeq9b5nFg71m5wNnr/0GE8hF
-         aLQJNfGLWdvv4B6lY2s3YACNGM3Mz8O0eQ9GadcBWcKRIjFZ+bVeE0u26XhByp1wDMgE
-         aJOkfW2AL6A+CnRhTPO38WHxL1ib4GZbZ/LNa7T+8/gpeIdilaQ1HaTSLeUsLSKqvHXK
-         zngA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=qAEtBeX8P+NuWYTbXnjrOnLHVGj2AFJcavI1H1IPtkQ=;
-        fh=RJpjgFiQ8EuQVdDbhfQPDJURpDotxndMYwFM5fIG9V0=;
-        b=dQEwlcYNLspfTNp7/DUjKjMNCFc44Cy+EUSy1bJzCNehoZ5RO6ldckcEj2lbKlXvay
-         TvNHBS//K1h371BhVTtEGTM3u4rlNxi2DzRR4/Xjoozj7bQ+MI+sUP1QklM9HogCLVFW
-         ZiUhTEJH4bTZyX/+78e33J9PcMdFpYu0q6VqemloZ863fHQ8TS3Po6wJlCEgj5fEHn0/
-         LhS+zOBjCJREQQaK3FNn0ge7YWSeBLKGapqdyl5UkNfcgjTPZY50eRmRHAat+uMvlZgS
-         kvoWIxJkII+RTVwRG8NzCHWl3W4GPKL/vS5tvTcYihqJ54/pUVNBCa8M4SGRXPtMR5JK
-         RMjQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797916320; x=1798521120; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qAEtBeX8P+NuWYTbXnjrOnLHVGj2AFJcavI1H1IPtkQ=;
-        b=BywkZl4x8+GVUKDqVXwpkEbfJnSxqijA9RGC/RjxzD0qaA3+gevjU17UyDmfb6NTGh
-         kb4AqzFMCmXMO+mYqMt37adARXzza2l4PS2cTDXlqpE3nipWv76GtzdJTi+MApcZx9AR
-         ArX3ZoKbC5m/CqeFglXuP9n8PYnsn69DJX88qHtftgNIbvv0FuZ8RHC+6r4m7tTnjvaD
-         bYdpSk9TY/x9UBn9TzL5vYWPYimNUMsS3/O1zjWkF2I22sj3IGy8T9nW7x5YesRMmCy2
-         S5WxPmQNlc+SaEco5277zBX+T3cHMUKLTDZ5hkyS8vxTw4eYFbGdOtatCKfNKxHE3eZ0
-         YC3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797916320; x=1798521120;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qAEtBeX8P+NuWYTbXnjrOnLHVGj2AFJcavI1H1IPtkQ=;
-        b=m8Eewjv15GdoS40kYXVvNsrGriHr/PNDja0ZuYTPiIhl8xKI5kbSgMpALmwvR053+J
-         qGS0cGq3CtyqdD693SlDcxU6C+4R2hMclHDL9rfjnrtS2f+eztzz4KMKrBvjc4JgBrqe
-         pDrBDTvnlmktSjCuAYfi7psKhnqXw1Dm2P38XEKU6HOi78QxNR9MnlPvptFa3nbWAaHX
-         yk6lC5ny8b0MgCLzRX3g3SV3H+NOZzMZ42EzLZklUPAWE3H4BrpV3JjRcVXL7FUmNgOk
-         WIyvAljNv0UvJdoTauwG9p39oRWmioT9hqTJzENWPAd/MXrfrMjMfJ+R+8KGR0f6F6Sz
-         yyTg==
-X-Forwarded-Encrypted: i=1; AL+hErE5UcAlBFD6zv8yUXcaXxmGcYfNMiXhyiIfxk24YsItMrNCThXL8O5GV/w4eVYW2T6TPQZT8vHhuHMR@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJ2b7eurSdX5rXk0L+LyvHA2SmLurRP9mn1q5rORk/28oGU45+
-	TUkAcF9XZuGNg2opCUYqwLeJ+L2DFv3IxfTJ5L174KMUaIukUD4k19LWwTDLi75tz58wJwVdJ/9
-	AreDAOUm5Gx5zDzbCZcu+S3RfxxrpM5feoXI7htE=
-X-Gm-Gg: AZFdTZeqY7relPG5IJ7qOV6XIMskWAGEWlHOm4YuNLW/UBkdFFfkV7NisunEROQprOV
-	+FwOuWmZR1VmWvfoJXZ8Kya+lS5WA1ge4lZTINLSWTzfFSi9Q4aNjjJr7LGvUGCUnFlh1R+H9PR
-	JGjmb5CleAGVVbfyvSKIQ4tSRMo3gQsXoCjWFcN9+X7yGs/W9Fi0UfdX6sNBUJ5NAp2qUzdl5sk
-	YXFWbY/tYLpFkW66tPRpgZ5q92ZHLqhNA9yxjMMSsdGrZephgyVlg3rtvoXDHPa+tQMkj4HmdXO
-	qhzVptdlwDm/bcsj8Yyw928FQFtD6++2I/+25gAen7Y3upt5v/LzoZzLNMbYTKobK1ZWepo6DnD
-	WNy5KzJFvwZLxWFc2Ir7iOQLvR10hzkOdoLBCEjZHaJwRijMPl3D0Oul7Lzp733ZrasKD9EfIZT
-	RLXhwmEoyw+ZytJUde
-X-Received: by 2002:a05:6512:252c:b0:5c4:fead:5f31 with SMTP id
- 2adb3069b0e04-5c5a3cff5a6mr179791e87.28.1797916319606; Mon, 21 Dec 2026
- 21:11:59 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=IUSHdaS8;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iqNlW+Nc
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id 5AA0CEC02CC
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 00:30:22 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Tue, 22 Dec 2026 00:30:22 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm3; t=1797917422; x=1798003822; bh=q59AxKHxCf
+	TPJ+BeohcYF+zE/uMQJ/u6SGutsNMXDcw=; b=IUSHdaS8FAzqMyH6uyaIz534k/
+	MBJojbL8DF1RaRlvO+lVjFEI0yMCWUcItkNt6WQ89UkR+Epj/p3wwWSYl4x6ew1Z
+	W0o0z5iLaGifZfsGoYpnavDAlatLxDLEK36FNUdsLMFvysyYYh3gz0pnsh64RYZV
+	XS+un1p8kpdC/f498qO2c7XczfCbalGod1i/5y9LpF9JRwTLuYQZ03LxYijnWLNZ
+	IPGcO7NgbOTj/2SmLgya4Zan/fXCl1BYoc1mBAQW7n9In245z8HMtiOBztPeIaiH
+	08wgARQrU2nFpg175eGf5zwcGbSury+7bZwwYwq/yw7lSkANZqMyexB2UUYg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797917422; x=1798003822; bh=q59AxKHxCfTPJ+BeohcYF+zE/uMQJ/u6SGu
+	tsNMXDcw=; b=iqNlW+NcWzBdW0lSqify4jnN2sys4NIyic1XpbL+KmXDBdOoDav
+	zqj0sYrCIcj5qXfM+3oj8ejPwfAlfAlEk8OcpBASKLBgip+rORn0iYqecHvsNjiW
+	2dG42lW1LLDpfY238k9ksC2tjEuI3LEUrTEtvWoRDXZQN6w6BG5xQrHN/Y/fxx44
+	0wXP7riE46TmIjJbRfxrzfr7u6XqbUWibKbhR6zsdUGgXFQ7B9VJkxfEXXyYnuEj
+	irROUbdQoo9xL1g7GPFe+C2spD6arPGHr8VezMbrotBl0eS25IHO9m3YDLGzS871
+	d7lWdgO1oji3bJgfmRGJ+BAazx0i0+rRrkg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=gahingwoo.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797917422; d=gahingwoo.com;
+	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm3:rsa-sha256:cfOcenX1syA1UAdLC+DjGS5d4G2KNe3/fO11g0EKMqQKDbl
+	aibnN0jEdT3WoXeaeEdXME5H+Up66VnvIYUxt7EiyOPZHDfWDtj9h6MKB2iUZGQC
+	gnA1GDHMySSIpS9+egHOuIuNpGLCXemDa7bL5wPQXtsQfq3JK2xHHJq0RFjulQjm
+	SEVZ1gxTV0hsErCyLllvPmlZWeat4kykHwUbBieExPwq4sATm8/JSNIZ5bhEQCoP
+	eZWUYyyxWv2BnnXNFwjlUvAp0WBiVswZjuC5pEQcVVFfFAew2V0o4u9hNMDv9Y9Q
+	bJmbo3Bm24u9yZjMtdrVXeoJeMWOUhU7tkYOsUw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:9JHj21jEUikECyNvWRNWw51MPdjxM/g28GB2L8fGPwg=:bCiWG8LWG3JlGk/pTew1toVUY+M7l2icz6/htBgErw0=;
+X-ME-Sender: <xms:6woqa7DX9Ple4MskZ0yiidT5cc7-blf9c8Hj5GCEg2QIXeAu-Zr_FA>
+    <xme:6woqa77duHuD7EMCrxyd0QKpA1oGF8Gyiw4adOXrvmQr8F5Ej0Kw1x09PdNwOEa-o
+    Z2YTOtmHDZZsdMeNw4c3xK_DTovFepvr8rqq1EVIrLaqxODdcC34zXL>
+X-ME-Received: <xmr:6woqayKf8I935FQAwUIGQzKNQk6BE5-ozCmVJNl3izQ3o11seRJigXIBtC2Z2PjMfYapI_na9htzHjib_aTSV-vcRvF1hIYbHodIYdFFSw>
+X-ME-Proxy-Cause: dmFkZTF5RW8PzTUkhGWSEuDSrfSefKB9W8euKILZDndRB6X6F+3cdvX2qGlvb3u8YljfEC
+    I337uClvH93wlvx5PYKt/dzyIIyISVK/fw3sawBm1lg3quLSHtMK8eYNkNWOle8RcPZaH0
+    G7xyE1QMBezPLzY+ZY4Jk1bjdYBCAlqA8sLFMDizFtgAPCjNZQQI/eVw1P/acc/a3Y8AN8
+    gKAlNZBqo0kwS8mspWbox8U0BSOmuTOjjZRNjbqvMifyH663KjOhSCdygpBGVqzIqVWDug
+    lEYa1G646LcUzY40pilurwmiOD71mlWJqAqdN+Ct5Q56nBZxnKOBSUwe3A05EzfEU/TSBp
+    2dSZzURHMw6G9G7oVtXmoPYheYJBsZih17Nqa2Bc5nMUuRoZXNzXPti4XiLsZa2+P7XbK+
+    jhyDD5jKp+zCfuqGHyj3RWyX2eRD0wgQcXvAnexKeLnZUS0E1IJ4eRnyW99zfwK56kOAhn
+    9guSHoUeSU0pD2qxJXiSC/8j75QpZbZ0zGGreP1MZfST7HMCkPTLNd1dAOumGvbgg8AaTY
+    PP9PhHIRH0YGMV/zzNc1YOUFwWNy8JUJHeU54OHGYS7amoND0gjqq1eAbhevSt0V8jGlMA
+    ZgTfWdtuh4Wpb1A7isydBdyxNO2ZkEFcEpvam+qG9Oz/IzRnKoYsiS1ZiSMw
+X-ME-Proxy: <xmx:6woqa3wIZPVzNZ-bs3GvLW8-fdzYld6uOEr-4HUBpi5NTY_qPFofcA>
+    <xmx:6woqa6GWv4SLp2hLWweeDckXFXyks5LzVM7Lkz-U4f4FWMNxDl6q5w>
+    <xmx:6woqa_mUe_OBJSdOPObEba0dNNQo6WDC2_7roDmq5ZOPB3bShGsBqQ>
+    <xmx:6woqaxHc6QDarSjjBRLVXcQ4M95X8C3HUkb13Jj3X0iaVTOdJsIlqg>
+    <xmx:7goqa8s-AStg4G_YquapXBHdJ_SjTqC8ckVJwNEh0i8OvsWmtp_Z9XX->
+Feedback-ID: i7a5e4b5f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 00:30:12 -0500 (EST)
+From: Jiaxing Hu <gahing@gahingwoo.com>
+To: tomeu@tomeuvizoso.net,
+	heiko@sntech.de,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	p.zabel@pengutronix.de,
+	ogabbay@kernel.org,
+	zhangqing@rock-chips.com
+Cc: ddrake@baylibre.com,
+	royalnet026@gmail.com,
+	sidong.yang@furiosa.ai,
+	ulf.hansson@oss.qualcomm.com,
+	abel.vesa@oss.qualcomm.com,
+	sebastian.reichel@collabora.com,
+	chaoyi.chen@rock-chips.com,
+	shawn.lin@rock-chips.com,
+	finley.xiao@rock-chips.com,
+	diederik@cknow-tech.com,
+	alchark@flipper.net,
+	leonard@lausen.nl,
+	vlwwwwww@gmail.com,
+	jeff.hugo@oss.qualcomm.com,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	iommu@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v19 0/7] accel/rocket: RK3576 NPU (RKNN) enablement
+Date: Tue, 22 Dec 2026 18:29:39 +1300
+Message-ID: <cover.1797916149.git.gahing@gahingwoo.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,62 +149,101 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
- <20261221-k3-flexcan-v2-3-1fbf9acd43e6@gmail.com> <20261221105315-GKA342804@kernel.org>
- <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com> <20261221-orthodox-stirring-mammoth-e0e648-mkl@pengutronix.de>
-In-Reply-To: <20261221-orthodox-stirring-mammoth-e0e648-mkl@pengutronix.de>
-From: shun peng <pengshun2007@gmail.com>
-Date: Tue, 22 Dec 2026 13:11:20 +0800
-X-Gm-Features: Aa3M54r7z4gWA3am8F3TQHOiE9JOBihvwYgmkH3RfRKalNTEYYboG7sO3SA5gMM
-Message-ID: <CAAYdFTeMwBXj0Fz23qZNv8kDfGKMGR-tZLa03og=_2WzsVe-KQ@mail.gmail.com>
-Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP CAN controllers
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Yixun Lan <dlan@kernel.org>, Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Marc, hi Changjie,
+This series adds RK3576 NPU (RKNN) support to the mainline rocket
+driver.
 
-> Please discuss with Liu Changjie why they chose the fsl,clk-source
-> setting.
+Changes in v19
 
-Changjie, your K1 DTS patch sets fsl,clk-source to 0, while the driver
-defaults to 1. Was there a particular reason for choosing 0?
+v18: https://lore.kernel.org/all/cover.1795478392.git.gahing@gahingwoo.com/
 
-I saw that you tested K1 against a USBCANFD-200U on a real bus. Was
-that with fsl,clk-source = 0, and did you also try 1?
+- Rebased onto next-20261221, no conflicts.
 
-> Note: with loopback only testing you'll not find most of the clocking
-> problems, as you don't have an external reference to check if your clock
-> is correct.
+- The IOMMU binding (3/8 in v18) is now sent on its own, as Heiko
+  suggested:
+  https://lore.kernel.org/all/20261222041731.2543354-1-gahing@gahingwoo.com/
 
-Good point. I also measured the FlexCAN TIMER against ktime on K3
-and got essentially the same rates with either CLKSRC setting.
-I only have remote access to the K3 board, so I haven't been able
-to verify the actual bitrate on an external bus yet.
+- 4/7: dropped the check that all cores have the same hardware version,
+  as Daniel suggested. A devicetree that mixes the two kinds of core is
+  wrong in itself, so the driver does not need to guard against it.
 
-One more question about K1. I noticed that the K1 manual lists
-two CAN interrupts for the AP:
+- 6/7: rewrote the explanation of the 594 MHz clock along the lines
+  Daniel gave.
 
-    sys_int_ap[16]    CAN_0_INT
-    sys_int_ap[17]    CAN_1_INT
+- 7/7: dropped the paragraph on the domain-supply dependency; it is now
+  under Dependencies below.
 
-But the address map shows only one AP CAN controller, and your DTS
-patch uses only IRQ 16. The RCPU interrupt table has can0_int0 and
-can0_int1, so I wonder if IRQ 17 is actually wired to CAN0_INT1.
+- Added Reviewed-by from Daniel (3, 4, 6) and Tested-by from Sidong
+  (3, 4, 5).
 
-On K3, each controller has two interrupts. In my tests on CAN0,
-normal traffic goes to INT0, while TX warning, bus errors and
-bus-off go to INT1. With only INT0 in the DT, the controller went
-bus-off while Linux still reported ERROR-ACTIVE.
+Dependencies
 
-Do you know what IRQ 17 is used for, or have you had a chance to
-test error handling on K1?
+- 6/7 uses the compatible added by the IOMMU binding patch above.
 
-Thanks,
-Peng Shun
+- 7/7 needs 18cf7c17d7eb ("pmdomain: rockchip: manage the RK3576 NPU
+  domain supply"), which is already in mainline and will be in v7.5-rc1.
+
+Testing
+
+I tested this series on a TaishanPi 3M (RK3576), on top of
+next-20261218, with two extra patches for that board only: one enables
+the NPU in its dts, the other adds its Ethernet PHY driver from Armbian.
+Both cores probe, GET_PARAM returns RK3576, and invalid requests return
+-EINVAL. MobileNet V1/V2 and two Qwen3 models give the same results as
+on the Armbian 7.3.8 kernel the board normally runs, and the kernel log
+has no NPU or IOMMU errors.
+
+I did not test recovery after a job timeout again for v19; Sidong tested
+it with v18 on the RK3588. The ROCK 4D was last tested with v18.
+
+Known issue
+
+The reset after a job timeout can leave paging enabled in bank 0 of the
+IOMMU, and the NPU then does not recover. The fix has been sent
+separately and is waiting for review:
+https://lore.kernel.org/all/20261123235154.315460-1-gahing@gahingwoo.com/
+
+Notes
+
+- Register definitions (Tomeu, v18 6/8): agreed. This series keeps the
+  single TASK_CON_RK3576 addition, and the header can be synced once
+  Mesa has a better way to handle variants.
+
+- npu-supply (Daniel, v18 8/8): the binding has required it since it
+  was added for the RK3588. The driver does not use it yet, but it
+  describes the rail that feeds the cores, which voltage scaling will
+  need.
+
+- Midgy's RK3568 series also changes the rocket driver. Which one goes
+  in first is up to Tomeu; I will rebase if Midgy's goes in first.
+
+LLM-assisted.
+
+Jiaxing Hu (7):
+  accel/rocket: factor the completion tail out of the IRQ handler
+  dt-bindings: npu: rockchip: add rockchip,rk3576-rknn-core
+  accel/rocket: take the core clocks and resets from the devicetree
+  accel/rocket: add a GET_PARAM ioctl for the hardware version
+  accel/rocket: add RK3576 NPU (RKNN) support
+  arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576
+  arm64: dts: rockchip: enable the NPU on rk3576-rock-4d
+
+ .../npu/rockchip,rk3588-rknn-core.yaml        | 40 ++++++++++-
+ .../boot/dts/rockchip/rk3576-rock-4d.dts      | 22 ++++++
+ arch/arm64/boot/dts/rockchip/rk3576.dtsi      | 70 ++++++++++++++++++-
+ drivers/accel/rocket/rocket_core.c            | 25 +++----
+ drivers/accel/rocket/rocket_core.h            | 13 +---
+ drivers/accel/rocket/rocket_device.c          | 11 +--
+ drivers/accel/rocket/rocket_device.h          |  6 +-
+ drivers/accel/rocket/rocket_drv.c             | 49 +++++++++++--
+ drivers/accel/rocket/rocket_job.c             | 45 ++++++++----
+ drivers/accel/rocket/rocket_registers.h       | 32 +++++++++
+ include/uapi/drm/rocket_accel.h               | 43 ++++++++++++
+ 11 files changed, 300 insertions(+), 56 deletions(-)
+
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.43.0
+
