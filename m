@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974879;
-	b=4afFxqhbjPDfpDLcMHMRO9BXdfyAK9nAsA/AwiPGUo8N032WzU+J+d9dP4a4TOyIbt5v
-	 jckUOKWiarWcA00Ug0ugojb5s6iK6HVwgIjEraeuiF4KS2nOKAPGRYockeSQjPwd6xTlu
-	 LT7AUL47rtsSwNrgOac+THxmyYVEi5fAeeaofobQdmRYOSGbhlWZKn0WI7eqvDAaoGOiX
-	 kkhKumw4ic0fRgz1ioh+kw5dW79JNcvPSpxqOlZ4FeVSopJ8x3qcA9wpaOn9J0Qv/e7Nt
-	 QUGVmcuwwr7cE6AnkRn2rQhXuYjOoJdLoPVVMpXY4ZuuHIRnNQ3bZH7ltpleG2JGnMw==
+	t=1797974999;
+	b=XVc79eOh1b10T2VoeU/Jcbpj9aVVypSKMnQ/hn6oLm5uBNhHrJaONC3fzfG6aC5FqRDT
+	 ZCT1+uepXCgqfxnqyqblyXgGpIVT1FrXyGCdm17iH9mMPA00xu0PLmiygZRGeRtke63TL
+	 dDHZv3IH12EN2xItzfzmcduJNiSpjijDmunH8HKoyiv8rH80rRe/T78Mtm/kqP7cRGDwn
+	 KS+wqLz3yO53yaRu1wQAjRre5R4UgxbcCYnF02YYX4rhxwNQVaF5fE6kkIm/LshbNLoWt
+	 fQmDqRw7sGvkppu49EFRToNGYjJPhT5ebH3kMHzl2GEsWs7EUeL5Qa3FqlB2ac8kKtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974879;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=f1zGIPxERTGPayPC+gOVY3yGZ0uJkKB64d0Dk+LcxMc=;
-	b=eKK1TeWLckz+tAtjIIy5SIPr0IQpR050aoVeSWfm7LXf2LCnXo8tuSgJggWkME1m3501
-	 uLziC8//83mgC9vd8vPA4Rr/6m4RVwdEprJV8MV+jweR8/yIs2Y4OP+iNloULFbmsJ+h3
-	 8QuEquIBMfRmrwTobA9lw6bsjCcfQJxbuPKocC0pcyrD2BAsKm440OpEX1PRutSQlApFO
-	 d5h0y5y/0ivYJChzosndNKo7MX6+U6N2Avob6R2ZluNgwyMHhPOfKjhDflM1zW4ojZNp/
-	 TDePW3GertDZrTpv9Crad+pTRo5xNeCvf9kAmlMDErVyCcnFeXcMli39OfH41fmrIjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974999;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tC0/YuaOVJQERYM5O5kgxt815SJeRV9gd2haa+gFxPM=;
+	b=DcAPHRbX/LU6JWoJFVmbGXJjDn70yqvTil/8JZrIcE57+f1a1/jwXO9zgwYZpKepl1WZ
+	 cAjceJYXEAL4hHwwNYiO8FEX0o7MXhzGaCjYZ3wPXx+td2dqJDL6V0hreVh5pH0tD88Cx
+	 hD+g9nf7anOdpauP8h47UPXBEX7uCsQLmp9QIexPyxCT6+PqTZgYy9Kuo2IUp5niOr+vs
+	 zariRQ24xP/ajhIKRuQefn11KL5RUuMn+lq7ScmtYdRndKqMA7lvOTA+3HkUNYHCA+4QK
+	 qqTQTNhNeE9+UAk9PuXWy/lmDI13IZ57/v44kV5Fa/Bq8FwvvM7aGSZDlx5WGK3RPoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBYZOi8+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=oek0FPYL;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F5CB606A338;
-	Tue, 22 Dec 2026 21:27:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5B5606A333
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 21:29:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B5B5606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBYZOi8+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E07A71F000DA;
-	Tue, 22 Dec 2026 21:27:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797974879;
-	bh=f1zGIPxERTGPayPC+gOVY3yGZ0uJkKB64d0Dk+LcxMc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HBYZOi8+6cWYTqI83704ASTi3mf+dN4Ti9r8YPWhfw5/nFJGwqA8akFNRiFV+LqDl
-	 erAWRk1Td/buqdoRUWDFlFfkf58dqzY2RjsgLv2KUOIuDActmeVSqWySKZ1qcAKunz
-	 237ZVH0wvTAWw5vEbtKRrXX18feZlLQDzDhbpPzU2/lOWofH3jRXtG/W5drwyNGO5c
-	 OzvL9H0NUWXpS+MIeNXqiiJpYkoQ5yMoB6WPh1rzrX15VHX8mfiI5ghs00RDYPW9g6
-	 3xJDzFc6QEUwykq1my7DDr7wxkW30nMg25KWVFBOaTpxOdCnO39DTobN5sflg+dhFM
-	 +Fm0Bw5QjCvIA==
-Message-ID: <sashiko-outbox-285038@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 08/10] media: qcom: camss: Add MSM8952 resources
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Muzaffer Kadir" <muzafferkadir@mainlining.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261223-msm8952-camss-support-v2-8-840b98d8183a@mainlining.org>
-References: <20261223-msm8952-camss-support-v2-0-840b98d8183a@mainlining.org>
- <20261223-msm8952-camss-support-v2-8-840b98d8183a@mainlining.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=oek0FPYL
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c530a7692bcso154656866b.2
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 13:29:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797974998; x=1798579798; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tC0/YuaOVJQERYM5O5kgxt815SJeRV9gd2haa+gFxPM=;
+        b=oek0FPYLzGpi5gyX00nLM50wGZGbRE4Hcoa9KRRXZc7zHR9W0+xDdg4ap12NAknTjr
+         FKc3fXy4ESlLCVuzN9XxM4q+NzWHhPWJ3Vf0HAy6kclfhvT+eeoKlTbLCr3V4kGYFb5v
+         N1wcvPVJDKObzkCcXbadDX8dkXGnK9yObLtSkH6lhoe0xH0Cwx0RDD7PCubYQzTq/QfH
+         MqIXGMJUlJgobG/lPUMR6WQNgROsPwkUqSYe1+X1OdxHEnVOgq/TDFcWxuVUBcNYSNfZ
+         vaMP6SkrV+9ohrydydLhyx+PBHf9yAhws6zC9LO0Lu1oZ1tEGliN607hccEvF6DuMFsq
+         N+TQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797974998; x=1798579798;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tC0/YuaOVJQERYM5O5kgxt815SJeRV9gd2haa+gFxPM=;
+        b=XvRA609Lsoj8r0oUrimlvp/Huuzm8oeAa+8BwjBHmnxXivu6+gN7U0HGbCeysGEnJY
+         yuZlebHVLA80gGlm3nGQHO6ihfHwQXZvhqvxQBXrRMslEdOIT1lWVKkdeWfxtAbUyODX
+         2VUHJWgbBIearHvTCjCO+By1KML4qUSjYmihIeJDR1avlzOYYPWqx3EaVWl/eNnJFPs5
+         S/+8M7FyCcDCJu+3k3W5Xv26ed0XOQizHbZTfuK2T6+WjxMSmsKf6KxSoBOqDEfFn5lw
+         woyK795hGfzPdlLrTozaWwI714pIZYyL3ulAxDc30Plfmpr4j/pggKjP+7ZKc6iLekMt
+         NtPA==
+X-Forwarded-Encrypted: i=1; AL+hErHfyjjJ+132dkABslaZnVEBB+2y8jVPVVv7IyqWeNKAXi9vnuvB8v1xVb72qzDAa8hcNhIwNPFt5dYf@vger.kernel.org
+X-Gm-Message-State: AB4q+uGv7Z+LA7+4TBIipQNIMocQslLIfRx3e5ZudDC3Bv2SSHDguwpO
+	IYHX10qJAFPs5FMLQmCwpQYpf5NXf2pGzS1ZyvPsGLlm1+KjsqZ67yn4Jmxs2Epr0A==
+X-Gm-Gg: AZFdTZdWA2fhfZ3Ox2T7kGC1xla/XoIGbpD3HQ5Dy41zAx/Fwy5n/OlFaqsRA97lfho
+	ph1hdeqb52Zus/E4RnceEqaePeBod+QW5cnCnDnbviBI7HcLqHMaAIcCYmkLdlpCeFrDIX+AL/z
+	s39bE2b+VIwz12qkkjzc+7IGHFIDD4abBOZWMNkCZ908qmaeA2TvAhWxlpc3Gf1UB7r/Atg6WzS
+	GTvMJ2AEZTUpT33V7Vh0BXRPPwwgEc5VVjUFlE02cHEPjeTuC1WjELJQwvIAY2f4LYdxsj+E9He
+	I0U5vzZ/a+a4+bjoKGsZMCEJkPtm/M09Wxt9eBl7BafCho1TrOD8xbEL1Ql2PWVd3wFtjR/C+I8
+	KqJ148tdk6ogzHo7+SAyL8tWxffMDaUiV2s8Opn8pkC4e4JmaYaMiA99IfeLvTki6+McqXwwi3q
+	q1kZY2dmbQ4eInu9T/T04I7q305fhmpZZDxfmKovOLm+eyyo8bHyM1lI+i3B8BaW9k0AWyKxNNg
+	GpWZqvAFs75GoOQEXpDF1FEihWmqh749cZfLVjeHCm9o/222tJop9Fh+fdG3MvRasIUVR2Mq19F
+	GSGGOZVnsWSyG5E11TnDO0WDspNACWUr8HWd3bcZjl3Izds/oSk0muyu8ORATmhTpOOjCT9LCAY
+	SYzQNDrKxFE6fZzwIy4zD5d1pY1FbQlm5hCSDUYuYlzigQvlC3tcey7nQP1c6Gp0FGUy3axXeDK
+	oEgM+9/FkZypQOcPvnwqYtBdaHJQ8gV9ykK8EC1Ys4Z1D/oNTsa4Bk7MqPnofdjVs6k20KrlNne
+	3HygXcawXmMDdiX2EXN9A1y0qP3IuQ3Mf+v26NrbWk6wLfMq9RXhawnXikwqAv+GFeMwoOa+iLt
+	Dy0DO2A8506crVYHcvCmjYW9sJltdLA=
+X-Received: by 2002:a17:907:3e0b:b0:c59:8939:43e4 with SMTP id a640c23a62f3a-c59ea811697mr229449466b.19.1797974997350;
+        Tue, 22 Dec 2026 13:29:57 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d3f3ae0924sm388995a12.8.2026.12.22.13.29.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 13:29:56 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Robert Marko <robimarko@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH ath-next 0/2] wifi: ath11k: read the calibration data from NVMEM
+Date: Tue, 22 Dec 2026 22:29:52 +0100
+Message-ID: <20261222212954.1594349-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,124 +105,38 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 21:27:58 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] media: qcom: camss: CSID2 power-on fails in
-  vfe_parent_dev_ops_get()
-- [High] media: qcom: camss: vfe_get_ub_size() returns 0 for MSM8952
-  VFE1
-- [Medium] media: qcom: camss: missing CAMSS_8x52 check in
-  csid_src_pad_code()
---
+Many boards keep the calibration data of their radios in a flash
+partition. ath11k reads it only from a firmware file, so userspace has to
+copy it there before the driver probes. ath10k already reads the same data
+from a "calibration" nvmem cell. Do the same in ath11k.
 
-commit e50d48778012fcda7234c49306e416c32e59b988
-Author: Muzaffer Kadir <muzafferkadir@mainlining.org>
+1/2 describes the cell and the "mac-address" cell that ath11k already
+reads.
 
-media: qcom: camss: Add MSM8952 resources
+Robert Marko wrote 2/2 for OpenWrt and agreed to this posting. I changed it
+to release the cell after each read, because a firmware restart reads it
+again.
 
-This commit adds CAMSS_8x52 and the MSM8952 resource tables for 2 CSIPHYs,
-3 CSIDs, ISPIF, and 2 VFEs, along with the corresponding DT match entry and
-version checks.
+Tested on a Xiaomi AX3600 with kernel 7.3.10 and no calibration file in
+the firmware directory: both radios come up, and they do so again after
+each of three simulated firmware crashes.
 
-> diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/pl=
-atform/qcom/camss/camss.c
-> index ea746dfca5060..68dca71083d69 100644
-> --- a/drivers/media/platform/qcom/camss/camss.c
-> +++ b/drivers/media/platform/qcom/camss/camss.c
-> @@ -536,6 +536,182 @@ static const struct camss_subdev_resources vfe_res_=
-8x39[] =3D {
+I used Claude (Anthropic) to help write these patches.
 
-[ ... ]
+Julius Bairaktaris (1):
+  dt-bindings: net: wireless: ath11k: describe the nvmem cells
 
-> +static const struct camss_subdev_resources csid_res_8x52[] =3D {
-> +	/* CSID0 */
-> +	{
+Robert Marko (1):
+  wifi: ath11k: support calibration data from NVMEM
 
-[ ... ]
+ .../bindings/net/wireless/qcom,ath11k.yaml    | 14 ++++++
+ drivers/net/wireless/ath/ath11k/qmi.c         | 48 +++++++++++++++++--
+ 2 files changed, 59 insertions(+), 3 deletions(-)
 
-> +		.csid =3D {
-> +			.id =3D 0,
-> +			.hw_ops =3D &csid_ops_4_1,
-> +			.parent_dev_ops =3D &vfe_parent_dev_ops,
-> +			.formats =3D &csid_formats_4_1
-> +		}
-> +	},
 
-[Severity: Medium]
-Should csid_src_pad_code() also check for CAMSS_8x52?
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+-- 
+2.53.0
 
-In drivers/media/platform/qcom/camss/camss-csid.c:csid_src_pad_code(), only
-CAMSS_8x16 returns sink_code directly, so CAMSS_8x52 falls through and
-exposes MEDIA_BUS_FMT_SBGGR10_2X8_PADHI_LE and MEDIA_BUS_FMT_Y10_2X8_PADHI_=
-LE
-on MSM_CSID_PAD_SRC.  CSID 4.1 does not support plain16 packing and
-downstream ISPIF/VFE on MSM8952 exclude those codes, so configuring an
-advertised 2X8_PADHI_LE format fails pipeline validation with -EPIPE.
-
-If userspace concurrently sets a 2X8_PADHI_LE format on MSM_CSID_PAD_SRC and
-enables V4L2_CID_TEST_PATTERN during VIDIOC_STREAMON, csid_configure_stream=
-()
-looks up that code in formats_4_1 and hits WARN(1, "Unknown format\n") in
-csid_get_fmt_entry().
-
-[ ... ]
-
-> +	/* CSID2 */
-> +	{
-
-[ ... ]
-
-> +		.csid =3D {
-> +			.id =3D 2,
-> +			.hw_ops =3D &csid_ops_4_1,
-> +			.parent_dev_ops =3D &vfe_parent_dev_ops,
-> +			.formats =3D &csid_formats_4_1
-> +		}
-> +	},
-> +};
-
-[Severity: High]
-Can CSID2 ever power on with vfe_parent_dev_ops when MSM8952 only has two
-VFEs?
-
-When a pipeline using CSID2 powers on, csid_set_power() calls
-vfe_parent_dev_ops_get(camss, 2), which checks id < camss->res->vfe_num and
-returns -EINVAL otherwise.  Since vfe_num is 2 on MSM8952, powering on CSID2
-will always fail with -EINVAL.
-
-[ ... ]
-
-> +static const struct camss_subdev_resources vfe_res_8x52[] =3D {
-
-[ ... ]
-
-> +	/* VFE1 */
-> +	{
-
-[ ... ]
-
-> +		.vfe =3D {
-
-[ ... ]
-
-> +			.hw_ops =3D &vfe_ops_4_1,
-> +			.formats_rdi =3D &vfe_formats_rdi_8x16,
-> +			.formats_pix =3D &vfe_formats_pix_8x16
-> +		}
-> +	}
-> +};
-
-[Severity: High]
-Does vfe_ops_4_1 support a second VFE instance in vfe_get_ub_size()?
-
-In drivers/media/platform/qcom/camss/camss-vfe-4-1.c:vfe_get_ub_size(), only
-vfe_id =3D=3D 0 returns a non-zero Unified Buffer size, while vfe_id =3D=3D=
- 1 returns
-0.  When starting a stream on any VFE1 line, vfe_enable_output() checks
-if (!ub_size) and fails with -EINVAL, leaving VFE1 unable to stream.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-msm8952-ca=
-mss-support-v2-0-840b98d8183a@mainlining.org?part=3D8
