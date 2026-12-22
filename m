@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797928062;
-	b=RESvJFtEy0HIL0TVaDitH5L28R3ztBUWAaAxHNtQnXcCvkCTkXBW4LfyUzznEFPVw5Hm
-	 YeD0Zsh+9Kypf372ISjY0t+XnScLWF4+gIWOUodG6Mh5RBy9ESZHIEWeB9SN7ZF21HfTR
-	 MzJI33aAv+meXedsKX0VzENb/fh2O734giivGnVIkQ48cjGIyN1gQPLyVnZeLuk/TtTVx
-	 GgPpb6dpeHkdR2ymiKwNJCRAK/nWzVGPzdN7iyMY279H0tEe9NL5v56+KpjJzDhD0UI7m
-	 vOhWpOx4ePJ5/VLb4TMsHLFHL7GPG+tVweUnwmBB7vKaCnQVoPH3py2LbvGvxmaKR8w==
+	b=GNC5pVgY5LVWG12igIm7LiFiO8z6hNm7ulmiXoF23o81OjwU23Japctfy17nOiQi8v9U
+	 kos0Bx7fwDlEDJpE71Qxq0WA7yxeRgwPYc0YnO7zE1AR+ASQpGZ7Nj835GzvyHLGr93x8
+	 VNakOi1CDmz3TrNLeIZQJF/uuTVOcx1BR+YrS0qUPDjAcd5q7URgoc7uWVa6BYIrVIZUR
+	 ptd6DxLuxALpOih9eaD1lOrwOjH6zfcCsZ5jph4CHOvNkJMqK5nqML0pMZ82EU0fizltz
+	 OLIFCaEus7Djwet7l36aGCjvtnX8fHEssxLi0uC/3U8lRtZp+CuH5o/Az3SYp8SjH9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797928062;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KAZuzogJHv5wgn0EGTkqbdGvB4thD26VLTYu1iKikSA=;
-	b=v0SQj7/3xQV0PfLjrP24mK7r2xyfb7WPvG+EID69zxmS0EbWY8VZr4WW4uuXwjc8/70Z
-	 /zEcO4Nh+yUJbm3Jnj0wwtkHg1FSlmwDUKsPcTNgT4s+PRmXWWV0Mn1tRrBengFQO15QN
-	 KGV6yzGdcaGRmXnlfnY8koew+R76iwvemgx5RqcuBWsvgUJR38+YpXavA5Igcnu7UsDiJ
-	 1OzbLGYVqF7eyhFVOQqCwcHY5VaLxLL4rLeTw2pifUx50Ud5tyLkv0jqRrXvoa/9dJzHG
-	 xBOjRC7ORPIkpcaNcY5AVnZdVjpFHx/zNvu/G34Q1yThxx5478z7FVPIh5w4Vm3E1bw==
+	bh=q/16eQuRSBT5Y+ZBCPh/GjhwpFWmWUVomMKLWgOJt2s=;
+	b=SIr7U126HnUjyuVJrxZuefviIHEDcwTo0vSjryn/ufGaNIHCTHmNhuzPLfgSVIRsUxd2
+	 6Ef5aQIt+XyhU0xSQqw6byohHMCQBn6xXHjs27qSu/6c7sWlkIaPVlZ3iY/Mj12sF67GN
+	 SMJtp6jAUMiEHDZ02ASKSyoqDINFFXd3yq7YskYomZ6+rbOdzio7GZk8IQchQNSm8ShPl
+	 Imp3KZIx4vwdsHlhdg9K98fPTh27k1hOEBuCjpuKiJ3dTAgGYyiC2IG99w4FcaQAUb0/K
+	 HAqAiuYpm+X+gzOHVA6vNHU/qf4rBfC1Esj/NnMVakDQ/IdDs92+06XNw8mHPfid7nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtM8HcFp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwAe9Goh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E0B606A334;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D92606A31A;
 	Tue, 22 Dec 2026 08:27:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtM8HcFp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4BE61F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwAe9Goh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C75151F000DA;
 	Tue, 22 Dec 2026 08:27:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797928062;
-	bh=KAZuzogJHv5wgn0EGTkqbdGvB4thD26VLTYu1iKikSA=;
+	bh=q/16eQuRSBT5Y+ZBCPh/GjhwpFWmWUVomMKLWgOJt2s=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EtM8HcFpDkG1q2UTAKa+UcYKMo24CB+gRRlUlqD/TqVc33+NFmxg59GFLbnZWInIG
-	 9dTK/Rjqa8kqgRUky3iPoIcidL5Zn5MhG80gL7MxPmtHDUAxI2W4K8PXP3z5UUy3q4
-	 977uB2oCmMF96MdLTwYdyKYXgmSlRMq3Eb5gemrmpstfOWBz4/YzpzKmZyp0OvRHeY
-	 GperCS5VG0lpAxKEtzjdVoPVqaKXoZBeR5fJKUHUNqQAKP/A3ZYeO+flPtzI9CJTdt
-	 ZveW4uMP6Mt5UfAv7dKO58jbd9iBHGYEbssVBFbBPjeeT3PulOd9f/a82QvIKNfMJH
-	 /EQ5v6JmAJqwQ==
+	b=gwAe9Gohj1PiqWiZG/Jc13AM5oc5MBUB6cnr5lXpzE785afNnwIle9vgcXnWTVuam
+	 Clv9sLGJp6Mqhsy7LbO9WXX7JtRcrjV/Cl3oEWR/3qtHpQdXVrKCyKG+AJ01owzVqe
+	 l3eVMj/wQ3wRAZaWaZnlA847iNLqFANK3nLeuL4YJC3zAzB6aOQb/yVJUSEkIBQorf
+	 GWO4n0D01UqYTDJwtpZ0cKEX5g0ZZyiwDl8Y9q1hYOwaGsYgjENotHLSuvrYzOH5qE
+	 ZfnJsrw26GXQAb/N09rW9urWTqy8a+zCVu4L1Ryp1pTd4nxCb8cqGJuam2NwhtFWXW
+	 pc5eeTRJbhwcg==
 Date: Tue, 22 Dec 2026 09:27:39 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, Konrad Dybcio <konradybcio@kernel.org>, 
-	linux-pci@vger.kernel.org, Shazad Hussain <shazad.hussain@oss.qualcomm.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Rama Krishna <rama.krishna@oss.qualcomm.com>, 
-	Nitesh Gupta <nitesh.gupta@oss.qualcomm.com>, Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Ayiluri Naga Rashmi <ayiluri.rashmi@oss.qualcomm.com>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>, 
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>
-Subject: Re: [PATCH v6 1/3] dt-bindings: PCI: qcom,pcie-sa8255p: Add optional
- global interrupt
-Message-ID: <20261222-dainty-festive-cockatrice-fc9593@quoll>
-References: <20261221-nord-pcie-fw-dt-v6-0-373b2dc73f48@oss.qualcomm.com>
- <20261221-nord-pcie-fw-dt-v6-1-373b2dc73f48@oss.qualcomm.com>
+To: Tim Michals <tcmichals@gmail.com>
+Cc: Samuel Holland <samuel@sholland.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Mathieu Poirier <mathieu.poirier@linaro.org>, 
+	linux-remoteproc@vger.kernel.org, Chen-Yu Tsai <wens@kernel.org>, linux-sunxi@lists.linux.dev, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/7] dt-bindings: mailbox: Add Allwinner A523 message
+ box
+Message-ID: <20261222-thankful-daring-caracara-797d15@quoll>
+References: <20261221165702.2096171-1-tcmichals@gmail.com>
+ <20261221165702.2096171-2-tcmichals@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,22 +65,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261221-nord-pcie-fw-dt-v6-1-373b2dc73f48@oss.qualcomm.com>
+In-Reply-To: <20261221165702.2096171-2-tcmichals@gmail.com>
 
 
-On Mon, 21 Dec 2026 22:18:41 +0530, Mrinmay Sarkar wrote:
-> In addition to the eight MSI interrupts, the SA8255P PCIe controller
-> provides a Qualcomm-specific global interrupt for reporting controller
-> events, including link state changes and internal errors.
+On Mon, 21 Dec 2026 10:56:55 -0600, Tim Michals wrote:
+> The Allwinner A523, A527 and T527 (sun55i) message box connects the
+> Cortex-A55 host with the HiFi4 DSP, the CPUS power management core and
+> the XuanTie E906 RISC-V core. Each processor has its own register bank.
+> A sender writes a message into the receiving processor's bank, and a
+> channel has an 8-entry FIFO in each direction.
 > 
-> Allow an optional ninth interrupt named "global" while keeping
-> existing device trees valid.
+> The host bank has 12 channels, four for each remote processor. The
+> binding lists all four banks, since the host writes to and reads the
+> FIFO status of the remote banks, and lists the bank interrupts in the
+> same order: the host bank read interrupt and the write interrupts of
+> the three remote banks, which every A523 has. Each bank has its own bus
+> clock and reset, and an unclocked bank drops writes, so all four are
+> described.
 > 
-> Signed-off-by: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+> Signed-off-by: Tim Michals <tcmichals@gmail.com>
+> 
 > ---
->  Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
+> Changes in v4:
+> - Drop allwinner,tx-done-irq: it only chose how the driver detects TX
+>   done, on hardware every A523 has (Krzysztof, Sashiko)
+> [...]
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
