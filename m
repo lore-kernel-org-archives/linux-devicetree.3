@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797967533;
-	b=zeXlY8oq4ZTWZksjm4vYMGjrafqmQhx8iMA9Q6T+uES4M4HsiYUqeFRQbnOblHuaeZ7N
-	 6Hv1auwNhEYDrTPYdZQ0oqTVexAwCNuKQY4015cRAM1lBB9K9M0KtkA/rKVVnuFR0sBNu
-	 wLVtV5Mn/bb1bQmeH4U+v/gJhn/9nRgvl5AoYKBLLsH0nY8Ht72gUiqZpdJ6hfsLKBos6
-	 mtbESyb3S+pXukKYL2xHcEOIEveyCjW6F4GiLzByDwwpdhgIrUhXTRp1UsbcEgi753s6w
-	 mbLggHKoZ9eTOuy54tyHPNUHbCRHnku+cjNWhX7L1vzTm1JlgNn6724NeCb0095EVhQ==
+	t=1797967620;
+	b=Pv+czrW9CsGQe43fhObLkipC1TdAucFHErK4WEd0WiRJUN3wQTCIRZqYUf4SIi055F4U
+	 hbupbWm5CN/+NHgYJZ10iyiiSptW5JdLrU58sMgilMYCCNdNqxHTsEFNVMDkBGER0Vgus
+	 ANO0nD01B5RIvYslwdT+SigPZb2zqVG9k1hJVYwdUwgF59cgSbzqaCMY8S//ET4U70VcU
+	 rT0sWpx8n8NJuPzMClNn8/9DUuDL3Rl4++stW5y/wnqtfxaPA8ev7F0OnUD8clOFjOtYd
+	 x4znZIyAo3x2o0yBIYZJ2d9voSmlvru9BESjjtm+zXI8HE8bgMTJOg0fzyGgmDGylkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797967533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797967620;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=42SW/j9/n3NPpIBJVoIqgj9g1qfhXr3mcW9gmTaqntQ=;
-	b=G/wikXDD/+5H2hnC5u7ntGrWEw5QNahGWyskU2NI1DTV+ciRZqNTl9YM+uCGW2ujS7ui
-	 S8f+Bx66KhyWdqnlTtQCRIrO+ybkmSVwO9AvdbtaGpiyS2YKkhASfQ6b5Lz5HMEg9oDvn
-	 7GxoRRx1AMPBeGHf09mBq1zeK2Td27+OJNbnKfzRRiFRMlOJCOCqjM4I1ykrbMNlYzFGZ
-	 EP8sn9h/CV7sMRv2tbuePnJGiYM1Nsx3aygnETO34oWED2Oqxr7U9Mq3YAjIFPaiPrB6d
-	 udxK91zLBOkAH/VSlO/CvR8kEWF2Kq5xXyefwV3iSEJOU7BMr/rfO6R5EtYlbkMKfVA==
+	bh=9dVnAD1+rdavNTlOT/Hc+z4S7Q48TsWOIKHKjBgk2+8=;
+	b=ZYaGuCfIdC3lcmfzxO52avk1RrXUEzZxftxCrz3S/Y/HgAPowACIUckNvdbGUfRt7uvR
+	 UyWSfZepJSy0gMXs8Rzsshz/+Q/ReSAkFHnr/s7clGBrAo5CTN+Gl6rcGCRnj8uZqXnJH
+	 9V/rKv0P0eYQ0qc5nadIydPOGnVQGS9Wus0BNvV+GG78jcLaLoUDYWZgjNA/BE24IusWx
+	 guIfjViSuYQgwXItrxqmEd2ufW/IwHvNv64T7k+SFmt7G5drXJQIbskwpX05L8nlhmzkv
+	 SdNm7yt5Wx6MZ4g/y/2RhYQbpjk0nCAin4x7IYXdX2PYntaIOi0mixvgF+pcIRni5fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SscLpZq9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDrFSomO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4E85606A333;
-	Tue, 22 Dec 2026 19:25:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3829606A31A;
+	Tue, 22 Dec 2026 19:27:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SscLpZq9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8258B1F000D9;
-	Tue, 22 Dec 2026 19:25:33 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDrFSomO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AF571F000DA;
+	Tue, 22 Dec 2026 19:27:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797967533;
-	bh=42SW/j9/n3NPpIBJVoIqgj9g1qfhXr3mcW9gmTaqntQ=;
+	s=k20260515; t=1797967620;
+	bh=9dVnAD1+rdavNTlOT/Hc+z4S7Q48TsWOIKHKjBgk2+8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SscLpZq9Z448Z0aQ5A1zU3JZEdGC0GZq/OO6jNsVvxUkvpz3BOPJ57gAKoQCr3YQN
-	 Ol6Pqu7FXIefAM+SdLQHRiWLwTf0oNI2iY8buaxjTQBz6mxdEeXi76vMtp7fGqaVsN
-	 mFoYQV7SwtooKot7mSINSGaZoOrOvwaMr4NM3wp1VIi70otY2U9rxL9uAqIbiSu5fX
-	 c14AQVTtf9TUbFYH2Wzw1OdmMIv4mena9uUb/S4Nnd/5uodafd2tlYFVfOMCG3E6BN
-	 ZijTDSqH5uOXIcWavtLbX7ndmNiBu7pMpXEbH8+QsHnWAFT5dNCxcBOx1PxjJREKmm
-	 ew5cJ9gTxfzHA==
-Message-ID: <sashiko-outbox-284877@kernel.org>
+	b=MDrFSomOq6sbUWETrVUm1BmdJuDQ1setdp8/zn0aKRpbtIfPwgJdErLqpeQCYKEOB
+	 nP/mi+RKHQVVTc2WierzSGqOoHXsAB5a96nwRrwN1/Gz3UActXOr0gu1r9s5wy8M+Z
+	 wh+K1uNO4KiMP+mWhkXTSzcqvkkdbaLqICn+SEHzQAnbdBDIhKoe1nuI47uwqFUqeY
+	 oA1qDchaQ3XbrLO3Bxacr9I/wlOupGv7M8gGV24NWdlV+T3wGk/jQOJYgyjnf90svI
+	 W3wyHb26hzQ0sy2WMTRThAwLO1oUAJ6CAOIgeYtITZri5OAQOlpytda1lLdseRyeLF
+	 HBo8GI//u+27w==
+Message-ID: <sashiko-outbox-284880@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/6] dt-bindings: power: document Qualcomm CPRv4
+Subject: Re: [PATCH v2 4/6] arm64: dts: qcom: ipq8074: describe APSS CPRv4
+ fuses
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Robert Marko" <robimarko@gmail.com>, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222191825.1086039-2-robimarko@gmail.com>
+In-Reply-To: <20261222191825.1086039-5-robimarko@gmail.com>
 References: <20261222191825.1086039-1-robimarko@gmail.com>
- <20261222191825.1086039-2-robimarko@gmail.com>
+ <20261222191825.1086039-5-robimarko@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,74 +61,97 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 19:25:33 +0000
+Date: Tue, 22 Dec 2026 19:26:59 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] dt-bindings: power: single-domain qcom,cpr4 uses undocumented
-  1-cell specifier
-- [Low] dt-bindings: power: non-canonical property ordering in
-  qcom,cpr4.yaml
+- [Low] arm64: dts: qcom: ipq8074: over-declared reg size on
+  cpr_efuse_ro_sel2
+- [Low] arm64: dts: qcom: ipq8074: duplicate qfprom unit-addresses fail
+  W=3D1 dtc
 --
 
-commit f97129a85f822cb30bf7bbd406273f6728cd3dee
+commit fe2d599317a43a604410fe0ebd15d8d6dc154c3b
 Author: Robert Marko <robimarko@gmail.com>
 
-dt-bindings: power: document Qualcomm CPRv4
+arm64: dts: qcom: ipq8074: describe APSS CPRv4 fuses
 
-This commit adds a Device Tree binding schema for the Qualcomm IPQ8074
-CPRv4 voltage controller and its APSS power domain, including calibration
-fuse nvmem cells, APCS array power mux control, and the optional TCSR CPR
-mode register.
+This commit adds QFPROM nvmem cells for the CPU speed bin and APSS CPRv4
+calibration parameters to the IPQ8074 devicetree.
 
-> diff --git a/Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml b=
-/Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
-> new file mode 100644
-> index 0000000000000..953dd75fd2650
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
-> @@ -0,0 +1,148 @@
-
-[ ... ]
-
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    maxItems: 1
-> +
-> +  vdd-supply: true
-> +
-> +  qcom,apm-ctrl:
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description: APCS global block containing the APSS array power mux
-> +
-> +  qcom,cpr-mode:
-> +    $ref: /schemas/types.yaml#/definitions/phandle-array
-
-[Severity: Low]
-Should clocks come before interrupts here, and should qcom,apm-ctrl and
-qcom,cpr-mode move after the standard properties?
-
-DT binding conventions put clocks before interrupts and standard
-properties (#power-domain-cells, operating-points-v2, nvmem-cells,
-nvmem-cell-names) before vendor-specific ones.  The same ordering
-appears in required and in the example node.
+> diff --git a/arch/arm64/boot/dts/qcom/ipq8074.dtsi b/arch/arm64/boot/dts/=
+qcom/ipq8074.dtsi
+> index b1093fbbc15a7..d3ac8a6e34935 100644
+> --- a/arch/arm64/boot/dts/qcom/ipq8074.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/ipq8074.dtsi
+> @@ -281,6 +281,92 @@ qfprom: efuse@a4000 {
+>  			reg =3D <0x000a4000 0x2000>;
+>  			#address-cells =3D <1>;
+>  			#size-cells =3D <1>;
 
 [ ... ]
 
-> +  '#power-domain-cells':
-> +    const: 1
+> +			cpr_efuse_ro_sel0: rosel0@249 {
+> +				reg =3D <0x249 0x1>;
+> +				bits =3D <0 4>;
+> +			};
+> +
+> +			cpr_efuse_ro_sel1: rosel1@248 {
+> +				reg =3D <0x248 0x1>;
+> +				bits =3D <4 4>;
+> +			};
+> +
+> +			cpr_efuse_ro_sel2: rosel2@248 {
+> +				reg =3D <0x248 0x2>;
+> +				bits =3D <0 4>;
+> +			};
 
 [Severity: Low]
-Should #power-domain-cells be 0 for this single-domain controller, or
-document the cell specifier?
+Should cpr_efuse_ro_sel2 use reg =3D <0x248 0x1> instead of <0x248 0x2>?
 
-The description states the IPQ8074 APSS controller provides one power
-domain, and power-domain.yaml expects 0 cells for a single PM domain.
-Fixing #power-domain-cells to 1 without defining its meaning or valid
-domain IDs locks in an undocumented DT ABI.
+With bits =3D <0 4>, this field fits entirely within byte 0x248, so length
+0x2 overlaps byte 0x249 used by rosel0@249 and rosel3@249.  The nvmem
+core recomputes the byte length from bits so runtime is unaffected, but
+the other single-byte cells here all use length 0x1.
+
+> +
+> +			cpr_efuse_ro_sel3: rosel3@249 {
+> +				reg =3D <0x249 0x1>;
+> +				bits =3D <4 4>;
+> +			};
+
+[ ... ]
+
+> +			cpr_efuse_init_voltage2: ivoltage2@238 {
+> +				reg =3D <0x238 0x2>;
+> +				bits =3D <6 6>;
+> +			};
+> +
+> +			cpr_efuse_init_voltage3: ivoltage3@238 {
+> +				reg =3D <0x238 0x1>;
+> +				bits =3D <0 6>;
+> +			};
+
+[ ... ]
+
+> +			cpr_efuse_quot2_offset: quot2-offset@23c {
+> +				reg =3D <0x23c 0x2>;
+> +				bits =3D <7 7>;
+> +			};
+> +
+> +			cpr_efuse_quot3_offset: quot3-offset@23c {
+> +				reg =3D <0x23c 0x1>;
+> +				bits =3D <0 7>;
+> +			};
+
+[Severity: Low]
+Do these duplicate unit-addresses trigger W=3D1 dtc warnings?
+
+Four sibling pairs under qfprom share a unit-address (@249, @248, @238,
+and @23c), causing W=3D1 dtc (-Wunique_unit_address_if_enabled) to warn on
+each pair.  The nvmem cell bindings allow appending the bit offset (such
+as @249,0 and @249,4) to keep them unique.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222191825.1086=
-039-1-robimarko@gmail.com?part=3D1
+039-1-robimarko@gmail.com?part=3D4
