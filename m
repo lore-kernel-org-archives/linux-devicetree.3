@@ -1,125 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797972369;
-	b=BhAm7k7EkMJGQljksnsec0oy1N6Us0ZdZM0YlgT8bYyGekTDDGG/5FluKzloX8HxDRHV
-	 +eb4oRnX5mjcY+BFy63Nlnr3fVM/jMVRC3LrJbVDx1gjXMczFwedKiXXBmd3Yegf8ySe/
-	 vkUb+amJmJ5J56Xz8ZJZeQm+pjCojBcU/fDOorbT96RuV26WZtdLlqofA3vpLpm+7BwmX
-	 hzZ211+3eoYAyGX+WWUd/e6cHL0+VuiMVIHS7Ns7WfabUi7hjkEMvUbvosnK83K51UKmK
-	 kgOcfBig49LyolU8egaufvp3/XNvMzh71KPNeVbMROyqxTcnyVr96Df2D3kYhQpEenw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972369;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=5KBsxIQsIkZOZN9WKs9cSHkeBTBxGvZz3vd74skoDaw=;
-	b=F+taJ79B+5YHMhLn64WlVIDJ7BKf0fMWa7hA95XMZxaa9MYfdyru8Yz6ylHoxLvNwama
-	 jn4b0zCmypy7AfgwLtsLSDB74EBq4d4KkqXt0M5fa1SytLNQZ3LQGdv0GmBv7msBhKKEY
-	 nS8iJNuCq5vmXRoquBeCLIdWk7CoRiGvpvNYBdxyArMTSGTSX6eiHIU85ns9XTONZ8HlA
-	 GzGRpjcj7uKWxTIERVCueDWCwfwhbvT/EXnkUZx80epEUCC/xeCDcUf1ryNbZs6a8KyCk
-	 MXjVA7XJ7FpUiNdhGLmsnI/dZpYpESqAeOnqbfyfC9lAeIGMH8aw6UJ8zez2AFQW+kw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RDwfF6cw;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hWa40Bpa;
-	arc=fail smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797972612;
+	b=YMc9UxXJxJzQPtr1YdV04Du82tgK3gFc981VUGH7uQHKIEOHOJ3Qf/R6u3OoK0YR2fwF
+	 fvGfTEbbIRj6blP0F/Sqs9QRfhRDIma7go6bSpjSRXzzyixP5gcWZkWl2+YXPkgrdXGZ3
+	 7oiKTzVaWqS1ot3FDSnApg3iV03y1tD5mAkY6wevR+cy7uSt3lFjp3El/Fx6ZMxzbraUq
+	 OZyco8EvWgjDbGpPBnnZeiTTA3fRl9gfwBm3AFwk00WPWmpAY4HdAPvH7ujskToHt32DX
+	 uUy+UdOlYDbpw77ytjiSICUCrLpB2gqjCnnVgxo+aFBaq9tsCapSimaJciRiwu5wHPQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972612;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=794RdAwgg30btxEl7RmMOPAp+KBeC8Z4O3S6Qf8O2mc=;
+	b=KTv+iqnPC9ltS3PNNkZ9BBjeNRhBKgc/gD751wvWzfoyuYWCzIh8ebk2SWxgVktYeYrn
+	 Pl4zw237wnF7dL8tDKjUSXEH/2Ecj4AAy9e85Zq1bkuF9A8jWsRCYjyjoZn0TQ8BUS4H5
+	 Af6QRkNPHPxV79zEtWmieONqXCa9DwQta/67hlTaw08ftNHmirM0NUTmji+rnXeR5M+nH
+	 9rp84J7k1mOM4JKG2mCHsQNtVW0VqzuKoW1tyNOQiNI8r+/LkAkO1iJ15wCGi/qwp7akU
+	 jT/HmhYwfINcrYe8rKxqySYMZHIUwdZaxLbpw2JXWOl5kxUrwwK52Ax/Fb/uS3OfLLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TWwHopI+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DD0606A33E
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 20:46:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53DD0606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E187C606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 20:50:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RDwfF6cw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hWa40Bpa
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMKZuBO3512987
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 20:46:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	5KBsxIQsIkZOZN9WKs9cSHkeBTBxGvZz3vd74skoDaw=; b=RDwfF6cwllEHPv88
-	I9GyvRZRN2Bf8UZBqibO4E0uZuPaLpHWpKrvYSGX9Y+XtWWfgttB3/EGTID0iQiC
-	DDiweMiapv63RhuccJhbUSTAjapxyKTM/KO/os4ZyJpm8CyJPleYBDmbTQrJc+HH
-	ndoKSDk/tjt4cvjy1KikCmo55PYgbdPXtr6DSOk+0hNGyNSKDMV0mZzWCs/knuir
-	JkuxEtD2dE3azJs1RQXrYaoNPOGRyd/7aZPBoFnQ7IE82VXqsKkRvvRNSV4b9kun
-	gU3l/0ZvLAgeJcMvNQFTXpc7uW8QpP92VnM+cFE9f1tmuZ94+VpOzAUEeerR5RMn
-	e3pC6w==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqr309xr6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 20:46:08 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-953c4593936so228743085a.0
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 12:46:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797972367; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OFvnDfhfPSrAjPzJTSHVqCawiCKTQfgfYLLd1RVSeJI7CXQ/gUyCboOqDo0CaZ0J5+
-         Xl77ukqABzvzoQM455xLTu+2Poky6ncp7EEoA6TPCBP2myTatccYYv3ghLJcGHjEi+Z7
-         HKYvAJ8ZHllKc1bf0UQYXNcDG+BWMQtZD4UUPuyB1etFR7IgKBwpOKdrppOFEZ+wKJ9W
-         /lX4WABNTbEv0naYlR/n9vyYvvmpBJmSFRnCs7NufhQCgwU7/g6uQr2E/mkN3xK6gka0
-         d+XzCyRt1dFf0hG/ajukaOqe9a9Z9KK4HzAs0ls4doEmebtyslSqiiOuBij7HJ0rNknl
-         Vesw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5KBsxIQsIkZOZN9WKs9cSHkeBTBxGvZz3vd74skoDaw=;
-        fh=DYyYgGOcBwwry3Ft8ZB+gG8dbF24B1N+ubx+VoJ+Rb0=;
-        b=U6nfNCWAkJXOZWhbDOqKRjKx8z9wAe+PzCVNUgJCdQFgOUBvyGZ5NgOzaYa7oNHjIZ
-         Esd0cuhwdZaCkPFHOVrDR/bPimKFYmC3n+NxPcdUsouJHHBfWyBIf0t8Rm1M/C5+o/dH
-         TAQzTKJa7Be7UZssja9hbslPNxsn/3pah06Eeu4xSpn6jEJNSI26G8bkE1DX/Ms2oG+C
-         0gMb3H7m2G3X4GY/4YLgy5PkcJt7KqH1QFU157HoVuv+pB2o8ti3LalA/t2aqZtz1Rv1
-         1at+xxGb2ZPsc/ISf+0mrbsBIqRvdjv0nUdpbSCj3p+QyP6qlpWwNZw4gGGexEpAxsTl
-         6OEQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797972367; x=1798577167; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5KBsxIQsIkZOZN9WKs9cSHkeBTBxGvZz3vd74skoDaw=;
-        b=hWa40BpavTg69rtkfW1Z2VH0lTQj8PhQuQQw0jY34t/Ugm/fRp5nlEFfOjgwa4N3nF
-         VTdBDJBWRjMDXLoEuE6T99PIwDa/OLqR/LD02ftB0nWm0atoPKsZ2Z2MiZXkEmVUInIp
-         fxTccNdqNCgj/Ww6G4Z3h+LWJGADy054/lJNyiZ+9nbfA/QOdACCicJCIpXjfSB0SegC
-         hH1DPfuaxZzVdYuJm1N/PpXQIy61UA3XQY13gSh8KlpsPEN7jXmLVcXB9Vtlpkw+VwW7
-         l94JfubWdfHJbL7Y2fY0pH2GJYichlBR5iXpxCw5E/pB38B1oACej8W8qnjeS/ZkMt9o
-         K7Qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797972367; x=1798577167;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5KBsxIQsIkZOZN9WKs9cSHkeBTBxGvZz3vd74skoDaw=;
-        b=uEj0ugXfkCsDPx/9ApZuWxWa9Wa6emmo73wFfAjsbo66DTZF5yK/HpjvX1tGrp7X5h
-         ppdwRMz9/Wn4aMLwbCtkqY45iaNlR1uf9pqdDHk22ZlufEjrXPTXVJ0sWaiqeMGweNFy
-         +/w8c1lvkeJkUUXmZMuMp/F3YDjNo6sL54dDDOMwYtabte9HYjkYhbsnrUIYDZN8M9Qy
-         gbxMHID2SH/ZDLDZxy/VZ0WbqaaXKYan16V1z4NGOX/hgaO7QQZnRag6Bp6MEhQQVaGC
-         VN9F9AmwRkY2SboNQ/scEAFYyzPhtZuT6H3UFYIgDt6+fh0pbOxmog29QUGn/vc2Dmy+
-         ov5g==
-X-Forwarded-Encrypted: i=1; AL+hErHp6y1AKaZzQvrHRmkFdbt6EqzohhDQMlwKQeE/g4Mm9l10PTpH0cK1wm1k8iNYIpbUUGgFSNvQesQb@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmY1IdaagcrOkFPpCfZ078HUyqvGyHpqlqVQ6GiaJxYIwcEggE
-	kBMk6n7i35Lm/txKeV+Jw1f71i8XL2pRuwxO5AVboo9klF1DhFRQF+BOT1ZdeKwGDmWTzzs1vwd
-	OVNAf+roi7fNJb5a5cZDLwhL9aEQopbFIs2deQPRZszp5ZZblgsGAwnAP7koveUVvHVRtbZV1OC
-	e/n6sJU94i+2BaOTrv/yVuZkzSTRRiO+lov/qyjak=
-X-Gm-Gg: AZFdTZf6xvn4+kDLJ4fKMsoXn793FYX13Tk92VKaFG6JuoNw/OuDFtbzM1iIRbRdBvP
-	E2KDFGe8XCwGpp7Vp/R+frFxPbQKXvHuo+CcCRbsvCAd1j3VZi2TYbg53DqY3YU71s5pfPPPlpf
-	ZT3HTeDsOUdMoG9tqDVG1zAMp+7QL/Pf0VfYCNR0/j3zUPH8ltGqrTexonzuhYE8s473DrxIIrf
-	2SF8JZU9hIA0p0PmkJPem70EvkzL7g4qCGAtLu/+vbHmToE0xC11RJgRX/p0/Rg8VaO7/2SXpUX
-	UANFeWLjGJrRQS0YmazA0snzNAmwAfonmjm1Ef8=
-X-Received: by 2002:a05:620a:4405:b0:953:2649:e48f with SMTP id af79cd13be357-9562b83dcaemr617200785a.38.1797972367333;
-        Tue, 22 Dec 2026 12:46:07 -0800 (PST)
-X-Received: by 2002:a05:620a:4405:b0:953:2649:e48f with SMTP id
- af79cd13be357-9562b83dcaemr617195285a.38.1797972366805; Tue, 22 Dec 2026
- 12:46:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TWwHopI+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDFAA1F000D9;
+	Tue, 22 Dec 2026 20:50:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797972611;
+	bh=794RdAwgg30btxEl7RmMOPAp+KBeC8Z4O3S6Qf8O2mc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TWwHopI+0RR/suEd/ONXqR9Yod7hGXx5FM+VtdsJcdygWVvYYKTXdE+hyC+Wz0umO
+	 f8/hoB6TUPTNbfvLW8i/XMwp4jcNDRUyHGIg5B1r/t+PQ0EPBIPJLzD6FQnEWcsqCZ
+	 o8NGknrXklTYbBVfN/e7kJEZVA8v+snTH+nW9TrmJnZU0dvSkSJ0mEB3fjdf7kAO89
+	 KDZILJCqmslNP4lZa2Eo0qghVmM7eWyxQTlmnfoO4gyr8YoRgcBWrX5n1bE6ONdJWL
+	 0ff6zbONIyLO1VQMPlws/L11JCy7kV0N6QQk2/lGk3ApmoBiO8PQxXgdpeL3x3jOme
+	 fydEw6oDVEtbw==
+Message-ID: <sashiko-outbox-284970@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 12/19] spi: cadence-quadspi: enable PHY for direct
+ reads
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Santhosh Kumar K" <s-k6@ti.com>, broonie@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, miquel.raynal@bootlin.com, richard@nod.at, vigneshr@ti.com, pratyush@kernel.org, mwalle@kernel.org, takahiro.kuwano@infineon.com, grmoore@opensource.altera.com, marex@denx.de, computersforpeace@gmail.com
+Cc: devicetree@vger.kernel.org, linux-mtd@lists.infradead.org, praneeth@ti.com, sebin.francis@ti.com, u-kumar1@ti.com, srikanth.boyapally@amd.com, m-shah@ti.com
+In-Reply-To: <20261222203126.648930-13-s-k6@ti.com>
+References: <20261222203126.648930-1-s-k6@ti.com>
+ <20261222203126.648930-13-s-k6@ti.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -129,113 +61,247 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
- <20261222-msm8952-camss-support-v1-1-a709c141d393@mainlining.org>
- <179795397462.221401.4069527757164235286.b4-reply@b4> <c5d37b8c-6495-4bfa-ba48-5f9178a08749@mainlining.org>
-In-Reply-To: <c5d37b8c-6495-4bfa-ba48-5f9178a08749@mainlining.org>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 21:45:55 +0100
-X-Gm-Features: Aa3M54ocHuAmFrWThBkc875eA1MVjbChwRfYTM1yRw28C4R2gQTo01pvSJ7IcIg
-Message-ID: <CAFEp6-2-jMaT1JXCWXva5Sv_rtu-FSMAR3r37FPGEvnuH-qH_w@mail.gmail.com>
-Subject: Re: [PATCH 1/9] dt-bindings: i2c: qcom-cci: Document opp table properties
-To: Muzaffer Kadir <muzafferkadir@mainlining.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, Robert Foss <rfoss@kernel.org>,
-        Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, "Bryan O'Donoghue" <bod@kernel.org>,
-        linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
-        phone-devel@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-ORIG-GUID: 5eo23gksjJ-suIRinwSAwK5J8wCIaxiB
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA2NiBTYWx0ZWRfX7/7QoOGVZGGH
- M3ddvSbrIERIpFSqw/8RJ84YjfYaHJgknggos4ON4GP1RbEYkzePdjGkEMAd9uOZqjH9Fic/y1N
- fDXoMvFgV03uatrm4RKvj2nEYMc9aYk=
-X-Proofpoint-GUID: 5eo23gksjJ-suIRinwSAwK5J8wCIaxiB
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA2NiBTYWx0ZWRfXw/1XQV3LDRC0
- /71ihxMEOrzhV4kCittlU9Uin5KrU2Ig25nZuZ6sp1aCaF7KayZwU6VDMxF/ho0iJsl6ebrXs6i
- moUmp0HQSBrYWnR17+11hFAsEbE/UhiEeffydWjksY6hKSXmyeZhSrxgkYO90mGwl+mXCxfzPg/
- +LOzA6prAdHeGCA/uA/xUwoTJCTAHtcIkkguLz2qv44x+RiJcShTefuDXyv7M0QzgRtlAGpD+YQ
- gNWNyD41oUu+sULolr0FPPqbgrl+WaIUxt7r1LwhvKF5yBZKr/WB43Q1LzfptWoPqPZW7WwaVjA
- jheQ/FlJWymaYH15A0QIFgcnuAW7Dns8ZkSvsqPHvjaE9o3OEb5D1LpU3lOa37oQAKVQ+6Zjf4P
- FqvQkJ5tVSGM2ffCozcbNr985jXgZ34L5Xv+SJo0EdzyDkvCpzC8o7uUuZE/Af9MSAWltqrZCNA
- TZacOY80MVV1Aj4h5cw==
-X-Authority-Analysis: v=2.4 cv=CLu/zhrD c=1 sm=1 tr=0 ts=6b2ae190 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=eoimf2acIAo5FJnRuUoq:22 a=OuZLqq7tAAAA:8 a=ukP0vH8hnOSFVnnFPhwA:9
- a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22 a=AKGiAy9iJ-JzxKVHQNES:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_07,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 malwarescore=0 suspectscore=0 spamscore=0
- phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220066
+Date: Tue, 22 Dec 2026 20:50:10 +0000
 
-On Tue, Dec 22, 2026 at 5:47=E2=80=AFPM Muzaffer Kadir
-<muzafferkadir@mainlining.org> wrote:
->
-> Hi Krzysztof,
->
-> Thanks for review.
->
-> On Tue, 22 Dec 2026 16:39:34 +0100, Krzysztof Kozlowski wrote:
-> > On 2026-12-22 11:16 +0300, Muzaffer Kadir wrote:
-> >> CCI support for opp tables were added in this commit:
-> >> commit fa1eb3af12fa ("i2c: qcom-cci: Enforce the required CCI clock ra=
-te")
-> >>
-> >
-> > Hm, so how was it even tested if DTS could not have any opp-table
-> > reference?
->
-> I can't speak for that commit. I tested it here with the OPP table
-> from patch 8, on GM 5 Plus (shamrock).
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] spi: cadence-quadspi: unsafe reclocking in
+  cqspi_direct_read_fallback()
+- [High] spi: cadence-quadspi: PHY direct reads >=3D 64 KiB violate K3
+  UDMA alignment
+- [Medium] spi: cadence-quadspi: global PHY DLL lock state tracked
+  per-CS in f_pdata
+- [Medium] spi: cadence-quadspi: double reclocking on indirect and
+  fallback reads
+--
 
-To provide some background, although this was not the primary
-objective, the mentioned patch does indeed introduce support for
-DTS-defined OPP tables, as it relies on the dev_pm_opp_set_rate()
-wrapper to set the clock rate, making it DTS OPP-table ready. However,
-dev_pm_opp_set_rate() also sets the clock rate when no OPP table is
-defined in the DTS. In that case, the available OPP rates are
-determined directly by the clock's capabilities. This is the
-configuration against which the patch has been tested so far. No
-DTS-defined OPP table has yet been used for this purpose.
+commit f3a7bfe29b02956a15d00f31139408a8523fccc5
+Author: Santhosh Kumar K <s-k6@ti.com>
 
-So it's important to double-check that the CCI bus frequencies and
-voltages are correctly correlated/applied (e.g. by inspecting debugfs)
-in regards to the DTS-defined OPP table.
+spi: cadence-quadspi: enable PHY for direct reads
 
-Regards,
-Loic
+This commit adds cqspi_tune_phy_read() to enable the calibrated PHY around
+eligible direct-mode DMA reads and restore the untuned configuration
+afterward.  Reads that cannot use the PHY fall back to the base clock rate
+in cqspi_direct_read_fallback(), cqspi_read(), and cqspi_mem_process().
 
->
-> >
-> >> But wasn't documented.
-> >
-> > It is one sentence.
-> >
-> >> Document it so we can use operating-points
-> >> on cci.
-> >
-> > Explain why do we want it briefly. We do not accept new bindings just
-> > because someone sneaked in via driver subsystem without review.
->
-> CCI needs 19.2 MHz or 37.5 MHz depending on the I2C bus speed, and
-> each rate needs its own VDDCX level. The OPP table describes which
-> level goes with which rate, so the driver can request it.
->
-> I will improve the commit messages in v2.
->
-> Best Regards,
-> Muzaffer Kadir
->
+> diff --git a/drivers/spi/spi-cadence-quadspi.c b/drivers/spi/spi-cadence-=
+quadspi.c
+> index 0e2f8203422ca..3befc0ff75761 100644
+> --- a/drivers/spi/spi-cadence-quadspi.c
+> +++ b/drivers/spi/spi-cadence-quadspi.c
+
+[ ... ]
+
+> @@ -1079,6 +1083,123 @@ static int cqspi_resync_dll(struct cqspi_st *cqsp=
+i)
+>  	return ret;
+>  }
+> =20
+> +static int cqspi_phy_reprogram_dll(struct cqspi_flash_pdata *f_pdata)
+> +{
+> +	struct cqspi_st *cqspi =3D f_pdata->cqspi;
+> +	void __iomem *reg_base =3D cqspi->iobase;
+> +	unsigned int reg;
+> +	int ret;
+> +
+> +	/* CQSPI_REG_PHY_CONFIG is global; resync if it doesn't match this CS. =
+*/
+> +	reg =3D readl(reg_base + CQSPI_REG_PHY_CONFIG);
+> +	if (!f_pdata->dll_locked ||
+> +	    ((reg >> CQSPI_REG_PHY_CONFIG_RX_DEL_LSB) &
+> +	     CQSPI_REG_PHY_CONFIG_RX_DEL_MASK) !=3D f_pdata->phy_setting.rx ||
+> +	    ((reg >> CQSPI_REG_PHY_CONFIG_TX_DEL_LSB) &
+> +	     CQSPI_REG_PHY_CONFIG_TX_DEL_MASK) !=3D f_pdata->phy_setting.tx) {
+> +		cqspi_set_dll(reg_base, f_pdata->phy_setting.rx,
+> +			      f_pdata->phy_setting.tx);
+> +		ret =3D cqspi_resync_dll(cqspi);
+> +		if (ret) {
+> +			f_pdata->dll_locked =3D false;
+> +			/* Calibration fails the point instead; otherwise stop using PHY */
+> +			if (!cqspi->phy_tuning_active) {
+> +				dev_warn(&cqspi->pdev->dev,
+> +					 "PHY DLL resync failed: %d, disabling PHY\n",
+> +					 ret);
+> +				f_pdata->use_tuned_phy =3D false;
+> +			}
+> +			return ret;
+> +		}
+> +		f_pdata->dll_locked =3D true;
+> +	}
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Should dll_locked live in struct cqspi_st rather than per chip select in
+struct cqspi_flash_pdata?
+
+CQSPI_REG_PHY_CONFIG and the PHY DLL are shared across all chip selects.
+When cqspi_resync_dll() times out, it has already cleared DLL_RESET and
+RESYNC while leaving the written rx/tx delays in CQSPI_REG_PHY_CONFIG, so
+the shared DLL is unlocked.  Clearing only the current CS's
+f_pdata->dll_locked (and leaving other CSes untouched on error in
+cqspi_phy_apply_setting()) lets another tuned CS with matching rx/tx taps
+skip cqspi_resync_dll() and run PHY reads with an unlocked DLL, risking
+silent read corruption.
+
+[ ... ]
+
+> @@ -1598,25 +1727,88 @@ static int cqspi_direct_read_dma(struct cqspi_fla=
+sh_pdata *f_pdata, u_char *buf,
+>  	return ret;
+>  }
+> =20
+> +static bool cqspi_use_direct_read(const struct cqspi_st *cqspi, loff_t f=
+rom,
+> +				  size_t len)
+> +{
+> +	return (cqspi->use_direct_mode && ((from + len) <=3D cqspi->ahb_size)) =
+||
+> +	       (cqspi->ddata && cqspi->ddata->quirks & CQSPI_NO_INDIRECT_MODE);
+> +}
+> +
+> +/* PHY reads need a direct-mode DMA transfer with 16-byte aligned bounds=
+ */
+> +static bool cqspi_phy_read_possible(const struct cqspi_st *cqspi, loff_t=
+ from,
+> +				    size_t len)
+> +{
+> +	return cqspi_use_direct_read(cqspi, from, len) && cqspi->rx_chan &&
+> +	       len >=3D CQSPI_PHY_MIN_DIRECT_READ_LEN &&
+> +	       IS_ALIGNED(from, 16) && IS_ALIGNED(from + len, 16);
+> +}
+
+[Severity: High]
+Can PHY direct reads of 64 KiB or more violate the 16-byte alignment and
+minimum-length requirements on TI K3 UDMA?
+
+cqspi_mem_ops does not cap op->data.nbytes, so a standard 64 KiB aligned
+SPI-NOR read passes len =3D=3D SZ_64K straight to dmaengine_prep_dma_memcpy=
+().
+For len >=3D SZ_64K, k3-udma caps alignment to 8 bytes:
+
+drivers/dma/ti/k3-udma.c:udma_get_tr_counters() {
+    ...
+	if (align_to > 3)
+		align_to =3D 3;
+
+realign:
+	*tr0_cnt0 =3D SZ_64K - BIT(align_to);
+    ...
+	*tr0_cnt1 =3D len / *tr0_cnt0;
+	*tr1_cnt0 =3D len % *tr0_cnt0;
+    ...
+}
+
+For a 64 KiB read, udma_prep_dma_memcpy() splits this into a 65528-byte TR
+ending at 0xfff8 (not 16-byte aligned) and a trailing 8-byte TR from
+src + 0xfff8 (neither 16-byte aligned nor >=3D CQSPI_PHY_MIN_DIRECT_READ_LE=
+N),
+risking corrupted reads or bus stalls.  PHY direct reads need to be capped
+below SZ_64K or split into 16-byte-aligned chunks under SZ_64K.
+
+> +static int cqspi_direct_read_fallback(struct cqspi_flash_pdata *f_pdata,
+> +				      const struct spi_mem_op *op,
+> +				      unsigned long max_speed_hz,
+> +				      u32 post_config_max_speed_hz)
+> +{
+> +	struct cqspi_st *cqspi =3D f_pdata->cqspi;
+> +	loff_t from =3D op->addr.val;
+> +	size_t len =3D op->data.nbytes;
+> +	u_char *buf =3D op->data.buf.in;
+> +	unsigned long configured_sclk =3D cqspi->sclk;
+> +	bool reclock =3D op->max_freq =3D=3D post_config_max_speed_hz &&
+> +		       configured_sclk !=3D max_speed_hz;
+> +	int ret =3D 0;
+> +
+> +	/* Drop to the safe rate for this untuned transfer; PHY isn't used. */
+> +	if (reclock)
+> +		cqspi_configure(f_pdata, max_speed_hz);
+> +
+> +	if (!cqspi->rx_chan || !virt_addr_valid(buf))
+> +		memcpy_fromio(buf, cqspi->ahb_base + from, len);
+> +	else
+> +		ret =3D cqspi_direct_read_dma(f_pdata, buf, from, len);
+> +
+> +	if (reclock)
+> +		cqspi_configure(f_pdata, configured_sclk);
+> +
+> +	return ret;
+> +}
+
+[Severity: High]
+Can the AHB direct read here reorder ahead of the posted APB register
+writes in cqspi_configure()?
+
+cqspi_read_setup() has already run, and cqspi_configure() ends with an
+unflushed writel() in cqspi_controller_enable(cqspi, 1).  On TI K3 SoCs,
+where the APB register space and AHB DAC region sit on separate endpoints
+as described in commit 1ad55767e77a ("spi: cadence-quadspi: Flush posted
+register writes before DAC access"), the immediate memcpy_fromio() or
+cqspi_direct_read_dma() can execute while the controller is still disabled
+or still clocked at post_config_max_speed_hz without PHY.
+
+Also, neither cqspi_configure() call here nor the indirect-mode fallback in
+cqspi_read() waits for cqspi_wait_idle() before disabling the controller,
+which can race with a still-draining DAC burst after the read or after a
+DMA timeout.  Finally, when this fallback runs after a DLL lock failure
+cleared f_pdata->use_tuned_phy, the trailing cqspi_configure() still
+restores post_config_max_speed_hz even though the PHY is now disabled.
+
+[ ... ]
+
+> @@ -1647,22 +1843,32 @@ static int cqspi_mem_process(struct spi_mem *mem,=
+ const struct spi_mem_op *op)
+>  {
+>  	struct cqspi_st *cqspi =3D spi_controller_get_devdata(mem->spi->control=
+ler);
+>  	struct cqspi_flash_pdata *f_pdata;
+> -
+> -	f_pdata =3D &cqspi->f_pdata[spi_get_chipselect(mem->spi, 0)];
+> -	cqspi_configure(f_pdata, op->max_freq);
+> -
+> -	if (op->data.dir =3D=3D SPI_MEM_DATA_IN && op->data.buf.in) {
+> +	unsigned long sclk =3D op->max_freq;
+> +	bool is_read =3D op->data.dir =3D=3D SPI_MEM_DATA_IN && op->data.buf.in;
+>  	/*
+>  	 * Performing reads in DAC mode forces to read minimum 4 bytes
+>  	 * which is unsupported on some flash devices during register
+>  	 * reads, prefer STIG mode for such small reads.
+>  	 */
+> -		if (!op->addr.nbytes ||
+> -		    (op->data.nbytes <=3D CQSPI_STIG_DATA_LEN_MAX &&
+> -		     !cqspi->disable_stig_mode))
+> +	bool use_stig =3D is_read &&
+> +			(!op->addr.nbytes ||
+> +			 (op->data.nbytes <=3D CQSPI_STIG_DATA_LEN_MAX &&
+> +			  !cqspi->disable_stig_mode));
+> +
+> +	f_pdata =3D &cqspi->f_pdata[spi_get_chipselect(mem->spi, 0)];
+> +
+> +	/* Tuning inactive, or STIG (no PHY handling of its own): use safe rate=
+. */
+> +	if (sclk =3D=3D mem->spi->post_config_max_speed_hz &&
+> +	    (!f_pdata->use_tuned_phy || use_stig))
+> +		sclk =3D mem->spi->max_speed_hz;
+> +
+> +	cqspi_configure(f_pdata, sclk);
+
+[Severity: Medium]
+Does clocking up to post_config_max_speed_hz here before checking PHY
+eligibility cause two controller disable/reconfigure/re-enable cycles on
+every indirect or fallback read?
+
+For consecutive indirect reads, cqspi_mem_process() switches the clock up
+to post_config_max_speed_hz and cqspi_read() immediately switches it back
+to max_speed_hz, repeating both cycles on the next read.  Consecutive
+direct-read fallbacks do the same because cqspi_direct_read_fallback()
+unconditionally restores configured_sclk afterward.  Checking
+virt_addr_valid(op->data.buf.in) and cqspi_phy_read_possible() up front in
+cqspi_mem_process() and dropping the trailing reclock in
+cqspi_direct_read_fallback() would keep steady-state fallback reads at zero
+reconfigurations.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222203126.6489=
+30-1-s-k6@ti.com?part=3D12
