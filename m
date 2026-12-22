@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935406;
-	b=BcagDmcn7RvpyVHIQHqiqqOTfzXzP/O2/XhXSCErJLCyz2trQf0X9YYAO5zUScPwd5r4
-	 S9Wf7t279Li1H+7XdNuH2TXWNW1x3bfz4hnrF5gpScK8mW2VU0dxq8+jV1Vgvlgx/c6q7
-	 9h64zFtT1bGSOcR5HxXqdSaBbDY/ECz4pj8pUADerqVpqeF5sL/8QjkVMnpYCQKx1rKCm
-	 BcyzPEb9MYeng8kX7c0LEPuLBuEhZodrPiypcIYONxp9qzr0a1oRzD+uuchdxh1F5/VYl
-	 X/e4VGCDLwqTWu06gnkgwe2ZLwet0EZeRu4WZU5xBIrL4JoP83VhbQEStEeYxWXR0lA==
+	t=1797935434;
+	b=N0vTi9Dy4WMoH1/tuIMyal7f5zEkJy8IJ7JBio8QDRZq3NbLNZDGY7tsuiYQr5e5096A
+	 SeKfj1ye41u3SOJH1X8B6KHcBcmJo1zKmNe2RSFLJEmmnHmlryW6YgtLqujO6Bnhi2UUF
+	 o3+K47mqSZk3UHFALXI0SYhc0D+bKWjTCX85XCuUGDzc2g4TnGkhtCdWrBPfdNml6Lpcl
+	 M0fWmg0JIIq+8wxJXmJrDl9yvZW1HVEXcXVbzEgmYPKrFFUJS3qTS5ZsbBkQm+vDAeam3
+	 RDOShUQzshEDJekbPBAUHVDm0yYtKXKNPngPzYbi8+spxrBSQqhf160opTkIa0mEc+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935434;
 	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=SxpWipFlutU0JROWtpjJzXaN8T+V3DZiS74PE0LwfkI=;
-	b=Cv36yW2THiFX2eT3galkeWd9T2+GsOrzO2KLK9Zqt9Bgty9h+/zAzPBEi0CWhvOSVRUy
-	 ueqeq4ZXpz1rjXRUrwr4AcW+fthEGzRtTPqjRp4AAs3KNulOkHqWE9p/CLHT7HyDc/dgw
-	 zJkWmZ7xqbqnncxfVM+G5bmWfn7f0jpeK/EEmUjiC+rw5k9lYuxOukeosepSmamw04b7L
-	 QrP0qSCSlL5Z2dkbTXojaAhgsNDbmoRGS0JXULuhfYgjEpV5Mo3KgNALVbkZMw3Q+zZ+m
-	 bNItU0O0Rr3pxcNPlnRZlH2DbYMwwMAemybyjxV2fAYE2l4Ompo7nyHX//WVt6LcWZg==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy:X-DKIM-Results:
+	 X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
+	bh=eSlB/+Ka3dBBOQ1CsWiO6APgvuhQhZrJY8kyLYhROwc=;
+	b=dqsxR4lQvq2yRzMj3GsxrHefkWlZJi3Tdgda4mFmRdM040I0EI7aH2dnYfGpjPk2IDiB
+	 JJ7xF9vIesezf5vfaPio4I+3oXHwMZxx0cyqOoep334LE0Yyh5hFlYBb3wcsR8z6LI+96
+	 Ef8Up429z5N05llc3JuApBca1Vjf2zkz9k+TT84nx+pma4OPL1AlNHMy2Qwna2pARhOJw
+	 Sk23HutGzbvWr9Lwo4rinF9nICTHlUedVNGDx9uyJxXPIVD+iWIbIA08cdUarWjjha+We
+	 +QP04ws5NNhMMJFcwaW9J8dao7JQ5NKDLIK1DYSEO4HOXa+saE/9S/tLDvbq4tvELSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andestech.com;
 	spf=pass smtp.mailfrom=andestech.com;
@@ -26,42 +26,38 @@ Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6B6606A333
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 10:30:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D6B6606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1AC9606A333
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 10:30:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1AC9606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
-Received: from mail.andestech.com (atcpcs54.andestech.com [10.0.1.154])
-	by Atcsqr.andestech.com with ESMTPS id 6BMATr5H008576
+Received: from mail.andestech.com (atcpcs53.andestech.com [10.0.1.153])
+	by Atcsqr.andestech.com with ESMTPS id 6BMAUS6v008869
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 22 Dec 2026 18:29:53 +0800 (+08)
+	Tue, 22 Dec 2026 18:30:28 +0800 (+08)
 	(envelope-from cl634@andestech.com)
-Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs54.andestech.com
- (10.0.1.154) with Microsoft SMTP Server (version=TLS1_2,
+Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs53.andestech.com
+ (10.0.1.153) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Tue, 22 Dec
- 2026 18:29:53 +0800
+ 2026 18:30:28 +0800
 Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
  (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Tue, 22 Dec
- 2026 18:29:53 +0800
+ 2026 18:30:28 +0800
 From: CL Wang <cl634@andestech.com>
-To: Linus Walleij <linusw@kernel.org>
-CC: CL Wang <cl634@andestech.com>, Bartosz Golaszewski <brgl@kernel.org>,
-        "Rob
- Herring" <robh@kernel.org>,
+To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+        Rob Herring <robh@kernel.org>,
         Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        "Conor
- Dooley" <conor+dt@kernel.org>,
-        =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?=
-	<u.kleine-koenig@baylibre.com>,
+        Conor Dooley <conor+dt@kernel.org>
+CC: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
         <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <tim609@andestech.com>
-Subject: Re: [PATCH v2 2/3] gpio: atcgpio100: Add ATCGPIO100 GPIO driver
-Date: Tue, 22 Dec 2026 18:29:34 +0800
-Message-ID: <20261222102934.553492-1-cl634@andestech.com>
+        <linux-kernel@vger.kernel.org>, <tim609@andestech.com>,
+        CL Wang
+	<cl634@andestech.com>
+Subject: [PATCH v3 0/3] gpio: Add support for Andes ATCGPIO100 GPIO controller
+Date: Tue, 22 Dec 2026 18:30:17 +0800
+Message-ID: <20261222103020.557215-1-cl634@andestech.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <CAD++jL=Q9PyGsyHJ+dWghBgEFaqjVWon-+h6j1MiqwNhUJHXKQ@mail.gmail.com>
-References: <20261202004636.1969718-1-cl634@andestech.com> <20261202004636.1969718-3-cl634@andestech.com> <CAD++jL=Q9PyGsyHJ+dWghBgEFaqjVWon-+h6j1MiqwNhUJHXKQ@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,69 +67,69 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
  ATCPCS34.andestech.com (10.0.1.134)
-X-DKIM-Results: atcpcs54.andestech.com; dkim=none;
+X-DKIM-Results: atcpcs53.andestech.com; dkim=none;
 X-DNSRBL: 
 X-SPAM-SOURCE-CHECK: pass
-X-MAIL:Atcsqr.andestech.com 6BMATr5H008576
+X-MAIL:Atcsqr.andestech.com 6BMAUS6v008869
 
-Hi Linus,
+This series adds support for the Andes ATCGPIO100 GPIO controller.
+The driver integrates with the Linux GPIO framework and supports:
+  - Up to 32 GPIOs
+  - Input/Output modes
+  - Debounce configuration
+  - Interrupt generation
+  - System suspend and resume
 
-Thanks for your review.
+Changes in v3:
+  - dt-bindings:
+    - Added Reviewed-by from Rob Herring. No change otherwise.
 
->> +static void atcgpio_write(struct atcgpio_priv *priv, unsigned int reg, u32 val) {
->> +       writel(val, priv->base + reg); }
->Why this indirection?
->Just inline readl() writel() everywhere, this indirection has no purpose.
+  - gpio: atcgpio100:
+    - Dropped atcgpio_read(), atcgpio_write() and atcgpio_update_bits(),
+      and used regmap for register access instead.
+    - Dropped atcgpio_calc_cycles() and merged it into
+      atcgpio_set_debounce().
 
-Based on your comment, v3 uses regmap instead of these helpers.
+Changes in v2:
+  - dt-bindings:
+    - Dropped "andestech,qilai-gpio" from compatible property.
+    - Dropped property ngpios.
+    - Made "pclk, extclk, interrupts, interrupt-controller and
+      #interrupt-cells" required.
 
->> +static void atcgpio_update_bits(struct atcgpio_priv *priv, unsigned int reg,
->> +                               u32 mask, u32 val) {
->> +       u32 tmp;
->> +
->> +       tmp = atcgpio_read(priv, reg);
->> +       tmp = (tmp & ~mask) | (val & mask);
->> +       atcgpio_write(priv, reg, tmp); }
-> If you want this kind of helper use regmap-mmio and use the standard helper regmap_update_bits(). Otherwise I'd just inline this kind of stuff.
+  - gpio: atcgpio100:
+    - Dropped unused <linux/mod_devicetable.h>.
+    - Added local variable "struct device *dev" to hold "&priv->pdev->dev"
+      for better readability.
+    - Used devm_kzalloc_obj() instead of devm_kzalloc().
+    - Used devm_kzalloc_objs() instead of devm_kcalloc().
+    - Dropped redundant comments.
 
-This function is removed in v3 since the driver uses regmap for register access.
+v2:
+  - https://lore.kernel.org/all/20261202004636.1969718-1-cl634@andestech.com/
+v1:
+  - https://lore.kernel.org/all/20261116040914.368298-1-cl634@andestech.com/
 
->> +static u64 atcgpio_calc_cycles(u32 clk_rate, u32 debounce_us) {
->> +       if (!clk_rate)
->> +               return 0;
->Isn't this an error?
+CL Wang (3):
+  dt-bindings: gpio: Add support for ATCGPIO100 GPIO controller
+  gpio: atcgpio100: Add ATCGPIO100 GPIO driver
+  MAINTAINERS: Add entry for Andes ATCGPIO100 GPIO
 
-No, it is not an error. ATCGPIO100 can work fine without extclk.
-A rate of 0 only means that clock cannot be used for debounce,
-and the other clock is used instead.
+ .../bindings/gpio/andestech,ae350-gpio.yaml   |  80 +++
+ MAINTAINERS                                   |   6 +
+ drivers/gpio/Kconfig                          |  17 +
+ drivers/gpio/Makefile                         |   1 +
+ drivers/gpio/gpio-atcgpio100.c                | 621 ++++++++++++++++++
+ 5 files changed, 725 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/gpio/andestech,ae350-gpio.yaml
+ create mode 100644 drivers/gpio/gpio-atcgpio100.c
 
->> +       return DIV_ROUND_UP_ULL((u64)debounce_us * clk_rate, 1000000);
->In that case just inline this into set_debounce() after a bailout for !clk_rate.
 
-atcgpio_calc_cycles() is merged into atcgpio_set_debounce() in v3.
+base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+-- 
+2.34.1
 
->> +static int atcgpio_set_debounce(struct atcgpio_priv *priv,
->> +                               unsigned int gpio,
->> +                               unsigned int debounce_us) {
->> +       unsigned long flags;
->> +       u64 ext_cycles, pclk_cycles, cycles;
->> +       u32 ctrl_val;
->> +       u32 active_users, current_ctrl;
->> +
->> +       if (!debounce_us) {
->> +               gpio_generic_chip_lock_irqsave(&priv->chip, flags);
->> +               atcgpio_update_bits(priv, REG_DEBOUNCE_EN, BIT(gpio), 0);
->> +               gpio_generic_chip_unlock_irqrestore(&priv->chip, flags);
->> +               return 0;
->If you instead use regmap_update_bits() I think regmap can manage the locking as well with its own lock or a custom lock or callback, look into it.
-
-v3 uses regmap to access registers, and keeps gpio_generic_chip_lock_irqsave(),
-since several functions (set_debounce(), set_irq_type()) access more than
-one register and need one lock around the whole sequence.
-
-Best regards,
-CL
