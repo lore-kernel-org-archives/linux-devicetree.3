@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797955128;
-	b=FU61ku2mYssGvCU/Zfo7jc9DVgf5RIC7bYrTaxvQyvvcMFhYbFpAvuUde+DzCnISNJgK
-	 umY3+JGW9pJlksY7AvYn6lNvwDMfDOGtJvfYrasBItnQoKa5paJJtxqZc3YdsnDGnxo5A
-	 jH5M/D0YS4teg/RtHj4Kt2+vXxb0GzMTeVXZDNJyl4XsNCHPlbsAWEqUCAulnOGz5X0PA
-	 XJ5z2582eXXWq375QuKOuPR7binOGC/Z2cRKB1t26zzQWGgniku9tItOv8Vaoq91NQsAO
-	 OoXcuSFPvHB5Uwv6U+CfqO2Dku5LCdblh+J80OpP1W2nXWwaR1rwJFzshquU9+1AM6g==
+	t=1797955284;
+	b=zmtPH7rgBQVKYSYFxAnl6QGaHXwIN7VV7GbYiTpqB72SB/HIt/iHTFpBPLk16ymff2mh
+	 dGE/ZqOgomEWUZP2FSJnMhuCHYqaB7ERYfUokTXgt1tf7Q4M+paYQi9ITZcpItVjpEScO
+	 kauDzomuVcuPJ9PPn5nRXJsgfxVNzxPTw98RSmomr4L2cHdI/w0D9zlGO6vckcelymoLL
+	 wT/v56KueRaHuT+SCb5bpxUd7DQCR3ECszEAUBxme1Ru+9+0z0C/4NDYq8DRVqeEqiW2H
+	 BDJ8mhG0EsADFJpWcs6+B122tXzkO1mmtmK9PTUESEoJVo1ITSkycLTcd/R4S1Y/lvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955284;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8lHUGyndzudJkrpPZ8iW4LoVOQPLrnePrDioQ7ASdDw=;
-	b=2EiDNFT8b6r8BMERJCyy6tjkLZAfqYaAbOEkH/Nqi1rLW5YvOpkx/Vd4unyePGXWUkZ4
-	 snZ45b57TTuCDSCnXBk73qjOeN5OodrOFsSGtHgPFLUhwsQ3uwcubY5OA6O+O4iSU05pd
-	 6vwIEPY6+aQ99wIEj4hLSGIFZyrvR6GxE6gceosZ7dLIEW139cQVkt9vpDcL9tZI+mRMv
-	 JnUg/1qnf3ycvKT06t5Tjh06qo7VPJFY6mlqDkQgnZTYbfVONQ/I/ySMfvNpo4N13CoQD
-	 YczbVihup0GnHmHb/I1I8AYP1L2g4MihXVEW5lFFzIHUR0xYcj5iGPumPFkVJAOFRyw==
+	bh=9IfAj2WF/cefWSI/R2f21PaThqvIFZ8Y3yUM0ga4iF0=;
+	b=HtEntOdse1HqyWw/Kzcj3Zi+EvmPgD15QH/az/r1m/9LM3ftqgSbCAilfdlpgZXv5klW
+	 bHy+TTWetKVC6lNKa7ZUlJV0zDvemiKdT5vCuZWUWPRaQBXqOc18xGIez/XLtWtiJq/k9
+	 6Qp8C2jcLXSfhxJV5KlyOzw5yvdzp6pvnoKByQl3RG+FoXgarTUtnlY2imE2LSutVtsj8
+	 hE6TT0yGopvUAWbH4/RIfPU5+c+L578CIskaVZr92N/NS+IyLktyAmvp/ncuicVwjyEDg
+	 Zhg3EnhiBR4DkQVkW14pPf+PMxfPP7ZTDjOuUdSMLNJEdor7wLcnhgz5QFZIoUHBVGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+HGZH6z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksu53odc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C994606A31A;
-	Tue, 22 Dec 2026 15:58:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE86606A31A;
+	Tue, 22 Dec 2026 16:01:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+HGZH6z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC4CC1F000D9;
-	Tue, 22 Dec 2026 15:58:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksu53odc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937D41F000D9;
+	Tue, 22 Dec 2026 16:01:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797955127;
-	bh=8lHUGyndzudJkrpPZ8iW4LoVOQPLrnePrDioQ7ASdDw=;
+	s=k20260515; t=1797955283;
+	bh=9IfAj2WF/cefWSI/R2f21PaThqvIFZ8Y3yUM0ga4iF0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y+HGZH6zt2m0po+P3lB4PqKB8l1h4HZhE3lO5PcThFbHLTXGW1LG25AtSzETJANYR
-	 +NTmksFvFI0h8m0udnQAy6vgNPAij8am5mm5OtKAcEWMZ4uqx4YMAbQ87qLScDnPqP
-	 zZtd9Zb/7bSdJVVNNEO6nhEKGGKYwjU/ZwFs5ExDak63cYl+DfP7FU8qZf7Ai6hPG5
-	 ms7KHVOVM2QfKAVdCTYMZjXDHN1eIBLiExEKpNd8L4Lp7WQ++qGloXdGQEjkm2HzVn
-	 eh077tADaW++7w6RSchj+L7vQhTZ5lvJSbSJ87wbzXQ6Fnbphj/DfQ21tQMYbdHgKl
-	 +frCLCo6mI1zg==
-Message-ID: <sashiko-outbox-284566@kernel.org>
+	b=ksu53odcT2spDnKXs9VQoiwlXymKQHD8FbV/z33fMWgAIl+Bynp1lBwresWx+TZcZ
+	 AB9blWlf8lMSuw8jDyjqcVTo3AggXyPIlf9MkxXwvx9zNfpa7aKUxDTpxPJs1KjrlL
+	 vBwa38SMkxv7xvpaLIdi0ubQgj9c5A6jQWxp05TeVBscJVtGqGWcRoJ/Lzt90uFUi/
+	 IL3iC8cG2cHuTu45GxGtohbEVSjlqj2ZsYIm/qr1C2KxaRiqYtNHE254bB4RhJ8Ejo
+	 MfD1R6U2s+M26jlt67V2cLWP+YuFJl2s2qzx07P7A8DxV8Dw27/WN7u4j9rRdyaUxo
+	 8JzIiI5g90e4g==
+Message-ID: <sashiko-outbox-284569@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 3/8] media: uapi: Add CAMSS ISP configuration
- definition
+Subject: Re: [PATCH v15 4/8] media: Documentation: uapi: Add qcom-camss ISP
+ params documentation
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Loic Poulain" <loic.poulain@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261222-camss-isp-ope-v15-3-ad8c9aa52cef@oss.qualcomm.com>
+In-Reply-To: <20261222-camss-isp-ope-v15-4-ad8c9aa52cef@oss.qualcomm.com>
 References: <20261222-camss-isp-ope-v15-0-ad8c9aa52cef@oss.qualcomm.com>
- <20261222-camss-isp-ope-v15-3-ad8c9aa52cef@oss.qualcomm.com>
+ <20261222-camss-isp-ope-v15-4-ad8c9aa52cef@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,109 +61,111 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 15:58:47 +0000
+Date: Tue, 22 Dec 2026 16:01:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Low] media: uapi: commit message cites wrong header path and omits
-  GLUT block
-- [Low] media: uapi: camss-config.h omits luma_k formula and offset
-  bit-depth scales
-- [Low] media: uapi: contradictory output width and indexing in
-  camss_params_glut_v1_5
+- [Medium] media: V4L2_META_FMT_QCOM_ISP_PARAMS documented without uAPI
+  definition
+- [Low] media: doc: commit message references nonexistent
+  qcom-camss-config.h
+- [Low] media: doc: block ENABLE/DISABLE flag semantics contradict
+  v4l2-isp and OPE
+- [Low] media: doc: normalised scaling claim contradicts GLUT and CC
+  uAPI blocks
 --
 
-commit fa0bbea9e2cd76423375559c93da05b25e77ffa1
+commit 282232260acbb049c7ade9b895ed3400a9de955b
 Author: Loic Poulain <loic.poulain@oss.qualcomm.com>
 
-media: uapi: Add CAMSS ISP configuration definition
+media: Documentation: uapi: Add qcom-camss ISP params documentation
 
-This commit adds the UAPI header defining ISP parameter block types and
-structures for the Qualcomm CAMSS Offline Processing Engine (OPE).
+This commit adds userspace API documentation for the Qualcomm CAMSS ISP
+parameters metadata format (V4L2_META_FMT_QCOM_ISP_PARAMS) and registers
+the new page in the V4L2 metadata formats index and MAINTAINERS.
 
-> Add the uapi header qcom-camss-config.h defining the ISP parameter
-> structures used by the CAMSS Offline Processing Engine (OPE) driver.
-> This includes structures for white balance, chroma enhancement and
-> color correction configuration.
+> extensible ISP parameters system, with per-block structs defined in the
+> qcom-camss-config.h uAPI header, and is designed to be shared by any
 
 [Severity: Low]
-This patch adds include/uapi/linux/media/qcom/camss-config.h rather than
-qcom-camss-config.h, and also introduces the gamma LUT block
-(CAMSS_PARAMS_GLUT_V1_5 / struct camss_params_glut_v1_5) which is omitted
-from the list of structures above.  Should the commit message be updated to
-match the actual header path and block set?
+Should this reference include/uapi/linux/media/qcom/camss-config.h
+instead of qcom-camss-config.h?  No qcom-camss-config.h header exists,
+and metafmt-qcom-isp.rst includes kernel-doc from
+include/uapi/linux/media/qcom/camss-config.h.
 
-> diff --git a/include/uapi/linux/media/qcom/camss-config.h b/include/uapi/=
-linux/media/qcom/camss-config.h
+> diff --git a/Documentation/userspace-api/media/v4l/metafmt-qcom-isp.rst b=
+/Documentation/userspace-api/media/v4l/metafmt-qcom-isp.rst
 > new file mode 100644
-> index 0000000000000..9f317906f5de5
+> index 0000000000000..3f893617fdbc6
 > --- /dev/null
-> +++ b/include/uapi/linux/media/qcom/camss-config.h
-> @@ -0,0 +1,226 @@
+> +++ b/Documentation/userspace-api/media/v4l/metafmt-qcom-isp.rst
+> @@ -0,0 +1,154 @@
+> +.. SPDX-License-Identifier: GPL-2.0
+> +.. c:namespace:: V4L
+> +
+> +.. _v4l2-meta-fmt-qcom-isp-params:
+> +
+> +**************************************
+> +V4L2_META_FMT_QCOM_ISP_PARAMS ('QCIP')
+> +**************************************
+
+[Severity: Medium]
+Where is V4L2_META_FMT_QCOM_ISP_PARAMS ('QCIP') defined?
+
+Neither this commit nor any other patch in the series defines
+V4L2_META_FMT_QCOM_ISP_PARAMS in include/uapi/linux/videodev2.h or adds
+a description entry to v4l_fill_fmtdesc() in
+drivers/media/v4l2-core/v4l2-ioctl.c.
+
+As a result, userspace cannot compile against the documented macro, and
+the follow-up OPE driver patch fails to build when ope_g_fmt_meta() and
+ope_enum_fmt_meta_out() reference it.
 
 [ ... ]
 
-> + * RGB2Y - Luma (Y) coefficients::
-> + *
-> + *   Y =3D v0 * R + v1 * G + v2 * B
-
-[ ... ]
-
-> + * @luma_k:   Y output offset    (9s,  0 =3D no offset)
-
-[ ... ]
-
-> + * @kcb:      Cb output offset        (11s)
-> + * @kcr:      Cr output offset        (11s)
-
-[ ... ]
-
-> + * struct camss_params_color_correct_v1_3 - colour correction matrix
-
-[ ... ]
-
-> + * @k:       per-output-channel offsets (typically 9s effective)
+> +module revision accepts the same block. Step revisions of a module are n=
+ot
+> +named, as they only change how many bits a field consumes; blocks expres=
+s such
+> +fields as a normalised value that the driver scales to the module it dri=
+ves. A
 
 [Severity: Low]
-Should the RGB2Y equation include + luma_k to match the luma_k field and
-the Cb/Cr equations?
+Does the claim that width-varying fields are normalised and scaled by
+the driver hold for all blocks documented on this page?
 
-Unlike struct camss_params_wb_gain_v1_4, luma_k, kcb, and kcr in struct
-camss_params_chroma_enhan_v1_2 do not specify a pixel bit-depth scale or
-neutral midpoint, so userspace cannot tell whether neutral chroma is 128
-(8-bit) or 512 (10-bit).
+In include/uapi/linux/media/qcom/camss-config.h, embedded via kernel-doc
+below, struct camss_params_glut_v1_5 documents its LUT entries in raw
+hardware output width (0x00 to 0xFF, with upper bits ignored) rather
+than normalised values.
 
-Similarly, k in struct camss_params_color_correct_v1_3 is only described as
-"typically 9s effective" without a deterministic bit-width or full-scale
-reference.
+struct camss_params_color_correct_v1_3 similarly documents its k offsets
+in raw hardware bit-width ("typically 9s effective") without driver
+scaling.
 
 [ ... ]
 
-> + * Each table has @CAMSS_GLUT_SIZE_V1_5 (256) entries of 16-bit unsigned
-> + * output. The number of significant output bits follows the width of the
-> + * engine's internal bus; the upper bits are ignored by the hardware.
-> + *
-> + * The module maps a 12-bit input to an 8-bit output: the top 8 input bi=
-ts
-> + * index the table and the low 4 bits are used to linearly interpolate
-> + * between adjacent entries. Entry i therefore represents the output for
-> + * input level i/255 of full scale.
-> + * Output range: 0x00 =3D black, 0xFF =3D white.
+> +A block carrying ``V4L2_ISP_PARAMS_FL_BLOCK_DISABLE`` bypasses the
+> +corresponding hardware module. Any other block updates the module's
+> +configuration and leaves it enabled. Blocks omitted from a buffer keep t=
+heir
+> +previously programmed configuration and enable state; until userspace su=
+bmits
+> +a block for a given module, the driver's default configuration applies.
 
 [Severity: Low]
-Does the output width of struct camss_params_glut_v1_5 depend on the
-engine's internal bus, or is CLC_GLUT 1.5 always 8-bit (0x00..0xFF)?
+Does this match the V4L2 ISP flag contract and the OPE driver?
 
-These two paragraphs contradict each other.  If significant output bits
-vary per engine without driver scaling, that breaks the engine independence
-stated for enum camss_params_block_type and darkens 0..255 curves on wider
-buses; if CLC_GLUT 1.5 is always 8-bit, the bus-width note is misleading.
+v4l2_isp_params_validate_buffer() in drivers/media/v4l2-core/v4l2-isp.c
+rejects a block carrying both V4L2_ISP_PARAMS_FL_BLOCK_ENABLE and
+V4L2_ISP_PARAMS_FL_BLOCK_DISABLE with -EINVAL rather than bypassing the
+module.
 
-Also, with the top 8 bits of a 12-bit input indexing a 256-entry table and
-the low 4 bits interpolating, index i corresponds to input 16 * i (i/256 of
-4096) rather than i/255 of full scale, and the interpolation behavior for
-the top bin (i =3D 255, inputs 4080..4095) is unspecified.
+Also, v4l2-isp.rst specifies that omitting both flags only updates an
+active block, and the OPE driver's camss_isp_params_copy_block() keeps
+the prior enable state when neither flag is set, so a zero-flag block
+does not re-enable a disabled module.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-camss-isp-=
-ope-v15-0-ad8c9aa52cef@oss.qualcomm.com?part=3D3
+ope-v15-0-ad8c9aa52cef@oss.qualcomm.com?part=3D4
