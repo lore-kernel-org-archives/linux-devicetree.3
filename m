@@ -1,68 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797925637;
-	b=caICjXVjjx+AqjUVrd4yUUC2RCObRpNXoRavbW8IyROqsdP3PhqNrMbP5oeIVM6cN1uJ
-	 7jCOFA6l+FCt89LI8zk+sDHaSOVYVk9ZF32u0qa9Kv5w5K5P1lmK+AWiGekixle1gSW+s
-	 /5Vw2y20x3cKrz5DwjrLPBEKJIDZzO2XQi+Y7N5RbSyMdOnwUMuYASlWO7A/19mn0Moow
-	 tmQlVYl7WahNYlhqu5geaQymRqFB4GwieuO13TD++SM2L+MBZIi8BzWpneewvbROyzJAt
-	 ukq3pMSvY7xFFH+1Va5cBpbNF8TXmv1IL3BSU/Z3xyzDTg1ff6h1DWhiCFkhv9FgqVA==
+	t=1797925640;
+	b=Pqw9qO3d1bpJhDDZdUJLEN15c9fUetz/EFYTr7nox041/KKE8rVYp2FKFCLrC9+F7TWF
+	 e1of4xBn8594xAp8o5AcQpeLWtm/RcmNAMcHqY5JGQZAb5SiwAwwiVTcGK9bnHAH9iDqq
+	 Sn6Ntx7uXzVXNpqrTS6yS0hJBPNEO4Jq/kRr1dlzCsxJSrvcEFOpUmGQMPxJjRkRHPWLc
+	 k1xPenyYE7qXLzq2J6LWPd42ojILkiv0y+68WFIKLXappNnhykdxUadGdlY1hkcHp3Ils
+	 rsSHX8DYD1OWn0IJy1ln8C+/gLT/ht+OYTVEZ22IpVOZm+yTUqUPZqGBacdt1EhMGkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797925637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797925640;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=lt41ah75mjbXmlzmgGXbdkJ66j3aEA2jCy8VPS6Unfc=;
-	b=oaoJJhDNmmTj1W/YMNyWih1+CFAPmCWdDAaskyf2R+MGxh1h18j/nxaquX/jj3vv+YM1
-	 17+A4k3sGXlgPD8txNxwGM++f4+1yE0hYwisUH0tMbk9dyw+8UtnrwxSnh/WgpqyXNhFW
-	 lvv4WZbTqfdsYsHHlqNeaTjIxZX+nDT0OoQpWgi7zdjRQ05m2mqV/CF7Jb0GBnvbO2C1b
-	 27qzBVBcK8sdnolU4LjV33yMP6wk0+JB8T31rfV2fdwmjkRIYjXW9rIDfat/Pn1gQEkNB
-	 W0LNs0EjZZcASt4VTriwnIcjN1YTOYnZFbXw5P86/RaXPU0EEG5BVJKpUkylCdG66ZA==
+	bh=csRkn7cHCAXKHO22+im8gkShrIKPq94ZtA2nPlMJEv4=;
+	b=vTjLj1xsfzUA96rzjYuwa9o9/96NtBmgmol0fn8zOo3nQMxe8aE/z92MQrUYVt/NtmI3
+	 LO4jzb286PYc8ei5uoqhBZohDdQyj2nBFbLqNL80FJzl4DHMM2lLkpQ222V5enbdFELkB
+	 0s1PmwlPanaxbpBcqgWjpbgWdurIIQnu+pz9hxwNXEtbe9UIFQAW41HvxQqmu9y7Rgklf
+	 nsHag0Ro2Pt16TB8YlqcWJQOgY17fhKhPLxqAY+Xpfiorngei5B0DnQUJmj8OrKNBJxms
+	 apdABZkMef4rzp60URYaEiKzyH651wlUbVhWixnuRo5wdFKqMtzc9ic3cSEwLCk09gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=fail reason="signature verification failed" header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=qXF6BHR1;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=JhIk7ar5;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A0C606A6B4;
-	Tue, 22 Dec 2026 07:47:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60A0C606A6B4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38956606A689;
+	Tue, 22 Dec 2026 07:47:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38956606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=qXF6BHR1
-X-UUID: e61a9484fddb11f1a7aecdb2598be72c-20261222
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=JhIk7ar5
+X-UUID: e6dad7eefddb11f1b9cf3d4034dccee2-20261222
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=yV+HVIyFc/DCMBWBwhjKTyZKcPaZpyywge8ld1J75qU=;
-	b=qXF6BHR18dJQLreLBYBpGNnbk7vhl0zTal93nwpTmMMWQEbHfjIfopb7+fc39arU3ny+60x3mV9EQ06WJP8JdQoWGanAmKHAJYWjIHEnIu4nzPrS0e29Gemsxm5IENTlPJqPpDl0wgqWDBOs1HHxNNfbWaNk6tASEfDF+H1YOuU=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=csRkn7cHCAXKHO22+im8gkShrIKPq94ZtA2nPlMJEv4=;
+	b=JhIk7ar5YniBjL6jdE3GRWmvr/XE3fx4LHbEpdbiXSAbF7YPaS7RixtS8mxDXDLPMWIE/Q9pFKo2eIaaKehEFY/e5KgXGaCs07+Ve+pnj6M+Ox8ZmEh567VFxy9UhcXoHXtdONiYEel48c/hofm4g8PgDWAjIGfbWPgJ5q7anac=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:b2160846-5c3f-4459-88a8-689e2aae7b82,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:d36851b,CLOUDID:d40e99ae-948d-4265-9e20-dd2e93f645b7,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
-	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-O-INFO: VERSION:1.3.22,REQID:7a747818-5e40-4796-92f5-e3c7204ec6af,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:aa3cc038-fd43-420b-8d3b-9ffa86b11dda,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
+	t:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:ni
+	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
+	0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: e61a9484fddb11f1a7aecdb2598be72c-20261222
-Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw02.mediatek.com
+X-UUID: e6dad7eefddb11f1b9cf3d4034dccee2-20261222
+Received: from mtkmbs09n1.mediatek.inc [(172.21.101.35)] by mailgw01.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1252399061; Tue, 22 Dec 2026 15:47:12 +0800
+	with ESMTP id 518678060; Tue, 22 Dec 2026 15:47:13 +0800
 Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
+ mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 22 Dec 2026 15:47:12 +0800
+ 15.2.2562.56; Tue, 22 Dec 2026 15:47:13 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Tue, 22 Dec 2026 15:47:11 +0800
+ 15.2.2562.56 via Frontend Transport; Tue, 22 Dec 2026 15:47:12 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
@@ -74,9 +75,9 @@ To: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
 	<devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>
 CC: Kyrie Wu <kyrie.wu@mediatek.com>
-Subject: [PATCH v21 05/13] media: mediatek: jpeg: Fix multi-core clk suspend and resume setting
-Date: Tue, 22 Dec 2026 15:46:55 +0800
-Message-ID: <20261222074704.2813744-6-kyrie.wu@mediatek.com>
+Subject: [PATCH v21 06/13] media: mediatek: jpeg: fix buffer state update timing
+Date: Tue, 22 Dec 2026 15:46:56 +0800
+Message-ID: <20261222074704.2813744-7-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222074704.2813744-1-kyrie.wu@mediatek.com>
 References: <20261222074704.2813744-1-kyrie.wu@mediatek.com>
@@ -93,314 +94,86 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-Make multi-hw component devices own their clocks and suspend callbacks.
-Keep single-core clock callbacks on the master device.
+Publish destination context and frame tracking metadata only after the
+decoder has selected a hardware core, resumed runtime PM, and prepared
+the destination. Publish it before arming the timeout or starting hardware
+so completion observes initialized state.
 
-Pause M2M job dispatch with v4l2_m2m_suspend(). Multi-core workers
-finish M2M dispatch before hardware completion, so reject system
-suspend with -EBUSY if a component is busy. Only force runtime suspend
-for idle components. Runtime-PM references keep clocks enabled until
-job completion or timeout.
+Restart the reverse scan of the done queue after completing each
+expected frame, releasing consecutive completed frames in order.
 
-Fixes: 934e8bccac95 ("mtk-jpegenc: support jpegenc multi-hardware")
-Fixes: 0fa49df4222f ("media: mtk-jpegdec: support jpegdec multi-hardware")
-
+Fixes: dedc21500334 ("media: mtk-jpegdec: add jpeg decode worker interface")
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
+Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 ---
- .../platform/mediatek/jpeg/mtk_jpeg_core.c    | 27 +++-----
- .../platform/mediatek/jpeg/mtk_jpeg_dec_hw.c  | 64 +++++++++++++++++--
- .../platform/mediatek/jpeg/mtk_jpeg_enc_hw.c  | 62 ++++++++++++++++--
- 3 files changed, 124 insertions(+), 29 deletions(-)
+ drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c | 12 +++++-------
+ .../media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c   |  1 +
+ .../media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c   |  1 +
+ 3 files changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
-index 6386f9004..649b9d952 100644
+index 649b9d952..bcf8745ca 100644
 --- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
 +++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
-@@ -1115,6 +1115,9 @@ static void mtk_jpeg_clk_on(struct mtk_jpeg_dev *jpeg)
- {
- 	int ret;
+@@ -1749,7 +1749,6 @@ static void mtk_jpegdec_worker(struct work_struct *work)
  
-+	if (jpeg->variant->multi_core)
-+		return;
-+
- 	ret = clk_bulk_prepare_enable(jpeg->variant->num_clks,
- 				      jpeg->variant->clks);
- 	if (ret)
-@@ -1123,6 +1126,9 @@ static void mtk_jpeg_clk_on(struct mtk_jpeg_dev *jpeg)
+ 	v4l2_m2m_buf_copy_metadata(src_buf, dst_buf);
+ 	jpeg_src_buf = mtk_jpeg_vb2_to_srcbuf(&src_buf->vb2_buf);
+-	jpeg_dst_buf = mtk_jpeg_vb2_to_srcbuf(&dst_buf->vb2_buf);
  
- static void mtk_jpeg_clk_off(struct mtk_jpeg_dev *jpeg)
- {
-+	if (jpeg->variant->multi_core)
-+		return;
-+
- 	clk_bulk_disable_unprepare(jpeg->variant->num_clks,
- 				   jpeg->variant->clks);
- }
-@@ -1656,14 +1662,6 @@ static void mtk_jpegenc_worker(struct work_struct *work)
- 		goto enc_end;
+ 	if (mtk_jpeg_check_resolution_change(ctx,
+ 					     &jpeg_src_buf->dec_param)) {
+@@ -1758,11 +1757,6 @@ static void mtk_jpegdec_worker(struct work_struct *work)
+ 		goto getbuf_fail;
  	}
  
--	ret = clk_prepare_enable(comp_jpeg[hw_id]->venc_clk.clks->clk);
--	if (ret) {
--		dev_err(jpeg->dev, "%s : %d, jpegenc clk_prepare_enable fail\n",
--			__func__, __LINE__);
--		pm_runtime_put(comp_jpeg[hw_id]->dev);
--		goto enc_end;
--	}
+-	jpeg_src_buf->curr_ctx = ctx;
+-	jpeg_src_buf->frame_num = ctx->total_frame_num;
+-	jpeg_dst_buf->curr_ctx = ctx;
+-	jpeg_dst_buf->frame_num = ctx->total_frame_num;
 -
- 	v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
- 	v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
- 
-@@ -1773,13 +1771,6 @@ static void mtk_jpegdec_worker(struct work_struct *work)
- 		goto dec_end;
+ 	mtk_jpegdec_set_hw_param(ctx, hw_id, src_buf, dst_buf);
+ 	ret = pm_runtime_resume_and_get(comp_jpeg[hw_id]->dev);
+ 	if (ret < 0) {
+@@ -1783,11 +1777,15 @@ static void mtk_jpegdec_worker(struct work_struct *work)
+ 		goto set_dst_fail;
  	}
  
--	ret = clk_prepare_enable(comp_jpeg[hw_id]->jdec_clk.clks->clk);
--	if (ret) {
--		dev_err(jpeg->dev, "%s : %d, jpegdec clk_prepare_enable fail\n",
--			__func__, __LINE__);
--		goto clk_end;
--	}
--
- 	v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
- 	v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
- 
-@@ -1789,7 +1780,7 @@ static void mtk_jpegdec_worker(struct work_struct *work)
- 				 &dst_buf->vb2_buf, &fb)) {
- 		dev_err(jpeg->dev, "%s : %d, mtk_jpeg_set_dec_dst fail\n",
- 			__func__, __LINE__);
--		goto setdst_end;
-+		goto set_dst_fail;
- 	}
- 
++	jpeg_dst_buf = mtk_jpeg_vb2_to_srcbuf(&dst_buf->vb2_buf);
++	jpeg_dst_buf->curr_ctx = ctx;
++	jpeg_dst_buf->frame_num = ctx->total_frame_num;
++	ctx->total_frame_num++;
++
  	schedule_delayed_work(&comp_jpeg[hw_id]->job_timeout_work,
-@@ -1810,9 +1801,7 @@ static void mtk_jpegdec_worker(struct work_struct *work)
+ 			      msecs_to_jiffies(MTK_JPEG_HW_TIMEOUT_MSEC));
  
- 	return;
- 
--setdst_end:
--	clk_disable_unprepare(comp_jpeg[hw_id]->jdec_clk.clks->clk);
--clk_end:
-+set_dst_fail:
- 	pm_runtime_put(comp_jpeg[hw_id]->dev);
- dec_end:
- 	v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
+ 	spin_lock_irqsave(&comp_jpeg[hw_id]->hw_lock, flags);
+-	ctx->total_frame_num++;
+ 	mtk_jpeg_dec_reset(comp_jpeg[hw_id]->reg_base);
+ 	mtk_jpeg_dec_set_config(comp_jpeg[hw_id]->reg_base,
+ 				jpeg->variant->support_34bit,
 diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c
-index 3c22417f4..b9ba37a88 100644
+index b9ba37a88..0ce798d35 100644
 --- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c
 +++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c
-@@ -533,13 +533,12 @@ static void mtk_jpegdec_timeout_work(struct work_struct *work)
- 	v4l2_m2m_buf_copy_metadata(src_buf, dst_buf);
- 
- 	mtk_jpeg_dec_reset(cjpeg->reg_base);
--	clk_disable_unprepare(cjpeg->jdec_clk.clks->clk);
--	pm_runtime_put(cjpeg->dev);
- 	cjpeg->hw_state = MTK_JPEG_HW_IDLE;
- 	atomic_inc(&master_jpeg->hw_rdy);
- 	wake_up(&master_jpeg->hw_wq);
- 	v4l2_m2m_buf_done(src_buf, buf_state);
- 	mtk_jpegdec_put_buf(cjpeg);
-+	pm_runtime_put(cjpeg->dev);
- }
- 
- static irqreturn_t mtk_jpegdec_hw_irq_handler(int irq, void *priv)
-@@ -547,7 +546,6 @@ static irqreturn_t mtk_jpegdec_hw_irq_handler(int irq, void *priv)
- 	struct vb2_v4l2_buffer *src_buf, *dst_buf;
- 	struct mtk_jpeg_src_buf *jpeg_src_buf;
- 	enum vb2_buffer_state buf_state;
--	struct mtk_jpeg_ctx *ctx;
- 	u32 dec_irq_ret;
- 	u32 irq_status;
- 	int i;
-@@ -557,7 +555,6 @@ static irqreturn_t mtk_jpegdec_hw_irq_handler(int irq, void *priv)
- 
- 	cancel_delayed_work(&jpeg->job_timeout_work);
- 
--	ctx = jpeg->hw_param.curr_ctx;
- 	src_buf = jpeg->hw_param.src_buffer;
- 	dst_buf = jpeg->hw_param.dst_buffer;
- 	v4l2_m2m_buf_copy_metadata(src_buf, dst_buf);
-@@ -580,12 +577,11 @@ static irqreturn_t mtk_jpegdec_hw_irq_handler(int irq, void *priv)
- 	buf_state = VB2_BUF_STATE_DONE;
- 	v4l2_m2m_buf_done(src_buf, buf_state);
- 	mtk_jpegdec_put_buf(jpeg);
--	pm_runtime_put(ctx->jpeg->dev);
--	clk_disable_unprepare(jpeg->jdec_clk.clks->clk);
- 
- 	jpeg->hw_state = MTK_JPEG_HW_IDLE;
- 	wake_up(&master_jpeg->hw_wq);
- 	atomic_inc(&master_jpeg->hw_rdy);
-+	pm_runtime_put(jpeg->dev);
- 
- 	return IRQ_HANDLED;
- }
-@@ -673,11 +669,67 @@ static int mtk_jpegdec_hw_probe(struct platform_device *pdev)
- 	return 0;
- }
- 
-+static int mtk_jpegdec_pm_suspend(struct device *dev)
-+{
-+	struct mtk_jpegdec_comp_dev *jpeg = dev_get_drvdata(dev);
-+
-+	clk_bulk_disable_unprepare(jpeg->jdec_clk.clk_num,
-+				   jpeg->jdec_clk.clks);
-+
-+	return 0;
-+}
-+
-+static int mtk_jpegdec_pm_resume(struct device *dev)
-+{
-+	struct mtk_jpegdec_comp_dev *jpeg = dev_get_drvdata(dev);
-+
-+	return clk_bulk_prepare_enable(jpeg->jdec_clk.clk_num,
-+				       jpeg->jdec_clk.clks);
-+}
-+
-+static int mtk_jpegdec_suspend(struct device *dev)
-+{
-+	struct mtk_jpegdec_comp_dev *jpeg = dev_get_drvdata(dev);
-+	int ret;
-+
-+	/* Stop new submissions before checking hardware activity. */
-+	v4l2_m2m_suspend(jpeg->master_dev->m2m_dev);
-+
-+	if (READ_ONCE(jpeg->hw_state) != MTK_JPEG_HW_IDLE)
-+		ret = -EBUSY;
-+	else
-+		ret = pm_runtime_force_suspend(dev);
-+	if (ret)
-+		v4l2_m2m_resume(jpeg->master_dev->m2m_dev);
-+
-+	return ret;
-+}
-+
-+static int mtk_jpegdec_resume(struct device *dev)
-+{
-+	struct mtk_jpegdec_comp_dev *jpeg = dev_get_drvdata(dev);
-+	int ret;
-+
-+	ret = pm_runtime_force_resume(dev);
-+	if (ret < 0)
-+		return ret;
-+
-+	v4l2_m2m_resume(jpeg->master_dev->m2m_dev);
-+
-+	return 0;
-+}
-+
-+static const struct dev_pm_ops mtk_jpegdec_pm_ops = {
-+	SYSTEM_SLEEP_PM_OPS(mtk_jpegdec_suspend, mtk_jpegdec_resume)
-+	RUNTIME_PM_OPS(mtk_jpegdec_pm_suspend, mtk_jpegdec_pm_resume, NULL)
-+};
-+
- static struct platform_driver mtk_jpegdec_hw_driver = {
- 	.probe = mtk_jpegdec_hw_probe,
- 	.driver = {
- 		.name = "mtk-jpegdec-hw",
- 		.of_match_table = mtk_jpegdec_hw_ids,
-+		.pm             = pm_ptr(&mtk_jpegdec_pm_ops),
- 	},
- };
- 
+@@ -513,6 +513,7 @@ static void mtk_jpegdec_put_buf(struct mtk_jpegdec_comp_dev *jpeg)
+ 				v4l2_m2m_buf_done(&tmp_dst_done_buf->b,
+ 						  VB2_BUF_STATE_DONE);
+ 				ctx->last_done_frame_num++;
++				break;
+ 			}
+ 		}
+ 	}
 diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c
-index 708f3fbc6..25e1aafc4 100644
+index 25e1aafc4..d6ecaeec2 100644
 --- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c
 +++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c
-@@ -263,13 +263,12 @@ static void mtk_jpegenc_timeout_work(struct work_struct *work)
- 	v4l2_m2m_buf_copy_metadata(src_buf, dst_buf);
- 
- 	mtk_jpeg_enc_reset(cjpeg->reg_base);
--	clk_disable_unprepare(cjpeg->venc_clk.clks->clk);
--	pm_runtime_put(cjpeg->dev);
- 	cjpeg->hw_state = MTK_JPEG_HW_IDLE;
- 	atomic_inc(&master_jpeg->hw_rdy);
- 	wake_up(&master_jpeg->hw_wq);
- 	v4l2_m2m_buf_done(src_buf, buf_state);
- 	mtk_jpegenc_put_buf(cjpeg);
-+	pm_runtime_put(cjpeg->dev);
- }
- 
- static irqreturn_t mtk_jpegenc_hw_irq_handler(int irq, void *priv)
-@@ -303,12 +302,11 @@ static irqreturn_t mtk_jpegenc_hw_irq_handler(int irq, void *priv)
- 	buf_state = VB2_BUF_STATE_DONE;
- 	v4l2_m2m_buf_done(src_buf, buf_state);
- 	mtk_jpegenc_put_buf(jpeg);
--	pm_runtime_put(ctx->jpeg->dev);
--	clk_disable_unprepare(jpeg->venc_clk.clks->clk);
- 
- 	jpeg->hw_state = MTK_JPEG_HW_IDLE;
- 	wake_up(&master_jpeg->hw_wq);
- 	atomic_inc(&master_jpeg->hw_rdy);
-+	pm_runtime_put(jpeg->dev);
- 
- 	return IRQ_HANDLED;
- }
-@@ -394,11 +392,67 @@ static int mtk_jpegenc_hw_probe(struct platform_device *pdev)
- 	return 0;
- }
- 
-+static int mtk_jpegenc_pm_suspend(struct device *dev)
-+{
-+	struct mtk_jpegenc_comp_dev *jpeg = dev_get_drvdata(dev);
-+
-+	clk_bulk_disable_unprepare(jpeg->venc_clk.clk_num,
-+				   jpeg->venc_clk.clks);
-+
-+	return 0;
-+}
-+
-+static int mtk_jpegenc_pm_resume(struct device *dev)
-+{
-+	struct mtk_jpegenc_comp_dev *jpeg = dev_get_drvdata(dev);
-+
-+	return clk_bulk_prepare_enable(jpeg->venc_clk.clk_num,
-+				       jpeg->venc_clk.clks);
-+}
-+
-+static int mtk_jpegenc_suspend(struct device *dev)
-+{
-+	struct mtk_jpegenc_comp_dev *jpeg = dev_get_drvdata(dev);
-+	int ret;
-+
-+	/* Stop new submissions before checking hardware activity. */
-+	v4l2_m2m_suspend(jpeg->master_dev->m2m_dev);
-+
-+	if (READ_ONCE(jpeg->hw_state) != MTK_JPEG_HW_IDLE)
-+		ret = -EBUSY;
-+	else
-+		ret = pm_runtime_force_suspend(dev);
-+	if (ret)
-+		v4l2_m2m_resume(jpeg->master_dev->m2m_dev);
-+
-+	return ret;
-+}
-+
-+static int mtk_jpegenc_resume(struct device *dev)
-+{
-+	struct mtk_jpegenc_comp_dev *jpeg = dev_get_drvdata(dev);
-+	int ret;
-+
-+	ret = pm_runtime_force_resume(dev);
-+	if (ret < 0)
-+		return ret;
-+
-+	v4l2_m2m_resume(jpeg->master_dev->m2m_dev);
-+
-+	return 0;
-+}
-+
-+static const struct dev_pm_ops mtk_jpegenc_pm_ops = {
-+	SYSTEM_SLEEP_PM_OPS(mtk_jpegenc_suspend, mtk_jpegenc_resume)
-+	RUNTIME_PM_OPS(mtk_jpegenc_pm_suspend, mtk_jpegenc_pm_resume, NULL)
-+};
-+
- static struct platform_driver mtk_jpegenc_hw_driver = {
- 	.probe = mtk_jpegenc_hw_probe,
- 	.driver = {
- 		.name = "mtk-jpegenc-hw",
- 		.of_match_table = mtk_jpegenc_drv_ids,
-+		.pm = pm_ptr(&mtk_jpegenc_pm_ops),
- 	},
- };
- 
+@@ -241,6 +241,7 @@ static void mtk_jpegenc_put_buf(struct mtk_jpegenc_comp_dev *jpeg)
+ 				v4l2_m2m_buf_done(&tmp_dst_done_buf->b,
+ 						  VB2_BUF_STATE_DONE);
+ 				ctx->last_done_frame_num++;
++				break;
+ 			}
+ 		}
+ 	}
