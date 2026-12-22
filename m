@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797911866;
-	b=lvZqGsVVNNpgMkmgK6B4mrlnV8ZxDhR3niIqGVMVMwR8REVHOz/hKNaKXGoLdcvlBlIS
-	 5V0dCfVLaaq8AZAfUMzSdFHjJ+0gqBL4jesevPm85zKtHPaOO/YUE3MgqiVPSHGBnI59Y
-	 Y51h6gFZ3p/PiRiQ+IxHszCHSYXaNt+D7zCVlsrdZdLRW352NJ1ng0MS5KrP+DmORfXC2
-	 /55E8+8+Uc5jSPIsCUDzMZ65E5uSqZTMLg1+hW5eLUzsCFt2Z21iJ4DtYwPe24ugywawU
-	 4IfRPj5GxFlZVIvNF6NXpK7gWVX7tJWviFZ8yzL3PKLrJI97DvXYaqCMLc+7bO0F8Zg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797911866;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uZNf0Kc2hEViRALkTe8bKw/41YkNCjGIMqUSI0eIgE4=;
-	b=hgNr8doG2Ke82JiYIUCLZXbCUvGm0hITwTVo9Wk0V+YC+rjyb7FnVmw5xrXoAzXmfd1C
-	 feIgSYoorHi7siqDLdTY79Jcd4AB1zVomLYRqqNwnXyT2tQmkv2UYCOr/K0OAnUOmnbaG
-	 FScq9vlmfZPZ2H7a1E5BrxBtTUZzfDd78IAVTVOn3Ccv/OdZkwVQvw9lkXFvBHeAQjR2g
-	 5yOXZrApoixbB/eRZHOztwa3FfyeiBzg5S7aADUhFcD+bitliGDxvSpK+QCub1VtpwRal
-	 X20f/+DlHPz4d/LWF/DkMvWFHj1zxhMLAXQTk6t5PutTJ0yW0XErs1+OgBdZHT8kMqw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H/Wtxd8K";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797911973;
+	b=ScnsCrGrB8tiRkdu9v5jDVGlHIUIPmGLIDfwXwZ/JhTVDtyfkGZwkXIx3iopQ8hEMBCM
+	 ACbr8HDK+1zgGUt2jKDuvD4Ip2EC3uweyW+q/DfCd9OfKHxHgfhUkCCwQ+uvwe+8eMWs5
+	 plvQKGv8bS55FmgM/iPADYynGORck4G8PvYhg+eiaNz9zlPV1fl5V/rJ/i1rOfTNJmIGx
+	 Xkx3T61PZM+0bNW7mni1r48eNRauTkGrD9+UpoRTzOuY7MmWpVL6QqtuiKmp8moAEO3p9
+	 Ie4PmzS97HupeKvPIF6d5+IJaHCEkZduVkmZnnDsRTGPLnDMYys7EIJ8EfvMnl7zkZA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797911973;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=8t5LrjTiVNnUOhhTTayd9vBuiY7c2nSpaU8yHw5PklY=;
+	b=CgQA2dOL4GQyViFONePJsAeR088DrU/f8SRcfxI335u+2/EAlWIH+ZGwT5WzmpVZhM4q
+	 +OKen98iqB0TdZ+gzJ5oNf4dm+gz7XOCBAd+SPLDwb2cHQEyQ/WOdS3mZAxOmbCfHF09R
+	 vkoWiOQmav37Lp7K31HUa3XvzLeYVAveYJ6IIj4x3BnDJye3k9g16APE6ZKBaQypaGGdt
+	 sCoPYa8Y26DSWuKYulO3+yOo3QQjc2jLyDW+kmeuCTTUS5h9Q2VTZb5oW6/g/rCWWnWZK
+	 MI77r1TFtLed0BJ+WCKiGJZlbSr6TNbQ/RtrwbnKCmBpXX15WjlSpm6jz/oV+nnsCRQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=HgU0idpd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE9E606A31A;
-	Tue, 22 Dec 2026 03:57:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C81606A333;
+	Tue, 22 Dec 2026 03:59:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1C81606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/Wtxd8K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 001BB1F000D9;
-	Tue, 22 Dec 2026 03:57:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797911866;
-	bh=uZNf0Kc2hEViRALkTe8bKw/41YkNCjGIMqUSI0eIgE4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H/Wtxd8KWm1ZPFvn3/fn3YvUVxAZE33erzHi9iLUy/V1PMDgXxpH/VoZrO/Dmwy08
-	 Rqprn1sAN/KsSBZYHeIbhMvHIrggiQfPAogjuHx5D9IHgKo1lfcfdCkoFSxrvzgp9x
-	 Ysrvo+9h40FsSuUu4DR2AOFH8zGnap9a/GWaaUY8BlxXYG4co0oLHYNX7brbHK8nDT
-	 kogArn15g6lruxAWvAuTdF4aNf/4rCnydAlZnFLvzSS2hIpXbRPkww/3EDAYCXwzpK
-	 eePn6W2uFuqvTkrJZyrTuitJHnEYF4SbH6vW8WouoSEgqWiLv7zZ+YdWDAmLOT8I2P
-	 VQUGKzSICw7cA==
-Message-ID: <sashiko-outbox-283732@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/5] clk: qcom: Add Global Clock controller (GCC)
- driver for Camano
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aditya Choudhury" <mail@inferno0230.in>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222-camano-clk-v3-2-da92da0af85d@inferno0230.in>
-References: <20261222-camano-clk-v3-0-da92da0af85d@inferno0230.in>
- <20261222-camano-clk-v3-2-da92da0af85d@inferno0230.in>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=HgU0idpd
+ARC-Seal: i=1; a=rsa-sha256; t=1797911905; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=BHSRI6GF/jTsrUKfrvjl5mg8bGv9DL/YvJogD09l3wN+EaAKwrfEsBDtbJyXzKOW79IQ9N50GMxH39bqSkxIykxdkP4Hr7wlrEh7KdCd0JJD8sBo1Gt4ZRvoMySoETEmxLhye8y/KhUOalepT9SHkQRDur1eY/mLkKuq3YejDP8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797911905; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=8t5LrjTiVNnUOhhTTayd9vBuiY7c2nSpaU8yHw5PklY=; 
+	b=UQjmohUgnOB8mym3SlwxMnHMJ8I2WaOrTvpotXKmo+lN6o+kdaLQVuvyJU3WZu1V8u4GUTquUGzgSXIgtL+ftrg9q2oEv2Od/vVJVHNaTbyN4KCZtC5unanOgzhK/xRjVFlqYuBfU9lYAQOLvN2FhCdvH/q9/B26iPpxHNBfX2w=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=HgU0idpd/SiK6N1qnOfMtdvlf7HSAhyoyb/9xx/6Cc3EpetaYQ0fRrRfYpd5wvn3W+rXRWHq1PrL9iLzn2F78tnx/edB31vhEvsFh57BpzYDbAdzqS+C3b8FUiyQ+cC4GHPsCUuzBCLAwo3GDTlPlGt0XwBKayfmzGkhfROrU3A=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=8t5LrjTiVNnUOhhTTayd9vBuiY7c2nSpaU8yHw5PklY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797911903967959.921592326386;
+	Tue, 22 Dec 2026 09:28:23 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Date: Tue, 22 Dec 2026 03:58:04 +0000
+Subject: [PATCH v4 04/21] dt-bindings: phy: qcom,snps-eusb2-phy: Document
+ the Camano eUSB2 PHY
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,180 +60,69 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 03:57:45 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-sm7550-soc-id-v1-v4-4-69333fbc3230@inferno0230.in>
+References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
+In-Reply-To: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org, 
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
+ linux-mmc@vger.kernel.org, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] clk: qcom: gcc-camano: missing suppress_bind_attrs crashes on
-  rebind
-- [High] clk: qcom: gcc-camano: PCIe pipe_div2 clocks use
-  BRANCH_HALT_VOTED
-- [High] clk: qcom: gcc-camano: UFS/USB3 PHY muxes lack
-  clk_regmap_phy_mux_ops
-- [Low] clk: qcom: gcc-camano: sentinel in num_post_div causes divide by
-  zero
---
+Document the Synopsys eUSB2 PHY on the Camano SoC. It is fully
+compatible with the one on SM8550: it takes the same clock, supplies and
+reset, so use the SM8550 compatible as fallback, as Milos and Eliza do.
 
-commit 8f8656813ff12ea9a3a0ae1cd17fe53f78e5d368
-Author: Aditya Choudhury <mail@inferno0230.in>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+---
+ Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-clk: qcom: Add Global Clock controller (GCC) driver for Camano
+diff --git a/Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml
+index 931cd0e7d297..62dcf7ff871b 100644
+--- a/Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml
+@@ -17,6 +17,7 @@ properties:
+     oneOf:
+       - items:
+           - enum:
++              - qcom,camano-snps-eusb2-phy
+               - qcom,eliza-snps-eusb2-phy
+               - qcom,milos-snps-eusb2-phy
+               - qcom,nord-snps-eusb2-phy
 
-This commit adds the Global Clock Controller (GCC) driver for Qualcomm
-Camano (SM7550) platforms, along with its Kconfig and Makefile entries.
+-- 
+2.56.1
 
-> diff --git a/drivers/clk/qcom/gcc-camano.c b/drivers/clk/qcom/gcc-camano.c
-> new file mode 100644
-> index 0000000000000..0cd6723d87914
-> --- /dev/null
-> +++ b/drivers/clk/qcom/gcc-camano.c
-
-[ ... ]
-
-> +static const struct clk_div_table post_div_table_gcc_gpll0_out_even[] =
-=3D {
-> +	{ 0x1, 2 },
-> +	{ }
-> +};
-> +
-> +static struct clk_alpha_pll_postdiv gcc_gpll0_out_even =3D {
-> +	.offset =3D 0x0,
-> +	.post_div_shift =3D 10,
-> +	.post_div_table =3D post_div_table_gcc_gpll0_out_even,
-> +	.num_post_div =3D ARRAY_SIZE(post_div_table_gcc_gpll0_out_even),
-> +	.width =3D 4,
-
-[Severity: Low]
-Can gcc_gpll0_out_even trigger a divide by zero in
-clk_alpha_pll_postdiv_fabia_recalc_rate()?
-
-num_post_div counts the trailing { 0, 0 } sentinel needed by
-divider_determine_rate(), and there is no preceding { 0x0, 1 } entry.  If
-the post-divider register field reads 0, recalc_rate matches the sentinel,
-sets div to 0, and divides parent_rate by zero.
-
-Setting num_post_div to ARRAY_SIZE(post_div_table_gcc_gpll0_out_even) - 1
-or adding a { 0x0, 1 } entry before the sentinel would avoid matching the
-terminator.
-
-[ ... ]
-
-> +static struct clk_regmap_mux gcc_ufs_phy_rx_symbol_0_clk_src =3D {
-> +	.reg =3D 0x77064,
-> +	.shift =3D 0,
-> +	.width =3D 2,
-> +	.parent_map =3D gcc_parent_map_11,
-> +	.clkr =3D {
-> +		.hw.init =3D &(const struct clk_init_data){
-> +			.name =3D "gcc_ufs_phy_rx_symbol_0_clk_src",
-> +			.parent_data =3D gcc_parent_data_11,
-> +			.num_parents =3D ARRAY_SIZE(gcc_parent_data_11),
-> +			.ops =3D &clk_regmap_mux_closest_ops,
-> +		},
-> +	},
-> +};
-> +
-> +static struct clk_regmap_mux gcc_ufs_phy_rx_symbol_1_clk_src =3D {
-> +	.reg =3D 0x770e0,
-> +	.shift =3D 0,
-> +	.width =3D 2,
-> +	.parent_map =3D gcc_parent_map_12,
-> +	.clkr =3D {
-> +		.hw.init =3D &(const struct clk_init_data){
-> +			.name =3D "gcc_ufs_phy_rx_symbol_1_clk_src",
-> +			.parent_data =3D gcc_parent_data_12,
-> +			.num_parents =3D ARRAY_SIZE(gcc_parent_data_12),
-> +			.ops =3D &clk_regmap_mux_closest_ops,
-> +		},
-> +	},
-> +};
-> +
-> +static struct clk_regmap_mux gcc_ufs_phy_tx_symbol_0_clk_src =3D {
-> +	.reg =3D 0x77054,
-> +	.shift =3D 0,
-> +	.width =3D 2,
-> +	.parent_map =3D gcc_parent_map_13,
-> +	.clkr =3D {
-> +		.hw.init =3D &(const struct clk_init_data){
-> +			.name =3D "gcc_ufs_phy_tx_symbol_0_clk_src",
-> +			.parent_data =3D gcc_parent_data_13,
-> +			.num_parents =3D ARRAY_SIZE(gcc_parent_data_13),
-> +			.ops =3D &clk_regmap_mux_closest_ops,
-> +		},
-> +	},
-> +};
-> +
-> +static struct clk_regmap_mux gcc_usb3_prim_phy_pipe_clk_src =3D {
-> +	.reg =3D 0x3906c,
-> +	.shift =3D 0,
-> +	.width =3D 2,
-> +	.parent_map =3D gcc_parent_map_14,
-> +	.clkr =3D {
-> +		.hw.init =3D &(const struct clk_init_data){
-> +			.name =3D "gcc_usb3_prim_phy_pipe_clk_src",
-> +			.parent_data =3D gcc_parent_data_14,
-> +			.num_parents =3D ARRAY_SIZE(gcc_parent_data_14),
-> +			.ops =3D &clk_regmap_mux_closest_ops,
-> +		},
-> +	},
-> +};
-
-[Severity: High]
-Should these four UFS and USB3 PHY muxes use struct clk_regmap_phy_mux
-with clk_regmap_phy_mux_ops instead of clk_regmap_mux_closest_ops?
-
-clk_regmap_mux_closest_ops has no enable or disable callbacks, and the
-UFS and USB3 drivers never call clk_set_parent() on these muxes.  Without
-clk_regmap_phy_mux_ops to select the PHY clock on enable and park on XO
-on disable, UFS and USB3 PHY bring-up and GDSC power transitions can
-fail.
-
-[ ... ]
-
-> +static struct clk_branch gcc_pcie_0_pipe_div2_clk =3D {
-> +	.halt_reg =3D 0x6b098,
-> +	.halt_check =3D BRANCH_HALT_VOTED,
-> +	.clkr =3D {
-> +		.enable_reg =3D 0x52010,
-> +		.enable_mask =3D BIT(26),
-
-[ ... ]
-
-> +static struct clk_branch gcc_pcie_1_pipe_div2_clk =3D {
-> +	.halt_reg =3D 0x8d0a4,
-> +	.halt_check =3D BRANCH_HALT_VOTED,
-> +	.clkr =3D {
-> +		.enable_reg =3D 0x52010,
-> +		.enable_mask =3D BIT(27),
-
-[Severity: High]
-Should gcc_pcie_0_pipe_div2_clk and gcc_pcie_1_pipe_div2_clk use
-BRANCH_HALT_SKIP instead of BRANCH_HALT_VOTED?
-
-qmp_pcie_power_on() enables both pipe and pipediv2 clocks before
-deasserting nocsr_reset and starting the PHY PIPE clock.  Because these
-branches have no hwcg_reg and use BRANCH_HALT_VOTED, clk_branch_wait()
-polls the halt bit, warns that the clock status is stuck at 'off', and
-returns -EBUSY, aborting PCIe PHY power-on.
-
-[ ... ]
-
-> +static struct platform_driver gcc_camano_driver =3D {
-> +	.probe =3D gcc_camano_probe,
-> +	.driver =3D {
-> +		.name =3D "gcc-camano",
-> +		.of_match_table =3D gcc_camano_match_table,
-> +	},
-> +};
-
-[Severity: High]
-Should gcc_camano_driver set .suppress_bind_attrs =3D true?
-
-qcom_cc_probe() registers the file-scope static clk_regmap, DFS clk_rcg2,
-and gdsc structs directly, and __clk_register() clears hw->init to NULL
-on the first probe.  Unbinding and rebinding the device via sysfs causes
-__clk_register() to dereference NULL init->name and crash the kernel.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-camano-clk=
--v3-0-da92da0af85d@inferno0230.in?part=3D2
