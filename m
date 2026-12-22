@@ -1,57 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.241.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797918890;
-	b=Qh4VvDI8kZ+DR5KwungC16gigI141FjClGSEYpamvcO8D9WO+YNDkWc/HvrgaNn8sBQa
-	 pqXdSORSQHg36c2uNvHeW2tTA91WZLkABTyaeVNNzXer5OrTzA0RNpOgcICE9Z3/MadMZ
-	 dTukjYhoAg4yNecqo6DH7wWbvwbbT+XrpnG4msdyuff+QNl4xbJMQURJSjOx2GXGWI5ss
-	 3LaLSNYDFzLKstETzAljad4XUxG0cpP9B5mnnknd0qro9E/ymisfQIqn6DgTMsMmUOEjn
-	 WoaddJhHdBjaUYF6jGws5y1DgFwXfqXmMZuL46Fe8o3sb3SUoYMQ37IGClc7UufBQcQ==
+	t=1797919492;
+	b=ID1IGsGiXHsd1vZVIuoo/wvhn6esAhNkH1bV0Me2rCVACTL34djc5P8cKoIRkwEHgHZ7
+	 lkkQ4INTFXL182vuf1wTEcchvVNlKA5efgsHJu1uYMbSwxDMEg5L7wf0SJjR3v6zm83d8
+	 xslEQAEsJ1jNLeBJ/SHmqZfV2NjwjAm+65hO5oOZerZNfo8eAPgfoxm+sOxuirgY9+iCl
+	 JMMJFCthWVHWaSTo1tlOnQH7/mhmY5AfUUSL79M8a17vRYujw8qWHqJNcgqynOYG0E3Y0
+	 wetiqOXssKPLHuIMqYqh1UUO5zq1AT7dujl4I89xGt0XwVx9jQNzL3ryetg8sDXVmrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797918890;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=29ZJOVdB+SIM88GkOOo63Y+vLqPWj4WaldbDpGXgsJs=;
-	b=w1nro0/X8os2QuNipip6pmb7znN/VUuu5q8Yy8E8xh6OT2zdUvO3orGNNnKulCrsnD1l
-	 U/88rY7xmG8t+HJW8kxcqwbjxtHqVkfMZSTBC5qmohE2bzcBoF7pUF2ZlzQ75nXunW9bZ
-	 gxztrZgx98zFPsYTrRW747ANEwYbAh9N9fd4MF1wc3+j3OjUn/govrZCKrCtiIwzPT/yX
-	 Je8fMzFhz+ChFdBZcPAqORmcfPz4t+q4jA0K4lotaNq3ZI724FUukCFHekXxh7RefMLBt
-	 rHtoFZ87aCaleCDcKJsOY2C7TXQwYakj270uNtraf6gmODhyrSCm2pIumQAsf8PNBzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797919492;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LUyIXd5N3C9JcIADJwsHxSP++3yFJ2knpf69/cI2IzA=;
+	b=hHr5AyCJEgoW30yjayIgzpGD1omggnaGLEKLvMXzei9LFNDLVQ1fhKfFgfvDRLS+ywFh
+	 nv5as78FoxyxSGnazsAgcY+H41hfFZbpglP8/5DF+njUGiCE+uR+GCksFk02uVoXQIYHD
+	 JZi2W26953OLmkIRMsI4zAsDd6UwSSePEAGll8T1TymCUkY3qvXETklpxCwDPUM6Gz7CF
+	 UcToF4p8w38PWFRu0anOIPS1aEXk2mbbgJRbzl6PRMQqfSnOnWTsFOtaxwygkWa6DMVe2
+	 ZIo/6EWY1M9O49WjdgpQ8NroMNbF3NpgHDdpO/PylNXWYkBbz3sTakZwCDfdgIs3XYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hO9LlcKO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=W52oa5zk;
+	arc=none smtp.remote-ip=106.10.241.166
+Received: from sonic306-46.consmr.mail.sg3.yahoo.com (sonic306-46.consmr.mail.sg3.yahoo.com [106.10.241.166])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323F2606A31A
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 05:54:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA2A606A334
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 06:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA2A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hO9LlcKO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FC311F000D9;
-	Tue, 22 Dec 2026 05:54:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797918889;
-	bh=29ZJOVdB+SIM88GkOOo63Y+vLqPWj4WaldbDpGXgsJs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hO9LlcKOg4N/+c+eIQt/MZ0YEr5rSoqZnKNX7Gsp2waJ2zvOtMS7eEYk9fsYjBtg4
-	 Kfrvnp8gW5e7HUDu26Rfj61c5IC2DSOzSbnaL+ftE531wKyS53Y7B0kJvp2znG7cxc
-	 eG2VAWDw1vLwMPhYECc+6jYRtzMFjML8U+1XRXHcYWDdrNJo6umJG89kTj6AgeijTo
-	 uwd1YNb28JFufLm3I5qreMooljahhKMOHwLylrMRrv3q1c1QeWYajHiVypVKIDhEVI
-	 sg/iD0BnY2XaRsC9OH+uZbK0tp/RJCcpWslAgqWd8SFiZokTvmHLYim2JKR/9CdBvY
-	 y/mFM5Y4+DD5A==
-Message-ID: <sashiko-outbox-283822@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 1/2] dt-bindings: display: Add ITE IT61620 MIPI DSI
- to HDMI bridge
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pet Weng" <pet.weng@ite.com.tw>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222-it61620-0714-v11-1-99bf1cb8d366@ite.com.tw>
-References: <20261222-it61620-0714-v11-0-99bf1cb8d366@ite.com.tw>
- <20261222-it61620-0714-v11-1-99bf1cb8d366@ite.com.tw>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=W52oa5zk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797919489; bh=LUyIXd5N3C9JcIADJwsHxSP++3yFJ2knpf69/cI2IzA=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=W52oa5zkTy0Wa3b1lkB4VgzCUnil65atUX+at5s3dbrxPUCeqF3cHLHxDUmpIe5KlAPBwvpyxCP
+ OuCfcpcFhgGgOGPCUh18ePBfBakfQV/Mam2pCCFWzfYd2SV7FKHIzclGnPSx08JoOzCJXVAtEQw8l
+ E1yFXGwkntHZPRhHtqlNFI5B4f8tOXMqVUYc6C3hpvF6uPob5Kk0Tq5n5YC/aRZ/p22axSvKSSnnX
+ FpiYILrqEtc/GBtpjvEGqJVAn9cGS53GNUvCDJRmOrwYQthJ48iPBtOorFRoxwDgEMbaXVRISE/Hg
+ GvAJzzIVA5E+rKFHlJ/U5YBEgK3vrbLWMlyA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797919489; bh=/VZ8iJf7cwBXPkyBbTomqdydzvT4US5ZgnxRFpsoYzR=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=tUdLmOPqnPt/n5DQuJkgUvAHlxR
+ cajywiHFZUz+90Vfox1iHHonVzjkulkTdiI3eI1jbJ8RxWbqVwyffbt9Yn0hKiQ3hq+3jSY9TGweX
+ f4286zw4ZClVv2y5Wshn43fPgSomg/dIpr3pqIeSs4SFoyqpV2x5XlQlksBP42tH/NgXlZ3PnJJgP
+ STbqxmE6iMKaiPpcMnwIHVDYCbL2iECBRlm38Gr+mFbBM7ORumgaqvlqlTxs46d8ojFO1RzL0Z/Zw
+ I1JhvAXUmveplmz65EPn8ZDTNy2vWrF8Ff4vjtP3PckmUDfN18dcqR2N2L6AprrVbD50wo2oNhIth
+ ipRZSWQ==
+X-YMail-OSG: EgKH2rEVM1lKzpjrNC6rYyNXXq0s8JBzKTM6hRfNo8wx6lEEWZYogXyJ5BFz5E_
+ 0Tm88OnZ0XoRnOzu.ZAfHnja1AwfLflYHMKgw7fkFECM7tBrSnw30Q4lCNGOt1JmJGGfoQ1wBp01
+ LCS7iY9BDyfm2H4ZHILvdjzlAfneiJqPOFiFglZU3OJ3OE5fQ4Q636YGnaWDyb0vZ5PCHkBqNk1H
+ OMTDN3AVfkbUGX2l67AOxyPfXBj4iBQ4mUiUUeImHkFCube5hz97NKXQSf.FBMIb7VjSmWN0f7W8
+ J6Ef51T97xXWUCR8EJ8YpFld2X7AmLoAzINCmwA.Hn89830RTFvH8dL8as_8tr5.NvMCDEmXN67I
+ vmfWRW3VRWQZC3hTG4QoC2Hk7hc0wndrBZzMl_6S0Rm__NZrQzxyCPo3gEp99EjNurpzAuzkg9cb
+ 6_lDAyOS.azOmUo8XqL6UERN2XEvvaTBz47CnE1fq31BmhjbAQQiCk_Pp3BxL9OzPfTHf0IullNb
+ HoC1nriWTh9TbZZLpG8dWPaV6x8cKQtSNoaof5ERkMaNUmNf6WvY2rMo_kd9OyCXqQyTiA9JX9Fk
+ ZXkd8G0_yCRQ8njZCGfaJTJWbf1Pko2zzh7.7MAtn72tnrYdEHUzk4LcGYiF1_wrqQjqcbfEiCee
+ I3MSi2MlhdNM5KwzNceovkM.F_yjPb.BaCkwl114ndpxxL9b5PFGnrNpEg13InY9PCkuOAlTM3eM
+ IEiTsMBy8QB7Zf0n_E8lJ5XsH.YOsUHzCxYxL0kYpiDI0rT2EtV6Vx_GkXLscUeMmzyiHiUDBnNa
+ a10u_KUH6swLxu9RYf6VktAgmp48WOf1etNWjIwTWI96Iife2P9S3o6heXd7ZX9pWNBXFUXlKUFB
+ WenVsJdc7X_dGCF65bH6kU3ZfH3Mvqvc2QA_WkAV7iMH9QzqLzJTDEm9FFK_55xf1uqvCPSIhqNa
+ l0E6bMK9U9fQFuTPIU.cpD3aVDez_183Vupl1IuHaESFw0ISeyeoEOboxfFaQwhC1umIkYgyLu_f
+ C81Wxo5O6Dsl7oMfCAzv_qlzMCx08rUIXnTZnDht65w8zT0yh3ucJ8PQwL8miLUtfMv2nX3M9lPu
+ hXZQhs4ZkNvYISyvPG2u738hMqIOYqLLk01YUMMFRAMpsIxW9jrFJ9hq946z.EbVEduj13XYGhk6
+ vV02K7VQSaEP31IAXGNeje8jFrjObQ8XJsFd4KyhoJOYiUZ8oB9ngZti_QzskX_6MDdrusdaARhA
+ 8GUnWT.o7w0ZI3fUGlzcrl6nIuUZsAUBbm336CWKko98gju9Ljb_hUfpx6dRo69d8vu.2H9JajAx
+ Xs.ae3mPKsAvhtVJk87NG0mz_TnKM2zrJDMzjvkw_fgN2b4Z0sa0WrP0Prhtu.MJpRLRDcewfX1i
+ u1FlqBpBSLgeVlCEfGZPzK.PMOYomr.LToZbT9tsOWsxAK9qrCFp1aEEKyAwIb3Eon0fkbzrMMiQ
+ BenG8rMxV1_7E5QUGEvotrOSfKI.czGWqoLf0t5OVdK.oiyeNiyfCPHDYJ88UlxLnoroH.2YmxRB
+ qGKq9tgGSbomod4mnZnpIh0wbzXk2eNfOURszJEnGbWPTWqVGbaHTtAjpeOTFV8eMIdyVdNZyDy3
+ _XsYMc8pgWWCkNvwbnDnDc.qq0jskgGpAvps7JPZ2N2PKqfafDCf8_hE1UGhKE_Y1LfYPOvSNCHL
+ HOGai1cZwJG5hOaWrOpZI18EPKPGhDyb2V_JMhhghI9d818bBbeJt736p.LRrk2ytD09qKTRYvUd
+ QPvo4FWCOPlJEUsoiE6lhFC.S36Vwg4F6h_s9pdhikPXhgy0MZ0gs2HeIvpreww22Dx0siwZpqiK
+ 1H1qalgbqD_wwwPg677Gt2fwHYzBY_TWujdRo_yN3BGOQadbXF4ejGosnmyiYO3aFIdRS36PucGf
+ b2l656Yi2xcTRQZup7zrXxWygWsE5TSi6tz96weZfBg1WxzXNCaqGLwxWHCte8fxiTDNCI8hL.Uw
+ 8qEn4urXjGZOJJEspBghyr2iP9hQYWwBzToHXVz1NxTCuFt7xyW1gp2jAhI_NvTsoIp1mjNIV1yS
+ _gI6yVMIYx8tmjl0N6mUdEZk.UQY4Y1ongeYPFxheSavawmwLtmHF4b1kyCaBTQZR1qfsxzBUAyP
+ f1J2ga42REj7vlwPrBJob5Ti.I9Oey2nIpmsnzIbP_J_YpNVXJ0ikekPERd8ByBCiPohN__Pe9fS
+ 5QOO_3yqaWCvxyJJhR0Xo2DLVWvQimTLh5XS06dan8Cw5ZV4CUIQaGIVykvK9gJv1D9WivPrV21W
+ 8W3yM2OGMqXcY96LDaDQcYJQCXIeQ7cHc0CR_ZUXF
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: e1d0fcd5-045a-4e77-bdfd-c6b6751ff35e
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.sg3.yahoo.com with HTTP; Tue, 22 Dec 2026 06:04:49 +0000
+Received: by hermes--production-sg3-5ff9d6888d-6r2wm (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID fae496711518836824d7d5794d5230bd;
+          Tue, 22 Dec 2026 06:02:48 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Yong Wu <yong.wu@mediatek.com>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	iommu@lists.linux.dev,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 0/4] iommu/mediatek: Add MT6983
+Date: Tue, 22 Dec 2026 11:32:36 +0530
+Message-ID: <20261222060238.34499-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <c742ec86-f7d9-4e5d-8131-e30034332af9@kernel.org>
+References: <20261213-aries-iommu-v1-0-707362ad3b10@yahoo.com> <c742ec86-f7d9-4e5d-8131-e30034332af9@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,93 +119,12 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 05:54:49 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] dt-bindings: display: raw register dump blobs in
-  ite,hdmi-afe-* properties
-- [Low] dt-bindings: display: uint32-array bytes and count text in
-  ite,hdmi-afe-*
-- [Low] dt-bindings: display: #sound-dai-cells ordered after vendor
-  properties
---
+On Mon, Dec 14, 2026 at 09:09:44AM +0100, Krzysztof Kozlowski wrote:
+> Any reason why two subsystems are clamped together into one patchset?
 
-commit 9c5852cdc3d38abdbe9d895e8d7e2c0a1fd74d60
-Author: Pet Weng <pet.weng@ite.com.tw>
+No, only that the IOMMUs use the SMI at runtime. I'll split them in v2.
 
-dt-bindings: display: Add ITE IT61620 MIPI DSI to HDMI bridge
-
-This commit adds a Devicetree binding schema for the ITE IT61620 MIPI DSI
-to HDMI bridge.
-
-> diff --git a/Documentation/devicetree/bindings/display/bridge/ite,it61620=
-.yaml b/Documentation/devicetree/bindings/display/bridge/ite,it61620.yaml
-> new file mode 100644
-> index 0000000000000..49233fb085af3
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/display/bridge/ite,it61620.yaml
-
-[ ... ]
-
-> +  ite,hdmi-afe-mid:
-> +    description: |
-> +      HDMI TX AFE programming bytes when TMDS clock is above 150 MHz.
-> +      Twenty-four values written in order to registers 0x280-0x297.
-> +      Boards may need a different AFE profile for layout, connector,
-> +      or cable. If omitted, the built-in mid-rate profile is used.
-> +    $ref: /schemas/types.yaml#/definitions/uint32-array
-> +    minItems: 24
-> +    maxItems: 24
-> +    items:
-> +      minimum: 0
-> +      maximum: 255
-> +
-> +  ite,hdmi-afe-low:
-> +    description: |
-> +      HDMI TX AFE programming bytes when TMDS clock is up to 150 MHz.
-> +      Twenty-four values written in order to registers 0x280-0x297.
-> +      Boards may need a different AFE profile for layout, connector,
-> +      or cable. If omitted, the built-in low-rate profile is used.
-> +    $ref: /schemas/types.yaml#/definitions/uint32-array
-> +    minItems: 24
-> +    maxItems: 24
-> +    items:
-> +      minimum: 0
-> +      maximum: 255
-
-[Severity: Medium]
-Should ite,hdmi-afe-mid and ite,hdmi-afe-low describe physical electrical
-parameters instead of raw register dumps?
-
-Exposing 24 raw bytes for registers 0x280-0x297 and a 150 MHz threshold
-locks an opaque internal register layout into the Devicetree ABI.  Any 24
-values from 0 to 255 pass validation, risking clobbering reserved or
-unrelated control bits and preventing future driver AFE sequence updates.
-
-Describing board-level electrical characteristics such as voltage swing,
-termination impedance, or pre-emphasis would avoid embedding register dumps
-in DT.
-
-[Severity: Low]
-If byte arrays are kept for ite,hdmi-afe-mid and ite,hdmi-afe-low, should
-they use /schemas/types.yaml#/definitions/uint8-array instead of
-uint32-array?  uint32-array stores 24 bytes in 96 bytes of DTB cells, and
-minimum: 0 is redundant on an unsigned array.
-
-Also, the "Twenty-four values" text in both descriptions restates the
-minItems and maxItems schema constraints.
-
-> +
-> +  "#sound-dai-cells":
-> +    const: 0
-
-[Severity: Low]
-Should "#sound-dai-cells" be placed before the vendor-specific
-ite,hdmi-afe-* properties?  dts-coding-style.rst orders standard properties
-without vendor prefixes before vendor properties, matching the examples node
-below.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-it61620-07=
-14-v11-0-99bf1cb8d366@ite.com.tw?part=3D1
+Best regards,
+Venkat
