@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797927315;
-	b=DK3l3wuMZFEtHgu2yi+L5biLlRRwe1mUq1QM00T0DhEnDQ6iuU1mc42ZauPSKlbhOZl4
-	 XbL1vx2BBsAfUdU/q/Y1/4wMPNWF7V0Ki0dfca3lkSBALflBfbktF5YErveLUf9cxZ3bo
-	 77lxBOZ8R9loxJADmiwexuxPouZGUgRaAYvw+f2UMAxAOTFYRIQ8i4FXloGT4eLdaTfRc
-	 wi4uSVrDcepM+S7xZxEG8OgK24tOgT9NkRCcwsRzKyJx48HNNxK+jPJ89A5rPF3NtrANX
-	 b022V7kVtum3CvsnSxt3Vp5cDsoCNqAjhNqCEAJ/gq6DLOBaE/lS53iTIMNV7lM8mGw==
+	t=1797927318;
+	b=fMYWUCn6wWVLEUJ2qTFhAJ0lWkF7/Nl/wnSlw2FPjGEV+fir4hvoLR9HRusnuUh7pRrv
+	 CDEqQMfZCTLaf82Yw+SE146nqvvWbn37E/YZ8ncXFHooso/NuRAbdZSxORtGVbex7tHAU
+	 scX7+liTt/a0jPhuTs391GkkaB4GfyFQV4pL8n9r0O603WHK/CVEnGLtYueIplnVSNDgo
+	 oMnHz1UQXUG0Y+LSy7pbPwNJ/Ct0OF4DGSlsYRd3XeiC4zv8bn8m3phWAZO581ewM4UiP
+	 g028ABNIj1t6octckEojnePgfng9CIXTZHDPoGuJp9szdJfGJEMJ0EsuH4fNwPpELbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927318;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QMT3hIA0YOUuxSC0wYYrBKRxYbzeVilV3Y8XjFL+Y1k=;
-	b=qnRE4W3KRvz/25whtdCpyBktIKBwMjuuabYQROmyGmoXeTY1q0FPeqD4mLtFZjUr8neN
-	 SaDLoVAaBPIdagoY0J8hOmSmBxG3T4+OfigJyw3uNhj+T+6E6gUnPubL6EnDykjNTwRlr
-	 McNWwAlagwPbxuybjeFtRE94Bf5+XTxsYbUav/ml6UIzBbm4PMHBza7vDGyQUzKkRLlko
-	 cIJx7nR7rqu9r0d6ZOGCgwqgi3y0xGxznXx40jwYPqGymykCEZ84yzbyAinCjNEmHACO5
-	 KRkMiCXjTD3cllvgFCQsb6R3b/SnzyVkA7j3PxPQlq9l+6v9XeSDWHT7T7X66GBN3ng==
+	bh=UVZNzHftLD9bKinsybk6OYRomsAoi5H6aLMKPI8CCJ0=;
+	b=StIpG19w9k6cqromvi65QL2195ldmHAjFKSYJk6GUklRnhkX2OjBU4laYUh5aMy8iWQ7
+	 wwkETzAhT0+BE3WkEHf9kEt4DGRELHzCzoGiNvKgf+j8MImiT/WhBVoBkcMAdh16/dTwo
+	 +An6XjDWl2UnHu3DPFz52tRnjVeIE9FnQBQZyjXAN/qJrsebaZLi/BOforkXWoRd7YLSy
+	 lffwWuYTJsMGIcFQGv5/3YjciZjVJU3gGJeDcLGxQ7FWdFNTAjf8iVfLENY+C26GQ42YE
+	 Gbi6YBNgTbL7dtevBOwKTPj/FSQYwJqJ2u9cJW0z2Z9rcc1hOZA7hgdIYhsExj/9dIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=fXeEw1MC;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sOUSv1Ym;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1950606A33B;
-	Tue, 22 Dec 2026 08:15:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1950606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A707E606A6AA;
+	Tue, 22 Dec 2026 08:15:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A707E606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=fXeEw1MC
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sOUSv1Ym
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E49DEC51;
-	Tue, 22 Dec 2026 09:12:07 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 4666518C7;
+	Tue, 22 Dec 2026 09:12:12 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797927129;
-	bh=laiSqlcNe/7Ds3O7d13IcJnX5zBuONrERL5CiZYFjhk=;
+	s=mail; t=1797927133;
+	bh=+P+kLrwiUquX9ucZzfm7Z8Dh4bPSCQELy+aDWZa0gCE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=fXeEw1MCaFYhOlEJ+fi4+e9HJXIv8pdP8Vbn3mq/ieSaEQhI+ZouI6eAw47rH9IEL
-	 4Lhg8FvirYij2mf5/oj41AblFKcI22u9IRcAjboEios1TFq5ye69F6PtvRhiWDAzqQ
-	 St0oABosPfYpLp9HWaJN/LKbsf2CaPWKlxGxZWqM=
+	b=sOUSv1YmNVMRAp+9YmxB6EC1+OGbDs1Fh2Y032Pkfjbzqsl6L4lWIlhrLRt+A9Peh
+	 O4tivCf6jAdRNer0LO5kJsh1pD53SJLlyni/51sbrBBHJo95GCRI/LPdJbSzlV1JTi
+	 jAcbdfqoJh1kkXf8n8CR3+KNEAlSsTUHI1EIKIcQ=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Tue, 22 Dec 2026 10:14:23 +0200
-Subject: [PATCH v8 06/11] drm/tidss: oldi: Use scoped helpers for the OF
- node references
+Date: Tue, 22 Dec 2026 10:14:26 +0200
+Subject: [PATCH v8 09/11] drm/tidss: Add support for AM62P display
+ subsystem
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-beagley-ai-display-v8-6-fabb678aefee@ideasonboard.com>
+Message-Id: <20261222-beagley-ai-display-v8-9-fabb678aefee@ideasonboard.com>
 References: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
 In-Reply-To: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -77,173 +77,57 @@ Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
  Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4910;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1532;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=laiSqlcNe/7Ds3O7d13IcJnX5zBuONrERL5CiZYFjhk=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF5IXb0Gyj1B1ZlOChw222hBkvo9y9h/dQ/9
- H1Qgkw5lWiJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxeQAKCRD6PaqMvJYe
- 9QEQD/4x4AGUh52J7WJdtpKlzr9hIO/wnQqK5tAbd3xPEpxNdZwnJSe9QrLJpaY5RKyjXBVAekE
- rvtihujRezzDWCktmg3cQnl9fE7T4a8lg159bMJkSP+sOhxoUVBHdavo8T6Bogke3eN3gQ+pvUI
- q4fq/QRi+L+RadHfAL9sob/PzwO454SVakhiiClSu8M0asdb2Sh1tA1oF2kOy0PMp51u3Cm6qZK
- 877siizNIYKGx9++r/eQoDLhVazzz4t2vxvqki2ZCMO9RKLqarWNKtw44MQX0mSVyfuzI2yLb8F
- ts5IM0MbvSQkbunyXo2hvuOJWXhrwxZtuP71RBloNnIs7g65o/ufbjmBrPH8ZAMitok9bibZNav
- +CMg+ZONystmnejmQZMenfbObsyAShB2kjLgW/aLmIfrqh1B5utkEU5qx7njLocW+cI/R6S43a7
- ncosMKV9mtLnFNhWTs7tRHcuEC/rBzft9S2lz1xX6eRFRp6Zl5JjzViva+allTa5Olo+ZR57jWb
- gAkddPx6IjuKC60LzcwSbiKNQcJT8vPzRzBTnrt4+eUWGE5t93SWDEy+MsCvMfWNEBn58D/Pskd
- c1zt11ySllNOjUmNq+lwRaSsOSz4Sm54mZ903f/KdlSBA//o+Bk7HSYAFRWP4faPNxPFpJiLWI2
- s+ALqlD/gbEHybQ==
+ bh=Ocah2BgPgDTYFVFQFk4MgwMlSCb4uMmkx2EYyG4SZBU=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF64k9qfEBkVYJvpxdSbYVt6RA6XFl8fnFa/
+ I/QIrqqp1mJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxegAKCRD6PaqMvJYe
+ 9ReVD/9WNArNzg/ojZfpX9NK69mjQGfeogAln/EewqqRGqw+4Gm3yJ1pLazkYfIjG8sA7G5lltN
+ MrFA5J4+PafAlpMNORd9xE+alaSNZpdn9fqx3qMxZAI3iFhS1xk1qaaBcAN5qwO9+mvzndlZVF6
+ HjynHkj1Od7J45DePuHTiD0iqCMKY7Ghs0i9LYFAHZabW0z0H7k6yJcQ0evcrJFwVCR+06japki
+ ST3pJHngw/t+gWq/bXuIIg2ve6VU75q98/EaYnkSWvgHU98nVAMWVuUzhKiRTLgULlFwUvVR3Ru
+ zMaS+NTS+GowBoi1MzfnhQJbWTMlUR79n9RAX1Cr8zvv864t1uXQQ8aDM5OTF6aFI9w/D61j4lH
+ 5JPZke7iMyzCAIRiCz5d+qRT2VEjOhgAh7MPfaNZdbdS+h1EAIp/miggP7GsnWsEGRqnvDWZMWy
+ gljYG72juDTNcj5RsUgdLT/gJ9j18L99KndSy+VF/i89n5NcaAL4zAZFwL1Dlj4viMLeRNctMeG
+ eG90LWyBGuXQi1Yqb68sSRDyBRDZBmC3tCU1kVAbn7NzZueWSmMPfya/5UfKirWZrKI8TmUzox2
+ IqsahG2BmGJ+Hds+M+Z7O7gx1jS6xb5qX0/saGlfm0giAg42zACLfYLZknjvv1jAXwLKbQduwxX
+ QD0dRcC4RKE3BIQ==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 
-The OLDI driver does quite a bit of manual OF node reference handling,
-with all the related error handling gymnastics.
+From: Swamil Jain <s-jain1@ti.com>
 
-Use __free(device_node) for the node references, and
-for_each_available_child_of_node_scoped() for the child loop.
+The DSS controller on TI's AM62P SoC features two instances of the TI
+DSS. Each DSS instance supports two video ports, similar to the DSS
+controller found on the TI AM62X SoC. This allows three independent
+video streams to be supported: OLDI, DPI, and DSI.
 
-The initial assignment lines do become much uglier to my eye, but I
-think it still pays off.
+Since the DSS instances on AM62P are architecturally similar to those
+on the AM62X DSS controller, the existing dispc_am625_feats
+configuration can be reused for the AM62P DSS support.
 
+This commit adds the necessary device tree compatibility entry for
+"ti,am62p-dss" in the tidss driver, pointing to dispc_am625_feats,
+thereby enabling DSS support on AM62P devices.
+
+Signed-off-by: Swamil Jain <s-jain1@ti.com>
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- drivers/gpu/drm/tidss/tidss_oldi.c | 73 +++++++++++++-------------------------
- 1 file changed, 25 insertions(+), 48 deletions(-)
+ drivers/gpu/drm/tidss/tidss_drv.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
-index f5af745d5de8..9345a10c13d6 100644
---- a/drivers/gpu/drm/tidss/tidss_oldi.c
-+++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-@@ -356,8 +356,6 @@ static const struct drm_bridge_funcs tidss_oldi_bridge_funcs = {
- 
- static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- {
--	struct device_node *companion;
--	struct device_node *port0, *port1;
- 	u32 companion_reg;
- 	bool secondary_oldi = false;
- 	int pixel_order;
-@@ -366,7 +364,8 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- 	 * Find if the OLDI is paired with another OLDI for combined OLDI
- 	 * operation (dual-link or clone).
- 	 */
--	companion = of_parse_phandle(oldi_tx, "ti,companion-oldi", 0);
-+	struct device_node *companion __free(device_node) =
-+		of_parse_phandle(oldi_tx, "ti,companion-oldi", 0);
- 	if (!companion)
- 		/*
- 		 * The OLDI TX does not have a companion, nor is it a
-@@ -374,16 +373,12 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- 		 */
- 		return OLDI_MODE_SINGLE_LINK;
- 
--	if (of_property_read_u32(companion, "reg", &companion_reg)) {
--		of_node_put(companion);
-+	if (of_property_read_u32(companion, "reg", &companion_reg))
- 		return OLDI_MODE_UNSUPPORTED;
--	}
- 
--	if (companion_reg > (TIDSS_MAX_OLDI_TXES - 1)) {
-+	if (companion_reg > (TIDSS_MAX_OLDI_TXES - 1))
- 		/* Invalid companion OLDI reg value. */
--		of_node_put(companion);
- 		return OLDI_MODE_UNSUPPORTED;
--	}
- 
- 	*companion_instance = (int)companion_reg;
- 
-@@ -396,12 +391,11 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- 	 * OLDI TX ports are connected to. If they are marked as expecting
- 	 * even pixels and odd pixels, then we need to enable dual-link.
- 	 */
--	port0 = of_graph_get_port_by_id(oldi_tx, 1);
--	port1 = of_graph_get_port_by_id(companion, 1);
-+	struct device_node *port0 __free(device_node) =
-+		of_graph_get_port_by_id(oldi_tx, 1);
-+	struct device_node *port1 __free(device_node) =
-+		of_graph_get_port_by_id(companion, 1);
- 	pixel_order = drm_of_lvds_get_dual_link_pixel_order(port0, port1);
--	of_node_put(port0);
--	of_node_put(port1);
--	of_node_put(companion);
- 
- 	switch (pixel_order) {
- 	case -EINVAL:
-@@ -437,26 +431,17 @@ static int get_oldi_mode(struct device_node *oldi_tx, int *companion_instance)
- 
- static int get_parent_dss_vp(struct device_node *oldi_tx, u32 *parent_vp)
- {
--	struct device_node *ep, *dss_port;
--	int ret;
-+	struct device_node *ep __free(device_node) =
-+		of_graph_get_endpoint_by_regs(oldi_tx, OLDI_INPUT_PORT, -1);
-+	if (!ep)
-+		return -ENODEV;
- 
--	ep = of_graph_get_endpoint_by_regs(oldi_tx, OLDI_INPUT_PORT, -1);
--	if (ep) {
--		dss_port = of_graph_get_remote_port(ep);
--		if (!dss_port) {
--			ret = -ENODEV;
--			goto err_return_ep_port;
--		}
--
--		ret = of_property_read_u32(dss_port, "reg", parent_vp);
--
--		of_node_put(dss_port);
--err_return_ep_port:
--		of_node_put(ep);
--		return ret;
--	}
-+	struct device_node *dss_port __free(device_node) =
-+		of_graph_get_remote_port(ep);
-+	if (!dss_port)
-+		return -ENODEV;
- 
--	return -ENODEV;
-+	return of_property_read_u32(dss_port, "reg", parent_vp);
- }
- 
- void tidss_oldi_deinit(struct tidss_device *tidss)
-@@ -615,31 +600,23 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
- 
- int tidss_oldi_init(struct tidss_device *tidss)
- {
--	struct device_node *child;
--	struct device_node *oldi_parent;
--	int ret = 0;
-+	int ret;
- 
- 	tidss->num_oldis = 0;
- 
--	oldi_parent = of_get_child_by_name(tidss->dev->of_node, "oldi-transmitters");
-+	struct device_node *oldi_parent __free(device_node) =
-+		of_get_child_by_name(tidss->dev->of_node, "oldi-transmitters");
- 	if (!oldi_parent)
- 		/* Return gracefully */
- 		return 0;
- 
--	for_each_available_child_of_node(oldi_parent, child) {
-+	for_each_available_child_of_node_scoped(oldi_parent, child) {
- 		ret = tidss_oldi_init_one(tidss, child);
--		if (ret)
--			goto err_put_node;
-+		if (ret) {
-+			tidss_oldi_deinit(tidss);
-+			return ret;
-+		}
- 	}
- 
--	of_node_put(child);
--	of_node_put(oldi_parent);
--
- 	return 0;
--
--err_put_node:
--	of_node_put(child);
--	of_node_put(oldi_parent);
--	tidss_oldi_deinit(tidss);
--	return ret;
- }
+diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/tidss_drv.c
+index a16101fb9ad9..9aa463b81b86 100644
+--- a/drivers/gpu/drm/tidss/tidss_drv.c
++++ b/drivers/gpu/drm/tidss/tidss_drv.c
+@@ -268,6 +268,7 @@ static const struct of_device_id tidss_of_table[] = {
+ 	{ .compatible = "ti,am625-dss", .data = &dispc_am625_feats, },
+ 	{ .compatible = "ti,am62a7-dss", .data = &dispc_am625_feats, },
+ 	{ .compatible = "ti,am62l-dss", .data = &dispc_am62l_feats, },
++	{ .compatible = "ti,am62p-dss", .data = &dispc_am625_feats, },
+ 	{ .compatible = "ti,am65x-dss", .data = &dispc_am65x_feats, },
+ 	{ .compatible = "ti,j721e-dss", .data = &dispc_j721e_feats, },
+ 	{ }
 
 -- 
 2.53.0
