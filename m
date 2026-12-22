@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966122;
-	b=wkOscUNJOld7RWbf54/XQIn7OKTjdYFyt3bPYOb9D1CMLjVLEjoxxIWp/QvX5PAN82p7
-	 sk0aJNE0ST/ySsRYQ7GfLvhVBMqFrVynwJnluo4eGSJew5+JhsuGhIcVRE/9jEIu0ElqX
-	 sI9kOta922nuPM+XMAEyUQqJOqNllYkWCqt5x5qD2aFQ7vmcfzHCafeT8uvzgWuqUporB
-	 CMUIN3ATCMWbycOOmIy7IzJTfRtphVlP+Z3tBCNGl8Ys+Ejmdu7la93FDwp6Z7wy0pnVK
-	 MmHPwDWuj0CT9QQwh7qi/63Q/VU2+MvSh/2T6ntFTtENZbeoWBCBcguPf8NFL3BSYrQ==
+	t=1797966238;
+	b=2S3SyLyjGRIbDvPeYlZ0ZFFlKVYs2u6lBDMe0vtJsSCvkyNmFyV+bKlJRegQNZX7OtQm
+	 BkQMna9zFKSA9efDD0yqflxquF/KpdFAL2dx/9QIxKViv/wAgnGYbKpufomAm3MH3GGq1
+	 jSVNF3wX+b8W/Hmojczh+0RfkzvvR+nwEsfpBiosFJTp5CfJ+We/RB/5dQIdrIx0Yfq8w
+	 tcGhvIsJuwdV7BU7+ivoPfpqADkKq0YJ06yZo0GHph46kiItNqiq/x0yNB/vWC45BSZXV
+	 vg6K2ODn1BVh4WBC7V8z6Iz68AR3QHpdYW2Ryicy3rlWxuEOWcvX9vfLGlCksERClvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966238;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=taNOoqX/RWr3vlAYFJVisdMlGrfx8R6gVbzR6ksALmg=;
-	b=2JLtfR+wFnin3uxXs3gWRkvSuX42RwXxHYpxOKQOoQOfwj33hP3DEC4xppHLvuSd3x/2
-	 6kmuTc+2CnefGqPiN3yItX7q/NvRvHWr8IiU08EiCpZtRI1Zl318Hp2y5+1ht2hvIHxc6
-	 7mEyKpUcHj9OFFvQ7vpJAklubIxhdDp4qsWd03qJjIl9wRb8tY3fEKl4tZF+OYOeSa64D
-	 JSGCZfQWXvx+FnRw8odPrsLy40hOnucuVr0Ol21QNfFAkp7BIBfYF8cUpbKDqEGluVK+a
-	 9jQ7647KDbUwaAdYb9xBprbXUuZCAbUBCZcpOAIgiVnn91Eib5/WQbyZ6UidlTWnnHQ==
+	bh=jQi+ahgN3+shNXF2mMFgrL+xCbdEC0RS9WL0nDu+DbU=;
+	b=5EB4K2TJeJnVZrZ1knrvy2jSrT3ZNAAEnNMqJkicSPhkQSkPq9FNytuvXgbi01HNscYX
+	 8YbzLQ2B4n7mbWuB+G7Wlv61HRpHgA8VfWRGcvuHIWQENgUMN3+qoseRmszLd53RUaxbS
+	 mhl4pldmV9J2XjXE4KFjnLsdDtpyvuDQIGenQf8OWaiV3F/5MwqchnLKdlMMbh80A2KaH
+	 zBWMKzg0DWTCWHF/wikAk8wpmsCWT5jqxIMVVIA4Whvnaa3EQAabt5R+cJR0Xv6OrnUJr
+	 n7MkzZBBzfaMWHRfzrbN/RTvdOYXlK0/Pu9ckkFmUbD07RzTbDs4/2xo+Oi6Hn0ayxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b="wtJKjv/N";
-	arc=none smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="G/UOy1mo";
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 326C5606A334
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 19:02:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 326C5606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE184606A334
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 19:03:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE184606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=wtJKjv/N
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-8661bde0190so730552a34.0
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 11:02:00 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=G/UOy1mo
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so1221313a12.1
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 11:03:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797966120; x=1798570920; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=taNOoqX/RWr3vlAYFJVisdMlGrfx8R6gVbzR6ksALmg=;
-        b=wtJKjv/NlRghtughaEIwc25dJsSe95o3UhlFQ3g8xpQoM828XHXuStBP3yreM5oTKH
-         MC+DOpOG+0Az5Z0tC5qBhKi7sG1s2rKV92DjwHa4kQsHe3Z1mCZiUKV97D9INd22JaSf
-         dEUqHv0+uGXD/ZhrJ19DA2SEimW3ZYUjIQpxbOi4kCtGXtq6ZjZVnsjIGZaldordHkJM
-         vkMD7oomxBSDM6eaT6RZHXadoPHoiSbK4BIgQtd0A0SNNRemRVP1xMD18Lv6+jXs6/0a
-         AFPntVE22CpfqJh/aUUL6QkZDnKkl9E+Vdx3AS3G5YkkKOWNabVl9b+k6FOSBWMMyRnU
-         Dubw==
+        d=bairaktaris.de; s=google; t=1797966236; x=1798571036; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jQi+ahgN3+shNXF2mMFgrL+xCbdEC0RS9WL0nDu+DbU=;
+        b=G/UOy1moiIfuJqeIa1IOX/ynnzfczZb/oBnptIrN1GUDeDTIcuERGETkwTwe5x+5mv
+         wnDtPfwFxfcdK5YBP/t4oqoMVtpS6qk6gwoIaIwkZtBKFTyEL6kStcAepYmVZtVJLLq4
+         WelMQuT8LXwWKyi5N8pHHUnq2Ucdm1XTDzx4gCC1XEX68+LZVGw92upVdiGFGl98OlLd
+         WbV7GiKQdxlk56pPKoE57d7H2NnvcAJHrFq1eu5m6Dwlku5nu86GWZ7HnpjAE6WXxa/I
+         VnVZ0TO/dlkAdX/f6HG/WVE5aZ/zM4TFR6mf1esDPxLdujHP/S+j2UhGdSKqI9ZhBTKW
+         6FBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797966120; x=1798570920;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797966236; x=1798571036;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=taNOoqX/RWr3vlAYFJVisdMlGrfx8R6gVbzR6ksALmg=;
-        b=ru4sQEIIGnMkPzxrczD+dgBLMvm5XZnbZK7Q3j3aLeW5r9YubHaWE/c3/ROF2KQqRx
-         hbqh6P2WeRYy2KxMIN8VPi+LxXQbD6C3FUoekCAU2SvZDv1BqhHg4+ANvID0Z34MhWvg
-         GACPdPp43uUI0qlcSLUyekd2FzoP5RbEDL38iLk/o2GCDIRKCizjHW6MGBlqILbSET+O
-         SjXpXUZAVs3fjZ5+NqKCiOYVMpEkktuVODQ411qBBfYnFObpNrYP80vGNaYLakvc0n6E
-         ic4SYV+mI1byn0lc037ju0XuJLfQ1F9KH4lKK7WGFJbpiVUWFI/lGzI5zD3GNIgk6HbA
-         IlUQ==
-X-Forwarded-Encrypted: i=1; AL+hErHSxZBpU6dliMh9bxI0HVG/PTxV2sJzOJVDP/0jSHHV4IpUGMLFPGMBwhR5LijBFUwDInpCheRzLNoq@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1PJcSGB7cNr2EW6ViWRtl1/ThnotvhuNlNfzcbSnRUVw9Dcrd
-	bKLej77eg0VzJN19OWBLJcHi95/ozB3tKAnWdt+nQ4e2pQop1u0kmiDt/vG76koj1Y4=
-X-Gm-Gg: AZFdTZdqa6DYRON7ruXZgbI+G+8jqB71rZbtDV3MLDEPMxmTsrMQkHNZkn12T/XossA
-	ifNhl1MT0wsEC9Zf42jmMbP5WZAQEa8g5zMa/Np/b+50VvDqBUU/wC26tSf4IPUI61yH8K0+yck
-	xNmLEFb31XubHuy3XkvkD/nS8yWkaAAOUCPot7A6iUDDp5gwJTnScuNWYqDdob6DGdlW/kMSQFk
-	Tb+EJZkRn+nVWJSwO7T20zXYo9scMFZRVR3ruOEHyPfQo/Kp5z2EE9x2E1D7/IWm2sEB/re3ZEJ
-	Ou2pKSAs6zyWpAOfwKhzGT7X10UGliqOy5f/FdaaIZQZ2HXpZaK21Z83oODt3Xx2E+xus+8wTHx
-	zhBl1I+0EpDQ5O3xlhi9EgBtEa5eXlyQyjlSeHPuE1hM+upryEvoLj8CvAWKM3kOplXCRlKasDj
-	LdcWnYbTw8AC6TEb2vxo6UfA3yR4v6AU151U+mbNuRFQpdMqeeTuuf34RigU0MnAO1ajlmDHRyY
-	ozNBycJHCW88OthM/yU4v3FEZN9xe3duJHKy/lRVxgNnfsNdf9t4hJyMIO6NaltWPGiLtHILO3t
-	OHN3qGIh/14zO/mpVgWYN+4m3KqYLYFnkaKryMEWXh2XvWF0qeJTLg==
-X-Received: by 2002:a05:6830:44a6:b0:866:592c:7a3a with SMTP id 46e09a7af769-8668406f906mr2482535a34.30.1797966119884;
-        Tue, 22 Dec 2026 11:01:59 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866540e8e91sm10921420a34.23.2026.12.22.11.01.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 11:01:59 -0800 (PST)
-Message-ID: <67dc7ec5-971d-4903-96ac-069a0b9e2afa@riscstar.com>
-Date: Tue, 22 Dec 2026 13:01:57 -0600
+        bh=jQi+ahgN3+shNXF2mMFgrL+xCbdEC0RS9WL0nDu+DbU=;
+        b=rioe04iPcW6nD8o+tUyUof/DFTlxYncYrhVYWOZPDBNeXWcmzRZIBrZgkN4pcqZFMe
+         dLalv07vlVj9NnDABfRFkWQ0+ajhTr9w4ZVWsHvTb0KKocNGBt57FE+8loG7ynAS8o8h
+         F32Lpk6zBhLoJkqrLjr0Jt9aQeEasQwzPVXR/vgH0ER7OBgk0Ygnc2cNzHbhVYcT4gAB
+         EowLxNTpNb7hEpU8x7WwRvvrBNWkQH+238EwmtzTjXCB2cZa+ufn5PQstdw49/n9Nhno
+         VGExzIQqtbqlQiPE/dT1GgZ8zLbN6blye3OXuQXhavA2ow/U5FyXHr2vJE/pS90Fl7Rn
+         C6kg==
+X-Forwarded-Encrypted: i=1; AL+hErGolarI/BgZANe7Wh791MPot20sRjNezEP1GFlWpwBiJ0MuGPxMk0UPEMLPeYMxjb8jLO4lHy3X84C4@vger.kernel.org
+X-Gm-Message-State: AB4q+uEq5lj5nOixi/uNv8lDjWMFN92G1rtnvnZeLRz4e0RlFkh9p6Nw
+	s5h8KitqCS7Ct3r1BsCEcjSg1lD6FYZG/xo1umjwrWk+J985bqe9FBSqM/wttyzWvQ==
+X-Gm-Gg: AZFdTZfTRM4iFTC39iL+M8e3lj1fL2ZBF5MKhc86gyBGSevSNeQ5/NossTnjvWrXyyS
+	tgIGlhd1DbBS3RxeeIppNXsDX0bzA96hqUWg/gu8enihteeb1JFu7nqzzzY6tpm89nXAb9pEEmM
+	H0MMoZIEjkV4RdSPxFtxRpWPK8pUgXiM/oF6SpDISwUrcqYmhfZNs9HlkVR0SU01rW7qlwruZPI
+	/3RYD1uM1iIHYSmdk+3efiXW4ftokD/yUO4tXfk1ZRbUngpogFVcmzhD66jBECgDrcUBLbY+tfw
+	8JqG8yyJj/9vb6an/td1HFgKwv/VbYTawY9z5oUHaCkCVqtxa+sRvzZwc5gTfgMzjdGOTb1QxsA
+	oXUSfwkWlRrt/5thgpxhHTO7yrpzaUQpMRQeKAn/oLFVDvsX18FGcjncZ8lpfLEuRqLuOOdcDjO
+	lYvrTIVGZ7U/e9ATRvatMhwnw9hsxY1doKP5Wp4bSG2TQtUyNG1OcKbI6ATgrm/3k+nZGEQNAnX
+	yLxD4/IBwbmsJoz+LRWuhUw/WJCvE5XCJXmXiEMV6TQpbRtHwwpJO32sx4puoiQwowwWeuzCGU+
+	7U0u0Lrjtlgx6Gw1niZByBuOYP2GDvDBK8Tg+WeDiToaZ57j2tlMmZ4bhiRPmIyw+LvgWGErYiw
+	+UocuPd6/74+zB4hI0IcAIJyoaIxlaiFk4tn3R/wFVxcBIt5x1HPv/pN+KvARAbRi3UL2YJATbB
+	rnKQc86YfKtMjzRReEkWFPQIJKkorberzoiLDHtCyEasKhMvBzV30dB2uZCFQ4eKS8cmS8dvJ3b
+	76lPOF3q+C9saBRMfmjYY1P/jREQhDGc4jmsV36HcHFFVLRSWBiS//xXKiy2hbuZrodmvkG/jHE
+	LKE+guv+oHJ5QH+TK4yOpKV61g2sSv0=
+X-Received: by 2002:a05:6402:4287:b0:6c8:7d56:a0dd with SMTP id 4fb4d7f45d1cf-6d2ff8cab24mr1820622a12.19.1797966235533;
+        Tue, 22 Dec 2026 11:03:55 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2b6931892sm966197a12.12.2026.12.22.11.03.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 11:03:55 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jacek Anaszewski <jacek.anaszewski@gmail.com>,
+	linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] dt-bindings: leds: Allow the mac80211 assoc, radio and tpt triggers
+Date: Tue, 22 Dec 2026 20:03:52 +0100
+Message-ID: <20261222190352.3196531-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,127 +105,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- p.zabel@pengutronix.de, andersson@kernel.org, konradybcio@kernel.org,
- abelvesa@kernel.org, arnd@arndb.de, gregkh@linuxfoundation.org,
- daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
- lorenzo.bianconi@oss.qualcomm.com, fabrice.gasnier@foss.st.com,
- alexandre.torgue@foss.st.com, marex@nabladev.com,
- changhuang.liang@starfivetech.com, linux-clk@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261209141839.1235590-1-elder@riscstar.com>
- <20261209141839.1235590-4-elder@riscstar.com>
- <CAMuHMdX0DyAONBXUL1id6cLa59k7=hNi-eWZTAAPtjzsKq9KZg@mail.gmail.com>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <CAMuHMdX0DyAONBXUL1id6cLa59k7=hNi-eWZTAAPtjzsKq9KZg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/15/26 11:53 AM, Geert Uytterhoeven wrote:
-> Hi Alex,
-> 
-> On Wed, 9 Dec 2026 at 15:18, Alex Elder <elder@riscstar.com> wrote:
->> Define a new platform driver that manages clocks implemented by the
->> Toshiba TC9564 SoC.  There are 21 gate clocks that can be enabled
->> and disabled, but currently only the clocks that are (or will soon be)
->> used are defined to be controllable.  The I2C and PCIE clocks marked
->> as CRITICAL to prevent their state from ever changing.
->>
->> Two registers in an MMIO region manage the state of the clocks.  The
->> region is provided via a BAR on one of the PCI functions embedded in
->> the TC9564 SoC.
->>
->> This driver creates an auxiliary device responsible for managing the
->> reset controller implemented within the SoC.  Definitions found in
->> <linux/soc/qcom/tc9563.h> specify the interface between this driver
->> and the reset auxiliary driver.
->>
->> Co-developed-by: Daniel Thompson <daniel@riscstar.com>
->> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
->> Signed-off-by: Alex Elder <elder@riscstar.com>
-> 
-> Thanks for your patch!
-> 
->> --- a/drivers/clk/Kconfig
->> +++ b/drivers/clk/Kconfig
->> @@ -186,6 +186,16 @@ config COMMON_CLK_CDCE706
->>          help
->>            This driver supports TI CDCE706 programmable 3-PLL clock synthesizer.
->>
->> +config COMMON_CLK_TC9564
->> +       tristate "Toshiba TC9564 clock support"
->> +       select AUXILIARY_BUS
->> +       imply RESET_TC9564
->> +       help
->> +         This enables support for the clock controller embedded in the
->> +         Toshiba TC9564 SoC.  It is also required to support the embedded
->> +         reset device, which is represented as an auxiliary device created
->> +         by the clock controller driver.
->> +
->>   config COMMON_CLK_TPS68470
->>          tristate "Clock Driver for TI TPS68470 PMIC"
->>          depends on I2C
-> 
->> --- a/drivers/misc/Kconfig
->> +++ b/drivers/misc/Kconfig
->> @@ -574,6 +574,7 @@ config TC9564_PCI
->>          tristate "Toshiba TC9564 PCI function support"
->>          depends on PCI_DYNAMIC_OF_NODES
->>          depends on PCI_QUIRKS
->> +       imply COMMON_CLK_TC9564
-> 
-> This conflicts with commit 50116671ec4397e3 ("irqchip: Introduce
-> TC9564 SoC MSIGEN support") in irqchip/irq/drivers, which already added
-> "imply TC9564_MSIGEN".
+mac80211 registers an assoc, a radio and a tpt trigger for each PHY next
+to rx and tx, but the binding accepts only the last two. dtbs_check
+rejects phy0tpt and phy1tpt on the ALFA Network AP120C-AC, phy0tpt on
+the Check Point L-50 and phy0assoc on the BeagleBone Blue.
 
-Yes, that's bound to be a problem because several drivers
-are going to use "imply" in this way.
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+dtbs_check on these three boards reports the triggers four times without
+this patch and not at all with it.
 
-> 
->>          default m
->>          help
->>            This enables support for two PCI functions implemented by the
-> 
-> Surely all these TC9564 Kconfig symbols (TC9564_MSIGEN, TC9564_PCI,
-> COMMON_CLK_TC9564, RESET_TC9564, ...) should depend on some common
-> gatekeeper symbol, so people who configure a kernel without TC9564
-> support aren't faced with a bunch of question about it?
+I used Claude (Anthropic) to help write these patches.
 
-Yes, that's really the intention, and TC9564_PCI is meant to
-be that gatekeeper symbol.  Others are meant to be buildable
-separately, but they're only supposed to be enabled normally
-when TC9564_PCI is enabled (via imply).
+ Documentation/devicetree/bindings/leds/common.yaml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> Perhaps TC9564_PCI can be that gatekeeper?
-> As that symbol already implies the other symbols, perhaps the other
-> symbols can just be made visible depending on COMPILE_TEST?
+diff --git a/Documentation/devicetree/bindings/leds/common.yaml b/Documentation/devicetree/bindings/leds/common.yaml
+index 2502e6f221f85..0234af45f86eb 100644
+--- a/Documentation/devicetree/bindings/leds/common.yaml
++++ b/Documentation/devicetree/bindings/leds/common.yaml
+@@ -146,8 +146,8 @@ properties:
+       - pattern: "^hci[0-9]+-power$"
+         # LED is triggered by SD/MMC activity
+       - pattern: "^mmc[0-9]+$"
+-        # LED is triggered by WLAN activity
+-      - pattern: "^phy[0-9]+(rx|tx)$"
++        # LED is triggered by WLAN activity, association or radio state
++      - pattern: "^phy[0-9]+(assoc|radio|rx|tpt|tx)$"
+ 
+   led-pattern:
+     description: |
 
-Yes, that's exactly what we were aiming for.
-
-What I can do is just *not* update drivers/misc/Kconfig in
-these series, and after everything is accepted, send a
-patch to add all the "imply" lines to TC9564_PCI at once.
-Sort of like devicetree changes.
-
-Is there a better way to handle this that I'm just not
-thinking of?  If not I'll just do what I describe in the
-previous paragraph.
-
-Thanks a lot.
-
-					-Alex
-
-> 
-> Thanks!
-> 
-> Gr{oetje,eeting}s,
-> 
->                          Geert
-> 
+base-commit: 811324a0480318c72c662f66b2f895998ded4be7
+-- 
+2.53.0
 
