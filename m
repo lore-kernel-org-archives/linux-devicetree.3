@@ -1,80 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797941221;
-	b=4WKbPoayPhK6LMkVxaS4XMBIyLoIQ0uGZI4cYCEok3Y4ZGcV/H5SH/296kDpc1a8BVqN
-	 tbFr+xC/LU2l16cBhT/ch6LicMemhwuzgZcH1RI5KiBPgc52MTkqud80QshtTYGSeL93O
-	 AgmJ4G5BVTOZT0FyWpmsVnx3ZhEF3o3Nk+JhbrCqBwxpd0HyN8aX4NNed1HdRmunHQ/wB
-	 Qg7qkpcnehWsi+hEX3aJB2ZwnlD4G+rHB5MKnOHotKyC8chdAq3EX2U8vRrXFUTvzzMSu
-	 R2na3/RUzo7AEVdrhZeQ/5MUzfkRzeBFPyD/UJ9gBH5Hs4pk4e6B5eveDFhvw88iUjA==
+	t=1797941256;
+	b=MxcDaGaOEPhbnzm071oCiFCXQHsBc2bL7TKRPllNW6PzYIthuGW3sBfjYST2rU4AZSWb
+	 YBYrtJDmF11albKuve770cHMvDzwNVLGDHdJMoi8E8hs7wTihRVxIBcgaS+utjzi47EZl
+	 9KAHraGeTM1ILj/Gvb1UjlCbC4lcobBLu0aXFRlvwcqnj7jxgHKuGGFRAIp9PiCtzpiEJ
+	 BsEGP6OFpztJ8WQBHo9gCYmSdcz7EMeocJLTxd/FCLlHEghSpaooIJG6rL9ZwtZtV6xo7
+	 tcBG8JBUpPHe8qLeXAbMXHxswlHUQhPO+z/jz22A27up7widNQT3vd3h2c7RYlwzM0A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797941221;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=BFasf3bqcXIAlOKeVnTNJyotxZTTLn+kubhXQvSFTMs=;
-	b=EHmH32TRVZVj1jrZjvEEbUoZ+sGerbvN+Qfyhy/93yLOS9HDyWPebwtkZPOgtJF8g6XS
-	 7HDFdA8TjFD01qfQ6T9bUXmxE8q+kPdnpgQOHrgmypBd9jIlizuN6s0Rpz1WXXb+OCgaf
-	 mSSOktz9MBvQ9R8i2pIjlukWWtGWCxwTPh/YSqPapzLNzQSwYvCKjD57GFzcEOxb71rv5
-	 rJH/NgZT6qOZT9QJFYEH1ClNAABUPH4s/0PgSB6ImJiI7nXffJx/pgMdZL5girzzerB4S
-	 XzCp2Dv0P3Yi5FXEq3gb3nncJtIAn7wXPvIYMryBVptD5iC/mbgWOOD02Oy6hQIiw6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797941256;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=b8+cxq42VPQ5lR98upwF2fdOnDcY2TqU4ZPH+757lvo=;
+	b=qz/gTSc+Woi2s2IGiMfS9xPsBIGky8s1fq+SfA0hxgIxQyEdpOXg2lm9kPsG+YOcGG3A
+	 33oMDyJK7nU2dYnx1yMYHyIINrOBhhqQGtsNjtJI+Vz9TTw3ZeOp9w8JuOlu+PxVz9jbl
+	 QLfpe6A47DUJ52w6LV+r33yUVXMVu9fZo1eS17cm8aK6mQ+BPySWx07ckG7qlY7Tca+S6
+	 g8jz9dVcfdalYtGbQRg1g9L6hTJEJdJA+ykYilf8VzkYxVC7t/pJZ3b1FQLj6wrw2JGri
+	 Eq04d9YQXRQbL1e8GqvFF0mJ7JlEo/LflW7zXKcVUNkNli23cjFRywavfnH+YM1Yt5w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6ZiAeeo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2251D606A31A;
-	Tue, 22 Dec 2026 12:07:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6ZiAeeo
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797941220;
-	b=x1f7sc2kSYkLXgK31uuWC2rv64OdqpWpK1IOjUED6s0fGRrEUE7BL9oM4+1+4Cxp6fBl
-	 JXK+C9jOl/6exd0pDGy0suVeQcji0z2stoImgv3E7gGVmW6OB90fqgoYjGuKWM7pkGHu0
-	 eL5yn0janCv54fld1T6MjY0uc9aohrendZddODQaqLFnswi5RmmrQGo7TFbmXvSMbaoNv
-	 jOZ4LAXKpGcrWXeuxn49LRnDCD9n1zlXNH5h702GDUNouIRic93ZoP58raxu2qFP5HBOU
-	 8djCtlD0rndtnDWWqr2gQDbrmnBkzejgbmov4vM5IshLUraihkDiaHFSuZgfhlwLFgQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797941220;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=BFasf3bqcXIAlOKeVnTNJyotxZTTLn+kubhXQvSFTMs=;
-	b=zlw91RImIsNXpKlWP35ibKL7tZ8DD/QSE2t+MdSwLGpOpVVWjocCU69gzBTDV8HmyxBb
-	 SSAj0ld2b+sP/9VvT7WpIuqgt37PYvOfBwJkO0vtPLZwqRODnvYPvUXoQt1/g/rEeryFn
-	 RMb7FDOsIMCBMFkC1TcI8ZBFRfVXIM7x849s+qerNc//LaE6EsNboUSjptGbDQj+F5q7X
-	 TIFSsyshYg+DNdhBJg0/txeyukruHYhNLUlwV7QyQEUYjS0zNqP4UAVoWA9iPiOoa/Rmv
-	 M/Q0RP7yJidMwr0O0vwU8qVp/xQJqA5d1mzwEyHChxYKM0dJXX8JD0CRFauOO/omkmw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZDc02ifs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 38C291F000D9;
-	Tue, 22 Dec 2026 12:07:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797941220;
-	bh=BFasf3bqcXIAlOKeVnTNJyotxZTTLn+kubhXQvSFTMs=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=H6ZiAeeoZv5EqEBci45kkaxTJ31tv0I6VGlTUOmu338Xv+xBdjLlMZPiMm0/ixlxU
-	 EnaiNKbCNwXKju4y2tQUmYjrczvyWFAQT/OIm+ENSaHLhdIlcaSJiUKihHKQfbLBYt
-	 s4/uNNZuE1MzlNsd6cc3qsaWWZRMpZDEA//liYeBDjy5VBz4MYn/PScsbwnNjKfxMU
-	 fr9tL+4lDmrCIv3EuhWF9MCJReClFzVQiQvGrN/Kq2xooFcEbiEeOSsmqb3LEld+ab
-	 1NiPROxh9I2uCfx4PKpYpMrU1mogOs0UO0p3E+Z0nlIMfZwKUcOCT1jXG9qtt0xyvP
-	 c+RVMd6DiCWrA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A911556773;
-	Tue, 22 Dec 2026 12:06:59 +0000 (UTC)
-From: Anuj Tripathi via B4 Relay <devnull+anuj.tripathi.oss.qualcomm.com@kernel.org>
-Subject: [PATCH 0/2] arm64: dts: qcom: mahua/kalambo: Update tsens thermal
- zones
-Date: Tue, 22 Dec 2026 17:36:54 +0530
-Message-Id: <20261222-mahua_kalambo_dt_changes-v1-0-021a4fa31b3b@oss.qualcomm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94722606A336
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 12:07:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94722606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZDc02ifs
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4efa7b71a17so554912f8f.2
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 04:07:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797941254; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YJC2Hl0mTHEO7hMTB61CMx8QjkvRCJuY7T+AjxHbGZMXjKIkGIpFm+cOe3ytxxG97w
+         58tRpd2LSn4HN9qU/PTW6c3+4UhcbdiXfA27vkxnjluA6jvb7EWNq4jnFGiVLfuvfwo+
+         XR7V+RM8aRvE+0l+RiNb1sE3UaV2zWHLo126Jn8ioRoOJknIsfub4758IFp0PkYghWmP
+         vQ2FHGi59rwKYz9ae94hw3Y9rjmidCCeKEiL7nWet+DL8u3a1H9fr/3Q14rhku06xJuE
+         HJUqfOVOmvmxnjTc54SxgwT0liUEOKqGJHrEMXHWzMwtiRixfk45Ax1MS1xcDGZ/gd5+
+         jhwg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=b8+cxq42VPQ5lR98upwF2fdOnDcY2TqU4ZPH+757lvo=;
+        fh=nRAjsPsTcacCu2TgAj/jpbQXPXPEgEOoQ7vgsfIUgpI=;
+        b=ckr+f7MUaHPIJQC2B4BBIsZK4unVENpnky0Rt2bFXlvX5OSziG0j6bKdEoIznp4dNj
+         4S9yX6y0KwvKCGct+jZXqBMqSWt3fbAn6+l74WWYzzmSte0USdzRj3XI4UAtDJj1963/
+         sfBARoPuMxZvOxm4O/vcBRj3Z1m2JQDJW1H+wWHhro6FpiD+ATIHSl02pVRQyMAlYCNT
+         TSONUyHuNrV6t0aQhSKymo3k5we1lVgI+O5jfE+Ibu8+kpou34y4T0tdlcEacAmXT5N3
+         9xy6yzBY8F6seLeBAQgeqJk/ymDNKPYw8R2ZKsEbNqBCTiz2DaYkYhSCSGxe0JBWBSrs
+         PgnA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797941254; x=1798546054; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=b8+cxq42VPQ5lR98upwF2fdOnDcY2TqU4ZPH+757lvo=;
+        b=ZDc02ifs3MxuqIVhyKC0/hO+jKXchueS3DYoymphoR8nyZ6Bi3F/7kE3+tP11Wbvdk
+         FVd+tSsXDcBEoO1QkL5/DbKRJuW5hASVgyG7W2gZsxhVrHNg+I1eUZlm8q9h+O/f9yQh
+         vLs5lwOoynYOcefKJEkyBM1/2lek9AapsGfv/Nn3OdeaaczT556bzPzwR7g55Adu/NJQ
+         T2RNElWae4WYWgtNYi+X6VhDyUgLbKUCXpqZxXv2oghox330FAB+Kgdji9pm9iY0DQAS
+         qju33AFSvVZRfJTFsQ5jbsCZIKQUG78btnEfR+5+O9oZ9E7guO/pWCxLUnLtgjU6YbJo
+         aAvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797941254; x=1798546054;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=b8+cxq42VPQ5lR98upwF2fdOnDcY2TqU4ZPH+757lvo=;
+        b=bEIFADZO++gzGoJPM0rURAEzLH7OUciLTpxgJSW/9m6Onbo+Ikaqmqns0LwB4WewhU
+         H1cksycrr14QmxtyPOdED3YITS+y0tMIQd7Q/CIdftA9DT701MQuIh4W0t4dmDmhkXRe
+         aaOQrZ4P6oh5jvRUJdL78vJbIc454FpxMLh7ZO8hkD7X3AjeJ4/nxE6FevhkpzhB9w0x
+         mlghuxUfsqS30lItl4cTBgTwpdwoKfV9lH/g921aUSpwgXplzBXfNWJE9Vnj2cT7qfoz
+         Bs10e4Ux077KNADBP0aKgTXf+ourUWWm2h+F0m+NWjhra9TCb3G97CwiiiYyPJJ3rXHu
+         Ab+w==
+X-Forwarded-Encrypted: i=1; AL+hErFoKD2+7yGO5kriBaDFFn4uoIebmyYKBp1WNZVYMHKuJRU5TrmZueN/nTHdRofDpHDj6n43YB6tJygl@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQ7nmwKhpkLHE2b5FhKI2WBVekndd8ttXj7QqMeRs0EGjIDotC
+	YgzjjjydtRUiB5rtqy7L4yqbZPWOZs/oLX0zLqw7Mf3XM2CRz/GLjb7t6WW8FfB9oO9nf7a6FLL
+	ISjxSh6kKo80Q7pa12pkmtvRot2/qfOs=
+X-Gm-Gg: AZFdTZdEevIXi2n/lMQnH9VyrCxFGgKbraralQK056fB06TEFCBrsk4ybryLWQHFBxA
+	+qTqKt4vc98GQD/0BcwgRnRmFP+7IrQvbCK46jnQuGsF7PZdD3KyPLdwNgIfHjFUzkf4JsMpia6
+	SNjmyKvVGBaOVSQny/UIulL1IcxflRxcuxD3ZUQrc5HOz1QDHbBw8tI4I6feeI1IiqUSsz5CJHv
+	JRJTfd5NTQg5GMOSQW9G0qnChmE0JfonzZ2zoAEEQNcZsGqGzTeGHYmGkP43fs5TAMlblBpQ5et
+	rvArqEXbslQXZtWtH2+cQOIJgbz4vzSfY5krJ52PKruhcS63snwMMVPMfJbTiGVyGs0jwW7wzNy
+	EWMuyGVjaV97ou5ZzMGl73BIhw/iLmLAlPA2wciA/MQpZzTbdPiKgsuQdvJbqaFPuSB6L5uJtSi
+	T4rJUaG4uCu4+v3K++hUlDB4P4SFfJyalWbA3iAqfedZzT3KAmabCODEQ7J/k/CjjfkAwnweyRJ
+	JZLd29cNg==
+X-Received: by 2002:a5d:6f0d:0:b0:4ef:8e1d:4cec with SMTP id
+ ffacd0b85a97d-4f00e1d9389mr2699166f8f.54.1797941253812; Tue, 22 Dec 2026
+ 04:07:33 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,59 +106,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAN5nKmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyMj3dzEjNLE+OzEnMTcpPz4lJJ4iLJi3VQDM1NLMxNL48S0FCWg9oK
- i1LTMCrDR0bG1tQBONy1aagAAAA==
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, anuj.tripathi@oss.qualcomm.com, 
- manaf.pallikunhi@oss.qualcomm.com, gaurav.kohli@oss.qualcomm.com
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797941218; l=1268;
- i=anuj.tripathi@oss.qualcomm.com; s=20261222; h=from:subject:message-id;
- bh=DAlkqVHOQ5iq60sX1Obt1FwCTfdCYYLV5v0TvDdZb0s=;
- b=Ht1Twjb0F8rtOD0fGbC/64NgWLGlDBIQo9folP+oxtrgY5Ls6tAUerQPM3HNi7Kgx/oCKI5E7
- pdBurswsIC6DgJZZ78/1Zrf7t65vB6JTPNNyaV+mOKvTnGvAylcE8gB
-X-Developer-Key: i=anuj.tripathi@oss.qualcomm.com; a=ed25519;
- pk=1JuZ92kX+aAIZW1F95wqhbVN5B1IIE+XmkGFlma26bw=
-X-Endpoint-Received: by B4 Relay for
- anuj.tripathi@oss.qualcomm.com/20261222 with auth_id=1961
-X-Original-From: Anuj Tripathi <anuj.tripathi@oss.qualcomm.com>
-Reply-To: anuj.tripathi@oss.qualcomm.com
+References: <20261216-divo-ssgrlpcsrc-2954-cru-v1-0-c86c73762e16@renesas.com> <20261216-divo-ssgrlpcsrc-2954-cru-v1-3-c86c73762e16@renesas.com>
+In-Reply-To: <20261216-divo-ssgrlpcsrc-2954-cru-v1-3-c86c73762e16@renesas.com>
+From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
+Date: Tue, 22 Dec 2026 12:07:07 +0000
+X-Gm-Features: Aa3M54rnEZiTiIPeCjf434EA48NmQrUJY2PwZgibMMOFzP9JRfkR5vO4SM7fmlw
+Message-ID: <CA+V-a8vNEL1RoJ6FivRrxo2hgdciqET+mAQeeiB60KuLdbuY2w@mail.gmail.com>
+Subject: Re: [PATCH 3/7] media: dt-bindings: renesas,rzg2l-cru: Document
+ Renesas RZ/G3L CRU block
+To: Diogo Ivo <diogo.ivo.sx@renesas.com>, Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Magnus Damm <magnus.damm@gmail.com>, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, linux-renesas-soc@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-media@vger.kernel.org, 
+	devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This series fixes the thermal zone description for Mahua and its
-derivative Kalambo.
+Hi Diogo,
 
-The first patch adds GPU cooling bindings to the Mahua-specific GPUSS
-thermal zones, which were never wired up for GPU throttling.
+On Wed, Dec 16, 2026 at 11:43=E2=80=AFAM Diogo Ivo <diogo.ivo.sx@renesas.co=
+m> wrote:
+>
+> Document the CRU IP found in Renesas RZ/G3L SoC.
+>
+> The CRU block found on the Renesas RZ/G3L is compatible with the one foun=
+d
+> on the RZ/G3E.
+>
+> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+> ---
+>  Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml | 3 +++
+>  1 file changed, 3 insertions(+)
+>
+> diff --git a/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.ya=
+ml b/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml
+> index 47e18690fa57..8ad70cceb261 100644
+> --- a/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml
+> +++ b/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml
+> @@ -24,6 +24,9 @@ properties:
+>                - renesas,r9a07g044-cru       # RZ/G2{L,LC}
+>                - renesas,r9a07g054-cru       # RZ/V2L
+>            - const: renesas,rzg2l-cru
+> +      - items:
+> +          - const: renesas,r9a08g046-cru    # RZ/G3L
+> +          - const: renesas,r9a09g047-cru
+On the G3L there is an extra bit CRUm_ICnDTVP[420UVIS] which is not
+present in G3E. This is fine as long as that is handled appropriately.
 
-The second patch drops the thermal sensors and thermal zones that are
-inherited from Glymur and Mahua but are not present on Kalambo. To make
-this possible, labels are added to the affected thermal zone nodes in
-the Glymur and Mahua DTSI files so Kalambo can delete them. It also moves
-the remaining GPUSS thermal zones to their Kalambo sensor channels.
+Reviewed-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-Signed-off-by: Anuj Tripathi <anuj.tripathi@oss.qualcomm.com>
----
-Anuj Tripathi (2):
-      arm64: dts: qcom: mahua: Fix GPUSS 2-4 thermal zones
-      arm64: dts: qcom: kalambo: Drop absent thermal zones
-
- arch/arm64/boot/dts/qcom/glymur.dtsi  | 42 ++++++++++++++---------------
- arch/arm64/boot/dts/qcom/kalambo.dtsi | 41 ++++++++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/mahua.dtsi   | 51 ++++++++++++++++++++++++++---------
- 3 files changed, 101 insertions(+), 33 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261222-mahua_kalambo_dt_changes-e06596493afd
-
-Best regards,
--- 
-Anuj Tripathi <anuj.tripathi@oss.qualcomm.com>
+Cheers,
+Prabhakar
 
 
+>        - const: renesas,r9a09g047-cru        # RZ/G3E
+>
+>    reg:
+>
+> --
+> 2.56.1
+>
+>
