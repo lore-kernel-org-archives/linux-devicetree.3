@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797941221;
-	b=b1i8de74ErM1kpBJzfQc0gkqbEavhAYjofuqDDgHBlZhQUPvClbomiQZz42UJBDwK2ai
-	 RWBrRSpyZ7iHKZTI9/7qKk0VC4Z0DPu+NPw/rcF6WkNSGyhRIFNtqeJh926ZF96i0mI5e
-	 fAgSoVx2jFMN01SIHVPiAJKnR3NTCgCjmMcFzGeq+vdiY2sndTBG4/zeHB/RWXCWSX0j0
-	 t81LZRdb9rdpqme/xvWu3cyC4kGFV2q9y6EpfQF0bh4f8z88WxGrUnC7eBomVO7YC0lBQ
-	 v/VJ9tiRIWu4DsJE7flNfkxMhaFqe6HK1t6jqPfiG9RSxF/MhQYkP4tUlXRBi4tUz8Q==
+	b=nEyjHSyiC1GaJRHILAl9GwIvuP7I+zOa4+/RGwYDeW71nf6i3JLAbdHLjpKf+1HsFrXt
+	 E0Z+3tEic59A8HwtbdZehH4+CUxUYHGfvUUAUzfogE35k2Y2VJ5IQ3fwnoYVESErP3KE3
+	 ezCGPsKAMRYi0Vj6QNwEo/LiGj2i7qdiOZrebQTYBQD0hEJuZnddjgLaxlyMC5nNrRh1j
+	 C1PDO3pTyonVU4/HYp0su6ooCsEbVXNmZqEgdbiRYbd9gNWZy/CVqZT9UcCY6aiVbpIS4
+	 Kv7vzNp71mMgZur0V07CtzBqPWESCWTK9RFXvfeaGonZ0OOMhcjXv2hiV8DVEgljnoA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797941221;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=g0N8G8L/+xgW+SMC4ZG38QxoZsbZBNfwVBtjV1GJVns=;
-	b=fd77juTzRGnwIt/8YSARTAwwtypUKnaEvorKIAwzVLCf29c0NzvRgI64SCB8e37N5jmC
-	 rcKP9Lzu7c2s+jJk9iaOWHJk3m6E7MtI9+64LgRpvjUI3DJnGU9zsMIgZyuLHfv7SDUl6
-	 Lnt8BAihz9Kf5p+eRaUwpbPmCn6dGd/jrqh6MeC3JkEO6sGpRRcswxyw/YNXf0cWqTEU/
-	 tRE3vgK/xSNzx3MdPq8YyK2mN8NoSENdy/STvNKivHOKEZJsE9frvglVVscbXPr1Y2FXQ
-	 eTsM/my/djqXxkVR328kll1vFKhkjeYwCUPLhnGoXJI2U0D/ESZ01EdCRO+n9HBgbew==
+	bh=/nrODpxQaeIBpm/f26ULbm25j1unD7tyWjSxUObwCL8=;
+	b=joP+hn63e6EVqSds/pAU7RE5JfUIC/nMWnMDB8W2ruKmwX69pZjdJj+Pw2G/NwZZ0VPW
+	 +1fpI/B3VQhZjeJX4cLwe/DapmQzfUOE4N8UV83p39DLqETXpNaQdI6kcYhkuAcGN1cxK
+	 zbvPObc62EGV+TL9GbC2WIhLZrxcycnHsMhaZXFQFbH3st+V0ShIyRDU9IrvbkRbvTpa5
+	 o8+nZUqY1cP2RB1K9ftqvn25O9HlEU/QGrPMEJvRbd0eXf3DC8TetVgAHoPOfNJZEOIbT
+	 VFZEHDgNCFOeOroQzWa1hDDheK4tSdlpLM8CLQfAtIgbqcKLC6cBgJO1DPTEIKvsjJA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MfaAcMTv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dW0Vzaut;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8502E606A33A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8552606A33E;
 	Tue, 22 Dec 2026 12:07:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MfaAcMTv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dW0Vzaut
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797941221;
-	b=eDpxTwO8gJGuf1TrlRxbUnT12qFFxFplNOc0rhgQh2RRHlv7sDmJTbzhfpRNOp5+m6EA
-	 zwNMmBTqI489po42ZVe1QJAt5pRPjbC3SGan9Myl4dO/30rQ++VreyztRZyFcinHdjU3q
-	 pZ4KA8ShgE2YHESg/dGwOMXFue33/oLk/dkjY/6BUYcgjPBeBrd4y3a6Ol5nR/+GKe6Hf
-	 b/9GWwFxoODsrPqpFLmwM3o2lP5cxtLnBAwwkEC7mRILRDJ1cuWUET+VmxKZLhQVsvTrb
-	 Vu29rISCP3sFndIy074BChZhb6KY2RvgRUVA03TF+EynpHlkY9jI7/iyIIYFfv6TZcw==
+	b=LW8LZcjoXAQR/4X20AGJ9l36LSsAVN/3ok64PrbFe/RkFfQrj2BCjPE126ZRkMdaUQVq
+	 qdGjUWuYoevgz1atE58+TNfjem2uqDxLScTNPkdwy+6+lW4RCAsu6ZI0dK79VHsYbTYAD
+	 wWxZF54U4iDCsvc/RTnGk0ZwwdmI2EZp7mFKYGzNPcAM5QJA/tf4ERzHjSeyUkSiEbCU2
+	 dBMpOAXfZINlMer2hgzLc/FTC6B1NI2ePkZ1e3JQiB+TEDV0q/6Y6LcrnSxUpL24Q7R0b
+	 sdDuSlC4P6+Ensp6D9i5Whh4ItQYefy8IuVygLYqjLHVCOxFo+Qd/WKPAELgmxS6wXg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797941221;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=g0N8G8L/+xgW+SMC4ZG38QxoZsbZBNfwVBtjV1GJVns=;
-	b=e81ZJlIMA4WIg+Hz47g69i7zMTIiN68wExrsaJ+3EtNJ0/k+JPYH2VLiSxgAXYkYIJzt
-	 jG6jaVMWr/mXDGk0lvtW9fr0O5yWYVPv6x6TuSbTNxI+G9IxNULWapDAu5B//QjIWEYCu
-	 hjkk3nSmPLCQWqtbwxKEUkzT+zGT+CDFKu6G/V7M6+CQljnBzU+zhVe6CUhn1W7IzJM+Z
-	 CXhT6G4gurbENVQFN031virsljxAxr3a9r5cWWQG1UoDxqv7K4JCDHt9ZHTntESm2L514
-	 tAjXnk7nCGc2AOKv7iWGJdvxKUxNHCtTXKsdadAWfw4vf6muobz5HufDwwdJ+6i2GOA==
+	bh=/nrODpxQaeIBpm/f26ULbm25j1unD7tyWjSxUObwCL8=;
+	b=BQ9nlEo0chJKDtXsU8/4RsI7Bxuxzx8pzIpowrAJd5y2/u/zuq6Bpm2qTplNCsh7MR/x
+	 S+fNjgHdn9LhFVF8TP5Ae79mRm4AFhBxvTxwINq1yxfQWKuB/eeT3a4Mxz1EI9oYuK6Jo
+	 v7eK4GuDh1OXWN2cxgxfZLx3ZsvZsn5EBWN5kZG8s4Ekxt5C69ts+04+dEb/fL3ZH05yD
+	 fYgtMAXABgk+58EFv2/MmntZcFSXzKsznv6pC1kN3y59T60GN8wpVmNGHRq9Tqb5uL8Ja
+	 jr3lmIxNtJOc3c+S+C9tCLY3KwwM4cBFI5S7mOGPus3mMk4PUmT91HT8yTvTTcp3jrw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A9FB41F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id 6D3FC1F000DA;
 	Tue, 22 Dec 2026 12:07:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797941221;
-	bh=g0N8G8L/+xgW+SMC4ZG38QxoZsbZBNfwVBtjV1GJVns=;
+	bh=/nrODpxQaeIBpm/f26ULbm25j1unD7tyWjSxUObwCL8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MfaAcMTvp78p+WhC7VS3a+sVM6KXwiuRLWPeiyJ7iy5Ws8hpYxU7i69wMRX2McIgW
-	 NLJhwK2gFq8sUh9cCVgCsFmYTCwDOB9u5au2Y479dqBYdPzRbHE/y83TE4MbBg1/hV
-	 /QDkJ+9wE8XjPOkALUGAZWsbW4K2x0WOTeQ6qLNUxhftKr7s+76+S3ko+0qMXbyXE8
-	 hJ7jvYqqCzFNqoKFyeQgfUjArfgJLhokNFdpLG+beqNQCfh9mEjXNgegorgfyQMqC8
-	 tcOfg4/RFfEvNw8pMA4/aYJd2AGdJQQfM4AI7MsCW90EuI9basVhW5/0BxzJw7eslH
-	 VU7wyEhNda4sw==
+	b=dW0VzautCaxaAvyIz4Be+B1JJ+UEnCq6nPkn+VNKfjHXTCTJScvxsAUp+6CYuP2Ne
+	 O9OGsb5pFqICZ9xW7ta9qvu2rl+QiixiWPBGCkLcysZ3xx5Jqt6l6V8LRTD/5m9bZF
+	 l4gP6pjwxHQBPTTC0a/JcD/nW/yZxo2sJ9Eucr81YyEbk6VMmaTp72dl21/VWpxL2F
+	 Uu5ioLjqM2auA6ihGnygq0A0GNiiGOuExyixqEqFZd8TRTzczAzceBAdt4CWFjqABH
+	 g38g7w4ZfwrWbyxrZyn/rQltf5KnM+96yRy8p/JVcBql1aErbEVxvsj8W8fV2NBaOG
+	 DAKglmb5GDWuw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3612956777;
-	Tue, 22 Dec 2026 12:07:00 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EB5335676E;
+	Tue, 22 Dec 2026 12:06:59 +0000 (UTC)
 From: Anuj Tripathi via B4 Relay <devnull+anuj.tripathi.oss.qualcomm.com@kernel.org>
-Date: Tue, 22 Dec 2026 17:36:56 +0530
-Subject: [PATCH 2/2] arm64: dts: qcom: kalambo: Drop absent thermal zones
+Date: Tue, 22 Dec 2026 17:36:55 +0530
+Subject: [PATCH 1/2] arm64: dts: qcom: mahua: Fix GPUSS 2-4 thermal zones
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-mahua_kalambo_dt_changes-v1-2-021a4fa31b3b@oss.qualcomm.com>
+Message-Id: <20261222-mahua_kalambo_dt_changes-v1-1-021a4fa31b3b@oss.qualcomm.com>
 References: <20261222-mahua_kalambo_dt_changes-v1-0-021a4fa31b3b@oss.qualcomm.com>
 In-Reply-To: <20261222-mahua_kalambo_dt_changes-v1-0-021a4fa31b3b@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -94,11 +94,11 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, anuj.tripathi@oss.qualcomm.com, 
  manaf.pallikunhi@oss.qualcomm.com, gaurav.kohli@oss.qualcomm.com
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797941218; l=7098;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797941218; l=2246;
  i=anuj.tripathi@oss.qualcomm.com; s=20261222; h=from:subject:message-id;
- bh=fmXbscoRc0YzMbCS8ZWeG662wzVkdRKoJxe3bs2BJMc=;
- b=QrKRArDNkI9Yj2Em0rYvNZfQ/EsWS4gcLu+74gnyqpNH2wi7Oz5OUTCbyoH2B75GaaAHKamac
- KjialS+jxd0CQGXlcyAQENKr9+rjHFz8F7nBdEZx/Ks70uufdwO2mMQ
+ bh=V3/1iwrCHq/vFnHT3hivBLqLaqwqc3dGgXLkeQJWArk=;
+ b=333CTl4TUKB/gxS8BBoeIiF2Nj9h6RZR/nllkJGxt3PvR2m2vDVted39N8X4itic98OA5rbqT
+ d19e73Aaz2FA/KYdVhs9xR8SSgXmTUsj/A2tPamVn9HCgyQB6uKe5SA
 X-Developer-Key: i=anuj.tripathi@oss.qualcomm.com; a=ed25519;
  pk=1JuZ92kX+aAIZW1F95wqhbVN5B1IIE+XmkGFlma26bw=
 X-Endpoint-Received: by B4 Relay for
@@ -109,300 +109,99 @@ Content-Transfer-Encoding: 7bit
 
 From: Anuj Tripathi <anuj.tripathi@oss.qualcomm.com>
 
-Kalambo does not have tsens2 and tsens3, so those nodes are deleted
-along with the thermal zone nodes that reference them. The GPU zones
-gpu-2-x and gpuss-2/3/4 added by Mahua are not present either.
+The gpuss-2/3/4 thermal zones are specific to Mahua and are not
+inherited from Glymur, so they were never wired up for GPU throttling.
 
-Also limit tsens5 to the sensors present on Kalambo and move the
-gpuss-0/1 thermal zones to their Kalambo sensor channels.
+Add GPU cooling bindings to these thermal zones, similar to the other
+GPU thermal zones.
 
 Signed-off-by: Anuj Tripathi <anuj.tripathi@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/glymur.dtsi  | 42 +++++++++++++++++------------------
- arch/arm64/boot/dts/qcom/kalambo.dtsi | 41 ++++++++++++++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/mahua.dtsi   |  6 ++---
- 3 files changed, 65 insertions(+), 24 deletions(-)
+ arch/arm64/boot/dts/qcom/mahua.dtsi | 45 +++++++++++++++++++++++++++++--------
+ 1 file changed, 36 insertions(+), 9 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
-index 2e347c7e8f43..6d438ff39f02 100644
---- a/arch/arm64/boot/dts/qcom/glymur.dtsi
-+++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
-@@ -9144,7 +9144,7 @@ video-1-critical {
- 			};
- 		};
- 
--		aoss-2-thermal {
-+		thermal_aoss_2: aoss-2-thermal {
- 			thermal-sensors = <&tsens2 0>;
- 
- 			trips {
-@@ -9156,7 +9156,7 @@ aoss-2-critical {
- 			};
- 		};
- 
--		cpu-1-0-0-thermal {
-+		thermal_cpu_1_0_0: cpu-1-0-0-thermal {
- 			thermal-sensors = <&tsens2 1>;
- 
- 			trips {
-@@ -9168,7 +9168,7 @@ cpu-1-0-0-critical {
- 			};
- 		};
- 
--		cpu-1-0-1-thermal {
-+		thermal_cpu_1_0_1: cpu-1-0-1-thermal {
- 			thermal-sensors = <&tsens2 2>;
- 
- 			trips {
-@@ -9180,7 +9180,7 @@ cpu-1-0-1-critical {
- 			};
- 		};
- 
--		cpu-1-1-0-thermal {
-+		thermal_cpu_1_1_0: cpu-1-1-0-thermal {
- 			thermal-sensors = <&tsens2 3>;
- 
- 			trips {
-@@ -9192,7 +9192,7 @@ cpu-1-1-0-critical {
- 			};
- 		};
- 
--		cpu-1-1-1-thermal {
-+		thermal_cpu_1_1_1: cpu-1-1-1-thermal {
- 			thermal-sensors = <&tsens2 4>;
- 
- 			trips {
-@@ -9204,7 +9204,7 @@ cpu-1-1-1-critical {
- 			};
- 		};
- 
--		cpu-1-2-0-thermal {
-+		thermal_cpu_1_2_0: cpu-1-2-0-thermal {
- 			thermal-sensors = <&tsens2 5>;
- 
- 			trips {
-@@ -9216,7 +9216,7 @@ cpu-1-2-0-critical {
- 			};
- 		};
- 
--		cpu-1-2-1-thermal {
-+		thermal_cpu_1_2_1: cpu-1-2-1-thermal {
- 			thermal-sensors = <&tsens2 6>;
- 
- 			trips {
-@@ -9228,7 +9228,7 @@ cpu-1-2-1-critical {
- 			};
- 		};
- 
--		cpu-1-3-0-thermal {
-+		thermal_cpu_1_3_0: cpu-1-3-0-thermal {
- 			thermal-sensors = <&tsens2 7>;
- 
- 			trips {
-@@ -9240,7 +9240,7 @@ cpu-1-3-0-critical {
- 			};
- 		};
- 
--		cpu-1-3-1-thermal {
-+		thermal_cpu_1_3_1: cpu-1-3-1-thermal {
- 			thermal-sensors = <&tsens2 8>;
- 
- 			trips {
-@@ -9252,7 +9252,7 @@ cpu-1-3-1-critical {
- 			};
- 		};
- 
--		cpu-1-4-0-thermal {
-+		thermal_cpu_1_4_0: cpu-1-4-0-thermal {
- 			thermal-sensors = <&tsens2 9>;
- 
- 			trips {
-@@ -9264,7 +9264,7 @@ cpu-1-4-0-critical {
- 			};
- 		};
- 
--		cpu-1-4-1-thermal {
-+		thermal_cpu_1_4_1: cpu-1-4-1-thermal {
- 			thermal-sensors = <&tsens2 10>;
- 
- 			trips {
-@@ -9276,7 +9276,7 @@ cpu-1-4-1-critical {
- 			};
- 		};
- 
--		cpu-1-5-0-thermal {
-+		thermal_cpu_1_5_0: cpu-1-5-0-thermal {
- 			thermal-sensors = <&tsens2 11>;
- 
- 			trips {
-@@ -9288,7 +9288,7 @@ cpu-1-5-0-critical {
- 			};
- 		};
- 
--		cpu-1-5-1-thermal {
-+		thermal_cpu_1_5_1: cpu-1-5-1-thermal {
- 			thermal-sensors = <&tsens2 12>;
- 
- 			trips {
-@@ -9300,7 +9300,7 @@ cpu-1-5-1-critical {
- 			};
- 		};
- 
--		aoss-3-thermal {
-+		thermal_aoss_3: aoss-3-thermal {
- 			thermal-sensors = <&tsens3 0>;
- 
- 			trips {
-@@ -9312,7 +9312,7 @@ aoss-3-critical {
- 			};
- 		};
- 
--		cpullc-1-0-thermal {
-+		thermal_cpullc_1_0: cpullc-1-0-thermal {
- 			thermal-sensors = <&tsens3 1>;
- 
- 			trips {
-@@ -9324,7 +9324,7 @@ cpullc-1-0-critical {
- 			};
- 		};
- 
--		cpullc-1-1-thermal {
-+		thermal_cpullc_1_1: cpullc-1-1-thermal {
- 			thermal-sensors = <&tsens3 2>;
- 
- 			trips {
-@@ -9336,7 +9336,7 @@ cpullc-1-1-critical {
- 			};
- 		};
- 
--		qmx-1-0-thermal {
-+		thermal_qmx_1_0: qmx-1-0-thermal {
- 			thermal-sensors = <&tsens3 3>;
- 
- 			trips {
-@@ -9348,7 +9348,7 @@ qmx-1-0-critical {
- 			};
- 		};
- 
--		qmx-1-1-thermal {
-+		thermal_qmx_1_1: qmx-1-1-thermal {
- 			thermal-sensors = <&tsens3 4>;
- 
- 			trips {
-@@ -9360,7 +9360,7 @@ qmx-1-1-critical {
- 			};
- 		};
- 
--		qmx-1-2-thermal {
-+		thermal_qmx_1_2: qmx-1-2-thermal {
- 			thermal-sensors = <&tsens3 5>;
- 
- 			trips {
-@@ -9372,7 +9372,7 @@ qmx-1-2-critical {
- 			};
- 		};
- 
--		qmx-1-3-thermal {
-+		thermal_qmx_1_3: qmx-1-3-thermal {
- 			thermal-sensors = <&tsens3 6>;
- 
- 			trips {
-@@ -9384,7 +9384,7 @@ qmx-1-3-critical {
- 			};
- 		};
- 
--		qmx-1-4-thermal {
-+		thermal_qmx_1_4: qmx-1-4-thermal {
- 			thermal-sensors = <&tsens3 7>;
- 
- 			trips {
-diff --git a/arch/arm64/boot/dts/qcom/kalambo.dtsi b/arch/arm64/boot/dts/qcom/kalambo.dtsi
-index 868b924c4734..ad30ee8a6bd2 100644
---- a/arch/arm64/boot/dts/qcom/kalambo.dtsi
-+++ b/arch/arm64/boot/dts/qcom/kalambo.dtsi
-@@ -20,6 +20,35 @@
- /delete-node/ &cpu_pd4;
- /delete-node/ &cpu_pd5;
- /delete-node/ &cpu_scp_lpri1;
-+/delete-node/ &thermal_aoss_2;
-+/delete-node/ &thermal_aoss_3;
-+/delete-node/ &thermal_cpu_1_0_0;
-+/delete-node/ &thermal_cpu_1_0_1;
-+/delete-node/ &thermal_cpu_1_1_0;
-+/delete-node/ &thermal_cpu_1_1_1;
-+/delete-node/ &thermal_cpu_1_2_0;
-+/delete-node/ &thermal_cpu_1_2_1;
-+/delete-node/ &thermal_cpu_1_3_0;
-+/delete-node/ &thermal_cpu_1_3_1;
-+/delete-node/ &thermal_cpu_1_4_0;
-+/delete-node/ &thermal_cpu_1_4_1;
-+/delete-node/ &thermal_cpu_1_5_0;
-+/delete-node/ &thermal_cpu_1_5_1;
-+/delete-node/ &thermal_cpullc_1_0;
-+/delete-node/ &thermal_cpullc_1_1;
-+/delete-node/ &thermal_gpu_2_0;
-+/delete-node/ &thermal_gpu_2_1;
-+/delete-node/ &thermal_gpu_2_2;
-+/delete-node/ &thermal_gpuss_2;
-+/delete-node/ &thermal_gpuss_3;
-+/delete-node/ &thermal_gpuss_4;
-+/delete-node/ &thermal_qmx_1_0;
-+/delete-node/ &thermal_qmx_1_1;
-+/delete-node/ &thermal_qmx_1_2;
-+/delete-node/ &thermal_qmx_1_3;
-+/delete-node/ &thermal_qmx_1_4;
-+/delete-node/ &tsens2;
-+/delete-node/ &tsens3;
- 
- &bwmon_cluster0 {
- 	status = "disabled";
-@@ -121,3 +150,15 @@ &pdp0_mbox {
- 	reg = <0x0 0x17610000 0x0 0x8000>,
- 	      <0x0 0x1a980000 0x0 0x8000>;
- };
-+
-+&thermal_gpuss_0 {
-+	thermal-sensors = <&tsens5 7>;
-+};
-+
-+&thermal_gpuss_1 {
-+	thermal-sensors = <&tsens5 8>;
-+};
-+
-+&tsens5 {
-+	#qcom,sensors = <9>;
-+};
 diff --git a/arch/arm64/boot/dts/qcom/mahua.dtsi b/arch/arm64/boot/dts/qcom/mahua.dtsi
-index a3cbb7e3aa98..fa9dcab318d3 100644
+index e7141f8c9e0d..a3cbb7e3aa98 100644
 --- a/arch/arm64/boot/dts/qcom/mahua.dtsi
 +++ b/arch/arm64/boot/dts/qcom/mahua.dtsi
-@@ -348,7 +348,7 @@ &thermal_video_0 {
- };
+@@ -349,13 +349,22 @@ &thermal_video_0 {
  
  &thermal_zones {
--	gpuss-2-thermal {
-+	thermal_gpuss_2: gpuss-2-thermal {
- 		polling-delay-passive = <100>;
- 
+ 	gpuss-2-thermal {
++		polling-delay-passive = <100>;
++
  		thermal-sensors = <&tsens5 12>;
-@@ -375,7 +375,7 @@ gpuss-2-critical {
- 		};
+ 
++		cooling-maps {
++			map0 {
++				trip = <&gpuss2_alert0>;
++				cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++			};
++		};
++
+ 		trips {
+-			trip-point0 {
+-				temperature = <90000>;
++			gpuss2_alert0: trip-point0 {
++				temperature = <95000>;
+ 				hysteresis = <5000>;
+-				type = "hot";
++				type = "passive";
+ 			};
+ 
+ 			gpuss-2-critical {
+@@ -367,13 +376,22 @@ gpuss-2-critical {
  	};
  
--	gpuss-3-thermal {
-+	thermal_gpuss_3: gpuss-3-thermal {
- 		polling-delay-passive = <100>;
- 
+ 	gpuss-3-thermal {
++		polling-delay-passive = <100>;
++
  		thermal-sensors = <&tsens5 13>;
-@@ -402,7 +402,7 @@ gpuss-3-critical {
- 		};
+ 
++		cooling-maps {
++			map0 {
++				trip = <&gpuss3_alert0>;
++				cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++			};
++		};
++
+ 		trips {
+-			trip-point0 {
+-				temperature = <90000>;
++			gpuss3_alert0: trip-point0 {
++				temperature = <95000>;
+ 				hysteresis = <5000>;
+-				type = "hot";
++				type = "passive";
+ 			};
+ 
+ 			gpuss-3-critical {
+@@ -385,13 +403,22 @@ gpuss-3-critical {
  	};
  
--	gpuss-4-thermal {
-+	thermal_gpuss_4: gpuss-4-thermal {
- 		polling-delay-passive = <100>;
- 
+ 	gpuss-4-thermal {
++		polling-delay-passive = <100>;
++
  		thermal-sensors = <&tsens5 14>;
+ 
++		cooling-maps {
++			map0 {
++				trip = <&gpuss4_alert0>;
++				cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++			};
++		};
++
+ 		trips {
+-			trip-point0 {
+-				temperature = <90000>;
++			gpuss4_alert0: trip-point0 {
++				temperature = <95000>;
+ 				hysteresis = <5000>;
+-				type = "hot";
++				type = "passive";
+ 			};
+ 
+ 			gpuss-4-critical {
 
 -- 
 2.43.0
