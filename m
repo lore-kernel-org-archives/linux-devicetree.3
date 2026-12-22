@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928635;
-	b=kwNmS9erTDmhDDKEKcU4JRyTl9InqMZyZdv8Y+BS778nPGDnBeR2GlQ/GIK03CpG8u5R
-	 Rq/uu/oG0KW201Fym5rCUOikunkK5NSkKcez7KEm4jPpv3GKRt3F+xXsViQH1gC0qiAbC
-	 8atoKZYVKtta1HdrZcyJMThVCEGh9BHovlUYggmytt3HXkdxe2ctiPeFWF0cmgaPSws/4
-	 BgQuFPqA4kYhsjI2HIOmEM/nMNNubQIlUBswLdTXak+Wngu/Z6zvInoxXA7EMJs/izjeP
-	 KydoKSz8G6EkAtbnJK3no460KlWxqklITqlMeJgfe1a6YcRZCt91s1FAfCGUY2fIKvw==
+	t=1797929089;
+	b=cH5I6CSwd/fnU4HWG/3EZus5hAqYAo8PFOrxFPNunhtuvAvgpK2hLw1NSFj6WJkwcarg
+	 4yHio5fdYI1Xo1eg+XOJ+VV3XL4M7GRUFAYVUqmo/fp6gpNzxf9h78nFmmewd8bFUz77B
+	 6LPUAXOdL4yiyE+HP4ipTLfz8rMERxh72pwd+Vt6+gc1OXtmWEzajjHvjFytoVnTqm/lX
+	 lPwOXTV0IVFHOK9U7w5hra+mXo6HJR+JWR2eeioEq6MPzT5vzRgYG0ZcNMWS89xViNayr
+	 vSlL9ee1cCG4UXnz9jrGnxed35IalRyWEFOz2YWf5YjA4/fWPGKDf4mcfEXH2kiyXSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928635;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KRVGx2rDBDTjZcWYQDrP1Xu12nP4518U7MGdH3z54j4=;
-	b=Mxr+Cd5elh/nH8ueZLP68go5TSt0mB4LhtntkdXQ9vMB6IC5aJL8H+YiXNh+o2Z+AaTQ
-	 Pam7dOA/kTSkVKYQCU+IYm56rT9cLevWjZbHp3/95Dr9i1P2WYlbbkp0vQE9HPH2/5aZP
-	 SwvDjVu1eujRPTZX7VLtb7Ospi+A4eLZSSoH0nB2aYSjzXe7ezwydn57C5UztA2VUIblW
-	 mwVaXYCfJXe82M/xsxWTE/JZQGJhaCThxY/HItx4/VwDkV/tLBJe8IJNpR7FaxiEOnX91
-	 or8SUaxyn1RbaNX33q/z5U7X1kwlyAPOs4omCAYkxBuLX9QOD6ryEdpL5DRickWsayA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929089;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=p+SQll0Ja/EpIsV8pdGUu4MB3ruUnCCBAkehAZkv8Ao=;
+	b=Gw9luN5RfUGbTkt9crdW98Ycv/cxwDgmxJlcQEtvK06b2KXXriSXmUqcQN+HSlJQKb0D
+	 FcvSvhJOG1zaxGJ94PsJWIzytOsOpqFqehIiLBhwNJGeb2s7Fe4GOIpPjMbfPpfyDvwUW
+	 qzuFKBT9N4dmrU7l8rhuEH/QB3jqhQsEVvy55bgvD6vfBgk7HSuhNIYN1wyda2z4bh9Fc
+	 vV70oRZDRxVhIpnGHnjXLPtP8bYCIHorQHDXkLpSICLsHPwgaw4TVlVIPN6QIL2RAxpF3
+	 KMFyd3Vg8ocebpysdyrjOrAEBi+nYP97dR4sfVP1RZLI0qvA0QW9GvqsVvQlLfr4C/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzfMcohN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNgk4pH0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9825B606A334;
-	Tue, 22 Dec 2026 08:37:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A202606A333
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 08:44:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzfMcohN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821821F000DA;
-	Tue, 22 Dec 2026 08:37:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNgk4pH0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A5701F000D9;
+	Tue, 22 Dec 2026 08:44:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797928635;
-	bh=KRVGx2rDBDTjZcWYQDrP1Xu12nP4518U7MGdH3z54j4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nzfMcohNJaBmPPqB5GQdqdMViSX0ONM+qrf3sBkv3falzbvLsPOsk/dKdr9Yqlbni
-	 NuCFbjzs/dkwHKSk3BcJLNSagksWME3P+rzdk6c4CqJatNAslqaKpE50GxCfjHTna4
-	 PXqNmgn1cLZWzY9Hocequ9tjLgxJI+Vw9+Rkr5w7Dj7X63cbYwxKFHPfJinNWcCtbx
-	 tV2DNeNN2poCv9fVOHw2+imVAArwW/cvFFA90m3S6lAyrXYVTyMsXXJYD7oP67l3I8
-	 BvxhLDSv4pyQ9Q8OsqDp0p7oQL4fH+TBylm1qMyPyEgItHoDe+VoTafPz+HO5RwN8T
-	 SOTA6a8cZ3s/A==
-Date: Tue, 22 Dec 2026 09:37:12 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Cc: broonie@kernel.org, marco_giunta@outlook.it, lgirdwood@gmail.com, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, perex@perex.cz, 
-	tiwai@suse.com, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 01/11] ASoC: dt-bindings: awinic,aw88395: drop
- unneeded AW88461 constraints
-Message-ID: <20261222-gay-tarsier-of-effort-6d988b@quoll>
-References: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261220030550.1032198-2-xiaqinghuan@mail.ustc.edu.cn>
+	s=k20260515; t=1797929088;
+	bh=p+SQll0Ja/EpIsV8pdGUu4MB3ruUnCCBAkehAZkv8Ao=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aNgk4pH0y3eG7/Enm0p8zxrAWKknu3E/gFa24NJ1/rwAReJFgOKMxEkMJHMZhAZOC
+	 tQjKZYIEEK07J1HvTaxnCFp5TkMlGoExukC9bXFlyKUyQVUne0wRAj9uJhcP/g95sg
+	 G1vjthFSIXpzDtEpAUg99QeKElXcx5G7jLqoG0Eo21FT4dC6JxyB2DO6zgpWf0ZL8d
+	 5Dkd3x2FYA1sXTfsITJx4byaTlr81uW7xyQRa1J9SGru3m7FSgfXSKHnNQ/7GJLjP7
+	 KV9L0qf+cwW4KIvzETB/xbY+aKfYYOvrhlBw5AEcKs0nLdkGtQDuBOojWX6zU7ek5g
+	 qBHQUnnsLTHkw==
+Message-ID: <sashiko-outbox-284013@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] arm64: dts: renesas: r9a08g046: Add MTU3a node
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ramesh Shanmugasundaram" <ramesh.shanmugasundaram.vt@renesas.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261222083516.148366-3-ramesh.shanmugasundaram.vt@renesas.com>
+References: <20261222083516.148366-1-ramesh.shanmugasundaram.vt@renesas.com>
+ <20261222083516.148366-3-ramesh.shanmugasundaram.vt@renesas.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,24 +60,51 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261220030550.1032198-2-xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 22 Dec 2026 08:44:46 +0000
 
-On Sun, Dec 20, 2026 at 11:05:40AM +0800, Qianhui Xu wrote:
-> The RSTN pin may be tied high on a board and the driver falls back to a
-> default firmware name, so neither reset-gpios nor firmware-name is
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: renesas: r9a08g046 mtu3 bypasses ICU INTPMSEL
+  interrupt mux
+--
 
-This is fine
+commit d727c3aa84d3161a1e5f33c191dd855f30e267e6
+Author: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
 
-> mandatory for the AW88461.  awinic,sync-flag is a driver capability, not
-> a property of the hardware, so the binding must not reject it.
+arm64: dts: renesas: r9a08g046: Add MTU3a node
 
-But this I do not understand why. If it is driver capability thus
-completely wrong property, why do we agree now to have it for a new
-device? If it is wrong, for sure should not keep spreading to new
-devices.
+This commit adds the MTU3a timer node to the RZ/G3L SoC DTSI with 43
+interrupts bound to the inherited GIC interrupt parent.
 
-Best regards,
-Krzysztof
+> diff --git a/arch/arm64/boot/dts/renesas/r9a08g046.dtsi b/arch/arm64/boot=
+/dts/renesas/r9a08g046.dtsi
+> index 16c84a717b5fc..8454e728a3f66 100644
+> --- a/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
+> +++ b/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
+> @@ -277,6 +277,75 @@ soc: soc {
+>  		#size-cells =3D <2>;
+>  		ranges;
+> =20
+> +		mtu3: timer@10001200 {
+> +			compatible =3D "renesas,r9a08g046-mtu3",
+> +				     "renesas,rz-mtu3";
+> +			reg =3D <0 0x10001200 0 0xb00>;
+> +			interrupts =3D <GIC_SPI 205 IRQ_TYPE_EDGE_RISING>,
 
+[Severity: Medium]
+Should mtu3 route its interrupts through &icu instead of inheriting
+&gic from the root node?
+
+With direct 3-cell GIC specifiers, any consumer requesting one of these
+43 interrupts bypasses drivers/irqchip/irq-renesas-rzg2l.c, so the ICU
+INTPMSEL{0,1} mux is never programmed, none of the interrupts can fire,
+and the 29 SPIs shared with GPT have no arbitration.
+
+Migrating mtu3 to &icu later (which uses #interrupt-cells =3D <2> and
+already arbitrates shared interrupts in rzg2l_irqc_alloc()) will require
+changing both interrupt-parent and the interrupt specifiers, breaking
+DT ABI compatibility with DTBs built from this patch.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222083516.1483=
+66-1-ramesh.shanmugasundaram.vt@renesas.com?part=3D2
