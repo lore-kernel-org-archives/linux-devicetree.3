@@ -1,102 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797942531;
-	b=X7JBIKsaIwkEV6LCwc/jCVRos8/kBhftccj1p+kVk+uY51f9Bm2R4jWSn/i9bUK4IhZM
-	 3Cto+RS+5U6P0U4EGk26f9TBNKm4CNzw3FmBEp1LBe3/pB99LZ8D9RWLY24DIabEe9X0b
-	 lg0AFok5xncOaWc7lBkNl7B4QQvZsTP/68Cr9cluWvKVyFmcNb6kga9r1BbW4xw+uBsnj
-	 Zq3/Jex2sgI/2dsZYy34bmJoPeuDML0Cj/emEfZUHefShwjP658FUZqSw4oohkcghEq46
-	 ibFSKpcM7u2GIoyKm4+35yaFe2MQj2Xp2ksl+oRotUlpWfOuZIxsf2VtLbP4c4mA01Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942531;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797942623;
+	b=LhxgNTJ+lnm2/thW28wVt5M3Z5Cx85GgKbnQDbAkF556CFyIE6YrAOvylNXFrW0ML0Gn
+	 t2XZR6fKprU+G2jMQog7arlGinPt7wrrrAO3ft+i4gtBVQ6TVj4zmHjzHYIv/u1WlmcKp
+	 i3W7rQ149dEvYd1AgvieG0dAea0hRTuBdP75xpEJ8CdowN+1z6zZUefvpJFCve8H8AQUq
+	 z3bUgckGuUFM163jIsHdOE0AyEdqgRDSGrMhw4yiNm/P1NEMBwaFIf3120yw0X0m1dxto
+	 Gc09kGxTTtG8RgfWMgtuUhJ7/WheNhirDvzLRt/1fcscvmHgPTZ87ImTNelxKYwLEmw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942623;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NG8xZC4qcBsjgY9WWHC7oQfTnJu0DGCvPKSMX+igVqY=;
-	b=S/AqLLVGfDL1J3x8vVs9BxhK8zyoR1Q+WLNCBcedw2+r+kWwL7dQxng3Gbl8Mnp5M+hL
-	 loVPc59c4m/c6OgCnztct2+8Oe4wsohBHylViMnj12G4ckUCdJBqMcJmo1kOMB9biatJX
-	 YuvSf+J+PITcu4LcljHn6ar8sTzzjkqAyyy/8R7nqPD0T0aIk0B2hBzrawYnuOD0SQcdK
-	 YIug3qsrCf7WAXzgzA8PUhJwXEAKAkuRr9cgG8k+Ca55CVL40sWdF/GuiOe8W5B90FJMQ
-	 vQ4jxZs10VoLanC5p/Hq+pQCiZOYTdFJCVcPfg2Xw++CewOwdjQoJ+quh7FJ2F1+lgQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0vBFdPOlf6nem1BAz/C8ssLJJXgtz5FjyhnVi9MJ7JA=;
+	b=4vpxoOdiL73CXSBd7abzIwMzsa2EDqUzJtgXLlsYGEU1Zxes19I+qQcujQbKabgCMsE4
+	 Tsx82iOoc/4w8k2fzEYfY8GvQMvnyc+MEWl2hztO+NG2rCLVt4a7BXaDWADMNpkmA3dEd
+	 rRkGkkBr0mYiioC+fUIPuzHsWRT/ZIPyiIiH4nyRZaeCTha9KwjjOhgUuByIg0s586A8H
+	 PfEHGN3fnQlji1m/l+T+oDnYCIQ5o2QTpNlQTxiEfum3dhb1fLKic4EtFpWu3fegrfLJi
+	 a43cVA6rZmWMrSCAOgMu8Kvhdn5kyPWojp7T3spn7lvkrBQp1TgBU5yI+hpnfsG33Ng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lY1AXhqE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXPlLBrb;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 846B8606A337
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 12:28:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 846B8606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B838606A333
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 12:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B838606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lY1AXhqE
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f137ad46d4so138081f8f.2
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 04:28:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797942530; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SFhkuJP8Tz+T0Hu1fUV4T247jWoPcgzaCQNqY2fnzsCNY4MCbBehMo8IsccO5kLUOC
-         OTP2J5+VM040qpLBzLJsav/jcr3ItdjdV5tEc0d5iCFsz0r4P74EOkYIqF5TLwUr9vt/
-         rr2fKeWIQdjyY17yQ/22knVD3z+LNcE+ufYk2hjxnAx8WkLLgTVWctIToRorwbglZF/s
-         jB2t6dQZ/x/HKp6zTRrsnL5x5tCE8AE3e3FErF1HxP4xaZQJMaMOrDxDcoNh7olCK/tf
-         zyB46RVeikLDDWcuge17Zt2nqTJymGMDoUICV808Mao9PSyYDXLVLyp4hl1ihAIbnF5+
-         GXaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NG8xZC4qcBsjgY9WWHC7oQfTnJu0DGCvPKSMX+igVqY=;
-        fh=YaBEB2Ga8fSMt0kd5dckqpJmw7HKz8xYNSFhOkCC80g=;
-        b=Ms/4V1c2EfT6ZVSyNgLJnqRAzoPw2RmQI6lejVOQX7xEwUpZb4yQT0CqTEXhi8j1I6
-         D165XsT1lD7XuLyUW9f/4lpZN2EUCOGT0bTWpvHItcQG7bJEVg2TLlkF1WR9n221xBgx
-         DGZZb6dfcIiCNtbqnep5wRvhqMG1J2KafYG5nc1mQlv39Cp3X9z8/2Ose+TjtTXKgTOc
-         isoeo18Xffseyo+auUGD/KEMBTCbTwGRcAnbeypD/Qq87bGoiQxMcK5CQh9/abDiDWX3
-         nIE5ASjmDOOtC/bfXVIFkJ6KZix6slOYndFtswQlqDcd0xdEDV9dvuZ45PDciDGh+jeP
-         p4cg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXPlLBrb
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c59b602888cso116470666b.2
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 04:30:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797942530; x=1798547330; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NG8xZC4qcBsjgY9WWHC7oQfTnJu0DGCvPKSMX+igVqY=;
-        b=lY1AXhqEqDypOXqpieB9CIEu+s/tAWQWBSqfU6mxtntlm4TYnahmj9FegA6STa7oIl
-         9/NfHnEfP30kJgE0hnWm4O6EbbLd1TTZybObc5Zp1SS9pEjvFguh/DwZJLOpc5ezSgYk
-         7hBleKYusDVVopJDAkkycyB3cVReUuRdSR1r3E6Tpb2sqcfe5wJW3Fta/nDVBcw3egxM
-         9OKClTO8Xbnf+RYUjX3QxFL9lZzxyc6FhkuOgXndpdFalVB+BmZNTPp9Q2e2POVxfLf/
-         xsHUP7gAE5j5Oqw9UAYZMSDhnHpiDGvJ50jrG34LnJ6dsUSjjZn1KPRmJm2vsOiI6v5G
-         M2IQ==
+        d=gmail.com; s=20260707; t=1797942622; x=1798547422; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0vBFdPOlf6nem1BAz/C8ssLJJXgtz5FjyhnVi9MJ7JA=;
+        b=TXPlLBrbsax7vphjJszmKV0K3Ja5I0DHIm6TbJx62xN/+m2/NVTLXeE42SpitB5L1I
+         TZPmWxi/JHJS0YSQ/dHj+hjSMtPJDroECeUwdeUhpF3HHPN+PfQVypAspD51VSKUo//r
+         w+JIz3U3lPW/0XpOKjTNnwNeWTy6E11suj0k629WPMfTpPr7DDsnQCIuJ97z2cb4gQUS
+         cBsa+MoVQsHPiJcpjB+0ZaQlhNWUYGc45V1IiaivcUe9BmwkiK/4ap0a06DhyEg+EI0p
+         vCeJiqN0r80zeAs4c8NYxLfLJ8c+H1h9GwZtor7nh/VzOCWXj5s3euWuejMxuBGUX1v9
+         e9Tw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797942530; x=1798547330;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NG8xZC4qcBsjgY9WWHC7oQfTnJu0DGCvPKSMX+igVqY=;
-        b=aXsS4YI8JDI7wcOK4qApVLG/1yXtNTv82i4IY9efktlgeEQnZDZ0kuOjcicdtJOmr7
-         wx7DystkoFEm2a1Mi3CopqmKWDjTozZPwVr7bskd1lJ5Q6C3P2VOAhnGI2q+Rufry8zJ
-         G8EAyWGv47QHcxsrw1xuq5JVjn1BeYNH63iWlVqXMz8cjiCspNrRYE9vMcyuBS6YE5wo
-         /k79cBDEdvY74GAnfYx9BilDxdidb717EyPIVJPcSVer9C5OCAwkCRNxJR51/FhMNUox
-         ku2RKTOss0sJqiZuWJYVQ27yKZagDjCHZEYASpYpQiEzTCHRRUWcjyRhBOL622Ztux80
-         05Nw==
-X-Forwarded-Encrypted: i=1; AL+hErFPnTuQCMA5ptV1/In1k64tT2a1C+gdnc8jIlUaBSVY6VQeAvnNxzq/qcXv80+4bnUye9xlABQ9WEmI@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtFNPX2klCEONhXgGg6tcPiMZmScsAbGba8BNLP7mAHO8ivxKw
-	Z4KlVyqCgBE7DLtufyIcjMRoM6jNICmkEGpMkJ2pE7UMNLOqQ4kWj07E6Sxfufj5yviz92Wt96l
-	Ar0+C3jDOB4Dl/WsY/6Uvns3ITTszEW0=
-X-Gm-Gg: AZFdTZfDh142fmqnTnFypfkiGpL90Mw5qUlwa3XCUPa1qgnuMb7U+2CApVAljUMWRYm
-	x2d3yYi5YM0xznfjnDaf7O/CjEUVCVNrHFoQeLhPQGNnKH570oZesdxWQ/7rzmmdaGZa8G0uIcl
-	X/eLnQUD+AZxr09+wTSyO85hn3QzIAlX2qZu3H3iw10+6Wzb3b2TDNuZMmkvjXAuDGxrKpWxLMv
-	QDloMtoRfSj3mGTsPV8DqeaMlyXjIEjB0g9F0lsu7zh2wFghKUbNF/wJOXuIkWhnUr/azA0PxE0
-	z0+QZvqNUgah6oFLwns0DZ6Q6/8mKvj2Xf4g+V3Xg5CERf59S/ulQS2nig37wP/cw0hjcxYkf9J
-	8KnDPetWbDk0KbEnzd6tFtiUChd2jyNiBQqC4vv4cwnyDEJDRx6whFRSwm2LqnDSOpcL5hvhuac
-	m7t4azPN/LLcI9ESatwfmVbukV9K5ZxjVA6xv1b8gt3op2VUeEA0QmbNsh31O5i5TK9B5uik3Rn
-	zFlqjkkhg==
-X-Received: by 2002:a05:6000:3109:b0:4ee:88d2:a572 with SMTP id
- ffacd0b85a97d-4effbcca68emr3262392f8f.44.1797942529656; Tue, 22 Dec 2026
- 04:28:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797942622; x=1798547422;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0vBFdPOlf6nem1BAz/C8ssLJJXgtz5FjyhnVi9MJ7JA=;
+        b=mnk+LqZa4zrA6YLJqevlVVbUe9z052CUtWo795vcmmbbbuUoc907WbKOW5+bMi0b9c
+         eiwIJUGEEMFCI7IVUsLP+TpDgqoezfNlRna6Ma/0PUCGr1tXNWfaoweWLFfZ/RR3w0QE
+         wM+MWqIBlDiThKV5W0Jvp8GhvPm1oOK772iHm0ZbHnZJHiTXkETXGKMmDv0/SKVDOnun
+         pbmYVEaglGGFSRFxfq1OkzP4wF9rouftyag2YNQHpTm1kBJlkpQDtKcdmp/aRKNGE5+x
+         ef6mMKJPs2EwmmyWi+Jblx/kGkSCoJgxs+1vDHv63BgZigzpNWPIvQLruCDyM0DgIC2I
+         FTTA==
+X-Forwarded-Encrypted: i=1; AL+hErEqwFGBCf6ao0vExlJmv3ZXP3wLyXeDVwPusI/XhIkM1U39y4YohBe/OH+YiCts+MISNL1fnntWiZyu@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDWFxaEFNvSThTOJO0SrF2yoCKo2OSQnPhAZAxDejrxNmNUgBl
+	gKbyoLRZFEcY2FZlIEEzHQE+TEGqiql5b/2FbGH7clU4yJCGP3POZOplBFvcDiYx
+X-Gm-Gg: AZFdTZdIYz40zFbI/T//pEnLB3H02KRh9EJHi0MgffYCnGRnteekjgLMWxEalfl4qSW
+	UwaP7KowRolG4t0m5M5Y1Vd4tsztauuCbSzOOFD8z+X83wmTGxOZhuk9yhDpIFgKGd1LtLqyV2J
+	h9cGXp7DFNirMMRVOfFjZVs41pHzZ9JCfM/woONwLZmnWGIu98Lt0mJQHyvktNaLByMHNCELGVf
+	9AF6B2PruvEvGLerXckPwO/e1CEoT1xLZq25NQKu4lrfy2Fzu+WGZ+PAK3PJYwlry9nxXpfOvIL
+	SkYsD410qnHt801nROwWqLOqzwqtDTYiZHTgMMi6Su0qiSFL0ADX+FExktYrE7ZhBWHJQgpClvq
+	+RPCoXC/itn0B2wvQaTmGox/fpSJXEe26vZ4gqqAuTLljcYmGUKReTrYSfcWXxEendFN1gDV2iH
+	Julif4bZKPqI6kLCgovZ1zjEzU7xWhbtbt18zXiwcBf0CUKJIHS99lhVpJNQy8DEHgrLFqUNd8v
+	9QuYnmLK3I1T1jBdWKJKsvhQLSuREkKHG/XzHlbZ2SOK3ASG2EalUADSFaRF6hRlk0UJQst2W1N
+	nuDkpN5cqZ2Th1z8DimT1DbKMnArlMRNOZVsKA3nJTMGh6Q97Rkf0h3MrXJz9A==
+X-Received: by 2002:a17:907:94d5:b0:c33:923b:ad51 with SMTP id a640c23a62f3a-c59ea934c87mr119638166b.45.1797942621596;
+        Tue, 22 Dec 2026 04:30:21 -0800 (PST)
+Received: from dev.Default ([2a0c:5a86:4d07:5000:3c0f:a5ff:fe86:2946])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ca89sm242218466b.68.2026.12.22.04.30.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 04:30:20 -0800 (PST)
+From: Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>
+To: Navid Ghahremani <ghahramani.navid@gmail.com>
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	han.junyang@zte.com.cn,
+	stefandoesinger@gmail.com,
+	nbd@nbd.name,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH net-next 0/5] net: ethernet: zte: zx279128s: offload flows to and from WLAN interfaces
+Date: Tue, 22 Dec 2026 13:30:18 +0100
+Message-Id: <20261222123018.594250-1-isasmendi.agus@gmail.com>
+X-Mailer: git-send-email 2.30.2
+In-Reply-To: <20261215074111.741074-1-ghahramani.navid@gmail.com>
+References: <20261111144426.1321237-1-isasmendi.agus@gmail.com> <20261215074111.741074-1-ghahramani.navid@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,131 +111,85 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-divo-ssgrlpcsrc-2954-cru-v1-0-c86c73762e16@renesas.com> <20261216-divo-ssgrlpcsrc-2954-cru-v1-5-c86c73762e16@renesas.com>
-In-Reply-To: <20261216-divo-ssgrlpcsrc-2954-cru-v1-5-c86c73762e16@renesas.com>
-From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Date: Tue, 22 Dec 2026 12:28:23 +0000
-X-Gm-Features: Aa3M54qvASiSZomeF-WzTxhF_FoIEyQ-C47ZtCTwyaoYX5PQNgacccf-QGEoetE
-Message-ID: <CA+V-a8vPgoFaVt2++iap7EqeV-PixTNwbTGLxEJKXpz9d716Lw@mail.gmail.com>
-Subject: Re: [PATCH 5/7] media: rzg2l-cru: csi-2: Prepare driver for more
- generic G2L-like support
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Magnus Damm <magnus.damm@gmail.com>, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, linux-renesas-soc@vger.kernel.org, 
-	linux-clk@vger.kernel.org, linux-media@vger.kernel.org, 
-	devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 11:43=E2=80=AFAM Diogo Ivo <diogo.ivo.sx@renesas.co=
-m> wrote:
->
-> Currently, for RZ/G2L-like CSI-2 IP blocks the driver only supports ones
-> that are fully compatible with the one found on the RZ/G2L: it hardcodes
-> the D-PHY timing table lookup and writes to the CSIDPHYSKW0 register
-> unconditionally, which does not exist in the RZ/G3L SoC for example.
->
-> Address both of these limitations in preparation for adding RZ/G3L
-> support. While at it fix an erroneous comment around the skew register.
->
-> No functional changes intended.
->
-> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
-> ---
->  drivers/media/platform/renesas/rzg2l-cru/rzg2l-csi2.c | 18 +++++++++++++=
------
->  1 file changed, 13 insertions(+), 5 deletions(-)
->
-Reviewed-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Hi Navid,
 
-Cheers,
-Prabhakar
+Thanks a lot for the review, the tests and the fix.
 
-> diff --git a/drivers/media/platform/renesas/rzg2l-cru/rzg2l-csi2.c b/driv=
-ers/media/platform/renesas/rzg2l-cru/rzg2l-csi2.c
-> index 59bd0faea8c4..8f6f5cad0764 100644
-> --- a/drivers/media/platform/renesas/rzg2l-cru/rzg2l-csi2.c
-> +++ b/drivers/media/platform/renesas/rzg2l-cru/rzg2l-csi2.c
-> @@ -129,11 +129,14 @@ struct rzg2l_csi2 {
->  struct rzg2l_csi2_info {
->         int (*dphy_enable)(struct rzg2l_csi2 *csi2);
->         int (*dphy_disable)(struct rzg2l_csi2 *csi2);
-> +       const struct rzg2l_csi2_timings *timings;
-> +       unsigned int num_timings;
->         unsigned int min_width;
->         unsigned int min_height;
->         unsigned int max_width;
->         unsigned int max_height;
->         bool has_system_clk;
-> +       bool has_skew_reg;
->  };
->
->  struct rzg2l_csi2_timings {
-> @@ -393,14 +396,14 @@ static int rzg2l_csi2_dphy_enable(struct rzg2l_csi2=
- *csi2)
->         csi2->hsfreq =3D mbps;
->
->         /* Set DPHY timing parameters */
-> -       for (i =3D 0; i < ARRAY_SIZE(rzg2l_csi2_global_timings); ++i) {
-> -               dphy_timing =3D &rzg2l_csi2_global_timings[i];
-> +       for (i =3D 0; i < csi2->info->num_timings; ++i) {
-> +               dphy_timing =3D &csi2->info->timings[i];
->
->                 if (csi2->hsfreq <=3D dphy_timing->max_hsfreq)
->                         break;
->         }
->
-> -       if (i >=3D ARRAY_SIZE(rzg2l_csi2_global_timings))
-> +       if (i >=3D csi2->info->num_timings)
->                 return -EINVAL;
->
->         /* Set D-PHY timing parameters */
-> @@ -413,8 +416,9 @@ static int rzg2l_csi2_dphy_enable(struct rzg2l_csi2 *=
-csi2)
->         rzg2l_csi2_write(csi2, CSIDPHYTIM0, dphytim0);
->         rzg2l_csi2_write(csi2, CSIDPHYTIM1, dphytim1);
->
-> -       /* Enable D-PHY power control 0 */
-> -       rzg2l_csi2_write(csi2, CSIDPHYSKW0, CSIDPHYSKW0_DEFAULT_SKW);
-> +       /* Set the default D-PHY skew adjustment. */
-> +       if (csi2->info->has_skew_reg)
-> +               rzg2l_csi2_write(csi2, CSIDPHYSKW0, CSIDPHYSKW0_DEFAULT_S=
-KW);
->
->         /* Set the EN_BGR bit */
->         rzg2l_csi2_set(csi2, CSIDPHYCTRL0, CSIDPHYCTRL0_EN_BGR);
-> @@ -441,11 +445,14 @@ static int rzg2l_csi2_dphy_enable(struct rzg2l_csi2=
- *csi2)
->  static const struct rzg2l_csi2_info rzg2l_csi2_info =3D {
->         .dphy_enable =3D rzg2l_csi2_dphy_enable,
->         .dphy_disable =3D rzg2l_csi2_dphy_disable,
-> +       .timings =3D rzg2l_csi2_global_timings,
-> +       .num_timings =3D ARRAY_SIZE(rzg2l_csi2_global_timings),
->         .min_width =3D 320,
->         .min_height =3D 240,
->         .max_width =3D 2800,
->         .max_height =3D 4095,
->         .has_system_clk =3D true,
-> +       .has_skew_reg =3D true,
->  };
->
->  static int rzg2l_csi2_dphy_setting(struct v4l2_subdev *sd, bool on)
-> @@ -574,6 +581,7 @@ static const struct rzg2l_csi2_info rzv2h_csi2_info =
-=3D {
->         .max_width =3D 4096,
->         .max_height =3D 4096,
->         .has_system_clk =3D false,
-> +       .has_skew_reg =3D false,
->  };
->
->  static int rzg2l_csi2_mipi_link_setting(struct v4l2_subdev *sd, bool on)
->
-> --
-> 2.56.1
->
->
+On Tue, Dec 15, 2026 at 07:41, Navid Ghahremani wrote:
+> With the AP as a port of br-lan the stations send to br-lan's address,
+> which is in the table, and your patches work as they are. I guess that
+> is how you tested.
+
+Yes, I tested with the AP in br-lan.  I'll fold your fix into patch 4
+with your Co-developed-by and Signed-off-by.
+
+> Towards the client it saves nothing I can measure: delivering from the
+> ring to the AP seems to cost about what the software flowtable costs
+
+My numbers were against the CPU path without a flowtable, I'll add the
+software flowtable to the comparison.  In that direction the CPU still
+does the whole WiFi transmit, and it runs in the NAPI poll of the ring,
+so I would expect it all on the CPU that takes the ring interrupt.  That
+may be the load you see on CPU0, but I have not measured it.
+
+> in hw mode TCP from the client had 25 retransmissions in 15 s with one
+> stream and 100 with four, against none in sw mode.
+
+I have not measured retransmissions yet, I'll look at it on my side.  If
+you run it again, does tx_busy in wlan_state go up?  That counts frames
+dropped because the ring was full.  It was 0 in my runs.
+
+> I think the reference has to be taken inside the RCU section, and
+> netdev_hold() with a tracker would be nicer than dev_hold().
+
+You are right, I'll do both.  I'll also refuse an interface that is
+already being unregistered, or it could be bound after the notifier has
+run.
+
+> Maybe the WLAN part should get its own Kconfig symbol that depends on
+> CFG80211 and NETFILTER_INGRESS, with stubs when it is off.
+
+Agreed, I'll do that.
+
+> The marker in skb->cb[40].
+
+Agreed, I'll look for a way to do it without bytes in the cb.  My first
+idea is to deliver those frames with netif_receive_skb_core() from the
+poll, with a per-CPU flag that the hook checks.  I have not tried it
+yet.
+
+> It only checks that 20 bytes are there, not that ihl is at least 5 and
+> that the whole header is inside the frame.
+
+Will fix.
+
+> Is there a bit in the descriptor that says which layout it is?
+
+Not that I know of.  In my test about 100000 injected frames came back
+and all of them parsed.  I'll count the two offsets separately, and if 2
+never shows up I'll drop it and the guessing with it.
+
+> Two small ones in zx_eth_rx().
+
+Will fix both, the constant and the dma_rmb().
+
+> a small hash table would do later.
+
+OK, I'll leave that for later.
+
+> did you ever see a tagged frame go through the ring?
+
+No, I have not tested VLANs on the WiFi side.  The hook needs one more
+check there: the stack removes the tag before the ingress hook runs, so
+a tagged frame with the same addresses and ports as an offloaded flow
+would be injected without its tag.  I'll make the hook skip frames with
+a tag.
+
+> When you have a version on top of the new series I will test it again
+> on my unit.
+
+Thanks, I'll rebase it when your series is out.
+
+Agustin
