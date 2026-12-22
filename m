@@ -1,146 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797932992;
-	b=T9WsjPY+GkKMVB1SqVADIjPxaNaIQcj6Q7zc4lDcr057o9Cav8vbzPH3dTl+aHL2RzYp
-	 hF8uceo03rQ2fqe/pp+P2+/+GSO+n1zoOzM1w/FUyZHhc1CbcEMQaeZGfSJucXYBZbtve
-	 BB00a2c2xbRfIDt11hP1dIBvZAMWE70Uq3w9sMI5EyWsDjwpvlzNpnmlvWgfSR+9bPDwM
-	 R9GndcaP4jyxRSIPX0DOFTjK3cz2xMv+QzVdfoc1l+xCMCQ/SSqCBrONZlgiSQrCImh6p
-	 0w+crtx33ZZUI0Fc3jnwjfkzI2s09oc2lASbUF9IlxpB/ALy/q7ud/4kdtGUTiOeiUw==
+	t=1797933264;
+	b=mlSANXrV9szwqE9g9rFlvKqKxPf5DA66yAA4bbvwrsF91PqyN8euCuWFlaIO1/lOZSkx
+	 rzcbeJG86UJgI3LdPbdlnB0pMIrVrnVPxyAdPNT3saJ/p7APeTMdMXgq+ahTiwU1ucfUj
+	 cFlISFflocelN7LisehfCTfOZvcyJUHy8zDgzUKmBJuPz+myKnlp7vkzxu+z//lV73h1C
+	 YDazpuSSynZb9Ch09Vy6YCILfWtAhu/v7jBqs44H5LmZUjh8EgpyFxM3aNNZfU1KA2DWO
+	 Gsht2TjhMum0IF/P7/7m5IZzdbFSW2GAHMK1mw2izDq0BNl+jUiGEG9lWus7VeJjyqQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932992;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5QKB5Pv/hgrsEAilKvMQ+7e8q3vpf8AONysjQpmBmbU=;
-	b=TC4e1AVTUz/EUFWgD5HTJh/9zDFX2ChgXhqPMNOXwj1q769BIoG4UdM8y0AWobXm/3oj
-	 0Vcw1OY1KPlqHOgJDL4iT3KtUifUg0XyDKcU7R6QY38iFeiHbQOx3aLMTTT2TVSzlYfDz
-	 8XqtfDYnjZz+fyAqg2xbCVRojSDKu7VKUOh1r+p1R2NKzFGqsE3E6zFeNMheRloVZjI0j
-	 dlXwaqQW7eBIlVba3Wp9Y+UmzwXdA6Nl3h1MEXYljYTYmiBez0ObKoNgiQ8yDUDzkO/Dq
-	 VGTwTM2JelY5oyOH+CKodRsJiJHQ2RNwL0XYTCmVJ8TMfH/PNx1HMcAdHZptsCGuCPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797933264;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Y1DwMRH45CjYEqD67X+uenCOK+46RQHbVTAtiAu0BLw=;
+	b=NRiDlT9adUESzGMHfkwD4b38VPiQgmg4aCkd7uhA0aNlKi507B9XiktZpbYfCDyGXCmv
+	 CLtxfFw+xbHV49QJ2okKfDqs4QOEdLCOtpzzrrQXrbtYNT4JDfIa0PmFmjFzY+lY9lMCx
+	 jJ0fDb/eR5jAkwLXbNfMMlQAy1RE14B+B6OdSMsJV/m/HtZjjGKBZ/JbnNlGDLYfI43eU
+	 7/W9k45QPya++uKfmLsdV7952wkguouJizodGmID2u2YdxdbTQYRjpImSI1+yaM9ha7Qi
+	 qEdtKxticsZ9VCuoUNPibBFPaKWPo2rqqZ42DZ36ymV517udp5w0aIsaI6QMOJMxt+g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b="DkeU/Yvf";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.11
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010011.outbound.protection.outlook.com [52.101.84.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U3x1N1pU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF50606A31A
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 09:49:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EF50606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD51606A334
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 09:54:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECD51606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=DkeU/Yvf
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=olIisQ97sv9mk60JYPw8Oo7vO8TMz79O5LJh+sMqp8XHmbKoeYsrXnPK8PA1WGnYQ1nfxP5aMjeJWYMxCYYnSkf1ujhRvwIDgrGcoQMS8puy+CoXM19QaLgYCdCmX+hkfwqTuynyxH2jT8Q4pZ691PaWNzVedkHtEVarQmE/mR8GapiQMe7xd0mFmRWfqS50DpoDRRuffd8YmiC15bc8q4nMvsT9bnEeNztmY0eEh6dcrKP8kGVZgswdJDGzTDmCS0Brz8qht63OBFVbmm0P6bqQkbmXQaNKAPOzji6yf1OqhwIr2xM0gheKHInYSKyH6zH9rZiASDowhrNqkOxIAw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5QKB5Pv/hgrsEAilKvMQ+7e8q3vpf8AONysjQpmBmbU=;
- b=DwdnaY7DoXDEb9ScgZROFj1dIfaZx+NaHiYK2HSPOf39a9VRTGFOo09vpRhYmYVoqC5jsAgd30CC7qYQHK8N3EMl3EdjpFgBbaLKyu91qB0K6a7/a0mlifj+TVmldec6xmPK7q0z98ZNEuQOzt2x40ldYHG2Tl9vY9psX53euFzXdKvfdwNurRei+4B4vgrGQaRNO0fit+S9ViZuebsA/Nrn9K4nmyTic8QasuLoywJwfH31iCApi4pyxWdXIpTXofLW+Ck88r2kM1IvA2BwfsXaQoX2AkzLMAyENFDCmxqxk87gMClGePv5l97oRfteXz6WCA2KuTJ/3bzYTa71Pw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5QKB5Pv/hgrsEAilKvMQ+7e8q3vpf8AONysjQpmBmbU=;
- b=DkeU/YvfjumNXmyiYOzmjZu6qXTPKvMy8Z9AxCQikeleV+t7vqxFtHohTLgy7omzetJS5IWZm/mGvyU4W0tQvdoLVEw1yW4qZH1FrB3Hlgbng/bereR07Gi0lecxih4ihJcHOGaOg3X4tZyQSkMFLLQoyxuzYYkIy0WKV9ndcqsSxaHpc8ACX/xtOEPUZQaN1nOl1jC43jhsN7qVDTvstgYj2estIZPd+L8S8FN+Be0M710ZJEPBb34R91Yc9BVDXG/VNbNy1PJXq3x7CZ+o4osNnXMRFp+VwWiuOu5+2kRUdCdvd3bBT2NUUFFcOI8JpuyAWW1Z5HUFZoNEOM6sCQ==
-Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
- (2603:10a6:20b:7da::11) by GV4PR04MB11356.eurprd04.prod.outlook.com with HTTP
- via P2P; Tue, 22 Dec 2026 09:49:49 +0000
-Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
- ([fe80::47e:af5a:c2c:93bb]) by AMBPR04MB484752.eurprd04.prod.outlook.com
- ([fe80::47e:af5a:c2c:93bb%7]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 09:49:49 +0000
-From: Sherry Sun <sherry.sun@nxp.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
-	"Sherry Sun (OSS)" <sherry.sun@oss.nxp.com>
-CC: "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, "robh@kernel.org"
-	<robh@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
-	"Frank.Li@kernel.org" <Frank.Li@kernel.org>
-Subject: RE: [PATCH v2 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key
- E connector
-Thread-Topic: [PATCH v2 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2
- Key E connector
-Thread-Index: AQHdkfSoww0k9oSpTEemVtMhUz3NMbdoyWqAgAAExSA=
-Date: Tue, 22 Dec 2026 09:49:49 +0000
-Message-ID:
- <AMBPR04MB484752716593CE6DC95FEDF5199258A@AMBPR04MB484752.eurprd04.prod.outlook.com>
-References: <20261222-imx8-m2-v2-0-32493e4070a1@nxp.com>
- <20261222-imx8-m2-v2-1-32493e4070a1@nxp.com>
- <sashiko-outbox-284072@kernel.org>
-In-Reply-To: <sashiko-outbox-284072@kernel.org>
-Accept-Language: zh-CN, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AMBPR04MB484752:EE_|GV4PR04MB11356:EE_
-x-ms-publictraffictype: Email
-client-request-id: fa63d3fa-9cfb-42e6-8463-81c9771fcb96
-request-id: 738921c6-ef43-4805-61ea-08df6010eb49
-x-ms-office365-filtering-correlation-id: 738921c6-ef43-4805-61ea-08df6010eb49
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|376014|1800799024|19092799006|366016|18002099003|22082099003|10067099003|261021123027099003|261021121427099003|261026140227099003|261009220027099003|261009223027099003|261022105027099003|261022075727099003|261009223327099003|261009221227099003|261028144727099003|261102123227099003|261009221727099003|38070700021|6133799003|56012099006|11063799006|4143699003;
-x-microsoft-antispam-message-info:
- B9JPQO1EWjRx1+KRFMj5sy6lecLKXK23VwS07snPcVG40VrbnQrBChZBO2dZxzH7Klm7w8jA5xldrE443gL8U+w+c9IL4v3vKY1HndtJ4um8N61saUBYlBEC0Xu10GGLT7CTw99sK4qVCoQqfiFgSyXIeJRFj1ePDyVnqpkEqaD9EIx0JHToimXZ4l0gYXps/9zewXKIlDfemoAMxkjEOaBvK+sMlp9nsoIFiAVoYEoz1kyplTTz0RT2myEbkg6MD5K5AvALuC/7xxarwCgVN+YlSHZ95vxLPBfhs0nVDkygn6PrCMMQ9Btu3nvwpqnY0+WY6fpdsmQVW+cgMD2IOnlueOBZpo4GaZt80puMOW1CdQTgRa2s0w1yqO4UQ7kiICOJIAHL6uMA7OibdroKH7ONuWbEaHHcp/qQXbUoVLsoSefb57voKA8kfHYueMbXXQ1C2nPKccfv4+ts5O7uuzAddcfgkFxfOGOnjPq5AwGwh5D51TfWc3KoyBL3Di5CErl2xpzIoD73FDvrpJUrzHz77OnpHe5ZPsCiPp5BACxeHQLwsemt2YvBMzbxNe/aU5Y4usNo0SD+29BKlTBA1/TR4w+mnMXl29IOgcltWbsBNx2Zpod3+YCKs6L5eCYVUkaiDVyjmb81s6lgtBcajVVtsrg29y8BMC7KGsNyr6QxPs2cQa2NAfcPjpBnsQbUsgDUl/FFDCVVx7MvOtwVlBCQu0Jce06Gny8lKjVjfnA=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(19092799006)(366016)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021121427099003)(261026140227099003)(261009220027099003)(261009223027099003)(261022105027099003)(261022075727099003)(261009223327099003)(261009221227099003)(261028144727099003)(261102123227099003)(261009221727099003)(38070700021)(6133799003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?nULYtPDqsOtiSdL7Q0EknHAIIekHJ/zA3Gm4/HpsUNhjPHIsOZJIBZKMlfHB?=
- =?us-ascii?Q?xuQyXqFRMHhQbx7KBo02L/HPkSZuqQH7W6J1Lymm+XtessTdSzndgHcBcMjs?=
- =?us-ascii?Q?XsC2v9wdcoHeefS4nd0jgmDaeo1m2TdaXhadAI7yS/+8vPVnLHFHTezXb7ps?=
- =?us-ascii?Q?5zOPEANtMRZ3GcV9hhitb2oEWiCyKH+G+2bsGy2Y/7rZ6y+cJjBua+/92hW6?=
- =?us-ascii?Q?64pj/V/TqoW1E88qvSMEBsIzCzZajpLrfzUVbov6UaFqv2DfnivXs9f5QN4c?=
- =?us-ascii?Q?Z5JvuB50m4otVYy7gtTUyEOliG9WcdxWCqWf7qsSuhTe7WA4Vx5KBLXykp4K?=
- =?us-ascii?Q?Wvy0duEb041G0g3xj3wY5nf1K/hBQn86Y8O74NOFyt+V1yEoLRwijYVK594q?=
- =?us-ascii?Q?lydlg4M66wxtGXRo2ynHbCzRBWw4TFFy6p9AYxCyPPFR5HyUUglqg/T7fNQN?=
- =?us-ascii?Q?igFr6U5xjH+3I1PCS6n1AD0c0Gty3iAJyJL0fP0oowkcXy/AI84WqMWrJJtY?=
- =?us-ascii?Q?QBa/g0EIMxw9iK68U90lGolzBC1sa22wGPIvnEZgRn2dgEdxOPsuVHKhSKjW?=
- =?us-ascii?Q?SMkEpd+MJ1NNqQyLT4WZtSESmPOQqAnTVygtjFGT1mJEiX3vrsEhxUH4/sB7?=
- =?us-ascii?Q?Jx/evI+oxRNEdU81TK9mqKE9AAmYjjPsfeVMJJznrZb9rI+XaKZvldGT7eq5?=
- =?us-ascii?Q?QGLsp9Aay4K01u3+iV2DVXDBIxAdkhxWafw2/NWEIvcjXG6QCnu340H4gjmT?=
- =?us-ascii?Q?ZAzrukbxgJVTf0829li4pyfNLj1Xk1l9jWx+kjFMU+9aTV/U268RAoyIypkF?=
- =?us-ascii?Q?jlIbXgk8EQ4ldcO0MOgzfV0kpo8m7PUjPeoLycdR/vnncL2MyVoyJwDPuoSN?=
- =?us-ascii?Q?iZnFJ8UdtvAtGfao4hflQLJ/2LBbyRdGkwX+WvdeVCt2PdKdIvUqqTYCBLO8?=
- =?us-ascii?Q?OFC+NbJTzINe6a/s9lzRw0YILjXV+IENkVeJkkVBQblXwciNqmeZ2NwZ9nQP?=
- =?us-ascii?Q?jAxuM/8wAeOlQ9HiDKvpt01ZuonlCqY1nRNBoM2C+ip/KHtshHcLXq7Lgnej?=
- =?us-ascii?Q?NHBv4SQNP8R3N0eleA9U1xav4vQGinzNBwMcf3NcRaAhumoyXO7HIrlsS0b5?=
- =?us-ascii?Q?LK5nMjywM5UlI1EhzNycCr7lOwz/wLGyd5UXzmuGiMgSjHewDo5rNTi7bmCV?=
- =?us-ascii?Q?X0pp1OvhvN8FggvHgB5xNPK1xWnYhIjG1+XEUC0zqc5uz5D+jh8NA2Zwpsrq?=
- =?us-ascii?Q?XbX/9/xUjBWAfUI7FmWm0+oeSZCK+0QtDRby2FypD9WIn1iTjZDirRB67xrY?=
- =?us-ascii?Q?ppSpB8l2Z9DOwwOYrkRKeOPVLf5FCGXHLtf+ZnpkxOG4sxFr+uCfAQ78USdp?=
- =?us-ascii?Q?CQ4I/Z47MntfG8QC3cislRiu/r3R9HfeZ1UUlOKZqY4sE7h9J5Y2n83+IWkt?=
- =?us-ascii?Q?BMYGl/M9SA4haIsMBv0Tl6soMAr0ppY/FoXYbsPh6k8k6YAqb+zyIIl68D9c?=
- =?us-ascii?Q?E4ciMsjQ++JcCZQy9JaW0O/CYD7jN4HI67vWYROyGzmpS/6CHfQ9AQmk3wz6?=
- =?us-ascii?Q?QZ0xw2i6vRNPrO5QibFtP2SDZ458eEGsXYat9zGDuHclnObftNUtLPdNHROa?=
- =?us-ascii?Q?etUm7N0QiU0+jDnkNPpYjyfHouVcVplVjgF+hZfWPBLsHkrUekAVSmnvU4Es?=
- =?us-ascii?Q?DKao4t6PgZg8FcxRomz/a57AQgoLLkMLizDRk4RivWWh8eOu?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U3x1N1pU
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso216315f8f.0
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 01:54:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797933262; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EURaTnwqYUD+goH7AbPurBi8ZB2gFCsRMKROyg7g83TQnrhM0D01OOQ/4lX53ST2Nw
+         IyXW5eXaSj6NQrC/zD4Tmz+8+pl1qa1B1rSA+W6WqaO3Yn8cGH9DcJTKUBN3AqO0ys3O
+         1p4Myh6cHe590LsZo0eN+pDsd5MRPfT6je/lgw17wcQqrVtqE1ucMEwxXVYCY/rzHtwB
+         w74qGt4lrmkpdAQyJP0BPSamFn6XNm7+Lma6fUiAPbvLWKJjI0qoB0DFX28rCznklIQC
+         lay5FlV9XfI21aqWCs/DpQ4DNxe/14wsfBpnyeWVeEx+8TjkyEz2cr/8i0X8+0LxOrOG
+         EMpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Y1DwMRH45CjYEqD67X+uenCOK+46RQHbVTAtiAu0BLw=;
+        fh=bjXVA3TofVzIMjFVEAyI8JlsOXvWNGXOCUg+EsNfWic=;
+        b=kV5b4esJzaChmLOhz4W/nZA2bC15wpE4H2m0URn2UxCbDt9XNkmz3yj4tnz58XwvAl
+         FiQRk2zpnRLcZ00X0SZ1pWQ0zs6C8mFG6PNkaXo7+03kh9CV9pKxLB+XKlAmekj54VX2
+         mFjA0U88lKpXJTyyXcTbsBUPA4qPmt+JDbUWeNtwZOTnnIvVMTkwYlMwJy8c6Nktxcjg
+         Phav8M8RJegXbo7F01CF1TueGO7xlhKxw8nIBVo/UZdwo8eUycbFM6su4lINKYr9Q43c
+         pXfBWtWuk2EBps4eWz0HJDDTx0NZ8A36XMQ27pzsN/yZyZ2SW3nXednIw4iitCjINlbd
+         CbaQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797933262; x=1798538062; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Y1DwMRH45CjYEqD67X+uenCOK+46RQHbVTAtiAu0BLw=;
+        b=U3x1N1pU2DRoM6S71+L/zdX2JSzevm3mWzQ/LQBiStu8AjkmuzjmA82oRuI/zKLmRl
+         tA2NrdHk6/Ysxm6A44L+vcGlxqEWE34ebaV/TRPsntsfCzmAuTgcper1AyYUEF0iVQ6k
+         /ld76zq4Vitu2eTm0ZIwzxrHmHOUopkBNZic2ZzTlCLDHyYR+KDbzX4GVROYSlInk8Qn
+         RJcDaAHlr9ZvZf1MfM05g9ITqA5tGChq48kITDQIjUOsTFh+dHtDxD1DHQf+St/NjtTb
+         93mGaXBu2zA99nZBDU9xGnMDwG5F/CB7RN88QN1CDoPZ95Ue4i1SdSuDnL7FZi58JLHu
+         UIHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797933262; x=1798538062;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y1DwMRH45CjYEqD67X+uenCOK+46RQHbVTAtiAu0BLw=;
+        b=DGnqO3VBLOlKrlxeLieAohZI5Iq4feCSIoaqDmFny851/dfWGwSt+ZjRZ6jMxT6hkw
+         UQ5012XW02gHU4X6FnOZl7BJzTPZRdGrBJlSfut7w74Py2FIGQQWYD+ShCtLwk8Sp8QZ
+         ITx9LGlemlFnm+YYVIKI4g39BLx1p3kyLA5ukIN4KSbUV7BEocAH0RNFHvqBtmkJOhf7
+         ENh24Hh9G/69rGh7OoYprtHl0S/XypmcQt0voY0LjkOzH7Win3GcpHQvthxnJsRW6BJA
+         R3RsvzNN0QaAUt2CvCwjM+T82vPH1RgXs3e6cdRD6daedTQv4mOnwZkUsVVEOBIneIkN
+         LQeA==
+X-Forwarded-Encrypted: i=1; AL+hErHgsFeBmxO1NzOQYs6NxBWu2vF/YV9FUnfT/i5IhoPTwKaRmJQFEg01wLbDYmrlJ3ik9m5sD1vXdyEW@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnninPZdwXK+oynAOgiya2wGFCZkUQ8KvN6YAndygff3/vP416
+	u/+E/Gi2HqcDbzSPXNIcv6t4y+jYa2gJXKelrFunsSvmOfmWQdGGaoxB9aKthPhLaTS/rXRhzcL
+	Zi507G4797Xf0JisTtJZ8q7bnX+FOcSg=
+X-Gm-Gg: AZFdTZdVy0qHNpQXa3pPot/mXha5Un7NftjwGh5AthiK8ddRxKTD+ophRy0lwKta4XN
+	JZCVT95aFHySLvB36xy4u7pqPU3uQkF4LzoS9U0FUXvcgq3Dmh9OALJjJhTIQ+ZJrWq8VKYX4Ya
+	RrGLr3Gr7liFvgmXAFW6s2KTc0AiFfnjpxc8iOMJEFt+QS0ULty+vN5pRfBlEbhyl1tCU925T4l
+	r2vJiBXQSRwJY23v1Sw0wNKpPWU79rBDMN0L4Oe/fhy9JeJGpCSqk8bVfRQ+n93W41MtNCvlIph
+	oUz657U9DuLZqJ5gIy8fAnjtNd5aSvbsvbnl5X/7NlXLSumxf2N9ohBv3EBuJUNYhX7V6FxdTIe
+	LQ3NDH2s3/HmytGFEbEzLTHLfAU7D0ZxyGKR4Yr7qHIehVc453H1OzJuUoKb95SNTv456PuksOt
+	0DzYBARWT/FG3c9DC/HcxEsmfMiKKF58OwThylV4npiGPzn1s7ybOOJy5Ny7fdIiNhbjpwefjHG
+	VTFR+qFDA==
+X-Received: by 2002:a05:6000:1843:b0:4ed:dc99:c51f with SMTP id
+ ffacd0b85a97d-4f00dbfff8dmr2588581f8f.23.1797933262181; Tue, 22 Dec 2026
+ 01:54:22 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -150,84 +106,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB484752.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 738921c6-ef43-4805-61ea-08df6010eb49
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 09:49:49.2819
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: aLcLqAfmVWoP9Z6JmTC6jYRkpH+yf7lilnIfMsSfB481BblvScxka/M6juGukOWoBGRaqBRj+6KVxatXKSz7Rg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR04MB11356
+References: <20261216-divo-ssgrlpcsrc-2954-cru-v1-0-c86c73762e16@renesas.com> <20261216-divo-ssgrlpcsrc-2954-cru-v1-2-c86c73762e16@renesas.com>
+In-Reply-To: <20261216-divo-ssgrlpcsrc-2954-cru-v1-2-c86c73762e16@renesas.com>
+From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
+Date: Tue, 22 Dec 2026 09:53:55 +0000
+X-Gm-Features: Aa3M54qQh4neDypaemFyaOF62YZx70TfAkdLcNZg9bikIx-tb3tJ7m-IB5mIiSA
+Message-ID: <CA+V-a8uQA2BFrW2ftHYQJ3XzO4ymOk3O4REbT3bBWMhuJqgDZg@mail.gmail.com>
+Subject: Re: [PATCH 2/7] media: dt-bindings: renesas,rzg2l-csi2: Document
+ Renesas RZ/G3L CSI-2 block
+To: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Magnus Damm <magnus.damm@gmail.com>, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, linux-renesas-soc@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-media@vger.kernel.org, 
+	devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> Subject: Re: [PATCH v2 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.=
-2
-> Key E connector
->=20
-> Thank you for your contribution! Sashiko AI review found 1 potential issu=
-e to
-> consider:
-> - [Medium] arm64: dts: imx8dxl-evk: W_DISABLE1 toggled on cache-only
->   pca953x in noirq PM
+On Wed, Dec 16, 2026 at 11:43=E2=80=AFAM Diogo Ivo <diogo.ivo.sx@renesas.co=
+m> wrote:
+>
+> Document the CSI-2 IP block found on the RZ/G3L SoC. This block is
+> similar to the one found in RZ/G2L platforms but requires a different
+> set of timing values for the D-PHY block, supports higher maximum width
+> and height in comparison to the RZ/G2L, only supports up to 2 data lanes
+> and does not have the CSIDPHYSKW0 register.
+>
+> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+> ---
+>  .../bindings/media/renesas,rzg2l-csi2.yaml         | 23 ++++++++++++++++=
++++++-
+>  1 file changed, 22 insertions(+), 1 deletion(-)
+>
+Reviewed-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+
+Cheers,
+Prabhakar
+
+> diff --git a/Documentation/devicetree/bindings/media/renesas,rzg2l-csi2.y=
+aml b/Documentation/devicetree/bindings/media/renesas,rzg2l-csi2.yaml
+> index c5c511c9f0db..ad78b662f9a3 100644
+> --- a/Documentation/devicetree/bindings/media/renesas,rzg2l-csi2.yaml
+> +++ b/Documentation/devicetree/bindings/media/renesas,rzg2l-csi2.yaml
+> @@ -27,7 +27,9 @@ properties:
+>        - items:
+>            - const: renesas,r9a09g047-csi2 # RZ/G3E
+>            - const: renesas,r9a09g057-csi2
+> -      - const: renesas,r9a09g057-csi2 # RZ/V2H(P)
+> +      - enum:
+> +          - renesas,r9a08g046-csi2 # RZ/G3L
+> +          - renesas,r9a09g057-csi2 # RZ/V2H(P)
+>
+>    reg:
+>      maxItems: 1
+> @@ -133,6 +135,25 @@ allOf:
+>          clock-names:
+>            minItems: 3
+>
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: renesas,r9a08g046-csi2
+> +    then:
+> +      properties:
+> +        ports:
+> +          properties:
+> +            port@0:
+> +              properties:
+> +                endpoint:
+> +                  properties:
+> +                    data-lanes:
+> +                      maxItems: 2
+> +                      items:
+> +                        minimum: 1
+> +                        maximum: 2
+> +
+>  additionalProperties: false
+>
+>  examples:
+>
 > --
->=20
-> commit 80baeba079e53758d518a225771340ac3b70dd92
-> Author: Sherry Sun <sherry.sun@nxp.com>
->=20
-> arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key E connector
->=20
-> This commit adds a pcie-m2-e-connector node for the M.2 Key E slot on
-> i.MX8DXL-EVK, links it to pcieb_port0 and lpuart1 via graph endpoints, an=
-d
-> moves pca6416_1 pin 13 from the reg_pcieb fixed regulator to w-disable1-
-> gpios.
->=20
-> > diff --git a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
-> > b/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
-> > index 71eff3efa6d32..b71988086a08b 100644
-> > --- a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
-> > +++ b/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
-> > @@ -42,6 +42,39 @@ memory@80000000 {
-> >  		reg =3D <0x00000000 0x80000000 0 0x40000000>;
-> >  	};
-> >
-> > +	m2-connector {
-> > +		compatible =3D "pcie-m2-e-connector";
-> > +		vpcie3v3-supply =3D <&reg_3v3>;
-> > +		w-disable1-gpios =3D <&pca6416_1 13 GPIO_ACTIVE_LOW>;
->=20
-> [Severity: Medium]
-> Can toggling w-disable1-gpios on pca6416_1 reach the hardware during PCIe
-> noirq suspend and resume?
->=20
-> pca6416_1 uses gpio-pca953x, where pca953x_suspend() puts the regmap
-> into cache-only mode in the normal suspend phase before
-> imx_pcie_suspend_noirq() runs, and pca953x_resume() only exits cache-only
-> mode after
-> imx_pcie_resume_noirq() completes.
->=20
-> When skip_pwrctrl_off is false (for example with wakeup disabled),
-> imx_pcie_suspend_noirq() -> imx_pcie_host_exit() ->
-> pci_pwrctrl_power_off_devices() -> pwrseq_pci_m2_e_pcie_disable() calls
-> gpiod_set_value_cansleep() on w-disable1-gpios.
->=20
-> _regmap_write() silently absorbs that write into the regcache and returns=
- 0
-> without an I2C transfer, leaving the M.2 radio enabled during suspend whi=
-le
-> reg_3v3 stays always-on.
->=20
-> On resume, imx_pcie_resume_noirq() -> pwrseq_pci_m2_e_pcie_enable()
-> likewise writes while cache-only.  If pca6416_1 loses power or resets dur=
-ing
-> suspend, the pin stays asserted through the 50 ms power-up delay and
-> dw_pcie_wait_for_link(), so PCIe link training can fail.
-
-This was already reported by Sashiko in V1.
-That is a PM ordering concern instead of  a regression introduced by this p=
-atch.
-
-Best Regards
-Sherry
+> 2.56.1
+>
+>
