@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797967123;
-	b=tze5Te2Ga6pspENQ6n1Sk6ia6RAgAjuUM58SdrJTIGCS1hML1famY52hxCN4IPAV7SLm
-	 1olKrzIFV0MjJ2D39kf81LbwBZhlo2Hw30X24367US2WxEtTRryx9da5vuVEL77CUJHeK
-	 gXlxnAk0fjt5ASoC4j++83ZpFPkFAXj5IndzNbFCnVqB0DDJ38Ny9O35qELcibcjelT+v
-	 yGd9WF144GiY7vE8pDLXrHhtgLommzyvmPKpuUfngvOc/1/A2s8l7SGxBoY63mgkLs9dh
-	 hW4pOiFFJkn5UO/Meaq1itBbbePtqPeQdVh2dMF/NiT+3fPoVIWvWTL0WQbaVh4D+ig==
+	t=1797967124;
+	b=lusKuOeqyeBlDYj1MyH2aOeNBXqH0a+AHAClDn/Zc9k6zokFEziBkoxDSr2k0bNtwX1b
+	 KecAVmbqETA/Yoego2f5br14TlzmsUv5SRFU2L4r2CRo3YuYmYEAZvVnK/OnfPrkdt9WX
+	 pC5wJwFuEz6EEzwsGfPAO9xs0Tu+tJVxaaOZpxIqekYYHpKXqnBFM0H4JTbRLsTmcMh7+
+	 YOzl25M98KnuXaKP6hW7YSlIr2VffKltiHMz5nby2QkDho6Hp4FqKNb0ft86x4WNT0Mbq
+	 3qm6tj782d4wkngawIF/D8koSlIEdYCkacH2TJKpzwcZC+87x/vKGsz8wzVDNb0n97w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797967123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797967124;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+cV63b7VDABegvMogcha3N98iQxABQMaK3L5UjED3kI=;
-	b=VfXGh2GxnVcz2LDfKrZFfEuriv4G1lb0desM0hwzwmlH9GxjQ272I5Adh3JewcR3vI1T
-	 cjcctVAGeYtjYDOt0wWKsiIJfiaokOCaqgFGVcCrnqXOWdLLJT55GiXJ7r2MeyUI0aAih
-	 Qp/meWIe8lKtq7To0W1FVzWJPwda70/g2peFynYoHBgGduEVKAyg8BJSwvCbBZNvsJ7xZ
-	 9pyZ963D8oAsADQPJ+WKLv4zilFLd9GD6nnEy+yJlyoZgbCLrXUpQpj8ldJyW0YX/Jf+O
-	 vKZj8dKQzLFz0xpzpdAyPmjSKpwCRG8AGKdwgxKXi5xbIx22w+XEYvQkff60lEsneyw==
+	bh=PIKBAS/ZBFkamLysXddVIOgXCetrKxb7+5zM+Pjwx2A=;
+	b=KIB3r5aYt0h4kTeDkv+3ThBz9CHZv1iEQPcIN9cs0wcXpmRhUr3nFKLdFJ1BoMX8jsYf
+	 yjJMa1muUgE5Vd3WPKgVX0qBY+hi8qCqNQprXGTWwjyBgR+kJBY1AbOJ6TjWDeEz3Uur5
+	 3XWFXqLJ+99y6bPMFYbnK6NGLIHTNLaKRPCrP9ISyCPXh7kA5Clw4Q/nMuUmThR5VB5xq
+	 KYgXSVX1dQdYla8bjcqqn53ZI7K+RabTOfCpQ8s/rvwfo63AJjyhbZQx6ePRQuMSKriEZ
+	 oV0zC5k9+CYgeTRGNwBieXrY6AqYu9AqssjLlHCgo4Y9ULfsDNFb7rCh6ilIdiHux2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pydKeXYy;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gn4gOKtg;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C0960A2606
-	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 19:18:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12C0960A2606
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE43606A68D
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 19:18:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AE43606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pydKeXYy
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ed62c3bb67so723083f8f.3
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 11:18:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gn4gOKtg
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso649000f8f.3
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 11:18:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797967121; x=1798571921; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797967123; x=1798571923; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+cV63b7VDABegvMogcha3N98iQxABQMaK3L5UjED3kI=;
-        b=pydKeXYynRvqURXt/U8GQUfKHwby984B/jUX1iMGAnYUC5h7QFRSJ2oyUuA0xxmx0t
-         jBAGPMe7O4bDWEldYTM/WQyvFDgIaYBC5ebWzUu1mgCPKXZg9R3V9rUMDINv1vTWtGQl
-         CicD5GdhBbTK1ug4BMzRPv4tECdSu2Vak158aRtIDFSLo2rlCplm46b41vsFyfiBDN3E
-         9aSEtvUg1+++EXNjKZLmI6ZaUByeR1tCl/1QxuNldz6jWcGmtVbPkg0Jg6FXoTBj/EFi
-         Wulm5l4KB9UC8I/mw4Mwwe5mKUnsXF46HOuY3diJb5wN6GcaB8ajvWTWs8fOKHPfJeVP
-         h7JQ==
+        bh=PIKBAS/ZBFkamLysXddVIOgXCetrKxb7+5zM+Pjwx2A=;
+        b=gn4gOKtgz3IvT5+dt+me1Z5+mL4HEcyulnPudOH/MpjX3fxXQrStOwGXl6A2Uzgt13
+         gSN6WqqHuMw0gCEtPOvlCQ4YrcgIhvRn9fwFjG9VpgwyTP+9fdJ4bzxjMvbUDKfPs0rL
+         bwmZOBcztOf1H6KyrL1/eFqXYY5ZYtNkq553VjhUdnnxcE/o9oU+l28go5YIXe/IGPjt
+         G+tIsMHkxgeC9OboZYoWMbYomJh1mQvIYjU8daZp4ykzXpsCQq/p6VM67qO4B6x7FrCr
+         ZP3UixCANx9ijfz+AmIj0NUGs0HXVIyxDqjbsb65SIAABnC98TsESZ2W6dgvqYEKAWnF
+         H6Iw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797967121; x=1798571921;
+        d=1e100.net; s=20260707; t=1797967123; x=1798571923;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+cV63b7VDABegvMogcha3N98iQxABQMaK3L5UjED3kI=;
-        b=2DKtcnfgba/dTIuZkGI52YzMsFGZP5RXQ1daXPefvZDGyJiCDYi/dkVAyF17mHs1hJ
-         GitTAUxCCmW31cqRjJKS4tKIKsQcyFsdKrWfKjSgsFtLFV/Xs0ngK6AKYc8iaz1oH+7z
-         rbAUN9iDws08djZKW4qsCK9/PJ6JMdgQ46KZRYd/9u26Zo2izYARsH6zgdFw/uLetciB
-         KF74hzCxHibVrU8B64Tn5EoqZX4xhcHSTZKHjJ2M1TWdFF7AN09/rpxObOldDOs/Niu3
-         IKnskUcH2UZh+bWHs+5zfi87JjEkwD4Elfly9QPXjndKyFkRnCug/Y0EKBFrPjaeM9EU
-         BOwQ==
-X-Forwarded-Encrypted: i=1; AL+hErH+hXSA+kuDtn/QBEuLmevgQYnvWsTe2ee14iTNwVNqY8ZoPPyOSKeiPfNAWoMiNK7U6b4O3fqIAOSL@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/QTmEGHz5bZ7Zwbpo7/NeWJ96wfog468I6MjpL8dd2cY02S3k
-	NzwhzwFizRzUbam9Fp57otaV7nP4dcpMuVa01v0Jme9XUn5VO9S7WSir
-X-Gm-Gg: AZFdTZfXuSZJGktJDpe4DblYK9QRM9qO7RqwmJhbbEjKpXcr7RZXwpUWgJBXGbHdX+4
-	7nC9rF0JDe6jI+DlWvBhGpXU7rD+ZcUYuFMvJai3zDMRf6PThZYqhxC04nVh0JAYBLT5e9ufv9k
-	2vCwuOuxnny13GgbQYI/qifmCd6lYlygvpe+o6CZ1fI7DIVqJYkUd6c6wZZ3HuookQCse0moJhS
-	2mg7lEtnxOaqCRXjZu6D+47f+sACHIXE8BhVj4USoRy31vxE9ABTSUPJd9olmN7QCI3OTrUR2xp
-	RIKHflM4WaH8Js0H7g7RjE0sI/priSqAHX+K3jWxdbLP0vyg83DgiJX5Y+uTBdfw/zGCIQJVVga
-	HpPUU8yYzximaJEtdLJxP0AhwJ8twq6oEYFA8K6RyyXp7/SYM1hm+fT/q1cTiWRvxdGFy3QhIrS
-	sc8m5aFREHn5qgFFwXhGzJCzgLQocE+xwvCAtHQF9Vnk2UpIT52w7AqBi5bPn21uz/8LLvwicN4
-	0Sn/M127Mf6UlCGORWlSlHLzVC3QCD1qTwwzzyOuHfqsG/yj+jwQL/hAeXCQunzWGJupiCTlcV6
-	u4HwxdL+LUub/oAdRR7Q0uHF+uGW7bp9YDJuuJhpyvPM7klTjWtyh0GB0Kp6XNKyDKqwXCMQDAB
-	xlusUfka6YgHpVQkms9UmJgfHDdA8BCOEXsYJDcLVY+nc7EaTHYKR5+sngZ5Jnf8NKDRTrPO9DC
-	ofKoNg5cm70bjzCFufzS0EvcgepRynMVCylsGWqVNraVV+6xqhfsguS0UggZIkhjKls7tm1EuQG
-	w==
-X-Received: by 2002:a5d:64c9:0:b0:4f0:42fa:8b5a with SMTP id ffacd0b85a97d-4f042fa8e31mr5416122f8f.3.1797967121392;
-        Tue, 22 Dec 2026 11:18:41 -0800 (PST)
+        bh=PIKBAS/ZBFkamLysXddVIOgXCetrKxb7+5zM+Pjwx2A=;
+        b=kbkeU0peSOpRMjoqpMWT20BMGdspAVtbmjYkryYbNn7d9VzzA+IzzyMPfzm6uB/Kz4
+         sNYH4p8iIJQkKksUOMbiPqv/7SSOOckVgGfpkCIYnXmiwubls1kReEgXsBL8Un5dsLxn
+         Xda80VDgqcQ1l4MNBYuGO7WX745CtacHYpPojfmFeErSRlyN9kx8ZLCiB0kupLtvrPK7
+         jFhFPAXi6MjLS5/2eK1GOGKV938gphvuIKLSJrhLSanN0O4/3kbLqnVBJ0FV/ViiRwAG
+         XQS2xDzKNMbM30bBZfV0YaSbCfAuVPiU6o58y1YtGrb9KLTKxMVGf7DraqaGSWmf1D32
+         mW9w==
+X-Forwarded-Encrypted: i=1; AL+hErGcmJBTzLm9Hnrm5pk0/eOuWqBWb1p8Ewy09becZNuqIWBi8ffB6WTSUjZFDIYO0dMitpcPxOHeMFXD@vger.kernel.org
+X-Gm-Message-State: AB4q+uELXo2HFdeB8asGrZMuTquhCmc6lMFpmSK9dIDL/EG/emEB62s8
+	cBCf5+Y6Q3eB64fM9OqKoR3+idH9RBb1PFWhGWbWT/g0ggGsEoBuA3an
+X-Gm-Gg: AZFdTZff2Jvc9jQPV1CM03FJJD3D7TPVl6AHhbdElZSzEvENnubTqDm12jpu0/K5yrV
+	Y+67/jtLycvllTFXL6yKvXLMEmBd9mGo7Bj+RBRDK0FZfoQ0V3xGlkRo7Tz9Hpdaljk8QEARcEX
+	+RIbubmJ3ehiUwkJQCmZ88n32MzBRgrrdaOhmFlWLWNojT39KsFo2wukY1eTNDs1pdgYFnYljLn
+	lZTWXE4yGys7xJJYnH0l7g+iGnzDh9TJ0ai08n50gtQmU8TLvZAckCmZ1PHwdA5j89tesxGpzgp
+	/1KtfmQ4ShkLb3TfKsCWZhI2F99x5ET8CL8NksTm2kbzsU5T/pPwj6I4WeBNHpqpvF2qwnYaOX1
+	sVeYUBj0Bl6MvR+LkvbtAwZOu++//TXlpLOoFV4S/KK30asV6M6hp8WhAfodOB5xaS4XT/WYzrP
+	C1cWUveV3B4s7Lc9HDZQH1rODJqHbllmT9SeYpmBg8zbCZkX7TVClXrA8tUjHJyZU3JAP50/1iE
+	24s5HXzis2DJCf1cBIQoYlyMJQdJ0CK3JThlz95imMlxUupGyFLhncbjp6jXBUA7/XmZWZ9p/I9
+	lkikXc9bdRQialAoba/Of49OyN1sY26zaoQ/+E35oRNwItx5GYAUoZrSDA0kaizT3YhccNrBmmH
+	ffCc+MVj69ISgCk5/rSsuIf3hPyMjlhe2IWjAQyTvVlK1v4+exmrHxfKp6EJebv4fTYrNi4ASmi
+	AhC05QooGc9Ejcid0SKapXFJ7sJftTZI5Mhq8Ta/FRKP9oxw3uBMeROMgLR+bk7Slx/a/LTrxiY
+	A==
+X-Received: by 2002:a5d:5847:0:b0:4ef:f9f4:7ec4 with SMTP id ffacd0b85a97d-4f00dbf8f7cmr6630346f8f.46.1797967122572;
+        Tue, 22 Dec 2026 11:18:42 -0800 (PST)
 Received: from threadripper-fedora-workstation (cpe-109-60-83-32.zg3.cable.xnet.hr. [109.60.83.32])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff5baad8fsm9947526f8f.34.2026.12.22.11.18.39
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff5baad8fsm9947526f8f.34.2026.12.22.11.18.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 11:18:41 -0800 (PST)
+        Tue, 22 Dec 2026 11:18:42 -0800 (PST)
 From: Robert Marko <robimarko@gmail.com>
 To: robh@kernel.org,
 	krzk+dt@kernel.org,
@@ -99,10 +99,11 @@ To: robh@kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Cc: Robert Marko <robimarko@gmail.com>
-Subject: [PATCH v2 5/6] arm64: dts: qcom: ipq8074-hk10: include PMP8074 PMIC
-Date: Tue, 22 Dec 2026 20:17:08 +0100
-Message-ID: <20261222191825.1086039-6-robimarko@gmail.com>
+Cc: Robert Marko <robimarko@gmail.com>,
+	Julius Bairaktaris <julius@bairaktaris.de>
+Subject: [PATCH v2 6/6] arm64: dts: qcom: ipq8074: add APSS CPRv4 and OPPs
+Date: Tue, 22 Dec 2026 20:17:09 +0100
+Message-ID: <20261222191825.1086039-7-robimarko@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222191825.1086039-1-robimarko@gmail.com>
 References: <20261222191825.1086039-1-robimarko@gmail.com>
@@ -117,27 +118,217 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Include the PMP8074 companion PMIC description on HK10 boards. This
-provides the S3 regulator referenced by the APSS CPRv4 controller and
-allows the HK10-C1 and HK10-C2 device trees to compile.
+Describe the IPQ8074 APSS CPRv4 controller, its calibration fuses and
+voltage corner OPPs. Supply the controller from PMP8074 S3 and connect
+it to the APCS array power mux.
 
+Add a CPU OPP table and connect all four Cortex-A53 CPUs to the APSS
+clock and CPR power domain. This enables CPU frequency scaling, with
+each CPU OPP requiring the corresponding CPR voltage corner. Use a
+standard OPP table to describe the CPR performance levels.
+
+The cpufreq driver uses the SoC ID to select AC or HK frequencies. AC
+supports up to 1.3824 GHz and HK up to 2.208 GHz.
+
+Pass the speed bin and fusing revision to the controller and reference the
+TCSR register that supplies the firmware CPR mode.
+
+Co-developed-by: Julius Bairaktaris <julius@bairaktaris.de>
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 Signed-off-by: Robert Marko <robimarko@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/ipq8074-hk10.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/qcom/ipq8074.dtsi | 136 ++++++++++++++++++++++++++
+ 1 file changed, 136 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/ipq8074-hk10.dtsi b/arch/arm64/boot/dts/qcom/ipq8074-hk10.dtsi
-index f5c125e20ada..2d8d773216b0 100644
---- a/arch/arm64/boot/dts/qcom/ipq8074-hk10.dtsi
-+++ b/arch/arm64/boot/dts/qcom/ipq8074-hk10.dtsi
-@@ -5,6 +5,7 @@
- /dts-v1/;
+diff --git a/arch/arm64/boot/dts/qcom/ipq8074.dtsi b/arch/arm64/boot/dts/qcom/ipq8074.dtsi
+index d3ac8a6e3493..e240a223b3dc 100644
+--- a/arch/arm64/boot/dts/qcom/ipq8074.dtsi
++++ b/arch/arm64/boot/dts/qcom/ipq8074.dtsi
+@@ -4,6 +4,7 @@
+  */
  
- #include "ipq8074.dtsi"
-+#include "pmp8074.dtsi"
- #include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/clock/qcom,apss-ipq.h>
+ #include <dt-bindings/clock/qcom,gcc-ipq8074.h>
+ #include <dt-bindings/clock/qcom,ipq8074-cmn-pll.h>
  
- / {
+@@ -45,6 +46,11 @@ cpu0: cpu@0 {
+ 			reg = <0x0>;
+ 			next-level-cache = <&l2_0>;
+ 			enable-method = "psci";
++			clocks = <&apcs_glb APCS_ALIAS0_CORE_CLK>;
++			clock-names = "cpu";
++			operating-points-v2 = <&cpu_opp_table>;
++			power-domains = <&apc_cpr 0>;
++			power-domain-names = "cpr";
+ 		};
+ 
+ 		cpu1: cpu@1 {
+@@ -53,6 +59,11 @@ cpu1: cpu@1 {
+ 			enable-method = "psci";
+ 			reg = <0x1>;
+ 			next-level-cache = <&l2_0>;
++			clocks = <&apcs_glb APCS_ALIAS0_CORE_CLK>;
++			clock-names = "cpu";
++			operating-points-v2 = <&cpu_opp_table>;
++			power-domains = <&apc_cpr 0>;
++			power-domain-names = "cpr";
+ 		};
+ 
+ 		cpu2: cpu@2 {
+@@ -61,6 +72,11 @@ cpu2: cpu@2 {
+ 			enable-method = "psci";
+ 			reg = <0x2>;
+ 			next-level-cache = <&l2_0>;
++			clocks = <&apcs_glb APCS_ALIAS0_CORE_CLK>;
++			clock-names = "cpu";
++			operating-points-v2 = <&cpu_opp_table>;
++			power-domains = <&apc_cpr 0>;
++			power-domain-names = "cpr";
+ 		};
+ 
+ 		cpu3: cpu@3 {
+@@ -69,6 +85,11 @@ cpu3: cpu@3 {
+ 			enable-method = "psci";
+ 			reg = <0x3>;
+ 			next-level-cache = <&l2_0>;
++			clocks = <&apcs_glb APCS_ALIAS0_CORE_CLK>;
++			clock-names = "cpu";
++			operating-points-v2 = <&cpu_opp_table>;
++			power-domains = <&apc_cpr 0>;
++			power-domain-names = "cpr";
+ 		};
+ 
+ 		l2_0: l2-cache {
+@@ -78,6 +99,83 @@ l2_0: l2-cache {
+ 		};
+ 	};
+ 
++	cpr_opp_table: opp-table-cpr {
++		compatible = "operating-points-v2";
++
++		cpr_opp1: opp-1 {
++			opp-level = <1>;
++		};
++
++		cpr_opp2: opp-2 {
++			opp-level = <2>;
++		};
++
++		cpr_opp3: opp-3 {
++			opp-level = <3>;
++		};
++
++		cpr_opp4: opp-4 {
++			opp-level = <4>;
++		};
++
++		cpr_opp5: opp-5 {
++			opp-level = <5>;
++		};
++
++		cpr_opp6: opp-6 {
++			opp-level = <6>;
++		};
++	};
++
++	/* HK and AC speed grades share corners; the SoC ID selects OPPs. */
++	cpu_opp_table: opp-table-cpu {
++		compatible = "operating-points-v2-kryo-cpu";
++		nvmem-cells = <&cpr_efuse_speedbin>;
++		opp-shared;
++
++		opp-1017600000 {
++			opp-hz = /bits/ 64 <1017600000>;
++			required-opps = <&cpr_opp1>;
++			opp-supported-hw = <0xf>;
++			clock-latency-ns = <200000>;
++		};
++
++		opp-1382400000 {
++			opp-hz = /bits/ 64 <1382400000>;
++			required-opps = <&cpr_opp2>;
++			opp-supported-hw = <0xf>;
++			clock-latency-ns = <200000>;
++		};
++
++		opp-1651200000 {
++			opp-hz = /bits/ 64 <1651200000>;
++			required-opps = <&cpr_opp3>;
++			opp-supported-hw = <0x1>;
++			clock-latency-ns = <200000>;
++		};
++
++		opp-1843200000 {
++			opp-hz = /bits/ 64 <1843200000>;
++			required-opps = <&cpr_opp4>;
++			opp-supported-hw = <0x1>;
++			clock-latency-ns = <200000>;
++		};
++
++		opp-1920000000 {
++			opp-hz = /bits/ 64 <1920000000>;
++			required-opps = <&cpr_opp5>;
++			opp-supported-hw = <0x1>;
++			clock-latency-ns = <200000>;
++		};
++
++		opp-2208000000 {
++			opp-hz = /bits/ 64 <2208000000>;
++			required-opps = <&cpr_opp6>;
++			opp-supported-hw = <0x1>;
++			clock-latency-ns = <200000>;
++		};
++	};
++
+ 	pmu {
+ 		compatible = "arm,cortex-a53-pmu";
+ 		interrupts = <GIC_PPI 7 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HIGH)>;
+@@ -848,6 +946,44 @@ watchdog: watchdog@b017000 {
+ 			timeout-sec = <30>;
+ 		};
+ 
++		apc_cpr: power-controller@b018000 {
++			compatible = "qcom,ipq8074-cpr4";
++			reg = <0x0b018000 0x4000>;
++			interrupts = <GIC_SPI 15 IRQ_TYPE_EDGE_RISING>;
++			clocks = <&xo>;
++			vdd-supply = <&s3>;
++			#power-domain-cells = <1>;
++			operating-points-v2 = <&cpr_opp_table>;
++			nvmem-cells = <&cpr_efuse_ro_sel0>,
++				      <&cpr_efuse_init_voltage0>,
++				      <&cpr_efuse_quot0>,
++				      <&cpr_efuse_ro_sel1>,
++				      <&cpr_efuse_init_voltage1>,
++				      <&cpr_efuse_quot1>,
++				      <&cpr_efuse_quot1_offset>,
++				      <&cpr_efuse_ro_sel2>,
++				      <&cpr_efuse_init_voltage2>,
++				      <&cpr_efuse_quot2>,
++				      <&cpr_efuse_quot2_offset>,
++				      <&cpr_efuse_ro_sel3>,
++				      <&cpr_efuse_init_voltage3>,
++				      <&cpr_efuse_quot3>,
++				      <&cpr_efuse_quot3_offset>,
++				      <&cpr_efuse_speedbin>,
++				      <&cpr_efuse_revision>;
++			nvmem-cell-names = "cpr0_ring_osc1", "cpr0_init_voltage1",
++					   "cpr0_quotient1", "cpr0_ring_osc2",
++					   "cpr0_init_voltage2", "cpr0_quotient2",
++					   "cpr0_quotient_offset2", "cpr0_ring_osc3",
++					   "cpr0_init_voltage3", "cpr0_quotient3",
++					   "cpr0_quotient_offset3", "cpr0_ring_osc4",
++					   "cpr0_init_voltage4", "cpr0_quotient4",
++					   "cpr0_quotient_offset4", "speedbin",
++					   "fusing-revision";
++			qcom,apm-ctrl = <&apcs_glb>;
++			qcom,cpr-mode = <&tcsr 0x6008>;
++		};
++
+ 		apcs_glb: mailbox@b111000 {
+ 			compatible = "qcom,ipq8074-apcs-apps-global",
+ 				     "qcom,ipq6018-apcs-apps-global";
 -- 
 2.56.1
 
