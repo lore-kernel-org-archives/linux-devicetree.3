@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974392;
-	b=Rwlxbzj00CbkoSIB/wMx38HbahnKqK1V5197rTcoFGgZ0zVmy4LtAQI/z+nrc+qhliF2
-	 UAeHJyWKXOSOOdSxZuquIN7LLAuC4Rhp+fWSEPFAV+GlRRgB6VsYgPmcORYwKFKl90BHR
-	 bwNEAQ/xPbzj05svCeDY3KacJwJRKfNZRHvfoZVvzKp1r27bJBoHI1bgQZQVM2Y3GP5fP
-	 TzvoCDBNGJc0sfOIvVOuNVaOO/40vIUx9Q3FszE0G4u+/obwV4FvvBeQ8hMX6pNRW2tMu
-	 ZI/eIxz7yT9+t9aD4rQ8sB/3Bfloc8NoAJfwshe2sRmehgjBfMdUGyVHYAIRqkZJNAw==
+	t=1797974546;
+	b=Tn68bhHxSrpOzJujypfZf01+iUOSAbK3J0p2hRLuw+eZG5qzcn9e01TCyNRVLRM/4fNh
+	 uopDin4BOH3q9jGg6U2ckIqc/Yh/knoQxKPeUmSh6oi9uGg1e+xVDduc6hz3tF6wQACB7
+	 YImHl5Wsjxy5m08iAOfZkeVxFTYK2e6cmnuduVBFtDH+2A4scNNp3SisASCLBdpp6+iHJ
+	 GZXpizUCrg7B2MLNaRcBZx+BluSQsElGc8J+024tI5hI60DXmbcczjoUlEhhg/YsH+tK5
+	 k45nFO1fHYcC4BiajN2A8p3ybuzEHzDcUKijlP9KdDnhQZw6RgBsA8bMzlrghCUDUQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974392;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=kFydNt/QPROFu/Skbm1W6VK+ZgLiK1Qet3MA+qEYPOM=;
-	b=5MCa3G+lYxtcxNaX7HhV8fv57HUI7IGwgXNE1rC1GgnqG6r9vAY5Xn4AlOw8KReXgyfe
-	 459TEJNaRQkWTZgb4/xZo8deqAf9tz2YUToyCHkibZ3xajxO/AkpCyqjPEcZdBFtI0Wle
-	 PSlNJF7akVazGnGyajmcWzxtXHtFPUMYT6WcvGIXoyy/syKvWS9HeBBWx8Y0KTc0blfTZ
-	 JprD0sSbDWAeW/ctt/DQgNyZqUjmQXnxynwD1axbdPuddnWlek6yZZNB0P6meFq9ej/Lv
-	 sKYXTbWtMvxWMYKWQi+yaBwpXBeVcP6k0BvE1wvO/M+EjINMaIGBDMBdQq1j19WOvbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974546;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PPjhAJ65/7ksB9lX9lZRUMmITbdGbTkjQ+HuSfi2kv4=;
+	b=4ilCpLAkjviPcSbsTAZCTnqb2qq66djNXIa6IkdSrZVGqfPV9RXaOCGpU3z5jZcDJrWq
+	 iwyew+/RA2qwliBXREiasru1Bw97uONGacyw/3qSxOgCEv2eznVd3hT37MnmWcm9orCYT
+	 quGx3MSlM7GhphVPwd3wmcTkrp3siBCBk+sMIzAY24HNwG5R+TNgejKwXIgE6de/7GPjX
+	 jAtUlh+A+taP/stoPHDEb8MeTjooSjyHU09Z4rIIXmLlTyWTl9RZ8Teb2qZ5QFnGlkrTB
+	 EkkHFbk3VdOHdCa7/apdk8lcD2Jk/iG58CA3CWQnRryzcHYXysLRd+RsAp9/uyF8BlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmuRrfkK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OU8D7qAs;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC7A5606A31A;
-	Tue, 22 Dec 2026 21:19:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E592606A31A
+	for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 21:22:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E592606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmuRrfkK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F0AC1F000D9;
-	Tue, 22 Dec 2026 21:19:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797974391;
-	bh=kFydNt/QPROFu/Skbm1W6VK+ZgLiK1Qet3MA+qEYPOM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mmuRrfkKJSkS7AlZpO8By27KgJUDhm6jhH7hItW/q3FHvh1Tn3qIakVQZf8h1lk+5
-	 05mWrWXxompoWe+RzFqe3PhB5D3xjoFhMZ3XpgQpBlnC7XpTDb9UXF9noGmaF0mRJk
-	 D3Cwyvv8GF+ZfHqIIO6irJVMAJ568UxZ52Mu5Thk4uz9ucI1re3KHIOxGcvp/c30e/
-	 VZ4p/aBURIhNcYEbB0uNXiRmhc9q9neTsfWZhUu/LXhYxH28GnBsmd0jtSkupMxCEH
-	 Yg7gdkExOdbfAjbD33yw6cbo5vqtRcuSJvy50hruF8sMcN9z5PtU30PGcaqU5Jax8h
-	 4bCDWQo1aweGw==
-Message-ID: <sashiko-outbox-285033@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 05/10] media: qcom: camss: Fix data-lane check
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Muzaffer Kadir" <muzafferkadir@mainlining.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261223-msm8952-camss-support-v2-5-840b98d8183a@mainlining.org>
-References: <20261223-msm8952-camss-support-v2-0-840b98d8183a@mainlining.org>
- <20261223-msm8952-camss-support-v2-5-840b98d8183a@mainlining.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OU8D7qAs
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdab617ee9so504085e9.3
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 13:22:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797974544; x=1798579344; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PPjhAJ65/7ksB9lX9lZRUMmITbdGbTkjQ+HuSfi2kv4=;
+        b=OU8D7qAsbFLEJQNAUdr0fJL7ef+f/wWbG4+Rv8ivjXFnM0OIRSDv8DF3/7TwzfXZbQ
+         bx7ZH7+N4a8h2ss/wuARKOlwtpqmezQ/e/mP/Sc64RDUvfktgoChTkXTORYHgq48ARck
+         A0bMhblgwPMje/jSoIAR8R1aFXhnzi6e/fyelBt9AV6QsvB0yVLyaRcS8n6aYALPDcAZ
+         txQVHbl6pFYp95S+PSHb/XTCGiK9Fxsf7W3VVkaABWSTtAiFa6s60zPKqFNNFIDhA3bY
+         RbodTKclLsTa5rIwl8OeUinfBns6fSStzU2cPT0sMRFxY2tLtEGegPf8RTJ4emiynas1
+         rEFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797974544; x=1798579344;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PPjhAJ65/7ksB9lX9lZRUMmITbdGbTkjQ+HuSfi2kv4=;
+        b=nzDf6guKwHeHoS2ifdHhyUidGT1wmuZ79YTanW8E4Mftq60V1rct8na++6kgn14gtv
+         shQjUwtc07HPxTNPFOYrL5mvDLh8rhAuL6mkbNjln1v2sRMCL3vOekXuy+QAfFWELujR
+         Ibszb3RT+By2A9vxPowQ7ecPBvIMluOgv4lYwBCIb7GV4Tm9bJ1UCiPAGhAjom9VBFDk
+         EwddqhUiXFq3QH673M5DvkRRsy4bIq/rLoujvydKyUNvSFEUxt8XB1dB0htBaC4IIRXL
+         Vrteg1Yx1UiIkhkcCaUr5nYm4q9B2f3FJpsI0xvJYQJ3fZYdssax+AzLT+9rBQzufyZi
+         7LIQ==
+X-Forwarded-Encrypted: i=1; AL+hErFdk9D0ztyu+DLjXaU/2BAEYir/RXJgRQM0Fo4TPfHVwORrovOVwaD+vnphqjQ4QYqLvk35BhTHf+zI@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHX5xAGVWWKSjD84QeLe6IbeA2/SIfkWYq00XxvxVTSeMEjlsi
+	DdfC0D0iDhgpjzaUvqYKHumx4z/xdS8K7mQqXziGxzlwVXw5ua1lZYVW
+X-Gm-Gg: AZFdTZcqwcyrG7TQedtWwkPdOsGNvLnytghaR5wEeu2kbdAjznCMJHhPvg2QLrKI5LD
+	Fx62f7+CbL+tL4/4zY4IYYxhmLdwDAcc+rIunFmbz3AFSHYh+xFQO/IfhzNaRmnYK2U9rLEacxX
+	DhahrQQbC1NdafKGA01Uo+JfQzDdbmQbo/s3Zt41N5DIa48mQ4FzGlFTB0Cz55gTAT/i/D7Cj/4
+	RdSJw+JoM82LO6s3MO9frV9ZtvtTfH11Sry8JAaey+TTJIIVc4cozR6h1OpmllMuAyr6YnY6DO7
+	Fv00tH4xQnumTVn5br4TJhbQdBh39UlohlK1TGZRLM0pI6gsp/mnJ7bbTdr82VnhGkurNNGGvN2
+	KFk+rOISYobXvy9oP5OM7A9wDp1dL1io/rRLBGcIeet4vDNvCCKK9j1LY0I3MomTkZGcheYR5I2
+	clj4KBuP0aNakb1w2Z5WpR3vjmRVfSz22xPpw7bHVk0yRi9GS2X+L/wXZ2PUlhwsbKin5U76m9t
+	BFaoDJ/MVSmTWirVuwZjNpXTRclo1DeU9AB4GIDLOhn8ANob+FYfDDvxXXvJx+8CxGpyf3NJ+uo
+	2/ovqBkDNORtPpgOn86TcexJmxR+f4dEDv+7F6IsJhoM4GWulM/h6SK1+Hpv61mpXZgsaKWpElb
+	/1V+ADt6YR3RNRhEb4XRJi1IX8MMxPPYRTvVDwCEVufgagJSJBIR11nLS
+X-Received: by 2002:a05:600c:4930:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bdcf89498fmr43958545e9.2.1797974544459;
+        Tue, 22 Dec 2026 13:22:24 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f96d9sm405848685e9.8.2026.12.22.13.22.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 13:22:24 -0800 (PST)
+Message-ID: <d0da09a2-6272-467f-b3a4-68abb242c19e@gmail.com>
+Date: Tue, 22 Dec 2026 23:22:22 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,62 +93,27 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 21:19:51 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] dt-bindings: media: i2c: dongwoon,dw9768: add Giantec
+ GT9764
+To: Mingxuan Guo <gmx472@qq.com>, Sakari Ailus
+ <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+References: <tencent_D9A0A9BF766957BDB9C77A8EFA5941993908@qq.com>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <tencent_D9A0A9BF766957BDB9C77A8EFA5941993908@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] media: qcom: camss: camss_parse_endpoint_node() allows lane 1
-  and 5 lanes
---
+For what it is worth, this works on a second device. 
+The Motorola Edge 50 Pro (SM7550) front camera has a GT9764. With
 
-commit 87ed2116d71da801d649a05fd58725487bfb4304
-Author: Muzaffer Kadir <muzafferkadir@mainlining.org>
+	compatible = "giantec,gt9764", "giantec,gt9769";
 
-media: qcom: camss: Fix data-lane check
-
-This commit relaxes the data-lane upper-bound check in
-camss_parse_endpoint_node() to accept physical lane 4 on legacy 2-phase
-CSIPHY hardware.
-
-> diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/pl=
-atform/qcom/camss/camss.c
-> index 189f4bada15a0..72355d94d9520 100644
-> --- a/drivers/media/platform/qcom/camss/camss.c
-> +++ b/drivers/media/platform/qcom/camss/camss.c
-
-[ ... ]
-
-> @@ -5290,7 +5291,7 @@ static int camss_parse_endpoint_node(struct device =
-*dev,
->  	for (i =3D 0; i < lncfg->num_data; i++) {
->  		u8 lane =3D mipi_csi2->data_lanes[i];
-> =20
-> -		if (lane < lane_base || lane - lane_base >=3D MSM_CSIPHY_MAX_DATA_LANE=
-) {
-> +		if (lane < lane_base || lane - lane_base >=3D MSM_CSIPHY_MAX_DATA_LANE=
- + is_2ph) {
->  			dev_err(dev, "invalid data-lane %u\n", lane);
->  			return -EINVAL;
->  		}
-
-[Severity: Medium]
-Can this accept physical lane 1 as a data lane and allow 5 data lanes on
-legacy 2-phase CSIPHY?
-
-On 2-phase CSIPHY, lane 1 is hardcoded as the clock lane
-(CAMSS_CSI_PHY_LN_CLK), leaving only physical data lanes 0, 2, 3, and 4.
-Accepting 0..4 lets a DT with data-lanes =3D <1 2 3 4> pass probe, causing
-csiphy_lanes_enable() to program lane 1 twice as both clock and data.
-
-Because lncfg->num_data is not checked against MSM_CSIPHY_MAX_DATA_LANE, a
-5-lane endpoint (data-lanes =3D <0 1 2 3 4>) also passes probe.  In
-csid_configure_stream(), (phy->lane_cnt - 1) then overflows the 2-bit lane
-count in CAMSS_CSID_CORE_CTRL_0 and the 5th lane nibble overflows [23:20].
-
-Validating lncfg->num_data against MSM_CSIPHY_MAX_DATA_LANE before
-allocating lncfg->data and rejecting lane =3D=3D 1 when is_2ph is true would
-prevent both issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-msm8952-ca=
-mss-support-v2-0-840b98d8183a@mainlining.org?part=3D5
+the existing dw9768 driver binds through the GT9769 entry and
+moves the lens, with no driver change. This is on
+v7.4-rc5 plus SM7550 support that I have not upstreamed yet.
