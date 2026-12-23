@@ -1,96 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.60
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.14
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798007083;
-	b=ItXesdVJrVy4NwS3Of9dnKyMzn4BwBXlbHqrPaAvdaUSta+XYl7oFKFNq7W7UZzVdZbW
-	 HHcFNq2sdf16QypPecdpSlL6niharFFcK1zhQCO1hSHnLxWVjyjKanqkPh/CGYw4BxvYk
-	 TGVEAH7MLWErPvzkILjNIR9uxUuMnrRzJAyoQ+cLLKAca1QSmtIXuPR3N+t3x1asbi/SA
-	 KYImiH76ZCbgs+Aw3n5dLkOqpgKqNJ5soKJvJmBIIagrDDEFzJJkRhEHgl1IOk0rVESwF
-	 j349t2eFZDtzDIp8fOyVcIi5t3TP7kV9zWxgD+HNNJ0DGpFlLZwO8HVjYlfV/4Sop9g==
+	t=1798007593;
+	b=FpuJ/HuIpb5lOP97S7ySooqeE+4sXkynuqEmqTQEc/H7f1DC11hjVxuJ5g9NxpO3oFhr
+	 1Olu6KebxxNHM10BEhrgTum3rO7I0yysZLGZIvBMMtx8fhf4fNBFIjzMRnnq+ddi4jPe6
+	 BkYsTGFAZJxqocL9XGcqxtYfxOjHInaO2FubM+utm+7OI9UqUGE99jsyDINAGfB4NAxm0
+	 3WU+vwdF4FLbIn1Fu9EsC5cKUEr4Em5QRdTam+iM36ej35ZtMKl4iaZISUrqg+u/VXOdQ
+	 iQfPbAjBth+PxOXoAzuV+jcGtRrmfooKz5lYxqx3TCbf+g2dkO2IlN2dx9kFK02pdqg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798007083;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007593;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-OriginalArrivalTime:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-SET-LOWER-SCL-SCANNER:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=CuIJm9/mRZK+HDd/AtnAOcfPIRivr9bm7oKr/vVc/6M=;
-	b=pVbT10HoYhPRIyHz79KrascfWGDusyJxJgpbGwsAsaRumNKW7bGwZzXRCEdn7k9KeamV
-	 hxNcBnDtFHNaSK5/5l1V+FwV5+Aui2rDNI12TYdjLCuYwfvHlAenuBHES3VaQchWJFZyz
-	 LXxTBtHWUsGl8XfQ0Q52ArG1+V1u7qkIVtppugPkDt5FAa2uUdANV6NotwvBCcnHQFSmB
-	 NLPioBJv56vaY+jGI7xons3cdCnSNONR/oZQc1g9ckm56NFasH+CY3np5AZOASI7l8fmF
-	 e90MA5lbcv0sdS72E+FHYVod9h6fvovi5qXV2BKVBHxa1K7R/CiubYcYRSK5zQUpscw==
+	bh=2iNkxREYVE+GP9vSZT049T9I6R4PINd/vxbJRvGyW8U=;
+	b=TWTq3yUIVeArZQUxTH3VBkqP9eRQ29Dn+eS71+HzJLL16fKYWqvhZ1P0i3nhFAHoi9uC
+	 jmptiY74FhAEwC6y5QMtwtktWzAWEQJXhd5/3ozKCr8qBe8abs2TQK4Ay56w4Q9M+/qAE
+	 YTBeDUZgfJTfFd1qixeyZ3QLMivzk+32FME5jjGG2BAeR2nVXmcVL8KEq+2geFDdT5Ado
+	 WpLUQxM36S2X3cYgKFazkeuQJGB23Qz0SiWCyi7N46aWGmwVyYdRrbzBIi/XCWhJ9rt5I
+	 E48uybQ5a1zW5Db05E/G2PKNH04zyM5R2OqDnkFJ2zcWybqwMQszzWBI54SPr3NYuqg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=altera.com;
-	spf=pass smtp.mailfrom=altera.com;
-	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=LTBk738q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.60
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010060.outbound.protection.outlook.com [52.101.46.60])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=leica-geosystems.com;
+	spf=fail smtp.mailfrom=leica-geosystems.com;
+	dkim=pass header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=kIRvFnHQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.14
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010014.outbound.protection.outlook.com [52.101.69.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D00606A333
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 06:24:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5D00606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65235606A333;
+	Wed, 23 Dec 2026 06:33:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65235606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=leica-geosystems.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=leica-geosystems.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=LTBk738q
+	dkim=pass (1024-bit key, unprotected) header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=kIRvFnHQ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=l5qqJDycog2YaKhAxrqcCuGN01j6bX21gr7mbNqMv2Bj9z+l0Obs0LkplcD3y5u9nRaidseqTzSOS5WOOjunjIzKAs0Z8ZFxF4R6qU4sRMGlpZB4n8ZxWU5eBxidTT5FAhRKFw9vjsoDIDeOh2fOPWUujifHEEclbaZ8YDzg5z96CwyBSrlFoTGtpUsrq4Hf3qR9USLrYlBsmHNxWB7Ibpys8sRomA8nqMD8mPk7rlb1GQEgQybTWCLmj8xrr6gPpyP0dXBGWymiAZ+q4W4uxl/8MlkoUhDEJFM5pPNFe7FGycPFUgVoMtS3ID5Lezctj5tNfrq5D3zBF+dtj3oKwQ==
+ b=jqCWQ+XSQ/8YXgTRgUyq6SgDJMGLTwE/+FrtARREO3VHRzYUxe+tZKX+7SG/VAxL5s64WI1nPVuzUtwshREFf9P9Xt3Js082gwiYrmmTkpTQApd252LdK6++0POxXeK9XoRcQPRARftxR59RcMGZYVSD9vMNIu9qrcZ8NNJjonGFrTICq6X9Qxtq6AYV0JHoKqHilor5Z9NliOHelg+tthVs1zqPbsXb2NySFoV6wrmfWrb6mgWyMdnk7a9p0KWZHVZ9metg7WdqacINGW4QRgBgtw3utsfOjnllGm4ptqSaGugZ/YU3xUQ+IAOcLst/VC9aGDqbZrwXmrtaCvC8zA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CuIJm9/mRZK+HDd/AtnAOcfPIRivr9bm7oKr/vVc/6M=;
- b=VABs0BMSRk1NpoJqRZCsSflFtyAq773xUJHoq+bKiCWnGs89xLCvnol0PlCbKmqLhMFLrd742D75h2R5HwHL6mfd5OqDgAInlwD+3X1ZR02bpOwAwE+skoLFJnGzCj4I0e8CI6Wo0HhrANZcAr+VhGceeKu6b2ECQRFSM3ncoqfvRzSMK5lYQqY6qricTCWE0y54D/lkhXGUvGVgJV7u0nX18VePAYtnDiawwgysQgGykxSnhBtv5jCUZFzoB/vxMJbf6IMoCTQTF+cBcnrLGmLvCkkzW74rQjYGyuWd+Gq8fw/gfrAcwszrHBXhXEo95IFUw618lTyyeY46pWVk5w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
- dkim=pass header.d=altera.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
- s=selector2;
+ bh=2iNkxREYVE+GP9vSZT049T9I6R4PINd/vxbJRvGyW8U=;
+ b=lSr/2bVzqGgorvi1JjTS3FuXGCdEsYlXhl9IYUnme5mMmmkKtabB5lThO11MrtCl+ujQtEPktMSoqHnW76Ro2tHsB1CkncWrm8LExkaU63pHgOCPpGMSViuag9uwUx5OzwCQDD04J9MzpY/Pf9FPGlKV66KMDJ3PudOMAa5GMnLiZRLb/SU5Ek498fNEQTPh9cF2iFCVDPCXUPR/lx/mW3Eb9uqVDp7ZdAN2rzFQ05z8sPdukajFqYcwYQJPjLU3DApUCyg49EG7Jmx9mnoF3hGPy2Yfb/rKO+HsEZ/CIQqMYDeB7we/retaEtdcvGM/Dyh0cH4pi8IOOe4t0Lm+Jg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 193.8.40.99) smtp.rcpttodomain=vger.kernel.org
+ smtp.mailfrom=leica-geosystems.com; dmarc=pass (p=reject sp=reject pct=100)
+ action=none header.from=leica-geosystems.com; dkim=none (message not signed);
+ arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=leica-geosystems.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=CuIJm9/mRZK+HDd/AtnAOcfPIRivr9bm7oKr/vVc/6M=;
- b=LTBk738qhqg385v3JENKCKm4VlBv/Z3fAPxrwf1hgicFccf0Xtb4zzxuEfLNnl7snNdQqKkX2Pa83uRFkrLZ4QrN2CTXzrUxko+nrGapDI5RzS80ux56zBItCpgn6S42kWfW/t3ohUNg6rHZic05ddzNFd73c7jVHGK8eivod5Qbxc/9iwgZsm9PBucTIpo3YRDPaBA8hSmoRi4a9yyLr//F0IWJYC/ul0YDE5G4/o4vj4rmmGe2D5ZEJEgmOpe4WgsBplpsPwJXkaXS5WFiux+iphUg4D4RrtxbF2R3JJwR2SP6GAwmUFnyBbrrAY+K6mNioxcjhibxnuMnt2SNAQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=altera.com;
-Received: from SJ0PR03MB5950.namprd03.prod.outlook.com (2603:10b6:a03:2d3::20)
- by PH0PR03MB989364.namprd03.prod.outlook.com (2603:10b6:510:11b::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Wed, 23 Dec
- 2026 06:24:40 +0000
-Received: from SJ0PR03MB5950.namprd03.prod.outlook.com
- ([fe80::53a0:bf93:6b6b:de01]) by SJ0PR03MB5950.namprd03.prod.outlook.com
- ([fe80::53a0:bf93:6b6b:de01%3]) with mapi id 15.21.0731.009; Wed, 23 Dec 2026
- 06:24:39 +0000
-Message-ID: <a5d74da9-6b74-4c95-9b38-bddd39eac3cd@altera.com>
-Date: Wed, 23 Dec 2026 14:24:33 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v2 2/5] arm64: dts: socfpga: agilex5: enable eMMC
- 1.8V DDR on SoCDK eMMC
-To: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- Dinh Nguyen <dinguyen@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>
-References: <20261223052150.441213-1-tze.yee.ng@altera.com>
- <20261223052150.441213-3-tze.yee.ng@altera.com>
- <sashiko-outbox-285577@kernel.org>
-Content-Language: en-US
-From: "NG, TZE YEE" <tze.yee.ng@altera.com>
-In-Reply-To: <sashiko-outbox-285577@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SI2PR02CA0021.apcprd02.prod.outlook.com
- (2603:1096:4:195::10) To SJ0PR03MB5950.namprd03.prod.outlook.com
- (2603:10b6:a03:2d3::20)
+ bh=2iNkxREYVE+GP9vSZT049T9I6R4PINd/vxbJRvGyW8U=;
+ b=kIRvFnHQGRBfWNCz1ErcYhMFQCSkN9Coayp63ISlYIQ/xSgqPXFZUKkJKuTOc9U/za2iXYoh4NuZYf31lkZ6nYyEK+mZL6QB00zuBf9OM/a8yz1IdeBhKWr/y/Ktp5HYCXtHYuZ4T1U0zzOVMM0qKrNqiC1Y1/xvKKnGpwABD84=
+Received: from DB9PR01CA0003.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:1d8::8) by OSKPR06MB10074.eurprd06.prod.outlook.com
+ (2603:10a6:e10:9d::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Wed, 23 Dec
+ 2026 06:33:05 +0000
+Received: from DB1PEPF000509E6.eurprd03.prod.outlook.com
+ (2603:10a6:10:1d8:cafe::93) by DB9PR01CA0003.outlook.office365.com
+ (2603:10a6:10:1d8::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Wed,
+ 23 Dec 2026 06:33:05 +0000
+X-MS-Exchange-Authentication-Results: spf=pass (sender IP is 193.8.40.99)
+ smtp.mailfrom=leica-geosystems.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=leica-geosystems.com;
+Received-SPF: Pass (protection.outlook.com: domain of leica-geosystems.com
+ designates 193.8.40.99 as permitted sender) receiver=protection.outlook.com;
+ client-ip=193.8.40.99; helo=hexagon.com; pr=C
+Received: from hexagon.com (193.8.40.99) by
+ DB1PEPF000509E6.mail.protection.outlook.com (10.167.242.56) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13 via Frontend Transport; Wed, 23 Dec 2026 06:33:04 +0000
+Received: from aherlnxbspsrv01.lgs-net.com ([10.61.228.61]) by hexagon.com with Microsoft SMTPSVC(10.0.17763.1697);
+	 Wed, 23 Dec 2026 07:33:03 +0100
+From: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/4] i2c: add NXP SC18IM704 UART to I2C bus bridge
+Date: Wed, 23 Dec 2026 06:32:59 +0000
+Message-ID: <20261223063303.990787-1-johannes.schneider@leica-geosystems.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -100,147 +115,120 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-OriginalArrivalTime: 23 Dec 2026 06:33:03.0889 (UTC) FILETIME=[76A7E010:01DD92A7]
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ0PR03MB5950:EE_|PH0PR03MB989364:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3d063c37-2082-4d18-6193-08df60bd6c74
-X-MS-Exchange-AtpMessageProperties: SA
+X-MS-TrafficTypeDiagnostic: DB1PEPF000509E6:EE_|OSKPR06MB10074:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: d00db889-fa08-4c19-ac45-08df60be9967
+X-SET-LOWER-SCL-SCANNER: YES
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|23010399003|1800799024|10067099003|261028144727099003|261009223027099003|261022105027099003|261021121427099003|261022075727099003|261021123027099003|261026140227099003|261102123227099003|4143699003|5023799004|11063799006|56012099006|260925021911599003|260925021311599003|55112099003|260925022911599003|18002099003|22082099003;
+	BCL:0;ARA:13230040|36860700016|1800799024|82310400026|23010399003|376014|56012099006|11063799006|6133799003|13003099007|3023799007|18002099003|261009221227099003|261021121427099003|261021123027099003|261009223327099003|261026140227099003|261009223027099003|261028144727099003|261022105027099003|261022075727099003|261009220027099003|261102123227099003|261009221727099003|10067099003|261026121527099003;
 X-Microsoft-Antispam-Message-Info:
-	WtEfEzJS3F/30G/Qf6vsKi/8OHejn2h297NSR3dcGhnVxOfwx1cgsgTQrMNAX6bxWj9PXyO8ZKHV6zOHqB2DiWWJpB/lZ5Lz9I88AirpyDU9r8v9umgw2G9aJSt18gD0q2t9GO/YTo1YUmDLtUFYv4Efdeap6XW6itklvlu6qgyJroNnbL4WLwkJweDAx3qvLzEcFIcXoW314CW+x0/VYr8L8V/MK6rsk3oraVW64J3CcONKTUv+nB39Ul2OYJKdhv+OyYyltWSs5whfLbsrkVUiVh6kudhRdcES/jKQ2Lx6hs1xXSKcgJSnDOze5Ll/wNBLK3U0YppWyHLUP3uLFrNkptis11b5qNoW2KLmtqQu+HrYEp2EwhJ8Ramhsb5cRPyApZfh+BAJdQO4Fgg05p7yJsI7Xw870Y/ND+esbE3nU1w2S0QnBXxPscZLQGixJgTb9YresF7rcqVpz/rBsWpEFKKWYRtVC6FKCu2ikK3R0DUsO398hYGz9A+kLuJioa8NmE+3mat5Nbm4GhN0yEDTsY5ZfztKHoCDQomEz1Hu7wBgNPQEgxmmaBzTDj596j+RUy4bH2AfIkIkL5rzpHY76MEuEsRwpv1fO0HDOp05d8pYOywtj4A6ugjR3t+oBSt2UXNQ+w74No8Zod/+QoXFN3A+VYJOh5oA03+2j0c=
+	dSn0PUMde6OHLgiXcvA2OxsYU9+d/MGe5SocgEZr2frTIXu58sS+qdu+HK1Mr/+LsH/jl5Gz4TCodnnAHqG2ImDHdRyFT8K9/158Zyg0Vf348TQNOz8eKViYH5vVUpjhwuKKF/kOk9Qw2j+QHkKRYrGykt96ODcPkF6jSd1ZcgucyptY3yM+4nw4+zTb8yU8WSrSwHHw7jV/15hwYHKM/7h8xiuY5TiW5u5bHW8cq18q6IFL/SyH3dQQnSCvSiIe4Nyev/peWRo3wTgVJgGI+24zEAfWzC18dRA2nT9Zf7grA5hY5ltDosN39CUqH3h2SEDkJmMnBtE68a7nXd+bll8nlAb424R3KJ3AgaVvi9zgOCF4nuLqqaT/Ug2LmBrQgR+kOizkHZqDpYBSEqCZPCVop129vfUHfjR5AlICCnmPwRhN2EHOQ0PtsbyJDxYSMR0kqIuq9sDUx6XSWnlQ3sMhgaD3FG8UHo0nmL79cyeSZiuGw3NQnen9xeayfKhY34TYPW7ngX9J1vv1KqZfizzp5zwCo2Kaqo5itSX5EVH2qXwVxSCaxGTqSB/HWEjArIMqHAGIBai/jBdm8kbYSahi/kLeDr0uJjHKEcjFppv/BLnquY5yk48rXkb0He+En32ZdIceqaIwiVcWaHlGNQ==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5950.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(10067099003)(261028144727099003)(261009223027099003)(261022105027099003)(261021121427099003)(261022075727099003)(261021123027099003)(261026140227099003)(261102123227099003)(4143699003)(5023799004)(11063799006)(56012099006)(260925021911599003)(260925021311599003)(55112099003)(260925022911599003)(18002099003)(22082099003);DIR:OUT;SFP:1101;
+	CIP:193.8.40.99;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:hexagon.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(82310400026)(23010399003)(376014)(56012099006)(11063799006)(6133799003)(13003099007)(3023799007)(18002099003)(261009221227099003)(261021121427099003)(261021123027099003)(261009223327099003)(261026140227099003)(261009223027099003)(261028144727099003)(261022105027099003)(261022075727099003)(261009220027099003)(261102123227099003)(261009221727099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Ny9hdTBGWThVNFB2a1Erei90SlJFN2lhd2tSR3BsQ2p0MmV0ME5MdTlzejd0?=
- =?utf-8?B?MXluMllSYTBvb2c3SzN0U0NEMnliaEdMUnMzTnBuRlowNXA4MGtCeDJUd0dq?=
- =?utf-8?B?Tk5MTVlEb3NZcXM1MGhHL0ttUlBZclV3TXlVWHo3bWM5alVsbVhiNVpRRzBk?=
- =?utf-8?B?dlh0MkdOVlB0Z2MrZEtURjVQZ3Jjbm5OU09OM0loUzhuY29tbEY3N3RFd2tW?=
- =?utf-8?B?dGg0TFB5Z2JWaTNKQTVyYXNKSldwSldyMGMrWk9jQkpvZGVXNVVGMVRNai9P?=
- =?utf-8?B?NWp2bUtuVGFXRVVFeDBJZjY1MGpMRERFcGtXWFRnWkJUODdXcy9ONjhNN1hs?=
- =?utf-8?B?eWdTZ2ZVTml6R3JIYmJNbHlZWllsZ3ZIbFovOEhDSUw2VG1lbjFDUDFPVWQ5?=
- =?utf-8?B?R3JOWkIxM0x4RmtIQXJ5VDY1dUo0MVZ2RG5IUDlqK1ZWUnhVYVJqYVY2QjBH?=
- =?utf-8?B?aW02a2lhL0FzeXVwaExGMlMwVW5PODg3OG5lbkZwU0JycHZ3SjI4Qy9oclNv?=
- =?utf-8?B?S3NuVzRQeUllaUZIcmtXcE85c3luZUo3SktsMGVDaWNoWURncDYrTDN2d3hE?=
- =?utf-8?B?WkZJTzNGUEs5d0tCTGkxMFROTVVVSlQ3QituY1ZTZDNLWEVXZFVjTUkzRCt3?=
- =?utf-8?B?ZWFHS1BMTU9QZCsxbEpOdWQ0NDdLY3FsNjlFeFVlYkh6LzRtWE5EcjlMOU9M?=
- =?utf-8?B?Q3B3WDR6ZEl2S1Q5eHh1RTd6OFgzcm8vSFQyeW9vclY5cjFJbjlzOW9tdlRv?=
- =?utf-8?B?Szk2eUxGa2R0M3pHZ2I5QnhyZzRrdG9vRlR3b1JySGVKbG5PZ2tEV2RLZGFj?=
- =?utf-8?B?YmwvVHBobEJPM1RBNGFoclZPbkoxZ2xvVkVaOEVnWE03ditvemI5cUY5SUs4?=
- =?utf-8?B?QjJiZ09kK0xVc3Z5SWROUkorM3RyanJqNy9rYUxhWW1QV2JJRldQY1JlbVFU?=
- =?utf-8?B?VWRLQjJWYXl2ZEE5L1EzRHFPSTFtR0Z0MTNyRkxDSkR1S2o3UnFzYXhqa3Yw?=
- =?utf-8?B?aVpXRTZ2NVVpcnNmZmkyZU4vb3ZCSVp6U1V5aXc4M0xhYzZjTkg5OGxRcU9T?=
- =?utf-8?B?MGNoZmpZbG92Wk9FRXBqdDIwdWt2aTlOQlRPd2NIUXpuejdTcmoyMlhOVG1o?=
- =?utf-8?B?eGp1MUJGNW5nV01qNjg0NlFtQmJuZ2JxejJrRXFjM2k2MkpNemRFL1VKbnl3?=
- =?utf-8?B?YXdwT0NZY2lDbmw3UFFObTBDY1R0OTR3djEvazlRSmVPNDY2SkdRNW1JTi9j?=
- =?utf-8?B?SEkzbTNOMG5pamplYWg1aUV3akxUKzRKWWQzMWpraVQ4NlVyTm5USjczbzRx?=
- =?utf-8?B?clEvNDZtMXgwRW5oZkdGUXpoNTRJZXBiODdsazVkTFNDeVdHM05UbWNOd1hm?=
- =?utf-8?B?N0tJMGw2aExLOGhFRXFVMU5oYXNWSVB1a1dqbzlHaWYxQlgrZ1NvbW1LZ1lP?=
- =?utf-8?B?UU9QVzRzam9VdlNIeUhubmtPTlVQZ01NdDE2bGVBK3B0SVJHZThMeVlkVkJk?=
- =?utf-8?B?VEUxM1dsWEFxY2dsVXVOZHkvYXZmS2dIaGYxdy9yWDRmWnBIdGo4MUNPdm1T?=
- =?utf-8?B?bGFVYkxVU3BOQ29TU3N3bDRVZkVZS3NNUWE4VmV1akRsN05EbUxKcWU1a2Zq?=
- =?utf-8?B?VUs4SzFaeUZNbmpEQXRGZzg3NVRGcEkvZ3NpUk9lZlJZSGNVR1lnaGlRdWE3?=
- =?utf-8?B?cjNXL1E2aWpHNEZWQUh3QWRvUEYwYkR3UGtUQzRqSTR0M0dlL1Z3RitwVXhU?=
- =?utf-8?B?RTEyMHlVQTNhdXJFM1NSVmFkcmc4L0l3M3BEQTluOXhZZWVrNGgrcTVoMWRK?=
- =?utf-8?B?c3lkQko2bDBnZDFZcFB4c2szOTNxdHAvUHo2RnBtZ2F4NEZPK3JESWZBM3ZZ?=
- =?utf-8?B?N0hJNTBuYktmbEw2OUpLRWNyL2dYZmpWUWdVekwyMzh3ZGhqVEx0SExkdmtV?=
- =?utf-8?B?b3hQcUZGK0NhaGIvQTh1TzlwNndMcXdkOGN3S3RzcGlkSk1ZS0tyR25uQWRV?=
- =?utf-8?B?V1RIeVFpb1JoVng1RS81bW9pTi9GYml6ZUFIUnl4WlJSb0RJdjZ0cHBDd1JR?=
- =?utf-8?B?RXdhYkRqMlN2Ri9sS2k1UnhQS1c5Y0xzczl2MFhNWXJFYkJsbkVnZ3RUMzZH?=
- =?utf-8?B?UzdDbjJwbWpRRVpmN1FUYmY0OW5nUHk1UGtML0JvUGpuWDVYMTJIdDJuRlJh?=
- =?utf-8?B?d0JtSGFJc0tXS3hvQVJaOGlpelZMK2xYSlBwUDVXMXJIdFo4Z28yVElKTXR1?=
- =?utf-8?B?YWlYQzVYTlZLUk1FeHZuUm5ZUEI3bjRKQnBUeE8zenFOVFhGU0Q0Y1YydjVM?=
- =?utf-8?B?bHh1WEF4eWR4aFo3emxQL2NSR2VUdllnT0RHRXF1MTFTTGQwbUJudz09?=
-X-OriginatorOrg: altera.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3d063c37-2082-4d18-6193-08df60bd6c74
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5950.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 06:24:39.7810
+	BrZ2rIFyFqS5RMPNdA9HqMw3NwFF703nR8oEapILOJdKWfGk++vmGAR2euppHLisD3VFvsNKoV91+1JnoIP09CbbsIE/FE99C9hxS6RPUqB69S5G1Y2UfH6+eabHiHUPhGgljoHUzhPu33k39OJgE2X90zXHnIYYJcMdTtd+AROfkFE4vWgkb/qANg1cvSyPl3pi/IjGqRGBwmdxBy+sVasIi8HPiwHoVDznq/WQwYxvFistY6dJeLW1cZW3ukaSynjnblpZSKIVoK8qrQgqCI3up59MshXwyYVsqcYX5mx9UR8EueFyHhvXZBhnxh/yNZIjer/MOB+1S4SImPhi7JB385ZMUpusL/LY0gTSWWp/0CM6GXjsi6XoU2YejpvmGaljgdjCOK6ju6a0DDsWlL9bzyieQptAiHoBwusCVmpVly/3omBMxyGZXwW6j2Kw
+X-OriginatorOrg: leica-geosystems.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 06:33:04.2222
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vRqBgvS4R+Ahupe8hX4Eh/ap/hkh7+NrDt+973+vPhkhEXWAJf/Fx3cOIRwo8RMlvexQ4TaVNc7tstdmLRsKTQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR03MB989364
+X-MS-Exchange-CrossTenant-Network-Message-Id: d00db889-fa08-4c19-ac45-08df60be9967
+X-MS-Exchange-CrossTenant-Id: 1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a;Ip=[193.8.40.99];Helo=[hexagon.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DB1PEPF000509E6.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSKPR06MB10074
+
+The NXP SC18IM704 is an I2C bus controller with eight GPIOs that a
+host drives over a UART with an ASCII command protocol. This series
+adds its DT binding and a serdev driver that registers an I2C adapter
+and a GPIO chip. Patch 1 lets a UART node have an i2c child at all.
+
+The bridge limits what the adapter can offer:
+
+- A transfer goes out as one command frame that must fit the 256-byte
+  FIFO: reads up to 255 bytes, writes up to 252.
+- The length field is one byte and cannot be zero, so there are no
+  zero-length messages and no SMBus quick command.
+- The datasheet only documents a repeated START after a write, so a
+  read must be the last message of a transfer; anything else gets
+  -EOPNOTSUPP. SMBus emulation never needs more.
+- A failed transfer returns only the status byte, so a NACKed read
+  waits for the full reply timeout. The timeout is derived from the
+  configured rates; a NACKed read takes about 40 ms at 115200 baud and
+  100 kHz.
+- The bridge has no interrupt output, so the GPIOs have no IRQs.
+
+Tested on an i.MX8MP EVK with the bridge on a UART and a PCA9632
+(leds-pca963x) behind it, on this base:
+
+- 255-byte reads and 252-byte writes read back without corruption
+- -ENXIO for an address NACK, -EOPNOTSUPP for a read that is not last
+- 100 consecutive write/read transfers without error
+- GPIO get/set, single and multiple, concurrently with I2C traffic
+- module unload and reload with leds-pca963x bound
+- max-speed absent (460800 baud), 115200 and 20000 (19200 baud);
+  clock-frequency 100 kHz, 400 kHz (375 kHz) and 1 MHz (rejected)
+- an SMBus read with PEC reaches the device (the PCA9632 has no PEC,
+  so it ends in -EBADMSG instead of v1's -EOPNOTSUPP)
+- a GPIO write takes 1.7 ms at 115200 baud, up from 43 us in v1, which
+  returned before the command was on the wire
+
+v1 also ran at baud rates from 9600 to 460800 and bus clocks from
+10 kHz to 400 kHz. The bridge takes longer per written byte than the
+bus clock implies, from 0.09 ms at 115200 baud and 400 kHz to 0.9 ms at
+460800 baud and 100 kHz, so the write timeout budgets 1 ms per byte.
+
+The driver, the bindings and the commit messages were written with
+Claude Code (Claude Opus 5.5) from the datasheet and from measurements
+on the hardware above, and the tests were run with it. I reviewed the
+code and the results. Build-tested with W=1 and sparse for arm64 and
+um, checked with checkpatch --strict --codespell and dt_binding_check,
+and an i.MX8MP EVK DT with the bridge under a UART passes dt-validate.
+
+Changes in v2, from the Sashiko review of v1:
+- New patch 1: allow i2c as a child node of a UART.
+- dt-bindings: max-speed is a cap as in serial-peripheral-props: the
+  bridge runs at the fastest standard rate up to it, 460800 baud by
+  default. Add vdd-supply. Document that clock-frequency above 375 kHz
+  runs at 375 kHz.
+- Fix bytes arriving after an exchange being copied past rx_buf.
+- Register and GPIO writes end with a status read, so they have taken
+  effect when they return.
+- After a partial write or a garbled status byte, wait out the
+  bridge's command timeout.
+- Accept I2C_CLIENT_PEC, which SMBus emulation passes on.
+- Validate clock-frequency before computing the divider.
+- Not changed: appending the 3-byte status read to a 256-byte frame
+  does not overflow the FIFO; 252-byte writes at 460800 baud get their
+  status reply.
+- Link to v1: https://lore.kernel.org/all/20261222234237.4193143-1-johannes.schneider@leica-geosystems.com/
+
+Johannes Schneider (4):
+  dt-bindings: serial: allow i2c as child node
+  dt-bindings: i2c: add NXP SC18IM704 UART to I2C bus bridge
+  i2c: add NXP SC18IM704 UART to I2C bus bridge driver
+  i2c: sc18im704: add GPIO support
+
+ .../bindings/i2c/nxp,sc18im704.yaml           |  81 ++
+ .../devicetree/bindings/serial/serial.yaml    |   2 +-
+ MAINTAINERS                                   |   7 +
+ drivers/i2c/busses/Kconfig                    |  12 +
+ drivers/i2c/busses/Makefile                   |   1 +
+ drivers/i2c/busses/i2c-sc18im704.c            | 699 ++++++++++++++++++
+ 6 files changed, 801 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
+ create mode 100644 drivers/i2c/busses/i2c-sc18im704.c
 
 
+base-commit: 0662b78f24f4917e5ee43cb7a8e976e92c3a686b
+-- 
+2.53.0
 
-On 23/12/2026 1:30 pm, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] arm64: dts: altera: false strobe rationale omits
->    cdns,ddr-no-lpbk-dqs
-> --
-> 
-> commit d1819fc11c8d263e66ea61e469b522592a191a2c
-> Author: Tze Yee Ng <tze.yee.ng@altera.com>
-> 
-> arm64: dts: socfpga: agilex5: enable eMMC 1.8V DDR on SoCDK eMMC
-> 
-> This commit enables 1.8V eMMC DDR52 mode (mmc-ddr-1_8v) on the Agilex5
-> SoCDK eMMC board and sets cdns,ddr-read-dqs-delay to 96.
-> 
->> diff --git a/arch/arm64/boot/dts/altera/socfpga_agilex5_socdk_emmc.dts b/arch/arm64/boot/dts/altera/socfpga_agilex5_socdk_emmc.dts
->> index beb4f444c471f..5652400601c07 100644
->> --- a/arch/arm64/boot/dts/altera/socfpga_agilex5_socdk_emmc.dts
->> +++ b/arch/arm64/boot/dts/altera/socfpga_agilex5_socdk_emmc.dts
->> @@ -63,6 +63,8 @@ &sdmmc {
->>   	max-frequency = <200000000>;
->>   	mmc-hs200-1_8v;
->>   	mmc-hs400-1_8v;
->> +	mmc-ddr-1_8v;
->> +	cdns,ddr-read-dqs-delay = <96>;
->>   	no-sd;
->>   	no-sdio;
->>   	non-removable;
-> 
-> [Severity: Medium]
-> Should this node also set cdns,ddr-no-lpbk-dqs, and is the commit message
-> rationale about the eMMC data strobe accurate?
-> 
-> The eMMC Data Strobe pin is only driven in HS400/HS400ES, not in DDR52.
-> In sdhci_cdns6_phy_calc_dat_in(), strobe_dat is true only for
-> MMC_TIMING_MMC_HS400, while MMC_TIMING_MMC_DDR52 sets cp_use_phony_dqs =
-> true just like MMC_TIMING_UHS_DDR50.
-> 
-> Omitting cdns,ddr-no-lpbk-dqs keeps cp_use_lpbk_dqs = true (internal
-> loopback DQS), where PHONY_DQS_TIMING has no effect per commit
-> 7f9c99cc1306 ("mmc: sdhci-cadence6: tune SD6HC DDR50/DDR52 read path").
-> Sibling boards (e.g. socfpga_agilex5_socdk.dts) also set cdns,ddr-no-lpbk-dqs.
-> 
-> Because mmc-hs200-1_8v and mmc-hs400-1_8v are also set, HS400-capable eMMC
-> devices pick HS200/HS400 first, which can hide DDR52 issues on boot.  If
-> eMMC runs in or falls back to DDR52 and the controller needs the fabricated
-> phony DQS path, reads can fail or return corrupted data.
-> 
-
-Thanks. Two separate points here.
-
-1. Agreed that the commit message need to be fixed. The "eMMC drives a 
-real data strobe" rationale is wrong for DDR52. The data strobe is 
-HS400/HS400ES-only; in DDR52 the PHY sets strobe_dat = false and 
-cp_use_phony_dqs = true, exactly like UHS DDR50. I will reword the 
-commit message to drop the data-strobe claim and instead state that 
-DDR52 has no data strobe, so the node keeps the controller's recommended 
-loopback DQS default (cdns,ddr-no-lpbk-dqs not set) and only tunes the 
-capture point with cdns,ddr-read-dqs-delay = <96>. I will fix it in v3.
-
-2. cdns,ddr-no-lpbk-dqs is intentionally not set. Loopback DQS is the 
-controller default and it works for the soldered eMMC, so no opt-out is 
-needed. Unlike the socketed SD slots, which require the fabricated phony 
-DQS. I validated DDR52 directly rather than relying on the default boot:
-
-   - Forced DDR52 by temporarily removing mmc-hs200-1_8v and mmc
-     hs400-1_8v; /sys/kernel/debug/mmc0/ios then reported DDR52 at 52 MHz
-     and reads passed with loopback DQS.
-   - With all modes enabled (as in the patch) the device negotiates HS400
-     by default, so DDR52 is the validated fallback.
-
-cdns,ddr-read-dqs-delay still applies under loopback (READ_DQS_DELAY is 
-programmed unconditionally), so the <96> value is effective; only 
-PHONY_DQS_TIMING is inert under loopback, as you noted.
-
-Thanks,
-Tze Yee
