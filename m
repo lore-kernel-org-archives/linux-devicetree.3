@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042838;
-	b=Oz6zW2zKOYI2HANTdzu+vNI+7pdTds1OdVvdBfnlL364D8Z6A5z+HzKxjr2FahCMbmn8
-	 v9p5e2+XiqJjd53bQnIIAPvKIT2vsHEq2zZbMagF2WjLAxXJigEJuyGWWYpB0eNCtjbCC
-	 Z8zjuG8j6dh13VsNsEXMrSqAqkO+LqrI25vGrgt4E5WVBxm3qX6uTLrOF+qo9iX6QRnkC
-	 1TZQhYjXI0InbcZv9DREAbBc43vRvIn4Z21su/PSNOFVs54xFnCWhHKNtr92eh2ZphPZ1
-	 ChJ7AessA5hn3lclaQpBC4gPXdkKs21wuIgKiTfHJH3mH+NzW3OdA5Zw8rYbpv9QtEw==
+	t=1798042839;
+	b=DxlJ7yj+Rduf5df4NmcFmvSqkefFstaWTTgoEND/MSmxGecUz7/E8f78lJUySkBJkB1S
+	 7dC93CyQVdoTdjnsOdWltve56XHXCJTut3gHuGpnpnZ/m952HwKChxv1A1yoMueVefRGE
+	 dad9lw1vviPYCWwyW0UsI1UF9lypCt3qRt+QlJUnhPVNOdDWRA0FkZlngiptVOm0p2yeq
+	 Mca2GGHHrM03Pe9tBC5teuUAmhbiFf6/s5wgsRdCKJ1pOE1urjVL6ozHfGeMUfvZ/E+xx
+	 YjOkadwLmT/PDwjosSUBdB1j7G8BBjcoIwKRyRSp6yD0NnB7ZgQLBSh8kC4txwp+bbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042839;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0e/P13QFHNjPOKZ59Y5/c7nundHp3EgTjFoB/P+/Q+I=;
-	b=tO0ByyRYx7y3HYjZ4/cLT4MJKhaSAaoSz7QQqpn0fjXMy3mpTps2LfYV+94t96Z3Y7uP
-	 ZtDbUACdCxuxQPyN/hELYgH8ZYhaeQuUuRugz0nR9vr8yOKGZkym7UY8KoQA5k8SzQWIL
-	 Ikdz+RDkX5nDJQfIz7sYISTLjnbcye9a+2idnj+jyjHsao5lXsnUGYe08JrapI9r3Lz2j
-	 nbNkLnKPXlnEcfAkcrVD2qHTwLKB22Xa2ry0rhpujDsqklBOOrag0AI3jV67glc92D71k
-	 79raa+djW42dhxIR14LaTVfqRgRRlBn7YPn46SnVFSfYebEfF2zhcL9E8TrrOmXOGdQ==
+	bh=ej7g8E43+dJd7FaxXM1rvJcSwubG8DQoX/Q4EgdknJI=;
+	b=5VRfoB1vbfKFPfthTx/C1tq0eJQTF4FhbkVEh4ptV4GwuWH9bLZplejUqDkcZKQAwX8i
+	 UqDvv2dNgcR4e66W+z/lFGhfbuvc0eZkl2/SIIqrfiDaAkZajfkOTgCN4rXMD3xUOBIqP
+	 obxyWnr8M+uGxN9oAQ7vbtuoL8Ik39U98jr4w+fhuY/nXUkUzziBRoZD60os4uqQfIEJk
+	 jr8SNbuFz1b3LNoeUkvI01MkTV62k3g98mgG5Jw+Vvgj73VjPeIEGlHW9u6rcis9GafbK
+	 7kFG5fw9wqQ9c7TEmF5RLI86sMfZiH/9lY/Oh3NyZ52RvxhJ/FIIVWBnZ4FE9/DWJ1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcF3sg2J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAJHoRlP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4A4606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D1C606A68B
 	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 16:20:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcF3sg2J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AD251F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAJHoRlP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4BFC1F000DB;
 	Wed, 23 Dec 2026 16:20:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798042838;
-	bh=0e/P13QFHNjPOKZ59Y5/c7nundHp3EgTjFoB/P+/Q+I=;
+	bh=ej7g8E43+dJd7FaxXM1rvJcSwubG8DQoX/Q4EgdknJI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LcF3sg2JaiPtstMeOs42meHFm7QRxH8B4ar5Sqxz3auU2AsDhWE9u0vwbVVWCMjqE
-	 TJ41vEFSf+hlAsuiMyOTKEoZSvaH3rcd2nX8z8Ye8uEzGhApKb2r3BAyvY0fQV7xao
-	 +HH/WV9los2vONMDPBcXkF9iZ8KrXiUX+IVKnstEEEZ7FtvNHtL8seRfgFolno8NS4
-	 53ov90p8NiFtVkx6TDKWt3W7AVJTnjGIbiaeP0AOGmRociLfgrUdzOOK2MsaCkXfpR
-	 wS57Xr8s9ty96dbAtNr8FXNEIspQEpn0JIPN9ahG17/l2HKXOhGELBVNV6TmED4nb7
-	 PNGQt4HLoNvmg==
-Message-ID: <sashiko-outbox-286371@kernel.org>
+	b=dAJHoRlP3ZVpPKZGV20I7UOu/2c3n6TpPL3ZIyKlROUTMMJ1/te2nOYcN6wvh4arC
+	 RmyKFGA5V38IKG4509rQSdZ8/aL46/69r7gmDpTvKdwD1nLDg+EM+ytc6uie/ynO1z
+	 wtUc2hQt0UiFDqkztoe4U9jhS6LCr1Y8KszRafR96xerRO3GY6fuQwIxIqHVmwedNW
+	 j/mDtoHshDtiiLoY5nKgFfDoyiF3O1EQxcGitGErVpsX2ructcrARwfcXaNxnledoC
+	 0Mla/ijZMbq1VTJrDq6W7O2GGDKmtYSpVPDsagOxSpJVI8aLYw9AbrOocKmU5GxlwP
+	 +UFbLtt50j5CA==
+Message-ID: <sashiko-outbox-286373@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v27 01/15] net: phylink: make PCS phylink
- instance access RCU protected
+Subject: Re: [PATCH net-next v27 03/15] net: phylink: introduce internal
+ phylink PCS handling
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Marangi" <ansuelsmth@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222-phylink-generic-pcs-v27-1-b8ad23a7bcc1@gmail.com>
+In-Reply-To: <20261222-phylink-generic-pcs-v27-3-b8ad23a7bcc1@gmail.com>
 References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
- <20261222-phylink-generic-pcs-v27-1-b8ad23a7bcc1@gmail.com>
+ <20261222-phylink-generic-pcs-v27-3-b8ad23a7bcc1@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,118 +61,250 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 16:20:37 +0000
+Date: Wed, 23 Dec 2026 16:20:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] net: phylink: use-after-free of pl->pcs in phylink_destroy()
-- [Medium] net: phylink: premature pl->pcs->phylink restore in
-  phylink_start()
-- [Medium] net: phylink: per-port synchronize_rcu() stall on DSA shared
-  port teardown
+- [High] net: phylink: unresolved git merge conflict markers in
+  phylink_major_config()
+- [High] net: phylink: UAF from clearing pl->pcs instead of pcs in
+  phylink_detach_pcss()
+- [High] net: phylink: phylink_stop()/start() clobber internal PCS
+  ownership pointer
+- [Medium] net: phylink: phylink_parse_supported_interfaces() leaks
+  MAC-unsupported modes
+- [Medium] net: phylink: O(N) synchronous RCU teardown stalls in
+  phylink_detach_pcss()
 --
 
-commit 61d2134cc8d747b34ced6f02eb78d3bf18199f06
+commit 8a0766055bcbc2b75059350242221641609a82c7
 Author: Christian Marangi <ansuelsmth@gmail.com>
 
-net: phylink: make PCS phylink instance access RCU protected
+net: phylink: introduce internal phylink PCS handling
 
-This commit protects the phylink pointer in struct phylink_pcs with RCU
-so phylink_pcs_change() accesses it under an RCU read lock. It clears the
-association in phylink_stop() and phylink_destroy(), restores it in
-phylink_start(), and waits for in-flight RCU readers before freeing
-phylink.
+This commit adds internal PCS list management to phylink as an alternative
+to .mac_select_pcs, populating the list from phylink_config in
+phylink_create() and selecting matching PCS instances via
+pcs->supported_interfaces.
 
 > diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-> index 23a7479e37cc2..cd23743c71b34 100644
+> index 1649b64910997..a2c0a1d177dc4 100644
 > --- a/drivers/net/phy/phylink.c
 > +++ b/drivers/net/phy/phylink.c
 
 [ ... ]
 
-> @@ -2159,7 +2177,16 @@ void phylink_destroy(struct phylink *pl)
->  	if (pl->link_gpio)
->  		gpiod_put(pl->link_gpio);
+> @@ -1318,12 +1356,19 @@ static void phylink_major_config(struct phylink *=
+pl, bool restart,
+>  	if (pcs_changed) {
+>  		phylink_pcs_disable(pl->pcs);
 > =20
-> -	cancel_work_sync(&pl->resolve);
-> +	disable_work_sync(&pl->resolve);
+> +<<<<<<< HEAD
+>  		phylink_pcs_clear_phylink(pl, pl->pcs);
+> +=3D=3D=3D=3D=3D=3D=3D
+> +		if (pl->mac_ops->mac_select_pcs) {
+> +			if (pl->pcs)
+> +				phylink_pcs_clear_phylink(pl, pl->pcs);
+> +>>>>>>> e07bb608bd4e (net: phylink: introduce internal phylink PCS handl=
+ing)
 > +
-> +	phylink_pcs_clear_phylink(pl, pl->pcs);
+> +			if (pcs)
+> +				rcu_assign_pointer(pcs->phylink, pl);
+> +		}
+> =20
+> -		if (pcs)
+> -			rcu_assign_pointer(pcs->phylink, pl);
+> -
+> -		pl->pcs =3D pcs;
+> +		WRITE_ONCE(pl->pcs, pcs);
+>  	}
 
 [Severity: High]
-Can this cause a use-after-free on pl->pcs if the driver frees the PCS
-between phylink_stop() and phylink_destroy()?
+Are these unresolved git merge conflict markers left in by mistake?  They
+break compilation of drivers/net/phy/phylink.c for any build with
+CONFIG_PHYLINK enabled and break git bisect until commit "net: phylink:
+support PCS provider release" later in the series resolves them.
 
-phylink_stop() clears pl->pcs->phylink via phylink_pcs_clear_phylink(),
-but leaves pl->pcs non-NULL. When phylink_destroy() passes pl->pcs again,
-rcu_access_pointer(pcs->phylink) reads freed memory and, if reused with
-non-zero bytes, rcu_assign_pointer(pcs->phylink, NULL) corrupts it.
+[ ... ]
 
-For example, in drivers/net/ethernet/mediatek/mtk_eth_soc.c, mtk_remove()
-calls mtk_stop() -> phylink_stop(), then mtk_cleanup() frees the PCS via
-mtk_sgmii_destroy() -> mtk_pcs_lynxi_destroy() -> kfree(mpcs) before
-mtk_free_dev() calls phylink_destroy().
+> @@ -1940,6 +1985,58 @@ int phylink_set_fixed_link(struct phylink *pl,
+>  }
+>  EXPORT_SYMBOL_GPL(phylink_set_fixed_link);
+> =20
+> +static bool phylink_add_pcs(struct phylink *pl, struct phylink_pcs *pcs)
+> +{
+> +	struct phylink *owner;
+> +	bool added =3D false;
+> +
+> +	if (!pcs)
+> +		return false;
+> +
+> +	mutex_lock(&phylink_pcs_ownership_mutex);
+> +	owner =3D rcu_access_pointer(pcs->phylink);
+> +	if (owner =3D=3D pl)
+> +		goto out;
+> +
+> +	if (WARN(owner, "%s: PCS already attached to a phylink instance\n",
+> +		 __func__))
+> +		goto out;
+> +
+> +	list_add_tail(&pcs->list, &pl->pcs_list);
+> +	rcu_assign_pointer(pcs->phylink, pl);
+> +	added =3D true;
+> +
+> +out:
+> +	mutex_unlock(&phylink_pcs_ownership_mutex);
+> +	return added;
+> +}
 
-Setting pl->pcs =3D NULL in phylink_stop() after phylink_pcs_clear_phylink()
-would prevent phylink_destroy() from dereferencing it.
+[Severity: High]
+Can phylink_stop() and phylink_start() break the pcs->phylink ownership
+guard used here?
 
+With internal PCS handling, pcs->phylink is the only check keeping a PCS
+from being linked onto two phylink instances' pcs_list at once, and
+fill_available_pcs() is documented as not requiring RTNL.  However,
+phylink_stop() still unconditionally clears pl->pcs->phylink without
+checking pl->mac_ops->mac_select_pcs or holding
+phylink_pcs_ownership_mutex, and phylink_start() unconditionally overwrites
+it:
+
+drivers/net/phy/phylink.c:phylink_stop() {
+	...
+	phylink_pcs_disable(pl->pcs);
+
+	phylink_pcs_clear_phylink(pl, pl->pcs);
+}
+
+drivers/net/phy/phylink.c:phylink_start() {
+	...
+	if (pl->pcs)
+		rcu_assign_pointer(pl->pcs->phylink, pl);
+}
+
+Once phylink_stop() clears pcs->phylink while pcs->list is still linked on
+pl->pcs_list, another phylink_create() -> phylink_add_pcs() on the same PCS
+sees owner =3D=3D NULL and links pcs->list into a second pcs_list, corrupti=
+ng
+both lists.  Both phylink_stop() and phylink_start() should guard their
+pcs->phylink updates with pl->mac_ops->mac_select_pcs, matching
+phylink_major_config().
+
+[ ... ]
+
+> @@ -2060,6 +2157,64 @@ void phylink_update_mac_pause_capabilities(struct =
+phylink *pl, unsigned long mac
+>  }
+>  EXPORT_SYMBOL_GPL(phylink_update_mac_pause_capabilities);
+> =20
+> +static void phylink_parse_supported_interfaces(struct phylink *pl)
+> +{
+> +	struct phylink_pcs *pcs;
+> +
+> +	/*
+> +	 * A mode supported by the MAC may still require a PCS. Start with
+> +	 * the modes that can operate without a dedicated PCS.
+> +	 */
+> +	bitmap_andnot(pl->supported_interfaces, pl->config->supported_interface=
+s,
+> +		      pl->config->pcs_interfaces, PHY_INTERFACE_MODE_MAX);
+> +
+> +	/*
+> +	 * Only add PCS-supported modes that phylink will select a PCS for.
+> +	 * Otherwise, phylink may accept a PCS-only mode and configure it witho=
+ut
+> +	 * a PCS.
+> +	 */
+> +	list_for_each_entry(pcs, &pl->pcs_list, list) {
+> +		DECLARE_PHY_INTERFACE_MASK(pcs_interfaces);
+> +
+> +		phy_interface_copy(pcs_interfaces, pl->config->pcs_interfaces);
+> +
+> +		if (!phy_interface_empty(pcs->supported_interfaces))
+> +			phy_interface_and(pcs_interfaces, pcs_interfaces,
+> +					  pcs->supported_interfaces);
+> +
+> +		phy_interface_or(pl->supported_interfaces,
+> +				 pl->supported_interfaces,
+> +				 pcs_interfaces);
+> +	}
+> +}
+
+[Severity: Medium]
+As reported by Maxime Chevallier on v7 [1], can this re-introduce interface
+modes that the MAC omitted from config->supported_interfaces?
+
+phylink_parse_supported_interfaces() copies pl->config->pcs_interfaces
+directly without masking against pl->config->supported_interfaces, and
+phylink_create() does not enforce that pcs_interfaces is a subset of
+supported_interfaces.  If a MAC driver sets pcs_interfaces to all modes
+requiring a PCS on that MAC family while restricting supported_interfaces
+per port or SoC variant, attaching a PCS leaks MAC-unsupported modes into
+pl->supported_interfaces.  Intersecting pcs_interfaces with
+pl->config->supported_interfaces via phy_interface_and() would prevent
+this.
+
+> +
+> +static void phylink_detach_pcss(struct phylink *pl)
+> +{
+> +	struct phylink_pcs *pcs, *tmp;
+> +
+> +	mutex_lock(&pl->state_mutex);
+> +
+> +	mutex_lock(&phylink_pcs_ownership_mutex);
+> +	/* Remove every PCS from phylink PCS list */
+> +	list_for_each_entry_safe(pcs, tmp, &pl->pcs_list, list) {
+> +		phylink_pcs_clear_phylink(pl, pl->pcs);
+> +		list_del(&pcs->list);
+> +	}
+
+[Severity: High]
+Should this pass pcs instead of pl->pcs to phylink_pcs_clear_phylink()?
+
+On any phylink_create() error path after phylink_fill_available_pcs() (such
+as -EPROBE_DEFER from phylink_register_sfp()), pl->pcs is NULL, so none of
+the PCS entries on pl->pcs_list have pcs->phylink cleared and no RCU grace
+period is started before kfree(pl).  The same happens in phylink_destroy()
+for any inactive PCS on pl->pcs_list.  A later phylink_pcs_change(pcs, up)
+then dereferences the freed struct phylink (use-after-free), and a retry of
+phylink_create() -> phylink_add_pcs() either warns and rejects the PCS or
+silently skips list_add_tail() if the slab address is reused.
+
+> +
+> +	phylink_pcs_clear_phylink(pl, pl->pcs);
+> +	WRITE_ONCE(pl->pcs, NULL);
+> +
+> +	mutex_unlock(&phylink_pcs_ownership_mutex);
 > +
 > +	/*
 > +	 * Wait for readers that may have obtained this phylink through
 > +	 * a PCS while phylink_major_config() was clearing the association.
 > +	 */
-> +	cond_synchronize_rcu(pl->pcs_rcu_state);
-
-[Severity: Medium]
-Does this still stall sequentially in synchronize_rcu() once per shared
-port during DSA switch-tree teardown?
-
-DSA CPU and inter-switch DSA ports use PHYLINK_DEV and have no
-unregister_netdev(). In net/dsa/dsa.c, dsa_tree_teardown_ports() runs
-dsa_port_disable() -> phylink_stop() immediately before
-dsa_shared_port_link_unregister_of() -> phylink_destroy() on each port.
-
-With no grace period in between, cond_synchronize_rcu() falls back to a
-blocking synchronize_rcu() for every CPU and inter-switch DSA port with a
-PCS, adding per-port teardown latency across multi-switch trees.
-
-Disabling all shared ports in dsa_tree_teardown_ports() before destroying
-their phylink instances would coalesce those waits into one grace period.
-
-[ ... ]
-
-> @@ -2663,6 +2695,9 @@ void phylink_start(struct phylink *pl)
-> =20
->  	pl->pcs_state =3D PCS_STATE_STARTING;
-> =20
-> +	if (pl->pcs)
-> +		rcu_assign_pointer(pl->pcs->phylink, pl);
+> +	phylink_pcs_rcu_wait(pl);
 > +
->  	/* Apply the link configuration to the MAC when starting. This allows
+> +	mutex_unlock(&pl->state_mutex);
+> +}
 
 [Severity: Medium]
-Is it safe to restore pl->pcs->phylink here before
-phylink_mac_initial_config() selects and prepares the active PCS?
+Will calling phylink_pcs_clear_phylink() and phylink_pcs_rcu_wait() back to
+back here introduce an O(N) synchronous RCU stall during multi-port
+teardown?
 
-While stopped, pl->link_config.interface can change without running
-phylink_major_config(), for example via phylink_ethtool_ksettings_set() or
-phylink_sfp_set_config(). If mac_select_pcs() or mac_prepare() then fails,
-the early return leaves the old disabled PCS attached to pl with no rollbac=
-k.
+Because phylink_add_pcs() sets pcs->phylink for every PCS at creation time
+and keeps it set until phylink_detach_pcss(), clearing pcs->phylink (which
+calls start_poll_synchronize_rcu()) immediately before
+cond_synchronize_rcu() guarantees a full synchronous RCU grace-period wait
+on every phylink_destroy() and phylink_create() error unwind once the loop
+above clears pcs.  On multi-port switch drivers that call phylink_destroy()
+sequentially per port (such as sparx5_destroy_netdevs() or DSA's
+dsa_user_destroy()), this defeats the polled-RCU teardown optimization from
+commit "net: phylink: make PCS phylink instance access RCU protected".
+Decoupling PCS list ownership from pcs->phylink or freeing struct phylink
+via kfree_rcu() would avoid blocking per port.
 
-When mac_select_pcs() selects a different PCS or NULL, this also
-transiently re-attaches the stale disabled PCS until phylink_major_config()
-clears it again and starts an unnecessary RCU grace period.
-
-On hardware with a shared muxed PCS such as MTK_SHARED_SGMII in
-mtk_mac_select_pcs(), starting a stopped port after switching away from
-SGMII can overwrite another active port's pcs->phylink and then clear it to
-NULL, breaking PCS notifications for the active port.
-
-Clearing pl->pcs =3D NULL in phylink_stop(), or restoring pcs->phylink in
-phylink_major_config() only after mac_select_pcs() and mac_prepare()
-succeed, would avoid all three issues.
+[1] https://lore.kernel.org/r/3bbacda3-4225-4536-a4b4-3aa31a47a3aa@bootlin.=
+com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-phylink-ge=
-neric-pcs-v27-0-b8ad23a7bcc1@gmail.com?part=3D1
+neric-pcs-v27-0-b8ad23a7bcc1@gmail.com?part=3D3
