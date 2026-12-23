@@ -1,90 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798018313;
-	b=CdkZRMEa3Mm+G2z2H1GWF39zlemoaxTQ1C7k7rZMBzrITe4CuOdngsDk8KFdqgrfkvvT
-	 V84ejz+ruILqbrW6pM+S4iUHynl+HVGYNsg1VvdiBEvVdRuefV5D6cSB3nn4L5PPnEoyZ
-	 +k0A5Q0XvdOHtMH1Taojb+vqGN2+Mw4KnvkXPYSsWUv3mn+48dNCGfnR2FqLpBGwyfMZ7
-	 REL7qkX47wP8djs2AqxRIvC7lmPmMeuOkZL5RGcgmk84VYBmPskprpTk5w1A3fbEmgnsT
-	 8bZgq3E0KxWLQ1HINAaFGMEeINBjoSZMsblCqz1sE0f2x4VZJLaQvDvtyXzmQHWTAEw==
+	t=1798018328;
+	b=ftOn5kcUf4VTYUYOz3m5kBvBmTkSXo/e6KwYGOOBe5CnGvTKJB3pNP/Wm0anEEdmzvPN
+	 UcjXTQOdup6tPcc56hvFftpRfHB4adkZhJRXRHJt6nh5umzPntvhKISUdEzXtUrTvQAu2
+	 dhXa0KzwFSB8QJHtkyuCXmOhEtHV1CKbcTz8lOfuiIqpoeBjX3yYXef7Io3gq5PD0TSQj
+	 YYSNKxB93b/OX5DlQSawkHWX4WHY5XKsyLlqWigWZpTezaqQ0AwpGMM9l+QZxHzU4ekys
+	 hQkVap3xFqe6PSJOguDEIapIRcADOZS9wI4WZhGM4HBZJtnLLjhPc0w01W8AYWbFuxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798018313;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Encoding:Message-ID:Date:MIME-Version:User-Agent:From:To:Cc:Subject:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding;
-	bh=z6z8b09vpq30JRKITUgPunw4KaYl57fS7Anb/HtO5+A=;
-	b=S9yxJ6ukFhJp9qlWJYiPUsuuUyHlzqIwx4Sb0CKE1pGqLlQh43GWeY0UaX9g97uSBdv1
-	 MJWBkkXmlYOEPNv75FXRuWsBGvyWu0GvNYj+piOOw04IEVs3wmgsEKneEICqxQUG7NhtH
-	 VmmYTa2Lcn1NbpZRvng9va1yCPrsgnMYYsRPsIx4jSkvLxzee6rzDGQtinmjTFFSbXJii
-	 mgHOUDhdFzskAqYPg4PYVpNN8oA4LdUte47MiZ9cq4lAc/cr7ChB0zkC9Q1WnN3tHvu4b
-	 BLFJ7lNTKOmuJKTPxtQ90rr+zhT+pO4AVJi3LEunjuCls7gQUBsK3pxWOFHqmga+N9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798018328;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=dJf51Ur5RPkRazZ/eJ4DD1WHR4CRRzdX3O3zevLrFtE=;
+	b=ELt2B/xNilgpYm5/qLx34CseD1gkHPCoKRhbh4cEJu1OxxYO16LKsmxBFl2wDSOsD+53
+	 64QbZVkRb1keLIWLEegn22MqXAmfJTa0Mme5L540zsecDmYs2kCElLE8XZQKNcEaOy7aE
+	 3W10Q6FsgtwlNCLLVNvyJRzgrRtaEAFwqItjlES82cl98sQufGUFeqyk3z4aERR05VMM5
+	 lVmQWroyF663/1heQVt6IoOO1PVP39Grk1BZFVhlzqSDfDIJBmjNYWLwatWPCuN5DFt1i
+	 yW4ApJo1NiqnnxP+xi/LWYokP9vBxY3jkx1BtUSSlsyi4k1Zai90sbeUyg8Fx8wGuNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=If0thVIe;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LUDAK4UD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27828606A687
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 09:31:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27828606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B9A8606A31A;
+	Wed, 23 Dec 2026 09:32:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=If0thVIe
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so993890f8f.1
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 01:31:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798018311; x=1798623111; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:references:in-reply-to
-         :subject:cc:to:from:user-agent:mime-version:date:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=z6z8b09vpq30JRKITUgPunw4KaYl57fS7Anb/HtO5+A=;
-        b=If0thVIe/xHGlZSe0c3KdA9QABRmKDjN82qP2ylcZGAzZ608JRMP4fvkANWpStyyC/
-         qkBkXJTvpzz0GTz0ZqG1oLz91hdtaf31nOyAOFpfcVFHrocyVLDbd46C1KvLUf7tdofT
-         ptG1Cfa3QbNOEKAQ+IaZNoDfpNOtwPKGy9fGdG5PS4JwPsvkXQ7GcC/yO6TqePDUicD9
-         H2akMjVI8WGU5piCFV+UAARXP0rnPRmoplcD+oTkA4tt74Yat+hJZaMO3x1jm+BN7CuF
-         ApT2yDOCe6dlT7QJxUQVOTN6GVb3NZ6hWEbKPKFgfzUbMM3J/sPNojDBRP0f0h/2vcJH
-         6JuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798018311; x=1798623111;
-        h=content-transfer-encoding:content-type:references:in-reply-to
-         :subject:cc:to:from:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z6z8b09vpq30JRKITUgPunw4KaYl57fS7Anb/HtO5+A=;
-        b=WiJEikn+9kBjYNheC76nIMZxDtvi1NSKGlOq0DOvNcLXuooyZkDwpdJdWoQxKGp7no
-         LJopIqIuIG/JCzfnf5PnATZCGdPxjQm5YfxKlzBpXfioI8fxiTWBPP+ZM0Tw1Rab/n3R
-         J+t593BrfTW5ViEExio5iyZ38QaouWJxrBQhLFjVxfrv3YqntULz6ZIZK93cVRqC3e4n
-         qq2ZGtMM8vylkBf+KDbBQ0/7QpKGQGcb1oyQoMgTluNxeOH2LjClu4nX66MnMzqhavvP
-         k5DVi6vFY+Iy8w4hAhsPkC2VqhVI8bqfWe11hfAGuKcRx93E83jSFWAkNaa4McfVvRFy
-         vVmQ==
-X-Forwarded-Encrypted: i=1; AL+hErHj2vAsG63zRHuFYbX0UL/9cjJPm28zvePn8cZO67ZwNlXbhR8Q49/e5xzabm3uQHoQwsSE7DsjPE0k@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0SZRBLexXvl8fn7ZrmkCV2sFRp5ANPfGbqjOU63+NS7NnqiVl
-	SFrS89mzH1Zt4tvwr4pl38tjp9Q8tl7b6qIvrGZGbdKbfKanyvxzUJrU
-X-Gm-Gg: AZFdTZevBlmYe+27rma+nPhAlB4mM3e7DxB9deXSxYlvjNZe9Rgtr2Fbw8oC7N+lyzf
-	MkH8zJJgxSgGxP9iFJXuUrORpf7yBDeA9mMvLZ0ObfN6S6JliYyKvDK82PtIX1gcEnqGctQ8fyz
-	+7NgA67NQtOopWeUe4qPQxzskTk6ZOrv3MmMoI1m7WQ+zOZJzz9LPiHOzvin0LRzJ99vSS/LFPx
-	R46RyLYjyiaIzKaNHDjindJ25TNPq1K6VkS+/vZPm+3hY4onPqg5KJGwYJkcx4Ih/et6ANTDhG2
-	NNopADpoedcBqTPw4dALj0vxxaRrrEUE9k1t3Pwm9mOdkVdkEcMoYocWxjKdNN0CxNUWbU6hGz2
-	zEoBk+brtUGCaJ0XWX5nJA6tVySFrPsP4lq7kwDcxEVoKPZxwVD2YySUxHayKPUfczHXKUVK8mo
-	e8uwR+PV/t6fCtMJ/IaYXFJqsyveODiqzSGS+ds035CjacNO/IsK3sviuJe2a04K3pVYfUAHVdx
-	cC5ov4VR5T51F5Mke4eIFZo8ek5lc9Kcy40RK4mts3TU0W0Jh37kbGfOwxT2uVwviJAp+WAKsgi
-	6vQr8AbB1OSYUnsJ5yN7QqfDsJ7mdFh7AEcL5bIgh33EDlW6XCmdCY0qGakZYM81LDmMkUvVjph
-	zj3Zcikr/Q+V8LbvkBYI1mkaXIJopmHomlttCffOXMjMQq3OhxTEXL/vI4X3Edf0o19oFduBlGO
-	eYzG8qleR5KeqEnkZGfQIbCuqLq8+Cb4Qqb5r2EPP3R2qsq21RX05PlHi7faBQJMGFzRPUed3Hd
-	PhI0JW3SnuFN96Sk23K
-X-Received: by 2002:a05:600c:8b74:b0:4bc:2528:e971 with SMTP id 5b1f17b1804b1-4bdcf89135amr80846425e9.11.1798018311385;
-        Wed, 23 Dec 2026 01:31:51 -0800 (PST)
-Received: from ?IPV6:2a0c:5a82:c806:b800:c90e:9aeb:21de:585b? ([2a0c:5a82:c806:b800:c90e:9aeb:21de:585b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm349330115e9.5.2026.12.23.01.31.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 01:31:51 -0800 (PST)
-X-Encoding: 8bit
-Message-ID: <179801817593.382350.4520028262865133606@gmail.com>
-Date: Wed, 23 Dec 2026 10:29:35 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LUDAK4UD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4ABE1F000D9;
+	Wed, 23 Dec 2026 09:32:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798018328;
+	bh=dJf51Ur5RPkRazZ/eJ4DD1WHR4CRRzdX3O3zevLrFtE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LUDAK4UDyjfx4nyTgoSa3uFLr8JTdyv0UYkCdnuiveP8HwpLiOOtVJ8Sc24pWITEO
+	 MTjrlEvSY0fyFKXv/wLsRXNhiHlLt0LVxSBYXe4rbWiFfF9mtIRdrYTezk9lyQRIgr
+	 9GfX1t8IWs7pumc8coqY5AwE4UyfN+1ttEBnz7KOynSgJeA8eaztoUJkJZKVGqELAZ
+	 +JYo+RXplaAPIhq2mqCxeM7c4wZwuM2bBeGxfC8RHvOLLzt3JLNQG/wD9mEA7DV4al
+	 bdcwIiqe95GyS8bvXGFlBLmFwG/sfA37DWvOE7bjqxucGXAyBTqYy0qlNE+5auWvAY
+	 3EDvdylUhV3sw==
+Message-ID: <sashiko-outbox-285868@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: sm8550: extend the AOP merged region
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261223-topic-sm8550-upstream-aop-merged-region-16k-v1-1-fbedf360fa36@linaro.org>
+References: <20261223-topic-sm8550-upstream-aop-merged-region-16k-v1-1-fbedf360fa36@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,37 +59,59 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Coldboot48 <fpestudios48@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Sebastian Reichel <sre@kernel.org>
-Cc: Aditya Choudhury <mail@inferno0230.in>, Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v5 1/2] dt-bindings: soc: qcom: pmic-glink: add OnePlus salami compatible
-In-Reply-To: <179801817593.382350.17491054554636592651@gmail.com>
-References: <179801817593.382350.17491054554636592651@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 09:32:07 +0000
 
-Document the board-specific PMIC GLINK compatible for the OnePlus 11
-(SM8550, salami). It selects the OPLUS OTG VBUS quirk in qcom_battmgr.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: qcom: sm8550 aop region 0x78000 mismatches sm8650
+  0x75000
+--
 
-Signed-off-by: Coldboot48 <fpestudios48@gmail.com>
----
- Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml | 1 +
- 1 file changed, 1 insertion(+)
+commit 9be3b9226437978a672ff386a5573c9bc7cbffb4
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-index 8ca057c..6e17c48 100644
---- a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-+++ b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-@@ -46,6 +46,7 @@ properties:
-           - const: qcom,pmic-glink
-       - items:
-           - enum:
-+              - oneplus,salami-pmic-glink
-               - qcom,eliza-pmic-glink
-               - qcom,milos-pmic-glink
-               - qcom,sm8650-pmic-glink
--- 
-2.56.1
+arm64: dts: qcom: sm8550: extend the AOP merged region
 
+This commit extends the aop-config-merged-region reserved memory node in
+sm8550.dtsi from 0x74000 to 0x78000 bytes so that the protected memory
+starting at 0x81cf4000 is not handed out to the kernel.
 
+> diff --git a/arch/arm64/boot/dts/qcom/sm8550.dtsi b/arch/arm64/boot/dts/q=
+com/sm8550.dtsi
+> index 03f6d40edea71..309fb161d8446 100644
+> --- a/arch/arm64/boot/dts/qcom/sm8550.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sm8550.dtsi
+> @@ -876,7 +876,7 @@ aop_cmd_db_mem: aop-cmd-db-region@81c60000 {
+> =20
+>  		/* merged aop_config, tme_crash_dump, tme_log, uefi_log */
+>  		aop_config_merged_mem: aop-config-merged-region@81c80000 {
+> -			reg =3D <0 0x81c80000 0 0x74000>;
+> +			reg =3D <0 0x81c80000 0 0x78000>;
+>  			no-map;
+>  		};
+
+[Severity: Low]
+Should aop_config_merged_mem be extended to 0x75000 instead of 0x78000?
+
+The commit message says sm8650 covers this gap with the same size, but
+sm8650.dtsi sets aop_tme_uefi_merged_mem at 0x81c80000 to 0x75000 to cover
+the 4 KiB chipinfo region, and sibling QCS8550 device trees such as
+qcs8550-ayaneo-pocket-ds.dts likewise reserve 4 KiB at 0x81cf4000.
+
+On CONFIG_ARM64_16K_PAGES kernels, a 0x75000 no-map region ending at
+0x81cf5000 already excludes the full 16 KiB page at 0x81cf4000..0x81cf7fff
+because map_mem() rounds the next start up with PAGE_ALIGN() and
+__free_memory_core() rounds start_pfn up with PFN_UP().
+
+If only the 4 KiB chipinfo region is protected on SM8550, 0x75000 aligns
+with sm8650.dtsi without withholding 12 KiB of RAM on 4 KiB page kernels.
+If firmware actually protects all 16 KiB, the commit message should drop
+the claims about matching sm8650 and needing 0x78000 for 16 KiB pages.
+
+Also, the comment above aop_config_merged_mem still lists only the four
+original regions that sum to 0x74000 without mentioning chipinfo or the
+extended range.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-topic-sm85=
+50-upstream-aop-merged-region-16k-v1-1-fbedf360fa36@linaro.org?part=3D1
