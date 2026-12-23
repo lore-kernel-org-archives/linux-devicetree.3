@@ -1,53 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.77.234
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031598;
-	b=cxZZXza8VWCZYAo1ccb3r6Eny2DHyY6eNhMlPxSaDwEwLDBG+0Rno3TIcL/uc4kBFH/M
-	 Ul/3tKDjPlEmcNGKpxhBBqcNqLYJEbQ8FpqAu2RgjDGthzyyG0Zmwfkl9dXm9j6ZnPZa5
-	 +kLVtVvvqe/ytvKkT0BVZHuNssK7QlVih/G94HvP7MRKzhB4LLcY/sgZ57Q3CP8vSDXVb
-	 v5xjMIcjPBiRzm2EzNJ5QEyaaqTpd9/MAuukBdh+e6Wjse3GLVJfAB82tmLOtC4KuXRGS
-	 uIymeBkRE/k7c5id9uGNtsgDNWzueFJLX84gC30+s36sdQ4zvW6QjO/ipC72JV4cFyA==
+	t=1798031748;
+	b=NNlzT3BAGUG5hjjUO6wAKoSrqbF7yOYEfl8avaJtbwazlMhxVG9B22Uv2fwbRdiS3hA9
+	 BzzVCLih1BIAOYgjBcACcu9BAGoO82H/h/z+CmY8+yqcOteEvFnhLL9Zah3qHrnhTNOLm
+	 1/vsqPAXmXJLHnZC4vmEOaCCmSf7ItUi11gcC55fCt+jvZ+h7vwwLc6aTnWPGFkSVg2F4
+	 vT0bIQNGXS4oM5TCNF/QJUtqk5L5p07pGxtDk16FCerBKtmVWCiye82AgpZrXo60/i/Ro
+	 IK1Kz8Lm9ra3xsDl38tDTpn202fc50FcqZPOD/1FdHYRRiJQQVrbFKrJHZ9Mx6OHRuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031598;
-	h=DMARC-Filter:From:DKIM-Signature:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=iWuragCELbJmYNXQEEEoTNr6KTL7htnRrhd65guvBHc=;
-	b=PV19Q2O7XU7qK1/NJixEtkRWa56zeW/BsgXFxK5fZFMDJk6AwcX5zPnbbkL274acjxAa
-	 cLVFXeemcmhEjIfrMF2G/gQALHtoSB2wbfzpgsaVQHKTv9WySPeBAf3/A8ne5Gr8rQz6Q
-	 HM1ym44xE/hrJHQMbOmbBCuMo/FAAmabsqnbiFW1g/HmXJ188CMmAvOvmH0FjUM5zkVZK
-	 R/rC7Eo+h/quViLUIGvxKGp1zQLiOLbUE341RkNZSa7wVLV2SLYMKcWFA71vWu2tFlBAy
-	 kL5w8xMTySsWAESCbZH5Dbc9ioP25XZsARfx7JV2nuRVELNMUPgin8Fo80mwE9s2uvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031748;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=ZnoItC7gTD8BRcFEa+O0hG5y8ZYWefHwe61L7Q9Is4U=;
+	b=KNJI92oBxucgIcO7ayo2+S48cvx+WX/7IyiHFWB93qRSGJi27nxiLWSfj5X06/whEXwL
+	 qnww/8C8QyInFCrN9iB4j7DR9FY5pj8s660y2mRsMnpiiPdkYNg+FLksmq9iOCQotJ8w0
+	 SEfT4MCt5SVzFFXF9zSJceBNR+jlPaZz6EYAT8upTkpDtNpgM4xyk4puTI91CFO5MS78O
+	 ueeqF2P4Yki/+b2olco1vMzVR8vDPE1zFPcbozOLyqZNsy7Q0liALPF5U/FhdeRqcQhtA
+	 SR5GA+ap+m7XAv60exAyr4g91L9wKyLrqqBmPUzmN2CGhkECHPsiK/m7FrE9YastdrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fris.de;
-	spf=pass smtp.mailfrom=fris.de;
-	dkim=pass header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=pVpiAPxi;
-	arc=none smtp.remote-ip=116.203.77.234
-Received: from mail.fris.de (mail.fris.de [116.203.77.234])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.204.34.130
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8946E606A31A;
-	Wed, 23 Dec 2026 13:13:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8946E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fris.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=pVpiAPxi
-From: Frieder Schrempf <frieder@fris.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
-	t=1798031594;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=iWuragCELbJmYNXQEEEoTNr6KTL7htnRrhd65guvBHc=;
-	b=pVpiAPxinrtH5tHxk/wrvDK16ZmquS2pxLXGLtGz0pK+9Ye7OJjy93KY4ED2annXOqMNIR
-	l20z/Rm2Zrac66uC/v2Epq5JltfKGqM7iqASrtzqP7iBVn4fDl9pS0uirES+nfnE4mln91
-	TFYFwAwKrOWdeiQhqlgd7fpUNx573DNOCWUADehaw4/nSfLnllc7Wdo+JJLxt15f8ePZv9
-	XZfYV2CS3ggaWOW/436j+rqxKKXcaIzXUomJvtAj2qFFqiSH2IoGzhFlXFi8EaqW75LDD5
-	poBdRU5vkISZzdHZuHxGpNU035QCkptbSmmnSEawhXBox2ysh2nYOYRifZTjwA==
-Date: Wed, 23 Dec 2026 14:12:58 +0100
-Subject: [PATCH v7] firmware: dmi: Add support for reading the SMBIOS3
- entry point from DT
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AC22606A31A;
+	Wed, 23 Dec 2026 13:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AC22606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpgz9t1798031707td7ab68b8
+X-QQ-Originating-IP: k+M38Gb1a4TeS94rV9CpSrw3BTaV8soV+3IgHmHc06U=
+Received: from [IPV6:fdfe:dcba:9876::1] ( [116.25.93.32])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 23 Dec 2026 21:14:59 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 5033115870118929444
+EX-QQ-RecipientCnt: 14
+Message-ID: <61BE3900F6772500+4d3508fe-cf7f-44e8-a801-93cccf3a8bc1@radxa.com>
+Date: Wed, 23 Dec 2026 21:14:57 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -57,203 +51,148 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+From: Jiali Chen <chenjiali@radxa.com>
+Subject: Re: [PATCH wireless-next v6 2/3] wifi: aic: Add firmware protocol and
+ SDIO chip support
+To: Yanli Yang <yanli.yang@bedmex.com>, Zhirun Liu <zhirunliu@aicsemi.com>
+Cc: linux-wireless@vger.kernel.org, johannes@sipsolutions.net,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ dijiaxu@aicsemi.com, chunqiuliu@aicsemi.com, zilinwang@aicsemi.com,
+ cindywang@aicsemi.com, liheng.wei@bedmex.com
+References: <cover.1797474519.git.yanli.yang@bedmex.com>
+ <1f7079bc168b52b7d1d8a41c843a1e0e374d1379.1797474519.git.yanli.yang@bedmex.com>
+Content-Language: en-US
+In-Reply-To: <1f7079bc168b52b7d1d8a41c843a1e0e374d1379.1797474519.git.yanli.yang@bedmex.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-dmi-smbios-from-dt-v7-1-6195c162e1cc@kontron.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr2K6dowdpEZX3sOwoO0go2lrOpVoC
- HcXcO/yJe+/PyqhzCTqvBlVpoGFU5zhuN0o17fxRsB+ZoV7NBqxAh8YJFhOAl1OAXwBU2Nb6a4
- +1Cer5uEzU8fvNXptfiwveydXltJi9Cwl5c/6OpjF+3swGNBQOWzRWSLt6fJIseQUdy4F1UzT9
- AUBas5jyAAAAA==
-X-Change-ID: 20261223-dmi-smbios-from-dt-652a31f5459b
-To: Jean Delvare <jdelvare@suse.com>
-Cc: Adriana Nicolae <adriana@arista.com>, Ard Biesheuvel <ardb@kernel.org>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Rob Herring <robh@kernel.org>, linux-efi@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Frieder Schrempf <frieder.schrempf@kontron.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6308;
- i=frieder.schrempf@kontron.com; h=from:subject:message-id;
- bh=RLB3RXDo1P3Z7Gc2fhnD6i2nPQRm4VmxcX0MGH1ZKOc=;
- b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVv7xMPcaecZjszLTp5y/Pf2uLAfPtm56sb7Wjas9c/c3
- Gt+5p1NRykLgxgXg6yYIosUv8VrW7NYH/lj1VEwc1iZQIYwcHEKwERC5zMy9L/5fLTmxOxbD//v
- ruI1Wt7Duv/mqe2mX9T57mXM75j19ifDP5vCOap/zGsELXsvWe6WvSG198K9oKff2ryeh6q8O6C
- 5hxsA
-X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
- fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:radxa.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: N508qgQ+dYxYBLKLRIatYtHL0zelEgp485m6v7asHaYewEChzLQ6RYHh
+	1ehqCcCc+11LUThRZ+vssZQt8LEGY0Gg1nFY+cQV6YbDstRHvtAKT9C+LZXQAJEu5jqAchJ
+	A64CEEuF9ecyxtk2oNxChj+Y3MF/bu1pe0ZcDyqCC/SuXOWc4wIWoffKH/q6ij1nHLRGeEG
+	DC/AUXbWrk6KnN1B2pL21kyFf8qe0msocEk0SeA08JATKRFTqF5w6kDJSFi1tHlTt1Z6xOp
+	Y3ssLjSSVy2ihdYjGu3RzU8UNekKrXDfzf8XfjiMMgO5tvTGnEF853iqzllatbc305aq9eq
+	ibkjiENpKQzZ+/gYrXI2po96Bj+PXvatxSk/NJUm2hXkrMDb3BC+QLVwXsnKYCeEHjxf9Lz
+	cHpTLLMLAb2LxpCz4SQaBgihuV5mcr2U4/7lxkoCVDtq8HNF6lGaaZZWpmFSAPR1zSq5VVb
+	ewx+yu3t14d5FHFq4aq4RyrRkd5W+SKBYIQIdoS+TWT6KGtlzOj7VW+F7fpDnFZPTjhSdwq
+	QKCTKimMvYphYXng/U/F7H6zgVMU1UwrgsRXFrKXmwNnKjlnIEU8ruSQOmXIboNDxAx5fjp
+	IGgG7eb9K9x2rJLNc8isWCtKkqYIfq33PqXiO1XkzvzTGGCISb+qnHYjwBu4W6tVFt5AW1u
+	ieKY4MIkolYlErKowOIw9Q3r2v71AAgaKH8zU2j+jV/zbitGGuc/DKmP3PBEobJB3qH5oyz
+	4Q+Z+h10fhfV26Qo3VT3fl37/g2aWXgIOUIrhGVNomZX6unKXCWj80xNIl9bh3yC2Jcxctv
+	jvkjNd1ngqVG3G1umR6JTmX1ouYC06PgNYJq4+xCkPT73/H45YGZaHCytESqPxnY5Je6nJ6
+	nxmrWOK2ajX/4N2/qoj8vF1AF5CkmnNVeWdjMk2P0vlx3dSIYs40qCa45cVIkyPfg2xDSv0
+	uBCC5m8z0jNjl/Zo6m0VSt57e9gk7wmRkZ1LDxzVAfc7dLyPm1PSyLvtb+Fm6padFt9HjPu
+	27dm6HU5QgBOSH9VaYzSu4lp7VvbyS1EYmF4ZuhwlPBQiZ8QybFt9jO9GQv8okCnKHjcHEy
+	KsudZRuuyZ6
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-RECHKSPAM: 0
 
-From: Adriana Nicolae <adriana@arista.com>
+Hi Yanli and Zhirun,
 
-On non-EFI systems booted with a device tree, the kernel has no way to
-find the SMBIOS tables. The SMBIOS reference specification only defines
-discovery through the EFI configuration table on non-x86 systems.
+> +	sdio_f0_writeb(sdiodev->func, 0x00, 0xF1, &ret);
 
-The "smbios3-entrypoint" property of the /chosen node (dt-schema
-chosen.yaml) carries the physical address of the SMBIOS3 entry point
-structure. U-Boot sets it when it generates SMBIOS tables, so the
-tables are also available to kernels booted without EFI.
+On a Radxa ROCK 3C V1.4 (RK3566, AIC8800D80 rev 7, c8a1:0082),
+the unmodified v6 driver failed to probe twice at 150 MHz SDR104
+(4-bit, 1.8 V). I used all three patches on cf8d283d5db6 plus four
+local board support patches.
 
-When not booted via EFI, read the entry point address from that
-property and parse the tables from there. EFI configuration tables
-keep taking precedence, and the legacy memory scan fallback still runs
-if the property is absent or does not point to a valid entry point.
-Entry point addresses that do not fit into phys_addr_t are rejected.
+   aicwf_sdio mmc2:390b:1: cmd timed-out
+   aicwf_sdio mmc2:390b:1: error -ETIMEDOUT: platform init fail
 
-On arm, arm64 and riscv, DMI support depends on CONFIG_EFI, so the
-kernel must still be built with EFI support, even though it is not
-booted via EFI. On x86, the device tree is unflattened only after the
-DMI scan, so the property is not used there; non-EFI x86 systems keep
-relying on the legacy memory scan defined by the SMBIOS specification.
+The host had already tuned the bus before probe. In a separate
+instrumented build I checked the CMD19 tuning block at the same
+152-degree sample phase after each write in aicwf_sdiov3_func_init().
+All three reads passed after writing 0x40 to 0xf0 and again after
+writing zero to 0xf8. After the 0xf1 write above, all three failed
+with -EILSEQ in the data phase. Skipping just that write while keeping
+the same delay made all three pass. So did writing 0x41 instead of
+0x40 to 0xf0 and keeping the 0xf1 write.
 
-Signed-off-by: Adriana Nicolae <adriana@arista.com>
-Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.com>
----
-This is a resend of Adriana's series [1], which got reviews from Ard and
-Ilias up to v4 but was never applied. The DT property it relies on has
-since been added to dt-schema (chosen.yaml, "smbios3-entrypoint") [2],
-and U-Boot already sets it when booting without EFI.
+The vendor SDK V5.0 skips the 0xf0, 0xf8 and 0xf1 writes in its normal
+SDIO path. With just the diff below, probe succeeded 3/3 times after
+card resets at 150 MHz without changing the host driver or DT. With
+firmware g586bc1e8, WPA3-SAE with PMF, DHCP, reconnect and bidirectional
+traffic passed on both 2.4 and 5 GHz.
 
-I dropped the Reviewed-by tags from v4, because the property parsing
-changed in v6.
+Do any of the supported parts require these writes, for example for
+DDR50 or the free-running clock? If not, would you consider folding
+the change below into 2/3 for the next revision? The diff affects all
+V3 devices. I only tested D80 in SDR104, not D80N, DDR50 or cold boot.
 
-Changes in v7:
-  - Reject entry point addresses that do not fit into phys_addr_t, to
-    avoid truncation on 32-bit kernels without 64-bit physical addresses
-    (Sashiko).
-  - Document in the commit message that the property is not used on x86
-    and that arm, arm64 and riscv still need CONFIG_EFI (Sashiko).
-  - Link to v6: https://patch.msgid.link/20261223-dmi-smbios-from-dt-v6-1-3c2a2cbee1de@kontron.com
-
-Changes in v6:
-  - Accept the property as one or two cells, matching its "address"
-    type in the dt-schema binding (U-Boot writes two cells).
-  - Use of_chosen instead of looking up /chosen.
-  - Fix the comment at the call site: the DT is only consulted when not
-    booted via EFI, not when the EFI lookup fails.
-  - Fix kernel-doc and checkpatch warnings.
-  - Change the subject prefix to "firmware: dmi:" and reword the commit
-    message.
-  - Drop the Reviewed-by tags (see above).
-
-Changes in v5:
-  - Removed linux,smbios3-entrypoint.yaml file and the first patch.
-  - Renamed property to "smbios3-entrypoint".
-
-Changes in v4:
-  - Renamed linux,smbios3-table.yaml file, removed mention of ARM/ARM64
-    (Patch 1/2).
-  - Drop the second definition of dmi_scan_from_dt() and fold checking
-    for CONFIG_OF (Patch 2/2).
-  - Drop unnecessary goto on the success case (Patch 2/2).
-  - Replace magic number for entrypoint size with SMBIOS3_ENTRY_POINT_SIZE
-    definition (Patch 2/2).
-
-Changes in v3:
-  - Removed linux,smbios-table property, only keep the SMBIOSv3 property
-    (Patch 1/2).
-  - Search DT for linux,smbios3-table only, removed the code searching
-    for the previous property (Patch 2/2).
-
-Changes in v2:
-  - Add missing Device Tree binding documentation (Patch 1/2).
-  - Split the original patch into a 2-part series (binding + driver).
-  - (No functional changes to the driver code in patch 2/2).
-
-[1] https://lore.kernel.org/all/20251031115917.713105-1-adriana@arista.com/
-[2] https://github.com/devicetree-org/dt-schema/pull/177
----
- drivers/firmware/dmi_scan.c | 52 +++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
-
-diff --git a/drivers/firmware/dmi_scan.c b/drivers/firmware/dmi_scan.c
-index a3f7dabd49554..4597dab574903 100644
---- a/drivers/firmware/dmi_scan.c
-+++ b/drivers/firmware/dmi_scan.c
-@@ -11,6 +11,7 @@
- #include <linux/efi.h>
- #include <linux/memblock.h>
- #include <linux/random.h>
-+#include <linux/of.h>
- #include <asm/dmi.h>
- #include <linux/unaligned.h>
- 
-@@ -18,6 +19,8 @@
- #define SMBIOS_ENTRY_POINT_SCAN_START 0xF0000
- #endif
- 
-+#define SMBIOS3_ENTRY_POINT_SIZE 32
-+
- struct kobject *dmi_kobj;
- EXPORT_SYMBOL_GPL(dmi_kobj);
- 
-@@ -674,6 +677,48 @@ static int __init dmi_smbios3_present(const u8 *buf)
- 	return 1;
- }
- 
-+/**
-+ * dmi_scan_from_dt - Find the SMBIOS3 entry point via the device tree
-+ *
-+ * Non-EFI bootloaders can pass the physical address of the SMBIOS3 entry
-+ * point structure in the "smbios3-entrypoint" property of the /chosen node.
-+ * The property is encoded as one or two cells.
-+ *
-+ * Return: true if a valid SMBIOS3 entry point was found, false otherwise.
-+ */
-+static bool __init dmi_scan_from_dt(void)
-+{
-+	char buf[SMBIOS3_ENTRY_POINT_SIZE];
-+	const void *prop;
-+	void __iomem *p;
-+	u64 addr;
-+	int len;
-+
-+	if (!IS_ENABLED(CONFIG_OF) || !of_chosen)
-+		return false;
-+
-+	prop = of_get_property(of_chosen, "smbios3-entrypoint", &len);
-+	if (!prop || (len != sizeof(u32) && len != sizeof(u64)))
-+		return false;
-+
-+	if (len == sizeof(u64))
-+		addr = get_unaligned_be64(prop);
-+	else
-+		addr = get_unaligned_be32(prop);
-+
-+	if (addr > PHYS_ADDR_MAX - SMBIOS3_ENTRY_POINT_SIZE)
-+		return false;
-+
-+	p = dmi_early_remap(addr, SMBIOS3_ENTRY_POINT_SIZE);
-+	if (!p)
-+		return false;
-+
-+	memcpy_fromio(buf, p, sizeof(buf));
-+	dmi_early_unmap(p, SMBIOS3_ENTRY_POINT_SIZE);
-+
-+	return !dmi_smbios3_present(buf);
-+}
-+
- static void __init dmi_scan_machine(void)
- {
- 	char __iomem *p, *q;
-@@ -722,6 +767,13 @@ static void __init dmi_scan_machine(void)
- 			dmi_available = 1;
- 			return;
- 		}
-+	} else if (dmi_scan_from_dt()) {
-+		/*
-+		 * Not booted via EFI: the bootloader may have passed the
-+		 * SMBIOS3 entry point in the device tree.
-+		 */
-+		dmi_available = 1;
-+		return;
- 	} else if (IS_ENABLED(CONFIG_DMI_SCAN_MACHINE_NON_EFI_FALLBACK)) {
- 		p = dmi_early_remap(SMBIOS_ENTRY_POINT_SCAN_START, 0x10000);
- 		if (p == NULL)
+An OpenAI assistant helped with diagnosis, the test changes, on-board
+testing and drafting this reply. This is the diff tested against v6
+for discussion, not a separate submission.
 
 ---
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-change-id: 20261223-dmi-smbios-from-dt-652a31f5459b
-
-Best regards,
---  
-Frieder Schrempf <frieder.schrempf@kontron.com>
-
+diff --git a/drivers/net/wireless/aic/aic8800_fdrv/aicwf_sdio.c 
+b/drivers/net/wireless/aic/aic8800_fdrv/aicwf_sdio.c
+index 
+226170e28b9ca2df44933272af8cc13e9fd1eeec..3cd870f386b759f749d602b9397296a0d2129d01 
+100644
+--- a/drivers/net/wireless/aic/aic8800_fdrv/aicwf_sdio.c
++++ b/drivers/net/wireless/aic/aic8800_fdrv/aicwf_sdio.c
+@@ -1647,11 +1647,9 @@ int aicwf_sdio_func_init(struct aic_sdio_dev 
+*sdiodev)
+   int aicwf_sdiov3_func_init(struct aic_sdio_dev *sdiodev)
+  {
+-	struct mmc_host *host;
+  	u8 byte_mode_disable = 0x1; /* 1: no byte mode */
+  	int ret = 0;
+  	u8 val1 = 0;
+-	int val;
+   	aicwf_sdio_reg_init(sdiodev);
+  @@ -1660,8 +1658,6 @@ int aicwf_sdiov3_func_init(struct aic_sdio_dev 
+*sdiodev)
+  		return 0;
+  	}
+  -	host = sdiodev->func->card->host;
+-
+  	sdio_claim_host(sdiodev->func);
+  	sdiodev->func->card->quirks |= MMC_QUIRK_LENIENT_FN0;
+  @@ -1684,29 +1680,6 @@ int aicwf_sdiov3_func_init(struct aic_sdio_dev 
+*sdiodev)
+  		sdio_release_host(sdiodev->func);
+  		return ret;
+  	}
+-	if (host->ios.timing == MMC_TIMING_UHS_DDR50)
+-		val = 0x20;
+-	else
+-		val = 0x00;
+-	val |= SDIOCLK_FREE_RUNNING_BIT;
+-	sdio_f0_writeb(sdiodev->func, val, 0xF0, &ret);
+-	if (ret) {
+-		dev_err(sdiodev->dev, "set iopad ctrl fail %d\n", ret);
+-		sdio_release_host(sdiodev->func);
+-		return ret;
+-	}
+-	sdio_f0_writeb(sdiodev->func, 0x0, 0xF8, &ret);
+-	if (ret) {
+-		dev_err(sdiodev->dev, "set iopad delay2 fail %d\n", ret);
+-		sdio_release_host(sdiodev->func);
+-		return ret;
+-	}
+-	sdio_f0_writeb(sdiodev->func, 0x00, 0xF1, &ret);
+-	if (ret) {
+-		dev_err(sdiodev->dev, "set iopad delay1 fail %d\n", ret);
+-		sdio_release_host(sdiodev->func);
+-		return ret;
+-	}
+  	usleep_range(1000, 1500);
+  	sdio_release_host(sdiodev->func);
+  diff --git a/drivers/net/wireless/aic/aic8800_fdrv/aicwf_sdio.h 
+b/drivers/net/wireless/aic/aic8800_fdrv/aicwf_sdio.h
+index 
+0387989fac5c2a2e1cf826186b784c95f69ea971..f4a6fa09c3a8e2ad648c0853d3acd61255fd0f85 
+100644
+--- a/drivers/net/wireless/aic/aic8800_fdrv/aicwf_sdio.h
++++ b/drivers/net/wireless/aic/aic8800_fdrv/aicwf_sdio.h
+@@ -47,8 +47,6 @@
+  #define SDIOWIFI_RD_FIFO_ADDR_V3         0x0F
+  #define SDIOWIFI_WR_FIFO_ADDR_V3         0x10
+  -#define SDIOCLK_FREE_RUNNING_BIT BIT(6)
+-
+  #define SDIOWIFI_CLOCK_V3 150000000 /* target SDIO clock rate, SDIO v3 
+chips */
+   #define SDIOWIFI_PWR_CTRL_INTERVAL 30
