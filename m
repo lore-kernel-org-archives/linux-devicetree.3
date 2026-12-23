@@ -1,90 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031103;
-	b=pw0WGu4zwEDMD4AQO+JCff6MtPQkZXI9t43kWWPX3TjS/2H0JGnLUCbx8EHjKXLkG88m
-	 us+qhJCIS08vKqswf0Q7thVFBTs/8CrQVibIJ21hE8OqfWdbC7A0SptCzIsCecMQCET8U
-	 ZRgynHOm+F8DlBQ5RHDlx7b6ooucxjcyFZqRzOMg8H6x8hZZij141p6NY0UmLI2Jraikx
-	 Ogh2HDP+MIssXaunqD3AVsvdXwpz6gloIpY7YfdX91X/jqiofssF58QEZlU8v70esedY6
-	 B6yjSF9l1GjQ9njvNsN0kLURPnFi1okM6WtX1fSpeoCc5wSqswJZsLMKaB+Udl72/VQ==
+	t=1798031150;
+	b=UehomiUc0Fun3QJWwNpalma8+cMIM+JGbCUjVUIeGIPpIGl9PSgemrE5tTZo7NWii4/H
+	 dLmPzEI+QTqpTtriH4vQvbBdCrqF35A75UgBl2O1ibBRsZ6WQOjb3+i+kegzGFi0KvLbU
+	 x4ShUp10V5+z46qheL8Gg0GWfGrDcJnwI0UUYLDK+AVMRXKP3Eh9INtGT+0LqcmqjjBy9
+	 WMi634LpFn+BHDru+tPbbGbw7xhWyEG9zCDbNgsEWKjF8minqQ8D4H6bR1VQHTcYYQdeY
+	 b0LmWuYen4wQcBsOqjpkUhwtpYwG8YgAcCWmyMrMrSuB4kyHf0NJ+z6IG4ApFPoikTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031103;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=dQ/t9Cqv3+NW+Q1RROVB3LUCT2dWtAnd/Acvo8fuguo=;
-	b=4uraEffqqAFO1dHZGBv90po6k1uFoZgwtbMfLK+nSgx48WXGfvu0Y3XsRCU0GwyyzAkj
-	 RVAgb+IqHL3skHp/b49km4j4+RAmzUkal+MZeK+jf6pdawzO2MQ6MFqxSVglWyF8nTUad
-	 2Jj1AxJFolUedxfk9BQXtQXWGVefcrN3MQgFgr37graupdXjpcUJEeWY4vvJZmVG4oR6x
-	 hV/b2AhegVYXevgqQHnXXk/EzGmHc+15uKaukMlrlTIuHc6ULaCeaei1Sj0B1aOg/g8s8
-	 ez73Q7OVQxEnHg5fBW9meUXfnOmWcIYf68bhQD1JMSJR0f9ya0H8AQsAGcsHlbPTwDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031150;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=KJ4LewhccSbbLqoCT2q88jD+d+fsRn01nBf9EoOLWXk=;
+	b=CFjykfD/Z6aeORctDInS2Y/OIWBb2dLa64jZyjJ1fTYo4bTMkPz2LD57mzmXJwFuA1oq
+	 sBH7gSgb+sYmVcHH3D0RR4pe+mLUEEjJi/p15dtCbfvPKecy0hYWy8aWjv651bMzLiSZX
+	 gshhRo2wj7jxqr6Zr3q3ZbhgBcx1tlv9+lypzn8rd+pMd+lslAY6+sUiYzgSB70Ya5Xxm
+	 mR7xocEQaPZ+KWfHGk9H8/MWxMw8u7zVj3qFawiVatVvBvrbnIklHZQAyzuy0eOx8IR/K
+	 n49nEFSt+battWObB7cxGC/PDBwHqGmQgoiCMhEBkR3zl5QCT+a6EI0wG7TTffSip2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=za9Euj8Z;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oyyfqpbJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A6F606A693
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 13:05:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A6F606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD25606A31A
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 13:05:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=za9Euj8Z
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso869750f8f.2
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 05:05:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798031101; x=1798635901; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dQ/t9Cqv3+NW+Q1RROVB3LUCT2dWtAnd/Acvo8fuguo=;
-        b=za9Euj8ZM5A4x44cQbBqaeQqgfct7/KbJCP/U3MMXaDgz77SI8Ve/333TpxwZEhFeQ
-         5fA2uTdm5bIV93PZ7k+ZgefzD71Ryjk22IxKTdPrrenTFS+tbhUqTqIq4wt+cjYR9SW7
-         atlUau18ThEtK9s4OK3PqoEsKK4le21lOJjNw1HTyRHL5G5FtjzKSHy92GviysmbwBVm
-         mcgODEq59mghYZkbpED7HImHSu8rsBcAe8JIopzbXv5/1vFMOQNluyoBdwBSfEGDNldw
-         sj/ro12gI5hjJpde8EirkAA4a/dZjVh6GuAutwIQKpHYQ8dPbPM6Ns82aNQ750aoYgWx
-         ITEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798031101; x=1798635901;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dQ/t9Cqv3+NW+Q1RROVB3LUCT2dWtAnd/Acvo8fuguo=;
-        b=cjHJyoVLj6qNyITseqqsj9Wuq15o0s0xsFTIt0qAc3jQ6+qUZRMKp7aaQEWitSH+IQ
-         TAolwTUYWK3pONlxaxLBgwCVJw8KYL8t24OjtdSU85gDKXJ/xCzRFBOrp2bipUuBWx5v
-         b0CndJbitmIPyOh0dKeNEAKN9Nz9CEgfuUn/b4bniwVCknn3u16yP121m1nIF3xiB4kr
-         nR3mi80Mq3K3U1QV1Fw5a1MH0614CQyL+LyEdMHc07DElDL33jf63ybi9tJJT1KX69eY
-         RcFo76biA/t/pysoqmz1Y7h7HE6rcxAncVWLSuSy8Z9AIvGSkpmqWBAnNCbPIS29X5Lb
-         2S2w==
-X-Forwarded-Encrypted: i=1; AL+hErE2BJWfs/JWcVFIqngedRMdZrWL6iQAssiPrbju00TeeZwNzRBJKUQ0wLiHXQkJrvJXrmasTRp1mO2L@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7VR60CbnuH4pD8kKVwB7F6KL77g9dW7jTLw5y2e6zJPgrirzc
-	5EpOStIYli/y/CtV4eN7yPMddr3yAGfuwCx+hnVdOTdT2PJDi5gc94iu
-X-Gm-Gg: AZFdTZdCQlMTPqt5ouMQG4eCCmo/hnBvb2tmGBmx0x7SRuMISECLH2ypUL0LYAhUqhT
-	GMMNHVKqjdLRz/GSeQluDulCCmosWuleBGaWmWTCNtJ97UIvaWOlJKRjD/AkQKPJ/2L2SfGxACv
-	Hvt5lLYS2PGBzREwqiQTorYPfdAWs3DmRW5H1tArJbb+7oW3uzLyh7aIS1a8AGKxaQ0UIDlgZb3
-	MoGhcH5gN6WWoUCex5aVxz92PO3x/MKmq+/irXZirfNqyWbJD+Ho0OLnoxnlOhP6lYUvSX8Esr2
-	W8onHqu3494bdCtkhgAxaQr/dIY1A2Jz2pN8KaQ7XtgAEnG0G2ROUwuKunUql0lCpGbdbOFqYU6
-	1Q+09soJMmfsJr3VCzy4Gomf1De+gM07mgd6h9ceeem8bx/CvkhxESUYMGyPZfC7tYA9K1PjE61
-	7DCW0zEZGEapIbZaquRLngMIuGqMfYRuFmCW9iavJtYWVVwZxT6DN15aE5z5TMwZdl9H7kzcCj8
-	jjtHNGGhhAbjuqsv77yjz4W5JTiaRtWE8t6Wya7BbBcnkjrabhAJ3MUIfULejzTT5Cd4vpYMzUp
-	ChgfJbwn2kIjysnYRIgeNJk/CazAjav0rUac14RcIzxDij6XkxGQaMYknmy9nV06Q0YDpO0x6li
-	uI0jJYumwQ3A=
-X-Received: by 2002:a05:6000:420a:b0:4f1:4b0c:a2d8 with SMTP id ffacd0b85a97d-4f14b0ca57emr1447100f8f.24.1798031101182;
-        Wed, 23 Dec 2026 05:05:01 -0800 (PST)
-Received: from [127.0.1.1] ([2a00:23c4:a702:d301:ef87:d8d0:a09f:89b5])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm13885302f8f.48.2026.12.23.05.05.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:05:00 -0800 (PST)
-From: Biju Das <biju.das.au@gmail.com>
-Date: Wed, 23 Dec 2026 13:04:25 +0000
-Subject: [PATCH v2 4/4] arm64: dts: renesas: rzt2n-evk: Enable GMAC1
- Ethernet
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oyyfqpbJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6CED1F000D9;
+	Wed, 23 Dec 2026 13:05:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798031149;
+	bh=KJ4LewhccSbbLqoCT2q88jD+d+fsRn01nBf9EoOLWXk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oyyfqpbJZ7LS5TEwLF/U3gYxcrJm0Zc4K+MOz76yJhshxecW04Has3X0y1CPmUA+s
+	 bmhwEwxHZcO9vQZgAreG8OKJ2vkBp1VGZ4G2xth5xdhuYP3zY4WC3MdoFtmX07xYqE
+	 MbGOVHXkyPrwRTmcY4K1JfTPSY0xgwDwtzv7Kcd98XqHhcbAuYR1QtTfKtSCtn0QKw
+	 NgSeErsvATv7ZxTD+Gtx3XL3XbzcSddJV3wPzcjWV2SJduDenZ7gWUN86xspti9Yqr
+	 OIIAzwFqByzqTKInwd4dfYWMP4FgRWnD+OojlQCPmsYJ0DeNZcjS5mweL3M1sj87Z+
+	 2+WW6ypUKEvmQ==
+Message-ID: <sashiko-outbox-286208@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ARM: dts: aspeed: bletchley: enable PWM and TACH
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Cosmo Chou" <chou.cosmo@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261223125527.1800305-1-chou.cosmo@gmail.com>
+References: <20261223125527.1800305-1-chou.cosmo@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,72 +60,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-eth_t2n-v2-4-be26813350cd@bp.renesas.com>
-References: <20261223-eth_t2n-v2-0-be26813350cd@bp.renesas.com>
-In-Reply-To: <20261223-eth_t2n-v2-0-be26813350cd@bp.renesas.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>
-Cc: netdev@vger.kernel.org, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- Biju Das <biju.das.jz@bp.renesas.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798031095; l=1158;
- i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=mfHH5jImr+MM94LA12aVh/w05REvKhnZVaynvqu4PpY=;
- b=l6BJsvfS9urrw0ADy+sp4AuAGFYavoW2nBHdGelQNUMLwHKL3t8uH3wl62Q4aOL+CPBjG+jCS
- e3TeS+7WNGFD8ddYBL8UVV+twQvPD5n02mwAuD8NRCOq49AlkPce3PH
-X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
- pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
+Date: Wed, 23 Dec 2026 13:05:49 +0000
 
-From: Biju Das <biju.das.jz@bp.renesas.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ARM: dts: aspeed: PWM8G0-PWM13G0 mux conflicts with
+  GPIOF0-GPIOF5 line names
+--
 
-Enable Ethernet (GMAC1) on the RZ/T2N EVK, with the PHY connected over
-RGMII (phy-mode "rgmii-id"), using the bootloader pin control settings.
+commit a06be5a62b3b4ed6120a27fa564b2e81a354e185
+Author: Cosmo Chou <chou.cosmo@gmail.com>
 
-The bootloader is expected to:
- - configure the MIIC converter in mode 0x0, and
- - set up the pin control settings for the GMAC1 port.
+ARM: dts: aspeed: bletchley: enable PWM and TACH support
 
-Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
----
-v2
-- No change
----
- arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+This commit enables the AST2600 PWM/TACH controller on Facebook Bletchley,
+adds four pwm-fan nodes using PWM0-PWM3 and TACH0-TACH7, and muxes
+PWM8-PWM13 for the six sleds' stepper motor step clocks.
 
-diff --git a/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
-index 387de5034b4b..15017d800aef 100644
---- a/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
-+++ b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
-@@ -37,6 +37,20 @@ &extal_clk {
- 	clock-frequency = <25000000>;
- };
- 
-+&gmac1 {
-+	phy-handle = <&mdio1_phy>;
-+	phy-mode = "rgmii-id";
-+	status = "okay";
-+};
-+
-+&mdio1 {
-+	status = "okay";
-+	mdio1_phy: ethernet-phy@0 {
-+		compatible = "ethernet-phy-id0007.0772", "ethernet-phy-ieee802.3-c22";
-+		reg = <0>;
-+	};
-+};
-+
- &sci1 {
- 	status = "okay";
- };
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts b=
+/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts
+> index aaf7450f57ed9..a394fac10df68 100644
+> --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts
+> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts
 
--- 
-2.43.0
+[ ... ]
 
+> @@ -1582,3 +1602,34 @@ &wdt1 {
+> =20
+>  	status =3D "okay";
+>  };
+> +
+> +&pwm_tach {
+> +	pinctrl-0 =3D <&pinctrl_pwm0_default &pinctrl_pwm1_default
+> +		     &pinctrl_pwm2_default &pinctrl_pwm3_default
+> +		     &pinctrl_pwm8g0_default &pinctrl_pwm9g0_default
+> +		     &pinctrl_pwm10g0_default &pinctrl_pwm11g0_default
+> +		     &pinctrl_pwm12g0_default &pinctrl_pwm13g0_default
+> +		     &pinctrl_tach0_default &pinctrl_tach1_default
+> +		     &pinctrl_tach2_default &pinctrl_tach3_default
+> +		     &pinctrl_tach4_default &pinctrl_tach5_default
+> +		     &pinctrl_tach6_default &pinctrl_tach7_default>;
+> +	pinctrl-names =3D "default";
+> +
+> +	status =3D "okay";
+
+[Severity: High]
+Does muxing pinctrl_pwm8g0_default through pinctrl_pwm13g0_default conflict
+with the BMC_SLED1_STCK through BMC_SLED6_STCK GPIO lines in &gpio0?
+
+Those pinctrl groups claim AST2600 pins D22 through A25 (GPIOF0 through
+GPIOF5), which &gpio0 already exposes in gpio-line-names:
+
+arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts:&gpio0 {
+    ...
+	/*F0-F7*/	"BMC_SLED1_STCK","BMC_SLED2_STCK",
+			"BMC_SLED3_STCK","BMC_SLED4_STCK",
+			"BMC_SLED5_STCK","BMC_SLED6_STCK",
+    ...
+}
+
+Because aspeed_g6_pinmux_ops sets .strict =3D true, pin_request() enforces
+mutual exclusion between pinmux and GPIO requests.  Once &pwm_tach probes,
+userspace GPIO requests for those lines fail with -EINVAL, and if any line
+is claimed first, &pwm_tach probe fails with -EINVAL and disables all fans.
+
+If the sled step clocks are intentionally moving from GPIO to hardware
+PWM8-PWM13, should those gpio-line-names entries be cleared and the
+userspace ABI change called out in the commit message?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223125527.1800=
+305-1-chou.cosmo@gmail.com?part=3D1
