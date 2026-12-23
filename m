@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986122;
-	b=Xczah/CxiVTQbCTTaNz7gw2fRGbgUcgOMSwwCFS7ccQr1VwngSR/WK9dSyoYp7l6sRFB
-	 8LcZ/+NwWbr90YcECOtasv4ac861sn0+vZmNM1MaVbP0M/i1B0ebuKTrrWlrvlpQzbWu/
-	 UnSypwduOBDP2aCgL2QU4i4ZQ3sTABf90u8TlbqjGUw9myH7RYgRTjH+vyDx2FQMadnkH
-	 b/pda9hhl3YAwxntdKA2B/E1XhUZAfKrQKm18tmQwQJlMTqNiBfjFRdhWIBCxslJmRfDk
-	 R4YyuZayEQ6HaTntem44AjhEi+emCaE8lkJpqhOBV8p11eUpWsrkemu0RDC0Ae8wTzg==
+	t=1797986215;
+	b=yXYNLDRpl12p24Ti8+j84NS3GjIrIX5n501jm8hbXBvifDdQMBW0T2AF1gh38o9qiEko
+	 AnVGA/GyeUdOVurqMezOXWvVh3f/9gaoaf/o/RdMz34T059mbT1D8q1Bj6nM8ksRPghKp
+	 Gh8t1Saoe/MyExS4s7uXz/aZR6fwTQ0nPChHrCZZNY6DtqZRUJqiLw6uNtW2KdKNJ8XY+
+	 CcNATg7isdqOQZFbXp8zmM1LM5EbpI4tEFDHnT3mfSbp0QUKO96+jaYLnF6tPBxSp/sFF
+	 GjXRUgQjCvIXxhSIsSjIV4NlXua5kFEoRrAUb1HQC+FQFYajruD4WLL6wxaqK7DwKow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797986215;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gCBTEQSlPnvYKgnHVDRDrkO/A8JCjBIXvnJ5jXSDEyQ=;
-	b=wFbcDuNcKAMBe03AIxA7FX09C8CsRn2JsKAQ053UHsA4Ma5v8TCrQEvzVSBOonUhcVju
-	 S6T30TqCr1HrbRmpDwLv9gUgju9X5XSg3PnWtVfh2pVkL8Ri69GvjQTFPIFeeCT4X9YnU
-	 ST4uyiqRZSEfm9wiE+TeYmjA7UwT2cA2UvE+tFmfCfupsmI/YpgoSUz9Xu5DMfTSlDvo+
-	 lqCtaoKfNZZGm9eSrfOfs13G2scPeZFXXIKj/mjG8c7AN1av6shiemp+9dwTGbqxFxLQK
-	 QtHqei2clH3XG25+ffi764/78OIPSdWJ0bKv0fZdBGqHkisEWLiqesOJNw4SsPbUveA==
+	bh=YUx14qc2lqS+du3AQkq1QtqMoESQ6J8wQkUCcLdm+yM=;
+	b=yDZkfb0STXIPo1+v3vefePnw17yLhWfMwe8ey5OgxHtgDEcfP0kf8prolU0kwGGUZmYW
+	 KdFsiqPk0XVlySSijz3gevMkAMJE96BVwC3jhq42AzIFiIuMCk9bgy0BbpFG1oavb2gl/
+	 V/HZWLUgEwD3a2Unf9SdB5LSlYZpUJGqfPSW8twMW+qTTUGfab6jci8+LjtRg9t+94QHG
+	 zJbbDWMjwcRi15l3Raj4L0XlfaRHd/qArfRBFk5O01jF7kdtnPvqTGQ7JVzZYnNMeeXVQ
+	 qqhCCoot4MjGe1gJ/AipG0mum8de/hjFUDOWZ8jsqmreFjfH8uoRvQWW0EzBrUC0xDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otScRnxq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mu6hvFN0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D020606A31A;
-	Wed, 23 Dec 2026 00:35:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B68606A31A;
+	Wed, 23 Dec 2026 00:36:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otScRnxq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE43F1F000D9;
-	Wed, 23 Dec 2026 00:35:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mu6hvFN0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FE641F000DA;
+	Wed, 23 Dec 2026 00:36:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797986122;
-	bh=gCBTEQSlPnvYKgnHVDRDrkO/A8JCjBIXvnJ5jXSDEyQ=;
+	s=k20260515; t=1797986214;
+	bh=YUx14qc2lqS+du3AQkq1QtqMoESQ6J8wQkUCcLdm+yM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=otScRnxqBdMTIKQp4ci7XYVVgjjh05lXYaifVm3OrQ8F9pIiu+S2xKrgv9zRk1Bdd
-	 RzzmUxtjUvhlMGOkCcxtB3JMUw4T6JPm//EGLNeDQiEZ2mUW54+3LZYiupiO+MrDg9
-	 NAbrVzCC98XwNkLA8hCCUv39bFBeI2/UweJgu527i88KkkgTtv4Ulp8NJmeiXjYLDg
-	 Rkir7WklnkSE01yCXEgcV3eN3xY3tJyX9HZr8X5MSvG5Y8pE2bNxkY6i/M+w9qU0uE
-	 7Ey5IcczTABt+NDLl4B+eFuuVGI2gaoDw+zB0jzTBnAIYndsdlKouON7nexdSIo1Kd
-	 XCf+yKZfmx8ag==
-Message-ID: <sashiko-outbox-285201@kernel.org>
+	b=mu6hvFN0E3HMTeDHklP4kBbcrcweNaI4WdDRUaStYf/qTIZBuQaHfl2Bo6U5XjXRs
+	 kAoPSfKmb4uVIk1BygxDy1JYMox8lKF7j57FpaN+A7yVWhntx3lg/IIfbmNjLUYdeC
+	 9+FLBwwKElaLepq81GxbPkD/LfVJa/7Vil6afsyLFjTXC5hN++mqifFPKe6lcarVtl
+	 BFvhXELwqU19W9H/pC8Am3r8w68Lw4pkNFDVElKoP6u+GNPBFrIU6VUh4iJi+KeBaZ
+	 yPrw4DFbfhMAwEwO1CKzBdTQmMgLybGtKJ4q2ir8V89uCTW48l+C5skc3lISombW2r
+	 nyT7YWBr7WnRg==
+Message-ID: <sashiko-outbox-285204@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 10/14] arm64: dts: qcom: sm8250: drop CPU cooling maps
+Subject: Re: [PATCH v3 13/19] iommu/qcom: halt the micro-MMU while
+ programming context banks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261223-qcom-cpufreq-hw-fixes-v1-10-5ac11efbcc23@oss.qualcomm.com>
-References: <20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@oss.qualcomm.com>
- <20261223-qcom-cpufreq-hw-fixes-v1-10-5ac11efbcc23@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261223-msm8974-iommu-upstream-v3-13-4a3c5e71e61f@oss.qualcomm.com>
+References: <20261223-msm8974-iommu-upstream-v3-0-4a3c5e71e61f@oss.qualcomm.com>
+ <20261223-msm8974-iommu-upstream-v3-13-4a3c5e71e61f@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,63 +61,119 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 00:35:20 +0000
+Date: Wed, 23 Dec 2026 00:36:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: qcom: sm8250: leftover polling-delay-passive on CPU
-  thermal zones
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] iommu/qcom: missing MMIO barriers around qcom_iommu_unhalt()
+- [Medium] iommu/qcom: per-CB halt/unhalt unhalts shared micro-MMU
+  mid-restore
 --
 
-commit 6a67c9fbce55112efc8687444041bf0c5d66d27d
+commit 837c74677db6cf4714699628cb9734f64d1e43e9
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-arm64: dts: qcom: sm8250: drop CPU cooling maps
+iommu/qcom: halt the micro-MMU while programming context banks
 
-This commit removes the cooling-maps subnodes from all twelve CPU
-thermal zones in sm8250.dtsi so CPU thermal mitigation is left to LMh.
+This commit adds a per-instance micro-MMU halt/unhalt handshake via
+QCOM_IOMMU_MICRO_MMU_CTRL around context bank programming in
+qcom_iommu_program_ctx() and context bank disable in
+qcom_iommu_identity_attach().
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm8250.dtsi b/arch/arm64/boot/dts/q=
-com/sm8250.dtsi
-> index 992284e64d38c..4597b6af0997e 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8250.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sm8250.dtsi
-> @@ -6351,23 +6351,6 @@ cpu0_crit: cpu-crit {
->  					type =3D "critical";
->  				};
->  			};
-> -
-> -			cooling-maps {
-> -				map0 {
-> -					trip =3D <&cpu0_alert0>;
-> -					cooling-device =3D <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-> -							 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-> -							 <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-> -							 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-> -				};
-> -				map1 {
-> -					trip =3D <&cpu0_alert1>;
-> -					cooling-device =3D <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-> -							 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-> -							 <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-> -							 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-> -				};
-> -			};
->  		};
+> diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/=
+arm-smmu/qcom_iommu.c
+> index 2bcb5fb8839ef..af4159ff0d99b 100644
+> --- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+> +++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
 
-[Severity: Low]
-Should polling-delay-passive also be dropped from these twelve CPU
-thermal zones now that their cooling-maps are gone?
+[ ... ]
 
-Each zone still defines polling-delay-passive =3D <250> and two passive
-trips at 90 C and 95 C.  Once a sensor crosses 90 C,
-thermal_trip_crossed() increments tz->passive even with no cooling
-devices bound, so monitor_thermal_zone() polls every 250 ms.
+> +static void qcom_iommu_unhalt(struct qcom_iommu_dev *qcom_iommu)
+> +{
+> +	void __iomem *reg;
+> +
+> +	if (!qcom_iommu->cfg || !qcom_iommu->cfg->halt)
+> +		return;
+> +
+> +	reg =3D qcom_iommu->global_base + QCOM_IOMMU_MICRO_MMU_CTRL;
+> +
+> +	writel_relaxed(readl_relaxed(reg) & ~MICRO_MMU_CTRL_HALT_REQ, reg);
+> +}
+> +
+>  static void qcom_iommu_program_ctx(struct qcom_iommu_dev *qcom_iommu,
+>  				   struct qcom_iommu_ctx *ctx)
+>  {
+>  	lockdep_assert_held(&qcom_iommu->cb_lock);
+> =20
+> +	qcom_iommu_halt(qcom_iommu);
+> +
+>  	/* Disable context bank before programming */
+>  	iommu_writel(ctx, ARM_SMMU_CB_SCTLR, 0);
+> =20
+> @@ -304,6 +352,8 @@ static void qcom_iommu_program_ctx(struct qcom_iommu_=
+dev *qcom_iommu,
+>  	iommu_writel(ctx, ARM_SMMU_CB_SCTLR, ctx->sctlr);
+>  	/* Translation has to be enabled before the master resumes */
+>  	mb();
+> +
+> +	qcom_iommu_unhalt(qcom_iommu);
+>  }
 
-Since tsens0 monitors trips via interrupts through tsens_set_trips()
-and step_wise_manage() has no bound cooling devices to update, that
-polling runs without doing any mitigation work.
+[Severity: Medium]
+Should the micro-MMU halt/unhalt wrap the multi-context-bank loops instead
+of sitting inside qcom_iommu_program_ctx()?
+
+QCOM_IOMMU_MICRO_MMU_CTRL is shared by all context banks of the instance,
+and qcom_iommu_resume() already holds cb_lock across the loop restoring
+all active context banks after power collapse:
+
+drivers/iommu/arm/arm-smmu/qcom_iommu.c:qcom_iommu_resume() {
+    ...
+	mutex_lock(&qcom_iommu->cb_lock);
+	for (i =3D 0; i <=3D qcom_iommu->max_asid; i++) {
+		struct qcom_iommu_ctx *ctx =3D qcom_iommu->ctxs[i];
+
+		if (ctx && ctx->domain && !ctx->secured_ctx)
+			qcom_iommu_program_ctx(qcom_iommu, ctx);
+	}
+	mutex_unlock(&qcom_iommu->cb_lock);
+    ...
+}
+
+Unhalting after each bank re-enables the shared front-end while remaining
+active banks still hold lost post-power-collapse state.  It also repeats
+the global halt, drain, and up to 100 ms poll timeout once per bank in
+qcom_iommu_resume(), qcom_iommu_init_domain(), and detach.
+
+[ ... ]
+
+> @@ -510,7 +560,9 @@ static int qcom_iommu_identity_attach(struct iommu_do=
+main *identity_domain,
+> =20
+>  		/* Disable the context bank: */
+>  		mutex_lock(&qcom_iommu->cb_lock);
+> +		qcom_iommu_halt(qcom_iommu);
+>  		iommu_writel(ctx, ARM_SMMU_CB_SCTLR, 0);
+> +		qcom_iommu_unhalt(qcom_iommu);
+>  		WRITE_ONCE(ctx->domain, NULL);
+>  		mutex_unlock(&qcom_iommu->cb_lock);
+
+[Severity: Medium]
+Can the relaxed unhalt write here reorder ahead of clearing
+ARM_SMMU_CB_SCTLR?
+
+ctx->base and qcom_iommu->global_base + QCOM_IOMMU_MICRO_MMU_CTRL are in
+separate 4KB pages more than 1KB apart, so on 32-bit ARM writel_relaxed()
+and readl_relaxed() are not ordered without an explicit mb().
+
+Without a barrier before qcom_iommu_unhalt(), the micro-MMU can resume
+client transactions against a still-enabled context bank during detach.
+
+Similarly, qcom_iommu_program_ctx() calls qcom_iommu_unhalt() after its
+final mb(), leaving the relaxed unhalt write unordered before callers
+resume masters.  Adding mb() before and after the write in
+qcom_iommu_unhalt() would cover both callers.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-qcom-cpufr=
-eq-hw-fixes-v1-0-5ac11efbcc23@oss.qualcomm.com?part=3D10
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-msm8974-io=
+mmu-upstream-v3-0-4a3c5e71e61f@oss.qualcomm.com?part=3D13
