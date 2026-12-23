@@ -1,56 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798000276;
-	b=QSco+PB1D0d8urtG3iYleV/JgujBWfOk8ylLR/Eg1voeYi/+Xklw1wltadAguXvsieQO
-	 e7vpWTjArD++TwZkUbklXQjwKWy87gE8sX2Zot2wOphGuIGD/h5kOXmhajRYC0qEIqYQG
-	 5DGcG8D39RCO4H3DLfrqqn24XeSFkvjVz1QAtyvgkc6k3D7l1hH/KqUy4ChqXbLXC6ukN
-	 eVNRFCuqUrongxN1OxTqaYRQ2HflixUUpSXXfAsefbY7LKDrr3cLgKjpSpiXQ1mX1E/bY
-	 l3DWgWq9UiDGtsjAe7jM9yAiwrV9NyQdwFLG7GDSF0b+ZtvaYl+vVBDzBlzZSrvZXUg==
+	t=1798002135;
+	b=l3cBXFpt7/h4XiarQDB3WGWm+NA1TXByqqWXzvrvwa1Bc+9HjMEVDmTrSmxQ4T39qQq2
+	 BalO3SzrXbTzHv4qh+wx9PZWim3MrVhDV6LcQzabPc1rQWS00Bnlsp6Z7KXu/iysIz4yF
+	 nHVdnPuqTPdLXTnNdGnmWmD2QZVoLqvBfqKlHyIHbF7z4vj+u+RnQho/y8s/oFc6VnSxW
+	 avY1gWBbvo+mYqkkiVTvQ1Z2XmgpZzZXtBP5K8S9uM9GZlrqXvpyQ3+S7Qz5RgiAbWT/z
+	 KtHMga6qDE3aLK+iweLbWU/ij9D6UAgySlQqXrF9lvY/Pv5PXNr2MbpakvZx89NerzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798000276;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2gjkdVPJUiw5dSYqvtbS5X93fpvVJdyu1wzgjQUgPM0=;
-	b=zzqz3b63sxw/OWnTNTthdzBOUt9kJwFeQOBX6oXVhRdz8DwVf2X9sV/1RuJDJXzF/pmE
-	 kd7rNvnJOcYWQLex6/DdYQTuyVfDn7Pxo8hHQ61MxB8PHyeCzeFlnzrDbeQgdCttWx7X1
-	 One6AcQLfGUltA8d7qYlv9kz+4Zc62uIVLTbsVELFv8DjZZCLc7YnE+WtKIv7E2Hf/XZq
-	 tArQC4IqHZXwV7MKDzA5wSsxYveXyBaKJqiSGpFQsU/yUfeMQk5pv0pxCZogbaHUlFpbI
-	 YU5GhnGc1EvWt5V11mM++TAmO+R2g/Yn1tC6AkQrVHGGbyT9P35qPHDbiz25Hm0fo8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798002135;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ULVLom+3vx2Gqt3tbWR4FyL6QATEUzCMqhbsgXsv8WY=;
+	b=RZ2QJpbTMrn+mjSfHNnu/lV1wT9Y09IlirFo1li9S4aHfbywAByJuvHdAKvkZJLJ19Xn
+	 xHBvvU7ceyM/7dy7MsuOT7jPOhuqW/r+THt0PRZMG8wu23U7tNOiiCxbvYl4UKj69cGIz
+	 fMu1Dh5AvCJcBveDKGcNuo4E06V+ZFgVQxbxMRw+GWM+SVCi7dpcYnbvh6vOhVM46Qy6q
+	 GUXzkRQygrA49gBpyxak8dHYymo9XzjGAv72l3jNHG/ZU0qygkpp8gaFToLpimvgXKI0p
+	 o4/CutvAei9BvGeGTW8SKtHX2jV90O0gKSp9nJ3mNsr6IkBWcmL18h7o/dEtHObW4dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2vY5nhL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wkennington.com;
+	spf=pass smtp.mailfrom=wkennington.com;
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=QnvtetmY;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A8F606A31A;
-	Wed, 23 Dec 2026 04:31:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB44606A31A
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 05:02:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CB44606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2vY5nhL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBEE31F000DA;
-	Wed, 23 Dec 2026 04:31:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798000276;
-	bh=2gjkdVPJUiw5dSYqvtbS5X93fpvVJdyu1wzgjQUgPM0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=l2vY5nhLUpBY7h/PL74/YAVIhYgbfhiDE0VW+KWr2NTlfe1KNzkdsumvRfnms05m5
-	 vdZqNRWEemksXbhLypgW2Qg/8T4EeGM4XnQTPTu4C3VN/v81JLdGr2HYrPIATvKwLo
-	 NhE9snqGOeNN+Pvr1KPBa0DEmxgSwau7nlLaD/rN0nGd4VvAHi5fxm38bp/rVD8g1G
-	 3gwcPLfd3qfzTKkjAwxMlr/aunKxmrCN8GD0iSKYVp49eg9ISCZVHTuZ3vnevZcRcD
-	 MNCFoL8iYU8Ab/Fv/FQE0Y5TBj0+1dFUFU2V4cLa1nbjqjdp3ZQX9Hfo7hCEQw0S7D
-	 9TOPGFbvynnSQ==
-Message-ID: <sashiko-outbox-285493@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 5/6] counter: Add rockchip-pwm-capture driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Damon Ding" <damon.ding@rock-chips.com>
-Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261223035832.3903082-6-damon.ding@rock-chips.com>
-References: <20261223035832.3903082-1-damon.ding@rock-chips.com>
- <20261223035832.3903082-6-damon.ding@rock-chips.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=QnvtetmY
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bba3c1e0ccso589255a91.3
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 21:02:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=wkennington.com; s=google; t=1798002134; x=1798606934; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ULVLom+3vx2Gqt3tbWR4FyL6QATEUzCMqhbsgXsv8WY=;
+        b=QnvtetmYTyUrQc5nwzhhhwO3KM/QV7sd7S3szSP1XpHXSS9rqcFq8LvzOqACTaPX/D
+         B6r4Hxf2Q5bICD3CxZq6OeFy19PwAaSLpASfl09filV+E3PYIOFpzHwaSxd7dtBbuRiE
+         pkInUa88XzG1pYaJK2jQ0GLQGU6TRvc9HpKzC5lejJK7Bxehwg+BH3SaQADQ/1Jh7ZjF
+         DPKqUvZHFKYhALQhFjCCIY93DvSwKFBWQBS+mhqOJ2xQfuJi1YaXuwit/si3LNk/00FN
+         tg8Qi1KCtoEMzvCmepoliUQtRc+Ci5cdJG1zfYaLNdfuh/DxjgmXL3+S6Yflk9PpED6f
+         vS5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798002134; x=1798606934;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ULVLom+3vx2Gqt3tbWR4FyL6QATEUzCMqhbsgXsv8WY=;
+        b=yLM6ZcHe9i0j8aR/pKLVkyYIQclE8zl+8oLimr+gPHMCUxIRpcZhPh0ygT90uxSwcA
+         XfzmyubTgXsFJWifw1oZ06ZZv/2ei4V1gBcrn6ZQrNr2Z9YKkpRnVEduUhrK4MDyQERC
+         PHMQg+ZUV7LYyBkmOfbYtdAKqZPCCVRG4VJmmAQP8OEhgNz1d4cj0MmBQp/5+5jZNhQl
+         /Lir9X2LEXM7be9GQEkF7kOVmOXm0XwmMHZk6RO1sWsd6OyEtFhDCYVERrGpp33dCvwG
+         rZRnwiGFVU/APJgNyGQkpiQBdlq5bgqw6X9/N+ZjoOiTZql+0nvMrOlmdiHIzOfCuPvm
+         jbZg==
+X-Forwarded-Encrypted: i=1; AL+hErFE6AzIY62H/egYOKsvX67K16NYPzXwrZrhibnqSKHif5SZ8vQZ+Pxzw7+QIEBrn7EUD7f0bhAsfk3R@vger.kernel.org
+X-Gm-Message-State: AB4q+uEA23PWnotCKrmMTG6rI+lVc1J42Wa4+8KVKLxMA29KfNFbA4Fy
+	3qeOxQiJhQ0t83xcESX7sHl82RvERDpSosJEI6fUd1vZM9gGzZihG2VpYS5Qh4U8NGU=
+X-Gm-Gg: AZFdTZdWK4nb7ZeD4euWy5mvVLPOk2MdDxAS1nlYK9bdm/ziJnRgEHZqEPpLIRPL8ey
+	Ows/YaSDw9NsPcY6mJmRFtnGxHNn42ZOIWquoMOhQmKevx/gNVAmUOGWBoJjMmAg2q4Drx1P6bK
+	Qk7DuvoehKJfMOqjrotoz3Ae4btclDsGU7QDmeFUXRRH/H0196CJFSGXw9VpaYNL53K5153q201
+	A0A0TlUXptkZF2fE/dtQusPjwRAFXlUESgxUUp2mhnrQr9qogBj7nNBXlmlLGof72Engi+lVvPp
+	dXkx2IcYHkBTs3zp3QTZFvu8hRssj4bajf4AItJ13ofPCgFiK+3S7ihQsXZZUzjedfEJcsE6zFm
+	A0UMgATSlPds89ipOV0YM6c4hWRRGm5/QVhS2oGVeT2D+JL/rxuxLMXEdtrFR5wA25ynEFa1NSO
+	i2vpIjrCp01kzc5wIEaIwDUkrFry+nS5FOd+Mgb6o/wETMurubJxzWNYjNtdoxCCuGwpc94ItlP
+	D+szAwH96pzV3BUSL8J5Qz0DxJd7W3+yqNdPKBmWkauzrY1idmAkIEAct9hAYM7aW/6hJAyptqP
+	1zOoLPJHN2FnBGlaU2x/UTq+RTLuYuQmHviXMfHnz0omYLgGZk8mRrynhS/nENz8xYZqSVEDXfb
+	5rxqJ3eOme3QgfvQ8oqIoyG3BXKdkK+j+8NA=
+X-Received: by 2002:a17:90b:5185:b0:3bb:a327:a34c with SMTP id 98e67ed59e1d1-3bbbb7dab94mr3845577a91.47.1798002133851;
+        Tue, 22 Dec 2026 21:02:13 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm14653387a91.14.2026.12.22.21.02.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 21:02:13 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Jacky Chou <jacky_chou@aspeedtech.com>,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] dt-bindings: clock: ast2600: Fix PCIe reset definitions
+Date: Wed, 23 Dec 2026 05:02:12 +0000
+Message-ID: <20261222205600.1-1-william@wkennington.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,170 +108,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:31:15 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] counter: rkpwmc_resume() skips INT_EN restore on
-  rkpwmc_hw_enable() error
-- [Medium] counter: rkpwmc_irq_handler() races with
-  rkpwmc_events_configure() on INT_EN
-- [Medium] counter: rockchip-pwm-capture: synchronize_irq() before
-  clearing INTSTS
---
+According to the AST2600 datasheet (SCU040 Reset Control Set Register #1),
+the PCIe reset output and output-enable bit assignments are:
+  - bit 21: PCIe device PERST# output enable (active-high OE)
+  - bit 20: PCIe device PERST# output control
+  - bit 19: PCIe RC SSPRST# output enable (active-high OE)
+  - bit 18: PCIe RC SSPRST# output control
 
-commit 9371e0d1f18a204d8089a4953dcc8959e3053404
-Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Commit d3d04f6c330a ("clk: Add support for AST2600 SoC") swapped the
+output-control (*_O) and output-enable (*_OEN) bit numbers and named the
+active-high output-enable bits *_OEN.
+drivers/pinctrl/aspeed/pinctrl-aspeed-g6.c already programs SCU040 bit 19
+as the PCIERC1 output-enable bit, while
+Documentation/devicetree/bindings/pci/aspeed,ast2600-pcie.yaml uses
+ASPEED_RESET_PCIE_RC_O for PERST# reset control. With the swapped values,
+any DTS referencing ASPEED_RESET_PCIE_RC_O (19) toggles the pinmux
+output-enable bit instead of the reset output bit (18), breaking PCIe RC
+reset on hardware.
 
-counter: Add rockchip-pwm-capture driver
+Fix the bit numbers for ASPEED_RESET_PCIE_DEV_O (20) and
+ASPEED_RESET_PCIE_RC_O (18), and replace the misnamed *_OEN macros with
+active-high ASPEED_RESET_PCIE_DEV_OE (21) and ASPEED_RESET_PCIE_RC_OE
+(19).
 
-This commit adds a generic counter driver for the PWM capture function of
-Rockchip PWMv4 controllers, exposing high and low polarity capture counts
-and capture events to userspace.
+ABI impact rationale:
+- Pre-compiled binary DTBs are unaffected because
+  drivers/clk/aspeed/clk-ast2600.c maps numeric reset IDs directly 1:1
+  to SCU040 bits without referencing these macros.
+- No in-tree DTS or C driver currently references these four macros.
+- External or out-of-tree DTS files rebuilding against this header that
+  referenced *_O for PERST# previously compiled the wrong hardware bit
+  (OE instead of reset output) and are fixed by the corrected numbering.
+- The *_OEN names are intentionally removed rather than retained as
+  aliases for bits 21/19: aliasing *_OEN to flipped numeric values would
+  silently break any out-of-tree DTS that worked around the swapped 2019
+  header via *_OEN (20/18), whereas removal forces a loud compile-time
+  error so affected consumers are audited.
 
-> diff --git a/drivers/counter/rockchip-pwm-capture.c b/drivers/counter/roc=
-kchip-pwm-capture.c
-> new file mode 100644
-> index 0000000000000..d3b546fdd8c91
-> --- /dev/null
-> +++ b/drivers/counter/rockchip-pwm-capture.c
+Tested on real Aspeed AST2600 hardware with PCIe root complex enabled:
+verified live DT reset cells (18/20), PCIe RC link up, and downstream
+NIC traffic passing with 0 errors.
 
-[ ... ]
+Fixes: d3d04f6c330a ("clk: Add support for AST2600 SoC")
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+---
+ include/dt-bindings/clock/ast2600-clock.h | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-> +static void rkpwmc_hw_disable(struct rockchip_pwm_capture *pc)
-> +{
-> +	struct rockchip_pwm_v4 *v4 =3D pc->v4;
-> +
-> +	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_EN(false) | PWMV4_CLK_EN(=
-false));
-> +
-> +	synchronize_irq(v4->irq);
-> +	regmap_write(v4->map, PWMV4_REG_INTSTS, PWMV4_CAPTURE_INT_MASK);
-> +}
+diff --git a/include/dt-bindings/clock/ast2600-clock.h b/include/dt-bindings/clock/ast2600-clock.h
+index f60fff261130e..262b98a5a869e 100644
+--- a/include/dt-bindings/clock/ast2600-clock.h
++++ b/include/dt-bindings/clock/ast2600-clock.h
+@@ -118,10 +118,10 @@
+ #define ASPEED_RESET_DEV_MCTP		24
+ #define ASPEED_RESET_RC_MCTP		23
+ #define ASPEED_RESET_JTAG_MASTER	22
+-#define ASPEED_RESET_PCIE_DEV_O		21
+-#define ASPEED_RESET_PCIE_DEV_OEN	20
+-#define ASPEED_RESET_PCIE_RC_O		19
+-#define ASPEED_RESET_PCIE_RC_OEN	18
++#define ASPEED_RESET_PCIE_DEV_OE	21
++#define ASPEED_RESET_PCIE_DEV_O		20
++#define ASPEED_RESET_PCIE_RC_OE		19
++#define ASPEED_RESET_PCIE_RC_O		18
+ #define ASPEED_RESET_MAC2		12
+ #define ASPEED_RESET_MAC1		11
+ #define ASPEED_RESET_PCI_DP		5
 
-[Severity: Medium]
-Can rkpwmc_irq_handler() still enter after synchronize_irq() returns
-here?
-
-Neither rkpwmc_enable_write() nor rkpwmc_suspend() masks
-PWMV4_REG_INT_EN before calling rkpwmc_hw_disable().  If a capture edge
-latches PWMV4_REG_INTSTS just before PWMV4_EN(false) takes effect, the
-level-triggered interrupt stays asserted during synchronize_irq().
-
-On GICv3, synchronize_irq() checks GICD_ISACTIVER rather than
-GICD_ISPENDR, so a pending interrupt that has not yet been acknowledged
-does not block it:
-
-CPU0                              CPU1
-rkpwmc_enable_write(0)
-  rkpwmc_hw_disable()
-    write ENABLE (false)
-    /* INTSTS still latched */
-    synchronize_irq()
-                                  rkpwmc_irq_handler()
-                                    read INTSTS & INT_EN
-    write INTSTS (clear)
-  rkpwmc_hw_put_clocks()
-                                    counter_push_event()  <-- after disable
-
-The handler can then run concurrently with rkpwmc_hw_put_clocks() and
-push stale capture events after disable or suspend returns.  Clearing
-PWMV4_REG_INTSTS (and masking PWMV4_REG_INT_EN under pc->int_lock in
-rkpwmc_suspend()) before synchronize_irq() deasserts the line first.
-
-[ ... ]
-
-> +static irqreturn_t rkpwmc_irq_handler(int irq, void *data)
-> +{
-> +	struct rockchip_pwm_capture *pc =3D data;
-> +	u32 intsts;
-> +	u32 inten;
-> +	int ret;
-> +
-> +	ret =3D regmap_read(pc->v4->map, PWMV4_REG_INTSTS, &intsts);
-> +	if (ret)
-> +		return IRQ_NONE;
-> +
-> +	ret =3D regmap_read(pc->v4->map, PWMV4_REG_INT_EN, &inten);
-> +	if (ret)
-> +		return IRQ_NONE;
-> +
-> +	intsts &=3D inten & PWMV4_CAPTURE_INT_MASK;
-> +	if (!intsts)
-> +		return IRQ_NONE;
-> +
-> +	regmap_write(pc->v4->map, PWMV4_REG_INTSTS, intsts);
-> +
-> +	if (intsts & PWMV4_INT_LPC)
-> +		counter_push_event(pc->counter, COUNTER_EVENT_CAPTURE, 0);
-> +
-> +	if (intsts & PWMV4_INT_HPC)
-> +		counter_push_event(pc->counter, COUNTER_EVENT_CAPTURE, 1);
-> +
-> +	return IRQ_HANDLED;
-> +}
-
-[Severity: Medium]
-Is rkpwmc_irq_handler() missing pc->int_lock around the INTSTS/INT_EN
-reads and INTSTS clear?
-
-rkpwmc_events_configure() holds pc->int_lock while clearing stale
-PWMV4_REG_INTSTS bits and enabling the watched channel in
-PWMV4_REG_INT_EN.  Because rkpwmc_irq_handler() does not take
-pc->int_lock, a shared or other-channel IRQ can race with it:
-
-CPU0                              CPU1
-rkpwmc_irq_handler()
-  read INTSTS (stale bit set)
-                                  rkpwmc_events_configure()
-                                    spin_lock(&pc->int_lock)
-                                    write INTSTS (clear stale)
-                                    write INT_EN (enable ch)
-                                    spin_unlock(&pc->int_lock)
-  read INT_EN (sees new bit)
-  write INTSTS  <-- may clear a new event
-  counter_push_event()  <-- delivers stale event
-
-Holding pc->int_lock across the INTSTS/INT_EN reads and INTSTS clear in
-rkpwmc_irq_handler(), and releasing it before counter_push_event(),
-would close this race without inverting the events_list_lock ordering.
-
-[ ... ]
-
-> +static int rkpwmc_resume(struct device *dev)
-> +{
-> +	struct rockchip_pwm_capture *pc =3D dev_get_drvdata(dev);
-> +	unsigned long flags;
-> +
-> +	guard(mutex)(&pc->lock);
-> +
-> +	if (pc->enabled) {
-> +		int ret =3D rkpwmc_hw_enable(pc);
-> +
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	spin_lock_irqsave(&pc->int_lock, flags);
-> +	regmap_write(pc->v4->map, PWMV4_REG_INT_EN, READ_ONCE(pc->int_en));
-> +	spin_unlock_irqrestore(&pc->int_lock, flags);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should rkpwmc_resume() still restore PWMV4_REG_INT_EN when
-rkpwmc_hw_enable() fails?
-
-If the PWMv4 block loses power during suspend and rkpwmc_hw_enable()
-fails on resume, the PM core still continues resuming the system with
-PWMV4_REG_INT_EN left cleared while software watches remain active.
-
-Because rkpwmc_hw_enable() does not write PWMV4_REG_INT_EN, re-enabling
-capture via sysfs later will silently drop events until userspace
-re-runs COUNTER_ENABLE_EVENTS_IOCTL.  Restoring PWMV4_REG_INT_EN before
-returning on error (or in rkpwmc_hw_enable()) avoids this divergence.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223035832.3903=
-082-1-damon.ding@rock-chips.com?part=3D5
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+-- 
+2.47.0
