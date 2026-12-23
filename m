@@ -1,109 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798027317;
-	b=4BOcHloVOAgRWXolL4+bUdzLr/04V78jkwZvztIhioutolD4JzrPQA7eL6KYL2sKkfzR
-	 28b/ws/aQCCku9AV0FtHaaJocd6I9M0BtYB9vXBYKANp95utyUHfOCYTF7D31U7OoEPZw
-	 X6zn/iuO345rmOytqmRy6W0WL7lAUnwA04NTli0sQvexOB0L0+cfYZQvcbfHUqEnBHB+p
-	 aB3T7QPysAA9upwxaJz58kh4rAjSHSwGGEkvgkHlGQJ4I375jKSzG9y1XjVGhH4q9mPbD
-	 XmIQHXTTNgh1Wi3kw8yH1tyb6EDCZFGtOtOeHd7+mMIQ6yebhzl7J9lKexbz0ejyJPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798027317;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=z16aAgS/mxdf3zumgqT6CkYmOgCfZKa1pG+TjRqAzek=;
-	b=yU7GaDy8iyB25NeaUVNu/EYUj1ZzeT8QzxBXR9CdTcRYUamBuQtCEt8Dd3/yg7M4NNXF
-	 UMtaTdERQXyKzsq4fhxBUAsJkwnUNHAiH89wQoGU6zJTPmwJ+3HuLmvkYdlgdVZfqG3cC
-	 aiMWUJJKs80CE022oNRB5GtIHICc1to7B5LDYdCgBOwRqs7klJ+e56sdcG+i0UkBrsCjY
-	 Ap6AMCkcur/gWQD156DA9xUXQZN8sFsW06ShYhXFGmQoAJXGCtWRPW9nBiBaxDOx5JMMl
-	 AIeQGt34KUe/iLkVOgi2URdTFWq5RYxslo43AW/4mC4LTkXNbdebt2YwHDLOSTHJSVg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=vs84ds07;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.17
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010017.outbound.protection.outlook.com [52.101.229.17])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798027489;
+	b=mL6MDN7bj1cyXxWhB5QTaNERpAEL7pOxLO/WTXEn07gWIrl6jsWPF/Jn6bmj+56XlBmt
+	 07k/50lp4H9R7+gn9QwPqwkACAH4oMtznv13uhAf3gv8hvlYPdPbpvtWRGBgufnNCEW8Y
+	 EYmxKONNPq6qlxFUmuDqrU/47yDd8HaTPOulsVy5IR5YZYS/XwyC3NhJDa5kVs6CYwIT5
+	 Ti7mNs8xEwM3T1UK19Vda7f5kiozYV6Ervi5Hc+q3uxvkRDpajUQ1Y7nUy5GJg/ZpY2Vs
+	 BK5NLl+gKcW32uGYW2GqBrwvfUAsYGZwfGPcJ8ZEcjgXanEWFpRKxfloJnFQo2fO6nA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027489;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=kwhWz/tUBLYqWeL1FOVXoSb7UvU1XzmyGogvykiFXZY=;
+	b=urdfGp9HjOITcsd8RgbhfJ953xePn9AOQV84hOkR/dmNiTTU0q8CWQ6DljqCaoi87VvC
+	 nX/Z+twMmkwDt5UwLG1lwszgNuZXfFfmDP7NH3M/LijEojKQ6u9FrqWxQcIWTUQoh2kb+
+	 bi1BECkiyrkWlZq/3K0ksr/USLOIEW5HtS+vIKVTTCS+Kvt6hnj0AguV5nAVVAKPgQIvO
+	 aSf6rCclNDgrIyIhoJPHlpWPLNVMaEHV040VYF5kjGE+szJHS8g/ahPQ44VnqvAKg8SIX
+	 xP+y/zYMdsAd1pjgm+1yGtiXaDyx1nJcS+l19M+J8S92O8tjgOX0XwjqctQ2LvhmVYg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zqj07rRg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B2B606A31A;
-	Wed, 23 Dec 2026 12:01:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0B2B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C57A606A31A;
+	Wed, 23 Dec 2026 12:04:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=vs84ds07
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=c8DH3xB24ojFkCF0RzapOMKahdpTQRTDpPX1Bgf19GG+GKCiGwjP7PmmrwpTJoSa9m3V8aNUKps0ihemxGBrpSUYLr8KFf0n8tJrTH32LEEYnBApGncwQ/L2T/SAWZW7VUMNAnlH4mMDRBQ8t0L52kkyt4LM/5AeTRUdBoHzIwn6sMVLpMPmUfqFzrWunsZdL1UBHWmN65Btt595XUy/cGJixAeG46Hf3K5idpg0SQpbpOrkzYyreAUqmiSEpIu4kwn0Au2jfSS4Hnte5ujtLgLYWMkRGKEc+9FEiwM7o3V/W3wEWCaxrwllvqNx1XJ4bY1z0NN1XL6YF173XEeiiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=z16aAgS/mxdf3zumgqT6CkYmOgCfZKa1pG+TjRqAzek=;
- b=UGaKbAT2XAlKmwnXSQzDAwxEXmaPxQ8Zw/+I4UDJGzVhPS33PRL2Ta7a+NJ3pbSFJTB8k9co2dCWOewEhjRMFYrgdTyrHU7PXHXDgihaiRAnnjxvkkMOi0sLKJxM3QKn/CxqMre7gQtciIojYRxnBNX8gAWb3aqJkJcc255YoB28/xnu5XUIFQFjBgQpNv7JkQYh7RtCizM4iuqSiAAqVb0wIWavTkT/txqOfqXc+Euz5IBAzXwO+SCy2OcYnPjLuI/ktCPNI/vMTwYdQNNfP91MsIZexye1woTFr/CqQgeTxhA2SV11DRmAror9AGskBXTzGMO+DX1W2eFHx1sZsw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=z16aAgS/mxdf3zumgqT6CkYmOgCfZKa1pG+TjRqAzek=;
- b=vs84ds07waYOyh92TuHVLk1uwwjW4pcNqwzX2YIGmf93+smYZVnQ0IsXMJUfpXIRb3n8VXrp0//LNGGrUuMlrO2MMTttCThaE7HqOl7MRT/BXbgciBij2usJAloR5BGfOCFPjKspjhOkLAMyrYUhz38BUxX2a7La+NHuCW0X5zk=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15) by TYRPR01MB16412.jpnprd01.prod.outlook.com
- (2603:1096:405:13a::6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
- 2026 12:01:53 +0000
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
- 12:01:53 +0000
-From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-To: tomm.merciai@gmail.com,
-	prabhakar.mahadev-lad.rj@bp.renesas.com
-Cc: linux-renesas-soc@vger.kernel.org,
-	biju.das.jz@bp.renesas.com,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v12 13/13] arm64: dts: renesas: r9a09g047: Add DU{0,1} nodes
-Date: Wed, 23 Dec 2026 12:59:56 +0100
-Message-ID: <4e9c4c2f96357052344f491f5402acccb605be99.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <cover.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
-References: <cover.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: LO4P123CA0516.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:272::9) To OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zqj07rRg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C38011F000D9;
+	Wed, 23 Dec 2026 12:04:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798027489;
+	bh=kwhWz/tUBLYqWeL1FOVXoSb7UvU1XzmyGogvykiFXZY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Zqj07rRgRegWQGome9KENoQk8j1xTcOEKnp6T0ohddIX2Zvd6FoAOj5oVAEhw+WRK
+	 VFwuZtoex64UQc11QDF9h8NiWnPBwbk2eUEUbgnruyuVgpeiNGIiuUfkks7Lon/cEt
+	 ZADINhyz7bO8t/+4rKgjYyCN4RvNSvMaVbIJGp0O2iYCFk5fDSPZ8V5ZVh7Y1fzx1w
+	 K3UtmaxNoPy6Fk35oLkBdyC/8TDOwQwAygLZRbi8q+yY4lOpYZDNeEIldPTGFrQag4
+	 NYpApaKPffrU16ttjo5GGaJnSzZAIIVfdStYl3Gn53qLId63BCijesQ6nC5NWJVyQ8
+	 KO1wNhCE627GA==
+Date: Wed, 23 Dec 2026 17:34:40 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Christian Marangi <ansuelsmth@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Lorenzo Bianconi <lorenzo@kernel.org>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, John Crispin <john@phrozen.org>, 
+	Robert Marko <robert.marko@sartura.hr>
+Subject: Re: [PATCH v5 3/3] phy: airoha: Add support for Airoha AN7583 USB PHY
+Message-ID: <ayu2fEyKOmwVYbM-@debian>
+References: <20261124222452.219832-1-ansuelsmth@gmail.com>
+ <20261124222452.219832-4-ansuelsmth@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -113,171 +62,158 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|TYRPR01MB16412:EE_
-X-MS-Office365-Filtering-Correlation-Id: 65c7af1a-b462-4e8f-2116-08df60ec88b9
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|52116014|1800799024|366016|23010399003|7416014|376014|56012099006|11063799006|22082099003|18002099003|261022075727099003|261026140227099003|261028144727099003|261022105027099003|261102123227099003|261009223027099003|38350700014|261026121527099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	ZjiSkuZJcF8iczbXxZPm/PKIn005KvFx6ku2MnNZZSXyIjSziual4R67BUSsQPxH6NO/Uh6kIUOyftSjtPhU9gQ5c/Dg7cuPs2F7zrkceNOthv6ee2JC5AlIkru5xtomIW3BgvWyPWDntCs9OfiFuFOjgIGddWo3FNQbkVTCJPXZ54RMJDw1oY2Z7WUfA9kKsTmTLaAByphdstK64VhSzihplDQR8yRLUpKkGmWlf+J43GVV3WLdqb6MDRZVH+D4Z+nQt+UCxXlpVinBAWBtY7CZprzUlBipl6YOniNBe1/lGNCF0TFtjSMZV+gS6DvrMHGVEUrvRA3UoBA5KDjFPLfejI6jCFvPktitb7hyxqOuzl89xnZOgJjkCxcFvHZaIx+tFRm/KSbXqXgvAaHwK/PoiGmkB7jeDCyKBcn59Dc90dQ0+aEVjx2o2kQDjQXFJy905afDX98jigXeF6oFXOEr5we9wgkVscsTY6FXyMCYfaSIrEdgjlJZNACnyHKUasKqFGxmeFKw9d6QVJ0BhE4R+FLNmDhi99A0fKtID3dOHZULuTv0PN2oLvBpa7O6s4+bmUCuB5DgsullRp0ZtyBapjhfZteYcjPlS75cc/HDkgU2JIjGGTQFbhK+X89SHp0CQs5qJiBFji+SiXX8T+HvUQ4S/pTp8BoPktt2ixkzNiMVv59SArPjVK5mXwjuF++tfIhbIJ8fqSJ2vmwFs8fLX56Ij7fCt0a1FmZfb9Y=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(52116014)(1800799024)(366016)(23010399003)(7416014)(376014)(56012099006)(11063799006)(22082099003)(18002099003)(261022075727099003)(261026140227099003)(261028144727099003)(261022105027099003)(261102123227099003)(261009223027099003)(38350700014)(261026121527099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?cltRK0ywXjZu56nKsE/EBdViB2iT3UelayUcxTASOMtr2rrMmVbpnZNcEp/K?=
- =?us-ascii?Q?WKCmB6jINXJ45VkH+BohlsiLBWd1+0avuDOdXz2Iry/HhBIBqY4cac+6huhj?=
- =?us-ascii?Q?3aMytqOwNWuTiZpI+fW+LkTvKTjfxy5+SA2FtSppZqifJ6UOuk1orvRR/WFi?=
- =?us-ascii?Q?7ismPQNyGVdf2khbbIDynfObVL/KS7OXrQyT39Ec/iQbJ47IPgClhrMsm6GZ?=
- =?us-ascii?Q?/iCG56k5iCC/TMV4xmQjvh5kwjEOcVEy4P00IEiveT/ZoXFDCiLpsgweTBc1?=
- =?us-ascii?Q?LOuCZ5NayyRD2JKb2YH1aK0ygVpPKz4l2gcgsMjo3UyEe/pgmyp+qNN9ExUk?=
- =?us-ascii?Q?PuCnz1bc0dhCci+KDuCF4cy1P7+CHkHjfmEKr6UMmWo9tb17JOQORo31uw7r?=
- =?us-ascii?Q?WQZbpbo0cYph2s9YOG09WW25VJ8JdYeCqetpyfWNNSISkP0tYbpCTSou9/h0?=
- =?us-ascii?Q?48HwgJWgVAdUTS3xCsiDBGeuxjBUsRy+p8qj58mpsC/wEPRzUje9kthIjhc4?=
- =?us-ascii?Q?Mm/gjhzMxU2R/ugX084jh87dCgUXCim3+IbxnFfVDDNgLZTp12bvGNAZT/0o?=
- =?us-ascii?Q?hOay3J5M2dq3hZ5JUWGkhYV0cU+Xjw6q9S/dQJ3SkuO57eAIRfXnO2e8k/Er?=
- =?us-ascii?Q?QcK0AxB+mnJaDcyx5TNlelNjEJwXC9H7dMhmUEJu4jKzuBi77axpnWLnf/3U?=
- =?us-ascii?Q?NIspO0SERmQh6kYFnVrthDufuq+MdMZf0I1MykHtWiKgsgVd3mqMGNVzm7aV?=
- =?us-ascii?Q?1GreHzXJmeUpgjX5ucQse3T+lzQyJKWvKnHYqDGPsEbMZ33t4rkucTP9sFJ3?=
- =?us-ascii?Q?NFWatbDxiQLSvIvaF6zolXyZu14xfjzOemV1kRDRSlUq1kv0Pe+mEZgHg07a?=
- =?us-ascii?Q?XXl/8mPn/1WodjD24oVoqchGa4QzzyuH1JD7PSNi2wwhSR+/SFfWmxceeyH/?=
- =?us-ascii?Q?jhd38rGQL3G4oFk0t5ypGrQdYiZmj7HRJY6ZmFzxaTK9oU5kKUc62XS3AI9/?=
- =?us-ascii?Q?7lnYUjH3cg2U7Exgl68obY+N8fXO+ay2L2OF1XMzcjornPYFuRVAs/IvycIl?=
- =?us-ascii?Q?nHf9CfVuRMwsa55wzsSIae4UjMH5WFoZca5JHUmLujetmDCIVGoqSpBTnkpe?=
- =?us-ascii?Q?5W9+jEO0GStizEXqxrwWqYrLquuDpoTr7HJ3XCKeb5lSwQ4LxnnJS6eIk/JN?=
- =?us-ascii?Q?gcqi59rhf3Gr/qaH2ImgJn14/zzkKTkt4XdPN/OxNW+nKaxWUxZCZ5kCfNSG?=
- =?us-ascii?Q?24T6JTjJLqEHUqmGagmLqnBzawr/qrWYCK7IFsyUwCEbFZG9XuU1+IyAlTmf?=
- =?us-ascii?Q?WMmr/8DuNgjMVhUq846EvWn8eItnT2v3zi1DOfJV/IZJceAur4mt6wMOpZY/?=
- =?us-ascii?Q?W/1+GV6tWXmSkB/C3zq1jPfWSgDQ2m3vhNHXvdHG8B1XOFOBdIzAA+4EZaZK?=
- =?us-ascii?Q?E7D+BQGBa1BGL/uErLplcN4KDFazvYpbLglvJQXCmct4nz74VBLAajuYdig/?=
- =?us-ascii?Q?3p+RwY83z2hH7pV42W7eAKagCnH1OvdoFp5scLuuYNEh8pQ6xtPgZCHCtCgD?=
- =?us-ascii?Q?i/aDRYCLY8Adz5tJIJ2w2w11wyioLJ5wgpAHq9Jc5z4Fn2+TIwlLQAyY+yEX?=
- =?us-ascii?Q?pIaXlhgXLjyx6/Nqcwek0+TR06wdAZKLE/kVR1c6YK5UnW4F728IgGhZMuGm?=
- =?us-ascii?Q?WKTVoTcYrgbW8xuSr89x86X+LzVf0rAuwfWiB0I+8V23rl9FGdKvazkECBxS?=
- =?us-ascii?Q?DARvY0uZK/f3V8TGf3p2q4ZzHLd2/30+6M2Xf68dWVwza/zUngm9?=
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 65c7af1a-b462-4e8f-2116-08df60ec88b9
-X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 12:01:53.5081
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Wr3RVp5COxsnTCYtsr+agRNqeqeeYYEb7r/1flt6gvk+1d/7R1YFTFL8BmTcDlbxA7nAnPEaq7UAnXQ1vBQ9aX7pu97AqNaSUQu7ju1cgNHN54ks8eE34ZA0el8sIo7z
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB16412
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261124222452.219832-4-ansuelsmth@gmail.com>
 
-Add DU{0,1} nodes to RZ/G3E SoC DTSI.
+On Tue, Nov 24, 2026 at 11:24:33PM +0100, Christian Marangi wrote:
+> Add support for USB PHY for Airoha AN7583 SoC, this share some U2 init
+> from AN7581 but use a totally different init phase for PLL and
+> calibration for U3. Also on AN7583 there is a single USB PHY that init 2
+> U2 port and one U3 port. (the USB controller expose 2 hub, one with 2
+> usb 2.0 port and one with one 3.0 port)
+> 
+> A second USB PHY is used for PCIe Gen2 controller and follow the same
+> calibration and setup logic of USB.
+> 
+> Tested-by: Robert Marko <robert.marko@sartura.hr>
+> Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 
-Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
-Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
----
-v11->v12:
- - Collected tag.
+Just a couple of comments inline. With those addressed,
 
-v10->v11:
- - No changes.
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-v9->v10:
- - Removed display-subsystem node and du*_ports, updated commit body
-   accordingly.
+> ---
+>  drivers/phy/airoha/Kconfig          |   11 +
+>  drivers/phy/airoha/Makefile         |    1 +
+>  drivers/phy/airoha/phy-an7583-usb.c | 2023 +++++++++++++++++++++++++++
+>  3 files changed, 2035 insertions(+)
+>  create mode 100644 drivers/phy/airoha/phy-an7583-usb.c
+> 
+> diff --git a/drivers/phy/airoha/Kconfig b/drivers/phy/airoha/Kconfig
+> index 634448ee39b5..3e613730e43f 100644
+> --- a/drivers/phy/airoha/Kconfig
+> +++ b/drivers/phy/airoha/Kconfig
+> @@ -22,3 +22,14 @@ config PHY_AIROHA_AN7581_USB
+>  	  Say 'Y' here to add support for Airoha AN7581 USB PHY driver.
+>  	  This driver create the basic PHY instance and provides initialize
+>  	  callback for USB port.
+> +
+> +config PHY_AIROHA_AN7583_USB
+> +	tristate "Airoha AN7583 USB PHY Driver"
+> +	depends on ARCH_AIROHA || COMPILE_TEST
+> +	depends on OF
+> +	select GENERIC_PHY
+> +	select REGMAP_MMIO
+> +	help
+> +	  Say 'Y' here to add support for Airoha AN7583 USB PHY driver.
+> + 	  This driver create the basic PHY instance and provides initialize
+> + 	  callback for USB port.
+> diff --git a/drivers/phy/airoha/Makefile b/drivers/phy/airoha/Makefile
+> index 944bf842deba..cbfa5bca98c9 100644
+> --- a/drivers/phy/airoha/Makefile
+> +++ b/drivers/phy/airoha/Makefile
+> @@ -2,3 +2,4 @@
+>  
+>  obj-$(CONFIG_PHY_AIROHA_AN7581_PCIE)	+= phy-an7581-pcie.o
+>  obj-$(CONFIG_PHY_AIROHA_AN7581_USB)	+= phy-an7581-usb.o
+> +obj-$(CONFIG_PHY_AIROHA_AN7583_USB)	+= phy-an7583-usb.o
+> diff --git a/drivers/phy/airoha/phy-an7583-usb.c b/drivers/phy/airoha/phy-an7583-usb.c
 
-v8->v9:
- - Split du into du0 and du1 node and added newly display_subsystem node.
+[...]
 
-v7->v8
- - New patch
+> +static int airoha_pcie_phy_parse_ports(struct device *dev,
+> +				       struct an7583_usb_phy_priv *priv,
+> +				       int index, struct device_node *subnode)
+> +{
+> +	const struct an7583_usb_phy_match_data *data;
+> +	struct an7583_usb_phy_instance  *instance;
+> +	struct phy *phy;
+> +
+> +	data = of_device_get_match_data(dev);
+> +
+> +	if (index >= data->max_instance)
+> +		return -EINVAL;
 
- arch/arm64/boot/dts/renesas/r9a09g047.dtsi | 74 ++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
+DTB is the source of truth, no need to validate it in the driver. Just parse the
+instances directly.
 
-diff --git a/arch/arm64/boot/dts/renesas/r9a09g047.dtsi b/arch/arm64/boot/dts/renesas/r9a09g047.dtsi
-index 737bf1c60451..0c9c6842e5d0 100644
---- a/arch/arm64/boot/dts/renesas/r9a09g047.dtsi
-+++ b/arch/arm64/boot/dts/renesas/r9a09g047.dtsi
-@@ -2239,6 +2239,80 @@ csi2cru: endpoint@0 {
- 			};
- 		};
- 
-+		du0: display@16460000 {
-+			compatible = "renesas,r9a09g047-du";
-+			reg = <0 0x16460000 0 0x10000>;
-+			interrupts = <GIC_SPI 882 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cpg CPG_MOD 0xed>,
-+				 <&cpg CPG_MOD 0xee>,
-+				 <&cpg CPG_MOD 0xef>;
-+			clock-names = "aclk", "pclk", "vclk";
-+			power-domains = <&cpg>;
-+			resets = <&cpg 0xdc>;
-+			renesas,vsps = <&vspd0 0>;
-+			status = "disabled";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+					du0_out_dsi: endpoint {
-+					};
-+				};
-+
-+				port@2 {
-+					reg = <2>;
-+					du0_out_lvds0: endpoint {
-+					};
-+				};
-+
-+				port@3 {
-+					reg = <3>;
-+					du0_out_lvds1: endpoint {
-+					};
-+				};
-+			};
-+		};
-+
-+		du1: display@16490000 {
-+			compatible = "renesas,r9a09g047-du";
-+			reg = <0 0x16490000 0 0x10000>;
-+			interrupts = <GIC_SPI 922 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cpg CPG_MOD 0x1a8>,
-+				 <&cpg CPG_MOD 0x1a9>,
-+				 <&cpg CPG_MOD 0x1aa>;
-+			clock-names = "aclk", "pclk", "vclk";
-+			power-domains = <&cpg>;
-+			resets = <&cpg 0x11e>;
-+			renesas,vsps = <&vspd1 0>;
-+			status = "disabled";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+					du1_out_dsi: endpoint {
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+					du1_out_rgb: endpoint {
-+					};
-+				};
-+
-+				port@3 {
-+					reg = <3>;
-+					du1_out_lvds1: endpoint {
-+					};
-+				};
-+			};
-+		};
-+
- 		fcpvd0: fcp@16470000 {
- 			compatible = "renesas,r9a09g047-fcpvd",
- 				     "renesas,fcpv";
+> +
+> +	if (!of_device_is_available(subnode))
+> +		return 0;
+> +
+> +	instance = devm_kzalloc(dev, sizeof(*instance), GFP_KERNEL);
+> +	if (!instance)
+> +		return -ENOMEM;
+> +
+> +	instance->serdes_phy = devm_phy_get(dev, NULL);
+> +	if (IS_ERR(instance->serdes_phy))
+> +		return dev_err_probe(dev, PTR_ERR(instance->serdes_phy), "error on serdes phy for PCIe PHY\n");
+> +
+> +	instance->type = PHY_TYPE_PCIE;
+> +
+> +	phy = devm_phy_create(dev, subnode, &airoha_phy);
+> +	if (IS_ERR(phy))
+> +		return dev_err_probe(dev, PTR_ERR(phy), "failed to create phy\n");
+> +
+> +	priv->phys[index] = phy;
+> +	phy_set_drvdata(phy, instance);
+> +
+> +	return 0;
+> +}
+> +
+> +static int an7583_usb_phy_probe(struct platform_device *pdev)
+> +{
+> +	const struct an7583_usb_phy_match_data *data;
+> +	struct phy_provider *phy_provider;
+> +	struct an7583_usb_phy_priv *priv;
+> +	struct device *dev = &pdev->dev;
+> +	struct device_node *child_np;
+> +	int i, ret;
+> +
+> +	data = of_device_get_match_data(dev);
+> +
+> +	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
+> +	if (!priv)
+> +		return -ENOMEM;
+> +
+> +	for (i = 0; i < AIROHA_USB_PHY_REGS_MAX; i++) {
+> +		struct regmap_config conf = {
+> +			.reg_bits = 32,
+> +			.val_bits = 32,
+> +			.reg_stride = 4,
+> +		};
+> +		void *base;
+> +
+> +		if (!data->regs_name[i])
+> +			continue;
+> +
+> +		conf.name = data->regs_name[i];
+> +		base = devm_platform_ioremap_resource_byname(pdev,
+> +							     data->regs_name[i]);
+> +		if (IS_ERR(base))
+> +			return PTR_ERR(base);
+> +
+> +		priv->regs[i] = devm_regmap_init_mmio(dev, base, &conf);
+> +		if (IS_ERR(priv->regs[i]))
+> +			return PTR_ERR(priv->regs[i]);
+> +	}
+> +
+> +	platform_set_drvdata(pdev, priv);
+> +
+> +	if (device_is_compatible(dev, "airoha,an7583-usb-phy")) {
+> +		u8 port;
+
+u8 port = 0;
+
+> +
+> +		port = 0;
+> +		for_each_child_of_node(dev->of_node, child_np) {
+
+Use for_each_child_of_node_scoped() and you can drop of_node_put().
+
+- Mani
+
 -- 
-2.54.0
-
+மணிவண்ணன் சதாசிவம்
