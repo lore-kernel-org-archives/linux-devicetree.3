@@ -1,57 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797992926;
-	b=1iFSYvZ7ddY3eBoBWpA3BwJEfhWNsC8F+uJYCxB0ZZGziRxEmcYvlRGWwbqoXlndK35S
-	 lXLSMP5/J5+8P7+IevLl6wWVy8//qqEOKvWtt6GrzUqMQ6JN/WLJ34I0nBnIbKroxBXBr
-	 0+SHwc5EEDoyq0zM6+ls86KMO8b+dmrgYkuKq1uSyuJkKyV5kE1NAQEChiT8hUm+BnszO
-	 wcQTm5f06Rq3pQj8xNEep+rveR2kKnIcGlb0yOmdjuH+uSZo2QJRprE0g97x1Y/kjol12
-	 zZ1ieWxGPkxihELCpIKxWAeQvJB8u0dKYrm7uDt+siyQSwaUrPrhpVBmpG9KCtWV9OQ==
+	t=1797993000;
+	b=Yqp5tfFG0bxo9yotJfto9ArFX62fCZt4p7NbyTqK56d4PsXuvk5b+X9MuHJwiZrDRKbo
+	 Ei7B3N+QWzQusJ5rBBSlsA2nvSXjIaV+iOOBwgL1XhBxoeEhyIzWciiDvtKJh6er6ufk/
+	 eKSaXE9XtsgFYWoYwbxb+vbBiZk11WmqhDejLyiiAmambbJh2w2iXgY3uuL9QiWjv+yCf
+	 H6JABuMh8rHtObPrSHok+lb1eLZB7257+bxfLakF/K1tuLth6NcTixOdm+1YbP21oXHeO
+	 SleVy3FN0KE5OnvGHiC0kyNvthytEeXaNkx2OBBKvhyx8oKvX/NG1QyKVhYKH2xpP4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992926;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=dSw4TQuaLcRLqBYk+jUYwUuf8noP0MfvrtYerb40I8Y=;
-	b=Rja5//egO5cOdIrqt4Y8uZpRe4nr0UZaxNY37rCqaAug74q6iAFjf2LtXJ8RtYhW3IKv
-	 XmlmcJeVdMslAw2SCm6yxHdaInSnu/4NW2Tehlj/lBYQbq42BkAiRmc7j4UzztFYmCzb9
-	 QCfZQOgeWrrOwXjHL9Dbrw/AzR1b4L1wGUvRGVh3N/8uka7JFcvNIvZTAavLuMahJ2Jaf
-	 nup5Sc1LOV7Q4bok9vgwFlEKlX60a81gPJbkgVpMHGolo6Cqlldq//FmxYO1KzpBcV63D
-	 IiUy+sYrtOSu1EHsnzRX2lM8KTe8pRvlRsIjNew8/hdOUWMeAytk6DUdJoJWi3wFo9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993000;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=oRD1jZStim68Sc7TLb1gx6CCbCL/d6Gh3/ObGjsd3To=;
+	b=jPQF8pQ1zgS7JOWxBoMxCzYVacjuWf4XBcycsAZha/4Sls0BxZie3va3rQ/zQd+mIRuQ
+	 CtJwYJejteVNurMqblOhZKv384MbN2BMdqLBu6cLUxPP7AbMLCp0kvVUyDrfpc5JZaG++
+	 sN/7KI3StAgNeg1jFkhxT5f3Zwx4HwquFIqOCbK3v25ET85+KH7cv93uUJLCRskPYPUdZ
+	 OvpU2OIHvtHzN0Ji0Js4Ope3/8tNcbMF3xaEw3iTOIT5sUjLa+6mRBQIWw4nya/kbhahP
+	 iZBcPHoLMh7Coo1fqlrVHjkDIUxOKh2j9CTro9QSbCGWkzO10lNv0idqIg6BQqN9/AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GikX5jEL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GmeF64zG;
+	arc=none smtp.remote-ip=162.62.57.49
+Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C30AA606A31A
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 02:28:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4295606A31A;
+	Wed, 23 Dec 2026 02:29:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4295606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GikX5jEL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F4F61F000D9;
-	Wed, 23 Dec 2026 02:28:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797992926;
-	bh=dSw4TQuaLcRLqBYk+jUYwUuf8noP0MfvrtYerb40I8Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GikX5jELOEckL4tfECXoulxunxvx2g40nxwD5O2NZx4o5IXbkJuwiYX4YoLI3D6dx
-	 WwFGUr8ET9m2nJ3MUAmAmaDdovkxmzUBKnFRF5/oIdcQNOdcyKSj7koqN6rMqixrYU
-	 344RA4pUQcMD2f5G1SI81GfWTRUWCzDJDz7BffNFUY0qhxARmtmN6CIsG0qZzeWqlG
-	 kW0rnWnZA2Iz6dzFGoOlTiFA32181qtbeN83LSmLQn0SpJdeYtKqulMp/qN2vIeZDA
-	 AG0fFhurIetOsXls9UyDK/ZH/gylPFbG8DctaArNNcqVdDNs9rX8HloPaoB/dxCD1m
-	 2kR9xiq+VvWEg==
-Message-ID: <sashiko-outbox-285271@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 2/2] thermal: amlogic: Add support for A9 thermal
- controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xianwei Zhao" <xianwei.zhao@amlogic.com>
-Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261223-a9-thermal-v7-2-c0caca5835c9@amlogic.com>
-References: <20261223-a9-thermal-v7-0-c0caca5835c9@amlogic.com>
- <20261223-a9-thermal-v7-2-c0caca5835c9@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=GmeF64zG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797992993; bh=oRD1jZStim68Sc7TLb1gx6CCbCL/d6Gh3/ObGjsd3To=;
+	h=From:To:Cc:Subject:Date;
+	b=GmeF64zGWcOFXqv1VbbNDJbWBm/aJFNX1HYRi/Hi3osN/yLr1u+4tKQe/EzbMZhix
+	 dBVzaoSXGngJoBc87twjdqF5JxTRVd3D05sGuwRy0HTX1uo/8PwlnLj/YGlzMgRkzB
+	 WCMJL6g71gr42yyj/0I5fdzJKPlL7qrepQ0MKC7Y=
+Received: from DESKTOP-LIN ([240e:3ba:30cf:4f60:600b:bb6a:ad05:c327])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 771946BC; Wed, 23 Dec 2026 10:29:49 +0800
+X-QQ-mid: xmsmtpt1797992989tgp4rzggo
+Message-ID: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
+X-QQ-XMAILINFO: NHtaiulBEB3Grj2WPNHkgQFz0T1JnwE6k9d0F0+jQpOIv0r/BoudY71EdHzblm
+	 DUBFDdiEuJHZsKRHJ/W6i5KYkX3gsKpUGD4NmJf2Xe1Zv9iSkwb51P9KiWRfLo6Pd0l1tphfbim0
+	 vUrA+4bQtdEUHS1XTlL33OJFmRQzZF4cpfghSa21HyoWYPsSw67knu3H/1piyiaiZlkCKyBmw/jn
+	 kdB4V6ZuGZG0sZH8e6hfTuYeCXoaM6P+b/6ioDsG1kP/ELWDSh8+mJC8aXgGGr5y448U6oJjy/ii
+	 DRbrFos4YSc6aJr6414WemmYsBvezadDMTFJxR6WR4yjxH/IfYrXiEcajuRW5cZtO8w2EZCRmawS
+	 1T1BqywCkdsVKSfECy/X8GThLLtGq5Akd8SSmXT/6sx87WlVSrkpUx5fJJPqnh3EhVZmM19MFPX8
+	 XAqipzFwvLbY9LCYf7e95SMlNAis/4qNWhf+ZQTnatbcarG+Tkbgom6FUs50sdJiViYVe/P2iqa3
+	 2JTqZ54X2xLMHouvPR4/DxRWX+sVJ1rJiH+4GfCEACa7FSP3e3ECgFv6wEglNF8F02zSVBTGCNkp
+	 Lytz2fCZ/rV9UvjSdj9V9gtJQemWI+pEVblf6WxOAwlqGKCsDHQqui/c/Y6gbLPlj4oXGLMcpzPV
+	 sMDDGJZxcIdbqCX9pLQvBVxbJqtYTGDmJBEb8uwjJa7FvYxWWNEmOk1OoeyVKow2gLtj+xBuTS97
+	 +C2VbLNDosMZBP7pt2igIe0vm3M4TdZG9nHk8z4FqPXWWwey7l9zsTxY3UvTw8LCII4qiZMYJeVS
+	 HfC/5Zbq8KrDyOTI6/7cWtaaZ0NJL0ptd99ZQSG44Q8Q9ymC24k1OG/qHCrJLxGjgd68eNsxNLLA
+	 sQ3C3nPx2JvIXWoMcBn945KnCIqszFrUmf1L0fbS2yVD0ZE01Pw+JgVP6uNld7uCTYQlU81RIG2e
+	 Fi4L6Zi8zPzNdwd3B9G7vEKmcz6+isAMiY6a/DvSx19hAdlSRPU+2ve30mQ9FVI0ICkq+UUIKI7V
+	 VT3ZL2aBffCuVhNuSSVGLJ3u4A23p16vwsbqky4b9MXTQam59aEov5leTnh+x53czL0oC70KzyS6
+	 5shMR4F/R48uuepF+ebE6qqsw1JW3JyWVlZ9rIWWsbfmaNGPqZLqojJNRvgXA8fLPkPon1YcB592
+	 UGr4Re6alFrmGrEZG+otnKfCFvhi3FiBKQPiA=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Zhentao Lin <173039613@qq.com>
+To: neil.armstrong@linaro.org,
+	jesszhan0024@gmail.com,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch
+Cc: dmitry.baryshkov@oss.qualcomm.com,
+	895761900@qq.com,
+	dave.stevenson@raspberrypi.com,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	173039613@qq.com
+Subject: [PATCH 0/6] Add support for the Freenove FNK0118C DSI panel
+Date: Wed, 23 Dec 2026 10:29:39 +0800
+X-OQ-MSGID: <20261223022940.266-1-173039613@qq.com>
+X-Mailer: git-send-email 2.56.1.windows.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,94 +95,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 02:28:44 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] thermal: amlogic: premature mask in
-  amlogic_thermal_millicelsius_to_code()
---
+The Freenove FNK0118C is a 7-inch 1024x600 MIPI-DSI touch panel based on
+the EK79007 controller. An on-board MCU drives the panel supplies, reset
+and backlight, and implements the same register map as the Waveshare DSI
+TOUCH GPIO controller.
 
-commit 945e8f1f372af15ce8571d4c30924ec318cbb8d2
-Author: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Patches 1-4 add the vendor prefix and support for the MCU in
+gpio-waveshare-dsi. Patches 5-6 add the panel binding and driver; they
+depend on patch 1 for the vendor prefix.
 
-thermal: amlogic: Add support for A9 thermal controller
+panel-lxd-m9189a also drives an EK79007 panel. This panel has its own
+driver because it uses two data lanes instead of four, has separate vdd
+and avdd supplies, has no standby GPIO, and is not sent the display on
+command.
 
-This commit adds support for the Amlogic A9 thermal controller, including
-its calibration parameters and hardware over-temperature reset
-configuration.
+Testing: the same driver code was tested on a Raspberry Pi 5 running the
+Raspberry Pi OS kernel 6.18.65+rpt-rpi-2712, with the modules built out of
+tree: cold boot, reboot, power-off/power-on, display off/on, backlight,
+touch and panel rotation. Two source changes were made after that test:
+the rename to drm_of_get_panel_orientation() and a check for missing
+match data in the GPIO driver. The series has not been run on a mainline
+kernel.
 
-> diff --git a/drivers/thermal/amlogic_thermal.c b/drivers/thermal/amlogic_=
-thermal.c
-> index 8971c5304e5dd..81a5710329622 100644
-> --- a/drivers/thermal/amlogic_thermal.c
-> +++ b/drivers/thermal/amlogic_thermal.c
+On gpio/for-next (7744d7b5c), arm64 defconfig, both drivers build with
+W=1 without warnings, and dt_binding_check passes for the changed
+bindings.
 
-[ ... ]
+AI assistance disclosure
+(Documentation/process/generated-content.rst)
 
-> @@ -139,6 +153,56 @@ static int amlogic_thermal_code_to_millicelsius(stru=
-ct amlogic_thermal *pdata,
->  	return temp;
->  }
-> =20
-> +/*
-> + * Calculate a temperature code from a temperature value .
-> + * The unit of the temperature is degree milliCelsius.
-> + */
-> +static u32 amlogic_thermal_millicelsius_to_code(struct amlogic_thermal *=
-pdata)
-> +{
-> +	const struct amlogic_thermal_soc_calib_data *param =3D
-> +					pdata->data->calibration_parameters;
-> +	int millicelsius =3D pdata->data->reset_temp;
-> +
-> +	s64 factor, uptat, uefuse;
-> +	u32 temp_code;
-> +
-> +	uefuse =3D pdata->trim_info & TSENSOR_TRIM_SIGN_MASK ?
-> +			     ~(pdata->trim_info & TSENSOR_TRIM_TEMP_MASK) + 1 :
-> +			     (pdata->trim_info & TSENSOR_TRIM_TEMP_MASK);
-> +
-> +	factor =3D param->B + div_s64(millicelsius, 100);
-> +	factor =3D BIT(16) * factor;
-> +	factor =3D div_s64(factor, param->A);
-> +	factor =3D factor - uefuse;
-> +
-> +	uptat =3D param->n * factor;
-> +	uptat =3D div_s64(uptat, BIT(16));
-> +	uptat =3D param->m - uptat;
-> +
-> +	factor =3D factor * 100;
-> +	if (uptat <=3D 0)
-> +		return TSENSOR_TEMP_MASK;
-> +
-> +	factor =3D div_s64(factor, uptat);
-> +	temp_code =3D ((factor >> TSENSOR_CALIB_SHIFT) & TSENSOR_TEMP_MASK) + T=
-SENSOR_CALIB_OFFSET;
-> +	if (temp_code > TSENSOR_TEMP_MASK)
-> +		return TSENSOR_TEMP_MASK;
-> +
-> +	return temp_code;
-> +}
+An AI coding assistant (Cursor agent) was used interactively to rework our
+downstream driver after review on
+https://github.com/raspberrypi/linux/pull/7870 (now continued in
+https://github.com/raspberrypi/linux/pull/7900) and to prepare this series.
+It drafted the Freenove match data and shutdown handler in
+gpio-waveshare-dsi, rewrote the panel driver around the current DRM panel
+helpers, drafted the DT binding changes and commit messages, and ported the
+patches to this base. The display mode, init table and power sequencing
+come from our earlier driver. As raised in review, the sleep-out delay was
+reduced to 5 ms and display on was removed; display off was removed with
+it. The hardware facts come from our schematic and MCU firmware. I have
+reviewed and tested the changes and take responsibility for them.
 
-[Severity: Medium]
-Can masking factor with TSENSOR_TEMP_MASK before bounds checking wrap
-temp_code and defeat the clamp?
+SuhaylZhao (1):
+  dt-bindings: Add freenove vendor prefix
 
-If uefuse is large enough to make factor negative, masking
-(factor >> TSENSOR_CALIB_SHIFT) with TSENSOR_TEMP_MASK wraps it to a
-near-maximum code.  That programs a near-maximum threshold into
-TSENSOR_CFG_REG2_REBOOT_CODE, defeating over-temperature reset protection.
+Zhentao Lin (5):
+  dt-bindings: gpio: waveshare,dsi-touch-gpio: Add Freenove panel MCU
+  gpio: waveshare-dsi: Add support for the Freenove panel MCU
+  gpio: waveshare-dsi: Power off the Freenove panel on shutdown
+  dt-bindings: display: panel: Add Freenove EK79007 panel
+  drm/panel: Add Freenove EK79007 panel driver
 
-If (factor >> TSENSOR_CALIB_SHIFT) exceeds TSENSOR_TEMP_MASK, the mask
-strips the upper bits before the temp_code > TSENSOR_TEMP_MASK check.  An
-overflowed value then wraps into a low threshold, risking spurious resets.
+ .../panel/freenove,ek79007-7inch-c.yaml       |  70 +++++
+ .../gpio/waveshare,dsi-touch-gpio.yaml        |   9 +-
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |   6 +
+ drivers/gpio/Kconfig                          |   4 +-
+ drivers/gpio/gpio-waveshare-dsi.c             | 116 +++++++--
+ drivers/gpu/drm/panel/Kconfig                 |  10 +
+ drivers/gpu/drm/panel/Makefile                |   1 +
+ .../gpu/drm/panel/panel-freenove-ek79007.c    | 242 ++++++++++++++++++
+ 9 files changed, 433 insertions(+), 27 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
+ create mode 100644 drivers/gpu/drm/panel/panel-freenove-ek79007.c
 
-Clamping factor against 0 and comparing the unmasked shifted value plus
-TSENSOR_CALIB_OFFSET to TSENSOR_TEMP_MASK avoids both wraps.  If negative
-values clamp to 0, amlogic_thermal_enable() and amlogic_thermal_disable()
-should check data->data->reset_temp rather than data->reset_temp_code.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-a9-thermal=
--v7-0-c0caca5835c9@amlogic.com?part=3D2
+base-commit: 7744d7b5ca3e2db8d51101af766cf5dcffb75028
+-- 
+2.56.1.windows.1
+
