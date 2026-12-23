@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798028103;
-	b=moDVUDXWh7bhtmUFSrhI+t315GmwD8tPyeN7fxOa4ewww/6aXjGyKMFYexvgvzXJmIq1
-	 fQQX9O0UlmyzF5Qm9wFks2AQykivE/xQWLXh9+FlUafst4ZAdjHbfwuDh5ePK8ijikI3+
-	 Xn5GC2vT3rdpC3yJcWcN+KiHXBQnsvdvSkc2i/a9/2lUdP9Qbe6k1+IPP8Sc8fRnjegim
-	 iXyQ3Ajmfep0ULM5t8fiYzXAt7vStbXeIMJXmmjcP+ZfQ4AuiJc1isygQbGAdQQVrMywd
-	 uQfWN3JZBZlx/TIQJqehx79P0jUCVYeIo5AtVYBN2DCXKRNrrYdmVYR+RypHL6kGdcw==
+	b=VIbvKZbIyCT/73pRJS0Wa8zEARKESP8zK1yrnnZoUK4Wmjpn+c+aveshyx5RyevlAFU5
+	 nHPbo4/+T9ZoN6zPx9yHZ+4nGvHXefjAt8OI5I35iDZS5M7co14N7oIFaZQ4Ef0l99NdG
+	 tlVsQldnr1iIHQLhNaBaW5ULP2GHqB44skuoYuX8nh9ZIJfTtDPcIYUV/nKYYnOcqz2Sn
+	 1T4Jdi16eQAl27OLGuyxtTiGHG6I7z13RpwEERKy5kcjhXtsh5ObOYUYxk5M+v3IWxUAV
+	 40GFOl+1iDs0/u6SpWcw7p4qIV4Fgl76bBCsQRTXak6r+c6y3PTjwmE7TLklmSQ/GTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798028103;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PUonY1/buSp4ikkpKZZpu0P7oc5hhj9czRlsIn1wWJU=;
-	b=0/zfI3cLBkLJRHCRmhIPjDbNc7vka68sEhSaig2Le5pb0Smkdbu8HI7hmSdjyTBUCVpK
-	 L3TCmNaJUcSAKbgP/0GT8rtR2lxVLjQ7DteSM4D7pbNiDL7/aH78y35mQprRO6KEWui2P
-	 rwsVVUKTKQiTgL7w/qBjOVE6nQ9mlQvzXjj6jeD/MtIDXFhHci6y1Oy+wvBAUv7uRaHQW
-	 1weBakRWj+xMJn+dBwySpYZIqi5WzX5mbu/UeXIuNtVLv5vd3nrJAdg4grcxBMXYfAoj7
-	 mEwubxP42pBZuWZLxbfeQts5ncN754GRPgv9KQVcs6F/rQ6F+xUQ3ExjPCM4OJc+HaQ==
+	bh=JiWaFtpQZ2V62p7VtRbEqtVZ0GnqvOR3oz+102RFlLg=;
+	b=UrftTHRk+MGJjyavmWQhB+iQZQhwJuDwLAsr90dyC924R8xWGG5yVsNdSAUw+NA2RzKd
+	 jq00SMqE57wna3J/ojNRSYH0Ca71RYMWtXim6vIm0PdDYMfMFmSLrWrMFDdjvNn7B3hPY
+	 gKrnKarXW15mRK9EDTxlfRTq0qEnqniEVR9d+0J7gpo3ex3+Q4sBFcvOyh7UeRB20dZ/l
+	 KSL987i9caU2kcV0l6DJDu3j6i3uV9q4obVIsh+mZrMS8d13322KqSGfdBT3IAC0xhKXk
+	 8ycqjHc/4KYuIyuOSNFytnKwnP1jfolG3Bng4XajG3bI6b5iTZXFrvj5kbSCnUtT3TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHZ3hbtS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDqfMrX8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E434B606A338;
-	Wed, 23 Dec 2026 12:15:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D2B606A33F;
+	Wed, 23 Dec 2026 12:15:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHZ3hbtS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 816FE1F000DD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDqfMrX8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 866461F000E7;
 	Wed, 23 Dec 2026 12:15:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798028102;
-	bh=PUonY1/buSp4ikkpKZZpu0P7oc5hhj9czRlsIn1wWJU=;
+	bh=JiWaFtpQZ2V62p7VtRbEqtVZ0GnqvOR3oz+102RFlLg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lHZ3hbtSDXpy9I/s8GzPuEqCfEQXdh4isS+KABfIwZwnqlANMa0gUuhdFDAeYx4Sh
-	 r026SJrTMkpn75iZavEHVYAyuoq2CfgKOCCoBXrMUMGGZcyaJJdk++KT4ytNBXmsQY
-	 YUEpgZdcYQphS1bYurjWdaPAd/GEcTS/ToPegUkenWSyeNtZWuhrl13sIEMC72aCol
-	 OVVbCqNcMB5vcEdKjjpwiNpirqHHCgZArfk8peag34Cqgjf31FcBG2wCeNL3qYWdd3
-	 h973ooK+CTmqZd0yw6+aNkEdA4uZJVULEvMiaEJ+BXoI1iKhBR92ljfxbsJdZO2EFg
-	 rIkY3Rk1Cp9Vw==
+	b=lDqfMrX8bhSGVHghO+DHtgn/HP09okbNCVSXr6cXzBzLYY4maBCLVxfKJshPpiVa/
+	 bSccNWjL7Llem1t5xtIZi6JQWS7yKvsTW42QJmyNaqo6bEKbpAcgzgF0RjEIwVx3KZ
+	 Doh2IqQasI3wUsd3/c3TIDvnZCdJMA+5kqSME1dSJ4dmZQZy+mYKWURNYvnV1zNGEk
+	 zRAzUpBS6TsWAJb30icRKCJaI5lWZAwx4aZfvk9b9Gwc50EvRRktd5+3hXDnAaw1a0
+	 V8jtb8bS3j4gStYU+KthM/1+zfe01tXubEVg+CH+rQJ0y80Vak4FGCXtYxPWihnJpZ
+	 rUF4B1+VnbqCA==
 Date: Wed, 23 Dec 2026 13:14:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Lorena Tanase <tanaselorena3@gmail.com>
-Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	conor+dt@kernel.org, sre@kernel.org, linux-kernel@vger.kernel.org, krzk+dt@kernel.org, 
-	daniel.baluta@nxp.com, robh@kernel.org
-Subject: Re: [PATCH] dt-bindings: power: reset: Convert Axxia reset to DT
- schema
-Message-ID: <20261223-stork-of-famous-weather-fdaaaa@quoll>
-References: <20261222155756.17593-1-tanaselorena3@gmail.com>
+To: Alexey Minnekhanov <alexeymin@minlexx.ru>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>, Mark Brown <broonie@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
+	Liam Girdwood <lgirdwood@gmail.com>, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: Re: [PATCH 1/3] regulator: dt-bindings: qcom,pm8150l-lcdb: Add
+ PM660L compatible
+Message-ID: <20261223-proud-meticulous-crow-e6cffa@quoll>
+References: <20261218-lcdb-pm660l-v1-0-8c4a50f55cc3@minlexx.ru>
+ <20261218-lcdb-pm660l-v1-1-8c4a50f55cc3@minlexx.ru>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,23 +63,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261222155756.17593-1-tanaselorena3@gmail.com>
+In-Reply-To: <20261218-lcdb-pm660l-v1-1-8c4a50f55cc3@minlexx.ru>
 
 
-On Tue, 22 Dec 2026 17:57:56 +0200, Lorena Tanase wrote:
-> Convert the LSI Axxia AXM55xx reset binding from txt to
-> DT schema.
+On Fri, 18 Dec 2026 11:24:59 +0300, Alexey Minnekhanov wrote:
+> PM660L contains the first generation of the LCDB block. Its boost
+> converter is programmed in 50 mV steps, while the newer blocks found on
+> PMI632, PM6150L and PM8150L use 25 mV steps, so PM660L cannot use the
+> pm8150l-lcdb fallback.
 > 
-> Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
+> Add a standalone qcom,pm660l-lcdb compatible and document the boost
+> programming difference. Also list PM660L among the PMICs in the binding
+> description.
+> 
+> Signed-off-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
 > ---
->  .../bindings/power/reset/axxia-reset.txt      | 20 -----------
->  .../power/reset/lsi,axm55xx-reset.yaml        | 33 +++++++++++++++++++
->  2 files changed, 33 insertions(+), 20 deletions(-)
->  delete mode 100644 Documentation/devicetree/bindings/power/reset/axxia-reset.txt
->  create mode 100644 Documentation/devicetree/bindings/power/reset/lsi,axm55xx-reset.yaml
+>  .../bindings/regulator/qcom,pm8150l-lcdb.yaml          | 18 ++++++++++++------
+>  1 file changed, 12 insertions(+), 6 deletions(-)
 > 
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
