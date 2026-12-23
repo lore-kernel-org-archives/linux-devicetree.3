@@ -1,57 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797983803;
-	b=4fcih/JOGMRjy8WxzNZenxV8Oq/KNcYeFhrEYgjWN3i0pP5QATTVCC6ySLu+DBMjXZQg
-	 WX0sykqwOubYbU4fQnv4cmqPzEJGUWt55UwhOJCPXzmI0dkTFi9fy9+x20fFYXwTUQond
-	 H7LBEZ3KINRmaRi2XKR0OJfma2wFKn/H3ot/wfwdSfeNGTP749apsewzmDFYskC231e9s
-	 Hy61MFjdcUDnxdMjsuQUQAm7zwmNatfBXH2Svof5bXX5yUawQ2n+jKu+DDTBtivwS2JII
-	 nRVsCBmyyPMy/Zp5zEEv0zCxg10tdNRau7FayXdFQqbJm/wQAuBDxyZ9JY6KZ5Y3s/Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797983803;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZbYnLkgTSN8PZa12mn0R4Xi1MKw1AZae+R4teXK1q+o=;
-	b=swXPDjV1w4rvtEmv73D3ZB1p74ZMLrPTcr17xzTi7RWjXkZVb3iX6lZB+IsVdLexOras
-	 3zIH7ULeK/GqFZ5NxpbBClCY6BA3GNltc8Cf3/NmUpxr5I5Zmz0oIk34ECRMSYNOxPEuB
-	 +HxqNNZrq6azEsIWCQ74xJXq14qdaVumxaLXslAl4D09Kw0Z5yYNBh9/lRC6hnnWtiPiC
-	 Ld9AGkEJRVqCiN/n0cwyBxFQ0FuWeUDIrouh5bOQbwmE/JorXY7F0cGIT04qhy/m1Ga8t
-	 /JiCNtHaxjIX9EPNjiQFspeAa8OBU8WAeDNzkC0XQvclhXCs9LKVwDTiKPSTifra/bQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HYT/5FgJ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797984499;
+	b=blEKCYEbXdaeAxKzug5B+ry3Az7r9qht2Y0A8msvbPIHER41jC3zPbwBQN8t/BxfMDZW
+	 HHiL8LE6oI1jXAN5/UnLhO0h7dRO8As5EjC92d8ub8ElNfSKzXQnhNmvtRk4MiLzkBA/H
+	 mV8K9cGmCSEwssimWG02SzSyoS1jMY+YqPrTMUVcFLKayn4MJVO+ImBB9WMbtN3kCQe4Z
+	 lOqvZLxQpNY+23VyT62qVV4LxCGje//LrdbHI5inb+5V82++Nipf36pHjHxouQuYb0oRl
+	 JyO6LmpZyo0TUzdAaS9LBdXNYARX4YcArNjF+XsZ9YMW6bNpQ5SY/t7s7B+H6rz8pxQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984499;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=KgPWQCviFkluY76a22UAGBIzD0LnTA3o7lDEXekgIIM=;
+	b=XpBfW9FUJGuo4r9ibdE4dKrJ9N00CoCteR5qLPki4HnY04pIzrzNSI82QeekhkFQvbQD
+	 Opv1kknhgxs4G4Yu1/FLiiSbNI4NvR1iXu/FM9Rw8jS7JgsYgcmXWajvYu1GaqgBpnUBj
+	 FYclPNGSYywGDSG1GuWo81zYUGlgHPXs5lOJMNbRqBvE4L1HxifbwHWxHftZiXnOvVrBv
+	 dgrZCeJ59VQg7sIaxRjsbsdxeFsb41i4UUh1dlS1fe6tqmWOhjoDSd6jTUqWrwoVd9Xqp
+	 TqLJdIhwtuVuxjDmhTtKGcK2eqR0blKgm3vs0e1WH7/fx60Lc301q66sU6hBXI9x5Jw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=enser.io;
+	spf=none smtp.mailfrom=enser.io;
+	dkim=pass header.d=enser-io.20260707.gappssmtp.com header.i=@enser-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=o7g3FUFm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E07606A31A;
-	Tue, 22 Dec 2026 23:56:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA4E4606A336
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 00:08:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA4E4606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=enser.io
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=enser.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYT/5FgJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EE361F000D9;
-	Tue, 22 Dec 2026 23:56:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797983802;
-	bh=ZbYnLkgTSN8PZa12mn0R4Xi1MKw1AZae+R4teXK1q+o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HYT/5FgJm6HkN2iYgdTmtDi1B2tDssj8fkNkWDQ2nZdKpP9egpNKl+m8f7iRTqI7x
-	 EHrjPFq+T78+rl0Fc+RJf1XRT6JWg3vIvUUqroolLz/ehP1dFcFAy/+tRyW5c0PB1p
-	 mIAxH644uuhdEyiws6ALHpQBONMnbxSefrlHLabuhxy76bph4RvFAZe/EjBjrB8If2
-	 RpyHU2CC9UA3U+tt5Vcp/mwbHrax3giW8+69xxthgVmYe+wdZVmNU9SW7Q6SN4n17+
-	 iDajCIYom/EMpzjkJK97kTU4lGyDNZJ6Oyg5rRkaZqcMH1K8IWPyPXEcm0YFRzetJ9
-	 zcQxqzbdeWHPw==
-Message-ID: <sashiko-outbox-285157@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] i2c: add NXP SC18IM704 UART to I2C bus bridge
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Johannes Schneider" <johannes.schneider@leica-geosystems.com>
-Cc: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222234237.4193143-3-johannes.schneider@leica-geosystems.com>
-References: <20261222234237.4193143-1-johannes.schneider@leica-geosystems.com>
- <20261222234237.4193143-3-johannes.schneider@leica-geosystems.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=enser-io.20260707.gappssmtp.com header.i=@enser-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=o7g3FUFm
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-68048472f7bso189337d50.2
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 16:08:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797984498; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p2fDgXXs1gr3xDmdS0IAxEFiv0052Bh3R/C4hzv3LLpoT4WUI9jama3W11NO7Y1HQD
+         NsycwQ2zeBrmL/xoWQBpbVvrxYjrsdwuV94XNW8h2eKwJbzXz9J/j7PVHOwfhJ49/tq/
+         /Gg+pQkK+HLBHmetUcbnH5VT0kGqYv4YLDfMauOz3juvOZ9i/ScAIS8O1tOBxVioJCjN
+         9D0JRIeLebpSK4OclEhWpKRpowuvGnBJc4oG4gqXwo0oMmGMiXg8nNTJNSx1ytH413EZ
+         BuZ59wBprQik5nTGmxvbgnxc4NFfm8mzt9y/kotYaYL8SJafmmYNzxppbA1e9krJ0t9p
+         bQug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=KgPWQCviFkluY76a22UAGBIzD0LnTA3o7lDEXekgIIM=;
+        fh=ygF5+gw+nWLLqIFxih/SrEEUpRuFfZLAJL8Tm2rIodE=;
+        b=XMgPCd+8/2DxDpbgPlt5BJiqLiF4iUbeMUw84k9l2g+G4EltdGDD95DCinbOOh0XpB
+         K/1Y+PiUHQVaCFgMJqUS29L4xL6TebyLxnuIatSccXTwQe74l6BTcH6Qvk4LsSXuibfo
+         9iwpaOGfBQbt+63ENMiqQrJscKwHQAZlulcdteh7/UZ99oUrF0nTtdfjpHC617YVVxFU
+         r2QHfN0SzVWXftZbDIiYQJwrV57jAk69KrLZIwu511XPeN3C4IFifxVXpYKmJoQrmIKM
+         gDNLdYmvUQ5vddmgM67Hv+Rtv9/VDU66D1io4sOF+MEyJjL01gAH3SioDVC95awFu+Zd
+         eMJw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=enser-io.20260707.gappssmtp.com; s=20260707; t=1797984498; x=1798589298; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KgPWQCviFkluY76a22UAGBIzD0LnTA3o7lDEXekgIIM=;
+        b=o7g3FUFmuCMnOPTuZRjblDdCOEpoVLx7pBNArtvnNVxQJO1/Z7CWTC0nXoZeGGFW3s
+         j8uK0fCZgvmeGBeedKECUMpTAYWqBejzACJV1UjVqdm3wapn5QIVNRkqvMJ88QkJMkX0
+         TvYOpLIN6M2f+ScJ8b/hi9A2md/3XEXZ4ZEvb5be1/KiW3zJ2/37rigkQFx4+t3tRp6F
+         dbypeB9QgZHlFoyFVr0iCNZC2KoBV2Qle9IJSNlNOcEGzuU+Vd7O2qoPhFEmQbkDvwsR
+         g5kisC2Y1BLm1FsfoZqz4ja/V7dVBrVp/yOr88tG7iW7tpWuLYxYZ0X9AoTWjUeGQvBV
+         GSvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797984498; x=1798589298;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=KgPWQCviFkluY76a22UAGBIzD0LnTA3o7lDEXekgIIM=;
+        b=rEgAwIjHojhlzt6lO9FGHEKGTCwl2sO8W6IJsr0YEvbIAC+qA95Xr3mqz65HbTt8OF
+         z34RwW6djMDF+M+OhKmiDc0dSs3SdP/T1uJbng39ZQFz0u+uQaP+4ACP9n5MGnCWNvCs
+         TOwzpzFMa4a/Ytk7S/OY5E2R8UQkP+7dhgB2NV0z7VIh67XCARJEncKOz4hUL9cPuPUW
+         aK3bEjBvCvVpJ8g/ZX6MBk+fi4MNqoJx7KkR84VcrFvJAa1WyEZ3BPqlANdOsU0HHkPa
+         k72Hx9cnNclQYQ4eE54IusvhO5aBc2ESQGr1l38gOC+cZj0vpS0Npj9sWeY7aonhnCsY
+         S/hw==
+X-Forwarded-Encrypted: i=1; AL+hErFSB6lEGRSvhUfLFF6owAfwAnllQ24wbR4EyyAYYU42etPqW9IbLvZzRCKPRadUPOj068a7H+MJ/Szv@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnl6/VW8qTO087lkwvm1H57cMKkhmkxLexcsOvsJUDT8iEWogz
+	Tni9XesSByoHVCQVYpp4/ZLLbxcOYBrlC1IveyEO//ZM/rfIXju0DFY1fW+HYACbypNui6T32R6
+	Vji8HlLxv6Sis6/0aWjlqmecG24QnbarS3Aqnfq4VMA==
+X-Gm-Gg: AZFdTZdwYxNGiWbYuyo+LiWjhGEGTPTzdfbbxy6ZTEld9UzTlqz2ZWLDLcjSpbmar2T
+	T6etfjqjPzh3cSawBTsKtle3bapc6IrRNyHbSx2h9ksX5SjvGLW4dirpQVCeWR2vbqQC9fbeOLt
+	hc6Iu+sB7YEBLu54+joDbwJBPP7FRqD+RZfK9m1ydKhWGRFbL3oEg1kOITSx9nCcaxFye+YMNBE
+	SrKqQGIbjK4duml2QT8KrfBTuUgzXxN+JYsw4eW3d1l23Isr6X3TQI4c8ZJY8E4OOY2lAWInZv4
+	MDVPVpiazDzhLTOl4OZjUkwnvEH/PgUcFCzkiWs81/Bu6rMQs+9/QQmz3XlSuZN3vbnjjVIu1x2
+	UfJk6cu4LraJXv06MeFWx72Pt2OBu4qZHONoDiEjhXvXrMap44dmfXs84Lg==
+X-Received: by 2002:a05:690e:488f:10b0:682:6f2:4cdd with SMTP id
+ 956f58d0204a3-6820eb75207mr1954160d50.5.1797984497656; Tue, 22 Dec 2026
+ 16:08:17 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,243 +101,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 23:56:42 +0000
+From: EMCP333 <emcp@enser.io>
+Date: Tue, 22 Dec 2026 16:08:06 -0800
+X-Gm-Features: Aa3M54rBKKWrZlr3xvWgb-YRu3E45XztbRMAdq3LjPXW27ZBvhzSbzOYQ36ik_s
+Message-ID: <CAOY-3nA_eWKTXwdg2pGTOygFbOgfAgQeLeyVeXLG8C-tSp73Dg@mail.gmail.com>
+Subject: Re: [PATCH v2 00/18] iommu/qcom: implement support for instances on MSM8974
+To: dmitry.baryshkov@oss.qualcomm.com
+Cc: robin.clark@oss.qualcomm.com, will@kernel.org, robin.murphy@arm.com, 
+	joro@8bytes.org, alex@shazbot.org, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, sboyd@kernel.org, bmasney+clk@redhat.com, 
+	jbrunet+clk@baylibre.com, ulfh@kernel.org, luca.weiss@fairphone.com, 
+	iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-clk@vger.kernel.org, m.szczepaniak.000@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] i2c: sc18im704: heap buffer overflow in sc18im704_receive_buf()
-  after wait
-- [Medium] i2c: sc18im704: unvalidated status byte in
-  sc18im704_read_stat()
-- [Medium] i2c: sc18im704: sc18im704_xfer() can send 259 bytes into
-  256-byte FIFO
-- [Medium] i2c: sc18im704: u32 overflow and div-by-zero on
-  clock-frequency in probe
-- [Medium] i2c: sc18im704: sc18im704_xfer() rejects advertised
-  I2C_CLIENT_PEC flag
-- [Medium] i2c: sc18im704: partial write in sc18im704_xchg() skips
-  bridge timeout
-- [Low] i2c: sc18im704: missing max-speed lower bound truncates BRG in
-  probe
---
+Hi Dmitry,
 
-commit ba0e648a9e3552b7b82edb8df515903d6b454a20
-Author: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+I tested v2 of this series [1] on an LG Nexus 5 (MSM8974 v2.2, A330)
+with next-20261221, your a3xx CP series v2, the GPU enabled in the
+hammerhead DT, and some unrelated Nexus 5 fixes.
 
-i2c: add NXP SC18IM704 UART to I2C bus bridge driver
+Display works: the DSI panel comes up with fbcon and a Wayland
+session, and it survives s2idle (with an mdp5 resume fix, sent
+separately).
 
-This commit adds a serdev driver for the NXP SC18IM704 UART-to-I2C bus
-bridge, registering an I2C adapter that frames transfers as UART command
-sequences and reads the bridge status register after each transfer.
+The GPU works through its SMMU, but hangs under load. 30 second rounds
+of glmark2-es2-wayland at 800x600:
 
-> diff --git a/drivers/i2c/busses/i2c-sc18im704.c b/drivers/i2c/busses/i2c-=
-sc18im704.c
-> new file mode 100644
-> index 0000000000000..53f5f61fa26fa
-> --- /dev/null
-> +++ b/drivers/i2c/busses/i2c-sc18im704.c
-> @@ -0,0 +1,448 @@
+  glmark2, autosuspend delay 500 ms:          0 of 4 rounds hung
+  glmark2 + mpv, autosuspend delay 500 ms:    1 of 4 (1 hang)
+  glmark2 + mpv, autosuspend delay 66 ms:     2 of 4 (3 hangs)
 
-[ ... ]
+The GPU SMMU reported faults on two occasions, each followed by a hang
+3 to 5 s later. The first one:
 
-> +static size_t sc18im704_receive_buf(struct serdev_device *serdev,
-> +				    const u8 *buf, size_t count)
-> +{
-> +	struct sc18im704 *priv =3D serdev_device_get_drvdata(serdev);
-> +	size_t n;
-> +
-> +	spin_lock(&priv->rx_lock);
-> +	n =3D min(count, priv->rx_want - priv->rx_len);
-> +	memcpy(priv->rx_buf + priv->rx_len, buf, n);
-> +	priv->rx_len +=3D n;
-> +	if (n && priv->rx_len =3D=3D priv->rx_want)
-> +		complete(&priv->rx_done);
-> +	spin_unlock(&priv->rx_lock);
-> +
-> +	return count;
-> +}
+  [ 1142.074228] *** fault: iova=         6fefc00, flags=0
+  [ 1142.074285] *** fault: iova=         6df9640, flags=0
+  [ 1144.944635] hangcheck detected gpu lockup rb 0!
 
-[ ... ]
+The other two hangs came within 12 s of the second of these, with no
+new fault. After each recovery, adreno_idle times out:
 
-> +/* Returns the number of bytes received and stops receiving. */
-> +static size_t sc18im704_wait(struct sc18im704 *priv, unsigned long timeo=
-ut)
-> +{
-> +	size_t len;
-> +
-> +	wait_for_completion_timeout(&priv->rx_done, timeout);
-> +
-> +	spin_lock(&priv->rx_lock);
-> +	len =3D priv->rx_len;
-> +	priv->rx_want =3D 0;
-> +	spin_unlock(&priv->rx_lock);
-> +
-> +	return len;
-> +}
+  timeout waiting to drain ringbuffer 0 rptr/wptr = 0/1682
 
-[Severity: High]
-Can leaving priv->rx_len non-zero here cause a heap buffer overflow in
-sc18im704_receive_buf()?
+Runtime PM seems to make this more likely, but is not required. In
+earlier runs without the a3xx series, 6 of 10 rounds hung at 66 ms and
+0 of 16 with power/control=on, but another boot with power/control=on
+hung twice without the GPU ever having been runtime suspended.
 
-Once sc18im704_wait() clears priv->rx_want to 0 with priv->rx_len > 0, the
-unsigned subtraction priv->rx_want - priv->rx_len underflows so n equals
-count.  Late reply bytes arriving during the 700 ms sleep in
-sc18im704_xchg() then overwrite priv->tx_buf and past struct sc18im704.
+I have not found out why the GPU accesses these addresses. I can test
+patches or collect more logs.
 
-Resetting priv->rx_len =3D 0 in sc18im704_wait() and guarding
-priv->rx_len >=3D priv->rx_want in sc18im704_receive_buf() would prevent th=
-is.
+[1] https://lore.kernel.org/r/20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com
 
-[ ... ]
-
-> +static int sc18im704_xchg(struct sc18im704 *priv, const u8 *tx, size_t t=
-x_len,
-> +			  size_t rx_want, unsigned long timeout)
-> +{
-> +	ssize_t ret;
-> +	int err;
-> +
-> +	sc18im704_arm(priv, rx_want);
-> +
-> +	ret =3D serdev_device_write(priv->serdev, tx, tx_len, timeout);
-> +	if (ret >=3D 0 && ret !=3D tx_len)
-> +		ret =3D -ETIMEDOUT;
-> +	if (ret < 0) {
-> +		sc18im704_arm(priv, 0);
-> +		return ret;
-> +	}
-
-[Severity: Medium]
-Should a partial write here wait out SC18IM704_CMD_TIMEOUT_MS before
-returning?
-
-If serdev_device_write() is interrupted by a signal or times out after
-queueing part of tx, it returns a positive partial count.  Returning
-immediately leaves the bridge mid-frame, so the next command gets
-concatenated onto the truncated frame and desynchronizes later transfers.
-
-[ ... ]
-
-> +static int sc18im704_read_stat(struct sc18im704 *priv)
-> +{
-> +	size_t len =3D sizeof(sc18im704_stat_cmd);
-> +	int ret;
-> +
-> +	ret =3D sc18im704_xchg(priv, sc18im704_stat_cmd, len, 1,
-> +			     sc18im704_timeout(priv, len + 1, 0, 0));
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	return ret =3D=3D 1 ? priv->rx_buf[0] : -ETIMEDOUT;
-> +}
-
-[Severity: Medium]
-Does sc18im704_read_stat() need to validate priv->rx_buf[0] against the
-known SC18IM704 status codes?
-
-Any single framing-error or noise byte returns non-negative, which both
-callers in sc18im704_connect() treat as success.  Without reset-gpios, a
-garbled byte at 9600 baud skips the fallback to max-speed (and the 700 ms
-recovery wait), breaking re-probe or registering a non-functional adapter.
-
-> +
-> +static int sc18im704_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
-> +			  int num)
-> +{
-> +	struct sc18im704 *priv =3D i2c_get_adapdata(adap);
-> +	size_t tx_len =3D 0, rx_len =3D 0, i2c_bytes =3D 0, wr_bytes =3D 0, off=
- =3D 0;
-> +	u8 *tx =3D priv->tx_buf;
-> +	int i, ret;
-> +
-> +	for (i =3D 0; i < num; i++) {
-> +		struct i2c_msg *msg =3D &msgs[i];
-> +		bool rd =3D msg->flags & I2C_M_RD;
-> +
-> +		if (msg->flags & ~(I2C_M_RD | I2C_M_DMA_SAFE))
-> +			return -EOPNOTSUPP;
-
-[Severity: Medium]
-Will this flag check reject emulated SMBus PEC transfers with -EOPNOTSUPP?
-
-sc18im704_func() advertises I2C_FUNC_SMBUS_EMUL, which includes
-I2C_FUNC_SMBUS_PEC, and i2c_smbus_xfer_emulated() leaves I2C_CLIENT_PEC set
-in msg->flags when calling __i2c_transfer().  Allowing I2C_CLIENT_PEC in
-the mask keeps advertised SMBus PEC transactions working.
-
-[ ... ]
-
-> +		/* START, address, length, data and the final STOP */
-> +		if (tx_len + 3 + (rd ? 0 : msg->len) + 1 > SC18IM704_FIFO_SIZE ||
-> +		    rx_len + (rd ? msg->len : 0) > SC18IM704_FIFO_SIZE)
-> +			return -EOPNOTSUPP;
-> +
-> +		tx[tx_len++] =3D SC18IM704_CMD_START;
-> +		tx[tx_len++] =3D i2c_8bit_addr_from_msg(msg);
-> +		tx[tx_len++] =3D msg->len;
-> +		if (rd) {
-> +			rx_len +=3D msg->len;
-> +		} else {
-> +			memcpy(tx + tx_len, msg->buf, msg->len);
-> +			tx_len +=3D msg->len;
-> +			wr_bytes +=3D msg->len;
-> +		}
-> +		i2c_bytes +=3D msg->len + 1;
-> +	}
-> +	tx[tx_len++] =3D SC18IM704_CMD_STOP;
-> +	memcpy(tx + tx_len, sc18im704_stat_cmd, sizeof(sc18im704_stat_cmd));
-> +	tx_len +=3D sizeof(sc18im704_stat_cmd);
-
-[Severity: Medium]
-Can appending sc18im704_stat_cmd here overflow the bridge's 256-byte receive
-FIFO?
-
-The check allows the I2C frame alone to reach 256 bytes, so adding the
-3-byte status read sends up to 259 bytes in one write with flow control
-disabled.  At higher baud rates the trailing bytes arrive before the FIFO
-drains and are dropped, failing max-length writes with -ETIMEDOUT.
-
-Reserving sizeof(sc18im704_stat_cmd) in both this check and
-sc18im704_quirks.max_write_len would keep the burst within 256 bytes.
-
-[ ... ]
-
-> +	device_property_read_u32(dev, "max-speed", &baud);
-> +	if (!baud || baud > SC18IM704_BRG_CLK / 16 || SC18IM704_BRG_CLK % baud)
-> +		return dev_err_probe(dev, -EINVAL, "unsupported max-speed %u\n",
-> +				     baud);
-
-[Severity: Low]
-Is a lower bound on baud missing here?
-
-Exact divisors of SC18IM704_BRG_CLK at or below 112 (such as 100) pass this
-check, causing u16 brg =3D SC18IM704_BRG_CLK / baud - 16 in
-sc18im704_set_baud() to truncate to 16 bits and program a mismatched baud
-rate on the bridge.
-
-In addition, for baud <=3D 2, passing u64 2 * us to usecs_to_jiffies() in
-sc18im704_timeout() truncates the timeout to 32 bits.
-
-> +
-> +	device_property_read_u32(dev, "clock-frequency", &i2c_hz);
-> +	clk =3D i2c_hz ? DIV_ROUND_UP(SC18IM704_I2C_CLK, 8 * i2c_hz) : 0;
-> +	if (!clk || clk > SC18IM704_I2C_CLK_MAX)
-> +		return dev_err_probe(dev, -EINVAL,
-> +				     "unsupported clock-frequency %u\n", i2c_hz);
-> +	clk =3D max(clk, SC18IM704_I2C_CLK_MIN);
-
-[Severity: Medium]
-Can 8 * i2c_hz overflow 32-bit unsigned arithmetic and divide by zero in
-DIV_ROUND_UP()?
-
-Because i2c_hz is u32, a clock-frequency property that is a non-zero
-multiple of 0x20000000 passes the ternary check while 8 * i2c_hz wraps to
-0, causing a divide-by-zero oops during probe.
-
-In addition, clk =3D max(clk, SC18IM704_I2C_CLK_MIN) silently clamps
-frequencies above the 400 kHz binding maximum (such as 1 MHz) to 375 kHz
-instead of rejecting i2c_hz > I2C_MAX_FAST_MODE_FREQ before dividing.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222234237.4193=
-143-1-johannes.schneider@leica-geosystems.com?part=3D2
+Thanks,
+Erik
