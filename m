@@ -1,69 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798065563;
-	b=KkPpsckOgBlFviGOSbEv5CMfKUqNAUJS8kHT1w8+0GeDfi2OJifvgrChjvgs4PedjzAB
-	 oCjIJeD4lqR3wVVnk10sFk+VJZXpsFawCgBlsrkTaj5vIvhr/aNzUU+2EqCNwImaZ80u4
-	 +wILyAobGYUxOGUBgfsRaepswrBckA2HrOVqbARcV386L5hAhveN3SbBtsQuozZlTzra7
-	 7evVxLvXacCXy0vKVgeKGAfXHUWu/3yUTa8M1jYnt2op6gXH+5Yye2gxOHUOces6Twbg5
-	 m4tuWJxdISc1BfPpldE1ZYFwgLKFy6sCX9QdWQqv2PKed5Fm/BRF10J39+TBA1N1vJg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798065563;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:X-Mailer;
-	bh=55CNQA/AUDte5fFaY1d2wPZHHdhqPFxVF8T7GAQv7dE=;
-	b=davpJGwGVy7UP873JilWSEUGdl5pI1pmsyTUBrPfD6+GeLnr2N6aiGKgwAeZEwg8SCzF
-	 Rn72irbJPfztikRjmJTxkWGo2dGVEljd6Lk5MFfaldQTf0ERbYh0+Mga6sNMIdw8bIG0o
-	 gv+w5TIL1o13ewtw03ykDBfDZxyxQ5113xt5L5sqncSc3c31weGTT/Ofa6aDH9Xu4908o
-	 6Y2ZQOOWpeNDQkpk5vNBIGYRHtTZbRL7jM6l+/y8OinPqX6bxyI4ynr18y7+Ose3xiQHL
-	 QVr8UBJ+QW1Jq+zT/Mp1NCq4dyCoZtChMQzhbY/EcuhIUaQOXAEQ2U4VWGFJmNFk0bg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucianonery.dev;
-	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=WtOgEVA5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798066368;
+	b=w5SmeUqwaTuvMlyroVx+R94JQdJgfhhNnv9etSsexo7M0KjP9FPwBYLDtUvXbh/GWM/U
+	 OBnhnazDeYldrygiPWGWlsB1c92GRYbfQ2mQp6ZKNgdV8CKJjqEVjb3K6QpN2B+PXLG+6
+	 0syv9bD4zDrItgNcGSX6DROI7rTqX09j1shUGgiEBXbZew9GZlubwIkF/YP2Px/v8HGmq
+	 iF8wq1SKAbeuwRgkotRDbJdc7B7Mvc67CC2sJR0R3xcafb/3d31As9W2MRTtqJ5fo82RN
+	 ocnThAnny3EbzjmIwJn9GzM9Nd36S6n8xAPJH3nCVZui5NtP5dS9cmfAN3yS/pmDKqQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798066368;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rzc27wDK8cdxv/Bwm/8MBUfJmCbUu62sO88Qa/vPGf0=;
+	b=NDzkmVCUaIg74mCK/l74GMXivdrD+gir7MOfkDwJsN2sIsC6S8mhrDJDTCtxTQ5EWoFb
+	 fr8j3CM3JSInIiTGF9KwcB8Xz4n04FFKMkTx2LCFTPYHUrCJcODeA1WHKyigTiCqSMBJ/
+	 iwqzalQ15EfIsWKq2zfu+D56mvxaxVyIO//uPj3lDFO+OemGebbzrbGvUIe4722hVES5b
+	 +GHlC1u+tBx4logVO/CSo2F9YPF+16KSz3WKAa281EhIEfyr6IR2uMA+hegzt4R+FQocT
+	 ZU4zc3sRUaQdv3yn96l+wevZr8rp9+uE/1luWCxaVWZINT4IbJoelMsjarU8QcdP0LA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kh0UXSJC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A66A4606A31A;
-	Wed, 23 Dec 2026 22:39:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A66A4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12EE9606A31A
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 22:52:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=WtOgEVA5
-ARC-Seal: i=1; a=rsa-sha256; t=1798065534; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=aRtQ1zGt22MuNUsKz80aVIRpKpaha4IztL/tPda8QKL3e2iLgPMIyfASHIJOA67fqxU7DMRDqVP8+XrQlaWLeEIDJ/emJiSjicl9UkVxEPt6BuP5JQ7itspQeS57QySFM1OeHVOmizB1Q2S4VQ410doW0bMV/rxsN303loSoeXQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798065534; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=55CNQA/AUDte5fFaY1d2wPZHHdhqPFxVF8T7GAQv7dE=; 
-	b=jn9AN0n+HYlrrSq3lwMgzTlOBmPD+SJgwawnBoV73ZvGeLv7o1iLWoVW9OFjA12urNzgMFOTe5jrkrTGpQSvSYMitn2D4txJY/JFDM82wURjmgG7hDSOQlbA7ZC90BVE51c3xyqhOJH+GL15zdW7YFJVMvFz5k3VLq1C2891Ezo=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=lucianonery.dev;
-	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
-	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=WtOgEVA5mBeSWfYlv8lKwfVHjMjdn2E13+FWhKu5lxbAZ4tNer8wP0vjU3wFt25d9Vf6Xk7MRH66JPW2Ksj9h5hcv/zp4IbfOxM9Ayl3x6fjPAuV7PwDnX3ztjHgArLHgT8rHJfQAKIAcnbbxNSvfAPlOSkISHP82bAB7WXAzXU=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=55CNQA/AUDte5fFaY1d2wPZHHdhqPFxVF8T7GAQv7dE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: from mail.zoho.eu by mx.zoho.eu
-	with SMTP id 1798065532842804.3253082350817; Wed, 23 Dec 2026 23:38:52 +0100 (CET)
-Date: Wed, 23 Dec 2026 23:38:52 +0100
-From: Luciano Nery <luciano@lucianonery.dev>
-To: "Will Martindale" <wmartindale@gmail.com>
-Cc: "Florian Fainelli" <florian.fainelli@broadcom.com>,
-	"Stefan Wahren" <wahrenst@gmx.net>,
-	<bcm-kernel-feedback-list@broadcom.com>,
-	"Rob Herring" <robh@kernel.org>,
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
-	"Conor Dooley" <conor+dt@kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-rpi-kernel@lists.infradead.org>,
-	<linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>
-Message-ID: <1a2a50eafa8.125d72c0832434.2963462842972043228@lucianonery.dev>
-In-Reply-To: <20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com>
-References: <20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com>
-Subject: Re: [PATCH 0/2] arm64: dts: broadcom: bcm2712: rpi-5: Pass the
- Wi-Fi and Bluetooth addresses
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kh0UXSJC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3DC1F000D9;
+	Wed, 23 Dec 2026 22:52:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798066367;
+	bh=rzc27wDK8cdxv/Bwm/8MBUfJmCbUu62sO88Qa/vPGf0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kh0UXSJCt1CNP+9/jtIn66kD5LuREzDTUOO1FMQnQTuRUcRsmL7AjNXTRP102Hb7u
+	 onKtQTPaMsLnLQDCHsDhX4LDMSet5qWtFW4qjh4OwDUgstBC6txRT0sdU+RnHesAtm
+	 t2di8oFKxNqVqFWxv/DEXDMntK1UtR8MpFGoy2b9cr+qHgWAEBQ5+fny8Dpb2EyyrF
+	 wC3OryV3LEF6S0unCPIEqKQzc2kNu8j6ZtRMTmo8bakn0OaJxJON7JVHr8QumitMP7
+	 f028+SAbAxofRGDni6F+HOp2cZg4YIyQ3dxtx8En1TRiGMQ5DVcNoTkXayXSDAJ2+M
+	 lehp94XMPdbJA==
+Date: Wed, 23 Dec 2026 22:52:43 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Shravan Chippa <shravan.chippa@microchip.com>,
+	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
+	Rob Herring <robh@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Alexandre Ghiti <alex@ghiti.fr>, devicetree@vger.kernel.org,
+	Albert Ou <aou@eecs.berkeley.edu>, linux-riscv@lists.infradead.org,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Daire McNamara <daire.mcnamara@microchip.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: riscv: microchip: document Motor
+ Control Kit
+Message-ID: <20261223-translate-dreadlock-a6a43ecc6154@spud>
+References: <20261221060409.1448973-1-shravan.chippa@microchip.com>
+ <20261221060409.1448973-2-shravan.chippa@microchip.com>
+ <20261223-skinny-golden-leopard-dcfb12@quoll>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,37 +66,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-User-Agent: Zoho Mail
-X-Mailer: Zoho Mail
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="FPPbULttv8pffghH"
+Content-Disposition: inline
+In-Reply-To: <20261223-skinny-golden-leopard-dcfb12@quoll>
 
-Hi Will,
+--FPPbULttv8pffghH
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-I tested both patches together on a D0 board, which your cover letter
-says you could not boot.
+On Wed, Dec 23, 2026 at 09:47:57AM +0100, Krzysztof Kozlowski wrote:
+>=20
+> On Mon, 21 Dec 2026 11:34:08 +0530, Shravan Chippa wrote:
+> > Document the PolarFire SoC Motor Control Kit base board (RTL v2601)
+> > with the "microchip,mpfs-motor-control-kit-base-rtl-v2601" compatible,
+> > built on the MPFS095 SoM ("microchip,mpfs095-som").
+> >=20
+> > Signed-off-by: Shravan Chippa <shravan.chippa@microchip.com>
+> > ---
+> >  Documentation/devicetree/bindings/riscv/microchip.yaml | 6 ++++++
+> >  1 file changed, 6 insertions(+)
+> >=20
+>=20
+> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Board:  Raspberry Pi 5 Model B Rev 1.1 (2 GB, BCM2712 D0),
-        bootloader 2026-01-21
-Kernel: linux-next next-20261221, bcm2712-d-rpi-5-b.dtb, loaded by the
-        Raspberry Pi bootloader without EDK2
+FWIW, you can just ignore anything for this file, since I am the
+applicator. I just don't provide acks cos then b4 picks them up and it
+looks wrong to have me ack and apply something.
 
-Same kernel image for both boots:
+--FPPbULttv8pffghH
+Content-Type: application/pgp-signature; name=signature.asc
 
-  unpatched: Wi-Fi is b8:27:eb:74:f2:6c. The Bluetooth driver reports
-             the default address 43:45:c0:00:1f:ac and BlueZ lists no
-             controller.
+-----BEGIN PGP SIGNATURE-----
 
-  patched:   the bootloader fills in both properties. Wi-Fi has the
-             board's own address (Ethernet + 1). Bluetooth powers on
-             with the board's own address (Ethernet + 2).
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayxQuwAKCRB4tDGHoIJi
+0jJQAQCIUJtmnWzJRD6SxhMjoD9mbyQMZa+MmwOM9UG/aju/lQD8CJZ+6yTxTUNm
+hYPxuA8nzUHffoTb/rTckHBlQH+6RgA=
+=rE3S
+-----END PGP SIGNATURE-----
 
-I checked the addresses and that the Bluetooth controller powers on. I
-did not connect to a Wi-Fi network or pair a device.
-
-Tested-by: Luciano Nery <luciano@lucianonery.dev>
-
-Thanks,
-Luciano
-
-
+--FPPbULttv8pffghH--
