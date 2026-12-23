@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013353;
-	b=kOCcp2AbMVOlFetopGHNeMUth7/3tNOog7dIsq9ngaGpZ5m4OHE1uhDDMs7muIP9ntBp
-	 zML6Yy/C1KOv0nHLLei/RwlNCIzHyJBhGUt3nrGo47Zo0bRf2znF+WL20yat7UHw0gRVE
-	 KRDWe5EK9MIP1kmX9Ce1W6GpYG5lliHNYnnpzo/VOsDvi9W1JR/QRbfpZ+lytDmAk6ZZG
-	 zQFj54Wm7JEPrb1M67uKtGWjRx1bITgiGUzRXQ1sDAV9eDsyJxDuvOFMCbKg+eL2oiCCI
-	 AN1uTqg2SJbjuzLF3IiJeMbGYbFq/algGJTGgUYtsWOBJeE5kSS3NR06DUIkuNZdOtg==
+	t=1798013562;
+	b=gJsM6OV5UWK7veShlGL3CmPU9xrDWwo05Ay221sFwoEM5a+ba7b7WD+3HgwJjP0QT8BJ
+	 NR0grV1Zx6CJQs3u+ov/DMNCXtLnPaJv21HujUPwu99fsxHm+LchPSqxIcaq3MQPfx/sT
+	 SLuJfFbiXEF93VQWW95+qvDTT1MGSoASC9cV4rnWYlCgTJcUiuFOM727pLWjijep4H4Tt
+	 vir1IuxNotK7qCcyKOndTdlDk7OnVAq1DqkCbMxikJLs2ABFFS7er2W8aNjW40/tf2Csi
+	 Iw1mAiiVDLpjbPanJ8i57AG32hDjVqipZLT2CwBc/DU5ikLpmh6lMKyfbZqsuOhL9RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013562;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=y8EZeR0/Xi87MLHjcb4MPvOJK4hxLkUM9ojvVnxL1HA=;
-	b=FEXfNbW5exrA8xLq5ESp2+9s1z7u78tRj9Y5usCICVwseQPB/tjMyX/JzJ/qFP+YjYqS
-	 Gtn3q7YxtgJaDsu04HgQXXzymUEFLMeWIvV+dmty+fdIwHm9OXY7ev40ISI2g3W5OvYFC
-	 OL5xOFLn+th1risX5aCoO5IREmaqt2xPvCWaPh7mBXK/lqSTVazkLcwtrVQX4buaz6sEZ
-	 EUVGopEhnIX3sbu99D2sj9xr7E3m9EVNboPu3NjHcbAgM6DC8LbO4xV33Uxsuwyoi2sb3
-	 tZMsAm3Cu2QUf+qaSMWJm1+dijkNBzxT2Tw+Z1EBWFi0DXsa/9mNZFYy/59SRqZF8IQ==
+	bh=1NzsoZDO2aUD04j7JLIY48n6G3xAMAJJ7nUFsCrcRrE=;
+	b=rLlFZUMBqnUSAmR+9BFJTDIHQa+HFDZL9+Si3zSN0l2dNY1SGyV8PpwVIzICJCzPMW+M
+	 2xgtHAuHK9H+Dxo10aM+YoQEqL2zbu9K7hf81FJhuXKa8JSFYReol12x7SQv15oqB+9LW
+	 2C4rodk5HcU5W/MqiVyjRJH9aGXoul6SOxUs4mLbcyQHT5LfN61HmPBUzKvWJ0EmqqnZ+
+	 NdVtsZZDEIPgUMEa6jzx71olc3lnnTQ/xlI+8NaZpiknjpd4Lv7V3oT3KkSC5RqtuO2Yn
+	 w1erypiSP4fmYpG4+JXCdnDaryq2rm0/pmCwF3LKILeHa1F4au0QkZMafOdbD/njiMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhwmN7Ja;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvjiwB8c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00173606A31A;
-	Wed, 23 Dec 2026 08:09:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BCF606A31A;
+	Wed, 23 Dec 2026 08:12:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhwmN7Ja
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F5471F000D9;
-	Wed, 23 Dec 2026 08:09:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvjiwB8c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13DCA1F000D9;
+	Wed, 23 Dec 2026 08:12:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798013352;
-	bh=y8EZeR0/Xi87MLHjcb4MPvOJK4hxLkUM9ojvVnxL1HA=;
+	s=k20260515; t=1798013562;
+	bh=1NzsoZDO2aUD04j7JLIY48n6G3xAMAJJ7nUFsCrcRrE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fhwmN7JaKeRB3adXpCTNNpDRO+Hyk4UgRX+RwoSSiasxsuVlUsMUbW3P40d+ol0KP
-	 6cLCVTuDI/fShNLzKMccpsK1nMSBFPp1CrArvTVzXxmV/0kXXVQ+rtSeh/ZqxP4B6D
-	 ZHrE7fPUBfMykmM8Z4fb4MPB8Bsd1eGD2QS6WRVs4eo7jA70mZ7NkcIvTcodXspQcN
-	 n8029q5DNyIGSOOSbq0OzOKszUTbaJC4tIfE4MKACxaS7OZYVfJz7iRF8NXfgvdsfa
-	 wfZuwKtkUMNPPD55pBhSs8BFHqYnSmHeUVln/OtDeazmlgPnlF1tBmhKQQEmOa+cwN
-	 opifjGLJIfoFA==
-Message-ID: <a27220a4-3f80-4fa7-a3da-cbdbaec62390@kernel.org>
-Date: Wed, 23 Dec 2026 09:09:03 +0100
+	b=dvjiwB8cEizRw+C5Qzq7EywuzJKTXfmFzRKKRW3b299Rx5egy9ykOYxLUZtVdI85E
+	 Gz8ox4tALjYWTtX610kTsCPlN9yM32io0G2/duLAh1XwTkIr4VC8mBmBrUEiIsYkR4
+	 uzWs3u3SAkIiww5+gjRxypPVQAgMzTqau5D85R8Z9U7Yw3WCs6ZEpvGXF8SJMnplPp
+	 L04T7gd88lRAUYVSDLSp5k3STTz3Bosjmc5sLiIcoENQanHP8jmt9AtcARbhf9/Ae7
+	 rEW+QtHXwb8rmfDwlEJNeSmHtlI3zttUMYNBURA5spnAE/49QB5klxZvXoehCVx9nP
+	 Uh8ex/6Wfepmg==
+Message-ID: <69555042-1d0c-42eb-8fbb-e3b74b44d06d@kernel.org>
+Date: Wed, 23 Dec 2026 09:12:36 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,24 +52,20 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/6] dt-bindings: timer: Add T-HEAD C900 ACLINT supervisor
- timer compare registers
-To: Icenowy Zheng <uwu@icenowy.me>, Han Gao <gaohan@iscas.ac.cn>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>,
- Inochi Amaoto <inochiama@gmail.com>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Alexandre Ghiti <alex@ghiti.fr>, Arnd Bergmann <arnd@arndb.de>,
- Guo Ren <guoren@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Chen Wang <unicorn_wang@outlook.com>, Inochi Amaoto <inochiama@outlook.com>,
- devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
- sophgo@lists.linux.dev, linux-kernel@vger.kernel.org, Yao Zi <me@ziyao.cc>,
- Han Gao <rabenda.cn@gmail.com>
-References: <20261214-b4-sg2042-stimer-v1-0-1b6fd4be939c@iscas.ac.cn>
- <20261214-b4-sg2042-stimer-v1-2-1b6fd4be939c@iscas.ac.cn>
- <20261222-rational-cassowary-of-influence-f0dd19@quoll>
- <d5ba734eeec44dc46f403f38f265f18f0009fb91.camel@icenowy.me>
+Subject: Re: [PATCH v4 2/4] dt-bindings: mfd: add Metanoia MT2824 CFG system
+ controller
+To: =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jun Chang <jun.chang@metanoia-comm.com>,
+ Lee Jones <lee@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ =?UTF-8?B?UmFuZG9scGggU2hlbmctS2FpIExpbijmnpfogZblh7Ep?=
+ <randolph@andestech.com>, linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+References: <20261218-mt2824-clk-v4-0-e0b6d7f79c2f@bootlin.com>
+ <20261218-mt2824-clk-v4-2-e0b6d7f79c2f@bootlin.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -115,50 +111,24 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <d5ba734eeec44dc46f403f38f265f18f0009fb91.camel@icenowy.me>
+In-Reply-To: <20261218-mt2824-clk-v4-2-e0b6d7f79c2f@bootlin.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 22/12/2026 11:17, Icenowy Zheng wrote:
-> 在 2026-12-22二的 11:08 +0100，Krzysztof Kozlowski写道：
->> On Mon, Dec 14, 2026 at 05:58:59PM +0800, Han Gao wrote:
->>> +  reg:
->>> +    items:
->>> +      - description: Supervisor timer compare registers, one 64-bit
->>> +          register for each hart
->>> +
->>> +  interrupts-extended:
->>
->> interrupts instead
->>
->>> +    description:
->>> +      Entry N is the supervisor timer interrupt of the hart whose compare
->>> +      register is at offset N * 8.
->>> +    minItems: 1
->>> +    maxItems: 4095
->>
->> Why is this flexible?
-> 
-> Answer to both questions:
-> 
-> This interrupts-extended array points to multiple harts (roughly equals to
-> "CPU threads").
-> 
-> So the entry number depends on how many harts are really configured, and
-> because each hart has a integrated CSR-based interrupt dispatcher (modelled
-> in interrupt-controller/riscv,cpu-intc.yaml), each entry would point to a
-> different controller (unless if this is really a single hart
-> configuration).
-
-So where in the schema did you encode different interrupt controller?
-
-> 
-> This binding is nearly equal to timer/thead,c900-aclint-mtimer.yaml ,
-> except that it's for another privilege level (thus dispatching to different
-> CPU INTC IDs).
-Well, your DTS has the same number of items for every device, I think,
-so I do not understand that explanation of variable number of harts
-configured.
+On 18/12/2026 10:47, Benoît Monin wrote:
+> +
+> +description:
+> +  The MT2824 CFG block is a shared system controller, containing system
+> +  configuration, clock gates and pin mux registers. The clock gate
+> +  provider consumes the platform clock dividers and exposes one gate
+> +  clock per peripheral.
+> +
+> +properties:
+> +  compatible:
+> +    items:
+> +      - const: metanoia,mt2824-cfg
+You need to be clear in commit msg that you have dependency and this
+CANNOT be merged before vendor prefix reaches next.
 
 Best regards,
 Krzysztof
