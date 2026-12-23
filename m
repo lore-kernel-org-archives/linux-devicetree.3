@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798063641;
-	b=JFIx8ocsqiAaASjlwuIXtbshtOLNgyHhqI/DYrCyMO6daDLkud79Olwv2eiomVkU4d1s
-	 t1wf0Mszp8r19dgSAhkg5HhEYNP6mPOvXkRBN9LmYDbolocLA9vbHXbvUDKC9ES9EMlwX
-	 UpASjPyK8viWp0eBmpAv/abi6wnTcxJxLlkqyhnaq335dleDMfJJK03Yk5b4nyQE1F4/U
-	 ioxwYgy6/vj1LoqGyzIssQGl47ggwKNzRdL74nW2WkMwUiXTDf8iIabVF44W3biLEXz/D
-	 dqD5dvwfpHIfjC5sBljmo7tV9PSNM3qjrl+pXDNQJ5WpZWZ5Gx4YFPT1oGrPhnzavtg==
+	b=1wbXXSxeVIp9gem7EYNClUDHjTZNaUHx0qMwORpiRDMkhHB13rYMXZ67xzAdh2BvYpAy
+	 XDkN8iK9Tc1uc7thGJofiIw3b9VoU18NTKf9EfcI5sTSRaqkW0mFrKnKAp6mLLsRtQ5yE
+	 3JcZknmKTJYXcNC0XQet9nDTVinznPy2R5TLkF7HXG/hzJXsmDvEGRuV7isyBzhouhkF4
+	 DFgBxytoFl5cPnQY96DQNoYm8eUvsZccjJXqQqHZ/9Nh0XXHA9nKKtzJBpH0kzMgVeMtL
+	 cIOY3KntqLeA5XBvv+fHg45BKFywbJfqAHilaD2QmcfnxG4TctqPJUJN5hbTjg4xNMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798063641;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ohya+o5+rcxmXLYNRvZ3zSY0hWC1eqEEn3PXfCkqVbM=;
-	b=M8c2ni3/bR6xyPsRsCfrXmhNphLPK4kqji4+5PO5pX9ZTiMnA0o2Q4qqoCvO91I79/Oy
-	 8RzipK8gcYisxRUnIBKHpCwAUPKccNMrJb81sWHUH4yzl4KpsWNvq2wDWt84X0mHxWuUX
-	 pzvlrXsT4jjluuD0+ynw7oKkZQHvsjDzIzE8f37A7uTu6NU0GxmemrvUi/JfeXPrGNetS
-	 J4ORwPbYZwENuCO5s2Jv1D04CGev8pzaWCW6A7GFgGX2R29wVcNt7P+qIIMWmkJJd3/Hq
-	 oqZbRfD+z1+DuL88b65MTviRcuA+aLO9UMjSYUTjWd+zc7Eu0E5SvaDRiRZwOp83stw==
+	bh=tHAs+cegKQZFtUNijNeYjOGmYGp8mrCUfXb9p1HLEMQ=;
+	b=MVh+SPkEoZIQh6vapBTxYMKmi2fQkLuQpdMw0V3JJ/IvV5T0WVjb/ZNbY11f76BkObdk
+	 iKkze3+5JucnRvoBOFx0Ym88jRAzfxFcMN0rSIhjNRw24zRYTrJPiWShLRbm648f+180Q
+	 2+0rC+v9YLZGOtmndSVOrRSxGgHmhCQLhpTES9HsPjcuiRi5I6oriu+Txu0dz8wG6qmw5
+	 ZX1SsoJhP2ntzNrq0rhpY0VboqY0yhpbLWJTYssfxSb0aA9ASnKh644mJkxyUhzsMqH6w
+	 6AWZMSnAWgOyvCPqXba2owWTtAqhb89MIIELXGyCzf4csP6fBX0cycaRLsei0DQmr3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tajgsDY1;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R9goLAUI;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B22606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC81606A31A
 	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 22:07:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05B22606A682
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DC81606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tajgsDY1
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f06b3122d6so1636884f8f.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R9goLAUI
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ecce8cff9aso1613235f8f.1
         for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 14:07:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798063639; x=1798668439; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ohya+o5+rcxmXLYNRvZ3zSY0hWC1eqEEn3PXfCkqVbM=;
-        b=tajgsDY1xedgG7SAGR4JkqKXZiALHFzYle74YeRu/QYnty3Vl1TcJCiyY0ll/gbfnD
-         ZVWpJxviiTa5GOSoBl72hPvolzj45FfNK6fdg6TNkWePT5bGrlH6MoV2K6JrAXoG8md5
-         3l5KRkR0OcrMsFZ5gEefBgglKGPSPrKgwQvhQxEyd4UIrU+vtz1p+Bbyh+ji2/PV1MlP
-         AjVsAiZ/+Fy2tpO3yp7MmD1E0ASLXSO3viHlQp0GOTgUYOvIC7oMdX7kDYVkJoxYhiFF
-         HI081yYBOJdTrMLBjyIuKQEwPTdzrNtJBgTURSbvRUBfAgdGAfPVR5B0AXW+AFRqZkJs
-         5gxQ==
+        bh=tHAs+cegKQZFtUNijNeYjOGmYGp8mrCUfXb9p1HLEMQ=;
+        b=R9goLAUIiSmKSXbY7uXGdf2cwOBpeISXGppY/v3+wcAzW5VCPjMLui3alklMy1yPzU
+         acoOn9UFVI4iJgWYbm+LCEx1KjsGTHpt45X8ODPOOvkHiwyeVKjesvN7T8z+2Oe8v+75
+         V/KWNJ0onwT9hXFN9+a4F3rSwDmPRp3ePoATXFaxl3D6MDgeL3ngmIqYCdmJDt0ZSLCQ
+         tkSS4THdQL6MmcphvWrBj7BHw/zyiZYNLaiWm85FUcbrTGjM039FnFyO9LKeIab62ecO
+         YNlc6qomKMH2ozNFCD5+GprOhSOjh2PZ5fMPFsvyurgDsEf7EuEqtcn9KwXPGgCrm94/
+         FDqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798063639; x=1798668439;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ohya+o5+rcxmXLYNRvZ3zSY0hWC1eqEEn3PXfCkqVbM=;
-        b=u7ZBjqo84XVNTNJiHPy6tZMFcfZrYGdzjNX9ExdxAOmv4jjc9Ip9DkbKxqXKLx0Keq
-         Tq4FQ8dBEnvBu8lmPd/RR3bbQPtChjde2etZDTU53HLle2WemjHSpjfcgGYZjC3NSNAk
-         rdLrfnDi1P68JoWDpAvJwjqosSaZ0CFmMO7hfwGni165ICwCGzfZ7crMkvhkZamAJtlt
-         1V39io5rS0CU70w1YXTu+o+JXFIYHPnml8YOrXvR00Fukle4Dy1A8kMxU7YuJ21VpszV
-         tiw1JY0WUwvBqtK4DKBwEV3pwmMby/3Rb6oLH5ThQGSmtEDcnh2lYfS6MKcOPgm0qZFG
-         fiBw==
-X-Forwarded-Encrypted: i=1; AL+hErF7qPjBzDxPfG9pCkfKalBXICiMqCue/ilKKLw7xETUS8gqAnxjbWSbFeKr8d3+YrBqbTMQPxgFdKKz@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6Jh0hkS4Ua7F03mSqyctpg7IJ1aArH8GQ69ogcmYG2r7clgku
-	NzMJL4rvMK+vc8lIu0uXnZhSfiDoa6tCC74f6bgEafrM1v1h79sk3+6Z
-X-Gm-Gg: AZFdTZf+ZYB0S6unZhWnFk+KX3FwT04IESjialwmB7WeKjOLXoF+5uzfZmL3vWMXCbS
-	hmpK0HCn03ASQL3T1U8n2XMiSxjxvMd8GYO+lAymwO53aciFZ4U7QBFAsElyqZuSqb48ouyN29J
-	s8l/pPAeWlfs7OOKnVmnZfC3sJnf5GX5g+JnOwi18PvOHadJtwO3lzkRC1fl1Cs5/f8+NLO7dly
-	g3Jlfl9ldXpZGj4nxmnGxqRukNDfauwWwPeepU+kPny7K1k7cP3nYtyGb1KzsfX3HJOIyQXvuWM
-	8QQLWTOF54/8h+u5KEpp+JXU2CzohevTXCxC/l21j3FPFZwe59CfRyyp3IsHHP/q41dLdHRrrEW
-	opMAU09tfrciJ+xvS4/ThSFh0fxVEUQ4sl/QVfXOje7GBJ1lzfWrWbJlzYVFK59syJLs5Euq2NS
-	XrjY5n0Vs4o53gzjOx4Kw8CZOx1ZfPGpgNSFfHZuBTLigC79kGgYERynVxDyF9LApil3Kagenkc
-	f4a7MdZWK2kmMFcXPeiy52hKN30WLeYAGv83Wo2gWEMheaoqYLuCz9LTj+XN6C/gkJ2BqSFbNHR
-	PA3qCdJVNeb9PGkZtNeErtc+guow91yBjWt8B0P17/2d0JQ2repX+EYMi19oua2Z+PUJNCr4oyA
-	/Nly0U39J/rZBA6ysh9hA5rZiq+JQIcTBLftm3X/AwXbfg8+Opn0XQBXBWK+HdxdH2tLUzO2tSf
-	pDxP22z24g4yM9liA/l6iWBAd+nXNEmbM=
-X-Received: by 2002:a5d:5f51:0:b0:4b3:e5d7:215a with SMTP id ffacd0b85a97d-4f00dbfd874mr12061825f8f.24.1798063639150;
-        Wed, 23 Dec 2026 14:07:19 -0800 (PST)
+        bh=tHAs+cegKQZFtUNijNeYjOGmYGp8mrCUfXb9p1HLEMQ=;
+        b=cmxJCJug+RPbyPrXy+Evg/8lmLneY+7GbNJLROlz3aOBx1fXDjhjloHYQN07qR3rda
+         0F+Rlk8fWevSArSUkRLvP8oQWYrzHN/BouHHM0tE67cy6rsgNanFUK512MIWkFlkAsEk
+         ndXoITwzc39YXNoWc/ehh65fMzoszrl3whDbnP6dZ1Uf2quoQqclFIZym121BOVVfH8D
+         WeDQeCbL3KQSTaZSj6gconwP4BV0DCc2AGcvHyBPTyjOTD8HFn/VYpK7Bs80cosaNdJR
+         iSWlAmiKEWxiQx9zYi8kcrzTZYXlDid2vnEk0r0f3opXvNvSYxkL3L2E50GEgQ/5npE5
+         r/fg==
+X-Forwarded-Encrypted: i=1; AL+hErEeleGEfRxftjRI7UraVdSLeuOlplOAuAGbvoZc9xlkLhk5IeOt/VAwf2/U7uobcJCmNvYwNk/2QToS@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdMqIWAjyWaQNZh6nFNAx7Madh3hPg8BGO7BdqbZjr4Nzpp+Uq
+	K+6dhJJRt6OxICKRxcxvLOUpqZFi5AOJLbEVlKfXxrjJPnNPJtOyxO7+
+X-Gm-Gg: AZFdTZdJmHxkK6CPbTv1lshPWxpMmyiWgmKKj4Ukhh+h8zcFOCl1noPlGHyIBO/T4fG
+	u+0My6TKeGDHM1x/ODjX+WCtACNP/7xwm9s/LOQq2+MDxTeTOhMLIDcrEEotg1D2IpdU2Su6OT1
+	bQAaTCWctxMV8XK20VWKkOHXmeP2NaaGj6liKe7C945qVNgVy+Ecs2wp+pH2CegBlexkbAFg6Op
+	sAW/a/nTuvrrtDgcl1zHsOjfwFxmTHkDVAscluN4T1otHdIE42PyrKm8SInFwdppTxI6HVvF+sI
+	rfkB2a1eJeXpwI8AsvAocQfzXpMEoFKJQdG24BmZIA+5YhUg43jwxYgWQ7ypxCfUmeEALIuABrx
+	FwD4l5ghyCPiQ0jwe9hMkKjLvRNNt3vA7PnM4GKnLStW3xKNxkLbHhwEra4UwxP9OtBCt33/MA4
+	27zjfXL1lQHBmwCMGkkrgi6PzQKUIKOQaiS/0X1lY4KJPMljWojpt4dB0fd/hZFrXbijmFT+EzP
+	5xEFvlGfWe3GWN0BzjJwyeTm1Un60px2BdYZToeHxhLUmhrSd6QkdTvGycylYE3BEWUfCVqF1mM
+	IDGYQBTYosi023VU5PiNg5pu7jYX4s0bLBJW9MVRFHcjMS6IIXwIwrFrKVATMgNKaKXNTgw9aF9
+	cLbo1WecTvQOQhvchv3jP/xsDb5NNmFP+F5gCSg4Y5QtbnGkFL22hangc25X3AYgrgelR5mzbXt
+	Yhstti99o18WRR76BsdaEw4tco7c8Kug==
+X-Received: by 2002:a05:6000:2f89:b0:4ef:e174:88e2 with SMTP id ffacd0b85a97d-4f00dee9eb6mr12626225f8f.23.1798063638572;
+        Wed, 23 Dec 2026 14:07:18 -0800 (PST)
 Received: from iku.example.org ([2a00:23c8:254f:fd01:1eaa:9091:77c5:f9bb])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635cfsm6743205f8f.29.2026.12.23.14.07.18
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635cfsm6743205f8f.29.2026.12.23.14.07.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 23 Dec 2026 14:07:18 -0800 (PST)
 From: Prabhakar <prabhakar.csengg@gmail.com>
@@ -94,9 +94,9 @@ Cc: linux-renesas-soc@vger.kernel.org,
 	Biju Das <biju.das.jz@bp.renesas.com>,
 	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
 	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: [PATCH 2/7] arm64: dts: renesas: rzt2h-n2h-evk: Separate ETHSS mode 6 setup
-Date: Wed, 23 Dec 2026 22:07:04 +0000
-Message-ID: <20261223220709.169970-3-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: [PATCH 1/7] arm64: dts: renesas: rzt2h-n2h-evk: Share GMAC1/GMAC2 pin groups
+Date: Wed, 23 Dec 2026 22:07:03 +0000
+Message-ID: <20261223220709.169970-2-prabhakar.mahadev-lad.rj@bp.renesas.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261223220709.169970-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
 References: <20261223220709.169970-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
@@ -113,243 +113,440 @@ Content-Transfer-Encoding: 8bit
 
 From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-The RZ/T2H and RZ/N2H EVKs use ETHSS mode 6 by default. Supporting
-other modes through overlays requires a base device tree without the
-mode 6 Ethernet configuration.
+The GMAC1 (ETH3) and GMAC2 (ETH2) pin groups of the RZ/T2H and RZ/N2H
+EVKs differ only in the PHY interrupt pins.
 
-Move the shared mode 6 settings into a separate DTSI and include it
-unconditionally from both board DTS files. Leave the board-specific
-PHY settings and default configuration unchanged.
+Move the groups into the common EVK include and let the board DTS
+files select the PHY interrupt pins. This also allows the ETHSS mode
+overlays to reuse the groups.
+
+Split GMAC2's MDC and MDIO pins into a separate group so that the
+Ethernet switch can reuse the remaining ETH2 pins.
+
+No functional change.
 
 Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 ---
- .../dts/renesas/r9a09g077m44-rzt2h-evk.dts    |  2 +
- .../dts/renesas/r9a09g087m44-rzn2h-evk.dts    |  2 +
- .../dts/renesas/rzt2h-n2h-evk-common.dtsi     | 70 ---------------
- .../renesas/rzt2h-n2h-evk-ethss-mode6.dtsi    | 85 +++++++++++++++++++
- 4 files changed, 89 insertions(+), 70 deletions(-)
- create mode 100644 arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi
+ .../dts/renesas/r9a09g077m44-rzt2h-evk.dts    | 115 +---------------
+ .../dts/renesas/r9a09g087m44-rzn2h-evk.dts    | 116 +---------------
+ .../dts/renesas/rzt2h-n2h-evk-common.dtsi     | 130 +++++++++++++++++-
+ 3 files changed, 137 insertions(+), 224 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/renesas/r9a09g077m44-rzt2h-evk.dts b/arch/arm64/boot/dts/renesas/r9a09g077m44-rzt2h-evk.dts
-index 84b9d535d6fb..403a799410b1 100644
+index d21367cef534..84b9d535d6fb 100644
 --- a/arch/arm64/boot/dts/renesas/r9a09g077m44-rzt2h-evk.dts
 +++ b/arch/arm64/boot/dts/renesas/r9a09g077m44-rzt2h-evk.dts
-@@ -63,6 +63,8 @@
- #define GMAC1_PHY_IRQ_PIN	RZT2H_PORT_PINMUX(27, 2, 0x0)	/* IRQ3 */
- #define GMAC2_PHY_IRQ_PIN	RZT2H_PORT_PINMUX(31, 1, 0x0)	/* IRQ13 */
+@@ -59,6 +59,10 @@
+  */
+ #define USB_OTG		0
  
-+#include "rzt2h-n2h-evk-ethss-mode6.dtsi"
++/* PHY interrupt pins of the GMAC1 (ETH3) and GMAC2 (ETH2) ports */
++#define GMAC1_PHY_IRQ_PIN	RZT2H_PORT_PINMUX(27, 2, 0x0)	/* IRQ3 */
++#define GMAC2_PHY_IRQ_PIN	RZT2H_PORT_PINMUX(31, 1, 0x0)	/* IRQ13 */
 +
  #include "rzt2h-n2h-evk-common.dtsi"
  
  / {
+@@ -253,117 +257,6 @@ can0_pins: can0-pins {
+ 			 <RZT2H_PORT_PINMUX(24, 4, 0x19)>; /* CANTX0 */
+ 	};
+ 
+-	/*
+-	 * GMAC1 Pin Configuration:
+-	 *
+-	 * SW2[8] ON - use pins P33_2-P33_7 and P34_0-P34_5 for Ethernet port 3
+-	 */
+-	gmac1_pins: gmac1-group {
+-		irq-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(27, 2, 0x0)>; /* IRQ3 */
+-			drive-strength-microamp = <5000>;
+-			slew-rate = <0>;
+-			input-schmitt-disable;
+-		};
+-
+-		md-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(26, 1, 0x10)>, /* GMAC1_MDC */
+-				 <RZT2H_PORT_PINMUX(26, 2, 0x10)>; /* GMAC1_MDIO */
+-			drive-strength-microamp = <5000>;
+-			slew-rate = <0>;
+-			input-schmitt-disable;
+-		};
+-
+-		refclk-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(34, 6, 0x2)>; /* ETH3_REFCLK */
+-			drive-strength-microamp = <5000>;
+-			slew-rate = <1>;
+-		};
+-
+-		rx-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(34, 0, 0xf)>, /* ETH3_RXCLK */
+-				 <RZT2H_PORT_PINMUX(34, 1, 0xf)>, /* ETH3_RXD0 */
+-				 <RZT2H_PORT_PINMUX(34, 2, 0xf)>, /* ETH3_RXD1 */
+-				 <RZT2H_PORT_PINMUX(34, 3, 0xf)>, /* ETH3_RXD2 */
+-				 <RZT2H_PORT_PINMUX(34, 4, 0xf)>, /* ETH3_RXD3 */
+-				 <RZT2H_PORT_PINMUX(34, 5, 0xf)>; /* ETH3_RXDV */
+-			input-schmitt-disable;
+-		};
+-
+-		txclk-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(33, 2, 0xf)>; /* ETH3_TXCLK */
+-			drive-strength-microamp = <11800>;
+-			slew-rate = <1>;
+-			input-schmitt-disable;
+-		};
+-
+-		txd-en-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(33, 3, 0xf)>, /* ETH3_TXD0 */
+-				 <RZT2H_PORT_PINMUX(33, 4, 0xf)>, /* ETH3_TXD1 */
+-				 <RZT2H_PORT_PINMUX(33, 5, 0xf)>, /* ETH3_TXD2 */
+-				 <RZT2H_PORT_PINMUX(33, 6, 0xf)>, /* ETH3_TXD3 */
+-				 <RZT2H_PORT_PINMUX(33, 7, 0xf)>; /* ETH3_TXEN */
+-			drive-strength-microamp = <11800>;
+-			slew-rate = <1>;
+-		};
+-	};
+-
+-	/*
+-	 * GMAC2 Pin Configuration:
+-	 *
+-	 * SW2[6] OFF - connect MDC/MDIO of Ethernet port 2 to GMAC2
+-	 * SW2[7] ON - use pins P29_1-P29_7 and P30_0-P30_4 for Ethernet port 2
+-	 */
+-	gmac2_pins: gmac2-group {
+-		irq-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(31, 1, 0x0)>; /* IRQ13 */
+-			drive-strength-microamp = <5000>;
+-			slew-rate = <0>;
+-			input-schmitt-disable;
+-		};
+-
+-		md-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(30, 5, 0x10)>, /* GMAC2_MDC */
+-				 <RZT2H_PORT_PINMUX(30, 6, 0x10)>; /* GMAC2_MDIO */
+-			drive-strength-microamp = <5000>;
+-			slew-rate = <0>;
+-			input-schmitt-disable;
+-		};
+-
+-		refclk-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(31, 0, 0x2)>; /* ETH2_REFCLK */
+-			drive-strength-microamp = <5000>;
+-			slew-rate = <1>;
+-		};
+-
+-		rx-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(29, 7, 0xf)>, /* ETH2_RXCLK */
+-				 <RZT2H_PORT_PINMUX(30, 0, 0xf)>, /* ETH2_RXD0 */
+-				 <RZT2H_PORT_PINMUX(30, 1, 0xf)>, /* ETH2_RXD1 */
+-				 <RZT2H_PORT_PINMUX(30, 2, 0xf)>, /* ETH2_RXD2 */
+-				 <RZT2H_PORT_PINMUX(30, 3, 0xf)>, /* ETH2_RXD3 */
+-				 <RZT2H_PORT_PINMUX(30, 4, 0xf)>; /* ETH2_RXDV */
+-			input-schmitt-disable;
+-		};
+-
+-		txclk-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(29, 1, 0xf)>; /* ETH2_TXCLK */
+-			drive-strength-microamp = <11800>;
+-			slew-rate = <1>;
+-			input-schmitt-disable;
+-		};
+-
+-		txd-en-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(29, 2, 0xf)>, /* ETH2_TXD0 */
+-				 <RZT2H_PORT_PINMUX(29, 3, 0xf)>, /* ETH2_TXD1 */
+-				 <RZT2H_PORT_PINMUX(29, 4, 0xf)>, /* ETH2_TXD2 */
+-				 <RZT2H_PORT_PINMUX(29, 5, 0xf)>, /* ETH2_TXD3 */
+-				 <RZT2H_PORT_PINMUX(29, 6, 0xf)>; /* ETH2_TXEN */
+-			drive-strength-microamp = <11800>;
+-			slew-rate = <1>;
+-		};
+-	};
+-
+ 	/*
+ 	 * I2C0 Pin Configuration:
+ 	 * ------------------------
 diff --git a/arch/arm64/boot/dts/renesas/r9a09g087m44-rzn2h-evk.dts b/arch/arm64/boot/dts/renesas/r9a09g087m44-rzn2h-evk.dts
-index 6d6cf3457d6b..b5c208f13b8d 100644
+index 9d54e7650957..6d6cf3457d6b 100644
 --- a/arch/arm64/boot/dts/renesas/r9a09g087m44-rzn2h-evk.dts
 +++ b/arch/arm64/boot/dts/renesas/r9a09g087m44-rzn2h-evk.dts
-@@ -78,6 +78,8 @@
- #define GMAC1_PHY_IRQ_PIN	RZT2H_PORT_PINMUX(17, 3, 0x0)	/* IRQ15 */
- #define GMAC2_PHY_IRQ_PIN	RZT2H_PORT_PINMUX(13, 7, 0x0)	/* IRQ14 */
+@@ -74,6 +74,10 @@
+  */
+ #define USB_OTG		0
  
-+#include "rzt2h-n2h-evk-ethss-mode6.dtsi"
++/* PHY interrupt pins of the GMAC1 (ETH3) and GMAC2 (ETH2) ports */
++#define GMAC1_PHY_IRQ_PIN	RZT2H_PORT_PINMUX(17, 3, 0x0)	/* IRQ15 */
++#define GMAC2_PHY_IRQ_PIN	RZT2H_PORT_PINMUX(13, 7, 0x0)	/* IRQ14 */
 +
  #include "rzt2h-n2h-evk-common.dtsi"
  
  /*
+@@ -340,118 +344,6 @@ can1_pins: can1-pins {
+ 			 <RZT2H_PORT_PINMUX(12, 1, 0x19)>; /* CANTX1 */
+ 	};
+ 
+-	/*
+-	 * GMAC1 Pin Configuration:
+-	 *
+-	 * DSW5[8] ON - use pins P33_2-P33_7 and P34_0-P34_6 for Ethernet port 3
+-	 */
+-	gmac1_pins: gmac1-group {
+-		irq-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(17, 3, 0x0)>; /* IRQ15 */
+-			drive-strength-microamp = <5000>;
+-			slew-rate = <0>;
+-			input-schmitt-disable;
+-		};
+-
+-		md-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(26, 1, 0x10)>, /* GMAC1_MDC */
+-				 <RZT2H_PORT_PINMUX(26, 2, 0x10)>; /* GMAC1_MDIO */
+-			drive-strength-microamp = <5000>;
+-			slew-rate = <0>;
+-			input-schmitt-disable;
+-		};
+-
+-		refclk-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(34, 6, 0x2)>; /* ETH3_REFCLK */
+-			drive-strength-microamp = <5000>;
+-			slew-rate = <1>;
+-		};
+-
+-		rx-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(34, 0, 0xf)>, /* ETH3_RXCLK */
+-				 <RZT2H_PORT_PINMUX(34, 1, 0xf)>, /* ETH3_RXD0 */
+-				 <RZT2H_PORT_PINMUX(34, 2, 0xf)>, /* ETH3_RXD1 */
+-				 <RZT2H_PORT_PINMUX(34, 3, 0xf)>, /* ETH3_RXD2 */
+-				 <RZT2H_PORT_PINMUX(34, 4, 0xf)>, /* ETH3_RXD3 */
+-				 <RZT2H_PORT_PINMUX(34, 5, 0xf)>; /* ETH3_RXDV */
+-			input-schmitt-disable;
+-		};
+-
+-		txclk-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(33, 2, 0xf)>; /* ETH3_TXCLK */
+-			drive-strength-microamp = <11800>;
+-			slew-rate = <1>;
+-			input-schmitt-disable;
+-		};
+-
+-		txd-en-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(33, 3, 0xf)>, /* ETH3_TXD0 */
+-				 <RZT2H_PORT_PINMUX(33, 4, 0xf)>, /* ETH3_TXD1 */
+-				 <RZT2H_PORT_PINMUX(33, 5, 0xf)>, /* ETH3_TXD2 */
+-				 <RZT2H_PORT_PINMUX(33, 6, 0xf)>, /* ETH3_TXD3 */
+-				 <RZT2H_PORT_PINMUX(33, 7, 0xf)>; /* ETH3_TXEN */
+-			drive-strength-microamp = <11800>;
+-			slew-rate = <1>;
+-		};
+-	};
+-
+-	/*
+-	 * GMAC2 Pin Configuration:
+-	 *
+-	 * DSW5[6] OFF - connect MDC/MDIO of Ethernet port 2 to GMAC2
+-	 * DSW5[7] ON - use pins P29_1-P29_7 and P30_0-P30_4 for Ethernet port 2
+-	 * DSW13[7] OFF; DSW13[8] ON - use pin P13_7 for IRQ14
+-	 */
+-	gmac2_pins: gmac2-group {
+-		irq-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(13, 7, 0x0)>; /* IRQ14 */
+-			drive-strength-microamp = <5000>;
+-			slew-rate = <0>;
+-			input-schmitt-disable;
+-		};
+-
+-		md-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(30, 5, 0x10)>, /* GMAC2_MDC */
+-				 <RZT2H_PORT_PINMUX(30, 6, 0x10)>; /* GMAC2_MDIO */
+-			drive-strength-microamp = <5000>;
+-			slew-rate = <0>;
+-			input-schmitt-disable;
+-		};
+-
+-		refclk-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(31, 0, 0x2)>; /* ETH2_REFCLK */
+-			drive-strength-microamp = <5000>;
+-			slew-rate = <1>;
+-		};
+-
+-		rx-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(29, 7, 0xf)>, /* ETH2_RXCLK */
+-				 <RZT2H_PORT_PINMUX(30, 0, 0xf)>, /* ETH2_RXD0 */
+-				 <RZT2H_PORT_PINMUX(30, 1, 0xf)>, /* ETH2_RXD1 */
+-				 <RZT2H_PORT_PINMUX(30, 2, 0xf)>, /* ETH2_RXD2 */
+-				 <RZT2H_PORT_PINMUX(30, 3, 0xf)>, /* ETH2_RXD3 */
+-				 <RZT2H_PORT_PINMUX(30, 4, 0xf)>; /* ETH2_RXDV */
+-			input-schmitt-disable;
+-		};
+-
+-		txclk-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(29, 1, 0xf)>; /* ETH2_TXCLK */
+-			drive-strength-microamp = <11800>;
+-			slew-rate = <1>;
+-			input-schmitt-disable;
+-		};
+-
+-		txd-en-pins {
+-			pinmux = <RZT2H_PORT_PINMUX(29, 2, 0xf)>, /* ETH2_TXD0 */
+-				 <RZT2H_PORT_PINMUX(29, 3, 0xf)>, /* ETH2_TXD1 */
+-				 <RZT2H_PORT_PINMUX(29, 4, 0xf)>, /* ETH2_TXD2 */
+-				 <RZT2H_PORT_PINMUX(29, 5, 0xf)>, /* ETH2_TXD3 */
+-				 <RZT2H_PORT_PINMUX(29, 6, 0xf)>; /* ETH2_TXEN */
+-			drive-strength-microamp = <11800>;
+-			slew-rate = <1>;
+-		};
+-	};
+-
+ 	/*
+ 	 * I2C0 Pin Configuration:
+ 	 * ------------------------
 diff --git a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-common.dtsi b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-common.dtsi
-index ff5e43ac9348..5ecb5ee91dc6 100644
+index 224d133e3a0f..ff5e43ac9348 100644
 --- a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-common.dtsi
 +++ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-common.dtsi
-@@ -8,14 +8,10 @@
- #include <dt-bindings/clock/renesas,r9a09g077-cpg-mssr.h>
- #include <dt-bindings/gpio/gpio.h>
- #include <dt-bindings/leds/common.h>
--#include <dt-bindings/net/mscc-phy-vsc8531.h>
--#include <dt-bindings/net/renesas,r9a09g077-pcs-miic.h>
- #include <dt-bindings/pinctrl/renesas,r9a09g077-pinctrl.h>
- 
- / {
- 	aliases {
--		ethernet3 = &gmac1;
--		ethernet2 = &gmac2;
- 		i2c0 = &i2c0;
- 		i2c1 = &i2c1;
- 		mmc0 = &sdhi0;
-@@ -169,34 +165,10 @@ &ehci {
- 	status = "okay";
+@@ -189,7 +189,7 @@ &gmac1 {
  };
  
--&ethss {
--	status = "okay";
--
--	renesas,miic-switch-portin = <ETHSS_GMAC0_PORT>;
--};
--
- &extal_clk {
- 	clock-frequency = <25000000>;
- };
- 
--&gmac1 {
--	pinctrl-0 = <&gmac1_pins>;
--	pinctrl-names = "default";
--	phy-handle = <&mdio1_phy>;
--	phy-mode = "rgmii-id";
--	pcs-handle = <&mii_conv3>;
--	status = "okay";
--};
--
--&gmac2 {
--	pinctrl-0 = <&gmac2_pins &gmac2_mdio_pins>;
--	pinctrl-names = "default";
--	phy-handle = <&mdio2_phy>;
--	phy-mode = "rgmii-id";
--	pcs-handle = <&mii_conv2>;
--	status = "okay";
--};
--
- &hsusb {
- 	dr_mode = "otg";
- 	status = "okay";
-@@ -210,48 +182,6 @@ eeprom: eeprom@50 {
- 	};
- };
- 
--&mdio1 {
--	mdio1_phy: ethernet-phy@3 {
--		compatible = "ethernet-phy-id0007.0772", "ethernet-phy-ieee802.3-c22";
--		reg = <3>;
--		vsc8531,led-0-mode = <VSC8531_ACTIVITY>;
--		vsc8531,led-1-mode = <VSC8531_LINK_ACTIVITY>;
--		reset-assert-us = <2000>;
--		reset-deassert-us = <15000>;
--	};
--};
--
--&mdio2 {
--	mdio2_phy: ethernet-phy@2 {
--		compatible = "ethernet-phy-id0007.0772", "ethernet-phy-ieee802.3-c22";
--		reg = <2>;
--		vsc8531,led-0-mode = <VSC8531_ACTIVITY>;
--		vsc8531,led-1-mode = <VSC8531_LINK_ACTIVITY>;
--		reset-assert-us = <2000>;
--		reset-deassert-us = <15000>;
--	};
--};
--
--&mii_conv0 {
--	renesas,miic-input = <ETHSS_ETHSW_PORT0>;
--	status = "okay";
--};
--
--&mii_conv1 {
--	renesas,miic-input = <ETHSS_ETHSW_PORT1>;
--	status = "okay";
--};
--
--&mii_conv2 {
--	renesas,miic-input = <ETHSS_GMAC2_PORT>;
--	status = "okay";
--};
--
--&mii_conv3 {
--	renesas,miic-input = <ETHSS_GMAC1_PORT>;
--	status = "okay";
--};
--
- &ohci {
- 	dr_mode = "otg";
- 	status = "okay";
-diff --git a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi
-new file mode 100644
-index 000000000000..3a66b7d95de2
---- /dev/null
-+++ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi
-@@ -0,0 +1,85 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/*
-+ * Ethernet configuration of the RZ/T2H and RZ/N2H EVK boards with ETHSS in
-+ * mode 6 (default): GMAC0 is the CPU port of the Ethernet switch, which
-+ * controls ETH0 and ETH1, GMAC2 controls ETH2 and GMAC1 controls ETH3.
-+ *
-+ * Copyright (C) 2026 Renesas Electronics Corp.
-+ */
-+
-+#include <dt-bindings/net/mscc-phy-vsc8531.h>
-+#include <dt-bindings/net/renesas,r9a09g077-pcs-miic.h>
-+#include <dt-bindings/pinctrl/renesas,r9a09g077-pinctrl.h>
-+
-+/ {
-+	aliases {
-+		ethernet3 = &gmac1;
-+		ethernet2 = &gmac2;
-+	};
-+};
-+
-+&ethss {
-+	status = "okay";
-+
-+	renesas,miic-switch-portin = <ETHSS_GMAC0_PORT>;
-+};
-+
-+&gmac1 {
-+	pinctrl-0 = <&gmac1_pins>;
-+	pinctrl-names = "default";
-+	phy-handle = <&mdio1_phy>;
-+	phy-mode = "rgmii-id";
-+	pcs-handle = <&mii_conv3>;
-+	status = "okay";
-+};
-+
-+&gmac2 {
+ &gmac2 {
+-	pinctrl-0 = <&gmac2_pins>;
 +	pinctrl-0 = <&gmac2_pins &gmac2_mdio_pins>;
-+	pinctrl-names = "default";
-+	phy-handle = <&mdio2_phy>;
-+	phy-mode = "rgmii-id";
-+	pcs-handle = <&mii_conv2>;
-+	status = "okay";
-+};
+ 	pinctrl-names = "default";
+ 	phy-handle = <&mdio2_phy>;
+ 	phy-mode = "rgmii-id";
+@@ -258,6 +258,134 @@ &ohci {
+ };
+ 
+ &pinctrl {
++	/*
++	 * GMAC1 Pin Configuration:
++	 * ------------------------
++	 * Setting                          | RZ/T2H      | RZ/N2H
++	 * ---------------------------------|-------------|--------------
++	 * Use pins P33_2-P33_7 and         | SW2[8]: ON  | DSW5[8]: ON
++	 * P34_0-P34_5 for Ethernet port 3  |             |
++	 * Use pin P34_6 for ETH3_REFCLK    | -           | DSW5[8]: ON
++	 * Supply 1.8V to VCC1833_3         | CN40: 1-2   | JP9: 1-2
++	 */
++	gmac1_pins: gmac1-group {
++		irq-pins {
++			pinmux = <GMAC1_PHY_IRQ_PIN>;
++			drive-strength-microamp = <5000>;
++			slew-rate = <0>;
++			input-schmitt-disable;
++		};
 +
-+&mdio1 {
-+	mdio1_phy: ethernet-phy@3 {
-+		compatible = "ethernet-phy-id0007.0772", "ethernet-phy-ieee802.3-c22";
-+		reg = <3>;
-+		vsc8531,led-0-mode = <VSC8531_ACTIVITY>;
-+		vsc8531,led-1-mode = <VSC8531_LINK_ACTIVITY>;
-+		reset-assert-us = <2000>;
-+		reset-deassert-us = <15000>;
++		md-pins {
++			pinmux = <RZT2H_PORT_PINMUX(26, 1, 0x10)>, /* GMAC1_MDC */
++				 <RZT2H_PORT_PINMUX(26, 2, 0x10)>; /* GMAC1_MDIO */
++			drive-strength-microamp = <5000>;
++			slew-rate = <0>;
++			input-schmitt-disable;
++		};
++
++		refclk-pins {
++			pinmux = <RZT2H_PORT_PINMUX(34, 6, 0x2)>; /* ETH3_REFCLK */
++			drive-strength-microamp = <5000>;
++			slew-rate = <1>;
++		};
++
++		rx-pins {
++			pinmux = <RZT2H_PORT_PINMUX(34, 0, 0xf)>, /* ETH3_RXCLK */
++				 <RZT2H_PORT_PINMUX(34, 1, 0xf)>, /* ETH3_RXD0 */
++				 <RZT2H_PORT_PINMUX(34, 2, 0xf)>, /* ETH3_RXD1 */
++				 <RZT2H_PORT_PINMUX(34, 3, 0xf)>, /* ETH3_RXD2 */
++				 <RZT2H_PORT_PINMUX(34, 4, 0xf)>, /* ETH3_RXD3 */
++				 <RZT2H_PORT_PINMUX(34, 5, 0xf)>; /* ETH3_RXDV */
++			input-schmitt-disable;
++		};
++
++		txclk-pins {
++			pinmux = <RZT2H_PORT_PINMUX(33, 2, 0xf)>; /* ETH3_TXCLK */
++			drive-strength-microamp = <11800>;
++			slew-rate = <1>;
++			input-schmitt-disable;
++		};
++
++		txd-en-pins {
++			pinmux = <RZT2H_PORT_PINMUX(33, 3, 0xf)>, /* ETH3_TXD0 */
++				 <RZT2H_PORT_PINMUX(33, 4, 0xf)>, /* ETH3_TXD1 */
++				 <RZT2H_PORT_PINMUX(33, 5, 0xf)>, /* ETH3_TXD2 */
++				 <RZT2H_PORT_PINMUX(33, 6, 0xf)>, /* ETH3_TXD3 */
++				 <RZT2H_PORT_PINMUX(33, 7, 0xf)>; /* ETH3_TXEN */
++			drive-strength-microamp = <11800>;
++			slew-rate = <1>;
++		};
 +	};
-+};
 +
-+&mdio2 {
-+	mdio2_phy: ethernet-phy@2 {
-+		compatible = "ethernet-phy-id0007.0772", "ethernet-phy-ieee802.3-c22";
-+		reg = <2>;
-+		vsc8531,led-0-mode = <VSC8531_ACTIVITY>;
-+		vsc8531,led-1-mode = <VSC8531_LINK_ACTIVITY>;
-+		reset-assert-us = <2000>;
-+		reset-deassert-us = <15000>;
++	/*
++	 * GMAC2 Pin Configuration:
++	 * ------------------------
++	 * Setting                          | RZ/T2H      | RZ/N2H
++	 * ---------------------------------|-------------|--------------
++	 * Connect MDC/MDIO of Ethernet     | SW2[6]: OFF | DSW5[6]: OFF
++	 * port 2 to GMAC2                  |             |
++	 * Supply VCC1833_2 to ETH2 MDIO    | CN9: 2-3    | JP35: 2-3
++	 * Use pins P29_1-P29_7 and         | SW2[7]: ON  | DSW5[7]: ON
++	 * P30_0-P30_4 for Ethernet port 2  |             |
++	 * Supply 1.8V to VCC1833_2         | CN39: 1-2   | JP8: 1-2
++	 * Use pin P13_7 for IRQ14          | -           | DSW13[7,8]:
++	 *                                  |             | OFF/ON
++	 * Use pin P17_5 (T2H) or P03_1     | SW6[1,2,3]: | DSW8[1,2]:
++	 * (N2H) for the PHY2 reset         | OFF/ON/OFF  | ON/OFF,
++	 *                                  |             | DSW12[7,8]:
++	 *                                  |             | OFF/ON
++	 */
++	gmac2_pins: gmac2-group {
++		irq-pins {
++			pinmux = <GMAC2_PHY_IRQ_PIN>;
++			drive-strength-microamp = <5000>;
++			slew-rate = <0>;
++			input-schmitt-disable;
++		};
++
++		refclk-pins {
++			pinmux = <RZT2H_PORT_PINMUX(31, 0, 0x2)>; /* ETH2_REFCLK */
++			drive-strength-microamp = <5000>;
++			slew-rate = <1>;
++		};
++
++		rx-pins {
++			pinmux = <RZT2H_PORT_PINMUX(29, 7, 0xf)>, /* ETH2_RXCLK */
++				 <RZT2H_PORT_PINMUX(30, 0, 0xf)>, /* ETH2_RXD0 */
++				 <RZT2H_PORT_PINMUX(30, 1, 0xf)>, /* ETH2_RXD1 */
++				 <RZT2H_PORT_PINMUX(30, 2, 0xf)>, /* ETH2_RXD2 */
++				 <RZT2H_PORT_PINMUX(30, 3, 0xf)>, /* ETH2_RXD3 */
++				 <RZT2H_PORT_PINMUX(30, 4, 0xf)>; /* ETH2_RXDV */
++			input-schmitt-disable;
++		};
++
++		txclk-pins {
++			pinmux = <RZT2H_PORT_PINMUX(29, 1, 0xf)>; /* ETH2_TXCLK */
++			drive-strength-microamp = <11800>;
++			slew-rate = <1>;
++			input-schmitt-disable;
++		};
++
++		txd-en-pins {
++			pinmux = <RZT2H_PORT_PINMUX(29, 2, 0xf)>, /* ETH2_TXD0 */
++				 <RZT2H_PORT_PINMUX(29, 3, 0xf)>, /* ETH2_TXD1 */
++				 <RZT2H_PORT_PINMUX(29, 4, 0xf)>, /* ETH2_TXD2 */
++				 <RZT2H_PORT_PINMUX(29, 5, 0xf)>, /* ETH2_TXD3 */
++				 <RZT2H_PORT_PINMUX(29, 6, 0xf)>; /* ETH2_TXEN */
++			drive-strength-microamp = <11800>;
++			slew-rate = <1>;
++		};
 +	};
-+};
 +
-+&mii_conv0 {
-+	renesas,miic-input = <ETHSS_ETHSW_PORT0>;
-+	status = "okay";
-+};
++	gmac2_mdio_pins: gmac2-mdio-pins {
++		pinmux = <RZT2H_PORT_PINMUX(30, 5, 0x10)>, /* GMAC2_MDC */
++			 <RZT2H_PORT_PINMUX(30, 6, 0x10)>; /* GMAC2_MDIO */
++		drive-strength-microamp = <5000>;
++		slew-rate = <0>;
++		input-schmitt-disable;
++	};
 +
-+&mii_conv1 {
-+	renesas,miic-input = <ETHSS_ETHSW_PORT1>;
-+	status = "okay";
-+};
-+
-+&mii_conv2 {
-+	renesas,miic-input = <ETHSS_GMAC2_PORT>;
-+	status = "okay";
-+};
-+
-+&mii_conv3 {
-+	renesas,miic-input = <ETHSS_GMAC1_PORT>;
-+	status = "okay";
-+};
+ 	/*
+ 	 * SCI0 Pin Configuration:
+ 	 * ------------------------
 -- 
 2.56.1
 
