@@ -1,56 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797990275;
-	b=PEuOrxdebKnwSqp/SF/Yib5oO4JyxUGrnpI6PuyCQl482KOUBdYJWxnJFZPXCotHTR35
-	 G/e7Y0MQfpDb1JxCPtBqSMMAKqvJxSDb9qTOAQxV3ISCu7a7MAtNhSQEwD13bimCBQnLL
-	 D1a6aJ4q/8kOuRaM1uWk2qEnzEQClhZTS4cZcuZp9Ury9NaiRKh9Fz3gtwqKIoLgiev3b
-	 WAAUSogphYIIR7e9uMjVwT9qXwaAQUpbq1zuA7Sg2eqHZmyuc21gTpPSJWnPf4Tr9qnoy
-	 gmiAX0SNA1yu5mjkTP3uT3VGgY9W/a9NvLq1vVH75g4sONp/rUQPcG+8YeTfwWyjY7Q==
+	t=1797990921;
+	b=D6IrFdrJHYQ4sh8pkXidFXJbhkQaq6wi0TMLMLlX6i5S+NMcD+caZdAbXmFYpbGsv87L
+	 uIQOwyH6Hfw62Jp1B4uzmxPBwkfjjRso1gd4LQVv06M7BfDLdYOdXoy1sItY96NLdxVjA
+	 cv+0cHBdXLZYK1mN8mPAW12ESJPGhLwXF7tAwRORbXUHl67ABphpeR3tY6VBU+3yDZ558
+	 Rr4yktuThazNZk+CArUw8xTjpASuTlyxCS6iTW5E+OGGM83Stg3z1mxaUjsUSLTxnGBvt
+	 jOz734ASltxHyvhewpmbBtn6QdUXFIzyOUuATkns01jI/dcU8UWUn1kYdQ74tvuTuGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797990275;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=KhQDBXvVWNySSYLwoUqRXXKJwyyB1cqSnjpFcvDaBsM=;
-	b=xKnkJl5B1+SuXUl+8pQ0nU2Ro4wtjtcanjkOE3Vzle16BErhJ2c0NS6e0VklhHUJm9qC
-	 LkvMlTP6f5iPLILOANR0nMVuRTAyte6moWedNM1bugFV7934VBmUnoILbEcdfGEM3STqw
-	 SHXZwQ7taeYsEtkL3WVPS/lsgkT0AULoJsvO7PRAkbd8LHKzPapplv/2FZPGo5n567VX+
-	 j6vbhImAhWqy02RXV3A65I8stndpYmaQCIrfvWYA1Ksj4CyRWiBaHzIfFlQGODYC6hqQ5
-	 r6lW/5T8QqnTXsX4Au1BoiaEVBjhnI3aXWJ9fXPpm6ZmFV46SOm9HWQ+pWH5z9KlNUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797990921;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1IPvFtSDq4XaeOcAh7YYmbFz+HObNQzu2X06XIVBIjQ=;
+	b=GYoDXxOzFm7gQjJjBy76uE3ivls2/fN3gEzNcYkFtDu5PwnJhYDKWP9HVckuFjFhT/rN
+	 tJxHwI2W76q6UUDDAsXDtT8NKxNrLSEI5kH06k1awGTdks692t9l05HxYJp9CwXwTnE1s
+	 1WrJtYTPq04gQIncnSpzTm/NZ48PsgoSLA15z0MMD1Ax1i6M7vENLbaauRUqVUNEGDTaA
+	 At4I5/ZFH10QZtVWmx64Gug3L+LUDJOYK8xHiHzubKMDyMOPe6dEn6aEHJrOlD2xR/S5a
+	 U0/1GuSwdoy/4RMWO9q+GMDAGCunWdR0MMg+A+cXrqaXz++tpGAhjrzk1ZckWRNuhqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CcmpwYlB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=E5Hav4iB;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1700E606A31A
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 01:44:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE9A606A334
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 01:55:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EE9A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CcmpwYlB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1321F000D9;
-	Wed, 23 Dec 2026 01:44:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797990274;
-	bh=KhQDBXvVWNySSYLwoUqRXXKJwyyB1cqSnjpFcvDaBsM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CcmpwYlBxnm8HkMo+vF8Ea9bL9IUX1aqv9vKPHIAkjpj8eE/32/5a55z5XFUFtgkO
-	 oCQxfmcLMvwj/cwrlFtHOel7VaNlRq8HB+B8cijnWHfgE+ziJc+JKA9Mv1oyLOpzT/
-	 z3fQ29FAjcExZl0WrxOGCuUsmQcwHAXrMhiybgKIMwzGWS9227uPIa9QIgV2319qDS
-	 HL5RJaGxBS9cNmVvcWYZZMq/bBZv+EWfNd1Clmu/AOxXb/tLvlWO5Nw3ZQ9bnC5vTc
-	 X+BUN0iGpPV3xTlochsdD7ckj0tkv4OVpYK4Cfe7Z9n+Ro+hhZmc72CkkfMhsq+N86
-	 hWy+om1ZNdnVw==
-Message-ID: <sashiko-outbox-285238@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] dt-bindings: iio: adc: ad4000: Add ADAQ7980/88
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jonathan Santos" <jonathan.santos@analog.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <35485315d059accb2324e7c8823228c387a9f46a.1797985718.git.Jonathan.Santos@analog.com>
-References: <cover.1797985718.git.Jonathan.Santos@analog.com>
- <35485315d059accb2324e7c8823228c387a9f46a.1797985718.git.Jonathan.Santos@analog.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=E5Hav4iB
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6d0388e5a53so2160836a12.3
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 17:55:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797990915; x=1798595715; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1IPvFtSDq4XaeOcAh7YYmbFz+HObNQzu2X06XIVBIjQ=;
+        b=E5Hav4iBHcjyiPL1W0DvkxwyaETsc2v5vUJPn3l/pzxHY/7/SWHk3q6Dvoe+u58uA6
+         OI737ELqVrrr5S+vMBI9f/u2TyWFIx4TG2QvVIZvcyijXACHoEqRxFTip3XseKRMGYUV
+         ELEM2BpGDb5g0+SNXgp2+gjvpqAlSNong9Ztp1GqYPhTgiSyaurOXh/BFx1/RELKC6Tu
+         mHLMhDsllqtlpXLQt0FskLDS0jO15q/9+LUu4mq6nUbEsmckd7ipLU5bp8qeD9eTsnq/
+         tPXFhY2Rg2djImkrVoDys8EAT0iyF1pJgmsgvmFLk2KJdxLUBSwGk0eJ1pWo00Zk7SdJ
+         lrOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797990915; x=1798595715;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1IPvFtSDq4XaeOcAh7YYmbFz+HObNQzu2X06XIVBIjQ=;
+        b=YCQ9M5MwjxvYZuiNrNhGhNFGGO3aqw94uGiVrUB2uf+gJXADoJsYDBbhnNnsJ3QQbH
+         oD2bQmqyR5H+fa6yL9WIxEbTV2Funm2WAD0C7I9+m4jikqhOl4ETxls1bPrgJ7WKrPx/
+         fNytFBBn8L9w0jrouEXzjJnLDPRi6+vVp9Z2qtPAuaf4xRti/tOKskkphyY03n8W1AxK
+         wCtjJdvSBn7U08qtRgI1zWELBDax3r0qtr52gi+Zdwig7Yk89VLZ62yj/nkzkhqGkSfD
+         c5o8vQ2Kmhj944QL32rOaN6kkby6VX4MNKz1eChXOjtnZLru5Uipb9BUouI/Sp9XEzsb
+         z6KQ==
+X-Forwarded-Encrypted: i=1; AL+hErHGmBmDu8gB4eK4K2dIPQK4NNruGF9GJpDib0/Krfpn9bwXCnAfxDuYBIYNgKI7w4J+RrHkyC6KN9BD@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4K2U8FaRhs9kEHneZ2waHLipJzHdt+Dw/JcY2ZTaAWaCLw2XZ
+	U31Vaq3FPbuiAGuOq4WwAlu+0JCIQrovCX1vqY/llGQpK/+VLCkfajmdCHNbA25HgA==
+X-Gm-Gg: AZFdTZc7NKYXjbsoytxWV7f3wUFwoqk6WrXbplfNDyXdZfTNN0V5a7B4FBdH41LOwRY
+	bMCsm/plq3FTvQq3rx1QMWu1YKazTYv7NROv8Ti4O3KsIheXm7CFEV+saqipap/y4vJsFaAGMK5
+	VbcILMIch81gHk/1r0EKofP4FkfejsJvOMyH5CecpA2xWpqDkDSZlDZpBJmLLa2m3A/o/OG7gXX
+	qfmTiMo6+pqBYN9ukHCvlOBObo7UuOs5Vu/PUUo869ad4YcZjCEz/c6Y/ZMKyULk93p63c+/6RU
+	VmiFMFEi8WAkQjmgP6QMIz3KuCumbiauyTDvD55GK94YtUNL7Bhe7AEZEdsfkrUliJohOUfmJk+
+	tYKZaokmDI2URccXqUGvJTQffowLIdZmdRgKFsV31DzK8CzovXzK53RXqRfswSDnbAa6ZrDS4H8
+	gryRzK4ZtH5FxwhiJiqnKA4iNbkS/BsfhguQPL51cT+ycUleJRikcJVwAsz5U6xS/dsQsXsftB/
+	UYeRKDxP+OyCnks2Gl+X2jMplq2sRsxXYmsErBB3UKIQ8onMuOO+XDXRneLM9L8fLf93Saxzq5C
+	z+7hcjZMWtDguEbql/vu+emoLs8hhaor+wColbwdzx4F+zOwo97bHtZ9hGvk6UA6WrXbXGqWohJ
+	Y+jbuGXalKmqIwRlAwPuFecj/WB1gVbZ6RClLemRG1BNkFzu4Y4mTvNH7iGYIzUUAilW6AByYQx
+	c8D+tadwH7G06pJ3ThJXbR8a/eaIPNzKgrvLLDUynxPHi5heXHekOTCwxborW0Bv6Fy91YdF02Y
+	+c/WIwi98f+VATtPLpQBDzJxV7LmOE/Br7ojmNi1JuiYltrDbLoQaYNreNWVqVfz/ByaZ4LQCrE
+	qtOAIwCvynzoRPJnmGx+NIsrVOVublBZyD4qMBUhlAX4jP5OcnhOhQg=
+X-Received: by 2002:a05:6402:2422:b0:6c5:a534:9ed3 with SMTP id 4fb4d7f45d1cf-6d2ff301f01mr2544620a12.20.1797990914566;
+        Tue, 22 Dec 2026 17:55:14 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d1b2e7dc0asm1712849a12.27.2026.12.22.17.55.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 17:55:13 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: andersson@kernel.org,
+	mathieu.poirier@linaro.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	mr.nuke.me@gmail.com,
+	linux-remoteproc@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] dt-bindings: remoteproc: qcom,ipq8074-wcss-pil: convert to DT schema
+Date: Wed, 23 Dec 2026 02:55:11 +0100
+Message-ID: <20261223015511.2732928-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261223010715.2061076-1-julius@bairaktaris.de>
+References: <20261223010715.2061076-1-julius@bairaktaris.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,69 +109,17 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 01:44:34 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: iio: adc: ad4000: unsafe adi,ad7983 fallback for
-  ADAQ7980/88
-- [Medium] dt-bindings: iio: adc: ad4000: missing ADAQ7980/88 uModule
-  power supplies
---
+On Wed, 23 Dec 2026 02:07:15 +0100, Julius Bairaktaris wrote:
+> +  reg:
+> +    maxItems: 2
 
-commit db3d8d8f00ef4836fee072cf446219160b697daa
-Author: Jonathan Santos <Jonathan.Santos@analog.com>
+Please skip this version. Sashiko is right that it rejects valid QCS404
+nodes: the driver uses "rmb" and wcss_aon_reset only on IPQ8074. v4
+describes registers and resets per SoC, requires interrupts instead of
+interrupts-extended, rejects cx-supply on IPQ8074, corrects the TCSR
+description, puts the clocks before the interrupts and adds an example.
 
-dt-bindings: iio: adc: ad4000: Add ADAQ7980/88
-
-This commit adds the ADAQ7980 and ADAQ7988 compatibles and datasheet link to
-the AD4000 series Device Tree binding, pairing them with adi,ad7983 as their
-fallback compatible.
-
-> diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ad4000.yaml b/=
-Documentation/devicetree/bindings/iio/adc/adi,ad4000.yaml
-> index 96e01a97dd952..6e11c6e121e00 100644
-> --- a/Documentation/devicetree/bindings/iio/adc/adi,ad4000.yaml
-> +++ b/Documentation/devicetree/bindings/iio/adc/adi,ad4000.yaml
-
-[ ... ]
-
-> @@ -83,6 +84,8 @@ properties:
->                - adi,ad7980
->                - adi,ad7988-1
->                - adi,ad7988-5
-> +              - adi,adaq7980
-> +              - adi,adaq7988
->            - const: adi,ad7983
-
-[Severity: Medium]
-Is adi,ad7983 a safe fallback compatible for adi,adaq7980 and adi,adaq7988?
-
-In drivers/iio/adc/ad4000.c, ad7983_t_spec uses a 500 ns conversion delay
-and ad7983_chip_info sets a 1.333 MSPS max rate.  When a kernel binds via
-adi,ad7983, ad4000_prepare_3wire_mode_message() waits only 500 ns, which is
-shorter than the ADAQ7980 (550 ns) and ADAQ7988 (1000 ns) conversion times.
-
-This can corrupt ADC samples, and ad4000_spi_offload_setup() also programs
-the offload trigger to 1.333 MSPS, exceeding the 1 MSPS ADAQ7980 and 500 kS=
-PS
-ADAQ7988 limits.  Standalone compatibles or slower fallbacks (adi,ad7980 and
-adi,ad7988-5) would avoid violating the timing and rate limits.
-
-[Severity: Medium]
-Should adi,adaq7980 and adi,adaq7988 model their uModule power supplies
-instead of reusing the bare-ADC supply schema?
-
-This binding unconditionally requires vdd-supply, vio-supply, and ref-supply
-while enforcing unevaluatedProperties: false.  ADAQ7980 and ADAQ7988
-integrate an LDO regulator, reference buffer, and front-end amplifier rails,
-so this prevents boards from describing those supplies in DT.
-
-It also forces boards using the internal LDO to provide a dummy vdd-supply
-and locks in the ABI because new required supplies cannot be added later
-without breaking existing DTBs.  Sibling bindings such as adi,ad7380.yaml
-and adi,ad4030.yaml model ADAQ uModule rails under standalone compatibles.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797985718.gi=
-t.Jonathan.Santos@analog.com?part=3D1
+Julius
