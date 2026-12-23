@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014550;
-	b=nRbql5NkjxnPtamqfJwW10VVD5NX5OLIYCYlfk7aTRtWp0D2dJOAy61L1juX9IYka0lZ
-	 NVZ6foozDoPeqktnEp+oYh2yATPUyOP4AJJxPY8qTixcBf4ZkUdr3KDr1WE6LQwAx/4F7
-	 IsIepKTussPEgTArhPR0FyR0ZFyMnY2Iv/vOEBkXTTMa6M8WntjJkWczMiXOC+QF1ymcI
-	 Mlr0svjfedl8ntW5C2850Ex4nacYCAEg/0FishTm6HQ4UzU0WOwcz5Vn7irquCyac9D5n
-	 cVRVqh7rUHRAUiDJ1Esl7DO5qrJrS9LuzbvHD3y3xO7oKbhh5peSLZyNSrCX0ao8fUA==
+	t=1798014844;
+	b=UEknkBByDWoB8dzI/vc/spQ3gPjYw5L6PSqLxuDp5ei0qhmv/m0SaF0JSJ64KCh+reL6
+	 pZ1ZjZIjJGcQvN8L2tb3q/6QeMSufKpZ/GQoRt9J89eSw/8bPm+1K/EgYHEnNDs2TwgcT
+	 X4WAh7BnceObxKo2x2jaSn44S145qnA18nzeSVTvHg1OX6uifNWNKLAH3FYT4WDVsnpuJ
+	 PGAARUgvhgEYMoFP+W+xvPndo3wQ83A3Vzd9bx713poz1DdP/dcuEVRoQzUIE4fr2ELow
+	 624e0j/czD7jDme1WUb3HWM5x+UM0X3WEnE+r0viJvfbg4AmdCzPKpfEh7U6C3j8PWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014550;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vSkjeNBRkS0an4lbHNHNmW0vhaUoHT2MrhWBZzweAXc=;
-	b=fpXmi7YeDuTtzT7RKU95e2JBtjPxVTE1WM18kZZ3KmrZk/KwRfO4klHvATnhcl86fjTh
-	 5F/rMOPt+eJLZgyaILYXNiZ1N4Uw3NKQwwYfesmLpdiSifpWbr2VAKUqROuxFC3j5Bv0y
-	 a98ktTOX9m2TtYrxxfWI9oC5qrrO+fFGChv/CsIhe9TkSL7zgjx2K77s/5uh6NNoZmVwG
-	 ThB92MzQbiwEgyGBpOVr6PSYEXgeCew/wuLoRNB+yDyUznGtfFjBJEw2Z4INN6KgbxyI9
-	 x1tmFdz9BJwvX+4BH8+APlrjdV7Hlk3tsTMETfN4oRMxVPsS1NxkJvgZWNnd2yMuy8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014844;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=SxloTLny28Hk0aEiCpCnobvsPx4ccJmq5zybjVC58zI=;
+	b=f8aGijzlynpNG5tWy74wvOofRSHosJJfEqDEJnYo3x0Wj9SdRZx2mTHEIj7NAfMoQ87V
+	 kdrTeEDqoSQRLWbN8zIZHFDv9lnj/IoRhOQfea1uV82oVucxAljkrmjpsH40LtlMYR5h+
+	 Ri6CfXcSF5gsu2/TgrGcSZYb8t9Vi+kwnpFdr5i+twL2aOz7qm0cNJ8tzsTcLm5EaBNUZ
+	 fpjlBc5wIpnlsZXfGGfA18QRLql76APVgn50jePiaUG41FFnCJnfU52yIa7ykQCxdrLDK
+	 dYHXqDB3ti0NcTA0S0dzAGnPi/WTrbCCefxHwm5TRuZhcvGlv0Hqj62zzHEHDsa3CWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jXV0fisZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hRMOkkHs;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16020606A31A;
-	Wed, 23 Dec 2026 08:29:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4006606A339;
+	Wed, 23 Dec 2026 08:34:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4006606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jXV0fisZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7004A1F000D9;
-	Wed, 23 Dec 2026 08:29:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798014549;
-	bh=vSkjeNBRkS0an4lbHNHNmW0vhaUoHT2MrhWBZzweAXc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jXV0fisZl2qrldK8QTSy7+ZFsq1WBORpjd36veTFUDpfG4lMZIO9RSArjEH1X1hJ7
-	 muCK5VzQfd5bPxszbYIBFu65Es2lvQuQmLA7o+Z9TcJgGrTgtMvrAAixSHqzrDcmOS
-	 VOpgm0VHi+mcKaRg7FmGY9jY0j5Om8d00a9ocPcHXdkqernaVr/9graw2O+qD5YTdc
-	 qxzAudBqjj82sUSnDbvf+0NIVJBCUsEjZz0l39DFulQreN9n+HKtMW70DH2v/naZA1
-	 ro3js7NQUXu0xYqm2s0flPTzpa/QE/u1Iwf+G/MiMKaBFId9Ubcq1CIp7byDEBXV61
-	 iezLnGGmLLr+A==
-Message-ID: <sashiko-outbox-285805@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] power: supply: qcom_battmgr: add OPLUS OTG VBUS
- quirk
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Coldboot48 <fpestudios48@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <179801381207.356402.12700758006454351619@gmail.com>
-References: <179801381206.356402.17576132083309258900@gmail.com>
- <179801381207.356402.12700758006454351619@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hRMOkkHs
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7p4FJ813408;
+	Wed, 23 Dec 2026 08:33:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	SxloTLny28Hk0aEiCpCnobvsPx4ccJmq5zybjVC58zI=; b=hRMOkkHsoF8BZv87
+	VsKRLhqOozHzw7Xi9iFQXFyKd9wN6VHcfpDv1EGuwNs3RaSeu0mQA6VUUeJm8Bat
+	OZhm8gGj4ffo8X3fHyfO8RgUAyYGntISkw7dHVk9j2rfgrPIqd5UXI6NI9sCxtiF
+	fP1NX+dNyZfQuQhdaUFnZIuDpetDZTxjnJjr4JZyeD2oZJPI5zoGv4srfn+ia7en
+	k0l/9F9D5d6sYNq88EvLn9fVA19OvVaXuX1TuoHONFSoVMZ9tkZ9aUMr65s8lePV
+	rKNOvJqW9NHf2fPOXOq1UmZ7/0PDny1UfYjWVhjwYeDOBa0TT4gMrX3nHa0d+6e3
+	Uh7zIQ==
+Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqr30c0ny-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 08:33:49 +0000 (GMT)
+Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN8XkC62349501;
+	Wed, 23 Dec 2026 08:33:46 GMT
+Received: from hu-devc-hyd-u24-a.qualcomm.com (hu-bibekkum-hyd.qualcomm.com [10.147.250.136])
+	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6BN8Xjed2349495
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 08:33:45 +0000 (GMT)
+Received: by hu-devc-hyd-u24-a.qualcomm.com (Postfix, from userid 4253010)
+	id A126421C61; Wed, 23 Dec 2026 14:03:45 +0530 (+0530)
+Date: Wed, 23 Dec 2026 14:03:45 +0530
+From: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+To: Will Deacon <will@kernel.org>
+Cc: Fabricio Akio <fabricioakio@gmail.com>,
+        Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Val Packett <val@packett.cool>,
+        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v5 02/21] iommu/arm-smmu: Add interconnect bandwidth
+ voting support
+Message-ID: <mhbidzg2aqtpvksckkgv67e47oage74vumulibe7ouh7pxo6nd@f42oatwgeout>
+References: <20261201-smmu_interconnect_addition-v5-2-4d22c4b85e30@oss.qualcomm.com>
+ <20261222015853.1089366-1-fabricioakio@gmail.com>
+ <aypRUlGOmcN63u9-@willie-the-truck>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,241 +93,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 08:29:09 +0000
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <aypRUlGOmcN63u9-@willie-the-truck>
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-ORIG-GUID: 5l_h1WTkoc3uwIGHfSdCnyMO7sryCrg9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzMSBTYWx0ZWRfX9OOfqk2RtrJ6
+ WqVMMj8L9q85+FAYyHYaLdtE8gLqplLPETSWj3y5hMPcMwH0rS2ZY8QXc5gfveM9mHzIIDYJqws
+ yXSZkqjc8y4MAteej1h4A6kUH3eCc1U=
+X-Proofpoint-GUID: 5l_h1WTkoc3uwIGHfSdCnyMO7sryCrg9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzMSBTYWx0ZWRfX72RKqpQpIGfF
+ LnwB3ww/hC2DkjuCXe6UGbCTJ43BD9+O0prJFyNVzbJXiLOpNXKvUi8RnONOEt3mW7aIDAMhsYv
+ S5ZI/epvdzRjkwpkMhUjZX5t+d6QRzbmB00fuhf/KkfvgIfJW/93vtV5EBrRop6c9D6tbEwZyWI
+ 55Wm19P0S3Vj+ifaS5yEN046bt+6LiFHAcb/LruhSV4DwoBgIsKszYo+KHWSjKWebBhiL+rvdDd
+ wJg86a2bY2iwAdIp/sEB/EIA39xSeY4nzUrCltEKNcdQ5D2sEf8xVMEke5G51G4TPWJuK+mXH+O
+ /qKKRvpyvc+Bv6yE1aR/uxrdPpNlrojsu5WlEi9aV+Ft2MhdZlW4PDxsCGKhZjjX2xEuWXhx2EB
+ N1PYC93z2MNjhhAshVaIQ8H2v/OiTDTPkZofq4n5ygCRXyvhKqFlNU3dn5O1O5PkKk1vEeS5mev
+ 9tF105b802UkBOoE4yg==
+X-Authority-Analysis: v=2.4 cv=CLu/zhrD c=1 sm=1 tr=0 ts=6b2b876d cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=Rvqzlnjp_ftj27TmopwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 impostorscore=0 malwarescore=0 suspectscore=0 spamscore=0
+ phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230031
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] power: supply: qcom_battmgr: unconditional VBUS replay and
-  stale otg_enable
-- [Medium] power: supply: qcom_battmgr: otg_work can run before
-  USB_OTG_AP_ENABLE
-- [Medium] power: supply: qcom_battmgr: TOCTOU race in
-  qcom_battmgr_otg_worker()
-- [Low] power: supply: qcom_battmgr: OPLUS notifications handled without
-  oplus_otg
-- [Low] power: supply: missing error bail-out in
-  qcom_battmgr_enable_worker()
-- [Low] power: supply: missing OTG teardown in
-  qcom_battmgr_release_client()
---
+On Dec 22, Will Deacon wrote:
+>On Mon, Dec 21, 2026 at 10:58:42PM -0300, Fabricio Akio wrote:
+>> On Tue, Dec 01, 2026 at 09:01:32PM +0530, Bibek Kumar Patro wrote:
+>> > @@ -659,6 +699,8 @@ static const struct arm_smmu_impl qcom_adreno_smmu_500_impl = {
+>> >  	.alloc_context_bank = qcom_adreno_smmu_alloc_context_bank,
+>> >  	.write_sctlr = qcom_adreno_smmu_write_sctlr,
+>> >  	.tlb_sync = qcom_smmu_tlb_sync,
+>> > +	.runtime_resume = qcom_adreno_smmu_runtime_resume,
+>> > +	.runtime_suspend = qcom_adreno_smmu_runtime_suspend,
+>> >  	.context_fault_needs_threaded_irq = true,
+>> >  };
+>>
+>> In fc543b428340 as applied, and in next-20261221, these two lines are in
+>> qcom_adreno_smmu_v2_impl, not in qcom_adreno_smmu_500_impl. The hunk's
+>> context is the same in both structs, and git apply of this mail on
+>> fc543b428340^ puts it in the first one (offset 27, the other hunks 33
+>> and 37).
+>>
+>> So qcom_smmu_500_impl0_data gets the path in icc_init and
+>> qcom_adreno_smmu_500_impl never votes on it. I have no SMMU-500 board
+>> to test.
+>
+>Thanks, this is probably due to a conflict with the identity domain stuff
+>which initially broke the build :(
+>
+>I also can't test any of this stuff, so I'll have to rely on the Qualcomm
+>folks to send a fix for this if it's broken, as it's now in Linus' tree.
+>I'm also going to be away until the 4th.
+>
 
-commit 055f87569056ac273ee37b23da0703e22ca52a85
-Author: Coldboot48 <fpestudios48@gmail.com>
+Thanks Fabricio for catching this, and apologies for the mishap.
 
-power: supply: qcom_battmgr: add OPLUS OTG VBUS quirk
+   Confirmed — the hunk offset conflict caused git apply to place the
+   runtime_resume/runtime_suspend hooks in qcom_adreno_smmu_v2_impl instead
+   of qcom_adreno_smmu_500_impl, so SMMU-500 platforms never actually vote
+   the interconnect bandwidth.
 
-This commit adds an OPLUS OTG quirk for boards matching the
-oneplus,salami-pmic-glink compatible.  It enables USB_OTG_AP_ENABLE when
-the PMIC GLINK service comes up and updates USB_OTG_VBUS_REGULATOR_ENABLE
-in response to NOTIF_OTG_ENABLE and NOTIF_OTG_DISABLE notifications.
+Since the tree changes have already landed into master, so did not raise it in arm/smmu/updates,
+instead raised the fix[1] on top of next-20261221 Will.
+Given the holiday season , no rush :) . Help pick this fix once you're back. 
 
-> diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/q=
-com_battmgr.c
-> index 9015e735941de..19092f828108d 100644
-> --- a/drivers/power/supply/qcom_battmgr.c
-> +++ b/drivers/power/supply/qcom_battmgr.c
+Do lmk, incase any other help needed in the posted fix rebase or other changes touching this file .
 
-[ ... ]
+[1]: https://lore.kernel.org/all/20261223-b4-smmu-interconnect-fix-v1-1-af3def29c8c7@oss.qualcomm.com/
 
-> @@ -1333,6 +1349,14 @@ static void qcom_battmgr_notification(struct qcom_=
-battmgr *battmgr,
->  	case NOTIF_WLS_PROPERTY:
->  		power_supply_changed(battmgr->wls_psy);
->  		break;
-> +	case NOTIF_OTG_ENABLE:
-> +		WRITE_ONCE(battmgr->otg_enable, true);
-> +		schedule_work(&battmgr->otg_work);
-> +		break;
-> +	case NOTIF_OTG_DISABLE:
-> +		WRITE_ONCE(battmgr->otg_enable, false);
-> +		schedule_work(&battmgr->otg_work);
-> +		break;
->  	default:
->  		dev_err(battmgr->dev, "unknown notification: %#x\n", notification);
->  		break;
+Thanks & regards,
+Bibek
 
-[Severity: Low]
-Should NOTIF_OTG_ENABLE and NOTIF_OTG_DISABLE check battmgr->oplus_otg
-before updating otg_enable and scheduling otg_work?
-
-On non-OPLUS platforms whose firmware sends notification 0x50 or 0x51, this
-suppresses the unknown notification log and wakes a worker only for
-qcom_battmgr_otg_worker() to return immediately.  Gating both cases on
-battmgr->oplus_otg and falling through to default otherwise keeps the
-vendor quirk isolated.
-
-[ ... ]
-
-> @@ -1739,6 +1763,25 @@ static void qcom_battmgr_callback(const void *data=
-, size_t len, void *priv)
->  		qcom_battmgr_sm8350_callback(battmgr, data, len);
->  }
-> =20
-> +static void qcom_battmgr_otg_worker(struct work_struct *work)
-> +{
-> +	struct qcom_battmgr *battmgr =3D container_of(work, struct qcom_battmgr=
-, otg_work);
-> +	bool enable =3D READ_ONCE(battmgr->otg_enable);
-> +	int ret;
-> +
-> +	if (!battmgr->oplus_otg || !READ_ONCE(battmgr->service_up))
-> +		return;
-> +
-> +	mutex_lock(&battmgr->lock);
-> +	ret =3D qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
-> +					    USB_OTG_VBUS_REGULATOR_ENABLE,
-> +					    enable ? 1 : 0);
-> +	mutex_unlock(&battmgr->lock);
-> +	if (ret)
-> +		dev_warn(battmgr->dev, "failed to %s OTG VBUS: %d\n",
-> +			 enable ? "enable" : "disable", ret);
-> +}
-
-[Severity: Medium]
-Can qcom_battmgr_otg_worker() send a stale VBUS state because otg_enable
-and service_up are read before taking battmgr->lock?
-
-CPU0 (otg_work)                   CPU1 (notification / enable_work)
-enable =3D otg_enable (true)
-mutex_lock(&battmgr->lock)        (held by enable_work)
-  [blocks]                        NOTIF_OTG_DISABLE:
-                                    otg_enable =3D false
-                                    schedule_work(&otg_work)
-                                  enable_work replays VBUS =3D 0
-                                  mutex_unlock(&battmgr->lock)
-  [acquires lock]
-  sends VBUS =3D 1                  <-- stale VBUS glitch after disconnect
-
-This briefly re-energizes 5V VBUS on a disconnected port until the
-re-queued work runs (or briefly drops VBUS on an active host device in the
-reverse order).  Similarly, if qcom_battmgr_pdr_notify() clears service_up
-while otg_work waits on battmgr->lock, otg_work still issues a request to
-the downed service and can stall for HZ under the mutex.  Reading
-otg_enable and re-checking service_up after acquiring battmgr->lock closes
-this window.
-
-[ ... ]
-
-> @@ -1754,6 +1797,31 @@ static void qcom_battmgr_enable_worker(struct work=
-_struct *work)
->  	mutex_unlock(&battmgr->lock);
->  	if (ret)
->  		dev_err(battmgr->dev, "failed to request power notifications\n");
-> +
-> +	if (battmgr->oplus_otg) {
-> +		/*
-> +		 * OPLUS firmware requires the AP-side OTG enable property before
-> +		 * it reports an attached OTG adapter through UCSI.
-> +		 */
-> +		mutex_lock(&battmgr->lock);
-> +		ret =3D qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SE=
-T,
-> +						    USB_OTG_AP_ENABLE, 1);
-> +		mutex_unlock(&battmgr->lock);
-> +		if (ret)
-> +			dev_warn(battmgr->dev, "failed to enable OTG AP: %d\n", ret);
-
-[Severity: Low]
-Should qcom_battmgr_enable_worker() bail out when
-BATTMGR_REQUEST_NOTIFICATION or USB_OTG_AP_ENABLE fails, or when
-service_up drops to false?
-
-If charger_pd goes down right after SERVREG_SERVICE_STATE_UP while the
-rpmsg endpoint is still open, each failed request waits up to HZ under
-battmgr->lock.  Falling through into USB_OTG_AP_ENABLE and then
-USB_OTG_VBUS_REGULATOR_ENABLE adds up to two extra seconds of blocking and
-sends the VBUS update even after its prerequisite AP enable failed.
-
-> +
-> +		/*
-> +		 * A BC_OTG_ENABLE/DISABLE notification may have arrived before
-> +		 * the service was up; replay the last requested VBUS state.
-> +		 */
-> +		mutex_lock(&battmgr->lock);
-> +		ret =3D qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SE=
-T,
-> +						    USB_OTG_VBUS_REGULATOR_ENABLE,
-> +						    READ_ONCE(battmgr->otg_enable) ? 1 : 0);
-> +		mutex_unlock(&battmgr->lock);
-> +		if (ret)
-> +			dev_warn(battmgr->dev, "failed to replay OTG VBUS: %d\n", ret);
-> +	}
->  }
-
-[Severity: Medium]
-Can this unconditional replay send a spurious VBUS=3D0 on boot or energize =
-5V
-VBUS with stale state after a PDR restart?
-
-Because otg_enable is a plain bool with no pending flag, every boot writes
-USB_OTG_VBUS_REGULATOR_ENABLE =3D 0 even when no OTG notification has
-arrived.  In addition, qcom_battmgr_pdr_notify() never clears otg_enable
-when the service goes down; if OTG was enabled before an ADSP restart and
-unplugged while the service was down, enable_work replays the stale
-otg_enable =3D true and enables 5V VBUS on the restarted firmware.
-
-Tracking whether an OTG notification is pending and clearing it on PDR down
-would ensure only a notification from the current session is replayed.
-
-> =20
->  static void qcom_battmgr_release_client(void *data)
->  {
-> @@ -1761,6 +1829,7 @@ static void qcom_battmgr_release_client(void *data)
->  	struct qcom_battmgr *battmgr =3D data;
-> =20
->  	disable_work_sync(&battmgr->enable_work);
-> +	disable_work_sync(&battmgr->otg_work);
-> =20
->  	mutex_lock(&battmgr->lock);
->  	battmgr->client_gone =3D true;
-
-[Severity: Low]
-Should qcom_battmgr_release_client() also disable
-USB_OTG_VBUS_REGULATOR_ENABLE and USB_OTG_AP_ENABLE when battmgr->oplus_otg
-and service_up are true?
-
-This devm action runs before the pmic_glink client is released, so firmware
-requests still work here.  If the driver is unbound while an OTG adapter is
-attached, both properties remain enabled in charger firmware with no AP
-client left to handle NOTIF_OTG_DISABLE on unplug.
-
-> @@ -1772,10 +1841,10 @@ static void qcom_battmgr_pdr_notify(void *priv, i=
-nt state)
->  	struct qcom_battmgr *battmgr =3D priv;
-> =20
->  	if (state =3D=3D SERVREG_SERVICE_STATE_UP) {
-> -		battmgr->service_up =3D true;
-> +		WRITE_ONCE(battmgr->service_up, true);
->  		schedule_work(&battmgr->enable_work);
->  	} else {
-> -		battmgr->service_up =3D false;
-> +		WRITE_ONCE(battmgr->service_up, false);
->  	}
->  }
-
-[Severity: Medium]
-Can qcom_battmgr_otg_worker() send USB_OTG_VBUS_REGULATOR_ENABLE before
-qcom_battmgr_enable_worker() finishes USB_OTG_AP_ENABLE?
-
-CPU0 (pdr_notify / enable_work)   CPU1 (otg_work)
-service_up =3D true
-schedule_work(&enable_work)
-                                  checks service_up (true)
-                                  mutex_lock(&battmgr->lock)
-                                  sends USB_OTG_VBUS_REGULATOR_ENABLE
-                                    <-- runs before USB_OTG_AP_ENABLE
-enable_work:
-  mutex_lock(&battmgr->lock)
-  sends BATTMGR_REQUEST_NOTIFICATION
-  sends USB_OTG_AP_ENABLE
-
-Because enable_work and otg_work are independent work items and
-enable_worker releases battmgr->lock between requests, an early OTG
-notification can run otg_work ahead of USB_OTG_AP_ENABLE (or
-BATTMGR_REQUEST_NOTIFICATION).  Holding battmgr->lock across the OPLUS
-startup sequence and gating otg_work on an init-done flag, or combining
-both into a single work item, would preserve the firmware ordering.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179801381206.356402=
-.17576132083309258900@gmail.com?part=3D2
+>Will
