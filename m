@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798037070;
-	b=jWOBZLTgNbx9/Pqbn/ZIyGL4qyR//iwPqOXFqpSHTawUMlBSwxnY052F/9UdbcEbnWWj
-	 h5ZxtiDw+FGOj5DLOBUxSvWgtfD7ZInFR5je2hK7QOh1ln2WXMkshZzFXvoeghOASHUUG
-	 3EM60uD6XnBexXpzvi0oJfqVRZDuzm+hsKCxsF2YHYoMHXxwUO7R+LivADNHRBcp8D1Hf
-	 b/Myqc/C0gpiAaW6pN3XZt9jQKKfIwYUPemtvhEd7IeOYQwLW1TFXD46IOeJfTXlPx9Dc
-	 1cvEFpqbMN21Aq6hnQtrPnnVqh/WwC7SpfR43ZdSaTwknV5hLknVTLggp/JXbUYh7Ng==
+	t=1798037072;
+	b=ibBgCWyVEr3qrjZMVuXltqHpMeFp5yFwS4xVzZOhGNuNTmmenOyTHZq8drMHZZaovfxD
+	 2dQX2BOI+c03QzoC8hi6i4wqt3+p4a7Tj0GPU3YUKlt/nHl38QC9Smp9il1HPmBljQhY8
+	 d0nNPlCcYJm7PzL4a0yiH47yFQ4kaFwvsjEY+TiSdk5ABYRtq9pX6B30+kBPrfJ23q8PH
+	 KzQTdRidhh99jbaWk1bnzftac0LwKPYyfh0jRw/UQ6YCW8fZiuxtf3+M+H153WF2fZC5I
+	 edIUalA0sCpkjwpoy6jrzc6M/HJt2fSgj0wNp9IGCdmxGLeCYmn24v51vVmBVyJU5Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798037070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798037072;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tcQ/yK6C7q75l8K3xC8aw+2UTsmrdNLbRBQNbAxigvw=;
-	b=bCYKxo9MwmB/JoNTE7/b9smkrl/nbqiWxm03FDVecVg6V7yjR0OL401wC4rEMsTZt18C
-	 E+2fSTJqIbmtX/y3jHRHUreruNEm62MpJ11X5XRy88QFu5E4mRQD6zsJmeu6dSQ4+ntTL
-	 vAlruxh2nMlfG+HlJHGGbYoxGhScId/2a83blz9ynLXnVGqppRhSmcTmoqZqNlUb1hNE4
-	 0jXY1ymsA68jLborHeZccM0C+/a5nb+d5MhUVjftXfSErkVJTLRjscqIu/DmTadvepTvq
-	 K3/A1TaHfSrlOlD3YvvETnhFQZPTIdCLUOef3tEpYYVZ0yBt7ECG8xCZtKF6DQSjfSg==
+	bh=Wt/C+6DCEKHBFIUreLtjHvLWNau8utLJeoX+87OByMI=;
+	b=2czEXa4zvw57SU6PsgVhSWCw7X+pXtYtc/JlI6cC7kyN+wsYGW5Iinn+AYmiPBVk8cYD
+	 zRl1eVEUR+Ky6lr2uXpHqIKTK3/NltITtEm/LQMpWebqufrDlokdOp4PNgW0x9wHISFWg
+	 PfNDPQhPLHx0tGDfDQW5IRpCVCoi247rpI4KZZHNLMa6ihIKaOARwXMLNX9Ysq+WI8jZQ
+	 ZPYCKMUjjLz91eV3MXdgJbrlPPk25Z8x6G94I0WuXUDqqgwAx94GD451ZJViWNZzSVOAp
+	 qbRkY26LUv7XmNpUyQ93QFVQuEbXAzAnB/15Gc2K5NihTWx1FADdR1j+OmgJePSRjBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1zbTItO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzmw69uH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC28606A692;
-	Wed, 23 Dec 2026 14:44:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F42606A6BD;
+	Wed, 23 Dec 2026 14:44:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1zbTItO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECC2F1F00AC4;
-	Wed, 23 Dec 2026 14:44:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzmw69uH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D82E91F008B0;
+	Wed, 23 Dec 2026 14:44:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798037070;
-	bh=tcQ/yK6C7q75l8K3xC8aw+2UTsmrdNLbRBQNbAxigvw=;
+	s=k20260515; t=1798037072;
+	bh=Wt/C+6DCEKHBFIUreLtjHvLWNau8utLJeoX+87OByMI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m1zbTItOlLYBLT9kL7pDDpUAsM4fZu1vFHE0IHfCsA6mKqxOZqHDV7Or5+rqUqfsY
-	 ue+NJnM65krV3LzAdgZpNLCdbz9WPydu95BT6v5JT04uPLizzftplCLSxS99Ml5EVe
-	 QOaD23CEvouEfUNhrHPR1LDRbuWD8E4zJcLOw9YikSMjIB3ZLqIN6jYSiNx5G6q/hC
-	 SF07fo9Hs0iuWZ5ny/Wvr0oiWm2tGaMxj2+H9LwwKjJTjbzcfdWDQJwAUPF4GWfxTo
-	 NTY9fVaHwdt/bg2ODWBQG8m1g3aqfz90RL0M8KPXRWSWnFLKWvJHrMA1ncJaU2o0KP
-	 vW/IuVQo8S1Xw==
-Message-ID: <sashiko-outbox-286307@kernel.org>
+	b=lzmw69uHybKy9BosqNsV9AsmFCsoqmbOiOwSyg0rqa5mv9bPBWnTKmpke4bnfptfL
+	 3KNkTscEIpB+Te8+vGt6ddmadlf4r1C4gXvWd9qkWlvjdQHvjJ57p5LwJXtzMNorHs
+	 VuPxYJOJIHc4XFrwo9qeg9lcrOb7iJLR5xdvvxm5sxyufpiTjdmTmt1N8510JnlqKj
+	 UQw8HJ8KR89lTiUi4841ZNnYvaRK9t/4XbFR+pVjKuicUt9a/L/FKGIBArlf89IgMM
+	 zGxz5U00EqJPrqW6z1gYMG+8znW/qCsMMJ60/xts+WYEfcJyrrxSf2u/a3VyMqw4ts
+	 u78q9v+UEVldQ==
+Message-ID: <sashiko-outbox-286310@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 12/16] net: ipa: add support for IPA v2
- microcontroller
+Subject: Re: [PATCH v4 15/16] net: ipa: add hw config describing IPA v2.x
+ hardware
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261222-qcom-ipa2-support-v4-12-ac7b6601260d@mainlining.org>
+In-Reply-To: <20261222-qcom-ipa2-support-v4-15-ac7b6601260d@mainlining.org>
 References: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
- <20261222-qcom-ipa2-support-v4-12-ac7b6601260d@mainlining.org>
+ <20261222-qcom-ipa2-support-v4-15-ac7b6601260d@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,209 +61,280 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 14:44:29 +0000
+Date: Wed, 23 Dec 2026 14:44:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] net: ipa: ipa_uc_response_hdlr() stalls IPA v3+ QMI handshake
-- [Medium] net: ipa: uc_loaded/uc_powered race leaks proxy PM runtime
-  reference
-- [Medium] net: ipa: lockless ipa_qmi_ready() races with
-  ipa_server_bye() and misstates ordering
-- [Low] net: ipa: ipa_qmi_ready() comment contradicts barrier and call
-  paths
+- [High] net: ipa: unsynchronized BAM error recovery, stranding, and
+  active pipe reset
+- [Medium] net: ipa: v2.x data requires imem interconnect omitted in
+  qcom,ipa-v2.yaml
+- [Medium] net: ipa: v2.x AP_MODEM_RX status_enable forces high-order
+  atomic copies
+- [Medium] net: ipa: phantom skb->truesize inflation on v2.x AP_MODEM_RX
+  copied skbs
+- [Medium] net: ipa: v2.x AP_MODEM_TX emits unused TX statuses discarded
+  by AP_LAN_RX
+- [Low] net: ipa: verbatim duplication of v2.x tables in v2.5 and v2.6L
+  data files
 --
 
-commit 016a64105f6677c866b3ce535e692fefa520a11e
+commit d442b05aab2dac2a3fcbb3992f5fda25de622460
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-net: ipa: add support for IPA v2 microcontroller
+net: ipa: add hw config describing IPA v2.x hardware
 
-This commit adds the IPA v2.x microcontroller shared memory layout,
-signals QMI readiness from ipa_uc_response_hdlr(), recovers missed
-INIT_COMPLETED responses during ipa_uc_config(), and quiesces
-microcontroller interrupts during teardown.
+This commit adds hardware configuration data for IPA v2.5 and v2.6L,
+wires up the msm8996, msm8953, and sdm630 DT compatibles, and adjusts
+clock setup, pipe validation, suspend interrupts, and sysfs reporting
+for IPA v2.x.
 
-> diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
-> index 6d0aeaae4a718..44582c76cc2dd 100644
-> --- a/drivers/net/ipa/ipa_qmi.c
-> +++ b/drivers/net/ipa/ipa_qmi.c
-> @@ -157,6 +157,24 @@ static void ipa_qmi_indication(struct ipa_qmi *ipa_q=
-mi)
->   * with the AP sending the modem an INIT_DRIVER request.  Within
->   * that request, the uc_loaded flag will be zero (false) for an
->   * initial boot, non-zero (true) for a subsequent (SSR) boot.
-> + *
-> + * Concurrency: the handshake flags are plain bools updated from
-> + * several contexts (the QMI workqueues, init_driver_work, and the UC
-> + * interrupt thread) without a lock.  The setters that raise the
-> + * gating flags (modem_ready, uc_ready, indication_requested) store
-> + * them with smp_store_mb() and the checks read them with
-> + * smp_load_acquire(),
-> + * so a setter that observes a flag also sees the state the other
-> + * setters left it in.  That is ordering, not exclusion: two setters
-> + * racing can each load a stale sibling and return early - the flags
-> + * are sticky and a later handshake event re-runs the check - and two
-> + * callers that both reach the indication can send it twice, since
-> + * indication_sent is a plain check-then-act.  Both races are bounded:
-> + * ipa_modem_start() guards itself with a state cmpxchg, the
-> + * indication is an idempotent notification, and racing the
-> + * ipa_server_bye() clears can at worst start the modem after it went
-> + * down.  A lock would have to be held across ipa_modem_start() and
-> + * the data-format negotiation, which the QMI workqueues also reach.
->   */
->  static void ipa_qmi_ready(struct ipa_qmi *ipa_qmi)
+> diff --git a/drivers/net/ipa/data/ipa_data-v2.5.c b/drivers/net/ipa/data/=
+ipa_data-v2.5.c
+> new file mode 100644
+> index 0000000000000..6d6d02a970118
+> --- /dev/null
+> +++ b/drivers/net/ipa/data/ipa_data-v2.5.c
+> @@ -0,0 +1,253 @@
+
+[ ... ]
+
+> +	[IPA_ENDPOINT_AP_MODEM_TX] =3D {
+> +		.ee_id		=3D GSI_EE_AP,
+> +		.channel_id	=3D 4,
+> +		.endpoint_id	=3D 4,
+> +		.channel_name	=3D "ap_modem_tx",
+> +		.toward_ipa	=3D true,
+> +		.channel =3D {
+> +			.tre_count	=3D 256,
+> +			.event_count	=3D 256,
+> +			.tlv_count	=3D 8,
+> +		},
+> +		.endpoint	=3D {
+> +			.config	=3D {
+> +				.checksum	=3D false,
+> +				.qmap		=3D true,
+> +				.status_enable	=3D true,
+> +				.tx =3D {
+> +					/* v2.x firmware: status generation
+> +					 * to the AP LAN consumer only.
+> +					 * The vendor stack consumes these
+> +					 * statuses as TX completions;
+> +					 * this driver discards them
+> +					 * harmlessly (its TX completion
+> +					 * accounting runs through the
+> +					 * channel event path instead).
+> +					 */
+> +					.status_endpoint =3D
+> +						IPA_ENDPOINT_AP_LAN_RX,
+> +				},
+> +			},
+> +		},
+> +	},
+
+[Severity: Medium]
+Does AP_MODEM_TX need status_enable set to true here (and in
+ipa_data-v2.6L.c)?
+
+With status_enable set, ipa_endpoint_status() programs STATUS_EN=3D1 and
+STATUS_ENDP=3D2, so the hardware emits a status element to AP_LAN_RX for
+every uplink packet.  ipa_endpoint_status_parse() ->
+ipa_endpoint_status_skip() then discards every one of them because
+STATUS_DST_ENDPOINT does not match AP_LAN_RX, leaving AP_LAN_RX doing
+continuous BAM DMA, NAPI parsing, and order-1 page replenishment for
+nothing.
+
+If v2.x hardware or modem firmware does not require STATUS_EN=3D1 on
+AP_MODEM_TX, setting status_enable to false avoids that overhead.
+
+> +	[IPA_ENDPOINT_AP_MODEM_RX] =3D {
+> +		.ee_id		=3D GSI_EE_AP,
+> +		.channel_id	=3D 5,
+> +		.endpoint_id	=3D 5,
+> +		.channel_name	=3D "ap_modem_rx",
+> +		.toward_ipa	=3D false,
+> +		.channel =3D {
+> +			.tre_count	=3D 256,
+> +			.event_count	=3D 256,
+> +			.tlv_count	=3D 8,
+> +		},
+> +		.endpoint	=3D {
+> +			.config =3D {
+> +				.checksum	=3D false,
+> +				.qmap		=3D true,
+> +				.aggregation	=3D false,
+> +				/* Parse the prepended statuses; this also
+> +				 * recognizes tag-process (IPA_COOKIE) packets.
+> +				 */
+> +				.status_enable	=3D true,
+> +				.rx =3D {
+> +					/* Modem maximum aggregate (63 * 512). */
+> +					.buffer_size	=3D 32768,
+> +				},
+> +			},
+> +		},
+> +	},
+
+[Severity: Medium]
+Won't enabling status_enable on AP_MODEM_RX with a 32 KiB buffer_size
+(here and in ipa_data-v2.6L.c) force high-order GFP_ATOMIC allocations
+and full-buffer copies on every downlink transfer?
+
+Because status_enable is true, ipa_endpoint_trans_complete() takes
+ipa_endpoint_status_parse() -> ipa_endpoint_skb_copy() instead of the
+zero-copy ipa_endpoint_skb_build() path, leaving the 32 KiB DMA page to
+be freed right after copying.  For modem aggregates up to 32256 bytes,
+__dev_alloc_skb(len, GFP_ATOMIC) falls back to order-2 through order-4
+contiguous allocations in softirq, which fail under memory fragmentation
+and drop whole downlink aggregates (and rmnet ingress deaggregation then
+copies each inner packet a second time).
+
+Since aggregation is false and NET_SKB_PAD is already reserved at the
+front of the RX page, a zero-copy build_skb() path after parsing the
+prepended status header could avoid both the copy and the atomic
+allocation.
+
+[Severity: Medium]
+Does enabling status_enable on netdev-backed AP_MODEM_RX (here and in
+ipa_data-v2.6L.c) also inflate skb->truesize by up to ~32 KiB per
+packet?
+
+ipa_endpoint_status_parse() computes extra from the unused tail of the
+32 KiB DMA buffer and ipa_endpoint_skb_copy() adds it to skb->truesize,
+even though the copied skb does not reference that DMA page and
+ipa_endpoint_trans_release() immediately frees it with put_page().  With
+aggregation disabled, a single packet inherits the entire unused tail of
+the 32 KiB page; when RMNET_FLAGS_INGRESS_DEAGGREGATION is off,
+rmnet_map_ingress_handler() passes that skb straight to sockets, filling
+default receive buffers after a handful of packets and throttling TCP
+downlink throughput.
+
+[ ... ]
+
+> +/* Interconnect bandwidths are in 1000 byte/second units */
+> +static const struct ipa_interconnect_data ipa_interconnect_data[] =3D {
+> +	{
+> +		.name			=3D "memory",
+> +		.peak_bandwidth		=3D 1200000,	/* 1200 MBps */
+> +		.average_bandwidth	=3D 100000,	/* 100 MBps */
+> +	},
+> +	{
+> +		.name			=3D "imem",
+> +		.peak_bandwidth		=3D 350000,	/* 350 MBps */
+> +		.average_bandwidth	=3D 0,		/* unused */
+> +	},
+> +	{
+> +		.name			=3D "config",
+> +		.peak_bandwidth		=3D 40000,	/* 40 MBps */
+> +		.average_bandwidth	=3D 0,		/* unused */
+> +	},
+> +};
+
+[Severity: Medium]
+Can ipa_probe() fail with -ENODATA on valid device trees that omit the
+imem interconnect?
+
+Documentation/devicetree/bindings/net/qcom,ipa-v2.yaml allows
+interconnect-names to be either [memory, config] or [memory, imem,
+config], but both ipa_data-v2.5.c and ipa_data-v2.6L.c unconditionally
+list all three paths, and ipa_interconnect_init() calls
+of_icc_bulk_get() on all of them.  Either the binding should require
+imem for v2.x compatibles or the driver should treat it as optional.
+
+> diff --git a/drivers/net/ipa/data/ipa_data-v2.6L.c b/drivers/net/ipa/data=
+/ipa_data-v2.6L.c
+> new file mode 100644
+> index 0000000000000..a0c76340b0ab4
+> --- /dev/null
+> +++ b/drivers/net/ipa/data/ipa_data-v2.6L.c
+> @@ -0,0 +1,252 @@
+
+[ ... ]
+
+> +/* Endpoint configuration for the IPA v2.x hardware. */
+> +static const struct ipa_gsi_endpoint_data ipa_gsi_endpoint_data[] =3D {
+
+[ ... ]
+
+> +/* Clock and interconnect configuration data for IPA v2.x */
+> +static const struct ipa_power_data ipa_power_data =3D {
+> +	.core_clock_rate	=3D 200 * 1000 * 1000,	/* Hz */
+> +	.interconnect_count	=3D ARRAY_SIZE(ipa_interconnect_data),
+> +	.interconnect_data	=3D ipa_interconnect_data,
+> +};
 
 [Severity: Low]
-Does this comment accurately describe the barrier ordering and what
-ipa_qmi_ready() calls?
+ipa_gsi_endpoint_data[], ipa_interconnect_data[], and ipa_power_data in
+ipa_data-v2.6L.c are a 151-line verbatim copy of ipa_data-v2.5.c.  Could
+both ipa_data_v2_5 and ipa_data_v2_6L share those common v2.x tables in
+one file so future updates do not drift?
 
-Each gating-flag setter executes smp_store_mb() before ipa_qmi_ready()
-reads the sibling flags with smp_load_acquire(), so two racing setters
-cannot both observe a stale false value (if both could return early on
-the final two events of the handshake, no later event would arrive to
-re-run the check).  In addition, ipa_qmi_ready() only calls
-ipa_qmi_indication() and ipa_modem_start(); there is no data-format
-negotiation in drivers/net/ipa/.
-
-> diff --git a/drivers/net/ipa/ipa_uc.c b/drivers/net/ipa/ipa_uc.c
-> index dc7e92f2a4fbb..c50ec2893a85f 100644
-> --- a/drivers/net/ipa/ipa_uc.c
-> +++ b/drivers/net/ipa/ipa_uc.c
+> diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
+> index bc48970d05d2e..2d49156d77228 100644
+> --- a/drivers/net/ipa/ipa_main.c
+> +++ b/drivers/net/ipa/ipa_main.c
 
 [ ... ]
 
-> @@ -153,20 +173,33 @@ static void ipa_uc_response_hdlr(struct ipa *ipa)
->  	 * We can drop the power reference taken in ipa_uc_power() once we
->  	 * know the microcontroller has finished its initialization.
->  	 */
-> -	switch (shared->response) {
-> +	switch (response) {
->  	case IPA_UC_RESPONSE_INIT_COMPLETED:
-> +		if (ipa->uc_loaded)
-> +			break;
-> +		/* The modem can boot (and load the microcontroller) before
-> +		 * this driver probes, in which case no SSR "before powerup"
-> +		 * event has set uc_powered.  The uC-ready signal is what
-> +		 * completes the IPA QMI handshake on v2.x, so accept it
-> +		 * regardless.  Drop the power reference and clear
-> +		 * uc_powered only together: clearing unconditionally could
-> +		 * overwrite a concurrent ipa_uc_power() store, hiding its
-> +		 * reference from ipa_uc_deconfig().
-> +		 */
->  		if (ipa->uc_powered) {
-> -			ipa->uc_loaded =3D true;
-> -			ipa_power_retention(ipa, true);
->  			(void)pm_runtime_put_autosuspend(dev);
->  			ipa->uc_powered =3D false;
->  		} else {
-> -			dev_warn(dev, "unexpected init_completed response\n");
-> +			dev_dbg(dev, "uC ready before modem powerup event\n");
->  		}
-> +		ipa->uc_loaded =3D true;
-> +		ipa_power_retention(ipa, true);
+> @@ -664,6 +716,18 @@ static int ipa_firmware_load(struct device *dev)
+>  }
+> =20
+>  static const struct of_device_id ipa_match[] =3D {
+> +	{
+> +		.compatible	=3D "qcom,msm8996-ipa",
+> +		.data		=3D &ipa_data_v2_5,
+> +	},
+> +	{
+> +		.compatible	=3D "qcom,msm8953-ipa",
+> +		.data		=3D &ipa_data_v2_6L,
+> +	},
+> +	{
+> +		.compatible	=3D "qcom,sdm630-ipa",
+> +		.data		=3D &ipa_data_v2_6L,
+> +	},
+>  	{
+>  		.compatible	=3D "qcom,msm8998-ipa",
+>  		.data		=3D &ipa_data_v3_1,
 
 [Severity: High]
-Can setting ipa->uc_loaded =3D true when !ipa->uc_powered stall the QMI
-handshake on IPA v3+?
+Now that IPA v2.5 and v2.6L are enabled here, can BAM error recovery in
+bam_poll_work() corrupt the transaction ring, strand transactions, or
+reset an active BAM pipe?
 
-ipa_uc_config() enables IPA_IRQ_UC_1 before ipa_modem_config() registers
-the SSR notifier, and ipa_interrupt_config() masks IPA_IRQ_EN without
-clearing latched status bits in IPA_IRQ_CLR.  If a stale or pre-SSR
-INIT_COMPLETED interrupt fires on IPA v3+ while ipa->uc_powered is false,
-ipa_uc_response_hdlr() now sets ipa->uc_loaded =3D true, whereas
-ipa_qmi_signal_uc_loaded() returns early on v3+ without setting
-ipa_qmi->uc_ready.
+When dmaengine_prep_slave_single() fails under memory pressure during
+normal TX/RX traffic and sets channel->err_pending, bam_poll_work() runs
+dmaengine_terminate_sync() and bam_channel_trans_cancel() without
+stopping TX queues, pausing RX replenishment, or serializing against
+ipa_channel_trans_alloc() and bam_trans_commit():
 
-init_modem_driver_req() then sends skip_uc_load =3D 1 in INIT_DRIVER, so
-the modem skips loading the microcontroller and never sends the one-shot
-DRIVER_INIT_COMPLETE request, leaving ipa_qmi->uc_ready false forever and
-preventing rmnet_ipa0 from coming up.  Restricting the !ipa->uc_powered
-acceptance to IPA v2.x (matching ipa_uc_check_ready() and
-ipa_qmi_signal_uc_loaded()) avoids this regression.
+CPU0 (TX/RX producer)             CPU1 (bam_poll_work / NAPI)
+ipa_channel_trans_alloc()
+  free_id++ (used_count =3D=3D 0)
+                                  dmaengine_terminate_sync(...)
+                                  bam_channel_trans_cancel()
+                                    ipa_trans_move_pending(free_id - 1)
+                                    ipa_channel_trans_cancel_pending()
+                                  <softirq NAPI>
+                                    ipa_trans_complete(trans)
+                                      ipa_trans_free(trans)  <-- races
+  /* still populating sgl/data */
 
-> +		dev_dbg(dev, "microcontroller ready; signalling QMI\n");
-> +		ipa_qmi_signal_uc_loaded(ipa);
+If used_count is still 0 when ipa_trans_free() runs, it increments
+allocated_id, committed_id, pending_id, and completed_id a second time,
+corrupting the ring pointers; if used_count is non-zero, NAPI unmaps and
+frees the transaction while the producer is still populating it.
 
-[Severity: Medium]
-Can calling ipa_qmi_signal_uc_loaded() from ipa_isr_thread() race with
-ipa_server_bye() and leave ipa_qmi->indication_sent stuck true across a
-modem reboot?
+A producer hitting the err_pending check in bam_trans_commit() after
+bam_channel_trans_cancel() finishes and before err_pending is cleared
+also returns without calling ipa_trans_move_pending(), stranding the
+transaction between committed_id and free_id until RX replenishment
+exhausts TRE credits and wedges the channel.
 
-Previously, uc_ready, indication_requested, and the resets in
-ipa_server_bye() were serialized on server_handle.wq.  With
-ipa_isr_thread() now entering ipa_qmi_ready() without holding
-modem_sq_lock, it can overwrite the reset of indication_sent:
-
-CPU0 (ipa_isr_thread)               CPU1 (server_handle.wq)
-ipa_uc_response_hdlr()
-  ipa_qmi_signal_uc_loaded()
-    ipa_qmi_ready()
-      ipa_server_init_complete()
-        ipa_qmi_modem_sq_get(...)
-        qmi_send_indication(...)
-                                    ipa_server_bye()
-                                      mutex_lock(&modem_sq_lock)
-                                      modem_ready =3D false
-                                      indication_requested =3D false
-                                      indication_sent =3D false
-                                      mutex_unlock(&modem_sq_lock)
-        indication_sent =3D true  <-- overwrites reset
-
-On the next modem boot, ipa_qmi_indication() sees indication_sent as true
-and skips sending IPA_QMI_INIT_COMPLETE.  The same race can also clear
-initial_boot prematurely, call ipa_modem_start() after the modem went
-down, or send duplicate INIT_COMPLETE indications during normal boot, and
-leaves unmarked data races on the handshake flags.
-
-Protecting the handshake flag transitions with a small lock and releasing
-it before ipa_modem_start() avoids these races.
-
-[ ... ]
-
-> @@ -214,6 +296,15 @@ void ipa_uc_power(struct ipa *ipa)
-> =20
->  	if (already)
->  		return;
-> +
-> +	/* If the microcontroller is already loaded, the INIT_DRIVER
-> +	 * request will tell the modem to skip the uC load, so no
-> +	 * INIT_COMPLETED response - and thus no drop of this reference -
-> +	 * will follow; don't take one.
-> +	 */
-> +	if (ipa->uc_loaded)
-> +		return;
-> +
->  	already =3D true;		/* Only do this on first boot */
-> =20
->  	/* This power reference dropped in ipa_uc_response_hdlr() above */
-
-[Severity: Medium]
-Can an unlocked race between ipa_uc_power() and ipa_uc_response_hdlr()
-leak the proxy runtime PM reference until driver removal?
-
-ipa_uc_power() runs from the remoteproc SSR notifier (ipa_modem_notify())
-without a lock shared with ipa_isr_thread(), and sleeps inside
-pm_runtime_get_sync() between checking ipa->uc_loaded and setting
-ipa->uc_powered:
-
-CPU0 (SSR notifier)                 CPU1 (ipa_isr_thread)
-ipa_uc_power()
-  if (ipa->uc_loaded) /* false */
-  already =3D true
-  pm_runtime_get_sync(dev)
-                                    ipa_uc_response_hdlr()
-                                      if (ipa->uc_loaded) /* false */
-                                      if (ipa->uc_powered) /* false */
-                                      ipa->uc_loaded =3D true
-  ipa->uc_powered =3D true  <-- PM ref never dropped
-
-Once ipa->uc_loaded is true, later INIT_COMPLETED interrupts return early
-and INIT_DRIVER sends skip_uc_load =3D 1, so nothing drops this runtime PM
-reference until ipa_uc_deconfig(), keeping IPA from runtime-suspending.
-Serializing the uc_loaded and uc_powered state transitions with a mutex
-avoids both the leak and the data races on those flags.
+Finally, bam_poll_work() calls dmaengine_terminate_sync() ->
+bam_dma_terminate_all() -> bam_chan_init_hw() without quiescing the IPA
+hardware engine first, violating bam_dma_terminate_all()'s contract and
+risking fatal BAM errors or memory corruption.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-qcom-ipa2-=
-support-v4-0-ac7b6601260d@mainlining.org?part=3D12
+support-v4-0-ac7b6601260d@mainlining.org?part=3D15
