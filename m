@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798006023;
-	b=0LLPrdmHL0ge5gyqC4igXQFGtpmnbyIQUT1Aayv0GKHAWDJBdUtAgfdPc5Vx48FHrQQ0
-	 ZZuezQpKNRD5jeSVRaMY7XL8ifXnJMEgBoTaj+gyL17Hhtc7g+xOOVbBf/0gtILh2z8Wi
-	 4CC3L4W3dKtbspgOZJDxC/3ZDvKshhv6e9iICI5+/jvNesM7QD6L3MqHu7jA9UPuOaYsb
-	 bAjx5Jd8kCkFs+98VmBr3FzJ9adNhcRVG3SHlmTOmRCFYKYY0KL41pX25RzIC2uXeSdo/
-	 kPC9IGuhQlqHu2VJsqXMuLKSzd1AL8s+ljZWblC1LxL3jlKp/cJzOtyTRrJFnoS+DYg==
+	t=1798006049;
+	b=soMwGf3ekWyLttK0JacD/cFZHWdk5QngXaBuMhYxGYmRii4O5QzLYh55T96xXkCWih1W
+	 36qfcNw0N26nmc0s+0md9Ts3jriFmUPq7x7/dUXWX4afwAJdklTzdWXA9DlRroPLrS8Gb
+	 nWXQZzEhPLwXcSWp+Pk+RcC0+C22uxQ6iHc/5Jl/3aIozx6E31DNha6NV6kyJ/n5v6vnS
+	 SQWEqT+yJghFFOsOryGZCRTL86rrUoN8Dtx5J4xPIbD3tZp5Lne/rRkgNTMt9oKFg1acv
+	 pXvLuLfG2+Z0Fb4zzSy9fKCz8ZQrNDwZqjikkhiQsVADU2QsNWhigjr84nK1b4crtIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798006023;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=GXp1xZ+Qn6jbl/DZKvwNJG79JhZhAF60hwuIDN2cePA=;
-	b=Cp7D8LoiqebuYy0dPqEwDYq9NjbQDRfSpAXaXy8Hf4QG1p/7TygvOihERFDjGfzfEvB/
-	 +IgVsbueHED8DJAm2ImValaL0ovHg74nptDBT7GOsBp2GnW4FvXydTD7dUQl8qUZNqZxE
-	 Rqal5cKcYTdMAkrydlBOGxv5+FrjQ5F2cOt9YhQFHdSHgVuWSjq57+D2OQRbW9SPknMTT
-	 5VnYIuLCQdQUi4ev68hdYrrGqz/LO7G9dMwmakVO6N0zrTeTm/DwYU8lDVE1O1gEFgo0Q
-	 4UVUlqPuOxTRoA3bNXQkoNzTIaZ0OLD41F9K3ORdwq1JjsapddpQL+H7L6fvDrR/AjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798006049;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-MTK;
+	bh=CD4RLTtf6eJmBJ91HEQCYs+z4j2fa3DexY0cE0ovIig=;
+	b=a0CJZB+/jDhDKiaJLNo3xSyOXl70RSmnK9gO8rBhropO2ZCEz5FntHQ4v63C+jjkjUB8
+	 BNaEfFyg1klXJeSBdt27e93F2EpCJ8D+Vr7Rl3fwEJ1xAKFoweM6/0rPS1TMkGENnSJeF
+	 /ynj6CM7uxw0+FBCbQfgAHBWlrDTJHngLCXnosOCrhAUaZC7BzNgc6f8NiBsBC2lIPUpY
+	 0zfVk7jyCT/Zh7JunZNXEqSzvhaI5yYxURip4vSVdFPRBm5EGPD3zfs6O7nszb9yHAI8K
+	 IUi+1rHakyLXmnn3X7fuKFsP9huX0ldh4/0eI3imKTsq03XR9OAQNM4Ryxn8lGZMawg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEsONp+Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Il+ox07+;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F2F606A333;
-	Wed, 23 Dec 2026 06:07:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2031606A31A;
+	Wed, 23 Dec 2026 06:07:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2031606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEsONp+Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 004A91F000DA;
-	Wed, 23 Dec 2026 06:07:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798006023;
-	bh=GXp1xZ+Qn6jbl/DZKvwNJG79JhZhAF60hwuIDN2cePA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AEsONp+QaXGekmlf+9YHAVl0Do4vd0bVInn+rvatmwtun3HSR/VXSqrTCz982txHe
-	 qORpO4RJQtfHWSqawOKswcFITKZR8+xzFht3xeVDqUXNN0aQEXUvIeQKV9DHZWc2O3
-	 Uw8gWrQQFV8JgBdpzR7Cf6nQlNmWO/8JAhCB2Nw+pzgHbcg8K4WIHHAYackj2OS1a/
-	 U8Pu5nZtNO1KVgjbMXN7NDF58Myapk/obpr7YGuB0Vr9uXwPz7JewcOJ7dijc8rgpZ
-	 paczquBtD0AswV0kzOPmkT0cHj8UQjaz5UYyW/U4mmF2b0AfHNqjCpFQfB7JGpwzI2
-	 Vbq17el99rYDg==
-Message-ID: <sashiko-outbox-285626@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 20/22] arm64: dts: qcom: sm8150: Add OPP tables for PCIe
- controllers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Krishna Chaitanya Chundru" <krishna.chundru@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261223-qcom_pcie_opp-v1-20-972210baf487@oss.qualcomm.com>
-References: <20261223-qcom_pcie_opp-v1-0-972210baf487@oss.qualcomm.com>
- <20261223-qcom_pcie_opp-v1-20-972210baf487@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Il+ox07+
+X-UUID: 1f0a0d40fe9711f1a7aecdb2598be72c-20261223
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=CD4RLTtf6eJmBJ91HEQCYs+z4j2fa3DexY0cE0ovIig=;
+	b=Il+ox07+W1yxmO3VGxcAlvNQnrQdgXcgd6HEfdXOtHp4mUzfItd45UruWip1nKaKaD80u8GgAVQFdLvYu/pSA1LxRJiXtdVzp6i/2vbxvq6NBYB6d2EzWzJsA/KgYKWxHKNryuwEHeqYOvFyAEO9jUn0muyMNhLIZCJzSuBG9fE=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:7ac25da2-5602-4d7e-bfbb-22fb7badab16,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:e8f0ba28-3d5d-44d8-8341-7b56beda557a,B
+	ulkID:nil,BulkQuantity:0,SF:102|136|160|836|865|888|898,TC:-5,Content:0|15
+	|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:
+	nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 1f0a0d40fe9711f1a7aecdb2598be72c-20261223
+Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
+	(envelope-from <ryder.lee@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1176114244; Wed, 23 Dec 2026 14:07:23 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 23 Dec 2026 14:07:22 +0800
+Received: from mussdccf250.eus.mediatek.inc (10.73.250.250) by
+ mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Wed, 23 Dec 2026 14:07:20 +0800
+From: Ryder Lee <ryder.lee@mediatek.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>
+CC: <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
+	Sam Shih <sam.shih@mediatek.com>, Ryder Lee <ryder.lee@mediatek.com>
+Subject: [PATCH] dt-bindings: watchdog: add MT7629 TOPRGU resets
+Date: Tue, 22 Dec 2026 22:07:15 -0800
+Message-ID: <6b1007058337bd9b7a8fb49567b6db6396472343.1798005764.git.ryder.lee@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,102 +83,38 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 06:07:02 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: qcom: sm8150: opp-level clobbers PCIe required-opps
-  CX voltage
---
+Add the software reset lines of the MT7629 TOPRGU (watchdog), including
+the connsys (WiFi) and connsys MCU resets.
 
-commit 11282ac338d9fc924ef4cb43739ef2746e7d89c3
-Author: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Signed-off-by: Ryder Lee <ryder.lee@mediatek.com>
+---
+ include/dt-bindings/reset/mt7629-resets.h | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-arm64: dts: qcom: sm8150: Add OPP tables for PCIe controllers
+diff --git a/include/dt-bindings/reset/mt7629-resets.h b/include/dt-bindings/reset/mt7629-resets.h
+index 6bb85734f68d..828919eee298 100644
+--- a/include/dt-bindings/reset/mt7629-resets.h
++++ b/include/dt-bindings/reset/mt7629-resets.h
+@@ -53,6 +53,15 @@
+ #define MT7629_PCIE0_USER_RST			30
+ #define MT7629_PCIE0_PIPE_RST			31
+ 
++/* TOPRGU resets */
++#define MT7629_TOPRGU_INFRA_SW_RST		0
++#define MT7629_TOPRGU_ETHDMA_SW_RST		1
++#define MT7629_TOPRGU_DDRPHY_SW_RST		6
++#define MT7629_TOPRGU_INFRA_AO_SW_RST		8
++#define MT7629_TOPRGU_CONN_SW_RST		9
++#define MT7629_TOPRGU_APMIXED_SW_RST		10
++#define MT7629_TOPRGU_CONN_MCU_SW_RST		12
++
+ /* SSUSB Subsystem resets */
+ #define MT7629_SSUSB_PHY_PWR_RST		3
+ #define MT7629_SSUSB_MAC_PWR_RST		4
+-- 
+2.45.2
 
-This commit adds operating-points-v2 tables to the SM8150 pcie0 and pcie1
-nodes to describe supported link speeds, widths, required power domain
-OPPs, and interconnect peak bandwidths.
-
-> diff --git a/arch/arm64/boot/dts/qcom/sm8150.dtsi b/arch/arm64/boot/dts/q=
-com/sm8150.dtsi
-> index aa76d7ac38023..f79ca01fee676 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8150.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sm8150.dtsi
-
-[ ... ]
-
-> @@ -1916,6 +1918,34 @@ &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>,
-> =20
->  			status =3D "disabled";
-> =20
-> +			pcie0_opp_table: opp-table {
-> +				compatible =3D "operating-points-v2";
-> +
-> +				/* 2.5 GT/s x1 */
-> +				opp-2500000-1 {
-> +					opp-hz =3D /bits/ 64 <2500000>;
-> +					required-opps =3D <&rpmhpd_opp_low_svs>;
-> +					opp-peak-kBps =3D <250000 1>;
-> +					opp-level =3D <1>;
-> +				};
-> +
-> +				/* 5.0 GT/s x1 */
-> +				opp-5000000-2 {
-> +					opp-hz =3D /bits/ 64 <5000000>;
-> +					required-opps =3D <&rpmhpd_opp_low_svs>;
-> +					opp-peak-kBps =3D <500000 1>;
-> +					opp-level =3D <2>;
-> +				};
-> +
-> +				/* 8.0 GT/s x1 */
-> +				opp-8000000-3 {
-> +					opp-hz =3D /bits/ 64 <8000000>;
-> +					required-opps =3D <&rpmhpd_opp_nom>;
-> +					opp-peak-kBps =3D <984500 1>;
-> +					opp-level =3D <3>;
-> +				};
-> +			};
-
-[Severity: High]
-Does combining opp-level with required-opps here overwrite the SM8150_CX
-voltage corner vote?
-
-Both pcie0 and pcie1 attach to a single power domain (PCIE_0_GDSC or
-PCIE_1_GDSC, subdomains of SM8150_CX with no OPP table of their own).  For a
-single-domain device with required-opps, __genpd_dev_pm_attach() binds
-required_devs[0] to the PCIe controller device itself.
-
-When qcom_pcie_set_max_opp() scales up during probe or resume to
-opp-8000000-3, _set_opp() applies the required OPP and then immediately
-applies opp-level on the same device:
-
-drivers/opp/core.c:_set_opp() {
-	...
-	if (!scaling_down) {
-		ret =3D _set_required_opps(dev, opp_table, opp, true);
-		if (ret) {
-			dev_err(dev, "Failed to set required opps: %d\n", ret);
-			return ret;
-		}
-
-		ret =3D _set_opp_level(dev, opp);
-		if (ret)
-			return ret;
-	...
-}
-
-_set_required_opps() votes rpmhpd_opp_nom (256) on SM8150_CX, and
-_set_opp_level() immediately overwrites that performance state with 3.
-Because the GDSC has no OPP table, dev_pm_opp_xlate_performance_state()
-passes level 3 unchanged to SM8150_CX, and rpmhpd_set_performance_state()
-clamps it to enable_corner (48) right before link training.
-
-Once the link trains at 8.0 GT/s, qcom_pcie_icc_opp_update() hits the cached
-max OPP and returns early, leaving SM8150_CX under-voted during Gen3
-operation and risking link training failures or instability.  The same issue
-affects all entries in pcie1_opp_table.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-qcom_pcie_=
-opp-v1-0-972210baf487@oss.qualcomm.com?part=3D20
