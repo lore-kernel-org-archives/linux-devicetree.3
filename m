@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042843;
-	b=Y0OMYm1+f4MvMZrXlix8aQvKBcPKpfntRCYIw3V/cvze55ySR70uOaqWbZEu4nR0GvI8
-	 sQS/Ol3eZHBsc17SF+BQlazWcntS8oAI1WG6hd+nQgfUyDv+fuOQUS86wY+MRxVKFA24R
-	 vy6BlcnOmV/iRuL5Lpiz2P2ppe477Z1oK+H4aNfX2kblNpCGyIuSrTAN5hrCKGikfNbVZ
-	 PgA1AnBK1ORi6vq4HRjkuypLh9Itm7QN0aPf+c3HdN9xRwCgOMJVU2SRTuYYX/arInWMG
-	 EEGOIxzc0OnFQnkVkj8Q+rdDo7OSWLjovgXFBh/uwAxZVSLH3YsKGQRSuUyfiMHDnLw==
+	t=1798042845;
+	b=gST4aiR+R66CQ/kXGk/N9QF9iMqDk1Ir46X7DJ+oKChhbLTywlojDrm/uApQvoAuhxZF
+	 jF6BqVVLiotVnh7+okfujy+xWQffwoOd7nYSPGlWw4f5d4aH8gn7twLRkijFPXTZRcIFG
+	 6mERgdFBhfWaeDo+nkqf9UgCydGMrwqhGZbxGadzM+L2W2Y1sA/o6Ya4woLYo1nh7Yk8c
+	 YMc2PRpYYgTyKVmib3IX+QPxJj6KBLXWCJNEDgdW2c8ceW/HMdwyA/lpveRSglJO8QpeE
+	 6xmuy1tCtmJqy159e2vHCIo672vPzlmGTRVZU87IJrTcX8gN+j85IhKrZIUfhKupL4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042845;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zNHEKCIMxtnuaEOSyxbQOVWvOr6WLdX+LqfG/FyRdf0=;
-	b=aVSjy/9JvjkzdwovfwH8Atp+3oT8K/YGyYZHRYIYJElJWw0V4GTMESjUWDwgY0RFT9em
-	 rcIQcyp8sKMJc8HAgPw/SECyMdp0Q+dsJqnx+QB8a0HKE+mWokQkRZMocrvfpYX+VB+C/
-	 6PsaNheQq6zakDQ8CfoJlYFpT/XuJOtNVPGQvqIky2z6aZsdwv6ALhAzoyZdMr0KxvFk5
-	 ZwjjZ7vLV/Wlp0SW+iHOqQD7JZXGf4e8jPPn6muH3mPgZfPmAsNc7gQjbOr5swDlvdu5h
-	 cHtNS7w6FGOPvUrhbh7uIeGx+I2n5kFuubZVmuVr2GlmZQaS+tkJb6g3ST3fAlpGZJg==
+	bh=8IXfI4DJSxvIB7TG7srOYOSCvYdlVoLranH/cZ/6eFc=;
+	b=ELtuU8GA0yeO5yxr0VsX5As+le+zfyvalFhdtZFCc+mCQiitYfL6HiwE/hplY50jeYPj
+	 Yy63LPNVl6V9OIQB8HOlXReSRE2ne8TSpqfwWWNlcvxda1GBRFfW/MvPH4qRpEJRJQZWF
+	 /7ywFfMbYp2knU1BKBCA0BWvaAfEg7yPBZVK73stTHdOxwrSs4gdNpi1kSqzz7TbMHzfi
+	 f7FY2XTIH0CpJFNu6GDxdq/IAKOTzLIU1T5hELhadouXdWiuRcx8WGOdpW53BP1ZzXXaK
+	 jZIs75kfV0TcrGbjd7j71/cpsWWLwui7340JsPGeros5ivuMJBW4C8kye5xJLelW6KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5o70noZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBLMaPcN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F7E606A690
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 16:20:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A42606A68C
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 16:20:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5o70noZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43D341F00ACA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBLMaPcN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E53BB1F000D9;
 	Wed, 23 Dec 2026 16:20:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798042843;
-	bh=zNHEKCIMxtnuaEOSyxbQOVWvOr6WLdX+LqfG/FyRdf0=;
+	s=k20260515; t=1798042845;
+	bh=8IXfI4DJSxvIB7TG7srOYOSCvYdlVoLranH/cZ/6eFc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I5o70noZLOZwAfbKgv/5M0SCYAKMgNP4m7ojApO5FmYbL1Qn6qoVCOQL5Kt29vBFx
-	 Mc1M1kQYUEiIk62T46p6bmkZSj7jAdfHp9IMAfL1qeSyrxprIWQgPnQE0lEO7qISbE
-	 6DdHedLkXLzsbBzRfcO/Ky8gWfekqE0zccW8PLFYMOFCJypvXVLhsRiWZ3rzLy2IzV
-	 IQ4Gax9Paq+iYsBi+FsL2BtSHLvMiA1kLqN8A7zAahK+oHjF5ST1QQlcNHs3mheRdJ
-	 FE8fl5f6QqYtD2jgTONkSVj+XbkVTv42KD2Q8w5os3nWJHokqn8T2Mk5NnHXZ89IAp
-	 FQdgqD8VkdGIA==
-Message-ID: <sashiko-outbox-286381@kernel.org>
+	b=VBLMaPcNox5r0Cr6gbQVJF6pCuyaqiHmXH7B/x5mpTrz1WBds9kyPigkm5L+/ePan
+	 OOF1DoMiVMkrDJqiEi1Gm/K6W/40LxhGjWCETzOjACvO7Z0rU7wUUcJdpJxZzFd477
+	 RzcOaEa33P0lABo2RKPXlpDbeNna6MJpmZJTlCWzOqBeaj2O75htuAAxJpX3CjRwXd
+	 l+BkBU0UypVGy4aQE6SEtxZdBtinlrrJpoYOuXC78vvvr5hCyT+UklTzNPNo4FOiaB
+	 O7QkJ3PxpF9hDpZ2+robE5ri0fvUq2eN6eVWUYeqVjzUtelUFRf7O+2P8BnzlkqLdI
+	 XH06nqPJ3LLTQ==
+Message-ID: <sashiko-outbox-286382@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v27 12/15] net: phylink: add .pcs_link_down PCS
- OP
+Subject: Re: [PATCH net-next v27 13/15] dt-bindings: net: pcs: Document
+ support for Airoha Ethernet PCS
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Marangi" <ansuelsmth@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222-phylink-generic-pcs-v27-12-b8ad23a7bcc1@gmail.com>
+In-Reply-To: <20261222-phylink-generic-pcs-v27-13-b8ad23a7bcc1@gmail.com>
 References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
- <20261222-phylink-generic-pcs-v27-12-b8ad23a7bcc1@gmail.com>
+ <20261222-phylink-generic-pcs-v27-13-b8ad23a7bcc1@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,99 +61,160 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 16:20:42 +0000
+Date: Wed, 23 Dec 2026 16:20:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] net: phylink: use-after-free from wrong arg in
-  phylink_detach_pcss()
-- [Medium] net: phylink: missing RCU grace period arming in
-  phylink_del_pcs()
+- [Medium] dt-bindings: net: pcs: airoha,scu targets non-syscon scuclk
+  and bypasses PHY
+- [Medium] dt-bindings: net: pcs: #pcs-cells =3D 1 conflicts with
+  ethernet-controller.yaml
+- [Medium] dt-bindings: net: pcs: pcs-pcie reg ranges overlap
+  airoha,en7581-pcie-phy
+- [Medium] dt-bindings: net: pcs: missing resets properties rejected by
+  schema
+- [Low] dt-bindings: net: pcs: unwieldy per-compatible conditionals in
+  new binding
+- [Low] dt-bindings: net: pcs: description lists 10BASE-R instead of
+  10GBASE-R
 --
 
-commit a33318e611fb411e65977fdc169e591b4595b92e
+commit acd3abdced69f8d79daed5410cb356e9a8b530b7
 Author: Christian Marangi <ansuelsmth@gmail.com>
 
-net: phylink: add .pcs_link_down PCS OP
+dt-bindings: net: pcs: Document support for Airoha Ethernet PCS
 
-This commit adds a .pcs_link_down callback to struct phylink_pcs_ops and
-invokes it from phylink_link_down() after .mac_link_down().
+This commit adds the Device Tree binding schema for the Airoha AN7581
+Ethernet PCS and SerDes blocks.
 
-> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-> index 2e6a43e279a2d..c8493cd6f2950 100644
-> --- a/drivers/net/phy/phylink.c
-> +++ b/drivers/net/phy/phylink.c
+> diff --git a/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml b/=
+Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
+> new file mode 100644
+> index 0000000000000..9c1d116c1b016
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
+> @@ -0,0 +1,261 @@
 
 [ ... ]
 
-> @@ -2058,6 +2064,9 @@ static void phylink_link_down(struct phylink *pl)
-> =20
->  	pl->mac_ops->mac_link_down(pl->config, pl->act_link_an_mode,
->  				   pl->cur_interface);
-> +
-> +	phylink_pcs_link_down(pl->pcs);
-> +
->  	phylink_info(pl, "Link is Down\n");
->  }
+> +description:
+> +  Airoha AN7581 SoC expose multiple Physical Coding Sublayer (PCS) for
+> +  the various Serdes port supporting different Media Independent Interfa=
+ce
+> +  (10BASE-R, USXGMII, 2500BASE-X, 1000BASE-X, SGMII).
 
-[Severity: High]
-In commit "net: phylink: introduce internal phylink PCS handling", can
-phylink_detach_pcss() leave dangling pcs->phylink pointers that cause a
-use-after-free?
+[Severity: Low]
+As reported by Benjamin Larsson on RFC v5 [1], should 10BASE-R be
+10GBASE-R here and in the commit message?  The hardware and PCS driver
+support PHY_INTERFACE_MODE_10GBASER.
 
-drivers/net/phy/phylink.c:phylink_detach_pcss() {
-    ...
-	list_for_each_entry_safe(pcs, tmp, &pl->pcs_list, list) {
-		phylink_pcs_clear_phylink(pl, pl->pcs);
-		list_del(&pcs->list);
-	}
-    ...
-}
+[ ... ]
 
-phylink_add_pcs() sets pcs->phylink to pl for every PCS on pl->pcs_list,
-but the loop passes pl->pcs instead of pcs to phylink_pcs_clear_phylink().
-Every other PCS (or all of them when pl->pcs is NULL) stays pointing at pl.
-
-After phylink_destroy() frees pl, a later phylink_pcs_change() dereferences
-the freed struct phylink via rcu_dereference(pcs->phylink).  Re-attaching
-that PCS to a new phylink instance also hits WARN(owner, ...) in
-phylink_add_pcs().
+> +  airoha,scu:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description: phandle to the SCU node required to configure
+> +      the serdes line to the correct interface mode.
 
 [Severity: Medium]
-In commit "net: phylink: support PCS provider release", does
-phylink_del_pcs() skip arming the RCU grace period needed before freeing
-struct phylink?
+As reported by Jakub Kicinski on v22 [2], won't looking up airoha,scu via
+syscon_regmap_lookup_by_phandle() in airoha_pcs_probe() return
+-EPROBE_DEFER on every attempt?
 
-phylink_del_pcs() writes rcu_assign_pointer(pcs->phylink, NULL) directly
-instead of calling phylink_pcs_clear_phylink(pl, pcs).  Because only
-phylink_pcs_clear_phylink() calls start_poll_synchronize_rcu(),
-pl->pcs_rcu_state remains at get_completed_synchronize_rcu().
+In arch/arm64/boot/dts/airoha/en7581.dtsi, scuclk only has compatible
+"airoha,en7581-scu", not "syscon", and en7581_clk_hw_init() never calls
+of_syscon_register_regmap().  Updating REG_NP_SCU_SSTR and REG_NP_SCU_SSR3
+through a separate regmap also bypasses priv->lock in
+drivers/clk/clk-en7523.c, which already exposes SerDes mode selection via
+#phy-cells =3D <1>.
 
-CPU0                                CPU1
-                                    phylink_pcs_change(pcs, up)
-                                      rcu_read_lock()
-                                      pl =3D rcu_dereference(pcs->phylink)
-phylink_remove_provider_pcs()
-  phylink_del_pcs(pl, pcs)
-    rcu_assign_pointer(pcs->phylink, NULL)
-    list_del(&pcs->list)
-  phylink_pcs_rcu_wait(pl)
-    cond_synchronize_rcu(...)  (no-op)
-phylink_destroy(pl)
-  phylink_detach_pcss(pl)
-    phylink_pcs_rcu_wait(pl)   (no-op)
-  kfree(pl)
-                                      READ_ONCE(pl->pcs)  <-- use-after-free
-                                      rcu_read_unlock()
+Using the generic phys property instead of airoha,scu would avoid both
+issues and also allow airoha,an7581-pcs-usb to reference
+AIROHA_SCU_SERDES_USB1 alongside usb0_phy.
 
-Both phylink_update_pcs() and phylink_remove_provider_pcs() call
-phylink_pcs_rcu_wait(pl) after phylink_del_pcs(), and phylink_detach_pcss()
-calls it again before kfree(pl), but each returns immediately while a
-concurrent phylink_pcs_change() reader can still dereference pl.
+[ ... ]
 
-Calling phylink_pcs_clear_phylink(pl, pcs) in phylink_del_pcs() would arm
-pl->pcs_rcu_state for those waits.
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - airoha,an7581-pcs-eth
+> +              - airoha,an7581-pcs-pon
+
+[Severity: Low]
+This isn't a bug, but should this new binding be split into separate
+schema files instead of combining three divergent layouts under large
+per-compatible allOf conditionals?  The eth/pon, pcie, and usb variants
+differ in reg/reg-names counts, #pcs-cells, phys, and airoha,scu, leaving
+almost no shared constraints at the top level.
+
+[ ... ]
+
+> +        "#pcs-cells":
+> +          const: 1
+
+[Severity: Medium]
+As reported by Jakub Kicinski on v22 [2], will dtbs_check reject Ethernet
+MAC nodes that reference airoha,an7581-pcs-pcie with pcs-handle =3D <&pcs N=
+>?
+
+Documentation/devicetree/bindings/net/ethernet-controller.yaml restricts
+each pcs-handle entry to items: maxItems: 1 (a bare phandle with no cell
+arguments), so 2-cell references fail validation unless that schema is
+updated alongside this binding.  The binding also does not document the
+meaning or valid values of the specifier cell.
+
+[ ... ]
+
+> +additionalProperties: false
+
+[Severity: Medium]
+As reported by Jakub Kicinski on v22 [2], does omitting resets and
+reset-names here prevent Device Trees from supplying the "mac" and "phy"
+resets requested by airoha_pcs_probe()?
+
+With additionalProperties: false, any DT node that provides those resets
+fails dtbs_check, while a node that passes validation leaves the reset
+sequence in airoha_pcs_setup_scu() as a no-op.
+
+[ ... ]
+
+> +    pcs@1fa04000 {
+> +      compatible =3D "airoha,an7581-pcs-pcie";
+> +      reg =3D <0x1fa04000 0x1000>,
+> +            <0x1fa50000 0x60>,
+> +            <0x1fa50a00 0x164>,
+> +            <0x1fa54000 0x450>,
+> +            <0x1fa55900 0x338>,
+> +            <0x1fa56000 0x300>,
+> +            <0x1fa05000 0x1000>,
+> +            <0x1fa60000 0x60>,
+> +            <0x1fa60a00 0x164>,
+> +            <0x1fa64000 0x450>,
+> +            <0x1fa65900 0x338>,
+> +            <0x1fa66000 0x300>,
+> +            <0x1fa5a000 0x1000>,
+> +            <0x1fa5b000 0x1000>,
+> +            <0x1fa5c000 0x1000>;
+
+[Severity: Medium]
+As reported by Jakub Kicinski on v22 [2], won't the pcs_ana, pcs_pma0,
+and pcs_pma1 ranges (0x1fa5a000, 0x1fa5b000, 0x1fa5c000) fail to map with
+-EBUSY when pciephy is enabled?
+
+In arch/arm64/boot/dts/airoha/en7581.dtsi, the enabled-by-default
+airoha,en7581-pcie-phy node already claims those same three regions.  Both
+airoha_pcie_phy_probe() and airoha_pcs_init_named_regmap() call
+devm_platform_ioremap_resource_byname(), so the second driver fails probe.
+
+Forbidding phys on this node also prevents boards from using one PCIe
+SerDes lane for PCIe and the other for Ethernet.
+
+[1] https://lore.kernel.org/r/5f3b3b38-1b53-4b9a-9673-de4ca321b3f1@genexis.=
+eu
+[2] https://lore.kernel.org/r/20261121232654.1365615-1-kuba@kernel.org
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-phylink-ge=
-neric-pcs-v27-0-b8ad23a7bcc1@gmail.com?part=3D12
+neric-pcs-v27-0-b8ad23a7bcc1@gmail.com?part=3D13
