@@ -1,143 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798047299;
-	b=dgm6tVbDdhI0beWUmMn+cw5wcD1NjKgNDcvJ4N3OSsvNRpOFKAfw427p2g33owEO916d
-	 t0mghsWYbiE/CqBZTbvmGt6Hog0RZFVvfRajQKlmJ7/OoCIZV4R/MOD+7irur3FE5jO4e
-	 2H0ZTNjpzB1kEn2bvQqKifpphcgi0x95/bmdz2x37ZyPELjIoUTIyHCC7PNvjwWg3Q7F5
-	 R9LGHYg8ik//pyjiEerzs1rt0qm8Ugn3fTdeJ8lB+nFqOMafTRfKy+V5/7t5ch3fT/IAK
-	 sygT76YLQ1x5cgxgM1e2glHWbuaSsA97oFzTohRkoqI8CyKkhWfG52uxfy1rw+b9CCA==
+	t=1798047320;
+	b=X9W8xj//jSvjmXhF30L5FyiAW3cFlk5GskdJi/3l2G4/S9sbw3v0t9Q1bpf1QTUL6tqO
+	 /nOePiYhMGzVxiQOSjT3u5IuI76QDPW6SYa29zqzb9k057/+UPGkNiwhqyEYJUzhCSDEs
+	 0lFo4nffZ3UZ+iX6YpTG1JVVqHtydJnHub1M7MneJedq0iz+oazRns3tOybxyVs6UklnM
+	 oieryyWOSGy9jMWwHWoi2pHKhP2fiI1G7sgU22tpKT8R1MMeXk3Ua8nDZzcHhevq2+voa
+	 Kg+mE/WG36RLqHkQAe9MDswEEyIrM8PUrvA6HCeOHHGSC81DmUO5bGs/gx1js34qG0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798047299;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=37m+T6AwKE0uZUkhMqHWAewETjCCS72D6V7DKiWgKfk=;
-	b=fEQV+BXE3Hn0Iin/nUfXGZBKk/X34ccjm/QrEEaPBUHsvfrtXaBuIX9uz0R5CAGR5sS5
-	 tLygmqd32avYSkc1Y+NcU/S9K6ZFOYKD4gg/5mLMs+ennR6s1VO+N9Jcx1mhhhvp6kyhJ
-	 PsOmUh5mYWqDqEvTuO6PnjFgtIsc3WXf1iCdJFc4jf4xMPF4VPT+xWOj3EfgzW21keFGV
-	 lbDlJk/nTX8qQZKmb0DU5ivCj5AadVkgA0VzTRAT2anYfH127HDIHVW3qIDvel//Z4Deo
-	 ESimPAq1mq+dkbjUq9F8UNdxDwJ/Toq1Vacl1gseFVjslNpIm0Kfb7wemtoLybpK4+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798047320;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=c/gY2u97WrbafBICoGypkzpkuCiZT80onFfX670kjCI=;
+	b=U9XaozEpHMYQFhlI92H503TVVfgKHMsamBCigmaz0vJWzh+vAG3g+tMU7H7VC2NroZ8+
+	 s6sHEJ1+0qvJ/xcPlUGrsY6qbH/pVZj0B/Q4VP5pYNvq8kF9+xWvD9Dx5b8OIgr7/Qg9R
+	 f+kp7BTlKiYS2nbSBTKR4LIeB9CfzB1XgosDopinkQih1QgvIL0cHixRLS/BlgdYctO+c
+	 NaVhcrDvjzNvkiDay0PkCBsLc7LQlWOxoWIe2sQyDE4ULEXkMrvsrktuyFA7fZxxiJE6y
+	 qwWHX7eqtOctiDGxdOGsJloMJYkdB+CKEmlkXhj+ygnY/c/WdSq2RuODTTPmdfQl4bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OC5N1INy;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WmJw6Rov;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehT3Yjse;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BEE1606A31F
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:34:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BEE1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DED606A31A;
+	Wed, 23 Dec 2026 17:35:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OC5N1INy;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WmJw6Rov
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFpB1m3167669
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:34:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=37m+T6AwKE0uZUkhMqHWAewE
-	TjCCS72D6V7DKiWgKfk=; b=OC5N1INygtu0meQTzzrdkjb76x7EQTXJKRoT7O1Y
-	POlQYe76/Dz7Y3bKisBCo4nVcjssSgmUKXjrwFqsbXWMAwkrbyBeVRU4Ddsk6GyS
-	DERiVzREaprBNOmtngH7X4c4EYPG6GzoelYtd0Gz/EBTiLcpltGACQS9fiQj7UF6
-	F/1OI5Eddw8cwTqz2RLaTcVZkNJI8NgxDLYx8UGeJXM3rlNsXIe2EIPoKnEi71/a
-	ZDGjtr7PvhDQPaIvL01e2sUTGwktGbsG/5aTgFEXCGwUrmiaj41h3tmGoPXMZAe/
-	9eXjU/cdVV3J0FpGtgDrApnyXPXxF+DdjDyPkPgsPw5ggQ==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrfxngm5c-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:34:57 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94c91069873so380179685a.2
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 09:34:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798047296; x=1798652096; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=37m+T6AwKE0uZUkhMqHWAewETjCCS72D6V7DKiWgKfk=;
-        b=WmJw6RovTMhMZHP4tOITOKFbSXWlV7YLHGjlbIVeGIciXNoUT9REKmisFhDIlHXvaX
-         Wa/qSnpjAxqaW/LCiIDQtrJRUZb81CN7MRlV3rq5EN4078W0v2AMaV2ImabWnDaxB/aP
-         MvwxqZnxjioPPXMw0j+k8amogrmU+nJ87Ki+aBrzhsnPBFfg48SvWvHHRfo7twNXAKuV
-         Dwc98JypFxUsqeWdK+17J2eDk2uaNg2rTLTI+aH8THkEieykUQzDM2zWIm/R6effKdUE
-         /S1jixNOa7LP94V1zg2XbsyYKsmFO0RgL8fg0mj+Z3WBP0W26U7xQQqioXURa7eQ0aOc
-         gWHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798047296; x=1798652096;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=37m+T6AwKE0uZUkhMqHWAewETjCCS72D6V7DKiWgKfk=;
-        b=Yzj5bFRxCAnE1f/L3z/ZQICGypXrKo6pkmK/MMV/WCq9vA+psC7xKtw8uvFo1YE/q5
-         O76Ry4YhI3rJ8/vJOlUNZ9j7RaajWtNDwrzEvOOoX/kb/DigqGVotw751ZwwkPghUGxx
-         VykYgtDpHzZT4ywceIl1QRHeG2Ral+6nmeZ3UKsT/f/Y/PLCOYVWs+iIhZI26LXSn9QT
-         +G0O6N7ErXcys/bBt0fTGj0LCdQKXuHvRxizKKvNBAPurE44q6Sjig5HblJdLZZVJ88S
-         jmV0Z4piHpTIHunWpJhniFbYyMB1TXtGrT8yKoHCe7YFUHmmscenEKibzolRpLE1KUEn
-         FBWA==
-X-Forwarded-Encrypted: i=1; AL+hErGOE5Yh1iiajyPZTbs66fmyvpn04oeX9rgxV/09qLLkW1zx6hzVekWZNwiA2biCqv6TMrBqvaDXtOmZ@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUhl9r467YkFlVkungZHW6n5zNe7skN+4jeXT+7XNIqdNVELN5
-	iCGIkF+d2pr+2L6pvibAPHtBpGwDTpI/+dUhL2lZAA+G8SSsI2r5WFahm1yZOJbq559fgeYFQgn
-	j/Yul83+qS8DCFSBpnSi3b3sjernqKRGDedGDCUo0HnfY+Rc2CaleeVaO5avi6vqj
-X-Gm-Gg: AZFdTZeLisMavQBaqvAN7ADea7xZsRBw7kkFmfx8YJPAJuw/9hb8b5XClk91NVaAMSJ
-	1gSOEl3MgCpxpxu0IQGL6OYL8/nAc0xf4Sh7pHuCNm6UjCWz6mWic+ptuqVgpKkpGRF06PejkrB
-	PmcSyPM7RqNb+OwkJeqwb3fdkUvOCQ1J9ZBurAlmvDNc2WZDmmlcLI+HUa+PJb/gnRIbHPFQ+qh
-	xc1F2MnASMuQYki5imwdLWXjJdCkyWv7l6e7AKRq/v8EMc3n9LkdpyuJwxZ5BpTRNK5O0YYKteV
-	eSEN5clecaPj3NmAubhDILi1G9c9DloBYGjIW5Mb3hfOgyxKg4FK2LKdTKDJBTgdM/gYEINBTaU
-	N/WOGbchhEEHptD81KER4FJKTkebuQ+JU7K+xOSKGhA8ILi/x6836QmPTLfUlonJkB3DRF9Ywnh
-	U=
-X-Received: by 2002:a05:620a:44c9:b0:93f:3120:6c82 with SMTP id af79cd13be357-9562d74d2b7mr1057308185a.78.1798047296198;
-        Wed, 23 Dec 2026 09:34:56 -0800 (PST)
-X-Received: by 2002:a05:620a:44c9:b0:93f:3120:6c82 with SMTP id af79cd13be357-9562d74d2b7mr1057301385a.78.1798047295428;
-        Wed, 23 Dec 2026 09:34:55 -0800 (PST)
-Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm397391635e9.13.2026.12.23.09.34.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:34:54 -0800 (PST)
-Date: Wed, 23 Dec 2026 18:34:53 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Serge Semin <fancer.lancer@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
-        Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Richard Cochran <richardcochran@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
-        Jose Abreu <joabreu@synopsys.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
-        netdev@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
-        Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>,
-        linux-rockchip@lists.infradead.org,
-        bcm-kernel-feedback-list@broadcom.com
-Subject: Re: [PATCH RFC net-next v2 11/11] net: stmmac: qcom-ethqos: Add
- Qualcomm Nord support
-Message-ID: <aywGPSfRthyBDVzs@lore-desk>
-References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
- <20261222-qcom_xpcs_nord_emac-v2-11-8c0578d96f8a@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehT3Yjse
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573F71F000DB;
+	Wed, 23 Dec 2026 17:35:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798047319;
+	bh=c/gY2u97WrbafBICoGypkzpkuCiZT80onFfX670kjCI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ehT3Yjse1GxyJuQYZS4N/yltT6FLzJJRwkYtvGXlc33tsVaq6w0DMPtbbikxdVmmL
+	 UwpKv/N+7MFEdZoVFep90fKuIJ+hjZolS+P8p9ySNXP8edt77hApvuFSRCja1H8Lfx
+	 +ygYd+LfGYNc2BVRvTcRdU8bHLdpt9iIqgcwNdzOpIIe0kOPal6iRP+NYTeddOnRk2
+	 9FwavVyIDrsF4BsJrYVckH92EtUPX2elY2YAk1JsgRrPy8Us9mMtRC7rgG2obkDJnz
+	 5+HXfT9mhwTjMMVgWQazgisC2gJdRIb1r7H+Oo4p2eaA055WvzlcUk6OqaDWda73v3
+	 umRGFicNg2zhg==
+Date: Wed, 23 Dec 2026 17:35:08 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Marcelo Schmitt <marcelo.schmitt@analog.com>
+Cc: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <devicetree@vger.kernel.org>, <linux@analog.com>,
+ <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
+ <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
+ <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>
+Subject: Re: [PATCH v3 4/5] dt-bindings: iio: adc: Add ADA4355
+Message-ID: <20261223173508.1c46d648@jic23-hlaptop>
+In-Reply-To: <9f9cb544d88da4826de9614aeebc2dd3606ba3ed.1797961545.git.marcelo.schmitt@analog.com>
+References: <cover.1797961545.git.marcelo.schmitt@analog.com>
+	<9f9cb544d88da4826de9614aeebc2dd3606ba3ed.1797961545.git.marcelo.schmitt@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -147,411 +64,50 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="pBHzB30s507IBh3W"
-Content-Disposition: inline
-In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-11-8c0578d96f8a@oss.qualcomm.com>
-X-Proofpoint-GUID: EJK9YRqc-_BjEUHGX1WkG001H5Sk4JuY
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfX9Kl54KonQwRH
- tGdTTgsT662/t0o0IEAbV70zuBHxis45ROl4Ueb9ez9tsTyak9o+AXa5GNcrA+g6Oy+WQOH9PfU
- Raz/xRF2cNijvze3Sj2iUfVQ+ry4Eu3NCnnXpdivL38BWazY9xAVBk7NXBnTnhb+rxxF3ALJYgb
- XNUJdRNnH0WGg+kwI6XU+oYj0XXyvMqs7rsMrO82GcSl5Xyg4fCwsfO0RBDFZ+vPLA6BTLG5tFH
- d3tRgLltncxASlglU7/RHKuE9Fo6PKdKvKih2NYnhef/ZYpY9rQqJeZFGyAzxPmO0AhU/BXm2th
- FNvsrClJ57LaIf/d1FxzDuT9SfyYK9GxBbv46F9H0JO+FlO+T9DCLKpZmT+TXbuG8i5UUlYGkgv
- CfgK9CJmh5sZTg89PRS8li3zKtsWZYuVGnWb9mjMQS/cWGN2sBa6Rb1p60Ymn/3rMBYckt0Cgpv
- y2rgWGG96I3nA2qGMkg==
-X-Proofpoint-ORIG-GUID: EJK9YRqc-_BjEUHGX1WkG001H5Sk4JuY
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfX90tPgjC8xeXe
- J+WHZRSxPoWxR54PEbIGoPX8ypqTWcwlPn3nS6MG6bHK2QmvYUhVc62wh4W7hQ/xXp6BSDBH+uR
- uSfgLQ+RcQ0mRPoc+g9fgjSD7G7214Q=
-X-Authority-Analysis: v=2.4 cv=J4U/fwnS c=1 sm=1 tr=0 ts=6b2c0641 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
- a=EKleleW2qPxs09qVnT8A:9 a=CjuIK1q_8ugA:10 a=X_XEsEo1HjQtIMFiV-IA:9
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
- malwarescore=0 phishscore=0 suspectscore=0 spamscore=0 impostorscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612230067
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
---pBHzB30s507IBh3W
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Tue, 22 Dec 2026 15:00:51 -0300
+Marcelo Schmitt <marcelo.schmitt@analog.com> wrote:
 
-> Qualcomm Nord provides two ETHQOS controllers based on the Synopsys
-> DesignWare 25GMAC IP.
->=20
-> The Nord integration uses platform-specific MTL queue, DMA channel and
-> timestamp register addresses. Add the Nord platform data, describe its
-> register layout and configure the wrapper for the negotiated USXGMII
-> speed.
->=20
-> Add the platform-specific loopback control needed while the MAC is being
-> initialized, and configure the Ethernet SerDes for USXGMII.
->=20
-> Disable EEE since it results in an unstable datapath with the AQR113C
-> PHY on the Nord RRD platform.
->=20
-> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-
-Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-
+> The ADA4355 is an integrated analog front-end and 14-bit analog-to-digital
+> converter with a serial LVDS data interface.
+> 
+> ADA4356 is similar to ADA4355 but has a different set of selectable input
+> configurations that leads to a different scaling factor to get to
+> milliampere units. A system with a ADA4356 device matching/fallingback to a
+> device driver only supporting ADA4355 would get the wrong _scale from the
+> IIO device driver, leaving users unable to accurately read data in
+> milliampere units. ADA4355 cannot fallback to ADA4356 for the same reason.
+> 
+> Document how to describe ADA4355 and similar devices in device tree.
+> 
+> Signed-off-by: Marcelo Schmitt <marcelo.schmitt@analog.com>
 > ---
->  .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    | 182 +++++++++++++++=
-+++++-
->  1 file changed, 177 insertions(+), 5 deletions(-)
->=20
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
-ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> index 8ae1fe3beffd..11fe754de03b 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> @@ -24,8 +24,14 @@
->  #define RGMII_IO_MACRO_CONFIG2		0x1C
->  #define RGMII_IO_MACRO_DEBUG1		0x20
->  #define EMAC_SYSTEM_LOW_POWER_DEBUG	0x28
-> +#define RGMII_IO_MACRO_SCRATCH_2	0x44
->  #define EMAC_WRAPPER_SGMII_PHY_CNTRL1	0xf4
-> =20
-> +#define RGMII_IO_MACRO_BYPASS			0x16C
-> +#define EMAC_WRAPPER_SGMII_PHY_CNTRL0		0x170
-> +#define EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4	0x174
-> +#define EMAC_WRAPPER_USXGMII_MUX_SEL		0x1D0
-> +
->  /* RGMII_IO_MACRO_CONFIG fields */
->  #define RGMII_CONFIG_FUNC_CLK_EN		BIT(30)
->  #define RGMII_CONFIG_POS_NEG_DATA_SEL		BIT(23)
-> @@ -33,6 +39,7 @@
->  #define RGMII_CONFIG_GPIO_CFG_TX_INT		GENMASK(19, 17)
->  #define RGMII_CONFIG_MAX_SPD_PRG_9		GENMASK(16, 8)
->  #define RGMII_CONFIG_MAX_SPD_PRG_2		GENMASK(7, 6)
-> +#define RGMII_CONFIG_MAX_SPD_PRG_2_V4		GENMASK(9, 6)
->  #define RGMII_CONFIG_INTF_SEL			GENMASK(5, 4)
->  #define RGMII_CONFIG_BYPASS_TX_ID_EN		BIT(3)
->  #define RGMII_CONFIG_LOOPBACK_EN		BIT(2)
-> @@ -78,6 +85,27 @@
->  #define RGMII_CONFIG2_RX_PROG_SWAP		BIT(7)
->  #define RGMII_CONFIG2_DATA_DIVIDE_CLK_SEL	BIT(6)
->  #define RGMII_CONFIG2_TX_CLK_PHASE_SHIFT_EN	BIT(5)
-> +#define RGMII_CONFIG2_MODE_EN_VIA_GMII		BIT(21)
-> +#define RGMII_CONFIG2_MAX_SPD_PRG_3		GENMASK(20, 17)
-> +
-> +/* RGMII_IO_MACRO_SCRATCH_2 fields */
-> +#define RGMII_SCRATCH2_MAX_SPD_PRG_4		GENMASK(5, 2)
-> +#define RGMII_SCRATCH2_MAX_SPD_PRG_5		GENMASK(9, 6)
-> +#define RGMII_SCRATCH2_MAX_SPD_PRG_6		GENMASK(13, 10)
-> +
-> +/* EMAC_WRAPPER_SGMII_PHY_CNTRL0 fields */
-> +#define SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL	GENMASK(6, 5)
-> +
-> +/* EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4 fields */
-> +#define SGMII_PHY_CNTRL1_USXGMII_GMII_MASTER_CLK_MUX_SEL	BIT(4)
-> +#define SGMII_PHY_CNTRL1_RGMII_SGMII_CLK_MUX_SEL		BIT(0)
-> +
-> +/* RGMII_IO_MACRO_BYPASS fields */
-> +#define RGMII_BYPASS_EN				BIT(0)
-> +
-> +/* EMAC_WRAPPER_USXGMII_MUX_SEL fields */
-> +#define USXGMII_CLK_BLK_GMII_CLK_BLK_SEL	BIT(1)
-> +#define USXGMII_CLK_BLK_CLK_EN			BIT(0)
-> =20
->  /* EMAC_WRAPPER_SGMII_PHY_CNTRL1 bits */
->  #define SGMII_PHY_CNTRL1_SGMII_TX_TO_RX_LOOPBACK_EN	BIT(3)
-> @@ -97,14 +125,19 @@ struct ethqos_emac_driver_data {
->  	bool rgmii_config_loopback_en;
->  	bool has_emac_ge_3;
->  	u8 dma_addr_width;
-> +	u32 flags;
->  	const char *link_clk_name;
-> -	struct dwmac4_addrs dwmac4_addrs;
-> +	union {
-> +		struct dwmac4_addrs dwmac4_addrs;
-> +		struct dwxgmac_addrs dwxgmac_addrs;
-> +	};
->  	void (*set_sgmii_loopback)(struct qcom_ethqos *ethqos, bool enable);
->  	/* Fixed PTP reference clock rate, used on SCMI platforms where
->  	 * firmware does not implement the clock protocol allowing linux to
->  	 * query it.
->  	 */
->  	unsigned long ptp_clk_rate;
-> +	enum dwmac_core_type core_type;
->  	int (*setup)(struct qcom_ethqos *ethqos,
->  		     struct plat_stmmacenet_data *plat_dat);
->  };
-> @@ -207,6 +240,18 @@ qcom_ethqos_set_sgmii_loopback(struct qcom_ethqos *e=
-thqos, bool enable)
->  		      EMAC_WRAPPER_SGMII_PHY_CNTRL1);
->  }
-> =20
-> +static void
-> +qcom_ethqos_set_sgmii_loopback_nord(struct qcom_ethqos *ethqos, bool ena=
-ble)
-> +{
-> +	if (ethqos->phy_mode !=3D PHY_INTERFACE_MODE_USXGMII)
-> +		return;
-> +
-> +	rgmii_updatel(ethqos,
-> +		      SGMII_PHY_CNTRL1_SGMII_TX_TO_RX_LOOPBACK_EN,
-> +		      enable ? SGMII_PHY_CNTRL1_SGMII_TX_TO_RX_LOOPBACK_EN : 0,
-> +		      EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4);
-> +}
-> +
->  static void ethqos_set_func_clk_en(struct qcom_ethqos *ethqos)
->  {
->  	rgmii_setmask(ethqos, RGMII_CONFIG_FUNC_CLK_EN, RGMII_IO_MACRO_CONFIG);
-> @@ -231,6 +276,7 @@ static const struct ethqos_emac_driver_data emac_v2_3=
-_0_data =3D {
->  	.num_rgmii_por =3D ARRAY_SIZE(emac_v2_3_0_por),
->  	.rgmii_config_loopback_en =3D true,
->  	.has_emac_ge_3 =3D false,
-> +	.core_type =3D DWMAC_CORE_GMAC4,
->  	.setup =3D ethqos_hlos_setup,
->  };
-> =20
-> @@ -248,6 +294,7 @@ static const struct ethqos_emac_driver_data emac_v2_1=
-_0_data =3D {
->  	.num_rgmii_por =3D ARRAY_SIZE(emac_v2_1_0_por),
->  	.rgmii_config_loopback_en =3D false,
->  	.has_emac_ge_3 =3D false,
-> +	.core_type =3D DWMAC_CORE_GMAC4,
->  	.setup =3D ethqos_hlos_setup,
->  };
-> =20
-> @@ -265,6 +312,7 @@ static const struct ethqos_emac_driver_data emac_v3_0=
-_0_data =3D {
->  	.num_rgmii_por =3D ARRAY_SIZE(emac_v3_0_0_por),
->  	.rgmii_config_loopback_en =3D false,
->  	.has_emac_ge_3 =3D true,
-> +	.core_type =3D DWMAC_CORE_GMAC4,
->  	.dwmac4_addrs =3D {
->  		.dma_chan =3D 0x00008100,
->  		.dma_chan_offset =3D 0x1000,
-> @@ -299,6 +347,7 @@ static const struct ethqos_emac_driver_data emac_v4_0=
-_0_data =3D {
->  	.rgmii_config_loopback_en =3D false,
->  	.has_emac_ge_3 =3D true,
->  	.link_clk_name =3D "phyaux",
-> +	.core_type =3D DWMAC_CORE_GMAC4,
->  	.set_sgmii_loopback =3D qcom_ethqos_set_sgmii_loopback,
->  	.dma_addr_width =3D 36,
->  	.dwmac4_addrs =3D {
-> @@ -323,6 +372,7 @@ static const struct ethqos_emac_driver_data emac_v4_0=
-_0_data =3D {
->  static const struct ethqos_emac_driver_data emac_v4_0_0_scmi_data =3D {
->  	.has_emac_ge_3 =3D true,
->  	.dma_addr_width =3D 36,
-> +	.core_type =3D DWMAC_CORE_GMAC4,
->  	.ptp_clk_rate =3D 230400000,
->  	.set_sgmii_loopback =3D qcom_ethqos_set_sgmii_loopback,
->  	.dwmac4_addrs =3D {
-> @@ -344,6 +394,32 @@ static const struct ethqos_emac_driver_data emac_v4_=
-0_0_scmi_data =3D {
->  	.setup =3D ethqos_scmi_setup,
->  };
-> =20
-> +static const struct ethqos_emac_por emac_nord_por[] =3D {
-> +	{ .offset =3D RGMII_IO_MACRO_CONFIG,    .value =3D 0x00C04D03 },
-> +	{ .offset =3D SDCC_HC_REG_DLL_CONFIG,   .value =3D 0x2004642C },
-> +	{ .offset =3D RGMII_IO_MACRO_CONFIG2,   .value =3D 0x00222060 },
-> +	{ .offset =3D RGMII_IO_MACRO_SCRATCH_2, .value =3D 0x4c },
-> +};
-> +
-> +static const struct ethqos_emac_driver_data emac_nord_data =3D {
-> +	.rgmii_por =3D emac_nord_por,
-> +	.num_rgmii_por =3D ARRAY_SIZE(emac_nord_por),
-> +	.dma_addr_width =3D 40,
-> +	.flags =3D STMMAC_FLAG_EEE_DISABLE,
-> +	.link_clk_name =3D "phyaux",
-> +	.core_type =3D DWMAC_CORE_XGMAC,
-> +	.set_sgmii_loopback =3D qcom_ethqos_set_sgmii_loopback_nord,
-> +	.setup =3D ethqos_hlos_setup,
-> +	.dwxgmac_addrs =3D {
-> +		.dma_even_chan_base =3D 0x00008500,
-> +		.dma_odd_chan_base  =3D 0x00008580,
-> +		.dma_chan_offset    =3D 0x00001000,
-> +		.mtl_chan_base      =3D 0x00008000,
-> +		.mtl_chan_offset    =3D 0x00001000,
-> +		.timestamp_base     =3D 0x00007000,
-> +	},
-> +};
-> +
->  static int ethqos_dll_configure(struct qcom_ethqos *ethqos)
->  {
->  	struct device *dev =3D &ethqos->pdev->dev;
-> @@ -524,6 +600,92 @@ static int ethqos_rgmii_macro_init(struct qcom_ethqo=
-s *ethqos, int speed)
->  	return 0;
->  }
-> =20
-> +static void
-> +ethqos_fix_mac_speed_usxgmii(void *bsp_priv, phy_interface_t interface,
-> +			     int speed, unsigned int mode)
-> +{
-> +	struct qcom_ethqos *ethqos =3D bsp_priv;
-> +	unsigned int i;
-> +
-> +	for (i =3D 0; i < ethqos->data->num_rgmii_por; i++)
-> +		rgmii_writel(ethqos, ethqos->data->rgmii_por[i].value,
-> +			     ethqos->data->rgmii_por[i].offset);
-> +
-> +	ethqos_set_func_clk_en(ethqos);
-> +
-> +	rgmii_updatel(ethqos, RGMII_BYPASS_EN, RGMII_BYPASS_EN,
-> +		      RGMII_IO_MACRO_BYPASS);
-> +	rgmii_updatel(ethqos, RGMII_CONFIG2_MODE_EN_VIA_GMII, 0,
-> +		      RGMII_IO_MACRO_CONFIG2);
-> +	rgmii_updatel(ethqos, SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL,
-> +		      FIELD_PREP(SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL, 1),
-> +		      EMAC_WRAPPER_SGMII_PHY_CNTRL0);
-> +	rgmii_updatel(ethqos, SGMII_PHY_CNTRL1_RGMII_SGMII_CLK_MUX_SEL, 0,
-> +		      EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4);
-> +	rgmii_updatel(ethqos, SGMII_PHY_CNTRL1_USXGMII_GMII_MASTER_CLK_MUX_SEL,
-> +		      SGMII_PHY_CNTRL1_USXGMII_GMII_MASTER_CLK_MUX_SEL,
-> +		      EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4);
-> +
-> +	rgmii_updatel(ethqos, USXGMII_CLK_BLK_GMII_CLK_BLK_SEL |
-> +		      USXGMII_CLK_BLK_CLK_EN, 0,
-> +		      EMAC_WRAPPER_USXGMII_MUX_SEL);
-> +
-> +	switch (speed) {
-> +	case SPEED_10000:
-> +		rgmii_updatel(ethqos, USXGMII_CLK_BLK_GMII_CLK_BLK_SEL,
-> +			      USXGMII_CLK_BLK_GMII_CLK_BLK_SEL,
-> +			      EMAC_WRAPPER_USXGMII_MUX_SEL);
-> +		break;
-> +	case SPEED_5000:
-> +		rgmii_updatel(ethqos, SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL, 0,
-> +			      EMAC_WRAPPER_SGMII_PHY_CNTRL0);
-> +		rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_2_V4,
-> +			      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_2_V4, 3),
-> +			      RGMII_IO_MACRO_CONFIG);
-> +		rgmii_updatel(ethqos, RGMII_CONFIG2_MAX_SPD_PRG_3,
-> +			      FIELD_PREP(RGMII_CONFIG2_MAX_SPD_PRG_3, 3),
-> +			      RGMII_IO_MACRO_CONFIG2);
-> +		break;
-> +	case SPEED_2500:
-> +		rgmii_updatel(ethqos, SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL, 0,
-> +			      EMAC_WRAPPER_SGMII_PHY_CNTRL0);
-> +		rgmii_updatel(ethqos, RGMII_CONFIG_SGMII_CLK_DVDR,
-> +			      FIELD_PREP(RGMII_CONFIG_SGMII_CLK_DVDR, 3),
-> +			      RGMII_IO_MACRO_CONFIG);
-> +		rgmii_updatel(ethqos, RGMII_SCRATCH2_MAX_SPD_PRG_4,
-> +			      FIELD_PREP(RGMII_SCRATCH2_MAX_SPD_PRG_4, 3),
-> +			      RGMII_IO_MACRO_SCRATCH_2);
-> +		rgmii_updatel(ethqos, RGMII_SCRATCH2_MAX_SPD_PRG_5, 0,
-> +			      RGMII_IO_MACRO_SCRATCH_2);
-> +		break;
-> +	case SPEED_1000:
-> +	case SPEED_100:
-> +		rgmii_setmask(ethqos, RGMII_CONFIG2_RGMII_CLK_SEL_CFG,
-> +			      RGMII_IO_MACRO_CONFIG2);
-> +		if (speed =3D=3D SPEED_100) {
-> +			rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_2_V4,
-> +				      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_2_V4,
-> +						 8),
-> +				      RGMII_IO_MACRO_CONFIG);
-> +			rgmii_updatel(ethqos, RGMII_CONFIG2_MAX_SPD_PRG_3,
-> +				      FIELD_PREP(RGMII_CONFIG2_MAX_SPD_PRG_3, 8),
-> +				      RGMII_IO_MACRO_CONFIG2);
-> +			rgmii_updatel(ethqos, RGMII_SCRATCH2_MAX_SPD_PRG_6,
-> +				      FIELD_PREP(RGMII_SCRATCH2_MAX_SPD_PRG_6, 1),
-> +				      RGMII_IO_MACRO_SCRATCH_2);
-> +		}
-> +		break;
-> +	case SPEED_10:
-> +		rgmii_setmask(ethqos, RGMII_CONFIG2_RGMII_CLK_SEL_CFG,
-> +			      RGMII_IO_MACRO_CONFIG2);
-> +		break;
-> +	default:
-> +		dev_err(&ethqos->pdev->dev,
-> +			"unsupported USXGMII speed %d\n", speed);
-> +		break;
-> +	}
-> +}
-> +
->  static void ethqos_fix_mac_speed_rgmii(void *bsp_priv,
->  				       phy_interface_t interface, int speed,
->  				       unsigned int mode)
-> @@ -643,7 +805,8 @@ static int qcom_ethqos_serdes_powerup(struct net_devi=
-ce *ndev, void *priv)
->  		return ret;
-> =20
->  	if (ethqos->phy_mode =3D=3D PHY_INTERFACE_MODE_SGMII ||
-> -	    ethqos->phy_mode =3D=3D PHY_INTERFACE_MODE_2500BASEX) {
-> +	    ethqos->phy_mode =3D=3D PHY_INTERFACE_MODE_2500BASEX ||
-> +	    ethqos->phy_mode =3D=3D PHY_INTERFACE_MODE_USXGMII) {
->  		ret =3D phy_set_mode_ext(ethqos->serdes_phy, PHY_MODE_ETHERNET,
->  				       ethqos->phy_mode);
->  		if (ret)
-> @@ -686,7 +849,8 @@ static int ethqos_mac_finish_serdes(struct net_device=
- *ndev, void *priv,
->  	ethqos->phy_mode =3D interface;
-> =20
->  	if (interface =3D=3D PHY_INTERFACE_MODE_SGMII ||
-> -	    interface =3D=3D PHY_INTERFACE_MODE_2500BASEX)
-> +	    interface =3D=3D PHY_INTERFACE_MODE_2500BASEX ||
-> +	    interface =3D=3D PHY_INTERFACE_MODE_USXGMII)
->  		ret =3D phy_set_mode_ext(ethqos->serdes_phy, PHY_MODE_ETHERNET,
->  				       interface);
-> =20
-> @@ -947,6 +1111,10 @@ static int qcom_ethqos_probe(struct platform_device=
- *pdev)
->  	case PHY_INTERFACE_MODE_SGMII:
->  		plat_dat->mac_finish =3D ethqos_mac_finish_serdes;
->  		break;
-> +	case PHY_INTERFACE_MODE_USXGMII:
-> +		plat_dat->fix_mac_speed =3D ethqos_fix_mac_speed_usxgmii;
-> +		plat_dat->mac_finish =3D ethqos_mac_finish_serdes;
-> +		break;
->  	default:
->  		dev_err(dev, "Unsupported phy mode %s\n",
->  			phy_modes(ethqos->phy_mode));
-> @@ -977,8 +1145,11 @@ static int qcom_ethqos_probe(struct platform_device=
- *pdev)
->  	plat_dat->clk_csr =3D STMMAC_CSR_60_100M;
->  	plat_dat->bsp_priv =3D ethqos;
->  	plat_dat->ptp_clk_freq_config =3D ethqos_ptp_clk_freq_config;
-> -	plat_dat->core_type =3D DWMAC_CORE_GMAC4;
-> -	if (data->has_emac_ge_3)
-> +	plat_dat->core_type =3D data->core_type;
-> +	plat_dat->flags |=3D data->flags;
-> +	if (data->core_type =3D=3D DWMAC_CORE_XGMAC)
-> +		plat_dat->dwxgmac_addrs =3D &data->dwxgmac_addrs;
-> +	else if (data->has_emac_ge_3)
->  		plat_dat->dwmac4_addrs =3D &data->dwmac4_addrs;
->  	plat_dat->pmt =3D true;
->  	if (of_property_read_bool(np, "snps,tso"))
-> @@ -1007,6 +1178,7 @@ static int qcom_ethqos_probe(struct platform_device=
- *pdev)
->  }
-> =20
->  static const struct of_device_id qcom_ethqos_match[] =3D {
-> +	{ .compatible =3D "qcom,nord-ethqos", .data =3D &emac_nord_data },
->  	{ .compatible =3D "qcom,qcs404-ethqos", .data =3D &emac_v2_3_0_data},
->  	{ .compatible =3D "qcom,sa8255p-ethqos", .data =3D &emac_v4_0_0_scmi_da=
-ta},
->  	{ .compatible =3D "qcom,sa8775p-ethqos", .data =3D &emac_v4_0_0_data},
->=20
-> --=20
-> 2.34.1
->=20
 
---pBHzB30s507IBh3W
-Content-Type: application/pgp-signature; name=signature.asc
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index db097828036f..4f52c2bdc90e 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -1783,6 +1783,13 @@ W:	https://ez.analog.com/linux-software-drivers
+>  F:	Documentation/devicetree/bindings/iio/amplifiers/adi,ada4250.yaml
+>  F:	drivers/iio/amplifiers/ada4250.c
+>  
+> +ANALOG DEVICES INC ADA4355 DRIVER
+> +M:	Marcelo Schmitt <marcelo.schmitt@analog.com>
+> +L:	linux-iio@vger.kernel.org
 
------BEGIN PGP SIGNATURE-----
+If you end up doing a v4, drop the list. If not I'll do so whilst applying.
+We are now relying on the main IIO entry to provide that rather than
+having lots of copies of the same information.
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaywGPQAKCRA6cBh0uS2t
-rGVOAQCvxJXX1yuX/CbguzfN9aneTott6Qggj4aT5s7y9Lw7QAEA3QZBqWONKhYZ
-Fh2h42Dkn9VvPzR9SXsh4shTErFHMgc=
-=oA9r
------END PGP SIGNATURE-----
 
---pBHzB30s507IBh3W--
+
+> +S:	Supported
+> +W:	https://ez.analog.com/linux-software-drivers
+> +F:	Documentation/devicetree/bindings/iio/adc/adi,ada4355.yaml
+> +
+>  ANALOG DEVICES INC ADE9000 DRIVER
+>  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
+>  S:	Supported
+
