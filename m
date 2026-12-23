@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798045570;
-	b=BqlYeTGJCS67BbIRI4dQxbp6tDXk79AsdaefSmyFxg8SvofQHeX68ekrU7n3Mp1ea02k
-	 NCBB2ZIGLc9sBN/sKKDcqvNuvu7omyN7iAu9cY0IdC4ywX8iR6Wyp4u73b7HTZDF5sOFA
-	 z+I1hcUkaYZ/iJFhXMdoc0Vkx++rtohK1XAeqOD5f0EEWgsfAzaJMyTsMMqOw1OPwlnOP
-	 oe83ZRkz1rZouMqUN+UjGTyvYXaGc9rD8gm7cSAKxJohLCy92LFPweMXIgJFwlJFoDqa4
-	 rndv0e+C4rXEaFY35yP5m5HXb8tW1iqI5jrpvAPDhQKAbDrRVRqPj/qETZ6Yn+tadhw==
+	t=1798045653;
+	b=Ii+iwMpiiEViXmlk8Uc22HC5BmHN/93B8U7Lrb+Qs2UOLr7r+H64RnPHDKV/VMIYlzzd
+	 bKpHRHyykoZemV4n8cDf0uFUzuOLjQWZIOjdpoBc7wFpw7JZy8DzalDiQHFAUn27Mn2DW
+	 QxdKS0rFhhgS5oCkAwE3mP5Db/VWPggH2Xd9pmG13ZHl00Teuj8J0FE78bvQNGUJiNeGD
+	 NYVuIb1G5E96xHr1iG4VGwhZfduJP4VxKTMWJFcdaK2QpgDBv87tFsc7mjfIPxYTg67wk
+	 AGdw9fguRDo09g/QM2vLX38HkYVaDSwbe9w9+Wv6RYuH1M+zdaUAk13HVk5AjMmTDWQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798045570;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=gQGKXdk0N8HQq+K1tgoTuBWysmUbR+uhVYIrqWi/df0=;
-	b=uavzJRCYCc6JfHRO+oKiaa8+6hZaxtJOjcA2IVJJqpuoUfWjp1nE1XdRjk3p7DQzuCrJ
-	 oQulvsL5lqlSPQ8ktL6MNE1aCsQb7Sou+g5NWQPjRJp7cZX1DhG0ZjRbCG4o8eMMrme64
-	 4GBDoSmvTQl3rAb2Ik7koSHLFPNWS368mIlsIV2NsoyIxobtAj5JcMqhRuH4GUpbp6OZl
-	 bCtTy15F0xUjlVuD9htsHhIUfvWW8q4a1J9sVGJE+Jdvr2m8/NUHu6FiOE98qH3l9XT5Z
-	 T2FyiHaPntBxrULAvv5UKc3DL7Z4zmQMdDHUjAfWI3/DTceoZD/KGS/l33NvkykvIWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045653;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=N/n0qXsNNuJhSANtS3Hfjp7FQ3Hybm72aSC836jskj8=;
+	b=T9zeh7ozPqaQ+LatFfUaCJ91v3z3PvgHuDZ9O0q5FcnOd8EFJrS28rvyeNgF3T6UQqx3
+	 /VqpmRgRHx/VfV4LzNA+MqNB0VrMpW4na9zDtY6ZKYFL4FwhfjN3UWjC/rxXLsdxR9toP
+	 aAxCD39PvT2t7YPLpZ0G2oN2tZXVER2PCtCks0ODNjZ+jsjyaBmRT3KFC8cxE4faXXBg9
+	 VvTVVI02YWTEEJRF1gRlRxGl6ugwoBhwtExZRsEoKtzs9ukSHzowv0fSUzuxosZeZ8wpl
+	 ZnK78PjDJP+Pi5F+t8MqsbvRddjngeCXM9OOwO5zTgmPwv07ccAiLy/Xc7imvZR/qrA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Ezf7voQo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Qn4nUBVL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A09606A31A;
-	Wed, 23 Dec 2026 17:06:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83A09606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A29C606A31A
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:07:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A29C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Ezf7voQo
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 24EB42003A3;
-	Wed, 23 Dec 2026 18:06:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798045560;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gQGKXdk0N8HQq+K1tgoTuBWysmUbR+uhVYIrqWi/df0=;
-	b=Ezf7voQoIrGWAnX2ulbYNjUVJQadH4G/4wu6BApo7l990eB8WMl5+cNWQW1GFGveumBLV/
-	dCS1t6cV+SnMl+aUn2XJis43gL4lsogtCQU9GbDZTtyiKzlNg6hIhC5mVf5h7CWwShMKjx
-	cofzZyJg+QwamFDtKejunQgeURSibJ9ewNuKJeGb7mmGTRlxcKeGGKaqUndRxU3TSvgIwe
-	PnVlSy5+YX+CQsUvIH5oWm/h1G+f+gnEaFWlZ+mByz5evH++6oHz6ohlslIrjeoOXMY+oE
-	iR8bXN2BOMz7QZAC8f2OF8te5X7vgSoImd0iXP5KxmBOg+/gwuLHuud+Lo7fwQ==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1798045560; a=rsa-sha256;
-	cv=none;
-	b=OCUWqYvUCaSdEBd2v8s+VWIlS9/gbvFpUy1zIQhUCrZj0O7wNuYTjOf/B4KV8CtYzGi1po
-	Gu9xz6rotT/CxjtKLpIAQ27imjwSCHkIQI7dux/aoK0DqcrZ2GfcXPFsmBgfCtvRvra6Md
-	v/qeV7lMxl0SmNOkmn7GuVzzPNoNhqAxNPDx/gAgNw6iKVfOMlap71yQ/peJHTWqtymzoc
-	OnZXpShmHAzO2i6x3QaIxCnWpb77g58/qrVmXG1g+4BwsNdsuWeEQA0RpXxwAFQUVi0p95
-	WQ4CHbrgb/WOVrSVqiHHlc9EMy6tPcJPrAKLplqPI7h+3osLjxhiDBwI5TjyAw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798045560;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gQGKXdk0N8HQq+K1tgoTuBWysmUbR+uhVYIrqWi/df0=;
-	b=Pqyw9rNT3jNB09lIJ+2l8gOKswyR7TcMpJjj2emiI9dI7+RyUVQopxJb4uuzR5QJT+vTq4
-	9xEYGKQb2nt/7uJ3qKWYreuBGsM3dfUYP7tbzks9aNEch8D/gg/3I26S/t8/jobJPezkRk
-	/sxuyRvvC4z7Aq+Y/I69GXJb/5tRmakcL8vnmrn2Q33y2OsAsrno9o8g6XQxAw9RTed18w
-	R2GTXzq7qWL7lWXYI/s6C2ZcQtwyux71TLzHeOExJtopEEqojV7PyWVVR1t59cpyJZ1Jcf
-	DOoaNj+4z9wsdV8F6z9bh2GPU6Ng9YwyBuwr6xgXdZLiozyvCcannFEeU3Pl9Q==
-Date: Wed, 23 Dec 2026 18:05:59 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Liu Changjie <liuchangjie1228@gmail.com>
-Cc: hal.feng@starfivetech.com, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, mailhol.vincent@wanadoo.fr, davem@davemloft.net, 
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, p.zabel@pengutronix.de, 
-	palmer@dabbelt.com, paul.walmsley@sifive.com, aou@eecs.berkeley.edu, 
-	emil.renner.berthing@canonical.com, william.qiu@starfivetech.com, devicetree@vger.kernel.org, 
-	linux-can@vger.kernel.org, netdev@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/4] CAST Controller Area Network driver support
-Message-ID: <20261223-admirable-sloth-of-courage-bff103-mkl@pengutronix.de>
-References: <20240922145151.130999-1-hal.feng@starfivetech.com>
- <20261223153550.192528-1-liuchangjie1228@gmail.com>
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Qn4nUBVL
+ARC-Seal: i=1; a=rsa-sha256; t=1798045601; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=leKIv8HsC1Xe5Zr/rK2tq67x4NFGPJtQbSdrcoiOQ4o488ELy/WQm0SWhZxD6K2VZBy5F0Sh4tBu4mId6n5qEdCEOgQdALHjPWZulPypaEXemT4fEUJbhDGOjOhXDoHAjIVpDedD7Vc8UBKpsgaEL/XFgZArG785oV6emgrjPMQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798045601; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=N/n0qXsNNuJhSANtS3Hfjp7FQ3Hybm72aSC836jskj8=; 
+	b=hhp2x2wK4l9Qom1GmNiGs0WrCiugksBfQvESBu7NmOpDsqsjT7chnGBWHr91wbFFr3g6BvlQUOWRSWZcN2KcYaw6UlyXrpuyhhDTbXhXkv0vG6uEwjgyYdtZFb6FJ9OJLwrEdOyAnpr6u7QPxUU+oHExMrpzxP1fCVKjvkTJYiA=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=Qn4nUBVLgTB97FRvWhQf05wsfvQgyM1r6iDDSU+/O13ejjOKSxXq2eFfFc0ocFnoXWouin991HHVfrYTh7iXwMgcx5wuAWKQ4TLYpUJgATucuEjhcbiX7HMI1WR5bgRvENviD96YrrNp2Dr1irPbrFaXvR1ig6Z1JRYEWpA5378=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=N/n0qXsNNuJhSANtS3Hfjp7FQ3Hybm72aSC836jskj8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798045596936244.15657417495163;
+	Wed, 23 Dec 2026 09:06:36 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Sandy Huang <hjc@rock-chips.com>,
+ Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, joachim.eastwood@gmail.com
+Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Joachim Eastwood <joachim.eastwood@gmail.com>
+Subject:
+ Re: [PATCH v2 1/4] drm/bridge: synopsys: dw-hdmi-qp: Propagate the bus format
+ to the bridge input
+Date: Wed, 23 Dec 2026 18:06:28 +0100
+Message-ID: <t2Q4iuKtTVe_1xb2exldCg@collabora.com>
+In-Reply-To: <20261201-dw-hdmi-qp-bridge_attach-v2-1-a00c3e230898@gmail.com>
+References:
+ <20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com>
+ <20261201-dw-hdmi-qp-bridge_attach-v2-1-a00c3e230898@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,82 +83,41 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="x6vba3ih2x73dqcy"
-Content-Disposition: inline
-In-Reply-To: <20261223153550.192528-1-liuchangjie1228@gmail.com>
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
+
+On Tuesday, 1 December 2026 17:34:41 Central European Standard Time Joachim Eastwood via B4 Relay wrote:
+> From: Joachim Eastwood <joachim.eastwood@gmail.com>
+> 
+> Propagate the output format to the input, so the negotiated format is
+> available no matter what follows the bridge.
+
+Why? Wouldn't the MEDIA_BUS_FMT_FIXED case already handle this case?
+
+> There is no functional
+> change when dw-hdmi-qp is the last bridge, as the glue already uses the
+> output format in that case.
+> 
+> Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
+> ---
+>  drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+> index 9842209288369..eed249aca1e23 100644
+> --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+> +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+> @@ -1026,6 +1026,7 @@ static void dw_hdmi_qp_bridge_hpd_disable(struct drm_bridge *bridge)
+>  
+>  static const struct drm_bridge_funcs dw_hdmi_qp_bridge_funcs = {
+>  	.atomic_get_output_bus_fmts = drm_atomic_helper_bridge_get_hdmi_output_bus_fmts,
+> +	.atomic_get_input_bus_fmts = drm_atomic_helper_bridge_propagate_bus_fmt,
+>  	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
+>  	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
+>  	.atomic_create_state = drm_atomic_helper_bridge_create_state,
+> 
+> 
 
 
---x6vba3ih2x73dqcy
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2 0/4] CAST Controller Area Network driver support
-MIME-Version: 1.0
 
-On 23.12.2026 23:35:50, Liu Changjie wrote:
-> Hi Hal,
->
-> On Sun, 22 Sep 2024 at 22:51:46 +0800, Hal Feng wrote:
-> > Note that the CAN FD license for JH7110 has expired, so JH7110 only
-> > supports CAN CC now.
->
-> Which license expired, and when? Does that affect the use of CAN FD on
-> JH7110 chips already shipped? Can we enable CAN FD for the JH7110 in the
-> upstream driver?
 
-IANAL, but if CAN-FD is working, I don't see any problem enabling it in
-the driver.
-
-> The JH7110 datasheet revision history [1] mentions partial CAN FD
-> support. Are there any hardware limitations or errata affecting CAN FD
-> or bit rate switching (BRS)?
->
-> I tested a modified version of the v2 driver on a VisionFive 2 using a
-> test DTB with 100 MHz CAN clocks. I connected CAN0 and CAN1 to separate
-> channels of a ZLG USBCANFD-200U.
-
-The CAN clock is usually a multiple of 40 MHz, so that you get best
-results in CAN-FD data bitiming.
-
-> Both controllers sent and received CAN FD frames at a nominal bit rate
-> of 500 kbit/s and data bit rates of 1, 2 and 4 Mbit/s. When I alternated
-> BRS on and off, the receiver reported the correct flag in both
-> directions. I didn't measure bit widths on the wire.
->
-> All 200,000 frames matched across five concurrent tests, including one
-> with both data bit rates set to 4 Mbit/s.
->
-> Separately, CAN1 stalled when sending back-to-back Classical CAN frames.
-> Writing TSNEXT and TSONE separately fixed the stall in my driver.
->
-> Are you or William working on v3? If so, I can test it. If not, may I
-> pick up the series, address the review comments and post v3 to
-> linux-can? I'd retain William's authorship and limit JH7110 support to
-> Classical CAN until these questions are resolved.
-
-There was no progress since 2 years, so IMHO feel free to rebase against
-net-next/main and post a v3. This way you'll get LLM based review
-feedback before you put a lot of work into the driver.
-
-regards,
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---x6vba3ih2x73dqcy
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayv/dQAKCRDMOmT6rpmt
-0nttAP9qU6FvZqzhPZeVTAWADp6aA48EUrZIF13wFr7jF5D+7QD/dHCOct41fHzD
-LJSNLSrZLjDqcTzxDbB+WpXw8BLImg8=
-=vkh1
------END PGP SIGNATURE-----
-
---x6vba3ih2x73dqcy--
