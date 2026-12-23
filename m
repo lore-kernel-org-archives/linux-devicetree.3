@@ -1,47 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013562;
-	b=gJsM6OV5UWK7veShlGL3CmPU9xrDWwo05Ay221sFwoEM5a+ba7b7WD+3HgwJjP0QT8BJ
-	 NR0grV1Zx6CJQs3u+ov/DMNCXtLnPaJv21HujUPwu99fsxHm+LchPSqxIcaq3MQPfx/sT
-	 SLuJfFbiXEF93VQWW95+qvDTT1MGSoASC9cV4rnWYlCgTJcUiuFOM727pLWjijep4H4Tt
-	 vir1IuxNotK7qCcyKOndTdlDk7OnVAq1DqkCbMxikJLs2ABFFS7er2W8aNjW40/tf2Csi
-	 Iw1mAiiVDLpjbPanJ8i57AG32hDjVqipZLT2CwBc/DU5ikLpmh6lMKyfbZqsuOhL9RA==
+	t=1798013669;
+	b=vMSkwtT2YgdIZuRW1fbDW5ic6Z5SbZjIEO8AeR/ACjkZfMzBpf1soe6PaDbWS/ZQJpzV
+	 xQlZQyzaHbmsha7EVNaqvZzFPPh+mu8sQZTd0zV0kMJiPp+ex386R47E0pOexGzFprP3U
+	 +NGa+uN2X/mHJ9gq8ubdo54+zv0HqWpSMZ73TDRw8V1sJygOKHorMq3kUhjvqd+7yqQ3l
+	 z51/eG6ndbFp2VHGUxC8xngNYPDj4a53iM3lSZPkKpaBYJur9PUFTPXYUAC7b4ru9fLXO
+	 oCCkOMQQQMni3SEtKBUlZb1vjFkU6JQOHGDs4WiskSfSSYPSuNyB03247Ghcsbt2pBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013562;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1NzsoZDO2aUD04j7JLIY48n6G3xAMAJJ7nUFsCrcRrE=;
-	b=rLlFZUMBqnUSAmR+9BFJTDIHQa+HFDZL9+Si3zSN0l2dNY1SGyV8PpwVIzICJCzPMW+M
-	 2xgtHAuHK9H+Dxo10aM+YoQEqL2zbu9K7hf81FJhuXKa8JSFYReol12x7SQv15oqB+9LW
-	 2C4rodk5HcU5W/MqiVyjRJH9aGXoul6SOxUs4mLbcyQHT5LfN61HmPBUzKvWJ0EmqqnZ+
-	 NdVtsZZDEIPgUMEa6jzx71olc3lnnTQ/xlI+8NaZpiknjpd4Lv7V3oT3KkSC5RqtuO2Yn
-	 w1erypiSP4fmYpG4+JXCdnDaryq2rm0/pmCwF3LKILeHa1F4au0QkZMafOdbD/njiMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013669;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Hp8zHYjSH+MfQlzTfss76FDKe97ednRIY3SBzeGkHlA=;
+	b=HDMXRHuL5JMnltER8MUL0FhsHSI9gGo/DL12hNjXNEHFvoUAVCZnKjKX9wU1WTw388dh
+	 x66CDHzYX02nzGWx8syLBptNS/gdJgag/ZYDVAfuCESlv88bI4Ywlg0RN0+Nrs+9j07/4
+	 2rQ8LQgP86pFgtsvkKvX/VJeKd2AO/yn4syZMjoSrETpgpkgoYqJa2EYRHcGQEgThHVI8
+	 +CdqfIcOBxzcbhQe98k8xjk5tgaVAVvzTs9c2aL9jwlDa6ndGj5k4rdxh0lMaj9kqhWRO
+	 AiZFbV0cfppylrlYT7fE6knA7I8UZmtSFRnAcOe1oN0a5UMXkErGQ8kDz5d9b5iTPFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvjiwB8c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbC5hvz6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BCF606A31A;
-	Wed, 23 Dec 2026 08:12:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98239606A333;
+	Wed, 23 Dec 2026 08:14:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvjiwB8c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13DCA1F000D9;
-	Wed, 23 Dec 2026 08:12:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbC5hvz6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0D191F000DA;
+	Wed, 23 Dec 2026 08:14:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798013562;
-	bh=1NzsoZDO2aUD04j7JLIY48n6G3xAMAJJ7nUFsCrcRrE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=dvjiwB8cEizRw+C5Qzq7EywuzJKTXfmFzRKKRW3b299Rx5egy9ykOYxLUZtVdI85E
-	 Gz8ox4tALjYWTtX610kTsCPlN9yM32io0G2/duLAh1XwTkIr4VC8mBmBrUEiIsYkR4
-	 uzWs3u3SAkIiww5+gjRxypPVQAgMzTqau5D85R8Z9U7Yw3WCs6ZEpvGXF8SJMnplPp
-	 L04T7gd88lRAUYVSDLSp5k3STTz3Bosjmc5sLiIcoENQanHP8jmt9AtcARbhf9/Ae7
-	 rEW+QtHXwb8rmfDwlEJNeSmHtlI3zttUMYNBURA5spnAE/49QB5klxZvXoehCVx9nP
-	 Uh8ex/6Wfepmg==
-Message-ID: <69555042-1d0c-42eb-8fbb-e3b74b44d06d@kernel.org>
-Date: Wed, 23 Dec 2026 09:12:36 +0100
+	s=k20260515; t=1798013669;
+	bh=Hp8zHYjSH+MfQlzTfss76FDKe97ednRIY3SBzeGkHlA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dbC5hvz6MIXOp/dzpBMzHG8ET+eYJGV063dS/VDeWdlKoOEVxP4eTP62H4pADOiKR
+	 IjXunzDBsXlRSpimYWlWcfhLASesrnm8+ZaMfBMvz79qM03kVRJFk5ZzFdUuNd2VBg
+	 tkFZd6rJim7HkwCqjM332ALy2m1RFqG+qQiSvYoOiAjfd1dlZxVVxpFmyTWq2PSh4t
+	 urDXWhEEVSylKB8piDBYqAGLBZqccsjdJx6KKSdhiaEMsYYLHbSgLjk5/9MeZOBHwx
+	 9OCPwR5cI0J/C5Rugmqnc0WRKQ5OYAl7waxALMjWvawiIBhK19lkexuvWTXm37qmd9
+	 O4M+27lMay/BQ==
+Date: Wed, 23 Dec 2026 09:14:26 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Ao Xu <ao.xu@amlogic.com>
+Cc: linux-kernel@vger.kernel.org, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, devicetree@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, dri-devel@lists.freedesktop.org, 
+	linux-amlogic@lists.infradead.org, Simona Vetter <simona@ffwll.ch>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	David Airlie <airlied@gmail.com>, Kevin Hilman <khilman@baylibre.com>, 
+	Conor Dooley <conor+dt@kernel.org>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Maxime Ripard <mripard@kernel.org>, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 01/20] dt-bindings: display: meson-vpu: allow RDMA
+ interrupt
+Message-ID: <20261223-sassy-flying-shrimp-6c2bff@quoll>
+References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
+ <20261218-meson-vpu-pipeline-v1-1-f693ed1dc1d9@amlogic.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,84 +65,34 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/4] dt-bindings: mfd: add Metanoia MT2824 CFG system
- controller
-To: =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jun Chang <jun.chang@metanoia-comm.com>,
- Lee Jones <lee@kernel.org>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- =?UTF-8?B?UmFuZG9scGggU2hlbmctS2FpIExpbijmnpfogZblh7Ep?=
- <randolph@andestech.com>, linux-clk@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, mfd@lists.linux.dev
-References: <20261218-mt2824-clk-v4-0-e0b6d7f79c2f@bootlin.com>
- <20261218-mt2824-clk-v4-2-e0b6d7f79c2f@bootlin.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261218-mt2824-clk-v4-2-e0b6d7f79c2f@bootlin.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261218-meson-vpu-pipeline-v1-1-f693ed1dc1d9@amlogic.com>
 
-On 18/12/2026 10:47, Benoît Monin wrote:
-> +
-> +description:
-> +  The MT2824 CFG block is a shared system controller, containing system
-> +  configuration, clock gates and pin mux registers. The clock gate
-> +  provider consumes the platform clock dividers and exposes one gate
-> +  clock per peripheral.
-> +
-> +properties:
-> +  compatible:
-> +    items:
-> +      - const: metanoia,mt2824-cfg
-You need to be clear in commit msg that you have dependency and this
-CANNOT be merged before vendor prefix reaches next.
+
+On Fri, 18 Dec 2026 13:47:52 +0000, Ao Xu wrote:
+> The Amlogic VPU embeds a Register DMA (RDMA) that can replay register
+> writes on VSYNC events. On GX and G12 SoCs, the RDMA completion
+> interrupt is a separate GIC SPI (SPI 89) in addition to the existing
+> VENC VSYNC interrupt (SPI 3).
+> 
+> The current binding restricts the VPU node to a single interrupt.
+> Relax the constraint to allow one or two interrupts, with the second
+> being the RDMA interrupt, and add interrupt-names so thedriver can
+> look up the RDMA interrupt by name. Existing DTS files that only
+> specify the VSYNC interrupt remain valid.
+> 
+> Signed-off-by: Ao Xu <ao.xu@amlogic.com>
+> ---
+>  .../devicetree/bindings/display/amlogic,meson-vpu.yaml        | 11 ++++++++++-
+>  1 file changed, 10 insertions(+), 1 deletion(-)
+> 
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
+
