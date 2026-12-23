@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798047917;
-	b=ejFJ5H7zqnZQg9FeX0aKz5Vk+s+7d3QlBbXd9TkDFFp7Yt7f6XBa1F3DxCSv+tGrgwVj
-	 Sv24N1e0u36my3meFWGMZVT1ImNJRLQM1GamplMuMrfY38RZjCIwB4ReSUXhLJ7pWeNjA
-	 LNe/C7xbvvcyo/he0GXq+4Y/c0sDgpz51ouQT/+ndpket1AkR6+iaJ+vdvXoKX8f996xH
-	 bYHE28oPCLeL72ZSg5qp4LXe/Cm/W+ycUm/n7VjbGOWJ365YIR40DM5Nxb4aE9FWFWIvP
-	 dN1auEcbPVdGvIa2RkjfbgFfTk7L0xHkolGTNU5roOS/6vUNUdrDbkHCObyI/hOjbSw==
+	t=1798048608;
+	b=Vl1vltqShFC64nFOs5JGsKwKbzPlVlqvZAtFK3lamYR2+Y2GHy3fob5AmPVEtPXDWwRU
+	 hqeO6DxTVjncy/n1QsoC4bBs1j5CLdgI0rhautbnvHS1akijFTk0+jqYcpPGEwyufoIui
+	 9GnAOWJRs0hco7LRibboL2nphwDJy8fncGQ509GMMRV9CATHwV+vJv0hOae2HpiRNyaHK
+	 gmKMeHcBt0lHt6pkcaIK4OGoCC4Q/RYS7dC8nB1BiGYkB3aDG+Qvv+IRYxHWBB5n9fvfo
+	 sPxLxsnaGNVeZUaQ/T4QKS0whcBfFdfFcZa8YlDGGYpMkfknpQezWufJuztInAnnH4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798047917;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DvSgCvm7z0Z2z4VMGO/P3U2FHyG0IYxkZJ563n8Wsf4=;
-	b=j4jJSesVoswZESEZ/ssN5WzhafDt612ur56rdLls9K5XTL16+U5Uhl8jIP+afm2nTdRE
-	 0jObofS9oaLjL8Rhyja91d4ctJCmaCOlvQVB3rD4eWz8koD2ipxwalXjGBGD3glzLnYnI
-	 SHwNqE+djilOaxdpjSWxTBSvi+qdzukzH9cccvFkAkSWvVoC6WDy/GM/gmqSNrjvK62V4
-	 FCQcL0mfferfoSRZdAvLQl2qKwG11yDvcxhYVWBY+oSc0qw16gJkC20cg2u63TbKz8zWJ
-	 M79emcV8ZVR3edPT+ZZwom30shQvClKoWEkEAfq5asLUhKTE4dVIE5dKdf9MIDwlnpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048608;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=n3sCtpSfJBIFPvKtLmT/Jj9+WRhtslL92GhaU+noYhU=;
+	b=BMuHN4Ar4R9YMoKcdh2KpUvX8TGj+G+7pbVxzBd4epj7eDgAAkn314KTqrKEsR98nqbT
+	 excDUh+l9Jgzidv27Yp+NicsR3PXjMANau2mT0D04fSa2OObpO+ODmX4aC5Hfvn8zjgcz
+	 KvZQy86pGUw77iCZ2YbLG3bQvYw8/tG+l0CS8rpbtWB87J7Vml1R47RG1RtQvsXIHZGQ1
+	 T+CfjLjUzq8Sl5SsMxNGx/lL7um7/ug0PN9EHdkTbWTW9uPypZNwuVZ9GPk9ALAYE7Mdw
+	 MuCoXdw7SvwCeO2EtbdVXU01o5g+iM5eLCou0ALN3FoAkev598Nu9auPa+kW1ao1dNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JzgZ6ykE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXVBYIA4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B64C7606A333
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B507606A31A;
+	Wed, 23 Dec 2026 17:56:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JzgZ6ykE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1543B1F000D9;
-	Wed, 23 Dec 2026 17:45:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXVBYIA4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B07A1F000DB;
+	Wed, 23 Dec 2026 17:56:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798047917;
-	bh=DvSgCvm7z0Z2z4VMGO/P3U2FHyG0IYxkZJ563n8Wsf4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JzgZ6ykEs2k9jOn7zjBu5JqbfAyXfY/mq39WOLxqmZwmNHxgTNJzpb/LbaquvVMOK
-	 2IEsx7ZwgsuZVkwAq7cqskiCMmieVRi0IV5nQeJk2Bjc83gIt/QJ5fhQ0g30LnRqxF
-	 EJCj7wGAlpUPoOWk/ZRTW+YNqAfr6PdsPMPW9KB+g/FIh25Fof3tGWctnY2fgK4gSr
-	 PKyY9Af8MoZ707A9x5v0f1H2K0EFbFHd+M17OLybP5+iObj9//DdfMFqelRTC5pmc2
-	 WzH+WEERZkPVqyF9bqNUYt3sBEUEyPsGBxpJt3ibv3qyElW+TEbeud0uUsMOHU76Ry
-	 EA9l50ttazv/w==
-Message-ID: <sashiko-outbox-286504@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] media: i2c: Add OmniVision OV12A10 image sensor
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Franco Biasin" <franconbiasin@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261223173139.3673586-3-franconbiasin+kernel@gmail.com>
-References: <20261223173139.3673586-1-franconbiasin+kernel@gmail.com>
- <20261223173139.3673586-3-franconbiasin+kernel@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798048608;
+	bh=n3sCtpSfJBIFPvKtLmT/Jj9+WRhtslL92GhaU+noYhU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=YXVBYIA4IrHJPMBk8xWlXAo+AnaU3n0gpJMjo4Jq5kmaqA5iQX1mFXT7FCVCEcn+0
+	 lueShxnbOQrhJhTKPopqwwapRnxqs2svGsgt41CmoAqbYAgeytVmk+tdJGvI83fEP6
+	 fE+D1rwkLpin5veHPaf6o/xBY6x0HZDF1sGhznzUBnJ3e4r6tzIWR9V3mscA2lS2vj
+	 n7PFcuqqkgQpUjwnkk3/68Ubqp+AF+u3ktQ2CW3Wb5dqHV/Xhijv2Fw2QF12lj0xKh
+	 lHkrIBE+9UKXICickj8/gq37IuWgo811R8JjuGDjFwcIj0MQYq1PXENpcOZCUv9gTT
+	 q8zIjbV6fQemg==
+Date: Wed, 23 Dec 2026 17:56:37 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Marcelo Schmitt <marcelo.schmitt@analog.com>
+Cc: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <devicetree@vger.kernel.org>, <linux@analog.com>,
+ <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
+ <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
+ <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>
+Subject: Re: [PATCH v3 5/5] iio: adc: Add support for ADA4355 and similar
+ ADCs
+Message-ID: <20261223175637.1bb23667@jic23-hlaptop>
+In-Reply-To: <1dea198b957440a86489e1848600dd419bf87d74.1797961545.git.marcelo.schmitt@analog.com>
+References: <cover.1797961545.git.marcelo.schmitt@analog.com>
+	<1dea198b957440a86489e1848600dd419bf87d74.1797961545.git.marcelo.schmitt@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,133 +65,211 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 17:45:16 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] media: ov12a10: stale exposure range after mode switch in
-  ov12a10_set_fmt()
-- [Medium] media: ov12a10: possible double power-off on err_pm path in
-  ov12a10_probe()
-- [Low] media: ov12a10: partial state update on error in
-  ov12a10_set_fmt()
---
+On Tue, 22 Dec 2026 15:01:09 -0300
+Marcelo Schmitt <marcelo.schmitt@analog.com> wrote:
 
-commit e05c38d200bfe194b16e931ff515245acab16103
-Author: Franco Biasin <franconbiasin@gmail.com>
+> The ADA4355 and AD4356 are 14-bit, 125 MSPS, analog-to-digital converters
+> with integrated analog front-end. These chips can be embedded in different
+> applications and mainly operate as programmable transimpedance, current to
+> bits receiver micro modules. Device configuration is made over SPI while
+> conversion data is streamed over a serial LVDS interface handled by an IIO
+> backend.
+> 
+> Add an IIO device driver for ADA4355 and similar designs, providing device
+> configuration, debugfs register access and buffered captures through the
+> IIO backend framework.
+> 
+> Signed-off-by: Marcelo Schmitt <marcelo.schmitt@analog.com>
+Our old friend sashiko found various things I missed such as the naming
+being out of sync for gpios here and in the dt binding.
+https://sashiko.dev/#/patchset/cover.1797961545.git.marcelo.schmitt%40analog.com
 
-media: i2c: Add OmniVision OV12A10 image sensor driver
 
-This commit adds a V4L2 subdevice driver for the OmniVision OV12A10 12MP
-MIPI CSI-2 camera sensor, supporting 4096x3072 and 2048x1536 modes using
-the CCI register helpers, subdev active state, and runtime PM.
+A few other things inline from me.
 
-> diff --git a/drivers/media/i2c/ov12a10.c b/drivers/media/i2c/ov12a10.c
+> diff --git a/drivers/iio/adc/ada4355.c b/drivers/iio/adc/ada4355.c
 > new file mode 100644
-> index 0000000000000..b9ec073b95f20
+> index 000000000000..c4462f57ca26
 > --- /dev/null
-> +++ b/drivers/media/i2c/ov12a10.c
-> @@ -0,0 +1,612 @@
+> +++ b/drivers/iio/adc/ada4355.c
+> @@ -0,0 +1,823 @@
+> +// SPDX-License-Identifier: GPL-2.0+
+> +/*
+> + * Analog Devices ADA4355 device driver
+> + *
+> + * Copyright (C) 2026 Analog Devices, Inc.
+> + * Author: Marcelo Schmitt <marcelo.schmitt@analog.com>
+> + *
+> + * Expanded and improved version made on top of preliminary code from:
+> + *	Antoniu Miclaus <antoniu.miclaus@analog.com>
+> + *	Pop Ioan Daniel <pop.ioan-daniel@analog.com>
+> + */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/bitmap.h>
+> +#include <linux/bitops.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/clk.h>
+> +#include <linux/debugfs.h>
 
-[ ... ]
+Needed?  I only spot the IIO callback that doesn't need this header.
+Check all these includes one more time to make sure they are in use.
 
-> +static int ov12a10_set_fmt(struct v4l2_subdev *sd, const struct v4l2_sub=
-dev_client_info *ci,
-> +			   struct v4l2_subdev_state *state,
-> +			   struct v4l2_subdev_format *fmt)
+> +#include <linux/delay.h>
+> +#include <linux/device.h>
+
+Do we need device.h?  Generally there are more specific headers that are
+a better choice but I haven't checked carefully enough to be sure here.
+
+> +#include <linux/err.h>
+> +#include <linux/gpio/consumer.h>
+> +#include <linux/minmax.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/property.h>
+> +#include <linux/regmap.h>
+> +#include <linux/regulator/consumer.h>
+> +#include <linux/seq_file.h>
+> +#include <linux/slab.h>
+> +#include <linux/spi/spi.h>
+> +#include <linux/units.h>
+> +
+> +#include <linux/iio/backend.h>
+> +#include <linux/iio/iio.h>
+> +
+> +#define ADA4355_CHIP_CONFIG_REG			0x00
+> +#define ADA4355_CHIP_ID_REG			0x01
+> +#define ADA4355_CHIP_ID				0x8B
+> +
+> +#define ADA4355_DEVICE_INDEX_REG		0x05
+> +#define ADA4355_TRANSFER_REG			0xFF
+> +#define ADA4355_TRANSFER_OVERRIDE		BIT(0)
+I'm a big fan of indenting _REG and the fields differently to make the
+difference stand out a little. E.g.
+
+#define ADA4355_TRANSFER_REG			0xFF
+#define   ADA4355_TRANSFER_OVERRIDE		BIT(0)
+
+But this one is up to you if you strongly prefer to not do that for some
+reason.
+
+
+> +
+> +#define ADA4355_USER_PATT1_LSB_REG		0x19
+> +#define ADA4355_USER_PATT1_MSB_REG		0x1A
+> +#define ADA4355_USER_PATT2_LSB_REG		0x1B
+> +#define ADA4355_USER_PATT2_MSB_REG		0x1C
+
+These are treated as a 32 bit value for the pattern later. I'd treat
+it as a pair of 16bit to match the register definitions.
+
+> +#define ADA4355_USER_PATT_LSB_MASK		GENMASK(7, 0)
+> +#define ADA4355_USER_PATT_MSB_MASK		GENMASK(15, 8)
+
+That sounds like an endian conversion being hand coded. Better to just
+do the endian conversions.
+
+
+> +#define ADA4355_SERIAL_OUT_DATA_CNTRL_REG	0x21
+> +#define ADA4355_SERIAL_OUT_LANE_MODE_MASK	GENMASK(6, 4)
+> +#define ADA4355_DDR_ONE_LANE_WORDWISE		0x4
+> +#define ADA4355_DDR_TWO_LANE_BITWISE		0x2
+> +
+> +#define ADA4355_SERIAL_CHANNEL_STATUS_REG	0x22
+> +#define ADA4355_RESOLUTION_SAMPLE_RATE_REG	0x100
+> +#define ADA4355_125_RATE			0x06
+
+> +
+> +static int ada4355_calibrate_prepare(struct ada4355_state *st)
 > +{
-
-[ ... ]
-
-> +	*v4l2_subdev_state_get_format(state, 0) =3D fmt->format;
+> +	unsigned int reg_vals[ADA4355_USER_PATT2_MSB_REG - ADA4355_USER_PATT1_LSB_REG];
+> +	struct iio_backend_data_fmt data = {
+> +		.enable = false,
+> +	};
+> +	int ret;
 > +
-> +	if (fmt->which !=3D V4L2_SUBDEV_FORMAT_ACTIVE)
-> +		return 0;
-> +
-> +	hblank =3D OV12A10_HTS - mode->width;
-> +	ret =3D __v4l2_ctrl_modify_range(ov->hblank, hblank, hblank, 1, hblank);
+> +	/*
+> +	 * The channel spec already accounts for the 14-bit sample being left
+> +	 * aligned in a 16-bit word, so the backend format conversion stays off
+> +	 * both during and after the calibration.
+> +	 */
+> +	ret = iio_backend_data_format_set(st->back, 0, &data);
 > +	if (ret)
 > +		return ret;
-> +	vblank =3D mode->vts - mode->height;
-> +	ret =3D __v4l2_ctrl_modify_range(ov->vblank, vblank,
-> +				       OV12A10_VTS_MAX - mode->height, 1, vblank);
+> +
+> +	ret = ada4355_testmode_set(st, ADA4355_TEST_MODE_USER);
 > +	if (ret)
 > +		return ret;
-> +	return __v4l2_ctrl_s_ctrl(ov->vblank, vblank);
+> +
+> +	reg_vals[0] = FIELD_GET(ADA4355_USER_PATT_LSB_MASK, ADA4355_CALIB_PATTERN);
+> +	reg_vals[1] = FIELD_GET(ADA4355_USER_PATT_MSB_MASK, ADA4355_CALIB_PATTERN);
+> +	reg_vals[2] = FIELD_GET(ADA4355_USER_PATT_LSB_MASK, ADA4355_CALIB_PATTERN);
+> +	reg_vals[3] = FIELD_GET(ADA4355_USER_PATT_MSB_MASK, ADA4355_CALIB_PATTERN);
+
+
+For SPI we are still assuming (I think) that regmap might require dma
+safe buffers and the reg_vals here isn't DMA safe.  In practice regmap might
+always copy them but we shouldn't assume it does as maybe that will change in future.
+
+These seem to be a pair of endian conversions of 16bit values.  Use that rather
+than FIELD_GET() with 8 bit masks.  Sure endian conversion is a bit odd for
+a pattern, but then the registers are called MSB and LSb so I think it makes sense anyway.
+
+
+> +
+> +	ret = regmap_bulk_write(st->regmap, ADA4355_USER_PATT1_LSB_REG, reg_vals,
+> +				ARRAY_SIZE(reg_vals));
+> +	if (ret)
+> +		return ret;
+> +
+> +	return iio_backend_chan_enable(st->back, 0);
 > +}
 
-[Severity: Medium]
-Can switching active modes leave ov->exposure with a stale range?
 
-If userspace sets V4L2_CID_VBLANK to 1810 in 4096x3072 mode (expanding
-ov->exposure to [4, 4874]) and switches to 2048x1536, the new default
-vblank is also 1810.  Since 1810 is valid and unchanged, neither
-__v4l2_ctrl_modify_range() nor __v4l2_ctrl_s_ctrl() calls ov12a10_set_ctrl(=
-).
-
-V4L2_CID_EXPOSURE then keeps its stale maximum and value up to 4874 even
-though 2048x1536 at vblank 1810 has a maximum valid exposure of 3338,
-letting userspace program out-of-range exposure values.  Explicitly
-updating ov->exposure with __v4l2_ctrl_modify_range() avoids this.
-
-[Severity: Low]
-Can an I2C failure during ov12a10_set_fmt() leave the active format and
-controls partially updated?
-
-When the sensor is active while not streaming (for example with CONFIG_PM
-disabled, where pm_runtime_get_if_in_use() returns -EINVAL), updating
-ov->vblank invokes ov12a10_set_ctrl() and writes OV12A10_REG_VTS.
-
-If that write fails, ov12a10_set_fmt() returns the error after already
-mutating the active pad format, ov->hblank, ov->exposure range, and
-ov->vblank range, which can leave ov->vblank's current value outside its
-new bounds.
-
-[ ... ]
-
-> +static int ov12a10_probe(struct i2c_client *client)
+> +static int ada4355_setup(struct ada4355_state *st,
+> +			 struct ada4355_chip_info const *chip_info)
 > +{
-
-[ ... ]
-
-> +	pm_runtime_set_active(dev);
-> +	pm_runtime_enable(dev);
+> +	struct device *dev = &st->spi->dev;
+> +	struct gpio_desc *gpio_vld_en;
+> +	struct gpio_desc *gpio_lfp;
+> +	unsigned int id;
+> +	int ret;
 > +
-> +	ret =3D v4l2_async_register_subdev_sensor(&ov->sd);
-> +	if (ret) {
-> +		dev_err_probe(dev, ret, "failed to register subdev\n");
-> +		goto err_pm;
+> +	gpio_vld_en = devm_gpiod_get(dev, "adi,vld-en", GPIOD_OUT_LOW);
+> +	if (IS_ERR(gpio_vld_en))
+> +		return dev_err_probe(dev, PTR_ERR(gpio_vld_en),
+> +				     "Failed to find adi,vld-en-gpios\n");
+> +
+> +	if (gpio_vld_en) {
+> +		gpiod_set_value_cansleep(gpio_vld_en, 1);
+> +		fsleep(1000);
 > +	}
 > +
-> +	pm_runtime_idle(dev);
-> +	return 0;
+> +	gpio_lfp = devm_gpiod_get(dev, "adi,lfp", GPIOD_OUT_LOW);
+
+Seems to be fsel now... (sashiko actually caught this, not me! :)
+
+> +	if (IS_ERR(gpio_lfp))
+> +		return dev_err_probe(dev, PTR_ERR(gpio_lfp),
+> +				     "Failed to find adi,lfp-gpios\n");
+
 > +
-> +err_pm:
-> +	pm_runtime_disable(dev);
-> +	pm_runtime_set_suspended(dev);
-> +	v4l2_subdev_cleanup(&ov->sd);
-> +err_entity:
-> +	media_entity_cleanup(&ov->sd.entity);
-> +err_ctrls:
-> +	v4l2_ctrl_handler_free(&ov->ctrls);
-> +err_power:
-> +	ov12a10_power_off(dev);
-> +	return ret;
+> +static int ada4355_interface_setup(struct ada4355_state *st)
+> +{
+> +	int ret;
+> +
+> +	ret = iio_backend_num_lanes_set(st->back, ADA4355_MAX_DATA_LANES);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return iio_backend_interface_data_align(st->back,
+> +						ADA4355_SYNC_TIMEOUT_US);
+
+Things are getting more relaxed about line lengths in IIO over time and
+this sort of thing where it goes a bit over is now fine one line.
+
 > +}
 
-[Severity: Medium]
-Can the err_pm path in ov12a10_probe() call ov12a10_power_off() twice?
-
-Runtime PM is enabled with usage_count at zero because the driver core
-does not hold a reference on dev during probe.  If an async notifier
-exposes the subdev and a runtime PM get/put cycle suspends dev before
-v4l2_async_register_subdev_sensor() fails, err_pm powers it off again.
-
-That calls clk_disable_unprepare() and regulator_disable() a second time
-on already-disabled resources, causing enable-count underflow warnings.
-Checking !pm_runtime_status_suspended(dev) before pm_runtime_set_suspended()
-as in ov12a10_remove() avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223173139.3673=
-586-1-franconbiasin+kernel@gmail.com?part=3D2
