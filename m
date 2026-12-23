@@ -1,95 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031351;
-	b=QED1s9oxtWIqFIvknW0NmKfChdyT5c5XcXR7In36g8BIOcL5neEdlFsOM/HNVWlyX47b
-	 fKMcwu2c0jroKN3IXnseSQNChnhp1sm3Z/oBFHDkIRfqjY0bIyM7tA+GPzXmJlcoAeqHt
-	 pGMXXT8M7vWDrIk+DcdFbG96dDeXeNVuxcGfl23l/CA3UZ5VazgbyqjxzgoZ41Vc9TFpH
-	 yPO0VlaxxiKsCVRPHgP58fprrmSBfQxYF73ZBGMzmGFvizSjsxJn0i8RUTNt6JET4RCrL
-	 tlQdk9fNPzUTfafuPKXyFL0ohGKS/T2ARAtxtvtOhdBkY8wfn60orVCqZ/kRIFyEuGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031351;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8gYx+SD5bjSQyEYnuYjmb3iXFEMbNgR6FQ/8nvzNCd4=;
-	b=n0zAcSLjmF2kBV9g+3XNG8t9yd06nhgl10TOiaak5M3L2da4mSHIJVuIQ9AJtrOEpmil
-	 zXCvv79kJAdTpqyNxKitiAX9kMY6hX66vioHGJ+ggvh6z2feQEoyfoNa5XjeYBjQs9MlU
-	 KShtDQ7DCRBy2qK72OCsqx2XcY25OcZOnFq1OaRcQjISJsgMCAxkjw2D7ENg4Qykrv0fU
-	 W2sY8PFrvsXtiuAKTQJ1IKKBNSYLUpRRNgvx9qoQR7dWnnyEML+TqluET3TiPoGQNxFvO
-	 8h9I0pL3dDfHGBx/k55dCHzLJp5847pKFGKZKNPS0fK+ZnnRW6ynLUJUMhfjjSPq0XA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.231.134
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798031565;
+	b=ADAiR/UvVmBQkI4TPp0Us45ximDCa0FrEqaB6n3xSFId2Dio3Tz9cy6OXTMUBGmNIjsZ
+	 F/l4zDPj3LRyAnLTkIr1+UfLNH6YCQCC3B4Kx3RPa0zYWZFPbB60iw56h3qBQfhcdYx/h
+	 xPVcOfBGPdmdwlB0C/WzgEXb8H/zideHZAWLW089chI0jpbHR9LOntpeOBVdBV0Ii0Geo
+	 NpR0L+wOVYkPPczbqA4HjTc4W25wE+21MMWppsliRSe8AzHIl5D/L6u4QsHE/09g0E0IO
+	 iLWgxHPE+Wx1Qlnt6oB8PdKK8BAXvD8xqG0gfdrjo6/vwkhGJ7SA761Nw2nFKN/xYBw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031565;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=vsIM0YFBg1Dj3PbhJJV1cU1O+66S4DqJUFi0I58XAgM=;
+	b=K1o9ZslX11K67KQwnJKwYkgSBBSwUEi5zB5WKFmY1vBVU4ZSSham491HPpAsacj+ueH3
+	 Td6JkbIYNkx3Vr7RHPRJTDJInb7TIoBZ7b4aVyiz/rKwl3SimYNemIQAw2vl9vei16kvY
+	 9e4oFNR37iObAJkh9P8arEiebdlVIlUYey9s5Hd2zebqTEdWzbgZaCHY9PZrEKMhJPS3X
+	 S5uSmoSPgRgLyDe5TQkb+vHQD6Pd5WVEQSP/JglS0ngaOUGD/QbHvyfLMBiodNehWwcT5
+	 wAkzftZQ/8MsUbf0koXEIqJgdTyhmptexWkeg0A6bOVYsknQnG5kRe2m+UAmaObzB7g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nqcakzj2;
+	arc=fail smtp.remote-ip=74.125.231.134
+Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38A5606A33B
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 13:09:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E38A5606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B31606A336
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 13:12:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B31606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f13ac1b76bso690286f8f.1
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 05:09:10 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nqcakzj2
+Received: by mail-oo2-f6.google.com with SMTP id 46e09a7af769-86656924352so432767a34.1
+        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 05:12:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798031564; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NL6twIuHD8REezfs7T5dJ41ahFMH8CqUfvqW62FdzGp+l0kDMnkNSuqx9ZkAWs940G
+         t+3Ei5Gl4OptmY+8LO/557AGWThXGWAkd5xKFAvp9MIrLNU2HN43oCUj7TZHy/3vIlk0
+         /LONRRHps+F8jEgEwGWt6sryi1LXVzmfLAQu9jRHUM4HANSAbu/d47MRcMTODwxWfA7i
+         kj/hFY0W7F9eEdymYPrTmbDyHm6QqEyWjG2TOOxTpKRB49Hf+HwwPn5VZAMAzegiKXBS
+         QfNNGurGXgpz27OOTKlcnp+F0ne6HS2dfsqb/0Wv4Okfa7EMcviHviX3DAQIHXNhqL9E
+         viUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:references:in-reply-to:dkim-signature;
+        bh=vsIM0YFBg1Dj3PbhJJV1cU1O+66S4DqJUFi0I58XAgM=;
+        fh=zggJNE5vwKR9QaI5fi5sQ2JprPs8LOIjy9pB5VRQe6s=;
+        b=ip/qzoQqd+zD7wx9idckTzdiYZ0ytwOuR3eCdggOJrxqa5bT+vkLWdgqDV8RmjxhCR
+         Z3+o/upajza3U9sqjhkg2pQL0LOo0WtOPGTER3Iyy73PKLGmlJVGSDRu/+f2gmSqz4uc
+         KJ8zcMQDaKFdAVLOmqKd2L4lg/HIAVZYJl9zg3yqRsYHkJurqtPt5rehQtiAeKMrax2B
+         +6zqb8LtEG5jn1MrnGyLaqO00Z4IRjiXxzPy197mTw6O6q4j0nJCuwC9j1wRs1rZS3x6
+         MdERMT6MLGr+45Vcnn5NPHDm8q5r0r5FkmDc9HbVnFwAWiI0vGkVVBjx8idmuxS+AXc8
+         gpaA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798031564; x=1798636364; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:references:in-reply-to:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vsIM0YFBg1Dj3PbhJJV1cU1O+66S4DqJUFi0I58XAgM=;
+        b=Nqcakzj2/1i3cGG+ShCdL/Uw0rc2U7mcV2xRGHeKcY2Db53mrD+JZPDm5QkEFkZLvs
+         hVimrCaMk4kgQ6t0uhiyd1SfIYHqcWEX29IAOr/w7n70PK1lVa4DHNCef7ytv2cfOBp7
+         x4M4TT4ZEiggTQihcutFWw6vn5a/i0L1OfoHUJbG2iG3aNJ8utdBKBG46Go8feEM/UqE
+         TOAHuon+WhDmt6qFcpohbrok7TBSoEicF4biSoAkXYd6ufcIjftqVLuWySmVl4GEZtKO
+         1NEYG0yVZLZBTFI/CG7tZ4JzEAzqncv4NtgunGx4cMhYeHVMbiYCfpMsJ392k6YnW3sj
+         wmXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798031349; x=1798636149;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1798031564; x=1798636364;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:references:in-reply-to:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8gYx+SD5bjSQyEYnuYjmb3iXFEMbNgR6FQ/8nvzNCd4=;
-        b=0AEa31hfL4Kuz7ihWQzaobyihEGomT+eyx0wpajLeXY4bgNzh/ZNgoBIUnof8ZKHVC
-         x/X6NsRPuaH4zE3Zp5xuUbxp0avnfZjQPOhRMWurork0B6oWZvy2S7Ke1IPmfz5uqOex
-         UXdsUjsJouZ0+IUFgUcnWyqPJKnpe5NY4UAGkh4OrRJYD74mh8Svuu7WXJ8tntOYbJ26
-         hz64KSx9mSkQAzLn4k4V9sE9VsN5imZJNyOjgy7Q+EopcNj/zN64JoCHIw0+mFyFFBM4
-         NeRl0RG7ejwZX5YaUOQIi9inPnyDQo0fyZTjxKDzIGG+jF/HPhAe4Z/KdY4Pmw8vhpah
-         LEyQ==
-X-Forwarded-Encrypted: i=1; AL+hErGOXowgX5MYGF6WesrxEetGiSKmMCjVSOw+wCoq8OQ6t1LKxjTsY/K0NO+otTlONGGEU5fEoHtroP9a@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVg+zn8yLMKrMilHHhRv+82gxF+7T0ASOwuIlO2/Wbh3gdomFt
-	5utxjnCMcwOvHdfjpmwjIBwa+bLRKQmJ100+CTZFcBvSIaSMKlIhqSHG
-X-Gm-Gg: AZFdTZezkt74KefoqIsklaoOQ4u1+mtsCIF05X65nmX/rI9Svm85qKNNaIPxdikWnWe
-	s6V2aaIUMSJYH/FYcmtjsOF/IW2OjaP2HDgTREU58X16bJiOR0m73RXgdCP9qzZdNoUnCbpLClx
-	zy2OpaMPZT5vhE0oSXPb152FvUIc5O+hyR0WDM5cy/kY7Y1MJV2UIVO2dX7FTGAggCm29OriRrY
-	4LodAGhup1h7Fm6W0OE+X5Lkfezwip46Vk+QOBw8VqAKwcr6pZoOqz5NMuIqGKNbyOCfVboxATd
-	lydEKaFsxzQT+2QhEUe7pcGaen9kH32c0DlKBPg8hSFe8qE3a3aIZS4n2pyYlrmjW/gMwf3y9uc
-	zc6Zngl1X2mJ4Ci07imLKV/YwevWYVQIxvgqi3JOwyodxE64sUwmflAuHv8ji07qS8XFHFgZwoG
-	0dJUCquMd4ECA/gA+aERluJd2vvcwRhhU3VSdWIvkpFgEwsIOY/NZq3BR390TCQUua165xdcFwy
-	Va/PM3VeKQj7Qd7wQZU98mpx0j6np4QBEy+0kp6wMFLm6RwxnNAsfhH5OPeC/0wBC8GfebUw5jp
-	15WIlbajLbI/1gCxsxbMZldnJ8iILFpTI9iUJy8q1G9cy1obiGjMl6RiX0vtOr6SyHPAS8ZNqAg
-	Osbu+yeBIf83rumEoIspfa7rTU5FuMhr+9kgFvbc3Uiypsg==
-X-Received: by 2002:a05:6000:3103:b0:4e3:f3d6:8e9b with SMTP id ffacd0b85a97d-4effe8b8d6bmr10845405f8f.37.1798031349203;
-        Wed, 23 Dec 2026 05:09:09 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13c5eb94asm6149463f8f.43.2026.12.23.05.09.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:09:08 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-amlogic@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFT 4/7] drm/meson: vclk: convert to CCF
-Date: Wed, 23 Dec 2026 13:09:06 +0000
-Message-ID: <20261223130906.1093578-1-tanure@linux.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261222-aml-drm-to-ccf-v1-4-da0a6effd5ab@aliel.fr>
-References: <20261222-aml-drm-to-ccf-v1-0-da0a6effd5ab@aliel.fr> <20261222-aml-drm-to-ccf-v1-4-da0a6effd5ab@aliel.fr>
+        bh=vsIM0YFBg1Dj3PbhJJV1cU1O+66S4DqJUFi0I58XAgM=;
+        b=FvSq+fa6uqX700b0ZJ6YZ2db8Wb36fDVVr4hm8zyLx+aLUrC0M3GR6iUgW8Zj8QxNZ
+         /FhKPeD6DRONKU5TORINP2SMCWjXq6hPyJUmySUeN1d1e+NdTwd4bvrnzcrOuYk9hHo4
+         1uyC4HoGQ1avri1br9UK/PXR3ZaSuyB5Xt0R1XeNk0+YGnWD6yI3GXjj7DkddGtswSK2
+         Fmp99nRs/ja06/iESgFTZ4V4Drd9tx9SqG2LtZXEuu86Rn/mXuTHLNI4lDYtzob9HKj8
+         xUsNG0STE6t+dJ57xxQ7mXUqZC0xiFQVXPW5WvAKb7z11uJIVZOrErfnNIjDTLOhpMkU
+         fPNw==
+X-Forwarded-Encrypted: i=1; AL+hErEtd3Y8adEr/LMMHCaoNj1BW0R/bortwgxqFpFqkA06c54o5Bzpi2knP/fYaEkIHAJr1fSkW1ruC0Bz@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRq1FEqRLY7UormBWbdvu+H9gJArC5BN7KDYJrV30AKZjP8olu
+	8j1JrI1/Wb3Y7CjbEVv6L41qOFQcOIw9/QS7NW40fnoMDzngWmH/CBCTc6/G5dHTPKAXa2LCbAa
+	nRnGLtGbwodMSGVR2my1bsK8aNkEfScU=
+X-Gm-Gg: AZFdTZerdiUIgQRNktEC1DIQ3MsaoUKcw2mus+58Z7d4i8EyGmgsAZxwthKR3TkBFbo
+	ju0PdSr3VgFdm3hBl8r3Kwfqs7n7StJSaKbkaoIc57p+1yPv2pySVJERPw4t5/FgV9Ugkc2q1eX
+	bMHHK9T4CHxE9YL26XHgVB5zBNkTau5OcK2ULMVnfnd+RlrwuDUSH3/LmlS0XFgRukq0k1C86jk
+	rVVe1sTU/NirsDepyiUNWEF78Lo4D9UzABdHLHGNxo+ie4REl+uRTnm8yz3wvE+ki84Qbi8mHJz
+	1unhnyBwJ65scQYfKgKp5Ou450OLR456sVGWovh7IDPyJcTve/UqRNXEyB4n0xvt/9c9RO6LprY
+	I1bXo5amWUBe9v0I86YP46O61i6hLLtFvsUjbwQ57+0zu1iYU82Yofo09
+X-Received: by 2002:a05:6820:341c:20b0:717:da:ba2f with SMTP id
+ 006d021491bc7-73ac62a34abmr3321929eaf.49.1798031564482; Wed, 23 Dec 2026
+ 05:12:44 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 23 Dec 2026 05:12:44 -0800
+In-Reply-To: <6b9249c94c4e036fc1d9bfcf506e382f13900314.camel@linaro.org>
+References: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
+		 <20261221-regulator-s2mpb02-v3-3-98160fd7eabf@gmail.com>
+	 <87d888170d540764f8e64c5fa127b9190072a775.camel@linaro.org>
+	 <CANiBRxfM4Edo0YRWFeyGUQqrB1J-WgJkdSrbnUoj9-Jg0-Wouw@mail.gmail.com> <6b9249c94c4e036fc1d9bfcf506e382f13900314.camel@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -99,139 +111,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Date: Wed, 23 Dec 2026 05:12:44 -0800
+X-Gm-Features: Aa3M54qQmCWQkQ1wxMvOFkOQiGb6Ckl4vwVd20NrOVN49HubTZcekJv9-ImBV5s
+Message-ID: <CANiBRxdxe7OSKOeyyK2NCR-jWpgRL5xWtQnoJvWhQX7QhdJW9w@mail.gmail.com>
+Subject: Re: [PATCH v3 3/4] mfd: sec: Add support for Samsung S2MPB02
+To: andre.draszik@linaro.org
+Cc: krzk+dt@kernel.org, conor+dt@kernel.org, lee@kernel.org, 
+	broonie@kernel.org, lgirdwood@gmail.com, robh@kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-samsung-soc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Ronald,
+Hi Andr=C3=A9,
 
-On 22/12/26 23:29, Ronald Claveau wrote:
-> -	regmap_update_bits(priv->hhi, HHI_GCLK_MPEG2, BIT(25), BIT(25));
-> +
-> +	if (priv->venc.vsync_clk_enabled)
-> +		return 0;
-> +
-> +	ret = clk_prepare_enable(priv->clks[MESON_CLK_VPU_INTR].clk);
+On Tue, 2026-12-22 at 17:12 +0000, Andr=C3=A9 Draszik wrote:
+> I'd prefer adding a regmap_irq_chip for S2MPB02 in sec-irq.c to match
+> the other Samsung PMICs rather than special-casing it together with
+> S2DOS05 (which has no interrupt support at all).
+>
+> Both S2MPU02 (regulator child only) and S2MPG11 (no child consuming a
+> PMIC IRQ) already register their regmap_irq_chip in sec-irq.c even
+> without an active consumer. That way:
+>
+> - With 'interrupts' in DT: regmap_add_irq_chip() masks the
+>   interrupts in INT1M at probe and avoids potential spurious
+>   interrupts.
+>   For the remaining undocumented bits in INT1/INT1M, you can add an
+>   _UNUSED entry covering the rest of the register (similar to
+>   S2MPG10_COMMON_IRQ_UNUSED / S2MPG11_COMMON_IRQ_UNUSED) so all 8
+>   bits get masked.
+> - Without 'interrupts' in DT: sec_irq_init() already returns NULL
+>   without requesting an IRQ (and with your patch 1, suspend/resume
+>   won't touch it).
+> - Future child drivers (like the flash LED) get the IRQ domain
+>   without needing another MFD change.
+>
+> Marking INT1 (0x01) as precious in s2mpb02_regmap_config (and INT1M
+> as non-volatile if cached) does make sense.
 
-I tested the series on a Khadas VIM3 (G12B) with CCF v4, Jian's
-meson_refactor_n v4 and Martin's DTD patch, on a4b9f7723cd9.
+That makes sense, and I have updated my local v5 draft accordingly:
+adding s2mpb02_irq_chip in sec-irq.c with S2MPB02_IRQ_IRLED_END
+(BIT(5)) and S2MPB02_IRQ_UNUSED (GENMASK(7, 6) | GENMASK(4, 0)),
+marking INT1 (0x01) precious, and keeping INT1M (0x02) non-volatile
+under REGCACHE_FLAT_S.
 
-The board hangs or panics at random during boot:
+I also checked INT1M on an SM-G9209 (Exynos7420) board: its boot
+value is 0xdf (bit 5 unmasked, matching the remaining 7 bits), and
+masking it to 0xff works cleanly without affecting the regulator rails.
 
-  BUG: scheduling while atomic: swapper/3/0/0x00000104
-  Call trace:
-   __schedule_bug+0x58/0x80
-   __schedule+0xa8c/0xfd8
-   schedule+0x3c/0xf0
-   schedule_preempt_disabled+0x2c/0x50
-   __mutex_lock.constprop.0+0x498/0xd90
-   mutex_lock+0x50/0x70
-   clk_prepare_lock+0x44/0xa8
-   clk_unprepare+0x30/0x58
-   meson_venc_disable_vsync+0x48/0x78
-   meson_crtc_disable_vblank+0x30/0x50
-   drm_vblank_disable_and_save+0xc4/0x128
-   vblank_disable_fn+0x74/0xb0
-   call_timer_fn+0x38/0x228
-   ...
-  Kernel panic - not syncing: stack-protector: Kernel stack is corrupted in: __schedule+0xf94/0xfd8
+One small detail: since INT1 is clear-on-read in Samsung's vendor
+driver (so ack_base is omitted), would you prefer setting
+.init_ack_masked =3D true on s2mpb02_irq_chip so regmap_add_irq_chip()
+performs one initial read of INT1 to clear any bootloader-latched
+status, or keeping it omitted to match s2mpg10/s2mpg11?
 
-The vblank hooks run in atomic context: vblank_disable_fn() is a timer,
-and enable_vblank() is called with the vblank spinlock held. But
-clk_prepare() and clk_unprepare() take the prepare mutex. It only
-sleeps when another driver holds that mutex, so it shows up at boot.
-Out of 4 boots, one hung at 18 s and one panicked at 19 s.
+I'll hold v5 until the rest of the review comments settle so we don't
+reroll too quickly.
 
-Preparing the clock once at bind, and using only clk_enable() and
-clk_disable() in the hooks, fixes it here (test only, not a patch):
-
-diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
-index da685975a333..58ee74499686 100644
---- a/drivers/gpu/drm/meson/meson_drv.c
-+++ b/drivers/gpu/drm/meson/meson_drv.c
-@@ -276,6 +276,11 @@ static int meson_drm_get_clks(struct device *dev,
- 	return 0;
- }
- 
-+static void meson_drm_unprepare_clk(void *data)
-+{
-+	clk_unprepare(data);
-+}
-+
- static int meson_drv_bind_master(struct device *dev, bool has_components)
- {
- 	struct platform_device *pdev = to_platform_device(dev);
-@@ -343,6 +348,15 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
- 	if (ret)
- 		goto free_drm;
- 
-+	ret = clk_prepare(priv->clks[MESON_CLK_VPU_INTR].clk);
-+	if (ret)
-+		goto free_drm;
-+
-+	ret = devm_add_action_or_reset(dev, meson_drm_unprepare_clk,
-+				       priv->clks[MESON_CLK_VPU_INTR].clk);
-+	if (ret)
-+		goto free_drm;
-+
- 	priv->canvas = meson_canvas_get(dev);
- 	if (IS_ERR(priv->canvas)) {
- 		ret = PTR_ERR(priv->canvas);
-diff --git a/drivers/gpu/drm/meson/meson_venc.c b/drivers/gpu/drm/meson/meson_venc.c
-index d090ad30fe0e..cdb5f8f3491f 100644
---- a/drivers/gpu/drm/meson/meson_venc.c
-+++ b/drivers/gpu/drm/meson/meson_venc.c
-@@ -1963,7 +1963,7 @@ int meson_venc_enable_vsync(struct meson_drm *priv)
- 	if (priv->venc.vsync_clk_enabled)
- 		return 0;
- 
--	ret = clk_prepare_enable(priv->clks[MESON_CLK_VPU_INTR].clk);
-+	ret = clk_enable(priv->clks[MESON_CLK_VPU_INTR].clk);
- 	if (ret) {
- 		writel_relaxed(0, priv->io_base + _REG(VENC_INTCTRL));
- 		dev_err(priv->dev, "failed to enable VPU interrupt clock: %pe\n",
-@@ -1979,7 +1979,7 @@ int meson_venc_enable_vsync(struct meson_drm *priv)
- void meson_venc_disable_vsync(struct meson_drm *priv)
- {
- 	if (priv->venc.vsync_clk_enabled) {
--		clk_disable_unprepare(priv->clks[MESON_CLK_VPU_INTR].clk);
-+		clk_disable(priv->clks[MESON_CLK_VPU_INTR].clk);
- 		priv->venc.vsync_clk_enabled = false;
- 	}
- 	writel_relaxed(0, priv->io_base + _REG(VENC_INTCTRL));
-
-With this change and CONFIG_DEBUG_ATOMIC_SLEEP, 7 boots with the
-desktop were clean.
-
-The rest works on G12B. At boot the driver sets the preferred EDID
-mode, 1920x1080@60 (154.19 MHz). Then I went through all EDID modes
-with xrandr, and the picture was good in each one. The three modes
-marked with * were added by hand and checked on the clocks only. For
-each mode, clk_summary, meson-clk-msr and the mode pixel clock agree:
-
-  1920x1080@60     DMT     154.19 MHz
-  1920x1080@60     VIC 16  148.5 MHz *
-  1920x1080@50     VIC 31  148.5 MHz
-  1600x900@60      DMT     108 MHz
-  1366x768@60      DMT     85.5 MHz
-  1280x720@60      VIC 4   74.25 MHz
-  1280x720@59.94   VIC 4   74.176 MHz (DCO 2967.033 MHz, 1000/1001)
-  1280x720@50      VIC 19  74.25 MHz
-  1024x768@60      DMT     65 MHz
-  800x600@60       DMT     40 MHz
-  800x600@56       DMT     36 MHz *
-  848x480@60       DMT     33.75 MHz *
-  720x480@59.94    VIC 2   27 MHz
-
-A boot with an old DT without the VPU clocks also works: the driver
-warns once and takes the clocks from the clock controller.
-
-One more thing, seen once before the fix and not again: after the
-first mode change following the X start, hdmi_tx was left disabled
-(enable count 0, hdmi_tx_pixel 0 Hz in meson-clk-msr). The next change
-then warned "hdmi_tx already disabled" from meson_vclk_disable(). It may
-come from the bug above. Note that meson_vclk_set() ignores the return
-value of clk_prepare_enable(), so a failed enable there would look the
-same.
-
-Thanks,
-Lucas
+Best regards,
+Jiang Tianyou
