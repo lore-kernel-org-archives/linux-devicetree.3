@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042842;
-	b=ZS77Dadvo061rZAd1kJE6tDPwpl+QEtdwK8TH+/Yd2NNqrHG0YTQmDgAYMsrk96VlMBA
-	 +ZgNp3hUB32AwI41yBFeh6PW7dZJKtWBMMzA5R5R6X/rq5Ppv0E1ygVSKfuB5XRJKnma0
-	 NPVO6DAU+NR5i7G9M9MAguBWwOZAp2FxJWsumZ5axD+xEBilUGjU/5BDAi7HOehoOeOH/
-	 INf365Vz/Uf7L63kJvb8DGvdj0d1cfFrcx1R8Djc+SfymPCuDLfI8XrHY85otCFAGh4wK
-	 nZxbHKbAlrFVNB4DL31EAKfDpIgGVAzZIw4Dd6Ob8gLzwbS5R17795KQjry348Payhg==
+	t=1798042843;
+	b=afS20kprFfT4tutoYhz+Xrb7MFwP97KRzgu2c+dE1/AiIN/AX5d5ZSs9RGFNqWC869yR
+	 hCSVHtUnlzfnOIe38EA6fZTM9M6Y4IVbfZ+pY1kjj7zqlUNNSzJ8MS/ICb42ckE9UwWO9
+	 4PgCw7ZBtER6w1NSEvNKIJ8auSel0xSYg3BmS8aUdWP4naS7xmjGW+s9RpDMescHV/MUQ
+	 ks3X1bLE73ceKRhGbbs0owV6176A56JvjLl7WRTqjGpa/N+ULxilryQuBQVYRMNM+Rx9Y
+	 Vn4Z07yWfzVW2ZjimKD39UkJHrYmpbnIwcTb5FnK+AW9uApV2f8gfIqd8bv9QZUBmQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042843;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gM4gIDulcFnuJWuelqwHplqOfjvsQexbxjuSFqtS0DE=;
-	b=MLHO+ZDweT1AfPpYcUWXcCpwrb35V3KkxMoc3z8ZdzS/SClOFe+/w1ZdRqbKrOennOFd
-	 oOFbIdVW5fc7PhN+xQWaNgnvejQ2CtNvoMeSdAYwIDbBCekehH63RW1BRvlRmA58ewoIF
-	 WkijPmXThQUIepkjxxYtDGnGea2qzwN0AAzgQlQzPKcaeRE5858qx0wOn9mlZ59nr//47
-	 +rE9eUAf/icWzIJGyiLyTkmRMyPPihITm6VU+l/hFIqIMMyPdi8Qn1V2vqRxHNm4MqqCP
-	 lg28kaBfYdoUlXu3/sUPumSF3FKoE5VOxe6PIT4F1EdEwcgoMCnnwmvK5dgYBtPJT5A==
+	bh=YLSCoi36+HSd7n9Woemyt9/YDlBTnI6u9XdQXlYj0AM=;
+	b=dIVtKCFP8WH4Oim5WHSyaU/IdW2jIYfolRHWMEoUuuaqvWEEXFFQJzfrRInmr9lHmWF7
+	 oqLIfbwVdL/2CxpuC2/b/czuyNxURyBe4k069kY3koLAhJBABmMZI3AgKzLnGIrpUbJIe
+	 BDIQqScxvdILYCsVwHOHGPH80F90Gt+OodQtm3Nrh7w0+jfQ6WzgVOj/T4zIxCssXs6lh
+	 xWctpbeaJMx+b7SDljSA24sHh+w9sjf5pyzWPhO8jtRAAF/F123EwLeqNFca5aPJpckki
+	 GFuD+PO4fqSvuarX6JHaxCDAZSdZP5Upo0IltB3FMcAF15wJs9z0eexwzjNxaAqjBuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DKFTA/Ej";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YH9jA5W3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95B16606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EE1606A692
 	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 16:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKFTA/Ej
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26781F000DB;
-	Wed, 23 Dec 2026 16:20:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YH9jA5W3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97BB31F000D9;
+	Wed, 23 Dec 2026 16:20:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798042842;
-	bh=gM4gIDulcFnuJWuelqwHplqOfjvsQexbxjuSFqtS0DE=;
+	bh=YLSCoi36+HSd7n9Woemyt9/YDlBTnI6u9XdQXlYj0AM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DKFTA/Ej/Q6f1muy3Lu0gHFoKhX/NSQJfkZ4I8/IN250cbbKwJwzjKb6e3LWFA2DB
-	 DYjCheaQduO7uZG02A98FY8mIIG7U88bJTFtcT72HJZRBYzxGqAqZF6g2XtBPWg0L4
-	 70y/QduhcvUresgc1OKJgP40OhVEt/3ZR3nov2wtnDpmMhO6DHa31icEk3TlTVkHxF
-	 ePbryIa7Il1JuO/xpHb9Kc4zMuIRTRpenujZLHKTliVo3X9DoRDgfUk7XNTBQ54mR1
-	 UyyMIFXZyQx1YWG1f9gqklEIKJlg+oWbzhVCFQvJjiu+7v/Ip9kDPoMLxu61bvZ1pK
-	 6BoM0wogPG2kQ==
-Message-ID: <sashiko-outbox-286379@kernel.org>
+	b=YH9jA5W3AlUxoc1Gr6S/iPtpdiIWyRC7xrqTaCbpv1suKgUt99Ix1CNH7t0NC9XBW
+	 t0EvkH5CJM1M3bv4ZKtVFxkl/sFe0YQpCVV9OUphLA1C4ySGofxlk91Wpoi5RKZhPm
+	 0WuG8KxALw3sHu76BpSzx8mjlWXbZoLP6BL58iSVE+Qmd6lyeQMk2sNabwanL7V0gn
+	 ds8fq7cuAZssCrCDC9JXhMpBETDGUyh1if7WoQKKyMgPEWcA2Nnmt5/H7WL53a80bf
+	 1wSMNPY23ecP4s92NuPY+l5tK8mnT3h29GN4+cdSJYwCqjpjRXKnEDOdqZ4IeV9Mcb
+	 BNLEhCYYl1I/Q==
+Message-ID: <sashiko-outbox-286380@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v27 09/15] net: phylink: support late PCS
- provider attach
+Subject: Re: [PATCH net-next v27 10/15] net: Document PCS subsystem
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Marangi" <ansuelsmth@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222-phylink-generic-pcs-v27-9-b8ad23a7bcc1@gmail.com>
+In-Reply-To: <20261222-phylink-generic-pcs-v27-10-b8ad23a7bcc1@gmail.com>
 References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
- <20261222-phylink-generic-pcs-v27-9-b8ad23a7bcc1@gmail.com>
+ <20261222-phylink-generic-pcs-v27-10-b8ad23a7bcc1@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,251 +60,253 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 16:20:41 +0000
+Date: Wed, 23 Dec 2026 16:20:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
 - [High] net: phylink: phylink_detach_pcss() clears pl->pcs instead of
   loop pcs
-- [Medium] net: phylink: phylink_del_pcs() omits RCU poll arming for
-  phylink_pcs_rcu_wait
-- [Medium] net: phylink: phylink_stop() clears pcs->phylink while PCS
-  stays on pcs_list
-- [Medium] net: phylink: phylink_bringup_phy() poisons
-  user_disabled_advertising
-- [Medium] net: phylink: phylink_pcs_finish_init() skips PHY capability
-  update
-- [Medium] net: phylink: unfiltered PCS add notifier causes O(M*P)
-  RTNL/PHY lock fan-out
+- [Medium] net: phylink: phylink_bringup_phy() marks late-PCS modes
+  user-disabled
+- [Medium] net: phylink: phylink_del_pcs() omits RCU grace-period arming
+- [Medium] net: phylink: phylink_stop()/phylink_start() mutate
+  pcs->phylink unlocked
+- [Low] net: doc: pcs: wrong disabled count docs and missing error check
+  in example
+- [Low] net: doc: pcs: mismatched device fwnode in
+  mac_fill_available_pcs() example
+- [Low] net: doc: pcs: attached-PHY refresh docs contradict phylink
+  implementation
 --
 
-commit 9b1c9bdfcdd027d817886e8ffcf389d9f4dedd58
+commit 34bcf3b99ac72f73bf38ac598f563eea043f1c44
 Author: Christian Marangi <ansuelsmth@gmail.com>
 
-net: phylink: support late PCS provider attach
+net: Document PCS subsystem
 
-This commit adds FWNODE_PCS_PROVIDER_ADD notifications so phylink
-instances refresh their available PCS list and capabilities when a PCS
-provider registers late.  It also defers optical SFP module insertion
-with -EAGAIN when a required PCS is not yet available, retrying once a
-PCS is added.
+This commit adds documentation for the new PCS subsystem and its fwnode
+producer/consumer API, and updates the sfp-phylink porting guide.
 
-> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-> index f98ef1e4e4b12..2e6a43e279a2d 100644
-> --- a/drivers/net/phy/phylink.c
-> +++ b/drivers/net/phy/phylink.c
-
-[ ... ]
-
-> @@ -2752,7 +2768,9 @@ static int phylink_update_pcs(struct phylink *pl, b=
-ool rescan)
->  		return ret;
->  	}
-> =20
-> -	if (rescan) {
-> +	/* An add notification can fill the PCS list before the initial update =
-*/
-> +	resolve =3D rescan || !list_empty(&pl->pcs_list);
-> +	if (resolve) {
->  		rtnl_lock();
->  		mutex_lock(&pl->phydev_mutex);
->  		phydev =3D pl->phydev;
-
-[Severity: Medium]
-Does phylink_update_pcs() actually wait for an RCU grace period when
-phylink_del_pcs() removes a PCS?
-
-In commit "net: phylink: support PCS provider release", phylink_del_pcs()
-clears pcs->phylink directly instead of calling
-phylink_pcs_clear_phylink(pl, pcs):
-
-drivers/net/phy/phylink.c:phylink_del_pcs() {
-	...
-	mutex_lock(&phylink_pcs_ownership_mutex);
-	rcu_assign_pointer(pcs->phylink, NULL);
-	list_del(&pcs->list);
-	mutex_unlock(&phylink_pcs_ownership_mutex);
-}
-
-Because pl->pcs_rcu_state is never armed with start_poll_synchronize_rcu(),
-phylink_pcs_rcu_wait(pl) in phylink_update_pcs() and
-phylink_remove_provider_pcs() returns immediately as a no-op:
-
-CPU0                                CPU1
-phylink_pcs_change(pcs, up)
-  rcu_read_lock()
-  pl =3D rcu_dereference(pcs->phylink)
-                                    fwnode_pcs_del_provider()
-                                      ...
-                                        phylink_del_pcs(pl, pcs)
-                                          rcu_assign_pointer(..., NULL)
-                                        phylink_pcs_rcu_wait(pl)
-                                          /* returns immediately */
-                                    phylink_destroy(pl)
-                                      phylink_detach_pcss(pl)
-                                      kfree(pl)
-  READ_ONCE(pl->pcs)  <-- use-after-free
-  rcu_read_unlock()
-
-Calling phylink_pcs_clear_phylink(pl, pcs) in phylink_del_pcs() arms
-pl->pcs_rcu_state so phylink_pcs_rcu_wait() waits for concurrent readers.
+> diff --git a/Documentation/networking/pcs.rst b/Documentation/networking/=
+pcs.rst
+> new file mode 100644
+> index 0000000000000..0bb769d55d328
+> --- /dev/null
+> +++ b/Documentation/networking/pcs.rst
 
 [ ... ]
 
-> @@ -2796,10 +2814,12 @@ static int phylink_update_pcs(struct phylink *pl,=
- bool rescan)
->  	}
-> =20
->  	mutex_unlock(&pl->state_mutex);
-> -	if (rescan) {
-> +	if (resolve) {
->  		if (phydev)
->  			mutex_unlock(&phydev->lock);
->  		mutex_unlock(&pl->phydev_mutex);
-> +		if (rescan && added && ret > 0)
-> +			phylink_sfp_retry_module(pl);
->  		rtnl_unlock();
->  	}
+> +Starting with a zero-initialized configuration, the following example ad=
+ds
+> +USXGMII only when :c:func:`fwnode_phylink_pcs_count` finds a PCS referen=
+ce.
+> +The count is zero when ``pcs-handle`` is absent or ``CONFIG_FWNODE_PCS``=
+ is
+> +disabled. A reference still counts when its provider has yet to probe::
+> +
+> +   static int mac_fill_available_pcs(struct phylink_config *config,
+> +                                     struct phylink_pcs **available_pcs,
+> +                                     unsigned int num_possible_pcs)
+> +   {
+> +        struct device *dev =3D config->dev;
+> +
+> +        return fwnode_phylink_pcs_parse(dev_fwnode(dev), available_pcs,
+> +                                        num_possible_pcs);
+> +   }
+> +
+> +   static int mac_setup_phylink(struct net_device *netdev)
+> +   {
+> +      struct phylink_config *config;
+> +      int num_possible_pcs;
+> +
+> +      // ...
+> +
+> +      config->dev =3D &netdev->dev;
+> +
+> +      // ...
+> +
+> +      __set_bit(PHY_INTERFACE_MODE_INTERNAL, config->supported_interface=
+s);
+> +      __set_bit(PHY_INTERFACE_MODE_SGMII, config->supported_interfaces);
+> +      __set_bit(PHY_INTERFACE_MODE_1000BASEX, config->supported_interfac=
+es);
+> +
+> +      num_possible_pcs =3D fwnode_phylink_pcs_count(dev_fwnode(netdev->d=
+ev.parent));
+> +      if (num_possible_pcs) {
+> +          config->num_possible_pcs =3D num_possible_pcs;
+> +          config->fill_available_pcs =3D mac_fill_available_pcs;
+> +          __set_bit(PHY_INTERFACE_MODE_USXGMII, config->supported_interf=
+aces);
+> +          __set_bit(PHY_INTERFACE_MODE_USXGMII, config->pcs_interfaces);
+> +      }
+> +
+> +      phylink =3D phylink_create(config, //...
 
-[Severity: Medium]
-Can phylink_stop() break pcs->phylink list ownership and corrupt
-pl->pcs_list when another phylink instance attaches the same PCS?
+[Severity: Low]
+Does the !CONFIG_FWNODE_PCS stub of fwnode_phylink_pcs_count() actually
+return 0?
 
-For MACs without mac_select_pcs, phylink_add_pcs() relies on pcs->phylink
-staying non-NULL under phylink_pcs_ownership_mutex for as long as pcs is
-on pl->pcs_list.  However, phylink_stop() unconditionally calls
-phylink_pcs_clear_phylink(pl, pl->pcs) without checking
-pl->mac_ops->mac_select_pcs or holding phylink_pcs_ownership_mutex (and
-phylink_start() similarly assigns pl->pcs->phylink unconditionally).
+In include/linux/pcs/pcs.h, the stub returns -ENOENT instead of 0, and the
+non-stub implementation can also return negative error codes.  With
+if (num_possible_pcs), a negative return is treated as true and wraps into
+unsigned int config->num_possible_pcs, causing phylink_create() ->
+phylink_update_pcs() -> kzalloc_objs() to fail with -ENOMEM.
 
-While pl is stopped, pcs remains linked on pl->pcs_list with
-pcs->phylink =3D=3D NULL.  If another phylink instance referencing the same
-PCS runs phylink_add_pcs() during probe or a late FWNODE_PCS_PROVIDER_ADD
-rescan, it sees a NULL owner, bypasses the duplicate-owner warning, and
-calls list_add_tail() on the already-linked pcs->list, corrupting both
-lists.
+Should the example check if (num_possible_pcs > 0) (or handle negative
+errors) and the text match the stub behavior?
 
-Guarding the pcs->phylink updates in phylink_stop() and phylink_start()
-with pl->mac_ops->mac_select_pcs, as phylink_major_config() does, keeps
-ownership consistent.
+[Severity: Low]
+As reported by Jakub Kicinski on v22 [1], does mac_fill_available_pcs()
+read pcs-handle from the wrong device?
 
-[Severity: Medium]
-Will link modes enabled by a late-attaching PCS remain blocked on an
-already-attached multi-speed PHY?
+mac_setup_phylink() counts references on dev_fwnode(netdev->dev.parent),
+while mac_fill_available_pcs() parses dev_fwnode(config->dev), which is
+&netdev->dev.  A net_device's embedded struct device normally has no
+firmware node attached, so fwnode_phylink_pcs_parse() returns -ENODEV and
+aborts phylink_create().
 
-In phylink_bringup_phy() (from commit "net: phylink: add capabilities
-helpers and track modified advertising"), pl->user_disabled_advertising is
-computed against the full phy->supported mask after phy->advertising has
-been narrowed to currently available PCS interfaces:
-
-drivers/net/phy/phylink.c:phylink_bringup_phy() {
-	...
-	linkmode_copy(phy->advertising, pl->link_config.advertising);
-	linkmode_andnot(pl->user_disabled_advertising, phy->supported,
-			phy->advertising);
-}
-
-If a multi-speed PHY attaches before a secondary PCS provider registers
-(for example 2500BASE-X while only SGMII is available), those missing PCS
-modes are recorded in pl->user_disabled_advertising.  When the late PCS
-attaches and phylink_pcs_update_phy_capabilities() masks pl->supported
-with pl->user_disabled_advertising, the newly available modes are stripped
-right back out until manually re-enabled via ethtool.
-
-Computing the initial pl->user_disabled_advertising against pl->supported
-(or before overwriting phy->advertising) avoids marking missing-PCS modes
-as user-disabled.
-
-[ ... ]
-
-> @@ -2869,13 +2889,15 @@ static int pcs_provider_notify(struct notifier_bl=
-ock *self,
->  	bool skip;
->  	int ret;
-> =20
-> -	if (val !=3D FWNODE_PCS_PROVIDER_DEL)
-> +	if (val !=3D FWNODE_PCS_PROVIDER_ADD &&
-> +	    val !=3D FWNODE_PCS_PROVIDER_DEL)
->  		return NOTIFY_DONE;
-> =20
->  	mutex_lock(&pl->pcs_list_mutex);
->  	mutex_lock(&pl->state_mutex);
->  	skip =3D pl->pcs_state =3D=3D PCS_STATE_DETACHING ||
-> -		 !phylink_has_provider_pcs(pl, provider);
-> +	       (val =3D=3D FWNODE_PCS_PROVIDER_DEL &&
-> +		!phylink_has_provider_pcs(pl, provider));
->  	mutex_unlock(&pl->state_mutex);
-
-[Severity: Medium]
-Should pcs_provider_notify() skip FWNODE_PCS_PROVIDER_ADD when a phylink
-instance already has all possible PCS attached, or check for list changes
-before taking RTNL?
-
-Every fwnode_pcs_add_provider() call broadcasts FWNODE_PCS_PROVIDER_ADD
-under fwnode_pcs_notify_list.rwsem, and pcs_provider_notify() runs
-phylink_update_pcs(pl, true) on every non-detaching phylink instance.
-phylink_update_pcs() then re-parses all num_possible_pcs handles (scanning
-fwnode_pcs_providers under fwnode_pcs_mutex) and unconditionally takes
-global rtnl_lock() and per-port phydev->lock before checking whether
-pcss[] actually changes pl->pcs_list.
-
-On multi-port systems with M phylink instances and P PCS providers, this
-causes O(M * P) global RTNL cycles and stalls behind unrelated ports'
-sleeping phydev->lock during MDIO transactions.  Skipping add events when
-list_count_nodes(&pl->pcs_list) >=3D pl->config->num_possible_pcs and
-checking for list changes before acquiring rtnl_lock() and phydev->lock
-would avoid the fan-out.
+mac_fill_available_pcs() should pass dev_fwnode(dev->parent) instead.
 
 [ ... ]
 
-> @@ -2916,7 +2940,8 @@ static void phylink_pcs_finish_init(struct phylink =
-*pl)
->  		mutex_lock(&phy->lock);
->  	mutex_lock(&pl->state_mutex);
-> =20
-> -	if (pl->pcs_state =3D=3D PCS_STATE_INIT_PENDING)
-> +	pending =3D pl->pcs_state =3D=3D PCS_STATE_INIT_PENDING;
-> +	if (pending)
->  		phylink_update_capabilities(pl, &pl->link_config);
->  	pl->pcs_state =3D PCS_STATE_DOWN;
-
-[Severity: Medium]
-Does phylink_pcs_finish_init() leave phy->host_interfaces and
-phy->advertising out of sync when phy is non-NULL?
-
-During phylink_create(), phylink_register_sfp() runs before
-phylink_pcs_finish_init() and can synchronously connect an already-probed
-SFP module PHY via sfp_register_bus(), publishing pl->phydev.  If a PCS
-provider add or remove notification arrives in that window,
-phylink_pcs_changed() sets PCS_STATE_INIT_PENDING and defers the update.
-
-When phylink_pcs_finish_init() runs, it locks phy->lock but calls
-phylink_update_capabilities() unconditionally instead of
-phylink_pcs_update_phy_capabilities(pl, phy) when phy is non-NULL, leaving
-phy->host_interfaces and phy->advertising stale without invoking
-phy_trigger_machine().
+> +Phylink manages PCS attachment, selection and detachment. Each PCS can
+> +attach to only one phylink instance at a time. The MAC driver or PCS
+> +provider owns the PCS and must keep it and the resources used by its
+> +callbacks valid until teardown completes. For a PCS supplied directly by
+> +the MAC driver, this means keeping it valid until :c:func:`phylink_destr=
+oy`
+> +returns. For a provider's PCS, keep it valid until
+> +:c:func:`fwnode_pcs_del_provider` returns or managed provider removal
+> +completes.
 
 [Severity: High]
-In phylink_detach_pcss() right below phylink_pcs_finish_init(), does
-passing pl->pcs instead of the loop iterator pcs leave dangling
-pcs->phylink pointers?
+In earlier series commit "net: phylink: introduce internal phylink PCS
+handling", does phylink_detach_pcss() leave dangling pcs->phylink pointers
+on teardown?
 
 drivers/net/phy/phylink.c:phylink_detach_pcss() {
-	...
 	list_for_each_entry_safe(pcs, tmp, &pl->pcs_list, list) {
 		phylink_pcs_clear_phylink(pl, pl->pcs);
 		list_del(&pcs->list);
 	}
 }
 
-For every PCS on pl->pcs_list other than the active pl->pcs (and for all
-entries when pl->pcs is NULL, such as on a phylink_create() error unwind),
-pcs->phylink is never cleared and pl->pcs_rcu_state is never armed before
-kfree(pl).  A later phylink_pcs_change(pcs, up) then dereferences the
-freed struct phylink at READ_ONCE(pl->pcs), causing a use-after-free, and
-subsequent phylink_add_pcs() calls on a new instance hit the stale owner
-pointer.
+Because the loop passes pl->pcs instead of pcs, every PCS on pl->pcs_list
+other than pl->pcs (and all of them when pl->pcs is NULL, such as on
+phylink_create() error unwind) retains a dangling pcs->phylink after
+kfree(pl).  A later phylink_pcs_change() dereferences freed pl
+(use-after-free), and a later phylink_add_pcs() hits WARN(owner, ...) and
+refuses to attach the PCS.
+
+[Severity: Medium]
+In earlier series commits "net: phylink: make PCS phylink instance access
+RCU protected", "net: phylink: introduce internal phylink PCS handling",
+and "net: phylink: support PCS provider release", do phylink_stop() and
+phylink_start() break the single-instance PCS attachment invariant?
+
+phylink_stop() unconditionally calls phylink_pcs_clear_phylink(pl, pl->pcs)
+without checking pl->mac_ops->mac_select_pcs or holding
+phylink_pcs_ownership_mutex, setting pcs->phylink to NULL while the PCS
+remains linked on pl->pcs_list.  While pl is stopped, another phylink
+instance calling phylink_add_pcs() sees pcs->phylink =3D=3D NULL, bypasses
+WARN(owner, ...), and calls list_add_tail() on an already-linked list_head,
+corrupting both pcs_list lists.
+
+Symmetrically, phylink_start() unconditionally writes
+rcu_assign_pointer(pl->pcs->phylink, pl) without checking
+pl->mac_ops->mac_select_pcs or holding phylink_pcs_ownership_mutex or
+pl->state_mutex.  Guarding both updates with if (pl->mac_ops->mac_select_pc=
+s),
+as phylink_major_config() does, would preserve pcs->phylink ownership.
+
+[ ... ]
+
+> +Each phylink instance with a non-empty ``pcs_interfaces`` bitmap registe=
+rs
+> +for PCS provider notifications. When processing a provider addition or
+> +removal, the ``pcs_provider_notify()`` callback reparses the available P=
+CS
+> +through ``fill_available_pcs`` and refreshes the instance's PCS list.
+
+[Severity: Medium]
+In earlier series commit "net: phylink: support PCS provider release", does
+phylink_del_pcs() skip the RCU grace-period wait on PCS removal?
+
+phylink_del_pcs() clears pcs->phylink directly with
+rcu_assign_pointer(pcs->phylink, NULL) instead of calling
+phylink_pcs_clear_phylink(pl, pcs), so pl->pcs_rcu_state is never armed
+with start_poll_synchronize_rcu().  phylink_pcs_rcu_wait() in
+phylink_update_pcs() and phylink_remove_provider_pcs() then returns
+immediately:
+
+CPU0                              CPU1
+                                  phylink_pcs_change(pcs, up)
+                                    rcu_read_lock()
+                                    pl =3D rcu_dereference(pcs->phylink)
+                                    READ_ONCE(pl->pcs) =3D=3D pcs
+phylink_del_pcs(pl, pcs)
+  rcu_assign_pointer(pcs->phylink, NULL)
+  list_del(&pcs->list)
+phylink_pcs_rcu_wait(pl)
+  cond_synchronize_rcu(...) /* no-op */
+phylink_destroy(pl)
+  kfree(pl)
+                                    phylink_link_changed(pl, ...)
+                                      <-- use-after-free
+
+Calling phylink_pcs_clear_phylink(pl, pcs) from phylink_del_pcs() would arm
+pl->pcs_rcu_state so phylink_pcs_rcu_wait() waits for in-flight readers.
+
+[ ... ]
+
+> +With an attached PHY, phylib owns the active advertisement. Phylink limi=
+ts
+> +the initial PHY advertisement to the validated link modes. A PCS provider
+> +refresh subsequently revalidates phylib's current advertisement for
+> +phylink's own state. The ethtool settings path filters the request again=
+st
+> +the currently supported modes before passing it to phylib. Modes filtered
+> +out of a request while the PCS is unavailable must be requested again on=
+ce
+> +those modes are available.
+
+[Severity: Low]
+Does this description of a PCS provider refresh match
+phylink_pcs_update_phy_capabilities()?
+
+Rather than only revalidating phylib's current advertisement for phylink's
+own state, phylink_pcs_update_phy_capabilities() overwrites
+phy->advertising (and phy->adv_old and phy->host_interfaces for SFP PHYs)
+and sets phy->state =3D PHY_UP with phy_trigger_machine(phy) to renegotiate
+the PHY when the advertisement changes or phy->interface is no longer
+supported.
+
+[Severity: Medium]
+In earlier series commit "net: phylink: support PCS provider release", does
+phylink_bringup_phy() mark modes awaiting a late-probing PCS as
+user-disabled?
+
+drivers/net/phy/phylink.c:phylink_bringup_phy() {
+	/* Restrict the initial PHY advertisement to the validated modes */
+	linkmode_copy(phy->advertising, pl->link_config.advertising);
+	linkmode_andnot(pl->user_disabled_advertising, phy->supported,
+			phy->advertising);
+}
+
+Before a late PCS provider registers, phylink_phy_update_capabilities()
+strips PCS-dependent modes (such as 2.5G/5G/10G over USXGMII) from
+pl->link_config.advertising while leaving them in phy->supported.
+Computing pl->user_disabled_advertising from phy->supported minus the
+already-narrowed phy->advertising records those modes as user-disabled, so
+phylink_pcs_update_phy_capabilities() masks them back out of
+phy->advertising once the PCS provider registers.
+
+Computing pl->user_disabled_advertising against pl->supported (or before
+narrowing phy->advertising) would avoid suppressing late-PCS modes.
+
+[1] https://lore.kernel.org/r/20261121232652.1365578-1-kuba@kernel.org
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-phylink-ge=
-neric-pcs-v27-0-b8ad23a7bcc1@gmail.com?part=3D9
+neric-pcs-v27-0-b8ad23a7bcc1@gmail.com?part=3D10
