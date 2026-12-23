@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997298;
-	b=sm2DIcKMzR7AXlat1f2eZqBlijZb9aVkVCXjw/lAMFQFA09FolRa8dD79c3Co6n/6fu7
-	 +1HNARZNDR6DN1S506Wke1huQBW7Te1mYyTB0pLeY5VoYuCdsDLxTwxQnfyij24xOyGyE
-	 HlkFi0+wKwN8XBtGtWSMXetMxGbtZcIl+Tyw+Agx8xdYrAhky4XJFs9POmMJ3wouPZ4Fq
-	 vAunlGa3zGVn21SWdw1JZ2HztNMF/FGjbMtV6DZzDBHlEBRskII5hiw4F4KNm/a9/a9J8
-	 8Loge/LKqaEqSdzrE6Pg3RPvidKGu8Mn/SIvb8C6looqxrE/VFgCTznv+4TP7tj7DaQ==
+	t=1797997301;
+	b=5rB/x95hCjifT+0VFC8Omdmsah5pyUVgA+ip9VXmyGm4olZ9gxO8h/YXDnURBDqVYf9r
+	 z+IpTTnBnigU3ZO3AIKfSUZev8t6AzUjrwgbUu3NWYea4L+w0xV3Wym7ZNLltUGugP+Dv
+	 Cuq3cHxHA71Onyxah35DqfYNlDTGZ1fdqphmjYp4Zy0kvpnn/y9OlpTuOixz6EACZ+Pll
+	 iNInnngoHYjykPPj8PQI4NPQ/8LqQ5ONLR4CWUAzXdjqzvmWDJyE5kfEeJsbHcfRmCudp
+	 WsUUwktJbi0+WTnxweCPp7unUVGpFOtcOrKuRUBzX5gkbZ72RcdabDEAIlooXulquQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997301;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=lAbA7hZl8oIwOIy5BiFfQjaxShbNxc9CKktt76yG8KY=;
-	b=OYRntFH21hBk6nmi6LNS1ckLnDEYPTp6bZ7vKG2b9tg2y35NxI40JaG3r/nRpvB/SSF1
-	 NmJhktZ8Pb746UlEVvDvdjIihPSIRa8UJfgzf4aV/nlOkXtnECqIit38EV5rigD05PxWF
-	 t3UbJF3fSxoHr7gx7Zu0dMBfneWIYMWXtbI0Mqy0RkDQpal6MSd9kUtRHL6no8rqF2mZy
-	 +ADN/MxjLpX0iKfX2o18PyeZiTNoziFxxPJ43aSwIgfnQ/iVHiAfFgoqwJ6HI3/7Rb8T1
-	 pzfFPSHj6T934V5RdhQSAESn7vPhNqO0sLhX+/TaNn9c8kynX2DrYr+CCek4vVFyiBw==
+	bh=Px7DrwwYYV1bUrNkmL62hGl9QCUa5CyNQbtW5I+LMZg=;
+	b=JUesl7Hb+8fgClk1YZCjO0g23oQewXqDBMNGN7KDlhWI2Ep7KqRLNtOp9SKr93rUe3Rt
+	 cKf4KekgroY7Xc5M2Mmm2wB3pUqHSfiFL4xbD8lx/YvLpKrAO3FDdMn/dLLzbM4CJe7Fx
+	 60V9nzs9/X7OA803fNAEnjh7nI/8olbv3PqstBW8BE9xRUfu8qGC26AM3YgA8voJCzVWT
+	 8YbkSKY0RZuTdl/D2wVkkqhcSwr4dU5WTUoSm5E1+HV+1bZYOAimcjtxlcSLPRq3RHHx2
+	 oM+dFOWrKlaEYTL6f/KVFfAyR8zHk1oak0tmux3v5enclbkGW4kFlsj8G95liUmdQFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d4MgYRnG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmgYNNXL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF347606A336;
-	Wed, 23 Dec 2026 03:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 817C6606A68C;
+	Wed, 23 Dec 2026 03:41:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d4MgYRnG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 605F11F000DA;
-	Wed, 23 Dec 2026 03:41:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmgYNNXL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 558661F000D9;
+	Wed, 23 Dec 2026 03:41:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797997298;
-	bh=lAbA7hZl8oIwOIy5BiFfQjaxShbNxc9CKktt76yG8KY=;
+	s=k20260515; t=1797997301;
+	bh=Px7DrwwYYV1bUrNkmL62hGl9QCUa5CyNQbtW5I+LMZg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=d4MgYRnGdYGeF9I4Vwtbpd03KKZdOHAGsvDMLDjs1RPV/+sgeH8SiRs3Ua3w5zwDI
-	 02LPMLlNPAPVYMYS38gObyWU3mBKezpAVKn1hQ35fhru5coe9AOvlVgTuKJibSTIAt
-	 gTKCIKfSg8I7jW39ucgRO3dZ/6cLOA/1LB9NDXrMMD0zlznTUzNDU2rvxHZcUqEQqA
-	 3BwAtBq847ojYQEAM7018j/oMUN4SIIM6FrIi0lhYafOXK1MGeXXqTJOcBq8xnF3bQ
-	 CqKMnONPn8jg3PxOHPXD9uLE7how0Y41Sen/RkGKQNkmQYFnaHXr3h9+lIzlXbtNOG
-	 AH/hjGe96tlgA==
-Subject:
- Re: [PATCH v8 3/6] can: flexcan: split rx/tx masks per mailbox IRQ line
+	b=bmgYNNXLnQN0FhOuYnIlKWjEfgDSEqCU+VR+WN7imGIlFeFoxBMDfFNEw6yM71KR2
+	 zLD/1BgrNYDQEp9+M9XuOr/f2rzwbnWbD9cZjOzmPVyCFY7Rrv8fpy7fVB4w2oh9xq
+	 LuN3lmyBFewv5eCL4hT3b6malkXUvWk6bV6H3FdVeMkXvEvXjHcR98BSUewQtLTNHF
+	 KqGQVt2SWNIx2egcNbui/j2QxNw5feKNYiLSyFrF7M/c8pfqD3jysgIVNQLVq23lby
+	 Ff8p3GKtlGkh0WOfju8FRp5CZ01EthOyYZBA4jcN7ee+Wfx4+O6N8ANUhAKdJK4KjS
+	 gt31CZ0q3v6hw==
+Subject: Re: [PATCH v8 6/6] can: flexcan: add NXP S32N79 SoC support
 From: netdev-bot+sashiko@kernel.org
 To: mkl@pengutronix.de
 Cc: mailhol@kernel.org, pengshun2007@gmail.com, angelo@kernel-space.org,
@@ -50,11 +49,11 @@ Cc: mailhol@kernel.org, pengshun2007@gmail.com, angelo@kernel-space.org,
  ciprianmarian.costea@oss.nxp.com, haibo.chen@nxp.com, eballetb@redhat.com,
  andra.ilie@nxp.com, larisa.grigore@nxp.com, conor.dooley@microchip.com,
  kuba@kernel.org
-Date: Wed, 23 Dec 2026 03:41:36 +0000
-Message-ID: <179799729696.3130.10177549069857758114@kernel.org>
-In-Reply-To: <20261221-flexcan-s32-v8-3-8c9c843df9ea@pengutronix.de>
-References: <20261221-flexcan-s32-v8-3-8c9c843df9ea@pengutronix.de>
-X-sashiko-severity: Medium
+Date: Wed, 23 Dec 2026 03:41:39 +0000
+Message-ID: <179799729993.3130.17808258252986913335@kernel.org>
+In-Reply-To: <20261221-flexcan-s32-v8-6-8c9c843df9ea@pengutronix.de>
+References: <20261221-flexcan-s32-v8-6-8c9c843df9ea@pengutronix.de>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
@@ -67,10 +66,10 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+Critical: 0 · High: 2 (1) · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,171 +77,247 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] flexcan_irq_mb() in drivers/net/can/flexcan/flexcan-core.c now
-  gives each S32G2 mailbox IRQ line its own RX mask: mb-0 gets MB 1-7…
-- [Low] This patch fixes a real bug, but its commit message understates
-  it and it has no Fixes: tag.
+- [High] can: flexcan: ESR1 double read in flexcan_irq_esr() breaks bus
+  error reporting
+- [High] can: flexcan: unsynchronized skb_irq_queue access across multi-
+  IRQ handlers
+- [Medium] can: flexcan: flexcan_irq_mb() skips error-state recovery
+  polling
+- [Medium] can: flexcan: concurrent regs->timer read unlocks active RX
+  mailbox
 
 Pre-existing issues:
-- [High] On S32G2/S32G3 (nxp_s32g2_devtype_data: FLEXCAN_QUIRK_NR_IRQ_3 |
-  FLEXCAN_QUIRK_SECONDARY_MB_IRQ), four handlers run on four separate…
+- [High] This patch sets FLEXCAN_QUIRK_IRQ_BERR in nxp_s32n_devtype_data.
 
 --
 
-can: flexcan: split rx/tx masks per mailbox IRQ line
+can: flexcan: add NXP S32N79 SoC support
 
-On S32G2 this patch gives each of the two mailbox IRQ lines its own
-subset of the RX/TX mailbox masks. flexcan_do_mb() gets a new mb_mask
-parameter. flexcan_irq_mb() picks MB0_MASK or MB1_MASK depending on
-which IRQ fired, and single-IRQ platforms pass ~0ULL.
-
-> On S32G2, which has two mailbox IRQ lines (mb-0 for MBs 0-7, mb-1
-> for MBs 8-63), both handlers currently process the full rx_mask/tx_mask
-> range.
-
-[Severity: Low]
-Should this commit message describe the user-visible effect and carry a
-Fixes: tag?
-
-Since commit 8c652cf030a7 ("can: flexcan: Add quirk to handle separate
-interrupt lines for mailboxes"), the mb-0 and mb-1 lines have run the
-same handler over the full priv->rx_mask and priv->tx_mask. When both
-run at the same time, they can read the same RX mailboxes and both
-handle the TX mailbox. That gives:
-
-- duplicate or racing frame reads
-- tx_packets counted twice
-- IRQ_NONE on whichever line finds nothing left
-
-The sibling patch "can: flexcan: use dedicated IRQ handlers for
-multi-IRQ platforms" describes this duplicate processing and carries
-Fixes: d9cead75b1c6. It still leaves both MB lines on the full mask,
-so this patch is the one that actually fixes it for mb-0/mb-1.
-
-This patch has no Fixes: 8c652cf030a7 tag and no note that it depends
-on the sibling patch. Could a stable backport that takes only the
-tagged sibling patch leave the S32G2 mailbox duplication unfixed?
+This commit adds device data and an "nxp,s32n79-flexcan" compatible for
+the NXP S32N79 SoC. On this SoC, FlexCAN uses two interrupts: one for
+mailboxes 0-127 and one for bus errors and state changes. The new
+devtype data selects FLEXCAN_QUIRK_IRQ_BERR to wire up that layout.
 
 > diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/flexcan/flexcan-core.c
-> index 1d1aff644e1b3..3716a208082ea 100644
+> index 83db30b8c7599..282480290fda7 100644
 > --- a/drivers/net/can/flexcan/flexcan-core.c
 > +++ b/drivers/net/can/flexcan/flexcan-core.c
-
-[ ... ]
-
-> @@ -1255,8 +1266,14 @@ static irqreturn_t flexcan_irq_mb(int irq, void *dev_id)
->  	struct net_device *dev = dev_id;
->  	struct flexcan_priv *priv = netdev_priv(dev);
->  	irqreturn_t handled;
-> +	u64 mb_mask = ~0ULL;
-> +
-> +	if (priv->devtype_data.quirks & FLEXCAN_QUIRK_SECONDARY_MB_IRQ)
-> +		mb_mask = (irq == priv->irq_secondary_mb) ?
-> +			  FLEXCAN_SECONDARY_MB_IRQ_MB1_MASK :
-> +			  FLEXCAN_SECONDARY_MB_IRQ_MB0_MASK;
+> @@ -406,6 +406,15 @@ static const struct flexcan_devtype_data nxp_s32g2_devtype_data = {
+>  		FLEXCAN_QUIRK_SECONDARY_MB_IRQ,
+>  };
+>  
+> +static const struct flexcan_devtype_data nxp_s32n_devtype_data = {
+> +	.quirks = FLEXCAN_QUIRK_DISABLE_RXFG | FLEXCAN_QUIRK_ENABLE_EACEN_RRS |
+> +		FLEXCAN_QUIRK_DISABLE_MECR | FLEXCAN_QUIRK_USE_RX_MAILBOX |
+> +		FLEXCAN_QUIRK_BROKEN_PERR_STATE | FLEXCAN_QUIRK_SUPPORT_FD |
+> +		FLEXCAN_QUIRK_SUPPORT_ECC | FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX |
+> +		FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX_RTR |
+> +		FLEXCAN_QUIRK_IRQ_BERR,
 
 [Severity: Medium]
-Can this split reorder received CAN frames on S32G2/S32G3?
+flexcan_irq_state() and flexcan_irq_bus_err(), both reached from
+flexcan_irq_esr(), timestamp their error frames by reading regs->timer.
 
-After this change, mb-0 only handles RX MB1-7 and mb-1 handles RX MB8
-and up. Each handler sorts its own batch in
-can_rx_offload_irq_offload_timestamp(). can_rx_offload_irq_finish()
-then appends each batch separately to the tail of offload->skb_queue,
-without merging by timestamp:
+On FlexCAN, reading the free running timer releases the lock on the
+currently locked RX mailbox. flexcan_mailbox_read() depends on that:
+reading mb->can_ctrl locks the mailbox, mb->can_id and mb->data[] are
+read next, and only then is regs->timer read to unlock it. The comment
+there describes this.
 
-	spin_lock_irqsave(&offload->skb_queue.lock, flags);
-	skb_queue_splice_tail_init(&offload->skb_irq_queue, &offload->skb_queue);
+With FLEXCAN_QUIRK_IRQ_BERR, flexcan_irq_mb() and flexcan_irq_esr() sit
+on separate IRQ lines and can run in parallel on different CPUs.
+Suppose CPU 1 reads regs->timer in flexcan_irq_esr() while CPU 0 is
+between the mb->can_ctrl read and the last mb->data[] read in
+flexcan_mailbox_read(). Doesn't that unlock the mailbox underneath
+CPU 0? That window also covers alloc_can_skb() or alloc_canfd_skb()
+and up to 16 payload reads.
 
-Before this patch, the while loop in flexcan_do_mb() re-read the full
-priv->rx_mask on every pass and sorted everything pending together.
-Anything left for a later batch had arrived after the final empty
-read, so it was newer than the whole batch.
+A new incoming frame could then be moved into that mailbox while CPU 0
+is still reading it. CPU 0 would deliver a frame whose header, DLC and
+timestamp come from one message and whose ID or payload come from
+another. Nothing crashes, but the corrupted frame reaches userspace
+silently.
 
-Now the final empty read in the mb-0 handler only checks bits 1-7. A
-frame waiting in MB8 or above can be older than frames mb-0 has
-already committed. For example:
+The same hazard already exists on S32G2, where several IRQ lines run in
+parallel, but this commit enables it for S32N79. Would a lock shared by
+flexcan_irq_mb() and flexcan_irq_esr() be the right way to keep the
+error path away from regs->timer while a mailbox read is in progress?
+That could also cover the skb_irq_queue race between the two handlers.
 
-1. A burst fills MB1-7 with t1..t7, and t8 lands in MB8, which
-   raises mb-1.
-2. The mb-0 handler drains MB1-7. flexcan_mailbox_read() clears each
-   IFLAG and reads the timer, which frees the mailboxes.
-3. t9 arrives and is stored in the now-free MB1.
-4. The mb-0 loop re-reads bits 1-7 and picks up t9.
-   can_rx_offload_irq_finish() then splices {t1..t7, t9} into
-   skb_queue.
-5. The mb-1 handler runs afterwards, or on another CPU, and appends
-   t8.
-6. NAPI delivers t9 before t8.
+[Severity: Medium]
+With FLEXCAN_QUIRK_IRQ_BERR, flexcan_open() installs flexcan_irq_mb()
+on dev->irq instead of flexcan_irq(). flexcan_irq_mb() only calls
+flexcan_do_mb() and never calls flexcan_do_state().
 
-The TX echo skb from the TX mailbox is always handled by mb-1, so it
-is also no longer sorted together with RX frames from MB1-7.
+S32N79 also sets FLEXCAN_QUIRK_BROKEN_PERR_STATE. As far as I can tell,
+FlexCAN only raises TWRN_INT/RWRN_INT on the upward transition to
+warning, and BOFF_INT on bus-off. There is no interrupt for entering
+error-passive, nor for going back from passive to warning or from
+warning to active.
 
-The last patch in this series ("can: flexcan: add NXP S32N79 SoC
-support") keeps the same split in flexcan_irq_mb(), so nothing later
-in the series fixes this.
+Before this series, flexcan_irq() polled the state on every interrupt,
+including the RX and TX mailbox interrupts. Successful traffic after a
+fault was therefore enough to notice TEC/REC going down again.
 
-Would it be better to serialize both MB handlers and drain the full
-mask, rather than splitting the mask per line?
+Say flexcan_do_state() moves the device to CAN_STATE_ERROR_PASSIVE
+and, without CAN_CTRLMODE_BERR_REPORTING, calls
+flexcan_error_irq_disable(). What runs flexcan_do_state() again when
+the bus recovers? The mailbox interrupts keep firing, but they go to
+flexcan_irq_mb(), and flexcan_irq_esr() only gets an interrupt on
+bus-off or a new upward warning transition.
 
->  
-> -	handled = flexcan_do_mb(dev);
-> +	handled = flexcan_do_mb(dev, mb_mask);
->  
->  	if (handled)
->  		can_rx_offload_irq_finish(&priv->offload);
+It looks like priv->can.state would then stay at error-passive or
+error-warning indefinitely. Userspace never sees the recovery error
+frames, and after recovering from warning FLEXCAN_CTRL_ERR_MSK stays
+enabled in regs->ctrl.
+
+Should flexcan_irq_mb() also poll the state when
+FLEXCAN_QUIRK_BROKEN_PERR_STATE is set, or does S32N79 have some other
+way to report downward transitions? If the state is polled from the
+mailbox handler, that path would also have to deal with the ESR1
+clear-on-read bus error bits and with flexcan_irq_esr() running
+concurrently on another CPU.
 
 [Severity: High]
-This isn't a bug introduced by this patch, but is offload->skb_irq_queue
-protected against concurrent writers on S32G2/S32G3?
+flexcan_irq_mb() on dev->irq and flexcan_irq_esr() on priv->irq_err
+are separate IRQ lines, so nothing in the IRQ core keeps them from
+running at the same time on two CPUs. Both of them insert into
+priv->offload.skb_irq_queue through __skb_queue_add_sort() without a
+lock, and both then call can_rx_offload_irq_finish().
 
-With FLEXCAN_QUIRK_NR_IRQ_3 | FLEXCAN_QUIRK_SECONDARY_MB_IRQ, four
-handlers run on separate SPIs:
+can_rx_offload_irq_finish() only takes offload->skb_queue.lock, which
+none of the insert paths take. It then splices skb_irq_queue onto
+skb_queue and reinitializes it.
 
-- flexcan_irq_mb() on mb-0
-- flexcan_irq_mb() on mb-1
-- flexcan_irq_boff() on state
-- flexcan_irq_berr() on berr
+Consider CPU 0 in flexcan_irq_mb(), inside __skb_queue_add_sort(),
+after it has picked an existing skb as the insert position. Meanwhile
+CPU 1 in flexcan_irq_esr() queues an error frame and calls
+can_rx_offload_irq_finish(). That splices the whole skb_irq_queue,
+including that skb, onto skb_queue and schedules NAPI.
 
-genirq only serializes each handler against its own irq_desc.
+can_rx_offload_napi_poll() can then dequeue that skb and pass it to
+netif_receive_skb(), after which it may be freed. When CPU 0 resumes
+and calls __skb_queue_after() with its stale position, doesn't it write
+into a freed sk_buff and link the new skb into the wrong list?
 
-All of these handlers add skbs to the same skb_irq_queue using the
-unlocked helpers:
+Even without the splice, two CPUs inserting at the same time can
+corrupt the next/prev pointers and qlen of skb_irq_queue. That can
+later crash in can_rx_offload_napi_poll() or skb_queue_purge().
 
-  flexcan_do_mb()
-    ->can_rx_offload_irq_offload_timestamp()
-      ->__skb_queue_add_sort()
+The same unsynchronized layout exists on S32G2, but this commit makes
+it reachable on S32N79 as well. Should the rx-offload IRQ side be
+serialized across both handlers? For example, a driver spinlock could
+be held around the mailbox and error processing and the
+can_rx_offload_irq_finish() call in both flexcan_irq_mb() and
+flexcan_irq_esr().
 
-  flexcan_do_mb()
-    ->can_rx_offload_get_echo_skb_queue_timestamp()
-      ->can_rx_offload_queue_timestamp()
-        ->__skb_queue_add_sort()
+[Severity: High]
+With FLEXCAN_QUIRK_IRQ_BERR set, flexcan_open() registers
+flexcan_irq_esr() on priv->irq_err. That handler calls
+flexcan_do_state() and then flexcan_do_berr(), and each of those
+helpers does its own priv->read(&regs->esr).
 
-  flexcan_irq_state() / flexcan_irq_bus_err()
-    ->can_rx_offload_queue_timestamp()
+Doesn't that lose the bus error bits? On FlexCAN, the ESR1 error flags
+covered by FLEXCAN_ESR_ERR_BUS (BIT1_ERR, BIT0_ERR, ACK_ERR, CRC_ERR,
+FRM_ERR, STF_ERR) are cleared when ESR1 is read. FLEXCAN_ESR_ERR_INT,
+by contrast, is write-1-to-clear.
 
-Each handler then calls can_rx_offload_irq_finish(). That function only
-takes skb_queue.lock, which does not protect skb_irq_queue, before
-doing:
+flexcan_do_state() reads ESR1 first and only looks at the state and
+warning bits. When flexcan_do_berr() reads ESR1 a second time, the
+FLEXCAN_ESR_ERR_BUS bits are already gone. flexcan_do_berr() still sees
+FLEXCAN_ESR_ERR_INT and acks it, but its FLEXCAN_ESR_ERR_BUS test is
+false, so flexcan_irq_bus_err() is never called.
 
-	skb_queue_splice_tail_init(&offload->skb_irq_queue, &offload->skb_queue);
+With CAN_CTRLMODE_BERR_REPORTING enabled, no bus error frames reach
+userspace, and can_stats.bus_error, rx_errors and tx_errors are not
+updated for bus errors.
 
-The IRQs can be routed to different CPUs, for example by irqbalance
-or through /proc/irq/*/smp_affinity. In that case, mb-0 on one CPU
-could be linking an skb in __skb_queue_add_sort() while mb-1 on
-another CPU splices and reinitializes the same list head.
+Before this series, flexcan_irq() read regs->esr once and passed the
+same value to both flexcan_irq_state() and flexcan_irq_bus_err(). The
+split into flexcan_do_state() and flexcan_do_berr() earlier in this
+series changed that. flexcan_irq() on single-IRQ SoCs now uses the same
+order, so this is not limited to S32N79.
 
-Could that corrupt the sk_buff list, losing or duplicating skbs, and
-lead to a use-after-free or double free when NAPI processes them?
+Would it work to read ESR1 once in each handler and pass the value to
+both helpers, as the old code did?
 
-The plain dev->stats updates in these handlers (tx_bytes, tx_packets,
-rx_over_errors, rx_errors, rx_dropped, rx_fifo_errors) could also lose
-increments.
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. The
+patch does make S32N79 one of the affected platforms, though.
 
-The sibling patch "can: flexcan: use dedicated IRQ handlers for
-multi-IRQ platforms" says these lines "can be dispatched concurrently
-on different CPUs". This patch separates the hardware mailboxes each MB
-handler reads. The shared software queue still has no lock at the end
-of the series.
+With FLEXCAN_QUIRK_IRQ_BERR set, flexcan_open() registers two handlers on
+two different IRQ numbers:
+
+    request_irq(dev->irq, flexcan_irq_mb, IRQF_SHARED, dev->name, dev);
+    ...
+    request_irq(priv->irq_err, flexcan_irq_esr, IRQF_SHARED, dev->name, dev);
+
+Since these are separate IRQ lines, can the two handlers run at the same
+time on different CPUs? Both of them write to priv->offload.skb_irq_queue
+without holding a lock.
+
+The mailbox handler path is:
+
+    flexcan_irq_mb()->flexcan_do_mb()
+        ->can_rx_offload_irq_offload_timestamp()
+            ->__skb_queue_add_sort(&offload->skb_irq_queue, ...)
+        ->can_rx_offload_get_echo_skb_queue_timestamp()
+            ->can_rx_offload_queue_timestamp()
+                ->__skb_queue_add_sort(&offload->skb_irq_queue, ...)
+
+The error/state handler reaches the same unlocked insert:
+
+    flexcan_irq_esr()->flexcan_do_state()->flexcan_irq_state()
+        ->can_rx_offload_queue_timestamp()
+    flexcan_irq_esr()->flexcan_do_berr()->flexcan_irq_bus_err()
+        ->can_rx_offload_queue_timestamp()
+
+Afterwards, both handlers call can_rx_offload_irq_finish():
+
+drivers/net/can/dev/rx-offload.c:can_rx_offload_irq_finish() {
+    if (skb_queue_empty_lockless(&offload->skb_irq_queue))
+        return;
+
+    spin_lock_irqsave(&offload->skb_queue.lock, flags);
+    skb_queue_splice_tail_init(&offload->skb_irq_queue, &offload->skb_queue);
+    spin_unlock_irqrestore(&offload->skb_queue.lock, flags);
+    ...
+}
+
+The insert paths never take skb_queue.lock. skb_irq_queue is set up with
+__skb_queue_head_init(), and flexcan-core.c has no other locking around
+it.
+
+Could two CPUs relink the same next/prev pointers and update qlen at the
+same time? Could one CPU splice and reinitialize the queue head while the
+other is still in __skb_queue_add_sort()?
+
+Either case could leave a corrupted sk_buff list, with lost or leaked
+skbs. It could also crash later in can_rx_offload_napi_poll() or
+skb_queue_purge().
+
+The plain dev->stats counters (rx_errors, tx_errors, rx_fifo_errors,
+tx_bytes, tx_packets) are also updated from both handlers without
+synchronization. Could some of those counts be lost?
+
+The same design was already reachable on S32G2 and MCF5441X before this
+series. There, flexcan_irq() was registered on several IRQ lines.
+
+The earlier commit in this series, "can: flexcan: use dedicated IRQ
+handlers for multi-IRQ platforms", notes that these lines "can be
+dispatched concurrently on different CPUs". It fixes the duplicate
+register processing but not the shared skb_irq_queue.
+
+Would it make sense to serialize access to skb_irq_queue across the two
+handlers before S32N79 uses this layout?
+
+> +};
+> +
+>  static const struct flexcan_devtype_data spacemit_k1_devtype_data = {
+>  	.quirks = FLEXCAN_QUIRK_DISABLE_RXFG | FLEXCAN_QUIRK_ENABLE_EACEN_RRS |
+>  		FLEXCAN_QUIRK_DISABLE_MECR | FLEXCAN_QUIRK_BROKEN_PERR_STATE |
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221-flexcan-s32-v8-0-8c9c843df9ea%40pengutronix.de
