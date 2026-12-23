@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046562;
-	b=AhhWzP+H643WvXN6m/LW2eYjleYRVAD4xMKLHvKs0P0FkWWoyAqD1rlYZLmbe0PvA9Ez
-	 urOW0sr68DEOzcgHuMBZc3HY5s3cEhmYeHtiXMkuGLnhkJo8fEv9RtoUQjjdhRJf1zsAD
-	 1LRb9Brk2ikyZ+vOxQMLDri1xHekI/P3vT3HjJh/yG+AAQA/nb6tg8NyuZJheHkknutcg
-	 rCrFLoxBZ2jU5UT+fUydUu3Ap9xjOUq9ha+4G9TFaFZtMfJjWiXsTtwVuPMIhwqeoQWx8
-	 AO0HRg69LsOmN6b6tT2K9N2eZsu2n+5G3QNFsIy1D9f85BK9Nndnbj7f5CgbvR4o1wg==
+	t=1798046568;
+	b=SLZG6QOn7G6wRpfg9Aa0xBKuvgDsr6QtnSGfNi/gmSVbatX9mPRC8jZnsPgGOm0dDsTL
+	 ucgVBPmLu4SfzTJH3TAxxRTc6fBZglg5rCZpJ56LyG05dg67CbftfJgag4+gHfBHWjAC5
+	 fU6WSLprkp4Yu1pftkYlvlOesJmwBd8iuJsxshWvE0CEGx9Bm29tl3vAVY+FtRCOOEMf7
+	 2CryEx5PaNovD8XRbNtdQw5a+U7+SvKQNN1uVOgNmuEEp8EgIHCuhSckVh1zRVUAMy3rG
+	 cFQQy/Li4lyxdHPmx6U1Ryl1uWwGZxN6EpYd8fFSpBX5Kp4Bz7/ECIFeC6jQ5b/+ihQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046568;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=A0zpEWOF3Y7Mm1odhjJoDDezqpZVW+P6HGM3K4CCgbQ=;
-	b=AbBxSvQNrWCQvPW3bwqaKzB31iQn2pSTH6UF2zlyV4PBUyqOMRR87cDPmrhc80gv0BMe
-	 VoR27m92C6By07MBA48hg5vZXKzLZNiHprsJFxKAkT6Xek4oEIrpbrEB94Q/7QN9x1KMK
-	 LbaLDWv5CU20gYgS/JBiCPA2EjVbjsE/1eUbJEEr0jVI6tuxTn+EkfW/887ar5R1FtRkl
-	 KfJFIuJWx/P+A06QA6h6uGKfvbm9Adu9zm8JUMgwPcq4dBvvI8Lt0vzb5JuRxfyfRkt/r
-	 9NiKOdXWwtG+gr+jQvliQTttL3cy8OZB27J/vRtq07txw92wy54Rl9vETvHkBnI8noA==
+	bh=pJCmgRdKvwpNMkhj+Y2wONKGof/Z7nhKErjiA7F4CJ0=;
+	b=k3YTRDYasIlcjLJYa/mBIUYwqdrPo7HzbX0rKHIskYF5AeP9MrQtr4O3gFmgASwHI8cc
+	 iRrciDVwTaLUAZ+LQKpY0wF/CfnHRKJOV/i48nWRJC/Re6K62X2d83cmckwEscnaWEcBM
+	 i0KV4JziLQUtuL5Ge/SsrxtNj4HCBaxlzZPt8IyhTzAKZfUWjdezATBvQcKC5h6V8gPqw
+	 RxN1JjnImrP8Xw6OPDTGRg3ysrZFBtQ9e0I7uH/BDNzYGH2B9ZcVum2Mnuz+8OxFA1YDK
+	 JiXyZ9+jyz/sFqrrGAEUg2uobtPRolLcjrQlFSE9BE/aWYAknHat+Kq05+OxZeSHsdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8LHzywA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAu58J+V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43193606A31A;
-	Wed, 23 Dec 2026 17:22:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B33AC606A337;
+	Wed, 23 Dec 2026 17:22:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8LHzywA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF87B1F000D9;
-	Wed, 23 Dec 2026 17:22:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAu58J+V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9350F1F00AEA;
+	Wed, 23 Dec 2026 17:22:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798046562;
-	bh=A0zpEWOF3Y7Mm1odhjJoDDezqpZVW+P6HGM3K4CCgbQ=;
+	s=k20260515; t=1798046567;
+	bh=pJCmgRdKvwpNMkhj+Y2wONKGof/Z7nhKErjiA7F4CJ0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b8LHzywA7N33i4+Q+rQQr9wD+JkH8/F8tNUApOkeX7VF20LwugoubE7rHLXkcsOge
-	 YCX5HYKjazfhIg3yCIWjeg9FhSNrHUOVXYOj6707ebrZo/eRxEW60hsRHilXuh7e4v
-	 +v9ZOizhwWoiyaYk9P2JcK9fL3pYcl4LgWttpb0gExLzaRaCEqTXvnxut92Pm3UbkB
-	 mkNYqF6/b6wft8NFWTKxHOPYCkJeHudjCFFjdPsyXf4bDK/ewxfzt7jeHqVEnY2V5K
-	 IdtynzCaUIhOEtJWGb+ppXVgSwj2Wel5A5q97ZCA27d8+AK6Ll57O5SXR3g//fhoZl
-	 9EP5sB59LrlJA==
-Message-ID: <sashiko-outbox-286469@kernel.org>
+	b=kAu58J+VwZnoCJ7h7Pcco2g1xt3w/oFhCYMfkHcv5vLovVNxgRiQWMr3Ns7uqP6vC
+	 0jgpZMdenaOfsWhCmIO1/ATiSk7nKReClV8+dkG6Xyzu17rJr5hdj6vyikaHrsPFsq
+	 uE24V/DdRte/4JS44hOrwaPcAceWQPpTjOJLqf7VuJt+cQP9lkTovVr2stSzz5+cTj
+	 x9S9ZJYko4OouDlJZJH7ldlFK4n0dciCrHN06NAPnFfI/atN/Ju6BllmnzqcIqYR4e
+	 Q5zm8oZVsESHBU5NfG0Va5MujGpHKPFQ71ld6TMqiJfPGj5n29KBkATqGb3b3VREdR
+	 5zNn/uWxIblXQ==
+Message-ID: <sashiko-outbox-286474@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next v2 04/11] net: pcs: xpcs: Support Clause 37
- USXGMII instances
+Subject: Re: [PATCH RFC net-next v2 09/11] net: stmmac: qcom-ethqos: Support
+ external XPCS
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mohd Ayaan Anwar" <mohd.anwar@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-4-8c0578d96f8a@oss.qualcomm.com>
+In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-9-8c0578d96f8a@oss.qualcomm.com>
 References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
- <20261222-qcom_xpcs_nord_emac-v2-4-8c0578d96f8a@oss.qualcomm.com>
+ <20261222-qcom_xpcs_nord_emac-v2-9-8c0578d96f8a@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,260 +61,77 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 17:22:41 +0000
+Date: Wed, 23 Dec 2026 17:22:44 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] net: pcs: xpcs: xpcs_config_aneg_c37_usxgmii() hardcodes
-  PHY-side TX_CONFIG
-- [Medium] net: pcs: xpcs: xpcs_identify() skips ID check for
-  DW_XPCS_USXGMII_C37_AN
-- [Medium] net: pcs: xpcs: Clause 37 USXGMII never clears AN status or
-  checks PCS link
-- [Medium] net: pcs: xpcs: xpcs_do_config() ignores neg_mode for
-  DW_AN_C37_USXGMII
-- [Medium] net: pcs: xpcs: Clause 37 USXGMII hardcodes full duplex in
-  state and link_up
-- [Medium] net: pcs: xpcs: missing DW_VR_RST reset in
-  xpcs_config_aneg_c37_usxgmii()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] net: stmmac: qcom-ethqos: external XPCS lacks device link,
+  causing UAF
 --
 
-commit ea474e0faef141eb968df83945fab163603a9408
+commit d2b8ed8e4a23f0722efc0b2ec1673a9a731c71c7
 Author: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 
-net: pcs: xpcs: Support Clause 37 USXGMII instances
+net: stmmac: qcom-ethqos: Support external XPCS
 
-This commit adds Clause 37 USXGMII configuration and link-state support to
-pcs-xpcs, selected by the DW_XPCS_USXGMII_C37_AN platform flag with a
-dedicated USXGMII-only descriptor.
+This commit adds external XPCS support to the Qualcomm ethqos driver by
+resolving pcs-handle in a new pcs_init callback, creating the XPCS with
+xpcs_create_fwnode(), and wiring up the pcs_exit and select_pcs callbacks.
 
-> diff --git a/drivers/net/pcs/pcs-xpcs.c b/drivers/net/pcs/pcs-xpcs.c
-> index 3ecba4c57a9a0..4fc0cd8190646 100644
-> --- a/drivers/net/pcs/pcs-xpcs.c
-> +++ b/drivers/net/pcs/pcs-xpcs.c
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
+ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index d24509a4b4d7f..a5f0be3dbfd15 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
 
 [ ... ]
 
-> @@ -360,6 +361,54 @@ static int xpcs_read_fault_c73(struct dw_xpcs *xpcs,
+> @@ -869,6 +871,43 @@ static int ethqos_scmi_setup(struct qcom_ethqos *eth=
+qos,
 >  	return 0;
 >  }
 > =20
-> +static int xpcs_config_aneg_c37_usxgmii(struct dw_xpcs *xpcs)
+> +static int qcom_ethqos_pcs_init(struct stmmac_priv *priv)
 > +{
-> +	u16 mask, val;
-> +	int ret;
+> +	struct fwnode_handle *pcsnode;
+> +	struct dw_xpcs *xpcs;
 > +
-> +	/* Select BASE-R PCS mode. */
-> +	ret =3D xpcs_modify(xpcs, MDIO_MMD_PCS, MDIO_CTRL2,
-> +			  DW_PCS_TYPE_SEL, MDIO_PCS_CTRL2_10GBR);
-> +	if (ret < 0)
-> +		return ret;
+> +	pcsnode =3D fwnode_find_reference(dev_fwnode(priv->device),
+> +					"pcs-handle", 0);
+> +	if (IS_ERR(pcsnode))
+> +		return PTR_ERR(pcsnode);
 > +
-> +	/* Enable USXGMII before accessing the MII MMD registers. */
-> +	ret =3D xpcs_modify_vpcs(xpcs, DW_VR_XS_PCS_DIG_CTRL1,
-> +			       DW_USXGMII_EN, DW_USXGMII_EN);
-> +	if (ret < 0)
-> +		return ret;
+> +	xpcs =3D xpcs_create_fwnode(pcsnode);
+> +	fwnode_handle_put(pcsnode);
+> +	if (IS_ERR(xpcs))
+> +		return PTR_ERR(xpcs);
 > +
-> +	/* Select single-port 10G-SXGMII mode. */
-> +	ret =3D xpcs_modify_vpcs(xpcs, DW_VR_XS_PCS_KR_CTRL,
-> +			       DW_USXG_MODE_SEL,
-> +			       FIELD_PREP(DW_USXG_MODE_SEL,
-> +					  DW_USXG_MODE_10G_SXGMII));
-> +	if (ret < 0)
-> +		return ret;
-
-[Severity: Medium]
-Should xpcs_config_aneg_c37_usxgmii() issue a vendor soft reset via DW_VR_R=
-ST
-in DW_VR_XS_PCS_DIG_CTRL1 and poll for it to clear after setting DW_USXGMII=
-_EN
-and DW_USXG_MODE_SEL?
-
-xpcs_pre_config() runs BMCR_RESET only once before these vendor registers a=
-re
-programmed, and subsequent reconfigurations skip the reset altogether.
-Without DW_VR_RST (as done in txgbe_pma_init_done()), XPCS hardware whose
-reset default is not 10G-SXGMII can fail to latch the USXGMII mode change a=
-nd
-leave the PCS datapath inconsistent.
-
-> +	/* Disable Clause 37 AN before changing its configuration. */
-> +	ret =3D xpcs_modify(xpcs, MDIO_MMD_VEND2, MII_BMCR,
-> +			  BMCR_ANENABLE, 0);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	/* Configure USXGMII per XPCS databook section 7.6. */
-> +	mask =3D DW_VR_MII_AN_CTRL_8BIT | DW_VR_MII_SGMII_LINK_STS |
-> +	       DW_VR_MII_TX_CONFIG_MASK | DW_VR_MII_PCS_MODE_MASK |
-> +	       DW_VR_MII_AN_INTR_EN;
-> +	val =3D FIELD_PREP(DW_VR_MII_TX_CONFIG_MASK,
-> +			 DW_VR_MII_TX_CONFIG_PHY_SIDE_SGMII) |
-> +	      DW_VR_MII_SGMII_LINK_STS;
-> +
-> +	ret =3D xpcs_modify(xpcs, MDIO_MMD_VEND2, DW_VR_MII_AN_CTRL,
-> +			  mask, val);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	return xpcs_modify(xpcs, MDIO_MMD_VEND2, MII_BMCR,
-> +			   BMCR_ANENABLE, BMCR_ANENABLE);
-> +}
-
-[Severity: High]
-Why does xpcs_config_aneg_c37_usxgmii() hardcode
-DW_VR_MII_TX_CONFIG_PHY_SIDE_SGMII and DW_VR_MII_SGMII_LINK_STS in
-DW_VR_MII_AN_CTRL instead of MAC-side mode (TX_CONFIG =3D 0)?
-
-USXGMII Clause 37 auto-negotiation is asymmetric: the external PHY sources =
-the
-configuration word carrying link, duplex, and speed, while the host XPCS ac=
-ts
-as the MAC side and latches the partner's word into DW_VR_MII_AN_INTR_STS.
-Setting both ends to PHY-side breaks the handshake with a standard external
-USXGMII PHY, and xpcs_link_up_usxgmii() later rewrites MII_BMCR speed bits
-while BMCR_ANENABLE is set, altering the transmitted PHY-side AN code word.
-
-[ ... ]
-
-> @@ -976,6 +1036,11 @@ static int xpcs_do_config(struct dw_xpcs *xpcs, phy=
-_interface_t interface,
->  		if (ret)
->  			return ret;
->  		break;
-> +	case DW_AN_C37_USXGMII:
-> +		ret =3D xpcs_config_aneg_c37_usxgmii(xpcs);
-> +		if (ret)
-> +			return ret;
-> +		break;
->  	case DW_2500BASEX:
-
-[Severity: Medium]
-Does DW_AN_C37_USXGMII need to check neg_mode here?
-
-Even though xpcs_inband_caps() reports only LINK_INBAND_ENABLE,
-phylink_pcs_neg_mode() still invokes pcs_config() with
-PHYLINK_PCS_NEG_OUTBAND when firmware selects MLO_AN_PHY or MLO_AN_FIXED.
-Unconditionally enabling BMCR_ANENABLE and returning 0 violates the phylink
-contract and creates an AN mismatch if the PHY is configured with in-band
-disabled; consider rejecting neg_mode !=3D PHYLINK_PCS_NEG_INBAND_ENABLED w=
-ith
--EOPNOTSUPP (as lynx_pcs_config_usxgmii() does) or honoring neg_mode.
-
-[ ... ]
-
-> @@ -1193,6 +1258,57 @@ static int xpcs_get_state_2500basex(struct dw_xpcs=
- *xpcs,
->  	return 0;
->  }
-> =20
-> +static int xpcs_get_state_c37_usxgmii(struct dw_xpcs *xpcs,
-> +				      struct phylink_link_state *state)
-> +{
-> +	u16 speed;
-> +	int ret;
-> +
-> +	state->link =3D false;
-> +	state->an_complete =3D false;
-> +	state->speed =3D SPEED_UNKNOWN;
-> +	state->duplex =3D DUPLEX_UNKNOWN;
-> +	state->pause =3D 0;
-> +
-> +	ret =3D xpcs_read(xpcs, MDIO_MMD_VEND2, DW_VR_MII_AN_INTR_STS);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	state->an_complete =3D !!(ret & DW_VR_MII_AN_STS_C37_ANCMPLT_INTR);
-> +	state->link =3D !!(ret & DW_VR_MII_USXG_LINK);
-> +	if (!state->link)
-> +		return 0;
-
-[Severity: Medium]
-Can stale DW_VR_MII_AN_INTR_STS bits remain latched across link-down events
-and reconfigurations here?
-
-DW_VR_MII_AN_STS_C37_ANCMPLT_INTR is sticky until 0 is written to
-DW_VR_MII_AN_INTR_STS, and neither xpcs_config_aneg_c37_usxgmii() nor this
-link-down path clears it or asserts BMCR_ANRESTART.  Because
-phylink_pcs_an_restart() does not call .pcs_an_restart for USXGMII, omitting
-the clear-and-restart sequence (compare xpcs_get_state_c37_sgmii()) can lea=
-ve
-an_complete stale and wedge link recovery after a disconnect.
-
-In addition, deriving state->link solely from DW_VR_MII_USXG_LINK without
-checking the live latching-low PCS/MII link status register can leave
-state->link stuck high if the 10GBASE-R SerDes drops without sending a
-link-down AN word.
-
-[ ... ]
-
-> +	state->duplex =3D DUPLEX_FULL;
-> +
+> +	priv->hw->xpcs =3D xpcs;
 > +	return 0;
 > +}
 
-[Severity: Medium]
-Should xpcs_get_state_c37_usxgmii() decode the USXGMII duplex bit (bit 13 of
-DW_VR_MII_AN_INTR_STS) instead of hardcoding DUPLEX_FULL?
+[Severity: High]
+Can unbinding the external XPCS platform device cause a use-after-free on
+struct mii_bus?
 
-Because synopsys_xpcs_c37_usxgmii_compat leaves .supported as NULL,
-xpcs_validate() no longer filters out the 10/100/1000 half-duplex modes
-exposed by phy_caps_from_interface(PHY_INTERFACE_MODE_USXGMII).  If a partn=
-er
-negotiates half-duplex, both this function and xpcs_link_up_usxgmii() (which
-drops duplex and forces DW_USXGMII_FULL without clearing it in
-DW_USXGMII_SS_MASK) will misconfigure the link as full-duplex.
+qcom_ethqos_pcs_init() gets the XPCS via xpcs_create_fwnode(), which only
+pins the child mdio_device and not the parent mii_bus or supplier device.
+of_supplier_bindings[] in drivers/of/property.c has no pcs-handle entry,
+so fw_devlink does not create a device link automatically.
 
-[ ... ]
+If the qcom-xpcs platform device is unbound while qcom-ethqos is active,
+devres teardown runs mdiobus_unregister() -> device_del(&mdiodev->dev),
+dropping the parent reference on &bus->dev, and devm_mdiobus_free() then
+frees struct mii_bus while xpcs->mdiodev->bus still points to it.
 
-> @@ -1493,6 +1615,20 @@ static const struct dw_xpcs_compat nxp_sja1110_xpc=
-s_compat[] =3D {
->  	}
->  };
-> =20
-> +static const struct dw_xpcs_compat synopsys_xpcs_c37_usxgmii_compat[] =
-=3D {
-> +	{
-> +		.interface =3D PHY_INTERFACE_MODE_USXGMII,
-> +		.an_mode =3D DW_AN_C37_USXGMII,
-> +	}, {
-> +	}
-> +};
-> +
-> +static const struct dw_xpcs_desc xpcs_c37_usxgmii_desc =3D {
-> +	.id =3D DW_XPCS_ID,
-> +	.mask =3D DW_XPCS_ID_MASK,
-> +	.compat =3D synopsys_xpcs_c37_usxgmii_compat,
-> +};
-> +
->  static const struct dw_xpcs_desc xpcs_desc_list[] =3D {
+Because phylink polls xpcs_get_state() periodically, the next poll calls
+mdiobus_c45_read() on the freed bus, locking bus->mdio_lock in freed
+memory and invoking bus->read_c45() on freed state or unmapped registers.
 
-[ ... ]
-
-> @@ -1529,6 +1665,11 @@ static int xpcs_identify(struct dw_xpcs *xpcs)
->  	if (ret < 0)
->  		return ret;
-> =20
-> +	if (xpcs->flags & DW_XPCS_USXGMII_C37_AN) {
-> +		xpcs->desc =3D &xpcs_c37_usxgmii_desc;
-> +		return 0;
-> +	}
-> +
->  	for (i =3D 0; i < ARRAY_SIZE(xpcs_desc_list); i++) {
-
-[Severity: Medium]
-Can xpcs_identify() silently accept absent or unclocked XPCS hardware when
-DW_XPCS_USXGMII_C37_AN is set?
-
-xpcs_read_ids() returns 0 even when MII_PHYSID1/MII_PHYSID2 read back all
-zeros or all ones, and returning early here bypasses the xpcs_desc_list[] ID
-match loop (leaving .id and .mask in xpcs_c37_usxgmii_desc unused).  Swappi=
-ng
-in a USXGMII-only descriptor also drops all other DesignWare XPCS modes such
-as SGMII, 1000BASE-X, 2500BASE-X, and 10GBASE-R for any platform using this
-flag.
+Adding a DL_FLAG_AUTOREMOVE_CONSUMER device link to the supplier device
+(as xpcs_rk_create() does in drivers/net/pcs/pcs-xpcs-rk.c) would ensure
+qcom-ethqos is unbound before the XPCS provider tears down its bus.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-qcom_xpcs_=
-nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com?part=3D4
+nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com?part=3D9
