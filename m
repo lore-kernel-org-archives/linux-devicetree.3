@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798015277;
-	b=lw+qjHzKDiXfAgb39JEj0wzM+fXPL8a6zqd73EV5+PHLjDZ0NloCX80ukFcDGD1K1IDP
-	 Im98mCHhyze3zDMfez9BOHrPUlmZJbfjTWcT1HWDV3+X+O5eKUNlVnoskw+2HsEX0NSu1
-	 9H79PYsXC+yFiFW7ehG4ITMVr3jp36wJ5UDKyoLL8PU9WvkTa5t3gz4KpJn02XOM4hozm
-	 +MI7BtDxJ92cXSKtd9nMIuca/dcIpLWjdKDmmyhCq1Rs5kdBqJSgz2AurjYLTrfdSJTjZ
-	 rrTqedBIoLGcqB7UPNj0kUpCfRPRsN9x7huHD/fcEhcFm0doyltL5Mxm9a8kjn4x1/g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798015277;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4OTv+LegNyQKA9ClgXtHmITEgh3pUasJv3UAydMPQyc=;
-	b=W9IOvGd9oClOex3PhZ97jZS8J3soCc6FEY1y9tiphveeven3txnE0lOjgZtHYlt5ybHO
-	 cQ9XfG37xexhAcGpOEJj/fIHNC37zFBflHcwzvjXZY6UATlY2OJC5ZP9B50zReusSfutq
-	 FEP/EajggRPkRrCASEzx/n/MUlsxF+HJHqrZfK8/PP0XuA7t6GfnUFGnNtIv/tauIrThq
-	 HrNLl7wPLm5zQkqfkf+BPwYFe5BUCpWfWmo6tXmZ2bMfHvTXnAfDKykCZ8kPBJkJDndev
-	 jWpT/1IDl42+vPinuHzV/JAzk8RdSByb6sPb+DX742YGRglKWOC1ie4keWbtlwv3zhQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eG5yG2w3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798015681;
+	b=H2dfz3+N1QcTIyXKo+oXwpz/Tc4DZCKMhFS32DhBATjjr1qjbxv477N0OFpayiAMzpXt
+	 sRLX+pNnPTTq+YOC3MLATZy16NFZLyPusLsBsh6irpzQZLVaY1ggEsXWiCaRXg1FE+GcX
+	 LMDVQrc6ajTqzwP/WBLoWNMKSA2TiG7bmeP5BP+Nw2WqQE3JG5y9qg0SZKQfK37vhVhGQ
+	 4VuTuvpmIG7uYlR7JYM/oLeo6V6ChSA4UrBrqYgqQdsdpGCKkBQp5kKr4rJuhPR+Ol32X
+	 smvH5Oo60cuFcmOwfXhJl3IEoHYEzdg5C5KT0JZ+1GOLUWbrdvuBGi+cUVyXIUs4RnQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798015681;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eY8RaW17Mo4rk96QXrBo4RlSH1SZDheawaedo02NjMU=;
+	b=BUl1srUojOwpOqEtdU2k2c1tR0hYPjiF+uqoh98QI/Xqqvcs+S28Pq/wWN54Lov+w2W6
+	 MaODU4E+76V6P4ZlGyrEYYug14oMLoVyRZ/5q0AmYMoIFHvIQJVToWN1HCvKE7TRU0OB+
+	 90XtTbkWF5ncW7dNmPTEuquIejOSSbC06Zk2lptxnVveY9UVYWFUt3Mf7F+xEk41huwz6
+	 MMTCo1/oiQlhviJxzG4wywQllPtIK4sKdEW4BIwvagBhgEIanpPtgtrbVAQe1D3By0P/y
+	 u1kjV7Op5U/EVGfClH0lD+JxYmAairb3z6sGXHxyGZic0H4/4ry/3oAB4AgKTtwjALg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jD9oDCH6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84367606A31A
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 08:41:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84367606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0FED606A31A
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 08:48:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eG5yG2w3
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-560211b9935so13944171cf.2
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 00:41:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798015276; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TM9D2oFdBC8YWputIXf/2lPsLURzG4GTg7VFXaxHyUT4dx1hlAvu6DY38+pwgypY2s
-         K2OdG929uDqiU9u8QrlMthzGFIFhJlBp6rLZMCxPLmT5Y0RaZYo4NkoygHuq6nWe9VJl
-         RCLH2sIySfZJvdmDbJYqwJKT+2dSKwAb/Zj0oTKAMoOPFnN6ay615QHuRUtNN1LdLJtj
-         HEAq5rbZoHpRyEGhLVV1RpbnhBLFBYlt3kcGg2kNnlaHv+V5dVL+xehFXtouMxRObTzp
-         /SeBoKRJCVE1LpsnQKEo8gWg74ur2nHpRLPw+zFEatYrCxEUjcz6EBwCD5YcTd8ArNOL
-         /7wg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4OTv+LegNyQKA9ClgXtHmITEgh3pUasJv3UAydMPQyc=;
-        fh=NTi9FDUQcEwfiUe7ugmVxa1coa3OCWJycQ/f8nj3jsA=;
-        b=jfY6ALbm/pdkR4vry5Gzqh9KiqGxujuRx/clLrO+i7z45l7f1onYpHPCC6j9wAbD7g
-         D5uENVA2Kea2gtW56o/65A9ifku4vORrnmXKlKy1FLrL4e1dkOmONIy385XAsrgor01b
-         deSj3LAoMopXd4Gqk6doqqj3pP0+5b47NAoz2ObsnG6ApEMYDQK3itzirLRcrwOXjFMX
-         Wo5y/zL2RNDzxAQ805lTUGXbokK45yqjJFGCYH3Gok/0eXt6FEnre/PcBRhS4dhxEsNr
-         quZxV91C/LLPOOPGUSSZPbLS0I7wuEWzjUCCBLSKyv24Ol2aO3Ev1qcPy4DdmSwx1rlI
-         YYHQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798015276; x=1798620076; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4OTv+LegNyQKA9ClgXtHmITEgh3pUasJv3UAydMPQyc=;
-        b=eG5yG2w3FmVhTgok4SqO7q3N/IYrsFe6oyhkOMljzh3Tim1mxHrAQQIWhvtP68bneS
-         OWYmnf4MT65Jzxu5ViQtwd8JxFDAEjq1ZiQk7ndQwOjkW8xekJRhayOSWJEvIDxWdcxt
-         myEyv5LieWrHGA5E6tTqGJfGiGK2ZRrSAhvYL/bCd0k31RcJ+6obSTHwGDhr9rF3cvvS
-         GABb2SYWGCnhuI7feK/RW++LdWZek4BrtfokqV4LgErTZMmyUjcajWEZcX1G2CBkCLSL
-         hlso5VaIl4cc1GTWQfhbE56oxP3Dh6Q8NRWsUCOpjyci1IVa6IsCP4WwzpYPz1s+0iDz
-         hmbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798015276; x=1798620076;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4OTv+LegNyQKA9ClgXtHmITEgh3pUasJv3UAydMPQyc=;
-        b=oYTk9+mNB6HpDuG6GVAHkCjwNlLOvkbywFG1NL0mUHCLE7UAo59yoYij11JPKsG/fR
-         menxKMD8GygQ4wLQp3euLqMBQX9N7Hfj+UObfrbeGbKa4psYEHwp/MrCIbKpivHSBMXk
-         oQR9AZTg9XC7rIELCIX5VJfa/Q6Aqfb8m3iGa+2cLe5l5fHObwjiB31Vr2DBVZlT4SX0
-         sfoA1sZZx9eNHTK8/k6SXOgUY9svJJiQe4+fksJJ77ua1SMblWTDk8bhQKH5z1woty+I
-         7Z4axeutR2JM3WjJK43NoUP55WpMbmU0YrlhmQ2aQyvG42j2jIBfa1MYMObKB3XTUA+l
-         udkw==
-X-Forwarded-Encrypted: i=1; AL+hErFZB43/x99r5ZN0YhS8t8tMEE5fZbYbSmNYFMWTQ0OaRbqX1YbDuIdFtAqfdBO8HjVir8DO6XXk65e6@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJRCJkMYNr6qS8r+prSTGE/SLJ1+2uNJf3K81c/K+mpH44ptSF
-	+obT2L072A+Dp2Xnf5x7PdkSvkVhseb1UHzRSeNKC8APncXvtIOqNTS0nWgKxYwn9LQBkNi9C1B
-	d6duBQmUDwhL4g5z5FzlCUgzXDrFwhqeAT1QmlbQ=
-X-Gm-Gg: AZFdTZenHSkGLpDB0wGTf0GmzGE6f3oOi8Eaq/xV2b6pgXg9UEmOkcxYGH7JEeUPHP6
-	YQFqmJp4MnF5Jsen2Jht723Zh78v7mn5Q9fpHLGcd5nYwzsUC+ArAeRTrFHX0EX6lMzzBgu2PsY
-	pjryg69z1lPhnUUmHwpjA45HzYpt0eoKZVVdfOTHVYlLeOw3QyIhT4VrBWyCEdaqT38R74J2Dlf
-	vdWc+LqdT9GpRy3K3uHhhcErs8+lNB2rDuN0nfEiZCnzPr0OtxqHvexYu73WIp2qz6yOxqCPDMH
-	K5tpjd6mDZnzhFvE8/VPKHR+2e58jpVE19BJeYrxcxt6lAO5njiS30r4TY6OcHZ7PFtuqYDbry4
-	viJATEUtxDK/sBEO3qwIcZYNttWw2VV7XHSnny64kjb/gVKq5fTO2B+OnvpdZbLMpL0SEaf/MV8
-	Q=
-X-Received: by 2002:ac8:5f82:0:b0:55f:bbc0:7d22 with SMTP id
- d75a77b69052e-5608f525c8emr92473731cf.61.1798015276636; Wed, 23 Dec 2026
- 00:41:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jD9oDCH6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 322351F000D9;
+	Wed, 23 Dec 2026 08:47:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798015680;
+	bh=eY8RaW17Mo4rk96QXrBo4RlSH1SZDheawaedo02NjMU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jD9oDCH6FqXv7HLG15k031yeW8zSAwUpf2HplORWdSYHhbf48NrIPGO3BzNojloM6
+	 HEUYSwa+NkItQOJmpaDX1KKP8nQyXQBnIj7Tqv6tdHHRMPE0XeaRUAyJqhKaFxObby
+	 wySSYe7YjeOw3IARPdTUjoldnuis/khu7miQ6jU+iQknNatIvT09nPIF7kQgHD6Ic2
+	 FG8+JzJ306FtQrNyHev3dIf8YOROB+D2yk6YvGcGQXH3z6j+sMM4GxxUxkcOUOHxDh
+	 FQY/jgGicflmasNFhuiW5YUaX+nTRodqBVFcAf06UiI7d7vCstm5DYSDn60eJfnKQs
+	 4tFlU7jJwqmxA==
+Date: Wed, 23 Dec 2026 09:47:57 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Shravan Chippa <shravan.chippa@microchip.com>
+Cc: Valentina Fernandez <valentina.fernandezalanis@microchip.com>, 
+	Rob Herring <robh@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+	Conor Dooley <conor.dooley@microchip.com>, Alexandre Ghiti <alex@ghiti.fr>, devicetree@vger.kernel.org, 
+	Albert Ou <aou@eecs.berkeley.edu>, linux-riscv@lists.infradead.org, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Daire McNamara <daire.mcnamara@microchip.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: riscv: microchip: document Motor
+ Control Kit
+Message-ID: <20261223-skinny-golden-leopard-dcfb12@quoll>
+References: <20261221060409.1448973-1-shravan.chippa@microchip.com>
+ <20261221060409.1448973-2-shravan.chippa@microchip.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,42 +62,27 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cc09e1bfb22d9a78df97889ccced0fcb39903305.1798009238.git.ryder.lee@mediatek.com>
-In-Reply-To: <cc09e1bfb22d9a78df97889ccced0fcb39903305.1798009238.git.ryder.lee@mediatek.com>
-From: Akari Tsuyukusa <akkun11.open@gmail.com>
-Date: Wed, 23 Dec 2026 17:41:15 +0900
-X-Gm-Features: Aa3M54r1JH_EmEgsPOatdAkkkP4K3N4fLkz9ByWqdguP8cxV2nz-xJ1YJE9eFe0
-Message-ID: <CAKr_iV4Xb+yB=UP3sq_Jdut-pxSFeuT8Yf=aLuJFLJ6Zc4-FKg@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] watchdog: mediatek: add MT7629 reset controller support
-To: Ryder Lee <ryder.lee@mediatek.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-watchdog@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
-	Sam Shih <sam.shih@mediatek.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261221060409.1448973-2-shravan.chippa@microchip.com>
 
-Hi Ryder,
 
-On Wed, Dec 23, 2026 at 4:10=E2=80=AFPM Ryder Lee <ryder.lee@mediatek.com> =
-wrote:
-> @@ -68,6 +68,7 @@
->  #define DRV_NAME               "mtk-wdt"
->  #define DRV_VERSION            "1.0"
->
-> +#define MT7629_TOPRGU_SW_RST_NUM       13
->  #define MT6589_TOPRGU_SW_RST_NUM       12
->  #define MT7988_TOPRGU_SW_RST_NUM       24
+On Mon, 21 Dec 2026 11:34:08 +0530, Shravan Chippa wrote:
+> Document the PolarFire SoC Motor Control Kit base board (RTL v2601)
+> with the "microchip,mpfs-motor-control-kit-base-rtl-v2601" compatible,
+> built on the MPFS095 SoM ("microchip,mpfs095-som").
+> 
+> Signed-off-by: Shravan Chippa <shravan.chippa@microchip.com>
+> ---
+>  Documentation/devicetree/bindings/riscv/microchip.yaml | 6 ++++++
+>  1 file changed, 6 insertions(+)
+> 
 
-Please sort by model number.
-
-> +static const struct mtk_wdt_data mt7629_data =3D {
-> +       .toprgu_sw_rst_num =3D MT7629_TOPRGU_SW_RST_NUM,
-> +};
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
-Akari
+Krzysztof
+
+
+
+
