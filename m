@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798064097;
-	b=UPXguptzSo8TAMOnwPAVTNiJqSBoV/3H2+WsCeWLEmmT8hLt7VW7wq5bHurpNP0iCxmm
-	 5ydIsIiSb0mEtlzqhzzZp4FufUZ3f3sRjURPBTObKR/4nKD9WLN7tIitN0RJ+kcRsnuk8
-	 Pvgd5Cq+yxvKsyMJMpKOpsgm75w7Wu63UbVHTXYwqGpswtJodNAYGQcpiKkD8y4aA+5js
-	 3G+VwiqDOHRwjiKOb6ISKS5JZScEr3xdqYQiAhga9igC14fmwXn9v7dZd8V5LN+HZtXls
-	 l80ltwJvK9HzPE8lwQ4lJ57zAVjWctlNpHusnLc+4ZVh47UZD2PEywDa1+wp1oDSTsA==
+	t=1798064186;
+	b=yu4QwcfIJ5uWbzL3NQGJLfx9lyEMohjwgP5XJRqowAxt+CMKPCh5DwOEKKD22woSZ0VI
+	 mR3KbCnMqE7zK3FyAnThChhF8n60Dtg9G8puHr2P2JpxjtBQiydJj13hPNqMhWTqkR8Gb
+	 QqdV3icdD4Ib8ph2Huzq+ATxagfGaKnfX+K71VPce6T18GeDMs8dgCLgxzQ+CBmthcQHm
+	 NJ8Y6pIQ5VwOrYsKIlXiIsfZtWicj3c2C9xFtvNZO+qZN+fArdjMtNLLjuQ43MHvf37hu
+	 bqDhI+bMsEA8qv44Y5bgpDGSKdh4MZVOgfVYODP7Mybut/iMzcGicAFicyl4xQePG2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798064097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798064186;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gIuqBg7zkisPgz+SwbrIF1zJdoqEWKsncLH+Ln5BERo=;
-	b=sDbSimVC31dbEQqWInMcfF3Peucyy8ibcI/6r8w0McA7lvR0FhM2+SyCiUe60uYBp2x6
-	 oQBWiX0HC7uPVdwMgZ+gjzp+xTPv+bq5EqgFjsGY8Ak07suwbrJikdMy+qj8dslKeHl2t
-	 c46+YRhhlkd7vl8f/Jh8wdaSgSv3VFhz8Tvp9uOblM/FrYIhz3A9JwqRQXs6WPknAgNud
-	 2b2qfOutK6z/yxzLrtBMQ+aOQQ/BB9kcLiCVPK+rYBtTD7mUuXgulrJfZ5PZzsC1JUxPx
-	 ehGZPd4itRtTPjaVNdD6eBDc72hXcKibDbOWqrocs1T5ErBTB5J9KVZM1ryL+cVidYg==
+	bh=hmWohyQbQ1299r7X+09ShCBqNlTFgCIhaCE+5Gta1vU=;
+	b=EodIlx7MEGpQHyaBNs5mdLYanMC9c4Nq95zNXKBJesuULa9SgrveKnDvUQoTJeg6AbK6
+	 zjLzQfgS1Wow2pBoQE3HreV6OlGKUsd9bFhut1mTYDiuS1mM3PAyTYDEsKNa4UbxGQdBN
+	 uq93EseRKquF+8jOu9ICj8C3etAuK1GbGLU2G/1xcSmjNF/DxqZw6mUjOYpe8G9rfCqt9
+	 l6o4rHcxfzKJ0C8A7w/M/T1tH9iNNpVAUFdeGp19i/6wG4cdDcYkJ9Y3IcmWag1AHpneS
+	 UJzQWXCyrGHSOV7ZzRZK8yrH0pACI06XK7TyGc3oYv1b3XqTeQGlbCisicOJQNOVK7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYmvxQAK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="okEeQgl/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E66606A31A
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 22:14:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20069606A31A
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 22:16:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYmvxQAK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ABF91F000D9;
-	Wed, 23 Dec 2026 22:14:57 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okEeQgl/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B93601F000D9;
+	Wed, 23 Dec 2026 22:16:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798064097;
-	bh=gIuqBg7zkisPgz+SwbrIF1zJdoqEWKsncLH+Ln5BERo=;
+	s=k20260515; t=1798064186;
+	bh=hmWohyQbQ1299r7X+09ShCBqNlTFgCIhaCE+5Gta1vU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HYmvxQAKa4ZP1aCBmPmmS7Mo4Wvu9Ut7Z+JTpWEHStNr2pl58BXaTLZNs6deg7I+9
-	 Scy3P+X5V8c3omWLivJzCJW3uZ+Bi34sO5Z+uOCzke00oqX3oadRTsTUKPL1Ye0K9H
-	 wfH8SRcVja3YTwdnl7+xsk0wi65yJY/78ljN1LxInkjdJ7lSJJfJtAy0tSgbmM1n2o
-	 KI/HgfpHfYUBIomnhWdD5y+zr6Dym9BzSqPv7AZUf6eL6fzFeL9XH85V2RlHx0jtet
-	 npwfNmb3dJdjyjaBSSaDzq2jJKrFWI3iiBpWl8OomnUtFmvokDDeGv8sV6KimSUwkB
-	 9sO8kmQRBDVng==
-Message-ID: <sashiko-outbox-286617@kernel.org>
+	b=okEeQgl/m9V4Vx9j34HGgCEMH5ph1VMQTCpry4WimKy+aq0vGqrKdxisGDqwbOz/K
+	 YD2j/9sOLZnDO3lekJTAYBvNSlXIwufuZ0b98Yjll8x7QiutHi9pSDO9lasqEXLMP/
+	 Xxt+Va/Kg3Rj7FTZs9m8V7DT57qHRMiVRvPGNDogbs75fIIRhtY7NS9E+IwbK/NKz6
+	 SxJIaWiUOA1++QjLDzb7pYEiJ8tDvx8OCJNd9GRUi/o0xC6zojI7ldgsHjvC0U1j9s
+	 d970EZNTK9iyl2SB13sKyNgft+2zJP7A90EACl1OstsjwGqggTJ8Ld3FM5PToahgOZ
+	 elnTSo5hDV/xw==
+Message-ID: <sashiko-outbox-286618@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/7] arm64: dts: renesas: r9a09g087: Add ETHSW node
+Subject: Re: [PATCH 5/7] arm64: dts: renesas: r9a09g077: Add ETHSW node
 Reply-To: sashiko-reviews@lists.linux.dev
 To: Prabhakar <prabhakar.csengg@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261223220709.169970-7-prabhakar.mahadev-lad.rj@bp.renesas.com>
+In-Reply-To: <20261223220709.169970-6-prabhakar.mahadev-lad.rj@bp.renesas.com>
 References: <20261223220709.169970-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <20261223220709.169970-7-prabhakar.mahadev-lad.rj@bp.renesas.com>
+ <20261223220709.169970-6-prabhakar.mahadev-lad.rj@bp.renesas.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,46 +60,66 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 22:14:56 +0000
+Date: Wed, 23 Dec 2026 22:16:25 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: renesas: r9a09g087: ethsw uses undocumented
-  compatible strings
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: renesas: undocumented renesas,r9a09g077-ethsw
+  compatible
+- [Low] arm64: dts: renesas: unused label property on ethsw CPU port
 --
 
-commit e22e34c6f729d84c4a4f3d219d0857a2e37dd545
+commit b9687303d68c19c6c5860b7922fc1779652b23f0
 Author: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-arm64: dts: renesas: r9a09g087: Add ETHSW node
+arm64: dts: renesas: r9a09g077: Add ETHSW node
 
-This commit adds the ethsw Ethernet switch node, along with its interrupts,
-clocks, reset, and port definitions, to the RZ/N2H (R9A09G087) SoC dtsi.
+This commit adds the ethsw (switch@80120000) device tree node, along with
+its interrupts, clocks, reset, and four port subnodes, to the RZ/T2H
+(R9A09G077) SoC dtsi.
 
-> diff --git a/arch/arm64/boot/dts/renesas/r9a09g087.dtsi b/arch/arm64/boot=
-/dts/renesas/r9a09g087.dtsi
-> index 0e8ad031e14d7..fde3bf8f83141 100644
-> --- a/arch/arm64/boot/dts/renesas/r9a09g087.dtsi
-> +++ b/arch/arm64/boot/dts/renesas/r9a09g087.dtsi
-> @@ -1030,6 +1030,84 @@ mii_conv3: mii-conv@3 {
+> diff --git a/arch/arm64/boot/dts/renesas/r9a09g077.dtsi b/arch/arm64/boot=
+/dts/renesas/r9a09g077.dtsi
+> index 1be6a7ff08aa8..58d87634309a1 100644
+> --- a/arch/arm64/boot/dts/renesas/r9a09g077.dtsi
+> +++ b/arch/arm64/boot/dts/renesas/r9a09g077.dtsi
+> @@ -1027,6 +1027,84 @@ mii_conv3: mii-conv@3 {
 >  			};
 >  		};
 > =20
 > +		ethsw: switch@80120000 {
-> +			compatible =3D "renesas,r9a09g087-ethsw", "renesas,r9a09g077-ethsw";
-> +			reg =3D <0 0x80120000 0 0x10000>;
+> +			compatible =3D "renesas,r9a09g077-ethsw";
+
+[Severity: Medium]
+Is the "renesas,r9a09g077-ethsw" compatible string missing a devicetree
+binding?
+
+No schema under Documentation/devicetree/bindings/ documents
+"renesas,r9a09g077-ethsw"; the existing binding in
+Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml only
+covers r9a06g032/rzn1 with different clocks, interrupts, and no resets.
+
+Per Documentation/devicetree/bindings/submitting-patches.rst, compatible
+strings used in a dts file must be documented in bindings first, and leaving
+it undocumented causes make dtbs_check and checkpatch.pl to fail.
+
+[ ... ]
+
+> +				switch_port3: port@3 {
+> +					reg =3D <3>;
+> +					ethernet =3D <&gmac0>;
+> +					label =3D "cpu";
+> +					phy-mode =3D "internal";
 
 [Severity: Low]
-Should the "renesas,r9a09g087-ethsw" and "renesas,r9a09g077-ethsw"
-compatible strings be documented in Documentation/devicetree/bindings/
-before adding this node?
+Can label =3D "cpu" be dropped from switch_port3?
 
-Neither compatible string has a binding schema in tree, and the existing
-Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml only
-covers the RZ/N1 switch.  Without a binding documenting these compatible
-strings and their properties, scripts/checkpatch.pl warns about
-undocumented compatibles and make dtbs_check fails schema validation.
+dsa_port_parse_of() identifies the CPU port from the ethernet phandle and
+ignores label for CPU ports; dsa-port.yaml defines label as the netdev name
+for user ports.  Commit 9cc115d8d6f7 ("dt-bindings: net: dsa: remove label =
+=3D
+"cpu" from examples") removed it from the binding examples as unused.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223220709.1699=
-70-1-prabhakar.mahadev-lad.rj@bp.renesas.com?part=3D6
+70-1-prabhakar.mahadev-lad.rj@bp.renesas.com?part=3D5
