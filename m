@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798005327;
-	b=mwIkec0s0Q0U5qR5TbGPshvXIOj2eYEVQdX7H4wNbLdsWY5ZzpXJs7mRt+15vAhoIKqi
-	 q8xxNs2OmpfwV7EjTicirRT62zw6t/nJNs+2Q534hyp19rA5wsSAkhNi147DsHECDzyIr
-	 ecT1ZrbLBGHpRyYM9QZikOMFMA0RZEdoqcIGS7kDe/NlVV5TLoC2CyZIo7oXmhlUuqJjs
-	 I7ncU2Mj9PmU0UTyo7DUbSoPQMLLEd0X7vXG7hZl57KOWQR3S9hjeSFS1Ikc3wwFzIEQR
-	 d61TDPbWaviHpWu0eTg/Bfd6zqCji7ZdxzVsKFMsbsp+KcExI5YGsKs/PyVK2ZmhWkg==
+	t=1798005359;
+	b=wRaiH20REZlt4s6u9GDhL0WcaPR6yge7f00H/i0Ypr1FO/aa1GMUrqAey3xzCro2yEfq
+	 UWZil0io0GBaBCirvprF56MB2H6iPXXaFlBKKMrQlfKJlydTVWoS+DsmhnTgpM1XTrDri
+	 OgpGL75LTCwblkwcumqCArGQ/Z1Vu6VHZ43LGlKUcinPxwhNqKnYLacC7u4q65J8GLKFW
+	 cNauXVOVSoyY+NnTBJ6M560I6XgNOspncvDbzJ9fjQ+Iziv8UmGAPx+3CEHSr5VoxEQ6D
+	 eFypuz9+CdPosJceuI/Vg+wr4pezeRSnYVRQXWjKcsqKydfM4+NahihmeoI6ozEBruA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798005327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798005359;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=AgOdZjhTQGRygJYQ9iDzimlI379itDf3/gKAccr9xRU=;
-	b=m4kiUTXPlr39kJILt+I0ZLNoePXuOu+rzBndjF3MYfdXnfeOUcpB9S1ooKete4enYHYv
-	 Pc7VFbkSTmk8cDrlpXH0h+e0yZbQD8EifUKthCJVeZVa3nRVO1ZwP1eGJzZNTGwTxc6Gy
-	 oOApSYfT3MVSSKFcOHDFrHntbmv3KMV7sLGorqW+HTMsJWJ6kZGHSQg9ACNc3aEkc+jN0
-	 +4bwnDmpKEpM4PRmBUnUy1XLmt21uwhpO5nT0AFnfBLPa4VEiuLvKBKFdiLgiuy6uqNdT
-	 9vHJ9sRp+i4ZS+lw74JW3dmh/Tk7BHL1bM5judBAb2WtuUKNuzX5j1jK2nATA6J5J2Q==
+	bh=uRN1TXUvpvadumK5SFIihSSQkKTPcP0+rOu53d1tUeM=;
+	b=wQifkHSSMwI2Pr3DWMPjZ2R3vAu1SDjd7gRAaUMhqKsM1RBcKkqlLcnwuoMYyXeXTNEv
+	 laeucNU+T7dsFpVurSxtgdzCt1t2X3HqQH7CeDIITIYdJkm1hIY4hGSck9/27rj4JdX+M
+	 72lTfyjnGA2PiyRUahcohwYDG6aIRYAOorZLYn9plFME+s+j0EuXuatf0VggTA8oDcvA1
+	 SKZjtQHOIOLYSOlGeUlV1W0Ziss1dDuO24jAXpaq3g32JQE6YtqCMDJEZwAMjFe/ALFPa
+	 sflFhQUQbtmaFGCjkYf/R4F+EheshiejLsY1G3vMUKG0qcTz2FVM230/boDEa2UtAdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XswxXwaL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTdls94s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640C0606A31A;
-	Wed, 23 Dec 2026 05:55:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2644606A31A;
+	Wed, 23 Dec 2026 05:55:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XswxXwaL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10E6A1F000D9;
-	Wed, 23 Dec 2026 05:55:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTdls94s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 358E81F000D9;
+	Wed, 23 Dec 2026 05:55:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798005327;
-	bh=AgOdZjhTQGRygJYQ9iDzimlI379itDf3/gKAccr9xRU=;
+	s=k20260515; t=1798005359;
+	bh=uRN1TXUvpvadumK5SFIihSSQkKTPcP0+rOu53d1tUeM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XswxXwaLcNFMNc6YB3K7o84Cl6YLeNykCdHEe59IDWa3OZGQreHopZRMRlaq6fvQu
-	 aJQaLSmrEi2OnefAsu/gvML7/dsH0DWRAaQZ7n7DTrhsl6tSjhkVODiVDqQmo3fHwR
-	 hl9mAjNHx7s6l5iIEQH2E/unx92OxetyfPBWrUIIczdhJqYOTR2zRBx4idI/UExRbE
-	 gyt7qSgntpN5HghqA4jVG2JL6PUVBO9UZDG5hGwLievJuwcyiYAqCmQM9IlUTDCx2Z
-	 H+9LWq01YP83zyeF2B2RMB27X0bOMdgzBy4eVFyHwVZDg5dorFlrCEl26Zxq5ZmNwi
-	 C7ek/j3ew3TlA==
-Message-ID: <sashiko-outbox-285604@kernel.org>
+	b=GTdls94sKJb3Whlff/PaqxTXF23A8EOXu8NwCH+gcEW8NamzqNWpsCl6K9eSC71O4
+	 jZqZDmpNJxFUx2fQe1QUbNFplstHwrK6XT/Czmr+EfVxu+OEtSjdPVkgEPNwDbTP4s
+	 7tboJi2DJkdKdNYLHSyVyT3Ok20Uc41opJJjqcBXJoszUaRjS/p3iiFQYY1v+caKxu
+	 KZ7RY50mtk6Zdco6MjFQlx47X8cKXP+4+gN5228D0I6K3RfLG4x8nJKPtBWdnRR58E
+	 l7A9Ri/erafh/OW4ryuwO8gHlXzWjMDTxP6VzlMbmvvAgmam+cohJjQukxEHE0Be1p
+	 IOKMyS13JMF1w==
+Message-ID: <sashiko-outbox-285605@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/22] arm64: dts: qcom: sm8250: Add OPP tables for PCIe
- controllers
+Subject: Re: [PATCH 11/22] arm64: dts: qcom: monaco: Use per-data-rate PCIe
+ OPP entries
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Krishna Chaitanya Chundru" <krishna.chundru@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261223-qcom_pcie_opp-v1-5-972210baf487@oss.qualcomm.com>
+In-Reply-To: <20261223-qcom_pcie_opp-v1-11-972210baf487@oss.qualcomm.com>
 References: <20261223-qcom_pcie_opp-v1-0-972210baf487@oss.qualcomm.com>
- <20261223-qcom_pcie_opp-v1-5-972210baf487@oss.qualcomm.com>
+ <20261223-qcom_pcie_opp-v1-11-972210baf487@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,75 +61,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 05:55:26 +0000
+Date: Wed, 23 Dec 2026 05:55:58 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] arm64: dts: qcom: sm8250: opp-level clobbers PCIe RPMHPD_CX
-  vote on scale-up
+- [High] arm64: dts: qcom: monaco: opp-level clobbers PCIe RPMHPD_CX
+  voltage votes
 --
 
-commit 2b7d2f0a068c5bab8b8d000018f11a19c92618de
+commit c2d34d716fc15f74ce7cc5ec9b8bacdb3ae0625d
 Author: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 
-arm64: dts: qcom: sm8250: Add OPP tables for PCIe controllers
+arm64: dts: qcom: monaco: Use per-data-rate PCIe OPP entries
 
-This commit adds operating-points-v2 tables for pcie0, pcie1, and pcie2
-on SM8250 describing the supported link speeds, widths, required RPMHPD
-performance states, and interconnect peak bandwidths.
+This commit splits the shared PCIe0 and PCIe1 OPP entries in monaco.dtsi
+into separate entries per link speed and width, and adds an opp-level
+property to each entry set to the PCIe generation (1 through 4).
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm8250.dtsi b/arch/arm64/boot/dts/q=
-com/sm8250.dtsi
-> index 28101b7c68a48..180a2b4328efb 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8250.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sm8250.dtsi
-
-[ ... ]
-
-> @@ -2221,6 +2223,34 @@ &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>,
+> diff --git a/arch/arm64/boot/dts/qcom/monaco.dtsi b/arch/arm64/boot/dts/q=
+com/monaco.dtsi
+> index 35fbee63d4c65..917de20a5793f 100644
+> --- a/arch/arm64/boot/dts/qcom/monaco.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/monaco.dtsi
+> @@ -2350,46 +2350,68 @@ &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
+>  			pcie0_opp_table: opp-table {
+>  				compatible =3D "operating-points-v2";
 > =20
->  			status =3D "disabled";
-> =20
-> +			pcie0_opp_table: opp-table {
-> +				compatible =3D "operating-points-v2";
-> +
+> -				/* GEN 1 x1 */
+> -				opp-2500000 {
 > +				/* 2.5 GT/s x1 */
 > +				opp-2500000-1 {
-> +					opp-hz =3D /bits/ 64 <2500000>;
-> +					required-opps =3D <&rpmhpd_opp_low_svs>;
-> +					opp-peak-kBps =3D <250000 1>;
+>  					opp-hz =3D /bits/ 64 <2500000>;
+>  					required-opps =3D <&rpmhpd_opp_svs_l1>;
+>  					opp-peak-kBps =3D <250000 1>;
 > +					opp-level =3D <1>;
-> +				};
-> +
-> +				/* 5.0 GT/s x1 */
-> +				opp-5000000-2 {
-> +					opp-hz =3D /bits/ 64 <5000000>;
-> +					required-opps =3D <&rpmhpd_opp_low_svs>;
-> +					opp-peak-kBps =3D <500000 1>;
-> +					opp-level =3D <2>;
-> +				};
-> +
-> +				/* 8.0 GT/s x1 */
-> +				opp-8000000-3 {
-> +					opp-hz =3D /bits/ 64 <8000000>;
-> +					required-opps =3D <&rpmhpd_opp_nom>;
-> +					opp-peak-kBps =3D <984500 1>;
-> +					opp-level =3D <3>;
-> +				};
-> +			};
+>  				};
 
 [Severity: High]
-Does setting opp-level alongside required-opps overwrite the RPMHPD_CX
-voltage corner vote on scale-up?
+Does adding opp-level to pcie0_opp_table and pcie1_opp_table overwrite the
+required-opps RPMHPD_CX performance state vote with the raw PCIe generation
+value (1..4)?
 
-Each SM8250 PCIe controller has one power domain (PCIE_*_GDSC, under
-RPMHPD_CX), so __genpd_dev_pm_attach() sets opp_table->required_devs[0]
-to the PCIe device itself.  During qcom_pcie_probe() ->
-qcom_pcie_set_max_opp(), _set_opp() runs both calls on that same dev:
+pcie0 and pcie1 each attach to a single power domain (GCC_PCIE_0_GDSC and
+GCC_PCIE_1_GDSC, subdomains of RPMHPD_CX), so __genpd_dev_pm_attach()
+assigns opp_table->required_devs[0] to the PCIe device itself.  With
+opp-level populated, _set_opp() calls _set_opp_level() right after
+_set_required_opps() on the same device:
 
 drivers/opp/core.c:_set_opp() {
 	...
-	/* Scaling up? Configure required OPPs before frequency */
 	if (!scaling_down) {
 		ret =3D _set_required_opps(dev, opp_table, opp, true);
 		if (ret) {
@@ -138,21 +118,25 @@ drivers/opp/core.c:_set_opp() {
 		}
 
 		ret =3D _set_opp_level(dev, opp);
-		if (ret)
-			return ret;
 	...
 }
 
-This replaces the rpmhpd_opp_nom (256) or rpmhpd_opp_low_svs (64) state
-with opp->level (1, 2, or 3).  Because levels 1..3 are below MIN_SVS
-(48), rpmhpd_set_performance_state() clamps RPMHPD_CX to enable_corner,
-risking Gen3 link training failures, speed demotion, or instability.
+Because the GDSCs have no OPP table of their own,
+dev_pm_opp_xlate_performance_state() passes 1..4 unchanged to
+rpmhpd_set_performance_state(), which clamps values below
+RPMH_REGULATOR_LEVEL_MIN_SVS (48) to MIN_SVS.
 
-The same applies to pcie1_opp_table and pcie2_opp_table.  Since
-pcie-qcom falls back to dev_pm_opp_find_freq_exact() without opp-level,
-and the shared 5000000 entries on pcie1/pcie2 have identical
-required-opps and opp-peak-kBps, dropping opp-level avoids this.
+During qcom_pcie_probe() and qcom_pcie_resume_noirq(),
+qcom_pcie_set_max_opp() votes rpmhpd_opp_nom via required-opps and
+immediately overwrites it with level 4 (MIN_SVS), so link training runs
+undervolted.
+
+If the link trains at max speed and width (opp-32000000-4 on pcie0 or
+opp-64000000-4 on pcie1), qcom_pcie_icc_opp_update() hits the
+old_opp =3D=3D opp fast path in _set_opp(), leaving RPMHPD_CX stuck at MIN_=
+SVS.
+On scale-down, _set_opp_level() transiently droops CX to MIN_SVS.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-qcom_pcie_=
-opp-v1-0-972210baf487@oss.qualcomm.com?part=3D5
+opp-v1-0-972210baf487@oss.qualcomm.com?part=3D11
