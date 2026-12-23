@@ -1,110 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030446;
-	b=K7IPh7zWHsj2iK7TUtJxtP/cPDo1t6GvjJl7Z3eBuuB554MRO5RLk8QEND3hWASSQFWm
-	 +FPvlXzoeRrhktYZACFiWI0abVaFCruSoKC9rRBHC0D8aV/ZbLje55y0hoRfYDYM/DK78
-	 EoRwYn9tDg2RQrSou4FGW8w63R4mGqJNaRyCQipGLenR2hUbQ123auAuaozAf7LqT+4+j
-	 WFlgtgKWu0gaM7V2jYqAwIPkSs8gAAt+5u9v+jsxWq+iRVtMe7UxXU8yCaoEfmS5VFEir
-	 xJjp/4u6IXc557b4WrUQCGnzMcgSIc2jPNVMGCo07F7JnVJ9t6gIt+n8bZaUq/f7UFg==
+	t=1798030555;
+	b=rDWs8fun0PNNtpSNzcyjVvCb9aQz4uNVHAPKYOSuaFWKRZgni1HthxKej3OPaTBKH5pk
+	 8YUd0wk4ZzkS7QWeqmyuG29fHyvvuPzY9tJeHTlAoWNr/0N2aEkjQyhda0XRK1TQ6Dklu
+	 QQo107WzrqojXydWa55qV1p5B3NiIZZt3q4OcDqLHfsXKtpVqIQ7FyCAZtxuTE3OdQNS4
+	 RvCrrpFuuebj5e9BhMM1ttQY70Mr2Oh2zshBZw0aLSX8IfYsgP6Yo9WzFri6Cwpuxwc/i
+	 raoU9gMS++Xauga7RJF6xagvKymySJ2Ga4zd+VnNqrZ+TY+79q3butF3QAM42FbNaRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030446;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=/Ah8ZD5yVMT2FitRySW7TmU3Diab7hKDZC06ddZoC0c=;
-	b=TLkVDmM9RZq3lwxhEmg5XTF/5v1rAj8TZ6xGOh78lDJEcBg+IV54aGpyMw1iUhd6/WhQ
-	 jtsqNw9wmEKRUtwrBeEdxjLE+Uzt+lcGw8drbJM3C2NLqXroYQovyomkoYK2hPzmhgzUU
-	 sL3neH7oJROUIauCoGVYBfTJGv3bwZx6qouhYJRJgvmpQPPo4k/C1yhCqyp60PPC6716j
-	 xxDXwa1QpeSG4H9xNRikokOA31OgFub7GmJJNX4TxHoDUTAN483DtGCHqq9iHqcX/EKC+
-	 nFTa6SD5UQ51toTnFn29ErOw+ffkwLjxkpiqQWMFx24eMsBS4hVcadi1eseXC1v4TuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030555;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2C1a2LFuG3ihE+U80tRDEjZFowekDX+kYmH6jD2QerY=;
+	b=tv5tB8gLVC4/ecclUkVXG7Nu4pAMxjUSd3FPHkja8a4kFG3Gf9KnRB7vAWrV1meLpYzs
+	 UFjnJXPXckWX/YEXNlmqRimCaH5lV3rmhohOi4oVlLj50sQpdAzRJlRMc61cNm5l++Bnv
+	 Udw7FRr89DNo/NjPsredLXk+YJpBYgDpFOG1WMwbZgDpE1udRLwkbahwWGQYGOHMzCeaM
+	 p37A51dgJZ4smXuNvOlVmn8dJr/oLPG7FAKGrWH2sVSWDN4hNWxBZ6VUbHzZh7i57N0rY
+	 fnUeBsXy95uJIo5+wNaFN+cqAj4ep/YWP36PEBB6VkeZuVgeKvL0iXFSKSJxcml4Bxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eX4TOrc9;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BWGdQTTf;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l75KFAEp;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D81DF606A31A
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 12:54:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D81DF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FB9606A333
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 12:55:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4FB9606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eX4TOrc9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BWGdQTTf
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNCaQcf3452338
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 12:54:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/Ah8ZD5yVMT2FitRySW7TmU3Diab7hKDZC06ddZoC0c=; b=eX4TOrc9sZzpl4S0
-	Qv4SG0jtN7oC67uwIMbYw4pFcNu+jSO0UFhrWiruH6ZZa+9Q0laUFOLINWMyWMwk
-	QolkG5UzNYRpkrOP3ymV/1t6YyCUJbkNV+0Hj8sgGJpMeVtDkg2nQlUNd4w4irzl
-	bHf2Ic9R9kdSISd+LqfTBIwjtwzpA2Xi92bCon8myUTVGP551iluvZC1iGPJ0n1L
-	LsYdXU18UeriaZ2CMYIH6JDnfUI7c4Tqd7fWLWJ0f0xeaGeSjU5u0yanEkdhKQAf
-	kzaxH1H3T63ppxevIOqaOb4QWCqwBQtIrdA+qr9+vFEoQ26t8Q4XddvyAs1KwJ6O
-	ItVzFA==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr6c5swcr-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 12:54:05 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bba327a527so2576602a91.3
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 04:54:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l75KFAEp
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f71d900664so15621705ad.0
+        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 04:55:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798030444; x=1798635244; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/Ah8ZD5yVMT2FitRySW7TmU3Diab7hKDZC06ddZoC0c=;
-        b=BWGdQTTfIdMs3wmHkoRqmXE4FniAPlHjjq3JmVPk7Zk+ciPf2p1OsrW/wK2q/4nc42
-         +xKRlFO5mFp7YOFGmFWXNEXe92+qu8OEH/QcFmKcNVN1Nsufo5KvllyqAmkas9mhRieJ
-         ThzU2CwKolU942GRRIEzmtksJ7/YwpmBD+5M0CUjcEGX7/95y7GeMBqyLkYCHk2gmQns
-         APhZJD3r4xxC6+9D99ip+8gr8JFsqgLxBUeDFqQO8f8lfEz+74UWQqJChC+izSX7GwsY
-         nelDFbWqCgzAWSXnzOV7D7Q1o6jNHagS+knsNEOK1kFFZyuNvPrveqfovgv57J/ZuE/d
-         yusQ==
+        d=gmail.com; s=20260707; t=1798030554; x=1798635354; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2C1a2LFuG3ihE+U80tRDEjZFowekDX+kYmH6jD2QerY=;
+        b=l75KFAEp+etMUq6gZHiUmhhQUektzswPGXUdVHCqQQGfzUNYfz5thLD1Y4nmvbnmnd
+         5ZDBBFx6Ipk0QZDgw11p16qMX42mbhYGZ7QRsdHM0PaQYqxOGijZ6jQmKYWOMLwdudnC
+         6EjbbhR3trHSnDjGD/D/vC4EbGkHESMfp+9IPJy4oLYbhjrrUkkTKGOqh2X19vz02sdi
+         63BMRzscjsy/LvKoXMFdpT7I2KEMmJ2oxPoRkPBTrXsB2tl5iLY34wlwBlZ8eHRhdC/L
+         KyF5vfsuIWJm0v+Eq2OsOTI5kvMQoS00aD5eXz3+j2ONT4Ycx8M9ePs2X9Ke/kOhf/yw
+         HgGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798030444; x=1798635244;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798030554; x=1798635354;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/Ah8ZD5yVMT2FitRySW7TmU3Diab7hKDZC06ddZoC0c=;
-        b=G6q1rM6/soxkYMuorfLENWOpr970uItkVqQXdBxi2nRlHIDtt3wOv6+XEn17+d35Qx
-         +nMrWk396JIjQXze2GMkEz4NtpqaEcEYWvbPLwKfggptNYw9ABFRZYNjuYd+xEK2Tm90
-         NJPzCor9+ZSWC6mQpBi7OFIBEeR1adW3N8UeQ0WhMJte9+kTCtxFkseIRRo8ZITdt/E1
-         mOwCSJJ1yx5HtuAVkBhVHCtZchVRpV9b+Nuj/R5w4u/4wLbhfF/M6tV/9XlMZeIv1kAr
-         vRm3+VFjfTj6nNyjkrkUEYwoTdrzA7J2IDQPNZT2aZpI9+4TebnygT074MPD+CQXnge+
-         YLdQ==
-X-Forwarded-Encrypted: i=1; AL+hErE3juaZQMyfcrwLThCx+PtioKl7Vtle9oZJPwfYtXUXY1KB63rEo/LjWm8lde3u/rfzbTqDnyy5MzFG@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpcdgKDeNmePGi48Z+ATdqAyZFgE2rPj2mClu0cgfFq5W6Xu7C
-	fbDxjEDseitN5zkbqc96xMgT19ZwnE0kZgZucFKKTmv5OBUfJlJdnRMZXyjmFeC8bUsZyNm6VfS
-	aZE3Scjg07bLnSrNWrieJBDNow9o3IF/calS3YtEQlQ7eHpRnJKfRg9mHWUI9k3rY60I64mfL
-X-Gm-Gg: AZFdTZdRdWocnNOgMVhDf5ujOfMgD6YmygY+Voh+NAr5gsMwt0B+yyu4E4VlAhnR024
-	ZEdBAlbVjLAeJCkjTB747I2+QLAHj5dOsnus9NuSEhosbACbB5AZtnjoN7beiDwrDWOP29BtyiW
-	NnM3jKkJFCSGjON6FHYreZWn7OvDWMafMMp2zTTBElalIrPIoR4ah6CgRv/ipFzNkOLuWN5s0ai
-	xP1bzY/CCAJtnidXyon/LiDfOwzmGycsVvBJ5NinVqm3qhkNgAyVeaGiWRQPN60Q6xBp6qUcZMu
-	OIHMYim0xVIaCRUKJIQz9gcTVyQGPECoAUPQdE2y6V7SlgvZdJT0v+KBVBlWEjbKojweWoi/dL4
-	PXFxONUFIPuoVdse+oN7+66n/ucyLBh5hVRjhuGdM4+c9IuogbY4nw//z/vzkKHPce6DR1rrAfQ
-	cOldzSUM9EQYloKsaqsw==
-X-Received: by 2002:a17:90b:5748:b0:3b9:9380:7b81 with SMTP id 98e67ed59e1d1-3bbbb48d65bmr5016856a91.10.1798030444226;
-        Wed, 23 Dec 2026 04:54:04 -0800 (PST)
-X-Received: by 2002:a17:90b:5748:b0:3b9:9380:7b81 with SMTP id 98e67ed59e1d1-3bbbb48d65bmr5016835a91.10.1798030443694;
-        Wed, 23 Dec 2026 04:54:03 -0800 (PST)
-Received: from [10.219.2.40] ([202.46.23.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd248besm22100969a91.2.2026.12.23.04.54.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 04:54:03 -0800 (PST)
-Message-ID: <c33c329c-df6e-48e3-bc32-08224731c066@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 18:23:58 +0530
+        bh=2C1a2LFuG3ihE+U80tRDEjZFowekDX+kYmH6jD2QerY=;
+        b=QvSKLiCAIKKUkA+zGCo1u+B5gawC2LTbLMhoSYBFAhcin9IL2XvjNgp3hVDFaznguQ
+         3DBS2fX2JCZn5ywyzFQwZ2VsYflUQ2VIYchd+LTOwynAhDtwBETBLWqfjvQSPsTw0Lw/
+         0wM0PsOQMDWnzXORpjBjOhwPZgqgArw1dYMIKTZo5EcKRQu3uMIYeqexPhR+5v+Ejxuo
+         sUGF83KYLzuy1KvR9uLA480UvwpeF0MPonPohl+DvKdjJdA7YmA6HICCGCBLlU4TGH+K
+         CEfp4vITNPUmP4tW+t+KcxYWD9+SuLM2Z7/AIiAkpR/kHwF74fQ6f4oC/TtE7LIYgmZ9
+         /K6w==
+X-Forwarded-Encrypted: i=1; AL+hErEg+huw2rWwU1xYsbAtvrHfytq9qfDAdgGvhcXL8lZTREsOK1F5a++DgL/gBk1D37y8KDoGxpxQOJ5K@vger.kernel.org
+X-Gm-Message-State: AB4q+uElelJmMvcTShuoIlsYXo1GDOjDPJbTwJE4zUBJkBAC4KEhLTPB
+	w6aCi1SgcPFtTxCVv8IhOc7NfD9WwVWDIEB2VJ7gSsyxrOYlPmjvyK1WPvIQNA==
+X-Gm-Gg: AZFdTZdu3Jrb1j8zxB0IrSuhvTr720ksvyqZgqG9JiDMDrsssZyRyLVzQiSVb2TIEo2
+	1TVy4MEaO1gtr6mGuWsfC/7QvBJhUq8h2TIEkkp6ppOqfbdY8SoZp/EstZxITTVXLiPiEvsaVIz
+	9Qs56Uc2yejPXqriRdwDYTN6CHnnbtPEIvh2PKBHS9zkv69orO8l75qlFarqYZnpWVz/m5/H5nv
+	AT+diG0imLQrleiiAK+rr/rRSlD1o5mPCbmF97RW5Y5BlRex/un/wEraIORgk4U9uMo6bZyPUgO
+	JqlmvPipB58OxzSdDgEYkE2IXmlMg/Jq6Gk2hf6AaWRZV5p1zAPR8jmeaVcqdlvLoWpPIYRITFL
+	YEF8Kv7FgkA7RdnoxhxjgWvTRO9/yazXySEWfA9m2JyGc+x6JeivA00+GikVYbZkKFvAlILBLWE
+	Q0xZz5DxF1jJTnYUNkrPGERZ+bdBWdZFhzvb1xWj5aE8zi0MLebRrw+reh0+Kuei/JTBJC+NrUJ
+	71vBFZb06c48k918Yu56kkhqlUmTJixvRLhLt2GlC3/XblWTbPw4oyXBifLH+N8qn7qPVpm0HIA
+	7gXHMdXkFxZDX6e09EluLujKmq+ejzpm4B/FTgkkod8l230Yvk+9uEbwxCmhgwbGxPPTDKiy4F5
+	iW0sHzUJrguPsiJoP6xGkPg==
+X-Received: by 2002:a17:902:fc85:b0:2f5:34d5:54ee with SMTP id d9443c01a7336-2f772356d9amr45959095ad.36.1798030553821;
+        Wed, 23 Dec 2026 04:55:53 -0800 (PST)
+Received: from cosmo-ubuntu-2404.. (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f74abc8134sm62820715ad.35.2026.12.23.04.55.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 04:55:53 -0800 (PST)
+From: Cosmo Chou <chou.cosmo@gmail.com>
+To: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	joel@jms.id.au,
+	andrew@codeconstruct.com.au
+Cc: ryan_chen@aspeedtech.com,
+	billy_tsai@aspeedtech.com,
+	tan.siewert@9elements.com,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	cosmo.chou@quantatw.com,
+	Cosmo Chou <chou.cosmo@gmail.com>
+Subject: [PATCH] ARM: dts: aspeed: bletchley: enable PWM and TACH support
+Date: Wed, 23 Dec 2026 20:55:27 +0800
+Message-ID: <20261223125527.1800305-1-chou.cosmo@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,173 +106,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
-Subject: Re: [PATCH] arm64: dts: qcom: add TSC2004 touchscreen support to DLC
- panel
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261211-rtp_touch_enablement-v1-1-4359f3e4dace@oss.qualcomm.com>
- <c06ff9d8-436e-456d-834d-dc56c5b876f3@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <c06ff9d8-436e-456d-834d-dc56c5b876f3@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA0OSBTYWx0ZWRfX97z1tJGITe42
- trFyn8Ruln57Zh8mfOhn6BaZSfDhIf7bk0WuKK8ZmJEfygW2WWETSp3FpWQGW2FIP7PL0dpV5ms
- bByXobASaF8+m6yF8o2jC6vemUsahEAuJubC1t2R1/JuG30TIrT9bHs5ZXFNbtXa1embyN9rdI9
- sMgs08vNL8/l2vuwkgwddbX2sRdo4Xnfu8gZFz9u6hdaxuVob56Yi9mL5IaFv3p9/WfA6OWLxA3
- OeXgWTJ5udMS+RYztQpjGQTYipia3dgEcRFeZT1MrSY/q3C4OeC1FrZDbt2RYdInSRJSUTLz75l
- EaalkTRrS/HeHDdE3v8X8YECU65keRrJ+CzmbCl7XDIiMf8P8+TUUWP9yDprG0up3098UE5ae+W
- TBEF497gyOARQzDOi7JmzQrvq0r0RwKLjcreye22KTJrPkslwNGkEJCFIAVccMzXkmZ2mZb/qNW
- vobN1rFOnbG72KuCwRA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA0OSBTYWx0ZWRfX8wrroJmyXn5K
- Ry1+eFLAsj8/PlSZ6YSvuM7I8nLyWGS94iqIXThgPn5R7RtIyognKDrBjiMnmCYVq+3OaoP4az6
- ThA3jrshqatM1Tv4Xk9a/U6iAmyoEH0=
-X-Proofpoint-GUID: -0ZUxu0WFp67G_vhGwK2ChrUrEAPOtrN
-X-Authority-Analysis: v=2.4 cv=RbYFmFtv c=1 sm=1 tr=0 ts=6b2bc46d cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=r1yAk5_sCiAG5-hSgHEA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-ORIG-GUID: -0ZUxu0WFp67G_vhGwK2ChrUrEAPOtrN
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_04,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 clxscore=1011 adultscore=0 lowpriorityscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 bulkscore=0 suspectscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230049
+Content-Transfer-Encoding: 8bit
 
+Enable the PWM/TACH controller for the four dual-rotor fan modules and
+add the corresponding pwm-fan nodes (PWM0-PWM3 at 25 kHz). Each fan
+module is driven by one PWM output and reports its two rotors on a pair
+of tach channels (TACH0-TACH7).
 
-On 12/11/2026 5:07 PM, Konrad Dybcio wrote:
-> On 12/11/26 11:52 AM, Phani Sahasra Akkinepally via B4 Relay wrote:
->> From: Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
-> The subject doesn't match the expected style (what board are you
-> adding that touchscreen support to?)
-Thanks for pointing it out, I will address it in the next revision.
->
->> Add the TI TSC2004 resistive touch controller support on the DLC
->> panel overlay so touch comes up together with the display.
->> It sits on i2c4 at 0x48, with its interrupt and reset on the
->> TLMM and a fixed 3.3V regulator for its I/O supply.
->>
->> The touchscreen min/size limits and the Y inversion are taken from
->> calibration of the DLC panel's resistive touch surface.
->>
->> Signed-off-by: Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
->> ---
->> Add the TI TSC2004 resistive touch controller to the DLC panel overlay,
->> so the panel's touch surface is brought up together with its display.
->> The controller is on i2c4 at 0x48, with its interrupt and reset on the
->> TLMM and a dedicated fixed 3.3V regulator for its I/O supply.
->>
->> The touchscreen min/size limits and the Y inversion come from
->> calibration of the DLC panel's resistive touch surface; they are parsed
->> by the tsc200x driver at runtime via touchscreen_parse_properties().
-> This paragraph doesn't bring any value. For single patches you're not
-> expected to add a cover letter, since it ends up, as you see,
-> duplicating the commit message.
-I will remove the cover letter in the next revision.
->
->   
->> This overlay applies on top of the DLC0697 panel overlay, which is
->> listed as a prerequisite below.
-> The discussions on that series have stalled around 2 months ago and
-> they doesn't seem to have been restarted. What are we supposed to
-> do with this submission?
+PWM8 to PWM13 are not fan outputs; they provide the step clock to each
+of the six sleds' stepper motor drivers, so only their pins are muxed.
 
-This touchscreen patch depends on the DLC panel Device Tree overlay 
-series, which in turn depends on the DSI/HDMI (LT9611C) driver series 
-currently under review:
-https://lore.kernel.org/all/20261201-lt9611c-v7-v20-0-fbe0e5581b4f@oss.qualcomm.com/
-The dependency chain is therefore still pending the acceptance of the 
-driver series. Once the dependencies are resolved, we will submit the 
-next revision of this patch.
+Signed-off-by: Cosmo Chou <chou.cosmo@gmail.com>
+---
+ .../aspeed/aspeed-bmc-facebook-bletchley.dts  | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
 
->
->> Validated on sc7280.
-> ???????????????????????
-This has been validated on shikra device. i will make sure to rectify 
-this in the next revision.
->
->> ---
->>   .../boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso    | 40 ++++++++++++++++++++++
->>   1 file changed, 40 insertions(+)
->>
->> diff --git a/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso b/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso
->> index 2542abe59d34..c254af0f4e7e 100644
->> --- a/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso
->> +++ b/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso
->> @@ -7,6 +7,7 @@
->>   /plugin/;
->>   
->>   #include <dt-bindings/gpio/gpio.h>
->> +#include <dt-bindings/interrupt-controller/irq.h>
->>   
->>   &{/} {
->>   	model = "Qualcomm Technologies, Inc. Shikra IQS EVK DLC Panel";
->> @@ -16,6 +17,19 @@ backlight: backlight {
->>   		gpios = <&pm8150_gpios 1 GPIO_ACTIVE_HIGH>;
->>   		default-on;
->>   	};
->> +
->> +	touch_panel_extavdd: regulator-touch-panel-extavdd {
->> +		compatible = "regulator-fixed";
->> +		regulator-name = "touch_panel_extavdd";
->> +		regulator-min-microvolt = <3300000>;
->> +		regulator-max-microvolt = <3300000>;
->> +		regulator-enable-ramp-delay = <233>;
->> +		gpio = <&tlmm 63 GPIO_ACTIVE_HIGH>;
->> +		enable-active-high;
->> +		regulator-boot-on;
->> +		pinctrl-names = "default";
->> +		pinctrl-0 = <&touch_panel_extavdd_default>;
-> property-n
-> property-names
->
-> in this order, please
-Thanks for pointing it out, I will address it in the next revision.
->
->
->> +	};
->>   };
->>   
->>   &hdmi_bridge {
->> @@ -75,4 +89,30 @@ panel_te_pin: panel-te-pin-state {
->>   		drive-strength = <2>;
->>   		bias-pull-down;
->>   	};
->> +
->> +	touch_panel_extavdd_default: touch-panel-extavdd-default-state {
->> +		pins = "gpio63";
->> +		function = "gpio";
->> +		drive-strength = <8>;
->> +		bias-disable;
->> +		output-high;
-> Drop output-high, the regulator node takes care of that
-I'll address this in the next revision.
->
->> +	};
->> +};
->> +
->> +&i2c4 {
->> +	status = "okay";
->> +
->> +	touch: touchscreen@48 {
-> Drop unused label
->
-> Konrad
-
-Thanks for catching this. I'll remove the unused label in the next revision.
-
-Phani Sahasra
+diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts
+index aaf7450f57ed..a394fac10df6 100644
+--- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts
++++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts
+@@ -205,6 +205,26 @@ iio-hwmon {
+ 			      <&adc1 4>, <&adc1 5>, <&adc1 6>, <&adc1 7>;
+ 	};
+ 
++	pwm-fan0 {
++		compatible = "pwm-fan";
++		pwms = <&pwm_tach 0 40000 0>;	/* 25 kHz */
++	};
++
++	pwm-fan1 {
++		compatible = "pwm-fan";
++		pwms = <&pwm_tach 1 40000 0>;	/* 25 kHz */
++	};
++
++	pwm-fan2 {
++		compatible = "pwm-fan";
++		pwms = <&pwm_tach 2 40000 0>;	/* 25 kHz */
++	};
++
++	pwm-fan3 {
++		compatible = "pwm-fan";
++		pwms = <&pwm_tach 3 40000 0>;	/* 25 kHz */
++	};
++
+ 	sled1_gpio_leds {
+ 		compatible = "gpio-leds";
+ 
+@@ -1582,3 +1602,34 @@ &wdt1 {
+ 
+ 	status = "okay";
+ };
++
++&pwm_tach {
++	pinctrl-0 = <&pinctrl_pwm0_default &pinctrl_pwm1_default
++		     &pinctrl_pwm2_default &pinctrl_pwm3_default
++		     &pinctrl_pwm8g0_default &pinctrl_pwm9g0_default
++		     &pinctrl_pwm10g0_default &pinctrl_pwm11g0_default
++		     &pinctrl_pwm12g0_default &pinctrl_pwm13g0_default
++		     &pinctrl_tach0_default &pinctrl_tach1_default
++		     &pinctrl_tach2_default &pinctrl_tach3_default
++		     &pinctrl_tach4_default &pinctrl_tach5_default
++		     &pinctrl_tach6_default &pinctrl_tach7_default>;
++	pinctrl-names = "default";
++
++	status = "okay";
++
++	fan-0 {
++		tach-ch = /bits/ 8 <0x00 0x01>;
++	};
++
++	fan-1 {
++		tach-ch = /bits/ 8 <0x02 0x03>;
++	};
++
++	fan-2 {
++		tach-ch = /bits/ 8 <0x04 0x05>;
++	};
++
++	fan-3 {
++		tach-ch = /bits/ 8 <0x06 0x07>;
++	};
++};
+-- 
+2.43.0
 
