@@ -1,78 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797993059;
-	b=yax0eC0aOealGM5K7BxSTQdzHRuSBmlchIb2hVYkl7wDLus6yMff6FIJUUrtXEHzf9b3
-	 Gv+nArfcqnHX2erPjIbJCMxsdMRMVE6o4STK64Ppxhr42vd8/dBZhlxqkz8+G6jsXfDxP
-	 5NxFHZYLV2M6uSGLUfdhVlhrWiwvZR8UK4qi5jAWqWABLznv6Kwndb6KDYH0Z0B4fJdx6
-	 /ZzioBBKY5PZPArdhDb5sNJ/lXD/VmZS3H1xQNl/VsvVI1DtHIH2z+pNtqBQSN67g2pcO
-	 t8JlMN4o0CrPB90Vee4X7iPNjPDTMlV++1b2bpOlSiAe+c7krxk3GwiH5EYCh7yWOMA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993059;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3Qyj8nWWnIAD9PesojZLupHN3GGh8J5T7zpIjtK6eIw=;
-	b=U2g2y78zZVrNpAj77sy8QotPW1Zy8oH6ysm0jIWF3RtJGalX1UOG+Zb+MiB/EfEhH+kH
-	 gfhXSK5ZNn5mrxyPwLeuVn0rNUI82RPIb0cV4eK+8PpVX6uyCDoKPx+yMEqDqn6sSOzQc
-	 Fk+vH5/2uLIZtDb8Wf0JcG2Z0IjNygKIJ7U3SvmiE+mMOOhLcgIdYYpgmrQjcg4u8n4Wn
-	 duBxg4G/AkPZfvZ+YkpGMXIvq3fBwrov0Q8Izhlk9uarRoSMiB/1nsdEPPsPYKJMMuzUz
-	 xSmPZEvxq0JDodamnT5tsLgzCZlh5Wyos4GIk5tn8kk8m++5ENU6acMxtWjn+7MzFQA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=alWCIJv8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.252
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797993096;
+	b=OTYRmE0KPKjo6ZF3pL2lVcWfPXANoT5ofncP5iS6+CMV7FL36SXKyEYJbCR2huByVZ8D
+	 6Xo7QcjxJIMP+pNw2PoFFTGgUacLFdIbd2J4j/DXge97lBQlGvZ7x/FR9/J9+GOfynf5k
+	 j9iSOQs4NCW5GAdzrF2ZsVafonb1QXeGzdZFzAWB1IG5v5hZuPqfQTzbW1wLJTWeXenSa
+	 8RG8+j2Nm1aBfre848H575BfnY15cDPZDDmPAafTiPVOJK+wrBx3kxxk9lPDiycyzLAjh
+	 h1DWxAED7NzJqUByYXMc8AIsFPM6QXAhwwSEc2UX9Q58hiJDRZK56GCoH4B52XZdLJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993096;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bPrEu6nEToaIkOxb1jTJA4CF9DIdyPrToUVcauQr4+Q=;
+	b=NXc4RXPGeAkLBW2mnHRK0GMSu9BEPVbD7xM/zdhFTLAwYAfvOpTrFbECx5nVNJIIGH2j
+	 L+c7MGL23JmKbQ0Bvwnjn48N3LrKsb3w7wGIDP9E6Dw+ixYRT6NSNso0P+y9B4pGClpyh
+	 qYmw3ZwymSCeAd/6TIHlTsNkSH4OQD+8hQvPZ9P8sCYJYn9wzrJ4uoOVW18dTo5AapYXe
+	 jKsIqkdBrn8rjncpcPEzJFS2xHnQowOAYx6B0NXSgfO60ULGycFUjhUUA7BvZz/vXDfTZ
+	 EaeXD9fQOlgi9jDHOo5x5FZwax+cnd2bYAb3mghYi+iSWfRoQEgUSKzn1wl5Ef2VPmA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="Am5I/ULZ";
+	arc=none smtp.remote-ip=162.62.57.252
+Received: from out162-62-57-252.mail.qq.com (out162-62-57-252.mail.qq.com [162.62.57.252])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF472606A31A;
-	Wed, 23 Dec 2026 02:30:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F373F606A31A;
+	Wed, 23 Dec 2026 02:31:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F373F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=alWCIJv8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797993058;
-	b=JAQNwNQYCikd3YE7g2hWF86TcLNIdZgyBo5SmoYm4TjJfA5yep5f0HcQUJOApOs2Cs4j
-	 /5KMmVlLm9IEnr/cTWRKw+NEFGctZZLljuS+xz6TKKi7xP7Nv9LIv47njF73cKYRB6shk
-	 6geEQiwr7ZefDB8ATaV/YVz7Mugxj+PSu6cFbOUiF+/bIn86+8Zs7rx66zmm+jdbdv82a
-	 qwePqpsKPVzr9FVaage8mIC9WhtwB+O3ebi4eTVTPTrnyT0FX/yljBPV4Ou8BDQ/lnBr0
-	 HWrmTX/Co2RQxoyFeZWoGcotyoZbqCd1KMGJlrgwIIGECyau1FucTV7LOzSZcCkS2JA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797993058;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3Qyj8nWWnIAD9PesojZLupHN3GGh8J5T7zpIjtK6eIw=;
-	b=qaVLaqH6TFgN6k0niTlwHiFCWkXzdm/WqUwlBGijY97X/pAlD6zEFKuGplNTqmHcOGmc
-	 th4c717aRm18lYCi2Ais/a2KzOj7+1fySBMqKG25fWhoWVTksKf7WrO9LGBy4QB5nxGpZ
-	 17JEztbuydtexHofVjq0VzByBdl8qOjlj7Q0cHm7wt/dIBBhupu49+lOF1gasBivUe1a5
-	 61ODVtIeTku6MJHK1bJ0A0b52vCezzVuQSetOxYZtJ9jeTy3qFVp+TbljIWjBdKchPZB7
-	 7wzP+2ByDvG6d5koLBUVU5juEr2TbLkUAYQXvEM8oCyDU+v/dl2ksSJGSB7n4QG58Qw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D69081F000DA;
-	Wed, 23 Dec 2026 02:30:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797993058;
-	bh=3Qyj8nWWnIAD9PesojZLupHN3GGh8J5T7zpIjtK6eIw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=alWCIJv8oMZuj3+JI2IzlUwTl73RIbG6MiWRT4+s1gkRLB94FBd3XSLztaBXfwB5s
-	 66+2Io6J9HC4rvrhI5WpEpI+9eCcvykjjKNhTg0AXrYw+SvniV7DR8OHz7xYLQhIgl
-	 CQiNJLA6ULodx66xsmrHm4AQ2dhEEoy353FKM9xgr71VEhnWaPy6l0aV1NuPC7dXTg
-	 XT7ySboM+gKuB8KPDOVwB+MdBUW3uTIN3bZXz6vjK+r1WhMgm/SupDNgrGqyYBL8Li
-	 KD2jDfLLjc3bg/nmiWuDFY5gOizYtkiww/Xul8V9b0LlnCiBZRwAdx4e3xsKOq9SEd
-	 ROaDZ0mXTLYPA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6B61C56D40;
-	Wed, 23 Dec 2026 02:30:57 +0000 (UTC)
-From: Albert Wong via B4 Relay <devnull+nanami.yosoro.hk@kernel.org>
-Date: Wed, 23 Dec 2026 18:28:15 +0800
-Subject: [PATCH v4 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Am5I/ULZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797993090; bh=bPrEu6nEToaIkOxb1jTJA4CF9DIdyPrToUVcauQr4+Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Am5I/ULZH6B3rXBtMYEr0CKFBrbOvDeNocMT/D2wfT7D1Dc5Q8RgPG1qDljL1RlsX
+	 3uko7bnYq/G6FAn8sDKhLheeEr/PR9+E/xgoET7q0RjoO8TzVMWGX/UPum1VHaWnKC
+	 7rye0hf92/kSVAavuSt5dzFckmv11WSslOo2JmAs=
+Received: from DESKTOP-LIN ([240e:3ba:30cf:4f60:600b:bb6a:ad05:c327])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 7D98BAF9; Wed, 23 Dec 2026 10:31:25 +0800
+X-QQ-mid: xmsmtpt1797993085t6js7wfjp
+Message-ID: <tencent_E4488F0C7DAA37600CCF721D4B97E7B37607@qq.com>
+X-QQ-XMAILINFO: NsrBAUq/C3WwJf/X00H0maYSoRBhwn5ifTIiT81OXhg9ovF5sfpwcH3UrMzdlV
+	 mdVhHrliVdYKcVs+4awUjZXM5a9GauK0wR+brGAvdm8RgrpahIqHpHpsuqcPxppmvxdtSRJ1LNDr
+	 Mp13JLHd+5IVMLSh1KkwV388FDAqNB713f7l+wYKlNBflNVoFfZ/VblfvQs/OEQQb6FG68hBd2IK
+	 ycTRKmIHKnZHZZmFRTy8GD+HnkQEUfiH9+axUkrZPUWsZ29jA5gMiC/wL2tBBFS327zmzm8dOvb3
+	 AFFmDKx+zoRF+wLvo1do2vBuVs0LLwtiykStktXvcc2nkdltcokCrUBfmSu8kt6oyTlzuRuc9Vkh
+	 VeQHbBYeDk189heaH63NvaloaR0Gb0wNLmmTNnQYxxN+/ad+pNdsmYnZQYhZSIDX3nZHuiMeFKqh
+	 uqy6gcJ5B2FKVQc+cmLqXbruV3uVu8KPVfjsbk86aP6VHU9evqrxIK6PdneE1hHhAC8TnFGS5vea
+	 0a24+ba3xJrHbu8S9UpVGojc0maikihXb+MuNOq2eqqMaIGptgpKH6EniokIZcpJKOCC+m9sxVMJ
+	 aLvbuG03IyiDhJr0dZNFIdyXX6seJtR/Uoq3h8mBYEx+hwZwj/ZK46K/GOZChaBNhLaeS36a/Vwc
+	 1VjE2JdoUqpMjBvXVgME6Rz7KrEKzi5BZwa4Q0p2KYfOzRf0knRjkRZ85BOMenrSUPLeZ3e9Qcg1
+	 hALt3TzIv6zRWs09YOFV+hU2MwxZNofT79zUZUAsV5lZF2OWZZh8HJeDS9wKjWe/4IiYlb8V4EIk
+	 1vsrYXdY9f0sn28utBhF/Y01X8OMbAK109/tsaYrC4//mksmk4dtmqlPC6Bm690E9U9aNpM4GDTH
+	 4sv4xS/rVsnoWRFmjfmsXKd4LfmrdWEwnmiyTPBV9D6lir4gVVViWHkwafvAxoFrxX72F9V9Rjav
+	 5A0uwcp0pfy0mbCopaEdDx+K9gBWn0B1DOMiN686oq20mPXb6o4KaierKyTTv0YNlLGCKZxu0XdQ
+	 kSszG1OxIZ4S6FO0clAh1v3bx53B3DoXqY8MVbnFcsOi7Fchbz7rgfdGp5I84QOU11gDE0wyxekZ
+	 TfP4fOfm8vRJvUZYJVSkYHOuEm2GcT2lhdiRpXJ5m0+2vypaun1Af2tT+TrNG0ZvSo5MEpYhwtMJ
+	 SwYBf5b4FJ7woXPYwmc/dvELkj
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Zhentao Lin <173039613@qq.com>
+To: neil.armstrong@linaro.org,
+	jesszhan0024@gmail.com,
+	linusw@kernel.org,
+	brgl@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch
+Cc: dmitry.baryshkov@oss.qualcomm.com,
+	895761900@qq.com,
+	dave.stevenson@raspberrypi.com,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	173039613@qq.com
+Subject: [PATCH 1/6] dt-bindings: Add freenove vendor prefix
+Date: Wed, 23 Dec 2026 10:31:00 +0800
+X-OQ-MSGID: <20261223023105.694-1-173039613@qq.com>
+X-Mailer: git-send-email 2.56.1.windows.1
+In-Reply-To: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
+References: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,139 +98,31 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-qmi8658-v2-v4-1-906a33f141f3@yosoro.hk>
-References: <20261223-qmi8658-v2-v4-0-906a33f141f3@yosoro.hk>
-In-Reply-To: <20261223-qmi8658-v2-v4-0-906a33f141f3@yosoro.hk>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Siratul Islam <siratul.islam@linux.dev>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Albert Wong <nanami@yosoro.hk>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798021697; l=2816;
- i=nanami@yosoro.hk; h=from:subject:message-id;
- bh=/MEPpJ2q+0/98efyc29H/tYkIWbUb6bqdtNvYHNQlbc=;
- b=5zbCamE7mE7QFDxhTR0MV2qQ/dmG68tDNktYnPdJTnxFESHq3dYzSyAHV4tjB0k0bx9QjFGqY
- +4TvcNbhGfvCHZxr6T6qKUFO8/Tda7dQhzsK1vfmoAGEL/b074NWsYU
-X-Developer-Key: i=nanami@yosoro.hk; a=ed25519;
- pk=547Q2jsqEWm9bjQGtAn/OBVUeMr6sXvlFoaDP8VMPnc=
-X-Endpoint-Received: by B4 Relay for nanami@yosoro.hk/default with
- auth_id=1742
-X-Original-From: Albert Wong <nanami@yosoro.hk>
-Reply-To: nanami@yosoro.hk
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Albert Wong <nanami@yosoro.hk>
+From: SuhaylZhao <895761900@qq.com>
 
-Add DT binding documentation for the QST QMI8658C 6-axis IMU over I2C.
+Add the Freenove vendor prefix used by the FNK0118C DSI panel bindings.
 
-Signed-off-by: Albert Wong <nanami@yosoro.hk>
+Signed-off-by: SuhaylZhao <895761900@qq.com>
+Signed-off-by: Zhentao Lin <173039613@qq.com>
 ---
- .../bindings/iio/imu/qstcorp,qmi8658c.yaml         | 71 ++++++++++++++++++++++
- MAINTAINERS                                        |  5 ++
- 2 files changed, 76 insertions(+)
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml b/Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml
-new file mode 100644
-index 000000000..abbd62510
---- /dev/null
-+++ b/Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml
-@@ -0,0 +1,71 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/iio/imu/qstcorp,qmi8658c.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: QST QMI8658C 6-Axis Inertial Measurement Unit
-+
-+maintainers:
-+  - Albert Wong <nanami@yosoro.hk>
-+
-+description:
-+  QST QMI8658C is a 6-axis inertial measurement unit integrating a 3-axis
-+  accelerometer, a 3-axis gyroscope, and an internal temperature sensor,
-+  connected via an I2C bus.
-+  https://www.qstcorp.com/upload/pdf/202210/13-52-27%20QMI8658C%20Datasheet%20Rev%20A%20%281%29.pdf
-+
-+properties:
-+  compatible:
-+    const: qstcorp,qmi8658c
-+
-+  reg:
-+    maxItems: 1
-+
-+  vdd-supply: true
-+  vddio-supply: true
-+
-+  interrupts:
-+    minItems: 1
-+    maxItems: 2
-+
-+  interrupt-names:
-+    minItems: 1
-+    maxItems: 2
-+    items:
-+      enum:
-+        - int1
-+        - int2
-+
-+  mount-matrix: true
-+
-+required:
-+  - compatible
-+  - reg
-+  - vdd-supply
-+  - vddio-supply
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        imu@6a {
-+            compatible = "qstcorp,qmi8658c";
-+            reg = <0x6a>;
-+            vdd-supply = <&vdd_3v3>;
-+            vddio-supply = <&vddio_1v8>;
-+            interrupt-parent = <&gpio0>;
-+            interrupts = <4 IRQ_TYPE_EDGE_RISING>;
-+            interrupt-names = "int1";
-+            mount-matrix = "1", "0", "0",
-+                           "0", "1", "0",
-+                           "0", "0", "1";
-+        };
-+    };
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ee1adff49..5a6b17bb7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23143,6 +23143,11 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/iio/magnetometer/qstcorp,qmc6308.yaml
- F:	drivers/iio/magnetometer/qmc6308.c
- 
-+QST QMI8658C 6-AXIS IMU DRIVER
-+M:	Albert Wong <nanami@yosoro.hk>
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml
-+
- QT1010 MEDIA DRIVER
- L:	linux-media@vger.kernel.org
- S:	Orphan
-
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index a7d2f773d..2f0c86129 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -636,6 +636,8 @@ patternProperties:
+     description: Freecom Gmbh
+   "^freemobile,.*":
+     description: Free Mobile
++  "^freenove,.*":
++    description: Freenove
+   "^frida,.*":
+     description: Shenzhen Frida LCD Co., Ltd.
+   "^friendlyarm,.*":
 -- 
-2.56.1
-
+2.56.1.windows.1
 
