@@ -1,86 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797998953;
-	b=28VdV5y4pWDN5oSFuygSAN3KNpnSfeUrXis/K/yL9O1UFjR9C4/29XOG4KYV1SXm38pL
-	 4HTYovrV+i73gKKzApeeBl/OcZ0SgpT8G4d66L8/ZCNQUGVpn5X2n0eJGkUpyC/Ecn/ZD
-	 bur5BEvduu0TLwtKqUovc3kHVP2qrI2OPQHomekGdl0wCpq+RstQSeEQuJ23otsO15NYa
-	 9NMe+BzP4ZopPZhxyESMWqDd77VCeXdaSDFwSc8BoSWDF71A4k8YhR/1TRm5yW5JQImkG
-	 ySLOFUodL2srq5Fe8huVzniyp3gpmV7FRny81zTJtp4NkH2yWocX8PJbL+b9kV++FIw==
+	t=1797999057;
+	b=NFORU/mC66+mX3SzsqM6budWsO1irjpHAc4wwxJbQnIzhJWjwJ2xPLw5BOn4YEJ6Vlb9
+	 ntQyhy88xmCO+Tv7tRBIrJygAZ+4AR1s3H6owLRn7zKL/R/ZCr4oQoHA2Rx6eH/E7GJ0t
+	 fh4EYdXRf+3Ril4dMAuNvt/FJOD9zbPqkl3iGTqzXzq8UwYZbxybMc1W/kRMUWTWV5SjD
+	 +F3JsqXEO8+PvL0IL58LerIZJdEJ+5BED4WoTWreriNDPDV3sRNadfaAfPdQsHd2RkPkV
+	 xD8hzgFL9B9EMvjEZPOVdHN97Lrf65oNZ8VG69EAfI2BePhANorh/L0D2Sm7Z2pO1cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797998953;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=/9AVGpnFrdLgyy4SCgmnYsBz0dYHnTbToO2KCbSkMM0=;
-	b=mcKbJkebdcyPvluWqR53c6tI8sNfFRusjOc5azCm7Qp28UTqz984j0LgRQE2rlsdNaSk
-	 du0zEoagseXJjoV+U9Qz+D3bW/pKfT6YOuGIaVK/+ilyL9Jxakg+nhDTZDBS0M+Qx/CjS
-	 JIXZR1OGkmTadYdssEVADMja+MrbW79vusPRzKmr/6w2L2KqT5nkJFWmawsSQjjtorwPd
-	 Le7CRk0xbyj9fuPBytLyuRwzSze7TE1oi85uUouAkbXM1uKOTOAznkoLWD4EvjkVT7dUC
-	 QyYS+VVivAAXMkATWnvezISSGf9j2uEBIo4HNCzseHumcT3zRNumPAVY0UMdJJ1NtpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999057;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HuDQLdRw7Y87wYqh7n6XpQ/udLcTXf8e/oXAKOMRDDY=;
+	b=1UET7Z1lkezmJFeKXRBh040aEuTTuPJzWIY+RS2NhvvUtk4MlKOujX2ondp0uNJt/yay
+	 bO9WOOXQoEYqqGLsGbgt6/WbWVdpPVnZ4f/4TNB/LnYfL+kO1AgFE3OsIP9/nznlEnFHE
+	 maw7WRWPh9rGIl46079+hwsHMcsSEVBPaKL5/6A0Q0kLLM0GIw6rm3AwiwNaporfISqXo
+	 i4mybUF8Eghv9ZK26P4zAxhazqk6r0vZfeAs31bHm0+FicyFp4UgaOl/JGj5EOcq+nU8V
+	 o99Bmqnw6bzUX+vjKM7N00epLbc2PqUwLnr/BDpkpSeboBm653K4ANEXJZMNKrhKE5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=Ze6G7OhH;
-	arc=none smtp.remote-ip=209.85.210.50
-Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqUfVT0I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0622E606A333
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 04:09:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0622E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5CF606A31A;
+	Wed, 23 Dec 2026 04:10:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=Ze6G7OhH
-Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-866530caba5so955857a34.1
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 20:09:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797998951; x=1798603751; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/9AVGpnFrdLgyy4SCgmnYsBz0dYHnTbToO2KCbSkMM0=;
-        b=Ze6G7OhH7+UjorfNIwtyBisk1i3E6TTse3sDswzofkED+ZOihBUv2SN2WTkegO4vht
-         uWZHgtIuxqiZEdF1QkUT5YiUAd6M6z0io6b15YpUzTcmzqsFfmVfM7gYksSO24R/6M/x
-         FbZLxKRoL4ept4KQOH49n6q7AXnf3t7BCoW6lrKg72SaCuDn2tHvqg0f4Ic9STRuiaQP
-         GXkLZ6LukzbuPKgxZ7ZAhSR/X6tCaJSwj2ZUR1LUnkMx4mXUwett+o0fc635hj5/SoF6
-         CXfZ+U6Ah0ilfP+m18co3xyea4BK/AUDN0DRHqeN0BMS+Kx8yiIxGCU0PtpObipfTmT+
-         JSLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797998951; x=1798603751;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/9AVGpnFrdLgyy4SCgmnYsBz0dYHnTbToO2KCbSkMM0=;
-        b=pKL4fehcI6h89V9wBmq5/MCYhMDgDbFl/28j3UAwfPkheuvs2g1wehqhK6c4Mwa7PF
-         v8sXca6ycC5KpD8l0AjveVY6SS0JjFFKBCNjiwbtI4Srncv9WIC6K2kWWLFQrdIzf8vF
-         wCxeF9SZUl1SjXq8BpFRnMQ51MXAYZvW+EnoTt9+evDisu6QZVP7A/8uQS2H3f/Wmggk
-         1RzVxGwvuC2BzxEge2pBw9R3RQMENeJ6gC5dlcCP7VrY92jxTiQvlefDxntoMekYV0v/
-         RZFYmC4O/zf1COQBui1JFVCbZjVgR9sk3FdQ6/gzHv5XfF2LokVnfrdN+SPDAVDJRAID
-         Zv9A==
-X-Gm-Message-State: AB4q+uHIZ4TBd2iRIDyeuE8ZV+XsXNo8y3yxAcG9uO9QGyjecHK9RjD2
-	5+QcaoJa3TgaIGkoKe1Y33UK8OZirNrJihvykxj30mZjTRKLZ9QEQ4DZH44uEBwkbkE=
-X-Gm-Gg: AZFdTZcNcAuNmXCY6CGzazhanQiKh+5oDas5EGP8HzYzsz0Kf/WkeVClqBMok4IS0ko
-	nG22IGbeNvHvnXD8HtwECBLgfob9JN9JjRrAdpfgfALrsQvI9O73hco04ZDcM/8Dyh+zkC1KxF4
-	UHhIJEI920fglRPBdkjfEObksRe5XxAZJaAMkFzVmnl08eDvL6YEmgl/YBpkiHR3sOgGKSQSZqw
-	NApT3jzUzfIE5anJFv+/ZnAEC4Gwtg5jbgbkI4xZZcJNbOlUa1FADpWb1KJufWs6S/pClLI9PGa
-	IcT0fQHKOcrg+yOzCYysPGV2b4bLmqJWncf9ZOeqef9y3vZIpaGdkW0x9gBJBIaOZAW0Hd3+9mg
-	9BEWyrIhoKIQPFgX0NvFfkLmDuhclrSuPBOVkRqWkcRYSXFXMHdufnj281p/vHtut0DVJtJ59zm
-	hCl5DzVYI+xOjM5okQnRSVCIRa2FBgfiiTXpGWRxT+4Sx97j7V1NR0GxkXHL8WhNr6UIliana0G
-	kICYQOaDY9w1pKzKJA7IiACR09CaZHKGMw2pWZibLPmzYNSrGRhkZ6+Kstq9fAvfHoB6k0bqsnn
-	2RZBXd5oRoTWmItP0lIVf6rlFTKebSh3MewNcGQxqx4M6Lhd3OCKbQ==
-X-Received: by 2002:a05:6820:5585:b0:71a:fa12:497d with SMTP id 006d021491bc7-73ac8df12b9mr2612930eaf.80.1797998951520;
-        Tue, 22 Dec 2026 20:09:11 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512097ae65asm11372148fac.6.2026.12.22.20.09.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 20:09:11 -0800 (PST)
-Message-ID: <b10cd4f5-f9a3-4c71-b59d-4285d0003252@riscstar.com>
-Date: Tue, 22 Dec 2026 22:09:10 -0600
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqUfVT0I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A510F1F000D9;
+	Wed, 23 Dec 2026 04:10:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797999057;
+	bh=HuDQLdRw7Y87wYqh7n6XpQ/udLcTXf8e/oXAKOMRDDY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=RqUfVT0ImOTzWQBSCl4jx8C9j428LwWShxtM0w0QtC4Bin/ADe+T1fFiZ3YEo2p03
+	 /cudaPjh+NzOQyWib1r8LlUI1K7YD2AWf+LpIfrG5Nyd4Kyf82sPZYHFu7sTSC35QB
+	 7yI1NUFoQdcMIZu8jFwYgEgt55y7hHHDTHcTmTqj0vgkNVennDLAXSJoSk/x+mWzWF
+	 wwbWkJWrxNNUu0ws9KziXKRdzRZmzfN8/qEbhUKkKzLUdoJvmyMMUuSIl5iVi+KCGY
+	 yt0RM1ATAbZQRZ5UGIQp5LG8x61fMLYxAYcS8QbXyyHJ0MKSm7TNamCyJ8Rtfrxing
+	 B2HY2Z2U52Wlg==
+Subject:
+ Re: [PATCH net-next v19 04/13] dpll: add basic SiTime SiT9531x support
+From: netdev-bot+sashiko@kernel.org
+To: arouhi@sitime.com
+Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
+ arkadiusz.kubalewski@intel.com, kuba@kernel.org, pabeni@redhat.com,
+ davem@davemloft.net, edumazet@kernel.org, horms@kernel.org,
+ willemb@google.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ donald.hunter@gmail.com, lgirdwood@gmail.com, broonie@kernel.org,
+ prabhakar.mahadev-lad.rj@bp.renesas.com, cjubran@nvidia.com,
+ Oleg.Zadorozhnyi@devoxsoftware.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 04:10:55 +0000
+Message-ID: <179799905525.179043.15849161379027432968@kernel.org>
+In-Reply-To: <20261218225925.63198-5-arouhi@sitime.com>
+References: <20261218225925.63198-5-arouhi@sitime.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,156 +70,129 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 2/2] net: phy: qcom: qca808x: Add regulator
- management
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261217001248.2558159-1-elder@riscstar.com>
- <20261217001248.2558159-3-elder@riscstar.com>
- <sashiko-outbox-276467@kernel.org>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <sashiko-outbox-276467@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 12/17/26 6:13 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] net: phy: qca808x: power rails enabled after reset deassert
->    without reset pulse
-> - [High] net: phy: qca808x: misuse of mdio.reset_assert_delay for
->    power-on settling
-> - [Low] net: phy: qca808x: unconditional fsleep() in qca808x_power_on()
->    if !REGULATOR
-> --
-> 
-> commit 945537feeab7add9d38ac402f715f09e816c410e
-> Author: Daniel Thompson <daniel@riscstar.com>
-> 
-> net: phy: qcom: qca808x: Add regulator management
-> 
-> This commit adds optional regulator enablement to qca808x_probe() so
-> board-controlled power rails for QCA808x PHYs are turned on during probe.
-> 
->> diff --git a/drivers/net/phy/qcom/qca808x.c b/drivers/net/phy/qcom/qca808x.c
->> index 59084c03e7a95..ec05b77b99542 100644
->> --- a/drivers/net/phy/qcom/qca808x.c
->> +++ b/drivers/net/phy/qcom/qca808x.c
-> 
-> [ ... ]
-> 
->> @@ -181,15 +182,43 @@ static void qca808x_fill_possible_interfaces(struct phy_device *phydev)
->>   		__set_bit(PHY_INTERFACE_MODE_2500BASEX, possible);
->>   }
->>   
->> +static int qca808x_power_on(struct phy_device *phydev)
->> +{
->> +	static const char * const regulator_names[] = {
->> +		"avdd18", "vdd", "vdd18", "vdd125"
->> +	};
->> +	struct device *dev = &phydev->mdio.dev;
->> +	u32 count = 0;
->> +	int ret;
->> +
->> +	for (u32 i = 0; i < ARRAY_SIZE(regulator_names); i++) {
->> +		ret = devm_regulator_get_enable_optional(dev, regulator_names[i]);
->> +		if (!ret)
->> +			count++;
->> +		else if (ret != -ENODEV)
->> +			return ret;
->> +	}
-> 
-> [Severity: Low]
-> Will count always reach 4 when CONFIG_REGULATOR is disabled?
-> 
-> QCA808X_PHY does not depend on CONFIG_REGULATOR, and the stub for
-> devm_regulator_get_enable_optional() returns 0 instead of -ENODEV.  That
-> defeats the if (count) guard and runs the delay on every probe even when no
-> regulators are present.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Because there is a stub, there is not strictly a need to
-make QCA808X_PHY depend on REGULATOR.
+Low priority / nit picks for your consideration:
 
-I would argue that a 23 millisecond delay isn't a big
-deal, but in that case there's no point in making it
-be conditional at all.
+- [Low] Comments in drivers/dpll/sit9531x/core.c say the part can be
+  bound by name through new_device.
+- [Low] The kernel-doc of struct sit9531x_dev in
+  drivers/dpll/sit9531x/core.h:45 describes @dev as "parent device".
+- [Low] In Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml
+  (added by the series patch "dt-bindings: dpll: add SiTime SiT95316…
 
-So instead, I'll insert this at the top of the function:
+--
 
-         if (!IS_ENABLED(CONFIG_REGULATOR))
-                 return 0;
+dpll: add basic SiTime SiT9531x support
 
-> 
->> +
->> +	if (count)
->> +		fsleep(phydev->mdio.reset_assert_delay);
-> 
-> [Severity: High]
-> As reported by Lorenzo Bianconi on v2 [1], is phydev->mdio.reset_assert_delay
-> the right delay to use for post-power-on settling?
-> 
-> reset_assert_delay is an internal mdio_device field holding the optional
-> reset-assert-us pulse duration (0 when omitted, as in the qca,qca808x.yaml
-> binding example, or 11 ms on in-tree QCA8081 DTs compared to 70 ms for
-> reset-deassert-us).
+This adds the I2C probe for the SiTime SiT9531x family (SiT95316 and
+SiT95317). Registers are accessed through page selection over an uncached
+256-byte regmap window. Probe gets the reset line, XO clock and supplies
+before it enables any of them, releases reset without a pulse, waits
+TSTART and checks the variant ID against the named part.
 
-I previously responded to Ayaan, who also mentioned this:
-  
-https://lore.kernel.org/all/56330ef2-be6c-4aa9-aa54-81378dde10db@riscstar.com/
+> diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
+> new file mode 100644
+> index 0000000000000..5d19d9746ac46
+> --- /dev/null
+> +++ b/drivers/dpll/sit9531x/core.c
+> @@ -0,0 +1,397 @@
 
-I'll be implementing it this way:
+[ ... ]
 
-#define QCA808X_PHY_POWER_ON_DELAY	23000	/* usec */
+> +static int sit9531x_dev_probe(struct sit9531x_dev *sitdev)
+> +{
 
-	if (count)
-		fsleep(QCA808X_PHY_POWER_ON_DELAY);
+[ ... ]
 
-> Right after qca808x_probe() returns, phy_probe() issues MDIO reads in
-> phy_disable_interrupts() and qca808x_get_features() -> qca808x_is_1g_only().
-> If the PHY is not yet ready, an MDIO error or 0xffff read makes
-> qca808x_is_1g_only() return true and silently downgrades a 2.5G PHY to 1G.
+> +	sitdev->xtal_freq = clk_get_rate(xtal_clk);
+> +	if (!sitdev->xtal_freq) {
+> +		u32 freq;
+> +
+> +		if (!device_property_read_u32(sitdev->dev, "clock-frequency",
+> +					      &freq))
+> +			sitdev->xtal_freq = freq;
 
-Yes, forcing a fixed delay derived from the PHY datasheet should
-avoid this.
+[Severity: Low]
+Should the binding restrict clock-frequency to a 32-bit value so it matches
+this read?
 
->> +
->> +	return 0;
->> +}
-> 
-> [Severity: High]
-> Should qca808x_power_on() pulse the hardware reset after enabling the
-> regulators?
+The binding sitime,sit95316.yaml comes from an earlier patch in this
+series, "dt-bindings: dpll: add SiTime SiT95316 clock generator". In it,
+clock-frequency has only a description and no $ref to uint32. Its type
+then comes from the generic dt-schema definition. As far as I can tell,
+that definition also allows a 64-bit (two-cell) encoding. I couldn't check
+the definition in-tree, so I may be wrong here.
 
-Yes, I think it should.  qca808x_power_on() is called near the
-top of qca808x_probe(), and phy_probe() will have *just*
-deasserted resets prior to the call.  We can reassert it
-with phy_device_reset(), then enable regulators, then
-deassert it again with phy_device_reset() before returning
-(but after the delay).
+Suppose a DT uses clock-frequency = /bits/ 64 <...>. On an OF node,
+of_property_read_u32_array() accepts the 8-byte property and returns the
+first big-endian cell. That cell holds the upper 32 bits, which are 0 for
+any XO below 4 GHz. xtal_freq would stay 0, and probe would fail with "no
+xtal rate" on a DT that passes schema validation.
 
-A further improvement would get the regulators first, and
-only reassert reset if any regulators were found.  If so,
-reset would be asserted, regulators enabled, and reset
-deasserted again.  This would complicate the code though,
-so I think I'll hold off on that unless a human specifically
-requests it.
+The same binding requires 32-bit cells for supported-frequencies-hz, but
+it sets no such rule for clock-frequency. Could the binding limit it to
+uint32, or could the driver accept both widths?
 
-					-Alex
+> +	}
+> +	if (!sitdev->xtal_freq)
+> +		return dev_err_probe(sitdev->dev, -EINVAL,
+> +				     "no xtal rate: provide clocks=<&xo> + clock-names=\"xtal\", or a clock-frequency property\n");
 
+[Severity: Low]
+Can a device created through new_device ever get past this check?
 
-> 
-> phy_device_register() and phy_probe() call phy_device_reset(phydev, 0) before
-> qca808x_probe() runs, so the regulators are enabled while reset is already
-> deasserted.  Because mdio_device_reset() returns early when reset_state
-> already matches, later calls such as phy_init_hw() never toggle reset either.
-> 
-> On boards with both regulator supplies and a hardware reset line, the PHY
-> powers up with reset deasserted (risking back-powering through the reset pin
-> and invalid strapping) and never receives a reset pulse after the rails
-> stabilize, which can cause initialization failure or a dead link.
-> 
-> [1] https://lore.kernel.org/r/atDz2hJ6xpA3p5y7@lore-desk
-> 
+The comment above sit9531x_i2c_id says "A board file or new_device names
+the part". The comment on sit9531x_named_95317() says "the name a board
+file or new_device bound it with". The name versus variant ID check later
+in sit9531x_dev_probe() also assumes this path.
 
+new_device_store() in drivers/i2c/i2c-core-base.c memsets the
+i2c_board_info and fills in only the type and the address. The client then
+has no fwnode or software node, so:
+
+  devm_clk_get_optional(dev, "xtal")  -> NULL (clkdev lookup gives -ENOENT)
+  clk_get_rate(NULL)                  -> 0
+  device_property_read_u32(...)       -> fails, there is no fwnode
+
+As a result, probe always returns -EINVAL here, after the supplies have
+already been enabled. Only DT, ACPI, or a board file that attaches a
+software node with clock-frequency (or registers a clkdev lookup) can bind
+the part.
+
+Should the new_device mentions be removed from these comments? The other
+option would be a default or a parameter for the XO rate.
+
+[ ... ]
+
+> diff --git a/drivers/dpll/sit9531x/core.h b/drivers/dpll/sit9531x/core.h
+> new file mode 100644
+> index 0000000000000..8ebda010ed085
+> --- /dev/null
+> +++ b/drivers/dpll/sit9531x/core.h
+> @@ -0,0 +1,74 @@
+
+[ ... ]
+
+> +/*
+> + * struct sit9531x_dev - SiT9531x device instance
+> + * @dev: parent device
+
+[Severity: Low]
+This isn't a bug, but is "parent device" the right description here?
+sit9531x_i2c_probe() sets the field to the client's own device:
+
+	sitdev->dev = &client->dev;
+
+The devm, supply, clock and property lookups all rely on this being the
+client device and its firmware node, not client->dev.parent (the adapter).
+zl3073x/core.h describes the same field as "pointer to device". The wording
+is unchanged at the end of the series.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218225925.63198-1-arouhi%40sitime.com
