@@ -1,94 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993108;
-	b=3SEHjbZgaPCBl4m10FuUkIAgc2oswc1+XUcJmkKTr2IUaBiFQoE5svQ23H1xiIsPNdfG
-	 yXneqMGCtfHsm5pgalOsdM+careSM1jBDogCgYtntrgru6tlenhc9v4XouxwKnug/osOn
-	 1Kl+i0SHPqD0uNwLooOFHXeJ08JM0wruRRxDcdm0XBdne726mpygUGS3HuCPcj7fwpwfr
-	 9luq5TVTaZR8f/ZnDtW0iHgIXgROdeCn4lg8nG6EgF9IgqnLd/hJWRokmrd26F3SRD2EJ
-	 6edFeUbnoqVVNRHN/xvpYQBBwqmvq+rdoii4Di53kXSNjMKQo6YD0yQOwwkIHLFzw/Q==
+	t=1797993285;
+	b=TLjdu4pdl/xfttxXdT8FLa93CM90pvzUH3soQbhS/D7nLI/PU5vHMfMCeLT99pTPilT2
+	 zRy+0L+K0vd5+gCBiPjlZqM1W2fhe8GIqH8msQyq8QrE1v64aSmOd7c2bENO5iLd9QhYL
+	 5XNBB82VmcCtjZL2/9kqHi7iQ1WJiwUQp3ZRYGLoiT16vtHE/3KZxR1TfIYiZ3m7u5EYt
+	 XPnHF2+NYvBV4APDRXUMUkCRG5W9WphdTZ3bs+HsJubyltBnORVwlgpyQqfbVkeTcuAof
+	 qRa/0lJaHRMR8fzWMpixOQ4IPMz7la2CNXY5XNmdZMZIqw96RG6TBF/UcsGsMIjs2Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993108;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VJwoQidy6zbyMOS6MjQ1xkQP5PXHLFku/ST7rfqk714=;
-	b=2rEtea3kntn6TXcdszG26MMJ6egfgoN6vMInu+5W8vuELmlssax7+Li6ytOAtvWtZq9h
-	 vOF77zTUdNDQculpmuum9R95VJS+a8WAaO8u+S81o8gcOkhKuBlz59COmq5yxwq/y266x
-	 EMEHs/Q868zVbphn5zHW6oD8r9A9IZS2Muifmqy4YNkXQOgLFGpqZZNMVynv1E3EjQWyO
-	 cHjw9O0Y17pMStu2FdpN+f8M7GuW1ZeTj0qAq0i9Q9kcQUjfqnTOTiYsxlbcYMq1b2gBk
-	 ZO6oFDP9Q462pAMq3VHwfAsUuO8j04KZtdEAvh+GiJ039ZFqXQRzqCWo1K/5xd6iVDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993285;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
+	b=dlNU1KL/4Vlw5zMZNfFOn4/SyaKkKE0GK8xl4g68vwn6uzWBwGG7JzWK+5ciBxN2kZ6X
+	 5z+p1dT2VUBpvPSnfWkYLLQyaGSpmXoDI0d5V2hjKbfU/MPqX0+ByHdt7Qh1ajan9j2BI
+	 Qf/WXZdxDH5IQY9GCD5Uwc7Qg0p4eZIaOBTny6Hnu9tm1X1ZpMMcGF6ELAJk9M7UQ6fSf
+	 0rYpPPHJDPkMUKps58mYo8Iiv8LVtPREww5z5gKNhftYP+ZJArdwNhEMHoT1YFyis13wY
+	 NkDTN/22xAhEIWX5RxlQ5pRByiw/omi3c6TTcbDoepsl87yK9ncP/1MPg0L1AAFjAyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TyEMSrZA;
-	arc=none smtp.remote-ip=162.62.57.49
-Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVcaAKUT;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480E8606A686;
-	Wed, 23 Dec 2026 02:31:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 480E8606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E69606A334
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 02:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5E69606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TyEMSrZA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797993102; bh=VJwoQidy6zbyMOS6MjQ1xkQP5PXHLFku/ST7rfqk714=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TyEMSrZAkpdhfJINuuoXQnRD4f+m+myv7n0kVduAi9x7zLhbxrryG8J4u2+PBAdXP
-	 Jb1ZapY5LqCwDR8g7XvRND3U3sZnuwYnsU63iH2LHKrQpMINJprtMMMsRKjurvRc2w
-	 QBhyBawNcw0wXwN7we2RN/a+cVaOXEuJJLm+pdJg=
-Received: from DESKTOP-LIN ([240e:3ba:30cf:4f60:600b:bb6a:ad05:c327])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 7D98BAF9; Wed, 23 Dec 2026 10:31:25 +0800
-X-QQ-mid: xmsmtpt1797993099toavakful
-Message-ID: <tencent_6159BC9DD00341DFF26D0AA3BB9CC832F205@qq.com>
-X-QQ-XMAILINFO: M5EcYqi6AhOc5lZ+P02M6phrTmP5tNARtUzVJuiaQVHQS2Cexdy5XfvyqbXmlz
-	 FKPk5Y882qG/+eK+XAEoNO8Kk+d/mvuY+FlzDX92kICPdcACJVaxRWmDedwv++CCm2jkOS3h+bCM
-	 qDpG+/f27fhR+lim4TChGQbuM3z8+3Ph9lNbXipxKL3NjGpLbwaWqwcWPuYw/edCrAVYvwuF5iRU
-	 ybyzT78FlNz5O4V9rMxFSfZm460BJ8J7uEfVv5DkXMMABDILm2yvlAXOcEP5PdKi8wczbLiuk2aQ
-	 hS/2a1mBarGmrhSYFbAoQvUrsZH9UveMSS720cEgTkMzWxHA8owiy0OfGDxjbWi3KHHLNbiyZoYa
-	 3+DczOepfcFMU4nlAS1Hc0bwPDKKqVrGGPLIQ3diwrEAv828A8Bw9R8uz3qVkA+I4Vrv6ppQFJMA
-	 aAMJt0Q3rmYkeot1I0zKVN8/aKhHKMVxh9uzoY9BCTzeS+s3rehlpxy6+pt6zh6+PCxdG4yS83vf
-	 2Pte9wy1nRKbbjSfbA7fiCpmY61Wq9ceuABomuylBzn1pt/l3mzp8H/O6/Mm2zugzAQwqvZaxcOX
-	 ibQRmBgGz+QtpdDqugoS7n2AQHYrpADSFT2h7pQKolIx2MtSG4Pm9uTtGESwc4Mv52IPK/tRqGa9
-	 BzcZ72WwQVKKOZZ+FGfhjKnPAOYEd9Z5i0GkvMyPtjJbfIpM9lza3PtPR2vt/1OWNWJv3cpwcDjk
-	 HMhc8+vOo7qJmLNmzgYCCwTtV7kdBkXPMaIRoBtNIe+SERKmevI/ciQ5RByQiZUR0oewgZtAPboy
-	 dfoC6i7M5ubFkYvmMtmPVBZ0qyw4BIRfKYJTSri2/urQmVAryVcSe4e59h4/R7g24z7ZLpT0zqeS
-	 Wvw1JVvmP1xgfGTtI05RZho2aHg+hi9v7qYPo9g3LVhryZGgonWY03DOJ4kktrjxrU1kKs1u2HwR
-	 yqYmLf3VYbsX8qpQpL9ra1xSgTglccOYvwpQQZHyUAMrshJ4gnC+aGy3pnZmo+0yDKQ1xs/bizYF
-	 OnbuqGmYUQbZePAKTMOrHX7LV6GKD/s/VqhjDreIMQYQnviNOSAP0p/3pPArOxCI2fmzGz2MLRdV
-	 DebKjk2UWwiPe7i82LpW7JQ6C2B3ZP8qkv5kDsUdQ/B/PYSqrVBLqrjiMFp9T2/7FMl4I1WZebNP
-	 FKiQrYQxx4QOSLFR22TxN8ixIFyaz5rl+jObdhMrRZUB4PFQ==
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Zhentao Lin <173039613@qq.com>
-To: neil.armstrong@linaro.org,
-	jesszhan0024@gmail.com,
-	linusw@kernel.org,
-	brgl@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch
-Cc: dmitry.baryshkov@oss.qualcomm.com,
-	895761900@qq.com,
-	dave.stevenson@raspberrypi.com,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	173039613@qq.com
-Subject: [PATCH 6/6] drm/panel: Add Freenove EK79007 panel driver
-Date: Wed, 23 Dec 2026 10:31:05 +0800
-X-OQ-MSGID: <20261223023105.694-6-173039613@qq.com>
-X-Mailer: git-send-email 2.56.1.windows.1
-In-Reply-To: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
-References: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVcaAKUT
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1042894c88.1
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 18:34:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797993284; x=1798598084; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
+        b=GVcaAKUTiZS8pr4HmpjqzjLjFvf/kotXZLoBRjWIvcydFJGo8ceBxCGvrOrc69WFaf
+         FkjmoKPMcUasKIu3HFBJCQh79zx/us1BP5QYTdpuSRwcxGnjJFYTKtsfF4a4o4UthCIp
+         iga1Aq+yxhl5tOp5z4y2lSCDhXriywnVOFh6YVsWonCFowMIaUSgATy9BSD9Uq3Q3SU4
+         AAS1G/YejCcqQuBVYOo1jHMQWF0lDm4TBmLiE/yEsrUk4TonhmOnqNTkptoiMSAiiBEb
+         Lrmq7jJPSj9YYKHRhuJLmBzaWW4XrdFbiqYbUiluSBqSU7h0f5/Rydnqrvzn9NVcZIlY
+         1J7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797993284; x=1798598084;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
+        b=n5Tv8jltEa3CiIZAsq7sahnxYzzPLM6Wayvi2Y5Go9ACNOIxkpjAHz3CfjUSuZQg9E
+         BLkHsRONAkWdqyvsgt0fiRMu+jO95InsMM58uRbkAHqGahtbESZvDBxo3S/gbRzWMGcm
+         12rL6t6hPWK6QW1lfMMthXQ/dYaaCzuKV4FE2Df9b4wfMntQqgq1xwSTsHF2++GoMqV2
+         XWwK4GtcMh8htj7b4WXS7kpBC1RNIqe++RYI1qVa1l78AsgaXYQwkyBGKvSZpsOnGGxe
+         bEEmBzPOlR5I08sL0EmzUHhvy1lEW+X0qXs1gg/+3U5W71qxlXxxMIhi7ktq0nQyvueJ
+         053Q==
+X-Forwarded-Encrypted: i=1; AL+hErFCQGZU6xlgtu3tgOTpy8mDDHX3u1501Gpw3Mik0fFeKDg3qF2VqR0uoYTdZXvEELYCwk8kHI5U4nV0@vger.kernel.org
+X-Gm-Message-State: AB4q+uHo/ChyrjZWrhk4X3ASFMhlKvK9VMvBSyej2ykKpB8Krlr2ZAri
+	HyGcnFVYmgpUviFrvg6svqlf/e5U9PfNK+zFQ3/sKVECL95LkS4FAam5
+X-Gm-Gg: AZFdTZdhuAdlHfhaIvFkqM/AyD473RP+sFfNG/Q1PN/SImCJhFOMCPGhGa6RfsncI/1
+	e32dBobP0nhDxYRqx4oif0W2TQvD5JHCK2HcxV6Y14TpkXf1XoF2uLHJl8xsuFyRXBMsKeRMwZ0
+	j4apqcd1zq/VonhU/b41u/K7B78c3WNpOl9SD7hG4tduBAURqimTUQihiKyfeldXZbUqKbQwIiJ
+	vd1Sk7lpmqm7TdexE4awpsE3iFQ6Vq2kduL+6I7SHOJwGvV3u4CxxkkKI/R6BloRFnqlDA+CC4X
+	P84NYR63l+oWdDEGZMPFkwQzUzaK003PwwA4FQp/ZzWd1I/oiKgQ9K+F/raCmEYCCog7DwZXHhL
+	EzGktfp2TITNy4kVRGZqswd5eFqyEvS9HfgMcDimUH+x1i8nONnM/NRaMbyWbRVcuuxAjnhCi+w
+	0f1dpeB2H/ppBObZHQF+aEy3mLehUvkwhrt9y5w+7DBXAjpXzKrxD1u1QRJ7/W3ikTf8PlIeXDT
+	GlO9lBxbPXsuOrjwRgfq7Y/ZcoFTdhmth0+leE5/cgMm4rnx2kpyQw6ogTY6vXukbnuGSiTpNcI
+	r2wwvU+e4dkzD38qRapZDi+RDxXcG8ppvk3YPkjk6JC6kiQfZuCNvoSqxLo5mrbSpIn57B8wvmX
+	Hz2Kn4e7pIizeq+H6wHAL3RJ4ltgCexEkk2x5CA==
+X-Received: by 2002:a05:701a:cbe2:10b0:1b6:195b:e76d with SMTP id a92af1059eb24-1c9b8b31cfdmr3756668c88.22.1797993283821;
+        Tue, 22 Dec 2026 18:34:43 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:805a:cc78:fd7f:8838])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm37463208c88.7.2026.12.22.18.34.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 18:34:43 -0800 (PST)
+Date: Tue, 22 Dec 2026 18:34:40 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: yogo.0917.sabu@gmail.com
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Russell King <linux@armlinux.org.uk>, Arnd Bergmann <arnd@arndb.de>, 
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, Linus Walleij <linusw@kernel.org>, 
+	Drew Fustini <fustini@kernel.org>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, linux-mmc@vger.kernel.org, 
+	linux-doc@vger.kernel.org, soc@lists.linux.dev
+Subject: Re: [PATCH RFC v4 08/13] Input: add polled SiRF AT550 resistive
+ touchscreen driver
+Message-ID: <aysx1MHm8LKg3Md3@google.com>
+References: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
+ <20261220-at550-rfc-v1-v4-8-15a6f2a10d4e@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -98,319 +108,178 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220-at550-rfc-v1-v4-8-15a6f2a10d4e@gmail.com>
 
-Add a driver for the Freenove FNK0118C 7-inch 1024x600 MIPI-DSI panel.
-The panel uses the EK79007 controller in video mode on two data lanes.
-Power and reset are sequenced through the vdd and avdd regulators and
-the reset GPIO.
+Hi Yuugo,
 
-The driver waits 5 ms after sleep-out and does not send display on, as
-raised in review of the downstream version. Display off is not sent
-either.
+On Sun, Dec 20, 2026 at 04:02:38PM +0900, Yuugo Yoneda via B4 Relay wrote:
+> From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+> 
+> Add a polled input driver for the SiRF AT550 resistive touchscreen
+> controller reporting raw ABS_X, ABS_Y, and BTN_TOUCH events.
+> 
+> Preserve firmware settling configuration, explicitly stop acquisition on
+> close before clearing pending interrupts, reject streaming or AUX mode
+> at probe, and rely on standard touchscreen properties with affine
+> calibration handled in userspace.
 
-Signed-off-by: Zhentao Lin <173039613@qq.com>
----
- MAINTAINERS                                   |   1 +
- drivers/gpu/drm/panel/Kconfig                 |  10 +
- drivers/gpu/drm/panel/Makefile                |   1 +
- .../gpu/drm/panel/panel-freenove-ek79007.c    | 242 ++++++++++++++++++
- 4 files changed, 254 insertions(+)
- create mode 100644 drivers/gpu/drm/panel/panel-freenove-ek79007.c
+This looks mostly good. Just a few nits + what Sashiko reported.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ac0dcfbde..cc3e59e38 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -8340,6 +8340,7 @@ DRM DRIVER FOR FREENOVE EK79007 PANELS
- M:	Zhentao Lin <173039613@qq.com>
- S:	Maintained
- F:	Documentation/devicetree/bindings/display/panel/freenove,ek79007-7inch-c.yaml
-+F:	drivers/gpu/drm/panel/panel-freenove-ek79007.c
- 
- DRM DRIVER FOR GENERIC EDP PANELS
- R:	Douglas Anderson <dianders@chromium.org>
-diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
-index 7a520b4d6..d8e7468de 100644
---- a/drivers/gpu/drm/panel/Kconfig
-+++ b/drivers/gpu/drm/panel/Kconfig
-@@ -190,6 +190,16 @@ config DRM_PANEL_FOCALTECH_OTA7290B
- 	  to enable support for this panel. To compile this driver as a module,
- 	  choose M here.
- 
-+config DRM_PANEL_FREENOVE_EK79007
-+	tristate "Freenove FNK0118C EK79007 MIPI-DSI panel"
-+	depends on OF
-+	depends on DRM_MIPI_DSI
-+	depends on BACKLIGHT_CLASS_DEVICE
-+	help
-+	  Say Y here if you want to enable support for the Freenove FNK0118C
-+	  7" 1024x600 MIPI-DSI touch panel, which is based on the EK79007
-+	  controller. To compile this driver as a module, choose M here.
-+
- config DRM_PANEL_DSI_CM
- 	tristate "Generic DSI command mode panels"
- 	depends on OF
-diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
-index da5175909..222543653 100644
---- a/drivers/gpu/drm/panel/Makefile
-+++ b/drivers/gpu/drm/panel/Makefile
-@@ -21,6 +21,7 @@ obj-$(CONFIG_DRM_PANEL_ELIDA_KD35T133) += panel-elida-kd35t133.o
- obj-$(CONFIG_DRM_PANEL_FEIXIN_K101_IM2BA02) += panel-feixin-k101-im2ba02.o
- obj-$(CONFIG_DRM_PANEL_FEIYANG_FY07024DI26A30D) += panel-feiyang-fy07024di26a30d.o
- obj-$(CONFIG_DRM_PANEL_FOCALTECH_OTA7290B) += panel-focaltech-ota7290b.o
-+obj-$(CONFIG_DRM_PANEL_FREENOVE_EK79007) += panel-freenove-ek79007.o
- obj-$(CONFIG_DRM_PANEL_HIMAX_HX8279) += panel-himax-hx8279.o
- obj-$(CONFIG_DRM_PANEL_HIMAX_HX83102) += panel-himax-hx83102.o
- obj-$(CONFIG_DRM_PANEL_HIMAX_HX83112A) += panel-himax-hx83112a.o
-diff --git a/drivers/gpu/drm/panel/panel-freenove-ek79007.c b/drivers/gpu/drm/panel/panel-freenove-ek79007.c
-new file mode 100644
-index 000000000..e5d699b7e
---- /dev/null
-+++ b/drivers/gpu/drm/panel/panel-freenove-ek79007.c
-@@ -0,0 +1,242 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Freenove FNK0118C 7" 1024x600 MIPI-DSI panel (EK79007)
-+ */
-+
-+#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/regulator/consumer.h>
-+
-+#include <drm/drm_connector.h>
-+#include <drm/drm_mipi_dsi.h>
-+#include <drm/drm_modes.h>
-+#include <drm/drm_of.h>
-+#include <drm/drm_panel.h>
-+
-+struct freenove_panel {
-+	struct drm_panel base;
-+	struct mipi_dsi_device *dsi;
-+	struct regulator *vdd;
-+	struct regulator *avdd;
-+	struct gpio_desc *reset;
-+	enum drm_panel_orientation orientation;
-+};
-+
-+static inline struct freenove_panel *to_freenove_panel(struct drm_panel *panel)
-+{
-+	return container_of(panel, struct freenove_panel, base);
-+}
-+
-+static const struct drm_display_mode freenove_panel_mode = {
-+	.clock = 51700,
-+
-+	.hdisplay = 1024,
-+	.hsync_start = 1024 + 160,
-+	.hsync_end = 1024 + 160 + 10,
-+	.htotal = 1024 + 160 + 10 + 160,
-+
-+	.vdisplay = 600,
-+	.vsync_start = 600 + 12,
-+	.vsync_end = 600 + 12 + 1,
-+	.vtotal = 600 + 12 + 1 + 23,
-+};
-+
-+static int freenove_panel_init(struct freenove_panel *ctx)
-+{
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
-+
-+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x80, 0x8b);
-+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x81, 0x78);
-+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x82, 0x84);
-+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x83, 0x88);
-+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x84, 0xa8);
-+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x85, 0xe3);
-+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x86, 0x88);
-+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x87, 0x5a);
-+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb0, 0x80);
-+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb1, 0x30);
-+	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb2, 0x50);
-+
-+	mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
-+	mipi_dsi_usleep_range(&dsi_ctx, 5000, 6000);
-+
-+	return dsi_ctx.accum_err;
-+}
-+
-+static int freenove_panel_prepare(struct drm_panel *panel)
-+{
-+	struct freenove_panel *ctx = to_freenove_panel(panel);
-+	int ret;
-+
-+	ret = regulator_enable(ctx->vdd);
-+	if (ret)
-+		return ret;
-+
-+	ret = regulator_enable(ctx->avdd);
-+	if (ret)
-+		goto err_disable_vdd;
-+
-+	gpiod_set_value_cansleep(ctx->reset, 1);
-+	msleep(60);
-+	gpiod_set_value_cansleep(ctx->reset, 0);
-+	msleep(60);
-+
-+	ret = freenove_panel_init(ctx);
-+	if (ret)
-+		goto err_disable_avdd;
-+
-+	return 0;
-+
-+err_disable_avdd:
-+	gpiod_set_value_cansleep(ctx->reset, 1);
-+	regulator_disable(ctx->avdd);
-+err_disable_vdd:
-+	regulator_disable(ctx->vdd);
-+	return ret;
-+}
-+
-+static int freenove_panel_unprepare(struct drm_panel *panel)
-+{
-+	struct freenove_panel *ctx = to_freenove_panel(panel);
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
-+
-+	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
-+	msleep(120);
-+
-+	gpiod_set_value_cansleep(ctx->reset, 1);
-+	msleep(20);
-+
-+	regulator_disable(ctx->avdd);
-+	msleep(20);
-+
-+	regulator_disable(ctx->vdd);
-+
-+	return 0;
-+}
-+
-+static int freenove_panel_get_modes(struct drm_panel *panel,
-+				    struct drm_connector *connector)
-+{
-+	struct freenove_panel *ctx = to_freenove_panel(panel);
-+	struct drm_display_mode *mode;
-+
-+	mode = drm_mode_duplicate(connector->dev, &freenove_panel_mode);
-+	if (!mode)
-+		return -ENOMEM;
-+
-+	mode->type |= DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
-+	drm_mode_set_name(mode);
-+	drm_mode_probed_add(connector, mode);
-+
-+	connector->display_info.width_mm = 154;
-+	connector->display_info.height_mm = 86;
-+
-+	drm_connector_set_panel_orientation(connector, ctx->orientation);
-+
-+	return 1;
-+}
-+
-+static enum drm_panel_orientation
-+freenove_panel_get_orientation(struct drm_panel *panel)
-+{
-+	struct freenove_panel *ctx = to_freenove_panel(panel);
-+
-+	return ctx->orientation;
-+}
-+
-+static const struct drm_panel_funcs freenove_panel_funcs = {
-+	.prepare = freenove_panel_prepare,
-+	.unprepare = freenove_panel_unprepare,
-+	.get_modes = freenove_panel_get_modes,
-+	.get_orientation = freenove_panel_get_orientation,
-+};
-+
-+static int freenove_panel_probe(struct mipi_dsi_device *dsi)
-+{
-+	struct device *dev = &dsi->dev;
-+	struct freenove_panel *ctx;
-+	int ret;
-+
-+	ctx = devm_drm_panel_alloc(dev, struct freenove_panel, base,
-+				   &freenove_panel_funcs,
-+				   DRM_MODE_CONNECTOR_DSI);
-+	if (IS_ERR(ctx))
-+		return PTR_ERR(ctx);
-+
-+	mipi_dsi_set_drvdata(dsi, ctx);
-+	ctx->dsi = dsi;
-+
-+	ctx->vdd = devm_regulator_get(dev, "vdd");
-+	if (IS_ERR(ctx->vdd))
-+		return dev_err_probe(dev, PTR_ERR(ctx->vdd),
-+				     "failed to get vdd regulator\n");
-+
-+	ctx->avdd = devm_regulator_get(dev, "avdd");
-+	if (IS_ERR(ctx->avdd))
-+		return dev_err_probe(dev, PTR_ERR(ctx->avdd),
-+				     "failed to get avdd regulator\n");
-+
-+	ctx->reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
-+	if (IS_ERR(ctx->reset))
-+		return dev_err_probe(dev, PTR_ERR(ctx->reset),
-+				     "failed to get reset GPIO\n");
-+
-+	ret = drm_of_get_panel_orientation(dev->of_node, &ctx->orientation);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to get orientation\n");
-+
-+	ret = drm_panel_of_backlight(&ctx->base);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to get backlight\n");
-+
-+	ctx->base.prepare_prev_first = true;
-+
-+	dsi->mode_flags = MIPI_DSI_MODE_VIDEO_HSE | MIPI_DSI_MODE_VIDEO |
-+			  MIPI_DSI_MODE_LPM | MIPI_DSI_CLOCK_NON_CONTINUOUS;
-+	dsi->format = MIPI_DSI_FMT_RGB888;
-+	dsi->lanes = 2;
-+
-+	drm_panel_add(&ctx->base);
-+
-+	ret = mipi_dsi_attach(dsi);
-+	if (ret < 0) {
-+		drm_panel_remove(&ctx->base);
-+		return dev_err_probe(dev, ret, "failed to attach to DSI host\n");
-+	}
-+
-+	return 0;
-+}
-+
-+static void freenove_panel_remove(struct mipi_dsi_device *dsi)
-+{
-+	struct freenove_panel *ctx = mipi_dsi_get_drvdata(dsi);
-+	int ret;
-+
-+	ret = mipi_dsi_detach(dsi);
-+	if (ret < 0)
-+		dev_err(&dsi->dev, "failed to detach from DSI host: %d\n", ret);
-+
-+	drm_panel_remove(&ctx->base);
-+}
-+
-+static const struct of_device_id freenove_panel_of_match[] = {
-+	{ .compatible = "freenove,ek79007-7inch-c" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, freenove_panel_of_match);
-+
-+static struct mipi_dsi_driver freenove_panel_dsi_driver = {
-+	.probe = freenove_panel_probe,
-+	.remove = freenove_panel_remove,
-+	.driver = {
-+		.name = "panel-freenove-ek79007",
-+		.of_match_table = freenove_panel_of_match,
-+	},
-+};
-+module_mipi_dsi_driver(freenove_panel_dsi_driver);
-+
-+MODULE_AUTHOR("SuhaylZhao <895761900@qq.com>");
-+MODULE_DESCRIPTION("DRM driver for the Freenove FNK0118C EK79007 MIPI-DSI panel");
-+MODULE_LICENSE("GPL");
+> @@ -119,3 +119,5 @@ obj-$(CONFIG_TOUCHSCREEN_IQS5XX)	+= iqs5xx.o
+>  obj-$(CONFIG_TOUCHSCREEN_IQS7211)	+= iqs7211.o
+>  obj-$(CONFIG_TOUCHSCREEN_ZINITIX)	+= zinitix.o
+>  obj-$(CONFIG_TOUCHSCREEN_HIMAX_HX83112B)	+= himax_hx83112b.o
+> +
+> +obj-$(CONFIG_TOUCHSCREEN_AT550) += at550-ts.o
+
+Why empty line?
+
+Also this file is supposed to be sorted alphabetically. I know we did
+not do that for the last few additions but it would be nice to move this
+driver up closer to the beginning of the list.
+
+> diff --git a/drivers/input/touchscreen/at550-ts.c b/drivers/input/touchscreen/at550-ts.c
+> new file mode 100644
+> index 000000000..80cd28047
+> --- /dev/null
+> +++ b/drivers/input/touchscreen/at550-ts.c
+> @@ -0,0 +1,123 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/* SiRF AT550 coordinate acquisition. Layout cross-checked with AT551 draft. */
+> +#include <linux/bits.h>
+> +#include <linux/input.h>
+> +#include <linux/input/touchscreen.h>
+> +#include <linux/io.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +
+> +#define AT550_CTRL1 0x00
+> +#define AT550_CTRL2 0x04
+> +#define AT550_INTR 0x08
+> +#define AT550_COORD 0x0c
+> +#define AT550_STREAM 0x44
+> +#define AT550_DOWN BIT(31)
+> +#define AT550_VALID (BIT(29) | BIT(30))
+
+Please aling values with tabs.
+
+> +
+> +struct at550_ts {
+> +	void __iomem *base;
+> +	struct touchscreen_properties prop;
+> +	u32 ctrl1;
+> +	u32 ctrl2;
+> +};
+> +
+> +static void at550_ts_poll(struct input_dev *input)
+> +{
+> +	struct at550_ts *ts = input_get_drvdata(input);
+> +	u32 data = readl(ts->base + AT550_COORD);
+> +
+> +	if (!(data & AT550_DOWN)) {
+> +		input_report_key(input, BTN_TOUCH, 0);
+> +		input_sync(input);
+> +		return;
+> +	}
+> +	if ((data & AT550_VALID) != AT550_VALID)
+> +		return;
+> +	touchscreen_report_pos(input, &ts->prop, data & GENMASK(11, 0),
+> +			       (data >> 12) & GENMASK(11, 0), false);
+
+I think FIELD_GET() will work nicely here.
+
+> +	input_report_key(input, BTN_TOUCH, 1);
+> +	input_sync(input);
+> +}
+> +
+> +static int at550_ts_open(struct input_dev *input)
+> +{
+> +	struct at550_ts *ts = input_get_drvdata(input);
+> +
+> +	/* Polling keeps the interrupt sources disabled. Preserve CE settling. */
+> +	writel(ts->ctrl2 | GENMASK(15, 14), ts->base + AT550_CTRL2);
+> +	writel((ts->ctrl1 & GENMASK(7, 4)) | BIT(11) | BIT(10),
+> +	       ts->base + AT550_CTRL1);
+> +	writel(3, ts->base + AT550_INTR);
+> +
+> +	return 0;
+> +}
+> +
+> +static void at550_ts_close(struct input_dev *input)
+> +{
+> +	struct at550_ts *ts = input_get_drvdata(input);
+> +
+> +	writel(ts->ctrl1 & GENMASK(7, 4), ts->base + AT550_CTRL1);
+> +	writel(ts->ctrl2 & ~GENMASK(15, 14), ts->base + AT550_CTRL2);
+> +	writel(3, ts->base + AT550_INTR);
+> +}
+> +
+> +static int at550_ts_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct at550_ts *ts;
+> +	struct input_dev *input;
+> +	int error;
+> +
+> +	ts = devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
+> +	if (!ts)
+> +		return -ENOMEM;
+
+Please spare a few empty lines to separate logical blocks.
+
+> +	ts->base = devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(ts->base))
+> +		return PTR_ERR(ts->base);
+> +	ts->ctrl1 = readl(ts->base + AT550_CTRL1);
+> +	ts->ctrl2 = readl(ts->base + AT550_CTRL2);
+> +	if ((ts->ctrl1 & ~0xffffU) || (ts->ctrl2 & ~0xc2ffU) ||
+> +	    readl(ts->base + AT550_STREAM))
+> +		return dev_err_probe(dev, -ENODEV, "unexpected TSC state\n");
+> +	input = devm_input_allocate_device(dev);
+> +	if (!input)
+> +		return -ENOMEM;
+> +	input->name = "SiRF AT550 touchscreen";
+> +	input->id.bustype = BUS_HOST;
+> +	input->open = at550_ts_open;
+> +	input->close = at550_ts_close;
+> +	input_set_drvdata(input, ts);
+> +	input_set_capability(input, EV_KEY, BTN_TOUCH);
+> +	input_set_abs_params(input, ABS_X, 0, 4095, 2, 0);
+> +	input_set_abs_params(input, ABS_Y, 0, 4095, 2, 0);
+> +	touchscreen_parse_properties(input, false, &ts->prop);
+> +	error = input_setup_polling(input, at550_ts_poll);
+> +	if (error)
+> +		return error;
+> +	input_set_poll_interval(input, 10);
+> +
+> +	error = input_register_device(input);
+> +	if (error)
+> +		return error;
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct of_device_id at550_ts_of_match[] = {
+> +	{ .compatible = "sirf,at550-ts" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, at550_ts_of_match);
+> +
+> +static struct platform_driver at550_ts_driver = {
+> +	.probe = at550_ts_probe,
+> +	.driver = {
+> +		.name = "at550-ts",
+> +		.of_match_table = at550_ts_of_match,
+> +	},
+> +};
+> +module_platform_driver(at550_ts_driver);
+> +
+> +MODULE_DESCRIPTION("SiRF AT550 resistive touchscreen");
+> +MODULE_LICENSE("GPL");
+
+Thanks.
+
 -- 
-2.56.1.windows.1
-
+Dmitry
