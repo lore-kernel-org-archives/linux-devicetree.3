@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798042839;
-	b=DxlJ7yj+Rduf5df4NmcFmvSqkefFstaWTTgoEND/MSmxGecUz7/E8f78lJUySkBJkB1S
-	 7dC93CyQVdoTdjnsOdWltve56XHXCJTut3gHuGpnpnZ/m952HwKChxv1A1yoMueVefRGE
-	 dad9lw1vviPYCWwyW0UsI1UF9lypCt3qRt+QlJUnhPVNOdDWRA0FkZlngiptVOm0p2yeq
-	 Mca2GGHHrM03Pe9tBC5teuUAmhbiFf6/s5wgsRdCKJ1pOE1urjVL6ozHfGeMUfvZ/E+xx
-	 YjOkadwLmT/PDwjosSUBdB1j7G8BBjcoIwKRyRSp6yD0NnB7ZgQLBSh8kC4txwp+bbQ==
+	b=qvbaj2bI4mBUPwsPi76m3Wt7KpHefyfOJw0PrBC2kSjZE92lSAPX+X6R7GVndReGy/N3
+	 XhepaTojgIPhucdFsKNy4Foj9TWGoSHldY00jMGs4dzbk3ChcVx6NwGuEvXfq42kGKHAg
+	 s1AK5vf+reHyaYByGDcFPRGT+M3RgRfj8mIM2uwGPImz1Jm+MhIM+Fcp6+I8LYnGzHU5/
+	 7s3TIkTANWppV9b5xHfqWfJAlNwPvZxxQgrMjLFYznPXcw2cnI2QcBPD5/2jdC/n7gS+G
+	 CeLppJF6NzJ8uAtrRSFq9ZX1P5o5YbYlV67Hhq0S+P1/IMEPjqia0jtezpaVaHn57gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798042839;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ej7g8E43+dJd7FaxXM1rvJcSwubG8DQoX/Q4EgdknJI=;
-	b=5VRfoB1vbfKFPfthTx/C1tq0eJQTF4FhbkVEh4ptV4GwuWH9bLZplejUqDkcZKQAwX8i
-	 UqDvv2dNgcR4e66W+z/lFGhfbuvc0eZkl2/SIIqrfiDaAkZajfkOTgCN4rXMD3xUOBIqP
-	 obxyWnr8M+uGxN9oAQ7vbtuoL8Ik39U98jr4w+fhuY/nXUkUzziBRoZD60os4uqQfIEJk
-	 jr8SNbuFz1b3LNoeUkvI01MkTV62k3g98mgG5Jw+Vvgj73VjPeIEGlHW9u6rcis9GafbK
-	 7kFG5fw9wqQ9c7TEmF5RLI86sMfZiH/9lY/Oh3NyZ52RvxhJ/FIIVWBnZ4FE9/DWJ1Q==
+	bh=lyZd7bovsDOmx6nhivcume8rU4Wx98YqL7Wm1VF9ziI=;
+	b=2G1jSq2A56dOVyxPPjGtGMVifL/mSau9SpAzzhGXSbPC8jIzJT2ZZ13b4kB2gComPjdY
+	 o3pXaJsE9P+ry2pzW6Ud+uQBWtrEEJ2F9qI7Ey36CPQktbjB3w/a1CHkxlrUz2ds6azcR
+	 E5wGmedODRz//1l3TpG0A4CWI+39f7IvdIH+m886jkrutZXCNjAZaP6/ucv3M8VIM6xUO
+	 r9F0m4TnH1tNPkJrwlpAL3z9B7z/nLMd97R3OZGDDE+oA4vBuBG6/4ZrTpPas3v/ISBo0
+	 0acR+mUvzjaNaO9pNuD4DJrkSlH12NBIH8dOyfyP4Pv5Nhup10YGrxmbAdG98ruuFqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAJHoRlP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nCkjl/dn";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D1C606A68B
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 16:20:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B4D606A334
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 16:20:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAJHoRlP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4BFC1F000DB;
-	Wed, 23 Dec 2026 16:20:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCkjl/dn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B8651F000DB;
+	Wed, 23 Dec 2026 16:20:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798042838;
-	bh=ej7g8E43+dJd7FaxXM1rvJcSwubG8DQoX/Q4EgdknJI=;
+	s=k20260515; t=1798042839;
+	bh=lyZd7bovsDOmx6nhivcume8rU4Wx98YqL7Wm1VF9ziI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dAJHoRlP3ZVpPKZGV20I7UOu/2c3n6TpPL3ZIyKlROUTMMJ1/te2nOYcN6wvh4arC
-	 RmyKFGA5V38IKG4509rQSdZ8/aL46/69r7gmDpTvKdwD1nLDg+EM+ytc6uie/ynO1z
-	 wtUc2hQt0UiFDqkztoe4U9jhS6LCr1Y8KszRafR96xerRO3GY6fuQwIxIqHVmwedNW
-	 j/mDtoHshDtiiLoY5nKgFfDoyiF3O1EQxcGitGErVpsX2ructcrARwfcXaNxnledoC
-	 0Mla/ijZMbq1VTJrDq6W7O2GGDKmtYSpVPDsagOxSpJVI8aLYw9AbrOocKmU5GxlwP
-	 +UFbLtt50j5CA==
-Message-ID: <sashiko-outbox-286373@kernel.org>
+	b=nCkjl/dnHqhGz7o9VudiFrrkKJSkWhtCFEvQH5ZrdQdTRAHauRfVjcDiSTv9j9aYs
+	 R5XrihtA4zWafsjj1qzG0g9pwC4nJAmbARS5mFbcBHxd3bY/SazQfNTEjQ6ROwNW/x
+	 jU8PV9jNwu6b5NTJTfwxDzlhYbc9WmLfWfa40GFSeLSbVw7AOYpy6OkPJyVins7eCs
+	 qmmMdd3UynOsyfTLyycOPHqBz0VZVX0HE36H4CChJbdPMba2K4u9sbL0l9nMQb6QUz
+	 p/cb/jetMOaGMLq58zLGdUu3ULG/E3i79KfUqFcvsK7rIu2Uw1FMvJPwKzpNZWq7ic
+	 wotrisulLIViQ==
+Message-ID: <sashiko-outbox-286374@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v27 03/15] net: phylink: introduce internal
- phylink PCS handling
+Subject: Re: [PATCH net-next v27 04/15] net: pcs: implement Firmware node
+ support for PCS driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Marangi" <ansuelsmth@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222-phylink-generic-pcs-v27-3-b8ad23a7bcc1@gmail.com>
+In-Reply-To: <20261222-phylink-generic-pcs-v27-4-b8ad23a7bcc1@gmail.com>
 References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
- <20261222-phylink-generic-pcs-v27-3-b8ad23a7bcc1@gmail.com>
+ <20261222-phylink-generic-pcs-v27-4-b8ad23a7bcc1@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -63,248 +63,175 @@ Precedence: list
 MIME-Version: 1.0
 Date: Wed, 23 Dec 2026 16:20:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] net: phylink: unresolved git merge conflict markers in
-  phylink_major_config()
-- [High] net: phylink: UAF from clearing pl->pcs instead of pcs in
-  phylink_detach_pcss()
-- [High] net: phylink: phylink_stop()/start() clobber internal PCS
-  ownership pointer
-- [Medium] net: phylink: phylink_parse_supported_interfaces() leaks
-  MAC-unsupported modes
-- [Medium] net: phylink: O(N) synchronous RCU teardown stalls in
-  phylink_detach_pcss()
+- [High] net: pcs: nonexistent C++ header cerrno included in
+  include/linux/pcs/pcs.h
+- [Medium] net: pcs: requiring #pcs-cells breaks existing pcs-handle DT
+  nodes
+- [Low] net: pcs: missing locking and sleep context docs on new PCS APIs
+- [Low] net: pcs: fwnode_phylink_pcs_count() disabled stub returns
+  -ENOENT
 --
 
-commit 8a0766055bcbc2b75059350242221641609a82c7
+commit 3066c4198edf9db729aa085fab010419395bd370
 Author: Christian Marangi <ansuelsmth@gmail.com>
 
-net: phylink: introduce internal phylink PCS handling
+net: pcs: implement Firmware node support for PCS driver
 
-This commit adds internal PCS list management to phylink as an alternative
-to .mac_select_pcs, populating the list from phylink_config in
-phylink_create() and selecting matching PCS instances via
-pcs->supported_interfaces.
+This commit adds firmware node provider and consumer helpers for phylink
+PCS drivers, allowing PCS instances to be registered by fwnode and
+looked up via the pcs-handle property.
 
-> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-> index 1649b64910997..a2c0a1d177dc4 100644
-> --- a/drivers/net/phy/phylink.c
-> +++ b/drivers/net/phy/phylink.c
-
-[ ... ]
-
-> @@ -1318,12 +1356,19 @@ static void phylink_major_config(struct phylink *=
-pl, bool restart,
->  	if (pcs_changed) {
->  		phylink_pcs_disable(pl->pcs);
-> =20
-> +<<<<<<< HEAD
->  		phylink_pcs_clear_phylink(pl, pl->pcs);
-> +=3D=3D=3D=3D=3D=3D=3D
-> +		if (pl->mac_ops->mac_select_pcs) {
-> +			if (pl->pcs)
-> +				phylink_pcs_clear_phylink(pl, pl->pcs);
-> +>>>>>>> e07bb608bd4e (net: phylink: introduce internal phylink PCS handl=
-ing)
-> +
-> +			if (pcs)
-> +				rcu_assign_pointer(pcs->phylink, pl);
-> +		}
-> =20
-> -		if (pcs)
-> -			rcu_assign_pointer(pcs->phylink, pl);
-> -
-> -		pl->pcs =3D pcs;
-> +		WRITE_ONCE(pl->pcs, pcs);
->  	}
-
-[Severity: High]
-Are these unresolved git merge conflict markers left in by mistake?  They
-break compilation of drivers/net/phy/phylink.c for any build with
-CONFIG_PHYLINK enabled and break git bisect until commit "net: phylink:
-support PCS provider release" later in the series resolves them.
+> diff --git a/drivers/net/pcs/pcs.c b/drivers/net/pcs/pcs.c
+> new file mode 100644
+> index 0000000000000..9300f482f6501
+> --- /dev/null
+> +++ b/drivers/net/pcs/pcs.c
+> @@ -0,0 +1,282 @@
 
 [ ... ]
 
-> @@ -1940,6 +1985,58 @@ int phylink_set_fixed_link(struct phylink *pl,
->  }
->  EXPORT_SYMBOL_GPL(phylink_set_fixed_link);
-> =20
-> +static bool phylink_add_pcs(struct phylink *pl, struct phylink_pcs *pcs)
+> +static int fwnode_parse_pcsspec(const struct fwnode_handle *fwnode,
+> +				unsigned int index, const char *name,
+> +				struct fwnode_reference_args *out_args)
 > +{
-> +	struct phylink *owner;
-> +	bool added =3D false;
-> +
-> +	if (!pcs)
-> +		return false;
-> +
-> +	mutex_lock(&phylink_pcs_ownership_mutex);
-> +	owner =3D rcu_access_pointer(pcs->phylink);
-> +	if (owner =3D=3D pl)
-> +		goto out;
-> +
-> +	if (WARN(owner, "%s: PCS already attached to a phylink instance\n",
-> +		 __func__))
-> +		goto out;
-> +
-> +	list_add_tail(&pcs->list, &pl->pcs_list);
-> +	rcu_assign_pointer(pcs->phylink, pl);
-> +	added =3D true;
-> +
-> +out:
-> +	mutex_unlock(&phylink_pcs_ownership_mutex);
-> +	return added;
-> +}
-
-[Severity: High]
-Can phylink_stop() and phylink_start() break the pcs->phylink ownership
-guard used here?
-
-With internal PCS handling, pcs->phylink is the only check keeping a PCS
-from being linked onto two phylink instances' pcs_list at once, and
-fill_available_pcs() is documented as not requiring RTNL.  However,
-phylink_stop() still unconditionally clears pl->pcs->phylink without
-checking pl->mac_ops->mac_select_pcs or holding
-phylink_pcs_ownership_mutex, and phylink_start() unconditionally overwrites
-it:
-
-drivers/net/phy/phylink.c:phylink_stop() {
-	...
-	phylink_pcs_disable(pl->pcs);
-
-	phylink_pcs_clear_phylink(pl, pl->pcs);
-}
-
-drivers/net/phy/phylink.c:phylink_start() {
-	...
-	if (pl->pcs)
-		rcu_assign_pointer(pl->pcs->phylink, pl);
-}
-
-Once phylink_stop() clears pcs->phylink while pcs->list is still linked on
-pl->pcs_list, another phylink_create() -> phylink_add_pcs() on the same PCS
-sees owner =3D=3D NULL and links pcs->list into a second pcs_list, corrupti=
-ng
-both lists.  Both phylink_stop() and phylink_start() should guard their
-pcs->phylink updates with pl->mac_ops->mac_select_pcs, matching
-phylink_major_config().
 
 [ ... ]
 
-> @@ -2060,6 +2157,64 @@ void phylink_update_mac_pause_capabilities(struct =
-phylink *pl, unsigned long mac
->  }
->  EXPORT_SYMBOL_GPL(phylink_update_mac_pause_capabilities);
-> =20
-> +static void phylink_parse_supported_interfaces(struct phylink *pl)
-> +{
-> +	struct phylink_pcs *pcs;
-> +
-> +	/*
-> +	 * A mode supported by the MAC may still require a PCS. Start with
-> +	 * the modes that can operate without a dedicated PCS.
-> +	 */
-> +	bitmap_andnot(pl->supported_interfaces, pl->config->supported_interface=
-s,
-> +		      pl->config->pcs_interfaces, PHY_INTERFACE_MODE_MAX);
-> +
-> +	/*
-> +	 * Only add PCS-supported modes that phylink will select a PCS for.
-> +	 * Otherwise, phylink may accept a PCS-only mode and configure it witho=
-ut
-> +	 * a PCS.
-> +	 */
-> +	list_for_each_entry(pcs, &pl->pcs_list, list) {
-> +		DECLARE_PHY_INTERFACE_MASK(pcs_interfaces);
-> +
-> +		phy_interface_copy(pcs_interfaces, pl->config->pcs_interfaces);
-> +
-> +		if (!phy_interface_empty(pcs->supported_interfaces))
-> +			phy_interface_and(pcs_interfaces, pcs_interfaces,
-> +					  pcs->supported_interfaces);
-> +
-> +		phy_interface_or(pl->supported_interfaces,
-> +				 pl->supported_interfaces,
-> +				 pcs_interfaces);
-> +	}
+> +	return fwnode_property_get_reference_args(fwnode, "pcs-handle",
+> +						  "#pcs-cells", 0, index,
+> +						  out_args);
 > +}
 
 [Severity: Medium]
-As reported by Maxime Chevallier on v7 [1], can this re-introduce interface
-modes that the MAC omitted from config->supported_interfaces?
+Does passing "#pcs-cells" here break existing pcs-handle DT nodes that
+omit #pcs-cells?
 
-phylink_parse_supported_interfaces() copies pl->config->pcs_interfaces
-directly without masking against pl->config->supported_interfaces, and
-phylink_create() does not enforce that pcs_interfaces is a subset of
-supported_interfaces.  If a MAC driver sets pcs_interfaces to all modes
-requiring a PCS on that MAC family while restricting supported_interfaces
-per port or SoC variant, attaching a PCS leaks MAC-unsupported modes into
-pl->supported_interfaces.  Intersecting pcs_interfaces with
-pl->config->supported_interfaces via phy_interface_and() would prevent
-this.
+When nargs_prop is non-NULL, fwnode_property_get_reference_args() ignores
+nargs=3D0.  On OF and software nodes, a referenced node without #pcs-cells
+then fails with -EINVAL (and logs an error on OF via
+of_phandle_iterator_next()), whereas ACPI falls back to 0 cells.
 
+The common ethernet-controller.yaml binding defines pcs-handle without
+#pcs-cells, as do existing in-tree DTS files.  fwnode_phylink_pcs_count()
+makes the same call and would also fail with -EINVAL on those DTBs.
+
+[ ... ]
+
+> diff --git a/include/linux/pcs/pcs-provider.h b/include/linux/pcs/pcs-pro=
+vider.h
+> new file mode 100644
+> index 0000000000000..0cd5872092608
+> --- /dev/null
+> +++ b/include/linux/pcs/pcs-provider.h
+> @@ -0,0 +1,76 @@
+
+[ ... ]
+
+> +/**
+> + * fwnode_pcs_add_provider - Registers a new PCS provider
+> + * @fwnode: Firmware node
+> + * @fwnode_xlate: xlate function to retrieve the PCS
+> + * @data: Context data
+> + *
+> + * Register and add a new PCS provider to the global providers list
+> + * for the firmware node. The relevant PCS from the PCS provider
+> + * is retrieved from the passed fwnode_xlate function.
+> + *
+> + * The xlate function MUST return a pointer to an existing, already-allo=
+cated
+> + * struct phylink_pcs and MUST NOT dynamically allocate a new PCS.
+> + * The same PCS object must be returned for a given firmware reference a=
+nd args,
+> + * as PCS pointer identity is used to associate PCS objects with their p=
+rovider.
+> + * A PCS object belongs to one provider and must remain valid until that
+> + * provider is removed.
+> + *
+> + * Returns: A pointer to the registered PCS provider on success, or
+> + * an ERR_PTR() encoded error code on failure.
+> + */
+> +struct fwnode_pcs_provider *
+> +fwnode_pcs_add_provider(struct fwnode_handle *fwnode,
+> +			struct phylink_pcs *(*fwnode_xlate)(struct fwnode_reference_args *pcs=
+spec,
+> +							    void *data),
+> +			void *data);
+
+[Severity: Low]
+Should the kernel-doc here document the locking and sleep-context
+requirements for the new APIs?
+
+fwnode_pcs_get_from_pcsspec() holds the global fwnode_pcs_mutex across
+the provider->fwnode_xlate() callback, so custom xlate callbacks must not
+re-enter fwnode_pcs_* APIs or acquire locks taken around
+fwnode_pcs_add_provider() or fwnode_pcs_del_provider().
+
+In addition, fwnode_pcs_add_provider(), devm_fwnode_pcs_add_provider(),
+fwnode_pcs_del_provider(), fwnode_pcs_get(), and
+fwnode_phylink_pcs_parse() all acquire fwnode_pcs_mutex or allocate with
+GFP_KERNEL, so their docs should note that they may sleep.
+
+[ ... ]
+
+> diff --git a/include/linux/pcs/pcs.h b/include/linux/pcs/pcs.h
+> new file mode 100644
+> index 0000000000000..2c21472247eaf
+> --- /dev/null
+> +++ b/include/linux/pcs/pcs.h
+> @@ -0,0 +1,76 @@
+> +/* SPDX-License-Identifier: GPL-2.0-or-later */
+> +#ifndef __LINUX_PCS_H
+> +#define __LINUX_PCS_H
 > +
-> +static void phylink_detach_pcss(struct phylink *pl)
-> +{
-> +	struct phylink_pcs *pcs, *tmp;
-> +
-> +	mutex_lock(&pl->state_mutex);
-> +
-> +	mutex_lock(&phylink_pcs_ownership_mutex);
-> +	/* Remove every PCS from phylink PCS list */
-> +	list_for_each_entry_safe(pcs, tmp, &pl->pcs_list, list) {
-> +		phylink_pcs_clear_phylink(pl, pl->pcs);
-> +		list_del(&pcs->list);
-> +	}
+> +#include <cerrno>
+> +#include <linux/phylink.h>
 
 [Severity: High]
-Should this pass pcs instead of pl->pcs to phylink_pcs_clear_phylink()?
+Will #include <cerrno> fail to compile?  cerrno is a C++ header that does
+not exist in the kernel tree, so building with CONFIG_FWNODE_PCS=3Dy or
+including linux/pcs/pcs.h fails immediately.
 
-On any phylink_create() error path after phylink_fill_available_pcs() (such
-as -EPROBE_DEFER from phylink_register_sfp()), pl->pcs is NULL, so none of
-the PCS entries on pl->pcs_list have pcs->phylink cleared and no RCU grace
-period is started before kfree(pl).  The same happens in phylink_destroy()
-for any inactive PCS on pl->pcs_list.  A later phylink_pcs_change(pcs, up)
-then dereferences the freed struct phylink (use-after-free), and a retry of
-phylink_create() -> phylink_add_pcs() either warns and rejects the PCS or
-silently skips list_add_tail() if the slab address is reused.
+This should be #include <linux/err.h> instead.  It is fixed later in the
+series by commit "net: phylink: support PCS provider release", which
+should be folded into this commit so git bisect stays buildable.
 
-> +
-> +	phylink_pcs_clear_phylink(pl, pl->pcs);
-> +	WRITE_ONCE(pl->pcs, NULL);
-> +
-> +	mutex_unlock(&phylink_pcs_ownership_mutex);
-> +
-> +	/*
-> +	 * Wait for readers that may have obtained this phylink through
-> +	 * a PCS while phylink_major_config() was clearing the association.
-> +	 */
-> +	phylink_pcs_rcu_wait(pl);
-> +
-> +	mutex_unlock(&pl->state_mutex);
+[ ... ]
+
+> +#else
+> +static inline struct phylink_pcs *fwnode_pcs_get(const struct fwnode_han=
+dle *fwnode,
+> +						 unsigned int index)
+> +{
+> +	return ERR_PTR(-ENOENT);
 > +}
+> +
+> +static inline int fwnode_phylink_pcs_count(struct fwnode_handle *fwnode)
+> +{
+> +	return -ENOENT;
+> +}
+> +
+> +static inline int fwnode_phylink_pcs_parse(struct fwnode_handle *fwnode,
+> +					   struct phylink_pcs **available_pcs,
+> +					   unsigned int num_pcs)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +#endif
 
-[Severity: Medium]
-Will calling phylink_pcs_clear_phylink() and phylink_pcs_rcu_wait() back to
-back here introduce an O(N) synchronous RCU stall during multi-port
-teardown?
+[Severity: Low]
+Should the !CONFIG_FWNODE_PCS stub for fwnode_phylink_pcs_count() return
+0 instead of -ENOENT?
 
-Because phylink_add_pcs() sets pcs->phylink for every PCS at creation time
-and keeps it set until phylink_detach_pcss(), clearing pcs->phylink (which
-calls start_poll_synchronize_rcu()) immediately before
-cond_synchronize_rcu() guarantees a full synchronous RCU grace-period wait
-on every phylink_destroy() and phylink_create() error unwind once the loop
-above clears pcs.  On multi-port switch drivers that call phylink_destroy()
-sequentially per port (such as sparx5_destroy_netdevs() or DSA's
-dsa_user_destroy()), this defeats the polled-RCU teardown optimization from
-commit "net: phylink: make PCS phylink instance access RCU protected".
-Decoupling PCS list ownership from pcs->phylink or freeing struct phylink
-via kfree_rcu() would avoid blocking per port.
+When CONFIG_FWNODE_PCS is enabled, fwnode_phylink_pcs_count() catches
+-ENOENT as end-of-list and returns 0 when pcs-handle is absent.
+Returning -ENOENT from the stub either fails probe or turns into a large
+unsigned count if the caller treats non-zero as a count.
 
-[1] https://lore.kernel.org/r/3bbacda3-4225-4536-a4b4-3aa31a47a3aa@bootlin.=
-com
+The stubs in this #else block also mix error codes, returning -ENOENT for
+fwnode_pcs_get() and -EOPNOTSUPP for fwnode_phylink_pcs_parse().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-phylink-ge=
-neric-pcs-v27-0-b8ad23a7bcc1@gmail.com?part=3D3
+neric-pcs-v27-0-b8ad23a7bcc1@gmail.com?part=3D4
