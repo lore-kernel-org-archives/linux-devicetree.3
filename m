@@ -1,65 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022171;
-	b=wMixoM80Bma8WMVrZ7ztGBMQvoeimn1GymWHajujI+uuTTW5TKSjkCJFp9qPavxANx+o
-	 aDRMKYMd3Cgj08Xhvh/aKED/lcZqlWMh/bzgn7jIpcuJ9F7ym4y/1YtlA6/vRHxhSRkMP
-	 hoJfKCHRPS3fuoyVMG3cgDkbU+ZicZto1SYXEPunukoozEbHJIJxPAkQBA3AiLSStGk67
-	 T8xOK0cHiJhu5iOO2iPOAbw5M4uAFYf1PDVwTi3MI8xfiBOIRWyzFPhXZ7ePgEkRFNjC3
-	 c9YYYdlqj1ZzKWVQUDFUOT6VqghsyqT0cpYH48mKe8waRwYqW52u6l4X9hl36nB9pZA==
+	t=1798022514;
+	b=QV26ZEa4eF1MaTsVizDZt/s3DZIaFMT5xZsR1XWq8ANuaO9n5LlhVzS9LKrZPTi5T7s/
+	 FQuM8IubiRzsU+XYE7drSrkdHHhPcAy7KuPqGrUNYoNiQPwtcbX7sL+IGrevQXBmO4xIJ
+	 uM7iLbH6nspe8NT0HSJO2XG7ONoVH/SeueO3m2tSAAuFyDladuEV+sAvxpoO9umByLFNB
+	 oMr4GBwGEoD93/ZGKa/VH7wV7rxGVljyUPT+9jbep+c4hQMFo4bSUbNvovxrD0J10GRO3
+	 6nQHWSZ/Xv2ANu1Z5ea8O/BV+P/wp+Qd2WxJVF/2XvfxdMRz8UIGcxMh5hzFePpIhXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022171;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=lpcD/aEa4Cbmw4p2BVYRjkIOnibACiqtewYTQpS4uAk=;
-	b=dTwK08JBQNfhz3awIozg/LX7gruMpvXvA8PP8LFlS13u9dyFojyjw+15GsiP2eirdn1G
-	 zfPJrlDyMpUILhPJyn9BTCVLUw9ATIP5BToZlZObbRxe+k/GhQrf0yxplPn5RlZ+32p/i
-	 Ty/cXxRjB+4VrZW2/dH81KqVlvDIeT/3C663eNp3hAL00/UUIRWOvodaJjOiaqc/pO1gR
-	 PUUQhnFCce7nBzUx5w7pJysnCpqeBgAuhMR36G/b4dZdPnVuPy6QCHQeU7ZONp5t/TbEM
-	 kkUzmwGGpE4I5tbcD9dmISeElpI0Uh1TxYEJZuTGCMxnFraLsiCTv5qluN6jX4fpUyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022514;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=zKKe9kfqycUr8GJPgBbCsTjhhTe+UOuCbTr0dcf87gs=;
+	b=ndEmQP9dSa7EYIYANgcoB/KI8EzlXK3a14r06GXk8ESvT/tiWNWtq/CnAXUcyPKPvLhX
+	 BiBUPBF5ij0zrhe5SpoD0Q/a8Wb/NYevrV8D+v63XSoufZ5M+sOwv8OHmRl/QNPN8b+mi
+	 qqldioj+YNiajJood/Cbwv3hNKPFjPUQgHqEga7sYkMTUgVQwerJqVlRtheGxRQ9Nn8CI
+	 N8bcMnBmvNEZNQlNQrmjVLcLiwniBgiJVoSlbGvxdQDVXgqFt4ouf0W4HK2aTeENhM1JF
+	 Md0EfumnvoYPDtgI/8p7YD/+k4eR82WkZxUM++p9sK0+ZHmBVzz5U7nLeRHttLdy2vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz6fUg25;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=TqYcDA2c;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C24606A31A;
-	Wed, 23 Dec 2026 10:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD25606A337;
+	Wed, 23 Dec 2026 10:41:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DD25606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz6fUg25
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1891F000D9;
-	Wed, 23 Dec 2026 10:36:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798022171;
-	bh=lpcD/aEa4Cbmw4p2BVYRjkIOnibACiqtewYTQpS4uAk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Yz6fUg25M2n2ne4SLk7JPZxkl/V20eqe7xtjKt78K8fSD0gs3FCXmul5NLVokNFbU
-	 Vk2g5pEcdzgm9ovf+OdydwHNAzg1tszMvw9wlitWJyWdcmSkSX9LSp8HVXCjl6E8VZ
-	 zEcmWzxdpLlrMrXHYm8tPanj0T3LCgPZNB639wHwF7sW815H4TpvJBRmfv7/ewLkKq
-	 +KwfDsHUEFeV2oD2xfbC0JPr4C8GJi437fg3/6Wmu9QiOc1Vj0W8zcYqcviQH7R+l+
-	 HtIKVD6zGJRf4rrqz69T3TyC2ho3roCFrxfA94S7FA0elgH/mEeZg0Cqr3he5VtDj2
-	 iocZk1SO5yVDw==
-Date: Wed, 23 Dec 2026 16:05:59 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Michal Wilczynski <m.wilczynski@samsung.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiko Stuebner <heiko@sntech.de>, Emil Renner Berthing <kernel@esmil.dk>, 
-	Hal Feng <hal.feng@starfivetech.com>, Dominique Belhachemi <db@domibel.de>, 
-	Andy Yan <andyshrk@163.com>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Joshua Peisach <jpeisach@ubuntu.com>, 
-	Byron Stanoszek <gandalf@winds.org>
-Subject: Re: [PATCH v8 3/5] phy: rockchip: inno-hdmi: Use the common
- Innosilicon PHY helpers
-Message-ID: <ayujvK0G7F0ZBU4j@debian>
-References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
- <CGME20261124095557eucas1p2c0a2eb2c433a7fdb2b9535674b10906f@eucas1p2.samsung.com>
- <20261124-jh7110-inno-hdmi-phy-v8-3-5e3008122cba@samsung.com>
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=TqYcDA2c
+Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
+	by mail11.truemail.it (Postfix) with ESMTPA id 18AD220980;
+	Wed, 23 Dec 2026 11:41:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1798022509;
+	bh=zKKe9kfqycUr8GJPgBbCsTjhhTe+UOuCbTr0dcf87gs=; h=From:To:Subject;
+	b=TqYcDA2cjmjkuyiVT1r6qEfG/focyf+ooZop6Vc7GTqasfHTYKkuK71kqFuJ7SZUM
+	 2ctWEOvqtWVc7SQt7NSlvtd960/w8atbC2lbR8Iikc/P3WKY5iOs5cm+Ll6tfk7d57
+	 7WO0CQ1ze/uTsZb/hTk8sSOFsVcA4YRE+R+abgWo5WMKsVw336YRfocRWdAkmppkWC
+	 WJXmZ3iVM4W9FuEiSqTOxvtWr0SYnuFcXQub6YuJNRZqOopoH00C4WD4+ZTrkkzGVA
+	 zWHhhoQ6YY7sZQuQIN6yLKCP6yl7eoYV6T9YR523GhH+9iTZhKEQdxXvZCprV1PJ+a
+	 Tq2gEYXaIyHWQ==
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Linus Walleij <linusw@kernel.org>
+Cc: linux-bsp@toradex.com,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH v1 0/3] arm64: dts: imx8x-colibri: configure pad compensation
+Date: Wed, 23 Dec 2026 11:41:36 +0100
+Message-ID: <20261223104142.130916-1-francesco@dolcini.it>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,38 +73,36 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261124-jh7110-inno-hdmi-phy-v8-3-5e3008122cba@samsung.com>
 
-On Tue, Nov 24, 2026 at 10:54:00AM +0100, Michal Wilczynski wrote:
-> The RK3328 pre-PLL programming, its table lookup and its recalc_rate and
-> determine_rate implementations are the generic Innosilicon ones, so drop
-> the local copies and use the shared helpers instead.
-> 
-> The RK3228 pre-PLL sits at different register addresses, so it keeps its
-> own register level code and only shares the table lookup.
-> 
-> The now unused RK3328 pre-PLL register macros go with it, as does the
-> local pre-PLL config lookup wrapper; both call sites already have the
-> TMDS clock to hand and call inno_hdmi_phy_pre_pll_lookup() directly.
-> 
-> The RK3328 recalc_rate used to log the pre-PLL output as "vco". The
-> shared helper logs it too, and reports the actual VCO frequency
-> alongside the rate, which is the value with the 1.4-3.2 GHz constraint.
-> 
-> The register writes, their order and the values written are unchanged.
-> No functional change intended.
-> 
-> Reviewed-by: Heiko Stuebner <heiko@sntech.de>
-> Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-> Tested-by: Byron Stanoszek <gandalf@winds.org>
-> Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+On Colibri iMX8X the ENET0 and the ESAI0/SPDIF0 pads are tri-voltage
+I/O supplied with 3.3V. Their compensation control registers (ENETB0,
+ENETB1, GPIORHB) reset to 0x14b0, with PSW_OVR = 1 selecting 2.5V
+operation, while for 3.3V the i.MX 8QuadXPlus datasheet requires
+PSW_OVR = 0 and COMP = 0b000. Linux relies on U-Boot to set them.
 
-- Mani
+Add the missing _PAD macros to the binding header and configure the
+registers in the Colibri iMX8X devicetree.
+
+Tested on a Colibri iMX8QXP on Iris carrier board:
+- the three registers read 0x14b0 after power-on reset, before U-Boot
+  touches any pad;
+- with ENETB0/ENETB1 forced back to 0x14b0 from U-Boot, Ethernet links
+  up but passes no traffic with the current devicetree, and works
+  with this series applied.
+
+Francesco Dolcini (3):
+  dt-bindings: pinctrl: imx8qxp: add ENET and GPIORHB COMP_CTL pad
+    macros
+  arm64: dts: imx8x-colibri: configure ENET0 pad compensation
+  arm64: dts: imx8x-colibri: configure LCDIF pad compensation
+
+ arch/arm64/boot/dts/freescale/imx8x-colibri.dtsi | 11 ++++++++---
+ include/dt-bindings/pinctrl/pads-imx8qxp.h       |  3 +++
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
 -- 
-மணிவண்ணன் சதாசிவம்
+2.47.3
+
