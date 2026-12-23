@@ -1,77 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.181.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798011307;
-	b=W7M+5XXokrPfzBbj3mqvcUQcjTlB7nrVPc4Di6JxfakT3Z+ezfQ6yHHo+zHCyrXICv26
-	 q5MpRvx4x9N4LC7wZXX4iL7eCrLBseRfH1Zi879dRDG8R4oLJMsZHw3g1eGqR1sv9UQQf
-	 b1AEYNzhL16he3mWcXZ+QdM3ZbImZr2dCDRIZ37YrQ3GWNKmYPAeNwwUPSzyAuK4ZxBPz
-	 CeE/VONXU+o0VA0engjCHiSYr4uDXp9BqRNrd1dWBw/5BdebGzENeOXEs3S+oK5DgBezI
-	 pNuLvIeO71GPeauH3qkb2B7N1qAPfM3JJltyeswEnib6+S+sXoB19z+jgOGlr5JXzvw==
+	t=1798011431;
+	b=o6F1RU+CQePYKJIiXnlugUATS2TsbsuNX8+bTqMrPt/HOw21BtPBkb2JFPyVl/KlOeYc
+	 6t02G5rPaUrs640/e8Es94S8xXMfy0i04IYjk397YF9rrorXFaBNeG4EyDsmqt0KePs/p
+	 wn9XE2xkaYwFI2uK1FoeoR7TgNsTLT/PEaPSOcYgAJefzWPTXDM3m+nP8DpFeqBgfrNSV
+	 UAPQ28qEpS1UzCbfrOSLdIrz41mQvMWAdFFH0JVnYdK1EmnMq1k+mgU+y0MZTXgAdc6uL
+	 w543RWMZpTUCYZlwmSL3CHSd66Iu8TQSVIkpqiTEfrqV3j5hLqnnReJamBUDupT7tgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798011307;
-	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:x-ovh-tracer-id:
-	 X-VR-SPAMSTATE:X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=92iV8zO6GaAJ1U0QN0tKoBAa3Fj9aWvH4KKNeQUZwNI=;
-	b=jNDlA/GDF/lNCxIhTE4MtRpfx10uLJnOEOKckeL3RomlsK8aoK2poyzFdcEw5HyNPW4J
-	 G83tg/XbMp2iPdIc15bsQVK1OwxlGsAjANbwDXz99JyF2jvDxZeP4okQvfCNwy6BEOtYK
-	 Fzxq0kTFI6Zno35ppRpdAxqTD6fpqrFTNZinIWr0BCE0iaMlCRgaMKEEl0Tfphf7cOE2S
-	 SmBdLdL+T8wz5021OaijNY9ORgIzrxNyAYjiN03g04NgZ21urnGzmfex9f4m2hnKKas7J
-	 wUXytvoGQVdD6cyPbiRVDPQk5a0Y5EfwBzEjQ7NmbLqULV5CDZxSWK2ZmdGngGc/Gug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798011431;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=qSeiNQSmdqqWhw4EXIvubLvKBLE627RKb59euG5SiPM=;
+	b=SVkhNsPZDDKzoV8NNwWkBmmu1m6XA5LKnk0nAkZsBDJq1RxJEPL3IrsiUGHqVC/SIrvb
+	 ONizjiPix/EOinh5seOySPofcyL8Ihia5O2h+j2B9wKS08+vzXgPUnomhI1hrErHG+yHS
+	 lRFJGB26UAu71M+oA8LrxTFJHyUPeMAUM/TsmwjqtStatLRUAIX+ONl+kYIUG7Dh5yOUD
+	 pKhV1TFnwfoTBs1/zmCbsTsOmOnfXNDg+bkGjToyJMkpYnxj8jPeT1PIp+/MJcjQbggww
+	 T8/9p/FuzvaVDrBbyQexk5SqLHOwYzQhARSLRPmUQhT9y0gFr75q7jQudoUFd07r2VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rapaille.org;
-	spf=pass smtp.mailfrom=rapaille.org;
-	dkim=pass header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=P0wtuGCZ;
-	arc=none smtp.remote-ip=87.98.181.139
-Received: from 11.mo533.mail-out.ovh.net (11.mo533.mail-out.ovh.net [87.98.181.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=b678aEXJ;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E045606A334
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 07:35:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E045606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rapaille.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rapaille.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D24606A333
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 07:37:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D24606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=P0wtuGCZ
-Received: from director4.derp.mail-out.ovh.net (director4.derp.mail-out.ovh.net [79.137.60.37])
-	by mo533.mail-out.ovh.net (Postfix) with ESMTPS id 4jvP0M1vJ5z605s;
-	Wed, 23 Dec 2026 07:34:59 +0000 (UTC)
-Received: from director4.derp.mail-out.ovh.net (director4.derp.mail-out.ovh.net. [127.0.0.1])
-        by director4.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
-        for <abelvesa@kernel.org>; Wed, 23 Dec 2026 07:34:59 +0000 (UTC)
-Received: from mta7.priv.ovhmail-u5.ea.mail.ovh.net (unknown [10.109.231.85])
-	by director4.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jvP0M0xLMz21LC;
-	Wed, 23 Dec 2026 07:34:59 +0000 (UTC)
-Received: from rapaille.org (unknown [10.1.6.1])
-	(Authenticated sender: alexandre@rapaille.org)
-	by mta7.priv.ovhmail-u5.ea.mail.ovh.net (Postfix) with ESMTPSA id 7942F1FE30ED;
-	Wed, 23 Dec 2026 07:34:58 +0000 (UTC)
-Authentication-Results:garm.ovh; auth=pass (GARM-100R003cca6d0d1-c1a7-4f57-8f2f-18e66e27fce7,
-                    82BB309BF8BC57A3F30C8689C060817D1C15B998) smtp.auth=alexandre@rapaille.org
-X-OVh-ClientIp:178.51.216.95
-From: Alexandre Rapaille <alexandre@rapaille.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Alexandre Rapaille <alexandre@rapaille.org>
-Subject: Re: [PATCH 02/14] cpufreq: qcom-cpufreq-hw: report the applied frequency on OSM platforms
-Date: Wed, 23 Dec 2026 08:34:46 +0100
-Message-ID: <20261223073446.933754-1-alexandre@rapaille.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223-qcom-cpufreq-hw-fixes-v1-2-5ac11efbcc23@oss.qualcomm.com>
-References: <20261223-qcom-cpufreq-hw-fixes-v1-2-5ac11efbcc23@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=b678aEXJ
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-15ea896ddc8so1999355c88.0
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 23:37:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798011429; x=1798616229; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qSeiNQSmdqqWhw4EXIvubLvKBLE627RKb59euG5SiPM=;
+        b=b678aEXJBnMuBYM1n12+pfF63jjgdkDIuZmaeQdsT9y2leg0dR6goPeqLbqMBS4x9g
+         JjwXI5aSup7CNXLlzTOcdfgrOCPyGaZTwVmB8NVJad/evyEeCY0MS94uxiaYeKchOzJc
+         5OhI9LlytWxkFSgq13qNdcI5CuDPXyEa4Rn97e77NtgEtTdLBaBVTM2bDyqxGXuvrOw0
+         omKOd8pxaZgfULP4u8vmNU0lAlkrpc4F+rJxVoFJ7BuM5bn/QpgtDzBgnZU1vlqeQ+lS
+         aUmiqqF7puPzANSmScKfioBThQjFIpn2IBFk5NAFmQ7RPaQHzMLaxvd4pBsRSwQOi1px
+         A2ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798011429; x=1798616229;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qSeiNQSmdqqWhw4EXIvubLvKBLE627RKb59euG5SiPM=;
+        b=ID+9cxWYvXIgmjmT1NdnAbzaU+mguSI1db1z7euvB+1zOSeJ9rZ25KH83JL0kOtdo/
+         THSd3/9zDCEXsHwOxZwemzumw4+d0/NH0hxhabLHayyO9hi2o4GJJgTwAP/QEEAHjfQJ
+         zZN06TY/cAn79EZAextgeA8IYK2v42MsM7S9JmoLwsdmyxFKK2kztdAMEZA0C0t6EZ3z
+         gTpTqZtWTHbIXfPFZBxRmT7MDtXNQpIhyq8P6PUkm0LLWGPJ9Lxrf0HooSLzhuOZn933
+         PGmrcLnWX/qFqGBUD8Tg2flcFRXvTrAtKI/apeUg9ELeuzrP2K25Hwa8sezpI9ZRwXZq
+         +hvw==
+X-Forwarded-Encrypted: i=1; AL+hErEqx0F8UdVQEGKnbHQhKjbsb8NvvYQ2W3aLyXIa9n4VMHvz20UZYTho3qqYhjLT7/5PSu+dh2sR/+8Q@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVDmCUqAVLA31MzLUf03hLVZvKpTemNW6eraXzYS3SKIMkBObv
+	xAIzpxnfG+9XCB/VwN0+RkzRtOsQA4wULGlwnm5tiMVEIs4uESJlnWXguPidVzILKmo=
+X-Gm-Gg: AZFdTZdutz7VLFLACMVOIwN1DwSDMPEmtVq6MDwySuzMmb7vKM1As+6bnTeHtsZMVKu
+	lvz7C+G46nzA/w601WYpAoZ1fV1JVlZhJuj8q28eyZsH96/fuZZwHYTdKAAMiWJ3xN1zAYR4+cB
+	5u7fg9a4ekT8PMugdS7n+2+iFxXbF5HaYgEQ/QuyArzjpaEIwODh6Bfc8R8Pb+ui4GeJk2pQVlt
+	h+UIPIVJ1kSXLP5f0Uyvfc0kSMXN0bepSLT3eyAjz9EreW4Qxu28+rFuAWY0zAnaeMBx9i27hIG
+	NipofF0LgOp2KTAJS9W384JIWi2UsePe8tT70q4HcWcK9yQnpo40o4oaSz0g1YCVeXSbtJTTZyn
+	x1gviXoKaiG47U0YRBAlxcSXUi60XbbrJr2N5P4R8AgXuRZlVdVpm/GbQMkNrdAksrPJNGMmSnD
+	l0fDi1dd2vOEKyxts/p7/m1wCC0iE4Hx3wHZCFqZawogcn0EhBvtzM64NQpi4lcPK9hfWfb7L7X
+	vT57SbXvsLRMQcWdwpN58f+30g5rvsvZHqjIjEwBL6LWXtXQDBFoXV0sfyELsQNEIjo3+xMyGOU
+	e3mFnHyk9lKyxMA/f68obTKbC+lzUqj8pUttL8G6bR9WUyPJ6ZaH
+X-Received: by 2002:a05:701a:cc5d:20b0:1b7:8a24:edc5 with SMTP id a92af1059eb24-1c9b7db193fmr4352520c88.23.1798011429005;
+        Tue, 22 Dec 2026 23:37:09 -0800 (PST)
+Received: from localhost ([122.172.87.76])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm42225304c88.10.2026.12.22.23.37.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 23:37:08 -0800 (PST)
+Date: Wed, 23 Dec 2026 13:07:05 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Robert Marko <robimarko@gmail.com>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
+	ilia.lin@kernel.org, rafael@kernel.org,
+	zhongqiu.han@oss.qualcomm.com, ulfh@kernel.org, lgirdwood@gmail.com,
+	broonie@kernel.org, devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH v2 3/6] cpufreq: qcom: attach IPQ8074 CPUs to CPRv4 domain
+Message-ID: <ayt6ITnkqgUsJtr0@vireshk-B250M-D3H>
+References: <20261222191825.1086039-1-robimarko@gmail.com>
+ <20261222191825.1086039-4-robimarko@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -81,41 +102,35 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 8764849301561147756
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGvryYBvKwMHi/3iuLe465yYn7tOwtWJfQE5A9FReGG39pFOFUu9+DTmBH0ccQ2usv5/P3nRUQ1fg5NNY8sQBalQqS0/LgU0h1v9Zt4w0QGTfozMeVAcoyuy3AaEBWRTcS8Tx/5GPDE8vfgJvZW+phsyC8ua0kkpukcvVcxr6CLXE9ASZaMHrmZfmAG1d/h5ETBRUSn3mWR8IIgy77YimlJpvmhPN91BD1Nas/CcC3G/AuE8NVf4gg3tXnVhb36glJ9pA3cxkc8Q7znn3MktaKHx161qkXh41I1mji7DiGxJZmbJxUXv7pl9kcMFjDVZpparBnjuF99yluUfDJOpXhJrepOe4PVcwWrWQVmjjAUFm0GMJWrdefmezXfGebVGt73LbRJNlq1MyJ9KvIs3kkbEOjXmUDuliKbPljlF6LTKltMpUKLEBUKfheCX0EZQXRCFyOmy7H48LQxGRE3S4HjE3htU3IS8XBSbNHrFwE5nasNGV+wJOmLXkw/OR8z0VB1b5RG6h8J5LPrE3GG6NYnRUQvaIwXFeXdCP9SX1Yofl5OgQs3jSoG31O9sZOOwipm/A8MrRQOUdDU/zU5MOheCAaZNT1D64hRERE6ZyfEtlAalw6s1Vw6M78FvDog3IEYrwuER19/TY1cLZ0PPPx1HqVl+sjBOFEt4yMgPI6epQ
-DKIM-Signature: a=rsa-sha256; bh=92iV8zO6GaAJ1U0QN0tKoBAa3Fj9aWvH4KKNeQUZwNI=;
- c=relaxed/relaxed; d=rapaille.org; h=From; s=ovhmo349621-selector1;
- t=1798011299; v=1;
- b=P0wtuGCZCRiXDI6Puu6wetXfDYEGb30xTJGae+bO8MzNbxjm3kH94cFOx5RJb9G1CEu8aIm1
- iFU0g7wZp15YpJGrsvBhECuRQnnL13iufdBKYeFUeg2hAA9MIcOuTjh3D3BERkFxAybqHRWwiEz
- 6Zs9rLshZbXp5TAr8vT7pMRNNROc139k4bx5KCSQK69/WbocSEjlpnqU9SgGpJu8GKIIT8K50eK
- YYZU1pIPIJbdqGA0FYbYcZ5/RXu18eXZWJ+gBN/35Skxt0FD0jFWo1Ty0p+HtYuj0k+YymlTmXt
- MmVUmWwGPpHywKaWG16tx0l4SYjd4obbWrQqc22VJLBig==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222191825.1086039-4-robimarko@gmail.com>
 
-Hi Dmitry,
+On 22-12-26, 20:17, Robert Marko wrote:
+> Attach the CPR power domain while setting up the IPQ8074 CPU OPP
+> configuration. The existing SoC ID filter keeps AC and HK frequencies
+> separate while both speed grades receive CPR voltage control.
+> 
+> Signed-off-by: Robert Marko <robimarko@gmail.com>
+> ---
+>  drivers/cpufreq/qcom-cpufreq-nvmem.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/cpufreq/qcom-cpufreq-nvmem.c b/drivers/cpufreq/qcom-cpufreq-nvmem.c
+> index 3f933a434526..74abb3f47081 100644
+> --- a/drivers/cpufreq/qcom-cpufreq-nvmem.c
+> +++ b/drivers/cpufreq/qcom-cpufreq-nvmem.c
+> @@ -471,6 +471,8 @@ static const struct qcom_cpufreq_match_data match_data_ipq8064 = {
+>  
+>  static const struct qcom_cpufreq_match_data match_data_ipq8074 = {
+>  	.get_version = qcom_cpufreq_ipq8074_name_version,
+> +	.pd_names = (const char *[]) { "cpr" },
+> +	.num_pd_names = 1,
+>  };
+>  
+>  static void qcom_cpufreq_suspend_pd_devs(struct qcom_cpufreq_drv *drv, unsigned int cpu)
 
-On 12/23/2026, Dmitry Baryshkov wrote:
-> Bits 23:16 of register 0x700 hold the L value OSM applies: the request,
-> capped by the active limits. On SDM845, QCM2290 and SM8150 it follows
-> the requested frequency and the LMh throttling. Report it instead.
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 
-I tested patches 1-7 on an Arduino UNO Q (QCM2290), on next-20261215.
-
-Without them, cpuinfo_cur_freq reads 2995200 at every OPP. With them, it
-matches the requested frequency at all 9 OPPs, and so does the CPU clock.
-
-I also lowered the LMh thresholds to about 42 C and loaded all 4 CPUs.
-With 2016000 requested, the reported frequency drops, down to 1420800,
-and goes back to 2016000 once the load stops.
-
-This SoC lists no boost frequencies, so the boost patches were not
-exercised.
-
-Tested-by: Alexandre Rapaille <alexandre@rapaille.org> # Arduino UNO Q
-
-Thanks,
-Alexandre
+-- 
+viresh
