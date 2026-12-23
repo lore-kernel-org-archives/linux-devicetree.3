@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798047320;
-	b=X9W8xj//jSvjmXhF30L5FyiAW3cFlk5GskdJi/3l2G4/S9sbw3v0t9Q1bpf1QTUL6tqO
-	 /nOePiYhMGzVxiQOSjT3u5IuI76QDPW6SYa29zqzb9k057/+UPGkNiwhqyEYJUzhCSDEs
-	 0lFo4nffZ3UZ+iX6YpTG1JVVqHtydJnHub1M7MneJedq0iz+oazRns3tOybxyVs6UklnM
-	 oieryyWOSGy9jMWwHWoi2pHKhP2fiI1G7sgU22tpKT8R1MMeXk3Ua8nDZzcHhevq2+voa
-	 Kg+mE/WG36RLqHkQAe9MDswEEyIrM8PUrvA6HCeOHHGSC81DmUO5bGs/gx1js34qG0g==
+	t=1798047576;
+	b=p0IkqqT+QlVtMC0sJTZ75NAJDHymRICNuAEtnRLABmeLcOWlqBSAWwLCmbw1yLHjWq5o
+	 HYR8nbRmQ9FA+TQ6oz65gkMA4eZd0Udt0NCgLMpIQNt9wPCOsVBHdd2fdDT8Cs/XfMZA4
+	 fNmRRTmumNhjMJioW9EA4BeN2qrwwQCFVhkIV92jrGo3C2nEZmPyjg5H1IdBTXGTuKFyE
+	 o5cwpo9zLam6XBi1pr+pYX8CBBsRMpjNLuCLbeCLqNRINDJz3JmY/GYred//2tpXU3kQz
+	 avrG3hzjbH8Ad17gXhfjmze8+Ag7l4eSnmohUlxTM9bLCTXoMxhen554oaetplm+aqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798047320;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=c/gY2u97WrbafBICoGypkzpkuCiZT80onFfX670kjCI=;
-	b=U9XaozEpHMYQFhlI92H503TVVfgKHMsamBCigmaz0vJWzh+vAG3g+tMU7H7VC2NroZ8+
-	 s6sHEJ1+0qvJ/xcPlUGrsY6qbH/pVZj0B/Q4VP5pYNvq8kF9+xWvD9Dx5b8OIgr7/Qg9R
-	 f+kp7BTlKiYS2nbSBTKR4LIeB9CfzB1XgosDopinkQih1QgvIL0cHixRLS/BlgdYctO+c
-	 NaVhcrDvjzNvkiDay0PkCBsLc7LQlWOxoWIe2sQyDE4ULEXkMrvsrktuyFA7fZxxiJE6y
-	 qwWHX7eqtOctiDGxdOGsJloMJYkdB+CKEmlkXhj+ygnY/c/WdSq2RuODTTPmdfQl4bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798047576;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qGePrG58XEbNmNERG1Sco4ClMauwhYCnD7lJ97twPBI=;
+	b=hkK5pWsV7HIcmbw8c4wbxLiHgBoefCga1USyzvv7Rh4IPRfZPIc+5xnA6FYi2pG4NlIO
+	 Ku2io6QbIAKkT2TrKfEwnZ8Pun5LGJFxsYBWOcsRc0kkH8Y3TsW5fZbIEX2KaYoVNRj7d
+	 rz9lgkqM0SZrXV6AE8rkQhwy9RLSuiD6aE6xefaStwr8ILn98I+T796n/t03qEyEbIDOe
+	 mD5/W+/zBBAQ9pzu+h8iXyfjJ6Rau3UT5I0+MeFsq0JDfbtCMnpvsZwE8Gc7/YfkMn4MY
+	 EsKEbqfQcMOPdHQN4kevQ8v6HWgoTVfEouxVihnofA7PcbouS0Qmi7qmqyZdS4V7E8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehT3Yjse;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmHFDxiT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DED606A31A;
-	Wed, 23 Dec 2026 17:35:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F7DC606A31F
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:39:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehT3Yjse
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573F71F000DB;
-	Wed, 23 Dec 2026 17:35:13 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmHFDxiT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90B141F000D9;
+	Wed, 23 Dec 2026 17:39:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798047319;
-	bh=c/gY2u97WrbafBICoGypkzpkuCiZT80onFfX670kjCI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ehT3Yjse1GxyJuQYZS4N/yltT6FLzJJRwkYtvGXlc33tsVaq6w0DMPtbbikxdVmmL
-	 UwpKv/N+7MFEdZoVFep90fKuIJ+hjZolS+P8p9ySNXP8edt77hApvuFSRCja1H8Lfx
-	 +ygYd+LfGYNc2BVRvTcRdU8bHLdpt9iIqgcwNdzOpIIe0kOPal6iRP+NYTeddOnRk2
-	 9FwavVyIDrsF4BsJrYVckH92EtUPX2elY2YAk1JsgRrPy8Us9mMtRC7rgG2obkDJnz
-	 5+HXfT9mhwTjMMVgWQazgisC2gJdRIb1r7H+Oo4p2eaA055WvzlcUk6OqaDWda73v3
-	 umRGFicNg2zhg==
-Date: Wed, 23 Dec 2026 17:35:08 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Marcelo Schmitt <marcelo.schmitt@analog.com>
-Cc: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux@analog.com>,
- <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
- <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>
-Subject: Re: [PATCH v3 4/5] dt-bindings: iio: adc: Add ADA4355
-Message-ID: <20261223173508.1c46d648@jic23-hlaptop>
-In-Reply-To: <9f9cb544d88da4826de9614aeebc2dd3606ba3ed.1797961545.git.marcelo.schmitt@analog.com>
-References: <cover.1797961545.git.marcelo.schmitt@analog.com>
-	<9f9cb544d88da4826de9614aeebc2dd3606ba3ed.1797961545.git.marcelo.schmitt@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798047575;
+	bh=qGePrG58XEbNmNERG1Sco4ClMauwhYCnD7lJ97twPBI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kmHFDxiToFjLM7B5Nrh/x6nXRsZvhcxa5wSLbYAYjsJOEymFwrTl1mu3MyW7AiSOk
+	 bnxECJ4d+BlzNqcZr8Tm82qwn/lHWTzJUd4fSJXiu/VHBtNcqzG8FNopEh0F124DnT
+	 Lo+tTzL3PBCJAeNvWQO1d5F2UkyBlTk+Zbyfgc6jjqvwKBoPetXMZRxN0zDiVEbDLG
+	 o9U4GDMEu5a+WscRJoVtxOxtwaUU8+ESuQZJLqGYHFtM8GnL+/nY3twnEl7KoDi63Y
+	 Rv60sVeowZazDP3zh7PgDvxNZhK6N5Vxd6AnENGJVlyzxPuPI4u8KIiJ4CrcvLVf/4
+	 MIW6DLgbWdRrA==
+Message-ID: <sashiko-outbox-286501@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: media: i2c: Add OmniVision OV12A10
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Franco Biasin" <franconbiasin@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261223173139.3673586-2-franconbiasin+kernel@gmail.com>
+References: <20261223173139.3673586-1-franconbiasin+kernel@gmail.com>
+ <20261223173139.3673586-2-franconbiasin+kernel@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,50 +60,95 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Wed, 23 Dec 2026 17:39:35 +0000
 
-On Tue, 22 Dec 2026 15:00:51 -0300
-Marcelo Schmitt <marcelo.schmitt@analog.com> wrote:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] dt-bindings: media: i2c: Author and Signed-off-by email
+  subaddress mismatch
+- [Low] dt-bindings: media: i2c: ov12a10 example hardcodes numeric
+  orientation value
+- [Low] dt-bindings: media: i2c: ov12a10 dvdd-supply 1.2V text
+  contradicts vreg_1p1
+- [Low] dt-bindings: media: i2c: ov12a10 overly mandates reset-gpios in
+  required
+--
 
-> The ADA4355 is an integrated analog front-end and 14-bit analog-to-digital
-> converter with a serial LVDS data interface.
-> 
-> ADA4356 is similar to ADA4355 but has a different set of selectable input
-> configurations that leads to a different scaling factor to get to
-> milliampere units. A system with a ADA4356 device matching/fallingback to a
-> device driver only supporting ADA4355 would get the wrong _scale from the
-> IIO device driver, leaving users unable to accurately read data in
-> milliampere units. ADA4355 cannot fallback to ADA4356 for the same reason.
-> 
-> Document how to describe ADA4355 and similar devices in device tree.
-> 
-> Signed-off-by: Marcelo Schmitt <marcelo.schmitt@analog.com>
-> ---
+commit 7966a1d6eec72ee01b5f49f32342982924a00c5d
+Author: Franco Biasin <franconbiasin@gmail.com>
 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index db097828036f..4f52c2bdc90e 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -1783,6 +1783,13 @@ W:	https://ez.analog.com/linux-software-drivers
->  F:	Documentation/devicetree/bindings/iio/amplifiers/adi,ada4250.yaml
->  F:	drivers/iio/amplifiers/ada4250.c
->  
-> +ANALOG DEVICES INC ADA4355 DRIVER
-> +M:	Marcelo Schmitt <marcelo.schmitt@analog.com>
-> +L:	linux-iio@vger.kernel.org
+> dt-bindings: media: i2c: Add OmniVision OV12A10
+>
+> Add a devicetree binding for the OmniVision OV12A10, a 12 megapixel
+> 1/2.8" colour CMOS image sensor with a 4096x3072 active array. It is
+> controlled over SCCB and outputs 10-bit RAW Bayer data over a 4-lane
+> MIPI CSI-2 D-PHY interface. It is used as the rear camera of the Xiaomi
+> Mi A2 Lite (daisy).
+>
+> The sensor needs an external clock, a reset (XSHUTDOWN) GPIO and three
+> supplies: analogue (AVDD), digital I/O (DOVDD) and digital core (DVDD).
+>
+> Signed-off-by: Franco Biasin <franconbiasin+kernel@gmail.com>
 
-If you end up doing a v4, drop the list. If not I'll do so whilst applying.
-We are now relying on the main IIO entry to provide that rather than
-having lots of copies of the same information.
+[Severity: High]
+Should the Author email match the Signed-off-by address?  Author uses
+franconbiasin@gmail.com while Signed-off-by, MAINTAINERS, and the binding
+maintainers entry use franconbiasin+kernel@gmail.com, triggering a checkpat=
+ch
+warning for the email subaddress mismatch.
 
+> diff --git a/Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yam=
+l b/Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
+> new file mode 100644
+> index 0000000000000..834a7c7ef75b3
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
+> @@ -0,0 +1,109 @@
 
+[ ... ]
 
-> +S:	Supported
-> +W:	https://ez.analog.com/linux-software-drivers
-> +F:	Documentation/devicetree/bindings/iio/adc/adi,ada4355.yaml
-> +
->  ANALOG DEVICES INC ADE9000 DRIVER
->  M:	Antoniu Miclaus <antoniu.miclaus@analog.com>
->  S:	Supported
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - reset-gpios
+> +  - avdd-supply
+> +  - dovdd-supply
+> +  - dvdd-supply
+> +  - port
 
+[Severity: Low]
+Does reset-gpios need to be listed under required?  Boards where the sensor
+XSHUTDOWN pin is pulled high or driven by an external reset circuit rather
+than a host GPIO would fail dtbs_check, and other OmniVision bindings (such
+as ovti,ov2735.yaml) keep reset-gpios optional.
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+
+[ ... ]
+
+> +            avdd-supply =3D <&vreg_2p8>;
+> +            dovdd-supply =3D <&vreg_1p8>;
+> +            dvdd-supply =3D <&vreg_1p1>;
+
+[Severity: Low]
+Is vreg_1p1 consistent with the dvdd-supply description above, which
+specifies 1.2 volts?  The other supply phandles match their documented
+voltages, so using vreg_1p2 (or updating the description if 1.1 volts is
+intended) would avoid misleading board integrators.
+
+> +            orientation =3D <1>;
+
+[Severity: Low]
+Can this use MEDIA_ORIENTATION_BACK from
+dt-bindings/media/video-interface-devices.h instead of a raw integer, match=
+ing
+the convention used in other camera sensor bindings?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223173139.3673=
+586-1-franconbiasin+kernel@gmail.com?part=3D1
