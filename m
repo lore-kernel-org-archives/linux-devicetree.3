@@ -1,143 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046548;
-	b=C1PwayvNQg9leXqPpGAm2dKuKiHvNoevGJJQ37Ac+espXgcf7sHlBJO+dqXHG+gBeDf2
-	 b1GzvXtEGIvtAz5JDSrzjYs+JR5x9+FXVnHbcR8vPSQm1jGbn64Pr4H0hjdIs33K2cwI4
-	 nu39vMtbH6HJtnPZHKJoo3hHWoiC6x/bezOFD1KTSWPGntXMes8ijv3vNNhiNxbxPhxwo
-	 TgMAQr6qZTPHtfDC7kVcwNkQGqEaknwdNib7j1L8wdm4/L6+eMjTINqdG2Vw7t55keIdg
-	 +Y4THsyjCvH9wbGksYuiJW8c32Fed0wd7iheM9Etuj3arrylWEksu6U4q6XoB4Td+Og==
+	t=1798046561;
+	b=DXeh/WwGvP71NpDUrX27jW+U6LSq+fqxcjM8m03AeHFhekFnenu7giPrRsDkrzF++mvD
+	 iGI1ulXIZyeZnWW/yKGW83Blw6Pl7tqJsSPVXAXrSg4TVp31fBzJEVMkMC9+lbkGXziim
+	 l9ZniR/QP8qg85deZXdVQBDZM+6mz6sn2gGtQX2RAcDUdcQ1IpjP2Kyb96VYTOiMBbhvE
+	 RxYAeMKkOPn0MyyddcRWX5Fs0DkVsjHxOAPFsU4pGluiOsm4k2SVFILN3IzUj+r6YL6nM
+	 kJaXeDHYn+x2RyKKhaJqkYlicOSyVdNn9RATmyEnAfA9+I7MXT6FPkI0v8VlHzXYJVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046548;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=lJ9/+hlAN3Le6oMPCPOhMhYHZ7Fj2+WM3ZWBavVnAIA=;
-	b=njWYSUuOoZPPHXnwrzrCdvT0XcOr4t7M/qsrx0qhkgMtk8MiefB+fuc2oWJXYIzt+381
-	 60RI2+k2WrW2zqYW46SQRVMzKrvH4qAyRbDaFZucdTimZR+76F4vbSxMac9mjP0dg6zwx
-	 NgqGSKfeOGHMWwdyuYA3sQ24Z9+cyED/KIx0h9quGR0s1jgWAZrlzZ9nGkH/7XOXTvIW3
-	 cJa9avvCvtrZ1HD1YW9fNHeRiW5Ih7r5sRJvSBJUigp1EPBtdu6+qSgKffAITPXina4ht
-	 AbAuyBIk6/dAF68yu/qIuHaUMjh66e7tyOyrXPVfWhmflnaqsCiU4d0HMoYswoOlBBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046561;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=FnhgQosKWB0spYg5j4AilUbQ/vsDrRnWSU25w/Llxs0=;
+	b=iB447I3ED5JtXvfdxmRoMMt/tKUVZKPIBRk1+a/Qpc+Tqy2cfN4WCCqLWfDSYoFEiPeF
+	 61oOf+7Hsq5VnopTjr24vYq/10Jjhukf7Pnx0YjqAv5s/Ro00rcrkDxnEYQJzJwQS+HyS
+	 qXtInT3LAoyNulZoEXlZvTLEsMKmNrM8eEk619rjHyH6Z/wjRf+ebzlu6Uw0HhyFHJzNW
+	 GU8t2WZwt9eMcSPg5OZqSib4pqwzlLWVKX4U2tw7SJLF7SR3JUcLMTeiuGwoeQV5E7xnI
+	 GhZj2rgAkdaZMao6MPc8oT2ta3xnbPmDUJIuvGs7FTgDusMb+fqICnITRag5Ab58Lew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TOcVUKkz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B5u2DCHM;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqUJc5Nv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1757606A31F
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:22:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1757606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC4C606A31A;
+	Wed, 23 Dec 2026 17:22:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TOcVUKkz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B5u2DCHM
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFpX7g4119643
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:22:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=lJ9/+hlAN3Le6oMPCPOhMhYH
-	Z7Fj2+WM3ZWBavVnAIA=; b=TOcVUKkzZw9/nrDj1Wq6BpNQ0IA4CDMVwDgGY8bt
-	xxe+Jja3q8xT8VHwWzLfErXPEqSxk6GV+GEhR1ckgPNKG1YpyPWQ9TJOxbYxiCfU
-	YQt1976DXBQ34s5oDbm6+RBJ7BWtk3aoiKZ1av+StPYhGA8EpeJTiHUYikOCKbD2
-	kzdhhyB7zG8KvHlqmZoIsUR3pBzsJkr/d6KTLuGOYL88Hj3DaVuJrl1qWBZ14VBq
-	nVTyDDS6h/YQTKNd6BkU9QayTiingnXK5xB0MRfhbKHV2/UsDrl8Os+Y+zK4YXRO
-	i2xE8sHHum01X0UZwAT3oScJ7g3EB01GH6Rk3vlvhwTaLw==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrb3yspdk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:22:27 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94d50bd21f9so374836485a.1
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 09:22:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798046546; x=1798651346; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lJ9/+hlAN3Le6oMPCPOhMhYHZ7Fj2+WM3ZWBavVnAIA=;
-        b=B5u2DCHMoGB1rWQnS1JUTZPIQa5Ov10q3uEqeNNlTmS73hgX9ozXtGo8Qc5EY1W9rk
-         sS2xzGrousKm/PYf99aL3HAs8eKl8Bo2X1bw7PgxQp5z6xXcwAmWklZ1AzeQMUs2WflR
-         mxr+Ow5EGavTyHy3blIjIjjFEWHnQaxECdJhBO9gVFPw/vyKKonrOW3Wjr8UCUZ8DADT
-         qW6FaDlywkMCZHPBlqLLbkSW6rmm2ynuDvMnJtmnkt4COIc/fjIqMIJv0P2ozYst83GN
-         ga/Yz+LGinVThIaUI9EH0aEkAuseVKZ9voNaIQKEpsILnU7DBobru7unIdwZAjDEXwA8
-         kchw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798046546; x=1798651346;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lJ9/+hlAN3Le6oMPCPOhMhYHZ7Fj2+WM3ZWBavVnAIA=;
-        b=0UcRU2/ozkuTqcD2ns8js5xOhWjZrg8+kIEUdQvbhW9H2RbkWqd5qTJZ2PNfGD5vLj
-         dXhtUhWc8H3VWV2ms3rdmA4didXaHZbbdUXI2yGfi7zCs75dzWFK0QTLfwmrSz2W5642
-         GAzzxy/FZSRhdgGuxMefuCGV1Gsr7XmJKSeRqmoUybZ82HM561JkA8t3oY5dxf2a9VYv
-         rpdSGBz48wMpmgpjyK4J5xS6wbc2QxqYAfAesyvhJYI3HPssqFM0epZFE5BiI7GxevNW
-         Bs5uNIOc6FrRZfJ4nFBrLEllUv9TYFCNuCHJ2sh0gM/Ns/LsYvTTpHbyBqlfi7qocaEU
-         5BMQ==
-X-Forwarded-Encrypted: i=1; AL+hErFv5md8ZRHSqDdxUHDnqn7mNo7h8AuM4xplpd7jhAAb8boW/zR8DdB25Z24FWQ2OKkPUx8vG3N/ZpWs@vger.kernel.org
-X-Gm-Message-State: AB4q+uG94CAkTcPGqhHx1B6f42KQBhdpPu1sGf/5zzJOf9Vk9VY341A4
-	grmNv1iDu+2RqCCtT+W8f8Qk8FstRxCQU0NE6pl/BrfKvUhoP6zmHrds9Zh8tQ/GT3nAe6XLxNk
-	KS3k05Jd+4i5QVmMPNWd2uENz6IRkCUKZ4i/1jUC66gd6LMapPLIlP8Vr6jQIuXVI
-X-Gm-Gg: AZFdTZfXjhjpjhZnZQN2dVK/wFNoKUyVFcIU90C06E9H4ZJBn0vR9m56oB2cGPkCiXt
-	4uICCXy8xoCYssOVp4QZ5hwitxR9VkGwWiBihxgqGUjTBWwOWYFTKHfH4DEDReM46df2Xu62CtS
-	XO2bo8CX5hWDNiEH4wWffQM6cwtp1Q8UNkSvzgXrrwgyIxMOdxwo6133dvsrNt496VUnsX3nE6t
-	hN3qSdOVB4qlD0DJuirdi7a4UKLtheYxAMnYizphcbVEPvR1cUOvqiBOzhn7J7OiWVmsg9JtrhW
-	TreOeYoCFp2smhWd6pB6w1qLt7CEgwnBnDicCP+etc34NJuR1mdxyx14fN+Gs0hzpZSgGsF7qBP
-	Qk3wu3Mzc240SVIGlVYxq+fcIR3jBWtCOUGs9jkn0q8McRNSU9+RXBAAoBERVuaI/BUVdqCIFGw
-	Q=
-X-Received: by 2002:a05:620a:2848:b0:94e:5f64:c994 with SMTP id af79cd13be357-9562c9bb853mr1077004085a.47.1798046545908;
-        Wed, 23 Dec 2026 09:22:25 -0800 (PST)
-X-Received: by 2002:a05:620a:2848:b0:94e:5f64:c994 with SMTP id af79cd13be357-9562c9bb853mr1076995285a.47.1798046545287;
-        Wed, 23 Dec 2026 09:22:25 -0800 (PST)
-Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13c5eb94asm7271440f8f.43.2026.12.23.09.22.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:22:24 -0800 (PST)
-Date: Wed, 23 Dec 2026 18:22:23 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Serge Semin <fancer.lancer@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
-        Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Richard Cochran <richardcochran@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
-        Jose Abreu <joabreu@synopsys.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
-        netdev@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
-        Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>,
-        linux-rockchip@lists.infradead.org,
-        bcm-kernel-feedback-list@broadcom.com
-Subject: Re: [PATCH RFC net-next v2 09/11] net: stmmac: qcom-ethqos: Support
- external XPCS
-Message-ID: <aywDTwRkzwSJcCsS@lore-desk>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqUJc5Nv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 393BA1F000D9;
+	Wed, 23 Dec 2026 17:22:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798046561;
+	bh=FnhgQosKWB0spYg5j4AilUbQ/vsDrRnWSU25w/Llxs0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QqUJc5NvDqUZ4HHEV7seLLVS+1+HSR3dFlSF7f5omPY5p1sxyCUg6RvRix7getnfS
+	 U2Kl4WvzYT0eMwgIPqENrkv4bDZhbVMy7hiuzfRcWL6HwAQt92cij6eRp6Y+B9zy9B
+	 zrwxLXcjqNS98i1gd6pLuCIz7CMn1dEsgyA/nnwJRSHgmeB3ObbqeAoMEcEEqmV1qX
+	 9aU0WBMqPeIimUkwWoY/rgtWWt0CMFLRFDWJIMJtRwPDL16vFB9v+HSf30HIklY/B7
+	 72AW83HLOqB7tr7PIUr7cylfZcdQBoxHDc8esk4JXSvbwGRbrd2PB+f8cfV3H96v/T
+	 ioXimUG9lUTbg==
+Message-ID: <sashiko-outbox-286466@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC net-next v2 01/11] dt-bindings: net: pcs: describe
+ Qualcomm XPCS
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mohd Ayaan Anwar" <mohd.anwar@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-1-8c0578d96f8a@oss.qualcomm.com>
 References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
- <20261222-qcom_xpcs_nord_emac-v2-9-8c0578d96f8a@oss.qualcomm.com>
+ <20261222-qcom_xpcs_nord_emac-v2-1-8c0578d96f8a@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -147,158 +61,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="NieVKY1vO2kAtWpx"
-Content-Disposition: inline
-In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-9-8c0578d96f8a@oss.qualcomm.com>
-X-Proofpoint-GUID: paM0KHty-8xIR5qcHi1-epPLCVWF0RCs
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfX2q8HmY7MI+MB
- Lm7MqXX7ts6RRWAwqW94LeONjv2JmD/wIx+Jmtzrw9M2D49HoOxlxhrp5mrBiaPUUL2jWeLrv7+
- Qb7XiDdOfOeEWQOnLBBGsHsVZDNCLymcQutBkSUD9ZUMdfugAEjX9R2nRYbkiG2ssEeg9l6kcei
- iwY41KIkN2O+Pj6KytwS6glXHoLlNQz3TWnFhm6nnsLfg7T16A145vh6KIkXXu5VbhuUVLFgjEp
- tde9HAqFZ3Ut54bhFZkQ4CUhPzSDUvXHHxS3MLj6FzN9bWMtP89KM7az9NfIHZVvCY1zqaBdc9e
- CN569vIH5TYDpvXOl8Es2ZFMgfe0vIoMdnKyfnA6VMpgluM2d0SiM4UzcIneya2j/cCipsgISEG
- eFRBUHUpNhLyyCOv3Oov9zIuT77PuOf9QYVM5zxiaKcCIR05O9G1bhT0sRKKhkoniitC4H+auBg
- TVlFUWYB8Q5uRlaFWOQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfX0dvhUovShW0B
- OF2mITOlmxCcwMqAcNIZiEOZM8PV3v1ajv1YnGrQTWhL+EOEd1gOuplKljweprv1YffY4YqciUH
- afs1ZrCy2p0lMdpM/U2FYf0FaXV4DhM=
-X-Proofpoint-ORIG-GUID: paM0KHty-8xIR5qcHi1-epPLCVWF0RCs
-X-Authority-Analysis: v=2.4 cv=c78+0h9l c=1 sm=1 tr=0 ts=6b2c0353 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
- a=jV6hWrzWnG3n0aLDe54A:9 a=CjuIK1q_8ugA:10 a=w9IuGzZL_JzChWB9GSEA:9
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230067
+Date: Wed, 23 Dec 2026 17:22:40 +0000
 
---NieVKY1vO2kAtWpx
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: net: pcs: DTS examples use 2-space indentation
+  instead of 4
+--
 
-> Add support for an external XPCS, following the Intel stmmac glue
-> driver.
->=20
-> Resolve pcs-handle in the PCS initialization callback and create the
-> XPCS with xpcs_create_fwnode(). Destroy it through the matching exit
-> callback and return the phylink PCS from select_pcs().
->=20
-> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+commit c64f1ca55beaf1d4f1bbf5e9fbf3f1d7019fa455
+Author: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 
-just a nit inline, fixing it
+dt-bindings: net: pcs: describe Qualcomm XPCS
 
-Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+This commit adds a Device Tree binding schema for the Qualcomm DesignWare
+Ethernet XPCS, describing its register aperture, clocks, and power domain
+for the Nord SoC.
 
-Regards,
-Lorenzo
+> diff --git a/Documentation/devicetree/bindings/net/pcs/qcom,nord-dw-xpcs.=
+yaml b/Documentation/devicetree/bindings/net/pcs/qcom,nord-dw-xpcs.yaml
+> new file mode 100644
+> index 0000000000000..4d19efa2ae40b
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/pcs/qcom,nord-dw-xpcs.yaml
 
-> ---
->  .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    | 45 ++++++++++++++++=
-++++++
->  1 file changed, 45 insertions(+)
->=20
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
-ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> index d24509a4b4d7..a5f0be3dbfd1 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> @@ -5,9 +5,11 @@
->  #include <linux/of.h>
->  #include <linux/of_net.h>
->  #include <linux/platform_device.h>
-> +#include <linux/pcs/pcs-xpcs.h>
->  #include <linux/pm_domain.h>
->  #include <linux/phy.h>
->  #include <linux/phy/phy.h>
-> +#include <linux/property.h>
-> =20
->  #include "stmmac.h"
->  #include "stmmac_platform.h"
-> @@ -869,6 +871,43 @@ static int ethqos_scmi_setup(struct qcom_ethqos *eth=
-qos,
->  	return 0;
->  }
-> =20
-> +static int qcom_ethqos_pcs_init(struct stmmac_priv *priv)
-> +{
-> +	struct fwnode_handle *pcsnode;
-> +	struct dw_xpcs *xpcs;
-> +
-> +	pcsnode =3D fwnode_find_reference(dev_fwnode(priv->device),
-> +					"pcs-handle", 0);
-> +	if (IS_ERR(pcsnode))
-> +		return PTR_ERR(pcsnode);
+[ ... ]
 
-I do not think we need the check above, right?
+> +examples:
+> +  - |
+> +    ethernet-pcs@1a14000 {
+> +      compatible =3D "qcom,nord-dw-xpcs";
+> +      reg =3D <0x01a14000 0x5100>;
+> +      clocks =3D <&csr_clk>, <&eee_clk>;
+> +      clock-names =3D "csr", "eee";
+> +      power-domains =3D <&power_controller 0>;
+> +    };
+> +  - |
+> +    ethernet-pcs@1a94000 {
+> +      compatible =3D "qcom,nord-dw-xpcs";
+> +      reg =3D <0x01a94000 0x5100>;
+> +      clocks =3D <&csr_clk>;
+> +      clock-names =3D "csr";
+> +      power-domains =3D <&power_controller 0>;
+> +    };
 
-> +
-> +	xpcs =3D xpcs_create_fwnode(pcsnode);
-> +	fwnode_handle_put(pcsnode);
-> +	if (IS_ERR(xpcs))
-> +		return PTR_ERR(xpcs);
-> +
-> +	priv->hw->xpcs =3D xpcs;
-> +	return 0;
-> +}
-> +
-> +static void qcom_ethqos_pcs_exit(struct stmmac_priv *priv)
-> +{
-> +	if (!priv->hw->xpcs)
-> +		return;
-> +
-> +	xpcs_destroy(priv->hw->xpcs);
-> +	priv->hw->xpcs =3D NULL;
-> +}
-> +
-> +static struct phylink_pcs *
-> +qcom_ethqos_select_pcs(struct stmmac_priv *priv, phy_interface_t interfa=
-ce)
-> +{
-> +	if (!priv->hw->xpcs)
-> +		return NULL;
-> +
-> +	return xpcs_to_phylink_pcs(priv->hw->xpcs);
-> +}
-> +
->  static int qcom_ethqos_probe(struct platform_device *pdev)
->  {
->  	struct device_node *np =3D pdev->dev.of_node;
-> @@ -956,6 +995,12 @@ static int qcom_ethqos_probe(struct platform_device =
-*pdev)
->  	for (i =3D 1; i < plat_dat->tx_queues_to_use; i++)
->  		plat_dat->tx_queues_cfg[i].tbs_en =3D 1;
-> =20
-> +	if (fwnode_property_present(dev_fwnode(dev), "pcs-handle")) {
-> +		plat_dat->pcs_init =3D qcom_ethqos_pcs_init;
-> +		plat_dat->pcs_exit =3D qcom_ethqos_pcs_exit;
-> +		plat_dat->select_pcs =3D qcom_ethqos_select_pcs;
-> +	}
-> +
->  	return devm_stmmac_pltfr_probe(pdev, plat_dat, &stmmac_res);
->  }
-> =20
->=20
-> --=20
-> 2.34.1
->=20
+[Severity: Low]
+Should the properties inside both DTS examples use 4-space indentation
+instead of 2?  DT binding schemas expect 4-space indentation for DTS
+examples, and 2-space indentation triggers indent-unit-strict warnings
+under scripts/dtc/dt-check-style in strict mode.
 
---NieVKY1vO2kAtWpx
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaywDTwAKCRA6cBh0uS2t
-rP77AP9m5gjsd9Z1z2W0WfmUDhPqXCq5+fuH+YoIHOhS91U0VgEA5wukiZzSiYxP
-9icBzmIAGwFz6ZVjD0oHhwL8bGcDuw4=
-=3//p
------END PGP SIGNATURE-----
-
---NieVKY1vO2kAtWpx--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-qcom_xpcs_=
+nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com?part=3D1
