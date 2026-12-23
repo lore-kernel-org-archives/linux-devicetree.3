@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798005892;
-	b=grwkK/d4F5hzIMVyePkC5H555e99HbhThzKQGpNBJvD12yDuU8ftg5An7aOwFjcLYACm
-	 KirTOHPwgJ4CNOsT1t7cqSFiBRd8QE+vf7F51c2Do2p8HeDvuGILaQrtbnouoNJTyGdZe
-	 jEbHtpPEOc5JXoiLzyLvG4u09JpSLH5XmuIsoSaZHzYdr2wC72SCpLRd6QAgpfqYho8x5
-	 Lmtrjf85Qr+aNwWgWFuP/N2YPKigp3mR1dCaInaCOZ4aAQZeHlmaXJe6qDy2mlEPyA9rV
-	 QZ+IwIMuwCmytXGgdov0bQnNS0iMEv9J4TAyc6xdtqnjBR4DqrUnpTjd60/FexJuvVQ==
+	t=1798005898;
+	b=SEo5TO5ryPAQ+54yDDdgq5ObZe6hnadny/WWNGj+BQa0An8Iq4v/lWEpsmHwIowpgh3W
+	 Bg5EDBmTo9YprUh5hWRlWKseVEskSiUjIqWwV1Jbud0TrmJoC/taABZM5wxCYESzfamYX
+	 xc2D1ldRMARJYJlZ0JoCVN7B6730fTSHR5OsTRsCxHe0rF2A7IA+DRFdf1vH1p3G439iM
+	 j4PRK7JEgFEQJu8UPg/H/oSyv9AnroVBUNOz72OMG6+Xikp5u/Lmk2fEwfunR1ky1bDMe
+	 XC+MQI5MDkgzoT6qLOOYBtBiq5ihTwTifndkmFbWuYAG0q78dqbY0M3Ulw4ueyemB4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798005892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798005898;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=FEmXctHBqftpVj9AOinfystpOsCo0aCG7m3arNF5B/o=;
-	b=JHA+LK8AeQNokEcUq+083j2Kqui89Vi+iAt1d0/dVEIFMpnt5/GeVYlmc75ziAbGZeaW
-	 2s2rB0Y4l82Q11O6ICAPXovRxXmpWLHpT1bKJkMEJ7BtbkA7xv0PPk7cA+ENF+w+mwkDb
-	 Gdz8hC+bF71q+SiM3Ag93CEj2xtfHeFvfDnQ4R8ZQ+hwRkctjLGduFG6o1f9Ad/ZY6Xrw
-	 A3btdC53wuo2RLxGjzWippMrOGVlOPPUIScMr+r7QGiP2AOLYxxlWTydf1CSjVo4AsqNr
-	 519H6EQzszv5dESfZvIDZpkQyTYfDk6M0n8ec+PeqxR3QWAcVcIQYIGpDANAlVxoAVQ==
+	bh=GkVfAJ4Iky1cf4WMFsclwtCWpf1H14xpBQ/Ru9MhTiA=;
+	b=WK7GXxX9+h4dEVJChre5C0IGjKpVcu1rlRacPEfwWAmVb9j/0ytLGVdMmB8XTpOrP2/W
+	 lxdnF+8pDz+EGwbrOX7eeCjFR9L0D+Ae/2DqjzSqTbszOmFzaJTyXEGWZSJ9yIScMdaiy
+	 1ZUGu9mCZrENOpIb8pb3zabUg0oXFD758JzGlnDVGqqC7CZx7p4nzJP3+yKWHA0I8p87n
+	 xb1vVCxhj5MK5vcYEwKrS9fyM/m4uxuOFliX/GK5doHHoT5amuhvVJsmiUKwEAb0zDjgY
+	 143nhhPelWvZJ4ieDaIBxE04oDZS8RdXZzU9YnYXVldcuW8UXh6o0boYiy/c7Mub/ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tv1AFdmw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HitaSqYs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3506606A339;
-	Wed, 23 Dec 2026 06:04:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B765606A31A;
+	Wed, 23 Dec 2026 06:04:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tv1AFdmw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C80E31F008B4;
-	Wed, 23 Dec 2026 06:04:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HitaSqYs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B77221F000D9;
+	Wed, 23 Dec 2026 06:04:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798005892;
-	bh=FEmXctHBqftpVj9AOinfystpOsCo0aCG7m3arNF5B/o=;
+	s=k20260515; t=1798005898;
+	bh=GkVfAJ4Iky1cf4WMFsclwtCWpf1H14xpBQ/Ru9MhTiA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Tv1AFdmwfR/0S6u/ea6wAmMHeSjj1UowtbAeWEU9E4qSEco2y4fNyVs2/ApJIENw4
-	 vcOJDzZ5prHIy6Kom4sMgFbjcxAEXjh0hdn17aGSX/7Y2+EnfPalm3BotQBM9446Nh
-	 SequdexS/yZSct/EhNxLUFze5UYGny24PeXZq6+Jres4pFSqm4Ki/h5aR5iKQVh+kS
-	 k8Ep10gHmjF0ziEOOpPI2gJkEOg4nEHJ9frOFWLEVu7gDsJwJopYY2sTNudeLEtfae
-	 wgjeHxde2eKS7tb96jwwGKfgVynQ28cod1fIgq2QoWk9pOgLuF/c0HDFBRIXxpsZJf
-	 4gPZHcnz4tORw==
-Message-ID: <sashiko-outbox-285620@kernel.org>
+	b=HitaSqYseJuyETR8gyFKsdgZ8C8Zsb4Oo0KTgaIoLv2qOHNa99S1YjJ6NbgjQp4Vf
+	 zlM8PG6e7qOeE0elfo+5ZcREnb9N4LgvG1mPc3dA/+SoAKJW2O/Jzbde+i/5acWZtK
+	 sK9YoZ5J8JKXejxYr5hdygpL/UoEsUP/vEY98BPL+/szdyTRQVRVJiXQT5IJ6YmPDY
+	 pr5uQoePQdNOUOBIams2e3SCoEgnRd0V5gPYty+6zlZGNmCM1hLj53sYeabFbx899G
+	 Yr8d5usxlbK4Gj1n//nrbEEgBksqwmDvgz+MF4hYaL0UeNnw8J6Iakt/k0mty3u/05
+	 AN2kPFQzHoWNA==
+Message-ID: <sashiko-outbox-285621@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 15/22] arm64: dts: qcom: sc8280xp: Add OPP tables for
- PCIe controllers
+Subject: Re: [PATCH 21/22] arm64: dts: qcom: hawi: Use per-data-rate PCIe
+ OPP entries
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Krishna Chaitanya Chundru" <krishna.chundru@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261223-qcom_pcie_opp-v1-15-972210baf487@oss.qualcomm.com>
+In-Reply-To: <20261223-qcom_pcie_opp-v1-21-972210baf487@oss.qualcomm.com>
 References: <20261223-qcom_pcie_opp-v1-0-972210baf487@oss.qualcomm.com>
- <20261223-qcom_pcie_opp-v1-15-972210baf487@oss.qualcomm.com>
+ <20261223-qcom_pcie_opp-v1-21-972210baf487@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,125 +61,82 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 06:04:51 +0000
+Date: Wed, 23 Dec 2026 06:04:57 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] arm64: dts: qcom: sc8280xp: Gen3 PCIe OPPs downgrade CX from
-  NOM to LOW_SVS
-- [High] arm64: dts: qcom: sc8280xp: pcie4 OPP table halves
-  GCC_PCIE_4_AUX_CLK rate
-- [High] arm64: dts: qcom: sc8280xp: PCIe opp-level overwrites CX vote
-  to MIN_SVS
-- [Low] arm64: dts: qcom: sc8280xp: stale device required-opps kept on
-  PCIe nodes
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] arm64: dts: qcom: opp-level overwrites required-opps pstate in
+  _set_opp()
 --
 
-commit f672b52dd65f993dcdf26aeb1b4387648776ed49
+commit b5d019e3b6c1012590fa2d4d7a8f92ef23971565
 Author: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 
-arm64: dts: qcom: sc8280xp: Add OPP tables for PCIe controllers
+arm64: dts: qcom: hawi: Use per-data-rate PCIe OPP entries
 
-This commit adds OPP tables and operating-points-v2 properties to the
-five PCIe controllers (pcie2a, pcie2b, pcie3a, pcie3b, and pcie4) on
-SC8280XP/SA8540P.
+This patch splits the PCIe0 and PCIe1 OPP tables on Hawi into separate
+entries per link speed and lane width, setting opp-level to the PCIe
+generation number on each entry.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi b/arch/arm64/boot/dts=
-/qcom/sc8280xp.dtsi
-> index d17475c3e66c9..18af376b21e3e 100644
-> --- a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
-> @@ -2175,6 +2175,8 @@ pcie4: pcie@1c00000 {
->  			linux,pci-domain =3D <6>;
->  			num-lanes =3D <1>;
+> diff --git a/arch/arm64/boot/dts/qcom/hawi.dtsi b/arch/arm64/boot/dts/qco=
+m/hawi.dtsi
+> index 6b0a0ff0faa45..9e4c6cb245cad 100644
+> --- a/arch/arm64/boot/dts/qcom/hawi.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/hawi.dtsi
+> @@ -2982,39 +2982,52 @@ &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
+>  			pcie0_opp_table: opp-table {
+>  				compatible =3D "operating-points-v2";
 > =20
-> +			operating-points-v2 =3D <&pcie4_opp_table>;
+> -				/* 2.5 GT/s */
+> -				opp-2500000 {
+> +				/* 2.5 GT/s x1 */
+> +				opp-2500000-1 {
+>  					opp-hz =3D /bits/ 64 <2500000>;
+>  					required-opps =3D <&rpmhpd_opp_low_svs_d1>;
+>  					opp-peak-kBps =3D <250000 1>;
+> +					opp-level =3D <1>;
+>  				};
 
 [Severity: High]
-Does enabling OPP management on pcie4 halve GCC_PCIE_4_AUX_CLK from 19.2 MHz
-to 9.6 MHz?
+Does setting opp-level alongside required-opps in pcie0_opp_table and
+pcie1_opp_table overwrite the power domain performance state voted by
+required-opps?
 
-devm_pm_opp_of_add_table() calls _update_opp_table_clk(), which binds
-clocks[0] (GCC_PCIE_4_AUX_CLK, assigned to 19.2 MHz and shared with
-pcie4_phy) via clk_get_optional(dev, NULL).  Each dev_pm_opp_set_opp() call
-then passes opp-hz (2.5, 5.0, or 8.0 MHz) to clk_set_rate() on that clock.
-
-Unlike pcie2a through pcie3b, gcc_pcie_4_aux_clk sets CLK_SET_RATE_PARENT
-and its parent gcc_pcie_4_aux_clk_src has both 9.6 MHz and 19.2 MHz entries
-in ftbl_gcc_pcie_0_aux_clk_src.  Every OPP in pcie4_opp_table therefore
-drops GCC_PCIE_4_AUX_CLK to 9.6 MHz for pcie4 and pcie4_phy on probe.
-
-[ ... ]
-
-> @@ -2224,6 +2226,34 @@ pcie4: pcie@1c00000 {
-> =20
->  			status =3D "disabled";
-> =20
-> +			pcie4_opp_table: opp-table {
-
-[Severity: Low]
-Should the static required-opps =3D <&rpmhpd_opp_nom> property be removed f=
-rom
-pcie4 (and pcie3b, pcie3a, pcie2b, and pcie2a) now that they have OPP
-tables?
-
-Leaving it causes __genpd_dev_pm_attach() -> genpd_set_required_opp() to
-issue an unconditional synchronous RPMh vote for CX nominal on every attach
-and deferred probe retry (even on Gen2-capped boards such as ThinkPad X13s
-pcie4) before qcom_pcie_probe() overwrites it via OPP scaling.
-
-[ ... ]
-
-> +				/* 8.0 GT/s x1 */
-> +				opp-8000000-3 {
-> +					opp-hz =3D /bits/ 64 <8000000>;
-> +					required-opps =3D <&rpmhpd_opp_low_svs>;
-
-[Severity: High]
-Does voting rpmhpd_opp_low_svs on the Gen3 (8.0 GT/s) OPPs regress commit
-8b8ec83a1d7d ("arm64: dts: qcom: sc8280xp: add missing PCIe minimum OPP")?
-
-That commit set required-opps =3D <&rpmhpd_opp_nom> on all five controllers
-because Gen3 requires CX nominal when no other consumer holds it up.  With
-operating-points-v2 added, qcom_pcie_probe() calls qcom_pcie_set_max_opp()
-before link training, overwriting gpd_data->performance_state to LOW_SVS.
-
-This risks Gen3 link training failures or speed downgrades across all five
-controllers.  Voting rpmhpd_opp_low_svs on every entry also means CX never
-scales with link speed, contradicting the commit message.
-
-> +					opp-peak-kBps =3D <984500 1>;
-> +					opp-level =3D <3>;
-> +				};
-
-[Severity: High]
-Does combining opp-level with required-opps on these single-domain PCIe
-controllers clobber the CX vote down to MIN_SVS across all five tables?
-
-Because each controller has a single power domain (PCIE_*_GDSC, a subdomain
-of SC8280XP_CX), __genpd_dev_pm_attach() binds dev itself as
-opp_table->required_devs[0].  During scale-up in _set_opp() (including
-qcom_pcie_set_max_opp() on probe and resume):
+Both pcie0 and pcie1 have a single power domain (GCC_PCIE_0_GDSC and
+GCC_PCIE_1_GDSC), so __genpd_dev_pm_attach() points
+opp_table->required_devs[0] at the PCIe device itself.  During probe and
+resume, qcom_pcie_set_max_opp() scales upward through _set_opp():
 
 drivers/opp/core.c:_set_opp() {
-	...
+    ...
 	if (!scaling_down) {
 		ret =3D _set_required_opps(dev, opp_table, opp, true);
-		...
+		if (ret) {
+			dev_err(dev, "Failed to set required opps: %d\n", ret);
+			return ret;
+		}
+
 		ret =3D _set_opp_level(dev, opp);
-	...
+		if (ret)
+			return ret;
+    ...
 }
 
-_set_opp_level() passes opp->level (1, 2, or 3) to
-dev_pm_domain_set_performance_state() on the same dev, overwriting the
-required-opps CX vote.  PCIE_*_GDSC passes level 3 untranslated to
-SC8280XP_CX, where rpmhpd_set_performance_state() clamps it to MIN_SVS.
+Because opp-level is now populated, _set_opp_level() calls
+dev_pm_domain_set_performance_state(dev, opp->level) right after
+_set_required_opps() on the same device, replacing the RPMh corner (56,
+64, or 128) with the raw opp-level value (1..4).
 
-If the link then trains at max speed and width, qcom_pcie_icc_opp_update()
-hits the early return in _set_opp() (opp =3D=3D opp_table->current_opp), le=
-aving
-SC8280XP_CX stuck at MIN_SVS.
+When the link trains at maximum speed and width,
+qcom_pcie_icc_opp_update() returns early on old_opp =3D=3D opp and leaves
+that state in place.  On scale-down, _set_opp_level() still transiently
+drops the state to 1..3 before _set_required_opps() restores it.
+
+This immediately corrupts the GDSC performance state, contrary to the
+commit message claim that voted performance states are unchanged.  Once
+gcc is parented to RPMHPD_CX, those 1..4 values will pass through to
+rpmhpd_set_performance_state(), under-volting CX during PCIe operation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-qcom_pcie_=
-opp-v1-0-972210baf487@oss.qualcomm.com?part=3D15
+opp-v1-0-972210baf487@oss.qualcomm.com?part=3D21
