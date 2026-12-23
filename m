@@ -1,60 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798047007;
-	b=XSqFEZadZSVBSExG6VsA314/GboeVo/HNdQRCliOB6zD7uw0Sh4TBaqsJaOjufSiNQ5w
-	 S4Uksc9ciMD1yQcvur9/wMZGcHghpf6+ClYk2XhSPLXs/yO4upmAJNJHDNCmZd0P3cZlB
-	 WHObPh2jxFwB+6u+ga0XbATL+MDXNzHBPy/+ktrIwFSM46wLDK1oN4MdNphaeIllQH/jT
-	 D2eA7d1ybMtCKe9sbmvdQcV6pRqkBijx90wc4R6jsuaz51u1xo7VvpNAmnNkijFibe9Lz
-	 0Q6+/Ke/40G9BYxSrNpGaTUA0znr5ZTs9p9Hy2BPoOxzueZ4OJyOvyctjHD0313X2/Q==
+	t=1798047123;
+	b=aRHfm0cnrVF4EZWGW+EoPYUFQ+k0Xz74gcU0fz8rYM2Iz093R9Xp8gk9Ue191oIOoGBP
+	 jOTTpiWib8Bmj6w8JloOXx9NqhlwEWGW/L7PohO+8y3eqeImtKBOVEZPXe/SkExCJ1+kJ
+	 KvPPo2eNW3M5a1RDD6RDRuBDeeabUu0B+YfPLcV1l44HYGOAbK6v1+GNa7sMs9SMNoV13
+	 nDaaUpbH71vscw0m7XGDN+9vIMMQtMLsIyguAA18MNkeAr2s0NYzrp2sGhNsLgjjbyeAV
+	 oxbZmTVjxBM7DL3J1FApCf+0vomy55w+XUYj3Cvsq44UBmSBUR02A039pV2s+gMNlNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798047007;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yzXqHO0ckSk5+DYHWJvPccDTHIE60FaEv4rU6Vplq40=;
-	b=mZOfECuO9NXFMZ/FQGQBZJOwCLRSTY5ylCfZmOkBg9lHudohPapq0T54Vk/owSPoxHWZ
-	 +B/Gm2uVerScvOTulw/3/CkHxbvYXGM9w8up85OH704bH+JaXxJwEVagYpV1Iu5Xo6Xrx
-	 cVWvk0i0DzDiMCO7DtCsA3tjfe30A0BQ90dE1K1SyDYv2Mudx5mpH3EPJGEfIIV9X17KO
-	 UDgs6ep1FXNrHR7hNveGT+3iod9DIDNxBU1H/VytMC/IF57JmNSpGRw85KAI4mJoDnvVr
-	 ePXbnvARLVEKiZV0RS2Ds/F0dVCpfVIDqark86M8ZNPY7Nauu9iYLDES2iwl/s0CBhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798047123;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Y2lgfO9oHcZ8vt9w+kpzIw9cDQBzaJbpBwo3yxHZfl8=;
+	b=XJNBz8DTASmk0aVfd//9tMQLin+jHiShlprcreVfqF+W/gBh+tNFrV/X1IwynSkWYvnU
+	 xVopJVnrqsmdwq3rMzzdbBxoChHedRTtvBsW7nJhtGJoSpE990iDZtQHoG4tIuv9pydp5
+	 QeFRuFfAXiZ2Kj8SW12lQ9nvkmBomUzfjO70CIf5OIe3gems+SckGXhUBTZZ99pXuJHNc
+	 r90GsbO9VEhvOZNnlbGu/XIhS/Qe2RvelUcnx+fOJNHCGa0bOHwJU2vHgGyvWeHpCiuWo
+	 Ex+HfnjUET20IaMtxkvlku7EWpEo+5+gv9UTerLnzyOJmTKHMYXeAiutE6dSJOiLmRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhtFDiW6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLgr63AA;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C375606A338;
-	Wed, 23 Dec 2026 17:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5249606A339
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:32:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5249606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhtFDiW6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22BCC1F000D9;
-	Wed, 23 Dec 2026 17:30:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798047006;
-	bh=yzXqHO0ckSk5+DYHWJvPccDTHIE60FaEv4rU6Vplq40=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FhtFDiW6qC/KRv97sDfGruPlm0mLdEjiQ6Hww0imlA0H4A9mQOtOq7F5ItvtpLE9Y
-	 REcVbFZGUYa3C0f40J0bLuyzYA/gRZNsUrPbMnJKLScg3zV153cmafyYtYzxnlgviY
-	 ZG2+Nz1l74J/TPMe5nD22gUEpESVtU0wVVHAptcrBuKnTfrjYcxw4HVYtO70PlIfiY
-	 Y9V+Gt7T8ak+dz/vvTR1xl0bJKOlnPIKU9EDzEXXSpgRU5ornbhF5iVb8cBj4gDEJn
-	 qflzQJI8TUc3yejSETjVRozNtv/oyup4hi1OU1OIrhzaNx+OxYK4yjwe5ejeHvDjgn
-	 nSOq7heyW7acA==
-Date: Wed, 23 Dec 2026 17:29:56 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jonathan Santos <jonathan.santos@analog.com>
-Cc: <linux-iio@vger.kernel.org>, <linux@analog.com>,
- <devicetree@vger.kernel.org>, <marcelo.schmitt@analog.com>,
- <nuno.sa@analog.com>, <Michael.Hennerich@analog.com>,
- <dlechner@baylibre.com>, <andy@kernel.org>, <robh@kernel.org>,
- <krzk+dt@kernel.org>, <conor+dt@kernel.org>
-Subject: Re: [PATCH v2 2/3] iio: adc: ad4000: Use HZ_PER_KHZ and HZ_PER_MHZ
- for sample rates
-Message-ID: <20261223172956.2760c3b5@jic23-hlaptop>
-In-Reply-To: <ebb3b9c9e8e8854fcd356f42e1a5fc0b3900b3ad.1797985718.git.Jonathan.Santos@analog.com>
-References: <cover.1797985718.git.Jonathan.Santos@analog.com>
-	<ebb3b9c9e8e8854fcd356f42e1a5fc0b3900b3ad.1797985718.git.Jonathan.Santos@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLgr63AA
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso2140603c88.1
+        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 09:32:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798047122; x=1798651922; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Y2lgfO9oHcZ8vt9w+kpzIw9cDQBzaJbpBwo3yxHZfl8=;
+        b=jLgr63AA30980Vi6bdpHpUZZlkv26MJc9MPGMLdnGr+Z3rM5dNF63Adwpzxzhetij8
+         uGL19r365T4/qf5qVpdXnwowZBalcnZuD3bvTVzZSl4/TR1DB5yl1Ipt46pJXE1A70CQ
+         DEl5RMQ6/Fv/rC2/h3Kl4gHQjDxzZ2Ds0Gqs37qorxaG/gn0GNz1x0D0qRu92EPw6Nho
+         1sLKQ+kkYdWZf1SEFMqqRBFQWkL30v3ohAXlNsOtUTqFOUCLyX1VJ+z563NsnMU9HdWw
+         BkHpXCir81UDPsFVBHsFU6YI6wGLXur8sgPnU6V8r7Pi0P0NC9U5xzH8AkdIBU0eIvhE
+         VSBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798047122; x=1798651922;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y2lgfO9oHcZ8vt9w+kpzIw9cDQBzaJbpBwo3yxHZfl8=;
+        b=1S4Y7AWGnJO0H4pubnTC1frcz3tY6aKrph3l8dgyHx/cQOQGNAXvUyrXpQDA3HR3va
+         GzIo7dXRTmeryfj5bWRubE8ANB7fmCu8AlqlPzytx+4/dLzD66x8479WZfzXzfhxuQBj
+         JuBzagWq7IftwXiwslqP6CMmQa3HrHoyUgRVUsI5IzmvsHZqgeFFKoHbG7O/EUCnjAfs
+         TPQnmPeXzOuESg7CWP8+b0atIwLegsB51jethSKX6f24JNFyvweJPgttt9bUHz0pN8Uw
+         8SaPXpHnK7oP8sae6ZyJRIcelrpyWgRtkeK/H4eulDPZiuYYWbW6dVo2vowv1zximAMR
+         NtNA==
+X-Forwarded-Encrypted: i=1; AL+hErFWhs9shlClsks779sbG6OlAIPPhKwUDoHGsYxdGwOar2blQ2clzRCWo0CgnTyeRa3sD9/dFPS9YnmB@vger.kernel.org
+X-Gm-Message-State: AB4q+uHyLn6ft2YM3VrLUeFQW1TsXCZ9LKzPa3L3EtAOtV1rD7FD0/7v
+	ernTC+WWAJacLBMxn75tY/RyDXAnrMjTQkragl46QrmzWH5CzpQHgfJp
+X-Gm-Gg: AZFdTZfTy35mqLuKwuo9j1YAqTmz0SolSeDp93fba8sgeyjGVxV1Qhn1nTPTJgWgia7
+	cNKZg4fLj9T14xL6qHG3QRlUeJAvuV4ywqutefhFDn0KL8HUsQN1WgN1usISgneo6/YudKU4BmO
+	icKibb4URfqi76uAu9285OGRdoEpLDuWNjlHNSPnV8WhJDA2vxCrVQH4giM1lXubQrmr/QK515k
+	/+szp0nGakgM/zbS94+rhnNhbN/jzscV+hzFWUsfa2iqs+mYcvlnxzISWg8bAjDICmqR/KVgfKP
+	dEpiHfbykz4/LdVsVhax0YbonNTizineTsp/uAeIlfqYEekP1Iy81Ql1wjJwrYAq5hrgesFbFO+
+	97u3SVrNQf5uKfMA2xCLcMkyedE/bhRsT55EMfp9dG6qRUYS1gPnRCG7gziMs4iriQseQMRS2OS
+	7j3jjtCwZgEUXokCAoQKHqB1DoP270KScg0IzcHt4Eg3fJTJScWwwMhLjfqRiz1jU5253dYmyBZ
+	7uC0RCbcxqSETii++kKh3fxkwIwGSgSh53qp1WzK8gSVXOdptVEe5D/NLyZLy/Drg1YUlNYaLOO
+	MQVV/+csADJJsyFcpI2BaB9YUu1CwnvevdmzSeyFzPHh8+QSSp8UJebXWUtkjRolYqzTDJMlNf4
+	bhDkP9Otexa7LfQiuofDzaN+ojUaT4jWh5i9/jC/z
+X-Received: by 2002:a05:701a:6958:20b0:1c3:b66d:e147 with SMTP id a92af1059eb24-1c9b7db1eb8mr5814457c88.23.1798047121876;
+        Wed, 23 Dec 2026 09:32:01 -0800 (PST)
+Received: from theseus.tailc17344.ts.net ([2803:9800:98cd:8e7c:c46:a473:cdc:7e2b])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm47621922c88.8.2026.12.23.09.31.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 09:32:01 -0800 (PST)
+From: Franco Biasin <franconbiasin@gmail.com>
+X-Google-Original-From: Franco Biasin <franconbiasin+kernel@gmail.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Franco Biasin <franconbiasin+kernel@gmail.com>
+Subject: [PATCH 0/2] media: i2c: Add OmniVision OV12A10 sensor driver
+Date: Wed, 23 Dec 2026 14:31:37 -0300
+Message-ID: <20261223173139.3673586-1-franconbiasin+kernel@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,52 +102,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 22:34:03 -0300
-Jonathan Santos <jonathan.santos@analog.com> wrote:
+Hi! this is my first contribution attempt. I'm trying to add support
+for the rear camera of a Mi A2 Lite running postmarketOS. The bulk of
+the work was done by Claude Opus 5.5. I read all the code and ran as
+many checks as I could.
 
-> From: Jonathan Santos <Jonathan.Santos@analog.com>
-> 
-> Generic MEGA and KILO macros are being used to express frequencies
-> throughout the driver. Replace them with unit specific HZ_PER_KHZ and
-> HZ_PER_MHZ macros from <linux/units.h> to make the intent clearer.
-> 
-> Both pairs expand to the same values, so there is no functional change.
-> 
-> Signed-off-by: Jonathan Santos <Jonathan.Santos@analog.com>
-> ---
->  drivers/iio/adc/ad4000.c | 62 ++++++++++++++++++++--------------------
->  1 file changed, 31 insertions(+), 31 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/ad4000.c b/drivers/iio/adc/ad4000.c
-> index a33896b2cf97..d9e759d33fbf 100644
-> --- a/drivers/iio/adc/ad4000.c
-> +++ b/drivers/iio/adc/ad4000.c
+These patches add a devicetree binding and a V4L2 driver for the
+OmniVision OV12A10, a 12 megapixel 1/2.8" image sensor with a 4-lane
+MIPI CSI-2 interface. It is the rear camera of the Xiaomi Mi A2 Lite
+(daisy, MSM8953).
 
->  static const struct ad4000_chip_info ad7983_chip_info = {
-> @@ -459,7 +459,7 @@ static const struct ad4000_chip_info ad7983_chip_info = {
->  	.chan_spec = AD4000_PSEUDO_DIFF_CHANNELS('u', 16, 0),
->  	.offload_chan_spec = AD4000_PSEUDO_DIFF_CHANNEL('u', 16, 0, 1),
->  	.time_spec = &ad7983_t_spec,
-> -	.max_rate_hz = 1 * MEGA + 333 * KILO + 333,
-> +	.max_rate_hz = 1 * HZ_PER_MHZ + 333 * HZ_PER_KHZ + 333,
+The driver supports 4096x3072 and 2x2 binned 2048x1536, both at 30 fps
+in SBGGR10, with exposure, analogue gain and vertical blanking controls.
 
-I clearly missed these when reviewing before, but to me this looks very
-odd.  I'm keen on these constants for avoiding counting lots of zeros, but not
-so much as a way to express the 1, 333, 333 in the above vs 1333333 which
-is same number of digits to count.
+Testing: on a Mi A2 Lite with qcom-camss and libcamera's simple
+pipeline handler, on a v7.1-based kernel. The sensor probes on cold
+boot, both modes stream at 30 fps, 20 consecutive capture sessions power
+the sensor up and down with balanced regulator use counts, and switching
+between it and the front ov5675 (which shares AVDD) works. On media/next
+the series is build-tested only (W=1, clang), and the binding passes
+dt_binding_check.
 
-Maybe others have a view on this? 
+The board devicetree for the Mi A2 Lite is not part of this series: it
+needs the MSM8953 CAMSS node, which is not upstream yet. I will send it
+to linux-arm-msm once that lands.
 
->  };
->  
->  static const struct ad4000_chip_info ad7984_chip_info = {
-> @@ -467,7 +467,7 @@ static const struct ad4000_chip_info ad7984_chip_info = {
->  	.chan_spec = AD4000_DIFF_CHANNELS('s', 18, 0),
->  	.offload_chan_spec = AD4000_DIFF_CHANNEL('s', 18, 0, 1),
->  	.time_spec = &ad7983_t_spec,
-> -	.max_rate_hz = 1 * MEGA + 333 * KILO + 333,
-> +	.max_rate_hz = 1 * HZ_PER_MHZ + 333 * HZ_PER_KHZ + 333,
->  };
+Claude (Anthropic) was used to review the driver against media/next,
+port it to the current pad op signatures, remove duplicated register
+writes, make the supply power-up order explicit, check the frame timing
+against OmniVision's reference driver in Xiaomi's open-source Redmi 6
+kernel, run the tests above on the phone, and draft the changelogs. I
+have reviewed all of these changes.
+
+Franco Biasin (2):
+  dt-bindings: media: i2c: Add OmniVision OV12A10
+  media: i2c: Add OmniVision OV12A10 image sensor driver
+
+ .../bindings/media/i2c/ovti,ov12a10.yaml      | 109 ++++
+ MAINTAINERS                                   |   8 +
+ drivers/media/i2c/Kconfig                     |  10 +
+ drivers/media/i2c/Makefile                    |   1 +
+ drivers/media/i2c/ov12a10.c                   | 612 ++++++++++++++++++
+ 5 files changed, 740 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
+ create mode 100644 drivers/media/i2c/ov12a10.c
+
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+-- 
+2.56.1
+
