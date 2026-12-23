@@ -1,102 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798010483;
-	b=VpVN/O9009SSYDojvpTwRKnWr1yyZAXyzKZNH0DrgTPZmgE8SCiO+A3lJnazCPf7bZuv
-	 FSFppwTGvPVnep3yv26Y/ybH9j1n9fimkmni7LEMTQeTOd14fbmPWjC1ypvnREx+WZWQ1
-	 o6/ZXXQz0i3hIXsUbysi/TUZVOLgAaPu3hk0ZX4N8sij+uQB1/SNfBNtuIsRx0JyL+tKb
-	 7/JO05C7pRZztv5r15WeVDKesPsBd2gz6sTiMgGdeEH/0orSc4XqZdCMV9RHJWyT1pgcb
-	 4l/UFesD3nOLq8Fls4TupicU142FjrCXyh3PbSV2VzGYUdGzTJH0Olwo14wu8jnbIBQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798010483;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798011274;
+	b=Gx2P9JHaWto+j+klOulDgV4y/LpwE3FenHXKGtUH2nxqHiNEHKYLwk4YWrAupsfyAw0c
+	 ftgWEWEb+97UbwjHOqU8u9Wwjk9x7UjkDP7UiY4iD/tZ6t+HlyHImsC1v0qqZEJ0Zi/Y/
+	 gxFRXDJxZIGaDa0dKHECerI9mdpMCZCAv1dkVX0Ertz6j0b9IXdmE1AWQzXVulNxeArYa
+	 KHpoDQsrQytqoOQtjEhT/yRKQ3D5+rhiV08IJ8iKAhoKsuc2D9BOLxwqsNNy7beWWXKR1
+	 fHxaOIMHo9mu/0HkOvctnk/AY8ZVQ3ipNp/WuouFO5pjoQI9i9LDZ3nJyBTTVgGwSrA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798011274;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=z0Mf5vLxZvGi2ja9mpdE4NBX+s55eFRxS/GtW69hzF4=;
-	b=bUTbLI37ZBh+yTIWfXMQM6NQaslodabNvZrNy/iYqXyZ3qGdjRg+yZQQd36yWtOHtNOz
-	 Cuf4j9Uy9UMh+59+WjwqbY7BVGNhNqRDAMMrpvdsqdIP6R7Sg+VrONV87ialXojSOB7e1
-	 wbRxExI3FWt9Vn1cfG2xSckNfqSLOfJlonBEdYGuEfjjImuJ5/EeT7xae+9MLtUnH967g
-	 NFs+3nK6xdHVPfufLpJV4AG/utrpkOsZ5RvxSoWcUi0KI+N5OlL4Lm78jrYlaK0IFK8uw
-	 HwHGQOqloJY7LcSTub0D35eyNrwQdGiP1LfuYDs+hfGr7g8S98PI8Q+xnKZkm+1xtWg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pGfjhJ89/5RHG3hrzQ+JaChoia876/oP6zeN87ml1iw=;
+	b=2yH6ZmxD9KsJ2Lh36hJ04+IZPCQgoJg8KD8pnBSybdHnT8bfMPOXw1dXDFHVvp4NtaL5
+	 iEc5Ftw1bW9R+lz5rJ2bL8zi5tGfvPjU7mJLSEOhYdR9P0lyoJw51+WiWiZglUnzDMf54
+	 kp5caAHFM2XDx9Ixu+a0f7CWhql5QofwSTD2q38kyytcos62TrAklNNN0eiXiOf2HLQ8H
+	 1A/o44WAkvDybV4RiBA+cL4f2UqX4aBr+UjFf92ThXa6Q3ZoupZJjeFscCDtFssvmniTB
+	 2Nn1tJvkUvSwMHXwayGnIuo5DPKz36iNITbWUqytqEOlQFcFwTtwMjTkrFThQxoqFOg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qVzTVCGx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WrFLjP+4;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246B7606A333
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 07:21:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 246B7606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26A82606A333
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 07:34:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26A82606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qVzTVCGx
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6d353b3a710so1701681a12.1
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 23:21:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798010481; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IFB08fNWYNZS1cjbx63suuk+Fm7ITur3Pj5NfMhGoJkGOUy+BGlLDeYRSXlu+mvZEr
-         s3P7YYWacHNjXGKbQGFJplIYt5m/hR99U8j7cgjWnRrnvE4Wvva1xSt/P2UVa7vlsfUb
-         LPCcZ/764MAakXOh4WG6333G7+8DHLizI8CegnLjnqHeQ8cxKYmM6n7ojAYdtMhyX9zu
-         f70aFCOb3Ab1v2MIfIFD16RIk1ipmZqE13yMyM0HvuZ+X04JjOnFginfDWn4U7/dhOXe
-         kcAHAVw+Y9g9KMdU4EcFa0oYf3uvR34j+/cJQT4mKnkg7SrIOLFxqo2mMGvVch/1/u8K
-         VgjA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=z0Mf5vLxZvGi2ja9mpdE4NBX+s55eFRxS/GtW69hzF4=;
-        fh=0vnhg9X9tNFvuJzJ05Fj+v80AHDVpz0sOCza4n5aGFk=;
-        b=lkS+kimZ7YAyzuClnUn3VGHk+dTgfznllRZqQJFNamrFuGxpwhDW4Cq+44TNrDXGs/
-         12WJTw3XoHEqsGTa6KK9dLCmMQrHB1eS9+ba/TqE0uvpJZxq393VLAAix1cO0DU9IoF+
-         /jKfpDMGTZXj7owiqJzjIQkQ1McWQmlr1dOkE/esJoFa7VkSrlwtYpJ9Ba/AykMLvOnm
-         kX4eZ2qbzpFc3+F4Jwh8vqo6uBxSO0ESWGE58k2Zdkwtq0uDb2mny6jJcHIAFULc/L2w
-         jh9/nCtdUqyw3ALcowx39EUVQTgBhR8dugdbLIYnQ5uVL6nXLX9Um3eJlS86jsn1khLP
-         JffA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WrFLjP+4
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8f262056765so834383b3a.0
+        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 23:34:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798010481; x=1798615281; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z0Mf5vLxZvGi2ja9mpdE4NBX+s55eFRxS/GtW69hzF4=;
-        b=qVzTVCGx5B+Hed6o4S9IklXRZJfML6llTvaQ51Vv987LwJpTMMCT+g06Exg0JpYCFZ
-         YZahunxeAfDF1tUD9o0nLxfckz2g26+8GYUvpiPz9HKw80EyqptxjSXOAkmh2S41PpMP
-         HlL22XFy/98XkDeZTGKJcPd2zoyMV4inhP4w4nqQntbZ4A25j4jwRtncqUQulzRZRsBe
-         nw7HffAcSsAYAS9YQAi9KgCiu4QXM2+3uPC3SxiHGbRrqvQ41wVlhJTjLTRQi42v8TBl
-         PdKOSEx0cQJhkUNWXvOG1K6sQyEWRe9KEDJ8bxuzzf6K3D/AGUDwVq+2BTQkdt9bkiIO
-         j5LA==
+        d=gmail.com; s=20260707; t=1798011273; x=1798616073; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pGfjhJ89/5RHG3hrzQ+JaChoia876/oP6zeN87ml1iw=;
+        b=WrFLjP+4v4XXpY2bVnKg/H5LNPHkRTe2eqFiIj8LgzblUKg/eGZ/lnArk9rfME2p6w
+         KLXwQCcWxWawIYXUINkV2JsZhUQuVLJwf0rG4GhSTY+tpyiRFc7M1T0Oym8P/Gd9BQJE
+         p+oSidmlRAZOtDv2MDIE6jmyY56QfnLVDL56WAfeyWtxBlQ4dgKu40uFT6pvgXQ01XSk
+         kV3AXJ+FaRIvuIJp78XP85XsJTwo2oSMdXCE7pydI+JxWIHoX1g1dCwfUEsNE9LSHt0v
+         Oh5o0U8hN94YEVmYu2lOYzensBEWpHKVIiZ2OOl4Vq/fpvgnpdSIbrVbKUFgUz7nEHY7
+         HnIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798010481; x=1798615281;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=z0Mf5vLxZvGi2ja9mpdE4NBX+s55eFRxS/GtW69hzF4=;
-        b=xVOLwNANX4GuMjr72LVwCENO0fX9NXU/HcCmB//8MkUQDj/TwV7nXXVUuFfL++idAS
-         oP6UhhUChYacwSVyPOi70/IQVFL3OMVYTCjGKX3JqRq/Ulr+mA2P2g4ZQ2Ewe9owd/OP
-         I82gV/w5fmMFrklSestDjFAhvK7KNnKUFMf6ikkaNva31kOChRbMlko2dg7xfCy06qy8
-         EEwDh43y3Rlz1w1LfOthQ5Appel9Npw5xEKJNlLfManSYYeCUzv/yAw5GnjkYkQqx5do
-         O0NRrO9KIB24uMosl15DO+BHTi3GeSbDPJo9LNVG5BFAqWa6TCoBSNiifZREEn8OSyHi
-         GzSw==
-X-Forwarded-Encrypted: i=1; AL+hErEc/yl3VBYCWmSA8DfKZs38rvIjfU6PP21TUVJiwrdud5wYHDiJ+ljMFznkZZXHI2QO8YQqmmyZenG6@vger.kernel.org
-X-Gm-Message-State: AB4q+uF08BUxri+gHGBvBmdWX/AQpz+YWWw8lJaqeGEwoG8TdGLTDRZY
-	ExUC5JsjO9VYTjwOayt00cgGkCAz4DVGgyJd6XMgYkwqpQlHYvfXV0luUPXloofjyl6JdSzCO82
-	civLE1Csx636Xfh5ZCno7yaTR9SX36rE=
-X-Gm-Gg: AZFdTZciSHMoR+ibhb9QEQjlGjf3Su90aRYMxAAz492+BFRloM/XKfOeBC03IBUeb3+
-	7xZoeqPU9iBA7yx/RiC7abBSTdZH7wJ+ebDYYYu1qAIieT8hzv8JkPc5OEXXPCmjitniRhEEsmf
-	7FVGPFmVxK8jxxU50CRspIaT5LqmYkKnRpDnu5fu9W8iuW3gGqL9+dcpIkVWCJeNNuT/T6c1i/b
-	C4zu933e1DcJ7FifPNlHzPyNsWg96xm0QkLhfHmassnxI1TlB61VaGFmrPXlAOb0Q1sWv3iflpe
-	3k1gpjc2QhqD8v5RL0Jx35B404N5oacyuhy4uo/cfCBlZ2LmShkkS5NEWuyll73dt80oR3V1TCZ
-	O3fGlJV6b8AValq/enP9LGOWF72P+YwbH7/1DlHuNwdgmabdx7w2VLWAa7d2Rmkjy6Hj53R7kYD
-	GDxCnazsYf75o4gpGjkaq1q0wqxjJL31+B7DqaSxrF464R2oL+7G5wQulBHFJkaU9VK+NGu29fr
-	N1DP2KiuNd4a3EG/XN6jE+jcaRoGIrGWdz/pSEJGLOqoP/OU2SggdzCvKSmYNS4soSgHBgneahq
-	BZav/g==
-X-Received: by 2002:a05:6402:c4d5:20b0:6d2:bbaa:a75e with SMTP id
- 4fb4d7f45d1cf-6d2fef259c9mr1936370a12.13.1798010481386; Tue, 22 Dec 2026
- 23:21:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798011273; x=1798616073;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pGfjhJ89/5RHG3hrzQ+JaChoia876/oP6zeN87ml1iw=;
+        b=ALw8hdsO30Vu8x2Hu3025qgEDt33yrpJcbPIuxiU9IUnFsO28m13Na+AcL8Vy//tpT
+         cC2hCZXOVGtlQuLHb9EuqUOHNm2zbkGg3qUAevzX1CrPMnctNeNG7zgkzy782zaI84cu
+         qhQ2P2nQMuvAfc/cUVTjP1XKzflMOzMlKmtI3CCsT2sEbJKmCSTZ56i41f3Ii+mAuED6
+         RhGSWegh4R+Y3uxQXkCErnQAJ8ABhdy93iBfK25MqwYwnF+X3I/hrZ//ruJgxzgKI9Sp
+         E87LHhmfkyCsiBKE2wKMmniJQLykm/JDWhCtd0LlYBP4TbrrV/NYSEll3RFqokPuenFo
+         jD+w==
+X-Forwarded-Encrypted: i=1; AL+hErEfMq6gvqNo0Yy0lMQV2R4lOSzOx3HzN1PHyx02Cez+WdKw3x8AmgR8JpONki/ZrklE13RLoQ48L412@vger.kernel.org
+X-Gm-Message-State: AB4q+uHURxfxRvW945t7lpbs3FxSH84cicD/ShbJjXRkPcKqi84oOyxr
+	StKF4NYlWHwy+pxuWeVN07L3zwf5LU8UKsSnjnUgZoNk+iZqjIlXW5vw
+X-Gm-Gg: AZFdTZc6xph1puYLy1yqgAjf3htbS3Uv/92eziea0pQlb+1StAHBUkiqdvGTgF9KXI8
+	M5AXLMtPhP6ond1VdZXoX5PDJ0r3tIlvij8zFvhikGUHTYLB8CXAHMy1puGxbUCFZTrJfY+rxhI
+	vjm8Umcr6aTeA62Or2i9oKIv2cSwofVfves6r4GnN/zq8VW+L73Fhx4o72nUPyUAnpARPwMnI1f
+	3e2i/gRPXKcXKzsqJ7cQuTZgja69+3j9szeFBM7/JA/s6n8+CBNVfZFeNTUlzXkpHBVXiXYUVvZ
+	h6oA3NGNbqqOptXvpE2s7J+urtCzGE8EqwJhSoERgl8uZnc2wUBhGb3hi6NzvGd1vkRGfxp9RJ6
+	rcy+6pZkyfPjYj0ieMTq7+y765XrRPMQRyPFkKb4b6fYKs1a+8CnbYOheaEa2VjqlVSV8cHpMEp
+	/ACO+5l2bMzqroTTdMzD0XeAEvZlQ3HNtgc5odfA10fB7+UUvP3106I/4Tq6gGR515+RulXb92F
+	DEwmbb9TpkOuRAtjf35S9AIq431SaC8ja8Xyk+f/WNUwi/vq9Hp1iY4L8bx0dviwfHpCtHy/lZm
+	vWUOz5n8Xf5vOYuhxlOXkxQR1KU3mhonP2kCUVZNDVyf7AvqQYdDj26xzSpkZv6iNNp3E3LmO+P
+	mRofNsyD7lZxnNheHGF7+xAG0r5Aqz0RXcwzw
+X-Received: by 2002:a05:6a00:92a7:b0:8f2:2bfb:dcbb with SMTP id d2e1a72fcca58-8f274d9ea24mr4237100b3a.12.1798011273248;
+        Tue, 22 Dec 2026 23:34:33 -0800 (PST)
+Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623a8b5sm10174763b3a.9.2026.12.22.23.34.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 23:34:32 -0800 (PST)
+From: Shan-Chun Hung <shanchun1218@gmail.com>
+To: ychuang3@nuvoton.com,
+	schung@nuvoton.com,
+	vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	kees@kernel.org,
+	gustavoars@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	dmaengine@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	Markus.Elfring@web.de
+Cc: Shan-Chun Hung <shanchun1218@gmail.com>
+Subject: [PATCH v7 0/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+Date: Wed, 23 Dec 2026 15:34:25 +0800
+Message-Id: <20261223073427.4053504-1-shanchun1218@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,41 +108,104 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAKtGcbmYRfRSFY=AFrnkiVU11tgRM1DZBz8FzHz5Z7-1BEJjBQ@mail.gmail.com>
-In-Reply-To: <CAKtGcbmYRfRSFY=AFrnkiVU11tgRM1DZBz8FzHz5Z7-1BEJjBQ@mail.gmail.com>
-From: Coldboot48 <fpestudios48@gmail.com>
-Date: Wed, 23 Dec 2026 08:21:08 +0100
-X-Gm-Features: Aa3M54pKsoWZxJH0HzIvMU3WVfECqV-z0zSYjf5y6QfTUDSNl3KIs4P-f-Zt-F4
-Message-ID: <CAKtGcbnKB6QhkfOtwdnwqa6=TNjb3X--wDSJZg-Qtg3VpBUOwg@mail.gmail.com>
-Subject: [PATCH v2 1/2] dt-bindings: soc: qcom: pmic-glink: add OnePlus salami compatible
-To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Sebastian Reichel <sre@kernel.org>
-Cc: Aditya Choudhury <mail@inferno0230.in>, Abel Vesa <abelvesa@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Document the board-specific PMIC GLINK compatible for the OnePlus 11
-(SM8550, salami). It selects the OPLUS OTG VBUS quirk in qcom_battmgr.
+This series adds the PDMA controller driver and DT binding for the
+Nuvoton MA35D1 SoC.
 
-Signed-off-by: Coldboot48 <fpestudios48@gmail.com>
----
- Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml | 1 +
- 1 file changed, 1 insertion(+)
+The driver supports memory-to-memory, slave scatter-gather and cyclic
+transfers.
 
-diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-index 8ca057c..6e17c48 100644
---- a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-+++ b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-@@ -46,6 +46,7 @@ properties:
-           - const: qcom,pmic-glink
-       - items:
-           - enum:
-+              - oneplus,salami-pmic-glink
-               - qcom,eliza-pmic-glink
-               - qcom,milos-pmic-glink
-               - qcom,sm8650-pmic-glink
+Tested on the MA35D1 SOM board with Linux v7.4:
+ - memory-to-memory with dmatest (2000 iterations of 1MB buffers, no failures)
+ - slave scatter-gather with a local (not yet submitted) QSPI patch
+ - cyclic slave with a local (not yet submitted) I2S patch
+
+Changes in v7:
+ - Address issues identified by Sashiko AI review:
+   - Disable all channels and interrupts in probe to stop transfers left
+     running by the bootloader.
+   - Reject address widths above 4 bytes in device_config() before
+     they are used as a BIT() shift.
+   - Avoid taking irq_lock in issue_pending() when nothing needs to be
+     started.
+ - Always program the channel in scatter mode and drop the separate
+   single-descriptor basic mode path in ma35d1_pdma_start().
+
+Changes in v6:
+ - Address comments from Frank Li:
+   - Allocate one dma_pool entry per hardware SG entry, linked by the
+     next pointer, instead of a fixed-size block per descriptor.
+ - Address comments from Markus Elfring:
+   - Use guard() in the interrupt handler.
+   - Use enums for the global register offsets.
+ - binding: put clocks before interrupts in the example.
+
+Changes in v5:
+ - Address comments from Frank Li and Markus Elfring:
+   - Validate bus widths in device_config().
+   - Use a dma_pool for the hardware descriptors.
+   - Drop the length checks expected to be done by the dmaengine core.
+   - Use guard(), reduce the scope of locals, and use an enum for the
+     descriptor register offsets.
+ - Address issues identified by Sashiko AI review:
+   - Take irq_lock in issue_pending().
+   - Clear PDMA_INTEN and synchronize the IRQ in terminate_all().
+   - Disable the hardware and kill the tasklets after unregistering the
+     DMA device.
+   - Disable the channel when a cyclic transfer is aborted.
+
+Changes in v4:
+ - Address issues identified by Sashiko AI review:
+   - Call vchan_synchronize() in free_chan_resources() before freeing
+     descriptors.
+   - Add irq_lock to serialize the interrupt handler against
+     terminate_all(), avoiding a stale status completing a new
+     descriptor. Rename the register lock to reg_lock.
+   - Use devm actions for hardware disable and tasklet_kill in probe.
+
+Changes in v3:
+ - Use dma_alloc_coherent() for the hardware SG table instead of
+   kzalloc() + dma_map_single(); defer descriptor free in terminate_all().
+ - Rename ma35d1_desc_submit() to ma35d1_desc_prep_done(); prep() only
+   prepares the descriptor.
+ - Rewrite the IRQ handler: read and ack TDSTS/ABTSTS once, then iterate
+   the set bits.
+ - Address issue identified by Sashiko AI review:
+   - Terminate the descriptor with vchan_terminate_vdesc() when a cyclic
+     transfer is aborted, avoiding a use-after-free in vchan_complete().
+ - Request the IRQ after the DMA device is registered.
+ - Use devm_of_dma_controller_register() and
+   dmaenginem_async_device_register(), and drop remove(); a devm action
+   stops the hardware and kills the tasklets.
+
+Changes in v2:
+ - Address issues identified by Sashiko AI review:
+   - Program registers on descriptor start instead of prep.
+   - Fix interrupt completion handling and return IRQ_NONE when idle.
+   - Set PDMA_TBINTDIS on intermediate memcpy chunks.
+   - Validate scatter-gather lengths and bus width alignment.
+   - Fix channel request assignment in of_xlate().
+   - Safe controller teardown order in remove().
+   - Drop peripheral timeout support to simplify driver.
+ - binding: describe the hardware in the description, and drop
+   dma-channels and the dt-bindings header.
+ - Use a fixed number of 10 channels and trim the includes.
+
+Signed-off-by: Shan-Chun Hung <shanchun1218@gmail.com>
+
+Shan-Chun Hung (2):
+  dt-bindings: dma: nuvoton,ma35d1-pdma: Document MA35D1 PDMA controller
+  dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+
+ .../bindings/dma/nuvoton,ma35d1-pdma.yaml     |  71 ++
+ drivers/dma/Kconfig                           |  12 +
+ drivers/dma/Makefile                          |   1 +
+ drivers/dma/ma35d1-pdma.c                     | 662 ++++++++++++++++++
+ 4 files changed, 746 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+ create mode 100644 drivers/dma/ma35d1-pdma.c
+
 -- 
-2.56.1
+2.25.1
+
