@@ -1,143 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046777;
-	b=pQT5mtVXhZTaHpTM38NHOE8756iDtrSnnetZF3ljRBg4aTuV98wzVVfVdPknmN43nhDc
-	 6h/KDIF0lJx4TcgKAXTYtkjGyn3LPr8tN13qWMfVY0nQo77ssoM3iyZX6v2iJSG8U+kgA
-	 ly9aaLOFuGbZTIdew5GU2N2piI9HZdsUio6ZzvUGoZzObnkqgk6+9naDnhG6xGgjk3DSc
-	 Jm0ppV+1+CttbXM246o0hMsNcP4iRMZ+04z484CmEk6aoj/Rrcew+/71RZ6MYXA3Ip4N5
-	 54Gk147K8Vqt21nMR4UTq8dDsi7+4NFEpm6j9zy3PayfEFP+7G3XsT+d0ATL44nERQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046777;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=oDeibHHXV/taU+36E3mDOduZANHvmozwCJx5RdhyWbc=;
-	b=y7Tjwxi/pBmMZ4Zu5bD1oQZVvAPBuq4CnHHvbRe7TFGh9h1y7ZIaP1nlEXW4A+X8cFhw
-	 qU79F5ccRDz7wE4q+QsDoSPlRvMGx0AW4Oz+/KUFciOuXbjag5vETdWKgcsLPYfFabZsj
-	 DY2Zt+dEgNeuRlT1j1rRHAx3TAZUI26zLCqCyzCwyhKHarmYJXgYro7kHmfaE6Q5fc2NL
-	 KfIvzJS45jR9GdRr5rU9GOeuwlM2mOy57ePoK/vaA06gdS6kgSGkDtvE3GogJY74iqW9+
-	 g11GJCrIjM9Ob9i6DCcTWcQuX+iqEAKMJi+hGaprc4HICr9r4VImPFo5Ty3unnKmJpw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i1TQj8jD;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RsmdAdzT;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798046805;
+	b=PjZ9KyOhE3U9L+EdfciE+CUTVLok2mnl5WVEGAQ+DiqNXM366RmcQsGZP0zOYmodq2iw
+	 O/cx7zuRzzaIZyGkl71+p1MyIm6Cu4+Byk+kwev2yzXUjAKR41Me6mNHqKY7t9eFjKCgb
+	 9pA3jqRS9sgCrKmsItnYeRAOO8J/iymA2Jec0yK3mvPzUmXRMNSmsEJ0Anay3PsfJFOXI
+	 fRnHiDqnoyi0mNr50kY+70EtB613/OrHjvVvNNUhM8kNCcBIWTBoNuLuFEB0ACjtCgHr+
+	 D1LdrNkg1DpHuJW/YNxZbLDBR1AMYFwdc12tEKwkIt6rei6E9ze0As8UUKL9VZjRIrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046805;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=U4bsassMF8NNWNSXMwaIwXr/T76xbJ1Bcbc8PTWxG6c=;
+	b=hxPrVrzAwXjV9ghaFP1+I5GJKm5rPwJr+A+1n4HlktlGhcFlZpWB71mX+ca3LlXaBRj0
+	 EBlwYwwtrmNB9ZGokeeNDgyn5TOgdI+dyhpUgP8AjUaIlrcpYwwam7SDrxmN/GGq+a6Ie
+	 kvkPeh0E+jAHOvCCMz8hTg7LKDlk1HpFSw59lL9/ueMCwh079E/TCUoDnHxRjRuiVQa77
+	 VMhUts076v7aNhFbX76IMrldVmHTjTbgTd9/3UzZUgF3CssvG4jxVLZ/f/vlq3XWHo6rH
+	 rU/WrXnTZM9PZaL2rPYMSccaJA/a40z4TvOJ0Lx87nuxGTYM+7fAZI6e9orBhv/XrPQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=dr4wBTp2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD3C606A31F
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:26:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CD3C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA1F606A31A
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:26:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBA1F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i1TQj8jD;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RsmdAdzT
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFpKXA3232224
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:26:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=oDeibHHXV/taU+36E3mDOduZ
-	ANHvmozwCJx5RdhyWbc=; b=i1TQj8jDH2omGTZm+z0iK+zykImZtCfNdjKvdlHW
-	MESDfZpeDfFde1PACwLY99v0/Yr1/dqZmKTES1Up+ccexIa1d9P7dCpJyPxIbsEj
-	vORDmmYNvi5bXSq82eJWkJi1VyAXxQewy/ob7nXfHrHXixjuAvpVLxBe8uLIXe8F
-	rhxT+p3oPzmXNEClXLGmILjI3KFcfmwpJ5ut2gqimlgb71694qMFGKceuTsgCyNw
-	Yc7sLa5WsATbfbOP2jldkkwT8l7XBt5QMjkQz7q8m4j/ZGZQzcKOdXnRBftUqbsl
-	WZ2XHVhf6055zQTt8HTLPB1XchQYxotVxVE19fWeqhWz5Q==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr9sta068-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:26:14 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9541f7a9888so297948685a.1
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 09:26:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798046774; x=1798651574; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oDeibHHXV/taU+36E3mDOduZANHvmozwCJx5RdhyWbc=;
-        b=RsmdAdzT2rUciaPcwjRUm0PIBoV6ZqbFjPps13AmwJyj4IS3kC2UwNiHNY3wvcXW7N
-         iJ4F06zOD2HsY43D6B2qSHO7ufQIxV4KBiyho4FBROEmevTIjTHj5vo/R/65+aNW+8no
-         8gUf/R7oEu5iqxglj+g2YSj734mnuB9CtbOpsv11wjqgtueiobZfwLGGE9chB9Cmwvpl
-         QUkSdj0sE2or5nUMdfZCdIc7D11cncgaqkMlGT/d+sQtltHmNjILhR7ChiS3rVbRQBge
-         DPP0D9HlLNgdQgn1HxyYP/Esntkj6mkWNZ+VH2xqP8xYhY8rb0+0yJucKxm1E2Qm+bjA
-         SPvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798046774; x=1798651574;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oDeibHHXV/taU+36E3mDOduZANHvmozwCJx5RdhyWbc=;
-        b=JwnkZ8S0sR6jALnS0Qt6wCt+NXkWResVXCHuA0p2z9bujHivNfUtrlxr+Lpq8iRWgC
-         XGk1XG3l4VKH6tBuhnKcS8F01tG5Q/r9jyAUnplWbOj6ZViBTxXFcyhj8kw8ybDHkJ8r
-         VDBe4TIVYs5snvCOfI4UGpCyEaAVvE/vC7N5sgq9Q/HsCEfBAwoLqowOqkpDjKGh1V3/
-         sn2HW5TXbQATFkRYtp2NUkyM+hmN/kSbvRRrMOVobbJsivh2DlYnG0j7WZcacrYR8evI
-         +dsa+2jt8ivHClcM7JXfMj4y391JmUTGoQDgYuzE/f3hdAAz54x3u8wEFYF5p/L+coc2
-         r83g==
-X-Forwarded-Encrypted: i=1; AL+hErG5itpzeiZCLqDg7mLln8h6t36ZE7COG5gb+fI5I4nrgdAbN2gUNzmmQgObxjfqA+qoqH6rL52PrfEq@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZlrW0/QhXFcL9L0qImFuFuQEeMYJEz0eTsiEpk/zLBR3kAqxQ
-	tK85r+AQJsdPeCNt6k+gc0vT+38aaJdGwgE+RFZAcjUSTSH0/45tgrRI+zm7vr6KS1z63zHGkn0
-	cN4Xpy53QAwFzLeqx8BdvR8J2GELRTT0iFFVg+V4TdWSSczoVFKrCmoVJSN99dADE
-X-Gm-Gg: AZFdTZfM6Jk5E9XJRZ9ebP/o/O0k65DZiCVk81Ytgrm1MW+f+IRdRHngj6S0WMOmF+C
-	tMpU25k6la42S+Jk8Oia5qyoH9MViI/XRzw01hTQdKPtFadWSTTLnsGozS2bJ/tQr0IJxe3D75l
-	5H3btGH38zyvo+rDZJoxatwMRzT7Qm37ayQd8hYrbDK792/Vwx/TBDmVDdkehUgdvUr0t5mndIa
-	5Z0H5b/iiZPLfqQ7ANevsbInGg0RA2cxlQEJAOBGVwj8Ys/yBJ3XbyVpKMOE9Th6aLK8MsHCFvE
-	UwBaGfvxj0j8pV7R+O070qLRGW6gmBhkJ+vG0zJTWHa23AQaZquEk3LooXWuX7vlqPkLrX32sz2
-	nXlaZh+b9IA2Zr8XIm5hFSEreCf987m9Ligl+Nnx9iZMEnfFnB7VYKffAkay8u4fgCwdJiYlI8F
-	o=
-X-Received: by 2002:a05:620a:3f97:b0:94b:4841:66c4 with SMTP id af79cd13be357-95629a30f06mr1128063785a.11.1798046774123;
-        Wed, 23 Dec 2026 09:26:14 -0800 (PST)
-X-Received: by 2002:a05:620a:3f97:b0:94b:4841:66c4 with SMTP id af79cd13be357-95629a30f06mr1128056685a.11.1798046773545;
-        Wed, 23 Dec 2026 09:26:13 -0800 (PST)
-Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a5c3sm422246f8f.3.2026.12.23.09.26.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:26:12 -0800 (PST)
-Date: Wed, 23 Dec 2026 18:26:12 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Serge Semin <fancer.lancer@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
-        Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Richard Cochran <richardcochran@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
-        Jose Abreu <joabreu@synopsys.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
-        netdev@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
-        Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>,
-        linux-rockchip@lists.infradead.org,
-        bcm-kernel-feedback-list@broadcom.com
-Subject: Re: [PATCH RFC net-next v2 10/11] net: stmmac: qcom-ethqos: Select
- SGMII loopback through match data
-Message-ID: <aywENLUN3RHplx-V@lore-desk>
-References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
- <20261222-qcom_xpcs_nord_emac-v2-10-8c0578d96f8a@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=dr4wBTp2
+ARC-Seal: i=1; a=rsa-sha256; t=1798046765; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=DTvX/yIEdo8O202+tAhmG9H4cKP+sOILO3kO/WagPVHRl6y2VNdOnXQPaxaV7MsSgeqJMexwAgYKV2mAPPeyy9g9XmAAvEp05PtP7iriAZqikglSl41nDktbEevpzKCiAsVKjBF0p66TzQNAb+4UFB/5veCGh43c8UJTj6COCJw=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798046765; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=U4bsassMF8NNWNSXMwaIwXr/T76xbJ1Bcbc8PTWxG6c=; 
+	b=Lk0me+oOHTQgk3yAmN23t84MrcbUEIsZGPZegINuz3PDPcIgoczq/tF+cye+zMulVbqNF2lzxVm6KBs3yY3zmQlCkc8JM4H5xl5lLpheQ8qFF99BgPRWBm8jFG5l8pUoRZSkTukBWpaEFDoCSZgNEHIBfhCopa7dbONs9Bt6n9c=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=dr4wBTp2qJ+lw2UMQRuxS9O2gxeEB5jpTVOMLF6TdDneQElR9dZcj7eLYPHih9JSnNhDgY26J+j+7dMYs8UX1Ow7gX6hMoKdyWgz9MrX8GwsEvooMoNhtifEtZkd4caB80G2YU8LGMPNFtrK7+3vanKoe39r0Vy+pBlUhD02/GY=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=U4bsassMF8NNWNSXMwaIwXr/T76xbJ1Bcbc8PTWxG6c=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179804676273733.47694277982714;
+	Wed, 23 Dec 2026 09:26:02 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Sandy Huang <hjc@rock-chips.com>,
+ Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>,
+ Andy Yan <andyshrk@163.com>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, joachim.eastwood@gmail.com
+Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Joachim Eastwood <joachim.eastwood@gmail.com>
+Subject:
+ Re: [PATCH v2 2/4] drm/bridge: synopsys: dw-hdmi-qp: Attach the next bridge
+ in the chain
+Date: Wed, 23 Dec 2026 18:25:55 +0100
+Message-ID: <2ipmidVaTPeMzhICxvxcVA@collabora.com>
+In-Reply-To: <20261201-dw-hdmi-qp-bridge_attach-v2-2-a00c3e230898@gmail.com>
+References:
+ <20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com>
+ <20261201-dw-hdmi-qp-bridge_attach-v2-2-a00c3e230898@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -147,161 +83,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="AnQsy1u6z7XE8Yzm"
-Content-Disposition: inline
-In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-10-8c0578d96f8a@oss.qualcomm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfX3RiyFcXUfMPP
- yeOUUkWE0hagTZL0njA2qJYyoineT+CC9jPedwfxg6QKC5R5Fah1Qz+vHPOLIZnZm9ptEliDJGO
- XOpcgV+fMkIytsDvKGQ6/fPj3lKs1GQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfX2kYKka/BDwWs
- Dk8ba4voXOApR9wGgIe6qeBQJZNWD89aPzZ7pDB7VqQ9W2ewuHiEUv/laXbca2m/Ztvn/pS4cJk
- QvcQ/sFwWTTdkhNFwwcbCyLxj3gnKpAbaWXY8VfeunXqud42XbAgv4e7AYImr1WGTca5aScVmLs
- r5nqDT8AU/SDYe5y28r98wrs37gdTnjIQDdi38i2m5t05+0+buOzbQSkpAwtxvUxm+XsiQvaNnE
- AWM+sX53Ak3v9Gq4QwizmCAj6wIp421cNZwyq5PF+5KcNAAnUnUvL9SgHJqV9DWbknPb3CuxFJu
- BDYsoeFfEK82NBlc7S1MkGZWYZZIPbPPf6x7kM8E8qmYkHKomwYlw2USATXsJofG0D31tNCt8ES
- eNIMv8aEFA7H43eBWXE3qs4kyQLKHjsBiy+aZSh/Kjb30j1TyBTGlOTm11B9h+5H9IcN1f0mdDz
- MludFx+maJlLXyYCEgg==
-X-Authority-Analysis: v=2.4 cv=Tv1zFzXh c=1 sm=1 tr=0 ts=6b2c0437 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
- a=TdbIROT6VkbxzaNTYCEA:9 a=CjuIK1q_8ugA:10 a=u95c8BTIuMmpn3_AzfIA:9
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-ORIG-GUID: MUZ_Wg88jZHILBWvAFRl_c9fwU2pO-b_
-X-Proofpoint-GUID: MUZ_Wg88jZHILBWvAFRl_c9fwU2pO-b_
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 spamscore=0 impostorscore=0 clxscore=1015
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230067
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
---AnQsy1u6z7XE8Yzm
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-> Replace needs_sgmii_loopback with a match-data callback. Point the two
-> existing v4 users at the current SGMII implementation, preserving the
-> same SGMII and 2500BASE-X filtering and call order.
->=20
-> This lets integrations select a different wrapper register while keeping
-> the clock and reset paths free of compatible checks.
->=20
-> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-
-Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-
+On Tuesday, 1 December 2026 17:34:42 Central European Standard Time Joachim Eastwood via B4 Relay wrote:
+> From: Joachim Eastwood <joachim.eastwood@gmail.com>
+> 
+> Implement the drm_bridge_funcs attach function so dw-hdmi-qp will attach
+> to the next bridge in the chain. This will allow the properties on the
+> next bridge be used. In the case of hdmi-connector this will make
+> properties like ddc-i2c-bus and hpd-gpios can override the on-chip
+> functions in dw-hdmi-qp.
+> 
+> Select DRM_DISPLAY_CONNECTOR to ensure the functionality is present.
+> 
+> Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
 > ---
->  .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    | 22 ++++++++++++----=
-------
->  1 file changed, 12 insertions(+), 10 deletions(-)
->=20
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
-ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> index a5f0be3dbfd1..8ae1fe3beffd 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> @@ -99,7 +99,7 @@ struct ethqos_emac_driver_data {
->  	u8 dma_addr_width;
->  	const char *link_clk_name;
->  	struct dwmac4_addrs dwmac4_addrs;
-> -	bool needs_sgmii_loopback;
-> +	void (*set_sgmii_loopback)(struct qcom_ethqos *ethqos, bool enable);
->  	/* Fixed PTP reference clock rate, used on SCMI platforms where
->  	 * firmware does not implement the clock protocol allowing linux to
->  	 * query it.
-> @@ -197,9 +197,8 @@ static int ethqos_set_clk_tx_rate(void *bsp_priv, str=
-uct clk *clk_tx_i,
->  static void
->  qcom_ethqos_set_sgmii_loopback(struct qcom_ethqos *ethqos, bool enable)
->  {
-> -	if (!ethqos->data->needs_sgmii_loopback ||
-> -	    (ethqos->phy_mode !=3D PHY_INTERFACE_MODE_2500BASEX &&
-> -	     ethqos->phy_mode !=3D PHY_INTERFACE_MODE_SGMII))
-> +	if (ethqos->phy_mode !=3D PHY_INTERFACE_MODE_2500BASEX &&
-> +	    ethqos->phy_mode !=3D PHY_INTERFACE_MODE_SGMII)
->  		return;
-> =20
->  	rgmii_updatel(ethqos,
-> @@ -300,7 +299,7 @@ static const struct ethqos_emac_driver_data emac_v4_0=
-_0_data =3D {
->  	.rgmii_config_loopback_en =3D false,
->  	.has_emac_ge_3 =3D true,
->  	.link_clk_name =3D "phyaux",
-> -	.needs_sgmii_loopback =3D true,
-> +	.set_sgmii_loopback =3D qcom_ethqos_set_sgmii_loopback,
->  	.dma_addr_width =3D 36,
->  	.dwmac4_addrs =3D {
->  		.dma_chan =3D 0x00008100,
-> @@ -323,9 +322,9 @@ static const struct ethqos_emac_driver_data emac_v4_0=
-_0_data =3D {
-> =20
->  static const struct ethqos_emac_driver_data emac_v4_0_0_scmi_data =3D {
->  	.has_emac_ge_3 =3D true,
-> -	.needs_sgmii_loopback =3D true,
->  	.dma_addr_width =3D 36,
->  	.ptp_clk_rate =3D 230400000,
-> +	.set_sgmii_loopback =3D qcom_ethqos_set_sgmii_loopback,
->  	.dwmac4_addrs =3D {
->  		.dma_chan =3D 0x00008100,
->  		.dma_chan_offset =3D 0x1000,
-> @@ -677,11 +676,12 @@ static int ethqos_mac_finish_serdes(struct net_devi=
-ce *ndev, void *priv,
->  	struct qcom_ethqos *ethqos =3D priv;
->  	int ret =3D 0;
-> =20
-> -	qcom_ethqos_set_sgmii_loopback(ethqos, false);
-> +	if (ethqos->data->set_sgmii_loopback)
-> +		ethqos->data->set_sgmii_loopback(ethqos, false);
-> =20
->  	/* The interface mode is only known once phylink has resolved it and
->  	 * may change at runtime, so keep it in sync for later
-> -	 * serdes_powerup() and qcom_ethqos_set_sgmii_loopback() calls.
-> +	 * serdes_powerup() and set_sgmii_loopback() calls.
->  	 */
->  	ethqos->phy_mode =3D interface;
-> =20
-> @@ -710,7 +710,8 @@ static int ethqos_clks_config(void *priv, bool enable=
-d)
->  		 * cycled. The actual configuration will be adjusted once
->  		 * ethqos' fix_mac_speed() method is invoked.
->  		 */
-> -		qcom_ethqos_set_sgmii_loopback(ethqos, true);
-> +		if (ethqos->data->set_sgmii_loopback)
-> +			ethqos->data->set_sgmii_loopback(ethqos, true);
->  		ethqos_set_func_clk_en(ethqos);
->  	} else {
->  		clk_disable_unprepare(ethqos->link_clk);
-> @@ -769,7 +770,8 @@ static int ethqos_hlos_setup(struct qcom_ethqos *ethq=
-os,
->  		return ret;
-> =20
->  	ethqos_set_clk_tx_rate(ethqos, NULL, plat_dat->phy_interface, SPEED_100=
-0);
-> -	qcom_ethqos_set_sgmii_loopback(ethqos, true);
-> +	if (ethqos->data->set_sgmii_loopback)
-> +		ethqos->data->set_sgmii_loopback(ethqos, true);
->  	ethqos_set_func_clk_en(ethqos);
-> =20
->  	switch (ethqos->phy_mode) {
->=20
-> --=20
-> 2.34.1
->=20
+>  drivers/gpu/drm/bridge/synopsys/Kconfig      |  1 +
+>  drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 30 ++++++++++++++++++++++++++++
+>  2 files changed, 31 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/bridge/synopsys/Kconfig b/drivers/gpu/drm/bridge/synopsys/Kconfig
+> index a46df7583bcf9..16360325c50fb 100644
+> --- a/drivers/gpu/drm/bridge/synopsys/Kconfig
+> +++ b/drivers/gpu/drm/bridge/synopsys/Kconfig
+> @@ -55,6 +55,7 @@ config DRM_DW_HDMI_CEC
+>  
+>  config DRM_DW_HDMI_QP
+>  	tristate
+> +	select DRM_DISPLAY_CONNECTOR
+>  	select DRM_DISPLAY_HDMI_HELPER
+>  	select DRM_DISPLAY_HDMI_STATE_HELPER
+>  	select DRM_DISPLAY_HELPER
+> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+> index eed249aca1e23..200229e5d9afc 100644
+> --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+> +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+> @@ -16,6 +16,7 @@
+>  #include <linux/module.h>
+>  #include <linux/mutex.h>
+>  #include <linux/of.h>
+> +#include <linux/of_graph.h>
+>  
+>  #include <drm/bridge/dw_hdmi_qp.h>
+>  #include <drm/display/drm_hdmi_helper.h>
+> @@ -39,6 +40,9 @@
+>  #define DDC_CI_ADDR		0x37
+>  #define DDC_SEGMENT_ADDR	0x30
+>  
+> +/* OF graph port carrying the output towards the HDMI connector */
+> +#define DW_HDMI_QP_OUTPUT_PORT	1
+> +
+>  struct dw_hdmi_qp_i2c {
+>  	struct i2c_adapter	adap;
+>  
+> @@ -1024,7 +1028,33 @@ static void dw_hdmi_qp_bridge_hpd_disable(struct drm_bridge *bridge)
+>  		hdmi->phy.ops->disable_hpd(hdmi, hdmi->phy.data);
+>  }
+>  
+> +static int dw_hdmi_qp_bridge_attach(struct drm_bridge *bridge,
+> +				    struct drm_encoder *encoder,
+> +				    enum drm_bridge_attach_flags flags)
+> +{
+> +	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+> +	struct device_node *remote __free(device_node) =
+> +		of_graph_get_remote_node(hdmi->dev->of_node,
+> +					 DW_HDMI_QP_OUTPUT_PORT, -1);
+> +
+> +	/*
+> +	 * The HDMI connector node is optional. When present, chain its bridge
 
---AnQsy1u6z7XE8Yzm
-Content-Type: application/pgp-signature; name=signature.asc
+Is it? rockchip,rk3588-dw-hdmi-qp.yaml, ports property. required.
 
------BEGIN PGP SIGNATURE-----
+Besides, wouldn't you want to act on the DRM_BRIDGE_ATTACH_NO_CONNECTOR flag?
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaywENAAKCRA6cBh0uS2t
-rM6sAP4uL2G09vHSS5tZXsDcNqgld4ITvZRAPT7ddbDUJ6WlhQD7BAN6tdz7Y6lG
-k4fzXXqqX+YICFcozikbPL0egtcIlAM=
-=NV2M
------END PGP SIGNATURE-----
+What's the actual thing you're trying to solve here? It seems to involve hpd
+and ddc properties on the connector rather than the dw_hdmi_qp bridge, but I'd
+like to know why they're there.
 
---AnQsy1u6z7XE8Yzm--
+> +	 * so that properties such as ddc-i2c-bus, hpd-gpios and supplies are
+> +	 * honoured by the DRM bridge connector.
+> +	 */
+> +	if (!remote)
+> +		return 0;
+> +
+> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =
+> +		of_drm_find_and_get_bridge(remote);
+> +	if (!next_bridge)
+> +		return -EPROBE_DEFER;
+> +
+> +	return drm_bridge_attach(encoder, next_bridge, bridge, flags);
+> +}
+> +
+>  static const struct drm_bridge_funcs dw_hdmi_qp_bridge_funcs = {
+> +	.attach = dw_hdmi_qp_bridge_attach,
+>  	.atomic_get_output_bus_fmts = drm_atomic_helper_bridge_get_hdmi_output_bus_fmts,
+>  	.atomic_get_input_bus_fmts = drm_atomic_helper_bridge_propagate_bus_fmt,
+>  	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
+> 
+> 
+
+
+
+
