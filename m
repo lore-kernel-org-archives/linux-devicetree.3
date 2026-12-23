@@ -1,59 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034821;
-	b=NaEnTyPqW+tKbaW0IA7fXyQxeAWI87K2r4XUQlNOcg+goK62cQiLxbRRUc1hrnsi8XTA
-	 jIgrxBfKL97JVs4S5kYsyQ5IC9LgQfgIFO/rrJkQvBBtvXhx08KMAWNSkyqOFBGjTX1fq
-	 T+dzKitR1N+2Jz0O5v1JDGEa1KZroZTFIg5eRaPIE/oGMIFaMCdN4Ng5vFm2x9RJ8XbY+
-	 zrfqfXozET6T+shsKwN4lMgxrkORYfZ4kKeoH1hM5P1ArM2L6D6tACfw7bWHHUHxbBfbv
-	 Ieko/fXPCePLh1mxXpho+8Zhxt7/ndVAZjlgyNy7uNjQE6g7CAFZiRH+qzh4yx+BX3w==
+	t=1798034905;
+	b=xyBzMfYbXNdhBl5vDKbVs1QimeikOpN6VTdmOxWQkit7IMYFnmXvfWv2/LhBxcBvxXVb
+	 C7Vm4UGrXgoS9CwHH+UVP+xeTVs17N7xskcaHcusqAasAc2xf632UsMAJC+tO4JEq8hlC
+	 xyNnk9Rh/iQ4RMV3dLXfAj0tKepU3kiEk59CNUjqhA9z7XoHmWMn1uE+znEwoyn2N77yf
+	 dmza1sYcOfM5jvI0uiw/n5MI7j0mXdyYFzN37LnLLNJIiEIqm8Sf8yTcsVwZVr5ArTINA
+	 r4eNb5WjVaW04XqAGYMa/hxUl35kkj3MlawOMsxqJsb/u1Qe5MpwGT0E5OAOtyG0Ykw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034821;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=BWkYKC037fCUgosoGsg4lgjDQwgY17GJaaQmjABBOMo=;
-	b=0OeuHQbwX2pnh+9RGwbPF83lTzgQE0akUg8GjlP2iXZPuAcBrTBFig2pcLs+6lEwgrq2
-	 TPQg3T1eO0+/F/hTOz8NL+3U3biLdCidnBMxsptrwevUBCtGUpdPqgDZSjS75cS3J9JAZ
-	 3cvEQRUKF1KD61ezo0uxWAAHY0t7yDyX7YDt4lETA4uDuSp1WphkoDeTArOuJ8m5WcT1H
-	 gpV0FCsyPt5tlEUXtlL7jVtnsrKKwxy//rIXawVSFJTZ2Tf43oxAFsNcTJY7COI3HNae+
-	 Y2BEkf3gtfYQWU7IxMMjPQBL2higatqb6Cs28dhFEy6wzkIwBJuMvX+c/Qi68Kr6PRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034905;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=kNg5GedWbUP5k5dNizTIwaym8778ragtOkGpfhaHzVA=;
+	b=0qszdcyiiRrGclE8YCXbSqKhBhpeKcVbw2oVY8Yw3XLLF8ycoaGzm/Vgsf68Cgawc12y
+	 6phTp2Gk/FbhQ7DqT7a9DiTt5DpgSVIKdG85d+OWNbPueWeQHOwGOMti/i2mp9jJgfR1B
+	 fIXmXq3kHhor6TaxtmAEonVlDS0KZlKYHzipyW1UiSdoNLowVkHhec+khMBg+QbWNOpf1
+	 ViSoKO4m3VpnyLJmmXjFtFJDI7jjKSxhOH6+b0TVEBEk71YL7DC8IT7jQoZyRpvuUumMm
+	 gg4nEXGnIQgUfLCH0Z814clAtVO1cE0KFy1iaX0Zuz41ed4AXDIt2lDghnkyH1f6hVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5959Nf7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MSuRMBTO;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43836606A337;
-	Wed, 23 Dec 2026 14:07:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E936606A31F
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 14:08:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E936606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5959Nf7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D6A71F000D9;
-	Wed, 23 Dec 2026 14:06:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798034821;
-	bh=BWkYKC037fCUgosoGsg4lgjDQwgY17GJaaQmjABBOMo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l5959Nf7QnMWn8GKkg3OHrDEvnCYoasPS4bwtJiDvcQZezh7WzyW/48SOMolXAPur
-	 K4Q1Bz9b0UqxA27vgxBMDkGEH4E7KjbNz4KDoLPCW6Ruoh8DVXeR8PlNhHfcFgdc4V
-	 ZuKZ5ToTTwmL7f8qMmsHLcp644FCdl48P7eQVJCyrZmh5ox3Itnl+BqFO8edXDsEZJ
-	 Q/hFKjGtuhwFddgX9qJvNXy7thkAwjPVUijqPDYxeKMsGkYCIQGAsce1e5lLQyqOSW
-	 j7Jy7aaCZ2GSiOXp6M5iKqtzLcGfl16Dzhp47jFqOhhYzWtPKlHL70V1NEOxwAq+Dk
-	 b7e75BH/tLdbw==
-Date: Wed, 23 Dec 2026 19:36:51 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Hongliang Yang <hongliang.yang@cixtech.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Gary Yang <Gary.Yang@cixtech.com>, 
-	Fugang Duan <fugang.duan@cixtech.com>, linux-phy@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	cix-kernel-upstream@cixtech.com
-Subject: Re: [PATCH v9 2/2] phy: cix: Add CIX Sky1 USB3 PHY driver
-Message-ID: <ayvT_HXqKt7A2wDk@debian>
-References: <20261130013200.2967788-1-hongliang.yang@cixtech.com>
- <20261130013200.2967788-3-hongliang.yang@cixtech.com>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MSuRMBTO
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so13335065e9.3
+        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 06:08:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798034903; x=1798639703; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=kNg5GedWbUP5k5dNizTIwaym8778ragtOkGpfhaHzVA=;
+        b=MSuRMBTO4BL7k74OeRTc/yLHkHnYaOvbY8hFPSh/wHcnJLZBtA7FihWG3DolGw5Fdq
+         xHvu0+nt2r2pDYL9cbj/0RYn2REmJItiDoEmqDWkijyV0B6BkyGwwFt1WR/2Lv/smvAw
+         58o86PGz8ve2Bur+JDRUIrUr55oz4BBTCjLPqPNGsnQI6pXuoLetlBAudL9ffDY4kxpd
+         YNp+qO6AodrmFOPDZfD2JY4QJW1C1va6lomLg0i2AFG42YkaDye+E4muaCOv4FENoWxw
+         zY0+MBmLZxzvTnN20Bgx2VvFE675uddHZI0ROMzN7Z08tqEauw+FkWEVwCiDT0eoaRwi
+         8YgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798034903; x=1798639703;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kNg5GedWbUP5k5dNizTIwaym8778ragtOkGpfhaHzVA=;
+        b=oDNBQOQiqksHUTpALNQrtXg/Sk2qrELnROLzR7Ijy3lH366y/yDcKeIssNr8OAPHJS
+         kkUl4XwZ5TysnKjXO5PRVHvG1WlhabPLGhX81fbTuFu+AQKCKiblNJ/mjc1k687Q9qNi
+         A+9lMXQTar0gyUU0mjFWz+nsws8/JXXaEK/mY2I7MzM3+NbhQo35NCyIPFZSA3QDvOG+
+         EqqRjz1s8JFX7tdGO+DVec7gm01iePqmGE8AjfGIwDDFibdRQuoD5jc4QSKWtglulkQz
+         4xi1/w/gOD2x87x71SFer4lyAPhJDI6JJBpWgUdUP/MxIgdcRuPMA82pw7Dr0/Gwf4uV
+         bNzg==
+X-Forwarded-Encrypted: i=1; AL+hErGtOoJ9/tAOZnfSg3zvdQCxQyv6XdT430hY+Kt9vCoQ/MDhGpUuLw+Tbed63VlDBZiH6YkCOcAHjZGE@vger.kernel.org
+X-Gm-Message-State: AB4q+uGp55btug4edfTVpvd9FUH2gX5j5Qm1Vi71GWU6bEdMbFUKl5h/
+	qAvyIA98LiNBGuqFj4/RDuGc3/exfj8hLNJcAo1nbTTX7LfpaIfmvEDylF2HvP5Cl8M=
+X-Gm-Gg: AZFdTZdjU1WAXeHO/4ngd5tdTjBEuMfDBAyKWNn5yA+Lv4Qxj8OLOw87ZicW/aW0Mrr
+	yaMt8fkwgGkWJ+P5vI192gLv21R5aojhopAocQ9LT9Zg4qJNVKBJT5YPviS4fQSy9jank9B1ruB
+	z0pxWBgjioLK7pQ4V125JXh3ub8E1OhRO5JaNeuXf4RjI1MgtvKRrYkCq8L9svSSiJZCO1x0TCD
+	WjWTAN4aVofF53D7Uuc0Z+si8FT4TuU28HibyxptWE56nc6xqzi1/IGO8m83DL72d7jWBe6hZYk
+	Ic7GsWbZ8Fr/S6aLWWGIIXji1az28Fr8Nfc3dBibOyS2z9Duppm/bW18wNulSu9tZadqxxDS2rA
+	Kl8/dnB9tyL+2aQyI/OgTB2AWxVom+e+nJTJXtO3xLutwmZ+E8BvD7Js1fCDF2SJ8iN8vlQQtXy
+	2avCBRJbwArPQK2K2f2V9KVTIKUWibJz1Kpj9xoabpJ5xy6LCRPQqoQGOW7PHiGk7SGtf9uSMOB
+	2qf21TJDC4me2qbIF4Mr3J9CFaziplQQv2VUXgSA4VDUuhOEIFQTTDnMZxxPALN4V/yHxxJy89o
+	VzUFB09x8+oVCJTNonF7lSO3MDqLSuIAWTWmBF3JtjhFwAziC3WUkIdl
+X-Received: by 2002:a05:600c:6016:b0:4bc:39a6:e418 with SMTP id 5b1f17b1804b1-4bdcf8b9317mr74964775e9.28.1798034903492;
+        Wed, 23 Dec 2026 06:08:23 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm21902571f8f.6.2026.12.23.06.08.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 06:08:23 -0800 (PST)
+Message-ID: <4f47f7c134e9184df8bc10056172a8804e83bed7.camel@linaro.org>
+Subject: Re: [PATCH v3 3/4] mfd: sec: Add support for Samsung S2MPB02
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: Jiang Tianyou <jiangtianyou189@gmail.com>
+Cc: krzk+dt@kernel.org, conor+dt@kernel.org, lee@kernel.org,
+ broonie@kernel.org, 	lgirdwood@gmail.com, robh@kernel.org,
+ devicetree@vger.kernel.org, 	linux-kernel@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-samsung-soc@vger.kernel.org
+Date: Wed, 23 Dec 2026 14:09:10 +0000
+In-Reply-To: <CANiBRxdxe7OSKOeyyK2NCR-jWpgRL5xWtQnoJvWhQX7QhdJW9w@mail.gmail.com>
+References: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
+			 <20261221-regulator-s2mpb02-v3-3-98160fd7eabf@gmail.com>
+		 <87d888170d540764f8e64c5fa127b9190072a775.camel@linaro.org>
+		 <CANiBRxfM4Edo0YRWFeyGUQqrB1J-WgJkdSrbnUoj9-Jg0-Wouw@mail.gmail.com>
+	 <6b9249c94c4e036fc1d9bfcf506e382f13900314.camel@linaro.org>
+	 <CANiBRxdxe7OSKOeyyK2NCR-jWpgRL5xWtQnoJvWhQX7QhdJW9w@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,64 +108,16 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130013200.2967788-3-hongliang.yang@cixtech.com>
 
-On Mon, Nov 30, 2026 at 09:32:00AM +0800, Hongliang Yang wrote:
-> Add a driver for the Cadence SD0803 USB3 PHY integrated in the CIX
-> Sky1 SoC. The driver enables the APB and reference clocks, releases the
-> resets, programs the register sequence of the PHY, and exports a single
-> PHY instance for the two lanes of the block. The PHY core reference
-> counts phy_init() and phy_exit(), so the sequence is programmed once and
-> the block stays powered while any of its consumers is active.
-> 
+On Wed, 2026-12-23 at 05:12 -0800, Jiang Tianyou wrote:
+> One small detail: since INT1 is clear-on-read in Samsung's vendor
+> driver (so ack_base is omitted), would you prefer setting
+> .init_ack_masked =3D true on s2mpb02_irq_chip so regmap_add_irq_chip()
+> performs one initial read of INT1 to clear any bootloader-latched
+> status, or keeping it omitted to match s2mpg10/s2mpg11?
 
-When you place the clk,reset handling in the init/deinit callbacks, you cannot
-control them from PHY consumer's PM callbacks. PHY consumers are supposed to
-call only power_on/off callbacks from their PM callbacks, not init/deinit.
-Latter is only called once during consumer probe/remove.
+Yes, setting .init_ack_masked =3D true makes sense - it avoids
+a potential spurious IRQ_NONE during probe.
 
-If that is not your concern, then leave it as-is.
-
-> Signed-off-by: Hongliang Yang <hongliang.yang@cixtech.com>
-
-Driver looks mostly good to me (just one comment inline). But you need to get
-the binding reviewed first.
-
-[...]
-
-> +static int cix_u3phy_probe(struct platform_device *pdev)
-> +{
-> +	struct cix_u3phy *u3phy;
-> +	struct device *dev = &pdev->dev;
-> +	struct phy_provider *phy_provider;
-> +	struct phy *phy;
-> +
-> +	u3phy = devm_kzalloc(dev, sizeof(*u3phy), GFP_KERNEL);
-> +	if (!u3phy)
-> +		return -ENOMEM;
-> +	u3phy->dev = dev;
-> +	u3phy->reset = devm_reset_control_get_exclusive(dev, "core");
-> +	if (IS_ERR(u3phy->reset))
-> +		return dev_err_probe(dev, PTR_ERR(u3phy->reset),
-> +				     "failed to get core reset\n");
-> +	u3phy->preset = devm_reset_control_get_exclusive(dev, "apb");
-> +	if (IS_ERR(u3phy->preset))
-> +		return dev_err_probe(dev, PTR_ERR(u3phy->preset),
-> +				     "failed to get APB reset\n");
-> +	u3phy->num_clks = devm_clk_bulk_get_all(dev, &u3phy->clks);
-> +	if (u3phy->num_clks < 0)
-> +		return dev_err_probe(dev, u3phy->num_clks,
-> +				     "failed to get the PHY clocks\n");
-> +	if (u3phy->num_clks != 2)
-> +		return dev_err_probe(dev, -EINVAL, "expected 2 PHY clocks, got %d\n",
-> +				     u3phy->num_clks);
-
-Driver is not a DT validator, so please drop the 'u3phy->num_clks != 2)' check.
-
-- Mani
-
--- 
-மணிவண்ணன் சதாசிவம்
+Cheers,
+A.
