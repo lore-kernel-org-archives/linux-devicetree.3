@@ -1,104 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034905;
-	b=xyBzMfYbXNdhBl5vDKbVs1QimeikOpN6VTdmOxWQkit7IMYFnmXvfWv2/LhBxcBvxXVb
-	 C7Vm4UGrXgoS9CwHH+UVP+xeTVs17N7xskcaHcusqAasAc2xf632UsMAJC+tO4JEq8hlC
-	 xyNnk9Rh/iQ4RMV3dLXfAj0tKepU3kiEk59CNUjqhA9z7XoHmWMn1uE+znEwoyn2N77yf
-	 dmza1sYcOfM5jvI0uiw/n5MI7j0mXdyYFzN37LnLLNJIiEIqm8Sf8yTcsVwZVr5ArTINA
-	 r4eNb5WjVaW04XqAGYMa/hxUl35kkj3MlawOMsxqJsb/u1Qe5MpwGT0E5OAOtyG0Ykw==
+	t=1798035858;
+	b=rdUtW82538x55ght3o6htMoFnnlUsF61cRVc1vFVqUQcME+/a23ekT0R5SsZBEPwy6F1
+	 o9vy65RcB3s2XzbwTXxCukh9kxMsndTJgHCBklLZOm7eORl8YplmJvbR8Wdc+gU6JcDWy
+	 6odoEoYeW9lFYDVodOAMhWuqYjtt6MHwGJDtta+T1/wJ8fLbayvL/apyC0Uc/KJ9R+zZN
+	 kN6h0J7aorxlosg0UMvTh62e2NNrFzAG/gzFK5mkhVzIpofTykAAiQQWC8Y/zoS52g2fV
+	 Hv64vAKYrQ2aqRlLR1PCv2wL+ZrXTIgZp3Xz4jiVJtT0g9Ophm1zyD5yh6vTrxx/R7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034905;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=kNg5GedWbUP5k5dNizTIwaym8778ragtOkGpfhaHzVA=;
-	b=0qszdcyiiRrGclE8YCXbSqKhBhpeKcVbw2oVY8Yw3XLLF8ycoaGzm/Vgsf68Cgawc12y
-	 6phTp2Gk/FbhQ7DqT7a9DiTt5DpgSVIKdG85d+OWNbPueWeQHOwGOMti/i2mp9jJgfR1B
-	 fIXmXq3kHhor6TaxtmAEonVlDS0KZlKYHzipyW1UiSdoNLowVkHhec+khMBg+QbWNOpf1
-	 ViSoKO4m3VpnyLJmmXjFtFJDI7jjKSxhOH6+b0TVEBEk71YL7DC8IT7jQoZyRpvuUumMm
-	 gg4nEXGnIQgUfLCH0Z814clAtVO1cE0KFy1iaX0Zuz41ed4AXDIt2lDghnkyH1f6hVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035858;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=wAsbdiUM0cgyBlgU3Ay1GRrlFAJu85JBG9oA8HWyM3M=;
+	b=ix5m8cmLwRR5YySlPewAiPu6C0RauPL9JgjPC74giwN7zZIB8gutaa9dAczLO042kLDj
+	 uMzG+XIx1B45L1NlptjmFvMptNCiD3L178r6+n5Aao76QuX5XZBkL+XlsMZKGN80vLuKU
+	 SdOYudWesq7TJb/drSfJvag9zx5itWpwSvf+lUV70anevan+tVGBwK/eDjKACYvZkL3Wm
+	 jj4T643SvJAIddEa1MYhQbVroNg11yX7HIAeyNQUKE+53+dwecn4T5YQ3lmAcKVAa+sLU
+	 oGDiXchqfbK4vHVVkautnZpQQZGAcSaxYqadda5lrMvw39XrT26Reu4g1Pcf1fyFDwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MSuRMBTO;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E936606A31F
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 14:08:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E936606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=huW6Md7I;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 43E62606A31A;
+	Wed, 23 Dec 2026 14:24:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E62606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MSuRMBTO
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so13335065e9.3
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 06:08:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798034903; x=1798639703; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=kNg5GedWbUP5k5dNizTIwaym8778ragtOkGpfhaHzVA=;
-        b=MSuRMBTO4BL7k74OeRTc/yLHkHnYaOvbY8hFPSh/wHcnJLZBtA7FihWG3DolGw5Fdq
-         xHvu0+nt2r2pDYL9cbj/0RYn2REmJItiDoEmqDWkijyV0B6BkyGwwFt1WR/2Lv/smvAw
-         58o86PGz8ve2Bur+JDRUIrUr55oz4BBTCjLPqPNGsnQI6pXuoLetlBAudL9ffDY4kxpd
-         YNp+qO6AodrmFOPDZfD2JY4QJW1C1va6lomLg0i2AFG42YkaDye+E4muaCOv4FENoWxw
-         zY0+MBmLZxzvTnN20Bgx2VvFE675uddHZI0ROMzN7Z08tqEauw+FkWEVwCiDT0eoaRwi
-         8YgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798034903; x=1798639703;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kNg5GedWbUP5k5dNizTIwaym8778ragtOkGpfhaHzVA=;
-        b=oDNBQOQiqksHUTpALNQrtXg/Sk2qrELnROLzR7Ijy3lH366y/yDcKeIssNr8OAPHJS
-         kkUl4XwZ5TysnKjXO5PRVHvG1WlhabPLGhX81fbTuFu+AQKCKiblNJ/mjc1k687Q9qNi
-         A+9lMXQTar0gyUU0mjFWz+nsws8/JXXaEK/mY2I7MzM3+NbhQo35NCyIPFZSA3QDvOG+
-         EqqRjz1s8JFX7tdGO+DVec7gm01iePqmGE8AjfGIwDDFibdRQuoD5jc4QSKWtglulkQz
-         4xi1/w/gOD2x87x71SFer4lyAPhJDI6JJBpWgUdUP/MxIgdcRuPMA82pw7Dr0/Gwf4uV
-         bNzg==
-X-Forwarded-Encrypted: i=1; AL+hErGtOoJ9/tAOZnfSg3zvdQCxQyv6XdT430hY+Kt9vCoQ/MDhGpUuLw+Tbed63VlDBZiH6YkCOcAHjZGE@vger.kernel.org
-X-Gm-Message-State: AB4q+uGp55btug4edfTVpvd9FUH2gX5j5Qm1Vi71GWU6bEdMbFUKl5h/
-	qAvyIA98LiNBGuqFj4/RDuGc3/exfj8hLNJcAo1nbTTX7LfpaIfmvEDylF2HvP5Cl8M=
-X-Gm-Gg: AZFdTZdjU1WAXeHO/4ngd5tdTjBEuMfDBAyKWNn5yA+Lv4Qxj8OLOw87ZicW/aW0Mrr
-	yaMt8fkwgGkWJ+P5vI192gLv21R5aojhopAocQ9LT9Zg4qJNVKBJT5YPviS4fQSy9jank9B1ruB
-	z0pxWBgjioLK7pQ4V125JXh3ub8E1OhRO5JaNeuXf4RjI1MgtvKRrYkCq8L9svSSiJZCO1x0TCD
-	WjWTAN4aVofF53D7Uuc0Z+si8FT4TuU28HibyxptWE56nc6xqzi1/IGO8m83DL72d7jWBe6hZYk
-	Ic7GsWbZ8Fr/S6aLWWGIIXji1az28Fr8Nfc3dBibOyS2z9Duppm/bW18wNulSu9tZadqxxDS2rA
-	Kl8/dnB9tyL+2aQyI/OgTB2AWxVom+e+nJTJXtO3xLutwmZ+E8BvD7Js1fCDF2SJ8iN8vlQQtXy
-	2avCBRJbwArPQK2K2f2V9KVTIKUWibJz1Kpj9xoabpJ5xy6LCRPQqoQGOW7PHiGk7SGtf9uSMOB
-	2qf21TJDC4me2qbIF4Mr3J9CFaziplQQv2VUXgSA4VDUuhOEIFQTTDnMZxxPALN4V/yHxxJy89o
-	VzUFB09x8+oVCJTNonF7lSO3MDqLSuIAWTWmBF3JtjhFwAziC3WUkIdl
-X-Received: by 2002:a05:600c:6016:b0:4bc:39a6:e418 with SMTP id 5b1f17b1804b1-4bdcf8b9317mr74964775e9.28.1798034903492;
-        Wed, 23 Dec 2026 06:08:23 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm21902571f8f.6.2026.12.23.06.08.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 06:08:23 -0800 (PST)
-Message-ID: <4f47f7c134e9184df8bc10056172a8804e83bed7.camel@linaro.org>
-Subject: Re: [PATCH v3 3/4] mfd: sec: Add support for Samsung S2MPB02
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Jiang Tianyou <jiangtianyou189@gmail.com>
-Cc: krzk+dt@kernel.org, conor+dt@kernel.org, lee@kernel.org,
- broonie@kernel.org, 	lgirdwood@gmail.com, robh@kernel.org,
- devicetree@vger.kernel.org, 	linux-kernel@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org
-Date: Wed, 23 Dec 2026 14:09:10 +0000
-In-Reply-To: <CANiBRxdxe7OSKOeyyK2NCR-jWpgRL5xWtQnoJvWhQX7QhdJW9w@mail.gmail.com>
-References: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
-			 <20261221-regulator-s2mpb02-v3-3-98160fd7eabf@gmail.com>
-		 <87d888170d540764f8e64c5fa127b9190072a775.camel@linaro.org>
-		 <CANiBRxfM4Edo0YRWFeyGUQqrB1J-WgJkdSrbnUoj9-Jg0-Wouw@mail.gmail.com>
-	 <6b9249c94c4e036fc1d9bfcf506e382f13900314.camel@linaro.org>
-	 <CANiBRxdxe7OSKOeyyK2NCR-jWpgRL5xWtQnoJvWhQX7QhdJW9w@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1-4 
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=huW6Md7I
+Received: from [192.168.1.10] (unknown [52.172.102.222])
+	by linux.microsoft.com (Postfix) with ESMTPSA id BC7BC20B7167;
+	Wed, 23 Dec 2026 06:24:13 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com BC7BC20B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798035856;
+	bh=wAsbdiUM0cgyBlgU3Ay1GRrlFAJu85JBG9oA8HWyM3M=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=huW6Md7ItyR5fDf3IVJxpVtts/hoeGbQJ7IT45uBu0WRY/vTzyIIwpFrpYpISSP8V
+	 dakCGHb8QrBj1nNPriBO3E7nEsKrqV6dr02vmQk5KY7DujeUgjXxiD1cyYD3LQBglz
+	 40NOiEF2qQ8/RsLT2PLGPWya1v1pj8rY65FE6YP4=
+Message-ID: <e57da4a8-2e9a-47a4-82c8-8124c3094a51@linux.microsoft.com>
+Date: Wed, 23 Dec 2026 19:54:12 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,16 +53,118 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/7] EDAC/versalnet: Fix error handling, teardown, and
+ robustness
+To: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+ linux-edac@vger.kernel.org
+Cc: git@amd.com, haydenrinn@microsoft.com, shubhrajyoti.datta@gmail.com,
+ michal.simek@amd.com, Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+ Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261211120936.1762656-1-shubhrajyoti.datta@amd.com>
+Content-Language: en-US
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+In-Reply-To: <20261211120936.1762656-1-shubhrajyoti.datta@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, 2026-12-23 at 05:12 -0800, Jiang Tianyou wrote:
-> One small detail: since INT1 is clear-on-read in Samsung's vendor
-> driver (so ack_base is omitted), would you prefer setting
-> .init_ack_masked =3D true on s2mpb02_irq_chip so regmap_add_irq_chip()
-> performs one initial read of INT1 to clear any bootloader-latched
-> status, or keeping it omitted to match s2mpg10/s2mpg11?
+Hi Shubhrajyoti,
 
-Yes, setting .init_ack_masked =3D true makes sense - it avoids
-a potential spurious IRQ_NONE during probe.
+On 11-12-2026 17:38, Shubhrajyoti Datta wrote:
+> This series addresses several correctness and robustness issues in
+> the VersalNet EDAC driver, including NULL pointer dereferences,
+> resource lifetime problems, shutdown handling, and probe/remove
+> path cleanup.
+> 
+> The main fixes are:
+> 
+> * Robustness fixes
+>    - Add bounds validation in rpmsg_cb().
+> 
+> * Probe and initialization cleanup
+>    - Move platform_set_drvdata() from init_one_mc() to mc_probe().
+>    - Reorder probe flow to initialize MCDI before RPMsg registration.
+>    - Remove unused pdev parameters from internal initialization
+>      functions.
+> 
+> * Resource management fixes
+>    - Fix error handling in init_one_mc() to avoid a potential
+>      double-free by reordering device_register() and edac_mc_alloc().
+>    - Replace sprintf() with init_name by dev_set_name() to avoid
+>      use-after-free issues caused by deferred kobject cleanup.
+> 
+> * Code cleanup
+>    - Use a designated initializer for rpmsg_channel_info.
+> 
+> 
+> Changes in v5:
+> Fix the error path for the when the get_ddr_config fails
+> Update the setup_mcdi instead of the probe
+> Exit the loop at the first occurrence of the disabled controller
+> Rename the variable dt to dtype
+> Adapt to the variable change to dtype from dt
+> update the return type
+> Add a typecast for the len check
+> Add review tag
+> Update the commit message and add the reviewed by tag
+> 
+> Changes in v4:
+> Remove a comment as we are not registering only one controller
+> Update the commit message
+> Check the received length against the RPMsg buffer (header and payload).
+> Check offset + length against total.
+> Treat offset 0 as the start of a new message and reset part_len, so
+> one lost fragment does not cause the next valid message to be dropped.
+> Check total for the CE/UE error IDs and add MC5_ERR_ID_CE/UE defines.
+> Update the @dwidth kerneldoc.
+> Reordered the patch
+> Move the "ready" check from rpmsg_cb() to msg_is_valid(), limited to  CE/UE
+> Shorten kernel-doc for @ept_lock and @rpmsg_ready
+> 
+> Changes in v3:
+> Add reviewed by tag
+> Update the commit message
+> update the numctrl check
+> implement get_dtype
+> use sizeof outbuf
+> If it is a split message then discard both the messages
+> Updated th description to dtype
+> Update the memory allocation in edac_mc_alloc
+> Update the kfree sequence
+> Squash the "EDAC/versalnet: Wait for RPMsg endpoint initialization"
+> 
+> Changes in v2:
+> Patch addition for the rpmsg drvdata race
+> Adding the device tree parameter was suggested in the review in v1
+> https://lore.kernel.org/all/34ffba5a-8e9a-49b9-9e36-c31d0e4369f8@amd.com/
+> New patch added to bailout if the cdx_mcdi_rpc fails.
+> Sashiko comment
+> "This is a pre-existing issue, but are offset and length validated before
+> being used as indices?"
+> https://sashiko.dev/#/patchset/20260724171945.2812749-1-shubhrajyoti.datta%40amd.com
+> New patch to fix shashiko review comment "this is a pre-existing
+> issue, but is the per-controller width overwriting the shared
+> state for all controllers?".
+> Patch addition for the rpmsg endpoint race
+> Add reviewed-by tag
+> 
+> Hayden Rinn (1):
+>    EDAC/versalnet: Wait for RPMsg endpoint initialization
+> 
+> Shubhrajyoti Datta (6):
+>    EDAC/versalnet: Guard against NULL drvdata in rpmsg_cb()
+>    EDAC/versalnet: Make get_ddr_config() return errors
+>    EDAC/versalnet: Fix NULL pointer dereference in mc_remove()
+>    EDAC/versalnet: Add bounds validation in rpmsg_cb()
+>    EDAC/versalnet: Make dwidth per-controller
+>    EDAC/versalnet: Move platform_set_drvdata() to mc_probe()
+> 
+>   drivers/edac/versalnet_edac.c | 305 ++++++++++++++++++++++++++--------
+>   1 file changed, 239 insertions(+), 66 deletions(-)
+> 
 
-Cheers,
-A.
+All changes in this series looks good.
+
+Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+
