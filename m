@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021777;
-	b=zDADaL6Fa3AI3OvmTIahuOh5Se5y2KmT0Dmu7beAxDQ1Kn6kvhuTRmyQWRycEF1YxWmk
-	 nyxpd2hQAE7pyc+oVaFdiryrJMg3JaOiKeoORC/3DYdT7VybS9YTSdXGJFWVQOD9/0Z32
-	 sc4N1dJ7d9kM6hTGa4vkh415qrJuQ6mWnQD/1p+uby+rYUTvS8hU9fAwUNusLXSnWjzMk
-	 d9Ic/MtljBQz1aN4/h8C7k2Zz0Oa78NJtbzHjZCV0Y0R12NF50OxqaSJY7x6Qjb8VlRst
-	 Rdmy5EgWvUFA+e/HxL5/WM4tgEFR40HfJhCHUUxPbrUT8H001gbM2+mqeUpr+8EMlyg==
+	t=1798022070;
+	b=O4s4i//vlzAybswUZ4EVZcYBPp/NHZQMAEqMqG2Y+8hWcouiV0Zz7Y4bZKFYMRnx3lmW
+	 FOcYX45T77ojUvW9Sjw2EzrFnjatytVzvcb5fWFKTL7NHMOUOoAfhlpBTG3GeGBlDH7FP
+	 VYJjIsC5nlcZAEULY8VsmV2P5nI+krNy6PaKxK3h7cMAu69RO76c7znvLGuM4qFyVsd31
+	 Yi8h1VwspO46PeAaY/RmUWuELllEmceSn1Eh5p5sHWHi/FZz1WspruQTDvmbviXOB2TTC
+	 nsCUGmmeq2/vovq79uSnWz93sGK21w/QUoMxNVQzEmlKqle0n/DCdh/yr8L9yTnsKZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021777;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DsDNHmOIbfOUhAjja7UcTCcfvQSSKBOMXinvGcqGkSc=;
-	b=rp8WrCAGT0BgZ1tGs2qkGDh2/IiRLvQboaWNEq0SObMiAWHp0fL6/sDCm0Edb05x1grd
-	 5YKxAqM2fVvySDCwqRMx2CQoAWgHP5AyWm40DH93cHOnR6plWW1ZxTROpI87v5RIKFkZP
-	 DuWDWp0uFSZ8Wv7nQhHbYP3TIIutL1jYOs2csYUSO2YPhVJlITiKSdny3y7CeQH1MXQTz
-	 M+w04/M91YmhjCFUUJh9lgX1vAdZ1RwLOYxEAvA54SFXVK44KVu6ry3ZW3vOx6hlu5/Tc
-	 D7/ZoujL9JpgG88deHgTlgb/UNHf2zmY6cUO9fxWw3yhBi/MZBbA83DfSj3RMUKJyAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022070;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=erUPD46ho4flBT7w4yFcele4eGqH0CwlRc9SZPsWtz0=;
+	b=HC8B2A60wOvuSiq7yNgVIuIYJyvSYRh4Agks5rzJoGuyZswjYVrAFk5J9ODsNt45+LWJ
+	 ZWDE0YzgTNO6pGRipGLJju4W+t/lrC6QygVIhjFW+D06ZCerwuXWAMVBv4MO4wbyVytIa
+	 63GqVQ51dC41en1Ymw/3zTFBBS4X13th4JlLehAxI45fi5DRcgFvlQT7JGmTotENoWoXp
+	 GYYPAaSfH7WDm3oIZ67j6gX9GsZ9oyVy6KE+yTHEqdNRR4BUZvjnheiRs5/KKJ1kryFIF
+	 zh3trCyyKejwRSLGLpe2sm9Skg5FPGhMabnsflyvsC5BvfIHBjBfeFYgsD78CJNfTmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0kukp0j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgnfYQU6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CEB606A31A;
-	Wed, 23 Dec 2026 10:29:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34391606A31A;
+	Wed, 23 Dec 2026 10:34:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0kukp0j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54C541F000D9;
-	Wed, 23 Dec 2026 10:29:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgnfYQU6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60ECA1F000DA;
+	Wed, 23 Dec 2026 10:34:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798021776;
-	bh=DsDNHmOIbfOUhAjja7UcTCcfvQSSKBOMXinvGcqGkSc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L0kukp0jqNqp2MUqN7HWN1TR0COl8w2ToWnvNwfdydx8pu/DnI/IIq8b10u3ZEG3w
-	 JDlgFQwSSJpNMzPl/Es1sKLeNUkhS16iE8gefPPPEaHJtLyMyfhFQ7Aq871WMtILqa
-	 ib0QEoT40q4mlFtyCsyyojBFpmKvXBmYqG5FNTp4dFOR3TLIE+Bqt/uDY+XhLL1uFR
-	 289o4eb7fZerHyseFDgxLskK/Nn3P53fp8VqZLx1W8l5Swy0B/QamjiZa5vK8Y/iaN
-	 eAv8xAyCWstF3b7tVOiM+nvT7c82LdYvWE+QQDgr3YwHLshIn07y/0CbYuNRyjr9Li
-	 lP3sIIZBEeSvA==
-Message-ID: <sashiko-outbox-285923@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: sdm450: Add initial support for
- Samsung Galaxy A20s
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmFybmFiw6FzIEN6w6ltw6Fu?= <barnabas.czeman@mainlining.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261223-a20s-v1-2-95a8f829d0ca@mainlining.org>
-References: <20261223-a20s-v1-0-95a8f829d0ca@mainlining.org>
- <20261223-a20s-v1-2-95a8f829d0ca@mainlining.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798022070;
+	bh=erUPD46ho4flBT7w4yFcele4eGqH0CwlRc9SZPsWtz0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BgnfYQU6abYnvS1IkcJnmFEJmIDdeMDhyqhgOBjgS4KmtIU48nMSgIfhTJjqkr2+C
+	 RjVj1AO6Oy4h9GTdSyn34IoCluROoKQjPhZsSQifijnX88+8nWCCJjen713SRDN1E1
+	 Nrj0gxEJS6tvZkrAdqV4AQp6PL1zi3KyfLrGwUBVXSP3tI3CscX3RR4UQ4VvkCXIzW
+	 eCaHsDmp0WPB4px+2/mlRtZP1Ugc34WM41tLzZB9Sw6TxmfHLb2KQEvqPGD//Ea278
+	 9gF0vXPhxkMaiUE5+PPq+DwFCQHRXpn2QZbPprFZfJsIH6TRyFblw59LweK70mF6Wc
+	 A9FTiTWgNd8RA==
+Date: Wed, 23 Dec 2026 16:04:17 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiko Stuebner <heiko@sntech.de>, Emil Renner Berthing <kernel@esmil.dk>, 
+	Hal Feng <hal.feng@starfivetech.com>, Dominique Belhachemi <db@domibel.de>, 
+	Andy Yan <andyshrk@163.com>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	Marek Szyprowski <m.szyprowski@samsung.com>, Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Joshua Peisach <jpeisach@ubuntu.com>, 
+	Byron Stanoszek <gandalf@winds.org>, OOHehir <oo.hehir@gmail.com>
+Subject: Re: [PATCH v8 2/5] phy: Add common Innosilicon HDMI PHY helpers
+Message-ID: <ayujdMowd3Knmtrf@debian>
+References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
+ <CGME20261124095556eucas1p13d3736e03b086733d417c7f4eafc6953@eucas1p1.samsung.com>
+ <20261124-jh7110-inno-hdmi-phy-v8-2-5e3008122cba@samsung.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,72 +68,35 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 10:29:35 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261124-jh7110-inno-hdmi-phy-v8-2-5e3008122cba@samsung.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] arm64: dts: qcom: duplicate gpio_key_default pinctrl node in
-  tlmm
-- [Low] arm64: dts: qcom: missing pinctrl bias config for sdhc_2 cd
-  gpio133
---
+On Tue, Nov 24, 2026 at 10:53:59AM +0100, Michal Wilczynski wrote:
+> The Innosilicon HDMI PHY IP is used by several SoCs. They differ in
+> where the PHY register block sits in the register space and in which
+> pixel clocks they support, but the pre-PLL programming sequence and the
+> layout of its registers are the same.
+> 
+> Add a small library holding that shared part: the pre-PLL configuration
+> table format, a lookup, clk_ops determine_rate and recalc_rate helpers,
+> and the pre-PLL register programming. Callers pass a regmap, a register
+> offset for the PHY block, and their own pixel clock table and its
+> size.
+> 
+> No driver uses it yet; the users are converted separately.
+> 
+> Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+> Reviewed-by: Joshua Peisach <jpeisach@ubuntu.com>
+> Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+> Tested-by: Byron Stanoszek <gandalf@winds.org>
+> Tested-by: OOHehir <oo.hehir@gmail.com>
+> Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 
-commit e9e3801258c186573b86a29f6c630798a4c865ee
-Author: Barnab=C3=A1s Cz=C3=A9m=C3=A1n <barnabas.czeman@mainlining.org>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-arm64: dts: qcom: sdm450: Add initial support for Samsung Galaxy A20s
+- Mani
 
-This commit adds an initial device tree for the SDM450-based Samsung
-Galaxy A20s and adds it to the Qualcomm arm64 dts Makefile.
-
-> diff --git a/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts b/arch/arm6=
-4/boot/dts/qcom/sdm450-samsung-a20s.dts
-> new file mode 100644
-> index 0000000000000..5be32a215327d
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts
-
-[ ... ]
-
-> +&sdhc_2 {
-> +	vmmc-supply =3D <&pm8953_l11>;
-> +	vqmmc-supply =3D <&pm8953_l12>;
-> +
-> +	cd-gpios =3D <&tlmm 133 GPIO_ACTIVE_HIGH>;
-> +
-> +	status =3D "okay";
-> +};
-
-[Severity: Low]
-Should &sdhc_2 also override pinctrl-0 and pinctrl-1 to configure pull
-bias for gpio133?
-
-msm8953.dtsi omits the card-detect pin from &sdhc_2's pinctrl states so
-each board can select &sdc2_cd_on or &sdc2_cd_off, and
-msm_gpio_direction_input() leaves TLMM pull bias untouched.
-
-Without an explicit pinctrl state, gpio133 relies on bootloader or reset
-state and can float or misdetect card insertion if the board lacks an
-external pull resistor.
-
-> +
-> +&tlmm {
-> +	gpio-reserved-ranges =3D <0 4>, <135 4>;
-> +
-> +	gpio_key_default: gpio-key-default-state {
-> +		pins =3D "gpio85";
-> +		function =3D "gpio";
-> +		drive-strength =3D <2>;
-> +		bias-pull-up;
-> +	};
-> +};
-
-[Severity: Low]
-Can gpio_key_default be dropped here?  msm8953.dtsi (included via
-sdm450.dtsi) already defines an identical gpio_key_default node under
-tlmm, so gpio-keys can reuse &gpio_key_default directly without
-duplicating it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-a20s-v1-0-=
-95a8f829d0ca@mainlining.org?part=3D2
+-- 
+மணிவண்ணன் சதாசிவம்
