@@ -1,57 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798047216;
-	b=TNMQFKkgzhRnWcRhz1NLrKcLh1OvOyIfH16jufIJTKv+zdlZDPy+IHPBkbObNw7J3atH
-	 LSFBMs1bajmErlIDJjpAMaCxCME8XGJRHjbDKU3qIeFMy120eHq8noW0bC9VAyGSIXv2L
-	 aqcnLi5qLSnstQ2LiwVIJ2yAsWS43umg2dolfrE/4kVz4cOXaJM9fR5FNIsfrn6d4gk/s
-	 TJ9k7s4Xsg2jIlQwj3Dwedawm2o7o7tbVBFVhz6bN++CTyxepDDVVQiwEQA5gFsnJ7sp2
-	 7h63b94LGB3+inx7/0hsNCwqaZzU0y9WNOJkpyukgU/3aUsAyo2NSDAQ0G1B7Vg//UQ==
+	t=1798047299;
+	b=dgm6tVbDdhI0beWUmMn+cw5wcD1NjKgNDcvJ4N3OSsvNRpOFKAfw427p2g33owEO916d
+	 t0mghsWYbiE/CqBZTbvmGt6Hog0RZFVvfRajQKlmJ7/OoCIZV4R/MOD+7irur3FE5jO4e
+	 2H0ZTNjpzB1kEn2bvQqKifpphcgi0x95/bmdz2x37ZyPELjIoUTIyHCC7PNvjwWg3Q7F5
+	 R9LGHYg8ik//pyjiEerzs1rt0qm8Ugn3fTdeJ8lB+nFqOMafTRfKy+V5/7t5ch3fT/IAK
+	 sygT76YLQ1x5cgxgM1e2glHWbuaSsA97oFzTohRkoqI8CyKkhWfG52uxfy1rw+b9CCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798047216;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/J/hpDCGZrApmX1cNkV8RvYJjlZx6SFq086JoXHzUFk=;
-	b=vf2dgG+jUnWIkRtiiSud30g6Fb3ihvalGAznNJYKfsoob4tXk5NvgZf7OxrDz4OcwgQL
-	 XkL9rFTNLudrjVVxoNjokhA2qtgPDcJ91H5vLTWwVi+74SY2v11gOL3On+kcQ7R/GOrba
-	 RSMbwqPA1xONG1f3vQwcP10S3TbIoKFIE1MWLqh4B9ik54M+5zq4I/6HcocytmRtO3+/j
-	 eFbiVGziYOSb/0yVg5+w0nLpeLXjZTXbPZgfPgu7Li2kMu12xj44SS06VxB5TeBiO8FEy
-	 6woakfve9Lzp5HAKVnt7GEG49YyvreEegvMNyRNXluvpqCQb4lzGjbsrmYEjflEfUTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798047299;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=37m+T6AwKE0uZUkhMqHWAewETjCCS72D6V7DKiWgKfk=;
+	b=fEQV+BXE3Hn0Iin/nUfXGZBKk/X34ccjm/QrEEaPBUHsvfrtXaBuIX9uz0R5CAGR5sS5
+	 tLygmqd32avYSkc1Y+NcU/S9K6ZFOYKD4gg/5mLMs+ennR6s1VO+N9Jcx1mhhhvp6kyhJ
+	 PsOmUh5mYWqDqEvTuO6PnjFgtIsc3WXf1iCdJFc4jf4xMPF4VPT+xWOj3EfgzW21keFGV
+	 lbDlJk/nTX8qQZKmb0DU5ivCj5AadVkgA0VzTRAT2anYfH127HDIHVW3qIDvel//Z4Deo
+	 ESimPAq1mq+dkbjUq9F8UNdxDwJ/Toq1Vacl1gseFVjslNpIm0Kfb7wemtoLybpK4+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8P+iV8y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OC5N1INy;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WmJw6Rov;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D38AB606A31A
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BEE1606A31F
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:34:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BEE1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8P+iV8y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 203B01F000D9;
-	Wed, 23 Dec 2026 17:33:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798047216;
-	bh=/J/hpDCGZrApmX1cNkV8RvYJjlZx6SFq086JoXHzUFk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z8P+iV8yvIpAWSEsnSULdqXuf05+0xzjZ8eqg1cOm0XD+iGz8dvFBwn0w7f4r6aa4
-	 NnOE1pdR6+qU6sGSLVysj1tKwnDMtFwocTeqtKtTke5Bt1nJJ5SuhmLu6RuCUMk3EZ
-	 iW7EAPSzHVm4zR4kuV9HNTxph+/Qz6W/lX2LsSXQUWN6FjrC1s4Coa27iE8b0yDyW9
-	 eKoq4qsmjgPQv73EJMW3+zuhvDD3tNC678SbkrQkIhcjbhhwm15LgFxaTA4zVrdGAw
-	 2zV7e9gmCPRxkEHgAPopk9pnA/Yagfp9HwaLC0L5d/jjI/SWE2avpmColH8jr9tybs
-	 JF65N9855tHoA==
-Message-ID: <sashiko-outbox-286495@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v21 2/2] drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI
- DSI to HDMI driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: mohit.dsor@oss.qualcomm.com
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261223-lt9611c-v7-v21-2-b0af163803fd@oss.qualcomm.com>
-References: <20261223-lt9611c-v7-v21-0-b0af163803fd@oss.qualcomm.com>
- <20261223-lt9611c-v7-v21-2-b0af163803fd@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OC5N1INy;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WmJw6Rov
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFpB1m3167669
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:34:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=37m+T6AwKE0uZUkhMqHWAewE
+	TjCCS72D6V7DKiWgKfk=; b=OC5N1INygtu0meQTzzrdkjb76x7EQTXJKRoT7O1Y
+	POlQYe76/Dz7Y3bKisBCo4nVcjssSgmUKXjrwFqsbXWMAwkrbyBeVRU4Ddsk6GyS
+	DERiVzREaprBNOmtngH7X4c4EYPG6GzoelYtd0Gz/EBTiLcpltGACQS9fiQj7UF6
+	F/1OI5Eddw8cwTqz2RLaTcVZkNJI8NgxDLYx8UGeJXM3rlNsXIe2EIPoKnEi71/a
+	ZDGjtr7PvhDQPaIvL01e2sUTGwktGbsG/5aTgFEXCGwUrmiaj41h3tmGoPXMZAe/
+	9eXjU/cdVV3J0FpGtgDrApnyXPXxF+DdjDyPkPgsPw5ggQ==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrfxngm5c-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:34:57 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94c91069873so380179685a.2
+        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 09:34:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798047296; x=1798652096; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=37m+T6AwKE0uZUkhMqHWAewETjCCS72D6V7DKiWgKfk=;
+        b=WmJw6RovTMhMZHP4tOITOKFbSXWlV7YLHGjlbIVeGIciXNoUT9REKmisFhDIlHXvaX
+         Wa/qSnpjAxqaW/LCiIDQtrJRUZb81CN7MRlV3rq5EN4078W0v2AMaV2ImabWnDaxB/aP
+         MvwxqZnxjioPPXMw0j+k8amogrmU+nJ87Ki+aBrzhsnPBFfg48SvWvHHRfo7twNXAKuV
+         Dwc98JypFxUsqeWdK+17J2eDk2uaNg2rTLTI+aH8THkEieykUQzDM2zWIm/R6effKdUE
+         /S1jixNOa7LP94V1zg2XbsyYKsmFO0RgL8fg0mj+Z3WBP0W26U7xQQqioXURa7eQ0aOc
+         gWHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798047296; x=1798652096;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=37m+T6AwKE0uZUkhMqHWAewETjCCS72D6V7DKiWgKfk=;
+        b=Yzj5bFRxCAnE1f/L3z/ZQICGypXrKo6pkmK/MMV/WCq9vA+psC7xKtw8uvFo1YE/q5
+         O76Ry4YhI3rJ8/vJOlUNZ9j7RaajWtNDwrzEvOOoX/kb/DigqGVotw751ZwwkPghUGxx
+         VykYgtDpHzZT4ywceIl1QRHeG2Ral+6nmeZ3UKsT/f/Y/PLCOYVWs+iIhZI26LXSn9QT
+         +G0O6N7ErXcys/bBt0fTGj0LCdQKXuHvRxizKKvNBAPurE44q6Sjig5HblJdLZZVJ88S
+         jmV0Z4piHpTIHunWpJhniFbYyMB1TXtGrT8yKoHCe7YFUHmmscenEKibzolRpLE1KUEn
+         FBWA==
+X-Forwarded-Encrypted: i=1; AL+hErGOE5Yh1iiajyPZTbs66fmyvpn04oeX9rgxV/09qLLkW1zx6hzVekWZNwiA2biCqv6TMrBqvaDXtOmZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUhl9r467YkFlVkungZHW6n5zNe7skN+4jeXT+7XNIqdNVELN5
+	iCGIkF+d2pr+2L6pvibAPHtBpGwDTpI/+dUhL2lZAA+G8SSsI2r5WFahm1yZOJbq559fgeYFQgn
+	j/Yul83+qS8DCFSBpnSi3b3sjernqKRGDedGDCUo0HnfY+Rc2CaleeVaO5avi6vqj
+X-Gm-Gg: AZFdTZeLisMavQBaqvAN7ADea7xZsRBw7kkFmfx8YJPAJuw/9hb8b5XClk91NVaAMSJ
+	1gSOEl3MgCpxpxu0IQGL6OYL8/nAc0xf4Sh7pHuCNm6UjCWz6mWic+ptuqVgpKkpGRF06PejkrB
+	PmcSyPM7RqNb+OwkJeqwb3fdkUvOCQ1J9ZBurAlmvDNc2WZDmmlcLI+HUa+PJb/gnRIbHPFQ+qh
+	xc1F2MnASMuQYki5imwdLWXjJdCkyWv7l6e7AKRq/v8EMc3n9LkdpyuJwxZ5BpTRNK5O0YYKteV
+	eSEN5clecaPj3NmAubhDILi1G9c9DloBYGjIW5Mb3hfOgyxKg4FK2LKdTKDJBTgdM/gYEINBTaU
+	N/WOGbchhEEHptD81KER4FJKTkebuQ+JU7K+xOSKGhA8ILi/x6836QmPTLfUlonJkB3DRF9Ywnh
+	U=
+X-Received: by 2002:a05:620a:44c9:b0:93f:3120:6c82 with SMTP id af79cd13be357-9562d74d2b7mr1057308185a.78.1798047296198;
+        Wed, 23 Dec 2026 09:34:56 -0800 (PST)
+X-Received: by 2002:a05:620a:44c9:b0:93f:3120:6c82 with SMTP id af79cd13be357-9562d74d2b7mr1057301385a.78.1798047295428;
+        Wed, 23 Dec 2026 09:34:55 -0800 (PST)
+Received: from localhost ([130.25.106.143])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm397391635e9.13.2026.12.23.09.34.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 09:34:54 -0800 (PST)
+Date: Wed, 23 Dec 2026 18:34:53 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Serge Semin <fancer.lancer@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
+        Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
+        Jose Abreu <joabreu@synopsys.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+        netdev@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
+        Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>,
+        linux-rockchip@lists.infradead.org,
+        bcm-kernel-feedback-list@broadcom.com
+Subject: Re: [PATCH RFC net-next v2 11/11] net: stmmac: qcom-ethqos: Add
+ Qualcomm Nord support
+Message-ID: <aywGPSfRthyBDVzs@lore-desk>
+References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
+ <20261222-qcom_xpcs_nord_emac-v2-11-8c0578d96f8a@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,642 +147,411 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 17:33:35 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="pBHzB30s507IBh3W"
+Content-Disposition: inline
+In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-11-8c0578d96f8a@oss.qualcomm.com>
+X-Proofpoint-GUID: EJK9YRqc-_BjEUHGX1WkG001H5Sk4JuY
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfX9Kl54KonQwRH
+ tGdTTgsT662/t0o0IEAbV70zuBHxis45ROl4Ueb9ez9tsTyak9o+AXa5GNcrA+g6Oy+WQOH9PfU
+ Raz/xRF2cNijvze3Sj2iUfVQ+ry4Eu3NCnnXpdivL38BWazY9xAVBk7NXBnTnhb+rxxF3ALJYgb
+ XNUJdRNnH0WGg+kwI6XU+oYj0XXyvMqs7rsMrO82GcSl5Xyg4fCwsfO0RBDFZ+vPLA6BTLG5tFH
+ d3tRgLltncxASlglU7/RHKuE9Fo6PKdKvKih2NYnhef/ZYpY9rQqJeZFGyAzxPmO0AhU/BXm2th
+ FNvsrClJ57LaIf/d1FxzDuT9SfyYK9GxBbv46F9H0JO+FlO+T9DCLKpZmT+TXbuG8i5UUlYGkgv
+ CfgK9CJmh5sZTg89PRS8li3zKtsWZYuVGnWb9mjMQS/cWGN2sBa6Rb1p60Ymn/3rMBYckt0Cgpv
+ y2rgWGG96I3nA2qGMkg==
+X-Proofpoint-ORIG-GUID: EJK9YRqc-_BjEUHGX1WkG001H5Sk4JuY
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfX90tPgjC8xeXe
+ J+WHZRSxPoWxR54PEbIGoPX8ypqTWcwlPn3nS6MG6bHK2QmvYUhVc62wh4W7hQ/xXp6BSDBH+uR
+ uSfgLQ+RcQ0mRPoc+g9fgjSD7G7214Q=
+X-Authority-Analysis: v=2.4 cv=J4U/fwnS c=1 sm=1 tr=0 ts=6b2c0641 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
+ a=EKleleW2qPxs09qVnT8A:9 a=CjuIK1q_8ugA:10 a=X_XEsEo1HjQtIMFiV-IA:9
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_05,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
+ malwarescore=0 phishscore=0 suspectscore=0 spamscore=0 impostorscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612230067
 
-Thank you for your contribution! Sashiko AI review found 19 potential
-issues to consider:
-- [High] drm/bridge: lt9611c: missing select FW_UPLOAD breaks probe when
-  disabled
-- [High] drm/bridge: lt9611c tears down bridge and power before
-  devm_mipi_dsi_detach()
-- [High] drm/bridge: lt9611c inverts reset-gpios polarity relative to DT
-  binding
-- [High] drm/bridge: lt9611c: missing Y0 echo byte breaks
-  lt9611c_detect_hpd()
-- [Medium] drm/bridge: lt9611c: hardcoded fw_upload name breaks
-  multi-instance probe
-- [Medium] drm/bridge: lt9611c: unset supported_hdmi_ver and missing
-  HDMI 2.0 scrambler
-- [Medium] drm/bridge: lt9611c: DT parsing disagrees with
-  lontium,lt9611.yaml binding
-- [Medium] drm/bridge: lt9611c: OF node leak on error paths in
-  lt9611c_probe()
-- [Medium] drm/bridge: lt9611c_read_write_flow() ignores I2C errors and
-  response header
-- [Medium] drm/bridge: read_flash_reg_status() ignores setup write
-  errors while polling
-- [Medium] drm/bridge: lt9611c_fw_upload_prepare() drops early fw_cancel
-  requests
-- [Medium] drm/bridge: lt9611c_bridge_suspend() races with firmware
-  upload work
-- [Medium] drm/bridge: lt9611c flash write causes excessive I2C reads
-  and 50 ms polls
-- [Medium] drm/bridge: lt9611c overrides DT IRQ trigger and misses
-  latched HPD IRQs
-- [Medium] drm/bridge: lt9611c firmware upload reset drops display state
-  and wr_disable
-- [Medium] drm/bridge: lt9611c: unlinked PM suspend/resume drops HPD and
-  bridge state
-- [Medium] drm/bridge: lt9611c: lt9611c_detect_hpd() reports
-  disconnected on read error
-- [Low] drm/bridge: lt9611c: duplicated flash programming and CRC logic
-- [Low] drm/bridge: lt9611c_video_setup() truncates refresh rate above
-  255 Hz to u8
---
+--pBHzB30s507IBh3W
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit 38feb8b8fde4cca9e66406c7e2c2d46cdbdc6710
-Author: Sunyun Yang <syyang@lontium.com>
+> Qualcomm Nord provides two ETHQOS controllers based on the Synopsys
+> DesignWare 25GMAC IP.
+>=20
+> The Nord integration uses platform-specific MTL queue, DMA channel and
+> timestamp register addresses. Add the Nord platform data, describe its
+> register layout and configure the wrapper for the negotiated USXGMII
+> speed.
+>=20
+> Add the platform-specific loopback control needed while the MAC is being
+> initialized, and configure the Ethernet SerDes for USXGMII.
+>=20
+> Disable EEE since it results in an unstable datapath with the AQR113C
+> PHY on the Nord RRD platform.
+>=20
+> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 
-drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI DSI to HDMI driver
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-This commit adds a DRM bridge driver for the Lontium LT9611C, LT9611EX,
-and LT9611UXD I2C-controlled MIPI DSI to HDMI bridges, including MCU
-command handling, HPD and EDID support, HDMI audio, and SPI flash
-firmware upgrades.
-
-> diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kcon=
-fig
-> index c7da6b02d7b6b..0a66831fb4827 100644
-> --- a/drivers/gpu/drm/bridge/Kconfig
-> +++ b/drivers/gpu/drm/bridge/Kconfig
-> @@ -177,6 +177,23 @@ config DRM_LONTIUM_LT9611
->  	  HDMI signals
->  	  Please say Y if you have such hardware.
+> ---
+>  .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    | 182 +++++++++++++++=
++++++-
+>  1 file changed, 177 insertions(+), 5 deletions(-)
+>=20
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
+ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index 8ae1fe3beffd..11fe754de03b 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> @@ -24,8 +24,14 @@
+>  #define RGMII_IO_MACRO_CONFIG2		0x1C
+>  #define RGMII_IO_MACRO_DEBUG1		0x20
+>  #define EMAC_SYSTEM_LOW_POWER_DEBUG	0x28
+> +#define RGMII_IO_MACRO_SCRATCH_2	0x44
+>  #define EMAC_WRAPPER_SGMII_PHY_CNTRL1	0xf4
 > =20
-> +config DRM_LONTIUM_LT9611C
-> +	tristate "Lontium LT9611C DSI/HDMI bridge"
-> +	select SND_SOC_HDMI_CODEC if SND_SOC
-> +	depends on OF && I2C
-> +	select CRC8
-> +	select FW_LOADER
-
-[Severity: High]
-Should DRM_LONTIUM_LT9611C also select FW_UPLOAD?
-
-FW_LOADER does not select FW_UPLOAD, which defaults to n.  When
-CONFIG_FW_UPLOAD is disabled, firmware_upload_register() compiles to an
-inline stub returning ERR_PTR(-EINVAL), so lt9611c_probe() unconditionally
-fails and tears down the bridge.  Either select FW_UPLOAD here or guard
-the sysfs upload registration with IS_ENABLED(CONFIG_FW_UPLOAD).
-
-> diff --git a/drivers/gpu/drm/bridge/lontium-lt9611c.c b/drivers/gpu/drm/b=
-ridge/lontium-lt9611c.c
-> new file mode 100644
-> index 0000000000000..7d4b8a7bf2b1a
-> --- /dev/null
-> +++ b/drivers/gpu/drm/bridge/lontium-lt9611c.c
-
-[ ... ]
-
-> +static int lt9611c_read_write_flow(struct lt9611c *lt9611c,
-> +				   const struct lt9611c_cmd *cmd,
-> +				   struct lt9611c_rsp *rsp)
+> +#define RGMII_IO_MACRO_BYPASS			0x16C
+> +#define EMAC_WRAPPER_SGMII_PHY_CNTRL0		0x170
+> +#define EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4	0x174
+> +#define EMAC_WRAPPER_USXGMII_MUX_SEL		0x1D0
+> +
+>  /* RGMII_IO_MACRO_CONFIG fields */
+>  #define RGMII_CONFIG_FUNC_CLK_EN		BIT(30)
+>  #define RGMII_CONFIG_POS_NEG_DATA_SEL		BIT(23)
+> @@ -33,6 +39,7 @@
+>  #define RGMII_CONFIG_GPIO_CFG_TX_INT		GENMASK(19, 17)
+>  #define RGMII_CONFIG_MAX_SPD_PRG_9		GENMASK(16, 8)
+>  #define RGMII_CONFIG_MAX_SPD_PRG_2		GENMASK(7, 6)
+> +#define RGMII_CONFIG_MAX_SPD_PRG_2_V4		GENMASK(9, 6)
+>  #define RGMII_CONFIG_INTF_SEL			GENMASK(5, 4)
+>  #define RGMII_CONFIG_BYPASS_TX_ID_EN		BIT(3)
+>  #define RGMII_CONFIG_LOOPBACK_EN		BIT(2)
+> @@ -78,6 +85,27 @@
+>  #define RGMII_CONFIG2_RX_PROG_SWAP		BIT(7)
+>  #define RGMII_CONFIG2_DATA_DIVIDE_CLK_SEL	BIT(6)
+>  #define RGMII_CONFIG2_TX_CLK_PHASE_SHIFT_EN	BIT(5)
+> +#define RGMII_CONFIG2_MODE_EN_VIA_GMII		BIT(21)
+> +#define RGMII_CONFIG2_MAX_SPD_PRG_3		GENMASK(20, 17)
+> +
+> +/* RGMII_IO_MACRO_SCRATCH_2 fields */
+> +#define RGMII_SCRATCH2_MAX_SPD_PRG_4		GENMASK(5, 2)
+> +#define RGMII_SCRATCH2_MAX_SPD_PRG_5		GENMASK(9, 6)
+> +#define RGMII_SCRATCH2_MAX_SPD_PRG_6		GENMASK(13, 10)
+> +
+> +/* EMAC_WRAPPER_SGMII_PHY_CNTRL0 fields */
+> +#define SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL	GENMASK(6, 5)
+> +
+> +/* EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4 fields */
+> +#define SGMII_PHY_CNTRL1_USXGMII_GMII_MASTER_CLK_MUX_SEL	BIT(4)
+> +#define SGMII_PHY_CNTRL1_RGMII_SGMII_CLK_MUX_SEL		BIT(0)
+> +
+> +/* RGMII_IO_MACRO_BYPASS fields */
+> +#define RGMII_BYPASS_EN				BIT(0)
+> +
+> +/* EMAC_WRAPPER_USXGMII_MUX_SEL fields */
+> +#define USXGMII_CLK_BLK_GMII_CLK_BLK_SEL	BIT(1)
+> +#define USXGMII_CLK_BLK_CLK_EN			BIT(0)
+> =20
+>  /* EMAC_WRAPPER_SGMII_PHY_CNTRL1 bits */
+>  #define SGMII_PHY_CNTRL1_SGMII_TX_TO_RX_LOOPBACK_EN	BIT(3)
+> @@ -97,14 +125,19 @@ struct ethqos_emac_driver_data {
+>  	bool rgmii_config_loopback_en;
+>  	bool has_emac_ge_3;
+>  	u8 dma_addr_width;
+> +	u32 flags;
+>  	const char *link_clk_name;
+> -	struct dwmac4_addrs dwmac4_addrs;
+> +	union {
+> +		struct dwmac4_addrs dwmac4_addrs;
+> +		struct dwxgmac_addrs dwxgmac_addrs;
+> +	};
+>  	void (*set_sgmii_loopback)(struct qcom_ethqos *ethqos, bool enable);
+>  	/* Fixed PTP reference clock rate, used on SCMI platforms where
+>  	 * firmware does not implement the clock protocol allowing linux to
+>  	 * query it.
+>  	 */
+>  	unsigned long ptp_clk_rate;
+> +	enum dwmac_core_type core_type;
+>  	int (*setup)(struct qcom_ethqos *ethqos,
+>  		     struct plat_stmmacenet_data *plat_dat);
+>  };
+> @@ -207,6 +240,18 @@ qcom_ethqos_set_sgmii_loopback(struct qcom_ethqos *e=
+thqos, bool enable)
+>  		      EMAC_WRAPPER_SGMII_PHY_CNTRL1);
+>  }
+> =20
+> +static void
+> +qcom_ethqos_set_sgmii_loopback_nord(struct qcom_ethqos *ethqos, bool ena=
+ble)
 > +{
-> +	int ret;
+> +	if (ethqos->phy_mode !=3D PHY_INTERFACE_MODE_USXGMII)
+> +		return;
+> +
+> +	rgmii_updatel(ethqos,
+> +		      SGMII_PHY_CNTRL1_SGMII_TX_TO_RX_LOOPBACK_EN,
+> +		      enable ? SGMII_PHY_CNTRL1_SGMII_TX_TO_RX_LOOPBACK_EN : 0,
+> +		      EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4);
+> +}
+> +
+>  static void ethqos_set_func_clk_en(struct qcom_ethqos *ethqos)
+>  {
+>  	rgmii_setmask(ethqos, RGMII_CONFIG_FUNC_CLK_EN, RGMII_IO_MACRO_CONFIG);
+> @@ -231,6 +276,7 @@ static const struct ethqos_emac_driver_data emac_v2_3=
+_0_data =3D {
+>  	.num_rgmii_por =3D ARRAY_SIZE(emac_v2_3_0_por),
+>  	.rgmii_config_loopback_en =3D true,
+>  	.has_emac_ge_3 =3D false,
+> +	.core_type =3D DWMAC_CORE_GMAC4,
+>  	.setup =3D ethqos_hlos_setup,
+>  };
+> =20
+> @@ -248,6 +294,7 @@ static const struct ethqos_emac_driver_data emac_v2_1=
+_0_data =3D {
+>  	.num_rgmii_por =3D ARRAY_SIZE(emac_v2_1_0_por),
+>  	.rgmii_config_loopback_en =3D false,
+>  	.has_emac_ge_3 =3D false,
+> +	.core_type =3D DWMAC_CORE_GMAC4,
+>  	.setup =3D ethqos_hlos_setup,
+>  };
+> =20
+> @@ -265,6 +312,7 @@ static const struct ethqos_emac_driver_data emac_v3_0=
+_0_data =3D {
+>  	.num_rgmii_por =3D ARRAY_SIZE(emac_v3_0_0_por),
+>  	.rgmii_config_loopback_en =3D false,
+>  	.has_emac_ge_3 =3D true,
+> +	.core_type =3D DWMAC_CORE_GMAC4,
+>  	.dwmac4_addrs =3D {
+>  		.dma_chan =3D 0x00008100,
+>  		.dma_chan_offset =3D 0x1000,
+> @@ -299,6 +347,7 @@ static const struct ethqos_emac_driver_data emac_v4_0=
+_0_data =3D {
+>  	.rgmii_config_loopback_en =3D false,
+>  	.has_emac_ge_3 =3D true,
+>  	.link_clk_name =3D "phyaux",
+> +	.core_type =3D DWMAC_CORE_GMAC4,
+>  	.set_sgmii_loopback =3D qcom_ethqos_set_sgmii_loopback,
+>  	.dma_addr_width =3D 36,
+>  	.dwmac4_addrs =3D {
+> @@ -323,6 +372,7 @@ static const struct ethqos_emac_driver_data emac_v4_0=
+_0_data =3D {
+>  static const struct ethqos_emac_driver_data emac_v4_0_0_scmi_data =3D {
+>  	.has_emac_ge_3 =3D true,
+>  	.dma_addr_width =3D 36,
+> +	.core_type =3D DWMAC_CORE_GMAC4,
+>  	.ptp_clk_rate =3D 230400000,
+>  	.set_sgmii_loopback =3D qcom_ethqos_set_sgmii_loopback,
+>  	.dwmac4_addrs =3D {
+> @@ -344,6 +394,32 @@ static const struct ethqos_emac_driver_data emac_v4_=
+0_0_scmi_data =3D {
+>  	.setup =3D ethqos_scmi_setup,
+>  };
+> =20
+> +static const struct ethqos_emac_por emac_nord_por[] =3D {
+> +	{ .offset =3D RGMII_IO_MACRO_CONFIG,    .value =3D 0x00C04D03 },
+> +	{ .offset =3D SDCC_HC_REG_DLL_CONFIG,   .value =3D 0x2004642C },
+> +	{ .offset =3D RGMII_IO_MACRO_CONFIG2,   .value =3D 0x00222060 },
+> +	{ .offset =3D RGMII_IO_MACRO_SCRATCH_2, .value =3D 0x4c },
+> +};
+> +
+> +static const struct ethqos_emac_driver_data emac_nord_data =3D {
+> +	.rgmii_por =3D emac_nord_por,
+> +	.num_rgmii_por =3D ARRAY_SIZE(emac_nord_por),
+> +	.dma_addr_width =3D 40,
+> +	.flags =3D STMMAC_FLAG_EEE_DISABLE,
+> +	.link_clk_name =3D "phyaux",
+> +	.core_type =3D DWMAC_CORE_XGMAC,
+> +	.set_sgmii_loopback =3D qcom_ethqos_set_sgmii_loopback_nord,
+> +	.setup =3D ethqos_hlos_setup,
+> +	.dwxgmac_addrs =3D {
+> +		.dma_even_chan_base =3D 0x00008500,
+> +		.dma_odd_chan_base  =3D 0x00008580,
+> +		.dma_chan_offset    =3D 0x00001000,
+> +		.mtl_chan_base      =3D 0x00008000,
+> +		.mtl_chan_offset    =3D 0x00001000,
+> +		.timestamp_base     =3D 0x00007000,
+> +	},
+> +};
+> +
+>  static int ethqos_dll_configure(struct qcom_ethqos *ethqos)
+>  {
+>  	struct device *dev =3D &ethqos->pdev->dev;
+> @@ -524,6 +600,92 @@ static int ethqos_rgmii_macro_init(struct qcom_ethqo=
+s *ethqos, int speed)
+>  	return 0;
+>  }
+> =20
+> +static void
+> +ethqos_fix_mac_speed_usxgmii(void *bsp_priv, phy_interface_t interface,
+> +			     int speed, unsigned int mode)
+> +{
+> +	struct qcom_ethqos *ethqos =3D bsp_priv;
 > +	unsigned int i;
-> +	unsigned int temp;
-> +	unsigned int max_params =3D LT9611C_MCU_CMD_BUF_END - LT9611C_MCU_CMD_B=
-UF + 1;
 > +
-> +	regmap_write(lt9611c->regmap, LT9611C_MCU_TRIG, LT9611C_MCU_TRIG_REQUES=
-T);
+> +	for (i =3D 0; i < ethqos->data->num_rgmii_por; i++)
+> +		rgmii_writel(ethqos, ethqos->data->rgmii_por[i].value,
+> +			     ethqos->data->rgmii_por[i].offset);
 > +
-> +	ret =3D regmap_read_poll_timeout(lt9611c->regmap, LT9611C_MCU_STATUS, t=
-emp,
-> +				       temp =3D=3D LT9611C_MCU_STATUS_READY, 1000, 200 * 1000);
-> +	if (ret)
-> +		return -ETIMEDOUT;
+> +	ethqos_set_func_clk_en(ethqos);
 > +
-> +	ret =3D regmap_bulk_write(lt9611c->regmap, LT9611C_MCU_CMD_BUF, &cmd->h=
-dr,
-> +				LT9611C_CMD_HDR_SIZE);
-> +	if (ret)
-> +		return ret;
+> +	rgmii_updatel(ethqos, RGMII_BYPASS_EN, RGMII_BYPASS_EN,
+> +		      RGMII_IO_MACRO_BYPASS);
+> +	rgmii_updatel(ethqos, RGMII_CONFIG2_MODE_EN_VIA_GMII, 0,
+> +		      RGMII_IO_MACRO_CONFIG2);
+> +	rgmii_updatel(ethqos, SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL,
+> +		      FIELD_PREP(SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL, 1),
+> +		      EMAC_WRAPPER_SGMII_PHY_CNTRL0);
+> +	rgmii_updatel(ethqos, SGMII_PHY_CNTRL1_RGMII_SGMII_CLK_MUX_SEL, 0,
+> +		      EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4);
+> +	rgmii_updatel(ethqos, SGMII_PHY_CNTRL1_USXGMII_GMII_MASTER_CLK_MUX_SEL,
+> +		      SGMII_PHY_CNTRL1_USXGMII_GMII_MASTER_CLK_MUX_SEL,
+> +		      EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4);
 > +
-> +	for (i =3D 0; cmd->data && i < cmd->data_len &&
-> +	     (LT9611C_CMD_HDR_SIZE + i) < max_params; i++)
-> +		regmap_write(lt9611c->regmap,
-> +			     LT9611C_MCU_CMD_BUF + LT9611C_CMD_HDR_SIZE + i, cmd->data[i]);
+> +	rgmii_updatel(ethqos, USXGMII_CLK_BLK_GMII_CLK_BLK_SEL |
+> +		      USXGMII_CLK_BLK_CLK_EN, 0,
+> +		      EMAC_WRAPPER_USXGMII_MUX_SEL);
 > +
-> +	regmap_write(lt9611c->regmap, LT9611C_MCU_TRIG, LT9611C_MCU_TRIG_EXECUT=
-E);
-> +
-> +	ret =3D regmap_read_poll_timeout(lt9611c->regmap, LT9611C_MCU_STATUS, t=
-emp,
-> +				       temp =3D=3D LT9611C_MCU_STATUS_DONE, 1000, 200 * 1000);
-> +	if (ret)
-> +		return -ETIMEDOUT;
-> +
-> +	ret =3D regmap_bulk_read(lt9611c->regmap, LT9611C_MCU_RSP_BUF,
-> +			       &rsp->hdr, LT9611C_CMD_HDR_SIZE);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Should lt9611c_read_write_flow() check the regmap_write() return values
-and validate rsp->hdr?
-
-If a payload regmap_write() fails on an I2C error, the loop ignores it
-and still writes LT9611C_MCU_TRIG_EXECUTE, causing the MCU to execute a
-partially written command buffer.  The regmap_read_poll_timeout() checks
-also overwrite underlying I2C errors with -ETIMEDOUT, payloads exceeding
-max_params are silently truncated instead of returning -EINVAL, and
-rsp->hdr is read without verifying LT9611C_FUNC_ACK (or the echoed Y0
-byte in lt9611c_get_edid_block()), so rejected or stale MCU responses are
-treated as success.
-
-[ ... ]
-
-> +static unsigned int read_flash_reg_status(struct lt9611c *lt9611c)
-> +{
-> +	const struct reg_sequence seq_write[] =3D {
-> +		REG_SEQ0(LT9611C_FLASH_FIFO_CTRL, LT9611C_FLASH_FIFO_RST),
-> +		REG_SEQ0(LT9611C_FLASH_FIFO_CTRL, LT9611C_FLASH_FIFO_RUN),
-> +		REG_SEQ0(LT9611C_FLASH_CTRL, LT9611C_FLASH_CTRL_RD_STS),
-> +		REG_SEQ0(LT9611C_FLASH_MODE, LT9611C_FLASH_MODE_RD_STS),
-> +		REG_SEQ0(LT9611C_FLASH_CMD, LT9611C_FLASH_CMD_ERASE_SET),
-> +		REG_SEQ0(LT9611C_FLASH_CMD, LT9611C_FLASH_CMD_ERASE_GO),
-> +		REG_SEQ0(LT9611C_FLASH_CS, LT9611C_FLASH_CS_ACTIVE),
-> +	};
-> +	unsigned int status;
-> +	int ret;
-> +
-> +	regmap_multi_reg_write(lt9611c->regmap, seq_write, ARRAY_SIZE(seq_write=
-));
-> +	ret =3D regmap_read(lt9611c->regmap, LT9611C_FLASH_STATUS, &status);
-> +	if (ret)
-> +		return 0xff;
-> +
-> +	return status;
-> +}
-
-[Severity: Medium]
-Can an unchecked regmap_multi_reg_write() failure here cause callers to
-mistake a stale LT9611C_FLASH_STATUS value for flash completion?
-
-If the SPI read-status setup fails over I2C and the subsequent read
-returns a stale 0x00, read_poll_timeout() sees bit 0 clear and proceeds
-to the next erase or program step while the flash is still busy, risking
-flash corruption.  Checking regmap_multi_reg_write() and returning 0xff
-on failure avoids this.
-
-[ ... ]
-
-> +	for (unsigned int num =3D 0; num < npages; num++) {
-> +		lt9611c_data_to_sram(lt9611c);
-> +
-> +		for (unsigned int i =3D 0; i < LT_PAGE_SIZE; i++) {
-> +			size_t index =3D num * LT_PAGE_SIZE + i;
-> +			u8 value =3D (index < size) ? data[index] : 0xff;
-> +
-> +			ret =3D regmap_write(lt9611c->regmap, LT9611C_FLASH_DATA, value);
-> +			if (ret < 0) {
-> +				dev_err(dev, "write error at page %u, index %u\n", num, i);
-> +				return ret;
-> +			}
+> +	switch (speed) {
+> +	case SPEED_10000:
+> +		rgmii_updatel(ethqos, USXGMII_CLK_BLK_GMII_CLK_BLK_SEL,
+> +			      USXGMII_CLK_BLK_GMII_CLK_BLK_SEL,
+> +			      EMAC_WRAPPER_USXGMII_MUX_SEL);
+> +		break;
+> +	case SPEED_5000:
+> +		rgmii_updatel(ethqos, SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL, 0,
+> +			      EMAC_WRAPPER_SGMII_PHY_CNTRL0);
+> +		rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_2_V4,
+> +			      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_2_V4, 3),
+> +			      RGMII_IO_MACRO_CONFIG);
+> +		rgmii_updatel(ethqos, RGMII_CONFIG2_MAX_SPD_PRG_3,
+> +			      FIELD_PREP(RGMII_CONFIG2_MAX_SPD_PRG_3, 3),
+> +			      RGMII_IO_MACRO_CONFIG2);
+> +		break;
+> +	case SPEED_2500:
+> +		rgmii_updatel(ethqos, SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL, 0,
+> +			      EMAC_WRAPPER_SGMII_PHY_CNTRL0);
+> +		rgmii_updatel(ethqos, RGMII_CONFIG_SGMII_CLK_DVDR,
+> +			      FIELD_PREP(RGMII_CONFIG_SGMII_CLK_DVDR, 3),
+> +			      RGMII_IO_MACRO_CONFIG);
+> +		rgmii_updatel(ethqos, RGMII_SCRATCH2_MAX_SPD_PRG_4,
+> +			      FIELD_PREP(RGMII_SCRATCH2_MAX_SPD_PRG_4, 3),
+> +			      RGMII_IO_MACRO_SCRATCH_2);
+> +		rgmii_updatel(ethqos, RGMII_SCRATCH2_MAX_SPD_PRG_5, 0,
+> +			      RGMII_IO_MACRO_SCRATCH_2);
+> +		break;
+> +	case SPEED_1000:
+> +	case SPEED_100:
+> +		rgmii_setmask(ethqos, RGMII_CONFIG2_RGMII_CLK_SEL_CFG,
+> +			      RGMII_IO_MACRO_CONFIG2);
+> +		if (speed =3D=3D SPEED_100) {
+> +			rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_2_V4,
+> +				      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_2_V4,
+> +						 8),
+> +				      RGMII_IO_MACRO_CONFIG);
+> +			rgmii_updatel(ethqos, RGMII_CONFIG2_MAX_SPD_PRG_3,
+> +				      FIELD_PREP(RGMII_CONFIG2_MAX_SPD_PRG_3, 8),
+> +				      RGMII_IO_MACRO_CONFIG2);
+> +			rgmii_updatel(ethqos, RGMII_SCRATCH2_MAX_SPD_PRG_6,
+> +				      FIELD_PREP(RGMII_SCRATCH2_MAX_SPD_PRG_6, 1),
+> +				      RGMII_IO_MACRO_SCRATCH_2);
 > +		}
-> +
-> +		lt9611c_wr_enable(lt9611c);
-> +		lt9611c_sram_to_flash(lt9611c, addr);
-> +
-> +		ret =3D read_poll_timeout(read_flash_reg_status, flash_status,
-> +					!(flash_status & 0x01),
-> +					50 * USEC_PER_MSEC, 2500 * USEC_PER_MSEC,
-> +					false, lt9611c);
-
-[Severity: Medium]
-As reported by Dmitry Baryshkov on v8 [1], can the flash programming path
-avoid single-byte regmap_write() loops and the 50 ms per-page poll?
-
-Because lt9611c_regmap_config uses paged ranges with REGCACHE_NONE,
-_regmap_select_page() issues an I2C read of selector_reg 0xff before
-every ranged regmap_write().  Writing 64 KB byte-by-byte in both
-lt9611c_write_data() and lt9611c_fw_upload_write() therefore generates up
-to 131,072 I2C transfers instead of using regmap_noinc_write() (as in
-lontium-lt9611uxc.c), and polling each 256-byte page with a 50 ms
-interval adds ~12.8 seconds of sleep latency while holding mcu_lock
-across all DRM and suspend callers.  Similarly, lt9611c_read_write_flow()
-writes payload bytes one by one instead of using regmap_bulk_write().
-
-[ ... ]
-
-> +static void lt9611c_reset(struct lt9611c *lt9611c)
-> +{
-> +	gpiod_set_value_cansleep(lt9611c->reset_gpio, 1);
-> +	usleep_range(10000, 12000);
-> +
-> +	gpiod_set_value_cansleep(lt9611c->reset_gpio, 0);
-> +	msleep(400);
-> +}
-
-[Severity: High]
-Does lt9611c_reset() invert the reset-gpios polarity defined by the
-lontium,lt9611.yaml binding?
-
-Documentation/devicetree/bindings/display/bridge/lontium,lt9611.yaml
-describes reset-gpios as active-high (and uses GPIO_ACTIVE_HIGH in its
-example), and both sibling drivers (lontium-lt9611.c and
-lontium-lt9611uxc.c) leave reset_gpio at logical 1 during normal
-operation.  Leaving reset_gpio at logical 0 here holds the chip in reset
-on any Device Tree conforming to the binding, causing
-lt9611c_read_chipid() to fail during probe, while
-lt9611c_bridge_suspend() drives it to 1 during suspend.
-
-[ ... ]
-
-> +static enum drm_connector_status lt9611c_detect_hpd(struct lt9611c *lt96=
-11c,
-> +						    unsigned int msleep_ms)
-> +{
-> +	static const u8 hpd_data[] =3D { 0x00 };
-> +	struct lt9611c_cmd cmd =3D {
-> +		.hdr =3D { LT9611C_FUNC_READ, LT9611C_TYPE_HDMI, 0x31, LT9611C_CMD_SEP=
- },
-> +		.data =3D hpd_data,
-> +		.data_len =3D 1,
-> +	};
-> +	u8 hpd_status;
-> +	struct lt9611c_rsp rsp =3D { .data =3D &hpd_status, .data_len =3D 1 };
-> +	bool connected =3D false;
-> +	int ret;
-> +
-> +	if (msleep_ms)
-> +		msleep(msleep_ms);
-> +
-> +	guard(mutex)(&lt9611c->mcu_lock);
-> +
-> +	ret =3D lt9611c_read_write_flow(lt9611c, &cmd, &rsp);
-> +	if (ret)
-> +		dev_err(lt9611c->dev, "failed to read HPD status (err=3D%d)\n", ret);
-> +	else
-> +		connected =3D (hpd_status =3D=3D 0x02);
-> +
-> +	return connected ? connector_status_connected : connector_status_discon=
-nected;
-> +}
-
-[Severity: High]
-Does lt9611c_detect_hpd() read the echoed Y0 byte instead of the HPD
-status byte?
-
-LT9611C_FUNC_READ commands with a 1-byte parameter prefix the response
-payload with LT9611C_CMD_Y0_SIZE (as handled in
-lt9611c_get_edid_block()).  Reading only 1 byte into hpd_status captures
-the echoed 0x00 parameter rather than the status byte, so connected
-always evaluates to false and HDMI detection always reports disconnected.
-
-[Severity: Medium]
-As reported by Dmitry Baryshkov on v7 [2], should lt9611c_detect_hpd()
-return connector_status_unknown when lt9611c_read_write_flow() fails?
-
-Falling through to connector_status_disconnected misreports a transient
-I2C error or MCU timeout as a physical cable unplug, which can cause DRM
-and userspace to clear the EDID and tear down an active display.
-
-[ ... ]
-
-> +	timing_data.vback_porch =3D cpu_to_be16(mode->vtotal - mode->vsync_end);
-> +	timing_data.framerate   =3D drm_mode_vrefresh(mode);
-> +	timing_data.vic         =3D drm_match_cea_mode(mode);
-
-[Severity: Low]
-Can drm_mode_vrefresh(mode) exceed U8_MAX and silently truncate when
-assigned to timing_data.framerate?
-
-lt9611c_hdmi_tmds_char_rate_valid() only bounds the TMDS rate, so high
-refresh-rate modes above 255 Hz (such as 1280x720@360Hz on LT9611UXD)
-pass validation and wrap modulo 256, misprogramming the MCU timing
-register.
-
-[ ... ]
-
-> +static int lt9611c_parse_dt(struct device *dev,
-> +			    struct lt9611c *lt9611c,
-> +			    struct device_node **dsi0_node,
-> +			    struct device_node **dsi1_node)
-> +{
-> +	struct device_node *dsi0 __free(device_node) =3D
-> +		of_graph_get_remote_node(dev->of_node, 0, -1);
-> +	if (!dsi0)
-> +		return dev_err_probe(dev, -ENODEV, "failed to get remote node for prim=
-ary dsi\n");
-> +
-> +	struct device_node *dsi1 __free(device_node) =3D
-> +		of_graph_get_remote_node(dev->of_node, 1, -1);
-> +
-> +	if (dsi1 && lt9611c->cdata->chip_type =3D=3D CHIP_LT9611C)
-> +		return dev_err_probe(dev, -EINVAL, "LT9611C does not support dual DSI\=
-n");
-> +
-> +	if (dsi1)
-> +		lt9611c->dual_dsi =3D true;
-
-[Severity: Medium]
-Does DT parsing here conflict with lontium,lt9611.yaml?
-
-The binding allows port@1 alone for lontium,lt9611ex and
-lontium,lt9611uxd, but lt9611c_parse_dt() fails with -ENODEV if port@0
-is absent and assumes a populated dsi1 always means dual_dsi.  Similarly,
-lontium,lt9611.yaml omits reset-gpios from required:, while
-lt9611c_probe() calls mandatory devm_gpiod_get().  Either the driver
-should accept port@1-only and optional reset-gpios, or the binding should
-be tightened for these compatibles.
-
-[ ... ]
-
-> +	atomic_set(&lt9611c->fw_cancel, 0);
-> +
-> +	lt9611c_lock(lt9611c);
-> +	lt9611c_config_parameters(lt9611c);
-> +	ret =3D lt9611c_block_erase(lt9611c);
-
-[Severity: Medium]
-Can lt9611c_fw_upload_prepare() wipe out a cancellation request issued
-before atomic_set(&lt9611c->fw_cancel, 0)?
-
-fw_upload_start() marks the upload non-idle before queueing
-fw_upload_main(), so firmware_upload_unregister() or sysfs cancel can
-call lt9611c_fw_upload_cancel() while prepare() is still computing the
-CRC8:
-
-CPU0 (remove / cancel)          CPU1 (system_long_wq)
-                                lt9611c_fw_upload_prepare()
-                                  crc8(...)
-firmware_upload_unregister()
-  lt9611c_fw_upload_cancel()
-    atomic_set(&fw_cancel, 1)
-  flush_work(&fwlp->work)
-                                  atomic_set(&fw_cancel, 0) <-- drops cancel
-                                  lt9611c_block_erase()
-
-The driver then erases and programs the entire 64 KB flash while
-firmware_upload_unregister() stalls in flush_work().  Cancels arriving
-during lt9611c_block_erase() are also not checked before prepare()
-returns FW_UPLOAD_ERR_NONE.  Checking fw_cancel before erasing and
-clearing it only on completion or cleanup avoids losing early cancels.
-
-[ ... ]
-
-> +	lt9611c_data_to_sram(lt9611c);
-> +	for (u32 i =3D 0; i < LT_PAGE_SIZE; i++) {
-> +		u8 val =3D (i < chunk) ? data[offset + i] : 0xff;
-> +
-> +		ret =3D regmap_write(lt9611c->regmap, LT9611C_FLASH_DATA, val);
-> +		if (ret) {
-> +			dev_err(dev, "flash write failed at offset %u+%u\n", offset, i);
-> +			return FW_UPLOAD_ERR_RW_ERROR;
-> +		}
+> +		break;
+> +	case SPEED_10:
+> +		rgmii_setmask(ethqos, RGMII_CONFIG2_RGMII_CLK_SEL_CFG,
+> +			      RGMII_IO_MACRO_CONFIG2);
+> +		break;
+> +	default:
+> +		dev_err(&ethqos->pdev->dev,
+> +			"unsupported USXGMII speed %d\n", speed);
+> +		break;
 > +	}
-> +
-> +	lt9611c_wr_enable(lt9611c);
-> +	lt9611c_sram_to_flash(lt9611c, offset);
-
-[Severity: Low]
-Could the per-page flash write loop here and the padded CRC8 calculation
-in lt9611c_fw_upload_prepare() share helpers with lt9611c_write_data()
-and lt9611c_firmware_upgrade()?
-
-The two copies have already diverged: lt9611c_write_data() calls
-lt9611c_wr_disable() when done, whereas neither lt9611c_fw_upload_write()
-nor lt9611c_fw_upload_cleanup() calls it if an upload aborts before
-lt9611c_write_crc().
-
-[ ... ]
-
-> +	lt9611c_reset(lt9611c);
-> +
-> +	ret =3D lt9611c_upgrade_result(lt9611c, lt9611c->fw_crc);
-> +	if (ret)
-> +		return FW_UPLOAD_ERR_HW_ERROR;
-> +
-> +	ret =3D lt9611c_read_fw_version(lt9611c);
-> +	if (ret >=3D 0)
-> +		dev_info(dev, "firmware upgrade succeeded, version: 0x%04x\n", ret);
-> +
-> +	return FW_UPLOAD_ERR_NONE;
-
-[Severity: Medium]
-Does lt9611c_reset() in lt9611c_fw_upload_poll_complete() leave an active
-display blank?
-
-Hard-resetting the live bridge clears all volatile MCU configuration
-(video timings, dual-DSI setup, infoframes, and audio), and unlike
-lt9611c_bridge_resume(), this path neither restores display state nor
-notifies HPD.  In addition, if a sysfs upload fails or is canceled before
-lt9611c_write_crc(), lt9611c_fw_upload_cleanup() unlocks the MCU without
-calling lt9611c_wr_disable().
-
-[ ... ]
-
-> +	ret =3D lt9611c_parse_dt(dev, lt9611c, &dsi0_node, &dsi1_node);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to parse device tree\n");
-> +
-> +	lt9611c->reset_gpio =3D devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
-> +	if (IS_ERR(lt9611c->reset_gpio))
-> +		return dev_err_probe(dev, PTR_ERR(lt9611c->reset_gpio),
-> +				     "failed to get reset gpio\n");
-> +
-> +	ret =3D lt9611c_regulator_init(lt9611c);
-> +	if (ret < 0)
-> +		return ret;
-
-[Severity: Medium]
-Do these two error returns leak dsi0_node and dsi1_node?
-
-lt9611c_parse_dt() transfers ownership of those OF device_node references
-to lt9611c_probe(), so returning directly when reset_gpio or regulator
-setup fails (including on -EPROBE_DEFER) skips the of_node_put() calls
-under err_disable_regulators.
-
-[ ... ]
-
-> +	ret =3D devm_request_threaded_irq(&client->dev, client->irq, NULL,
-> +					lt9611c_irq_thread_handler,
-> +					IRQF_TRIGGER_FALLING |
-> +					IRQF_ONESHOT |
-> +					IRQF_NO_AUTOEN,
-> +					"lt9611c", lt9611c);
-
-[Severity: Medium]
-Should IRQF_TRIGGER_FALLING be omitted here so the driver inherits the
-Device Tree trigger type, and should pending HPD interrupts be cleared
-before enable_irq()?
-
-In __setup_irq(), passing any IRQF_TRIGGER_MASK bit overrides
-irqd_get_trigger_type() from DT.  In addition, both lt9611c_probe() and
-lt9611c_bridge_resume() run the 400 ms lt9611c_reset() before the IRQ is
-enabled without clearing LT9611C_IRQ_STATUS via LT9611C_IRQ_CLR, so an
-HPD interrupt latched low during reset can leave edge-triggered HPD
-interrupts wedged.
-
-[ ... ]
-
-> +	lt9611c->bridge.ops =3D DRM_BRIDGE_OP_DETECT |
-> +			DRM_BRIDGE_OP_EDID |
-> +			DRM_BRIDGE_OP_HPD |
-> +			DRM_BRIDGE_OP_HDMI |
-> +			DRM_BRIDGE_OP_HDMI_AUDIO;
-> +	lt9611c->bridge.type =3D DRM_MODE_CONNECTOR_HDMIA;
-> +
-> +	lt9611c->bridge.vendor =3D "Lontium";
-> +	lt9611c->bridge.product =3D "LT9611C";
-> +
-> +	lt9611c->bridge.hdmi_audio_dev =3D dev;
-> +	lt9611c->bridge.hdmi_audio_max_i2s_playback_channels =3D 8;
-> +	lt9611c->bridge.hdmi_audio_dai_port =3D 2;
-> +
-> +	drm_bridge_add(&lt9611c->bridge);
-
-[Severity: Medium]
-Should bridge.supported_hdmi_ver be initialized before drm_bridge_add(),
-and does LT9611UXD implement the HDMI 2.0 scrambler callbacks?
-
-Leaving supported_hdmi_ver at HDMI_VERSION_UNKNOWN unconditionally
-triggers DRM_WARN("HDMI bridge misses supported HDMI version\n") in
-drm_bridge_add() and leaves connector->hdmi.max_tmds_char_rate unset.
-For LT9611UXD, advertising 600 MHz TMDS rates and HDMI_VERSION_2_0 also
-requires hdmi_scrambler_enable and hdmi_scrambler_disable in
-lt9611c_bridge_funcs, or drm_bridge_connector_init() will return -EINVAL.
-
-[ ... ]
-
-> +	lt9611c->fw_upload =3D firmware_upload_register(THIS_MODULE, dev,
-> +						      "lt9611c-firmware",
-> +						      &lt9611c_fw_upload_ops,
-> +						      lt9611c);
-> +	if (IS_ERR(lt9611c->fw_upload)) {
-> +		ret =3D PTR_ERR(lt9611c->fw_upload);
-> +		dev_err(dev, "failed to register firmware upload: %d\n", ret);
-> +		goto err_remove_bridge;
-> +	}
-
-[Severity: Medium]
-Can passing the hardcoded name "lt9611c-firmware" break probe on boards
-with more than one LT9611C/EX/UXD chip?
-
-firmware_upload_register() creates /sys/class/firmware/@name and requires
-@name to be globally unique, so a second device instance fails with
--EEXIST and aborts probe.  Passing a per-device name such as
-dev_name(dev) avoids the collision.
-
-[ ... ]
-
-> +static void lt9611c_remove(struct i2c_client *client)
-> +{
-> +	struct lt9611c *lt9611c =3D i2c_get_clientdata(client);
-> +
-> +	firmware_upload_unregister(lt9611c->fw_upload);
-> +	disable_irq(client->irq);
-> +	cancel_work_sync(&lt9611c->work);
-> +	drm_bridge_remove(&lt9611c->bridge);
-> +	regulator_bulk_disable(ARRAY_SIZE(lt9611c->supplies), lt9611c->supplies=
-);
 > +}
-
-[Severity: High]
-Does removing the bridge and disabling regulators before
-devm_mipi_dsi_detach() cause use-after-destroy of the bridge HPD mutexes?
-
-Both lt9611c_remove() and the err_remove_bridge path in lt9611c_probe()
-call drm_bridge_remove() (which calls mutex_destroy() on bridge->hpd_mutex
-and bridge->hpd_state_mutex) and regulator_bulk_disable() before devres
-runs devm_mipi_dsi_detach().  On component-based DSI hosts such as
-Qualcomm MSM, detaching the DSI device unbinds the DRM master and calls
-drm_kms_helper_poll_fini() -> drm_bridge_hpd_disable(), locking the
-already-destroyed mutexes while the chip is powered off.  Using
-devm_drm_bridge_add() and a devm action for regulator disablement (or
-detaching DSI first) fixes the teardown order.
-
 > +
-> +static int lt9611c_bridge_suspend(struct device *dev)
-> +{
-> +	struct lt9611c *lt9611c =3D dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	disable_irq(lt9611c->client->irq);
-> +	cancel_work_sync(&lt9611c->work);
-> +
-> +	mutex_lock(&lt9611c->mcu_lock);
-> +	gpiod_set_value_cansleep(lt9611c->reset_gpio, 1);
-> +	ret =3D regulator_bulk_disable(ARRAY_SIZE(lt9611c->supplies), lt9611c->=
-supplies);
+>  static void ethqos_fix_mac_speed_rgmii(void *bsp_priv,
+>  				       phy_interface_t interface, int speed,
+>  				       unsigned int mode)
+> @@ -643,7 +805,8 @@ static int qcom_ethqos_serdes_powerup(struct net_devi=
+ce *ndev, void *priv)
+>  		return ret;
+> =20
+>  	if (ethqos->phy_mode =3D=3D PHY_INTERFACE_MODE_SGMII ||
+> -	    ethqos->phy_mode =3D=3D PHY_INTERFACE_MODE_2500BASEX) {
+> +	    ethqos->phy_mode =3D=3D PHY_INTERFACE_MODE_2500BASEX ||
+> +	    ethqos->phy_mode =3D=3D PHY_INTERFACE_MODE_USXGMII) {
+>  		ret =3D phy_set_mode_ext(ethqos->serdes_phy, PHY_MODE_ETHERNET,
+>  				       ethqos->phy_mode);
+>  		if (ret)
+> @@ -686,7 +849,8 @@ static int ethqos_mac_finish_serdes(struct net_device=
+ *ndev, void *priv,
+>  	ethqos->phy_mode =3D interface;
+> =20
+>  	if (interface =3D=3D PHY_INTERFACE_MODE_SGMII ||
+> -	    interface =3D=3D PHY_INTERFACE_MODE_2500BASEX)
+> +	    interface =3D=3D PHY_INTERFACE_MODE_2500BASEX ||
+> +	    interface =3D=3D PHY_INTERFACE_MODE_USXGMII)
+>  		ret =3D phy_set_mode_ext(ethqos->serdes_phy, PHY_MODE_ETHERNET,
+>  				       interface);
+> =20
+> @@ -947,6 +1111,10 @@ static int qcom_ethqos_probe(struct platform_device=
+ *pdev)
+>  	case PHY_INTERFACE_MODE_SGMII:
+>  		plat_dat->mac_finish =3D ethqos_mac_finish_serdes;
+>  		break;
+> +	case PHY_INTERFACE_MODE_USXGMII:
+> +		plat_dat->fix_mac_speed =3D ethqos_fix_mac_speed_usxgmii;
+> +		plat_dat->mac_finish =3D ethqos_mac_finish_serdes;
+> +		break;
+>  	default:
+>  		dev_err(dev, "Unsupported phy mode %s\n",
+>  			phy_modes(ethqos->phy_mode));
+> @@ -977,8 +1145,11 @@ static int qcom_ethqos_probe(struct platform_device=
+ *pdev)
+>  	plat_dat->clk_csr =3D STMMAC_CSR_60_100M;
+>  	plat_dat->bsp_priv =3D ethqos;
+>  	plat_dat->ptp_clk_freq_config =3D ethqos_ptp_clk_freq_config;
+> -	plat_dat->core_type =3D DWMAC_CORE_GMAC4;
+> -	if (data->has_emac_ge_3)
+> +	plat_dat->core_type =3D data->core_type;
+> +	plat_dat->flags |=3D data->flags;
+> +	if (data->core_type =3D=3D DWMAC_CORE_XGMAC)
+> +		plat_dat->dwxgmac_addrs =3D &data->dwxgmac_addrs;
+> +	else if (data->has_emac_ge_3)
+>  		plat_dat->dwmac4_addrs =3D &data->dwmac4_addrs;
+>  	plat_dat->pmt =3D true;
+>  	if (of_property_read_bool(np, "snps,tso"))
+> @@ -1007,6 +1178,7 @@ static int qcom_ethqos_probe(struct platform_device=
+ *pdev)
+>  }
+> =20
+>  static const struct of_device_id qcom_ethqos_match[] =3D {
+> +	{ .compatible =3D "qcom,nord-ethqos", .data =3D &emac_nord_data },
+>  	{ .compatible =3D "qcom,qcs404-ethqos", .data =3D &emac_v2_3_0_data},
+>  	{ .compatible =3D "qcom,sa8255p-ethqos", .data =3D &emac_v4_0_0_scmi_da=
+ta},
+>  	{ .compatible =3D "qcom,sa8775p-ethqos", .data =3D &emac_v4_0_0_data},
+>=20
+> --=20
+> 2.34.1
+>=20
 
-[Severity: Medium]
-Can lt9611c_bridge_suspend() race with an asynchronous sysfs firmware
-upload on system_long_wq?
+--pBHzB30s507IBh3W
+Content-Type: application/pgp-signature; name=signature.asc
 
-fw_upload_start() queues fw_upload_main() on non-freezable
-system_long_wq, and suspend powers off the chip without recording a
-suspended state or synchronizing with firmware upload:
+-----BEGIN PGP SIGNATURE-----
 
-CPU0 (suspend)                  CPU1 (system_long_wq)
-                                lt9611c_fw_upload_prepare()
-                                  crc8(...)
-lt9611c_bridge_suspend()
-  mutex_lock(&mcu_lock)
-  gpiod_set_value...(reset, 1)
-  regulator_bulk_disable(...)
-  mutex_unlock(&mcu_lock)
-                                  lt9611c_lock()
-                                  lt9611c_block_erase() <-- unpowered chip
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaywGPQAKCRA6cBh0uS2t
+rGVOAQCvxJXX1yuX/CbguzfN9aneTott6Qggj4aT5s7y9Lw7QAEA3QZBqWONKhYZ
+Fh2h42Dkn9VvPzR9SXsh4shTErFHMgc=
+=oA9r
+-----END PGP SIGNATURE-----
 
-The upload then runs I2C/flash writes and lt9611c_reset() against a
-powered-off chip and suspended I2C bus (and lt9611c_bridge_resume()
-enables regulators outside mcu_lock).  Tracking suspended state under
-mcu_lock and rejecting or synchronizing active uploads during suspend
-avoids this.
-
-[ ... ]
-
-> +static int lt9611c_bridge_resume(struct device *dev)
-> +{
-> +	struct lt9611c *lt9611c =3D dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	ret =3D regulator_bulk_enable(ARRAY_SIZE(lt9611c->supplies), lt9611c->s=
-upplies);
-> +	if (ret) {
-> +		dev_err(lt9611c->dev, "regulator bulk enable failed\n");
-> +		return ret;
-> +	}
-> +
-> +	mutex_lock(&lt9611c->mcu_lock);
-> +	lt9611c_reset(lt9611c);
-> +	mutex_unlock(&lt9611c->mcu_lock);
-> +
-> +	enable_irq(lt9611c->client->irq);
-> +
-> +	/*
-> +	 * Re-read HPD after reset so cable changes during suspend are not
-> +	 * missed. lt9611c_detect_hpd() acquires mcu_lock internally.
-> +	 */
-> +	drm_bridge_hpd_notify(&lt9611c->bridge,
-> +			      lt9611c_detect_hpd(lt9611c, 0));
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-As reported by Dmitry Baryshkov on v7 [2], can system suspend and resume
-silently drop HPD changes or leave the display unconfigured?
-
-drm_mode_config_helper_suspend() clears bridge->hpd_cb via
-drm_bridge_hpd_disable() until drm_mode_config_helper_resume() re-enables
-HPD.  On DRM drivers that resume modesetting in .complete (such as msm),
-lt9611c_bridge_resume() runs first in .resume while bridge->hpd_cb is
-still NULL, so drm_bridge_hpd_notify() drops the event.  Conversely,
-without a PM device link ordering lt9611c before the DRM device, drivers
-that call drm_mode_config_helper_resume() in .resume can run
-lt9611c_bridge_atomic_enable() while the bridge is still powered off,
-after which lt9611c_bridge_resume() resets the chip and wipes the display
-state.
-
-[1] https://lore.kernel.org/r/r36vjnld2b3luf4ogzdkdnj4fmq3anlkvhuunfr3fshrl=
-22kd4@wv5vkz5f2hio
-[2] https://lore.kernel.org/r/4t3bar2svwex4wojumql2t66ivtj6bsxnt7pgmygnc7og=
-4zquh@fs7wdd4k4cjp
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-lt9611c-v7=
--v21-0-b0af163803fd@oss.qualcomm.com?part=3D2
+--pBHzB30s507IBh3W--
