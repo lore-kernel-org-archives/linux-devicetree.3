@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798072058;
-	b=c/y7VbNLTnrZwJuGXRdRhgENhhlP6MWSWoseycIoUqN/pPHNK2VFYHX9+sl5XWn2zZ7Z
-	 zwNEedqi1iqXfI4vQaxRugq22TK/7j2g55gy2D1D9/8N7dj8hF/09wPtahbfHVzE6BghG
-	 McWcPR5lI+ky8oGy8/+TVi2VtmBXGRwxbWi4QC5Atz3Zr1YCojB3Lq5aZ++Nsbn+nZNqY
-	 P+m97VVSeaVBuVUgl/fWn5KEtk8Vt/UU0qwg9oXSIbZpeyUQcX2GLbKrZ83BbRFGTOI8H
-	 x7/oKRHn5LLCLqP+pmY/TvWBE34JFgwfkOpHXB0298q1cr21KntfvizRx5nYS58GECA==
+	b=dPq2sytYeREibiQ4hSClwa4sN+bIeWa5ICda0LyWVdVL5kCvWvXU93x5gw470KHpxNwM
+	 swFuKh3GDCLpRHfuscDf5xIkXsdiG/HvKvmj6yovjUMKsg8OwGs3+/3Eqop3br+T06rxP
+	 Osv28SWSu5aniyMhMIcE3vPXjt2QrwrMiq2tnhbROOiSwfmElGoWw94J6UaEd8WrTCG7z
+	 l/hVaQSxWpHjPihFGIvr3PWdg96SNUvw98XuK35mPn/FhcLS8yy6kal2I+DOekqZriXqQ
+	 zViUgzeDdsHcjmMNOhqf0Gmr/DjMiTMoFGlclnX0qgjwl+tQnn3WD3FcRtBM9Q5sxgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798072058;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=lPi3qblIIyIzz6ST8tzbatBX/uu6qqs9nCKxjfe4rdw=;
-	b=nUbgScc3CAgiskCHmQZqpZs1X1efIWBbAci9YtylvbO6sCEGD2OFWgd8E1Ln1IzJN/YK
-	 N26JW3IZiaD3eiferOmxFmnzj1qd3DpAbncJKpnQhTynx2MIPZkMe+Rzir5LBCbbeIcp8
-	 J4BBk7TW7nWYu/E5dv65zBoQMVL+gpISXsUJ2UYZeLHsfooULytcIC0nCo5suUK5+lP3g
-	 tinYD+B3NdwhaPKcgflwluKIuZ96FdPcHNs84579G1MtkotlaYOKw4Y3Wg5mzCoHH/KqZ
-	 2D5NFbKJezxPwV4Kle+3j4yVI0tLdHYmMmdkat6/7PmjVYILw2L6KVzc1TabfkJdpPg==
+	bh=toPGActG5atCT5btclrctshjdD+M0ERMH4qR80i07vg=;
+	b=SfPvInBs8GI/kVKWKPDv7WS0UYNeVkZgT2hgTNsUKM0H3k7LTNjnsz7JDhIywnL0loKM
+	 TJnzX9ufyNC3kQq/aokDNioeZ7BP3iFmhpnrchHwxCoKloxKqiwmYetD5UPt9UB+nn84E
+	 SpD8+bmuyEOfRux8UyJU7aUzhBrRtUNlPhxcVhcKEObs7NRwzjrhw3Mp1vZykK+0immd7
+	 Uj5rSzxtfi4jHmVtqbsgezk28InBWRELiZ+8qwBagyAe5bF8lay7+Qv5OjwIr1i2b1ynR
+	 APNsiAqWaZAJYEIPN7KtqlkzBPC/92Oa5fXb1+4HEkXbG8FwiceD78I2VVzxYJQDGBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=htraQ9iR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbYYpqcB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 551C8606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41341606A31A;
 	Thu, 24 Dec 2026 00:27:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=htraQ9iR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C96F51F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbYYpqcB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80F01F000DA;
 	Thu, 24 Dec 2026 00:27:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798072058;
-	bh=lPi3qblIIyIzz6ST8tzbatBX/uu6qqs9nCKxjfe4rdw=;
+	bh=toPGActG5atCT5btclrctshjdD+M0ERMH4qR80i07vg=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=htraQ9iRzfnktc0HTo/SH3DOCPQCNOOe9cjidcpyFSmhAgAb2udJSfqqdrZk490ku
-	 A6TYdD7oyAAMhM4eRVe/KlNLpGDCdZLrhFbY4a7Vl8uNHe1cJtbcYXnITpwILdXcN4
-	 eIiYaAKnC5Lq7KsliYmhnkYBpAl4YrCclUxRreXqSjRN6iUwUvHgKWmj6nhw2ZCscz
-	 8Az112BR+42v2AzDwbUrcla3bVo0OJM95sSaL7g/cjWRjAB447OMdmpRhihEWEEKtx
-	 oxrhuxY+4Ke6SoEozFsi3bof4pWwB7yeSZ0j3NkZTq8vhspHlE6S/xjZYTy97tXYD9
-	 BOAjxRRzgKjzQ==
+	b=NbYYpqcBtEJhmnO2dbIPK20fZ3SoLJ7Jq2CIJ/NqfKID+l43QdDD+IQvlkRdp6YVk
+	 LipbhLkQRysG6J0FAsRzCJ9vQjwrL+tR4kWmR12xzUQUaboUoqFqyNXLuRtx2CtP/4
+	 8b8hAe9icJqynKTR9h2f4jjmZwKfgpTYMsq2PlisSVXP/J/5ALDOP4VJos8saebIOu
+	 iQUeeaIVFzxlf9iRrs0rp4qIPXA+8lT55VaMO1dQdKKRHaucstqfCiIs0snMAiwEi5
+	 cPxxfs6aT1bRlhyrItF7f4f7EJYoZWyAQNY5eUpzzrsUt2VH5PRCAcjTxePeEgN1jn
+	 szpXK/veOr+Jg==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id D80583C1C970;
-	Thu, 24 Dec 2026 00:27:35 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 48BE13C1C97C;
+	Thu, 24 Dec 2026 00:27:36 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, 
- Mehmet Fide <mehmet.fide@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- mehmet.fide@screeningeagle.com
-In-Reply-To: <20261210132317.3605139-1-mehmet.fide@gmail.com>
-References: <20261210132317.3605139-1-mehmet.fide@gmail.com>
-Subject: Re: [PATCH 0/3] ASoC: nau8810: PLL fixes on top of the MCLK series
-Message-Id: <179805627275.962067.4389286799122502840.b4-ty@b4>
-Date: Wed, 23 Dec 2026 20:04:32 +0000
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: marco_giunta@outlook.it, lgirdwood@gmail.com, robh@kernel.org, 
+ krzk+dt@kernel.org, conor+dt@kernel.org, perex@perex.cz, tiwai@suse.com, 
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261222123213.1311302-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261222123213.1311302-1-xiaqinghuan@mail.ustc.edu.cn>
+Subject: Re: [PATCH v3 00/11] ASoC: aw88461: fixes and cleanups on top of
+ the applied series
+Message-Id: <179806086636.962067.6921525443764573493.b4-ty@b4>
+Date: Wed, 23 Dec 2026 21:21:06 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,25 +68,23 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1814; i=broonie@kernel.org;
- h=from:subject:message-id; bh=A/hnNWlcnOAfYj4tf3gH5H2QgVeEQ0m/goGbgB3HoWE=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ10r6buYX3t12cfmi+sw9/1yKl44dvnN93XC5tpn1Z8
- 16u5+8UO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRKQ8Y/tefMcm+f6if+bKc
- est5pU3bFLomCgYs1+TcxFDzvvc4929Ghp0zspztdcvXFqV9FAzo3Vq7OfHLgS8hmi33+wTtdm3
- awg4A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2787; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=zki0T7XptgOrESE1QWsgn6bzG0gZWhGl8NM/dy4WWNI=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ10n6kr3t5ZUVsoMbB8BOOV6/6mjvckuF3eTcleKIPL
+ /vRd84rOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRFeUM/+xuVIhuep3ZKKbn
+ qyy96e+0zDCzLIbOJO3dxpV5F4P2fQWqUHH8zdJZxvloR0XY2jLr/H1VCseClwhNb7u63bCxKpY
+ ZAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 10 Dec 2026 14:23:14 +0100, Mehmet Fide wrote:
-> ASoC: nau8810: PLL fixes on top of the MCLK series
+On Tue, 22 Dec 2026 20:32:02 +0800, Qianhui Xu wrote:
+> ASoC: aw88461: fixes and cleanups on top of the applied series
 > 
-> From: Mehmet Fide <mehmet.fide@screeningeagle.com>
-> 
-> I did not send v2 of the MCLK series in time, so v1 is now in for-7.5
-> [1]. These patches bring the v2 changes on top of it. The PLL is now
-> turned on when it is programmed and off when the system clock goes to
-> zero, as in nau8822. This fixes the MCLK-to-PLL switch that Sashiko
-> found in 7/7 [2]. The binding example gets the usual property order.
+> Board test: same tree and .config as the running kernel, booted from RAM
+> so nothing is written to storage.  Both amplifiers probe, and with no
+> dvdd-supply node the log says "supply dvdd not found, using dummy
+> regulator" instead of failing.  Two playbacks over hw:0,0 returned 0;
+> dmesg had no start, PLL-lock or fault messages.
 > 
 > [...]
 
@@ -97,12 +94,28 @@ Applied to
 
 Thanks!
 
-[1/3] ASoC: nau8810: Turn the PLL on when it is programmed
-      https://git.kernel.org/broonie/sound/c/af084d8372fe
-[2/3] ASoC: nau8810: Turn the PLL off when freq_out is zero
-      https://git.kernel.org/broonie/sound/c/fcf8a69f53a8
-[3/3] ASoC: dt-bindings: nau8810: List compatible and reg first in the example
-      https://git.kernel.org/broonie/sound/c/2b41b6ca21d5
+[01/11] ASoC: dt-bindings: awinic,aw88395: drop unneeded AW88461 constraints
+        https://git.kernel.org/broonie/sound/c/9227a99cd9ba
+[02/11] ASoC: codecs: aw88461: fix the I2SCTRL1 field writes
+        https://git.kernel.org/broonie/sound/c/7124882b2c83
+[03/11] ASoC: codecs: aw88461: support boards without an RSTN line
+        https://git.kernel.org/broonie/sound/c/c3638c80c06f
+[04/11] ASoC: codecs: aw88461: fall back to a default ACF file name
+        https://git.kernel.org/broonie/sound/c/3ea4da9b8ea7
+[05/11] ASoC: codecs: aw88461: enable the DVDD supply
+        https://git.kernel.org/broonie/sound/c/fcbcc6d0b2b1
+[06/11] ASoC: codecs: aw88461: give the volume control a TLV and the usual name
+        https://git.kernel.org/broonie/sound/c/2499731071db
+[07/11] ASoC: codecs: aw88461: use named delays and poll timeouts
+        https://git.kernel.org/broonie/sound/c/5fbffed93eaf
+[08/11] ASoC: codecs: aw88461: simplify the profile loader
+        https://git.kernel.org/broonie/sound/c/030a6c2827ee
+[09/11] ASoC: codecs: aw88461: use dev_err_probe() in the probe path
+        https://git.kernel.org/broonie/sound/c/cbbc45b94f9d
+[10/11] ASoC: codecs: aw88461: keep the stop error paths uniform
+        https://git.kernel.org/broonie/sound/c/b858a59ef794
+[11/11] ASoC: codecs: aw88461: name registers and masks consistently
+        https://git.kernel.org/broonie/sound/c/b0a1c8a5ad04
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
