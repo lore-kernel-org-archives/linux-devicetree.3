@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798048608;
-	b=Vl1vltqShFC64nFOs5JGsKwKbzPlVlqvZAtFK3lamYR2+Y2GHy3fob5AmPVEtPXDWwRU
-	 hqeO6DxTVjncy/n1QsoC4bBs1j5CLdgI0rhautbnvHS1akijFTk0+jqYcpPGEwyufoIui
-	 9GnAOWJRs0hco7LRibboL2nphwDJy8fncGQ509GMMRV9CATHwV+vJv0hOae2HpiRNyaHK
-	 gmKMeHcBt0lHt6pkcaIK4OGoCC4Q/RYS7dC8nB1BiGYkB3aDG+Qvv+IRYxHWBB5n9fvfo
-	 sPxLxsnaGNVeZUaQ/T4QKS0whcBfFdfFcZa8YlDGGYpMkfknpQezWufJuztInAnnH4g==
+	t=1798050265;
+	b=F8y9GOrDVOwDIxLRl0xxGxpq3gPUzsMCjuMP2aq/TXPm/gnV8uQImRpFQy3/LfRvSa4S
+	 sPX5QYwRHbYR0F76JzNBTF47uNwkbed/RLd6/YgZkmuDtqgV0W+0tXx7R3s8buwGoaRBQ
+	 m+vpz1GTDviEEtoD3/qb3DcJK6FDBBcUr8P2mDtTTHh3u15I3aE00/i9WRdhmD7F7dvfO
+	 ourJ7M6q7vmBi0ockEvI9BIJbXJTkJOBS66kjBWkuLXQzOFDdipEJ4qX7sBmSnf3UU6S0
+	 OMO81O6vZ40lBTWOzo6fHZGH0BTE5JJy1cOfzoA5fkpHBlz/GjKswxTfDZJYF48nVwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798048608;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=n3sCtpSfJBIFPvKtLmT/Jj9+WRhtslL92GhaU+noYhU=;
-	b=BMuHN4Ar4R9YMoKcdh2KpUvX8TGj+G+7pbVxzBd4epj7eDgAAkn314KTqrKEsR98nqbT
-	 excDUh+l9Jgzidv27Yp+NicsR3PXjMANau2mT0D04fSa2OObpO+ODmX4aC5Hfvn8zjgcz
-	 KvZQy86pGUw77iCZ2YbLG3bQvYw8/tG+l0CS8rpbtWB87J7Vml1R47RG1RtQvsXIHZGQ1
-	 T+CfjLjUzq8Sl5SsMxNGx/lL7um7/ug0PN9EHdkTbWTW9uPypZNwuVZ9GPk9ALAYE7Mdw
-	 MuCoXdw7SvwCeO2EtbdVXU01o5g+iM5eLCou0ALN3FoAkev598Nu9auPa+kW1ao1dNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798050265;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=NvT2WH5QlFoIzti/cWJB1NeNffvIE+bcUumWae6YP84=;
+	b=GHYZ+xtBLdiCE6clku+vvTNzO7y0DfUC05yZY2pBJEshLkDReNyCyg4/cN6l+ufUupWU
+	 myO7Ei5THpJMslYDx154MRtqfSWIW71+LBrxibK7Pq0J/e2POMAQq9hs48eLGn+H0G3rz
+	 ZggpgMKqyQYa65ZPiaVXxXynh1+MfD8nPS0bE2VcbNcANt2IDBn41+RWGSQWFfyR4D+qD
+	 dPpLeGW+2tU1vW4yCiJFNWcazNaQta1/ojSrdE+3t3gQ0WcZnTIRO81Szja1UwH/t0nFn
+	 mKeYBDgbaPSWvF/tSh14zCXkRfOf+V3NBb3vRFen1zFEl7KfRSpSRUsduhRN/GTKUTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXVBYIA4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpXEXqYn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B507606A31A;
-	Wed, 23 Dec 2026 17:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD4EC606A338
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 18:24:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXVBYIA4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B07A1F000DB;
-	Wed, 23 Dec 2026 17:56:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpXEXqYn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9150A1F00AE7
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 18:24:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798048608;
-	bh=n3sCtpSfJBIFPvKtLmT/Jj9+WRhtslL92GhaU+noYhU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YXVBYIA4IrHJPMBk8xWlXAo+AnaU3n0gpJMjo4Jq5kmaqA5iQX1mFXT7FCVCEcn+0
-	 lueShxnbOQrhJhTKPopqwwapRnxqs2svGsgt41CmoAqbYAgeytVmk+tdJGvI83fEP6
-	 fE+D1rwkLpin5veHPaf6o/xBY6x0HZDF1sGhznzUBnJ3e4r6tzIWR9V3mscA2lS2vj
-	 n7PFcuqqkgQpUjwnkk3/68Ubqp+AF+u3ktQ2CW3Wb5dqHV/Xhijv2Fw2QF12lj0xKh
-	 lHkrIBE+9UKXICickj8/gq37IuWgo811R8JjuGDjFwcIj0MQYq1PXENpcOZCUv9gTT
-	 q8zIjbV6fQemg==
-Date: Wed, 23 Dec 2026 17:56:37 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Marcelo Schmitt <marcelo.schmitt@analog.com>
-Cc: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux@analog.com>,
- <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
- <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>
-Subject: Re: [PATCH v3 5/5] iio: adc: Add support for ADA4355 and similar
- ADCs
-Message-ID: <20261223175637.1bb23667@jic23-hlaptop>
-In-Reply-To: <1dea198b957440a86489e1848600dd419bf87d74.1797961545.git.marcelo.schmitt@analog.com>
-References: <cover.1797961545.git.marcelo.schmitt@analog.com>
-	<1dea198b957440a86489e1848600dd419bf87d74.1797961545.git.marcelo.schmitt@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798050265;
+	bh=NvT2WH5QlFoIzti/cWJB1NeNffvIE+bcUumWae6YP84=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=fpXEXqYnx3he3LBTevCaxRH62rgl2sZnaFLiXAeKTHXFwgrj9HaNHWrTSClUE5O2A
+	 J/Aj3cQa7LPqDqhxvIUtBERnXxSHp+VSPbZ3OjmM7ksSO+neyrG9RJec3m+nXFPWX4
+	 NX38u6zlahSXK/eoaOdNU/nmYsXFkpMHfZRON+n4poLTMkVY6n0V7pHTvpddEo25lp
+	 gftlHXsHH+Y31DGXlGdFzAvM53W+9CTdnQXc+2xGvO9lGd3djpysnyg/TGehMQKl2V
+	 CXlqaIqV7TFaupGZs1odojMCIyBM57EKFK1AlINf6Jos3TbaogRdgvxPht5F2gEkNY
+	 /AHPYd4MtRXxw==
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c5cf002f67so56973e87.3
+        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 10:24:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG6MmPg2E+zryfs/TGL3Pl1JWzRL1emtozY2Pfuyor9xgJR9APpERtZsnwEdO4Rh2klkKmkVai0yMgW@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkU1GeVRW2hGuS4wmMFNuq1q+aQJ+23OBW27N8n8UuOB4mZmn7
+	Qi5ESrEtKDIFMmIxd6OHlxABvLkNkKLEY8/cyYzCuuwgpECr+z6iFx6TUeQsDxBhhPrfKVO78GX
+	zRGawkahIdrYhiVcvfuSi+nfmwjQ+j8Q=
+X-Received: by 2002:a05:6512:3a8e:b0:5c5:83c4:74d1 with SMTP id
+ 2adb3069b0e04-5c5a401378fmr2320427e87.63.1798050263861; Wed, 23 Dec 2026
+ 10:24:23 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,211 +59,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
+In-Reply-To: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 23 Dec 2026 19:24:11 +0100
+X-Gmail-Original-Message-ID: <CAD++jLms1KpqYMKgBKC7+zTF+Ya5tYkOVETb-Qc7nDF78oPWkQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rQUNWhSDm0b_Tsv_8PlKHiAzkpSJ2gwjOTBu-PN7STtCUpgzfdgrNWNj8
+Message-ID: <CAD++jLms1KpqYMKgBKC7+zTF+Ya5tYkOVETb-Qc7nDF78oPWkQ@mail.gmail.com>
+Subject: Re: [PATCH v4 00/14] New DRM accel driver for Texas Instruments' C7x DSPs
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Arnd Bergmann <arnd@kernel.org>
+Cc: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, Randolph Sapp <rs@ti.com>, 
+	Jonathan Humphreys <j-humphreys@ti.com>, Andrei Aldea <a-aldea@ti.com>, Chirag Shilwant <c-shilwant@ti.com>, 
+	Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, Tero Kristo <kristo@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Robert Nelson <robertcnelson@gmail.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Jani Nikula <jani.nikula@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, 
+	Markus Elfring <Markus.Elfring@web.de>, Bjorn Andersson <andersson@kernel.org>, 
+	Mathieu Poirier <mathieu.poirier@linaro.org>, Suman Anna <s-anna@ti.com>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Philipp Stanner <phasta@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-doc@vger.kernel.org, linux-media@vger.kernel.org, 
+	linaro-mm-sig@lists.linaro.org, linux-remoteproc@vger.kernel.org, 
+	linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 22 Dec 2026 15:01:09 -0300
-Marcelo Schmitt <marcelo.schmitt@analog.com> wrote:
+Hi Tomeu,
 
-> The ADA4355 and AD4356 are 14-bit, 125 MSPS, analog-to-digital converters
-> with integrated analog front-end. These chips can be embedded in different
-> applications and mainly operate as programmable transimpedance, current to
-> bits receiver micro modules. Device configuration is made over SPI while
-> conversion data is streamed over a serial LVDS interface handled by an IIO
-> backend.
-> 
-> Add an IIO device driver for ADA4355 and similar designs, providing device
-> configuration, debugfs register access and buffered captures through the
-> IIO backend framework.
-> 
-> Signed-off-by: Marcelo Schmitt <marcelo.schmitt@analog.com>
-Our old friend sashiko found various things I missed such as the naming
-being out of sync for gpios here and in the dt binding.
-https://sashiko.dev/#/patchset/cover.1797961545.git.marcelo.schmitt%40analog.com
+I have just one high-level question:
 
+Is there a compelling reason why this driver has a custom ring
+buffer and isn't just reusing VirtIO:s ring buffer?
+<linux/virtio_ring.h>?
 
-A few other things inline from me.
+I recently experimented with a DSP and to use it for offload
+with mainline kernels settled on VirtIO rings+rpmsg for an accelerator
+without its own operating system, to download and execute
+firmware with very fast datapath.
 
-> diff --git a/drivers/iio/adc/ada4355.c b/drivers/iio/adc/ada4355.c
-> new file mode 100644
-> index 000000000000..c4462f57ca26
-> --- /dev/null
-> +++ b/drivers/iio/adc/ada4355.c
-> @@ -0,0 +1,823 @@
-> +// SPDX-License-Identifier: GPL-2.0+
-> +/*
-> + * Analog Devices ADA4355 device driver
-> + *
-> + * Copyright (C) 2026 Analog Devices, Inc.
-> + * Author: Marcelo Schmitt <marcelo.schmitt@analog.com>
-> + *
-> + * Expanded and improved version made on top of preliminary code from:
-> + *	Antoniu Miclaus <antoniu.miclaus@analog.com>
-> + *	Pop Ioan Daniel <pop.ioan-daniel@analog.com>
-> + */
-> +
-> +#include <linux/bitfield.h>
-> +#include <linux/bitmap.h>
-> +#include <linux/bitops.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/clk.h>
-> +#include <linux/debugfs.h>
+VirtIO is originally for virtualization, but Arnd Bergmann pointed out
+to me that it is actually great also for accelerators, i.e. anything
+using shared memory transport. Also I think the original OMAP4
+remoteproc/rpmsg is using it extensively.
 
-Needed?  I only spot the IIO callback that doesn't need this header.
-Check all these includes one more time to make sure they are in use.
+I can provide more details if you need.
 
-> +#include <linux/delay.h>
-> +#include <linux/device.h>
-
-Do we need device.h?  Generally there are more specific headers that are
-a better choice but I haven't checked carefully enough to be sure here.
-
-> +#include <linux/err.h>
-> +#include <linux/gpio/consumer.h>
-> +#include <linux/minmax.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/property.h>
-> +#include <linux/regmap.h>
-> +#include <linux/regulator/consumer.h>
-> +#include <linux/seq_file.h>
-> +#include <linux/slab.h>
-> +#include <linux/spi/spi.h>
-> +#include <linux/units.h>
-> +
-> +#include <linux/iio/backend.h>
-> +#include <linux/iio/iio.h>
-> +
-> +#define ADA4355_CHIP_CONFIG_REG			0x00
-> +#define ADA4355_CHIP_ID_REG			0x01
-> +#define ADA4355_CHIP_ID				0x8B
-> +
-> +#define ADA4355_DEVICE_INDEX_REG		0x05
-> +#define ADA4355_TRANSFER_REG			0xFF
-> +#define ADA4355_TRANSFER_OVERRIDE		BIT(0)
-I'm a big fan of indenting _REG and the fields differently to make the
-difference stand out a little. E.g.
-
-#define ADA4355_TRANSFER_REG			0xFF
-#define   ADA4355_TRANSFER_OVERRIDE		BIT(0)
-
-But this one is up to you if you strongly prefer to not do that for some
-reason.
-
-
-> +
-> +#define ADA4355_USER_PATT1_LSB_REG		0x19
-> +#define ADA4355_USER_PATT1_MSB_REG		0x1A
-> +#define ADA4355_USER_PATT2_LSB_REG		0x1B
-> +#define ADA4355_USER_PATT2_MSB_REG		0x1C
-
-These are treated as a 32 bit value for the pattern later. I'd treat
-it as a pair of 16bit to match the register definitions.
-
-> +#define ADA4355_USER_PATT_LSB_MASK		GENMASK(7, 0)
-> +#define ADA4355_USER_PATT_MSB_MASK		GENMASK(15, 8)
-
-That sounds like an endian conversion being hand coded. Better to just
-do the endian conversions.
-
-
-> +#define ADA4355_SERIAL_OUT_DATA_CNTRL_REG	0x21
-> +#define ADA4355_SERIAL_OUT_LANE_MODE_MASK	GENMASK(6, 4)
-> +#define ADA4355_DDR_ONE_LANE_WORDWISE		0x4
-> +#define ADA4355_DDR_TWO_LANE_BITWISE		0x2
-> +
-> +#define ADA4355_SERIAL_CHANNEL_STATUS_REG	0x22
-> +#define ADA4355_RESOLUTION_SAMPLE_RATE_REG	0x100
-> +#define ADA4355_125_RATE			0x06
-
-> +
-> +static int ada4355_calibrate_prepare(struct ada4355_state *st)
-> +{
-> +	unsigned int reg_vals[ADA4355_USER_PATT2_MSB_REG - ADA4355_USER_PATT1_LSB_REG];
-> +	struct iio_backend_data_fmt data = {
-> +		.enable = false,
-> +	};
-> +	int ret;
-> +
-> +	/*
-> +	 * The channel spec already accounts for the 14-bit sample being left
-> +	 * aligned in a 16-bit word, so the backend format conversion stays off
-> +	 * both during and after the calibration.
-> +	 */
-> +	ret = iio_backend_data_format_set(st->back, 0, &data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = ada4355_testmode_set(st, ADA4355_TEST_MODE_USER);
-> +	if (ret)
-> +		return ret;
-> +
-> +	reg_vals[0] = FIELD_GET(ADA4355_USER_PATT_LSB_MASK, ADA4355_CALIB_PATTERN);
-> +	reg_vals[1] = FIELD_GET(ADA4355_USER_PATT_MSB_MASK, ADA4355_CALIB_PATTERN);
-> +	reg_vals[2] = FIELD_GET(ADA4355_USER_PATT_LSB_MASK, ADA4355_CALIB_PATTERN);
-> +	reg_vals[3] = FIELD_GET(ADA4355_USER_PATT_MSB_MASK, ADA4355_CALIB_PATTERN);
-
-
-For SPI we are still assuming (I think) that regmap might require dma
-safe buffers and the reg_vals here isn't DMA safe.  In practice regmap might
-always copy them but we shouldn't assume it does as maybe that will change in future.
-
-These seem to be a pair of endian conversions of 16bit values.  Use that rather
-than FIELD_GET() with 8 bit masks.  Sure endian conversion is a bit odd for
-a pattern, but then the registers are called MSB and LSb so I think it makes sense anyway.
-
-
-> +
-> +	ret = regmap_bulk_write(st->regmap, ADA4355_USER_PATT1_LSB_REG, reg_vals,
-> +				ARRAY_SIZE(reg_vals));
-> +	if (ret)
-> +		return ret;
-> +
-> +	return iio_backend_chan_enable(st->back, 0);
-> +}
-
-
-> +static int ada4355_setup(struct ada4355_state *st,
-> +			 struct ada4355_chip_info const *chip_info)
-> +{
-> +	struct device *dev = &st->spi->dev;
-> +	struct gpio_desc *gpio_vld_en;
-> +	struct gpio_desc *gpio_lfp;
-> +	unsigned int id;
-> +	int ret;
-> +
-> +	gpio_vld_en = devm_gpiod_get(dev, "adi,vld-en", GPIOD_OUT_LOW);
-> +	if (IS_ERR(gpio_vld_en))
-> +		return dev_err_probe(dev, PTR_ERR(gpio_vld_en),
-> +				     "Failed to find adi,vld-en-gpios\n");
-> +
-> +	if (gpio_vld_en) {
-> +		gpiod_set_value_cansleep(gpio_vld_en, 1);
-> +		fsleep(1000);
-> +	}
-> +
-> +	gpio_lfp = devm_gpiod_get(dev, "adi,lfp", GPIOD_OUT_LOW);
-
-Seems to be fsel now... (sashiko actually caught this, not me! :)
-
-> +	if (IS_ERR(gpio_lfp))
-> +		return dev_err_probe(dev, PTR_ERR(gpio_lfp),
-> +				     "Failed to find adi,lfp-gpios\n");
-
-> +
-> +static int ada4355_interface_setup(struct ada4355_state *st)
-> +{
-> +	int ret;
-> +
-> +	ret = iio_backend_num_lanes_set(st->back, ADA4355_MAX_DATA_LANES);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return iio_backend_interface_data_align(st->back,
-> +						ADA4355_SYNC_TIMEOUT_US);
-
-Things are getting more relaxed about line lengths in IIO over time and
-this sort of thing where it goes a bit over is now fine one line.
-
-> +}
-
+Yours,
+Linus Walleij
