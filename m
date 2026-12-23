@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798063949;
-	b=XMLK8yuryEn535oYwf8+uGhL83F2kk/vTq3QHuxACa8Ma5Mx9y/aRfwgvfpvvVxTmPwU
-	 110CjJvLVeGhMdpywz5v401v2TocxfSxddTYt2LR+gThsirlYIPF4+gv8fkMf3ZO2oQQf
-	 DxX12EXmBuDxVA5nkw/0v4dicpJSFzEBQW8LtFHqri2DFD2bHEWewd3qZP0ZK2zAWgibg
-	 uvcqEK3NL8FiQK2PaMEWMveMNv0tJ7ggikVHab/eHNrQ/gHTTkIbn5gJxJwsd3wT77SFd
-	 Lv9idHYJsIBIFM1+NSWe7pvDgwFJbhxOOV8lCcnwE1bhXxSdgK1VM3Cl3u1qSHc4NDw==
+	t=1798064097;
+	b=UPXguptzSo8TAMOnwPAVTNiJqSBoV/3H2+WsCeWLEmmT8hLt7VW7wq5bHurpNP0iCxmm
+	 5ydIsIiSb0mEtlzqhzzZp4FufUZ3f3sRjURPBTObKR/4nKD9WLN7tIitN0RJ+kcRsnuk8
+	 Pvgd5Cq+yxvKsyMJMpKOpsgm75w7Wu63UbVHTXYwqGpswtJodNAYGQcpiKkD8y4aA+5js
+	 3G+VwiqDOHRwjiKOb6ISKS5JZScEr3xdqYQiAhga9igC14fmwXn9v7dZd8V5LN+HZtXls
+	 l80ltwJvK9HzPE8lwQ4lJ57zAVjWctlNpHusnLc+4ZVh47UZD2PEywDa1+wp1oDSTsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798063949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798064097;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=c4FPy4rdBRyIzZBGRZQm67K65D7BsI0vwDEa0Wr45EA=;
-	b=5qZo3D/BGL/ZOLI1MQY3QsUFbeXzWEYKdAWG4KVaJpbYKvb3TrQLXOrEFSAF6v59iauc
-	 vDeRrqs2juwGQ4/frVfE8irfqBazur69oYE/qNuwXcmZSh2F+wqAa6q7KGMJ5WuzUd+Av
-	 pyoQfIcq+n8u6olVo8dkMkXqwG6V6Ju5Dg2WVdV+bynxqSrNqMkFTA4lSo+ghG3lOqEo8
-	 jP5+4XhAEhqh0GBj3M/9fKx4wt4ZsMmN0XhSOskn1I+xWDPNhv6/txiQ3jHtMUJ2Wzom7
-	 bbTamhzQ2Kauk8ChgDHFAE9kIUvLAhZGI3oWXPEW9NfxPiVaep2BRljU+cbnFzoTg9g==
+	bh=gIuqBg7zkisPgz+SwbrIF1zJdoqEWKsncLH+Ln5BERo=;
+	b=sDbSimVC31dbEQqWInMcfF3Peucyy8ibcI/6r8w0McA7lvR0FhM2+SyCiUe60uYBp2x6
+	 oQBWiX0HC7uPVdwMgZ+gjzp+xTPv+bq5EqgFjsGY8Ak07suwbrJikdMy+qj8dslKeHl2t
+	 c46+YRhhlkd7vl8f/Jh8wdaSgSv3VFhz8Tvp9uOblM/FrYIhz3A9JwqRQXs6WPknAgNud
+	 2b2qfOutK6z/yxzLrtBMQ+aOQQ/BB9kcLiCVPK+rYBtTD7mUuXgulrJfZ5PZzsC1JUxPx
+	 ehGZPd4itRtTPjaVNdD6eBDc72hXcKibDbOWqrocs1T5ErBTB5J9KVZM1ryL+cVidYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLCXafww;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYmvxQAK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8771606A31F
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 22:12:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E66606A31A
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 22:14:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLCXafww
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 383651F000D9;
-	Wed, 23 Dec 2026 22:12:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYmvxQAK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ABF91F000D9;
+	Wed, 23 Dec 2026 22:14:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798063949;
-	bh=c4FPy4rdBRyIzZBGRZQm67K65D7BsI0vwDEa0Wr45EA=;
+	s=k20260515; t=1798064097;
+	bh=gIuqBg7zkisPgz+SwbrIF1zJdoqEWKsncLH+Ln5BERo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aLCXafwwyXWEF/mubSsy+EQ3nhucryR7IjTLqIU3c5QPN6VQHPYruyHvHOfeeIODO
-	 eFLXX6ayvRuxihTOUQLi39RQcPJZVWPSzrDmDeytkJL4NARH5I3MapbzzwbXVucFFT
-	 1WstviTpKltPuzd/HbGJ+7CLs5KBkS7avrRokpyt40HbhuFC7ZxYlK5mHB8Arl0Jzl
-	 MDtVS5pVcjsv2qXZtHscwfPIuirPLxYj4B27WTX5uiZRUPS1zuPtkuURMxU+QDh1Vc
-	 r4IuBUmRtmgEw5eSoPkjq5UTDdK9oAH0s9aqJxnaajSf4tyH19xovw0/z0JwYAPEL6
-	 JwCmb55Wx1Ubg==
-Message-ID: <sashiko-outbox-286612@kernel.org>
+	b=HYmvxQAKa4ZP1aCBmPmmS7Mo4Wvu9Ut7Z+JTpWEHStNr2pl58BXaTLZNs6deg7I+9
+	 Scy3P+X5V8c3omWLivJzCJW3uZ+Bi34sO5Z+uOCzke00oqX3oadRTsTUKPL1Ye0K9H
+	 wfH8SRcVja3YTwdnl7+xsk0wi65yJY/78ljN1LxInkjdJ7lSJJfJtAy0tSgbmM1n2o
+	 KI/HgfpHfYUBIomnhWdD5y+zr6Dym9BzSqPv7AZUf6eL6fzFeL9XH85V2RlHx0jtet
+	 npwfNmb3dJdjyjaBSSaDzq2jJKrFWI3iiBpWl8OomnUtFmvokDDeGv8sV6KimSUwkB
+	 9sO8kmQRBDVng==
+Message-ID: <sashiko-outbox-286617@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/7] arm64: dts: renesas: rzt2h-n2h-evk: Separate ETHSS
- mode 6 setup
+Subject: Re: [PATCH 6/7] arm64: dts: renesas: r9a09g087: Add ETHSW node
 Reply-To: sashiko-reviews@lists.linux.dev
 To: Prabhakar <prabhakar.csengg@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261223220709.169970-3-prabhakar.mahadev-lad.rj@bp.renesas.com>
+In-Reply-To: <20261223220709.169970-7-prabhakar.mahadev-lad.rj@bp.renesas.com>
 References: <20261223220709.169970-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <20261223220709.169970-3-prabhakar.mahadev-lad.rj@bp.renesas.com>
+ <20261223220709.169970-7-prabhakar.mahadev-lad.rj@bp.renesas.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,51 +60,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 22:12:28 +0000
+Date: Wed, 23 Dec 2026 22:14:56 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dts: renesas: unused pinctrl header in
-  rzt2h-n2h-evk-ethss-mode6.dtsi
+- [Low] arm64: dts: renesas: r9a09g087: ethsw uses undocumented
+  compatible strings
 --
 
-commit c008276176fe0ecf6f077156df37bb61688d5610
+commit e22e34c6f729d84c4a4f3d219d0857a2e37dd545
 Author: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-arm64: dts: renesas: rzt2h-n2h-evk: Separate ETHSS mode 6 setup
+arm64: dts: renesas: r9a09g087: Add ETHSW node
 
-This patch moves the shared ETHSS mode 6 Ethernet configuration out of
-rzt2h-n2h-evk-common.dtsi into a new rzt2h-n2h-evk-ethss-mode6.dtsi and
-includes it from both the RZ/T2H and RZ/N2H EVK board DTS files.
+This commit adds the ethsw Ethernet switch node, along with its interrupts,
+clocks, reset, and port definitions, to the RZ/N2H (R9A09G087) SoC dtsi.
 
-> diff --git a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi b=
-/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi
-> new file mode 100644
-> index 0000000000000..3a66b7d95de20
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi
-> @@ -0,0 +1,85 @@
-> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +/*
-> + * Ethernet configuration of the RZ/T2H and RZ/N2H EVK boards with ETHSS=
- in
-> + * mode 6 (default): GMAC0 is the CPU port of the Ethernet switch, which
-> + * controls ETH0 and ETH1, GMAC2 controls ETH2 and GMAC1 controls ETH3.
-> + *
-> + * Copyright (C) 2026 Renesas Electronics Corp.
-> + */
-> +
-> +#include <dt-bindings/net/mscc-phy-vsc8531.h>
-> +#include <dt-bindings/net/renesas,r9a09g077-pcs-miic.h>
-> +#include <dt-bindings/pinctrl/renesas,r9a09g077-pinctrl.h>
+> diff --git a/arch/arm64/boot/dts/renesas/r9a09g087.dtsi b/arch/arm64/boot=
+/dts/renesas/r9a09g087.dtsi
+> index 0e8ad031e14d7..fde3bf8f83141 100644
+> --- a/arch/arm64/boot/dts/renesas/r9a09g087.dtsi
+> +++ b/arch/arm64/boot/dts/renesas/r9a09g087.dtsi
+> @@ -1030,6 +1030,84 @@ mii_conv3: mii-conv@3 {
+>  			};
+>  		};
+> =20
+> +		ethsw: switch@80120000 {
+> +			compatible =3D "renesas,r9a09g087-ethsw", "renesas,r9a09g077-ethsw";
+> +			reg =3D <0 0x80120000 0 0x10000>;
 
 [Severity: Low]
-Is the dt-bindings/pinctrl/renesas,r9a09g077-pinctrl.h include needed here?
+Should the "renesas,r9a09g087-ethsw" and "renesas,r9a09g077-ethsw"
+compatible strings be documented in Documentation/devicetree/bindings/
+before adding this node?
 
-This file only references pinctrl nodes by phandle and does not use any of
-the RZT2H_* pinctrl macros.  The GMAC pinctrl definitions stay in
-rzt2h-n2h-evk-common.dtsi, which already includes this header.
+Neither compatible string has a binding schema in tree, and the existing
+Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml only
+covers the RZ/N1 switch.  Without a binding documenting these compatible
+strings and their properties, scripts/checkpatch.pl warns about
+undocumented compatibles and make dtbs_check fails schema validation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223220709.1699=
-70-1-prabhakar.mahadev-lad.rj@bp.renesas.com?part=3D2
+70-1-prabhakar.mahadev-lad.rj@bp.renesas.com?part=3D6
