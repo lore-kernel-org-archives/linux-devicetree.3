@@ -1,67 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.247
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046875;
-	b=VZG3YSp5uX3Rmuh9lTV9322CzCWG1OI4tonXOUZKRqruYzMAWJ8fqVfIqAFMKa5yOSMp
-	 g+HGV0E9Mr6IB7hz7bbWKHpUh19KqzHqTYL/KFIxQ6Fcqfh8HUPUQ0dBwubL4e7TUJEnS
-	 4j9f+YYfD61KJvbOngXbMWI3DDqBygsqRUsG2vJA7VsjjWQ/aIFjkAk+l6tGc6LI1fM8+
-	 ZhmdsG7XMx41sQr1ip4DFth45ewffCTobYSHpF0kQ0kNbu1MffvphrP+2NmRhT9hGz0qI
-	 R9I6VPa7Q2TsnTxomP/jRcDFGf1WcZiPxjsJQQ7iB77JSSxJf0H5LV1BfFGiZ4t6DWQ==
+	t=1798046882;
+	b=w0MRUEeWViPNUvXyYfbOZ7u0U3iPcL2oTqGJO985bdUkh71iZT4aowMb9tJ5mCOgKphv
+	 z4pt06Slf5cQ2Kbl1kT4taOjvgE+jtFDbD3yW4G4X6n5kuCwoU6vPoIf3iZPEa3gSwyo4
+	 jQlOJRZbpJ13yFlvESOsta5s8ZlhLFXPXaoJEe3jbCRty5HWIoXnk3dMorqFvzuMQ5LMf
+	 ItuNhrSQ+sJwNEsgtK35YdWFQHDGPFOs/O1Yp3H+0NEe1/IwxPJYM/QRONrv5ClRiAXEO
+	 rLxqVdi0H0fjwqJswAnjmUMkzMoCFhkYh1tQBaHmFgTucrRCUcQ3xe9aCh11AXMy5rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046882;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:Sender:From:To:Cc:Subject:
+	 Date:X-OQ-MSGID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Kt64imybIaEUX2CFenFpEZx/KONQADDMmCc25xDle34=;
-	b=VSE0pebY/N6FzbIhVQBGA94xBYmnmeuZxkBQQinDmAyWHP2gXYAE4MeaaDzSXhQwGnV6
-	 7bgd8WU5kfFpQ3Vzbk5FMmQNG2DLSdty70TtDRhJwuhwc7w9wNWGH+JQihNpipy0tyZ3G
-	 Sv6HK8LvooCTEvkWqE39w9f4rjAwv0I0xPx+fldZxmqMGLIV2Z7vWuBtHorPEKvFK8fTR
-	 CS+u4pWfP1rHQ7o6U9c2HDrZYX1xKu07R3kKkAZ2ENudm9h7aCkXv8JJelT3mt4o737SQ
-	 FrflDUwumCI8ozaYFYK1hOO53cS2NP+E42PDn7T1vO8gVfrIgY1TA1Lc2f5G8JTNWTw==
+	bh=gWDPw8+6/m3zbJl+N1f+Ay/PcPnD5dJFfe7BddEbeOw=;
+	b=aireioToDHTqiQIevXAl6990n/dtt0xnUd5dIeets7Sl2Vuqea8SrxoEwhLld2uBBotd
+	 5EXpDHKP7W7CUUhRMI+ZBLUpoWcWjpiaIBXol62n+bmKaokNaWT2XFZFIaNTvKxFbPvzk
+	 GzHAUFXHlsBL4cLpOtJ8HWJq8b0nCVfOCtGC8kzOz+nPu22x6XIc0/XGC13l+Q7+d3hyJ
+	 XYR0vZT72y45CDUQLeyQBPejQZSNgmffxH3QrD8F4E4R45mjqjXqlvVld9i4rcjC7vKxO
+	 4ETOIwmtKSwWxNo9ETUyfTgK40KqgdWwCpggS7lueLOyPO1KZAhl1j8Kp5EXDY/ZKpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=vip.qq.com;
 	spf=pass smtp.mailfrom=vip.qq.com;
-	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=cuzCNRUB;
-	arc=none smtp.remote-ip=203.205.221.239
-Received: from out203-205-221-239.mail.qq.com (out203-205-221-239.mail.qq.com [203.205.221.239])
+	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=O23KBotQ;
+	arc=none smtp.remote-ip=203.205.221.247
+Received: from out203-205-221-247.mail.qq.com (out203-205-221-247.mail.qq.com [203.205.221.247])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD162606A31A
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:27:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD162606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A72606A31A
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 17:28:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80A72606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=cuzCNRUB
+	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=O23KBotQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798046872;
-	bh=Kt64imybIaEUX2CFenFpEZx/KONQADDMmCc25xDle34=;
+	s=s201512; t=1798046873;
+	bh=gWDPw8+6/m3zbJl+N1f+Ay/PcPnD5dJFfe7BddEbeOw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cuzCNRUBaGtDH2EReHbv0XLI8vJh/MxC+9VRCs0DThoyqdJzJYxLH/uI3tWQp6PBJ
-	 fzuzZNe8qLODcf8ut1oOA0xHJRt08xke2W5caA8rSiidFE+nqBCzYkdpuBpI+0wjfg
-	 G6HHtpAKWGlYfHAz8rN2c9zuVqb+8Ga55W2ypIhw=
+	b=O23KBotQCGB5ZnjUmdiJZNL5RVudMeG6TbgaFs8YfsNaiQcpvOsEkk23cteyy2ehH
+	 vN3fINDrompz1K+3+7rpwaTZJ3h55F197WGXzfthfYwxpCLuaaEXbYNue4DKNhlzfk
+	 sUkUk444wFTQbBXgxSmn83sw9e00rVVsRrR+LqaU=
 Received: from localhost ([122.4.67.128])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 6F2198C8; Thu, 24 Dec 2026 01:27:50 +0800
-X-QQ-mid: xmsmtpt1798046870tdabe2kvx
-Message-ID: <tencent_9F78DECAE539EB5ACCEA08433809F6A67305@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5cZbx4wIQXu8D1l+P8SsxdD/h+oe1YzOTa+0rD14BvfloGJIWBp
-	 bYIArMhiAECQzMYGkIWkH8hIHIHMlvY2fwJETHIp6Tyui+lbCpLO5QiuUSAz07XI2qOb1qEXuuUb
-	 DFvFRsIuCNUGpgH4c2Ngtd/mDlNL49J2CLYVFqgnM+DVQZwCCwAHkWyzXBkgV76HRSUNBs11rrA1
-	 82YcQwoKU0Ugk7DfrpQuVndBvL6apxzFALGWb2WpGyJAbLceHTROjo98BwXRWJSgp1iI41tH4RKV
-	 6bq/dNMgwsNzbJPHNEagE9nb3pfjAkhqAq5YsIoWeLmbiuCwlp9Xu+A/JXviV/tSTSNJ3eZYNN0Q
-	 SXk/tCWGgreNyPfTK2eoHvTdlJSNH4lePylH/1xpx/98rDyfjoC8EZhulAqpYpCQZTy4FMsnjftg
-	 gTxE4rAFQTU04pncLE4kBrcankVN06Ch2eDJjABQzKyu1CorkBfVmmi09+8co9ic3ZzamWI29ans
-	 vSD4R5ywgUVvVoKXaXmbNPh+TBbA4ZEOsAjgLeUpfmUwTHQ70Gy6SYVSkreOdCiQC3fGzugkvuMG
-	 TGQjdXsDaZXRpylTIMItqfGawIZnhIe3cMtPAf+17/aoTrwFdEwjiC+PePQ9BoYPnsTc85QnL/zs
-	 4kwAlGy5CtvisaJcDzvwLz1tClZMLRX7lHlFgxIGTYKtX1ZkiVZsgjPzG5Xa3zlfIGyT7C5Rf7MN
-	 w3KWoHDkzRw/ynALpmixm1bzjH1dIq1qzttyvPlT02mtLpCXMmrIg0vmcjaL4JOBIDDqiLheAgiv
-	 GcWzyxr7CwdrauVYV7nICica3ruzdgnn12Ry8gZO6/+QDZxHGNAhRlDZXXpfLKAQQiUOHeXuxmP3
-	 BbMFsBsLgU6FCipFYSUchM5/pm8DeCfsrbSyi4vPXnMYUXsGuw0hwKv0lHMyI8oEfbofc2U0ZJsF
-	 r8G3iLVbV/c035QWVCg27pqVciN8/OjQf9+WUNs8/sxg4DVpWvY9Wn2CoxUFxv7oZf5BFL6CyEUf
-	 udO85z9nFwI2u4WYKwb/9BdKAR6Oaj5Gpi4Jb4b4C3/dghkqZrvLVt7L7V2lCqz8umBeL1wib3NS
-	 xT6rer4i5cyqN3jyM=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 6F38AC3C; Thu, 24 Dec 2026 01:27:51 +0800
+X-QQ-mid: xmsmtpt1798046871tqazkfodb
+Message-ID: <tencent_E48C2C2831C2A325613F58834E9F792A9707@qq.com>
+X-QQ-XMAILINFO: Od8s58PY460W+uzzsfIfuDrZUXB7e6VDYTJdPZ/nyJH2Q/404dkOHvNB+pnBSc
+	 0l9ZoplMAel7M0y11/lS6R4+ItRxbKtHRdKTPccN7Rb7iy0W5MHJWvaBw9uTwtAXbMU4783JO2gJ
+	 hjpuRTuSdKfdpv1KFbHTo10UrRyYXBcJRMkPUvu+S17h9ha3TEA9Ky2YzozI5WXTqPfvoRy5Blpf
+	 P60QmkWsZ3g6SuDWr3kU5Bm+Ht+MLvR9VEa/ydYn/jJfWlnJdUK1A3Hb3ucG6/PvId1wNlFeqUUK
+	 q//YrwWxodNNX92yZdXgboOcOw+LAEA/dyKVmVAqAxYlHNjHcpmlOjc8q1aN/H5FduXXXZLPp/mb
+	 Zpf0V0KPb7DWHaYUspg6Lfv/j0bxDqtKvrGUgd9dcWLf6HRBwNTwovKryItuuThXaihOAeXhf1xP
+	 B0pcFqlc403L1stlDq54oy6xXwZsHeiWLuq8PsV8lGzgA6QRf5362XVzoJsOf8J+RRWXnN8f5cjh
+	 zvWCZ7PuoMV2ZoxAFH3KjedcMXq82QwDpLdypBh6Tbrxtn07tzyCtf5cCR+L2S6o+EnCYguHbnTh
+	 a6HkmQhqvGlxHNI+e1FhCUcGKQpdQtYAT+8FPl7SBEvEx4LdxhC+UrPakzxo+PALyvWaomOfU8Ng
+	 q5NqsFmqRj3BibxhkVuns3oezGlRqbw2/LnAqD8eSHfbXc+wSy/hgymQJIXKZq87782o1rX348gi
+	 Bl4H2zRzcWcYY1VWENhuDH0uifmc2Gn0jRj2VbPemFZCUcyfm8pDUJi/fN1lcU6oQGgLAEZOpoRn
+	 AXZVOktMlNIp+m77G21Ion3L4Xb0ZolO344xR36hgwv6fdxxEQ4PNhkLFJej2WsbM8TDsbR98VUN
+	 gx7tpKa23J1LDInd/3qolptZwxX1/39E0HLzdv/KGGlGfRmkO/8jHqtMAPoIp7uMGJCdWYIz1QX8
+	 x+4/yfAiinHSAkxUufhRJMFxeH/efcahBviWpXcpvN0Npq1YhX4ij/V6YGewnF+tdBZ8477wDKNJ
+	 5IevhCV+31rcPZPn1RoV5VE6Z9Fu6y9VaQD/zMZI+qJW3mF0CgirFCRfAs/TSa70cM+AYEcKgQr0
+	 sHvip06aQn06ZyKa99MJPf8P43FcqM77cNwDg2sDtaxNSwUuY=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-USESPAMBG: true
 Sender: pnut@vip.qq.com
 From: Ruiqi Liu <Pnut@vip.qq.com>
 To: Heiko Stuebner <heiko@sntech.de>,
@@ -73,9 +74,9 @@ Cc: Andy Yan <andyshrk@163.com>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org
-Subject: [PATCH 3/5] arm64: dts: rockchip: Add speaker amp and HP detect on Cool Pi CM5 GenBook
-Date: Thu, 24 Dec 2026 01:27:45 +0800
-X-OQ-MSGID: <20261223172747.41301-3-Pnut@vip.qq.com>
+Subject: [PATCH 4/5] arm64: dts: rockchip: Enable USB-C sink role on Cool Pi CM5 GenBook
+Date: Thu, 24 Dec 2026 01:27:46 +0800
+X-OQ-MSGID: <20261223172747.41301-4-Pnut@vip.qq.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261223172747.41301-1-Pnut@vip.qq.com>
 References: <20261223172747.41301-1-Pnut@vip.qq.com>
@@ -90,149 +91,207 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace the inherited generic audio-graph-card node ("rk3588-es8316")
-on Cool Pi CM5 GenBook with a dedicated simple-audio-card node named
-"coolpi-genbook" so the laptop can describe its GPIO-controlled stereo
-speaker amplifier (GPIO1_PA6, active-high), 3.5 mm headphone jack
-detection (GPIO1_PB5, active-high with pull-up), and separate internal
-(MIC1) and headset (MIC2) microphone inputs without breaking the
-shared rk3588-es8316 ALSA UCM2 profile used by other RK3588 boards.
+Describe the HUSB311 (RT1711H-compatible) USB Type-C controller on
+i2c4@4e (interrupt on GPIO0_PD5) on Cool Pi CM5 GenBook in a safe
+sink-only 5 V / 1 A power role with dual-role USB data (device and
+host via DR_Swap), wiring the connector OF graph to usb_host0_xhci
+(usb-role-switch) and usbdp_phy0 (orientation-switch).  Also change
+usb_otg_pwren (GPIO0_PA0) pinctrl bias to pull-down so VBUS sourcing
+remains safely disabled.
 
-VCC-supply is intentionally omitted on speaker-amplifier (falling back
-to a dummy regulator) because no carrier-board schematic is available
-to verify the exact physical power rail feeding the amplifier.
+Dual-role power (VBUS sourcing via GPIO0_PA0), higher-voltage PD sink
+PDOs (>5 V), and DisplayPort Alt-Mode (dp0) are intentionally kept out
+of scope until carrier-board power schematics/measurements and
+upstream dw-dp/tcpci OOB HPD bridge support are complete.
 
 Testing:
 - Static checks: make ARCH=arm64 W=1 CHECK_DTBS=y passes with zero
   new warnings on rk3588-coolpi-cm5-genbook.dtb and
   rk3588-coolpi-cm5-evb.dtb (EVB DTB byte-identical to Patch 1).
 - Physical hardware (Cool Pi CM5 GenBook via equivalent DT overlay on
-  Armbian 7.3.10-edge-rockchip64, PipeWire 1.6.2 + WirePlumber,
-  companion coolpi-genbook ALSA UCM2, 2026-12-23):
-  * Sound card probes as card0 simple-card - coolpi-genbook
-    (id=coolpigenbook) exposing all 37 ALSA controls including
-    Speaker Switch and Headphones Jack.
-  * Built-in stereo speakers: clean, pop-free playback; centered
-    stereo phase comparison confirmed Playback Polarity 'Normal' is
-    louder and in-phase vs 'R Invert'; amp gpio-6 transitions
-    out lo -> out hi -> out lo cleanly after 5 s DAPM pmdown_time.
-  * 3.5 mm headphone jack: GPIO_ACTIVE_HIGH polarity confirmed
-    (gpio-13 in lo -> in hi -> in lo; Headphones Jack off -> on ->
-    off); headphone playback clean while speakers stay 100% silent
-    (gpio-6 out lo); a 2.5 s forced Speaker Switch=on probe confirmed
-    no mechanical speaker disconnect in the 3.5 mm jack.
-  * Internal microphone (MIC1 / lin1-rin1): clear 5 s voice capture
-    (-19.6 dBFS RMS, -3.8 dBFS voice peak after initial 200 ms ADC
-    startup transient).
-  * PipeWire auto-switching: unplugged defaults to Speaker + Internal
-    Microphone (lin1-rin1); plug/unplug cleanly switches between
-    Headphones (Speaker Switch=off, gpio-6 out lo) and Speaker.
-- Untested scope:
-  * 4-pole TRRS headset microphone capture on MIC2 (lin2-rin2) was
-    not physically tested (only a 3-pole TRS headphone was available).
-  * 6.18.70-current was tested offline via fdtoverlay only; full
-    rebuilt DTB boot (replacing overlay testing) remains follow-up.
+  Armbian 7.3.10-edge-rockchip64, 2026-12-23):
+  * Unplugged: tcpci_rt1711h bound 4-004e, port_type=[sink],
+    power_role=[sink], GPIO0_PA0 stayed pull-down / level 0, IRQ 97=0.
+  * 65 W USB-PD 3.0 + PPS charger: strictly negotiated 5000 mV /
+    1000 mA (SNK_READY, zero 9-20 V step-up) on both reverse and
+    normal orientations.
+  * Device role (direct host connection): data_role=[device],
+    fc000000.usb/mode=device, usb_comm=true, flipped cleanly between
+    reverse and normal.
+  * Host role (DR_Swap) + SuperSpeed USB 3.1: direct self-powered
+    USB 3.1 hub negotiated DR_Swap (sink+host) on both orientations;
+    normal orientation enumerated full 5000M SuperSpeed on Bus 008
+    (2x 05e3:0626 hubs, SD reader, AX88179A GbE, SanDisk Extreme Pro).
+  * Warm-reboot U-Boot UMS recovery (reboot ums -> Armbian mainline
+    U-Boot v2025.04 ums mmc 0): verified PASS on both normal and
+    reverse orientations (0x2207:0x0010 62.5 GB eMMC exposed in
+    24-42 s, clean eject back to Linux).
+- Known limitations and caveats:
+  * Hot-flipping to reverse orientation drops USB 3.1 hub speed to
+    480M on Bus 007 due to an upstream phy-rockchip-usbdp.c driver
+    bug (rk_udphy_orien_sw_set() marks phy_needs_reinit without
+    re-initializing an active USB3 PHY when DP Alt-Mode is unused;
+    tracked as a separate linux-phy fix).
+  * If a USB-C host cable is already attached before boot, initial
+    tcpm PORT_RESET leaves orientation at unknown until replugged.
+  * Overlay testing overrode maximum-speed = "super-speed" (FDT
+    overlays cannot delete properties); a full rebuilt DTB test is
+    recommended before merge.
 
 Tool-assisted development disclosure (per
 Documentation/process/generated-content.rst):
-- DTS/DTBO authoring, offline dtbs_check/UCM2 validation, automated
-  non-physical HIL, 2026-12-23 live physical audio verification, and
-  v5 patch packaging: Antigravity CLI (Gemini Neon / gemini-4-neon).
-- OpenAI Codex (gpt-6.3-astra): completed prior v2 UCM isolation
-  review and non-physical HIL audit; final v5 cross-vendor audit is
-  scheduled prior to upstream submission.
+- DTS/DTBO authoring, static dtbs_check, 2026-12-23 physical Type-C
+  PD/Host/Device/UMS verification, and v5 patch packaging:
+  Antigravity CLI (Gemini Neon / gemini-4-neon).
+- OpenAI Codex (gpt-6.3-astra): completed prior v2 Type-C safety,
+  HPD, and PDO review, plus final v5 cross-vendor static and
+  privacy review (PASS, 2026-12-23).
 
 Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
 ---
- arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts | 54 ++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
+ arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts | 94 +++++++++++++++++++++-
+ 1 file changed, 91 insertions(+), 3 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-index 66e641d..dfb53b3 100644
+index dfb53b3..ba0eadc 100644
 --- a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
 +++ b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-@@ -16,6 +16,8 @@
- 	model = "CoolPi CM5 GenBook";
- 	compatible = "coolpi,pi-cm5-genbook", "coolpi,pi-cm5", "rockchip,rk3588";
+@@ -10,6 +10,7 @@
+ #include <dt-bindings/input/input.h>
+ #include <dt-bindings/leds/common.h>
+ #include <dt-bindings/soc/rockchip,vop2.h>
++#include <dt-bindings/usb/pd.h>
+ #include "rk3588-coolpi-cm5.dtsi"
  
-+	/delete-node/ analog-sound;
-+
- 	backlight: backlight {
- 		compatible = "pwm-backlight";
- 		enable-gpios = <&gpio4 RK_PA3 GPIO_ACTIVE_HIGH>;
-@@ -38,6 +40,40 @@
- 		gpios = <&gpio1 RK_PC0 GPIO_ACTIVE_LOW>;
- 	};
+ / {
+@@ -278,6 +279,47 @@
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&i2c4m3_xfer>;
  
-+	es8316-sound {
-+		compatible = "simple-audio-card";
++	usbc0: typec-port@4e {
++		compatible = "hynetek,husb311", "richtek,rt1711h";
++		reg = <0x4e>;
++		interrupt-parent = <&gpio0>;
++		interrupts = <RK_PD5 IRQ_TYPE_LEVEL_LOW>;
 +		pinctrl-names = "default";
-+		pinctrl-0 = <&hp_det>;
-+		simple-audio-card,name = "coolpi-genbook";
-+		simple-audio-card,aux-devs = <&speaker_amp>;
-+		simple-audio-card,format = "i2s";
-+		simple-audio-card,hp-det-gpios = <&gpio1 RK_PB5 GPIO_ACTIVE_HIGH>;
-+		simple-audio-card,mclk-fs = <256>;
-+		simple-audio-card,pin-switches = "Speaker";
-+		simple-audio-card,widgets =
-+			"Microphone", "Mic Jack",
-+			"Microphone", "Internal Mic",
-+			"Headphone", "Headphones",
-+			"Speaker", "Speaker";
-+		simple-audio-card,routing =
-+			"MIC1", "Internal Mic",
-+			"MIC2", "Mic Jack",
-+			"Headphones", "HPOL",
-+			"Headphones", "HPOR",
-+			"Speaker Amplifier INL", "HPOL",
-+			"Speaker Amplifier INR", "HPOR",
-+			"Speaker", "Speaker Amplifier OUTL",
-+			"Speaker", "Speaker Amplifier OUTR";
++		pinctrl-0 = <&usbc0_int>;
 +
-+		simple-audio-card,cpu {
-+			sound-dai = <&i2s0_8ch>;
-+		};
++		connector {
++			compatible = "usb-c-connector";
++			label = "USB-C";
++			data-role = "dual";
++			power-role = "sink";
++			op-sink-microwatt = <1000000>;
++			sink-pdos = <PDO_FIXED(5000, 1000,
++					       PDO_FIXED_USB_COMM |
++					       PDO_FIXED_DATA_SWAP)>;
 +
-+		simple-audio-card,codec {
-+			sound-dai = <&es8316>;
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++
++					usbc0_hs: endpoint {
++						remote-endpoint = <&usb_host0_xhci_hs>;
++					};
++				};
++
++				port@1 {
++					reg = <1>;
++
++					usbc0_ss: endpoint {
++						remote-endpoint = <&usbdp_phy0_ss_out>;
++					};
++				};
++			};
 +		};
 +	};
 +
- 	gpio-keys {
- 		compatible = "gpio-keys";
- 		pinctrl-names = "default";
-@@ -164,6 +200,14 @@
- 		pinctrl-0 = <&usb_host_pwren>;
- 		vin-supply = <&vcc5v0_usb>;
- 	};
+ 	cw2015@62 {
+ 		compatible = "cellwise,cw2015";
+ 		reg = <0x62>;
+@@ -380,12 +422,16 @@
+ 		};
+ 
+ 		usb_otg_pwren: usb-otg-pwren {
+-			rockchip,pins = <0 RK_PA0 RK_FUNC_GPIO &pcfg_pull_up>;
++			rockchip,pins = <0 RK_PA0 RK_FUNC_GPIO &pcfg_pull_down>;
+ 		};
+ 
+ 		usb_host_pwren: usb-host-pwren {
+ 			rockchip,pins = <1 RK_PA7 RK_FUNC_GPIO &pcfg_pull_up>;
+ 		};
 +
-+	speaker_amp: speaker-amplifier {
-+		compatible = "simple-audio-amplifier";
-+		enable-gpios = <&gpio1 RK_PA6 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&spk_amp_en>;
-+		sound-name-prefix = "Speaker Amplifier";
++		usbc0_int: usbc0-int {
++			rockchip,pins = <0 RK_PD5 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
+ 	};
+ 
+ 	wifi {
+@@ -444,7 +490,29 @@
+ };
+ 
+ &usbdp_phy0 {
++	orientation-switch;
+ 	status = "okay";
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		port@0 {
++			reg = <0>;
++
++			usbdp_phy0_ss_out: endpoint {
++				remote-endpoint = <&usbc0_ss>;
++			};
++		};
++
++		port@1 {
++			reg = <1>;
++
++			usbdp_phy0_ss_in: endpoint {
++				remote-endpoint = <&usb_host0_xhci_ss>;
++			};
++		};
 +	};
  };
  
- &edp1 {
-@@ -298,6 +342,16 @@
- };
+ &u2phy1 {
+@@ -488,9 +556,29 @@
  
- &pinctrl {
-+	es8316 {
-+		hp_det: hp-det {
-+			rockchip,pins = <1 RK_PB5 RK_FUNC_GPIO &pcfg_pull_up>;
+ /* Type C port */
+ &usb_host0_xhci {
+-	dr_mode = "peripheral";
+-	maximum-speed = "high-speed";
++	usb-role-switch;
+ 	status = "okay";
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		port@0 {
++			reg = <0>;
++
++			usb_host0_xhci_hs: endpoint {
++				remote-endpoint = <&usbc0_hs>;
++			};
 +		};
 +
-+		spk_amp_en: spk-amp-en {
-+			rockchip,pins = <1 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;
++		port@1 {
++			reg = <1>;
++
++			usb_host0_xhci_ss: endpoint {
++				remote-endpoint = <&usbdp_phy0_ss_in>;
++			};
 +		};
 +	};
-+
- 	hdmi {
- 		hdmi0_tx_on_h: hdmi0-tx-on-h {
- 			rockchip,pins = <4 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
+ };
+ 
+ /* connected to a HUB for camera and BT */
 
 base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
 -- 
