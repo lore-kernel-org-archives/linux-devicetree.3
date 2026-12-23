@@ -1,57 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.77.234
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028609;
-	b=twwKOEzuGj7/5Mnrn/hMix4RwKohzjxV+PpeX+JZbpzIyMjuGB78CxUFw0KikahXzfrk
-	 pgUXXMIkDwTQZBSyXXR+rvRvNIo5zXcZ5exsbzA/ltUPPE4Ar8E9bND9IKA04K+xgKNR7
-	 WXgF3IpefEEyyCSsv+f1983toegW+mdCehp7mOktzyWfZ2K9uSCtLcJS3TXHF2BTuqONN
-	 N3A393hJ9e4kDycl8ljDSqoi+XfN1t7Ltev4A9/c/JKZhRiIOUR6nu5T6K7c9fh7JfaOP
-	 ooJN7sBXEf7zKN0NPn65AXkJLX1BbeovGSVZx+JTzszx71MTRgXayR9b98m43e6mZog==
+	t=1798029529;
+	b=1jJ8J2BJZr2V36NdkaV8UpXSIsj1KP5dWm9h8IsKiwqyb7ytcfwQuuRSE6fb/wbQ32Xb
+	 ceE1x7mp900FOwx2pwxupoLZzSOezmz4+IBlCwzvkXuUVrfpOoaDysegUlR5JE5BnLpUX
+	 xZRSqrdMN9++e7mh/RnZeLsqZKwUNl2oHMvcR2u9msmlA/+ttJxDIwSe5m39aAaOy7iId
+	 R/z3hDe5YGlUPn2W9P9L2SkowSHJrprN7cI2OGNh6nkAohxXovGIIsLyHqvUOYEU+t7ZG
+	 MA5/GYmPfKZItMAuq0jZj+XjTMJaFQrcbhxF+giPbXFuqb5cl5m4CwxI5oMjEhGdsyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028609;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PYLHBALDxvJvmRYwBQYA9PucBWJXOdz4iTLb5RUmX+Y=;
-	b=BnFXOj72zXM0K7MKIYafsx1//RtRHn7yULbmsaqCMUnrNvA8iNnpaShT061vndEL5+ja
-	 9AGJggBZd3rUMfkwgv6xde5NT8ZgWUhVU6GqNE7JsSXXOJqZyw3UclPKynan6gTVR3qCy
-	 1aNcXkG1s6yfk2ZwnsLurbxBsDO6fn0n59p8elwTUiTBljLlgnXmt8VKV976f+ygpPke0
-	 VxJTtBSGs83FwNhil6MH9GKbSip2miyEarFLwVYjLbJu5Ao6P9auVtGyNOQktBmaTWBG3
-	 0vPKH7rDyQEiBrp/UQ+HYr3l6lCQnwe/8XUO4AKvTwyJah32rn1/jmoIthTo/yx4q+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029529;
+	h=DMARC-Filter:From:DKIM-Signature:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key;
+	bh=9MBi2AditY1k/SwCdKZ2NIZyNzW/Rriu9Tz95xAWjAQ=;
+	b=vrO7ZAxh+ZpTmH/RSfZytpIMFWMP2uZkPG2n8LMPxWFMchla5P+onvBOD+zEQqTSrokm
+	 xYcKR6IJejef8H29iI0sqb9mIv1NfiGx/wSjxB98opug200jDgoF2WhwmOO8Wbz4Pv/Kx
+	 K2FhMW9h4ocxSmje5SrofW2e2KcGGni19yHmoVqrJoySVQFqZa0bBXIKlez++RiLdDI9c
+	 8zwXs+a4oF6lEHjRm8I3kLjkw5f6XexBpL87FQ850eInkCpz+QS3QVVyaje7jHhlzj/mz
+	 gtWbgbLokuttLg39XlbTuLwMsAODGWQOLf6axclmjClMFZKSSwqsk+MU+Wzf+lSK0nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5AHIngR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fris.de;
+	spf=pass smtp.mailfrom=fris.de;
+	dkim=pass header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=bHxSWiNQ;
+	arc=none smtp.remote-ip=116.203.77.234
+Received: from mail.fris.de (mail.fris.de [116.203.77.234])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5DE606A336
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 12:23:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186A9606A68D;
+	Wed, 23 Dec 2026 12:38:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 186A9606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5AHIngR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B75FB1F000D9;
-	Wed, 23 Dec 2026 12:23:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798028609;
-	bh=PYLHBALDxvJvmRYwBQYA9PucBWJXOdz4iTLb5RUmX+Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b5AHIngRRcnnEmJdPHfy2r4E40aVvn4oioiJx9XuyA7VK1OKil955Z8MTwHP5IjJ7
-	 MKOASmseMK0Z0y0KU0DZJQ67hY0AggQTl8aq1HKG/AMsaMdpyRsfOGz7w/BdfrtqCJ
-	 jIkMczFaAWW7vrB0KRbJ9amoxAW5E1H/1fiBRgsXBXglKJakhmsNgiCcGV9eyz/K/W
-	 eSQd9ALTySiM92JSVNGETZxVkk22PqAs/QQcZmg74nnG5uuEh/bnw55vpjHz46aV85
-	 3BX3z7s0mqiqVuTz1tNWllkuMB61yZZAwaTdzzRLiXBMEaJFMmV8vyeOivv+CymaxQ
-	 ZLcT8Hg1bLOtQ==
-Message-ID: <sashiko-outbox-286078@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 11/13] drm: renesas: rz-du: Support several DU
- instances in one DRM device
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <b49d7ced26c2fface55bd2da6c731d0f8ae883ea.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
-References: <cover.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
- <b49d7ced26c2fface55bd2da6c731d0f8ae883ea.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=bHxSWiNQ
+From: Frieder Schrempf <frieder@fris.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
+	t=1798029520;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=9MBi2AditY1k/SwCdKZ2NIZyNzW/Rriu9Tz95xAWjAQ=;
+	b=bHxSWiNQip3NQZLK77kOh05QDUrIw029Ez1sD8zVrKhGCBci3rHlzbNqRpiHZ6TXe7bx0B
+	+RC8fJ5gFn7HVabESByQ1bACqzSJS+xdi3u2WqFzlGYUFRLMQDPqnQDen9xbB3jSLomSn8
+	1sHcw1e+vXSyvWkeG0zeXth9BcxzUONJYEX0aECWadlbzLpNRlKgABAzwNKu/XfTCQ+9RX
+	0FCS71P5uoLY3XBEZGrCUmvHkacnqhDOOOIP7+80Z1hC2D6Duoxae3Xu00A1jD53Vx/EeN
+	sLOjB55Vm+jZeEg1tnJn0i9fk5W1UmjHl+hdEYlcsp+7+CROE+HMxUezTSrIcw==
+Date: Wed, 23 Dec 2026 13:38:07 +0100
+Subject: [PATCH v6] firmware: dmi: Add support for reading the SMBIOS3
+ entry point from DT
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,185 +57,185 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 12:23:28 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261223-dmi-smbios-from-dt-v6-1-3c2a2cbee1de@kontron.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDtQRxOoV5EujJm0U4iRjEpBv
+ HujXb7F/zsoZ2GFrtoh8yYqaSqwtwrG9zC9GMUXA93J1kQN+iio0UlSDDlF9AtaQ0NTB9Oah4M
+ SzpmDfK9p//xbV/fhcTlPcBw/ngpQjnYAAAA=
+X-Change-ID: 20261223-dmi-smbios-from-dt-652a31f5459b
+To: Jean Delvare <jdelvare@suse.com>
+Cc: Adriana Nicolae <adriana@arista.com>, Ard Biesheuvel <ardb@kernel.org>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+ Rob Herring <robh@kernel.org>, linux-efi@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Frieder Schrempf <frieder.schrempf@kontron.com>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5465;
+ i=frieder.schrempf@kontron.com; h=from:subject:message-id;
+ bh=VAZo08KQkIvwHUDQ3LQo0bxNsyJYiYBh0r5uJMf7Wms=;
+ b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVv7wInK8994l5+Svr3Soe+f17eV+v+yVs66cFFUvVj7w
+ slVHC4+HaUsDGJcDLJiiixS/Bavbc1ifeSPVUfBzGFlAhnCwMUpABMpcmJk+HHIdvJvfpteUafv
+ OR3/AzibLfqO3OfMzjji9nhOmN//OkaGB2/PX6hStZPceei58QH7k+ylrHNtcn6qry1b41F9bmI
+ tCwA=
+X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
+ fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm: renesas: rz-du: UAF via open DRM fds after unbind in
-  rzg2l_du_drm_fini()
-- [Medium] drm/renesas/rz-du: UAF via live DT role check in
-  rzg2l_du_instance_remove()
-- [Medium] drm: renesas: rz-du: UAF racing rzg2l_du_shutdown() with
-  component DU unbind
-- [Low] drm/renesas/rz-du: overbroad possible_clones across disjoint
-  CRTCs
---
+From: Adriana Nicolae <adriana@arista.com>
 
-commit 213b6892033da1a6140d2dbf8d2b98997f71bf6b
-Author: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+On non-EFI systems booted with a device tree, the kernel has no way to
+find the SMBIOS tables. The SMBIOS reference specification only defines
+discovery through the EFI configuration table on non-x86 systems.
 
-drm: renesas: rz-du: Support several DU instances in one DRM device
+The "smbios3-entrypoint" property of the /chosen node (dt-schema
+chosen.yaml) carries the physical address of the SMBIOS3 entry point
+structure. U-Boot sets it when it generates SMBIOS tables, so the
+tables are also available to kernels booted without EFI.
 
-This commit adds an RZG2L_DU_FEATURE_COMPONENT flag so multiple DU
-instances can share a single DRM device via the component framework,
-with the first available DU instance acting as the master.  It also
-assigns each instance a CRTC index offset and links VSP devices to the
-DRM device.
+When not booted via EFI, read the entry point address from that
+property and parse the tables from there. EFI configuration tables
+keep taking precedence, and the legacy memory scan fallback still runs
+if the property is absent or does not point to a valid entry point.
 
-> diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c b/drivers/gpu/d=
-rm/renesas/rz-du/rzg2l_du_drv.c
-> index 1cc1fc9d0bec3..68f30aaf2f35a 100644
-> --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
-> +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
+Signed-off-by: Adriana Nicolae <adriana@arista.com>
+Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.com>
+---
+This is a resend of Adriana's series [1], which got reviews from Ard and
+Ilias up to v4 but was never applied. The DT property it relies on has
+since been added to dt-schema (chosen.yaml, "smbios3-entrypoint") [2],
+and U-Boot already sets it when booting without EFI. We need this on
+Kontron boards that boot Linux with booti/bootm.
 
-[ ... ]
+I dropped the Reviewed-by tags from v4, because the property parsing
+changed in this version.
 
-> @@ -178,9 +182,28 @@ static int rzg2l_du_instance_init(struct device *dev=
-, struct drm_device *ddev)
->  	if (IS_ERR(rcdu->mmio))
->  		return PTR_ERR(rcdu->mmio);
-> =20
-> -	return rzg2l_du_modeset_init_du(rcdu);
-> +	rcdu->index =3D ddev->mode_config.num_crtc;
+Changes in v6:
+  - Accept the property as one or two cells, matching its "address"
+    type in the dt-schema binding (U-Boot writes two cells).
+  - Use of_chosen instead of looking up /chosen.
+  - Fix the comment at the call site: the DT is only consulted when not
+    booted via EFI, not when the EFI lookup fails.
+  - Fix kernel-doc and checkpatch warnings.
+  - Change the subject prefix to "firmware: dmi:" and reword the commit
+    message.
+  - Drop the Reviewed-by tags (see above).
 
-[Severity: Low]
-Now that multiple DU instances can share one DRM device with distinct CRTC
-indices, should rzg2l_du_modeset_init_finish() still set
-encoder->possible_clones to all encoders?
+Changes in v5:
+  - Removed linux,smbios3-entrypoint.yaml file and the first patch.
+  - Renamed property to "smbios3-entrypoint".
 
-drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c:rzg2l_du_modeset_init_finish()=
+Changes in v4:
+  - Renamed linux,smbios3-table.yaml file, removed mention of ARM/ARM64
+    (Patch 1/2).
+  - Drop the second definition of dmi_scan_from_dt() and fold checking
+    for CONFIG_OF (Patch 2/2).
+  - Drop unnecessary goto on the success case (Patch 2/2).
+  - Replace magic number for entrypoint size with SMBIOS3_ENTRY_POINT_SIZE
+    definition (Patch 2/2).
+
+Changes in v3:
+  - Removed linux,smbios-table property, only keep the SMBIOSv3 property
+    (Patch 1/2).
+  - Search DT for linux,smbios3-table only, removed the code searching
+    for the previous property (Patch 2/2).
+
+Changes in v2:
+  - Add missing Device Tree binding documentation (Patch 1/2).
+  - Split the original patch into a 2-part series (binding + driver).
+  - (No functional changes to the driver code in patch 2/2).
+
+[1] https://lore.kernel.org/all/20251031115917.713105-1-adriana@arista.com/
+[2] https://github.com/devicetree-org/dt-schema/pull/177
+---
+ drivers/firmware/dmi_scan.c | 49 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+
+diff --git a/drivers/firmware/dmi_scan.c b/drivers/firmware/dmi_scan.c
+index a3f7dabd49554..7341f56a1b55e 100644
+--- a/drivers/firmware/dmi_scan.c
++++ b/drivers/firmware/dmi_scan.c
+@@ -11,6 +11,7 @@
+ #include <linux/efi.h>
+ #include <linux/memblock.h>
+ #include <linux/random.h>
++#include <linux/of.h>
+ #include <asm/dmi.h>
+ #include <linux/unaligned.h>
+ 
+@@ -18,6 +19,8 @@
+ #define SMBIOS_ENTRY_POINT_SCAN_START 0xF0000
+ #endif
+ 
++#define SMBIOS3_ENTRY_POINT_SIZE 32
++
+ struct kobject *dmi_kobj;
+ EXPORT_SYMBOL_GPL(dmi_kobj);
+ 
+@@ -674,6 +677,45 @@ static int __init dmi_smbios3_present(const u8 *buf)
+ 	return 1;
+ }
+ 
++/**
++ * dmi_scan_from_dt - Find the SMBIOS3 entry point via the device tree
++ *
++ * Non-EFI bootloaders can pass the physical address of the SMBIOS3 entry
++ * point structure in the "smbios3-entrypoint" property of the /chosen node.
++ * The property is encoded as one or two cells.
++ *
++ * Return: true if a valid SMBIOS3 entry point was found, false otherwise.
++ */
++static bool __init dmi_scan_from_dt(void)
++{
++	char buf[SMBIOS3_ENTRY_POINT_SIZE];
++	const void *prop;
++	void __iomem *p;
++	u64 addr;
++	int len;
++
++	if (!IS_ENABLED(CONFIG_OF) || !of_chosen)
++		return false;
++
++	prop = of_get_property(of_chosen, "smbios3-entrypoint", &len);
++	if (!prop || (len != sizeof(u32) && len != sizeof(u64)))
++		return false;
++
++	if (len == sizeof(u64))
++		addr = get_unaligned_be64(prop);
++	else
++		addr = get_unaligned_be32(prop);
++
++	p = dmi_early_remap(addr, SMBIOS3_ENTRY_POINT_SIZE);
++	if (!p)
++		return false;
++
++	memcpy_fromio(buf, p, sizeof(buf));
++	dmi_early_unmap(p, SMBIOS3_ENTRY_POINT_SIZE);
++
++	return !dmi_smbios3_present(buf);
++}
++
+ static void __init dmi_scan_machine(void)
  {
-    ...
-	encoder->possible_crtcs |=3D route->possible_outputs << rcdu->index;
-	encoder->possible_clones =3D (1 << num_encoders) - 1;
-    ...
-}
+ 	char __iomem *p, *q;
+@@ -722,6 +764,13 @@ static void __init dmi_scan_machine(void)
+ 			dmi_available = 1;
+ 			return;
+ 		}
++	} else if (dmi_scan_from_dt()) {
++		/*
++		 * Not booted via EFI: the bootloader may have passed the
++		 * SMBIOS3 entry point in the device tree.
++		 */
++		dmi_available = 1;
++		return;
+ 	} else if (IS_ENABLED(CONFIG_DMI_SCAN_MACHINE_NON_EFI_FALLBACK)) {
+ 		p = dmi_early_remap(SMBIOS_ENTRY_POINT_SCAN_START, 0x10000);
+ 		if (p == NULL)
 
-When two DU instances expose instance-exclusive outputs on disjoint CRTCs,
-this advertises them as mutually cloneable via DRM_IOCTL_MODE_GETENCODER
-even though no CRTC can drive both.  Restricting possible_clones to
-encoders with overlapping possible_crtcs would match the drm_encoder
-contract.
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+change-id: 20261223-dmi-smbios-from-dt-652a31f5459b
 
-[ ... ]
+Best regards,
+--  
+Frieder Schrempf <frieder.schrempf@kontron.com>
 
-> @@ -243,13 +274,106 @@ static int rzg2l_du_drm_init(struct device *dev)
->  	return ret;
->  }
-> =20
-> -static void rzg2l_du_drm_fini(struct device *dev)
-> +static void rzg2l_du_drm_fini(struct device *dev, bool has_components)
->  {
->  	struct drm_device *ddev =3D dev_get_drvdata(dev);
-> =20
->  	drm_dev_unregister(ddev);
->  	drm_atomic_helper_shutdown(ddev);
->  	drm_kms_helper_poll_fini(ddev);
-> +
-> +	if (has_components)
-> +		component_unbind_all(dev, ddev);
-
-[Severity: High]
-Can unbinding a DU instance while userspace holds /dev/dri/cardX open
-cause a use-after-free on component clocks, reset controls, and MMIO?
-
-rzg2l_du_drm_fini() calls drm_dev_unregister() rather than
-drm_dev_unplug(), so open DRM file descriptors can still submit
-modesetting ioctls after component_unbind_all() releases the component
-devres resources.
-
-Without drm_dev_unplug() and drm_dev_enter()/drm_dev_exit() guards in the
-CRTC callbacks, a subsequent atomic commit or close-time teardown enters
-rzg2l_du_crtc_get() and dereferences freed clocks and reset controls or
-writes unmapped rcdu->mmio.
-
-> +
-> +	dev_set_drvdata(dev, NULL);
-> +}
-> +
-> +/* ---------------------------------------------------------------------=
---------
-> + * Component master
-> + */
-> +
-> +static int rzg2l_du_master_bind(struct device *dev)
-> +{
-> +	return rzg2l_du_drm_init(dev, true);
-> +}
-> +
-> +static void rzg2l_du_master_unbind(struct device *dev)
-> +{
-> +	rzg2l_du_drm_fini(dev, true);
-> +}
-
-[Severity: Medium]
-Can unbinding a component DU race with rzg2l_du_shutdown() on the master
-device and free ddev while drm_atomic_helper_shutdown() is using it?
-
-device_shutdown() holds device_lock(master_dev) when calling
-rzg2l_du_shutdown(), which reads platform_get_drvdata(pdev) without
-holding component_mutex or taking a drm_dev_get() reference.  Unbinding a
-component DU holds only device_lock(comp_dev) and component_mutex:
-
-CPU0                              CPU1
-device_shutdown(master)
-  device_lock(master)
-  rzg2l_du_shutdown(master)
-    ddev =3D platform_get_drvdata()
-                                  rzg2l_du_remove(comp)
-                                    component_del(comp)
-                                      take_down_aggregate_device()
-                                        rzg2l_du_master_unbind(master)
-                                          rzg2l_du_drm_fini(master)
-                                        devres_release_group(master)
-                                          drm_dev_put(ddev)
-                                            kfree(rzgdrm)
-    drm_atomic_helper_shutdown(ddev)  <-- use-after-free
-
-Because rzg2l_du_master_unbind() cannot acquire device_lock(master) under
-component_mutex without an ABBA deadlock against removing the master
-device, a dedicated lock protecting master drvdata and teardown/shutdown
-(or pinning ddev under it) is needed.
-
-[ ... ]
-
-> +static void rzg2l_du_instance_remove(struct device *dev)
-> +{
-> +	const struct rzg2l_du_device_info *info =3D of_device_get_match_data(de=
-v);
-> +
-> +	if (info->features & RZG2L_DU_FEATURE_COMPONENT) {
-> +		if (!rzg2l_du_is_master(dev, NULL)) {
-> +			component_del(dev, &rzg2l_du_instance_ops);
-> +			return;
-> +		}
-> +
-> +		component_master_del(dev, &rzg2l_du_master_ops);
-> +	}
-> +
-> +	if (dev_get_drvdata(dev))
-> +		rzg2l_du_drm_fini(dev, false);
->  }
-
-[Severity: Medium]
-Does re-evaluating rzg2l_du_is_master() at remove time take the wrong
-teardown path if DT node availability changes under CONFIG_OF_DYNAMIC?
-
-When a DT overlay is reverted, __of_changeset_revert() marks the master
-DU node disabled or detached before of_platform_notify() invokes
-rzg2l_du_remove().  for_each_available_child_of_node_scoped() then skips
-dev->of_node, so rzg2l_du_is_master() returns false for the master.
-
-Taking the component branch hits WARN_ON(!component) in component_del()
-and returns early without calling component_master_del() or
-rzg2l_du_drm_fini(), leaving the DRM device registered and
-aggregate_device referencing a freed component_match after devres cleanup.
-
-Conversely, removing a remaining component DU after the master node is
-disabled makes rzg2l_du_is_master() return true, skipping component_del()
-and leaking the component entry on component_list with a dangling dev
-pointer.  Recording the role registered at probe time avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798024270.gi=
-t.tommaso.merciai.xr@bp.renesas.com?part=3D11
