@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031102;
-	b=0Bn4h2dLeHH9C8BrWG8xW5+WfrBRRti8E2Y1gv4v4NH0izVs5UknxUzFHZYauBsRUUpl
-	 zk13s1DfY4hkaN3n2MrQUi9JT2Len6xX7V2wZI1fV4MNaqu8gAuG5JRxNEc6+C9bQ40+M
-	 N3ZV/aZzPsiLrY0WtNBemQsIjYJgfZ55EeeObC0TBoKs6TFtQm37MpX0zeft7/DQ1w4ru
-	 x/ci3h7HBL6Phd1N+wYyxuzVcWSTfSz5SAmpFJ8dVP3HY/MrvMmiStYKyjUToI8DVkzgs
-	 8f6k8FeZxyzTIrgNfq6DEaY88Mx0GABLS7rC8ELBF8N3DdErT8+UneWIe0k1jQcNx+g==
+	t=1798031103;
+	b=pw0WGu4zwEDMD4AQO+JCff6MtPQkZXI9t43kWWPX3TjS/2H0JGnLUCbx8EHjKXLkG88m
+	 us+qhJCIS08vKqswf0Q7thVFBTs/8CrQVibIJ21hE8OqfWdbC7A0SptCzIsCecMQCET8U
+	 ZRgynHOm+F8DlBQ5RHDlx7b6ooucxjcyFZqRzOMg8H6x8hZZij141p6NY0UmLI2Jraikx
+	 Ogh2HDP+MIssXaunqD3AVsvdXwpz6gloIpY7YfdX91X/jqiofssF58QEZlU8v70esedY6
+	 B6yjSF9l1GjQ9njvNsN0kLURPnFi1okM6WtX1fSpeoCc5wSqswJZsLMKaB+Udl72/VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031103;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=xISLysg5ypuKTCx6RaoMfDcn3X5WtH58VZ1vnNdyc3U=;
-	b=RegfCpE9BctvUY6Y2Pfmcw+TNqcJXiPDKU85Zt4qRYFdQNxD7rwMA0obOu+hi5SzOLB6
-	 4vdYX4URN8rGzaGsOHtdl6qClMCp4Y9FkshHQRj8tkRi3fuLO2cmBhGOs+Pj8zyMPzA57
-	 X6IbrptkD/DImxahovRt8s28OQg5FSpS4J+qOmprm/iEA1+v6L10uKKSb46H2P8b6DNGE
-	 klKE8/hf8Ui0ajykJnjKh1SSPFOlLecpG/ov4OH2SKn+B/2STgbh1JSLNXowLA92gJbxr
-	 2Ql1K3qN1ZXwHFkAtnwz7nD1mzwsNMewEKv1LUz47H9cjg/PSSBlXjxPf+xthiCP3YQ==
+	bh=dQ/t9Cqv3+NW+Q1RROVB3LUCT2dWtAnd/Acvo8fuguo=;
+	b=4uraEffqqAFO1dHZGBv90po6k1uFoZgwtbMfLK+nSgx48WXGfvu0Y3XsRCU0GwyyzAkj
+	 RVAgb+IqHL3skHp/b49km4j4+RAmzUkal+MZeK+jf6pdawzO2MQ6MFqxSVglWyF8nTUad
+	 2Jj1AxJFolUedxfk9BQXtQXWGVefcrN3MQgFgr37graupdXjpcUJEeWY4vvJZmVG4oR6x
+	 hV/b2AhegVYXevgqQHnXXk/EzGmHc+15uKaukMlrlTIuHc6ULaCeaei1Sj0B1aOg/g8s8
+	 ez73Q7OVQxEnHg5fBW9meUXfnOmWcIYf68bhQD1JMSJR0f9ya0H8AQsAGcsHlbPTwDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rqyW/xWB";
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=za9Euj8Z;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7196606A693
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 13:05:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7196606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A6F606A693
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 13:05:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A6F606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rqyW/xWB
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4efdb556955so937769f8f.3
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 05:05:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=za9Euj8Z
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso869750f8f.2
+        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 05:05:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798031100; x=1798635900; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798031101; x=1798635901; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xISLysg5ypuKTCx6RaoMfDcn3X5WtH58VZ1vnNdyc3U=;
-        b=rqyW/xWBiKLOnGuNvyLbbhzaPh+8nT3xIZzUIyxCjMuO8ecEpAQyMs4toMRR38xHgm
-         Fppul7bfRcvtdDtWOyJjN8AeqpZdlQA0109dtPYurKOIDnhUpSzXKySv1fHYMXpIgBkM
-         vDe2OOlMNbbR2gT3BcSxBa/H0fjCghMQLbkCtmBKSomPoe/fwoEU2fxhqn/UexzW+Qbt
-         IpVWIRK8RCCYBEhWDdVZfwkSQ291zmh+G2ZngFtPfcru5bl6mATSjA5GyUU8kKXA5pQE
-         jqn3M8JqTXIaclutbNTtNzbxDtOCkWSbIhzSeV4TgIDDHP/Fs7+pOKjWQnkDNKjf1qmI
-         O0/g==
+        bh=dQ/t9Cqv3+NW+Q1RROVB3LUCT2dWtAnd/Acvo8fuguo=;
+        b=za9Euj8ZM5A4x44cQbBqaeQqgfct7/KbJCP/U3MMXaDgz77SI8Ve/333TpxwZEhFeQ
+         5fA2uTdm5bIV93PZ7k+ZgefzD71Ryjk22IxKTdPrrenTFS+tbhUqTqIq4wt+cjYR9SW7
+         atlUau18ThEtK9s4OK3PqoEsKK4le21lOJjNw1HTyRHL5G5FtjzKSHy92GviysmbwBVm
+         mcgODEq59mghYZkbpED7HImHSu8rsBcAe8JIopzbXv5/1vFMOQNluyoBdwBSfEGDNldw
+         sj/ro12gI5hjJpde8EirkAA4a/dZjVh6GuAutwIQKpHYQ8dPbPM6Ns82aNQ750aoYgWx
+         ITEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798031100; x=1798635900;
+        d=1e100.net; s=20260707; t=1798031101; x=1798635901;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xISLysg5ypuKTCx6RaoMfDcn3X5WtH58VZ1vnNdyc3U=;
-        b=Q8ti/MIbAq3VK8BA/FU1Q3E8frAIjOwZYS8Pr/cn9zOyXwe1B8nCm9Oq/T2EtIv2Ex
-         aaxkLNYCkOsOhzARyM4RPtMnmb0GUa+NEbgnPXsC0DuNOlSYxmpU/QtCbCXQ+ymBCmBy
-         3aX/ylMFRLdiv16LF7yPwTtt7Lui/4LUQ/jLqHCjr/0XZ0ibqYzcgYNDO2gBXa5MElJg
-         FnwuQRelNcNNavjY4LcC0g1BHfI9BBMS12UYfdjku+o0xfmMMn1fqv8Q9gQnih4R9tk3
-         DGydDTMLccOjot2od2Bn7/Kox5AOgRfbej03dlvE2ec8jgJRtMWHOUMeh6ZptWgN3Zc5
-         8bPA==
-X-Forwarded-Encrypted: i=1; AL+hErFBBfun6f79W1m7Lht7iFrbiXT4p2UX5VIrEUY1nfrdzbL/39zzLQr1hbeJfri1KSXCsILLj3wtHlQb@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDtdoauiwOP7tmKErjPww4xbfF0esWNzdUojsMTedZ/OiYUKFf
-	UV/hOstpCxHp/YX9GBlDpYMEo10YhdHM6/EZQIv4MjVLaGUgC9PJXwF+
-X-Gm-Gg: AZFdTZduhmQn5hN33CiPyPp8w6p5bJIugSkw8AZlc/P/K/M8HAw30IMo/fC5A4IKIgw
-	xLxsViUVtZu+Xna09Yd1PZfb7OIoN7nPuvfFzYU2fz4/nS3UGo44PHKBjYKaFlOt+q7CS/aiDUe
-	Clmq/F0A70Jb06IjHLr8Fpkc9rikPePs3IIESoidvw9sqUKfL0mbu+8llqdJf6J8vwh4cebO+Rr
-	Zy/CHn8YORi06xgML8X9i5D4eUDifqUcngNmVWL1Es+06rhK79bnZvF6DnbE9P4oRykEiObX3qh
-	ionT/QNzNJnXhSg5Yu/xM1k+MWy0bGwrqlr6h+KKgK9ucfSkxg8TczMQGJHfMk/W++soR+z8nWY
-	2ObfVP3X12BRQL3ZgIvr+dk9o0Ko2uVcKLC56pm7bQ/H7jFhsnwUkBH5m/KPv2Qb+oRlEIGKMBn
-	+NVOswU4AQpLEmds2Y+elzoDnXXRRdFTdkxLjGjtgWUEjT8iFA2NpACG0TVRpXFiP0oeqDsKFSY
-	6Phr8LTWyL6ztQoOHdMcu+SghT9Kf7RAMkozGTFW6erSF6PVf350UwN/RV3wnKNPRxzmF/gX3eG
-	3EOEc+/BIV1QOTh1cVlEPgsi0mPkhWyiCSWr6Di8XgC4ue/e6YzaoaIXvBxRmOxdST2KKsWrocx
-	JWIs6s8XzJaDpvG6wyhaSiro0msQCHTLk
-X-Received: by 2002:a5d:6608:0:b0:4a6:bc53:246b with SMTP id ffacd0b85a97d-4f00dc052a4mr8538629f8f.30.1798031100137;
-        Wed, 23 Dec 2026 05:05:00 -0800 (PST)
+        bh=dQ/t9Cqv3+NW+Q1RROVB3LUCT2dWtAnd/Acvo8fuguo=;
+        b=cjHJyoVLj6qNyITseqqsj9Wuq15o0s0xsFTIt0qAc3jQ6+qUZRMKp7aaQEWitSH+IQ
+         TAolwTUYWK3pONlxaxLBgwCVJw8KYL8t24OjtdSU85gDKXJ/xCzRFBOrp2bipUuBWx5v
+         b0CndJbitmIPyOh0dKeNEAKN9Nz9CEgfuUn/b4bniwVCknn3u16yP121m1nIF3xiB4kr
+         nR3mi80Mq3K3U1QV1Fw5a1MH0614CQyL+LyEdMHc07DElDL33jf63ybi9tJJT1KX69eY
+         RcFo76biA/t/pysoqmz1Y7h7HE6rcxAncVWLSuSy8Z9AIvGSkpmqWBAnNCbPIS29X5Lb
+         2S2w==
+X-Forwarded-Encrypted: i=1; AL+hErE2BJWfs/JWcVFIqngedRMdZrWL6iQAssiPrbju00TeeZwNzRBJKUQ0wLiHXQkJrvJXrmasTRp1mO2L@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7VR60CbnuH4pD8kKVwB7F6KL77g9dW7jTLw5y2e6zJPgrirzc
+	5EpOStIYli/y/CtV4eN7yPMddr3yAGfuwCx+hnVdOTdT2PJDi5gc94iu
+X-Gm-Gg: AZFdTZdCQlMTPqt5ouMQG4eCCmo/hnBvb2tmGBmx0x7SRuMISECLH2ypUL0LYAhUqhT
+	GMMNHVKqjdLRz/GSeQluDulCCmosWuleBGaWmWTCNtJ97UIvaWOlJKRjD/AkQKPJ/2L2SfGxACv
+	Hvt5lLYS2PGBzREwqiQTorYPfdAWs3DmRW5H1tArJbb+7oW3uzLyh7aIS1a8AGKxaQ0UIDlgZb3
+	MoGhcH5gN6WWoUCex5aVxz92PO3x/MKmq+/irXZirfNqyWbJD+Ho0OLnoxnlOhP6lYUvSX8Esr2
+	W8onHqu3494bdCtkhgAxaQr/dIY1A2Jz2pN8KaQ7XtgAEnG0G2ROUwuKunUql0lCpGbdbOFqYU6
+	1Q+09soJMmfsJr3VCzy4Gomf1De+gM07mgd6h9ceeem8bx/CvkhxESUYMGyPZfC7tYA9K1PjE61
+	7DCW0zEZGEapIbZaquRLngMIuGqMfYRuFmCW9iavJtYWVVwZxT6DN15aE5z5TMwZdl9H7kzcCj8
+	jjtHNGGhhAbjuqsv77yjz4W5JTiaRtWE8t6Wya7BbBcnkjrabhAJ3MUIfULejzTT5Cd4vpYMzUp
+	ChgfJbwn2kIjysnYRIgeNJk/CazAjav0rUac14RcIzxDij6XkxGQaMYknmy9nV06Q0YDpO0x6li
+	uI0jJYumwQ3A=
+X-Received: by 2002:a05:6000:420a:b0:4f1:4b0c:a2d8 with SMTP id ffacd0b85a97d-4f14b0ca57emr1447100f8f.24.1798031101182;
+        Wed, 23 Dec 2026 05:05:01 -0800 (PST)
 Received: from [127.0.1.1] ([2a00:23c4:a702:d301:ef87:d8d0:a09f:89b5])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm13885302f8f.48.2026.12.23.05.04.58
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm13885302f8f.48.2026.12.23.05.05.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:04:59 -0800 (PST)
+        Wed, 23 Dec 2026 05:05:00 -0800 (PST)
 From: Biju Das <biju.das.au@gmail.com>
-Date: Wed, 23 Dec 2026 13:04:24 +0000
-Subject: [PATCH v2 3/4] arm64: dts: renesas: r9a07g076: Add GMAC1 node
+Date: Wed, 23 Dec 2026 13:04:25 +0000
+Subject: [PATCH v2 4/4] arm64: dts: renesas: rzt2n-evk: Enable GMAC1
+ Ethernet
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-eth_t2n-v2-3-be26813350cd@bp.renesas.com>
+Message-Id: <20261223-eth_t2n-v2-4-be26813350cd@bp.renesas.com>
 References: <20261223-eth_t2n-v2-0-be26813350cd@bp.renesas.com>
 In-Reply-To: <20261223-eth_t2n-v2-0-be26813350cd@bp.renesas.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -108,204 +109,56 @@ Cc: netdev@vger.kernel.org, linux-clk@vger.kernel.org,
  devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
  Biju Das <biju.das.jz@bp.renesas.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798031095; l=5172;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798031095; l=1158;
  i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=sZSxN/6ZuUjBv2woTUO8Zqznr6CXNMDyEIvv1MrRd5Y=;
- b=CSxMWMYQ0P3u+R8YwOOpiqQN4krMt3yEHh5nVKqYssXeST6IPdm6Bjlegno5lsNwYk024tQQq
- 1RHIXKurH9kBH6h9ae0fhkE3Gbv9rm/ffyjNnivymisU6Bgxbq3OyS+
+ bh=mfHH5jImr+MM94LA12aVh/w05REvKhnZVaynvqu4PpY=;
+ b=l6BJsvfS9urrw0ADy+sp4AuAGFYavoW2nBHdGelQNUMLwHKL3t8uH3wl62Q4aOL+CPBjG+jCS
+ e3TeS+7WNGFD8ddYBL8UVV+twQvPD5n02mwAuD8NRCOq49AlkPce3PH
 X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
  pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
 
 From: Biju Das <biju.das.jz@bp.renesas.com>
 
-Add the Ethernet MAC (GMAC1) device node to the RZ/T2N (R9A07G076) SoC
-DTSI. The RZ/T2N integrates three GMAC instances based on the Synopsys
-DesignWare MAC (version 5.20).
+Enable Ethernet (GMAC1) on the RZ/T2N EVK, with the PHY connected over
+RGMII (phy-mode "rgmii-id"), using the bootloader pin control settings.
 
-Only GMAC1 is described for now, as it is the instance wired to the PHY
-on the RZ/T2N EVK. The node relies on the pin control settings
-configured by the bootloader, so no pinctrl properties are added yet.
+The bootloader is expected to:
+ - configure the MIIC converter in mode 0x0, and
+ - set up the pin control settings for the GMAC1 port.
 
 Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 ---
 v2
 - No change
 ---
- arch/arm64/boot/dts/renesas/r9a07g076.dtsi | 161 +++++++++++++++++++++++++++++
- 1 file changed, 161 insertions(+)
+ arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/renesas/r9a07g076.dtsi b/arch/arm64/boot/dts/renesas/r9a07g076.dtsi
-index 09044cd5f480..e2270e21dbf2 100644
---- a/arch/arm64/boot/dts/renesas/r9a07g076.dtsi
-+++ b/arch/arm64/boot/dts/renesas/r9a07g076.dtsi
-@@ -103,6 +103,167 @@ gic: interrupt-controller@83000000 {
- 			interrupt-controller;
- 			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_LOW>;
- 		};
-+
-+		gmac1: ethernet@92000000 {
-+			compatible = "renesas,r9a07g076-gbeth", "renesas,r9a09g077-gbeth",
-+				     "snps,dwmac-5.20";
-+			reg = <0 0x92000000 0 0x10000>;
-+			interrupts = <GIC_SPI 387 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 389 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 388 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 398 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 399 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 400 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 401 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 402 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 403 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 404 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 405 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 390 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 391 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 392 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 393 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 394 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 395 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 396 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 397 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "macirq", "eth_wake_irq", "eth_lpi",
-+					  "rx-queue-0", "rx-queue-1", "rx-queue-2",
-+					  "rx-queue-3", "rx-queue-4", "rx-queue-5",
-+					  "rx-queue-6", "rx-queue-7", "tx-queue-0",
-+					  "tx-queue-1", "tx-queue-2", "tx-queue-3",
-+					  "tx-queue-4", "tx-queue-5", "tx-queue-6",
-+					  "tx-queue-7";
-+			clocks = <&cpg CPG_MOD 416>,
-+				 <&cpg CPG_CORE R9A07G076_CLK_PCLKAH>,
-+				 <&cpg CPG_CORE R9A07G076_ETCLKB>;
-+			clock-names = "stmmaceth", "pclk", "tx";
-+			resets = <&cpg 416>, <&cpg 417>;
-+			reset-names = "stmmaceth", "ahb";
-+			power-domains = <&cpg>;
-+			rx-fifo-depth = <8192>;
-+			tx-fifo-depth = <8192>;
-+			snps,fixed-burst;
-+			snps,no-pbl-x8;
-+			snps,force_thresh_dma_mode;
-+			snps,axi-config = <&stmmac_axi_setup>;
-+			snps,mtl-rx-config = <&mtl_rx_setup1>;
-+			snps,mtl-tx-config = <&mtl_tx_setup1>;
-+			snps,txpbl = <16>;
-+			snps,rxpbl = <16>;
-+			status = "disabled";
-+
-+			mdio1: mdio {
-+				compatible = "snps,dwmac-mdio";
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+			};
-+
-+			mtl_rx_setup1: rx-queues-config {
-+				snps,rx-queues-to-use = <8>;
-+				snps,rx-sched-sp;
-+
-+				queue0 {
-+					snps,dcb-algorithm;
-+					snps,priority = <0x1>;
-+					snps,map-to-dma-channel = <0>;
-+				};
-+
-+				queue1 {
-+					snps,dcb-algorithm;
-+					snps,priority = <0x2>;
-+					snps,map-to-dma-channel = <1>;
-+				};
-+
-+				queue2 {
-+					snps,dcb-algorithm;
-+					snps,priority = <0x4>;
-+					snps,map-to-dma-channel = <2>;
-+				};
-+
-+				queue3 {
-+					snps,dcb-algorithm;
-+					snps,priority = <0x8>;
-+					snps,map-to-dma-channel = <3>;
-+				};
-+
-+				queue4 {
-+					snps,dcb-algorithm;
-+					snps,priority = <0x10>;
-+					snps,map-to-dma-channel = <4>;
-+				};
-+
-+				queue5 {
-+					snps,dcb-algorithm;
-+					snps,priority = <0x20>;
-+					snps,map-to-dma-channel = <5>;
-+				};
-+
-+				queue6 {
-+					snps,dcb-algorithm;
-+					snps,priority = <0x40>;
-+					snps,map-to-dma-channel = <6>;
-+				};
-+
-+				queue7 {
-+					snps,dcb-algorithm;
-+					snps,priority = <0x80>;
-+					snps,map-to-dma-channel = <7>;
-+				};
-+			};
-+
-+			mtl_tx_setup1: tx-queues-config {
-+				snps,tx-queues-to-use = <8>;
-+				snps,tx-sched-wrr;
-+
-+				queue0 {
-+					snps,weight = <0x10>;
-+					snps,dcb-algorithm;
-+				};
-+
-+				queue1 {
-+					snps,weight = <0x11>;
-+					snps,dcb-algorithm;
-+				};
-+
-+				queue2 {
-+					snps,weight = <0x12>;
-+					snps,dcb-algorithm;
-+				};
-+
-+				queue3 {
-+					snps,weight = <0x13>;
-+					snps,dcb-algorithm;
-+				};
-+
-+				queue4 {
-+					snps,weight = <0x14>;
-+					snps,dcb-algorithm;
-+				};
-+
-+				queue5 {
-+					snps,weight = <0x15>;
-+					snps,dcb-algorithm;
-+				};
-+
-+				queue6 {
-+					snps,weight = <0x16>;
-+					snps,dcb-algorithm;
-+				};
-+
-+				queue7 {
-+					snps,weight = <0x17>;
-+					snps,dcb-algorithm;
-+				};
-+			};
-+		};
-+	};
-+
-+	stmmac_axi_setup: stmmac-axi-config {
-+		snps,lpi_en;
-+		snps,wr_osr_lmt = <0xf>;
-+		snps,rd_osr_lmt = <0xf>;
-+		snps,blen = <16 8 4 0 0 0 0>;
- 	};
+diff --git a/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
+index 387de5034b4b..15017d800aef 100644
+--- a/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
++++ b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
+@@ -37,6 +37,20 @@ &extal_clk {
+ 	clock-frequency = <25000000>;
+ };
  
- 	tck_clk: tck {
++&gmac1 {
++	phy-handle = <&mdio1_phy>;
++	phy-mode = "rgmii-id";
++	status = "okay";
++};
++
++&mdio1 {
++	status = "okay";
++	mdio1_phy: ethernet-phy@0 {
++		compatible = "ethernet-phy-id0007.0772", "ethernet-phy-ieee802.3-c22";
++		reg = <0>;
++	};
++};
++
+ &sci1 {
+ 	status = "okay";
+ };
 
 -- 
 2.43.0
