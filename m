@@ -1,112 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030895;
-	b=yGZex6C85g9U+HJpK3kOGBS/nG3MIDIN4fkFDh4NUet7njJglAasyDZfZp8GR+aZi4eb
-	 c0R7B7PiZVr9jx5gwlq8P9vV+t4YR6Paoo2Ng8MsNcjiKvi3tC0+wq3+Z+2erx3F0NivM
-	 MHZqVhNh6lhTHPa6f5Qh2qBGHFsXNhGw/W4+8YBAJhIcnDquSwE1eAkfxBYmQFvxsOoh9
-	 Lh9EdeF+l4vpFSudaJ05Ph8akmwrSEYnNSPc+L51mcUVjRzbTQwlv6LSJtz36Ztd+ddnI
-	 hdcnJTkB2XvumHkdl9i5e0GKLIWkVWHomcd/Ai5XU4Im+0cw0dyvYVN7Ccs8D03hatg==
+	t=1798031098;
+	b=HEiz4Vr++sfI9gaAWa4yCO6q+ih6/qe2BOoc+N1Bp5X/FIE6AnQc7IsTCJZupleHFPB2
+	 TcPmbD60/8LZIoa4tBDZNU2XJdCIG5pPCko4OPyg9wPDZAPnlP2MDHSiNtXh+HrOb2cwr
+	 Ac8ir0tCNgGZj/vADcpZUdhhobTupIIeyn1M/UDTi9padC54jiwy/SOaX8DeDDZo9tId3
+	 wk/lsfS239xtGSeTwR7GJ/BBnPmnksvYze9S7ZzTQb4iwbMR0gsJteOXb84ZJ50J7KPgg
+	 vOtMZOjdJIq6COtpqsVyFiRIplWNVr9wU0mEdkxDbNd4yzUo94u9aV3NNFLOENRaPAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031098;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=KsDhx65yxg2yDTqYlvQ0kEM9g8I6xEw16crboBxS4P0=;
-	b=0WMvtEjVSnMhNKbl8L+lH/5eNzbhTxuR3Z5QuV49BaAcyzMboVBhP70qooRbAzDCBSy0
-	 X+PQlUZ4HAi5uKfz/TNC0GgoAkKxNgexm3l2jEQRXhmzZcA+69XMlA2KjkfDGghFNbuOH
-	 4uBSyPJMY6a33Jl2Oo0GkbfcinA4ksLCz1Woy1qL79Nx4j57pqlbZT7czQDVc/HJQ28PU
-	 vTS2Tywfz+7Dc+VlM0Vt3RI06IP9d/CqowhFmfrZFozdJ4YwDquxaibkf/YN288nthsKh
-	 kjdQjqDhiQZQc5XAIDSe/mcif3y6g7sR+X5iAPiQxijd6CrZ+Qdxl1qylDnGG2wBdSw==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=P5LRWViuPOcZQvSXuBlcXAbxDUQwQo0tZ8TeEXynlbg=;
+	b=k/fDEEAb9mPdbbuJkXRt2urApXbgN7N3Ipcxp3XR5MQr0OxrdfBExf8WRoNs1++nPxrH
+	 kqbLorR7f7N/GwAY8Ysdcrc9EnQcHxRiJXxiChhunnP9ffe3F3TY0l47mDlHdjfVbsQL+
+	 pixW739goOA2Fi94wPt1I55JnWEt5PB163a2IiQ7H05Ta7W/DVh+OKev9Mu18MuRT7h7M
+	 ULvxceFxwud9gQuVu4Yw3aM46UqcjGqNPCpFGUNBIRHh+OxWu2pehmfhyVEHRagD/zrC7
+	 z+1PBYwFV3wAoM3GfDxBmWiQTo+4u823wsE4WKDs5jDfJMAFpZ5+55q3IcQmqQZGDng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=YV5T54pE;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="G0oY/DVP";
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0E0D606A336
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 13:01:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0E0D606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D33606A31F
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 13:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6D33606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=YV5T54pE
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c521de65d01so272984466b.1
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 05:01:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G0oY/DVP
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so13232475e9.0
+        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 05:04:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798030893; x=1798635693; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KsDhx65yxg2yDTqYlvQ0kEM9g8I6xEw16crboBxS4P0=;
-        b=YV5T54pEPQCBDMOwYLNwbx8n5WQHCkRDiZY9/9XTEZFgXgZL0Ctlqe8QqFP1jJ4ciN
-         r23acGuYUjJ5qdusFrbN4pOVETgriivM7e3ETsPSmhItCRevGRBHknfvEk4AB7XX2EPf
-         yR+654BxBZTp1kFAvNCfmb+SQpiOAnylwYQqcfat5yvH00WR+w/99eHiY6qn+GbFeO7u
-         ovlD8rjfgV9WIA4K7+EmGuXE6rLyghkMPmgusNJ+DyHDYIUbu6UOjM3ZFmdRXnJHtCbG
-         is2WI6fuXUWIX8SNu7TmK4bPbQwGNi50rJrAGP/hOECeDXx/kWx4lYB6FT5Eo+1P8IzI
-         4K3w==
+        d=gmail.com; s=20260707; t=1798031096; x=1798635896; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=P5LRWViuPOcZQvSXuBlcXAbxDUQwQo0tZ8TeEXynlbg=;
+        b=G0oY/DVPbVHRGt/XjmAsi8Jqi/sX1qzSVpkyKeVA+GFaF+E3AjTwa8P/iVE1XNP9dL
+         DiyejcEatkE+qrOmW2TaY/XnSu7uJZtW/rlWzOE/8hpyMl2pg3YYxTpwFSKeXJluL/dg
+         zMi0z0FVEe316czlb67gdLIfoh3G3/IEez8taD/um7+7ZDpwmC/oY3BQFvF7uOBHDB7T
+         9MxXIPTMWrQLMlpdiwHVs/X6hEyCRFXGkec0ArzUa3jKqekyWg4/jLPVEyGIm7VDA/i/
+         HSLQV47oX3GzVmx3z/2891GEPH9SfeCbyBTUOv8cT4r8gMlrFyT+PwmjaqID5AGcfShC
+         Cxqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798030893; x=1798635693;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KsDhx65yxg2yDTqYlvQ0kEM9g8I6xEw16crboBxS4P0=;
-        b=lp5md7u/l+Lh1JibCiVW/XLiwBKUApCERHdG2olY7+LvgnGBEeC8JfS38e0QeZ3OHR
-         XlCJ1DaAqJOKQysyGyRR4gO1HMwPuSXx7mIDTcWZavIHYm2Z/O7A801t+9REN41gLEPU
-         1o5tHy9i038Y+ODaT1keVq4iGZRxzcEMPRz/pxFqfAjvoT1B/baEd3WIMhwSov/jwUhQ
-         txrkgWlIgjVhjLBWq1wT82s/FaP/ADiINlz9yFPlrK3hHFsudyfo6QIk0fCRkJE/Ln3a
-         /Uht3oVOwWp0C8LG5uQ7RsEAnecXVMwfMv5hyQjfhhee4U4t8Wtc2UzLWIaHrnIEsm5f
-         5qLg==
-X-Forwarded-Encrypted: i=1; AL+hErEZ+tCTwCAlm7XODnNdVpxlH3rLHeGZOHK+PSkvUzlN7VUHAMi/vLNsI2+6Nsef3MGzZeax5Cq498p+@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFXxgBvFwlt8BRVcyEB0F4QKybJaYliz2K+rM0zYDyIJlfvlHV
-	o5dwgEtOo3oxypz3Bc89M3YTlwbn95igtxj5ZJtZZaoowaW+W9tNk9f4Y/rSERI0JmGM4nQHO6y
-	SsDWzA5a2
-X-Gm-Gg: AZFdTZf57jhQIXc91uaYSAuBiMhQZLb79UCck/D5VeOiTZfgK55W9IYPWVTmiCCtSc/
-	en8A4TXk7GfFYtMKTZnJHNoYZKp/X0R1abAJAj1+SV80W361MpukfNM27UOfVIiepjYw+88W9tC
-	MDgzzkDPJ45Z+iXXRdpQMnEqhy7h0qViOknGMqEgNX01Te0fw1os+bbFrwmvBXAzNAWGQG8SmXo
-	zplmMTAkAUrQ9ukZkkx59Aasbv31rcoWN60aqqsGzKAv88q0Rve7FBQVNy8+GwqLMFwCd3BrnJw
-	xHlz8gXCNh4d1apUDkkQT0iTSEJrYB8vixfP3BERxOGKeOgJU+nDtRYBaX48gAhDrGZYo5BXSlc
-	nRfXgu8fzBhf143RL9b3uqMDi8zW8WMV8imZ484vP1glb2zJOcZnA3p2NTCFYVRSP8SPjes0lwm
-	jJSSkwUXv0H2rXWXawt/Zn2n08vuXqGZBL4Oe7WFh0E3SulPKQs18H7ul/i/pR+Nh08x8d2vE6t
-	TbWmEAaB8am/tMHd7PU4SYQhBL0/j4WXtl3f+EuOSjNN5jifaZSOvXfZGPEzGQ9OWzaQcBHsI/G
-	a7/nzcwyBbxd8WMYJ9JzsUVqnmO/wqdrGitFPTS4zlk/EXbWRnCl+mBEzxEuDUG6OXdE5psRwf+
-	+GK4v3DCZJg2J4c9FNTNiocMvK6PKfbJaVJ4zXpeWSm5ug9iB9qXIuvQufOGHCepskA0zK2Df3Z
-	pl/tIsWDwnsPArFnoUOCVYl2p17cTBOq/BLNa3zE5iiWkb0O7vrZf8FUSfWAooQQGdsfbU2n8gH
-	7qDpA3btAl7TnYGIlwsDRB7Vmaq0lx+hrNc16cWwrJ7lY6W3ecuU9oh6nRex1dm/MuC2EsJuc70
-	57t36hrPnERK1SDP9E3BcSMSVv1r8c1OyA==
-X-Received: by 2002:a17:907:8690:b0:c3f:84aa:af0d with SMTP id a640c23a62f3a-c59ea818b89mr402068966b.18.1798030893253;
-        Wed, 23 Dec 2026 05:01:33 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cc84csm325443666b.27.2026.12.23.05.01.32
+        d=1e100.net; s=20260707; t=1798031096; x=1798635896;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=P5LRWViuPOcZQvSXuBlcXAbxDUQwQo0tZ8TeEXynlbg=;
+        b=qa4VBFU7Tr0lCjqKgNZ8SE6RfGOvsGytb1qbNEcy4dnBSAiHodpwr8yhgrfU7toc4K
+         vTse7A4HnQ+cMemd6TO9QGw5dNbdQid4MjQn9/AQ1f4/9ipByIWvHB4eZBetoe4unAYn
+         GZlnSNuoHo7OToWwZHf+PYPnq4CpjpF/k9NdDbA2vmHCDRdUFQv9+FUmaIHXPEcs2BK5
+         wRXK3hBA/KTuYbq7uo2hv0B4jzblSQH8kbqVF2D1J7HyEEXwZ327M8+R3TROLHOfobz0
+         ytbD7jBJn4+JJksXUiYWTqoOxiE5//UuUrdhS0SKSX5RLawNoTYo4DyRdkwulpHfmyFb
+         ZMRA==
+X-Forwarded-Encrypted: i=1; AL+hErHVN/Ez8Oc3TBPR/0Dn2BhSFsL+EdyjQ4OJJZFUdQEFcjwM2+JmG48CRxddWgjFcMCG08xPdI10HRNZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhWUwab1W7XnPzcUaPLvVd788CP7zbXvQVDu93APr6cQroCk+T
+	VnXTDeXPbOoQhKLNFxY1WC5DxbEBPohpd675cRvQVr1pk4QEtPdNcQ3U
+X-Gm-Gg: AZFdTZesEPYgkTnh5ADci4C4UoTuTs5ckpoKokIEqZsDo+OsdSiIJlP2CxK8tB5U3OW
+	zxW0ojLx2GV6IPL5r4Xoa5DqUQCZ6MN4dev0O2zYbxqAMsSjNXhzucwW10n/vbJDciDEoTHuAWD
+	hmVIMZA00pdEDKAw0N+Bu30OwzYgWouh39xAAlCiQYh1mYp257/1KAG3u9SEFezSKrP9Ufe6IwW
+	D6gpW1o/t7Xbjp1yhynHdV0/PmbPbED4hy3LWMItl2yCFrVGVbygjnGNQ70GzNmYj7lHiXGMknX
+	A1ZNbI7UzcYodPM3H35kkdbTUNG4WiGGGriYRefqDLLgDooUUhtmdM4jRFB3HBg+nS4BVVOSnSG
+	jXwoGuNvgwY5wehE57ZgXqQx8uBUxiz/H8iiZaHZC2swFUXfJXg8Y1BkPqd+nsBrFBHntt5CNVK
+	t5D+MhtpIefXUB8grBmW4mCPHTLqd2ZmogMIvVOacdDu+kqa9qywEdasdf4KB3cixRwp5X3wRSb
+	s2674DAAS94Yu6+hVewWse5Jz5d/YfTAqh/E8ozX6yNCY3r6mTge2qhs4fZr206CMgxn6F608+7
+	BAvlvPd383b9TESCLkTpzP5TBKRqDTELTbKfKTrUGBcXSg5P1AinpXaWQIilG+c82z9qx9IY1Tf
+	4qzOIxEUXSo4=
+X-Received: by 2002:a05:600c:310f:b0:4bb:81b2:c801 with SMTP id 5b1f17b1804b1-4bdcf8b07cemr105697955e9.20.1798031096211;
+        Wed, 23 Dec 2026 05:04:56 -0800 (PST)
+Received: from [127.0.1.1] ([2a00:23c4:a702:d301:ef87:d8d0:a09f:89b5])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm13885302f8f.48.2026.12.23.05.04.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:01:32 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: varadarajan.narayanan@oss.qualcomm.com
-Cc: andersson@kernel.org,
-	konradybcio@kernel.org,
-	mathieu.poirier@linaro.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	manikanta.mylavarapu@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	vignesh.viswanathan@oss.qualcomm.com,
-	gokul.sriram.p@oss.qualcomm.com,
-	george.moussalem@outlook.com,
-	dmitry.baryshkov@oss.qualcomm.com
-Subject: Re: [PATCH v14 3/9] remoteproc: qcom: add hexagon based WCSS secure PIL driver
-Date: Wed, 23 Dec 2026 14:01:31 +0100
-Message-ID: <20261223130131.314891-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260803-rproc-v14-3-a1f87b0b0ad2@oss.qualcomm.com>
-References: <20260803-rproc-v14-0-a1f87b0b0ad2@oss.qualcomm.com> <20260803-rproc-v14-3-a1f87b0b0ad2@oss.qualcomm.com>
+        Wed, 23 Dec 2026 05:04:55 -0800 (PST)
+From: Biju Das <biju.das.au@gmail.com>
+Subject: [PATCH v2 0/4] Add Ethernet (GMAC1) support for RZ/T2N
+Date: Wed, 23 Dec 2026 13:04:21 +0000
+Message-Id: <20261223-eth_t2n-v2-0-be26813350cd@bp.renesas.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,49 +93,105 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIANXGK2sC/z3M0QrCIBTG8VcZ5zqHurGyq94jRpg75rlIh4oUw
+ 3fPRsS5+h8+fhskjIQJzt0GEQslCr6FPHRgnPYPZLS0BsnlJCRXDLO7ZenZqI9iWCbezkBbrxE
+ tvXbpOrd2lHKI7x0u4vv9GYL/jSIYZ8pahdoOI1eny33tI3pMOvUmPGGutX4APVbIk6MAAAA=
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>
+Cc: netdev@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ Biju Das <biju.das.jz@bp.renesas.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798031095; l=3126;
+ i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
+ bh=6ii5np9wZ/Ko0N3pRYm/iIjMOTxIs9d+ilH8hxEXSCw=;
+ b=jUP9EazGBXVkqmaY0LE111uVoWRFBmaDzBErlv4pqijkQZSFBZWk7os54mzQjQbLIU6dzduCz
+ oDsc0p1dOSnDrO/nZ41U/aAhijrZvr3GXt5ByUzpAKWeHHv2kl8z1ab
+X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
+ pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
 
-On Mon, Aug 03, 2026 at 04:16:09PM +0530, Varadarajan Narayanan wrote:
-> +	if (!segment->io_ptr)
-> +		segment->io_ptr = ioremap_wc(segment->da, segment->size);
-[ ... ]
-> +	if (offset + size <= segment->size) {
-> +		memcpy_fromio(dest, segment->io_ptr + offset, size);
-> +	} else {
-> +		iounmap(segment->io_ptr);
-> +		segment->io_ptr = NULL;
-> +	}
+Hi All,
 
-The remoteproc core never asks for more than the segment holds, so the
-else branch does not run and every dump leaks one mapping per segment.
-When ioremap_wc() fails, dest goes into the dump unwritten. Mapping
-each chunk on its own fixes both, and io_ptr can go away:
+This series adds Ethernet support for the Renesas RZ/T2N (R9A07G076) SoC
+and enables it on the RZ/T2N EVK.
 
-	void __iomem *ptr = ioremap_wc(segment->da + offset, size);
+The RZ/T2N integrates three GMAC instances based on the Synopsys
+DesignWare MAC (version 5.20), the same IP as found on the RZ/T2H
+(R9A09G077) SoC. Only GMAC1 is added for now, as it is the instance
+wired to the PHY on the RZ/T2N EVK. It relies on the MIIC converter
+(mode 0x0) and pin control settings configured by the bootloader.
 
-	if (!ptr) {
-		memset(dest, 0xff, size);
-		return;
-	}
-	memcpy_fromio(dest, ptr, size);
-	iounmap(ptr);
+This series is based on the RZ/T2N initial support series (SoC, clock,
+serial and EVK DTS patches) [1].
 
-> +	const struct wcss_data *desc = of_device_get_match_data(&pdev->dev);
+[1] https://lore.kernel.org/all/20261220-t2n_bringup-v3-0-0c49efc7d5f2@bp.renesas.com/
 
-This is NULL for a device bound through driver_override whose node has
-a firmware-name but none of the compatibles, and desc->ss_name then
-oopses. Returning -EINVAL for !desc avoids that.
+To: Stephen Boyd <sboyd@kernel.org>
+To: Brian Masney <bmasney+clk@redhat.com>
+To: Jerome Brunet <jbrunet+clk@baylibre.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Geert Uytterhoeven <geert+renesas@glider.be>
+To: Magnus Damm <magnus.damm@gmail.com>
+Cc: netdev@vger.kernel.org
+Cc: linux-clk@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 
-> +	ret = devm_rproc_add(&pdev->dev, rproc);
-[ ... ]
-> +	qcom_remove_ssr_subdev(rproc, &wcss->ssr_subdev);
-> +	qcom_remove_glink_subdev(rproc, &wcss->glink_subdev);
+Logs:
+root@rzt2n-dev:~# uname -a
+Linux rzt2n-dev 7.4.0-next-20261221-gbf474044fe84 #161 SMP PREEMPT_DYNAMIC Wed Dec 23 12:37:46 GMT 2026 aarch64 GNU/Linux
+root@rzt2n-dev:~# cat /proc/interrupts
+            CPU0       CPU1
 
-rproc_del() runs from devres, after wcss_sec_remove() took both
-subdevices off the list. Its shutdown then stops neither of them: the
-glink edge stays registered and the SSR notifiers are not called.
-rproc_add() here and rproc_del() as the first call in wcss_sec_remove()
-fix it, as in qcom_q6v5_pas.c.
+11: 37517      41004  GICv3      27 Level     arch_timer
+14: 0          0  GICv3     501 Level     80005400.serial:rx err
+15: 37          0  GICv3     502 Edge      80005400.serial:rx full
+16: 883          0  GICv3     503 Edge      80005400.serial:tx empty
+17: 191          0  GICv3     504 Level     80005400.serial:tx end
+18: 62654          0  GICv3     419 Level     eth0
+19: 0          0  GICv3     421 Level     eth0
+IPI0: 2058       3906  Rescheduling interrupts
+IPI1: 9788      16604  Function call interrupts
+IPI2: 0          0  CPU stop interrupts
+IPI3: 0          0  CPU stop NMIs
+IPI4: 0          0  Timer broadcast interrupts
+IPI5: 998        512  IRQ work interrupts
+IPI6: 0          0  CPU backtrace interrupts
+IPI7: 0          0  KGDB roundup interrupts
+Err: 0
+---
+Changes in v2:
+- Collected tag
+- Rebased on RZ/T2N bringup series.
+- Link to v1: https://lore.kernel.org/r/20261210-eth_t2n-v1-0-9ff9eaf34098@bp.renesas.com
 
-Julius
+---
+Biju Das (4):
+      dt-bindings: clock: renesas,r9a07g076: Add Ethernet clock IDs
+      clk: renesas: r9a07g076: Add GMAC1 core and module clocks
+      arm64: dts: renesas: r9a07g076: Add GMAC1 node
+      arm64: dts: renesas: rzt2n-evk: Enable GMAC1 Ethernet
+
+ arch/arm64/boot/dts/renesas/r9a07g076.dtsi         | 161 +++++++++++++++++++++
+ .../boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts    |  14 ++
+ drivers/clk/renesas/r9a07g076-cgc-clma.c           |   5 +-
+ .../dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h |   5 +
+ 4 files changed, 184 insertions(+), 1 deletion(-)
+---
+base-commit: 4469602c322bac8efeaf13c8ddf30fb807121076
+change-id: 20261209-eth_t2n-4a713d60606c
+
+Best regards,
+-- 
+Biju Das <biju.das.jz@bp.renesas.com>
+
