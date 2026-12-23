@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999531;
-	b=Btzc4X5wczxWrnj8kXZpDD+YFLMNlhJ56sY35vr3Cvo73DGndqUFWcqVqZIi2u/+xfDT
-	 f8hefS75IqFoKw111v+isgzhuM+FTYhCt1jqL6ys05g4vGlq8/SdB084+hbysCHDfWet9
-	 O2gHuEaZRmePFq9KbxHjjWn2eRKUFSVDHjpl5d8xelO6Eb5x+ZkLAmDFTI7dJSWtCSSV3
-	 X6n8M/hVmv7EN7hcFL7fap2BDKJvmcMioqf/bfE5TOnYcEX20+YAiVR2iAZu0fC0ll+o8
-	 oAqVuwdHzmKC1k94r+LZHPFPPEuGgwrD6dAUjbH8weyT3aBfa2KvUVJbWsa3dUB3mFw==
+	t=1797999718;
+	b=g4kGiitSRyrUPhnhQUXs5YuV5KhfeY9iYpFe4tJZoYgv0xK29Hqmfaiz+3IFUuDe6ruW
+	 WYJI/TeIUqQs7OhYuP79ksBHi0Wtq01NBjyp9Y2WgjP/IDuIfDphFeka5xFgkGO3uoLSA
+	 D4XGfy/6azR7X/kgQbjG+nrKwpBev7tKcylBLp1odL+MwitLKxd97+L+ECRXxmCx7vzCO
+	 DERZ5iPcu+ImcV2o1iB465O4jJsZHQY7PX43CmYulNRMIwBYVl+JCYOhifYtWizXhY5+Z
+	 7SNfXRX7Fo6PCFK2ily1Tl+ApDPMEJmorUcdwpGM+t8YjZ9wn8H+4UGzNp5v0cfeRZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999531;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NCQj4UfUlVqIsixZy4XvTAzOM9cQXUrgg3nX1v7EGjM=;
-	b=qX3Q8JVwSXDyOacKeD/LTbJtgSoB0ssVwJgaKvNJxudnuFxfR/DnKFmjU4JshgLChbCc
-	 Asla2UBdisvU/Dri4BSceWOsLxVumw9FUvLxaqm+Lq8ufgXVL/As32X3lvuWjzgQn9OD9
-	 cL//q6MIkeaXhwHsNQce18tNiuYvQj3L04GyQx3wA9Iu0G/nuuRIJeQjE3pWWfMJIR0GS
-	 sJf2QVIrtjxvnXgLfy9lhaUcPu0vFEVRJs2zCbr9OLCv1FeDFJk+2jngS1AMMI+DsuhtZ
-	 tiFNwK7GpzVLBEifXUZL68sV/rJsZ7BrNKMVzUKRwT2EYm62W7WKXBIVwd0qJ6okdIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999718;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=p3EohJo2TM12nP8987FxNyAZA5oTtKC10IuP5zpMo5E=;
+	b=ffQodf8z4zKGBTx7oifMAlqeFWdacWO8EddFOBv4p+X7Z+T//lR+j2dDUISlZwyth9oR
+	 +l+1wrClztqE/RI7EBo8rAfdppmecY8Gm/kmBmayMqxJ+6BkwtCefgn5iuNz7k6HO7H9o
+	 9eM7Cx99X+gfkLhLbm39uGcYri0O99EaGK1q3m1RfO+kfsUyALWq0KxZPTTsPEDOQRLRl
+	 FMS1dRVnG629rKyZe9Z0PFCT2uugqhruTEnWWhwHe67TOr9fN8OVZPM1vitxB+O39AFT3
+	 nyZkWOzJIS3ZtKr+7gl9s32DGrPWoBn3ojzlArJU2kTQ7Z/Sy+GP8a7+U8IYuLuXr/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=uWkNLPzK;
-	arc=none smtp.remote-ip=209.85.161.49
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvotLZu7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9500606A336
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 04:18:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9500606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D09606A31A;
+	Wed, 23 Dec 2026 04:21:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=uWkNLPzK
-Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-7309ee564feso1092564eaf.0
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 20:18:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797999529; x=1798604329; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NCQj4UfUlVqIsixZy4XvTAzOM9cQXUrgg3nX1v7EGjM=;
-        b=uWkNLPzKUC09qTuqljdinaTYwREZpXMAzb3GDEexAhC5Zga3aQbJcUIxz8IJPmV2Ln
-         Ovw82/jY87UHZHlK1IvfZQ+nppctWlcqm6KSJH8GQHsA9/eANmQpzK+2xXKCgO8TUJB/
-         rt7LO/5DFsl17EyElavgrfWXRMsb4WFmIJKiWPVtI7Hw/O6HUjQGSs4/DKF5LPNlkLjK
-         5IJKx26c5YPjnOVG2rPV0goCjyn7tLeRfSYBoYgip+EL/OEUaZpSYQG6iMZonIUX0JD0
-         7Ebvffx/7kJlaQnvN3oVyl733EaqTTXqbjA+CdN2qIkf74xIxu/D2dqwuGlLjdGCJfrN
-         45eQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797999529; x=1798604329;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NCQj4UfUlVqIsixZy4XvTAzOM9cQXUrgg3nX1v7EGjM=;
-        b=YpkvY+lGOJK+DzJ6ScyyuIQMSieCnxeBBuc5Sa2775/IJEdXU/4c/KmhWOVFVWUzRH
-         QYrbnrHxMqvddO/MoKV8sZWAcO54a0LG8IS3ue2LQsUiM8/lGPE/gdyEGJgJjj4OXQJy
-         W2TuZ4AdwsruklKMbYsYaWiFPgclIEvxZzNuOBMoNg1YTIsXL5v5D9JicO70jNpR1cJr
-         w6YJ7cIwE/PoeYwRlQApU4l4UjxX8AA2/AhU12zdoF/Hw5OHDLLVs9Zw9Dgz4jDt+Hrz
-         9YvgL/wNHXv4l97FeL6mdse23Aq7Di9j9ptZo6YdvoZTJ3f7hqOTAEZLOfAKSTnIHCbA
-         7Fvw==
-X-Forwarded-Encrypted: i=1; AL+hErHORWsHbBvUfbe+l8T2xH7sLKzMmR2XfdOFYUwN8AptFF2GMMoeHhuz8M0kI4LYtY098yfvmQZu4XWO@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRHSCojpxLl0fYfEuLw6mGiVhg0nM1G59qMJ+TpP9S/Wa7hxth
-	6tZJY60EutT1/zirnu95VopYyFYmGU8U9dOZvmKbWWFFkkQFELWxnXoWTLJSrANKNDU=
-X-Gm-Gg: AZFdTZeVyaD/qrD3kPKgxeIFwr3mYcCH7yafl9se7aFtBALb/eFaVBoW30BJrODxHR/
-	hb+Vis7tVjChzTwWxtx93rqG1AbX3tmStra2bGPvHDf+ACf86FZ1ylXCC2ybeNQufD7Wh+5nAnY
-	qx3yzxqfdnmoB/A+o6OcSDTS80kREhJTHj/dzt81eq8NIN6fGw0+6qwXTrUYT1gjXFh6gf6izdB
-	FAZBlrF6yZ7hCiVeFSYIKsPYu6jorhdTpO1EFJEqbz/LV3dDCk7EClC5DodrygWCC8zJMx6MhN5
-	qpM6/mq6XMHhpStBO85K3exOCNROQqgDVhkq6EDxkOXxMAwNI/KPaIt9ZgFYeBY3fGSjQG4hIWP
-	5u0z/7ghncG0AUltS3NoeD4tuSzb27BPNa+E7zZILdhIC3k4NFwiZ1qqdWyOwyvqpp2Sb7dgMIZ
-	GuKp2XgW1ra9nCTWcR2lIRUnlxWG0V0nsSQaOS6pgFSnvfjyj/tfGoh9eIvy86Cj6fyxRDRHJvN
-	H3AeSKkC25NVj6pK0/QeDMb/abEie5oz+UuA0wOqyWThhg4c/z34AUf8PXgkKecnsDxSfUwDI1j
-	5CBfoJSsy7TaliGGcqbwlQ1yAvLIhAyV2XkFlvUtjTZ5SL6Z48w6aA0xRFU857qobdLTEdWEc04
-	=
-X-Received: by 2002:a05:6820:f011:b0:727:5cf6:5fe0 with SMTP id 006d021491bc7-7396c4dff39mr3918796eaf.37.1797999529600;
-        Tue, 22 Dec 2026 20:18:49 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5142ce364c3sm8838771fac.14.2026.12.22.20.18.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 20:18:49 -0800 (PST)
-Message-ID: <082146de-421b-4a90-865d-f7f33e9b311f@riscstar.com>
-Date: Tue, 22 Dec 2026 22:18:47 -0600
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvotLZu7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ABF71F000D9;
+	Wed, 23 Dec 2026 04:21:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797999718;
+	bh=p3EohJo2TM12nP8987FxNyAZA5oTtKC10IuP5zpMo5E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TvotLZu7iljAgGGzr/WGnXyZdX7uKliqSdRILgckmVRGis75xccOeOzEJooQz6u7Z
+	 XUJqF9uzlvoZ8bwzm+JwIQiTYIS1OfZbmZEJ672FFqX3FoweC02qmhUAWTCQree76F
+	 2mRndO5zAvUSk+6giGtVoRzOQ2oWiGNA+VbWDBYdsJCdQbA4Qyo8iA26r4k5pIxDUD
+	 xr3XsB0m62iPcDTxVGzo3Dgkd36DG0giEN+Zpk5RzN9ydIhWoWetGXpv4k0uTgC+b4
+	 7Z32NaoHEbv/+/HDMwsKIOXzjKxdKNpUD+iDIL2VgbJmSNrj70D0gPLZCyfZYOQ45F
+	 VommatD2+OSmQ==
+Message-ID: <sashiko-outbox-285476@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 3/6] pwm: rockchip: Add support for PWMv4
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Damon Ding" <damon.ding@rock-chips.com>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261223035832.3903082-4-damon.ding@rock-chips.com>
+References: <20261223035832.3903082-1-damon.ding@rock-chips.com>
+ <20261223035832.3903082-4-damon.ding@rock-chips.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,231 +60,169 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 2/2] net: phy: qcom: qca808x: Add regulator
- management
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, hkallweit1@gmail.com, linux@armlinux.org.uk,
- daniel@riscstar.com, ansuelsmth@gmail.com, donggeunyoo.kernel@gmail.com,
- mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
- devicetree@vger.kernel.org, netdev@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- maxime.chevallier@bootlin.com
-References: <20261217001248.2558159-3-elder@riscstar.com>
- <179755494298.3147.9098095213155782489@kernel.org>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <179755494298.3147.9098095213155782489@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 04:21:57 +0000
 
-On 12/17/26 6:49 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] pwm: rockchip: unchecked regmap_write() calls in
+  rockchip_pwm_v4_write_wf()
+- [Medium] pwm: rockchip: PWMv4 ignores CLK_CTRL dividers and
+  GLOBAL_CTRL_EN
+--
 
-These reports duplicate reports from another message sent
-by sashiko-bot@kernel.org.  I explained in my response to
-that message how I would handle each (but I repeat briefly
-below).
+commit d1cb1cd3041677439fad51e4cfa239115ba32c14
+Author: Damon Ding <damon.ding@rock-chips.com>
 
-  
-https://lore.kernel.org/all/b10cd4f5-f9a3-4c71-b59d-4285d0003252@riscstar.com/
+pwm: rockchip: Add support for PWMv4
 
+This commit adds Rockchip PWMv4 support to the existing pwm-rockchip
+driver using the PWM core waveform API and the parent MFD's shared regmap
+and core clock.
 
-> Critical: 0 · High: 0 · Medium: 2 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] In drivers/net/phy/qcom/qca808x.c, qca808x_power_on() turns on
->    the avdd18/vdd/vdd18/vdd125 supplies.
-> - [Medium] The QCA8081 rails come up only after phylib has released the
->    PHY reset, and no reset pulse is ever issued once power is valid.
-> - [Low] net: phy: qca808x: unconditional fsleep() in qca808x_power_on()
->    if !REGULATOR
-> 
-> --
-> 
-> net: phy: qcom: qca808x: Add regulator management
-> 
-> This patch makes qca808x_probe() turn on the optional avdd18, vdd, vdd18
-> and vdd125 supplies for QCA8081, using devm_regulator_get_enable_optional().
-> The regulators stay on for as long as the device is bound. If any supply
-> was found, the driver waits for the reset-assert-us delay before
-> returning.
-> 
->> diff --git a/drivers/net/phy/qcom/qca808x.c b/drivers/net/phy/qcom/qca808x.c
->> index 59084c03e7a95..ec05b77b99542 100644
->> --- a/drivers/net/phy/qcom/qca808x.c
->> +++ b/drivers/net/phy/qcom/qca808x.c
-> 
-> [ ... ]
-> 
->> @@ -181,15 +182,43 @@ static void qca808x_fill_possible_interfaces(struct phy_device *phydev)
->>   		__set_bit(PHY_INTERFACE_MODE_2500BASEX, possible);
->>   }
->>   
->> +static int qca808x_power_on(struct phy_device *phydev)
->> +{
->> +	static const char * const regulator_names[] = {
->> +		"avdd18", "vdd", "vdd18", "vdd125"
->> +	};
->> +	struct device *dev = &phydev->mdio.dev;
->> +	u32 count = 0;
->> +	int ret;
->> +
->> +	for (u32 i = 0; i < ARRAY_SIZE(regulator_names); i++) {
->> +		ret = devm_regulator_get_enable_optional(dev, regulator_names[i]);
->> +		if (!ret)
->> +			count++;
->> +		else if (ret != -ENODEV)
->> +			return ret;
->> +	}
-> 
-> [Severity: Low]
-> Does count still tell us anything when CONFIG_REGULATOR is disabled?
+> diff --git a/drivers/pwm/pwm-rockchip.c b/drivers/pwm/pwm-rockchip.c
+> index 050ca8aad0cad..e9a0ed232893f 100644
+> --- a/drivers/pwm/pwm-rockchip.c
+> +++ b/drivers/pwm/pwm-rockchip.c
 
-It does not.  Adding this avoids the loop entirely:
+[ ... ]
 
-         if (!IS_ENABLED(CONFIG_REGULATOR))
-                 return 0;
+> @@ -236,6 +250,276 @@ static const struct pwm_ops rockchip_pwm_ops =3D {
 
-> QCA808X_PHY only selects QCOM_NET_PHYLIB and does not depend on
-> REGULATOR, so this file can be built with CONFIG_REGULATOR=n. In that
-> configuration the inline stub of devm_regulator_get_enable_optional()
-> in include/linux/regulator/consumer.h always returns 0. It never
-> returns -ENODEV.
-> 
-> Every pass through the loop then increments count. count ends up as 4
-> and the if (count) guard is always true. A kernel built that way calls
-> fsleep(phydev->mdio.reset_assert_delay) on every probe, even though no
-> supply was enabled. On a board that sets reset-assert-us for its reset
-> line, each bind of the PHY waits that long for no reason.
-> 
-> The impact is only a delay at probe time. Still, the count logic relies
-> on a return value that the stub does not provide. The other optional
-> stubs, such as devm_regulator_get_optional(), return ERR_PTR(-ENODEV).
-> 
-> Should qca808x_power_on() return early when
-> !IS_ENABLED(CONFIG_REGULATOR), or is there a better way to tell that a
-> supply was really found and enabled?
+[ ... ]
 
-No, I will do exactly this.
+> +static int rockchip_pwm_v4_is_enabled(struct rockchip_pwm_chip *pc, bool=
+ *enabled)
+> +{
+> +	struct rockchip_pwm_v4 *v4 =3D pc->v4;
+> +	u32 val;
+> +	u32 ctrl;
+> +	int ret;
+> +
+> +	ret =3D regmap_read(v4->map, PWMV4_REG_ENABLE, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_read(v4->map, PWMV4_REG_CTRL, &ctrl);
+> +	if (ret)
+> +		return ret;
+> +
+> +	*enabled =3D (val & PWMV4_EN_BOTH_MASK) =3D=3D PWMV4_EN_BOTH_MASK &&
+> +		   (ctrl & PWMV4_CTRL_COM_MASK) =3D=3D PWMV4_CTRL_CONT_CONF;
+> +
+> +	return 0;
+> +}
+> +
+> +static int rockchip_pwm_v4_read_wf(struct pwm_chip *chip, struct pwm_dev=
+ice *pwm,
+> +				   void *_wfhw)
+> +{
 
-> 
-> [Severity: Medium]
-> Does this power the chip up with its reset line already released?
-> 
-> By the time qca808x_probe() runs, phylib has already deasserted reset,
-> and these regulators are still off at that point:
-> 
-> mdio_device_register_reset()
->      gpiod_get_optional(&mdiodev->dev, "reset", GPIOD_OUT_LOW)
-> phy_device_register()
->      phy_device_reset(phydev, 0)
-> phy_probe()
->      phy_device_reset(phydev, 0)
->      phydev->drv->probe()
->          qca808x_probe()
->              qca808x_power_on()   <-- supplies enabled here
-> 
-> Later deassert calls, such as the one in phy_init_hw(), do not toggle the
-> line, because mdio_device_reset() returns early:
-> 
-> drivers/net/phy/mdio_device.c:mdio_device_reset() {
->      ...
-> 	if (mdiodev->reset_state == value)
-> 		return;
->      ...
-> }
-> 
-> On boards with a reset GPIO, the PHY therefore never gets a reset pulse
-> after its supplies are stable. The reset-deassert-us delay is used up
-> before the chip has power.
+[ ... ]
 
-Two things:  We are going to delay for a fixed 23 msec period
-(not the reset-deassert-us delay).  But second, we will re-assert
-reset before enbling regulators, then deassert it again after
-waiting for the delay (if necessary).
+> +	if (enabled) {
+> +		if (wfhw->duty > wfhw->period)
+> +			wfhw->duty =3D wfhw->period;
+> +		if (!wfhw->duty)
+> +			wfhw->offset =3D 0;
+> +		else if (wfhw->offset > wfhw->period - wfhw->duty)
+> +			wfhw->offset =3D wfhw->period - wfhw->duty;
+> +
+> +		wfhw->rate =3D clk_get_rate(v4->core);
+> +	} else {
+> +		wfhw->rate =3D 0;
+> +	}
+> +
+> +	return 0;
+> +}
 
-Note that the reset pulse could be avoided if we looked up the
-resets separate from enabling them, but the logic gets overly
-complicated in that case.
+[Severity: Medium]
+Can this miscompute PWMv4 timing or miss local updates if
+PWMV4_REG_CLK_CTRL dividers or PWMV4_GLOBAL_CTRL_EN are left set?
 
-> 
-> The reset pin is also held at its deasserted level while the chip has no
-> power. The same sequence happens again on every unbind and rebind:
-> phy_remove() asserts reset, devres turns the rails off, and the next
-> phy_probe() deasserts reset before the rails come back.
-> 
-> Could reset be asserted with phy_device_reset(phydev, 1) before the
-> regulators are enabled, and released with phy_device_reset(phydev, 0) once
-> they have settled? at803x.c in the same directory already calls
-> phy_device_reset() from driver code.
-> 
->> +
->> +	if (count)
->> +		fsleep(phydev->mdio.reset_assert_delay);
-> 
-> [Severity: Medium]
-> Is reset_assert_delay the right value to wait on here?
+rockchip_pwm_v4_set_clk_src() writes only PWMV4_CLK_SRC via WM16, and no
+hardware reset is asserted.  If firmware leaves PWMV4_CLK_PRESCALE_F,
+PWMV4_CLK_SCALE_F, PWMV4_CLK_GLOBAL, or PWMV4_GLOBAL_CTRL_EN set while
+rockchip_pwm_probe_v4() adopts an enabled channel, those bits persist.
 
-No, we will wait a fixed 23 msec delay instead.
+Because the waveform callbacks assume an undivided local v4->core clock
+and never inspect or clear those fields, reported and programmed timing
+uses the wrong rate, local updates can be ignored under global control,
+and the disable settle delay underestimates the active period.
 
-> 
-> That field comes from the reset-assert-us property. ethernet-phy.yaml
-> describes it only as:
-> 
->    Delay after the reset was asserted in microseconds. If this
->    property is missing the delay will be skipped.
-> 
-> Its existing user, mdio_device_reset(), uses it only for that:
-> 
-> 	d = value ? mdiodev->reset_assert_delay : mdiodev->reset_deassert_delay;
-> 
-> This gives the property a second meaning, the power-up settle time. That
-> meaning isn't mentioned in the commit message, in the qca,qca808x.yaml
-> binding or in a code comment.
-> 
-> A board with supplies but no reset line, like the binding example
-> (vdd18-supply without reset-assert-us), ends up with fsleep(0). A board
-> that sets reset-assert-us for its reset pulse width gets that pulse width
-> as its power-up delay.
-> 
-> As soon as qca808x_probe() returns, phy_probe() starts MDIO accesses:
-> first phy_disable_interrupts(), then qca808x_get_features(). The latter
-> calls qca808x_is_1g_only(), which treats any read error as 1G-only:
-> 
-> drivers/net/phy/qcom/qca808x.c:qca808x_is_1g_only() {
->      ...
-> 	ret = phy_read_mmd(phydev, MDIO_MMD_AN, QCA808X_PHY_MMD7_CHIP_TYPE);
-> 	if (ret < 0)
-> 		return true;
->      ...
-> }
-> 
-> Could this drop 2500baseT_Full on a PHY that has not finished powering up
-> yet?
-> 
-> Would a dedicated, documented power-up delay, or a fixed value taken from
-> the datasheet, work better here, before device trees start relying on
-> this meaning of reset-assert-us?
+> +static int rockchip_pwm_v4_write_wf(struct pwm_chip *chip, struct pwm_de=
+vice *pwm,
+> +				    const void *_wfhw)
+> +{
 
-We will have a dedicated, documented power-up delay.  It will
-be defined with a comment that explains that it is derived
-from the PHY's datasheet.
+[ ... ]
 
-					-Alex
+> +	if (wfhw->rate && !pc->rate_exclusive) {
+> +		ret =3D clk_rate_exclusive_get(v4->core);
+> +		if (ret)
+> +			return ret;
+> +
+> +		if (clk_get_rate(v4->core) !=3D wfhw->rate) {
+> +			clk_rate_exclusive_put(v4->core);
+> +			return -EAGAIN;
+> +		}
+> +
+> +		ret =3D clk_enable(v4->core);
+> +		if (ret) {
+> +			clk_rate_exclusive_put(v4->core);
+> +			return ret;
+> +		}
+> +
+> +		pc->rate_exclusive =3D true;
+> +	}
+> +
+> +	if (wfhw->rate)
+> +		enable =3D FIELD_PREP_WM16(PWMV4_EN_BOTH_MASK, PWMV4_EN_BOTH_MASK);
+> +	else
+> +		enable =3D FIELD_PREP_WM16(PWMV4_EN_BOTH_MASK, 0);
+> +
+> +	if (wfhw->rate) {
+> +		regmap_write(v4->map, PWMV4_REG_PERIOD, wfhw->period);
+> +		regmap_write(v4->map, PWMV4_REG_DUTY, wfhw->duty);
+> +		regmap_write(v4->map, PWMV4_REG_OFFSET, wfhw->offset);
+> +	}
+> +	regmap_write(v4->map, PWMV4_REG_CTRL, PWMV4_CTRL_CONT_FLAGS);
+> +	regmap_write(v4->map, PWMV4_REG_ENABLE, PWMV4_CTRL_UPDATE_EN);
+> +	regmap_write(v4->map, PWMV4_REG_ENABLE, enable);
+> +
+> +	if (!wfhw->rate && was_enabled) {
+> +		/*
+> +		 * In continuous mode, disabling only takes effect at the end
+> +		 * of the current period. Wait for it before gating the clock,
+> +		 * so the output settles at the configured inactive polarity.
+> +		 * Cap the wait so a very low frequency cannot stall the PWM
+> +		 * subsystem for minutes.
+> +		 */
+> +		delay_us =3D min(delay_us, 100000ULL);
+> +		if (delay_us)
+> +			fsleep(delay_us);
+> +	}
+> +
+> +	if (!wfhw->rate && pc->rate_exclusive) {
+> +		clk_rate_exclusive_put(v4->core);
+> +		clk_disable(v4->core);
+> +		pc->rate_exclusive =3D false;
+> +	}
+> +
+> +	return 0;
+> +}
 
->> +
->> +	return 0;
->> +}
-> 
-> [ ... ]
-> 
+[Severity: Medium]
+Should these six regmap_write() calls check their return values?
 
+rockchip_pwm_v4_probe() initializes v4->map with
+devm_regmap_init_mmio_clk(), so regmap_mmio_write() enables pclk on each
+write and can return a negative error without updating the register.
+
+If a write fails when enabling, v4->core stays enabled and rate-locked
+with pc->rate_exclusive set while the PWM core records the new state
+anyway.  If a write fails when disabling, v4->core is disabled and
+unlocked and the function returns 0 while the hardware stays active.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223035832.3903=
+082-1-damon.ding@rock-chips.com?part=3D3
