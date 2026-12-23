@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985770;
-	b=ipb6xO7zp4l4CU4YqgfE2lyTpbFDZRU94y8QgB8vjr5PcfRL8JeVDam7Tw3N6P455/+p
-	 y5kkh3tRUJTB7+trqiRhvgwhDg9HKwO7pcWRsPO5koWDiF+Z2sCpuMRebXmRrjKdA01UJ
-	 r2a1m8ODHz8NUUf9l4OhNiYIvXDFKF8CkjXzdvob/78kX8Mqx6tCXMrKRjqwKp1QdViOu
-	 zbkGvmor1QW14pySYeF5JwPU4pJzdhyWwwKlAna9zknN6h3+OT3Gg+97boXLEIlt+K3BQ
-	 MgHpJ5FjGFLZgWKE7sUL1Ql2DO5kPr3NDAFJ49kppSmpcI4Yoj3Xaj9x6/JaWwXGlXA==
+	t=1797985852;
+	b=TRFgD0NioHryTBHPoaBCdd2uS3GbN7Z/IOsFK6DAsduTZ6n06MOHwlJFZ03IWiDYssUQ
+	 qcNyEyB/JU5UP6NA0ecFr88kjKhwog6i1m9Rj+uBNJuqmhTkRCwL5/5dXEwK36Bel57jS
+	 bKcxql7Nm7byUQInv7eHqPLrBCVUchh4JtBDnh/GkUB/KZ+8h1WGVb8PlskcQSSlbdocd
+	 a5K184rPKdqtThadMUO+dY8KRiZ4riUQbBW3iARDiWnFs/TGEz3Qbf6YosS9HY1bnh9dT
+	 eg9YVtNx/C5BIyzB9PG7Nl4Bcx3IqDLF/EGyAMw2L9jhKHGbAGxg0pqD5njNf6seRXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985852;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=OA2PDb/GiwXABHw5cdDpb2Zc/e+D8TZJLrSXjjDRv6o=;
-	b=2hVa9856/0sNNzHUfSq+mycMATWaCmSW47pcCk0Nf4zWslSozMRAY7gxkzR6nYqk8ieJ
-	 XTkESekhXxwjdiecmNAMpIesE+S9Qu22i2QZuvb37hFUwL1cvS/AfeYMfb6e4PBRa8saX
-	 fA0BFOrSSXfgMe5+0TaTBBttR5zyX8CGBXtP38TtQop3QH9Ur91o9MzduBz+btcAAOVzK
-	 KhCLRXWdchTpeOZuvJCcO+WLz7e/Z960Pq1ugLgiCx/G3rdQrwOGfj4KQTNUuHHuepPro
-	 fuT72iyPxbUMezPCXA9uzA7snm4pdUJDufWTOI07nKCFQJ1h7JSYPgLKyM6SBWEau/w==
+	bh=eoPkTjzn/zHCGI5t/OJLH96yq/xlL5NV0mrW07HdLXA=;
+	b=L6RI1hQYapNLpCPqT37ef/+zWcu9K1RcAjPZAAAL2c2HEc3CxPyFeMT6KgRJkNdLmZ2M
+	 LmU7DtI/8XBHDlw0i00/Qi3Uasnwkavb6fE/obhtSepg6ZmzzQU5lgmO2qSP6m+blLmZW
+	 Uo3NpB6VXgUn6hYM0mZlyMKGaAwDA9poTPHaKHVvRsJdyumrdT4rQ21c8ftllw+8TEbSw
+	 pog4Fs2wbBixxWRkAU73r204lvZVCmidq+oamRDqbMao+q47pZY9gunUW+C9yzlBGjkGj
+	 gwbTzUGzGVl72rrVr/GikbUULuLXtzT9fCmBStxHO+0nq66KZh44r4tP3qSLw/51w9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bro+Pkc/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVoH086u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A51606A31A;
-	Wed, 23 Dec 2026 00:29:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18183606A333;
+	Wed, 23 Dec 2026 00:30:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bro+Pkc/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5065C1F000D9;
-	Wed, 23 Dec 2026 00:29:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVoH086u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 750831F000D9;
+	Wed, 23 Dec 2026 00:30:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797985769;
-	bh=OA2PDb/GiwXABHw5cdDpb2Zc/e+D8TZJLrSXjjDRv6o=;
+	s=k20260515; t=1797985851;
+	bh=eoPkTjzn/zHCGI5t/OJLH96yq/xlL5NV0mrW07HdLXA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bro+Pkc/C75T3MzowH3RW5jV32ThzjmMnCfaWSXcGsONkI/6SkD6fDRtGRe9WvfYe
-	 u4puAx4TkXiA1HNC28mbm+Q+kaDFQ90LV4Unj+uu8RERATwq2k8joYXJLtgrTwr6m1
-	 jmZ3hdJpzGmA3mcSyvJaUBdjbbVPhT2dI0way8NS+/Kxg69iDWXyvIgT/jAjvDrikm
-	 wq8YCShuYsw4y5h54YI5bJT0YiQnPjtIrsiCjE5nvNHBxcpoKc4c65cPSTs2LNdoCk
-	 jnoYZ6/9f5WRKvuJ9FgRCF98DHLw3WpoKYMLYffLdwjSmDppPzYJKWxlc3IoBdICVG
-	 iwG+SRhL++/AA==
-Message-ID: <sashiko-outbox-285184@kernel.org>
+	b=iVoH086uGBHlCFzfHjNhbGvnDCjPsuEdd7hayX3BXBGwNFy6l+/o6mRL+5ZXOe62R
+	 1Y6bAD9azN/qPpTz9eqKYsyeoYaG/BS3aCvOiopwxM+pnhf47Gf2IKdd/biUuZnpEn
+	 ks/XtTU+MJ+TqlIZkkKAms4lFCnjT6LeUnrpYd190IaxSWzuF2sLDU1ODW5H5YZYW3
+	 bBiujZBHjmSi6GtYNu5PeDs3iXxtk1QkuHpo3iTmHXqkBDEn+/pleYTzOQU0qM8DzC
+	 xkDA0ezz0QDvLUkYrQdMIhu5R2wMpdXj7Zyqr2MflEf0RAvGotrDQhgMMABotndbX5
+	 3grBcDhv+rFMg==
+Message-ID: <sashiko-outbox-285188@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 03/19] iommu/qcom: do the secure init before enabling
- any context bank
+Subject: Re: [PATCH 01/14] cpufreq: qcom-cpufreq-hw: clear hw pressure when
+ throttling ends
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261223-msm8974-iommu-upstream-v3-3-4a3c5e71e61f@oss.qualcomm.com>
-References: <20261223-msm8974-iommu-upstream-v3-0-4a3c5e71e61f@oss.qualcomm.com>
- <20261223-msm8974-iommu-upstream-v3-3-4a3c5e71e61f@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261223-qcom-cpufreq-hw-fixes-v1-1-5ac11efbcc23@oss.qualcomm.com>
+References: <20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@oss.qualcomm.com>
+ <20261223-qcom-cpufreq-hw-fixes-v1-1-5ac11efbcc23@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,58 +61,77 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 00:29:28 +0000
+Date: Wed, 23 Dec 2026 00:30:51 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] iommu/qcom: dead free_io_pgtable_ops() call in
-  qcom_iommu_init_domain()
+- [Medium] cpufreq: qcom-cpufreq-hw: zeroed HW pressure when first
+  cluster CPU is offline
 --
 
-commit 71af814bd36bf547cbf3a684764395a2cbfbb5cd
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+commit 37dd3872310c0a4fa2af79001acca91013d0a5f3
+Author: Vivek Aknurwar <vivek.aknurwar@oss.qualcomm.com>
 
-iommu/qcom: do the secure init before enabling any context bank
+cpufreq: qcom-cpufreq-hw: clear hw pressure when throttling ends
 
-This commit moves the qcom_scm_restore_sec_cfg() loop in
-qcom_iommu_init_domain() ahead of page table allocation and context bank
-programming so a secure init failure does not leave earlier context banks
-enabled.
+This commit moves the arch_update_hw_pressure() call in
+qcom_lmh_dcvs_notify() after the end-of-throttling check and resets
+throttled_freq to policy->cpuinfo.max_freq when polling stops.
 
-> diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/=
-arm-smmu/qcom_iommu.c
-> index 7ecbf659c6260..8e2fb0fd22ffa 100644
-> --- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-> +++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-
-[ ... ]
-
-> @@ -254,15 +268,6 @@ static int qcom_iommu_init_domain(struct iommu_domai=
-n *domain,
->  	for (i =3D 0; i < fwspec->num_ids; i++) {
->  		struct qcom_iommu_ctx *ctx =3D to_ctx(qcom_domain, fwspec->ids[i]);
+> diff --git a/drivers/cpufreq/qcom-cpufreq-hw.c b/drivers/cpufreq/qcom-cpu=
+freq-hw.c
+> index 2f731ec31774d..8c9e5017278de 100644
+> --- a/drivers/cpufreq/qcom-cpufreq-hw.c
+> +++ b/drivers/cpufreq/qcom-cpufreq-hw.c
+> @@ -353,9 +353,6 @@ static void qcom_lmh_dcvs_notify(struct qcom_cpufreq_=
+data *data)
 > =20
-> -		if (!ctx->secure_init) {
-> -			ret =3D qcom_scm_restore_sec_cfg(qcom_iommu->sec_id, ctx->asid);
-> -			if (ret) {
-> -				dev_err(qcom_iommu->dev, "secure init failed: %d\n", ret);
-> -				goto out_clear_iommu;
-> -			}
-> -			ctx->secure_init =3D true;
-> -		}
+>  	throttled_freq =3D freq_hz / HZ_PER_KHZ;
+> =20
+> -	/* Update HW pressure (the boost frequencies are accepted) */
+> -	arch_update_hw_pressure(policy->related_cpus, throttled_freq);
+> -
+>  	/*
+>  	 * In the unlikely case policy is unregistered do not enable
+>  	 * polling or h/w interrupt
+> @@ -368,11 +365,16 @@ static void qcom_lmh_dcvs_notify(struct qcom_cpufre=
+q_data *data)
+>  	 * If h/w throttled frequency is higher than what cpufreq has requested
+>  	 * for, then stop polling and switch back to interrupt mechanism.
+>  	 */
+> -	if (throttled_freq >=3D qcom_cpufreq_get_freq(cpufreq_cpu_get_raw(cpu)))
+> +	if (throttled_freq >=3D qcom_cpufreq_get_freq(cpufreq_cpu_get_raw(cpu))=
+) {
+> +		throttled_freq =3D policy->cpuinfo.max_freq;
+>  		enable_irq(data->throttle_irq);
+> -	else
+> +	} else {
+>  		mod_delayed_work(system_highpri_wq, &data->throttle_work,
+>  				 msecs_to_jiffies(10));
+> +	}
+> +
+> +	/* Update HW pressure (the boost frequencies are accepted) */
+> +	arch_update_hw_pressure(policy->related_cpus, throttled_freq);
 
-[Severity: Low]
-Can out_clear_iommu and its free_io_pgtable_ops() call be removed now?
+[Severity: Medium]
+Can this clear hardware pressure during active throttling when the first
+CPU in the cluster is offline?
 
-With the qcom_scm_restore_sec_cfg() loop moved earlier, the only remaining
-jump to out_clear_iommu is when alloc_io_pgtable_ops() returns NULL, so
-free_io_pgtable_ops(pgtbl_ops) is now dead code.  That error path also
-leaves qcom_domain->fwspec set while clearing qcom_domain->iommu.
+qcom_lmh_dcvs_notify() picks cpu =3D cpumask_first(policy->related_cpus).
+When that CPU is offlined while sibling CPUs remain online,
+__cpufreq_offline() clears it from policy->cpus without taking the policy
+offline, so LMh throttling stays active.
 
-Moving the qcom_domain->iommu and qcom_domain->fwspec assignments after
-alloc_io_pgtable_ops() succeeds would let the failure path jump directly to
-out_unlock.
+cpufreq_cpu_get_raw(cpu) then returns NULL and qcom_cpufreq_get_freq(NULL)
+returns 0, making throttled_freq >=3D 0 always true.  That overwrites
+throttled_freq with policy->cpuinfo.max_freq, reporting zero pressure to
+the scheduler and re-enabling throttle_irq instead of polling.
+
+Previously arch_update_hw_pressure() ran before this branch, so the
+throttled frequency was still reported.  Passing policy directly to
+qcom_cpufreq_get_freq(policy) avoids the broken lookup, since data->policy
+is already guarded by data->cancel_throttle under data->throttle_lock.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-msm8974-io=
-mmu-upstream-v3-0-4a3c5e71e61f@oss.qualcomm.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-qcom-cpufr=
+eq-hw-fixes-v1-0-5ac11efbcc23@oss.qualcomm.com?part=3D1
