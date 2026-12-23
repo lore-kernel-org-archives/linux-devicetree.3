@@ -1,98 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798011431;
-	b=o6F1RU+CQePYKJIiXnlugUATS2TsbsuNX8+bTqMrPt/HOw21BtPBkb2JFPyVl/KlOeYc
-	 6t02G5rPaUrs640/e8Es94S8xXMfy0i04IYjk397YF9rrorXFaBNeG4EyDsmqt0KePs/p
-	 wn9XE2xkaYwFI2uK1FoeoR7TgNsTLT/PEaPSOcYgAJefzWPTXDM3m+nP8DpFeqBgfrNSV
-	 UAPQ28qEpS1UzCbfrOSLdIrz41mQvMWAdFFH0JVnYdK1EmnMq1k+mgU+y0MZTXgAdc6uL
-	 w543RWMZpTUCYZlwmSL3CHSd66Iu8TQSVIkpqiTEfrqV3j5hLqnnReJamBUDupT7tgQ==
+	t=1798012347;
+	b=Qc7kAftLASWTi4VDD+49UJobCp4PymzCnSAlKCISknpKc7qK34046tvmlZK7IGCO12EZ
+	 ckjRvT5VhGDtAQlZU+LpHpF7jzbN0yGeKCKuX3hN5iPVBC57vgtNmBom8m/SRh3VuNXsn
+	 scQ7gx6aIrcyGVTw0kAuXcziVz3qcm6cLmjIx2Bi2Z94x/jjrMfYQ9JQ1dQaTu0+BH/G4
+	 tg9G/7Q2bON4KH5VuzKUFxUlAatbTBkFDFZYtQdG2yllKzVw4jz+VB7hxek0y5l0DH386
+	 mQRtx15gC9EbiKOmmRm5K+PGUJ9JSPvIJTHu4BoSMiotF4V+rnigGEItqNiizQcI+fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798011431;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qSeiNQSmdqqWhw4EXIvubLvKBLE627RKb59euG5SiPM=;
-	b=SVkhNsPZDDKzoV8NNwWkBmmu1m6XA5LKnk0nAkZsBDJq1RxJEPL3IrsiUGHqVC/SIrvb
-	 ONizjiPix/EOinh5seOySPofcyL8Ihia5O2h+j2B9wKS08+vzXgPUnomhI1hrErHG+yHS
-	 lRFJGB26UAu71M+oA8LrxTFJHyUPeMAUM/TsmwjqtStatLRUAIX+ONl+kYIUG7Dh5yOUD
-	 pKhV1TFnwfoTBs1/zmCbsTsOmOnfXNDg+bkGjToyJMkpYnxj8jPeT1PIp+/MJcjQbggww
-	 T8/9p/FuzvaVDrBbyQexk5SqLHOwYzQhARSLRPmUQhT9y0gFr75q7jQudoUFd07r2VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012347;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=db2MwCLPVA85jG4RxJWJuKQ9AedzMNDEQ9jCmWDuD+8=;
+	b=L3fZJYPlZpYX4WxyucLNxVMMbqSZaQhqYXHkDdf8U4e0JwypOdn9RbSsp4ZICiwt65fR
+	 YfFl5f4CTHXksBB7E8HBO1Y/L8GINMcFPKpFD5NQZ4IaBUqOjxTPhHRl3Bhv4vBujdoqx
+	 1cMLBMI88EGVBiXU3/3tdfaRreij0rib78XFQZJ4cvbleceJRtWcB8Plz/tmqi94Vl72n
+	 Z416uwsaLryrNGqk0aTSMM+L7QuhdleaKm1P2tsqMYfab3UkRD9azxvN4NX6ianTRVfV8
+	 xqGtZgvMjc9N1ZMrhnT4KtsswmqP866nZ2ZPi9jA89Q9WlYOAS+NCIQWSJeD+caPsew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=b678aEXJ;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lO++wAKG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D24606A333
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 07:37:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D24606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE697606A31A;
+	Wed, 23 Dec 2026 07:52:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=b678aEXJ
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-15ea896ddc8so1999355c88.0
-        for <devicetree@vger.kernel.org>; Tue, 22 Dec 2026 23:37:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798011429; x=1798616229; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qSeiNQSmdqqWhw4EXIvubLvKBLE627RKb59euG5SiPM=;
-        b=b678aEXJBnMuBYM1n12+pfF63jjgdkDIuZmaeQdsT9y2leg0dR6goPeqLbqMBS4x9g
-         JjwXI5aSup7CNXLlzTOcdfgrOCPyGaZTwVmB8NVJad/evyEeCY0MS94uxiaYeKchOzJc
-         5OhI9LlytWxkFSgq13qNdcI5CuDPXyEa4Rn97e77NtgEtTdLBaBVTM2bDyqxGXuvrOw0
-         omKOd8pxaZgfULP4u8vmNU0lAlkrpc4F+rJxVoFJ7BuM5bn/QpgtDzBgnZU1vlqeQ+lS
-         aUmiqqF7puPzANSmScKfioBThQjFIpn2IBFk5NAFmQ7RPaQHzMLaxvd4pBsRSwQOi1px
-         A2ww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798011429; x=1798616229;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qSeiNQSmdqqWhw4EXIvubLvKBLE627RKb59euG5SiPM=;
-        b=ID+9cxWYvXIgmjmT1NdnAbzaU+mguSI1db1z7euvB+1zOSeJ9rZ25KH83JL0kOtdo/
-         THSd3/9zDCEXsHwOxZwemzumw4+d0/NH0hxhabLHayyO9hi2o4GJJgTwAP/QEEAHjfQJ
-         zZN06TY/cAn79EZAextgeA8IYK2v42MsM7S9JmoLwsdmyxFKK2kztdAMEZA0C0t6EZ3z
-         gTpTqZtWTHbIXfPFZBxRmT7MDtXNQpIhyq8P6PUkm0LLWGPJ9Lxrf0HooSLzhuOZn933
-         PGmrcLnWX/qFqGBUD8Tg2flcFRXvTrAtKI/apeUg9ELeuzrP2K25Hwa8sezpI9ZRwXZq
-         +hvw==
-X-Forwarded-Encrypted: i=1; AL+hErEqx0F8UdVQEGKnbHQhKjbsb8NvvYQ2W3aLyXIa9n4VMHvz20UZYTho3qqYhjLT7/5PSu+dh2sR/+8Q@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVDmCUqAVLA31MzLUf03hLVZvKpTemNW6eraXzYS3SKIMkBObv
-	xAIzpxnfG+9XCB/VwN0+RkzRtOsQA4wULGlwnm5tiMVEIs4uESJlnWXguPidVzILKmo=
-X-Gm-Gg: AZFdTZdutz7VLFLACMVOIwN1DwSDMPEmtVq6MDwySuzMmb7vKM1As+6bnTeHtsZMVKu
-	lvz7C+G46nzA/w601WYpAoZ1fV1JVlZhJuj8q28eyZsH96/fuZZwHYTdKAAMiWJ3xN1zAYR4+cB
-	5u7fg9a4ekT8PMugdS7n+2+iFxXbF5HaYgEQ/QuyArzjpaEIwODh6Bfc8R8Pb+ui4GeJk2pQVlt
-	h+UIPIVJ1kSXLP5f0Uyvfc0kSMXN0bepSLT3eyAjz9EreW4Qxu28+rFuAWY0zAnaeMBx9i27hIG
-	NipofF0LgOp2KTAJS9W384JIWi2UsePe8tT70q4HcWcK9yQnpo40o4oaSz0g1YCVeXSbtJTTZyn
-	x1gviXoKaiG47U0YRBAlxcSXUi60XbbrJr2N5P4R8AgXuRZlVdVpm/GbQMkNrdAksrPJNGMmSnD
-	l0fDi1dd2vOEKyxts/p7/m1wCC0iE4Hx3wHZCFqZawogcn0EhBvtzM64NQpi4lcPK9hfWfb7L7X
-	vT57SbXvsLRMQcWdwpN58f+30g5rvsvZHqjIjEwBL6LWXtXQDBFoXV0sfyELsQNEIjo3+xMyGOU
-	e3mFnHyk9lKyxMA/f68obTKbC+lzUqj8pUttL8G6bR9WUyPJ6ZaH
-X-Received: by 2002:a05:701a:cc5d:20b0:1b7:8a24:edc5 with SMTP id a92af1059eb24-1c9b7db193fmr4352520c88.23.1798011429005;
-        Tue, 22 Dec 2026 23:37:09 -0800 (PST)
-Received: from localhost ([122.172.87.76])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm42225304c88.10.2026.12.22.23.37.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:37:08 -0800 (PST)
-Date: Wed, 23 Dec 2026 13:07:05 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Robert Marko <robimarko@gmail.com>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
-	ilia.lin@kernel.org, rafael@kernel.org,
-	zhongqiu.han@oss.qualcomm.com, ulfh@kernel.org, lgirdwood@gmail.com,
-	broonie@kernel.org, devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH v2 3/6] cpufreq: qcom: attach IPQ8074 CPUs to CPRv4 domain
-Message-ID: <ayt6ITnkqgUsJtr0@vireshk-B250M-D3H>
-References: <20261222191825.1086039-1-robimarko@gmail.com>
- <20261222191825.1086039-4-robimarko@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lO++wAKG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D2401F000D9;
+	Wed, 23 Dec 2026 07:52:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798012346;
+	bh=db2MwCLPVA85jG4RxJWJuKQ9AedzMNDEQ9jCmWDuD+8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lO++wAKGRd2RV0dCgCEUqpfRg2ByT69moFV3O5b900HdcQg7rVv8KCedmqD5Tte/c
+	 Tf5t7zs6CxHPMWs8WaA6DhmZDF/GJjFH2uRp7G5jkbdtOYoGtZBiX1/jzQZbvETDYg
+	 PbRKmcQsNaCg6HPm5tLN6SnT+mwAfXnq7SMxEcd8WXYBXr6xH16YL2eD/dXWhkVvnX
+	 dHUe9lo1ZsL+4e4zSGzGa9w8auTfzksmJGVhaS/8FWN87FS6wAfGfxt0y0oqfpK/6Y
+	 bwzuKeTC0E4Fpl6vh2S5zkI8UN/830plIkTzCS/maFT+kvgNVbcH//YgnsXpFfUTDl
+	 6ETqVwIln5vsw==
+Message-ID: <sashiko-outbox-285745@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 2/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shan-Chun Hung" <shanchun1218@gmail.com>, dmaengine@vger.kernel.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261223073427.4053504-3-shanchun1218@gmail.com>
+References: <20261223073427.4053504-1-shanchun1218@gmail.com>
+ <20261223073427.4053504-3-shanchun1218@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,35 +60,297 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222191825.1086039-4-robimarko@gmail.com>
+Date: Wed, 23 Dec 2026 07:52:25 +0000
 
-On 22-12-26, 20:17, Robert Marko wrote:
-> Attach the CPR power domain while setting up the IPQ8074 CPU OPP
-> configuration. The existing SoC ID filter keeps AC and HK frequencies
-> separate while both speed grades receive CPR voltage control.
-> 
-> Signed-off-by: Robert Marko <robimarko@gmail.com>
-> ---
->  drivers/cpufreq/qcom-cpufreq-nvmem.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/cpufreq/qcom-cpufreq-nvmem.c b/drivers/cpufreq/qcom-cpufreq-nvmem.c
-> index 3f933a434526..74abb3f47081 100644
-> --- a/drivers/cpufreq/qcom-cpufreq-nvmem.c
-> +++ b/drivers/cpufreq/qcom-cpufreq-nvmem.c
-> @@ -471,6 +471,8 @@ static const struct qcom_cpufreq_match_data match_data_ipq8064 = {
->  
->  static const struct qcom_cpufreq_match_data match_data_ipq8074 = {
->  	.get_version = qcom_cpufreq_ipq8074_name_version,
-> +	.pd_names = (const char *[]) { "cpr" },
-> +	.num_pd_names = 1,
->  };
->  
->  static void qcom_cpufreq_suspend_pd_devs(struct qcom_cpufreq_drv *drv, unsigned int cpu)
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] dmaengine: ma35d1-pdma: missing length checks in
+  ma35d1_prep_dma_cyclic()
+- [Medium] dmaengine: ma35d1-pdma: zero-length OOB in
+  ma35d1_desc_alloc() and prep paths
+- [Medium] dmaengine: ma35d1-pdma: inverted devm registration order in
+  ma35d1_pdma_probe()
+- [Medium] dmaengine: ma35d1-pdma: silent cyclic abort in
+  ma35d1_pdma_interrupt()
+- [Medium] dmaengine: ma35d1-pdma: missing channel quiesce on
+  terminate/synchronize
+- [Low] dmaengine: ma35d1-pdma: request =3D=3D 0 sentinel collision in xlate
+  and slave prep
+- [Low] dmaengine: ma35d1-pdma: missing is_slave_direction() checks in
+  prep callbacks
+--
 
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+commit d71bfed04994c1ffd0bf84f4e3fea07f0e491b86
+Author: Shan-Chun Hung <shanchun1218@gmail.com>
 
--- 
-viresh
+dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+
+This commit adds a dmaengine driver for the Nuvoton MA35D1 PDMA controller
+supporting up to 10 channels with memory-to-memory, slave scatter-gather,
+and cyclic transfers.
+
+> diff --git a/drivers/dma/ma35d1-pdma.c b/drivers/dma/ma35d1-pdma.c
+> new file mode 100644
+> index 0000000000000..b1d535235f458
+> --- /dev/null
+> +++ b/drivers/dma/ma35d1-pdma.c
+> @@ -0,0 +1,662 @@
+
+[ ... ]
+
+> +static int ma35d1_terminate_all(struct dma_chan *chan)
+> +{
+> +	struct ma35d1_chan *ch =3D to_ma35d1_pdma_chan(chan);
+> +	LIST_HEAD(head);
+> +
+> +	guard(spinlock_irqsave)(&ch->pdmadev->irq_lock);
+> +	guard(spinlock_irqsave)(&ch->vc.lock);
+> +
+> +	scoped_guard(spinlock_irqsave, &ch->pdmadev->reg_lock) {
+> +		ma35d1_pdma_reg_clear(ch, PDMA_CHCTL, BIT(ch->id));
+> +		ma35d1_pdma_reg_clear(ch, PDMA_INTEN, BIT(ch->id));
+> +	}
+> +
+> +	writel(BIT(ch->id), ch->base + PDMA_TDSTS);
+> +	writel(BIT(ch->id), ch->base + PDMA_ABTSTS);
+
+[ ... ]
+
+> +static void ma35d1_synchronize(struct dma_chan *chan)
+> +{
+> +	struct ma35d1_chan *ch =3D to_ma35d1_pdma_chan(chan);
+> +
+> +	synchronize_irq(ch->pdmadev->irq);
+> +	vchan_synchronize(&ch->vc);
+> +}
+
+[Severity: Medium]
+Can ma35d1_synchronize() free descriptors back to pdmadev->pool while the
+DMA controller is still accessing them?
+
+ma35d1_terminate_all() clears the channel bits in PDMA_CHCTL and
+PDMA_INTEN without clearing PDMA_DSCT_CTL, asserting PDMA_CHRST, or
+waiting for in-flight transactions to stop.  ma35d1_pdma_setup_channel()
+checks for a non-zero OPMODE and only resets the channel when starting the
+next transfer, which shows clearing PDMA_CHCTL alone leaves channel state
+non-idle.
+
+Calling vchan_synchronize() immediately returns terminated descriptors to
+the shared DMA pool where another channel can reuse them, and lets callers
+unmap client buffers before the hardware is quiescent, violating the
+device_synchronize contract.  Should ma35d1_terminate_all() or
+ma35d1_synchronize() reset the channel and wait for it to go idle before
+freeing descriptors?
+
+[ ... ]
+
+> +static struct ma35d1_desc *ma35d1_desc_alloc(struct ma35d1_chan *ch, u32=
+ sg_len)
+> +{
+> +	struct ma35d1_desc *d;
+> +
+> +	d =3D kzalloc_flex(*d, sg, sg_len, GFP_NOWAIT);
+> +	if (!d)
+> +		return NULL;
+> +
+> +	d->ch =3D ch;
+> +	d->sg_len =3D sg_len;
+> +
+> +	for (int i =3D 0; i < sg_len; i++) {
+> +		d->sg[i].hw =3D dma_pool_zalloc(ch->pdmadev->pool, GFP_NOWAIT, &d->sg[=
+i].dma);
+> +		if (!d->sg[i].hw) {
+> +			ma35d1_pdma_desc_free(&d->vd);
+> +			return NULL;
+> +		}
+> +
+> +		if (i)
+> +			d->sg[i - 1].hw->next =3D d->sg[i].dma;
+> +	}
+> +
+> +	/* Cyclic transfers loop back to the first entry; others ignore it. */
+> +	d->sg[sg_len - 1].hw->next =3D d->sg[0].dma;
+> +
+> +	return d;
+> +}
+
+[Severity: Medium]
+Does d->sg[sg_len - 1] underflow when sg_len is zero?
+
+Neither dmaengine_prep_dma_memcpy() nor dmaengine_prep_slave_sg() rejects
+zero-length transfers (or a NULL sgl) in the dmaengine core.  If
+ma35d1_prep_dma_memcpy() is called with len =3D=3D 0, or ma35d1_prep_slave_=
+sg()
+with sg_len =3D=3D 0, ma35d1_desc_alloc() allocates zero flexible-array ent=
+ries
+and evaluates d->sg[0xffffffffU].hw->next, dereferencing a wild pointer.
+Both prep callbacks also index d->sg[sg_len - 1] afterwards.
+
+In addition, ma35d1_prep_dma_memcpy() assigns 64-bit DIV_ROUND_UP_ULL(len,
+max_chunk) to a u32 sg_len without checking for overflow or truncation, and
+the loops in ma35d1_desc_alloc() and ma35d1_prep_dma_memcpy() use a signed
+int index against u32 sg_len.
+
+[ ... ]
+
+> +static struct dma_async_tx_descriptor *
+> +ma35d1_prep_slave_sg(struct dma_chan *chan, struct scatterlist *sgl,
+> +		     u32 sg_len, enum dma_transfer_direction dir,
+> +		     unsigned long tx_flags, void *context)
+> +{
+> +	struct ma35d1_chan *ch =3D to_ma35d1_pdma_chan(chan);
+> +	struct scatterlist *sgent;
+> +	struct ma35d1_desc *d;
+> +	int i, width;
+> +
+> +	if (dir =3D=3D DMA_MEM_TO_DEV)
+> +		width =3D ch->cfg.dst_addr_width;
+> +	else
+> +		width =3D ch->cfg.src_addr_width;
+
+[Severity: Low]
+Should ma35d1_prep_slave_sg() and ma35d1_prep_dma_cyclic() reject
+directions that fail is_slave_direction(dir)?
+
+Both callbacks only test dir =3D=3D DMA_MEM_TO_DEV and treat any other valu=
+e,
+such as DMA_DEV_TO_DEV or DMA_TRANS_NONE, as DMA_DEV_TO_MEM using
+ch->cfg.src_addr instead of returning NULL.
+
+[ ... ]
+
+> +	sg_len =3D buf_len / period_len;
+> +	d =3D ma35d1_desc_alloc(ch, sg_len);
+> +	if (!d)
+> +		return NULL;
+> +
+> +	d->cyclic =3D true;
+> +
+> +	/* Split the buffer into period size chunks. */
+> +	for (size_t offset =3D 0, i =3D 0; offset < buf_len; offset +=3D period=
+_len, i++) {
+> +		struct ma35d1_sg *hw =3D d->sg[i].hw;
+> +
+> +		if (dir =3D=3D DMA_MEM_TO_DEV) {
+> +			hw->ctl =3D PDMA_WIDTH(width) | PDMA_TXCNT(period_len / width) |
+> +				  PDMA_DAFIX;
+> +			hw->src =3D dma_addr + offset;
+> +			hw->dst =3D ch->cfg.dst_addr;
+> +		} else {
+> +			hw->ctl =3D PDMA_WIDTH(width) | PDMA_TXCNT(period_len / width) |
+> +				  PDMA_SAFIX;
+> +			hw->src =3D ch->cfg.src_addr;
+> +			hw->dst =3D dma_addr + offset;
+> +		}
+> +		hw->ctl |=3D PDMA_TXTYPE | PDMA_OP_SCATTER;
+> +	}
+
+[Severity: High]
+Can this loop overflow d->sg[] and program invalid transfer counts when
+buf_len or period_len is not validated?
+
+dmaengine_prep_dma_cyclic() in include/linux/dmaengine.h does not validate
+buf_len or period_len before calling into the driver.  When buf_len is not
+a multiple of period_len, sg_len =3D buf_len / period_len allocates
+floor(buf_len / period_len) entries while the loop runs ceil(buf_len /
+period_len) iterations, reading d->sg[sg_len].hw out of bounds and writing
+through it.
+
+Several other unchecked inputs also break here: period_len =3D=3D 0 divides=
+ by
+zero; buf_len =3D=3D 0 or buf_len < period_len passes sg_len =3D=3D 0 to
+ma35d1_desc_alloc(); and buf_len / period_len can truncate when assigned to
+signed int sg_len.
+
+In addition, PDMA_TXCNT(period_len / width) underflows to 0xffff (65536
+beats) when period_len < width, silently drops upper bits when
+period_len / width exceeds PDMA_MAX_CHAN_BEATS, and silently truncates
+transfers while misaligning later periods when period_len is not a multiple
+of width.
+
+[ ... ]
+
+> +	chan_id =3D dma_spec->args[0];
+> +	reqsel =3D dma_spec->args[1];
+> +	if (chan_id >=3D PDMA_MAX_CHANS || reqsel > GENMASK(7, 0))
+> +		return NULL;
+> +
+> +	chan =3D dma_get_slave_channel(&pdmadev->channels[chan_id].vc.chan);
+> +	if (chan)
+> +		pdmadev->channels[chan_id].request =3D reqsel;
+
+[Severity: Low]
+Does accepting reqsel =3D=3D 0 here collide with the driver's memory-to-mem=
+ory
+sentinel?
+
+ma35d1_pdma_start() treats ch->request =3D=3D 0 as an unbound memory-to-mem=
+ory
+channel and writes PDMA_SWREQ.  Because ma35d1_of_xlate() allows reqsel =3D=
+=3D
+0 and neither ma35d1_prep_slave_sg() nor ma35d1_prep_dma_cyclic() rejects
+ch->request =3D=3D 0, a DT specifier with request 0 or a slave channel
+allocated via dma_request_channel() without of_xlate will be driven by
+software requests instead of peripheral handshaking.
+
+[ ... ]
+
+> +		if (test_bit(i, &abort) && ch->desc->cyclic) {
+> +			scoped_guard(spinlock, &pdmadev->reg_lock) {
+> +				ma35d1_pdma_reg_clear(ch, PDMA_CHCTL, BIT(i));
+> +				ma35d1_pdma_reg_clear(ch, PDMA_INTEN, BIT(i));
+> +			}
+> +			vchan_terminate_vdesc(&ch->desc->vd);
+> +			ch->desc =3D NULL;
+> +		} else if (test_bit(i, &abort)) {
+> +			ch->desc->vd.tx_result.result =3D DMA_TRANS_ABORTED;
+> +			ma35d1_pdma_complete(ch);
+
+[Severity: Medium]
+Does a cyclic transfer abort stall the client without reporting an error?
+
+Unlike the non-cyclic abort path right below it, this branch calls
+vchan_terminate_vdesc() without setting DMA_TRANS_ABORTED, scheduling
+vc.task to notify the client, or updating the completed cookie.  Because
+device_tx_status is wired directly to dma_cookie_status(), callers keep
+seeing DMA_IN_PROGRESS indefinitely after hardware has stopped, and the
+descriptor stays unfreed on vc.desc_terminated until an explicit
+synchronize or channel release.
+
+[ ... ]
+
+> +	ret =3D devm_add_action_or_reset(dev, ma35d1_pdma_shutdown, pdmadev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D dmaenginem_async_device_register(&pdmadev->ddev);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to register DMA device\n");
+> +
+> +	ret =3D devm_request_irq(dev, pdmadev->irq, ma35d1_pdma_interrupt, 0, p=
+dev->name, pdmadev);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to request IRQ\n");
+> +
+> +	ret =3D devm_of_dma_controller_register(dev, node, ma35d1_of_xlate, pdm=
+adev);
+
+[Severity: Medium]
+Is this devm registration order inverted for both probe and teardown?
+
+During probe, dmaenginem_async_device_register() publishes DMA_MEMCPY
+channels before devm_request_irq() installs ma35d1_pdma_interrupt(), so a
+client can start a transfer with no IRQ handler registered (and a
+devm_request_irq() failure would then unregister channels while in use).
+
+On unbind or if devm_of_dma_controller_register() fails, devm LIFO teardown
+runs free_irq() while channels and PDMA_CHCTL/PDMA_INTEN are still active,
+then runs dma_async_device_unregister() (freeing per-CPU chan->local)
+before ma35d1_pdma_shutdown() stops hardware and kills the vc.task
+tasklets.  Requesting the IRQ before dmaenginem_async_device_register() and
+ensuring hardware is stopped and tasklets are killed before unregistering
+the DMA device would avoid both windows.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223073427.4053=
+504-1-shanchun1218@gmail.com?part=3D2
