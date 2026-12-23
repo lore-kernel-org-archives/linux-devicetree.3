@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798006079;
-	b=HCscaVC1AnHReSIlqs1bJn4UDT4gpHa5b5w1VpQ/JNjNLjLZ2M/9S6w5qq93wpjVfFWi
-	 8pTVZ5Djv9Y94a+fv8Ioa/Pdr1DEoBlswI2qXqfBafCBEAdVEmiqT4ajpI5r6K+U3wanr
-	 yLwUVbH79C/jYEbnzVSL8g7fPGGTaHsWNHwXTEr6VoGCY4i/G20KlAQSzckP7wFRKN/p5
-	 bca5MMKc+RNuet5nsEt+HHOMXLMRcssb6kfI9c179Y47XzHX96N4loNMg4mYfU/uCeF/j
-	 Gqd39Gkbhfcd8Lnt3Q+oyB/HgkJDzPMRHiZ00szQqrN50J285PrLYQODQdKWCgtD+sg==
+	t=1798006663;
+	b=WOerBNi5ASmgaSLbCFTT17LTsrjV33tpEQ6v8/CG+oBjremTqDhvMANEpUZQtBAfQxcI
+	 v6zA1/2PvMvG1mZgoezHrTvrRwI0kLRJ1jK4AzTzFACAhbkCTRK0T2zOnttSguEQrafhp
+	 9lXQr+Af7k6DERwzmtvDUsPap5RuOWwOkWNKaR3833leeg32n9ubjrMv20tj3uXPRfL5a
+	 Hkv9nbsSy4nziGGPavHWmq9YAWuzDkFSlL7LomrZCbGXRUgcMHltRyAjWE2DAzuGySwgA
+	 eIscKe1AOK/mwi1FT2dZLWPxe4NjqtErLZOkO8d1eQvdYSJqBmWbcITuvNWMC3iHSTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798006079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798006663;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=W3yP1m/ajcDA5xwlGrLOlJZUFE6sETePeSpezqCKR8U=;
-	b=AzDfasXv79z+b7Ll7Mmz+1EqGkQ1FMRnkxp9+V5fGEGQ83XHVLXbq3Vax7Gtfl0VdwPZ
-	 GTH3ybK+BBnfn+s1tzv5+WvMp6K1X32zRQBfaqGqrbuWdZIQbIWT3UvxvKHSAZdcBZS14
-	 8WDD8vJtjJf0Ac/1xd4ZPAj1ianWd4lNBOeHB8qoaRYymn0ueDb41rUQHiukPlmwwo0Xl
-	 vwlcqQSmWs54FAXnp28teIojK7/pGOXlxAqjuts74LP5HoWVqtA/XWDUekK/MuOVHWoMk
-	 ht7CoU9k/+nyVibEmPoJFsAJF4rqStGxGSOoAJTzC7UPDp6Y9Z0t7ZWqB44txMgnTQw==
+	bh=z7yL/DOIgpamOf2YgfwvIz4ELDj2GKHyj7dTz9f9Bp0=;
+	b=jxPypYjUBpujqD/eZ34NGD0Fl68aK1J/szMrr0gCrRnmtGYwnVNDcUnZpMQmsghf7bEy
+	 xeQvpaPoDlNjoJvzyEUadq29Jj66X2lfGyVO4k9ARKfMYjfsdrTDkROYK3aX9Xo74RMQL
+	 xSgx0nXDf6rDWJq/93KYjjSyCTapIqF5jGIMfKdaRfVMTBqLPM/agX26PXNFX4KS1Wq6f
+	 3TNf/5EZ7jFsDoPhmRq50z/69nu4GlEMfdV+t/x8vPvbkXfweXbQab7JoiWvHvN22Sdi9
+	 ARMbDpky6CN+F9kyqi2X02px4Oj6TghvCo7/2T7kDzpwNq6xZVwiNgU3NY6Mw4AckgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9cJtFb3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d72RsF9U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657C2606A31A;
-	Wed, 23 Dec 2026 06:07:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799BD606A333
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 06:17:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9cJtFb3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3F5D1F000DB;
-	Wed, 23 Dec 2026 06:07:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d72RsF9U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8EC51F000D9;
+	Wed, 23 Dec 2026 06:17:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798006078;
-	bh=W3yP1m/ajcDA5xwlGrLOlJZUFE6sETePeSpezqCKR8U=;
+	s=k20260515; t=1798006663;
+	bh=z7yL/DOIgpamOf2YgfwvIz4ELDj2GKHyj7dTz9f9Bp0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=f9cJtFb3PUZoYtAC8PRGqbSVkfP0fKSfp42wcQT7AnQZEBc41f2wqHQ0ruKRFKu4Z
-	 OVgJ+Yon97zzea9R9S4kUpgVO4+P1bOKgSvBasviKFaT9JsuBmm3t2ZPt7e5RV7bsr
-	 R3/evhjDCC4SKpSgJoMkx/gAcNy97V0ToJg/3kbwUeMlP5s8zqEVLy57y70tv7pkq/
-	 NWETSXVu0q56SGvQfIhZC17uJvpNFuG4uOn2UTwn5Cq8rCJCFMZmQbfWbw43I9kl+r
-	 aWpuZGz3di2S5+ZQE1jjooNX7swNBj3VgkjRxl/Vua5h0b6E51s6w4ekQLUX9ABqUg
-	 b55zviXPZ3gbg==
-Message-ID: <sashiko-outbox-285627@kernel.org>
+	b=d72RsF9U90My/klBnhwqsWXrfxurKwny7J5klEZfhsWATIaDbV9DuXNKPGJOaGkEO
+	 T/huG3OGqpUu21sWgjwXuJ+ZbDxTQq4cWDowYe4UnRJcvR9fhFXTLd2Aw72jAhW9NN
+	 ZkKRFcYv/XmPHlHGdz9Os46X6E5VVbj06kLIxF73qc+R6B9npJI5dxLKqCmy2v99xn
+	 JgnvnZ8tgpbRvgEnLXB4itvERu/hu8jXymHAUiKVarDxploHeUlNqWFcsm8pzO0jDV
+	 1t8r/tNi1opumlsEb63Llt/fxq2PrlwTyjCtfSjj7kXFmmky++lBLPcETvcBth1G7Y
+	 nH/Cr4oGEQA/A==
+Message-ID: <sashiko-outbox-285636@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 19/22] arm64: dts: qcom: sm8150: Add interconnect paths
- for PCIe controllers
+Subject: Re: [PATCH] dt-bindings: watchdog: add MT7629 TOPRGU resets
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Krishna Chaitanya Chundru" <krishna.chundru@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261223-qcom_pcie_opp-v1-19-972210baf487@oss.qualcomm.com>
-References: <20261223-qcom_pcie_opp-v1-0-972210baf487@oss.qualcomm.com>
- <20261223-qcom_pcie_opp-v1-19-972210baf487@oss.qualcomm.com>
+To: "Ryder Lee" <ryder.lee@mediatek.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <6b1007058337bd9b7a8fb49567b6db6396472343.1798005764.git.ryder.lee@mediatek.com>
+References: <6b1007058337bd9b7a8fb49567b6db6396472343.1798005764.git.ryder.lee@mediatek.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,77 +59,57 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 06:07:58 +0000
+Date: Wed, 23 Dec 2026 06:17:41 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] arm64: dts: qcom: sm8150: cpu-pcie targets cfg slave instead
-  of AXI slave
+- [Medium] dt-bindings: watchdog: MT7629_TOPRGU_CONN_MCU_SW_RST exceeds
+  mt6589 nr_resets
 --
 
-commit e180222615bbacc386e017aab8a6ace18ee1bbad
-Author: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+commit 8bd4d8c72ed1de2a4255a6e97bede2d9095be08c
+Author: Ryder Lee <ryder.lee@mediatek.com>
 
-arm64: dts: qcom: sm8150: Add interconnect paths for PCIe controllers
+dt-bindings: watchdog: add MT7629 TOPRGU resets
 
-This commit adds the pcie-mem and cpu-pcie interconnect paths to the pcie0
-and pcie1 nodes in sm8150.dtsi so the PCIe driver can vote for interconnect
-bandwidth.
+This commit adds the software reset IDs for the MT7629 TOPRGU watchdog
+controller to include/dt-bindings/reset/mt7629-resets.h.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm8150.dtsi b/arch/arm64/boot/dts/q=
-com/sm8150.dtsi
-> index 293fcbacff346..aa76d7ac38023 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8150.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sm8150.dtsi
-
-[ ... ]
-
-> @@ -1898,6 +1899,13 @@ pcie0: pcie@1c00000 {
->  			iommu-map =3D <0x0   &apps_smmu 0x1d80 0x0 0x1>,
->  				    <0x100 &apps_smmu 0x1d81 0x0 0x1>;
+> diff --git a/include/dt-bindings/reset/mt7629-resets.h b/include/dt-bindi=
+ngs/reset/mt7629-resets.h
+> index 6bb85734f68d8..828919eee2982 100644
+> --- a/include/dt-bindings/reset/mt7629-resets.h
+> +++ b/include/dt-bindings/reset/mt7629-resets.h
+> @@ -53,6 +53,15 @@
+>  #define MT7629_PCIE0_USER_RST			30
+>  #define MT7629_PCIE0_PIPE_RST			31
 > =20
-> +			interconnects =3D <&aggre2_noc MASTER_PCIE QCOM_ICC_TAG_ALWAYS
-> +					 &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>,
-> +					<&gem_noc MASTER_AMPSS_M0 QCOM_ICC_TAG_ALWAYS
-> +					 &config_noc SLAVE_PCIE_0_CFG QCOM_ICC_TAG_ALWAYS>;
-> +			interconnect-names =3D "pcie-mem",
-> +					     "cpu-pcie";
-> +
->  			resets =3D <&gcc GCC_PCIE_0_BCR>;
->  			reset-names =3D "pci";
-> =20
-> @@ -2014,6 +2022,13 @@ pcie1: pcie@1c08000 {
->  			iommu-map =3D <0x0   &apps_smmu 0x1e00 0x0 0x1>,
->  				    <0x100 &apps_smmu 0x1e01 0x0 0x1>;
-> =20
-> +			interconnects =3D <&aggre2_noc MASTER_PCIE_1 QCOM_ICC_TAG_ALWAYS
-> +					 &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>,
-> +					<&gem_noc MASTER_AMPSS_M0 QCOM_ICC_TAG_ALWAYS
-> +					 &config_noc SLAVE_PCIE_1_CFG QCOM_ICC_TAG_ALWAYS>;
-> +			interconnect-names =3D "pcie-mem",
-> +					     "cpu-pcie";
-> +
->  			resets =3D <&gcc GCC_PCIE_1_BCR>;
->  			reset-names =3D "pci";
+> +/* TOPRGU resets */
+> +#define MT7629_TOPRGU_INFRA_SW_RST		0
+> +#define MT7629_TOPRGU_ETHDMA_SW_RST		1
+> +#define MT7629_TOPRGU_DDRPHY_SW_RST		6
+> +#define MT7629_TOPRGU_INFRA_AO_SW_RST		8
+> +#define MT7629_TOPRGU_CONN_SW_RST		9
+> +#define MT7629_TOPRGU_APMIXED_SW_RST		10
+> +#define MT7629_TOPRGU_CONN_MCU_SW_RST		12
 
 [Severity: Medium]
-Should the cpu-pcie paths target &system_noc SLAVE_PCIE_0 and
-&system_noc SLAVE_PCIE_1 instead of the config_noc *_CFG slaves?
+Will requesting MT7629_TOPRGU_CONN_MCU_SW_RST fail with -EINVAL under the
+current mediatek,mtk-wdt binding and driver?
 
-In drivers/interconnect/qcom/sm8150.c, qhs_pcie0_cfg and qhs_pcie1_cfg
-are 4-byte AHB config slaves in keepalive bcm_cn0, whereas xs_pcie_0
-and xs_pcie_1 (SLAVE_PCIE_0 and SLAVE_PCIE_1) are 8-byte AXI PCIe
-slaves and the sole members of non-keepalive bcm_sn8.
+In Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml,
+mediatek,mt7629-wdt falls back to mediatek,mt6589-wdt, and mtk_wdt_dt_ids[]
+in drivers/watchdog/mtk_wdt.c has no mt7629 entry.  MT7629 thus binds to
+mt6589_data, which sets rcdev.nr_resets to MT6589_TOPRGU_SW_RST_NUM (12).
 
-With cpu-pcie targeting config_noc, neither path traverses xs_pcie_0 or
-xs_pcie_1, so bcm_sn8 is never voted.  If the bootloader leaves bcm_sn8
-at zero or icc_sync_state() is enabled on qnoc-sm8150, CPU accesses to
-PCIe AXI apertures (DBI, Config, BAR space) risk NoC errors or hangs.
+When a DT consumer requests MT7629_TOPRGU_CONN_MCU_SW_RST (12),
+fwnode_reset_simple_xlate() rejects it with -EINVAL because
+reset_spec->args[0] >=3D rcdev->nr_resets.
 
-Switching to system_noc SLAVE_PCIE_0 and SLAVE_PCIE_1 will also require
-adding the missing links from qnm_gemnoc to xs_pcie_0 and xs_pcie_1 in
-drivers/interconnect/qcom/sm8150.c so of_icc_get() can resolve the path.
+Supporting bit 12 requires a standalone mediatek,mt7629-wdt compatible in
+mediatek,mtk-wdt.yaml and matching driver data in drivers/watchdog/mtk_wdt.c
+(with nr_resets >=3D 13 or a toprgu_sw_rst_tb mapping).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-qcom_pcie_=
-opp-v1-0-972210baf487@oss.qualcomm.com?part=3D19
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/6b1007058337bd9b7a8=
+fb49567b6db6396472343.1798005764.git.ryder.lee@mediatek.com?part=3D1
