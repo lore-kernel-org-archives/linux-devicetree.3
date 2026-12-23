@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993522;
-	b=IS4+D83koB0lug2REH8ds0NU7cWvoVtuzXlWO6kXrqkhv7s4GQUaD2z0xIKvWkgsQGSL
-	 sO6U+eodqYJcqn2ocvXrAxLg6xWbMyMbhXVex48uton1JuQ7jpJKKKiPd7p9FQMgjRatJ
-	 qkZvrDw4T0HZb8Bx91zdoKVjT2wD4/OIz20Xgl4F02RSaDqXn9BxjDG7vUxbuvOrmi7j6
-	 2Db/2J1o8jPgxLsRDpLoPcr/yCz4eTkQom1t+/d9xggxHGAJo9kNoDJKNa77zHto7l81L
-	 j+ZeI0ezkG8e1I1SM79bdVnj+MhPFI3+q9HVh3btPuJN3leKD1j0CSPX1ValZ2Zb0Yg==
+	t=1797993580;
+	b=PwIfhtUBzSlUDU5HLTpvLkwm45JnPDxyYiH1ouInj551M/Zn16xHlbyX4xqk+aH9i+03
+	 DqbowCDpXTfvHnnnFfavolIDtQQCljhuCkJh7tyB+TU1oSp+kRICKBwke11orUVPA4Y/A
+	 AgcM6oMeJznGYHMJXHByrBDE277dZ0SBjU3bbPxrkZf8yfJBykvAqZGnihFuzJOwv1UPu
+	 WHhk64v9dXOYhzq9K8KCqBn8NIKuku/iqO6ghs0znttbVDQ3TbGEUt1l44/X0RdfbC4k1
+	 RJTcKTU0R97kGQEuvMPLut6YVZOfzei2T7RpV7MpzeYgluMJ9z3eMOvRRi31X59kBzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993580;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4M454OoMcj98HEnDQr3kitk56fusPJdoxtAcgn0UAOo=;
-	b=DPZYT1Gkbyb0+6RqKVMxND9aV8H6Hbwltt8BxJt/eVuhsdDbRCyhGZZsxz4THFHA+Ypj
-	 fuxvS3JMKn9bZBQsrnmPr2DHPdQLpAqQsyEMM/abt1bCmnHYPnrkd0P6A8aoKFpY9KYei
-	 WMPL0Vuil08SEUIthrn5ziQxBee6Vs+Hj+C14TvGgKXutmOFJCpyH8fOO/SZE8sOmlEWz
-	 pUrmwxi7PQ07V7AvVX3Bk1DYjT0CkosmD5kGbG6Y6331SiZc2y5OnrNRHvg7K2i93xAUx
-	 jCvpHJzoHAsGN41hXrIaQjjrQUDsPAwMsEoInsboBhp9BVyT8AhcfkmtwHINSGYg7DA==
+	bh=zQbCsIefYcX79nVyEoJpFvibKZpbNfeKfcvkbaBQmXE=;
+	b=5YhqZA632t+/1kprk9ZQvsjR1BtLa3iTxT1bD9z77EJZeLpw301GUW/nnApjm80k+MOl
+	 s0wnowzOZ9C1WRBU5fb+8poCUjOuzbYRtLCwS5C8T6Y+3TsA9RgWDd7jsVC0ADZ6Ktq3J
+	 SOFOmpHF3ZzhJtvrMq1hDl2e0ucNe/PT/kDPGv7fGpeWnJQZ7hR+KFIKl8tzkic2NQbVA
+	 9ovYLeY74Q+vJkeZeulPsGhO00idQHjGfm38VwNLMc6K5kYtCpDp4Kcj3eQIeVHEQwzHs
+	 hJnocnRQAVvcHRQjwWYNicykD/JJSIeNd6cSksNeJgbzORl/ejZ9OSJzUh1AD00v2Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SA/uI2e6";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KAJb6SOg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6262606A33C
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 02:38:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 834D9606A31A;
+	Wed, 23 Dec 2026 02:39:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA/uI2e6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52FDC1F000D9;
-	Wed, 23 Dec 2026 02:38:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KAJb6SOg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D654C1F000D9;
+	Wed, 23 Dec 2026 02:39:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797993522;
-	bh=4M454OoMcj98HEnDQr3kitk56fusPJdoxtAcgn0UAOo=;
+	s=k20260515; t=1797993580;
+	bh=zQbCsIefYcX79nVyEoJpFvibKZpbNfeKfcvkbaBQmXE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SA/uI2e6U4cOGMC5/023cyrRNlAZRqlnbCaZ5DNKMyhxGxi7Bb7X3v306wd1t/65u
-	 b+9gH/fM7yUjBcW6i0+cxrFu3rROzlT7JMOhv0pNxdR7eNzOQIoiOneqDqYh0Hq6bD
-	 r5HON6t6OfpdUdD752z4qZpTBh5RzOo9AMn/Ju4CamqGv378ouPyhhA6lemgtwlow8
-	 ZJLR8UbLGQB9qAWwbvP9PxrNLp3X1pzZV4Sweu79Q39BCUpB7RRixe4I3xj/vvXfnn
-	 zRGVkaw1DRbgOge2tMLaReahdElWdi2/ycAaPVe8NxvNu5CL8ItLmfHrvZD9J6zjr2
-	 TCKPKcl7uzBNQ==
-Message-ID: <sashiko-outbox-285280@kernel.org>
+	b=KAJb6SOgCCDCPYrANhGTSIrd4WsQNbAXikO/Gl7CqhlAu3wYFMUUS3pFi3WwR3Ovj
+	 S4CHqkKXIoHSYyXKKuncilm6yyCaYxfqh2xDhVoVjUUllb143ZD5ujaNT1ja4q7JZU
+	 Carr28+2Uh8fEPVTnZdxMhSew8zohioo+XqaXu8iEKlEn4kxdWiEI9c5GQqxNXFp1k
+	 LwrQ+FmDWt5sUpSp8rCIqjI3Qt2yraZ0mO03rZz6zWgm2NELDg9ezp4TFkJavTDnjB
+	 kle4zkvlSEzr8quxq8QSQAvxKYGoI207EFkZtyHVT0yxptj8a3K20nVzuwPpgzaujP
+	 DqxZt23lW+kQw==
+Message-ID: <sashiko-outbox-285281@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] iio: imu: Add driver for QST QMI8658C
+Subject: Re: [PATCH 3/6] gpio: waveshare-dsi: Add support for the Freenove
+ panel MCU
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Albert Wong" <nanami@yosoro.hk>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261223-qmi8658-v2-v4-2-906a33f141f3@yosoro.hk>
-References: <20261223-qmi8658-v2-v4-0-906a33f141f3@yosoro.hk>
- <20261223-qmi8658-v2-v4-2-906a33f141f3@yosoro.hk>
+To: "Zhentao Lin" <173039613@qq.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <tencent_8F2CEF9EBFDB0D3D0CF46DDEF0310ACBE709@qq.com>
+References: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com>
+ <tencent_8F2CEF9EBFDB0D3D0CF46DDEF0310ACBE709@qq.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,63 +61,93 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 02:38:41 +0000
+Date: Wed, 23 Dec 2026 02:39:39 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] iio: imu: qmi8658c_set_samp_freq() lacks CTRL2 rollback on CTRL3
-  write error
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpio: device_get_match_data() in waveshare_gpio_probe()
+  breaks non-DT I2C
+- [Low] gpio: unrestricted regmap_config allows unsupported reads on
+  Freenove MCU
 --
 
-commit cc04125a698495e1e5d88411a40f590bd920c74f
-Author: Albert Wong <nanami@yosoro.hk>
+commit 75aae646c4c4406389562a521f6473a3bfdad2de
+Author: Zhentao Lin <173039613@qq.com>
 
-iio: imu: Add driver for QST QMI8658C
+gpio: waveshare-dsi: Add support for the Freenove panel MCU
 
-This commit adds an I2C IIO driver for the QST QMI8658C 6-axis IMU, support=
-ing
-direct-mode accelerometer, gyroscope, and temperature reads along with scal=
-e,
-shared 6DOF ODR configuration, and mount-matrix.
+This commit adds per-compatible match data for the Freenove FNK0118C
+panel MCU, serializing register writes with an inter-transfer delay and
+skipping identification register reads when unsupported.
 
-> diff --git a/drivers/iio/imu/qmi8658c.c b/drivers/iio/imu/qmi8658c.c
-> new file mode 100644
-> index 0000000000000..4efdd1b68d1c1
-> --- /dev/null
-> +++ b/drivers/iio/imu/qmi8658c.c
+> diff --git a/drivers/gpio/gpio-waveshare-dsi.c b/drivers/gpio/gpio-wavesh=
+are-dsi.c
+> index bf7fbcc95d411..fe082c155df4f 100644
+> --- a/drivers/gpio/gpio-waveshare-dsi.c
+> +++ b/drivers/gpio/gpio-waveshare-dsi.c
 
 [ ... ]
 
-> +static int qmi8658c_set_samp_freq(struct qmi8658c_data *data, int val, i=
-nt val2)
-> +{
+> @@ -118,13 +167,16 @@ static int waveshare_gpio_probe(struct i2c_client *=
+i2c)
+>  	struct device *dev =3D &i2c->dev;
+>  	struct backlight_device *bl;
+>  	struct regmap *regmap;
+> -	unsigned int data;
+>  	int ret;
+> =20
+>  	state =3D devm_kzalloc_obj(dev, *state);
+>  	if (!state)
+>  		return -ENOMEM;
+> =20
+> +	state->info =3D device_get_match_data(dev);
+> +	if (!state->info)
+> +		return -ENODEV;
 
-[ ... ]
+[Severity: Medium]
+Does device_get_match_data() break non-DT I2C instantiation?
 
-> +	ctrl =3D FIELD_PREP(QMI8658C_CTRL2_ACCEL_FS_MASK, data->accel_fs_idx) |
-> +	       FIELD_PREP(QMI8658C_CTRL2_ACCEL_ODR_MASK, odr_field);
-> +	ret =3D regmap_write(map, QMI8658C_REG_CTRL2, ctrl);
+Because waveshare_gpio_regulator_driver has no id_table, I2C clients
+instantiated without a firmware node (for example via sysfs new_device)
+still match via i2c_of_match_device() -> i2c_of_match_device_sysfs().
+
+Previously, waveshare,dsi-touch-gpio probed without match data.  Because
+device_get_match_data() returns NULL when dev_fwnode(dev) is NULL, this
+is a regression that causes probe to fail with -ENODEV for those clients.
+
+Adding a const struct i2c_device_id table and using
+i2c_get_match_data(i2c) would keep non-DT instantiation working.
+
+> @@ -133,6 +185,10 @@ static int waveshare_gpio_probe(struct i2c_client *i=
+2c)
+>  	if (ret)
+>  		return ret;
+> =20
+> +	ret =3D devm_mutex_init(dev, &state->xfer_lock);
 > +	if (ret)
 > +		return ret;
 > +
-> +	ctrl =3D FIELD_PREP(QMI8658C_CTRL3_GYRO_FS_MASK, data->gyro_fs_idx) |
-> +	       FIELD_PREP(QMI8658C_CTRL3_GYRO_ODR_MASK, odr_field);
-> +	ret =3D regmap_write(map, QMI8658C_REG_CTRL3, ctrl);
-> +	if (ret)
-> +		return ret;
-> +
-> +	data->odr_idx =3D idx;
+>  	regmap =3D devm_regmap_init_i2c(i2c, &waveshare_gpio_regmap_config);
+>  	if (IS_ERR(regmap))
+>  		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to allocate registe=
+r map\n");
 
 [Severity: Low]
-Can a failed QMI8658C_REG_CTRL3 write leave QMI8658C_REG_CTRL2 out of sync
-with QMI8658C_REG_CTRL3 and data->odr_idx?
+Can regmap debugfs still issue unsupported repeated-start reads to the
+Freenove MCU?
 
-Returning immediately after QMI8658C_REG_CTRL2 has already been updated
-leaves the accelerometer at the new ODR while the gyroscope and cached
-data->odr_idx keep the old one.  A best-effort write to restore
-QMI8658C_REG_CTRL2 from data->odr_idx on error would keep both sensors and
-the cached state consistent.
+waveshare_gpio_regmap_config sets max_register =3D REG_VERSION without
+readable_reg or rd_table, so regmap_readable() returns true for all
+registers 0x00..0x99.
+
+With CONFIG_DEBUG_FS enabled, reading the regmap registers file runs
+regmap_read_debugfs(), issuing back-to-back repeated-start reads without
+holding state->xfer_lock or waiting xfer_delay_us, which can disrupt
+concurrent GPIO or backlight writes.
+
+Setting readable_reg (or using a separate regmap_config) to mark
+registers unreadable when !state->info->read_id would avoid this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-qmi8658-v2=
--v4-0-906a33f141f3@yosoro.hk?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_3C94F3588A3=
+C2BB563790CEA93BC85631C0A@qq.com?part=3D3
