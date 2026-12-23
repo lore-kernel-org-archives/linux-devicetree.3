@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798016341;
-	b=cvFkgK+M0iBEIIxhRH9uruQfLyvmUg/VQuJ3D+ef+uXcr+NB5ASsGSfgRGntU9mOcXg8
-	 f+VZXTekbBDz6W02XVYOxoZT2J8kG3tXwQnajk4Wexw316lXOMKS2Q6ho4gILwn07eXx6
-	 6xDimQyF/JmTN0gRVpA0XYExhKM/0BtGPtxM3Zuf+XkPaYHSr5t0yI4IXkF9IY6wmNAVG
-	 r+RemWH/FGfmuHfRduutZbbHM4cX3z14nVLy7Ga6QEI3N0YO4IEp4UYHqlTm3O3xgH3tR
-	 tWJ50aw3BfLiexyZUJtAq6cy3Tspk6HkY91RJNWqm+WdYAfCKJorXljZfwzlAG2sKLg==
+	t=1798016344;
+	b=REFepz3+fTFvVRgSRV2oozcroon1XAfyilqsBV4g86L4CZVeXYXsc70L1BaEJCvb/Sdp
+	 3mOs7yNCvo0OOBnD2QdU24feS4QLX7iJG1qJi7RkQysDWvAO55USgKj9iukYiZeKo5pfB
+	 2ZefkMhB49sKqzDxua8DxVNTrDBcUzzmOl+BkX/W4ZTSSa4Z9lmgNDaKr7eEm0nvJr1BH
+	 eFgDcXHr+0jIfyW7+XYvkx6Pb8IN5rKOPBfVvI/kS91XuJraGB4gthfGz+taOpjAWIe9K
+	 LkFZhGwbSuoQum8v532r/IG0orR7MbrdZvV37pFeLP2uUnQES1F7I9kFUtxxwxG3mIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798016341;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798016344;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=a+V07TMNCK+oG9KHYgTneLOSTukYXGtIHG1Pyk5xEck=;
-	b=u/h8HRHwHtpV6+WqHVXngcuxtaYr8uM9du3H4fmMyGVRnUAvkcho17PAPTQrltOOqvwb
-	 WKW3/4h76jcd2YT7dFXMJ8Bj2yE+2J7je68J7OCyn5UHtwU48fyw5+3cp+izruWro6DV8
-	 UCkUsJjEIl/NcM/ca0ba/QFBKgZTpDepYUghzMP+VLpbPZo2tAmua3BFrqKhlpVU/vkle
-	 l3j5jGwGmxpMFJSod0DD4rXQoh9ILFBUDrRzxwib+RHTAOASmr1j+DVVlNtTpE9wt4R47
-	 7DbGp20/mVYkfRRCyF0jG0vcHPT/3uoxj6GT8Ds+16FaQWCxqYAUmDeAc+pk7kFHrow==
+	bh=8Fa4diVlWDeu3XttjWrSZubBPXg2lFdb3UFzCcI5bao=;
+	b=BXE1lD5oM1hTbNchRLv7dr2GTq6phRE95Zjd2G1Auo9uUCcOtSHRx07cv3heldrJhRzh
+	 KVR4mnaY22z7jToT31lSvoWcNdr1xK0PgmDvTiOKKYDB1CUjlaSidRnWt79BzwFji39sG
+	 E5m0EePSNyoEuuinDEE8uLGZGmU/QwHcEkE7aKtkQwZTv0xgw+C6IsXS1tFWT2x/Dn1M8
+	 ExLNAQaYH7753+FFCSnP2IoiHd7XGJW7w23tJn4s7TgQa+oK+IyR2bgR/QpG/kzstWX2i
+	 R269NKBoe0HL7i8CjEqQFrtwe6FYSCWgxfviTIyVzH+ohgALjIikOS0TscE7GDHC3bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S8eL1XUC;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FdlkaygO;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oUPLxHbA;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Guze+0x6;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42200606A337
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 08:59:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42200606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21979606A33B
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 08:59:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21979606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S8eL1XUC;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FdlkaygO
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7p34w813399
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 08:58:59 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oUPLxHbA;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Guze+0x6
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7p7jh2100260
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 08:59:02 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	a+V07TMNCK+oG9KHYgTneLOSTukYXGtIHG1Pyk5xEck=; b=S8eL1XUCUTmmvN1o
-	aHv8qRk2T7snXp1nPFC7sCbJIuHd6iX6OdtDWKqH+m8XyYlxHSO+m2XIp3kiqXQZ
-	6pXzZFcEuI61hXdQNu0UCc1TpinaFkX6icEKic6gThrHeU7ejC4uX8MbJrGVinTo
-	nVD4wNCl4SeFjC0arSQ6WevPhC6/pQzgKc3gEqA+/kVpbfF+AXBTKKimiTrbMR0p
-	eJMAgfIrIAYKKH5m4jQgGaIlhWO5MksZTuUVclA3THASYqqu/f0P7bBa8tfVQQWo
-	2ambMozjHDh+cXs0YFa82K56AeRfDxgwOwH+xuX4hRAmUlKUjc+1r7LnFKx0gdtg
-	YJws3w==
+	8Fa4diVlWDeu3XttjWrSZubBPXg2lFdb3UFzCcI5bao=; b=oUPLxHbA4mJHip7G
+	dYgghycP73IeewqB/A9POPxMb+cwkuWWUtrzaM0MqN9j3iWzPURdTNtn3Rgz6I32
+	nM2QyWDnRszOXuN94n9hmQZuBvayuvY7xQS2EFgSOoWtHfwU/XCBjI4kLNtsq+93
+	K6LLgVopCkssrQp0pEbegY0jwcYRJEcUUY8gn4bzkoW7/uH71ZffNVuojwWblA1D
+	bQ5zBHU4IqzINIC3H0ARTQjxIDVebs5dAmgySpLzh2MGSMkBuUSZGOxGYN0iQQXc
+	8bkGVHPk2Q332z9aSe36Dp53E0C9P2dFLPhL4IyE77aFPF0k5wSCB/e6fY9PQMm2
+	ttkBMA==
 Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqr30c3rx-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqwacavy6-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 08:58:59 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f1a5506329so17359555ad.0
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 00:58:59 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 08:59:02 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f17334f36fso16129315ad.3
+        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 00:59:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798016339; x=1798621139; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798016342; x=1798621142; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=a+V07TMNCK+oG9KHYgTneLOSTukYXGtIHG1Pyk5xEck=;
-        b=FdlkaygObf0eDJPI8WHhGr3ctv/Q5kjQ83lbQLhujvOEHqJTf+BqpOEOF5xRElz5xa
-         HOEVrSf19u+JHLs188EqZGbr/do6yAucHWtTWgcamwfN8E3G7s4qyHADkLMZCc/xKEpa
-         cE4v7nWgFORUiboBVZF8GTWAHL5+q4U4uShmsV9Ew6odcP306SN0jMkeaAQG0tkFRyir
-         MB106Atq2grhhOA//KV+7uNPLFRsxXPAL3QcWV0QtSS2OrcrjO48EGsGmrR3MzJqtV9X
-         fjfgt1IiLFdpC2tz2JRcx6NOItD4do/yyptyPPlZxwPmXetl7f6q2fJKUfbVV1ww7Xos
-         tWrQ==
+        bh=8Fa4diVlWDeu3XttjWrSZubBPXg2lFdb3UFzCcI5bao=;
+        b=Guze+0x6geytTlSO2gIdCNDzFU7Dgp5pcLftRv/EFgk4aA9BameR8D1PsBo2kGXEVy
+         QQlb2KPJVKxdhPziWmdHhP7hDpefdNvwhatJzbIjJawIWZ8WyiXy71zCj1ogeCskD91F
+         uRMGGxKwQeU2Jx49/+1nl37mHY22ge+LvnAfyt+QVaadb1V3lsP6Oy5YYZ35jjil6j2s
+         iWzciq/1PhNcJd3Hkh5kCvr0f6On5FGspI4XPvH+UDZAqvtYQQMFknQa1Wkq2XJn9siB
+         ZdNaAiS3wBq7mQANQLI2hfdvKmdrWwqP67HnvOuReaXpOxKJkDGj6706URluCD22dMXF
+         oMyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798016339; x=1798621139;
+        d=1e100.net; s=20260707; t=1798016342; x=1798621142;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=a+V07TMNCK+oG9KHYgTneLOSTukYXGtIHG1Pyk5xEck=;
-        b=dYYlDvyTGYJ1tZgJ89uLEnz77Ir0gQ+Y6j7i0XSBRYluPH3YOl1d5c/wGq/vFBOWKG
-         SV6GH478bnzEUEMQvfDjUbuDVvJodwlq8t+MBWfgM0SQCOATCwLJWZ3CS6mVX8JxipwJ
-         Z2JQFlzD1qKOcfyBYX0dA1qTDOsJ3SQPtaqz5sQcmDlCensN+aMGcGhmuXJgO7ry9z4F
-         L8wzpWb2ddxt1F3J5aOvaqeIPBuBzswDjBZ+ApkGUGn/ahbzuDWgjLgs+Q4o5hRK/GvT
-         C1eY5g6eMAS8LMtDD1FpRo1UI6wS5covRleGlI34zu6uYBlCiKmOkAE4p+alSUGd5l3g
-         TJ+w==
-X-Forwarded-Encrypted: i=1; AL+hErEG2OB+I6ltxPNQny1DjerSPSK3AT6KJyio3myz3pMrWwNGaJfQ8Im9Un9F8I4DbUH9dl8oHZe29PbV@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNZg4BSiMvF7SYMQte8FeRrpJ/lfbkTdCQSI6PXqiaArbOIo96
-	qm26XR5FemVM2aQGpwsrduXeqPQKjtkgW6V0ShlkjvwTnL9JZruUQktCNKJ5aDBB+pirdbY+VdW
-	oQxgt61jPoEiNnnQFWGM59xrzBGjbDUUR+BZU3Otg6pRMd8vuNX5JC1IjEcnLB7NG
-X-Gm-Gg: AZFdTZc6JYvObF61MbZ3w3w4ke0GwlHZ3qqY8YAN+tRhGlAPMnm+LiH1L0tJmtchbii
-	hpoY0+2YIRY3qFmPWTPRYF1kcheW3AjUfkVIqCzH31ldZLIU12ZUatWXVYeWnLzXtKyKM7d5q03
-	eVSDoLCHenCEez9MaZz1xf0+WMf97FL8ZiOKaisE3hpvURV//cNTcffDk3jtvwb9zhRa1gMUibg
-	q8t7b5GCypR2HhT9shf501ykxb0Qn6+hB1/Jlj3+mQqMW2TpXA93AkaHI4cXL7gXNhWpnyUgwmC
-	doJ5ujYqDIIUyir6VzhCeJs/s5n7WX28m04N81ZQdc0DTnuVoa+lVl4QZpCoqxclzjwZ9LSa04g
-	yRA0ST8jtjy4hXgKHyNyXYHolfeQ9nACj5qz/BhfS2wmwf4zfMFh4wyLzzAm3w3Xz0W4b26zdIC
-	0PippzaSDCZ+NdMwPGVgvV+MIQxybUv+9uN68KR22HBAHg/NtyNQ==
-X-Received: by 2002:a17:903:3c0c:b0:2f7:3c0a:57d5 with SMTP id d9443c01a7336-2f77227fb7fmr33310025ad.34.1798016338326;
-        Wed, 23 Dec 2026 00:58:58 -0800 (PST)
-X-Received: by 2002:a17:903:3c0c:b0:2f7:3c0a:57d5 with SMTP id d9443c01a7336-2f77227fb7fmr33309785ad.34.1798016337417;
-        Wed, 23 Dec 2026 00:58:57 -0800 (PST)
+        bh=8Fa4diVlWDeu3XttjWrSZubBPXg2lFdb3UFzCcI5bao=;
+        b=rKMGw13DhbbaedeBcSMA60diHagL7XD2iexQIAbxMQdGz243OCclAtdTH0TJy832f6
+         AXd73BkXwZdm9Tld31Ji/X2dxDi22caVQ7tT3hACSU04uTEI/xMEkMPA6ZrJa1LX5dQx
+         OrmeJ99OURTWP1Up12aeSvhpj028h8/Z74pvwA3ZdLWKJmCbboKewWvPQ8L8H1HKJFIB
+         ecFii+maxkK6VUESst4ni0R1U1YEF3Zxs9PqGgFd0ObQ0oiaLcQ6zjjGOquIVDxmbswV
+         CAK4ESMNF3pWPDWLAHxL7/jc3rkioLdGcs++IVBCd40TtKI1ujzBYtgc9xN3mpekY9b1
+         7ghA==
+X-Forwarded-Encrypted: i=1; AL+hErFWd/CP6R8tVFxKtOWLtiudMdkZiiki7hmUrPM9YIwDsQFWXlx7TAL9N95QQXMieEtgSOnUtiYkTrsy@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/N64Lqh3Krz3Wv70b/8Ze99ezbXuRoKmHvEmS8vdvWrfJdLTQ
+	tBMRUY/DnwhQ+2/3WfIMsvy2+nOMbCTvwCW5/MoW6XualPQD41TX3z9fcRzxJrC65puBNKspV9q
+	WB7BkJ8OC/5MIWWyaOqMO9vhEhm51VxjNKTJFpcJqqkJhQI2EmrK+vzQZ+IhtbkP0
+X-Gm-Gg: AZFdTZcnQDbRKP8bf8JL5U9i5u9UlnjdllVjUyseP9Btoa6+4D7OSAdF7epMjOVAakJ
+	oPeoDgXFSX6yfMtbgodflSWQCyjiUO2DA8XpPqT5xzxfW3utNtXn+DWwmaXJRpxXxTv3nqIyxCJ
+	/BCIX5SQMszaftMhuGVqh/Qmg9+BIBu4Ee/vJDs24OncF8aP2df7gRfwfbhHddJc6A26yYkQVbU
+	aI+hkfoGoYgjYrpX47U30CyFS6D57kyUM8aDS8xkdQVSkdNc9HHX7t88Xqh6KEuw0J0Gt1iMDsR
+	kuTvxWCWNAxLiBSbVwbULLznruX4U9KUHrh49Pnwlvk5f3MCBjGE/RhO0VpNqpmOyFpPv5XV25T
+	A+q3AMsHqlOumaLi857T6oRLAwVlRYP0hsBuaQ7tdB0Rhdqcw1M3T8J4BZ5PqodaLu8kT/R+ZRJ
+	XppLrXgRfZEyPr1KZN0w6b+Xr6umn0g6lU6m/udMtOB2yCVWXcUA==
+X-Received: by 2002:a17:903:230f:b0:2f7:5a9a:f277 with SMTP id d9443c01a7336-2f7715776e9mr37858415ad.0.1798016341807;
+        Wed, 23 Dec 2026 00:59:01 -0800 (PST)
+X-Received: by 2002:a17:903:230f:b0:2f7:5a9a:f277 with SMTP id d9443c01a7336-2f7715776e9mr37858145ad.0.1798016341337;
+        Wed, 23 Dec 2026 00:59:01 -0800 (PST)
 Received: from yushli-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51bf4dsm88882175ad.66.2026.12.23.00.58.53
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51bf4dsm88882175ad.66.2026.12.23.00.58.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 00:58:57 -0800 (PST)
+        Wed, 23 Dec 2026 00:59:01 -0800 (PST)
 From: Yushan Li <yushan.li@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 16:57:04 +0800
-Subject: [PATCH 3/9] firmware: qcom: Add dump table driver
+Date: Wed, 23 Dec 2026 16:57:05 +0800
+Subject: [PATCH 4/9] arm64: dts: qcom: lemans: Add dump-table node to SRAM
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-memory_dump-v1-3-d2c00c463ee4@oss.qualcomm.com>
+Message-Id: <20261223-memory_dump-v1-4-d2c00c463ee4@oss.qualcomm.com>
 References: <20261223-memory_dump-v1-0-d2c00c463ee4@oss.qualcomm.com>
 In-Reply-To: <20261223-memory_dump-v1-0-d2c00c463ee4@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -131,1030 +131,76 @@ Cc: Jonathan Corbet <corbet@lwn.net>, Jie Gan <jie.gan@oss.qualcomm.com>,
         linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
         Yushan Li <yushan.li@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798016320; l=34025;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798016320; l=1210;
  i=yushan.li@oss.qualcomm.com; s=20260518; h=from:subject:message-id;
- bh=B8zMMmoKJPvvXxBfe29cyom2gVeOqLk1UnlbZztGwpg=;
- b=obZT5pUrxmoov28bAc8FxotKLIibFu/o6Rjd0wqLr73liwpqIXu+zWCWKvXADhSJ0dEEWSqdX
- SpRhD/Th5o7B+XxiETDq//0TUnZ4u1LudzTBGCGbLSdKeRpTMNdAYXJ
+ bh=ACmUHen0uKvfoAqX7EBA2w2Jr1ruqR9M2nTB4xV+/A4=;
+ b=L7Dtfv5bNuwwGvNV6LIfDnY0tjrHGB785/MMvkx1PHJGD7oS7GO6+aw0TJ3uy1f27tyPB+Amq
+ 8hKyoypJW5KCwhxOR61nzCp8zSZVdgtfLMIBB4OOq07IJ24yQiqeqfO
 X-Developer-Key: i=yushan.li@oss.qualcomm.com; a=ed25519;
  pk=GNPNDTyE7g8bLMhurnY05ASKFhtWcXHWQBt4AVdKb0I=
-X-Proofpoint-ORIG-GUID: ZAfUxSUGZW9auuXsJ06e5tSYyRjeiy7z
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzMyBTYWx0ZWRfX5Zi1q6Mk7Ody
- zHEuiBbQukkfNazZGP0HnbmzuOlWIq7huLbAC/Pp9V6PX2iA3lMmDf1ZLsG4s1y+x8N3cb+rBym
- x/DRx0tKUUiRVGBsNk8U6rCsRzo/qLk=
-X-Proofpoint-GUID: ZAfUxSUGZW9auuXsJ06e5tSYyRjeiy7z
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzMyBTYWx0ZWRfXyU5d5LLW49PY
- o7NHHv4A4S6yLw51id0dIdBzU3ggQQYs/g8yEo3dNoI57KRzElSip34ApviOjMU6pcGQjOlVeB1
- OrepUzjf6sZ/n72hVrHARVAiGonsu/pQJRiDOIzmshHDf79wZtxoAWvDhl3wUsO/z1caED8nZg6
- 0Yiu1xKMjc8xwCRJFk5JCckr3e6rYJt/WZeY5FrW4BkA3WpoUWJpOWiHMKSsyWQKHuJ5CMfBeph
- vepW2OVz0dDhhTsOV4Dnhd5KUCbzruXz1Wc2s3ye4jp0xZyLsJHpF6XQnQG5+YkKmDwmddw5aw8
- KRxWyITFFlINKyvSp9ehDZpDghPQYA4fmY/QJ0j1xn6ll0VhBTC9cCPe5qjanRRSStRWUQ2yV0G
- ZFtuDN0SyL9akNjZ5KiZKN9dA1egEzchdg6ZA+ADTaDLmKu6ME9riNQkbqjaB/6BIOByOkauLT5
- 254l3obAuuri9Gqvgqg==
-X-Authority-Analysis: v=2.4 cv=CLu/zhrD c=1 sm=1 tr=0 ts=6b2b8d53 cx=c_pps
+X-Proofpoint-GUID: ob0wnVoZKBCvDRp3O1BExeQe2b-DWmfU
+X-Authority-Analysis: v=2.4 cv=dqZOmFg4 c=1 sm=1 tr=0 ts=6b2b8d56 cx=c_pps
  a=cmESyDAEBpBGqyK7t0alAg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=YL6Xjd1eAAAA:8 a=08Io2cDm1A1iXTDRtisA:9
- a=v7XWuUgA-PaWwpUK:21 a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22
- a=yLS1KB8ZbIgHeRWbGdJx:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=CwaOhjkCwhcN7lXlxcYA:9 a=QEXdDO2ut3YA:10
+ a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzMyBTYWx0ZWRfXwIO9VGgecV1b
+ eU/aXlv5oSPTR3zscRUVgVyWrWaxiOQLEZEgS+JZw4/l8wPLh4S8K8SZQngjiDlv8CSKTuZpqOY
+ Zd2M5yRFzWlPiW06tGuxKbMR7wBVSpI3lESuiOsnZYxu5G+WqXH3gg+3R1EK8baxyv8U4J40yzg
+ moF6ed9N3BvxrgOzsRlOiwGle6bQdvy9hQeM2wMkapAlJsEpxssHA+yuCPt0Xmyzc7g+1OnoPnb
+ EIx1FGK63iU3qjV9q8hajHTzDMMLqjKAfmWoHY+aLgVqgdBb+CkOoaYGI7ph+3w1QIrdxc6c+Kt
+ xiu3GfNNTwb0GzQK/BWy296O3PBJCoBL2FBGICbtRi6XDGvk4akWaqrq0hJ49BdwbjX8kEeGPx9
+ Z/HGwV2tAbCgnAkk/T+ZUDtxM+uD/xlDIEHuFcyuo8452BpTUiT/tnJ/3d9IUnsD3QWiYJSv1CT
+ SQM+RYba+NPtwRYGwFg==
+X-Proofpoint-ORIG-GUID: ob0wnVoZKBCvDRp3O1BExeQe2b-DWmfU
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzMyBTYWx0ZWRfX54BhnS0L20kx
+ Lsmbe2JHM0LYTdT8aNxbNQoyW+X2spf8TVyFdgrUZ2YZxcs4iQhulxYqTLva4W+rFIOfW3a30OZ
+ 3jur/oYRBYSTzzimFfMaMoSs68mWqfQ=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 malwarescore=0 suspectscore=0 spamscore=0
- phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230033
+ impostorscore=0 malwarescore=0 spamscore=0 phishscore=0 adultscore=0
+ priorityscore=1501 suspectscore=0 bulkscore=0 clxscore=1015
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612230033
 
-After a crash that ends in a warm reset, firmware can already
-collect a raw DDR dump when the kernel has enabled download mode
-through the qcom_scm download_mode parameter. State that never lives
-in DDR, such as CPU context, cache and TLB contents or PMIC and
-RPMh registers, is only captured if firmware has been told to do so.
-Firmware cannot capture every possible region unconditionally, as
-that would need a preallocated destination buffer for each of them,
-and which regions are useful differs between platforms and with what
-is being debugged.
+After a crash that ends in a warm reset, firmware finds
+the dump table through two words kept in always-on SRAM:
+the physical address of the table and its total size.
+Their offsets are fixed by the SoC's SRAM layout.
 
-Add a driver that lets the kernel make that selection. It reads a list
-of regions (name, id and size, plus an instance number on SoCs whose
-dump table entries are 56 bytes) from the regions= module parameter,
-which can be set through bootconfig, allocates a single DMA-coherent
-buffer for all of them and builds the two-level dump table that firmware
-expects: a base table pointing to an apps table, whose entries each
-describe one region as a struct qcom_dump_data header followed by its
-buffer. The buffer is shared with the secure world through a SHM bridge,
-and the base table's physical address and total size are written to
-always-on SRAM so that firmware can find it after the crash.
-
-The driver does not collect or parse any data itself; firmware fills
-the registered regions at crash time.
+Describe them with a dump-table-sram node under the SRAM.
+Lemans firmware parses 48-byte dump table entries, hence the
+qcom,dump-table-48 fallback compatible.
 
 Co-developed-by: Jie Gan <jie.gan@oss.qualcomm.com>
 Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
 Signed-off-by: Yushan Li <yushan.li@oss.qualcomm.com>
 ---
- Documentation/admin-guide/index.rst           |   1 +
- Documentation/admin-guide/qcom-dump-table.rst | 152 ++++++
- MAINTAINERS                                   |   1 +
- drivers/firmware/qcom/Kconfig                 |  15 +
- drivers/firmware/qcom/Makefile                |   1 +
- drivers/firmware/qcom/qcom_dump_table.c       | 635 ++++++++++++++++++++++++++
- include/linux/firmware/qcom/qcom_dump_table.h |  89 ++++
- 7 files changed, 894 insertions(+)
+ arch/arm64/boot/dts/qcom/lemans.dtsi | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/Documentation/admin-guide/index.rst b/Documentation/admin-guide/index.rst
-index 37456e08fe43..15796cc43fca 100644
---- a/Documentation/admin-guide/index.rst
-+++ b/Documentation/admin-guide/index.rst
-@@ -75,6 +75,7 @@ problems and bugs in particular.
-    init
-    kallsyms-lineinfo
-    kdump/index
-+   qcom-dump-table
-    perf/index
-    pstore-blk
-    clearing-warn-once
-diff --git a/Documentation/admin-guide/qcom-dump-table.rst b/Documentation/admin-guide/qcom-dump-table.rst
-new file mode 100644
-index 000000000000..38cb6f0a5ad6
---- /dev/null
-+++ b/Documentation/admin-guide/qcom-dump-table.rst
-@@ -0,0 +1,152 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+===================
-+Qualcomm dump table
-+===================
-+
-+Overview
-+========
-+
-+On Qualcomm SoCs the boot firmware can capture additional state after a crash that
-+ends in a warm reset, on top of the contents of DDR, such as CPU contexts, cache
-+contents or trace buffers, and make it available to a post-mortem tool. To find
-+that data the firmware walks a *dump table* that the kernel builds in RAM and whose
-+address the kernel publishes in IMEM. Each table entry has a firmware-defined
-+identifier and points at a buffer of a size given by the configuration.
-+
-+Syntax
-+======
-+
-+The regions are given by the ``regions`` parameter of the driver, as a list of
-+entries. The firmware of some SoCs tells apart entries sharing one ``id`` by an
-+instance number. Whether the ``instance`` field is required depends on the SoC:
-+it is required if the IMEM ``dump-table`` node is compatible with ``qcom,dump-table-56``
-+and not accepted if it is compatible with ``qcom,dump-table-48``. The syntax is::
-+
-+	qcom_dump_table.regions=<name>:<id>:<size>[,<name>:<id>:<size>...]
-+	qcom_dump_table.regions=<name>:<id>:<size>:<instance>[,...]
-+
-+``name``
-+	Name of the region, at most 31 characters. It must not contain ``:`` or
-+	``,``, which separate the fields and entries.
-+
-+``id``
-+	Identifier of the dump data, as defined by the firmware's dump table format
-+	(see `Dump data identifiers`_ for the known ones).
-+
-+``size``
-+	Size of the dump buffer in bytes. Must not be zero.
-+
-+``instance``
-+	Instance number of the dump data, to tell apart the regions sharing one ``id``,
-+	for example the same kind of data of different CPUs.
-+
-+``id``, ``size`` and ``instance`` accept decimal, octal or hexadecimal values.
-+The parameter can be repeated, and the entries of all occurrences are combined.
-+Entries which are malformed, which have an ``instance`` the SoC does not accept
-+or lack one it requires, or which reuse an ``id`` (together with the ``instance``,
-+where there is one), are skipped with a warning.
-+
-+The driver can be built in or loaded as a module. When built in, the parameter
-+is taken from the kernel command line. When loaded as a module, it is passed
-+by the tool which loads the module: ``modprobe`` takes it from the kernel
-+command line, while ``insmod`` needs it on its own command line. The driver
-+cannot be loaded without a region, and when unloaded it withdraws the dump
-+table from the firmware before releasing the buffer.
-+
-+Dump data identifiers
-+=====================
-+
-+The identifiers below are part of the dump format consumed by the firmware.
-+The driver does not interpret them, they are passed on as given in the
-+``id`` field of the ``regions`` parameter. Which of them a SoC supports is
-+defined by its firmware.
-+
-+CPU context and scan-dump
-+-------------------------
-+
-+===============    ====================================================
-+``id``             Dump data
-+===============    ====================================================
-+``0x0-0x11``       CPU register context, one id per CPU (up to 18)
-+``0x130-0x137``    Scan-dump of CPU 0-7
-+``0x220``          Scan-dump of the SMMU
-+``0x221``          Scan-dump of the GPU
-+``0x250``          CPU context
-+===============    ====================================================
-+
-+Caches and TLBs
-+---------------
-+
-+===============    ====================================================
-+``id``             Dump data
-+===============    ====================================================
-+``0x24-0x27``      L1 instruction TLB of CPU 4-7
-+``0x44-0x47``      L1 data TLB of CPU 4-7
-+``0x60-0x67``      L1 instruction cache of CPU 0-7
-+``0x80-0x87``      L1 data cache of CPU 0-7
-+``0xC0-0xC7``      L2 cache of CPU 0-7
-+``0x120-0x127``    L2 TLB of CPU 0-7
-+``0x140-0x141``    LLCC data cache 1 and 2
-+``0x170-0x171``    L1 data cache dirty
-+``0x180-0x181``    L1 data cache MTE
-+``0x190-0x191``    L2 data cache MTE
-+``0x1A7``          L0 MOP cache
-+``0x1E7``          L2 victim cache
-+``0x202-0x206``    L2 TLDTCSP
-+``0x212-0x216``    L2 TLDTCMP
-+``0x230-0x23B``    Cache contents of CPU 0-11
-+``0x240-0x242``    Cache contents of cluster 0-2
-+===============    ====================================================
-+
-+Trace, power and platform
-+-------------------------
-+
-+===============    ====================================================
-+``id``             Dump data
-+===============    ====================================================
-+``0xE4``           PMIC register state
-+``0xE8``           Miscellaneous dump data
-+``0xEA``           Resource Power Manager (RPM) software state
-+``0xEC``           RPMh state
-+``0xEE``           FCM
-+``0xF0``           TMC-ETF trace buffer
-+``0xF1``           TMC-ETF trace buffer, always-on domain (SWAO)
-+``0xF3``           TMC-ETF trace buffer, SLPI
-+``0xF4``           TMC-ETF trace buffer, LPASS
-+``0xF5``           CPUCP
-+``0x100``          TMC-ETR registers
-+``0x101``          TMC-ETF registers
-+``0x102``          TMC-ETF registers, always-on domain (SWAO)
-+``0x103``          TMC-ETF registers, SLPI
-+``0x104``          TMC-ETF registers, LPASS
-+``0x105``          TMC-ETR 1 registers
-+``0x161``          MHM scan
-+``0x162``          GEMNOC
-+``0x163``          OSM registers
-+``0x164``          PCU registers
-+``0x165``          FSM data
-+===============    ====================================================
-+
-+Examples
-+========
-+
-+The command line can be extended with bootconfig (see Documentation/admin-guide/bootconfig.rst).
-+Each element of a bootconfig array becomes one occurrence of the parameter::
-+
-+	kernel.qcom_dump_table.regions="c0-context:0x0:0x800",
-+				       "etr-reg:0x100:0x1000",
-+				       "etfswao-reg:0x102:0x1000"
-+
-+The equivalent kernel command line is::
-+
-+	qcom_dump_table.regions=c0-context:0x0:0x800,etr-reg:0x100:0x1000,etfswao-reg:0x102:0x1000
-+
-+On a SoC whose entries carry an instance number, every region needs one::
-+
-+	kernel.qcom_dump_table.regions="c0-context:0x0:0x800:0",
-+				       "c1-context:0x0:0x800:1",
-+				       "etfswao-reg:0x102:0x1000:0"
-+
-+If no valid region is configured, nothing is allocated and the IMEM is left
-+untouched.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 89e33ec33fda..eedb308e1335 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -3614,6 +3614,7 @@ L:	linux-arm-msm@vger.kernel.org
- S:	Maintained
- C:	irc://irc.oftc.net/linux-msm
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git
-+F:	Documentation/admin-guide/qcom-dump-table.rst
- F:	Documentation/devicetree/bindings/arm/qcom-soc.yaml
- F:	Documentation/devicetree/bindings/arm/qcom.yaml
- F:	Documentation/devicetree/bindings/bus/qcom*
-diff --git a/drivers/firmware/qcom/Kconfig b/drivers/firmware/qcom/Kconfig
-index 54b9abfb6aad..a02b5ea7ccb2 100644
---- a/drivers/firmware/qcom/Kconfig
-+++ b/drivers/firmware/qcom/Kconfig
-@@ -75,4 +75,19 @@ config QCOM_QSEECOM_UEFISECAPP
- 	  Select Y here to provide access to EFI variables on the aforementioned
- 	  platforms.
+diff --git a/arch/arm64/boot/dts/qcom/lemans.dtsi b/arch/arm64/boot/dts/qcom/lemans.dtsi
+index 4e1755a7f2cd..897319d54733 100644
+--- a/arch/arm64/boot/dts/qcom/lemans.dtsi
++++ b/arch/arm64/boot/dts/qcom/lemans.dtsi
+@@ -3824,6 +3824,13 @@ sram: sram@146d8000 {
+ 			#address-cells = <1>;
+ 			#size-cells = <1>;
  
-+config QCOM_DUMP_TABLE
-+	tristate "Qualcomm dump table support"
-+	depends on QCOM_SCM
-+	help
-+	  Say Y or M here to let the kernel provide a dump table to the
-+	  firmware. The table lists non-DDR state, such as CPU context, that
-+	  the firmware captures into reserved memory when the system resets
-+	  after a crash, so that it is included in the ramdump and can be
-+	  analyzed offline.
-+
-+	  The regions are configured with the regions= module parameter, see
-+	  Documentation/admin-guide/qcom-dump-table.rst.
-+
-+	  If unsure, say N.
-+
- endmenu
-diff --git a/drivers/firmware/qcom/Makefile b/drivers/firmware/qcom/Makefile
-index 74c655856b0c..8b3780b7129f 100644
---- a/drivers/firmware/qcom/Makefile
-+++ b/drivers/firmware/qcom/Makefile
-@@ -10,3 +10,4 @@ obj-$(CONFIG_QCOM_QSEECOM)	+= qcom_qseecom.o
- obj-$(CONFIG_QCOM_QSEECOM_UEFISECAPP) += qcom_qseecom_uefisecapp.o
- obj-$(CONFIG_QCOM_PAS)		+= qcom_pas.o
- obj-$(CONFIG_QCOM_PAS_TEE)	+= qcom_pas_tee.o
-+obj-$(CONFIG_QCOM_DUMP_TABLE)	+= qcom_dump_table.o
-diff --git a/drivers/firmware/qcom/qcom_dump_table.c b/drivers/firmware/qcom/qcom_dump_table.c
-new file mode 100644
-index 000000000000..32f16fb61234
---- /dev/null
-+++ b/drivers/firmware/qcom/qcom_dump_table.c
-@@ -0,0 +1,635 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2014-2017, 2019-2021, The Linux Foundation. All rights reserved.
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-+
-+#include <linux/align.h>
-+#include <linux/cleanup.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/err.h>
-+#include <linux/firmware/qcom/qcom_dump_table.h>
-+#include <linux/firmware/qcom/qcom_scm.h>
-+#include <linux/firmware/qcom/qcom_tzmem.h>
-+#include <linux/init.h>
-+#include <linux/io.h>
-+#include <linux/kstrtox.h>
-+#include <linux/module.h>
-+#include <linux/moduleparam.h>
-+#include <linux/of.h>
-+#include <linux/of_address.h>
-+#include <linux/overflow.h>
-+#include <linux/platform_device.h>
-+#include <linux/scatterlist.h>
-+#include <linux/sizes.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+
-+#define QCOM_DUMP_TABLE_VERSION		QCOM_DUMP_MAKE_VERSION(2, 0)
-+
-+/* Maximum number of entries supported by a dump table. */
-+#define QCOM_DUMP_MAX_ENTRIES		0x150
-+
-+/* Room for the "regions" parameter. */
-+#define QCOM_DUMP_REGIONS_BUF_SIZE SZ_8K
-+
-+struct qcom_dump_table {
-+	u32 version;
-+	u32 num_entries;
-+	union {
-+		struct qcom_dump_entry_48 entries_48[QCOM_DUMP_MAX_ENTRIES];
-+		struct qcom_dump_entry_56 entries_56[QCOM_DUMP_MAX_ENTRIES];
-+	};
-+};
-+
-+struct qcom_dump_state {
-+	u64 table_phys;
-+	u64 shm_bridge_handle;
-+	struct qcom_dump_table *table;
-+	bool has_instance;
-+};
-+
-+/**
-+ * struct qcom_dump_layout - Entry layout parsed by the firmware.
-+ * @has_instance: Entries are 56 bytes and carry an instance id, otherwise
-+ *		  they are 48 bytes.
-+ */
-+struct qcom_dump_layout {
-+	bool has_instance;
-+};
-+
-+static const struct qcom_dump_layout qcom_dump_layout_48 = { .has_instance = false };
-+static const struct qcom_dump_layout qcom_dump_layout_56 = { .has_instance = true };
-+
-+static const struct of_device_id qcom_dump_of_match[] = {
-+	{ .compatible = "qcom,dump-table-48", .data = &qcom_dump_layout_48 },
-+	{ .compatible = "qcom,dump-table-56", .data = &qcom_dump_layout_56 },
-+	{ }
-+};
-+
-+/**
-+ * struct qcom_dump_region - One dump region requested through "regions".
-+ * @id: Dump data identifier.
-+ * @size: Size of the dump buffer in bytes.
-+ * @name: Region name.
-+ * @instance: Instance of @id, only used with 56-byte entries.
-+ */
-+struct qcom_dump_region {
-+	u32 id;
-+	u32 size;
-+	char name[sizeof_field(struct qcom_dump_data, name)];
-+	u64 instance;
-+};
-+
-+struct qcom_dump_pdata {
-+	bool has_instance;
-+	unsigned int num_regions;
-+	struct qcom_dump_region regions[];
-+};
-+
-+/*
-+ * Dump table layout
-+ * ------------------------
-+ *
-+ * IMEM (qcom,dump-table-48 or -56)
-+ * +------------------------------------------------+
-+ * |offset 0x000: qcom_dump_st.table_phys (8 bytes) |
-+ * |offset 0x724: total_size         (8 bytes)      |
-+ * +------------------------------------------------+
-+ *
-+ * DMA-coherent buffer allocated in qcom_dump_setup() (dump_vaddr / phys_addr)
-+ * +---------------------------------------------------------------------------+
-+ * | struct qcom_dump_table  "base table"                                      |
-+ * |   version     = QCOM_DUMP_TABLE_VERSION                                   |
-+ * |   num_entries                                                             |
-+ * |   entries[0]  = { id    = QCOM_DUMP_TABLE_APPS,                           |
-+ * |                   type  = QCOM_DUMP_TYPE_TABLE,                           |
-+ * |                   addr  = phys addr of "apps table" below }               |
-+ * +---------------------------------------------------------------------------+
-+ * | struct qcom_dump_table  "apps table"                                      |
-+ * |   version     = QCOM_DUMP_TABLE_VERSION                                   |
-+ * |   num_entries                                                             |
-+ * |   entries[0]  = { id    = <id of region 0>,                               |
-+ * |                   type  = QCOM_DUMP_TYPE_DATA,                            |
-+ * |                   addr  = phys addr of qcom_dump_data #0 below            |
-+ * |                   instance_id = <instance of region 0> } (56-byte only)   |
-+ * |   entries[1]  = { ... region 1 ... }                                      |
-+ * |   ...                                                                     |
-+ * +---------------------------------------------------------------------------+
-+ * |   struct qcom_dump_data #0 (name/addr/len of dump buffer  #0)             |
-+ * |   raw dump buffer #0      (size bytes of region 0)                        |
-+ * +---------------------------------------------------------------------------+
-+ * |   struct qcom_dump_data #1 (name/addr/len of dump buffer  #1)             |
-+ * |   raw dump buffer #1      (size bytes of region 1)                        |
-+ * +---------------------------------------------------------------------------+
-+ * |   ...                                                                     |
-+ * +---------------------------------------------------------------------------+
-+ *
-+ * qcom_dump_st.table       - kernel virtual address of the "base table" above.
-+ * qcom_dump_st.table_phys  - physical address of the "base table", also mirrored
-+ *                       into IMEM so that firmware can locate it after a crash.
-+ *
-+ * Each valid region gets one QCOM_DUMP_TYPE_DATA entry in the
-+ * "apps table", which references its struct qcom_dump_data header;
-+ * that header in turn points at the actual dump buffer located immediately
-+ * after it in memory.
-+ */
-+static struct qcom_dump_state qcom_dump_st;
-+
-+/*
-+ * Append an entry in the layout the firmware parses. @instance_id is only
-+ * meaningful, and only stored, for the 56 byte layout.
-+ */
-+static void qcom_dump_add_entry(struct qcom_dump_table *table, u32 id, u32 type,
-+				u64 addr, u64 instance_id)
-+{
-+	u32 i = table->num_entries;
-+
-+	if (qcom_dump_st.has_instance) {
-+		table->entries_56[i].id = id;
-+		table->entries_56[i].type = type;
-+		table->entries_56[i].addr = addr;
-+		table->entries_56[i].instance_id = instance_id;
-+	} else {
-+		table->entries_48[i].id = id;
-+		table->entries_48[i].type = type;
-+		table->entries_48[i].addr = addr;
-+	}
-+	table->num_entries++;
-+}
-+
-+static int qcom_dump_register_subtable(enum qcom_dump_table_ids table_id, u64 addr)
-+{
-+	struct qcom_dump_table *table = qcom_dump_st.table;
-+
-+	if (!table || table->num_entries >= QCOM_DUMP_MAX_ENTRIES)
-+		return -EINVAL;
-+
-+	qcom_dump_add_entry(table, table_id, QCOM_DUMP_TYPE_TABLE, addr, 0);
-+
-+	return 0;
-+}
-+
-+static struct qcom_dump_table *qcom_dump_find_subtable(enum qcom_dump_table_ids table_id)
-+{
-+	struct qcom_dump_table *table = qcom_dump_st.table;
-+	int i;
-+	unsigned long offset;
-+	u64 addr = 0;
-+
-+	if (!table) {
-+		pr_err("base table does not exist\n");
-+		return ERR_PTR(-EINVAL);
-+	}
-+
-+	if (qcom_dump_st.has_instance) {
-+		for (i = 0; i < QCOM_DUMP_MAX_ENTRIES; i++) {
-+			if (table->entries_56[i].id == table_id) {
-+				addr = table->entries_56[i].addr;
-+				break;
-+			}
-+		}
-+	} else {
-+		for (i = 0; i < QCOM_DUMP_MAX_ENTRIES; i++) {
-+			if (table->entries_48[i].id == table_id) {
-+				addr = table->entries_48[i].addr;
-+				break;
-+			}
-+		}
-+	}
-+
-+	if (i == QCOM_DUMP_MAX_ENTRIES || !addr) {
-+		pr_err("base table entry %d invalid\n", table_id);
-+		return ERR_PTR(-EINVAL);
-+	}
-+
-+	/*
-+	 * Table address stored in dump entries are physical addresses
-+	 * within the DMA-coherent allocation. Convert the stored physical
-+	 * address back into a kernel virtual address by computing its
-+	 * offset from the base table.
-+	 */
-+	offset = addr - qcom_dump_st.table_phys;
-+	table = (void *)qcom_dump_st.table + offset;
-+
-+	return table;
-+}
-+
-+static int qcom_dump_register_data(enum qcom_dump_table_ids table_id,
-+				   u32 id, u64 addr, u64 instance)
-+{
-+	struct qcom_dump_table *table;
-+
-+	table = qcom_dump_find_subtable(table_id);
-+	if (IS_ERR(table))
-+		return PTR_ERR(table);
-+
-+	if (!table || table->num_entries >= QCOM_DUMP_MAX_ENTRIES)
-+		return -EINVAL;
-+
-+	qcom_dump_add_entry(table, id, QCOM_DUMP_TYPE_DATA, addr, instance);
-+
-+	return 0;
-+}
-+
-+/**
-+ * qcom_dump_create_tables() - Create dump tables in the allocated buffer.
-+ * @dump_vaddr: Base virtual address of the dump region.
-+ * @phys_addr: Physical address corresponding to @dump_vaddr.
-+ *
-+ * Create the base table and apps table used by firmware
-+ * to locate registered dump regions after a crash.
-+ *
-+ * Return: 0 on success or a negative error code.
-+ */
-+static int qcom_dump_create_tables(void *dump_vaddr, phys_addr_t phys_addr)
-+{
-+	struct qcom_dump_table *table;
-+	int ret;
-+
-+	qcom_dump_st.table = dump_vaddr;
-+	qcom_dump_st.table->version = QCOM_DUMP_TABLE_VERSION;
-+	qcom_dump_st.table_phys = phys_addr;
-+	dump_vaddr +=  sizeof(*table);
-+	phys_addr += sizeof(*table);
-+	table = dump_vaddr;
-+	table->version = QCOM_DUMP_TABLE_VERSION;
-+	ret = qcom_dump_register_subtable(QCOM_DUMP_TABLE_APPS, phys_addr);
-+	if (ret) {
-+		pr_err("apps data table register failed\n");
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+/**
-+ * qcom_dump_imem_set() - Write the dump table address and size to IMEM.
-+ * @table_phys: Physical address of the base table, 0 to clear.
-+ * @size: Total size of the dump buffer, 0 to clear.
-+ *
-+ * Return: 0 on success or a negative error code.
-+ */
-+static int qcom_dump_imem_set(u64 table_phys, u64 size)
-+{
-+	void __iomem *imem_table_base, *imem_table_size;
-+	struct device_node *np;
-+
-+	np = of_find_matching_node(NULL, qcom_dump_of_match);
-+	if (!np) {
-+		pr_err("base table DT node does not exist\n");
-+		return -ENODEV;
-+	}
-+
-+	imem_table_base = of_iomap(np, 0);
-+	imem_table_size = of_iomap(np, 1);
-+	of_node_put(np);
-+	if (!imem_table_base || !imem_table_size) {
-+		pr_err("base table imem offset mapping failed\n");
-+		if (imem_table_base)
-+			iounmap(imem_table_base);
-+		if (imem_table_size)
-+			iounmap(imem_table_size);
-+		return -ENOMEM;
-+	}
-+
-+	memcpy_toio(imem_table_base, &table_phys, sizeof(table_phys));
-+	memcpy_toio(imem_table_size, &size, sizeof(size));
-+
-+	/* Ensure write to imem_table_base and imem_table_size is complete before unmapping */
-+	mb();
-+	iounmap(imem_table_base);
-+	iounmap(imem_table_size);
-+
-+	return 0;
-+}
-+
-+#define QCOM_DUMP_DATA_HDR_SIZE sizeof(struct qcom_dump_data)
-+
-+/**
-+ * qcom_dump_setup() - Set up the dump tables and publish them to the firmware.
-+ * @pdev: Platform device.
-+ *
-+ * Calculate the required memory size from the configured regions,
-+ * allocate a DMA-coherent buffer, create dump tables and
-+ * expose the base table address through IMEM.
-+ *
-+ * Return: 0 on success or a negative error code.
-+ */
-+static int qcom_dump_setup(struct platform_device *pdev)
-+{
-+	struct qcom_dump_data *dump_data;
-+	const struct qcom_dump_pdata *pdata = dev_get_platdata(&pdev->dev);
-+	size_t total_size;
-+	unsigned int i;
-+	int ret;
-+	dma_addr_t dma_handle;
-+	phys_addr_t phys_addr;
-+	struct sg_table qcom_dump_sgt;
-+	void *dump_vaddr;
-+
-+	/* For dump table registration with IMEM */
-+	total_size = sizeof(struct qcom_dump_table) * 2;
-+	for (i = 0; i < pdata->num_regions; i++)
-+		total_size += pdata->regions[i].size + QCOM_DUMP_DATA_HDR_SIZE;
-+
-+	total_size = ALIGN(total_size, SZ_4K);
-+	dump_vaddr = dmam_alloc_coherent(&pdev->dev, total_size,
-+					 &dma_handle, GFP_KERNEL);
-+	if (!dump_vaddr) {
-+		dev_err(&pdev->dev, "Failed to allocate %zu bytes for dump\n",
-+			total_size);
-+		return -ENOMEM;
-+	}
-+
-+	ret = dma_get_sgtable(&pdev->dev, &qcom_dump_sgt, dump_vaddr,
-+			      dma_handle, total_size);
-+	if (ret) {
-+		dev_err(&pdev->dev, "Failed to get sgtable, ret=%d\n", ret);
-+		return ret;
-+	}
-+	phys_addr = page_to_phys(sg_page(qcom_dump_sgt.sgl));
-+	sg_free_table(&qcom_dump_sgt);
-+
-+	memset(dump_vaddr, 0x0, total_size);
-+	ret = qcom_tzmem_shm_bridge_create(phys_addr, total_size,
-+					   &qcom_dump_st.shm_bridge_handle);
-+	if (ret) {
-+		dev_err(&pdev->dev, "Failed to create shm bridge, ret=%d\n", ret);
-+		return ret;
-+	}
-+
-+	qcom_dump_st.has_instance = pdata->has_instance;
-+	ret = qcom_dump_create_tables(dump_vaddr, phys_addr);
-+	if (ret) {
-+		dev_err(&pdev->dev, "Dump table set up is failed\n");
-+		goto delete_shm_bridge;
-+	}
-+
-+	dump_vaddr += (sizeof(struct qcom_dump_table) * 2);
-+	phys_addr += (sizeof(struct qcom_dump_table) * 2);
-+	for (i = 0; i < pdata->num_regions; i++) {
-+		const struct qcom_dump_region *region = &pdata->regions[i];
-+
-+		dump_data = dump_vaddr;
-+		/* The buffer immediately follows its qcom_dump_data header */
-+		dump_data->addr = phys_addr + QCOM_DUMP_DATA_HDR_SIZE;
-+		dump_data->len = region->size;
-+		strscpy(dump_data->name, region->name,
-+			sizeof(dump_data->name));
-+		ret = qcom_dump_register_data(QCOM_DUMP_TABLE_APPS, region->id, phys_addr,
-+					      region->instance);
-+		if (ret)
-+			dev_err(&pdev->dev, "Data dump setup failed, id = 0x%x\n",
-+				region->id);
-+
-+		dump_vaddr += (region->size + QCOM_DUMP_DATA_HDR_SIZE);
-+		phys_addr += (region->size  + QCOM_DUMP_DATA_HDR_SIZE);
-+	}
-+
-+	ret = qcom_dump_imem_set(qcom_dump_st.table_phys, total_size);
-+	if (ret)
-+		goto delete_shm_bridge;
-+
-+	dev_info(&pdev->dev, "table at 0x%llx, %zu bytes, published to IMEM\n",
-+		 qcom_dump_st.table_phys, total_size);
-+	return 0;
-+
-+delete_shm_bridge:
-+	qcom_tzmem_shm_bridge_delete(qcom_dump_st.shm_bridge_handle);
-+	memset(&qcom_dump_st, 0, sizeof(qcom_dump_st));
-+
-+	return ret;
-+}
-+
-+static int qcom_dump_probe(struct platform_device *pdev)
-+{
-+	int ret;
-+
-+	if (!qcom_scm_is_available())
-+		return -EPROBE_DEFER;
-+
-+	ret = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = qcom_dump_setup(pdev);
-+	return ret;
-+}
-+
-+static void qcom_dump_remove(struct platform_device *pdev)
-+{
-+	if (qcom_dump_imem_set(0, 0))
-+		dev_warn(&pdev->dev, "Failed to clear the IMEM table location\n");
-+
-+	qcom_tzmem_shm_bridge_delete(qcom_dump_st.shm_bridge_handle);
-+	memset(&qcom_dump_st, 0, sizeof(qcom_dump_st));
-+}
-+
-+static struct platform_driver qcom_dump_driver = {
-+	.probe = qcom_dump_probe,
-+	.remove = qcom_dump_remove,
-+	.driver = {
-+		.name = "qcom_dump_table",
-+		.suppress_bind_attrs = true,
-+	},
-+};
-+
-+static struct platform_device *qcom_dump_pdev;
-+
-+static char qcom_dump_regions[QCOM_DUMP_REGIONS_BUF_SIZE];
-+
-+/*
-+ * The parameters may be given more than once, which is how bootconfig renders
-+ * an array, and each value may itself be a comma-separated list. Collect all
-+ * of them in one static buffer: for a built-in driver this runs before the
-+ * allocators are up.
-+ */
-+static int qcom_dump_regions_set(const char *val, const struct kernel_param *kp)
-+{
-+	size_t len = strlen(qcom_dump_regions);
-+
-+	if (!val || !*val) {
-+		pr_warn("empty regions value ignored\n");
-+		return 0;
-+	}
-+
-+	if (len + strlen(val) + 2 > sizeof(qcom_dump_regions)) {
-+		pr_warn("regions buffer full, ignoring \"%s\"\n", val);
-+		return 0;
-+	}
-+
-+	if (len)
-+		qcom_dump_regions[len++] = ',';
-+	strscpy(qcom_dump_regions + len, val, sizeof(qcom_dump_regions) - len);
-+
-+	return 0;
-+}
-+
-+static const struct kernel_param_ops qcom_dump_regions_ops = {
-+	.set = qcom_dump_regions_set,
-+};
-+module_param_cb(regions, &qcom_dump_regions_ops, NULL, 0);
-+MODULE_PARM_DESC(regions, "Comma-separated dump regions: <name>:<id>:<size>[:<instance>] (instance requires 56-byte entries)");
-+
-+/**
-+ * qcom_dump_parse_region() - Parse one region spec.
-+ * @spec: Region spec to parse, modified in place.
-+ * @has_instance: Whether the entry layout carries an instance id.
-+ * @region: Region to fill in.
-+ *
-+ * Return: 0 on success or a negative error code if the region is invalid.
-+ */
-+static int __init qcom_dump_parse_region(char *spec, bool has_instance,
-+					 struct qcom_dump_region *region)
-+{
-+	char *name = strsep(&spec, ":");
-+	char *id = strsep(&spec, ":");
-+	char *size = strsep(&spec, ":");
-+	char *instance = strsep(&spec, ":");
-+
-+	/* A leftover spec means there are more fields than expected */
-+	if (!name || !*name || !id || !size || spec || has_instance != !!instance) {
-+		pr_warn("malformed region, expected %s, skipping\n",
-+			has_instance ? "<name>:<id>:<size>:<instance>" :
-+			"<name>:<id>:<size>");
-+		return -EINVAL;
-+	}
-+
-+	if (strlen(name) >= sizeof(region->name)) {
-+		pr_warn("region name '%s' too long, skipping\n", name);
-+		return -EINVAL;
-+	}
-+
-+	if (kstrtou32(id, 0, &region->id)) {
-+		pr_warn("invalid id for '%s', skipping\n", name);
-+		return -EINVAL;
-+	}
-+
-+	if (kstrtou32(size, 0, &region->size) || !region->size) {
-+		pr_warn("invalid size for '%s', skipping\n", name);
-+		return -EINVAL;
-+	}
-+
-+	region->instance = 0;
-+	if (has_instance && kstrtou64(instance, 0, &region->instance)) {
-+		pr_warn("invalid instance for '%s', skipping\n", name);
-+		return -EINVAL;
-+	}
-+
-+	strscpy(region->name, name, sizeof(region->name));
-+
-+	return 0;
-+}
-+
-+static bool __init qcom_dump_region_is_dup(const struct qcom_dump_pdata *pdata,
-+					   const struct qcom_dump_region *region,
-+					   bool has_instance)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < pdata->num_regions; i++) {
-+		if (pdata->regions[i].id != region->id)
-+			continue;
-+
-+		if (has_instance) {
-+			if (pdata->regions[i].instance != region->instance)
-+				continue;
-+			pr_warn("id 0x%x instance %llu of '%s' already used by '%s', skipping\n",
-+				region->id, region->instance, region->name,
-+				pdata->regions[i].name);
-+		} else {
-+			pr_warn("id 0x%x of '%s' already used by '%s', skipping\n",
-+				region->id, region->name, pdata->regions[i].name);
-+		}
-+		return true;
-+	}
-+
-+	return false;
-+}
-+
-+static int __init qcom_dump_init(void)
-+{
-+	const struct of_device_id *match;
-+	const struct qcom_dump_layout *layout;
-+	struct device_node *np;
-+	struct qcom_dump_region region;
-+	struct qcom_dump_pdata *pdata __free(kfree) = NULL;
-+	char *p = qcom_dump_regions;
-+	char *spec;
-+	const char *c;
-+	unsigned int num = 1;
-+	int ret;
-+
-+	if (!*qcom_dump_regions)
-+		return -ENODEV;
-+
-+	np = of_find_matching_node_and_match(NULL, qcom_dump_of_match, &match);
-+	if (!np) {
-+		pr_warn("regions are set but no IMEM dump-table node found\n");
-+		return -ENODEV;
-+	}
-+	layout = match->data;
-+	of_node_put(np);
-+
-+	for (c = qcom_dump_regions; *c; c++)
-+		if (*c == ',')
-+			num++;
-+
-+	pdata = kzalloc(struct_size(pdata, regions,
-+				    min_t(unsigned int, num, QCOM_DUMP_MAX_ENTRIES)),
-+				    GFP_KERNEL);
-+	if (!pdata)
-+		return -ENOMEM;
-+
-+	pdata->has_instance = layout->has_instance;
-+
-+	while ((spec = strsep(&p, ","))) {
-+		if (!*spec)
-+			continue;
-+
-+		if (pdata->num_regions >= QCOM_DUMP_MAX_ENTRIES) {
-+			pr_warn("entries exceed limit %d, ignoring the rest\n",
-+				QCOM_DUMP_MAX_ENTRIES);
-+			break;
-+		}
-+
-+		if (qcom_dump_parse_region(spec, layout->has_instance, &region))
-+			continue;
-+		if (qcom_dump_region_is_dup(pdata, &region, layout->has_instance))
-+			continue;
-+
-+		pdata->regions[pdata->num_regions++] = region;
-+	}
-+
-+	if (!pdata->num_regions)
-+		return -ENODEV;
-+
-+	ret = platform_driver_register(&qcom_dump_driver);
-+	if (ret)
-+		return ret;
-+
-+	qcom_dump_pdev = platform_device_register_data(NULL, "qcom_dump_table",
-+						       PLATFORM_DEVID_NONE, pdata,
-+						       struct_size(pdata, regions,
-+								   pdata->num_regions));
-+	if (IS_ERR(qcom_dump_pdev)) {
-+		platform_driver_unregister(&qcom_dump_driver);
-+		return PTR_ERR(qcom_dump_pdev);
-+	}
-+
-+	return 0;
-+}
-+module_init(qcom_dump_init);
-+
-+static void __exit qcom_dump_exit(void)
-+{
-+	platform_device_unregister(qcom_dump_pdev);
-+	platform_driver_unregister(&qcom_dump_driver);
-+}
-+module_exit(qcom_dump_exit);
-+
-+MODULE_DESCRIPTION("Qualcomm dump table driver");
-+MODULE_LICENSE("GPL");
-diff --git a/include/linux/firmware/qcom/qcom_dump_table.h b/include/linux/firmware/qcom/qcom_dump_table.h
-new file mode 100644
-index 000000000000..e866eb17713f
---- /dev/null
-+++ b/include/linux/firmware/qcom/qcom_dump_table.h
-@@ -0,0 +1,89 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (c) 2012, 2014-2017, 2019-2021, The Linux Foundation. All rights reserved.
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+#ifndef __QCOM_DUMP_TABLE_H
-+#define __QCOM_DUMP_TABLE_H
-+
-+#include <linux/types.h>
-+
-+/**
-+ * QCOM_DUMP_MAKE_VERSION() - Encode a major/minor pair into a dump table version.
-+ * @ma: Major version number.
-+ * @mi: Minor version number.
-+ */
-+#define QCOM_DUMP_MAKE_VERSION(ma, mi)	(((ma) << 20) | (mi))
-+
-+/**
-+ * enum qcom_dump_table_ids - dump table identifiers.
-+ * @QCOM_DUMP_TABLE_APPS: Applications processor dump table.
-+ */
-+enum qcom_dump_table_ids {
-+	QCOM_DUMP_TABLE_APPS,
-+};
-+
-+/**
-+ * enum qcom_dump_entry_type - dump entry types.
-+ * @QCOM_DUMP_TYPE_DATA: Entry references dump data.
-+ * @QCOM_DUMP_TYPE_TABLE: Entry references dump table.
-+ */
-+enum qcom_dump_entry_type {
-+	QCOM_DUMP_TYPE_DATA,
-+	QCOM_DUMP_TYPE_TABLE,
-+};
-+
-+/**
-+ * struct qcom_dump_data - dump data descriptor.
-+ * @version: Dump data version.
-+ * @magic: Magic value.
-+ * @name: Dump data name, the region name given in the "regions" parameter.
-+ * @addr: Physical address of the dump buffer.
-+ * @len: Dump buffer size in bytes.
-+ * @reserved: Padding.
-+ */
-+struct qcom_dump_data {
-+	u32 version;
-+	u32 magic;
-+	char name[32];
-+	u64 addr;
-+	u64 len;
-+	u32 reserved;
-+};
-+
-+/**
-+ * struct qcom_dump_entry_48 - dump table entry, 48-byte layout.
-+ * @id: Dump data or table identifier.
-+ * @name: Entry name.
-+ * @type: Entry type, see &enum qcom_dump_entry_type.
-+ * @addr: Physical address of the referenced dump data or table.
-+ *
-+ * For the platforms whose firmware parses 48-byte entries.
-+ */
-+struct qcom_dump_entry_48 {
-+	u32 id;
-+	char name[32];
-+	u32 type;
-+	u64 addr;
-+};
-+
-+/**
-+ * struct qcom_dump_entry_56 - dump table entry, 56-byte layout with an instance id.
-+ * @id: Dump data or table identifier.
-+ * @name: Entry name.
-+ * @type: Entry type, see &enum qcom_dump_entry_type.
-+ * @addr: Physical address of the referenced dump data or table.
-+ * @instance_id: Tells apart the entries that share one @id.
-+ *
-+ * For the platforms whose firmware parses 56-byte entries.
-+ */
-+struct qcom_dump_entry_56 {
-+	u32 id;
-+	char name[32];
-+	u32 type;
-+	u64 addr;
-+	u64 instance_id;
-+};
-+
-+#endif
++			dump-table-sram@10 {
++				compatible = "qcom,lemans-dump-table",
++					     "qcom,dump-table-48";
++				reg = <0x10 0x8>,
++				      <0x734 0x8>;
++			};
++
+ 			minidump_config: minidump-sram@1c {
+ 				reg = <0x1c 0x4>;
+ 			};
 
 -- 
 2.43.0
