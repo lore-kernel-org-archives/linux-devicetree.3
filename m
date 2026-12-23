@@ -1,106 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798017076;
-	b=hNYVDSMckGnYBYpTpaGi00EMylnaDgTaYOurE3lw/iSPG5VA/9L7Xv6uHN0ChXkW8kBg
-	 3J5Mp0eSoG/UQ8AcyG5ZU/Gaz9sHScufjb3GwBlGVogQlxkrWbFXi6QHDDhy3Dc0LjDfK
-	 ic/ppXSkb+iI+QWb2O305IidZ4wu4cUcg0iqj1naJq3b3JNf5a+KUcAgpgte2lxNILiE1
-	 wIHj5xDqR7/sg/Q+DKZxr3QNbpYJ4XdZqE2ZS0z8EdFb4nXuJIHiuLv9lU/fFy0hz5C3I
-	 3GwGX0vRxiFE15m1UBcraSxyu/JxKdIylWy5NquTV1g6paJqDeg2ZWJ4nWu/Sk2YriA==
+	t=1798017087;
+	b=iz5XsvHTRdlcpI4He3On1c/j+hpvR0L6u2jH5iYleZ3hwkrrRNtS+N+pBsBAU8uDgU1h
+	 pFvBnps89tIkRzTUA0oDgBWdr7W11hnz6Gp/ZgzB1iBq8j/Mp22J42P4nHtPpBMGyvuyC
+	 738k/zSTlNIjxBc82teKzPq7NvfnnYemtEnef7K5BrDNem/Owg6wD17rApHaNEzwV9qnM
+	 /fvqPuQI8X7oDNDuVgrMVm8UV8hqpnZAfIBqJpO1xSoJPO4bDihljqYZHyv+eyBv29qjL
+	 +XxH+dKS5pzObZDyAJl639zSDj7Fe4/TjllaFWqVF3HG4y/FpQ8T5VfkFyNzzKsbnFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798017076;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=YV1wy0vLBbx+aHkiOb9nkaz3kRRXl/jt1peWTUAK1Os=;
-	b=q306fgCMPMpHZ+RSL80oQFIqQihR/PDqbljBp7oNsRfoaYKKazyYGmteHGYrLLvIiW58
-	 kW1BkeBFuAJAx9XdS9TPH6UxWanAGd0AIHI2Vx/wvNWnF3+V6lOzfKZ1mM38cvLTh/slT
-	 g9gpUmsZcfulT11p6HLZCAn0MKHIXHwV2XuBnKi/Ik2k30xTvFDZeycJ1Sbn0qv6uZni9
-	 uVbVfcZlU8Rhel/xAKlPE+5B5VNdso8kBUVfPtLuDmyconB/sriFMBoSKMHS0Scpk0U2t
-	 uCAMkWoQ95S0GI3JIsTr3ATsODJ4enheQl+1JdeGkNUpfV7LcznfrrzrFbisY9EDTNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798017087;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=k8wtqrujSj6lLbeAHEBJJDZjvdCILuNPLWNZA6Z4heI=;
+	b=ci9lZSMuy/+6aLLOZ/YoPXpWJFkrAUtCz4HX0+0fuusbztVR8yyQE7oUbF7iw4K7nCho
+	 mjM3NqaB+N/PqNY3TfLvGMsvNWsxHCXpMpzWgu/wPfAXjRdZvnR68H2b7+u8gM0akW8Yw
+	 PyoSIxfq7LFuNanV3N1dd2jq7k7pFvLT7fCevwF+58WH65IO2v23bR3vaBVfNrp3Jluj1
+	 EjcX+Rm1yOSDzIfCcBHD91ZE/dJYFIVUvV8cqii9fzhpIt0QKFh8ycFOBbIrnXrtuKpEg
+	 /XgzO5GIYi5rimoY1Teq27+aKtwJXQ0AZwGj/+tDFLyY9c0ktopKagx8oO7jbMfuwBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="Ywopja/4";
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+XTMdHj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A88E8606A334
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 09:11:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A88E8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21074606A333;
+	Wed, 23 Dec 2026 09:11:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ywopja/4
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f13ac1b76bso561718f8f.1
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 01:11:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798017074; x=1798621874; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=YV1wy0vLBbx+aHkiOb9nkaz3kRRXl/jt1peWTUAK1Os=;
-        b=Ywopja/4DNnEpEu7OjPeHKk7A3/H//Nr+Ws3Sx+3doq40cP+sfa5HznxmMLwMr6+Ia
-         GbwZHWYhIVdOzV/NVANmp3Qca1qEX/a8A7q0YxvfI88LeP+mNWTkufcvF/kB2o5MLSG9
-         omJnul9r8i9KRiav7ntP0IiC8rYC8RmT66p6aPK6jpA3p95k3n+DaMX9/Jef5K7qarGJ
-         pJTrtWrSs/3/znDmaakjWYB9brBmch+NdzMrh0XcWatWJmntJzVfdp3v/Cqyolwj+He0
-         v+OvH8zWCodI9C3Mlwyt9Kr8zBR/EpdikBVevTXlTva6hHPW3qYkRuip/duyPIe3Z3A7
-         8t1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798017074; x=1798621874;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YV1wy0vLBbx+aHkiOb9nkaz3kRRXl/jt1peWTUAK1Os=;
-        b=vA2OWHT67Onb3WYt4PsS62JlP3sIBRhBlw243NhnjbQKQ+pG+fpJ7eNy9kQpZNz36M
-         D+KzHQhkenHON0DLTRBxhjiBcgfaxTulF1OWpDpCPwTUAswgE8desCSQG1bpqryHFnpf
-         VxlbWIDBZbJwPCFUFzEjZhIad1UaznHuhYkjcEu0OBEvc2gHbQCglv3dJ0JJAgQBcf9g
-         jw4O4KGCi1Fk4FZyicirWops7bZL4+SMEbbc24Z1j1DyjvWEo+lkUwtQfORvOi17jah+
-         Z86Iqso0iwO3hyRO9FO52ZVEKBi4Oc0joey/HdvZ/vGqJxOz908xp8RI6sLVc9G8CQom
-         E4hw==
-X-Forwarded-Encrypted: i=1; AL+hErEH1PDupwHjtrF5vbBvNwIpcFgHYxUkMyKnwqdAK0NcDKYTPMZOVvmSznzRZ7e+aNx8nNBrjD+LZdWx@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOuE9E9Vl6/hvDf0fWwGS/js9ngZzB8mPayOMNyb+h/0TLjgh0
-	7QchTRXvdqYKTq9kpdUFFHDG8UqrHaZ+nkdEjHv17MeTUYQ85sWEPy4dTxSwyHRP4x8=
-X-Gm-Gg: AZFdTZc6ruqPUKV2l0G5BkuMIOGN9a6XFtq5Af0YXHilePZrhLHyaeEc4YiJxxkixLw
-	OpZK5w7Jr1GX5t7nKXYeQjZ2WbJDmPKA9jMt3cM56hamvprDb3MlUm6XCRA4RcQvX7WdnbLmQ2S
-	4HtBhY/fPbDAr/zoGT2ITddP95rMkHXyZwiNfUWIt+EH9WFEVE4eVVGpSSQCOunZvAGiLcpw0OQ
-	psBAU+ZJs5FX2mHF1LXl0D8lF7VupBhPEWxtyuOxDYyUC7qTGJ9/xKXll7xO0M72b+n6ROcz1qY
-	om/VKPiUEY2Y2plzQrv577UOKpBeDm41dLwRfvsd0lbTWX+3Y/QQnFXZg1YWg/Q7ZbZPiBLsT0z
-	PsVrxT+soWpsoCKaAODUxgTBLKEIJkPVc5mNlqNhkNgtc6EzrWR51z3bHXsG3YqaLXEEE+pTIMI
-	SFnckxwfFDbhn45nZqAr8siPkN/V9u7KQaxSbfGtN67P8WCXxa1aXQX6r5gl7/ZAp9MKR+OLOSg
-	JRoEYa9wqkyPYkut/gOmJzxKw628kn7wEaZapQ1VZyzxp6p9ZnYyT79KJVJMSt1ySVImLotYzSk
-	rg+S3rPsaWZJI++W76rtPJQyc397sXqyXeiYCG5qZZTxlnFtgUJKLPQ=
-X-Received: by 2002:a05:600c:46d0:b0:4bd:ceba:e606 with SMTP id 5b1f17b1804b1-4bdcf8d0975mr93901035e9.23.1798017074041;
-        Wed, 23 Dec 2026 01:11:14 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc9667de5sm116187585e9.3.2026.12.23.01.11.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 01:11:12 -0800 (PST)
-Message-ID: <97fdf54576e6a422e89432801766d0d763256fee.camel@linaro.org>
-Subject: Re: [PATCH v2 00/18] iio: adc: add Samsung S2MPG10/S2MPG11 power
- meter
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>
-Cc: Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, kernel-team@android.com,
- linux-samsung-soc@vger.kernel.org, 	mfd@lists.linux.dev,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Conor
- Dooley	 <conor.dooley@microchip.com>, Lee Jones <lee@kernel.org>, David
- Lechner	 <dlechner@baylibre.com>, Nuno =?ISO-8859-1?Q?S=E1?=
- <nuno.sa@analog.com>,  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,  Peter Griffin
- <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, Alim
- Akhtar	 <alim.akhtar@samsung.com>
-Date: Wed, 23 Dec 2026 09:11:59 +0000
-In-Reply-To: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+XTMdHj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77F041F000D9;
+	Wed, 23 Dec 2026 09:11:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798017086;
+	bh=k8wtqrujSj6lLbeAHEBJJDZjvdCILuNPLWNZA6Z4heI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=S+XTMdHj30z1ChDY2ucNDEdOUgq3te6G5VPj6qYAHwlleSI8f5oG5XeMUA2ZHVf1i
+	 0u9nDPKJnXAY9YFek4C7qkSQkSF+MGhjQjkPjD/53k45ulMGbm1OjoA2KOfPGyNtcp
+	 xkDKPBfDKQ3eKTnmDSbBMVf9ca4q5BRKXebakgGNoMKK/a3c5VMOFt0qE/nqpFHKf5
+	 NfWTiHRccElOYBdhbjGc+y7r8p1F2Nm6TT5DOGyibUiESvhh7ECxHu6E63XOWFKp/F
+	 y7a3KQmvZak+vsocyxFtOJ+c5Bdtk351BayX9mGv6bTq4fWEj9g57LicL6eK7ohlzY
+	 8g2bFd+4SnLmA==
+Message-ID: <sashiko-outbox-285851@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 9/9] arm64: dts: qcom: glymur: Add dump-table node to
+ SRAM
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yushan Li" <yushan.li@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261223-memory_dump-v1-9-d2c00c463ee4@oss.qualcomm.com>
+References: <20261223-memory_dump-v1-0-d2c00c463ee4@oss.qualcomm.com>
+ <20261223-memory_dump-v1-9-d2c00c463ee4@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -110,18 +61,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Wed, 23 Dec 2026 09:11:26 +0000
 
-On Thu, 2026-12-17 at 22:34 +0000, Andr=C3=A9 Draszik wrote:
-> The Samsung S2MPG10 and S2MPG11 PMICs, used on Google Pixel 6 (oriole)
-> and Pixel 6 Pro (raven), contain an on-chip power meter. Each PMIC
-> measures the power or current of up to eight of its buck converter and
-> LDO outputs, and of three external rails sensed across shunt resistors,
-> using a multiplexed 12-bit ADC, and accumulates the power samples.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: qcom: second reg of dump-table-sram unreserved by
+  mmio-sram
+--
 
-Andy, Jonathan, thanks for taking the time to review this series and
-valuable feedback.
+commit 53fa03bfb6d0c180ccdc00d8df79f9cfb14e05bd
+Author: Yushan Li <yushan.li@oss.qualcomm.com>
 
-I plan on going through your comments in the new year.
+arm64: dts: qcom: glymur: Add dump-table node to SRAM
 
-Thanks,
-Andre'
+This commit adds a dump-table-sram child node with two reg entries under
+sram@14680000 in glymur.dtsi for the firmware dump table base address and
+total size words.
+
+> diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/q=
+com/glymur.dtsi
+> index 2e347c7e8f432..d9efec42fa803 100644
+> --- a/arch/arm64/boot/dts/qcom/glymur.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
+> @@ -8233,6 +8233,13 @@ sram@14680000 {
+>  			#address-cells =3D <1>;
+>  			#size-cells =3D <1>;
+> =20
+> +			dump-table-sram@10 {
+> +				compatible =3D "qcom,glymur-dump-table",
+> +					     "qcom,dump-table-56";
+> +				reg =3D <0x10 0x8>,
+> +				      <0x734 0x8>;
+> +			};
+
+[Severity: Medium]
+Does mmio-sram leave the second reg range (<0x734 0x8>) unreserved?
+
+sram@14680000 binds to drivers/misc/sram.c, where sram_reserve_regions()
+allocates one block per child and only calls of_address_to_resource() for
+index 0.  The second range skips bounds and overlap checks and is added to
+sram->pool as free allocatable SRAM.
+
+Any gen_pool consumer allocating from sram@14680000 could overwrite the
+dump table size word written by qcom_dump_imem_set(), breaking post-crash
+dump collection.  Should sram_reserve_regions() be updated to reserve all
+reg entries of each child node?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-memory_dum=
+p-v1-0-d2c00c463ee4@oss.qualcomm.com?part=3D9
