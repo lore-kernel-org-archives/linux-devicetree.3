@@ -1,57 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798064359;
-	b=T8coGK3MhamN1d4NB6jids4j9Uym/qj5MER2AxtfyPBOvq7+f/L8uPdvqieF7VwEYIzb
-	 QALs2qXGL64vYxRxj1T1V/fF6rqI5/ZT139flTy9AT6/Q/iGyOZSMZxRHwFHF8lXD4gVx
-	 Nf2qmVY7F3Sw2LfHht5Co85V+902o2s7BcQIOguaD5hNSgRMEF8RxqHz7TWUZ02YhWtBN
-	 ZeSkLY5FmYTiu+xXxy0au0AREW+WrzjcOBplTK/4wjx2Us1JMumPrwtaqqHLe2t5zUG0w
-	 z9FTxFgLEVk7bEZEdl2e2ob5bo9Y6c1/+v8meuEfXvcgEtwy3mUacwctqDxIYhLDZzQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798064359;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WXguf7OArzkl1KxskdahjoHUvs1IsvWiGh0tULgOk4E=;
-	b=Ejk4Aldf3ycsqecx1x6gFnhH4we73tBk5GDhxJpVwTOu1M/RiTUPdtMKwnekRzvQcKqW
-	 DqomblhAcvvanV/bDpflSUlhxZJpjBWFnzZJ4po2GEmvvjViP1jZqcHQ46WMlf5XsrB1B
-	 EGBolqGcxTlym2/abSFWBKb7Y8b39IFdZxmjKF0KAy4wPSAqXHeQQiqj1D5nA37DPlQh5
-	 xFksw5NWmhE20ERNK6CMOwsHfzaChuwjGwSFRqrzuoDkylZpr1j9MLfrlHAX6EKXbdPwN
-	 vEDGGomFQ07d72SJXcarsGOFjf3zdaLdUsGf8NlUhiZrqVhDGAXns7R4xQznp9dzKpA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pv6MTpRv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798065563;
+	b=KkPpsckOgBlFviGOSbEv5CMfKUqNAUJS8kHT1w8+0GeDfi2OJifvgrChjvgs4PedjzAB
+	 oCjIJeD4lqR3wVVnk10sFk+VJZXpsFawCgBlsrkTaj5vIvhr/aNzUU+2EqCNwImaZ80u4
+	 +wILyAobGYUxOGUBgfsRaepswrBckA2HrOVqbARcV386L5hAhveN3SbBtsQuozZlTzra7
+	 7evVxLvXacCXy0vKVgeKGAfXHUWu/3yUTa8M1jYnt2op6gXH+5Yye2gxOHUOces6Twbg5
+	 m4tuWJxdISc1BfPpldE1ZYFwgLKFy6sCX9QdWQqv2PKed5Fm/BRF10J39+TBA1N1vJg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798065563;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:X-Mailer;
+	bh=55CNQA/AUDte5fFaY1d2wPZHHdhqPFxVF8T7GAQv7dE=;
+	b=davpJGwGVy7UP873JilWSEUGdl5pI1pmsyTUBrPfD6+GeLnr2N6aiGKgwAeZEwg8SCzF
+	 Rn72irbJPfztikRjmJTxkWGo2dGVEljd6Lk5MFfaldQTf0ERbYh0+Mga6sNMIdw8bIG0o
+	 gv+w5TIL1o13ewtw03ykDBfDZxyxQ5113xt5L5sqncSc3c31weGTT/Ofa6aDH9Xu4908o
+	 6Y2ZQOOWpeNDQkpk5vNBIGYRHtTZbRL7jM6l+/y8OinPqX6bxyI4ynr18y7+Ose3xiQHL
+	 QVr8UBJ+QW1Jq+zT/Mp1NCq4dyCoZtChMQzhbY/EcuhIUaQOXAEQ2U4VWGFJmNFk0bg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lucianonery.dev;
+	spf=pass smtp.mailfrom=lucianonery.dev;
+	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=WtOgEVA5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0066F606A31A
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 22:19:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A66A4606A31A;
+	Wed, 23 Dec 2026 22:39:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A66A4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pv6MTpRv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A00E71F000DD;
-	Wed, 23 Dec 2026 22:19:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798064358;
-	bh=WXguf7OArzkl1KxskdahjoHUvs1IsvWiGh0tULgOk4E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Pv6MTpRva0MVVUpyFYAvDAOwVHuCVS+awA9iicqbv9IDGRg1/mecBtsrLwJ1UCWNd
-	 1NW/WNWXHZADH7eQWfoa63itKbr7PEugq854bffivXLNz+IKnJnalQHp4X+ZXvi4fL
-	 tfIXqdR7C5PDr2x1pMpm/dd63oWEIciVF3EOk+s7CW7aGMeIfv808kNcX17dlRDVvz
-	 psb4i40VAEo3lmofxO+oGoVQJ1cfsBN8vNMlJCtutki3bA99v9l+iDTndzKJvu2rmk
-	 7BkYHBltLKI0AzfoZYzngeB3k3PVCR32YUG8lQ6rrEs+wRN2JIGPrgohiWaTCOQcJn
-	 OyCHyk25E9y4A==
-Message-ID: <sashiko-outbox-286620@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/7] arm64: dts: renesas: rzt2h-n2h-evk: Enable Ethernet
- switch
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Prabhakar <prabhakar.csengg@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261223220709.169970-8-prabhakar.mahadev-lad.rj@bp.renesas.com>
-References: <20261223220709.169970-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <20261223220709.169970-8-prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=WtOgEVA5
+ARC-Seal: i=1; a=rsa-sha256; t=1798065534; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=aRtQ1zGt22MuNUsKz80aVIRpKpaha4IztL/tPda8QKL3e2iLgPMIyfASHIJOA67fqxU7DMRDqVP8+XrQlaWLeEIDJ/emJiSjicl9UkVxEPt6BuP5JQ7itspQeS57QySFM1OeHVOmizB1Q2S4VQ410doW0bMV/rxsN303loSoeXQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1798065534; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=55CNQA/AUDte5fFaY1d2wPZHHdhqPFxVF8T7GAQv7dE=; 
+	b=jn9AN0n+HYlrrSq3lwMgzTlOBmPD+SJgwawnBoV73ZvGeLv7o1iLWoVW9OFjA12urNzgMFOTe5jrkrTGpQSvSYMitn2D4txJY/JFDM82wURjmgG7hDSOQlbA7ZC90BVE51c3xyqhOJH+GL15zdW7YFJVMvFz5k3VLq1C2891Ezo=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=lucianonery.dev;
+	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
+	dmarc=pass header.from=<luciano@lucianonery.dev>
+DKIM-Signature: a=rsa-sha256; b=WtOgEVA5mBeSWfYlv8lKwfVHjMjdn2E13+FWhKu5lxbAZ4tNer8wP0vjU3wFt25d9Vf6Xk7MRH66JPW2Ksj9h5hcv/zp4IbfOxM9Ayl3x6fjPAuV7PwDnX3ztjHgArLHgT8rHJfQAKIAcnbbxNSvfAPlOSkISHP82bAB7WXAzXU=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=55CNQA/AUDte5fFaY1d2wPZHHdhqPFxVF8T7GAQv7dE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: from mail.zoho.eu by mx.zoho.eu
+	with SMTP id 1798065532842804.3253082350817; Wed, 23 Dec 2026 23:38:52 +0100 (CET)
+Date: Wed, 23 Dec 2026 23:38:52 +0100
+From: Luciano Nery <luciano@lucianonery.dev>
+To: "Will Martindale" <wmartindale@gmail.com>
+Cc: "Florian Fainelli" <florian.fainelli@broadcom.com>,
+	"Stefan Wahren" <wahrenst@gmx.net>,
+	<bcm-kernel-feedback-list@broadcom.com>,
+	"Rob Herring" <robh@kernel.org>,
+	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+	"Conor Dooley" <conor+dt@kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-rpi-kernel@lists.infradead.org>,
+	<linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>
+Message-ID: <1a2a50eafa8.125d72c0832434.2963462842972043228@lucianonery.dev>
+In-Reply-To: <20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com>
+References: <20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com>
+Subject: Re: [PATCH 0/2] arm64: dts: broadcom: bcm2712: rpi-5: Pass the
+ Wi-Fi and Bluetooth addresses
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,57 +73,37 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 22:19:18 +0000
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+User-Agent: Zoho Mail
+X-Mailer: Zoho Mail
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: renesas: P11_0 conflict between ethsw reset and
-  LCDC overlays
---
+Hi Will,
 
-commit e755099002f89721feb0a919b4d2072935078e65
-Author: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+I tested both patches together on a D0 board, which your cover letter
+says you could not boot.
 
-arm64: dts: renesas: rzt2h-n2h-evk: Enable Ethernet switch
+Board:  Raspberry Pi 5 Model B Rev 1.1 (2 GB, BCM2712 D0),
+        bootloader 2026-01-21
+Kernel: linux-next next-20261221, bcm2712-d-rpi-5-b.dtb, loaded by the
+        Raspberry Pi bootloader without EDK2
 
-This commit adds a shared Ethernet switch configuration for the RZ/T2H
-and RZ/N2H EVKs and includes it in the ETHSS mode 0-5 overlays and the
-default mode 6 DTS.
+Same kernel image for both boots:
 
-> diff --git a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi b/arch/=
-arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi
-> new file mode 100644
-> index 0000000000000..371c71f02540c
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi
+  unpatched: Wi-Fi is b8:27:eb:74:f2:6c. The Bluetooth driver reports
+             the default address 43:45:c0:00:1f:ac and BlueZ lists no
+             controller.
 
-[ ... ]
+  patched:   the bootloader fills in both properties. Wi-Fi has the
+             board's own address (Ethernet + 1). Bluetooth powers on
+             with the board's own address (Ethernet + 2).
 
-> +&ethsw {
+I checked the addresses and that the Bluetooth controller powers on. I
+did not connect to a Wi-Fi network or pair a device.
 
-[ ... ]
+Tested-by: Luciano Nery <luciano@lucianonery.dev>
 
-> +	status =3D "okay";
-> +
-> +	mdio {
-> +		clock-frequency =3D <2500000>;
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <0>;
-> +		reset-gpios =3D <&pinctrl RZT2H_GPIO(11, 0) GPIO_ACTIVE_LOW>;
+Thanks,
+Luciano
 
-[Severity: High]
-Does claiming P11_0 here conflict with the LCDC overlays?
 
-rzt2h-n2h-evk-ethss-mode6.dtsi includes this file, enabling ethsw in the
-default RZ/T2H and RZ/N2H EVK DTBs.  Both r9a09g077m44-evk-cn15-lcdc.dtso
-and r9a09g087m44-evk-cn20-lcdc.dtso apply on top of those DTBs and mux
-P11_0 as LCDC_DATG0 via du_pins in rzt2h-n2h-evk-du-adv7513.dtsi.
-
-Because rzt2h_pinctrl_pmxops sets strict =3D true, pin_request() fails with
--EINVAL for whichever of du or ethsw probes second, regressing both LCDC
-overlay DTBs.  Should both LCDC overlays disable ethsw (and its gmac0
-conduit and switch ports), as they already do for other conflicting nodes?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223220709.1699=
-70-1-prabhakar.mahadev-lad.rj@bp.renesas.com?part=3D7
