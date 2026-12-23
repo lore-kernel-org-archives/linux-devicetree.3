@@ -1,75 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.135.140.105
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798036249;
-	b=jmnoPpvf3qHDGzZPee5KvAjuul8yh2gsXg88BpWAivhAuvjzGNjrBmPsJdCup98LGDDw
-	 OIFnWYtrspUWQsVD6OHVr/xWqOxBk4kcQoJ+eGrEaeOQdW0233VgIsQ+C2i6FwLaFqszc
-	 sP+G4Nh/gBu/ip9A8qfPWuWu5WyEKZwR9PNSn4PdMbruDZxwLdbNff+gtRdsATAEaN5xU
-	 eXitygV3xQy63+xTDRBqvZKzuw+l0UgpR0374Lug+BvO87xBddwC60/7ckHqUahojcC59
-	 pPRbOHxc9IWxtq1++9k8/83Ly+qUtuuDTLzpSdoyKizafxPrM6yCWPHmZpKIddFvfig==
+	t=1798036919;
+	b=pdlWa1CHgO1lOWSdLhbxevljZtlsNVEj2lvL+cBSOQt1sbB7RaqT2r76q2jDYli6fPA6
+	 nofoChE9krNnDWDA3MzOiXrzXUh6GVh8o2rkX/kqJL9/Tq/KeEewQz5Rvdj3oS3FCab57
+	 5gBsVYdOPHfk/siLo41IyRKXPL+IBvit8Y63SIZZTSCovO09urdEFN+Oa1uSVnZ5jT5Kj
+	 xTYBDwwlOU20TWVouE3zWrgiQri3FU4p/lsoplc7u3wXVNME64ZaO3IVw0a+4R42yk+Rn
+	 Zj680ey8QGD5+JJygrvsINRiSwr16JAIqkab1EZHfqfueyfFZBWx7VBx0xWDA0Qs7bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036249;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=oML6TTpfvF6F1bcB1qn2K3QunbI9F7/BOWiC4Ty0cSs=;
-	b=HIFkCl4EW/6UU8kTxvvE1mmbUuNb1kF9Sj4+O3IZtmhdsfiNgMZUspsUFzUDuYXhgUhB
-	 i5gmJA2JgUeVnBu0l5C1mhSvc5DPeHtFo/ztGxvAGElMTBrI+AA6ZSbtq8jYJRlSMEH5e
-	 KTV07G0aS2igcl06njQysSkeBKnHrzZcvIOp20KPx1Td1U51J2Yv+3NhFTcTHH9WSTnI+
-	 yWTcRgcHGp/pS3bvwSuTKhGrilV+dL+vubAXJ5CkqRwRYmziRF/IMqmLSiE8zucmPvVq3
-	 sIYrgQE4qAh67KN/VKGNjGfaH+INmPmK0x4ihd5TcrTp8MOjoxivvr0z8aiiizfZ52w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798036919;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=jAotfAK3MuvWCQBmrBaeaXfxgFZPzI/I49RM+35Q37M=;
+	b=5bMTxpLHWjOP8/M6Mv3rkJ0/5vEYHdgZfkvsm4m+ajNnLhnpMXagGVTj1juUGBzH4kaW
+	 R8R1og6d7Jkr84iPYq6P+jqosyBEpptIvw1HyDaqYQ0uxw2u67kGsyLG8AMkBkuTXS1vF
+	 aoVIv5lhqEArGxr5GPX0eVx+feTDDUbx1laqGIhqf9expqqbWO7zEU9JQfG9GVJDfpw78
+	 aqwHUbz0x/s8i9r4wXUfi3Gc/67kFV7Ft5q+f4pEnrABhTwar47XCfopx4J4g6KbPIwqc
+	 feigVmqXOj7wcXg610UfZEffok+XMRyMu2jCh8ICRUiGlfNKj7cUpCo5PKwQOMS5sDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AqAp7yin;
-	arc=none smtp.remote-ip=91.218.175.62
-Received: from mta0.migadu.com (out-62.mta0.migadu.com [91.218.175.62])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=cjdns.fr;
+	spf=pass smtp.mailfrom=cjdns.fr;
+	dkim=pass header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=QThTAgS3;
+	arc=none smtp.remote-ip=5.135.140.105
+Received: from mail.cjdns.fr (mail.cjdns.fr [5.135.140.105])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62221606A31F
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 14:30:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62221606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC626606A31F;
+	Wed, 23 Dec 2026 14:41:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC626606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cjdns.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cjdns.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AqAp7yin
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=0cMBPpcDPIOG1JudqXKoa7CZAdKncXwAoWEOP4Euy8s=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798036245; v=1; x=1798641045;
- b=AqAp7yinx9OuaiCVpT3DxaPBkw/7H0Rl0TiqRp1wIWu4RHTaQx0oqemPj720zvltk9MO+Pe0
- EQhZLFPZHN4i95GjV9nHT2Zm/VB97Uh19UqIGi0qY+T+LaBo8rj8vIZ4etMNf9tPUROWh4O5p7D
- yIRUa7LqX1mdCEWR8O1wyUf0=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4ff864d1b3c72c27;
-	Wed, 23 Dec 2026 14:30:38 +0000
-X-Mizu-Trace-ID: 4ff864d1b3c72c27
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 23 Dec 2026 22:30:24 +0800
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: Guenter Roeck <linux@roeck-us.net>, Stefan Wahren <wahrenst@gmx.net>, 
-	Phil Elwell <phil@raspberrypi.com>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Stanimir Varbanov <svarbanov@suse.de>, 
-	Andrea della Porta <andrea.porta@suse.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com, 
-	Jonathan Bell <jonathan@raspberrypi.com>
-Subject: Re: [PATCH v2 2/4] hwmon: Add Raspberry Pi RP1 ADC driver
-Message-ID: <20261223222405.d56e@ccyhp.duckdns.org>
-References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
- <20261213171954.86438-1-cheng-yang.chou@linux.dev>
- <717559ee-36eb-49ef-a670-c5367b73aca1@gmx.net>
- <20261214155220.1137@ccyhp.duckdns.org>
- <f4651a65-cd71-49da-9a17-b23ef9d6dd29@gmx.net>
- <d77a3995-f0c2-46f1-8598-1a5a7723e37c@roeck-us.net>
- <73c687a9-ea4d-4cc8-a2c1-7ed1e4a3b594@gmx.net>
- <cf292867-0549-4469-bd56-f19f38e57176@roeck-us.net>
- <20261217001506.fa77@ccyhp.duckdns.org>
+	dkim=pass (2048-bit key, unprotected) header.d=cjdns.fr header.i=@cjdns.fr header.a=rsa-sha256 header.s=dkim header.b=QThTAgS3
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F3110578724;
+	Wed, 23 Dec 2026 15:41:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cjdns.fr; s=dkim;
+	t=1798036909; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=jAotfAK3MuvWCQBmrBaeaXfxgFZPzI/I49RM+35Q37M=;
+	b=QThTAgS3HPESQnY0IyQ2nAn9hqp6os3D3HrW7BfoztUBhMhAkY6x1ndoHET1vZNfY28NGA
+	W6DW4PYF9/n6QYRHwXEJ3PTLpbbYA09nmqEAwBrtBB6pCTwxddeF6/sE86q9Hh7WI25u7P
+	lI0p0cdb5S+dxU/jUJBOn6K8B9qcEFyhTby0WBGASYf9VBDMiC9+7JUa3TFfy85Tj5iWJp
+	ORBK3by+mS9Hqt9VUtMJHDOaYTNF/AUIza0BUflvlXG5wknTsi2eGtp+gxkVRGHeQQ3Rps
+	I+64l8aAjPfGI9EgTkNTd1mAZMEwLa3WjmaysoqAlrN+LCvMGZ9JyyBtOxunxA==
+Message-ID: <e81f8ea5-0455-4c65-a5a5-b715d72beca6@cjdns.fr>
+Date: Wed, 23 Dec 2026 15:41:45 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -79,91 +55,152 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v12 0/5] clocksource/timer-econet-en751221: Support
+ irq number per timer
+To: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
+ linux-mips@vger.kernel.org
+Cc: conor+dt@kernel.org, daniel.lezcano@kernel.org,
+ devicetree@vger.kernel.org, krzk+dt@kernel.org,
+ linux-kernel@vger.kernel.org, naseefkm@gmail.com, robh@kernel.org,
+ tglx@kernel.org, grandmaster@al2klimov.de
+References: <20261204222334.1085123-1-cjd@cjdns.fr>
+ <933657ec-0789-43ae-8843-3f316d0b3224@oss.qualcomm.com>
+Content-Language: en-US
+From: Caleb James DeLisle <cjd@cjdns.fr>
+In-Reply-To: <933657ec-0789-43ae-8843-3f316d0b3224@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217001506.fa77@ccyhp.duckdns.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Phil, Guenter, Stefan,
 
-On Thu, Dec 17, 2026 at 12:26:50AM +0800, Cheng-Yang Chou wrote:
-> > > > > > > > +======================= ======================================================
-> > > > > > > > +in[0-3]_input        Voltage of ADC input ain0 to ain3 in millivolts
-> > > > > > > > +in[0-3]_label        "ain0" to "ain3"
-> > > > > > > It would be nice to document somewhere if and to which signal ain0 ... 3 is
-> > > > > > > connected on a Raspberry Pi 5.
-> > > > > > Well, i couldn't find this in any public document. On my rpi5, ain0 and
-> > > > > > ain1 read steady values (about 1.47V and 2.59V), and ain2 and ain3 drift
-> > > > > > as if they were not connected.
-> > > > > > 
-> > > > > > Phil, or other rpi folks, do you know what ain0 and ain1 are connected
-> > > > > > to? If that can be shared, i will add it to doc, thanks.
-> > > > > please slow down before sending a new series, I don't think the new series has a chance to hit v7.5. We should give them a realistic amount of time to answer.
-> 
-> Sorry for sending v3 so soon. No rush for v7.5, I just had time to work
-> on it. I'll wait for Phil's answer on ain0-ain3 before sending v4.
-> 
-> > > > > 
-> > > > > Since ain2 and ain3 are not connected, I think this driver should be an IIO ADC driver and we should map the really wired channels in the board device tree:
-> > > > > 
-> > > > >      iio-hwmon {
-> > > > >          compatible = "iio-hwmon";
-> > > > >          io-channels = <&rp1_adc 0>, ...
-> > > > >      };
-> > > > > 
-> > > > > AFAIU a hwmon driver should know about the function of its channels. This doesn't seem to be the case here. This also refers to this older discussion [1].
-> > > > > 
-> > > > 
-> > > > Does it ? Why ? Many hwmon drivers are chip drivers, and the driver
-> > > > has no clue what its sensor pins are connected to. The question is
-> > > > if a chip is typically used for hardware monitoring, not what
-> > > > specifically it is connected to.
-> > > > 
-> > > > There may be reasons for making this an iio driver if it is known
-> > > > that the ADC inputs are (or may be) not associated with hardware
-> > > > monitoring, but your argument, without context, is just bogus, sorry.
-> > > Okay, I'm sorry for the confusion; I misunderstood. From my understanding the chip is used for hardware monitoring and the 4 analog channels are not general purpose.
-> > > 
-> > > But shouldn't the driver avoid exposing unconnected ADC channels?
-> > > 
-> > > I'm not aware, how to achieve this without io-channels.
-> > > 
-> > 
-> > I hwmon drivers it is usually done with per-channel sub-nodes which
-> > would be disabled or not provided in devicetree if a channel is disabled
-> > (and could provide a label if the use is known for a given hardware).
-> 
-> 
-> If some of ain0-ain3 are not connected on the RPi 5, v4 can add channel@0
-> to channel@3 sub-nodes with reg and label, like ti,tmp421.yaml, and the
-> rpi-5 dts can disable the unconnected ones. Would that work for both of you?
+On 12/17/26 11:35, Daniel Lezcano wrote:
+> On 12/4/26 23:23, Caleb James DeLisle wrote:
+>> Hello all,
+>>
+>> I haven't seen any activity on this patchset from NOV 17:
+>> Link: 
+>> https://lore.kernel.org/linux-mips/20261117095117.173316-1-cjd@cjdns.fr/
+>> It seems that it still applies cleanly so I'm re-sending now. Any
+>> attention would be most appreciated.
+>
+> There are still outstanding sashiko findings
+>
+> https://sashiko.dev/#/patchset/20261204222334.1085123-1-cjd%40cjdns.fr
 >
 
-I looked into what ain0 - ain3 are on my RPi 5 (8 GB):
+Hello Daniel,
 
-- ain0: steady at 1.467 V. That matches a 10K pull-up to 3.3 V and an
-  8K resistor to ground. A reverse engineered CM5 schematic [1] uses 8K
-  to mark 8 GB of RAM, so I think this is the RAM size resistor.
-- ain1: steady at 2.59 V. Probably another configuration resistor, but
-  not sure.
-- ain2, ain3: drift between about 1.4 V and 0.9 V, depending on how
-  often they are read. The CM5 schematic only has two ADC inputs wired,
-  so I think these two are not connected.
+Thanks for the reply. I just now looked at the Sashiko notes (they seem 
+to be new since RESEND of v12), they look reasonably easy to address. 
+But I've been alone here making re-bases and improvements re Sashiko 
+notes since April, if it's not too much to ask - can I expect your help 
+with getting an actual review and some advancement on this when I 
+address this round of notes?
 
-Phil, does this look right to you? No worries if you can't share the
-details.
+I imagine Sashiko can probably come up with low priority notes (more or 
+less) forever, and I'm not using an AI where I can say "claude fix and 
+resend" so I'd appreciate to have an idea if there is a realistic path 
+forward for this.
 
-From what I see, only the die temperature is useful for monitoring on
-this board. I would keep the hwmon driver, add the channel sub-nodes,
-and disable all four inputs in the rpi-5 dts.
+Thanks,
 
-Guenter, Stefan, does that sound good to you, or would you prefer an
-IIO driver? I'll hold v4 until this is settled.
+Caleb
 
-[1] https://github.com/schlae/cm5-reveng/blob/7fe61ca84dcf674cf672bb0abd472722dad6702e/CM5RevEng.pdf (page 11, top left)
 
-Thanks
-
--- 
-Cheers,
-Cheng-Yang
+>>
+>> This timer appears on both the EcoNet EN751221 (34Kc) and on the
+>> EN751627 / EN7528 (1004Kc) SoCs. On the 34Kc the interrupt controller
+>> uses a percpu interrupt while on the others it uses an individual
+>> IRQ number for each CPU timer. Add support for EN751627 and EN7528.
+>> Add support for IRQ number for each CPU timer under the
+>> econet,en751627-timer compatible.
+>>
+>> Changes since v11:
+>> * Update to tip/timers/core Nov 1, see base-commit.
+>>
+>> Changes since v10:
+>> * Unconditionally setup clock_event_device for all possible CPUs so
+>> that error log will not access uninitialized data. Identified by:
+>> Link: 
+>> https://sashiko.dev/#/patchset/20261015145331.453837-1-cjd@cjdns.fr?part=4
+>>
+>> Changes since v9:
+>> * Use dynamic size irq and iomem block arrays based on DT
+>> * Update commit message explicating that CPU hotplug is intentionally
+>> not supported
+>>
+>> Changes since v8:
+>> * Actually git commit changes from v7. Guys, I sincerely apologize for
+>> the spam.
+>>
+>> Changes since v7:
+>> * Use %zd for logging with ARRAY_SIZE to avoid compiler errors if
+>> test-compiling on 64 bit.
+>>
+>> Changes since v6:
+>> * Rebase to tip/timers/core (base-commit below)
+>>
+>> Changes since v5:
+>> * Integrate patch fix refcount leak from:
+>> Link: 
+>> https://lore.kernel.org/linux-mips/20260526184105.18962-3-grandmaster@al2klimov.de/
+>> * NULL econet_timer.membase after unmapping
+>> * NULL check dev->event_handler in case clockevents_config_and_register
+>> Â Â  failed to fully register.
+>> * v5: 
+>> https://lore.kernel.org/linux-mips/20260516233943.49502-1-cjd@cjdns.fr/
+>>
+>> Changes from v4:
+>> * Fixed incorrect compatible in DT schema
+>> * Bracing in out_irq_free if statement
+>> * I did not move cpuhp_setup_state past the point of no return
+>> * v4: 
+>> https://lore.kernel.org/linux-mips/20260516215720.4160831-1-cjd@cjdns.fr
+>>
+>> Changes from v3:
+>> * off-by-one in out_irq_free
+>> * Gracefully fail if too many address resources are provided in the DT
+>> * Allow fewer actual timers than num_possible_cpus, as long as they
+>> never start
+>> * v3: 
+>> https://lore.kernel.org/linux-mips/20260516182648.3987792-1-cjd@cjdns.fr
+>>
+>> v3 note:
+>>
+>> I decided to take this patchset in a slightly different direction from
+>> v2. There is a certain amount of initialization that once it has run,
+>> it cannot be reverted in case of error. The original driver init was a
+>> mixture of revertible and non-revertible code which made it too easy
+>> for code which is designed with best practices in mind to in fact
+>> introduce a bug. Therefore I start by making the init process more
+>> legible but without any business logic changes, then fix a race
+>> condition by keeping IRQ disabled until after cevt is setup, then
+>> finally add non-percpu IRQ support.
+>>
+>> * v2: 
+>> https://lore.kernel.org/linux-mips/20260514000601.3430262-1-cjd@cjdns.fr
+>>
+>> Changes from v1:
+>> * Split changes over 3 refactoring patches + main patch
+>> * Remove driver discussion from dt commit message
+>> * v1: 
+>> https://lore.kernel.org/linux-mips/20260416175101.958073-1-cjd@cjdns.fr/
+>>
+>> Caleb James DeLisle (5):
+>> Â Â  dt-bindings: timer: econet: Update EN751627 for multi-IRQ
+>> Â Â  clocksource/timer-econet-en751221: Init teardown on error if possible
+>> Â Â  clocksource/timer-econet-en751221: Disable IRQ until cevt registered
+>> Â Â  clocksource/timer-econet-en751221: Support EN751627 without percpu 
+>> IRQ
+>> Â Â  clocksource/timer-econet-en751221: Do not use NR_CPUS for resource
+>> Â Â Â Â  array size
+>>
+>> Â  .../bindings/timer/econet,en751221-timer.yaml |Â  31 ++-
+>> Â  drivers/clocksource/timer-econet-en751221.cÂ Â  | 206 ++++++++++++++----
+>> Â  2 files changed, 181 insertions(+), 56 deletions(-)
+>>
+>>
+>> base-commit: 0359ecff58853a491dd0f09792fea8e87235ae06
+>
+>
