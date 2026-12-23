@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798027841;
-	b=cFD+YJijeztN/u6blxgsDIMOUWZJAe1NbFR6FXawiQblsmS5KpyyRgz3oIPuF4cnYETh
-	 RjhTIPDi+iCt8twejwfCBQQkB2g+skt8r7lYTUSV+21YkbIBZcaKnXSZfRQTnz5qYFh9E
-	 5RSUFdk/R1ahKNiyXLxcuBkx0dbDMoCS88728Izw9gcIosWidAzcTaVvdSYdaKd441yB4
-	 juxmkTcIVUwAjcmNeOzCMHSrmSwMzhDtmSBhNE7Pol6aQDth6RXg/kHo6gQJEZz9MPYzH
-	 J4Y8lylMUO9lqOLq2gCa5vrVQDOOMJtC9jjcHcG5quBKgfTWWpww+SFQ5VkDshfFx6A==
+	t=1798028011;
+	b=vCvg6ND4Rvxo0oSZlZXESdSIQ4/GWafLYXfIUsClkx7Hl3pcf7gvFXAjNrYxnNlZM8w8
+	 9n97QFHktyCAQZ2AM6ar2Zp8H2BL0d2wHz1CyhhQvx2PHdBbxRJ51R9+raZo73DUqYQpu
+	 QSv9rFLQEKcUuWarEnj6u6MfCXRt5pXc3qTNGNFov1vNbgDmcez/bEI282IdcIT2j5GDR
+	 IV5KYUIQc14zxW0+2R2uTNYUuk74YN4A4Rv7SvepZ88vQCl3z6+zO/vA8tKVPaY+aM00m
+	 /+cucKyfDCrwRSeaaC6phAg3RPR6yg8QnQurY7YxiL3p60mxOTG3h6Uoy8BbNMuLWdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798027841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028011;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CPqGl8VZ8PBbfcR7EDONRkocYWIf6RRyEeeHedo+8oI=;
-	b=T4xS+BLsdHok0fCbufdQnVmAgtU7CPKXI0ciiVfWfdg3kEXpv6nTk8ISYZ8BPhAAhm8s
-	 dIFzj7KFyuqcHc9xMFkpjH4ERLIniO90ZonBqa6Anla1vXXOd+caq4nknhtwtHgCoe6jy
-	 S9nowWC9l+JAuw2dA/KdckQ4CrUQ37bGM65vHh2ywY8dhaSSwiIz3mdk5Ir9xxfurFLEF
-	 5CtNjjLIVD3mWtKxFmChSJ2qcXQXNRmhfIbOh+a/HP0E0hkqbZ6pMyvBFTw0qkIyljYmd
-	 +PLjtLN4Oe1yl39HYkZNEYZaMDtLbZjQLcyCCC1UvIuRaXrbxZXOhDAM3/37q9Y4A0w==
+	bh=QlJGC09nVf9UcqmWH7LJcUsMwwuhpPEBS4hm3AyeyDk=;
+	b=1PinkPDofXYCJ6IOyTOjteFBYxEaHbGZbXs1JGDy5jLiIHwBpL7C7u6nxAU65q65pqg4
+	 VwNwbbjATHoq4b3CbdlrtvgJZ+PGtcUT24vfLzTPU+Sl/x0V/+We4W7fVWvGpyUVJBj5X
+	 ZX6jK95+NYCcusxzVsYSrZP+YgJuUGfM0lEBJc4M28UU+lJueQkL8wJd/kcF+ZHD5X3+4
+	 E/dYVKLGxUdj4ieihlFkdsR9AYiHWR+IFZ1OOZkmmsUAQTUpjcWEyw2s+L5QYbf3P6PIA
+	 V0/lSD6bJed3d2lm18urdNVouIRNFZ3Ip5qJ/X7iLAKqfdk+F+iweyd0bXg5XtOWddQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NT9izdDL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1leZw+5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD44F606A31A
-	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 12:10:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17168606A31A
+	for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 12:13:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NT9izdDL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4ED1F000DA;
-	Wed, 23 Dec 2026 12:10:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1leZw+5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 779A41F000D9;
+	Wed, 23 Dec 2026 12:13:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798027841;
-	bh=CPqGl8VZ8PBbfcR7EDONRkocYWIf6RRyEeeHedo+8oI=;
+	s=k20260515; t=1798028010;
+	bh=QlJGC09nVf9UcqmWH7LJcUsMwwuhpPEBS4hm3AyeyDk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NT9izdDL4ITmtnWHy4z/YKZqTs+W6Ks1YaiYgJnnXxIxpBYmURSeH/sd6vQ7s5CxZ
-	 lzd8jdk/UFMqu1cwgCK+EsQMglrp1V+rizuX8OBjUp8zi88AXcQz6EZCvFLwsCq2+v
-	 vxoqmm/26yQ3W2GqK9SFMR01dxPaMEWN+PeOiikKEwX0/t9v3cRYZ3nsf5wZkm/ksZ
-	 M3tw3yxrDoqOo5Es/hMmIKT+Fqe2lJP9dMinVfYg+6KLFgg1FkK+myW8/KH+x0LD+k
-	 KMoc1EoQllhAV5fmxzYYjPsvhPrD5XXxdbg+IssACd/TLKUaMntCaRDfG82ZekYI3E
-	 293S//bLch+bQ==
-Message-ID: <sashiko-outbox-286061@kernel.org>
+	b=l1leZw+5mqEa0xEjZoGa7cAjynxRvCBUcfMmxU2SYTYj56fDzim7HL6U3oGxsvwBQ
+	 CJKPS0X0g/f4Wh1PWi3WxmVpWOH7C9nc/ndgO7EqhXpXIddNvG3QTv2U/NIoJFyimv
+	 lntwno5qQukbZa2U/hrdAjLIFqPwRZOp48I0wukEjlw8AOyX0GngBXaD9szWQDzfQ3
+	 /oCiIKYHOSn/yfJny6GCOw+JuzqCaLnh4V4YYaa6vNf8+SVRl6RFR1WWK2kTpJO4y2
+	 faG/p77WYcQeBXKdshSLViBRTLLWWsIvA1551pjd/8sq6RfJxqelPfljhKcFLX5dUl
+	 lP2Y24fBtPW/Q==
+Message-ID: <sashiko-outbox-286066@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 03/13] dt-bindings: display: renesas,rzg2l-du: Add
- support for RZ/G3E SoC
+Subject: Re: [PATCH v12 01/13] drm: renesas: rz-du: Count all registered
+ encoders for the possible clones
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <0060e9d872a2e12bd18c7eb2f0c9d6d24225cb2b.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
+In-Reply-To: <9f80389217d5b644a27fe27a11190220c06e4d9d.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
 References: <cover.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
- <0060e9d872a2e12bd18c7eb2f0c9d6d24225cb2b.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
+ <9f80389217d5b644a27fe27a11190220c06e4d9d.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,70 +61,57 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 12:10:40 +0000
+Date: Wed, 23 Dec 2026 12:13:30 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: display: renesas,r9a09g047-du allows invalid
-  port@1/port@2 mixes
+- [Medium] drm/renesas: rz-du: possible_clones masks missing
+  failed-encoder cleanup
 --
 
-commit af6ffae650c9db068641163d2f8236f0570bdfdf
+commit 00686d0a266ddfb2587a1829750801e93ca182a4
 Author: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 
-dt-bindings: display: renesas,rzg2l-du: Add support for RZ/G3E SoC
+drm: renesas: rz-du: Count all registered encoders for the possible clones
 
-This commit adds the renesas,r9a09g047-du compatible string and port
-definitions for the RZ/G3E SoC Display Unit, while forbidding port@3 on
-existing SoCs.
+This commit changes rzg2l_du_modeset_init() to compute the possible_clones
+mask from dev->mode_config.num_encoder rather than the encoder count
+returned by rzg2l_du_encoders_init().
 
-> diff --git a/Documentation/devicetree/bindings/display/renesas,rzg2l-du.y=
-aml b/Documentation/devicetree/bindings/display/renesas,rzg2l-du.yaml
-> index 5c9b15a09deed..14315b2898e13 100644
-> --- a/Documentation/devicetree/bindings/display/renesas,rzg2l-du.yaml
-> +++ b/Documentation/devicetree/bindings/display/renesas,rzg2l-du.yaml
+> diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c b/drivers/gpu/d=
+rm/renesas/rz-du/rzg2l_du_kms.c
+> index 07171f2f3052f..7d2a8b2cd739e 100644
+> --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
+> +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
+> @@ -455,7 +455,7 @@ int rzg2l_du_modeset_init(struct rzg2l_du_device *rcd=
+u)
+>  		return -EINVAL;
+>  	}
+> =20
+> -	num_encoders =3D ret;
+> +	num_encoders =3D dev->mode_config.num_encoder;
+> =20
+>  	/*
+>  	 * Set the possible CRTCs and possible clones. There's always at least
 
-[ ... ]
+[Severity: Medium]
+Does using dev->mode_config.num_encoder mask missing cleanup of failed
+encoders in rzg2l_du_encoder_init()?
 
-> @@ -146,11 +149,33 @@ allOf:
+When drm_bridge_attach() or drm_bridge_connector_init() fails with a
+non-EPROBE_DEFER error, rzg2l_du_encoders_init() skips the output while
+the encoder allocated by drmm_encoder_alloc() stays on
+dev->mode_config.encoder_list.
 
-[ ... ]
+Widening possible_clones silences drm_mode_config_validate(), but leaves
+that orphaned connector-less encoder exposed to userspace and advertised
+as cloneable with working encoders.  If drm_bridge_connector_init() was
+what failed, the attached bridge chain also stays pinned until release.
 
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: renesas,r9a09g047-du
-> +    then:
-> +      properties:
-> +        ports:
-> +          properties:
-> +            port@0:
-> +              description: DSI
-> +            port@1:
-> +              description: DPAD
-> +            port@2:
-> +              description: LVDS 0
-> +            port@3:
-> +              description: LVDS 1
-> +
-> +          required:
-> +            - port@0
-> +            - port@3
-
-[Severity: Low]
-Should port@1 and port@2 be mutually exclusive for renesas,r9a09g047-du?
-
-LCDC0 has port@0 (DSI), port@2 (LVDS 0), and port@3 (LVDS 1), whereas
-LCDC1 has port@0 (DSI), port@1 (DPAD), and port@3 (LVDS 1).  Leaving
-port@1 and port@2 optional lets dt_binding_check accept both a 4-port
-node and a 2-port node that match neither LCDC instance.
-
-It also leaves undocumented that LCDC1's single-channel LVDS uses port@3
-rather than port@2.  A oneOf under ports requiring port@1 with
-port@2: false, or port@2 with port@1: false, would enforce both hardware
-topologies and clarify the per-instance mapping.
+Because drmm_encoder_alloc_release() warns if drm_encoder_cleanup() has
+already run, would it be better to use an unwindable registration in
+rzg2l_du_encoder_init() and call drm_encoder_cleanup() on error instead?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798024270.gi=
-t.tommaso.merciai.xr@bp.renesas.com?part=3D3
+t.tommaso.merciai.xr@bp.renesas.com?part=3D1
