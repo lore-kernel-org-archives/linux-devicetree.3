@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798092019;
-	b=Nvqkl0/2q6Vt8XiDCzd0LSZsjaaGdoyiVKuhpNTdAOlKUYwZy9VTf5XwarvLly39jb/+
-	 De2PURIL7un30ODKjqKx0V/43e17VAVExhkoBWCR6G+QkTUhEQkMCLX8Ar+DrAISddkww
-	 vuA03e7BMw1D1aK9NLQpkDNBmWCd63NgY0yg/+i4F5n911THwCiBFn9W5BeRhmIskYPOT
-	 eDp2qAMwj2dnhq3cMnRzckmMHM8PA5N0Kt/9m/H28zboLLEBvOlugDioR8Z4y9A+oJVSu
-	 2F7qVZ+LVEutJgqp0Jr2WpshTyhP00ZRe7bcNkGSv6Yya/h50E+YI7uyZbYEUIWOvBQ==
+	t=1798092030;
+	b=WDsIKXYe+dqhwmbcMaD3gCpB6XPnno1Vi3GF1et/k8Izql2okVW+v4H6tbnPUcx3rTQ7
+	 BEhD2qh6swtkSn/hR5wXMlx2w2P5OXflWGrttKu0yUdurVe74CJmy6T60cn9ZysGfVgv4
+	 NyphDuMqtHpiANEqJGN/nJO30h2JKpFxqIS78nMe3l/FD5alCMWjy2AsaxwxtqhHC0OKZ
+	 l2qT7c/ksdGXj5Idb0aKQsyvRyR6OARWLkRSM4LMTmKSSnqmVqPb8ddujpca1tc38IdxA
+	 6UcNUcNeUBRGkGAZNOW1YNIhOYVCa+iIIv9btS8kaL9dM8AcDydurcIKc7bRi6jAoDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798092030;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=uVLgLCei6x9xlw2HsCnLRQKWsIk6XvWp8DEeIpgf5lg=;
-	b=PMM46vg2fsIjAwbBGgbpq1s3Isv3Km1+T1VgXBKBqL31sZTEcaolBiVlJcf2EYVF1cT4
-	 EtzCoTNN6JBnIB88R8YX4dETqbF0I0aFTx2JAGHDDZqZr6m+3AYvM6EZ6OxiZGf3iggSd
-	 q9E9fSC99H11yrfd0w7M5O5B0FF9G6dgQqhrkAYmod4LHovZP3X3pLnLx33HZ+X6cu79m
-	 k+DdCGJFR8excOvzBzLakoMU0K2X5OiXzV6C9IenHgFTh0n+ntTTjXU+Z2QVbY6MCgxEh
-	 Xlr1ei9MOk0JTpfHBwTMzfWefVwgZUI3pVVQ/ypoC76YryfVZe5JB/EbQQGjaCRi5Xg==
+	bh=eMP1EtmVltseXOPwfq6uAEmDSD8UGzdfHgWGPE5XTe8=;
+	b=Mi0oDz4pfDt95xJFgt99onQIb0oqpa+HV0hjglJZUHnAvmmzNSLoe33SE5WPI6kuMTK/
+	 jDvAn5pJ6I7E1I66nt+Y2AVgMjmmIjSiXndvEenaEWsTy3AI+zkI0WUbYzVMtyXkV6OoI
+	 VMa4GbcV2CK0qhHg7d0GZh3oUWUHkhHHcxDQjyi7PhWs60YdfH6Py70SBz4S6YOzRRx59
+	 qr7EoQRuCvBq4Och1rMPLeGFwIOLZI67ikoZ9u2j/tArIHXRbrO8cE+cRdYm2Ii3TKbEs
+	 d3Yk1NuPFRQYvKC+D/wlff0kMvXgVfTUrzKC2UzmSMFu4JS6iw+msiMswU5y7tPndtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gVNXn9Gc;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K0VwOSe4;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HRLDoTJj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W3Zf0+5n;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 787B5606A338
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 06:00:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 787B5606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE864606A333
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 06:00:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE864606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gVNXn9Gc;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K0VwOSe4
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5STTH804769
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 06:00:17 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HRLDoTJj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W3Zf0+5n
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SNW83721836
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 06:00:28 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	uVLgLCei6x9xlw2HsCnLRQKWsIk6XvWp8DEeIpgf5lg=; b=gVNXn9GcRnawoCe2
-	bGQ76qZgexYzSdUd8rUQKaFDIUhCv6j4I4sEJzr0spI8XGAMJ9lBZhcCTHfhw3pB
-	s3YquaVxs26bjE0+5w46ylHntK/w1XmkE4pjA24LCxbGf7qWVhemLr/2UOWdpOYc
-	j7ozKS/cnAUa0jzwsAGMTqAQsrvrRCf6eF99u5YzwVTwYE59DeAqdKV683mtC/Hw
-	dTkg1DqofXaolWF173INLWrcmflw/4HuXGWNLhSgpDre99K7LRavdiU4mQdFUZxW
-	KZ6HXiJA5d2d47I/Oh4YiO039qpxLgkBhSxD0e0BpGjXumE5X7lRfmyLSMYQy1Qm
-	+awFqA==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr9stbr05-1
+	eMP1EtmVltseXOPwfq6uAEmDSD8UGzdfHgWGPE5XTe8=; b=HRLDoTJjvXvzwUj8
+	mnZlzJbn1ArFgGyoN0oiQVmua3AfXO+fRj3RVweB6yimK3NbCEEbAIs5DnvIEskQ
+	n5cG08pYp8lUmOUjTi870Uei5oSJALIAzcAN/J5YT0CE7vxe4KUJiWugZD/yL3EQ
+	Vsb8L2RxslX+Ynh/RYDjOQ5LJ2Si9N4mhmvxJ4cvFTkQfRA4Lq2/wPCIDeHihqAk
+	Q7gnOfiCN+Q68PB2ohatmBweTt2MIP8PtimTDO0NVHMgH0rjIyt/SOtnhgpxdyYz
+	9BPit4kzW+vdFoGp+75E6VHVtB8gJler9hky6bmN3bXj2rvCiTTf1LgDM0IdUTSM
+	C8OSfw==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrfbctgsj-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 06:00:17 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e0a705db8dso2884937b3a.3
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 22:00:17 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 06:00:27 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e3b16ae735so1936945b3a.3
+        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 22:00:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798092016; x=1798696816; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798092027; x=1798696827; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uVLgLCei6x9xlw2HsCnLRQKWsIk6XvWp8DEeIpgf5lg=;
-        b=K0VwOSe4oWsRvHSshnCeBsHZA6TgAStGtxZEXp8xn9Z6O9DlmS3EUequHIs6q8mfSI
-         6jr8PuNXebv1IWGIhYi4/NtbblyfY8gSJxA/Le5eRHyYxUNXppC45Uwnx0WFu0JaNHLf
-         XVdU4bhI47tF3I9xy1165L+JHCcAL/L7cP5jXIDVXr/YvXnWg4aiPdDKifdzt3ZtyALC
-         YsHuUXrQUcA7hY1lHXVw2CF1aBXnJr8vHdAlAeVPyc5tzH+reF/cWkr6QTTR80uVEFeT
-         Gsz58KAD79bNMpG5UcuOH8F39tRdFeGOcz3Pl122+v80YFHiPJ8OrFT/soEWsEuu4M7Q
-         GKyA==
+        bh=eMP1EtmVltseXOPwfq6uAEmDSD8UGzdfHgWGPE5XTe8=;
+        b=W3Zf0+5ny7DHSzUZLF2WNt0/HTIZQFuWePdUBqXTxRGMVLFP8cOtR5tfqG50rAf2b2
+         MLN3KfTHcGQZ376MDhTSt96cNHegoFLdWiSo+jl25GjjBaLGVFv3IG9i42U16Z9OscVu
+         Y6b/vqAJKAWJfhDt6RlH2vLEThXHV2bZjLDVXBpdPsBvXreNl007flIwStE0pKK4+yXf
+         kXSZE8pJaaOLf3hY4LPh3goFATq/2gEtjhL4S6Q/0Gmnz3X+6FiB14zUsrGVKyjKXO0B
+         jDM1lsusOVc1Otu/ZYMjliqxHhBZVoAjBAEsJWoxCJEtfVVQIFapu9Z/+u6cZHivcZ5k
+         gMNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798092016; x=1798696816;
+        d=1e100.net; s=20260707; t=1798092027; x=1798696827;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uVLgLCei6x9xlw2HsCnLRQKWsIk6XvWp8DEeIpgf5lg=;
-        b=I9Y4/EsI9Ha+/FEPcgMB4HNSR17VtQvrzwq9h/7z41ZYiucrg2L097xXmb+iLTuPaI
-         Q0JJWOlEt6DVrChTXSBcXCDv1AaR9xKdEGIwTJpfeuZcu8YvvkNZpyf7K21vdhBAvq//
-         tnEAtOJtJ0N+zixTtIzQw1LRfThGzA1yiv11V+mG/BgD/Nm37tgYGC+QIZIh14Eq1GWJ
-         pvSYbj/wNh7xZ1bmDuzX23s15Fzbq81HZzcW47Fv3ESXfSe+EcmT3eWt9epwKRTIzwxj
-         t7P2PO1XxE9YsYZra76cKztGb36f78GSxxZkhC/79aOuD+Ok91bYJoE0Zx3xLk+IlvRH
-         /dHg==
-X-Forwarded-Encrypted: i=1; AL+hErHZhJhDIAjhrHKkCWET6b143N6WiPplS6RVOYXzKF05B6/OH5KmVCSZAXRtRQDCf185Axd8Rbe6cXPS@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBWJBArltPZ7sybKIKHfd6PuMKn4bcU4b5fQd4tvkNODcIu3VS
-	xP+2ZEPs058TBq9/gIS7vIi2KZkmiaP+9orsbGQlPIVhjPugRZAUlndJh0vJGsLPySZQNQsBGOe
-	miHB4njejuXkHTBGgq34e1Z0JfMQeOCH8dL1/jhvAc12VnVQMjZdhS/T/Ts3PEU0v
-X-Gm-Gg: AZFdTZdj/zXQwf7/JFwMKvMJKpHrXn4hGgV+GdNonspIB+zEaZhYrbxPwUUn3n6plIa
-	I0H5HGspvNYf1Vw1OQkWEWaiFvf/vTgVjnpTg4SrhFNN/JQwOs5lrPm7Ua2TXkX77AQVATjgslo
-	x2EG+oUNE6TpBl8ZSmknFLip/pSnrjnMfRGJpHRbqjKFuzg7MTu+P9KWBta4/BKKRBNKmnpbpDK
-	/yM93b9tRJ7JWfxXS7LX07oYmwhhxIfIkXGrM12YQS+bf7/tGc6fLfwfeeWLuZ+C/SO2kamzWmx
-	1UiSHq4N0rJvlO7td7S+/xErye6j1Sl+2LNlI9eYDgBtFxFwYk7z4EmbCq3NTSch28T56GTErAL
-	DCEi+FL8o8E/9niGl8/qThv5D7qxDw61ql9SwuEh8U+9WUvJqScqtnd+kYyvW8/y3mySuk1SvRi
-	7U4gCu81UcV4HuDo4OKU0=
-X-Received: by 2002:a05:6a00:800b:b0:8e1:b0bc:37a9 with SMTP id d2e1a72fcca58-8f274c64b7fmr5596630b3a.9.1798092015610;
-        Wed, 23 Dec 2026 22:00:15 -0800 (PST)
-X-Received: by 2002:a05:6a00:800b:b0:8e1:b0bc:37a9 with SMTP id d2e1a72fcca58-8f274c64b7fmr5596576b3a.9.1798092014947;
-        Wed, 23 Dec 2026 22:00:14 -0800 (PST)
+        bh=eMP1EtmVltseXOPwfq6uAEmDSD8UGzdfHgWGPE5XTe8=;
+        b=VzIXrJWu0XGJo8KFikgY5LbtmXw9D7Oi/vghC1XWKFCmi7UkwH5EKLTJ5Z7AzByp+z
+         gYQTd1J1fGPE6B2G8YznS88T7CXMj0+CKm4SnzkZxHvMn4KAfvdetC3eAMiE7CCWneCJ
+         Od1v9dcn36lbGG68KF1FNK2kZHxuN8s6/qFbV9TS8GmcpnoKYbeRSoKEK/emxaF3EbTx
+         e+tB7KloS0PrkYySk582P3rZnaWX2eHo6GtAMUf47J/laDsJGcolO03FTmqXP/DWhts7
+         eoaDO6RJ2aaPWnyLWmL/z8Tv4aQKITFC4jpGaq0+I4ScuO8Q1geLumjKTVohQIPZJlAo
+         gEeA==
+X-Forwarded-Encrypted: i=1; AL+hErESl5zV99sdo2EBdGgfo0+n4vHIjs1Zgm11jyGim18S1vX4+SZGKxYrDYiUHxMqtSZcdT3x/z4xczz3@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBM0e6NNdd/ZYBUTIP66XiqXXBYnsqQVDa8X1M9zBx+IASN0Dj
+	5YaNnr52kYeY7/tR+R8i4r9bu+1nQINjQasRlGP/X0bSlBbMAyeeDSee8MUSSx2o0X67K0Z5P8z
+	TRjLJmrdcbDMl74KXHqbUEvIgp7y4RfY4fxi6uH227SK9raDV1ECWoSe88a3xyv4d
+X-Gm-Gg: AZFdTZdjEEJVBoHEWopW+Nth3miz7VhOE2Q0FM0XgBbEY6tOAzhZeFRx/87kdrjuXPN
+	P0WyqZ/n/RHdlytncZyfayi2mSrPNZ4dxIfQFPiz+U2Xw1uyezvil73aOGSlmgIBjw8lacIHQx9
+	R7v6DqLuPQcqSJErfQTbjOZo8P7cis1Z5B4SimGOFBha6qkeBVSZHWwiHuCV48bNLQbPnNZU63p
+	pHOJF1HF1b4Bd01ZSAM8LeCjsPMaQB08KiRuHztO2wHsqhZpuqluenxpsMSLJJ6diP9akEVMm5L
+	xHR3uxWsBMixw0ygzNnzcqblE77RdD6oUzQ0vIKBD+/3PWPQpitN6DhjVk96P9PcJv7Cj+pluzu
+	plFC0Nk7/nHidohqkhZl696jOvQCkhLCN7eJJHQMPXEYhuHmfvPQHH9dirKs0AIwUm3kCQBaT4O
+	tCQyDvBl97Zv689IEs30w=
+X-Received: by 2002:a05:6a00:a244:b0:8e0:196e:9cbd with SMTP id d2e1a72fcca58-8f274d9e0cbmr5937582b3a.9.1798092026532;
+        Wed, 23 Dec 2026 22:00:26 -0800 (PST)
+X-Received: by 2002:a05:6a00:a244:b0:8e0:196e:9cbd with SMTP id d2e1a72fcca58-8f274d9e0cbmr5937531b3a.9.1798092025814;
+        Wed, 23 Dec 2026 22:00:25 -0800 (PST)
 Received: from hu-jshekhar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm12490778b3a.21.2026.12.23.22.00.04
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm12490778b3a.21.2026.12.23.22.00.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:00:14 -0800 (PST)
+        Wed, 23 Dec 2026 22:00:25 -0800 (PST)
 From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 11:27:16 +0530
-Subject: [PATCH v4 16/25] drm/msm/dcp: Add DCP DSI host and panel support
+Date: Thu, 24 Dec 2026 11:27:17 +0530
+Subject: [PATCH v4 17/25] drm/msm/dcp: Integrate the DSI bridge with KMS
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-jshekhar-dcp-v4-v4-16-cc623f1deaa0@oss.qualcomm.com>
+Message-Id: <20261224-jshekhar-dcp-v4-v4-17-cc623f1deaa0@oss.qualcomm.com>
 References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
 In-Reply-To: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
 To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
@@ -154,1131 +154,186 @@ Cc: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
         linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
         iommu@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798091829; l=33095;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798091829; l=4750;
  i=jayant.shekhar@oss.qualcomm.com; s=20260925; h=from:subject:message-id;
- bh=X5+T4I73j/WL+PA9dyj9nuAuFSq350C1yjrVeF37Ff4=;
- b=kopaOwGhmAT4PAgBnozUiwS4bJHxLipcWMTvg8x9Wvn8EnR1zjjIIomAkMlrVcbbPS6RRoz9b
- 1fFFbdWFA0XDNKr//JfRlPMn/JkQBZiMIV94KvC4RiM3MCpVUxEMCiX
+ bh=3vrjms+4MdL6jOVOMUZML8gWO3XZ8D4F2Bzgtdl+p6c=;
+ b=qfBO3cBiVrvRf9qwjSI3zKpqLM/7FcGRQXVNjGmsOXyeMdJz+njStz9DronR6JdGGUVWQtPVd
+ BEsZe6UeSeVA01ipNFJjn0obYc47VtdBh5N1ImbZqjujV0dyaqW9y5c
 X-Developer-Key: i=jayant.shekhar@oss.qualcomm.com; a=ed25519;
  pk=saYTwtCCpug4b0Hz0jHFoATgDtdhFVicwMzDJo2z5ZE=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX8rlpYc+LCKpt
- BgfdPS5lIoVuA6aAVs+/Cmpua+GkixVITVss7Lp011GgWRTpTVFD3SKDp/RequFLp58Wbh1OmTJ
- iE0Kt8VZdlTVSoWkmG0py/vm5XxobP8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfXxfTjKHv9r2TP
- s9yDZhY+7/irmfIQ/neaTO7GVoAurdXsOEoSJxQMuWMBS15nL7F8t5M+cXIPdk3hy3IwqtzuABT
- jdlcsVDkwqOsaVIgxaK/7ji3G2qtqwfOzO9hPXSkGlPdi/y3s7PjNLoKV8G9PcqivHdadunM3vE
- fh+cgHaPZJQ5k/wjAoTZS8DFFh48HQ08qN4aojU+EuoHCjGXrCWbQ3ltnegpnL7Ca3Zy6+HHGeE
- +0YrX0PVUcKK0x3nM+l/wF13d8zQ8s9OLjkNp2ndY+gg0719LjQ7v0EWlpt2xvYMZDdR2dxU+fU
- lYTSquLt1mFkI3nXWlHiP0j2g5+wx2yH8/SJ1ObQZBEU6PM+hP8N8xdiN/yoOD+QseNGZaJylG8
- 24qy+lc1a0BOqDt3he+xUcymoHhlyTKHWXQaeSU2GMutc4wIIBspzoFUsM7CClnWG6nQmU7vwAt
- yyg8ZoBnRWtX5l80P3Q==
-X-Authority-Analysis: v=2.4 cv=Tv1zFzXh c=1 sm=1 tr=0 ts=6b2cb4f1 cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfXwv1QhlBncz6O
+ ZIorFDISvem3Lc2NK/1U8saUD9bO/A3KYU59uk3rSGeQOKpJYsY0LUztIfNYcsLCuTS7J9v6cEe
+ SEoJU4VlT9lZf6NXUccvWo8If882tbU=
+X-Proofpoint-ORIG-GUID: _BSu2v9k2Jv0CNUmML5bgpUre1cOVfI9
+X-Proofpoint-GUID: _BSu2v9k2Jv0CNUmML5bgpUre1cOVfI9
+X-Authority-Analysis: v=2.4 cv=fp9J914f c=1 sm=1 tr=0 ts=6b2cb4fb cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=1v3qjqEwVcn8E8YlUJEA:9 a=QEXdDO2ut3YA:10
- a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-ORIG-GUID: Ltiw7avRt5iXggfhr40MEuDLCKhLBRWO
-X-Proofpoint-GUID: Ltiw7avRt5iXggfhr40MEuDLCKhLBRWO
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=_pBgebsfWxT5-yjw7VoA:9 a=QEXdDO2ut3YA:10
+ a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX5te4B1maN31t
+ PlqqxZv9m1aSZUN/HGg1I0BIJMEOuzzLRqzFdhu4z/v98hVOjUmhLWS96gG73G7nJoEo/9Bsdwy
+ yahqtQEi+3a6nTrrX6Q+lUOGE3VTbsIH8EsLkUhuzNS44oXjdE3lqV//XMcpWcV7kXWsE0TZjgF
+ 3nDP4CfnPr2Z1tZxsQ9z4Osa6G5p2Q+MB0bD1BCHUe3BipnhyW5G5SarNxiTk+XtCwGSTxscSmq
+ CGjnx4bO3lm2Pi6y4VrdCMizvRrT9Rd4X+2/JoDJB8nfxQqRIEt8ckdbt9MFFA5hcrBY2aeteZR
+ 7+2T2gsvpUuHan4HBzfFmZEPXZiLLAznk7jVx+QvHaatn85isi8HsqiEIjaj2FiXqD5y+3CMF3K
+ QHO0ba/SF8QzX8IUgFqkvr52rgP6CJxWQJU520QzhUmFzI2/XnejV6e+rUAq7h5JQWmxgDbODFr
+ 3nt439h5hWSIhSMbUuw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 spamscore=0 impostorscore=0 clxscore=1015
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240023
+ clxscore=1015 adultscore=0 malwarescore=0 lowpriorityscore=0
+ priorityscore=1501 impostorscore=0 phishscore=0 spamscore=0 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612240023
 
-Expose the DCP DSI host and panel as DRM-facing objects. The DCP
-display path needs a host, panel configuration, bridge state, DSC
-setup, DCS transfer buffers, and panel lifetime management before it
-can drive a physical display.
+Connect the DCP DSI host and panel bridge to the DCP KMS
+pipeline. Without bridge integration, DRM cannot create display
+sessions, attach connectors, or run the bridge enable and disable
+sequence for atomic commits.
 
-Implement the MIPI DSI host, panel-device support, bridge state,
-DSC configuration, DCS transfers, and DSI buffer management.
+Set up and tear down the bridge and CRTC relationship, pass panel
+configuration through KMS, and connect bridge-backed display operations
+to the DCP HFI commands.
 
 Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/Makefile             |   1 +
- drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.c | 978 +++++++++++++++++++++++++++++++
- drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.h |  73 +++
- 3 files changed, 1052 insertions(+)
+ drivers/gpu/drm/msm/dcp/dcp_crtc.c    | 21 ++++++++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c | 40 +++++++++++++++++++++++++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h |  2 ++
+ 3 files changed, 63 insertions(+)
 
-diff --git a/drivers/gpu/drm/msm/Makefile b/drivers/gpu/drm/msm/Makefile
-index 795f70f65b22..ddda5f665462 100644
---- a/drivers/gpu/drm/msm/Makefile
-+++ b/drivers/gpu/drm/msm/Makefile
-@@ -77,6 +77,7 @@ msm-display-$(CONFIG_DRM_MSM_DCP) += \
- 	dcp/dcp_crtc.o \
- 	dcp/dcp_dpu_kms.o \
- 	dcp/dcp_plane.o \
-+	dcp/dcp_dsi_bridge.o \
- 	dcp/dcp_hfi_core.o \
- 	dcp/dcp_hfi_crtc.o \
- 	dcp/dcp_hfi_dsi.o \
-diff --git a/drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.c b/drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.c
-new file mode 100644
-index 000000000000..9dc91c18b6ff
---- /dev/null
-+++ b/drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.c
-@@ -0,0 +1,978 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ *
-+ * DCP DSI bridge driver.
-+ *
-+ * Implements a DRM bridge for DSI displays in the DCP firmware-delegated
-+ * architecture. DCP firmware owns the DSI PHY and controller; this driver
-+ * uses HFI commands to configure DSI parameters rather than direct register
-+ * writes.
-+ */
+diff --git a/drivers/gpu/drm/msm/dcp/dcp_crtc.c b/drivers/gpu/drm/msm/dcp/dcp_crtc.c
+index 8a03dca28037..07536e0cc428 100644
+--- a/drivers/gpu/drm/msm/dcp/dcp_crtc.c
++++ b/drivers/gpu/drm/msm/dcp/dcp_crtc.c
+@@ -24,6 +24,7 @@
+ #include "dcp_drv.h"
+ #include "dcp_hfi.h"
+ #include "dcp_dpu_kms.h"
++#include "dcp_plane_state.h"
+ 
+ #include "hfi/hfi_defs_display.h"
+ #include "hfi/hfi_properties_display.h"
+@@ -149,6 +150,12 @@ static void dcp_crtc_atomic_begin(struct drm_crtc *crtc,
+ 		return;
+ 	}
+ 
++	ret = dcp_dpu_kms_prepare_crtc_session(dcp_kms, crtc);
++	if (ret) {
++		cstate->hfi_error = ret;
++		return;
++	}
 +
-+#include <linux/component.h>
-+#include <linux/cleanup.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/iommu.h>
-+#include <linux/jiffies.h>
-+#include <linux/math64.h>
-+#include <linux/mutex.h>
-+#include <linux/of.h>
-+#include <linux/slab.h>
+ 	if (!dcp_crtc_get_session(crtc, &session_id)) {
+ 		cstate->hfi_error = -ENODEV;
+ 		return;
+@@ -564,6 +571,9 @@ static int dcp_crtc_atomic_check(struct drm_crtc *crtc,
+ 		drm_atomic_get_new_crtc_state(state, crtc);
+ 	struct dcp_crtc_state *cstate = to_dcp_crtc_state(crtc_state);
+ 	u32 mixer_count;
++	struct drm_plane *plane;
++	const struct drm_plane_state *pstate;
++	bool needs_dirtyfb;
+ 	int ret;
+ 
+ 	drm_dbg_atomic(crtc->dev, "CRTC%u: atomic_check enable=%d active=%d mode=%s\n",
+@@ -573,6 +583,8 @@ static int dcp_crtc_atomic_check(struct drm_crtc *crtc,
+ 	if (!crtc_state->enable || !crtc_state->active)
+ 		return 0;
+ 
++	needs_dirtyfb = dcp_dpu_kms_needs_dirtyfb(dcp_kms, crtc);
 +
-+#include <drm/display/drm_dsc.h>
-+#include <drm/display/drm_dsc_helper.h>
-+#include <drm/drm_atomic_helper.h>
-+#include <drm/drm_bridge.h>
-+#include <drm/drm_connector.h>
-+#include <drm/drm_encoder.h>
-+#include <drm/drm_mipi_dsi.h>
-+#include <drm/drm_modes.h>
-+#include <drm/drm_of.h>
+ 	mixer_count = cstate->topology_mixer_count;
+ 	if (mixer_count < 1 || mixer_count > DCP_MAX_MIXERS) {
+ 		drm_dbg_atomic(crtc->dev,
+@@ -595,6 +607,15 @@ static int dcp_crtc_atomic_check(struct drm_crtc *crtc,
+ 	}
+ 
+ 	dcp_crtc_aggregate_bw(crtc_state, true);
++	drm_atomic_crtc_state_for_each_plane_state(plane, pstate, crtc_state) {
++		struct dcp_plane_state *dcp_pstate;
 +
-+#include <video/mipi_display.h>
++		if (!pstate->visible)
++			continue;
 +
-+#include "dcp_crtc.h"
++		dcp_pstate = to_dcp_plane_state((struct drm_plane_state *)pstate);
++		dcp_pstate->needs_dirtyfb = needs_dirtyfb;
++	}
+ 
+ 	return 0;
+ }
+diff --git a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
+index 44b1c2200aee..61a4d8565359 100644
+--- a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
++++ b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
+@@ -7,6 +7,27 @@
+ #include <drm/drm_crtc.h>
+ 
+ #include "dcp_dpu_kms.h"
 +#include "dcp_dsi_bridge.h"
-+#include "dcp_dpu_kms.h"
-+#include "dcp_hfi.h"
-+#include "hfi/hfi_defs_panel.h"
 +
-+struct dcp_dsi_topology_state {
-+	u32 topology_mixer_count;
-+	u32 topology_enc_count;
-+	u32 topology_intf_count;
-+};
-+
-+struct dcp_dsi_bridge_state {
-+	struct drm_bridge_state base;
-+	struct dcp_dsi_topology_state topology;
-+	struct drm_dsc_config dsc;
-+	int prepare_error;
-+};
-+
-+#define to_dcp_dsi_bridge_state(s) \
-+	container_of(s, struct dcp_dsi_bridge_state, base)
-+
-+static struct dcp_dsi_bridge_state *
-+dcp_dsi_bridge_get_state(struct dcp_dsi_bridge *bridge)
++int dcp_dpu_kms_prepare_crtc_session(struct dcp_dpu_kms *dcp_kms,
++				     struct drm_crtc *crtc)
 +{
-+	return to_dcp_dsi_bridge_state(drm_priv_to_bridge_state(bridge->bridge.base.state));
-+}
++	u32 i;
 +
-+static struct drm_bridge_state *
-+dcp_dsi_bridge_atomic_create_state(struct drm_bridge *bridge)
-+{
-+	struct dcp_dsi_bridge_state *state;
-+	struct dcp_dsi_bridge *dsi_bridge = to_dcp_dsi_bridge(bridge);
++	for (i = 0; i < ARRAY_SIZE(dcp_kms->dsi_bridge); i++) {
++		struct dcp_dsi_bridge *bridge = dcp_kms->dsi_bridge[i];
 +
-+	state = kzalloc_obj(*state);
-+	if (!state)
-+		return ERR_PTR(-ENOMEM);
++		if (!bridge)
++			continue;
++		if (dcp_dpu_kms_get_crtc(dcp_kms, bridge->fw_display_id) != crtc)
++			continue;
 +
-+	__drm_atomic_helper_bridge_state_init(&state->base, bridge);
-+	state->topology.topology_mixer_count =
-+		dsi_bridge->hfi_config.topology_mixer_count;
-+	state->topology.topology_enc_count =
-+		dsi_bridge->hfi_config.topology_enc_count;
-+	state->topology.topology_intf_count =
-+		dsi_bridge->hfi_config.topology_intf_count;
-+	if (dsi_bridge->dsi_device && dsi_bridge->dsi_device->dsc)
-+		state->dsc = *dsi_bridge->dsi_device->dsc;
-+
-+	return &state->base;
-+}
-+
-+static struct drm_bridge_state *
-+dcp_dsi_bridge_atomic_duplicate_state(struct drm_bridge *bridge)
-+{
-+	struct dcp_dsi_bridge_state *state, *old_state;
-+
-+	if (WARN_ON(!bridge->base.state))
-+		return NULL;
-+
-+	state = kzalloc_obj(*state);
-+	if (!state)
-+		return NULL;
-+
-+	old_state = to_dcp_dsi_bridge_state(drm_priv_to_bridge_state(bridge->base.state));
-+	__drm_atomic_helper_bridge_duplicate_state(bridge, &state->base);
-+	state->topology = old_state->topology;
-+	state->dsc = old_state->dsc;
-+	return &state->base;
-+}
-+
-+static void dcp_dsi_bridge_atomic_destroy_state(struct drm_bridge *bridge,
-+						struct drm_bridge_state *bridge_state)
-+{
-+	kfree(to_dcp_dsi_bridge_state(bridge_state));
-+}
-+
-+static void
-+dcp_dsi_bridge_build_hfi_config(struct dcp_dsi_bridge *dsi_bridge,
-+				const struct dcp_dsi_bridge_state *state,
-+				struct dcp_dsi_hfi_config *cfg)
-+{
-+	*cfg = dsi_bridge->hfi_config;
-+	cfg->topology_mixer_count = state->topology.topology_mixer_count;
-+	cfg->topology_enc_count = state->topology.topology_enc_count;
-+	cfg->topology_intf_count = state->topology.topology_intf_count;
-+	cfg->dsc = dsi_bridge->dsi_device && dsi_bridge->dsi_device->dsc ?
-+		&state->dsc : NULL;
-+}
-+
-+static void dcp_dsi_host_dev_release(struct device *dev)
-+{
-+	of_node_put(dev->of_node);
-+}
-+
-+static u64 dcp_dsi_link_clock(const struct dcp_dsi_bridge *dsi_bridge,
-+			      const struct dcp_dsi_hfi_config *cfg,
-+			      const struct drm_display_mode *mode)
-+{
-+	const struct mipi_dsi_device *dsi = dsi_bridge->dsi_device;
-+	int bpp;
-+	u32 bpp_x16;
-+
-+	bpp = mipi_dsi_pixel_format_to_bpp(dsi->format);
-+	if (bpp < 0)
-+		return 0;
-+
-+	bpp_x16 = cfg->dsc && cfg->dsc->bits_per_pixel ?
-+		cfg->dsc->bits_per_pixel : bpp << 4;
-+
-+	if (dsi->hs_rate)
-+		return dsi->hs_rate;
-+
-+	return div_u64((u64)mode->clock * 1000 * bpp_x16, dsi->lanes * 16);
-+}
-+
-+static const struct component_ops dcp_dsi_component_ops;
-+
-+static int dcp_dsi_host_attach(struct mipi_dsi_host *host,
-+			       struct mipi_dsi_device *dsi)
-+{
-+	struct dcp_dsi_bridge *dsi_bridge = to_dcp_dsi_host(host);
-+	int ret;
-+
-+	if (!dsi->lanes || dsi->lanes > 4)
-+		return -EINVAL;
-+
-+	switch (dsi->format) {
-+	case MIPI_DSI_FMT_RGB888:
-+	case MIPI_DSI_FMT_RGB666:
-+	case MIPI_DSI_FMT_RGB666_PACKED:
-+	case MIPI_DSI_FMT_RGB565:
-+	case MIPI_DSI_FMT_RGB101010:
-+		break;
-+	default:
-+		dev_err(&dsi->dev, "unsupported pixel format %u\n", dsi->format);
-+		return -EINVAL;
++		return dcp_dsi_bridge_prepare_session(bridge,
++						      &crtc->state->adjusted_mode);
 +	}
 +
-+	dsi_bridge->dsi_device = dsi;
-+
-+	ret = component_add(&dsi_bridge->dsi_host_dev,
-+			    &dcp_dsi_component_ops);
-+	if (ret) {
-+		/* MIPI DSI detach is not called when attach fails. */
-+		dsi_bridge->dsi_device = NULL;
-+		return ret;
-+	}
-+
-+	return 0;
++	return -ENODEV;
 +}
+ 
+ struct drm_crtc *dcp_dpu_kms_get_crtc(struct dcp_dpu_kms *dcp_kms,
+ 				      u32 display_id)
+@@ -19,3 +40,22 @@ struct drm_crtc *dcp_dpu_kms_get_crtc(struct dcp_dpu_kms *dcp_kms,
+ 
+ 	return NULL;
+ }
 +
-+static int dcp_dsi_host_detach(struct mipi_dsi_host *host,
-+			       struct mipi_dsi_device *dsi)
++bool dcp_dpu_kms_needs_dirtyfb(struct dcp_dpu_kms *dcp_kms,
++			       struct drm_crtc *crtc)
 +{
-+	struct dcp_dsi_bridge *dsi_bridge = to_dcp_dsi_host(host);
++	u32 i;
 +
-+	component_del(&dsi_bridge->dsi_host_dev, &dcp_dsi_component_ops);
-+	dsi_bridge->dsi_device = NULL;
-+	return 0;
++	for (i = 0; i < ARRAY_SIZE(dcp_kms->dsi_bridge); i++) {
++		struct dcp_dsi_bridge *bridge = dcp_kms->dsi_bridge[i];
++
++		if (!bridge ||
++		    dcp_dpu_kms_get_crtc(dcp_kms, bridge->fw_display_id) != crtc)
++			continue;
++
++		return bridge->dsi_device &&
++			!(bridge->dsi_device->mode_flags & MIPI_DSI_MODE_VIDEO);
++	}
++
++	return false;
 +}
-+
-+static ssize_t dcp_dsi_host_transfer(struct mipi_dsi_host *host,
-+				     const struct mipi_dsi_msg *msg)
-+{
-+	struct dcp_dsi_bridge *dsi_bridge = to_dcp_dsi_host(host);
-+	struct dcp_dpu_kms *kms = dsi_bridge->kms;
-+	u32 session_id;
-+	bool temporary_session = false;
-+	ssize_t ret;
-+
-+	guard(mutex)(&dsi_bridge->session_lock);
-+	if (!dsi_bridge->dcs_tx_buf)
-+		return -ENODEV;
-+
-+	/* Serialize DCS transfers */
-+	guard(mutex)(&dsi_bridge->dcs_lock);
-+
-+	if (dsi_bridge->session_open) {
-+		session_id = dsi_bridge->session_id;
-+	} else {
-+		/*
-+		 * mipi_dsi_host_ops::transfer() may be called while the host is
-+		 * disabled. Open a transaction-only DCP session in that case;
-+		 * atomic_pre_enable() will create the full display session later.
-+		 */
-+		ret = dcp_hfi_display_enable(kms->hfi, dsi_bridge->intf_idx,
-+					     dsi_bridge->fw_display_id,
-+					     &session_id);
-+		if (ret)
-+			return ret;
-+
-+		temporary_session = true;
-+	}
-+
-+	ret = dcp_hfi_dcs_transfer(kms->hfi, session_id, msg,
-+				   dsi_bridge->dcs_tx_buf, dsi_bridge->dcs_tx_iova,
-+				   dsi_bridge->dcs_rx_buf, dsi_bridge->dcs_rx_iova, 0,
-+				   dsi_bridge->hfi_config.ctrl_indices[0]);
-+	if (temporary_session) {
-+		int cleanup_ret = dcp_hfi_display_disable(kms->hfi, session_id);
-+
-+		if (!cleanup_ret)
-+			cleanup_ret = dcp_hfi_display_post_disable(kms->hfi, session_id);
-+
-+		if (ret >= 0 && cleanup_ret)
-+			ret = cleanup_ret;
-+	}
-+	if (ret < 0)
-+		dev_warn(kms->pm_dev,
-+			 "INTF%u: live DCS command transfer failed: %zd\n",
-+			 dsi_bridge->intf_idx, ret);
-+
-+	return ret;
-+}
-+
-+static int dcp_dsi_component_bind(struct device *dev,
-+				  struct device *master, void *data)
-+{
-+	struct dcp_dsi_bridge *dsi_bridge =
-+		container_of(dev, struct dcp_dsi_bridge, dsi_host_dev);
-+	struct drm_bridge *bridge;
-+	int ret;
-+
-+	/* Follow the DSI host's output graph to an external DSI bridge. */
-+	bridge = of_drm_get_bridge_by_endpoint(dsi_bridge->dsi_host_dev.of_node,
-+					       1, 0);
-+	if (!IS_ERR(bridge)) {
-+		dsi_bridge->downstream_bridge = bridge;
-+		dsi_bridge->downstream_bridge_ref = true;
-+		return 0;
-+	}
-+
-+	ret = PTR_ERR(bridge);
-+	if (ret != -ENODEV)
-+		return ret;
-+
-+	/* Fall back to the DCP INTF graph for directly attached panels. */
-+	dsi_bridge->downstream_bridge =
-+		devm_drm_of_get_bridge(dev, dsi_bridge->dcp_np,
-+				       dsi_bridge->intf_idx, 0);
-+	if (IS_ERR(dsi_bridge->downstream_bridge)) {
-+		int ret = PTR_ERR(dsi_bridge->downstream_bridge);
-+
-+		dsi_bridge->downstream_bridge = NULL;
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static void dcp_dsi_component_unbind(struct device *dev,
-+				     struct device *master, void *data)
-+{
-+	struct dcp_dsi_bridge *dsi_bridge =
-+		container_of(dev, struct dcp_dsi_bridge, dsi_host_dev);
-+
-+	if (dsi_bridge->downstream_bridge_ref)
-+		drm_bridge_put(dsi_bridge->downstream_bridge);
-+	dsi_bridge->downstream_bridge_ref = false;
-+	dsi_bridge->downstream_bridge = NULL;
-+}
-+
-+static const struct component_ops dcp_dsi_component_ops = {
-+	.bind = dcp_dsi_component_bind,
-+	.unbind = dcp_dsi_component_unbind,
-+};
-+
-+static const struct mipi_dsi_host_ops dcp_dsi_host_ops = {
-+	.attach   = dcp_dsi_host_attach,
-+	.detach   = dcp_dsi_host_detach,
-+	.transfer = dcp_dsi_host_transfer,
-+};
-+
-+static int dcp_dsi_bridge_attach(struct drm_bridge *bridge,
-+				 struct drm_encoder *encoder,
-+				 enum drm_bridge_attach_flags flags)
-+{
-+	struct dcp_dsi_bridge *dsi_bridge = to_dcp_dsi_bridge(bridge);
-+	struct drm_bridge *downstream_bridge;
-+	int ret;
-+
-+	downstream_bridge = dsi_bridge->downstream_bridge;
-+	if (!downstream_bridge)
-+		return -EPROBE_DEFER;
-+
-+	ret = drm_bridge_attach(encoder, downstream_bridge, bridge, flags);
-+	if (ret) {
-+		drm_err(bridge->dev,
-+			"INTF%u: downstream bridge attach failed: %d\n",
-+			dsi_bridge->intf_idx, ret);
-+		return ret;
-+	}
-+
-+	drm_dbg_driver(dsi_bridge->kms->dev,
-+		       "INTF%u: downstream bridge attached\n",
-+		       dsi_bridge->intf_idx);
-+
-+	return 0;
-+}
-+
-+static u32 dcp_dsi_bridge_get_mixer_count(const struct dcp_dsi_hfi_config *cfg,
-+					  const struct drm_display_mode *mode)
-+{
-+	u32 mixer_count = cfg->topology_mixer_count;
-+
-+	if (!mixer_count)
-+		mixer_count = 1;
-+
-+	if (cfg->dsc) {
-+		const struct drm_dsc_config *dsc = cfg->dsc;
-+
-+		if (dsc->slice_count)
-+			mixer_count = dsc->slice_count;
-+		else if (dsc->slice_width && mode->hdisplay)
-+			mixer_count = DIV_ROUND_UP(mode->hdisplay,
-+						   dsc->slice_width);
-+	}
-+
-+	return mixer_count;
-+}
-+
-+static void dcp_dsi_bridge_publish_session(struct dcp_dsi_bridge *dsi_bridge)
-+{
-+	struct dcp_dpu_kms *kms = dsi_bridge->kms;
-+	struct drm_crtc *crtc;
-+
-+	crtc = dcp_dpu_kms_get_crtc(kms, dsi_bridge->fw_display_id);
-+	if (crtc)
-+		dcp_crtc_set_session(crtc, dsi_bridge->session_id);
-+	else
-+		drm_err(kms->dev, "INTF%u: no CRTC for session %u\n",
-+			dsi_bridge->intf_idx, dsi_bridge->session_id);
-+}
-+
-+static void dcp_dsi_bridge_clear_session(struct dcp_dsi_bridge *dsi_bridge)
-+{
-+	struct drm_crtc *crtc;
-+
-+	crtc = dcp_dpu_kms_get_crtc(dsi_bridge->kms, dsi_bridge->fw_display_id);
-+	if (crtc)
-+		dcp_crtc_clear_session(crtc);
-+}
-+
-+static int dcp_dsi_bridge_setup_dsc(struct drm_dsc_config *dsc,
-+				    const struct drm_display_mode *mode)
-+{
-+	enum drm_dsc_params_type params_type;
-+	int ret;
-+
-+	dsc->pic_width = mode->hdisplay;
-+	dsc->pic_height = mode->vdisplay;
-+	dsc->convert_rgb = !dsc->native_422 && !dsc->native_420;
-+	dsc->slice_chunk_size = DIV_ROUND_UP(dsc->slice_width *
-+					dsc->bits_per_pixel, 8 * 16);
-+	dsc->simple_422 = 0;
-+	dsc->vbr_enable = 0;
-+
-+	if (dsc->dsc_version_major != 1)
-+		return -EOPNOTSUPP;
-+
-+	switch (dsc->dsc_version_minor) {
-+	case 1:
-+		if (dsc->native_422 || dsc->native_420)
-+			return -EOPNOTSUPP;
-+		params_type = DRM_DSC_1_1_PRE_SCR;
-+		break;
-+	case 2:
-+		if (dsc->native_422)
-+			params_type = DRM_DSC_1_2_422;
-+		else if (dsc->native_420)
-+			params_type = DRM_DSC_1_2_420;
-+		else
-+			params_type = DRM_DSC_1_2_444;
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+
-+	drm_dsc_set_const_params(dsc);
-+	drm_dsc_set_rc_buf_thresh(dsc);
-+	ret = drm_dsc_setup_rc_params(dsc, params_type);
-+	if (ret)
-+		return ret;
-+
-+	dsc->initial_scale_value = drm_dsc_initial_scale_value(dsc);
-+	dsc->line_buf_depth = dsc->bits_per_component + 1;
-+	ret = drm_dsc_compute_rc_parameters(dsc);
-+	if (ret)
-+		return ret;
-+
-+	return 0;
-+}
-+
-+int dcp_dsi_bridge_prepare_session(struct dcp_dsi_bridge *dsi_bridge,
-+				   const struct drm_display_mode *mode)
-+{
-+	struct dcp_dpu_kms *kms = dsi_bridge->kms;
-+	struct dcp_dsi_bridge_state *state = dcp_dsi_bridge_get_state(dsi_bridge);
-+	struct dcp_dsi_hfi_config cfg;
-+	int ret;
-+	u32 opened_session_id;
-+
-+	if (!mode)
-+		return -ENODEV;
-+
-+	guard(mutex)(&dsi_bridge->session_lock);
-+	if (dsi_bridge->session_open)
-+		return 0;
-+
-+	dsi_bridge->session_id = dsi_bridge->fw_display_id;
-+
-+	if (!dsi_bridge->dsi_device)
-+		return -ENODEV;
-+
-+	dcp_dsi_bridge_build_hfi_config(dsi_bridge, state, &cfg);
-+	/* Publish checked DSC values for the panel's PPS command. */
-+	if (dsi_bridge->dsi_device->dsc)
-+		*dsi_bridge->dsi_device->dsc = state->dsc;
-+
-+	ret = dcp_hfi_dsi_configure(kms->hfi, dsi_bridge->dsi_idx,
-+				    mode,
-+				    dsi_bridge->dsi_device,
-+				    &cfg);
-+	if (ret) {
-+		drm_err(kms->dev, "INTF%u: HFI PANEL_INIT failed: %d\n",
-+			dsi_bridge->intf_idx, ret);
-+		goto err_clear_session;
-+	}
-+
-+	if (mode->clock) {
-+		ret = dcp_hfi_display_set_mode(kms->hfi,
-+					       dsi_bridge->session_id,
-+					       mode,
-+					       dcp_dsi_link_clock(dsi_bridge, &cfg,
-+								  mode));
-+		if (ret) {
-+			drm_err(kms->dev, "INTF%u: HFI SET_MODE failed: %d\n",
-+				dsi_bridge->intf_idx, ret);
-+			goto err_clear_session;
-+		}
-+	} else {
-+		drm_warn(kms->dev, "INTF%u: no valid mode, skipping SET_MODE\n",
-+			 dsi_bridge->intf_idx);
-+	}
-+
-+	ret = dcp_hfi_display_enable(kms->hfi,
-+				     dsi_bridge->intf_idx,
-+				     dsi_bridge->fw_display_id,
-+				     &opened_session_id);
-+	if (ret) {
-+		drm_err(kms->dev, "INTF%u: HFI DISPLAY_ENABLE failed: %d\n",
-+			dsi_bridge->intf_idx, ret);
-+		goto err_clear_session;
-+	}
-+	dsi_bridge->session_id   = opened_session_id;
-+	dsi_bridge->session_open = true;
-+	dcp_dsi_bridge_publish_session(dsi_bridge);
-+
-+	drm_dbg_driver(kms->dev, "INTF%u: session prepared (session_id=%u)\n",
-+		       dsi_bridge->intf_idx, dsi_bridge->session_id);
-+	return 0;
-+
-+err_clear_session:
-+	dsi_bridge->session_id   = 0;
-+	dsi_bridge->session_open = false;
-+	dcp_dsi_bridge_clear_session(dsi_bridge);
-+
-+	return ret;
-+}
-+
-+static void dcp_dsi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
-+					     struct drm_atomic_commit *state)
-+{
-+	struct dcp_dsi_bridge *dsi_bridge = to_dcp_dsi_bridge(bridge);
-+	int ret;
-+
-+	ret = dsi_bridge->session_open ? 0 : -ENODEV;
-+	dcp_dsi_bridge_get_state(dsi_bridge)->prepare_error = ret;
-+	if (ret)
-+		drm_err(bridge->dev, "INTF%u: session prepare failed: %d\n",
-+			dsi_bridge->intf_idx, ret);
-+}
-+
-+static void dcp_dsi_bridge_atomic_enable(struct drm_bridge *bridge,
-+					 struct drm_atomic_commit *state)
-+{
-+	struct dcp_dsi_bridge *dsi_bridge = to_dcp_dsi_bridge(bridge);
-+	struct dcp_dpu_kms *kms = dsi_bridge->kms;
-+	int ret;
-+
-+	drm_dbg_driver(kms->dev,
-+		       "INTF%u: bridge atomic_enable (session_id=%u)\n",
-+		       dsi_bridge->intf_idx, dsi_bridge->session_id);
-+
-+	if (dcp_dsi_bridge_get_state(dsi_bridge)->prepare_error)
-+		return;
-+	if (!dsi_bridge->session_open)
-+		return;
-+
-+	ret = dcp_hfi_display_post_enable(kms->hfi, dsi_bridge->session_id);
-+	if (ret) {
-+		drm_err(bridge->dev,
-+			"INTF%u: HFI DISPLAY_POST_ENABLE failed: %d\n",
-+			dsi_bridge->intf_idx, ret);
-+		goto err_disable;
-+	}
-+
-+	dcp_dsi_bridge_publish_session(dsi_bridge);
-+
-+	ret = dcp_hfi_display_event_register(kms->hfi,
-+					     dsi_bridge->session_id, HFI_EVENT_FRAME_SCAN_START);
-+	if (ret)
-+		goto err_disable;
-+
-+	ret = dcp_hfi_display_event_register(kms->hfi,
-+					     dsi_bridge->session_id, HFI_EVENT_FRAME_SCAN_COMPLETE);
-+	if (ret)
-+		goto err_deregister_scan_start;
-+
-+	drm_dbg_driver(bridge->dev,
-+		       "INTF%u: enable complete (session_id=%u)\n",
-+		       dsi_bridge->intf_idx, dsi_bridge->session_id);
-+	return;
-+
-+err_deregister_scan_start:
-+	dcp_hfi_display_event_deregister(kms->hfi, dsi_bridge->session_id,
-+					 HFI_EVENT_FRAME_SCAN_START);
-+err_disable:
-+	drm_err(bridge->dev,
-+		"INTF%u: bridge enable failed; rolling back session\n",
-+		dsi_bridge->intf_idx);
-+	ret = dcp_hfi_display_disable(kms->hfi, dsi_bridge->session_id);
-+	if (ret)
-+		drm_warn(bridge->dev,
-+			 "INTF%u: rollback DISPLAY_DISABLE failed: %d\n",
-+			 dsi_bridge->intf_idx, ret);
-+	ret = dcp_hfi_display_post_disable(kms->hfi, dsi_bridge->session_id);
-+	if (ret)
-+		drm_warn(bridge->dev,
-+			 "INTF%u: rollback DISPLAY_POST_DISABLE failed: %d\n",
-+			 dsi_bridge->intf_idx, ret);
-+	scoped_guard(mutex, &dsi_bridge->session_lock) {
-+		dsi_bridge->session_id   = 0;
-+		dsi_bridge->session_open = false;
-+	}
-+	dcp_dsi_bridge_clear_session(dsi_bridge);
-+}
-+
-+static void dcp_dsi_bridge_atomic_disable(struct drm_bridge *bridge,
-+					  struct drm_atomic_commit *state)
-+{
-+	struct dcp_dsi_bridge *dsi_bridge = to_dcp_dsi_bridge(bridge);
-+	struct dcp_dpu_kms *kms = dsi_bridge->kms;
-+	int ret;
-+
-+	drm_dbg_driver(kms->dev,
-+		       "INTF%u: atomic_disable (session_open=%d session_id=%u)\n",
-+		       dsi_bridge->intf_idx, dsi_bridge->session_open,
-+		       dsi_bridge->session_id);
-+
-+	guard(mutex)(&dsi_bridge->session_lock);
-+	if (!dsi_bridge->session_open)
-+		return;
-+
-+	dcp_hfi_display_event_deregister(kms->hfi, dsi_bridge->session_id,
-+					 HFI_EVENT_FRAME_SCAN_COMPLETE);
-+	dcp_hfi_display_event_deregister(kms->hfi, dsi_bridge->session_id,
-+					 HFI_EVENT_FRAME_SCAN_START);
-+
-+	ret = dcp_hfi_display_disable(kms->hfi, dsi_bridge->session_id);
-+	if (ret)
-+		drm_warn(bridge->dev,
-+			 "INTF%u: HFI DISPLAY_DISABLE failed: %d\n",
-+			 dsi_bridge->intf_idx, ret);
-+}
-+
-+static void dcp_dsi_bridge_atomic_post_disable(struct drm_bridge *bridge,
-+					       struct drm_atomic_commit *state)
-+{
-+	struct dcp_dsi_bridge *dsi_bridge = to_dcp_dsi_bridge(bridge);
-+	struct dcp_dpu_kms *kms = dsi_bridge->kms;
-+	int ret;
-+
-+	drm_dbg_driver(kms->dev,
-+		       "INTF%u: atomic_post_disable\n",
-+		       dsi_bridge->intf_idx);
-+
-+	guard(mutex)(&dsi_bridge->session_lock);
-+	if (!dsi_bridge->session_open)
-+		return;
-+
-+	ret = dcp_hfi_display_post_disable(kms->hfi, dsi_bridge->session_id);
-+	if (ret)
-+		drm_warn(bridge->dev,
-+			 "INTF%u: HFI DISPLAY_POST_DISABLE failed: %d\n",
-+			 dsi_bridge->intf_idx, ret);
-+
-+	dsi_bridge->session_id   = 0;
-+	dsi_bridge->session_open = false;
-+
-+	dcp_dsi_bridge_clear_session(dsi_bridge);
-+}
-+
-+static int dcp_dsi_bridge_atomic_check(struct drm_bridge *bridge,
-+				       struct drm_bridge_state *bridge_state,
-+				       struct drm_crtc_state *crtc_state,
-+				       struct drm_connector_state *conn_state)
-+{
-+	struct dcp_dsi_bridge *dsi_bridge = to_dcp_dsi_bridge(bridge);
-+	struct dcp_dsi_bridge_state *state =
-+		to_dcp_dsi_bridge_state(bridge_state);
-+	struct dcp_dpu_kms *kms = dsi_bridge->kms;
-+	struct dcp_dsi_hfi_config cfg;
-+	const struct drm_display_mode *mode = &crtc_state->adjusted_mode;
-+	u32 mixer_count, bpc;
-+	int ret;
-+
-+	state->prepare_error = 0;
-+	state->topology.topology_mixer_count =
-+		dsi_bridge->hfi_config.topology_mixer_count;
-+	state->topology.topology_enc_count =
-+		dsi_bridge->hfi_config.topology_enc_count;
-+	state->topology.topology_intf_count =
-+		dsi_bridge->hfi_config.topology_intf_count;
-+
-+	if (!mode->clock || !drm_mode_vrefresh(mode))
-+		return -EINVAL;
-+
-+	if (dsi_bridge->dsi_device &&
-+	    !dsi_bridge->dsi_device->lanes)
-+		return -EINVAL;
-+
-+	if (dsi_bridge->dsi_device && dsi_bridge->dsi_device->dsc) {
-+		state->dsc = *dsi_bridge->dsi_device->dsc;
-+		ret = dcp_dsi_bridge_setup_dsc(&state->dsc, mode);
-+		if (ret)
-+			return ret;
-+	}
-+	dcp_dsi_bridge_build_hfi_config(dsi_bridge, state, &cfg);
-+	if (dsi_bridge->dsi_device &&
-+	    !dcp_dsi_link_clock(dsi_bridge, &cfg, mode))
-+		return -EINVAL;
-+
-+	if (cfg.dsc) {
-+		state->topology.topology_mixer_count =
-+			dcp_dsi_bridge_get_mixer_count(&cfg, mode);
-+		state->topology.topology_enc_count =
-+			state->topology.topology_mixer_count;
-+		state->topology.topology_intf_count = 1;
-+	}
-+	dcp_dsi_bridge_build_hfi_config(dsi_bridge, state, &cfg);
-+
-+	mixer_count = dcp_dsi_bridge_get_mixer_count(&cfg, mode);
-+	bpc = cfg.dsc ? cfg.dsc->bits_per_component : 8;
-+	dcp_crtc_set_topology_state(crtc_state, mixer_count, bpc);
-+
-+	if (mode->hdisplay > kms->caps->max_width) {
-+		drm_dbg_atomic(kms->dev,
-+			       "INTF%u: mode width %d exceeds DCP max width %u\n",
-+			       dsi_bridge->intf_idx, mode->hdisplay,
-+			       kms->caps->max_width);
-+		return -EINVAL;
-+	}
-+
-+	if (dsi_bridge->dsi_device) {
-+		u64 link_clock = dcp_dsi_link_clock(dsi_bridge,
-+						    &cfg, mode);
-+
-+		ret = dcp_hfi_display_mode_validate(kms->hfi,
-+						    dsi_bridge->fw_display_id,
-+						    mode, link_clock);
-+		if (ret)
-+			return ret;
-+	}
-+	return 0;
-+}
-+
-+static const struct drm_bridge_funcs dcp_dsi_bridge_funcs = {
-+	.attach                  = dcp_dsi_bridge_attach,
-+	.atomic_pre_enable       = dcp_dsi_bridge_atomic_pre_enable,
-+	.atomic_enable           = dcp_dsi_bridge_atomic_enable,
-+	.atomic_disable          = dcp_dsi_bridge_atomic_disable,
-+	.atomic_post_disable     = dcp_dsi_bridge_atomic_post_disable,
-+	.atomic_check            = dcp_dsi_bridge_atomic_check,
-+	.atomic_create_state     = dcp_dsi_bridge_atomic_create_state,
-+	.atomic_duplicate_state  = dcp_dsi_bridge_atomic_duplicate_state,
-+	.atomic_destroy_state    = dcp_dsi_bridge_atomic_destroy_state,
-+};
-+
-+#define DCP_DSI_DUAL_MAP_ALIGN	SZ_1K
-+
-+static int dcp_dsi_dual_map_buf(struct dcp_dpu_kms *kms,
-+				struct device *dma_dev, void *cpu_addr,
-+				dma_addr_t iova, size_t size, int prot)
-+{
-+	struct sg_table sgt = { 0 };
-+	struct iommu_domain *domain;
-+	ssize_t mapped;
-+	int ret;
-+
-+	if (!kms->iommu_dev || !cpu_addr || !iova ||
-+	    !IS_ALIGNED(iova, DCP_DSI_DUAL_MAP_ALIGN))
-+		return -EINVAL;
-+
-+	domain = iommu_get_domain_for_dev(kms->iommu_dev);
-+	if (!domain)
-+		return -ENODEV;
-+
-+	ret = dma_get_sgtable(dma_dev, &sgt, cpu_addr, iova, size);
-+	if (ret)
-+		return ret;
-+
-+	mapped = iommu_map_sgtable(domain, iova, &sgt, prot);
-+	if (mapped != PAGE_ALIGN(size)) {
-+		if (mapped > 0)
-+			iommu_unmap(domain, iova, mapped);
-+		ret = mapped < 0 ? mapped : -EIO;
-+		drm_err(kms->dev,
-+			"failed to dual-map iova=%pad into iommu_dev domain: %zd\n",
-+			&iova, mapped);
-+		sg_free_table(&sgt);
-+		return ret;
-+	}
-+
-+	sg_free_table(&sgt);
-+	return 0;
-+}
-+
-+static void dcp_dsi_dual_unmap_buf(struct dcp_dpu_kms *kms, dma_addr_t iova,
-+				   size_t size)
-+{
-+	struct iommu_domain *domain;
-+
-+	if (!kms->iommu_dev || !iova)
-+		return;
-+
-+	domain = iommu_get_domain_for_dev(kms->iommu_dev);
-+	if (!domain)
-+		return;
-+
-+	iommu_unmap(domain, iova, PAGE_ALIGN(size));
-+}
-+
-+static void dcp_dsi_init_hfi_config_defaults(struct dcp_dsi_hfi_config *cfg,
-+					     u32 dsi_idx)
-+{
-+	memset(cfg, 0, sizeof(*cfg));
-+
-+	cfg->display_type = HFI_PANEL_DISPLAY_TYPE_BUILT_IN_0;
-+	cfg->num_ctrls = 1;
-+	cfg->ctrl_indices[0] = dsi_idx;
-+	cfg->num_phys = 1;
-+	cfg->phy_indices[0] = dsi_idx;
-+
-+	cfg->dma_trigger = HFI_PANEL_TRIGGER_SW;
-+	cfg->stream_trigger = HFI_PANEL_TRIGGER_NONE;
-+	cfg->te_dcs_command = 1;
-+	cfg->wr_mem_start = 0x2C;
-+	cfg->wr_mem_continue = 0x3C;
-+
-+	cfg->phy_type = HFI_PANEL_PHY_OLED;
-+	cfg->bllp_eof_power_mode = true;
-+	cfg->bllp_power_mode = true;
-+	cfg->lane_map = 1;
-+	cfg->color_order = 1;
-+
-+	cfg->jitter_numer = 4;
-+	cfg->jitter_denom = 1;
-+	cfg->dcs_tx_buf_size = DCP_DSI_DCS_TX_BUF_SIZE;
-+
-+	cfg->topology_mixer_count = 1;
-+	cfg->topology_intf_count = 1;
-+}
-+
-+struct drm_bridge *dcp_dsi_bridge_init(struct dcp_dpu_kms *kms,
-+				       struct device_node *np,
-+				       struct device_node *dcp_np,
-+				       u32 intf_idx,
-+				       u32 dsi_idx,
-+				       u32 fw_display_id)
-+{
-+	struct dcp_dsi_bridge *dsi_bridge;
-+	struct dcp_dsi_hfi_config *cfg;
-+	struct device *dev = kms->pm_dev;
-+	struct device *dma_dev = kms->hfi->dma_dev;
-+	int ret;
-+
-+	dsi_bridge = devm_drm_bridge_alloc(dev, struct dcp_dsi_bridge,
-+					   bridge, &dcp_dsi_bridge_funcs);
-+	if (IS_ERR(dsi_bridge))
-+		return ERR_CAST(dsi_bridge);
-+
-+	dsi_bridge->dcp_np        = of_node_get(dcp_np);
-+	dsi_bridge->kms           = kms;
-+	dsi_bridge->intf_idx      = intf_idx;
-+	dsi_bridge->dsi_idx       = dsi_idx;
-+	dsi_bridge->fw_display_id = fw_display_id;
-+
-+	mutex_init(&dsi_bridge->session_lock);
-+	mutex_init(&dsi_bridge->dcs_lock);
-+
-+	cfg = &dsi_bridge->hfi_config;
-+	dcp_dsi_init_hfi_config_defaults(cfg, dsi_idx);
-+
-+	/*
-+	 * Allocate the buffers for the firmware DMA domain here. The second
-+	 * mapping into the display domain is deferred until msm_kms_init_vm()
-+	 * has installed the final display IOMMU domain.
-+	 */
-+	dsi_bridge->dcs_tx_buf = dma_alloc_coherent(dma_dev, DCP_DSI_DCS_TX_BUF_SIZE,
-+						    &dsi_bridge->dcs_tx_iova, GFP_KERNEL);
-+	if (!dsi_bridge->dcs_tx_buf) {
-+		ret = -ENOMEM;
-+		goto err_unwind_dma;
-+	}
-+
-+	dsi_bridge->hfi_config.dcs_tx_dva = dsi_bridge->dcs_tx_iova;
-+	dsi_bridge->hfi_config.dcs_tx_iova = dsi_bridge->dcs_tx_iova;
-+
-+	dsi_bridge->dcs_rx_buf = dma_alloc_coherent(dma_dev, DCP_DSI_DCS_RX_BUF_SIZE,
-+						    &dsi_bridge->dcs_rx_iova, GFP_KERNEL);
-+	if (!dsi_bridge->dcs_rx_buf) {
-+		ret = -ENOMEM;
-+		goto err_unwind_dma;
-+	}
-+
-+	device_initialize(&dsi_bridge->dsi_host_dev);
-+	dsi_bridge->dsi_host_dev.release = dcp_dsi_host_dev_release;
-+	dsi_bridge->dsi_host_dev.parent  = dev;
-+	dsi_bridge->dsi_host_dev.of_node = of_node_get(np);
-+	dev_set_name(&dsi_bridge->dsi_host_dev, "%pOFn", np);
-+	dsi_bridge->dsi_host.ops = &dcp_dsi_host_ops;
-+	dsi_bridge->dsi_host.dev = &dsi_bridge->dsi_host_dev;
-+
-+	ret = device_add(&dsi_bridge->dsi_host_dev);
-+	if (ret) {
-+		dev_err(dev,
-+			"DSI%u: failed to add dsi_host_dev: %d\n", dsi_idx, ret);
-+		put_device(&dsi_bridge->dsi_host_dev);
-+		goto err_unwind_dma;
-+	}
-+
-+	ret = mipi_dsi_host_register(&dsi_bridge->dsi_host);
-+	if (ret) {
-+		dev_err(dev,
-+			"DSI%u: failed to register MIPI DSI host: %d\n",
-+			dsi_idx, ret);
-+		device_del(&dsi_bridge->dsi_host_dev);
-+		put_device(&dsi_bridge->dsi_host_dev);
-+		goto err_unwind_dma;
-+	}
-+
-+	dsi_bridge->bridge.of_node = of_node_get(np);
-+	dsi_bridge->bridge.type    = DRM_MODE_CONNECTOR_DSI;
-+
-+	drm_bridge_add(&dsi_bridge->bridge);
-+
-+	return &dsi_bridge->bridge;
-+
-+err_unwind_dma:
-+	if (dsi_bridge->dcs_rx_buf) {
-+		dma_free_coherent(dma_dev, DCP_DSI_DCS_RX_BUF_SIZE,
-+				  dsi_bridge->dcs_rx_buf,
-+				  dsi_bridge->dcs_rx_iova);
-+	}
-+	if (dsi_bridge->dcs_tx_buf) {
-+		dma_free_coherent(dma_dev, DCP_DSI_DCS_TX_BUF_SIZE,
-+				  dsi_bridge->dcs_tx_buf,
-+				  dsi_bridge->dcs_tx_iova);
-+	}
-+	mutex_destroy(&dsi_bridge->session_lock);
-+	mutex_destroy(&dsi_bridge->dcs_lock);
-+	return ERR_PTR(ret);
-+}
-+
-+int dcp_dsi_bridge_map_buffers(struct dcp_dsi_bridge *dsi_bridge)
-+{
-+	struct dcp_dpu_kms *kms = dsi_bridge->kms;
-+	struct device *dma_dev = kms->hfi->dma_dev;
-+	int ret;
-+
-+	if (dsi_bridge->dcs_mapped)
-+		return 0;
-+
-+	ret = dcp_dsi_dual_map_buf(kms, dma_dev, dsi_bridge->dcs_tx_buf,
-+				   dsi_bridge->dcs_tx_iova,
-+				   DCP_DSI_DCS_TX_BUF_SIZE, IOMMU_READ);
-+	if (ret)
-+		return ret;
-+
-+	ret = dcp_dsi_dual_map_buf(kms, dma_dev, dsi_bridge->dcs_rx_buf,
-+				   dsi_bridge->dcs_rx_iova,
-+				   DCP_DSI_DCS_RX_BUF_SIZE, IOMMU_WRITE);
-+	if (ret) {
-+		dcp_dsi_dual_unmap_buf(kms, dsi_bridge->dcs_tx_iova,
-+				       DCP_DSI_DCS_TX_BUF_SIZE);
-+		return ret;
-+	}
-+
-+	dsi_bridge->dcs_mapped = true;
-+	drm_dbg_driver(kms->dev,
-+		       "INTF%u: mapped DCS buffers tx=%pad rx=%pad in display domain\n",
-+		       dsi_bridge->intf_idx, &dsi_bridge->dcs_tx_iova,
-+		       &dsi_bridge->dcs_rx_iova);
-+
-+	return 0;
-+}
-+
-+void dcp_dsi_bridge_unmap_buffers(struct dcp_dsi_bridge *dsi_bridge)
-+{
-+	struct dcp_dpu_kms *kms = dsi_bridge->kms;
-+
-+	if (!dsi_bridge->dcs_mapped)
-+		return;
-+
-+	dcp_dsi_dual_unmap_buf(kms, dsi_bridge->dcs_tx_iova,
-+			       DCP_DSI_DCS_TX_BUF_SIZE);
-+	dcp_dsi_dual_unmap_buf(kms, dsi_bridge->dcs_rx_iova,
-+			       DCP_DSI_DCS_RX_BUF_SIZE);
-+	dsi_bridge->dcs_mapped = false;
-+}
-+
-+void dcp_dsi_bridge_cleanup(struct dcp_dsi_bridge *dsi_bridge)
-+{
-+	struct device *dma_dev = dsi_bridge->kms->hfi->dma_dev;
-+
-+	drm_bridge_remove(&dsi_bridge->bridge);
-+	of_node_put(dsi_bridge->bridge.of_node);
-+	of_node_put(dsi_bridge->dcp_np);
-+
-+	mipi_dsi_host_unregister(&dsi_bridge->dsi_host);
-+	device_del(&dsi_bridge->dsi_host_dev);
-+	put_device(&dsi_bridge->dsi_host_dev);
-+
-+	dcp_dsi_bridge_unmap_buffers(dsi_bridge);
-+	dma_free_coherent(dma_dev, DCP_DSI_DCS_TX_BUF_SIZE,
-+			  dsi_bridge->dcs_tx_buf, dsi_bridge->dcs_tx_iova);
-+
-+	dma_free_coherent(dma_dev, DCP_DSI_DCS_RX_BUF_SIZE,
-+			  dsi_bridge->dcs_rx_buf, dsi_bridge->dcs_rx_iova);
-+
-+	mutex_destroy(&dsi_bridge->session_lock);
-+	mutex_destroy(&dsi_bridge->dcs_lock);
-+}
-diff --git a/drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.h b/drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.h
-new file mode 100644
-index 000000000000..9e62161a4651
---- /dev/null
-+++ b/drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.h
-@@ -0,0 +1,73 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ *
-+ * DCP DSI bridge state and HFI configuration.
-+ * DCP firmware owns the DSI PHY and controller; the bridge submits HFI commands.
-+ */
-+
-+#ifndef __DCP_DSI_BRIDGE_H__
-+#define __DCP_DSI_BRIDGE_H__
-+
-+#include <linux/dma-mapping.h>
-+#include <linux/ktime.h>
-+
-+#include <drm/drm_bridge.h>
-+#include <drm/drm_encoder.h>
-+#include <drm/drm_mipi_dsi.h>
-+#include <drm/drm_modes.h>
-+
-+#include "dcp_dsi_config.h"
-+
-+struct dcp_dpu_kms;
-+struct device_node;
-+
-+struct dcp_dsi_bridge {
-+	struct drm_bridge    bridge;
-+	struct device        dsi_host_dev;
-+	struct mipi_dsi_host  dsi_host;
-+	struct mipi_dsi_device *dsi_device;
-+	struct drm_bridge *downstream_bridge;
-+	/* True when downstream_bridge was acquired from the DSI graph. */
-+	bool downstream_bridge_ref;
-+
-+	struct dcp_dpu_kms  *kms;
-+	struct device_node  *dcp_np;
-+	u32                  intf_idx;
-+	u32                  dsi_idx;
-+	u32                  fw_display_id;
-+	u32                  session_id;
-+	bool                 session_open;
-+	/* Protects session_id and session_open. */
-+	struct mutex         session_lock;
-+
-+	struct dcp_dsi_hfi_config hfi_config;
-+	/* Serializes DCS transfers. */
-+	struct mutex dcs_lock;
-+
-+	void       *dcs_tx_buf;
-+	dma_addr_t  dcs_tx_iova;
-+	void       *dcs_rx_buf;
-+	dma_addr_t  dcs_rx_iova;
-+	bool         dcs_mapped;
-+};
-+
-+#define to_dcp_dsi_host(h) \
-+	container_of(h, struct dcp_dsi_bridge, dsi_host)
-+
-+#define to_dcp_dsi_bridge(b) \
-+	container_of(b, struct dcp_dsi_bridge, bridge)
-+
-+struct drm_bridge *dcp_dsi_bridge_init(struct dcp_dpu_kms *kms,
-+				       struct device_node *np,
-+				       struct device_node *dcp_np,
-+				       u32 intf_idx,
-+				       u32 dsi_idx,
-+				       u32 fw_display_id);
-+int dcp_dsi_bridge_map_buffers(struct dcp_dsi_bridge *dsi_bridge);
-+void dcp_dsi_bridge_unmap_buffers(struct dcp_dsi_bridge *dsi_bridge);
-+int dcp_dsi_bridge_prepare_session(struct dcp_dsi_bridge *dsi_bridge,
-+				   const struct drm_display_mode *mode);
-+void dcp_dsi_bridge_cleanup(struct dcp_dsi_bridge *dsi_bridge);
-+
-+#endif /* __DCP_DSI_BRIDGE_H__ */
+diff --git a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h
+index 528a90e71537..8d50039c5f67 100644
+--- a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h
++++ b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h
+@@ -45,6 +45,8 @@ struct dcp_dpu_kms {
+ #define to_dcp_dpu_kms(x) container_of(x, struct dcp_dpu_kms, base)
+ struct drm_crtc *dcp_dpu_kms_get_crtc(struct dcp_dpu_kms *dcp_kms,
+ 				      u32 display_id);
++bool dcp_dpu_kms_needs_dirtyfb(struct dcp_dpu_kms *dcp_kms,
++			       struct drm_crtc *crtc);
+ int dcp_dpu_kms_prepare_crtc_session(struct dcp_dpu_kms *dcp_kms,
+ 				     struct drm_crtc *crtc);
+ 
 
 -- 
 2.43.0
