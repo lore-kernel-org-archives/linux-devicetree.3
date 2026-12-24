@@ -1,67 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.180.250.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798124314;
-	b=L0l+ToRyotFc/sn2NPwgS+R4L/nWDbr4IB8Hwu65NZ+zSrUbd/9giTTKcgm4pmfWpYI2
-	 dkLkKQ6GaqgsGNDigde5dKcJtX3jwpWTv5Fdb0yfrJ0Rhb6pZkMTJJ/HgIudVFdmG2WTf
-	 KibC7+bNHSMB2/5RRYa+gLOdIADZsb9baXXWfNFFHXwKMn7WGiWdN7vxqIGZYXTED5V2a
-	 1SECgMi2IGXKQw2MdZ+763bJaqWT5TUKDy8C4MSwaYsIcJ32zSmIvYUbEastA/p0iia2r
-	 oTs8I5i3qOwyiLRjJ+YviO2V/KD9S5S4JiEuLBJwaaMi9LX3xtCKbJuEXwKs4D27dxQ==
+	t=1798124851;
+	b=zt2RjsX/x/VBbsAjxTv57hVWh31aAl30TkSJETM1Jz0Pb11NdEcib8QmOSSRrWm8Minm
+	 iKN7YyoeIEVps8HBNNOt3Zbp5gPBBwNhZnpJFpl5QqPXKgBhaDar+bjgNr1MvDjkOxk4/
+	 I/sYbKGKLUQQKt+3y5aHrTFkyqikX75Q2CszGZFJ88PkhUO6yhRXCFf96i6fZpAqw0xhg
+	 xsSvEvHxa2DmaPe6mZWQK7GY0jTGjHDQeB5vDSSZQWZHBbinUpmwS99Wx0Ab87Ct+Y7RH
+	 LnOGhi2rgWfPRRxf226T26yar481oBrw1N8yIIsQNiLPjuBfzRxVQkYM1iRIUmZrx2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798124314;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=k+d3FJHY0BEHvKJgje1wJRF9x0Psk4nlGreN2CyzFQk=;
-	b=vfna4u5PwhHoeIIqZ714oGcoOxnkCBoQ3cq8jpZDJHGmRiJ+cubqHvyivMoMc7LumW0w
-	 gejmOtSNCm5uW5XfelFDh3Qf+O28v+Mea2nEdDmOIWxkn0Sibp1zEtMm1nnIMh1Luimvv
-	 GrG3P6ri1YoMicXJisnsILiDnFyOrzUdzLyqKptZJF2ZNHHHrva1IOa3GpzAocdTWLsP2
-	 jROIzxJdzi2bggdzDE10i4vyQ18tj7N6Ex3Vr7Yzy6Gwv8/RFWHoqeChxczTL7LwtRgne
-	 2qNm2lGkjYx4m4iRGTmqv5FhUXtRrFmN+EHdJM7efbmtNGilfFC3rwx2+O9bzIBF8ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798124851;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
+	bh=gKmsRkTnkulJ9u2Vvqx1nPAFcTZ5fIXRkygF3sjtAfg=;
+	b=3h7/LfMBpZWYEpB1wxeHizqwTc68PiX960BaKyO/1QVT044zXhML87b3yBv6WjSl7693
+	 2SNmzP9AoBEh8YDkU+3ZXHMDUXZ4W6Vid52DrkKoqzjL530cnFxp585Ru6wzgQbZ4jSpt
+	 NE9lCl3ZvqyT7BLwkFK9Wd1yu0ohWidWWiGKt10RKYXZfdXSCVR64wgsNx3QiS/g/F2a3
+	 xaPViDVx60I6Ifdlti0nd65mIO8epxYlKp+lJy5QEgPuu/Jrwm4WFmdAvlgW9JAcZCM7l
+	 yND0pa9q4DMou2j+NkcRkG5xoFCIlDYnkrNkafG2+cSx/qbWLmnXej+5u6tOuihR2PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=d3JJKeXr;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=nyl.ro;
+	spf=pass smtp.mailfrom=nyl.ro;
+	dkim=pass header.d=nyl.ro header.i=@nyl.ro header.a=rsa-sha256 header.s=default header.b=tPNJL6z9;
+	arc=none smtp.remote-ip=81.180.250.69
+Received: from nyl.ro (nyl.ro [81.180.250.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D824B606A31F;
-	Thu, 24 Dec 2026 14:58:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D824B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93227606A320;
+	Thu, 24 Dec 2026 15:07:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93227606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nyl.ro
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nyl.ro
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=d3JJKeXr
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=k+d3FJHY0BEHvKJgje1wJRF9x0Psk4nlGreN2CyzFQk=; b=d3JJKeXrkcbq60b0Uk+gOAupJP
-	OQ57IZJ5Mfsgine+hOnQwERnL3m5/2BR2zu+tAcns9o/lPLgcAIILZmimlR/YpbbmhoDAivohRDhs
-	fIYrQ3J4ACgefh/SArbwfDDbR3iT0mfHWDhWAYKS3Cuh4PJT5fdFMC8fRSiTt5BC3kCs=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xgkGw-006vHA-Cs; Thu, 24 Dec 2026 15:58:26 +0100
-Date: Thu, 24 Dec 2026 15:58:26 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Biju Das <biju.das.au@gmail.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=nyl.ro header.i=@nyl.ro header.a=rsa-sha256 header.s=default header.b=tPNJL6z9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nyl.ro;
+	s=default; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=gKmsRkTnkulJ9u2Vvqx1nPAFcTZ5fIXRkygF3sjtAfg=; b=tPNJL6z9zIlsFXoUA7hJ5+C7ym
+	J6e026/jjHwCU8kjYpQp51wITmdBh1G+0Uh7mIEOYJVa5HSnXdP2o6fPEaeX7pD8SdeZ34P6x9kHr
+	H00QuZ6iU5HmTOP2+Iy8en/7j3/9xA5LCP/YP6K08nepO0OJt9mkupxUCN5RPA/oRwijV+foreyzU
+	y7Ymp2puNsFHiCvjckdZW3hWU5OfzZoNPKQzJlV3XHBv/Gch4TGUiI2OvPcl6gIEyK0qNPyb+uE/1
+	7wpaeQnD3w9gueavfnN3OHXITKwF6I28fVQyfQlKQhyoLnrtEdUJ/pZWjfjzyB5F0Bwn7PlJHii9V
+	d/HAJI5Q==;
+Received: from [82.76.49.101] (port=54990 helo=arch-legion)
+	by srv.nyl.ro with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <me@nyl.ro>)
+	id 1xgkPb-0000000C5PV-4Ap1;
+	Thu, 24 Dec 2026 17:07:22 +0200
+From: Nitescu Ion Laurentiu <me@nyl.ro>
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
 	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, netdev@vger.kernel.org,
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	Biju Das <biju.das.jz@bp.renesas.com>
-Subject: Re: [PATCH v2 4/4] arm64: dts: renesas: rzt2n-evk: Enable GMAC1
- Ethernet
-Message-ID: <c38dd4ff-8e2c-40cc-a0b2-98ff59f5f417@lunn.ch>
-References: <20261223-eth_t2n-v2-0-be26813350cd@bp.renesas.com>
- <20261223-eth_t2n-v2-4-be26813350cd@bp.renesas.com>
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Linus Walleij <linusw@kernel.org>
+Cc: Tomasz Figa <tomasz.figa@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nitescu Ion Laurentiu <me@nyl.ro>
+Subject: [PATCH 1/6] dt-bindings: arm: samsung: add Exynos2400 and Galaxy S24 (e1s)
+Date: Thu, 24 Dec 2026 17:06:46 +0200
+Message-ID: <949198be008452dfc94595f9cbbf461a6dedd9b5.1798121855.git.me@nyl.ro>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1798121855.git.me@nyl.ro>
+References: <cover.1798121855.git.me@nyl.ro>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,22 +83,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223-eth_t2n-v2-4-be26813350cd@bp.renesas.com>
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - srv.nyl.ro
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - nyl.ro
+X-Get-Message-Sender-Via: srv.nyl.ro: authenticated_id: me@nyl.ro
+X-Authenticated-Sender: srv.nyl.ro: me@nyl.ro
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 
-On Wed, Dec 23, 2026 at 01:04:25PM +0000, Biju Das wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
-> 
-> Enable Ethernet (GMAC1) on the RZ/T2N EVK, with the PHY connected over
-> RGMII (phy-mode "rgmii-id"), using the bootloader pin control settings.
-> 
-> The bootloader is expected to:
->  - configure the MIIC converter in mode 0x0, and
->  - set up the pin control settings for the GMAC1 port.
-> 
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+Document the Samsung Exynos2400 SoC and the Galaxy S24 (SM-S921B, e1s)
+board compatible strings.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Signed-off-by: Nitescu Ion Laurentiu <me@nyl.ro>
+---
+ .../devicetree/bindings/arm/samsung/samsung-boards.yaml     | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-    Andrew
+diff --git a/Documentation/devicetree/bindings/arm/samsung/samsung-boards.yaml b/Documentation/devicetree/bindings/arm/samsung/samsung-boards.yaml
+index 40ccfa7fa0ba..88b7507c01cb 100644
+--- a/Documentation/devicetree/bindings/arm/samsung/samsung-boards.yaml
++++ b/Documentation/devicetree/bindings/arm/samsung/samsung-boards.yaml
+@@ -45,6 +45,12 @@ properties:
+               - samsung,g0s                     # Samsung Galaxy S22+ (SM-S906B)
+           - const: samsung,exynos2200
+ 
++      - description: Exynos2400 based boards
++        items:
++          - enum:
++              - samsung,e1s                     # Samsung Galaxy S24 (SM-S921B)
++          - const: samsung,exynos2400
++
+       - description: Exynos3250 based boards
+         items:
+           - enum:
+-- 
+2.56.1
+
