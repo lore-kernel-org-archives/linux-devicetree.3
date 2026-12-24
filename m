@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798074953;
-	b=Vq6hGeeNOP3mkwCR04z7/W/ZOJ26+p7kdein4ft70sHS6Y7cMeW9SUySEtQE59TArlei
-	 86pj75STOiVwtg1B8+VJp7STGQST1pvmlwMvFYKnb4DWVaJpUXal0sybXIxC0TxERKfht
-	 0vPk/OTCAo9a9C4XV8IyyX0hRqFPkusC+RE2xF+7188IsFXLy6uZ5KB9isLjowpM+OhRg
-	 40nFhs37FnIyXkWroG4TqHFgz36G1n3xuTT06pG/bnoDAfT2BUscNwtTPpaqwJmJlmTri
-	 t9JB7zL67fV8Kf4h8kDBd43PzNcnVU3osy25IDNifDi9CBy3I40pbD6M6i0wb4z4lUw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798074953;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=X+eaAYOXDSTecZcVEWn9wRQDs9y6yzZrPLHJu4tVy04=;
-	b=Zst8hrGLyrJ4AsGK0PSa8tINmwbXnJnPQ5IJpuAnHW6ac7uLAg7Dn8ct/xZiSsrEs9YQ
-	 9BlP3naWudFR+XGlUjQYzN8SjVVd5oSRyNFJ4EPLa/bD54OR7+uV7uNCO6HONrcQS9Ji1
-	 dTeZg60ibg7z4u8cUKrNPuIbH1Om5IBWWHRVBGx3mywfxQeG4o5veZwcJJCEv5uXw3+rn
-	 WF6ybrfa4Yx8v8LQTfn9A8Snp9MWm/MNjwwz022924mixiAnahZQH8UxBCZdtE2ZV1LT7
-	 YSj7es3Q8S7Omq/yU/Fieedw1EZ6lQI02ne96FocgqMyGi+s/aL7YpO02xy+RD6kpTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BzNBktvp;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798082518;
+	b=U8rcgZvGrVKfI2E/R599K1qbf1Vr0EITZfygCtxrGgco82bpQ49Xppf2UkbGrM3Td92E
+	 zqTGXCex5mGqQhM6YUQeznSOMGKYlFxykLIQuV1GDda3atQDBDLVKO0l/XS5L2rYapMTe
+	 BvyCCPpWwvLZoGD8LdJH1TydZC8GUOQ2RZ5tfz8Ig3aF8V3dA5yW+lGqK0gmlDL7CdApM
+	 OcE0LJzWRH3d5fAM9r+vVB6z7b3hQd937bhE6fvxccwUP1vTMPE/8D6w9TexC3q4jXcaC
+	 d0AGgx96ug2t9T4668SpKqNQ6q3ItjlT4VCGTeOgqajWX0Nd9hQuxhQ5Nlm2FvIBugQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082518;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0HTzIWuasRtrJtYrcjvJJZy9H573A+sQxlhcM6kx9Uc=;
+	b=wLF4gCinDHKc3d8sLYEseoAXy5LVGfRj7zxe/4E4VM2qzScmyLX2pYuKKiQSTAkpIoOi
+	 BG/JAA4ouGUR8mBXd2xGulSMQ2fX5OmHURpt4xZWvxayDTPwiy2cWSs5eUJxUa5ahxTDI
+	 I5Eqc/sZM80sJKrbpbnEW/V5DgvkKyNshUgM3gRrrAQWFoTLu1wdDag54FyYS5cVkr2VN
+	 0wwNA9ckc8DsveDluVHEZbwXYcgeppGSUHz6bJ5H9mkRvicn54/ronViVp4J+hY0A6q6d
+	 jhmAKhJOlSaC/yzGnAbZWD+OyAGy0p14ZBiu91k6x4ulvTjuDZFoI/kqJOh2d5mY2yg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dSFIK2S4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED454606A31A;
-	Thu, 24 Dec 2026 01:15:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED454606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE2A606A31A;
+	Thu, 24 Dec 2026 03:21:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BzNBktvp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798074953; x=1829610953;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=X+eaAYOXDSTecZcVEWn9wRQDs9y6yzZrPLHJu4tVy04=;
-  b=BzNBktvpD6TdKmyCdtF0f2BMWzJSwL0PntElol5OgstSStsuvDBOkOEa
-   TrM3aTr5FZZUvq+zsmYgT9B5hm5y+d2BYHO11Dbo/YExNsyW3E2lvmk0s
-   OvF1H7oiTTiAqvvhC23dzbibJ+PkJwMOQ1reu41W1MJlq9NJrHnxzhnXt
-   vhDPk6Sr0wES99MiqxROgZsOFIsQ4Lvm9jK96Ls8m6x3WVvi2WvpxJxHR
-   DezrFMISXUts0FaSJwXJ7OLNMlirfQI4WwGfxOzewd06g8QNmcAax3w9o
-   eKeX74ecVZfLCGO7w3YJTaXmDXpsKJtdl7IdVEExcsNvJ5J1J2aLjuAex
-   A==;
-X-CSE-ConnectionGUID: R3yVVreeTKWDD95IJcHK3Q==
-X-CSE-MsgGUID: hpE8Al0wTdeT6jfcjkJ3rg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7053839"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7053839"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 17:15:53 -0800
-X-CSE-ConnectionGUID: JSbaNLgQSHiMAZ+ycswIXA==
-X-CSE-MsgGUID: swXZuPqOR8ekwdGxBoweNg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="19948656"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 23 Dec 2026 17:15:48 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgXQn-000000001cR-2KUn;
-	Thu, 24 Dec 2026 01:15:45 +0000
-Date: Thu, 24 Dec 2026 02:15:05 +0100
-From: kernel test robot <lkp@intel.com>
-To: Robert Marko <robimarko@gmail.com>, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
-	abelvesa@kernel.org, ilia.lin@kernel.org, rafael@kernel.org,
-	viresh.kumar@linaro.org, zhongqiu.han@oss.qualcomm.com,
-	ulfh@kernel.org, lgirdwood@gmail.com, broonie@kernel.org,
-	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Robert Marko <robimarko@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>,
-	Konrad Dybcio <konrad.dybcio@linaro.org>,
-	Julius Bairaktaris <julius@bairaktaris.de>
-Subject: Re: [PATCH v2 2/6] pmdomain: qcom: add CPRv4 power domain driver for
- IPQ8074
-Message-ID: <20261224021409.soxEvoX7-lkp@intel.com>
-References: <20261222191825.1086039-3-robimarko@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dSFIK2S4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798082517;
+	b=TaE9StrPNK7XYb/CUc/RjosruDYg6jBVTaukHYTUboAHJRFCc9Ayn1tDQxdIsfqV8Q+1
+	 Kp4u/VBCqzQEP3Bc9QQhAKaVOTZ/mFFSba5rd3X6yEpvpR+CJQsTmJs5QpHdWGGz1V8Vg
+	 rSm8hoUOo5LQpwHY8VBr0PR486WLYh/JkBTRSh8eKV/V1XlcDkmqrMwI764QjoRhwP/i+
+	 rzRTnXh1BG+NjntaghpuWO3qlhE9CoxJQJsHpkbSUhq58yObYVKO2caxAHzrts887V4Yt
+	 i0b2XFD6O7WiF2aKgyw5CFKnpmEsLbs0b1k/wxuS5s0wMVVCtk1Kj9+TH0tZQyLZKrg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798082517;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0HTzIWuasRtrJtYrcjvJJZy9H573A+sQxlhcM6kx9Uc=;
+	b=fSFPu4ag+u3tg290LeDvj2HxIBdbav7e3bnTwm5brMRKwCtV244cVSG9vIkik1uWY7F2
+	 BB8sIQIvuwwOCiQ245IA1wWRtnRG5jgkvXHFBOdRs0sFsFPJV3NE5x8E9lJjVp1RDYjFg
+	 oMjaym37yWV8iLdmwIjBKz9t+valyZt8nfDgazYWe0qkbmwq+bCyVZtTra3YXE6WYc3Ia
+	 CA49ICIB5wRnawBzTyJxxT09Bs2sedwEea351w4igfzyQzWgyR0YZwxX/14G3O+fbDcBn
+	 kx1U96vWOQTyE/nsaGkWwy4C29/txDtFpjS00JhYnlZP1ve7gzmvA4w5HahcnI+4IoQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id CD0091F000DA;
+	Thu, 24 Dec 2026 03:21:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798082517;
+	bh=0HTzIWuasRtrJtYrcjvJJZy9H573A+sQxlhcM6kx9Uc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=dSFIK2S4RGoN6pNV8/hHDu13AMxep0cc8kC2Q55BRzb4gcCrsepaADtD3FJTVKwV0
+	 dXBB54YRYBrMqKMzOZNpCnzmSlzqRDHCrdVQ8c3cE4T5kRcWnJH2+sn/8SAaHlc7iZ
+	 xHl9qyKWH9fRcxh0lUR6L2tg81TUn5Z8/oMjFux3FLVkv9lECiu2p3KpzXUgFYboZq
+	 NcBU8EqFF6+XdJRXSsCTT51+oFxj51KpG/EQ925/MGEFLbpaXpPXbQ/ubhKL6+uVFh
+	 PfgCYL113cFF2WjJ+ODhwNXk5ntSYCi4oAG29XCa2p2Ae0g2Vx6/WAog7VdJ7SITtd
+	 Z1YXd9ThAxpyA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5DB03572D8;
+	Thu, 24 Dec 2026 03:21:56 +0000 (UTC)
+From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
+Date: Thu, 24 Dec 2026 03:21:47 +0000
+Subject: [PATCH v3] arm64: dts: qcom: sdm845-oneplus-fajita: Add the
+ battery's design energy
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,92 +83,85 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222191825.1086039-3-robimarko@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-b4-fajita-battery-energy-v3-1-a08052d5ecfd@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42PQW6DMBBFrxJ53WnxxIDoqveIsrDNJzgLE9kOA
+ kXcPTZdtKsoyzeaef/PQ0QEhyi+Dw8RMLvoJp/h+HEQdtT+AnJ9ZsEVN1Iyk1E06KtLmoxOCWE
+ leITLSspyg75GV1e1yOe3gMEtu/p0/uV4N1fYVHxlw+gIMkF7O5ZRwS+PJdEexizL0uhimsK6F
+ 5xlkb3RZZYkyaIZqr7pOtXiBz4/+ukmUarM/OfJMS88nD3S2CNXrUJbq3+ebdueWkhY3D4BAAA
+ =
+X-Change-ID: 20261122-b4-fajita-battery-energy-4c26ed5e9505
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Casey Connolly <casey.connolly@linaro.org>, 
+ Rinat Muhamedgaliev <rinat.muhamedgaliev@gmail.com>, 
+ Hex Lindqvist <hex@freenixos.com>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Erik Peterson <emcp@enser.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082516; l=1938;
+ i=emcp@enser.io; s=ultron; h=from:subject:message-id;
+ bh=n6vb6djWGDFqlTOz3Py/VPtnqCxwhdGH9c3rRZK6rC4=;
+ b=lu2UjtuVYOhasKEjLQR8EEa7OGp69yGcQAbN+0gX/MCKgbGJOg6+RodLMCJ6E+ypSRYQbbiAC
+ 3JpuUEfVaqtDR93ywkpZBNM7GFcHRXVHBoeDDTWLDD6CFjiMPLxJXmH
+X-Developer-Key: i=emcp@enser.io; a=ed25519;
+ pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
+X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
+X-Original-From: Erik Peterson <emcp@enser.io>
+Reply-To: emcp@enser.io
+Content-Transfer-Encoding: 7bit
 
-Hi Robert,
+From: Erik Peterson <emcp@enser.io>
 
-kernel test robot noticed the following build warnings:
+The fajita battery node has charge-full-design-microamp-hours but no
+energy-full-design-microwatt-hours. bq27xxx programs the design
+capacity and design energy into the bq27411 data memory only when both
+are given, so it programs neither and warns at every probe:
 
-[auto build test WARNING on 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
+  bq27xxx-battery 10-0055: missing battery:energy-full-design-microwatt-hours
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Robert-Marko/dt-bindings-power-document-Qualcomm-CPRv4/20261222-201704
-base:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
-patch link:    https://lore.kernel.org/r/20261222191825.1086039-3-robimarko%40gmail.com
-patch subject: [PATCH v2 2/6] pmdomain: qcom: add CPRv4 power domain driver for IPQ8074
-config: loongarch-allyesconfig (https://download.01.org/0day-ci/archive/20261224/20261224021409.soxEvoX7-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224021409.soxEvoX7-lkp@intel.com/reproduce)
+Add the design energy: the node's 3700 mAh at the BLP685 pack's rated
+3.85 V is 14245 mWh (the pack label gives 14.24 Wh typical).
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224021409.soxEvoX7-lkp@intel.com/
+Fixes: 12dfb002ca01 ("arm64: dts: qcom: sdm845-oneplus-*: add fuel gauge")
+Signed-off-by: Erik Peterson <emcp@enser.io>
+---
+Tested on a OnePlus 6T with a bq27411 gauge (DeviceType 0x0421): the
+first boot with this change, on a 6.18-based kernel, logs "update
+design-energy to 14245" and no warning; later boots, including
+v7.4-rc3, log "design-energy has 14245", and energy_full_design reads
+14245000.
+---
+Changes in v3:
+- Move the test results out of the commit message (Konrad)
+- Add the Fixes tag (sashiko-bot)
+- Link to v2: https://lore.kernel.org/r/20261221-b4-fajita-battery-energy-v2-1-1bc32074e754@enser.io
+---
+ arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts | 1 +
+ 1 file changed, 1 insertion(+)
 
-All warnings (new ones prefixed by >>):
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts b/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
+index e9d1a1c6ac59..dc3a7a8f97ba 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
++++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
+@@ -16,6 +16,7 @@ battery: battery {
+ 		compatible = "simple-battery";
+ 
+ 		charge-full-design-microamp-hours = <3700000>;
++		energy-full-design-microwatt-hours = <14245000>;
+ 		voltage-min-design-microvolt = <3400000>;
+ 		voltage-max-design-microvolt = <4400000>;
+ 
 
-   drivers/pmdomain/qcom/cpr4.c:1362:6: warning: variable 'ring_osc_mask' set but not used [-Wunused-but-set-variable]
-    1362 |         u32 ring_osc_mask = CPR4_RO_MASK, min_quotient = U32_MAX;
-         |             ^
->> drivers/pmdomain/qcom/cpr4.c:1566:25: warning: result of comparison of constant 4294966784 with expression of type 'const u8' (aka 'const unsigned char') is always false [-Wtautological-constant-out-of-range-compare]
-    1566 |             desc->count_repeat > CPR4_CPR_CTL_COUNT_REPEAT_MASK)
-         |             ~~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/pmdomain/qcom/cpr4.c:1563:27: warning: result of comparison of constant 7936 with expression of type 'const u8' (aka 'const unsigned char') is always false [-Wtautological-constant-out-of-range-compare]
-    1563 |             desc->down_threshold > CPR4_THRESH_DOWN_THRESH_MASK ||
-         |             ~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/pmdomain/qcom/cpr4.c:1562:25: warning: result of comparison of constant 253952 with expression of type 'const u8' (aka 'const unsigned char') is always false [-Wtautological-constant-out-of-range-compare]
-    1562 |             desc->up_threshold > CPR4_THRESH_UP_THRESH_MASK ||
-         |             ~~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/pmdomain/qcom/cpr4.c:1815:32: warning: result of comparison of constant 4032 with expression of type 'const u8' (aka 'const unsigned char') is always false [-Wtautological-constant-out-of-range-compare]
-    1815 |             tdesc->step_quot_init_max > CPR4_CPR_STEP_QUOT_MAX_MASK)
-         |             ~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   5 warnings generated.
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261122-b4-fajita-battery-energy-4c26ed5e9505
+
+Best regards,
+--  
+Erik Peterson <emcp@enser.io>
 
 
-vim +1566 drivers/pmdomain/qcom/cpr4.c
-
-  1535	
-  1536	/**
-  1537	 * cpr4_init_parameters() - Initialize CPR global parameters
-  1538	 * @drv: Main driver structure
-  1539	 *
-  1540	 * Initial "integrity" checks and setup for the thread-independent parameters.
-  1541	 *
-  1542	 * Return: Zero for success, negative number on error
-  1543	 */
-  1544	static int cpr4_init_parameters(struct cpr_drv *drv)
-  1545	{
-  1546		const struct cpr_desc *desc = drv->desc;
-  1547		struct clk *clk;
-  1548	
-  1549		clk = devm_clk_get(drv->dev, NULL);
-  1550		if (IS_ERR(clk)) {
-  1551			dev_err(drv->dev, "Couldn't get the reference clock: %ld\n", PTR_ERR(clk));
-  1552			return PTR_ERR(clk);
-  1553		}
-  1554	
-  1555		drv->ref_clk_khz = clk_get_rate(clk);
-  1556		do_div(drv->ref_clk_khz, 1000);
-  1557	
-  1558		devm_clk_put(drv->dev, clk);
-  1559	
-  1560		if (desc->timer_cons_up > CPR4_THRESH_CONS_UP_MASK ||
-  1561		    desc->timer_cons_down > CPR4_THRESH_CONS_DOWN_MASK ||
-  1562		    desc->up_threshold > CPR4_THRESH_UP_THRESH_MASK ||
-  1563		    desc->down_threshold > CPR4_THRESH_DOWN_THRESH_MASK ||
-  1564		    desc->idle_clocks > CPR4_CPR_CTL_IDLE_CLOCKS_MASK ||
-  1565		    desc->count_mode > CPR4_CPR_CTL_COUNT_MODE_MASK ||
-> 1566		    desc->count_repeat > CPR4_CPR_CTL_COUNT_REPEAT_MASK)
-  1567			return -EINVAL;
-  1568	
-  1569		dev_dbg(drv->dev, "up threshold = %u, down threshold = %u\n",
-  1570			desc->up_threshold, desc->down_threshold);
-  1571	
-  1572		return 0;
-  1573	}
-  1574	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
