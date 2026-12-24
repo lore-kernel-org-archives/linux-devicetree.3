@@ -1,59 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798102965;
-	b=nAH+CNKfIPaJJAR9VmnNF5Q2YistUS6ZXBtqHV62grHXHTvKoXVprMzdvAIsoW2vJNei
-	 /wjWbQ2jFBd1uRvHooAZOpGDJ8Kf59p1QQ5BoGV9N9J3yRZys+DXMKItolrEPMXGZ5PEI
-	 sBDMbN0U/K9JIRuN+sVRW+ILE8uvfX5MPhu2gKVifavyryTei8n7m00M16Cdt8kYeYU5l
-	 K1Mu7+flaIPo8Lq14OkNIS0Yhhh2aa/2uGtBcW5JtXZUBjGWQOHpy7NU47XJvKofqUtI4
-	 HLY1orVL0Y76YrE5gdfEGgznmM/3vVd026jlaNyx1HiL7WrsmA8ssXSk5Bbk6HYRy+Q==
+	t=1798103194;
+	b=zMymzClJPa0bs2t8Z6ARbn11hkRG9WMzC9qb7x3Vjzdd/EZc/ZRfJPthuHRNZyy7jvqc
+	 d85s908VytbhKaMzNPYKXQDln49IXeGNJC/LhCngfWXEysIpmEGP0pYkI8aqeOMLCEMKs
+	 zkcVrlcSi7vW44n8yJgckHH1TKQiCMl3XTUQllOEF6hkwRTa3/QSeOY+7YxPtb1aAz5uT
+	 E3ANm4E6aNPYe396rpxvUmdOnet26nfDLSxGz02vrjUa5ilASrG7TlwDn2WKzut6npUq7
+	 glIyekgcaHk0XjZSpvg1Dytrw0NP69QKsYGVjcd9dcqGfrkyir9T1+FCt1m/YOKuEmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798103194;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DAzyU2w9jc0LHO8AY8ZzGhTTrxY3IfpmTpifLutjCRU=;
-	b=CLnsXsE2cSm9/IckZL4n+hnE606jDBu5lbrNp75ofBx6DLwS9OVlOZ0O6xUQ+wdhaLsx
-	 ZDipUTnEwAC2x292tIBkviRzYY1OvHujezNOkYXW8T8esB8me+pTBN+M/24Dqq/mQWqgV
-	 iZyhWSInP2a4+1PsN/qGMcUvGysnaouI2YZ/JSEsdIhElm42EqA+BrK3pNTE4mx9RiD2J
-	 EmgBi9P56dinN10detZQk9yxS+GosGCexdO+NTbKfWUNJ1jL4m8bq1IKfgxZLB0AJAwxq
-	 YeOeBnm07rW5jJpnqDMyzloGuA274Klmiva02dczmS6aiS70V+k0/DNzSE1HF91gPmg==
+	bh=lHsycJuP2o3wqZkYh1Y6foa2wNHI4DJvIgDIZPMlLOc=;
+	b=xvIN1ezbLrGu8yQ/GHzHTtUXUTVI8caAzWO8aWqjfwaNBdnFJDr0KqYhQiz00YsaoC95
+	 uZM9he6bEjO7tQBD8HTdyxis6nhTYbE7b35WQJDMK/VtZVATjbjy6dzuPgIa4bC1ZnoFo
+	 1mPQt55JybZZbjGCUa2fQGLKgmMQUhLqg6pE0O/gA815SZ+nY+XQLgp+M7H7Q8iKKfOpz
+	 sTXtshkLjC8DIyBf3549Y9Vov/A2C0yUnbuQvHYWKKP7GyXQFIY2O/HN2lWUMdHna6plS
+	 0Payi+CJ2OCwDb9Tuizps5sWdd2PBy5Qk541f9lsuxYeGWoQS4QdTXUduQn0jjjyWkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2XBXdvE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZGGPtZZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53857606A33D;
-	Thu, 24 Dec 2026 09:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26754606A31F;
+	Thu, 24 Dec 2026 09:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2XBXdvE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22CED1F000D9;
-	Thu, 24 Dec 2026 09:02:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZGGPtZZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2598B1F000D9;
+	Thu, 24 Dec 2026 09:06:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798102964;
-	bh=DAzyU2w9jc0LHO8AY8ZzGhTTrxY3IfpmTpifLutjCRU=;
+	s=k20260515; t=1798103194;
+	bh=lHsycJuP2o3wqZkYh1Y6foa2wNHI4DJvIgDIZPMlLOc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=L2XBXdvEK/jqKAPgGcbtO+rls8MWwIsA7Iwxk6DaCChK0dONTRTlPcRNg5aanJq1b
-	 9zracnGrEinv3A7cNqFSCOlqm4xLtO3lbgM/KhwMRtK3XnAHnssPNXbJKWcRHRQ2Jh
-	 G9n5hx+feQ80g09hOz3O748EOF5bt6Rs9ohWVsO+fEtYKAPsJ4OkM4VUhKAO8qgt7o
-	 x2EawRI0DdxzTREhwvxhygC/9iou8ZQ5/tBb2d8vzGOj/o2Ks7YTdjyZ+Pwesc84kl
-	 w4kn95w0vhVldya2M8JSjxNtYiraG8zVA3urIkiY5IXp5vb7RVLNfnsaKX+HuSGLuG
-	 ekpmQjXxAjjVA==
-Date: Thu, 24 Dec 2026 10:02:41 +0100
+	b=FZGGPtZZ5cAQ3EofMe16BxxB5JUIXjqY5Pq4OBowfzyVacdNZQCYD8wjuk+M6YIkk
+	 yqZNv4JJDZHj4iujrmD20SN02AWjxu31XNbRGRwinfCuY0qpvLjyIrM2tk9tVTpGto
+	 4Xx72oMOJRdg8FoG/5p9zQxudY4+USg5faVB9ocgx8Q0UG1Z3czf9n1FRTzCKr1KoI
+	 SD/UQDX83EQLH7ZM7DcSdZdccV2V4/OYPkYWQmmzTTqHhxF6/MwjRLh64JduFIOefN
+	 fCJgm+uHGFZAQaAxMZ57wU33DjOy4W6jKP8QhaOslEjwR3FCROxeevHDVo489choFJ
+	 uAM+mgFjghqZw==
+Date: Thu, 24 Dec 2026 10:06:31 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Wenjie Qiao <wenjie.qiao@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Kevin Hilman <khilman@baylibre.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 3/3] dt-bindings: display: add Amlogic IVCS HDMI TX [3/3]
-Message-ID: <20261224-inescapable-cobra-of-philosophy-197753@quoll>
-References: <20261223-ivcs-bridge-v1-0-fafd18e39de8@amlogic.com>
- <20261223-ivcs-bridge-v1-3-fafd18e39de8@amlogic.com>
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Rob Clark <robin.clark@oss.qualcomm.com>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+	Marijn Suijten <marijn.suijten@somainline.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jean-Philippe Brucker <jpb@kernel.org>, Sumit Semwal <sumits@kernel.org>, 
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev
+Subject: Re: [PATCH v4 02/25] dt-bindings: virtio: mmio: add optional
+ power-domains and iommu-ranges
+Message-ID: <20261224-secret-barracuda-of-chemistry-1f0843@quoll>
+References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-2-cc623f1deaa0@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,107 +76,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261223-ivcs-bridge-v1-3-fafd18e39de8@amlogic.com>
+In-Reply-To: <20261224-jshekhar-dcp-v4-v4-2-cc623f1deaa0@oss.qualcomm.com>
 
-On Wed, Dec 23, 2026 at 07:52:26AM +0000, Wenjie Qiao wrote:
-> Add the DT binding schema for the Amlogic IVCS HDMI transmitter found on
-> the T7C, S7D and A9 SoCs.
-> 
-> The transmitter is composed of a TOP control block that handles interrupts
-> and the HPD signal, and a CORE block that generates the TMDS output.
-> Pixel data arrives from the VENC block in 4:4:4 format, and the TMDS
-> signal is driven by an external HDMI PHY.
-> 
+On Thu, Dec 24, 2026 at 11:27:02AM +0530, Jayant Shekhar wrote:
+> Document the optional power domain for accessing VirtIO-MMIO
+> registers and the optional IOVA ranges available to devices behind an
+> IOMMU.
 
-All your commit subjects have some trialing stuff. Please clean up the
-code before posting.
+Does not follow basic rules of new properties - constraints, types, etc.
 
-> The HPD and DDC pins are muxed through a pinctrl state named "default".
-> 
-> Signed-off-by: Wenjie Qiao <wenjie.qiao@amlogic.com>
-> ---
->  .../bindings/display/amlogic,ivcs-hdmi-tx.yaml     | 98 ++++++++++++++++++++++
->  1 file changed, 98 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml b/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml
-> new file mode 100644
-> index 000000000000..70b3906f5f86
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml
-> @@ -0,0 +1,98 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +# Copyright 2026 Amlogic, Inc.
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/display/amlogic,ivcs-hdmi-tx.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Amlogic IVCS HDMI TX Controller
-> +
-> +maintainers:
-> +  - Wenjie Qiao <wenjie.qiao@amlogic.com>
-> +
-> +description: |
-> +  The Amlogic IVCS HDMI transmitter is the HDMI 2.x TX encoder embedded in
-> +  the Amlogic T7C, S7D and A9 SoCs. It is composed of
-> +  - A TOP control block handling the interrupts and the HPD signal
-> +  - The HDMI controller CORE block generating the TMDS signal
-> +
-> +   ___________________________________
-> +  |            HDMI TOP               |<= HPD
-> +  |___________________________________|
-> +  |                  |                |
-> +  |    HDMI TX Core  | VPU interface  |<= VENC pixel stream
-> +  |                  |________________|
-> +  |___________________________________|<=> DDC
-> +                    |
-> +             External HDMI PHY  => TMDS
-> +
-> +  Pixel data arrives in "4:4:4" format from the VENC block and the VPU
-> +  interface block feeds it to the HDMI TX core. The TMDS output is driven
-> +  by the external HDMI PHY connected through the "hdmi" PHY.
-> +
-> +  The HPD and DDC pins are muxed with a pinctrl state named
-> +  "default".
-> +
-> +  The HDMI audio output is exposed as a sound DAI connected through the
-> +  port@2 graph port to the SoC audio controller.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - amlogic,a9-hdmi-tx
-> +
-> +  reg:
-> +    maxItems: 2
-> +
-> +  reg-names:
-> +    items:
-> +      - const: top
-> +      - const: core
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  pinctrl-names:
-> +    const: default
-> +
-> +  pinctrl-0:
-> +    minItems: 1
-> +    maxItems: 2
-
-Why?
-
-> +    description:
-> +      HPD and DDC pin groups for the HDMI transmitter
-> +
-> +  "#address-cells":
-> +    const: 1
-> +
-> +  "#size-cells":
-> +    const: 0
-
-This is some random schema :/
+Please run this through your LLM slop tool first.
 
 Best regards,
 Krzysztof
