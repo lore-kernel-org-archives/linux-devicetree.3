@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119582;
-	b=fwp+qxokZBeXfbHaBostT8rQ3lsmY7EcDKaN8gjYhRZZ0oMtESPaYVCuLkOC3imN/7Ab
-	 ZAmxWMm7gDm1wmi+7DMiRSO2YKokD4Mr7C7WYFTOff5pJLJbnPS3pwVdSmCzDbM6wh9Dx
-	 6A9YV2DLpsXk1IBr21tbmpt4bcX5+csdT70JY86Pvn9ixOq6+MJ2Ipc14OiBctJT5D0XL
-	 QEvCPvL0QtMC8Pxei7cCy98r4sB9DcinChv9snWncD6C7Ch8OtOjsqoGTd312KS153Bf3
-	 AHG4hZzq3ebh4TmyrFhjlDnARy24nPiClYPYa60/wz/UVCUiRcL/S/XkGv8OdGMSWdA==
+	t=1798119854;
+	b=RNV45IB4bIOjL2zCkr7OklrGlGQDMHVbF5oW8MGpVIAbBiq1gz3u3jovv56EC+SkXGcv
+	 jE+W5n6ORjKW8xTLpj7icQ+as9qvB+rUToaqLvg9MlcOkvT+ZJDzWXw4rcABTgnB7445P
+	 9fqeC03/PuY2usREIkMkl/z0d8kn1OwUBTjhMDP218tLtLdDhZvjJEs3rkAgxy6lHCxwa
+	 Hg4EgCTnqw2+1lQPbYYeAWx9AqxJMPmyEU4/YP6sLLcjT/tArco292Op+Btgbu9yHmntk
+	 CrrpwXHKnNHS7d72rJQwL721QQBIe4Dd3mvRkoWhzbCvqF4sYBO3ak13pO8QhDOLEBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119582;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zYoGilN9BQsddpp57Sszr61N/uBZCtMPUAh5K8oUIHs=;
-	b=30DUW+M264gzlEWjPHxnn6vmShUdLxsDHBCZwmALAeVslIjCMRY5XV+mBISNbG9Ybha8
-	 4T1VkeqBIhDEr+wKbV45dNrJ7YiAqJWXkcTqxudyqX1ijwOqC05Dvqc1IyuyJKzc80jxj
-	 F+qWKgFpfNaWAypJQmuj+3j7A4sGoKDL7BX7dbKSm1DWfIi6xGrTguWQBhem+QMDMBHIy
-	 BNjnh2yZkKOgi5wczlNq8r1qqaraRla45m2/y45z5qJ1skdL6p8BsJ7SkydFr0Z73ZKbN
-	 O/PuyQlQX7jLiVOixW1ckdhfWh11OMH4z3kMOSoi8AdkGgo0WQBJIcFxSK0ZKO4x6XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119854;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=/WGHiDRqD01hgjDnSm8NSifhv6MqUlmCzF0tH5k3x2Q=;
+	b=FfRsfQzoxYJNuYyet1qRnf1O0LrlpsuQ+FI1obu7Ow96AyELo1ymMntV1O7Rujw+H2Fy
+	 pKUgczbPRd5K+6KFbeOFgQ7QfWsC6j4Z2fLY3OLtUc/OXNpzeH8NZLp3CmKmb6WW7Giiq
+	 tqReLEY7cgEccAE60LIOKstILwf6piqLWsqDktlhZ+nvtczdAZcXWnQjkVSKXbDD+eHzY
+	 XZ5fjM2XbKCuz5QecF1Yglm/zLiE0PXAFqtrN04QoI3iXjZ8Lrgds1kiWacYVDkAY320I
+	 McMZNfVhq15df6oiWgnECVAPpUKZ6H9RZro59ZceXKACGUuwn0pfoNt0DVu0xjRVbkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsb0+7MH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=NJ+HBuKe;
+	arc=none smtp.remote-ip=212.77.101.12
+Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D741606A324
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 13:39:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA2DA606A326
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 13:44:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA2DA606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsb0+7MH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 478991F00AEB
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 13:39:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798119582;
-	bh=zYoGilN9BQsddpp57Sszr61N/uBZCtMPUAh5K8oUIHs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=hsb0+7MHfjb3namtUpUZwETVL28xzhUefX4Og+bQ301RZTlvUimVPuxmjPypsqzNW
-	 5HkpsRJtQEUV2la6vhVznVMsIWI6a5b4Mt3eYDQ4yDNDjMfymLDqisFQd7WNTXEIyc
-	 H6bY/bXRrXmF5YR5Skc0qZYxhZ/z8bPINYLqCt30VeEupMr5n2Q1DgH8mv429eH/V1
-	 R3dYDHYWVDSnXzDZj/P5sfEJwxnVA+bEiku1fGxdNCuVQdha0N51oH9GvmXNFV5ua9
-	 yGUe+KEg4XWzr1HbrKv76427UTtYtiJF4sdLzOz+wapMzCkhEEP+bdLNfOHbnd1SkV
-	 +PlA/pyiDt9Qw==
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5690bc00e9so474952766b.3
-        for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 05:39:42 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEDaW7PJAVDzCEpS8KDucCuM8KbKHToyafj87j8RSJQya36mY45pDoAPSfrqCVmQZjs8VIlVDEd3rWb@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIcYK4OfJw+ylcy1zGu7/zDh27INyeXplqqvgM7H9M13OnOaEv
-	ELeDvI/OUM0nfW5+ENwiux7/9Azq6/GvV70AMkh/dIF8nfAga4wF08+w8usga1r+iE3vlVLDxKL
-	CdEPBXGGLJULlXQYdNB7AayRyVZeDHw==
-X-Received: by 2002:a17:907:a0c9:b0:c56:c2ac:cd22 with SMTP id
- a640c23a62f3a-c59ea7f915cmr609509466b.26.1798119580757; Thu, 24 Dec 2026
- 05:39:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=NJ+HBuKe
+Received: (wp-smtpd smtp.wp.pl 19647 invoked from network); 24 Dec 2026 14:44:05 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1798119845; bh=/WGHiDRqD01hgjDnSm8NSifhv6MqUlmCzF0tH5k3x2Q=;
+          h=From:To:Cc:Subject;
+          b=NJ+HBuKeLs6ts4FfU3CjkBP73prz/7RqkoAVGPCqoE+K/GCD97UboqzdXbUl7OQ49
+           szGxA+CLvL3ydNbMlHc30eNxRGVxlJ3r3v4N4/4yeVukXKuOgQEcE61y0Atf52Spo1
+           UHz52pQMqKvcSIFFHVnf9orBCzWSb/D1EOTu/JTZanie6FMv30ZMlNYmA/70PysvMG
+           D25PWkhyh14pf2l4uobNiX2D5sTL7Qq6IE8MxYeFyIDh3cVRz9vFBpGhCNHV0Ngxzh
+           i0aV1DcP4f+KEvo3LDqWbuCq2DokFyK/aeQA7BXuSfczD33qo1cY1XmT6BgBf4WE2j
+           Lr5NeYVaQ1Ojw==
+Received: from D5441 (pub-142.188.multiplay.pl [178.219.142.188])
+          (envelope-sender <adamszyma@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP; 24 Dec 2026 14:44:05 +0100
+From: Adam Szyma <adamszyma@wp.pl>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: konrad.dybcio@oss.qualcomm.com,
+	val@packett.cool,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 2/2] arm64: dts: qcom: Add support for Dell Inspiron 14 Plus 5441
+Date: Thu, 24 Dec 2026 14:43:54 +0100
+Message-ID: <20261224134354.37472-3-adamszyma@wp.pl>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261224134354.37472-1-adamszyma@wp.pl>
+References: <20261224134354.37472-1-adamszyma@wp.pl>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,94 +72,184 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210182619.377618-1-pmazzini@gmail.com>
-In-Reply-To: <20261210182619.377618-1-pmazzini@gmail.com>
-From: Rob Herring <robh@kernel.org>
-Date: Thu, 24 Dec 2026 07:39:29 -0600
-X-Gmail-Original-Message-ID: <CAL_Jsq+ZMV6XK6auQ=PjOm+RCycWPqm-_MSiWB7kEz_7S_gMsQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oyx2v4YYleaat6aIA4WxEeG1QfXohs13i_w5RMytESSHA77mNohm-Gjv8
-Message-ID: <CAL_Jsq+ZMV6XK6auQ=PjOm+RCycWPqm-_MSiWB7kEz_7S_gMsQ@mail.gmail.com>
-Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
- the first one that has IRQs
-To: Pablo Mazzini <pmazzini@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Andre Przywara <andre.przywara@arm.com>, "Alastair D'Silva" <alastair@d-silva.org>, 
-	Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-WP-MailID: 8ed9c1613b989df416168c414d922998
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000D [wYMk]                               
 
-On Thu, Dec 10, 2026 at 12:26=E2=80=AFPM Pablo Mazzini <pmazzini@gmail.com>=
- wrote:
->
-> The DT pinctrl helper numbers the first IRQ bank 1 on SoCs without
-> PortA. The A523 got a DT interrupt for its unimplemented PA bank to work
-> around that, the A733 would need the same, and on both PK is written
-> past the end of irq_array.
->
-> Number the IRQ banks from the first one that has IRQs, map them to the
-> hardware with irq_bank_map on the A523 and A733, and drop the PA
-> interrupt from the binding and the A523 DT. The B288 (IRQ banks on PB,
-> PD, PF and PG) then needs no made-up interrupt.
->
-> v5 RESEND:
-> - rebased on the pinctrl fixes branch (Andre), so 1/3 and 2/3 no longer
->   carry the V861 context
-> - add Chen-Yu's ack on 3/3
->
-> v5:
-> - rebased on the pinctrl for-next branch (Andre), keeping the V861
->   irq_reg_base in 1/3 and its minItems: 1 in 2/3
-> - 1/3: add Fixes tags and Andre's tags
->
-> v4:
-> - rebased on the pinctrl fixes branch, where the A733 no longer sets
->   irq_read_needs_mux
-> - 1/3: only start counting the IRQ banks at -1, comment the A523 and
->   A733 maps, and explain both in the commit message (Andre)
-> - 2/3, 3/3: add Fixes tags, reword 3/3 (Andre)
-> - add the review and test tags
->
-> v3 RESEND:
-> - rebased on v7.4-rc1, no changes
-> - add Rob's ack on 2/3
->
-> v3:
-> - apply irq_bank_map to the A733 register layout too (Sashiko)
->
-> v2:
-> - give the A523 and A733 an irq_bank_map, and drop the PA interrupt
->   from the binding and the A523 DT
->
-> Pablo Mazzini (3):
->   pinctrl: sunxi: dt: number the IRQ banks from the first one that has
->     IRQs
->   dt-bindings: pinctrl: sun55i-a523: one interrupt per implemented bank
->   arm64: dts: allwinner: a523: drop the PA GPIO interrupt
->
->  .../bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml   | 8 ++++----
->  arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi            | 3 +--
->  drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c               | 6 +++++-
->  drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c               | 6 +++++-
->  drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c                  | 4 ++--
->  drivers/pinctrl/sunxi/pinctrl-sunxi.h                     | 7 ++++---
->  6 files changed, 21 insertions(+), 13 deletions(-)
+The Dell Inspiron 14 Plus 5441 is the X1P64100 variant of the Inspiron
+14 Plus 7441 and shares the "Thena" platform with it.
 
-There's warnings in linux-next related to this or something else that went =
-in:
+Unlike the 7441 it has only two speakers, both on the first SoundWire
+bus, and no touchscreen. The panel backlight is driven by the PMK8550
+PWM, as on the 7441. Audio over
+DisplayPort is wired up for both USB Type-C ports.
 
-      4 (allwinner,sun55i-a523-pinctrl): interrupts:
-[[0,69,4],[0,71,4],[0,73,4],[0,75,4],[0,77,4],[0,79,4],[0,81,4],[0,83,4],[0=
-,85,4],[0,140,4]]
-has less than 11 items
-      3 (allwinner,sun60i-a733-pinctrl): interrupts:
-[[0,69,4,0],[0,71,4,0],[0,73,4,0],[0,75,4,0],[0,77,4,0],[0,79,4,0],[0,81,4,=
-0],[0,83,4,0],[0,85,4,0],[0,87,4,0]]
-has less than 11 items
+Assisted-by: Claude:claude-sonnet-5-6
+Signed-off-by: Adam Szyma <adamszyma@wp.pl>
+---
+ arch/arm64/boot/dts/qcom/Makefile             |   2 +
+ .../x1p64100-dell-inspiron-14-plus-5441.dts   | 138 ++++++++++++++++++
+ 2 files changed, 140 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/qcom/x1p64100-dell-inspiron-14-plus-5441.dts
 
-Please investigate and fix.
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 616596156..fd93cda96 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -595,6 +595,8 @@ x1p42100-lenovo-ideapad-slim5x-oled-el2-dtbs := x1p42100-lenovo-ideapad-slim5x-o
+ dtb-$(CONFIG_ARCH_QCOM)	+= x1p42100-lenovo-ideapad-slim5x-oled.dtb x1p42100-lenovo-ideapad-slim5x-oled-el2.dtb
+ x1p42100-lenovo-thinkbook-16-el2-dtbs	:= x1p42100-lenovo-thinkbook-16.dtb x1-el2.dtbo
+ dtb-$(CONFIG_ARCH_QCOM)	+= x1p42100-lenovo-thinkbook-16.dtb x1p42100-lenovo-thinkbook-16-el2.dtb
++x1p64100-dell-inspiron-14-plus-5441-el2-dtbs	:= x1p64100-dell-inspiron-14-plus-5441.dtb x1-el2.dtbo
++dtb-$(CONFIG_ARCH_QCOM)	+= x1p64100-dell-inspiron-14-plus-5441.dtb x1p64100-dell-inspiron-14-plus-5441-el2.dtb
+ x1p64100-microsoft-denali-el2-dtbs	:= x1p64100-microsoft-denali.dtb x1-el2.dtbo
+ dtb-$(CONFIG_ARCH_QCOM)	+= x1p64100-microsoft-denali.dtb x1p64100-microsoft-denali-el2.dtb
+ x1p42100-microsoft-sp12in-el2-dtbs	:= x1p42100-microsoft-sp12in.dtb x1-el2.dtbo
+diff --git a/arch/arm64/boot/dts/qcom/x1p64100-dell-inspiron-14-plus-5441.dts b/arch/arm64/boot/dts/qcom/x1p64100-dell-inspiron-14-plus-5441.dts
+new file mode 100644
+index 000000000..5c37618ef
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/x1p64100-dell-inspiron-14-plus-5441.dts
+@@ -0,0 +1,138 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) 2026 Adam Szyma <adamszyma@wp.pl>
++ */
++
++/dts-v1/;
++
++#include "hamoa.dtsi"
++#include "x1-dell-thena.dtsi"
++
++/* Only two speakers, both on the first SoundWire bus */
++/delete-node/ &right_woofer;
++/delete-node/ &right_tweeter;
++
++left_spkr: &left_woofer {
++	sound-name-prefix = "SpkrLeft";
++};
++
++right_spkr: &left_tweeter {
++	sound-name-prefix = "SpkrRight";
++};
++
++/ {
++	model = "Dell Inspiron 14 Plus 5441";
++	compatible = "dell,inspiron-14-plus-5441",
++		     "qcom,x1p64100", "qcom,x1e80100";
++
++	backlight: backlight {
++		compatible = "pwm-backlight";
++		pwms = <&pmk8550_pwm 0 5000000>;
++
++		brightness-levels = <0 2048 4096 8192 16384 65535>;
++		num-interpolated-steps = <20>;
++		default-brightness-level = <80>;
++
++		pinctrl-0 = <&edp_bl_pwm>;
++		pinctrl-names = "default";
++	};
++};
++
++&sound {
++	model = "X1E80100-Dell-Inspiron-14p-5441";
++	audio-routing = "SpkrLeft IN", "WSA WSA_SPK1 OUT",
++			"SpkrRight IN", "WSA WSA_SPK2 OUT",
++			"IN1_HPHL", "HPHL_OUT",
++			"IN2_HPHR", "HPHR_OUT",
++			"AMIC2", "MIC BIAS2",
++			"VA DMIC0", "MIC BIAS1",
++			"VA DMIC1", "MIC BIAS1",
++			"VA DMIC0", "VA MIC BIAS1",
++			"VA DMIC1", "VA MIC BIAS1",
++			"TX SWR_INPUT1", "ADC2_OUTPUT";
++
++	wsa-dai-link {
++		codec {
++			sound-dai = <&left_spkr>, <&right_spkr>,
++				    <&swr0 0>, <&lpass_wsamacro 0>;
++		};
++	};
++
++	displayport-0-dai-link {
++		link-name = "DisplayPort0 Playback";
++
++		codec {
++			sound-dai = <&mdss_dp0>;
++		};
++
++		cpu {
++			sound-dai = <&q6apmbedai DISPLAY_PORT_RX_0>;
++		};
++
++		platform {
++			sound-dai = <&q6apm>;
++		};
++	};
++
++	displayport-1-dai-link {
++		link-name = "DisplayPort1 Playback";
++
++		codec {
++			sound-dai = <&mdss_dp1>;
++		};
++
++		cpu {
++			sound-dai = <&q6apmbedai DISPLAY_PORT_RX_1>;
++		};
++
++		platform {
++			sound-dai = <&q6apm>;
++		};
++	};
++};
++
++&gpu {
++	status = "okay";
++};
++
++&gpu_zap_shader {
++	firmware-name = "qcom/x1e80100/dell/inspiron-14-plus-5441/qcdxkmsuc8380.mbn";
++};
++
++&iris {
++	firmware-name = "qcom/x1e80100/dell/inspiron-14-plus-5441/qcvss8380.mbn";
++	status = "okay";
++};
++
++&panel {
++	backlight = <&backlight>;
++};
++
++&pmk8550_gpios {
++	edp_bl_pwm: edp-bl-pwm-state {
++		pins = "gpio5";
++		function = "func3";
++	};
++};
++
++&pmk8550_pwm {
++	status = "okay";
++};
++
++&remoteproc_adsp {
++	firmware-name = "qcom/x1e80100/dell/inspiron-14-plus-5441/qcadsp8380.mbn",
++			"qcom/x1e80100/dell/inspiron-14-plus-5441/adsp_dtbs.elf";
++
++	status = "okay";
++};
++
++&remoteproc_cdsp {
++	firmware-name = "qcom/x1e80100/dell/inspiron-14-plus-5441/qccdsp8380.mbn",
++			"qcom/x1e80100/dell/inspiron-14-plus-5441/cdsp_dtbs.elf";
++
++	status = "okay";
++};
++
++&swr3 {
++	status = "disabled";
++};
+-- 
+2.53.0
 
-Rob
