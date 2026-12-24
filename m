@@ -1,71 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798123299;
-	b=oV1Ma0wJShsbHzShmMMctMxVkn0mfUScGZju1m0AUlMS8st8VQ6yjQB7F5jd9dwRokfD
-	 ADz743yonzyL3b/RkiX8oFkZc2Ndi5VDeCVo5iB0KpiVDFg4+0R6lRHuCecge+lMNHj0l
-	 H1XiyMewOkvaAzFX1KeH5GNjpZLbHdRdnRbAaqaEh7c7O/GuoDCJIYV3Z5HZxtdQxDvwi
-	 tUONTvmsIV/p7cJiel1fE5Ts3FDULN8DD00mFF+/6OZcXGM2q+sbHhIICMDY/qurTTLIL
-	 P2k4CmF/X7hzT2syI3R2y5sLPaOWvut/QcqRM9bJlLiTN3r9M2lndjs5ZL+SUopOOSg==
+	t=1798123431;
+	b=4NcHaA5P2rONfvhkMjeLFIkbSr3yiqf/FukghEKatIWvm+RT60BUbWXDT+C9oGDvsnJi
+	 887Cj61i0QWMGGrFzLfp56aXA4kF7mI35g7jyhmRbNt1XKMe51JLYvKfwlwzIwRYNScoS
+	 UzuP3FePuGLKdQRDAgfPTBxyQZKs6NE8jiJzkfkmauaMxDdfPXTHYnQ/nj0FH4oHKFeQX
+	 EilG8dVzqEwLOcbtKTzUuUghlEG0bZQXO7/Q4GfoslQv7eFbQftA0FZtfFbDDd3gyV9Bv
+	 xW5I7c5YSWvL0tkf5mkuGiKHZfqKn1tYxS/z5RGmR4f87UrZWO+TwMf015T+qL5r2zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798123299;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=s4mTTOdRQUnSoaLM9vcFkXXkbjiEqe9RXfgutrbSGuU=;
-	b=Yviase4H9r1f9JrmPCN3BsVC3lxTgRBJn6ptbVDoKQa6JqkMnjeju8VDbaqWJ7GZBxFE
-	 lmBeorA90UkcU/h4btdz1FNbVqE8TE2lTAnLT6wmIj6NHBVlbfOOd8CQ0YXzNY/mpfjR0
-	 /KVjQhaRZdy7X71FXyBw0mvQ7dqUnjwYlXNx7Mu4Gvd4kDq5xXn7oDvbLsLZUdThY7fYB
-	 Cb9XXiqaZm83ugmwo78GGeGhaagGJDyocgdEukIgbIcONsQsoxVR1oxz19cO7vB9KY/MI
-	 GeH2nUKoVr6FNiMwAuIjsQ4teuFGUclemRTlXzKxrRypE//0lRvmPw0j17MhNmhpYfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798123431;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GrJQt5dKisiWOG+0fyIpDv1I2OxqMmHDQG14VqsJ7b8=;
+	b=WizO2K2u03PybYOo1YjTDo2bhhiBztyDbBNrKATA7IqwuWtesHxjqclzTBxvZSNUWG0+
+	 Z7w3hpBf8SlBVgk1H+iMyxWHBih1xYqMG1NYPp2dg/JxrtUshzibumJbtO2vcUhXtfDz4
+	 XNtSdnrQqKU01DAsHn7d4S2EuCvxbakeuioksO4HYKw4FYjAhD89gTKljiBKBAD5H/IQK
+	 gW5LYFdmE7xp5crsus4WxGkJSjXZEXAXQScEMpO5VJKCXnci/xXLT25sPUkov3KfboOli
+	 FnnHH266ukjXtUM+lwEwGIS3sOvHaTxaaDS1CVirjCEP89R0GODIDEzuymG4U48K+hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=IPDJ70MQ;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1yvVeh0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85511606A31A;
-	Thu, 24 Dec 2026 14:41:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85511606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E272606A31A;
+	Thu, 24 Dec 2026 14:43:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=IPDJ70MQ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=s4mTTOdRQUnSoaLM9vcFkXXkbjiEqe9RXfgutrbSGuU=; b=IPDJ70MQFsI7wAelpXYrMoSI0I
-	rT8h2XVPy7GMNN60RUAAYV1zqSpQf3+6wpGnVCHFdGRfSizD9Ozn9HTIoMEtjWxrfJn3MhPXz8Nzt
-	xvaRT6JLbrlCLaaeesBYITZhOjaqhEF3LOUg8eKkSIiJ0u4izD5SfQYg+Lt98YGrJkJw=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xgk0U-006v99-Gx; Thu, 24 Dec 2026 15:41:26 +0100
-Date: Thu, 24 Dec 2026 15:41:26 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Michal Gorlas <michal.gorlas@9elements.com>
-Cc: netdev-bot+sashiko@kernel.org, verdun@hpe.com, nick.hawkins@hpe.com,
-	p.zabel@pengutronix.de, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	hkallweit1@gmail.com, ratbert@faraday-tech.com,
-	marcello.bauer@9elements.com, linux@armlinux.org.uk,
-	tan.siewert@9elements.com, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	georg.hackel@9elements.com
-Subject: Re: [PATCH net-next v4 4/6] dt-bindings: net: add HPE GXP UMAC
- Ethernet controller
-Message-ID: <4b3adb9c-97de-41b9-88b5-d069f19d2afe@lunn.ch>
-References: <20261217-umac-v4-4-5b09ed224277@9elements.com>
- <179787964602.3147.1865819792049186051@kernel.org>
- <DNQS97RVBW38.2T8Y0GJN7PB7Q@9elements.com>
- <e10fb559-4ef5-43d2-a1c4-c69caa7fe58e@lunn.ch>
- <DNRDFFK56LWU.3USPL92JU0SUK@9elements.com>
- <d47172c8-6f0d-4c63-9c08-65e42ec20eae@lunn.ch>
- <DNSFADI4LFRO.2EAN29JTKISY4@9elements.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1yvVeh0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF4E81F000D9;
+	Thu, 24 Dec 2026 14:43:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798123431;
+	bh=GrJQt5dKisiWOG+0fyIpDv1I2OxqMmHDQG14VqsJ7b8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=d1yvVeh0jqoMfnGcYX+5jbFSdMATcNM/AK/Eriq4rZgN11XzBAfhqO4QH+4yZ6V0q
+	 eFfXgEm+86Gol5cKjwq6lMutm/MlpaC8WXVSklkRBGIObQkfTtYvQxLfiTycx1OXz/
+	 s1eJdn4uOKcsXkAMCE5lwnx/U3i6wYZ3LSkfDaR3lSlr/voR8taXsrrMis2sJ0CkcD
+	 r6YDPaUbSyR2mgg3KOkXEM7VFKhYPXV1bCGSplKE2ZQb3x7XPUxzjhMsDhSwqfxinj
+	 p0uFPw3X+aUfqkLK0+8flp79qSKcBN4HCoQ6YVeJmM9p2E5eQYJ8a2PGUL+e+hfq4L
+	 NbxWch7VNJuWA==
+Message-ID: <sashiko-outbox-287439@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 3/6] usb: gadget: udc: crg: Add ring and transfer
+ management
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Petar Stepanovic" <pstepanovic@axiado.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261224-axiado-ax3000-usb-device-controller-v9-3-7f45ec1ce2eb@axiado.com>
+References: <20261224-axiado-ax3000-usb-device-controller-v9-0-7f45ec1ce2eb@axiado.com>
+ <20261224-axiado-ax3000-usb-device-controller-v9-3-7f45ec1ce2eb@axiado.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,28 +61,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNSFADI4LFRO.2EAN29JTKISY4@9elements.com>
+Date: Thu, 24 Dec 2026 14:43:50 +0000
 
-On Wed, Dec 23, 2026 at 10:16:42PM +0100, Michal Gorlas wrote:
-> On Tue Dec 22, 2026 at 10:46 PM CET, Andrew Lunn wrote:
-> >> The MDIO as independent dev was how HPE's fork modelled these. Tho, the
-> >> reset line that is used for the umac also covers MDIO buses, thus I modelled
-> >> them as child nodes of UMAC.
-> >
-> > So it is not clear one way or the another. But a shared reset line is
-> > always a bad idea, and often forces you to make two otherwise
-> > independent blocks of hardware one logical device.
-> >
-> > [You should go talk to the hardware design crew and get it fixed for
-> > the next generation of the hardware.]
-> 
-> I wish I had influence on how vendors design their hw :D After all, me 
-> and my peers are just doing OpenBMC enablements on whatever vendors 
-> provide. 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] usb: gadget: crg: inconsistent 64-bit ERDP write order across
+  ring helpers
+- [Medium] usb: gadget: crg: hardcoded 1 ms IMOD in
+  crg_udc_init_event_ring()
+--
 
-Well, you can point your support person at this thread. Some vendors
-like feedback, some don't.
+commit 2211c33cd697dbc7c554229b3f459647aa6bf20f
+Author: Petar Stepanovic <pstepanovic@axiado.com>
 
-	Andrew
+usb: gadget: udc: crg: Add ring and transfer management
+
+This commit adds the event ring, transfer ring, and TRB management helpers
+for the Axiado AX3000/AX3005 USB device controller driver.
+
+> diff --git a/drivers/usb/gadget/udc/crg/crg-udc-ring.c b/drivers/usb/gadg=
+et/udc/crg/crg-udc-ring.c
+> new file mode 100644
+> index 0000000000000..64468d372df33
+> --- /dev/null
+> +++ b/drivers/usb/gadget/udc/crg/crg-udc-ring.c
+> @@ -0,0 +1,664 @@
+
+[ ... ]
+
+> +	writel(CRG_ERST_SIZE, &uicr->erstsz);
+> +	writel(lower_32_bits(udc_event->event_ring.dma_addr) |
+> +		       CRG_U3DC_ERDPLO_EHB,
+> +	       &uicr->erdplo);
+> +	writel(upper_32_bits(udc_event->event_ring.dma_addr), &uicr->erdphi);
+> +	writel(lower_32_bits(udc_event->erst.dma_addr), &uicr->erstbalo);
+> +	writel(upper_32_bits(udc_event->erst.dma_addr), &uicr->erstbahi);
+> +
+> +	/* Interrupt moderation: 4000 * 250ns =3D 1ms */
+> +	writel(4000, &uicr->imod);
+
+[Severity: Medium]
+Should uicr->imod be hardcoded to 4000 (1 ms) in crg_udc_init_event_ring()?
+
+All 32 endpoints share one interrupter with a 256-entry event ring.  Capping
+completions at 1000 IRQs/s adds up to 1 ms of latency per phase on
+synchronous workloads like EP0 control transfers and increases the risk of
+event ring overflow (CMPL_CODE_EVENT_RING_FULL_ERR) under bursty traffic.
+
+Other xHCI-style UDC drivers such as cdnsp-gadget and tegra-xudc override
+the 1 ms hardware default to 0.
+
+[ ... ]
+
+> +static int crg_udc_update_erdp(struct crg_gadget_dev *udc, int index, u3=
+2 ehb)
+> +{
+> +	struct crg_udc_event *event =3D &udc->udc_event[index];
+> +	struct crg_uicr __iomem *uicr =3D udc->uicr[index];
+> +	dma_addr_t erdp =3D event_trb_virt_to_dma(event, event->evt_dq_pt);
+> +
+> +	if (dma_mapping_error(udc->dev, erdp))
+> +		return -EINVAL;
+> +	writel(upper_32_bits(erdp), &uicr->erdphi);
+> +	writel(lower_32_bits(erdp) | ehb, &uicr->erdplo);
+> +	return 0;
+> +}
+
+[Severity: High]
+Why does crg_udc_update_erdp() write uicr->erdphi before uicr->erdplo,
+while crg_udc_init_event_ring() writes erdplo before erdphi?
+
+Whichever register write latches the 64-bit ERDP and acts on the RW1C EHB
+flag, one of these two paths violates the hardware commit order.  If
+hardware commits on erdphi, every runtime crg_udc_update_erdp() leaves the
+new erdplo and EHB clear uncommitted, stalling event processing.
+
+If hardware commits on erdplo, crg_udc_init_event_ring() commits a torn
+64-bit ERDP whenever the event ring is allocated above 4 GiB, which is
+enabled by the 64-bit coherent DMA mask in crg_udc_probe().  Both paths
+should use the same 64-bit write order required by the controller.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-axiado-ax3=
+000-usb-device-controller-v9-0-7f45ec1ce2eb@axiado.com?part=3D3
