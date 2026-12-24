@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798106369;
-	b=XVgVnIOzMFT4dnE0hoVb/+J2AsujtWWXajAo0Kmt49WgeE0dDAuTEyD1CH43EiOK9bsX
-	 RZ/2e5Wl3Su+lgxPwtM8H35g/vyvWzzuIhRW+oAio8azm0RMm3UC/Y50MFRLwpZP+vNca
-	 GuLaXw+cLGAZanuR1aTJmkBXLUMVkQ2uyvtnwAQZIi+ocQF5YxOtC+SJOlaM/QeEQxy3t
-	 7FQZ1muKv1VqGzPu6Rw4yo2iyLKpbXPuT7qrg2cckQy0fEQBhwK3c2a4kSecAKBjLi6wV
-	 FGAJUyeemIoRpOH+rU19UKFOKL+ZI4eAMRS6foAzvRi7QpqWhPx3uAAviTdLOrotoQw==
+	b=heEkLtDNTB30Nk8+9FrlTEFPVrMBTEtneKAo7O0HwKICH66KRXQ8uke2OBETfHIQBS/2
+	 thQDRFyKLwzPojnyr0lbY8KjYkxFGyE1JKvBVN+XbzP2t4uM6BcVDMOKCV7wEp42vlVko
+	 r0y+FUP1+rpjCS5w0hdi4kXZVeCWWp+oRfa7ksSOTAcnb4Xd5DcqFw9MOkeDBnTezSuQ3
+	 PFcMNo0ymNTOGq0cMjlDpAIb6ki19XkNjzGeZqG3aZQBgd1ora6veYh96HxwNFYS/SHt4
+	 6ip4mI4SxE+bOO4iuHAzytIJpRSBoSdtl9dufpha3loiWcYvdDov0zFdw4FEe9rvT7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798106369;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=c/nTh1Emxta15nBfLag+eKHwNqWQ6a27Hajw5C37r/s=;
-	b=lS6xBIv9ih42FMzZIhZAGM4xNB2iziR7WkroHD1xQ+xcUSR77pxvpMHIPat7fW3QZHe4
-	 K3mnKQCutM1qefmal9FyXKH3srsrVfQzwdKITH6ONE58HcB31F/4ufOFeozXBEIdD72nu
-	 jXznKVDSSszMyr2dA4HLA3J3YTmZcSOWKUmTFTqIZK0UamiYu0OnrwMYqk/WWqMq1Lbtu
-	 zrHtmC3aOU2NqJ7Tqay2SyrirbMvotPTCZ21zD5FlTL54OVJPQyCFWbRf9nxbplvLTn/r
-	 8HvTyVC2RlnaX6VDUFlcU3NVkWt6tsfz48V6GPS0i7LY6lwLgSohNvWANhbFxQNGLxw==
+	bh=K37o/qK/ulc2c49WkpL6vbKxH5ysNrXBjTzPVMzecBM=;
+	b=Do0+vtXtRNd8qEZKkiGLwkZAlsy+nXwh6gDHK2lvhSQcvVd3TNW87DOnRWzNoykcP5xB
+	 urcyfm+GkuuQjRKXTHtPLXQ19s0z0PjMfbIZZLgeMAuoCz5vIcKk6Em5NzKPl/ZyqWxCg
+	 oxQXPuZFfkahkfBYBtW4y6Ll16VuNdgnoXVcut69QxKwhT0a364iOyVp4+k+7BuwmeKDU
+	 KdJTZfX4OQiTN4jSb9IujfPk3hk1mrTsknaBQN2g1rgdIojuLKqMaJQA098M/BdoEWAE6
+	 bNmwY9MplBQk4Hkc/IpwSD+aB5KusWs7/PIjghpRryWaeyvgNTXZvkNP090QV2xswBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqkyNJ91;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7yhOS7z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C76E8606A326;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A45A606A31A;
 	Thu, 24 Dec 2026 09:59:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqkyNJ91
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F4AC1F000DB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7yhOS7z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DAA41F000DA;
 	Thu, 24 Dec 2026 09:59:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798106369;
-	bh=c/nTh1Emxta15nBfLag+eKHwNqWQ6a27Hajw5C37r/s=;
+	bh=K37o/qK/ulc2c49WkpL6vbKxH5ysNrXBjTzPVMzecBM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nqkyNJ91zcS9UwMGG8YhpvddwAPnB0PSUjqao+uiyyfIhCOLfSwHUcksWP8M6Zvnz
-	 K9tofUF46zfWdr5EDA7owczAEsI/qgY1v5PN8sCN8afbGYE+BUd+0p6CuvixLpteAW
-	 aWh1ZPey9fl8WH1r+5Pr/m9BwMd9hbnoonwm9kuzZYrMeeuUhWkYuI+w3i6ouZ35uj
-	 5vpeyEqd0wDw4mJdxK9fyhXnH0ug9gcKiC1eyU5ygWq4riJ/5Bg424uR1qnfmqRT8f
-	 9ozwHr3cxEn2RQVCbrUkP+/G3uduYws3hd5qgC9G6JwKeFQmCJ0OOpgBE5ybx1S781
-	 WcV9fFwlHsIiw==
+	b=D7yhOS7zX08s52Zy7Vm4stC0VUEu1Qir9b1ANBV8Zv+CiSyKSeYmc8xKSeOTynpTS
+	 vQ4l0P8QZ+KrlDSdU1TtDI5ZLNKeHrPw7dMuWUhdecZZjfesJ6tMXpHMtVsQvpGiYH
+	 nuPhC/pralHGl3LuFcQMfff3Fj9Joz/E2lrWaZVAZqE6iPFiidAwJtK0AVZAhbTxWf
+	 UVKJsFj2YMxnTuEP1KKrg6s53r2ZpMhc55TIXpGrXkxG6YXMRAPkF3ok9zzsglx/WR
+	 l8TJj17U8BPJSOgwBC/reefobUcLEmQwhnuTTME3gw6b8eNJ3T6+gs4FXvwVcEjRSn
+	 z1sau6fZkX1hQ==
 Date: Thu, 24 Dec 2026 10:59:25 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Arthur Saylor <me@asailor.org>
-Cc: conor+dt@kernel.org, andrew@lunn.ch, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	krzk+dt@kernel.org, heiko@sntech.de, devicetree@vger.kernel.org, 
-	shawn.lin@rock-chips.com, robh@kernel.org
-Subject: Re: [PATCH v4 2/3] dt-bindings: arm: rockchip: Add NLnet XiGuaPi V3
-Message-ID: <20261224-chubby-galago-of-foundation-d44de2@quoll>
-References: <010001a2a64e9441-0bd207ee-6d99-4bad-8090-9d66c85ca223-000000@email.amazonses.com>
- <010001a2a64f5e48-bb5cc635-f63d-4f02-805d-a47402fd5e82-000000@email.amazonses.com>
+To: wenswang@yeah.net
+Cc: rdunlap@infradead.org, conor+dt@kernel.org, linux@roeck-us.net, 
+	corbet@lwn.net, robh@kernel.org, ythsu0511@gmail.com, 
+	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, krzk+dt@kernel.org, 
+	devicetree@vger.kernel.org, skhan@linuxfoundation.org
+Subject: Re: [PATCH v4 1/3] dt-bindings: hwmon: Add MPS mpq8746
+Message-ID: <20261224-lurking-awesome-husky-7cddab@quoll>
+References: <20261224032542.1906112-1-wenswang@yeah.net>
+ <20261224032651.1906296-1-wenswang@yeah.net>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,15 +61,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <010001a2a64f5e48-bb5cc635-f63d-4f02-805d-a47402fd5e82-000000@email.amazonses.com>
+In-Reply-To: <20261224032651.1906296-1-wenswang@yeah.net>
 
 
-On Thu, 24 Dec 2026 04:29:09 +0000, Arthur Saylor wrote:
-> Document the compatible for the NLnet XiGuaPi V3, a board based on
-> the Rockchip RK3568.
+On Thu, 24 Dec 2026 11:26:49 +0800, wenswang@yeah.net wrote:
+> From: Wensheng Wang <wenswang@yeah.net>
 > 
-> Signed-off-by: Arthur Saylor <me@asailor.org>
+> Add support for MPS mpq8746 controller.
+> 
+> Signed-off-by: Wensheng Wang <wenswang@yeah.net>
 > ---
+> v3 -> v4:
+>     Add mps,mpq8746 to allOf block in mps,mpq8785.yaml
+> 
+>  Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
