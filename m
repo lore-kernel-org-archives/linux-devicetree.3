@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798092605;
-	b=p6BWMlGVD1+GhStL5h08ELt/4At6QtC0Do54oSvt+vAw3+DgCYodhfROqxvsxywCvkts
-	 R+fpfjPmaSIssRegqtJESzIq7vTt+S9nbT+F7t1egM5IuGVOpywXDvFbWfPLuHuYECzWp
-	 mLDDsamhBtpBjvy+7/hyPh0PIamC0BshS3mh2tPVBSadHXIxrI6omiizJSdfla12x8Bda
-	 WELuWQjKaaS8IZfrmc3DK6HfwGgifoRNmoSNVkd1PnZzY/ratf/q+HQWW0Ewmsmnnok1E
-	 7S5/h99p7dMqAFxRCfhMYYE5gqqc313sd95NWrxuEgc24aJDbJtiuqOd39/mzSqiDbg==
+	t=1798092672;
+	b=RGapWAUoOu5mbxQX54ko3vjDjS8bRk7lznAeg9SPAyHPr17cNzLHAtbcc7t28GtUmHjU
+	 W4cY6/uoEwKoyyce2rQm4zCEbJgdpJHsyABk8/LV566+ffUoy29Sg9Old2YSaoRq57JQR
+	 8EfHoP4EK3QbGeAQBpkceDMdaAPKEef0NTE8so2X/d3d2w20dg7MlpM9ZPVgtSZTRKJwe
+	 /DrslvthWXR5XqjLVHqplZJPn7LY/jkBad/16Bwkcdrb4kLYRgJhnULBPkjgt4MJmNikJ
+	 cYmtg0jIlku1FaXyhpovST9725mX+u5Jy8r+PUcB44Bz/W8d82DiGqmf6KK+olK+Gyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798092672;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=9Fy1Q80J5eXZ24+PO8B0B/ZB7gF4Rkmr9DsM4KyTR78=;
-	b=J2FlVF5XiAMNjpvBGUOFbvgxmu98bhzCnv6hTQOYe6dnbKi1gr1xr2PARCTBay1jBLmD
-	 +AlqqoIrXA0oCgjh2aim6ILYYlI2seIebJDqFDmtXySo2wSgwgOsK6IOiB9XjN48tmu1w
-	 qqxJiC5gMNdAqGmcIu9XWMTzbnPe22aB3zqX7OswAblVnpGbtKGX0NNhGVUcl8VUFudau
-	 mMY5xJjsQvtuS/jwS3RyoBuZKySuMGoid4t6lAO7ZCIw5Af0nJvgN2bXZvyFl/znwz9T2
-	 aD/t+ewtZxdQEXmZCm1MMWk855o0S1aTPMsZUKFjTaNEMXCw5cuUNwlXHk4rx6W4xaQ==
+	bh=BzZobO8KDWcPf46msmr4LrCIzfmbugTnc8ve8V/djnI=;
+	b=PebA+u9HNZLTRJjzW6F/yMqcQ1eLgb2hwRpdq6A5o6ArzNeS0To/XRIeVFMlLbUOe2Fo
+	 pQ1qinn31d9om8ceo9Fxshhb+nlW1M5QXp1NSzxR3REm08dpBk6jISFkkmvkCITYMStiv
+	 HRCK2tROqBkN7hmCeqqs9WVoOn4umnWZeZ5Ea5Dniqq/ILImEAYSiCFaGw/4GxWKAoZnv
+	 Es8396aiftqQCNnNWvQyUiOp1Ay1jvwGBtPCyW/L7K1H6xOQ9RM8q/Heb5SECvJDo7tKQ
+	 Hw5SOLcWzFDiq2U7TAoXvO45ZgmUfJ6Sf2M2AB0TqDyZbbhf3yxpj2emEcl/tUwVGlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jddfJvjS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcbC0tH+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E662606A31A;
-	Thu, 24 Dec 2026 06:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC802606A31F;
+	Thu, 24 Dec 2026 06:11:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jddfJvjS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7FA91F000D9;
-	Thu, 24 Dec 2026 06:10:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcbC0tH+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247531F000D9;
+	Thu, 24 Dec 2026 06:11:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798092605;
-	bh=9Fy1Q80J5eXZ24+PO8B0B/ZB7gF4Rkmr9DsM4KyTR78=;
+	s=k20260515; t=1798092671;
+	bh=BzZobO8KDWcPf46msmr4LrCIzfmbugTnc8ve8V/djnI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jddfJvjSmOK/Gcnmr32jtllsKE+hbOoqnxd2i+/2i191VI/v7NQSaEn05e7LB48Db
-	 xyJlDF0cRyXQ0dx8YmqZFyz0JqI0VpBy8L1i41V9vnqv38BviovV5ajpCzT+utbIUm
-	 cv3iUS48DpJ/4GeJjCGOFRucKkAMPi0pLVgZM9Hw42+AWGWB02bYhntssIOZTzP6q8
-	 yU2SHa2fep/QCtV003jnwGViX78DuWUPAERX7tmFJDWMMQjVKZQnixkAd3cYDbnsfu
-	 ttcOOnDKN5UMVGXgleiRyNsnjJydCzTJkapb4E4+NfMHw/r6U3uF6qLSt4UpLoYTCF
-	 Ify8PJOXlnM+Q==
-Message-ID: <sashiko-outbox-286916@kernel.org>
+	b=fcbC0tH+9gOy/yrs6GuDPTSYD26zqvkFO5elgeF32qfS0Hch9ji6uelQf7oYtiCKH
+	 br75ADoq0HiIzra1bEZEMZ2zxqQU9MsLDp2TeJxWscnsAKVN7atxiTd27v38dlKo3m
+	 PH6UbkrQYn22+SAeMN405cChVOckZuxerpiX9KE7BkKnmgE5Log6v0oZp16x/hSExf
+	 3vDNGWVg3qaDmdqj/S0lvz6wzjZE56Q4bZvzqYFTboTlfWi+zw0QsgjBt1kOJF7Kc7
+	 o+WPn0d4IMXQc6BnpjsUf6PYXXkbd1wh5maiZN7FFK9ZqwxZk7bNJZNZFKuIYQcnbH
+	 gfxcDdVyuUhDA==
+Message-ID: <sashiko-outbox-286918@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] Bluetooth: qca: add QCA6595 support
+Subject: Re: [PATCH v4 02/25] dt-bindings: virtio: mmio: add optional
+ power-domains and iommu-ranges
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Junlin Zhang" <junlin.zhang@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261224-qca6595-bt-support-v1-2-a03ed9e00cf6@oss.qualcomm.com>
-References: <20261224-qca6595-bt-support-v1-0-a03ed9e00cf6@oss.qualcomm.com>
- <20261224-qca6595-bt-support-v1-2-a03ed9e00cf6@oss.qualcomm.com>
+To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
+Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261224-jshekhar-dcp-v4-v4-2-cc623f1deaa0@oss.qualcomm.com>
+References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-2-cc623f1deaa0@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,142 +62,107 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 06:10:04 +0000
+Date: Thu, 24 Dec 2026 06:11:10 +0000
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] Bluetooth: qca: qca_uart_setup() omits QCA_QCA6595 from SoC
-  log disable
-- [Medium] Bluetooth: hci_qca: qca_set_speed() omits QCA_QCA6595
-  baudrate event wait
-- [Low] dt-bindings: bluetooth: qca6595 example swaps firmware-name and
-  repeats qca/
-- [Low] Bluetooth: qca: qca_uart_setup() reads board ID unconditionally
-  for QCA6595
+- [Medium] dt-bindings: virtio: private unprefixed iommu-ranges with no
+  kernel consumer
+- [Medium] dt-bindings: virtio: contradictory bus translation and cells
+  in iommu-ranges
+- [Medium] dt-bindings: virtio: iommu-ranges uses uint32-array and omits
+  iommus dependency
+- [Low] dt-bindings: virtio: redundant ref and missing maxItems: 1 on
+  power-domains
 --
 
-commit 9c8cfdcf08a67ad18bc234086d03250b6eaaf248
-Author: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+commit f134924e36fcb155817ed775db362ebf489acc85
+Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-Bluetooth: qca: add QCA6595 support
+dt-bindings: virtio: mmio: add optional power-domains and iommu-ranges
 
-This commit adds UART Bluetooth driver support for the Qualcomm QCA6595
-controller, including firmware and NVM file naming, speed and power
-handling, and Device Tree matching.
+This commit adds optional iommu-ranges and power-domains properties to the
+VirtIO-MMIO devicetree binding schema.
 
-> diff --git a/drivers/bluetooth/btqca.c b/drivers/bluetooth/btqca.c
-> index 2b186de8f64da..428c21f899e08 100644
-> --- a/drivers/bluetooth/btqca.c
-> +++ b/drivers/bluetooth/btqca.c
-
-[ ... ]
-
-> @@ -860,7 +864,8 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baud=
-rate,
->  	/* Give the controller some time to get ready to receive the NVM */
->  	msleep(10);
+> diff --git a/Documentation/devicetree/bindings/virtio/mmio.yaml b/Documen=
+tation/devicetree/bindings/virtio/mmio.yaml
+> index 0aa8433f0a5eb..f71c8487a50ca 100644
+> --- a/Documentation/devicetree/bindings/virtio/mmio.yaml
+> +++ b/Documentation/devicetree/bindings/virtio/mmio.yaml
+> @@ -33,6 +33,19 @@ properties:
+>      description: Required for devices making accesses thru an IOMMU.
+>      maxItems: 1
 > =20
-> -	if (soc_type =3D=3D QCA_QCA2066 || soc_type =3D=3D QCA_WCN7850)
-> +	if (soc_type =3D=3D QCA_QCA2066 || soc_type =3D=3D QCA_QCA6595 ||
-> +	    soc_type =3D=3D QCA_WCN7850)
->  		qca_read_fw_board_id(hdev, &boardid);
-> =20
->  	/* Download NVM configuration */
-
-[Severity: Low]
-Should qca_read_fw_board_id() be called inside the QCA_QCA6595 case of
-the else branch instead of unconditionally here?
-
-When firmware_name is provided via Device Tree with an extension, this
-board ID lookup is discarded, and when firmware_name has no extension,
-the else path calls qca_read_fw_board_id() a second time.  Moving the
-call into case QCA_QCA6595 (like case QCA_WCN6855) runs it once and only
-when needed.
-
-[ ... ]
-
-> @@ -985,6 +996,7 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baud=
-rate,
->  	case QCA_WCN3991:
->  	case QCA_WCN6750:
->  	case QCA_QCA2066:
-> +	case QCA_QCA6595:
->  	case QCA_WCN6855:
->  	case QCA_WCN7850:
->  		/* get fw build info */
+> +  iommu-ranges:
 
 [Severity: Medium]
-Should QCA_QCA6595 also be added to the qca_disable_soc_logging() switch
-earlier in qca_uart_setup()?
+Should an unprefixed iommu-ranges property be defined privately inside
+virtio/mmio.yaml when nothing in the kernel consumes it?
 
-Every other SoC in the >=3D QCA_WCN3991 group disables SoC diagnostic
-logging after NVM download.  If QCA6595 firmware enables logging by
-default as those controllers do, omitting it leaves the chip streaming
-unsolicited ACL debug packets on QCA_DEBUG_HANDLE while Bluetooth is up,
-triggering recurring UART wakeups and hci_recv_diag() overhead.
+Usable IOVA range constraints are a generic IOMMU master concern rather
+than something specific to VirtIO-MMIO.  Defining iommu-ranges locally
+risks a DT ABI conflict if a common IOMMU binding later standardizes the
+name with different semantics.
 
-> diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-> index 7b4a5ac4f4734..cb877da9be261 100644
-> --- a/drivers/bluetooth/hci_qca.c
-> +++ b/drivers/bluetooth/hci_qca.c
+For per-device IOVA regions, the kernel already supports reserved-memory
+with iommu-addresses in of_iommu_get_resv_regions()
+(drivers/iommu/of_iommu.c) and #iommu-cells DMA windows in
+Documentation/devicetree/bindings/iommu/iommu.txt.
 
-[ ... ]
-
-> @@ -1521,6 +1523,7 @@ static int qca_set_speed(struct hci_uart *hu, enum =
-qca_speed_type speed_type)
->  		case QCA_WCN3998:
->  		case QCA_WCN6750:
->  		case QCA_QCA2066:
-> +		case QCA_QCA6595:
->  		case QCA_WCN6855:
->  		case QCA_WCN7850:
->  			hci_uart_set_flow_control(hu, true);
-> @@ -1561,6 +1564,7 @@ static int qca_set_speed(struct hci_uart *hu, enum =
-qca_speed_type speed_type)
->  		case QCA_WCN3998:
->  		case QCA_WCN6750:
->  		case QCA_QCA2066:
-> +		case QCA_QCA6595:
->  		case QCA_WCN6855:
->  		case QCA_WCN7850:
->  			hci_uart_set_flow_control(hu, false);
+> +    $ref: /schemas/types.yaml#/definitions/uint32-array
 
 [Severity: Medium]
-Does QCA_QCA6595 also need to be added to the QCA_DROP_VENDOR_EVENT and
-drop_ev_comp wait switches in qca_set_speed()?
+Will uint32-array cause dtbs_check to reject multi-range iommu-ranges
+properties?
 
-As handled for WCN6750, WCN6855, and WCN7850 in commit c81ab223fd9d
-("Bluetooth: hci_qca: Wait for baudrate change event on
-WCN6750/6855/7850"), newer QCA controllers answer the untracked 0xfc48
-baudrate command with an HCI_EV_CMD_COMPLETE event.  Without dropping and
-waiting for that reply here, it reaches hci_recv_frame() during firmware
-download as an unexpected event and skips confirming the baudrate switch.
+Under Documentation/devicetree/bindings/dts-coding-style.rst, each
+multi-cell <address size> tuple goes in its own angle brackets, which
+requires uint32-matrix (as used by other *-ranges bindings like
+mbi-ranges in arm,gic-v3.yaml).
 
-[ ... ]
+The schema also omits a dependency requiring iommus whenever iommu-ranges
+is present, which lets nodes without iommus (including virtio-iommu
+providers with #iommu-cells) pass validation with iommu-ranges set.
 
-> @@ -2892,6 +2910,7 @@ static const struct of_device_id qca_bluetooth_of_m=
-atch[] =3D {
->  	{ .compatible =3D "qcom,qca2066-bt", .data =3D &qca_soc_data_qca2066},
->  	{ .compatible =3D "qcom,qca6174-bt" },
->  	{ .compatible =3D "qcom,qca6390-bt", .data =3D &qca_soc_data_qca6390},
-> +	{ .compatible =3D "qcom,qca6595-bt", .data =3D &qca_soc_data_qca6595},
->  	{ .compatible =3D "qcom,qca9377-bt" },
->  	{ .compatible =3D "qcom,wcn3950-bt", .data =3D &qca_soc_data_wcn3950},
->  	{ .compatible =3D "qcom,wcn3988-bt", .data =3D &qca_soc_data_wcn3988},
+> +    description: |
+> +      Usable I/O virtual address ranges for the device. Each range is
+> +      encoded as an address followed by a size, using the parent bus's
+> +      #address-cells and #size-cells values. The address is translated
+> +      through the device tree bus hierarchy.
+
+[Severity: Medium]
+Does translating IOVAs through the parent bus hierarchy conflict with DT
+IOMMU semantics and break 64-bit IOVAs on 32-bit MMIO buses?
+
+The description does not say whether translation uses ranges or
+dma-ranges, and neither fits: parent ranges map CPU MMIO registers, while
+Documentation/devicetree/bindings/iommu/iommu.txt states that parent
+dma-ranges is ignored when iommus is present.
+
+Tying cell widths to the parent MMIO bus also prevents a 64-bit
+DMA-capable virtio,mmio node on a 32-bit peripheral bus (such as
+virtio@130000 in arch/arm64/boot/dts/arm/foundation-v8.dtsi) from
+encoding 64-bit IOVA ranges.
+
+> +
+> +  power-domains:
+> +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> +    description:
+> +      Power domain required to access the VirtIO-MMIO registers.
 
 [Severity: Low]
-Does the example in commit "dt-bindings: bluetooth: add qcom,qca6595-bt"
-match how this driver parses firmware-name?
+Can the $ref on power-domains be dropped and maxItems: 1 added instead?
 
-qcom,qca6595-bt.yaml sets firmware-name =3D "qca/gnbtfw20.tlv",
-"qca/gnnv20.bin", which swaps the NVM (index 0) and rampatch (index 1)
-order expected by qcom,bluetooth-common.yaml and qca_get_firmware_name()
-/ qca_get_rampatch_name().  Because qca_uart_setup() also prepends "qca/"
-to both entries, a DTS copied from the example fails with -ENOENT trying
-to load qca/qca/gnnv20.bin as the rampatch and qca/qca/gnbtfw20.tlv as
-the NVM.  The example should be firmware-name =3D "gnnv20.bin",
-"gnbtfw20.tlv".
+Per Documentation/devicetree/bindings/writing-schema.rst, common
+properties like power-domains already inherit their type from core
+dtschema and should only specify binding-specific constraints (matching
+reg, interrupts, and iommus in this file).
+
+Without maxItems: 1, a DT listing multiple power domains passes schema
+validation, but genpd_dev_pm_attach() in drivers/pmdomain/core.c returns 0
+without attaching or powering on any domain when the count is not 1,
+leaving the VirtIO-MMIO registers unpowered.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-qca6595-bt=
--support-v1-0-a03ed9e00cf6@oss.qualcomm.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-jshekhar-d=
+cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D2
