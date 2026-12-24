@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798083302;
-	b=04wCs3Ek/SDESQp6yE/xzGRDS8bMQKFDy+Q7vayjn5E1CClu5jmLPU8QF2H4VtR9Bc5f
-	 ZP332Xq3OjEjMSOKSQsvX8LQXCLhyehWSArZgFv4IL4+mbAeYPEx1CzxoqfPLgBjvPmvQ
-	 gDmZ5pSmObJH0EeYJSKg5p39Kc/7Ho9eyfYAZwkkbubBjA+cxkNUu3hql3rPbO+yfyQUb
-	 7V8Uw+OouFRm72qSvZf6P3Ml2x5vx2QE5xPLgdli5WwM8a4Ly4yAzGOUooFy5MaXnd70E
-	 ep//sy/4fctJOUYcAQMjT19UZFjyA4h+wwm5CRksi4qXmVwYP9AVoRiayegHjl2ZsCg==
+	t=1798083571;
+	b=dwn819+C0aH3DMfy4kzeUOfcf4epm8FEmYMsRz/iPLXUgauIH4K4RVVXPDlO9/rPzJkB
+	 nJlNX517AM2XnK3MJo+16d514fytyOvwEQ810EkkTThrLedbY09M5rCBIoKMzXMnDuGKu
+	 rIDixnklM0b1lbgsYlhH4uIHRMSbTnNXplljSWPLpDXMOaqtsbEyEfZcbQeJbH28T6YCb
+	 NGod3r1AENCuY7Y/yOhb6td9pIsLdSFUQ8zDirdtPXEk2Iy4iOfMaFO6900Hjsm4HwzXq
+	 gRYcz5d9AnPueoG6d6bo3HG39P+YnpkKf0BafJQiGBPWphMvrXPgX/2KKzoBrmJCWHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798083302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798083571;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wV9vem0U22eYSvUL4nWwNMejY8gV7TrfirUB93WIMMw=;
-	b=cOJVng0tCSfwoifsETpDK6ZO37UZdhJSDQQ2V4tAtGcKml08Yg9ywzykjf2vTED7FrWp
-	 MOSCOghhUeo5c1gidiH5yXPsPXidD17nM+R8WJgbbCVzq6ZYm+axIUHuIi0axt/lJKFvB
-	 BLGt2QtYN8SiLD0JwrIsf5Yv3zWarm5IUYlW2B5cVMWbN/+w2mNLMBOtwVOOSrWSff0et
-	 SFGa14A8/al9iegnUs8hG5kjjlxvbmxGtX74HGV+vX3A/rziZck/cbeeIEmYPCWN3DcVz
-	 FNe/NNw2WB+Rn9re7c9XXkTWGY90wrwwT2WrPwX7phmegbFOA919kZar8cRpRhLWa6A==
+	bh=E7v3ZYD8ChZhzW+SpMuUELW4titGm39y3F1J4s6INSM=;
+	b=ZB+On9ba1Nu6sosVSduKeem9JDjcUlosZBAtS0TSHkxxVz5OcBst9nRu0MQdgWbOKhjw
+	 1kU5Zpb4meyrgTZjo9+VNRlSOTXtCmm0iZ41wJaxWWWGegUVySaCwf/COKBCLDEX2J456
+	 uQQGVLTu66BB3L3YMKpdu0jywHqvXcx5Pu00ZMhr6Oo+xgrHUC7mUzxiofq+mmSeXg062
+	 fS/bExr9I5+RNjsn8Z9GAtNr/hlL+bWWdjNgyKVUTuEMP1qVZf/8SlEH7NuA3iNALv4pW
+	 UwgHp+5T79Gem+c5Xth/LiF6CZO2AI8cjiutqVqCmK0ATNc2MG08GGAdWTQ799iFzPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyBD9NPF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5O+9Iol;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B152606A334;
-	Thu, 24 Dec 2026 03:35:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22142606A31A
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 03:39:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyBD9NPF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B1781F000D9;
-	Thu, 24 Dec 2026 03:35:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5O+9Iol
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 793281F000D9;
+	Thu, 24 Dec 2026 03:39:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798083301;
-	bh=wV9vem0U22eYSvUL4nWwNMejY8gV7TrfirUB93WIMMw=;
+	s=k20260515; t=1798083570;
+	bh=E7v3ZYD8ChZhzW+SpMuUELW4titGm39y3F1J4s6INSM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gyBD9NPFA+2fbBkMAjdZYftaNMeHg5dSuJSNcezbNSpoZ8JvHYi5eF00jeT5uGAf/
-	 z42FgdBHOWbL+EUrKEPSpI+tu/hhNr/PkDaDFGqKPStnhlBUiD0YXPS5CQHXkDBg2L
-	 0yMfr+8l9zUycJV8wauQCXjschJj9QLsJnrQPaxW8aQY5p4Z9H7rM1I8kxWAqo/vdj
-	 HAQhrJU4QLprJrIcH7WMruh1QmOkO72xH0vM+62BshEw5L5GAwL9n1Z2B8lSA9rB6e
-	 4Mv5mA7DtVFhSaSkQVxSqu0uiWPhj8PwbfXxi/KXdK1WMRWSFLCs4xVzH+yZdGR3j7
-	 7AppHA562ojpA==
-Message-ID: <sashiko-outbox-286816@kernel.org>
+	b=J5O+9IolBB4KJtO4HFwHwQzE9TEf4KvofF6Ztk4J1wnTvham2/a4kCNua/I+MunCC
+	 PgyeR8IOLsjqYX946/bxjQ8rL7su1s0953Oo+UZkajQXMIOlgndorc54Nnm8TgUuxa
+	 HTrvU0Y3hVKB2lWNKqHgiZbOHzRc7O4vFofDGhAQniWcEGnsI3teR1q2vyDZxYdBsN
+	 XrXad8tBd6KRIoJudn/60Xu8KZYjArk++u6A5tQahad0WhDqjnMZOE3n870Ypx9FIP
+	 ewyRMyEE6jOWT0scJ9mmRW/Re0jhfnKZld5Iot97YAnNGx7CVzg4IPscS67jSzCrVX
+	 pZpXApOL3BDcw==
+Message-ID: <sashiko-outbox-286824@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] Input: synaptics-rmi4 - keep supplies on in
- suspend if wakeup is enabled
+Subject: Re: [PATCH v2 4/4] media: i2c: dw9807-vcm: Add DW9808 support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Erik Peterson" <emcp@enser.io>
-Cc: linux-input@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261224-b4-rmi4-wakeup-v2-2-a8e05f66d2ff@enser.io>
-References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
- <20261224-b4-rmi4-wakeup-v2-2-a8e05f66d2ff@enser.io>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261224-b4-dw9808-v2-4-bd526d8a1176@enser.io>
+References: <20261224-b4-dw9808-v2-0-bd526d8a1176@enser.io>
+ <20261224-b4-dw9808-v2-4-bd526d8a1176@enser.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,82 +60,111 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 03:35:00 +0000
+Date: Thu, 24 Dec 2026 03:39:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] Input: rmi4: skipping regulator control breaks hibernation
-  restore
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] media: dw9807-vcm: lost focus update racing dw9807_set_ctrl()
+  with resume
+- [Low] media: dw9807-vcm: hardcodes board-specific DW9808
+  ring/resonance values
 --
 
-commit 51461b5b821272fa89525788974f32ffbd9edd0e
+commit 7346cf7ec6b28e2f4ae3a2fe378368c9253a84cb
 Author: Erik Peterson <emcp@enser.io>
 
-Input: synaptics-rmi4 - keep supplies on in suspend if wakeup is enabled
+media: i2c: dw9807-vcm: Add DW9808 support
 
-This commit skips disabling the vdd and vio regulators in
-rmi_i2c_suspend() and skips re-enabling them and waiting startup_delay
-in rmi_i2c_resume() when device_may_wakeup(dev) is true.
+Add a "dongwoon,dw9808" compatible to the dw9807-vcm driver and run the
+DW9808 ringing-control register sequence on resume for matching devices.
 
-> diff --git a/drivers/input/rmi4/rmi_i2c.c b/drivers/input/rmi4/rmi_i2c.c
-> index b0b36ddb2760d..b522f2fd73d90 100644
-> --- a/drivers/input/rmi4/rmi_i2c.c
-> +++ b/drivers/input/rmi4/rmi_i2c.c
-> @@ -296,8 +296,9 @@ static int rmi_i2c_suspend(struct device *dev)
->  	if (ret)
->  		dev_warn(dev, "Failed to resume device: %d\n", ret);
+> diff --git a/drivers/media/i2c/dw9807-vcm.c b/drivers/media/i2c/dw9807-vc=
+m.c
+> index f4448288b210e..caaff32a61811 100644
+> --- a/drivers/media/i2c/dw9807-vcm.c
+> +++ b/drivers/media/i2c/dw9807-vcm.c
+> @@ -39,12 +39,30 @@
+>  #define DW9807_MODE_ADDR	0x06
+>  #define DW9807_RESONANCE_ADDR	0x07
 > =20
-> -	regulator_bulk_disable(ARRAY_SIZE(rmi_i2c->supplies),
-> -			       rmi_i2c->supplies);
-> +	if (!device_may_wakeup(dev))
-> +		regulator_bulk_disable(ARRAY_SIZE(rmi_i2c->supplies),
-> +				       rmi_i2c->supplies);
+> +/*
+> + * DW9808 ringing control, set up after every power-up as Samsung's actu=
+ator
+> + * driver does: MODE and RESONANCE, then CTL with PD clear and RING_EN s=
+et.
+> + */
+> +#define DW9807_CTL_PD		0x01
+> +#define DW9808_CTL_RING_EN	0x02
+> +#define DW9808_MODE_VAL		0x61
+> +#define DW9808_RESONANCE_VAL	0x1f
+
+[Severity: Low]
+Should DW9808_MODE_VAL (0x61) and DW9808_RESONANCE_VAL (0x1f) be
+hardcoded for all "dongwoon,dw9808" devices?
+
+On Dongwoon VCMs sharing this register layout, register 0x06 selects the
+ringing mode and clock prescaler while 0x07 programs the natural
+vibration period (Tvib) of the specific lens assembly.  Writing Samsung
+Galaxy Tab S6 values unconditionally in dw9808_setup_ring() would
+mistune ringing compensation and degrade lens settling on any other board
+using a DW9808 with a different actuator module.
+
+Decomposing the register fields and supporting optional firmware
+properties with defaults, as dw9768.c and dw9719.c do, would avoid
+baking one board's tuning into the compatible.
+
+[ ... ]
+
+> @@ -258,6 +308,15 @@ static int dw9807_vcm_resume(struct device *dev)
+>  		goto err_vio_off;
+>  	}
 > =20
->  	return ret;
->  }
-> @@ -308,12 +309,14 @@ static int rmi_i2c_resume(struct device *dev)
->  	struct rmi_i2c_xport *rmi_i2c =3D i2c_get_clientdata(client);
->  	int ret;
-> =20
-> -	ret =3D regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
-> -				    rmi_i2c->supplies);
-> -	if (ret)
-> -		return ret;
-> +	if (!device_may_wakeup(dev)) {
-> +		ret =3D regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
-> +					    rmi_i2c->supplies);
-> +		if (ret)
-> +			return ret;
-> =20
-> -	msleep(rmi_i2c->startup_delay);
-> +		msleep(rmi_i2c->startup_delay);
+> +	if (dw9807_dev->ring_mode) {
+> +		usleep_range(5000, 5500);
+> +		ret =3D dw9808_setup_ring(client);
+> +		if (ret) {
+> +			dev_err(dev, "ring mode setup failed: %d\n", ret);
+> +			goto err_power_down;
+> +		}
 > +	}
-> =20
->  	ret =3D rmi_driver_resume(rmi_i2c->xport.rmi_dev, true);
->  	if (ret)
+> +
+>  	for (val =3D dw9807_dev->current_val % DW9807_CTRL_STEPS;
+>  	     val < dw9807_dev->current_val + DW9807_CTRL_STEPS - 1;
+>  	     val +=3D DW9807_CTRL_STEPS) {
 
 [Severity: Medium]
-Can skipping regulator control break hibernation restore when wakeup is
-enabled?
+Can a V4L2_CID_FOCUS_ABSOLUTE update be silently lost if
+dw9807_set_ctrl() races with dw9807_vcm_resume()?
 
-rmi_i2c_pm uses SYSTEM_SLEEP_PM_OPS(rmi_i2c_suspend, rmi_i2c_resume), so
-these callbacks also run for .freeze, .poweroff, and .restore.  With
-device_may_wakeup(dev) set, .freeze skips regulator_bulk_disable() and
-snapshots the hibernation image with vdd and vio still marked enabled.
+dw9807_vcm_resume() writes the DAC from current_val without holding
+ctrls_vcm.lock and then sleeps in usleep_range() before returning.
+While the callback is running, runtime_status stays RPM_RESUMING, so
+pm_runtime_get_if_in_use() in dw9807_set_ctrl() (added in commit
+"media: i2c: dw9807-vcm: Power up in probe without runtime PM") returns
+0:
 
-After power-off and boot to restore the image, regulator_pm_ops has no
-.restore callback to turn the rails back on if the boot kernel did not
-enable them (such as a GPIO fixed regulator when rmi_i2c is not loaded
-in initramfs).
+CPU0 (dw9807_open)                CPU1 (VIDIOC_S_CTRL)
+rpm_resume()
+  runtime_status =3D RPM_RESUMING
+  dw9807_vcm_resume()
+    dw9807_set_dac(old_val)
+    usleep_range(...)
+                                  dw9807_set_ctrl()
+                                    current_val =3D new_val
+                                    pm_runtime_get_if_in_use() -> 0
+                                    return 0  <-- DAC write skipped
+  runtime_status =3D RPM_ACTIVE
 
-rmi_i2c_resume() then skips regulator_bulk_enable() and
-msleep(rmi_i2c->startup_delay) before calling rmi_driver_resume().  I2C
-transfers then fail against an unpowered controller, leaving the
-touchscreen non-functional until module reload or reboot.
+Because __v4l2_device_register_subdev() exposes sd->ctrl_handler on the
+parent v4l2_device, VIDIOC_S_CTRL can run concurrently with subdev open,
+and dw9808_setup_ring() extends the RPM_RESUMING window further.  The
+ioctl returns 0 and updates the V4L2 control cache, leaving the DAC at
+the old position while later writes of the same value are skipped.
 
-Defining separate hibernation callbacks that still disable and re-enable
-the supplies would avoid this regression.
+Serializing power-state transitions and DAC updates under ctrls_vcm.lock,
+or reapplying controls after pm_runtime_resume_and_get() returns, would
+close the window.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-b4-rmi4-wa=
-keup-v2-0-a8e05f66d2ff@enser.io?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-b4-dw9808-=
+v2-0-bd526d8a1176@enser.io?part=3D4
