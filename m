@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798118096;
-	b=gmKGgX1etphvgRntPabq9VGDUyR6lIEXLel99fciMPdmpM1V3j3mEw6uT6j2M1eNgzIx
-	 9Yh4oaf8p0xbljymohySuV30aokcRv4YzWguV4DVPnp9MiA1saB9Z3Swx+cYU1w68zpEp
-	 KIw898+cilB03nbZdvz4VNy1DFpvOKx9BbN7YJf1XUeW4zlCwqHHHxzbqtK4+oZeSZeu9
-	 7PTN/g64kF+dYZg4dCAMc3vWw3D2I5wjtkuw4rTPXoTHAzL1vPj5ZZLL571wLCUA9GwFr
-	 WM1WO+oIyksdK6aZIok9CP/6Hp5WU7WqyCJBCTn+WISY+Nsg2txx1XeaVW64vXbji7A==
+	t=1798118168;
+	b=PxDuRC5ib5MqEMgcroFmyQOzafB8VwvGwFG9xaML8rJ7J/JaQK0YPTu9fNxMWcJux10W
+	 rFpXZ3QFZwSdL9uFJC9DQULidJrqhuVagiHUw5lPYsX+s5bSVMATw1EH3zrmh6MRtz1pp
+	 y8WzAsxOCV6lDAWRgfD/vvj1ncUQuGDJVmfmhNMj7D8ifOSBgRRO5283CFZBOFwOCSamm
+	 xaO536zsxADMhjgowGCy4E52/w4Aml1/GaOevNzKrcQwzi5M640V7wXgenj216MkSXfnx
+	 zgY+fXsop4diFLSgurNBhRBIk5y/5ILkFUcG/GXR62hM1XUbz8MZaWxw0VvbRU7ds+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118168;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=rtUIOa/Zd1GOghORRtbH3TPkShQd98Hp1TFx3OmTam0=;
-	b=xM21aMM2vHfuhFX19VrCf21FjacrLyxFGlt/G+TX0JgIhf5tcPGzqYZaarO056h4wT87
-	 ffXOKdmpe26NsfqdVukfJX0ybgrdVmHLSEcv6LJNqIONWHitEmjsX4za5Ma3t/Phzg8kU
-	 9+fMkayD8dXQM5NsBl6hHkN90x3DPzlVOCd5C+snIUMTxDTK3kb1PfgJ7gc4+skBonkaa
-	 Tvs3iHzIbxu1D7eyIjEcS+mDUoh6D7kagsi6k+R5sb7ry8si0E5nl6TA0oSiLCZ4JNVcp
-	 Bs1pkGCfv7yCsBfKrQGHEiTX/XQLZHQymusHUsLJe8DRT/3649/IJarFnAFYNzxNuEQ==
+	bh=wAJe8PkaXvpP6Txy0Nwk43/wEiHSGPaqIF/pxcapEoo=;
+	b=HYq1u19q8nmeNdgFEo4+6bt110/SHFISYzts846VIPwgQ3e/w09LoK0mXpcG2YTk2bHo
+	 UMQObVTTTr/AY2qhowW36XQChsS5pXFOj3oyfCg9hIRflT3jaMxKNxYL0fHNqbcG5a9/3
+	 OjyBEyJJNvO5pxp8SsPadGk0R6Bu9EiSXjhSfdIWaSblhrvINVEWl0+1AESeapsvZk2qL
+	 vPshFS6SMpaTJsgMknrA8x6DZSkL/2sd4kV2LNoMzx5z/Z69yxlIxqHf50mTMgtVmrewC
+	 V+Izm4nFqE+O5DZhmct0yxuIWSv7nlD1WR9MguL4ModoRm5MD1ymEzhK6reluNOZ2MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7+jy5+x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNdgAt88;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE13606A31A
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 13:14:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB7DE606A31A
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 13:16:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7+jy5+x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6F811F000D9;
-	Thu, 24 Dec 2026 13:14:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNdgAt88
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97A771F000DE;
+	Thu, 24 Dec 2026 13:16:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798118096;
-	bh=rtUIOa/Zd1GOghORRtbH3TPkShQd98Hp1TFx3OmTam0=;
+	s=k20260515; t=1798118167;
+	bh=wAJe8PkaXvpP6Txy0Nwk43/wEiHSGPaqIF/pxcapEoo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=h7+jy5+xPIpFrPIw3DU7YuRBXaS0tqwKCI2WnYm4o3avP6VxwzZYY4EAa1GOOu6oq
-	 BruM6LqID4vplv+FADOC/jE1F3iPGrYAut1wtq1PE8RsYroa4IwxB8NgppYHbw/Pad
-	 t2YcOnH1Nbp7IAWvGzt5Ik2k1kmse4mMIKWl8nLEk3nBvAHkWmUl9Hxy4hUIbnAonw
-	 aXk2JCbit5YqDZgRGXinwtDtsK0NugbXRub5yssH1P0xadWm+6FKbkMsBy2pGDcgIc
-	 3GB3uhyl4mkgw9EiNaKq+BjuCXKsVTxDB3mZSHXdjFpWVPjlWUrENhGLq0CANl2m+Y
-	 61JEycBIGfcjg==
-Message-ID: <sashiko-outbox-287354@kernel.org>
+	b=iNdgAt88FDp0e3hPjP1KJcmKqv7m4ASPhDNqeDePifOxR2nTiscLKZEYwelm7cv+W
+	 htYwJ6C+U4kJvkyNaBGlO23G0NdZxZeVwZFtaw5L09AnJ4FOuFpnTl7ohYVRw+zoH4
+	 wBNgMNN2BABP9EyTLN0znk6X05tSsm7PnqE7Fm74EkArOSGaNEYuqf89ejuBchUO90
+	 xCXnO127KEzB73isXs0eb0U7aMUT3tN+jCwR0dVowfuZ/AdrOLw81/MmiKFJP9m3p4
+	 CuKn7cKYz7RmGfWEPifMn1HcC/+ijyAnwe/e8mYQs8thyLp6K8uxqmeL6qMh0gfKCd
+	 CdmRgyunK6VDg==
+Message-ID: <sashiko-outbox-287357@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/6] riscv: dts: renesas: r9a07g043f01-smarc: Document
+Subject: Re: [PATCH 2/6] arm64: dts: renesas: r9a07g043u11-smarc: Document
  CAN transceiver standby control
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Claudiu Beznea" <claudiu.beznea@tuxon.dev>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261224130422.481754-7-claudiu.beznea@kernel.org>
+In-Reply-To: <20261224130422.481754-3-claudiu.beznea@kernel.org>
 References: <20261224130422.481754-1-claudiu.beznea@kernel.org>
- <20261224130422.481754-7-claudiu.beznea@kernel.org>
+ <20261224130422.481754-3-claudiu.beznea@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,30 +61,31 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 13:14:55 +0000
+Date: Thu, 24 Dec 2026 13:16:07 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dts: renesas: P2_2/P2_3 pin conflict in
+- [Medium] arm64: dts: renesas: P2_2/P2_3 pin conflict in
   r9a07g043-smarc-pmod.dtso
-- [Low] riscv: dts: renesas: SW7/SW8 switch type and position mismatch
+- [Low] arm64: dts: renesas: SW7/SW8 DIP-switch OFF comments contradict
+  carrier docs
 --
 
-commit 5748b07eacaae8111ec966679808d3aab238d2eb
+commit 910a56d08598f57bb95fcd53ebae8e7edacca7d7
 Author: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
-riscv: dts: renesas: r9a07g043f01-smarc: Document CAN transceiver standby c=
+arm64: dts: renesas: r9a07g043u11-smarc: Document CAN transceiver standby c=
 ontrol
 
-This commit adds GPIO8_CAN0_STB and GPIO9_CAN1_STB macro definitions with
-comments documenting how to enable CAN transceiver standby state control on
-the RZ/Five SMARC EVK.
+This commit adds GPIO8_CAN0_STB and GPIO9_CAN1_STB defines with comments in
+r9a07g043u11-smarc.dts to document how to enable CAN transceiver standby
+state control on the RZ/G2UL SMARC EVK.
 
-> diff --git a/arch/riscv/boot/dts/renesas/r9a07g043f01-smarc.dts b/arch/ri=
-scv/boot/dts/renesas/r9a07g043f01-smarc.dts
-> index 2aa8515451d3d..123f6e3fafadc 100644
-> --- a/arch/riscv/boot/dts/renesas/r9a07g043f01-smarc.dts
-> +++ b/arch/riscv/boot/dts/renesas/r9a07g043f01-smarc.dts
+> diff --git a/arch/arm64/boot/dts/renesas/r9a07g043u11-smarc.dts b/arch/ar=
+m64/boot/dts/renesas/r9a07g043u11-smarc.dts
+> index 8e0107df2d461..8213c05176d9f 100644
+> --- a/arch/arm64/boot/dts/renesas/r9a07g043u11-smarc.dts
+> +++ b/arch/arm64/boot/dts/renesas/r9a07g043u11-smarc.dts
 > @@ -17,6 +17,20 @@
 >  #define SW_SW0_DEV_SEL	1
 >  #define SW_ET0_EN_N	1
@@ -103,43 +104,33 @@ scv/boot/dts/renesas/r9a07g043f01-smarc.dts
 > + */
 > +#define GPIO9_CAN1_STB	0
 
-[Severity: Low]
-Are SW7 and SW8 really DIP switches configured via an OFF position on the
-Carrier I board?
-
-Before commit "arm64: dts: renesas: rz-smarc: Add CAN transceiver node",
-rzg2l-smarc-pinfunction.dtsi and rzg2lc-smarc-pinfunction.dtsi documented
-SW7 and SW8 as slide switches set to position 2->3 to activate
-GPIO8_CAN0_STB and GPIO9_CAN1_STB, matching SW1-SW4 in rzg2l-smarc.dtsi.
-
-Elsewhere in Renesas SMARC DTS files (rzg3s-smarc-switches.h), SW_OFF maps
-to position 1-2 rather than 2-3.  Describing SW7 and SW8 as DIP switches
-in the OFF position here and in the commit message could mislead users
-into selecting the wrong position and disconnecting the standby GPIOs.
-
-> +
->  #include "r9a07g043f.dtsi"
->  #include "rzfive-smarc-som.dtsi"
->  #include "rzfive-smarc.dtsi"
-
 [Severity: Medium]
-Does enabling standby-gpios on &can_transceiver with GPIO8_CAN0_STB and
-GPIO9_CAN1_STB set to 0 conflict with the PMOD1 overlay on P2_2 and P2_3?
+Does this leave a P2_2/P2_3 pin conflict in r9a07g043-smarc-pmod.dtso?
 
 Commit "arm64: dts: renesas: rz-smarc: Add CAN transceiver node" replaced
-can0-stb-hog and can1-stb-hog with standby-gpios on &can_transceiver in
-rzg2ul-smarc.dtsi, but r9a07g043-smarc-pmod.dtso still disables those
-deleted hog nodes instead of clearing standby-gpios.
+can0-stb-hog and can1-stb-hog with &can_transceiver standby-gpios on P2_2
+and P2_3.  The PMOD overlay still disables the removed hog nodes while
+claiming P2_2 and P2_3 for &sci0, leaving two empty disabled nodes.
 
-Because rzg2l_pinctrl_pmxops sets .strict =3D true and rzg2l_gpio_request()
-calls pinctrl_gpio_request(), pinmux strict checking rejects simultaneous
-GPIO ownership by can_transceiver_phy_probe() and sci0_pins muxing on P2_2
-and P2_3, causing whichever driver probes second to fail.
+Because rzg2l_pinctrl_pmxops sets .strict =3D true, booting
+r9a07g043u11-smarc-pmod.dtb fails can_transceiver_phy_probe() with -EINVAL
+when sci0 probes first, leaving rcar_canfd without its PHY.  Should the
+overlay override &can_transceiver standby-gpios (e.g. to <0>, <0>) instead?
 
-Updating r9a07g043-smarc-pmod.dtso to clear standby-gpios on
-&can_transceiver (for example, standby-gpios =3D <0>, <0>;) would avoid the
-conflict.
+[Severity: Low]
+Is "DIP-Switch SW7/SW8 to OFF position" accurate for the RZ SMARC Carrier
+Board?
+
+In-tree documentation for this carrier board (sibling switches SW1-SW4 in
+rzg2l-smarc.dtsi, and the removed SW7/SW8 hog comments in
+rzg2l-smarc-pinfunction.dtsi) describes these as 3-pin switches set to
+position 2->3 to activate GPIO8_CAN0_STB and GPIO9_CAN1_STB.
+
+The SW_OFF notation comes from the Carrier-II board in rzg3s-smarc-switches=
+.h,
+where OFF corresponds to pins 1-2/4-5 rather than 2->3, so this wording and
+the matching commit message risk directing users to the wrong position.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224130422.4817=
-54-1-claudiu.beznea@kernel.org?part=3D6
+54-1-claudiu.beznea@kernel.org?part=3D2
