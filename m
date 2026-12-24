@@ -1,79 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798122446;
-	b=t6rCTvFsa30HCGwHjUW/cHmxoE6JWDbP3W53oSACdOG/NkOJxISSk5MzozubtIF4gItb
-	 GD77R2Gs7iaE2FTyCw6FVQ8TSWpK/N3VD9LAg4W+Yq0xRKoLKsIUldkiA5y8f/xxG2tmP
-	 JQR2oywo136tetVtM6vFB+Hibg2hEmNy/DzsAy7MX1mTRpRX0Gbo42mT3j7DkIJdyulqn
-	 uejaS21JsXJr1umVunj5plTQe055XMdXdHn3I6cT5l/DlYRBJJG+prAlVq/kWP4YwfZKT
-	 0VtCKfN63S/ab7eYb7bliY98hEcYMvbTv1F+N1p9vHkKMwzPAL8HwcUjuySnHS6Dl6g==
+	t=1798123299;
+	b=oV1Ma0wJShsbHzShmMMctMxVkn0mfUScGZju1m0AUlMS8st8VQ6yjQB7F5jd9dwRokfD
+	 ADz743yonzyL3b/RkiX8oFkZc2Ndi5VDeCVo5iB0KpiVDFg4+0R6lRHuCecge+lMNHj0l
+	 H1XiyMewOkvaAzFX1KeH5GNjpZLbHdRdnRbAaqaEh7c7O/GuoDCJIYV3Z5HZxtdQxDvwi
+	 tUONTvmsIV/p7cJiel1fE5Ts3FDULN8DD00mFF+/6OZcXGM2q+sbHhIICMDY/qurTTLIL
+	 P2k4CmF/X7hzT2syI3R2y5sLPaOWvut/QcqRM9bJlLiTN3r9M2lndjs5ZL+SUopOOSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798122446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798123299;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=/Ekv+xBAka2gPCve13C+xT4k9A1vG7ZSeQFuMES3XsQ=;
-	b=5F+aBFW4oe1kyM5iYto6xjlaDNo0wyc+uhDsRyfkgG4OtWQTJ0bIHSpwdUa8tJ2gvcYg
-	 kJPkdnNKuFs0uTyjUzYVLgp2xHolq7+4cKFOIKVJm25r43pMM+oBlw0egcdJyc7Ny5V42
-	 PjVTeucjCdqksgelF3RuzBGiIPH08PB36SUoOysZ9sAm623xsrx0NUIR/62OMuS/kC5zN
-	 F8Ziu0TMwLpvidrafwERzVOHx1q4jEvEsY6Xd0+JMKE4gZ26mXtTdkToXsFD1glKgoeJK
-	 dxcm8WqoyvNfQfVq/hnq4mywgZES6Qc3kc4BtdypiPh0U7/VBOf7NAdMfWxqtmUxalg==
+	bh=s4mTTOdRQUnSoaLM9vcFkXXkbjiEqe9RXfgutrbSGuU=;
+	b=Yviase4H9r1f9JrmPCN3BsVC3lxTgRBJn6ptbVDoKQa6JqkMnjeju8VDbaqWJ7GZBxFE
+	 lmBeorA90UkcU/h4btdz1FNbVqE8TE2lTAnLT6wmIj6NHBVlbfOOd8CQ0YXzNY/mpfjR0
+	 /KVjQhaRZdy7X71FXyBw0mvQ7dqUnjwYlXNx7Mu4Gvd4kDq5xXn7oDvbLsLZUdThY7fYB
+	 Cb9XXiqaZm83ugmwo78GGeGhaagGJDyocgdEukIgbIcONsQsoxVR1oxz19cO7vB9KY/MI
+	 GeH2nUKoVr6FNiMwAuIjsQ4teuFGUclemRTlXzKxrRypE//0lRvmPw0j17MhNmhpYfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lunn.ch;
 	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ioMqQQkl;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=IPDJ70MQ;
 	arc=none smtp.remote-ip=156.67.10.101
 Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65470606A31A;
-	Thu, 24 Dec 2026 14:27:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65470606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85511606A31A;
+	Thu, 24 Dec 2026 14:41:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85511606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ioMqQQkl
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=IPDJ70MQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
 	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
 	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=/Ekv+xBAka2gPCve13C+xT4k9A1vG7ZSeQFuMES3XsQ=; b=ioMqQQkl3DvA3+OkJqUqPx9Kga
-	xMwpP1wCw8E4rHiqgE1TlNiLAtTPxwV19ssjEKl4B4NQRqzsMVb44J5NJ4iVnhnaoPhZCOi7RBbHF
-	XzQkAn5QtZ5ca/ja/XIqw8aQnR7CmQxajzrSZB/CSo3oqBt8sPJ4qqEDMTmq/5vRvUu8=;
+	bh=s4mTTOdRQUnSoaLM9vcFkXXkbjiEqe9RXfgutrbSGuU=; b=IPDJ70MQFsI7wAelpXYrMoSI0I
+	rT8h2XVPy7GMNN60RUAAYV1zqSpQf3+6wpGnVCHFdGRfSizD9Ozn9HTIoMEtjWxrfJn3MhPXz8Nzt
+	xvaRT6JLbrlCLaaeesBYITZhOjaqhEF3LOUg8eKkSIiJ0u4izD5SfQYg+Lt98YGrJkJw=;
 Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
 	(envelope-from <andrew@lunn.ch>)
-	id 1xgjmf-006uzJ-V0; Thu, 24 Dec 2026 15:27:09 +0100
-Date: Thu, 24 Dec 2026 15:27:09 +0100
+	id 1xgk0U-006v99-Gx; Thu, 24 Dec 2026 15:41:26 +0100
+Date: Thu, 24 Dec 2026 15:41:26 +0100
 From: Andrew Lunn <andrew@lunn.ch>
-To: John Morkel <john@morkel.me>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	John Crispin <john@phrozen.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
-Subject: Re: [PATCH net-next v27 13/15] dt-bindings: net: pcs: Document
- support for Airoha Ethernet PCS
-Message-ID: <60bc3a0e-715e-4d63-bbb3-1e7cc2c537db@lunn.ch>
-References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
- <20261222-phylink-generic-pcs-v27-13-b8ad23a7bcc1@gmail.com>
- <20261224123049.34460-1-john@morkel.me>
- <010101a2a8092d0e-ca6b6bf7-5ef2-4631-ae37-4140a04f1321-000000@us-west-2.amazonses.com>
+To: Michal Gorlas <michal.gorlas@9elements.com>
+Cc: netdev-bot+sashiko@kernel.org, verdun@hpe.com, nick.hawkins@hpe.com,
+	p.zabel@pengutronix.de, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	hkallweit1@gmail.com, ratbert@faraday-tech.com,
+	marcello.bauer@9elements.com, linux@armlinux.org.uk,
+	tan.siewert@9elements.com, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	georg.hackel@9elements.com
+Subject: Re: [PATCH net-next v4 4/6] dt-bindings: net: add HPE GXP UMAC
+ Ethernet controller
+Message-ID: <4b3adb9c-97de-41b9-88b5-d069f19d2afe@lunn.ch>
+References: <20261217-umac-v4-4-5b09ed224277@9elements.com>
+ <179787964602.3147.1865819792049186051@kernel.org>
+ <DNQS97RVBW38.2T8Y0GJN7PB7Q@9elements.com>
+ <e10fb559-4ef5-43d2-a1c4-c69caa7fe58e@lunn.ch>
+ <DNRDFFK56LWU.3USPL92JU0SUK@9elements.com>
+ <d47172c8-6f0d-4c63-9c08-65e42ec20eae@lunn.ch>
+ <DNSFADI4LFRO.2EAN29JTKISY4@9elements.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,32 +77,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <010101a2a8092d0e-ca6b6bf7-5ef2-4631-ae37-4140a04f1321-000000@us-west-2.amazonses.com>
+In-Reply-To: <DNSFADI4LFRO.2EAN29JTKISY4@9elements.com>
 
-On Thu, Dec 24, 2026 at 12:31:43PM +0000, John Morkel wrote:
-> Hi Christian
+On Wed, Dec 23, 2026 at 10:16:42PM +0100, Michal Gorlas wrote:
+> On Tue Dec 22, 2026 at 10:46 PM CET, Andrew Lunn wrote:
+> >> The MDIO as independent dev was how HPE's fork modelled these. Tho, the
+> >> reset line that is used for the umac also covers MDIO buses, thus I modelled
+> >> them as child nodes of UMAC.
+> >
+> > So it is not clear one way or the another. But a shared reset line is
+> > always a bad idea, and often forces you to make two otherwise
+> > independent blocks of hardware one logical device.
+> >
+> > [You should go talk to the hardware design crew and get it fixed for
+> > the next generation of the hardware.]
 > 
-> Thanks for your work on this. I'm working on an out-of-tree GPON
-> driver for the AN7581 in my Quantum Fiber Q1000K. It uses the same
-> SerDes as your pcs-pon instance.
-> 
-> > +additionalProperties: false
-> 
-> 1) Could airoha,an7581-pcs-pon leave out the "mac" reset?
-> 
-> 14/15 requests "mac" and "phy" as optional exclusive resets, but
-> the binding doesn't allow them. This also came up during review
-> of v22 [1].
-> 
-> OpenWrt's an7581.dtsi sets "mac" to EN7581_XPON_MAC_RST for pcs-pon.
+> I wish I had influence on how vendors design their hw :D After all, me 
+> and my peers are just doing OpenBMC enablements on whatever vendors 
+> provide. 
 
-You don't need to worry too much about what OpenWRTs .dtsi file
-has. Before such a file gets merged to mainline, it will need to pass
-mainline quality standards, which might result in changes. So we don't
-worry about forward/backward compatibility with out of tree DT files.
+Well, you can point your support person at this thread. Some vendors
+like feedback, some don't.
 
-Also, in theory, out of tree drivers do exist, but for mainline we
-don't care about them, or take any account of them. Only once merged
-into mainline does backward/forward compatibility kick in.
-
-     Andrew
+	Andrew
