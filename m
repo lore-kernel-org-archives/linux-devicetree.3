@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.180.250.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798124851;
-	b=p8LaQ4nRombqbt9YtlvJinYI3OHeBJS2juCEzU2YNTSiEdNDsMJMx+v06E34EKJlPAZv
-	 zHqbg/GqLQi04krcDmhitQPu2XycJntv6+o3PeGxyw+9GHbJrr4jTA6jJzy9D8ppp8LPT
-	 LKo7TSRe2fiUxI59fbdzDfP6CEw4Sc3U3VL1wHDISXPzxrPu7K20sIiAIPMbI0Uwcq9IT
-	 BL2GgxFNbe1TYKnC2wgukBQMCLCHDfTkWsODNWzq4UkRu8KesewFkYisRVuIvMbozgIoL
-	 JnUnYUqszk/6tT4M5V1IKC4cMRD8jiUWGnXHJPHscuHO4SwVTThrtSXbpIaQD2fmWZg==
+	b=qamTDJFT+r75mN8Z5qOFqjHtWdE/56RQmXzG78L+M3GwoOYwohIf45cAWABVNieQow9u
+	 aOhpTMHbfg9mnYmsE6YqSwHYrMgu/uRkAT8koLFICHfUUp3RRbfAsqThc5Yf5bNlkFqLU
+	 UEPymfttavQIY9/fMmnuwb6gQw+8zcYoiJlorvVSOiiWhS5WMmZo91sI58tN8X45Ohhmp
+	 d0TqujqIg0EA1H9ATPLxZ8MQSSd3cUQoImbD5SWzDPm0m8MolQuKmjaxc6m8PBBp+oq3b
+	 gRlGa59kl+2cckF2JjAK5csJXzj3nKiK5xHPhUTwCJ82m2FcWJdJwB3xpnswRo0CXrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798124851;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
-	bh=j3H0qXofGbhx7LiFAlyyX6LV+mR+tsgW3i5ASw/0Kd8=;
-	b=OSAcI/rEFegHw1Cgol65UMJP7zldmgXxLSSP526RCTWaFSGuhs2I9R6xXhYQqEjNRdC1
-	 GFRgtk5rdDXxbD+xLY6hJhgMU+qqBMX4BtqluhLGe4JkZPwaQkxMF2oB91GjAAyzD8Zvj
-	 t8yKA375poaM1ElIfTtdg7yfUhzkRsae0FiYJXRYPdREiT1XUwZcdp+WpDYqN4AwRi2Jp
-	 pA5AA8XMZwEnYc9OZX7qeYDp1yC4erdzB1ff3nk4K+VJdoVgLJSoRzhLjs6mhiS9Ti4xE
-	 unuyrDeaZeDz7sXHmpXvWbdYQKL/juL0wyhqIjz108PEHp9iVozRs/roGBNxhK0rbGw==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
+	 X-Source-Args:X-Source-Dir;
+	bh=uRc8DywraIwTdakKDoy+JPUFCtwJHdsEwahpcdhMbJM=;
+	b=ou/ut3jY7WARXKel2BUc5p+dt8Q2AIwNX+jNNYxOYMUv5EdSq9hfdgw5NzJHSCfYfe6M
+	 KBnHtu7q29dYySUHMkKYxeva4Irlnv1JhJtb7DZXsARUmQjNtyRatgVnxcapaw//ZZd9R
+	 LHIiIe/Scqpf0HZ6hZGcjzWjhXgAUT1BKO+rJrKw2eNEpjIsNBtvWvWf1tdXrIxMhOP1P
+	 K0xWG8Cf8b93lxo9R5qXw3QggVFUrpMr6NZmLQM9PXA8zZtSYLLN/Da//NYOLGNuQBgMp
+	 omnDHJrvPDHNeekiQQKr7zkBRLoqq8nwlX15rAfiK2a8NITnMlXgxQ9Ihka8M5lLOzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nyl.ro;
 	spf=pass smtp.mailfrom=nyl.ro;
-	dkim=pass header.d=nyl.ro header.i=@nyl.ro header.a=rsa-sha256 header.s=default header.b=ejFWDKxO;
+	dkim=pass header.d=nyl.ro header.i=@nyl.ro header.a=rsa-sha256 header.s=default header.b=hFmh+NEH;
 	arc=none smtp.remote-ip=81.180.250.69
 Received: from nyl.ro (nyl.ro [81.180.250.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E263606A31F;
-	Thu, 24 Dec 2026 15:07:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E263606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40514606A31A;
+	Thu, 24 Dec 2026 15:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40514606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nyl.ro
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nyl.ro
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nyl.ro header.i=@nyl.ro header.a=rsa-sha256 header.s=default header.b=ejFWDKxO
+	dkim=pass (2048-bit key) header.d=nyl.ro header.i=@nyl.ro header.a=rsa-sha256 header.s=default header.b=hFmh+NEH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nyl.ro;
-	s=default; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=j3H0qXofGbhx7LiFAlyyX6LV+mR+tsgW3i5ASw/0Kd8=; b=ejFWDKxOT/+j2cfBwHg3YWoNNU
-	EfxtgZ7EkirTeshGUgNJ/IZM3yDDW+cuSnLNNg5WqRtnpsCaN9K8/PwbvVP+IqdeDX8hAM17HxYa+
-	6GYa3aX2m1D6rGZxobZNT/lwAKz5ovWeqli0sz+Ka/5/PDCvEzRxFujW8e0sgEBiqB/LcX3wL9+Ja
-	J+tp6i+fy0FboiIVLW71VkkhujGgrI2wIcWDWFeiZiqwrO/b0SLCa6rNsX9GRlJp0sulHe8hSfjev
-	M+Wyg4puswo1yvpkJPNm7bwRAlTggfiSO72FAWVOcKm3vsZjoyUcmwmFbjDap4CGpku/ewPa1ZgoP
-	80hMNaMw==;
+	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=uRc8DywraIwTdakKDoy+JPUFCtwJHdsEwahpcdhMbJM=; b=hFmh+NEHj/JYZay4oJ29hKlx9i
+	Z/6sc+4JxSAw23A8I6deKl3rahJ8TVZWKqQaKdzyytSG3uwVh8TRDyA6xgWVnbkC2ZdCUb466u6V8
+	BUDelVq26BanDfQudAv8LbDWlIy0YmhcrABEdEYVmpnwBuWyN5JJpTEzP0pJbdNKg7oByKFpSth5P
+	+vD/YyyA1SA5GD+fNdRJygMJDrtHlQZZp3cHT8TUq8N3x25INNFMJ00Bl9W1bElUZnVFbgE7Z7a/s
+	wxVNZgtPgbySQH1EhWO5uppxo/0kMC6DGyMI3jAcICXfDZvjvM+/AJpQPHeTmfCU/de+MYQRkH/WQ
+	Phi6Tiyg==;
 Received: from [82.76.49.101] (port=54990 helo=arch-legion)
 	by srv.nyl.ro with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <me@nyl.ro>)
-	id 1xgkPc-0000000C5PV-2r6K;
-	Thu, 24 Dec 2026 17:07:23 +0200
+	id 1xgkPa-0000000C5PV-3PiQ;
+	Thu, 24 Dec 2026 17:07:21 +0200
 From: Nitescu Ion Laurentiu <me@nyl.ro>
 To: Krzysztof Kozlowski <krzk@kernel.org>,
 	Peter Griffin <peter.griffin@linaro.org>,
@@ -68,12 +68,10 @@ Cc: Tomasz Figa <tomasz.figa@gmail.com>,
 	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Nitescu Ion Laurentiu <me@nyl.ro>
-Subject: [PATCH 2/6] dt-bindings: soc: samsung: exynos-pmu: add Exynos2400 compatible
-Date: Thu, 24 Dec 2026 17:06:47 +0200
-Message-ID: <22cb1dd7e97f06d15744f3c6dfdfa173d2cfd732.1798121855.git.me@nyl.ro>
+Subject: [PATCH 0/6] arm64: dts: exynos: add initial Exynos2400 and Galaxy S24 (e1s) support
+Date: Thu, 24 Dec 2026 17:06:45 +0200
+Message-ID: <cover.1798121855.git.me@nyl.ro>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1798121855.git.me@nyl.ro>
-References: <cover.1798121855.git.me@nyl.ro>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,26 +93,82 @@ X-Source:
 X-Source-Args: 
 X-Source-Dir: 
 
-Add the samsung,exynos2400-pmu compatible string alongside
-samsung,exynos7-pmu and syscon.
+This series adds minimal upstream support for the Samsung Exynos2400 SoC
+and the Samsung Galaxy S24 (SM-S921B, e1s).
 
-Signed-off-by: Nitescu Ion Laurentiu <me@nyl.ro>
----
- Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml | 1 +
- 1 file changed, 1 insertion(+)
+Patches 1-3 add the device tree binding compatibles for the SoC/board,
+PMU, pin controllers and wakeup interrupt controllers. Patch 4 adds the
+ten Exynos2400 pin controller bank definitions to pinctrl-samsung (with
+only eint_wkup_init registered on the wakeup-only ALIVE, CMGP and
+CHUBVTS controllers). Patches 5-6 add the minimal SoC and board device
+trees: CPUs, PSCI, GICv3, architectural timer (with clock-frequency as
+the stock Samsung bootloader does not configure CNTFRQ_EL0), PMU with
+syscon poweroff and reboot, ten pin controllers, memory layout, firmware
+reserved-memory regions (including el2_code at 0xc1400000), ramoops,
+simple-framebuffer, and gpio-keys (Volume Up and Hall sensor).
 
-diff --git a/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml b/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml
-index 5bd39876e3b3..30ab589042a6 100644
---- a/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml
-+++ b/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml
-@@ -33,6 +33,7 @@ properties:
-           - enum:
-               - axis,artpec9-pmu
-               - samsung,exynos2200-pmu
-+              - samsung,exynos2400-pmu
-               - samsung,exynos7870-pmu
-               - samsung,exynos7885-pmu
-               - samsung,exynos8890-pmu
+Clocks (CMU), USI/UART/I2C/SPI, ACPM/ESCA firmware, DVFS, thermal (TMU),
+UFS, USB, display, GPU, audio, Wi-Fi/BT, and modem support are
+intentionally deferred to follow-up series.
+
+Validation run against linux-next (next-20261208, 9506959bd8b3):
+- yamllint on the four modified YAML bindings: OK
+- dt-doc-validate on the four modified YAML bindings: OK
+- dt_binding_check on the four modified YAML bindings: OK
+- dt-check-style --mode strict on the three DTS files: OK
+- make W=1 CHECK_DTBS=y exynos/exynos2400-e1s.dtb: OK
+- dt-validate -m on exynos2400-e1s.dtb: OK
+- make W=1 pinctrl-exynos-arm64.o pinctrl-samsung.o: OK
+- checkpatch.pl --strict (with spdxcheck.py): 0 errors (patches 1-4
+  clean; patches 5-6 only report the standard MAINTAINERS reminder for
+  new DTS files)
+
+Hardware testing on Samsung Galaxy S24 (SM-S921B):
+- Booted this exact tree (chainloaded via U-Boot passing the unmodified
+  exynos2400-e1s.dtb built without -@ and without downstream S-Boot
+  overlay stubs) with cmdline:
+  maxcpus=1 id_aa64mmfr1.vh=0 rdinit=/nonexistent panic=5
+  ignore_loglevel loglevel=8 printk.time=1 arm64.nomte
+  clk_ignore_unused pd_ignore_unused nowatchdog console=tty0
+- The device cleanly reached init, panicked on the missing /nonexistent,
+  and rebooted via exynos-pmu / syscon-reboot every ~5-8 seconds as
+  timed by arm,armv8-timer.
+- Note: secondary CPUs currently require maxcpus=1 on unmodified
+  mainline because Samsung EL3 enters secondary CPUs at EL2 with
+  SCR_EL3.HXEn=0, causing SYS_HCRX_EL2 writes in el2_setup to trap.
+
+Tool assistance disclosure (per Documentation/process/generated-content.rst):
+- Antigravity (Google Gemini AI coding assistant) was used to help carve
+  out this minimal Series 1 from the downstream bring-up tree, align
+  bindings and DTS files with dt-schema and dt-check-style rules, draft
+  commit messages and this cover letter, and run build/validation checks.
+- All patches were reviewed and hardware-tested on a Samsung Galaxy S24
+  (SM-S921B/DS) by the submitter.
+
+Nitescu Ion Laurentiu (6):
+  dt-bindings: arm: samsung: add Exynos2400 and Galaxy S24 (e1s)
+  dt-bindings: soc: samsung: exynos-pmu: add Exynos2400 compatible
+  dt-bindings: pinctrl: samsung: add Exynos2400 compatible
+  pinctrl: samsung: add Exynos2400 pin controller support
+  arm64: dts: exynos: add initial support for Exynos2400 SoC
+  arm64: dts: exynos: add initial support for Samsung Galaxy S24 (e1s)
+
+ .../bindings/arm/samsung/samsung-boards.yaml  |   6 +
+ .../samsung,pinctrl-wakeup-interrupt.yaml     |   1 +
+ .../bindings/pinctrl/samsung,pinctrl.yaml     |   1 +
+ .../bindings/soc/samsung/exynos-pmu.yaml      |   1 +
+ arch/arm64/boot/dts/exynos/Makefile           |   1 +
+ arch/arm64/boot/dts/exynos/exynos2400-e1s.dts | 198 +++++
+ .../boot/dts/exynos/exynos2400-pinctrl.dtsi   | 735 ++++++++++++++++++
+ arch/arm64/boot/dts/exynos/exynos2400.dtsi    | 329 ++++++++
+ .../pinctrl/samsung/pinctrl-exynos-arm64.c    | 179 +++++
+ drivers/pinctrl/samsung/pinctrl-samsung.c     |   2 +
+ drivers/pinctrl/samsung/pinctrl-samsung.h     |   1 +
+ 11 files changed, 1454 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/exynos/exynos2400-e1s.dts
+ create mode 100644 arch/arm64/boot/dts/exynos/exynos2400-pinctrl.dtsi
+ create mode 100644 arch/arm64/boot/dts/exynos/exynos2400.dtsi
+
 -- 
 2.56.1
 
