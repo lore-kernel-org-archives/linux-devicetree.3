@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798106245;
-	b=DyXOTjakHMHk5IuPtibvaPzZJxF6VUcl4kFdBUPKWXUcA+Ufk8rb+5sO3mzmLH2amBXA
-	 LPvuqJ/yjs64n6MEAzWBale+1vm1Tjml0QBkOLJW4u/lgs+MdenkHoyn78vVkFopEZT/Q
-	 fccxhnOq1ch5UiVdXIaof16ga5ILXPb7z8sMrhkMaj6vFepDKbVhA7mQMmzMFC6TNXtJW
-	 0JCUVp+vZxhTTVA2XLz4w0BYTrC1P2K02oATp131sKFTAi9aElSje11eRvuASmud7k3ZW
-	 NwYP0DyH/mjjzw5T75W7aCnkHa0sX3AVr7AElL/4d1/YlvLWabh7MoR3n5K+rFpIntQ==
+	t=1798106369;
+	b=Qcbn/Pf81SL6074MXUXfiaHqN+/ZfsAhYs2vQ0wnio6jELrH6BIW94O7P6yY1RCgiMdd
+	 b2HgaZQXNotdFKzRQ6wq2XIyJGU7BdK1BQqp6uhFdxGDll57C0ch+X5L1mpavZtWr4lIJ
+	 cVl1YQ5GjZAHBL10y24l9ZMi20nbNp4zJW43eL417ucPIv5zoZgGzCbClSIkUx2oKyzkj
+	 GJuSIZnmKiVz/410517Gfvnc/HMU8GvdfUKX0tfuYjcoXgkWZOUy9YE/MC04J9k4A/EZW
+	 oIBvDuJk+5Fy3psCWPNCdGaIPE4CvlWx5gQ89iXOxV6A/1VjhJAkPUG1TgW7g98DEhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798106245;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=BkMy9Mts20o7Pc+7TX3g0XcoVxCoyOSrpsrPY7jJS0M=;
-	b=rdLFFNESt+rCCmf0HkZaPVFZyUXM2DTt9dc6vfeNjwpfYy25OR0YD1T6Np+gJ9laHT/u
-	 5bc/OtEJLCaL4sksbFiRMgN15uskT5+LaMGigcEwFk34/zJTUJpj0HIgAuKxBvq4ZC3RT
-	 XmYNUulNVpwtLyjSVMxMDQLL8x8Ewni6OR67CDm5QRzABrN9q2q2hbeSFs13RO2t/EZbg
-	 604N8MjPTDUtZFSYic3/CyjgP1SxE5biAsigEE9oas+3i1bvP1fyaXQMulJjuos1HB6uO
-	 IsQTsZ8HMs7FrHpEbx+iGPoIto2Mfkobn5G2OxbqLeZgnhVuDlqAWJxPuLAyTabPeoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798106369;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HKphgnnkFILVKRgk+Q9SmQMQlYU/3XrJmwbxLcJb2TA=;
+	b=cOg5fEhtXi3BIMjnepwEHc9PV+TUJfVyPu68AOitu6kqjQMZhRXY0YGTdYnfMOlZRt9t
+	 OAqOb8a3i5O0lgvUYy2LReb9hUOj3Kxsn1cSyuU63ofDYM2k6eOh1vBdT8cNCqK0oztL7
+	 D9kZFpEbC+UCXWvOy1wCRW4qc2+tAK+HvbRgTpl7RyU0hU8Tj481gtKCuDeu2qh1WhsV9
+	 4KC1N9TeIykU9KKGp01Q7mXbEWLHNQIrsq1fRLIWQCcu+A7SPLvJQMhFxP/E6CEv7E8Nk
+	 75BagGgN3qro1CT/hzZNIZ2QXExU5AMlk3BdGS39iSov/wGlUKXDm61rc3ptZkNxQTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S64fwASu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PedCskRi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D47C3606A31A;
-	Thu, 24 Dec 2026 09:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C67B9606A324;
+	Thu, 24 Dec 2026 09:59:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S64fwASu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3B621F000D9;
-	Thu, 24 Dec 2026 09:57:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PedCskRi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 313101F000DC;
+	Thu, 24 Dec 2026 09:59:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798106245;
-	bh=BkMy9Mts20o7Pc+7TX3g0XcoVxCoyOSrpsrPY7jJS0M=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=S64fwASuqcd0i85ZaMEHhP5pPXrfsgDGOi7WBu5EXC8rW+LFhPkkicKsjyq7x+u20
-	 0m7TO0nGrH4EaY+1szV6djrh5Dw9OQaTzMCOsJOW40cYWDi1cLGHo1G2CSl9SE5ykZ
-	 QgCadjbSqBhyHaBoNLWtsnXAupOECFeyBKkiOiRDP1dkG9+sz45fTJAlSUGXZyeNxG
-	 bYjg+ZZ5n3fuFHt8o1FcCCb/wyQ2wssimh+ZuK28oXMwj337ccb+VJnkHrJd6Nm6JV
-	 VrmZTOdiJirn6ZrtzDCPqfoZG/De+y7M/U/DeZhcC3TMBl2n4tvaYCjQFw4wvIjHnQ
-	 T12HYYb93B/pA==
-Message-ID: <9c0d19c2-dec7-44d1-abb9-943215d1d4b5@kernel.org>
-Date: Thu, 24 Dec 2026 10:57:09 +0100
+	s=k20260515; t=1798106369;
+	bh=HKphgnnkFILVKRgk+Q9SmQMQlYU/3XrJmwbxLcJb2TA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PedCskRik2uhERN01YmVzFE71hGD4zaV9TNNrGSvveTUirpwtGQ0usan8fJwV1k9y
+	 YSg5DxypTD0yhIciPenZ9kkJl5RvYktXei9O7xtnLCK76ab1RkFgD44a/vdnW08GJF
+	 8s12uaKAjQS5sXdQDTnxX4aTaEB1M0+AxKCMd1p3WCXt4HTWdW/3vjKxJMA1VCAFy5
+	 G1sCIukIbqg8JSKZM4BVtCMW6+UFeqjw29svWxp10ihTyuCmhb8JUqcztwLgT6QZfi
+	 omigjXtl8Hkb/ZaP/SqWm29rd3kqMtZaomZT9xR2KiWBrBnGUPNbgVgBwrt+SxmC0L
+	 Ptzdp/cIrTnsQ==
+Date: Thu, 24 Dec 2026 10:59:25 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	Jakub Kicinski <kuba@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Christian Marangi <ansuelsmth@gmail.com>, devicetree@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Robert Marko <robert.marko@sartura.hr>, Paolo Abeni <pabeni@redhat.com>, linux-kernel@vger.kernel.org, 
+	Eric Dumazet <edumazet@kernel.org>, "David S . Miller" <davem@davemloft.net>
+Subject: Re: [PATCH net] dt-bindings: net: qcom,qca807x: fix the
+ tx-drive-strength type
+Message-ID: <20261224-camel-of-scientific-popularity-9ccf55@quoll>
+References: <20261222190355.3200152-1-julius@bairaktaris.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,103 +61,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 03/25] dt-bindings: display: msm: Add Qualcomm DCP
-To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov
- <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Jean-Philippe Brucker <jpb@kernel.org>,
- Sumit Semwal <sumits@kernel.org>, =?UTF-8?Q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Saravana Kannan <saravanak@kernel.org>,
- Marek Szyprowski <m.szyprowski@samsung.com>, virtualization@lists.linux.dev,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev
-References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
- <20261224-jshekhar-dcp-v4-v4-3-cc623f1deaa0@oss.qualcomm.com>
- <20261224-tidy-meteoric-perch-7bfecd@quoll>
- <81899516-cf68-4afb-a813-1521a767ba8e@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <81899516-cf68-4afb-a813-1521a767ba8e@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261222190355.3200152-1-julius@bairaktaris.de>
 
-On 24/12/2026 10:55, Jayant Shekhar wrote:
-> 
-> I may not have explained the purpose of this node clearly.
-> 
-> |qcom,dcp-power| is intentionally registered as a generic PM domain 
-> provider. The driver initializes a |generic_pm_domain| and registers it 
-> using |of_genpd_add_provider_simple()|. Its |power_on| callback sends an 
-> IPCC notification and waits for firmware acknowledgement.
-> 
-> The VirtIO-MMIO child references this power domain to ensure the 
-> notification is completed before accessing its registers. Since 
-> |#power-domain-cells = <0>| defines the provider's zero-cell specifier, 
-> I believe it should remain in both the binding and DT.
-> 
-> I'll update the binding description to make this clearer.
 
-Child needing something from the parent is standard child-parent
-relationship, not a power domain.
+On Tue, 22 Dec 2026 20:03:55 +0100, Julius Bairaktaris wrote:
+> dt-schema defines every property with the -milliwatt suffix as a
+> uint32-array. The uint32 reference in this binding contradicts that, and
+> dtbs_check rejects every PHY package that sets the property, for example
+> on the 8devices Jalapeno and the other IPQ4019 boards:
+> 
+>   ethernet-phy-package@0 (qcom,qca8075-package):
+>   qcom,tx-drive-strength-milliwatt: 300 is not of type 'array'
+> 
+> Drop the reference, the type comes from the suffix.
+> 
+> Fixes: dd87eaa13787 ("dt-bindings: net: Document Qcom QCA807x PHY package")
+> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+> ---
+> dtbs_check on qcom-ipq4018-jalapeno.dtb and qcom-ipq4019-ap.dk04.1-c1.dtb
+> reports the property once each without this patch and not at all with it.
+> 
+> I used Claude (Anthropic) to help write these patches.
+> 
+>  Documentation/devicetree/bindings/net/qcom,qca807x.yaml | 1 -
+>  1 file changed, 1 deletion(-)
+> [...]
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
+
