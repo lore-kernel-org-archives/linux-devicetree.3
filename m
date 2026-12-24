@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798102061;
-	b=EOeW7MhNWh6oc7uK/Hy+QRQSqIEQw6Sd01TGX7JYVJfufStdU7QVj83DRFRQ9gfm6gNz
-	 LWjr5nTtg62Hdo/zx2TH6uFjnQpCwt8RyYXfczGuGMEodYKqkNON7LyVqpPI/N/8/24ml
-	 pfauQbJTUqjrtZ72mR3IZ6h+jpWXciWJ2hi+w9VM7yPgWS+FZ/1d2ZdJgfNG1OTp1qvyE
-	 9gFy7D+GhmxpuSUr17HBqXRWHLf3K8uNQxSuIwKQdlHBSD4KWwpyswYoAmH+rMbi6gWHc
-	 KM5R0IeEgsvpEVGqXm6AfUZxBxQ+QipeSXhaGYIbB0wwZVMbazcz/t3lh7uGGT0BA+A==
+	t=1798102062;
+	b=5fYFAQJ9dA4zF/C7o6VWEwP87Qi3f7jKq2mAhHjUt0lOiJUI8jvAtg2pKcr2hh56i7bP
+	 OS1M3NEFarN14Rp/7wEGAHyR7q0zdFqleVHLKJz1OR7IHpUF0JvqE27pwpDErMyQYNtbx
+	 uFRpqBBFyZtLI7cDmxhcmgbB9AkdTB5AVxSD1qsaGWxfVvERASmZkZmq1reT795ILDcrC
+	 rBlsnWwzHlJkPK5bp3tmvK9QU+tz2knilvDW8TSMDgb5VyV5SvLFg5llRmUkQ6birnMJp
+	 Qv+EfiWZDpn4ywUeeFRsMHVQEZlrvCk7NxAPH0I9HU1FvNglJTCYt/e4/TlBViBiHfw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102061;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=WC0hm28BQ36GTO4zJxg7puAelcOfABXgTj7FehHmtAU=;
-	b=zz/KkL/x1vcVjXH889zxQ6YBLv45iWHz9TrzN1i4cpz6hlN+GG7kn4OkiHl2zzZ1YeEL
-	 qEtq+TxEiXq1xwqwdnNsSU10ANyt9ktMal5syEoBPV+AWkCD2YuiUlBaBNVlPvyOQhYcW
-	 uUiMKECvqX+Rx6x1C8rnB3p2CLg+W5cO0gMk3NnYhcSU6hFlE0VBPS94Qye4ohNb7rIKA
-	 4hK2aa1ppmCFqdNB8b61AMf7uxpKsCxd3i4fSloZu7b43UhmSb82+QRCStpo3u94KliMU
-	 yzuYh7F0XJsQSk2c9nbzz9QbucIVw9NaHFMZ5sAh8iOBvcHhHLleqRoxY+G5bwtP98g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102062;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=x0gdLC6YK8UHN2eUXKpp27hqpNH75MdBGqc7hsWB4PM=;
+	b=A0Ma9rYHLN/BWWShoTzvZlLPFhcNLskHyaD3dVEJqtLqSm1mwuAU5qN5iuGn4LofkDjD
+	 wr5nZIs928QprNKbOKHtpVb5QPawS92nU8PWg9FunTH7TgKGeaIdGivn8KkyWgRmJLOTa
+	 m1jYY4n/d+EnhNqzIBw1C0jmO3E2NQOpnXtisJi6kD1DxbbuQKuQCNhZuaFDqFdv/9OIA
+	 1fZpQgVgCbspfYOikIoAklyveew6qFTxb+ZHA9oS6LqXE8FaEhbU0JLsoafKlxu3sUe97
+	 mOdy7VXAfKpax5q4j4gE7AekPaKbNZ8usgzqT/WqJ3BivZVeA8TjRRrPCPCVsF+K7bA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZkueAE2x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aTp8rTHt;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA36C606A31F
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 08:47:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A34F606A327
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 08:47:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZkueAE2x
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aTp8rTHt
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798102061;
-	b=K5cBFuWTBVZlKjVZdtTUOERvNBSmEd9b58lsAhQo3xVVyvkEDghALOVliUPrZuVov4fI
-	 O2Vajyd+fK4UTWGGthY402CRZfc/oGxxN1AIoM0PVcMqn2Jb38evBrh/KMUXF3l6X6Vp1
-	 1JFZ5aQpo/IkZwadslZIOPek6eh66RFAMifOLywaGuKFLXX8mSAbcUcjM2RCueMkA2E5v
-	 gSoiTJntRgpVaVJB02pF9ByflHtz1nUHgq48HQ11mfTskyZLQuU9IvmOx+sXCum0Mr6K4
-	 RZ8Atikz76kV5WxAjdD8Atq1w5br+39GxiAiDHuLy+vdPpAhHLUGvu0olTTz4fmYcGA==
+	b=ZNaY21Ub+iFlHTVxx4ng5hgiror/dLlWtqqctSGEIhccOoKOaOYV9q1MSTA0bF1kCEct
+	 4Rpg8WsdS5rbLRQMfKt1VgqdYKYKIK/pzPG7vB4Bk0qFnFykbAH9xM/tLgA+x3yPW9Pku
+	 KAllBMd5BL97soh2REDk9sJC7a8TYK6DLV55vSUyuHgHfxpQUmyeP/QFKPeh+kqHzo3DB
+	 tKVke+0YsMSskhAkki4GWBRGEVEnJ01GFMdsUUm3kRMYv92sBbbCvC/UabR67PhqUFJGp
+	 Cc1E7ow0mty7BOBL8sEy6g8psWidaq4/sJfWItl+9FFHjuXOUJWlkfqhCQom0Gc3qhg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798102061;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=WC0hm28BQ36GTO4zJxg7puAelcOfABXgTj7FehHmtAU=;
-	b=Di2OC8lG6sWacs/qhnlWD+GjkoIjmxnZmNVZKd7HWFcTTUeMjT6pCh2vsxprmDh3unAt
-	 olHsEiIPWm9xIpSkQq0N7zxyVZ5anMc/6hXt5EBkEE7XvboXPP2QKdt4J7jmB7LMdD8CB
-	 6munsUyiIxpKZzruvQIymwStBiB8ifEv9UsxcDge3ANmSuYL2QUh6BuyAWuDSQurmNokl
-	 0ASRoyLguTmX7VMiTgyLyWkb2SMcVqwrMjepQYAq8sq++cVmEkbYd1I5tJhJpEMPPKJ/7
-	 cbcPNMxhrqQd0WRb2IMPUVA9LUHV3u4DZHPehuwL1rnRZj7Xkwy20TGKGAdXq72rRpw==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=x0gdLC6YK8UHN2eUXKpp27hqpNH75MdBGqc7hsWB4PM=;
+	b=CA6D3lCuWG9+3E1JsDdTDlM0eOOdpFiIORXB/L5HJi2+2GGwRIel1ugjWfcFWs700QQl
+	 IGHKopqPUZ6zTVWaNgrf2PUTGL3qBCZEjpb9IgApH/ZmtYO8Vu90O70v6m/2AadDj89Ng
+	 4X5vKtw/JbRhuWHT4EdtMPc0tHG6695GKQol7sR8mMVaRFqR1QLQ8auJIVqM9Pf8XIxiv
+	 S3/nm+2+uzGrMeE6uwqUp2eyF9sIre8+HtB+e5zvnDoIGnoURBzBQA9nOkD79A2YF+K7Q
+	 GSevJGANwx4GmFb6Kss2G9OlrrKnXmLgNKwCdbX8STr0QBb/PkN5BrMUnRDoiSbosAA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CA9991F000D9;
-	Thu, 24 Dec 2026 08:47:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 346C51F000DC;
+	Thu, 24 Dec 2026 08:47:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798102061;
-	bh=WC0hm28BQ36GTO4zJxg7puAelcOfABXgTj7FehHmtAU=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=ZkueAE2xvRF1exDLHLcqg4qxjTnW6wZIdhlGILGiO7qHn3x+/wU6C9NeAQcHxklxW
-	 b5g9IRyuP4IsUdNvZWLt2ADd4Sv1A0iyOhynPLQzyt/Pv2cMo1wa/9DacHfvFKmwvF
-	 yqJ8h+fqnSPx4pKdmqRS2XawErbZSI0XUMHKwz1prwYYK9lLgyS12vbS2OeSb3b/6c
-	 uIq9Bqu8XEv5/3FWNKAatRxU1aM7MVIDWNRzTcu4ek5sWFRaU/JzL/D4mnw0EaIWTJ
-	 m9MtMnwZz8fhKQ3d41Q5HLHW/S7miALC7OEg74OdoH8z+i8AJ5HvuERfLm5UL3Jz+v
-	 wbgc9Zlnhc12A==
+	bh=x0gdLC6YK8UHN2eUXKpp27hqpNH75MdBGqc7hsWB4PM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=aTp8rTHtBPKA0pSgE5xz7YgecYzF3d9D2PQlNUwg9pj9TeYIDyzcU+83bmoPvwM62
+	 wcLLfTDYL0q//ZrMIWJECN4jMG/k1wQBypHLsbckD6PDkCJcIWR8vsIAQc+uYJkkhs
+	 EoZ//D6L3mN6PJu8zZf9UAs4xBFKo3IFVOuFBnoCgliTpsN6XHBhGd3jXLEe2xqm5q
+	 aIOmjnHhNvoecVV2uGvAyf4One2H51vG0lMCqq6QClRt60yoxUwZCq6LWa3r5Iog5D
+	 8KMEZijIkyjoBJll+NP7sG24g8Rca8jJcS3+GyfQ0rMvgX7SMSEB7azpylx6or0k8C
+	 2OQ/pmlPoNltQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2645B5743D;
+	by lkml.kernel.org (Postfix) with ESMTP id B128557441;
 	Thu, 24 Dec 2026 08:47:40 +0000 (UTC)
 From: Aaron Kling via B4 Relay <devnull+webgeek1234.gmail.com@kernel.org>
-Subject: [PATCH 0/5] drm/panel: himax-hx83112a: Add Retroid Pocket Duo Lite
- Top Panel
-Date: Thu, 24 Dec 2026 02:47:17 -0600
-Message-Id: <20261224-duolite-top-panel-v1-0-a06d7cbf8022@gmail.com>
+Date: Thu, 24 Dec 2026 02:47:19 -0600
+Subject: [PATCH 2/5] drm/panel: himax-hx83112a: Add panel orientation
+ support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqEIBAG4KsM/3MDKRjlVZZ9EJ2tgVDRioXo7
- gv7HeC70aWpdHi60eTSriXDkxkIcQt5FdYET7CjnYw1C6ez7HoIH6VyDVl2Dm6KMbjRpdlgINQ
- mH/3+z9f7eX7URPlRYwAAAA==
-X-Change-ID: 20261219-duolite-top-panel-a56cca505d81
+Message-Id: <20261224-duolite-top-panel-v1-2-a06d7cbf8022@gmail.com>
+References: <20261224-duolite-top-panel-v1-0-a06d7cbf8022@gmail.com>
+In-Reply-To: <20261224-duolite-top-panel-v1-0-a06d7cbf8022@gmail.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Jessica Zhang <jesszhan0024@gmail.com>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -100,46 +97,83 @@ To: Neil Armstrong <neil.armstrong@linaro.org>,
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
  Aaron Kling <webgeek1234@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798102059; l=1246;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798102059; l=2023;
  i=webgeek1234@gmail.com; s=20250217; h=from:subject:message-id;
- bh=pXR1GzjbIUcNgMBTSY2GozZ8i8TRFRaZeJPC3cCNmlk=;
- b=YJRyHzGqDsbj/BOsOyHbMnbyGngeo8Pt26WRgVroVpG7A5UZopGpmfzHOKg4emV53ATM5Hpxb
- O32/YXXv0BVA3Nf8chTx7qfyem8EUsTGejFJXFcK1kSG3G4PtHebPb4
+ bh=PGm7DiDZNI+R+lYpy2lKPtwrC1gIJcqeWJNp8F9zK9I=;
+ b=0LNfalcp3PHbvKw8zCgNUoUsAiaIhZmUrvsSYOWUW7xmRse84GEmw9E2r1qBUxJ13OwT8aC7m
+ fV8+6J9iPFFDPHI2Vn1b3wuytRSSDsQeSlxKWflluwFKhM5Ag5ukHvG
 X-Developer-Key: i=webgeek1234@gmail.com; a=ed25519;
  pk=TQwd6q26txw7bkK7B8qtI/kcAohZc7bHHGSD7domdrU=
 X-Endpoint-Received: by B4 Relay for webgeek1234@gmail.com/20250217 with
  auth_id=342
 X-Original-From: Aaron Kling <webgeek1234@gmail.com>
 Reply-To: webgeek1234@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This series adds support for the panel used in the top of the Retroid
-Pocket Duo Lite and Duo Lite Plus. The biggest change here is that this
-device requires the panel regulators to be powered up in sequence
-instead of all at once. So this adds support for per panel power
-sequencing.
+From: Aaron Kling <webgeek1234@gmail.com>
 
-The patch adding the init sequence for the new panel has three unknown
-vendor commands: 0xb6, 0xc9, and 0xcf. I do not have access to the data
-sheet to see what these are, thus I have not added them to the define
-list.
+Fetch orientation from the device tree if provided.
 
+Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
 ---
-Aaron Kling (5):
-      dt-bindings: display: himax,hx83112a: Add Retroid Pocket Duo Lite top panel
-      drm/panel: himax-hx83112a: Add panel orientation support
-      drm/panel: himax-hx83112a: Modularize panel config
-      drm/panel: himax-hx83112a: Support power sequencing
-      drm/panel: himax-hx83112a: Add Retroid Pocket Duo Lite Top Panel
+ drivers/gpu/drm/panel/panel-himax-hx83112a.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
- .../bindings/display/panel/himax,hx83112a.yaml     |  11 +-
- drivers/gpu/drm/panel/panel-himax-hx83112a.c       | 275 +++++++++++++++++++--
- 2 files changed, 266 insertions(+), 20 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261219-duolite-top-panel-a56cca505d81
+diff --git a/drivers/gpu/drm/panel/panel-himax-hx83112a.c b/drivers/gpu/drm/panel/panel-himax-hx83112a.c
+index 36ebfad7a3e9d..bcc318b5e79f3 100644
+--- a/drivers/gpu/drm/panel/panel-himax-hx83112a.c
++++ b/drivers/gpu/drm/panel/panel-himax-hx83112a.c
+@@ -12,6 +12,7 @@
+ 
+ #include <drm/drm_mipi_dsi.h>
+ #include <drm/drm_modes.h>
++#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ #include <drm/drm_probe_helper.h>
+ 
+@@ -39,6 +40,7 @@ struct hx83112a_panel {
+ 	struct mipi_dsi_device *dsi;
+ 	struct regulator_bulk_data supplies[3];
+ 	struct gpio_desc *reset_gpio;
++	enum drm_panel_orientation orientation;
+ };
+ 
+ static inline struct hx83112a_panel *to_hx83112a_panel(struct drm_panel *panel)
+@@ -256,11 +258,19 @@ static int hx83112a_get_modes(struct drm_panel *panel,
+ 	return drm_connector_helper_get_modes_fixed(connector, &hx83112a_mode);
+ }
+ 
++static enum drm_panel_orientation hx83112a_get_orientation(struct drm_panel *panel)
++{
++	struct hx83112a_panel *ctx = to_hx83112a_panel(panel);
++
++	return ctx->orientation;
++}
++
+ static const struct drm_panel_funcs hx83112a_panel_funcs = {
+ 	.prepare = hx83112a_prepare,
+ 	.unprepare = hx83112a_unprepare,
+ 	.disable = hx83112a_disable,
+ 	.get_modes = hx83112a_get_modes,
++	.get_orientation = hx83112a_get_orientation,
+ };
+ 
+ static int hx83112a_probe(struct mipi_dsi_device *dsi)
+@@ -299,6 +309,12 @@ static int hx83112a_probe(struct mipi_dsi_device *dsi)
+ 
+ 	ctx->panel.prepare_prev_first = true;
+ 
++	ret = drm_of_get_panel_orientation(dev->of_node, &ctx->orientation);
++	if (ret < 0) {
++		dev_err(dev, "Failed to get orientation %d\n", ret);
++		return ret;
++	}
++
+ 	ret = drm_panel_of_backlight(&ctx->panel);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to get backlight\n");
 
-Best regards,
 -- 
-Aaron Kling <webgeek1234@gmail.com>
+2.56.1
 
 
