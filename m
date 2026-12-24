@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798118200;
-	b=WQKaWmSV3/UpjyI+BGdzVKEXS8qnkfj18TeJXHMZbZaCEUpRJtnF60uFwDWBlz3k1ulj
-	 6jwpbyg3huFs40sMqjMqzkekggPDi/u54qjtpVXkN9L2nvX8+nEVXzdWHDZXvRuV0kG3m
-	 7dPajkA2uqvr+X/3RbpeC9nnsGyro/F2puAsLlsJki30l0IqVRZsbXiFC7BUAhO6ZIakp
-	 xxbVdZLAoE0o/6QkoxZw6JnkVQ7Xwv+1mjMEIUiPM8rkMXQ38srAIyZvyoHIXZB1Uv3hr
-	 U9/vFH2QqfVPo7VUzjswh0kSkewMoCtWhka1Tn49P4hhYOyyb+b5o07BImtubLw4qBA==
+	t=1798118206;
+	b=iF76YhBM2AYPTupLhyrm9vE7mI871jiOjGfh7OZ2rOBiSiaAajY2qhipSN2o+DI6NPWe
+	 IJU1RtNWQ95qcVNxQOeiUgrsuP4qcxN7BdNSnO5jU2MIxCo3ia1N80vfvY9ABVWkSDacj
+	 JLuLAFZNGX3BadFD5Zyroclz2nzXLQNZKwTGHtNiujlPAMyQRLxefSG4vS5qBCnVWLg/k
+	 YrXofkEOz5777VuPgpmuSeMOIQtdQ79uMZawI13Ffn/KJc0o7QHh7eodj09lHrpTCHBL3
+	 6NX2y5laaIR74YwKciXGTMt3EQlgMF67YOO96qcxF046CNipgBuIsqKR+2NGMKia+eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118206;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=w29En+Dnt6WGt6aV3Ra9acWNClgi7ER3tvXkHDdjd70=;
-	b=H7DfHsy1u9CmZlZ/bSO7b4nRg3xoxGSEXFR5lFCdLYWT6CnZYYqV5ktyPmBn9lgg7NjM
-	 osFW6IQ+KPFWHfNJRCDLrTM4mWgEta2T+My8PV22KZNR4HhF37EDLI043BW4YxXw3zz6u
-	 oao0G3iaKy5g/Flxmp7xegRyb+R7+xmDdslHfDI0cojiZcY5WiSgntqPBMD7YG7/VibHo
-	 WoDTnIuJB6OcTkWS5o6+NqIiu27qfJC4bwdB+WtxhwwYxEf1J4QiGxouaonhgHgug+IC4
-	 iQydwhnDiGyepgueAHt82dCFVBkz9B4f/XC6Yc2EQxNByfZq+EH4V9Hrh5LpZ1yURiA==
+	bh=Ju51NSURs/DM5j6ba/63Y03lKaDGgIiKCgvpGWAibcI=;
+	b=ZuF71c2h56yOl2ySzuXhdAIp2UEdOOqJaRIooptEgo3gMpzJXZDRjpeD1NfKBw1hKffe
+	 QBxSEDc5iBlZHqPxtA/79IrsIgj1/XCuSZeVkpuUU+u0zFlRzkfamvyL7CeXGya9TFY4h
+	 lk3xQc8AmXQMwbhpcjzbUNFL3DCPhOl9qOkoqTnKCvp5j4rrIEzvEzYTwtdlm8tW2WZNP
+	 bP6C0o1CtNk+8A3V4xM27sqBOgxCynOoh4fedV7u3FMzDgcCZ9fJZJZZp2FzxTl1MDDru
+	 ZY17IAGIa24o9ksZCcWqr1D3rr7yba+tJpOot9u4JvJ6SOggFFvVLa8lTdDGHJdmNsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cyiZNsbd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1nRzY7x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD00606A31A
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 13:16:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A5F606A31A
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 13:16:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cyiZNsbd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0534B1F000D9;
-	Thu, 24 Dec 2026 13:16:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1nRzY7x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACAA71F000D9;
+	Thu, 24 Dec 2026 13:16:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798118200;
-	bh=w29En+Dnt6WGt6aV3Ra9acWNClgi7ER3tvXkHDdjd70=;
+	s=k20260515; t=1798118206;
+	bh=Ju51NSURs/DM5j6ba/63Y03lKaDGgIiKCgvpGWAibcI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cyiZNsbdK0p6Am3PmEukRzndjTiPjwP7h6xPMRfTSD+fcOrNbuVc72fbIqNWZ2A7t
-	 TK3pnnIL9PK9UBOK2Omwb85GkY9CTSQCQjXbqdlwZBJWgdVOaCs2sOIOTiAycRzBRS
-	 h/FRN7TgZe/lQzAfl5gU1+bDPuEF7rPgm6GcG6yc0N+KpTqlU/PxgHjyRDRV4SIzkC
-	 xAJjYmV/fMR8Yz+XBAf+uAu6ey5uMiIIEaYreYRKD/lShf1YVVrs53oyV1qioOVZrE
-	 YQpDsUFDLJW8GfLPQqfFxUsLnomrsi58CEJVeghpEG9Ds9B4gpPk5W4kwnz+xtUTI6
-	 +x/4cq9o8zyzA==
-Message-ID: <sashiko-outbox-287358@kernel.org>
+	b=R1nRzY7xvlD/Js5gTN1UAsd5o8EQ0FTTY79rzn833cwJvGHvFKw6tCOJ7NvxnGhBu
+	 pf7SkYaVdQq+EL6vXw9+97SYvfmD0HN+zonke1ZNxsfjq0EEp6Vxc2SETNLdZM38ft
+	 q3uouqEc7LyR+3nNptCTrD3FSxC0oqUdC/XIgld6TpUSZ1I6AnbaQy8ot99OQYjn2k
+	 4DHa4dJtmaHkj2J56KF22q8BP2ouXIh2dxVzghG97JXKf5nY7wsY6E1U0R9WEohY3G
+	 kLP0qy5qVQDmIdcdUaGmcsyHj8JyyJJxcgg7idf1ebbWAimTs1P3JBEiBNEmeKK01c
+	 rXkd7EztL21Ag==
+Message-ID: <sashiko-outbox-287359@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/6] arm64: dts: renesas: rz-smarc: Add CAN transceiver
- node
+Subject: Re: [PATCH 1/6] dt-bindings: phy: rockchip,rk3588-hdptx-phy: Add
+ supplies
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Claudiu Beznea" <claudiu.beznea@tuxon.dev>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261224130422.481754-2-claudiu.beznea@kernel.org>
-References: <20261224130422.481754-1-claudiu.beznea@kernel.org>
- <20261224130422.481754-2-claudiu.beznea@kernel.org>
+To: "Alexey Charkov" <alchark@flipper.net>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261224-rk3576-hdmi-supplies-v1-1-de2670cf7eb9@flipper.net>
+References: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
+ <20261224-rk3576-hdmi-supplies-v1-1-de2670cf7eb9@flipper.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,116 +61,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 13:16:39 +0000
+Date: Thu, 24 Dec 2026 13:16:45 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: renesas: pin conflict in
-  r9a07g043-smarc-pmod.dtso on P2_2/P2_3
-- [Low] arm64: dts: renesas: RZ/G2L Port 42 standby-gpios leaked into
-  other SoC DTBs
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: phy: rk3588-hdptx-phy collapses four power pins
+  into two supplies
 --
 
-commit 9c8d03ea1dae05248f1f59ef77b8d4fce9e6a062
-Author: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+commit 470b61b6a4c9ff98c67039cd64d717ece2817ed8
+Author: Alexey Charkov <alchark@flipper.net>
 
-arm64: dts: renesas: rz-smarc: Add CAN transceiver node
+dt-bindings: phy: rockchip,rk3588-hdptx-phy: Add supplies
 
-This commit replaces the CAN standby GPIO hogs on the RZ SMARC boards with
-a dual CAN transceiver PHY node and hooks both CANFD channels up to it.
+This commit adds avdd-0v75-supply and vddio-1v8-supply properties to the
+Rockchip RK3588/RK3576 HDMI/eDP TX PHY binding and updates the example node.
 
-> diff --git a/arch/arm64/boot/dts/renesas/rz-smarc-common.dtsi b/arch/arm6=
-4/boot/dts/renesas/rz-smarc-common.dtsi
-> index 63fa5cf1061b3..0fa4ddbb1b102 100644
-> --- a/arch/arm64/boot/dts/renesas/rz-smarc-common.dtsi
-> +++ b/arch/arm64/boot/dts/renesas/rz-smarc-common.dtsi
-> @@ -32,6 +32,23 @@ chosen {
->  		stdout-path =3D "serial0:115200n8";
->  	};
+> diff --git a/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-=
+phy.yaml b/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.=
+yaml
+> index 7a307f45cdecf..70233e923d1df 100644
+> --- a/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml
+> +++ b/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml
+> @@ -46,6 +46,17 @@ properties:
+>      minItems: 4
+>      maxItems: 7
 > =20
-> +	can_transceiver: can-phy {
-> +		compatible =3D "ti,tcan1046", "nxp,tja1048";
-> +		#phy-cells =3D <1>;
-> +		max-bitrate =3D <8000000>;
-> +		standby-gpios =3D
-> +#if GPIO8_CAN0_STB =3D=3D 0
-> +				<&pinctrl RZG2L_GPIO(42, 2) GPIO_ACTIVE_HIGH>,
-> +#else
-> +				<0>,
-> +#endif
-> +#if GPIO9_CAN1_STB =3D=3D 0
-> +				<&pinctrl RZG2L_GPIO(42, 3) GPIO_ACTIVE_HIGH>;
-> +#else
-> +				<0>;
-> +#endif
-> +	};
+> +  avdd-0v75-supply:
+> +    description:
+> +      Supply for the 0.75V digital and analog power pins of the PHY, i.e.
+> +      VDD_0V75 and AVDD_0V75 on RK3588, AVDDD0V75 and AVDDC0V75 on RK357=
+6.
 > +
->  	snd_rzg2l: sound {
->  		compatible =3D "simple-audio-card";
-
-[Severity: Low]
-Does putting Port 42 standby-gpios in rz-smarc-common.dtsi leak invalid
-GPIO specifiers into other SoC DTBs when CAN is disabled?
-
-When CAN is disabled in rzg2ul-smarc.dtsi or rzg2lc-smarc.dtsi,
-&can_transceiver only sets status =3D "disabled" without deleting
-standby-gpios.  On RZ/G2UL and RZ/Five Port 42 does not exist, and on
-RZ/G2LC P42_3 is RIIC2_SDA while GPIO8_CAN0_STB is undefined.
-
-Moving the RZ/G2L/V2L standby-gpios property into rzg2l-smarc.dtsi, as
-done for vccq_sdhi1, would avoid this.
-
-[ ... ]
-
-> diff --git a/arch/arm64/boot/dts/renesas/rzg2ul-smarc.dtsi b/arch/arm64/b=
-oot/dts/renesas/rzg2ul-smarc.dtsi
-> index 433860987f738..68cff1181bb21 100644
-> --- a/arch/arm64/boot/dts/renesas/rzg2ul-smarc.dtsi
-> +++ b/arch/arm64/boot/dts/renesas/rzg2ul-smarc.dtsi
-> @@ -10,11 +10,29 @@
->  #include "rz-smarc-common.dtsi"
-> =20
->  #if (!SW_ET0_EN_N)
-> +&can_transceiver {
-> +	status =3D "disabled";
-> +};
+> +  vddio-1v8-supply:
+> +    description:
+> +      Supply for the 1.8V common and I/O power pins of the PHY, i.e.
+> +      VDD_CMN_1V8 and VDD_IO_1V8 on RK3588, AVDDCMN1V8 and AVDDIO1V8 on
+> +      RK3576.
 > +
->  &canfd {
->  	/delete-property/ pinctrl-0;
->  	/delete-property/ pinctrl-names;
->  	status =3D "disabled";
->  };
-> +#else
-> +&can_transceiver {
-> +	standby-gpios =3D
-> +#if GPIO8_CAN0_STB =3D=3D 0
-> +			<&pinctrl RZG2L_GPIO(2, 2) GPIO_ACTIVE_HIGH>,
-> +#else
-> +			<0>,
-> +#endif
-> +#if GPIO9_CAN1_STB =3D=3D 0
-> +			<&pinctrl RZG2L_GPIO(2, 3) GPIO_ACTIVE_HIGH>;
-> +#else
-> +			<0>;
-> +#endif
-> +};
->  #endif
 
 [Severity: Medium]
-Does moving P2_2 and P2_3 from the deleted GPIO hogs into &can_transceiver
-cause a pin conflict with r9a07g043-smarc-pmod.dtso?
+Should this binding expose four separate supply properties instead of
+collapsing the four physical power pins into avdd-0v75-supply and
+vddio-1v8-supply?
 
-That overlay muxes P2_2 and P2_3 for &sci0 via sci0_pins and only disables
-the now-removed can0-stb-hog and can1-stb-hog nodes under &pinctrl, leaving
-&can_transceiver claiming the same pins as standby-gpios.  Because
-rzg2l_pinctrl_pmxops sets .strict =3D true, when sci0 probes first (the
-default with CONFIG_PHY_CAN_TRANSCEIVER=3Dm), pin_request() rejects the GPIO
-requests with -EINVAL, failing phy-can-transceiver probe and leaving
-rcar_canfd permanently deferred.
+In-tree boards such as rk3588-evb1-v10.dts already provide separate 0.75V
+PMIC LDO rails (vdd_0v75_hdmi_edp_s0 and avdd_0v75_s0).  If a board powers a
+pair of pins from separate switchable regulators, this binding cannot
+describe both, leaving the unreferenced rail to be disabled as unused.
 
-Updating r9a07g043-smarc-pmod.dtso to drop the stale hog overrides and
-override &can_transceiver standby-gpios to <0>, <0> should fix this.
+Adding the omitted pins later would create DT ABI ambiguity, since these two
+properties would mean both pins in older DTBs and only one in newer ones.
+Defining four supply properties matching the four physical pins avoids this,
+and boards sharing a rail can pass the same regulator phandle to both.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224130422.4817=
-54-1-claudiu.beznea@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-rk3576-hdm=
+i-supplies-v1-0-de2670cf7eb9@flipper.net?part=3D1
