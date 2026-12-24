@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798126001;
-	b=eh4JAeU6tSY5ISi8ictbKne55bp9zdA8YQwRjVJs7EN/jpB+5ran3n32fVHP7MX9KBPD
-	 7SB4MyLsToAVpiAZda/vqZUYmS4fSyEjZYdNXBOypu3GsBzYZLxAjDJ06+rfvmNQ+fcq0
-	 87sDMSQ8j7MOtIWhL3FMCXp+utJ7u7GwYLl+BrVReXGfn71dQ9RFM/I8ZI7hxmhIlp1Z5
-	 MOl7OzzPCqXTCtrwtCZtXplTEYLArriqDget9vR6OnhYpXCJ720j7ZOHwo4Cm6Rus6PWw
-	 bXhmxju8pKOpQJ75YqsLenhYAIW9nMZm+yAXCbBXyVeXOwHxX2Q5ipRM8WunUIJ+QQQ==
+	t=1798127744;
+	b=upLyVGxbS+/nri+4kHkMBxkKjGw4IkRlv9ISZTHMtWyZnvtx2ZLazglRbeL3ryX4glqw
+	 +Ntd6ZmKV0+iHlx6/iuw1XTE+Fo0d/fh6LYohIr46tcGS3hCD6HakdeiQqWNJOYLG4ryh
+	 XIdsSV8UKv7be8LycLPzcBMETnmXQgSgm+GPFwTsqEqNuY1AzSmoWDrbBRD34/eKIrIjt
+	 Uw5OKISacVApsNn/f0+hNVZ/S7IfGaH1CdaF31Zt8vTWQi8h+ek6BGkp4LLQUJxrwP7Rf
+	 jZBoYrKcybBwvRt4gDmOXO7zFgWkVQagxZuMVg2b9s100m8J9Y/vgBs5VIVGtljscuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798126001;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sIDYJRkzf4NIAb1oQV/57nPG1UIytFd4Mct7Rov447g=;
-	b=Bk0ZKLBPH9GcQHt7rZQIDM/U/oUAgvwUU/jMnewL6Q2MTydO2XqoKw2GrROjB+roOecV
-	 AYlfGc0+Sj64OwmbvJ9UJx+vpZNuYttfJyT7v22+E+Cl8a4DSyXb1/o1hOWXo2DsfKcxi
-	 EQJtsr7NgYwmqglsNIYcp/zW9Gw+lIQRU2Ln0gFbNRVNxVydzZ0bcEMES3kizboA8U0MJ
-	 1us8wx6/hND3PB4zijywdI8KXpIwuP2RKGbmyM9dxJCyVHFCOQEfoBN3ImbB/Cq9QRF14
-	 3C8PfCycatM0c0Ka8j4Rmm7cFXR0u8Kp5c0j/5e19UcNwRZQ8KiKKpHGhmEiX8hCX4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798127744;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=f8T6ZNYmh4TLUANUEB6NyaDH8vXTVstfd4VFTDZyfVI=;
+	b=3ropS737SGEI7jo+K8VP2F13//ivJnIPt1AjyIVkMEuTh8bBKddGc0bcJMrcB1HaFavb
+	 sSDCwkDTcoIYiUms9egmRqx4UwG8Xa+i8ebBThXC3Nivmor+PnHQsY2Y+yetyy+L4flCR
+	 Fmxw7QQlzi9wysnNFa8O8L77txA4a1nlfgMlFIF0767XU3b6luTRsC70qy5yesPe3HxPq
+	 yQlD0BjOTqDZyYU1I1Q10EVdjFSM/UbR2H50YmhSOVZO0435Vws2xZgbCNvixNuo0FcyM
+	 l/PQBIcXVrM9KchG2ajVnor4ed6ThYcer/cCE9gCrF+xkcm4OPxD+oS8APRMW+vdFtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjVesKdm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=o9aNfoIt;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10711606A31A;
-	Thu, 24 Dec 2026 15:26:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1CF0606A320;
+	Thu, 24 Dec 2026 15:55:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1CF0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjVesKdm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AAF51F000D9;
-	Thu, 24 Dec 2026 15:26:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798126000;
-	bh=sIDYJRkzf4NIAb1oQV/57nPG1UIytFd4Mct7Rov447g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WjVesKdm22M6SDGQL52zgcT03Nzc9CKctuT+FIXqEOsNAYba7TJPTgcbs4e7NY0Ju
-	 x3lfnVaabst4MprUvlaL5akDdsY51uF5H77ZA7NV3ZDISjMeL4xWwEUKj4jZViq8mk
-	 CCwrKA3uu2fLS7iNPfGyoSESNGJK5jF+oPqQ6IUkyUJ5VC88ut36kTSWXbkL60PHwQ
-	 XZqaQsmQGtjT0qlHC7ar3kNMusPVcjSDpmkLQ8+kquWTFBir1eaph+g+5Gq8YffnwN
-	 O9kk1IgHpOoU3ovInFkgGSF0MKHdvf11GUkzU7GqDNLz7wLz3U9i9/lAVuHV5xuL5c
-	 rpoItlxT4+8ZQ==
-Message-ID: <sashiko-outbox-287468@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/6] pinctrl: samsung: add Exynos2400 pin controller
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nitescu Ion Laurentiu" <me@nyl.ro>
-Cc: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <685fe160c2906fc1c209fc27f6ea67edc56c50a8.1798121855.git.me@nyl.ro>
-References: <cover.1798121855.git.me@nyl.ro>
- <685fe160c2906fc1c209fc27f6ea67edc56c50a8.1798121855.git.me@nyl.ro>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=o9aNfoIt
+Received: from [11.0.0.10] (unknown [11.0.0.10])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id E3A9F53403A4;
+	Thu, 24 Dec 2026 16:55:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1798127735;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=f8T6ZNYmh4TLUANUEB6NyaDH8vXTVstfd4VFTDZyfVI=;
+	b=o9aNfoIto4g6L3UamFXWx9iwZOTW+91unFzRBZwyO1gdvqMxbFbH74T4qU/gq1gTnN72jc
+	Du+IAThb1RP2yjhlPo+xSSs6T2ATCKEKtGh3eNWqkX9L3ppSPqIylJCLyGQSRWmcdmOHcp
+	r4pWERdl19KbQQR1nsep8ad3rRxZJGY=
+Message-ID: <b399b731-54d7-4401-a4dc-d67f3d49c41c@ixit.cz>
+Date: Thu, 24 Dec 2026 16:55:34 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,154 +60,99 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 15:26:39 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/3] Touchscreen wakeup for the OnePlus 6 and 6T
+To: emcp@enser.io, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>,
+ Matthias Schiffer <matthias.schiffer@ew.tq-group.com>,
+ Vincent Huang <vincent.huang@tw.synaptics.com>,
+ Abel Vesa <abelvesa@kernel.org>, Casey Connolly <casey.connolly@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Roman Vivchar <rva333@protonmail.com>, linux-input@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] pinctrl: samsung: wrong bank type for Exynos2400 gpq0-gpq3
-  banks
-- [Medium] pinctrl: samsung: shift UB and mask overflow in
-  exynos_wkup_irq_set_wake()
-- [Medium] pinctrl: samsung: Exynos2400 may need per-bank FLTCON
-  suspend/resume
-- [Low] pinctrl: samsung: missing __initconst on exynos2400_pin_ctrl
---
+[...]
 
-commit 9d94a6b4a1456291abe019bb41252cc7da8d6828
-Author: Nitescu Ion Laurentiu <me@nyl.ro>
+> Tested on a OnePlus 6T on v7.4-rc3 with all three patches. With nobody
+> touching the phone, "rtcwake -m freeze -s 30" slept the full 30 seconds
+> with no attention interrupt (8 of 8), and "-s 600" the full 10 minutes
+> (11 of 11); without patch 2 it came back after 3 to 4 seconds, one
+> attention interrupt each time (3 of 3). Tapping the dark phone woke it
+> 18, 100 and 413 seconds into a 10 minute sleep (3 of 3). With wakeup
+> disabled the supplies are cut as before and it slept the full 30 seconds
+> (8 of 8). Not tested on the OnePlus 6. On next-20261221,
+> dt_binding_check, dtbs_check and a W=1 build of rmi_i2c.c add no
+> warnings.
+> 
 
-pinctrl: samsung: add Exynos2400 pin controller support
+Hello Erik,
 
-This commit adds pin bank definitions, controller tables, and OF match
-data for the ten Exynos2400 pin controllers.
+Do I understand right that any tap now wakes the phone? If yes, that's mostly 
+undesired outcome.
 
-> diff --git a/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c b/drivers/pin=
-ctrl/samsung/pinctrl-exynos-arm64.c
-> index 3983979631c9a..379206e7132fe 100644
-> --- a/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
-> +++ b/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
-> @@ -256,6 +256,185 @@ const struct samsung_pinctrl_of_match_data exynos22=
-00_of_data __initconst =3D {
->  	.num_ctrl	=3D ARRAY_SIZE(exynos2200_pin_ctrl),
->  };
-> =20
-> +/* pin banks of exynos2400 pin-controller - ALIVE */
-> +static const struct samsung_pin_bank_data exynos2400_pin_banks0[] __init=
-const =3D {
-> +	EXYNOS850_PIN_BANK_EINTW(8, 0x000, "gpa0", 0x00),
-> +	EXYNOS850_PIN_BANK_EINTW(8, 0x020, "gpa1", 0x04),
-> +	EXYNOS850_PIN_BANK_EINTW(8, 0x040, "gpa2", 0x08),
-> +	EXYNOS850_PIN_BANK_EINTW(8, 0x060, "gpa3", 0x0c),
-> +	EXYNOS850_PIN_BANK_EINTW(2, 0x080, "gpa4", 0x10),
-> +	EXYNOS_PIN_BANK_EINTN(2, 0x0a0, "gpq1"),
-> +	EXYNOS_PIN_BANK_EINTN(1, 0x0c0, "gpq2"),
-> +	EXYNOS_PIN_BANK_EINTN(2, 0x0e0, "gpq3"),
-> +};
+I sent RFC [1] which address the gestures (e.g. double tap, or swipe, etc.)
+as a separated input for system and compositor to listen to and wake up the 
+system from suspend, while accidental or normal interaction with touchscreen 
+keeps it off. This pattern was seen in at least three touchscreens used on 
+sdm845 phones, so I would assume Synaptics isn't an exception.
 
-[Severity: High]
-Should gpq1-gpq3 here (and gpq0 in exynos2400_pin_banks1) use
-EXYNOS850_PIN_BANK_EINTN instead of EXYNOS_PIN_BANK_EINTN?
+Thank for working on this
+David
 
-EXYNOS_PIN_BANK_EINTN selects bank_type_off (2-bit PUD/DRV and
-CONPDN/PUDPDN registers), whereas the rest of ALIVE and CMGP use
-exynos850_bank_type_alive (4-bit PUD/DRV, no CONPDN/PUDPDN).
+[1] 
+https://lore.kernel.org/all/20261104-ft5x06-double-tap-v1-0-5a1bd80449cc@ixit.cz/
 
-With 2-bit widths, samsung_pinconf_rw() corrupts adjacent pins on
-multi-pin banks, and the non-zero CON_PDN width makes
-samsung_pinctrl_suspend() and samsung_pinctrl_resume() access
-non-existent +0x10/+0x14 offsets and overwrite live registers on resume.
-
-> +/* pin banks of exynos2400 pin-controller - CMGP */
-> +static const struct samsung_pin_bank_data exynos2400_pin_banks1[] __init=
-const =3D {
-> +	EXYNOS850_PIN_BANK_EINTW(2, 0x000, "gpm0", 0x00),
-
-[ ... ]
-
-> +	EXYNOS850_PIN_BANK_EINTW(2, 0x100, "gpm8", 0x20),
-
-[ ... ]
-
-> +	EXYNOS_PIN_BANK_EINTN(4, 0x240, "gpq0"),
-> +	EXYNOS850_PIN_BANK_EINTW(1, 0x260, "gpm14", 0x48),
-> +	EXYNOS850_PIN_BANK_EINTW(1, 0x280, "gpm20", 0x4c),
-> +	EXYNOS850_PIN_BANK_EINTW(1, 0x2a0, "gpm21", 0x50),
-> +	EXYNOS850_PIN_BANK_EINTW(1, 0x2c0, "gpm22", 0x54),
-> +};
-
-[Severity: Medium]
-Can calling irq_set_irq_wake() on gpm8-gpm22 trigger an out-of-bounds
-shift in exynos_wkup_irq_set_wake()?
-
-Exynos2400 wakeup controllers bind to exynos7_wkup_irq_chip, where
-exynos_wkup_irq_set_wake() computes:
-
-drivers/pinctrl/samsung/pinctrl-exynos.c:exynos_wkup_irq_set_wake() {
-    ...
-	unsigned long bit =3D 1UL << (2 * bank->eint_offset + irqd->hwirq);
-    ...
-	if (!on)
-		eint_wake_mask_values[0] |=3D bit;
-	else
-		eint_wake_mask_values[0] &=3D ~bit;
-    ...
-}
-
-For gpm8-gpm22 (eint_offset 0x20..0x54), the shift count is 64..168,
-causing shift-out-of-bounds undefined behavior and arm64 modulo-64
-aliasing onto unrelated bits in eint_wake_mask_values[0].
-
-Banks with eint_offset 0x10..0x1c (gpa4, gpm4-gpm7, and gph6-gpb5) also
-produce shifts of 32..57 that truncate to 0 in u32
-eint_wake_mask_values[0], and ALIVE, CMGP, and CHUBVTS all collide in
-that single word.
-
-A multi-register wakeup irq_chip (like gs101_wkup_irq_chip) or
-bounds-checked mask handling would avoid this.
-
-[ ... ]
-
-> +static const struct samsung_pin_ctrl exynos2400_pin_ctrl[] =3D {
-> +	{
-> +		.pin_banks	=3D exynos2400_pin_banks0,
-> +		.nr_banks	=3D ARRAY_SIZE(exynos2400_pin_banks0),
-> +		.eint_wkup_init =3D exynos_eint_wkup_init,
-> +		.suspend	=3D exynos_pinctrl_suspend,
-> +		.resume		=3D exynos_pinctrl_resume,
-> +	}, {
-
-[Severity: Low]
-Is exynos2400_pin_ctrl[] missing __initconst?
-
-It references the __initconst exynos2400_pin_banks0..9 arrays and __init
-callbacks (exynos_eint_wkup_init(), exynos_eint_gpio_init()), while
-exynos2400_of_data is already __initconst.  Omitting __initconst creates
-a section mismatch and keeps dangling pointers after free_initmem().
-
-[ ... ]
-
-> +	}, {
-> +		.pin_banks	=3D exynos2400_pin_banks7,
-> +		.nr_banks	=3D ARRAY_SIZE(exynos2400_pin_banks7),
-> +		.eint_gpio_init =3D exynos_eint_gpio_init,
-> +		.suspend	=3D exynos_pinctrl_suspend,
-> +		.resume		=3D exynos_pinctrl_resume,
-> +	}, {
-
-[Severity: Medium]
-Should Exynos2400 use gs101_pinctrl_suspend() and gs101_pinctrl_resume()
-with per-bank eint_fltcon_offset instead of exynos_pinctrl_suspend() and
-exynos_pinctrl_resume()?
-
-exynos_pinctrl_suspend() and exynos_pinctrl_resume() unconditionally
-read and write two 32-bit FLTCON registers per bank at
-2 * bank->eint_offset regardless of bank->nr_pins.
-
-Most Exynos2400 EINTG banks have 4 or fewer pins (all of PERIC1 and
-PERIC2).  If Exynos2400 packs FLTCON densely like GS101, Exynos8855, and
-Exynos5515 (where FLTCON1 only exists when nr_pins > 4), suspend and
-resume will corrupt FLTCON registers and access past the FLTCON block.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798121855.gi=
-t.me@nyl.ro?part=3D4
+[...]
