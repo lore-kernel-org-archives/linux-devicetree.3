@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.180.250.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798124851;
-	b=qamTDJFT+r75mN8Z5qOFqjHtWdE/56RQmXzG78L+M3GwoOYwohIf45cAWABVNieQow9u
-	 aOhpTMHbfg9mnYmsE6YqSwHYrMgu/uRkAT8koLFICHfUUp3RRbfAsqThc5Yf5bNlkFqLU
-	 UEPymfttavQIY9/fMmnuwb6gQw+8zcYoiJlorvVSOiiWhS5WMmZo91sI58tN8X45Ohhmp
-	 d0TqujqIg0EA1H9ATPLxZ8MQSSd3cUQoImbD5SWzDPm0m8MolQuKmjaxc6m8PBBp+oq3b
-	 gRlGa59kl+2cckF2JjAK5csJXzj3nKiK5xHPhUTwCJ82m2FcWJdJwB3xpnswRo0CXrw==
+	t=1798124853;
+	b=HOsz1IclyJRkwcL3kigSN4WUo2XnTQ9glr0upivlxAfGlGDea5KFaWtXzE7jix34TvTn
+	 3TfMgZNk8UsrisDKHdtvgiMm9Xf+TzpPtSMCL/3p67O+CbuBxgFRbTciEKW0Pp4AxGy9D
+	 WUBx6RKWE001VADo7nroCRT9LSC4zC4YD5Adz1eOQGGA8A2uNagcs+ggVrhsI+dJ4RSv2
+	 TcAH3ktP2BWcZXVAduvvSkAPSd09Dhjkc1oXRFFTBRn+oRS57WmwXOWOhZ8MssUtmeybh
+	 zX/eAhMQw1HUMbeMGYRxakXf0CwKOTd3ztn0tgp7AjalI3O6wImPQhRnsUlnlf8WKzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798124851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798124853;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
-	 X-Source-Args:X-Source-Dir;
-	bh=uRc8DywraIwTdakKDoy+JPUFCtwJHdsEwahpcdhMbJM=;
-	b=ou/ut3jY7WARXKel2BUc5p+dt8Q2AIwNX+jNNYxOYMUv5EdSq9hfdgw5NzJHSCfYfe6M
-	 KBnHtu7q29dYySUHMkKYxeva4Irlnv1JhJtb7DZXsARUmQjNtyRatgVnxcapaw//ZZd9R
-	 LHIiIe/Scqpf0HZ6hZGcjzWjhXgAUT1BKO+rJrKw2eNEpjIsNBtvWvWf1tdXrIxMhOP1P
-	 K0xWG8Cf8b93lxo9R5qXw3QggVFUrpMr6NZmLQM9PXA8zZtSYLLN/Da//NYOLGNuQBgMp
-	 omnDHJrvPDHNeekiQQKr7zkBRLoqq8nwlX15rAfiK2a8NITnMlXgxQ9Ihka8M5lLOzQ==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
+	bh=uh5ZHR4EZqJ3ipZKKAHJx46k3UzABjy0xYkeNV7zACI=;
+	b=Iae5DgIfrZ56kR8wvI6eacvtuvhGR4khrsaMqM2/SJds8ehcSRcT8wzJfPWJn9E4kqgg
+	 nPwHtlBk4+b0iOLz30zMWsaDODHvIhIzHoKPTIer1VkYaw7Z90C05xu49ZOieDF5hHuxb
+	 p6aYebtZ5qwq7HKdieDFZOKRtyyAwuj9klBJO/Xkha3oQ8FYf2WXe47JUbOFthWX36zC8
+	 EbLjDAksKJoEQtfr9F4qHrhNZOZI/5YZ7XzdKLigi20Zr6lZnRQOmQtENUMmSwSdcMTY9
+	 +H+qyNW/Vg9GtkRq8njyYWXCNvh4C8xcx2j8zn4+ZjR4xNQWwmxRMIq6ANDcb3py7tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nyl.ro;
 	spf=pass smtp.mailfrom=nyl.ro;
-	dkim=pass header.d=nyl.ro header.i=@nyl.ro header.a=rsa-sha256 header.s=default header.b=hFmh+NEH;
+	dkim=pass header.d=nyl.ro header.i=@nyl.ro header.a=rsa-sha256 header.s=default header.b=YCe5eBAF;
 	arc=none smtp.remote-ip=81.180.250.69
 Received: from nyl.ro (nyl.ro [81.180.250.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40514606A31A;
-	Thu, 24 Dec 2026 15:07:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40514606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C9E606A33A;
+	Thu, 24 Dec 2026 15:07:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32C9E606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nyl.ro
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nyl.ro
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nyl.ro header.i=@nyl.ro header.a=rsa-sha256 header.s=default header.b=hFmh+NEH
+	dkim=pass (2048-bit key) header.d=nyl.ro header.i=@nyl.ro header.a=rsa-sha256 header.s=default header.b=YCe5eBAF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nyl.ro;
-	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=uRc8DywraIwTdakKDoy+JPUFCtwJHdsEwahpcdhMbJM=; b=hFmh+NEHj/JYZay4oJ29hKlx9i
-	Z/6sc+4JxSAw23A8I6deKl3rahJ8TVZWKqQaKdzyytSG3uwVh8TRDyA6xgWVnbkC2ZdCUb466u6V8
-	BUDelVq26BanDfQudAv8LbDWlIy0YmhcrABEdEYVmpnwBuWyN5JJpTEzP0pJbdNKg7oByKFpSth5P
-	+vD/YyyA1SA5GD+fNdRJygMJDrtHlQZZp3cHT8TUq8N3x25INNFMJ00Bl9W1bElUZnVFbgE7Z7a/s
-	wxVNZgtPgbySQH1EhWO5uppxo/0kMC6DGyMI3jAcICXfDZvjvM+/AJpQPHeTmfCU/de+MYQRkH/WQ
-	Phi6Tiyg==;
+	s=default; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=uh5ZHR4EZqJ3ipZKKAHJx46k3UzABjy0xYkeNV7zACI=; b=YCe5eBAFdTCnmBID3B1SzCjURR
+	G9UOZJ75AAtUhhRDq7NPYouNN/ceEJZgszy5XNs5dYRUiVGzWj1d3l6+9zPXIEpO+LCM3wHgXotpJ
+	7gQlSwPF2bek/VPuNQW19zhwq/S/NTEYJ+M0Mzdf+h3KEQy5S5bDvHtvf4Hlmjkws6ul3dO1PRidE
+	KeQvIx5Rs3H3Gzxwz5WZyrm3Z8yaiuMpYBM5jNE59/LspdQVpnYlqqHf6W/3Mkne/CJzrLz4vApxO
+	SFRT86qNo/hBmtsz4Nt+9jWz5joa4dc8POpXQHTm4PH2XIfLl2xMyVrfnJlmd4IyDAkNMMIUdwReQ
+	LaoDblyw==;
 Received: from [82.76.49.101] (port=54990 helo=arch-legion)
 	by srv.nyl.ro with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <me@nyl.ro>)
-	id 1xgkPa-0000000C5PV-3PiQ;
-	Thu, 24 Dec 2026 17:07:21 +0200
+	id 1xgkPf-0000000C5PV-3LKh;
+	Thu, 24 Dec 2026 17:07:26 +0200
 From: Nitescu Ion Laurentiu <me@nyl.ro>
 To: Krzysztof Kozlowski <krzk@kernel.org>,
 	Peter Griffin <peter.griffin@linaro.org>,
@@ -68,10 +68,12 @@ Cc: Tomasz Figa <tomasz.figa@gmail.com>,
 	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Nitescu Ion Laurentiu <me@nyl.ro>
-Subject: [PATCH 0/6] arm64: dts: exynos: add initial Exynos2400 and Galaxy S24 (e1s) support
-Date: Thu, 24 Dec 2026 17:06:45 +0200
-Message-ID: <cover.1798121855.git.me@nyl.ro>
+Subject: [PATCH 6/6] arm64: dts: exynos: add initial support for Samsung Galaxy S24 (e1s)
+Date: Thu, 24 Dec 2026 17:06:51 +0200
+Message-ID: <423c6a9aa4b17cb3301592fd7c969994cf03722f.1798121855.git.me@nyl.ro>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1798121855.git.me@nyl.ro>
+References: <cover.1798121855.git.me@nyl.ro>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,82 +95,233 @@ X-Source:
 X-Source-Args: 
 X-Source-Dir: 
 
-This series adds minimal upstream support for the Samsung Exynos2400 SoC
-and the Samsung Galaxy S24 (SM-S921B, e1s).
-
-Patches 1-3 add the device tree binding compatibles for the SoC/board,
-PMU, pin controllers and wakeup interrupt controllers. Patch 4 adds the
-ten Exynos2400 pin controller bank definitions to pinctrl-samsung (with
-only eint_wkup_init registered on the wakeup-only ALIVE, CMGP and
-CHUBVTS controllers). Patches 5-6 add the minimal SoC and board device
-trees: CPUs, PSCI, GICv3, architectural timer (with clock-frequency as
-the stock Samsung bootloader does not configure CNTFRQ_EL0), PMU with
-syscon poweroff and reboot, ten pin controllers, memory layout, firmware
-reserved-memory regions (including el2_code at 0xc1400000), ramoops,
+Add minimal board device tree for the Samsung Galaxy S24 (SM-S921B,
+e1s) with memory layout, firmware reserved-memory regions, ramoops,
 simple-framebuffer, and gpio-keys (Volume Up and Hall sensor).
 
-Clocks (CMU), USI/UART/I2C/SPI, ACPM/ESCA firmware, DVFS, thermal (TMU),
-UFS, USB, display, GPU, audio, Wi-Fi/BT, and modem support are
-intentionally deferred to follow-up series.
-
-Validation run against linux-next (next-20261208, 9506959bd8b3):
-- yamllint on the four modified YAML bindings: OK
-- dt-doc-validate on the four modified YAML bindings: OK
-- dt_binding_check on the four modified YAML bindings: OK
-- dt-check-style --mode strict on the three DTS files: OK
-- make W=1 CHECK_DTBS=y exynos/exynos2400-e1s.dtb: OK
-- dt-validate -m on exynos2400-e1s.dtb: OK
-- make W=1 pinctrl-exynos-arm64.o pinctrl-samsung.o: OK
-- checkpatch.pl --strict (with spdxcheck.py): 0 errors (patches 1-4
-  clean; patches 5-6 only report the standard MAINTAINERS reminder for
-  new DTS files)
-
-Hardware testing on Samsung Galaxy S24 (SM-S921B):
-- Booted this exact tree (chainloaded via U-Boot passing the unmodified
-  exynos2400-e1s.dtb built without -@ and without downstream S-Boot
-  overlay stubs) with cmdline:
-  maxcpus=1 id_aa64mmfr1.vh=0 rdinit=/nonexistent panic=5
-  ignore_loglevel loglevel=8 printk.time=1 arm64.nomte
-  clk_ignore_unused pd_ignore_unused nowatchdog console=tty0
-- The device cleanly reached init, panicked on the missing /nonexistent,
-  and rebooted via exynos-pmu / syscon-reboot every ~5-8 seconds as
-  timed by arm,armv8-timer.
-- Note: secondary CPUs currently require maxcpus=1 on unmodified
-  mainline because Samsung EL3 enters secondary CPUs at EL2 with
-  SCR_EL3.HXEn=0, causing SYS_HCRX_EL2 writes in el2_setup to trap.
-
-Tool assistance disclosure (per Documentation/process/generated-content.rst):
-- Antigravity (Google Gemini AI coding assistant) was used to help carve
-  out this minimal Series 1 from the downstream bring-up tree, align
-  bindings and DTS files with dt-schema and dt-check-style rules, draft
-  commit messages and this cover letter, and run build/validation checks.
-- All patches were reviewed and hardware-tested on a Samsung Galaxy S24
-  (SM-S921B/DS) by the submitter.
-
-Nitescu Ion Laurentiu (6):
-  dt-bindings: arm: samsung: add Exynos2400 and Galaxy S24 (e1s)
-  dt-bindings: soc: samsung: exynos-pmu: add Exynos2400 compatible
-  dt-bindings: pinctrl: samsung: add Exynos2400 compatible
-  pinctrl: samsung: add Exynos2400 pin controller support
-  arm64: dts: exynos: add initial support for Exynos2400 SoC
-  arm64: dts: exynos: add initial support for Samsung Galaxy S24 (e1s)
-
- .../bindings/arm/samsung/samsung-boards.yaml  |   6 +
- .../samsung,pinctrl-wakeup-interrupt.yaml     |   1 +
- .../bindings/pinctrl/samsung,pinctrl.yaml     |   1 +
- .../bindings/soc/samsung/exynos-pmu.yaml      |   1 +
+Signed-off-by: Nitescu Ion Laurentiu <me@nyl.ro>
+---
  arch/arm64/boot/dts/exynos/Makefile           |   1 +
- arch/arm64/boot/dts/exynos/exynos2400-e1s.dts | 198 +++++
- .../boot/dts/exynos/exynos2400-pinctrl.dtsi   | 735 ++++++++++++++++++
- arch/arm64/boot/dts/exynos/exynos2400.dtsi    | 329 ++++++++
- .../pinctrl/samsung/pinctrl-exynos-arm64.c    | 179 +++++
- drivers/pinctrl/samsung/pinctrl-samsung.c     |   2 +
- drivers/pinctrl/samsung/pinctrl-samsung.h     |   1 +
- 11 files changed, 1454 insertions(+)
+ arch/arm64/boot/dts/exynos/exynos2400-e1s.dts | 198 ++++++++++++++++++
+ 2 files changed, 199 insertions(+)
  create mode 100644 arch/arm64/boot/dts/exynos/exynos2400-e1s.dts
- create mode 100644 arch/arm64/boot/dts/exynos/exynos2400-pinctrl.dtsi
- create mode 100644 arch/arm64/boot/dts/exynos/exynos2400.dtsi
 
+diff --git a/arch/arm64/boot/dts/exynos/Makefile b/arch/arm64/boot/dts/exynos/Makefile
+index dec4273fa517..e85032198457 100644
+--- a/arch/arm64/boot/dts/exynos/Makefile
++++ b/arch/arm64/boot/dts/exynos/Makefile
+@@ -4,6 +4,7 @@ subdir-y += google
+ 
+ dtb-$(CONFIG_ARCH_EXYNOS) += \
+ 	exynos2200-g0s.dtb		\
++	exynos2400-e1s.dtb		\
+ 	exynos5433-tm2.dtb		\
+ 	exynos5433-tm2e.dtb		\
+ 	exynos7-espresso.dtb		\
+diff --git a/arch/arm64/boot/dts/exynos/exynos2400-e1s.dts b/arch/arm64/boot/dts/exynos/exynos2400-e1s.dts
+new file mode 100644
+index 000000000000..43b123741167
+--- /dev/null
++++ b/arch/arm64/boot/dts/exynos/exynos2400-e1s.dts
+@@ -0,0 +1,198 @@
++// SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
++/*
++ * Samsung Galaxy S24 (e1s/SM-S921B) device tree source
++ *
++ * Copyright (c) 2026, Nitescu Ion Laurentiu <me@nyl.ro>
++ */
++
++/dts-v1/;
++#include "exynos2400.dtsi"
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/input.h>
++
++/ {
++	model = "Samsung Galaxy S24 (SM-S921B)";
++	compatible = "samsung,e1s", "samsung,exynos2400";
++	chassis-type = "handset";
++
++	chosen {
++		framebuffer: framebuffer {
++			compatible = "simple-framebuffer";
++			memory-region = <&cont_splash_mem>;
++			width = <1080>;
++			height = <2340>;
++			stride = <(1080 * 4)>;
++			format = "a8r8g8b8";
++		};
++	};
++
++	gpio-keys {
++		compatible = "gpio-keys";
++
++		pinctrl-0 = <&key_volup &hall_irq>;
++		pinctrl-names = "default";
++
++		hall-key {
++			label = "Hall Sensor";
++			gpios = <&gpa1 3 GPIO_ACTIVE_LOW>;
++			debounce-interval = <50>;
++			linux,code = <SW_LID>;
++			linux,input-type = <EV_SW>;
++		};
++
++		volup-key {
++			label = "Volume Up";
++			gpios = <&gpa3 0 GPIO_ACTIVE_LOW>;
++			wakeup-source;
++			linux,code = <KEY_VOLUMEUP>;
++		};
++	};
++
++	memory@80000000 {
++		device_type = "memory";
++		reg = <0x0 0x80000000 0x36900000>,
++		      <0x0 0xc0400000 0x02400000>,
++		      <0x0 0xc2b00000 0x1d500000>,
++		      <0x0 0xe0100000 0x1ff00000>,
++		      <0x8 0x80000000 0x80000000>,
++		      <0x9 0x00000000 0x80000000>,
++		      <0x9 0x80000000 0x80000000>;
++	};
++
++	reserved-memory {
++		ranges;
++		#address-cells = <2>;
++		#size-cells = <1>;
++
++		tz_reserved_8b4: memory@8b400000 {
++			reg = <0x0 0x8b400000 0x4800000>;
++			no-map;
++		};
++
++		sgpu_rmem: memory@8ff00000 {
++			reg = <0x0 0x8ff00000 0xe0000>;
++			no-map;
++		};
++
++		sec_debug_next: ramoops@91200000 {
++			compatible = "ramoops";
++			reg = <0x0 0x91200000 0x200000>;
++			record-size = <0x40000>;
++			console-size = <0x40000>;
++			ftrace-size = <0x40000>;
++			pmsg-size = <0x40000>;
++			no-map;
++		};
++
++		el2_code: memory@c1400000 {
++			reg = <0x0 0xc1400000 0x200000>;
++			no-map;
++		};
++
++		seclog_mem: memory@c3000000 {
++			reg = <0x0 0xc3000000 0xa0000>;
++			no-map;
++		};
++
++		s2mpu_table: memory@c5000000 {
++			reg = <0x0 0xc5000000 0x1190000>;
++			no-map;
++		};
++
++		tz_reserved_dad: memory@dadb0000 {
++			reg = <0x0 0xdadb0000 0x5250000>;
++			no-map;
++		};
++
++		tz_reserved_e7c: memory@e7cae000 {
++			reg = <0x0 0xe7cae000 0x350000>;
++			no-map;
++		};
++
++		teegris_rmem: memory@ed310000 {
++			reg = <0x0 0xed310000 0x2000>;
++			no-map;
++		};
++
++		tz_reserved_f74: memory@f7400000 {
++			reg = <0x0 0xf7400000 0x2e00000>;
++			no-map;
++		};
++
++		cont_splash_mem: framebuffer@fa200000 {
++			reg = <0x0 0xfa200000 (1080 * 2340 * 4)>;
++			no-map;
++		};
++
++		tz_reserved_fab: memory@faba4000 {
++			reg = <0x0 0xfaba4000 0x145c000>;
++			no-map;
++		};
++
++		header: memory@fc900000 {
++			reg = <0x0 0xfc900000 0x10000>;
++			no-map;
++		};
++
++		debug_kinfo_reserved: memory@fc910000 {
++			reg = <0x0 0xfc910000 0x1000>;
++			no-map;
++		};
++
++		tz_reserved_fec: memory@fec00000 {
++			reg = <0x0 0xfec00000 0x1000000>;
++			no-map;
++		};
++
++		tz_reserved_ffe: memory@ffe50000 {
++			reg = <0x0 0xffe50000 0x190000>;
++			no-map;
++		};
++
++		log_itmon: memory@fffe0000 {
++			reg = <0x0 0xfffe0000 0x20000>;
++			no-map;
++		};
++
++		cp_rmem: memory@880000000 {
++			reg = <0x8 0x80000000 0xd800000>;
++			no-map;
++		};
++
++		abox_rmem: memory@88d800000 {
++			reg = <0x8 0x8d800000 0x2800000>;
++			no-map;
++		};
++
++		cp_rmem1: memory@890000000 {
++			reg = <0x8 0x90000000 0x1ff00000>;
++			no-map;
++		};
++
++		gnss_rmem: memory@8aff00000 {
++			reg = <0x8 0xaff00000 0x600000>;
++			no-map;
++		};
++
++		el2_reserved: memory@999cd0000 {
++			reg = <0x9 0x99cd0000 0x66330000>;
++			no-map;
++		};
++	};
++};
++
++&pinctrl_alive {
++	hall_irq: hall-irq-pins {
++		samsung,pins = "gpa1-3";
++		samsung,pin-function = <EXYNOS_PIN_FUNC_EINT>;
++		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
++		samsung,pin-drv = <EXYNOS7_PIN_DRV_LV4>;
++	};
++
++	key_volup: key-volup-pins {
++		samsung,pins = "gpa3-0";
++		samsung,pin-function = <EXYNOS_PIN_FUNC_EINT>;
++		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
++		samsung,pin-drv = <EXYNOS7_PIN_DRV_LV4>;
++	};
++};
 -- 
 2.56.1
 
