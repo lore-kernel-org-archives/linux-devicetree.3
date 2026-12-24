@@ -1,112 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.60
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798090988;
-	b=TALtoTrA35F0n2NiZzs/2xlBva4C/NWk1CJW9lrCNm/YSDm/p1FfciRmnLnOVAh7gjIw
-	 GzWzvhubdCY6aRPRpXkAfVq4tZdhCgz9nseLXiQWkUFpDCR3f+bGXu0V/gGvNdvPtufhJ
-	 KtiaOpXjqXqT3urlNcZmaRyWgCX8v4AXw1s8JlysLZsPhVqD3oEDlMtKMwf/1CJukHenc
-	 TS0QwzoFv4zgXAx7Wca1OJlN/b5bLGGZ+FC4kaW/cq3dk/6s2BL+LmZE9ljIuvsc0K21N
-	 msHQQaU14KrfmQwxUDgi8a9wLw9nFevCOcJ2Z7zHEgCG8KzR+Lvaj3eYUX4NIg9yXWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798090988;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-OriginalArrivalTime:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-SET-LOWER-SCL-SCANNER:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3xvXATO58BxjVIAiYDDK2qwrYUioD66X8eC7Z+AWG6E=;
-	b=uFqe1zbhyUXKpxDfrOaj1babuSKEn5kZMW9yPsnLkQCweMaqFCAiWuiu/SM3GvcLBNgc
-	 vHDzVe6jpw26DIF1gjNjiKzMKYumYvgHXjLb7fpqKCm1wV0taMKwCV2rDJBKIEzZM5BfX
-	 uxhP1qn0h6FoU1l77XwsHF77aNBQHGgRJ7x7O1WjE/0xVNzp98LqsgkZmhYp3W1Qve9W/
-	 aI2+C17psxi2rMKb67wFHeb9f/qeUjDImNgCBjNuKw51aDHByxukTDIcDGcnSJ54Cloee
-	 feSCNo/gBk56YQ1hPjbE1D6xM/S9syMsgVhIOKZz0gBoiFOF2y64iWjvY5puubkbTtQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leica-geosystems.com;
-	spf=fail smtp.mailfrom=leica-geosystems.com;
-	dkim=pass header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=ErQx9FxV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.60
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010060.outbound.protection.outlook.com [52.101.84.60])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798091759;
+	b=mASpIXC07+3aW8Bgav5p5t/D7ix9exGh/BwCV3TzgGozVTqEdjVQ0lGhKZsWtujO6Qar
+	 ctiarwAOH7ETuxJcTXPl/+wQymzw8ZxmrJjl8tSTJ7xED3e3WFEFZ8VoKYqHMqJ+gFJv1
+	 TFORqMJ4HXPTjznIyNdBY/ox/tU9szry90Cfplxg/eX4c+Ri4KEsXXaU/nQ5UiKUInJXa
+	 HV6tNMoaficKUNQsv4g8izK3fwcr1az8QFakcPSj8WzGTMZtg0h5TTVxjTlN/YlQuSHuv
+	 LOvLZ3fWu8Sn51Tbmxh2tnMQWjl71L1QzS4SVX4wAtN/pkSz19rBNOQZk90Pl9dQ0AQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798091759;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=esyPvAPATQb+Nq6mRfr+4Ht+x7VZ6VcTupp+2lH0JtI=;
+	b=BP3dbZ9GZImihvdhIAz4ItOTlC2Pi56PV7DMKPmo6feSBQXeirD3jtw3fLhV0KUmcyR7
+	 T7WkolNCik/+M3Ealha4b/QPeDF8YAG4Ke9AjmvP4K2RmWFq+9HEpIwGnBAS26pW69Xnu
+	 i87qjjdAn1+gHgi3kLFqgATrOGW94E1PRONxJtUmOsqiBw9DwSEwMLnaRXsna0mc+lCo5
+	 Onj+X/QNfTaaxmNhh2AGZBBPq5bzM00tjAWsl2U1yy6yJ9zY0Qq/YY12gy0RRVgTynTRe
+	 WP3sgwmSQfBycLTqFYd2aOLKm/mNlmMoqpqVcKmwLgNxh7exRNb6/dxCgY8GVIPUJfQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LtEb8cO8;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Uki9Xqev;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6AE606A31A;
-	Thu, 24 Dec 2026 05:43:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D6AE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=leica-geosystems.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=leica-geosystems.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D00606A31A
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 05:55:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D00606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=ErQx9FxV
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=heZ+mZmrJJhsmRqbuxvpNiyCefnXUeWWVYfoLwdGDz9iIjdSebhzXvbFqK2BDgVGy4ui3N1IqbL4Gx84v6MaF6NJBIuhYP8MZkUWl3OeQN0QZcLY2ZcJJg2mQr8anLq5l6nQ+kryU04TgVdhWgiFSEWByYMXg6hlEasAHYlRljquuTHfEww6Of6d3zm0FKJlpLeBgObNXwXZl0ugDhziZ3G9GpBbtC2re+HHL7mmAiEPZIVq96igoDAjDkoAHYBjiIorSIzO24mxFchqycBNqanCGZ6Ax8d2x2oLgxe3ujMwRFYf0MpCMKDrcJwK7RN5I7ZUm/OFX13767iXuZG4dw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3xvXATO58BxjVIAiYDDK2qwrYUioD66X8eC7Z+AWG6E=;
- b=cD3hf+4CA+JLxqigOo3yBW88QLKpOV8c/KL3Y2FUcng3x16223dt8jXfaDsWe1AG7yDheKwL3WRQAQ2jdN869vO5qQ6Bbm9KYXTuEGveUh3whkPwVIJGdqwO7CBcZ0aRen44pJXQ3Ct3G2inT4NzycfQPV+ZJ1kpSeQPQutgWr1WoFo65M15wcAnncqyysjIMjsJCTCFXZtegH8gn391ZgUfzlgPXoOlOtr8gYarfFp3xicTTMNXmk91L4DDqIz+2tLLul4DVmgAzf/IwM8YWG9YOVtLZ3qpkFvAJKgOrn05z7/lr7gmfQQ7JGyQOT6yAZygB9ycDqfaRKcy0LkBZA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 193.8.40.99) smtp.rcpttodomain=vger.kernel.org
- smtp.mailfrom=leica-geosystems.com; dmarc=pass (p=reject sp=reject pct=100)
- action=none header.from=leica-geosystems.com; dkim=none (message not signed);
- arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=leica-geosystems.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3xvXATO58BxjVIAiYDDK2qwrYUioD66X8eC7Z+AWG6E=;
- b=ErQx9FxVCDpnCa06Xnjn9gPc+GWo0HsdEi9ozGRmmEmyN2frwXYg2fDoKb4dgh34QmCR+ZwMQPveOn0CzfW8LQ2JERLlAv1sKO9QS965kkU4bGXkCexJQbUXTpD+LhOTjDVNrbcXQRM8EKScOz2rKgTJcMWnTxXmhxIzAH0GpBQ=
-Received: from FR0P281CA0092.DEUP281.PROD.OUTLOOK.COM (2603:10a6:d10:a9::13)
- by GVXPR06MB9679.eurprd06.prod.outlook.com (2603:10a6:150:1e3::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 05:43:05 +0000
-Received: from AMS1EPF0000008D.eurprd05.prod.outlook.com
- (2603:10a6:d10:a9:cafe::8d) by FR0P281CA0092.outlook.office365.com
- (2603:10a6:d10:a9::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.4 via Frontend Transport; Thu, 24
- Dec 2026 05:43:04 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 193.8.40.99) smtp.mailfrom=leica-geosystems.com; dkim=none (message not
- signed) header.d=none;dmarc=pass action=none
- header.from=leica-geosystems.com;
-Received-SPF: Pass (protection.outlook.com: domain of leica-geosystems.com
- designates 193.8.40.99 as permitted sender) receiver=protection.outlook.com;
- client-ip=193.8.40.99; helo=hexagon.com; pr=C
-Received: from hexagon.com (193.8.40.99) by
- AMS1EPF0000008D.mail.protection.outlook.com (10.167.242.84) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.12 via Frontend Transport; Thu, 24 Dec 2026 05:43:03 +0000
-Received: from aherlnxbspsrv01.lgs-net.com ([10.61.228.61]) by hexagon.com with Microsoft SMTPSVC(10.0.17763.1697);
-	 Thu, 24 Dec 2026 06:43:03 +0100
-From: Johannes Schneider <johannes.schneider@leica-geosystems.com>
-To: Conor Dooley <conor@kernel.org>
-Cc: Andi Shyti <andi.shyti@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: i2c: add NXP SC18IM704 UART to I2C bus bridge
-Date: Thu, 24 Dec 2026 05:43:03 +0000
-Message-ID: <20261224054303.1351127-1-johannes.schneider@leica-geosystems.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223-facecloth-delusion-eb7d3a69f4a3@spud>
-References: <20261222234237.4193143-2-johannes.schneider@leica-geosystems.com> <20261223-facecloth-delusion-eb7d3a69f4a3@spud>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LtEb8cO8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Uki9Xqev
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SJoM804635
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 05:55:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=esyPvAPATQb+Nq6mRfr+4H
+	t+x7VZ6VcTupp+2lH0JtI=; b=LtEb8cO8mCBLgD8g7VEjAAvMytB/PXUMurWEt6
+	gnoFBplhArQoLvTcWcn6rixsHbfxLtHu3hX7DBRKyvFH8sH1WqOaeIqyCdliGCH0
+	CKpUCcECtWfpiOqGWkoS4s8XuuowAFo+WjmuhbsfRvIjWbpA14RSW4VWRWbt3sXK
+	nVYXPoK0nRXUdJaoTj+SnPXau2/45ltO0Nsv/NU0pa8dI9dDIgPrK9ThJaEyvr5Y
+	wTKmCtMfSa5cgsNL9v0OKMdCydDxEwIL2hbyuejvZIsaosG57ekIVDBy4TLbUIu2
+	xM7TwioLWZPOtIkoF73Yo1h903opKjnpUuD4erKC3NQDOs2w==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr9stbqcw-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 05:55:57 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38acecf9349so978611eec.0
+        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 21:55:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798091756; x=1798696556; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=esyPvAPATQb+Nq6mRfr+4Ht+x7VZ6VcTupp+2lH0JtI=;
+        b=Uki9XqevzXr3cu7DD9bA3T0Axdmtu+r0N+DXoQz47p/qnsyQBF3fJsRaeREVMmpES4
+         bpGQy5anrYH+otiGgaxKTWmdSGU3FAJ0cqm+OSmfH1y4pc0hEZPvPaMWf8czQ0Z58SfO
+         7PkSd93Qre29l5S2fILLezSGQeJhmEk3RrCr2tj9qp1kKKDmG1ZI7lWlnwS4Yeb4vGfE
+         u4zBC28hfSuyGpK6ee0QZ15oPphff9u9XU56Bk5XRMWxsFflYMpUGRm9IBr6Xihrn8pz
+         oNkl4NXdP+WhjKbFf9xUZtE9Pjjv+WbWbOUTQ9Oy+auFW4cmxaD9+WMqI+f0kcoKqGfJ
+         fyCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798091756; x=1798696556;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=esyPvAPATQb+Nq6mRfr+4Ht+x7VZ6VcTupp+2lH0JtI=;
+        b=cOF2qUqzSrd0zpf022ZO6sppGgrAVGdFln5AL31O5FkXax7bSxKwgpp8QjfkAgHfCK
+         gT0Ntc3L8sTZapqV7XRty9oYf5Y0DQWOxMYFlHSk3lnJJY+PBpS8EKWwOewZtS5BrvBZ
+         6+ZDY2KvtNZR2d+6dg6Y5LWJwNTURW+JXhDiBecWXLbVjbw9ysmzyTYynoOtlV6B39FN
+         zyJkvGVZKsCaP7VmgpegqViD8rhLOs4O8r2fbZnRcQ5v2O5y7eLGadPII1oN080parny
+         1AfmiKgg7Yn5SD+GrK+KvdONLACvMMdOWcNbp5P2i/gs/VPDSJyXhomI8yosiOMqOfE4
+         gBaA==
+X-Forwarded-Encrypted: i=1; AL+hErFNlJhvBUsQdJtxgWgMhTjdadv75ahnQ0Aw9d5l3TlBlwSx1e/Fr7sSntj7HVcFojsuCVSD1YChe3W1@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbiaUS4FHhcsbt95sg46B0ojhuoSx/pRLvfgGk+spsQfp6PJrh
+	jr4oHKbAvNZMyjuv4dQVg8rj1HYkBUk+jqWDSA8wsCbYhFNnbj4htzZmKtBJyENKT6e7CEa6ZIx
+	AeTq8dBL8/8JSRZzG6I0yRy+Qpf2Owz+ZCbZUwjLy8l7mhw6+tMagWWIalvb5aEwC
+X-Gm-Gg: AZFdTZe9tpJV/APQ8+xp9sU8vfaBvxyBdBmCfogKoIj/EiqRqUAfRqBdI4v1qd2bmk7
+	Ka0mSPUGIXAg6rqOXK+hY4A7PacNjNQsSvgA5hCeK1wX2MmdPOltCiK0iUUwPB2CUC2KPw8WN8n
+	fmQ4yh4JubK/kAoVNR8c6VfsDrxrknVTGaTWQ1j0D9Dcmrnjp67UZ3bLyFdbwisEJVsg1H75B6a
+	/y8jwQn0rZ5unGWoH6k69G+hwDJ2aM1t/tJrZ321033DNyVPANajP3Bq2HoGC4Ty0uHdl+QBZRh
+	0g24vKnVrBHxesN6cn2pQXLzEMHQD1uJIe8kTm3Kbjcl8ZBsxHHwieS6NdO97r548CRRvXZ8H/Q
+	VXGr40gQJBXYwfMB1aX4QovShnHF/HIbY5JxQQ+rgfMhyG0oUTo3Xn9TH0SGshcCeDG5R+dqZuI
+	2QI3eA6UDcXcPlyVg=
+X-Received: by 2002:a05:7300:7312:b0:389:aa56:1ec8 with SMTP id 5a478bee46e88-38b27895f0bmr10621011eec.15.1798091756438;
+        Wed, 23 Dec 2026 21:55:56 -0800 (PST)
+X-Received: by 2002:a05:7300:7312:b0:389:aa56:1ec8 with SMTP id 5a478bee46e88-38b27895f0bmr10620965eec.15.1798091755914;
+        Wed, 23 Dec 2026 21:55:55 -0800 (PST)
+Received: from hu-junlzhan-sha.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a30030bsm51160905eec.9.2026.12.23.21.55.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 21:55:55 -0800 (PST)
+From: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+Subject: [PATCH 0/2] Add QCA6595 Bluetooth support
+Date: Thu, 24 Dec 2026 13:55:48 +0800
+Message-Id: <20261224-qca6595-bt-support-v1-0-a03ed9e00cf6@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,60 +115,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-OriginalArrivalTime: 24 Dec 2026 05:43:03.0419 (UTC) FILETIME=[A4A63CB0:01DD9369]
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMS1EPF0000008D:EE_|GVXPR06MB9679:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: ab27e190-706f-4bef-63b6-08df6180c743
-X-SET-LOWER-SCL-SCANNER: YES
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|376014|1800799024|261223233116899003|36860700016|4143699003|56012099006|11063799006|18002099003|22082099003|261026121527099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	gb0sMRFyPJLB1ACVIPbPsAPlmOf/MUW2BmQWTBC7s4fJT6YRbyeRLfQE8bbQC9noj0TL4jdUdXF40Go1mOarGp+ikF5eqXbWUBiJnnZBm5ut7Wm2LTFKpaNgzKvqbMFLA/PtcOIerbxzeFAzCFQgQLT23xwVzUcKVYIhogOKVAmTo6Z+3QyUgXen8CSGdq88foCXsKbtreVAA5m3kRsgDGWFfDvx7fiAKUf7i1EqH1Q0+wBQ4EablJaLf3xiLgxIKn9oUBuHMF3iRdBYvLtyilc3X7ECFcncyw+t2OsxiZMWsxNIF9PbHNYcED+ZLUPSrEh6ycdh/9yOEMEf1C6jcvFnBbFcrrOa14LeQthWPXP6er3khBFHtSQ/edVX4TUtODH0AdPn8+CQCVaTG7KEZuKidTlCgmm6Q6TZnSY7tLPzRf+9fDPNuvAQjMHnyqJVvXqTHr2EycKvPFhVX39PsdYf4FOGwZ6Qfpm0+zSJsbS5symFF9Q40pV2CoLv+gVGUXYktPBhdC3R8UiiVFoc87IyYYZCBDRq6UarrJ0TPnarUqgLMpugV8y8YG5NXMhUCxaLrN9R+1aVUWBbBYmfMzQ8QYfEQbqXIzFxU6BtHp60WVCn0qMm0E8r3cQOk2V1VECWgH/7vH/wtHShgV8KQ0pwKsHlOjS20SVkzD/mQTS1QP94th4DPAbh/XK64zNkPibasPpkwyNLMHTg4oRDYQ==
-X-Forefront-Antispam-Report:
-	CIP:193.8.40.99;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:hexagon.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(1800799024)(261223233116899003)(36860700016)(4143699003)(56012099006)(11063799006)(18002099003)(22082099003)(261026121527099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	cksN90ntIcZirhHJElO714YUMw4lwMx99DB6O2QWXuGReqU+7336HQE2onxxqZ5y9L1R3iqA+vJW/C5/RAszHLi8AJ2x64ud4kQWIUuqvv1ALInj7IQT8QmihhppLguav5MFeRYsLZ1J9kWN+VUSERQV0JgUu5ZMoD0yWWLi7ulazkdnt4FHG8/nQ6mEJXewAdKJIoL12FeAjgSza5Xo67Aw6pU8XYo6uLWLDPUl246rYsvu89jLc4soRg04Md+uIFAdsg4DVDBElE4HmNbLMX/7rCCR7lr9RB2xy1/mxfrcsQXhMNm0ed+gdR12GjPzkYKfqkVTEhi+mYAuxYPzyKgyhuF7p0ylnNxwm1IVwjELKsTLtlVN8RWB59gMKEtiTBGdwG2h1d8Eb4Ti0k78Pa0zuZhybxcrS9XDeUJ/f6Jd2m73YC4lh5PTzmff5g48
-X-OriginatorOrg: leica-geosystems.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 05:43:03.5750
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ab27e190-706f-4bef-63b6-08df6180c743
-X-MS-Exchange-CrossTenant-Id: 1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a;Ip=[193.8.40.99];Helo=[hexagon.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	AMS1EPF0000008D.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR06MB9679
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAOSzLGsC/yXMMQ6DMAxA0asgz1jCFkFqr1IxhGBad4A0DggJc
+ XfSdnzD/weYJBWDe3VAkk1Nl7mA6grCy89PQR2LgRvuiLnFT/CduzkcMtoa45IyMk0+ELVubDy
+ UMCaZdP9NH/3ftg5vCfl7gvO8AMF2yeZ2AAAA
+X-Change-ID: 20261224-qca6595-bt-support-21fac1145d0a
+To: Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
+        Rocky Liao <quic_rjliao@quicinc.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798091752; l=1223;
+ i=junlin.zhang@oss.qualcomm.com; h=from:subject:message-id;
+ bh=PwnekVCH15tiUi2WruesSlC0RVOkiGSoCHB2ybBATUI=;
+ b=LLqIi08OpkOG4y/mauNdoD5slYEOIgG28Nfv9Mu0wDe3pFpOGCY4zi5mzI3ftXG7+JYklBH60
+ hucWGj25O24CbAtxWC7e3hhqmG3dMm2NY/mTepAA8SUWdXVCpP9bgjn
+X-Developer-Key: i=junlin.zhang@oss.qualcomm.com; a=ed25519;
+ pk=ZA4/lUSk8PQ4+0CiVBCGwtV36u4sz9Xbuz/4rpeoVw8=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX1plg4b2ADoVf
+ M5+fIGl9wWxn8E/q4Xkz7xIh4cQjTcZM8Dp6B8+KWlrWJUu4sma9PM4FFUH7QR34/ev+7wIq+Ct
+ vWJPyWbhgMlgXxElOMNjW7vcKuBImmo=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfXyNTzsoWUP8bN
+ oV2JUaZzJ4/WVJFJi7uFewg+ORQThr7Be8+bGI5bwWrrvhYusslqiu6OGXeN93qYMFfbB3CIBe7
+ qfIp8uHmVKMjKDXVSClejUo8RDDhZtPGu4idE0ujMUrpe4qD9moE0ofdXdokSl0JJMswGxBto63
+ GrM5sqFxaG+TH/OFkquMIf/LONq60d4VFqFRcTDFseq2itcDpRFpIaVhU/NqiRuAaQEuNqNYpmh
+ 6+JXma8HoK2rF6t8o2YjqUJcbZGLUttEKzEMS19ANkbyOUi2JL9gKqK0mkiHZHxqMMaox0+U857
+ raivvuFRz5/FAifSuW5X9ZqcXb7RCwMYgQp/lZUr+KU7uTgMEXZAhunhOtkDQkckSruzM2MEHTr
+ 99JuifRI08Etycr1k7NY/1PTCE12jRNm6Uz+qmibieCy2qPLWAPnBtFPZqPj+DBPu1/18b5nGYC
+ nx9nyjWyMnET0iJTSAw==
+X-Authority-Analysis: v=2.4 cv=Tv1zFzXh c=1 sm=1 tr=0 ts=6b2cb3ed cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=qDYLbBkia_Ydw4uMt0QA:9 a=QEXdDO2ut3YA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-ORIG-GUID: _Ml9G1aonVMwh_S7QbhXyARCbXMUoFQs
+X-Proofpoint-GUID: _Ml9G1aonVMwh_S7QbhXyARCbXMUoFQs
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 spamscore=0 impostorscore=0 clxscore=1011
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240023
 
-On Wed, Dec 23, 2026 at 11:04:34PM +0000, Conor Dooley wrote:
->> +  max-speed:
->> +    description:
->> +      UART baud rate to switch the bridge to. Without it the bridge stays at
->> +      its reset rate of 9600 baud.
->> +    enum: [9600, 19200, 38400, 57600, 115200, 230400, 460800]
->
-> Missing default I think?
+Add support for the Qualcomm QCA6595 (Genoa) Bluetooth controller,
+a UART-based Bluetooth controller in M.2 Key-E form factor. When
+the PCIe device (0x17CB:0x1102) is enumerated, the pwrseq-pcie-m2
+driver automatically creates a serdev child node; no manual Device
+Tree configuration is required.
 
-v2 adds one. max-speed is now a cap with a default of 460800, the
-bridge's maximum.
+Patch 1 adds the DT binding schema for the auto-generated serdev node.
+Patch 2 adds driver support in hci_qca and btqca, including firmware
+loading with the "gn" prefix and wideband speech / valid LE states
+capabilities.
 
->> +required:
->> +  - compatible
->
-> The device is pointless without gpio-controller/gpios-cells, no?
+Signed-off-by: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+---
+Junlin Zhang (2):
+      dt-bindings: bluetooth: add qcom,qca6595-bt
+      Bluetooth: qca: add QCA6595 support
 
-The GPIOs are always there in hardware, so v3 makes both properties
-required.
+ .../bindings/net/bluetooth/qcom,qca6595-bt.yaml    | 44 ++++++++++++++++++++++
+ drivers/bluetooth/btqca.c                          | 14 ++++++-
+ drivers/bluetooth/btqca.h                          |  1 +
+ drivers/bluetooth/hci_qca.c                        | 21 ++++++++++-
+ 4 files changed, 78 insertions(+), 2 deletions(-)
+---
+base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
+change-id: 20261224-qca6595-bt-support-21fac1145d0a
 
-> Also missing supplies for vdd and vss, which should also be required.
+Best regards,
+--  
+Junlin Zhang <junlin.zhang@oss.qualcomm.com>
 
-v3 adds vdd-supply as a required property. VSS is the ground pin, so
-there is no supply to describe for it.
-
-Johannes
