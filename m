@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798129181;
-	b=tt8acQcxhf+xV/KTAlPW7XWQpmm/qx8sHlONUPJQQzC5rCPEVdhDlxsizAZfMT3arL4a
-	 0PoymSgClwruD43yHbrlphyYPEplatZcDv3PuC4w5vD9WE9i8U+wWs0W6lIK663OiV7RI
-	 l6fF5U+KFLd080G70vZxpHFQGCGQ8dSZf0QWLIk4q2x7h4hEbau8OSe/DPMDKNz9IAHUb
-	 QGUlAO03Cy3jK9W+8eE1eoCe4gPrSWo4hghf15xd2+aMdlzTD1/DC5VbPWgwyoLNrLGUU
-	 9wiRw3O/88v+wDnM5Q8iLz2rFHJFJxxPW/d0Sa4c3VXf4q86Ogozp0b8BwqUvsLp/Gg==
+	t=1798129182;
+	b=b6Olx3Hwe18dNReqZDIvm5KxdKFT7toacfsDgZxbYiC2e3bbGcXLImX31AyIUZKngUtw
+	 HUxdmVa1mQTybeFrg1LqWyEdmxzTjk1fV+hCHmgSvz+v/cM6zezdd2RrlKycCfp0ceO8O
+	 zVHBM7S+36QB/v7p0KE+u/IpXMO/hstPS/2NRtr1UZCD4wpIYtJkl0Mv3XY/2TYHwn242
+	 odEU7kL04dUnR5i0kMI4F6j98v5QQhxsmwXDGmkrv7JWI1VW2M6SfnCBg7d43+CnpBZi+
+	 V1Jz3EPcb4C67TyugaiadzQwVctt6vH2l6roGb6TE9rvHM2pDPydf6Q+K1OnjL67e5w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798129181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798129182;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cGodelc2QhSoXKaEQeRQbozd9dxbuGAEviYJKNd6y4o=;
-	b=DPd2wu0nUtLoFOzLmBA7oy/h7H4LIHB6yVr0asykpmdt325IQBFNZLW15ggZy4mUM9gs
-	 mFxyuWczUHigPgYMihGZQRzOiqcYqi5bIFs9/Kxb6Rko9e08W81hUSAqX0bKfGWAOQdoq
-	 UJizd9gvMhyU1mKnqS+7EIhFQRsg1EznbzpwGoq97RRttvasrJqNJkKcV0vkdg/U7nwl8
-	 e9Am8l4LNfFS32Ky773ouz5eQWuaYF5eOZqrTyVBWoa8030JYQSNvKaXXMC5HUBIWGUNy
-	 m6xZoZO/Lw+tWVTL0+fXLB978YgTWclmYENt6iq+fg/xvMan1kvtQAeGZIcJGnb2qAA==
+	bh=ztIMG411KyOQp9/cpBD1R8xE5G44M7q2URApGYaG3xc=;
+	b=L3MtnEDdZn+LOZlhilcEEImD41RCQk+qCKbPkXJ8RstiMVJU6ff0jZjIEYp8PHGxxe1m
+	 3iU3VWCAE9wkhMCFR5qQ0fBn3yS4fuBpJPbYPEyN9YpSvduNDC62KU+bCTtMZIco/Us0L
+	 pM72jVwNp0pjnnwSLILikzCIwTEp99Apk4IqhB04u59k6tv2/ClL/ca4JQVk8Y4LLnJM9
+	 LvfvT2cETvMRU7RkJO9DxHfN2cvUf2GPKL6PCxXcevLd87c56Ul6CRWcWbsYycCG//iTc
+	 uK9fz9KLxLgCTWhAp38OqG5UqKwsRKA8trweg0THT0M9bVyDxk6TzLwa7dOiCb+vvSQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FkzpwPpB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fc/FB+T+";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA6AF606A322
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 16:19:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 313BD606A31F
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 16:19:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FkzpwPpB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fc/FB+T+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798129181;
-	b=o6YD56LcpN8XtWPpxr/sgIHkfCWpMDxguZAx231AuaQq95DNzTpfPcz2GzFjQTycLWli
-	 pcUxF/GOWLvVoI7OtagcVXyxm+kZ+Nmfb0PZbv5IsgN6F2uzGDOu4dyjR6s30aLmTDwMk
-	 JuMG/y09vHuTmEeR70bPuIjcPuiyKKbN9vre8a7Px3QdiPoOXQ0W5N3ARDEnOmoUPNInT
-	 kXQhM0NLe608OcBDd/KZj4vg0o7IbTx4sYFnm4jEp1J1q9oLF8Hss2zxH/WhiP+Xuucf/
-	 FAxIQvfVrkOKAV8GzwuRkYSwgzvDWr7TfwaEayCqRrblZR1I/uG52nRPTUHefyHtN2g==
+	t=1798129182;
+	b=fwInpW4n8C4+WxsTFrzbGq4rhGUWFrP3j1GpugJCrDoG4QovGniMDq1gw1kcGm8+KM8+
+	 80p6ZVd9azj5qRMS7M4FgtXLVpBAe4Ah4b3aCHxxei2z56qSi5qFOq3L5+0j5kebw1HRl
+	 VRw6l4j5Bu9Zcdk8z5zGkOKz+873kgXRjAy8iCFYdsHlAxmHQ6w+7hOKsRh8wvaf7OMQw
+	 D/53301hbPopdN8ggLgCoLMLg8Ik2SOIbkkLtIDkfhRrskYyARgsqw3w1Shf1YmcV0+hs
+	 9sZWkLdMbdLqHAhpPtsdHcJmHSMRpHoQe/L+odUXT20u6eW1ANalfemxDbRt5vOfIiQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798129181;
+	c=relaxed/relaxed; t=1798129182;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cGodelc2QhSoXKaEQeRQbozd9dxbuGAEviYJKNd6y4o=;
-	b=H6n+dtAMVDcvpw6Vx8ZWSrK6AuG0ysmfzcOpm5lKJrsO4OVSVE9n4TM588KUuAHU3xSo
-	 I8/jgtBFvZtr2WVW2JuMIX8JBp2Wm2JHzNsXJDfdngH4a+TY00GCYZrwLPGF9nTmFeVnv
-	 kgeFRr5MixxKSRJ+rUKOdXKU0stxQU3fBZ8OCoGGVy4llv5QCWxI4J1ijqFaKdhmM0RO5
-	 09gf3vnauFzQ+kfJPchuelgAa0YTvDDHyTfEX4HAcqPDsZU5wkMcin6BGuxr6o/wPFxuo
-	 Cx6M6pajdGx4Fh7PMPP7FLbt7d6s3n1YLqJAct/hMJ38IN8/ueF0jbhmD19zBVkpbkA==
+	bh=ztIMG411KyOQp9/cpBD1R8xE5G44M7q2URApGYaG3xc=;
+	b=pTrkIrgUBujfZ+0vurCqVEx1+MeqNNXY+0llWy1FBUkrArTr/VWNEJbFp3ux8dfL0efa
+	 POqEf3Iv1YxJ/yClVSq/6Ba7k08s4BiCXE6DisjC/VsaDI9kycBqS5b3e3JOtEMdap4w/
+	 NmTAqWLJhTVb8L5pFhBp4cVuYfpHxyTuu+KfyLrYgUuVbh7xQ48BZVknlePfeNRFwdI7T
+	 E4axcabDEHTYSjsczqn0xoYBVGnT1kfCsaHtohOJPYTEbtyQ27vFvGxlfDq1mSnbFkbPt
+	 td54zmwFHFgv3ottYoR7gUTkd7Orjim06vGh2TYPYoIX9g5WLZum7Rdjt0Dg4vYjPBg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 23D9A1F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id 64B3C1F000DC;
 	Thu, 24 Dec 2026 16:19:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798129181;
-	bh=cGodelc2QhSoXKaEQeRQbozd9dxbuGAEviYJKNd6y4o=;
+	s=k20260515; t=1798129182;
+	bh=ztIMG411KyOQp9/cpBD1R8xE5G44M7q2URApGYaG3xc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FkzpwPpBH4lbPdf55f6P7q4cBsmCvIQRCHs3JiTsy3r6qSRU/IfUxudi6Y1QaOzXS
-	 gf4gP5IXcQVsi3MR10rZ8HQS7xvWokx9Sf+f08sokVJkie/G2GB3hVeIdxn5bgcpvs
-	 rnMvWJErus6QRQVD2JD6DMa1jZArxSS3EUF26jhf9QMPSDX0tZn2BpHdV3qoHY/RzX
-	 zVdVVQpdolApVZMQBQZ1pha6e+SJ5QMq1p5h31IZ9sy1K0lEbinQmqzPCe+zYn8I9d
-	 URYsslXpSgGjXZ76aF8DpNjw33n4907N4QZemjkeCZuUudl6IIohW2CuvwXKL6Bhqi
-	 6eZpeC/66LiCA==
+	b=fc/FB+T+apCG5shAoxGRKYuO0Tj7X3YfMF81bxZF+LQeiS6D5CBwbmJDLA8w/8rbh
+	 MXgxUjJKswqe5HdE/cmq1vwiv2IUtPtgKac9i29gWjlLk3B36P4FMxQkxsi7/gO0Jc
+	 +STaSAh02VsHCxtSC3aLhVSMz8JCFQCg7Cmw+03mEYgAyad2mCEZVavTYP9jZczaK2
+	 DwAD3cEBdtC/lCicxqUHx1mY8y0qGhwN+5NWDlOdtVOhlJ0tn6cooSmI5NGwjo55Vy
+	 8+68XkOn6nHBmvcrXKzO8O+qoi5RAVc/TBrIOM5h7Zkz6TrMpvp/kzZFx5d4xuz41d
+	 yXy9Iy3V1R03g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AB24C57605;
+	by lkml.kernel.org (Postfix) with ESMTP id EBB305760D;
 	Thu, 24 Dec 2026 16:19:40 +0000 (UTC)
 From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
-Date: Fri, 25 Dec 2026 00:19:39 +0800
-Subject: [PATCH v2 2/5] arm64: dts: rockchip: Add lid switch to Cool Pi CM5
- GenBook
+Date: Fri, 25 Dec 2026 00:19:40 +0800
+Subject: [PATCH v2 3/5] arm64: dts: rockchip: Add speaker amp and HP detect
+ on Cool Pi CM5 GenBook
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-b4-coolpi-genbook-dts-v2-2-ecb1fac4b5aa@vip.qq.com>
+Message-Id: <20261225-b4-coolpi-genbook-dts-v2-3-ecb1fac4b5aa@vip.qq.com>
 References: <20261225-b4-coolpi-genbook-dts-v2-0-ecb1fac4b5aa@vip.qq.com>
 In-Reply-To: <20261225-b4-coolpi-genbook-dts-v2-0-ecb1fac4b5aa@vip.qq.com>
 To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
@@ -94,11 +94,11 @@ Cc: Andy Yan <andyshrk@163.com>, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
  Ruiqi Liu <Pnut@vip.qq.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798129179; l=1908;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798129179; l=3392;
  i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
- bh=EOYyTt3RyqPns7gt3bQT5rGRJ83BxI0uweP+IMt9TVE=;
- b=erG7SdKeKq+uC0GIUAK2tu0POtu8r/rwsJvAcDuGaInG5w8dOjwPQg2QIMGjKVwLmKT3eoXo2
- qphgxTW7muTBvvVYen0bGlli0Fa30lX/pzvU8beC0h1twmJq3Ex2d/4
+ bh=eTrJhCdK4MLIrreSQGuYgnpC5PuOseXl9aFqLw8JTNo=;
+ b=F027NrWObT3IC4H+KnY7xcb5oTmDMDd51mF7CyMNt/n1itjnMxJT5QlxktIiwZtxAbE2vSjFM
+ 9LeW0hxjR06DTpzRYgFd2sVIOByUqPKtEmSZDa8Hg9TuiiIJDMZJan2
 X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
  pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
 X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
@@ -109,67 +109,109 @@ Content-Transfer-Encoding: 7bit
 
 From: Ruiqi Liu <Pnut@vip.qq.com>
 
-Describe the Hall-effect lid switch on the Cool Pi CM5 GenBook carrier
-board using gpio-keys.  The sensor is wired to GPIO0_PB0 (active-low)
-with internal pull-up, 20 ms debounce, EV_SW / SW_LID reporting, and
-wakeup-source with wakeup-event-action = <EV_ACT_DEASSERTED> (matching
-rk3399-pinebook-pro.dts and rk3566-pinenote.dtsi so opening the lid
-wakes the laptop while closing it does not).
+Replace the inherited generic audio-graph-card node ("rk3588-es8316")
+on Cool Pi CM5 GenBook with a dedicated simple-audio-card node named
+"coolpi-genbook" to describe its GPIO-controlled stereo speaker
+amplifier (GPIO1_PA6, active-high), 3.5 mm headphone jack detection
+(GPIO1_PB5, active-high with pull-up), and separate internal (MIC1)
+and headset (MIC2) microphone inputs without breaking the shared
+rk3588-es8316 ALSA UCM2 profile used by other RK3588 boards.
+
+VCC-supply is intentionally omitted on speaker-amplifier because no
+carrier-board schematic is available to verify the exact physical power
+rail feeding the amplifier.
 
 Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
 ---
- .../dts/rockchip/rk3588-coolpi-cm5-genbook.dts     | 24 ++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ .../dts/rockchip/rk3588-coolpi-cm5-genbook.dts     | 54 ++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-index 37d7b82ad..66e641d99 100644
+index 66e641d99..dfb53b360 100644
 --- a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
 +++ b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-@@ -6,6 +6,8 @@
+@@ -16,6 +16,8 @@ / {
+ 	model = "CoolPi CM5 GenBook";
+ 	compatible = "coolpi,pi-cm5-genbook", "coolpi,pi-cm5", "rockchip,rk3588";
  
- /dts-v1/;
- 
-+#include <dt-bindings/input/gpio-keys.h>
-+#include <dt-bindings/input/input.h>
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/soc/rockchip,vop2.h>
- #include "rk3588-coolpi-cm5.dtsi"
-@@ -36,6 +38,22 @@ charger: dc-charger {
++	/delete-node/ analog-sound;
++
+ 	backlight: backlight {
+ 		compatible = "pwm-backlight";
+ 		enable-gpios = <&gpio4 RK_PA3 GPIO_ACTIVE_HIGH>;
+@@ -38,6 +40,40 @@ charger: dc-charger {
  		gpios = <&gpio1 RK_PC0 GPIO_ACTIVE_LOW>;
  	};
  
-+	gpio-keys {
-+		compatible = "gpio-keys";
++	es8316-sound {
++		compatible = "simple-audio-card";
 +		pinctrl-names = "default";
-+		pinctrl-0 = <&lid_pin>;
++		pinctrl-0 = <&hp_det>;
++		simple-audio-card,name = "coolpi-genbook";
++		simple-audio-card,aux-devs = <&speaker_amp>;
++		simple-audio-card,format = "i2s";
++		simple-audio-card,hp-det-gpios = <&gpio1 RK_PB5 GPIO_ACTIVE_HIGH>;
++		simple-audio-card,mclk-fs = <256>;
++		simple-audio-card,pin-switches = "Speaker";
++		simple-audio-card,widgets =
++			"Microphone", "Mic Jack",
++			"Microphone", "Internal Mic",
++			"Headphone", "Headphones",
++			"Speaker", "Speaker";
++		simple-audio-card,routing =
++			"MIC1", "Internal Mic",
++			"MIC2", "Mic Jack",
++			"Headphones", "HPOL",
++			"Headphones", "HPOR",
++			"Speaker Amplifier INL", "HPOL",
++			"Speaker Amplifier INR", "HPOR",
++			"Speaker", "Speaker Amplifier OUTL",
++			"Speaker", "Speaker Amplifier OUTR";
 +
-+		switch-lid {
-+			debounce-interval = <20>;
-+			gpios = <&gpio0 RK_PB0 GPIO_ACTIVE_LOW>;
-+			label = "Lid";
-+			linux,code = <SW_LID>;
-+			linux,input-type = <EV_SW>;
-+			wakeup-event-action = <EV_ACT_DEASSERTED>;
-+			wakeup-source;
++		simple-audio-card,cpu {
++			sound-dai = <&i2s0_8ch>;
++		};
++
++		simple-audio-card,codec {
++			sound-dai = <&es8316>;
 +		};
 +	};
 +
- 	hdmi-con {
- 		compatible = "hdmi-connector";
- 		type = "a";
-@@ -296,6 +314,12 @@ bl_en: bl-en {
- 		};
+ 	gpio-keys {
+ 		compatible = "gpio-keys";
+ 		pinctrl-names = "default";
+@@ -164,6 +200,14 @@ vcc5v0_usb_host0: vcc5v0_usb30_host: regulator-vcc5v0-usb-host {
+ 		pinctrl-0 = <&usb_host_pwren>;
+ 		vin-supply = <&vcc5v0_usb>;
  	};
++
++	speaker_amp: speaker-amplifier {
++		compatible = "simple-audio-amplifier";
++		enable-gpios = <&gpio1 RK_PA6 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&spk_amp_en>;
++		sound-name-prefix = "Speaker Amplifier";
++	};
+ };
  
-+	lid {
-+		lid_pin: lid-pin {
-+			rockchip,pins = <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_up>;
+ &edp1 {
+@@ -298,6 +342,16 @@ &pcie3x4 {
+ };
+ 
+ &pinctrl {
++	es8316 {
++		hp_det: hp-det {
++			rockchip,pins = <1 RK_PB5 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++
++		spk_amp_en: spk-amp-en {
++			rockchip,pins = <1 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;
 +		};
 +	};
 +
- 	usb {
- 		usb_pwren: usb-pwren {
- 			rockchip,pins = <1 RK_PD5 RK_FUNC_GPIO &pcfg_pull_up>;
+ 	hdmi {
+ 		hdmi0_tx_on_h: hdmi0-tx-on-h {
+ 			rockchip,pins = <4 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
 
 -- 
 Git-157)
