@@ -1,57 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798129713;
-	b=Ham/mKX3BAJWJDSksgFKVaNY85wMCBuL1AlpCxmwAqGgvRTL1VTIvE2ZtlTFGoyK9sqN
-	 f8lU7DAR9ZOUTMx9zR4S6Pu0eBTuDxjlntqg9iMOn7naEeqc7FuU2A/H3Aa+cK96sBWl5
-	 uRwFz61oUbD1X1+tiUijjXW4bjNo6+LB7vwYQaIpGGDKI8z7sjXQblOy8YLz3uBi1kwzV
-	 kyz7aKuvD9CyCUtuMZi6eXdhYnOiH90Zvb+d8g6FDD1F2UjOYcTbhAwgR3giv3g3Plvtq
-	 xnnrM0qltT0vkJZ/hClMD+bOM0Z4xJ01OaWlcDmi7OTPpsKuZRiXw7N0hQPr1SVLHuw==
+	t=1798130184;
+	b=dGBLInNK7PofHvEm9oZXHwe8aUL7QaN927MPgOdWeFiGhBY1f8NNKyU6Gt7+3JgXmb1S
+	 9rtTiF9y9M8NTjF0kYQvqhQ0mFUGoHKQiN/PwnxQxAA50IL1/AJuuCkgdsi4NKh2chxLF
+	 3wjugEzGVsxB1vDorXyvvNmJivwYS2iSP6fdw54COYHD+01qwS+qqmlLXW5tb9+/Mfu60
+	 hd4n58mn7tTtJnHkEDOtJ4rTTIDJnWgs1KAFejQ5qDX5o7JZNOiG91+osO9utCebk+YT1
+	 mr89/+XOk/75d2DPvtEaCcLEramQKOkD2rmpmmQ0eJCctDena/xj8+BaJ12C+X73LAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798129713;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1CB7sL5VS/tdW352OPnd0h+XKjH6RBiF3qzqOCiIQyk=;
-	b=FI2j7HW6td09vX90aHecq1BKGfBj33Oe1VforwoiM97kzIxn3iTp69bcpitMHLv9e5tI
-	 UOkGPKAVomu//7QSsEKAV8aIQZG1Ui7s/0YBN9fXVXSOrvIRIldxLSv0t0dRLu21lmB77
-	 X54j8EbKc//inNAULg1zxzHppT8jusQpLsSXdJxJBxmcc73Da5CGMztb9519ngVMKwIgt
-	 4t/tjBxNJ0Qc4oiQIbsOL7zDKG3mSk7c5ZSEHBW6jBZL40rll0X5yIQrGJJ5qqg6BHD+L
-	 0wk9kgzEiWBvd9DMWNoyjdu5/qbOrBG3WSOzgdva1yFhuKqxppDok/GQrx+rV+myMBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798130184;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=33RMEgGJCSI4kpXAbBWifQGtLtOcmrDrSAbkkNu7Fpk=;
+	b=KA2T+ZcaCnc3XeUFF74f0kbepckzWpVQWFEBY/y5y2OLMu2gMixisMSanU0nkaT16kaK
+	 Efhan5kCLsvcPQ9/NBzkFjZUhqLK/VhICF6YL7nW31pnresi9oL41O0d01qeZmO3mxeau
+	 cSfdb0cmz3xXQkbFkb2YJU571qI8wlM+O/R5biCIp6uCYQsH9p8OpRi0MOdWAZvIC9y9V
+	 GVjAlkT4hQ5p/RYvYGdmoXrvglrjSvPnnBRI0w2/jqJABK7OsqIrTwDPCb7lLpnS8ze9A
+	 0/OJ9e18L+HX1Bj9OJ6uL/mUwbLd4HLkf3paEm1xCB4HQhTiaoWDDqAsJIZSrsx+xeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWVnuufA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Loo8++W8;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A5E606A31A
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 16:28:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B0E606A321
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 16:36:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1B0E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWVnuufA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C7541F000D9;
-	Thu, 24 Dec 2026 16:28:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798129713;
-	bh=1CB7sL5VS/tdW352OPnd0h+XKjH6RBiF3qzqOCiIQyk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jWVnuufARqwSEkQAkPt9ZDxZflSAmjHix1D0vUVwHqiwXtH6hsQk7soEzomQsuU8t
-	 cYNGQSNXFZbRWszb+BarDciuQmBj4AUtYJIHEUYnDKL9Dev/g5joaZl6fMI9YKwGhm
-	 +UVe+gStKQjnCoaa3cGX4AOTzbeRFs3LC61R9LS6Uw8urpvuToFytDz8BGl9XuHFjA
-	 +XYrcKc689bnUC7/9Jt30xcXoqH7GkMMKPdzN3e28bAd8Uhs81u9Dbnntr/cZ8a+m2
-	 /KUeV6q9/ASAA/t+ymJKrb1gS1Ynj5Qa+HI6KKU6eZGYAnORtgoTQmA/rQi47zhCS6
-	 hWiOl8Zvg0GOQ==
-Message-ID: <sashiko-outbox-287509@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/5] arm64: dts: rockchip: Enable USB-C sink role on
- Cool Pi CM5 GenBook
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ruiqi Liu" <Pnut@vip.qq.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225-b4-coolpi-genbook-dts-v2-4-ecb1fac4b5aa@vip.qq.com>
-References: <20261225-b4-coolpi-genbook-dts-v2-0-ecb1fac4b5aa@vip.qq.com>
- <20261225-b4-coolpi-genbook-dts-v2-4-ecb1fac4b5aa@vip.qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Loo8++W8
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1d1abd4ecfdso581942c88.1
+        for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 08:36:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798130183; x=1798734983; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=33RMEgGJCSI4kpXAbBWifQGtLtOcmrDrSAbkkNu7Fpk=;
+        b=Loo8++W8HhjZBKVI3QTn8hz+xJn2xvLo7/Z1V28T0FKN/SNrLIJmET2Qt5qNL+wwPG
+         BuIb89Eyk/0+40kv6whn3Ri8LeXiosICEhJVES04XcFQ6wwiIIbgSNgO0DNnQ2NjRmr5
+         lvofetnCj20/P3GsgBksfFGNMgnBAOa+OhrtopHJUbh5CUCC+SyQPQMarAKkpdbN4tpN
+         OiRKUtVJ+coiV9TeI0VXbFyAnj6eyFi0FmXAfx2PW5kbWXA4GkabPjAG6duPxulDcJse
+         pNTOMZ9U++qy9uJN1JZ+yl2JjeQOiDOuFiNPGgUkoFj0DT3rtGi92M4NzEenBLE5SX/h
+         tv5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798130183; x=1798734983;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=33RMEgGJCSI4kpXAbBWifQGtLtOcmrDrSAbkkNu7Fpk=;
+        b=vAah/Kdn5g8VXO9/nBvwYnUbm27NQIakQT3VhsWZObgRcHJiggDa8lG2k/KOwZenot
+         hMf0fRsv77XxDfkEck0OdGwbFle5kyYjzNsTt0l8feKNprbrxz6yl8MTIZ9YMVqAjRIU
+         Zm60Ex2zkKi0gLGWot3v6zSRVc4fonQhhbscBZJURBEimowuoCT80MaaEFFffO5cRF/M
+         FlvDKAGJ04kIhdEElI9P2FPcOgFewC8KRux/be+7P4mqNdmlG8teJ4c4qAS0HUYVGgE8
+         psE7AQOYr0nqhIPnAFUo22eoyeYKvcwBZwJ7nS2Xd9vFMOa/0mGDnNZWX4GMZCojI5w3
+         +T/g==
+X-Forwarded-Encrypted: i=1; AL+hErGc+sIqZPurgVTBuVUHv4Tq179GeeeFQP+Jpuw78nYTNDxjiZEDUUPRpV12zFCobmuKJHGt9QEzbz6t@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGckyVMTwAQj2cJevwDP5g6XOmzTXZCNeWhMvtBsgLqkp3UDDF
+	DBwoCnSLmgqR061ZgSzJ6DRdQu67WOfS+RrISOIrb86vI0Iv8FzGJ3yk
+X-Gm-Gg: AZFdTZcwXXnBk0aXgHdiOQwdqulqOY6/X48TczdMy3TyZM5X0OGm1reDG8hoRQLAWKo
+	P0uIaZ9SyXMg2xPDt8wAJn7VAc2CfTKSbwB5hqSuXxVWnDckO8XjGTS7uZl4JAIdXv8oiogTR9z
+	ftAbHAWz2hAMg9Bjj9ZR+whbwCQaCFzFL9/7DttEu2FqPFSsN0geS/hkDD5fEgGBVs4Qhkpjmqu
+	o/cMlUjnpT3puZRMVhSu6Kz3Mwx4Yr6Ukrs3mng79318ZSnRj8hx5XwXS2ckwY2Jxddh7gWkET+
+	6iOSP0528tIGnaXfFFxPAR3bQZTwtDrJvwWCktP1V3phg0YnO7SF0/0UB8Eke+1n7LEgO5KxjCN
+	hMeDaX1+/CU2rKUIa2adhCb2rjLZ3htpLhLJUl9tedxFJfBcimpwgJDveQCVUQF6Kz59Nkw+xnL
+	qxQARYnf/Khfxnxllv6wL4ulnTqBvbSXA408Tt1xvmG6rnVZlOsdonuV03dFSrCOHJ1YoYzeyQ1
+	Aymrq5uKwTwMm7rcusNSSzVgGKUpHD5+4paU3EC2kW/T0AIpSJuUkDarXd/ZChDxXcf7Srgjqq7
+	Ly/unUVgQWdaAmlC6DUWRBkFOujyZdr9OpU07TQar2yaPsyGgN/3NJVSbHCCRDcznwF+kOB57lW
+	tKd+cEp9eamKpAtnEOYS7f8sNyvvBVW1GH+omOoCMrAGgeoiwnFfY6J8MhkPYGnsAkhk6sJlFqO
+	RT0c/PRfkohg==
+X-Received: by 2002:a05:701a:cbc5:20b0:1b5:f62f:962c with SMTP id a92af1059eb24-1c9b60cecafmr8187967c88.5.1798130182683;
+        Thu, 24 Dec 2026 08:36:22 -0800 (PST)
+Received: from rahuls-x2elite ([14.139.157.20])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm53521117c88.0.2026.12.24.08.36.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 08:36:22 -0800 (PST)
+From: Rahul Pon <theflyingrahul@gmail.com>
+To: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
+	linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/3] media: iris: add mahua platform data and enable qcom,mahua-iris
+Date: Thu, 24 Dec 2026 22:06:12 +0530
+Message-ID: <20261224163612.294-1-theflyingrahul@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
+In-Reply-To: <20261216-mahua_iris_enable-v5-2-524f89fa4c91@oss.qualcomm.com>
+References: <20261216-mahua_iris_enable-v5-0-524f89fa4c91@oss.qualcomm.com> <20261216-mahua_iris_enable-v5-2-524f89fa4c91@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,55 +113,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 16:28:32 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: rockchip: unreferenced usb_otg_pwren never
-  applied to GPIO0_PA0
---
+Hi Deepa,
 
-commit 93bc8253a5e74690101eff88fe87155e4d728b3b
-Author: Ruiqi Liu <Pnut@vip.qq.com>
+On Wed, Dec 16, 2026 at 11:15:57AM -0800, Deepa Guthyappa Madivalara wrote:
+> +	if (platform_data->num_cores == 1) {
+> +		if (select_core0) {
+> +			inst->core_id = IRIS_VCODEC0;
+> +			return 0;
+> +		}
 
-arm64: dts: rockchip: Enable USB-C sink role on Cool Pi CM5 GenBook
+On my HP OmniBook 5 16-bf1xxx (X2E-84-100, Mahua) the video firmware
+refuses this core, so H.264 decode and encode both fail.
 
-This commit adds the HUSB311 USB Type-C controller on i2c4 in sink-only
-power mode with dual-role data, wires its OF graph to usb_host0_xhci and
-usbdp_phy0, and changes the usb_otg_pwren pin bias to pull-down.
+I tested with qcom-next (tag qcom-next-7.4-20261222), which carries v1
+of this series. The code of this patch is the same in v5. The firmware
+boots and the decoder and encoder register, but every H.264 session
+fails with:
 
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts b=
-/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-> index dfb53b360cf6a..ba0eadc93661a 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-> +++ b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
+  qcom-iris aa00000.video-codec: session error received 0x4000003: fatal error
 
-[ ... ]
+An earlier 7.3-rc4 based kernel, with a local one-core change that sent
+the same core ID, failed with the same error. It had the firmware's
+messages enabled, and they give the reason:
 
-> @@ -380,12 +422,16 @@ usb_pwren: usb-pwren {
->  		};
-> =20
->  		usb_otg_pwren: usb-otg-pwren {
-> -			rockchip,pins =3D <0 RK_PA0 RK_FUNC_GPIO &pcfg_pull_up>;
-> +			rockchip,pins =3D <0 RK_PA0 RK_FUNC_GPIO &pcfg_pull_down>;
->  		};
+  vDec_SetProperty_c2(2421): Configured core 1 is not supported, Monitor=88000800.
+  vDec_Start(2951): Configured core 0 is not supported, Monitor=88000800.
 
-[Severity: Medium]
-Is usb_otg_pwren actually applied at runtime?
+The firmware is the one HP ships for this laptop, qcvss8480.mbn:
 
-No device node or pinctrl hog in rk3588-coolpi-cm5-genbook.dts or
-rk3588-coolpi-cm5.dtsi references usb_otg_pwren.  Because pinctrl only
-applies states referenced by a bound consumer or hog, GPIO0_PA0 stays in
-whatever state reset or firmware left it in.
+  QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
+  BUILD_TIME: Jan  5 2026 14:07:39
 
-If firmware left GPIO0_PA0 driven high while usbc0 runs in sink-only mode,
-attaching a host or charger can cause VBUS contention.
+"Monitor" appears to be WRAPPER_EFUSE_MONITOR. My reading is that the
+firmware takes bits 28:27 as a mask of disabled cores, and bit 27 is set
+here. That fits what I see: HFI_PROP_CORE_ID 1 is refused, while 2 is
+accepted but never returns a frame, as vcodec1 does not power up on this
+chip.
 
-Even if usb_otg_pwren were claimed as a pinctrl hog, a pull-down bias
-cannot override an active output-high GPIO.  Driving GPIO0_PA0 output-low
-via a gpio-hog or a fixed regulator node (as in rk3588-coolpi-cm5-evb.dts)
-would ensure VBUS sourcing stays disabled.
+vcodec0 itself works. Windows decodes H.264 on this laptop with the same
+firmware build. In a trace of its driver, it powers only mvs0 and sends
+core ID 1, and the firmware accepts it. The Windows driver uses the DX
+variant of the HFI properties, so the check seems to be only in the path
+that Linux uses.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-b4-coolpi-=
-genbook-dts-v2-0-ecb1fac4b5aa@vip.qq.com?part=3D4
+Could you help with these questions?
+
+1. Is bit 27 expected to be set on Mahua, and does it mean that vcodec0
+   is disabled?
+2. Which value does WRAPPER_EFUSE_MONITOR have on the board you tested,
+   and which firmware build did you use? I have not tried
+   vpu36_p4_s7.mbn, as I expect this laptop to accept only firmware
+   signed for HP.
+3. If the firmware check is wrong for Mahua, can it be fixed, and can the
+   fix reach HP's signed image? Or is there something the driver should
+   do differently?
+
+I can test patches or collect more logs on this laptop.
+
+Thanks,
+Rahul
