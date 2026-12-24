@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798098622;
-	b=upboNmp6Rx4hDwJYpCqsxF/4I9KmqKEe5oQY7lZyDq4AIvcBNEG8qP42IdXfv1xAmaEK
-	 S6AxTZfGbBp1NquJQdjOsVT0ZzxZYt/BXNTbAHuPkrrUEotWXvPGxFseZHF+MTGuwGGXC
-	 veQTtY7DPUuzqVc4xgU/ZxC6UR9FJPFZeEowiM/ZIyI3jpKaLN9OKrhPQC/B8IbCbIewe
-	 /D6vMfFqytfbAa5OSzOmz7+lsKJPohri63AAaBqVM+vhJewNQMMUdAMB5WmJ+0Padw0pU
-	 THWpI31yZiKcLvbik6Nl8zqenPT6V5pplsyHCO/Bpks4nRocYRS73Z0afaNque6TPag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798098622;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JGkSH6EB49Is2o3rY9Gysi6JMVTLMf1JDP5y15DXY0A=;
-	b=x4SyA94i+GlEEzYVj6Itp8w/fijIspegSfQJgBBnYMnqZXAMw7LQTR0VtSiLfqdcY5qa
-	 12i3W/worDxHGpWHrk/va6BDs5L4hw74xt4fEtmLvYo1dd2Nt9kkbr/KR3fuWsFtFw3u/
-	 gIXxTO9u33R1MzS2VdkwQW/3AIrnj1qNyE522j96toq+Vr8TdvLat6xxEB5wbG/G1ml3J
-	 5dlPlW01tCawgQkZvRtl+kwmImktI2wDajbI9Zlue4fMk4bfN0krrSMPr8GzlOp0rUNeN
-	 VCNY9PLaU9owkr6ah8zH79HT/WxYiKX4tWa8L/IsIL2yzomOhxrLthHPTG0imhsc6dA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLWf5bbL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798098643;
+	b=EFDq7cG+1We4pKG2nxIww0pDmm9GhcG6cAKop5DzV4QYKl7qRe+soyl/S6uQ9la3dxwY
+	 VVCu4ZSJ8TI+Em2qU/JfCa48BjgAUFBozWSywOVOTi/gyVZGiIiXIk4QPVG4fq0s5LGsh
+	 kblAD0N2KdMJEHHGvEzClMvGGbbtPJ+/85wGFP8SruU6TpUNMl1TCpqZm82m1NQ91OMxU
+	 Y4oJqWVHOdi6aG6Kp31mn82r9V1/OEfUvdwUcSwhls+P0xWTMeUq2uX7a3t88Jc9GctIl
+	 n8GgVDpja06yJaFR2c/UcyiZFp5v67QjrzYb08A0PULOxWNbYI6MUL8eHiaqdEWnVqA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798098643;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3S6n8YTlqdWcvHkMdgLisEM0tjSTbMdenP+Rl7CITso=;
+	b=JrU3CIHhSm36ybo6i+BhWh4P3fYYY+PaX7W/S1weIJYQNxmGZaKkRth0MDSF/QPM7lv+
+	 i5NcWz5LSETMrrXEy0IyvqVPjtKvjZPLBIqje67sDGxJEPAhTT0OFXU8glltbmd885yLr
+	 CVknJWmmyjkG2Z+xwkRs193tDo2PTcYmjmIWe05fMIwbxvczmIDUipYfuuUB/8FBev6No
+	 AohTdgo6TPK22eS1Z8moSI/gkZx4HQKnTmg8pZDLlXhkCIasDGzS4OLM+IsawnszHOLTb
+	 6YSnJaN7wOu1tYPWdHO+mbk4i3gZGR+8eTO18I7oMz//g3aIcOMTqPBg1it8Hofyvxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZwfgI+de;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A336606A6A3;
-	Thu, 24 Dec 2026 07:50:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66B8606A31A;
+	Thu, 24 Dec 2026 07:50:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLWf5bbL
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798098622;
-	b=eqz211Biur0MV0XO/kOA+fzHFJ71YTdMzRwgdckMfZ1R6zToJGV8vvsf0QAcRuEV90Kh
-	 6TuLtDYiPT3euhKpVf6Osvc8mDjzmOXOvcb338b9DsPN9TmxAgv6DeFZhfRB294PSjVzk
-	 yE8BdZ/A7vyRvDd//DE46uglyp6eK9udU8JFShafGgbN7foHLPBXnPjfsAaw1nJcr7m+0
-	 evi5H0JmabxFH+gw2tfHEWmW/E3CJOJfeYDtWBi2TAtV/kstcqpj/8O32CSUdoHu8K7IG
-	 9MIbS43sHcRe9lj+NR38+IsrjJFjkjSN59WX51CxxHPmJzOZ4B32ASX3NUP2kIPmVKQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798098622;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JGkSH6EB49Is2o3rY9Gysi6JMVTLMf1JDP5y15DXY0A=;
-	b=VSor+dSU2s0Wp+WShfh3qIT2P0YKhlHKTXb+K3nk+As/y7TYXjg6rgPEg8DxrpQ3jEOb
-	 GWIO1EEhZBs6vMsqxGpSY5aFUtq8S9SnSyoZDdfTMFA4e1CdCC3Qc8DPqsupvdBlqWW43
-	 xFxS+EURqND2tpKO19tjbIirwI5QG5CyGoQ8fzwyLLnSxrlLs5ODYSM5rGkUZ0tCr0g/f
-	 AQNRD3bMalNqh49mze6QiJMAc353CdnT7mt93haZMUnFyk5oHH0zCaTE6g3OhVzeXdrKh
-	 Ue/laOljHxXKZjTn0Q9UmCftVI1T6bVagLkX9r/fkQuWnC4Zzdi+iejjwFTjk/gXGhA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4F5AE1F000DD;
-	Thu, 24 Dec 2026 07:50:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZwfgI+de
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35D0B1F000D9;
+	Thu, 24 Dec 2026 07:50:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798098622;
-	bh=JGkSH6EB49Is2o3rY9Gysi6JMVTLMf1JDP5y15DXY0A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jLWf5bbLrMhWLO18MZuShKXQCsYkovk0Dmub8uD+/2baOnuI8f8z1FQ5CqCqtlkSA
-	 4dZ0p/5dbhe5CAhbYFyGVNfXLw5uWcMHZuOPS8I0fRMKl0e9gYjo3PqDIQq76zimV6
-	 Y5zNJXsW73M2x9eTAZBGqjcFMw5n8wShFtQe+j2b3tjBG1QbTJus4AIJX6RKr0tEj0
-	 N4uEv+mmvsp/cd6wMgpWaR6Og2VjxX+oy0jJSUVukN2C7JMzQLXmZrlQWTaovqLznG
-	 e6Vqw5Ktde8TYRmefc99j6tzBtqpowJsh5LOeY4ZiE295YSSyUsoTL5FcduxRIoxVm
-	 hCgyBPY1sIToQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CBEB2573FB;
-	Thu, 24 Dec 2026 07:50:20 +0000 (UTC)
-From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Thu, 24 Dec 2026 08:50:21 +0100
-Subject: [PATCH v3 4/6] media: venus: add MSM8937 resources
+	s=k20260515; t=1798098643;
+	bh=3S6n8YTlqdWcvHkMdgLisEM0tjSTbMdenP+Rl7CITso=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZwfgI+deQuocwhqhKpPRYGCll8zk4/jChIMcGTnmmAtR/6sBp1YhoedSN18bDmeGU
+	 XU/Eu6ch67r6kDSVYriDGqp19EKVeaB2jwgVtXiIbGf9zb9WFH4qRYtEZYe51vWH7c
+	 PR8wFA9mX27/EoP4b8sVGVaBukrNXOTpO8X6Krkyr2LY+s0RQokGoVkdmpSMaGW6cf
+	 bxLMFMruSIMBWzdkr+4sWaptDFrRCR02B+qSwBxvlkspAFgufSyT6gsxkTpEKy5Blz
+	 yXhsG+BHJM1TY7dkvPgnwVJ8WduA/8nplZnOZOU1WnaWDQ6261Xb8VXHJH/rEGH+g/
+	 U4CES4HZE4z4w==
+Message-ID: <sashiko-outbox-287026@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] Bluetooth: qca: add QCA6595 support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Junlin Zhang" <junlin.zhang@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261224-qca6595-bt-support-v2-2-7c2117cba675@oss.qualcomm.com>
+References: <20261224-qca6595-bt-support-v2-0-7c2117cba675@oss.qualcomm.com>
+ <20261224-qca6595-bt-support-v2-2-7c2117cba675@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,140 +60,120 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-msm8937-venus-v3-4-9e01cb0176b4@proton.me>
-References: <20261224-b4-msm8937-venus-v3-0-9e01cb0176b4@proton.me>
-In-Reply-To: <20261224-b4-msm8937-venus-v3-0-9e01cb0176b4@proton.me>
-To: Bryan O'Donoghue <bod@kernel.org>, 
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>, 
- Devon Openheim <devopenm@proton.me>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798098618; l=4188;
- i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=vSQ6UqPoMMf+OovN9RZNfj9Tn7FCjTalU6EfnErn3TU=;
- b=tntuTSeWQ1O1SHdHatu+7Yo9s1yFrm2GpgsV3nluOA2MbbmNvKyivMaFeJoqrg8CTiqDY8bsa
- LO6YMDrGiMIBjpkfo2AYw2oJ3nri6hWw2tLuTE5fiUCypssseC8ZR6O
-X-Developer-Key: i=devopenm@proton.me; a=ed25519;
- pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
-X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
- auth_id=1792
-X-Original-From: Devon Openheim <devopenm@proton.me>
-Reply-To: devopenm@proton.me
-Content-Transfer-Encoding: 7bit
+Date: Thu, 24 Dec 2026 07:50:42 +0000
 
-From: Devon Openheim <devopenm@proton.me>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] Bluetooth: qca: omit QCA_QCA6595 from
+  qca_disable_soc_logging() switch
+- [Medium] Bluetooth: hci_qca: omit QCA_QCA6595 from baudrate event
+  drop/wait
+- [Low] Bluetooth: qca: unconditional qca_read_fw_board_id() for
+  QCA_QCA6595
+--
 
-Add MSM8937 frequency table matching ftbl_vcodec0_clk_src_msm8937 with
-worst-case encoding loads derived as floor(freq / 2316) from downstream
-qcom,profile-enc (cycles-per-mb = 2316), downstream bandwidth tables for
-encode and decode sorted descending with 10-bit columns zeroed (10-bit
-is unsupported on MSM8937), and msm8937_res using HFI_VERSION_3XX, the
-cx OPP power domain, and qcom/venus-3.0/venus.mbn, then register
-qcom,msm8937-venus in venus_dt_match[].
+commit 69db17e473695925acccad0db984b9ea347f0338
+Author: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Signed-off-by: Devon Openheim <devopenm@proton.me>
----
- drivers/media/platform/qcom/venus/core.c | 68 ++++++++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
+Bluetooth: qca: add QCA6595 support
 
-diff --git a/drivers/media/platform/qcom/venus/core.c b/drivers/media/platform/qcom/venus/core.c
-index ad10d9746..ac27ff209 100644
---- a/drivers/media/platform/qcom/venus/core.c
-+++ b/drivers/media/platform/qcom/venus/core.c
-@@ -753,6 +753,73 @@ static const struct venus_resources msm8916_res = {
- 	.enc_nodename = "video-encoder",
- };
- 
-+/*
-+ * Loads derived from downstream qcom,profile-enc (worst case: 2316 cycles/mb)
-+ * as floor(freq / 2316); higher loads clamp to table[0].freq (360 MHz).
-+ */
-+static const struct freq_tbl msm8937_freq_table[] = {
-+	{ 155440, 360000000 },
-+	{ 138169, 320000000 },
-+	{ 133234, 308571428 },
-+	{ 103626, 240000000 },
-+	{  71740, 166150000 },
-+};
-+
-+static const struct bw_tbl msm8937_bw_table_enc[] = {
-+	{ 244800, 841000, 0, 0, 0 },	/* 1080p @ 30 */
-+	{ 216000, 740000, 0, 0, 0 },	/* 720p @ 60 */
-+	{ 194400, 680000, 0, 0, 0 },	/* FWVGA @ 120 */
-+	{ 144000, 496000, 0, 0, 0 },	/* VGA @ 120 */
-+	{ 108000, 370000, 0, 0, 0 },	/* 720p @ 30 */
-+	{  97200, 340000, 0, 0, 0 },	/* FWVGA @ 60 */
-+	{  72000, 248000, 0, 0, 0 },	/* VGA @ 60 */
-+	{  48600, 170000, 0, 0, 0 },	/* FWVGA @ 30 */
-+	{  36000, 124000, 0, 0, 0 },	/* VGA @ 30 */
-+	{  18000,  70000, 0, 0, 0 },	/* QVGA @ 60 */
-+	{   9000,  35000, 0, 0, 0 },	/* QVGA @ 30 */
-+};
-+
-+static const struct bw_tbl msm8937_bw_table_dec[] = {
-+	{ 244800, 605000, 0, 0, 0 },	/* 1080p @ 30 */
-+	{ 216000, 540000, 0, 0, 0 },	/* 720p @ 60 */
-+	{ 194400, 484000, 0, 0, 0 },	/* FWVGA @ 120 */
-+	{ 144000, 360000, 0, 0, 0 },	/* VGA @ 120 */
-+	{ 108000, 270000, 0, 0, 0 },	/* 720p @ 30 */
-+	{  97200, 242000, 0, 0, 0 },	/* FWVGA @ 60 */
-+	{  72000, 180000, 0, 0, 0 },	/* VGA @ 60 */
-+	{  48600, 121000, 0, 0, 0 },	/* FWVGA @ 30 */
-+	{  36000,  90000, 0, 0, 0 },	/* VGA @ 30 */
-+	{  18000,  45000, 0, 0, 0 },	/* HVGA @ 30 */
-+};
-+
-+static const struct venus_resources msm8937_res = {
-+	.freq_tbl = msm8937_freq_table,
-+	.freq_tbl_size = ARRAY_SIZE(msm8937_freq_table),
-+	.reg_tbl = msm8916_reg_preset,
-+	.reg_tbl_size = ARRAY_SIZE(msm8916_reg_preset),
-+	.bw_tbl_enc = msm8937_bw_table_enc,
-+	.bw_tbl_enc_size = ARRAY_SIZE(msm8937_bw_table_enc),
-+	.bw_tbl_dec = msm8937_bw_table_dec,
-+	.bw_tbl_dec_size = ARRAY_SIZE(msm8937_bw_table_dec),
-+	.clks = { "core", "iface", "bus", },
-+	.clks_num = 3,
-+	.vcodec_clks = { "vcodec0_core" },
-+	.vcodec_clks_num = 1,
-+	.vcodec_pmdomains = (const char *[]) { "venus", "vcodec0" },
-+	.vcodec_pmdomains_num = 2,
-+	.opp_pmdomain = (const char *[]) { "cx" },
-+	.opp_pmdomain_num = 1,
-+	.max_load = 352800, /* 1080p@30 + 720p@30 */
-+	.hfi_version = HFI_VERSION_3XX,
-+	.vmem_id = VIDC_RESOURCE_NONE,
-+	.vmem_size = 0,
-+	.vmem_addr = 0,
-+	.dma_mask = 0xddc00000 - 1,
-+	.fwname = "qcom/venus-3.0/venus.mbn",
-+	.dec_nodename = "video-decoder",
-+	.enc_nodename = "video-encoder",
-+};
-+
- static const struct freq_tbl msm8939_freq_table[] = {
- 	{ 489600, 266670000 },	/* 1080p @ 60 */
- 	{ 244800, 133330000 },	/* 1080p @ 30 */
-@@ -1232,6 +1299,7 @@ static const struct venus_resources qcm2290_res = {
- 
- static const struct of_device_id venus_dt_match[] = {
- 	{ .compatible = "qcom,msm8916-venus", .data = &msm8916_res, },
-+	{ .compatible = "qcom,msm8937-venus", .data = &msm8937_res, },
- 	{ .compatible = "qcom,msm8939-venus", .data = &msm8939_res, },
- 	{ .compatible = "qcom,msm8996-venus", .data = &msm8996_res, },
- 	{ .compatible = "qcom,msm8998-venus", .data = &msm8998_res, },
+This patch adds support for the Qualcomm QCA6595 UART Bluetooth
+controller, including firmware naming, speed and power handling, and its
+devicetree match entry.
 
--- 
-2.56.1
+> diff --git a/drivers/bluetooth/btqca.c b/drivers/bluetooth/btqca.c
+> index 2b186de8f64da..428c21f899e08 100644
+> --- a/drivers/bluetooth/btqca.c
+> +++ b/drivers/bluetooth/btqca.c
 
+[ ... ]
 
+> @@ -860,7 +864,8 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baud=
+rate,
+>  	/* Give the controller some time to get ready to receive the NVM */
+>  	msleep(10);
+> =20
+> -	if (soc_type =3D=3D QCA_QCA2066 || soc_type =3D=3D QCA_WCN7850)
+> +	if (soc_type =3D=3D QCA_QCA2066 || soc_type =3D=3D QCA_QCA6595 ||
+> +	    soc_type =3D=3D QCA_WCN7850)
+>  		qca_read_fw_board_id(hdev, &boardid);
+> =20
+>  	/* Download NVM configuration */
+
+[Severity: Low]
+Should qca_read_fw_board_id() be called inside case QCA_QCA6595: of the
+NVM switch instead of here?
+
+When firmware_name is set in devicetree with an extension, boardid is
+never used and this EDL_GET_BID_REQ_CMD command is wasted. When
+firmware_name has no extension, the branch below calls
+qca_read_fw_board_id() a second time back-to-back. Moving the call into
+case QCA_QCA6595: (like QCA_WCN6855) avoids both.
+
+[ ... ]
+
+> @@ -985,6 +996,7 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baud=
+rate,
+>  	case QCA_WCN3991:
+>  	case QCA_WCN6750:
+>  	case QCA_QCA2066:
+> +	case QCA_QCA6595:
+>  	case QCA_WCN6855:
+>  	case QCA_WCN7850:
+>  		/* get fw build info */
+
+[Severity: Medium]
+Should QCA_QCA6595 also be added to the qca_disable_soc_logging() switch
+earlier in qca_uart_setup()?
+
+Every other SoC in the >=3D QCA_WCN3991 group disables SoC logging after
+NVM download. If QCA6595 firmware enables diagnostic logging by default
+like its siblings, omitting it leaves the controller emitting unsolicited
+debug ACL packets on QCA_DEBUG_HANDLE through hci_recv_diag().
+
+[ ... ]
+
+> diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+> index 7b4a5ac4f4734..cb877da9be261 100644
+> --- a/drivers/bluetooth/hci_qca.c
+> +++ b/drivers/bluetooth/hci_qca.c
+
+[ ... ]
+
+> @@ -1521,6 +1523,7 @@ static int qca_set_speed(struct hci_uart *hu, enum =
+qca_speed_type speed_type)
+>  		case QCA_WCN3998:
+>  		case QCA_WCN6750:
+>  		case QCA_QCA2066:
+> +		case QCA_QCA6595:
+>  		case QCA_WCN6855:
+>  		case QCA_WCN7850:
+>  			hci_uart_set_flow_control(hu, true);
+
+[ ... ]
+
+> @@ -1561,6 +1564,7 @@ static int qca_set_speed(struct hci_uart *hu, enum =
+qca_speed_type speed_type)
+>  		case QCA_WCN3998:
+>  		case QCA_WCN6750:
+>  		case QCA_QCA2066:
+> +		case QCA_QCA6595:
+>  		case QCA_WCN6855:
+>  		case QCA_WCN7850:
+>  			hci_uart_set_flow_control(hu, false);
+
+[Severity: Medium]
+Does QCA_QCA6595 also need to be in the QCA_DROP_VENDOR_EVENT and
+drop_ev_comp switches in qca_set_speed()?
+
+As done in commit c81ab223fd9d ("Bluetooth: hci_qca: Wait for baudrate
+change event on WCN6750/6855/7850"), sibling SoCs answer the raw 0xfc48
+baudrate command with an HCI_EV_CMD_COMPLETE or HCI_EV_VENDOR event.
+
+Without QCA_DROP_VENDOR_EVENT set, qca_recv_event() forwards that
+untracked reply to hci_recv_frame() during firmware download, and the
+driver skips waiting to confirm the baudrate transition completed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-qca6595-bt=
+-support-v2-0-7c2117cba675@oss.qualcomm.com?part=3D2
