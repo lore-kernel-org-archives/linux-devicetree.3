@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798091942;
-	b=4Rvhd+juYqdQZK50BRob7uwCZ8CvZ9gzLAl6cZnue2tK44MQX0bYjIZIEy7NJFbphHpM
-	 8SP7YiNAUgM/VL7WjiBGktfn15/TCBBM8sDrGbZULgEvY82ZL+Msu0WhrLJNwVBuxnSO4
-	 lFpMWKBQOSbQDKxTk6ateyfDmc8YQrL+pK5heG1puZJEII3q6She7YHJdgxkCGFeYxEi5
-	 i3DHqkyvJygTJ9pmp7VrbQUkDE6ZKEPJOg5m8xf9CrcnVP0XkOnX5lXwSXdH3UQR7EF5E
-	 Sjja6Yq8PqpaQzrDcSvVKeKDI8tQ8l7NuEyLxmMK/HWpqZYIDWYNd7H2YVEB9IkZBpQ==
+	t=1798091952;
+	b=PtvzIFmZPOzFGHLpYFvrwmyFoasQ08Bsub0rksRukdAdvwiQZ5WBiO+m5WpjdDDb1FN7
+	 Jo/Piq3/2ygbJaaTrab776FSL82m9SajPOADEG2kt/s7+9hmH8KjQBfmKS/6jbML7Am3B
+	 mIKq5LCiQT68SoMyuTm30HiNIsKXedTTe1rIDeCL0u2F9G9taNJM9CLmCRQsn2qM4pNf2
+	 aMnzDdM94McDbmoOefDjDNa1ZR8z/CAB5IfWwgzVQ+HmYeLqSa3hHsn2Y09mWdL+8MZR+
+	 hynTexuZI0WacNBzh8xwgViC7O7aOwaptejc8Eoea38OAgLW9snB5sOcB3uai9Q0afQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798091942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798091952;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=tZV53C2hukTCRgXzuSejeuq+OuFNyMujrhFtYbLx21o=;
-	b=rLtnPV6J8rCT+yTzBazv7WdNyyYQ6geThXsibe55lWcQZCHS+8+a0xUP1j8kWaH4HoJd
-	 T4RBIsGPpqCiUvug2QUiL+clbJWdqHynmpNONYm3E1urT80zK9kai/MGA5pBOLmW1LdD5
-	 cdnnHZlx5OkEGRVm/Bsje7RtXwP5pmT83FXoCcAHKgKVhrkIM3qqDVjgkySskWV3vaYPc
-	 BauBbdKTRd52+eiuwteeqJX2vE8KA7lTHwbD8wL6QTFceos98Zddp64VcoifS8X1FYlcj
-	 tfoUwQu/pTyP+y28WejIMLv9CCU0irBUX14DKOm9xK7BxcuBK5hqaWUfxDWEIWj7i0w==
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=WFz8VhLTY3/rElytJCU3hoy5Envpv50ZxQC1oUQpQB8=;
+	b=wh7b8pxdMQSiWwChXPh4+OGRBWQxmR353Lsh+sfg1E2Zg49vcTmrmn0t9bZ+7o/Sx0X+
+	 ZJ5fCBXmGTzF8HSQVfpUAjBSiDY3FjpdUF5jjkwsnI7yzEPIXzvqq/xZel0RVvwBMhbVx
+	 8Eo/yYtn2JOLPbRlCPANE9JIs4fvH2zfGro0c5pp4pr7H2vnpLLESKuh2dh5P+9/AJtxn
+	 cBKmUfPJr5Twpk/pYBusdUTUjiecuR1wflLfIdfbIBcfrj9fNIFkKv/nhB6Ru6MhgXNHu
+	 sGUBNbaMMV7YPZ5CavAGMZ191Z13tAziHCqAUUFf5icNKJjhVe4dHUmkG5h/ahVpnZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j46GQVOF;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IRSfaj9A;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kb7mgeYT;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d20E2qSs;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8528E606A336
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 05:59:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8528E606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B471C606A31F
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 05:59:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B471C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j46GQVOF;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IRSfaj9A
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SNTY804712
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 05:59:00 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kb7mgeYT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d20E2qSs
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SbqR742477
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 05:59:11 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	tZV53C2hukTCRgXzuSejeuq+OuFNyMujrhFtYbLx21o=; b=j46GQVOFf70c1pXf
-	cSz2VRvyIhMkPHDjh7J6aplTUi9iMyROPhdbHMB5KptmurcbX3mg9ByH1pq2fKlT
-	YIlqdABb8SEK67+ti65n2hFC4aDanlSv81Is6GrZZ4DLC+29vb8rii32dB3nsMRO
-	A2kMJIzckUxPU9LhhqtiEC7qq9WFtvI0/z3gfLn0PoJwNevvNejWYmYcZ0WNYaq/
-	dVnsG87k4OsLyFuWgI17t4oLzF7guOFZGPy9QFpO2drBMeNz5QBLOFh73xQ43llM
-	ltcYCDXi3DnyUHKPMlyC52jTDAs1YZc2QDMiSxuciYIqDQ1/JzqnK5SOdFqSnp9l
-	7MDc9g==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr9stbqt8-1
+	WFz8VhLTY3/rElytJCU3hoy5Envpv50ZxQC1oUQpQB8=; b=kb7mgeYTm3a/ECK7
+	PSKZv0Qz87VtYWSqhR41PjE6G22v+XeTPeXK34GG594XZ76Z5Q+X2QnhVJGN6W2j
+	OQoLDE6UhxI+AGyKOj2fTtHTPTnm+GCN0t8n5bBMNOjejQeQP/J11LXm4sp5jJ/V
+	kykhgj879zKJ4eAr8BX6a676mpHWAlHVxGCdPezb16EcUwFC/J6K/EJUl/vrybTT
+	Ni/eLH6nAMlahO/OYOEIkoHl4ozhEXSv1aOYkLnP4Sowe1aHTnqL6w/PwTuQdjem
+	835EhJLCAt7BJkPOSK3dl7I90wacgz0dYLuwehyPMl2RoK9w6F0lhAoNfLrOvv2b
+	S+6r7g==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrfxnjbxc-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 05:59:00 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e0e9e61bc9so2039604b3a.1
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 21:59:00 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 05:59:10 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8f250cd2241so1479424b3a.1
+        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 21:59:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798091939; x=1798696739; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798091950; x=1798696750; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tZV53C2hukTCRgXzuSejeuq+OuFNyMujrhFtYbLx21o=;
-        b=IRSfaj9Aad40qPZGgGJ7HAuhX0FoldZHxekzCUsUreQ0Xqy+oE6SxV04+Z882mTxQW
-         yAZMfo1mnVzoiPfgsukumtiCpUN9R6C85vlY41OTJwmX7ilbiNtdDWkyWgnIHayMSLUu
-         8mDrDHjntAIIBYsvDK+UdS1hEGWfQwsaFFoQ2twvTZCRipbIE1cNuvVaA/D/8H7vPR1C
-         VRv9+cUWJodm5n82ACEP+A8oVN9A38pIqhzEfQwR0hRxV9gctfY6CJXT6su2Qxp034p+
-         mg1OwAj5jJ6O/dMZqmQGwP2Zk/WhzY1VGZaVH2KNcISKWahbQIKAoWlKoWLSJ/2+vCTS
-         E2NA==
+        bh=WFz8VhLTY3/rElytJCU3hoy5Envpv50ZxQC1oUQpQB8=;
+        b=d20E2qSsOhmwb0xk5ihIVeFSlY2/ybzfFLQqYXVxCZHBmrtvP4YeWlWC6LdQsCTqCT
+         bsGYGbxykPlaw5BzmHJoYrGfBEU4KDsC/vOLE1Dz+IF00iznC+nJbsTDyRmdHoj7nJPT
+         ES0CPrHicVGOCy5LBo5LP4Ri4EEyslLgTRzv2xCqTxbVEMpFKk84jeUsh9dmb6xuEO+W
+         sUp7/2mqK0AFzpIh5Mvmem2L/cRR7KSEXqGPFiQalUKnIIWartRrhrlOfzgYGvKCGasH
+         HcMQiR3CXdHttOXdEh+k+IxyOiFQLrQk2zKYgLowaD1/C3asQSqQbQfs+VKOPlGD88f7
+         GxVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798091939; x=1798696739;
+        d=1e100.net; s=20260707; t=1798091950; x=1798696750;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tZV53C2hukTCRgXzuSejeuq+OuFNyMujrhFtYbLx21o=;
-        b=m7kXxl7Cvylg8MYlH21/3ZGdoo2MP6QVM3s1/LTQXSOht8HepvLnXm51wwsaUEeM5u
-         tfeJNXBW24O9Lqw2nH+iKuza/wivWuQw3+8BBcVFJ8mc9NA1GJvgLewCDIWF67KmViC2
-         Bx6YFqRLgUlVyTA2b5gwfzLSWZyPjdDPDPdN9Y9Fk/TvPHyJHHe+rRBzvEs/F5bn/KVg
-         oTH4O/NlqQ9UuoL6s0/4eXXRMqeLXsPBTuSgSzGA7eycwbTjARn0tlVJ6saxMkl5NPwb
-         YBeowscBFVilDTo+PxrvDm9euFTnFvyGxy3JW/bLZOW7g0IZFg2SObp/dNsm3ddbl/nE
-         nlLw==
-X-Forwarded-Encrypted: i=1; AL+hErFA+lTeYCp9uXOIGlF1/3AawtK3b7hve9tGFq5eYwxWB3Ox1yknWJj5w+T4+vdRQi32E0NUD7K6Mm4J@vger.kernel.org
-X-Gm-Message-State: AB4q+uEOTd8lYXZLmD0FETNforPEEtpBxabwJBHMvrwAb6mMuPQOy+yH
-	em4++FnOkUA1DK5tZ4k70heMor3Vb2BgGGQXmgBaCXLBRarADZEelcfG2PTaPqEvxR1NnnIJf5I
-	+8gZXBueS6JcoOjnoVLhaPBwgG7NqdpYf+lyOUgtpl9QXU5Latc5E6NlnrPdFzFoT
-X-Gm-Gg: AZFdTZe6qc0jiBFEpih+xpP/NhU9fcHf8M3EAFgnnywIyZPSCyM5lLBRqo8saToRxR4
-	F6MO+pTMtwCCEOZoqiSgdOFVCOFNIIwDCwi6qUsrttVSU8nO86roJG76sG9lLDnRistSNdn0I76
-	J3CGFJffdMS23iOkA+M6lHRji5cXhAWNDthivJkrBBOUjcweWNoYGZkyYqGCj3GYD5KgcFmZhYw
-	84NGpRkJy5q7/arbC5wyVz034T5xBW5fixS2NFstNC8o4tMUExtFSU9LMTLhcVF1e7qlEZN21aD
-	hjed+Ya92Gi0FfmoLqiEvyffMoKuJIx92VgfoIDErdFkqcerxXHT6A0/5FMN6bX32Dn6czeIu1I
-	MBCPVOwQvaj3bGQ2JiPrvBDISZSDqfIwklFtX/q5P/iZ8qYDQfQUOJADyBZWZL5aJ6J4uR92ofw
-	A4VhE4LOcYmaK+2DP20uw=
-X-Received: by 2002:a05:6a00:8012:b0:8f2:49f8:84df with SMTP id d2e1a72fcca58-8f274e2651dmr6277493b3a.53.1798091939123;
-        Wed, 23 Dec 2026 21:58:59 -0800 (PST)
-X-Received: by 2002:a05:6a00:8012:b0:8f2:49f8:84df with SMTP id d2e1a72fcca58-8f274e2651dmr6277470b3a.53.1798091938537;
-        Wed, 23 Dec 2026 21:58:58 -0800 (PST)
+        bh=WFz8VhLTY3/rElytJCU3hoy5Envpv50ZxQC1oUQpQB8=;
+        b=I5S5LAczUhJmSRRKa8+LhKEeziRIcLBsgKab9e7/tNmgafwu5hVw6GoAt2O5FSKusW
+         k4A1XgRSv6d0FuQIO+0WwT+habQMKQ7tnaJsWHMzpIEdwTM0cVAWJPEcyV/ebtoPCDcV
+         nvrYh/qismcadgT1+u9E6qMc+8gx6SeJ5fgeFCOI+hnTSZd1VqoNHfiez4lWrd5uf0iV
+         lV6Ohfsx9Y3A4UQJynhWJbw5UWY4R0GbiPIuw17+oCOujZXVXbMX19QQbAkkBdwCwYXP
+         r6k3J3PfdDMAvtA5SoeK65Zx/Bqc4pdMTgkMnACPcJvHyiJEa63HWP/Ec3keMahL2LoB
+         3jsA==
+X-Forwarded-Encrypted: i=1; AL+hErFJMHJ25SSCbUPTIWg+KIbQykh3tuzQerZLMvx04PSJkv0qxZZv76w0BEDfl7LIGi1BAYUvo0ikSLFe@vger.kernel.org
+X-Gm-Message-State: AB4q+uGI3+aDpbQAiRIQg/PZRQ/YErnNobzhaB/hO6w/Xbpsb3o6Rhed
+	J1qnmKyg7Rg7vpSxvas+570CP1shDqh+xVocbJD/0rc21Vd72hirw20BpBdDtvKx+zdMMY5VE3P
+	qR8I4wCxhPDc8vpXRCKf7/MLqYkIJKKTjgp2Zo5N/uR0nXbIBz9m1Ip6yr3/S8xMN
+X-Gm-Gg: AZFdTZc0xZSFLYOqA8Cnd8ZZNmSwwkT6OJRTouJfRM4cydGYTSsLAO301MVyjTufAN0
+	jA0eUfTV7umVXboG3VjpdX0xteWQGAnAT4QePx2IYwD0NGn8Os37IUr5kF+3a6BtiJ8zgExpLbj
+	DpoSJnFQ93AIxmUwBSXUm+BE1jYfct4LvG0sBXaOTl6bQgxUgXo35hBV2KKkv9XNSGDKVww6rD9
+	T0O7ESagZqieZyA224v1ZivmeqAqSdZKsYgu2kfhr+nZVqxlN/39H/lZ4buEWKII+Ndqdo2pWiU
+	3E+YskpC5AfPGaNdj7Pm2l6BAfsG6O/Mwxyfv3XvUDAkEB7ou4sOVx7KYYbW9ryegzzp66C/ydP
+	decEdL8WPumw1sPKNSJDKYiVjHylpD0ZfA7zsrf/+c/sg0IImgrecWVG4B0RozuQMZhmG8wMmlY
+	YnAZZHXOSuOmnjKSzEIAY=
+X-Received: by 2002:a05:6a00:800b:b0:8e1:b0bc:37a9 with SMTP id d2e1a72fcca58-8f274c64b7fmr5594837b3a.9.1798091950123;
+        Wed, 23 Dec 2026 21:59:10 -0800 (PST)
+X-Received: by 2002:a05:6a00:800b:b0:8e1:b0bc:37a9 with SMTP id d2e1a72fcca58-8f274c64b7fmr5594796b3a.9.1798091949522;
+        Wed, 23 Dec 2026 21:59:09 -0800 (PST)
 Received: from hu-jshekhar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm12490778b3a.21.2026.12.23.21.58.48
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm12490778b3a.21.2026.12.23.21.58.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 21:58:58 -0800 (PST)
+        Wed, 23 Dec 2026 21:59:09 -0800 (PST)
 From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 11:27:09 +0530
-Subject: [PATCH v4 09/25] drm/msm/dcp: Handle asynchronous HFI responses
+Date: Thu, 24 Dec 2026 11:27:10 +0530
+Subject: [PATCH v4 10/25] drm/msm/dcp: Add generic HFI display commands
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -117,8 +117,8 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-jshekhar-dcp-v4-v4-9-cc623f1deaa0@oss.qualcomm.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261224-jshekhar-dcp-v4-v4-10-cc623f1deaa0@oss.qualcomm.com>
 References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
 In-Reply-To: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
 To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
@@ -154,461 +154,755 @@ Cc: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
         linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
         iommu@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798091829; l=14116;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798091829; l=21834;
  i=jayant.shekhar@oss.qualcomm.com; s=20260925; h=from:subject:message-id;
- bh=vqd30H//hVvN8+bkjKyNDG6TexnYFYCZehmrWakelQU=;
- b=6aCBtGh9JxjsHidNbjyABxrtRYiwv/igNU8OfLYYTRBrvVqxG2t4SlU/hDgt879V+Aj4J0GD8
- 9dWzBzvrnyzDH1PTkBKQpxLQ8zrUbGwW+MSrxHWm65jZtVSb0Zc79Kq
+ bh=q8pQhUwgYbqP3A9ul40QsdG+uvYd4xstU22DtJaOAVo=;
+ b=d8MdP/TVT4oSo3KLydfA+EbEkA73aml2MgAWbpjewkksgFYqxV3znQ84C0G2Z8Z+YlzbkkceX
+ 0ZDhjLae6qFB26xKdIuwkxugJG1SqXyLnf60UCx8Bs8C98G7QjwD/jb
 X-Developer-Key: i=jayant.shekhar@oss.qualcomm.com; a=ed25519;
  pk=saYTwtCCpug4b0Hz0jHFoATgDtdhFVicwMzDJo2z5ZE=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfXyM3fQ9EJ8c8W
- bPjZYldYH3hEdMEgPbX6doyA0br+YN+1eWAp/nxgBXAcNbu/HyNMZWnPP3HOkNNrCDFgX/OO2EA
- Tmsr+2QtMxrNn+V6z9PLdQ2SYTC+jLw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX9QLhM97VvcbY
- tKGPYiapSlb4bprWhNKDcaE/CZlSPdkBJpBOxe8B7UOQ7vFwnxVAlwIf40tzR9Ep7DKgPIuyvJQ
- t8r3UpKxWNJMVUFlb5GBg3MLCwofhHB2eXD0BeWgsICXBktezc3nNYo/ekAMiAo9nZFEq4a1qA1
- 1rUiqQYE/DnLAarqcr1uSpBSg3o7MC7cish6kRmXLV3xUCU/wfio/L9AjcQRG9gIRWw9GzYajAs
- d0bz3+lyBmpKiMcYJH0S2xHKr3pOCUPDlXoEcUeUe+XUAfauYCNmetpMAY1xfh/RUDByAyuVXJo
- cEuezu4SzDboTRCzEAv1dwqGioU4MzEggzUQzJAqicKuE7E38/YCVf2rzBbFUV1rq4sr1cpl7Tq
- zhH9CA1HE5TAzVCEvOEHhZf/847ejTlXadqC2nK8vJN9ziI+LhIpIUkhYP+m4ailnJtK32DTBKv
- G4nOybuKlqajWCXdB1g==
-X-Authority-Analysis: v=2.4 cv=Tv1zFzXh c=1 sm=1 tr=0 ts=6b2cb4a4 cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-GUID: nIAZdXxJ3_XQOW-2y1Qo5XCqhNMAnUCz
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfXzI8jklSJUR9i
+ FFa5KV/cbDtaNSydd5731wlPK/JE78kUUUNvMyvDEq6M2z5QCc/6PWnfPIV1VuQZO7GDYbex2mJ
+ Me8WkrZWSeD/F2PqM8v9NWqYvYgGz/BkzVaZLR4UasLPyvcCBGaWwoH/vSBCn0mQAi/FvMiLvKF
+ bNstw+PES/JCr2qtsUsUpfZVrknGM2HCWlnuBX//Awi1gttVg+2YjhQ9m3yLqWQ5qHIW6avkUHh
+ cQBY7TGAxAF4BYJgDfhAR8jtm043PbBAgcbSh3YcvSAe6RxEnHAReqamHOJxEQLsygN0wtRvLYN
+ J9zAAI2OBwy27z7iVPaTFsVogTydeC9NeummgkJ1tMAeNc+1pgvsasNV2079g0iSdr4wVtxenZR
+ 5vK7StvBjYOO/v1jk55CYvShZrEsr4tLKYXlmBajFFuPfz9KpwoQIbtfEL6Zd2CB+8kJAHB3zP2
+ PM9Wu4rJyOMvgrOfZ5A==
+X-Proofpoint-ORIG-GUID: nIAZdXxJ3_XQOW-2y1Qo5XCqhNMAnUCz
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX4w5PZBhAf2sx
+ wtTad+uEmFXSf1ZDxan9lyCuY0cePdnl4hT8r08AE1/a0zs5IWRQmKTsP2ZshbxmbswSBWt6b1g
+ 1QFCl2VOL7h9tetjmTX/XQgSH8MI1X4=
+X-Authority-Analysis: v=2.4 cv=J4U/fwnS c=1 sm=1 tr=0 ts=6b2cb4af cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=V-hixniTzbwhkIHIihYA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-ORIG-GUID: zz3y9WrZ59Hm7-UwVV0AyxSlfN6QsQ8g
-X-Proofpoint-GUID: zz3y9WrZ59Hm7-UwVV0AyxSlfN6QsQ8g
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=774e4zUhkogwTaAuxCcA:9 a=QEXdDO2ut3YA:10
+ a=IoOABgeZipijB_acs4fv:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 spamscore=0 impostorscore=0 clxscore=1015
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240023
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
+ malwarescore=0 phishscore=0 suspectscore=0 spamscore=0 impostorscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612240023
 
-Handle HFI messages that are not synchronous command
-completions. Capability discovery, resource voting, and display power
-control produce asynchronous responses that must not be mistaken for
-ordinary command replies.
+Translate DRM display state into HFI commands for the firmware-owned
+DCP pipeline. Since Linux cannot program the display hardware directly,
+KMS operations need command helpers for resources, CRTCs, planes,
+bandwidth, and frame sequencing.
 
-Dispatch display events, cache capability payloads, deliver
-power-control notifications, and defer resource-vote processing while
-preserving the existing completion path for synchronous commands.
+Implement generic display command helpers and encode capability,
+resource, layer, mixer, bandwidth, frame-trigger, and scan-sequence
+state into HFI properties.
 
 Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/dcp/dcp_hfi.h      |  41 ++++++
- drivers/gpu/drm/msm/dcp/dcp_hfi_core.c | 246 +++++++++++++++++++++++++++++++++
- 2 files changed, 287 insertions(+)
+ drivers/gpu/drm/msm/Makefile              |   4 +
+ drivers/gpu/drm/msm/dcp/dcp_hfi.h         |  29 +++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_crtc.c    | 169 ++++++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_encoder.c |  60 ++++++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_kms.c     | 325 ++++++++++++++++++++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_plane.c   |  63 ++++++
+ 6 files changed, 650 insertions(+)
 
+diff --git a/drivers/gpu/drm/msm/Makefile b/drivers/gpu/drm/msm/Makefile
+index d4b233c17031..4a6101395987 100644
+--- a/drivers/gpu/drm/msm/Makefile
++++ b/drivers/gpu/drm/msm/Makefile
+@@ -75,6 +75,10 @@ msm-display-$(CONFIG_DRM_MSM_MDP5) += \
+ 
+ msm-display-$(CONFIG_DRM_MSM_DCP) += \
+ 	dcp/dcp_hfi_core.o \
++	dcp/dcp_hfi_crtc.o \
++	dcp/dcp_hfi_encoder.o \
++	dcp/dcp_hfi_kms.o \
++	dcp/dcp_hfi_plane.o \
+ 	dcp/hfi/hfi_packer.o \
+ 	dcp/hfi/hfi_unpacker.o \
+ 	dcp/hfi/hfi_utils.o
 diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi.h b/drivers/gpu/drm/msm/dcp/dcp_hfi.h
-index f660c8613705..fee1be5d4f06 100644
+index fee1be5d4f06..4c2ae3606d1c 100644
 --- a/drivers/gpu/drm/msm/dcp/dcp_hfi.h
 +++ b/drivers/gpu/drm/msm/dcp/dcp_hfi.h
-@@ -19,11 +19,24 @@
- #include <linux/workqueue.h>
- #include <linux/xarray.h>
- 
-+#include <drm/drm_mipi_dsi.h>
-+#include <drm/drm_modes.h>
+@@ -210,4 +210,33 @@ int dcp_hfi_send_no_wait_atomic_flags(struct dcp_hfi *hfi, u32 cmd,
+ 				      enum hfi_cmd_buff_type cmd_type, u32 object_id,
+ 				      enum hfi_packet_payload_type payload_type,
+ 				      void *payload, u32 payload_size, u32 tx_flags);
++int dcp_hfi_display_event_register(struct dcp_hfi *hfi, u32 session_id,
++				   u32 event_id);
++int dcp_hfi_display_event_deregister(struct dcp_hfi *hfi, u32 session_id,
++				     u32 event_id);
++int dcp_hfi_display_event_register_async(struct dcp_hfi *hfi, u32 session_id,
++					 u32 event_id);
++int dcp_hfi_display_event_deregister_async(struct dcp_hfi *hfi,
++					   u32 session_id, u32 event_id);
++int dcp_hfi_crtc_set_resource(struct dcp_hfi *hfi, u32 session_id,
++			      u32 lm_idx, u32 width, u32 height,
++			      u32 roi_x, u32 roi_y);
++int dcp_hfi_crtc_set_dest_roi(struct dcp_hfi *hfi, u32 session_id,
++			      u32 x, u32 y, u32 width, u32 height);
++int dcp_hfi_crtc_set_scan_sequence_id(struct dcp_hfi *hfi, u32 session_id,
++				      u32 seq_id);
++int dcp_hfi_crtc_set_power_mode(struct dcp_hfi *hfi, u32 session_id,
++				enum hfi_display_power_mode mode);
++int dcp_hfi_crtc_set_bw(struct dcp_hfi *hfi, u32 session_id,
++			u64 dram_ib, u64 dram_ab, u64 llcc_ib,
++			u64 llcc_ab, u64 core_clk);
++int dcp_hfi_submit_prop_pkt(struct dcp_hfi *hfi, const void *pkt,
++			    size_t pkt_size);
++int dcp_hfi_plane_disable(struct dcp_hfi *hfi, u32 session_id, u32 pipe_idx);
++int dcp_hfi_display_commit(struct dcp_hfi *hfi, u32 session_id);
++int dcp_hfi_send_device_init(struct dcp_hfi *hfi);
++int dcp_hfi_get_capabilities(struct dcp_hfi *hfi, struct dcp_caps *caps);
++int dcp_hfi_set_display_property(struct dcp_hfi *hfi, u32 session_id,
++				 u32 prop_id, u32 value);
 +
- #include "hfi/hfi_packet.h"
- #include "hfi/hfi_pack_unpack_common.h"
- #include "hfi/hfi_packer.h"
- #include "hfi/hfi_unpacker.h"
-+#include "hfi/hfi_commands_device.h"
+ #endif /* __DCP_HFI_H__ */
+diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_crtc.c b/drivers/gpu/drm/msm/dcp/dcp_hfi_crtc.c
+new file mode 100644
+index 000000000000..4541e881830f
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_crtc.c
+@@ -0,0 +1,169 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ *
++ * HFI commands for display events and CRTC properties.
++ */
++
++#include <linux/device.h>
++
++#include "dcp_hfi_priv.h"
++#include "dcp_hfi.h"
 +#include "hfi/hfi_commands_display.h"
-+#include "hfi/hfi_commands_panel.h"
 +#include "hfi/hfi_commands_display_events.h"
- #include "hfi/hfi_defs_common.h"
++#include "hfi/hfi_defs_common.h"
 +#include "hfi/hfi_defs_display.h"
-+#include "hfi/hfi_defs_device.h"
-+#include "hfi/hfi_defs_panel.h"
-+#include "hfi/hfi_properties_device.h"
 +#include "hfi/hfi_properties_display.h"
-+#include "hfi/hfi_properties_panel.h"
- 
- struct dcp_drv;
- 
-@@ -35,6 +48,19 @@ struct dcp_drv;
- #define DCP_MAX_DISPLAYS	4
- #define DCP_HFI_CAPS_BUF_SIZE	4096
- 
-+#define DCP_HFI_RESOURCE_VOTE_BUF_SIZE	256
 +
-+/* Wire-format resource vote entry. */
-+struct dcp_resource_vote_pair {
-+	u32 key;
-+	u64 value;
-+};
++int dcp_hfi_display_event_register(struct dcp_hfi *hfi, u32 session_id,
++				   u32 event_cmd)
++{
++	int ret = dcp_hfi_send_sync(hfi,
++				      HFI_COMMAND_DISPLAY_EVENT_REGISTER,
++				      HFI_CMD_BUFF_DISPLAY, session_id,
++				      HFI_PAYLOAD_U32,
++				      &event_cmd, sizeof(event_cmd),
++				      HFI_TX_FLAGS_RESPONSE_REQUIRED |
++				      HFI_TX_FLAGS_NON_DISCARDABLE,
++				      NULL, 0,
++				      DCP_HFI_TIMEOUT_DISPLAY_MS);
++	return ret;
++}
 +
-+struct dcp_resource_vote_wire {
-+	__le32 key;
-+	__le64 value;
-+} __packed;
++int dcp_hfi_display_event_deregister(struct dcp_hfi *hfi, u32 session_id,
++				     u32 event_cmd)
++{
++	int ret = dcp_hfi_send_sync(hfi,
++				      HFI_COMMAND_DISPLAY_EVENT_DEREGISTER,
++				      HFI_CMD_BUFF_DISPLAY, session_id,
++				      HFI_PAYLOAD_U32,
++				      &event_cmd, sizeof(event_cmd),
++				      HFI_TX_FLAGS_RESPONSE_REQUIRED |
++				      HFI_TX_FLAGS_NON_DISCARDABLE,
++				      NULL, 0,
++				      DCP_HFI_TIMEOUT_DISPLAY_MS);
++	return ret;
++}
 +
- struct dcp_hfi_caps_cache {
- 	struct completion device_done;
- 	struct completion display_done;
-@@ -136,6 +162,21 @@ struct dcp_hfi {
- 	atomic_t packet_id;
- 	/* Blocks new work once transport teardown begins. */
- 	atomic_t shutdown_in_progress;
-+	struct work_struct resource_vote_work;
-+	/* Protects resource_vote_buf, resource_vote_len, and callback state. */
-+	spinlock_t resource_vote_lock;
-+	u8 resource_vote_buf[DCP_HFI_RESOURCE_VOTE_BUF_SIZE];
-+	u32 resource_vote_len;
-+	u32 resource_vote_generation;
-+	void (*resource_vote_cb)(struct dcp_drv *drv,
-+				 const struct dcp_resource_vote_pair *pairs,
-+				 u32 count);
-+	/* Protects capability payload buffers during event delivery. */
-+	spinlock_t caps_lock;
-+	/* Serializes capability transactions. */
-+	struct mutex caps_cache_lock;
-+	struct dcp_hfi_caps_cache caps_cache;
++int dcp_hfi_display_event_register_async(struct dcp_hfi *hfi,
++					 u32 session_id, u32 event_cmd)
++{
++	return dcp_hfi_send_no_wait_atomic_flags(hfi,
++			HFI_COMMAND_DISPLAY_EVENT_REGISTER,
++			HFI_CMD_BUFF_DISPLAY, session_id, HFI_PAYLOAD_U32,
++			&event_cmd, sizeof(event_cmd), HFI_TX_FLAGS_NON_DISCARDABLE);
++}
 +
- };
- 
- int dcp_hfi_init(struct dcp_drv *drv, struct virtio_device *vdev,
-diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_core.c b/drivers/gpu/drm/msm/dcp/dcp_hfi_core.c
-index 22a9e9e613d2..75261de74b20 100644
---- a/drivers/gpu/drm/msm/dcp/dcp_hfi_core.c
-+++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_core.c
-@@ -9,6 +9,7 @@
- #include <linux/delay.h>
- #include <linux/device.h>
- #include <linux/kernel.h>
-+#include <linux/unaligned.h>
- #include <linux/slab.h>
- #include <linux/scatterlist.h>
- #include <linux/spinlock.h>
-@@ -21,9 +22,13 @@
- #include "hfi/hfi_packet.h"
- #include "hfi/hfi_packer.h"
- #include "hfi/hfi_unpacker.h"
++int dcp_hfi_display_event_deregister_async(struct dcp_hfi *hfi,
++					   u32 session_id, u32 event_cmd)
++{
++	return dcp_hfi_send_no_wait_atomic_flags(hfi,
++			HFI_COMMAND_DISPLAY_EVENT_DEREGISTER,
++			HFI_CMD_BUFF_DISPLAY, session_id, HFI_PAYLOAD_U32,
++			&event_cmd, sizeof(event_cmd), HFI_TX_FLAGS_NON_DISCARDABLE);
++}
++
++int dcp_hfi_crtc_set_resource(struct dcp_hfi *hfi, u32 session_id,
++			      u32 lm_idx, u32 width, u32 height,
++			      u32 roi_x, u32 roi_y)
++{
++	u32 payload[7];
++
++	payload[0] = 1;
++	HFI_PACK(&payload[1], HFI_PROPERTY_DISPLAY_SET_RESOURCE_DATA,
++		 HFI_RESOURCE_LM, lm_idx, width, height,
++		 (roi_x << 16) | (roi_y & 0xFFFF));
++
++	return dcp_hfi_send_no_wait_flags(hfi,
++				       HFI_COMMAND_DISPLAY_SET_PROPERTY,
++				       HFI_CMD_BUFF_DISPLAY,
++				       session_id,
++				       HFI_PAYLOAD_U32_ARRAY,
++				       payload, sizeof(payload),
++				       HFI_TX_FLAGS_NON_DISCARDABLE);
++}
++
++int dcp_hfi_crtc_set_dest_roi(struct dcp_hfi *hfi, u32 session_id,
++			      u32 x, u32 y, u32 width, u32 height)
++{
++	u32 payload[9];
++
++	payload[0] = 1;
++	HFI_PACK(&payload[1], HFI_PROPERTY_DISPLAY_DEST_ROI,
++		 session_id, PANEL_ROI, 1, x, y, width, height);
++
++	return dcp_hfi_send_no_wait_flags(hfi,
++				       HFI_COMMAND_DISPLAY_SET_PROPERTY,
++				       HFI_CMD_BUFF_DISPLAY, session_id,
++				       HFI_PAYLOAD_U32_ARRAY, payload,
++				       sizeof(payload), HFI_TX_FLAGS_NON_DISCARDABLE);
++}
++
++int dcp_hfi_crtc_set_scan_sequence_id(struct dcp_hfi *hfi, u32 session_id,
++				      u32 seq_id)
++{
++	u32 payload[3];
++
++	payload[0] = 1;
++	payload[1] = HFI_PACK_KEY(HFI_PROPERTY_DISPLAY_SCAN_SEQUENCE_ID, 0, 1);
++	payload[2] = seq_id;
++
++	return dcp_hfi_send_no_wait(hfi,
++				      HFI_COMMAND_DISPLAY_SET_PROPERTY,
++				      HFI_CMD_BUFF_DISPLAY,
++				      session_id,
++				      HFI_PAYLOAD_U32_ARRAY,
++				      payload, sizeof(payload));
++}
++
++int dcp_hfi_crtc_set_power_mode(struct dcp_hfi *hfi, u32 session_id,
++				enum hfi_display_power_mode mode)
++{
++	u32 payload[3];
++
++	payload[0] = 1;
++	payload[1] = HFI_PACK_KEY(HFI_PROPERTY_DISPLAY_POWER_MODE, 0, 1);
++	payload[2] = (u32)mode;
++
++	return dcp_hfi_send_no_wait(hfi,
++				      HFI_COMMAND_DISPLAY_SET_PROPERTY,
++				      HFI_CMD_BUFF_DISPLAY,
++				      session_id,
++				      HFI_PAYLOAD_U32_ARRAY,
++				      payload, sizeof(payload));
++}
++
++int dcp_hfi_crtc_set_bw(struct dcp_hfi *hfi, u32 session_id,
++			u64 dram_ib, u64 dram_ab,
++			u64 llcc_ib, u64 llcc_ab,
++			u64 core_clk)
++{
++	u32 payload[16];
++	u32 *p = payload;
++
++	*p++ = 5;
++
++#define PACK_U64_PROP(prop_id, val) \
++	do { \
++		typeof(val) __val = (val); \
++		*p++ = HFI_PACK_KEY((prop_id), 0, 2); \
++		*p++ = lower_32_bits(__val); \
++		*p++ = upper_32_bits(__val); \
++	} while (0)
++
++	PACK_U64_PROP(HFI_PROPERTY_DISPLAY_DRAM_IB,  dram_ib);
++	PACK_U64_PROP(HFI_PROPERTY_DISPLAY_DRAM_AB,  dram_ab);
++	PACK_U64_PROP(HFI_PROPERTY_DISPLAY_LLCC_IB,  llcc_ib);
++	PACK_U64_PROP(HFI_PROPERTY_DISPLAY_LLCC_AB,  llcc_ab);
++	PACK_U64_PROP(HFI_PROPERTY_DISPLAY_CORE_CLK, core_clk);
++
++#undef PACK_U64_PROP
++
++	return dcp_hfi_send_no_wait(hfi,
++				      HFI_COMMAND_DISPLAY_SET_PROPERTY,
++				      HFI_CMD_BUFF_DISPLAY,
++				      session_id,
++				      HFI_PAYLOAD_U32_ARRAY,
++				      payload,
++				      (u32)((p - payload) * sizeof(u32)));
++}
+diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_encoder.c b/drivers/gpu/drm/msm/dcp/dcp_hfi_encoder.c
+new file mode 100644
+index 000000000000..bb75f69b4f3e
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_encoder.c
+@@ -0,0 +1,60 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ * HFI commands for display commits and encoder properties.
++ */
++
++#include <linux/device.h>
++
++#include "dcp_hfi_priv.h"
++#include "dcp_hfi.h"
++#include "hfi/hfi_commands_display.h"
++#include "hfi/hfi_defs_common.h"
++#include "hfi/hfi_properties_display.h"
++#include "hfi/hfi_packet.h"
++
++int dcp_hfi_display_commit(struct dcp_hfi *hfi, u32 session_id)
++{
++	u32 commit_flag = HFI_COMMIT;
++	int ret;
++
++	ret = dcp_hfi_send_no_wait(hfi,
++				   HFI_COMMAND_DISPLAY_FRAME_TRIGGER,
++				   HFI_CMD_BUFF_DISPLAY,
++				   session_id,
++				   HFI_PAYLOAD_U32,
++				   &commit_flag, sizeof(commit_flag));
++	if (ret)
++		dev_err(hfi->dev,
++			"HFI FRAME_TRIGGER(COMMIT) submission failed: %d\n", ret);
++
++	return ret;
++}
++
++int dcp_hfi_set_display_property(struct dcp_hfi *hfi, u32 session_id,
++				 u32 prop_id, u32 value)
++{
++	u32 payload[3];
++	int ret;
++
++	payload[0] = 1;
++	payload[1] = HFI_PACK_KEY(prop_id, 0, 1);
++	payload[2] = value;
++
++	ret = dcp_hfi_send_sync(hfi,
++				HFI_COMMAND_DISPLAY_SET_PROPERTY,
++				HFI_CMD_BUFF_DISPLAY,
++				session_id,
++				HFI_PAYLOAD_U32_ARRAY,
++				payload, sizeof(payload),
++				HFI_TX_FLAGS_RESPONSE_REQUIRED |
++				HFI_TX_FLAGS_NON_DISCARDABLE,
++				NULL, 0,
++				DCP_HFI_TIMEOUT_DISPLAY_MS);
++	if (ret)
++		dev_err(hfi->dev,
++			"HFI SET_PROPERTY prop=0x%x failed: %d\n",
++			prop_id, ret);
++
++	return ret;
++}
+diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_kms.c b/drivers/gpu/drm/msm/dcp/dcp_hfi_kms.c
+new file mode 100644
+index 000000000000..82a7fb420e65
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_kms.c
+@@ -0,0 +1,325 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ *
++ * HFI commands for device initialization, capability parsing, and resource setup.
++ */
++
++#include <linux/device.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++
++#include "dcp_hfi.h"
++#include "dcp_hfi_priv.h"
 +#include "hfi/hfi_commands_device.h"
- #include "hfi/hfi_commands_display.h"
-+#include "hfi/hfi_commands_display_events.h"
- #include "hfi/hfi_defs_common.h"
-+#include "hfi/hfi_defs_display.h"
- 
-+static void dcp_hfi_resource_vote_work(struct work_struct *work);
- static int dcp_hfi_prepost_resp_bufs(struct dcp_hfi *hfi);
- 
- u32 dcp_hfi_next_packet_id(struct dcp_hfi *hfi)
-@@ -228,6 +233,191 @@ void dcp_hfi_cmd_callback(struct virtqueue *vq)
- 	spin_unlock_irqrestore(&hfi->cmd_lock, flags);
- }
- 
-+static void dcp_hfi_store_caps_payload(struct dcp_hfi *hfi,
-+				       struct completion *done,
-+				       u8 *dst, u32 *dst_len,
-+				       const struct hfi_packet_info *pkt_info,
-+				       const char *name)
++#include "hfi/hfi_defs_common.h"
++#include "hfi/hfi_pack_unpack_common.h"
++#include "hfi/hfi_properties_device.h"
++#include "hfi/hfi_utils.h"
++
++static void dcp_hfi_caps_cache_init(struct dcp_hfi_caps_cache *cache)
 +{
-+	u32 n;
-+
-+	if (!pkt_info->payload_ptr || !pkt_info->payload_size) {
-+		dev_dbg(hfi->dev, "%s: empty payload\n", name);
-+		return;
-+	}
-+
-+	if (pkt_info->payload_size > DCP_HFI_CAPS_BUF_SIZE) {
-+		dev_warn(hfi->dev, "%s: payload too large: %u\n",
-+			 name, pkt_info->payload_size);
-+		return;
-+	}
-+
-+	n = pkt_info->payload_size;
-+	memcpy(dst, pkt_info->payload_ptr, n);
-+	*dst_len = n;
-+	if (done)
-+		complete(done);
-+	dev_dbg(hfi->dev, "%s: stored %u bytes\n", name, n);
++	init_completion(&cache->device_done);
++	init_completion(&cache->display_done);
 +}
 +
-+/* Route asynchronous events and capability packets before flag handling. */
-+static bool dcp_hfi_dispatch_event(struct dcp_hfi *hfi,
-+				   const struct hfi_packet_info *pkt_info)
++static void dcp_hfi_caps_cache_start(struct dcp_hfi *hfi)
 +{
-+	switch (pkt_info->cmd) {
-+	case HFI_COMMAND_DISPLAY_EVENT_VSYNC: {
-+		return true;
-+	}
-+
-+	case HFI_COMMAND_DISPLAY_EVENT_FRAME_SCAN_START:
-+		return true;
-+
-+	case HFI_COMMAND_DISPLAY_EVENT_FRAME_SCAN_COMPLETE:
-+		return true;
-+
-+	case HFI_COMMAND_DISPLAY_EVENT_HPD_STATUS:
-+		return true;
-+
-+	case HFI_COMMAND_DISPLAY_EVENT_PANEL_DEAD:
-+		dev_err(hfi->dev,
-+			"DCP: panel dead display %u\n",
-+			pkt_info->id & 0xFFFF);
-+		return true;
-+
-+	case HFI_COMMAND_DISPLAY_EVENT_HW_RECOVERY:
-+		dev_err(hfi->dev,
-+			"DCP: HW recovery display %u\n",
-+			pkt_info->id & 0xFFFF);
-+		return true;
-+
-+	case HFI_COMMAND_DEVICE_INIT_DEVICE_CAPS: {
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&hfi->caps_lock, flags);
-+		dcp_hfi_store_caps_payload(hfi, &hfi->caps_cache.device_done,
-+					   hfi->caps_cache.device_buf,
-+					   &hfi->caps_cache.device_len,
-+					   pkt_info, "DEVICE_INIT_DEVICE_CAPS");
-+		spin_unlock_irqrestore(&hfi->caps_lock, flags);
-+		return true;
-+	}
-+
-+	case HFI_COMMAND_DEVICE_INIT_DISPLAY_CAPS: {
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&hfi->caps_lock, flags);
-+		dcp_hfi_store_caps_payload(hfi, &hfi->caps_cache.display_done,
-+					   hfi->caps_cache.display_buf,
-+					   &hfi->caps_cache.display_len,
-+					   pkt_info, "DEVICE_INIT_DISPLAY_CAPS");
-+		spin_unlock_irqrestore(&hfi->caps_lock, flags);
-+		return true;
-+	}
-+
-+	case HFI_COMMAND_DEVICE_INIT_VIG_CAPS: {
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&hfi->caps_lock, flags);
-+		dcp_hfi_store_caps_payload(hfi, NULL, hfi->caps_cache.vig_buf,
-+					   &hfi->caps_cache.vig_len,
-+					   pkt_info, "VIG_CAPS");
-+		hfi->caps_cache.pipe_caps_received |= BIT(0);
-+		spin_unlock_irqrestore(&hfi->caps_lock, flags);
-+		return true;
-+	}
-+
-+	case HFI_COMMAND_DEVICE_INIT_DMA_CAPS: {
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&hfi->caps_lock, flags);
-+		dcp_hfi_store_caps_payload(hfi, NULL, hfi->caps_cache.dma_buf,
-+					   &hfi->caps_cache.dma_len,
-+					   pkt_info, "DMA_CAPS");
-+		hfi->caps_cache.pipe_caps_received |= BIT(1);
-+		spin_unlock_irqrestore(&hfi->caps_lock, flags);
-+		return true;
-+	}
-+
-+	case HFI_COMMAND_DEVICE_INIT_VIG_R1_CAPS: {
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&hfi->caps_lock, flags);
-+		dcp_hfi_store_caps_payload(hfi, NULL, hfi->caps_cache.vig_r1_buf,
-+					   &hfi->caps_cache.vig_r1_len,
-+					   pkt_info, "VIG_R1_CAPS");
-+		hfi->caps_cache.pipe_caps_received |= BIT(2);
-+		spin_unlock_irqrestore(&hfi->caps_lock, flags);
-+		return true;
-+	}
-+
-+	case HFI_COMMAND_DEVICE_INIT_DMA_R1_CAPS: {
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&hfi->caps_lock, flags);
-+		dcp_hfi_store_caps_payload(hfi, NULL, hfi->caps_cache.dma_r1_buf,
-+					   &hfi->caps_cache.dma_r1_len,
-+					   pkt_info, "DMA_R1_CAPS");
-+		hfi->caps_cache.pipe_caps_received |= BIT(3);
-+		spin_unlock_irqrestore(&hfi->caps_lock, flags);
-+		return true;
-+	}
-+
-+	case HFI_COMMAND_DEVICE_INIT_COMMON_LAYER_CAPS: {
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&hfi->caps_lock, flags);
-+		hfi->caps_cache.pipe_caps_received |= BIT(4);
-+		spin_unlock_irqrestore(&hfi->caps_lock, flags);
-+		dev_dbg(hfi->dev,
-+			"COMMON_LAYER_CAPS: received (size=%u)\n",
-+			pkt_info->payload_size);
-+		return true;
-+	}
-+
-+	case HFI_COMMAND_DEVICE_INIT_DISPLAY_WB_CAPS: {
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&hfi->caps_lock, flags);
-+		hfi->caps_cache.pipe_caps_received |= BIT(5);
-+		spin_unlock_irqrestore(&hfi->caps_lock, flags);
-+		dev_dbg(hfi->dev,
-+			"DISPLAY_WB_CAPS: received (size=%u) — all pipe caps received\n",
-+			pkt_info->payload_size);
-+		return true;
-+	}
-+
-+	case HFI_COMMAND_DEVICE_CALLBACK_RESOURCE_VOTE: {
-+		unsigned long vote_flags;
-+		u32 payload_size = pkt_info->payload_size;
-+		bool valid = pkt_info->payload_ptr && payload_size &&
-+			payload_size <= DCP_HFI_RESOURCE_VOTE_BUF_SIZE &&
-+			payload_size % sizeof(struct dcp_resource_vote_wire) == 0;
-+
-+		if (!valid) {
-+			dev_warn_ratelimited(hfi->dev,
-+					     "dropping malformed RESOURCE_VOTE payload size=%u max=%u\n",
-+					     payload_size, DCP_HFI_RESOURCE_VOTE_BUF_SIZE);
-+			payload_size = 0;
-+		}
-+
-+		spin_lock_irqsave(&hfi->resource_vote_lock, vote_flags);
-+		if (payload_size)
-+			memcpy(hfi->resource_vote_buf, pkt_info->payload_ptr,
-+			       payload_size);
-+		hfi->resource_vote_len = payload_size;
-+		hfi->resource_vote_generation++;
-+		spin_unlock_irqrestore(&hfi->resource_vote_lock, vote_flags);
-+
-+		if (payload_size)
-+			schedule_work(&hfi->resource_vote_work);
-+		return true;
-+	}
-+
-+	default:
-+		return false;
-+	}
-+}
-+
- static void dcp_hfi_resp_work(struct work_struct *work)
- {
- 	struct dcp_hfi *hfi = container_of(work, struct dcp_hfi, resp_work);
-@@ -298,6 +488,8 @@ static void dcp_hfi_resp_work(struct work_struct *work)
- 						"HFI error: cmd=0x%x pkt_id=%u\n",
- 						pkt_info.cmd, pkt_info.packet_id);
- 					dcp_hfi_complete_pending(hfi, &pkt_info, -EIO);
-+				} else if (dcp_hfi_dispatch_event(hfi, &pkt_info)) {
-+					/* Event dispatch runs before flag handling. */
- 				} else if (pkt_info.flags & HFI_RX_FLAGS_SUCCESS) {
- 					if (pkt_info.flags & HFI_RX_FLAGS_INFORMATION)
- 						dev_dbg(hfi->dev,
-@@ -342,6 +534,7 @@ void dcp_hfi_resp_callback(struct virtqueue *vq)
- 	struct dcp_drv *drv = vq->vdev->priv;
- 	struct dcp_hfi *hfi = drv ? drv->hfi : NULL;
- 
-+	/* Keep HFI response parsing and dispatch out of the VirtIO IRQ path. */
- 	if (hfi && !atomic_read(&hfi->shutdown_in_progress))
- 		schedule_work(&hfi->resp_work);
- }
-@@ -651,6 +844,47 @@ int dcp_hfi_send_no_wait(struct dcp_hfi *hfi,
- 			payload_type, payload, payload_size, HFI_TX_FLAGS_NONE);
- }
- 
-+static void dcp_hfi_resource_vote_work(struct work_struct *work)
-+{
-+	struct dcp_hfi *hfi = container_of(work, struct dcp_hfi,
-+					     resource_vote_work);
-+	u8 buf[DCP_HFI_RESOURCE_VOTE_BUF_SIZE];
-+	struct dcp_resource_vote_pair pairs[DCP_HFI_RESOURCE_VOTE_BUF_SIZE /
-+							 sizeof(struct dcp_resource_vote_wire)];
-+	const struct dcp_resource_vote_wire *wire;
-+	u32 len, generation, count, i;
-+	bool dirty;
-+	unsigned long flags;
-+
-+	do {
-+		spin_lock_irqsave(&hfi->resource_vote_lock, flags);
-+		len = hfi->resource_vote_len;
-+		generation = hfi->resource_vote_generation;
-+		if (len)
-+			memcpy(buf, hfi->resource_vote_buf, len);
-+		spin_unlock_irqrestore(&hfi->resource_vote_lock, flags);
-+
-+		if (!len || !hfi->resource_vote_cb)
-+			return;
-+		if (len % sizeof(struct dcp_resource_vote_wire)) {
-+			dev_warn_ratelimited(hfi->dev,
-+					     "dropping malformed RESOURCE_VOTE size=%u\n", len);
-+			return;
-+		}
-+		count = len / sizeof(struct dcp_resource_vote_wire);
-+		wire = (const struct dcp_resource_vote_wire *)buf;
-+		for (i = 0; i < count; i++) {
-+			pairs[i].key = le32_to_cpu(wire[i].key);
-+			pairs[i].value = get_unaligned_le64(&wire[i].value);
-+		}
-+
-+		hfi->resource_vote_cb(hfi->drv, pairs, count);
-+		spin_lock_irqsave(&hfi->resource_vote_lock, flags);
-+		dirty = generation != hfi->resource_vote_generation;
-+		spin_unlock_irqrestore(&hfi->resource_vote_lock, flags);
-+	} while (dirty);
-+}
-+
- static void dcp_hfi_free_pool(struct dcp_hfi *hfi, struct dcp_hfi_buf *pool,
- 			      u32 count)
- {
-@@ -738,7 +972,10 @@ int dcp_hfi_init(struct dcp_drv *drv,
- 
- 	spin_lock_init(&hfi->cmd_lock);
- 	spin_lock_init(&hfi->pending_lock);
-+	spin_lock_init(&hfi->resource_vote_lock);
- 	spin_lock_init(&hfi->resp_drain_lock);
-+	spin_lock_init(&hfi->caps_lock);
-+	mutex_init(&hfi->caps_cache_lock);
- 
- 	atomic_set(&hfi->packet_id, 0);
- 	atomic_set(&hfi->shutdown_in_progress, 0);
-@@ -747,9 +984,12 @@ int dcp_hfi_init(struct dcp_drv *drv,
- 
- 	xa_init(&hfi->pending_xa);
- 
-+	INIT_WORK(&hfi->resource_vote_work, dcp_hfi_resource_vote_work);
- 	INIT_WORK(&hfi->resp_work, dcp_hfi_resp_work);
- 	INIT_DELAYED_WORK(&hfi->resp_repost_work, dcp_hfi_resp_repost_work);
- 	INIT_LIST_HEAD(&hfi->resp_repost_list);
-+	hfi->resource_vote_len = 0;
-+	hfi->resource_vote_generation = 0;
- 
- 	hfi->cmd_pool = devm_kcalloc(hfi->dev, DCP_HFI_CMD_POOL_SIZE,
- 				     sizeof(*hfi->cmd_pool), GFP_KERNEL);
-@@ -797,6 +1037,7 @@ int dcp_hfi_init(struct dcp_drv *drv,
- 
- err:
- 	atomic_set(&hfi->shutdown_in_progress, 1);
-+	cancel_work_sync(&hfi->resource_vote_work);
- 	cancel_work_sync(&hfi->resp_work);
- 	cancel_delayed_work_sync(&hfi->resp_repost_work);
- 	while (virtqueue_detach_unused_buf(hfi->cmd_vq))
-@@ -818,6 +1059,7 @@ void dcp_hfi_stop(struct dcp_hfi *hfi)
- 	atomic_set(&hfi->shutdown_in_progress, 1);
- 	spin_unlock_irqrestore(&hfi->cmd_lock, flags);
- 
-+	cancel_work_sync(&hfi->resource_vote_work);
- 	cancel_work_sync(&hfi->resp_work);
- 	cancel_delayed_work_sync(&hfi->resp_repost_work);
- 	dcp_hfi_cancel_pending(hfi, -ENODEV);
-@@ -879,6 +1121,10 @@ int dcp_hfi_restore_queues(struct dcp_hfi *hfi, struct virtqueue *cmd_vq,
- 
- void dcp_hfi_deinit(struct dcp_hfi *hfi)
- {
-+	mutex_lock(&hfi->caps_cache_lock);
 +	memset(&hfi->caps_cache, 0, sizeof(hfi->caps_cache));
-+	mutex_unlock(&hfi->caps_cache_lock);
++	dcp_hfi_caps_cache_init(&hfi->caps_cache);
++}
 +
- 	xa_destroy(&hfi->pending_xa);
- 
- 	dcp_hfi_free_pool(hfi, hfi->cmd_pool, DCP_HFI_CMD_POOL_SIZE);
++static void dcp_hfi_caps_cache_stop(struct dcp_hfi *hfi)
++{
++	memset(&hfi->caps_cache, 0, sizeof(hfi->caps_cache));
++}
++
++int dcp_hfi_send_device_init(struct dcp_hfi *hfi)
++{
++	int ret;
++
++	mutex_lock(&hfi->caps_cache_lock);
++	dcp_hfi_caps_cache_start(hfi);
++
++	/* Payload and flags follow the HFI device-command definition. */
++	dev_dbg(hfi->dev,
++		"HFI DEVICE_INIT cmd=0x%x flags=0x%x timeout=%ums\n",
++		HFI_COMMAND_DEVICE_INIT,
++		HFI_TX_FLAGS_RESPONSE_REQUIRED | HFI_TX_FLAGS_NON_DISCARDABLE,
++		DCP_HFI_TIMEOUT_INIT_MS);
++
++	ret = dcp_hfi_send_sync(hfi,
++				HFI_COMMAND_DEVICE_INIT,
++				HFI_CMD_BUFF_DEVICE, 0,
++				HFI_PAYLOAD_NONE, NULL, 0,
++				HFI_TX_FLAGS_RESPONSE_REQUIRED |
++				HFI_TX_FLAGS_NON_DISCARDABLE,
++				NULL, 0,
++				DCP_HFI_TIMEOUT_INIT_MS);
++	if (ret) {
++		dev_err(hfi->dev, "HFI DEVICE_INIT failed: %d\n", ret);
++		dcp_hfi_caps_cache_stop(hfi);
++	} else {
++		dev_dbg(hfi->dev, "HFI DEVICE_INIT succeeded\n");
++	}
++
++	mutex_unlock(&hfi->caps_cache_lock);
++	return ret;
++}
++
++static void dcp_hfi_parse_init_caps_kv(struct dcp_caps *caps,
++				       u32 prop_key,
++				       const u32 *payload,
++				       u32 max_words)
++{
++	u32 prop_id = HFI_PROP_ID(prop_key);
++	u32 count, i;
++
++	if (!payload || !max_words)
++		return;
++
++	switch (prop_id) {
++	case HFI_PROPERTY_DEVICE_INIT_DCP_HW_VERSION:
++		caps->dcp_hw_rev = payload[0];
++		break;
++	case HFI_PROPERTY_DEVICE_INIT_MDSS_HW_VERSION:
++		caps->hw_rev = payload[0];
++		break;
++	case HFI_PROPERTY_DEVICE_INIT_DCP_FW_VERSION:
++		caps->fw_rev = payload[0];
++		break;
++	case HFI_PROPERTY_DEVICE_INIT_VIG_INDICES:
++		if (max_words < 1)
++			break;
++		count = payload[0];
++		if (count > max_words - 1)
++			count = max_words - 1;
++		caps->num_vig_pipes = 0;
++		caps->virt_vig_count = 0;
++		for (i = 0; i < count; i++) {
++			u32 idx = payload[1 + i];
++
++			if (DCP_REC_ID(idx) == 0) {
++				if (caps->num_vig_pipes < DCP_MAX_SSPP_COUNT)
++					caps->vig_pipe_ids[caps->num_vig_pipes++] = idx;
++			} else {
++				if (caps->virt_vig_count < DCP_MAX_SSPP_COUNT)
++					caps->vig_r1_indices[caps->virt_vig_count++] = idx;
++			}
++		}
++		break;
++	case HFI_PROPERTY_DEVICE_INIT_DMA_INDICES:
++		if (max_words < 1)
++			break;
++		count = payload[0];
++		if (count > max_words - 1)
++			count = max_words - 1;
++		caps->num_dma_pipes = 0;
++		caps->virt_dma_count = 0;
++		for (i = 0; i < count; i++) {
++			u32 idx = payload[1 + i];
++
++			if (DCP_REC_ID(idx) == 0) {
++				if (caps->num_dma_pipes < DCP_MAX_SSPP_COUNT)
++					caps->dma_pipe_ids[caps->num_dma_pipes++] = idx;
++			} else {
++				if (caps->virt_dma_count < DCP_MAX_SSPP_COUNT)
++					caps->dma_r1_indices[caps->virt_dma_count++] = idx;
++			}
++		}
++		break;
++	case HFI_PROPERTY_DEVICE_INIT_MAX_DISPLAY_COUNT:
++		caps->num_displays = payload[0];
++		break;
++	case HFI_PROPERTY_DEVICE_INIT_DSI_INDICES:
++		if (max_words < 1)
++			break;
++		count = min_t(u32, payload[0], DCP_MAX_BLOCKS);
++		if (count > max_words - 1)
++			count = max_words - 1;
++		caps->dsi_count = count;
++		for (i = 0; i < count; i++)
++			caps->dsi_indices[i] = payload[1 + i];
++		break;
++	case HFI_PROPERTY_DEVICE_INIT_MAX_DSI_RESOLUTION:
++		{
++			u32 w = (payload[0] >> 16) & 0xFFFF;
++			u32 h = payload[0] & 0xFFFF;
++
++			if (w > caps->max_width)
++				caps->max_width  = w;
++			if (h > caps->max_height)
++				caps->max_height = h;
++		}
++		break;
++	default:
++		break;
++	}
++}
++
++static void dcp_hfi_log_pipe_ids(struct device *dev, const char *label,
++				 const u32 *ids, u32 count)
++{
++	char buf[128];
++	int pos = 0;
++	u32 i;
++
++	for (i = 0; i < count && pos < (int)sizeof(buf) - 8; i++)
++		pos += scnprintf(buf + pos, sizeof(buf) - pos,
++				  "%s0x%x", i ? "," : "", ids[i]);
++
++	dev_dbg(dev, "%s: count=%u ids=[%s]\n", label, count, buf);
++}
++
++static int dcp_hfi_parse_kv_buf(struct dcp_hfi *hfi, struct dcp_caps *caps,
++				const u8 *buf, u32 buf_len)
++{
++	struct hfi_util_kv_parser kv_parser;
++	u32 prop_key, *prop_payload, max_words, last_read;
++	int ret;
++
++	ret = hfi_util_kv_parser_init(&kv_parser, buf_len, (u32 *)buf);
++	if (ret) {
++		dev_err(hfi->dev, "KV parser init failed: %d\n", ret);
++		return ret;
++	}
++
++	last_read = 0;
++	ret = hfi_util_kv_parser_get_next(&kv_parser, last_read,
++					  &prop_key, &prop_payload, &max_words);
++	while (!ret && prop_key) {
++		dcp_hfi_parse_init_caps_kv(caps, prop_key,
++					   prop_payload, max_words);
++		last_read = HFI_PROP_SZ(prop_key) ?: max_words;
++		ret = hfi_util_kv_parser_get_next(&kv_parser, last_read,
++						  &prop_key, &prop_payload,
++						  &max_words);
++	}
++	return ret;
++}
++
++int dcp_hfi_get_capabilities(struct dcp_hfi *hfi, struct dcp_caps *caps)
++{
++	struct dcp_hfi_caps_cache *cache;
++	int ret = 0, opt_ret;
++
++	memset(caps, 0, sizeof(*caps));
++
++	mutex_lock(&hfi->caps_cache_lock);
++	cache = &hfi->caps_cache;
++
++	if (!wait_for_completion_timeout(&cache->device_done,
++					 msecs_to_jiffies(DCP_HFI_TIMEOUT_CAPS_MS))) {
++		dev_err(hfi->dev,
++			"DEVICE_INIT_DEVICE_CAPS timeout after %ums\n",
++			DCP_HFI_TIMEOUT_CAPS_MS);
++		ret = -ETIMEDOUT;
++		goto out_free_cache;
++	}
++
++	if (!cache->device_len) {
++		dev_err(hfi->dev, "DEVICE_INIT_DEVICE_CAPS: empty payload\n");
++		ret = -ENODATA;
++		goto out_free_cache;
++	}
++
++	ret = dcp_hfi_parse_kv_buf(hfi, caps, cache->device_buf,
++				   cache->device_len);
++	if (ret)
++		goto out_free_cache;
++
++	if (!wait_for_completion_timeout(&cache->display_done,
++					 msecs_to_jiffies(DCP_HFI_TIMEOUT_CAPS_MS))) {
++		dev_warn(hfi->dev,
++			 "DEVICE_INIT_DISPLAY_CAPS not received\n");
++	} else if (cache->display_len > 0) {
++		opt_ret = dcp_hfi_parse_kv_buf(hfi, caps, cache->display_buf,
++					       cache->display_len);
++		if (opt_ret) {
++			dev_warn(hfi->dev,
++				 "DISPLAY_CAPS parse failed: %d (non-fatal)\n",
++				 opt_ret);
++		}
++	}
++	if (cache->vig_len > 0) {
++		opt_ret = dcp_hfi_parse_kv_buf(hfi, caps, cache->vig_buf,
++					       cache->vig_len);
++		if (opt_ret)
++			dev_warn(hfi->dev,
++				 "VIG_CAPS parse failed: %d (non-fatal)\n",
++				 opt_ret);
++		else
++			dcp_hfi_log_pipe_ids(hfi->dev, "VIG_CAPS",
++					     caps->vig_pipe_ids,
++					     caps->num_vig_pipes);
++	}
++
++	if (cache->dma_len > 0) {
++		opt_ret = dcp_hfi_parse_kv_buf(hfi, caps, cache->dma_buf,
++					       cache->dma_len);
++		if (opt_ret)
++			dev_warn(hfi->dev,
++				 "DMA_CAPS parse failed: %d (non-fatal)\n",
++				 opt_ret);
++		else
++			dcp_hfi_log_pipe_ids(hfi->dev, "DMA_CAPS",
++					     caps->dma_pipe_ids,
++					     caps->num_dma_pipes);
++	}
++
++	if (cache->vig_r1_len > 0) {
++		opt_ret = dcp_hfi_parse_kv_buf(hfi, caps, cache->vig_r1_buf,
++					       cache->vig_r1_len);
++		if (opt_ret)
++			dev_warn(hfi->dev,
++				 "VIG_R1_CAPS parse failed: %d (non-fatal)\n",
++				 opt_ret);
++		else
++			dcp_hfi_log_pipe_ids(hfi->dev, "VIG_R1_CAPS",
++					     caps->vig_r1_indices,
++					     caps->virt_vig_count);
++	}
++
++	if (cache->dma_r1_len > 0) {
++		opt_ret = dcp_hfi_parse_kv_buf(hfi, caps, cache->dma_r1_buf,
++					       cache->dma_r1_len);
++		if (opt_ret)
++			dev_warn(hfi->dev,
++				 "DMA_R1_CAPS parse failed: %d (non-fatal)\n",
++				 opt_ret);
++		else
++			dcp_hfi_log_pipe_ids(hfi->dev, "DMA_R1_CAPS",
++					     caps->dma_r1_indices,
++					     caps->virt_dma_count);
++	}
++	caps->max_planes = caps->num_vig_pipes + caps->num_dma_pipes;
++	if (!caps->num_displays) {
++		dev_err(hfi->dev, "invalid DCP caps: zero display count\n");
++		ret = -EINVAL;
++		goto out_free_cache;
++	}
++
++	if (!caps->max_width || !caps->max_height) {
++		dev_err(hfi->dev, "invalid DCP caps: max resolution %ux%u\n",
++			caps->max_width, caps->max_height);
++		ret = -EINVAL;
++		goto out_free_cache;
++	}
++
++	if (!caps->max_planes) {
++		dev_err(hfi->dev, "invalid DCP caps: no scanout pipes\n");
++		ret = -EINVAL;
++		goto out_free_cache;
++	}
++
++	dev_dbg(hfi->dev,
++		"DCP caps: fw=0x%x hw=0x%x dcp=0x%x disp=%u max=%ux%u vig=%u dma=%u\n",
++		caps->fw_rev, caps->hw_rev, caps->dcp_hw_rev,
++		caps->num_displays, caps->max_width, caps->max_height,
++		caps->num_vig_pipes, caps->num_dma_pipes);
++
++out_free_cache:
++	dcp_hfi_caps_cache_stop(hfi);
++	mutex_unlock(&hfi->caps_cache_lock);
++	return ret;
++}
+diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_plane.c b/drivers/gpu/drm/msm/dcp/dcp_hfi_plane.c
+new file mode 100644
+index 000000000000..960628ccd98e
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_plane.c
+@@ -0,0 +1,63 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ *
++ * HFI commands for plane properties and layer detach.
++ */
++
++#include <linux/device.h>
++
++#include "dcp_hfi.h"
++#include "dcp_hfi_priv.h"
++
++int dcp_hfi_submit_prop_pkt(struct dcp_hfi *hfi,
++			    const void *pkt, size_t pkt_size)
++{
++	struct dcp_hfi_buf *buf;
++
++	if (!hfi || !pkt || !pkt_size)
++		return -EINVAL;
++
++	buf = dcp_hfi_buf_alloc(hfi);
++	if (!buf) {
++		dev_err(hfi->dev, "HFI prop pkt: TX buffer pool exhausted\n");
++		return -ENOMEM;
++	}
++
++	if (pkt_size > DCP_HFI_BUF_SIZE) {
++		dev_err(hfi->dev, "HFI prop pkt too large: %zu > %d\n",
++			pkt_size, DCP_HFI_BUF_SIZE);
++		dcp_hfi_buf_free(hfi, buf);
++		return -EINVAL;
++	}
++
++	memcpy(buf->data, pkt, pkt_size);
++
++	return dcp_hfi_send_cmd_async(hfi, buf, pkt_size, NULL);
++}
++
++int dcp_hfi_plane_disable(struct dcp_hfi *hfi, u32 session_id, u32 pipe_idx)
++{
++	u32 payload[3];
++	int ret;
++
++	payload[0] = 1;
++	payload[1] = HFI_PACK_KEY(HFI_PROPERTY_DISPLAY_DETACH_LAYER, 0, 1);
++	payload[2] = pipe_idx;
++
++	ret = dcp_hfi_send_sync(hfi,
++				HFI_COMMAND_DISPLAY_SET_PROPERTY,
++				HFI_CMD_BUFF_DISPLAY,
++				session_id,
++				HFI_PAYLOAD_U32_ARRAY,
++				payload, sizeof(payload),
++				HFI_TX_FLAGS_RESPONSE_REQUIRED |
++				HFI_TX_FLAGS_NON_DISCARDABLE,
++				NULL, 0,
++				DCP_HFI_TIMEOUT_DISPLAY_MS);
++	if (ret)
++		dev_warn(hfi->dev,
++			 "HFI DETACH_LAYER pipe=%u failed: %d\n",
++			 pipe_idx, ret);
++	return ret;
++}
 
 -- 
 2.43.0
