@@ -1,83 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798102861;
-	b=4I5p8AJFhQmyEE5+4w9KOi8qntv/aY5HyXlRerQbHq+IXWa7PRNvCMm+ZiQcaC/8x2Gc
-	 Dv4FPCT4JBzsxXy40LVSybLRKv0vrQVjHPmYyiHHYpCfYPBbHCg5Sg6k+HnTMIZYzVCTX
-	 ZpKTr1ro8/99FcALzmGQ2cREBWXymG7FyY0po3QbkM0AGiFSCWdCs5l0njLjM2maXGWEm
-	 tetOUWkUQ4o0hgqvzYCu0gE0B4ohmpcXtX0ZhA1hSSAg9uim7zGkbXKKq47wyEl5iXz5c
-	 2Xx3gr2fV5aBr2o7j+PGs7VP0nM22YOKqS2r2/Uit3zl0kTdHotTUm3Oet7CCkBybvw==
+	t=1798102965;
+	b=nAH+CNKfIPaJJAR9VmnNF5Q2YistUS6ZXBtqHV62grHXHTvKoXVprMzdvAIsoW2vJNei
+	 /wjWbQ2jFBd1uRvHooAZOpGDJ8Kf59p1QQ5BoGV9N9J3yRZys+DXMKItolrEPMXGZ5PEI
+	 sBDMbN0U/K9JIRuN+sVRW+ILE8uvfX5MPhu2gKVifavyryTei8n7m00M16Cdt8kYeYU5l
+	 K1Mu7+flaIPo8Lq14OkNIS0Yhhh2aa/2uGtBcW5JtXZUBjGWQOHpy7NU47XJvKofqUtI4
+	 HLY1orVL0Y76YrE5gdfEGgznmM/3vVd026jlaNyx1HiL7WrsmA8ssXSk5Bbk6HYRy+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102861;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=dWGEltL3tk3bhp1v3fKRsWrr9swNwms1Hr8vy8E2cOI=;
-	b=NqhgCoo72B17ZE82hfsZHSe2VllvUIAOMZXEhHJSwKCp/y4xn1I6eO0ibB0zaICumlzC
-	 0ZO2WchnLMfpht8eEgybYahTnXFhohUubTvYg0i0AIrVv4kXTIV35mXXQ6ydyPrN4KUBN
-	 UgmyGrtBOO+p6BYCvi8lV23kw3ubOdjBdj+Nuz1GqvvmjJoJKj/uSwrbuxzGSPEKow64x
-	 yD5N20voMVFvKjz/iVCC0eZjbn0aa31YOD/BfPoVOnhTL/FHZr1swMRvfH8dchWGW3X2f
-	 hq/XIChFt4nzUxnGNzqfb5AZM7uf9aKmTbpMoyBm34BbY1cDTm2GePo4VsgMRmRtOeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102965;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DAzyU2w9jc0LHO8AY8ZzGhTTrxY3IfpmTpifLutjCRU=;
+	b=CLnsXsE2cSm9/IckZL4n+hnE606jDBu5lbrNp75ofBx6DLwS9OVlOZ0O6xUQ+wdhaLsx
+	 ZDipUTnEwAC2x292tIBkviRzYY1OvHujezNOkYXW8T8esB8me+pTBN+M/24Dqq/mQWqgV
+	 iZyhWSInP2a4+1PsN/qGMcUvGysnaouI2YZ/JSEsdIhElm42EqA+BrK3pNTE4mx9RiD2J
+	 EmgBi9P56dinN10detZQk9yxS+GosGCexdO+NTbKfWUNJ1jL4m8bq1IKfgxZLB0AJAwxq
+	 YeOeBnm07rW5jJpnqDMyzloGuA274Klmiva02dczmS6aiS70V+k0/DNzSE1HF91gPmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aQ5lImJG;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2XBXdvE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9CFC606A321;
-	Thu, 24 Dec 2026 09:01:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9CFC606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53857606A33D;
+	Thu, 24 Dec 2026 09:02:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aQ5lImJG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798102861; x=1829638861;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=dWGEltL3tk3bhp1v3fKRsWrr9swNwms1Hr8vy8E2cOI=;
-  b=aQ5lImJGDZYK/XsTuTDD9iku6kZGyWh/AwWb/s+8ZWrt7wSpHwyZ1y+C
-   4NtYsElqvxg8t8cWU3lNbGM7EK/IN6EbPFCNtF6HXe8VBX3qr7F2IHTyC
-   ll5/4EQeZKp7yyHMawXeX+KnYmWiB7tdZgcE5ugzof9HKsIx4o4ZI1mfp
-   VU3FrLBcAQ7KwYWK/aQT2kdlklTpw/GLUFYhsrqz+ASIND/Rgh0st37EK
-   UNbY/DhpjkUSb2lQ6ItWg5Qwm+oFmJdjpcOgigx3LOF3Rt9+bXZZVtq5m
-   PuG9fbe2sJQU/p84RsRTGSApBLMJkxSwlGDxNrF7TxQsukTCbqPth/b/I
-   w==;
-X-CSE-ConnectionGUID: 1na8FXghR8umEx5RfUiVZw==
-X-CSE-MsgGUID: dOucMyr6T/WPUOM25Xu/GQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="6824955"
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="6824955"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 01:01:00 -0800
-X-CSE-ConnectionGUID: pBFfHK2IT3mu/l4Oag6aQg==
-X-CSE-MsgGUID: SWuio9cWQnKdLUDHOb/i1g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="19204088"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa005.jf.intel.com with ESMTP; 24 Dec 2026 01:00:58 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgegx-000000001lj-1Q7D;
-	Thu, 24 Dec 2026 09:00:55 +0000
-Date: Thu, 24 Dec 2026 09:59:58 +0100
-From: kernel test robot <lkp@intel.com>
-To: Frieder Schrempf <frieder@fris.de>, Jean Delvare <jdelvare@suse.com>
-Cc: oe-kbuild-all@lists.linux.dev, Adriana Nicolae <adriana@arista.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Rob Herring <robh@kernel.org>, linux-efi@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Frieder Schrempf <frieder.schrempf@kontron.com>
-Subject: Re: [PATCH v7] firmware: dmi: Add support for reading the SMBIOS3
- entry point from DT
-Message-ID: <20261224095009.5RvjjkMN-lkp@intel.com>
-References: <20261223-dmi-smbios-from-dt-v7-1-6195c162e1cc@kontron.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2XBXdvE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22CED1F000D9;
+	Thu, 24 Dec 2026 09:02:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798102964;
+	bh=DAzyU2w9jc0LHO8AY8ZzGhTTrxY3IfpmTpifLutjCRU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=L2XBXdvEK/jqKAPgGcbtO+rls8MWwIsA7Iwxk6DaCChK0dONTRTlPcRNg5aanJq1b
+	 9zracnGrEinv3A7cNqFSCOlqm4xLtO3lbgM/KhwMRtK3XnAHnssPNXbJKWcRHRQ2Jh
+	 G9n5hx+feQ80g09hOz3O748EOF5bt6Rs9ohWVsO+fEtYKAPsJ4OkM4VUhKAO8qgt7o
+	 x2EawRI0DdxzTREhwvxhygC/9iou8ZQ5/tBb2d8vzGOj/o2Ks7YTdjyZ+Pwesc84kl
+	 w4kn95w0vhVldya2M8JSjxNtYiraG8zVA3urIkiY5IXp5vb7RVLNfnsaKX+HuSGLuG
+	 ekpmQjXxAjjVA==
+Date: Thu, 24 Dec 2026 10:02:41 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Wenjie Qiao <wenjie.qiao@amlogic.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Kevin Hilman <khilman@baylibre.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 3/3] dt-bindings: display: add Amlogic IVCS HDMI TX [3/3]
+Message-ID: <20261224-inescapable-cobra-of-philosophy-197753@quoll>
+References: <20261223-ivcs-bridge-v1-0-fafd18e39de8@amlogic.com>
+ <20261223-ivcs-bridge-v1-3-fafd18e39de8@amlogic.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,108 +63,110 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261223-dmi-smbios-from-dt-v7-1-6195c162e1cc@kontron.com>
+In-Reply-To: <20261223-ivcs-bridge-v1-3-fafd18e39de8@amlogic.com>
 
-Hi Frieder,
+On Wed, Dec 23, 2026 at 07:52:26AM +0000, Wenjie Qiao wrote:
+> Add the DT binding schema for the Amlogic IVCS HDMI transmitter found on
+> the T7C, S7D and A9 SoCs.
+> 
+> The transmitter is composed of a TOP control block that handles interrupts
+> and the HPD signal, and a CORE block that generates the TMDS output.
+> Pixel data arrives from the VENC block in 4:4:4 format, and the TMDS
+> signal is driven by an external HDMI PHY.
+> 
 
-kernel test robot noticed the following build warnings:
+All your commit subjects have some trialing stuff. Please clean up the
+code before posting.
 
-[auto build test WARNING on 204d9a62039b78714199e4e77b03d07618af1f3e]
+> The HPD and DDC pins are muxed through a pinctrl state named "default".
+> 
+> Signed-off-by: Wenjie Qiao <wenjie.qiao@amlogic.com>
+> ---
+>  .../bindings/display/amlogic,ivcs-hdmi-tx.yaml     | 98 ++++++++++++++++++++++
+>  1 file changed, 98 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml b/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml
+> new file mode 100644
+> index 000000000000..70b3906f5f86
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml
+> @@ -0,0 +1,98 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +# Copyright 2026 Amlogic, Inc.
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/display/amlogic,ivcs-hdmi-tx.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Amlogic IVCS HDMI TX Controller
+> +
+> +maintainers:
+> +  - Wenjie Qiao <wenjie.qiao@amlogic.com>
+> +
+> +description: |
+> +  The Amlogic IVCS HDMI transmitter is the HDMI 2.x TX encoder embedded in
+> +  the Amlogic T7C, S7D and A9 SoCs. It is composed of
+> +  - A TOP control block handling the interrupts and the HPD signal
+> +  - The HDMI controller CORE block generating the TMDS signal
+> +
+> +   ___________________________________
+> +  |            HDMI TOP               |<= HPD
+> +  |___________________________________|
+> +  |                  |                |
+> +  |    HDMI TX Core  | VPU interface  |<= VENC pixel stream
+> +  |                  |________________|
+> +  |___________________________________|<=> DDC
+> +                    |
+> +             External HDMI PHY  => TMDS
+> +
+> +  Pixel data arrives in "4:4:4" format from the VENC block and the VPU
+> +  interface block feeds it to the HDMI TX core. The TMDS output is driven
+> +  by the external HDMI PHY connected through the "hdmi" PHY.
+> +
+> +  The HPD and DDC pins are muxed with a pinctrl state named
+> +  "default".
+> +
+> +  The HDMI audio output is exposed as a sound DAI connected through the
+> +  port@2 graph port to the SoC audio controller.
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - amlogic,a9-hdmi-tx
+> +
+> +  reg:
+> +    maxItems: 2
+> +
+> +  reg-names:
+> +    items:
+> +      - const: top
+> +      - const: core
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  pinctrl-names:
+> +    const: default
+> +
+> +  pinctrl-0:
+> +    minItems: 1
+> +    maxItems: 2
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Frieder-Schrempf/firmware-dmi-Add-support-for-reading-the-SMBIOS3-entry-point-from-DT/20261223-141258
-base:   204d9a62039b78714199e4e77b03d07618af1f3e
-patch link:    https://lore.kernel.org/r/20261223-dmi-smbios-from-dt-v7-1-6195c162e1cc%40kontron.com
-patch subject: [PATCH v7] firmware: dmi: Add support for reading the SMBIOS3 entry point from DT
-config: i386-randconfig-2302-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224095009.5RvjjkMN-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224095009.5RvjjkMN-lkp@intel.com/reproduce)
+Why?
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224095009.5RvjjkMN-lkp@intel.com/
+> +    description:
+> +      HPD and DDC pin groups for the HDMI transmitter
+> +
+> +  "#address-cells":
+> +    const: 1
+> +
+> +  "#size-cells":
+> +    const: 0
 
-sparse warnings: (new ones prefixed by >>)
->> drivers/firmware/dmi_scan.c:712:11: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected void [noderef] __iomem *p @@     got void * @@
-   drivers/firmware/dmi_scan.c:712:11: sparse:     expected void [noderef] __iomem *p
-   drivers/firmware/dmi_scan.c:712:11: sparse:     got void *
->> drivers/firmware/dmi_scan.c:717:25: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void *addr @@     got void [noderef] __iomem *p @@
-   drivers/firmware/dmi_scan.c:717:25: sparse:     expected void *addr
-   drivers/firmware/dmi_scan.c:717:25: sparse:     got void [noderef] __iomem *p
-   drivers/firmware/dmi_scan.c:742:27: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected char [noderef] __iomem *p @@     got void * @@
-   drivers/firmware/dmi_scan.c:742:27: sparse:     expected char [noderef] __iomem *p
-   drivers/firmware/dmi_scan.c:742:27: sparse:     got void *
-   drivers/firmware/dmi_scan.c:746:41: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void *addr @@     got char [noderef] __iomem *p @@
-   drivers/firmware/dmi_scan.c:746:41: sparse:     expected void *addr
-   drivers/firmware/dmi_scan.c:746:41: sparse:     got char [noderef] __iomem *p
-   drivers/firmware/dmi_scan.c:760:19: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected char [noderef] __iomem *p @@     got void * @@
-   drivers/firmware/dmi_scan.c:760:19: sparse:     expected char [noderef] __iomem *p
-   drivers/firmware/dmi_scan.c:760:19: sparse:     got void *
-   drivers/firmware/dmi_scan.c:764:33: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void *addr @@     got char [noderef] __iomem *p @@
-   drivers/firmware/dmi_scan.c:764:33: sparse:     expected void *addr
-   drivers/firmware/dmi_scan.c:764:33: sparse:     got char [noderef] __iomem *p
-   drivers/firmware/dmi_scan.c:778:19: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected char [noderef] __iomem *p @@     got void * @@
-   drivers/firmware/dmi_scan.c:778:19: sparse:     expected char [noderef] __iomem *p
-   drivers/firmware/dmi_scan.c:778:19: sparse:     got void *
-   drivers/firmware/dmi_scan.c:791:49: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void *addr @@     got char [noderef] __iomem *p @@
-   drivers/firmware/dmi_scan.c:791:49: sparse:     expected void *addr
-   drivers/firmware/dmi_scan.c:791:49: sparse:     got char [noderef] __iomem *p
-   drivers/firmware/dmi_scan.c:809:49: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void *addr @@     got char [noderef] __iomem *p @@
-   drivers/firmware/dmi_scan.c:809:49: sparse:     expected void *addr
-   drivers/firmware/dmi_scan.c:809:49: sparse:     got char [noderef] __iomem *p
-   drivers/firmware/dmi_scan.c:814:33: sparse: sparse: incorrect type in argument 1 (different address spaces) @@     expected void *addr @@     got char [noderef] __iomem *p @@
-   drivers/firmware/dmi_scan.c:814:33: sparse:     expected void *addr
-   drivers/firmware/dmi_scan.c:814:33: sparse:     got char [noderef] __iomem *p
+This is some random schema :/
 
-vim +712 drivers/firmware/dmi_scan.c
+Best regards,
+Krzysztof
 
-   679	
-   680	/**
-   681	 * dmi_scan_from_dt - Find the SMBIOS3 entry point via the device tree
-   682	 *
-   683	 * Non-EFI bootloaders can pass the physical address of the SMBIOS3 entry
-   684	 * point structure in the "smbios3-entrypoint" property of the /chosen node.
-   685	 * The property is encoded as one or two cells.
-   686	 *
-   687	 * Return: true if a valid SMBIOS3 entry point was found, false otherwise.
-   688	 */
-   689	static bool __init dmi_scan_from_dt(void)
-   690	{
-   691		char buf[SMBIOS3_ENTRY_POINT_SIZE];
-   692		const void *prop;
-   693		void __iomem *p;
-   694		u64 addr;
-   695		int len;
-   696	
-   697		if (!IS_ENABLED(CONFIG_OF) || !of_chosen)
-   698			return false;
-   699	
-   700		prop = of_get_property(of_chosen, "smbios3-entrypoint", &len);
-   701		if (!prop || (len != sizeof(u32) && len != sizeof(u64)))
-   702			return false;
-   703	
-   704		if (len == sizeof(u64))
-   705			addr = get_unaligned_be64(prop);
-   706		else
-   707			addr = get_unaligned_be32(prop);
-   708	
-   709		if (addr > PHYS_ADDR_MAX - SMBIOS3_ENTRY_POINT_SIZE)
-   710			return false;
-   711	
- > 712		p = dmi_early_remap(addr, SMBIOS3_ENTRY_POINT_SIZE);
-   713		if (!p)
-   714			return false;
-   715	
-   716		memcpy_fromio(buf, p, sizeof(buf));
- > 717		dmi_early_unmap(p, SMBIOS3_ENTRY_POINT_SIZE);
-   718	
-   719		return !dmi_smbios3_present(buf);
-   720	}
-   721	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
