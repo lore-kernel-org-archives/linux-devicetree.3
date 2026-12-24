@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798117984;
-	b=Mmu09ao37tRqb3YFEF9WGgMavsxkRhey6LNwLhF6FO9cbcWTjdWaYqLSXhZAVRztAT83
-	 kW0hP6uPG9yw4OMFd6hLKH3KNO9h8dQeMQSWNmsViLf8XzSAlTa/ltlDfYFiGhcyPXV5C
-	 4NgMBSblU9X5FMMoMaoFUeaRjuOnUSuyvGntnirVm3eJS65UgyRAL2ADVVifs6ByZXplA
-	 YMg3KVyIrFeI6L49SBoJOcHnU1ZNykEffuG3CgAOklU6c1P6jkMYmhCd87OCL6S2mjvkl
-	 CYW7VhNsMKOQxlEZKAFkI9uYeR5pfZr8NyUoFkhr8xyU2Lh4XyIjp8tofvTvRkJyr0Q==
+	t=1798117990;
+	b=2UhO2cXVADVgrmt7NIpCX/mICSS3p68PcKAdcS1/jK98cbQ5T+54S5UqPLjeCs+nT6ZZ
+	 R7t7AqYBJ6uWvwmaAmc1+L+HtXCgC/ZvQGA5YGkg5945Q9XrAhDydsN8FiL0jh0ijUBau
+	 uXp/iEThmcdfk3ybDvH1aMCInWpwXJy8rFPot/NaxiL5Hyt5SUGZooom0qnIuMe27qB0d
+	 /iRg6bvTfafW+2dKIPb1AHtkM7ym0YH+oft9IsmIHtZ2Tubwf4rU9I2k+URoT5MXYzxJc
+	 u1a0V3sbPEpkxp9X/0xWIggZVnONaTEuyq5bGv95g2pqSBGi/J9IMN6ywiyBD5K/NdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798117990;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Wf5dxwkHm6Ao02zkJEjccpbg9HVf1Vx9AlA2hh7upzQ=;
-	b=Zf9EhbNQL+SpBlc6HU5OinhjocNrgLUgLtlR4hDUfEdn2uPzfVWsyr4XhBCezXdGfks/
-	 0tKCK7nQNvhFjPdC0Fgb++TH5NLAPQXcjPrPSLYFYvdThwoEYm0guwg+MnsicSaOs2YEq
-	 aMHKILViPKVAMs8w2X0qhs5qNbA8TfokJmeieiKiQ+964lfvh70kGk5DATbb8daA40OW7
-	 C76P1Abs6CH69kgfMz/B0VWWqjWbsXIPCQRqF1NkouW2lZmJ7Ltk2QH4UjhlXu7Gq4u78
-	 dpXPhz0hSfYfGJpv+TpbSQABnpDXiVIMDG5DSclIaxU6pN1THKWK/Xttjq/+9dqzSEg==
+	bh=tJ1SPeXNLKy1G41YQFmlu8kgAfS0/36pB9JZgqB/1G4=;
+	b=1T/nFYxUb2IsEZ+IecTWrVNTQ3LKsZbTQnydqaE3QK8y6KF1RydvMCPGHuDPod93MoUf
+	 5yySa5u0CjzVeMPyxcRcNFdtCVsy+sEDLLuNUKMF1p7+tfrNf8qxE3lg4DEWUWKZXWX4J
+	 PvD5lXa8uvEfH/f9PN7MmjaXe7Xqh7a4zu1nh9ROokR0jVTaXQ6xhOuPDO7H3Z4okvZQ0
+	 auz0gIVDAOH52yIuyWWEHsPz0c1UV1EIJxODkIaZ/UfusEzVnW+0g0ArJg3fBL73xVRS1
+	 K2one4PnfobCSB1pVMV6faQPQK2Va9W781aXEBtQXq2CBG7+8p+NwRxoV8FXcJgftvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTDiIvpC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUmDN1qy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D027B606A31A
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 13:13:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56FAE606A31A
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 13:13:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTDiIvpC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 345091F000D9;
-	Thu, 24 Dec 2026 13:13:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUmDN1qy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F01971F000DA;
+	Thu, 24 Dec 2026 13:13:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798117984;
-	bh=Wf5dxwkHm6Ao02zkJEjccpbg9HVf1Vx9AlA2hh7upzQ=;
+	s=k20260515; t=1798117990;
+	bh=tJ1SPeXNLKy1G41YQFmlu8kgAfS0/36pB9JZgqB/1G4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UTDiIvpCd0k/Ay7EU5LU50BoBOXqMJiHgL2SFrmFHvac8wE0mdMhZvlRVBhfwJ9uJ
-	 p1M/ttZPkOgpD5rhkz92/2vVeKvDrDwVdCxqOcWvHrrd2w643vt1VPSrIQdemefH2t
-	 eBpz7VEpmVfZnsTx2uEo33d9OlasC9BEIuDFqUhE2wwLnke+FcDKcFZx3X8AxP/VqY
-	 5LtLwKikBpFduptxtk4Nxo8Y7mghM2lL9FX9N8wYnaD6HK64Ao+xzOlNr9MA0aJjhO
-	 H1ywMTDlcYmi/qUIgT+23kEUA2OZQEAyz+Ww14plPWMxOoN6yHiDwI+NQyBowElo16
-	 wwAW7sQmBgs3Q==
-Message-ID: <sashiko-outbox-287349@kernel.org>
+	b=aUmDN1qyMF8tkXI2Qnp0bi4aEBp62vah4SJ9vP8sCryLWLXcANeSj8POjmNNbe3T0
+	 su34WLJ17lyBIQVMYFWS+z89jvIJcNx8pyycjAgwkhPuublzrIA2jfFI6hvKomKEXW
+	 v63+wi/tuFKELqQpwJ10qhlTfJGW2L7V7F4UZ64rWAfZ6M5/fiGhV7u3k8XTbqhmbV
+	 J6j/hXD5NkvQNsblQt04s9QyMqZ/mP8PPupBv5BeazPnEVjz1isAmf+jo2Wpqs1mMS
+	 tWgphE/RhtJhqpiKavyWjP3GDMKr0r7q3ILlhOw/YXI96wWJNMFCfGh+RlsymP/VV2
+	 +Boi8vAWb32GA==
+Message-ID: <sashiko-outbox-287350@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/6] arm64: dts: renesas: r9a07g044c2-smarc: Document
+Subject: Re: [PATCH 4/6] arm64: dts: renesas: r9a07g044l2-smarc: Document
  CAN transceiver standby control
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Claudiu Beznea" <claudiu.beznea@tuxon.dev>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261224130422.481754-4-claudiu.beznea@kernel.org>
+In-Reply-To: <20261224130422.481754-5-claudiu.beznea@kernel.org>
 References: <20261224130422.481754-1-claudiu.beznea@kernel.org>
- <20261224130422.481754-4-claudiu.beznea@kernel.org>
+ <20261224130422.481754-5-claudiu.beznea@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,64 +61,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 13:13:03 +0000
+Date: Thu, 24 Dec 2026 13:13:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] arm64: dts: renesas: commit message claims GPIO8_CAN0_STB and
-  SW7 added
-- [Low] arm64: dts: renesas: CAN1 standby comment omits SW_RSPI_CAN
-  prerequisite
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: renesas: SW7/SW8 OFF comment contradicts position
+  2->3 docs
 --
 
-commit 4b848d30905af21d498ac659c2e1f5d76a631856
+commit ae536df30c3fdd5d5d78c242dccafefb2f8298b4
 Author: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
-arm64: dts: renesas: r9a07g044c2-smarc: Document CAN transceiver standby co=
+arm64: dts: renesas: r9a07g044l2-smarc: Document CAN transceiver standby co=
 ntrol
 
-This commit adds the GPIO9_CAN1_STB macro and a comment in
-r9a07g044c2-smarc.dts to document CAN channel 1 transceiver standby
-control on the RZ/G2LC SMARC EVK.
+This commit adds GPIO8_CAN0_STB and GPIO9_CAN1_STB defines with comments
+documenting how to enable CAN transceiver standby state control on the
+RZ/G2L SMARC EVK.
 
-> Add GPIO8_CAN0_STB and GPIO9_CAN1_STB defines to document how to enable
-> standby state control of the CAN transceivers on the RZ/G2LC SMARC EVK. T=
-he
-> control is available only when the SW7 (CAN0) or SW8 (CAN1) DIP-switch is
-> set to the OFF position, which routes the transceiver standby pin to the
-> SoC GPIO.
-
-[Severity: Low]
-Should the commit message drop the references to GPIO8_CAN0_STB and
-SW7 (CAN0)?  The patch only adds GPIO9_CAN1_STB for CAN channel 1 and
-SW8, since rzg2lc-smarc.dtsi disables CAN channel 0 and hardcodes its
-standby-gpios entry to <0>.
-
-> diff --git a/arch/arm64/boot/dts/renesas/r9a07g044c2-smarc.dts b/arch/arm=
-64/boot/dts/renesas/r9a07g044c2-smarc.dts
-> index ee5bf2c580511..7fca19232308f 100644
-> --- a/arch/arm64/boot/dts/renesas/r9a07g044c2-smarc.dts
-> +++ b/arch/arm64/boot/dts/renesas/r9a07g044c2-smarc.dts
-> @@ -50,6 +50,13 @@
->  /* Please set SW_I2S0_I2S1. Default value is 0 */
->  #define SW_I2S0_I2S1   0
+> diff --git a/arch/arm64/boot/dts/renesas/r9a07g044l2-smarc.dts b/arch/arm=
+64/boot/dts/renesas/r9a07g044l2-smarc.dts
+> index b36749f94ccbd..2c9b10ad31b9d 100644
+> --- a/arch/arm64/boot/dts/renesas/r9a07g044l2-smarc.dts
+> +++ b/arch/arm64/boot/dts/renesas/r9a07g044l2-smarc.dts
+> @@ -34,6 +34,20 @@
+>   */
+>  #define PMOD0_GPT	0
 > =20
+> +/*
+> + * To enable CAN transceiver standby state control for CAN channel 0:
+> + *  - Set DIP-Switch SW7 to OFF position
+> + *  - Set GPIO8_CAN0_STB to 0
+> + */
+> +#define GPIO8_CAN0_STB	0
+> +
 > +/*
 > + * To enable CAN transceiver standby state control for CAN channel 1:
 > + *  - Set DIP-Switch SW8 to OFF position
 > + *  - Set GPIO9_CAN1_STB to 0
 > + */
 > +#define GPIO9_CAN1_STB	0
+> +
+>  #include "r9a07g044l2.dtsi"
+>  #include "rzg2l-smarc-som.dtsi"
+>  #include "rzg2l-smarc-pinfunction.dtsi"
 
 [Severity: Low]
-Should this comment also state that SW_RSPI_CAN must be set to 1
-(DIP-Switch SW1-4 High and SW_SCIF_CAN set to 0)?
+Should SW7 and SW8 be documented as position 2->3 rather than DIP-Switch
+OFF?
 
-In rzg2lc-smarc.dtsi, can_transceiver gates RZG2L_GPIO(44, 3) on
-SW_RSPI_CAN && GPIO9_CAN1_STB =3D=3D 0.  When SW_SCIF_CAN is 1 (forcing
-SW_RSPI_CAN to 0), standby-gpios stays <0> while setting SW8 to OFF
-routes the standby pin to P44_3, which is shared with spi1_pins (SSL).
+Before commit "arm64: dts: renesas: rz-smarc: Add CAN transceiver node"
+removed the gpio-hog nodes in rzg2l-smarc-pinfunction.dtsi, SW7 and SW8
+needed position 2->3 to activate GPIO8_CAN0_STB and GPIO9_CAN1_STB, and
+sibling switches SW1-SW4 in rzg2l-smarc.dtsi still use that notation.
+
+In rzg2l-smarc-som.dtsi and rzg3s-smarc-switches.h, OFF maps to position
+1-2 (or 2) and ON maps to position 2-3 (or 3).  If OFF selects position
+1-2 on this carrier board, following these comments and the commit
+message will disconnect the standby GPIOs from the CAN transceivers.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224130422.4817=
-54-1-claudiu.beznea@kernel.org?part=3D3
+54-1-claudiu.beznea@kernel.org?part=3D4
