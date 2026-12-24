@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798087314;
-	b=FYPHFkSvGMDWRmhRwG83bJ6MLENdT2Mk82RFlVMimQVXjq7Eyccm0nf1HJf9JQFib+pQ
-	 zwsJcQT42cbSrjUnitHGaXhLDUzmypDtFnvjoKUgzjHCXIpxLUs+oqehDDEiLqttNdt3f
-	 GFbshuEFNWNIE2yyrBwjKHnqnGfQLpFDkuPaxA1JSlpRP0p6vBwOzHPp1f68Ec7bt0b8Y
-	 PpIR/DglrT/YDYOQazVhD2u4ApTEpnYaPnuo9DnyVcfhFohbDpVLRgSaqTj4cA/hIyMQ1
-	 MMiVZP1L4rDl5zEjPPMG0v2bwPkk8W4phhno3i924Z7IRR2rJ4O3Q87o8QgnbTXvLyg==
+	t=1798087444;
+	b=MZyFUnCJCX1GUdEE/kmNGKfgXEP5iDGkFKuF/eXBXgWcWmTEAFc7TawUwctp4uNWqSGC
+	 lnshr7M79tSiht4O3FYH9IHIdR4PvQt/UZepu4Vcq3pN80pcQOvn22QdkgTeRRzw6VjFK
+	 anV5hXtTVTaes4WXFJ/totBRWR1uGtkKTjFVdFj6r0WX9qH9grntl3SwrSOZhK49uaNMz
+	 CY0zifS/nluBKsMVY1nNQVRqthG4B6Dx5Bue9u1XN2U5Z4ktCSZHWupSVdhhkNVIG1unI
+	 f828BcfjE06YkdtGKP6DAER3oSRw8nizZeq0FanZ7YRN4jcI2c7r6707HZnpJWotgBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798087314;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=a8pKWlE8JCYQ3U/+gXm6acYEAsTxBaI9CJwB2EvLDy8=;
-	b=1A6Kv6pS/HNl/IKkA4ujWa4+V3phCbtWS+NqXQ5bZgPT9kicAjIUcRVuMnTRgGBvACLa
-	 9DrnaPbxSG9cP9etx94biGGYAtE+QOc33rmO+oDq7v76JGZteo7WOnPVlYzIwGxX4X8i5
-	 5nGKXHt6+jYScH98lLVgw31Sjtd0WWX83F3c28W4M51z0c6act5b6h3yp3C9+d5ih0kX/
-	 uLXPY+nL8XNhEc6LF03ldsIdnljry/wNeQA2LlBap/ZKbDVhRCvyZWLTaS9LGMl+g+0LJ
-	 egmupJvhxDF9TKF0tp9vdTc1G0j7CItFOCYxYHWje6InAwPD6yRGhDyjejhxFsWBpDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798087444;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9jY4+FFRy9mYYeaNwk4fV9KOvmBXrSNrMGDmLCaVBog=;
+	b=h9xtXRUPB1mVlX5AEpF67F6EG6JtnUHoUXjWUBIbHo/5c5Q5dGT+xtCtoIYWqhEOMSNf
+	 Sl2Wr8mSMKGN4Ve0wooM8/Xrz05qGVfYsA4HbYzHE0UOBckFv1CGmWa6hNIF2YNlJQj6E
+	 x+HlaDCuESgssu9/G/BGUgLkzKX16MEkD2JC1J/7OiFE1kuxLBjJtce1f5edC4Nx9FLTJ
+	 GelfxUEkgiqfbA22ep5EroRrPLOmTWaYMn1UHFd/zGmerpiRV6iWUJsu6CdXPxM8FfV7o
+	 v/7vSvjwt/U9HxhjKCOSrSLPGcKNhFjcXt9Ye0Xf8JGw6JIM6J/xma37cCF668mXtWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=r10nf8bA;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1FECD606A31A;
-	Thu, 24 Dec 2026 04:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FECD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOEQl6Nt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA88606A333
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 04:44:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=r10nf8bA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=a8pKWlE8JC
-	YQ3U/+gXm6acYEAsTxBaI9CJwB2EvLDy8=; b=r10nf8bAoPR0OyOqTP6Ep3MWMA
-	xhGlxfCaGsw+UCpsicNR7cwxDecmWobYkV8Hjle0DGBochOIkk8VsB3ORf2KcIPQ
-	hhL7m7+7uIy2aFK6rrk8aB0KQ9ovRHGxZYgKOm8cSBSewaVJyT7hoWiiBPRS4Vy4
-	Iwm9LpZbOv4mJ3uM4=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.189.190])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgDHU0h5oixrIOmUAQ--.2356S2;
-	Thu, 24 Dec 2026 12:41:30 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: broonie@kernel.org
-Cc: marco_giunta@outlook.it,
-	lgirdwood@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: codecs: aw88461: power down when recovery replay fails
-Date: Thu, 24 Dec 2026 12:41:29 +0800
-Message-ID: <20261224044129.2437022-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOEQl6Nt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16BA11F000D9;
+	Thu, 24 Dec 2026 04:44:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798087444;
+	bh=9jY4+FFRy9mYYeaNwk4fV9KOvmBXrSNrMGDmLCaVBog=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LOEQl6NtB0PrG9T2UlOhdNXGW3oE9lsxI6hvinlgpDW8DnR59Js/jAKaDUy+OjSfn
+	 Bo1MBXWOPSU0v8q/vn8BIKYu/ZDy2oddvxEeCtSSrBYjS8YcgU3CDcBfke8pTPVXQF
+	 Q7/23YtVLDwRwxbyG5zWWfguY5uvsOb+Uu0MNTZf7gXfMbkzu0/fkH0mAwC3KMYc+7
+	 ToEn5lfonti2lQ0kpa2TElMnbzSGofDToHInhGdGUxx48naY/sZOIyLejYvchNzJPQ
+	 LZaXLbyGk5QISdyb3uNjQP54n1+OyzI/HlMUonHbp/PDAT0ffVQ+VtPjJFRe4HSmtO
+	 FpXshG7vUdTzg==
+Message-ID: <sashiko-outbox-286875@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 3/3] arm64: dts: rockchip: Add NLnet XiGuaPi V3
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arthur Saylor" <me@asailor.org>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <010001a2a64f7793-efa548d1-a90b-41e2-a545-bc29fc9e36b3-000000@email.amazonses.com>
+References: <010001a2a64e9441-0bd207ee-6d99-4bad-8090-9d66c85ca223-000000@email.amazonses.com>
+ <010001a2a64f7793-efa548d1-a90b-41e2-a545-bc29fc9e36b3-000000@email.amazonses.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,63 +60,158 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgDHU0h5oixrIOmUAQ--.2356S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7CFyUAr4rGF4UuF4kCry8Xwb_yoW8Wryfpr
-	s5KFWqga4DKFyjyry5tr18Jay09ay7GFZag3WDJw1UAw18Xr109FZrGa17Way3CFZrKr1a
-	vrW7JrWrAF45CFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
-	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
-	wI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r45MxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8ED73UUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2srCCZrEwBfsU
+Date: Thu, 24 Dec 2026 04:44:03 +0000
 
-When the profile replay in aw88461_recover() fails, the function returns
--EIO right after clearing amp->powered.  The amplifier can be left
-un-muted and powered, and a later stop returns early because the driver
-already marked it off.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] arm64: dts: rockchip: always-on vcc3v3_pi6c triggers
+  clk_disable_unused() WARN
+- [Medium] arm64: dts: rockchip: rfkill-modem shutdown-gpios polarity
+  likely inverted
+- [Low] arm64: dts: rockchip: missing regulator-suspend-microvolt on
+  RK817 PMU LDOs
+--
 
-Call aw88461_down(amp, -EIO) on that path so the amplifier is muted, the
-transmitter is disabled, the volume is returned to mute, and the amplifier
-is powered down before the error is reported.
+commit 32c64467f55f679f4938d049450b27356dae097e
+Author: KCrO <2209352301@qq.com>
 
-Fixes: c3638c80c06f ("ASoC: codecs: aw88461: support boards without an RSTN line")
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
+arm64: dts: rockchip: Add NLnet XiGuaPi V3
 
-Applies on top of the aw88461 series merged into broonie/sound.git
-for-7.5; the affected code is in commit c3638c80c06f.
+This commit adds the device tree for the RK3568-based NLnet XiGuaPi V3
+board and adds it to the Rockchip arm64 DTS Makefile.
 
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line and verified every quoted claim against the
-tree; the design decisions and any errors are the author's.
+Link: https://github.com/immortalwrt/immortalwrt/commit/edf9154f6d2436da3af=
+2d66606044c3ed8401639
 
- sound/soc/codecs/aw88461.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3568-xiguapi-v3.dts b/arch/ar=
+m64/boot/dts/rockchip/rk3568-xiguapi-v3.dts
+> new file mode 100644
+> index 0000000000000..33bbe73431098
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/rockchip/rk3568-xiguapi-v3.dts
+> @@ -0,0 +1,777 @@
 
-diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index c695ac221e25..4aef2cb455c1 100644
---- a/sound/soc/codecs/aw88461.c
-+++ b/sound/soc/codecs/aw88461.c
-@@ -204,7 +204,7 @@ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
- 	aw88461_hw_reset(amp);
- 	amp->powered = false;
- 	if (aw88461_apply_seq(amp))
--		return -EIO;
-+		return aw88461_down(amp, -EIO);
- 	if (amp->i2sctrl1)
- 		regmap_update_bits(amp->aw_dev.regmap, AW88461_I2SCTRL1_REG,
- 				   AW88461_I2SCTRL1_MASK, amp->i2sctrl1);
--- 
-2.53.0
+[ ... ]
 
+> +	rfkill-modem {
+> +		compatible =3D "rfkill-gpio";
+> +		label =3D "M.2 USB Modem";
+> +		radio-type =3D "wwan";
+> +		shutdown-gpios =3D <&gpio2 RK_PD7 GPIO_ACTIVE_LOW>;
+> +	};
+
+[Severity: Medium]
+Is the polarity of shutdown-gpios inverted here?
+
+rfkill_gpio_probe() drives shutdown_gpio logically active at probe, and
+rfkill_gpio_set_power() sets it to !blocked.  With GPIO_ACTIVE_LOW,
+GPIO2_D7 is driven physically low at boot and when unblocked, and
+physically high when blocked.
+
+If GPIO2_D7 connects directly to an active-low M.2 WWAN disable or
+power-off pin without an inverter, the modem will be held disabled at
+boot and rfkill block/unblock will be reversed.  Other Rockchip
+rfkill-gpio nodes use GPIO_ACTIVE_HIGH; if the board has an inverter or
+an active-high shutdown pin, a comment noting the polarity would help.
+
+[ ... ]
+
+> +	/* 100 MHz PCIe 3.0 reference clock from the PI6C557-05BLE. */
+> +	pcie_refclk: pcie-clock-generator {
+> +		compatible =3D "gated-fixed-clock";
+> +		#clock-cells =3D <0>;
+> +		clock-frequency =3D <100000000>;
+> +		clock-output-names =3D "pcie-refclk";
+> +		vdd-supply =3D <&vcc3v3_pi6c>;
+> +	};
+> +
+> +	/* The PCIe clock, Wi-Fi and WWAN rails share GPIO0_D4. */
+> +	vcc3v3_pi6c: regulator-vcc3v3-pi6c {
+> +		compatible =3D "regulator-fixed";
+> +		enable-active-high;
+> +		gpios =3D <&gpio0 RK_PD4 GPIO_ACTIVE_HIGH>;
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&pcie_en>;
+> +		regulator-name =3D "vcc3v3_pi6c";
+> +		regulator-always-on;
+> +		regulator-boot-on;
+> +		regulator-min-microvolt =3D <3300000>;
+> +		regulator-max-microvolt =3D <3300000>;
+> +		vin-supply =3D <&vcc5v>;
+> +	};
+
+[Severity: Medium]
+Can marking vcc3v3_pi6c always-on and boot-on trigger an unbalanced
+regulator disable WARN() in clk_disable_unused()?
+
+Because vcc3v3_pi6c is enabled during regulator registration,
+clk_gated_fixed_is_prepared() returns true via regulator_is_enabled()
+even when pcie_refclk has never been prepared and clk->supply has
+enable_count =3D=3D 0.
+
+If pcie_refclk is still unprepared at late_initcall_sync (for example,
+when CONFIG_PHY_ROCKCHIP_SNPS_PCIE3 is a module and PCIe probe defers),
+clk_disable_unused() calls clk_gated_fixed_unprepare() ->
+regulator_disable(), hitting the WARN() in _regulator_disable().
+
+Omitting regulator-always-on and regulator-boot-on from vcc3v3_pi6c
+avoids this while vcc_3v3_wifi and vcc_4v0_5g still keep the shared
+GPIO0_D4 asserted at boot.
+
+[ ... ]
+
+> +			vcca1v8_pmu: LDO_REG1 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-min-microvolt =3D <1800000>;
+> +				regulator-max-microvolt =3D <1800000>;
+> +				regulator-name =3D "vcca1v8_pmu";
+> +
+> +				regulator-state-mem {
+> +					regulator-on-in-suspend;
+> +				};
+> +			};
+
+[ ... ]
+
+> +			vdda0v9_pmu: LDO_REG3 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-min-microvolt =3D <900000>;
+> +				regulator-max-microvolt =3D <900000>;
+> +				regulator-name =3D "vdda0v9_pmu";
+> +
+> +				regulator-state-mem {
+> +					regulator-on-in-suspend;
+> +				};
+> +			};
+
+[ ... ]
+
+> +			vcc3v3_pmu: LDO_REG6 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-min-microvolt =3D <3300000>;
+> +				regulator-max-microvolt =3D <3300000>;
+> +				regulator-name =3D "vcc3v3_pmu";
+> +
+> +				regulator-state-mem {
+> +					regulator-on-in-suspend;
+> +				};
+> +			};
+
+[Severity: Low]
+Should vcca1v8_pmu, vdda0v9_pmu, and vcc3v3_pmu set
+regulator-suspend-microvolt inside regulator-state-mem?
+
+Each RK817 LDO has a separate sleep VSEL register programmed by
+rk808_set_suspend_voltage(), which __suspend_set_state() only calls
+when regulator-suspend-microvolt is set.  Without it, suspend-to-RAM
+leaves these PMU and pmu_io_domains rails at OTP or bootloader defaults.
+
+Setting regulator-suspend-microvolt to 1800000, 900000, and 3300000
+ensures the sleep voltages match the active rail voltages.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/010001a2a64e9441-0b=
+d207ee-6d99-4bad-8090-9d66c85ca223-000000@email.amazonses.com?part=3D3
