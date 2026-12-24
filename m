@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119853;
-	b=UIpUuUy/23pBaUZeabeUWd160QwHYjYpsf1UZ95pLBaISoms5c7JV/p8vAogrA4yzDZF
-	 ZTECI78GLjh1R4qMYMhRuvuv3kdf7UpenQSl1QLhaTYj6j1GGkUrQm66eImJjcLV7ATtY
-	 Ne3UJwJIO6wsT7MSRFOMpMCgefmQ9YsyTKKMpMiKghczJzsmRvI7/k2LisXLL71lkn2JH
-	 OmG64YPFPlDwlHJEWwS8CaHe3H3pmut/dhKmODhS+rOQkzaR0ICrNlnAbEKZQykFrlDkg
-	 jiNzlatAlS49bMp8hDQp0/bo+ATubWsfMJifd7zcob5x4hcCEG0jnYkv/Wzv3Tw0oCw==
+	t=1798120297;
+	b=0aiJkorfMwEr0xQRI7et5ztKpPsPW+843UvgU4VthCWXPCWqigVm3GT5QX3o7qs6KOch
+	 0ldaMsZ4Dk7VN/vm+HtOpYrloy3laPZFzPFDFqQGVdIbiwyHdSSGYZ42FKwei7EpCuyqU
+	 XTcYMwSFmPRBUDmHtcr+QJauqrBvhh9njymtLYy25h4rqHeH5gb2NqvlIBgbBCmSZ/Qkh
+	 YZVY6CxaAOGnh64WWtcLvEdPy3JH82S16ypokH0lWVYQc2hTF+ge4nJYg1OshXIpQjjgf
+	 Y2AfzeKVJwGWSQzwzMXT9CmUwq7KQ5T2i14naWzOBgaUuAZtA1mfNOY10bsA5Rzccyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119853;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=7dRy9qhqNTPY/SjSbZnJT5Q8H6fAbfBEUYKh2QLH/U8=;
-	b=02KnyQxDtQpM+rmFQvre5cc8aRxucHIzUoANc2Qxr0vNJDeHKrWAXs0oQM3S0ugSaKl8
-	 fmRc5PqNvecqxZD6tX6P4TwohB7i16QlAmn8VlgnYY7AZXZstOwU9Yu/Xoaqku7YJN50V
-	 T2viKf8mpI8ZepJ8ZgiM7dYj/Rk1K1KyqbBD3h4nF7SzmkPApj1HFpOvAntAtH5Ti6eVW
-	 DqxXgiRgfN4qeMXU3QcPG2GAl95PqTMxUZbGpWiCKedqvwmM8eu+RwLjggZUHU/wZhvZa
-	 Nv0xlPvqo+zn5oSqmXn5TlcWQUmWKvypTi33+dW8+HzS0jNxwoKNBFsh+mCiCKZfkjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798120297;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DJH/x7EAsMZH0BKhEv6ikeBVQTCCtBIztrpfnAAVUqk=;
+	b=WbjkHN7FTK74W+TYCpSI/UCgKman6W+AbLmMwra2a3FKyl5b5WW0ql8IJD0JiohroFrr
+	 KiJyuSHB96eRNvWVTGup3gw/HzNRoYp2ygGGMcoJ2TOPHRnkJ06kTIYPWd03+prw/0BTZ
+	 ZABI6+KI3WMYBvTHSqprXIt5QFZlDRRHNoeHSj/lEEXap4Hme1957ciNMgnqGRQ6TDMVJ
+	 42vCwHdt1jVmuvnsDGYkf0Xki5QZmwFB5MqG0vQVcjFk4iS52uZ7YWE1qVEgCnsBYplxQ
+	 JnkeGzSFKCg4xHQZLy66RUYbCY1otRxO9l2mfpQ60Cs+aj93Rm5qgq71mQtcKGzj/Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=piMSfYOQ;
-	arc=none smtp.remote-ip=212.77.101.12
-Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.12])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MYjKuFCc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF2E606A320
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 13:44:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DF2E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08930606A31A;
+	Thu, 24 Dec 2026 13:51:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=piMSfYOQ
-Received: (wp-smtpd smtp.wp.pl 17565 invoked from network); 24 Dec 2026 14:44:03 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1798119844; bh=7dRy9qhqNTPY/SjSbZnJT5Q8H6fAbfBEUYKh2QLH/U8=;
-          h=From:To:Cc:Subject;
-          b=piMSfYOQeoAEfgHK/uUw/NiNsubHVaGPbnp0Ld+hEHprXXpaVgP3cqDo7i/u4DvtP
-           /WR0IyWfn2E5s97iZQtTU3N4UoLLEX+rN4yzdIv/G/FRB6vQrIJaFtWr4eEtYn9UsD
-           6O0GmQ7Ge113zkrgftgs32WhtT1hbTvaVD6RAaT6oewY3ezYBuXY+BVZBxZPsukuSs
-           DDKDO3oqvq40pAcKJx2rVJDjJ+yJoTivPB52+MBOk3w+98vrOPaYmJlpqwCkhsQG5Q
-           l72rFaasQWJNoPyBbDGKraMQC9S0aoW57ZWKxiGNRCNPliA/zoiKjfY9ezzl2hyWIY
-           JhoIqhln+Bwxw==
-Received: from D5441 (pub-142.188.multiplay.pl [178.219.142.188])
-          (envelope-sender <adamszyma@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP; 24 Dec 2026 14:44:03 +0100
-From: Adam Szyma <adamszyma@wp.pl>
-To: andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: konrad.dybcio@oss.qualcomm.com,
-	val@packett.cool,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/2] arm64: dts: qcom: Add Dell Inspiron 14 Plus 5441
-Date: Thu, 24 Dec 2026 14:43:52 +0100
-Message-ID: <20261224134354.37472-1-adamszyma@wp.pl>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MYjKuFCc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67BEF1F000D9;
+	Thu, 24 Dec 2026 13:51:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798120296;
+	bh=DJH/x7EAsMZH0BKhEv6ikeBVQTCCtBIztrpfnAAVUqk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MYjKuFCcHibvNqb+kdc4EKnTPbWg/jJ+yvMQA/DeuEx5Qq0F9wGUlMxfTzh6ulb3A
+	 73lgQxsDU5vnDL1SzTR9zpmsWmpOMZfYqOpxRd1SBwh2yhXKG3lfTT3YO3aFRIRsgS
+	 o43CSDvBDtyD4gIaoStaBhRZYE4SLNhZzv/HUHrUElMNNeHeRBknmQgfUVxI4o2Y8m
+	 OezyecoJzVBgmNLfR9qN/7dBhny7j8z9Xv/VNNvHhSoeUWz8A/WcXPz1F8RGxwfSbN
+	 a8opVOhnVr1m5QmDNh4gy7q7GErkgvca/t98OjfXcZpXq1W23QRnkb/m/7jzkmc9UB
+	 TYeVrSU75+gjQ==
+Message-ID: <sashiko-outbox-287398@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: arm: qcom: Add Dell Inspiron 14
+ Plus 5441
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Adam Szyma" <adamszyma@wp.pl>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261224134354.37472-2-adamszyma@wp.pl>
+References: <20261224134354.37472-1-adamszyma@wp.pl>
+ <20261224134354.37472-2-adamszyma@wp.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,46 +61,50 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-WP-MailID: 992867eb2afea4e0081de9508ae978cf
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000D [MbOE]                               
+Date: Thu, 24 Dec 2026 13:51:36 +0000
 
-Add the Dell Inspiron 14 Plus 5441 (Snapdragon X Plus, X1P64100).
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: arm: qcom: misnamed dell,inspiron-14-plus-5441
+  board compatible
+--
 
-Tested by booting the DTB built from this series on Ubuntu's
-7.2.0-18-qcom-x1e kernel (not on a mainline kernel):
-- backlight control, including the brightness keys
-- speakers, headphone jack and built-in microphones
-- display and audio over DisplayPort on both USB Type-C ports
-  (audio checked directly with ALSA)
-- suspend and resume (lid)
+commit 518dd21b2acc0b8f76ebc1b9ba6689c37b31e71d
+Author: Adam Szyma <adamszyma@wp.pl>
 
-The headset microphone was not tested. Audio also needs userspace
-changes outside this series: an AudioReach topology under the new card
-name (tested with a link to the ThinkPad T14s one) and an ALSA UCM
-profile for this machine.
+dt-bindings: arm: qcom: Add Dell Inspiron 14 Plus 5441
 
-Changes in v3:
-- add the missing dt-bindings compatible (new patch 1)
-- delete the two non-existent speaker nodes, relabel the remaining ones
-  and disable swr3 (Konrad)
-- add the PWM backlight
-- add DisplayPort audio DAI links
-- fix the Makefile ordering and whitespace
+This commit adds the Devicetree root compatible binding for the Dell
+Inspiron 14 Plus 5441 laptop based on the X1P64100 SoC.
 
-v2: https://lore.kernel.org/r/20260508050828.7442-1-adamszyma@wp.pl
+> diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentat=
+ion/devicetree/bindings/arm/qcom.yaml
+> index d659fb0000365..6841bb2fa7fb6 100644
+> --- a/Documentation/devicetree/bindings/arm/qcom.yaml
+> +++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+> @@ -1299,6 +1299,12 @@ properties:
+>            - const: qcom,x1e78100
+>            - const: qcom,x1e80100
+> =20
+> +      - items:
+> +          - enum:
+> +              - dell,inspiron-14-plus-5441
+> +          - const: qcom,x1p64100
+> +          - const: qcom,x1e80100
 
-Adam Szyma (2):
-  dt-bindings: arm: qcom: Add Dell Inspiron 14 Plus 5441
-  arm64: dts: qcom: Add support for Dell Inspiron 14 Plus 5441
+[Severity: Low]
+Should this compatible be dell,inspiron-14-5441 instead of
+dell,inspiron-14-plus-5441?
 
- .../devicetree/bindings/arm/qcom.yaml         |   6 +
- arch/arm64/boot/dts/qcom/Makefile             |   2 +
- .../x1p64100-dell-inspiron-14-plus-5441.dts   | 138 ++++++++++++++++++
- 3 files changed, 146 insertions(+)
- create mode 100644 arch/arm64/boot/dts/qcom/x1p64100-dell-inspiron-14-plus-5441.dts
+In Dell's Snapdragon lineup, the Plus model is the 7000-series Inspiron 14
+Plus 7441 (documented as dell,inspiron-14-plus-7441), while the 5441 is the
+non-Plus Inspiron 14 5441.  Root board compatibles are long-term ABI, so
+both the compatible and commit message should match the actual model name.
 
--- 
-2.43.0
+Because the Inspiron 14 5441 ships in both 10-core Hamoa (X1P64100) and
+8-core Purwa (X1P42100, without the qcom,x1e80100 fallback) SKUs, is the
+target hardware confirmed to be an X1P64100 SKU?
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224134354.3747=
+2-1-adamszyma@wp.pl?part=3D1
