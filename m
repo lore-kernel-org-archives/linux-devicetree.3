@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798131789;
-	b=3JtHJI9ORDcafjcXOPNrIVgFuhSPepgWay7ssUPGGsXAvdH9JlbLktHRjzzsf5uz2AJQ
-	 H2W6gAc9qtF7BzSEdneIGLlAKj9gE6Lmq2eQFK7V5ZxBX0eg+UraAvxbaqclxXsqsi2AE
-	 db+qAmDiN8HJj1CxNOuz2PLD7QwhPr6IZTlf+P7Y7WOw54j9CpvfPA1ofuxkzrc7mmEKi
-	 p+4XyuOsv9/U0Zy3zedJve9C+k0P0Zduh6Fda64M9Ga146hAdHaiB6Ub5qnuCm6fumTUb
-	 c5L5wNx8KL9gAdmkK1PSMxpV3tSjhDMSGicKNhCBeGmGSWw4fiDj4Y8zduwlNSYUW2g==
+	t=1798131800;
+	b=Jiitf5ttyFTndQkD4ZcZijKdyCLN5S6MuR4BwF/pLzm/+odUJg23ilm320ZKE0KgTz9l
+	 Mqpurp63z0Rl+gW4lHv5zUfHwagps6NLRyQ9k8NU+1r/nc7y9kJADJZ9LMrtjcY9hXLdr
+	 8fEs36tezUe5Odcxlrziz1lMA+655ulvo9oVe3z7QSjJFO2BVOfVDibX9lv4j4njFdwc9
+	 haVCfooejbEo9k0C/OPbnirVjlSqIDf90UsYRX+jlB2SmSP9ce0TRlg+Cg7Eii02l9Ror
+	 J4pBvry30aPdS/j7ApCSvCE7ol/bWLY0p8LPytJbivPFxueAceUTmSfKYIz/Eaoc02Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798131789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798131800;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=neVQtitz9W6ibvOnKklm5LkRh3DQXdrQ9+azTfb0pMo=;
-	b=zi05Sw/E9T0DmAlezfUZxwyLhCs09KGdVnpPu5MAacD/zB7aMW9xyDhucXwUu4kVXhzV
-	 RCFUU4+vh1sLsJJEPTpX/aauuJK8XdwHut+2u6adCZab6OwsGzog/3H8SrWnkUf7ZArb1
-	 T64Zv/ZPq0AdcKEtypHA7MIk/un7vlaDWs9cUhRhs70T1BUXCYl4vNe1ayvvVcDuwlNHC
-	 /HK6OZnjPRM4PfWadsa5qoqMll1rzQbEPyQY1fEhinpTxJjafV2XviU9+hVhJAMlBFgZg
-	 wRiS9eMBDaWtZQjUftyMRo7xwFG2Jdu7hBckPH1vz1pJ8Mq7tfUNhJygZIdbDEyYuiA==
+	bh=BcIrEDmib/Un92HgSAExX+KRZZg+oKM4lHoaEQhN/to=;
+	b=biISkhD1ChQKhcQV3j/HeGB/V9Lt7v8MyCiENKGQ3CMqqCKmRGbw7KO3PYViH+ObPajY
+	 F7XJ0UTR/chYT72szqUqlNPS6wHpzttsZwTudB1th3gKkWx63Ch/rck+TOev3NTtUkDbJ
+	 2Uh8i0xkQFYtoQVhKZpukBZJqRRdiAbmtE1JpSy2LoNo8reg3Y+fAeiywc+JDecwei5LS
+	 TplIWQog6GG4gJsYMeTtCl9U0m8bw7AiXQqkHL54V5CgzZsx/frKVVc3av3hSBMhDQ9P7
+	 IMVYuemQt1wr098kZ9esu7M/ruZkp8w1D8FYXL7w1jNWtb5DhD47a5gRRzluXHn5MrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTtd7CVE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXApSB6k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35AEC606A31A;
-	Thu, 24 Dec 2026 17:03:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E013606A31F;
+	Thu, 24 Dec 2026 17:03:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTtd7CVE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D05B81F000D9;
-	Thu, 24 Dec 2026 17:03:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXApSB6k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 899421F000D9;
+	Thu, 24 Dec 2026 17:03:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798131789;
-	bh=neVQtitz9W6ibvOnKklm5LkRh3DQXdrQ9+azTfb0pMo=;
+	s=k20260515; t=1798131799;
+	bh=BcIrEDmib/Un92HgSAExX+KRZZg+oKM4lHoaEQhN/to=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KTtd7CVEtZ9LT+kPVyb1PIdMtWDnvhsMc6OgwM4Yi6i9sMDsachOaBJuDEz9frh3s
-	 WqdbopK58o/D/z8TFdsPqzxHI0H6nVKFBWnuHDx+KR6cibI3E1UNL6/v1D0yxdQOmN
-	 ZhPTJMYeOyoOieJGy+vRydE+R3PelfXeDxf/oylSkNum4JjDCzzfeYdPacmFrv9QPg
-	 w+xfBCaTVvbPvON2P/wTa3C36rwTaLSD/rbS2jpAx4Fhs1bo+viyJME+CckwkSnX8S
-	 LMNVojayjdPYQ+605KBsCTFHNvSmPxiP7qL/PSCcOUpEIbNVsi+xB+8CD4bA7R1l9R
-	 q6YgmNfAQXdIA==
-Message-ID: <sashiko-outbox-287547@kernel.org>
+	b=XXApSB6kzRX3WIEIqOvNGeJ+NiiqZrZfl0hs4+dUtY0snlwWv8CeTxfQnvcVfJFrq
+	 hLixokKKVkPruQ1oG1WayZRv5zeZ/807Drw925ijpQWZHvVI7/6/EcuSRdm9h/LQFY
+	 JkUPzYHEEJJRl7gTlc7W+KLmwpHZvOoy6CGPNlg72gmkhG7ZRp4M48JTIOCBTkmh/D
+	 t0kHmW0/DUw2eS6rwlUm/ae1xdSMxyCP84GDLcFaDmzUMPX94Eqa6cRPCS+om6hZuz
+	 wdNUW6tuiC9XAbYb1sK8a+MWsnYTlytmlPj9S/fRGTTSs8vXlNuxSWLFM1vfynB0RI
+	 E28eFtksd23Pg==
+Message-ID: <sashiko-outbox-287548@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/7] pmdomain: qcom: add CPRv4 power domain driver
- for IPQ8074
+Subject: Re: [PATCH v4 4/7] cpufreq: qcom: detach IPQ CPUs before CPRv4
+ removal
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Robert Marko" <robimarko@gmail.com>, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261224164554.970498-3-robimarko@gmail.com>
+In-Reply-To: <20261224164554.970498-5-robimarko@gmail.com>
 References: <20261224164554.970498-1-robimarko@gmail.com>
- <20261224164554.970498-3-robimarko@gmail.com>
+ <20261224164554.970498-5-robimarko@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,92 +61,126 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 17:03:08 +0000
+Date: Thu, 24 Dec 2026 17:03:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] pmdomain: qcom: cpr4: cpr_get_apm() reads private
-  dev.links.status field
-- [Low] pmdomain: qcom: cpr4: tautological count_repeat check in
-  cpr4_init_parameters()
+- [Medium] cpufreq: qcom: indefinite probe deferral in
+  qcom_cpufreq_link_cpr()
+- [Medium] cpufreq: qcom: qcom_cpufreq_link_cpr() breaks IPQ8074 DTBs
+  without CPR
+- [Low] cpufreq: qcom: private links.status access in
+  qcom_cpufreq_link_cpr()
 --
 
-commit f88b056eac8ef93930a5c1d9a5c2058df26d958c
-Author: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.or=
-g>
+commit ef751649876f02ced3dffd7c1244c0452123d4bc
+Author: Robert Marko <robimarko@gmail.com>
 
-pmdomain: qcom: add CPRv4 power domain driver for IPQ8074
+cpufreq: qcom: detach IPQ CPUs before CPRv4 removal
 
-This commit adds a CPRv4 power domain driver for Qualcomm IPQ8074 SoCs,
-exposing APSS voltage corners as genpd performance states with fuse-derived
-limits, software closed-loop voltage scaling, and array power mux switching.
+This commit adds a device link from the qcom-cpufreq-nvmem platform device
+to the IPQ8074 CPR power-domain provider before attaching CPU power domains,
+so CPUFreq tears down its attachments before the CPR provider is removed.
 
-Link: https://lore.kernel.org/r/20240708-topic-cpr3h-v15-9-5bc8b8936489@lin=
-aro.org
-
-> diff --git a/drivers/pmdomain/qcom/cpr4.c b/drivers/pmdomain/qcom/cpr4.c
-> new file mode 100644
-> index 0000000000000..8ca956c34deff
-> --- /dev/null
-> +++ b/drivers/pmdomain/qcom/cpr4.c
+> diff --git a/drivers/cpufreq/qcom-cpufreq-nvmem.c b/drivers/cpufreq/qcom-=
+cpufreq-nvmem.c
+> index 74abb3f47081a..eaac7e206ac62 100644
+> --- a/drivers/cpufreq/qcom-cpufreq-nvmem.c
+> +++ b/drivers/cpufreq/qcom-cpufreq-nvmem.c
 
 [ ... ]
 
-> +static int cpr4_init_parameters(struct cpr_drv *drv)
+> @@ -471,6 +473,7 @@ static const struct qcom_cpufreq_match_data match_dat=
+a_ipq8064 =3D {
+> =20
+>  static const struct qcom_cpufreq_match_data match_data_ipq8074 =3D {
+>  	.get_version =3D qcom_cpufreq_ipq8074_name_version,
+> +	.link_cpr =3D true,
+>  	.pd_names =3D (const char *[]) { "cpr" },
+>  	.num_pd_names =3D 1,
+>  };
+> @@ -487,6 +490,44 @@ static void qcom_cpufreq_suspend_pd_devs(struct qcom=
+_cpufreq_drv *drv, unsigned
+>  		device_set_awake_path(pd_list->pd_devs[i]);
+>  }
+> =20
+> +/*
+> + * The domain attachments belong to the CPUs, but this driver tears them
+> + * down. Order its removal before the shared IPQ CPR provider disappears.
+> + */
+> +static int qcom_cpufreq_link_cpr(struct device *dev, struct device_node =
+*cpu)
 > +{
-> +	const struct cpr_desc *desc =3D drv->desc;
-
-[ ... ]
-
-> +	if (desc->timer_cons_up > FIELD_MAX(CPR4_THRESH_CONS_UP_MASK) ||
-> +	    desc->timer_cons_down > FIELD_MAX(CPR4_THRESH_CONS_DOWN_MASK) ||
-> +	    desc->up_threshold > FIELD_MAX(CPR4_THRESH_UP_THRESH_MASK) ||
-> +	    desc->down_threshold > FIELD_MAX(CPR4_THRESH_DOWN_THRESH_MASK) ||
-> +	    desc->idle_clocks > FIELD_MAX(CPR4_CPR_CTL_IDLE_CLOCKS_MASK) ||
-> +	    desc->count_mode > FIELD_MAX(CPR4_CPR_CTL_COUNT_MODE_MASK) ||
-> +	    desc->count_repeat > FIELD_MAX(CPR4_CPR_CTL_COUNT_REPEAT_MASK))
-> +		return -EINVAL;
-
-[Severity: Low]
-As reported by kernel test robot on v2 [1], can the count_repeat check
-still trigger a Clang W=3D1 warning?
-
-struct cpr_desc declares count_repeat as u8 (max 255), whereas
-FIELD_MAX(CPR4_CPR_CTL_COUNT_REPEAT_MASK) is 8388607 for GENMASK(31, 9),
-so the comparison is always false and triggers
--Wtautological-constant-out-of-range-compare (breaking W=3D1 builds with
-CONFIG_WERROR).  Widening count_repeat to u32 or dropping this range check
-would avoid the warning.
-
-[ ... ]
-
-> +static int cpr_get_apm(struct cpr_drv *drv)
-> +{
-> +	struct device *dev =3D drv->dev;
-> +	struct device_node *np __free(device_node) =3D
-> +		of_parse_phandle(dev->of_node, "qcom,apm-ctrl", 0);
-> +	if (!np)
-> +		return -EINVAL;
+> +	struct of_phandle_args args;
+> +	int index, ret;
 > +
-> +	struct platform_device *apcs __free(platform_device_put) =3D
-> +		of_find_device_by_node(np);
-> +	if (!apcs)
+> +	/* CPR cannot bind without PM and the CPU OPPs require its voltage vote=
+s. */
+> +	if (!IS_ENABLED(CONFIG_PM))
+> +		return -EOPNOTSUPP;
+> +
+> +	index =3D of_property_match_string(cpu, "power-domain-names", "cpr");
+> +	if (index < 0)
+> +		return index;
+
+[Severity: Medium]
+Can this break existing IPQ8074 DTBs that do not describe a CPR power
+domain?
+
+Commit 0b9cd949136f ("cpufreq: qcom-nvmem: add support for IPQ8074")
+enabled CPUFreq on IPQ8074 without requiring a CPR power domain.  With
+.link_cpr set unconditionally on match_data_ipq8074, qcom_cpufreq_link_cpr()
+now fails probe with -EINVAL when power-domain-names lacks "cpr" (or
+-EOPNOTSUPP when CONFIG_PM is disabled, before even checking the CPU node),
+disabling CPUFreq scaling on older IPQ8074 DTBs.
+
+> +
+> +	ret =3D of_parse_phandle_with_args(cpu, "power-domains", "#power-domain=
+-cells",
+> +					 index, &args);
+> +	if (ret)
+> +		return ret;
+> +
+> +	struct platform_device *cpr __free(platform_device_put) =3D
+> +		of_find_device_by_node(args.np);
+> +	of_node_put(args.np);
+> +	if (!cpr)
 > +		return -EPROBE_DEFER;
 > +
-> +	/* Exclude APCS unbind until the link protects its managed regmap. */
-> +	guard(device)(&apcs->dev);
-> +	if (apcs->dev.links.status !=3D DL_DEV_DRIVER_BOUND)
+> +	guard(device)(&cpr->dev);
+> +	if (cpr->dev.links.status !=3D DL_DEV_DRIVER_BOUND)
 > +		return -EPROBE_DEFER;
 
+[Severity: Medium]
+Can qcom_cpufreq_link_cpr() still defer probe indefinitely when CONFIG_PM
+is enabled?
+
+CONFIG_QCOM_CPR4 is a built-in-only bool option requiring QCOM_SMEM=3Dy,
+while ARM_QCOM_CPUFREQ_NVMEM allows QCOM_SMEM=3Dm and does not select
+QCOM_CPR4.  When CONFIG_PM=3Dy and CONFIG_QCOM_CPR4=3Dn, the CPR device nev=
+er
+binds and qcom_cpufreq_link_cpr() returns -EPROBE_DEFER forever.
+
+That leaves qcom-cpufreq-nvmem on the deferred probe list, retrying setup
+on every subsequent driver bind while suppressing errors.  The same occurs
+when the CPR DT node is disabled or fails probe permanently.
+
+Checking of_device_is_available(args.np) and returning
+driver_deferred_probe_check_state(dev), as __genpd_dev_pm_attach() does,
+would bound deferral cleanly.
+
 [Severity: Low]
-Should cpr_get_apm() avoid inspecting apcs->dev.links.status directly?
+Should a consumer driver take device_lock(&cpr->dev) and read
+cpr->dev.links.status directly during probe?
 
-dev->links.status is private driver-core state managed in
-drivers/base/core.c under device_links_write_lock(), so reading it here
-couples the driver to internal device-link state machine details.
+struct dev_links_info and its status field are internal driver-core state
+updated under device_links_write_lock() in drivers/base/core.c.  Reading
+links.status without driver-core locking while holding another device's
+lock couples this driver to undocumented driver-core invariants.
 
-[1] https://lore.kernel.org/r/20261224021409.soxEvoX7-lkp@intel.com
+If atomic supplier-bound verification with link creation is needed here,
+would a driver-core helper or device_link_add() flag be a better fit?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224164554.9704=
-98-1-robimarko@gmail.com?part=3D2
+98-1-robimarko@gmail.com?part=3D4
