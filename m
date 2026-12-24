@@ -1,56 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798096990;
-	b=JZZqB64ZtkKGnM3Sx6aD175reGg8FO+Fnnv70o2b33SvHVCM+q6g4DUaboWXM+N2Zhuw
-	 Rlx7z+nQmxtDZyPPPRm6gyb7jFdRpfgbNOX0uukW1I04Gwhia6jBNeGTLv/Si9A4/7muE
-	 qZ7q6HshnPiAkdMCq83DJpww+EHtJEi2ASH4Y1/wCreIDFI16bBqdp9U+Qq414pr6gFt8
-	 9NcAZ/Ybsh109cpI/5QRIM+tPOL0tuiWQBl8HY/fajy+Id7jdbU1HuLuPla1nQ2yaxHU3
-	 qN6CmynVGFv3yf1osDI5qjHBt5pZAuWAhN9+qaRPjN+RgczyvPMYD0wOySVvVbwNmMg==
+	t=1798097202;
+	b=wOEmtNOzVxsbaBGv5LRXpqDaIe8gbmnnfnQm0HOq/iQvl/DVF4wu+p+48iUaNRFVDvOa
+	 ArsPR2ehwbzwn6KScRd+zyMumTaJ0wPy26bOzR20dC8qjGXkEgcnK24DLxuMvDJN5ZfgY
+	 vglCVSxVmVsllyBo6/iCTmNWGp7YMkl6y+wkw+EGggc/dnhcZELxssVPqRtmBKUAZ+3GJ
+	 CDqn4/CdubjEirp71k6mNRUPgAx065X0X8kgY8cHDcf6mgIHwrDdkswPxMo1mwnnXWXZA
+	 2AfD4gLY92XM+rezB1vEf8Bqvz86hPwA12gjAQ7XxvjkPjtgQhZ8TPdXdZIj0A5rVPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798096990;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=F1rZ8yVZ8sFI901qOJStjK19EgCODnyhj103gGTlhrA=;
-	b=cTW62T8/DKen7mxwO8jLnD9jxFiUp/DSJaEFvVAymEGSJpFwXZHkF5mSqj7KEclbuGfF
-	 qUfAjzkN/BJTNU90Tzk13YcljIIXe8HqPk7mmrdy3tl0zoWRwNBuC8Rm6qcJ20sRC1Zfh
-	 4bszi+9vZ7u9eW5+qjxrgvT6gtbukWP5lUREvyBkb6YiV52VbVZZ7bgqq9xZUPE2jxLOA
-	 GKV5WTSkQs5EbCIYqMP6PkHLrax66FXV6yU3ES63cZmEZVqLVQdQZwOYdsjJMkFbcRQYz
-	 t9V2QY/PPHJoAswJJTytUucsbmuuRcS44v3EAwjqUjdwAJ9ApIQ/8dGNrvE6G1tizDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798097202;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=U3C7LTaLyr8RAQ25Rt1XARw21Xr94EOhAPlIbVaTSgM=;
+	b=CibBaEVtobzFFArBm27KGKLVk8wUQvg/yPyPjsMCrn3IRqOGsGRSqwaySB9USOlzKp+G
+	 MGz3E/M33saMCsgz4rFgWlv6diTo6loiP1gMNGLPsLqsYcbszvALwbEyoCJzYbA/9fpUd
+	 hSjb6tTJ/HzLPtkoNz5ytkx92qRysgLKor/oTidQ2TczciULPbC6bG1TVoQUAB8FZdlKJ
+	 s4mlq63AIxMm4ktUsOdr+kxgxI86fyzrPHWD2E2q7oQHT6j/vriXvpiRBtNcLAUsbopAQ
+	 U3Ly/vEN+uIhxnxwTcdkmjVy0xIJAVjqd6qxk67HPngQ3PsS5+0dLAAG73WQEp2aKFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZL3wvvwh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eB3dT9tW;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ULw8hVb+;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E99D606A33F;
-	Thu, 24 Dec 2026 07:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FDE9606A31F
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 07:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FDE9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZL3wvvwh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62A061F000D9;
-	Thu, 24 Dec 2026 07:23:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798096989;
-	bh=F1rZ8yVZ8sFI901qOJStjK19EgCODnyhj103gGTlhrA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZL3wvvwhqd1PbVyZO9QhuYoEQFlid4KeoNLNt/sJ4bSnzSQnTpSFRMATTvKlkhuGs
-	 DqHpMSvSOBnf6Q+3Sng5wRPYmwyLTJseIn1pye6aBShs0JGNVWZ0OWGVJZHBYxAr4b
-	 p3GEfGl10NPu8p9KwmkK7LUkYvW/NaLu/7NXVOPSlapVmBu7PgAiFnLbCxJ2V1wGAP
-	 7NbjG5caqZiJ1EajtZ+32zYMZwmrG5h7sxRsXiVM8qY99tycTc3mOL980GeNoN6QGQ
-	 gdcCE6U3G7L/mDo8l0+OXVZMJd2H+gRsNCbOE1VDHsFhz+tlKWvW1MsFfF44qiGZTC
-	 H/Busj16oy50g==
-Message-ID: <sashiko-outbox-286993@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: maili: Add DCP support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261224-b4-jshekhar-maili-dcp-enable-v2-2-f984855a485d@oss.qualcomm.com>
-References: <20261224-b4-jshekhar-maili-dcp-enable-v2-0-f984855a485d@oss.qualcomm.com>
- <20261224-b4-jshekhar-maili-dcp-enable-v2-2-f984855a485d@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eB3dT9tW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ULw8hVb+
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SXAT1470678
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 07:26:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	U3C7LTaLyr8RAQ25Rt1XARw21Xr94EOhAPlIbVaTSgM=; b=eB3dT9tWnKB6QMfm
+	OaCOSaNpDhh99tIGOZhP3LGiLIOkHulnnokIHwNEyXW0LPUOZ+bnr2bZffLgdqgF
+	zKscmvYn0oTEJ7ESfe/b7+XBrKj2bII8PSzhFSQiheA2bWHJWyw1WqjDzlzO9PSz
+	Y+1RK+vim8I0A3C59OsYx5eMjR62JApuZwKhINdCpBJvICBG5z3OkfiyqM0BbQnv
+	tKEpdwltJ+C1TMuX4pezwK++kJ2G43Q/6sAO4ImOLMYklfDpUj6TxHOy4ww9Qbi+
+	rPXjqaMV6fAtyDzapN6nYY1VrDLECrQeSfb6fg7rsxX4kZgBs5sA1XvErUxmnosm
+	ehOTFA==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrrpd946j-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 07:26:41 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cc4ac5feaa4so1808930a12.1
+        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 23:26:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798097200; x=1798702000; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U3C7LTaLyr8RAQ25Rt1XARw21Xr94EOhAPlIbVaTSgM=;
+        b=ULw8hVb+RIARS8ENopevUE4JZlDlYufjfu5i4NYgRwI9KQFq7lKwwEJ7MTB+coiY++
+         FRn7gUUdOmOPcb1sFpO4TQYio26myh35wQBn1FmQXYD/Slh0dWdm2TYagpC2CVZJGwhp
+         UZB/2Oan5G5jqwF6cAo0pOYYAg1gfusF2lIinJrAU1lTpj6alAqk3Bx4m5FL1wz79q0s
+         XoPhRc8OUqHPqJS2NkcFwGR9JVLkv0drc6A9HduzTRH0w+qb6LnsxJMx/t8NSWGIkaZu
+         zP35bgEv+ZJrNW5JL9J2DuX1SA6ziV/AOJYS8xCXiPfnYYO72H+6w3Ixs5OtcaLOSUxq
+         CpQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798097200; x=1798702000;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=U3C7LTaLyr8RAQ25Rt1XARw21Xr94EOhAPlIbVaTSgM=;
+        b=Ik695U4giO7tn5mefwaUXfTWqz8stgD5lYKTFalFzucTIqy6tBJnVvmkirFOWpIdNx
+         6Gx2Q0x4x6Rxm7BBQhtpVEVoUizVXS5GrFq+xc2cEWx8nLxpHQ4wX3grnNr4KfsH5HFg
+         eHtrxgJDK68V6FkJbKtUYLcQ/NAvhbFnQeBJacWEQdoPQfJvn9+qvjSefOQJ6w8+Kk48
+         fymiTNkq6JxrD/OM9nfZVcR9KnCru2J9Uermnu2mFEuEq+mTuhR1sTdYQdFCDzIzvsb2
+         LZCCMsisIEgdfAvZB7RM28PMyJETfjvmcR904EnvFbJwNZh+XunTdGbGk5luHhx1jCaZ
+         vUXA==
+X-Forwarded-Encrypted: i=1; AL+hErHcvALzNnMvyFMLf+w89zu/zjz/hEgA7onmguFsJ4Xxfmmf9tFHeyWeOvzGV8JZFQx00nKa0TBsquG5@vger.kernel.org
+X-Gm-Message-State: AB4q+uGb34AZQfnjws78fXSwPeUDli1qJhwesuj1t0yLLQgV8dUrH8z1
+	YjvNg02uD+CMZumbmP5t57Cl8kzMgZNBzbA3L4HCPyOSGyIHfVt4gsjzP6fC8Fe3/IaVpIPEYfd
+	nLoRJnoYZqxCivab8Fgj6GSNhB+mBItVzBTS+grLTcitIZ20Fi5lFFIldlO5n7OCH
+X-Gm-Gg: AZFdTZfX6IwQCW98vtvNis2Zdv7kPbasJ8mTYV7ZQ4bYRy6w8yb0ADuIkwmqfryB52E
+	b0olxG8aM0rawlM26Pmclp0dD0vJINpla6BNSvMpw6+/RNDulxh6IsTleXJO6IXRQV4Sra2nsGE
+	PCv8BI84nXmBFlj7T3tJMLHeSzQqEkqYgkIyXkvP83LUREs+sR7F6M+KZis6kNzE/lr2iQLkxxr
+	/uUaSipWJ5Vqp9cCFYQgKE6dp/Zvh6sI4GD50lYJcHi+sgOL6vX9N560hph7vNnIH3lh/YejB2M
+	l4i1IJ5iM00TJe9dAEPEuP3r4zN14A+kEdFpLlSZ/qmyeL28jB22F/Y+WfVONP6SYFrtkosRcHn
+	VDtrJwPDDLypy0nNtNNJNd9c2Wx9MTHVYRNP9Gne1pn9WtjXQZdlnuZHKmXGKCZIxojOhDi42DQ
+	F24A4/BumMoG24zZv7pA==
+X-Received: by 2002:a17:902:ce01:b0:2f5:63ca:fd82 with SMTP id d9443c01a7336-2f7723a336fmr68936965ad.40.1798097200386;
+        Wed, 23 Dec 2026 23:26:40 -0800 (PST)
+X-Received: by 2002:a17:902:ce01:b0:2f5:63ca:fd82 with SMTP id d9443c01a7336-2f7723a336fmr68936665ad.40.1798097199584;
+        Wed, 23 Dec 2026 23:26:39 -0800 (PST)
+Received: from [10.204.79.28] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7b6f4b66esm6230685ad.7.2026.12.23.23.26.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 23:26:39 -0800 (PST)
+From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+X-Google-Original-From: Jayant Shekhar <jshekhar.shekhar@oss.qualcomm.com>
+Message-ID: <71cda2c0-d799-4c4a-bf00-542a7a4b43a8@oss.qualcomm.com>
+Date: Thu, 24 Dec 2026 12:56:32 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,254 +117,732 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 07:23:08 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] virtio: Add Qualcomm VirtIO transport wrapper
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+        Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+        =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Flemin Jose <flemin.jose@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, virtualization@lists.linux.dev,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261126-jshekhar-qcom-virtio-dcp-v1-0-7b49bda74916@oss.qualcomm.com>
+ <20261126-jshekhar-qcom-virtio-dcp-v1-3-7b49bda74916@oss.qualcomm.com>
+ <20261126012921-mutt-send-email-mst@kernel.org>
+Content-Language: en-US
+In-Reply-To: <20261126012921-mutt-send-email-mst@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: CzvtFOpsXhfMWbjhqqTj9RymC6DBMthP
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyOSBTYWx0ZWRfX4Mp/z8iP8oIf
+ JyiO8qGMM8YNNDrC//DgCTrmSxB1KKGuwxNOU1qYGAvoOxMZz7IvuvDj4KWmBbumMqulGbYC+g0
+ QocJZhEbmuFZ/vMvAzdKzfaG6D8juoo0iAwHAGEDnXb26M0Tof+aBmgTpZWCIAGmjjtbKBdjqhe
+ V+wucv+d0hK50C05M+u4uXVtlYlQyx1Vh+rtilExCxQ+tMImjBYPPNNNVf2d5l+VT7i6Z8gewjF
+ xyA2VKdlgu8YGckOylBiMqjXgCM7PXrgA1EW3hmpTvw8cCqNv/qKeDZMqTzHw3Mo86UFiZBFeyI
+ w+g1SAQG7kYRFde10FZhJYh3hO7e+SnKosx1QjEmWNtRtj/bx/fKFONTnGfAWNXe04hSp3AhM8t
+ Gxdfs7M1iMl2N+N3NhPVRK+smzmkVra4tthdYWTv4rHz8qCE0YOYYRQ48MVsKP1PZq9GHBxgTSs
+ H5tbCK0uPtFztYi4a+w==
+X-Authority-Analysis: v=2.4 cv=ALtcAUhV c=1 sm=1 tr=0 ts=6b2cc931 cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=nBwL7-cfofyOrBghscAA:9 a=QEXdDO2ut3YA:10
+ a=x9snwWr2DeNwDh03kgHS:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyOSBTYWx0ZWRfX1bs3vDCEjq0g
+ dOJnXoLmV2lHKF9DWy/SD6l8caFkNTb6KWPbsIUMYoOvZuVUtaqUxLtGg6IXCE9zuO5k4EkndTr
+ o2vkZTzeLp3CyJ/wLfSmJb0LvUdusWc=
+X-Proofpoint-GUID: CzvtFOpsXhfMWbjhqqTj9RymC6DBMthP
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 phishscore=0
+ malwarescore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240029
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [High] arm64: dts: qcom: maili: undocumented compatibles and
-  unallocated VirtIO ID
-- [High] arm64: dts: qcom: maili: invalid power-domains and unparsed
-  iommu-ranges
-- [High] arm64: dts: qcom: maili: dcp-power outside /soc@0 breaks enum
-  and dma-ranges
-- [High] arm64: dts: qcom: maili: iommus on virtio display-subsystem
-  never attached
-- [Medium] arm64: dts: qcom: maili-mtp: regulator_late_cleanup() turns
-  off panel VDD
-- [Medium] arm64: dts: qcom: maili-mtp: sde_dsi pinctrl claims
-  unreferenced gpio209
-- [Low] arm64: dts: qcom: maili-mtp: duplicate tlmm block and raw
-  drive-strength
-- [Low] arm64: dts: qcom: maili: DCP display nodes enabled by default in
-  SoC dtsi
-- [Low] arm64: dts: qcom: maili: undocumented raw IPCC signal ID 5 in
-  dcp-power
---
 
-commit 82cf6c6086e9081107fd75b8bd0fb1529fa32bf0
-Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+On 26-11-2026 12:05, Michael S. Tsirkin wrote:
+> On Thu, Nov 26, 2026 at 11:54:01AM +0530, Jayant Shekhar wrote:
+>> Add the Qualcomm-specific VirtIO transport required by DCP firmware.
+>>
+>> The transport sends an IPCC power notification before accessing the
+>> VirtIO MMIO registers, then registers a VirtIO device directly.
+>>
+>> Implement MMIO configuration access, feature negotiation, virtqueue
+>> setup, interrupt handling, reset, DMA setup, and suspend/resume
+>> sequencing in the transport. Keep power-management ordering in the
+>> transport so VirtIO queues are quiesced before DCP power changes.
+>>
+>> Assisted-by: LLM
+>> Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+> So VIRTIO_ID_VENDOR you defined in patch 2 is completely unused?
+> Why did you bother?
+>
+>> ---
+>>   drivers/virtio/Kconfig                |  11 ++
+>>   drivers/virtio/Makefile               |   2 +
+>>   drivers/virtio/virtio_mmio.c          |  17 +--
+>>   drivers/virtio/virtio_mmio.h          |  21 +++
+>>   drivers/virtio/virtio_qcom_dcp.c      | 273 ++++++++++++++++++++++++++++++++++
+>>   drivers/virtio/virtio_qcom_dcp_ipcc.c | 193 ++++++++++++++++++++++++
+>>   drivers/virtio/virtio_qcom_dcp_ipcc.h |  41 +++++
+>>   7 files changed, 544 insertions(+), 14 deletions(-)
+> Oh great a pile of vendor specific code in virtio, with the vendor
+> explicitly saying on the virtio ML that no specs will be published,
+> ever.  And it seems to be your assumption that I'll be signing up to
+> maintain this?
 
-arm64: dts: qcom: maili: Add DCP support
 
-This commit adds the Qualcomm DCP power-domain wrapper, VirtIO-MMIO
-transport, and display subsystem nodes to maili.dtsi, along with the
-Novatek NT37802 panel, panel VDD regulator, and display pinctrl states to
-maili-mtp.dts.
+Moving away from custom transport, and leveraging the generic virtio-mmio.
 
-> diff --git a/arch/arm64/boot/dts/qcom/maili-mtp.dts b/arch/arm64/boot/dts=
-/qcom/maili-mtp.dts
-> index a5d6f4107290b..be890f28a63a2 100644
-> --- a/arch/arm64/boot/dts/qcom/maili-mtp.dts
-> +++ b/arch/arm64/boot/dts/qcom/maili-mtp.dts
-> @@ -34,6 +34,19 @@ chosen {
->  		stdout-path =3D "serial0:115200n8";
->  	};
-> =20
-> +	display_panel_vdd: regulator-display-panel-vdd {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "display-panel-vdd";
-> +		regulator-min-microvolt =3D <1100000>;
-> +		regulator-max-microvolt =3D <1100000>;
-> +		startup-delay-us =3D <233>;
-> +		gpio =3D <&pmd8028_e1_gpios 2 GPIO_ACTIVE_HIGH>;
-> +		enable-active-high;
-> +		regulator-boot-on;
-> +		pinctrl-0 =3D <&sde_disp0_vdd_active>;
-> +		pinctrl-names =3D "default";
-> +	};
+Please check v4: 
+https://lore.kernel.org/all/20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com/
 
-[Severity: Medium]
-Will regulator_late_cleanup() turn off display_panel_vdd 30 seconds after
-boot?
 
-Because display_panel_vdd sets regulator-boot-on without
-regulator-always-on, of_get_regulation_constraints() enables
-REGULATOR_CHANGE_STATUS while reg_fixed_voltage_probe() leaves use_count
-at 0.  Its sole consumer (panel@0) cannot probe in this tree, so
-regulator_late_cleanup() disables the rail and drives pmd8028_e1_gpios
-pin 2 low while bootloader or DCP firmware scanout may still be active.
-
-[ ... ]
-
-> +&pmd8028_e1_gpios {
-> +	sde_disp0_vdd_active: sde-disp0-vdd-active-state {
-> +		pins =3D "gpio2";
-> +		function =3D "normal";
-> +		input-disable;
-> +		output-enable;
-> +		bias-disable;
-> +		power-source =3D <2>;
-> +		qcom,drive-strength =3D <2>;
-> +	};
-> +};
-
-[ ... ]
-
-> +&tlmm {
-> +	sde_te_active: sde-te-active-state {
-
-[Severity: Low]
-maili-mtp.dts already has an &tlmm override block earlier in the file;
-the new TLMM pin states should be merged into that existing block rather
-than appending a second &tlmm node.
-
-In addition, the new phandle overrides are appended after &usb_hsphy
-instead of keeping the file's alphabetical ordering (and
-display_panel_vdd is placed between chosen and clocks), and
-sde_disp0_vdd_active uses raw qcom,drive-strength =3D <2> instead of
-PMIC_GPIO_STRENGTH_MED from dt-bindings/pinctrl/qcom,pmic-gpio.h.
-
-[ ... ]
-
-> +	sde_dsi_active: sde-dsi-active-state {
-> +		pins =3D "gpio210", "gpio209";
-> +		function =3D "gpio";
-> +		drive-strength =3D <8>;
-> +		bias-disable;
-> +	};
-> +
-> +	sde_dsi_suspend: sde-dsi-suspend-state {
-> +		pins =3D "gpio210", "gpio209";
-> +		function =3D "gpio";
-> +		drive-strength =3D <2>;
-> +		bias-pull-down;
-> +	};
-> +};
-
-[Severity: Medium]
-Should sde_dsi_active and sde_dsi_suspend omit gpio209?
-
-panel@0 only references gpio210 via reset-gpios, while maili.dtsi assigns
-gpio209 to QUP2 SE4 (qup_i2c12_data_clk / qup_uart12_default).  Claiming
-gpio209 here re-muxes it to GPIO mode on panel activation or suspend and
-would conflict if QUP2 SE4 is enabled.
-
-Separately, sde_te_active and sde_te_suspend are identical and could be
-collapsed into a single state if no sleep-specific configuration is needed.
-
-> diff --git a/arch/arm64/boot/dts/qcom/maili.dtsi b/arch/arm64/boot/dts/qc=
-om/maili.dtsi
-> index 081cf052c77ac..bbceb90d208a7 100644
-> --- a/arch/arm64/boot/dts/qcom/maili.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/maili.dtsi
-> @@ -6939,4 +6939,60 @@ timer {
->  			     <GIC_PPI 11 IRQ_TYPE_LEVEL_LOW>,
->  			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW>;
->  	};
-> +
-> +	dcp: dcp-power {
-> +		compatible =3D "qcom,dcp-power";
-> +		#power-domain-cells =3D <0>;
-> +		#address-cells =3D <2>;
-> +		#size-cells =3D <2>;
-> +		ranges;
-
-[Severity: High]
-Does placing dcp-power directly under / prevent dcp_virtio from being
-enumerated and bypass the SoC dma-ranges?
-
-of_platform_bus_create() only recurses into bus compatibles such as
-simple-bus, so with qcom,dcp-power at the root node and no driver calling
-of_platform_populate(), dcp_virtio (virtio@9be8000), display-subsystem,
-and panel@0 are never instantiated.  Even if a driver later populates
-children, placing this outside /soc@0 causes of_dma_configure_id() to
-miss /soc@0's 36-bit dma-ranges, leaving bus_dma_limit unset.
-
-Nesting dcp_virtio inside its own #power-domain-cells =3D <0> provider is
-also redundant since dcp_virtio already has power-domains =3D <&dcp>.  The
-node name dcp-power is IP-specific rather than generic (such as
-power-controller or power-domain), and placing it after timer breaks
-alphabetical root-node ordering.
-
-> +		mboxes =3D <&ipcc IPCC_MPROC_DCP 5>;
-> +		mbox-names =3D "dcp-power-tx";
-> +		interrupts-extended =3D <&ipcc IPCC_MPROC_DCP 5 IRQ_TYPE_EDGE_RISING>;
-> +		interrupt-names =3D "dcp-power-rx";
-
-[Severity: Low]
-Can the raw IPCC MPROC signal ID 5 be replaced with a named constant in
-include/dt-bindings/mailbox/qcom-ipcc.h?
-
-That header currently only defines MPROC signal IDs 0 through 3, and
-every other IPCC MPROC user across arch/arm64/boot/dts/qcom/ uses a named
-IPCC_MPROC_SIGNAL_* macro.
-
-> +		dcp_virtio: virtio@9be8000 {
-> +			compatible =3D "virtio,mmio";
-> +			reg =3D <0x0 0x09be8000 0x0 0x1000>;
-> +			interrupts =3D <GIC_ESPI 956 IRQ_TYPE_LEVEL_HIGH>;
-> +			power-domains =3D <&dcp>;
-> +			iommus =3D <&apps_smmu 0x15a3 0x0>;
-> +			iommu-ranges =3D <0x0 0x84000000 0x0 0x04000000>;
-> +			dma-coherent;
-
-[Severity: High]
-Are power-domains and iommu-ranges valid properties on a virtio,mmio
-node?
-
-Documentation/devicetree/bindings/virtio/mmio.yaml restricts
-additionalProperties to type: object and does not list either property,
-so both fail dtbs_check.  Moreover, iommu-ranges is not parsed anywhere
-in the kernel (of_iommu_get_resv_regions() reads memory-region phandles
-with iommu-addresses), so the intended firmware-visible IOVA window is
-silently ignored at runtime.
-
-The 0x84000000..0x88000000 range also lies completely inside the existing
-no-map reserved-memory node dsm_partition_1_mem (0x83500000..0x88680000)
-without any memory-region binding linking or reserving it.
-
-> +			display-subsystem {
-> +				compatible =3D "virtio,device34";
-
-[Severity: High]
-Do qcom,dcp-power, virtio,device34, and novatek,nt37802 (along with
-exvdd-supply in maili-mtp.dts) have DT bindings or drivers in the tree?
-
-None of these compatibles exist under Documentation/devicetree/bindings/
-or drivers/, so dtbs_check fails and the DCP display stack cannot bind.
-In addition, virtio_device_of_init() formats "virtio,device%x" in
-lowercase hexadecimal, so virtio,device34 denotes VirtIO device ID 0x34
-(decimal 52), which is not allocated in include/uapi/linux/virtio_ids.h
-(the highest defined ID is VIRTIO_ID_MEDIA at 48 / 0x30).
-
-qcom,dcp-power also lacks a SoC-specific compatible string such as
-qcom,maili-dcp-power for DTB ABI compatibility.
-
-> +				iommus =3D <&apps_smmu 0x400 0x2>;
-
-[Severity: High]
-Will the IOMMU core ever attach stream IDs 0x400/0x402 declared on
-display-subsystem?
-
-display-subsystem is bound as a virtio_device on virtio_bus, which has no
-.dma_configure callback and is absent from iommu_buses[] in
-drivers/iommu/iommu.c, so of_iommu_configure() never runs for it.  On
-qcom,maili-smmu-500, qcom_smmu_cfg_probe() preserves boot-valid SMRs in
-S2CR_TYPE_BYPASS until an IOMMU client attaches, leaving any boot-active
-display streams permanently in bypass mode (or faulting if not
-pre-configured by firmware).
-
-[ ... ]
-
-> +					dcp_dsi0: dsi@0 {
-> +						reg =3D <0>;
-> +						#address-cells =3D <1>;
-> +						#size-cells =3D <0>;
-> +					};
-> +				};
-> +			};
-> +		};
-> +	};
-
-[Severity: Low]
-Should the SoC-level DCP display nodes default to status =3D "disabled" in
-maili.dtsi and be enabled with status =3D "okay" in maili-mtp.dts?
-
-Other board-dependent peripherals in maili.dtsi (and display in
-kaanapali.dtsi) default to disabled so boards without a connected panel
-do not inherit a dangling dcp_intf1_out endpoint or an active IPCC
-mailbox client in qcom_ipcc_setup_mbox().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-b4-jshekha=
-r-maili-dcp-enable-v2-0-f984855a485d@oss.qualcomm.com?part=3D2
+>
+>
+>> diff --git a/drivers/virtio/Kconfig b/drivers/virtio/Kconfig
+>> index ce5bc0d9ea28..838ae5671c28 100644
+>> --- a/drivers/virtio/Kconfig
+>> +++ b/drivers/virtio/Kconfig
+>> @@ -160,6 +160,17 @@ config VIRTIO_MMIO
+>>   
+>>    	 If unsure, say N.
+>>   
+>> +config VIRTIO_QCOM_DCP
+>> +	tristate "Qualcomm DCP VirtIO transport"
+>> +	depends on VIRTIO_MMIO
+>> +	depends on QCOM_IPCC
+>> +	depends on OF
+>> +	help
+>> +	  This driver provides the Qualcomm DCP-specific platform transport for
+>> +	  QPSFI VirtIO devices. It reuses the standard VirtIO-MMIO configuration
+>> +	  and virtqueue support, and handles the IPCC power-notification channel
+>> +	  used to wake DCP and forward response notifications.
+>> +
+>>   config VIRTIO_MMIO_CMDLINE_DEVICES
+>>   	bool "Memory mapped virtio devices parameter parsing"
+>>   	depends on VIRTIO_MMIO
+>> diff --git a/drivers/virtio/Makefile b/drivers/virtio/Makefile
+>> index eefcfe90d6b8..c922fb5bff16 100644
+>> --- a/drivers/virtio/Makefile
+>> +++ b/drivers/virtio/Makefile
+>> @@ -3,6 +3,8 @@ obj-$(CONFIG_VIRTIO) += virtio.o virtio_ring.o
+>>   obj-$(CONFIG_VIRTIO_ANCHOR) += virtio_anchor.o
+>>   obj-$(CONFIG_VIRTIO_PCI_LIB) += virtio_pci_modern_dev.o
+>>   obj-$(CONFIG_VIRTIO_PCI_LIB_LEGACY) += virtio_pci_legacy_dev.o
+>> +obj-$(CONFIG_VIRTIO_QCOM_DCP) += qcom_dcp_virtio.o
+>> +qcom_dcp_virtio-y := virtio_qcom_dcp.o virtio_qcom_dcp_ipcc.o
+>>   obj-$(CONFIG_VIRTIO_MMIO) += virtio_mmio.o
+>>   obj-$(CONFIG_VIRTIO_PCI) += virtio_pci.o
+>>   virtio_pci-y := virtio_pci_modern.o virtio_pci_common.o
+>> diff --git a/drivers/virtio/virtio_mmio.c b/drivers/virtio/virtio_mmio.c
+>> index c403a025006e..348809b9ebfe 100644
+>> --- a/drivers/virtio/virtio_mmio.c
+>> +++ b/drivers/virtio/virtio_mmio.c
+>> @@ -71,7 +71,7 @@
+>>   #include <uapi/linux/virtio_mmio.h>
+>>   #include <linux/virtio_ring.h>
+>>   
+>> -
+>> +#include "virtio_mmio.h"
+>>   
+>>   /* The alignment to use between consumer and producer parts of vring.
+>>    * Currently hardcoded to the page size. */
+>> @@ -81,18 +81,6 @@
+>>   
+>>   #define to_virtio_mmio_device(_plat_dev) \
+>>   	container_of(_plat_dev, struct virtio_mmio_device, vdev)
+>> -
+>> -struct virtio_mmio_device {
+>> -	struct virtio_device vdev;
+>> -	struct platform_device *pdev;
+>> -
+>> -	void __iomem *base;
+>> -	unsigned long version;
+>> -
+>> -	/* True if enable_irq_wake() succeeded for the shared IRQ. */
+>> -	bool wake_irq_enabled;
+>> -};
+>> -
+>>   /* Configuration interface */
+>>   
+>>   static u64 vm_get_features(struct virtio_device *vdev)
+>> @@ -536,7 +524,7 @@ static bool vm_get_shm_region(struct virtio_device *vdev,
+>>   	return true;
+>>   }
+>>   
+>> -static const struct virtio_config_ops virtio_mmio_config_ops = {
+>> +const struct virtio_config_ops virtio_mmio_config_ops = {
+>>   	.get		= vm_get,
+>>   	.set		= vm_set,
+>>   	.generation	= vm_generation,
+>> @@ -551,6 +539,7 @@ static const struct virtio_config_ops virtio_mmio_config_ops = {
+>>   	.get_shm_region = vm_get_shm_region,
+>>   	.synchronize_cbs = vm_synchronize_cbs,
+>>   };
+>> +EXPORT_SYMBOL_GPL(virtio_mmio_config_ops);
+>>   
+>>   #ifdef CONFIG_PM_SLEEP
+>>   static int virtio_mmio_freeze(struct device *dev)
+>> diff --git a/drivers/virtio/virtio_mmio.h b/drivers/virtio/virtio_mmio.h
+>> new file mode 100644
+>> index 000000000000..a80904ed73e2
+>> --- /dev/null
+>> +++ b/drivers/virtio/virtio_mmio.h
+>> @@ -0,0 +1,21 @@
+>> +/* SPDX-License-Identifier: GPL-2.0-only */
+>> +#ifndef _DRIVERS_VIRTIO_VIRTIO_MMIO_H
+>> +#define _DRIVERS_VIRTIO_VIRTIO_MMIO_H
+>> +
+>> +#include <linux/io.h>
+>> +#include <linux/platform_device.h>
+>> +#include <linux/virtio.h>
+>> +#include <linux/virtio_config.h>
+>> +
+>> +struct virtio_mmio_device {
+>> +	struct virtio_device vdev;
+>> +	struct platform_device *pdev;
+>> +	void __iomem *base;
+>> +	unsigned long version;
+>> +	/* True if enable_irq_wake() succeeded for the shared IRQ. */
+>> +	bool wake_irq_enabled;
+>> +};
+>> +
+>> +extern const struct virtio_config_ops virtio_mmio_config_ops;
+>> +
+>> +#endif /* _DRIVERS_VIRTIO_VIRTIO_MMIO_H */
+>> diff --git a/drivers/virtio/virtio_qcom_dcp.c b/drivers/virtio/virtio_qcom_dcp.c
+>> new file mode 100644
+>> index 000000000000..a5443f2dbc4b
+>> --- /dev/null
+>> +++ b/drivers/virtio/virtio_qcom_dcp.c
+>> @@ -0,0 +1,273 @@
+>> +// SPDX-License-Identifier: GPL-2.0-only
+>> +/*
+>> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+>> + *
+>> + * Qualcomm DCP VirtIO transport.
+>> + */
+>> +
+>> +#include <linux/dma-mapping.h>
+>> +#include <linux/io.h>
+>> +#include <linux/module.h>
+>> +#include <linux/of.h>
+>> +#include <linux/platform_device.h>
+>> +#include <linux/pm.h>
+>> +#include <linux/slab.h>
+>> +#include <linux/string.h>
+>> +#include <linux/virtio.h>
+>> +#include <linux/virtio_config.h>
+>> +#include <uapi/linux/virtio_mmio.h>
+>> +
+>> +#include "virtio_mmio.h"
+>> +#include "virtio_qcom_dcp_ipcc.h"
+>> +
+>> +struct dcp_virtio_transport {
+>> +	struct virtio_mmio_device mmio;
+>> +	struct virtio_config_ops config_ops;
+>> +	struct dcp_ipcc ipcc;
+>> +};
+>> +
+>> +static struct dcp_virtio_transport *
+>> +to_dcp_virtio_transport(struct virtio_mmio_device *mmio)
+>> +{
+>> +	return container_of(mmio, struct dcp_virtio_transport, mmio);
+>> +}
+>> +
+>> +static void dcp_virtio_synchronize_cbs(struct virtio_device *vdev)
+>> +{
+>> +	struct virtio_mmio_device *mmio =
+>> +		container_of(vdev, struct virtio_mmio_device, vdev);
+>> +	struct dcp_virtio_transport *transport = to_dcp_virtio_transport(mmio);
+>> +
+>> +	virtio_mmio_config_ops.synchronize_cbs(vdev);
+>> +	dcp_ipcc_synchronize(&transport->ipcc);
+>> +}
+>> +
+>> +static int dcp_virtio_find_vqs(struct virtio_device *vdev, unsigned int nvqs,
+>> +			       struct virtqueue *vqs[],
+>> +			       struct virtqueue_info vqs_info[],
+>> +			       struct irq_affinity *desc)
+>> +{
+>> +	struct virtio_mmio_device *mmio =
+>> +		container_of(vdev, struct virtio_mmio_device, vdev);
+>> +	struct dcp_virtio_transport *transport = to_dcp_virtio_transport(mmio);
+>> +	unsigned int i;
+>> +	int ret;
+>> +
+>> +	ret = virtio_mmio_config_ops.find_vqs(vdev, nvqs, vqs, vqs_info, desc);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	for (i = 0; i < nvqs; i++) {
+>> +		if (vqs[i] && vqs_info[i].name && !strcmp(vqs_info[i].name, "resp")) {
+>> +			dcp_ipcc_set_resp_vq(&transport->ipcc, vqs[i]);
+>> +			break;
+>> +		}
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static void dcp_virtio_del_vqs(struct virtio_device *vdev)
+>> +{
+>> +	struct virtio_mmio_device *mmio =
+>> +		container_of(vdev, struct virtio_mmio_device, vdev);
+>> +	struct dcp_virtio_transport *transport = to_dcp_virtio_transport(mmio);
+>> +
+>> +	dcp_ipcc_set_resp_vq(&transport->ipcc, NULL);
+>> +	virtio_mmio_config_ops.del_vqs(vdev);
+>> +}
+>> +
+>> +static void dcp_virtio_release_dev(struct device *dev)
+>> +{
+>> +	struct virtio_device *vdev = container_of(dev, struct virtio_device, dev);
+>> +	struct virtio_mmio_device *mmio =
+>> +		container_of(vdev, struct virtio_mmio_device, vdev);
+>> +	struct dcp_virtio_transport *transport = to_dcp_virtio_transport(mmio);
+>> +
+>> +	kfree(transport);
+>> +}
+>> +
+>> +static int dcp_virtio_init_device(struct dcp_virtio_transport *transport,
+>> +				  struct platform_device *pdev)
+>> +{
+>> +	struct virtio_mmio_device *mmio = &transport->mmio;
+>> +	unsigned long magic;
+>> +	int ret;
+>> +
+>> +	mmio->vdev.dev.parent = &pdev->dev;
+>> +	mmio->vdev.config = &transport->config_ops;
+>> +	mmio->pdev = pdev;
+>> +
+>> +	mmio->base = devm_platform_ioremap_resource(pdev, 0);
+>> +	if (IS_ERR(mmio->base))
+>> +		return PTR_ERR(mmio->base);
+>> +
+>> +	magic = readl(mmio->base + VIRTIO_MMIO_MAGIC_VALUE);
+>> +	if (magic != ('v' | 'i' << 8 | 'r' << 16 | 't' << 24)) {
+>> +		dev_warn(&pdev->dev, "Wrong magic value 0x%08lx!\n", magic);
+>> +		return -ENODEV;
+>> +	}
+>> +
+>> +	mmio->version = readl(mmio->base + VIRTIO_MMIO_VERSION);
+>> +	if (mmio->version < 1 || mmio->version > 3) {
+>> +		dev_err(&pdev->dev, "Version %ld not supported!\n", mmio->version);
+>> +		return -ENXIO;
+>> +	}
+>> +
+>> +	mmio->vdev.id.device = readl(mmio->base + VIRTIO_MMIO_DEVICE_ID);
+>> +	if (!mmio->vdev.id.device)
+>> +		return -ENODEV;
+>> +
+>> +	mmio->vdev.id.vendor = readl(mmio->base + VIRTIO_MMIO_VENDOR_ID);
+>> +
+>> +	if (mmio->version == 1) {
+>> +		writel(PAGE_SIZE, mmio->base + VIRTIO_MMIO_GUEST_PAGE_SIZE);
+>> +		ret = dma_set_mask(&pdev->dev, DMA_BIT_MASK(64));
+>> +		if (!ret)
+>> +			dma_set_coherent_mask(&pdev->dev,
+>> +					      DMA_BIT_MASK(32 + PAGE_SHIFT));
+>> +	} else {
+>> +		ret = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
+>> +	}
+>> +	if (ret)
+>> +		ret = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
+>> +	if (ret)
+>> +		dev_warn(&pdev->dev,
+>> +			 "Failed to enable 64-bit or 32-bit DMA. Trying to continue, but this might not work.\n");
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static int dcp_virtio_transport_probe(struct platform_device *pdev)
+>> +{
+>> +	struct dcp_virtio_transport *transport;
+>> +	struct virtio_mmio_device *mmio;
+>> +	int ret;
+>> +
+>> +	transport = kzalloc_obj(*transport);
+>> +	if (!transport)
+>> +		return -ENOMEM;
+>> +
+>> +	mmio = &transport->mmio;
+>> +	mmio->vdev.dev.release = dcp_virtio_release_dev;
+>> +	transport->config_ops = virtio_mmio_config_ops;
+>> +	transport->config_ops.find_vqs = dcp_virtio_find_vqs;
+>> +	transport->config_ops.del_vqs = dcp_virtio_del_vqs;
+>> +	transport->config_ops.synchronize_cbs = dcp_virtio_synchronize_cbs;
+>> +
+>> +	ret = dcp_ipcc_init(&transport->ipcc, &pdev->dev, 1);
+>> +	if (ret) {
+>> +		kfree(transport);
+>> +		return ret;
+>> +	}
+>> +
+>> +	/* Wake DCP before the first access to the VirtIO MMIO registers. */
+>> +	ret = dcp_ipcc_send_power_notify(&transport->ipcc);
+>> +	if (ret)
+>> +		goto err_ipcc;
+>> +
+>> +	ret = dcp_virtio_init_device(transport, pdev);
+>> +	if (ret)
+>> +		goto err_ipcc;
+>> +
+>> +	platform_set_drvdata(pdev, transport);
+>> +
+>> +	ret = register_virtio_device(&mmio->vdev);
+>> +	if (ret) {
+>> +		platform_set_drvdata(pdev, NULL);
+>> +		dcp_ipcc_deinit(&transport->ipcc);
+>> +		put_device(&mmio->vdev.dev);
+>> +		return ret;
+>> +	}
+>> +
+>> +	return 0;
+>> +
+>> +err_ipcc:
+>> +	dcp_ipcc_deinit(&transport->ipcc);
+>> +	kfree(transport);
+>> +	return ret;
+>> +}
+>> +
+>> +static void dcp_virtio_transport_remove(struct platform_device *pdev)
+>> +{
+>> +	struct dcp_virtio_transport *transport = platform_get_drvdata(pdev);
+>> +
+>> +	/* Keep the embedded virtio_device alive until IPCC teardown is complete. */
+>> +	get_device(&transport->mmio.vdev.dev);
+>> +	unregister_virtio_device(&transport->mmio.vdev);
+>> +	platform_set_drvdata(pdev, NULL);
+>> +	dcp_ipcc_deinit(&transport->ipcc);
+>> +	put_device(&transport->mmio.vdev.dev);
+>> +}
+>> +
+>> +#ifdef CONFIG_PM_SLEEP
+>> +static int dcp_virtio_transport_suspend(struct device *dev)
+>> +{
+>> +	struct dcp_virtio_transport *transport = dev_get_drvdata(dev);
+>> +	int ret;
+>> +
+>> +	ret = virtio_device_freeze(&transport->mmio.vdev);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	ret = dcp_ipcc_enable_irq_wake(&transport->ipcc);
+>> +	if (ret)
+>> +		goto err_restore;
+>> +
+>> +	ret = dcp_ipcc_send_power_notify(&transport->ipcc);
+>> +	if (ret) {
+>> +		dcp_ipcc_disable_irq_wake(&transport->ipcc);
+>> +		goto err_restore;
+>> +	}
+>> +
+>> +	return 0;
+>> +
+>> +err_restore:
+>> +	virtio_device_restore(&transport->mmio.vdev);
+>> +	return ret;
+>> +}
+>> +
+>> +static int dcp_virtio_transport_resume(struct device *dev)
+>> +{
+>> +	struct dcp_virtio_transport *transport = dev_get_drvdata(dev);
+>> +	struct virtio_mmio_device *mmio = &transport->mmio;
+>> +	int ret;
+>> +
+>> +	ret = dcp_ipcc_send_power_notify(&transport->ipcc);
+>> +	if (ret) {
+>> +		dcp_ipcc_disable_irq_wake(&transport->ipcc);
+>> +		return ret;
+>> +	}
+>> +
+>> +	dcp_ipcc_disable_irq_wake(&transport->ipcc);
+>> +	if (mmio->version == 1)
+>> +		writel(PAGE_SIZE, mmio->base + VIRTIO_MMIO_GUEST_PAGE_SIZE);
+>> +
+>> +	return virtio_device_restore(&mmio->vdev);
+>> +}
+>> +
+>> +#endif
+>> +static const struct dev_pm_ops dcp_virtio_transport_pm_ops = {
+>> +	SET_SYSTEM_SLEEP_PM_OPS(dcp_virtio_transport_suspend,
+>> +				dcp_virtio_transport_resume)
+>> +};
+>> +
+>> +static const struct of_device_id dcp_virtio_transport_of_match[] = {
+>> +	{ .compatible = "qcom,dcp-virtio" },
+>> +	{ }
+>> +};
+>> +MODULE_DEVICE_TABLE(of, dcp_virtio_transport_of_match);
+>> +
+>> +static struct platform_driver dcp_virtio_transport_driver = {
+>> +	.probe = dcp_virtio_transport_probe,
+>> +	.remove = dcp_virtio_transport_remove,
+>> +	.driver = {
+>> +		.name = "qcom-dcp-virtio",
+>> +		.of_match_table = dcp_virtio_transport_of_match,
+>> +		.pm = pm_sleep_ptr(&dcp_virtio_transport_pm_ops),
+>> +	},
+>> +};
+>> +module_platform_driver(dcp_virtio_transport_driver);
+>> +
+>> +MODULE_DESCRIPTION("Qualcomm DCP VirtIO transport");
+>> +MODULE_LICENSE("GPL");
+>> diff --git a/drivers/virtio/virtio_qcom_dcp_ipcc.c b/drivers/virtio/virtio_qcom_dcp_ipcc.c
+>> new file mode 100644
+>> index 000000000000..1d83bcc69d5c
+>> --- /dev/null
+>> +++ b/drivers/virtio/virtio_qcom_dcp_ipcc.c
+>> @@ -0,0 +1,193 @@
+>> +// SPDX-License-Identifier: GPL-2.0-only
+>> +/*
+>> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+>> + *
+>> + * DCP IPCC power-notify mailbox client. It wakes DCP during power
+>> + * transitions and routes firmware notifications to the VirtIO response
+>> + * queue.
+>> + */
+>> +
+>> +#include <linux/device.h>
+>> +#include <linux/err.h>
+>> +#include <linux/jiffies.h>
+>> +#include <linux/interrupt.h>
+>> +#include <linux/mailbox_client.h>
+>> +#include <linux/mutex.h>
+>> +#include <linux/of_irq.h>
+>> +#include <linux/string.h>
+>> +#include <linux/virtio.h>
+>> +#include <linux/virtio_ring.h>
+>> +
+>> +#include "virtio_qcom_dcp_ipcc.h"
+>> +
+>> +#define DCP_IPCC_POWER_NOTIFY_TIMEOUT_MS	10000
+>> +
+>> +static void dcp_ipcc_handle_rx(struct dcp_ipcc *ipcc)
+>> +{
+>> +	unsigned long flags;
+>> +
+>> +	spin_lock_irqsave(&ipcc->state_lock, flags);
+>> +	if (ipcc->shutting_down) {
+>> +		spin_unlock_irqrestore(&ipcc->state_lock, flags);
+>> +		return;
+>> +	}
+>> +
+>> +	complete(&ipcc->power_notify_done);
+>> +	if (ipcc->resp_vq)
+>> +		vring_interrupt(0, ipcc->resp_vq);
+>> +
+>> +	spin_unlock_irqrestore(&ipcc->state_lock, flags);
+>> +}
+>> +
+>> +static irqreturn_t dcp_ipcc_power_notify_irq(int irq, void *data)
+>> +{
+>> +	struct dcp_ipcc *ipcc = data;
+>> +
+>> +	dcp_ipcc_handle_rx(ipcc);
+>> +
+>> +	return IRQ_HANDLED;
+>> +}
+>> +
+>> +static void dcp_ipcc_rx_callback(struct mbox_client *cl, void *data)
+>> +{
+>> +	struct dcp_ipcc *ipcc = container_of(cl, struct dcp_ipcc, client);
+>> +
+>> +	dcp_ipcc_handle_rx(ipcc);
+>> +}
+>> +
+>> +static void dcp_ipcc_free_channel(void *data)
+>> +{
+>> +	mbox_free_channel(data);
+>> +}
+>> +
+>> +int dcp_ipcc_init(struct dcp_ipcc *ipcc, struct device *dev, unsigned int irq_index)
+>> +{
+>> +	int irq, ret;
+>> +
+>> +	memset(ipcc, 0, sizeof(*ipcc));
+>> +	init_completion(&ipcc->power_notify_done);
+>> +	mutex_init(&ipcc->power_notify_lock);
+>> +	spin_lock_init(&ipcc->state_lock);
+>> +
+>> +	ipcc->client.dev          = dev;
+>> +	ipcc->client.tx_block     = false;
+>> +	ipcc->client.tx_tout      = 0;
+>> +	ipcc->client.knows_txdone = true;
+>> +	ipcc->client.rx_callback  = dcp_ipcc_rx_callback;
+>> +
+>> +	ipcc->power_chan = mbox_request_channel(&ipcc->client, 0);
+>> +	if (IS_ERR(ipcc->power_chan)) {
+>> +		ret = PTR_ERR(ipcc->power_chan);
+>> +		if (ret != -EPROBE_DEFER)
+>> +			dev_err(dev, "IPCC: failed to get DCP power channel: %d\n", ret);
+>> +		return ret;
+>> +	}
+>> +
+>> +	ret = devm_add_action_or_reset(dev, dcp_ipcc_free_channel,
+>> +				       ipcc->power_chan);
+>> +	if (ret) {
+>> +		ipcc->power_chan = NULL;
+>> +		return ret;
+>> +	}
+>> +
+>> +	irq = of_irq_get(dev->of_node, irq_index);
+>> +	if (irq <= 0) {
+>> +		ret = dev_err_probe(dev, irq ? irq : -EINVAL,
+>> +				    "failed to get required power notify IRQ\n");
+>> +		goto err_free_channel;
+>> +	}
+>> +
+>> +	ret = devm_request_irq(dev, irq, dcp_ipcc_power_notify_irq, 0,
+>> +			       "dcp-power-notify", ipcc);
+>> +	if (ret) {
+>> +		ret = dev_err_probe(dev, ret,
+>> +				    "failed to request power notify IRQ %d\n", irq);
+>> +		goto err_free_channel;
+>> +	}
+>> +
+>> +	ipcc->power_notify_irq = irq;
+>> +
+>> +	return 0;
+>> +
+>> +err_free_channel:
+>> +	devm_release_action(dev, dcp_ipcc_free_channel, ipcc->power_chan);
+>> +	ipcc->power_chan = NULL;
+>> +	return ret;
+>> +}
+>> +
+>> +void dcp_ipcc_set_resp_vq(struct dcp_ipcc *ipcc, struct virtqueue *resp_vq)
+>> +{
+>> +	unsigned long flags;
+>> +
+>> +	spin_lock_irqsave(&ipcc->state_lock, flags);
+>> +	if (!ipcc->shutting_down)
+>> +		ipcc->resp_vq = resp_vq;
+>> +	spin_unlock_irqrestore(&ipcc->state_lock, flags);
+>> +}
+>> +
+>> +void dcp_ipcc_synchronize(struct dcp_ipcc *ipcc)
+>> +{
+>> +	unsigned long flags;
+>> +
+>> +	spin_lock_irqsave(&ipcc->state_lock, flags);
+>> +	spin_unlock_irqrestore(&ipcc->state_lock, flags);
+>> +}
+>> +
+>> +void dcp_ipcc_deinit(struct dcp_ipcc *ipcc)
+>> +{
+>> +	struct device *dev = ipcc->client.dev;
+>> +	unsigned long flags;
+>> +
+>> +	mutex_lock(&ipcc->power_notify_lock);
+>> +
+>> +	spin_lock_irqsave(&ipcc->state_lock, flags);
+>> +	ipcc->shutting_down = true;
+>> +	ipcc->resp_vq = NULL;
+>> +	spin_unlock_irqrestore(&ipcc->state_lock, flags);
+>> +
+>> +	devm_free_irq(dev, ipcc->power_notify_irq, ipcc);
+>> +	devm_release_action(dev, dcp_ipcc_free_channel, ipcc->power_chan);
+>> +	mutex_unlock(&ipcc->power_notify_lock);
+>> +}
+>> +
+>> +int dcp_ipcc_enable_irq_wake(struct dcp_ipcc *ipcc)
+>> +{
+>> +	return enable_irq_wake(ipcc->power_notify_irq);
+>> +}
+>> +
+>> +void dcp_ipcc_disable_irq_wake(struct dcp_ipcc *ipcc)
+>> +{
+>> +	disable_irq_wake(ipcc->power_notify_irq);
+>> +}
+>> +
+>> +int dcp_ipcc_send_power_notify(struct dcp_ipcc *ipcc)
+>> +{
+>> +	unsigned long timeout;
+>> +	int ret;
+>> +
+>> +	mutex_lock(&ipcc->power_notify_lock);
+>> +
+>> +	reinit_completion(&ipcc->power_notify_done);
+>> +
+>> +	ret = mbox_send_message(ipcc->power_chan, NULL);
+>> +	mbox_client_txdone(ipcc->power_chan, ret);
+>> +	if (ret < 0) {
+>> +		dev_err(ipcc->client.dev,
+>> +			"IPCC TX: power notify failed: %d\n", ret);
+>> +		goto out_unlock;
+>> +	}
+>> +
+>> +	timeout = wait_for_completion_timeout(&ipcc->power_notify_done,
+>> +					      msecs_to_jiffies(DCP_IPCC_POWER_NOTIFY_TIMEOUT_MS));
+>> +	if (!timeout) {
+>> +		dev_err(ipcc->client.dev,
+>> +			"IPCC power notify acknowledgment timed out\n");
+>> +		ret = -ETIMEDOUT;
+>> +	} else {
+>> +		ret = 0;
+>> +	}
+>> +
+>> +out_unlock:
+>> +	mutex_unlock(&ipcc->power_notify_lock);
+>> +	return ret;
+>> +}
+>> diff --git a/drivers/virtio/virtio_qcom_dcp_ipcc.h b/drivers/virtio/virtio_qcom_dcp_ipcc.h
+>> new file mode 100644
+>> index 000000000000..f855fe8adec1
+>> --- /dev/null
+>> +++ b/drivers/virtio/virtio_qcom_dcp_ipcc.h
+>> @@ -0,0 +1,41 @@
+>> +/* SPDX-License-Identifier: GPL-2.0-only */
+>> +/*
+>> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+>> + *
+>> + * IPCC power-notify mailbox interface for DCP firmware.
+>> + *
+>> + */
+>> +
+>> +#ifndef __VIRTIO_QCOM_DCP_IPCC_H__
+>> +#define __VIRTIO_QCOM_DCP_IPCC_H__
+>> +
+>> +#include <linux/completion.h>
+>> +#include <linux/mailbox_client.h>
+>> +#include <linux/mutex.h>
+>> +#include <linux/spinlock.h>
+>> +
+>> +struct device;
+>> +struct virtqueue;
+>> +
+>> +struct dcp_ipcc {
+>> +	struct mbox_client client;
+>> +	struct mbox_chan *power_chan;
+>> +	struct virtqueue *resp_vq;
+>> +	struct completion power_notify_done;
+>> +	/* Serializes concurrent power-notify transactions. */
+>> +	struct mutex power_notify_lock;
+>> +	/* Protects callback state and response queue access. */
+>> +	spinlock_t state_lock;
+>> +	bool shutting_down;
+>> +	int power_notify_irq;
+>> +};
+>> +
+>> +int dcp_ipcc_init(struct dcp_ipcc *ipcc, struct device *dev, unsigned int irq_index);
+>> +void dcp_ipcc_set_resp_vq(struct dcp_ipcc *ipcc, struct virtqueue *resp_vq);
+>> +void dcp_ipcc_synchronize(struct dcp_ipcc *ipcc);
+>> +void dcp_ipcc_deinit(struct dcp_ipcc *ipcc);
+>> +int dcp_ipcc_send_power_notify(struct dcp_ipcc *ipcc);
+>> +int dcp_ipcc_enable_irq_wake(struct dcp_ipcc *ipcc);
+>> +void dcp_ipcc_disable_irq_wake(struct dcp_ipcc *ipcc);
+>> +
+>> +#endif /* __VIRTIO_QCOM_DCP_IPCC_H__ */
+>>
+>> -- 
+>> 2.43.0
