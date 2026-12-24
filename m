@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109869;
-	b=gPCV4qaGIYFF/+y/e4bTHrtiRMp9M1bLcadt4Ua/fj0+jK627kEdbq+er5lt2JD2awK9
-	 1MijcqjwsZ2X7gO1rsusbC0Z0gxdIDdQPbUHbaORhautXdijshAyTAQjdCEuWS+mbZWmY
-	 KEy3CBpYIHQM6su6RU1pzLnWqCNh6lWX4P+trsy/T9encxE6uTv+EdZA8WRUQXEdWlciO
-	 XITVjlVCcyWNvJZxvD2kvyIdnZMONX/f3SeNhCjVBB3I+yCMX2cm9h56yGR7qeUG7We+j
-	 uX0q8jEZzW2ZlJbp8uRJeQ2D5WZFSHNNOy04E34G7ZXuzvuSAq+oKGmJeblPjcUGM1w==
+	t=1798110072;
+	b=bbGqSdaxDkP1cBV8Mz+F0vGmGFGirmwDkEwkNZ+vkdwa3qb8MMZjoYw5aieZ1JL1Z/xt
+	 sRA7GZVQsbKkVGol2IMFgkWsdxMZ8kFiCvTv78EZVvvc+7qj7whcM8BN0VxjDRPfFlBAU
+	 mvBMqdyNEroz5HSchhLjo6JEaY4ZEJZXBf0y3IBYNKpvZCTdtPYpG8aGJRJ3zxKq1yjBA
+	 moaz4dLjp7HIzfg2rpkRX0RWGIZPVc+e3yVR7AxXD+lumop1KhqfONcpRpKtpzNEg6ocy
+	 UV75aduQ7gE2n0grShUgqBYzMaOhkqOQ0d7j9VIjoAkffbPgVkqCh6XRSwMblunF6jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798110072;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=O+e3Y0HeOBl+gCBrrkVs8KrLVOTZCpOQy9sYPh5zVp8=;
-	b=jmtDB6o8XYVvXXXHNzteklkcUC/I1Ox2tZjAhUdpfnlsk4GWaLFps/cjhlN27JKUSUlJ
-	 WOkQrKST0EH2z1W6SmlX+o0eavtkfkOfhPYNQBdm2b9snoLvLp9CMORfYW89sqHKkNDzI
-	 i7lDhC7ssD1ctQ1HD0l5gNu1InXtasBKMD3rVEBAAQcrNrw3F/1eCpi0hTli2Nn1DlaEu
-	 zbYRJ0wmQZHbbjwDDJSPbW5cNca8icnA4SHPTk7hXGoQdF8mVdAfmdeaK+S0opGu0SwnV
-	 xUWS67F6B0YmOGNGwEatvV0QdiFl//8xSdJvCpGOWog7/dvwNH0GTqwnTKWqgOD0/Fw==
+	bh=zgGIOEfZjzXBSIIjV4fJD1b5VWTgA+Y8d7Bo21DONYE=;
+	b=ljXN6JukWcEOA5+V2rCxf7uMw2Jt34THI139LuyySW5CdxjFt/RJhbdntW43PRebzDo3
+	 06/o+BgF83PReKkzvWcURLUw6dHnOaC4Ap9dO4UdWhHfo7nASALtwfBxphUx2bkrVxUO0
+	 MWsOWx8d19h21r+SeekS66TwZ0XNX4fcI6vB2YInt+exm8Shgy+RWlQybbTvimhI7sUb5
+	 yftl0/kJC8Isi/khWmMKk4ibmKF4aW6g29lLn3JjSVXI+PVvKC3HZNG9dkjRIUBPS/Wj8
+	 0RMiBK5c2XHK6eFKWrPACIUUgmufiO+LzA71rIwpvXp6CIVAHo0SPGOfbNcyop/P/BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk46H1Rd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KAr3MGMp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C29606A31A;
-	Thu, 24 Dec 2026 10:57:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E1B606A31A
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 11:01:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk46H1Rd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CFE61F000D9;
-	Thu, 24 Dec 2026 10:57:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KAr3MGMp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46DD81F000DD;
+	Thu, 24 Dec 2026 11:01:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109869;
-	bh=O+e3Y0HeOBl+gCBrrkVs8KrLVOTZCpOQy9sYPh5zVp8=;
+	s=k20260515; t=1798110072;
+	bh=zgGIOEfZjzXBSIIjV4fJD1b5VWTgA+Y8d7Bo21DONYE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Uk46H1RdPbRLTuhvRsMvpUOvYepW+xJI/uR9fG7IEWLY1GXXf+ecTkUubk27P0q3K
-	 e84D+3gVMULfo1QSUwOFKvYHc4O+suWs0a6Ib4HEizTtcFdLKfmy7cz+vwXOHdCmOm
-	 HygjA3GWJobB5xqGSm8Rr+O28Paw9x8LnjrErBrD2FeOXsXqbDx1EnLe+Y+/3KG+jZ
-	 if00+bzz2D/3sPwg1GHrNcaYrbSX+6zbgyKhSxhQmavJnU4G/rOuEVLdiYGhGB3sOE
-	 Dp6YuqQZYPm+Hhl3pKgyGmY+lLARQqyGnpQ3RedP2n3Tr/U7CbudrlXBrceXz5zffh
-	 RgS5lTl/HURkg==
-Date: Thu, 24 Dec 2026 11:57:45 +0100
+	b=KAr3MGMpZ8iqALyptrhCnC/CVpnkoWyNpDBUuktkWQ+8j+sT83dnOYykqhGsyCwV0
+	 5O6ikjkiUyMwW8eJqsAjClGSWHQ2V05Mffvm1jq+PwWYzzON7TL8Hv5HIMupQ4vD00
+	 U+a+r4PT6sdhdBTf00r+4bsPp1Omv+6c5Ba6lNSe0HoK7pyxsGNsj0/NysPWuZGw4v
+	 Rv+VL/Dc1wywpOveEjELy8iIs/g58x9HvDjOhCA/pmdY7bREHnIpSnqfl9FwoknzEz
+	 uKZIEmHojsAF3dq6WCM/3JoAwwnH/fFE4WSexf9qCdqBAVXF/k/YRjQPUA6Gv9OWhr
+	 2K/AcxNiJbHrg==
+Date: Thu, 24 Dec 2026 12:01:08 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Franco Biasin <franconbiasin@gmail.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-media@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Franco Biasin <franconbiasin+kernel@gmail.com>
-Subject: Re: [PATCH 1/2] dt-bindings: media: i2c: Add OmniVision OV12A10
-Message-ID: <20261224-free-pronghorn-of-sorcery-529513@quoll>
-References: <20261223173139.3673586-1-franconbiasin+kernel@gmail.com>
- <20261223173139.3673586-2-franconbiasin+kernel@gmail.com>
+To: Ruiqi Liu <Pnut@vip.qq.com>
+Cc: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH 1/2] dt-bindings: soc: rockchip: grf: add RK3588 PMU0 GRF
+ and UMS
+Message-ID: <20261224-spiritual-turquoise-dolphin-f8155b@quoll>
+References: <tencent_E35C5AB2C2C4E68E1A852560293A9DE6B509@qq.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,89 +60,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261223173139.3673586-2-franconbiasin+kernel@gmail.com>
+In-Reply-To: <tencent_E35C5AB2C2C4E68E1A852560293A9DE6B509@qq.com>
 
-On Wed, Dec 23, 2026 at 02:31:38PM -0300, Franco Biasin wrote:
-> Add a devicetree binding for the OmniVision OV12A10, a 12 megapixel
-> 1/2.8" colour CMOS image sensor with a 4096x3072 active array. It is
-> controlled over SCCB and outputs 10-bit RAW Bayer data over a 4-lane
-> MIPI CSI-2 D-PHY interface. It is used as the rear camera of the Xiaomi
-> Mi A2 Lite (daisy).
+On Thu, Dec 24, 2026 at 01:27:58AM +0800, Ruiqi Liu wrote:
+> Add the "rockchip,rk3588-pmu0-grf" compatible for the RK3588 PMU0
+> General Register File syscon, which hosts the persistent boot-mode
+> scratch register (PMU0_GRF_OS_REG0 at offset 0x80) used across warm
+> reboots by the BootROM and U-Boot.
 > 
-> The sensor needs an external clock, a reset (XSHUTDOWN) GPIO and three
-> supplies: analogue (AVDD), digital I/O (DOVDD) and digital core (DVDD).
+> Also add BOOT_UMS (REBOOT_FLAG + 12, 0x5242c30c) to
+> include/dt-bindings/soc/rockchip,boot-mode.h and allow "mode-ums" in
+> grf.yaml's reboot-mode patternProperties.  Upstream U-Boot already
+> defines BOOT_UMS with the same value in
+> arch/arm/include/asm/arch-rockchip/boot_mode.h and handles it in
+> arch/arm/mach-rockchip/boot_mode.c to enter USB Mass Storage recovery
+> mode on "reboot ums".
 > 
-> Signed-off-by: Franco Biasin <franconbiasin+kernel@gmail.com>
+> Testing:
+> - Verified with "make ARCH=arm64 DT_SCHEMA_FILES=soc/rockchip/grf.yaml
+>   dt_binding_check" (0 errors, 0 warnings).
+> - Verified with "make ARCH=arm64 W=1 CHECK_DTBS=y" and explicit
+>   "dt-validate -m" on rk3588-coolpi-cm5-genbook.dtb and
+>   rk3588-coolpi-cm5-evb.dtb together with patch 2/2 (0 new warnings).
 
-Please use consistent identity. Git does not even create such mixups by
-default, unless you do some unusual steps or changes mid-flight, but
-then you are responsible to fix them.
+Please read other commits first, before inventing such stuff. This is
+never part of commit msg.
 
+> 
+> Tool-assisted development disclosure (per
+> Documentation/process/generated-content.rst):
+> - Research, binding/header drafting, and static schema validation:
+>   Antigravity CLI.
+> - Independent cross-vendor audit: completed via OpenAI Codex
+>   (gpt-6.3-astra, medium; static & privacy review PASS, 2026-12-23).
+
+Neither this.
+
+> 
+> Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
 > ---
->  .../bindings/media/i2c/ovti,ov12a10.yaml      | 109 ++++++++++++++++++
->  MAINTAINERS                                   |   7 ++
->  2 files changed, 116 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
+>  Documentation/devicetree/bindings/soc/rockchip/grf.yaml | 4 +++-
+>  include/dt-bindings/soc/rockchip,boot-mode.h            | 2 ++
+>  2 files changed, 5 insertions(+), 1 deletion(-)
 > 
-
-...
-
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/gpio/gpio.h>
-> +
-> +    i2c {
-> +        #address-cells = <1>;
-> +        #size-cells = <0>;
-> +
-> +        camera@10 {
-> +            compatible = "ovti,ov12a10";
-> +            reg = <0x10>;
-> +            clocks = <&camera_clk 0>;
-> +            assigned-clocks = <&camera_clk 0>;
-> +            assigned-clock-rates = <24000000>;
-> +            reset-gpios = <&gpio1 33 GPIO_ACTIVE_LOW>;
-> +            avdd-supply = <&vreg_2p8>;
-> +            dovdd-supply = <&vreg_1p8>;
-> +            dvdd-supply = <&vreg_1p1>;
-> +            orientation = <1>;
-> +            rotation = <270>;
-> +            lens-focus = <&vcm>;
-> +
-> +            port {
-> +                endpoint {
-> +                    data-lanes = <1 2 3 4>;
-> +                    link-frequencies = /bits/ 64 <560000000>;
-> +                    remote-endpoint = <&csiphy0_ep>;
-> +                };
-> +            };
-> +        };
-> +    };
-> +...
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index ba4249428e52..1279dcbad463 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -20689,6 +20689,13 @@ S:	Maintained
->  F:	drivers/media/i2c/ov08x40.c
->  F:	Documentation/devicetree/bindings/media/i2c/ovti,ov08x40.yaml
+> diff --git a/Documentation/devicetree/bindings/soc/rockchip/grf.yaml b/Documentation/devicetree/bindings/soc/rockchip/grf.yaml
+> index e94c83d7c138..b781f8a7189f 100644
+> --- a/Documentation/devicetree/bindings/soc/rockchip/grf.yaml
+> +++ b/Documentation/devicetree/bindings/soc/rockchip/grf.yaml
+> @@ -99,6 +99,7 @@ properties:
+>                - rockchip,rk3576-ioc-grf
+>                - rockchip,rk3576-pmu0-grf
+>                - rockchip,rk3576-usb2phy-grf
+> +              - rockchip,rk3588-pmu0-grf
+>                - rockchip,rk3588-usb2phy-grf
+>                - rockchip,rv1103b-pmu-grf
+>                - rockchip,rv1108-grf
+> @@ -234,6 +235,7 @@ allOf:
+>                - rockchip,rk3036-grf
+>                - rockchip,rk3308-grf
+>                - rockchip,rk3368-pmugrf
+> +              - rockchip,rk3588-pmu0-grf
+>                - rockchip,rv1103b-pmu-grf
 >  
-> +OMNIVISION OV12A10 SENSOR DRIVER
-> +M:	Franco Biasin <franconbiasin+kernel@gmail.com>
-> +L:	linux-media@vger.kernel.org
-> +S:	Maintained
-> +T:	git git://linuxtv.org/media.git
+>      then:
+> @@ -246,7 +248,7 @@ allOf:
+>            patternProperties:
+>              # Negative look-ahead to disallow unsupported modes. The '$' has to be
+>              # part of lookahead group to work, instead of trailing outside of ().
+> -            "^mode-(?!(bootloader$|fastboot$|loader$|normal$|recovery$))": false
+> +            "^mode-(?!(bootloader$|fastboot$|loader$|normal$|recovery$|ums$))": false
+>  
+>    - if:
+>        properties:
+> diff --git a/include/dt-bindings/soc/rockchip,boot-mode.h b/include/dt-bindings/soc/rockchip,boot-mode.h
+> index 4b0914c0989d..6d4f55613474 100644
+> --- a/include/dt-bindings/soc/rockchip,boot-mode.h
+> +++ b/include/dt-bindings/soc/rockchip,boot-mode.h
+> @@ -12,5 +12,7 @@
+>  #define BOOT_RECOVERY		(REBOOT_FLAG + 3)
+>   /* enter fastboot mode */
+>  #define BOOT_FASTBOOT		(REBOOT_FLAG + 9)
+> +/* enter usb mass storage mode */
+> +#define BOOT_UMS		(REBOOT_FLAG + 12)
 
-Drop, unless you have commit rights there.
+REBOOT_FLAG + 10? Upstream u-boot uses upstream bindings.
 
-> +F:	Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
-> +
->  OMNIVISION OV13858 SENSOR DRIVER
->  M:	Sakari Ailus <sakari.ailus@linux.intel.com>
->  L:	linux-media@vger.kernel.org
-> -- 
-> 2.56.1
-> 
+Best regards,
+Krzysztof
+
