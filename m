@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798082950;
-	b=keSJRsIkdxEFUQg2cQF+Dlk6WqXf4T/mXVz+9VqjGZbfJSHktVYGn2CoHOgvyPT9czxY
-	 bl2GZxjDjOhR8XuUBIMDHayPvRZwoCwbMm3GgFQh74doovd5NVPcpKn3qpFwNjvQPRML/
-	 Fadkg/yP1T67TgJCY9XT5oWZsNN9+VaaXHOKNa342H8haga66guOqCUB0liwGs98lLnDr
-	 yK5xHyOBjIbnPFSwlVgCUn1DE16z2Srnu0kgqWyo4tYvDdESznhIznhKDXpnfR2PkO0Kc
-	 8beWr3LY4a6x+Dl0kZxGSqWQ/IJDvImGGcwmqbqarfiWUuRcs5HefcMZWGuGHxp4Thg==
+	b=H1tXRF70FGN0C183w5jNxMcmAbVdsCLGCs2i69rIJbFoplBQsWKxU1zE/f6QGVQQ+Ouv
+	 2/B54jsi2n3qrB+D2q8HZo3js0FlAgv6Grmx0G4hBuJ4JUbgJac2+f0KBv/mN4R0dJLFW
+	 XSzlT9JqHvW/D/kUJ76YhZ23oz6W96nlzCnjDfi7o63O60X2kBUmzdj9liuW44lq4nYq2
+	 3lxGW40kQnRQR59eyw2M8eaxpKOrWQsL+pCKmvSy/zv+QMHgyK7QN8AGTARVR/oCz/OUY
+	 F9bB3g2BGVw4rIWez5sZJB743SeDJ2Q3tavA+CdIGjvPP3EsT9NU+3nfAWlOZ7TFKUw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798082950;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1x6ZxOTlOt6ChN65z/2ZijDPE/qmSDHO3Tbwp3jUZe8=;
-	b=VtlgCu+svCQ8i7kS8mERgSC44gLzzTqSCTlBz7KbB56Bx6etCvaK7aioQO0oeQASOuvp
-	 aQOq+CjeJqqKnHHJt/kKXEs2ns3Tw9PNHpzoc6ZVaapbqAWt02RQMAT0E6U6FiHcg8x3h
-	 OrqsccuwNyahBapA5I7Eao0aINomhiMre53MjSf40hoYdb4yS0iutcwEpHgRkLhvwPCEy
-	 3NrJn+NhIHQ07Ho7Omj3ar8Nd4mn/Gpp4x+5kKj6eNF7/jLs8lI+NAuFPbrwju89KTd+9
-	 AaZjsW88UhI0ERuf2DZuATyqhNY9DI8kGWFxHxBw7YuH3voTiI44QbdbvuylyrgJqxw==
+	bh=oNhRfmV4PMsw53nIVds3GseWufR+b8pCsDsTrqJn5J0=;
+	b=qb7FlXvVfSyzrX34WD0nwdCzkYdIdIXazSzQ237mh8fVwzLHwVl4Abg9eNcRiIj3KkJb
+	 AlB4w7hHO8dCpah1xuSh8bM70H4wiXdlKIEH1Tz7tFBwnImE/StS8V4QRBamaRr5hROAa
+	 2+AnZ76TklCq28ok6uSlJFz3C1YraFcGy24qUY5mPSmOS4bmJbxE3su3HaSON7s+8e8sa
+	 wVW0Aa4JpNfDXOTp1oBx0kkeA/3nHB7LYlvYOslLbV+fUb904YZZk3LsCjphwCXAo3uz8
+	 6kMBf+G6+r27XyfzUeqyVj2mf7dYJK17aML1XreFEWhPC9YHIaPdAZM9sxFoRPTV+dQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDjOTKxd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tslihvme;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5014606A683;
-	Thu, 24 Dec 2026 03:29:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 379F0606A68D;
+	Thu, 24 Dec 2026 03:29:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDjOTKxd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tslihvme
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798082949;
-	b=bs+8plvnXuAw080T9lMCGGd4nGQPS0k2Pn/yMywPYG37vaOLutekOBFMYF/K6LI2z62U
-	 mSiPm4bNXHn7lWbFMHiTOUKLac7tEnGsiEw38T4wcpgOWRaHDhsFTGm6KtM8QXJ32JcCZ
-	 rIC39HIQ7FSXnyZQ3xCpOD4a2T61GYs+AY7RvVGjiRHQ5sy7gaMxJ9j30AgzBzSiyrTN5
-	 mjmUXuanZ0UzhLeBUV+PlpFKnWItaQ2X1CNUPc3w07KnZ/6dgmMUZlIiFVBTANvEVYCr5
-	 ShYD7sebTQzxou2WuIGCPQL3lzZ9g9mk987HBL8IAADrRzaoVn72S9WlGmp+bX629GQ==
+	b=G+77JBck5KImMGURdGtmJ6g2HjDKlA7U/7Z7IWXdLZj49SCCgTn56YTj3LYIlSh+Sr+p
+	 wR3vjFVHocJGEo6+0T9NJu9mz0hEoenjfAdNqORTduO8Iq9Ra6HPqSJ8L6ecj5fF2WVfX
+	 v0r+ZC7LBusIFGJ7m54e24DcYpB/PiYot8BsJ0J3S4MO3Yg0A5B0PeFlBR9A+gIeZZrBW
+	 OcbjlZTQnsXBIk3k+796rtUJlksG8c8ICBNAnEzrdSsUhL2Kuzcl1XkK9EWG4n//Kpkom
+	 wRE881qbth8uhPHzOxmn/E9iwAYXcsCQC1U1S2e2KfKwJqZZrB729cTEdttss9SDv8Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798082949;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1x6ZxOTlOt6ChN65z/2ZijDPE/qmSDHO3Tbwp3jUZe8=;
-	b=IAPqGcoAxfFZXDVZb1aCjYp8dBy/Tm/nXhq48b/wiGdclAw1C/kT4pnTKI91rkS6Ofk5
-	 kuv24sl0CTFkqesNzGJ5WEiRyD+LMHGQCI4KbIEIJtGNm2DaqLuIS5kr66rhizf9N8uG5
-	 qVYON5vS7aRgUYO8zO0ZYcGL6LEjw8G9ylq6Scmd3j1nm35AH8bJtm0xvzTc7HfsPgQmo
-	 GG/djaAn1EuyFeKMcq/2LFT0oa3rempV4yJaehwZiM3GIrsVdwDCW/uM4LyzIdywLMZUE
-	 P2J3tbOt+3DMuClrfvab8FH0KUIFg80vNO9xznV9V9USdFToNKX/4xjfPXh9Ivqqi6g==
+	bh=oNhRfmV4PMsw53nIVds3GseWufR+b8pCsDsTrqJn5J0=;
+	b=xqps9C4kl/KzfAdZS9Nav1UtaHdDi0Xf3emB4CNePRiAn1xwJuyNol0+qPGWsqNWPTyJ
+	 rq8AbGaAn8uW/SgQOV7AG8GRV7NimGBc863NYFUYOTEC/cbTyqe/R56hi6dA7y5qYw++I
+	 NMTqSHSUf4hxocuSuV2GHdgs4MJPgTofVfWF4Ud24WIVeFLSdpcSVgrUJ38B/h8GFrkvb
+	 LEjFNpAPy4U1rHdg5IO2tcGyJpuWoG5LDE/sT/Ug5RPGMrBsS/BG5DbiII67byXs2PsY7
+	 RSBPYpK3lp/4vLN4UIzlHoWI2Fbs4QDeUQdUEYqdYmzwZbn8DdbIWrotWM5N77bTGkQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E5D151F000DB;
-	Thu, 24 Dec 2026 03:29:08 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 34EDC1F000DC;
+	Thu, 24 Dec 2026 03:29:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798082949;
-	bh=1x6ZxOTlOt6ChN65z/2ZijDPE/qmSDHO3Tbwp3jUZe8=;
+	bh=oNhRfmV4PMsw53nIVds3GseWufR+b8pCsDsTrqJn5J0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XDjOTKxdoSQLiOxvzNkIXl7icCBGu4Mj/3e/Blu42J/erRKfRwLLm0qV4C+7CMN1u
-	 HBdbRxgQxmBR4FQ2FKhtbsW86UR/9I19QtZj/MWMHch09nIs8FPKTf7hML+FKWQ3Tp
-	 h6JdHEBkgGNrJWk5XYf+m8JE07SQolpWrwcdeoMcseG63zYpiaRJgm2kSxQltaaEWa
-	 UTv1HkK0SjEMCov838bTSiY6QZdQckOcNHMeaM/EL0leEhYjn4WgcPAVNpVM/Aznp1
-	 RY7aOts+Mraow7ktKu5ZTm41RaS4AyPdrqD0uEv/5bjWvttrzvtT64MEUw+2v6vAFT
-	 MSEE7bmmosPcg==
+	b=TslihvmeIk3QP6B8jAnJctd0iAlyiH9pCDdA5riUmpsI3XctUU+n6PKyV+rAJacSb
+	 hapeq+p3noUjASOhmwPfLJlK1Oe11k5CdwKyqcGSbRA2mpPltxv6i1tridVFB6sXRB
+	 Z+dhDMGxs6Y/MUSbqRGaUrzGS6UvECDJt790c3lfbDk1xK/28YcIJ0WW5sRKhCUNHV
+	 cKocbZz3BG6OVZYwUXVV8GdexcomcsdcBt6CaCZIoq9LWPMuhrkx5kiBmBSbUZLXVx
+	 u9Uxtpfov6aYEosAjiTqOFcsq0MGCTDupKhiHO5pUC2y5Isn1aN39HJcTounlgxjE5
+	 2u7oZBMntzhrg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 780825730F;
+	by lkml.kernel.org (Postfix) with ESMTP id B7E2E5731C;
 	Thu, 24 Dec 2026 03:29:08 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Thu, 24 Dec 2026 03:29:06 +0000
-Subject: [PATCH v2 2/4] media: i2c: dw9807-vcm: Power up in probe without
- runtime PM
+Date: Thu, 24 Dec 2026 03:29:07 +0000
+Subject: [PATCH v2 3/4] media: i2c: dw9807-vcm: Add power supplies
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-dw9808-v2-2-bd526d8a1176@enser.io>
+Message-Id: <20261224-b4-dw9808-v2-3-bd526d8a1176@enser.io>
 References: <20261224-b4-dw9808-v2-0-bd526d8a1176@enser.io>
 In-Reply-To: <20261224-b4-dw9808-v2-0-bd526d8a1176@enser.io>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -95,11 +94,11 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082947; l=7681;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082947; l=4281;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=/CL936r1/p/wtFmfU2vgYRrgratlEFUND/Uy7NiFUCM=;
- b=JuXfI4Ur5AhkPSuZjr9SyGLcAMKgTlIVHHBG6s5qUac2CrdNjWwWtYmfB/C0DGdIxFze1XM22
- 3ovmGDDs6amBm5y7tGpOCyn0ndtNiRK+OB8mXi6sw8XmApAL+1w3URM
+ bh=Qi8HLK8PjDoo3pRWEC76qxKxhxTM+5RWOn/vOeAQbq0=;
+ b=rtUv4hbsjhWUii51sR1lE6ZrBsH6uuRyHSJx9rCnpg/u+PPkND1Px+Fvi+z1ase5tbCf5smw9
+ lyRyb1vbD8BCfGp1Rj3RIZRsA5HAhCi1tfLudigUnSxaSPzWhLu+Lsg
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
@@ -109,246 +108,134 @@ Content-Transfer-Encoding: 7bit
 
 From: Erik Peterson <emcp@enser.io>
 
-The driver powers the lens only through its runtime PM callbacks. Probe
-marks the device active and lets runtime PM suspend it, and remove only
-disables runtime PM. That has three problems:
+On boards where the actuator's supplies are switched, the driver must
+turn them on before it can talk to the part, and today it never does.
+On the Samsung Galaxy Tab S6 and Tab S7+ the supplies are shared with the
+rear camera sensor and stay off while the sensor is powered down, so the
+first write after an open timed out and the runtime resume failed.
 
- - Without CONFIG_PM the callbacks never run, so the lens is never
-   powered up by the driver.
- - Remove disables runtime PM before it unregisters the subdev, and it
-   leaves a device that is still on (an open subdev, or no runtime PM)
-   powered.
- - A focus control written while the device is runtime-suspended goes
-   to the bus anyway.
+Get the "vdd" and "vio" supplies. Without them in the firmware these are
+dummy regulators, and nothing changes for existing users except a 5 ms
+wait at power-up. Resume enables vdd, then vio, and waits before the
+first transfer; on a failed transfer it turns them off again. Suspend
+turns them off in reverse order. A failed power-down write in suspend is
+no longer an error, since the supplies are cut anyway, and an error
+there would leave the device marked active for good.
 
-Do what dw9768 does. Probe powers the device up only if firmware left an
-ACPI device in D0 or there is no runtime PM; otherwise the device starts
-suspended, and probe does no bus traffic. Remove unregisters the subdev
-first and then powers down a device that is still on. A focus control
-written while suspended is only stored, and resume moves the lens to it.
-
-Also use DEFINE_RUNTIME_DEV_PM_OPS() and pm_ptr() instead of the
-__maybe_unused callbacks. System sleep now goes through
-pm_runtime_force_suspend() and pm_runtime_force_resume(), so a suspended
-lens is not written during system suspend.
+On the Galaxy Tab S7+ (SM8250) the lens binds with no bus traffic at
+probe, opening its subdev powers it, and focus_absolute 0 to 768 is
+written and read back before it suspends again.
 
 Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
- drivers/media/i2c/dw9807-vcm.c | 162 ++++++++++++++++++++++++++---------------
- 1 file changed, 104 insertions(+), 58 deletions(-)
+ drivers/media/i2c/dw9807-vcm.c | 46 +++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 41 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/media/i2c/dw9807-vcm.c b/drivers/media/i2c/dw9807-vcm.c
-index d119d7100e2e..840f08d698d2 100644
+index 840f08d698d2..f4448288b210 100644
 --- a/drivers/media/i2c/dw9807-vcm.c
 +++ b/drivers/media/i2c/dw9807-vcm.c
-@@ -116,9 +116,21 @@ static int dw9807_set_ctrl(struct v4l2_ctrl *ctrl)
+@@ -7,6 +7,7 @@
+ #include <linux/iopoll.h>
+ #include <linux/module.h>
+ #include <linux/pm_runtime.h>
++#include <linux/regulator/consumer.h>
+ #include <media/v4l2-ctrls.h>
+ #include <media/v4l2-device.h>
  
- 	if (ctrl->id == V4L2_CID_FOCUS_ABSOLUTE) {
- 		struct i2c_client *client = v4l2_get_subdevdata(&dev_vcm->sd);
-+		int pm, ret;
+@@ -24,6 +25,8 @@
+  */
+ #define DW9807_CTRL_STEPS	16
+ #define DW9807_CTRL_DELAY_US	1000
++/* Supplies on to the first I2C transfer */
++#define DW9807_POWER_SETTLE_US	5000
  
- 		dev_vcm->current_val = ctrl->val;
--		return dw9807_set_dac(client, ctrl->val);
-+
-+		/* Powered down: resume moves the lens to current_val */
-+		pm = pm_runtime_get_if_in_use(&client->dev);
-+		if (!pm)
-+			return 0;
-+
-+		ret = dw9807_set_dac(client, ctrl->val);
-+
-+		if (pm > 0)
-+			pm_runtime_put(&client->dev);
-+
-+		return ret;
+ #define DW9807_CTL_ADDR		0x02
+ /*
+@@ -42,6 +45,8 @@ struct dw9807_device {
+ 	struct v4l2_ctrl_handler ctrls_vcm;
+ 	struct v4l2_subdev sd;
+ 	u16 current_val;
++	struct regulator *vdd;
++	struct regulator *vio;
+ };
+ 
+ static inline struct dw9807_device *sd_to_dw9807_vcm(
+@@ -208,12 +213,16 @@ static int dw9807_vcm_suspend(struct device *dev)
+ 		usleep_range(DW9807_CTRL_DELAY_US, DW9807_CTRL_DELAY_US + 10);
  	}
  
- 	return -EINVAL;
-@@ -175,62 +187,12 @@ static int dw9807_init_controls(struct dw9807_device *dev_vcm)
- 	return 0;
- }
- 
--static int dw9807_probe(struct i2c_client *client)
--{
--	struct dw9807_device *dw9807_dev;
--	int rval;
--
--	dw9807_dev = devm_kzalloc_obj(&client->dev, *dw9807_dev);
--	if (dw9807_dev == NULL)
--		return -ENOMEM;
--
--	v4l2_i2c_subdev_init(&dw9807_dev->sd, client, &dw9807_ops);
--	dw9807_dev->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
--	dw9807_dev->sd.internal_ops = &dw9807_int_ops;
--
--	rval = dw9807_init_controls(dw9807_dev);
--	if (rval)
--		goto err_cleanup;
--
--	rval = media_entity_pads_init(&dw9807_dev->sd.entity, 0, NULL);
--	if (rval < 0)
--		goto err_cleanup;
--
--	dw9807_dev->sd.entity.function = MEDIA_ENT_F_LENS;
--
--	rval = v4l2_async_register_subdev(&dw9807_dev->sd);
--	if (rval < 0)
--		goto err_cleanup;
--
--	pm_runtime_set_active(&client->dev);
--	pm_runtime_enable(&client->dev);
--	pm_runtime_idle(&client->dev);
--
--	return 0;
--
--err_cleanup:
--	v4l2_ctrl_handler_free(&dw9807_dev->ctrls_vcm);
--	media_entity_cleanup(&dw9807_dev->sd.entity);
--
--	return rval;
--}
--
--static void dw9807_remove(struct i2c_client *client)
--{
--	struct v4l2_subdev *sd = i2c_get_clientdata(client);
--	struct dw9807_device *dw9807_dev = sd_to_dw9807_vcm(sd);
--
--	pm_runtime_disable(&client->dev);
--
--	dw9807_subdev_cleanup(dw9807_dev);
--}
--
- /*
-  * This function sets the vcm position, so it consumes least current
-  * The lens position is gradually moved in units of DW9807_CTRL_STEPS,
-  * to make the movements smoothly.
-  */
--static int __maybe_unused dw9807_vcm_suspend(struct device *dev)
-+static int dw9807_vcm_suspend(struct device *dev)
- {
- 	struct i2c_client *client = to_i2c_client(dev);
- 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-@@ -262,7 +224,7 @@ static int __maybe_unused dw9807_vcm_suspend(struct device *dev)
-  * The lens position is gradually moved in units of DW9807_CTRL_STEPS,
-  * to make the movements smoothly.
-  */
--static int  __maybe_unused dw9807_vcm_resume(struct device *dev)
-+static int dw9807_vcm_resume(struct device *dev)
- {
- 	struct i2c_client *client = to_i2c_client(dev);
- 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-@@ -290,6 +252,92 @@ static int  __maybe_unused dw9807_vcm_resume(struct device *dev)
- 	return 0;
- }
- 
-+/*
-+ * Whether probe powers the device up and remove powers it down: an ACPI
-+ * device that firmware left in D0, or a DT system without runtime PM.
-+ * Otherwise the device starts suspended and runtime PM powers it while the
-+ * subdev is open.
-+ */
-+static bool dw9807_full_power(struct device *dev)
-+{
-+	return (is_acpi_node(dev_fwnode(dev)) && acpi_dev_state_d0(dev)) ||
-+	       (is_of_node(dev_fwnode(dev)) && !IS_ENABLED(CONFIG_PM));
-+}
-+
-+static int dw9807_probe(struct i2c_client *client)
-+{
-+	struct dw9807_device *dw9807_dev;
-+	bool full_power;
-+	int rval;
-+
-+	dw9807_dev = devm_kzalloc_obj(&client->dev, *dw9807_dev);
-+	if (!dw9807_dev)
-+		return -ENOMEM;
-+
-+	v4l2_i2c_subdev_init(&dw9807_dev->sd, client, &dw9807_ops);
-+	dw9807_dev->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
-+	dw9807_dev->sd.internal_ops = &dw9807_int_ops;
-+
-+	rval = dw9807_init_controls(dw9807_dev);
-+	if (rval)
-+		goto err_cleanup;
-+
-+	rval = media_entity_pads_init(&dw9807_dev->sd.entity, 0, NULL);
-+	if (rval < 0)
-+		goto err_cleanup;
-+
-+	dw9807_dev->sd.entity.function = MEDIA_ENT_F_LENS;
-+
-+	full_power = dw9807_full_power(&client->dev);
-+	if (full_power) {
-+		rval = dw9807_vcm_resume(&client->dev);
-+		if (rval < 0)
-+			goto err_cleanup;
-+		pm_runtime_set_active(&client->dev);
-+	}
-+
-+	pm_runtime_enable(&client->dev);
-+
-+	rval = v4l2_async_register_subdev(&dw9807_dev->sd);
-+	if (rval < 0)
-+		goto err_power_off;
-+
-+	pm_runtime_idle(&client->dev);
-+
-+	return 0;
-+
-+err_power_off:
-+	pm_runtime_disable(&client->dev);
-+	if (full_power) {
-+		dw9807_vcm_suspend(&client->dev);
-+		pm_runtime_set_suspended(&client->dev);
-+	}
-+err_cleanup:
-+	v4l2_ctrl_handler_free(&dw9807_dev->ctrls_vcm);
-+	media_entity_cleanup(&dw9807_dev->sd.entity);
-+
-+	return rval;
-+}
-+
-+static void dw9807_remove(struct i2c_client *client)
-+{
-+	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-+	struct dw9807_device *dw9807_dev = sd_to_dw9807_vcm(sd);
-+
-+	dw9807_subdev_cleanup(dw9807_dev);
-+
+-	/* Power down */
 +	/*
-+	 * Power down a device left on: by an open subdev under runtime PM, or
-+	 * by probe without it.
++	 * Power down. A failure is not fatal: the supplies are cut below, and
++	 * an error here would leave the device marked active for good.
 +	 */
-+	pm_runtime_disable(&client->dev);
-+	if (IS_ENABLED(CONFIG_PM) ? !pm_runtime_status_suspended(&client->dev) :
-+				    dw9807_full_power(&client->dev)) {
-+		dw9807_vcm_suspend(&client->dev);
-+		pm_runtime_set_suspended(&client->dev);
-+	}
-+}
+ 	ret = i2c_master_send(client, tx_data, sizeof(tx_data));
+-	if (ret < 0) {
++	if (ret < 0)
+ 		dev_err(&client->dev, "I2C write CTL fail ret = %d\n", ret);
+-		return ret;
+-	}
 +
- static const struct of_device_id dw9807_of_table[] = {
- 	{ .compatible = "dongwoon,dw9807-vcm" },
- 	/* Compatibility for older firmware, NEVER USE THIS IN FIRMWARE! */
-@@ -298,15 +346,13 @@ static const struct of_device_id dw9807_of_table[] = {
- };
- MODULE_DEVICE_TABLE(of, dw9807_of_table);
++	regulator_disable(dw9807_dev->vio);
++	regulator_disable(dw9807_dev->vdd);
  
--static const struct dev_pm_ops dw9807_pm_ops = {
--	SET_SYSTEM_SLEEP_PM_OPS(dw9807_vcm_suspend, dw9807_vcm_resume)
--	SET_RUNTIME_PM_OPS(dw9807_vcm_suspend, dw9807_vcm_resume, NULL)
--};
-+static DEFINE_RUNTIME_DEV_PM_OPS(dw9807_pm_ops, dw9807_vcm_suspend,
-+				 dw9807_vcm_resume, NULL);
+ 	return 0;
+ }
+@@ -232,11 +241,21 @@ static int dw9807_vcm_resume(struct device *dev)
+ 	const char tx_data[2] = { DW9807_CTL_ADDR, 0x00 };
+ 	int ret, val;
  
- static struct i2c_driver dw9807_i2c_driver = {
- 	.driver = {
- 		.name = "dw9807",
--		.pm = &dw9807_pm_ops,
-+		.pm = pm_ptr(&dw9807_pm_ops),
- 		.of_match_table = dw9807_of_table,
- 	},
- 	.probe = dw9807_probe,
++	ret = regulator_enable(dw9807_dev->vdd);
++	if (ret)
++		return ret;
++
++	ret = regulator_enable(dw9807_dev->vio);
++	if (ret)
++		goto err_vdd_off;
++
++	usleep_range(DW9807_POWER_SETTLE_US, DW9807_POWER_SETTLE_US + 1000);
++
+ 	/* Power on */
+ 	ret = i2c_master_send(client, tx_data, sizeof(tx_data));
+ 	if (ret < 0) {
+ 		dev_err(&client->dev, "I2C write CTL fail ret = %d\n", ret);
+-		return ret;
++		goto err_vio_off;
+ 	}
+ 
+ 	for (val = dw9807_dev->current_val % DW9807_CTRL_STEPS;
+@@ -250,6 +269,13 @@ static int dw9807_vcm_resume(struct device *dev)
+ 	}
+ 
+ 	return 0;
++
++err_vio_off:
++	regulator_disable(dw9807_dev->vio);
++err_vdd_off:
++	regulator_disable(dw9807_dev->vdd);
++
++	return ret;
+ }
+ 
+ /*
+@@ -274,6 +300,16 @@ static int dw9807_probe(struct i2c_client *client)
+ 	if (!dw9807_dev)
+ 		return -ENOMEM;
+ 
++	dw9807_dev->vdd = devm_regulator_get(&client->dev, "vdd");
++	if (IS_ERR(dw9807_dev->vdd))
++		return dev_err_probe(&client->dev, PTR_ERR(dw9807_dev->vdd),
++				     "failed to get vdd regulator\n");
++
++	dw9807_dev->vio = devm_regulator_get(&client->dev, "vio");
++	if (IS_ERR(dw9807_dev->vio))
++		return dev_err_probe(&client->dev, PTR_ERR(dw9807_dev->vio),
++				     "failed to get vio regulator\n");
++
+ 	v4l2_i2c_subdev_init(&dw9807_dev->sd, client, &dw9807_ops);
+ 	dw9807_dev->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
+ 	dw9807_dev->sd.internal_ops = &dw9807_int_ops;
 
 -- 
 2.56.1
