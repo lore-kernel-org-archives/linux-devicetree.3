@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798117618;
-	b=eubFv2vR0H3a9rXqqJgGNn5YYQl3wKqFIH2kjf5uwSbWXMnzzjK0EZNJFTmMO3DvqQlM
-	 iLJ6TqPfOL8SwrClblPuULkzXmwcDZ66yRO1T05f0eJzDBs5wq+Yre/r+5nYXhPVz7kar
-	 OUcp/eSEglHjjHNbJRyFV1YqAD/6EBorxhVjsrjLBoPC/ujw0TvrEyZkuyhovceGtg3WQ
-	 oITH2BOhavXGh++LFVOXnY+ekk0ihGbObO0GqguMvK7ckmZ816IC9URkr+hoHFGVezjxi
-	 /4zL6q5k3V+Y9EadatypZivDuBW7azdYnqSEdEyNIuZVQCRPPo0SQBK/oNg9L/AkLcQ==
+	t=1798117622;
+	b=LNgnmohFcCHzZpPsw4BYTv5KxfXivzSKVijj0qwCKpyMhkn3vKgQaeMVfl+5zP1T4Gt0
+	 Mv/xym4rmdAS4mql39xQfISifcyDx03ylq831lsaB8q+KsRqQbvfOa069Ia3dPbK8CqLk
+	 pfDCXogPwsd6MyCmAdAJ8ZI8sWbStElWp9eewZAfUGsDJ97iJUK1xLD8Lktr+ElOfqe7X
+	 dN6FziNIYhnVLN1kb/GHl35V6zMFJt70wbRuWQP2GgIeRdaPO7oQShRwa2iwK/L4qPt/f
+	 Mt6cb3h0Rch95biczaw72HOCu9HALivchN0BXkeDEwl4NuuvrYUEXSojzDKNcNtAXQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798117622;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=9DA/IWCO/qlshMsJuv55GQGkuOukPTXTzJcA+6uyTgY=;
-	b=n44JMXXTbfUv7xSjmgc/QVDOmVb5yBXxMW4o+xk6p0GTclSJrkd9cm6wLTwdFeYwBiTX
-	 ctWFlxFJUqPjw/e8TUdFXgOy1mhc40lMlWSUESm+dqUKT+U0b/ditQmRjWvbDPeuStHbD
-	 Q8Dkvtexx59/YGv059BYFOv8AmGRVg/cB1/LiXV7DuJL48kRF+vJPyHCBhte+s6itYwST
-	 XGl2Sf3cvXVg8hn0uJ1Uc49RCgv3ACO+S57Z3P9AjQS6Jg2YgE11ebZRc3RMySBnsZITL
-	 GJYLLFLihIxIv/25du1RU9vn1wa545umA924D+i72g1Zh8ZzuaJGRlHNWEPQbb7Kl3g==
+	bh=Shrsb6ttcAlgZtZK0VBAnvj/jFVDKrn8g8fAYSfeHr4=;
+	b=FBAroiHpyoAohEt7ly3RWfkfKn/GRM5pie4ULJcuCMa2syjj7hiGX6OvvhlM2Am3/kh5
+	 UthbmwWzHXkEZHZcDtyjXF06wDAqe5Fx3xxHwj3tL99aefyW6xInGa8H7Sj6S2CcGMTvw
+	 HBwi8BLBaLriZ9FuntvBaljJ+WIynAHBDspViwV7vxoxPoRnH8ZERYUtGTug3CKVgC/K+
+	 Gu0sF86fnQ0LlsDlPmQd1Z8XCYOt+fT+TAChUpst96Sn6dMZP2JpB3wmbFuMuF8hrQBPD
+	 5TyUQM2NLvL+6IDxJgCrbh9sQSTGyYUezUC0mrG/IvjVD23Vq/tI91ZGdHEYumAk/lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=flipper.net;
 	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=2hBRHcKY;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=OPOMNw5L;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E31606A31A
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 13:06:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02E31606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04836606A31F
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 13:07:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04836606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=2hBRHcKY
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f137ad46d4so1093825f8f.2
-        for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 05:06:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=OPOMNw5L
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso24972385e9.0
+        for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 05:07:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1798117616; x=1798722416; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9DA/IWCO/qlshMsJuv55GQGkuOukPTXTzJcA+6uyTgY=;
-        b=2hBRHcKYmBJHq2K9IIVXPnHSxYOX+rfroLMyE/B20Na4aTg3jaGQhj1okPuHTm1Ydm
-         IKAItv0D+NXyzkikQgFX2kJOOG3mfSIxW4pqObAHWNzJ9F545IDRU9C6SfhdFEfCR+Mt
-         N34BppUnfBYeOvttpDAypQ7wguH+VAzIsvh2ryRnrWmGVe0GsynRdpgPdEguloCMY2sI
-         gJ3f4iNMhadcYsra/hQF2EAcDVNMxNegdXsm0DWVvt3L5NExsod4+VMI5ZJUSsnJClqO
-         FUFEhrfbfOoSEdnC0XsuyicmOsInCxBTxm1+23bysEr8k0e9ztxL0E6/K1tLNi+g69XV
-         xBIA==
+        d=flipper.net; s=google; t=1798117620; x=1798722420; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Shrsb6ttcAlgZtZK0VBAnvj/jFVDKrn8g8fAYSfeHr4=;
+        b=OPOMNw5LwK/lGtjXg3felPiiLRsr8owYv8R0E7T72bLnsqJRc4unnSGswyA1KEwkG6
+         MElGPXKxpAVEd8wL8fO+Z1afu8qKpmb79qB/po38G01e/lrCWORQQCc0xSqcS1/RxJFW
+         Dzh8oXn+iTsSSQNumQN0ekiMTo4WFhCqdnBmmHEpH7DDUqILf21s8LZL1gLXhImlaTus
+         MpIruZY2Q/aboeN7wYegn88rGZnm64IZIJa1NqmHA3BiHw3kD9iNgHljvnR/vK5kHURP
+         rTInpMfn0n/+hOWnmuk1GeOIkGbcl5wcvL54NlVVcyfffAPYoRPgmRr2G3SbFWXhv+rG
+         3tuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798117616; x=1798722416;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9DA/IWCO/qlshMsJuv55GQGkuOukPTXTzJcA+6uyTgY=;
-        b=K7meus3q6rPvaIqomZi/RCZuoRy0FVfhNgxPPrOUmC4gOyrxV4hcpknR4M/xpcyXcl
-         +HnmRr1Al3CgDi3ednqDRW3butIt3J1BgmoKUdeXzLKFQ4AjglLd276CUoRyP0pYA30B
-         2Yepoj+X/v1nbJtac1H9zlknTDzHjDpR70/EGQzjFP9FwXDWDvtuuABEkDVOTxhWZNHb
-         m7bdc8CIPTQCxsGnx9Ov7Xc3STGKEt1l3Q8td1raJH/JqI3tkB+uGD1fLo95JImAM9Xt
-         EzqVTELDmBOdDuhapDisw/1MoPsgUZO7A1gPvvWkud1tx4pbH3NJ2LvfLm/XJGPafv85
-         jdAA==
-X-Forwarded-Encrypted: i=1; AL+hErHZwRc+flWUzEk+Z4nSOn/7PlMaXM+MzMb7d9xhECAletnnEj+i15qNUc1+dTDsQpn8Y0OxKlx4/Ps4@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuL8gjZ8CswiyqrlsQJ8ZnLfWks9auee1W7xlJ5pl+O4P1wPIQ
-	XI8OwHYs8xvRIDKUtITlUTQAUYt0UOiVhNZAB8qNcgQgmF/SnAdh5NwuM6Vub22SA9U=
-X-Gm-Gg: AZFdTZeEzIKqJjdDVjR5pwgUUWhclx010sMBYxlCojurcjVRTrIeDYP1US3ytqGFFpJ
-	dSdJMCI+Xvd4zCdOMHLs5YS1Jg+EDm3U9TswnYC2XFeGOOEwxNxsgNb0dXjE1ShN9876Kox6zhQ
-	JxDeCjyht0lzfRz6lCa26xuYwh9Ymbeb/2VLHbHk3jMv1rv5A+ev8yPz0ci93JY7qoqsELjO5XY
-	5WCubTh6KUbGGTXdpz0v9IWCCsQ70Rx2HxLbPrYClwA94V5XRveIWsDt594GmvxxMobI0jzg1S2
-	MBHOL3aPGEQSsgH53QIBSJBDrW7pioqHKaHLlllsfDXQ55MGas/R0lueFNsoX0bOTuipCW9TfEY
-	7LqhIeZ3DNUhI6K+ilOHmGNztAhTmp8mmkPOZfWsJFjFNwmOgLgl0lpUsyQeoHZUBqCKFQNOb25
-	YmBw7t1WKQ/LI360JBZtJINzrOLDu5u81gV3V/PEfA+3j5DGmLaSd82v1CLlsZsfxfaqca70G26
-	I4wcPVwS1LA0zfJjWclXn05Uyf7sQfYvsVGmLQJrAJNcbc7NNxSye244PO9YEH1RTBcAfmoQrv/
-	s2nTBkJ57AK6G4HU9kSP3U+OUExaON1yJqBlUEtDoa3OF/iPoD52EtYuxERzrLDBRHE=
-X-Received: by 2002:a05:6000:4283:b0:4f1:5210:8d0a with SMTP id ffacd0b85a97d-4f152108ea2mr2161513f8f.2.1798117616304;
-        Thu, 24 Dec 2026 05:06:56 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798117620; x=1798722420;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Shrsb6ttcAlgZtZK0VBAnvj/jFVDKrn8g8fAYSfeHr4=;
+        b=M+FXK+t4BpEuvbsGwqAdEkfrbFHanAauzPV1Ih2umdDkMPzwrgH7Ya7nzSFt14Qrbt
+         H/YuopS2cAcD2/MbTlazNhfIdodSPDlUtce73JrxxtN4SPe7FMyrh26Zxj5LQbTejC3g
+         VIZxWq3YMKlLK9eeo/6P6Y3I5qX0w+0qws9HhpXldjcUaSN+tKvQgXjSKcRj27a/evoy
+         M0UVHwv/n9xDc7Xc881SgA4rz/LG4fYgQjheTJBU5AM09+S3lB5bSljZQCWe7OcujKPl
+         PuITrUZ3pmSEoP47FUH4nbJeD6NcTFzWeGeTB3jByCUieKzOJZRS+k5l5fSfI+JKHpKD
+         294w==
+X-Forwarded-Encrypted: i=1; AL+hErF4j8umOKyyWQ6MOpFsx/etldk2ZBV4YBeV3Wz6D2iU8MeV6O0H6acb4nLxMWyRWhKzkax64WOIuT+f@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPG7xcRLNwx37eVJchgsQbsMhNT5YLyi7oq6dqhrKiwoIrRDLj
+	NVzB1XVXX3veEhd7p46gBswvNoPhDH/RI/UJRxS30octylD6T5ybY/Evf/YbDqAvrZY=
+X-Gm-Gg: AZFdTZcCfvaphtvQbAzFvFcHPZKkqS7Wb2mItaCJbIJ3tojMq1sbLguYOhD+E86Lvlt
+	Detzi7MWb6PQAZEI5sFak3FD0IfSO/1cDkFjnEPWkaG2RTjk7M4bkVhs+uJioiVmdzo+xdjwmhn
+	qjXgoS9IBTn/IozHV0xCL+WZektdRCabC5dlgfi6GOKTxcU9N1NWFlQlRGCrxxW6Z1sPnVPsL1T
+	9Rgw30lmVxpuhXHbTILdzt5nyeVHKWO5Xpy7kNnGGFGsw1VGTwVt8yte95PJAEfiP46rvKj8iUn
+	SPYew2aAlbwhHFSYQOgwvgvVgrqEIbDIFh3PkRMcSihH6LW18XksyDQ6zChCNRtZ83Xt2cmh3xw
+	s2eUaptDQaThZAV6nFSaNsNisM4JPuzl5F3oiqEgLWGuMs1fH4GDfa5BSHe+Aah1CRXcnOLuGDp
+	wYsEOH7k8fecYuyRTdddRdcS4+7rPRH3CD3uM2ao804w0VFoHHzU3hvSpwNH+h4sjwzbwcetPTs
+	XQ9PIGbb7Bryk1kZnxpyHQqMI+Lb4kpYYP7m4uJUvGfzopDT6m3UDaVulNxPS+4u2C8Hw0BLCge
+	abl23veWdJIxnSLgU3D81K4tRL9gytoG+ErS5Zw5Q7noelgZNPUakKM30Mk52LNYomo=
+X-Received: by 2002:a05:600c:a114:b0:4bd:97b4:bf3c with SMTP id 5b1f17b1804b1-4bdcce21d0dmr157789905e9.1.1798117620423;
+        Thu, 24 Dec 2026 05:07:00 -0800 (PST)
 Received: from alchark-surface.localdomain ([5.194.92.14])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0a61d2a20sm15678455f8f.7.2026.12.24.05.06.52
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0a61d2a20sm15678455f8f.7.2026.12.24.05.06.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:06:56 -0800 (PST)
+        Thu, 24 Dec 2026 05:07:00 -0800 (PST)
 From: Alexey Charkov <alchark@flipper.net>
-Subject: [PATCH 0/6] phy: rockchip: samsung-hdptx: Describe and manage the
- PHY supplies
-Date: Thu, 24 Dec 2026 17:06:45 +0400
-Message-Id: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
+Date: Thu, 24 Dec 2026 17:06:46 +0400
+Subject: [PATCH 1/6] dt-bindings: phy: rockchip,rk3588-hdptx-phy: Add
+ supplies
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,10 +95,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTNJO9gavQphAWWUUcCmY40J4
- e5WXb7F/xsoJ2GFc7VB4peoPNYCW1cQpn69MspYDGTIW6IDpnvjjh6ncRHUHONcamzMifzALvT
- WQElj4ou8f9u2+1vzcOPw/L5g3z9rRNTCeAAAAA==
-X-Change-ID: 20261224-rk3576-hdmi-supplies-30926be5ca10
+Message-Id: <20261224-rk3576-hdmi-supplies-v1-1-de2670cf7eb9@flipper.net>
+References: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
+In-Reply-To: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
 To: Vinod Koul <vkoul@kernel.org>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
  Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -115,70 +114,59 @@ Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
  dri-devel@lists.freedesktop.org, Alexey Charkov <alchark@flipper.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2915; i=alchark@flipper.net;
- h=from:subject:message-id; bh=G8iBAw8wb4LFGWgBymDzVhW5ZOAcn+oYV64XduN+hww=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTrSryWTC/4YW6UGLo7+oyJ7f2oLVl2ay79FpOcFdL+7
- Kv5HcuGjoksDGJcDJZiiixzvy2xnWrEN2uXh8dXmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
- 0EjHWMeIgYtTAKY6l5GR4dlTHQmFyRsbH0/6a//Mc55v4A+mNRvuegm98n3z0y8yQI+Rocvtxbz
- Tix2/xSxcd8vypV7Twpe1G6P1uL13TtydNaf4CgsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1827; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=PRtOLUds8f+0KMTfQkSnEGkmgdszyI1pUUxCTRzZ1HI=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTrSrxm5/a/8OHDcf0Upe7jTNkd52qiX3DwCwbt3s4ks
+ PGt8PPejoksDGJcDJZiiixzvy2xnWrEN2uXh8dXmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ 0EjHWMeIgYtTAKY68yXDX/EtSS/Zv+6NEKj4oB6jKlfZEJostajtwYaMHoZXJk/UzRn+cGxTEjT
+ gic/m8DezXvPrfYdVWKyGG4/qd9WlXqJtZ4w4AQ==
 X-Developer-Key: i=alchark@flipper.net; a=openpgp;
  fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-The HDMI/eDP TX PHY on RK3588 and RK3576 is powered from a 0.75V and a
-1.8V rail, which neither the binding nor the driver know about. The rails
-have only stayed on because most boards mark them as always-on, or, on the
-remaining ones, because the RK806 regulator driver always reports its LDOs
-as disabled, so they escape the cleanup of unused regulators.
+The HDMI/eDP TX PHY on RK3588 and RK3576 has two supply domains: a 0.75V
+one feeding its digital and analog parts, and a 1.8V one feeding its
+common and I/O parts. Boards typically power them from switchable PMIC
+regulators, so they can be controlled at runtime.
 
-Three boards depend on the latter: RK3576 EVB1, RK3576 EVB2 and Khadas
-Edge 2L. Their 0.75V rail is not marked as always-on and has no consumer.
-Once the regulator driver reads the LDO state correctly, the cleanup
-switches the rail off under an active HDMI link. On RK3576 EVB1 the
-display then loses its signal for good, and the system locks up once the
-display gets switched off.
-
-Describe the supplies, make the PHY driver request them, keep them enabled
-for as long as the HDMI controller is bound, as its registers and DDC
-depend on them too, and add them to the three affected boards.
-
-All other RK3576 and RK3588 boards with an RK806 PMIC mark these rails as
-always-on, so they are not affected.
-
-The patches do not depend on each other at build time, and nothing changes
-for boards without the new properties. The RK806 regulator fix will be
-sent separately once these changes have landed.
-
-Tested on RK3576 EVB1 on top of next-20261221 with the regulator fix
-applied: the 0.75V rail stays on through the cleanup of unused regulators
-and while the display is off, the EDID remains readable with the PHY
-suspended, and the picture returns after hotplug and after switching the
-display off and on. Unbinding and rebinding the display and PHY drivers
-works too. With the supplies removed from the device tree, the same kernel
-fails as described above. The RK3576 EVB2 and Khadas Edge 2L changes are
-only build-tested.
+Describe both supplies.
 
 Signed-off-by: Alexey Charkov <alchark@flipper.net>
 ---
-Alexey Charkov (6):
-      dt-bindings: phy: rockchip,rk3588-hdptx-phy: Add supplies
-      phy: rockchip: samsung-hdptx: Manage the PHY supplies
-      drm/rockchip: dw_hdmi_qp: Keep the PHY initialized while bound
-      arm64: dts: rockchip: Add HDMI PHY supplies to RK3576 EVB1
-      arm64: dts: rockchip: Add HDMI PHY supplies to RK3576 EVB2
-      arm64: dts: rockchip: Add HDMI PHY supplies to Khadas Edge 2L
+ .../devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml  | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
- .../bindings/phy/rockchip,rk3588-hdptx-phy.yaml    | 13 ++++++
- arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts   |  2 +
- arch/arm64/boot/dts/rockchip/rk3576-evb2-v10.dts   |  2 +
- .../boot/dts/rockchip/rk3576-khadas-edge-2l.dts    |  2 +
- drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c     | 21 ++++++++++
- drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c  | 47 +++++++++++++++++++++-
- 6 files changed, 86 insertions(+), 1 deletion(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261224-rk3576-hdmi-supplies-30926be5ca10
+diff --git a/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml b/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml
+index 7a307f45cdec..70233e923d1d 100644
+--- a/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml
+@@ -46,6 +46,17 @@ properties:
+     minItems: 4
+     maxItems: 7
+ 
++  avdd-0v75-supply:
++    description:
++      Supply for the 0.75V digital and analog power pins of the PHY, i.e.
++      VDD_0V75 and AVDD_0V75 on RK3588, AVDDD0V75 and AVDDC0V75 on RK3576.
++
++  vddio-1v8-supply:
++    description:
++      Supply for the 1.8V common and I/O power pins of the PHY, i.e.
++      VDD_CMN_1V8 and VDD_IO_1V8 on RK3588, AVDDCMN1V8 and AVDDIO1V8 on
++      RK3576.
++
+   rockchip,grf:
+     $ref: /schemas/types.yaml#/definitions/phandle
+     description: Some PHY related data is accessed through GRF regs.
+@@ -115,6 +126,8 @@ examples:
+                  <&cru SRST_HDPTX0_LANE>, <&cru SRST_HDPTX0_ROPLL>,
+                  <&cru SRST_HDPTX0_LCPLL>;
+         reset-names = "phy", "apb", "init", "cmn", "lane", "ropll", "lcpll";
++        avdd-0v75-supply = <&avdd_0v75_s0>;
++        vddio-1v8-supply = <&avcc_1v8_s0>;
+         rockchip,grf = <&hdptxphy_grf>;
+       };
+     };
 
-Best regards,
---  
-Alexey Charkov <alchark@flipper.net>
+-- 
+2.56.1
 
