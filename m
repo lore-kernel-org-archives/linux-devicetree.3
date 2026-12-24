@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798092589;
-	b=a7ialwt7221+t2nI3HwVetYWRbEUdhrg+33eU+XWIdyaks/Nf/3W6h0DN/rvk/GGr8mB
-	 XWf82Ob+F4K81j7oFeqcvgL8rBc5NZMB91dJviGqCWaGJShNj4UpnebM0zakHrAycqH1v
-	 OM5VpJyRb40bZdYb4DEchpB7KxEe4nEF5XVcYUY4KAgy/x0bmoe4mQfcEE+pLKaLoeFe5
-	 gMUSKAfMLiMN90eIcz4PS9YjJTMvWVTe1vMTWJnQiQ79CH83dJwPNbIlmPzG5vAOsM1bg
-	 /QiSltlvePgsAxS37PuXq8SqsXmLL4HPCEsR3+qbkTioJfwlGIIdGUJHWbMN/yCVb9Q==
+	t=1798092605;
+	b=p6BWMlGVD1+GhStL5h08ELt/4At6QtC0Do54oSvt+vAw3+DgCYodhfROqxvsxywCvkts
+	 R+fpfjPmaSIssRegqtJESzIq7vTt+S9nbT+F7t1egM5IuGVOpywXDvFbWfPLuHuYECzWp
+	 mLDDsamhBtpBjvy+7/hyPh0PIamC0BshS3mh2tPVBSadHXIxrI6omiizJSdfla12x8Bda
+	 WELuWQjKaaS8IZfrmc3DK6HfwGgifoRNmoSNVkd1PnZzY/ratf/q+HQWW0Ewmsmnnok1E
+	 7S5/h99p7dMqAFxRCfhMYYE5gqqc313sd95NWrxuEgc24aJDbJtiuqOd39/mzSqiDbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798092605;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jiaW09a8QdK3YZG6TjAVC88znkbyq0qDUYaVL5VhOa0=;
-	b=tp2FOSx3svW2uS6mRBZr2ZDMIlwr6QVYRS1V2b2wfWCplNrtEwVlXyQWIdrNp5N2XJ+h
-	 ySl91A03VbeKjmwy0MXIGHL/4o3IlBb3Oc9Hc9WkMqURJzxbawHIvUTFqIpkfVXGDLuzT
-	 wojyrrQMkCvqSKpKwkLKCMhc131mEYIG3FDkS8zfbT6d1yEJ8dZkC+C5gEsXSCKPydZTv
-	 m+wTMkzAMh3jahhJtE/nZwJ4WTH6nUYwRWT0l+76B9Cn+fDgAPMt4UXZEaurhd9HGdVPp
-	 XzRi66eGM1rnDbOFHsiI96G0v4fNSLxhj6zR7pnuWDckRp0q4ITx4aXR/X9/JyCV2Wg==
+	bh=9Fy1Q80J5eXZ24+PO8B0B/ZB7gF4Rkmr9DsM4KyTR78=;
+	b=J2FlVF5XiAMNjpvBGUOFbvgxmu98bhzCnv6hTQOYe6dnbKi1gr1xr2PARCTBay1jBLmD
+	 +AlqqoIrXA0oCgjh2aim6ILYYlI2seIebJDqFDmtXySo2wSgwgOsK6IOiB9XjN48tmu1w
+	 qqxJiC5gMNdAqGmcIu9XWMTzbnPe22aB3zqX7OswAblVnpGbtKGX0NNhGVUcl8VUFudau
+	 mMY5xJjsQvtuS/jwS3RyoBuZKySuMGoid4t6lAO7ZCIw5Af0nJvgN2bXZvyFl/znwz9T2
+	 aD/t+ewtZxdQEXmZCm1MMWk855o0S1aTPMsZUKFjTaNEMXCw5cuUNwlXHk4rx6W4xaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVqxeAwg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jddfJvjS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D05606A31A;
-	Thu, 24 Dec 2026 06:09:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E662606A31A;
+	Thu, 24 Dec 2026 06:10:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVqxeAwg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D35561F000D9;
-	Thu, 24 Dec 2026 06:09:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jddfJvjS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7FA91F000D9;
+	Thu, 24 Dec 2026 06:10:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798092589;
-	bh=jiaW09a8QdK3YZG6TjAVC88znkbyq0qDUYaVL5VhOa0=;
+	s=k20260515; t=1798092605;
+	bh=9Fy1Q80J5eXZ24+PO8B0B/ZB7gF4Rkmr9DsM4KyTR78=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dVqxeAwgbsbL66Sb/EzN5GoNnc8fTW2rbf7v1f9j1i0fN48WXQQfHUl3x0m4ffII8
-	 lgQJH4df1Sc6RtbJvJ7hSq/9cAX5NC1gZjwZUc7KIlB8bAfI0JJU3DqtC47K+g+ynL
-	 kgbybAYqg9ZNRGr7pA4gUqUWICcbTnriQ+gNJudoe5UNdqoqTZnrPL9vdEHm0c4Mc/
-	 1AIa/2zbUf3AxkgnPGGh0j6B1l41krV1Wf5G+xpOM6xXqnD75n3htzolEIbhZYSGm/
-	 YWrvxEuH9CIpgbiq13k5lgo0pI5Qz7ocW4xsia/zrSlCqZgU5qy+g7L2dno6LKcBhR
-	 fmz063C6wK/Gg==
-Message-ID: <sashiko-outbox-286915@kernel.org>
+	b=jddfJvjSmOK/Gcnmr32jtllsKE+hbOoqnxd2i+/2i191VI/v7NQSaEn05e7LB48Db
+	 xyJlDF0cRyXQ0dx8YmqZFyz0JqI0VpBy8L1i41V9vnqv38BviovV5ajpCzT+utbIUm
+	 cv3iUS48DpJ/4GeJjCGOFRucKkAMPi0pLVgZM9Hw42+AWGWB02bYhntssIOZTzP6q8
+	 yU2SHa2fep/QCtV003jnwGViX78DuWUPAERX7tmFJDWMMQjVKZQnixkAd3cYDbnsfu
+	 ttcOOnDKN5UMVGXgleiRyNsnjJydCzTJkapb4E4+NfMHw/r6U3uF6qLSt4UpLoYTCF
+	 Ify8PJOXlnM+Q==
+Message-ID: <sashiko-outbox-286916@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 05/25] drm/msm/dcp: Add HFI device definitions
+Subject: Re: [PATCH 2/2] Bluetooth: qca: add QCA6595 support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
-Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224-jshekhar-dcp-v4-v4-5-cc623f1deaa0@oss.qualcomm.com>
-References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
- <20261224-jshekhar-dcp-v4-v4-5-cc623f1deaa0@oss.qualcomm.com>
+To: "Junlin Zhang" <junlin.zhang@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261224-qca6595-bt-support-v1-2-a03ed9e00cf6@oss.qualcomm.com>
+References: <20261224-qca6595-bt-support-v1-0-a03ed9e00cf6@oss.qualcomm.com>
+ <20261224-qca6595-bt-support-v1-2-a03ed9e00cf6@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,67 +60,142 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 06:09:48 +0000
+Date: Thu, 24 Dec 2026 06:10:04 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/msm/dcp: Use fixed-width u32 instead of C enums in HFI wire
-  structs
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] Bluetooth: qca: qca_uart_setup() omits QCA_QCA6595 from SoC
+  log disable
+- [Medium] Bluetooth: hci_qca: qca_set_speed() omits QCA_QCA6595
+  baudrate event wait
+- [Low] dt-bindings: bluetooth: qca6595 example swaps firmware-name and
+  repeats qca/
+- [Low] Bluetooth: qca: qca_uart_setup() reads board ID unconditionally
+  for QCA6595
 --
 
-commit e9c9c061b4bbbcbab851c965188add6f94c98ea6
-Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+commit 9c8cfdcf08a67ad18bc234086d03250b6eaaf248
+Author: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
 
-drm/msm/dcp: Add HFI device definitions
+Bluetooth: qca: add QCA6595 support
 
-This commit adds the HFI device-level command IDs, property IDs, and
-payload structures used to query DCP firmware capabilities and manage
-display resources.
+This commit adds UART Bluetooth driver support for the Qualcomm QCA6595
+controller, including firmware and NVM file naming, speed and power
+handling, and Device Tree matching.
 
-> diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_device.h b/drivers/gpu/=
-drm/msm/dcp/hfi/hfi_defs_device.h
-> new file mode 100644
-> index 0000000000000..c6c8fb556c3ea
-> --- /dev/null
-> +++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_device.h
+> diff --git a/drivers/bluetooth/btqca.c b/drivers/bluetooth/btqca.c
+> index 2b186de8f64da..428c21f899e08 100644
+> --- a/drivers/bluetooth/btqca.c
+> +++ b/drivers/bluetooth/btqca.c
 
 [ ... ]
 
-> +/* Virtualized display-resource configuration. */
-> +struct hfi_device_resource_config {
-> +	u32 disp_mask;
-> +	enum hfi_device_res_state vm_state;
-> +	u32 resource_type;
-> +	u32 reserved[2];
-> +};
-> +
-> +/* Subsystem-restart event. */
-> +enum hfi_device_ssr_event {
-> +	HFI_DEVICE_SSR_EVENT_START  =3D 0,
-> +	HFI_DEVICE_SSR_EVENT_END  =3D 1,
-> +};
-> +
-> +/* Subsystem-restart information. */
-> +struct hfi_device_ssr_info {
-> +	enum hfi_subsystem_type subsystem_type;
-> +	enum hfi_device_ssr_event ssr_event;
-> +	u32 reserved1;
-> +	u32 reserved2;
-> +};
+> @@ -860,7 +864,8 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baud=
+rate,
+>  	/* Give the controller some time to get ready to receive the NVM */
+>  	msleep(10);
+> =20
+> -	if (soc_type =3D=3D QCA_QCA2066 || soc_type =3D=3D QCA_WCN7850)
+> +	if (soc_type =3D=3D QCA_QCA2066 || soc_type =3D=3D QCA_QCA6595 ||
+> +	    soc_type =3D=3D QCA_WCN7850)
+>  		qca_read_fw_board_id(hdev, &boardid);
+> =20
+>  	/* Download NVM configuration */
 
 [Severity: Low]
-Should vm_state in struct hfi_device_resource_config, and subsystem_type
-and ssr_event in struct hfi_device_ssr_info, use fixed-width u32 instead
-of bare C enum types?
+Should qca_read_fw_board_id() be called inside the QCA_QCA6595 case of
+the else branch instead of unconditionally here?
 
-The width and signedness of a C enum are implementation-defined.  Under
--fshort-enums, these small enums shrink to 1 byte, changing padding and
-shifting subsequent fields in the firmware wire layout.
+When firmware_name is provided via Device Tree with an extension, this
+board ID lookup is discarded, and when firmware_name has no extension,
+the else path calls qca_read_fw_board_id() a second time.  Moving the
+call into case QCA_QCA6595 (like case QCA_WCN6855) runs it once and only
+when needed.
 
-Other HFI wire structs, including the adjacent resource_type field and
-struct hfi_plane_buff.format in hfi_defs_common.h, use u32 for
-enum-backed fields.
+[ ... ]
+
+> @@ -985,6 +996,7 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baud=
+rate,
+>  	case QCA_WCN3991:
+>  	case QCA_WCN6750:
+>  	case QCA_QCA2066:
+> +	case QCA_QCA6595:
+>  	case QCA_WCN6855:
+>  	case QCA_WCN7850:
+>  		/* get fw build info */
+
+[Severity: Medium]
+Should QCA_QCA6595 also be added to the qca_disable_soc_logging() switch
+earlier in qca_uart_setup()?
+
+Every other SoC in the >=3D QCA_WCN3991 group disables SoC diagnostic
+logging after NVM download.  If QCA6595 firmware enables logging by
+default as those controllers do, omitting it leaves the chip streaming
+unsolicited ACL debug packets on QCA_DEBUG_HANDLE while Bluetooth is up,
+triggering recurring UART wakeups and hci_recv_diag() overhead.
+
+> diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+> index 7b4a5ac4f4734..cb877da9be261 100644
+> --- a/drivers/bluetooth/hci_qca.c
+> +++ b/drivers/bluetooth/hci_qca.c
+
+[ ... ]
+
+> @@ -1521,6 +1523,7 @@ static int qca_set_speed(struct hci_uart *hu, enum =
+qca_speed_type speed_type)
+>  		case QCA_WCN3998:
+>  		case QCA_WCN6750:
+>  		case QCA_QCA2066:
+> +		case QCA_QCA6595:
+>  		case QCA_WCN6855:
+>  		case QCA_WCN7850:
+>  			hci_uart_set_flow_control(hu, true);
+> @@ -1561,6 +1564,7 @@ static int qca_set_speed(struct hci_uart *hu, enum =
+qca_speed_type speed_type)
+>  		case QCA_WCN3998:
+>  		case QCA_WCN6750:
+>  		case QCA_QCA2066:
+> +		case QCA_QCA6595:
+>  		case QCA_WCN6855:
+>  		case QCA_WCN7850:
+>  			hci_uart_set_flow_control(hu, false);
+
+[Severity: Medium]
+Does QCA_QCA6595 also need to be added to the QCA_DROP_VENDOR_EVENT and
+drop_ev_comp wait switches in qca_set_speed()?
+
+As handled for WCN6750, WCN6855, and WCN7850 in commit c81ab223fd9d
+("Bluetooth: hci_qca: Wait for baudrate change event on
+WCN6750/6855/7850"), newer QCA controllers answer the untracked 0xfc48
+baudrate command with an HCI_EV_CMD_COMPLETE event.  Without dropping and
+waiting for that reply here, it reaches hci_recv_frame() during firmware
+download as an unexpected event and skips confirming the baudrate switch.
+
+[ ... ]
+
+> @@ -2892,6 +2910,7 @@ static const struct of_device_id qca_bluetooth_of_m=
+atch[] =3D {
+>  	{ .compatible =3D "qcom,qca2066-bt", .data =3D &qca_soc_data_qca2066},
+>  	{ .compatible =3D "qcom,qca6174-bt" },
+>  	{ .compatible =3D "qcom,qca6390-bt", .data =3D &qca_soc_data_qca6390},
+> +	{ .compatible =3D "qcom,qca6595-bt", .data =3D &qca_soc_data_qca6595},
+>  	{ .compatible =3D "qcom,qca9377-bt" },
+>  	{ .compatible =3D "qcom,wcn3950-bt", .data =3D &qca_soc_data_wcn3950},
+>  	{ .compatible =3D "qcom,wcn3988-bt", .data =3D &qca_soc_data_wcn3988},
+
+[Severity: Low]
+Does the example in commit "dt-bindings: bluetooth: add qcom,qca6595-bt"
+match how this driver parses firmware-name?
+
+qcom,qca6595-bt.yaml sets firmware-name =3D "qca/gnbtfw20.tlv",
+"qca/gnnv20.bin", which swaps the NVM (index 0) and rampatch (index 1)
+order expected by qcom,bluetooth-common.yaml and qca_get_firmware_name()
+/ qca_get_rampatch_name().  Because qca_uart_setup() also prepends "qca/"
+to both entries, a DTS copied from the example fails with -ENOENT trying
+to load qca/qca/gnnv20.bin as the rampatch and qca/qca/gnbtfw20.tlv as
+the NVM.  The example should be firmware-name =3D "gnnv20.bin",
+"gnbtfw20.tlv".
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-jshekhar-d=
-cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-qca6595-bt=
+-support-v1-0-a03ed9e00cf6@oss.qualcomm.com?part=3D2
