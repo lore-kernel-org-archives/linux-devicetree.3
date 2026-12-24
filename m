@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798096714;
-	b=w6R83QjaVbbi0d67Z7qIyuzpJtINZrY0qDlgh2TARvtfLHi780FMqGR5t45f+DjNuns0
-	 YpOBKIefBU8fns/0SjCe7ezyNcmZdApkCTmyZXHCi062wMEB62KVKu2XVheyYXaVL0RhZ
-	 NSWwhNGGrb7v1YQh1qYk32Vtsa9sLYyh1iwiqt5XOZptOjlTVWngmLS/Q4mHFuZmVDo74
-	 KPZM323w1vItLzuHC9IuCi/t7Xq2p3zOfNCn+KRZ5BsC/HXWh/Aq463txwNuoWmLsCy5V
-	 wg9IalaAuKqehNuAc5V0O23ZoaFnwPxSmmYNP5nluW01BFIOhi5UBFXZRNe59rBJMKQ==
+	t=1798096990;
+	b=JZZqB64ZtkKGnM3Sx6aD175reGg8FO+Fnnv70o2b33SvHVCM+q6g4DUaboWXM+N2Zhuw
+	 Rlx7z+nQmxtDZyPPPRm6gyb7jFdRpfgbNOX0uukW1I04Gwhia6jBNeGTLv/Si9A4/7muE
+	 qZ7q6HshnPiAkdMCq83DJpww+EHtJEi2ASH4Y1/wCreIDFI16bBqdp9U+Qq414pr6gFt8
+	 9NcAZ/Ybsh109cpI/5QRIM+tPOL0tuiWQBl8HY/fajy+Id7jdbU1HuLuPla1nQ2yaxHU3
+	 qN6CmynVGFv3yf1osDI5qjHBt5pZAuWAhN9+qaRPjN+RgczyvPMYD0wOySVvVbwNmMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798096714;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6gCrABJtYQJCuDHT9GJbljjJYdQs1bEw+qyJ3h1KHck=;
-	b=RHuQ35DSWDDmCrmZTn12LSQUZT0bGqpmy+CMkcDOnzUVAEG+XphiYi7UuUQZHkethENk
-	 A7shLlVEWjNuM6iBr2Yr+Nmhqv9KERdEv7e8s+QZaoj8Sk+NhKvvL0gYdQOYdLGNvHI/3
-	 C9H2PSbCqzZtQTrxZywyeZCtSVPIhe3BJpoCX0BrnNJuRo10ZNOgPzsL12YY7gefMK6Wt
-	 8gWEJ7YMe8dx5ZpGZa7kspgDjC4jLi7p5VPE9mDv3mHbuShS+jfG6kExQs7IlzFWyisu0
-	 Nqvu8q4T93ZkMcOyryPOtvZExH9FWFC7L5TIMmfl2U5Hbb0jGAzjekuvdZmLkw764bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798096990;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=F1rZ8yVZ8sFI901qOJStjK19EgCODnyhj103gGTlhrA=;
+	b=cTW62T8/DKen7mxwO8jLnD9jxFiUp/DSJaEFvVAymEGSJpFwXZHkF5mSqj7KEclbuGfF
+	 qUfAjzkN/BJTNU90Tzk13YcljIIXe8HqPk7mmrdy3tl0zoWRwNBuC8Rm6qcJ20sRC1Zfh
+	 4bszi+9vZ7u9eW5+qjxrgvT6gtbukWP5lUREvyBkb6YiV52VbVZZ7bgqq9xZUPE2jxLOA
+	 GKV5WTSkQs5EbCIYqMP6PkHLrax66FXV6yU3ES63cZmEZVqLVQdQZwOYdsjJMkFbcRQYz
+	 t9V2QY/PPHJoAswJJTytUucsbmuuRcS44v3EAwjqUjdwAJ9ApIQ/8dGNrvE6G1tizDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tuxon.dev;
-	spf=pass smtp.mailfrom=tuxon.dev;
-	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=M0+bYL8o;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZL3wvvwh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AA71606A31A
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 07:18:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AA71606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tuxon.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxon.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E99D606A33F;
+	Thu, 24 Dec 2026 07:23:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=M0+bYL8o
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f1506ad89cso127276f8f.1
-        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 23:18:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tuxon.dev; s=google; t=1798096712; x=1798701512; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6gCrABJtYQJCuDHT9GJbljjJYdQs1bEw+qyJ3h1KHck=;
-        b=M0+bYL8oMxn0fv2FnXe36g8k/6cAERRuEvHhsqx7EcjSwXBqLB8MgTZ9uPlNudm/+Z
-         kzvR2DkRAUTWqu4ISDyXprJtxlcrz+5H3QJR3vqchzTKLNaaj5fMtYkKghWYTtoVxers
-         HNHyN+7ukJIEgAZW76p/xF6GLTcQWCviDwiBKbWkW50LBVq+iNesz6quooIAF7mdkEc+
-         fkcna2RMpOaqHfWOUk2l6lGfPnVwHvQJJcoFam3Z8XBe0kQOxToeBTb2QILb+clwu75Q
-         hMeGIE4qCsQ3vo4ayt8OWPaBA2Qr4B6EulGfMuGKOXHxhV4yTKnYwLcFTV1ZOFQBo0BH
-         q3mw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798096712; x=1798701512;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6gCrABJtYQJCuDHT9GJbljjJYdQs1bEw+qyJ3h1KHck=;
-        b=W12mMS2mcezcYeJQNNBvdiYjvsZQKH79fsqDqHRn3xgsNTMAw1Lsv9HW/YnEV0wfcZ
-         PR00J3oQcmnZEOqLCgO1EVAzURloX/jFQUfQIMFd23eXE/Wq/P8Sm/phd/MrotFDDK14
-         kKV9okQi5MRZ4qXwVbgt02blF49vtvPxWKm9vxk8KUfaF9HRU1hxkIddTvWB/vtrbj6b
-         QmD6VagiNvTna2mM/r3y1BqrE85sqrxz0WEuQq4noP2hTqfI8RNjRsX4AuRHnLt6IIua
-         U3j5qkSJeNqMagzWUqsh9fUtuSAX/BwNRAO03bAGMDieB0b9qnSk36kc3Oih8R/9eF+7
-         cJbQ==
-X-Forwarded-Encrypted: i=1; AL+hErF/oBoKgmnFba5nZ/2nWrzEZXcWVNHhvYJN4raeHPK7pd5949Cwn7R9vN7OmnIYXVEd9mpcVr33iX+G@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGcfNKRFnRW0535pawkqGfvu9/YsHu7/iABzlpoktXJvfGQfvY
-	FQ9KEHLV6DLA8zaxL8DwM9x/pnt+eTKhzeGwzeuPLSyIfcwV8G+v2YWFB68WgoiJijzC8YMZkFl
-	qfAfI
-X-Gm-Gg: AZFdTZd1ACAGGJH9Mutp5v6jbdJ9KyK0k3vUbMS3AG9CIvsj8+1GnJNrrCYlxTx9Jh5
-	+1m5bcCIfqvDrMxHkUbceBNUQRfjOwrFRBRsKzFEguoE/K0UXzPoZiHY2fqU0r/mCLhETua5w03
-	DOKSXgtkwc8hd4lcSSCtqMmdUAuJXM467QbYGapNVUEkBBGDXUlUapWWKK4RDwyhpLKvmEwEwNZ
-	3s6i8yn6U7ItyqKpFQL9tBN2is6MQceWtN71zpzzsF+Oy+1SV1Ph4N3Xhsfhv6srqN4xTjv45Ae
-	k0XH9wNMmiI+pHGrn8ewAf0ZTEavKOs4qcb78YNFLrFuUJpp+dFy379C9JrEG1CuDYCOB5hXSjq
-	krCHRpU+2Y0fbBGo7IQuVU20VAdZ5+6Yo67TYa603uRMJ3GNblj3ITqgeIFZZBPhyWNYnq0W6+Q
-	Hs9zEX1mYZ+Rp5Mq5fuWabtjgDZsuK0dKy8yMP9sdy+GuX2gVoQlNlkf0r3b+RjCMlKZtZFT6ji
-	OUeW9qWo8TAo3Td0b6qL2jbyXNa3nZrgxhT9evjgvDXP0AqHKQ3Os4uen1uJL7cy3BoZWoGp08W
-	erVqFNtObQcM7T0izYzHac2hcFpSLVQ0hthcAO0JOJsWDIn2xYgU+KmJCY2TtUpsd6AwrS5pfqN
-	CxpINSVOgetjy+XPUiIHKmorO
-X-Received: by 2002:a05:600c:4e45:b0:4bd:c09f:8d76 with SMTP id 5b1f17b1804b1-4bdcf8d6febmr145250895e9.24.1798096712504;
-        Wed, 23 Dec 2026 23:18:32 -0800 (PST)
-Received: from claudiu-TUXEDO-InfinityBook-Pro-AMD-Gen9.. ([2a02:2f04:6106:d400:d26e:b19:d05f:d8de])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm302108925e9.3.2026.12.23.23.18.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 23:18:32 -0800 (PST)
-From: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-X-Google-Original-From: Claudiu Beznea <claudiu.beznea@kernel.org>
-To: geert+renesas@glider.be,
-	magnus.damm@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	biju.das.jz@bp.renesas.com
-Cc: claudiu.beznea@tuxon.dev,
-	linux-renesas-soc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-Subject: [PATCH] arm64: dts: renesas: rzg3{l,s}-smarc: Drop clocks property from codec DAI
-Date: Thu, 24 Dec 2026 09:18:24 +0200
-Message-ID: <20261224071824.468359-1-claudiu.beznea@kernel.org>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZL3wvvwh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62A061F000D9;
+	Thu, 24 Dec 2026 07:23:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798096989;
+	bh=F1rZ8yVZ8sFI901qOJStjK19EgCODnyhj103gGTlhrA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZL3wvvwhqd1PbVyZO9QhuYoEQFlid4KeoNLNt/sJ4bSnzSQnTpSFRMATTvKlkhuGs
+	 DqHpMSvSOBnf6Q+3Sng5wRPYmwyLTJseIn1pye6aBShs0JGNVWZ0OWGVJZHBYxAr4b
+	 p3GEfGl10NPu8p9KwmkK7LUkYvW/NaLu/7NXVOPSlapVmBu7PgAiFnLbCxJ2V1wGAP
+	 7NbjG5caqZiJ1EajtZ+32zYMZwmrG5h7sxRsXiVM8qY99tycTc3mOL980GeNoN6QGQ
+	 gdcCE6U3G7L/mDo8l0+OXVZMJd2H+gRsNCbOE1VDHsFhz+tlKWvW1MsFfF44qiGZTC
+	 H/Busj16oy50g==
+Message-ID: <sashiko-outbox-286993@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: maili: Add DCP support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261224-b4-jshekhar-maili-dcp-enable-v2-2-f984855a485d@oss.qualcomm.com>
+References: <20261224-b4-jshekhar-maili-dcp-enable-v2-0-f984855a485d@oss.qualcomm.com>
+ <20261224-b4-jshekhar-maili-dcp-enable-v2-2-f984855a485d@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,59 +60,254 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 07:23:08 +0000
 
-From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [High] arm64: dts: qcom: maili: undocumented compatibles and
+  unallocated VirtIO ID
+- [High] arm64: dts: qcom: maili: invalid power-domains and unparsed
+  iommu-ranges
+- [High] arm64: dts: qcom: maili: dcp-power outside /soc@0 breaks enum
+  and dma-ranges
+- [High] arm64: dts: qcom: maili: iommus on virtio display-subsystem
+  never attached
+- [Medium] arm64: dts: qcom: maili-mtp: regulator_late_cleanup() turns
+  off panel VDD
+- [Medium] arm64: dts: qcom: maili-mtp: sde_dsi pinctrl claims
+  unreferenced gpio209
+- [Low] arm64: dts: qcom: maili-mtp: duplicate tlmm block and raw
+  drive-strength
+- [Low] arm64: dts: qcom: maili: DCP display nodes enabled by default in
+  SoC dtsi
+- [Low] arm64: dts: qcom: maili: undocumented raw IPCC signal ID 5 in
+  dcp-power
+--
 
-The RZ/G3{L,S} SMARC boards use a DA7212 audio codec. Its driver manages
-its own master clock (MCLK): in da7213_set_component_sysclk() it rounds the
-requested rate, and on power up (through da7213_set_auto_pll()) it selects
-the PLL clock mode accordingly (table 33, "PLL clock modes", of the DA7212
-datasheet).
+commit 82cf6c6086e9081107fd75b8bd0fb1529fa32bf0
+Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-According to table 33, each PLL clock mode has different requirements
-regarding the MCLK rate.
+arm64: dts: qcom: maili: Add DCP support
 
-When the clocks property is also present in the simple-audio-card codec DAI
-node, the sound card also sets the DA7212 MCLK rate. But it does this by
-calling clk_set_rate() directly, without taking into account the PLL clock
-mode that the DA7212 will select later.
+This commit adds the Qualcomm DCP power-domain wrapper, VirtIO-MMIO
+transport, and display subsystem nodes to maili.dtsi, along with the
+Novatek NT37802 panel, panel VDD regulator, and display pinctrl states to
+maili-mtp.dts.
 
-Drop the clocks property from the codec DAI node and let the codec driver
-manage its MCLK.
+> diff --git a/arch/arm64/boot/dts/qcom/maili-mtp.dts b/arch/arm64/boot/dts=
+/qcom/maili-mtp.dts
+> index a5d6f4107290b..be890f28a63a2 100644
+> --- a/arch/arm64/boot/dts/qcom/maili-mtp.dts
+> +++ b/arch/arm64/boot/dts/qcom/maili-mtp.dts
+> @@ -34,6 +34,19 @@ chosen {
+>  		stdout-path =3D "serial0:115200n8";
+>  	};
+> =20
+> +	display_panel_vdd: regulator-display-panel-vdd {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "display-panel-vdd";
+> +		regulator-min-microvolt =3D <1100000>;
+> +		regulator-max-microvolt =3D <1100000>;
+> +		startup-delay-us =3D <233>;
+> +		gpio =3D <&pmd8028_e1_gpios 2 GPIO_ACTIVE_HIGH>;
+> +		enable-active-high;
+> +		regulator-boot-on;
+> +		pinctrl-0 =3D <&sde_disp0_vdd_active>;
+> +		pinctrl-names =3D "default";
+> +	};
 
-Fixes: 24bfc042ba3d ("arm64: dts: renesas: rzg3s-smarc: Add sound card")
-Fixes: 0d4ed954061e ("arm64: dts: renesas: r9a08g046l48-smarc: Enable audio")
-Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
----
- arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts | 1 -
- arch/arm64/boot/dts/renesas/rzg3s-smarc.dtsi       | 1 -
- 2 files changed, 2 deletions(-)
+[Severity: Medium]
+Will regulator_late_cleanup() turn off display_panel_vdd 30 seconds after
+boot?
 
-diff --git a/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts b/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
-index 21fd0b3a47b1..3e81ffba20df 100644
---- a/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
-+++ b/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
-@@ -80,7 +80,6 @@ cpu_dai: cpu {
- 
- 			codec_dai: codec {
- 				sound-dai = <&da7212>;
--				clocks = <&versa3 1>;
- 			};
- 		};
- 	};
-diff --git a/arch/arm64/boot/dts/renesas/rzg3s-smarc.dtsi b/arch/arm64/boot/dts/renesas/rzg3s-smarc.dtsi
-index 272b6c3e6f22..ac8145168159 100644
---- a/arch/arm64/boot/dts/renesas/rzg3s-smarc.dtsi
-+++ b/arch/arm64/boot/dts/renesas/rzg3s-smarc.dtsi
-@@ -81,7 +81,6 @@ cpu_dai: simple-audio-card,cpu {
- 
- 		codec_dai: simple-audio-card,codec {
- 			sound-dai = <&da7212>;
--			clocks = <&versa3 1>;
- 		};
- 	};
- 
--- 
-2.43.0
+Because display_panel_vdd sets regulator-boot-on without
+regulator-always-on, of_get_regulation_constraints() enables
+REGULATOR_CHANGE_STATUS while reg_fixed_voltage_probe() leaves use_count
+at 0.  Its sole consumer (panel@0) cannot probe in this tree, so
+regulator_late_cleanup() disables the rail and drives pmd8028_e1_gpios
+pin 2 low while bootloader or DCP firmware scanout may still be active.
 
+[ ... ]
+
+> +&pmd8028_e1_gpios {
+> +	sde_disp0_vdd_active: sde-disp0-vdd-active-state {
+> +		pins =3D "gpio2";
+> +		function =3D "normal";
+> +		input-disable;
+> +		output-enable;
+> +		bias-disable;
+> +		power-source =3D <2>;
+> +		qcom,drive-strength =3D <2>;
+> +	};
+> +};
+
+[ ... ]
+
+> +&tlmm {
+> +	sde_te_active: sde-te-active-state {
+
+[Severity: Low]
+maili-mtp.dts already has an &tlmm override block earlier in the file;
+the new TLMM pin states should be merged into that existing block rather
+than appending a second &tlmm node.
+
+In addition, the new phandle overrides are appended after &usb_hsphy
+instead of keeping the file's alphabetical ordering (and
+display_panel_vdd is placed between chosen and clocks), and
+sde_disp0_vdd_active uses raw qcom,drive-strength =3D <2> instead of
+PMIC_GPIO_STRENGTH_MED from dt-bindings/pinctrl/qcom,pmic-gpio.h.
+
+[ ... ]
+
+> +	sde_dsi_active: sde-dsi-active-state {
+> +		pins =3D "gpio210", "gpio209";
+> +		function =3D "gpio";
+> +		drive-strength =3D <8>;
+> +		bias-disable;
+> +	};
+> +
+> +	sde_dsi_suspend: sde-dsi-suspend-state {
+> +		pins =3D "gpio210", "gpio209";
+> +		function =3D "gpio";
+> +		drive-strength =3D <2>;
+> +		bias-pull-down;
+> +	};
+> +};
+
+[Severity: Medium]
+Should sde_dsi_active and sde_dsi_suspend omit gpio209?
+
+panel@0 only references gpio210 via reset-gpios, while maili.dtsi assigns
+gpio209 to QUP2 SE4 (qup_i2c12_data_clk / qup_uart12_default).  Claiming
+gpio209 here re-muxes it to GPIO mode on panel activation or suspend and
+would conflict if QUP2 SE4 is enabled.
+
+Separately, sde_te_active and sde_te_suspend are identical and could be
+collapsed into a single state if no sleep-specific configuration is needed.
+
+> diff --git a/arch/arm64/boot/dts/qcom/maili.dtsi b/arch/arm64/boot/dts/qc=
+om/maili.dtsi
+> index 081cf052c77ac..bbceb90d208a7 100644
+> --- a/arch/arm64/boot/dts/qcom/maili.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/maili.dtsi
+> @@ -6939,4 +6939,60 @@ timer {
+>  			     <GIC_PPI 11 IRQ_TYPE_LEVEL_LOW>,
+>  			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW>;
+>  	};
+> +
+> +	dcp: dcp-power {
+> +		compatible =3D "qcom,dcp-power";
+> +		#power-domain-cells =3D <0>;
+> +		#address-cells =3D <2>;
+> +		#size-cells =3D <2>;
+> +		ranges;
+
+[Severity: High]
+Does placing dcp-power directly under / prevent dcp_virtio from being
+enumerated and bypass the SoC dma-ranges?
+
+of_platform_bus_create() only recurses into bus compatibles such as
+simple-bus, so with qcom,dcp-power at the root node and no driver calling
+of_platform_populate(), dcp_virtio (virtio@9be8000), display-subsystem,
+and panel@0 are never instantiated.  Even if a driver later populates
+children, placing this outside /soc@0 causes of_dma_configure_id() to
+miss /soc@0's 36-bit dma-ranges, leaving bus_dma_limit unset.
+
+Nesting dcp_virtio inside its own #power-domain-cells =3D <0> provider is
+also redundant since dcp_virtio already has power-domains =3D <&dcp>.  The
+node name dcp-power is IP-specific rather than generic (such as
+power-controller or power-domain), and placing it after timer breaks
+alphabetical root-node ordering.
+
+> +		mboxes =3D <&ipcc IPCC_MPROC_DCP 5>;
+> +		mbox-names =3D "dcp-power-tx";
+> +		interrupts-extended =3D <&ipcc IPCC_MPROC_DCP 5 IRQ_TYPE_EDGE_RISING>;
+> +		interrupt-names =3D "dcp-power-rx";
+
+[Severity: Low]
+Can the raw IPCC MPROC signal ID 5 be replaced with a named constant in
+include/dt-bindings/mailbox/qcom-ipcc.h?
+
+That header currently only defines MPROC signal IDs 0 through 3, and
+every other IPCC MPROC user across arch/arm64/boot/dts/qcom/ uses a named
+IPCC_MPROC_SIGNAL_* macro.
+
+> +		dcp_virtio: virtio@9be8000 {
+> +			compatible =3D "virtio,mmio";
+> +			reg =3D <0x0 0x09be8000 0x0 0x1000>;
+> +			interrupts =3D <GIC_ESPI 956 IRQ_TYPE_LEVEL_HIGH>;
+> +			power-domains =3D <&dcp>;
+> +			iommus =3D <&apps_smmu 0x15a3 0x0>;
+> +			iommu-ranges =3D <0x0 0x84000000 0x0 0x04000000>;
+> +			dma-coherent;
+
+[Severity: High]
+Are power-domains and iommu-ranges valid properties on a virtio,mmio
+node?
+
+Documentation/devicetree/bindings/virtio/mmio.yaml restricts
+additionalProperties to type: object and does not list either property,
+so both fail dtbs_check.  Moreover, iommu-ranges is not parsed anywhere
+in the kernel (of_iommu_get_resv_regions() reads memory-region phandles
+with iommu-addresses), so the intended firmware-visible IOVA window is
+silently ignored at runtime.
+
+The 0x84000000..0x88000000 range also lies completely inside the existing
+no-map reserved-memory node dsm_partition_1_mem (0x83500000..0x88680000)
+without any memory-region binding linking or reserving it.
+
+> +			display-subsystem {
+> +				compatible =3D "virtio,device34";
+
+[Severity: High]
+Do qcom,dcp-power, virtio,device34, and novatek,nt37802 (along with
+exvdd-supply in maili-mtp.dts) have DT bindings or drivers in the tree?
+
+None of these compatibles exist under Documentation/devicetree/bindings/
+or drivers/, so dtbs_check fails and the DCP display stack cannot bind.
+In addition, virtio_device_of_init() formats "virtio,device%x" in
+lowercase hexadecimal, so virtio,device34 denotes VirtIO device ID 0x34
+(decimal 52), which is not allocated in include/uapi/linux/virtio_ids.h
+(the highest defined ID is VIRTIO_ID_MEDIA at 48 / 0x30).
+
+qcom,dcp-power also lacks a SoC-specific compatible string such as
+qcom,maili-dcp-power for DTB ABI compatibility.
+
+> +				iommus =3D <&apps_smmu 0x400 0x2>;
+
+[Severity: High]
+Will the IOMMU core ever attach stream IDs 0x400/0x402 declared on
+display-subsystem?
+
+display-subsystem is bound as a virtio_device on virtio_bus, which has no
+.dma_configure callback and is absent from iommu_buses[] in
+drivers/iommu/iommu.c, so of_iommu_configure() never runs for it.  On
+qcom,maili-smmu-500, qcom_smmu_cfg_probe() preserves boot-valid SMRs in
+S2CR_TYPE_BYPASS until an IOMMU client attaches, leaving any boot-active
+display streams permanently in bypass mode (or faulting if not
+pre-configured by firmware).
+
+[ ... ]
+
+> +					dcp_dsi0: dsi@0 {
+> +						reg =3D <0>;
+> +						#address-cells =3D <1>;
+> +						#size-cells =3D <0>;
+> +					};
+> +				};
+> +			};
+> +		};
+> +	};
+
+[Severity: Low]
+Should the SoC-level DCP display nodes default to status =3D "disabled" in
+maili.dtsi and be enabled with status =3D "okay" in maili-mtp.dts?
+
+Other board-dependent peripherals in maili.dtsi (and display in
+kaanapali.dtsi) default to disabled so boards without a connected panel
+do not inherit a dangling dcp_intf1_out endpoint or an active IPCC
+mailbox client in qcom_ipcc_setup_mbox().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-b4-jshekha=
+r-maili-dcp-enable-v2-0-f984855a485d@oss.qualcomm.com?part=3D2
