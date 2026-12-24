@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798132579;
-	b=4pnvHjlIIKEpgpK8rNghY9XA7IN9vITfyXlSUbR/vNCvldUzoS3+HC8PMX+ZniQ3u+0S
-	 0LkA8cwzRql9IUHUyOkho+Pzd8TD81Hw6n8Y8SdK/XG9dbJP4SbfdRY0+Q4PYL90JQ9C4
-	 1IfJSwzk72uOFXUl/Od2CXJWKCmBf+StLaGe3w7jfeyATStpmafXob+JPG76tmlH8iJVS
-	 97hsxt+mZwGuCr9aKCUh9lmERotwMpG3w5CxYPAYBxqLBEQJutN/jBVSMvx+tVid8Z+F9
-	 HU0FBen5f3AEIwO0gMLCdXDiHR3/ispGh3MNLooHhkWTF3DVsn1r/ebZPJ6vJNIBDQw==
+	t=1798132581;
+	b=wlSFOwAGvNTb4fZOY2NPCN5fePsAM3JykDfPaVN8Lk0L8WZ6TdR+guW+IyLtrImqHpf2
+	 u7ST6ChKBN97vwM2U8cQ7WnzRqm2SIErKFiAcXSvbYasGC485+Nlay1Ytt3OEls9/ve9C
+	 OiVwlcXrCIClgneB0QpCDinTnqiu5mU8uhdZCpBxepTQ3FlUbCZuyLKYXiuWF8K/395Oo
+	 rTeifiTmVSRVYh/vJOEA7p9Bv3fsc2eDQjrRMRXdzAZVXDJwRlWCvn/FY+KBVpOdavJaR
+	 Fu/v4p/VFbBBXykaSTmfSkUaMa1+KvX7vyZnQqzUOAiDNl70I/G/0sTo3rhUBIQLbrA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798132579;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
-	b=YMv/qap0PPKuX9ULoAyC01y2CV66pWFHlnKiPFMR79RJXLa68VZITyKCv5DpMTpkEg5I
-	 QN31o2x5q3hyVXmew+q9zoGVVleIh3w0pdZ2KJowlO3mqD6dbjZZBMTf++L14VwWW0t7A
-	 rqwSb07T5YDP7nTrC8kf1pKKvPfC37YpWuVMuh3nDgjTqr3HgRhIcWAPB/5M9IrEwxrqR
-	 gacRMjkK6VvVOKHOD5WPv1O7C5KThHDxMt1MlFe57kC70e6pqp0uR+EdJr9WrVvIPN56a
-	 HSN88xnkE1j+HLC1XVZnT94iPgeGVmZo9B/zpTu7AP1XVaU2I+0GxK1B75pHpKiBthg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798132581;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jsUl+ucnwvO/Vn4gP1A58Obbb9fgTXK65e8mbtL6e48=;
+	b=I5THKha4RUgEzu6ThLccjSy2atOJoSaux8D9pFJuHuEsHF41lo7uPLVufqXnD2e+sLaV
+	 SyhBzsRf0p7WhkTgNwgDsfwlbdutAoPqBI8JrPGx6njOlRPlHfHB9hlBBXrjLB7f8DT1Q
+	 PdOz7IIIQZO4b/LUurc5Ud7H6y1rIlDJspt5oR3/9tyXn5OVeHlW2sCOtCxYIfBItdp/3
+	 FTb65piAgobA8BoXTXgAg9hs3xqLcqIPLPocPLMEGgC+3zp9AuYAIymW5yKSadDeTqAng
+	 3n5OBVNTSfd65UyLbn6gIZNMKl3U8kFcNyWi2RUGgX0OJaiUJLN94NF8yhk13lvR/dw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PR8mwZRg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L1Wt8/oi";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC517606A680;
+	Thu, 24 Dec 2026 17:16:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1Wt8/oi
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798132581;
+	b=ooUocQArIYmHL8SIyqHHVEqfoigQd+03rgbpAzKyyEhQXMEIYsnDe++/Heq2E4IcKmtF
+	 t6FCaUHq+RDtbTvUN49ZRveahjAIs6AzV2rWvRoaYATgKXrvy9qik7oAfO1cceLImWTfu
+	 yUp0YjNohX6fqlOwJb8tM4Nz1h5oG+7kWC8ZTtT3r/p96YrONkbZJ90LawoNTH7oZgEA4
+	 caXH5ID7LHTWzGbOtTxfLpfG8O5OGFyfEB0dGv89nbbceK1R4S3R2SHqxAJ2/cV38Au+q
+	 GjiV3+Y7y+z2EbJajHzhfmOjCDkpZTCkldXZdZ+dMhvM4XCfI9l1JEiG76em8fEeBRg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798132581;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jsUl+ucnwvO/Vn4gP1A58Obbb9fgTXK65e8mbtL6e48=;
+	b=OSCxTWEVr+0HidNhSu4p79p8Tb6iwDOraQtXtqXyrBuETUW1mLcM/kTdnBNT+YMO2HoV
+	 gWJ6OxHszrQCF7980qRTkTGZUoQEL9nmJp4TSWCc31tk0quI5DSJcKCjI3h2P/VuZOmwc
+	 9z/MVPS5tmHIvLMmVkvdZo46fNEhw/cJrXfrBk4f3ip72tUj7lCiRMhu1CKIa9yvJX1kI
+	 UzNPUo8uqpDmEXaSaS4h5UVysrduRpQdzaAO14gPPAEJP9pWSxDBS444Zcfekt0HHmH0M
+	 H8YR+d90kUAckGBi3N2GnWb4oF2eir4bslKKgFdjo9aioUXD9Du8mfzkpL1gf62t1xg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 710DA606A339
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 17:16:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 710DA606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PR8mwZRg
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3bba3b1ef79so1746670a91.2
-        for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 09:16:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798132579; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AXA10zaNboRIKOXwqniH0L5HZo2E6fEazm/Zy0PPTabMyCLw3sY6IlJTzwo8CzH4Em
-         9MIFofJHxErSz4kPe983bgNDfWe2BINwUv9oUlZpy6GiK7v8/Ta2NEXErz0XlGA9T86f
-         4CvSgZQJNQ3uO8ePxtHYNdcPvPSd1/2/SRDXmiLnW2BTcF4FkTlBG/dXreU6J4d+8TLa
-         dgR8KHSSgdzKS/KpvZRsUpab7IVehyJz9NrZieZRnHGz5EiYCLuD5IliKlun9YNNUIGh
-         Z+K/uu7rLQrBkWrBVkeaf+Tzc0zPZ3w4J0V0hwePEeCO16i205RZmh/6kP54P/jJp5Rf
-         y/Og==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
-        fh=oTizVrDB4zJU6DhsTGWPjaVfMP+c2ZrBOBOkZ1iCgik=;
-        b=iS4r0SPPp/fODrVBibTNiWXtl5Y9r2hq4+tG/S1t5GdgVc8vcNQUKUgRF6cNf86a5C
-         QYeHjy6z4JMifypMx5eTUB78hcvGXtm8GDcxVfoKp/0X5CVL0QJLmR8JbJha5ZHBk9dx
-         9CGgqoO4+IrA2ll50Gmf+nXPqkrcNfLMcnsxxjcgbgm/cq/KJHityFawGeOaSlQe8q0b
-         Dxn1XdfjiYb3cWauz7xXYBf2wGR3St4XhbBmmKPzvV13/nD7HARz2ttXzYMCBr+uDqei
-         g8TNPrN/+4yGYdeVAeM7Ref6J6VR+e38l1w7JazvST4moK9B1nYbz/CVWvLNsU1MHmbZ
-         vTZw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798132579; x=1798737379; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
-        b=PR8mwZRgu5fAkQjCFgBazbzqupKuBru8w2vsTHv5SbMRQNOgAOpSKqj8M/DZuSoCec
-         V5xnTDOsW+HuSVFQzKOAeRi9ADCDB1+vVqWGL/6jdhbc8K63Fcy7KHZrwoiEK4dkhV2f
-         wO1zLQ2m7sqi2k6IhufTCgvxk4JeG+y6iLSFIe8hzrlnxr+GB6LO3lJA13gXYTqD9Hs3
-         L3XF9+xzR8Vwji1UEr4foKik12TLSUh6daOC73SQWkCZL/cD6/dx8kjAajS7V8fRlk0z
-         pG1z7beTFVkMCdxqdxTAVs2p8dZsDBOhaDivvXMqohvd2Hc5ZXvEqGafGLYwSBn5vihZ
-         gkjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798132579; x=1798737379;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
-        b=DOEZlxrkAIDM0UX5zNAXIeq+dNVDfXncXMTcsRoL8qLcIMx44MnxqAb6N36t8anuTQ
-         27++02QQGI9B8OIx+f8KR8lkzaHxF99H6Rr7FEUjaBpwN1zYw5i7dX2ZpWFgLsncIweg
-         8fhMd5oWyIJ128d1pxCDi5H9sYO5nTn0AzUe6z0xVvGtJast93UdtIZuCSwdA0Y95IYD
-         tbe6xXCcZgTKR5tB3mkrZLu6UioFaOPZg3dIdk6gKiitGNb2KTTqlGM8Ni0jdcsj3yMW
-         3AvNjdnad353f/BBiPleusGXZz8HDf9kKOFK1b6he1RgCIx2NdxEpYMvVSrXok7fSbhc
-         UtAw==
-X-Forwarded-Encrypted: i=1; AL+hErGV+I0BmGDdXPC/TwvavRllSXk4eedU8DtWDALYiUQlu8OpqS/olvmKo142FnFU2ENAHZbJ8X7TmZPG@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbTQJQ7p8M/gVSQYG0QHG07ke+65i4IT+Pb3GB7tEksxNv5Cq9
-	C8STIKptpSYxjUpnAnCf/AcCBEZzHp707XHVZiw6WY7Y8mDff4pmMLts0ey83DfNlYwBtwIeS+1
-	tTXJE9PObUw6xDTx3suB584fLsk2gsRY=
-X-Gm-Gg: AZFdTZdasqMDD0ZoGE8E/1/SsSTh9a5qfB88cvHVweSgUwp+Db9l0puSu2IfJ+kTKJz
-	ABjNH09TxPvxzSO9GS9NLom85juU5YWJONoROMAm+jNvmZpWrR+x5S1oxziQPi7sa6muiCCiKsD
-	v9cfYFYdhy7Gk+tyzYFTOcKkFlrRQfpQVgYgAmPtuCXlvtsZLBzm9KDTGrWnQovlKzMIVMI9ZXn
-	nymqvAtNhaMMA/CaztdYxUa6g9t5C/40mypbIGy19ZGLYBUEhn5jcnT0Q2qqchr4QoTlRNZ4+fS
-	hgvfv1UfS+yuhS9SCec6qDra21JtA/IfTMFsr5Bks38bmy0c4PbsUaXbfGJgUR5tZIx7DXmhBWn
-	Zb79wyCEPI/rN7UbCZgxEqNy2fHlVmDYlC9fMCgELkebbj/wgmb7nTELqSXS87vXFJu94M3+Pdj
-	FiQsN5SBsHmlFWsbs0V+bazXtCMUrrzNEKWFY=
-X-Received: by 2002:a17:90b:17c2:b0:3bb:9469:3fa3 with SMTP id
- 98e67ed59e1d1-3bbbb44e530mr9448083a91.11.1798132578682; Thu, 24 Dec 2026
- 09:16:18 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 32EA81F000DD;
+	Thu, 24 Dec 2026 17:16:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798132581;
+	bh=jsUl+ucnwvO/Vn4gP1A58Obbb9fgTXK65e8mbtL6e48=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=L1Wt8/oicxG91xuCxOzHNju30SjRT0MO5hsEA2gElmLPvMzucLi0pTJqjQH0D89Zv
+	 EfnD8l7sWOeXpdlN1yVfwxJi+jCBM4RcnTJQ1wkWwr4Rta+MZt07YI5y2uQgAxqVc2
+	 dlrtm4KrC660fT3j4cN88EzWxHrFf9dL0WSGQYdLKBbZqPCms4FzyyCSQU5UgU1bH0
+	 b9bCBtBRW7EAUkCSs57sWb8cVmR3yzZuXbkibf2GgSSWZ5sqFnBiIew53oumwlSuKz
+	 /ccmHL1QVhfs1V4zDWn7vB+vbkBgwDuNkdR1RqxRfN9s7nlRdK8dJTdfyT3rEg8zhk
+	 lwAsqzgExJFOA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B66DB57632;
+	Thu, 24 Dec 2026 17:16:19 +0000 (UTC)
+From: Nizat Mikayilli via B4 Relay <devnull+nacht.dxdmail.cc@kernel.org>
+Date: Thu, 24 Dec 2026 18:16:17 +0100
+Subject: [PATCH v2 3/5] dt-bindings: input: samsung,s6sy761: Add ST
+ FTS1BA90A
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,38 +83,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210182619.377618-1-pmazzini@gmail.com> <CAL_Jsq+ZMV6XK6auQ=PjOm+RCycWPqm-_MSiWB7kEz_7S_gMsQ@mail.gmail.com>
-In-Reply-To: <CAL_Jsq+ZMV6XK6auQ=PjOm+RCycWPqm-_MSiWB7kEz_7S_gMsQ@mail.gmail.com>
-From: Pablo Mazzini <pmazzini@gmail.com>
-Date: Thu, 24 Dec 2026 17:15:50 +0000
-X-Gm-Features: Aa3M54rjM0FH9d6pBKpupYO2_r_4sKchJMFpRlUjemk_oymFSNVMVB3YVA3BRfc
-Message-ID: <CAAxh=js=o_fA7PaOoxkW+w9VwRtv34gRL05N1QorKbJbPh8obw@mail.gmail.com>
-Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
- the first one that has IRQs
-To: Rob Herring <robh@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Andre Przywara <andre.przywara@arm.com>, "Alastair D'Silva" <alastair@d-silva.org>, 
-	Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-b4-s6sy761-fts1ba90a-v2-3-f6aa24a08f4d@dxdmail.cc>
+References: <20261224-b4-s6sy761-fts1ba90a-v2-0-f6aa24a08f4d@dxdmail.cc>
+In-Reply-To: <20261224-b4-s6sy761-fts1ba90a-v2-0-f6aa24a08f4d@dxdmail.cc>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Henrik Rydberg <rydberg@bitmath.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+ Andi Shyti <andi@etezian.org>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+ Paul Menzel <pmenzel@molgen.mpg.de>, 
+ Lukas Timmermann <foss@timmermann.space>, 
+ Nizat Mikayilli <nacht@dxdmail.cc>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798132576; l=1420;
+ i=nacht@dxdmail.cc; s=20261004; h=from:subject:message-id;
+ bh=bgeM4Q6SqlD9eaTAuFzFombLfR4ZlApIqP+VcBCrnAc=;
+ b=S9kt1ehjV5otFjlGwlWkPTfqli1T5jyT/lDYvHgWs+zdJokJlVjDxtcjZ6EsJzTe93fZT7bRM
+ WxbF/VmfkIqATNPmPxtPAbGHnlMmRM8bg98Gtg1KfuOZcVZ/26QebaE
+X-Developer-Key: i=nacht@dxdmail.cc; a=ed25519;
+ pk=Kay3P3pOJq5klUD+0/I8QX8JGOh0CeQXEwRVv7CMm4k=
+X-Endpoint-Received: by B4 Relay for nacht@dxdmail.cc/20261004 with
+ auth_id=1111
+X-Original-From: Nizat Mikayilli <nacht@dxdmail.cc>
+Reply-To: nacht@dxdmail.cc
+Content-Transfer-Encoding: 7bit
 
-Hi Rob,
+From: Nizat Mikayilli <nacht@dxdmail.cc>
 
-On Thu, Dec 24, 2026 at 1:39 PM Rob Herring <robh@kernel.org> wrote:
-> There's warnings in linux-next related to this or something else that went in:
-> [... quoted warnings ...]
-> Please investigate and fix.
+The ST FTS1BA90A in the Samsung Galaxy Tab S9 Wi-Fi runs firmware that
+speaks the S6SY761 protocol rather than the ones of st,stmfts and
+st,stmfts5, and it has the same supplies as the S6SY761. Its event size
+and some commands differ, so there is no fallback compatible.
 
-This is a merge problem in the pinctrl tree, not the patches. The
-current for-next merge, 0ddc3f619a63, resolved the conflict between this
-series (fixes) and the V861 binding (devel) with the old file, dropping
-both changes.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
+---
+ .../devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml      | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Linus, the file from your earlier for-next, 38ba73aad949, is right; with
-it, dtbs_check is clean.
+diff --git a/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml b/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
+index 1ffd17af3c53..92d071852d71 100644
+--- a/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
++++ b/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
+@@ -4,7 +4,7 @@
+ $id: http://devicetree.org/schemas/input/touchscreen/samsung,s6sy761.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Samsung S6SY761 touchscreen controller
++title: Samsung S6SY761 and ST FTS1BA90A touchscreen controllers
+ 
+ maintainers:
+   - Andi Shyti <andi.shyti@kernel.org>
+@@ -14,7 +14,9 @@ allOf:
+ 
+ properties:
+   compatible:
+-    const: samsung,s6sy761
++    enum:
++      - samsung,s6sy761
++      - st,fts1ba90a
+ 
+   reg:
+     maxItems: 1
 
-Thanks,
-Pablo
+-- 
+2.56.1
+
+
