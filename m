@@ -1,56 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798108114;
-	b=kG7lFIyvAi4XE55iViepY8IgHgfsR6NsuCVuVx3qbzBwmNiUowvgsmHEPPVareo4Iidy
-	 D+6nr+4/mboNz1QFBau7UaZdxK+7ZE5itNjYImB1wuYqvhVJ/VklQKAVn4ApYRPfokX5O
-	 60zXhyusyoXlaiwkxzf9DUu5AZ28ab+FCR7VwMWhpR4OO/fIENFdS3ZJ9lpVdB4q8RYxt
-	 1olTidhLX/GT4OSOsykVdgPjVSjF8Am2F2PrKoG7xYxF3Hx8mQJunNpAok4gsCf9e4h0O
-	 vLBzhqSHO640m+I/Nf/NfS8H9ni60Kmr93TtQgoUKP3osws9N4tCW0lb82E1mwsC/HQ==
+	t=1798108256;
+	b=hsNLuQnQthBzUTo9FJBjwEH+nehdRWCJejygtTQFXfTd1l31Jsxb96/OMN41KhV4iXWL
+	 on/CB+UxbqpVGwoPFmxs2fZZT0lZlV7zJuRkbPZqYmTqM38vfoiVtXTjLdtH6WiPhvzhk
+	 gixa/cDhiOGpwX0vX8MczpsAbArCBXGOmObAm48gDeKHokA90ZwaHfF8pOhWarZnKrjGQ
+	 AcHe1erfAOfam4/kWtU/DmPet2PU9fOsLrevhGQY1F7slhRsteXEvxWmxj4HSz9OEYOL7
+	 lO3svuuO916Rh1Pugy7VzGtDLunU4oh4r4iPq1ppdgSYvWSf6XsqRMqFe3kxOo3oSTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108114;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IFPPiMiuZPhLq2f8lV4P9Sj7sLVFrFSjt+o2WkvhtHw=;
-	b=MY9vK5sC7MGYeHBDvJk7vVw53tFn/X8kj00YQOrVmcZZmTcVYeUdVjlQJP/LIFJeS067
-	 MoFgWm6H4GGU5PR5zgQGZYY4zz3l9Z6gVVKS60ErRgpaIfWmaD0DHOEdkJpeWqZWsf/eM
-	 uyfjsb4wRzu47DTzmmQCE1QhFBc/NYHI+VIoKIEUzgxjxiK++wBun0pEGJ6zDc/3Gi9Zi
-	 pqvOEZJMgT2aG2kQZmiMvNk55yBd+FsMpBrzTR8UgQkOdSL56mYcjplX0M2Fz/Yaw7h+w
-	 xuo3KfYpKmbFLXO+6jZSaMeTkIhi9X3e4u9KvO7PAZEn3ydt3CTruGnVNZdl2Fmh/Xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108256;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=sx6ZdEjZkE7nZDu2C6f28Or4IxgliPb6xnHY4g4OD+Y=;
+	b=ARO3Xt/iy4g5x3BLZajLDy6gOPw5UhJ6Zf6okhl+bz6sswCtQ4b0t/0HpR8xnk7w0gim
+	 g6u/ksLDuBKleUjR61LXB0+MftpxS3S6jwuLTm2a6iP+LWsnt0RR/vE85TTrYx2s549rC
+	 ZHrGHZ8zdZg/Do4Qor6hy+vxPsQaMLoAm6dJHrAz7oEEmCaYj9ocMgUKEI97G+mTK9jT3
+	 ajlRMtlEwXpST96B122q0sl7flKFnutwANOzD5c9UWBte5x8tPRHaQRALVR9G70bErmeS
+	 85UnIK0o+aJe00AeIgVMEsqx64CwK1OQtKNt4tgmiE5bIw/1TE6vfdRxgnlRJtA+I1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdYDwQS3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HaPR6naZ;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5E2606A31F;
-	Thu, 24 Dec 2026 10:28:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE7A606A31A
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 10:30:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDE7A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdYDwQS3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC3751F000DB;
-	Thu, 24 Dec 2026 10:28:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798108114;
-	bh=IFPPiMiuZPhLq2f8lV4P9Sj7sLVFrFSjt+o2WkvhtHw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KdYDwQS3492vf+H23yxZRPr69K3cfYrnhAw6sdAZ8Owcg9sDnOHjEyvIwYq+ztnUv
-	 mLlkOCfuDXaO1n1HNxmWs+Ku/KjhuDktK/D0xMGC3guT3QZQclxzfzOd+Rd6HQWBjl
-	 MNKIGATrg1SNU3/r8Cdeh17W1dIWS0nNh8/EA6HlkGksD/k/WmRb9ESTbB/GX7PqN8
-	 iAuROMTD4bWTFtX3co7E2hCSe9GwZmR8J7EbeG7NCdO6Itbfy537bkJ7Gt2DPnSon/
-	 0PEhH6VnwJ9vXDDZ9V0ClOfU2R9/DF4cR1jp1awZ9p8SyCdSZuK9BUSMDWnZ53ule3
-	 GqqLrQUQQYRVA==
-Date: Thu, 24 Dec 2026 11:28:31 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: Rob Herring <robh@kernel.org>, linux-kernel@vger.kernel.org, 
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
-	Jacek Anaszewski <jacek.anaszewski@gmail.com>, Pavel Machek <pavel@kernel.org>, 
-	Griffin Kroah-Hartman <griffin@kroah.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	linux-leds@vger.kernel.org, Lee Jones <lee@kernel.org>
-Subject: Re: [PATCH] dt-bindings: leds: Allow the mac80211 assoc, radio and
- tpt triggers
-Message-ID: <20261224-wakeful-outgoing-octopus-ae29ca@quoll>
-References: <20261222190352.3196531-1-julius@bairaktaris.de>
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HaPR6naZ
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so2113373f8f.3
+        for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 02:30:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798108254; x=1798713054; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sx6ZdEjZkE7nZDu2C6f28Or4IxgliPb6xnHY4g4OD+Y=;
+        b=HaPR6naZJ+0qhdbH4Jun6kRic3EUztHJ3r6Li8l9AZgkLQRhutZa3Dk5ekhgmw4EvT
+         vrgro7UFoUKmtyN+0ZEL0uuaBa3mRF5xIU+VvcZh5fGwr5oNV8/PvhIgZ2NCFplbXKwM
+         y5GBYEDjxcIssGBupmC3GL77Q2RIRI9RzYGZkoqtDioQ0Xnva25xgB7SIYGWjuwcYqWN
+         pF0BQVySMnGBR/MPYg4K83t+lgPe+mlEM6LqCLOw6Kguovzc1PgEEfBPI9FqfUa3ReF/
+         Sa6Y7rc9LH88WWGU9ozK8+TruVZ1+v5pHHibXmslVDt8b1q2v9gEQYOAKKzkTRARz3ND
+         ztvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798108254; x=1798713054;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sx6ZdEjZkE7nZDu2C6f28Or4IxgliPb6xnHY4g4OD+Y=;
+        b=e1W72KlXklNstigyl/WdqM6wby7H6xkRHmUj6Fik4dPOvrsaGTMoc93GXQRDnkJ0lg
+         NvJj+yii1bq4EkIzeO69hhMXRsNPtkabZnp2Ylmmf6wK2q7XqLiacXkIZCa3HVhQ2gZr
+         20XQ68OIsZLrlqw6zxLCwFRQG/L179QOqK7NnvzHCXNKz559Hj1I7CnP0sYwOtety5rc
+         ppxMK80nIAQe+/U977kXaj7HsrVPdYBMi0tZMO66tTiX2aktwanjQw9g5Nc9jA0VjMUI
+         +4qzn2vBal8Q4sRUKsEeaaZ3+EKCQ3S82QL8wK9Sx/kur6R8V7lsd8Ye6vyl+SKBSTRZ
+         An2A==
+X-Forwarded-Encrypted: i=1; AL+hErHlNrgfcveL2F5gdD70YYDFy9NQ9ZqZUMacYSQVfB6YTIAoJbrlhnbTTtJ415ItFs8SMpDgQ1vyJQDX@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2RmxPsDquIojTXYtfHCt4Yoq31QQ1T5Spr3Rrg8Hlqg0RkLLY
+	f5b5Gd++nBTy8Vm/fftFCOmZque7iCikA/b9ulU3EZ+TS+Z1aOHRqLF69Nz2wrqS0ag=
+X-Gm-Gg: AZFdTZcWlFYUx6fUpI5nHO2nkIwj/vLeKXuNGSAh9h77cpOQTEfDW9PTawKdtW/DaU9
+	15Vt4CLixBEFzSIxSIp2H2Yi2GDjMVf5l+tLJ/1XrG0lGziFo8opLvlAhmzbO5QC6NLnw5V+VyO
+	XEIUgysuew3ig8bHqGpRXXaKJlBUcuU2+vvLPsvOQwB+wRdWCXKsbkbVvfOD1aYcAMypmjbMEAT
+	QVFn+PzAZomzBDbqmUSN8runYHibU+s1uVfoxT0442Kp4Zcst6ViBC3TRVth+cSpYAVHnS9CtMD
+	eqLJ+8Xy9FGzMmL3JnaM4k0uKSaAgpTOvjxZOrRz17oRTY4eeFBKVtXHVVYaEmpd6L3tDjIM5dB
+	yUPjNI7TsGhqdv2gT+WiJZF5SyjE5uNnoHYRZmBk1il+trpbMO2Hi10DJsFVK4hLQKFrFxh71TW
+	e1mxnbyAEEM3js+eYbsGp5Hqz1jAT1G97/eoKSch4cSfItSqHPmDJitDv1lWNq+0pD+5BV/Yfvf
+	R8XtajSUIEQChZu0h3TU7cDbkT7srIG4r5aAl46/PoHaGnzSgoz7KaPWnXaO2GL8rHYkpx3Zlwp
+	jLrN5A23vjUWHXT0D/T54EmrKgXFNnSre02LJgNP/3IRu/Adhw5luQ02EWualKy5
+X-Received: by 2002:a05:6000:2381:b0:4ef:21d8:f24a with SMTP id ffacd0b85a97d-4effb7a5c3amr14935556f8f.1.1798108254164;
+        Thu, 24 Dec 2026 02:30:54 -0800 (PST)
+Received: from [192.168.0.163] ([78.152.199.105])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e47cc58sm11600753f8f.36.2026.12.24.02.30.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 02:30:53 -0800 (PST)
+Message-ID: <d0b00c43-b2bc-4d23-800b-9abd32c9e9da@linaro.org>
+Date: Thu, 24 Dec 2026 10:30:52 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,33 +90,37 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261222190352.3196531-1-julius@bairaktaris.de>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] dt-bindings: media: qcom,sdm845-camss: Add
+ interconnects
+To: emcp@enser.io, Bryan O'Donoghue <bod@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Robert Foss
+ <rfoss@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261224-b4-camss-sdm845-icc-v2-0-eecdfc9d4822@enser.io>
+ <20261224-b4-camss-sdm845-icc-v2-1-eecdfc9d4822@enser.io>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261224-b4-camss-sdm845-icc-v2-1-eecdfc9d4822@enser.io>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-
-On Tue, 22 Dec 2026 20:03:52 +0100, Julius Bairaktaris wrote:
-> mac80211 registers an assoc, a radio and a tpt trigger for each PHY next
-> to rx and tx, but the binding accepts only the last two. dtbs_check
-> rejects phy0tpt and phy1tpt on the ALFA Network AP120C-AC, phy0tpt on
-> the Check Point L-50 and phy0assoc on the BeagleBone Blue.
+On 24/12/2026 03:22, Erik Peterson via B4 Relay wrote:
+> From: Erik Peterson<emcp@enser.io>
 > 
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+> CAMSS on SDM845 reaches DDR through two camnoc HF ports and one SF
+> port, and its registers through the config NoC. Describe the four
+> paths, named as in the sm6150 binding, which has the same two HF ports.
+> 
+> The properties are optional, so existing device trees stay valid.
+> 
+> Signed-off-by: Erik Peterson<emcp@enser.io>
 > ---
-> dtbs_check on these three boards reports the triggers four times without
-> this patch and not at all with it.
-> 
-> I used Claude (Anthropic) to help write these patches.
-> 
->  Documentation/devicetree/bindings/leds/common.yaml | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
-
-
-
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
