@@ -1,56 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798105604;
-	b=YatDgPZay8Z2HqONgme6uO4+mQ9avlCgOT6Xr3Qp0obTf2WlSsScpgqWSTFU2S6yPNmu
-	 O+elRmRXgEjjnCZSB7nhs6Ob3JCOJJ26JVXnvPmjBFKIMSFmgbeJoiialEL/64g3cqFMk
-	 GU5az+p9FZjcmeqLZyj92KYh8XdG2hnQDoPM3OLbupITR0IosezBOCyQ8TTT+60XRxqfa
-	 EHEqesVohR5jkAdAc5Sd9MUKWNsQL7MwykKK2xJmbJfOqZEX+xedggFl0n/ERSnCYA53k
-	 pXrkpLKtGzTFeVCrDgYxqzDEyfTO15fHuu38WFOlsOOoWQnDGSgqLQ1wL+f1HFbDwsQ==
+	t=1798106145;
+	b=N7XKJ3bD1+nAEVkch3P/ajYcqUqgjL2Jcnbdb78mEueyN2bo24mkSHfoRmnJyc+3Mkk5
+	 dSnmZcNfQ1zIfJZ0pFIK8r/d/iZv6oTn+RCEMcEHMImaezQ+nUsqRo5SyRO0TDJue8nuH
+	 AeqBZH2aoQXkEd01q/7SLB/JdKzysvrBUK1MZz7Q6OU9RZu9OZv3ybeYttxAvd7ICbvm1
+	 Mjq/gHM+hzmvxA8flnw3lMadLTMwxFtsPOELB4dDdpU88hpgppw+XRd7BbbwYY74Q6bRD
+	 XegUDZHgZhV3VGUPY4u8TPx1WGj0IIjhpFMezX/8BXg4agDnLnxix9I2a1t3lYtP9zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105604;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ix5WaU17JRWP+Rob0Xi+lQYsBy1fSuDjE0OkZBAZLus=;
-	b=v46YD1hAVGbcnqaJQNleqsC7agclfqpFa7Pk5arY64cHnl7StX5n5/N4lhvx5iE7HmiG
-	 K22Ucu5JmBSdxsZ13dnC8o0ePI90MbCZ1cgvxiXZMnXuzThWzLk5N3KSwSlEcBDGw2nsK
-	 4O1opojwmISO+S5sHB4KgrVyMA+r/72RKHrSnaC2+ouZBfU/S+60iT+nIorMNhZhxa3Wi
-	 t77rGUJ3IQVHDpSlvYeIkElUGDWSqTnBehWNNS7CKGdxIfm8RbPDxenVwCFCfAZYUGCRB
-	 SraNVSVw59A25UOBEVmc5ju4/sxOCgmw7ueaz3RkWqYqnx28hbWTeLxdnMIsNVqut6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798106145;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Das7OPHMXxyMiB+l+C4lZTqYS1avoKM+nm6MYGO4zL4=;
+	b=1hl+4/sIDIWNPJajWuIYjArQ4mPB3BB4aJRaO8F+ia+s5useHJ5Jr3krCpfTigz4RYaF
+	 mrgsFJic9nYecFdSUwHm8/WOZE4ZfV4eRaQWZpb+0z5tcKw8A7Zjya//lMU+w0piUoaSx
+	 +3buL5g3rxJ8goaQuKZK0+0DWWcuFOQPX7na1ZjeJ051RczuM2V7tJp4QNKFTkFjZ5PaG
+	 WhcoqVShA8b7s8/ms1a/hd3L9cxWRo46yM4UT+I5GqdcN7IoZVCJsIc6FHBMayUvudZhG
+	 ftuJbFB6gccM6+WyCdvbhwWvHbB+URmvN30EOcR4qkSm90dpP1uDMFgLizSeCjt6w7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewzk3LEM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Cgd9Z6o4;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KzPBQGcS;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FCA7606A31A
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 09:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D73606A31A
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 09:55:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43D73606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewzk3LEM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 885D01F000D9;
-	Thu, 24 Dec 2026 09:46:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798105603;
-	bh=ix5WaU17JRWP+Rob0Xi+lQYsBy1fSuDjE0OkZBAZLus=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ewzk3LEMzst4n2Y0+JroXWfN2kkN6DQor45f1oUEit6CtO6gUZrwBb/WzWKDZiq7N
-	 STSvujHmXU4AXJDBJANTL7cwn/in+Q6TcfqIwWtjJfNWz3a30fJ2wCIKIZEZ8Zujmu
-	 9MIw8Kb7uBsajv0u945ullYWTUMK1g7dv2pyI8++SYPehiMBse56pKvuNqYdkRY4Xn
-	 lvvUgPuoPuE4HErluw5uSVuM3iWOkaOqRas22M0v962EiPG5UksrCEsOdla0NYtuQG
-	 fG2cCovwl2v6eP80uLHnhZOSiXLVD5UB8IioZ5/3B2NOAW4absMdOnZpt4qLLHSzE7
-	 WSvXEGNJMAHvA==
-Message-ID: <sashiko-outbox-287158@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] bus: Add Altera AXI Timeout Bridge driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vyacheslav Yurkov" <V.Yurkov.EXT@bruker.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261224-feature-timeout-ip-v4-2-aa195b1a6542@bruker.com>
-References: <20261224-feature-timeout-ip-v4-0-aa195b1a6542@bruker.com>
- <20261224-feature-timeout-ip-v4-2-aa195b1a6542@bruker.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Cgd9Z6o4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KzPBQGcS
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO93UcT1950900
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 09:55:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Das7OPHMXxyMiB+l+C4lZTqYS1avoKM+nm6MYGO4zL4=; b=Cgd9Z6o4TipG2Q+u
+	9/cvG9i83zsEdXjnTYiDsy138PfPtcBDO5w8aak5vQQzpmtLRzNVzfRSxFmjgCoD
+	xP3TZ3BKhNOWAAQ07D0NdCFcAFKKNJDoynYmSF2/3pE74TfwEajant8GZxiw81wa
+	PBydEmZM1Aenq7/COKyenMg7le8L04ccN/6U+AhoagWAB35mjqGkW7ZClbuz7XRH
+	5fmBXDqAecfoXVzcvecujv1AIGVQU6pSKyGaHwcHTIkxf5+mHjpCTmrKPhN6hgFq
+	FZ5QKWsXHJFWG+PtadlpJaghvg213o/0bMs4fRK5OpRPb/ojfdnlNbEynP4vYLOv
+	2lB8TA==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrrpd9mrt-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 09:55:39 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b9c4f48b8aso3409624a91.1
+        for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 01:55:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798106139; x=1798710939; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Das7OPHMXxyMiB+l+C4lZTqYS1avoKM+nm6MYGO4zL4=;
+        b=KzPBQGcSALRH7PBBXTNDxq7W3tP3qNp9IxDvTDjobgS8bAkG9WZ6dzs2pEA1ksuOlm
+         8CBBB8MUcVTgdDS92BjRBd2teDW2PUmyhtR29HXxI2Fq6Kd16jPH36sj+gFb+KLTYxbU
+         AUTH/nmNYsglNEFrvvNqkRGhPOA1uUM2mh8S20UZ8eQjdaVI/0wDKUbASFF21Jkm1Bhw
+         Sr3P8djQ4T6TVRXxA/VEqkAYhtAAao3tAWCdzAiV9lKvduYqf43BiPmUIPieW1QRYONk
+         I0fvJQcfmTehli874KQMymeGQj+8s94MAtel30KYpNoURh8RJbS2Irx7X1m8FEq+Iuqk
+         pEfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798106139; x=1798710939;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Das7OPHMXxyMiB+l+C4lZTqYS1avoKM+nm6MYGO4zL4=;
+        b=RQc6sZ48IceNYeEyDkltaXnCy71AzmbZTpZg51NIeQG8iyL1F2dAH5ezoZ+i4FANph
+         QB7bMJ4QAx/m2QB/51BULC9ewAvY7CjBhPUg+FmhmA3GaRzk/PtL7fgsPuOUetV4In0o
+         rdVZ/NI4ZwZALSNXOGarttJ0gZrBXLScPbPBHQImg589suIAHqe1Ct0IFXVp1q6++HsD
+         De+oa7TdxX8IsDOq2H/FEuoWTjDqXPlZoblIp7s0/XF68Km87Zpuon1AVsUyt8sw63MS
+         fo0loN9R6/psWLkmvxV3jSx79bBMpJyy2EFkg0CH/BZ5418VXI6rtdj1WZMGwpXlMgkt
+         YD9w==
+X-Forwarded-Encrypted: i=1; AL+hErGQfa8/JjzJHIs0mvwdyb0HA5QHeY8pBEG/zzZV82VRaa9zL0TSkxbfCSUqXA9EvZ9gNsHG5PgHZNGp@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZU/pn8/Jo5ysc1XP/ihXITCK+/HIvH1h8TLlfN2tOUzNiKseV
+	mPXcpO1wrDjkaOFvZAVXxRutErTUO9tRX9bKOmR7/aUcFbfDJCabiNFLUw7SenH+7odf7Hsrerq
+	5bh3So07c5W0euLKlQnaOhqRrufHpjFAD6z/EoE/jvGPVKcJ1PMoXG4YhhRI2hn5Z
+X-Gm-Gg: AZFdTZdkwXxatKDeDRgngH4zZD/9mZHrZi92yjJ+PxDOvwlGCk1N4MsiXEtg/ZMa9it
+	uEbyylRfau5yvFDOa/hLgc72tRny6O+sf8OaBc2YP5Of18lkBU/2C1ZoT3iedi3kxFHgfk9lYH8
+	0yP5o8n7RjSggJHkDpcmE7VVu/6yNXx319gUl91FCKSrK2uJGA3tgf7qi0PUWH30VcwZfoGUvpT
+	NjHP6d+fumlnBLRlD4O83KB+3XVxYNXynK1wnbNB2KwuxseniYt6YSrGeXLEQhirf9SMj9GqjIc
+	/6SxseCWL6/OA5a+NnZLfvodHfdt1MUZKlpLAjob/xQq1yy+7hRpo46hssNVSenCLoworwq5Beu
+	j+dPBc5+1DgVEk8/Xzpf8k02V7qDR78texl01sC55v94Ag0JjwHDN0v3ch+4GOMlH0xlEmv0jQv
+	WG3tRcAAFBFBPEzX+cS2g=
+X-Received: by 2002:a17:90b:442c:b0:3b0:968f:fdef with SMTP id 98e67ed59e1d1-3bbbb7dc4e1mr8283407a91.49.1798106138711;
+        Thu, 24 Dec 2026 01:55:38 -0800 (PST)
+X-Received: by 2002:a17:90b:442c:b0:3b0:968f:fdef with SMTP id 98e67ed59e1d1-3bbbb7dc4e1mr8283376a91.49.1798106138235;
+        Thu, 24 Dec 2026 01:55:38 -0800 (PST)
+Received: from [10.91.115.204] ([202.46.23.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbbae813c7sm14026658a91.8.2026.12.24.01.55.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 01:55:37 -0800 (PST)
+From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+X-Google-Original-From: Jayant Shekhar <jshekhar.shekhar@oss.qualcomm.com>
+Message-ID: <81899516-cf68-4afb-a813-1521a767ba8e@oss.qualcomm.com>
+Date: Thu, 24 Dec 2026 15:25:24 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,227 +117,143 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 09:46:43 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 03/25] dt-bindings: display: msm: Add Qualcomm DCP
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+        Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+        =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov
+ <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Jean-Philippe Brucker <jpb@kernel.org>,
+        Sumit Semwal <sumits@kernel.org>,
+        =?UTF-8?Q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>,
+        Philipp Stanner <phasta@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>,
+        Saravana Kannan <saravanak@kernel.org>,
+        Marek Szyprowski <m.szyprowski@samsung.com>,
+        virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+        iommu@lists.linux.dev
+References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-3-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-tidy-meteoric-perch-7bfecd@quoll>
+Content-Language: en-US
+In-Reply-To: <20261224-tidy-meteoric-perch-7bfecd@quoll>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: 3R2uFFGrslpRem-TeaxgTB16hFVWk56d
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzOSBTYWx0ZWRfX+DsYoFQgAOYC
+ emdCmV+HHGRLEyNOq+dwZBejr9eiadtJKJ5iRzBfPG3b+5D2wRze3Z75hBfN8ZtzHHnsLZ/oIhK
+ COU7WqkXwPhksMppYo+NcOweXUalljMbCU8t6fsM37Nq7woH0tNvlXFlTvD5kz9Up7w+LvvZjCc
+ Bc8/m+27NDejUiXspLc0xoayUuQ9MvBm3+a73iIjop7EFX9v6m4jQV/AVb+uta6yJ82H8HloEhJ
+ x5kBIiRNeYvk4KbkcrNaCoIfjlQ9Axuqz8le6S6ee1qS+8ySKzUJJIW4Ml8Dzl675NpbrDKsRGC
+ /qvp41Px7uVxG5oi+lX/MV0t2vfhqHtfJ036V9cVHOM/3enEpJznwfCxSBRYCiapdmfh1RBjiWv
+ oRPr/TFa/N3zrEmmQhilR+0IEcv8O7/3fdKz92IN9vU4MEASA0hAM1pj3pW5pCq3B+1Oamd00dn
+ oEr5ysDjV/sNOY88qAg==
+X-Authority-Analysis: v=2.4 cv=ALtcAUhV c=1 sm=1 tr=0 ts=6b2cec1b cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=ifDcVXwDOcBMfMFkqWMA:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzOSBTYWx0ZWRfXz4z3XW34iQOp
+ Y8P4T28HOiXd6T67Wm0IIHVh30Aixt9RWTFoA1VuhhXAaKvDn9mKakEZrDwJ3ixJyjnyAQfpQO6
+ bmaozDyQyPV8i/A99P2Oaum3NG3PWhM=
+X-Proofpoint-GUID: 3R2uFFGrslpRem-TeaxgTB16hFVWk56d
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 phishscore=0
+ malwarescore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240039
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] bus: altera-timeout-bridge: NULL deref in probe when
-  CONFIG_SYSFS=3Dn
-- [Medium] bus: altera-timeout-bridge: missing readback flush for
-  level-triggered IRQ ack
-- [Low] MAINTAINERS: broken DT binding path for Altera AXI Timeout
-  Bridge
-- [Low] bus: altera-timeout-bridge: ABI doc 0x0 contradicts 0x%016llx
-  format
-- [Low] bus: altera-timeout-bridge: race between irq_count and
-  last_timeout_address
-- [Low] bus: altera-timeout-bridge: NULL deref if probed without
-  dev->of_node
-- [Low] bus: altera-timeout-bridge: stale pending IRQ not cleared before
-  probe request
---
 
-commit 3285857a4553df804af5c5d77aee4e56ef2d250e
-Author: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
+On 24-12-2026 14:39, Krzysztof Kozlowski wrote:
+> On Thu, Dec 24, 2026 at 11:27:03AM +0530, Jayant Shekhar wrote:
+>> +maintainers:
+>> +  - Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+>> +
+>> +description: |
+>> +  The Qualcomm Display Co-Processor (DCP) is a firmware-controlled display
+>> +  subsystem. Its host interface consists of a VirtIO-MMIO device and an IPCC
+>> +  channel used for power notifications. The VirtIO-MMIO device is described
+>> +  as a child in the DCP address space and references the DCP power domain.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    const: qcom,dcp-power
+>> +
+>> +  '#power-domain-cells':
+>> +    const: 0
+> Drop, not a power domain provider.
+>
 
-bus: Add Altera AXI Timeout Bridge driver
+I may not have explained the purpose of this node clearly.
 
-This commit adds a platform bus driver for the Altera AXI Timeout Bridge
-that populates child peripherals behind the bridge and handles timeout
-interrupts by exposing irq_count and last_timeout_address through sysfs.
+|qcom,dcp-power| is intentionally registered as a generic PM domain 
+provider. The driver initializes a |generic_pm_domain| and registers it 
+using |of_genpd_add_provider_simple()|. Its |power_on| callback sends an 
+IPCC notification and waits for firmware acknowledgement.
 
-> diff --git a/Documentation/ABI/testing/sysfs-driver-altera-timeout-bridge=
- b/Documentation/ABI/testing/sysfs-driver-altera-timeout-bridge
-> new file mode 100644
-> index 0000000000000..7af69e74668f8
-> --- /dev/null
-> +++ b/Documentation/ABI/testing/sysfs-driver-altera-timeout-bridge
-> @@ -0,0 +1,21 @@
+The VirtIO-MMIO child references this power domain to ensure the 
+notification is completed before accessing its registers. Since 
+|#power-domain-cells = <0>| defines the provider's zero-cell specifier, 
+I believe it should remain in both the binding and DT.
 
-[ ... ]
+I'll update the binding description to make this clearer.
 
-> +What:       /sys/bus/platform/devices/<dev>/last_timeout_address
-> +Date:       October 2026
-> +KernelVersion:  7.5
-> +Contact:    Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
-> +Description:
-> +        (RO) Address of the most recent transaction that timed
-> +        out, reported as the translated CPU address, formatted as
-> +        a hexadecimal number with a 0x prefix. Reads 0x0 until
-> +        the first timeout occurs.
 
-[Severity: Low]
-Does this match what last_timeout_address_show() actually outputs?
-last_timeout_address_show() formats the value with "0x%016llx\n", so it
-prints 0x0000000000000000 rather than 0x0 before the first timeout.
-Either the format string should use "0x%llx\n" or the ABI documentation
-should specify 16-digit zero-padded hex.
-
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index f5e41ccacbdbd..80c1f374bcc33 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -1004,6 +1004,13 @@ ALPS PS/2 TOUCHPAD DRIVER
->  R:	Pali Roh=C3=A1r <pali@kernel.org>
->  F:	drivers/input/mouse/alps.*
-> =20
-> +ALTERA AXI TIMEOUT BRIDGE DRIVER
-> +M:	Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
-> +S:	Maintained
-> +F:	Documentation/ABI/testing/sysfs-driver-altera-timeout-bridge
-> +F:	Documentation/devicetree/bindings/bus/altr,axi-timeout-bridge-1.0.yaml
-> +F:	drivers/bus/altera-timeout-bridge.c
-
-[Severity: Low]
-The devicetree binding file in the tree is
-Documentation/devicetree/bindings/bus/altr,axi-timeout-bridge-22.2.yaml,
-not altr,axi-timeout-bridge-1.0.yaml, so scripts/get_maintainer.pl will
-not match the binding to this entry.
-
-> diff --git a/drivers/bus/altera-timeout-bridge.c b/drivers/bus/altera-tim=
-eout-bridge.c
-> new file mode 100644
-> index 0000000000000..cba7ab24e35c4
-> --- /dev/null
-> +++ b/drivers/bus/altera-timeout-bridge.c
-> @@ -0,0 +1,184 @@
-
-[ ... ]
-
-> +static irqreturn_t altera_timeout_bridge_isr(int irq, void *data)
-> +{
-> +	struct altera_timeout_bridge_data *driver_data =3D data;
-> +	u64 raw, addr;
-> +
-> +	atomic_inc(&driver_data->irq_count);
-> +
-> +	/* Read and print the timed-out address. If the ADDRESS_WIDTH of more
-> +	 * than 32 bits, two CSR reads (from addresses 0x8 and 0xc) are
-> +	 * required to get the complete address, given that the data width
-> +	 * of the CSR interface is only 32 bits wide.
-> +	 */
-> +	raw =3D lo_hi_readq(driver_data->bridge_registers +
-> +		ALTERA_TIMEOUT_BRIDGE_REG_TIMED_OUT_ADDRESS_LO);
-> +	addr =3D driver_data->range.cpu_addr +
-> +		(raw - driver_data->range.bus_addr);
-> +
-> +	spin_lock(&driver_data->lock);
-> +	driver_data->last_timeout_address =3D addr;
-> +	spin_unlock(&driver_data->lock);
-
-[Severity: Low]
-Can a sysfs reader observe the incremented irq_count before
-last_timeout_address is updated?
-
-irq_count is incremented before lo_hi_readq() and read in
-irq_count_show() without driver_data->lock:
-
-CPU0                               CPU1
-altera_timeout_bridge_isr()
-  atomic_inc(&irq_count)
-  lo_hi_readq(...)
-                                   irq_count_show()  <-- sees 1
-                                   last_timeout_address_show()
-                                     spin_lock_irqsave(&lock, ...)
-                                     reads 0         <-- stale address
-                                     spin_unlock_irqrestore(&lock, ...)
-  spin_lock(&lock)
-  last_timeout_address =3D addr
-  spin_unlock(&lock)
-
-Updating a plain unsigned int irq_count alongside last_timeout_address
-under driver_data->lock, and reading it under the same lock in
-irq_count_show(), keeps the two attributes consistent.
-
-[ ... ]
-
-> +	/* Reset IRQ status in the bridge */
-> +	writel(0x1,
-> +		driver_data->bridge_registers +
-> +		ALTERA_TIMEOUT_BRIDGE_REG_IRQ_STATUS_RESET);
-> +	/* notify the user space */
-> +	sysfs_notify_dirent(driver_data->irq_node);
-> +
-> +	return IRQ_HANDLED;
-> +}
-
-[Severity: Medium]
-Can this posted writel() allow a spurious interrupt re-entry on the
-level-triggered IRQ line?
-
-Because devm_platform_ioremap_resource() maps the registers with posted
-writes on ARM and ARM64, the clear write may still be in flight across
-the HPS-to-FPGA bridge when the handler returns and the GIC issues EOI.
-With IRQ_TYPE_LEVEL_HIGH, the still-asserted line immediately re-triggers
-altera_timeout_bridge_isr(), which unconditionally increments irq_count
-and sends a duplicate sysfs_notify_dirent() wakeup.
-
-Performing a readl() from the bridge registers after clearing the status
-flushes the posted write before returning.
-
-[ ... ]
-
-> +	ret =3D of_range_parser_init(&parser, dev->of_node);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "invalid ranges\n");
-
-[Severity: Low]
-Can of_range_parser_init() trigger a NULL pointer dereference if
-dev->of_node is NULL?
-
-If a non-OF platform device with an IORESOURCE_MEM resource is bound to
-this driver via sysfs driver_override, of_range_parser_init() ->
-parser_init() -> of_n_addr_cells() dereferences np->parent without a
-NULL check.  Returning -ENODEV when dev->of_node is NULL avoids the oops.
-
-[ ... ]
-
-> +	ret =3D devm_device_add_group(dev, &altera_timeout_bridge_sysfs_group);
-> +	if (ret)
-> +		return ret;
-> +
-> +	driver_data->irq_node =3D sysfs_get_dirent(dev->kobj.sd, "last_timeout_=
-address");
-> +	if (!driver_data->irq_node)
-> +		return -ENOENT;
-
-[Severity: Medium]
-What happens here when CONFIG_SYSFS is disabled?
-
-ALTERA_TIMEOUT_BRIDGE has no Kconfig dependency on SYSFS.  When
-CONFIG_SYSFS=3Dn, devm_device_add_group() is a no-op stub and dev->kobj.sd
-remains NULL.  With CONFIG_KERNFS=3Dy (such as when CONFIG_CGROUPS=3Dy),
-sysfs_get_dirent() passes that NULL parent to kernfs_find_and_get_ns() ->
-kernfs_root(), causing a NULL pointer dereference.  With CONFIG_KERNFS=3Dn,
-sysfs_get_dirent() returns NULL and probe fails with -ENOENT before
-populating child devices.
-
-Either depend on SYSFS in Kconfig, or guard sysfs_get_dirent(),
-devm_add_action_or_reset(), and sysfs_notify_dirent() against a NULL
-dirent.
-
-[ ... ]
-
-> +	irq =3D platform_get_irq(pdev, 0);
-> +	if (irq < 0)
-> +		return irq;
-> +
-> +	ret =3D devm_request_irq(dev, irq,
-> +			       altera_timeout_bridge_isr,
-> +			       0,
-> +			       dev_name(dev),
-> +			       driver_data);
-
-[Severity: Low]
-Should ALTERA_TIMEOUT_BRIDGE_REG_IRQ_STATUS_RESET be cleared before
-calling devm_request_irq()?
-
-If a timeout was already latched before the driver was bound (for
-example during bootloader execution or before a rebind), the
-level-triggered interrupt fires immediately inside devm_request_irq(),
-leaving irq_count at 1 and last_timeout_address holding the stale
-pre-bind address in contradiction to the sysfs ABI documentation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-feature-ti=
-meout-ip-v4-0-aa195b1a6542@bruker.com?part=3D2
+>> +
+>> +  '#address-cells':
+>> +    const: 2
+>> +
+>> +  '#size-cells':
+>> +    const: 2
+>> +
+>> +  ranges: true
+>> +
+>> +  mboxes:
+>> +    maxItems: 1
+>> +
+>> +  mbox-names:
+>> +    const: dcp-power-tx
+> Drop
+>
+>> +
+>> +  interrupts-extended:
+>  From where did you take such code?
+>
+>> +    maxItems: 1
+>> +    description: IPCC interrupt used for power-notification acknowledgements.
+>> +
+>> +  interrupt-names:
+>> +    const: dcp-power-rx
+> Drop
+>
+>> +
+>> +patternProperties:
+>> +  '^virtio@[0-9a-f]+$':
+> Best regards,
+> Krzysztof
