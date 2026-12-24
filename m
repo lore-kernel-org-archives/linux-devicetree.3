@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798082545;
-	b=SiBZgKPPj2GTokEfMxCvjkDQ3i9rTMoQCyD+hYh+7699G5KEHHstK101imLqzaHf+YHz
-	 Do7xkowi0pavRq1qAd4QggMkHOFca7YfzgiZAkH0st1NEKkEuYtANKDVa2aGTKTKnzRm4
-	 iVPILloksUgdhskL9nS3lA8ChmGUfo1HnExK+El0hIgw57nSnHBp6noAiH/wuYYPwKXnN
-	 nGpTga+d2sLQGwurcALQSaeZ0hgSv1Fg1QVcZlqtXb6AxF1EeYsHkUI1nJX4YHeZf4B2m
-	 4dXE2DfRM6Mu+kt4erxRDTZcfu/zo2J2czwW/C616kTntF96+RNJ+llDXehqrlnjHmw==
+	t=1798082556;
+	b=SkN2cJ5Gu6lDrrmxExTm/KCENTNoePg4pwfQyViYPbHzMUVk2aLr+1gFIwfitAdFVVfy
+	 Uu2/ZjrnfIPMJrtN3si0XUbaqzv+6fmh4QvD/HxvjYMGnTSZSIbXr6f5mTgBTremNdxuI
+	 xwsi0Bw8nmKe+9LH2SX/GYFkslPyWCOtle1moGI1hb67inUpCAWc8EaTh5J2mORR5w7mu
+	 F3p+g47VjujWu13XJPxNCWGLnSS7aniksldFnrjkY53RLtx3SCKCRka56uwQAyyKXrgBy
+	 w7pyn4+ktreRFtbW3sGu1w+XMb8mmo3gKgHlOKTI1uDccwGizrT6NSTfYhOFVpby3Vg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082545;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=/ITS7sZjfZOeaCgY/TcWzmyLScVbgBjwZRFJK7x685I=;
-	b=YLT1lSPFVWgWqSYVMLM9dNGbYaqUEjeJzq05pPZuZ2+XWIL+7GB8de9kHphMlcKYK3Kf
-	 b2EOOTnC6uatVo12TXRVCtwTSvICqnYL87Db/JBnzfWOMM+1LZbQeGOBNNMy3gOdnPLAu
-	 uFbGpVDB4kq6FgiJ58FpvjxmOW2TsyF8j10W1fll9Bq1JuDFQyi/5EzCoek2aQ1BVAhiH
-	 qh9mN4aPLABSCaCPF8U7QnieQY+m+hJxqhD+slD7BdUX1wbmpXGcWg5WOG7KV9AecgWKe
-	 iyGDUMCAmiHwskaqcU3bDapHDMsNzkSnG2zaIi29MSC6eXXQbr8Z1nG0u9Yo3sMSvMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082556;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MR5/0+myCjvyd69Mf80L1M912o8iTcSwZd8uFe5zhpQ=;
+	b=CFehHqG/0ARhuS7phcT9GfOs8VWWkdnJ3nOEaNfiE4Foov54ndk/mBh3NuANujadnONO
+	 tu9x/j+wrXeNBb14gvl4goW5gWdOJZGSEhiT2jzkIQZ7R9XLOqnl1pRZ0HGcRuKfOeClE
+	 QZa8ZwjI5wNeTNnG0v4o72AxWeEopQAzGcNp3vFBvXibqi2iTAH+2/HN+NyFfhQmdVHOj
+	 hdKAWk0BjBMnqvdgqn3d6FmZKTiWI8QFZpG4v9KGQH5E9bnIiarnVMeaYijt+RwjDl54V
+	 tbjah7aZmDlY8vSqFjBjOBuNVo5VEXSahoBSlS2a7gsvGQOoZ3NRe/0Y1bYK6zRDC0Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n4YI9BP/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPcJEIee;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42DB2606A31F;
-	Thu, 24 Dec 2026 03:22:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E1B606A68B;
+	Thu, 24 Dec 2026 03:22:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4YI9BP/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPcJEIee
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798082544;
-	b=xxdPeW7dI6Kwh6NblNzQC98Kw6b2VsJ8QkJCcH8KxdhjJcqt7Ym/MCQaOLZTiL8sNB7r
-	 9jFS2N2loPvN6kMf3spvCbjGzr4eogng2qqflPbBBUGy8Gq2XhJrTmxyVZFfHYWoMeXsT
-	 OxGOcv70Siyl773nZHcVilmOuLe2RING4k+0PEOh7+I9C/mRrwK+9NP2yBKiSEAXvaR/Z
-	 u9AtJ+kwhUV9NuOa6GV6nocXsNGVFhTNtn6iWV1/sm6BrIJkg1+FDNKfOtw5rwhw1f9t7
-	 GoMnI9/AVF156GWDb7LgLS1wVUp432z5wugCe97vZThyOC6hJB/OxJwF7Ea8OK/ibeQ==
+	t=1798082556;
+	b=1YexPQ5k1niz8f/nL5AmzxftC6ZSIX0sgfi88W/qCLj9VHJJ48eZqUkPJ4Gb8xmiwgGo
+	 LZCewBdlbHBGYByX+XuI70Kv3VPAlYvJPykNh90MdSZrjmgkwS8TzdseR4eJq1xsY0Lpn
+	 qaBNb9Kx0G/3CJxwjPeDhvXCSa/qwWszVNV18WGkIaHAKKMgE6lkEvSCWkE0832BTA033
+	 edEw/C3hZf8JNozv+T8yQFyX6blnvbdeaoqJT3NVNeju0764v2eJGcoE/JxtsnVuxApDR
+	 Pov6LxW5OIxn8myzLsq50jc7kmQ0ARtV60zVedbN4rtNWp3A5aVBmd4Uj+LC94S4jkw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798082544;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=/ITS7sZjfZOeaCgY/TcWzmyLScVbgBjwZRFJK7x685I=;
-	b=eN9wsDnLY/uF3w2UFLL3TawM4d22laX+rwTSbRUPAA+LSSxzx22+B8Mcrfhg0gGfeX5/
-	 MLkhtjM6RebdnREZdqDYv8dw6h97JP/wEG3T1tuA6+YWu+N5TCeCnSZWJ57LXcct4s/Ea
-	 osbvWW2V424IYSE9/zXffLbBBoWameq3/scdqMpFELsoq+T+jhSTW4t/GdUbgMA2pyMxf
-	 5E5wTS+3TJ5LaW5Xx86V8A6Kt0UX0kdP5id5TVTp4xPoiEe3aRuDHi6cZi1r4dnYneu7u
-	 gMtfnER8Bk2zf+KO36NaarTSpe3VE/Q5vfe8yL47xlcMMe4jRkGxd9t0ZqJZKcSY+OA==
+	c=relaxed/relaxed; t=1798082556;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MR5/0+myCjvyd69Mf80L1M912o8iTcSwZd8uFe5zhpQ=;
+	b=G1YylYpxORrGsQAKWKbnSWVsSch3mL8WyJTtPNzwl8ANhExr7j3ljlXoOgDOnIx15ZJq
+	 au58F5yxnOTH1tZ/dvHx23qKTghMTuYqKMwsmMfanwDcAKhyswysYyaAxVhrt/tixaKpr
+	 1Gx5Lem1hV4/3REuGAOYVqTcrsUKwPjHXQuhxK/jvgwngj4P3XIMClmrqW9vqfZ3KEGzx
+	 CE0/2B6PaAG8jXBFY5y4+JdUYiX8f2lBNKDOSrwn87Wm7lXZ7WSvdSC0duVZClCps2Yc8
+	 CGcLm3WCLolTW6QRT3FBE/QjPk639DbiyEQ0NUeMv0DksXoKtMfmZMvBCLr7R9Jy+6Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4B63A1F000D9;
-	Thu, 24 Dec 2026 03:22:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A61B21F008B5;
+	Thu, 24 Dec 2026 03:22:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082544;
-	bh=/ITS7sZjfZOeaCgY/TcWzmyLScVbgBjwZRFJK7x685I=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=n4YI9BP/n7NM8vxrxoG0S0zYw4doULA96YmfMgWyYiDkd2Uw/ZWcnt5K4YGeeBbA0
-	 0I4IgRDFjj1VfE1+Ul2rVtgnxjVqM1r5qRPXEeqO+2wcwgaQZ2jmU25QcmBBtxE9OL
-	 kN68iPC2fossJ/OdLTolaXgT6sFTWeOIyPiwu5p5Kv72GKGb2rLAdJWEHNrMZ2onl9
-	 eWzHf3UYQ/KmZ07bDOLlvvNku/wePkvZvMD2HnkE6+VwrrbduI95hgOpaj18GrjoDV
-	 Lc+ii636gLZtDqHHxExeEBNBbMAlsyTvgk8I/MsFYd80C2zYStjAj9lIpx16zKqlJb
-	 neKfXNpEu9Cww==
+	s=k20260515; t=1798082556;
+	bh=MR5/0+myCjvyd69Mf80L1M912o8iTcSwZd8uFe5zhpQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QPcJEIeeT49QeHA2gLNyESoAEWYfck/R5O1GilfuoP/QD9V7Gc0Rp+JPHpsU52NUn
+	 olyOem3MDERdvbSU9+imZpCr0rwJ43XIeijnrhhL0pYa0nXal134stokMYujsjKCsd
+	 D7bO2DbpLyBOcjjBgiPJoEEfNUNHqnHIX+JD9Oe2WWhFDyARJDQfueb2zB/f/IOmcq
+	 bv2QVUUpoWKUTUt/+E0M865CNMq7wAWBDMKMsjx0Kqa8Mp/eg8A66nIkvfY3w4GsAE
+	 UXmAR9XTBYXBm8Jjvr1lGRM9UHqMIqFVVaUpSSzs7JjaLlA/MCCQyP2LdeZpYPam4/
+	 R7x4hJ77/pbcQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CEE84572ED;
-	Thu, 24 Dec 2026 03:22:23 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 37CE2572E9;
+	Thu, 24 Dec 2026 03:22:35 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Subject: [PATCH v2 0/3] Touchscreen wakeup for the OnePlus 6 and 6T
-Date: Thu, 24 Dec 2026 03:22:22 +0000
-Message-Id: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+Date: Thu, 24 Dec 2026 03:22:31 +0000
+Subject: [PATCH v2] arm64: dts: qcom: sdm845-oneplus-fajita: Route the
+ microphones to MCLK
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,100 +84,91 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WPQRKCMAxFr+J0bZTGWsGV93BYtBAlOhamBcRhu
- Lstrl2+zM/LzywCeaYgzptZeBo5cOsi4HYjqsa4OwHXkQVmqKVEBKvAv1jB2zxp6OBYqFzlJ3M
- oqBZxqfN042kVXssfh8E+qOqTJSWsCQTWG1c1aZRw72jqYT2BKFOo4dC3/rPWGmWS/W0wSshAW
- q3RkjJFrS/k4lM7bkW5LMsXNONe7uIAAAA=
-X-Change-ID: 20261122-b4-rmi4-wakeup-5948487a39ed
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Bjorn Andersson <andersson@kernel.org>, 
+Message-Id: <20261224-b4-fajita-codec-mclk-v2-1-ea85fb076a64@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WPQRKCMAxFr8J0bZRUZNSV93BYtCVIUFunrQwOw
+ 91t8QAuX+bn5WcWgTxTEOdiFp5GDuxsArkphOmVvRFwm1jIUtaIUoKuoFMDRwXGtWTgaR53wD1
+ 2qjrpri4PIq2+PHU8rdpr8+Pw1gOZmF05oVUg0F5Z0+dRxp2lKcJ6SErMoZ5DdP6zlhsxy/70G
+ BEQiCptlMT2qNWFbHpwy040y7J8AdQuEuzuAAAA
+X-Change-ID: 20261122-b4-fajita-codec-mclk-131fa49bf605
+To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
- Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, 
- Vincent Huang <vincent.huang@tw.synaptics.com>, 
- Abel Vesa <abelvesa@kernel.org>, Casey Connolly <casey.connolly@linaro.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Roman Vivchar <rva333@protonmail.com>, linux-input@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
+Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Casey Connolly <casey.connolly@linaro.org>, 
+ Dylan Van Assche <me@dylanvanassche.be>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082543; l=3322;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082554; l=2321;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=trtmBuFiqdxRzumTIh74/wn0XnGvvVFVruDq5X3xXU4=;
- b=jU/dB+V3q1DcNp5GdgZ/yS6ZrEVWS1TSYTl4RzRUrdxrI2h/40gPaLEs01ftFelWMe1kK2FPJ
- ALfPghBknB6Cjb0F+PO6ZUxrdU3nUkpBLASkUgXfZ1OXywlDsZonSYz
+ bh=TUA0CbmkHM1JB9Kq8fx4NVdHYn1sXY1xLTp4XrDW9XM=;
+ b=okJFIhbjr22n37evR6xhQrkVQJaOgGzHQEAgAgo5rqJjXHIewwdXp+cSsaTCXbamz0mQMMdoq
+ vsBvCzO1gbqCVKTvy6QGGbnmpPaGW9T6pC+OMqFqkHcQwbyTahaR1Iy
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
 X-Original-From: Erik Peterson <emcp@enser.io>
 Reply-To: emcp@enser.io
+Content-Transfer-Encoding: 7bit
 
-The Synaptics touchscreen on the OnePlus 6 and 6T is meant to wake the
-SoC from s2idle. The I2C core and the rmi4 driver already handle
-"wakeup-source", but rmi_i2c cuts the controller's supplies in system
-suspend right after it arms the wake interrupt. Unpowered, the
-controller cannot report a touch, and on these phones cutting the
-supplies also raises the attention interrupt, which ends every s2idle
-within a few seconds.
+From: Erik Peterson <emcp@enser.io>
 
-Patch 1 lets the rmi4 binding accept "wakeup-source". Patch 2 keeps the
-supplies of an rmi4 I2C device that may wake the system on in system
-suspend, as edt-ft5x06 does; Loic Poulain posted the same change in
-2021 and it was not applied. Patch 3 sets the property in
-sdm845-oneplus-common.dtsi.
+The WCD934x MCLK is a DAPM supply widget that the codec driver connects
+to nothing, so boards route to it whatever needs it. fajita routes only
+RX_BIAS, which only the playback paths use. A capture-only stream
+therefore powers the microphone input, ADC, decimator and SLIMbus TX
+path, but not the clock they run from, and records digital silence
+until a playback stream has been started.
 
-Patches 1 and 2 are for the input tree and patch 3 for the Qualcomm
-tree. Patch 3 needs patch 1 for dtbs_check, and should not land before
-patch 2: without it, every s2idle on these phones ends at once.
+Route each analog microphone input to MCLK, as starqltechn and
+matebook-e-2019 already do for their digital microphone inputs.
 
-Patch 2 changes the same lines of rmi_i2c_suspend() and
-rmi_i2c_resume() as Roman Vivchar's reset-gpios patch and v3 of Konrad
-Dybcio's drm_panel_follower series, both pending; whichever goes second
-needs a small rebase. Konrad's series turns wakeup off for a touchscreen
-that follows a panel. The one on these phones does not follow a panel, so
-it is not affected.
+The OnePlus 6 (enchilada) has the same routing and probably the same
+problem; it is left alone because it could not be tested.
 
-Tested on a OnePlus 6T on v7.4-rc3 with all three patches. With nobody
-touching the phone, "rtcwake -m freeze -s 30" slept the full 30 seconds
-with no attention interrupt (8 of 8), and "-s 600" the full 10 minutes
-(11 of 11); without patch 2 it came back after 3 to 4 seconds, one
-attention interrupt each time (3 of 3). Tapping the dark phone woke it
-18, 100 and 413 seconds into a 10 minute sleep (3 of 3). With wakeup
-disabled the supplies are cut as before and it slept the full 30 seconds
-(8 of 8). Not tested on the OnePlus 6. On next-20261221,
-dt_binding_check, dtbs_check and a W=1 build of rmi_i2c.c add no
-warnings.
-
+Fixes: b7b734286856 ("arm64: dts: qcom: sdm845-oneplus-*: add audio devices")
+Signed-off-by: Erik Peterson <emcp@enser.io>
+---
+Tested on a OnePlus 6T on v7.4-rc3: with no playback stream open, the
+MCLK widget powers up while RX_BIAS stays off, and the bottom
+microphone records signal instead of all zeros.
 ---
 Changes in v2:
-- Patch 2: add the Fixes tag (sashiko-bot), credit Loic Poulain's 2021
-  posting, drop the code comment, say that the current drawn in suspend
-  was not measured, new subject
-- Patch 1: the changelog says what the hardware does, not what Linux
-  does with it (Rob Herring); subject "Allow wakeup-source", as recent
-  changes to this binding word it
-- Patch 3: wakeup-source with the common properties, before the vendor
-  ones
-- Move the test results from the commit messages to this letter
-- Rebase on next-20261221
+- Each MCLK route before its bias route, as starqltechn and matebook-e-2019 order them;
+  the routes themselves are unchanged
+- Test results below the --- line, not in the commit message
+- Changelog: those boards route digital microphones to MCLK, not analog ones
 - Sent under my real name; v1 went out as EMCP333
-- Link to v1: https://lore.kernel.org/r/20261122-b4-rmi4-wakeup-v1-0-1b662be4a9d6@enser.io
-
+- Link to v1: https://lore.kernel.org/r/20261122-b4-fajita-codec-mclk-v1-1-ee4bca21d8ba@enser.io
 ---
-Erik Peterson (3):
-      dt-bindings: input: syna,rmi4: Allow wakeup-source
-      Input: synaptics-rmi4 - keep supplies on in suspend if wakeup is enabled
-      arm64: dts: qcom: sdm845-oneplus: Mark the touchscreen as a wakeup source
+ arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts | 5 +++++
+ 1 file changed, 5 insertions(+)
 
- Documentation/devicetree/bindings/input/syna,rmi4.yaml |  2 ++
- arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi    |  2 ++
- drivers/input/rmi4/rmi_i2c.c                           | 17 ++++++++++-------
- 3 files changed, 14 insertions(+), 7 deletions(-)
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts b/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
+index e9d1a1c6ac59..7c5a1575e278 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
++++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
+@@ -50,10 +50,15 @@ &bq27441_fg {
+ &sound {
+ 	model = "OnePlus 6T";
+ 	audio-routing = "RX_BIAS", "MCLK",
++			"AMIC1", "MCLK",
+ 			"AMIC1", "MIC BIAS3",
++			"AMIC2", "MCLK",
+ 			"AMIC2", "MIC BIAS2",
++			"AMIC3", "MCLK",
+ 			"AMIC3", "MIC BIAS4",
++			"AMIC4", "MCLK",
+ 			"AMIC4", "MIC BIAS1",
++			"AMIC5", "MCLK",
+ 			"AMIC5", "MIC BIAS3";
+ };
+ 
+
 ---
 base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261122-b4-rmi4-wakeup-5948487a39ed
+change-id: 20261122-b4-fajita-codec-mclk-131fa49bf605
 
 Best regards,
 --  
