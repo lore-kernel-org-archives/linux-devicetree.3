@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798082545;
-	b=FF/eN0EyxGjvkM3yMZD6fp9m6nqxRBoLc/AhgMDIywXbHNROHgxelA0Hv0WeJQ6366Er
-	 Wb5Mk+J94KYAmVaiquz7Pis5RU6EVo/0tcW97hXjK5VDIkx7Fj5g2CIe1Zikp0aK97dN+
-	 JksMltRZfjVaQCfS7NScs4FqMW1PE6ZCQofjJkTIaFLLU3ubpOtlVW9mKWrf9mBDOmWwh
-	 Z4T0wKop6N7/0xhbCrArN3wpqvk5LxdHU/D1qTOTldgroU7JC3pL0zuGJSdGB4Qiy6bUT
-	 R2fTB2L1thzipAgl2o8koHCr01rDUONIZIXUETM3gfLwLibOB4KQl7VVL1hs9b0bOoQ==
+	b=LP7217JhNv6CrngrTv6LRutVCCfoOWffnaGVEvdjWy646oHIZekwD3IGQ4O96RPecOIA
+	 MsDk738nPEFpXlH4r9euVRFBLA0CTYaedRFqu/xXeOM6Mmoev1kuGpZyjlagbnvzWvuNH
+	 TNx6Hg3s/PWIBCkUsjf0Bn02eFJx5mmzFhdulPgrQeJfuCZRNG4Tx8KM8YliMn7zIH7bg
+	 /Sgfunphp87KNCWNtxPZz5xh0CnLCVImnVStDy624SbjuEuzur1P+zBIa8F+u9NLjDLcu
+	 9PoNfWW/JdKxePot8tsQ4RnUSiYSHVkhACgPgeImL2DLALspmI7wevWRAAmf3UAeFMw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798082545;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/jVd7dBuUsn1nagAXhu7CVQf9XjyHIN1Qq8Q+6lP2JQ=;
-	b=aXyXf+U8eT94HIovOQ4ycD72AEg7xDQ73sm7kTEyN/xsQ3NsShun97fMkRa5IrDU02cA
-	 sI2OHwKEcwpVtoerQJKYI2j80xyBWwNMcklZrYDF9BnWyBNke6cO5UdM94jDCoBxC2nXI
-	 1WalDJZgHsMahZBBem6Sn78xnlLW7r9nBRgUrijbGa6Yfx01t9HPBeu0PNnw8FPRl9M+y
-	 GmIWdAflgEKMnHxGmvb2FQIy4tjrin7q0b0JyxqQYslgtb36xIySJen2jUl7B0wDQrn0K
-	 7z1wXahwRD1RRJhOiJ2/x7ahj4eoUiVtFD6UW2mcd/Y8PunNIQa8mEMDJJfFg03qrYA==
+	bh=oX1J2dWpyFsX9rMFjNdLOei5ureRTigeaQI48qeW+kI=;
+	b=QuNA5B044gmmcP+lP1xYCWvjpkkbDGj9eZH/1ejGk3p0SMgmj+x88VHrRshisIv1V9MG
+	 6XahfGEbf/BM2n/b9Uzsug2826mjPdT/vpAtNSH6H4FacIM9c+xiOb6C5h0u/GSliIJcn
+	 4UqFXTOwN5S0fo0M5bdgbVW/PPSlbK/0biG9tiRZSbMMoYkDdJBrkbtcifTb15TszJRWU
+	 pgx8tXG0IcCWYtD7biQxlsr+Mr2WEutFxIY8OeQ3qqTuddvzvHsJZ7IkplxuK9ptKkTJ+
+	 H8qA4TxbPZ4AWuqSANOydmjlm1Cx0tJkaZwUrLCnSlXaZRxoPMicAcfFMl4QTxAHKtg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLKQtdk6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJVDYS6x;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E67606A687;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81F76606A680;
 	Thu, 24 Dec 2026 03:22:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLKQtdk6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJVDYS6x
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798082545;
-	b=uWxivuP/kY+O8WXxsNqMJJLzF+yLRuMV+vWdi5xL1hUf0ngX8rvSFGHVXqeIAFYlQIpv
-	 bIW/Gi2mFOu0E3Cdb5mzmozCkFpE/QgeVb+kDdqrXIV+UVjRkcADspUpHmFSWlweOvnDL
-	 yAsOe2QS9TH2eynQVycAyXEiRuCnz6swb87eA25aUr0XUjcMwQDu12RwpxrRs6q18uvGe
-	 mAAW0+heqZDlNhuYuc6keK9y8CXOJGVlGsP4HiqvLbPCT2u284YOMiYhHAG5+ZMwz9uEl
-	 MtRnQXI11Qyxdf71zehgVzS8ePmTQ1ILXbfVmwTBbI7t68oq/SSAujlqnhNq96euVng==
+	b=KKD3pXwjq8YntiXyx5BYlyPdKCJdx3Kpq9+iKSSTOJAzY/Y6LnEcDiK2AjsS0TCfQSjb
+	 Xjzad+kJXQns4b0Fosnf2HFq045P+KEMr5DAQdn7gQ3fAbDKAPEtR3ScrP+GU5K2yag6/
+	 SG8umBdQ+DJNrc0Xevxc3HrIV215Ba5nd7fo0IE7pbBLWKcIOjILwEYfVi23EPAHL4YZS
+	 zk9ZU+SdAChppSUSL6W7WyqO1iSDM1EaIO9Nc46aa2KvWyySYlGGI/PAlZ1VESqddqmxi
+	 skPaWpJCb2At6s++feJko3sYKY547uz6O9IOHpCSOK+9SS70hgI+Qu7UVBwwWvVBRiQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798082545;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/jVd7dBuUsn1nagAXhu7CVQf9XjyHIN1Qq8Q+6lP2JQ=;
-	b=Ai5HHpPzstMeBibpnYoXR1bMUv5WQ49kKLkqHDxl7oya7VCirgJb1rcpTUTBPd4im3F6
-	 KrRVljy3JiObrRXHYlpMoiVgdJebncToNbYtXXFvx63FkTS8opGLFnWv/wVxpNQBmKmd4
-	 3jERUiiAcxHWpISnkvrlyY0z/6I4Vi+YpjzQGH9dEDGqKLMq+/bSgnnvO71/GF5XrRZ+P
-	 5EhLqhfMdtrFOJp5M4oJWW9Pme1rJSOJyxgMQ6/XqWowUqeQRV2sLNytQNvzSoOD6TRtV
-	 rzWn3mT7PjULJaNtOcru9uPAlKtS9s7HJuep0nVjK0hbL+DjSGiES387IiB4TRUyKUA==
+	bh=oX1J2dWpyFsX9rMFjNdLOei5ureRTigeaQI48qeW+kI=;
+	b=DFVtBspYMciLeRJ+gcqbNalbZP/WS5tMyXJG2a38VCQB4DdyFGiSmR/VP5u/HkHht5wh
+	 mxJ7HKrDEyZt9tbVRqt2p+nXAptrJXgUjCVYJJjWLjCgHIYS1OIazswubACB1AI+46M5i
+	 7uXw/EwwyHp4rbk2BNzMJjm0bWzVGp7HHgg2KHYoql6vJDWqQLoQXuq81CwSFjpiwpMhe
+	 ES5Z0A6n/F6o286B+f60sST7nv4AJn1NQwIA/H5gFlKd1nLd2umEQKZvoKZ11py4cf1Bj
+	 FUVPFFYU5WaSjNwHY2k5G/QXWQmVmU1K9NcUcnBAcTjuAlNglqa2CAhTBcQCdSFkcHg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EDD211F000DC;
+	by smtp.kernel.org (Postfix) with ESMTPS id B8B931F000DB;
 	Thu, 24 Dec 2026 03:22:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798082545;
-	bh=/jVd7dBuUsn1nagAXhu7CVQf9XjyHIN1Qq8Q+6lP2JQ=;
+	bh=oX1J2dWpyFsX9rMFjNdLOei5ureRTigeaQI48qeW+kI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HLKQtdk62rAbiug2FkY4+cDPhUkWOKbJiicH9uqiskQOjMCisE1rKFjPZXPNkayZ0
-	 MKmqXkzsag1x3k97dT2YrD13ekaShU8ePQUB3a77cCfxcTtW3pR4bDB1fL/T91PBt3
-	 w+H8R8LZX3/jcmTGOHCfG5PQoqJBbO3u6apihlu8WnR8JZTQvaa/19K2RGdKzKfcAc
-	 m+ZQRv5jBj4hFuTsRl7on9J2VXL6NenAcTEG44PZ4VPCM1p7ifLaDq8Jh9U1Nqwg80
-	 WOUVYskirMf+iBFuaW51gO+JZ+6vU3fBvw/Utf1wi4LRRwVZ40v1eH/pnlzEALTalf
-	 M/2YXapIsIUvQ==
+	b=KJVDYS6xXClkXBUcpDF1U4LZbmXWaFEWCwfKHWljAyUcbjsMBSFonyHYagvfHjbrX
+	 +2EFpVEzjKmfBhNQeZVjgv4jq4keP/jVRlIgwmocxH1wPb4MtEBazv5G9pZBBIUBVf
+	 mR5mXSIPZeRHV6LLOqk+jab/8guYPImyVHbXO13fLC//vpxWyFKCk3m+CETAsGTkBx
+	 2vW6cQr57bkvElDMrqKff21ZOZ9vgnMt9Kp5Iwz1luhvuW0R+PbYCvFHY5kFV7p/1O
+	 VcjICLRow573bdKksNn+9NRJq5kchyZfW+rzEBIeClIMvA1y7Nmc3rqhE6kPVKejon
+	 y/PY/6d/VfBig==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7FB6D572F8;
+	by lkml.kernel.org (Postfix) with ESMTP id 4AA22572F4;
 	Thu, 24 Dec 2026 03:22:24 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Thu, 24 Dec 2026 03:22:25 +0000
-Subject: [PATCH v2 3/3] arm64: dts: qcom: sdm845-oneplus: Mark the
- touchscreen as a wakeup source
+Date: Thu, 24 Dec 2026 03:22:24 +0000
+Subject: [PATCH v2 2/3] Input: synaptics-rmi4 - keep supplies on in suspend
+ if wakeup is enabled
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-rmi4-wakeup-v2-3-a8e05f66d2ff@enser.io>
+Message-Id: <20261224-b4-rmi4-wakeup-v2-2-a8e05f66d2ff@enser.io>
 References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
 In-Reply-To: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
@@ -100,11 +100,11 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082543; l=1106;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082543; l=2595;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=vYA4X6Er765ulP26zhJ8XymqqvcSRaTOl17go0nl5gg=;
- b=/QVH6vjfqzDMqvzRRtYwunY+brLTbxdg99h79bO/NVb/x7YZLOG9ZCBVOX245FwACt7faiblR
- zNlTpfGc0VCAZw244dSCzY8LuggRsev3XMETK1jvq/flz+h9QO8cYzd
+ bh=C91/m+vYOhdtXw6LqOAO2w5SGlQULfjQ00Gzo0vASnY=;
+ b=nJSkGGP7v86uXYwmo+Y3WqQ8uvYNbq1hUSpzSjY6xNPFi1QtynpH1C5Kg82sRsKoeWACDGPK5
+ xB1Nka79CRnBTzg3krOzKEiFKMYfIYmR01Md7lQO3PKLeO9Cr5kaMsN
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
@@ -114,33 +114,73 @@ Content-Transfer-Encoding: 7bit
 
 From: Erik Peterson <emcp@enser.io>
 
-The touchscreen on the OnePlus 6 and 6T is not marked as a wakeup
-source, so its attention interrupt is not armed for wakeup in system
-suspend and a touch cannot wake the phone from s2idle. Mark it as one.
+rmi_i2c_suspend() arms the attention interrupt for wakeup through
+rmi_driver_suspend(..., true), and F01 selects its wakeup sleep mode,
+but the function then disables the vdd and vio supplies. An unpowered
+controller cannot report a touch, so the wakeup it has just armed can
+never come from the user.
 
-This depends on "Input: synaptics-rmi4 - keep supplies on in suspend if
-wakeup is enabled": without that change rmi_i2c cuts the touchscreen
-supplies in suspend, which raises an attention interrupt and ends every
-s2idle within seconds.
+On a OnePlus 6T (S3706B, falling-edge attention GPIO, vio from a
+GPIO-controlled fixed regulator) with the touchscreen marked as a
+wakeup source, cutting the supplies also raised one attention
+interrupt, and every s2idle ended after 3 to 4 seconds with nobody
+touching the phone.
 
+Keep the supplies on in system suspend when the device may wake the
+system, as edt-ft5x06 does, and skip the matching re-enable and startup
+delay on resume. A device that may not wake is powered down as before.
+The cost is the controller's sleep current while suspended, which was
+not measured.
+
+Loic Poulain posted the same suspend and resume change in 2021 [1],
+together with an unconditional device_init_wakeup(); it was not
+applied. Here wakeup capability still comes from the "wakeup-source"
+property.
+
+[1] https://lore.kernel.org/all/1637085699-1914-1-git-send-email-loic.poulain@linaro.org/
+
+Fixes: 946c8432aab0 ("Input: synaptics-rmi4 - support regulator supplies")
 Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
- arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/input/rmi4/rmi_i2c.c | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
-index a42beda06570..45fb58e7d04f 100644
---- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
-@@ -533,6 +533,8 @@ synaptics-rmi4-i2c@20 {
- 		vdd-supply = <&vreg_l28a_3p0>;
- 		vio-supply = <&ts_1p8_supply>;
+diff --git a/drivers/input/rmi4/rmi_i2c.c b/drivers/input/rmi4/rmi_i2c.c
+index b0b36ddb2760..b522f2fd73d9 100644
+--- a/drivers/input/rmi4/rmi_i2c.c
++++ b/drivers/input/rmi4/rmi_i2c.c
+@@ -296,8 +296,9 @@ static int rmi_i2c_suspend(struct device *dev)
+ 	if (ret)
+ 		dev_warn(dev, "Failed to resume device: %d\n", ret);
  
-+		wakeup-source;
-+
- 		syna,reset-delay-ms = <200>;
- 		syna,startup-delay-ms = <200>;
+-	regulator_bulk_disable(ARRAY_SIZE(rmi_i2c->supplies),
+-			       rmi_i2c->supplies);
++	if (!device_may_wakeup(dev))
++		regulator_bulk_disable(ARRAY_SIZE(rmi_i2c->supplies),
++				       rmi_i2c->supplies);
  
+ 	return ret;
+ }
+@@ -308,12 +309,14 @@ static int rmi_i2c_resume(struct device *dev)
+ 	struct rmi_i2c_xport *rmi_i2c = i2c_get_clientdata(client);
+ 	int ret;
+ 
+-	ret = regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
+-				    rmi_i2c->supplies);
+-	if (ret)
+-		return ret;
++	if (!device_may_wakeup(dev)) {
++		ret = regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
++					    rmi_i2c->supplies);
++		if (ret)
++			return ret;
+ 
+-	msleep(rmi_i2c->startup_delay);
++		msleep(rmi_i2c->startup_delay);
++	}
+ 
+ 	ret = rmi_driver_resume(rmi_i2c->xport.rmi_dev, true);
+ 	if (ret)
 
 -- 
 2.56.1
