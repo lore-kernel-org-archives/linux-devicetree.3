@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798110086;
-	b=Dt1iEM/SpGzYWJ4HD6kdIGSk1gD4hr6dz2ty29g4ogutCoOT2vC7hpAyOmcjZRWuXh4B
-	 oB4VvPRdas6NDOo9+seo6sc0H5uSZeH+s2d3cq6tcofogXxcIlysxLXNwRqrvbddhQIPM
-	 D94v9wtj0ZdQZFMYRM5vt3mg3OC5eVM6luFJVcF/SUf5cGNgedHhqoiOIHk0tCYu2OHq3
-	 VKIp52i06OCbimNCeReQ4Xpi86g2GvX6hjbXxbsuntZgpjZl0tUekeR+FrCxmzHkHSHNB
-	 4zP6PbY+e+23gsF/hD/lHD4F80yvPMwlKMylhIg/ThMdckNp28zEq+ZnKmYIivPCe+A==
+	t=1798110157;
+	b=HJm2UYn1TDsvFlT/tD5224V7DulbKeAVV0MUuvywuOL0sIJp9KyRCAiEHpHly2j9Ltf1
+	 2PgA0C6qNrei9tVsJHfQe5CCWLJVdPzScPD9AH3PDytDgc+yhgPJGFLid3SrGdtHHTOjf
+	 ZwK01D9cROiQCJGHhMqpGUgqLM7WPOua09C4ArVAPUEic15svZdBNyXDVb7mDAJ3u4b3H
+	 ajAd13sLXnswOxB0fqcKxJcW69zO702aSMiHCkFyR7TlQalHujWgNUtEN89dSc5esNuUS
+	 xsrX+5/80fdVPjSVwWVZ01DnJVepnQtavDy5uHTawJLczPSIlSY9vZ4CTGxoWDDrfZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798110086;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/pwHFAXRcMVh6VwoARl6EWu77aw2ncjrUswBx+VXF4g=;
-	b=ItJTqC7WomDSSCEOlXrMI6k8fSHpDNGtELjRpnmQo695xe7/O1h7h6e/dn7DWNzupG9n
-	 ZDZLSa0BUO99MgZCvUYiyIvsP/zJ08t/CjdsMkPcuAKyoL2b5SNxo8RK7Z7PHF5mA7lcJ
-	 n4yteYZ/EDnbIlD3c05usS5wD9m1W9QvZcZGBUCEU/DgpCqDdpTSKV6NzCSZCu9kZ3Tv7
-	 j+IVWA6P8IxkgvjPL4Mx3gTwOApPErtVlYqqkSgLANN5ZVumFGCpO+W8T49ssyFVk0lHQ
-	 lR8vuHQm6BxXbRp2pweMC7U1y2dstNODlHnSPidTkaS02ls3TyAQF1UofC/YsrDaWxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798110157;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=sqFyxJbBpvZru1ACxZaGki0KqOVZ9OAgfww3bMtLGCU=;
+	b=AlW78uOWQJ6A0Q0tuUdZ9EkXSMh9sRT50KDSCH3nB6x8kg685lg6vRE24ffme2PG0yG0
+	 kC3HU76Hprwzrx38tQ0lS1gI0hBXEqnf2VHkAm1IYRFC18oqB39DoRZGZDCr9VuU1Vvpu
+	 LbhC67No3L3Zke0JIUHOEyE+TiShPE2MxxcDNdQKA5sIg2f1ChJQSSyFCRvJ/yQO2gfJI
+	 QN+0I0ucUFhonee7INUueUqWb4nFbkoK72ZuOBDn7Lu/hWlOeJvc8efq2ATlFPDO4Rvm5
+	 bLEur5xPDAAv/leBw3h5U7ITXk6v46ABJbzh55o9ig1NNRlXAaVAiou/ZPUhwbhclkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SzQXjjqq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdfEBlw6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCF6F606A31A
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 11:01:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97492606A31A
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 11:02:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SzQXjjqq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B56391F000DB;
-	Thu, 24 Dec 2026 11:01:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdfEBlw6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE0171F000D9;
+	Thu, 24 Dec 2026 11:02:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798110086;
-	bh=/pwHFAXRcMVh6VwoARl6EWu77aw2ncjrUswBx+VXF4g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SzQXjjqqb1voVUCefr/vioZO3Y8/1mTuW2Gij+Nq2aNcVU4Y8KWr8YWBKF5cWZGNo
-	 huQPFY6+kH3mH2jNsytocwZd5eArF5kTZ2sG7IW2KJ69J3l+RIWMJTWoaoWAvK7Uri
-	 Xt7hj+gViWVr+bOSSrMjgyPFeeT4bicyiUhveT0ahCF05gzmUvxjV9goKLTLwnq6GU
-	 e2O5q7V/o8cskPlMK8TeuaSYU/d1Ro07gXcULXNeTzDU4p1gzTPWWy7+YF0mdoSTbI
-	 y02Nq34AXppRRMF2bL7RnbW/fbbVqbzUY5emldYCMpPRp1DcA+lpK6GFWJBrAL0Hf9
-	 olgJCrXD46yZA==
-Date: Thu, 24 Dec 2026 12:01:23 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ruiqi Liu <Pnut@vip.qq.com>
-Cc: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH 1/2] dt-bindings: soc: rockchip: grf: add RK3588 PMU0 GRF
- and UMS
-Message-ID: <20261224-sly-chowchow-of-glamour-3bc344@quoll>
-References: <tencent_E35C5AB2C2C4E68E1A852560293A9DE6B509@qq.com>
+	s=k20260515; t=1798110157;
+	bh=sqFyxJbBpvZru1ACxZaGki0KqOVZ9OAgfww3bMtLGCU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DdfEBlw6hvGwTr+vOAIJ7ydDnP55w8uNKQGNt1mQsR1uUa2zN7meaTj985TbZzogj
+	 94GXSmgwnCdcfQrLDC3GN9GCg9uXj3iybHN648R9F81nXZmzOS9+PmimYGGfEVuA6N
+	 U4eD/7tZFtyXZ1oU47dKvRz/MBw/IG+JCiJC7EBoBi2vK3UQDHQTW8C1ZypprhQm/V
+	 QpjkSBkfepDEEcmDE50nnX7BQMhZYYH+0iml1R2xyLmOUeioHi+9Qu4ikeAOEriqU6
+	 p2WKe6E2JjRwD6JNakSypf9sTCFC5l4xPmp15QU9q5Nawqf8imYsQTwvPc9OZgQxLy
+	 9UUpT4tBd1XYQ==
+Message-ID: <sashiko-outbox-287215@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/2] drm/panel: ili7807s: Add WLED supply
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arpit Saini" <arpit.saini@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261224-wled-supply-series-v3-2-4ba7851bb5b0@oss.qualcomm.com>
+References: <20261224-wled-supply-series-v3-0-4ba7851bb5b0@oss.qualcomm.com>
+ <20261224-wled-supply-series-v3-2-4ba7851bb5b0@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,46 +60,192 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <tencent_E35C5AB2C2C4E68E1A852560293A9DE6B509@qq.com>
+Date: Thu, 24 Dec 2026 11:02:36 +0000
 
-On Thu, Dec 24, 2026 at 01:27:58AM +0800, Ruiqi Liu wrote:
-> Add the "rockchip,rk3588-pmu0-grf" compatible for the RK3588 PMU0
-> General Register File syscon, which hosts the persistent boot-mode
-> scratch register (PMU0_GRF_OS_REG0 at offset 0x80) used across warm
-> reboots by the BootROM and U-Boot.
-> 
-> Also add BOOT_UMS (REBOOT_FLAG + 12, 0x5242c30c) to
-> include/dt-bindings/soc/rockchip,boot-mode.h and allow "mode-ums" in
-> grf.yaml's reboot-mode patternProperties.  Upstream U-Boot already
-> defines BOOT_UMS with the same value in
-> arch/arm/include/asm/arch-rockchip/boot_mode.h and handles it in
-> arch/arm/mach-rockchip/boot_mode.c to enter USB Mass Storage recovery
-> mode on "reboot ums".
-> 
-> Testing:
-> - Verified with "make ARCH=arm64 DT_SCHEMA_FILES=soc/rockchip/grf.yaml
->   dt_binding_check" (0 errors, 0 warnings).
-> - Verified with "make ARCH=arm64 W=1 CHECK_DTBS=y" and explicit
->   "dt-validate -m" on rk3588-coolpi-cm5-genbook.dtb and
->   rk3588-coolpi-cm5-evb.dtb together with patch 2/2 (0 new warnings).
-> 
-> Tool-assisted development disclosure (per
-> Documentation/process/generated-content.rst):
-> - Research, binding/header drafting, and static schema validation:
->   Antigravity CLI.
-> - Independent cross-vendor audit: completed via OpenAI Codex
->   (gpt-6.3-astra, medium; static & privacy review PASS, 2026-12-23).
-> 
-> Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
-> ---
->  Documentation/devicetree/bindings/soc/rockchip/grf.yaml | 4 +++-
->  include/dt-bindings/soc/rockchip,boot-mode.h            | 2 ++
->  2 files changed, 5 insertions(+), 1 deletion(-)
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] drm/panel: ili7807s: missing panel state guard in
+  ili7807s_bl_update_status()
+- [Medium] drm/panel: ili7807s: wled regulator leaked on DSI error in
+  update_status()
+- [Medium] drm/panel: ili7807s: wled regulator left enabled on unbind or
+  probe failure
+- [Medium] drm/panel: ili7807s: wled enabled before clearing
+  init-sequence brightness
+- [Low] drm/panel: ili7807s: bl_power desync on DSI error during wled
+  disable
+--
 
-And this is 1/2, so where is the rest?
+commit ee10a783a4f897318a474cee985cc0a4463685e6
+Author: Arpit Saini <arpit.saini@oss.qualcomm.com>
 
-Best regards,
-Krzysztof
+drm/panel: ili7807s: Add WLED supply
 
+This commit adds an optional wled regulator supply for the panel's internal
+DCS backlight, enabling it before a non-zero brightness write and disabling
+it after a zero brightness write. It also initializes the backlight powered
+off.
+
+> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili7807s.c b/drivers/gpu/=
+drm/panel/panel-ilitek-ili7807s.c
+> index 12b491b0bca4c..7882290616dab 100644
+> --- a/drivers/gpu/drm/panel/panel-ilitek-ili7807s.c
+> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili7807s.c
+
+[ ... ]
+
+> @@ -156,16 +158,34 @@ static const struct drm_panel_funcs ili7807s_panel_=
+funcs =3D {
+> =20
+>  static int ili7807s_bl_update_status(struct backlight_device *bl)
+>  {
+> -	struct mipi_dsi_device *dsi =3D bl_get_data(bl);
+> +	struct ili7807s *ctx =3D bl_get_data(bl);
+> +	struct mipi_dsi_device *dsi =3D ctx->dsi;
+>  	u16 brightness =3D backlight_get_brightness(bl);
+>  	int ret;
+> =20
+> +	if (brightness && ctx->wled && !ctx->wled_enabled) {
+> +		ret =3D regulator_enable(ctx->wled);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ctx->wled_enabled =3D true;
+> +	}
+
+[Severity: Medium]
+Does enabling ctx->wled here power the backlight while the controller is
+still driving the brightness left by dlc0697_init_sequence()?
+
+During drm_panel_prepare(), ili7807s_on() runs dlc0697_init_sequence():
+
+drivers/gpu/drm/panel/panel-ilitek-ili7807s.c:dlc0697_init_sequence() {
+	...
+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_CONTROL_DISPLAY, 0x24=
+);
+	mipi_dsi_dcs_write_seq_multi(dsi_ctx, MIPI_DCS_WRITE_POWER_SAVE, 0x01);
+	mipi_dsi_dcs_set_display_brightness_multi(dsi_ctx, 0x1fff);
+	...
+}
+
+Because mipi_dsi_dcs_set_display_brightness_multi() encodes little-endian
+(0xff, 0x1f), the controller is already driving a saturated brightness befo=
+re
+drm_panel_enable() calls backlight_enable(). Enabling ctx->wled before
+overwriting that brightness causes a bright flash when a dim level is set.
+
+> =20
+>  	dsi->mode_flags &=3D ~MIPI_DSI_MODE_LPM;
+> =20
+>  	ret =3D mipi_dsi_dcs_set_display_brightness_large(dsi, brightness);
+> =20
+>  	dsi->mode_flags |=3D MIPI_DSI_MODE_LPM;
+
+[Severity: Medium]
+If mipi_dsi_dcs_set_display_brightness_large() fails after
+regulator_enable(ctx->wled) succeeded, is ctx->wled left enabled?
+
+When called from bl_power_store(), returning an error reverts bd->props.pow=
+er
+to BACKLIGHT_POWER_OFF, so later power-off writes are ignored while ctx->wl=
+ed
+stays enabled and hits WARN_ON(regulator->enable_count) on unbind.
+
+Disabling ctx->wled and clearing ctx->wled_enabled on DSI failure when it w=
+as
+just enabled would keep the regulator state balanced.
+
+> =20
+> +	if (!brightness && ctx->wled_enabled) {
+> +		int err =3D regulator_disable(ctx->wled);
+> +
+> +		if (err)
+> +			return err;
+> +
+> +		ctx->wled_enabled =3D false;
+> +	}
+> +
+>  	return ret;
+>  }
+
+[Severity: Low]
+When brightness is zero and the DSI write fails, does disabling ctx->wled
+while still returning ret leave bl_power out of sync with the hardware?
+
+bl_power_store() reverts bd->props.power to BACKLIGHT_POWER_ON on a non-zero
+return even though ctx->wled is now off, causing later BACKLIGHT_POWER_ON
+writes to be skipped as no-ops. Also, if both the DSI write and
+regulator_disable() fail, returning err drops ret.
+
+> @@ -173,16 +193,17 @@ static const struct backlight_ops ili7807s_bl_ops =
+=3D {
+>  	.update_status =3D ili7807s_bl_update_status,
+>  };
+> =20
+> -static struct backlight_device *ili7807s_create_backlight(struct mipi_ds=
+i_device *dsi)
+> +static struct backlight_device *ili7807s_create_backlight(struct ili7807=
+s *ctx)
+>  {
+> -	struct device *dev =3D &dsi->dev;
+> +	struct device *dev =3D &ctx->dsi->dev;
+>  	const struct backlight_properties props =3D {
+>  		.type           =3D BACKLIGHT_RAW,
+>  		.brightness     =3D 0x3fff,
+>  		.max_brightness =3D 0x3fff,
+> +		.power          =3D BACKLIGHT_POWER_OFF,
+>  	};
+
+[Severity: Medium]
+Is setting .power to BACKLIGHT_POWER_OFF enough to prevent powering ctx->wl=
+ed
+or issuing DSI transfers before the panel is enabled?
+
+Without BL_CORE_FBBLANK in props.state, writing 0 to sysfs bl_power before
+drm_panel_enable() clears backlight_is_blank(). Because
+ili7807s_bl_update_status() does not check ctx->panel.enabled or
+ctx->panel.prepared, it enables ctx->wled while the panel is off and in res=
+et.
+
+Sysfs brightness writes while off also still send high-speed DSI writes to =
+an
+unprepared panel, and drm_panel_enable() still enables the backlight if
+ili7807s_prepare() failed. Checking panel prepared/enabled state in
+ili7807s_bl_update_status() (and setting BL_CORE_FBBLANK) would prevent thi=
+s.
+
+[ ... ]
+
+> @@ -252,7 +273,15 @@ static int ili7807s_probe(struct mipi_dsi_device *ds=
+i)
+>  		return ret;
+> =20
+>  	if (!ctx->panel.backlight) {
+> -		ctx->panel.backlight =3D ili7807s_create_backlight(dsi);
+> +		ctx->wled =3D devm_regulator_get_optional(dev, "wled");
+> +		if (IS_ERR(ctx->wled)) {
+> +			if (PTR_ERR(ctx->wled) !=3D -ENODEV)
+> +				return dev_err_probe(dev, PTR_ERR(ctx->wled),
+> +						     "failed to get wled supply\n");
+> +			ctx->wled =3D NULL;
+> +		}
+> +
+> +		ctx->panel.backlight =3D ili7807s_create_backlight(ctx);
+
+[Severity: Medium]
+What disables ctx->wled if the driver is unbound or probe fails while the
+backlight is on?
+
+Neither drm_panel_remove() nor backlight_device_unregister() invokes
+update_status(), so devm teardown calls regulator_put(ctx->wled) with
+enable_count still non-zero, hitting WARN_ON(regulator->enable_count) in
+_regulator_put() and leaving the WLED rail enabled.
+
+Registering a devm_add_action_or_reset() callback right after
+devm_regulator_get_optional() to disable ctx->wled when ctx->wled_enabled is
+true ensures teardown unregisters the backlight first and disables ctx->wled
+before regulator_put().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-wled-suppl=
+y-series-v3-0-4ba7851bb5b0@oss.qualcomm.com?part=3D2
