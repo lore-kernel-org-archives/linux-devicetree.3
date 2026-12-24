@@ -1,73 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109513;
-	b=hZCgN1ZKeyGYF4DbgKaOb3AqXqrjO/MftP83O2k6KxWBqJe9k7DdDvTXqoqSDgObg7gs
-	 ZpvaMS1Kct5sGNEALANdXRVP4kQkvidguumma37nxSc5fRsYnZAl86OQuw/ELVAGvYfdL
-	 aBSfQ0iwfgDAzovuZumf9g2f4xddlHC6TjDrRlUEreFs3NlyC/sSEmUflKDhF5KQfbPj4
-	 rST3xHWZpboEPYqGQ50lG/mBHog6jFSwzUf2KEMehQTRmwVl9N+RV1mWGg2tPmLDG+WXJ
-	 Ly+huCEffoIetvkEbJ9cDHsPMgUTzwYlIGRfci/VgNSkXOOjGsf4e0PUYWvhcm3e3nw==
+	t=1798109514;
+	b=qsfDLIDSO+ri+AeCoB17mbp8OEja3pmISr/nBHjJorgu2YZqWST8x4fnNUUfaFoYNzQo
+	 oRZMv9ehu+CWteKM3FP1CaRH0ycRurhHy46lD9hIHkXdlLsU83mwrW4+3wB7qlqY7BneV
+	 t0ckK76me2a1DKZMLkJbIJF6aXlDVcyUOiha6Jj3nmnU5s5jDe1ZdvGiNt/IS4m6JQNOp
+	 OYkvL41wS6GxAXdao92tZWXDuaRFQ3TLYNVplNM6rssQKugPVMO1rWUhN9TFe8u7yBNmQ
+	 ve0/7JC3l1wafp3By9s3wTjRTZvY4ewzoOT5XAKra2PCCz4onfQBq/DR+NmdZXjbNZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109514;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Proofpoint-Reinject:
-	 X-QCInternal:X-QCInternal:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-QCInternal:X-QCInternal:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=o6iJCJ6RFXuih4LDHSne6yATzA7WTklOGumCN77GTJM=;
-	b=xPqci4beYZx/idmPZOvN3nNOmrBkvSm3cKhoIovYerbvY4LTjgnUSvyExa5z+mBqPInH
-	 azzTNmH63y26Zhm9PSFqJ8MOU36BypVgC7zKp5LQJq0qzEq4Adkbm52QMO+ya9R8GkwK0
-	 DwlmTp+hj02Dt7XyKuYPIQjwt4ZjiMA7k7UQhhc85jSzwI2HtcQq5qSU7TpTkcLrvESKU
-	 XrAtWiDiOC+LSQj9DG1EBzxdcSBwI6psyJusCW0yiqZaTeoDnLp2hWkSf6qppqzIYchud
-	 prYQYO9lU27X5aOf6MoStyxt6w55Y0NzYW+b+I5GKbOv8UNQgdvCz41zZxaGTE/M/kQ==
+	bh=lUQAn1F5F4M/D2tHfwIfxKyUwBKy1P4oUIADThnnBCo=;
+	b=IAbYyTheVKElbiYmiXRS62b7TF4m84zTZbKbbsdTN3YVmKqp8yA9yoiGuAqJiAYYTCXR
+	 NsESblgq5uVeB6ua3NydfCeLGg52VM0j/gvRQc7iK9ZG387CxRUePzAbcMGAuvlSoGD+r
+	 zJyYtnT2psRtd5JF9/cPxLgU/dbhwjMDnrAhUQAfZqceMnnqzKm+rsWgnrUVEqsURWHI2
+	 HkZMroiXZPPcPr2E+Neys6OMy/yHSbc4zzgWA5xF3CCAnod1DaRYeFkvwsTcWArVHbF+q
+	 P2GJGxPNlIbMCLLL+mVb2RNpuOxcHPC0t5CFcGtWUEj5/2iYmCPrlUEREzyZpUE/ayA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=D7zb5SbX;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EfiQmOgV;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79863606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79886606A31F;
 	Thu, 24 Dec 2026 10:51:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79863606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79886606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=D7zb5SbX
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO93bYe1951133;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EfiQmOgV
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO93cV73250560;
 	Thu, 24 Dec 2026 10:51:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	o6iJCJ6RFXuih4LDHSne6yATzA7WTklOGumCN77GTJM=; b=D7zb5SbXyR/BD2Mb
-	Bg9/Y7vgHWuf0yCyqUuqFAwDkAnAH9Z9iS/EfCgpnvGpASNeFp/AI5oTqJf9RgCQ
-	QVz2jD+wHLEGAHYdfujeMQVwuYSblG7GBGMdQciwHz6WQUr8MjNYtg9lYuzuwJr8
-	B0V7pArsKnQOW8heRq92YMrttIyaojXUhqQ0bknOsyr5IVo45tJ2gth5OftcyE5S
-	BoDNZLvbkPMPEbq0GE9PUt0wrRlxgmGiJBBD83uAjA/lpg6Y+/adnlEWR4yqbnZG
-	jAC06zM/2Hblf4IbTcWXiSfcry1gZQr02aJolH1bFKZ5R1txYkW5xtc6j0yGxL82
-	k6kcXQ==
+	lUQAn1F5F4M/D2tHfwIfxKyUwBKy1P4oUIADThnnBCo=; b=EfiQmOgVFCv0OeVr
+	g4hxsSxUvSYVLZEWsjwDFxixCrlAert7/DZX/zvzJDjq8548ZQmYP1GbvUiCGM2t
+	yNSdfYhuz5LIma7ZTNEuxnbMvyCg6pogmagp0i8c0AtJTkDW2obrKa1WgRgFZSdy
+	Qh8Ua51n0EzQIowXt4cog2FyaOOlTvyAU/sjO6FqHVoEb+Rg9kOoOdZVP/yWIV96
+	aV3ejujIZu5XAwHpkJ9dYjuZZGXnCCsxJPKlHjy/0O8N0EwDqhP0DuJNAHXQK9nP
+	IIu6KhvEkEGYXidV4EVW65Xkp2ggoWQRbSUkTI1B6nbqYIhC1XY0PBktgp8nidVb
+	ZaZLZg==
 Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrrpd9tmc-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrd4bv0rm-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
 	Thu, 24 Dec 2026 10:51:39 +0000 (GMT)
 Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOApb5m2352865;
+	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOApb5l2352865;
 	Thu, 24 Dec 2026 10:51:37 GMT
 Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-arpisain-hyd.qualcomm.com [10.147.248.17])
-	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BOApaqC2352854
+	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BOApaFO2352853
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
 	Thu, 24 Dec 2026 10:51:36 +0000 (GMT)
 Received: from hu-arpisain-hyd.qualcomm.com (localhost [127.0.0.1])
-	by hu-devc-hyd-u22-c.qualcomm.com (Postfix) with ESMTP id 9AA69633;
+	by hu-devc-hyd-u22-c.qualcomm.com (Postfix) with ESMTP id 988EE62E;
 	Thu, 24 Dec 2026 16:21:36 +0530 (+0530)
 From: Arpit Saini <arpit.saini@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 16:21:36 +0530
-Subject: [PATCH v3 2/2] drm/panel: ili7807s: Add WLED supply
+Date: Thu, 24 Dec 2026 16:21:35 +0530
+Subject: [PATCH v3 1/2] dt-bindings: display: panel: add optional
+ wled-supply
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -79,7 +80,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-wled-supply-series-v3-2-4ba7851bb5b0@oss.qualcomm.com>
+Message-Id: <20261224-wled-supply-series-v3-1-4ba7851bb5b0@oss.qualcomm.com>
 References: <20261224-wled-supply-series-v3-0-4ba7851bb5b0@oss.qualcomm.com>
 In-Reply-To: <20261224-wled-supply-series-v3-0-4ba7851bb5b0@oss.qualcomm.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
@@ -97,153 +98,82 @@ Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
         devicetree@vger.kernel.org, rajeevny@qti.qualcomm.com,
         Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109496; l=3866;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109496; l=1601;
  i=arpit.saini@oss.qualcomm.com; s=20260929; h=from:subject:message-id;
- bh=qRE73X/pp/qO8sDtvp6podfI4bIvHF8HiVMNsWBKcZE=;
- b=E3CIuNwX7yjshS8309M0oH605BnHnWs2hALumLP2YVBN43Go+ztmJPcGACewMUAhEMgTXvyeC
- momYo5VsQBXCuX6ofYG24H4b887iFs0DrNSA6Tavxw40ptIfKOH7YVe
+ bh=F2QMut2dPas4eW22T2dPeob49LlZZQOFgQd0nXY9xgw=;
+ b=FO9RYL5M5wEgnpfa0nQ3A/6HqY9KSPrMt2ILq8Cf+H9Za9/0l6oNeXy7gORmkBnmXPKv1YM9V
+ RMUn38XYNcmC4yxLEmmD+mPV8iIFEq3iknSiG5ou8hOit0i/tw9Opgs
 X-Developer-Key: i=arpit.saini@oss.qualcomm.com; a=ed25519;
  pk=hAgg8uNgzV2UIXcMolGFuWsdQLeg5F/siao+So2kbBc=
 X-Proofpoint-Reinject: loops=2 maxloops=12
 X-QCInternal: smtphost
 X-QCInternal: smtphost
-X-Proofpoint-ORIG-GUID: XC5lKJjEdFZwbr136687e5xqCVuQ7xjq
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0MyBTYWx0ZWRfXxiyt4FmbBtBf
- szstonet1r25yLnue7dR0RbbQROYQi6nIajDQSsg9v63zF009XWSQ2H3AsfeFt44UmNDBLsjvde
- 4S4QZ2fvC73dBcaKPZqd8gqivvb2xaa0svgQons+go30DzaUYEOvV1ehGBXEvPny+algNrmcQpK
- mkrhw8lFMt2SmElGbdktGy6Rqm9iCEXxuK4BqaKGHug137U20GHGXtqjn6TIRFCKif5RIZKEqR+
- E3F6jeFwRShb3pCstsepbCB9A+X9A5ApDrWoR1pidug3uPmcBBXRNxWmBJ4sLg606x7ZeK8/66L
- pWbo6HFzx1IY57QwI3I7hgv3uNE+TcjhQRgx5XlF6WUf8y2ORKPX0DdY3yabPWzcjmbaGplbMkZ
- 2FndcTncMxH4t46CvKiN4yl8jmkkwmJOVTkRXlzAcKe/KNvUwLgWO3b4Y7YLgqzya2bVwfggWoF
- qjfLIKVkQehNGlwPKiw==
-X-Authority-Analysis: v=2.4 cv=ALtcAUhV c=1 sm=1 tr=0 ts=6b2cf93c cx=c_pps
+X-Proofpoint-ORIG-GUID: 1znTc1J2htCndbQINUOTVOokbd_Ol2bZ
+X-Proofpoint-GUID: 1znTc1J2htCndbQINUOTVOokbd_Ol2bZ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0MyBTYWx0ZWRfX4AIj8S3i85Cm
+ +u9OujWUgD7Ceya4jKxySWIz3hyoHsR0uSCWrbuT1l4avVIITos5wHJXWDSGOkqyGnGQNp8tG83
+ DOKjFR/0P4A80sq16ixsemClD6upmiU=
+X-Authority-Analysis: v=2.4 cv=ANQlMPdo c=1 sm=1 tr=0 ts=6b2cf93b cx=c_pps
  a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
- a=6jWN8yZp3kmgb2opug4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0MyBTYWx0ZWRfXyRHP0mauyp+t
- +D9VhQkZ146OjeiY+qTTW17U1yxfz22OHQvDKT7bqNVrMPKZBHzSC8AMpkYm5Q+CqJnj06enP8R
- AGPNXZyGgyKIhEC5jRKnI/mrR9W48ww=
-X-Proofpoint-GUID: XC5lKJjEdFZwbr136687e5xqCVuQ7xjq
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
+ a=e8xYmHPWO8_PdAaRaMQA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0MyBTYWx0ZWRfX95kVk+hhyupR
+ j8QQj813XWnGtY3wz8zokGkKnYYNJiuYnPudFbyP6eYQh7jtwc5Cex5Cb4BpHcU1S1CLnrIUq+R
+ lMJDIx03PhhomlnR1K+IGh1ngF7NcrSfAN9rHe+2eOOp59it+P+5KL5TucUvTT2MaxRezSzQL16
+ +K1jkdc8ojBllZps2USo4KYNLroDZ7G2NSfZeS/RyYUvrRXXpQNVo5hcgz2NxemVcIgJuhqVXYq
+ HyoqCWqYC439ByAE/FthDp8Oy6/qkd/Xs9OdO05HThkrpIcjL2Ca0h0vcWXOPyeSLbHj52DoLTn
+ QTDVfLjWTmepUNhMfEfqszTp0EcAthgHKu2DoewOPGVduZUnTZBv/61tcvUuhC6KeKHckmbUnw/
+ /8k51n4XtnhkNK7jvJ690FfOJsJpx5U5Qn3oPwRe/HOX3yvrXzXAI2vUOLuxkI8xFg8rrdxdMB1
+ GUT4jpfS92adG52WWzg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 phishscore=0
- malwarescore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240043
+ impostorscore=0 bulkscore=0 adultscore=0 malwarescore=0 phishscore=0
+ suspectscore=0 clxscore=1015 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612240043
 
-On some boards the panel's backlight LEDs are driven by a separate
-WLED driver IC whose enable input has to be asserted before the
-backlight turns on, while the brightness stays under MIPI DCS control.
+On some boards the ILI7807S panel's backlight LEDs are not driven by
+the panel controller itself, but by a separate WLED driver IC on the
+board. That driver's enable input (LCD_BKLT_EN) has to be asserted
+before the backlight turns on, while brightness continues to be set
+over MIPI DCS.
 
-Get the optional wled supply when the panel registers its own DCS
-backlight, and switch it from the backlight update_status() callback:
-enable it before a non-zero brightness is written and disable it once
-the brightness has been set to zero. The WLED driver is then only
-powered while the backlight is lit, also when the backlight is blanked
-or its brightness is set to zero from userspace.
-
-Register the backlight powered off, so that a brightness write before
-the first drm_panel_enable() cannot power the WLED driver while the
-panel is still dark.
-
-The supply is not requested when an external backlight device is
-described in the devicetree, as that driver controls its own power.
+Document an optional wled-supply property so the panel can gate the
+external WLED driver. Boards without one can omit the property and
+keep using the existing backlight handling.
 
 Signed-off-by: Arpit Saini <arpit.saini@oss.qualcomm.com>
 ---
- drivers/gpu/drm/panel/panel-ilitek-ili7807s.c | 39 +++++++++++++++++++++++----
- 1 file changed, 34 insertions(+), 5 deletions(-)
+ Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili7807s.c b/drivers/gpu/drm/panel/panel-ilitek-ili7807s.c
-index 12b491b0bca4..7882290616da 100644
---- a/drivers/gpu/drm/panel/panel-ilitek-ili7807s.c
-+++ b/drivers/gpu/drm/panel/panel-ilitek-ili7807s.c
-@@ -31,6 +31,8 @@ struct ili7807s {
- 	const struct panel_desc *desc;
+diff --git a/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml b/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml
+index ba8c5bbf8ffc..eeb15da4895d 100644
+--- a/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml
++++ b/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml
+@@ -34,6 +34,10 @@ properties:
+     description: Negative LCD bias supply (AVEE), typically -5.5V
+       (range -6.3V to -4.5V)
  
- 	struct regulator_bulk_data *supplies;
-+	struct regulator *wled;
-+	bool wled_enabled;
- 	struct gpio_desc *reset_gpio;
- };
- 
-@@ -156,16 +158,34 @@ static const struct drm_panel_funcs ili7807s_panel_funcs = {
- 
- static int ili7807s_bl_update_status(struct backlight_device *bl)
- {
--	struct mipi_dsi_device *dsi = bl_get_data(bl);
-+	struct ili7807s *ctx = bl_get_data(bl);
-+	struct mipi_dsi_device *dsi = ctx->dsi;
- 	u16 brightness = backlight_get_brightness(bl);
- 	int ret;
- 
-+	if (brightness && ctx->wled && !ctx->wled_enabled) {
-+		ret = regulator_enable(ctx->wled);
-+		if (ret)
-+			return ret;
++  wled-supply:
++    description: Supply for the external WLED driver that powers the panel
++      backlight, in case brightness is managed over DCS
 +
-+		ctx->wled_enabled = true;
-+	}
-+
- 	dsi->mode_flags &= ~MIPI_DSI_MODE_LPM;
+ required:
+   - compatible
+   - reg
+@@ -61,6 +65,7 @@ examples:
+             vddi-supply = <&pm4125_l15>;
+             avdd-supply = <&avdd>;
+             avee-supply = <&avee>;
++            wled-supply = <&vreg_wled>;
  
- 	ret = mipi_dsi_dcs_set_display_brightness_large(dsi, brightness);
- 
- 	dsi->mode_flags |= MIPI_DSI_MODE_LPM;
- 
-+	if (!brightness && ctx->wled_enabled) {
-+		int err = regulator_disable(ctx->wled);
-+
-+		if (err)
-+			return err;
-+
-+		ctx->wled_enabled = false;
-+	}
-+
- 	return ret;
- }
- 
-@@ -173,16 +193,17 @@ static const struct backlight_ops ili7807s_bl_ops = {
- 	.update_status = ili7807s_bl_update_status,
- };
- 
--static struct backlight_device *ili7807s_create_backlight(struct mipi_dsi_device *dsi)
-+static struct backlight_device *ili7807s_create_backlight(struct ili7807s *ctx)
- {
--	struct device *dev = &dsi->dev;
-+	struct device *dev = &ctx->dsi->dev;
- 	const struct backlight_properties props = {
- 		.type           = BACKLIGHT_RAW,
- 		.brightness     = 0x3fff,
- 		.max_brightness = 0x3fff,
-+		.power          = BACKLIGHT_POWER_OFF,
- 	};
- 
--	return devm_backlight_device_register(dev, dev_name(dev), dev, dsi,
-+	return devm_backlight_device_register(dev, dev_name(dev), dev, ctx,
- 					      &ili7807s_bl_ops, &props);
- }
- 
-@@ -252,7 +273,15 @@ static int ili7807s_probe(struct mipi_dsi_device *dsi)
- 		return ret;
- 
- 	if (!ctx->panel.backlight) {
--		ctx->panel.backlight = ili7807s_create_backlight(dsi);
-+		ctx->wled = devm_regulator_get_optional(dev, "wled");
-+		if (IS_ERR(ctx->wled)) {
-+			if (PTR_ERR(ctx->wled) != -ENODEV)
-+				return dev_err_probe(dev, PTR_ERR(ctx->wled),
-+						     "failed to get wled supply\n");
-+			ctx->wled = NULL;
-+		}
-+
-+		ctx->panel.backlight = ili7807s_create_backlight(ctx);
- 		if (IS_ERR(ctx->panel.backlight))
- 			return dev_err_probe(dev, PTR_ERR(ctx->panel.backlight),
- 					     "failed to create backlight\n");
+             port {
+                 panel_in: endpoint {
 
 -- 
 2.34.1
