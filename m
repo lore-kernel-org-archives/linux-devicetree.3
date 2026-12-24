@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798083629;
-	b=hUp+T4XiKOr/Yar6AcdXfkDMdanBOd/5eO4MhAWsbbF7o5ZFlgAphltA+VKOO6C4g2i0
-	 XLe7syNLJpWEQR73glE7C65HjTGE62eEAYjADSQ2xEzzGZ7EfZBy4MLbV+AWcjWye7HGL
-	 AarbbFRXPNuE+4cPngk6uXeV2r95Oak38L7AqOu+fd4Yh0OcEElHtYwFEg1v4iHelAdLl
-	 x4IjXQllNmit4bPYVM4CKv648d1cSXxNpbsIuxhVW4qmvb5rJdwbmkV79jemIzfreIn6c
-	 sYdiDT/nZFs5jA4KiTD3dPYutZ3Z7+boizgCGzV9+ih2gD9GwBvSNj/RSiTvR+fNHhg==
+	t=1798083755;
+	b=IaTOS3uxi3Tdf4adko9vZQRAqeWcLYuwT/PeLiHFIukqAYtu+2hcX6hDLp1OEya1n6ju
+	 6894iH68YijN5XQcaK48KGcdbTV6FJAVrsjyeVFNmHy8AJXhMZr+xLG2l6hlxsSRBeR5X
+	 Rh9Hu5Sp7oDcltos/nFjuSz2ry/xhf8w4tpWA6QEJtL7WqE6DxpNsIwb1wIChRZG1mhNZ
+	 Kr88Su4JCyz3y7ma9+xTT4irLVsDx+7kXQH/IZwRdzvYnXpCk12JFykqHzwv0HM+8BrQ3
+	 gm2powRlqugofNsQnWIbjslz8xY8oTLyoDoIIVJRWCkv9hn+RdSw+1DlV20JFpkDKJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798083629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798083755;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KujvU1elNqNCUl8Lo5C6iEBFNYdZsuMmvyv41oBjbuI=;
-	b=NzyT+OgBO+aWkSltLhCtkOFdozxO/YGkl1BJdEKiuZ14g2P7co4Ks7ODm6cP2rVCnoB2
-	 Zr8s9dn2wbmebTssU350DfFHWUZoh5jezs/HUeCgaAdzk6x4qbzVApqv4GFplNgeMqZgC
-	 OPZFWpwE0x1CyKAcUnscjcC9Kmu0R4c5lRsIk0q2BNHIeZc55Fc09LVd2PDykJgf+/U/S
-	 rX+1QkjyLHJEH2MdqGbIXzWbyyKjbr1Ymp6tPwUaK+CLxdbNdosrqQNkAC616jR3ddCw/
-	 fR2v88bdj6loJ2PaNZK8J5zAfAhR45jSUtXaor6kxLngKcDYV3otQ14EF8ffr6dS/tQ==
+	bh=Fxhtj6vL+D3D0wpmn6L1CGePPm85EbI8vbbU5kTeouY=;
+	b=VdkGiX0ZNrirHMux2Ha4a4yrZo67fZQIj+7x69876JGi9lbvtLGsa+lVUJAVGeU5XRGz
+	 0RFuN2aj+hvnWuQYG4YLQbs/KO1gzlx0VpTolZ0fTYIVoyY5HDsboMZs6fRrBy3mEWfXP
+	 EdzQbrRk3jwiTbOAlh6cZiveAWNyYTEf38A6GTfwy5dDZ/21UwFSgc8djTvX/U5RBeS5W
+	 nwuMPNYTNlQMjKs/WpaPaS4WyFILyvv7hSIVXT05KctVBq7eBicAuj1pm/ytGM3f6Vi1P
+	 Nr7GUT0zORIFoYR123nr0xjsGAJlFIp8n+7v1pkhIV/uZIIM0HTJDfrtOq8cLrdJ5/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaMEOohm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6IlflY0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E85606A31A
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 03:40:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6DB606A31A
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 03:42:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaMEOohm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 804ED1F000DA;
-	Thu, 24 Dec 2026 03:40:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6IlflY0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E5A61F000D9;
+	Thu, 24 Dec 2026 03:42:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798083628;
-	bh=KujvU1elNqNCUl8Lo5C6iEBFNYdZsuMmvyv41oBjbuI=;
+	s=k20260515; t=1798083755;
+	bh=Fxhtj6vL+D3D0wpmn6L1CGePPm85EbI8vbbU5kTeouY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jaMEOohm8bL/A2oG2aN+PQA5JSUU+2ZLhLCpKZpYTUoDSx91oje3M7NZuydg3WH2U
-	 GPfhth/fzn0npabYDi25xZYOelpwWzFYfRy6jS8OpjkUJAw4x3qD/5GvpBDFpOrPnz
-	 Ke3psMl6V8mDmqxVVVUR1DkhdKRVcbCJtksi1EaZyxFDPbzhwuYsVjjFhomrlTiwjO
-	 532BybPk0GnwjbyyE3sAlfSbexoYSL2shZceHJGI+D5mmTxII2s1iJp1Y80BRXQvVI
-	 hHl6hL5fcQN+civ3wHCozxy7z9AlalPJrfaVP5pWgEe6ts8PFsvjQrf936J/Qhnvlg
-	 p37Xp2Mf3MWgg==
-Message-ID: <sashiko-outbox-286830@kernel.org>
+	b=a6IlflY0RSJOKtnHmTMPOw4yFAQETo02a5RC7n0QTk4eLod5zRvkmmF/iITjZXtiA
+	 yzcOeiNgSquEZE0iWcP3Tu1SHbdC0zkqkLRcM813k529iMUeE5XXoTZDWth5vv86HP
+	 5ZM5oEhhX7636mWko8JLnzRTzGy8A+lRS3IXnAbeL3I5NuUTTzWFVD7/8+bs3943V7
+	 uJ1wZBdW3di3iR/3fWzEUrDUBhsvewwpo5FF7z0KN7fEpQKl78au+0UpJDKWyIgp0v
+	 BoJdgX7Q1Eux+kopDu+bhHK/Glv3XBACjxa5Y+dylEjtOkY9VwF0lk8XqKg3hu9Rde
+	 ZKLzWwUDa+Tpg==
+Message-ID: <sashiko-outbox-286831@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] media: i2c: dw9807-vcm: Add power supplies
+Subject: Re: [PATCH v2 6/6] power: supply: max17042_battery: Write the
+ io-channel temperature to the gauge
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Erik Peterson" <emcp@enser.io>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261224-b4-dw9808-v2-3-bd526d8a1176@enser.io>
-References: <20261224-b4-dw9808-v2-0-bd526d8a1176@enser.io>
- <20261224-b4-dw9808-v2-3-bd526d8a1176@enser.io>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261224-b4-max17042-v2-6-56e1d576995b@enser.io>
+References: <20261224-b4-max17042-v2-0-56e1d576995b@enser.io>
+ <20261224-b4-max17042-v2-6-56e1d576995b@enser.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,139 +61,123 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 03:40:27 +0000
+Date: Thu, 24 Dec 2026 03:42:34 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] media: dw9807-vcm: race on current_val between
-  dw9807_set_ctrl() and PM
-- [Medium] media: dw9807-vcm: stale full_power check in dw9807_probe()
-  err_power_off
+- [Medium] power: supply: max17042_battery: unclamped MAX17042_TEMP
+  write can wrap s16
+- [Medium] power: supply: max17042_battery: temp_work bypasses
+  init_complete during POR
 --
 
-commit 20296d3aa2ef591da2ad06897217b5d2aa7e10cf
+commit b6b80b18cfd3f597ce80f3d07ecd7cb00867cbe8
 Author: Erik Peterson <emcp@enser.io>
 
-media: i2c: dw9807-vcm: Add power supplies
+power: supply: max17042_battery: Write the io-channel temperature to the ga=
+uge
 
-This commit adds vdd and vio regulator handling to dw9807-vcm, enabling them
-during resume with a 5 ms settle delay and disabling them on suspend or
-resume error.
+When CONFIG.TEX is set and temperature comes from an IIO channel, this
+commit writes the temperature reading to MAX17042_TEMP on reads, probe,
+resume, and every 20 seconds via a deferrable work item.
 
-> diff --git a/drivers/media/i2c/dw9807-vcm.c b/drivers/media/i2c/dw9807-vc=
-m.c
-> index 840f08d698d26..f4448288b210e 100644
-> --- a/drivers/media/i2c/dw9807-vcm.c
-> +++ b/drivers/media/i2c/dw9807-vcm.c
+> diff --git a/drivers/power/supply/max17042_battery.c b/drivers/power/supp=
+ly/max17042_battery.c
+> index 339f2b32f3cf3..5fb313c362938 100644
+> --- a/drivers/power/supply/max17042_battery.c
+> +++ b/drivers/power/supply/max17042_battery.c
 
 [ ... ]
 
-> @@ -232,11 +241,21 @@ static int dw9807_vcm_resume(struct device *dev)
->  	const char tx_data[2] =3D { DW9807_CTL_ADDR, 0x00 };
->  	int ret, val;
+> @@ -144,6 +149,15 @@ static int max17042_get_temperature(struct max17042_=
+chip *chip, int *temp)
 > =20
-> +	ret =3D regulator_enable(dw9807_dev->vdd);
-> +	if (ret)
-> +		return ret;
+>  		/* millidegree Celsius to tenths of a degree */
+>  		*temp /=3D 100;
 > +
-> +	ret =3D regulator_enable(dw9807_dev->vio);
-> +	if (ret)
-> +		goto err_vdd_off;
-> +
-> +	usleep_range(DW9807_POWER_SETTLE_US, DW9807_POWER_SETTLE_US + 1000);
-> +
->  	/* Power on */
->  	ret =3D i2c_master_send(client, tx_data, sizeof(tx_data));
->  	if (ret < 0) {
->  		dev_err(&client->dev, "I2C write CTL fail ret =3D %d\n", ret);
-> -		return ret;
-> +		goto err_vio_off;
+> +		/*
+> +		 * With CONFIG.TEX set, the gauge uses its Temp register, which
+> +		 * only the host writes, for the TALRT_Th alerts and for its
+> +		 * temperature compensation. 1/256 degree Celsius per LSB.
+> +		 */
+> +		if (regmap_test_bits(map, MAX17042_CONFIG, MAX17042_CONFIG_TEX) > 0)
+> +			regmap_write(map, MAX17042_TEMP,
+> +				     (u16)DIV_ROUND_CLOSEST(*temp * 256, 10));
+>  		return 0;
 >  	}
-> =20
->  	for (val =3D dw9807_dev->current_val % DW9807_CTRL_STEPS;
 
 [Severity: Medium]
-Can concurrent VIDIOC_S_CTRL calls race with dw9807_vcm_resume() on
-current_val and wrap the 10-bit DAC value to 0?
+Can the cast to u16 wrap MAX17042_TEMP when the thermistor reads outside
+[-128.0, +127.9] C?
 
-dw9807_set_ctrl() updates current_val under ctrls_vcm._lock and returns 0
-without writing the DAC whenever pm_runtime_get_if_in_use() sees a status
-other than RPM_ACTIVE.  The regulator enables and 5 ms settle delay widen
-the RPM_RESUMING window, and dw9807_vcm_resume() re-reads current_val on
-every loop iteration without holding ctrls_vcm._lock:
+MAX17042_TEMP is a signed 16-bit register at 1/256 C per LSB (S16_MIN to
+S16_MAX).  In-tree thermistor tables such as adcmap7_100k in
+drivers/iio/adc/qcom-vadc-common.c report up to 130048 mC (*temp =3D=3D 130=
+0),
+which scales to 33280 (0x8200) and wraps to -126.0 C.
 
-CPU0                                CPU1
-dw9807_open()
-  rpm_resume() -> RPM_RESUMING
-    dw9807_vcm_resume()
-      val =3D current_val % 16 (0)
-      dw9807_set_dac(0)
-      usleep_range(...)
-                                    dw9807_set_ctrl(1023)
-                                      current_val =3D 1023
-                                      pm_runtime_get_if_in_use() -> 0
-                                      return 0
-      val < current_val + 15 (1038)
-      ...
-      dw9807_set_dac(1024)          <-- wraps to 0
+Wrapping an over-temperature reading to a negative value suppresses the
+high-temperature alert (TMX) and feeds an inverted temperature into
+ModelGauge compensation.  Extreme faulted readings also overflow signed
+32-bit int in *temp * 256 before the division.
 
-Because dw9807_set_dac() masks data to 10 bits, val =3D 1024 drives the lens
-to 0 instead of 1023.  If dw9807_set_ctrl() runs after the ramp loop finish=
-es
-but before rpm_resume() sets RPM_ACTIVE, the focus update is lost while V4L2
-caches the new value; dw9807_vcm_suspend() also reads current_val without
-ctrls_vcm._lock.
+Clamping *temp before scaling and clamping the scaled result to
+[S16_MIN, S16_MAX] before casting to u16 avoids both.
 
 [ ... ]
 
-> @@ -274,6 +300,16 @@ static int dw9807_probe(struct i2c_client *client)
->  	if (!dw9807_dev)
->  		return -ENOMEM;
+> @@ -1591,6 +1624,15 @@ static int max17042_probe(struct i2c_client *clien=
+t, struct device *dev, int irq
 > =20
-> +	dw9807_dev->vdd =3D devm_regulator_get(&client->dev, "vdd");
-> +	if (IS_ERR(dw9807_dev->vdd))
-> +		return dev_err_probe(&client->dev, PTR_ERR(dw9807_dev->vdd),
-> +				     "failed to get vdd regulator\n");
+>  	chip->irq =3D irq;
+> =20
+> +	if (chip->temp_chan) {
+> +		INIT_DEFERRABLE_WORK(&chip->temp_work, max17042_temp_worker);
+> +		ret =3D devm_add_action_or_reset(dev, max17042_cancel_temp_work,
+> +					       chip);
+> +		if (ret)
+> +			return ret;
+> +		queue_delayed_work(system_freezable_wq, &chip->temp_work, 0);
+> +	}
 > +
-> +	dw9807_dev->vio =3D devm_regulator_get(&client->dev, "vio");
-> +	if (IS_ERR(dw9807_dev->vio))
-> +		return dev_err_probe(&client->dev, PTR_ERR(dw9807_dev->vio),
-> +				     "failed to get vio regulator\n");
-> +
->  	v4l2_i2c_subdev_init(&dw9807_dev->sd, client, &dw9807_ops);
->  	dw9807_dev->sd.flags |=3D V4L2_SUBDEV_FL_HAS_DEVNODE;
->  	dw9807_dev->sd.internal_ops =3D &dw9807_int_ops;
+>  	ret =3D regmap_read(chip->regmap, MAX17042_STATUS, &val);
+>  	if (ret)
+>  		return dev_err_probe(dev, ret, "failed to read status\n");
 
 [Severity: Medium]
-Can the err_power_off path in dw9807_probe() now leak enabled vdd and vio
-regulators or double-disable them?
+Should temp_work wait until chip->init_complete is set before touching
+the gauge?
 
-dw9807_probe() enables runtime PM before v4l2_async_register_subdev(), but
-err_power_off checks the stale local full_power flag:
+max17042_probe() queues temp_work immediately before checking
+STATUS_POR_BIT, and neither max17042_temp_worker() nor max17042_resume()
+checks chip->init_complete as max17042_get_property() does.  When
+STATUS_POR_BIT is set, temp_work can race with max17042_init_worker():
 
-drivers/media/i2c/dw9807-vcm.c:dw9807_probe() {
-    ...
-err_power_off:
-	pm_runtime_disable(&client->dev);
-	if (full_power) {
-		dw9807_vcm_suspend(&client->dev);
-		pm_runtime_set_suspended(&client->dev);
-	}
-    ...
-}
+CPU0 (probe / init_worker)         CPU1 (temp_worker)
+max17042_probe()
+  queue_delayed_work(temp_work, 0)
+  STATUS_POR_BIT set
+  schedule_delayed_work(work, 0)
+                                   max17042_temp_worker()
+max17042_init_worker()               max17042_get_temperature()
+  max17042_init_chip()                 regmap_test_bits(CONFIG, TEX)
+    ... POR init ...                     <-- races with POR init
+    writes MAX17042_CONFIG (TEX=3D1)
+  WRITE_ONCE(init_complete, true)
 
-If v4l2_async_register_subdev() exposes the subdev node via
-__v4l2_device_register_subdev_nodes() and then fails on a later step while
-userspace opens the node, dw9807_open() enables vdd and vio.  With
-full_power false, err_power_off skips dw9807_vcm_suspend(), triggering
-WARN_ON(regulator->enable_count) in _regulator_put() and leaking the
-regulator use count on shared camera supplies.  With full_power true, an
-open and close before the failure suspends the device first, and
-err_power_off then double-disables vio and vdd.
+This issues I2C traffic to MAX17042_CONFIG and MAX17042_TEMP during DNR
+polling, hibernate exit/restore, and model refresh.
 
-Checking !pm_runtime_status_suspended(&client->dev) under CONFIG_PM,
-matching dw9807_remove(), would keep the regulator counts balanced.
+Because POR clears CONFIG.TEX until max17042_init_worker() programs
+config_data, the initial run also sees TEX cleared and skips writing
+MAX17042_TEMP.  Since max17042_init_worker() does not kick temp_work
+when init finishes, MAX17042_TEMP stays stale for at least 20 s.
+
+Gating max17042_temp_worker() and max17042_resume() on
+READ_ONCE(chip->init_complete), and starting temp_work only once
+init_complete is set in max17042_probe() or at the end of
+max17042_init_worker(), would avoid both problems.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-b4-dw9808-=
-v2-0-bd526d8a1176@enser.io?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-b4-max1704=
+2-v2-0-56e1d576995b@enser.io?part=3D6
