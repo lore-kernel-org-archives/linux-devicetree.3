@@ -1,82 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.105
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798128222;
-	b=Ldacdwu0YOIGx4O12dMTQkK5kXmbDLYUBNMQT5Ol/Xn4+db9eK4eXVnZMzt/Db4T+5Kn
-	 VSa/JzuMmThyKbAV4NJGnN66lgWaUqk7J5xOnrcD10hg+v0TIpGeYeKk8aqoYrWjk980j
-	 zIjsT+5uQffSsnK1eUJeJymnHBM37irYKTWCUzlIRytWDlguffuWnE+VDNv51ZTfNSHRL
-	 9LmAha9n/qdOztPpooOAVfeRkwW967AmgT481ZS28Aek8D9ymwO4QsEvVKjMV2UqpPFFk
-	 ZaaU9urdIaHe+eP2jYpwfroSMR0nW1dcGLmyOKzA6PefY4hz7A0J/wVU3ll1ALEkgBg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798128222;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Subject:From:To:Cc:Date:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:
-	 References:X-Mailer:Thread-Index:Thread-Topic:X-Original-Mailer:
-	 X-Wm-Sent-Timestamp:Message-ID:Feedback-ID:X-SES-Outgoing;
-	bh=JCtt1X64Ku3wrBabfTh/snQ6Az0ZRsXi5qR2SPqKPi8=;
-	b=ReGBaJEMq3fMGHo/PB29RuSijPLb/o8MfxS02Hv6dpcxTSpyP+nY4tBH3dEn9ttrpNee
-	 ZhddECn/yMSJ1E6nsSVIUtnBhZfM76GtkSwp41z+pmFV76tQxTc72urAo6ZsNxjgjKuW0
-	 Y/sfY9h7kxxfK8kfM3lVL3rdS/TOsshyou3dzMZdX49nBGZVfwhPqrAwPeYtnDtITFwpC
-	 569rAWUoSypmQDlDTWCEVgi2ZEeDz2RwvWrbeVticY1WNsGhShiG/RzoZGQcI5TY9NzvF
-	 XfaMaYjWH7lZ6YMPsSi0//W1+vvlfqCbhT5976QfltPYXIo2vGXbfrNRbfnF4qT1CVg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morkel.me;
-	spf=pass smtp.mailfrom=mail.morkel.me;
-	dkim=pass header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=FQ0pKTFQ;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=FTYUS8wF;
-	arc=none smtp.remote-ip=54.240.27.105
-Received: from a27-105.smtp-out.us-west-2.amazonses.com (a27-105.smtp-out.us-west-2.amazonses.com [54.240.27.105])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798129161;
+	b=v2BmCT1xYLTgn1ScJg5BCEI41fW+KXlzRa7cqzxdGse2TNplH6aAcTAFbu/CHZ7S8cC5
+	 PTLRZAeQ4TEILcn3jlwhurjk5NOWW61sDwkY+eo0/xUywnRErABrPtDX1My9xFait5gFb
+	 1k9NxZtABzwoUOO0P/SgKLZ53IfMZOIhHTn4fMz3Sw/g8RZtYpDWFpmV22RwsZ9KJ9EvW
+	 1eev2z5LPisEKA3FVPS65xu8Zbjg/9KyxsLJI6YF+eCdFrjGNHqfXgNQ0Tg0RINjoW+CJ
+	 qYr0heZi7+W8LU8uJi3XjBx9uQqUI3bbQKdfxnihhGOTChZDwTAg4A7FTnpZ7kRw10A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798129161;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kmDzYiinSJThwQffhcRw1v+T9FGSUzgaXwvzR/7QRsM=;
+	b=UDZ/bJSH7PMtTuRpV2ATk+fSNfifZIc502CBmzltBAIaJGb7IgZZUeWnjtyQBx+TaEda
+	 1u6zY/AfRv59L3ePL9ObAB+OgVReKsUrXeiwFAQHAzYYPYakszliFTRdUcyr2hO35nxi5
+	 wzjtzLDjhxl1V/VABD7IGfuPA8soaUNOXxG8VSnmZgE9O/IJkRqp2VOTy8ViBLWCv+LOb
+	 TRByBJC531gwQphLtiBIwNtVV1jM6LBUuIknCeahgf7L+JjaEklFFZKd4isS4vLfkVj/0
+	 HHkyNkTv8IONCoi74nD/Jb8TvbhOJhOuL8fEFlKPnD4ECobzyS+jlMoN3BSUKqmuXTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aqdfp8Gt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECEB3606A333
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 16:19:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aqdfp8Gt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798129160;
+	b=IqVuDilb2JAoVaIQe8j0ixgz3JQ+oGvC7cCLOP+2ofhNapufpJHCLkwhlF9FOZpvdRED
+	 xo1gQctp29udLqfqqc8JM4qaCZA9eKjCZQWYTwV4TvRs186z0BSiw1BzKOTY6YJYi2P7z
+	 HP1zbG9DHJuE8mgfdDRfwGhm2FFHZxVfvqHZrojLbqRKmcbVkSZBNqzJ0PG80XzCA/dwU
+	 qwGLywXSgXHSchnWHsw6xUuRk0HJl3DuQAVo6JkR3xdRBAJOGUAd70TW69Tx9toEXugnK
+	 N8iNpqKaiq3n4fYqnGe56MSq3jc9sib098sYTzpO3hIH8cU7O+pkAdf2u0redCx4GWA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798129160;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kmDzYiinSJThwQffhcRw1v+T9FGSUzgaXwvzR/7QRsM=;
+	b=VyUpSCJT80u0A8DoyOIJtQ8vDr8oVuigwQHgRlFEru5XG16K7uJqDy1PpKBJjHV7Pru+
+	 Ro5/LCL0OICSRVsaOng1sm4cZuunlsiIkUNZF8eESm1EWuZOn/P/cggaFl2KIeYeceXYo
+	 aMYAZ5D3s+89mmNEFAszw8HDjQCy8bCiJj4F8ZR+pslxPBrN4e8MSrYW+mIKJ7NmTXQGJ
+	 9E98yZlOobB/BblusKT+CFm6GS8zh7W0ulm9jg+dX3deH6cfJHlEwcapEZlk6OULxMGnf
+	 Cc+2IAEzgubAA3Tq6dxyQ3YKdMUk++9C9dxxYnvMw/4E8te+v/TBeJrJtcVWO8TAX2w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264AA606A337;
-	Thu, 24 Dec 2026 16:03:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 264AA606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=morkel.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.morkel.me
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=FQ0pKTFQ;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=FTYUS8wF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=7oifpgmfn7jta425joldfbiugvoaoocy; d=morkel.me; t=1798128221;
-	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id;
-	bh=JCtt1X64Ku3wrBabfTh/snQ6Az0ZRsXi5qR2SPqKPi8=;
-	b=FQ0pKTFQvSuZ3f3pHfPwmyQLWOZb8NGR1IXmAVJlX/Guk+9/pyJXavL5+xSKqjCU
-	cz5RPUI/+L/lDoE76hBx2CDRISBck9qRU5PP+8hQxScWzNyKFuNx7kmYyA583tcEBES
-	FwI6btMHT6iUzwdRJkU0LFndp9z/eZqoQ5ebyYjw=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798128221;
-	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id:Feedback-ID;
-	bh=JCtt1X64Ku3wrBabfTh/snQ6Az0ZRsXi5qR2SPqKPi8=;
-	b=FTYUS8wF5uokBPnXjjP93LyHmuTVMGCHkWKz/qnJeHuPJTGDgtmjnkztUiCMpU0u
-	haGn80b/fKh9Jd0PBA4BxbXgvt54FL99cew1d/1fvRqT1nSzYW6I96aAL5zCJFAq++u
-	qujm9lmtHTYlmock0WaZ54SbGn/FLQ5wIDlmt60w=
-Subject: Re: [PATCH net-next v27 13/15] dt-bindings: net: pcs: Document
- support for Airoha Ethernet PCS
-From: =?UTF-8?Q?John_Morkel?= <john@morkel.me>
-To: =?UTF-8?Q?Andrew_Lunn?= <andrew@lunn.ch>
-Cc: =?UTF-8?Q?Christian_Marangi?= <ansuelsmth@gmail.com>, 
-	=?UTF-8?Q?Russell_King?= <linux@armlinux.org.uk>, 
-	=?UTF-8?Q?Heiner_Kallwe?= =?UTF-8?Q?it?= <hkallweit1@gmail.com>, 
-	=?UTF-8?Q?David_S=2E_Miller?= <davem@davemloft.net>, 
-	=?UTF-8?Q?Eric_Dumazet?= <edumazet@kernel.org>, 
-	=?UTF-8?Q?Jakub_Kicinski?= <kuba@kernel.org>, 
-	=?UTF-8?Q?Paolo_Abeni?= <pabeni@redhat.com>, 
-	=?UTF-8?Q?Maxime_Chevallier?= <maxime.chevallier@bootlin.com>, 
-	=?UTF-8?Q?Willem_de_Bruijn?= <willemb@google.com>, 
-	=?UTF-8?Q?Simon_Horman?= <horms@kernel.org>, 
-	=?UTF-8?Q?Rob_Herring?= <robh@kernel.org>, 
-	=?UTF-8?Q?Krzysztof_Kozlowski?= <krzk+dt@kernel.org>, 
-	=?UTF-8?Q?Conor_Dooley?= <conor+dt@kernel.org>, 
-	=?UTF-8?Q?Philipp_Zabel?= <p.zabel@pengutronix.de>, 
-	=?UTF-8?Q?Lorenzo_Bianconi?= <lorenzo@kernel.org>, 
-	=?UTF-8?Q?John_Crispin?= <john@phrozen.org>, 
-	=?UTF-8?Q?Andrew_Lunn?= <andrew+netdev@lunn.ch>, 
-	=?UTF-8?Q?netdev=40vger=2Ekernel=2Eorg?= <netdev@vger.kernel.org>, 
-	=?UTF-8?Q?linux-kernel=40vger=2Ekernel=2Eorg?= <linux-kernel@vger.kernel.org>, 
-	=?UTF-8?Q?devicetree=40vger=2Ekernel=2Eorg?= <devicetree@vger.kernel.org>, 
-	=?UTF-8?Q?linux-arm-kernel=40lists=2Einfradead=2Eorg?= <linux-arm-kernel@lists.infradead.org>, 
-	=?UTF-8?Q?linux-mediatek=40lis?= =?UTF-8?Q?ts=2Einfradead=2Eorg?= <linux-mediatek@lists.infradead.org>
-Date: Thu, 24 Dec 2026 16:03:41 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id 009CE1F000E4;
+	Thu, 24 Dec 2026 16:19:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798129160;
+	bh=kmDzYiinSJThwQffhcRw1v+T9FGSUzgaXwvzR/7QRsM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Aqdfp8Gt9YxNEbi7pqHQ0yun+vcyKid7sTDWZfmPya5MDeBW2gOxgSdKYpq4ZJxRo
+	 AeduPBlHkeMaC0IZUzB0yId5Z938lQwlFM5aIOs0oBvQQrET9YWo0rUN863esO8zCG
+	 DAk3G5giJi4C95RFIbm8CmTnAyHN8XSOt0N/KQd/vjyZDrys4ZJk8wGAH2OS1GRpF6
+	 TNrgahHH+WXYttt6sB2rXLM1qHso/09ULEwA0s7JVO1RWQ2T/KrzVYusfgOlRpP2h0
+	 mg2kJt+J8RLv7WluvChcNHad5LMeF/U7WEeU99T4gv5+OuoVFOvaLQWCPjvZ51ChDE
+	 nrkogxBChrrhQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8294E575FD;
+	Thu, 24 Dec 2026 16:19:19 +0000 (UTC)
+From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
+Date: Fri, 25 Dec 2026 00:19:18 +0800
+Subject: [PATCH v2 2/3] dt-bindings: soc: rockchip: grf: Add USB mass
+ storage reboot mode
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,41 +82,73 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-b4-rk3588-reboot-mode-v2-2-0135b767204d@vip.qq.com>
+References: <20261225-b4-rk3588-reboot-mode-v2-0-0135b767204d@vip.qq.com>
+In-Reply-To: <20261225-b4-rk3588-reboot-mode-v2-0-0135b767204d@vip.qq.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, Ruiqi Liu <Pnut@vip.qq.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798129158; l=1854;
+ i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
+ bh=6PcwazLLNTPl3UFvW0/Zaob62k+Fp0bYd7WIKwTQQGQ=;
+ b=hgeHKaS9A/x3MSmGixuoxQuTSYxaguzg93svYZwZzg38w5YF/mJDtYaMVVhf+2bGCY3TFh4eu
+ 09zkwWXh3sZDssUXqQHmVItBFk2aOtrb+MtyvuHwKl0OH519p4svzQ/
+X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
+ pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
+X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
+ auth_id=1990
+X-Original-From: Ruiqi Liu <Pnut@vip.qq.com>
+Reply-To: Pnut@vip.qq.com
 Content-Transfer-Encoding: 7bit
-In-Reply-To: <60bc3a0e-715e-4d63-bbb3-1e7cc2c537db@lunn.ch>
-References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com> 
- <20261222-phylink-generic-pcs-v27-13-b8ad23a7bcc1@gmail.com> 
- <010101a2a8092d0e-ca6b6bf7-5ef2-4631-ae37-4140a04f1321-000000@us-west-2.amazonses.com> 
- <60bc3a0e-715e-4d63-bbb3-1e7cc2c537db@lunn.ch> 
- <20261224160306.84177-1-john@morkel.me>
-X-Mailer: Amazon WorkMail
-Thread-Index: AQHdk8BXl/X7yc9JTB2Tza12vqtxJA==
-Thread-Topic: [PATCH net-next v27 13/15] dt-bindings: net: pcs: Document
- support for Airoha Ethernet PCS
-X-Original-Mailer: git-send-email 2.54.0
-X-Wm-Sent-Timestamp: 1798128220
-Message-ID: <010101a2a8cb3d67-5460a76e-2be3-4a94-9404-224d877d70b1-000000@us-west-2.amazonses.com>
-Feedback-ID: ::1.us-west-2.An468LAV0jCjQDrDLvlZjeAthld7qrhZr+vow8irkvU=:AmazonSES
-X-SES-Outgoing: 2026.12.24-54.240.27.105
 
-On Thu, Dec 24, 2026 at 03:27:09PM +0100, Andrew Lunn wrote:
-> Also, in theory, out of tree drivers do exist, but for mainline we
-> don't care about them, or take any account of them. Only once merged
-> into mainline does backward/forward compatibility kick in.
+From: Ruiqi Liu <Pnut@vip.qq.com>
 
-Hi Andrew
+Add BOOT_UMS (REBOOT_FLAG + 12, 0x5242c30c) to the Rockchip boot-mode
+header and allow the "mode-ums" property in the GRF reboot-mode schema.
 
-Understood. I'm happy to adapt my driver to whatever gets merged
-into mainline.
+The +12 offset (leaving +10 unused and +11 for BOOT_CHARGING) matches
+the fixed ABI already defined in upstream U-Boot
+(arch/arm/include/asm/arch-rockchip/boot_mode.h) and handled by
+arch/arm/mach-rockchip/boot_mode.c to enter USB Mass Storage mode on
+"reboot ums".
 
-I mentioned OpenWrt because that's where I saw the XPON MAC reset
-assigned to the PCS. What I'm looking to establish is whether the
-Ethernet modes on that port actually need to reset the XPON MAC.
+Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
+---
+ Documentation/devicetree/bindings/soc/rockchip/grf.yaml | 2 +-
+ include/dt-bindings/soc/rockchip,boot-mode.h            | 2 ++
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-John Crispin's net/pon RFC mentions that his first driver is for
-the AN7581 PON MAC and depends on this series. That's what prompted
-me to ask how the two would fit together.
+diff --git a/Documentation/devicetree/bindings/soc/rockchip/grf.yaml b/Documentation/devicetree/bindings/soc/rockchip/grf.yaml
+index 25bdf1875..b781f8a71 100644
+--- a/Documentation/devicetree/bindings/soc/rockchip/grf.yaml
++++ b/Documentation/devicetree/bindings/soc/rockchip/grf.yaml
+@@ -248,7 +248,7 @@ allOf:
+           patternProperties:
+             # Negative look-ahead to disallow unsupported modes. The '$' has to be
+             # part of lookahead group to work, instead of trailing outside of ().
+-            "^mode-(?!(bootloader$|fastboot$|loader$|normal$|recovery$))": false
++            "^mode-(?!(bootloader$|fastboot$|loader$|normal$|recovery$|ums$))": false
+ 
+   - if:
+       properties:
+diff --git a/include/dt-bindings/soc/rockchip,boot-mode.h b/include/dt-bindings/soc/rockchip,boot-mode.h
+index 4b0914c09..6d4f55613 100644
+--- a/include/dt-bindings/soc/rockchip,boot-mode.h
++++ b/include/dt-bindings/soc/rockchip,boot-mode.h
+@@ -12,5 +12,7 @@
+ #define BOOT_RECOVERY		(REBOOT_FLAG + 3)
+  /* enter fastboot mode */
+ #define BOOT_FASTBOOT		(REBOOT_FLAG + 9)
++/* enter usb mass storage mode */
++#define BOOT_UMS		(REBOOT_FLAG + 12)
+ 
+ #endif
 
-John
+-- 
+Git-157)
+
+
