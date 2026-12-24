@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798117990;
-	b=2UhO2cXVADVgrmt7NIpCX/mICSS3p68PcKAdcS1/jK98cbQ5T+54S5UqPLjeCs+nT6ZZ
-	 R7t7AqYBJ6uWvwmaAmc1+L+HtXCgC/ZvQGA5YGkg5945Q9XrAhDydsN8FiL0jh0ijUBau
-	 uXp/iEThmcdfk3ybDvH1aMCInWpwXJy8rFPot/NaxiL5Hyt5SUGZooom0qnIuMe27qB0d
-	 /iRg6bvTfafW+2dKIPb1AHtkM7ym0YH+oft9IsmIHtZ2Tubwf4rU9I2k+URoT5MXYzxJc
-	 u1a0V3sbPEpkxp9X/0xWIggZVnONaTEuyq5bGv95g2pqSBGi/J9IMN6ywiyBD5K/NdA==
+	t=1798118033;
+	b=C/9l3fAjTH5/SBWQouAhHfmH1cKGfgkEwM7epQWbYHhOv/th1UbvYs4hdOr9cuJVyiJV
+	 Z7ZxA3YqlPNKooCQTUKki/ZY/BC5c1ytbuGeGig1TqZL7W5QGV8umVLcWtOtdHXhSBY6C
+	 5M6d1bnLdiXUDCa2FF6E7g5DL0rqP8b84WEIPtZ5V4f7MmL8abFAl01XUnPgoYKwltV1m
+	 SXbX3zSVSKF5Dv3r4SgHNUR+o2DsQ6O73esAuPGSFmt0U1H3u7RknocrscCDXwULUdVOf
+	 xY+RooNSpbSjwAAgtWROZtLysPTl/Y3CdFvgGt3dAEw82peEM2yhA9qoMfk9JTlDayQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117990;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tJ1SPeXNLKy1G41YQFmlu8kgAfS0/36pB9JZgqB/1G4=;
-	b=1T/nFYxUb2IsEZ+IecTWrVNTQ3LKsZbTQnydqaE3QK8y6KF1RydvMCPGHuDPod93MoUf
-	 5yySa5u0CjzVeMPyxcRcNFdtCVsy+sEDLLuNUKMF1p7+tfrNf8qxE3lg4DEWUWKZXWX4J
-	 PvD5lXa8uvEfH/f9PN7MmjaXe7Xqh7a4zu1nh9ROokR0jVTaXQ6xhOuPDO7H3Z4okvZQ0
-	 auz0gIVDAOH52yIuyWWEHsPz0c1UV1EIJxODkIaZ/UfusEzVnW+0g0ArJg3fBL73xVRS1
-	 K2one4PnfobCSB1pVMV6faQPQK2Va9W781aXEBtQXq2CBG7+8p+NwRxoV8FXcJgftvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118033;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=zQQzdERUvrEhwDznaoPHeuNyFWBPR9gQMF2Xu1dxbLg=;
+	b=wCrmBEcPLLledmP63VvYhvliIaJ+SKdjPxKTLP1zjbMur23baiX8ppJ7Xmo8qcW53xhz
+	 BAuU8o1Sh1uxLuxbG6b3hRQ2FcZ5ezC3R3i2YYxAnk0P/pqdOkKy1lQVqEiu5PplbUiUx
+	 +D9bzhX4ZYHoOecZw0mPiLiXO7MvmNBYph5MBF1DW2VHFuQPALND1b9T7n1qDfHHV8pUW
+	 j46uLQjuq1J4xJ6Uyj3AZ7XBz+jdKQkyIn0nBReVoYBPFp4ue+kBLhi3sT+GqxfWVO8F8
+	 wNOkrb9hWcCHpdUzakbPEfEu9ueJZ14WJZK9fC6xqvKogpvbWVMyul2Qc0hy3T7J73g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUmDN1qy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlJQ6woL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56FAE606A31A
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 13:13:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91D0606A31A;
+	Thu, 24 Dec 2026 13:13:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUmDN1qy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F01971F000DA;
-	Thu, 24 Dec 2026 13:13:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlJQ6woL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CF961F000DA;
+	Thu, 24 Dec 2026 13:13:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798117990;
-	bh=tJ1SPeXNLKy1G41YQFmlu8kgAfS0/36pB9JZgqB/1G4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aUmDN1qyMF8tkXI2Qnp0bi4aEBp62vah4SJ9vP8sCryLWLXcANeSj8POjmNNbe3T0
-	 su34WLJ17lyBIQVMYFWS+z89jvIJcNx8pyycjAgwkhPuublzrIA2jfFI6hvKomKEXW
-	 v63+wi/tuFKELqQpwJ10qhlTfJGW2L7V7F4UZ64rWAfZ6M5/fiGhV7u3k8XTbqhmbV
-	 J6j/hXD5NkvQNsblQt04s9QyMqZ/mP8PPupBv5BeazPnEVjz1isAmf+jo2Wpqs1mMS
-	 tWgphE/RhtJhqpiKavyWjP3GDMKr0r7q3ILlhOw/YXI96wWJNMFCfGh+RlsymP/VV2
-	 +Boi8vAWb32GA==
-Message-ID: <sashiko-outbox-287350@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/6] arm64: dts: renesas: r9a07g044l2-smarc: Document
- CAN transceiver standby control
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Claudiu Beznea" <claudiu.beznea@tuxon.dev>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261224130422.481754-5-claudiu.beznea@kernel.org>
-References: <20261224130422.481754-1-claudiu.beznea@kernel.org>
- <20261224130422.481754-5-claudiu.beznea@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798118032;
+	bh=zQQzdERUvrEhwDznaoPHeuNyFWBPR9gQMF2Xu1dxbLg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LlJQ6woLfVDkEMXqYqqNb4i4qVtfr5oWZ5qxgN4A4w9gzdX1RDwTHwdGucqVFA2l6
+	 wO1NhI2dKA57zAPS/+M0xp2gldeHWykwVWScGtIt2hD9W5scK4y4AfwZLr0MenkUlK
+	 Cv7S/xGgtTU696xHfP4CfQlKFN6k3TKQrDZK7JUFF9YlyRX4rbFWwD0Kzc1KQYD8rH
+	 6E4M4iJKs2fexyjkhLn9M3WhLyMpBkSTUREg8l7V9/GbHZaqq+nE2OO4pS+cAKWyVZ
+	 oj2IRJNN1cwiauxHRhWPA3swK9Szg5p4Bf0phFpKtXhZCm6RY7wfGjIeqMVEmzt3Hw
+	 K/VnQhFiKfHfA==
+Date: Thu, 24 Dec 2026 18:43:44 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Rob Herring <robh@kernel.org>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-pci@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: PCI: Add generic PCI Endpoint Controller
+Message-ID: <ay0aLIUUnTD_2q7e@debian>
+References: <20261204-pci-ep-generic-v1-0-30c0e44e170f@oss.qualcomm.com>
+ <20261204-pci-ep-generic-v1-1-30c0e44e170f@oss.qualcomm.com>
+ <20261215204253.GA1340944-robh@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,65 +61,34 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 13:13:09 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215204253.GA1340944-robh@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: renesas: SW7/SW8 OFF comment contradicts position
-  2->3 docs
---
+On Tue, Dec 15, 2026 at 02:42:53PM -0600, Rob Herring wrote:
+> On Fri, Dec 04, 2026 at 07:30:47PM +0530, Manivannan Sadhasivam wrote:
+> > Add a devicetree binding for PCI Endpoint Controllers that are initialised
+> > by firmware or provided by an emulation such as QEMU. These controllers
+> > need no clock, regulator or PHY as all resources are supposed to be
+> > initialised by the firmware. So the binding only describes the
+> > memory-mapped 'ctrl' region used to configure the Functions and the
+> > 'outbound' region used to communicate with the Root Complex.
+> 
+> I agree with Sashiko here.
+> 
+> If a device for QEMU is what you are after, then just make a QEMU 
+> endpoint device.
+> 
 
-commit ae536df30c3fdd5d5d78c242dccafefb2f8298b4
-Author: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+QEMU is one of the users of this driver. Qcom is also planning for a firmware
+initialized Endpoint controller which will make use of this driver in the
+coming days.
 
-arm64: dts: renesas: r9a07g044l2-smarc: Document CAN transceiver standby co=
-ntrol
+This driver is very similar to the Firmware initialized Root Complex driver we
+have for both QEMU and firmware initialized RCs.
 
-This commit adds GPIO8_CAN0_STB and GPIO9_CAN1_STB defines with comments
-documenting how to enable CAN transceiver standby state control on the
-RZ/G2L SMARC EVK.
+- Mani
 
-> diff --git a/arch/arm64/boot/dts/renesas/r9a07g044l2-smarc.dts b/arch/arm=
-64/boot/dts/renesas/r9a07g044l2-smarc.dts
-> index b36749f94ccbd..2c9b10ad31b9d 100644
-> --- a/arch/arm64/boot/dts/renesas/r9a07g044l2-smarc.dts
-> +++ b/arch/arm64/boot/dts/renesas/r9a07g044l2-smarc.dts
-> @@ -34,6 +34,20 @@
->   */
->  #define PMOD0_GPT	0
-> =20
-> +/*
-> + * To enable CAN transceiver standby state control for CAN channel 0:
-> + *  - Set DIP-Switch SW7 to OFF position
-> + *  - Set GPIO8_CAN0_STB to 0
-> + */
-> +#define GPIO8_CAN0_STB	0
-> +
-> +/*
-> + * To enable CAN transceiver standby state control for CAN channel 1:
-> + *  - Set DIP-Switch SW8 to OFF position
-> + *  - Set GPIO9_CAN1_STB to 0
-> + */
-> +#define GPIO9_CAN1_STB	0
-> +
->  #include "r9a07g044l2.dtsi"
->  #include "rzg2l-smarc-som.dtsi"
->  #include "rzg2l-smarc-pinfunction.dtsi"
-
-[Severity: Low]
-Should SW7 and SW8 be documented as position 2->3 rather than DIP-Switch
-OFF?
-
-Before commit "arm64: dts: renesas: rz-smarc: Add CAN transceiver node"
-removed the gpio-hog nodes in rzg2l-smarc-pinfunction.dtsi, SW7 and SW8
-needed position 2->3 to activate GPIO8_CAN0_STB and GPIO9_CAN1_STB, and
-sibling switches SW1-SW4 in rzg2l-smarc.dtsi still use that notation.
-
-In rzg2l-smarc-som.dtsi and rzg3s-smarc-switches.h, OFF maps to position
-1-2 (or 2) and ON maps to position 2-3 (or 3).  If OFF selects position
-1-2 on this carrier board, following these comments and the commit
-message will disconnect the standby GPIOs from the CAN transceivers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224130422.4817=
-54-1-claudiu.beznea@kernel.org?part=3D4
+-- 
+மணிவண்ணன் சதாசிவம்
