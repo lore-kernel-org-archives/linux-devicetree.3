@@ -1,123 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798106513;
-	b=sN0//2UjKGhbfLZ4IIupwnRS1J22Q429TTCDkf2siDuXbJw39KRMp/k6sqFz7JUuOx+e
-	 d0r7xliSlvGAFEjUlaWooZNQcoR7CEV8qb6lvcYKi7JUD1dzmC4wpjCYGwiwkTrOKtvmy
-	 imke+gS1chruluVd262TQJNbJXZQdCp3/s0tsGP0mEuG9mr0U7rzszfhpaYqb6rZBpvmY
-	 7M96Rv+KVlXpUe+GCiZBJy/OUowNj0p0GPAoMIQGbnIMhuogXE6UUgnuPkek+xgYdQp/L
-	 NaaiwffYfoVOiVcqmy4HkkNZrvjEIFE3hpItW6Wixke685Reda7n2y8YRi4YQ5wn/cw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798106513;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=LB23wKNi4acmq+Gg4WoNEYAG/4hHJ/hQq0BIB4YxUYA=;
-	b=ezBnqruJDh78iGmd/RqkFUpugeqBQU//cjaDz8+H3Pw85UiHz8y5edJBjmdz25lk6s3N
-	 YrWd5FkfVFdUdIc+isptpTQ6AVzfqccV3JIbQnJl++J4rxYxsYj5iOSOjmejdO7DsFaE6
-	 eN23MElm/zAG2LnRYPXLUe6K2rSd+K7tPhw1YJr3WQhPSRoSa7tdyc81jiyacgUKnqE4B
-	 G9MGjl9J6tZ4L/OZsTxdPPq5v+h67akxOWYMd6H79B6Ql36EWTVFVOPMsI4uEb5bBp6Go
-	 vNYuMh1MJ4NntoTXmCwA5U5Nq4+sfRf7m8BkumzsMiaAQFLSMDN1QDBaEuJHR9vO15Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jrEN1NxE;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NKfeh1+0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798106784;
+	b=l47MPIykXGAnKAMsnJ3uZetMnCHn7Qn6Ig88ZkFPox8ppBy7fnJPTN92W2xnlRn3nArW
+	 KBLjniSqHeojrZcVsxuvXPaHT2fjVBl2P6HaV2UhFp9d5p6nkAtlPPAdZzIKC0AUAQ1px
+	 VFQ+zCyI3YWMp27LnbYy/PbIwX/sNpZJAfEsJaX4ijpPnW9CmHgS5wzBlnO4R3t6L6b4M
+	 Cnr6j4nAHFQdGpG7+uVfEpyDRkG/txphTSEi6tU612ZwcjB5PKSkC1+kl3ieaK7WKBF9v
+	 cKX2NXdB92UmFnP3BZjMzS0EXGAjUNPMWP18hpFrdDuWz5JkmQsw2kWuD6uv4wZWbCw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798106784;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=O4p9a8NvYFfC+T7ilyeYmIXbfb96uFTp4+cI6ZS3lgE=;
+	b=CbahHYTJS+hdhtKjNQlCpzoKaTQGorExBuEE4JicjfyoFOX/19hlwopFeNMR41UB2zTx
+	 dA90GrBCsFLIzWYCaNmdu8xMAZXd1KO8ij3FeZCCC8Q1C+tSpWEB9jYZhcXTZOg8X/6hw
+	 tf3tPa/YsR8idzNdrqgKuiN9pC3a+hYTqg6mq5xw6RUZ3X5gXj7H5s6YBwrZkNfpX5eoh
+	 PMcc17wiBSlFLn9Ges5gOba55HFM/GL7dnk5RFa8NNnylQTdiSItRDzSeT0UHsZrBS0n1
+	 Nbh+4NaJUtd0JZJNbMx6ls/JfB2t/1A1Q1LOcl/EoZwPNuYvn6UiGBZqBWLD9KX1Z0w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOjFAW02;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3383606A322
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 10:01:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3383606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3DDB606A31F;
+	Thu, 24 Dec 2026 10:06:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jrEN1NxE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NKfeh1+0
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO93dHr143035
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 10:01:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	LB23wKNi4acmq+Gg4WoNEYAG/4hHJ/hQq0BIB4YxUYA=; b=jrEN1NxEn0yGX/Bv
-	/fLykdoJSp+s0AVrRFsKQyTQWc7YlDq0dL3vNEPyWAeBDa53CWTf3+mRSxC0wI3N
-	C8gKYjPL6P2WARIzZXOVx2GiSwlHtlQ/R5jhoLc1Sd/JdWLHZX5kq4JOWid6ORSw
-	rEkNKoTac3f6A1qHmKeNFlIS+TCQNFgEOs/WFKDWbfr81lupMRosCaC+dBUxI3YN
-	JExNXFujBbV05Yxu9/22gRLQElHgFarCmlwZm/BndvaZ4dKg2o1yApulHnlt2LO8
-	kvZlm0ETn4S/6cVPF2Scs80Wtc7tdhECHI2/SwpLcF7bldCql1Oqgq8IyY/PfS5q
-	s6OcRQ==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrmb2j9v3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 10:01:51 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38acecf9349so1344421eec.0
-        for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 02:01:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798106510; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ywk0yUEHbDJ+InDQoT1ErFKfhrCDu+0P6xf6mC+VbUaAMS2qGWUmQLCmeN5rhUdffT
-         Vb5yQe35P7i7hDxNk/bGAWONw9m57QxJKvpJmBVe1rPp47yZyuZ3BrODR2W0kt37wqbS
-         RnPRehcBvpptcRGyYGijkjMuzT/Mm8zvGRfdGWnSGVbpO+GrHJRB6Jxk9RA4bJH5ae0v
-         eWTTu/Bshd+j+r3Y8vd78afnaxTk/MPhpDaIiDH00694kO6rs6G0E51Ld6rXFnouWP6m
-         6vWNRyywqwxCwqoPMg9k6rhUlmqmSqJqyW0AE3O1gL9SnPmB6v8nFfDY5A3vAgJEervt
-         m1Rg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=LB23wKNi4acmq+Gg4WoNEYAG/4hHJ/hQq0BIB4YxUYA=;
-        fh=CBdNw1f9lwT5WFXxS/pvti7g5rEFi/7/XTNkMzt1c+Y=;
-        b=mcONYR48j1+SV1hl+0efL34ULqhlGcXXMk7d/BtpOc6rQqz20zfYFUCASOexrVQGgj
-         +ej8xcovBgDIMLoxGBHPtFUIRrONnyYWSeWmyiXtNT855kNKpXABKa+GcC7muo+SKCej
-         OP6z9fVbza5zAhBS8TyQUUdnQvLbWOIx2Xmd4Jy91FcaB6zy2UODysGcQ3nVQ7jdDnLf
-         8Zs35zb53/gOhnDbhxvRMEeH8YCQF1ZLva0Pz4LBS2jbIsY855d1jr3Nk+KWv3ei0xhp
-         sOQnyu/4c/DvGHp/4MYeTuAdMx+JzQwCjnCa9UKRbs2Wa/S0YJaz7bI03JFtF+PEhOYK
-         wUKg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798106510; x=1798711310; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LB23wKNi4acmq+Gg4WoNEYAG/4hHJ/hQq0BIB4YxUYA=;
-        b=NKfeh1+0MYwY1jyrOT4r1YHFNigprislSfDk6J+ELiI32SPv0PJ1N/u91OqvPT5j8P
-         EzzT6ja1llZHfc2gQHodLZ1pWkH+AilvMzK4nRBhV2hTgOcozGOqTzdbagPmhe5koOCb
-         G1PxtIV/LKc5JSfM12yVJLW8Ua4+uhANHuJk391iaJo3i3UprIKHoZc0gcTEAwFf6AdF
-         IgrPSBRHr7jTgnzEoEDhy484trj2kwLk3RKU2yV1e14UcdF23tbOzCD0v3d2Haqn9df0
-         o8KMyWwV5IxOaAZQ4tT4XwrGEOLDiaxJjnhsuOXqaTGoLOJoAXw6nXhp99E2IbQ2Iot9
-         jolg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798106510; x=1798711310;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LB23wKNi4acmq+Gg4WoNEYAG/4hHJ/hQq0BIB4YxUYA=;
-        b=i/dS7u298t3E9/uvzfvxBNu/YE1m9lwFMufpn/pmlZnvzmMboJCNpwr8hpqy++s5cf
-         Q1GKghfkpOsgERKGOg9dymAr8HTbtJvncCkS15wFohYYQ6Z9Osn1k0uZbNs+arUR2plZ
-         hzFVQTNsS7PTsDpt1TWErl2WXUGCUwVW1nZNlkOJERSBG/PjsEO2QzZC605Ah1BLh4Dw
-         sQU05PApHAG8QVJo0vN/Yf5guNX9Fx1pCeLQDZ7ZSkkatjbOI1MK6571f+BqqHu7YSOS
-         n5BokJEQZtWYgc23ZIDHQUUSvRnukBiWMCr0i0zHoJmXiCiWWafw0dd/Lp3u+50jxi7C
-         KhEA==
-X-Forwarded-Encrypted: i=1; AL+hErG5Qb/XN7xxnqs9DP5VxMgabSuhfeAQjHtwPYr87OujGV4akdiPNkaa+VbWHw990iIfYzOTidIfK1h+@vger.kernel.org
-X-Gm-Message-State: AB4q+uFv+IVLChxcr7hN9wU4+EEgKKHgv+Mgfa4rRfQ4W9orypp52OY0
-	LaCZSjjrNNkjZ/qvCyqxj9u8rf4DynfvLKj4kNjpawKY0x6uvl1q1P50K/mGEhV/oDdbLNXz7zN
-	wGbFjcsU162YzHUDhReeXqw3LB01UDkgXNW2il95Ib39yc1V3RRhuH1BIzmQSSWyfO/aGJGm/Q6
-	MxAlyi+a6r/UBSDrKJfEChqtAcYxvbDP2iFwsCHk7srk54Xxh9Kg==
-X-Gm-Gg: AZFdTZcpPQoKeu/QFYNHHa7xWFbcbOCuQKDVL+XUoRJe5CfavBnwJvS9JNaURvwIMGx
-	l/VqHm5KllFdPjDxiK3YrZUTaHLDlxiDyhg0SiUBMWqgiXp6ZhIlK/zV8YUxdep6aoaFwEbThpS
-	UreElQLMlX4FJ5CJMXDL37pKe+E4za5O9pEOfRfBYMNKiNH/K+OzS/YTht58YMdBc42Q==
-X-Received: by 2002:a05:7300:7312:b0:389:aa56:1ec8 with SMTP id 5a478bee46e88-38b27895f0bmr11430195eec.15.1798106510185;
-        Thu, 24 Dec 2026 02:01:50 -0800 (PST)
-X-Received: by 2002:a05:7300:7312:b0:389:aa56:1ec8 with SMTP id
- 5a478bee46e88-38b27895f0bmr11430151eec.15.1798106509589; Thu, 24 Dec 2026
- 02:01:49 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOjFAW02
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2D6B1F000D9;
+	Thu, 24 Dec 2026 10:06:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798106784;
+	bh=O4p9a8NvYFfC+T7ilyeYmIXbfb96uFTp4+cI6ZS3lgE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gOjFAW025s0hwmDoBerpXZgjK26E2aui1vwmX+4YAO4L70woBMY2ff7ySP3lqEoxU
+	 XH9v9Wl8PtmhDW4qGbnwsqnR8YDcK/xY/KDTEsUA8RbltqLXOO8wIWJ3lR88j90iQH
+	 H0oCNLOigWy9khUbIeCod5rCMxJiDm5ldci/QWEP8RIBDA/FKkQIyOfzjlvGXOVpIz
+	 KgbBiMq9aw8wyB+II/rJuxBpV7F6t2kx4PrXQBZpLro402CtmHykRq2kqS4r8hrMSF
+	 2A61oziQu6Ry2OBQMlODFKAFqv+0vtrAETJC9/Csbs8x2P37gkrTh6DKm6bMiSgr7f
+	 gXkgGEpMpMrLA==
+Date: Thu, 24 Dec 2026 11:06:21 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Erik Peterson <emcp@enser.io>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+	Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, Vincent Huang <vincent.huang@tw.synaptics.com>, 
+	Abel Vesa <abelvesa@kernel.org>, Casey Connolly <casey.connolly@linaro.org>, 
+	Loic Poulain <loic.poulain@oss.qualcomm.com>, Roman Vivchar <rva333@protonmail.com>, 
+	linux-input@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/3] arm64: dts: qcom: sdm845-oneplus: Mark the
+ touchscreen as a wakeup source
+Message-ID: <20261224-vigorous-busy-crayfish-8e208d@quoll>
+References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+ <20261224-b4-rmi4-wakeup-v2-3-a8e05f66d2ff@enser.io>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -127,131 +65,24 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224-qca6595-bt-support-v4-0-a83e8662037d@oss.qualcomm.com>
- <20261224-qca6595-bt-support-v4-1-a83e8662037d@oss.qualcomm.com> <sashiko-outbox-287146@kernel.org>
-In-Reply-To: <sashiko-outbox-287146@kernel.org>
-From: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 18:01:36 +0800
-X-Gm-Features: Aa3M54rsctZnhzFpqCOHYn9aWTWieAD4kBD7cB99X9QyJNgHE8xKNF4WFxTAw4I
-Message-ID: <CABEgwVM4eQ5Rv5q+iF-ZVzgq5q8QMtimcfRG2NVJ5MdOnZjY-Q@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] dt-bindings: bluetooth: add qcom,qca6595-bt
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
-        conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzOSBTYWx0ZWRfX2I72ypblEVUW
- 4aGCG9hal7QIjIQz1uVJU3yRp+Y+II1r79Xe5oud2updVCawMRaeQfk8DAKjd9vYM3nyQbnkbYn
- j9VYWBOW0ldHUd/IcLCNnSbJhO8f5fvEJq2nsDCR5z4mhuCuMe+7Lpo8850bpOsAUSewVeJPHeW
- maRoqMNZ6Md3Zof0nW1b8be/tc1D5xF8uDvr/cRhrgVk+HVsU1C0E2yluJtDAP2zeRi5lGMwHcK
- jIedaQJwts4rxdNcthe05wMhqY44O/JtX8h7wJ1CBkjLEsYry75a/fv9QfN/AxzvozDN78e1vEJ
- F3Rlxprv1xHetwr5nD7pTNXt4BEFzC85aUYYPcZZo3vMHJfJpxB/kRDcZfnaivh/wUI0pfyEaqa
- Q1k9b8riYqBGy35c19jinTYk/WYtQEjidH9Ux9nGSb9p6BThPk45uwdXY2fwyy7CUteeUR/Uc92
- TtkfjThPRFmRrKs9EfQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzOSBTYWx0ZWRfX1N88GxyHHJ27
- UuPbcmKHntBhYNbZ33jd1EBx4X2wWDELy8oArQM4m96owEADkwEY1jvtoi+y6j0mmVHjXNR4qSn
- YiGcIJzkgx2I+Eoa8M7f+zCX9I6RZHg=
-X-Proofpoint-GUID: vsH7zl7gsZgadNRf1hSFeQ5hpEijwBCJ
-X-Authority-Analysis: v=2.4 cv=P5ivFSAu c=1 sm=1 tr=0 ts=6b2ced8f cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=ZpdpYltYx_vBUK5n70dp:22 a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
- a=hVoKHIYN7EPUAyYYJzoA:9 a=QEXdDO2ut3YA:10 a=PxkB5W3o20Ba91AHUih5:22
- a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-ORIG-GUID: vsH7zl7gsZgadNRf1hSFeQ5hpEijwBCJ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 impostorscore=0 spamscore=0 priorityscore=1501
- clxscore=1015 malwarescore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240039
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261224-b4-rmi4-wakeup-v2-3-a8e05f66d2ff@enser.io>
 
-QCA6595 is currently only deployed in M.2 Key-E form factor. No direct
-board-mounted configuration exists yet, so the exact GPIOs, clocks,
-and regulators cannot be confirmed. The binding will be extended with
-the correct optional properties when such a configuration is
-developed.
+On Thu, Dec 24, 2026 at 03:22:25AM +0000, Erik Peterson wrote:
+> The touchscreen on the OnePlus 6 and 6T is not marked as a wakeup
+> source, so its attention interrupt is not armed for wakeup in system
+> suspend and a touch cannot wake the phone from s2idle. Mark it as one.
+> 
+> This depends on "Input: synaptics-rmi4 - keep supplies on in suspend if
+> wakeup is enabled": without that change rmi_i2c cuts the touchscreen
+> supplies in suspend, which raises an attention interrupt and ends every
+> s2idle within seconds.
+
+Drop this paragraph, not relevant here. DTS cannot depend on driver
+change.
 
 
-On Thu, Dec 24, 2026 at 5:40=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] dt-bindings: bluetooth: qcom,qca6595-bt omits chip supplies,
->   clocks, and GPIOs
-> --
->
-> commit 77601b5c1cccaf8b2991d3646a64df23bc2636a6
-> Author: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
->
-> dt-bindings: bluetooth: add qcom,qca6595-bt
->
-> This commit adds the Device Tree binding schema for the Qualcomm QCA6595
-> Bluetooth controller, defining only the compatible property and
-> referencing the common Bluetooth and serial peripheral schemas.
->
-> > diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,qca65=
-95-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-b=
-t.yaml
-> > new file mode 100644
-> > index 0000000000000..67b0f247a7ab8
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.y=
-aml
-> > @@ -0,0 +1,40 @@
->
-> [ ... ]
->
-> > +description:
-> > +  Qualcomm QCA6595 (Genoa) is a UART-based Bluetooth controller in M.2
-> > +  Key-E form factor. Power sequencing is managed by the M.2 connector;
-> > +  no regulator supplies or enable GPIOs are needed in the Device Tree.
-> > +
-> > +properties:
-> > +  compatible:
-> > +    enum:
-> > +      - qcom,qca6595-bt
-> > +
-> > +required:
-> > +  - compatible
-> > +
-> > +allOf:
-> > +  - $ref: bluetooth-controller.yaml#
-> > +  - $ref: qcom,bluetooth-common.yaml
-> > +  - $ref: /schemas/serial/serial-peripheral-props.yaml#
-> > +
-> > +unevaluatedProperties: false
-> > +
-> > +examples:
-> > +  - |
-> > +    serial {
-> > +        bluetooth {
-> > +            compatible =3D "qcom,qca6595-bt";
-> > +            max-speed =3D <3000000>;
-> > +        };
-> > +    };
->
-> [Severity: Medium]
-> Should this binding describe QCA6595's chip-level supplies, clocks, and
-> enable GPIOs rather than assuming an M.2 Key-E connector?
->
-> Because the schema omits those properties and sets
-> unevaluatedProperties: false, a board DTS wiring QCA6595 directly cannot
-> describe its rails, sleep clock, or enable GPIO without failing
-> dtbs_check, and adding required properties later would break DT ABI.
->
-> On M.2 Key-E boards, the static DTS only links the UART via an OF graph
-> endpoint while pwrseq_pcie_m2_create_bt_node() creates the bluetooth node
-> at runtime.  Sibling chips handled by pwrseq-pcie-m2 (qcom,qca2066-bt,
-> qcom,wcn6855-bt, qcom,wcn7850-bt) still document their chip resources.
->
-> The example shows a static bluetooth child under serial, matching neither
-> an M.2 OF graph nor a complete directly-wired QCA6595.  In commit
-> "Bluetooth: qca: add QCA6595 support", probing such a node without M.2
-> pwrseq requests enable-gpios and clocks in qca_serdev_probe().
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-qca6595-=
-bt-support-v4-0-a83e8662037d@oss.qualcomm.com?part=3D1
+Best regards,
+Krzysztof
+
