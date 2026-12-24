@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798135271;
-	b=aVzRJAVy/V2MrxR8XPkDtR3q+KGF3gt6cPT2Vj81D2JWG+NhhY0ao8n9Wq8kttYcvH3n
-	 qCrvXSqGXuGhlKId/2mxf5pVGj1hZmeekitvIVPl51500tSNOS1lA0OieY1iX4fXXhYsk
-	 6trT9xgEFqy4VE+rm/jM3AwA+gJPic0YQLKcBhHrwW1aKLpCGVNzdGn92tYf5toDmuPvR
-	 t6PYNRZrUIIKwUhErv/SyNYBNVT/jGI9ElbVVfVy/hPmlVcrAl+UWlQYKzqC2XEyTmWuz
-	 r1SSt9NDhUJpEVbQSyHyS72vSQskh8oId6VQUPTqeI+E95trhGb9a/OYpXVP9Ip7mmA==
+	t=1798135710;
+	b=b7B41DyPrPhdG6eijKcmWf/qCF2AuSj9bUmXwtGV/zWbmfhPL9xiGkGlagLFIFD7iUOp
+	 Lqjz9U2ig1SOuEEnTxdbQxuREoRuMARED5iMkrFQvx7SLl6eJFEWDl1FEiieArag93WNp
+	 n4UYFOabSOANALk/8P0J/n4VE2hvi+Ji96iOitURmuNOSL4F2eQFYKzTmH+QvzXJkjE+F
+	 FXxR8HWWiZZjOw9hYuMOaIbe1fKQ3828FtQ6TS5qeLciC0GngEZxjyS3+pMxsqoRO911F
+	 GCwFDyWCzYE5pwmCLPrWzBqV9Y1Xp4x7XAc8UHNyFoa3BvL6BJ2DsoSSfvz24NASMug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798135271;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=N4PNPFdHuld9F0TpBFNZm6zvZacxKoDOGtluSHeb6Ck=;
-	b=kmSHUsTVgZBXsGNh6NkbgBivu9WCcAqDG5b6xtRFpfPBsV0NUDoXp6GkXpufXfxy4JVQ
-	 Fj6Co/sBMoXlrUiWwb3q1kn5nToKa8hpeo+eQBRRTIy7ukEtdIkWLZDw5AuImhfLFDOAI
-	 l/HTEnmgaLWA80IG6NRIVaXWFJ9CKPGpU5y+x6r2xYvn+q5DpnEVsvbNTP0PRDCyihMrp
-	 zWU0dSoG9quP7OBztW2R+MjEOXEwCKkKylvaWcDIHjhiIXVwn7MmqS7xf0B7et3eCoylm
-	 s4omrgmprCYu4S+HWcbGz35i+MPRM42eqiIDgb7TnTnBefAsbbkVTaiEaYjNrqj8XrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798135710;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DU5pXMuZkkallhnT1HE3qxlTQczjdDwMAauB5k11O2k=;
+	b=hAJmWdqSwzUSd8ov4b2W3XzycqT3L7DPETfice8jphCl9l4Cep2y+n6L0zPtrmNb1F6Y
+	 SkimGS+HZIH8xqcMp+1f73gtR/4oZhNmjS9ZcQBGDfSitCOy7z8LOfTsBJhsadBcWWf7k
+	 z4HipBvvILvj4i/UAcPMuLTKalHJghSW6gFFtS89H34RlQaLn22R3ZNTcsI7FVQvntETs
+	 Fs34alx7J4Q5tZM7CLNY46crPXh8wZXyig+lE5wi//KgWws+aMhnMQGvqLKGY9uetfeUE
+	 IPoP60rqFAuSYlcCR/a6LBvpsgL/LDpz+xzmsky81sgCp5p/k9AOxfzIz200lGIqxXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="r/pONB3C";
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIaockxr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99983606A31A;
-	Thu, 24 Dec 2026 18:01:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99983606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF70606A32A;
+	Thu, 24 Dec 2026 18:08:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=r/pONB3C
-Received: from [11.0.0.10] (unknown [11.0.0.10])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 9A2A2534029E;
-	Thu, 24 Dec 2026 19:01:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1798135268;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=N4PNPFdHuld9F0TpBFNZm6zvZacxKoDOGtluSHeb6Ck=;
-	b=r/pONB3CX/GSeOi3m/nxaimqSQpSweAVvzXIhV7amOcmKc++WeqBywFP4hYfVJaRoEdJPE
-	9XM7lyPYriojV6M+NP5zy8XLnTGGZmF4R9fkWOQsBzrQqYstktozkxCM7E+wbotLR/XnhW
-	UwlxW6D1130nSYR5tJYoCnUQXfaOUdc=
-Message-ID: <66162021-5aa7-4b6f-b111-af68784b4613@ixit.cz>
-Date: Thu, 24 Dec 2026 19:01:06 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIaockxr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06F1D1F000DA;
+	Thu, 24 Dec 2026 18:08:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798135710;
+	bh=DU5pXMuZkkallhnT1HE3qxlTQczjdDwMAauB5k11O2k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YIaockxrkxydgf2+rMlHL3MlJe5Mv4etXC5ncawoQLjoziwBSMDfy0oAXLdBzvc0X
+	 XxF/R3ApKNs+tBrkdPpwk2sF8l8i6y+IDkWAcXn80hTOb9gFHwg5bnC7d2LMuYYkPi
+	 eF6YcBfqdsCxqx07Q432TOGCeEYRyLe7nC9+pbPUKMv2I7iCVH3bxwAqF8pCaxQ9fK
+	 KyndWKI6mPOmGY28Dnqwm6zhMlzj90FPSMK/fyX39alS86qFZwJGOnzZfHaQXxQlog
+	 8CWiIB9z7ha4pSBuXZsjNbNkf661QJTEt1SjXX1Ypdycn04m+pzVGYJwun9OYR+aMN
+	 K3ldGul43pyzg==
+Message-ID: <sashiko-outbox-287584@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/4] iommu/arm-smmu-qcom: Vote for the interconnect path
+ of SMMU-v2
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fabricio Akio" <fabricioakio@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261224-sdm630-mmss-smmu-path-v1-3-59eb5f9fc6d7@gmail.com>
+References: <20261224-sdm630-mmss-smmu-path-v1-0-59eb5f9fc6d7@gmail.com>
+ <20261224-sdm630-mmss-smmu-path-v1-3-59eb5f9fc6d7@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,92 +61,93 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/5] Input: s6sy761 - add support for ST FTS1BA90A
-To: nacht@dxdmail.cc, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Henrik Rydberg <rydberg@bitmath.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
- Andi Shyti <andi@etezian.org>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, Paul Menzel <pmenzel@molgen.mpg.de>,
- Lukas Timmermann <foss@timmermann.space>
-References: <20261224-b4-s6sy761-fts1ba90a-v2-0-f6aa24a08f4d@dxdmail.cc>
- <20261224-b4-s6sy761-fts1ba90a-v2-5-f6aa24a08f4d@dxdmail.cc>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261224-b4-s6sy761-fts1ba90a-v2-5-f6aa24a08f4d@dxdmail.cc>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Thu, 24 Dec 2026 18:08:29 +0000
 
-[...]
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] iommu/arm-smmu: probe enables clocks before
+  impl->runtime_resume() icc vote
+- [Medium] iommu/arm-smmu: suspend and shutdown drop icc vote before
+  disabling clocks
+--
 
-> +static int fts1ba90a_boot(struct s6sy761_data *sdata)
-> +{
-> +	static const u8 system_reset[] = { 0xfa, 0x20, 0x00, 0x00, 0x24, 0x81 };
-> +	int ret;
-> +
-> +	/*
-> +	 * Right after a cold power-on the chip does not accept the reset, so
-> +	 * wait for its boot complete event. If VDD stayed on, there may be
-> +	 * none, so ignore a timeout.
-> +	 */
-> +	read_poll_timeout(s6sy761_boot_complete, ret, !ret,
-> +			  5 * USEC_PER_MSEC, 100 * USEC_PER_MSEC, false, sdata);
+commit eb7e79e1a4054ee007f80a5445ff4710ce628feb
+Author: Fabricio Akio <fabricioakio@gmail.com>
 
-Hello Nizat.
+iommu/arm-smmu-qcom: Vote for the interconnect path of SMMU-v2
 
-Thanks for enhancing the driver with another touchscreen.
+This commit wires qcom_smmu_v2_impl to qcom_smmu_icc_runtime_resume() and
+qcom_smmu_icc_runtime_suspend(), and sets qcom_smmu_icc_init() on
+qcom_smmu_v2_data.
 
-This part sounds like a bad idea even for the original s6sy761.
+> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/a=
+rm/arm-smmu/arm-smmu-qcom.c
+> index 106dfd4032c8e..63bdaec4235a2 100644
+> --- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+> @@ -687,6 +687,8 @@ static const struct arm_smmu_impl qcom_smmu_v2_impl =
+=3D {
+>  	.def_domain_type =3D qcom_smmu_def_domain_type,
+>  	.write_s2cr =3D qcom_smmu_write_s2cr,
+>  	.tlb_sync =3D qcom_smmu_tlb_sync,
+> +	.runtime_resume =3D qcom_smmu_icc_runtime_resume,
 
-stmfts5 had similar issue on some phones (more or less often). I think this is 
-controller-wide thing, to wait until it gets back, which may take various times 
-in different scenarios from 300 to 500 ms.
+[Severity: High]
+Can arm_smmu_device_probe() hang the SoC by enabling the SMMU clocks before
+qcom_smmu_icc_runtime_resume() places the interconnect vote?
 
-David
+Unlike arm_smmu_runtime_resume(), arm_smmu_device_probe() enables clocks
+first:
 
-[...]
+drivers/iommu/arm/arm-smmu/arm-smmu.c:arm_smmu_device_probe() {
+	...
+	err =3D clk_bulk_prepare_enable(smmu->num_clks, smmu->clks);
+	if (err)
+		return err;
+
+	if (smmu->impl && smmu->impl->runtime_resume) {
+		err =3D smmu->impl->runtime_resume(smmu);
+	...
+}
+
+When probe runs after icc_sync_state() has dropped boot votes (such as
+loading arm-smmu as a module or rebinding the device) and no other MNOC
+client holds a vote, enabling the SDM630 MMSS SMMU clocks without an active
+sdm660_mnoc vote can hang the system.
+
+Calling smmu->impl->runtime_resume() before clk_bulk_prepare_enable() and
+unwinding on clock enable failure would match arm_smmu_runtime_resume().
+
+> +	.runtime_suspend =3D qcom_smmu_icc_runtime_suspend,
+
+[Severity: Medium]
+Does arm_smmu_runtime_suspend() drop the interconnect vote too early, before
+disabling the SMMU clocks?
+
+All three teardown paths in arm-smmu.c (arm_smmu_runtime_suspend(),
+arm_smmu_device_shutdown() when runtime PM is disabled, and err_impl_suspend
+in arm_smmu_device_probe()) call smmu->impl->runtime_suspend() first:
+
+drivers/iommu/arm/arm-smmu/arm-smmu.c:arm_smmu_runtime_suspend() {
+	...
+	if (smmu->impl && smmu->impl->runtime_suspend) {
+		ret =3D smmu->impl->runtime_suspend(smmu);
+		if (ret)
+			return ret;
+	}
+
+	clk_bulk_disable(smmu->num_clks, smmu->clks);
+	...
+}
+
+On SDM630, both SMMU configuration and MMCC configuration sit behind
+sdm660_mnoc, and mmcc holds no interconnect vote of its own.  On system
+suspend, if the MMSS SMMU is the last active voter, dropping the vote before
+clk_bulk_disable() lets RPM gate the bus clock during MMCC register writes.
+
+Disabling the clocks before calling smmu->impl->runtime_suspend() in those
+paths avoids an unclocked bus access or hang and mirrors resume.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-sdm630-mms=
+s-smmu-path-v1-0-59eb5f9fc6d7@gmail.com?part=3D3
