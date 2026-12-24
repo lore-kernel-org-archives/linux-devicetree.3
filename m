@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.67.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.79.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798136595;
-	b=nEjkS7xPCULtb1CSxsiRdyp3YX5uyrrGZPhuC+lLY/BiRQEsxuFUjxKwWGJ37H2Higzd
-	 Pux32hUiNM7ej4am0VMJYUGEBOtEgnJCNs70x8CqFv0oi6P7v+ODKBL77pnF1EwZKhtZw
-	 XpMXwHciR7ohh6dxHI0vCbDgxpZkYziuHNASGPMwGpikQ31BklISEyfReRFDdwd5WSCKO
-	 +X0cb4f5gGq6PCHhTwm0FfTqVAMH55L+K0Iyf3iLZPqI4agPnUV8RT5LbDs9S/hgcxRZ8
-	 fx/EDsGQ1xsOfBroqUdzP6uVJF/4zqEKaF/1m8zElf3xJaq391XK/TcpCuYjhKPP+xg==
+	t=1798136884;
+	b=uQjx0I/ecVTJH/gPg69Q252nHXK8H74cd83fUIG8WMa1lRMiv2PAE4Q0v0E6kf/eMnHi
+	 Cy15bI8t58V/YJgZA6o3VBclRH06j3Pwc3WHA2mn6rPc6TigmBG2QwW2RkqactQu/peBy
+	 W/N6c0eBBJY7eiW2ERyHjl1BQklokrqfWKoo1XrERPDw3GPMDUf1vZlzomyekXA7ScJa4
+	 /5298zOvqsNOIP10376dpNz/OZw7PJg1zZviG0+FNIE2vmWH+4EWZL2jvQBtL5q4L3lxB
+	 1IF0UA1qP4KhljNeYupyDTndrxiA49tK9g9CLcp0h5OrAhbJcNs4KEAmvUpEDr4o9jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798136595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798136884;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
 	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
-	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=0xdSUr8hpBnXLuwJdy+JWKNoZqfzP+rFfDdLkjJGkZQ=;
-	b=U4+EtcmTVyt3zdbmjbHOm3VzYpdeKTJ8Dk0RvqFyRYaNVKrjxzxN4fd0jXWcpi+SXYwo
-	 yCZawMhKuGaGRMXN5LfdewapWEVFs0YpY+QJr/0x0XWggmzQyh2nUjfH6hbALUXtHR275
-	 VUSnAT4PYs8PCVGzt4pH1qRSBx/+Q5gEiLu1BQcuDkoizMKUrrnWg+onC3GoZZGKZ+NVF
-	 PMapbOe5VPzDg5qmOcDzfIzF6EQWY2e+dK8A8UfOppp6FZQBWBL4jPjE9rwFyjwybqLd0
-	 jE6tFqJY85srYgcdHYYZHG1zSB37mXWNFKQbpnk2llDmph0n+OexxpXkC5kH6MEaODA==
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
+	 X-Proofpoint-ORIG-GUID:X-JNJ;
+	bh=rVIgLC0nhtO4B1I1jYdfBbeMAfMfFV/+ZPst1nInKXk=;
+	b=4cKLNT8VcYrudNKbWU21KQBYxOcRfIvfh1b4gqxuAnHyZLbrRkJKvNyRQXHoORuywUi6
+	 r9vvsblJUCyVQNXyZ3RqvdSBoRW5uq6bQ5sijuhBjXFU3WnYdFqz7i8MoFzLZECRVqkKr
+	 oWQ6RAxylizBnwhKBwVsM3cI0vWi7KODAaIA9nsWoehvj6mN7N/65AUAyIDa9Y89h4iwv
+	 Qr+ytR0UPeUEYTukrd4S7Xw3jiSMCOi7cWXYTJpAbjC6BC7ETISgU6F7ibc2EDH/7AbD2
+	 o2GBuhG8dMiPcdp0W6SLy0NU6PPvweUd35L88Rz3Vn77VApLH1f9pLd7KuIP8hM0t/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=dxdmail.cc;
 	spf=pass smtp.mailfrom=dxdmail.cc;
-	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=NrcLJfIt;
-	arc=none smtp.remote-ip=57.103.67.49
-Received: from outbound.pv.icloud.com (pv-2006c-snip4-6.eps.apple.com [57.103.67.49])
+	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=ULZQbaVB;
+	arc=none smtp.remote-ip=57.103.79.61
+Received: from outbound.st.icloud.com (st-2005d-snip4-8.eps.apple.com [57.103.79.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C289C606A31F
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 18:23:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C289C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3357606A31F
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 18:28:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3357606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=NrcLJfIt
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-100-percent-8 (Postfix) with ESMTPS id 8066D18000B5;
-	Thu, 24 Dec 2026 18:23:12 +0000 (UTC)
-X-ICL-RepId: 01a2a94a-f7df-7519-aee1-705af760fded
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798136594; x=1829672594; bh=0xdSUr8hpBnXLuwJdy+JWKNoZqfzP+rFfDdLkjJGkZQ=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=NrcLJfItO9JhriJ0oWTBnMgGOBNRtQ2IsfOk46ow7yTSClKwhMYjb7roVnYhsk7lSSeii60Gs79AloLBPFSNJLhaqW9CrmgMx5wOgamcS14nLSeS8O/NCUrKFoLjsVPhvOOW0oQKbHEFooZyuWrnGIwME/rBycmJtl0CpHwST1+Rshy6wVI41Z5RaU1Ez7uok5hYmjv2jdVwbmOLlFf13RyW7NcdkjtzjsuvRKaZ0C165I06EqgdfK7iFSPy5XFvlEcgBc90sxy/JiqGVjLCW9G3bE0pYBdIvEU/PJMBQgSb/OMkYBstfIEJfs/yQumiPjm0EmQOYQD92CivWDhIrA==
+	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=ULZQbaVB
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-8 (Postfix) with ESMTPS id 75E2C18001F7;
+	Thu, 24 Dec 2026 18:28:01 +0000 (UTC)
+X-ICL-RepId: 01a2a94f-6124-772e-b52e-ae87c56cbc54
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798136882; x=1829672882; bh=rVIgLC0nhtO4B1I1jYdfBbeMAfMfFV/+ZPst1nInKXk=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=ULZQbaVBQ73WlJsQnjo63IadJzGV/kObW36jAa1MhJnFG4lbpgwhW1t1T49LzZhILPRAmg42v/4+IBo8zXqPEmM8JZjK3GVSK4iYFI8S0GGIpodZdM8jzTcVQoCX+jwot3eDexsxvvTUtAbRXwIf16go7FmxMUVA87q+LruKB6zrs5NTxGplDaIXnmbJ/r/HT+waxyrBS91GQuNMIL2S7mWy6J0O6Ew9SN+YLGXZGIpktMe6gNEkIVHXjpEPRxMrhFVQf0B12lzJXfx9DyQN8BwJzH/JalK8lPrFHlZKHAybnj+ck1bgxxg29377nqMZcgqB/Vng/xB3jR6h5+u6jA==
 mail-alias-created-date: 1790174225171
-Received: from [192.168.178.181] (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-100-percent-8 (Postfix) with ESMTPSA id D864818000BA;
-	Thu, 24 Dec 2026 18:23:09 +0000 (UTC)
-Message-ID: <49b09138-664d-49f7-9f85-53a55c5be6f6@dxdmail.cc>
-Date: Thu, 24 Dec 2026 19:23:07 +0100
+Received: from [192.168.178.181] (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-8 (Postfix) with ESMTPSA id DF2F21800189;
+	Thu, 24 Dec 2026 18:27:59 +0000 (UTC)
+Message-ID: <0704b88a-c805-4277-94e6-f3428c548f89@dxdmail.cc>
+Date: Thu, 24 Dec 2026 19:27:58 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -57,75 +57,67 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/5] Input: s6sy761 - add support for ST FTS1BA90A
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Henrik Rydberg <rydberg@bitmath.org>, Rob Herring <robh@kernel.org>,
+Subject: Re: [PATCH 0/2] power: supply: Add Silicon Mitus SM5714 fuel gauge
+To: Asdlerto Korry <korryasdlerto@gmail.com>
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
- linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, David Heidelberg <david@ixit.cz>
-References: <20261108-b4-s6sy761-fts1ba90a-v1-0-999b3cfaf82d@dxdmail.cc>
- <20261108-b4-s6sy761-fts1ba90a-v1-5-999b3cfaf82d@dxdmail.cc>
- <482c6c50-3b02-4566-b5d6-0d87d49fc0d4@molgen.mpg.de>
+ <conor+dt@kernel.org>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261108-b4-sm5714-fuel-gauge-v1-0-c659b6c0884a@dxdmail.cc>
+ <20261114194800.503418-1-korryasdlerto@gmail.com>
 Content-Language: en-US
 From: Nizat Mikayilli <nacht@dxdmail.cc>
-In-Reply-To: <482c6c50-3b02-4566-b5d6-0d87d49fc0d4@molgen.mpg.de>
+In-Reply-To: <20261114194800.503418-1-korryasdlerto@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: Nv6YwZELHZZXOGXPOzuCRL-zb3rOgdai
-X-Proofpoint-ORIG-GUID: Nv6YwZELHZZXOGXPOzuCRL-zb3rOgdai
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA3MyBTYWx0ZWRfXwQjBDGkEJRJz
- NOVh9thb1jRZnYUAH77NnVlFN3LWueDbBx1dIewSvkAVXjJd8OX36PPvyvuBDsiqrmh/IMN3zBz
- 7JIR1qu9sWlJAMwwyYRT+RARzpci/+4=
-X-Authority-Info-Out: v=2.4 cv=DdWCOftW c=1 sm=1 tr=0 ts=6b2d6311
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA3MyBTYWx0ZWRfX+ZXYigO5molT
+ D5xYWqC+HhGPUd7sHTPel4mLY8AMShtug1nmP6gYYfHzWytdldA5QCT9zMADuh298abZ0SvFnEn
+ ovqttb4bLR8T4+USdcfIv0QXSnzR5uf/IjUC268PbnDhRrOgyyi4nKQcf1eaIbQQU6rZzRVzj/v
+ MhVC+HN65nO32ZJ8ekqfTdSKGgPZ2GZaFosMvCozHnqXzLnI8VKUwb1tCJX7y2ekJoFiTJO3W6Z
+ b21aamMT8wysQQ0/tRln+qdxNk+dIGMprnrYZExc/888UpdFy3Qfv/xyKluuAv6WX6mftBoTsq7
+ tLDs8Kr0J9UsQBRwR+Gjh1LCwnQVif6d9yyzfgvDvSzPl6arkuX09zgGN9ZNho=
+X-Proofpoint-GUID: CM2TFVcnwSdFCYqy7g2U2wVA8sbuaKHM
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA3MyBTYWx0ZWRfX/6bFtDcVu71i
+ I3K9kz89QqZ/lrA772RQW5cUMvAopHc9UlglsBX6SDRfuDF8MFNGuSG6a5pd8wWYFT79kb+3h4M
+ HYiqV9dt1Cne2JR/ULFPH31hN+0BasU=
+X-Authority-Info-Out: v=2.4 cv=LIDz05W9 c=1 sm=1 tr=0 ts=6b2d6431
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
  a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=EYaFdmsEC1CjpenOt5ir:22 a=6laR_-oMeDcjUe7MFTkt:22 a=xdYkeapL8o8q6l5-XXMA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA3MyBTYWx0ZWRfX52D3vbL4xIBg
- MlZF3FZOewYfkjYOrs752/69QNqMnsdafR2A9V3gjyaPXfKT/CqbCPTo9yi+O4EyuOx+9jZ4Aae
- UhIlidJHbcfOXv4+OuHk0DoOaP6eK3VEwh8xcA6ooI9CCL7F0v/PDgg8vQ61BB/a8skBtpukuT4
- 31uWZHe3HquL5su+7dop108GX285Rk9mTfTcSeq1NZ6/3HfpTTt0Tg/jse1QSO15Gc08RMWWBrc
- YbDEKYic0uL4u6nlimcDKTAQkpGaDfJW0rlmWHE92NGE5fDho9srej4lQIVih/WHf4cbKeD+5Co
- O4N7L/C2rJ7BjBTrXs19p+Rz2oXMB79OtNYZt0Oj04uOz/ZAHTIEFeCPui8vUE=
-X-JNJ: AAAAAAABNiQY8z1Zf6+19ZOPejMvMBawHLb6xxSb6m2f6+uvzO7PtuaPwnEa/n6+/dUlfP
- MFE/GX3Oohrvn4iNVL9Ji0kJ7s+L3F2O+uPF6GhfHT0+eSfRgFe7sYEedkNVOs0MdaRq9/
- R/mnXfVRDf5vwMu1Yu6PtUIz7SR3Mmvb2aYMOMWR/mat8G968A+PkUnrfxPz/NtM0Lb46d
- tjZIimip8FtHlY0Xw4fdTQqI8QAVsVwl8cJD01/CRCPDAhmTyK9a7zMemeMnAcnFRdueD+
- mCbimcbqC7kkfHyRIAQ/MfCoyJwRErRaaXpwPlbbTNHosR58UvPmy2Hn/XfCI8tu/XyexQ
- YuEni0w5JnA4x82ecgKJ+mQT0si1ugy1z66OfY3aiYWEzHDbzJwbS9w2xVLN2zsTXY6C65
- hQLTIndhVp/rfHcKHm+J+Da/UP9cCCmL7+W3VMpohsC9xSkMOg7K628t57Qf7wLf7yhsrJ
- WNCR05ISvvFmpArllVPPYGdqY/HWPCWlYmgyQVzCaeV+WQWMClE5twzWOQEOUiktuu5uh7
- YZEz/XUNXcPGdYdphDqim1jy67ovJHn2CC4NKcWB+OQ+VePKnFXgNoFBMsR+Tk1ij91lUI
- HRJLCl15PGOmRSBiBpvBibNbL4ZIuC0aYOcaRnNzY82z3rqdnLZzRnORjZsy8rDeBejjZF
- KRxvG4jdhZ6mcOkLbQvhUJnBryVzpoKWHaRZRxsPNS0ogXvCpIUvv+AVTNOF2V1mOpCUOd
- fkCe+3LYTE50RxIi4KXovcQPDsRQlwYiu9APruZlyucXDTNTyzQMqBJLEMLK47tHR9R160
- wXWIAJ/FsD7EgnVVhDZRAZojHNK08n/BUonGgHJHjKUusNeFUwftp0GEcvgFVgcQL55kXK
- HnmmOoVD3DAlkqxGYVy4hLq6RbQLDNSp45veUOcBfSz+Pv9jm35m/7L6v1kNKrf4HH3YSa
- zDB6gUWgBD8JNuXCwyS11uDbvOYBYYApP7ij3Y27izOIJmfTrpafpHCBaVEVIgLF1AAqK9
- 6YgCAuECPNrOBvwYDIRXrKR5eBYoslAwDfOMFZ8S9VgM7TZARx8XC87U1bRuYgVGgi+QH9
- MRHlNpGBZ12lI+B3lSuSOlakSDq2v1+YG3MHC+ct7GN6JFDYHSFqp2G19Wg318hhYcZqqF
- m5UZyezq42iUC9itv7CiyCXAnlRHLI4YwT6Q1PHrOVvpOrouEBxPZcuZSteZEOi49dYJGW
- shWxmdWLByY1b86w/D0a1y1xPEB+VAxO//3ZAlHfH77MvFrmidm53fvoXHL6pxdFNSASei
- NNoxbC1ymVsSwbnsIiuRJ7AlbpOOFOkF8saxUd4hswKkCq
+ a=FseGFa0Ubrda8wqeEFuV:22 a=BcP2M7hESJe1IMZp_foK:22 a=UX8lIbd76sIwmhvrRi8A:9
+ a=QEXdDO2ut3YA:10 a=QYH75iMubAgA:10
+X-Proofpoint-ORIG-GUID: CM2TFVcnwSdFCYqy7g2U2wVA8sbuaKHM
+X-JNJ: AAAAAAABL0Dus3AzgJACmRVCEvRnCkZW9OyimwHOZWfsOwnxWdgmH/SmzMDNzyjq0R6LFA
+ 3SbsmxtoCIwR18XoO8wnBAFiR1xL2eUYZTh82nzBadi5JRxsDgNhlDe8TrQJk0+3FAp1gS
+ geien01ojUyWG3zkD14xeqatUxONbGLiCuJfrWSZbYrhzMQrB5V0kWCdrdgb/sJeFh/8rn
+ 6smvch+PcB2T8IHy+WApd7DkZJZovHSTe7NhgA8fmFbw8/aecrOxI1jihZyQE7QJjcADRc
+ oudAaruWyM2VJfhzQPfk2MM2Ru1+o9Atb8kpms52LLECJl+g2B7mPdrIhB79TVwpabIizc
+ b06hSXIvYBYvpcgnwGHq/90clPIKnCcGltkaeS8M6Ngyi/FE72TDWLwuUfPAebSQqDRgGX
+ izhgyiRyv4nS9KQ6rCrg4QYnlastGojWHhWKGeouVN9tD9Y1fdacZRUkHIY3Hr360dGdmn
+ dCvN6txESBblMQYw8Neg2yc9r/W/G4/A1lIne9/2E6MirqjOraU7EjTUakQXoromQBuRNn
+ /tvKbvhhFLqRVWHVmTy4/UaIH2Y83AL+/YpJcVq0qvmqXE1lraD9jDWJ5WuG0fVeXeejA3
+ DmkRZfHztrj7iC+7H/XCWcvNJvcJJqm53IQCt2ZbdmySNSVKuCJIMSADRBKzV5IvF6tB0c
+ 3mRiOxJCdhxrfiGez+YdekrGzNZQXuuI6VtCBEpXMp4nLV3taVF+G2GnXT6nWRjbE+4YI3
+ PIt4mwXmjzHna+Y8PIsqzrHzDuPBeIgUwIrJKE+YwujulT+cnPL0b07IRur7t8DWjz6pI0
+ Tbu1pLOQ/5Ud7LvD6L+IXr9R/zlfdZQcOskjSeLoaLpe9TFromBg/5RaBjWUCz5BT8/yF2
+ I5aOPVx0GJo57yyx17audGTXOQc0iFeJePreCurzJqHVTrbI1WwjumdD0D55QZqi5phTlB
+ Mb7rtZw66COdJaebnSyvKDyax95hMwxxgmFkt5W362mrjW4lj/WD8yx5EA3AuNxLMTvWyA
+ uPXXLplafbnmWQHaMyNZQyNHGn0LgoU+l9RDdFQ8BbizBbPnEEeUOHGnHpzoCXogf2zbLy
+ QPzu59Yd6icX5XdtVxx5Tc82VQEzmFpel17/VRZCu/a8gVfKv4cTTF9XWoOrjtyEEy/awo
+ 6Rb4hGha0spU6t4VCyqhgp0p7HREQdE0Asvj+gocbIH175VM5ajlurz6DXWACa/fpn+wGR
+ d03IwV/JMukgIlDmuQr9oxOwdq5O5KSITO9Gz2ez9PRBVGU=
 
-Hi Paul,
+Hi Asdlerto,
 
-Sorry, my last two mails only went to you, so here it is again for the list.
+> If you're interested, I could send a follow-up on top of your series
+> that adds TEMP through io-channels, and VOLTAGE_OCV from the gauge,
+> once this is merged.
 
-> Could you check on the Tab S9 what a 16-byte READ_ONE_EVENT returns when
-> two events are queued (for example right after enabling the scan), and
-> what 0x24 reads?
+Thanks for testing, and sorry for the late reply. Yes, please send it. The
+driver is in Linus's tree now. The Tab S9 has its battery thermistor on an
+ADC channel too, so I can test it.
 
-I got f3 c2 00 00 00 00 00 1f and then only zeros, with 31 more events
-waiting. So it's 16 bytes on the Tab S9, same as in Samsung's driver.
-
-0x24 is 01 24 00 20 18 26 26 02 00.
-
-I'd go with a second compatible for the SM-T510 then. You can send that on
-top of v3 if you like.
+Have you started on the charger and Type-C parts? I can test those as well.
 
 Best regards,
 Nizat
