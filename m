@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798084269;
-	b=Y8nAhw+9lZaLyk361Xlivyiexri5bIbX2fI9YHqfXQn2sDswiqcw58WU7tnSAkfDKnPo
-	 EXLMY1W+rAMDxwUyP/+df0QQIPXojt8o1cenBlzbJdYNVXZavi+BFPFv4sZ6HnuJRwfvB
-	 Au7HHWScgqNiljb/5rjEqV3XvKGRu/sHNgXaEcBpU3HZPhB7j4fIa5QN6KoNBmfvALmng
-	 4Zmeg85w8rOTrldRcbXOxkMX/Wsan+C6sCwXSHNpbLrKbgtugQitUO8wt/cbxQhNM6gLW
-	 D6LMOStsgjZYm/qhdhIBmFrZ20+foz0w5BRvtpMAyfwEeYVnZo3glb69xtjWZc2lg0g==
+	t=1798084763;
+	b=soHPWkmVzNtpLSuN2Pr4pdt/UZMHFbqhOFORlmOKZL5OLwQhcHcga0bZdbZAoTnggMWl
+	 pH8y5tt4ftC3fUPGJT9aviw4I7xI9OojemvlsUL1CEAathhTqhWE5YvPqjEpYT5BT/Vb7
+	 bUcUhIZlGINbKzcEIoD245O7m4PuNgQGppxsG3ZYVdoB41XbO5OCLT0kIxBCuA375o6oT
+	 Zgjpg2I2msHKO5ZzzR//PUHRj/L60WlVgzMkNMmV4WtSdpjWMe4Iyg6UlHjPRLSiKiLxN
+	 6FWXLmb9sAV4zd2dYeN7qLyeNgYqbX5ZE4Y/3WCLylZiYcj7UEco9jiftKHLQnn5IkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798084269;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=irOqePnAee14Ep+DbXniloI0A5XU8xD9ih7gnz3wQ3c=;
-	b=UK+QClZHSrlOgPyryEj2pV9qmx371kam5cSezTSAXY7K+tf298NP5aGobjTxntLdImLV
-	 6tly/mQiAriuOo5dFjUn0gMqLJIeZ6IokLRluN2EdJiP/BB7egECWI+W4jFiSm8TDS9Vz
-	 aMs25g/PxyvR1/8/7YXd6QH+0o7ZIdw7rKE6DmU5YgpYKZ2nwJwwdp/whqx2YKu6YcKic
-	 7O+JGBWLMicudS7wZ/3FrPmrasnn2BVt9bpbEr7awLavuaLslT+eVIlR9ZHQ5Ax8+YbJ2
-	 SFbjF1VS+589ePw79EnT62fkd9HsZTt57DZqqlu3hVTABaVCEwJ41WiaWQGJBe9aocA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798084763;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nuSA5UL41dzoC7gPAH3DyIZ4cCslk2yKWgu9grmaAV0=;
+	b=x55JY1u7gIqBzA9iW7jDrZ7TnxbmetZOv84P2mIYZxzhEPvmVAyaziq/IOZ6IyDbBvDH
+	 yYQ5VDvOQV7Giw+9x63wXZnsB0OMT2pVgszYTPYR4vUF9cN/aM1Kdj8bJBVSnortKKAsz
+	 gxunF/sa0cPR4SYfvnEpMZr2dqXO6K9O6/6bsYf/s9joiy3wn9hw+nGIqH1LGIW6dni+4
+	 RxeroqDcAqFCtaJQuf20Plx6GtfO/CglhMaYUH3l7H5LFYsbvZfvI4Tj7ASFptMh73tzL
+	 1OxcXFkluVIPhnMI0jGssO7+a+iHvBMe83qxMWMnAsECcRn/M5y8qRcNZ5BXBkG4F4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZHY/wLCQ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="sgEe/BL2";
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D7D606A31A
-	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 03:51:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57637606A31F
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 03:59:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57637606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHY/wLCQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D3331F000D9;
-	Thu, 24 Dec 2026 03:51:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798084268;
-	bh=irOqePnAee14Ep+DbXniloI0A5XU8xD9ih7gnz3wQ3c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZHY/wLCQ1b3iFH14UnSWMTYZfcgYyI9FPMNWu74Kf+cL7+noDL7X2+VhxiWetkkwr
-	 9jTx6rAzPPAc35BMnlLQxxWzfn2KcmmoTROKBVXwvvc3rA6NEg0TUd1oJLZbdDIgVU
-	 ypjgAbOvcwRwkYYD81nojcVL1BhVHtDnSMLbe7ycmnjrpWXvWc2U4dSRP4wO7rX6BO
-	 0VPPVatbkjxvfAA+g0tWcLZDUicCaWWpSQO5yugvYh3a5otawrSwcn7nMe4lTPt6wn
-	 H44GwGBUD4sceAlh5SoX+sHNXBMUVOlB3YkSxio7o+armOTuacjyPJZNXV6M0WrNNA
-	 AA3UI+A7Bb7WQ==
-Message-ID: <sashiko-outbox-286836@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] media: i2c: dw9807-vcm: Power up in probe
- without runtime PM
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Erik Peterson" <emcp@enser.io>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261224-b4-dw9808-v2-2-bd526d8a1176@enser.io>
-References: <20261224-b4-dw9808-v2-0-bd526d8a1176@enser.io>
- <20261224-b4-dw9808-v2-2-bd526d8a1176@enser.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sgEe/BL2
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1b324c772so1470488a12.2
+        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 19:59:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798084763; x=1798689563; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nuSA5UL41dzoC7gPAH3DyIZ4cCslk2yKWgu9grmaAV0=;
+        b=sgEe/BL2SEUKaZ3EYn0gcGj/4uEZ5hliWGiUq3so25oVmOb9PbuU28bReKKmd74XA6
+         J4bCzbi9Pwi5qJnJ5Q/tggHlil3/ubFNusbNgmEdmBaP2XKr5lMYwXpooX/PtlbtYvAf
+         gZ9DF6OzKEWBPsHd8V67fUockfxvEl3ycuQPr/i20qIB+T0/DuggRPoEkf7h5HWqhrp4
+         HGealdj3el1DlBuFXpbCoDd6qU0ddtE1Wo8EYEdD/S6yQhM4NxDnXorgOO03dcuWwjZ5
+         z6mGk+0NfuLaKTNHXVF7g5K6BnV8t4JWw8RFhE9ztaHPKHgmLG/2nacZO+++ehQy9yC5
+         8zHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798084763; x=1798689563;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nuSA5UL41dzoC7gPAH3DyIZ4cCslk2yKWgu9grmaAV0=;
+        b=NOnoT1nT2Irn3M3IfCfppXrEI4TIB0tpA1tin1T0tQeXtslivwR9hMOzmK9z4Hesfi
+         fEjrvUonJRgPUudydn892HK+SgdHkOzdrepD87nzOcm1IGDVYHjihz87Ydr+FjNAT/OB
+         kcxwWG4Www0DDEfkPEaG4aFCDR63jakTOvcWxWJZyLsisWRv86hLH4L9i/Xm34f/39NM
+         Xw+bGQoJ32qaasrLMaL/DHEKBZTK7juQyPYyA1P0EPqe3XB4ZHgvc2REz1MRCFBEARv4
+         WrQj/5qXPgA0oQuD8S4S5O/dikY6YFjG269/1DbDDlkhCo0HYySz+QNgUi/WR+bJUmwF
+         3dGA==
+X-Forwarded-Encrypted: i=1; AL+hErFHVpbgUk60fNcOmAUpGIBCWbvEecBbY/4Z14KpSWJGiJO1NndV6/Z6tjO5ZHsQaFHgAgSC15fNrpfl@vger.kernel.org
+X-Gm-Message-State: AB4q+uFA5ebSG8Jz2awJ4cccMrVcT4b1OxlVuxkeBLSx5Vas2B36bTzd
+	LtuUSWih/EVFjWnMK9x2B0S2WNdEpwM8l/I2NiGHvDix5qqoU6hAmVlx
+X-Gm-Gg: AZFdTZelAozqW1vXTiO5FqCA4xFSRmSxSaWP3TkppPAs61YGGpop/VdGbcDpaJqVK6w
+	jkcRP/GGaojuNYW6nTzoiUfmUeW0B382m37TVjw03DahaPfeIGm6nvIjoy3HUSMIgDJcvAFANeb
+	pUU4IrMWeY1GSIImVJFnxFn1Jk5o/Loe0fps0G8AS0nmpq4CipoixKI5s2BG6dncthPE7LUpxe5
+	D63WH1hT/WBFEfBHRb25BqY6AzACBj6R+IksFgABZ+zMpYkkLEZLySjEjoOp/7elSdeb+kGQ86N
+	oG9AQFEXNzKeRp/MvidMsRLRU0aAzHDirhmr5wYhjfoWtEVUa30MVel5zEVJ/Nog28a07U50ncE
+	+cYMerRII4CJAp+T02JdsNiGoXqAvbLwsvO5IOtb7zDpFIffHWISrFdpUm8Rt54vH8j5ii+FQf6
+	arDH5Te6ZbIoGkYM6wVD6z8DkKt673ri4IgrUNp1yxdxNFKUDdOLHkX/N1nH6p2/77TQ0mTpF6L
+	VtnPG64OYat4BjFWFauFFi0yuNAZz1mUC2CDqgDSQnfxFEItb8CusG6xIihAGVp78x8AOn3/+r7
+	G9V91rvOnMkSBNv5mGKh6Hnx3/1rxJcMe+2S98sjl4/ObyzCeXWwmJ2pd4MRs4LgqDWTrP6r4M1
+	VMyzahjBDBd4CtddDJl/rKjgCkvWS6n2mwP0p/m6CbvsmW42DhfF2dWCSQSsq2azJuyIC/D14gT
+	vuVcTQ0DVsgf/3
+X-Received: by 2002:a17:90b:4b89:b0:3b5:32db:12d with SMTP id 98e67ed59e1d1-3bbbb4a139dmr6561198a91.16.1798084762550;
+        Wed, 23 Dec 2026 19:59:22 -0800 (PST)
+Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:f24c:77d3:9d5d:77e7])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4ed87bsm16684990a91.2.2026.12.23.19.59.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 19:59:22 -0800 (PST)
+From: Ho Jie Feng <hjf3108@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Ho Jie Feng <hjf3108@gmail.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] arm64: dts: qcom: msm8916-ufi: Enable GPU
+Date: Thu, 24 Dec 2026 11:58:51 +0800
+Message-ID: <20261224035858.3782329-1-hjf3108@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,214 +103,37 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 03:51:08 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] media: dw9807-vcm: missing I2C_DRV_ACPI_WAIVE_D0_PROBE flag
-- [Medium] media: i2c: dw9807_probe() err_power_off checks stale
-  full_power state
-- [Medium] media: i2c: race on current_val between dw9807_set_ctrl() and
-  PM callbacks
-- [Low] media: dw9807-vcm: missing Fixes tag for pre-existing bugs
-- [Low] media: i2c: dw9807_set_ctrl() ignores -EINVAL from
-  pm_runtime_get_if_in_use()
-- [Low] media: dw9807-vcm: dw9807_full_power() skips non-OF devices
-  without PM
---
+The GPU got disabled by default because hardly anything uses it without a
+display, and because the driver only bound it together with MDSS.  The
+latter isn't true anymore with msm.separate_gpu_kms=1, and these sticks
+can work with Mesa to run OpenCL/OpenGL.
 
-commit 81aeaad96f9b00908eea39aa63d33f8b5ea4c843
-Author: Erik Peterson <emcp@enser.io>
+Tested on UZ801 v3.0.
 
-> media: i2c: dw9807-vcm: Power up in probe without runtime PM
->
-> The driver powers the lens only through its runtime PM callbacks. Probe
-> marks the device active and lets runtime PM suspend it, and remove only
-> disables runtime PM. That has three problems:
->
->  - Without CONFIG_PM the callbacks never run, so the lens is never
->    powered up by the driver.
->  - Remove disables runtime PM before it unregisters the subdev, and it
->    leaves a device that is still on (an open subdev, or no runtime PM)
->    powered.
->  - A focus control written while the device is runtime-suspended goes
->    to the bus anyway.
->
-> Do what dw9768 does. Probe powers the device up only if firmware left an
-> ACPI device in D0 or there is no runtime PM; otherwise the device starts
-> suspended, and probe does no bus traffic. Remove unregisters the subdev
-> first and then powers down a device that is still on. A focus control
-> written while suspended is only stored, and resume moves the lens to it.
->
-> Also use DEFINE_RUNTIME_DEV_PM_OPS() and pm_ptr() instead of the
-> __maybe_unused callbacks. System sleep now goes through
-> pm_runtime_force_suspend() and pm_runtime_force_resume(), so a suspended
-> lens is not written during system suspend.
->
-> Signed-off-by: Erik Peterson <emcp@enser.io>
+Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+---
+ arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-[Severity: Low]
-This fixes three pre-existing bugs in the initial driver.  Should this
-include:
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi b/arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi
+index 5719933fa8e0..1224235ab5e3 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi
+@@ -83,6 +83,10 @@ &gcc {
+ 	clocks = <&xo_board>, <&sleep_clk>, <0>, <0>, <0>, <0>, <0>;
+ };
+ 
++&gpu {
++	status = "okay";
++};
++
+ &mba_mem {
+ 	status = "okay";
+ };
 
-  Fixes: 5b0a20546657 ("media: dw9807: Add dw9807 vcm driver")
+base-commit: 457855803966543b2fa0d6407e87df50820ec572
+-- 
+2.53.0
 
-> diff --git a/drivers/media/i2c/dw9807-vcm.c b/drivers/media/i2c/dw9807-vc=
-m.c
-> index d119d7100e2e0..840f08d698d26 100644
-> --- a/drivers/media/i2c/dw9807-vcm.c
-> +++ b/drivers/media/i2c/dw9807-vcm.c
-> @@ -116,9 +116,21 @@ static int dw9807_set_ctrl(struct v4l2_ctrl *ctrl)
-> =20
->  	if (ctrl->id =3D=3D V4L2_CID_FOCUS_ABSOLUTE) {
->  		struct i2c_client *client =3D v4l2_get_subdevdata(&dev_vcm->sd);
-> +		int pm, ret;
-> =20
->  		dev_vcm->current_val =3D ctrl->val;
-> -		return dw9807_set_dac(client, ctrl->val);
-> +
-> +		/* Powered down: resume moves the lens to current_val */
-> +		pm =3D pm_runtime_get_if_in_use(&client->dev);
-> +		if (!pm)
-> +			return 0;
-
-[Severity: Medium]
-Can dw9807_set_ctrl() race on current_val with dw9807_vcm_resume() and
-drop focus updates or wrap the DAC position?
-
-__v4l2_device_register_subdev() merges sd->ctrl_handler into the parent
-v4l2_dev, so VIDIOC_S_CTRL on /dev/videoX can run concurrently with
-dw9807_open() on /dev/v4l-subdevX.  Because rpm_resume() keeps
-runtime_status at RPM_RESUMING until dw9807_vcm_resume() returns,
-pm_runtime_get_if_in_use() returns 0 across the entire resume loop:
-
-CPU0                                 CPU1
-dw9807_open()
-  pm_runtime_resume_and_get()
-    rpm_resume()
-      runtime_status =3D RPM_RESUMING
-      dw9807_vcm_resume()
-        /* finishes stepping loop */
-                                     VIDIOC_S_CTRL
-                                       dw9807_set_ctrl()
-                                         current_val =3D ctrl->val
-                                         pm_runtime_get_if_in_use() -> 0
-                                         return 0  <-- update dropped
-      runtime_status =3D RPM_ACTIVE
-
-When the control write lands after the stepping loop finishes, the DAC
-update is silently lost and hardware stays out of sync with the control.
-
-If current_val changes mid-loop instead (for example from 10 to 1023
-across the 1 ms sleeps), dw9807_vcm_resume() re-reads current_val on each
-iteration without holding ctrls_vcm._lock and can step past 1023, which
-dw9807_set_dac() wraps to 10 bits and snaps the lens back near zero.
-dw9807_vcm_suspend() also reads current_val unlocked while RPM_SUSPENDING.
-
-> +
-> +		ret =3D dw9807_set_dac(client, ctrl->val);
-> +
-> +		if (pm > 0)
-> +			pm_runtime_put(&client->dev);
-> +
-> +		return ret;
->  	}
-
-[Severity: Low]
-What happens here if pm_runtime_get_if_in_use() returns -EINVAL?
-
-Under CONFIG_PM=3Dy, pm_runtime_get_if_in_use() returns -EINVAL whenever
-runtime PM is disabled, such as after pm_runtime_force_suspend() during
-system sleep.  Because !pm is false for -EINVAL, dw9807_set_ctrl() falls
-through to dw9807_set_dac() against a powered-down VCM.
-
-Since the !CONFIG_PM stub returns 1, returning 0 on pm <=3D 0 preserves the
-!CONFIG_PM path and lets pm_runtime_put() run unconditionally.
-
-[ ... ]
-
-> +/*
-> + * Whether probe powers the device up and remove powers it down: an ACPI
-> + * device that firmware left in D0, or a DT system without runtime PM.
-> + * Otherwise the device starts suspended and runtime PM powers it while =
-the
-> + * subdev is open.
-> + */
-> +static bool dw9807_full_power(struct device *dev)
-> +{
-> +	return (is_acpi_node(dev_fwnode(dev)) && acpi_dev_state_d0(dev)) ||
-> +	       (is_of_node(dev_fwnode(dev)) && !IS_ENABLED(CONFIG_PM));
-> +}
-
-[Severity: Low]
-Does dw9807_full_power() leave non-OF, non-ACPI devices unpowered when
-CONFIG_PM is disabled?
-
-With CONFIG_OF=3Dy, an I2C client created without an OF or ACPI fwnode (for
-example via sysfs new_device) still matches dw9807_of_table through
-i2c_of_match_device_sysfs().  dw9807_full_power() returns false for it, so
-dw9807_probe() skips dw9807_vcm_resume() and leaves the VCM unpowered
-while dw9807_set_ctrl() still issues I2C writes.
-
-Checking is_acpi_node(dev_fwnode(dev)) ? acpi_dev_state_d0(dev) :
-!IS_ENABLED(CONFIG_PM) would cover all non-ACPI devices.
-
-[ ... ]
-
-> +	pm_runtime_enable(&client->dev);
-> +
-> +	rval =3D v4l2_async_register_subdev(&dw9807_dev->sd);
-> +	if (rval < 0)
-> +		goto err_power_off;
-> +
-> +	pm_runtime_idle(&client->dev);
-> +
-> +	return 0;
-> +
-> +err_power_off:
-> +	pm_runtime_disable(&client->dev);
-> +	if (full_power) {
-> +		dw9807_vcm_suspend(&client->dev);
-> +		pm_runtime_set_suspended(&client->dev);
-> +	}
-
-[Severity: Medium]
-Can err_power_off act on stale full_power state when
-v4l2_async_register_subdev() fails?
-
-Because pm_runtime_enable() runs first, a bridge notifier complete()
-callback that registers subdev nodes via v4l2_device_register_subdev_nodes()
-and later returns an error allows userspace to open or close the subdev
-before err_power_off runs.  Checking the probe-entry full_power boolean
-can then leave the VCM powered on in RPM_ACTIVE (if full_power was false)
-or call dw9807_vcm_suspend() twice on an already-suspended device (if
-full_power was true).
-
-Using the same !pm_runtime_status_suspended() check as dw9807_remove()
-under CONFIG_PM would match the actual device state.
-
-[ ... ]
-
->  static struct i2c_driver dw9807_i2c_driver =3D {
->  	.driver =3D {
->  		.name =3D "dw9807",
-> -		.pm =3D &dw9807_pm_ops,
-> +		.pm =3D pm_ptr(&dw9807_pm_ops),
->  		.of_match_table =3D dw9807_of_table,
->  	},
->  	.probe =3D dw9807_probe,
-
-[Severity: Medium]
-Does dw9807_i2c_driver need .flags =3D I2C_DRV_ACPI_WAIVE_D0_PROBE?
-
-Before calling dw9807_probe(), i2c_device_probe() passes
-PD_FLAG_ATTACH_POWER_ON to dev_pm_domain_attach() unless
-i2c_acpi_waive_d0_probe() returns true, which requires
-I2C_DRV_ACPI_WAIVE_D0_PROBE in driver->flags.  Without it,
-acpi_dev_pm_attach() always transitions ACPI devices into D0 before probe,
-so acpi_dev_state_d0() is always true and the non-D0 ACPI probe path never
-runs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-b4-dw9808-=
-v2-0-bd526d8a1176@enser.io?part=3D2
