@@ -1,79 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798095211;
-	b=vXFKMUHxW8rZKrEnJYITWPtTEnSBdgcgjJlponjtVIrkpDbBMhzCQ1RBzzqnX2nL33c7
-	 HWoaWC4tJgKnUaFlfxDFiEBo+Ml6a4u0T6oZQTCmzUqbyATOamJZTYAKPZxLjKwYpxZvu
-	 KLnMWdEXB7se8nC2ouvTm9hLr++uC3v1xXP+Zlbn5bkZa2dj47d/qt5gggUoL+2jk1nwu
-	 as22fF7I4Wmd9ucL6cbuBfv12GF0h6V2b8tLlSJGxbFHlg2gTU/kNrrTUBfHtnkQyy4ja
-	 Pz0jTfPSa2FN6dIFu+xkwCtMhu3gyyxZqSQW0Xg62wSjYjATZNtDabwd24COqkA2JeQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798095211;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZspM+PLkAQcRwWi5M7eioTEpYtFX1Fi3DhHqtLMQcOw=;
-	b=1FRQEoJl2rOabYvPGEFcTTY2jzj/Jm1Fy7Rcl7Q3vtuJrGJq9XBEtq3Y3Gdde6TXCWSa
-	 W+02HWkK9RA+3Jpu/UpcawnragjMJ/T7Hv7SDMQsy7sQ9i+Fjukqihmm3LNofrbS/1Tru
-	 W7DD2jX23ttAwNbQ0gZPXyOquBcgw4ylG0l+upY4Ebe/0AGR80s6OCjNBaZHLlF1L1DYD
-	 pHPluGrvqMOHXYssRicFT2/LVhfFJ7Igus0/88R5YbBSYo6q0Oa82okSjcJhRrofN25+O
-	 lIOF8u//NwljdyqRIiareoTskBTFrZekkHRXPtgy0ner7c/riDIo3tOHyzVrfBiSnBQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dluVFtBw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD40606A684;
-	Thu, 24 Dec 2026 06:53:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dluVFtBw
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798095211;
-	b=LARUlGvS91q3B9IqS8NbJGqhPuPBnxDuz/z1eAZv6jY9ps5CIqdUtB3tPxWWosdmT/n7
-	 PUAcc/8I7VvTSxG8kpjGQQxYLrSAnJctAew6K5a10/yzIG8xXLcabqt93pNkVdMd00Vh5
-	 ryzks/nRFrZpqR44aLhhBRHICPiKvvZxhS2fifFHMUE2thmJ5xWIprUTJvBwq5hnqZNgO
-	 5J/A/xJDeElGy0LTkgbvGzscD7rAShIMQoVoCwyUy3Ewrvs1uis67B1OnJrFvzLYtGKWz
-	 Mo3UE9u7Ns9twWV2LtYKlHgOLgQuNm7nUsFVzoOiaPR3j3QHYBqlr4xoAoaXw8WJKFg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798095211;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZspM+PLkAQcRwWi5M7eioTEpYtFX1Fi3DhHqtLMQcOw=;
-	b=uKK+Yg+yh7En/HJC0ugQGkzlML3SjNcxiZzqvEb0p2S8jSeJ8onkvmPs6JxSrv7wkach
-	 keIO6HzmYVDEgkyf/LSXVTP1Pl3HR3B0BEuX/L4lSpCjMmnfMzFRGQwWGsCnU5glm640f
-	 OpMLwqO8K+fE0du1NIMjwt87h2RtVTPjMPqbLju+ScfpyEW57x9AvLRh4T9k7et6rk4QO
-	 L14JHOK39cPwCTtDJd1AlLzsp6fARLL35ehKEYni40bbBvxUefsiz/qTYNycy7ol53xO8
-	 u7UOIPAaIADtv8HPRBaxaSYKQWHTNh9TSV+4ZscrSsFubkDVP8rbAJKv8eRTMZICx6A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798095747;
+	b=p/y9pG2nDcnTMiuWrOXA3jcj/s8LDS77xUfItUdvPoSsAhZisZXw/D8xH1Grbc/DR/lS
+	 4JbNBPGTJsqHFWP6cdNSsEgXLF1AV9nrAnShk3mn/aoVqyyNG8SnOJEjcppcTtOmhKTgK
+	 4SSP2tpvLQIbE0cu+WjLnQgRkYVf1O0DAjzlOJsWpMt9P84bap/pvu8R0xb3tFFIkR870
+	 dYZ2xCVXJcp7R/gGXIEnESzWkspTAMItZCbizpKDR+rjpU5FcFX0ZP3RajahDLhoGrUt4
+	 25qpv92Wj6xjE/y07x4vrKSV75YCKj0ZtwU7EKtEmk5/FIZsOkIC3o8sZ9jaP+kFEYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095747;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=E1dv30m1MXoUP0f+wHdZZvxOkWOU3Tb6XAc2oQSlRZQ=;
+	b=FOa+qZXvN4tjPKI4Noaa0AJe+4O+tJ2FBJ/5WFw+2S4zC252nQt21H3YjKDghSpnLmYl
+	 gjwYQOSQmjXdrizoaba4XR0E9BXti89FbRhDtDJQwTeerVtcBqiARYd7fr+FiVVaxMczo
+	 y0yJpzdxqJCPHOE4dzgPUI5H6IK5DLQrI1JfU+GtJUrSnrXjluqEjcqBY/Jk9/HzRetNk
+	 Xn3yyqNzx5Y1qXYybg5w/IGV3YQI5Ze6eTf0G63DMkA3r+u8v3RcyogTtvuh8v0f+wn/g
+	 0Uk/LCF1EGwhjD09etOZOKV0bZ8kmxZ9fuZpq8BDbAYiPkGPUb1ZFtYkV1idLVLlDTA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lXowvvXs;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eFYrYRMW;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 85A2E1F00ACA;
-	Thu, 24 Dec 2026 06:53:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798095211;
-	bh=ZspM+PLkAQcRwWi5M7eioTEpYtFX1Fi3DhHqtLMQcOw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dluVFtBw0T1QCu2+rYQULSQ460DUoBqzRvrceLPalORoArje6UoP9NPBfLXC1R8fr
-	 HYnXDDcOUyrhtR8gmj1BO9ToNL5/f6tyA1zZWl68cILvJIlCupEsNnMMY8mhyTtQd5
-	 lSbu74xU8fF5ofiMIUevUgDZ3Zo4CYEfJG6Cf4ZbXEJcIvu47fkFmJx3tYeY/+guAY
-	 xm2jm/F5VRp0pU/sxDy1dtmXci7+4f6PLYvzIUWQcJJniwVOc3NZyO6vYDpYCnVwLO
-	 +XsSc9G1WLKrfGzntVX69+Ry2V7HywGhKwB/xDyFAmjFef+tA+9Hc4cW45a/NXRVGf
-	 F8JRik6UsFofw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0C966573CC;
-	Thu, 24 Dec 2026 06:53:30 +0000 (UTC)
-From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Date: Thu, 24 Dec 2026 06:53:27 +0000
-Subject: [PATCH v9 2/2] thermal: amlogic: Add support for A9 thermal
- controller
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F0B606A31A
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 07:02:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8F0B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lXowvvXs;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eFYrYRMW
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SF5Z3660214
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 07:02:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=E1dv30m1MXoUP0f+wHdZZv
+	xOkWOU3Tb6XAc2oQSlRZQ=; b=lXowvvXsV6gbw7CwwQ3w9hQP3o24pyZc9MUOic
+	4UEonU9KelwHL09BAqALvnAthSyLqHA/iBpdb/iS1dBZr8xKn/uLVOto86+9H6sk
+	/xOgba7932TWNWkz17Tty21RPrj78hzEVDada6Z+KmyA8WOmKGwGhA8fzhoAkQRm
+	5MiFou/psEfwCyWKaNrrp0g2mpFQo9OGE8sdCKPSydFCajOYfhSpl45XSmx+2zM/
+	i9V49RsCmfDpNgsn8JwOgpIXcdM756pEK/TIL8/pHGMbjPduziI4MsRfo8rLUyJA
+	jMW7P2XloZ+y6fairklQlLhf4A7uEMswBjUDvZoIUqhAaQLw==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrbcekmqj-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 07:02:25 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3bb8581b2f8so2260979a91.0
+        for <devicetree@vger.kernel.org>; Wed, 23 Dec 2026 23:02:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798095745; x=1798700545; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=E1dv30m1MXoUP0f+wHdZZvxOkWOU3Tb6XAc2oQSlRZQ=;
+        b=eFYrYRMWxD88fEleGaKrbMwfWOt/0cf6kt0s+kkDyu7R08IV2Ca5lxTEfgHtKKHQbE
+         EI7tTjn9wXbpOGf0RdYdbbDCfpeS7cIJqqhq0+ouaPh6kh6sSCONzZoo+xGra87HJFTo
+         nYKE6QVCzja1yNSTR3WXlYJc4+X5II6Q2nkmBCOtZskeUuSpQm2YjpGyIacidzzXeRM8
+         KGwYOinv7DUYi9I9Z3w+ufJsQ2adXQYNiQJXqhKbzue/FbeRkpPkrExTYz2CNxfIZ+a5
+         RJgBuW4zLJqz/zKdljFpNEvzA3fatqKbpP2IwLvTbqT60Lbq6AB1RrlQ4FSNRTVGV4lZ
+         mtEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798095745; x=1798700545;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=E1dv30m1MXoUP0f+wHdZZvxOkWOU3Tb6XAc2oQSlRZQ=;
+        b=ruuIiGojIfJ2wDTKnwLi92DurtzR46gDxJfxbniGrh6VflbNq47W2Q6BpLFUzfV43W
+         zLStYxAXfz0PtsRKSRIV+wpn92Doo5xhYd5fbBdACJzqTZIZ3xYN5XdkDV/S7hxmOI0F
+         9Lj5f+6SulQ9uI8L7OtlREfmolLdmtCwb69odCT6aUnKCBjjA7ePjDOjEYxWfCQbKBCO
+         n2wO5SFX4tbEXFxwggjeQuf++cMy3ow+V57iyVXkIon3BsnJ0HNoVwj0eb3Exuy/CkrC
+         8qLnzfKBTmyK3LnbjBcp/0lEp64/ELsvfYw9EjnAPCmagv/hV67HQH6yPmt4AFRGtteE
+         WY/w==
+X-Forwarded-Encrypted: i=1; AL+hErG+C1K0+k1m4qv2e2dM10v37K6QcwHpt+2nTsHaj4h+whjJNf3sGn3N7Aj3arQzMorlI37qaPGaEAEO@vger.kernel.org
+X-Gm-Message-State: AB4q+uEe+AjVaFyvGHKepCTL4qLvZIimqX9RsaeDC4ehcwDOp3hI85QT
+	h3ERRgnJeban7oXAr4IIytvys+GM8yyiOU9Gvl5tJbOh58u4PQQdvfXdHm/ImpxS9ZSfwQSTD+a
+	QaElJaEHYt+87g3ZTAQz4n44nhgQTQER1L5G4jsn9gjZDhApaimDtkRhS8XfGIKrD
+X-Gm-Gg: AZFdTZemXQFHQoaEqvDES7T5XpH/9vdjbaMOuf9QniTo99l8iUyAkgXv2dhlJMedf3G
+	K+S57qKiBsURwB6K7B64pOdDEtijTbEYiX95kB8GGHJQLHQWPvFm74mQ8mn9nGMMujoI81wucdX
+	qUJdQMQLT0kQXs43CickJuUu9BedGkyhiCOMyckXkq3MkXKqnqCajzUx/nfqMec+tD/V0V+zcWA
+	mbrLdD8zqls/PGQ3E+rk6+iqqom3HLAxP3FIquSk80vZ2LIvAoImzw7GHsvtc4BkDqTQAKwh1Cu
+	cphRa9ON7g3CwICwBu5xpdKAI+/Yuzi9Y/qhFTZXrNoDL8lWl6zJvyS5HGfseikQE4sljbCPc5I
+	pyfVAGn8gYK0gDdeaWDTwLj8ITlGlkuDTvTxrFgFqSjMH7icR62K1IwyJ9uh35Ch3pY+d1eQDQ7
+	Btlul9LGrqVtGQgg==
+X-Received: by 2002:a05:6a21:610f:b0:42d:6bba:ed3c with SMTP id adf61e73a8af0-4306c77a7dbmr6341050637.31.1798095745330;
+        Wed, 23 Dec 2026 23:02:25 -0800 (PST)
+X-Received: by 2002:a05:6a21:610f:b0:42d:6bba:ed3c with SMTP id adf61e73a8af0-4306c77a7dbmr6341017637.31.1798095744826;
+        Wed, 23 Dec 2026 23:02:24 -0800 (PST)
+Received: from hu-raviravi-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d08f7c0sm13001120a12.1.2026.12.23.23.02.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 23:02:24 -0800 (PST)
+From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+Subject: [PATCH 0/2] ASoC: qcom: Add Seca sound card support
+Date: Thu, 24 Dec 2026 12:32:04 +0530
+Message-Id: <20261224-seca-sndcard-v1-0-5591d3c2f757@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,222 +115,73 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-a9-thermal-v9-2-6b13e99ebd10@amlogic.com>
-References: <20261224-a9-thermal-v9-0-6b13e99ebd10@amlogic.com>
-In-Reply-To: <20261224-a9-thermal-v9-0-6b13e99ebd10@amlogic.com>
-To: Guillaume La Roque <glaroque@baylibre.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xianwei Zhao <xianwei.zhao@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798095208; l=6523;
- i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=ybtE6I4VbGJiTJL5xydXbVegJvvQ7s9IAML+EvGrn/c=;
- b=MOzaA+XBWLeN0wH/hM//dJ1U+jZ2ikyM96XmmgVPPxPOM9aMr4wqT7/vR5QK6rnEjP1KLI9ZD
- SBAneNLSw1JAGp21JWCNCHU0oTeQG3eeoPaxKXO6u1LUUdEai60PLtv
-X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
- pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
-X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
- auth_id=578
-X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Reply-To: xianwei.zhao@amlogic.com
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAGzDLGsC/yXMQQ7CIBBA0auQWUsCk6ZBr2Jc4DC04wINo8aEc
+ Hdpu3yL/xsoV2GFi2lQ+SsqzzLgTwZojWVhK2kY0OHsESerTNFqSRRrsokYnY9hOucAI3lVzvL
+ bd9fbYf3cH0zv7QG9/wFRnkZicAAAAA==
+X-Change-ID: 20261224-seca-sndcard-dce201a849f8
+To: Srinivas Kandagatla <srini@kernel.org>,
+        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org,
+        devicetree@vger.kernel.org, Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Authority-Analysis: v=2.4 cv=Jb0pPkKV c=1 sm=1 tr=0 ts=6b2cc382 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=BrPW5F8kOPuCRXxpyPAA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-ORIG-GUID: gyko-O8jbax_JQ6aiFD8bpkitsOu5Qp0
+X-Proofpoint-GUID: gyko-O8jbax_JQ6aiFD8bpkitsOu5Qp0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyNyBTYWx0ZWRfXySNqpQqQ/5FL
+ g/RDEp6Dvs5TO+v2L4vKmGq07irVlGd2igHmwxnLKKFMWy/ueQWxkjTf1fQam7m76M3wPkuQjUa
+ JhVKFONxZk1NimP+3p5HdLb1tTc9Vv4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyNyBTYWx0ZWRfX/9V7H1b9wVY1
+ r3eZoFzzAsSuoJuHswjSy022G1KxfQNYw618mVbObkcuJwfi0X1P1xNkUIU24v+2aZGjl+BnxfS
+ y9BEyY/oitHRoin7AsqhXzxhiZu4b6Krv7CR17l7MJIIBm0F8lp0LfK/rJFIHsIWCbQFvgwmiqp
+ dpJZYPpAPiQdkxlL0wkfJZyqNEtr5p0IY9kZrIc7gqE2Eb+kjUFyU1GuN4q7D1YCuQGi4yrXkMX
+ QNpTbloS5JQH49gNqThCWyeapa/Z0WfChH2P3fBRU8wqqg7umrSH1RRr1SpeBaFaXD9GaTARTqF
+ q9+tdTRGQ9DVLgcuoSweEmpZJx3D5Cm4+D7op44jRDy6CRSMWikK6ZVj6201/vlkghpEseEHMyG
+ GhtEtJi++W8W4SUbIsKvl3cGbrfzY5WkvRx1gOL90G4rNWKRPy2OoZMi2zba6inXDjx3WS4W7BM
+ Wo8O2VctYUFrliO2d1g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 impostorscore=0 phishscore=0 spamscore=0 priorityscore=1501
+ suspectscore=0 bulkscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240027
 
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Seca is a derivative of the Nord board and carries the same audio
+configuration, so the sound card support closely follows Nord.
 
-Add support for the Amlogic A9 thermal controller.
+This series only adds the device tree binding and the machine driver
+support. The device tree enablement will be sent separately, once the
+binding has been reviewed.
 
-The A9 thermal controller uses different calibration parameters, requires
-separate core and bus clocks, and supports a hardware over-temperature
-reset mechanism, and restore the hardware reset configuration after resume.
+Patch 1 adds the qcom,seca-sndcard compatible to the sound card binding.
+Patch 2 adds the matching platform data and the of_device_id entry to
+the sc8280xp machine driver.
 
-Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 ---
- drivers/thermal/amlogic_thermal.c | 94 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 94 insertions(+)
+Ravi Hothi (2):
+      ASoC: dt-bindings: qcom,sm8250: Add Seca sound card
+      ASoC: qcom: sc8280xp: Add Seca sound card support
 
-diff --git a/drivers/thermal/amlogic_thermal.c b/drivers/thermal/amlogic_thermal.c
-index 8971c5304e5d..052802d940d9 100644
---- a/drivers/thermal/amlogic_thermal.c
-+++ b/drivers/thermal/amlogic_thermal.c
-@@ -45,6 +45,17 @@
- 		 TSENSOR_CFG_REG1_DEM_EN |	\
- 		 TSENSOR_CFG_REG1_CH_SEL)
- 
-+#define TSENSOR_CFG_REG2			0x8
-+	#define TSENSOR_CFG_REG2_HITEMP_EN	BIT(31)
-+	#define TSENSOR_CFG_REG2_REBOOT_EN	BIT(30)
-+	#define TSENSOR_CFG_REG2_REBOOT_CODE	GENMASK(15, 4)
-+	#define TSENSOR_CFG_REG2_REBOOT_TIME	GENMASK(23, 16)
-+	#define TSENSOR_CFG_REG2_ENABLE		\
-+		(TSENSOR_CFG_REG2_HITEMP_EN |	\
-+		 TSENSOR_CFG_REG2_REBOOT_EN)
-+
-+#define TSENSOR_REBOOT_TIME_MAX		FIELD_PREP(TSENSOR_CFG_REG2_REBOOT_TIME, 0xff)
-+
- #define TSENSOR_STAT0			0x40
- 
- #define TSENSOR_STAT9			0x64
-@@ -85,6 +96,7 @@ struct amlogic_thermal_soc_calib_data {
-  * @u_efuse_off: register offset to read fused calibration value
-  * @calibration_parameters: calibration parameters structure pointer
-  * @regmap_config: regmap config for the device
-+ * @reset_temp: the hardware-controlled reset temperature value
-  * @use_sm: read data from secure monitor instead of efuse
-  * This structure is required for configuration of amlogic thermal driver.
-  */
-@@ -92,6 +104,7 @@ struct amlogic_thermal_data {
- 	int u_efuse_off;
- 	const struct amlogic_thermal_soc_calib_data *calibration_parameters;
- 	const struct regmap_config *regmap_config;
-+	u32 reset_temp;
- 	bool use_sm;
- };
- 
-@@ -104,6 +117,7 @@ struct amlogic_thermal {
- 	int num_clks;
- 	struct thermal_zone_device *tzd;
- 	u32 trim_info;
-+	u32 reset_temp_code;
- 	struct meson_sm_firmware *sm_fw;
- 	u32 tsensor_id;
- };
-@@ -139,6 +153,60 @@ static int amlogic_thermal_code_to_millicelsius(struct amlogic_thermal *pdata,
- 	return temp;
- }
- 
-+/*
-+ * Calculate a temperature code from a temperature value .
-+ * The unit of the temperature is degree milliCelsius.
-+ */
-+static u32 amlogic_thermal_millicelsius_to_code(struct amlogic_thermal *pdata)
-+{
-+	const struct amlogic_thermal_soc_calib_data *param =
-+					pdata->data->calibration_parameters;
-+	int millicelsius = pdata->data->reset_temp;
-+
-+	s64 factor, uptat, uefuse, temp_code;
-+
-+	uefuse = pdata->trim_info & TSENSOR_TRIM_SIGN_MASK ?
-+			~(pdata->trim_info & TSENSOR_TRIM_TEMP_MASK) + 1 :
-+			(pdata->trim_info & TSENSOR_TRIM_TEMP_MASK);
-+
-+	factor = param->B + div_s64(millicelsius, 100);
-+	factor = BIT(16) * factor;
-+	factor = div_s64(factor, param->A);
-+	factor = factor - uefuse;
-+
-+	uptat = param->n * factor;
-+	uptat = div_s64(uptat, BIT(16));
-+	uptat = param->m - uptat;
-+
-+	factor = factor * 100;
-+	if (uptat <= 0)
-+		return TSENSOR_TEMP_MASK;
-+
-+	factor = div_s64(factor, uptat);
-+
-+	/* Clamp negative values before extracting the temperature code. */
-+	factor = max_t(s64, factor, 0);
-+
-+	temp_code = (factor >> TSENSOR_CALIB_SHIFT) + TSENSOR_CALIB_OFFSET;
-+
-+	if (temp_code > TSENSOR_TEMP_MASK)
-+		return TSENSOR_TEMP_MASK;
-+
-+	return temp_code;
-+}
-+
-+static void amlogic_tsensor_setup_hw_reset(struct amlogic_thermal *data)
-+{
-+	regmap_update_bits(data->regmap, TSENSOR_CFG_REG2,
-+			   TSENSOR_CFG_REG2_ENABLE, 0);
-+	regmap_update_bits(data->regmap, TSENSOR_CFG_REG2, TSENSOR_CFG_REG2_REBOOT_CODE,
-+			   data->reset_temp_code << TSENSOR_CALIB_SHIFT);
-+	regmap_update_bits(data->regmap, TSENSOR_CFG_REG2, TSENSOR_CFG_REG2_REBOOT_TIME,
-+			   TSENSOR_REBOOT_TIME_MAX);
-+	regmap_update_bits(data->regmap, TSENSOR_CFG_REG2,
-+			   TSENSOR_CFG_REG2_ENABLE, TSENSOR_CFG_REG2_ENABLE);
-+}
-+
- static int amlogic_thermal_enable(struct amlogic_thermal *data)
- {
- 	int ret;
-@@ -146,6 +214,8 @@ static int amlogic_thermal_enable(struct amlogic_thermal *data)
- 	ret = clk_bulk_prepare_enable(data->num_clks, data->clks);
- 	if (ret)
- 		return ret;
-+	if (data->data->reset_temp)
-+		amlogic_tsensor_setup_hw_reset(data);
- 
- 	regmap_update_bits(data->regmap, TSENSOR_CFG_REG1,
- 			   TSENSOR_CFG_REG1_ENABLE, TSENSOR_CFG_REG1_ENABLE);
-@@ -155,6 +225,9 @@ static int amlogic_thermal_enable(struct amlogic_thermal *data)
- 
- static void amlogic_thermal_disable(struct amlogic_thermal *data)
- {
-+	if (data->data->reset_temp)
-+		regmap_update_bits(data->regmap, TSENSOR_CFG_REG2,
-+				   TSENSOR_CFG_REG2_ENABLE, 0);
- 	regmap_update_bits(data->regmap, TSENSOR_CFG_REG1,
- 			   TSENSOR_CFG_REG1_ENABLE, 0);
- 	clk_bulk_disable_unprepare(data->num_clks, data->clks);
-@@ -260,6 +333,13 @@ static const struct amlogic_thermal_soc_calib_data amlogic_thermal_g12a = {
- 	.n = 324,
- };
- 
-+static const struct amlogic_thermal_soc_calib_data amlogic_thermal_a9 = {
-+	.A = 9164,
-+	.B = 2747,
-+	.m = 370,
-+	.n = 270,
-+};
-+
- static const struct amlogic_thermal_data amlogic_thermal_g12a_cpu_param = {
- 	.u_efuse_off = 0x128,
- 	.calibration_parameters = &amlogic_thermal_g12a,
-@@ -278,6 +358,13 @@ static const struct amlogic_thermal_data amlogic_thermal_a1_cpu_param = {
- 	.regmap_config = &amlogic_thermal_regmap_config_g12a,
- };
- 
-+static const struct amlogic_thermal_data amlogic_thermal_a9_param = {
-+	.use_sm			= true,
-+	.calibration_parameters	= &amlogic_thermal_a9,
-+	.regmap_config		= &amlogic_thermal_regmap_config_g12a,
-+	.reset_temp		= 110000,
-+};
-+
- static const struct amlogic_thermal_data amlogic_thermal_t7_param = {
- 	.use_sm			= true,
- 	.calibration_parameters	= &amlogic_thermal_g12a,
-@@ -297,6 +384,10 @@ static const struct of_device_id of_amlogic_thermal_match[] = {
- 		.compatible = "amlogic,a1-cpu-thermal",
- 		.data = &amlogic_thermal_a1_cpu_param,
- 	},
-+	{
-+		.compatible = "amlogic,a9-thermal",
-+		.data = &amlogic_thermal_a9_param,
-+	},
- 	{
- 		.compatible = "amlogic,t7-thermal",
- 		.data = &amlogic_thermal_t7_param,
-@@ -341,6 +432,9 @@ static int amlogic_thermal_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
-+	if (pdata->data->reset_temp)
-+		pdata->reset_temp_code = amlogic_thermal_millicelsius_to_code(pdata);
-+
- 	ret = amlogic_thermal_enable(pdata);
- 	if (ret)
- 		return ret;
+ Documentation/devicetree/bindings/sound/qcom,sm8250.yaml |  1 +
+ sound/soc/qcom/sc8280xp.c                                | 10 ++++++++++
+ 2 files changed, 11 insertions(+)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261224-seca-sndcard-dce201a849f8
 
--- 
-2.52.0
-
+Best regards,
+--  
+Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 
