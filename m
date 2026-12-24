@@ -1,79 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.180.250.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798124852;
-	b=Ujd8c7y0uS8GcV5p49RRsEDFPT2c8yAUtEXRghGm0yDtXtkmR7CC2cjZ1mS42tsrw0dx
-	 499U3sIK59Bt/4hsykt/E6hrSiuNfJjQwov1f+Dx8yr1a8i+wRMUnvnEg7eWab5ys0+6i
-	 P84XZawBsMWcuIYZPED5qPuER8f9nNhJAi5x3OrrDpkLlx/+gor+HL8bN4a2GxXVunsON
-	 LmYa8KpeCnaLbUpwiXsQ1Nd7xj4ALwcpzePdQjnMlUEdabUHSTYGYYUYDU018P0F0tNz8
-	 VFd2mvQaGiucKrH/bacviwiXim+tV2iPPi/Wo1M0JUnLxFVhOh4TOlX88d9c2zL4eHg==
+	t=1798125109;
+	b=1kKn581Lh41vhIOf8e2JZR4MhF7T++p/+wO4hD6advz01prNVlKwLQ/UVEGZ/TpuYfHy
+	 2me3jHb/GWagNBAyEj6SjV8k5NqMU5blp/9plHjn+uDN95yJYBGZb0aJfVpZ9Tpl8vKU8
+	 aF+EDT9Fu2DcEkhsIJPKZBwymqGE170B0PG3SP9wPjzg+/IcwfVnU7SPq6sHkFTpTb+m6
+	 dWyyN02zKc4/TJDbPLfppIhBpIE0IZhIVVMmS2/60laOBD11IPqUMBCbehlWcd3vuhiee
+	 1pKhWiGwNQv5EFBp7sAXZoFuwu5VAwaZntGyy2yfNqUrYFiKGr0oMeRj32FRow02W7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798124852;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
-	bh=lSIKXUJ0yim/HRabxASWcfMDLMlVJkJDr3wS6znSXa0=;
-	b=G+jnlOHqIl8rxCm8ZVRtzNwaR0CYXow5VXDBZh6jk7wSv7vURKO52u7+mJm0UVVhyB1u
-	 MsHRsNjR1Q2YqDTQd1j3Gvrt+W428D1deXMjlwSK7/kNbuY46nQTdOPEabUOaYM3kMqBy
-	 VKEPFph4nJrGglc7VAOrcsqCMEhsWIfer1YU3+GwdX4RVfUwP7A+aSyzEXSP2K54Ls0Vl
-	 GnOZJuNdJlXv0P1x/vL0cmrVaaGFq+0q8rKNNS5Bgqt7TESv5uVk+d6O44z9OApqjgCO6
-	 VTmkwbtGeAWPh3UYnfe+VF2byB69qFdC+7TuUsLKfFPHNrQzwG0OE2kNG2exACog7Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798125109;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=EjYkY5SV6dnMpQiHz5R7RIq7zh86Gm+lCI+SeLIeZ3M=;
+	b=F/9WRpSXuDktTpnbdQYV7ioQqJjgX+wAL/XSh2Mmq0BfuRBePryzcNESeULaLkGK1/78
+	 s16DAshBPD1wjsfZHMX6ZKfjLloyUq4jLTO2zbEH3JwAQviDAzr/k/+8gy7Xy5O45AxON
+	 xXvHbTe61ZIStekojzQoK74euordMtAh3Bk1S2tzo+SRqa1VaYOABiyZCH5WIcWvSPfvQ
+	 f90P3hOXSJvIzD54Arl4AVU1+/7LPyXgOvaBGaxQyjBIie+3fuLvsd1jtoJmvWH29wWXQ
+	 EVgt9bL+a0iKHRpA020yRQBgDogIIe+BdhGkMdJMauc6AhqTbwONHthYp9SClSZRvSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nyl.ro;
-	spf=pass smtp.mailfrom=nyl.ro;
-	dkim=pass header.d=nyl.ro header.i=@nyl.ro header.a=rsa-sha256 header.s=default header.b=W7sxNyYD;
-	arc=none smtp.remote-ip=81.180.250.69
-Received: from nyl.ro (nyl.ro [81.180.250.69])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rgU8crIs;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44197606A68E;
-	Thu, 24 Dec 2026 15:07:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44197606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nyl.ro
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nyl.ro
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBE8606A692
+	for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 15:11:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBBE8606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nyl.ro header.i=@nyl.ro header.a=rsa-sha256 header.s=default header.b=W7sxNyYD
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nyl.ro;
-	s=default; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=lSIKXUJ0yim/HRabxASWcfMDLMlVJkJDr3wS6znSXa0=; b=W7sxNyYD70NfwqA6uwPm/Df+b8
-	+SdcJpO5lucz/f0FQ6n8yuDqaFs6ZwplunH7i9lLU3DbZ6UoSoeoP1N6bXa9vR6ihDIiroHqoQNpA
-	1ntuudWdxKBYFaEComnTt5BqpSgxVzIgOy1zB76Cof1H8aqhVqKOI7/u3evjUCm8KTZrJ9hXxqAy4
-	hRyFiEvNsCDkaVNtcW20XboIuVJFJ9X88DQJetEWug89bZNXSEMAoXumJNsXuJI1CHFb09Kh8cL9e
-	ptCMf0TmRo31kqwQ8QReWVKpBR/MXMufjRNaC7LOqxYIb39mPqfJuDkjxxd3gvryKfjyiZHwrSLJr
-	eHR8fYMg==;
-Received: from [82.76.49.101] (port=54990 helo=arch-legion)
-	by srv.nyl.ro with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <me@nyl.ro>)
-	id 1xgkPe-0000000C5PV-1YfT;
-	Thu, 24 Dec 2026 17:07:24 +0200
-From: Nitescu Ion Laurentiu <me@nyl.ro>
-To: Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Linus Walleij <linusw@kernel.org>
-Cc: Tomasz Figa <tomasz.figa@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Nitescu Ion Laurentiu <me@nyl.ro>
-Subject: [PATCH 4/6] pinctrl: samsung: add Exynos2400 pin controller support
-Date: Thu, 24 Dec 2026 17:06:49 +0200
-Message-ID: <685fe160c2906fc1c209fc27f6ea67edc56c50a8.1798121855.git.me@nyl.ro>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1798121855.git.me@nyl.ro>
-References: <cover.1798121855.git.me@nyl.ro>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rgU8crIs
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-387486ad5abso5231427eec.0
+        for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 07:11:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798125104; x=1798729904; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=EjYkY5SV6dnMpQiHz5R7RIq7zh86Gm+lCI+SeLIeZ3M=;
+        b=rgU8crIs2ICln3ytJtN1WpfLV9hX7kNv2ziVH/BwzziByQpb0PK1xAZ9rshe3FBa9a
+         I27gn0x/hXX/QdjPkh8k5pXiXMpvsub6unFY/0hZBJJCznXw8vbOZg5folEW/IAtiymr
+         JIrjmErHiQeJQ8UlpfN4rlU2x91+AzR1mJ9ZPQpoGyFP9dSV0L9QXk7bSxgC8wNTgCG3
+         AluTtUiASLiMAcxYCvyUYUZgHtFbsPFQgvnQ/JKxOd4TLO5zUGrm2ka9+r/ffdUHWknn
+         9ZHZfJllKBo4lYmLAZXpkvIqpFjck/V4iYbmCbpKeep19o13uG4p1GvSK7tkLg1FCvc7
+         fOXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798125104; x=1798729904;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EjYkY5SV6dnMpQiHz5R7RIq7zh86Gm+lCI+SeLIeZ3M=;
+        b=G5vf4aHX5Ibnw2vMvcPjUMPJTQ+4uQTjfItmJFHLEAE6JQ2DrgD2tznF3RqYElll16
+         9YL9vsu11xUBTm30lKoC0eRDmW5EcxmOL+6eiVTmRZumdTgDdlpbVoWfSZ1Be3KkVI5n
+         yjNuvty8Eaau1MsCM1iHiA4R0oS2yaukVkTKAjH3+jHj7SQJgmqSxQ9y1K6letk0hA0M
+         4HQ8FLek4L36wZgIP5H18hcT68QDMxZzuelQMave1L03eu3palNr1GdBGoBRNVALemoC
+         ladjKJrx/gWTGXdJlpIrDiUvlXREj0H+VpLWhLvZUzkDZHlU58jlIsIWWFIG80WT7sJU
+         w/Zg==
+X-Forwarded-Encrypted: i=1; AL+hErFxg/mRDE7ZMmnRXHqB54pWLvnb09UiGyK424ThRs06sKfcQg0iREdzKQwBqxxn91Qvz/3TdzG4RqKN@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxbJKcfjvioiWEQk4+VOSwH7uK7fwHzom2bL+NjkQehpL3DoMi
+	lgfmm4iavz7AgnE4gm8Kfh7NHKGdssJ/kADUSoiqhltimvPcfWnMH2ax7NMHXtQO
+X-Gm-Gg: AZFdTZeZIuXX2L8MJZLQOtTn6u9maFuYrIdWryy0nakzWX4vO4gllmnMYOv8TpiLPKx
+	3DqWOAkbBn7emW2qwwFNo9fo0PMopFQpJJ5Gb1pdRYGF3qsVbeYxlGiUC2oYzdwINdLvnilm+z4
+	CIFaaNT5sUNFAZEdKeNdnUMK0bdY9LAPtHpM40qTqEPfiO3mOEYFAtKPOCjXAC4PaKe6Tvhich1
+	MAA2L69bqf9ArHo60gjjLdf4JUOEkeUzuP9iuLTxWCZGH/Z/4wnGB5iKBtr7WPuIbZCkurMyVaH
+	N+rFG0r69JmPzjutMAckAQYIwYrYpHxAygqaf9rWToVy1Tn/crv1SdQERUf8P/cHiDjDT0ktIzt
+	BYqBBFukPzsjWnmj4pvjGNouiarj4wChUtdE09X1DFVQfR0n2xf2tA+aRTqKHdm5i6TFLewNUr1
+	hjx13d9VhQbgftit1+cppaylGezRHOPIS21N+DET93PYUaIchEbJhnz7rR/5JyTpBGyQWRx6/U5
+	gAfsSd/WXNWq23B5Ea4WpFOsj/4FkHFnF1xWvOkTiO6FJ0JkUeZKyIfLIVMHY/HLLWRwQmFm3lg
+	NKlN9ZudYxtjpkxaWK4FJGF5Ut2nx/DD84HwT2NbgLTUTNp3we2STCZwmyK/
+X-Received: by 2002:a05:7301:9f04:b0:385:4c54:3c8c with SMTP id 5a478bee46e88-38b180cde9amr13052164eec.1.1798125103888;
+        Thu, 24 Dec 2026 07:11:43 -0800 (PST)
+Received: from [192.168.0.108] ([179.218.228.110])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366873sm52429379eec.18.2026.12.24.07.11.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 07:11:43 -0800 (PST)
+From: Fabricio Akio <fabricioakio@gmail.com>
+Subject: [PATCH 0/2] arm64: dts: qcom: sdm630: Stop the MDP OPP table
+ voting for bandwidth
+Date: Thu, 24 Dec 2026 12:11:36 -0300
+Message-Id: <20261224-sdm630-mdp-opp-bandwidth-v1-0-1784b7bd0b46@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,248 +93,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - srv.nyl.ro
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - nyl.ro
-X-Get-Message-Sender-Via: srv.nyl.ro: authenticated_id: me@nyl.ro
-X-Authenticated-Sender: srv.nyl.ro: me@nyl.ro
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTsJtLUxXsW4oJ1RxoTSdEBJC
+ Hen6vIt/t9AuQgrXJsNCr9FZUoV3amBOPTpyShUDaY1vjPGodLobYsjZZxyxtAn+gjNA7rorL9
+ QPFsKUPNc+CHrb327/61LeHGcvz/Y9wPrKtU0fAAAAA==
+X-Change-ID: 20261224-sdm630-mdp-opp-bandwidth-4c4368dc53db
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>, 
+ Martin Botka <martin.botka@somainline.org>, 
+ Alexey Minnekhanov <alexeymin@minlexx.ru>, 
+ Dang Huynh <dang.huynh@mainlining.org>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Fabricio Akio <fabricioakio@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798125099; l=1888;
+ i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
+ bh=AB+LxaFO3uQOSkZwQaeVWhMVNHc6VSbWw3q3OVOI/+Y=;
+ b=sxVbBvnNtSkfIhrL17P0u4VvMPc2HwjHsRhWyATZjq2ja6eAYWvZU4asaP+Pa52/BxJ7f8gI/
+ HROdQ6wvcBMAN/xOi7UMJesfkbNpQjOrRDdt2S4hV71ypDAXZjdkins
+X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
+ pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
 
-Add pin bank definitions and match data for the ten Exynos2400 pin
-controllers (ALIVE, CMGP, HSI1, UFS, HSI1UFS, PERIC0, PERIC1, PERIC2,
-VTS and CHUBVTS).
+mdp_opp_table ties a bandwidth on the MDP's three paths to each core
+clock rate. Since commit 811c38907eab ("drm/msm/dpu: Drop sneaky
+dev_pm_opp_set_rate(0)") these votes are not dropped when the display is
+off.
 
-The ALIVE, CMGP and CHUBVTS controllers contain only wakeup-capable
-(EINTW) and non-interrupt banks, so register only eint_wkup_init on
-them.
+The DPU driver votes on the two memory paths itself, and drops those
+votes. It does not vote on the third, which the MDP node names
+rotator-mem but which goes from the CPU to the display's registers. The
+vendor kernel votes on that path from its display driver [1].
 
-Signed-off-by: Nitescu Ion Laurentiu <me@nyl.ro>
+Patch 1 adds this path to the MDSS node as cpu-cfg, with mdp0-mem, so
+that the MDSS driver votes on it, as on msm8953. Patch 2 drops the
+bandwidth from the table.
+
+Tested on a Motorola Moto X4 (SDM630), whose board file is not in
+mainline yet, on sdm660-mainline's 7.3 kernel. The highest peak the
+display's devices request, in kBps, from interconnect_summary:
+
+                        mas_mdp_p0   slv_display_cfg
+  before, display on    6400000      160000
+  before, blanked       6400000      160000
+  after, display on     800000       153600
+  after, blanked        0            0
+
+The nodes' totals do not change yet: the SDM660 interconnect driver has
+no sync_state, so the boot-time floor stays.
+
+[1] https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/arch/arm/boot/dts/qcom/sdm630-mdss.dtsi#L184-L195
+
+Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
 ---
- .../pinctrl/samsung/pinctrl-exynos-arm64.c    | 179 ++++++++++++++++++
- drivers/pinctrl/samsung/pinctrl-samsung.c     |   2 +
- drivers/pinctrl/samsung/pinctrl-samsung.h     |   1 +
- 3 files changed, 182 insertions(+)
+Fabricio Akio (2):
+      arm64: dts: qcom: sdm630: Add interconnects to the MDSS node
+      arm64: dts: qcom: sdm630: Drop the bandwidth from the MDP OPP table
 
-diff --git a/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c b/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
-index 3983979631c9..379206e7132f 100644
---- a/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
-+++ b/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
-@@ -256,6 +256,185 @@ const struct samsung_pinctrl_of_match_data exynos2200_of_data __initconst = {
- 	.num_ctrl	= ARRAY_SIZE(exynos2200_pin_ctrl),
- };
- 
-+/* pin banks of exynos2400 pin-controller - ALIVE */
-+static const struct samsung_pin_bank_data exynos2400_pin_banks0[] __initconst = {
-+	EXYNOS850_PIN_BANK_EINTW(8, 0x000, "gpa0", 0x00),
-+	EXYNOS850_PIN_BANK_EINTW(8, 0x020, "gpa1", 0x04),
-+	EXYNOS850_PIN_BANK_EINTW(8, 0x040, "gpa2", 0x08),
-+	EXYNOS850_PIN_BANK_EINTW(8, 0x060, "gpa3", 0x0c),
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x080, "gpa4", 0x10),
-+	EXYNOS_PIN_BANK_EINTN(2, 0x0a0, "gpq1"),
-+	EXYNOS_PIN_BANK_EINTN(1, 0x0c0, "gpq2"),
-+	EXYNOS_PIN_BANK_EINTN(2, 0x0e0, "gpq3"),
-+};
-+
-+/* pin banks of exynos2400 pin-controller - CMGP */
-+static const struct samsung_pin_bank_data exynos2400_pin_banks1[] __initconst = {
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x000, "gpm0", 0x00),
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x020, "gpm1", 0x04),
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x040, "gpm2", 0x08),
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x060, "gpm3", 0x0c),
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x080, "gpm4", 0x10),
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x0a0, "gpm5", 0x14),
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x0c0, "gpm6", 0x18),
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x0e0, "gpm7", 0x1c),
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x100, "gpm8", 0x20),
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x120, "gpm9", 0x24),
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x140, "gpm10", 0x28),
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x160, "gpm11", 0x2c),
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x180, "gpm12", 0x30),
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x1a0, "gpm13", 0x34),
-+	EXYNOS850_PIN_BANK_EINTW(1, 0x1c0, "gpm15", 0x38),
-+	EXYNOS850_PIN_BANK_EINTW(1, 0x1e0, "gpm16", 0x3c),
-+	EXYNOS850_PIN_BANK_EINTW(1, 0x200, "gpm17", 0x40),
-+	EXYNOS850_PIN_BANK_EINTW(2, 0x220, "gpm18", 0x44),
-+	EXYNOS_PIN_BANK_EINTN(4, 0x240, "gpq0"),
-+	EXYNOS850_PIN_BANK_EINTW(1, 0x260, "gpm14", 0x48),
-+	EXYNOS850_PIN_BANK_EINTW(1, 0x280, "gpm20", 0x4c),
-+	EXYNOS850_PIN_BANK_EINTW(1, 0x2a0, "gpm21", 0x50),
-+	EXYNOS850_PIN_BANK_EINTW(1, 0x2c0, "gpm22", 0x54),
-+};
-+
-+/* pin banks of exynos2400 pin-controller - HSI1 */
-+static const struct samsung_pin_bank_data exynos2400_pin_banks2[] __initconst = {
-+	EXYNOS850_PIN_BANK_EINTG(2, 0x000, "gpf0", 0x00),
-+};
-+
-+/* pin banks of exynos2400 pin-controller - UFS */
-+static const struct samsung_pin_bank_data exynos2400_pin_banks3[] __initconst = {
-+	EXYNOS850_PIN_BANK_EINTG(7, 0x000, "gpf1", 0x00),
-+};
-+
-+/* pin banks of exynos2400 pin-controller - HSI1UFS */
-+static const struct samsung_pin_bank_data exynos2400_pin_banks4[] __initconst = {
-+	EXYNOS850_PIN_BANK_EINTG(2, 0x000, "gpf2", 0x00),
-+};
-+
-+/* pin banks of exynos2400 pin-controller - PERIC0 */
-+static const struct samsung_pin_bank_data exynos2400_pin_banks5[] __initconst = {
-+	EXYNOS850_PIN_BANK_EINTG(4, 0x000, "gpp4", 0x00),
-+	EXYNOS850_PIN_BANK_EINTG(2, 0x020, "gpc0", 0x04),
-+	EXYNOS850_PIN_BANK_EINTG(2, 0x040, "gpc1", 0x08),
-+	EXYNOS850_PIN_BANK_EINTG(3, 0x060, "gpg0", 0x0c),
-+	EXYNOS850_PIN_BANK_EINTG(7, 0x080, "gpg1", 0x10),
-+};
-+
-+/* pin banks of exynos2400 pin-controller - PERIC1 */
-+static const struct samsung_pin_bank_data exynos2400_pin_banks6[] __initconst = {
-+	EXYNOS850_PIN_BANK_EINTG(4, 0x000, "gpp10", 0x00),
-+	EXYNOS850_PIN_BANK_EINTG(2, 0x020, "gpc2", 0x04),
-+	EXYNOS850_PIN_BANK_EINTG(2, 0x040, "gpc4", 0x08),
-+	EXYNOS850_PIN_BANK_EINTG(2, 0x060, "gpc5", 0x0c),
-+	EXYNOS850_PIN_BANK_EINTG(2, 0x080, "gpg2", 0x10),
-+	EXYNOS850_PIN_BANK_EINTG(4, 0x0a0, "gpp7", 0x14),
-+	EXYNOS850_PIN_BANK_EINTG(4, 0x0c0, "gpp8", 0x18),
-+	EXYNOS850_PIN_BANK_EINTG(4, 0x0e0, "gpp9", 0x1c),
-+	EXYNOS850_PIN_BANK_EINTG(2, 0x100, "gpc10", 0x20),
-+};
-+
-+/* pin banks of exynos2400 pin-controller - PERIC2 */
-+static const struct samsung_pin_bank_data exynos2400_pin_banks7[] __initconst = {
-+	EXYNOS850_PIN_BANK_EINTG(4, 0x000, "gpb0", 0x00),
-+	EXYNOS850_PIN_BANK_EINTG(4, 0x020, "gpb1", 0x04),
-+	EXYNOS850_PIN_BANK_EINTG(4, 0x040, "gpb2", 0x08),
-+	EXYNOS850_PIN_BANK_EINTG(1, 0x060, "gpb3", 0x0c),
-+	EXYNOS850_PIN_BANK_EINTG(4, 0x080, "gpp0", 0x10),
-+	EXYNOS850_PIN_BANK_EINTG(4, 0x0a0, "gpp1", 0x14),
-+	EXYNOS850_PIN_BANK_EINTG(4, 0x0c0, "gpp2", 0x18),
-+	EXYNOS850_PIN_BANK_EINTG(4, 0x0e0, "gpp3", 0x1c),
-+	EXYNOS850_PIN_BANK_EINTG(4, 0x100, "gpp5", 0x20),
-+	EXYNOS850_PIN_BANK_EINTG(4, 0x120, "gpp6", 0x24),
-+	EXYNOS850_PIN_BANK_EINTG(4, 0x140, "gpp11", 0x28),
-+	EXYNOS850_PIN_BANK_EINTG(2, 0x160, "gpc3", 0x2c),
-+	EXYNOS850_PIN_BANK_EINTG(2, 0x180, "gpc6", 0x30),
-+	EXYNOS850_PIN_BANK_EINTG(2, 0x1a0, "gpc7", 0x34),
-+	EXYNOS850_PIN_BANK_EINTG(2, 0x1c0, "gpc8", 0x38),
-+	EXYNOS850_PIN_BANK_EINTG(2, 0x1e0, "gpc9", 0x3c),
-+	EXYNOS850_PIN_BANK_EINTG(1, 0x200, "gpg3", 0x40),
-+};
-+
-+/* pin banks of exynos2400 pin-controller - VTS */
-+static const struct samsung_pin_bank_data exynos2400_pin_banks8[] __initconst = {
-+	EXYNOS850_PIN_BANK_EINTG(7, 0x000, "gpv0", 0x00),
-+};
-+
-+/* pin banks of exynos2400 pin-controller - CHUBVTS */
-+static const struct samsung_pin_bank_data exynos2400_pin_banks9[] __initconst = {
-+	EXYNOS850_PIN_BANK_EINTW(4, 0x000, "gph0", 0x00),
-+	EXYNOS850_PIN_BANK_EINTW(4, 0x020, "gph1", 0x04),
-+	EXYNOS850_PIN_BANK_EINTW(4, 0x040, "gph2", 0x08),
-+	EXYNOS850_PIN_BANK_EINTW(4, 0x060, "gph3", 0x0c),
-+	EXYNOS850_PIN_BANK_EINTW(4, 0x080, "gph6", 0x10),
-+	EXYNOS850_PIN_BANK_EINTW(7, 0x0a0, "gph7", 0x14),
-+	EXYNOS850_PIN_BANK_EINTW(4, 0x0c0, "gpb5", 0x18),
-+};
-+
-+static const struct samsung_pin_ctrl exynos2400_pin_ctrl[] = {
-+	{
-+		.pin_banks	= exynos2400_pin_banks0,
-+		.nr_banks	= ARRAY_SIZE(exynos2400_pin_banks0),
-+		.eint_wkup_init = exynos_eint_wkup_init,
-+		.suspend	= exynos_pinctrl_suspend,
-+		.resume		= exynos_pinctrl_resume,
-+	}, {
-+		.pin_banks	= exynos2400_pin_banks1,
-+		.nr_banks	= ARRAY_SIZE(exynos2400_pin_banks1),
-+		.eint_wkup_init = exynos_eint_wkup_init,
-+		.suspend	= exynos_pinctrl_suspend,
-+		.resume		= exynos_pinctrl_resume,
-+	}, {
-+		.pin_banks	= exynos2400_pin_banks2,
-+		.nr_banks	= ARRAY_SIZE(exynos2400_pin_banks2),
-+		.eint_gpio_init = exynos_eint_gpio_init,
-+		.suspend	= exynos_pinctrl_suspend,
-+		.resume		= exynos_pinctrl_resume,
-+	}, {
-+		.pin_banks	= exynos2400_pin_banks3,
-+		.nr_banks	= ARRAY_SIZE(exynos2400_pin_banks3),
-+		.eint_gpio_init = exynos_eint_gpio_init,
-+		.suspend	= exynos_pinctrl_suspend,
-+		.resume		= exynos_pinctrl_resume,
-+	}, {
-+		.pin_banks	= exynos2400_pin_banks4,
-+		.nr_banks	= ARRAY_SIZE(exynos2400_pin_banks4),
-+		.eint_gpio_init = exynos_eint_gpio_init,
-+		.suspend	= exynos_pinctrl_suspend,
-+		.resume		= exynos_pinctrl_resume,
-+	}, {
-+		.pin_banks	= exynos2400_pin_banks5,
-+		.nr_banks	= ARRAY_SIZE(exynos2400_pin_banks5),
-+		.eint_gpio_init = exynos_eint_gpio_init,
-+		.suspend	= exynos_pinctrl_suspend,
-+		.resume		= exynos_pinctrl_resume,
-+	}, {
-+		.pin_banks	= exynos2400_pin_banks6,
-+		.nr_banks	= ARRAY_SIZE(exynos2400_pin_banks6),
-+		.eint_gpio_init = exynos_eint_gpio_init,
-+		.suspend	= exynos_pinctrl_suspend,
-+		.resume		= exynos_pinctrl_resume,
-+	}, {
-+		.pin_banks	= exynos2400_pin_banks7,
-+		.nr_banks	= ARRAY_SIZE(exynos2400_pin_banks7),
-+		.eint_gpio_init = exynos_eint_gpio_init,
-+		.suspend	= exynos_pinctrl_suspend,
-+		.resume		= exynos_pinctrl_resume,
-+	}, {
-+		.pin_banks	= exynos2400_pin_banks8,
-+		.nr_banks	= ARRAY_SIZE(exynos2400_pin_banks8),
-+	}, {
-+		.pin_banks	= exynos2400_pin_banks9,
-+		.nr_banks	= ARRAY_SIZE(exynos2400_pin_banks9),
-+		.eint_wkup_init = exynos_eint_wkup_init,
-+		.suspend	= exynos_pinctrl_suspend,
-+		.resume		= exynos_pinctrl_resume,
-+	},
-+};
-+
-+const struct samsung_pinctrl_of_match_data exynos2400_of_data __initconst = {
-+	.ctrl		= exynos2400_pin_ctrl,
-+	.num_ctrl	= ARRAY_SIZE(exynos2400_pin_ctrl),
-+};
-+
- /* pin banks of exynos5433 pin-controller - ALIVE */
- static const struct samsung_pin_bank_data exynos5433_pin_banks0[] __initconst = {
- 	/* Must start with EINTG banks, ordered by EINT group number. */
-diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.c b/drivers/pinctrl/samsung/pinctrl-samsung.c
-index 16980f4ef3b1..713d4d1dc46e 100644
---- a/drivers/pinctrl/samsung/pinctrl-samsung.c
-+++ b/drivers/pinctrl/samsung/pinctrl-samsung.c
-@@ -1396,6 +1396,8 @@ static const struct of_device_id samsung_pinctrl_dt_match[] = {
- 		.data = &gs101_of_data },
- 	{ .compatible = "samsung,exynos2200-pinctrl",
- 		.data = &exynos2200_of_data },
-+	{ .compatible = "samsung,exynos2400-pinctrl",
-+		.data = &exynos2400_of_data },
- 	{ .compatible = "samsung,exynos5433-pinctrl",
- 		.data = &exynos5433_of_data },
- 	{ .compatible = "samsung,exynos5515-pinctrl",
-diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.h b/drivers/pinctrl/samsung/pinctrl-samsung.h
-index 5390c6d1d7a5..23cc044b901b 100644
---- a/drivers/pinctrl/samsung/pinctrl-samsung.h
-+++ b/drivers/pinctrl/samsung/pinctrl-samsung.h
-@@ -382,6 +382,7 @@ struct samsung_pmx_func {
- extern const struct samsung_pinctrl_of_match_data artpec8_of_data;
- extern const struct samsung_pinctrl_of_match_data artpec9_of_data;
- extern const struct samsung_pinctrl_of_match_data exynos2200_of_data;
-+extern const struct samsung_pinctrl_of_match_data exynos2400_of_data;
- extern const struct samsung_pinctrl_of_match_data exynos3250_of_data;
- extern const struct samsung_pinctrl_of_match_data exynos4210_of_data;
- extern const struct samsung_pinctrl_of_match_data exynos4x12_of_data;
--- 
-2.56.1
+ arch/arm64/boot/dts/qcom/sdm630.dtsi | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261224-sdm630-mdp-opp-bandwidth-4c4368dc53db
+
+Best regards,
+--  
+Fabricio Akio <fabricioakio@gmail.com>
 
