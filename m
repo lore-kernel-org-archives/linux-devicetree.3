@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798082527;
-	b=M/L+YLre08dLyBDtsRfJWKyQgT1vB9YKdgN1oDMDQ4RQXKWiMxqO/4/zoN4libnOpM/e
-	 uQNh/KNanXuYZvf3znU2zQoDJkTgMcMkwlIS21zYs3NShq0hG2iGnSrAskCuAw4v53G0p
-	 OAd2E6sanEqoR8ZRu2bHNwV/QvIbNGsJ5BygnxohXSPpql2JqQClzp9Y08no2hWbuKXiU
-	 moINq+RKUaCCxO4/Ur/BjXI6Fs1onJX9N8BPRl74caRoONYCWq6joXbzz4DqSc3OVdHG/
-	 2i6VSHu8jAypEHxG9xRNZJe7Jpo90BHkOuSMiQ2mtPqewmldRk/B5+Sf+8iUYocv1jg==
+	t=1798082545;
+	b=FF/eN0EyxGjvkM3yMZD6fp9m6nqxRBoLc/AhgMDIywXbHNROHgxelA0Hv0WeJQ6366Er
+	 Wb5Mk+J94KYAmVaiquz7Pis5RU6EVo/0tcW97hXjK5VDIkx7Fj5g2CIe1Zikp0aK97dN+
+	 JksMltRZfjVaQCfS7NScs4FqMW1PE6ZCQofjJkTIaFLLU3ubpOtlVW9mKWrf9mBDOmWwh
+	 Z4T0wKop6N7/0xhbCrArN3wpqvk5LxdHU/D1qTOTldgroU7JC3pL0zuGJSdGB4Qiy6bUT
+	 R2fTB2L1thzipAgl2o8koHCr01rDUONIZIXUETM3gfLwLibOB4KQl7VVL1hs9b0bOoQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082545;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qKY60sxfx2UhY+zTJRxkWVmzuhYauyi0uSzOA0Y0G50=;
-	b=rX7pg9RCaSy9+KQm34Tx+HA9DqLYIhvWuqaULi2EvBUC07Ndn3l8CehYMTnHU8HLuf5a
-	 QNuidv8Xv/mY8yDwsEtxAOBEsHEWDGXYK7dTkN0afLcigc0wz4/hmP5IJqJLS9leIAu7K
-	 mEg31ze0qlBbl4a5yEc53CaFy266U+jg+FxizIerI+vrPBUSr/WJr/0oRhk2wYai532/X
-	 h6/6wJiYBicxp78lJ0Z1fcCOhq5ZP8ut/V89tVZpxW4xqmfdF7eP/hvwCElSfmZJjSBDT
-	 3JnqRTlviQsFEBgY4BTPyaDEFvWF3dBzLETLOdY91ZSLLhQ8zNa7KvSW9Ng7IGERahQ==
+	bh=/jVd7dBuUsn1nagAXhu7CVQf9XjyHIN1Qq8Q+6lP2JQ=;
+	b=aXyXf+U8eT94HIovOQ4ycD72AEg7xDQ73sm7kTEyN/xsQ3NsShun97fMkRa5IrDU02cA
+	 sI2OHwKEcwpVtoerQJKYI2j80xyBWwNMcklZrYDF9BnWyBNke6cO5UdM94jDCoBxC2nXI
+	 1WalDJZgHsMahZBBem6Sn78xnlLW7r9nBRgUrijbGa6Yfx01t9HPBeu0PNnw8FPRl9M+y
+	 GmIWdAflgEKMnHxGmvb2FQIy4tjrin7q0b0JyxqQYslgtb36xIySJen2jUl7B0wDQrn0K
+	 7z1wXahwRD1RRJhOiJ2/x7ahj4eoUiVtFD6UW2mcd/Y8PunNIQa8mEMDJJfFg03qrYA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvSbfwZj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLKQtdk6;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA58606A333;
-	Thu, 24 Dec 2026 03:22:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E67606A687;
+	Thu, 24 Dec 2026 03:22:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvSbfwZj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLKQtdk6
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798082527;
-	b=YTkGZm8ASYrXu/hpMW3BQxLNxmVlj3kw44Y2M8Mfc93yqRd2PfPIPO1Pv8rAYsHwIxhX
-	 CN6LnXycKIouVkHN32jvC3CTX+oWc3dtrgF38+YdJc2QClmMmpz1Pw8YI3WM3qWzbiEfk
-	 bg4I6X0KesH5nzH18LJuK7uWrnXz+m0nvQqNxpEsFu03dKsu3T2CQhB+uotuUHe9fj9kn
-	 1pFJgFhaaVA2ocJsV0oV+41xW1/GeK2kDW8JLgwcYVvsbBWbGLlLxyA5KuCSL0yCBOXyZ
-	 5lqCuTvIgPdF0F7K0Nb2ILAi7d27ky/mJ6TbNybECxgDC4Ts6S26r/bA3D2AeaJj8Ww==
+	t=1798082545;
+	b=uWxivuP/kY+O8WXxsNqMJJLzF+yLRuMV+vWdi5xL1hUf0ngX8rvSFGHVXqeIAFYlQIpv
+	 bIW/Gi2mFOu0E3Cdb5mzmozCkFpE/QgeVb+kDdqrXIV+UVjRkcADspUpHmFSWlweOvnDL
+	 yAsOe2QS9TH2eynQVycAyXEiRuCnz6swb87eA25aUr0XUjcMwQDu12RwpxrRs6q18uvGe
+	 mAAW0+heqZDlNhuYuc6keK9y8CXOJGVlGsP4HiqvLbPCT2u284YOMiYhHAG5+ZMwz9uEl
+	 MtRnQXI11Qyxdf71zehgVzS8ePmTQ1ILXbfVmwTBbI7t68oq/SSAujlqnhNq96euVng==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798082527;
+	c=relaxed/relaxed; t=1798082545;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qKY60sxfx2UhY+zTJRxkWVmzuhYauyi0uSzOA0Y0G50=;
-	b=xBIARcidmufdp2MVgV2vBt4hMKMbLsHdMPTalIWp5V7J5GFB8X/SmLUXzdCs0UwS374Z
-	 08q6uw3YOdQf9kp0iogdYfCAAxS2ODszci5NEzCnJFuMpEk+bJ1i1/HQn/bXxK7WmC66d
-	 LP+IZYHMM57oPGWFCcKdpgeOVQGFEsgXbHavHIwmTss9YzdRV4FudVBtEpV88UGEWfkTU
-	 5KNwpoK7eU0BMDVrEhrWokM2hGSSXmLpWrzPYj1lMmTugfLWp2dsladpIWnkILha+XLVB
-	 ZVrFER3qBvG0ILR+CAtf3AN9xeenlNM7KIsRinwDE7n9TBDKFZB/xMP509y3aEAdxEg==
+	bh=/jVd7dBuUsn1nagAXhu7CVQf9XjyHIN1Qq8Q+6lP2JQ=;
+	b=Ai5HHpPzstMeBibpnYoXR1bMUv5WQ49kKLkqHDxl7oya7VCirgJb1rcpTUTBPd4im3F6
+	 KrRVljy3JiObrRXHYlpMoiVgdJebncToNbYtXXFvx63FkTS8opGLFnWv/wVxpNQBmKmd4
+	 3jERUiiAcxHWpISnkvrlyY0z/6I4Vi+YpjzQGH9dEDGqKLMq+/bSgnnvO71/GF5XrRZ+P
+	 5EhLqhfMdtrFOJp5M4oJWW9Pme1rJSOJyxgMQ6/XqWowUqeQRV2sLNytQNvzSoOD6TRtV
+	 rzWn3mT7PjULJaNtOcru9uPAlKtS9s7HJuep0nVjK0hbL+DjSGiES387IiB4TRUyKUA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 126131F000DD;
-	Thu, 24 Dec 2026 03:22:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id EDD211F000DC;
+	Thu, 24 Dec 2026 03:22:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082527;
-	bh=qKY60sxfx2UhY+zTJRxkWVmzuhYauyi0uSzOA0Y0G50=;
+	s=k20260515; t=1798082545;
+	bh=/jVd7dBuUsn1nagAXhu7CVQf9XjyHIN1Qq8Q+6lP2JQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PvSbfwZjKH452SIfBW7H3bdHNq0Ui59qpIygLi0UedH3X1J7Bahf6ZMBnn9+nOmnl
-	 vmSXf2ZjRTk4OK5BM0BfpUmMdhS65G14lKcwf2mhuH0arbIMvsFQ7sgVN1ihGWY7ny
-	 IKU8m5iZjM+SC6TkUPshpZwe/PzfG0+CpRj1IhDRfM6F/rafO0HojEgPoSp/eb8ZUa
-	 k8aht2oXSOk7YrBaEOdhVnACkvb++jNMdI2mZlwg1EE8LvSDwEbZGo5B1rjkTH2m6a
-	 Nhx04Ox39IRDr6qQR3gJ6RErMlOjHh9YocfHf2ReusspG/swAXQIbvAgJN4pZz2Su8
-	 iMQ2CupBoSdZQ==
+	b=HLKQtdk62rAbiug2FkY4+cDPhUkWOKbJiicH9uqiskQOjMCisE1rKFjPZXPNkayZ0
+	 MKmqXkzsag1x3k97dT2YrD13ekaShU8ePQUB3a77cCfxcTtW3pR4bDB1fL/T91PBt3
+	 w+H8R8LZX3/jcmTGOHCfG5PQoqJBbO3u6apihlu8WnR8JZTQvaa/19K2RGdKzKfcAc
+	 m+ZQRv5jBj4hFuTsRl7on9J2VXL6NenAcTEG44PZ4VPCM1p7ifLaDq8Jh9U1Nqwg80
+	 WOUVYskirMf+iBFuaW51gO+JZ+6vU3fBvw/Utf1wi4LRRwVZ40v1eH/pnlzEALTalf
+	 M/2YXapIsIUvQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8BDA4572E1;
-	Thu, 24 Dec 2026 03:22:06 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7FB6D572F8;
+	Thu, 24 Dec 2026 03:22:24 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Thu, 24 Dec 2026 03:22:05 +0000
-Subject: [PATCH v2 1/3] dt-bindings: media: qcom,sdm845-camss: Add
- interconnects
+Date: Thu, 24 Dec 2026 03:22:25 +0000
+Subject: [PATCH v2 3/3] arm64: dts: qcom: sdm845-oneplus: Mark the
+ touchscreen as a wakeup source
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,26 +84,27 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-camss-sdm845-icc-v2-1-eecdfc9d4822@enser.io>
-References: <20261224-b4-camss-sdm845-icc-v2-0-eecdfc9d4822@enser.io>
-In-Reply-To: <20261224-b4-camss-sdm845-icc-v2-0-eecdfc9d4822@enser.io>
-To: Bryan O'Donoghue <bod@kernel.org>, 
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, Robert Foss <rfoss@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Erik Peterson <emcp@enser.io>
+Message-Id: <20261224-b4-rmi4-wakeup-v2-3-a8e05f66d2ff@enser.io>
+References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+In-Reply-To: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+ Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, 
+ Vincent Huang <vincent.huang@tw.synaptics.com>, 
+ Abel Vesa <abelvesa@kernel.org>, Casey Connolly <casey.connolly@linaro.org>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Roman Vivchar <rva333@protonmail.com>, linux-input@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082525; l=2382;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082543; l=1106;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=A3IFNWbNKiDDtPIu5rO1zbiqhwNY48AY1kV0MTPHmfk=;
- b=KKUGoU1puRLI6rKilfgUu6pZn8QiH3t8NKsyQNbBVsau32Jnmw59mGbj0QQCUGNfv+3bruaqh
- Fulp9VYfRWTBHGZ7DNNClSE6h/uJnA5E4XeBe+OFhxcvUKKa6rXPMVZ
+ bh=vYA4X6Er765ulP26zhJ8XymqqvcSRaTOl17go0nl5gg=;
+ b=/QVH6vjfqzDMqvzRRtYwunY+brLTbxdg99h79bO/NVb/x7YZLOG9ZCBVOX245FwACt7faiblR
+ zNlTpfGc0VCAZw244dSCzY8LuggRsev3XMETK1jvq/flz+h9QO8cYzd
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
@@ -113,67 +114,33 @@ Content-Transfer-Encoding: 7bit
 
 From: Erik Peterson <emcp@enser.io>
 
-CAMSS on SDM845 reaches DDR through two camnoc HF ports and one SF
-port, and its registers through the config NoC. Describe the four
-paths, named as in the sm6150 binding, which has the same two HF ports.
+The touchscreen on the OnePlus 6 and 6T is not marked as a wakeup
+source, so its attention interrupt is not armed for wakeup in system
+suspend and a touch cannot wake the phone from s2idle. Mark it as one.
 
-The properties are optional, so existing device trees stay valid.
+This depends on "Input: synaptics-rmi4 - keep supplies on in suspend if
+wakeup is enabled": without that change rmi_i2c cuts the touchscreen
+supplies in suspend, which raises an attention interrupt and ends every
+s2idle within seconds.
 
 Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
- .../bindings/media/qcom,sdm845-camss.yaml          | 25 ++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/media/qcom,sdm845-camss.yaml b/Documentation/devicetree/bindings/media/qcom,sdm845-camss.yaml
-index be09cf3a3b3b..cd74255050dc 100644
---- a/Documentation/devicetree/bindings/media/qcom,sdm845-camss.yaml
-+++ b/Documentation/devicetree/bindings/media/qcom,sdm845-camss.yaml
-@@ -76,6 +76,16 @@ properties:
-       - const: vfe1
-       - const: vfe_lite
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
+index a42beda06570..45fb58e7d04f 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
+@@ -533,6 +533,8 @@ synaptics-rmi4-i2c@20 {
+ 		vdd-supply = <&vreg_l28a_3p0>;
+ 		vio-supply = <&ts_1p8_supply>;
  
-+  interconnects:
-+    maxItems: 4
++		wakeup-source;
 +
-+  interconnect-names:
-+    items:
-+      - const: ahb
-+      - const: hf_0
-+      - const: hf_1
-+      - const: sf_mnoc
-+
-   iommus:
-     maxItems: 4
+ 		syna,reset-delay-ms = <200>;
+ 		syna,startup-delay-ms = <200>;
  
-@@ -233,6 +243,8 @@ examples:
-     #include <dt-bindings/interrupt-controller/arm-gic.h>
-     #include <dt-bindings/clock/qcom,camcc-sdm845.h>
-     #include <dt-bindings/clock/qcom,gcc-sdm845.h>
-+    #include <dt-bindings/interconnect/qcom,icc.h>
-+    #include <dt-bindings/interconnect/qcom,sdm845.h>
- 
-     soc {
-       #address-cells = <2>;
-@@ -337,6 +349,19 @@ examples:
-           "vfe1",
-           "vfe_lite";
- 
-+        interconnects = <&gladiator_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+                         &config_noc SLAVE_CAMERA_CFG QCOM_ICC_TAG_ACTIVE_ONLY>,
-+                        <&mmss_noc MASTER_CAMNOC_HF0 QCOM_ICC_TAG_ALWAYS
-+                         &mem_noc SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
-+                        <&mmss_noc MASTER_CAMNOC_HF1 QCOM_ICC_TAG_ALWAYS
-+                         &mem_noc SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
-+                        <&mmss_noc MASTER_CAMNOC_SF QCOM_ICC_TAG_ALWAYS
-+                         &mem_noc SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
-+        interconnect-names = "ahb",
-+                             "hf_0",
-+                             "hf_1",
-+                             "sf_mnoc";
-+
-         iommus = <&apps_smmu 0x0808 0x0>,
-           <&apps_smmu 0x0810 0x8>,
-           <&apps_smmu 0x0c08 0x0>,
 
 -- 
 2.56.1
