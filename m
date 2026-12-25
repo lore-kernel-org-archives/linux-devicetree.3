@@ -1,56 +1,144 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798176529;
-	b=J68iBnc0UDUH/1OHjFXzESue0fhICBbdmFUxeaugmdqFOkETSBJhulMSnOZmj2dEWC3v
-	 P1HHcBBonrsKLT5eu8dyyKm7IVBsFBqSlkMhWOtOS8OM93ZAFqGuYMfJtogIRb+OOMedI
-	 8IfhEqkw9QWJaHMBbVgesXy7UHmrHsxP8TTzqWQhxwIOc/UnzJbt6j+NC3qiZq909IAID
-	 wlg/+dvSfSNsjCSUqKLKHuQzBXhf4DmMUESfUPyTwyLnKATl+0txKUg/dQbWa+uTYuLhl
-	 ex891DipgPDRWIcHsKnaXBg4CAjEWNSrIJ4i37MCOtSP8Eki53ne7LLjmKF7O+2mpNg==
+	t=1798176596;
+	b=oA3tKynwZ3Q2+5TjzrWZBLQvMx3nhh/a8eBKktQ60Ex8VkmsKKmdY/9q90eC/eIQvQQu
+	 2sxhpz6YLlz07++e645uuRTCGAXQFmHWJUjd9w3aY3vr2Truy/kLT0ByQDEkYIe6RdkE/
+	 9tyFchNTHvFS4KLNWvJBQIk8FKuZGcLAEGyQu7Gd/WTZvTD7rciBvD2hKe3ySnrslwXT6
+	 /c+hU7/HfmV5Ff+bPFRLb+8OW7w9zyL990DKOlqoMzhQG5t5PPhadJBPE9/EDEsTfbfbW
+	 l1T3dBN9hTB9wbJh7DYhmUIub6idvTbFVHtOhUMLYcEhSOk5oGRScfmKkXzbXbhh6Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798176529;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0xDEtnzx/oD5LsAvsgxoo1OZi3MR1RDifckQDq8M6VY=;
-	b=Y5JS0//mJfdNQvGcdiwp/TTw56atuvYqsTEFCImAqUp0V/y5Jw6cyTcMhHRrS+zl8F+P
-	 Gdo084lsjROjeMwQ3RSHUCTiPKbhasshLxIc3WTyjmN0mYcQL3j3qUWTrklxrmvqnvwRg
-	 FGXS5fqq0Um+REyAmbkNqEG1u1Ganx0OJsmHvwwJdV9uLzv7zAXTKGLqdqPsAWTZpDa+x
-	 FK/MGvUkelcgKRJ45We2aeIdT9oYIQ+LKR0M7OQ7ztCVGIQOpGfJLWuEXCPcwcybpxnH2
-	 PUf73k3V4aVECARopcERzfSmdAFHS89zF2QWpIbLRf8ZPpkBiO8LS2UVJK8jXc9UFTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798176596;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=XaNMq2YeudOTWHf4wQJKiFl73vwEQber8qYuiM8lE9A=;
+	b=EsRlH43R8MxqAx3h2IS8tXV+NwGEkUPhftRQE/jaYdOSqDKku3Q7bfvidHcZAv1L5A1n
+	 BT14AkM7a48JPdFgw2UEtfC4T/6xwH34RuZ1dG+C/psxo5lKY6/eeDv7mJOnDVEahlgKR
+	 3xMW8lOaLVZKFaVEGp4S9qizLyHeN2eF6VndLiDd35CjtXwoNpEeL3G2UJKgPMv87k3+Y
+	 o3sw1m2KuUc/tDnhEwblk6MN83OfphWNfERWUGADP0+MlTtOjHBgo1K2wFXMpFtlPk7vP
+	 xcjH0zNCYrftgckpjONZVe7LYxfVxxATizxUhrbdtWcTsL5obMTWlKeyBvW9Lxeadgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZGkE7fc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GuqCfgHz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ki1HyZwC;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569BE606A31A
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 05:28:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 763DA606A31F
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 05:29:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 763DA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZGkE7fc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F5BB1F000D9;
-	Fri, 25 Dec 2026 05:28:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798176528;
-	bh=0xDEtnzx/oD5LsAvsgxoo1OZi3MR1RDifckQDq8M6VY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UZGkE7fcacsATsOTW2MEzQwyIm2mxtpvmQd+wciZ16ElUtZxDTVovGOZ7gFnAPZdc
-	 Zic4eEo93cHJ2UMdbJlLKJgBqSbkgorYyAttuGZkHa+VX2luiAPtod1tWe1wtT3HCT
-	 YBD439yCFPJEvVPNNjoJHkK35nggqpfSV8L40eMz2yJpPdUApP1bXycGxgjQuNJWfk
-	 Vz9QCFAf4voKCcxUWWZ0llIulyYAkRk5jckNaF6/fV5XQkXRBmNJaX4TWwqSBWlTYR
-	 Z+UY5DVtAqNZIZ3a1y0IloI4PPQBvtx+DQC2pwRatoKcPnox1FKQpXpNJhNKJt2EXG
-	 Pw5hOuOPMWxqw==
-Message-ID: <sashiko-outbox-287926@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/6] arm64: dts: amlogic: gx: add CVBS DAC PHY support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cheng Li" <cheng.li@amlogic.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261225045637.2132964-1-cheng.li@amlogic.com>
-References: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
- <20261225045637.2132964-1-cheng.li@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GuqCfgHz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ki1HyZwC
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP41V7i418456
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 05:29:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:date:from:in-reply-to:message-id:references:subject:to; s=
+	qcppdkim1; bh=XaNMq2YeudOTWHf4wQJKiFl73vwEQber8qYuiM8lE9A=; b=Gu
+	qCfgHz1DnajqOLCo5oBM4nDA7RsZUJYBbnmlclsVopeS1zAcza7A0h0ZZl7Kqk78
+	na9LRk2LaMyczbATnaKFhfO8Eor2uQiUDRLC2d5RRKIW7xNSv4Vib+72hWyNwBtl
+	uRoyMNGQbtBOiAV2bhDj5Rp7puSYbsYGE397sRgjYtCzR9ii+LIuGU8JOQ249Drj
+	qGuqlKnTjSdZ98HHGguYBcsYh92xcxiunFCQi1T6OcAaRsdZu+f3IJOa9VTR3px8
+	WiFahqXslcPaoldCjXdTPMBWjhrs7Sm8YE0ybloqxq03l8nHHu5aoFtY0KuUNQMU
+	3C44ylp2MXAT667DXQ8Q==
+Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com [209.85.128.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js1ndjg6n-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 05:29:54 +0000 (GMT)
+Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b9131a483aso48025047b3.1
+        for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 21:29:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798176594; x=1798781394; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=XaNMq2YeudOTWHf4wQJKiFl73vwEQber8qYuiM8lE9A=;
+        b=ki1HyZwCwTxvQD5wl9wois+1AvlqvcbyVVRRsd0GG+dlJz2AV0kpd/6Yh3uVEZ3/T4
+         FtntRrgIUexyphw0c9wOUzPABM9jvWQoVQ8P2uy4KtJEcu9bqGZgu71T/v+X1xnMx0sH
+         DejJVXdzQQpGia+T/WX5RQ4Pj7iEdR1L7hWUY34Q5zGrZcJp+eE9y30+ldE+YAOJUt41
+         5CLw8B/D4dXBiNcq9s1jrR/6gp5ZyuUn63BKk6bAaj63bhCHRugeyBlg16RUoC5Y7/Ux
+         8Dj9Kwk394SGjwcHiKv4TAxEEr74j92VasXpL2l9P4WgaipMtlZ/RgtDx32o2NElX782
+         KOWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798176594; x=1798781394;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XaNMq2YeudOTWHf4wQJKiFl73vwEQber8qYuiM8lE9A=;
+        b=g6oplimrfwmkRbopg+lsZ9kjv8CFqssrmL1sKbACqdLtjmZT1quhuLwjeGHue8Rw6x
+         sGouSDH5k34+Iq1oGEjLMIdlvIgmIge2s5d2TJLOI4Jo64ga7X8Zz2f9PaNv7hEGV2dE
+         gX+uV88wk2ptk6chQZNf8WgEcjyasGe1zzBXxs+1i/LF+11X5gL7mdKkay5KSgeqrTFn
+         Z0MGcgaNwpvXebmy7VFqYRNYLsmyzF9U0rhVgyD7OYUmPqqWATvdaw48Vw+YE3J7WMDp
+         HLUEjOU9rh95n/ut3+T4cQ8IsVtZAc7SgUXLvcpIrzcXB1KEv2faoQ+SM4Hz4PThBEtI
+         Y7sA==
+X-Forwarded-Encrypted: i=1; AL+hErEqNq1dJwNRg/D25/Q1lTCbU2gXfnd7mlNZahugdf/jTrA3HNIIE0EqVrpQbfq+5M8mDo0v7zcK2vfZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uH++iRZ4/OibLPwQDM/+19Y2EyfZ7+8LUD8cAran46FCBb5GPgk
+	0VO3iOpxXxHW4X+pbVw0J2dOG7mpOuWm4LrfIjQVv6LIAa1SV6HMtY0nXQBz7nIP7IiTurBb4Fu
+	gze/lwTo3fr/nKLeUkSJDymDZe/jdjRWvGHzzabEjgKjTG9a+UtgB0a3C6vEhbteY
+X-Gm-Gg: AZFdTZe+KBWPhMuHeGEAGjcGJ3BNMvXH7v9W+lRzCpdw37/jBMIsviB6Gawt3dYNijp
+	D0Z1WApx8pmdNbBC6om8+0ML6m4+2/SW9u3YkvSdoYTpvFOm3+ycqLYP2O5vwjwuQ9vcd5pgAZ7
+	nqx7AdtcIw85HkKDX6ZqTE+pWhtVuxAybtqPWGY83ic1FKSyzwZt1Lc+0+6/QHdyaPXczklVjaa
+	GOSNqNe9R3XGySL8RQT6bo2d4bq6aJ25kKa7odN1Qx8b0F8qB1e+MxmSgmZbjh/a5z93NYGYfGa
+	RkTEnbdkojMc/9gxtUIljiGcEEAYbE/2qYygbSImh3vuBabj7tXuuPxiU8/Pf/cF3NIK7ZIhzuB
+	EYsj/B5yx7cV77y1GXSAxzOdJM7xrn/g/3vAty1T7DGu2O8eWr7wTa8uNnR7oeWZAe23b4sVb6/
+	vzGETKWAv4BHISTD5r/p7n+NqSNJiRpfDdur8sGudc6EvKvtb2I3sAeKo=
+X-Received: by 2002:a05:690e:12cd:b0:682:418:4207 with SMTP id 956f58d0204a3-6820eb44feemr4095913d50.51.1798176593643;
+        Thu, 24 Dec 2026 21:29:53 -0800 (PST)
+X-Received: by 2002:a05:690e:12cd:b0:682:418:4207 with SMTP id 956f58d0204a3-6820eb44feemr4095898d50.51.1798176593046;
+        Thu, 24 Dec 2026 21:29:53 -0800 (PST)
+Received: from x2e.localdomain (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681ee1bb648sm7097036d50.12.2026.12.24.21.29.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 21:29:52 -0800 (PST)
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+To: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+        Haritha S K <haritha.k@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 16/17] arm64: dts: qcom: maili: Add GPU cooling
+In-Reply-To: <20261215-hawi-gpu-v2-16-25da554ab8bb@oss.qualcomm.com>
+References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com> <20261215-hawi-gpu-v2-16-25da554ab8bb@oss.qualcomm.com>
+Date: Fri, 25 Dec 2026 00:29:49 -0500
+Message-ID: <179817658984.88008.7536500238491000394@oss.qualcomm.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAyMSBTYWx0ZWRfX2bQjjVOD4Vq6
+ KDvPfNuABAKjxh0Uz2a7fh0pYJTLxDHeA9tZjx/hvV4l+Z4VF51+m6nHoJ38FOwM9UKs8J/MPQb
+ 6g6lDpc3oBcTGG5y170MSS0QUjvKTyc=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAyMSBTYWx0ZWRfX8SmAl5M076st
+ kZuMxw2XZEv8Y6z9af9jjw8KQrT3fKhMljFkpiuJ7ZDNklNvgl32350B40FW+F2RcEM+ER/6zU1
+ jl9WEAgvc0yS7kyX5w5chUUT3PWfeh/QUgaKVAexwSIJL2z6jp+ZFXORmxvGAGeEIaRtLISS6Je
+ CyaPdld5VIUWEscOSKhKrObXBpFDxvGdTSJvK1DLbo7FIK4InFGOgYEYJSeGta+cr2OeA+NuF3Z
+ q1xLdXrEaYZq8CgPMTE+a8pcDsoYiVDbC3vTYbzcWK4D/aNt8KhytRStnJJtcB7Ei0nQQq9Ikql
+ BIGcnxFg3jyfFMdZa0BMm9g7yaeCeuRVa7UbucmH+ivuU/FoA+tMrirSF3JK4c32flFbS67EMpJ
+ SVgRHV1SVCKLaIyxdRmeuzaqjXp66X7/AFfS/NkTlKSdQ+hmjDxF53HIILYhxOF4mkVL/rE/Ue7
+ XP3i6De7WwzeFXhME6A==
+X-Proofpoint-GUID: RvpfkCLF5n6qCJutZUwL5cBX9oPNh-Rd
+X-Authority-Analysis: v=2.4 cv=ePqGH3p1 c=1 sm=1 tr=0 ts=6b2dff52 cx=c_pps
+ a=g1v0Z557R90hA0UpD/5Yag==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=6jbKIeu7AAAA:8
+ a=EUspDBNiAAAA:8 a=fR5yhG-y66bDnAyuGj4A:9 a=MFSWADHSvvjO3QEy5MdX:22
+ a=-0VUF4iAjVmhXKmeMUOz:22
+X-Proofpoint-ORIG-GUID: RvpfkCLF5n6qCJutZUwL5cBX9oPNh-Rd
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-25_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 adultscore=0 malwarescore=0 phishscore=0
+ priorityscore=1501 spamscore=0 bulkscore=0 lowpriorityscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250021
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,189 +147,16 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 05:28:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] arm64: dts: meson-gx: unconditional vpu phys breaks VPU/HDMI
-  probe without PHY
-- [High] drm/meson: undeclared priv in
-  meson_encoder_cvbs_atomic_disable()
-- [High] drm/meson: UAF of ctx->phy in meson_encoder_cvbs_phy_release()
-- [Medium] arm64: dts: meson-gx: cvbs_dac reg lacks sysctrl address/size
-  cells and ranges
-- [Medium] drm/meson: meson_encoder_cvbs_probe() leaks bridge on PHY
-  -EPROBE_DEFER
-- [Medium] phy: amlogic: PHY_MESON_CVBS_DAC missing select GENERIC_PHY
-- [Low] dt-bindings: meson-gx: video-dac@2f4 violates
-  amlogic,meson-gx-hhi-sysctrl
-- [Low] arm64: dts: meson-gx: commit message contradicts diff on
-  board/CVBS changes
---
+On Tue, Dec 15, 2026 at 07:00:41PM +0530, Akhil P Oommen wrote:
+> [...]
+> Unlike the CPU, the GPU does not throttle its speed
+> automatically when it reaches high temperatures.
 
-commit 5ad4fa36fbc24d87000acae52d45d7b2036bb3b4
-Author: Cheng Li <cheng.li@amlogic.com>
+Without this the Maili MTP shuts down under GPU load [1], with it the
+GPU throttles and the board stays up [2].
 
-arm64: dts: amlogic: gx: add CVBS DAC PHY support
+Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
 
-This commit adds a video-dac node under the HHI sysctrl in meson-gx.dtsi,
-wires it to the VPU node via phys and phy-names, and sets SoC-specific
-compatibles in meson-gxbb.dtsi and meson-gxl.dtsi.
-
-> Add the CVBS DAC PHY node to the GXBB/GXL/GXM SoCs and hook it
-> up on the affected boards, and enable CVBS output by default.
-
-[Severity: Low]
-Does this commit message match the diff?
-
-The patch only modifies SoC dtsi files and touches no board DTS files.  It
-also does not enable CVBS output by default, since
-meson_encoder_cvbs_probe() still returns early unless a board defines a
-remote cvbs-connector endpoint on cvbs_vdac_port.
-
-> diff --git a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi b/arch/arm64/boot/=
-dts/amlogic/meson-gx.dtsi
-> index c1d8e81d95cb9..3689ba8e78170 100644
-> --- a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
-> +++ b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
-> @@ -595,6 +595,11 @@ pwrc: power-controller {
->  					#power-domain-cells =3D <1>;
->  					amlogic,ao-sysctrl =3D <&sysctrl_AO>;
->  				};
-> +
-> +				cvbs_dac: video-dac@2f4 {
-> +					reg =3D <0x0 0x2f4 0x0 0x8>;
-> +					#phy-cells =3D <0>;
-> +				};
->  			};
-
-[Severity: Medium]
-Can cvbs_dac use a 4-cell reg property under sysctrl when sysctrl does not
-define #address-cells, #size-cells, or ranges?
-
-Without those properties on sysctrl, dtc defaults to 2 address cells and 1
-size cell, emitting reg_format and avoid_default_addr_size warnings on the
-16-byte reg property (amlogic,meson-cvbs-dac-phy.yaml also uses 1-cell
-address and size).
-
-At boot, populating cvbs_dac under simple-mfd triggers two WARN_ONCE
-traces in of_bus_n_addr_cells() and of_bus_n_size_cells(), and
-of_translate_one() fails MMIO address translation because sysctrl lacks a
-ranges property.
-
-[Severity: Low]
-Will adding video-dac@2f4 under sysctrl fail make dtbs_check?
-
-amlogic,meson-gx-hhi-sysctrl.yaml sets additionalProperties: false and
-does not permit a video-dac child node (nor #address-cells, #size-cells,
-or ranges), so schema validation fails on every GXBB, GXL, and GXM DTB.
-
-[ ... ]
-
-> @@ -659,6 +664,8 @@ vpu: vpu@d0100000 {
->  			#address-cells =3D <1>;
->  			#size-cells =3D <0>;
->  			amlogic,canvas =3D <&canvas>;
-> +			phys =3D <&cvbs_dac>;
-> +			phy-names =3D "cvbs-dac";
-
-[Severity: High]
-Does unconditionally wiring phys =3D <&cvbs_dac> on vpu break VPU and HDMI
-initialization when CONFIG_PHY_MESON_CVBS_DAC is disabled or when booting
-an older kernel with this DTB?
-
-CONFIG_DRM_MESON only implies PHY_MESON_CVBS_DAC, which has no default and
-is not enabled in arm64 defconfig.  Because fw_devlink treats phys as a
-mandatory supplier, vpu probe is blocked whenever no driver binds to
-cvbs_dac.
-
-On boards with a CVBS connector, meson_encoder_cvbs_get_phy() calls
-devm_phy_optional_get(), which returns -EPROBE_DEFER permanently when no
-PHY provider is registered.  This aborts meson_drv_bind_master() before
-HDMI and DRM registration can run.
-
-[Severity: Medium]
-Does wiring phys =3D <&cvbs_dac> expose a bridge leak in
-meson_encoder_cvbs_probe() on -EPROBE_DEFER?
-
-In commit "drm/meson: cvbs: switch to PHY consumer API",
-meson_encoder_cvbs_probe() calls drm_bridge_add() before
-meson_encoder_cvbs_get_phy():
-
-drivers/gpu/drm/meson/meson_encoder_cvbs.c:meson_encoder_cvbs_probe() {
-	drm_bridge_add(&meson_encoder_cvbs->bridge);
-
-	meson_encoder_cvbs->priv =3D priv;
-
-	/* CVBS Connector DAC PHY */
-	ret =3D meson_encoder_cvbs_get_phy(meson_encoder_cvbs);
-	if (ret)
-		return dev_err_probe(priv->dev, ret, "Failed to get CVBS DAC PHY\n");
-}
-
-When meson_encoder_cvbs_get_phy() returns -EPROBE_DEFER, the error path
-returns without calling drm_bridge_remove().  Devm cleanup then frees priv
-and drops only one reference, leaving the bridge linked on bridge_list
-with refcount 1, a leaked next_bridge reference, and a dangling priv
-pointer.
-
-Calling meson_encoder_cvbs_get_phy() before drm_bridge_add(), or using
-devm_drm_bridge_add(), would avoid this.
-
-[Severity: High]
-Does meson_encoder_cvbs_atomic_disable() fail to compile because priv is
-undeclared?
-
-Commit "drm/meson: cvbs: switch to PHY consumer API" removed the local
-priv variable in meson_encoder_cvbs_atomic_disable(), while still
-dereferencing priv->io_base and priv->venc.current_mode:
-
-drivers/gpu/drm/meson/meson_encoder_cvbs.c:meson_encoder_cvbs_atomic_disabl=
-e() {
-	struct meson_encoder_cvbs *encoder_cvbs =3D bridge_to_meson_encoder_cvbs(b=
-ridge);
-...
-	writel_relaxed(0, priv->io_base + _REG(ENCI_VIDEO_EN));
-	priv->venc.current_mode =3D MESON_VENC_MODE_NONE;
-}
-
-Because meson_encoder_cvbs.o is unconditionally built into meson-drm, this
-breaks every build with CONFIG_DRM_MESON enabled.
-
-[Severity: High]
-Is there a use-after-free of ctx->phy in meson_encoder_cvbs_phy_release()?
-
-In commit "drm/meson: cvbs: switch to PHY consumer API", the legacy DTB
-fallback creates ctx->phy via devm_phy_create() on ctx->pdev->dev, then
-tears it down in this order:
-
-drivers/gpu/drm/meson/meson_encoder_cvbs.c:meson_encoder_cvbs_phy_release()=
- {
-	if (ctx->pdev)
-		platform_device_unregister(ctx->pdev);
-
-	if (ctx->phy)
-		module_put(ctx->phy->ops->owner);
-}
-
-Unregistering ctx->pdev runs devm_phy_consume() -> phy_destroy() ->
-kfree(phy), so reading ctx->phy->ops->owner afterwards dereferences freed
-memory on driver unbind, module unload, or probe unwind.  Calling
-module_put() before platform_device_unregister() would avoid this.
-
-[Severity: Medium]
-Is PHY_MESON_CVBS_DAC missing select GENERIC_PHY in
-drivers/phy/amlogic/Kconfig?
-
-Commit "phy: amlogic: Add a new driver for the CVBS DAC (CVBS PHY)" only
-selects MFD_SYSCON.  When CONFIG_GENERIC_PHY=3Dn, devm_phy_create() stubs
-out to -ENOSYS so phy_meson_cvbs_dac_probe() always fails.
-
-In that configuration, devm_phy_optional_get() returns NULL and sends
-meson_encoder_cvbs_get_phy() into the pdev fallback, which returns
--EPROBE_DEFER permanently and blocks VPU probe.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-cvbs-commu=
-nity-v1-0-d672929ce26f@amlogic.com?part=3D6
+[1] https://lava.infra.foundries.io/scheduler/job/749763#L24303
+[2] https://lava.infra.foundries.io/scheduler/job/750723#L2885
