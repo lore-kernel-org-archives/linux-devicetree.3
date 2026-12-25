@@ -1,102 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798174753;
-	b=URQlldssrEWgxNQScCxV4ZLuhwqrbMwankcATFkp0Dzf8UTpzZHZK5PUViOVXfZrGgr7
-	 Zy/z0p/Y98bRwVI/trDjk4mH1I3vrgEModym14kaw43n/jaZSi6arA4qzdbSD6c4kgae8
-	 29G6gPTpr8Q+BPGXXJzKYFNejOrZqcrnrVu4fk8ywQeI7BNpJrWBQ7ra5VBQmy21sjkEZ
-	 dgEQ5v91ivrgf65kitwvG/ZV9CintGtp4CUxSM/e1Mhktthd7yYaJ4/sfOa3BnHFMZ6iN
-	 j9ANFTmlXl5I/GCne7Wp/D7ShzeeSUyJJrVcL0t627vvc2YJ3jazfE4t9EG0EvxarMQ==
+	t=1798174822;
+	b=iveEtcjN6zTrw69i2J4CPUW+VP8MPkGCvLFqLQjZ/YP7InbPKWxtQvSZZJnsX4x73tko
+	 glVPVCd+BVThcuWvNxlmpoSNlaRWtldRtB+EUt0vOmQdphakve/3FvW80Z3/tINtrH+Fd
+	 TCeHSSVzBrgFa2oveRpkfzRkSY+wQsWX/E+9HMI1dK6MVcsxwuq0HvKhQ1zSbLF2aCzeS
+	 Koc86FLBZ0DnpakrKRR4jjtAWfLVOkkgVD57IoeIzrf9/aRkXOY0g38tVa/Gzp42B0HoR
+	 pSxxjSkQXOHsd62dXyDBaT3jz2iFRYynQEjUuXVp6+Y6gN4CxRqzqrpJ6ZuDhlgMz5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798174753;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=5glhOqg6K2iB/O5o8VbYCLDVPRKUaVMJUwWHnfM/89A=;
-	b=VpY6UuaO7vGa9JhjsuHWdMzNr0bDckmjMPOt6xw4Wykjd2FQRja0LTcYDpcQTqvvc4wd
-	 UpeKdSr5H+1ZPRlQHTBYQL74yswI3RKU1U9736YFgf1qheUpFjNbfZnBzOIvKAESkN45v
-	 9Ic1Q2oAoUpGH+BhqSorG1fjPkRGyeD4hJqaJSU7EiQLOn/Pv+G0DD+c45emd2b1+HFjG
-	 3EhW3nbgGrKbbS1yYkCZ5aa+/20zGPWuAljISXVWez7POtx9QxfaqqGtEO2mmv8KUoyPQ
-	 VG2Aao2auCqQRfpBcc+HQqiuHR9rg0gCzDU8zN+EA9Zv/fsMxPfbsXhkUoXDadquFYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798174822;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-SNPS-Relay:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=sdAcKsEN4kq21VGmbeo+VGg1/rcLpfUnl1WLskUWPO0=;
+	b=LrHLe38xD7mB7R4xy6iQJRavGKe0/vRV6gBte0be/XvLdnmaGKtNywxUWb2Nxn+MLWEg
+	 6FJXXQGIqU/Dm+nQvw7YmUAT+3KpMvxu4pzFujwkWwEXWwOPlkUgrphOxnTD7I54Z2vm8
+	 A97L+/typjzVzwoR/wC73+AjcbVy0HW+RblxxpmKm9iLGJPrF8Ir75qXDmkg2VvUdJMsC
+	 IILYSiQYPlcioVcjlORIW4hB9o8cX494D2pC+cjV3LuHHPEpr+LyegnRCqPulPr7Bnuze
+	 VGLSI4WRkj8nz7guewMrazkMBW3NCiysIICE6Or5WKK4xu12cDVMeyUpuiOORaFHEcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=icLYb1Ce;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=synopsys.com;
+	spf=pass smtp.mailfrom=synopsys.com;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=Wh30RrwM;
+	dkim=pass header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=JVmaohPj;
+	arc=none smtp.remote-ip=148.163.156.19
+Received: from mx0a-00230701.pphosted.com (mx0a-00230701.pphosted.com [148.163.156.19])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5CDE606A320
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 04:59:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5CDE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F124606A324;
+	Fri, 25 Dec 2026 05:00:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F124606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=synopsys.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=synopsys.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=icLYb1Ce
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b7839816d1so2789983c88.1
-        for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 20:59:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798174752; x=1798779552; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5glhOqg6K2iB/O5o8VbYCLDVPRKUaVMJUwWHnfM/89A=;
-        b=icLYb1Ce0lDJ123a2xXq0r8pK5hLnDuJBnnuEeRjIjtTI97UK5cTf2gsfBcrzfD6NQ
-         9VkGhAq8jdQadfgwunnKMj1PjL/pZWHpjtWn/t18BnyPPM2p/x0C1a1MILt4u0lZfIQ6
-         oz0uv+FgQVJkHSeW3AzXWyA8AaK05abCJiFciF7yqEJqw+ISGRDKsLDMm/Bx4aS36F93
-         LnAB7VHaOvQE8Xfl6RjmcPTwxFrol6dSbe7Kjo8OjCElnkxVyNWnlQIuxsiHL7AOjXb5
-         cQ+k2YL/w0P5FgxRIruJCTWRWsGk/jwVsrgtJDFCWsnYoPPx2FBhKDLVZUDQzuZ1bn/j
-         QvZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798174752; x=1798779552;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5glhOqg6K2iB/O5o8VbYCLDVPRKUaVMJUwWHnfM/89A=;
-        b=QYXe8d2pJCCpnwuD3cITEbXBklmxLy9HnjpsNJMNc6fdeGBX0mash5hHAL+ygeep7u
-         CJqDeUqJQtD7WPx7nKHxrnPpbIKSZ9XPE+kjJTw++3xVl0LedZxPR3r63ztMWgFKvei6
-         j0aKw281xAuqIbzFu1h2+d8nsF8wsitSVicL3Ht09/UJzzQb50KVcb2N4xvjB/6fHriK
-         Un6QUOZJ0ZXCkzS8tKU2LxYO5fwcahykBuZCqy2W3YOfqoZcrlb+LdWdwMDEk2F5FU5T
-         wi/JFEJ1ILJsR208g56tZfbBwlrCZiWs3gcIO1J9+o9XQWFzxEvvxA56eQ8dRhaSLD/W
-         SqiQ==
-X-Forwarded-Encrypted: i=1; AL+hErELGr8VwG31euBChG2dYXMWklRUG4MT9JPjieXJYTk86f6xLKY0hA6FmT/uyhVs6gm67fhHohe3apvg@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2MWMn1Zs3c4J9tACoVLnJguVizeV5VNb75Z//uvOfsyUVuh+b
-	UZHkI5bo2C0uGwqXsh6yjDsE9CP9G7XzxkpM4dldCUfqrvrVQ9j3grm9
-X-Gm-Gg: AZFdTZfcS9AVcfc6cABopLqgduVEEsEuJRhBwQL1Qt8u3J5BTOU8/h59VPZN0P1IkHS
-	0k7QQve6T5Uhz+VrCiu9kjF9Fpm2F+R0ceRUkIuCC9/XMDBUDrQEXNvpFeMp0ZZGLyiUESXDvrQ
-	o/zHa/i/G0mNaaCfSsvDxEZ3UsDJxB+InoUhcvFwVTKmDUVWQWyZYKV7ErHVOE6NoyCPdNSpFSI
-	a4BOxTNXxwFpHxR+g5tjwup33WBSU1gDRQ3tVhVYDVlDx6flejBuyWI+27HwCaJOK7uTADLrjxv
-	eRcQatjZYesoWBSNWI/hNFZ70uBaVHI22pvwOKv29KuHJ+6p2Kom6v5ipvlHz4B9VAI4Cku0wRQ
-	SaQGFdI10T0gx/CVj9OSZ7Jv7NYYQgxuncc9QwVmKfwesrieVDdknl7kkZb3YLYzWR1tzVsDphb
-	h1EgJYXwck+6iGdoUjKcjPRyQoCTDgSC8M4h9KlzjMCHEhkkG84DZOgA5uxCH/Atofv/JX8DNT0
-	z8YMjcagcuD4KGuju3+Ooik9HF9gKWoq+ySxa7N0jzCs1AacmcDBxoEhDuzirPlr6xJNCMCjH1K
-	IyAJyQIdoHvNEKXck3K+1aMD4LiRKuZ5wiGCl2OT0svKsF8=
-X-Received: by 2002:a05:701a:6949:20b0:1b7:5dfe:be32 with SMTP id a92af1059eb24-1c9b76faceamr9956281c88.9.1798174751771;
-        Thu, 24 Dec 2026 20:59:11 -0800 (PST)
-Received: from duge-G3-3500 ([138.199.21.229])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm53458229c88.9.2026.12.24.20.59.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 20:59:11 -0800 (PST)
-Date: Fri, 25 Dec 2026 12:58:48 +0800
-From: Jiayu Du <duge1256@gmail.com>
-To: Iker Pedrosa <ipedrosa@redhat.com>
-Cc: daniel.lezcano@kernel.org, rafael@kernel.org, rui.zhang@intel.com, 
-	lukasz.luba@arm.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	dlan@kernel.org, troy.mitchell@linux.spacemit.com, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de, 
-	me@ziyao.cc, linux.amoon@gmail.com, shuwei.wu@mailbox.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, aurelien@aurel32.net, 
-	srini@kernel.org
-Subject: Re: [RFC PATCH 0/3] Add polling temperature monitoring for SpacemiT
- K3
-Message-ID: <c2vjogifvaetctng2zdoshorvqha3gkcb6lydme32gm3xtnxxf@asnbtmien6kb>
-References: <20261204142313.137015-1-duge1256@gmail.com>
- <b34e7630-412b-4242-8f85-ca32b3074157@redhat.com>
- <bsbtm5afdsu7wkt2dfdqk5fzpftxb5e4wqiuy5q7k734vxrp24@dyqjwlpwjur3>
- <54541b31-6364-4b6c-9489-3f191196e1b6@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=Wh30RrwM;
+	dkim=pass (2048-bit key, unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=JVmaohPj
+Received: from pps.filterd (m0098571.ppops.net [127.0.0.1])
+	by mx0a-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP4091f040073;
+	Thu, 24 Dec 2026 20:59:54 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pfptdkimsnps; bh=sdAcKsEN4kq21VGmbeo+VGg1/rcLpfUn
+	l1WLskUWPO0=; b=Wh30RrwM6RxdkPoWl6UjSny3/SE9pHIp6pMshl76qBpxsm8s
+	JGVhpVmfpkN581brn/AuA/DTDQmA16TWvgoXjjIXYRzzkUkrfXsyNj/ac4cHNrJz
+	1RlCPUEz1jm0vmhhpu9v2CUAEMNnOhWp0xmEb8EQh79q18LtBzEGwK0kgc7seSZd
+	Z1Cq5hi+fo1y8sFn0GVeMpRWEsLZ8Lh2PI4NSuQOohizQj4bYbYjZWwY9lYVD6bo
+	Z0KmRuulmgktHfFDXbwBnxdYE7c9GGZykkTbtPagGbp4wPxdzgKZ4CblnJAK/lPs
+	jimaviBq/D9it3vDWU6LGnLdo4fw8unJIjk+3A==
+Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.87.133])
+	by mx0a-00230701.pphosted.com (PPS) with ESMTPS id 4jrwpamwc2-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 24 Dec 2026 20:59:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
+	t=1798174793; bh=l0V0JuW2NNNpPF1uP1nEkN2MXOYQ2QSGB4fyF3amHhs=;
+	h=From:To:Cc:Subject:Date:From;
+	b=JVmaohPjjhEI9eLrkYakCozGvTfhpLGiyyjmzAMJFOJXal73c7Jm0TE5SjMr8IxLP
+	 tIDxY8HLuvX0KMpI4bwgoqyVOtjB0IFgorycP+vdKB/RveDDuQy9u/K0oP1MooCo8k
+	 R67wtiQhpWTFkOv1tf2YwYZc1BK3AeZHwsJEhCqBAMUIkQAGADiU/B92LFGkKzZs36
+	 0NCVWP+PEgh47fEt0tZXlJSyrj87nlv7Xd4TP4v6bJQ+ScxByQ8DwxxhEYRRGgTPd0
+	 mgEwSIgoda6v5T8caDT0bxNjbqQ/djFSqmc2TVlciHfOS4aaWjWi+Hjb/sZU6YSwRN
+	 D+Z5R+BTzfDKQ==
+Received: from mailhost.synopsys.com (eudc-mailhost2.synopsys.com [10.213.161.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
+	 client-signature RSA-PSS (2048 bits))
+	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
+	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id ABFA2401A0;
+	Fri, 25 Dec 2026 04:59:52 +0000 (UTC)
+Received: from prakriti-VM.internal.synopsys.com (unknown [10.150.13.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by mailhost.synopsys.com (Postfix) with ESMTPSA id 8D060C014F;
+	Fri, 25 Dec 2026 04:59:48 +0000 (UTC)
+X-SNPS-Relay: synopsys.com
+From: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Philipp Zabel <p.zabel@pengutronix.de>,
+        =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+        linux-spi@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
+        Nelson.Costa@synopsys.com, Jose.Abreu@synopsys.com,
+        Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+Subject: [PATCH v5 0/5] spi: dw-g2: add Synopsys DWC SSI v2.02a controller support
+Date: Fri, 25 Dec 2026 10:29:10 +0530
+Message-ID: <20261225045916.410247-1-prakriti@synopsys.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,45 +101,119 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <54541b31-6364-4b6c-9489-3f191196e1b6@redhat.com>
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAxOSBTYWx0ZWRfX6K/gSpp7uIl0
+ Z0OwtWyijSlh+3qy86koWDCgK4CI7ms+o58o32KanvXfPp62hAEt13H0X7uYtaep7/3dRrfmQLK
+ OlY13feTyqynqFZ5WLj7eZ/Y/itHJoo=
+X-Authority-Analysis: v=2.4 cv=SZBi5fRu c=1 sm=1 tr=0 ts=6b2df849 cx=c_pps
+ a=t4gDRyhI9k+KZ5gXRQysFQ==:117 a=t4gDRyhI9k+KZ5gXRQysFQ==:17
+ a=pUM-KoujPXoA:10 a=qPHU084jO2kA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=tU_645BZ7FZt8VqRJtHG:22 a=xKlp24NoqlmsZ8y70KjX:22 a=VwQbUJbxAAAA:8
+ a=jIQo8A4GAAAA:8 a=z7of2O-MYQdxyqtR4hsA:9
+X-Proofpoint-GUID: EUJW9FpOZ4OLdD4Z6iJ0RugnIMUolIjt
+X-Proofpoint-ORIG-GUID: EUJW9FpOZ4OLdD4Z6iJ0RugnIMUolIjt
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAxOSBTYWx0ZWRfX5eoexb9Dgiyo
+ l1t/0XqIRrMrT+s6cG8aqwDn/bG2xqT1V4ND66v3P3mq9zyB2B5Nvjl8xndrIR8TeRlMZutBnST
+ NPoWvUBUTnWO70hrMlzRCRCydt1reTAvGiAaLiaPiWPw7rkDat3cq4RiaTVY6mzw7wYL6kKwnKh
+ XG2N8mepmCCYxTmmf0c6iWe6eUL39qyYvIVrhD/qR7xppTpRyDorOQhvUEfmoIFotR/B8uo6bKM
+ 6YKVa6U9eQUbiWC5Y42iurent6Kqyzwzpg4WMcQ8d06ZUkzsvoTwhqBDLJEu85PfYO0AR/Mbqrn
+ SVarrmL9maUm4RMST185Q227uKdLe3bKYgby9T+/d1BOQJ5cuai8qx8XZEQiqcxfPcJVnRq4FU6
+ eebkMHpX4QWaRgIbillRxugGdZCDceU55C1Eb30w7MohQAsIIQtkDrx9vAmPnWnHfiFPDRpFDij
+ MYf8lmeFDzkRakBOCNQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-25_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
+ policy=outbound_active_cloned score=0 adultscore=0 malwarescore=0
+ suspectscore=0 lowpriorityscore=0 impostorscore=0 spamscore=0 phishscore=0
+ bulkscore=0 clxscore=1011 priorityscore=1501 classifier=typeunknown
+ authscore=0 authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2612040000 definitions=main-2612250019
 
-Hi Iker,
+Add a driver and Device Tree binding for the Synopsys DesignWare SSI Gen2
+(DWC_ssi v2.02a) controller.
 
-On Fri, Dec 18, 2026 at 10:03:03AM +0100, Iker Pedrosa wrote:
-> Hi Jiayu,
-> 
-> On 16/12/26 17:59, Jiayu Du wrote:
-> > SpacemiT confirmed that setting CFG bit 25 enables auto-zero
-> > calibration. With bit 26 clear, TSEN reports temperature. Setting
-> > bit 26 selects an internal voltage for debugging.
-> > 
-> > On my COM260, bit 25 was already set and bit 26 was clear at probe.
-> > For v1, I've set bit 25 and cleared bit 26 explicitly before enabling
-> > TSEN. There's no need to toggle them afterwards.
-> > 
-> > Would you mind repeating the load test when I post v1?
-> 
-> Happy to repeat the load test on the Pico-ITX once v1 is posted.
-> 
-> One question for v1 or for the SpacemiT thread: does auto-zero need a
-> settling time after being enabled before the first DATA read is valid?
-> Is the 1-2 ms channel-settle window enough to cover a full
-> calibration cycle?
+The controller uses a per-chip-select register map. This posting covers the
+MMIO glue, IRQ-driven transfer_one() for regular SPI (spi-mem stays polled),
+spi-mem command-only and short register ops, FIFO indirect reads/writes,
+SPI-NAND operation checks, and memory-mapped XIP reads through spi-mem
+direct mapping.
 
-I heard back from SpacemiT. The temperature reading is updated
-approximately every 100 us in the worst case. After switching
-channels, a delay of at least 100 us is required, regardless of
-whether auto-zero is enabled. They recommend keeping the 1 ms delay
-to account for parasitic effects on the chip.
+The series was exercised with SPI-NOR and Winbond W25N01JW SPI-NAND.
 
-They also confirmed that disabling auto-zero can introduce a
-temperature error of 3-5 degrees Celsius.
+Changes in v5:
 
-I'll keep auto-zero enabled and retain the existing 1-2 ms delay
-in get_temp() for v1.
+Binding:
+- Put the author's Signed-off-by first and add Conor's Acked-by.
 
-Best regards,
-Jiayu Du
+Driver:
+- Drop <linux/mod_devicetable.h>; <linux/platform_device.h> already
+  provides of_device_id (Uwe).
+- GPIO chip select: program CPOL/CPHA and enable the controller in
+  prepare_message(), before the SPI core asserts the GPIO, so SCLK
+  idles at the right level. spi-mem ops on a GPIO chip select are no
+  longer clamped to one FIFO fill, as they go through transfer_one().
+- transfer_one(): wait for the shifter to go idle before disabling the
+  controller at the end of a transfer.
+- Idle wait: spin for up to 20 us, then poll every 20 us, instead of a
+  1 us sleeping poll.
+- FIFO loop: always cpu_relax(); the deadline also covers the bytes
+  queued before chip select is asserted (command, address, dummy).
+- DTR reads: require a single-byte, single-line SDR instruction.
+- XIP: drop the dummy-to-address folding on the
+  FIFO read path, so it matches exec_op(). A read crossing the end of
+  the XIP window now uses XIP up to the end of the window. Read back
+  the enable before the first XIP access and complete the XIP loads
+  before touching the registers again. Drop the unused xip_phys.
+- Document that the XIP continuous and prefetch settings apply to every
+  chip select.
 
+Sashiko points not changed:
+- Binding compatible, interrupt items and example: kept as acked. The
+  fpga compatible names the FPGA-based platform, with the IP compatible
+  as fallback; the combined and per-source interrupt layouts are
+  described through interrupt-names and the allOf branches.
+- SPI-NAND chip select high time: the extra time is only needed before
+  register ops on W25N01JW, so it stays there and keyed on the cached
+  spi-nand compatible. 10-20 us is the usleep_range() range and only
+  SPI-NAND register ops pay it.
+- XIP sysfs stays per controller: there is one XIP window and engine
+  setup shared by all chip selects; the ABI now says so.
+- XIP write engine kept for SPI-NAND program-load: it moves a whole
+  page in one transaction, while the FIFO path is limited to one FIFO
+  fill per transaction. NOR page programs already use the FIFO path,
+  as the XIP write engine cannot issue Write Enable.
+
+v4: https://lore.kernel.org/all/20261218071053.127477-1-prakriti@synopsys.com/
+v3: https://lore.kernel.org/all/20261207085728.190151-1-prakriti@synopsys.com/
+v2: https://lore.kernel.org/all/cover.1795683279.git.prakriti@synopsys.com/
+v1: https://lore.kernel.org/linux-spi/20261119100513.433044-1-prakriti@synopsys.com/
+
+
+Prakriti Sharma (4):
+  spi: dw-g2: Add support for Synopsys DWC SSI v2.02a controller
+  spi: dw-g2: Add support for indirect read and write for spi-mem
+    transfers
+  spi: dw-g2: Add support for SPI-NAND devices
+  spi: dw-g2: Add support for memory-mapped XIP
+
+Siddhant Kumar (1):
+  spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC SSI v2.02a controller
+
+ .../ABI/testing/sysfs-driver-spi-dw-g2        |   34 +
+ .../bindings/spi/snps,dwc-ssi-2.02a.yaml      |  134 +
+ MAINTAINERS                                   |    8 +
+ drivers/spi/Kconfig                           |   22 +
+ drivers/spi/Makefile                          |    3 +
+ drivers/spi/spi-dw-g2-core.c                  | 2257 +++++++++++++++++
+ drivers/spi/spi-dw-g2-mmio.c                  |  358 +++
+ drivers/spi/spi-dw-g2.h                       |  458 ++++
+ 8 files changed, 3274 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-driver-spi-dw-g2
+ create mode 100644 Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
+ create mode 100644 drivers/spi/spi-dw-g2-core.c
+ create mode 100644 drivers/spi/spi-dw-g2-mmio.c
+ create mode 100644 drivers/spi/spi-dw-g2.h
+
+
+base-commit: 6ac2371c7e3134613584b34e439fd3e8f6185a6f
