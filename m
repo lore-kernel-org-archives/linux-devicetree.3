@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798201021;
-	b=3uVI5YVAqBua1gjVonlgpPAf/VI4+5Q2LHNrSAD5wr46+oE7arvajMv6jm3O4MbuW0bB
-	 A9rjrlP6lQjlrpUoK70tfmnzdHBJYjXmF5srjq5va7NEej+VxZUGziMQqLQPzlttbEZ0K
-	 0dHy5Lp3IkGrs0nOZi64qGiv2zK8HYiFh95Kl3VBEhMXxUCzRtbcVlXfPupt4XLwoNZ7f
-	 9tra199R0OPVzI8zOJQqOqd+RfTBnxzu12sjs8P5mAKJtQ/+i/ZXdbrcBSEOX+OQ4fLW5
-	 LnVgg3ZaruIc76cOOd/o1wXgBDv40bTqt0ehZ5qWb35tH4Z+2bA9pCPX6NQClFn3RyA==
+	t=1798201034;
+	b=pYev5CDAWNHpwAwZuluunXyKIFnEcb+Ed9ZE/Sb0NT6lFBuSxDOPbUPkySb+0IhRFdOv
+	 oSKitXs2fJ+JCdYlg4NFmtCyLfPyP+2HWhpZXa0xvTjxh6ZDde95rNDR2KSCxDEZuJZy9
+	 +sMNt5XEsxu7Uau6AYt0d7wZ2ecPqsyzKn1yr8l2nuG+2aA+WfY7R5kSqT8D7vrBYt3hS
+	 D/t67BFCqmeyH1dyJmjbwLtas0/vYjZhltZX7m9+6oSqPUm088mdZTDlbsQEEzjtJzsVz
+	 FQ6fBFiglrPZXXE2l8ECtUzb9at2oe1SYC8t8ur7UVJXtQ14Te6L+RMGnJiWtvOaQqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798201021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798201034;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2UIdewZjRr87X556YRh3F/lV+XeQXGw6zTwy2ABKRcg=;
-	b=dZr7GwD1+wTNKcpQaGOI3GqbA//6hJvWgkhHHVQENKBTnlA5vI91BZxF78w9GUrhS9p8
-	 PBawSDHryYKq6XnOFVU5yIVQzRHHVht7JFy3GOkoy9y7OxsiEyqWvr23aVxeqD9ktPzTX
-	 l+b4M0AoaZldSdl27PaIaQdu5hzkKUubF4YvTwl8hGfBrovi0rNel/MGko5Pxqi0+7ITE
-	 0HplhZtpiEBn83hMoPuIXyWP5Ic8e4pqiS4lVjSK7AMtH3ncU2PQRN801HH0Ji0ASmacf
-	 xUl+Fpm+rDo9yHziD50bP2bxXv/rulYhtk4Kd0Tdyy157jsNMKzB9hSi0aAIpC4N3zQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=cWeOhS0EZbe5AxUBRLFAncQ4Ks7zInuO6YpNymsmkBk=;
+	b=SNQ+3TDpuJAaoeCvS5oRIsbgGY+PzTB4koLFooNDacOol275Z3DikRD8aTKzP8nv2FAZ
+	 nLqN438Qs37SjQiedUyUvJ6Ou1NgNfp+DviISvGPgX+dfByUXVGPdY6NIhRRPKcHE8T4I
+	 X069TJnL8wIhBSy30rSayZqsULV33+EHnXTOIoyFZRfFmJ10U61vEBYrogS0wPJOUZu/5
+	 AahdW6bU3DMPKybtlEhr69UZRWLxcTueMG0vuOALdjSxHQGCiO8BZhKaJ30l0fqB7h0Pj
+	 xBOYwoTtWXbtE2p4qvfYoXIeFgxBFEA258+o72CA8ISHwkuhM2U0m/xFucVGKbGy00w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D2QynW2q;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PoxOEqQI;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4CD6606A31A
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 12:17:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4CD6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD63606A31A
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 12:17:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DD63606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D2QynW2q
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f7c08fa3bdso4785155ad.0
-        for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 04:17:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PoxOEqQI
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso2033958b3a.1
+        for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 04:17:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798201020; x=1798805820; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2UIdewZjRr87X556YRh3F/lV+XeQXGw6zTwy2ABKRcg=;
-        b=D2QynW2q3lR6aGT5emG3tO4YYO3p1+Vd96uN0391ky/kp54sWg/Nc8gZ577hr/VrPF
-         K3IJODcxGBhIg6gTE/QVqQhtqaUInnBogQB8tPLm8+2l1Qhyw8JuJPCu26TcswPTk43f
-         JpN+XgTvKA+1h52CxlhvXGmz0zSEffUW/EoLHVi/pKGiQa2R2RhJY6nE7Gje2HzvWmEf
-         amcToB5TDZlcIzA4OffRKESwF9uS7TqfR2aucCXYdSx9ojviAb2Wfb9eCbO/jnJ9Vquj
-         s7Fcn0p0/ftat2+7DPSniMq9p3W+LJeJOXw1Gge7nDx76srl5RROGj5qHrVBBB73uvrd
-         b8fg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798201020; x=1798805820;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798201033; x=1798805833; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2UIdewZjRr87X556YRh3F/lV+XeQXGw6zTwy2ABKRcg=;
-        b=dL/HXFDhjrs+IFmnqISNP9tQuPsSxpxcKzukRpKdCw93FnYLsOBE42OEiUmPYIZo5U
-         HzXNJt0ljEki7jsu9ZoO45AOUso9W6J+YU/IPT6U1AOMCsX6shESjR9/ZZLKd1QpdvTG
-         4mrkolFouKS4wC82Y6AHLdrpKNoN9HVHXyr/DG7CzY7ao5b9B02tBW+F7m8ycc4O8Zzx
-         Ia/76mocKEJUlC+Evkig1MV4CpDnJNQo/VRC3eK5jmVZMuzJAlm3V3oOQVkeKMxP+T4r
-         +VkQTerTBTs3ZsFd6+M4OjhgcXfTer2HhFbKCmPdmyeUEhyzfF51JYYYFM5peNJ2m+GB
-         06PQ==
-X-Forwarded-Encrypted: i=1; AL+hErHOXR8Qpjy42WhIevOT4ajfqk68yW1TTB0txeax7/XfqZaMzOp9BTBRT4nxgu9XNTR2a5ZmrBc8Rfhf@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHUydE4WvccDaAfjLS2viYmiTgPYWxptdXYRVQhwzYFV1ysKZ4
-	NgQHdwMxieMsreqv1JOUeXBO+iBYY5Wzdoab39k7lnx00SjW0Nshc9Pb
-X-Gm-Gg: AZFdTZdFgTmuxvjafjuHSRkvE4U+1o/PgCOgiz6cz9PgwIXy7srNSBTP25ULmnNihwZ
-	9em+yXmRU5B/LGu/sqPvj4h1lHQLgx1g/tXUN5HbZ28isFOZUtHJ3at3Xvovr2HfEFmUl4opxZv
-	fd+v+8ErEULkoy0HxuQqGPR2/yqDolIQKImKZSUqhm6llRWFWIyuaSuB/Bf8SOC4FDt7PuO6oTp
-	OgsXqTsWmd2tyEu9vDEDEeK7cIHDJ+TSW/e4CH1TDbye6ax5O3BsdL3nfV2T0Ku78QgpAs3C9kB
-	tpD9cDFUmGXlPug5BrkGMWC1m6W6dl/F5b36xzRDm3Uaq/I4IK5aX86ZWn0pTiHi+ubdoA3Iuao
-	qbHAROnA/3O8438LrKr3zFUAnueVI0e9MuvrFOP5stl6ZZmgeiFymC3hhnjWeVyC43I6nL6+gxN
-	PyH/RQTO8Hc0TydOx578pOZYQ1+IX/MrTIVJFrxHxr955V6ayTb750iSdVp3MyaQedSVnC3Tedv
-	omWgnoGOwNGyi32DLrMEBZ+PAlHUncf29+cHFFvm3aZbPBwByWwquVURdhqhN4JgipcroSQawqM
-	1XLPBD6xR3Ce0lusclw4hKurXzsVSNitZMbuIo/NSjJONRS4bY/POQfWN9uzCLXD8ylrkg9q4SQ
-	ydGbzw9FnNe7rlB6VkXxVDZsKC04bxdJWd4bPe3BEPQ==
-X-Received: by 2002:a17:90b:5606:b0:3bc:1581:1bb5 with SMTP id 98e67ed59e1d1-3bc15811df6mr3955427a91.65.1798201020268;
-        Fri, 25 Dec 2026 04:17:00 -0800 (PST)
+        bh=cWeOhS0EZbe5AxUBRLFAncQ4Ks7zInuO6YpNymsmkBk=;
+        b=PoxOEqQIjNAKMLONCHm9i9MgoeRIf//X7BoM+WYGdJ7un56LmDGT1L0bqJgbKHl3VA
+         XWBKWpd+jhd4uUAYBTCw9QHw7KqGiDPjbPue5VX+/7Wab5Z7ToQC8xF3/lQwe/l6y3Xs
+         y5OH+1mjI2L1tlXjqHyQV1bvqEdm3Jy1ToqOzxVukZBUCNNVIuArhGcIkzMftrF11qm/
+         1JcnBokcMCxtYjLOq+Nva9F0m2xhYKGVTG9Kb9DT4EFFxnu05r3DvroDROl+zPEHnBTM
+         iHyHXCfsstQgShBNTvtwy1Pj33gbm9S9RJwPfI+E7nkFb5Y/IgWyqZtU5I4Uq2hCYvvS
+         f1ow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798201033; x=1798805833;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cWeOhS0EZbe5AxUBRLFAncQ4Ks7zInuO6YpNymsmkBk=;
+        b=HkpKq8Ud2VMfFbamSUYjsXJadc3lIHt3bY2cjogdwKrBBCitmc1kvgLTTFZXEWSwx2
+         UuKy5hjoVxkr49eGdMlZtNGRfSUSBG3kdLX7fk6J5hZSqo0nrg6eZ0JGwVgoLoW6KuYC
+         37ktBfFgBWk/FrlMxKyI6TFibPLnhRs73eL+Z/dVrnUE9kQ+JVqiqdiTzddzz45zBn6A
+         YbtBIlXiNFuRsZcXlLVNyGJoa1iPIedyblAya7309XExvkpXIEpjPMHILhFbglfJbJ1h
+         CNfxiZwIKICZG4ru2Hy91yxcQZm33W1UDSePB1cbxmsTHSoSD/EOtfFXNMpE4GJ7Q2+j
+         TZhw==
+X-Forwarded-Encrypted: i=1; AL+hErEp9ZbV76oWzpVNyEP17uRwY1Jcqs5FjfdJrmR/IeBSD7KkJjjwqNoYZfkG32OZCtTViQQZYW9Q/J+X@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJ94MIA3oX9OUyuf2U8uYAObsqx8qSGAZ3gVs0LcZhJRdewwUg
+	K0ohau6tt4fhbK0izpuu+RiiOO1JMG8JGBOsVfgqu6tS5dVAXPOfzeYxue1OH1GKVjU=
+X-Gm-Gg: AZFdTZfX9nzzryLCHwZoxHyU9caAaB16OJ1DUWlrqun87PtPAu40IGGKIV9sb6Wors7
+	3H10DOIrSSlQhsLl4f2hfVLqLZ0EWCNnwb0i143krN93hlib3tfy47ojy10hwu/TVk01/4SG16U
+	ZVrJSHlyhNRz+CfNOOlVPXfI9akpAC7/9x4uiY1dKOblKRD9KXwZK1XTubMW+NmJ6jgu95IhpeC
+	tPLg+/bJDzyzYgFgMxMC0+AlEkzPJ0XfdkkjrQYxGlaml/OaF25YtwIjtv5r1KkhuD2P9ebEsOg
+	+Je4dRVwdosQ1g8e0Aqb/YImsIdKXn8TGS4y2wW7uwp3wRyuESAqK+6SQ1T+7AoCfH5mIt8FfFM
+	Wy49CY1XxMyjmqIAMor2NgWWUDCsNutMhFKHxMuK8YhzZQqJwkBnDeI9z2z4czk1QsdPnITzct6
+	3i/+6CHWs/VqHtx6B/gj1HYiFPYIc5RzHxHPAjWe8XY4mSXIPmSO4d9KbAV4AoVIO6HqX1ePglm
+	wNvVY/nu974MCB+JP8GU/wdmvDyVPDX3sxokug+fkwmKDPJKBveHC8I7B+nAX3+DSnN/6vsIKRH
+	L1Heb8sYT5Jk2D+AZVB0aOrKl5oE/NiGe160olyAWFDTWxFdgcqMQCq8gVz8+rWql3EJIJa2r/0
+	WZH00zN8J91Hidgj2WmWphWRWXJU8QYzXe/sfMuRA6A==
+X-Received: by 2002:a17:90b:3ecd:b0:3bb:6c5f:bf7c with SMTP id 98e67ed59e1d1-3bbbb443927mr6422781a91.13.1798201032921;
+        Fri, 25 Dec 2026 04:17:12 -0800 (PST)
 Received: from zhang-vmware.localdomain ([171.83.83.139])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b060bc78sm32687020a91.6.2026.12.25.04.16.56
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b060bc78sm32687020a91.6.2026.12.25.04.17.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 04:16:59 -0800 (PST)
+        Fri, 25 Dec 2026 04:17:12 -0800 (PST)
 From: Zhang Zichun <zichun.zhang.dev@gmail.com>
 To: jic23@kernel.org,
 	jagathjog1996@gmail.com
@@ -89,10 +90,12 @@ Cc: dlechner@baylibre.com,
 	conor+dt@kernel.org,
 	linux-iio@vger.kernel.org,
 	devicetree@vger.kernel.org
-Subject: [PATCH 0/2] iio: imu: Add support for Bosch BMI423
-Date: Fri, 25 Dec 2026 20:16:39 +0800
-Message-Id: <20261225121641.64137-1-zichun.zhang.dev@gmail.com>
+Subject: [PATCH 1/2] dt-bindings: iio: imu: bmi323: Add Bosch BMI423
+Date: Fri, 25 Dec 2026 20:16:40 +0800
+Message-Id: <20261225121641.64137-2-zichun.zhang.dev@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261225121641.64137-1-zichun.zhang.dev@gmail.com>
+References: <20261225121641.64137-1-zichun.zhang.dev@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,45 +107,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi all,
+The BMI423 shares the same power supplies and interrupt pin
+configuration as the BMI323. However, the two devices have
+different register layouts and are not register-compatible.
 
-This series adds the Devicetree binding and initial I2C support
-for the Bosch BMI423 6-axis IMU.
+Add a separate compatible string for the BMI423.
 
-Tested on a Raspberry Pi 4B over I2C.
+Signed-off-by: Zhang Zichun <zichun.zhang.dev@gmail.com>
+---
+ Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-I wrote most of the driver code myself and used OpenAI Codex and
-Google Antigravity for coding suggestions, code review, testing
-assistance and help with the patch descriptions.
-
-References:
-https://www.bosch-sensortec.com/products/motion-sensors/imus/bmi423/
-
-Thanks,
-Zhang Zichun
-
-Zhang Zichun (2):
-  dt-bindings: iio: imu: bmi323: Add Bosch BMI423
-  iio: imu: Add initial support for Bosch BMI423
-
- .../bindings/iio/imu/bosch,bmi323.yaml        |   4 +-
- MAINTAINERS                                   |   5 +
- drivers/iio/imu/Kconfig                       |   1 +
- drivers/iio/imu/Makefile                      |   1 +
- drivers/iio/imu/bmi423/Kconfig                |  19 ++
- drivers/iio/imu/bmi423/Makefile               |   6 +
- drivers/iio/imu/bmi423/bmi423.h               |  14 +
- drivers/iio/imu/bmi423/bmi423_core.c          | 276 ++++++++++++++++++
- drivers/iio/imu/bmi423/bmi423_i2c.c           | 117 ++++++++
- 9 files changed, 442 insertions(+), 1 deletion(-)
- create mode 100644 drivers/iio/imu/bmi423/Kconfig
- create mode 100644 drivers/iio/imu/bmi423/Makefile
- create mode 100644 drivers/iio/imu/bmi423/bmi423.h
- create mode 100644 drivers/iio/imu/bmi423/bmi423_core.c
- create mode 100644 drivers/iio/imu/bmi423/bmi423_i2c.c
-
-
-base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
+diff --git a/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml b/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
+index 7bf8294a8f2e..468c4880313d 100644
+--- a/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
++++ b/Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml
+@@ -17,7 +17,9 @@ description:
+ 
+ properties:
+   compatible:
+-    const: bosch,bmi323
++    enum:
++      - bosch,bmi323
++      - bosch,bmi423
+ 
+   reg:
+     maxItems: 1
 -- 
 2.34.1
 
