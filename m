@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798183817;
-	b=KTl+sM9NYyjdWI9sIKJN6L94rgpcglSk6Dvaej9oxlJSugAWwzXH76jJI7+od1XYS1iC
-	 OT83CwfErLc51VXQa7akt+jazElOZdiOjNxmBmyNjBcuZUnF/4qn/FCWcgN+mI74G4EP+
-	 S0XiPWRtIsNlR0s5LRckjMcU0h7UETJHuSPd9NcytRIVPOlyn5uqt3zytz1YNbkyLm0yb
-	 gVw3ezxYL+yHpU9ccSs1VvT4Y6BcsYIXbBDArtEbZFDRGz9LlbUZ88FAYOXqSO40inuIb
-	 GKGPaI/zIOce7R/lrQAOe6wNuVpHG1bSHDLxdRr4QPQhTqUhUF/AHSyvdkShjbjKy3w==
+	t=1798184049;
+	b=3u8sXzY4EsPmH47bnG65a0oFnUGujVXtKZNxAjPOD3ImL3JH6USH3/oHadLoFZkfvEgI
+	 atTgjhY30A+6mQouYlgvNPoav3wgPc18X0MO2GqsdY4kbck1PzR6pr1fSrctinmwRbJB5
+	 DSk82G6CH8GXULYupfzC6mHBy3lvwB2pMnD11QDJ73qCGDNBV9J/dOCIG64CkNOuo+sSB
+	 qt8Ldte7DWYmjes3zmbKL96aJcqYdPdmDB8Hs6kKRezrwpeybJOO7F6JpW2/C3sdaqUuL
+	 0ojGGZffqjkUdyNnwUE2XfBtvzVhUBuLa2Sb1TZ0y1PozpVK4soSZeRm3LI9jOVSwNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798184049;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EUhIxUGGGZ1zt+yghiMmfTXj5nKkOOlF9MXJVhxqZRs=;
-	b=GkwVqkqIGTj9ToqCduSFUF/vYSNxovOFZec8fweJ/MF4JTTZH69V2+tp00UywbWQ+8h4
-	 uawbmWd7yQD305hyRm+dZl412XdA/ubqcWB3GdgKFBzKaks7MQNkNChopwfXFfN1xMY2r
-	 4KTARbQRjCKtY86PNAP+17uDLB0UdQlT4hJXjAyIXg/9+/KvsbnRXl4iGBwW7WrhsxpFL
-	 Z08VRKinl4IMQjQilViLMwhddycIXmKITxjJXkYD354g96Od9mMLsvxP3teOQICpCwyfH
-	 3StjoETE4q1u+1Yljy6zgiDZWpp2xXsa1rqd014P2vZbA2oU6ffit6OZCNqs6U5FOBw==
+	bh=CVfSs1WFQNJfnEDOg3gkyRG6wwtaAqG7AIAtl9HdwLc=;
+	b=0CAu/tsorSLtaGl29gUsJ8pwlL+LFd7KXKh+viq0+iTL4WhOZBrGU9gk2vIxdMCm0y2d
+	 SduyGAATzd5hpAKbGgmrx5GgeCkm1yfle9mgYHf7c6VHUppKHixhVqSoY2011bPhTpyqD
+	 u9cGbaLg9Kjw7hx7wpp5pya3zgNkm2eZgOS5bzAbDX+jdxG2J9oUxB5vEgIoYUIL0yLwx
+	 7XFInXLp7/KAU9eAUmhmK9uka8gfmBl4qmLvfOlpTDju2oSo2pQJM47emtwXekf54AoEf
+	 4a1+7v2h0kw8u642mZcYEMNMwhGXpIJnkynPJB8uu+5I04SzCdhPXr5g+6YoJdGjMqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIinWZ4G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jxv/A1OH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1916E606A31A;
-	Fri, 25 Dec 2026 07:30:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71104606A31A;
+	Fri, 25 Dec 2026 07:34:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIinWZ4G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B32231F000D9;
-	Fri, 25 Dec 2026 07:30:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jxv/A1OH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBE9B1F000D9;
+	Fri, 25 Dec 2026 07:34:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798183817;
-	bh=EUhIxUGGGZ1zt+yghiMmfTXj5nKkOOlF9MXJVhxqZRs=;
+	s=k20260515; t=1798184049;
+	bh=CVfSs1WFQNJfnEDOg3gkyRG6wwtaAqG7AIAtl9HdwLc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gIinWZ4GgG/5F8ZkDSJ5fWw264dn/UFJl0oOeOXE7OGdb4v8JxNIBxUw0hSi0RRma
-	 wRAnodWp+VFVfq6DSd2R8M1mV1N19YGiM44Jt8wiFtLvfID9SFHbDmlZ9Fm/LAnbkL
-	 egmqC/eV+obpvuOlji4vmw9bVcfmOIPM/jNSxhy3tDljvoFCZ1+sB5jHXtmS8KYocL
-	 6Dga+F999JzI7fXR3zWEYs7urMIuQa53vYyiiGlriseKIWLftfw+9lt5qDOjVOE8dj
-	 vXa8Vm4RomOwNnQXRpSzhtFpHErO5TI+14GGCrctZtqm9sqvIRIYPLjGrRzGDWKWXR
-	 6JUjH98j0TR4w==
-Message-ID: <sashiko-outbox-287983@kernel.org>
+	b=Jxv/A1OHML59EQO4AQLLwdLKLd3r36IaGxBsMdQAMBNegAIs+9eqfBnIvO9wjp+Vb
+	 2GV6TT+pAt3cZqkis8x70r3x8DPvZHyYN3RG0cnSTYMtmEipfPx7vA1hIGRfd1X3Fk
+	 xvqv2977ELHOYLO4c/vOhJ34JBvUzVC+iHuD1xk56ZhwWrckT34Q687dYFSKYGDYNx
+	 S2PnlN4/JDKbm5CGDfuiT2mUe7dp34n56XkvEvMcaenj95aXy4e8cTdUMeTNo9dSZR
+	 80Yl7H5/OsCPv63H9ZCrKpzVRXtwZWFyMDyQqbWoXgowYnhCQJs+a0E3eVwvt7W+/V
+	 bO8QIzk/iE7EQ==
+Message-ID: <sashiko-outbox-287997@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v4 1/3] arm64: dts: qcom: nord: Add display
- subsystem nodes
+Subject: Re: [PATCH v3 4/4] ARM: tegra: roth: Add simple-framebuffer node
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225070901.1302584-2-shengchao.guo@oss.qualcomm.com>
-References: <20261225070901.1302584-1-shengchao.guo@oss.qualcomm.com>
- <20261225070901.1302584-2-shengchao.guo@oss.qualcomm.com>
+To: "Alexandre Hamamdjian" <azkali.limited@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261225-lg-lh500wx1-panel-v3-4-bba2e4f7432e@gmail.com>
+References: <20261225-lg-lh500wx1-panel-v3-0-bba2e4f7432e@gmail.com>
+ <20261225-lg-lh500wx1-panel-v3-4-bba2e4f7432e@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,171 +60,101 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 07:30:16 +0000
+Date: Fri, 25 Dec 2026 07:34:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] arm64: dts: qcom: nord: invalid sa8775p-dp fallback breaks
-  mdss1 DP probe
-- [Medium] arm64: dts: qcom: nord: mdss0/1_dp1 omit pixel2/3 clock
-  parent assignments
-- [Medium] arm64: dts: qcom: nord: display compatibles lack DT bindings
-  and fail schema
-- [Medium] arm64: dts: qcom: nord: mdss0/1_dp1_phy have mismatched
-  truncated reg sizes
-- [Low] arm64: dts: qcom: nord: standalone DP PHYs placed under mdss
-  instead of soc
+- [High] clk: tegra114: init_table reparents DISP1 to PLL_P before
+  simpledrm probes
+- [Medium] ARM: tegra: roth: chosen/framebuffer pd_core blocks
+  tegra_pmc_sync_state()
+- [Medium] ARM: tegra: roth: backlight shut off during simpledrm early
+  boot
 --
 
-commit b9a28e0f5d379e55f9771ba73ebd15f9bb016237
-Author: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
+commit 4ac35ef161611539b5a442e5a4b7971fe059b03e
+Author: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-arm64: dts: qcom: nord: Add display subsystem nodes
+ARM: tegra: roth: Add simple-framebuffer node
 
-This commit adds the MDSS, DPU, DP controller, and eDP PHY devicetree
-nodes for the Qualcomm Nord SoC, wires the DP PHY outputs into dispcc0
-and dispcc1, and adds the eDP0-3 hot-plug-detect pinctrl states.
+This commit adds a simple-framebuffer node under /chosen and a matching
+no-map reserved-memory region for the bootloader-initialized 720x1280
+display on NVIDIA SHIELD (tegra114-roth).
 
-> diff --git a/arch/arm64/boot/dts/qcom/nord-embedded.dtsi b/arch/arm64/boo=
-t/dts/qcom/nord-embedded.dtsi
-> index bedbdac1dbde6..4e96c9a8a0614 100644
-> --- a/arch/arm64/boot/dts/qcom/nord-embedded.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/nord-embedded.dtsi
-> @@ -380,6 +380,373 @@ &config_noc SLAVE_QUP_2 QCOM_ICC_TAG_ALWAYS>,
->  	pinctrl-names =3D "default";
->  };
-> =20
-> +&mdss0 {
-> +	power-domains =3D <&dispcc0 MDSS_DISP_CC_MDSS_CORE_GDSC>;
-
-[ ... ]
-
-> +	mdss0_dp0_phy: phy@fc3a00 {
-> +		compatible =3D "qcom,nord-dp-phy";
-> +		reg =3D <0x0 0x0fc3a00 0x0 0x1d0>,
-> +		      <0x0 0x0fc3200 0x0 0x128>,
-> +		      <0x0 0x0fc3600 0x0 0x128>,
-> +		      <0x0 0x0fc3000 0x0 0x200>;
-
-[Severity: Low]
-Should these DP PHYs live directly under soc instead of inside mdss0 and
-mdss1?
-
-The four PHYs sit at 0x00fc3a00 through 0x00fcca00 in peripheral space
-outside MDSS0 (0x0ae00000) and MDSS1 (0x08c00000), and are powered by
-RPMHPD_MX.  Because mdss_probe() calls of_platform_populate(), nesting
-them under mdss0 and mdss1 misrepresents the address-space topology and
-couples PHY device creation, teardown, and parent hierarchy to MDSS,
-unlike standalone PHYs on sibling SoCs such as glymur.dtsi.
-
-[ ... ]
-
-> +	mdss0_dp1_phy: phy@fc6a00 {
-> +		compatible =3D "qcom,nord-dp-phy";
-> +		reg =3D <0x0 0x0fc6a00 0x0 0x200>,
-> +		      <0x0 0x0fc6200 0x0 0xd0>,
-> +		      <0x0 0x0fc6600 0x0 0xd0>,
-> +		      <0x0 0x0fc6000 0x0 0x1c8>;
-
-[Severity: Medium]
-Are the register window sizes on mdss0_dp1_phy and mdss1_dp1_phy
-truncated?
-
-Both nodes share compatible =3D "qcom,nord-dp-phy" with mdss0_dp0_phy and
-mdss1_dp0_phy, which use 0x1d0, 0x128, 0x128, and 0x200, whereas dp1_phy
-uses 0x200, 0xd0, 0xd0, and 0x1c8.  qcom_edp_phy_probe() maps each entry
-via devm_platform_ioremap_resource(), so QSERDES v6 PLL status registers
-(QSERDES_V6_COM_CMN_STATUS at 0x1d0 and QSERDES_V6_COM_C_READY_STATUS at
-0x1f8) and TX registers past 0xd0 fall outside the declared resource
-bounds.
-
-[ ... ]
-
-> +&mdss0_dp1 {
-> +	clocks =3D <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
-> +		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_AUX_CLK>,
-> +		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_LINK_CLK>,
-> +		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_LINK_INTF_CLK>,
-> +		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL0_CLK>,
-> +		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL1_CLK>,
-> +		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL2_CLK>,
-> +		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL3_CLK>;
-> +	clock-names =3D "core_iface",
-> +		      "core_aux",
-> +		      "ctrl_link",
-> +		      "ctrl_link_iface",
-> +		      "stream_pixel",
-> +		      "stream_1_pixel",
-> +		      "stream_2_pixel",
-> +		      "stream_3_pixel";
+> diff --git a/arch/arm/boot/dts/nvidia/tegra114-roth.dts b/arch/arm/boot/d=
+ts/nvidia/tegra114-roth.dts
+> index dcae5bc66911c..e936a2782dfa6 100644
+> --- a/arch/arm/boot/dts/nvidia/tegra114-roth.dts
+> +++ b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
+> @@ -14,6 +14,23 @@ chosen {
+>  		/* SHIELD's bootloader will place initrd at this address */
+>  		linux,initrd-start =3D <0x82000000>;
+>  		linux,initrd-end =3D <0x82800000>;
 > +
-> +	assigned-clocks =3D <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_LINK_CLK_SRC>,
-> +			  <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL0_CLK_SRC>,
-> +			  <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL1_CLK_SRC>;
-> +	assigned-clock-parents =3D <&mdss0_dp1_phy 0>,
-> +				 <&mdss0_dp1_phy 1>,
-> +				 <&mdss0_dp1_phy 1>;
-
-[Severity: Medium]
-Should mdss0_dp1 and mdss1_dp1 also assign parents for PIXEL2_CLK_SRC and
-PIXEL3_CLK_SRC?
-
-Both nodes declare stream_2_pixel and stream_3_pixel, so
-msm_dp_ctrl_clk_init() sets num_pixel_clks to 4 and enables MST streams 2
-and 3.  Because clk_rcg2_dp_set_rate_and_parent() preserves the existing
-hardware parent and the DP driver never calls clk_set_parent(), the two
-omitted RCGs stay on BI_TCXO instead of the DP1 PHY VCO_DIV clock.
-Either add PIXEL2_CLK_SRC and PIXEL3_CLK_SRC to assigned-clocks and
-assigned-clock-parents, or drop PIXEL2_CLK and PIXEL3_CLK if DP1 only
-supports two MST streams.
-
-[ ... ]
-
-> diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qco=
-m/nord.dtsi
-> index ed6ef7bdc4961..ee42492d6488b 100644
-> --- a/arch/arm64/boot/dts/qcom/nord.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-> @@ -2379,6 +2379,136 @@ q6prmcc: clock-controller {
->  			};
->  		};
-> =20
-> +		mdss1: display-subsystem@8c00000 {
-> +			compatible =3D "qcom,nord-mdss";
-
-[Severity: Medium]
-As reported by Bjorn Andersson on RFC v3 [1], do the four new compatible
-strings (qcom,nord-mdss, qcom,nord-dpu, qcom,nord-dp, and
-qcom,nord-dp-phy) have devicetree bindings in-tree yet?
-
-None of them appear under Documentation/devicetree/bindings/, and
-dp-controller.yaml rejects the qcom,nord-dp / qcom,sa8775p-dp pair, so
-dtbs_check fails on all Nord DTBs.
-
-[ ... ]
-
-> +			mdss1_dp0: displayport-controller@8d54000 {
-> +				compatible =3D "qcom,nord-dp",
-> +					     "qcom,sa8775p-dp";
-> +				reg =3D <0x0 0x08d54000 0x0 0x200>,
+> +		framebuffer {
+> +			compatible =3D "simple-framebuffer";
+> +			memory-region =3D <&framebuffer_reserved>;
+> +			width =3D <720>;
+> +			height =3D <1280>;
+> +			stride =3D <(720 * 4)>;
+> +			format =3D "a8r8g8b8";
+> +			clocks =3D <&tegra_car TEGRA114_CLK_DISP1>,
+> +				 <&tegra_car TEGRA114_CLK_DSIA>,
+> +				 <&tegra_car TEGRA114_CLK_DSIALP>,
+> +				 <&tegra_car TEGRA114_CLK_PLL_D_OUT0>;
 
 [Severity: High]
-Does the qcom,sa8775p-dp fallback break probe for mdss1_dp0 and
-mdss1_dp1?
+Does clk-tegra114.c reparent TEGRA114_CLK_DISP1 away from PLL_D_OUT0 before
+simpledrm even probes?
 
-msm_dp_dt_match in drivers/gpu/drm/msm/dp/dp_display.c has no entry for
-qcom,nord-dp, so both controllers bind as qcom,sa8775p-dp and look up
-their base addresses in msm_dp_desc_sa8775p.  That table only lists
-0x0af54000, 0x0af5c000, 0x22154000, and 0x2215c000, so
-msm_dp_display_get_desc() returns NULL for 0x08d54000 and 0x08d5c000 and
-msm_dp_display_probe() fails with -EINVAL, breaking eDP2 and eDP3 output.
+drivers/clk/tegra/clk-tegra114.c still lists TEGRA114_CLK_DISP1 (reparented
+to TEGRA114_CLK_PLL_P) and TEGRA114_CLK_DSIALP in init_table:
 
-SA8775P DP1 also only supports two MST streams whereas Nord DP1 declares
-four pixel clocks, so Nord needs its own standalone qcom,nord-dp
-compatible and descriptor table.
+drivers/clk/tegra/clk-tegra114.c:init_table {
+	{ TEGRA114_CLK_DISP1, TEGRA114_CLK_PLL_P, 0, 0 },
+	{ TEGRA114_CLK_DISP2, TEGRA114_CLK_PLL_P, 0, 0 },
+	...
+	{ TEGRA114_CLK_DSIALP, TEGRA114_CLK_PLL_P, 68000000, 0 },
+}
 
-[1] https://lore.kernel.org/r/axCmNF-ztB3bdQja@zenbook
+tegra_clocks_apply_init_table() runs at arch_initcall and switches disp1
+immediately to the 408 MHz PLL_P during active scanout, desynchronizing the
+DC0 pixel clock from the DSI bit clock and breaking simpledrm output until
+tegra-drm takes over.
+
+Tegra20/30 dropped these entries in cb98598e68aa ("clk: tegra20/30: Don't
+pre-initialize displays parent clock"); should Tegra114 do the same before
+enabling simple-framebuffer?
+
+[Severity: Medium]
+Will the LCD backlight stay on while simpledrm is active?
+
+Under tegra_defconfig, tegra_pwm_ops lacks .get_state and tegra_pwm_probe()
+runtime-suspends its clock.  pwm_backlight_probe() then sees pwm_is_enabled=
+()
+as false and pwm_backlight_initial_power_state() drives TEGRA_GPIO(H, 2) lo=
+w,
+leaving the panel dark until tegra-drm and the panel driver take over.
+
+If CONFIG_PWM_TEGRA is disabled or modular, omitting TEGRA114_CLK_PWM from
+clocks also lets clk_disable_unused() gate the PWM clock during simpledrm.
+
+> +			power-domains =3D <&pd_core>;
+
+[Severity: Medium]
+Can this power-domains property block tegra_pmc_sync_state() when neither
+CONFIG_DRM_SIMPLEDRM nor CONFIG_FB_SIMPLE is enabled?
+
+of_platform_default_populate_init() creates the chosen/framebuffer platform
+device unconditionally, and fw_devlink adds a managed consumer link from
+pmc@7000e400 via pd_core.  Under tegra_defconfig neither simple-framebuffer
+driver is enabled, so that link never reaches DL_STATE_ACTIVE.
+
+With strict sync_state enabled by default, __device_links_queue_sync_state()
+then never invokes tegra_pmc_sync_state(), leaving PMC powergates unsynced
+and preventing dev_pm_opp_sync_regulators() from releasing boot-time voltage
+floor constraints on vdd_core.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225070901.1302=
-584-1-shengchao.guo@oss.qualcomm.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-lg-lh500wx=
+1-panel-v3-0-bba2e4f7432e@gmail.com?part=3D4
