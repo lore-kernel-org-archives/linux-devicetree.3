@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798176658;
-	b=Yqs2q2PDHoDr+dPz+aBH8vrbt5388d2/caR7afDqMA6UnsHwTdjv+PTQPBG0itJ1JEQ9
-	 ifASXoYCYPAodCM5MK9DSOUiSKOVXJZMT+Pi2cfXVO/fCpDF3lr3RcIx3jGmzLDzu+GsE
-	 woS+P61buQWx+OjeIWf0bZ2FPA2GSp3JYpI240mD+h3KKj7WJAsbQgjJszMcjWegnGvCm
-	 Ur+gO8LVSQOrUFgJShbqgIwZ0KorkyziuAKXk8SOmmEexNDsBOASfZGLtyYcNl8NMg5be
-	 gUAAhZrVTEbHwhsIq0HVMcbkP87hf10rdp8/rgw6zmo74Sfkl6Uatz5UL2uh89Yrewg==
+	t=1798177168;
+	b=RzbY67/x3pbDULlDJ/OBbQssYQe5hdc0shtNYe8cJcFJmSoIXr1dIG/uzNPY8MhmbZIv
+	 Kmeu9ynLWjaTiCZ2ij7ili3jDwdZBGod3T7V1nomdutxEGSm0Eqn7j3VwzJPRIpbxWGxt
+	 DKsgP7kuOzZDuSqmDtwNyMbuFbypqm+kQT5D3FcvWhMOeMOaTgSn1EKUh3NolywCAU3IQ
+	 hSuvGMkxqhY1Ybkl3yBQLK7s/g/cmCX40maK+pFwPjtOa3+mefRfF3TJQrs90OX+0zZ4Q
+	 CeT8Z0zxp/5OFBsAst6T2n4zd5RjjExRxYNh0mBmJPO5W2/+5zlaE3L+bo1Sgon0ghA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798176658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798177168;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=6LeqzFTRJJ4rJvkYXVptj0Zz40m0YRTt+PDj4M7KKGQ=;
-	b=a8jB7qbCchCs0oZs+ke4jPuqkIm6mlG3k87irF1ecRtPbE71eDnsKPfpl+jlYd/TvQPA
-	 VfIAZTEsCNgpqDml3SkXUtnNssAHkfCjD0lQ7Btn/A+LqTXk/mFpJm1JPPrkAokUYrvYV
-	 RLO2h0xTpQrsPNAuy8JQWA6TEKAOZDiRc4akO4wNSak8DMjXDEd35JIVIrHx96KVO62e0
-	 r7CRcHfIpgxD6V3/QwxavxedAn72ObulITVam7hK327k1ye7kqZUuIlkENJhgh89lr6YS
-	 qNv3CWNSN7A30X3PJWxAGolWExH5GidFRvAgXO1dkvBMIVwkqlhaJNV/RGOt8CbIDEA==
+	bh=mrX13pBYWDEV3TC76q9iRhzBxEL0JiDZBnC84XdLulA=;
+	b=abQVxSGxj7K+XFtzrvimzv0ZGLLJBhJZMQbKhuycDUe9WixkxWMOC7kc+Xc0esTJ/L9y
+	 UXoU7WWukg4JKcX3ZlWdW6WB3c2ERaBypPNy8Tm1l6oImdSFkrALYEp1zW0FE9d4vkii6
+	 rBMp0BmedrlI3M4nKvIo3OotNdlIe9Opa5YdGUF+X81fdOUkcqwITF23Hygo4GTQmGNra
+	 N1RASXS2iM4kGCr9E3ywvg8xtlykmvhPDxkbyjIW6LV/xxawexgnwwL44Wl7cIs13dpbO
+	 dErRpuojzkTk67ktVSMHFBLT4sEx9TXfLyAQkRgYQWx3vfrVx3WXXp/GOf7vlVG9KQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f/hN1XZX";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6EYV69Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFAE606A31A
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 05:30:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC602606A31A;
+	Fri, 25 Dec 2026 05:39:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/hN1XZX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD0ED1F000D9;
-	Fri, 25 Dec 2026 05:30:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6EYV69Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 545B71F000D9;
+	Fri, 25 Dec 2026 05:39:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798176658;
-	bh=6LeqzFTRJJ4rJvkYXVptj0Zz40m0YRTt+PDj4M7KKGQ=;
+	s=k20260515; t=1798177168;
+	bh=mrX13pBYWDEV3TC76q9iRhzBxEL0JiDZBnC84XdLulA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=f/hN1XZXb7DYG6Lux/a7M1rP4aId8ZHd/gireBnSrVl8Ye577F3KbedoQF45S5ZhP
-	 Ps/W9ouwc71jVKZrGUoYoAf6tLFgehBFYleu8zkFKDdJzg07WZYcCN1mYcjF9UbO8T
-	 tabKxsGOXZvmjzEGXXuWJq7i3JaQTHVcT3lkBW89sum/5Sg0Mt2seEAkUCe5mFwvV3
-	 ZXKkgjC2RJpZiHauZi7g4Jt/7gRDsCHJJxBQ7oslXenKmyJ3HUV7b2Chi3Dks22/E5
-	 nAC2360+LFkATZ5kb5LSan8EY8iDcvojhmvfDNoKEbcnNImu2kax16NGaAd1YE2Q+N
-	 UK3CaNHWdNHyw==
-Message-ID: <sashiko-outbox-287928@kernel.org>
+	b=O6EYV69YmP821+3/dvTiVN2VBVZAH0ihFi6jQ+lgMoD7koRrmAFewuXx8TdvYKXgr
+	 9N5ExuODS1vgnF3BZahICElGqLt5XIFGwfAzCs805eeSY9R1K0z/shkiyMCqNE8OLT
+	 /KJfOlX9K7/1i24xQp/tQznxDZAhJXQIX0+WVtwHyPSUeDY64EaxIdtZRL9oBYjehh
+	 ebNjUhl9LlF9C5Yv3lEc/sIovCGq4/1SIASxVm6ymSAg2hV4ZU0ILlsRFfcH+clE+D
+	 3TeE9UQn+PpW89CuuJZaYN5vFMQa3XZAohvheh76MVE+UXm4G/VGLkvvJQJuMLD09c
+	 bErSLsrwpLRnA==
+Message-ID: <sashiko-outbox-287933@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/6] arm64: dts: amlogic: g12a: add CVBS DAC PHY support
+Subject: Re: [PATCH 2/3] power: supply: qcom_smbx: Configure the DCIN input
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cheng Li" <cheng.li@amlogic.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261225044953.2099654-1-cheng.li@amlogic.com>
-References: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
- <20261225044953.2099654-1-cheng.li@amlogic.com>
+To: "David Heidelberg" <david@ixit.cz>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261225-smbx-dcin-v1-2-c20bc0c253cd@ixit.cz>
+References: <20261225-smbx-dcin-v1-0-c20bc0c253cd@ixit.cz>
+ <20261225-smbx-dcin-v1-2-c20bc0c253cd@ixit.cz>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,169 +60,188 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 05:30:57 +0000
+Date: Fri, 25 Dec 2026 05:39:27 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] arm64: dts: amlogic: unconditional vpu phys breaks display
-  without CVBS PHY
-- [High] drm/meson: undeclared priv in
-  meson_encoder_cvbs_atomic_disable()
-- [High] drm/meson: UAF of ctx->phy in meson_encoder_cvbs_phy_release()
-- [Medium] arm64: dts: amlogic: cvbs_dac 4-cell reg under hhi triggers
-  DTC and boot WARNs
-- [Medium] phy: amlogic: PHY_MESON_CVBS_DAC missing select GENERIC_PHY
-- [Low] arm64: dts: amlogic: video-dac@2ec violates
-  meson-gx-hhi-sysctrl.yaml schema
-- [Low] arm64: dts: amlogic: redundant u200 cvbs_dac status and commit
-  scope mismatch
+- [High] power: supply: qcom_smbx: ONLINE stays USBIN-only while STATUS
+  reports DCIN
+- [High] power: supply: qcom_smbx: smb_get_iio_chan() reads USBIN ADC
+  during DCIN
+- [Medium] power: supply: qcom_smbx: unused DCIN suspend/has_dcin and
+  USBIN-only setters
+- [Medium] power: supply: qcom_smbx: unconditional DCIN init writes and
+  unmasked 0x481
 --
 
-commit 406d52628ff1ccef6dee6aa93e872e49dcad7810
-Author: Cheng Li <cheng.li@amlogic.com>
+commit eae337bc693c52a8ceb19968c73305137dd965c1
+Author: David Heidelberg <david@ixit.cz>
 
-arm64: dts: amlogic: g12a: add CVBS DAC PHY support
+power: supply: qcom_smbx: Configure the DCIN input
 
-This commit adds the cvbs_dac node under the HHI syscon and wires it to
-the VPU node in meson-g12-common.dtsi, and enables it in
-meson-g12a-u200.dts.
+This commit configures the PMI8998 DCIN input registers for a 700mA plain DC
+supply, adds optional dcin-plugin interrupt handling, and bases charging
+status on any valid input power source rather than USBIN alone.
 
-> diff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm=
-64/boot/dts/amlogic/meson-g12-common.dtsi
-> index 434df25f6247e..87b8e7427e267 100644
-> --- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
-> +++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
-> @@ -1683,6 +1683,13 @@ mipi_analog_dphy: phy {
->  						#phy-cells =3D <0>;
->  						status =3D "disabled";
->  					};
-> +
-> +					cvbs_dac: video-dac@2ec {
-> +						compatible =3D "amlogic,meson-g12a-cvbs-dac",
-> +							     "amlogic,meson-cvbs-dac";
-> +						reg =3D <0x0 0x2ec 0x0 0x8>;
-> +						#phy-cells =3D <0>;
-> +					};
->  				};
->  			};
+> diff --git a/drivers/power/supply/qcom_smbx.c b/drivers/power/supply/qcom=
+_smbx.c
+> index a4f5ffd3cd6e5..d43648209bc82 100644
+> --- a/drivers/power/supply/qcom_smbx.c
+> +++ b/drivers/power/supply/qcom_smbx.c
 
-[Severity: Medium]
-Can the 4-cell reg property under hhi be translated when hhi defines no
-#address-cells, #size-cells, or ranges?
+[ ... ]
 
-Under default make dtbs, dtc falls back to #address-cells =3D 2 and
-#size-cells =3D 1 (12 bytes per entry), so the 16-byte reg triggers
-reg_format and avoid_default_addr_size warnings on every G12A, G12B, and
-SM1 DTB.
+> @@ -407,22 +421,45 @@ static enum power_supply_property smb_properties[] =
+=3D {
 
-At boot on arm64, of_device_alloc() -> of_address_count() hits two
-WARN_ONCE stack traces in drivers/of/base.c for the missing
-#address-cells and #size-cells, and of_translate_one() fails without
-ranges, leaving cvbs_dac with zero IO resources.
+[ ... ]
 
-[Severity: Low]
-Does video-dac@2ec pass dtbs_check against amlogic,meson-gx-hhi-sysctrl.yam=
-l?
-
-That binding sets additionalProperties: false and does not allow a
-video-dac@... child node (or #address-cells, #size-cells, and ranges on
-hhi), so schema validation fails on all G12A, G12B, and SM1 DTBs.
-
-[Severity: Medium]
-In the earlier commit "phy: amlogic: Add a new driver for the CVBS DAC
-(CVBS PHY)", is config PHY_MESON_CVBS_DAC in drivers/phy/amlogic/Kconfig
-missing select GENERIC_PHY?
-
-Because drivers/phy/amlogic/Kconfig is sourced outside any GENERIC_PHY
-guard, building with CONFIG_PHY_MESON_CVBS_DAC enabled and
-CONFIG_GENERIC_PHY=3Dn compiles devm_phy_create() to a stub returning
--ENOSYS, causing phy_meson_cvbs_dac_probe() to fail unconditionally.
-
-> @@ -2176,6 +2183,8 @@ vpu: vpu@ff900000 {
->  			#address-cells =3D <1>;
->  			#size-cells =3D <0>;
->  			amlogic,canvas =3D <&canvas>;
-> +			phys =3D <&cvbs_dac>;
-> +			phy-names =3D "cvbs-dac";
+>  static int smb_get_prop_usb_online(struct smb_chip *chip, int *val)
+>  {
+>  	unsigned int stat;
+>  	int rc;
 > =20
->  			/* CVBS VDAC output port */
->  			cvbs_vdac_port: port@0 {
+> -	rc =3D regmap_read(chip->regmap, chip->base + POWER_PATH_STATUS, &stat);
+> -	if (rc < 0) {
+> -		dev_err(chip->dev, "Couldn't read power path status: %d\n", rc);
+> +	rc =3D smb_get_power_path_status(chip, &stat);
+> +	if (rc < 0)
+>  		return rc;
+> -	}
+> =20
+>  	*val =3D (stat & P_PATH_USE_USBIN_BIT) &&
+>  	       (stat & P_PATH_VALID_INPUT_POWER_SOURCE_STS_BIT);
+>  	return 0;
+>  }
+> =20
+> +/* Any valid input, USBIN or DCIN */
+> +static int smb_get_prop_input_present(struct smb_chip *chip, int *val)
+> +{
+> +	unsigned int stat;
+> +	int rc;
+> +
+> +	rc =3D smb_get_power_path_status(chip, &stat);
+> +	if (rc < 0)
+> +		return rc;
+> +
+> +	*val =3D !!(stat & P_PATH_VALID_INPUT_POWER_SOURCE_STS_BIT);
+> +	return 0;
+> +}
 
 [Severity: High]
-Does adding phys =3D <&cvbs_dac> unconditionally to vpu break all display
-outputs when CONFIG_PHY_MESON_CVBS_DAC is disabled?
+Should POWER_SUPPLY_PROP_ONLINE also reflect DCIN when charging without USB?
 
-CONFIG_DRM_MESON only implies PHY_MESON_CVBS_DAC, and PHY_MESON_CVBS_DAC
-has no default ARCH_MESON and is absent from arm64 defconfig, so builds
-with CONFIG_DRM_MESON enabled and CONFIG_PHY_MESON_CVBS_DAC=3Dn are valid
-(as are older kernels booting this DTB).
+smb_get_property() still calls smb_get_prop_usb_online() for
+POWER_SUPPLY_PROP_ONLINE, which requires P_PATH_USE_USBIN_BIT, while
+smb_get_prop_status() now reports charging for any valid input.  During
+DCIN-only charging the supply reports status=3DCharging with online=3D0.
 
-Without a driver bound to cvbs_dac, parse_phys in drivers/of/property.c
-creates a mandatory fw_devlink dependency that stalls vpu probing across
-all G12A, G12B, and SM1 boards.
+Since __power_supply_am_i_supplied() and __power_supply_is_system_supplied()
+determine external power presence from POWER_SUPPLY_PROP_ONLINE, the system
+is treated as running on battery and the Pixel 3 max17201 fuel gauge
+(max17042_get_status()) continues to report POWER_SUPPLY_STATUS_DISCHARGING.
+Either base POWER_SUPPLY_PROP_ONLINE on any valid input (keeping
+smb_get_prop_usb_online() for USB-specific paths) or expose DCIN as its own
+power supply.
 
-On boards with a CVBS connector, meson_encoder_cvbs_get_phy() ->
-devm_phy_optional_get() -> _of_phy_get_with_args() then returns
--EPROBE_DEFER permanently instead of -ENODEV, causing
-meson_drv_bind_master() to abort and breaking HDMI and DSI as well.
+[ ... ]
+
+> @@ -470,11 +507,11 @@ static int smb_apsd_get_charger_type(struct smb_chi=
+p *chip, int *val)
+>  static int smb_get_prop_status(struct smb_chip *chip, int *val)
+>  {
+>  	unsigned char stat[2];
+> -	int usb_online =3D 0;
+> +	int input_present =3D 0;
+>  	int rc;
+> =20
+> -	rc =3D smb_get_prop_usb_online(chip, &usb_online);
+> -	if (!usb_online) {
+> +	rc =3D smb_get_prop_input_present(chip, &input_present);
+> +	if (!input_present) {
+>  		*val =3D POWER_SUPPLY_STATUS_DISCHARGING;
+>  		return rc;
+>  	}
 
 [Severity: High]
-In the earlier commit "drm/meson: cvbs: switch to PHY consumer API",
-does meson_encoder_cvbs_atomic_disable() fail to compile because priv is
-undeclared?
+Does changing smb_get_prop_status() cause smb_get_iio_chan() to read the
+disconnected USBIN ADC channels during DCIN-only charging?
 
-That commit removed the local struct meson_drm *priv declaration in
-drivers/gpu/drm/meson/meson_encoder_cvbs.c while leaving priv->io_base
-and priv->venc.current_mode in use, breaking builds with
-CONFIG_DRM_MESON enabled.
+smb_get_iio_chan() only checks whether smb_get_prop_status() returns
+POWER_SUPPLY_STATUS_CHARGING before reading usb_in_i_chan and usb_in_v_chan.
+With no USB cable attached, reading RR_ADC_USBIN_V in
+rradc_read_status_in_cont_mode() stalls for ~250ms, logs errors, and returns
+-ETIMEDOUT.
 
-[Severity: High]
-In the earlier commit "drm/meson: cvbs: switch to PHY consumer API",
-does meson_encoder_cvbs_phy_release() use ctx->phy after free?
+add_prop_uevent() in power_supply_sysfs.c only ignores -ENODEV, -ENODATA,
+and -EINVAL, so -ETIMEDOUT from voltage_now aborts power_supply_uevent() and
+drops the notification triggered by smb_handle_dcin_plugin().  Gate
+usb_in_i_chan and usb_in_v_chan reads on smb_get_prop_usb_online(), or use
+DCIN IIO channels when charging from DCIN.
 
-drivers/gpu/drm/meson/meson_encoder_cvbs.c:meson_encoder_cvbs_phy_release()=
- {
-	if (ctx->pdev)
-		platform_device_unregister(ctx->pdev);
+[ ... ]
 
-	if (ctx->phy)
-		module_put(ctx->phy->ops->owner);
-}
-
-meson_encoder_cvbs_get_pdev_phy() takes no device reference on ctx->phy.
-During unbind or bind error unwind, platform_device_unregister(ctx->pdev)
-synchronously frees ctx->phy via devm_phy_consume() -> phy_release(), so
-dereferencing ctx->phy->ops->owner is a use-after-free.
-
-> diff --git a/arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts b/arch/arm64=
-/boot/dts/amlogic/meson-g12a-u200.dts
-> index 91df4793dd6e9..ab829970f998a 100644
-> --- a/arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts
-> +++ b/arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts
-> @@ -428,6 +428,10 @@ cvbs_vdac_out: endpoint {
->  	};
+> @@ -888,6 +943,17 @@ static const struct smb_init_register smb_init_seq[]=
+ =3D {
+>  	{ .addr =3D FAST_CHARGE_CURRENT_CFG,
+>  	  .mask =3D FAST_CHARGE_CURRENT_SETTING_MASK,
+>  	  .val =3D 1000000 / CURRENT_SCALE_FACTOR },
+> +	/*
+> +	 * DCIN is fed by a wireless power receiver on some boards. Don't use
+> +	 * the WiPower protocol and limit the input current to what a 5V
+> +	 * baseline power profile transmitter can deliver.
+> +	 */
+> +	{ .addr =3D WI_PWR_OPTIONS, .mask =3D 0xff, .val =3D 0 },
+> +	{ .addr =3D DCIN_AICL_REF_SEL_CFG, .mask =3D 0xff, .val =3D 0x02 },
+> +	{ .addr =3D DCIN_AICL_OPTIONS_CFG, .mask =3D DCIN_AICL_ADC_EN_BIT, .val=
+ =3D 0 },
+> +	{ .addr =3D DCIN_CURRENT_LIMIT_CFG,
+> +	  .mask =3D DCIN_CURRENT_LIMIT_MASK,
+> +	  .val =3D 700000 / CURRENT_SCALE_FACTOR },
 >  };
+
+[Severity: Medium]
+Is it safe to write these peripheral 0x14 DCIN registers unconditionally for
+all PMI8998 and PM660 boards?
+
+smb_init_hw() runs smb_init_seq[] before dcin-plugin is checked and fails
+smb_probe() on any regmap_update_bits() error.  If the SPMI PMIC Arbiter
+does not map peripheral 0x14 or grant APSS write ownership
+(pmic_arb_offset_v5() returning -ENODEV or -EPERM), probe aborts and breaks
+USB charging; on other boards it unconditionally applies the 700mA wireless
+receiver configuration.
+
+Also, DCIN_AICL_REF_SEL_CFG uses .mask =3D 0xff instead of the defined
+DCIN_CONT_AICL_THRESHOLD_CFG_MASK (GENMASK(5, 0)), clearing bits 7:6.
+
+[ ... ]
+
+> @@ -1011,6 +1077,12 @@ static int smb_probe(struct platform_device *pdev)
+>  	if (!desc->name)
+>  		return -ENOMEM;
 > =20
-> +&cvbs_dac {
-> +	status =3D "okay";
-> +};
+> +	dcin_irq =3D platform_get_irq_byname_optional(pdev, "dcin-plugin");
+> +	if (dcin_irq < 0 && dcin_irq !=3D -ENXIO)
+> +		return dev_err_probe(chip->dev, dcin_irq,
+> +				     "Couldn't get irq dcin-plugin\n");
+> +	chip->has_dcin =3D dcin_irq > 0;
 > +
->  &ethmac {
->  	status =3D "okay";
->  	phy-handle =3D <&internal_ephy>;
+>  	chip->chg_psy =3D
+>  		devm_power_supply_register(chip->dev, desc, &supply_config);
 
-[Severity: Low]
-Is this &cvbs_dac override redundant with meson-g12-common.dtsi?
+[Severity: Medium]
+Should smb_set_property() also handle DCIN, or are chip->has_dcin and
+DCIN_CMD_IL/DCIN_SUSPEND_BIT unused leftovers?
 
-cvbs_dac has no status =3D "disabled" in meson-g12-common.dtsi, so it is
-already enabled on every G12A, G12B, and SM1 board, contradicting the
-commit message which scopes the VPU reference to G12A and the U200 board.
+POWER_SUPPLY_PROP_STATUS and POWER_SUPPLY_PROP_CURRENT_MAX are writable,
+but smb_set_property() only writes USBIN_CMD_IL and USBIN_CURRENT_LIMIT_CFG,
+so writes via sysfs silently succeed without affecting active DCIN charging.
 
-Note that adding status =3D "disabled" to cvbs_dac while keeping phys =3D
-<&cvbs_dac> in meson-g12-common.dtsi would cause permanent -EPROBE_DEFER
-on the other CVBS-equipped boards, because _of_phy_get_with_args() looks
-up the provider before checking of_device_is_available().
+DCIN_CMD_IL and DCIN_SUSPEND_BIT are never referenced, and chip->has_dcin is
+only read once later in smb_probe().  Either wire up DCIN suspend and
+current limit control in smb_set_property(), or remove the unused macros and
+struct field.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-cvbs-commu=
-nity-v1-0-d672929ce26f@amlogic.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-smbx-dcin-=
+v1-0-c20bc0c253cd@ixit.cz?part=3D2
