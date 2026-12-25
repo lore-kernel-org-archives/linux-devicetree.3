@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798183638;
-	b=Jompts2thak2xBCJq/Yr31WJbCurNOI8KgmrHUiloFW+6RgiYOqh7fHRADUboATGsmCT
-	 HaKoifrbLVVOwCzgOaqbovIYALopQS21EF/6Oy1wsQ83g3J39mhbyS33XwOi6Hqk5WjPB
-	 QUnpH4xuAM1QnOuMNfegdq84kjlBbnqV38ExcyPdMyG3GTm4PKp/D2AETTzoYLoQdZS5i
-	 bmE3EDqRakI2AsgF25tbU18kLYNixvuIL81KYBsRaL64IWKiolR3qSg9ftY/aJgwXoTJ7
-	 Rgsuh6P83uNItXP0PRbiZ7/oCPwV84c7Nmxj0HeXmLi6phEX7T9mCwLb92Qfv1PRwfQ==
+	t=1798183669;
+	b=UYUUQI2u48okIeC0E0Q3hsbolSqGLkJK2yj0WzC9ZXYOp5dRIOQfaqN4D4iZh7Z/zALA
+	 4/Z0nOqp5SFU+HqCr/mDIOL8j6SzTNHBAiWWsuh4xvmYMcPJYMUmtGq66qXUkhveBpEsd
+	 fKw1fXx2cPmN/5ye7LDYOi7ApsKA5Hdw2RkWvcSuJq42qea//blPbQSSrqVvSDHS5rQWi
+	 k04Nyt+awJmMF5QezZxhGsspzpK6l0dk8C3HJuSFohqYpBEPBIy2947TN+C0K3Q/l0aMM
+	 wdNG0bgj91U+S/JKiNb4b1NXrIRehPYd52LChTPMHghdxEP4Uv/gEfVnk/v89/K37IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798183669;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zy5YGjaXm1fhVkUdcVIQBNVJi5DSOUOxa/mxTTWdC/U=;
-	b=jEkPCu/NVrQQ6LkxhfJrlDtWFnXlyStvV/Lk2jfReops7790fiFPK6lvBDyLNBeyt+Nn
-	 Fzn595POKjCTHFcNw78PA9aL/Cwz9X5In2dxkzSWDwQ0tVfsLIon089WL7YuwwE+TojdF
-	 W6BO7qNWGrOyXiWGnzCNv1n7k/ADQtNCzG+A2z07TRj7lHEflD3ZznysNfjLlsE38bfTi
-	 Y+ZCT1sVgZ5ZJ5w8yy7Y4L2dDOd7SMax/hNiRiw5sagGi31+2SrhSSmPbuLye+Z0isbRP
-	 BuSO+cd/Y4PMlVVLYe26+qn0eeFfA8bGXIHv9lpxccOgf7IIKlG3oLu+yI57HRaMLoQ==
+	bh=l7eG+PXjcOy1IpZFUQuWNWpRChr07OiMmkc4yii4hqc=;
+	b=kLZrcpFNLOnjtDWuO9T+LjRuqEpzBLC1C8ViDT3kwqOXxYuLZXlrnQoRM5pBRIc4G+Cn
+	 BkODoqVCqWMt8slqiVNSRAvcBSMktRSDokcTU3ePWi3AXujV4NdpptEtHYaHINOeZzS1A
+	 4lG4N6nAx/jP6TG1ZoVzR382b8uwOvaDnwqW2TuZ45wLWVBnqCDtueNYeO30osYjwwY+R
+	 9XGVnlyUfo0rVkTwhG3MY5HwezAcJuqAmXl6Ae5H23pNCXfPKMkddmXzG4QZHgrLI2Trk
+	 Iy87U/O6bk1QmiEMCAMguZU98v4eBsfFWsmANZkrQ9CFCW6e9OA/7QTEJ2DhddTG9EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXrdSneZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jetl8ofo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB04C606A31A;
-	Fri, 25 Dec 2026 07:27:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C8D4606A31A;
+	Fri, 25 Dec 2026 07:27:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXrdSneZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57D151F000D9;
-	Fri, 25 Dec 2026 07:27:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jetl8ofo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C10B51F000D9;
+	Fri, 25 Dec 2026 07:27:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798183637;
-	bh=zy5YGjaXm1fhVkUdcVIQBNVJi5DSOUOxa/mxTTWdC/U=;
+	s=k20260515; t=1798183669;
+	bh=l7eG+PXjcOy1IpZFUQuWNWpRChr07OiMmkc4yii4hqc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YXrdSneZp9VqkjMwoa8VjZXatH6phVC0n6UYZwm4+p1xsfNxmeq5x4YfX6SHUsFYw
-	 /mtxM7zhCFZEPNrLyVZUwJ2Zmn2AJaIRW9nJgOBrQ+MxQfzm0ySwU4juMfSVFbkSbD
-	 kwYGi3pYbiPDj2c3MWCqdp4XnsZ0pcMwGEYHLaeEUe1lK/7RORb68wGjJo5j9rJyj+
-	 G45jDfuBaD4eHiMcQ2f6ozfxW79j3OgdXSzTqI5VX+pJhgWoFPmz9OdbEcdcLbgrof
-	 azld1marF28c6RFUPgUy0BFMWEYCnvqJmjPOkrksJwR4wGHCVrRL7iEo/9TQrGGkNB
-	 Ee5EiCkxa3rgw==
-Message-ID: <sashiko-outbox-287977@kernel.org>
+	b=jetl8ofo7ys4taZzJXv+CGWkKXDF0zXaAdaK++UcK8kMwQgR8f5IDhInMzj1HmN67
+	 ynoDmxYjfLYM1IAInmN/CXvcCwzZvlEBpS5z6SuLbF9qpgigqWM9X/Sef4c8+EXWSF
+	 GJT5T7oJ1uFl9LL2QYPoToqoHYrsSUeLceI4o9lQ4w6UN071c758MZmeFvP6423FO4
+	 xxhG1tJKFlKJpJVwqBSW7UtT3tZvS7OGcOXrGXjXjAIJ8TO2iioW4fdFslqRupiT0T
+	 FAvmFagcwwrRKtXcKO0qXLlXmNzsZzb56bQT86YXatAGzmDbdBGKDuJk3kZ0LoNIwm
+	 pHPJWuW+BETDA==
+Message-ID: <sashiko-outbox-287978@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v4 3/3] arm64: dts: qcom: nord-rrd: Enable eDP0/1
- display output
+Subject: Re: [PATCH RFC v4 2/3] arm64: dts: qcom: nord-ride-embedded: Enable
+ eDP0-3 display output
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225070901.1302584-4-shengchao.guo@oss.qualcomm.com>
+In-Reply-To: <20261225070901.1302584-3-shengchao.guo@oss.qualcomm.com>
 References: <20261225070901.1302584-1-shengchao.guo@oss.qualcomm.com>
- <20261225070901.1302584-4-shengchao.guo@oss.qualcomm.com>
+ <20261225070901.1302584-3-shengchao.guo@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,36 +61,36 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 07:27:16 +0000
+Date: Fri, 25 Dec 2026 07:27:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] arm64: dts: qcom: nord: missing mdss0_dp1 pixel2/3 assigned
-  clock parents
-- [Low] arm64: dts: qcom: nord: truncated MMIO reg sizes on
-  mdss0_dp1_phy
+- [High] arm64: dts: qcom: nord: incompatible sa8775p-dp fallback breaks
+  mdss1 DP
+- [Medium] arm64: dts: qcom: nord-embedded: missing pixel2/3
+  assigned-clocks on dp1
+- [Medium] arm64: dts: qcom: nord-embedded: truncated MMIO reg sizes on
+  dp1 PHYs
 --
 
-commit b2384f4728fb710d417e6bae4b274150860066fb
+commit 2cbe452ee9a7a361612f579ee0307354c2eb56e6
 Author: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
 
-arm64: dts: qcom: nord-rrd: Enable eDP0/1 display output
+arm64: dts: qcom: nord-ride-embedded: Enable eDP0-3 display output
 
-This commit enables MDSS0, DP0/1 controllers, and eDP0/1 PHYs on the Nord
-RRD board, and adds the eDP0/1 connector nodes with 4 data lanes and
-supported link frequencies.
+This commit enables both MDSS instances, all four DP controllers, and
+the eDP0-3 PHYs on the Nord Ride Embedded board, and describes the
+eDP0-3 connectors with their data lanes and link frequencies.
 
-> diff --git a/arch/arm64/boot/dts/qcom/nord-rrd.dts b/arch/arm64/boot/dts/=
-qcom/nord-rrd.dts
-> index 8606e8d17647c..b532e0e6ff141 100644
-> --- a/arch/arm64/boot/dts/qcom/nord-rrd.dts
-> +++ b/arch/arm64/boot/dts/qcom/nord-rrd.dts
+> diff --git a/arch/arm64/boot/dts/qcom/nord-ride-embedded.dts b/arch/arm64=
+/boot/dts/qcom/nord-ride-embedded.dts
+> index cc1c39a1680a5..623db1dde2aef 100644
+> --- a/arch/arm64/boot/dts/qcom/nord-ride-embedded.dts
+> +++ b/arch/arm64/boot/dts/qcom/nord-ride-embedded.dts
 
 [ ... ]
 
-> @@ -633,6 +657,44 @@ rtc@32 {
->  	};
->  };
+> @@ -622,6 +670,82 @@ vreg_l3l_1p8: ldo3 {
 
 [ ... ]
 
@@ -99,18 +99,20 @@ qcom/nord-rrd.dts
 > +};
 
 [Severity: Medium]
-Will DisplayPort MST streams 2 and 3 fail to generate valid pixel clocks
-on eDP1?
+Are DPTX1_PIXEL2_CLK_SRC and DPTX1_PIXEL3_CLK_SRC missing from
+assigned-clocks on mdss0_dp1 and mdss1_dp1?
 
-In arch/arm64/boot/dts/qcom/nord-embedded.dtsi (commit "arm64: dts: qcom:
-nord: Add display subsystem nodes"), mdss0_dp1 declares all four pixel
-clocks, but assigned-clocks omits MDSS_DISP_CC_MDSS_DPTX1_PIXEL2_CLK_SRC
-and MDSS_DISP_CC_MDSS_DPTX1_PIXEL3_CLK_SRC (as does mdss1_dp1).
+In arch/arm64/boot/dts/qcom/nord-embedded.dtsi, both mdss0_dp1 and
+mdss1_dp1 declare all four pixel clocks (stream_pixel through
+stream_3_pixel), but assigned-clocks and assigned-clock-parents only
+reparent DPTX1_LINK_CLK_SRC, DPTX1_PIXEL0_CLK_SRC, and
+DPTX1_PIXEL1_CLK_SRC.  Unlike mdss0_dp0 and mdss1_dp0, pixel2 and
+pixel3 are omitted.
 
-msm_dp_ctrl_clk_init() acquires all four pixel clocks, and
-msm_dp_ctrl_on_pixel_clk() calls clk_set_rate() without reparenting while
-clk_dp_ops keeps the reset parent.  With 3 or 4 MST streams on eDP1,
-stream_2_pixel and stream_3_pixel stay on bi_tcxo instead of mdss0_dp1_phy.
+Because msm_dp_ctrl_clk_init() never calls clk_set_parent() and
+clk_rcg2_dp_set_rate() preserves the existing CFG_SRC_SEL parent, MST
+streams 2 and 3 on mdss0_dp1 and mdss1_dp1 stay on the default BI_TCXO
+parent instead of the DP1 PHY VCO divider clock and fail.
 
 [ ... ]
 
@@ -121,20 +123,52 @@ stream_2_pixel and stream_3_pixel stay on bi_tcxo instead of mdss0_dp1_phy.
 > +	status =3D "okay";
 > +};
 
-[Severity: Low]
-Are the reg sizes for mdss0_dp1_phy in nord-embedded.dtsi truncated below
-the QSERDES v6 PLL status registers?
+[Severity: Medium]
+Do mdss0_dp1_phy and mdss1_dp1_phy have truncated reg sizes in
+arch/arm64/boot/dts/qcom/nord-embedded.dtsi?
 
-In arch/arm64/boot/dts/qcom/nord-embedded.dtsi, mdss0_dp0_phy declares
-reg sizes 0x1d0, 0x128, 0x128, and 0x200, while mdss0_dp1_phy uses 0x200,
-0xd0, 0xd0, and 0x1c8 despite sharing the same qcom,nord-dp-phy compatible
-(mdss1_dp1_phy has the same mismatch against mdss1_dp0_phy).
+Both nodes use compatible "qcom,nord-dp-phy" with the same sub-block
+layout as mdss0_dp0_phy and mdss1_dp0_phy, yet declare SA8775P reg
+sizes (0x200, 0xd0, 0xd0, 0x1c8) instead of 0x1d0, 0x128, 0x128, and
+0x200.
 
-phy-qcom-edp.c accesses QSERDES_V6_COM_CMN_STATUS (0x1d0) and
-QSERDES_V6_COM_C_READY_STATUS (0x1f8) in the PLL region, both past the
-0x1c8-byte window.  That causes out-of-bounds MMIO accesses past the DT
-resource and inaccurate /proc/iomem entries, masked by 4 KiB ioremap().
+That truncates TX0/TX1 from 0x128 to 0xd0 and the PLL aperture from
+0x200 to 0x1c8, cutting off QSERDES_V6_COM_CMN_STATUS (0x1d0) and
+QSERDES_V6_COM_C_READY_STATUS (0x1f8), which leaves the DT resource
+bounds wrong and breaks any size-checked MMIO accesses.
+
+[ ... ]
+
+> +&mdss1_dp0 {
+> +	status =3D "okay";
+> +};
+
+[Severity: High]
+Will mdss1_dp0 and mdss1_dp1 fail to probe with -EINVAL at boot?
+
+In arch/arm64/boot/dts/qcom/nord.dtsi, mdss1_dp0 (0x08d54000) and
+mdss1_dp1 (0x08d5c000) declare compatible =3D "qcom,nord-dp",
+"qcom,sa8775p-dp".  Since msm_dp_dt_match[] in
+drivers/gpu/drm/msm/dp/dp_display.c has no "qcom,nord-dp" entry, both
+match the "qcom,sa8775p-dp" fallback and use msm_dp_desc_sa8775p:
+
+drivers/gpu/drm/msm/dp/dp_display.c:msm_dp_desc_sa8775p[] {
+	{ .io_start =3D 0x0af54000, .id =3D MSM_DP_CONTROLLER_0, .wide_bus_support=
+ed =3D true },
+	{ .io_start =3D 0x0af5c000, .id =3D MSM_DP_CONTROLLER_1, .wide_bus_support=
+ed =3D true },
+	{ .io_start =3D 0x22154000, .id =3D MSM_DP_CONTROLLER_0, .wide_bus_support=
+ed =3D true },
+	{ .io_start =3D 0x2215c000, .id =3D MSM_DP_CONTROLLER_1, .wide_bus_support=
+ed =3D true },
+}
+
+msm_dp_display_get_desc() matches res->start against io_start, so
+neither 0x08d54000 nor 0x08d5c000 is found and msm_dp_display_probe()
+returns -EINVAL, leaving eDP2 and eDP3 non-functional.  Since the
+fallback ties the driver to SA8775P MDSS1 addresses, "qcom,sa8775p-dp"
+does not appear to be a valid fallback for Nord MDSS1 DP controllers.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225070901.1302=
-584-1-shengchao.guo@oss.qualcomm.com?part=3D3
+584-1-shengchao.guo@oss.qualcomm.com?part=3D2
