@@ -1,111 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798230668;
-	b=3JnkvMxIelhF0lfEFONWcdBftO+7Yp+ODFBD6k5fy+vzjcy+81cvpGnFoC9cRCV3eTCV
-	 AuWm2D+Pn8abG6Ug+8bjcZnfmIC5j5+NU2nTigT1NVVPMRpAckoHsLdqc7V8pIyPnGAVi
-	 +G2wFGtDYKQlswMNSgP47zs06revVKJk88o/0yGD9TXYTFioxrrQGU5I/pcxKV67f2Cqt
-	 OY6UeeHeogGsrOeXK1mmB57nxcYD8IIUyh5D/GGQjfM/9GIBTyepaV9JV71KJLl0yGxam
-	 7QZ3apaaAeuhqNAEj5YbcM97mW2xPicCuSEaVOsUFww8wI+6Vr/ZUR6r4ombcge+F/A==
+	t=1798231475;
+	b=4f17QlDp/peQ46mLn8G95i7jc6BiTqIALwv6rA4IirtpJgIPi/1gHCFnQuKKvy80AyRk
+	 HVBjVnGaN7gpCzac0Z1aqL51GEHghFbZIjTgNgJpP6zxBWdf3UZ3+H8LygOVFWV+Y6MHq
+	 7hDzy44zmq8XgKDumD0gIVpB2hS7uljlPXmXb0F4cOlZEVGK3rygDgwIPpfkR7hfSvdnd
+	 gaDcaLaEldlLsJozvlM6WTq9PoR/ZciQFxa7SnXow47RgUosHKtj2avM8tR5LiswtIgcz
+	 qHfTwvvhcanyeMFri71p6nawfQAAB0SDGBpgQR8fcnpTlF2SKrlo4tHtfpTsDlvXlcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798230668;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:
-	 References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=G/7cB/MM86QyGZ7E3JyBxK8rDlMz1lAy5E5fdHVgeI8=;
-	b=AvW7D6sCGuydOnOSKkCdBIzt3PsV+XOMXI0HCQMbe3clZp4StOSpBWYnwEXjYhDqYQGY
-	 CrTMlm/DU4N67Lh7KLFE3f4NXFfqOuqmrBH34CDjsXVxSedQhJrx+Of16Pl23JSl4dxVk
-	 tBuIrVtcSDF//OJOfajHoUeaizEyk6b9BD6A7vhhhYwQJsro+pLaOw+GPx7NwTqnAm5gn
-	 mS9TQ8LyMDhXM/Cs5Plh5AhtTW5jxY6I93sFJ/+g3ttjbFH8fPl0x2lxRZ0mXyOH2nLD1
-	 a4gxDhLFU5sqEaqCqRBiaGLAdbx5pb7qAxKmR8k6ISeT+Y/jJtPkiiBfE+ldLlEhROQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798231475;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lWn8G8PSTuSwJdq8Nga8042Kxt99MHbFqg+0erKDvro=;
+	b=dE6PJVeBTx4K8dmJ9v/OPQQOz0gUCEJVmHt3nQsS0WCqObnE3QIye9u9g2aq+zbd7Wiw
+	 8bs+Ui+a80IriRYCb+BTL4dpKdVoOm0OgY8eUVnof+mve2EvCMdWAdom2BaNFSToBfY3n
+	 d06WSKZsWLNiebJ0jFBIcHQjYMXHJrnuuNA+2ZYg6TFHb2Hp+4xfU6+M7QLAH2Wg+YD2R
+	 7IAlzJXYy6AMLMmJRQ+VIt9gdga2UxoDSVzFv7/gM+YA4idxQ3y4x2xNOcEeBjSkRLXU2
+	 gV3l1BEvJZPNPSalyqP2QDDcF2WQcHlbifWwJHHFeKqfk+LCrWa+JyvaF7CvPgPSoew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=aaWEGHLz;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=Bdlmv1lE;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8FiMgVn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D47E6606A31A;
-	Fri, 25 Dec 2026 20:31:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D47E6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22394606A31A;
+	Fri, 25 Dec 2026 20:44:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=aaWEGHLz;
-	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=Bdlmv1lE
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=Message-ID:Subject:To:From:Date; t=1798230659; bh=G/7cB/MM86QyGZ7E3JyBxK8
-	rDlMz1lAy5E5fdHVgeI8=; b=aaWEGHLzmTqMK2hoMjoBqkPu6bR+NN+RZphNStGh30mQLuWwHE
-	ZUjscFigikWlPtlqZwORE4Bc6DG0vAFsJ3AA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=Message-ID:Subject:To:From:Date; t=1798230659; bh=G/7cB/MM86QyGZ7E3JyBxK8
-	rDlMz1lAy5E5fdHVgeI8=; b=Bdlmv1lEYp1IuQrB3ohpe2LfQ6iFcLoAC2zCOZboxroFvJtoMp
-	jUKZ2xYR1XXj25ZbpEI5tvSmC5tI+F1ULhxFcSBzICK5Y92Y4WgsLDawkYOg0gcPaP5XMuTEs06
-	gBW+52Lzk6zWulWJqTRm8FUy0KjxCSwzijebpTauT++THdBvG/xxs42R4x2J0OiS5AT4yEIC69E
-	BPHV2fwJDZhfoOFCbTZA4KJOnvlYy0hPT0rWUxYiN9/zxFPcCDLMDfTX+tcxgdAHXNlcM7mCvLs
-	Q5PEVTvuEXvu7/HAT5559mLetdd/21i5uWXR6ni1Iu8rXvZKFcWX1WScpjgBDO7cn5A==;
-Message-Instance: m=1; h=sha256:uVpmym8ItIZda1fPDELnXzuT2TJghM9OL36n1NBd
-	Fjg=:vN8dUvOoB7O+n5EbWcO8vDFd4iElkbrKWuQS445KuB4=;
-DKIM2-Signature: i=1; m=1; t=1798230659; d=mainlining.org; mf=PGJhcm5hYmFz
-	LmN6ZW1hbkBtYWlubGluaW5nLm9yZz4=; rt=PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PHJvYmhA
-	a2VybmVsLm9yZz4=,PHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5kZXY+,PGRldmljZXRy
-	ZWVAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==;
-	 s=v2-ed25519-20261206:ed25519-sha256:4bvK8PBBgEqjRXNlT2A3BkmI3GBX6bM+g7sr
-	x9n6fpUzJwTVgJZEKpUsGD251Jk1Xvex6rNaJEyI5LhCynfGDQ==|v2-mldsa44-20261206:
-	mldsa44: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|
-	v2-rsa-20261206:rsa-sha256:GrOzcqmUw0Xr+mX/qBCTHfpLqP4W/NNKZnbTA7B15U+cFzZ3
-	n4scXYGsWWykR//0+GWnAhgk4gIcSWp6aIvdMdr5cYO52T6Kncc+AOsuCtv2cG233JMp7w9l
-	6CXMSyNgiOtM3mpixkwJzY6vPrYNLluqtM1Mk6LRh05zKdm8y5hCr/JjhhPvJNSFT17T4aun
-	0wdFCKusUKuvXJr4NvGvJuZzLaY/1DI/59Asqw630VJv7bp89B9YMBOCdQrzIOL6hc4CoCLS
-	hOPqmr9UOG0lNdGnpHWalkEFs7tiwHvjUq93zumaofgttvzHGQuU73TQ6wrQMjfDlSAfEMj1
-	xx6IuQ==;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8FiMgVn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9693B1F000D9;
+	Fri, 25 Dec 2026 20:44:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798231473;
+	bh=lWn8G8PSTuSwJdq8Nga8042Kxt99MHbFqg+0erKDvro=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=W8FiMgVnysR0KLjIzNSAzvLhMyucWXpmiHWfVyOM9w52GKZd5sW4kwsYiaKGMJdjk
+	 W5crnxPwmzQn8oPCYBD/ME3aJmL36AUwhIRXqrD1cQafje+Fp2wzrkqBhVWOO2yw9R
+	 5/OR2G73XW3gN/OLR1+4/nicoc4cck2E07qR1NgYAHj54TRVbAwxeQJs6YjDdsF0dR
+	 BjrZiPso7qFn3LQuN5f1jQUnFWxVa0WG3eSLFgmY6PNoH/WjYkLCMmjG6/L8YUWTt6
+	 mJuvqXHGn7fY/aEkZsQQ8VT/Umtg3ygCOeWwma0asoz3UhrWOdBVZt4y/D2JipVxyp
+	 I2BCVjUHeYhQw==
+Date: Fri, 25 Dec 2026 21:44:29 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Rahul Bedarkar <rahulbedarkar89@gmail.com>, linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v2] dt-bindings: i2c: img,scb-i2c: Convert to DT schema
+Message-ID: <ay7VlNZgHwKsrcqB@zenone.zhora.eu>
+References: <20261224044634.40757-1-ankitkhushwaha.linux@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,74 +58,25 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 21:30:59 +0100
-From: =?UTF-8?Q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?=
- <barnabas.czeman@mainlining.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sdm450: Add initial support for
- Samsung Galaxy A20s
-In-Reply-To: <sashiko-outbox-288398@kernel.org>
-References: <20261225-a20s-v2-0-bb6af1d21315@mainlining.org>
- <20261225-a20s-v2-2-bb6af1d21315@mainlining.org>
- <sashiko-outbox-288398@kernel.org>
-Message-ID: <88fbdea7ed12cab52863c9192773526d@mainlining.org>
-X-Sender: barnabas.czeman@mainlining.org
-Content-Type: text/plain; charset=UTF-8;
- format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261224044634.40757-1-ankitkhushwaha.linux@gmail.com>
 
-On 2026-12-25 20:29, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] arm64: dts: qcom: sdm450-samsung-a20s: spurious manual
->   __symbols__ node
-> --
-> 
-> commit 95ac1eb289a14746c5a39ee14d6ee904ec52987a
-> Author: Barnabás Czémán <barnabas.czeman@mainlining.org>
-> 
-> arm64: dts: qcom: sdm450: Add initial support for Samsung Galaxy A20s
-> 
-> This commit adds the initial devicetree for the SDM450-based Samsung 
-> Galaxy
-> A20s and adds it to the Qualcomm arm64 dts Makefile.
-> 
->> diff --git a/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts 
->> b/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts
->> new file mode 100644
->> index 0000000000000..98b1c15ddaedc
->> --- /dev/null
->> +++ b/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts
->> @@ -0,0 +1,292 @@
-> 
-> [ ... ]
-> 
->> +	vph_pwr: regulator-vph-pwr {
->> +		compatible = "regulator-fixed";
->> +		regulator-name = "vph_pwr";
->> +		regulator-min-microvolt = <3700000>;
->> +		regulator-max-microvolt = <3700000>;
->> +		regulator-always-on;
->> +		regulator-boot-on;
->> +	};
->> +
->> +	__symbols__ {};
->> +};
-> 
-> [Severity: Low]
-> Should this empty __symbols__ node be dropped?
+Hi Ankit,
 
-The device is not working with erased dtbo partition, it requires a 
-minimal dtbo image with board-id
-to be able to boot, in this case vendor bootloader needs an empty 
-__symbols__ node to be able to
-apply the minimal overlay.
+On Thu, Dec 24, 2026 at 10:16:34AM +0530, Ankit Khushwaha wrote:
+> Convert the IMG Serial Control Bus (SCB) I2C controller bindings
+> from legacy text format to dt-schema (YAML).
 > 
-> dtc generates /__symbols__ automatically with -@ and runs its checks 
-> first,
-> so a manual node triggers a W=2 node_name_chars_strict warning on the
-> underscores.  It also leaves an empty /__symbols__ node in DTBs built
-> without -@, causing fdtoverlay to suppress its missing-symbols 
-> diagnostic.
+> The clock-frequency property was listed as required in the text
+> binding, but the driver(i2c-img-scb.c) treats it as optional and
+> sets to default bitrate when it is absent, so it is not
+> marked as required in the schema.
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Signed-off-by: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
+
+pushed to i2c/i2c-2.
+
+Thanks,
+Andi
