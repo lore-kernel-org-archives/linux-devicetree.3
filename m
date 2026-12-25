@@ -1,83 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798189136;
-	b=xAw/g7JzPEZGJZfq8JKd5Fhc5Ntt6hbYJjRIcPkXOeaU+nBH1O+gOVj+x8cnjwu0g6jT
-	 DEzCMjCe3lex1d69eky2m2V+NSrCESnfUFSyANAhBe3H1k2HX/rK+wrCr16wr3rg/I65O
-	 gtPXYYIBXM3n0qBuk0kitwLe5weusDD3D4PUXjx/0tZdRBe+nfzLewrB8glmX/xin0qWE
-	 v2yEBOQYDa5yEot1Au+vMby96+DVzPLTZS6wkmc85MDjnBC3tU1A+VFjTrozU9JGBtCnF
-	 Ra1QJbeI5SKcg6oX/rj+o1ayGkn5pI4aTInI8fv/SaEATr7l9wS+j+mSLWqOgANeBrQ==
+	t=1798189596;
+	b=HWsggWeisO9ABpeiN0+FZZeRGDBGWkIpdQnJc7voIDkd8dXua/YqczAEqyy4bkZc+95I
+	 SCCHJp6lagbkkwPparCQfnfrb0yBU3y9/cxn0pNT/+NF+XY1w3B0ioVeigOFUDB1b1ays
+	 wzJgc3fYgMZcGWtV8r0KmuK7nwKjwbqjyBpnZZXM4Mf1p76B/HN7y1fxL2CnFJRyzh5xM
+	 ydZOR0MLKHZBqm93zhhZh1PkuIVKTRUWeEqE0/u2+CGRXHnU1huTZujC0wJzI1iBBzE4A
+	 Q/3Nu5nBv61/NAkPUvoqjTopdIOn2uMF9WCcDeK04EPL5/vJGsoxZ2fAAYyPIoR9R8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798189136;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:X-OQ-MSGID:From:To:Cc:Subject:Date:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6G7PJUdyLa3xtEHEp/xfsj9KEWLNY8sBIpJmlvFV92U=;
-	b=FbNmzSVQn/kTlyX2c27sq/lerq8uQHrwJ12VDZQqKNWR1unDKnJjihSZOOspJaf9B+F9
-	 Y1l1Pb+QXCtwd8G2jU4IWnDadQHwVJJU9/R6oi7mxh3xBPDankw3ME+9MCYUJympb5pOO
-	 MXqZEPVHEmWhmJ+Gw3mAl5rRv6wbc5GzPWMKQ4feVColLSg9vodw+9lZfwb48lU6qjtuj
-	 gTY7QfAeiYOW3nhz+Xasi5aCxsXw7USlSSDgRCaY6Kvl9uUFEjU6YDPnnECBnJCFmWVNs
-	 ia1OrWfTdy37hY/LSiM2q5k5ZePZn/q+rv1m8UlQloSVrPLIdFcHMGH5Lep9LCaarkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798189596;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=CRsQGrOIW08Ux4pbLwuMcbT7Hd8+VD1j9vmi/SmGzco=;
+	b=5LC0tJb22zGIGyl6cs39FFmtw4tpTaHcLg1prxIb7OaL9Zn8sOgevGlP7TuXZXnczMzr
+	 yeA/+YnTmTxQhB82goV+QViMb+khaN0WVStmNBDXxz9FnAAVW23Pu7DKthaJWOQH1HQRS
+	 Uq33lEpU4Wl57H3B62tj3K1kum78fWy8vORM5RNVXpjxh9kr9DzxUROrO9KDXONUPcTiX
+	 5RXAFbRJzPCm2sUuEL+GQdX7lTdXvm6E1zOqUqttS70UPcFyZ0OZ/AaRsOOeXOYGFyHeq
+	 Z+dY3PNUcSBrIOanQgLpjmLbPIiyghNsML3XyoO6Aja1uuV8lgDp3Wsf6WQ7mFecnqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vip.qq.com;
-	spf=pass smtp.mailfrom=vip.qq.com;
-	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=kPaRN7Ap;
-	arc=none smtp.remote-ip=162.62.58.211
-Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com [162.62.58.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nI0lNKWZ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RsY3PvYb;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD7C3606A31A
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 08:58:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD7C3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6579606A31F
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 09:06:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6579606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=kPaRN7Ap
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798189122;
-	bh=6G7PJUdyLa3xtEHEp/xfsj9KEWLNY8sBIpJmlvFV92U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kPaRN7ApRGeQfbcFsTsx1ah3G8z36bqmNVDbARZMp07nAySuL7WGpSFmmY8q6ohZt
-	 2n5K1W2XTeEXtiExYs0mON2IZZA3nt0P6oqNZK1ePN6L+aJMyufAyAmCSgXX8UjRz4
-	 PtgdveyQG/2UTiIOKn7c0MMugU6RU/GGCYooGcH8=
-Received: from localhost ([122.4.102.198])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id EA83EA7F; Fri, 25 Dec 2026 16:58:40 +0800
-X-QQ-mid: xmsmtpt1798189120tng362s9o
-Message-ID: <tencent_8947A8C2DDB05D9D71F3492E205903624808@qq.com>
-X-QQ-XMAILINFO: MMwjR1C73eIs7Cej2W7RhRK+EMnZjNRm/MxRboSetFN49umai7KrpLkEvRMCYb
-	 FS17v6XdmdvJN/BtbPuiYA283NWiluxafF/n7uKpqWlW7e+FfrxkpQJEC6XD/cDKElF8IT+zzc9o
-	 BQHfOCDQUVJe4xQDMpClbhELE57T/YfQ1YwQfMUlpRwWc22jvNRiYkD16+MlHtgfZ9hMleNZRMHV
-	 D1T3hSjbGXdj171sCbov2/s405nCSKxYjDbpNfek7m1dlEh3Zx9tGP8bItfQoU5hAq0vnThaaT9e
-	 /slPHbeQkqq46PPBT8Gz2l86zJHY7Hh8+F38mCOL9sjqMJI1FIu0P1/uvGMVzHNuFN431gkZ/vAe
-	 DYrlRbPRsGM/W4smlldYhQosny7mL4gmuYRLUAWHLLT+17Fe/hkcEEWiZDASHlVCwd7e7nyGqgJK
-	 FwEHm0Ee0l7IhnjjI/6n7KL5uO2oM2/UbYNv5tzp1IjPIn3zx/FSLRFpfSnCQIsauVPckeHlA6ng
-	 LVFS8YbR7dSW9NQYiaqSbZoLWwI4pXsUNXMimgVXCXAmdnWNdjpGMld8zfQFmyZbs0D5ZpHumaJR
-	 bevEQTZLEAWKijDs1BxHji4zHwCoM2vhk+Fhomj5KCcDK5rG54Cc1etxAqNeTmDsJUMQ9V3j71Kz
-	 X/fqclT6a2gPUVyoV2rix5ObTXG7ApJ5Dg8R1EETGdtu9U66iW4FhgMdJZuxs9NkFco10YOc6T0B
-	 FZrHbT/oDec43PWjcqqAs9E2NLroA5HbGE89iboYO3T+rLc4LkRfrowdZNq6j2qq9RxJHUGivBjJ
-	 OPcdVjs4stQS1FijdRPr4uO9Rj3G2UCxpFoyTk78ZhLJeY2gv+3yKp5iaEgvuRv+UKrpyYfwExrL
-	 MoKqwOQqlAd9mlydwZ2bqGNQcHELUxKeNQ25wsBD4JQBp7o6CDO/6BhzV/9SR71WL4qsF+K0IEBv
-	 XOvVEftjCi3Go4Jyq6C2eEY4DiNXsAkrfKfA4oNVIYkhWFVHhoa/KVtJWUCXkhQaU7qsc1zCGAOo
-	 GXlyomSt4FvcY/9lIunfhzX8nJrURJTqPGTNeB+u+ImxzVsetyeYXmafzTYqzFIF1I3jWZZQ==
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-Sender: pnut@vip.qq.com
-X-OQ-MSGID: <0fa2286b51c2740b57332a6ea3fa624a@vip.qq.com>
-From: Ruiqi Liu <Pnut@vip.qq.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>,
- devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH v2 2/3] dt-bindings: soc: rockchip: grf: Add USB mass storage reboot mode
-Date: Fri, 25 Dec 2026 16:58:39 +0800
-In-Reply-To: <179818817042.33409.33747274689612406.b4-reply@b4>
-References: <20261225-b4-rk3588-reboot-mode-v2-0-0135b767204d@vip.qq.com>
- <20261225-b4-rk3588-reboot-mode-v2-2-0135b767204d@vip.qq.com>
- <179818817042.33409.33747274689612406.b4-reply@b4>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nI0lNKWZ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RsY3PvYb
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP86HY52973299
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 09:06:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=CRsQGrOIW08Ux4pbLwuMcbT7Hd8+VD1j9vm
+	i/SmGzco=; b=nI0lNKWZ/aXh/zk24NivFXiTLuQ4SuoyL3eL6mWx1ZWhECKJvjC
+	Ke1oABz0ipdVk9eaeO7cic3Dbjqyo1HC9R9sPY8wIwCIROdnFC5KReERydbnR59r
+	QMdlP+o2whjhHQohhtG+zCnVsmD9yACSQ77FDe3Xv6j/fO3fUT7BnqMcrZO9zpti
+	NbeuNsoZ/PBVKiqObh5GA3dp3sc1vmBePC3DnB3uKVd5svkn7lCLpwoZk6Rw4cfa
+	BuI4lYnDRvDkUMXKywmSxnPhrPk7qAyTvtIWEkAJBl3VwOwxIwDxmckUhYycDv5b
+	0cq5HcrTGocLlz6T/GBqsD/wdE4pIPafhZQ==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js9g01esq-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 09:06:34 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-9531f865af0so638521385a.2
+        for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 01:06:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798189594; x=1798794394; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CRsQGrOIW08Ux4pbLwuMcbT7Hd8+VD1j9vmi/SmGzco=;
+        b=RsY3PvYbE37UjxQPQ4pENAj8YCyLLfWyacW6Ktw2YoLBFu1IcRn66OgBlLDrZX+STy
+         +5ccuLqlxaJBGkk+bHWnwnaKfmFkoD5X4ohhaiDUyfQxu7uPZ8FVQ4frFnPNDRZoo9OS
+         /Rdlixa+vIIG38+IybwywaLUHc+juuFz3QDYEegWE+JWsBasqD9F9Pb/T2J9PUDg3r0s
+         3rSGgUlw0Fgo+Hy/5cUQCC9n+XAi8/uguJ25My1Kzh3PwU0qZ8nZDEWAQl3VefLS7hWT
+         otehymDokNx8ZblDJGqienlRnL0GfxhjMUa0/Lp/1kyJWuD2ARhIhl9rHYARb8aqUPuQ
+         j0EA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798189594; x=1798794394;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CRsQGrOIW08Ux4pbLwuMcbT7Hd8+VD1j9vmi/SmGzco=;
+        b=kp/LCmtIaFtFAfRLljRzAgWWVasvZJFYQUnJvS0BCi1er5wyh3jb5X01hIHHoPEmQH
+         U4tDr956zHwf73i210ngYcvfZdgCQA7uE5NAaPbEXt4hDxdvBRXvLR+z6c9NFVWT8ujG
+         csIAyIsEqWRivhSlxVDtJOi81acENedS3EhZfoT1IkT963ltRzwVuTQG5r810PhnjKku
+         GcQYnRSrd4d2DjrSNv7mGxgUW6kxRpP3LjuabrVRJNv0Oj+GwXD5YogqN48CZxVDnugG
+         bMHb9gMrvjSMfnce3comGjOQqHHE1aVc/eS5iiG+NSlpBQRy4PT09CNRpvG+jWy2M5S5
+         eSuA==
+X-Forwarded-Encrypted: i=1; AL+hErEt+/nWVXgiCVXjfZW046NqgXBmbb5sX1RbMKr9K0ABeKrUp45Vso1v1I6EXoRllA5CeZeDf/oxMrY7@vger.kernel.org
+X-Gm-Message-State: AB4q+uGr/IeuPuG+9hXenhtlrJYuQVsWLhbxp5f3sO0DcRH3zRWwUpxy
+	47mafAuZazZNfZta3dnzHf61/cl+C8lCKbrl9OpOQPGRaw7s7YeUYBAKgBDnMPZQ5KrZ4N/Fj7T
+	8LpTn1EveB62pbqlOZQu71IVO/UyATnn9V1ruYqHxSQKp0ZC8g8j5CbAaE5BHmeu4
+X-Gm-Gg: AZFdTZcuHaWKiKMlUqPRdraiGQyfahTEfz7zdq6AMVJY94Ml05XOr5qDVazSmoCcg4V
+	/h/ltZ3m5Xs6R+HSO7+L7WVwDwAbycGhmsNeV3IuwybQNRETDdlaq00ElenGbxBGtBRBahphpT+
+	zqJGmJtwLFnVzkOxUhWq4+DTXuyE+DwvJmQQd+N6CiWc0Sx+JhykHcUVZ8BJ0DaPtIsrVxhMUUN
+	G1QU38pnQRwfm3vSFZoyYagkAJiqNLZil5OTr4FttqruS6zJoaFIzOOqdRlXXpPr1lIGhBSGx//
+	4EC0kRz9fcFC/40E+SdO0xKCqA2BAPMKoqkXi8wpgDOrEgKzTSMloif9CjO9h4iEA+WZ8pC/J/u
+	3f/SY0qDHv4fjRgTcPYZYt1cDvhxsJXxCm0+cbq2fpc7fIqKkzwNtBpLNx7cd245FFm2Ks+pX+U
+	AGgEA7l7mVuVPOrU0rQBfkrlzrelLB83nyaYI=
+X-Received: by 2002:a05:620a:258f:b0:949:94ff:9967 with SMTP id af79cd13be357-9562c000a09mr1902378785a.82.1798189594012;
+        Fri, 25 Dec 2026 01:06:34 -0800 (PST)
+X-Received: by 2002:a05:620a:258f:b0:949:94ff:9967 with SMTP id af79cd13be357-9562c000a09mr1902373885a.82.1798189593470;
+        Fri, 25 Dec 2026 01:06:33 -0800 (PST)
+Received: from quoll.NAT.warszawa.vectranet.pl ([2a02:2a40:7e76:200:8f25:f83e:5cd0:769a])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f3312sm526815866b.42.2026.12.25.01.06.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 01:06:31 -0800 (PST)
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+        Peter Griffin <peter.griffin@linaro.org>,
+        Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        linux-arm-kernel@lists.infradead.org,
+        linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH] dt-bindings: arm: samsung: Document preferred naming convention for compatibles
+Date: Fri, 25 Dec 2026 10:06:25 +0100
+Message-ID: <20261225090624.37619-2-krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,32 +122,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1857; i=krzysztof.kozlowski@oss.qualcomm.com;
+ h=from:subject; bh=fIK9OSXdJH03+X8tHcRDnBbP46Zh0QoHyJu6ytG0j6U=;
+ b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrLjIQzSkJ9D+GGEl3MW6cuXlf1T9Od7q3rGN9r
+ fHstvbF882JAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCay4yEAAKCRDBN2bmhouD
+ 172RD/97r+L7harejH+gzy+NBZ6SP8+EzjZ9cOir7JoSNUfIf7KpH8VMwoKI8X6HhNnIl6GAOjp
+ YI1PPz8on7xPLB7xDMHVv6AnErFlxjVxZns1uxd7xah36TCCy2p4suF6PfTnQlrNlIxOSwF6WiK
+ CFrpE7S4ncGcQ4p6Qq60/HDBlIFTHeI2CC7r3m1GhlMw1aKsxS7v4yf7hxme+MoM1hCCztvhAnp
+ CpqC3FJBMeY3bEwmmVVR3W1+TLqoVUpZM7H/IwnZbhWpi2Fbjh1bnKmSo+cTyqFCRUBkZZT7MB+
+ 7KZ3mRwCgW1fWgfoO2wfpalOF31m+bhjxfhvHF31EoXe6nXT1kKLibcpdnV4h2SW79lSAfPMez8
+ TYPYci9JAb51k3EbRL/TDNsgqnYzkuXmnve9ZHKWBzHuCIyjhBsnCnFGOE8CpY+tsiZXxCpQYUY
+ a9FWJA7iEZbmV6Xnw0iIZHMo/qo2Lk1SgmWE4Q5GhcPhSIgzKCbLewWUoowJ1Uv+zrqZQchh3WO
+ sunyT/4gaHqzRlKUP0HbhIDBwpj7yYT0TekgYc0VbHpDY8fOa+jbGrCGaGX9YRaGuSR16/SNnAz
+ Oa+hmzbIi/iY0fovsIR8rxX1FXp1bpyUAs6pz9jVMRCoTq3ZtGnp4as/Xi4WRN4X8oVm9FcO2qY uV161HwaNAGT47A==
+X-Developer-Key: i=krzysztof.kozlowski@oss.qualcomm.com; a=openpgp; fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAzNiBTYWx0ZWRfXyNbjF1qBlsEQ
+ RmADYurAOkuuA59bXT/I8rH50/LkPuwoIPCuC96cis8KRbEdeTtcRu6kiPIr85AidH8wOBfJarL
+ u/trZn6D2JxnMU6cYrN6zkZ7Jpzxxfk+mhpByRP2AcvFbpBUnbtxJDbCCbhwPbNuD53uJq9p7AW
+ hyJekP1NRrl5R3X9/472yioDhMeax4ESTCtf6L+fGHE6Oit0t8TSabRus9ptu9XsKh78JcIxO9x
+ zqbv1Tb3u1684PFIDzBvMfkiDSubitjSHjIgOK2/DfPySf60nGo9qOje2m8jSM5Si1i4EY5Lfkd
+ gpvveKeNcBTgWSxBq8A4GDVgpVI8F+rQafDCHlSjVCfR+r3zWOm09QQzj2dVc2BzcH4UScrmPmI
+ MJA/pSDebpdHt9LW94ZI3aow+g4BlgOFejKGRVZjFje7eoRjRfZpbqFvHx3hslwn8Ltwh0RbfkP
+ GTv/X2nP98qQWPe1YXQ==
+X-Proofpoint-GUID: MAYrgRcmYgjtKM2wMqlJj9sgh_OBCcvr
+X-Proofpoint-ORIG-GUID: MAYrgRcmYgjtKM2wMqlJj9sgh_OBCcvr
+X-Authority-Analysis: v=2.4 cv=E7ZYNqdl c=1 sm=1 tr=0 ts=6b2e321a cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8
+ a=eXzIMewI1v87hcfJOacA:9 a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAzNiBTYWx0ZWRfXzfuhZP7cN5Dv
+ 8sce7eYVVOMonKqhJgBK5a/0eXqQ+kH3+SXZaFvF3qJuHgSWgP7CAYtbtlilGq7GX5DRT4qU1sX
+ NVQYZHrR9hMu/uchpMWV3+WPFj8b5M0=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-25_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 bulkscore=0 adultscore=0 malwarescore=0
+ spamscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250036
 
-On Fri, Dec 25, 2026 at 09:42:50AM +0100, Krzysztof Kozlowski wrote:
-> No, ABI is not fixed. Whatever bindings U-Boot contributors wanted, they
-> HAD TO consult it with Linux first if they want that to be ABI for
-> Linux.
->
-> rock-chips adding some random ABI bypassing Linux is therefore not an
-> ABI for us. Even if it was added in 2016.
->
-> You never responded to comments, so I need to keep repeating myself.
->
-> I will not repeat more, just NAK.
+Samsung changed naming of Exynos chips around 2020 and SoCs released after
+that have marketing name which does not match product ID register in
+ChipID.  A few chipsets were accepted with such marketing name for the
+compatible (e.g. Exynos850 reporting S5E3830), however preference for
+new devices being upstreamed is to use compatible derived from the
+product ID.
 
-Hi Krzysztof,
+Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Apologies for sending v2 without first replying on the v1 thread to
-discuss your comment.
+---
 
-Understood regarding the DT bindings ABI policy; I will drop patch 2/3
-(BOOT_UMS / mode-ums) from this series. Before sending v3, do patch 1/3
-(rockchip,rk3588-pmu0-grf) and patch 3/3 (rk3588-base.dtsi pmu0_grf with
-only the existing standard reboot-mode properties) look okay to you and
-Heiko?
+We had different opinions and different choices recently. See also
+discussion at:
+https://lore.kernel.org/all/CADrjBPp+fyNoPdix6=Wp4cDCRFq2Mui8NS6WENejcHn+H1M-jA@mail.gmail.com/
 
-Best regards,
-Ruiqi
+Latest accepted SoC was by product ID name Exynos8855 (marketing:
+Exynos1580), so shall we continue this?
+
+Currently upstreamed is:
+https://lore.kernel.org/all/179818892435.33409.7695376578219695679.b4-reply@b4/
+---
+ .../devicetree/bindings/arm/samsung/samsung-boards.yaml    | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/arm/samsung/samsung-boards.yaml b/Documentation/devicetree/bindings/arm/samsung/samsung-boards.yaml
+index 40ccfa7fa0ba..0273e6156f0e 100644
+--- a/Documentation/devicetree/bindings/arm/samsung/samsung-boards.yaml
++++ b/Documentation/devicetree/bindings/arm/samsung/samsung-boards.yaml
+@@ -9,6 +9,13 @@ title: Samsung Exynos and S5P SoC based boards
+ maintainers:
+   - Krzysztof Kozlowski <krzk@kernel.org>
+ 
++description:
++  Samsung changed naming of Exynos chips around 2020 and SoCs released after
++  that have marketing name which does not match product ID register in ChipID.
++  A few chipsets were accepted with such marketing name for the compatible,
++  however preference for new devices being upstreamed is to use compatible
++  derived from the product ID.
++
+ properties:
+   $nodename:
+     const: '/'
+-- 
+2.53.0
 
