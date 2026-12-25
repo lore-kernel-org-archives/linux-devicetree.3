@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798187302;
-	b=zhTrb35kVy8ibpfyQbRIqBXQZP5lMQTTe1O2fR0EV+B3xBuZ24jOLZ6/GlobKoOlVwGY
-	 h46dD/YfqmaaeyEZSH+K4T/5udYVy5iSwURNoGP2+HEu7rSKeMc5RAQrPuo6RwpmZtGSh
-	 SFNFpw02mLEKE8DTSJIpK07kK8mRUfqhTlBBB6L8sbGoP+/FUZDFyj/XL24SvZW7mW8CW
-	 AKJNpiQKtkvHTpFFP/pYLN9UuwwxeY7Z5w+TcrojbBlaTY8Tbd6ux63Kr154HKTkqb/Ew
-	 w1VY33irU1ymz5baZao0K/dwz/6XRzS41yr6Zww6/sXONIVPXiclUsTN5tEIcfH69Gw==
+	t=1798187775;
+	b=hV+f78b8zrii+lcrNAO0zAxpNxJvlkiK6Ji3+vvXoI7uCampglorLyJcm0QNQDM068iU
+	 HgNPHTiZI8ktLIeMAwY5I4x20EdcE925QC8y2/BvzBdCfoS4YfISP+e8xlNzaAKJgIU4O
+	 PS5aH7EnFQTDYYiOBbqKOgjRbm7AvblVNVxo9Yxe+vGIb082+feUDpV/mKFC2r516Aa8L
+	 GTgXsd86FMINl8DD/TZFotyclvddaJ6iazDbVaLqoXha2CMu49RItUpABVIOvR05hp7zB
+	 C5FUvhmLLO7BtPw34ScZGq5QyrXummPnR+8nhHiVMl8wZW+eJRyATa1wc/fd3msOWfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798187302;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DNU0nPnZgLrwoSihmMaEm3r+yIHk2+NWyUNODXXIH2M=;
-	b=TC/CX76VNzO8H+/iMrvRsqNih0bg1t2wCl2U8pfXshMpNItzvpBsFz29ie+t41md8jKJ
-	 +0pZkyGbw9C7DFN7mQz+JG5rDObjP7U0pB53ZULm6qinqSORo+y8SCeuaJyzcy9ss0DwX
-	 KZs/U6o+zN87PpvWNYfF5f6FBWABifUCZjT3SoNIyZrFmnH4RWbJs4DBgoSus3iinhlQh
-	 phEgJJC1sFh2mQhl3PrQNjKd0W42uJW26EY716ib+CcpOy6uBdoS6gtJrk2q0wtlZyWrx
-	 nTJh2Sx4/NjjJDntBCgaU1C/mGy/LqrKdyDR3EwUc7apbLu5sZ4NoQ7l/3ETd4nJbXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798187775;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=ZwmHlC3vrdKS/Eme/yj4luxM9O8ANmJ4ij0us8qLqQs=;
+	b=ZjP7Y5xj5TXvytTAMlDeX0+gdm0xSlT0lkWv5y4M0fYxMkYU8BA+LADqv1c59xletRWn
+	 VCZy+XbKh3ZmA7Dgf7nqtrrWLYtf3dXjxZ7QJ9+6v2obrdGqP4PxZ2O9CkV4faAhOmHEh
+	 5glecLthqdIJ8W6z1Bxp0GZ9hrKF4FCu9DjrghwiduRvjDtMq80F+xx6uvJtp5IdCGKyP
+	 Zz3bbqF4zfgwbdwmu+XKCKKaXjm2FFKxrCliOESZHl51kF4m6qrUsOJjVhhTWm0gjCEWN
+	 vfaUO+vnbaHUsV6W1GFdfcT1TazCsQj8vMVVXCesqf5BrkOW+5RXALbadmafN86nh7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM78wgSr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SW+i6pdP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F41606A31A;
-	Fri, 25 Dec 2026 08:28:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB0E6606A31A;
+	Fri, 25 Dec 2026 08:36:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM78wgSr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C4C11F000DA;
-	Fri, 25 Dec 2026 08:28:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SW+i6pdP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3679A1F000D9;
+	Fri, 25 Dec 2026 08:36:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798187302;
-	bh=DNU0nPnZgLrwoSihmMaEm3r+yIHk2+NWyUNODXXIH2M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fM78wgSrKmdRg7YHucf58tl/YQDxTbZU9cEUfWD/b+1kpZIBpPuIZCQZSri9K+u97
-	 X3IkozTiMREietAKtoNEy/lF34ng6C+R2GCR3Qu4VsqWIqNWGtdN5rBj0xFLBUeola
-	 rvJZFHfw0K7YotdCF8+XXKdAl6Do8cCFtj75vvcp0G8MLksiJJEP32h4FvIT4PVV+c
-	 rGO7xYxDeswibNpGQQSn7A6SjBM5Phs0r1TmWM56zXMqATVLSlApbDAeM9dXnhrJ/w
-	 wyEQ5vBFNjBQF6XU8mREwNxn084tiFxvaW2RVQiuklh1CjiCYsy4xOpskGbgCftZoD
-	 x2DihBffJIl8Q==
-Date: Fri, 25 Dec 2026 09:28:19 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Adam Szyma <adamszyma@wp.pl>
-Cc: andersson@kernel.org, konradybcio@kernel.org, 
-	konrad.dybcio@oss.qualcomm.com, val@packett.cool, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] arm64: dts: qcom: Add support for Dell Inspiron
- 14 Plus 5441
-Message-ID: <20261225-infallible-gerbil-of-pluck-75f8e2@quoll>
-References: <20261224134354.37472-1-adamszyma@wp.pl>
- <20261224134354.37472-3-adamszyma@wp.pl>
+	s=k20260515; t=1798187774;
+	bh=ZwmHlC3vrdKS/Eme/yj4luxM9O8ANmJ4ij0us8qLqQs=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=SW+i6pdPWVqBZy5nuD3/Cw63OyUe6scp3m/Ikb0EZWBESyHKaKTHa34h3oIj58iIR
+	 mWPNF0j3f+iXjyq3fl1VD2A25DI8n5blb16/o3NhK8Dh2s/rV7HdIuBS+z8sDo51B4
+	 iiF42pvFDhJmwTTSX9u82dEnoW0pyR0t5a3YSN+UWByF2jyRsyuu1X4exxdWdggVAb
+	 MYXxfiXkujEy53PvW23sWceqenUjhD8AIRTRFJlB93tCLJ6WnsXOVYcHJ3b13pALvf
+	 g7QTlKpacnAf3VSoUxXT1TJuRw4U+0XQFV09OUID7nOAzFuvEynMxZM7ESmE+/uU9a
+	 I7WSK31a3Pxow==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,27 +49,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261224134354.37472-3-adamszyma@wp.pl>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 1/4] dt-bindings: display: panel: Document LG
+ LH500WX1-SD03 properly
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Thierry Reding <thierry.reding@gmail.com>, Sam Ravnborg <sam@ravnborg.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, 
+ Svyatoslav Ryhel <clamor95@gmail.com>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261225-lg-lh500wx1-panel-v3-1-bba2e4f7432e@gmail.com>
+References: <20261225-lg-lh500wx1-panel-v3-0-bba2e4f7432e@gmail.com>
+ <20261225-lg-lh500wx1-panel-v3-1-bba2e4f7432e@gmail.com>
+Date: Fri, 25 Dec 2026 09:36:11 +0100
+Message-Id: <179818777172.33409.10935442278750210318.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Thu, Dec 24, 2026 at 02:43:54PM +0100, Adam Szyma wrote:
-> The Dell Inspiron 14 Plus 5441 is the X1P64100 variant of the Inspiron
-> 14 Plus 7441 and shares the "Thena" platform with it.
+On 2026-12-25 14:15 +0700, Alexandre Hamamdjian wrote:
+> The LG LH500WX1-SD03 is documented as a simple DSI panel, but it needs
+> an init sequence, a reset line and two supplies. Give it its own schema.
 > 
-> Unlike the 7441 it has only two speakers, both on the first SoundWire
-> bus, and no touchscreen. The panel backlight is driven by the PMK8550
-> PWM, as on the 7441. Audio over
-> DisplayPort is wired up for both USB Type-C ports.
+> power-supply becomes vdd-supply (2.8 V) and vcc-supply (1.8 V). The
+> only user is the NVIDIA SHIELD Portable, updated in this series.
 > 
-> Assisted-by: Claude:claude-sonnet-5-6
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
+> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+> ---
+>  .../bindings/display/panel/lg,lh500wx1-sd03.yaml   | 66 ++++++++++++++++++++++
+>  .../bindings/display/panel/panel-simple-dsi.yaml   |  2 -
+>  2 files changed, 66 insertions(+), 2 deletions(-)
 
-Please run scripts/checkpatch.pl on the patches and fix reported
-warnings. After that, run also 'scripts/checkpatch.pl --strict' on the
-patches and (probably) fix more warnings. Some warnings can be ignored,
-especially from --strict run, but the code here looks like it needs a
-fix. Feel free to get in touch if the warning is not clear.
+Looks like valid sasihko comments.
 
 Best regards,
 Krzysztof
 
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
