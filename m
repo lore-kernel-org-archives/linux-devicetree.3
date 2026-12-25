@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798187115;
-	b=hRjBB0G/zc4SVrgqGUWyn/OcpraaE9c7CKzhypYsVfmYByz0yM9ChcKcfvs8y48tUy3Z
-	 oH0hCyNzIr9Rn+lsSFrlvWSCbAOa3g3LOyFVWolwGUyt8sXqKILWoSXUs1Tp2HCmQ9wHh
-	 24ggtLDgEuQV8bvTehsoDJ7NhiuH9PxxEbpzcAAT5d5WnGl9zEfs5m3xD3yZ8twr4hhA7
-	 xmjJEu7Vq67iHojxXTsvFGjVhTAXMmrybWmBbufVQY/yOTLd24wB27dtvC3GFU3Srl729
-	 2tk6aTzJ7gYzrfXLL2dqXE4hark19K61zXeTtfe3bUtSPPWXBlV+THCax0z3h1zllpQ==
+	t=1798187278;
+	b=fDWC7Igi3K/mZLvBqeIUOzlhhPKq0BRRs4kYj5CmC9YHY1NiJrlUWUjRBxy1DA070aNH
+	 rvYja8Z+hP2aoPKTJmb8pUWz+PGZ7dJqFSNhVzBt7Oy6zFbAtOYuURCW1CDAuNleKYLZQ
+	 QEJmdX+Vh42HXq80BWblQTMklmxulxEsDx33EsRS0KLyYybiNrt8srw2k5JrwiAVgGUOz
+	 D0b+tI6jzQVVjEGm5/76/dMclgn8whjBM72/cpgRkitNkb8I8XrwjWj408I29Grd6ueb9
+	 8dV+XHCZC9ubUNwbGoHQNUovyrPyVYRD0DfxAB7g7znRSB/W6HpfK53lt8ScWLum3Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798187115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798187278;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yzrfAfZOluIOUponT4tIf5mg+2Uy+6A+vgO1aE1u5aA=;
-	b=SsDcUsYO1GM7RXY4OGfV3txDBdPZyBQcZdh5w+uapIS7vg4vcBN12nbCxGFFgSYrJ7wI
-	 iihDAwOV7EC8mJOm6No2MgH5g8bKlgbbsUc+a6ZusOHclF/XFNXtZ3hklYQc6rAnwa06M
-	 F9jgSFddxiodLYSlRNrYzStXNkwcjxRbPiPA99Z4OEV4GkoDZwBgRsHyVm1/LV9n5Dx5z
-	 ki3ppNWI+NXI+8rYf3b104TyV8uq6uoXpr+ncHhZypNfgAfIaK0+dPGjfu/J09MN/5Jk8
-	 RsY/DUTeKgGeuh9CxyV7Rd8LMVj+9x0vK4szc6dvGPDZqFwOe/9cTOaUta1U1whB++w==
+	bh=onTBW8yyASvaKns0DrSv7ZQWr8HH4QM1tlraOWdABFU=;
+	b=KX74enwK9Pshaiu4XEwM3N0FHqXsqxqAxoUnzwsafT3SIg90IB1bbFLEIPBH/j1rtu0c
+	 lVfDuF/6IVM9bLkJguWDPyg8oR4ODHTzEBaWNPvJ+cKRAOwvP59LGwcmoJA76LRTN8M0d
+	 AI4xTYYTZcQV2btFNch5E64If61QiMQLF81/EMef+OZPzvgslLkG8WNy7BmmhjQJltiwX
+	 IYlgqO8jV1NMfjHAcKYLvoee/N/AnLyzVFvs+RhXozLNCakJQ4CmYrIaJBrlwH9dBhl6w
+	 XfRmd7W8G0HP9xWG+nFqx498sq3bx42QouX6laczIHKGOKNuJIMEpFHn8aYTdDRcH7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbzCqD6B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oue2YYYr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC410606A31A;
-	Fri, 25 Dec 2026 08:25:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F49E606A31A;
+	Fri, 25 Dec 2026 08:27:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbzCqD6B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBEDA1F000D9;
-	Fri, 25 Dec 2026 08:25:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oue2YYYr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 663101F000D9;
+	Fri, 25 Dec 2026 08:27:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798187115;
-	bh=yzrfAfZOluIOUponT4tIf5mg+2Uy+6A+vgO1aE1u5aA=;
+	s=k20260515; t=1798187278;
+	bh=onTBW8yyASvaKns0DrSv7ZQWr8HH4QM1tlraOWdABFU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nbzCqD6Blwu9OTlm97oLnXcJRa7wlxUxtV4xv+PaQ1cNqeVmg5ROhMR9QEMQN8uWg
-	 Hq3rKZXvjrNXXt6/0FK3CU+oB3FPyxGJtnlzbz7M5sVns5fniaefqzTfDJWhGjCj36
-	 ljz5sz2h/CEaMExjHFc7QYkhF1Wav17OdMn/9BKf7eQZxPkEo/XZk30ew3nhFZ3yii
-	 x3MLZpILwjcEwkQCt0FL/d/CgSOgAdsxGBvHvwuGdDpxPLvEGqpiEQ6xQI67Sanv9B
-	 tSUrirFJTOr8hDVr5Vagb7Cf1gye98kzSH+aFwjT917yFeFlS6piKWh7fgPyG9kph8
-	 sJc72kwF9yWxw==
-Date: Fri, 25 Dec 2026 09:25:12 +0100
+	b=oue2YYYrdoJG0q+eqNMmwHXhXBUvXK4MoNDbUru5JugvW35GheuClqoirLYwd9Kvm
+	 w0syXsh02WaO+XuR6O1N2deX371BegSg80a25ioS5tFbH+LslnU6+a8e6mb5T9NtcT
+	 QqotxtlYwfXV/tsK0wEXt/eruFcCjx/PAV+yTcvds9g8lSIcuf4RYJKSoFE6tT8eMC
+	 gk7jR9YV926CjSJswoomk2vneEY+QJjxUQziH4CNRuJHiOhSMkPc3XiFjx8iVHY05+
+	 70BkHdJd9tS8sDEWp9pz4fihSYKJCktg96YS3NV4Xc8bH3QBv7dGVd9h7NB4b8bvhT
+	 XNjQtZ2wGTlZw==
+Date: Fri, 25 Dec 2026 09:27:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, 
-	Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Balakrishna Godavarthi <quic_bgodavar@quicinc.com>, 
-	Rocky Liao <quic_rjliao@quicinc.com>, linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 2/2] Bluetooth: qca: add QCA6595 support
-Message-ID: <20261225-white-tarsier-of-pluck-ee6bb0@quoll>
-References: <20261225-qca6595-bt-support-v5-0-e46f548b0d61@oss.qualcomm.com>
- <20261225-qca6595-bt-support-v5-2-e46f548b0d61@oss.qualcomm.com>
+To: Adam Szyma <adamszyma@wp.pl>
+Cc: andersson@kernel.org, konradybcio@kernel.org, 
+	konrad.dybcio@oss.qualcomm.com, val@packett.cool, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: arm: qcom: Add Dell Inspiron 14 Plus
+ 5441
+Message-ID: <20261225-cordial-amorphous-gibbon-4d4adf@quoll>
+References: <20261224134354.37472-1-adamszyma@wp.pl>
+ <20261224134354.37472-2-adamszyma@wp.pl>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,22 +62,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261225-qca6595-bt-support-v5-2-e46f548b0d61@oss.qualcomm.com>
+In-Reply-To: <20261224134354.37472-2-adamszyma@wp.pl>
 
-On Fri, Dec 25, 2026 at 10:09:40AM +0800, Junlin Zhang wrote:
-> Add support for the Qualcomm QCA6595 (Genoa) Bluetooth controller.
-> QCA6595 is a UART-based Bluetooth controller in M.2 Key-E form
-> factor. Power sequencing is handled by the pwrseq-pcie-m2 driver.
+On Thu, Dec 24, 2026 at 02:43:53PM +0100, Adam Szyma wrote:
+> Document the Dell Inspiron 14 Plus 5441, a laptop based on the
+> X1P64100 SoC.
 > 
-> The firmware uses the "gn" prefix: gnbtfw for the patch binary and
-> gnnv for the NVM configuration. The chip advertises wideband speech
-> and valid LE states capabilities.
-> 
-> Also fix a whitespace error in qca_power_off().
-> 
-> Signed-off-by: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+> Assisted-by: Claude:claude-sonnet-5-6
 
-Same comments as v4, v3 and maybe more...
+Drop
+
+Please run scripts/checkpatch.pl on the patches and fix reported
+warnings. After that, run also 'scripts/checkpatch.pl --strict' on the
+patches and (probably) fix more warnings. Some warnings can be ignored,
+especially from --strict run, but the code here looks like it needs a
+fix. Feel free to get in touch if the warning is not clear.
 
 Best regards,
 Krzysztof
