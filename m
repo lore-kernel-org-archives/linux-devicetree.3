@@ -1,56 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798165115;
-	b=HoTKI4A+PP1mdNGMaBimNHdB3yfM0YvvMyUdPgFmNwpMPy7D/Kpf3P3Vantc9/LTv0EO
-	 McfzMZKLB1q1OM6WqnEfPYWpmjMEBJ78lULv8h0SO+zkMgp9m8EcNF4SliQXOHadBOOit
-	 1g4RoLpqga69kL3xZi4NbgR6t1WtUhAFhxiCY/GU2gzVpnOQ2Ba1wKjnq2QRZhALS1Wrf
-	 k3h1bm41JRNXKb2F7++bGC++mX6KKDuP8xTlWG7mAF4zxqsT3kT7GgsNhFUd1x0sxkYSm
-	 UzwD5D8YIUGAdaVcWP7lkCoeWTV5bTLjsy4jPCSvPabv4nl024afHHjc+T6OIKNmYKA==
+	t=1798165216;
+	b=wNR5fWkxySyLnbZ6rjBydCLctb1jJa+e9HB3NKOuOvhb199Kkzyqp5DHl+5SCZcOvGwZ
+	 fFD0uLOHrIvnM72YtMM3Rru+qR+t5bnyAe/JgTKDZpiamrpxDwD7s3Fb2tF5oxQNhvuzB
+	 ZskRvL6SUTv7U2z8HxSF3E7GBD0QQZ1PiDNv/f4XgPNmd3pEUXLLsTySV3m75f14rs8EG
+	 NEfIYnUxI3q++8BVX3vzy1jYriPbkn7wEW5vekcpJE9PIqt9TWIy8i8ztJgHxFCsiSMpm
+	 /5pVroMYGJmLEs5fwvPEGrCE56MVtp5QX1vmkbrNR9Qo7czHfB8uB9640vMBrOm61xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798165115;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jqnkTg1jEQ4sWZ08WCDmlatd50ScofqC3K+TN3chHJ8=;
-	b=WBE7Kkm7mX55u6pWSY/7k95wGO5spIJDfDg0f/y5rd84MpJJgF4aVsSn+odPSwMzfej6
-	 dR+EB2JirWqSOotdwcftXSRcpNMJ2cNsC3dve42gpRzN+SoP/Lh9w+Vfd7hSvrKQmFn3f
-	 v4v2fZnf0ki1wsMHQDUqPSWnFw/14Z9J7LfrADJQGmVFP/LRPDYduFsNshJ2rvvzKIkq5
-	 i27GUbyez9FnyCHnF8WpjCs1PgTLarFJ4kn0Xju3ZJdOAUT4ftBfc85VDMvN9czSLHeH5
-	 11iewFfr9oJ1HPf26oo2TxqkSirYtblOIi9d9ggq354aE2cVBeytZCC8KTHcRyP4dow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798165216;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=++eiznmvzc5fB6e5GeLl061iJLyFq2nnV9zZq1ZJL9o=;
+	b=sOH7mxBCTEWC2t+uNbcFuDM64NgzuKNMrAHSUZCN/tt1aSeRhBGNkyH+Yyb/eE/yX8mY
+	 qqpmWXeGfIFode/KmJ0Ckg9InGkGNl6+uhe5td2qC4hWGqejVre7Nhh4M99lX34+p4SVx
+	 XFbAkvYnBDJj4Q/yM5jBIwFUSkgoLnWuWmY+bwvQX1+dnrBnvLeeaaM8vT6pPw+KZJT0P
+	 /MK6UPEcnafa+BCJl5XlnQAgJoSMyui5bxV2wpjx3rH7PmW8Wne3NAe48gMK6Otx9bRQ4
+	 edlG2Y8Q7gY+XL+4AY60xwoQF+ul0V30dxNuevu1fz84nBskEpLGfn0SLmvJnRXkraw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVpcS4Ng;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NPE+iOvP;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A4F4606A31F;
-	Fri, 25 Dec 2026 02:18:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 78268606A31A
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 02:20:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78268606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVpcS4Ng
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7DCC1F000D9;
-	Fri, 25 Dec 2026 02:18:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798165115;
-	bh=jqnkTg1jEQ4sWZ08WCDmlatd50ScofqC3K+TN3chHJ8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kVpcS4NgbuPxXq3kuG2vPGWRzkzV7Vvtl6ACwfpe5I3EHZSnQ+1MVe+sh7r7wkcQi
-	 xBiWCDFdvy1ljdUN7S6XejmBabfgIqGX/rAWOoiDMvlnyfR/eT8lUxTZQnBMJ/3RFs
-	 fyfbRuo13kAvppNFXx5TtRl83wu4Q3AXahCPfPuJwm4rzjVJpZw6vveb9C1X8Z0+79
-	 tjWM8y9Ak3ZZhhMsey0ibfUud3Dx+bOZEIRpoU2CWIY++LJPvnDL+KUl51ypDm1BA3
-	 V096UZ0IjwiggJPfHrIwSqAG0kbPlSydv0dTtXUrzdw4xZ6LysXvaxioQWf6yU/L/w
-	 lUKm78/2SS8Rg==
-Message-ID: <sashiko-outbox-287852@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/2] Bluetooth: dt-bindings: add qcom,qca6595-bt
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Junlin Zhang" <junlin.zhang@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225-qca6595-bt-support-v5-1-e46f548b0d61@oss.qualcomm.com>
-References: <20261225-qca6595-bt-support-v5-0-e46f548b0d61@oss.qualcomm.com>
- <20261225-qca6595-bt-support-v5-1-e46f548b0d61@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NPE+iOvP
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38a2a394335so4393568eec.1
+        for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 18:20:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798165216; x=1798770016; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=++eiznmvzc5fB6e5GeLl061iJLyFq2nnV9zZq1ZJL9o=;
+        b=NPE+iOvPkn19Txg16YTn1ARrUJtF1vYm1ra8ujlws82t0EpJ2ECu2pjS2RcUDlXRBR
+         iYrPJ2ypBJ6KqhRel4hsUelwfNJx1zMVdvYfeHuakQesydUZqTmETDi0kgiCwCpRnnwI
+         VgFc1UjBFaDAA8pXMzl2w9NJ8uNL3a/PoJaQ3snK9UqSMrDhXjyjHcLwRBSZB0pRfKoL
+         y8+WmkD1q+pf1xJV89SPMyqsQ9+8fUyzt2xQOnuqZ84UGcfvajx8deAopPDU4yaMA/L2
+         kJaIiV13tQZKH6jE4AR7OuXx2TMDTXRiwu5OyG8F6Z6BfzGXM4ZFRclbBgoL/VTzw9Vd
+         nF6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798165216; x=1798770016;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=++eiznmvzc5fB6e5GeLl061iJLyFq2nnV9zZq1ZJL9o=;
+        b=S8jVjaCdfRlj0QaNHaAW4mdkMt71B8EQH4fW1GSgpfMCj2LKU6kv1qkgQ02HNJpQBK
+         +5oDOk2SB2uIy40nf2L0O9SXfNzXJrNZHOGqxk5GVRikoK38gLzoVShiU+3BcdFSpOdQ
+         Xl2XxVZ2HKZr0ZMd5nAcAVe6mkNYlFfYeMVmR7G68tYYVtER24KxR10b8l4hik0m+hDV
+         YDb3yDJKJD1SgxbjXqxr68QdCInmi/UiCDRWmiuG7BVdJ8GkJ5+SWC7Wwi+HYLrfkPml
+         4CrxmL6lVDc5RXaohHlCsk1vKTH36IUJ7OUV32pRI/qC6D81QMp3UYPngAmRKYB9noCd
+         J1Kg==
+X-Forwarded-Encrypted: i=1; AL+hErF6c4D/zUyqBqoa8UMnWuYXupKhz1HSGdOnv3tq6OIJepYOPDHWU85yiqyPcmXWOeikooOltDRdyn9z@vger.kernel.org
+X-Gm-Message-State: AB4q+uHunwmJYTJAx0gEBNrPIoZ6ncnLOIkjvVayq+3oGGB2oErT+J6u
+	Qy0HwlyKz7gULkjvBTpcNduA0yDjB6FQ0v1pRLWuC8qxjxt3gEvSsOv/
+X-Gm-Gg: AZFdTZeb4QqpZL0vyP7GgFab9IV9gC1h1UT8IKoxZEfaC3E26CKiUd+ay69EdbMCr7z
+	wmKqFyU8DzSc4YYXwCA5U6fI9MPylSU5TzezRTqpHxT/aN9C/iFPAmeBddJ0R3oKj2cipMdPTXx
+	sdhmsNWE2h02eirppcysbVgl4PtVwCfKiz9KF2fpfMt3mAHKuvUc2VdQrz2a4ug4LNoumH/AVxk
+	rDNi8MCssT3o71N9a9vtwkOknPHieK03LIEszmnjEJ4yHnLSrcZsxTJwaEpYCKthFKQKyrJVbw1
+	28vua/UNFw30FQqRP6pDX7nFuZf54gpZjUGUq7PClEZ8A569b9GoK6uzaOF1ca1mcBbqj596pfh
+	xOY2S+PNL3OGLzWa/POKbgpVCoQLN5fIrpDB/tf8r5WR5Xk3AXNOjNWHEhp5WHNi1VCkRPrmK77
+	mUCNz2XuJzZnNNk0sVzx477NsNWLud1AaQ4dydm5gJffFYFJFK4Gxqs99eTUAFs8qfADgvBUMBg
+	TJCPtR/oIuJVf3Z5/gMSoaF2EfVnh63j6CY5ZiHeY7u5NFNuifUgr3/sUzDrIU2y4bKh+yrXrm3
+	KYeMN3swT+bw7TW/B2hnNNBwt4GOlN00g9ewPsSx6d7AUFUE6ljLAe2P8ZiVmKRvAgpSMOBUS30
+	F6gBya4xOQT76tQ==
+X-Received: by 2002:a05:7300:578b:b0:38a:8823:f54b with SMTP id 5a478bee46e88-38b277d112fmr14673526eec.30.1798165215484;
+        Thu, 24 Dec 2026 18:20:15 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:7dbd:9648:a47:5f94])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm62433701c88.11.2026.12.24.18.20.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 18:20:14 -0800 (PST)
+Date: Thu, 24 Dec 2026 18:20:14 -0800
+Message-ID: <a756e6e6795591a589584304dfa8ba9f@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Abel Vesa <abelvesa@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	Rob Herring <robh@kernel.org>,
+	Guido Günther <agx@sigxcpu.org>
+Subject: Re: [PATCH RFC 0/3] Input - Tap to wake for FT5452
+In-Reply-To: <3e1eeb64-5db2-4c68-afdc-1c4992a08124@ixit.cz>
+References: <20261104-ft5x06-double-tap-v1-0-5a1bd80449cc@ixit.cz> <3e1eeb64-5db2-4c68-afdc-1c4992a08124@ixit.cz>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,83 +109,54 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 02:18:34 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: bluetooth: qcom,qca6595-bt omits chip power,
-  clocks, and GPIOs
---
+Hi David,
 
-commit 36984d2b52f5b4b0764144041c81995624a79311
-Author: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+On Fri, Dec 04, 2026 at 11:12:08AM +0100, David Heidelberg wrote:
+> On 04/11/2026 13:54, David Heidelberg via B4 Relay wrote:
+> > Sending RFC just to validate if this would be the correct approach to
+> > implementing the tap toi wake functionality
+> > 
+> > I've tested this patch, it does wake up the phone.
+> > The second assessment is let device shell to react to double-tap input
+> > device when phone is only in screen-off mode, thus the second input
+> > device to bind to (when touchscreen is in the runtime sleep).
+>
+> Hello Dmitry,
+>
+> would you like implementation tap to wake like this or should I figure out 
+> something else, or do you have a better approach on your mind?
+>
+> Your decision early would help, as for full testing is better when compositors 
+> can handle this scenario with two input devices (when screen is off, but 
+> touchscreen is not suspended yet and need to show unlock screen after double 
+> tap, for example).
 
-Bluetooth: dt-bindings: add qcom,qca6595-bt
+Sorry for the late reply. I think we should keep these two problems
+separate instead of adding a second gesture input device and overloading
+close(). When the screen is off while the AP is awake, the AP can
+already recognize double-tap or other gestures from normal touch input
+and decide what to do.
 
-This commit adds the Device Tree binding schema for the Qualcomm QCA6595
-Bluetooth controller, defining only the qcom,qca6595-bt compatible string
-with no power, clock, or GPIO properties.
+For waking from system suspend, we do not need to synthesize KEY_WAKEUP,
+which also fails if the wake IRQ tries to read gesture registers before
+the I2C bus resumes. Standard PM wakeup signaling via
+/sys/class/wakeup/, like ChromeOS powerd uses, lets userspace decide
+whether that wakeup source should turn the display on or keep it off.
 
-> diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595=
--bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.=
-yaml
-> new file mode 100644
-> index 0000000000000..67b0f247a7ab8
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml
-> @@ -0,0 +1,40 @@
+What we do need is a way to tell the controller which gestures should
+wake the system when device_may_wakeup() is enabled. If DT maintainers
+are OK with describing this in DTS (similar to wakeup-event-action
+in gpio-keys), a flat property in touchscreen.yaml such as
+"wakeup-gestures" parsed via device_property_*() is cleaner than
+event-* child nodes with linux,code and works for ACPI too. Otherwise we
+can expose it via sysfs for userspace to configure. When unset,
+edt-ft5x06 keeps its current wake-on-any-touch behavior.
 
-[ ... ]
+Thanks.
 
-> +description:
-> +  Qualcomm QCA6595 (Genoa) is a UART-based Bluetooth controller in M.2
-> +  Key-E form factor. Power sequencing is managed by the M.2 connector;
-> +  no regulator supplies or enable GPIOs are needed in the Device Tree.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - qcom,qca6595-bt
-> +
-> +required:
-> +  - compatible
-> +
-> +allOf:
-> +  - $ref: bluetooth-controller.yaml#
-> +  - $ref: qcom,bluetooth-common.yaml
-> +  - $ref: /schemas/serial/serial-peripheral-props.yaml#
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    serial {
-> +        bluetooth {
-> +            compatible =3D "qcom,qca6595-bt";
-> +            max-speed =3D <3000000>;
-> +        };
-> +    };
-
-[Severity: Medium]
-Should this binding describe the QCA6595 chip's own regulator supplies,
-clocks, and enable GPIOs instead of assuming an M.2 Key-E connector?
-
-Because these properties are omitted with unevaluatedProperties: false, any
-board wiring QCA6595 directly cannot describe its supplies, sleep clock, or
-enable GPIO without failing dtbs_check, and requiring them later would break
-DT ABI compatibility.
-
-Sibling bindings handled by pwrseq-pcie-m2 (such as qcom,qca2066-bt) still
-document their chip-level hardware resources.
-
-The example also shows a static bluetooth child node under serial, which
-causes pwrseq_pcie_m2_create_serdev_one() to skip dynamic serdev creation on
-an M.2-connected UART because serdev_ctrl->serdev is already attached.
-
-In addition, commit "Bluetooth: qca: add QCA6595 support" falls into the
-default branch of qca_serdev_probe() for a static node without M.2 pwrseq
-and requests enable-gpios and clocks, both of which this schema rejects.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-qca6595-bt=
--support-v5-0-e46f548b0d61@oss.qualcomm.com?part=3D1
+-- 
+Dmitry
