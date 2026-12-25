@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798201605;
-	b=3tgW/YMCCL73HwlGqVGRg+t94VDr9jYb3yuocZGYtyJ1xzxdg9tgxU6MZfbPy+ObTeIy
-	 d60dw/USJ80NhGkjzsyK3n+l8M+uE2IoovMnJ3VbnSqProkWGCRUqAbrpvXI55IHohkrj
-	 neth7QrRnK/+zW8CydTAdSd3kc7cuHI0t2hyi6Do/zka/LTa+vzTOMc8SYvrLY3rMzv8P
-	 yMZrD51FLMelxKfl+pvz1BB5e+zddnx5i9QQB5WLnhLY0Bfu4LdxBTA3Iii9zBZwgCSJi
-	 GwE34rvcLq8Q45vPPRnTA6Z7xrdLcdEYjmWSxmByCXP/DZMGm47DPY37+bpgr3yX3Mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798201605;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oz/SEZLYoA8NQ8j8mautymFSHiwHAvlQvvVLhkd2/pM=;
-	b=FsPH7PvsyNYOHX/0K+3VnhhdwKj4Ps+sK71OE7Sag6dA3cOlQcu6xCWxUXDOst7uPl8f
-	 2pxOxTq4K1o4ia0hX4XUEnrxuJvb9RbrcSZBJujyZy9hDj9Mx5mmZkC2iy1KimaJ9G6xC
-	 bm/G69qg+zSgekZb/rwBy0pQaUMKdQV1NeViPUBTYm+bcD9mSx8k5d0c3+gejmspMSjzg
-	 44jkRn70JdW6IL+RUdAFxjF7ss1Kr+RhTywFNaOTuAHbpxfXsVPSxnxFTAIaz5uPZVnsH
-	 +qaY+32DysNlq/SG8FHHbp4KFKUfjtwI8m7D0/oPXpLMRiriq9uthg5CqgdHNCTHG5w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGxAgCZf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798201940;
+	b=J9FLdnFDr7zMIQIP/sxs2E592BnwkL/UjEhp6WD8QdL9zBSBaruyYjzyLH/G33e3HX09
+	 ICQYtoJwBQt0M5y3rCo5HZM9OmNx750Z/XDMmBrYQFxDGKtKaSQpmV6rPUDAjnoBAWgZY
+	 lCvBsgvk/OQdQQho6HBiVsUvAGDd+LQYzjU+e58Jl+ZYrmg6df+NgzfxBOYQZh2uBYOWy
+	 u/d8nH2CR9BhdTMWhoh3M2lxMU5dzvDkwKaAwA/CdbBLftZrYxTFV89NEnBiZh1+e85zJ
+	 b9U6Tz59ORwtOMSpRzNMvMaqUIz95mM8Gk8oC2Lf5r3HRXCT0zj/bjGAYSDrG5hCglw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798201940;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=cTzFTHez4bBgv1MGZ41p8PClOlDkSbEohdc3a5FxCG8=;
+	b=asbBpfkv7lOXnb8m/tSGgqJtmDZlyApEwklGwNvB+0QKJRP3Tn1QD5MIQhVC9gx8A3ig
+	 X7gOR6aW+Bse/TiJmaO8/AKC5OkMxHo6Du9Xu7h6NV1IZDrl6H16uPjVvDfjbxHp/JvBA
+	 0dmPHDcnPvlf0OkuSou0u1cSS+5v+BkZsZ1lajx3RHvNl4Ke+3exI3e2+YaCm3V+y/90X
+	 hDnJwJQRQ2b31IMR+heiV2PpfpzFl+6+F6P9up+sXyqtto0EDCsvSh+tZBo2LGQGJV0tl
+	 EvfI6bVfxHFW7uFfaj7SELKO9rdiG2XGyIg38p1+XdAcgayHIcWz6aP64Tk9LBn5Z0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWqwJlwd;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B36606A326;
-	Fri, 25 Dec 2026 12:26:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B659B606A31A
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 12:32:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGxAgCZf
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798201605;
-	b=TqStMsE2SFNKe/BEEzgJcP3HfjqOjBGwzD7nbkGhUenJp4h8VcAXkUi/zr9DkeWyo1rO
-	 OtaAu+8T0sKHOOQmvsfwPKJ7NgQ9EMQfIMI5knK9kWyL9ybs/UmJPYAPv+AnQdGUFHUBC
-	 d2evDgYm1XMNGsd5ljEjRBMVFedbjlEuSSquSGavI6ukMIq7+u/udCqzNbst6PtIkE/ge
-	 UOMxzjJk9jTQF/89yod/VmYfwNf3FeRqMQmmdweauPFI/1Od/mZCrprqGYs+0gSbraV8i
-	 F2MgjSCDVK3/oKrC81NojCTFibhI87qeQ1rtWbpBR7uiYGkb8zOpW8a4yBp+LjjQ4XQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798201605;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oz/SEZLYoA8NQ8j8mautymFSHiwHAvlQvvVLhkd2/pM=;
-	b=VxSEEX+v9zFx2/SCQirKfNqXoiKokrv/VQLne2gOt7PNzhTm98t9yYt2io2rbiehqloo
-	 u9fKTOBPycXCjYWxPULc2PtqRjVtqkEgG7FvBFFlSjsWYBpd+aE9Y49q/Di7nvokSpvh/
-	 W/f+wNvF71ggWlUroWog/ogalUOQpDEJMRNc3jsiLFCTWtSPn2+puKvUMK7Kvq7HZ4bKb
-	 niHDfZoS43My39M+e3tcWv4Xrphbo+5RjFxD1ClgthYfcduwnJfPr58jOGwB0r/iI9KTV
-	 QjM6ip2vI6J6XjelT7DSsy6ZrqQLytdguDQ17rkyWJkhYAd1ZGnj0sm0XBV5AR37emQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E78B31F000DB;
-	Fri, 25 Dec 2026 12:26:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWqwJlwd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 681491F000DA;
+	Fri, 25 Dec 2026 12:32:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798201605;
-	bh=oz/SEZLYoA8NQ8j8mautymFSHiwHAvlQvvVLhkd2/pM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mGxAgCZfOabpdB/V/vHE3MqvWUEWUsSCJh8t/uJJFt1Sd2g2O8U3ijI8s52lZ5f5U
-	 TFduhr8u5ZkhP6letIpToX2Mjtm21IRDhgNZxY7XkWhSJlcvuCna1mAcv1u9I/ocN7
-	 tnZcMImC61Te4Pk7I1HHgdwypABTOZQUNl8HB6ZSVdNUawXiPpkgLfwnjDM+F/BWWG
-	 YRj7joko6LI6S8HnZZsKEpujJINRJDXaPxF1cPMuidANM+mHwBaRci0RLN4mqOTEMe
-	 WvYfTkG+nBKFJ4PWpeLwYd3MHJ9IkYyGGrNVzUmQ83ZypVvikKjEo+mnIpzXF0Z0I8
-	 jNleNC6KIeOtg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7888557972;
-	Fri, 25 Dec 2026 12:26:44 +0000 (UTC)
-From: Nizat Mikayilli via B4 Relay <devnull+nacht.dxdmail.cc@kernel.org>
-Date: Fri, 25 Dec 2026 13:26:43 +0100
-Subject: [PATCH v2 2/4] drm/panel: anapass-ana38407: Drop vddio supply
+	s=k20260515; t=1798201940;
+	bh=cTzFTHez4bBgv1MGZ41p8PClOlDkSbEohdc3a5FxCG8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JWqwJlwdobOdqDTu7aO00A3h7DgX1/LYlCQKDykWJMbSY/IJXtrAhAD6LcJaBLfVA
+	 iHTgni+TC+538esDf0SGxFa4wXD7EP0BJHSYeol03fPUAJPxLBhyZyVxPCNCD7j7xQ
+	 X2bWqPPb3zLLjPCbKjeN18dC4P5iRNFLwDrbvYGH0LK0a+Ia1psdmWjiE7YU8AhVtC
+	 A725Zu1wI96z6hs63FhI2vXr1qvVe/d40grRvNd+C29/fu7IbE4T6dWy9zt5CW7iRy
+	 /bwJvA+tgAyTUYpLWZVcPfGN6C9UE8rThCwNCmPmUr8zVM7lzPWO4XEtLZWN5gNkaR
+	 UvGwgOMP6LHSQ==
+Message-ID: <sashiko-outbox-288224@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] iio: imu: Add initial support for Bosch BMI423
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zhang Zichun" <zichun.zhang.dev@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261225122054.64442-1-zichun.zhang.dev@gmail.com>
+References: <20261225121641.64137-1-zichun.zhang.dev@gmail.com>
+ <20261225122054.64442-1-zichun.zhang.dev@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,120 +60,92 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-gts9wifi-enable-display-v2-2-9753842637b4@dxdmail.cc>
-References: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
-In-Reply-To: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Nizat Mikayilli <nacht@dxdmail.cc>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798201602; l=2972;
- i=nacht@dxdmail.cc; s=20261004; h=from:subject:message-id;
- bh=r8Kpq0FyYjr4WPPibpoKhUuaFQ6FF3a4URdtu2Z1elw=;
- b=Z6Bj9NjfB01DGc1rbCvzqq5G0cx1D4xWvmb/PNbOKWqG2ga9etLGbYznbNeaCIod87PL0HZR7
- XM2GGF1X2NdCD6dx2gRgXc23pP8zn6yIadbYVk9yLKiNktYdh0g3kRg
-X-Developer-Key: i=nacht@dxdmail.cc; a=ed25519;
- pk=Kay3P3pOJq5klUD+0/I8QX8JGOh0CeQXEwRVv7CMm4k=
-X-Endpoint-Received: by B4 Relay for nacht@dxdmail.cc/20261004 with
- auth_id=1111
-X-Original-From: Nizat Mikayilli <nacht@dxdmail.cc>
-Reply-To: nacht@dxdmail.cc
-Content-Transfer-Encoding: 7bit
+Date: Fri, 25 Dec 2026 12:32:19 +0000
 
-From: Nizat Mikayilli <nacht@dxdmail.cc>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] iio: imu: bmi423: missing vdd/vddio regulator enable in
+  bmi423_core_probe()
+- [Low] iio: bmi423: invalid sample check before sign extension in
+  bmi423_get_data()
+--
 
-The panel node in the vendor device tree of the Galaxy Tab S9 Wi-Fi lists
-only one supply, which the binding describes as vci. The panel also works
-with L12B turned off. The binding example used it as vddio-supply.
+commit 14934812a4809df6f98c911dd5dcf34bbdc35622
+Author: Zhang Zichun <zichun.zhang.dev@gmail.com>
 
-vddio-supply is gone from the binding, so the driver would only get a
-dummy regulator and a warning. Request just vci, as a single regulator.
+iio: imu: Add initial support for Bosch BMI423
 
-Fixes: ca92eaa7e716 ("drm/panel: Add driver for Anapass ANA38407 DDIC")
-Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
----
- drivers/gpu/drm/panel/panel-anapass-ana38407.c | 25 +++++++++++--------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+This commit adds initial IIO core and I2C driver support for the Bosch
+BMI423 6-axis IMU, exposing raw accelerometer and gyroscope readings with
+fixed scale values.
 
-diff --git a/drivers/gpu/drm/panel/panel-anapass-ana38407.c b/drivers/gpu/drm/panel/panel-anapass-ana38407.c
-index dbacdc658495..859608650e42 100644
---- a/drivers/gpu/drm/panel/panel-anapass-ana38407.c
-+++ b/drivers/gpu/drm/panel/panel-anapass-ana38407.c
-@@ -23,15 +23,10 @@ struct ana38407 {
- 	struct drm_panel panel;
- 	struct mipi_dsi_device *dsi;
- 	struct drm_dsc_config dsc;
--	struct regulator_bulk_data *supplies;
-+	struct regulator *vci;
- 	struct gpio_desc *reset_gpio;
- };
- 
--static const struct regulator_bulk_data ana38407_supplies[] = {
--	{ .supply = "vddio" },
--	{ .supply = "vci" },
--};
--
- static inline struct ana38407 *to_ana38407(struct drm_panel *panel)
- {
- 	return container_of(panel, struct ana38407, panel);
-@@ -142,9 +137,11 @@ static int ana38407_prepare(struct drm_panel *panel)
- 	struct ana38407 *ctx = to_ana38407(panel);
- 	int ret;
- 
--	ret = regulator_bulk_enable(ARRAY_SIZE(ana38407_supplies), ctx->supplies);
--	if (ret < 0)
-+	ret = regulator_enable(ctx->vci);
-+	if (ret < 0) {
-+		dev_err(panel->dev, "Failed to enable vci: %d\n", ret);
- 		return ret;
-+	}
- 
- 	usleep_range(11000, 12000);
- 	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-@@ -157,7 +154,7 @@ static int ana38407_prepare(struct drm_panel *panel)
- 	if (ret < 0) {
- 		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
- 		usleep_range(15000, 16000);
--		regulator_bulk_disable(ARRAY_SIZE(ana38407_supplies), ctx->supplies);
-+		regulator_disable(ctx->vci);
- 	}
- 
- 	return ret;
-@@ -186,7 +183,7 @@ static int ana38407_unprepare(struct drm_panel *panel)
- 
- 	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
- 	usleep_range(15000, 16000);
--	regulator_bulk_disable(ARRAY_SIZE(ana38407_supplies), ctx->supplies);
-+	regulator_disable(ctx->vci);
- 
- 	return 0;
- }
-@@ -257,10 +254,10 @@ static int ana38407_probe(struct mipi_dsi_device *dsi)
- 	if (IS_ERR(ctx))
- 		return PTR_ERR(ctx);
- 
--	ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(ana38407_supplies),
--					    ana38407_supplies, &ctx->supplies);
--	if (ret < 0)
--		return ret;
-+	ctx->vci = devm_regulator_get(dev, "vci");
-+	if (IS_ERR(ctx->vci))
-+		return dev_err_probe(dev, PTR_ERR(ctx->vci),
-+				     "Failed to get vci-supply\n");
- 
- 	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
- 	if (IS_ERR(ctx->reset_gpio))
+> diff --git a/drivers/iio/imu/bmi423/bmi423_core.c b/drivers/iio/imu/bmi42=
+3/bmi423_core.c
+> new file mode 100644
+> index 0000000000000..e0efcacc23bb3
+> --- /dev/null
+> +++ b/drivers/iio/imu/bmi423/bmi423_core.c
+> @@ -0,0 +1,276 @@
 
--- 
-2.56.1
+[ ... ]
 
+> +#define BMI423_INVALID_SAMPLE			0xff800000
 
+[ ... ]
+
+> +	ret =3D regmap_raw_read(data->regmap, reg, &raw, sizeof(raw));
+> +	if (ret)
+> +		return ret;
+> +	if (raw =3D=3D cpu_to_le32(BMI423_INVALID_SAMPLE))
+> +		return -EAGAIN;
+> +	*val =3D sign_extend32(le32_to_cpu(raw), 23);
+
+[Severity: Low]
+Should bmi423_get_data() sign-extend the 24-bit sample before checking
+for BMI423_INVALID_SAMPLE?
+
+The check compares all 32 raw bits against 0xff800000, while
+sign_extend32() treats bits 31..24 as outside the 24-bit sample.  If the
+upper byte is zero-padded or holds reserved bits, an invalid 24-bit sample
+(0x800000) misses the -EAGAIN check and is reported as -8388608.
+
+Sign-extending first and comparing against (s32)BMI423_INVALID_SAMPLE
+handles both encodings.
+
+[ ... ]
+
+> +int bmi423_core_probe(struct device *dev, struct regmap *regmap)
+> +{
+> +	struct iio_dev *indio_dev;
+> +	struct bmi423_data *data;
+> +	int ret;
+> +
+> +	indio_dev =3D devm_iio_device_alloc(dev, sizeof(*data));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	data =3D iio_priv(indio_dev);
+> +	data->regmap =3D regmap;
+> +
+> +	ret =3D bmi423_init(data);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Init failed\n");
+> +
+> +	ret =3D devm_add_action_or_reset(dev, bmi423_disable, data);
+
+[Severity: High]
+Does bmi423_core_probe() need to enable the vdd and vddio regulators
+before calling bmi423_init()?
+
+Documentation/devicetree/bindings/iio/imu/bosch,bmi323.yaml (updated in
+commit "dt-bindings: iio: imu: bmi323: Add Bosch BMI423") requires both
+vdd-supply and vddio-supply.  On platforms where those supplies are
+switchable, bmi423_init() talks to an unpowered chip and fails probe.
+
+Calling devm_regulator_bulk_get_enable() for vdd and vddio before
+bmi423_init() and devm_add_action_or_reset() would match bmi323_core.c
+and keep the chip powered until bmi423_disable() runs on teardown.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225121641.6413=
+7-1-zichun.zhang.dev@gmail.com?part=3D2
