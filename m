@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798166856;
-	b=arKkjQiTmEmaD4RpC7I8Luy02bC3hKpJw6FYFA1GJbVtxVFMA7R3P7Ea/jSRCQaFkWwt
-	 a2orr5/ECoaHzhSy0wjWEotEOQHi/9F0KTnqRBqi4omRGbPbqCozmkNZp5yK0iSWO6GNb
-	 6kbd89zpNGvfE0No01NH/5x3vrQlRhLtw1UwKjFS/8VIx1ZdAJc+tczCja01oInsXoidB
-	 wcUxfdHhZfyx3WsFa2iP34Loa+SmFW5xxT2CYRBtRIrq48FU91pUZEWcSwQZ4eKwJrmG8
-	 H+cX1gxa1orvl0RQjx07Sm3N28gUXpxQp0ggdwLUdXb19Ych5hJEqOPseKl3i/rsMOg==
+	t=1798166858;
+	b=jcj2bc1McNP0BKjq+4sihGfKWd0w7qk+MNcwRLum08Y08Gb8X//bN07OhYcjM0zsND/4
+	 sEBq2rokPU0MJH3rz4697nTzRvsRADyaJEMgYYfADWNZln5Tvotjr+lq7hzwAjbdcMyvM
+	 tQQqLp2wMRsxci5MlzoBNQt6v/ZW4/eZzUAyy7zvne5x/4Xm7PUC1kNBlBTYTbw+ESFCJ
+	 zeCq8xVi/YlcC0T4sEXIwNL5EJpP/Ssr9U7NVwQnln/23xpUzLVoJJeuEVWhIs8fEnmn8
+	 PncIkoWw8TOYZQdTZ+H03udq7RuJmh0/359PAKJuLp3HsMCzJPrDr55+TlKrZUDI4Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798166856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798166858;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xS1f/la/UzOsBx17EoB6dH+Kp+4V2umDQX2vGhfwJio=;
-	b=UAEPZBCg2JJ8rs32aj9WE1J0EuZ1WGZspz/oaEnZ6586tRusxujxVgx9usYWJNxkhuRb
-	 6Oe5lQbkk1FzZ99KYBzJRk99qtDPkDhNYIP1Dv4APJgXaLAZbvVVGF8JIw6NLfEDnBO/7
-	 0rX78miAVi3aney8j1Xk1ueI1YAx0vIdUOyb+h+7An4X/aMxGp8OT4uxNx7u10R4bSeM3
-	 uBVynInh42C5lZY8jjbnqnowicmOCyb37wZyxccoFlTPgUtm7HXpDdCaQG+6e9pPxHYFr
-	 N+sRyGrNhL9JBs4b1m+53vcEyiZfgfoZvzdWfN7KnSAW0qN2INyTujji4gJ6qN4aidg==
+	bh=NmVrB8k4OPvt18DawxwoB4zJS2hi4yh5TjgTYcccP3g=;
+	b=nyBuGB9YxPn+PCuMJ0gMrvmKJ+BjByip52fhQXgPd9vIvydFvlrw6Mkipmj+X9UuNqzH
+	 bwiYNcKce6tnaWArCrw3y0EqVp0ZBrvMtpXIaIHyFKKBUAUPbwnMvWEFJHgrGyFBxx4+J
+	 ogtOEWfEpjz6hJ1hAep0vTSwPNIvbCy6D8YvdS7qW5A68uDcMwIrAknMQ4WunGdJksvV6
+	 lRcXIllV1pl5kqOA7qkvzrjvwAdVAH10aWhmkeREB72I29qA9l2HGPG8Gq+HKRVNjU/bD
+	 No3X565woPJiTKIejwva5UlJzeINgGLjUHZPr3C3EdTSgUkUem4C4ERPOY9n1nq+gdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=motor-comm.com;
 	spf=pass smtp.mailfrom=motor-comm.com;
@@ -25,15 +25,15 @@ Received: from out28-146.mail.aliyun.com (out28-146.mail.aliyun.com [115.124.28.
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6045606A329;
-	Fri, 25 Dec 2026 02:47:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6045606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3ED606A685;
+	Fri, 25 Dec 2026 02:47:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C3ED606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436356|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.124227-0.000375399-0.875398;FP=10403079192110044820|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037026024;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kVaMMIa_1798166843;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kVaMMIa_1798166843 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436337|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0208765-0.00028719-0.978836;FP=13186432216913972752|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kVaMMMa_1798166847;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kVaMMMa_1798166847 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 25 Dec 2026 10:47:24 +0800
+          Fri, 25 Dec 2026 10:47:28 +0800
 From: Kyle Switch <kyle.switch@motor-comm.com>
 To: andrew@lunn.ch,
 	olteanv@gmail.com,
@@ -58,9 +58,9 @@ Cc: devicetree@vger.kernel.org,
 	robh@kernel.org,
 	willemb@google.com,
 	mail@tioan.org
-Subject: [RFC net-next v21 1/5] net: dsa: motorcomm: initialize dsa_switch based on chipid
-Date: Fri, 25 Dec 2026 10:47:13 +0800
-Message-Id: <20261225024717.3956627-2-kyle.switch@motor-comm.com>
+Subject: [RFC net-next v21 4/5] net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
+Date: Fri, 25 Dec 2026 10:47:16 +0800
+Message-Id: <20261225024717.3956627-5-kyle.switch@motor-comm.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261225024717.3956627-1-kyle.switch@motor-comm.com>
 References: <20261225024717.3956627-1-kyle.switch@motor-comm.com>
@@ -75,272 +75,226 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a new struct yt92xx_series to describe the basic capabilities of
-a chip family, such as port count, LAG count, ageing time range, DSCP
-priority mapping scope, assisted learning on CPU port, and the
-switch/phylink ops tables. A series table indexed by an enum
-yt92xx_mode holds these definitions.
+Add DSA tag support for Motorcomm YT922x switches.  YT922x uses the
+same ETH_P_YT921X EtherType and the same 8-byte tag length as YT921x,
+but the tag layout differs, so a separate tag driver is needed instead
+of extending tag_yt921x.c.
 
-Add a series_mode enum to struct yt921x_info so each chip entry in
-yt921x_infos[] identifies its series table slot. Place the series
-table before yt921x_chip_detect() so the function can index it when
-resolving priv->series from the matched chip info.
+The new driver documents both the to-CPU and from-CPU tag layouts.
 
-yt921x_chip_detect() now resolves priv->series directly from the
-matched chip info, and yt92xx_register_switch() derives the dsa_switch
-configuration from priv->series. This removes the need to look up the
-series by chip major in the register path.
-
-Move the SMI state machine realignment and chip detection from
-yt921x_chip_reset() into yt92xx_register_switch() so detection runs
-before dsa_register_switch(), allowing struct dsa_switch to be filled
-from priv->series. Also replace the hardcoded 5000 with
-YT921X_AGEING_TIME_UNIT.
+Add Kyle as the co-maintainer for the Motorcomm DSA driver.
 
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
 ---
- drivers/net/dsa/motorcomm/chip.c | 89 +++++++++++++++++++++++++-------
- drivers/net/dsa/motorcomm/chip.h | 21 ++++++++
- 2 files changed, 90 insertions(+), 20 deletions(-)
+ MAINTAINERS          |   2 +
+ include/net/dsa.h    |   2 +
+ net/dsa/Kconfig      |   6 ++
+ net/dsa/Makefile     |   1 +
+ net/dsa/tag_yt922x.c | 128 +++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 139 insertions(+)
+ create mode 100644 net/dsa/tag_yt922x.c
 
-diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-index 82f364986aeb..057459660183 100644
---- a/drivers/net/dsa/motorcomm/chip.c
-+++ b/drivers/net/dsa/motorcomm/chip.c
-@@ -34,45 +34,53 @@
- #include "smi.h"
- #include "tc.h"
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 764482f6cd23..5be07c204d89 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -19023,12 +19023,14 @@ F:	drivers/net/phy/motorcomm.c
  
-+static const struct yt92xx_series yt92xx_series_table[];
- static const struct yt921x_info yt921x_infos[] = {
- 	{
- 		"YT9215SC", YT9215_MAJOR, 1, 0,
-+		YT92XX_MODE_YT921X,
- 		GENMASK(4, 0),
- 		BIT(9),
- 		BIT(8) | BIT(9),
- 	},
- 	{
- 		"YT9215S", YT9215_MAJOR, 2, 0,
-+		YT92XX_MODE_YT921X,
- 		GENMASK(4, 0),
- 		BIT(9),
- 		BIT(8),
- 	},
- 	{
- 		"YT9215RB", YT9215_MAJOR, 3, 0,
-+		YT92XX_MODE_YT921X,
- 		GENMASK(4, 0),
- 		BIT(8) | BIT(9),
- 		0,
- 	},
- 	{
- 		"YT9214NB", YT9215_MAJOR, 3, 2,
-+		YT92XX_MODE_YT921X,
- 		BIT(1) | BIT(3),
- 		BIT(9),
- 		BIT(8),
- 	},
- 	{
- 		"YT9213NB", YT9215_MAJOR, 3, 3,
-+		YT92XX_MODE_YT921X,
- 		BIT(1) | BIT(3),
- 		BIT(9),
- 		BIT(9),
- 	},
- 	{
- 		"YT9218N", YT9218_MAJOR, 0, 0,
-+		YT92XX_MODE_YT921X,
- 		GENMASK(7, 0),
- 		0,
- 		0,
- 	},
- 	{
- 		"YT9218MB", YT9218_MAJOR, 1, 0,
-+		YT92XX_MODE_YT921X,
- 		GENMASK(7, 0),
- 		BIT(8) | BIT(9),
- 		BIT(8) | BIT(9),
-@@ -942,7 +950,7 @@ yt921x_dsa_set_ageing_time(struct dsa_switch *ds, unsigned int msecs)
- 	int res;
+ MOTORCOMM YT921X ETHERNET SWITCH DRIVER
+ M:	David Yang <mmyangfl@gmail.com>
++M:	Kyle Switch <kyle.switch@motor-comm.com>
+ L:	netdev@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
+ F:	Documentation/networking/devlink/yt921x.rst
+ F:	drivers/net/dsa/motorcomm/
+ F:	net/dsa/tag_yt921x.c
++F:	net/dsa/tag_yt922x.c
  
- 	/* AGEING reg is set in 5s step */
--	ctrl = clamp(msecs / 5000, 1, U16_MAX);
-+	ctrl = clamp(msecs / YT921X_AGEING_TIME_UNIT, 1, U16_MAX);
+ MOXA SMARTIO/INDUSTIO SERIAL CARD
+ M:	Jiri Slaby <jirislaby@kernel.org>
+diff --git a/include/net/dsa.h b/include/net/dsa.h
+index a81fe7ae4d18..1dc1260e2dc3 100644
+--- a/include/net/dsa.h
++++ b/include/net/dsa.h
+@@ -64,6 +64,7 @@ struct tc_action;
+ #define DSA_TAG_PROTO_KS8995_VALUE		36
+ #define DSA_TAG_PROTO_LAN9645X_VALUE		37
+ #define DSA_TAG_PROTO_RZT2H_ETHSW_VALUE		38
++#define DSA_TAG_PROTO_YT922X_VALUE		39
  
- 	mutex_lock(&priv->reg_lock);
- 	res = yt921x_reg_write(priv, YT921X_AGEING, ctrl);
-@@ -2317,6 +2325,7 @@ static int yt921x_chip_detect(struct yt921x_priv *priv)
- 		 info->name, chipid, mode, extmode);
- 
- 	priv->info = info;
-+	priv->series = &yt92xx_series_table[info->series_mode];
- 
- 	return 0;
- }
-@@ -2328,17 +2337,6 @@ static int yt921x_chip_reset(struct yt921x_priv *priv)
- 	u32 val;
- 	int res;
- 
--	res = yt921x_reg_mdio_reset(priv->reg_ctx);
--	if (res) {
--		dev_err(dev, "Failed to realign SMI state machine: %i\n",
--			res);
--		return res;
--	}
--
--	res = yt921x_chip_detect(priv);
--	if (res)
--		return res;
--
- 	/* Reset */
- 	res = yt921x_reg_write(priv, YT921X_RST, YT921X_RST_HW);
- 	if (res)
-@@ -2699,6 +2697,61 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
- 	.setup			= yt921x_dsa_setup,
+ enum dsa_tag_protocol {
+ 	DSA_TAG_PROTO_NONE		= DSA_TAG_PROTO_NONE_VALUE,
+@@ -105,6 +106,7 @@ enum dsa_tag_protocol {
+ 	DSA_TAG_PROTO_KS8995		= DSA_TAG_PROTO_KS8995_VALUE,
+ 	DSA_TAG_PROTO_LAN9645X		= DSA_TAG_PROTO_LAN9645X_VALUE,
+ 	DSA_TAG_PROTO_RZT2H_ETHSW	= DSA_TAG_PROTO_RZT2H_ETHSW_VALUE,
++	DSA_TAG_PROTO_YT922X		= DSA_TAG_PROTO_YT922X_VALUE,
  };
  
-+static const struct yt92xx_series yt92xx_series_table[] = {
-+	[YT92XX_MODE_YT921X] = {
-+		.name = "YT921x",
-+		.max_ports = YT921X_PORT_NUM,
-+		.num_lag_ids = YT921X_LAG_NUM,
-+		.ageing_time_min = 1U * YT921X_AGEING_TIME_UNIT,
-+		.ageing_time_max = U16_MAX * YT921X_AGEING_TIME_UNIT,
-+		.dscp_prio_mapping_is_global = true,
-+		.assisted_learning_on_cpu_port = true,
-+		.switch_ops = &yt921x_dsa_switch_ops,
-+		.mac_ops = &yt921x_phylink_mac_ops
-+	},
-+};
+ struct dsa_switch;
+diff --git a/net/dsa/Kconfig b/net/dsa/Kconfig
+index 3c18314aee95..f2b45933d08d 100644
+--- a/net/dsa/Kconfig
++++ b/net/dsa/Kconfig
+@@ -245,4 +245,10 @@ config NET_DSA_TAG_YT921X
+ 	  Say Y or M if you want to enable support for tagging frames for
+ 	  Motorcomm YT921x switches.
+ 
++config NET_DSA_TAG_YT922X
++	tristate "Tag driver for Motorcomm YT922x switches"
++	help
++	  Say Y or M if you want to enable support for tagging frames for
++	  Motorcomm YT922x switches.
 +
-+static int yt92xx_register_switch(struct dsa_switch *ds)
+ endif
+diff --git a/net/dsa/Makefile b/net/dsa/Makefile
+index 3cd53124448d..ce53586c7eee 100644
+--- a/net/dsa/Makefile
++++ b/net/dsa/Makefile
+@@ -46,6 +46,7 @@ obj-$(CONFIG_NET_DSA_TAG_TRAILER) += tag_trailer.o
+ obj-$(CONFIG_NET_DSA_TAG_VSC73XX_8021Q) += tag_vsc73xx_8021q.o
+ obj-$(CONFIG_NET_DSA_TAG_XRS700X) += tag_xrs700x.o
+ obj-$(CONFIG_NET_DSA_TAG_YT921X) += tag_yt921x.o
++obj-$(CONFIG_NET_DSA_TAG_YT922X) += tag_yt922x.o
+ 
+ # for tracing framework to find trace.h
+ CFLAGS_trace.o := -I$(src)
+diff --git a/net/dsa/tag_yt922x.c b/net/dsa/tag_yt922x.c
+new file mode 100644
+index 000000000000..f4dd736cb7f5
+--- /dev/null
++++ b/net/dsa/tag_yt922x.c
+@@ -0,0 +1,128 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Motorcomm YT922x Switch Extended CPU Port Tagging
++ *
++ * Copyright (c) 2026 Kyle switch <kyle.switch@motor-comm.com>
++ *
++ */
++
++/*
++ * To define the from cpu tag format 8 bytes.
++ *
++ * To-CPU (RX) tag format, 8 bytes:
++ *
++ *   tag[0]: TPID (default: 0x9988)
++ *   tag[1]: VID lookup
++ *   tag[2]: bit 5:2  - RX source port
++ *   tag[3]: reserved (set to 0)
++ *
++ * From-CPU (TX) tag format, 8 bytes:
++ *
++ *   tag[0]: TPID (default: 0x9988)
++ *   tag[1]:
++ *	bit 8:0 - Dst port mask (bit n maps to port n+1)
++ *	bit 9 - Force Dst Port mask
++ *	bit 12:10 - Inter priority
++ *	bit 13 - Inter priority valid
++ *   tag[2]: bit 15  - Dst port 0
++ *   tag[3]: reserved (set to 0)
++ *
++ */
++
++#include <linux/etherdevice.h>
++
++#include "tag.h"
++
++#define YT922X_TAG_LEN 8
++#define YT922X_TAG_NAME		"yt922x"
++#define YT922X_TAG_PORTMASK_0	BIT(15)
++#define YT922X_TAG_PORTMASK_M	GENMASK(8, 0)
++#define  YT922X_TAG_PORTS(x)		FIELD_PREP(YT922X_TAG_PORTMASK_M, (x))
++#define YT922X_TAG_FORCE_DST	BIT(9)
++#define YT922X_TAG_PRIO_M	GENMASK(12, 10)
++#define YT922X_TAG_PRIO_EN	BIT(13)
++#define  YT922X_TAG_PRIO(x)	(FIELD_PREP(YT922X_TAG_PRIO_M, (x)) | YT922X_TAG_PRIO_EN)
++#define YT922X_TAG_RX_PORT_M	GENMASK(5, 2)
++
++static struct sk_buff *
++yt922x_tag_xmit(struct sk_buff *skb, struct net_device *netdev)
 +{
-+	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
-+	struct device *dev = yt921x_priv_to_device(priv);
-+	int res;
++	unsigned long ports;
++	__be16 *tag;
++	u16 ctrl;
 +
-+	mutex_lock(&priv->reg_lock);
-+	res = yt921x_reg_mdio_reset(priv->reg_ctx);
-+	mutex_unlock(&priv->reg_lock);
-+	if (res) {
-+		dev_err(dev, "Failed to realign SMI state machine: %i\n",
-+			res);
-+		return res;
++	skb_push(skb, YT922X_TAG_LEN);
++	dsa_alloc_etype_header(skb, YT922X_TAG_LEN);
++	tag = dsa_etype_header_pos_tx(skb);
++
++	tag[0] = htons(ETH_P_YT921X);
++	ports = dsa_xmit_port_mask(skb, netdev);
++	/*To fill in the case where the port index is not 0 */
++	ctrl = YT922X_TAG_PRIO(skb->priority) | YT922X_TAG_FORCE_DST |
++	       YT922X_TAG_PORTS(ports >> 1);
++	tag[1] = htons(ctrl);
++	if (ports & BIT(0)) {
++		/* To fill in the case where the port index is 0 */
++		ctrl = YT922X_TAG_PORTMASK_0;
++		tag[2] = htons(ctrl);
++	} else {
++		tag[2] = 0;
 +	}
++	tag[3] = 0;
 +
-+	mutex_lock(&priv->reg_lock);
-+	res = yt921x_chip_detect(priv);
-+	mutex_unlock(&priv->reg_lock);
-+	if (res)
-+		return res;
-+
-+	ds->assisted_learning_on_cpu_port =
-+		priv->series->assisted_learning_on_cpu_port;
-+	ds->dscp_prio_mapping_is_global =
-+		priv->series->dscp_prio_mapping_is_global;
-+	ds->ageing_time_min = priv->series->ageing_time_min;
-+	ds->ageing_time_max = priv->series->ageing_time_max;
-+	ds->num_lag_ids = priv->series->num_lag_ids;
-+	if (priv->series->max_ports > ARRAY_SIZE(priv->ports)) {
-+		dev_err(dev, "max_ports %u exceeds priv->ports array size %zu\n",
-+			priv->series->max_ports, ARRAY_SIZE(priv->ports));
-+		return -EINVAL;
-+	}
-+	ds->num_ports = priv->series->max_ports;
-+
-+	ds->ops = priv->series->switch_ops;
-+	ds->phylink_mac_ops = priv->series->mac_ops;
-+
-+	return 0;
++	return skb;
 +}
 +
- static void yt921x_mdio_shutdown(struct mdio_device *mdiodev)
- {
- 	struct yt921x_priv *priv = mdiodev_get_drvdata(mdiodev);
-@@ -2741,6 +2794,7 @@ static int yt921x_mdio_probe(struct mdio_device *mdiodev)
- 	struct yt921x_reg_mdio *mdio;
- 	struct yt921x_priv *priv;
- 	struct dsa_switch *ds;
-+	int res;
- 
- 	priv = devm_kzalloc_obj(dev, *priv);
- 	if (!priv)
-@@ -2767,15 +2821,10 @@ static int yt921x_mdio_probe(struct mdio_device *mdiodev)
- 
- 	ds = &priv->ds;
- 	ds->dev = dev;
--	ds->assisted_learning_on_cpu_port = true;
--	ds->dscp_prio_mapping_is_global = true;
- 	ds->priv = priv;
--	ds->ops = &yt921x_dsa_switch_ops;
--	ds->ageing_time_min = 1 * 5000;
--	ds->ageing_time_max = U16_MAX * 5000;
--	ds->phylink_mac_ops = &yt921x_phylink_mac_ops;
--	ds->num_lag_ids = YT921X_LAG_NUM;
--	ds->num_ports = YT921X_PORT_NUM;
-+	res = yt92xx_register_switch(ds);
-+	if (res)
-+		return res;
- 
- 	mdiodev_set_drvdata(mdiodev, priv);
- 
-diff --git a/drivers/net/dsa/motorcomm/chip.h b/drivers/net/dsa/motorcomm/chip.h
-index fc315f1d8f87..519dfd627e28 100644
---- a/drivers/net/dsa/motorcomm/chip.h
-+++ b/drivers/net/dsa/motorcomm/chip.h
-@@ -410,6 +410,8 @@ enum yt921x_app_selector {
- 
- #define YT921X_FDB_NUM	4096
- 
-+#define YT921X_AGEING_TIME_UNIT	5000U
++static struct sk_buff *
++yt922x_tag_rcv(struct sk_buff *skb, struct net_device *netdev)
++{
++	unsigned int port;
++	__be16 *tag;
++	u16 rx;
 +
- enum yt921x_fdb_entry_status {
- 	YT921X_FDB_ENTRY_STATUS_INVALID = 0,
- 	YT921X_FDB_ENTRY_STATUS_MIN_TIME = 1,
-@@ -485,12 +487,18 @@ struct yt921x_reg_ops {
- 	int (*write)(void *context, u32 reg, u32 val);
- };
- 
-+enum yt92xx_mode {
-+	YT92XX_MODE_YT921X,
-+	YT92XX_MODE_MAX,
++	if (unlikely(!pskb_may_pull(skb, YT922X_TAG_LEN))) {
++		kfree_skb(skb);
++		return NULL;
++	}
++
++	tag = dsa_etype_header_pos_rx(skb);
++
++	if (unlikely(tag[0] != htons(ETH_P_YT921X))) {
++		dev_warn_ratelimited(&netdev->dev,
++				     "Unexpected EtherType 0x%04x\n",
++				     ntohs(tag[0]));
++		kfree_skb(skb);
++		return NULL;
++	}
++
++	/* Locate which port this is coming from */
++	rx = ntohs(tag[2]);
++	port = FIELD_GET(YT922X_TAG_RX_PORT_M, rx);
++	skb->dev = dsa_conduit_find_user(netdev, 0, port);
++	if (unlikely(!skb->dev)) {
++		dev_warn_ratelimited(&netdev->dev,
++				     "Couldn't decode source port %u\n", port);
++		kfree_skb(skb);
++		return NULL;
++	}
++
++	/* Remove tag and update checksum */
++	skb_pull_rcsum(skb, YT922X_TAG_LEN);
++	dsa_strip_etype_header(skb, YT922X_TAG_LEN);
++
++	return skb;
++}
++
++static const struct dsa_device_ops yt922x_netdev_ops = {
++	.name = YT922X_TAG_NAME,
++	.proto = DSA_TAG_PROTO_YT922X,
++	.xmit = yt922x_tag_xmit,
++	.rcv = yt922x_tag_rcv,
++	.needed_headroom = YT922X_TAG_LEN,
 +};
 +
- struct yt921x_info {
- 	const char *name;
- 	u16 major;
- 	/* Unknown, seems to be plain enumeration */
- 	u8 mode;
- 	u8 extmode;
-+	enum yt92xx_mode series_mode;
- 	/* Ports with integral GbE PHYs, not including MCU Port 10 */
- 	u16 internal_mask;
- 	/* Note: xmii_mask and serdes_mask may overlap */
-@@ -503,9 +511,22 @@ static inline u16 yt921x_info_ports_mask(const struct yt921x_info *info)
- 	return info->internal_mask | info->xmii_mask | info->serdes_mask;
- }
- 
-+struct yt92xx_series {
-+	const char *name;
-+	unsigned int max_ports;
-+	unsigned int num_lag_ids;
-+	u32 ageing_time_min;
-+	u32 ageing_time_max;
-+	u32 dscp_prio_mapping_is_global;
-+	u32 assisted_learning_on_cpu_port;
-+	const struct dsa_switch_ops *switch_ops;
-+	const struct phylink_mac_ops *mac_ops;
-+};
++MODULE_DESCRIPTION("DSA tag driver for Motorcomm YT922x switches");
++MODULE_LICENSE("GPL");
++MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_YT922X, YT922X_TAG_NAME);
 +
- struct yt921x_priv {
- 	struct dsa_switch ds;
- 
-+	const struct yt92xx_series *series;
- 	const struct yt921x_info *info;
- 	unsigned int meter_slot_ns;
- 	unsigned int port_shape_slot_ns;
++module_dsa_tag_driver(yt922x_netdev_ops);
 -- 
 2.25.1
 
