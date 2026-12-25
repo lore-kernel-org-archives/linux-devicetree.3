@@ -1,57 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798217374;
-	b=KYD9wX40dwK2dp0v2LsqPE16RzsddgIcegJBZuho5qvuOid8fmEbrVyGcyYA8VHxVzSc
-	 GO3mfo90vvXHojUFtwAj5H9eiUIE+V0UnGmEqjNDMJdy9vF4ACU6jjVaUvzCSsZwhYBmc
-	 jeVuAg8r5BDkXH9PqNq4Tl8U4Az3U8stCEEYbjXxsdMFjHCdwbjkVIrBiqzjVLNSnXFfL
-	 CiZFUFQTSQ8oJAejE9sUZnmI925DCdSvYFhOkHRIVKPaVUXpYgTJc/EY3gmO35dLHdpCp
-	 KJ99R2iRdnqHLC5vkU7dEsil0DPAEY76d06rKvNcXTYzEYsJKYWXaxLzBi26c122QQQ==
+	t=1798217391;
+	b=cAPnlpY+5D3+V020t3zbdSowj9T+m4WD7Z7B2Sd//TaxbVPQiCAjic5adzttJRqFGygs
+	 l+Gg0XEOh25hxP2sCXcWfP8M1xqnK3LJuNPV3F0onU7f1QzY3VC4aYqbskrMC+i3Qo2+1
+	 qUKzMi13LFj1N9V+DAMeuHw55a+F9M/6FBrJ6kLqoZFlHnLM5g02bUqjW7ZxVaAGp9gGb
+	 zWVwQn+Wzx/Er0aF1EBoremCsSO33/GpDZQljjkYL+W0MQZf716coUTvMmQVqZxby0vRl
+	 IMlu0/zFi9GAkdQ4+LhRZtmw1dZC8YrHvuSiWEY7SDX3ruVS8gl1rsz8VlQ4fZfS1mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217374;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ENnaYj1aFJeXkW8B+WFfItTy3Cgxk46JZiwiR7wzYnU=;
-	b=VrJy7uMNgprHu7rVB3luuYn/GxhdgJQUH+7oC5EBcviq+az8sv3qESeO9UUedK/1+55m
-	 1VENSrFxSeT4eOiwNbzDRuw3xpXDnCkE1qSV3354H52G+QcApfwGN4Z4yuhGYRIWMWbIa
-	 I4gLPB0vxn+vdWAkMT04F2pjM9i0StIP1o7UuiW3qbd0T1RA7W21OLrkkrlAbTxmrvCDw
-	 iNE0Wphs6Kbotb6/HpSalFOXEDMdFCt5sI9eUaogfZQ8Ql8fBb4XdqN1AzmLgZcS+C24/
-	 FT+3/k8XAJgF5Hy12u6qJhXgkZ8vVjK8gU1mrkJvPtC0vVtRuBTF2ekNSX34FfDSPow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798217391;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hJYGQa+/KnvHd4u4OvoODxenOETUbrk/gedeJTijuoQ=;
+	b=5nR7QGOF/Kcbnd5igIhnlMQHeIBJxdcNX38Vigfb5z+saTnDHtvkRyW6zTuHalFBKexj
+	 sEUIwsC6nWpFsLQ+cvvA9nmV3/q9e3gcM+bXLlNXTQlqM3ImxDnaVpVNAQSIfxMxQsOQ0
+	 EDon801zGsJwCA1NK+SsfxM9UB76sCUp7AwOXl3o8bCasNTNNyUQlzpoH3a072bAo1IHM
+	 7IXyTCA7qDUE18f/cX3LD9dfMF+R4tWCNzqNkKDee0eH6zJTvUpUEh1ckYTUXs8Wtyb+k
+	 Ag3dj0RqesSFXe6NTbUdpRxUt9rmkUWqBrMs/5lpjf3muSdWqmG4/KoMx7ypwTm2SWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZAfPuXlU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oMHEQsgG;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 696DD606A31A;
-	Fri, 25 Dec 2026 16:49:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E669606A31A
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 16:49:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E669606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZAfPuXlU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B0CC1F000D9;
-	Fri, 25 Dec 2026 16:49:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798217373;
-	bh=ENnaYj1aFJeXkW8B+WFfItTy3Cgxk46JZiwiR7wzYnU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZAfPuXlUgvNM0Od37BXv5b3qbp/hMP4XKYsGd9Z6POdqnQ0jlPw1EczH8yfa2fOFY
-	 phV2eME6/X0nwlddJkDXgEx5T5VrukGSBlE9yeHzOQWbkZcS1tmotsTKPR6UkQjPXa
-	 eP/iJMBTYjRUsWJP9iVqIr7uHYK5K4B19lMBgEr8bnFGfTQYXBVNm01f0gCq3IKm07
-	 X3gZitJ2WEEni/DqR4q+5oX8KLi8VzFlLKp47hPGDqzEvDHv7rtoJyuk2D1lxecu9S
-	 jXG/ilt8NENyhnCGC/fObOljggrTpVohY0A/2Ru+LyIBuwLjZYQrSoDvnYO8VWmo9C
-	 yfCoHmtXTfz7A==
-Message-ID: <sashiko-outbox-288346@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 07/11] clk: qcom: clk-rcg2: Add support for CRM based
- RCG ops
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jagadeesh Kona" <jagadeesh.kona@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225-cesta-sm870-dispcc-v2-7-236c24399aea@oss.qualcomm.com>
-References: <20261225-cesta-sm870-dispcc-v2-0-236c24399aea@oss.qualcomm.com>
- <20261225-cesta-sm870-dispcc-v2-7-236c24399aea@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oMHEQsgG
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f5a03b2257so25218005ad.2
+        for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 08:49:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798217391; x=1798822191; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hJYGQa+/KnvHd4u4OvoODxenOETUbrk/gedeJTijuoQ=;
+        b=oMHEQsgGCL67J/Y9TPIw/gqiowW/R2Wn8l1EKAlDLryD1QIsRojQkvZdT8fjXI9mVN
+         nooeCRyAoPbz0ZraBo5Zy22VaI8WyQb5ei9Tcw6edYONXLaa2yllcUU9+ffbO4Tnkx0a
+         4aKuAYapOVYcXCOdyJ/VjW/ubrMndQhZWRsf4hPORSAHFbZ8RguRhXuvF1R7qASjUIXl
+         S54/yf1d513qKxnOAg4CMBZXql8KuXPaIbAN4BO57NDkPbDo1o48o1lRcOS6QIv0mtIv
+         tM7PfrDvjbd5aMU4rglJqe1Ie/WfASspA0ocgVmPqZodbIn8kMmEkMuJb3t8FAXD04hR
+         9oZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798217391; x=1798822191;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hJYGQa+/KnvHd4u4OvoODxenOETUbrk/gedeJTijuoQ=;
+        b=LXYIgqbC5Li/JzlWqj91cSQWal1dmbbQ0jMh605MmG3akVsCtZikdfpqwu2VgLMv83
+         HoewY45GkH8noWNhmv/qMXE3KTsHS1BI3w07gGABb+bDXYbE+s3GWVZzIMpJFyH9yHd0
+         XRHy3yAhprcOlVpM0UKLsKRvT2iYwcnQaduIMoc/bdAfCSu97xqjPqG/lSU5jDZa+6Uk
+         Fv/3eR/sPC/rvNQLgfB0bSCjY11c5OLilTbOjRmF3O1yTyDcaBnzCaA1WFYxcgF2L3Uo
+         DWOqBtwA+pJJk9g+L7U5ZbF6Y4o3RmGnLXjhMudqTfH7yE/YhccQFvqLYaI6iPM4RfYV
+         jhvA==
+X-Forwarded-Encrypted: i=1; AL+hErGPSKw9hePQ54+FzccfHcyZX7m21fMtL+2VYD40gQYDn5qxpxn8L4Ay0aXHSat/Y3fXBxsDrtTBZ6uS@vger.kernel.org
+X-Gm-Message-State: AB4q+uGflqyiTyNSQ5VtFMz1SH7VnY57Z+yGD2GGmwmoH/SZmX+AHmBm
+	98bqdQiWHT0zKBvqJxHkuFMLkZwxbdIc5n3vAVspn1NhT0uQikbykQ1tY3J2zn3n
+X-Gm-Gg: AZFdTZfKBk8hXNNJbUrMFP7QmaZZXcml1SYbwO1H0Z9t+Y/syHSk29aV2B6nYdmaGfl
+	KnzXjpKVdpL8snSamFTbEionX9tNIvoxgUxPZpBLBBbLM5SsUf09+qoSKIghW0lBVvraGPloOoR
+	ItegFGzX2G7JQFg03G0vxdSzgS6ub0pd5WSZelrY3C+zoMOUyDxbIA2w39SKnUAPUz1nL+cYP/x
+	Ki30ggWUEL9hX/0oH3GhQ3azC+r+zCiHBNNBVhQfD4wxDnvRoGM+hcFMkE2F5VoA3auMDCcjYmd
+	w0LFmGBRgEkPI3zRAJ9yMGrNBUFdGDfFzM0D2bkVT3h7uI7DOZ2Z+TbYkvrkfEavVEo0NRLe3ie
+	xZKFVkPDwVPzAFgTB2mm5aJorz5ZuDRRgbO2E5fXm9KByeDf1WupF+Mj/QtRbwUNGgmpn6zefcb
+	3msCmUaTr07YQ/WYNwrBSPYs+yiP09nWzeKq+55/ho0kVMqra1SUpAg15w+hH53Zmfbhx6xRjx5
+	cWKTd6m7fh2uN5AoOH+ud26Dhf2RNadabHj98l4AcL9Y8AvXdY3p7zBnGnvzVjZq3FjBZ2yCSq8
+	ISqtQ2bvIYEfIsWEOUf7IezQwOh09mQIWWNrBoYaMbLq7RmneVFhNGkrcqR4ACteOCSL2IaiLfQ
+	jaDdJxLXNpU4sKAx1pdJgrBtHWdV+gMrxMcFxkLJn6h8UU5X1JWErFEfK5VB6QUQpYaFFeZMva4
+	OOLmiG5l0/tKskQgqQAtYR+a66raYBUB8MkAUPpos70Kx8euny1imM+wk9MUx1gBXRnJQp
+X-Received: by 2002:a17:903:943:b0:2f5:317:6712 with SMTP id d9443c01a7336-2f77210dabemr113377155ad.7.1798217390586;
+        Fri, 25 Dec 2026 08:49:50 -0800 (PST)
+Received: from chuang-Aspire-AL15-72P.tail34016f.ts.net (2001-b011-e00d-d45a-d6f1-3f54-eb44-6fee.dynamic-ip6.hinet.net. [2001:b011:e00d:d45a:d6f1:3f54:eb44:6fee])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a0644bf3sm128151565ad.70.2026.12.25.08.49.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 08:49:49 -0800 (PST)
+From: Pin-Chien Chuang <1a2b3c4d5e17@gmail.com>
+To: Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Rice Lee <ot_riceyj.lee@mediatek.com>,
+	Macpaul Lin <macpaul.lin@mediatek.com>,
+	Eric Lin <ht.lin@mediatek.com>,
+	Peter Wang <peter.wang@mediatek.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Koichiro Den <den@valinux.co.jp>
+Subject: [PATCH] arm64: dts: mediatek: mt8195: Set UFS lane count
+Date: Sat, 26 Dec 2026 00:49:38 +0800
+Message-Id: <20261225164938.890426-1-1a2b3c4d5e17@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,333 +109,59 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 16:49:33 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] soc: qcom: crm: timeout leaves in_progress set hanging
-  prepare_lock
-- [Medium] clk: qcom: link failure when COMMON_CLK_QCOM=3Dy and QCOM_CRM=3Dm
-- [Medium] clk: qcom: crm_read_lut() zero error cached as 19.2 MHz rate
-- [Medium] clk: qcom: clk_rcg2_crmb_set_rate() updates parked_cfg before
-  vote
-- [Medium] clk: qcom: clk_rcg2_crm_recalc_rate() reads uninitialized
-  parked_cfg
-- [Medium] clk: qcom: runtime PM usage_count leak in
-  clk_rcg2_crm_determine_rate()
-- [Medium] clk: qcom: memory leak of rcg->freq_tbl in clk_rcg2_crmb_ops
-- [Medium] clk: qcom: clk_rcg2_vote_bw() sets cmd.wait for sleep and
-  wake votes
-- [Medium] clk: qcom: clk_rcg2_vote_bw() sets BW_VOTE_RESP_REQ on
-  sleep/wake votes
-- [Low] clk: qcom: clk_rcg2_vote_bw() skips clearing sleep/wake votes on
-  error
-- [Low] clk: qcom: wrong device runtime-resumed for CRM access in
-  clk-rcg2
---
+Since commit e72323f3b09f ("scsi: ufs: core: Configure only active lanes
+during link"), the UFS host controller fails to probe, so an ADLINK
+LEC-MTK-I1200 (MT8195) can no longer mount its root file system:
 
-commit 58fc4e9f855126d17c495db1d1d0a0bc85e754c6
-Author: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+    ufshcd-mtk 11270000.ufshci: Tx lane mismatch [config,reported] [2,1]
+    ufshcd-mtk 11270000.ufshci: link startup failed -67
+    ufshcd-mtk 11270000.ufshci: error -ENOLINK: Initialization failed with error -67
+    ufshcd-mtk 11270000.ufshci: probe failed -67
 
-clk: qcom: clk-rcg2: Add support for CRM based RCG ops
+The SoC has one UFS lane per direction. MediaTek's factsheet for the
+MT8395 (Genio 1200) lists the storage interface as "UFS 2.1, 1-lane" [1].
+Without lanes-per-direction, the UFS platform driver defaults to two
+lanes. That had no effect until the core started to compare the
+configured with the connected lanes.
 
-This commit adds clk_rcg2_crmb_ops to control Qualcomm root clock generators
-via the CESTA Resource Manager (CRM), populating the frequency table from C=
-RM
-LUT entries and scaling clocks through BCM TCS bandwidth votes.
+Set lanes-per-direction to 1. R-Car S4 had the same problem [2] and got
+the same fix in commit 8dc2615d5702 ("arm64: dts: renesas: r8a779f0: Set
+UFS lane count").
 
-> diff --git a/drivers/clk/qcom/clk-rcg2.c b/drivers/clk/qcom/clk-rcg2.c
-> index 9e3d7e5c81e50..5a4b817df1b83 100644
-> --- a/drivers/clk/qcom/clk-rcg2.c
-> +++ b/drivers/clk/qcom/clk-rcg2.c
+Fixes: a28f98103890 ("scsi: arm64: dts: mediatek: mt8195: Add UFSHCI node")
+Link: https://www.mediatek.com/hubfs/Factsheet-Genio-1200.pdf [1]
+Link: https://lore.kernel.org/20260911073058.253000-1-den@valinux.co.jp [2]
+Cc: stable@vger.kernel.org # 7.2+
+Signed-off-by: Pin-Chien Chuang <1a2b3c4d5e17@gmail.com>
+---
+- Tested on an ADLINK LEC-MTK-I1200 with v7.4. Without the property the
+  root disk is missing, with it the board boots. For the test the property
+  was set in the board file, which gives the same device tree.
+- mt8395-genio-1200-evk-ufs and mt8395-radxa-nio-12l enable the same
+  controller without the property. I could not test them.
+- The thread in [2] asks whether other platforms are affected. MT8195 is.
+- I used an AI coding assistant (Claude Code). It found the cause from the
+  boot log of my board, ran the tests and wrote the patch and this text.
 
-[ ... ]
+ arch/arm64/boot/dts/mediatek/mt8195.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
 
-> @@ -1857,3 +1872,214 @@ const struct clk_ops clk_dp_ops =3D {
->  	.determine_rate =3D clk_rcg2_dp_determine_rate,
->  };
->  EXPORT_SYMBOL_GPL(clk_dp_ops);
-> +
-> +static int clk_rcg2_crm_populate_freq(struct clk_hw *hw, unsigned int lu=
-t_index,
-> +				      struct freq_tbl *f)
-> +{
+diff --git a/arch/arm64/boot/dts/mediatek/mt8195.dtsi b/arch/arm64/boot/dts/mediatek/mt8195.dtsi
+index 9aaf8b6edcb5..6f96f89eab5d 100644
+--- a/arch/arm64/boot/dts/mediatek/mt8195.dtsi
++++ b/arch/arm64/boot/dts/mediatek/mt8195.dtsi
+@@ -1489,6 +1489,7 @@ ufshci: ufshci@11270000 {
+ 			freq-table-hz = <0 0>, <0 0>, <0 0>,
+ 					<0 0>, <0 0>, <0 0>,
+ 					<0 0>, <0 0>;
++			lanes-per-direction = <1>;
+ 
+ 			mediatek,ufs-disable-mcq;
+ 			status = "disabled";
 
-[ ... ]
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.34.1
 
-> +	/* Read CFG_RCGR and PLL LUT entries */
-> +	cfg_rcgr =3D crm_read_lut(crm->crm_dev, vcd, lut_index, CRM_LUT_CFG_RCG=
-R);
-> +	pll_lval =3D crm_read_lut(crm->crm_dev, vcd, lut_index, CRM_LUT_PLL_L_V=
-AL);
-
-[Severity: Medium]
-Will this fail to link when CONFIG_COMMON_CLK_QCOM=3Dy and CONFIG_QCOM_CRM=
-=3Dm?
-
-COMMON_CLK_QCOM has no dependency on QCOM_CRM || !QCOM_CRM, and
-include/soc/qcom/crm.h guards the extern declarations of crm_read_lut() and
-crm_write_bw_vote() with IS_ENABLED(CONFIG_QCOM_CRM) rather than
-IS_REACHABLE().  Built-in clk-rcg2.o then references symbols only exported =
-by
-crm.ko, causing undefined reference errors during vmlinux linking.
-
-[ ... ]
-
-> +static int clk_rcg2_crm_populate_freq_table(struct clk_hw *hw)
-> +{
-
-[ ... ]
-
-> +	for (i =3D 0; i < crm->max_perf_ol; i++) {
-> +		/* Skip first LUT entry as first entry is used to disable RCG */
-> +		ret =3D clk_rcg2_crm_populate_freq(hw, i + 1, freq_tbl + i);
-> +		if (ret) {
-> +			kfree(freq_tbl);
-> +			return ret;
-> +		}
-> +
-> +		curr_freq_tbl =3D freq_tbl + i;
-> +
-> +		/* Two of the same/decreasing frequencies means end of LUT */
-> +		if (prev_freq >=3D curr_freq_tbl->freq) {
-> +			curr_freq_tbl->freq =3D 0;
-> +			break;
-> +		}
-> +
-> +		prev_freq =3D curr_freq_tbl->freq;
-> +	}
-> +
-> +	rcg->freq_tbl =3D freq_tbl;
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can an error return from crm_read_lut() be silently cached as a 19.2 MHz
-frequency table?
-
-crm_read_lut() returns 0 on error (such as when the CRM device is disabled =
-or
-unbound, or when vcd or level is out of range).  When both reads return 0,
-clk_rcg2_crm_populate_freq() matches parent_map entry 0 (bi_tcxo at 19.2 MH=
-z)
-with pre_div =3D 1 and lval =3D 0, producing 19.2 MHz on two consecutive
-iterations.  The prev_freq >=3D curr_freq_tbl->freq check then terminates t=
-he
-loop and caches a bogus single-entry 19.2 MHz table in rcg->freq_tbl instead
-of propagating an error.
-
-> +static int clk_rcg2_crm_determine_rate(struct clk_hw *hw,
-> +				       struct clk_rate_request *req)
-> +{
-> +	struct device *dev =3D clk_hw_get_dev(hw);
-> +	struct clk_rcg2 *rcg =3D to_clk_rcg2(hw);
-> +	int ret;
-> +
-> +	if (!rcg->freq_tbl) {
-> +		ret =3D pm_runtime_get_sync(dev);
-> +		if (ret < 0)
-> +			return ret;
-
-[Severity: Medium]
-Does returning here leak dev->power.usage_count when pm_runtime_get_sync()
-fails?
-
-pm_runtime_get_sync() increments usage_count even on error, so returning
-without pm_runtime_put_noidle(dev) permanently prevents the clock controller
-and its power domain from runtime-suspending.  Calling pm_runtime_get_sync()
-unconditionally also fails with -EACCES when runtime PM is disabled on dev;
-using pm_runtime_resume_and_get() avoids the refcount leak.
-
-> +		ret =3D clk_rcg2_crm_populate_freq_table(hw);
-> +		if (ret) {
-> +			pm_runtime_put(dev);
-> +			return ret;
-> +		}
-> +
-> +		pm_runtime_put(dev);
-> +	}
-
-[Severity: Low]
-Should this runtime-resume rcg_crm->crm->crm_dev instead of the clock
-controller device?
-
-crm_read_lut() documents that the caller must keep the CRM device powered
-while reading the LUT, and crm_probe() drops its runtime PM reference after
-probe.  Similarly, clk_rcg2_vote_bw() writes CRM DRV MMIO registers without
-runtime-resuming crm->crm_dev.  Sharing RPMHPD_MMCX between dispcc and
-disp_crm masks this on SM8750, but any platform with a separate CRM power
-domain or PM callbacks would hit unpowered MMIO accesses.
-
-[ ... ]
-
-> +static unsigned long
-> +clk_rcg2_crm_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
-> +{
-> +	struct clk_rcg2 *rcg =3D to_clk_rcg2(hw);
-> +
-> +	if (!rcg->freq_tbl)
-> +		return clk_rcg2_recalc_rate(hw, parent_rate);
-> +
-> +	return rcg->freq_tbl[rcg->parked_cfg].freq;
-> +}
-> +
-> +static int clk_rcg2_crm_init(struct clk_hw *hw)
-> +{
-> +	struct clk_rcg2 *rcg =3D to_clk_rcg2(hw);
-> +
-> +	rcg->freq_tbl =3D NULL;
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can clk_rcg2_crm_recalc_rate() return the wrong rate from an uninitialized
-rcg->parked_cfg after clk_rcg2_crm_determine_rate() populates rcg->freq_tbl?
-
-clk_rcg2_crm_populate_freq_table() allocates rcg->freq_tbl without
-initializing rcg->parked_cfg from the current hardware rate, and
-clk_rcg2_crm_init() leaves rcg->parked_cfg untouched across rebinds.  If
-determine_rate() runs without set_rate() (for example via clk_round_rate(),
-or clk_set_rate() returning early in clk_core_set_rate_nolock() when the
-requested rate already matches the current rate), a subsequent recalc_rate()
-returns rcg->freq_tbl[rcg->parked_cfg].freq instead of the hardware rate,
-corrupting core->rate and causing clk_rcg2_crmb_prepare() to vote for the
-wrong frequency.
-
-> +static int clk_rcg2_vote_bw(struct clk_hw *hw, unsigned long rate)
-> +{
-> +	struct clk_rcg2_crm *rcg_crm =3D to_clk_rcg2_crm(hw);
-> +	struct clk_crm *crm =3D rcg_crm->crm;
-> +	struct crm_cmd cmd;
-> +	int ret, i;
-> +
-> +	cmd.resource_idx =3D 0;
-> +	cmd.wait =3D true;
-> +	cmd.data =3D BCM_TCS_CMD(1, 1, 0, HZ_TO_MHZ(rate));
-> +
-> +	for (i =3D 0; i < MAX_CRM_SW_DRV_STATE; i++) {
-> +		cmd.pwr_state =3D i;
-> +		ret =3D crm_write_bw_vote(crm->crm_dev, crm->client_idx, &cmd);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should cmd.wait be set only for CRM_ACTIVE_STATE rather than for all three
-states in the loop?
-
-Leaving cmd.wait =3D true for CRM_SLEEP_STATE and CRM_WAKE_STATE causes
-crm_send_cmd() to set BW_VOTE_RESP_REQ (BIT(31)) in SLEEP_VOTE and WAKE_VOT=
-E.
-Because crm_vote_complete_irq() only tracks ACTIVE_VOTE via
-votes->in_progress, completion interrupts on sleep or wake transitions can
-trigger WARN_ON_ONCE(!votes->in_progress) or prematurely complete an
-overlapping active vote.
-
-[Severity: Medium]
-Does setting cmd.wait =3D true across all states also expose a contract
-mismatch in crm_send_cmd() for SLEEP_VOTE and WAKE_VOTE?
-
-crm_write_bw_vote() documents that completion IRQs apply only to ACTIVE_VOTE
-and not to SLEEP_VOTE or WAKE_VOTE, yet crm_send_cmd() sets BW_VOTE_RESP_REQ
-whenever vcd_type =3D=3D BW_VOTE_VCD && cmd->wait without checking
-cmd->pwr_state =3D=3D CRM_ACTIVE_STATE.  Either clk_rcg2_vote_bw() should s=
-et
-cmd.wait =3D (i =3D=3D CRM_ACTIVE_STATE) per iteration or crm_send_cmd() sh=
-ould
-gate BW_VOTE_RESP_REQ on CRM_ACTIVE_STATE.
-
-[Severity: High]
-Can a CRM_ACTIVE_STATE timeout here permanently deadlock CCF's global
-prepare_lock on the next vote?
-
-clk_rcg2_vote_bw() runs under prepare_lock with cmd.wait =3D true.  In
-crm_send_cmd(), if wait_for_completion_timeout() times out,
-vcd->sw_votes[irq_idx].in_progress is never cleared back to false:
-
-drivers/soc/qcom/crm.c:crm_send_cmd() {
-	...
-	if (compl && cmd->wait) {
-		time_left =3D wait_for_completion_timeout(compl, CRM_TIMEOUT_MS);
-		WARN_ON(!time_left);
-		/* Unblock new requests for same VCD */
-		wake_up(&vcd->sw_votes[irq_idx].wait);
-	}
-
-	return (time_left > 0) ? 0 : -ETIMEDOUT;
-}
-
-Because crm_vote_completion() is the only place that clears in_progress, the
-next clk_rcg2_vote_bw() call (such as clk_unprepare()) sleeps uninterruptib=
-ly
-forever in wait_event_lock_irq(..., !vcd->sw_votes[irq_idx].in_progress,
-drv->lock) while holding global prepare_lock, wedging all clock operations
-system-wide.
-
-[ ... ]
-
-> +static void clk_rcg2_crmb_unprepare(struct clk_hw *hw)
-> +{
-> +	clk_rcg2_vote_bw(hw, PERF_OL_OFF);
-> +}
-
-[Severity: Low]
-If CRM_ACTIVE_STATE times out during clk_rcg2_crmb_unprepare(), does
-clk_rcg2_vote_bw() leave stale SLEEP_VOTE and WAKE_VOTE values programmed?
-
-clk_rcg2_vote_bw() returns immediately on the first error, and
-clk_rcg2_crmb_unprepare() ignores the return value.  Because CRM_SLEEP_STATE
-and CRM_WAKE_STATE are non-blocking writel_relaxed() writes in
-crm_send_cmd(), aborting on an ACTIVE_VOTE timeout skips clearing them and
-leaves stale non-zero bandwidth votes in CESTA hardware registers.
-
-> +static int clk_rcg2_crmb_set_rate(struct clk_hw *hw, unsigned long rate,
-> +				  unsigned long parent_rate)
-> +{
-
-[ ... ]
-
-> +	rcg->parked_cfg =3D perf_index - 1;
-> +
-> +	if (!clk_hw_is_prepared(hw))
-> +		return 0;
-> +
-> +	return clk_rcg2_vote_bw(hw, rate);
-> +}
-
-[Severity: Medium]
-Should rcg->parked_cfg be updated only after clk_rcg2_vote_bw() succeeds?
-
-clk_change_rate() ignores the return value of ops->set_rate() and immediate=
-ly
-calls recalc_rate() to read back the resulting rate.  If clk_rcg2_vote_bw()
-fails, clk_rcg2_crm_recalc_rate() returns the unapplied frequency from
-rcg->parked_cfg, corrupting core->rate and POST_RATE_CHANGE notifier values.
-
-> +const struct clk_ops clk_rcg2_crmb_ops =3D {
-> +	.prepare =3D clk_rcg2_crmb_prepare,
-> +	.unprepare =3D clk_rcg2_crmb_unprepare,
-> +	.is_enabled =3D clk_rcg2_is_enabled,
-> +	.get_parent =3D clk_rcg2_get_parent,
-> +	.set_rate =3D clk_rcg2_crmb_set_rate,
-> +	.determine_rate =3D clk_rcg2_crm_determine_rate,
-> +	.recalc_rate =3D clk_rcg2_crm_recalc_rate,
-> +	.init =3D clk_rcg2_crm_init,
-> +};
-
-[Severity: Medium]
-Does clk_rcg2_crmb_ops leak rcg->freq_tbl on clock unregistration or driver
-rebind?
-
-clk_rcg2_crm_populate_freq_table() allocates freq_tbl with kcalloc(), but
-clk_rcg2_crmb_ops omits .terminate so clk_unregister() never frees it, and
-clk_rcg2_crm_init() overwrites rcg->freq_tbl with NULL on rebind.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-cesta-sm87=
-0-dispcc-v2-0-236c24399aea@oss.qualcomm.com?part=3D7
