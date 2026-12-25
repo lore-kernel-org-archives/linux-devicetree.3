@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798165392;
-	b=thWAxSSKx8BInLUUu4UcKANRpXwTApA3dcW6e44eP1WEMQFFi8gGWjWkjBzBX6yy+i1b
-	 2b4AcRH1wrfw5i7cv98zvVnXthGntYgYYe7D1h5C0MG79rLVV2SAZnSrv7OpQKx/61W8f
-	 tme9LGKx0EEl/Q2EJYAQcg6IHbzUt1h4YXzwk9BdRQEpbdT+ztU4163fSlu3+K8kiuHEd
-	 EFCRlRzK+NSx+8drjf4n5MqK+osdV0p7p1Yp672y81n6ZycUuy9dt6Ov8ub7xI4BZhUoO
-	 PrloZN9yyFw3mg5S5k7q+SEbMqjPJl9lD6Cr/orvcr7Jfudox7Ql4uDVoHoNEJuqqtw==
+	t=1798166855;
+	b=m6ZZcelaqHWB9ocn+U1aSMDqCCMz76YMPgaPAJQLMUgcc1CNN6t/9hE4CRPDT4ggeMOZ
+	 koGFroPQtL8fi41YQgatYExD+zKI4Ej5WisvMVtuekXtgrCGW3H/0dEU7O4hggaSI72NW
+	 Fu/MkLoZaciHkOPa4Qa8cBMQinJDI5+RdHDNoG6f7NhKZRq2sxfkv8HUzC87Wm4V6ROl+
+	 IBSAzro3C53yRgB+CgIyt4hyWg5Sr5bn9KYGtlrxQZv8WP14WusClJWsClZEZqCG6kc/U
+	 gCza9UfWEQuqmnFD/4klb4BoXZhhUkjG5jy/1ZeqjCXssBl8n0/gIV96dbvfVM59iUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798165392;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=YqB4n8m18zv5RD+RfuoPU85MRFdsnIFj+izS69pCTx4=;
-	b=ca6c+fSp49kagno9wmVL1VSBMjqFSFbi6r4zJ5eMdZs5AhLMD5WC9I3kZPISWBfqsel6
-	 csoX0PqIRNVgkGxWjkZO4ij0+R7gTb+9kIJzvqkjDhOWFEEB2rwCVgGQGmGWG2n0Vzv+Q
-	 uExG4GSGWXaTYcFE+4xClHwBVidSllQE/vCqNOJ1tRP4JCFNaNy8mJ3rvJklWkif1j3ID
-	 LwaCTBl7rkxTlaeU/wuK5Pa3yqe7y22nLW25449KZN6Ot3LQ2fy6Sgd1A5Vzu/Mr3Kfuc
-	 FfSdUqpg3O6rNQ309H4BKfQmL32PxhAHzKFwM1IbKWdZ84wPSbeocaaKZaUGVCa/zHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798166855;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=IK3xyWB4Dta0cnbH7SkOTDzku5ZMiE6LTP0w2lhBg0U=;
+	b=kDHxXnU1TsN2a5e1qaU99OwGUvWfyMFib3wvH/XbKztljff1zhG91blCt8nB0HppEjVk
+	 3L0Zy1yejNdjp7me5v2tT7dPXe7i0HFThOoaIobWLK1fbnE0LAwjfs4ZmnNwv2XeNEJf8
+	 PB+RLfAINxRhoncevR3gfP0HqmnVh2yok2QAqVzWT8crfJp0hyui2fwIwG0B7rnBMiD1Z
+	 fmNuKmWLL4BLXdEgA9HI2GnspHc9NHT1ot03yGVgYvNFjvXd0fPUbCaKadrMXKlK6V0tk
+	 TTLQPPQymT1VWGm3Eap8CjRyU9aIvvtOh9u3Og23mbcC8ILUGf1N8xM0w1U33f/xHEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PR6GVI7e;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.221
+Received: from out28-221.mail.aliyun.com (out28-221.mail.aliyun.com [115.124.28.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F327606A690;
-	Fri, 25 Dec 2026 02:23:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PR6GVI7e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0DDC1F000D9;
-	Fri, 25 Dec 2026 02:23:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798165392;
-	bh=YqB4n8m18zv5RD+RfuoPU85MRFdsnIFj+izS69pCTx4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PR6GVI7eX62LcmprZb4UMRFLjJe0njxezLMMtnAFjbQQMKCac+why2hkKlqWjcZtD
-	 YA2GlR3618F6cMad22ugcWDGRq4Jl3G5C6iSuEc0901LH+JevG//JHTyFetH7FFTrD
-	 GS0/2HBz5GuqWG5JCAyxDZBucOc3YNwnGl6+scyYuc+hLl/LGjkAc7OYvzcSAth/4g
-	 UM1Stpg2fimGn6lkuwSqEbfNp4CQppdfqw9WYbNA0bU5S954pSOTFMR9jboR4QP1Bp
-	 MO0ZU8aEdOv8xDP9szff7qKkyIlKwPD3H1eNabM/G2yjwddo0pm1AgVfoBlI/tatxa
-	 /b4KR5zt8sZgw==
-Message-ID: <sashiko-outbox-287854@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/2] Bluetooth: qca: add QCA6595 support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Junlin Zhang" <junlin.zhang@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225-qca6595-bt-support-v5-2-e46f548b0d61@oss.qualcomm.com>
-References: <20261225-qca6595-bt-support-v5-0-e46f548b0d61@oss.qualcomm.com>
- <20261225-qca6595-bt-support-v5-2-e46f548b0d61@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC097606A31F;
+	Fri, 25 Dec 2026 02:47:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC097606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436271|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.139407-0.00111615-0.859477;FP=16280957101760064690|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kVaMMCN_1798166837;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kVaMMCN_1798166837 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 25 Dec 2026 10:47:23 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew@lunn.ch,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mmyangfl@gmail.com,
+	horms@kernel.org,
+	linux@armlinux.org.uk,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	david.laight.linux@gmail.com,
+	ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com,
+	wei.zhang@gl-inet.com,
+	sijia.huang@gl-inet.com,
+	robh@kernel.org,
+	willemb@google.com,
+	mail@tioan.org
+Subject: [RFC net-next v21 0/5] net: dsa: motorcomm: add support yt922x driver
+Date: Fri, 25 Dec 2026 10:47:12 +0800
+Message-Id: <20261225024717.3956627-1-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,58 +70,169 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 02:23:11 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] Bluetooth: qca: omit QCA_QCA6595 from
-  qca_disable_soc_logging() switch
---
+This patchset mainly adds support for the yt922x series to the dsa driver.
+Currently, only the yt9224 in the yt922x series is supported, and the
+corresponding tag handling for yt922x is added.
 
-commit f9ae82459ae144cd159f3bd0719afb1e91b63a80
-Author: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+At the same time, it optimizes the max ports boundary check in the
+existing code, and initializes the dsa switch based on the chipid.
 
-Bluetooth: qca: add QCA6595 support
+changes in v21:
+patch1:
+1. Modify commit message information.
+patch3:
+1. Fix DTS error: duplicate definition of sw_phy4 and missing
+newline at end of file warning
+patch5:
+1. Optimize MTU configuration interface: calculate MTU only for CPU port
+and apply to all ports.
 
-This commit adds support for the Qualcomm QCA6595 UART Bluetooth controller,
-including firmware and NVM file naming, power sequencing, and UART speed
-setup.
+changes in v20:
+Patch1:
+1. Remove the yt92xx_series_lookup() interface and add series_mode
+   defined in yt921x_info to locate the yt92xx_series information.
+2. Adjust the macro layout by moving YT921X_AGEING_TIME_UNIT to
+   the FDB definition location.
+3. Add a max_ports range check.
+patch2:
+1. Remove unuse max_ports check.
+patch3:
+1. merge YT922X to motorcomm,yt921x.yaml.
+patch5:
+1. Modify the MTU configuration process: because it is a global
+   configuration, only configure the CPU port, and it is not a
+   multiple of 1024-configure it to the smallest integer multiple
+   rounded up. For values less than 2048, configure to 2048.
+   For values greater than 9K, return unsupported.
+2. Change yt921x_needs_extmode_check() to an inline function.
+3. Add autonegotiation completion check when getting PCS link
+   status.
+4. Add exception handling logic instead of returning directly
+   when yt922x_sds_phyaddr_get() fails.
 
-> diff --git a/drivers/bluetooth/btqca.c b/drivers/bluetooth/btqca.c
-> index 2b186de8f64da..7cc55852002a2 100644
-> --- a/drivers/bluetooth/btqca.c
-> +++ b/drivers/bluetooth/btqca.c
+changes in v19:
+1. Move mdio-reset to before the chipid detect operation in patch1.
+2. Add mdiobus_free operation if max_portscheck fails in patch2.
+3. Add yt921x_mbus_int_cleanup if mbus init fails or the driver exits in
+patch6.
+4. Add teardown interface in patch6.
+5. Add MTU configuration interface in patch6.
 
-[ ... ]
+changes in v18:
+This series adds yt9224 driver support and includes several fixes and
+cleanups for the yt92xx driver.
 
-> @@ -985,6 +996,7 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baud=
-rate,
->  	case QCA_WCN3991:
->  	case QCA_WCN6750:
->  	case QCA_QCA2066:
-> +	case QCA_QCA6595:
->  	case QCA_WCN6855:
->  	case QCA_WCN7850:
->  		/* get fw build info */
+Patch 1 updates the commit message, improves the chip lookup series
+failure logging to print the failure reason instead of a potentially
+stale chip id, aligns the data types of ageing_time_max/ageing_time_min
+with dsa_switch, and removes the YT92XX_MODE_YT922X definition (to be
+re-added when the yt922x driver is introduced).
 
-[Severity: Medium]
-Should QCA_QCA6595 also be added to the qca_disable_soc_logging() switch
-earlier in qca_uart_setup()?
+Patch 2 updates the commit message and adds max_port check logic.
 
-Every other post-WCN3991 SoC disables SoC logging after NVM download, and
-WCN3950 and WCN3990 were added in d97b618b6675 ("Bluetooth: qca: Disable SoC
-debug logging for WCN3950") and e5fa2c49737f ("Bluetooth: qca: Disable SoC
-debug logging for WCN3990").
+Patch 3 updates the commit message.
 
-Without this, controllers with logging enabled by default emit unsolicited
-debug ACL packets on QCA_DEBUG_HANDLE (0x2EDC) via qca_recv_acl_data() ->
-hci_recv_diag(), causing recurring UART RX interrupts and HCI_IBS wakeups.
+Patch 4 adds the yt9224 driver dts.
 
-If QCA6595 intentionally omits qca_disable_soc_logging() because logging is
-controlled by NVM configuration, as mentioned in the v4 discussion, a brief
-comment in qca_uart_setup() or note in the commit message would document
-that divergence.
+Patch 5 improves the format comments for the YT9224 tag.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-qca6595-bt=
--support-v5-0-e46f548b0d61@oss.qualcomm.com?part=3D2
+Patch 6 improves the commit message, adds BX100 handling, and adds
+some code comments.
+
+changes in v17:
+1) Rebase.
+
+changes in v16:
+1) Add missing break in switch case to prevent fall-through in
+   yt922x_port_config()
+
+changes in v15:
+1) Revert the use of GENMASK_U16() to replace GENMASK(), so as to
+   facilitate adaptation to scenarios with more ports in the future.
+2) Group functions with the same functionality together in mdio_bus.c.
+3) Remove meaningless code comments.
+4) Renaming parameters in yt922x_pcs_get_state().
+5) Add neg_mode and advertising handle.
+
+changes in v14:
+1) Replace the goto-based skip_extmode_check path with an early
+   conditional in yt921x_chip_detect().
+
+changes in v13:
+1) Fix a compilation error in patch1 only.
+   The change is limited to the yt92xx_register_switch function:
+   - Replace yt921x_priv with dsa_to_yt921x_priv
+   - Replace to_device with yt921x_priv_to_device
+
+changes in v12:
+1) Rebase the code.
+2) Delete origin patch4 and patch5 about MIB init and remove operation.
+3) Optimize error message logging.
+4) Add documents about yt922x tag.
+
+changes in v11:
+1) Initialize ctrl variable inside yt922x_port_up().
+2) Update maitainer for new file.
+
+changes in v10:
+1) Rebase the code.
+
+changes in v9:
+patch 1: 1) Add a dev_err() when chipid mismatch.
+patch 3: 1) Using GENMASK_U* to replace GENMASK
+
+changes in v8:
+patch 1: 1) Add a lock operation to acquire the chip ID during the probe()
+         stage.
+         2) Remove meaningless changes.
+patch 3: Modify the changelog description.
+patch 6: 1) Remove sds_init() in this patch.
+         2) Code refactoring, including yt922x_sds_phyaddr_get() and
+            yt921x_needs_extmode_check()
+         3) In yt921x_intif_ext_write() and yt921x_intif_ext_read(),
+            add a boundary check for phyaddr. The reason is that the
+            phyaddr of the top ext register is 9, so max_ports should
+            be used for the check to include it.
+         4) In the yt922x driver, added initialization of yt921x_port
+            for exporting priv.
+
+changes in v7:
+patch 1: Fix the series_lookup() redundancy issue.
+         Fix the dsa->priv initialization and the code style issue.
+patch 6: Move psc definition to yt921x_port
+         Fix psc_get_state() and an_restart().
+         Use the existing yt921x driver interface for the duplicated
+         logic for chip_reset().
+         Move the yt922x_cpu_port_set() to chip_setup_dsa() to align
+         with yt921x function.
+
+Kyle Switch (5):
+  net: dsa: motorcomm: initialize dsa_switch based on chipid
+  net: dsa: motorcomm: use max_ports in series for port bounds checking
+  dt-bindings: net: dsa: motorcomm: add YT9224 support to yt921x schema
+  net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
+  net: dsa: motorcomm: Add support for Motorcomm YT922x
+
+ .../bindings/net/dsa/motorcomm,yt921x.yaml    | 113 ++-
+ MAINTAINERS                                   |   4 +-
+ drivers/net/dsa/motorcomm/Kconfig             |   7 +-
+ drivers/net/dsa/motorcomm/Makefile            |   1 +
+ drivers/net/dsa/motorcomm/chip.c              | 676 +++++++++++++++++-
+ drivers/net/dsa/motorcomm/chip.h              | 129 +++-
+ drivers/net/dsa/motorcomm/mdio_bus.c          |  41 +-
+ drivers/net/dsa/motorcomm/mdio_bus.h          |   4 +
+ drivers/net/dsa/motorcomm/pcs-922x.c          | 326 +++++++++
+ drivers/net/dsa/motorcomm/pcs.h               |   1 +
+ include/net/dsa.h                             |   2 +
+ net/dsa/Kconfig                               |   6 +
+ net/dsa/Makefile                              |   1 +
+ net/dsa/tag_yt922x.c                          | 128 ++++
+ 14 files changed, 1400 insertions(+), 39 deletions(-)
+ create mode 100644 drivers/net/dsa/motorcomm/pcs-922x.c
+ create mode 100644 net/dsa/tag_yt922x.c
+
+-- 
+2.25.1
+
