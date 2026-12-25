@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=1.95.21.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798184644;
-	b=hQxQ5YwJBNdEKszsqEIu9FxGFQRa+XtRtHiX/S5NN4xGEurXG8ASoQ+2ABSzRx4+t5M1
-	 FlESeN2a5qX3Rj0x7A5KvNM7IsVuQX1YyRMhhGyGWweCOx3iko6Ww4s9foGGLJKeGoNVV
-	 5V8xYxiEg5/3sO5wlPeeSGZ8VKVcDgQRXiKRA/Rx8Jfw6bGgZhrqfDyrcscRc3wwKGtMC
-	 Ez7Z7Pgx4jCjWmKcLNxWNcBOU+l9ewRGKsiBTBKYHK+HeKUwRymae2x6jYAMysbxkQG7Z
-	 NNNsvp8S/gJh+B6wiYqA3ZwM88DUEMn3xSUrea99Hask0c6e5zg6cwR/EiVpDAVUsaw==
+	t=1798185069;
+	b=TyRtNDo63obvOtMzKL6neIP9HOyeKe585U8gqKSHFlzDjbtmGVVrirUoFK809wtxKXdr
+	 sCZZaBgdclRzOinVD08YXLroKCbVOxlX7qC6eBMMlFTS3TH6MorG8VFR2x4g9xWHH3Oqj
+	 hkGYF8WHPYL2NiUcV2ciuAWGb/mjIGqhRnq9brXts3bGm0WXpoIeZJFKqz8T4AbqSG8kc
+	 5fa/qAAhKbzUe0kd2CRfkundxavLWqAcT+EHldEhadRnl2GPG0JSmSpX+GU8KWE+9iJJK
+	 zeujFGKSGhZwsllUUW2f5pD1BX9HWKgwvWSOdTZq51tPnj8FkaUYff8kEkwl1VdeE7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798184644;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=VQehmpRR0bpjwJ80jPjNtc7O2SXxxryQPZ+maLWp8sQ=;
-	b=pK6ds+j2nRK3Y7LZsVNHIysAfnzYXKYnL3ChYph9LDqPg0QFS8dFXqIsP+KRL210DecY
-	 fJQDei6FQ0C2BWxNJO4MPwZhSqnYdjH3xtl9/98Of7ZFotn8/eD/545XtVPnbKxagsZ+K
-	 iR1NfAnhMMUjNWS+kdpTXQWOvSx9v2iqq34yUAiYGgtauJHvNIV6LWHXLFd7CwuY2zuF4
-	 Y72EhmRvLoPKzPRxbwEC26a9ORRYGYBUbJ9sRFH5n0jwe3dwskkK+FiIkGqN8cW8amGUn
-	 NJcQDZcbviV0DtiIyDMpdQeeFqyHeETg168tIixuMKtd1LsWyN+pDgIULH0ty9zo7kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798185069;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=5X2A4r4da920GnsaizXGUCvvWMY6Az58OIt0hbxn4mg=;
+	b=2QPszQWHnzN593YNvqJgfDIXFkKXo1KpGIV9KyxvIRuhpE8kF+AybAT/LG2ZaHyK4MVk
+	 i455YqxvQ3b2p8nZZE/C9nrhxLJu0C0Gd5a9QOJYeFZ21huavI6QkXLxm4ZAfFHR/NQl7
+	 AmfEwh0bC8GCzsb9mrCIjkKMqPJnA0zajHaHdn3SkBZ6zRcidKy9BcK4/IC+rCKvHMKdL
+	 YIAJlY0uugtfMHEV+ukGnQkb/Sz43lmjT3c3VJ93ULKbR+64bj+YxUOJLphMYS8YehJ3P
+	 NTFHwtQBBhcOf7OZ1YxPJdqQ/VJZzXhq6zwDDXvT6nwiAg3rfLA1lJcfIKAKvCTTdIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yeah.net;
-	spf=pass smtp.mailfrom=yeah.net;
-	dkim=pass header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=YGULDWbi;
-	arc=none smtp.remote-ip=1.95.21.15
-Received: from mail-m16.yeah.net (mail-m16.yeah.net [1.95.21.15])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFFfQXX9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A50606A31A;
-	Fri, 25 Dec 2026 07:44:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6A50606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yeah.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yeah.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98EE9606A31A
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 07:51:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=YGULDWbi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yeah.net;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=VQ
-	ehmpRR0bpjwJ80jPjNtc7O2SXxxryQPZ+maLWp8sQ=; b=YGULDWbihAXqz8Ihu6
-	hD6fGfbtwOVeblAh6Cx/2Sk4U7UdUdkUgYbIV4TUwTYpUxPitOt94Nw6hp91ChYR
-	sX4ozYRYcC3SNTYAN7LYenqQjznlWVzyycKtqxe7P3ToBVvYhCY+w0v9QL3HIAyX
-	WzM3YBJl3XDAA2rgnfvaC5nQA=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with UTF8SMTPA id Mc8vCgCHxUeBHi5rOatwCQ--.52898S2;
-	Fri, 25 Dec 2026 15:42:58 +0800 (CST)
-From: wenswang@yeah.net
-To: linux@roeck-us.net,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	ythsu0511@gmail.com
-Cc: linux-hwmon@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Wensheng Wang <wenswang@yeah.net>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v5 1/3] dt-bindings: hwmon: Add MPS mpq8746
-Date: Fri, 25 Dec 2026 15:42:48 +0800
-Message-Id: <20261225074250.1915662-1-wenswang@yeah.net>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261225074131.1915454-1-wenswang@yeah.net>
-References: <20261225074131.1915454-1-wenswang@yeah.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFFfQXX9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 110851F000D9;
+	Fri, 25 Dec 2026 07:51:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798185069;
+	bh=5X2A4r4da920GnsaizXGUCvvWMY6Az58OIt0hbxn4mg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NFFfQXX95dUwE4M1nqBD4lHRzUUfjWRhwDDnZvh8+Te7jumMMnZC71YFzdnfyF9Iy
+	 OJfS1OkBKekhZQLJIDLaHBo0yrhN0l6jEpoS3Tmwfz5Bm/Jhxt6StgUqm+QG9cXdPM
+	 KQaG6sNZKvY90FpJriXvfw0FsWErYh6Jvx1hMGQWokin0yQ7+pp+NMBC8cR6Ef4jbV
+	 w2NbXMgW++T9HqvlP6gZAn9YZwvRdgCy93DHzEO6Xal0eJedBr2g95WsVRl0j57G3C
+	 8J4f1HaaZc4ficND7CSIs+Crnf6vo0ZqidqOm3wiMBi9tDcoCvNFl+Re45+6Ed2NoN
+	 SPk9jtuCDEBjg==
+Message-ID: <sashiko-outbox-288011@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 4/7] EDAC/versalnet: Fix potential NULL pointer
+ dereference in RPMsg callback
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shubhrajyoti Datta" <shubhrajyoti.datta@amd.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261225065339.317471-5-shubhrajyoti.datta@amd.com>
+References: <20261225065339.317471-1-shubhrajyoti.datta@amd.com>
+ <20261225065339.317471-5-shubhrajyoti.datta@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,47 +61,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:Mc8vCgCHxUeBHi5rOatwCQ--.52898S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7JryrXF15Zw4DKryrurW5Awb_yoWDXFg_KF
-	17Jr1DJw4rXF1Sqr4kZF4xKr15t3W8K3Wvkw1Iyr4DAryfZ398WF93Jw13ZrW3uayY9r1I
-	va95urZ8KwnrWjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
-X-CM-SenderInfo: 5zhq24xdqjq5hhdkh0dhw/1tbiOQMOsmsuHoOrBgAA3z
+Date: Fri, 25 Dec 2026 07:51:08 +0000
 
-From: Wensheng Wang <wenswang@yeah.net>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] EDAC/versalnet: UAF in rpmsg_cb() and rpmsg_remove() via
+  global driver_data
+- [Medium] EDAC/versalnet: DMA double-fetch between msg_is_valid() and
+  rpmsg_cb()
+--
 
-Add support for MPS mpq8746 controller.
+commit 8a05168141342442b4ace22a71b63ad0f7a32d01
+Author: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Wensheng Wang <wenswang@yeah.net>
----
-v3 -> v4:
-    Add mps,mpq8746 to allOf block in mps,mpq8785.yaml
+EDAC/versalnet: Fix potential NULL pointer dereference in RPMsg callback
 
- Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+This commit switches rpmsg_cb() and rpmsg_remove() to retrieve mc_priv
+from amd_rpmsg_id_table[0].driver_data instead of dev_get_drvdata(), and
+uses the core-managed rpdev->ept instead of creating a second endpoint in
+rpmsg_probe().
 
-diff --git a/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml b/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
-index 6257a8030e53..edfa81cf9963 100644
---- a/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
-+++ b/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
-@@ -19,6 +19,7 @@ properties:
-       - mps,mpm3695-25
-       - mps,mpm82504
-       - mps,mpq8646
-+      - mps,mpq8746
-       - mps,mpq8785
- 
-   reg:
-@@ -58,6 +59,7 @@ allOf:
-         compatible:
-           enum:
-             - mps,mpq8646
-+            - mps,mpq8746
-             - mps,mpq8785
-     then:
-       properties:
--- 
-2.25.1
+> diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
+> index fd1372e33ac1e..43744abba4b5a 100644
+> --- a/drivers/edac/versalnet_edac.c
+> +++ b/drivers/edac/versalnet_edac.c
 
+[ ... ]
+
+> @@ -671,7 +669,7 @@ static bool msg_is_valid(struct rpmsg_device *rpdev, =
+struct mc_priv *mc_priv,
+>  static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
+>  		    int len, void *priv, u32 src)
+>  {
+> -	struct mc_priv *mc_priv =3D dev_get_drvdata(&rpdev->dev);
+> +	struct mc_priv *mc_priv =3D (struct mc_priv *)amd_rpmsg_id_table[0].dri=
+ver_data;
+
+[Severity: Medium]
+Can reading the global amd_rpmsg_id_table[0].driver_data in rpmsg_cb()
+and rpmsg_remove() cause a use-after-free on mc_priv?
+
+mc_probe() overwrites amd_rpmsg_id_table[0].driver_data before calling
+register_rpmsg_driver().  If a second platform device probes while the
+first is active, register_rpmsg_driver() fails with -EBUSY and frees the
+second priv and its mcdi without restoring driver_data.
+
+Any later rpmsg_cb() or rpmsg_remove() on the active channel then
+dereferences the freed mc_priv and mc_priv->mcdi.
+
+rpmsg_dev_match() already copies driver_data into rpdev->id.driver_data
+before rpdev->ept is created, so reading rpdev->id.driver_data and
+rejecting a second probe before updating driver_data would avoid this.
+
+>  	const guid_t *sec_type =3D &guid_null;
+>  	u32 length, offset, error_id;
+>  	u32 *result =3D (u32 *)data;
+
+[Severity: Medium]
+Does re-reading the header fields from result in rpmsg_cb() bypass
+msg_is_valid() and allow writing past mc_priv->regs[]?
+
+virtio_rpmsg_bus passes the shared dma_alloc_coherent() RX buffer
+directly as data to rpmsg_cb().  msg_is_valid() reads TOTAL_ERR_LENGTH,
+MSG_ERR_LENGTH, MSG_ERR_OFFSET, and ERROR_ID into locals and validates
+them, then rpmsg_cb() re-fetches those words directly from result.
+
+If the remote processor modifies MSG_ERR_LENGTH or MSG_ERR_OFFSET
+between the check and the copy loop, rpmsg_cb() writes out of bounds
+past mc_priv->regs[REG_MAX].  Passing the validated header values back
+from msg_is_valid() instead of re-reading result would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225065339.3174=
+71-1-shubhrajyoti.datta@amd.com?part=3D4
