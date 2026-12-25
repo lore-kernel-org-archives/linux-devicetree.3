@@ -1,75 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798218325;
-	b=Nd7li/nSy70kuWWzBGPOfUaqYVrwT8KgyY7JFsWkAjyBYTZP8+Zjav0p5iFjkK1azJB2
-	 FBWIZcIS92qyADYk6zZW54qg2pnoc3qN4aUQ+Wv9RVY+M/+AL7eFW4e9AAAKDIzqEPfdq
-	 iSMa4kayi4uUczLEqOoksFXD53SdPBoH/JpQTvoClyx6M5bkU2cEvsoFzrUoszE4sYnIz
-	 AxJYSSFnei3pgW/aGHZE30DqfnqfvaPtX+5EoA+HJGmQfVcePkcGZei3o0g707Jl8Ud8z
-	 3uLFTr/W+/eXTxYrXLb4QAPywgoVNWJVGCQu0YV7DXlt8dE/BT61SrpD4g+VZ3qKgew==
+	t=1798219665;
+	b=elm+CWtAYv+ASP8CIVJZS8N/AYOD92UIDQkaQjju5oJJUe50TWtxi7BLo9B87uCm1qjn
+	 inoac5IOCxUMf2Zfs5nqLHfAAKYBvqV42DGEbzkqRUM6fSwiscRbKjnaxKgNLrJCdq5+u
+	 feYVjgfz7ynYJaMM8TA8Hjun+UYpVlNNEmLtpMSEaXXv8JiTTryKtry0faI8peP+6NVsj
+	 B0V925ZUH8qvfZ7LSlNvJrzeX17TyD3tc/sNF2iVWXZxNvHQld/De5bGC1YBUtRmJ2hrp
+	 5RbOAFaOW5CwQLQlLWp1GhT55/bqtBfrC+Xc8mV9tzJzjboAlb8/d3Jvkh4HnDuTkHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798218325;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=dCxGtmRm7z/lGzAMnAEMS4MryBNiom3gl25uuQf5eEs=;
-	b=wpueHbHzslSAd1ADHm5nLEHUgmsEEZaeRW1E15pcM851NBvNxMrl5fg0swHDmL16dIdo
-	 q8JRFEa1ngC6U0atAA/SCANbr+pTC3ThuaAlqOHZ0O94ee63HVKrT2ghEdUqjKj8PBqxc
-	 AAGvhcptaN9JnNG8QOe5AG7jxSxnm8of67j3ow0q4coz4NGWmS5d8uVH8ptQ+TmjV9yD/
-	 Q4ojb9MVGsI75TT6kLNpAP9t/PPvELaLJ4Mj9uDtk6gEIQ/0EqqFJR4QH929x1KknKpoo
-	 3QIwKdZX5mk7b3P/uSUowM6U227JOA+iFKdXslt2smcg2NQwFmy/YH6UoLLYyM+H4Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798219665;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=8s8+bRs9+2f7uXeGw0Lz8QghrW33Cq4oBEeOOzOftlQ=;
+	b=tnbGjhfw63kcJqQ+GL94p43JuBkZryceMw0R0g4X2AwGQALnIsgZK2DCvgv/8cOeU2C9
+	 BaI8y6YiNFIMCYP4n2CUKfrRdAPTRoyTeXzZwQ73c7PYJPzAg/lMmyYreCvuFS4NYfC3/
+	 zvXMRUuD8JlTpY3XnlQN7RbHmDS0puVmCqr0jQWCc9M27Nuwqaojr3ICpyqbDOuCgwMHm
+	 UclpKkNSS+9nN3MZOhvbzGHw04Jm4sITUqXClR0KZ8TIqHhngNsQjAUcn8mT2JDG9Girv
+	 Kd+bxYk4It+iFqynWv/r5XYNStbYpK9HhGX4SeqEN3eKbVn8Tx/O2giVyQheksZSnCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Gm8jfdXR;
-	arc=none smtp.remote-ip=217.72.192.78
-Received: from mout.web.de (mout.web.de [217.72.192.78])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C6FAmdMg;
+	arc=none smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC26D606A31A
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 17:05:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC26D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33BDB606A31F
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 17:27:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33BDB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Gm8jfdXR
-DKIM2-Signature:  i=1; m=1; t=1798218322;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
- d=web.de;
- s=s29768273:rsa-sha256:HgUl6a+Qw8g8AfiJikQFv0h3DD0L
-   2gXOXCTzLczrvHqRpGnB27EAwG8OdmhE/QCDpxCmga2UCVnnICCtU2SSuVPLlOtEZ88tFeR2pxE
-   MowLGWBGZu0ywDNradrI4xWaYkSQivwyd4sk3Yislz/42DSWDLxUUPYQy+qgGRkuQFrOkVziiYe
-   KuB4Teh2dPg/haGWSqANejJgnWAVIYKWz9h93WoEik3Eup3/83xWGAoF9mTLyWbcNsOiZKFGNIt
-   ed8bD3c0HBFxp8boJYpy7pu+i3ilM7kRLuQCjCALGrqwunPBRn7kqtedAX1JiBCaQsqiTr34VID
-   xU30pjoUzv1CXw==;
-Message-Instance:  m=1;
- h=sha256:
-   O5p7bv4vJz/HFAqlCZMGGLkFF34oLHDe3BGgxPDPM6Y=:
-   rU9IWnYp7JIr3gXjXqlByBD0x35TDEzt2lPvP1BNir8=,
-  sha512:
-   LdAwYe+CS2mYDRLb6Ybg+RKT2gtejR8dQGEw/52MnwnQ2NZFWzolt9Y3ci1dHR/Ld/FQeJyzdLtuauNX1JJI9w==:
-   vfPzkbPzIcdLl5E5ik/p8mvyhYXRu3Au46r0N825YQmEcG/9iYUhV8bHoa+jCDttbwsDwg3movlRjiFyxckVcQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1798218322; x=1798823122; i=markus.elfring@web.de;
-	bh=dCxGtmRm7z/lGzAMnAEMS4MryBNiom3gl25uuQf5eEs=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=Gm8jfdXRMj05rEfEBPGGP4Y6vuF+bAYYiMYPR4b3/8lnpxr0hqr5hq2JamQ2NTmw
-	 AocnNh0qxN9SlNm4SYDk2cygXqhNmPP6m4SbPBcMj7EO3oUO/pviJKlXr4XK1R18G
-	 AEbDmYpSyTCoEyw2PBFCERuPUM9YEJBR2jMOz3uNpbNa1nG2k5x/grIYPC4RSqqKY
-	 SxatBxaEWhaqhjJhLuIf1aeSD81LSXqY7EgFhbDjlxLU30ZsjGROd8WbJef5g22td
-	 ELl3poTnI7B7Im2dVpn2x+dhm9uZfAjTULWp6x1es9COMd8eAA6ZRP0Gz3cDi+9oP
-	 tGumOBG4SsqdQpjYsA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb106
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1MbkWK-1yCMU232hq-00bwqV; Fri, 25
- Dec 2026 18:05:21 +0100
-Message-ID: <18ebff42-8f21-4d54-98a5-df6b01b789ff@web.de>
-Date: Fri, 25 Dec 2026 18:05:18 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C6FAmdMg
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c5d07c20a7so977017e87.1
+        for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 09:27:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798219663; x=1798824463; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=8s8+bRs9+2f7uXeGw0Lz8QghrW33Cq4oBEeOOzOftlQ=;
+        b=C6FAmdMg7aJXe0cMISxdzfD52k2+vqb5Ao4gyZcz6q0Mbu5B0nDSPxA/zPUJUJNJm8
+         3AgvqhWCcfT9SNjOAtrMbVYAWq+PbsJfGlAvV3EKNGkNNXXW589Zxp+dnOAnbeZdreH7
+         m3G+knguLBgl/risTAPmjq4e+gUo52aoC/ZVPfX/KvnAJn0h0YtaNnHdOqS84MvBJ2YC
+         6H5wM8U46Pj8q7hTu8afDzt85KS2LMDIWGCBUuw6ZtRCgw7y5KUPcgrS3Jh2EM+h7hTW
+         tlxb1D/e1vB7BTY21dzzqJD2lsvUhoaOOkdUwiduO+VjirkId90Zyy2YaQjC1q0ln2CW
+         3pDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798219663; x=1798824463;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8s8+bRs9+2f7uXeGw0Lz8QghrW33Cq4oBEeOOzOftlQ=;
+        b=uZ45NrRwKPwKHHiv9De0OtJpx/3DUIISitIO1kDMaKTaSr3ht0F9i6bgza/3A3p947
+         J7dCXyD+i0uvOgvVpw6+3Ti6zkgNfV3acL6DoaGF1Jc12E/3KjXA8LjnzVFWAcm8O3OO
+         KlN40irz5eO5k99ssfHTinkF/c1108rLO3GDMplw6i9ZJINIeYSKStykAhb4Mxm0j+mj
+         Kfw6XAu3M33HnDsZ3lGaJx3X0qHOlcoE7zVecoap9rTEA0jBcZ/FzRiBZYA8JJhfDXvA
+         +MKEtJR8hadP77qBlM6GxhrVfRT1uApswyQlSuuFYbAhPSZTN+ppchbs4WMblL9CsEkt
+         TWIw==
+X-Forwarded-Encrypted: i=1; AL+hErGbmyf+EDsIa1dd7KPwV0ACgGsGu579gdNzFaY2IHTJRN5/QMrfehqAA+twdgEzBQq6c+rcE/NykgLX@vger.kernel.org
+X-Gm-Message-State: AB4q+uGggVmSCjWbvzQ4MhO5ngWLmwd//GBaCbvQ5gATJ3ckYpZAjPmO
+	4WSrSb9YG80Hnz9q2ge2GLFVv3p6v89qt8AI27jJTDEdGkF6W/XT2Kc=
+X-Gm-Gg: AZFdTZfWSoBPL6QpT+fJPzenJAoZxDB57dgZIGYsJ3/Uz8BWG053RRDF3gL9QdYqsbf
+	SdVJriSZHTk4o9Iko/KwZChD9Eood+APaUVPYDApUdPieXTC6GK3aix9c19i24J1eqOy7B/XGS9
+	Hd8/YIp4UU+GK9w9wtuVhmqGgqA/aNzZgN3to+PLkwGPKNjmX/jxm52dW/O2A2hzv2Y3NqrjnwG
+	esRVYZRnypgT8s+E/c72u7yEbv4TOrc3wb+XZiLUR9YRNKkJE4N1ypijRtio4vY998hqKej9F/+
+	ccGkbU8aPA2OV8dx2jT372C3zXdM79oSFipgcL5yfEhZurJZMlSsTq33DZz1l50a+H6AVW2EeUW
+	Ie3qKNmKSCQP5kSyLrCfMFByMQ8fZYkRSZ6UdRZEwZKfLiWoUEYMIVRWEfovMoXUuW9m/0GealT
+	YWA9Z45kUUWnf4Xy7I6Ehr/ADq3S10AH0HeU9gbOT0RbVbYTvnWgtkYqIyTHx7yf1cBRwORhqud
+	J4fBWZ0GWbMOAXmW3F/zmQyCUMYJYvCTgshom3/YzZdWv9prWs/NiPIeBBxdwPhx/poIhxDeUU9
+	0bddHbYo+38Czkgt3Vv3OIVK7BWhdEBr98FetrMfla8xGjF+HSxZ3g==
+X-Received: by 2002:a05:6512:3088:b0:5c5:537b:3727 with SMTP id 2adb3069b0e04-5c5a3d09e6fmr3119988e87.31.1798219663082;
+        Fri, 25 Dec 2026 09:27:43 -0800 (PST)
+Received: from [127.0.1.1] ([185.159.163.49])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c6a0bf3dbdsm5198371fa.25.2026.12.25.09.27.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 09:27:42 -0800 (PST)
+From: Asdlerto Korry <korryasdlerto@gmail.com>
+Subject: [PATCH v3 0/2] arm64: dts: qcom: Add Samsung Galaxy M52 5G
+Date: Fri, 25 Dec 2026 19:26:37 +0200
+Message-Id: <20261225-m52xq-dts-v3-0-5adde9c96384@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -79,156 +91,112 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Prakriti Sharma <prakriti@synopsys.com>,
- Siddhant Kumar <sidkumar@synopsys.com>, linux-spi@vger.kernel.org,
- devicetree@vger.kernel.org, Mark Brown <broonie@kernel.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
- Conor Dooley <conor+dt@kernel.org>, Jose Abreu <Jose.Abreu@synopsys.com>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Nelson Costa <Nelson.Costa@synopsys.com>,
- Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-References: <20261225045916.410247-6-prakriti@synopsys.com>
-Subject: Re: [PATCH v5 5/5] spi: dw-g2: Add support for memory-mapped XIP
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261225045916.410247-6-prakriti@synopsys.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:aHUe/2TupDB8WUtLhQUuD1leMTkLpHHsKwiz/Ug3YIgP4HKveJ5
- AgglREiq1/GZhooqDlmv7aWslbiZzT4FObujYdFmOM0Sw9n+ZNAi2aPwTQVBBGcTzQ9QDvQ
- GUDNcLkKW6kyL9oeDCfnXXB4Hax/BBUV4lWxylzqHJ73Ub2sXFRVjLHuiR72t1P/oANFTqU
- vLsjOTrBLRBs7EckVKYsw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:E6O7TUbyOU8=;ActT+gC6Vyc3lo/Ow5ZqkQ5JSmk
- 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
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22MOw6DMBAFr4K2jqPd5SM7Ve4RpQBjg6UAiY0sI
+ sTdY6goUs7Tm1khGO9MgFu2gjfRBTeNCfJLBrqvx84I1yYGRq6IsBBDyctHtHMQLHNt0OpGFwr
+ S/+2NdcvRejwT9y7Mk/8e6Uj7+q8SSaBoSEmLrIitvXdD7V5XPQ2wVyKfTKKzycnEKmepCiyl5
+ LO5bdsP5V7TA9wAAAA=
+X-Change-ID: 20261104-m52xq-dts-283ce0fcbc49
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, 
+ "Guilherme G. Piccoli" <gpiccoli@igalia.com>
+Cc: Asdlerto Korry <korryasdlerto@gmail.com>, phone-devel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
 
-=E2=80=A6
-> +++ b/drivers/spi/spi-dw-g2-mmio.c
-=E2=80=A6
-> +static ssize_t xip_mode_show(struct device *dev,
-> +			     struct device_attribute *attr, char *buf)
-> +{
-=E2=80=A6
-> +	guard(mutex)(&dws->xip_lock);
-> +	return sysfs_emit(buf, "%d\n", dws->use_xip);
-> +}
-> +
-> +static ssize_t xip_mode_store(struct device *dev,
-> +			      struct device_attribute *attr,
-> +			      const char *buf, size_t count)
-> +{
-=E2=80=A6
-> +	mutex_lock(&dws->xip_lock);
-> +	ret =3D dw_spi_g2_xip_mode_set(dws, val);
-> +	mutex_unlock(&dws->xip_lock);
-> +
-> +	return ret ? ret : count;
-> +}
-=E2=80=A6
+This series adds initial support for the Samsung Galaxy M52 5G
+(SM-M526B, codename m52xq), a smartphone based on the Qualcomm SM7325
+SoC.
 
-What did hinder the application of lock guards at any more source code pla=
-ces?
+v1 was tested on next-20261030 with only this series applied: the
+device boots to a postmarketOS userspace from UFS. ADSP, MPSS and WPSS
+come up, WiFi connects, Venus probes, the microSD card is detected and
+readable, and USB peripheral mode works in both plug orientations. The
+kernel log shows no errors from the nodes described here. Bluetooth,
+NFC, IPA mobile data and the GPU were tested with the same nodes on a
+7.1 kernel. v3 has not been booted yet, it was only checked with
+dtbs_check on next-20261221. The hardware description is the same as in
+v2.
 
-Regards,
-Markus
+Not included yet: the display panel, touchscreen, cameras, audio, the
+fuel gauge/charger and the USB Type-C controller (SM5714). The display
+works through simple-framebuffer for now.
+
+Notes:
+* The stock ABL picks the DTB by qcom,msm-id/qcom,board-id. These
+  properties are left out as required for new SM7325 boards, so users
+  add them when packaging the boot image.
+* The reserved memory map follows the stock device tree. The removed
+  region is larger than on other SM7325 devices (0x5f00000). With the
+  common size, the kernel livelocks when it touches the memory the
+  hypervisor keeps.
+* Several regulators need a fixed voltage or must stay always-on (UFS
+  VCC on L7b, the ADSP-managed sensors on L12c). With the stock ranges
+  Linux sets the minimum and UFS or the ADSP fail.
+
+Signed-off-by: Asdlerto Korry <korryasdlerto@gmail.com>
+---
+Changes in v3:
+- drop the comments that only restate the properties (Konrad)
+- reword the comment about the S1b/S7b/S8b voltages (Konrad)
+- rename the ipa_gsi_mem label to ipa_fw_mem and drop the memory-region
+  override in &ipa; 0x8b700000 stays reserved, as in the stock DT
+  (Konrad)
+- keep remoteproc_cdsp disabled instead of deleting it, the thermal zones
+  in kodiak.dtsi reference it now
+- drop the s3fwrn5 binding and driver patches, they went in through the
+  NFC tree and are in linux-next
+- collect the Acked-by from Krzysztof on patch 1
+- rebase on next-20261221
+- Link to v2: https://lore.kernel.org/r/20261111-m52xq-dts-v2-0-063289405882@gmail.com
+
+Changes in v2:
+- framebuffer: drop reg and unit address, memory-region is enough (Konrad)
+- dt-bindings: nfc: samsung,s3fwrn5: add pvdd-supply; the s3fwrn5 driver
+  enables it, so the NFC regulator is no longer always-on (Konrad)
+- enable qupv3_id_0, it holds uart7 for Bluetooth (Sashiko)
+- reserved memory: drop cdsp_mem/remoteproc_cdsp, the ADSP region covers
+  them; replace the overlapping video region with camera_mem (Sashiko)
+- Bluetooth: fix the vddrfa1p2/vddrfa2p2 supplies (Sashiko)
+- NFC: edge-triggered interrupt (Sashiko)
+- raise the minimum voltage of S1b/S7b/S8b to the stock levels, lower
+  values starve the LDOs and the touchscreen loses touches
+- Link to v1: https://lore.kernel.org/r/20261104-m52xq-dts-v1-0-b198f02912ff@gmail.com
+
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Kees Cook <kees@kernel.org>
+To: Tony Luck <tony.luck@intel.com>
+To: "Guilherme G. Piccoli" <gpiccoli@igalia.com>
+Cc: phone-devel@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Asdlerto Korry (2):
+      dt-bindings: arm: qcom: Add Samsung Galaxy M52 5G
+      arm64: dts: qcom: sm7325: Add Samsung Galaxy M52 5G
+
+ Documentation/devicetree/bindings/arm/qcom.yaml   |   1 +
+ arch/arm64/boot/dts/qcom/Makefile                 |   1 +
+ arch/arm64/boot/dts/qcom/sm7325-samsung-m52xq.dts | 845 ++++++++++++++++++++++
+ 3 files changed, 847 insertions(+)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261104-m52xq-dts-283ce0fcbc49
+
+Best regards,
+--  
+Asdlerto Korry <korryasdlerto@gmail.com>
+
