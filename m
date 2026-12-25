@@ -1,101 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798167832;
-	b=JtpaFTusyi0U39drbiJZ13acVK+3MPR8gT2Ol1pcDH7jaQi9goGly1cLWJB+JJ8l+SNK
-	 SMRn3TI7IgJ2gJ5JmAay44tZsOdhrG2PpPBDzrZGTDjfBjInauCfussgIrdT7cDgzt3zk
-	 WkrmmOgmMYJGKKX0D4nSlYJq560hHOwdfOqLdRxHqZQLQods/8lydBKc0Y0CX2S8Nu5vq
-	 n696FyCB4eYipl4TeQwsYP/iDGZGTMw26V1kF/KG40WeO/GmQc6Z2GOpXhn0aE8c9wGyL
-	 2gw1uXD1G4RBx/QgsA4nwY5XIDUl+cYNENwChztlflQ1n028mrzqO87oa0jSqg+K1uA==
+	t=1798173735;
+	b=cbCtpG5lsaHwlie/xgP5z4xIsfh9YIKONQkpysslACCjzG/uUHUiKul5kzJ7DYR0F7uR
+	 EhDZKrM6OA9m26FrL2/8CyrB7B41J6fSo8EgAm1NhNyG0dZB9ZDYlg29DIo9VPfPk/993
+	 ME+LBNQYweCilUHtYP/+pWFLGZT+40JqlVrI5h4QCIsIKHOnG7FE5Whasp/aJ0BAmbHan
+	 jYNZ7Q0TmHUokfidjsVFZaXtrvmFpQY0VRPy417w5paFZgrK/DUIW+IgH60OYLUQMY3ma
+	 wcNumrc+S7Bxr5vasm0r4hrHr9PwMsttV8GU2RDofx3bGtxh0jrb4adNktbT0eiB64g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798167832;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=NJUvjps3dgmhY1EP39y7P7slBs4jF788z2ZA2hufw5I=;
-	b=EnbgsTGeFcvVDc1YDGvkyj0Pry2gHGinCtJ5ypJ8M7EwHyEUDy3SuogS3O2MRrKRTsxa
-	 tKqWPgcR5M4w2/zRpdKTx99kZVbaekvBgztHk0HVzhESPbeKXoduIew39IdTph2bIErzP
-	 LwE+veBHVv5RJESfyj1ZxJCNpbDC5oSlPYNrWcS6wRafFUC35SCbZhEH76GvTrijmNT+Q
-	 i+cfOPkCaVMEnV66T1SOiNW70UYUvirwZk0AUpYyz37aCY6umhtIcywaCecD9RcwMwKpC
-	 SPwAwUvMIzLWehQq/rgb74vlbaUmbjtNfqkTjFfIG3V6A1ZOVn8WP855DK6lAb5266g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173735;
+	h=DMARC-Filter:Received:From:Subject:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 CC:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=PZ7+0pKfrwgdcUWpVCbK72s0AdyrUs/oNXpxFYefafk=;
+	b=D0NJS1BO5D3rTYp+WWx5WIrkLYeh85Owj05998zfavdM5IZkequWtCleTCqDhtDS3hfh
+	 XIEo/wozZRxwrcwgxvmmxG5piRawcegw8Kmi+1IhZRUj7rKTEFDpeCj+VdY8vVDJE29M+
+	 ffk5GBwlhXz9WqQqbOBI83/Xd/7o3tQ9Etfzs5myIH5AGwtpI8dAx7Bt9SNPY3WNKSbh8
+	 ZpYGStQhJszLcshd5aZucGtF3I5UztZQWh13YUOHACywQGGFJvDkOuf/Nn76jhn7UkNea
+	 kOp/wAcvJzLjNvRE8nMvwXUDquXY7jjt9oCBmU7se0tLavVv3SphBxDGrmAXKEa0Zmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgALhuCs;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	arc=none smtp.remote-ip=64.106.246.77
+Received: from mailsc.amlogic.com (unknown [64.106.246.77])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5932A606A31A
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 03:03:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5932A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgALhuCs
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38ab58f2d41so7481189eec.0
-        for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 19:03:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798167831; x=1798772631; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NJUvjps3dgmhY1EP39y7P7slBs4jF788z2ZA2hufw5I=;
-        b=zgALhuCs/D887gf2vPSELvXMdjuAZ97LzRV3A8dxfCWn9BzrY0DHOVazY4vtG8260O
-         EKYEwiao/mZNSImvv/Lh16UqSmcZbHD8A/YFYZ+g3Jf8L7XVC3AOPq/GuGMhN4LLRrJ0
-         GLBsQY0r0kkIrWKCm1BIcG5KY2PwFk2CSScshz92pZR+cEsG4ch0wKb7Rxsh2uA/lbfZ
-         oD12ge9PeV32a246X/tMrRqk6pNfqxb+TwyX+3QwcDEpmZQmu4/7D/o4KPMKNMP16o2N
-         93ggMP+BMYvyHK0Mm4q4835yM/Y+zMIQTsr2FY/Ytzdp5hsOUiuglPQzdzlAMKDnAtGY
-         VlsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798167831; x=1798772631;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NJUvjps3dgmhY1EP39y7P7slBs4jF788z2ZA2hufw5I=;
-        b=kMjYRDvKbNNav2NE31FPT37SBPrAC/4pKYxoQ7nihSDbqN8ufJn6UJKe731iP0wUOf
-         Cy0hLKtB/GKla2zLGgP60l3HLQTwf3svxrXP0RwZKqQlY9VhoQnQi1A3uFjt2KtFIyco
-         44Aa2ST93TgFaVmlT/fKKi1SCWrBG7gWgXvYLntVsXvU/pCeVpbRV9GhT0pRrM+hM618
-         L+NV4nwWv4rB/CQ3tKfatXEHEqtiXavG9X+7MdbqEQ23g+2A2MatbcQ8t/pf9SQuGuq4
-         2er/g6aUDpsjFCsF5bCLQwLSzwaVacPPuGooTpLiNEqQF6HfA4/FeNEW212OMDEJVH4q
-         qMdw==
-X-Forwarded-Encrypted: i=1; AL+hErF7+rm8ZysW/5FY+O5h/sLWtJKGuK5bq6ngCyceEZVOazkcsu+rmcRvH4eSaaeUA6j1G5aCg2q/+TO0@vger.kernel.org
-X-Gm-Message-State: AB4q+uHD5qly7NqG78oElb7R61SqT1vmK/Zra7GNO9QWar4wP6OroR7/
-	jTznQ39BJvLeIekDF01WUSLJhzWGbHiuHqtk7MmGmevmLQx0w8LXMzai
-X-Gm-Gg: AZFdTZc4d+Z/9oP4toKT26TlNb6mscxAq1GdjFBpnFEsQX1xswm7R39+xcs5gSr5Wxw
-	4wY/oT4vwxJbn8pHYYMbs9EM74U9Qh6ZrmOYgpqpwetNUueJYe+Y36SD3lcYhDGGOVXWLU6/fAs
-	njwe8ke4zdq8VZvzN3gBBba1Sz9jLhHMGn/AZv3yUMGTv4F6Eu+8PPjhgVL+p85/awvFSeIui2f
-	3LrfTJ9IEeBcv6WD+xb4J41LVuHQIcmDAOwgepYUlck5/ADZ7oqMBpEYUFOYpb9BNwCI8oWquk+
-	7EwkmMfYvq+zeK0nptMaFUov+wTR5R79684c8rp36NZpocvBNQ8H8uWZ69yqbVtFemdWcYawkb5
-	845np26r3vOLUdUxIwrdzbjyNexQ8F/6VMJJQl+Kg/4ImHtJLQupLuCoWH32ceSfSDivrwNtuVz
-	kRTWesp300OHFznQafZOclUvpxo7u/viJoqBfKjZsnMNpr+Abswf7IdO17I+wBp3jaT4SxoMu/I
-	7C8iAL+nfATJmQYLFPF3HvLCgzqzYgLtKkSdQruzA+QhGpBsj6H3sl4pgQrFCSb1Hpbx4MOrEPz
-	6vDCROR9ZRLPfek2Uy5Zixbj0lClW+DMIQ02Jq9QFpCXMVzWnGRjoWzbsratRKd+EicrfzVhIzx
-	JvQS8mNi4RXEnfDA=
-X-Received: by 2002:a05:7300:6ca8:b0:38a:7c33:acb0 with SMTP id 5a478bee46e88-38b27895efamr13393801eec.6.1798167831497;
-        Thu, 24 Dec 2026 19:03:51 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:1c59:69ec:849c:eba])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm10085591eec.27.2026.12.24.19.03.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 19:03:51 -0800 (PST)
-Date: Thu, 24 Dec 2026 19:03:48 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: emcp@enser.io
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	"Jason A. Donenfeld" <Jason@zx2c4.com>, Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, 
-	Vincent Huang <vincent.huang@tw.synaptics.com>, Abel Vesa <abelvesa@kernel.org>, 
-	Casey Connolly <casey.connolly@linaro.org>, Loic Poulain <loic.poulain@oss.qualcomm.com>, 
-	Roman Vivchar <rva333@protonmail.com>, linux-input@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] Input: synaptics-rmi4 - keep supplies on in
- suspend if wakeup is enabled
-Message-ID: <ay3dDc5u_gYPtwvZ@google.com>
-References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
- <20261224-b4-rmi4-wakeup-v2-2-a8e05f66d2ff@enser.io>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A58C2606A323;
+	Fri, 25 Dec 2026 04:42:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A58C2606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+Received: from [127.0.1.1] (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
+ 2026 20:42:03 -0800
+From: Cheng Li <cheng.li@amlogic.com>
+Subject: [PATCH 0/6] drm/meson: add CVBS DAC PHY support for Amlogic Meson
+ SoCs
+Date: Fri, 25 Dec 2026 04:41:52 +0000
+Message-ID: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,42 +48,82 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224-b4-rmi4-wakeup-v2-2-a8e05f66d2ff@enser.io>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABD0LWsC/yXMQQqDMBBA0avIrBvQQYv2KtJFMk50BGPJqFjEu
+ zfa5Vv8f4ByFFZ4ZQdE3kRlDgnFIwMabOjZSJcMmOOzQKwMbU4NzdO0Blm+Bj3a0tWNr8hDij6
+ Rvez3sH3/rasbmZbrAuf5AyWs8qtyAAAA
+X-Change-ID: 20261225-cvbs-community-2f2a4b89f5cf
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>, Cheng Li
+	<cheng.li@amlogic.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798173722; l=2298;
+ i=cheng.li@amlogic.com; s=20261225; h=from:subject:message-id;
+ bh=hHIU74bt7Z9Zy1OTYvLLvZRIymeRhZtLvfrdtO7bIqA=;
+ b=bmVyKTswDY9KmZdkXnKuARzPHTz9FHT7Zw5U4NHS5xqCp0l8e2Zr7sL8gZLro3NwBqdQImRMy
+ 2daQYlO6miBDDr1CjNLjbiLEzDMVJ6u4MNCco7+/DxN+a2zdHyxezEV
+X-Developer-Key: i=cheng.li@amlogic.com; a=ed25519;
+ pk=aGSOUsaIf18Sbfp4kxgJ0e38kjTNc5/OEzdkoGNMvyM=
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
 
-On Thu, Dec 24, 2026 at 03:22:24AM +0000, Erik Peterson via B4 Relay wrote:
-> From: Erik Peterson <emcp@enser.io>
-> 
-> rmi_i2c_suspend() arms the attention interrupt for wakeup through
-> rmi_driver_suspend(..., true), and F01 selects its wakeup sleep mode,
-> but the function then disables the vdd and vio supplies. An unpowered
-> controller cannot report a touch, so the wakeup it has just armed can
-> never come from the user.
-> 
-> On a OnePlus 6T (S3706B, falling-edge attention GPIO, vio from a
-> GPIO-controlled fixed regulator) with the touchscreen marked as a
-> wakeup source, cutting the supplies also raised one attention
-> interrupt, and every s2idle ended after 3 to 4 seconds with nobody
-> touching the phone.
-> 
-> Keep the supplies on in system suspend when the device may wake the
-> system, as edt-ft5x06 does, and skip the matching re-enable and startup
-> delay on resume. A device that may not wake is powered down as before.
-> The cost is the controller's sleep current while suspended, which was
-> not measured.
-> 
-> Loic Poulain posted the same suspend and resume change in 2021 [1],
-> together with an unconditional device_init_wakeup(); it was not
-> applied. Here wakeup capability still comes from the "wakeup-source"
-> property.
-> 
-> [1] https://lore.kernel.org/all/1637085699-1914-1-git-send-email-loic.poulain@linaro.org/
-> 
-> Fixes: 946c8432aab0 ("Input: synaptics-rmi4 - support regulator supplies")
-> Signed-off-by: Erik Peterson <emcp@enser.io>
+Amlogic Meson SoCs embed a CVBS DAC which converts the digital video
+signal from the VPU into the analog composite video baseband signal.
 
-Applied, thank you.
+This series models the CVBS DAC as a generic PHY:
+patches 1/2 add the dt-bindings and the phy driver for the CVBS DAC,
+covering Meson8, Meson8b, GXBB, GXL, GXM, G12A/G12B/SM1 and S4.
+patch 3 adds the phy and phy-names properties to the meson-vpu
+binding, and patch 4 switches the DRM CVBS encoder to the generic
+PHY consumer API, moving all SoC-specific VDAC register handling
+into the dedicated PHY driver.
+patches 5/6 add the CVBS DAC nodes for the G12A and GXBB/GXL SoCs.
 
--- 
-Dmitry
+The PHY driver keeps backwards compatibility with old .dtbs through
+a platform_device_id table, so boards with old device trees keep
+working CVBS output.
+
+Signed-off-by: Cheng Li <cheng.li@amlogic.com>
+---
+Cheng Li (3):
+      drm/meson: cvbs: switch to PHY consumer API
+      arm64: dts: amlogic: g12a: add CVBS DAC PHY support
+      arm64: dts: amlogic: gx: add CVBS DAC PHY support
+
+Martin Blumenstingl (3):
+      dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
+      phy: amlogic: Add a new driver for the CVBS DAC (CVBS PHY)
+      dt-bindings: display: meson-vpu: Add the CVBS DAC properties
+
+ .../bindings/display/amlogic,meson-vpu.yaml        |  12 +
+ .../bindings/phy/amlogic,meson-cvbs-dac-phy.yaml   |  85 ++++
+ arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   9 +
+ arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts    |   4 +
+ arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   7 +
+ arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi        |   4 +
+ arch/arm64/boot/dts/amlogic/meson-gxl.dtsi         |   4 +
+ drivers/gpu/drm/meson/Kconfig                      |   1 +
+ drivers/gpu/drm/meson/meson_encoder_cvbs.c         | 179 +++++++--
+ drivers/gpu/drm/meson/meson_venc.c                 |  13 -
+ drivers/phy/amlogic/Kconfig                        |  15 +
+ drivers/phy/amlogic/Makefile                       |   1 +
+ drivers/phy/amlogic/phy-meson-cvbs-dac.c           | 444 +++++++++++++++++++++
+ 13 files changed, 737 insertions(+), 41 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261225-cvbs-community-2f2a4b89f5cf
+
+Best regards,
+--  
+Cheng Li <cheng.li@amlogic.com>
+
