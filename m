@@ -1,102 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.108
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.29
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798178896;
-	b=aPy9eYxBx3Q0h7B4sYuq0OmfY9w8IB0DxI0j6Cz6vOsufoL7sUMPQf83vg8uo6i8EIt5
-	 3i5UMzzgk6/4zPjl5ta7EypMPO4vBW3v1Nc8BB4TQOwwkNVyJQiDpNcp4bxMimGP7sKOg
-	 KB/Q/Ub4hCpMKTtqQ7ostB1CVOu9oVrK2oONfvzxNa5ICXJDkVIqJ9ONMZ86IGhdvFS+I
-	 g9Bb2j6Lpi9Ud7KSVtpzrENbB7KSn9PDDM+WN2hX4pMwjK9rwqwtEb5a8paEy5V/ftgqW
-	 av2ecbekO727uJTPuX4c+1oMIflUsp2liSeAvkcMI5IgvSD2kYnkVyegVqnDJgzF3UA==
+	t=1798181635;
+	b=mTYNgXKfgmjSyseMAqF/toKaunDIfxnPMmk7ia6B/RTANjcjarWTdOHDNpu8sDg6PRaK
+	 Mjils1kNMncveTOL8/5NTmpmeMJOJJxf0GAs7Ltrh/KffBccTY1cC2HHNxczh52jh0bXz
+	 X+MtqfP3z+7vOirNnmellpjqQib516lUGCAiR3BzMnDEdRT2SWJgvW25CdgmTOA12ODLE
+	 LKjo/jr39LPeSE+20QHyLo7zMByKP0uQT5MX2jqVQTxooPFZq+zdP9usofHdLdVXbICll
+	 Q2gxoPfP0i3OVFA8OdmrJ/yOCAoJ77HDMlEWtztAUh2YXMbZGIF+K5bSVKJrb1RyUwA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798178896;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:Content-Language:From:To:Cc:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798181635;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MRl9gbWO82Y8hk/SYrMP3FarIIFFn5yNf4bPEl0EAgY=;
-	b=mRJd6+Xk4M/ZNvHWQ6zQuMbRW5Gclhhb4+vc8VDGxIhEXC0FiIAromuetVAst7+bsdlH
-	 d2PptVgEMF5Tz8uq2sUN1gIFDlzDSBA63Uj10G3BsRZuMeM3Ts2BImeveYp6Qe30X19FG
-	 w1budVzfIYAODiALpGdSejP7AUV0OlHfLjcPErp2Yway26g33/R4kYBret74/zB5FmpW+
-	 dreOTCRVXXigcw1DctYaMSvkTc2umXpWhPIoU/Uhb4XxSVJeDxzC1xBcz0HV9i7lVIIXj
-	 OgRFIvc3a+sFsLNYA4UL52Go3mbQY4I4kmg1OE+8NtEbUJHQVBVOI9rc3i/fUzuE5IA==
+	bh=HRpRirN13zDcXQLPtsf0zVybxoEiC9bviQLmIdiZTkw=;
+	b=i5rc2dWQnZ9hLtLpeBE/ej/ybCVgReozg4yB7GG887Vk+H6KLhlV+luUt6PFH4OC82Si
+	 C4pNUGMJHvTS6nBjm21MQd3/a0ihB6dEEIx3qVdL1LqCRBwvhmOb0HUoyRpjmpNJWflIe
+	 Gs0ZeNpXI9bx7Z2RJXAiVq/a8Ch31hRlPkOIUkOyASN5tIT0s7e/Hi3Qj2FBZtJ/GsuXC
+	 jRINzEmPJZz0kq22yMrZje3zvG/UPelvFtrpFndmnjrUeO5uXtk8yD1W0MNoa0R6ZGlkg
+	 pqUv8CD/9evUzeExnLpjv+yp8nPFNIhYfqlTRksj4jzwlJPBOVuofZ+pQDvNr1KDPWg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=P8yswxXV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.108
-Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022108.outbound.protection.outlook.com [52.101.126.108])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2dqH+bKw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.29
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011029.outbound.protection.outlook.com [40.107.208.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF14606A31A;
-	Fri, 25 Dec 2026 06:08:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BF14606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D71606A31A;
+	Fri, 25 Dec 2026 06:53:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34D71606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=P8yswxXV
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2dqH+bKw
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=i9Td2LKXyG1TkI8Jc24QnT/8MZBO+A6PCuqFuY/CmUlGrt3FPZjYwqGHTh5n7aiA1GgwjlhD5qHDdSUz0mn3O4kGxQwWrGRTdnHo/jIKZ8CQrb4daDw4RPuKkju/lX+RMIwewddc8KPHXPbrKNUWNW6BHigEycB2iUvEvkDwqKEY3q41WBIlrm3g/ZiMpilzJ089mTFO0wr8jQ0Wta2AycosARwaSTh4sNFkzQk499VIGDwANYE8r9z/+qSd2emRbn1i9Av0/hMQvMRhqUy7QQeFmgtyjdtLDNLrDJNbLAca3fdzEHubMJuegmPvgl/RO1itofUR5T+HrtySkQu7gg==
+ b=oN2Zh+ISrYKblow0PGRSwy105NWwvoj3TYngdn7VaF/xfZmUOTUlNghwdrJ2tWZCicmXMgNlkc5tyYt2BlrYBHySSR8Kg+0B+1hAkkI6KFBEmSGHdIIVaIxdVglBi0rBxPfSK6sh0G9/ItBkIf/QRplxkYvwZ5muuQDigFtwpJOk/Bs6wZPZoMIFljAeLzjT3o9K3uQWJwwqFqAEAYKjq80TYsNFYDv7DjpGtr6Cgso0HdBqMuwdP54Q8ufbkZTP5qaOGvX2Bxlm8BtL9QZAXmuU11/QRVaCmmnrYF4jg3aUlVmSv/wKh3K3ivcNSrBMAs708+73i1n4V0fCb5T4WA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MRl9gbWO82Y8hk/SYrMP3FarIIFFn5yNf4bPEl0EAgY=;
- b=fxLT5oY8UiUHN9uNRpCjizDpNVF0oqfN/q9ztHu0gPq/5uoOj29yzROipFoqegaCsWemmvrLwcLRFTZAwFck8KbyqUuCwbcxUPEvN3MoJRpH8lrp4ImWRJt3iS1VkIOhs+uCZ0XMjJwBzMNbhE83Cm5ji901Xa6yzARxnRqwPS0SRg2M2oOxJaoUjiXTzfYxdgn6XFEYveDqU22z6lDw2aDGiGapqT9/OC+0WViPvVwBOxD4P1DcqZ9Kpeslv8LN9cOjyV52x18WMMNgMmJ7TsY3RcsQtLY0jOvtt/ibtuwL6k9g/mS5tas8tKp3KQ38U+VKfJ8DExeX44yG2EGm9w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
+ bh=HRpRirN13zDcXQLPtsf0zVybxoEiC9bviQLmIdiZTkw=;
+ b=ugJ33kRNrpY9XNm2l2ZhBlRfDzy3U3Qcnn1ypYNr51CHQyzYjs8qzSD8f1r+MoAfQrgkpn+NGXh7HeO+nRXWESIssm4PUldEeFKA9DTMBtxpG+TpKE36LemsQC1n973bmktwmTcPNoim8L1Lwpa+G2jTImlbeaG1kB4gvRjy+vmVVZvdnzlyXoSu/Wl2woL0sp5FEhtJdjAJ4JSovhC/vNeezY+xOdjB/40Dsl5XF/nksEpoZKB1q2bLqgCZPxYAog7oIACCOSuGR5IECpgEMk9pZSTcI3NLGbsdvH79+WlQYQuHEKfcNOzB69DT7IZ8NlCcEOtH2XLr9f5ZcbA0wA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MRl9gbWO82Y8hk/SYrMP3FarIIFFn5yNf4bPEl0EAgY=;
- b=P8yswxXVIoHJx4q+kIJB5XjpENFEpasaTCev2rDtBAg12jmgZhnnHttX5eFtB4Q20ITfMfeHS48ZGySgKP+FTQ4NKGDObC14tgZzZl55KIUKwQ+IO15ZMxa+pxbLXDpHr6BTGGqdozIN9vbNo3RsEFwUgok6ffPo24o1FK/4PNoDzZY8inPd3O5Db/kazRlHUAM3GKhNBivvLGmoNBEFS+2gXrAb0Sif7mf2e53inyJrGylB+9PJAPlCbLRiTkuImbYtlY6QoCCZnWwLbXhG/cIZtY7gKpxStxAO6Jh1w6s+l8n4p5UosLg/C0n+L2y3BA6vis3zLeWr0zP8JNuFYA==
-Received: from PUZPR03MB6888.apcprd03.prod.outlook.com (2603:1096:301:100::7)
- by JH0PR03MB8667.apcprd03.prod.outlook.com with HTTP via P2P; Fri, 25 Dec
- 2026 06:08:08 +0000
-Received: from PUZPR03MB6888.apcprd03.prod.outlook.com
- ([fe80::5fc1:b7a:831:340f]) by PUZPR03MB6888.apcprd03.prod.outlook.com
- ([fe80::5fc1:b7a:831:340f%5]) with mapi id 15.21.0755.012; Fri, 25 Dec 2026
- 06:08:08 +0000
-Message-ID: <30369e77-376a-4886-85b5-172b65022905@amlogic.com>
-Date: Fri, 25 Dec 2026 14:08:03 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: amlogic: Add SC2 peripherals
- pin controller
-Content-Language: en-US
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-To: Mayank Raut <msingh2127@gmail.com>
-Cc: Conor Dooley <conor@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261222-sc2-pinctrl-v2-0-1c5966113162@gmail.com>
- <20261222-sc2-pinctrl-v2-1-1c5966113162@gmail.com>
- <20261223-bazooka-mantra-61d57d5ce88e@spud>
- <CAEsGsFnOomk53qAh4h+Y7oBvnjXay-5hBZt3mmcQbpV6t3uVLg@mail.gmail.com>
- <5516705e-6ebf-43e8-b923-c6ddad5bba39@amlogic.com>
- <CAEsGsFm5Ptp-f2s3D4m2G75yqF8=W7s96ia4x4m0S5dxjM+ByQ@mail.gmail.com>
- <2263aff6-6cac-4bfd-968e-fd695f9c3f16@amlogic.com>
-In-Reply-To: <2263aff6-6cac-4bfd-968e-fd695f9c3f16@amlogic.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TP0P295CA0029.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:5::9)
- To PUZPR03MB6888.apcprd03.prod.outlook.com (2603:1096:301:100::7)
+ bh=HRpRirN13zDcXQLPtsf0zVybxoEiC9bviQLmIdiZTkw=;
+ b=2dqH+bKwEeCMZwxao9a9h2ch5nI0PUfmu880tfIhbcpKZAzqF69Vb4+JboX2M/jpGUT8L3grZQLu0SA6Hzi14Ol0WCot16AI12F/6/4RKmeDAxcIa+VYE2CvYY2fvSeqD0rdtXx2DWeVfs/tnxzJ1K8JQySUrejN0UQSgvMb4Es=
+Received: from CH01EPF000C6BBA.namprd02.prod.outlook.com
+ (2603:10b6:61f:fc00::be9) by IA1PR12MB9524.namprd12.prod.outlook.com
+ (2603:10b6:208:596::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 25 Dec
+ 2026 06:53:50 +0000
+Received: from CH1PEPF0005BD5E.namprd02.prod.outlook.com
+ (2603:10b6:61f:fc00::d17) by CH01EPF000C6BBA.outlook.office365.com
+ (2603:10b6:61f:fc00::be9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.13 via Frontend Transport; Fri,
+ 25 Dec 2026 06:53:49 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ CH1PEPF0005BD5E.mail.protection.outlook.com (10.167.244.247) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.12 via Frontend Transport; Fri, 25 Dec 2026 06:53:49 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 25 Dec
+ 2026 00:53:48 -0600
+Received: from xhdshubhraj40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Fri, 25 Dec 2026 00:53:45 -0600
+From: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+To: <linux-edac@vger.kernel.org>
+CC: <git@amd.com>, <haydenrinn@microsoft.com>, <shubhrajyoti.datta@gmail.com>,
+	<ptsm@linux.microsoft.com>, <srivatsa@csail.mit.edu>, <michal.simek@amd.com>,
+	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>, Radhey Shyam Pandey
+	<radhey.shyam.pandey@amd.com>, Borislav Petkov <bp@alien8.de>, Tony Luck
+	<tony.luck@intel.com>, <linux-kernel@vger.kernel.org>,
+	<devicetree@vger.kernel.org>
+Subject: [PATCH v6 0/7] EDAC/versalnet: Fix error handling, teardown, and robustness
+Date: Fri, 25 Dec 2026 12:23:32 +0530
+Message-ID: <20261225065339.317471-1-shubhrajyoti.datta@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,162 +110,135 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PUZPR03MB6888:EE_|JH0PR03MB8667:EE_
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-client-request-id: 30b982e7-62fc-4bf8-8aff-79173a2528a4
-request-id: 90a9ac75-9fbd-4bd6-b125-08df624d7286
+X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD5E:EE_|IA1PR12MB9524:EE_
+X-MS-Office365-Filtering-Correlation-Id: 07d2a8d2-910f-4770-22ce-08df6253d49e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|7416014|261223233116899003|1800799024|376014|4143699003|11063799006|56012099006|6133799003|18002099003|22082099003|261028144727099003|261022075727099003|261021121427099003|261022105027099003|261102123227099003|261026140227099003|261026121527099003|10067099003;
+	BCL:0;ARA:13230040|36860700016|82310400026|23010399003|261223233116899003|1800799024|376014|56012099006|11063799006|6133799003|3023799007|13003099007|261009223027099003|18002099003|261022113327099003|261102123227099003|261026140227099003|261021123027099003|261026121527099003|261022075727099003|261021121427099003|261022105027099003|261028144727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	8k9bTQRkta5qJkBw1y7zMixeUkFYGEyE2evgP3URgiHwZolHqpzxULPRR1PBCatwbsNXXBGgH6yPZpT8kDYwiovUHsoCXpDN4iw56RJ/KDlg2Be40rh7S204Th5gOAW4BaEhfs7v7elQisvDop6tYK3YDDJnMyTEErrQ6D78k9W4yFIz7pph5ZohV5eBgyyDQi8M89SSQ/eta533B0Y1DOXfxmpIQwFwO5uT6FwNGsGO3cjZNxo9rxVYX8GGtfeW1GLvFN3ZlUH8Y9ldkMAJxZwneah4fOfof1jrwETYNwyLmlBVQo9uv7iHrc+txsg0mJW/SoEzVsMEmKK2CDYv5NG6tbibqD+ONjx/tQ3BMIHUCcLFr85vJPfE0FmXBZHm/F8XNCcC+PUg3DkpRr4DKqd2XceU9+kguqGH9/S/4ml/YZesuofDe8bl6vvDj+gBGtwN5Wfcu3njGGSRT3gyePka8QOZ7dwn+pM0tUWOR4/vOvtjDz+MU7jSBnneoLdDzkbka6mmbS5rIhyruyyJRt5g+IeSXBnB6y5Pj9cRoaRHcLaqX2hYHXvQFKjrCl9dNkeKlBDZ13S6CQyHDVg5Ydj/hRCZlRGEPTWk+bk7f6w9MCigc2roAtRBlt06di3MTGCsZ7Fmf8jsKpulPOgbULEN8fztqkmqKt0+xrErjC4=
+	B3Dce8ayrBZjCzFyvYiLLUfQr+6P0C3EFpt21W0We68sW4vDCEpo7zn1wnUxIYKwuMpCarBJpB4LUAabxpoHiPwlgo41K8Jc92cydv3OtpAwrmsb2fWCf+1jbLQwsBYia36wQQsk9NMTodGC2YLOrtYaP9VcJtpfYx8pI6UWSh/ZjrsePxh4vxQLuDlAsfe4C8o1Sdpxmuy53Is4E8hqWjA7LYtGeBQ2VMd9PrgXyDXPwX6Q/2xehva/sVu0mfOGYRtqX0V5QBuIM2JWzZ7P1pkpYAoe+XxwLx3JA8HwYowKXVGVI4V1xlLkOc+TH4oUnbrKYtORBiHWgNnpAGBFpShM2H2X+PcYh1kREeh2w85852zJ3HjWWUFEEdYdmi0dqMekGIDm7U7OakzbfWZxKNC17r8l1TssqDHU6iuQ7ow0RRRXFr5UQ4YEbzdI7MssHQefQEBc8wkCEO/o2zA2s37GUPM+7oS06LlW8WEaD1N9WkqOwFSx3I93wHsCimFC/MtgBssIVtrV0SE2qM4Z97vL99jGFnFL2j02MFzrjlh8LShwJ++CRK0c/s2L2UnGwZt+KDdnuZRLu/s75T7lFMh/tWIzLCtRjscXl+42XKknXGH6Ae4EV+FCa7lSUB4UyPVoNlhpqkgzHigvH4z+SA==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(261223233116899003)(1800799024)(376014)(4143699003)(11063799006)(56012099006)(6133799003)(18002099003)(22082099003)(261028144727099003)(261022075727099003)(261021121427099003)(261022105027099003)(261102123227099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(23010399003)(261223233116899003)(1800799024)(376014)(56012099006)(11063799006)(6133799003)(3023799007)(13003099007)(261009223027099003)(18002099003)(261022113327099003)(261102123227099003)(261026140227099003)(261021123027099003)(261026121527099003)(261022075727099003)(261021121427099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VXZnZUpDME1YZC9XSCs3TVd2Q00zV3JwK1N4ZlpTYmlUUHN1TEgrY09Rb0hv?=
- =?utf-8?B?OXhCRVp5R2hQRnVIM3ljOXJod1RxcUFhaVh0ZnlIVlFndzBVUThFanpScFBX?=
- =?utf-8?B?SnJsalMyRXF1TmYzcTIxWkRsT2tERXhuODVYYlJsb0kzU0hsMHFIZUZ0WGli?=
- =?utf-8?B?dlBOT05ScmExMUwwYW5Ba3I0UUdhT2xOT0U0MGd1eW43SzkvSElORFFXdy9q?=
- =?utf-8?B?Y3JRaDk5ZVlTZVZmNHVWMnVwZkVSNWdCT3lDc2dEM09tNXk4RVcwWDVDZndq?=
- =?utf-8?B?UXZ5Nk10Y0ZxV0FwNGxYY2kvSXNkVWRzVTlxU0VRQ2g1eldhWDFJQno3SGJB?=
- =?utf-8?B?SWowaEF0M2tCR1NrV0s3WjFPSEluU2J5R0lKVHR5b1JBOG9scGJHUkVtS1o3?=
- =?utf-8?B?azIvUTlCdXpJcm8wUG9mM0dPUDJWbmhSSGw5SlFKaEZZNDNFMDF2S1A0alV0?=
- =?utf-8?B?cWtYME00dXNNd3A2T3FqV1JaRldQamVST2x0MjhLTHJRd2VmOFpIQVkxbFJR?=
- =?utf-8?B?VVFuam5LRi9ZSXA5WkY2Y1dScUtlZVF2bnJVM0hhSi90eFVmZDJpMTNxM2NC?=
- =?utf-8?B?aXpDNDF2eHp6VXE1U2dqNGt4V0swUGhKVzRPRkc1cVRiVnNTUVhJbllGWG5z?=
- =?utf-8?B?ZzdOZXpoZG50cTFPRWo4c3Z1ZVVsbTJINjNzejBVU2ZRaE05MUZFcEhybzRh?=
- =?utf-8?B?eGJQYmtTNnpTaWVleW0rVEFlamptUStUM2tJQU1IS3B6SE9zS2NSMnQ4N1hr?=
- =?utf-8?B?RlpCdGp4TUtJU0tzbFo0em5UYy9GdWZsQXpqSnpqdHhSQUxnQ3Jqb1ZGZHZz?=
- =?utf-8?B?RzdjNTVpcWJSR1c3WVpraWE4Wk0zUlNMc1ZqWHpvK3pIN1F1QmN3aDBhRHVu?=
- =?utf-8?B?cVgycFRHTVhJSC9NeHExemFmOUhDQXZnYUVGTTNDdmhOaTN2TkFhSXpaOTQ0?=
- =?utf-8?B?cDlJUE5ERUpLalFtNHVTdWpMS2RsOXU1dmFvRldKakZUdCtaN0FLdVpkNTZw?=
- =?utf-8?B?K21TNDZZQlp0TFM5NTNYZTRmamVNTzljVFR5aHVwaWNlMFpZRjBXTGJ0ZUUr?=
- =?utf-8?B?K1Q1MDlYakMzaWkvaGMvL0YxUzZHdGRYaVhYbzZiUXluR1hSMDNPcmgrTW1X?=
- =?utf-8?B?M3FzQko0RnJCTGQ2TWIxMS9BU2d5L29MM1JKczRBM3ltMG84eFplZjd1M1pu?=
- =?utf-8?B?NTlzaTE5QXpmUytZTmxtVk9IZElXU0FFMnRHYU1oM1h5QnJvb2pSa0cxSzVO?=
- =?utf-8?B?eFNnYVVTdHduSThyS0txTjFrSllqRjM0K1NVMWw4SHoyeFgrd05IWUJPSmlo?=
- =?utf-8?B?a2VZVUlralIyZ09reXYxNVFudUc3eDhoYnN2ZmROb2Z5MzFLRWM2L2tZMWZF?=
- =?utf-8?B?ZDFOc2d1bUxrS2VsOWZkbHhXWlFGYllPZFlsb2hiTko3RHNqeU5ZOEdWRHlt?=
- =?utf-8?B?eU9Qd1VEcmVoTjM5SDkzbTQ2Z2JUazkzNHNhU3JZUUY2eTB1aFBOTnVrWFYz?=
- =?utf-8?B?WGV5b20rOHBTWVJ3c2MzSFdqVU1ZaUNMbVV3ZS9ERVFpenZzbEJxcEhhOXc2?=
- =?utf-8?B?QU1EMWNHaldHQTNtem8zU0xsWEdNMkNBVENsNnlUQm9BK0VMR1FkZFY2bXpl?=
- =?utf-8?B?NCtkc0JDeHR3dDJabzMxQWNaVHZSZzdNeFQzU1VDK1VsVS82bTAra2hVc0VO?=
- =?utf-8?B?dVJxdTlDQ0FyUVRHekdRYmc1VENzWlp0ZVBpMU9EZDBmcXcwYlNwYm93UEMr?=
- =?utf-8?B?Wng0OFFpa2M0N1g0dzJ5RmNlanlxa1E1c0h4OEZ0emhUKzRpMTVUTzRENm9l?=
- =?utf-8?B?d3RTTEg2OHZoSTkzV0hoL1lUc2pLcGlSRDc5ZytqWkRwbEtVU3oxY2NmeENr?=
- =?utf-8?B?U3NVMStRR0xpMGxreTRQNmF5Tnh6dXd4OVRXY21yb043Zjh4NWY4Z1VzM0NE?=
- =?utf-8?B?aCs4a1hxOXA0NUhNRm9DQjNFVWNQQVJyNkxWZmhCT2hZcnhRY0trNHF4U1h3?=
- =?utf-8?B?YjlZU0dTS09Ta0FRaHJPS3FQaFZJejZHZ2Z2YUxDYzVlL09oc09hK1gyTDNR?=
- =?utf-8?B?QlRiaTQvVEVZeHRrUEdabzlkRENhVUpOcEIxbXRQLzVBaENOUkEydjdZRk9o?=
- =?utf-8?B?TDlMOEMxNzIrWFl4Q3BncTY2aVdzckIrWk5yY1dNVlQ5RHQ4RHJGY0kxb2Vo?=
- =?utf-8?B?MDN1cVA3U2ZKUXFyQ1ZaR1RFSGtVdVk2QkRQZE1rMWVBTytYNmZCMnpxS2NV?=
- =?utf-8?B?KzdQREVhV1k3Mm1aT3ZMZTUwNHpGMW5KM0JGcmxnM1FUZ0RDa0tpcit5dlkv?=
- =?utf-8?B?bEh3a1pYQndtR1liMmZlcTM0ZWowaVRmYXRtUkVWb0hKL2ZQQ0xWeUNaVDky?=
- =?utf-8?Q?2w0lBR4j7OGhbmqY=3D?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 90a9ac75-9fbd-4bd6-b125-08df624d7286
-X-MS-Exchange-CrossTenant-AuthSource: PUZPR03MB6888.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 06:08:08.5241
+	YdnUWuGR14ebk17J1RGJEVmq115GTLTYV0RrYxJ1l9OgrJBr/jNY7bPcfU9awT4QcJyDhI81V6el+yJ6dO6WcDmGYVc1X1ZVhwlTGLUSLsck7SJ3aA/a9ppJdqQ6bD9nNUqZkjDkkdIgT6ksUqOJrTe8XLdqfzO0BsECQIdhPX1kc1+V61yzydMnpM4GtgTBZa2T7fMDO35PQGRSBpdyFDPX/TgBRzCslnnm756oAOfvXdJESP/1OTCldxn2K39+l66VOVJwiRIkimJiO7kpkyjXacQbsbhi33cL0VFOINPyFLcE7oqNltPzknJP/gNz5sTJLpbLv4cdssZ1+eKF+YqjcjhCT9tJlqtj1nUhY/E1r/BjjmOCQ7PdAcgtjrXXw2IXD7Ixk+MKOzpivqcb5pTXAST0ghn364lz9+F6MyoGoZNvUXq72oOdoasGRBqa
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 06:53:49.8289
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7IUe7uNk/OnWYK5a1d6EsemHHJsYN+FYP90WIM9c6gx0orEgMnl1wD6Vvp7v6mfnT9K5hPsUv5s/+q2c9lBy9lWz5g9bn2RWOW0WhsUBT10=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR03MB8667
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07d2a8d2-910f-4770-22ce-08df6253d49e
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH1PEPF0005BD5E.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB9524
 
-Hi Mayank,
 
-     I've looked into the code. Regarding pinctrl support for the GPIO_A 
-bank, we could modify some code to allow the DTS to handle this case 
-similarly, without introducing any special handling in the pinctrl 
-configuration.
+This series addresses several correctness and robustness issues in
+the VersalNet EDAC driver, including NULL pointer dereferences,
+resource lifetime problems, shutdown handling, and probe/remove
+path cleanup.
 
-  sc2_pinctrl: pinctrl@4000 {
-	compatible = "amlogic,pinctrl-sc2";
-	#address-cells = <2>;
-	#size-cells = <2>;
-	ranges = <0x0 0x0 0x0 0x4000 0x0 0x?>;
+The main fixes are:
 
-	gpio_a: gpio@? {
-		reg = <0 0x? 0 0x40>, <0 0x? 0 0x8>;
-		reg-names = "gpio", "mux";
-		gpio-controller;
-		#gpio-cells = <2>;
-		gpio-ranges = <&sc2_pinctrl 0 (AMLOGIC_GPIO_A<<8)+14 2>;
-	};
+* Robustness fixes
+  - Add bounds validation in rpmsg_cb().
 
-	func-xxx {
-		group-xxx {
-			pinmux = <AML_PINMUX(AMLOGIC_GPIO_A, 14, 1)>,
-				 <AML_PINMUX(AMLOGIC_GPIO_A, 15, 1)>;
-		};
-	};
-};
+* Probe and initialization cleanup
+  - Move platform_set_drvdata() from init_one_mc() to mc_probe().
+  - Reorder probe flow to initialize MCDI before RPMsg registration.
+  - Remove unused pdev parameters from internal initialization
+    functions.
 
-However, when GPIO_A is used as a general-purpose GPIO, its offset still 
-needs to start from 0. Otherwise, we would have to modify the GPIO core 
-code, which would involve a significant amount of work.
-{
-	gpios = <&gpio_a 0 xx>; //GPIOA_14
-	gpios = <&gpio_a 1 xx>; //GPIOA_15
-}
-This brings us back to the inconsistency: GPIO_A14 would use an offset 
-of 14 for pinconf, but an offset of 0 when used as a GPIO. That's quite 
-confusing.
+* Resource management fixes
+  - Fix error handling in init_one_mc() to avoid a potential
+    double-free by reordering device_register() and edac_mc_alloc().
+  - Replace sprintf() with init_name by dev_set_name() to avoid
+    use-after-free issues caused by deferred kobject cleanup.
 
-Therefore, I would not recommend making this change. Keeping the offset 
-starting from 0 would result in minimal code changes, and we could 
-simply add a brief explanation in the DTS comments. What do you think?
+* Code cleanup
+  - Use a designated initializer for rpmsg_channel_info.
 
-  sc2_pinctrl: pinctrl@4000 {
-	compatible = "amlogic,pinctrl-sc2";
-	#address-cells = <2>;
-	#size-cells = <2>;
-	ranges = <0x0 0x0 0x0 0x4000 0x0 0x?>;
 
-	gpio_a: gpio@? {
-		reg = <0 0x? 0 0x40>, <0 0x? 0 0x8>;
-		reg-names = "gpio", "mux";
-		gpio-controller;
-		#gpio-cells = <2>;
-		/* datasheet name GPIOA_14 & GPIOA_15 */*/
-		gpio-ranges = <&sc2_pinctrl 0 (AMLOGIC_GPIO_A<<8) 2>;
-	};
+Changes in v6:
+Add reviewed by tag
+reorder patch to have the fixes early in series
+Patch added to use the endpoint by rpmsg framework
 
-	func-xxx {
-		group-xxx {
-			/* datasheet name GPIOA_14 & GPIOA_15 */
-			pinmux = <AML_PINMUX(AMLOGIC_GPIO_A, 0, 1)>,
-				 <AML_PINMUX(AMLOGIC_GPIO_A, 1, 1)>;
-		};
-	};
-};
-On 2026/12/24 18:09, Xianwei Zhao wrote:
-> Hi Mayank,
-> 
-> On 2026/12/24 17:44, Mayank Raut wrote:
->> On Thu, Dec 24, 2026, Xianwei Zhao wrote:
->>> SC2 can reuse the existing pinctrl driver for the new architecture,
->>> pinctrl-amlogic-a4.c. You only need to provide the corresponding
->>> bindings and DTS changes to support it. There is no need to add a new
->>> driver. You can try it out locally.
->> Hi Xianwei,
->>
->> Thanks, that is much better. The per-bank GPIO registers on SC2 are laid
->> out the same way as on S7, so I'll move SC2 to pinctrl-amlogic-a4.c,
->> test it on the board and drop the new driver in v3.
->>
->> One question before I do: SC2 bank A only has GPIOA_14 and GPIOA_15.
->> They use bits 14 and 15 of the bank A GPIO registers and bits 31:24 of
->> PIN_MUX_E, but the driver maps the first pin of a bank to bit 0. Would
->> you rather have bank A described as 16 pins in the DTS, or a small
->> driver change so that a bank can start at a pin other than 0?
->>
-> The mux register sharing is also present in other chip implementations, 
-> so you can use them as a reference. However, GPIO A starts from pin 14, 
-> and this case has not been explicitly handled in the current code. I'll 
-> give it some further thought.
->> Mayank
+Changes in v5:
+Fix the error path for the when the get_ddr_config fails
+Update the setup_mcdi instead of the probe
+Exit the loop at the first occurrence of the disabled controller
+Rename the variable dt to dtype
+Adapt to the variable change to dtype from dt
+update the return type
+Add a typecast for the len check
+Add review tag
+Update the commit message and add the reviewed by tag
+
+
+Changes in v4:
+Remove a comment as we are not registering only one controller
+Update the commit message
+Check the received length against the RPMsg buffer (header and payload).
+Check offset + length against total.
+Treat offset 0 as the start of a new message and reset part_len, so
+one lost fragment does not cause the next valid message to be dropped.
+Check total for the CE/UE error IDs and add MC5_ERR_ID_CE/UE defines.
+Update the @dwidth kerneldoc.
+Reordered the patch
+Move the "ready" check from rpmsg_cb() to msg_is_valid(), limited to  CE/UE
+Shorten kernel-doc for @ept_lock and @rpmsg_ready
+
+Changes in v3:
+Add reviewed by tag
+Update the commit message
+update the numctrl check
+implement get_dtype
+use sizeof outbuf
+If it is a split message then discard both the messages
+Updated th description to dtype
+Update the memory allocation in edac_mc_alloc
+Update the kfree sequence
+Squash the "EDAC/versalnet: Wait for RPMsg endpoint initialization"
+
+Changes in v2:
+Patch addition for the rpmsg drvdata race
+Adding the device tree parameter was suggested in the review in v1
+https://lore.kernel.org/all/34ffba5a-8e9a-49b9-9e36-c31d0e4369f8@amd.com/
+New patch added to bailout if the cdx_mcdi_rpc fails.
+Sashiko comment
+"This is a pre-existing issue, but are offset and length validated before
+being used as indices?"
+https://sashiko.dev/#/patchset/20260724171945.2812749-1-shubhrajyoti.datta%40amd.com
+New patch to fix shashiko review comment "this is a pre-existing
+issue, but is the per-controller width overwriting the shared
+state for all controllers?".
+Patch addition for the rpmsg endpoint race
+Add reviewed-by tag
+
+
+Hayden Rinn (1):
+  EDAC/versalnet: Wait for RPMsg endpoint initialization
+
+Shubhrajyoti Datta (6):
+  EDAC/versalnet: Fix NULL pointer dereference in mc_remove()
+  EDAC/versalnet: Add bounds validation in rpmsg_cb()
+  EDAC/versalnet: Fix potential NULL pointer dereference in RPMsg
+    callback
+  EDAC/versalnet: Make get_ddr_config() return errors
+  EDAC/versalnet: Make dwidth per-controller
+  EDAC/versalnet: Move platform_set_drvdata() to mc_probe()
+
+ drivers/edac/versalnet_edac.c | 283 ++++++++++++++++++++++++----------
+ 1 file changed, 203 insertions(+), 80 deletions(-)
+
+-- 
+2.43.0
+
