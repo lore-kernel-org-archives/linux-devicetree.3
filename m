@@ -1,72 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798220835;
-	b=Nwq3orCfq3oV6qiuJhv4IT5WGTtANqimg2bLMeybfkt44vs7Txz8MR7lpN64aWvZWAb0
-	 4AY6UoBZxn5smDkw4ZC+PYrTp70BFSxicednS8+veNoDK4qgwvb/6UXcSjcg4Y5lUTVzf
-	 tZPpj8YeOhlOyFkJjPLrPMq4X+/lyJG1iAsjrzA79M6dCjenZVs13VoUUyxwNc9XVgC6v
-	 i+4RXtutw8rHJjLlfPbdKoPbeFujyZpmbcq0pp2RnJAMOmxQxB07TLPxXZ6EsrcqqZ9Cd
-	 vWvQwfl9ITwNncriHOE82a7DS2itadR0Lu8mzZ8RwwqLrIh2thlYKZtg3BOOITOc3CA==
+	t=1798221016;
+	b=3w7nCNI3zNT19lv1Qa3OpIxyx2hfthQdfbkYxiL2N9UPsmak9P1HjRmMOOan3GCcSr5/
+	 7MXUH3huCPjx1d4eDb8NCcTWTuA0Gd/22F5iBA6yMOjzHFsYZ4hTv0Djre2qyye5o8fpb
+	 qcsj1QqNPROD1Cd9JaVzI8vHXBbxGmrFRR+xuMLemLNzbSbhPtnQc1n8QUqaKzL/DEBOU
+	 h5uo8kNh3Eprp5OKmNIRPNteOxfHqXSRiMKR5Pa57s/g+mViceNSTdbao3GgOwYBMbeId
+	 8SdURaAHjKvcR+pEAbMYF69tfvA2CWsbHpC8O5oy5M0ZpbkthQSwYIDcMn4KKXly4lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798220835;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7PHDW6Ga85RiuwdtWeyznMRC1EnBnGaiJk8oxEKQ9jY=;
-	b=rH/n6cKW0Yra/9AQ9LAqxdVq8iXTMlrosSFQtES6TcnbHmG8n/sFybns5RSn4AjxrSDc
-	 wSrSgnIOF/+7jJbkWCcwYDIucMkWJpCEzuf/WrRqnjdJpZgfvT3yXP3rI9HGhNybrfVUC
-	 g0kNyM57LyLBbbHEWhifoVdD2dgNvsbdNPgiqkX5yRxNE+fASETLlQ9sJjQBvHSMjqomW
-	 A7oKffDm0ljI0kzQuigfD3boHV2QPrV5cJGuol5iJNaqYsmYfsq4yeXdPdRwlJfCiqnHn
-	 DEzHS6QHTjPoEVOXlXhXHs5pwp9Qyi1ElEV4oFRll0FZqCLktOpezHCMZI6ciwTv6Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798221016;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-MBO-RS-META:X-MBO-RS-ID;
+	bh=NGcgXEGvnfcRQBDL4Bp3Zr9jDQGjwTIAZvProHsD2m0=;
+	b=nETKQfq/X/bXxWI9p+O8WobfUNk1CAr9uGpOA3USu1bRTW6m1DkK4lb8eAji0tKC9y2w
+	 p3qokngjlM2E6P06RTdsjot4vMEFrYXnYhWc1UZZPBBOpzERX+RfHzM28ea+lX7EsIyLx
+	 VkpNCKh93x/jkMRa2077h9Yf/M5oOQkqoB7C6ZU+oGl9MjZ4v2KgdMhTkCjBHi61BWBPE
+	 ufvoK+ObomRa85zZ3V9Jl7B8hMwPjy2TQUwiyZbQHISj5RLsIcLN8sg/QYuQQpHqNNxbg
+	 ERiFRSSNPfB4dkEHwy2Ni6XueyNuUWQridKYf5W2m1M1VXAuU3kMxykG9YlFlxN+YKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jmiw5OCs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=k8SYgvDP;
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63364606A690;
-	Fri, 25 Dec 2026 17:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E57E606A31A
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 17:50:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E57E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jmiw5OCs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FC7E1F000DA;
-	Fri, 25 Dec 2026 17:47:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798220835;
-	bh=7PHDW6Ga85RiuwdtWeyznMRC1EnBnGaiJk8oxEKQ9jY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Jmiw5OCsMdd7Lfb+s/GjEVFPB2itm4rb50KdgUmGViMBBsCyN1dDFKaRNGEZiNmmA
-	 ae+qSwNyuFRYJ7duMjYoflu8FsfxlUU+ta0negnoKDvIz+wcKcikrUXKKlT0sMYQax
-	 ykRktcKK8WCynU1BeYmEMplvRVf3E2XO1dyof20oyFU5kERM4YpX2BXHclPH3OV0aB
-	 dn1eunC2wBloh5NxCOwUjcQoj37f0+KTOJ60+Ayy2Oo84yd7xOc648HfyQ6FKsYkjn
-	 hs83ufDhtqhAlZCY+KyjCsd2ZCZOE6ZbMZ+WrtmFIzSPtXPRtESuL9WsHbPyPCEtA+
-	 qWj5VWtlwyouA==
-Date: Fri, 25 Dec 2026 18:47:12 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
-	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Marijn Suijten <marijn.suijten@somainline.org>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Jordan Crouse <jordan@cosmicpenguin.net>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	Jon Hunter <jonathanh@nvidia.com>, Romain Gantois <romain.gantois@bootlin.com>, 
-	Robert Marko <robimarko@gmail.com>, Bjorn Andersson <andersson@kernel.org>, 
-	Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Ulf Hansson <ulfh@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
-	Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>, 
-	Yassine Oudjana <y.oudjana@protonmail.com>, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org, mfd@lists.linux.dev, linux-clk@vger.kernel.org
-Subject: Re: [PATCH v16 16/70] dt-bindings: soc: qcom: cpr3: add the GFX CPR
- controllers
-Message-ID: <20261225-hallowed-coua-of-force-cda7f3@quoll>
-References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-16-34de6f321794@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=k8SYgvDP
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jwtY86wHbzMls0;
+	Fri, 25 Dec 2026 18:50:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1798221005;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=NGcgXEGvnfcRQBDL4Bp3Zr9jDQGjwTIAZvProHsD2m0=;
+	b=k8SYgvDPT395wGakcApmJ4CesM+6BA1PTCL/HaumbJywpaJhktOYtHAeoxUWHoezDcTirj
+	heXI0rG9EIRL18mQ9r+6rj+qQY9znW437UUFfZBHeKD3elwX3OBXsmAltmkAN4XtRukLf9
+	Yk8wi7w601O9vVgIinK3pFSd36n1R4haziOY9fQzKd775vU+jNjXptcl5zVMR+MthV+8yO
+	UGwBaGqbWEgBKPaSD28pledfMo6xBXv29F/Nkg+C7ilfWuw/6jOCj8uRLYBH3PRddRG19W
+	j2D3fi+/g67j2WIqSDSyQVwNqZjPUeb+FEKLjIWiCYaNUTVf6cXYJVBGleaqAQ==
+From: Shuwei Wu <shuwei.wu@mailbox.org>
+Subject: [PATCH 0/2] Fix Milk-V Duo S pin power-source voltages
+Date: Sat, 26 Dec 2026 01:49:39 +0800
+Message-Id: <20261226-b4-sg2000-duos-uart4-v1-0-a3468112b067@mailbox.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,256 +64,72 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261219-cpr3-gfx-v16-16-34de6f321794@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALOsLmsC/yXMQQ6CMBBA0auQWTtJGYtSr2JcQDvFcQGkQ40J4
+ e4WWL7F/ysoJ2GFR7VC4q+oTGNBfanAv7txYJRQDGToVhNdsbeoAxljMORJMXdpsRjbxjobfXD
+ uDiWdE0f5Hdvn67Tm/sN+2V+wbX+iIs34eAAAAA==
+X-Change-ID: 20261223-b4-sg2000-duos-uart4-f85494fcd997
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Chen Wang <chen.wang@linux.dev>, 
+ Inochi Amaoto <inochiama@gmail.com>, Joshua Milas <josh.milas@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
+ sophgo@lists.linux.dev, Shuwei Wu <shuwei.wu@mailbox.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798220997; l=1874;
+ i=shuwei.wu@mailbox.org; s=20251125; h=from:subject:message-id;
+ bh=oSQh17mNAXs9M1UlJb50EzMovigW0Zi/zXvJEkHNOV8=;
+ b=CLct2pAYpQvNZBG8UDmVb3o9wFanKeGmVu7DacsKLipCSvY+bhFjtOk7k/qW9sLdzNcH7kKpN
+ IskXSyvpVdMAtAK0deqVsovQS5TcSisFXWSCC2lfiiRIFcCQDUsxrZD
+X-Developer-Key: i=shuwei.wu@mailbox.org; a=ed25519;
+ pk=qZs6i2UZnXkmjUrwO5HJxcfpCvgSNrR4dcU5cjtfTSk=
+X-MBO-RS-META: bq4nbms5pgzrs3addew5kgcbbi49ndc1
+X-MBO-RS-ID: 685e9c8c043aecadd48
 
-On Sat, Dec 19, 2026 at 01:11:42AM +0200, Dmitry Baryshkov wrote:
-> Besides the CPU CPRh, MSM8996, MSM8996Pro, MSM8998, SDM630 and SDM660
-> have a CPR controller for the GPU, which the binding cannot describe:
-> it has a single register region and its own clocks and fuse layout.
-> 
+Update the power-source values for emmc_cfg, i2c4_cfg, and uart4_cfg
+in both the riscv and arm64 Milk-V Duo S devicetrees based on the
+Milk-V Duo S v1.1 schematic [1], where VDDIO_EMMC and VDDIO_VIVO are
+supplied at 3.3 V and VDDIO_RTC is a 1.8 V-only domain.
 
-There is some Sashiko feedback...
+Tested on a Milk-V Duo S running Linux v7.4.
 
-> - MSM8996 and MSM8996Pro use a CPR3 controller with core, iface and
->   bus clocks. They fuse the speed bin, the fusing revision, four
->   initial voltages, the initial aging sensor difference and closed-loop
->   offsets for the SVS and Turbo fuse corners.
-> - MSM8998 uses a CPR4 controller with a single clock. It has no speed
->   bin, but fuses a limitation, a force-highest-corner flag and
->   closed-loop offsets for every fuse corner.
-> - On SDM630 and SDM660 the GPU has no rail of its own and runs from
->   VDD_CX through a head switch. The controller is described with CX as
->   its power domain and no vdd supply, plus the TCSR holding the GFX
->   memory accelerator selector. It fuses six fuse corners, offsets for
->   the top three, and per-corner LDO enable and LDO closed-loop enable
->   bits, since the vendor kernel closes the loop only while the GPU runs
->   from its LDO. The SDM660 controller is the SDM630 one.
-> 
-> The MSM8996, MSM8996Pro and MSM8998 controllers set the GFX rail
-> voltage and run the closed loop, so they require the vdd supply and
-> the interrupt, as well as the memory accelerator selector.
-> 
-> Each GFX controller provides a single power domain, so it takes no
-> power domain specifier.
-> 
-> The TCSR holding the GFX memory accelerator selector is referenced
-> as acc-syscon, as in qcom,cpr.yaml.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  .../devicetree/bindings/soc/qcom/qcom,cpr3.yaml    | 171 ++++++++++++++++++++-
->  1 file changed, 164 insertions(+), 7 deletions(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
-> index cc26bddd0b01..0c5462898a12 100644
-> --- a/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
-> +++ b/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
-> @@ -19,12 +19,21 @@ maintainers:
->  
->  properties:
->    compatible:
-> -    enum:
-> -      - qcom,msm8998-cprh
-> -      - qcom,sdm630-cprh
-> -      - qcom,sdm660-cprh
-> +    oneOf:
-> +      - enum:
-> +          - qcom,msm8996-cpr3-gfx
-> +          - qcom,msm8996pro-cpr3-gfx
-> +          - qcom,msm8998-cpr4-gfx
-> +          - qcom,sdm630-cpr4-gfx
-> +          - qcom,msm8998-cprh
-> +          - qcom,sdm630-cprh
-> +          - qcom,sdm660-cprh
-> +      - items:
-> +          - const: qcom,sdm660-cpr4-gfx
-> +          - const: qcom,sdm630-cpr4-gfx
->  
->    reg:
-> +    minItems: 1
->      items:
->        - description: Register space of the CPR controller0
->        - description: Register space of the CPR controller1
-> @@ -33,14 +42,22 @@ properties:
->      maxItems: 1
->  
->    clocks:
-> -    items:
-> -      - description: CPR reference clock
-> +    minItems: 1
-> +    maxItems: 3
-> +
-> +  clock-names:
-> +    minItems: 1
-> +    maxItems: 3
->  
->    vdd-supply:
->      description: Autonomous Phase Control (APC) or other power supply
->  
->    '#power-domain-cells':
-> -    const: 1
+Before the fix, 4300000.mmc fails to bind to sdhci-dwcmshc and
+pinconf-pins reports 1800 on the i2c4 pins and 3300 on the uart4 pins:
 
-Are you changing other in-flight patch? Feels like that and instead this
-should be rather combined/squashed.
+  # ls /sys/class/mmc_host
+  mmc0  mmc2
+  # dmesg | grep mmc
+  [    1.753380] mmc0: SDHCI controller on 4310000.mmc [4310000.mmc] using ADMA 64-bit
+  [    2.209364] mmc2: SDHCI controller on 4320000.mmc [4320000.mmc] using ADMA 64-bit
 
-> +    enum: [0, 1]
-> +
-> +  acc-syscon:
+After the fix, 4300000.mmc binds and registers mmc1, and pinconf-pins
+reports 3300 on the eMMC and i2c4 pins and 1800 on the uart4 pins:
 
-This must have qcom, vendor prefix.
+  # ls /sys/class/mmc_host
+  mmc0  mmc1  mmc2
+  # dmesg | grep mmc
+  [    1.750284] mmc0: SDHCI controller on 4310000.mmc [4310000.mmc] using ADMA 64-bit
+  [    1.752003] mmc1: SDHCI controller on 4300000.mmc [4300000.mmc] using ADMA 64-bit
+  [    1.878043] mmc1: Failed to initialize a non-removable card
+  [    2.226762] mmc2: SDHCI controller on 4320000.mmc [4320000.mmc] using ADMA 64-bit
 
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description: phandle to syscon for writing ACC settings
->  
->    nvmem-cells:
->      description: Cells containing the fuse corners and revision data
-> @@ -72,6 +89,146 @@ required:
->  additionalProperties: false
->  
->  allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - qcom,msm8996-cpr3-gfx
-> +              - qcom,msm8996pro-cpr3-gfx
-> +              - qcom,msm8998-cpr4-gfx
-> +              - qcom,sdm630-cpr4-gfx
-> +    then:
-> +      properties:
-> +        '#power-domain-cells':
-> +          const: 0
-> +    else:
-> +      properties:
-> +        '#power-domain-cells':
-> +          const: 1
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - qcom,msm8996-cpr3-gfx
-> +              - qcom,msm8996pro-cpr3-gfx
-> +              - qcom,msm8998-cpr4-gfx
-> +              - qcom,sdm630-cpr4-gfx
-> +    then:
-> +      properties:
-> +        reg:
-> +          maxItems: 1
-> +    else:
-> +      properties:
-> +        reg:
-> +          minItems: 2
-> +        clocks:
-> +          maxItems: 1
-> +        clock-names: false
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - qcom,msm8996-cpr3-gfx
-> +              - qcom,msm8996pro-cpr3-gfx
-> +    then:
-> +      properties:
-> +        clocks:
-> +          items:
-> +            - description: CPR core reference clock
-> +            - description: interface clock
-> +            - description: bus clock
-> +        clock-names:
-> +          items:
-> +            - const: core
-> +            - const: iface
-> +            - const: bus
-> +        nvmem-cell-names:
-> +          items:
-> +            - const: cpr_speed_bin
-> +            - const: cpr_fuse_revision
-> +            - const: cpr_limitation
-> +            - const: cpr_init_voltage1
-> +            - const: cpr_init_voltage2
-> +            - const: cpr_init_voltage3
-> +            - const: cpr_init_voltage4
-> +            - const: cpr_aging_quot_diff
-> +            - const: cpr_offset_voltage2
-> +            - const: cpr_offset_voltage4
-> +      required:
-> +        - interrupts
-> +        - vdd-supply
-> +        - acc-syscon
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,msm8998-cpr4-gfx
-> +    then:
-> +      properties:
-> +        clocks:
-> +          items:
-> +            - description: CPR core reference clock
-> +        clock-names:
-> +          items:
-> +            - const: core
-> +        nvmem-cell-names:
-> +          items:
-> +            - const: cpr_fuse_revision
-> +            - const: cpr_limitation
-> +            - const: cpr_force_highest_corner
-> +            - const: cpr_init_voltage1
-> +            - const: cpr_init_voltage2
-> +            - const: cpr_init_voltage3
-> +            - const: cpr_init_voltage4
-> +            - const: cpr_offset_voltage1
-> +            - const: cpr_offset_voltage2
-> +            - const: cpr_offset_voltage3
-> +            - const: cpr_offset_voltage4
-> +      required:
-> +        - interrupts
-> +        - vdd-supply
-> +        - acc-syscon
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,sdm630-cpr4-gfx
-> +    then:
-> +      properties:
-> +        clocks:
-> +          items:
-> +            - description: CPR core reference clock
-> +        clock-names:
-> +          items:
-> +            - const: core
-> +        vdd-supply: false
-> +        power-domains:
-> +          description: VDD_CX, which supplies the GPU through a head switch
-> +        nvmem-cell-names:
-> +          items:
-> +            - const: cpr_fuse_revision
-> +            - const: cpr_ldo_closed_loop_enable
-> +            - const: cpr_init_voltage1
-> +            - const: cpr_init_voltage2
-> +            - const: cpr_init_voltage3
-> +            - const: cpr_init_voltage4
-> +            - const: cpr_init_voltage5
-> +            - const: cpr_init_voltage6
-> +            - const: cpr_offset_voltage4
-> +            - const: cpr_offset_voltage5
-> +            - const: cpr_offset_voltage6
-> +            - const: cpr_ldo_enable1
-> +            - const: cpr_ldo_enable2
-> +            - const: cpr_ldo_enable3
-> +            - const: cpr_ldo_enable4
-> +            - const: cpr_ldo_enable5
-> +            - const: cpr_ldo_enable6
+[1] https://github.com/milkv-duo/duo-files/blob/main/duo-s/hardware/duo_s_SCH_v1.1.pdf
 
-nvmem cells?
+---
+Shuwei Wu (2):
+      riscv: dts: sophgo: sg2000-milkv-duo-s: Fix pin power-source voltages
+      arm64: dts: sophgo: sg2000-milkv-duo-s: Fix pin power-source voltages
 
+ arch/arm64/boot/dts/sophgo/sg2000-milkv-duo-s.dts | 14 +++++++-------
+ arch/riscv/boot/dts/sophgo/sg2000-milkv-duo-s.dts | 14 +++++++-------
+ 2 files changed, 14 insertions(+), 14 deletions(-)
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20261223-b4-sg2000-duos-uart4-f85494fcd997
 
 Best regards,
-Krzysztof
+--  
+Shuwei Wu <shuwei.wu@mailbox.org>
 
