@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798186607;
-	b=mfVXd6DcaBS0GjZmkTEn4kSYUF2C0uX1tyNReImYIIijtGe12weGmV9z1yl5GCr4ICaC
-	 X26rM+W0KxUe4TB+/Eu3ZJgosjVT7GENX3ZpqC1ITb/nxTNAHCvk8K0UX6SO2xw1ziKkX
-	 QRVf9sq4BsUQKF7/EgQO9X3KsoMHG9TppWFY+BEPqXLTAG18a33H3Erp32yjQv4qzFxMK
-	 OT//qQOFnj6nVQZvGODmKuk2V4I/kkpCqUnBG2qiaWqVX9ZL/HwgxPBCZdq83q3GSnjRn
-	 suUYlPihSo+oeSMc5998PiRUh+S7ca4LT/RYd6UIPdcycDVfLIHPSZuEFTvoi2CPeOg==
+	t=1798186948;
+	b=tVhMRsgzSZv3yC+FQXjnCY9SJB6OZdA4Cgeo/NTFWsfzjUttBL9s/SjhEX2/1NSM+iKR
+	 9DpXIZt79461pM4Isx06gj5fuLFIFrbFLsMjyTbKmQ+7l5RS/ZMaXqGSlNAMjvvbsSGX8
+	 UF8n8LcxWbyovyrn0Lc6ZAa7bojru0/IHumT9KG/hrzCj7TW/5WlliQC2rcwjVZzXzLbF
+	 QtNDwKoqVJ1zdZ1PYInJkkxylww47pZYHKSQhyhRy+iOyg+WzwsCIOhobVKB9mgyquMiE
+	 S8JCWqPcCxia4psbogWR0PwpPjbKhBUMHyXknSbvxM/HXval8upT2207H+ZMmjXiexg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798186607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798186948;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OW2QEfnb1tZJxFPJ5DPPlvA1nkwCxh608vmOQHYn/xg=;
-	b=eawhfLiCbwj5BmKNnfXM3V9DTbjVqPJAtUrMguNoKGniUa5h/vmgRMM/lPXRhjYdhJBA
-	 FgVLnpp9RTBeOQvtaDnKV66F4IplDFgfvgaG2s6dO4Q3tMbpezyD6W4rFHDywfFzhgQWt
-	 DUj6YFud8DwYaLWnm6VmE4y8GxE8wxuJhSLiqPmMwgQGC1Dm4BdIm+h0C7R4cFKD8h/EE
-	 ek8aTkJmj0efi0Urgghkm5HEkHnfpI67LG3Dtj3fDyO5c3vECyZvAzBKLmkV47tPY2bwg
-	 TdcrFvm8CksPc/gcROeYXYAE4351MD6lCkLb5j4Py8QlIIFWFPuCv4pc3BWDzwUNX/A==
+	bh=l//XqYCcoFK85sZyLfo177kNTP2OkIxshI+sRsZHFN0=;
+	b=vdpPBkH4a+sVJFW8UuJzDqpPTD0Na/4Wfbniu7haVHOA4AXyo4BU5IzcZQXauZYLswu1
+	 apzsoP80XX10Aox8H/F9H73bmGNEaSIEZOoZ9u5Ywjzoc70Yd6R4ghngUZiFRBaRHv+Dp
+	 eveVXt7/oZyje/5dOvWLHAmapNfhVXUD5CorxSbybrffoI9KKVdmle7dAqnSGIaWMQN8B
+	 cSq48TsJzY0egpLDg3nAZpLGRELTs51/U2EOWIOMm0BuNkTprvySsXkmXZsACB4EiiDsN
+	 aja3MEb5/wJBeMmAKHrkZDbYVONWq6vtSjm6YCeS0mmPPC88bu7JuIRSpySbE9RgjGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWUxkt3R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idq4Mlfo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22803606A31F;
-	Fri, 25 Dec 2026 08:16:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D52CA606A31A;
+	Fri, 25 Dec 2026 08:22:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWUxkt3R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AC9A1F000D9;
-	Fri, 25 Dec 2026 08:16:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idq4Mlfo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6C8D1F000D9;
+	Fri, 25 Dec 2026 08:22:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798186606;
-	bh=OW2QEfnb1tZJxFPJ5DPPlvA1nkwCxh608vmOQHYn/xg=;
+	s=k20260515; t=1798186948;
+	bh=l//XqYCcoFK85sZyLfo177kNTP2OkIxshI+sRsZHFN0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hWUxkt3RYjkrYEOl2ENGQwNvklLFqnTBjlgK0nAs62Emmfdl76E0I514MNHXMvO8N
-	 fsp+mD3g6fU31e6qeWb/gIQn/BcR0bnwaDoUl+2Y+xwaJMHjzIDq3bvtdORdtbt2Dr
-	 1RW37LQC31OK+94rXOsqpfGVehYd8xeCUptkwMTbv/wlMNH+jRO4ujE0uAP7Jf+hfh
-	 s8LHkT+EhL0Lu7j9uTcE7qKQQ0p2c150aYtKz9eHelrrjJ8Gibdn4iazvRIm8ioLXn
-	 tyAUvH7pYnssDwbgGqlrd6XnRzDbpAx0ZrNyqK5ITGdgiAeZNBAD896o0RFCe7cIM1
-	 7xgxfAgUak82Q==
-Date: Fri, 25 Dec 2026 09:16:42 +0100
+	b=idq4Mlfon5/EURt6dK14wmQwIPMmZZSV8HpKxI+0phsqqfNlSiOh71Tl9uztZGbrN
+	 76WGHYdlmnuIreoPSvz9Z6mC8qcgM980ejoSgYW4GsYPy9345Ro29Q/43EDkZw0/AV
+	 rBd2OspTEfby6kQe4OqxlmpuEvtXIAGOpu0ew2uWujORSshiyvih7uuGUGX36jotcl
+	 TBGNbiiL0TX2VFNz63BUwDF5H8Qu7MlfF1VZ7YGwyO7l97y0GLShrP3sMQqmZypmj2
+	 ygACZVVAT4wrL+En2wdviyR7aEZDG+8NbiUQQoVIZPmQny4uSdhk4cSpihRvFPHZGo
+	 5mHpZCZs1jSow==
+Date: Fri, 25 Dec 2026 09:22:25 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Arpit Saini <arpit.saini@oss.qualcomm.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, devicetree@vger.kernel.org, rajeevny@qti.qualcomm.com, 
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Subject: Re: [PATCH v3 1/2] dt-bindings: display: panel: add optional
- wled-supply
-Message-ID: <20261225-poetic-quaint-bloodhound-3e2f23@quoll>
-References: <20261224-wled-supply-series-v3-0-4ba7851bb5b0@oss.qualcomm.com>
- <20261224-wled-supply-series-v3-1-4ba7851bb5b0@oss.qualcomm.com>
+To: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, 
+	Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Balakrishna Godavarthi <quic_bgodavar@quicinc.com>, 
+	Rocky Liao <quic_rjliao@quicinc.com>, linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 1/2] Bluetooth: dt-bindings: add qcom,qca6595-bt
+Message-ID: <20261225-sweet-therapeutic-dove-2edac7@quoll>
+References: <20261225-qca6595-bt-support-v5-0-e46f548b0d61@oss.qualcomm.com>
+ <20261225-qca6595-bt-support-v5-1-e46f548b0d61@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,37 +63,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261224-wled-supply-series-v3-1-4ba7851bb5b0@oss.qualcomm.com>
+In-Reply-To: <20261225-qca6595-bt-support-v5-1-e46f548b0d61@oss.qualcomm.com>
 
-On Thu, Dec 24, 2026 at 04:21:35PM +0530, Arpit Saini wrote:
-> On some boards the ILI7807S panel's backlight LEDs are not driven by
-> the panel controller itself, but by a separate WLED driver IC on the
-> board. That driver's enable input (LCD_BKLT_EN) has to be asserted
-> before the backlight turns on, while brightness continues to be set
-> over MIPI DCS.
+On Fri, Dec 25, 2026 at 10:09:39AM +0800, Junlin Zhang wrote:
+> Add device tree binding documentation for the Qualcomm QCA6595
+> (Genoa) Bluetooth controller. QCA6595 is a UART-based Bluetooth
+> controller in M.2 Key-E form factor. When the PCIe device
+> (0x17CB:0x1102) is enumerated, the pwrseq-pcie-m2 driver
+> automatically creates a serdev child node; no regulator supplies
+> or enable GPIOs are needed in the Device Tree.
+
+Why? Device takes power from thin air?
+
 > 
-> Document an optional wled-supply property so the panel can gate the
-> external WLED driver. Boards without one can omit the property and
-> keep using the existing backlight handling.
+> Signed-off-by: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
 > 
-> Signed-off-by: Arpit Saini <arpit.saini@oss.qualcomm.com>
+> diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml
+> new file mode 100644
+> index 000000000000..67b0f247a7ab
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml
+> @@ -0,0 +1,40 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/bluetooth/qcom,qca6595-bt.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm QCA6595 Bluetooth
+> +
+> +maintainers:
+> +  - Balakrishna Godavarthi <quic_bgodavar@quicinc.com>
+> +  - Rocky Liao <quic_rjliao@quicinc.com>
+> +
+> +description:
+> +  Qualcomm QCA6595 (Genoa) is a UART-based Bluetooth controller in M.2
+> +  Key-E form factor. Power sequencing is managed by the M.2 connector;
+> +  no regulator supplies or enable GPIOs are needed in the Device Tree.
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - qcom,qca6595-bt
+> +
+> +required:
+> +  - compatible
+> +
+> +allOf:
+> +  - $ref: bluetooth-controller.yaml#
+> +  - $ref: qcom,bluetooth-common.yaml
+> +  - $ref: /schemas/serial/serial-peripheral-props.yaml#
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    serial {
+> +        bluetooth {
+> +            compatible = "qcom,qca6595-bt";
+> +            max-speed = <3000000>;
+> +        };
+> +    };
 > ---
->  Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml | 5 +++++
->  1 file changed, 5 insertions(+)
+>  .../bindings/net/bluetooth/qcom,qca6595-bt.yaml    | 40 ++++++++++++++++++++++
+>  1 file changed, 40 insertions(+)
 > 
-> diff --git a/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml b/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml
-> index ba8c5bbf8ffc..eeb15da4895d 100644
-> --- a/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml
-> +++ b/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml
-> @@ -34,6 +34,10 @@ properties:
->      description: Negative LCD bias supply (AVEE), typically -5.5V
->        (range -6.3V to -4.5V)
->  
-> +  wled-supply:
+> diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml
+> new file mode 100644
+> index 000000000000..67b0f247a7ab
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml
+> @@ -0,0 +1,40 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +%YAML 1.2
 
-I think I was clear last time and I think also Dmitry agreed - it is not
-a supply to this device. You just sent the same, even though we had a
-lengthy discussion that there is no such supply.
+I don't understand this diff.
+
+> +---
+> +$id: http://devicetree.org/schemas/net/bluetooth/qcom,qca6595-bt.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm QCA6595 Bluetooth
+> +
+> +maintainers:
+> +  - Balakrishna Godavarthi <quic_bgodavar@quicinc.com>
+> +  - Rocky Liao <quic_rjliao@quicinc.com>
 
 Best regards,
 Krzysztof
