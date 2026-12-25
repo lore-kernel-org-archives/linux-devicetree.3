@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798185219;
-	b=n4dc/+meVK8geH/aAfoYnN0W8LJzN2LrHZSfo10gHr7QvuhccKFKb9P422R3CQOhIPdG
-	 QNju47+gW8ACBDeSAdZJ9Bjor0LOMVTZ9lyexi4s4xUTFr8Lri2KeF7uLhRqQw8YGIIC+
-	 JmQT07cYQ7gbJhyRNO8bMzk+ClsVyt+LD/scwf+HUv92XVPe7KwVc/7eo0uK0Zjt9465/
-	 vd2Imp2Xym5SaZJsQs6c/qNsKROZcutfNlkNuCe48xoAP7sGUUzTnkmn0KpVWIx0v9eQM
-	 200YzIxKYBHYtYyuw+g6/0t+x4bMGDP2bCdEzDJCLQNb9pgrj3VfGzFIkemdQNVxKDg==
+	t=1798186607;
+	b=mfVXd6DcaBS0GjZmkTEn4kSYUF2C0uX1tyNReImYIIijtGe12weGmV9z1yl5GCr4ICaC
+	 X26rM+W0KxUe4TB+/Eu3ZJgosjVT7GENX3ZpqC1ITb/nxTNAHCvk8K0UX6SO2xw1ziKkX
+	 QRVf9sq4BsUQKF7/EgQO9X3KsoMHG9TppWFY+BEPqXLTAG18a33H3Erp32yjQv4qzFxMK
+	 OT//qQOFnj6nVQZvGODmKuk2V4I/kkpCqUnBG2qiaWqVX9ZL/HwgxPBCZdq83q3GSnjRn
+	 suUYlPihSo+oeSMc5998PiRUh+S7ca4LT/RYd6UIPdcycDVfLIHPSZuEFTvoi2CPeOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798185219;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=h8cVG686PKBJ+D2Hq28LxitLLx2dBAAPKj5JDulQnFE=;
-	b=5hV+nLVmG4+tfeJohxU9F8aHbZdPt2C1aEDUzB7V9XMc9RkHjFsEDplsFQE7kuyS1rxR
-	 /RZOiQmSDwF8JeeamNxmQbh1M63/aiwmReAaGu1fjsp34PPWNREAM7jDUhnFfVP9TFYLy
-	 LXbbI8YGpnwukMoFiNnx19/RlRXdQVWZcszukkhAesKf5AJWqF4Yq8/QZ3WKV89ihstiB
-	 CyIIEguNKCu2wUdp5N/m4gW4H7qjP7q0le82xclNH6cTpRF52T4xZQDq/TJBl7BY32wU2
-	 H1XIVMG111ZIeTN2CD1YUUzGBA2fWRJ1RBgtXnuLzejPFkBqxdiDKtSVhAcyLAu2N7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798186607;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=OW2QEfnb1tZJxFPJ5DPPlvA1nkwCxh608vmOQHYn/xg=;
+	b=eawhfLiCbwj5BmKNnfXM3V9DTbjVqPJAtUrMguNoKGniUa5h/vmgRMM/lPXRhjYdhJBA
+	 FgVLnpp9RTBeOQvtaDnKV66F4IplDFgfvgaG2s6dO4Q3tMbpezyD6W4rFHDywfFzhgQWt
+	 DUj6YFud8DwYaLWnm6VmE4y8GxE8wxuJhSLiqPmMwgQGC1Dm4BdIm+h0C7R4cFKD8h/EE
+	 ek8aTkJmj0efi0Urgghkm5HEkHnfpI67LG3Dtj3fDyO5c3vECyZvAzBKLmkV47tPY2bwg
+	 TdcrFvm8CksPc/gcROeYXYAE4351MD6lCkLb5j4Py8QlIIFWFPuCv4pc3BWDzwUNX/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAIQ1b6M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWUxkt3R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1F62606A31F
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 07:53:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22803606A31F;
+	Fri, 25 Dec 2026 08:16:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAIQ1b6M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C5481F000DA;
-	Fri, 25 Dec 2026 07:53:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWUxkt3R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AC9A1F000D9;
+	Fri, 25 Dec 2026 08:16:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798185218;
-	bh=h8cVG686PKBJ+D2Hq28LxitLLx2dBAAPKj5JDulQnFE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cAIQ1b6Mn1/eBnUtoJFXTv+6aaSyMcEVQQ4X4n3TBuPJgjnbS1er9PSb4uN9QBPGZ
-	 SYhRXhYG+9o3lvgS413Qp6SA1Fm1gMmCsBYtw/eXFwYioUbcUBb2nD5Hpfv2gBdpP/
-	 suX6O4lJbBv4L79z9ykYpfhksUpbPZPO0vyZrg7sVTmZ9SxaP0PUh9xfxzOmk6R0f6
-	 4iWlMTEHXIRAfA4y7AWCxtWy5sVSEeCG9/rPrY0R7LlzXxDXHtlPQa5fZbGoSKxxcx
-	 QQBPyZRKpK7SRdbvOAJcBRenoKBMSNxnhwBv4zSxQwzQWTCa3Noz4MuCRy/qiZXMTu
-	 i5lAJD82ydjVQ==
-Message-ID: <sashiko-outbox-288017@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 3/7] EDAC/versalnet: Wait for RPMsg endpoint
- initialization
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shubhrajyoti Datta" <shubhrajyoti.datta@amd.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225065339.317471-4-shubhrajyoti.datta@amd.com>
-References: <20261225065339.317471-1-shubhrajyoti.datta@amd.com>
- <20261225065339.317471-4-shubhrajyoti.datta@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798186606;
+	bh=OW2QEfnb1tZJxFPJ5DPPlvA1nkwCxh608vmOQHYn/xg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hWUxkt3RYjkrYEOl2ENGQwNvklLFqnTBjlgK0nAs62Emmfdl76E0I514MNHXMvO8N
+	 fsp+mD3g6fU31e6qeWb/gIQn/BcR0bnwaDoUl+2Y+xwaJMHjzIDq3bvtdORdtbt2Dr
+	 1RW37LQC31OK+94rXOsqpfGVehYd8xeCUptkwMTbv/wlMNH+jRO4ujE0uAP7Jf+hfh
+	 s8LHkT+EhL0Lu7j9uTcE7qKQQ0p2c150aYtKz9eHelrrjJ8Gibdn4iazvRIm8ioLXn
+	 tyAUvH7pYnssDwbgGqlrd6XnRzDbpAx0ZrNyqK5ITGdgiAeZNBAD896o0RFCe7cIM1
+	 7xgxfAgUak82Q==
+Date: Fri, 25 Dec 2026 09:16:42 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Arpit Saini <arpit.saini@oss.qualcomm.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, devicetree@vger.kernel.org, rajeevny@qti.qualcomm.com, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: Re: [PATCH v3 1/2] dt-bindings: display: panel: add optional
+ wled-supply
+Message-ID: <20261225-poetic-quaint-bloodhound-3e2f23@quoll>
+References: <20261224-wled-supply-series-v3-0-4ba7851bb5b0@oss.qualcomm.com>
+ <20261224-wled-supply-series-v3-1-4ba7851bb5b0@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,73 +64,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 07:53:37 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261224-wled-supply-series-v3-1-4ba7851bb5b0@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] edac/versalnet: lock-order inversion deadlock in rpmsg_remove()
---
+On Thu, Dec 24, 2026 at 04:21:35PM +0530, Arpit Saini wrote:
+> On some boards the ILI7807S panel's backlight LEDs are not driven by
+> the panel controller itself, but by a separate WLED driver IC on the
+> board. That driver's enable input (LCD_BKLT_EN) has to be asserted
+> before the backlight turns on, while brightness continues to be set
+> over MIPI DCS.
+> 
+> Document an optional wled-supply property so the panel can gate the
+> external WLED driver. Boards without one can omit the property and
+> keep using the existing backlight handling.
+> 
+> Signed-off-by: Arpit Saini <arpit.saini@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml b/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml
+> index ba8c5bbf8ffc..eeb15da4895d 100644
+> --- a/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml
+> +++ b/Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml
+> @@ -34,6 +34,10 @@ properties:
+>      description: Negative LCD bias supply (AVEE), typically -5.5V
+>        (range -6.3V to -4.5V)
+>  
+> +  wled-supply:
 
-commit 724b205e2336e3108c570d864592e763fbbf7a69
-Author: Hayden Rinn <haydenrinn@microsoft.com>
+I think I was clear last time and I think also Dmitry agreed - it is not
+a supply to this device. You just sent the same, even though we had a
+lengthy discussion that there is no such supply.
 
-EDAC/versalnet: Wait for RPMsg endpoint initialization
+Best regards,
+Krzysztof
 
-This commit adds a completion to wait for RPMsg endpoint creation during
-probe, a ready flag to drop early DDRMC events, and ept_lock to serialize
-RPMsg endpoint access across mcdi_request(), rpmsg_probe(), and
-rpmsg_remove().
-
-> diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
-> index 9f74d1ab94460..fd1372e33ac1e 100644
-> --- a/drivers/edac/versalnet_edac.c
-> +++ b/drivers/edac/versalnet_edac.c
-
-[ ... ]
-
-> @@ -803,8 +838,11 @@ static void rpmsg_remove(struct rpmsg_device *rpdev)
->  {
->  	struct mc_priv *mc_priv =3D dev_get_drvdata(&rpdev->dev);
-> =20
-> -	rpmsg_destroy_ept(mc_priv->ept);
-> -	dev_set_drvdata(&rpdev->dev, NULL);
-> +	scoped_guard(mutex, &mc_priv->ept_lock) {
-> +		rpmsg_destroy_ept(mc_priv->ept);
-> +		dev_set_drvdata(&rpdev->dev, NULL);
-> +		mc_priv->mcdi->ept =3D NULL;
-> +	}
->  }
-
-[Severity: High]
-Can calling rpmsg_destroy_ept() under mc_priv->ept_lock cause a lock-order
-inversion deadlock?
-
-Under CONFIG_PROVE_LOCKING this triggers a circular locking dependency splat
-on probe followed by remove, and it can deadlock if rpmsg_remove() runs
-concurrently with an active MCDI request and response:
-
-CPU0                      CPU1                      CPU2
-----                      ----                      ----
-lock(&mc_priv->ept_lock)
-                          lock(&ept->cb_lock)
-                                                    lock(&mcdi->iface_lock)
-lock(&ept->cb_lock)
-                          lock(&mcdi->iface_lock)
-                                                    lock(&mc_priv->ept_lock)
-
- *** DEADLOCK ***
-
-CPU0: rpmsg_remove() -> rpmsg_destroy_ept() -> __rpmsg_destroy_ept()
-CPU1: rpmsg_recv_single() -> rpmsg_cb() -> cdx_mcdi_process_cmd()
-CPU2: cdx_mcdi_cmd_work() -> cdx_mcdi_send_request() -> mcdi_request()
-
-Clearing mc_priv->mcdi->ept under mc_priv->ept_lock and calling
-rpmsg_destroy_ept() after releasing the lock would avoid the cycle and keep
-this patch safe for bisection and standalone stable backporting.  Note that
-commit "EDAC/versalnet: Fix potential NULL pointer dereference in RPMsg
-callback" later in this series removes rpmsg_destroy_ept() from
-rpmsg_remove().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225065339.3174=
-71-1-shubhrajyoti.datta@amd.com?part=3D3
