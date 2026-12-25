@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798188174;
-	b=PRwJz/tmMXMGa+qF3FqzPZE3adTIlxTHWFPwd1esG6F6UBNZTyaheOMqKGH0nDLNHR0a
-	 qP68MYtPDhdbJO12BmypOoO9+Lb9dY/cOxmeHoiFoSdqDlxoeZGvFPP7dS3osORSKuoYT
-	 tR/A1mvGKHcKVANS90TgHYNFkxq0QygsBeUWdUMTp+yD93PPJd8MOxJ03XozVhPFXUZZd
-	 3YXzZiVV/MbCG7Q89/9CbPvguQgnGKiOS0mvKH0qqs7dQvLHE8jsT9FMITjUQ86ym2haH
-	 0IgQ+B2VsAWEbX+dxU4yOvG4E2Cen4Eo8dr+QrPGXb7HMTmG0+8WFlJhYVku17x6inQ==
+	t=1798188928;
+	b=pvwnn2V1EkV9Ad5h6P/gTallZ/EXMGJou7OV9FS4t0pLNGt+Gv28cExi6rj8FjF0KaYr
+	 KDkJxRijM3ev18G3znCrr7PTQy4rjNqU1Tf9JHRIza0fLoRoe9NUH1fnuYA6gpDMDLYgd
+	 lkTOZa2ICuHQ55WkkIta5pCKYk4YW/+GEXpyOci3pbUDAxSRa/tXuUOYcX+VDSqfsbRFX
+	 3VGohYaej0u4VJ0Z91MHbOp2E2qvH5UWm2+H1x76Jf83iIoJnt8fYK+o9vRgKvd6IN/wI
+	 6+DZwgbbC6QFvWlCwLtdAiTZRP98e6D7NajEw3+SEOmFJr1cREZJalLJeaBHJrz5CPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798188174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798188928;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=x+8aJS9YwcLVKNlvrQhZFAQRcA09SNCvdYeezgVhbFQ=;
-	b=CurlxsQH10zN6KgoWMghQBZIVjBbnceIfFHgV3MpmMBvAUSbMrIUSzWaLz1E/3dXfc6y
-	 YThfYZQj/1C3yDHBC4iZAIs82P9JqpFolVegdGrWw85RcHCB2oRo+gvRlx6Ow8imRhVgj
-	 p54sCOqwQkNC9i9pozzuYh4Loh6wpWnkYDpE+WRJemm62knI4QFvxn4m86DuhWzOyvwNF
-	 /2Pg02gZdYVFlgWV87RQy/m+DVwoWZWXGY2S1ZXdIQjQNP7/y8k66qsWCwbXUXYxPuJcA
-	 IBmh9MFOHfrsSv+A1FVGZd50a47NCcJKVmdAIHIBQVq0jsvMLyizuabgCGepbn3GJrw==
+	bh=GR2XLc9/hoTw0u1e4hIEMI5641D6RaaFfe0FPoHqzkY=;
+	b=0DPBK9yg8tMe4/pgadDZJGQtWF+5tHwBEMUhvrUEo71MZevUo4Gd2AAPjVoZKTi1AtJ0
+	 hDwhstTYyHQFl+1taa7hPH/N5ziFLdQp2MFKXdhTnn8BsdcdMwAp6kFgANTlX0Hl+tuwk
+	 sHRfk8qjDCRkPRbCJZZGlSA6cJZQBT1/tyPJVbpo4OThmZd8Fi9WW9+ahaSE4RHtJSSeA
+	 sxDAuIg+tUtx9xyc6zU5BqNLM77pKSIzJ94xxGBJNfd/RRSnB0jH2ddzqlg9VF+HMJUeo
+	 2tDLLJKE869scMU3rN9hSJ/P7kTtdxlqpzvx1XCAARtF7AJ5ck9qK8qsP8N4WmDpBaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hG2zoIti;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObpoEyvy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A4CC606A31A
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 08:42:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2074606A31A;
+	Fri, 25 Dec 2026 08:55:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hG2zoIti
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 440741F000DA;
-	Fri, 25 Dec 2026 08:42:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObpoEyvy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A30E1F000DA;
+	Fri, 25 Dec 2026 08:55:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798188174;
-	bh=x+8aJS9YwcLVKNlvrQhZFAQRcA09SNCvdYeezgVhbFQ=;
+	s=k20260515; t=1798188928;
+	bh=GR2XLc9/hoTw0u1e4hIEMI5641D6RaaFfe0FPoHqzkY=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=hG2zoItiPzvnXXhdcwhvBwCF5JSsmJM4mRx6RUUmLe5otmd1qAnl5OvjVvd/mAW8M
-	 IzyKbrZ8/Zoe7oVEucw1wrp3cr95vgn9ZGEnRhMLCRtZscBfFX4mCf+E0HEvAFXLU5
-	 itaCbfCKqP5f+BQFqQ1sTbELrTU98hn8Nn05JVM3f9ni+SezmIiX5+/e1UaJZBV6Yp
-	 w8pKepgd+iO5/DmChTjhz5R2YQU+yKrKIm0nktWNYO/PfqwPBNrhTKth07Wf+/MSkI
-	 ybCDXkZT4lJv5bAI0LqC62rZm4D43UiWMzj0lDY3npHc7lkj6fM0PzPLQiAu3IpvVP
-	 dOY7/u52p5Lxw==
+	b=ObpoEyvyEm6VRPEupajHulD8QWtt/xUCjYgjJQNkyWYt0tetPNYFKPrDulqKr96tN
+	 IUCg3JH8h5IgoprIccQWHrUd67Ba1l4uowXFp4JwlkRGhXDEOEWrOoTlqtdNwD7DEl
+	 2l493rw45RbcfPy5WIh8N9uzTkrzHNoE9oBEAuM+WIa9BSdhneGqZ5U7CrjeUnoo7m
+	 l2jguLYrh4JIReW71bI+LVWM09tLaOn4e6YsqC5E9/CzfjyPwFaaaQzr0exjC7m3ry
+	 iZp57CfGSU1mixw3QCTTfoM/ITp8uMfCNy51Ly5cTxsjyPCYBTAJIstF2JsN3KxGWb
+	 /YI/Q8bJX3z/g==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,38 +51,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/3] dt-bindings: soc: rockchip: grf: Add USB mass
- storage reboot mode
+Subject: Re: [PATCH 1/6] dt-bindings: arm: samsung: add Exynos2400 and
+ Galaxy S24 (e1s)
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ruiqi Liu <Pnut@vip.qq.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261225-b4-rk3588-reboot-mode-v2-2-0135b767204d@vip.qq.com>
-References: <20261225-b4-rk3588-reboot-mode-v2-0-0135b767204d@vip.qq.com>
- <20261225-b4-rk3588-reboot-mode-v2-2-0135b767204d@vip.qq.com>
-Date: Fri, 25 Dec 2026 09:42:50 +0100
-Message-Id: <179818817042.33409.33747274689612406.b4-reply@b4>
+To: Nitescu Ion Laurentiu <me@nyl.ro>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+ Linus Walleij <linusw@kernel.org>, Tomasz Figa <tomasz.figa@gmail.com>, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <949198be008452dfc94595f9cbbf461a6dedd9b5.1798121855.git.me@nyl.ro>
+References: <cover.1798121855.git.me@nyl.ro>
+ <949198be008452dfc94595f9cbbf461a6dedd9b5.1798121855.git.me@nyl.ro>
+Date: Fri, 25 Dec 2026 09:55:24 +0100
+Message-Id: <179818892435.33409.7695376578219695679.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-25 00:19 +0800, Ruiqi Liu wrote:
-> Add BOOT_UMS (REBOOT_FLAG + 12, 0x5242c30c) to the Rockchip boot-mode
-> header and allow the "mode-ums" property in the GRF reboot-mode schema.
-> 
-> The +12 offset (leaving +10 unused and +11 for BOOT_CHARGING) matches
-> the fixed ABI already defined in upstream U-Boot
+On 2026-12-24 17:06 +0200, Nitescu Ion Laurentiu wrote:
+> Document the Samsung Exynos2400 SoC and the Galaxy S24 (SM-S921B, e1s)
+> board compatible strings.
 
-No, ABI is not fixed. Whatever bindings U-Boot contributors wanted, they
-HAD TO consult it with Linux first if they want that to be ABI for
-Linux.
+Recently, for Exynos SoCs, we switched to naming based on SoC Id, rather
+the marketing name, partially because marketing names tend to conflict
+with older designs - you are catching up here with exynos3250 for
+example.
 
-rock-chips adding some random ABI bypassing Linux is therefore not an
-ABI for us. Even if it was added in 2016.
+You also should update the chip Id driver in this patch.
 
-You never responded to comments, so I need to keep repeating myself.
-
-I will not repeat more, just NAK.
 
 Best regards,
 Krzysztof
