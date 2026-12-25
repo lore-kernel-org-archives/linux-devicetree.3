@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798220607;
-	b=VSJnp8rq0ngPCrp48tJcyYARyhuk+/YgxT4ZgS7FxhyH7HV7lFIgmdbkFu4NqpHu3EDt
-	 AIuBQEMfL2VzN3+lQYUBS/vOt5feDiZzV9UEOLHSs+G9iTdNzZJdMPav2ET4w9HfeblgJ
-	 FHkp7rZcrbcYFe9RFedjJBDI37aFg2Ydee+b5aaNoZmNHLjaJKi+ZHaBBOI1xA/678Se6
-	 iHgMpQ+qepj8H2XZb/hUrhWMty/0hv6IGh/4o5xQovjiOuxm9us2BGuKYy3/VeWSMS8/Y
-	 b5wEUOo3E/j644G1ssOgv1TV3sRT8IxphWf08xl4Tcca47zHorlahOTt0trVxcNKC7g==
+	t=1798220640;
+	b=dJh6qYSE9ZTi9x1HDKerYINUtS1wmCNoGt38SCEm7vROM3risaFltQ1QgNCcrb4rjlSG
+	 j9ObMG5aUDKTVzg9k0PzwhF4mWHnwCb58o+bMpah/5llA1no/FpZyCD8CcYLf8gdg4E+5
+	 yVm2bVeA4gU9rixBu1rQPS+Cle7Gts92DSzPmqVXs+Ge6UtBtpzWCTmyMKCm1Ri+Z8JTH
+	 wYNMUBNV4Mc4d1MEhY/a8+duwDm6KF5R5/k5p7LvCoF4okdG9gXV/oP4zfYpycsd+hOTt
+	 hBv208cMM7RUcHJscxIsGbYKAAaGb3a4G/DTfr+69uM1mfG5HbDc4uopll1uglO0+pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798220607;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JEllHuUBXp0vLFxY8/QHWoY64i2azUZnoWKzP1lGYL0=;
-	b=mvSGTwzfz98gw1nI0JIT7JX8iz8SoQkhMatAJZDHMsU4kfUIQxU1gxBFZ5RTaJzcj+r5
-	 0cKQh7kFAguFRuj6cdJJUswqBCiSgoWmg4KkiKBTQRN7Sh19709OfpUFV0H1PdZVqjff7
-	 oIItbMiVy1WcaJn1oj0q3/qWuxHq1aY3aXPb9CmCYfgUTP5GCqvIHqZo8BW727umKI1Vx
-	 WKcX/2LNRvIf/vpkJa9smpzOLFBrBFkv4KsUfDNLMpdHjnPwEFWbS3Q/QDj8LnBcTS+4A
-	 MtxSmpO+Kn1QHxgWx17+JvplYZRWRR7Dst5hovqTlbCLsIsfszqbBndtI8Wfp3XH/Kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798220640;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=UnRtoQ/EliXP6csMD96fZJjKnNBZFHnsxXXFgZOfMVo=;
+	b=RF7HD+uutmxeJSZIF6z+drF73HYvn1MrbPJcY0ShlM1GL+XRQj9dmMGEbFJJ9ZIIfO+O
+	 7PstPWu3A2EQ6qxhmbf+X2OOFAotZdXxJ/vHpvnD4HKAOr1WckBrfw4XgdEdO+rmLEyA2
+	 Q6SUm//E0Z5V2KZGTV2Ud2iksIFxZOf/F8QFk+RmbqdPqGUVSm0JQyi7okpsIw9f4zFVO
+	 tds9f/iaoxvQfpNAHowFnPYT4HxUpq+gONApf2ckN8AsArAkEtnUUq2haMyfAUPUP4NX1
+	 wM6i6O/ZLMvuEDvFXNPMzjxgbrm/BJQZ8ru1q+A9F87n5DJ7eD80cBFpk5ODTNjZ2hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVjKqsJe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tt4p3KqH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 570A3606A31A;
-	Fri, 25 Dec 2026 17:43:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B88DC606A31A;
+	Fri, 25 Dec 2026 17:44:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVjKqsJe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C09261F000D9;
-	Fri, 25 Dec 2026 17:43:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tt4p3KqH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A01941F000D9;
+	Fri, 25 Dec 2026 17:43:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798220607;
-	bh=JEllHuUBXp0vLFxY8/QHWoY64i2azUZnoWKzP1lGYL0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BVjKqsJePjHwgmZ6OBH6GRfJh48+sXrQDHp1yfz7cwvIGXHW/F5DDIaJ6UlX2jUVw
-	 LBabRXo0qoQBaMOQfVuJahmnMd22PcoQb/2fpir5FWhfWrhV67doZyRLOZWQtoXWvK
-	 gmvTyF0df5Yiw8EfzYKV09rWW1CyTSYUzGVle+Fs9UQ/W4pAp9oSFC2t0llABcmvt7
-	 L93zIlKzDevZJo+kKA64yW1kTTYc1AFA3Unsob/753atmbPSLwnHKLSmuMWHw+xEaM
-	 kHDVaouqMlO45Zk0XMWj3ualH9If+qBOdxgXhp+rAh6YTwNwxwa7bzWMPAtrO34JNe
-	 zgR1g+46ukf1g==
-Message-ID: <sashiko-outbox-288370@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] arm64: dts: qcom: sm7325: Add Samsung Galaxy M52
- 5G
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Asdlerto Korry" <korryasdlerto@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225-m52xq-dts-v3-2-5adde9c96384@gmail.com>
-References: <20261225-m52xq-dts-v3-0-5adde9c96384@gmail.com>
- <20261225-m52xq-dts-v3-2-5adde9c96384@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798220640;
+	bh=UnRtoQ/EliXP6csMD96fZJjKnNBZFHnsxXXFgZOfMVo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Tt4p3KqH/BIDaV0muPEcJxdjMxINS9csOjm5TkFgZ1xw9wgygGbWWd3yRr5+q2mPS
+	 KLgHYtQtJzu/wLzjR+KMx2GvTNV/ERhI+w9F4iKbQBRtpC7nDWZ20HYWy16FKpTeLE
+	 KEqV07QRS7VaQOaI8s9GOLfqwQbeG9kx48DRVxrTkyH+YeKNhO9IJrN9ZdYenzN8y2
+	 BJvrTKMWCFp4TAYZtvRUktiS1sOVf4NcTO2koFSXiISXtlZ8qgjs9+C87GWKr6pp58
+	 6MAod6nAYL0VoH3+rFGuZZmSgQzKsv/6BXJSB6dWDHr1n0efZnplGXfzOAvrj11CM1
+	 lOmMHbk9LoMAQ==
+Date: Fri, 25 Dec 2026 18:43:56 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+Cc: Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	linux-spi@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Siddhant Kumar <Siddhant.Kumar@synopsys.com>, Nelson.Costa@synopsys.com, Jose.Abreu@synopsys.com, 
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v5 1/5] spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC SSI
+ v2.02a controller
+Message-ID: <20261225-dashing-realistic-lorikeet-cc8a9c@quoll>
+References: <20261225045916.410247-1-prakriti@synopsys.com>
+ <20261225045916.410247-2-prakriti@synopsys.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,104 +62,38 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 17:43:26 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261225045916.410247-2-prakriti@synopsys.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] arm64: dts: qcom: missing dtc -@ strips arch_timer label
-  required by ABL
-- [Low] arm64: dts: qcom: bluetooth uses deprecated qcom,wcn6750-bt
-  properties
-- [Low] arm64: dts: qcom: vph_pwr uses deprecated fixed-regulator node
-  name
---
-
-commit 2430f2d3f485ab8034aa029f5bc09f7b82200de3
-Author: Asdlerto Korry <korryasdlerto@gmail.com>
-
-arm64: dts: qcom: sm7325: Add Samsung Galaxy M52 5G
-
-This commit adds the initial device tree for the Samsung Galaxy M52 5G
-(samsung,m52xq) smartphone based on the Qualcomm SM7325 SoC and wires it
-into the Qualcomm arm64 DTB Makefile.
-
-> diff --git a/arch/arm64/boot/dts/qcom/sm7325-samsung-m52xq.dts b/arch/arm=
-64/boot/dts/qcom/sm7325-samsung-m52xq.dts
-> new file mode 100644
-> index 0000000000000..fe00bc034e75a
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/sm7325-samsung-m52xq.dts
-> @@ -0,0 +1,845 @@
-
-[ ... ]
-
-> +	vph_pwr: vph-pwr-regulator {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "vph_pwr";
-> +		regulator-min-microvolt =3D <3700000>;
-> +		regulator-max-microvolt =3D <3700000>;
-> +	};
-
-[Severity: Low]
-Should this node be named regulator-vph-pwr instead of vph-pwr-regulator?
-Documentation/devicetree/bindings/regulator/fixed-regulator.yaml prefers
-the regulator-* naming pattern and marks other node names as deprecated,
-matching regulator-nfc-pvdd above.
-
+On Fri, Dec 25, 2026 at 10:29:11AM +0530, Prakriti Sharma wrote:
+> +  clocks:
+> +    items:
+> +      - description: SSI controller reference clock
+> +      - description: Register interface clock (APB pclk or AHB hclk)
 > +
-> +	/*
-> +	 * The arch_timer label is unused here, but is required by ABL: the
-> +	 * Gunyah overlay it applies references it, the boot fails without it.
-> +	 */
-> +	arch_timer: timer { };
-
-[Severity: High]
-Will dtc strip the arch_timer label during a standard kernel build?
-
-scripts/dtc/dtc.c only emits /__symbols__ when -@ is passed, and
-scripts/Makefile.dtbs only adds -@ when DTC_FLAGS_<stem> sets it or the
-target is in base-dtb-y.
-
-Because arch/arm64/boot/dts/qcom/Makefile adds sm7325-samsung-m52xq.dtb
-without setting DTC_FLAGS_sm7325-samsung-m52xq :=3D -@, a default make dtbs
-build drops arch_timer and breaks ABL overlay application at boot.
-
-[ ... ]
-
-> +	bluetooth: bluetooth {
-> +		compatible =3D "qcom,wcn6750-bt";
+> +  clock-names:
+> +    items:
+> +      - const: ssi
+> +      - const: bus
 > +
-> +		pinctrl-0 =3D <&bluetooth_enable_default>, <&sw_ctrl_default>;
-> +		pinctrl-names =3D "default";
+> +  interrupts:
+> +    description:
+> +      Either the combined interrupt, or the four per-source interrupts
+> +      (RX FIFO full, TX FIFO empty, TX FIFO almost full, write status fail).
+> +    minItems: 1
+> +    maxItems: 4
 > +
-> +		enable-gpios =3D <&tlmm 85 GPIO_ACTIVE_HIGH>;
-> +		swctrl-gpios =3D <&tlmm 86 GPIO_ACTIVE_HIGH>;
-> +
-> +		vddio-supply =3D <&vreg_l19b_1p8>;
-> +		vddaon-supply =3D <&vreg_s7b_0p972>;
-> +		vddbtcxmx-supply =3D <&vreg_s7b_0p972>;
-> +		vddrfacmn-supply =3D <&vreg_s7b_0p972>;
-> +		vddrfa0p8-supply =3D <&vreg_s7b_0p972>;
-> +		vddrfa1p7-supply =3D <&vreg_s1b_1p872>;
-> +		vddrfa1p2-supply =3D <&vreg_s8b_1p272>;
-> +		vddrfa2p2-supply =3D <&vreg_s1c_2p19>;
-> +		vddasd-supply =3D <&vreg_l11c_2p8>;
-> +
-> +		max-speed =3D <3200000>;
-> +	};
+> +  interrupt-names:
+> +    minItems: 1
+> +    items:
+> +      - enum: [combined, rxf]
 
-[Severity: Low]
-Can this bluetooth node use a qcom,wcn6750-pmu power sequencer node instead
-of the deprecated properties?
+This should be rather oneOf, same for "interrupts:" property, because 2
+entries alone are not valid?
 
-Documentation/devicetree/bindings/net/bluetooth/qcom,wcn6750-bt.yaml marks
-enable-gpios, swctrl-gpios, vddasd-supply, vddbtcxmx-supply, and
-vddio-supply as deprecated.
+please also look at Sashiko review.
 
-In drivers/bluetooth/hci_qca.c, specifying enable-gpios bypasses
-devm_pwrseq_get() and forces the legacy direct control path instead of
-coordinated PMU power sequencing with Wi-Fi.
+Best regards,
+Krzysztof
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-m52xq-dts-=
-v3-0-5adde9c96384@gmail.com?part=3D2
