@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798178357;
-	b=JgD4erV25WlsfTCkvCQ/4rMDJ9FKECKVvcTkzWQNeXVlxuPu8KBoUGSrdjt6Y+/KGpMn
-	 a/bSWS6V6IAynLHHypOROxyMbOVZz1BcgVHyJpwsKGZk3kOBDX7pDLsxUgMRug0CWZeO+
-	 kc3+3iM/ZtLfphMWh16NTkd4UEsfAGKEHdzvYCSULKGQnQE4pLQda2y0rsSwy8798Chzp
-	 rr/wHKJWUU3Ivw+/i19k1lWGzcqld5s3iyojcVyueclLnEgddxPnS/Gv3e+SOt/gTLNyB
-	 R9uEzBz8yn2rz85K3IJ6OOik/4+t3gmq+2zrzxwKMZmuSbgoPeoVW9y0CceS3VulwPA==
+	t=1798178473;
+	b=YNqFK6u8iMXgyqxsCAb/5CgyOk+yMV4oTMC/hQz9ENKSbFdzSD8OBFGJXH91HeK4m943
+	 qMQdtLtsiMkxGilZs5F0tIIp3eRNefPfZblbgK/uLSvGEOxCaVJ15vzkPKUHKXCAXTqZo
+	 3pszRDUKHQE20OFKChzlIksyh6LlkgT7i5khUo9kMjesHuJvBvz7U2IwOxPN/HKJgpwPC
+	 ZAOw7nP8qqe3e+8wLNVCa2mkO/fylgF0SpwRs/2NUFXtZKA3BnRJ/cdWVFYyKbyvATj0+
+	 Zuj3sG0Ec8PPUEHbmaC91df3sCwVR4kKooLk7TQFBPhUeJeYaQduwTL3Fdq00Q279Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798178357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798178473;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=eVbxgtq+ndbnvnbl75jHss4PZTXFJgvePa4GPFlWgsU=;
-	b=tm0WSvWXDdPaNh9z5b8WbDOiae/JDvYGuGOZuSrgqJt7kRk3R7ysNp4BXP95YvRutGNh
-	 Jxc+dvMo3e1C5UnFtSKj7qjplPJg9O9Yo/zGllSQP7yUWptFNn2kgUqwjLNReOk0OW6GU
-	 dgCcsS9C6oKySMqFWAHooX9juojBj0muI1nTHuyPhFt7F9A1cenLki3LPbWDr3Qad0Ztr
-	 +6TxKbUVr3X4nLSlTKk6U6mPpvDLhTJBxtKsEq6H/5QhSyjEbYGDRavZGoe9G2bEHpdON
-	 rBZUqAX97xtHyJkRs2thx5BDjdOIIEVAg17u0eO/VNOfirQorvvtSxBWPn3XOFoAFgw==
+	bh=IzeOl0uNkAHC8Wekr6BFEzuJkSR/5eY/LCvuMqmEVj8=;
+	b=qICTKR2giEOt01l98ZbaK8qgUQBNQzERtjAkMTjhPuHZhnZrOpR25/m4fmiiao/sK9D0
+	 ANrWfQIcJT+6Jlbs0cGKy4pzHL1e1eqNu2cYGcVy/MTcOhIHJkv7B8arPC6PW+GD8i9bA
+	 fbUN8OmVpBLTshW7PlJJCfAYmZh0rq7Z70l0+Bg3OJXMaN63+MqQstrCdsEmTeI1djFRO
+	 bbInD+QP7zZmVtPBjxZp7JlCvDYIKohQb4Ih0oa3bb5qFVm+rUqrjb9qbWCwhnI0R833u
+	 b/AhPhu7b3hVFm+nyqwfP6hnaemPmlaiqmf4yGw3vFMmmFLnJWr5Vm/nE08bLDAFlvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGlMw+LM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOZotUZE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E4B606A31A
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 05:59:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A978F606A31A
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 06:01:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGlMw+LM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3BEA1F000D9;
-	Fri, 25 Dec 2026 05:59:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOZotUZE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C6371F000D9;
+	Fri, 25 Dec 2026 06:01:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798178357;
-	bh=eVbxgtq+ndbnvnbl75jHss4PZTXFJgvePa4GPFlWgsU=;
+	s=k20260515; t=1798178473;
+	bh=IzeOl0uNkAHC8Wekr6BFEzuJkSR/5eY/LCvuMqmEVj8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dGlMw+LMN8whrQSwDsllEvUpX+RASw6qJ5CUsRMrROLzUst5JP5KYabLkTDaGBC5B
-	 S1gk6i1nkf6hMVVMVWqi6fiPHLf+KXab1Y8Hm4adBuvd9ScrNINklAW7nSE8tx/y1n
-	 3jsWJ0/c6COFv95tC70QicNilj3cuh9LHo1WIBKNJowxIgWb6NiuyhLdRU1IkBq2HR
-	 VBh78TLz57vnAonNw6LqgAEHfDmkOCCxkAnMAu7hjL157Cd4aXj6YoYqKq7eWubyxX
-	 BFEFiqxTr/6p7e7VBPk8quHKi2CrFoNaTU91J88SxT9/3uAl5SBP0J06Ep4giBD2yx
-	 2LLpVzN+n9XsQ==
-Message-ID: <sashiko-outbox-287938@kernel.org>
+	b=eOZotUZE4jtRFdb131++Fwk4KBh45xT6IykFaVKtaBNHpLugsVIMEOPqmFsHH6FV8
+	 105jq+jXmH7RihTzYQAXz/ZNJf7Dzcq5YxUFLTHqaZfibC2bCtSAOQ6B4TMSbtBGO0
+	 EJN/JnUmRRYGRVspPVz0FjPIMxrPVTKPy8Vv4/kZPgtU0z+qj5TPf3PpHRVC09Iznc
+	 aNBfGvHzUJsIWhGjTu0spdZvmhVTO0z/Q/Z4l2AEQ6Ak2arFAT3S5hz+R/0aBbjI7o
+	 2lJVF5poftsaKQyxZl6LTcpTZRmO9cys+5ZRV5RN+7RT7xqkvBfm8LdxTaJg3R6Nrc
+	 r3Du2RcsatGLQ==
+Message-ID: <sashiko-outbox-287939@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/5] spi: dw-g2: Add support for Synopsys DWC SSI
- v2.02a controller
+Subject: Re: [PATCH v5 5/5] spi: dw-g2: Add support for memory-mapped XIP
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Prakriti Sharma" <Prakriti.Sharma@synopsys.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225045916.410247-3-prakriti@synopsys.com>
+In-Reply-To: <20261225045916.410247-6-prakriti@synopsys.com>
 References: <20261225045916.410247-1-prakriti@synopsys.com>
- <20261225045916.410247-3-prakriti@synopsys.com>
+ <20261225045916.410247-6-prakriti@synopsys.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,168 +60,140 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 05:59:16 +0000
+Date: Fri, 25 Dec 2026 06:01:12 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] spi: dw-g2: GPIO-CS target disabled in prepare_message() and
-  irq_finalize()
-- [Medium] spi: dw-g2: hardirq busy-poll stall in
-  dw_spi_g2_irq_finalize()
-- [Medium] spi: dw-g2: inflated busy-spin in dw_spi_g2_wait_idle()
-  defeats sleep fallback
-- [Low] spi: dw-g2: data race on ctlr->cur_msg->status on transfer
-  timeout
+- [High] spi: dw-g2: 4x SPI-NAND write regression in
+  dw_spi_g2_dirmap_write()
+- [Medium] spi: dw-g2: missing MMIO barriers in dw_spi_g2_dirmap_write()
+- [Medium] spi: dw-g2: XIP read throughput regression and stall in
+  dirmap_read_xip()
 --
 
-commit fe082bf8b92b3f811617b9706042a069494f6379
+commit 2132a4caaf96dc6c5b00f3e24891e4a2acc0cb57
 Author: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
 
-spi: dw-g2: Add support for Synopsys DWC SSI v2.02a controller
+spi: dw-g2: Add support for memory-mapped XIP
 
-This commit adds a core and MMIO platform driver for the Synopsys
-DesignWare SSI Gen2 (v2.02a) SPI controller, supporting interrupt-driven
-transfer_one() transfers and polled spi-mem command-only and short
-register operations.
+This commit adds spi-mem direct mapping support for the Synopsys DWC SSI
+v2.02a controller using an optional xip_mem register window, with fallback
+to the indirect FIFO paths and sysfs controls for XIP mode, continuous
+mode, and prefetch mode.
 
 > diff --git a/drivers/spi/spi-dw-g2-core.c b/drivers/spi/spi-dw-g2-core.c
-> new file mode 100644
-> index 0000000000000..a0adbc99f362c
-> --- /dev/null
+> index f37f74159cc89..5c36b84896ee4 100644
+> --- a/drivers/spi/spi-dw-g2-core.c
 > +++ b/drivers/spi/spi-dw-g2-core.c
 
 [ ... ]
 
-> +static int dw_spi_g2_wait_idle(struct dw_spi_g2 *dws)
-> +{
-> +	u32 sr;
-> +
-> +	if (!readl_poll_timeout_atomic(dws->regs + DW_SPI_G2_SR, sr,
-> +				       (sr & DW_SPI_G2_SR_TFE) &&
-> +				       !(sr & DW_SPI_G2_SR_BUSY),
-> +				       0, DW_SPI_G2_IDLE_SPIN_US))
-> +		return 0;
-> +
-> +	return readl_poll_timeout(dws->regs + DW_SPI_G2_SR, sr,
-> +				  (sr & DW_SPI_G2_SR_TFE) &&
-> +				  !(sr & DW_SPI_G2_SR_BUSY),
-> +				  DW_SPI_G2_IDLE_POLL_US,
-> +				  dw_spi_g2_xfer_timeout_us(dws, dws->fifo_len));
-> +}
-
-[Severity: Medium]
-Does readl_poll_timeout_atomic() with delay_us =3D 0 spin far longer than
-DW_SPI_G2_IDLE_SPIN_US here?
-
-poll_timeout_us_atomic() does not read ktime_get(); when delay_us is 0 it
-counts each loop iteration as 1 ns, so 20 us becomes 20,001 barriered
-readl() calls (~1-10 ms of busy-spinning).  That defeats the sleeping
-fallback on long FIFO fills.  Since dw_spi_g2_wait_idle() already sleeps
-below, readl_poll_timeout() with sleep_us =3D 0 would enforce a real 20 us
-wall-clock spin budget via ktime_get().
+> @@ -1121,6 +1196,555 @@ static int dw_spi_g2_indirect_write(struct dw_spi=
+_g2 *dws,
 
 [ ... ]
 
-> +static void dw_spi_g2_irq_finalize(struct dw_spi_g2 *dws, int status)
+> +static ssize_t dw_spi_g2_dirmap_read_xip(struct dw_spi_g2 *dws,
+> +					 struct spi_mem_dirmap_desc *desc,
+> +					 u64 offs, size_t len, void *buf)
 > +{
-> +	struct spi_controller *ctlr =3D dws->ctlr;
-> +	u32 sr;
+> +	u64 start =3D desc->info.offset + offs;
+> +	u8 __iomem *src;
+> +	u32 ctrlr0;
+> +	int ret;
 > +
-> +	dws->irq_xfer =3D false;
-> +	dw_spi_g2_mask_intr(dws, DW_SPI_G2_IMR_XFER_ERR);
-> +
-> +	/*
-> +	 * The last RX byte can land before the final SCLK edge and the CS
-> +	 * hold time, so let the shifter go idle before disabling the SSI.
-> +	 */
-> +	if (!status &&
-> +	    readl_poll_timeout_atomic(dws->regs + DW_SPI_G2_SR, sr,
-> +				      !(sr & DW_SPI_G2_SR_BUSY), 0,
-> +				      dw_spi_g2_bus_time_us(dws, 1)))
-> +		status =3D -ETIMEDOUT;
-
-[Severity: Medium]
-Can this busy-poll lock up the CPU in hardirq with dws->irq_lock held?
-
-dw_spi_g2_irq_finalize() runs inside dw_spi_g2_irq() under dws->irq_lock.
-Because readl_poll_timeout_atomic() with delay_us =3D 0 counts 1 iteration =
-as
-1 ns, dw_spi_g2_bus_time_us(dws, 1) inflates into ~10.5 million MMIO reads
-(~0.5-5 s) at ctlr->min_speed_hz if SR_BUSY fails to clear, stalling local
-interrupts and blocking dw_spi_g2_handle_err() or sibling multi_irq CPUs.
-Using a non-zero delay_us with a bounded cap, or deferring the wait out of
-hardirq, would avoid the stall.
-
-> +	dw_spi_g2_transfer_end(dws);
-> +
-> +	if (status && ctlr->cur_msg)
-> +		ctlr->cur_msg->status =3D status;
-> +
-> +	spi_finalize_current_transfer(ctlr);
-> +}
-
-[Severity: Low]
-Can this write to ctlr->cur_msg->status race with
-spi_transfer_one_message() on a transfer timeout?
-
-When spi_transfer_wait() times out, spi_transfer_one_message() writes and
-reads msg->status without dws->irq_lock before ctlr->handle_err() quiesces
-the IRQ handler:
-
-CPU0                            CPU1
-spi_transfer_one_message()
-  spi_transfer_wait()
-    -> -ETIMEDOUT
-  msg->status =3D -ETIMEDOUT;     <hardirq> dw_spi_g2_irq()
-                                  spin_lock(&dws->irq_lock)
-                                  dw_spi_g2_irq_finalize(..., -EIO)
-  if (msg->status && ...)           ctlr->cur_msg->status =3D -EIO;
-                                      <-- data race
-  ctlr->handle_err(ctlr, msg)
-
-Reporting errors via xfer->error |=3D SPI_TRANS_FAIL_IO (which
-spi_transfer_wait() checks only after completion) avoids concurrent writes
-to cur_msg->status from hardirq.
+> +	len =3D min_t(u64, len, min_t(u64, DW_G2_MAX_CHUNK, dws->xip_len - star=
+t));
 
 [ ... ]
 
-> +static int dw_spi_g2_prepare_message(struct spi_controller *ctlr,
-> +				     struct spi_message *msg)
+> +	memcpy_fromio(buf, src, len);
+
+[Severity: Medium]
+Can enabling XIP by default with continuous and prefetch modes off regress
+flash read throughput and stall the CPU?
+
+dw_spi_g2_mmio_probe() defaults use_xip to true while leaving continuous
+and prefetch modes off, and maps xip_mem as uncached non-gathering MMIO.
+Each 4-byte or 8-byte load in memcpy_fromio() then issues a full SPI
+transaction instead of a 256-byte FIFO burst, roughly 2x to 6x slower.
+
+In addition, memcpy_fromio() copies up to DW_G2_MAX_CHUNK (64 KiB) with no
+cond_resched() while holding ctlr->bus_lock_mutex, ctlr->io_mutex, and
+dws->xip_lock, which can stall the CPU for tens to hundreds of
+milliseconds on non-preemptible kernels.
+
+[ ... ]
+
+> + * Performs direct memory-mapped write using XIP mode. The controller
+> + * automatically sends the configured command and address for each acces=
+s.
+> + * Supports 8/16/32-bit data frame sizes for optimal performance.
+
+[ ... ]
+
+> +static ssize_t dw_spi_g2_dirmap_write(struct spi_mem_dirmap_desc *desc,
+> +				      u64 offs, size_t len, const void *buf)
 > +{
-> +	struct dw_spi_g2 *dws =3D spi_controller_get_devdata(ctlr);
-> +	struct spi_transfer *xfer;
+
+[ ... ]
+
+> +	if (!dws->is_nand[dws->cs] ||
+> +	    !dw_spi_g2_dirmap_use_xip(dws, desc, offs) ||
+> +	    len > dws->xip_len - (desc->info.offset + offs)) {
+
+[ ... ]
+
+> +	dw_spi_g2_writel(dws->regs, DW_SPI_G2_XIP_WR_SER, BIT(dws->cs));
+> +	dw_spi_g2_enable(dws, true);
+
+[ ... ]
+
+> +	{
+> +		const u8 *src =3D buf;
+> +		size_t i;
 > +
-> +	if (spi_get_csgpiod(msg->spi, 0)) {
-> +		dws->cs =3D dw_spi_g2_hw_cs(msg->spi);
-> +		dws->curr_spi =3D msg->spi;
-> +		dw_spi_g2_enable(dws, false);
-> +		dw_spi_g2_target_disable(dws, dws->cs);
-> +		dw_spi_g2_writel(dws->regs, DW_SPI_G2_CTRLR0(dws->cs),
-> +				 dw_spi_g2_build_ctrlr0(dws, DW_SPI_G2_CTRLR0_TMOD_TR,
-> +							DW_SPI_G2_FRF_STANDARD));
-> +		dw_spi_g2_enable(dws, true);
-> +		return 0;
+> +		for (i =3D 0; i < len; i++)
+> +			writeb(src[i], dst + i);
 > +	}
 
 [Severity: High]
-Should dw_spi_g2_prepare_message() call dw_spi_g2_target_enable() before
-dw_spi_g2_enable(dws, true) here?
+Does routing SPI-NAND writes through this per-byte writeb() loop cause a
+~4x write throughput regression?
 
-Every other enable path in this driver enables BIT(dws->cs) in
-DW_SPI_G2_DEDICATED_CS_EN before enabling SSIENR.  Leaving the per-CS
-register bank disabled means the new SCPOL/SCPHA setting in CTRLR0(dws->cs)
-is not active when spi_transfer_one_message() asserts the GPIO chip select,
-so CPOL=3D1 devices see SCLK transition after CS is already active, injecti=
-ng
-a spurious leading clock edge.
+Both write paths use 1-1-1 standard SPI, but each writeb() emits a
+standalone 4-byte (cmd + addr + 1-byte data) transaction.  A 2,112-byte
+page from spinand_write_to_cache_op() therefore takes 2,112 transactions
+and 8,448 wire bytes instead of 9 FIFO bursts and 2,139 wire bytes.
 
-In addition, on multi-transfer GPIO-CS messages (including spi-mem ops on
-cs-gpios), dw_spi_g2_irq_finalize() unconditionally calls
-dw_spi_g2_transfer_end(), disabling SSIENR and DEDICATED_CS_EN between
-transfers while GPIO CS remains asserted.  Also, if a GPIO-CS message has
-only zero-length or bufferless transfers so transfer_one() is skipped,
-SSIENR is left enabled because no unprepare_message callback is registered.
+The loop also runs for the full page without chunking or cond_resched()
+while holding ctlr->bus_lock_mutex, ctlr->io_mutex, and dws->xip_lock.
+Routing SPI-NAND writes through the indirect FIFO path, as already done
+for SPI-NOR, would avoid this regression.
+
+Also, the kernel-doc above still claims support for 8/16/32-bit data frame
+sizes for optimal performance, which contradicts this writeb() workaround.
+
+> +
+> +	ret =3D dw_spi_g2_wait_idle(dws);
+> +
+> +	/* Disable the controller before deselecting XIP write */
+> +	dw_spi_g2_enable(dws, false);
+> +	dw_spi_g2_writel(dws->regs, DW_SPI_G2_XIP_WR_SER, 0);
+
+[Severity: Medium]
+Are MMIO ordering barriers missing around the xip_mem writes here?
+
+dws->regs and dws->xip_mem are separate MMIO mappings.  Unlike
+dw_spi_g2_dirmap_read_xip(), this path neither reads back DW_SPI_G2_SSIENR
+after dw_spi_g2_enable(dws, true) nor orders the final writeb() before
+dw_spi_g2_wait_idle() polls DW_SPI_G2_SR.
+
+On arm64, writeb() has no post-write barrier and readl() has no pre-read
+barrier, so posted writes across the two apertures can reorder.  The first
+writeb() can reach xip_mem before SSIENR lands, or DW_SPI_G2_SR can report
+idle before the last byte reaches the XIP engine, dropping programmed bytes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225045916.4102=
-47-1-prakriti@synopsys.com?part=3D2
+47-1-prakriti@synopsys.com?part=3D5
