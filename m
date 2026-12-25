@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798191436;
-	b=R9Gsj/6zXrm+epiwA0SzVSJsYchdh2n8t7DThS21cy38LNOH6kFYTsmtD0JGACOzS/J+
-	 hQ3GLQ3JZpUD6pi0AzNgxXIcoT3UhL6h9z9WYdQ9pUv9kaxLPgxRVNFFX5+XJZ+qVJmRG
-	 GHhbIlqbF7RqN1WdOsyYZYbZVlG+mZgvlSqAFRP9ZONSe+jZkmWWw2nKKXPD92paHP+OD
-	 jCH869m9DyBk9cgSCH8kQPs1sW0nyfgUTzPAYOgan9PJiH487OyPE66gkRMPIW0Z+8y5u
-	 6fTeS5EMTdBMWANKCYx+8twkUpOYLvu5ivQHHAUZ8hQtCyqxcbTT/jWPRADUJKPkOxg==
+	t=1798191511;
+	b=A+U5nMHlaVgU4+i4lEut6ZHuKoG6gLwvFgI8WQhiEHmO35mU8hFyUbNUPbxidQlsptJg
+	 NvWqYhepP6EFAGXgzPTFk6a2at2KZedYcgRWCZYc8XYUxCCyVMt5lZCnLH50NgTyQf36V
+	 fjzdFbKpGtezBZN9wx9/A8ywdNyArzQqGMRKvb643r//cge05zAJv8CHaH4iNRWSyrd23
+	 0zizanJFNHvQyTi6cko72nJcLsxxXtpm1HFwB+PEPPJTd1VuD1xrx9mhF49PxG4Pp2VxW
+	 MGZwfD7HR8+zc6fkOZoohrwKfc2+3Dr3en2ub9Lq05m8lEbq/osxWNB9DWYJsMXDJzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798191436;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9K18zFllv9XsSaBEGtL6DE4M3QPlzTB1Q4kKIB1FCCk=;
-	b=SDSt+pg5Swp8FeEQ8HlFFoYYmDebWAjh+she7eneoz9Lngv9JTf28zpjYWDmakoJKqnw
-	 oU4h/+7ih0aqOVsj3N5qgQIERfm8S5r+ky2nQgjlkNsu7vXEiKW6obOYpUStkDl8WspU5
-	 JnmFFwHY37rNFXLlNKHNwBXaKY9O47dbDr9YSB9EofMG/sVlmbaoV4L1E6cIwxQX7UXLE
-	 EsiHOOdKZfTaPyY4g6NERCimOquKVYH+e5/HBQQbQqI1Iv92OPq7FU3m5x6FD/aWK2nLr
-	 rtr29pyvBkBYNo4lBuWi1DKEwM0ITIQ6S5rA9EXVfy4y1rxlvZL7in0z1Ik0g1Fc87Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798191511;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=oFPRkBVBkN+x85jVqk78usogb2JuIirs6LnQMVcTPBg=;
+	b=Fv2QZKsDWv83maiQRCU7kdwUfEeb/2oIuV68+P0h7wq3HgS86PeVP0xElToFn/vX7Q1c
+	 kmOJcEFB0qghnaDgXuXKB3sB9M61DH4hm1ybiw7H9Tg7YuZw/6ONJbm5iGjlngq/dQCoc
+	 tHc2QEL4uDzHVDoPmO62Or/8yO5393dX5lNMDwdV8JW17UlkgffTDpiWfDsTskmTIJyY/
+	 EZWs6l+ZuAllIEC8SUUaooSqOjz4Df5I6FQJuGRGCzbgU823KK9+I39t0R9R3kplyL2q5
+	 X+15SjltDpH6xXSblLT51ONxycURNf4QsDn4lkNJtOr3SEoGwhbF4NSnIAoUYpuEEOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eSEB/ztR";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB21606A31A;
-	Fri, 25 Dec 2026 09:37:16 +0000 (UTC)
+	dmarc=pass header.from=eswincomputing.com;
+	spf=pass smtp.mailfrom=eswincomputing.com;
+	dkim=pass header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b="i8kb4Xm/";
+	arc=none smtp.remote-ip=132.226.202.154
+Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1DD63606A31A;
+	Fri, 25 Dec 2026 09:38:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DD63606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eswincomputing.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eswincomputing.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSEB/ztR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1C671F000D9;
-	Fri, 25 Dec 2026 09:37:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798191435;
-	bh=9K18zFllv9XsSaBEGtL6DE4M3QPlzTB1Q4kKIB1FCCk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eSEB/ztROW8QHaFGNV6EobV2E1k0JJBkQZcZaNTb7KmE2R1beAzyT7GUzwcwuDuVq
-	 8/gZ2L7va3zLSJldUqIzwq8hWEvqPcC+/MMaHW3rzPpv1EOHt5tSblgrY1Xn2tmi8t
-	 y9dsDJjL08wBHz/dvy54TcDolK+qhe6sPbewKbPT0iIf9sH2XiRe39mFB0XImGkW+R
-	 FoU2jNRolVE3fFa2e912IkEQvInSosRcskKOTcP7ZlssmRSO0C+GciqvMt1Z9gyl+c
-	 r+w8Xhe2OVn9HXiljJXAvL0kfjnp60u+TsN+swAEtMxP18/IPucEbqxQKK+ZTXmcU1
-	 38IqaKJoxyBTw==
-Message-ID: <sashiko-outbox-288113@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] i2c: add NXP SC18IM704 UART to I2C bus bridge
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Johannes Schneider" <johannes.schneider@leica-geosystems.com>
-Cc: devicetree@vger.kernel.org, linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225092235.1647033-3-johannes.schneider@leica-geosystems.com>
-References: <20261225092235.1647033-1-johannes.schneider@leica-geosystems.com>
- <20261225092235.1647033-3-johannes.schneider@leica-geosystems.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b=i8kb4Xm/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=eswincomputing.com; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=oFPRkBVBkN
+	+x85jVqk78usogb2JuIirs6LnQMVcTPBg=; b=i8kb4Xm/7iNA7uRDm2Ji4DJq4n
+	H8LRxEwonIOc9SxeOasxXoLGQL309AJHWnxceYASvQJV658Ii/B+9bpte+cZvjSo
+	6B5Flq9Wk+3o4YkyRF8kQlSUwfX3vKDQ+W19P4xVXkljAaFDlNXzoyjd8Umqu+j1
+	Oap8VB+Wpt++waE3o=
+Received: from E0005152LT.eswin.cn (unknown [10.12.112.113])
+	by app2 (Coremail) with SMTP id TQJkCgA38RqEOS5rRCMGAA--.21075S2;
+	Fri, 25 Dec 2026 17:38:14 +0800 (CST)
+From: dongxuyang@eswincomputing.com
+To: "Daniel Lezcano" <daniel.lezcano@kernel.org>,
+	"Thomas Gleixner" <tglx@kernel.org>,
+	"Rob Herring" <robh@kernel.org>,
+	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+	"Conor Dooley" <conor+dt@kernel.org>,
+	"Philipp Zabel" <p.zabel@pengutronix.de>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Cc: ningyu@eswincomputing.com,
+	linmin@eswincomputing.com,
+	pinkesh.vaghela@einfochips.com,
+	dongxuyang@eswincomputing.com
+Subject: [PATCH v1 0/2] Handle all resets of the DesignWare APB timer
+Date: Fri, 25 Dec 2026 17:38:08 +0800
+Message-ID: <20261225093808.192-1-dongxuyang@eswincomputing.com>
+X-Mailer: git-send-email 2.55.0.windows.4
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,85 +66,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 09:37:15 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:TQJkCgA38RqEOS5rRCMGAA--.21075S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Ww4DZry7JF48tFyxZr4fKrg_yoW8Ww1Dpa
+	13WF4jyrn7WF4UArsY9F4Uury5Za1rtFW5CF97KwsxAFy3Jry7Xr109ryYqFW7CrZ3urya
+	ya1Sgw4rAFyUArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBv14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4U
+	JVWxJr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
+	CE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E
+	2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJV
+	W8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2
+	Y2ka0xkIwI1lw4CEc2x0rVAKj4xxMxkF7I0En4kS14v26r1q6r43MxkIecxEwVCm-wCF04
+	k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18
+	MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr4
+	1lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l
+	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUmjgxUUUUU=
+X-CM-SenderInfo: pgrqw5xx1d0w46hv4xpqfrz1xxwl0woofrz/
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] i2c: sc18im704_xfer() skips resync on 1-byte timed-out read
-- [Medium] i2c: sc18im704_resync() omits TX flush before timeout sleep
---
+From: Xuyang Dong <dongxuyang@eswincomputing.com>
 
-commit cad1cf6302f2655f661fee6dac8791e072f7a0bf
-Author: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+This is the second of two series for the DesignWare APB
+timer. The first one updates the PWM driver for this IP,
+including OF/platform support, and is sent separately.
+The two series don't depend on each other and can be merged
+independently.
 
-i2c: add NXP SC18IM704 UART to I2C bus bridge driver
+The IP has two active-low reset inputs: timer_N_resetn resets
+the counter/timer logic in the timer_N_clk domain and presetn
+resets the register interface logic in the pclk (bus) domain.
+The snps,dw-apb-timer binding only described a single reset
+line and dw_apb_timer_of only fetched the first reset entry.
+Extend the binding to up to two reset lines and make the
+driver fetch, assert and deassert all reset lines. The timer
+reset is kept as the first (index 0) entry, so a resets
+property with a single entry keeps its old meaning, and
+minItems remains 1 so existing device trees stay valid.
 
-This commit adds a serdev I2C adapter driver for the NXP SC18IM704 UART
-to I2C bus bridge, along with its Kconfig, Makefile, and MAINTAINERS
-entries.
+Updates:
+  Changes in v1:
+  - The two patches were previously sent as 4/5 and 5/5 of the v14 PWM
+    series [1]. They are sent as a separate series now, as there is no
+    dependency on the PWM series. The patch contents are unchanged,
+    only the subject of the second patch was adapted to the
+    "clocksource/drivers/<file>:" convention of the directory.
 
-> diff --git a/drivers/i2c/busses/i2c-sc18im704.c b/drivers/i2c/busses/i2c-=
-sc18im704.c
-> new file mode 100644
-> index 0000000000000..60839d95d2a0f
-> --- /dev/null
-> +++ b/drivers/i2c/busses/i2c-sc18im704.c
-> @@ -0,0 +1,505 @@
+[1] https://lore.kernel.org/all/20260730111425.1680-1-dongxuyang@eswincomputing.com/
 
-[ ... ]
+Xuyang Dong (2):
+  dt-bindings: timer: dwc: Update resets property items
+  clocksource/drivers/dw_apb_timer_of: Use reset array API for all
+    resets
 
-> +/*
-> + * Wait out the bridge's command timeout, so that the remains of a comma=
-nd or
-> + * its reply cannot mix with the next one, and return @err.
-> + */
-> +static int sc18im704_resync(struct sc18im704 *priv, int err)
-> +{
-> +	sc18im704_arm(priv, 0);
-> +	msleep(SC18IM704_CMD_TIMEOUT_MS);
-> +
-> +	return err;
-> +}
+ .../devicetree/bindings/timer/snps,dw-apb-timer.yaml     | 5 ++++-
+ drivers/clocksource/dw_apb_timer_of.c                    | 9 +++++++--
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
-[Severity: Medium]
-Should sc18im704_resync() call serdev_device_write_flush() before
-sleeping?
+-- 
+2.34.1
 
-When sc18im704_xchg() hits a short write because the UART TX buffer is
-full, queued bytes from the aborted command keep draining during the
-700 ms sleep.  At 9600 baud they can delay or outlast the bridge's
-command timeout, leaving it mid-command when the next transfer starts.
-
-[ ... ]
-
-> +	ret =3D sc18im704_xchg(priv, tx, tx_len, rx_len + 1,
-> +			     sc18im704_timeout(priv, tx_len + rx_len + 1,
-> +					       i2c_bytes, wr_bytes));
-> +	if (ret < 0)
-> +		return ret;
-> +	if (ret =3D=3D rx_len + 1)
-> +		ret =3D sc18im704_check_stat(priv, priv->rx_buf[rx_len]);
-> +	else if (ret =3D=3D 1 && priv->rx_buf[0] !=3D SC18IM704_STAT_OK)
-> +		/* a failed transfer returns no data, only the status byte */
-> +		ret =3D sc18im704_check_stat(priv, priv->rx_buf[0]);
-> +	else
-> +		ret =3D sc18im704_resync(priv, -ETIMEDOUT);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Can a timed-out read skip sc18im704_resync() and desynchronize the UART
-framing?
-
-If a valid read (rx_len >=3D 1) is delayed past the receive timeout so
-only the first payload byte arrives, and that byte happens to equal
-0xf1, 0xf2, or 0xf8, sc18im704_check_stat() maps it to an I2C error
-and returns without resyncing.
-
-The remaining payload bytes and trailing 0xf0 status byte stay in flight
-and get consumed by the next transfer, shifting framing for subsequent
-commands.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225092235.1647=
-033-1-johannes.schneider@leica-geosystems.com?part=3D2
