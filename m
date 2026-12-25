@@ -1,106 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798182561;
-	b=q88PjmpAWbL+LGpVy9VmqMfP4PCRqtY5m8ggtPkLpJpTgCHqAVPd1fUYdB7OIz/lbukf
-	 kBCQaaZfvq/3RuZsRJ9sECtG0eITOBg0SyKxqjy7QrCHDn18ndPaer7s2KVMGrhCwewCB
-	 JYKMqCRtXePw+Rdv3ftBiDBfEPgIBaL7DmfusLEaweIF2MZvoXZkAjjV5A68y1Cg3GKu5
-	 wF6doi1JrlAahzOnKMHAyTlPDbZvD5w/zJNIFzr9Lh0w46gxEdipcni6lNe3/1FG2w5NK
-	 eGcglCsICJ9gXgZ18nsJh6/hi6kiIny/jd3ELjNdngh4pZAm8eFgyWr5UMgKUJktkKA==
+	t=1798182564;
+	b=D8O4n4Lm5PAOGzNVmN8OPdVjMqPB9ib80pS0D1yNpA+AudhhznizQkJISE+WlA+UuZCJ
+	 v+TP+mZSDQiU34SAngZq3yteXUea64SPzUyNGELuKpYccMt2/L81LD/ZK7XHY6BAOVrMZ
+	 zNxJC7j+gSZsE54ESjz15HBHQWJlDzga+Oqs1IxMs59cCWe8vt9/4Nj8uQUujIX+m6YKV
+	 X+sy4KnSNuITNtS/+2XDTlRZsMXn6vAHcOH2j4gvPuxFtnngEnyFo8i0TuMyxu0+d+Avx
+	 tBB4zZ5qyWkV4XtpEe2Ti4ggvYJfKzVdQnc68eCHHrGX4wpnKtD7DtS06rTcNnhVQSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798182561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798182564;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=jy5hGOn38z23m4YD4GQPcEQXShpMUyOC1GawIhtwGao=;
-	b=rT2uhPutfo80isSadoE4w/2RFTWsgu81MC0Oe3iH3DHjrpbcxtU4v62mwAAIH/MN4o72
-	 IqHhgpTxrwhxR9wjNG89Cw8MS1QR5VPS9+wUp4VMv+YS8ka9EmKOlTap11TkJZYKHlWHb
-	 FgzMFZ6mHsYH5Y1ugPBHvkc2z7gl4XT5rw0hzlT/O4OyncS55ZQ1h34qjkcjbVyr1LkZu
-	 Yzfhao/l8A3gYLnkHh2i1FlH84e+9l6b+3HPdLoa+cmItYCy5sebmWwhAR0lthq+Vsnu3
-	 95J64/nK5+K+sBd4nrB8MQgAuRVlmLS92nGWUpLecde+/RNaoTCT9UKQKd00PDDxnVg==
+	bh=B16Ia2kBlcClxF2PsA1YIK5ruRBnFXmzzXydgwq/lFE=;
+	b=g1wA32FGkYTGjboWCxYVGU7e8LIA6UvML+uzrd7taL/rJR+Q/gtXKtrDIwFyrw5p69cu
+	 FVNLIOfbfG+xBnRCRERbHGM7srfLSduKuJjxp8bvS/OXdP+W9k+pzJzp8AANj6l0Rpcqq
+	 dBxsTzmrj5xVxBgoWsjaCSoFEmey19aZsJnUo8zheG7lZbOWAyJEm/BjOwFbbNTSzJybf
+	 ViCjQKhWjzuZwUL9JbZtaLAVSlz524WT4TbdB5CgMc7XAa9g+DG3zrWvzIHntYRbAPTFY
+	 EjJGFpsmlBIVm0X4sk2WgduAenbTZON1c00NsD1+O3Rgz3riyDCmntjudsZutGzqVlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=A4LDq53d;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HhjtBDZS;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=etWVh8x4;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="d/cdfCFC";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FA6606A320
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 07:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27FA6606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6BE7606A31A
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 07:09:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6BE7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=A4LDq53d;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HhjtBDZS
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP41JWv2589051
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 07:09:19 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=etWVh8x4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d/cdfCFC
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP6IeOZ501026
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 07:09:23 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=jy5hGOn38z2
-	3m4YD4GQPcEQXShpMUyOC1GawIhtwGao=; b=A4LDq53dRhFpiCp54DCHL2uGiAK
-	5zLsezhjF/CQDjYnqTxvgQK6oqezlLC9/cH8zVd+zE/aFBY2h6zhgJn6d/0d7+vG
-	SKbIDQziOtaQzXu091dgnqY/fA3M9bJLcGULjMJ0YE5t5dXmtXCrLtT8+7bDbUwh
-	Mb8H+FghpEkpgvrJNnyFlPljzUiPE9VRbqkjnGg60Ua1QGEjC3DffmX2ohL1xYo+
-	jjl98fhaWM55n5ZvzMu6loIzXx9zXxKrectXmidS3hZt+qO+QcLt7hWLhJSeDAd0
-	prN7glQbUTZN4DUHrAu/ot9H17FTTC6wKSAa8Py4eaGDo3wJqCR+zlG+Xeg==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jsbug8wgn-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=B16Ia2kBlcC
+	lxF2PsA1YIK5ruRBnFXmzzXydgwq/lFE=; b=etWVh8x4K1Esgy4QP4moeyDyLgW
+	7Ro3DHJYtO+bmgJ64QmXWL43rDuUxWy9u6M1gaHLsc77wReFex6eCD/ENGiG5i5r
+	LuDBg6HYtueUvwSVLszOmmCIu0tqZFJxbKKXou+IbKioT/zXTASO2+KkmI+aTPyK
+	/Ole05scCLSAPMdoMN7pt/ONTw5IGOthyeULX+DDg8SFU3MY4dmVBC8WPIswGrd5
+	M4d6nx5ZdxnvU3fWvIo3hOTFKvlYTs+38nT6S8CxBFHZaDBeKgvqgsJsg6qslBrq
+	mB/xGG6Ur8w0Hn9dmyhh/4Uv1EJRFAQMwSVW06IS2kqFFT5PWCg9A1KSivg==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jsk3wg3fe-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 07:09:18 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38aae88a7b5so10885596eec.1
-        for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 23:09:18 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 07:09:22 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38aae88a7b5so10885711eec.1
+        for <devicetree@vger.kernel.org>; Thu, 24 Dec 2026 23:09:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798182558; x=1798787358; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798182562; x=1798787362; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jy5hGOn38z23m4YD4GQPcEQXShpMUyOC1GawIhtwGao=;
-        b=HhjtBDZSVMCUuuYE2ngTDKJJUJpmfdicBxJn+jisjd7imeDtV1o+6yiVQUWkzSdTJU
-         qAykF1xf3ysfoqzL3ZappR31nJZEgD45YiHzRox8fpkXb1UdPESzK2d8tP6gm35LB9gG
-         LjqjgqiW75EQsj2YmkOgMCPNYEHE+a/MZWL2KkX211aj4Fsl2+Q5jeSYmYZe3cnCpRyJ
-         ccAAco6bc3uVx0EX62KAaGVb7vlbk0vgsLdBDBFfXay0Yd+LyKTMUj6OQG7Ul9uHI7dE
-         FuPqCwUtPxIF6FEP5ges7yP2pDDmOpL6UX9HSQ8DnO6HTjd5GLe3CdbpyizV5n0wmNg9
-         BxQg==
+        bh=B16Ia2kBlcClxF2PsA1YIK5ruRBnFXmzzXydgwq/lFE=;
+        b=d/cdfCFCILMK/EcNLiewzwy1Lj+YombxI0NuKfJWKT9uloQXA20edwT7VwNM57g95p
+         oy+bX7KEKt+MGHUXV2EvmxRjdI4YFfGHfCjADq9Z7DLjT8OsxqCnLAP9apWKstn+HjV5
+         at/2cv3LA6GaLi/pFfoSEjGNVn1mIhDkKKNacOHDqnx1i692MU9Q2eDS990WoIUGbANf
+         4tQQMhyhRJqV72nruGvwF9iqjUEMF92Fc1S1Jx1zv0q12hFSnI3gBIJ96NKkStI0/z5h
+         WNaa0W5G3OZAdprRZVXPTijLkzWojQCtfndlCUFkE6pu/Z8AwiyvykAAgxSu86AIghnN
+         kICA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798182558; x=1798787358;
+        d=1e100.net; s=20260707; t=1798182562; x=1798787362;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jy5hGOn38z23m4YD4GQPcEQXShpMUyOC1GawIhtwGao=;
-        b=DQBbQRJFVcpciSoJAOBtIUrardKTUjeidfLeQ/X+F7GtXkOiA1zFs2EmJOrlRhKg98
-         biEqapHctR0SvTvIJh6MyOrSuE2wVfh8BeCj1JsUpTZJjsRSLFyn3UV8vTxSeCQaMEiH
-         I+bwjyIRCRu66pwGE6m/4xd8lBQkevw6TCtbRlkr5Dcrc73cdR8UG7P1NNdsXW60QzYk
-         Bu1L265dPJrY3sV0SwUr3+NrAHheQtAGUQF7DVdgEnDVjwy2LZjO5rBifVv9w+9wsf+w
-         lcQ3Ij0ZCyrrSyAUiudDoxMOUwD+5etYBslf03+i04pRaglhtTdZ4DA/SdxQAL6vkXOL
-         Oz6g==
-X-Forwarded-Encrypted: i=1; AL+hErEUZVq6fGL+QjtgGv0Xvp17aKzZx57iRhwxs++4bvExlQDUfz/lfMFzRJGBuQCmjc1qlV5wT3sfzB3G@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcZ4DehMvnkgKgVSEIFk8aamIv+XpGC4F4OkTwldnex2U4p4iw
-	w7lwOR6al/gPHNcF5VpWzaU8Rs6PNQjo7+zuV2LFMeIQTHL6+6bpmluNk9ll7r4UIHcQKP7uzqz
-	AMopVGK6DriK2XNZxGVI8Oyk+wmyUqfazN9IcPjfPOyBPAB6dWjdN2vLinAECAKqD
-X-Gm-Gg: AZFdTZf7L56JltiXywIUTDfVEkhP7mbkRH5w09UVNyrCCvxAjWuDoX7a1+TTVHPi+4D
-	ZbBIjFkVzqOfJIbjNHFetBrNmuWX2d8lK0qKV4K+IoK7dLynKB07BDUnPnl0+17dzh3fWpOX2dD
-	6ZG232zmmY/TNhvRJinKttGJVmbDwpNF9vee1gAGyZygKgqfGGZCDhy+ZHTB7t+tmctzEkc1CCH
-	tlAN2uCRxNGXldGnUckxprk5pfmfpm274Ljaeidk20EnL7O6pq2/35CyD/wP/JblLnmtu+XxM6O
-	7se4nKmj2NMNnrncBCpoql0kJhUgop99ig8bYESf4yj97b0YaKRPL8SVTmaPppBx7EzJKmAIDU4
-	ptjqMWYDmB96LsQkhgku+Fj7IYYUZD6GTen3kUDopd1Gs5RM8HN3hfOXLu0jZaYhPOksCUqEoEv
-	PWlrlFMBflhJv/j8miVkuLPyhKtwHjO676K/+/4DRZp5Q=
-X-Received: by 2002:a05:693c:2d8a:b0:38a:c23c:300b with SMTP id 5a478bee46e88-38b27aa673amr15942663eec.24.1798182557761;
-        Thu, 24 Dec 2026 23:09:17 -0800 (PST)
-X-Received: by 2002:a05:693c:2d8a:b0:38a:c23c:300b with SMTP id 5a478bee46e88-38b27aa673amr15942618eec.24.1798182557156;
-        Thu, 24 Dec 2026 23:09:17 -0800 (PST)
+        bh=B16Ia2kBlcClxF2PsA1YIK5ruRBnFXmzzXydgwq/lFE=;
+        b=S50Qts76hzzB9ZfbGNuUfgHPFfPS8X+ARsYo6yVHP2e+cUxwgPJRDDlBvT6W7M0LbS
+         UGsBF37OMSF4/iSS1IUEl6VVocrkKomq7hoRdmqOZZRnc0h9P7lxhxa97K1/5iw7KXyo
+         SXMNHeMPizaqQHZPyZB2+Pxzu7DGL8U5CDwhScbjLRHfgXgE5VfhBE27vod7disjwq3N
+         AgQh+uIUFHFU6DOQTx9XXH6HKjA/sIG1dNe1SFdEqrwniO7X2AFb+KLQvo9/rxqIhnwp
+         XmZXp/JizlvNBI9VjseYkogDCTntmc9+lsf45wNsZzxX1U60w2SGJTgSI8IkKpOzzRIi
+         jmaQ==
+X-Forwarded-Encrypted: i=1; AL+hErFloDCJgxIo82ts1FklJateHTWoReQZciqcaDSnj0FBv0RfvafoXBvZB+zT4h/tJOVaaUoChddGDyng@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9fCHBP00LURTAz0H6xTHynOrxp1wVyGhlzwn50iIesTAZiC/A
+	JE23WEAriDlDrqcuRrWRiygA6UvToPi9fzDZR9UIYekdzU8OGbFl8I/tlb6M5pz6wuF0TmjXpj3
+	gd6JXE8lOsF6a76xGBtRxb6PjUSX0B1JwL5g5mGuwY6IlOpTUkT8Pjfq4LpOmSu0M
+X-Gm-Gg: AZFdTZfffpM9M6c4/af5McOh/WPEP/z0ZRyZhsS1oy9eUfzV9HJ/keo2EyPxiZq2qBu
+	+xArLBqvsDn5Q9gLG0EpqzYW6YXLOB50cT7XAjJXD8viegvZXE/vgVEjT862p+0KT7mHB03Ys8i
+	b9eXq55NtMUR+fjnWPa0luGKawKGNJkHixdkrEoSnlThEWX2mH3xj5C7N+FMfatAYid3TqZGaVK
+	HiUQZ94D4qvstNvltGD1nBB7eqwyQCFIWj4AcaT0NiKS+TBFVLuOh3u+A1v4dRQ+F8vylKZe3Bh
+	J3595SaAPUOamir2SPWz2d18PUtW69i8JCJB/ctqOzbK1FltIk1jrOp/jk7csD8POBxXiM/N3/w
+	Z3zOXOc39PqJvP5PJ4zqhsSSa2wYCZKx2KiLqJYOA/F+XVIP7pfKJJO7cFb/P1KkIRQR7XTfCB6
+	7weTEjFiN/SvSUzt+3Wb1jcjFzLRMvI4Em6OHYO56fzSU=
+X-Received: by 2002:a05:7300:214b:b0:38a:4c47:feca with SMTP id 5a478bee46e88-38b2790fdcemr16331528eec.16.1798182562284;
+        Thu, 24 Dec 2026 23:09:22 -0800 (PST)
+X-Received: by 2002:a05:7300:214b:b0:38a:4c47:feca with SMTP id 5a478bee46e88-38b2790fdcemr16331503eec.16.1798182561821;
+        Thu, 24 Dec 2026 23:09:21 -0800 (PST)
 Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm6031971eec.13.2026.12.24.23.09.12
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm6031971eec.13.2026.12.24.23.09.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 23:09:16 -0800 (PST)
+        Thu, 24 Dec 2026 23:09:21 -0800 (PST)
 From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>
 Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
@@ -112,13 +112,13 @@ Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
         Mahadevan P <mahadevan.p@oss.qualcomm.com>,
         Nabige Aala <nabige.aala@oss.qualcomm.com>, devicetree@vger.kernel.org,
         linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
         Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
         Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
         Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH RFC v4 1/3] arm64: dts: qcom: nord: Add display subsystem nodes
-Date: Fri, 25 Dec 2026 15:08:59 +0800
-Message-ID: <20261225070901.1302584-2-shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH RFC v4 2/3] arm64: dts: qcom: nord-ride-embedded: Enable eDP0-3 display output
+Date: Fri, 25 Dec 2026 15:09:00 +0800
+Message-ID: <20261225070901.1302584-3-shengchao.guo@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261225070901.1302584-1-shengchao.guo@oss.qualcomm.com>
 References: <20261225070901.1302584-1-shengchao.guo@oss.qualcomm.com>
@@ -132,770 +132,191 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: VWFNUyZHdYg_xjWxYjXSYtsDhr0jqTQ5
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAyOCBTYWx0ZWRfX9dXhy96K018o
- QU7gvSDrRHjiXbOMWIBzsgCXmEaY/Ny4obJftKhXHhuj35jLHAZhzS3CFJyHOvQEHuU7SVlLRZr
- 6fNP9jnYyj0eM7ak0nYzOeY0OqInowvUM+90UUnWQjT7Cc8UeIbxMM6Vvx7e7p5mqGZjq4kHrgY
- aABTbJRjhfV3ueowzH89mUeZReau22j5fBf3OuseE1hQtXPQHBaBxwBPOmHQjA4JnEGnonCfrsA
- rzOOKRuCdnxLgACejwvg1yGdHaknigE8GVPbAjdeAYoP7miosANJd9fjs34Xn3XFtTXFJBiYaZY
- +WuXydTCQSExHKQh2kSPY5TPaquDI0j15obQtbgmVUXsSR/GnhFB/5314Fdim1+XzuYjzZ4Jinn
- e3vD/q9bJajy5KHpTtulzOdioyP2/3JmYvusz3Ao9wmHo0t5FOZftsnYYojM3g6hZyucqoV4FvZ
- 8UGfIuJQ/WvWlk6LueQ==
-X-Authority-Analysis: v=2.4 cv=Yq+a1IYX c=1 sm=1 tr=0 ts=6b2e169e cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+X-Proofpoint-GUID: 2GsbIyy4TaX9JgPrKHdpFusJZlurUPPD
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAyOCBTYWx0ZWRfX0otnxUyTNSKq
+ AB096bNaaQkz1KbSm/76bXkggGL/u+tsFRmaDDMw15e6utY6zLxyPmO8PlTtpb8gz6JFOyzmO82
+ 5hy3Ll6QVgVvBft7XWZAKtREAB8mLurp5Jw716OcHnpUe46oVEbFGpvmXsdouwB/DoGp/B/2L+f
+ I3zB726hGCy8ISBnSgfWGBATKvCqSQqXk8qzedhqCMemxWTzBXEl1IdMbVJ8EfRu8xBQaogcdRf
+ diU6eMRif+v9+yS8mRpK6oGstozi6p74H0c908Npd8LcFJv1kw/MD34zYazf7LISgfpVytEJ8cG
+ RUrBth82qaVoxnH2cBM3wG70YILkSbc0st1n2ItRMuA+g4i2IXXd26M7jngyVj7WqnH7Vco9kHY
+ HqSBanVVx37anxOa5Q6jiujgWcEzrmBKOpYcfqzU1E26wY/9iE6tEzz7m8kHcbXGJ9vN0jRAJWh
+ Gp1Gl0elLB068KX9xgg==
+X-Authority-Analysis: v=2.4 cv=R5OWitRX c=1 sm=1 tr=0 ts=6b2e16a2 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
- a=gC6DbA464-M8M4PdBjYA:9 a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAyOCBTYWx0ZWRfX3IcvYFkj4fvb
- 8JCyAuWKZcLAjUDESQLlx4PU9oFOyPDiTKUSAcDPrfYPJG96/fys2s8ODhdX4Xce0HiWViiy6qc
- +YrFIJhgG0jFM/LHzsXs4xnPhojB8tQ=
-X-Proofpoint-ORIG-GUID: VWFNUyZHdYg_xjWxYjXSYtsDhr0jqTQ5
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
+ a=9Fb0hRtMdPRZFodd3uAA:9 a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-ORIG-GUID: 2GsbIyy4TaX9JgPrKHdpFusJZlurUPPD
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAyOCBTYWx0ZWRfX28/IAWMjJ76A
+ HS99MdEmtr8hGFaXucAZ3CvhfAHeNu+6SR3vAKdSet6QLJ1+UFK01gTQAwCHY/ZcjM41jnKRtUe
+ JVmQa9KvfGeqIcx6qBm6SwIq3QDupyY=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-25_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 suspectscore=0 clxscore=1015 priorityscore=1501 impostorscore=0
- malwarescore=0 lowpriorityscore=0 bulkscore=0 spamscore=0 adultscore=0
+ priorityscore=1501 spamscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
+ clxscore=1015 malwarescore=0 impostorscore=0 adultscore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250028
 
 From: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
 
-Add the MDSS, DPU, DP controller and eDP PHY nodes for the Qualcomm Nord
-SoC. Nord has two independent display subsystems, MDSS0 at 0xae00000 and
-MDSS1 at 0x8c00000, each with two DP controllers and two eDP PHYs. Nord
-is DP-only, so no DSI nodes are added. Wire the DP PHY outputs into the
-dispcc0 and dispcc1 clock inputs, which were previously stubbed with
-zeroes, and add the eDP0-3 hot-plug-detect pinctrl states.
+Enable both MDSS instances, the four DP controllers and the eDP0-3 PHYs
+on the Nord Ride Embedded board and describe the eDP0-3 connectors,
+their 4 data lanes and supported link frequencies.
 
 Signed-off-by: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
 Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/nord-embedded.dtsi | 407 +++++++++++++++++++-
- arch/arm64/boot/dts/qcom/nord.dtsi          | 260 +++++++++++++
- 2 files changed, 659 insertions(+), 8 deletions(-)
+ .../boot/dts/qcom/nord-ride-embedded.dts      | 124 ++++++++++++++++++
+ 1 file changed, 124 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/nord-embedded.dtsi b/arch/arm64/boot/dts/qcom/nord-embedded.dtsi
-index bedbdac1dbde..4e96c9a8a061 100644
---- a/arch/arm64/boot/dts/qcom/nord-embedded.dtsi
-+++ b/arch/arm64/boot/dts/qcom/nord-embedded.dtsi
-@@ -380,6 +380,373 @@ &config_noc SLAVE_QUP_2 QCOM_ICC_TAG_ALWAYS>,
- 	pinctrl-names = "default";
+diff --git a/arch/arm64/boot/dts/qcom/nord-ride-embedded.dts b/arch/arm64/boot/dts/qcom/nord-ride-embedded.dts
+index cc1c39a1680a..623db1dde2ae 100644
+--- a/arch/arm64/boot/dts/qcom/nord-ride-embedded.dts
++++ b/arch/arm64/boot/dts/qcom/nord-ride-embedded.dts
+@@ -56,6 +56,54 @@ bi_tcxo_ao_div2: bi-tcxo-ao-div2-clk {
+ 		};
+ 	};
+ 
++	dp0_connector: connector-dp0 {
++		compatible = "dp-connector";
++		label = "eDP0";
++		type = "full-size";
++
++		port {
++			dp0_connector_in: endpoint {
++				remote-endpoint = <&mdss0_dp0_out>;
++			};
++		};
++	};
++
++	dp1_connector: connector-dp1 {
++		compatible = "dp-connector";
++		label = "eDP1";
++		type = "full-size";
++
++		port {
++			dp1_connector_in: endpoint {
++				remote-endpoint = <&mdss0_dp1_out>;
++			};
++		};
++	};
++
++	dp2_connector: connector-dp2 {
++		compatible = "dp-connector";
++		label = "eDP2";
++		type = "full-size";
++
++		port {
++			dp2_connector_in: endpoint {
++				remote-endpoint = <&mdss1_dp0_out>;
++			};
++		};
++	};
++
++	dp3_connector: connector-dp3 {
++		compatible = "dp-connector";
++		label = "eDP3";
++		type = "full-size";
++
++		port {
++			dp3_connector_in: endpoint {
++				remote-endpoint = <&mdss1_dp1_out>;
++			};
++		};
++	};
++
+ 	vreg_wcn_3p3: regulator-wcn-3p3 {
+ 		compatible = "regulator-fixed";
+ 		regulator-name = "vreg_wcn_3p3";
+@@ -622,6 +670,82 @@ vreg_l3l_1p8: ldo3 {
+ 	};
  };
  
 +&mdss0 {
-+	power-domains = <&dispcc0 MDSS_DISP_CC_MDSS_CORE_GDSC>;
-+
-+	clocks = <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
-+		 <&nwgcc NW_GCC_DISP_0_HF_AXI_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_MDP_CLK>;
-+
-+	resets = <&dispcc0 MDSS_DISP_CC_MDSS_CORE_BCR>;
-+
-+	interconnects = <&mmss_noc MASTER_MDP0 QCOM_ICC_TAG_ALWAYS
-+			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
-+			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+			 &config_noc SLAVE_DISPLAY_CFG QCOM_ICC_TAG_ACTIVE_ONLY>;
-+	interconnect-names = "mdp0-mem",
-+			     "cpu-cfg";
-+
-+	mdss0_dp0_phy: phy@fc3a00 {
-+		compatible = "qcom,nord-dp-phy";
-+		reg = <0x0 0x0fc3a00 0x0 0x1d0>,
-+		      <0x0 0x0fc3200 0x0 0x128>,
-+		      <0x0 0x0fc3600 0x0 0x128>,
-+		      <0x0 0x0fc3000 0x0 0x200>;
-+
-+		clocks = <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_AUX_CLK>,
-+			 <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
-+			 <&tcsrcc TCSR_DP_TX_0_CLKREF_EN>;
-+		clock-names = "aux",
-+			      "cfg_ahb",
-+			      "ref";
-+
-+		#clock-cells = <1>;
-+		#phy-cells = <0>;
-+
-+		power-domains = <&rpmhpd RPMHPD_MX>;
-+
-+		status = "disabled";
-+	};
-+
-+	mdss0_dp1_phy: phy@fc6a00 {
-+		compatible = "qcom,nord-dp-phy";
-+		reg = <0x0 0x0fc6a00 0x0 0x200>,
-+		      <0x0 0x0fc6200 0x0 0xd0>,
-+		      <0x0 0x0fc6600 0x0 0xd0>,
-+		      <0x0 0x0fc6000 0x0 0x1c8>;
-+
-+		clocks = <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_AUX_CLK>,
-+			 <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
-+			 <&tcsrcc TCSR_DP_TX_1_CLKREF_EN>;
-+		clock-names = "aux",
-+			      "cfg_ahb",
-+			      "ref";
-+
-+		#clock-cells = <1>;
-+		#phy-cells = <0>;
-+
-+		power-domains = <&rpmhpd RPMHPD_MX>;
-+
-+		status = "disabled";
-+	};
++	status = "okay";
 +};
 +
 +&mdss0_dp0 {
-+	clocks = <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_AUX_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_LINK_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_LINK_INTF_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL0_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL1_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL2_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL3_CLK>;
-+	clock-names = "core_iface",
-+		      "core_aux",
-+		      "ctrl_link",
-+		      "ctrl_link_iface",
-+		      "stream_pixel",
-+		      "stream_1_pixel",
-+		      "stream_2_pixel",
-+		      "stream_3_pixel";
++	status = "okay";
++};
 +
-+	assigned-clocks = <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_LINK_CLK_SRC>,
-+			  <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL0_CLK_SRC>,
-+			  <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL1_CLK_SRC>,
-+			  <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL2_CLK_SRC>,
-+			  <&dispcc0 MDSS_DISP_CC_MDSS_DPTX0_PIXEL3_CLK_SRC>;
-+	assigned-clock-parents = <&mdss0_dp0_phy 0>,
-+				 <&mdss0_dp0_phy 1>,
-+				 <&mdss0_dp0_phy 1>,
-+				 <&mdss0_dp0_phy 1>,
-+				 <&mdss0_dp0_phy 1>;
++&mdss0_dp0_out {
++	data-lanes = <0 1 2 3>;
++	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
++	remote-endpoint = <&dp0_connector_in>;
++};
 +
-+	phys = <&mdss0_dp0_phy>;
-+	phy-names = "dp";
++&mdss0_dp0_phy {
++	vdda-phy-supply = <&vreg_l2h_1p2>;
++	vdda-pll-supply = <&vreg_l1h_0p9>;
 +
-+	operating-points-v2 = <&dp_opp_table>;
-+
-+	power-domains = <&rpmhpd RPMHPD_MMCX>;
-+
-+	pinctrl-0 = <&dp0_hot_plug_det>;
-+	pinctrl-names = "default";
-+
-+	dp_opp_table: opp-table {
-+		compatible = "operating-points-v2";
-+
-+		opp-162000000 {
-+			opp-hz = /bits/ 64 <162000000>;
-+			required-opps = <&rpmhpd_opp_low_svs>;
-+		};
-+
-+		opp-270000000 {
-+			opp-hz = /bits/ 64 <270000000>;
-+			required-opps = <&rpmhpd_opp_low_svs>;
-+		};
-+
-+		opp-540000000 {
-+			opp-hz = /bits/ 64 <540000000>;
-+			required-opps = <&rpmhpd_opp_svs_l1>;
-+		};
-+
-+		opp-810000000 {
-+			opp-hz = /bits/ 64 <810000000>;
-+			required-opps = <&rpmhpd_opp_nom>;
-+		};
-+	};
++	status = "okay";
 +};
 +
 +&mdss0_dp1 {
-+	clocks = <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_AUX_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_LINK_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_LINK_INTF_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL0_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL1_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL2_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL3_CLK>;
-+	clock-names = "core_iface",
-+		      "core_aux",
-+		      "ctrl_link",
-+		      "ctrl_link_iface",
-+		      "stream_pixel",
-+		      "stream_1_pixel",
-+		      "stream_2_pixel",
-+		      "stream_3_pixel";
-+
-+	assigned-clocks = <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_LINK_CLK_SRC>,
-+			  <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL0_CLK_SRC>,
-+			  <&dispcc0 MDSS_DISP_CC_MDSS_DPTX1_PIXEL1_CLK_SRC>;
-+	assigned-clock-parents = <&mdss0_dp1_phy 0>,
-+				 <&mdss0_dp1_phy 1>,
-+				 <&mdss0_dp1_phy 1>;
-+
-+	phys = <&mdss0_dp1_phy>;
-+	phy-names = "dp";
-+
-+	operating-points-v2 = <&dp_opp_table>;
-+
-+	power-domains = <&rpmhpd RPMHPD_MMCX>;
-+
-+	pinctrl-0 = <&dp1_hot_plug_det>;
-+	pinctrl-names = "default";
++	status = "okay";
 +};
 +
-+&mdss0_mdp {
-+	clocks = <&nwgcc NW_GCC_DISP_0_HF_AXI_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_MDP_LUT_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_MDP_CLK>,
-+		 <&dispcc0 MDSS_DISP_CC_MDSS_VSYNC_CLK>;
-+	clock-names = "nrt_bus",
-+		      "iface",
-+		      "lut",
-+		      "core",
-+		      "vsync";
++&mdss0_dp1_out {
++	data-lanes = <0 1 2 3>;
++	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
++	remote-endpoint = <&dp1_connector_in>;
++};
 +
-+	assigned-clocks = <&dispcc0 MDSS_DISP_CC_MDSS_VSYNC_CLK>;
-+	assigned-clock-rates = <19200000>;
++&mdss0_dp1_phy {
++	vdda-phy-supply = <&vreg_l2h_1p2>;
++	vdda-pll-supply = <&vreg_l1h_0p9>;
 +
-+	operating-points-v2 = <&mdp_opp_table>;
-+
-+	power-domains = <&rpmhpd RPMHPD_MMCX>;
-+
-+	mdp_opp_table: opp-table {
-+		compatible = "operating-points-v2";
-+
-+		opp-300000000 {
-+			opp-hz = /bits/ 64 <300000000>;
-+			required-opps = <&rpmhpd_opp_svs>;
-+		};
-+
-+		opp-417000000 {
-+			opp-hz = /bits/ 64 <417000000>;
-+			required-opps = <&rpmhpd_opp_svs_l1>;
-+		};
-+
-+		opp-532000000 {
-+			opp-hz = /bits/ 64 <532000000>;
-+			required-opps = <&rpmhpd_opp_nom>;
-+		};
-+
-+		opp-650000000 {
-+			opp-hz = /bits/ 64 <650000000>;
-+			required-opps = <&rpmhpd_opp_turbo>;
-+		};
-+
-+		opp-710000000 {
-+			opp-hz = /bits/ 64 <710000000>;
-+			required-opps = <&rpmhpd_opp_turbo_l1>;
-+		};
-+	};
++	status = "okay";
 +};
 +
 +&mdss1 {
-+	power-domains = <&dispcc1 MDSS_DISP_CC_MDSS_CORE_GDSC>;
-+
-+	clocks = <&dispcc1 MDSS_DISP_CC_MDSS_AHB_CLK>,
-+		 <&nwgcc NW_GCC_DISP_1_HF_AXI_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_MDP_CLK>;
-+
-+	resets = <&dispcc1 MDSS_DISP_CC_MDSS_CORE_BCR>;
-+
-+	interconnects = <&mmss_noc MASTER_MDP1 QCOM_ICC_TAG_ALWAYS
-+			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
-+			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+			 &config_noc SLAVE_DISPLAY_1_CFG QCOM_ICC_TAG_ACTIVE_ONLY>;
-+	interconnect-names = "mdp0-mem",
-+			     "cpu-cfg";
-+
-+	mdss1_dp0_phy: phy@fc9a00 {
-+		compatible = "qcom,nord-dp-phy";
-+		reg = <0x0 0x0fc9a00 0x0 0x1d0>,
-+		      <0x0 0x0fc9200 0x0 0x128>,
-+		      <0x0 0x0fc9600 0x0 0x128>,
-+		      <0x0 0x0fc9000 0x0 0x200>;
-+
-+		clocks = <&dispcc1 MDSS_DISP_CC_MDSS_DPTX0_AUX_CLK>,
-+			 <&dispcc1 MDSS_DISP_CC_MDSS_AHB_CLK>,
-+			 <&tcsrcc TCSR_DP_TX_2_CLKREF_EN>;
-+		clock-names = "aux",
-+			      "cfg_ahb",
-+			      "ref";
-+
-+		#clock-cells = <1>;
-+		#phy-cells = <0>;
-+
-+		power-domains = <&rpmhpd RPMHPD_MX>;
-+
-+		status = "disabled";
-+	};
-+
-+	mdss1_dp1_phy: phy@fcca00 {
-+		compatible = "qcom,nord-dp-phy";
-+		reg = <0x0 0x0fcca00 0x0 0x200>,
-+		      <0x0 0x0fcc200 0x0 0xd0>,
-+		      <0x0 0x0fcc600 0x0 0xd0>,
-+		      <0x0 0x0fcc000 0x0 0x1c8>;
-+
-+		clocks = <&dispcc1 MDSS_DISP_CC_MDSS_DPTX1_AUX_CLK>,
-+			 <&dispcc1 MDSS_DISP_CC_MDSS_AHB_CLK>,
-+			 <&tcsrcc TCSR_DP_TX_3_CLKREF_EN>;
-+		clock-names = "aux",
-+			      "cfg_ahb",
-+			      "ref";
-+
-+		#clock-cells = <1>;
-+		#phy-cells = <0>;
-+
-+		power-domains = <&rpmhpd RPMHPD_MX>;
-+
-+		status = "disabled";
-+	};
++	status = "okay";
 +};
 +
 +&mdss1_dp0 {
-+	clocks = <&dispcc1 MDSS_DISP_CC_MDSS_AHB_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_DPTX0_AUX_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_DPTX0_LINK_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_DPTX0_LINK_INTF_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_DPTX0_PIXEL0_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_DPTX0_PIXEL1_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_DPTX0_PIXEL2_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_DPTX0_PIXEL3_CLK>;
-+	clock-names = "core_iface",
-+		      "core_aux",
-+		      "ctrl_link",
-+		      "ctrl_link_iface",
-+		      "stream_pixel",
-+		      "stream_1_pixel",
-+		      "stream_2_pixel",
-+		      "stream_3_pixel";
++	status = "okay";
++};
 +
-+	assigned-clocks = <&dispcc1 MDSS_DISP_CC_MDSS_DPTX0_LINK_CLK_SRC>,
-+			  <&dispcc1 MDSS_DISP_CC_MDSS_DPTX0_PIXEL0_CLK_SRC>,
-+			  <&dispcc1 MDSS_DISP_CC_MDSS_DPTX0_PIXEL1_CLK_SRC>,
-+			  <&dispcc1 MDSS_DISP_CC_MDSS_DPTX0_PIXEL2_CLK_SRC>,
-+			  <&dispcc1 MDSS_DISP_CC_MDSS_DPTX0_PIXEL3_CLK_SRC>;
-+	assigned-clock-parents = <&mdss1_dp0_phy 0>,
-+				 <&mdss1_dp0_phy 1>,
-+				 <&mdss1_dp0_phy 1>,
-+				 <&mdss1_dp0_phy 1>,
-+				 <&mdss1_dp0_phy 1>;
++&mdss1_dp0_out {
++	data-lanes = <0 1 2 3>;
++	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
++	remote-endpoint = <&dp2_connector_in>;
++};
 +
-+	phys = <&mdss1_dp0_phy>;
-+	phy-names = "dp";
++&mdss1_dp0_phy {
++	vdda-phy-supply = <&vreg_l2h_1p2>;
++	vdda-pll-supply = <&vreg_l1h_0p9>;
 +
-+	operating-points-v2 = <&dp_opp_table>;
-+
-+	power-domains = <&rpmhpd RPMHPD_MMCX>;
-+
-+	pinctrl-0 = <&dp2_hot_plug_det>;
-+	pinctrl-names = "default";
++	status = "okay";
 +};
 +
 +&mdss1_dp1 {
-+	clocks = <&dispcc1 MDSS_DISP_CC_MDSS_AHB_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_DPTX1_AUX_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_DPTX1_LINK_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_DPTX1_LINK_INTF_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_DPTX1_PIXEL0_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_DPTX1_PIXEL1_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_DPTX1_PIXEL2_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_DPTX1_PIXEL3_CLK>;
-+	clock-names = "core_iface",
-+		      "core_aux",
-+		      "ctrl_link",
-+		      "ctrl_link_iface",
-+		      "stream_pixel",
-+		      "stream_1_pixel",
-+		      "stream_2_pixel",
-+		      "stream_3_pixel";
-+
-+	assigned-clocks = <&dispcc1 MDSS_DISP_CC_MDSS_DPTX1_LINK_CLK_SRC>,
-+			  <&dispcc1 MDSS_DISP_CC_MDSS_DPTX1_PIXEL0_CLK_SRC>,
-+			  <&dispcc1 MDSS_DISP_CC_MDSS_DPTX1_PIXEL1_CLK_SRC>;
-+	assigned-clock-parents = <&mdss1_dp1_phy 0>,
-+				 <&mdss1_dp1_phy 1>,
-+				 <&mdss1_dp1_phy 1>;
-+
-+	phys = <&mdss1_dp1_phy>;
-+	phy-names = "dp";
-+
-+	operating-points-v2 = <&dp_opp_table>;
-+
-+	power-domains = <&rpmhpd RPMHPD_MMCX>;
-+
-+	pinctrl-0 = <&dp3_hot_plug_det>;
-+	pinctrl-names = "default";
++	status = "okay";
 +};
 +
-+&mdss1_mdp {
-+	clocks = <&nwgcc NW_GCC_DISP_1_HF_AXI_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_AHB_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_MDP_LUT_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_MDP_CLK>,
-+		 <&dispcc1 MDSS_DISP_CC_MDSS_VSYNC_CLK>;
-+	clock-names = "nrt_bus",
-+		      "iface",
-+		      "lut",
-+		      "core",
-+		      "vsync";
-+
-+	assigned-clocks = <&dispcc1 MDSS_DISP_CC_MDSS_VSYNC_CLK>;
-+	assigned-clock-rates = <19200000>;
-+
-+	operating-points-v2 = <&mdp_opp_table>;
-+
-+	power-domains = <&rpmhpd RPMHPD_MMCX>;
++&mdss1_dp1_out {
++	data-lanes = <0 1 2 3>;
++	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
++	remote-endpoint = <&dp3_connector_in>;
 +};
 +
- &pcie0 {
- 	clocks = <&gcc GCC_PCIE_A_AUX_CLK>,
- 		 <&gcc GCC_PCIE_A_CFG_AHB_CLK>,
-@@ -1763,10 +2130,10 @@ dispcc1: clock-controller@8d00000 {
- 			 <0>,
- 			 <0>,
- 			 <0>,
--			 <0>,
--			 <0>,
--			 <0>,
--			 <0>,
-+			 <&mdss1_dp0_phy 0>,
-+			 <&mdss1_dp0_phy 1>,
-+			 <&mdss1_dp1_phy 0>,
-+			 <&mdss1_dp1_phy 1>,
- 			 <0>,
- 			 <0>,
- 			 <0>,
-@@ -1831,10 +2198,10 @@ dispcc0: clock-controller@af00000 {
- 			 <0>,
- 			 <0>,
- 			 <0>,
--			 <0>,
--			 <0>,
--			 <0>,
--			 <0>,
-+			 <&mdss0_dp0_phy 0>,
-+			 <&mdss0_dp0_phy 1>,
-+			 <&mdss0_dp1_phy 0>,
-+			 <&mdss0_dp1_phy 1>,
- 			 <0>,
- 			 <0>,
- 			 <0>,
-@@ -1967,6 +2334,30 @@ nsp_data_noc_3: interconnect@1fe00000 {
- };
- 
- &tlmm {
-+	dp0_hot_plug_det: dp0-hot-plug-det-state {
-+		pins = "gpio51";
-+		function = "edp0_hot";
-+		bias-disable;
-+	};
-+
-+	dp1_hot_plug_det: dp1-hot-plug-det-state {
-+		pins = "gpio52";
-+		function = "edp1_hot";
-+		bias-disable;
-+	};
-+
-+	dp2_hot_plug_det: dp2-hot-plug-det-state {
-+		pins = "gpio53";
-+		function = "edp2_hot";
-+		bias-disable;
-+	};
-+
-+	dp3_hot_plug_det: dp3-hot-plug-det-state {
-+		pins = "gpio54";
-+		function = "edp3_hot";
-+		bias-disable;
-+	};
-+
- 	pcie0_default: pcie0-default-state {
- 		wake-pins {
- 			pins = "gpio0";
-diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
-index ed6ef7bdc496..ee42492d6488 100644
---- a/arch/arm64/boot/dts/qcom/nord.dtsi
-+++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-@@ -2379,6 +2379,136 @@ q6prmcc: clock-controller {
- 			};
- 		};
- 
-+		mdss1: display-subsystem@8c00000 {
-+			compatible = "qcom,nord-mdss";
-+			reg = <0x0 0x08c00000 0x0 0x1000>;
-+			reg-names = "mdss";
-+
-+			interrupts = <GIC_SPI 436 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-controller;
-+			#interrupt-cells = <1>;
-+
-+			iommus = <&apps_smmu_1 0x400 0x2>;
-+
-+			#address-cells = <2>;
-+			#size-cells = <2>;
-+			ranges;
-+
-+			status = "disabled";
-+
-+			mdss1_mdp: display-controller@8c01000 {
-+				compatible = "qcom,nord-dpu";
-+				reg = <0x0 0x08c01000 0x0 0x8f000>,
-+				      <0x0 0x08cb0000 0x0 0x3000>;
-+				reg-names = "mdp",
-+					    "vbif";
-+
-+				interrupt-parent = <&mdss1>;
-+				interrupts = <0>;
-+
-+				ports {
-+					#address-cells = <1>;
-+					#size-cells = <0>;
-+
-+					port@0 {
-+						reg = <0>;
-+
-+						dpu1_intf0_out: endpoint {
-+							remote-endpoint = <&mdss1_dp0_in>;
-+						};
-+					};
-+
-+					port@1 {
-+						reg = <1>;
-+
-+						dpu1_intf4_out: endpoint {
-+							remote-endpoint = <&mdss1_dp1_in>;
-+						};
-+					};
-+				};
-+			};
-+
-+			mdss1_dp0: displayport-controller@8d54000 {
-+				compatible = "qcom,nord-dp",
-+					     "qcom,sa8775p-dp";
-+				reg = <0x0 0x08d54000 0x0 0x200>,
-+				      <0x0 0x08d54200 0x0 0x200>,
-+				      <0x0 0x08d55000 0x0 0xc00>,
-+				      <0x0 0x08d56000 0x0 0x400>,
-+				      <0x0 0x08d57000 0x0 0x400>,
-+				      <0x0 0x08d58000 0x0 0x400>,
-+				      <0x0 0x08d59000 0x0 0x400>,
-+				      <0x0 0x08d5a000 0x0 0x600>,
-+				      <0x0 0x08d5b000 0x0 0x600>;
-+
-+				interrupts-extended = <&mdss1 12>;
-+
-+				#sound-dai-cells = <0>;
-+
-+				status = "disabled";
-+
-+				ports {
-+					#address-cells = <1>;
-+					#size-cells = <0>;
-+
-+					port@0 {
-+						reg = <0>;
-+
-+						mdss1_dp0_in: endpoint {
-+							remote-endpoint = <&dpu1_intf0_out>;
-+						};
-+					};
-+
-+					port@1 {
-+						reg = <1>;
-+
-+						mdss1_dp0_out: endpoint {
-+						};
-+					};
-+				};
-+			};
-+
-+			mdss1_dp1: displayport-controller@8d5c000 {
-+				compatible = "qcom,nord-dp",
-+					     "qcom,sa8775p-dp";
-+				reg = <0x0 0x08d5c000 0x0 0x200>,
-+				      <0x0 0x08d5c200 0x0 0x200>,
-+				      <0x0 0x08d5d000 0x0 0xc00>,
-+				      <0x0 0x08d5e000 0x0 0x400>,
-+				      <0x0 0x08d5f000 0x0 0x400>,
-+				      <0x0 0x08d60000 0x0 0x400>,
-+				      <0x0 0x08d61000 0x0 0x400>,
-+				      <0x0 0x08d62000 0x0 0x600>,
-+				      <0x0 0x08d63000 0x0 0x600>;
-+
-+				interrupts-extended = <&mdss1 13>;
-+
-+				#sound-dai-cells = <0>;
-+
-+				status = "disabled";
-+
-+				ports {
-+					#address-cells = <1>;
-+					#size-cells = <0>;
-+
-+					port@0 {
-+						reg = <0>;
-+
-+						mdss1_dp1_in: endpoint {
-+							remote-endpoint = <&dpu1_intf4_out>;
-+						};
-+					};
-+
-+					port@1 {
-+						reg = <1>;
-+
-+						mdss1_dp1_out: endpoint {
-+						};
-+					};
-+				};
-+			};
-+		};
-+
- 		ipcc0: mailbox@9007000 {
- 			compatible = "qcom,nord-ipcc",
- 				     "qcom,ipcc";
-@@ -2439,6 +2569,136 @@ pcie_smmu: iommu@9980000 {
- 			#iommu-cells = <1>;
- 		};
- 
-+		mdss0: display-subsystem@ae00000 {
-+			compatible = "qcom,nord-mdss";
-+			reg = <0x0 0x0ae00000 0x0 0x1000>;
-+			reg-names = "mdss";
-+
-+			interrupts = <GIC_SPI 930 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-controller;
-+			#interrupt-cells = <1>;
-+
-+			iommus = <&apps_smmu_1 0x3e0 0x2>;
-+
-+			#address-cells = <2>;
-+			#size-cells = <2>;
-+			ranges;
-+
-+			status = "disabled";
-+
-+			mdss0_mdp: display-controller@ae01000 {
-+				compatible = "qcom,nord-dpu";
-+				reg = <0x0 0x0ae01000 0x0 0x8f000>,
-+				      <0x0 0x0aeb0000 0x0 0x3000>;
-+				reg-names = "mdp",
-+					    "vbif";
-+
-+				interrupt-parent = <&mdss0>;
-+				interrupts = <0>;
-+
-+				ports {
-+					#address-cells = <1>;
-+					#size-cells = <0>;
-+
-+					port@0 {
-+						reg = <0>;
-+
-+						dpu_intf0_out: endpoint {
-+							remote-endpoint = <&mdss0_dp0_in>;
-+						};
-+					};
-+
-+					port@1 {
-+						reg = <1>;
-+
-+						dpu_intf4_out: endpoint {
-+							remote-endpoint = <&mdss0_dp1_in>;
-+						};
-+					};
-+				};
-+			};
-+
-+			mdss0_dp0: displayport-controller@af54000 {
-+				compatible = "qcom,nord-dp",
-+					     "qcom,sa8775p-dp";
-+				reg = <0x0 0x0af54000 0x0 0x200>,
-+				      <0x0 0x0af54200 0x0 0x200>,
-+				      <0x0 0x0af55000 0x0 0xc00>,
-+				      <0x0 0x0af56000 0x0 0x400>,
-+				      <0x0 0x0af57000 0x0 0x400>,
-+				      <0x0 0x0af58000 0x0 0x400>,
-+				      <0x0 0x0af59000 0x0 0x400>,
-+				      <0x0 0x0af5a000 0x0 0x600>,
-+				      <0x0 0x0af5b000 0x0 0x600>;
-+
-+				interrupts-extended = <&mdss0 12>;
-+
-+				#sound-dai-cells = <0>;
-+
-+				status = "disabled";
-+
-+				ports {
-+					#address-cells = <1>;
-+					#size-cells = <0>;
-+
-+					port@0 {
-+						reg = <0>;
-+
-+						mdss0_dp0_in: endpoint {
-+							remote-endpoint = <&dpu_intf0_out>;
-+						};
-+					};
-+
-+					port@1 {
-+						reg = <1>;
-+
-+						mdss0_dp0_out: endpoint {
-+						};
-+					};
-+				};
-+			};
-+
-+			mdss0_dp1: displayport-controller@af5c000 {
-+				compatible = "qcom,nord-dp",
-+					     "qcom,sa8775p-dp";
-+				reg = <0x0 0x0af5c000 0x0 0x200>,
-+				      <0x0 0x0af5c200 0x0 0x200>,
-+				      <0x0 0x0af5d000 0x0 0xc00>,
-+				      <0x0 0x0af5e000 0x0 0x400>,
-+				      <0x0 0x0af5f000 0x0 0x400>,
-+				      <0x0 0x0af60000 0x0 0x400>,
-+				      <0x0 0x0af61000 0x0 0x400>,
-+				      <0x0 0x0af62000 0x0 0x600>,
-+				      <0x0 0x0af63000 0x0 0x600>;
-+
-+				interrupts-extended = <&mdss0 13>;
-+
-+				#sound-dai-cells = <0>;
-+
-+				status = "disabled";
-+
-+				ports {
-+					#address-cells = <1>;
-+					#size-cells = <0>;
-+
-+					port@0 {
-+						reg = <0>;
-+
-+						mdss0_dp1_in: endpoint {
-+							remote-endpoint = <&dpu_intf4_out>;
-+						};
-+					};
-+
-+					port@1 {
-+						reg = <1>;
-+
-+						mdss0_dp1_out: endpoint {
-+						};
-+					};
-+				};
-+			};
-+		};
-+
- 		pdc: interrupt-controller@b220000 {
- 			compatible = "qcom,nord-pdc",
- 				     "qcom,pdc";
++&mdss1_dp1_phy {
++	vdda-phy-supply = <&vreg_l2h_1p2>;
++	vdda-pll-supply = <&vreg_l1h_0p9>;
++
++	status = "okay";
++};
++
+ &pcie_phy {
+ 	vdda-phy-a-supply = <&vreg_l6a_1p2>;
+ 	vdda-phy-b-supply = <&vreg_l4a_1p2>;
 -- 
 2.43.0
 
