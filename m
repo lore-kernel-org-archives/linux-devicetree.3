@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798192225;
-	b=tTzAlpiG6LU12O3gCldap0tJUiiFJi6H4e+PtFlKD+CpPIYjRKdzBnkl3+W9QGewVdqS
-	 DMPg/022DfoYEOzG3IpT/gPAV1U4NcaGMyn2rtFviiKJst92FhuhbJZpL1JB3bOr0LY6W
-	 cRDh68MEoHsVP7B3Tjiw8ZmPBNKHpz079uue6E3p7A76n0iKXQW8jEYOikePoSEtbPbLX
-	 w7mejhkT4RRQ34LfmEWgI9pepZvfnbbEN+BmcZ7bCtdsUO3RGYd4VQC+nl/V3/Z8JLcn3
-	 3rcKbLW++BKIGxzp0rH0qETTuFyCLMHqpXhSuW+Bgh52T8HTpbEsU7Gakx4UF7vou6g==
+	t=1798192301;
+	b=PNX+ul9eHPFWWYK1REi7kXIO84wqA6JObMsn7O1C+zwOf1O+rZncslYnEQeQpLoc8n4i
+	 ZH9K/SDlF9yK000v6eEBAumwyVt1dtqvi1CQgpvQ6HWcooWovI/AUwdZNftgY9Dodxkkj
+	 J2FkCqumV/Ms5U4Tpm9IlRDDpopSzzJww+ktOjkSNNg2Rf9RNFpmmz11N1JzJDCsPhM6q
+	 cTXX35GBI5/yevn+1K3TAbkT7vyLGue9P2zso8dx17E4uaYn52eQsI7WUpfWKVVgdcdgX
+	 9dttELUq/bACdAGRzV5x9afI4dSZr6HwcAkhAGIkHgqUdrv36eqOk1GgIoTeVC/MdPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798192225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798192301;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lFibTZpnA9Ayyg6FJ6ahkdlf6tImHFrJlRQFRqbLb/0=;
-	b=FnEttNPc5UOhpvyg18BbbuJ0Mae4k5XNuh6PqP6CIOYTozvNi/guhZtF2LohxRY+tvMf
-	 fzveONJPYwTZKyZV5/ryt/70Bxer0H+AyldCzATPLqVNvklx5INdG/4fzgeqBKPkSZlve
-	 Z3lA3E90bS0+M+u/ZMCVBMgjVzz79r0+bQqZi4gfbbPNCovwnYivqdRYKJQFGsZn+SK4j
-	 UIYCfNNKRywsZpZ15TVmsWsnZn+psPS6+x9bDL5d5rOuMef5OIN0K3X/6cj4w/r+0wBUL
-	 LsiTeB3MzR0yedFTduSQ9PUH6EZeLC5Gmhp7ixTm7/6oB1obdQ8OlsHtr++OiGHwBgA==
+	bh=BZiqLB0N8PJaYiRmUIL26azYHZOQFAEGe6zltZedhV4=;
+	b=wqXNpsERK5BRP8q7NhWsemfUwJEClj7Prp76/UAURR233ShPzKnrecGChuPv9GVl8lHA
+	 l+GoAB/nK35NgkCOU/sOHP/O/eD/rk5MHbPWahlXTMq8ZHl2oq7brU5rM5CwUIp+rLLH/
+	 aCShzVWu7aghhtJfkOKq5DATIc8vHUEI0j1SLbZ6gF4epCorKyYwxHU2MJj1XA28N0Fhq
+	 56WcFMW0Hnb3TiEN3z9hyMvmsxiggLsfx+VTLvR1tHFo6RWyp8AeJkx0ee6mhYiUgTfoJ
+	 vOcIM7s8YG+KHtm8asHFYyner5PWl13ClsguKV1gd2eD8JD5Y3PQ4sa9Fk5tF1bwzbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PihdhNRy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7Kzn1wR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC577606A33C
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 09:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0A60606A32A;
+	Fri, 25 Dec 2026 09:51:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PihdhNRy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9058A1F000D9;
-	Fri, 25 Dec 2026 09:50:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7Kzn1wR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566FD1F000DC;
+	Fri, 25 Dec 2026 09:51:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798192224;
-	bh=lFibTZpnA9Ayyg6FJ6ahkdlf6tImHFrJlRQFRqbLb/0=;
+	s=k20260515; t=1798192301;
+	bh=BZiqLB0N8PJaYiRmUIL26azYHZOQFAEGe6zltZedhV4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PihdhNRyOY4C+0LS/t0hzW5/NSaqHi0tBmrd3JrnS3SqSjXjaTWdFnAd9q01bnnla
-	 c3uUx2kAbmir6Bhwfs60pmStEb65NdNpg8mBu6fWO3ZGXJwZnWLE6gnZm7LndMniBW
-	 v5xrZnU4gC4yqXSIX5s2K3IMyiFCjao2jzs6K19mpMbLW0Cr6GkeGNDzfdayJcfM2o
-	 1wfrMWKQep6IvYrf3EBx0qrj1aJdwHCg3+0UJLXkPYoDF7VjZlZIltFeRhRDWn2Vmf
-	 XoZk9pTqCGLomo/PRXfIEJc22FOnO/ZBIFUDb8+8kugC8eeDrzajTRUTdlm7pHrrYg
-	 dUAPLPEY/iYGQ==
-Message-ID: <sashiko-outbox-288133@kernel.org>
+	b=U7Kzn1wRzj6BBYSk0lpBWgI6NXp0pXusStQqdeycXIm1vbIvkS4eJinOkYKtNZLhX
+	 o2C0fdedcQHygR8sdTiXrq3h1oFZiuc/0p1UjigqrQaBuREQsfRqVtUHFYmip/PEbB
+	 rhkgE8xSNuQ0Y6YIpWFEVamyLBJ2DzDD1dvfFjYRRZXhRsMMLCuRXQSLwUp1A+SGhH
+	 rqFis8wGpMy7HQcRE5RQ1P3qMGk/ndnpHMdoBHaT/7J0JuZH0aJJCALMR/UA2HCK5k
+	 Q5BH6oGqCeLYQeXVGrJl7qUudQ0j6a0P1FDhIrrloJS6wbPg81mqzPgLhtdPlxwqWR
+	 1HUwsybCK4Akw==
+Message-ID: <sashiko-outbox-288138@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 2/2] clocksource/drivers/dw_apb_timer_of: Use reset
- array API for all resets
+Subject: Re: [PATCH v15 3/8] dt-bindings: pwm: dwc: Rename snps,pwm-number
+ to npwm
 Reply-To: sashiko-reviews@lists.linux.dev
-To: dongxuyang@eswincomputing.com, devicetree@vger.kernel.org
+To: dongxuyang@eswincomputing.com, linux-pwm@vger.kernel.org, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225093855.229-1-dongxuyang@eswincomputing.com>
-References: <20261225093808.192-1-dongxuyang@eswincomputing.com>
- <20261225093855.229-1-dongxuyang@eswincomputing.com>
+In-Reply-To: <20261225094310.335-1-dongxuyang@eswincomputing.com>
+References: <20261225094204.281-1-dongxuyang@eswincomputing.com>
+ <20261225094310.335-1-dongxuyang@eswincomputing.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,89 +61,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 09:50:23 +0000
+Date: Fri, 25 Dec 2026 09:51:40 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] clocksource: exclusive reset array breaks shared presetn in
-  dw_apb_timer_of
-- [Medium] clocksource: ignored reset get and assert/deassert errors in
-  dw_apb_timer_of
+- [Medium] dt-bindings: pwm: removing snps,pwm-number without
+  deprecation breaks DT ABI
+- [Low] dt-bindings: pwm: unprefixed npwm defined locally instead of
+  pwm.yaml
 --
 
-commit 00a7b4d9b15a5876c8f918687e3f6363f43305ea
+commit 2dff73a915702a1e868e1c1b7a35e9ac25cab488
 Author: Xuyang Dong <dongxuyang@eswincomputing.com>
 
-clocksource/drivers/dw_apb_timer_of: Use reset array API for all resets
+dt-bindings: pwm: dwc: Rename snps,pwm-number to npwm
 
-This commit replaces of_reset_control_get() with
-of_reset_control_array_get_optional_exclusive() in
-timer_get_base_and_rate() so all reset lines listed in the device tree
-are asserted and deasserted during initialization.
+This patch renames the snps,pwm-number property to npwm in the Synopsys
+DW-APB timers PWM controller devicetree binding.
 
-> diff --git a/drivers/clocksource/dw_apb_timer_of.c b/drivers/clocksource/=
-dw_apb_timer_of.c
-> index 3245eb0c602d2..3788b46e49ed3 100644
-> --- a/drivers/clocksource/dw_apb_timer_of.c
-> +++ b/drivers/clocksource/dw_apb_timer_of.c
-> @@ -29,9 +29,14 @@ static int __init timer_get_base_and_rate(struct devic=
-e_node *np,
+> diff --git a/Documentation/devicetree/bindings/pwm/snps,dw-apb-timers-pwm=
+2.yaml b/Documentation/devicetree/bindings/pwm/snps,dw-apb-timers-pwm2.yaml
+> index 87a56ffed09d9..8b64f345f70bf 100644
+> --- a/Documentation/devicetree/bindings/pwm/snps,dw-apb-timers-pwm2.yaml
+> +++ b/Documentation/devicetree/bindings/pwm/snps,dw-apb-timers-pwm2.yaml
+> @@ -53,7 +53,7 @@ properties:
+>        - const: bus
+>        - const: timer
 > =20
->  	/*
->  	 * Reset the timer if the reset control is available, wiping
-> -	 * out the state the firmware may have left it
-> +	 * out the state the firmware may have left it.
-> +	 * Use the array variant to fetch and trigger all reset lines
-> +	 * (e.g., timer and APB interface resets) together, without
-> +	 * ordering requirements.
-> +	 * The exclusive references are intentionally held to keep the
-> +	 * resets deasserted while the timer is running.
->  	 */
-> -	rstc =3D of_reset_control_get(np, NULL);
-> +	rstc =3D of_reset_control_array_get_optional_exclusive(np);
->  	if (!IS_ERR(rstc)) {
->  		reset_control_assert(rstc);
->  		reset_control_deassert(rstc);
-
-[Severity: High]
-Can requesting the whole reset array exclusively break multi-channel
-timers that share the APB presetn reset?
-
-In DW_apb_timers blocks (such as EIC7700, where
-EIC7700_RESET_TIMER0_0..7 share EIC7700_RESET_TIMER0_N), each channel
-has its own index-0 timer_N_resetn while sharing the index-1 presetn
-line.
-
-When dw_apb_timer_init() initializes the second timer node, the first
-node still holds presetn exclusively.  fwnode_reset_control_array_get()
-then hits WARN_ON(!rstc->shared || !shared) in
-__reset_control_get_internal() and returns -EBUSY.
-
-On that failure, fwnode_reset_control_array_get() also releases the
-index-0 reset.  Because timer_get_base_and_rate() ignores the error,
-the second channel never deasserts its own timer_1_resetn, leaving
-the clocksource and sched_clock timer in reset if firmware left it so.
-
-Switching the array to shared alone would still hit
-WARN_ON(atomic_read(&rstc->deassert_count) =3D=3D 0) in
-reset_control_assert(), so the shared presetn line needs to be handled
-as a shared deassert separately from the per-channel reset.
+> -  snps,pwm-number:
 
 [Severity: Medium]
-Should timer_get_base_and_rate() handle IS_ERR(rstc) and the return
-values of reset_control_assert() and reset_control_deassert() instead
-of silently continuing?
+Does removing snps,pwm-number break DT ABI for existing out-of-tree
+devicetrees?
 
-With of_reset_control_array_get_optional_exclusive(), a missing resets
-property returns NULL, so any IS_ERR(rstc) is a real failure such as
--EPROBE_DEFER.  Platform-driver reset controllers like
-eic7700_reset_driver probe after timer_probe(), so resets are skipped.
+This property has been part of the binding since commit 0f03bf300833
+("dt-bindings: pwm: Document Synopsys DesignWare
+snps,pwm-dw-apb-timers-pwm2").  With additionalProperties: false, deleting
+it causes existing devicetrees using snps,pwm-number to fail validation.
 
-Likewise, if reset_control_array_deassert() fails on a later line in
-the array, it rolls back by re-asserting the earlier lines before
-returning the error.  Ignoring that return value lets add_clockevent()
-and add_clocksource() access MMIO registers while the timer is in reset.
+DT ABI compatibility covers consumers outside the Linux kernel tree.
+Should snps,pwm-number be kept with deprecated: true instead, like
+snps,nr-gpios in snps,dw-apb-gpio.yaml?
+
+> +  npwm:
+>      $ref: /schemas/types.yaml#/definitions/uint32
+>      description: The number of PWM channels configured for this instance
+>      enum: [1, 2, 3, 4, 5, 6, 7, 8]
+
+[Severity: Low]
+Should the generic npwm property be defined in
+Documentation/devicetree/bindings/pwm/pwm.yaml instead of this device
+binding?
+
+pwm.yaml does not define npwm, so defining an unprefixed property with its
+type and description locally here leaves no shared definition for other
+PWM bindings to reuse.
+
+Per writing-bindings.rst and writing-schema.rst, common properties belong
+in the common schema with device bindings only adding constraints like
+enum: [1, 2, 3, 4, 5, 6, 7, 8], while device-local properties should keep
+a vendor prefix.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225093808.192-=
-1-dongxuyang@eswincomputing.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225094204.281-=
+1-dongxuyang@eswincomputing.com?part=3D3
