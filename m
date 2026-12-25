@@ -1,100 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798203984;
-	b=uecUUVYeDzKqSlf+PaALWYLzH3SjJNDlStyJ/w+g+Y2Sm1qJaV/7F3FbtOmH5nVtmb0h
-	 z1n5P6ziED6P+Q2J/ZkJeGwJO8QohDfraQUV0lq7kSYO30Y3fwHPDnfntXie+iY/8n+kV
-	 fO/Jwp/0Sp0B3HoBo6L+OTNHQ+xNOV7b2HF2CMPpX1CSAPw/cNsfos7e1I8g1wphhusfN
-	 70RhV3ed+bBIKgbwLLdgWffwku3oOib2mUIf+Cr64FhRNDTy7mdUo45yz427S6T86Hwiv
-	 DW+40oHzImbpIyLtlquWQVI/VLIkQy46T/ra/ri2OjgufD6n4JQLYJ1w29h4w6OA6pQ==
+	t=1798208229;
+	b=QjrZHhKNZi6+HrgTaoWkMHK7NjmbNRhzBdTXaVZpEeUN4eMUXi8Ih61Xpun4GZOr1gDJ
+	 Z2zT5jfauLsP9KFvpvi5rv/f20IaTKIx2gPBPOvxx0lypMiwrMg3ons2M6wzZcirLfF/h
+	 EZnKFjVXjivgq0pCara/UcYWCLe8kzaj7XWgTZBHQD9f9m1cgYUN15KlDt8olr/HuERwB
+	 glCEHh6wZ2isegXfS3n6Mr7YTnp07wOnIQw8uRPw2JwwmW4eFW2a0tuERBIJ0b7K/nUXr
+	 cQR+0HoU62lZkTcNGz280iZ+dVKVsci+85apKgyzDN8K/COhdaF1GS2IU6lfZltIM7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798203984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798208229;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=h8KvdIJbkP6v5w19kdzjTTH9reMnaeLlJR9Jf9LtdRc=;
-	b=dWfCO4Njv+dx4AqMG7jWcebH+5E62vEL139kKbbYCDVZHz0DtG+3TOoLegyEc5CRaxFa
-	 pkSZ29x7ajXcXkX9uo2CXWw2QZWuDSfvLePtcMfQMXfXWXWVFekF14zW+xFKNp41/3zJa
-	 glUoCVBAimPjoWsjoN/IBocT/ees/8yphrfrsKh4WM1oO6SLu4CS8EzVoHgs5A06rk/I9
-	 O2WbJM1Wh9qVgGG5LOuZF9V+27RTbcz1JJqfUpOFKF3DPsywX2UvoDiqgu+vywyP0Mtcn
-	 +WLPMSz2u7iN0hFM3L35rtwMyiXd21662gZDQNIOtYYVMT72AeRaJ/tgAryaSxzVzBQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=VYUaUfahiSLQNXUMIAfPVDJAlfJAJOttWXOr3rhTq/M=;
+	b=SfX+1izOdszNLCDcht0x0XOX/XpYi56vHXOBHAW/9TWttTtlX+0/qPu9pVUEQC+cRoxv
+	 LSbfcbo+u5Nbs/mT3Xp9ZC/3fwjSmdiXLubF1lwbhqyUUlG8qJ96e8jLKVELmBpTtyC1x
+	 wqZfkKm1wUpuc2PLcsWdduhqyFGxVte4vSSWsfvkwNAb1c2e9iA3KXyvcQ1dR1AXhyelV
+	 PedsAUbw0yJl1lDRP2yIuLjsWpw4z3xyVTyYlnhIuAFoxnZ7i4xNre47LMWb0Kr7gdRXw
+	 yWUh3uc9mC0KGDzTFYhmpj9FEo9wpeSmoYzskDuZl674aIZrOi/DMsMftXdtmqmQnlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=GF+5XfLZ;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="n9FW/0LG";
+	arc=none smtp.remote-ip=74.125.229.130
+Received: from mail-dl2-f2.google.com (mail-dl2-f2.google.com [74.125.229.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA0C606A31F
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 13:06:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EA0C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BFDE606A31A
+	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 14:17:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BFDE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=GF+5XfLZ
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so1303081f8f.3
-        for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 05:06:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n9FW/0LG
+Received: by mail-dl2-f2.google.com with SMTP id a92af1059eb24-1b345449fcbso690252c88.1
+        for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 06:17:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798203981; x=1798808781; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=h8KvdIJbkP6v5w19kdzjTTH9reMnaeLlJR9Jf9LtdRc=;
-        b=GF+5XfLZgU1hL2iEtsHnAiewy1bvTm6EIYjP6Fz8ol9zC+47SndgbGtW1kBt2q7U9k
-         pxqJAQuHVl9KkKRKciw09ma/2iHo+Sc7NuziDQAJTC9tiSqZ6gXr5TRJSVgCDv9Q6BIs
-         SeiB8UhABzDa9LuIhWc5V9c0zepYV/tAgi2GNptnG5fXoku5SLuGVDtxiymtwdjXFvUG
-         SdquTpRG1onexShGsfB885rSy3p6+O+i08DcN3C/5edxT9MBya6sdFvG2JEBhpht3G/j
-         boWJOZ/XNtVAPGKntixhzmVYRHzMNkeTt4Gra273aBE5y0BeEqYeQjmA4Bdl+9TVovZm
-         qYOA==
+        d=gmail.com; s=20260707; t=1798208227; x=1798813027; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VYUaUfahiSLQNXUMIAfPVDJAlfJAJOttWXOr3rhTq/M=;
+        b=n9FW/0LGRWuNs34Z89iiXzCiLHQezUwg3kz60QSW2ggeUzxqLUWQAB+1QhNvJHa3vL
+         zoowmWUPGANBDVIYeOmXGjavGF7ejM0Jq8MRJ6c160fJ54tyU4ZlodVr4JoL/v+6dsyw
+         hIZvEXqvS21CXdPxeYHCs+5DLBEIM4oWntjIfoS+Oboo7phuQdGNH520G1UwgLbQP0qu
+         Xs/wnmX5Bml0FY4hw819AA76fegP+RVN3LNdoJCwziRfY+FUlPuD6FGW5xTsKUeEK2PZ
+         lKwmwpWFIMSYMrBB5N7cBxilNcn3zfWUPpQ4SuK4zZovW2xkOuCXCdrVCOpcaMKHxoF2
+         gHqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798203981; x=1798808781;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=h8KvdIJbkP6v5w19kdzjTTH9reMnaeLlJR9Jf9LtdRc=;
-        b=m39vuHCQqgDLS6zxTsz/vMswFOJY+GIWu2D5EjCJZ0nBBfHHSEM8OqqH4s/DH7G6Wo
-         gCfouUgePVQLXQAvuzOBxZr9PslVHKrk8lmKl3t9OP/41S/fwKpptFl3VFwpoGPj1dXQ
-         CEfsNVcDeLkePIoW+9oAR+6XwdD0/hYwPb6T1apHYbHWwMRb20FPnNHkW0MYLg2oyIj5
-         M9pQGWFXOjXa1pIsT04tE1TCdLIcpCwBk3imCo1ND/prvAoyVSr4rc5sa3gyI1IoFkuD
-         ZXX1ZJEMjdmsDgrFQFhLab0GwwFwQLAZCEot907zO3SaurWH/fBsxDcMqCr3nzHHgWmK
-         ACzQ==
-X-Forwarded-Encrypted: i=1; AL+hErHiL5cEKpF3xmjH0RVsuvQbX9PiARns2oc8dN2ZQ/l5a9H7NrY1fKNZCFVpocCA2QHLmxQ3zQsWv+p7@vger.kernel.org
-X-Gm-Message-State: AB4q+uGCh3bxqCax7xhNLOtWohAODYEU11f2V7HjcbjZ2KCoBwZKqRCK
-	m9+qqzYpWGp0X+Q6FV7Lh9w5VZSWvbB3qr+hKaZAWqnDIqmPDYmWkfZpAX3AJtpIwao=
-X-Gm-Gg: AZFdTZeaOVq1P7drHKja599SLIQEpMJXofJ/rQohB3KaH1OyMPzyrf1AnrGTX6NZZ6Z
-	QuZqM2QojLLNoX6WEVTdP4aw0XBmTXhKsI0emwG+4Al8SA8OWh2noxTrRQ9K1dJt2M1Khy66bkk
-	TLZOba68hY28DulaO/2k/DPGg6L9ye1MVvu/jdS256JdzAzDu3yGwSNith6RPJApN+3NhxI6aYq
-	S5+L9VgpTcI+Ex9TaYNJ72meAMBaNH+UEh+aFC7kzcUVLfKzMPN2zCXPjffgHDmdYtmfr24ZpGI
-	VhuDCL2f/V/XD3UZ8EbGXppWLJ5dHXZSdTj8YxsbbV5ReLi8LnbWF9iQ1gFQMZsLY+bsrCDLsMD
-	t5RogZVBSQcl8MfeO1BWuO+5UKDt5Z4kZ1A4wZvonjhZMwt7geZjzm/os/6kI0As3UgOCEi8Cs3
-	EtWkbbS3j3FS6MgBEhepCCKbHhYr216IzvmwQBcRHyPldn34/QRiffGMieTV4YrhmOGuakQmmkV
-	qMcjzOV4zvtzkhQ1U07nnHbIQKPtFeOl3dYo8cJM8WYONtJHBz7/t+4N9dqIV2A1M4nk/USky3x
-	Na4k6OdUYf3DXPY7YrvKJbubdbKwgsvcCPbd3Z+sITmv96knTVbpEFk=
-X-Received: by 2002:a05:600c:8b74:b0:4bd:be32:98a2 with SMTP id 5b1f17b1804b1-4bdcf8924f0mr193196975e9.11.1798203981139;
-        Fri, 25 Dec 2026 05:06:21 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm423057925e9.8.2026.12.25.05.06.20
+        d=1e100.net; s=20260707; t=1798208227; x=1798813027;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VYUaUfahiSLQNXUMIAfPVDJAlfJAJOttWXOr3rhTq/M=;
+        b=GIliQ7gklJ+dv/PA4PVEmfkrg7s6DD+ZprBWzIVFOyDQ8BknnS0dCZj16oJLVt4s5C
+         ZM+nd4maa4YrYKqq1nYnHGvoSzxsn0vGVqmATLGJtcKXXgR18Aqs48K+yzEJgXwoHA2/
+         aRzlxDRAmkd8PDQO1qGGK0iLQRDQyc4mr8mgsMyioJlstwXpe285xPpEtuQWFgIi4C4y
+         rsH7yHg6HVTiYXaXZTUtO3lKaOMB55d2uRgf6bJ9jxcWewqfKSWgwwhLs0ocDfIH9SlR
+         ghKWDEFD0gGHSRJ8/F8Q1Ichzwlzl7RUNbYe0ASj7ziO4xBKpsAc2tF0R6Nm0ZRmeKo0
+         TZ9A==
+X-Forwarded-Encrypted: i=1; AL+hErFOAPOsG99XUZoZbgJG/cFUQHNpDWN4VCRh747tIga0aHtXFLSR3Dfpe5BvoxLwTwGtwwp17lhJTan6@vger.kernel.org
+X-Gm-Message-State: AB4q+uGO9D2sFicKVufSp+j2TGS171HeC/fdYKXV2bPTEyKK5cLKfLUu
+	XUv6sC4I8ipQ6CCCMxshKoRkjzzsekaeT0XYDjQDl6Vtwbw8x/xHlBeX
+X-Gm-Gg: AZFdTZeDo/s0vpdTIzXOFurhw44XX6UhNDNGzQbmhNwNa73i21evq8dt7vgsuYeQrYO
+	yTerse9vS7DJ+wxlUKYQqU8OYO5FOdaJMzf41PaPc36UWxKI5MLw4vg3Cr0RaCunqSMlyKgUYCW
+	Qzj2huOVbzZWcGZCLRbVsRYI38YTIeTeTEFZUYULvofGLjI5ybomZBr8+259FFOZjLkLvIiX09b
+	EZNQkiZpKe03n5b/VKD6oTasZIPo95yFLztINa/TFdocffznzVX40/aBAQaV5Jx0Zo2OvryCrgC
+	z5G4CT4KpZfPGjjeniXvRGisLckYImbQbV8Q4T+EbDz7B4mHP3EPg+/8GtFifElNQyOU4KOwCHN
+	bY9iMFo+X+undKR+9SUkn3reWQDrZAk7/XLigiqpSn8ZJP5kIjNaRp6orN6+W2jXmHdbO0Z4TjE
+	hwa0E6OtNbbomDVAqVRkjZXbXROMlMXEP/xhWLqr1+L/aVoLfXCtE5W481i+4ah7QUOmAHQqBWl
+	yfuQ2f46herkwNOW1naiWYFo7rZ3lKMtZjcbvavB6yYqsYLC97pRv4ZhuBdZ+5nzaXSbyT29LyQ
+	es371si5U/vM4NzZC3UexFAd+beFMZEria48du77KCcAYNgBtL1JcuBsKidDrzcnTC+Z/tWLOdh
+	NpSVo/vi75OHE/W3+
+X-Received: by 2002:a05:7301:5f07:b0:36f:202c:48 with SMTP id 5a478bee46e88-38b278d05d0mr16050280eec.14.1798208227261;
+        Fri, 25 Dec 2026 06:17:07 -0800 (PST)
+Received: from kablaze-pc.localdomain ([223.233.82.61])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm25461624eec.23.2026.12.25.06.17.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 05:06:20 -0800 (PST)
-Date: Fri, 25 Dec 2026 14:06:12 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Gregor Herburger <gregor.herburger@linutronix.de>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Ray Jui <rjui@broadcom.com>, 
-	Scott Branden <sbranden@broadcom.com>, Eric Anholt <eric@anholt.net>, Stefan Wahren <wahrenst@gmx.net>, 
-	Dave Stevenson <dave.stevenson@raspberrypi.com>, devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	regressions@lists.linux.dev
-Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add
- compatible
-Message-ID: <ay5oircIf0RCLGqV@monoceros>
-References: <20260810-bcm2712-d-stepping-compatible-v4-0-73f74479539c@linutronix.de>
- <20260810-bcm2712-d-stepping-compatible-v4-2-73f74479539c@linutronix.de>
+        Fri, 25 Dec 2026 06:17:06 -0800 (PST)
+From: Bhushan B <sinofsovereignty@gmail.com>
+To: krzk@kernel.org
+Cc: abelvesa@kernel.org,
+	andersson@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	konradybcio@kernel.org,
+	krzk+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	robh@kernel.org,
+	sinofsovereignty@gmail.com
+Subject: Re: [PATCH 1/2] dt-bindings: arm: qcom: Document OnePlus Nord CE 5G (ebba)
+Date: Fri, 25 Dec 2026 14:15:28 +0000
+Message-ID: <20261225141528.3199-1-sinofsovereignty@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179818791250.33409.8045880435910108462.b4-reply@b4>
+References: <179818791250.33409.8045880435910108462.b4-reply@b4>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,77 +106,16 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="a5rkli6i5r6sfyam"
-Content-Disposition: inline
-In-Reply-To: <20260810-bcm2712-d-stepping-compatible-v4-2-73f74479539c@linutronix.de>
+Content-Transfer-Encoding: 8bit
 
+On 2026-12-25 09:38 +0100, Krzysztof Kozlowski wrote:
+> This is never part of the commit msg. Please read the docs again
+> instead of relying on LLM telling you that.
 
---a5rkli6i5r6sfyam
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add
- compatible
-MIME-Version: 1.0
+I'm sorry, I should've cross checked manually. I'll clean up both commit messages and fix the sashiko-bot
+findings in v2 after re-testing on hardware, manually myself this time. 
 
-Hello,
+Thanks for correcting me.
 
-On Mon, Aug 10, 2026 at 01:46:34PM +0200, Gregor Herburger wrote:
-> The bcm2712 found on the Raspberry Pi 5 is available in the d Stepping
-> and in a c Stepping. There are two separate dts files. The
-> bcm2712-rpi-5-b.dts for the c Stepping and the bcm2712-d-rpi-5-b.dts for
-> the d Stepping. The d stepping does not set its own compatible/model
-> string but uses "raspberrypi,5-model-b" through its include.
->=20
-> These two steppings are not compatible. Booting with the wrong dtb file
-> causes a crash at boot.
->=20
-> Add a compatibles string "raspberrypi,5-model-b-d0" together with a
-> "bcm2712-d0" string to allow us to distinguish between those two
-> steppings.
->=20
-> Fixes: 44839e2ac8ec ("arm64: dts: broadcom: Add DT for D-step version of =
-BCM2712")
-> Signed-off-by: Gregor Herburger <gregor.herburger@linutronix.de>
-
-This patch became v7.4-rc1~162^2~19^2~7 =3D ef76568f5191 ("arm64: dts:
-broadcom: bcm2712-d-rpi-5-b: add compatible"). It was also backported to
-7.3.x (as v7.3.6~2456 =3D e5038c8f5007 ("arm64: dts: broadcom:
-bcm2712-d-rpi-5-b: add compatible"))
-
-With the new compatible string my rpi5 fails to boot, the bootrom emits:
-
-	...
-	115.27 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm,bcm2712
-	115.28 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
-	115.88 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string brcm,bcm=
-2712
-
-and then restarts, yielding a bootloop :-\
-
-Patching the dtb to use brcm,bcm2712 again makes the machine boot again.
-
-#regzbot introduced: ef76568f5191
-
-(Not sure if I'm supposed to also tell regzbot about e5038c8f5007??)
-
-Best regards
-Uwe
-
---a5rkli6i5r6sfyam
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsuakIACgkQj4D7WH0S
-/k7COQf/XoE2Nc6RQWd43HATcXr9DMVkx3qJyKmKjtYM1uEE2owbPONUFWb6PUQD
-la6DGDLe1edkbAmKFvTkCkn/PDjBhwAG8fP8PwjINrGQAggDFMpoG5AmFFKaHta9
-h0ZiKrWHxFV2aN9JQ9MCscQNKVge4euFzRQv7dXr3ZJvPmpjaE9T9w5VgoF438jL
-S/qp9PXE8zvlLefecoCHhaMlB5UWEoNUvwYcEO6e+B2neMQtCxD2VG4k8zMiW+g+
-Is/cXAstiH8JCoTqwwoJOY1qhgaSnOw0kV21Ap7ZZIPpEhvOZFh66qFg6R+AUIlS
-ocv7PnP8a+Q9ql8CH0YyLfze5PuvJQ==
-=beIZ
------END PGP SIGNATURE-----
-
---a5rkli6i5r6sfyam--
+Regards,
+Bhushan
