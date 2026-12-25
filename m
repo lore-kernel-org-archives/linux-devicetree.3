@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798187775;
-	b=hV+f78b8zrii+lcrNAO0zAxpNxJvlkiK6Ji3+vvXoI7uCampglorLyJcm0QNQDM068iU
-	 HgNPHTiZI8ktLIeMAwY5I4x20EdcE925QC8y2/BvzBdCfoS4YfISP+e8xlNzaAKJgIU4O
-	 PS5aH7EnFQTDYYiOBbqKOgjRbm7AvblVNVxo9Yxe+vGIb082+feUDpV/mKFC2r516Aa8L
-	 GTgXsd86FMINl8DD/TZFotyclvddaJ6iazDbVaLqoXha2CMu49RItUpABVIOvR05hp7zB
-	 C5FUvhmLLO7BtPw34ScZGq5QyrXummPnR+8nhHiVMl8wZW+eJRyATa1wc/fd3msOWfg==
+	t=1798187834;
+	b=q9reOrV4XaAe37iz2VptXmLuVbrMZhuT29BtBU00HD7sciSLKdxtwnx4binZ+y4iIK+Y
+	 oGwrZbMvWAgqJQxmzcB2YImwea08Lxqv4lIYEUpHg4octbN+F/PSJvfxLQi4Pbe8emP5B
+	 Atw1UZXg+D3ruYo9FjFRRX/sTPqqQGH+QmjKe/FhLfQz6k2ddXrfqWoLkgmIDgasRg2N2
+	 a2n8H3bp3JOBj8MhUh3kB2RFUkiqHBC9pLS5Rf2wxl0MPS3iTRkqyoeWiwTQxCOQg52uI
+	 2o3LXnBQMw1UnfcyqvPsuu2rwanYpVNf8osxCkcYvEyyJb003TBjnRJYl3shJqHBXDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798187775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798187834;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=ZwmHlC3vrdKS/Eme/yj4luxM9O8ANmJ4ij0us8qLqQs=;
-	b=ZjP7Y5xj5TXvytTAMlDeX0+gdm0xSlT0lkWv5y4M0fYxMkYU8BA+LADqv1c59xletRWn
-	 VCZy+XbKh3ZmA7Dgf7nqtrrWLYtf3dXjxZ7QJ9+6v2obrdGqP4PxZ2O9CkV4faAhOmHEh
-	 5glecLthqdIJ8W6z1Bxp0GZ9hrKF4FCu9DjrghwiduRvjDtMq80F+xx6uvJtp5IdCGKyP
-	 Zz3bbqF4zfgwbdwmu+XKCKKaXjm2FFKxrCliOESZHl51kF4m6qrUsOJjVhhTWm0gjCEWN
-	 vfaUO+vnbaHUsV6W1GFdfcT1TazCsQj8vMVVXCesqf5BrkOW+5RXALbadmafN86nh7Q==
+	bh=vn0C8s1n8XxYQiJebY6O//QnR5pZlqYZTHIjjWY71dk=;
+	b=g29AAPmNsxxHHoLoziNqbIR20xWXpg92liwbC0AWuf1m1y93Cjt91O4zQsmn0k8swVnw
+	 XAWA2F4M986IvQitPuwTzHmWE/0jZ3IF0HeoOS14O2hqKIwdVwILPoRj3OLQW3VYHsoUk
+	 1bdchPohdSvA/f5xmD7FjYsRtvFdkbbjsMP8BHbc5LgW7/zigKzF+zIoV0FAftO8/fl5g
+	 5Y0U0Q/43fTXUYCG0o0oGdJXmgwNDqzskfX16o8n8NoPDr/ZYHYsxcevhT9EK8SRIerrV
+	 Qerr93tRsm2AxKohER8uLi0KLmYAq8Md+s9drxjTAuRwx14lrU5SdEnbJjDXL0ihtTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SW+i6pdP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kOrTqaDr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB0E6606A31A;
-	Fri, 25 Dec 2026 08:36:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D9B606A31A;
+	Fri, 25 Dec 2026 08:37:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SW+i6pdP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3679A1F000D9;
-	Fri, 25 Dec 2026 08:36:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kOrTqaDr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D96A1F000D9;
+	Fri, 25 Dec 2026 08:37:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798187774;
-	bh=ZwmHlC3vrdKS/Eme/yj4luxM9O8ANmJ4ij0us8qLqQs=;
+	s=k20260515; t=1798187834;
+	bh=vn0C8s1n8XxYQiJebY6O//QnR5pZlqYZTHIjjWY71dk=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=SW+i6pdPWVqBZy5nuD3/Cw63OyUe6scp3m/Ikb0EZWBESyHKaKTHa34h3oIj58iIR
-	 mWPNF0j3f+iXjyq3fl1VD2A25DI8n5blb16/o3NhK8Dh2s/rV7HdIuBS+z8sDo51B4
-	 iiF42pvFDhJmwTTSX9u82dEnoW0pyR0t5a3YSN+UWByF2jyRsyuu1X4exxdWdggVAb
-	 MYXxfiXkujEy53PvW23sWceqenUjhD8AIRTRFJlB93tCLJ6WnsXOVYcHJ3b13pALvf
-	 g7QTlKpacnAf3VSoUxXT1TJuRw4U+0XQFV09OUID7nOAzFuvEynMxZM7ESmE+/uU9a
-	 I7WSK31a3Pxow==
+	b=kOrTqaDr/Mf50NPDeQboEyoUuMaT/Nfy8STtzbqSefhGFyg0zzUDdOIULf0cz3A2f
+	 q0DKJFgrQl2vyV/SzX4RrNZi2iLwBQqhM/M/RBkgdzTA3fcBz8YwXbBrLwdt44+jyT
+	 YPcfzU4RDlksHk/L3eoB8MxvwMjnm6EFNGN9/vGpoVtWCTfsT1Xe1+xJ9HnCJJHM4/
+	 99qslMGtaKUW8WsRBQhfbj8+LrRxETLLVy9q3WnpN2TlMjQSLLN2Td3oaE5xBSAvFE
+	 YsW3Exqw5YpazY+AsLGR6fLxbxaaujAcxDyVWgbIBeo3RUzF2KHEGQcW5QFBbgwzjy
+	 HgaJNEs4H/bhQ==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,48 +51,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 1/4] dt-bindings: display: panel: Document LG
- LH500WX1-SD03 properly
+Subject: Re: [PATCH 1/3] dt-bindings: power: supply: qcom,pmi8998-charger:
+ Add DCIN plugin interrupt
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Alexandre Hamamdjian <azkali.limited@gmail.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Thierry Reding <thierry.reding@gmail.com>, Sam Ravnborg <sam@ravnborg.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, 
- Svyatoslav Ryhel <clamor95@gmail.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org, 
- Conor Dooley <conor.dooley@microchip.com>, 
+To: David Heidelberg <david@ixit.cz>
+Cc: Casey Connolly <casey.connolly@linaro.org>, 
+ Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
+ devicetree@vger.kernel.org, phone-devel@vger.kernel.org, 
  Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261225-lg-lh500wx1-panel-v3-1-bba2e4f7432e@gmail.com>
-References: <20261225-lg-lh500wx1-panel-v3-0-bba2e4f7432e@gmail.com>
- <20261225-lg-lh500wx1-panel-v3-1-bba2e4f7432e@gmail.com>
-Date: Fri, 25 Dec 2026 09:36:11 +0100
-Message-Id: <179818777172.33409.10935442278750210318.b4-reply@b4>
+In-Reply-To: <20261225-smbx-dcin-v1-1-c20bc0c253cd@ixit.cz>
+References: <20261225-smbx-dcin-v1-0-c20bc0c253cd@ixit.cz>
+ <20261225-smbx-dcin-v1-1-c20bc0c253cd@ixit.cz>
+Date: Fri, 25 Dec 2026 09:37:11 +0100
+Message-Id: <179818783113.33409.4286109571757908554.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-25 14:15 +0700, Alexandre Hamamdjian wrote:
-> The LG LH500WX1-SD03 is documented as a simple DSI panel, but it needs
-> an init sequence, a reset line and two supplies. Give it its own schema.
+On 2026-12-25 06:07 +0100, David Heidelberg wrote:
+> The SMB2 charger has a second DCIN input, which boards with a wireless
+> power receiver use. Allow describing its plug-in interrupt so the
+> driver can react to it.
 > 
-> power-supply becomes vdd-supply (2.8 V) and vcc-supply (1.8 V). The
-> only user is the NVIDIA SHIELD Portable, updated in this series.
-> 
-> Acked-by: Conor Dooley <conor.dooley@microchip.com>
-> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+> Signed-off-by: David Heidelberg <david@ixit.cz>
 > ---
->  .../bindings/display/panel/lg,lh500wx1-sd03.yaml   | 66 ++++++++++++++++++++++
->  .../bindings/display/panel/panel-simple-dsi.yaml   |  2 -
->  2 files changed, 66 insertions(+), 2 deletions(-)
+>  .../devicetree/bindings/power/supply/qcom,pmi8998-charger.yaml         | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 
-Looks like valid sasihko comments.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
