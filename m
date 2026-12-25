@@ -1,105 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798217391;
-	b=cAPnlpY+5D3+V020t3zbdSowj9T+m4WD7Z7B2Sd//TaxbVPQiCAjic5adzttJRqFGygs
-	 l+Gg0XEOh25hxP2sCXcWfP8M1xqnK3LJuNPV3F0onU7f1QzY3VC4aYqbskrMC+i3Qo2+1
-	 qUKzMi13LFj1N9V+DAMeuHw55a+F9M/6FBrJ6kLqoZFlHnLM5g02bUqjW7ZxVaAGp9gGb
-	 zWVwQn+Wzx/Er0aF1EBoremCsSO33/GpDZQljjkYL+W0MQZf716coUTvMmQVqZxby0vRl
-	 IMlu0/zFi9GAkdQ4+LhRZtmw1dZC8YrHvuSiWEY7SDX3ruVS8gl1rsz8VlQ4fZfS1mg==
+	t=1798217400;
+	b=jlwUkNotcX2LtMLA15ljRLJslolUALeKT7hibSJgIORvyri5MNaTnybJrKonvK2Jh79E
+	 sd6PR4UnoUlhv7Lcw7ngqVsApUImPzLjc4L5Pnae/tV9VpRL2g1UWEgsGjYy6YfWW8lYK
+	 bMD2KQieCv+dpZ78Fqe25MbgLcHvI/0J0vRDNq+/+whpS5PQekRf+i9uytR7ZRjoFcBh8
+	 xdeSwMvBCRvF+ptgdz33xny4PCwVcf+G93ddjSmIObcG5CctgRBQE4UdwJoloz5qYk4Rg
+	 XBu5BUD0+DYnb2fDf/0K7/mCfRAosnbgc8irfqRvxKJdvhIYmgKu1OrY88L/SEunESA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217391;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hJYGQa+/KnvHd4u4OvoODxenOETUbrk/gedeJTijuoQ=;
-	b=5nR7QGOF/Kcbnd5igIhnlMQHeIBJxdcNX38Vigfb5z+saTnDHtvkRyW6zTuHalFBKexj
-	 sEUIwsC6nWpFsLQ+cvvA9nmV3/q9e3gcM+bXLlNXTQlqM3ImxDnaVpVNAQSIfxMxQsOQ0
-	 EDon801zGsJwCA1NK+SsfxM9UB76sCUp7AwOXl3o8bCasNTNNyUQlzpoH3a072bAo1IHM
-	 7IXyTCA7qDUE18f/cX3LD9dfMF+R4tWCNzqNkKDee0eH6zJTvUpUEh1ckYTUXs8Wtyb+k
-	 Ag3dj0RqesSFXe6NTbUdpRxUt9rmkUWqBrMs/5lpjf3muSdWqmG4/KoMx7ypwTm2SWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798217400;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lksYXARlI8oPvq3An0Mzvnh5Fkw/AQYIoJ7hWn164jE=;
+	b=tzzIofY8PUQA+W1OOQ2a6e3Uro+haKMkuLabmn4DBRy+iuLJHiTSPzwViFr8e7LKNEKw
+	 q8kLLSIyC9MmE6nLtiCv3bv5Yy9HfX3OzLv3hEAhEUqp6jIWluufqTPgr2FTu94gp1iBL
+	 3ux5Y4rTMBDuV+cSqekTAAoqitnaOB3FqQk1zJLZFYld7FwVBy52Wy1C2zKteLmmpuwHy
+	 BCuWMrteW+I+4lN97Yv6yX7fLfeyg0/2+PEAAsoHtM3UCn+j1glNDsM6bUGcLJsb7LUHx
+	 Yu2cqPDS4LwH6dRFGLpcWrEPuJp72hbFiFKHYztzRYBV6wfA4cpzueD00F4u24N/1OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oMHEQsgG;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EgANe/9w";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E669606A31A
-	for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 16:49:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E669606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01EDA606A31A;
+	Fri, 25 Dec 2026 16:49:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oMHEQsgG
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f5a03b2257so25218005ad.2
-        for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 08:49:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798217391; x=1798822191; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hJYGQa+/KnvHd4u4OvoODxenOETUbrk/gedeJTijuoQ=;
-        b=oMHEQsgGCL67J/Y9TPIw/gqiowW/R2Wn8l1EKAlDLryD1QIsRojQkvZdT8fjXI9mVN
-         nooeCRyAoPbz0ZraBo5Zy22VaI8WyQb5ei9Tcw6edYONXLaa2yllcUU9+ffbO4Tnkx0a
-         4aKuAYapOVYcXCOdyJ/VjW/ubrMndQhZWRsf4hPORSAHFbZ8RguRhXuvF1R7qASjUIXl
-         S54/yf1d513qKxnOAg4CMBZXql8KuXPaIbAN4BO57NDkPbDo1o48o1lRcOS6QIv0mtIv
-         tM7PfrDvjbd5aMU4rglJqe1Ie/WfASspA0ocgVmPqZodbIn8kMmEkMuJb3t8FAXD04hR
-         9oZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798217391; x=1798822191;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hJYGQa+/KnvHd4u4OvoODxenOETUbrk/gedeJTijuoQ=;
-        b=LXYIgqbC5Li/JzlWqj91cSQWal1dmbbQ0jMh605MmG3akVsCtZikdfpqwu2VgLMv83
-         HoewY45GkH8noWNhmv/qMXE3KTsHS1BI3w07gGABb+bDXYbE+s3GWVZzIMpJFyH9yHd0
-         XRHy3yAhprcOlVpM0UKLsKRvT2iYwcnQaduIMoc/bdAfCSu97xqjPqG/lSU5jDZa+6Uk
-         Fv/3eR/sPC/rvNQLgfB0bSCjY11c5OLilTbOjRmF3O1yTyDcaBnzCaA1WFYxcgF2L3Uo
-         DWOqBtwA+pJJk9g+L7U5ZbF6Y4o3RmGnLXjhMudqTfH7yE/YhccQFvqLYaI6iPM4RfYV
-         jhvA==
-X-Forwarded-Encrypted: i=1; AL+hErGPSKw9hePQ54+FzccfHcyZX7m21fMtL+2VYD40gQYDn5qxpxn8L4Ay0aXHSat/Y3fXBxsDrtTBZ6uS@vger.kernel.org
-X-Gm-Message-State: AB4q+uGflqyiTyNSQ5VtFMz1SH7VnY57Z+yGD2GGmwmoH/SZmX+AHmBm
-	98bqdQiWHT0zKBvqJxHkuFMLkZwxbdIc5n3vAVspn1NhT0uQikbykQ1tY3J2zn3n
-X-Gm-Gg: AZFdTZfKBk8hXNNJbUrMFP7QmaZZXcml1SYbwO1H0Z9t+Y/syHSk29aV2B6nYdmaGfl
-	KnzXjpKVdpL8snSamFTbEionX9tNIvoxgUxPZpBLBBbLM5SsUf09+qoSKIghW0lBVvraGPloOoR
-	ItegFGzX2G7JQFg03G0vxdSzgS6ub0pd5WSZelrY3C+zoMOUyDxbIA2w39SKnUAPUz1nL+cYP/x
-	Ki30ggWUEL9hX/0oH3GhQ3azC+r+zCiHBNNBVhQfD4wxDnvRoGM+hcFMkE2F5VoA3auMDCcjYmd
-	w0LFmGBRgEkPI3zRAJ9yMGrNBUFdGDfFzM0D2bkVT3h7uI7DOZ2Z+TbYkvrkfEavVEo0NRLe3ie
-	xZKFVkPDwVPzAFgTB2mm5aJorz5ZuDRRgbO2E5fXm9KByeDf1WupF+Mj/QtRbwUNGgmpn6zefcb
-	3msCmUaTr07YQ/WYNwrBSPYs+yiP09nWzeKq+55/ho0kVMqra1SUpAg15w+hH53Zmfbhx6xRjx5
-	cWKTd6m7fh2uN5AoOH+ud26Dhf2RNadabHj98l4AcL9Y8AvXdY3p7zBnGnvzVjZq3FjBZ2yCSq8
-	ISqtQ2bvIYEfIsWEOUf7IezQwOh09mQIWWNrBoYaMbLq7RmneVFhNGkrcqR4ACteOCSL2IaiLfQ
-	jaDdJxLXNpU4sKAx1pdJgrBtHWdV+gMrxMcFxkLJn6h8UU5X1JWErFEfK5VB6QUQpYaFFeZMva4
-	OOLmiG5l0/tKskQgqQAtYR+a66raYBUB8MkAUPpos70Kx8euny1imM+wk9MUx1gBXRnJQp
-X-Received: by 2002:a17:903:943:b0:2f5:317:6712 with SMTP id d9443c01a7336-2f77210dabemr113377155ad.7.1798217390586;
-        Fri, 25 Dec 2026 08:49:50 -0800 (PST)
-Received: from chuang-Aspire-AL15-72P.tail34016f.ts.net (2001-b011-e00d-d45a-d6f1-3f54-eb44-6fee.dynamic-ip6.hinet.net. [2001:b011:e00d:d45a:d6f1:3f54:eb44:6fee])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a0644bf3sm128151565ad.70.2026.12.25.08.49.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 08:49:49 -0800 (PST)
-From: Pin-Chien Chuang <1a2b3c4d5e17@gmail.com>
-To: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Rice Lee <ot_riceyj.lee@mediatek.com>,
-	Macpaul Lin <macpaul.lin@mediatek.com>,
-	Eric Lin <ht.lin@mediatek.com>,
-	Peter Wang <peter.wang@mediatek.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Koichiro Den <den@valinux.co.jp>
-Subject: [PATCH] arm64: dts: mediatek: mt8195: Set UFS lane count
-Date: Sat, 26 Dec 2026 00:49:38 +0800
-Message-Id: <20261225164938.890426-1-1a2b3c4d5e17@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgANe/9w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55BE61F000DA;
+	Fri, 25 Dec 2026 16:49:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798217399;
+	bh=lksYXARlI8oPvq3An0Mzvnh5Fkw/AQYIoJ7hWn164jE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EgANe/9wWLnREmHQ1nkRIhM46PqM8BxQZhFWNCYOsvrDXhdVAwgq0nvdhPPTAJyeU
+	 /Gnr/IpC5ZKCwkXzUMTCe+eUvC2+2ymLKJGVGpVi3uXpNsisJlq9NGJJPcgbCpocM8
+	 b2mIZ66n4JrcslWrXZ3o9LHtPb3PQ+aCX6kQFVmy2jTcZLDsplOAgv4ULokfrUE9Wd
+	 lduDHmmLInpgCCbI9QupDdAkVaeo/HDaEY7e8s8t9HDo4y7jnbqmmOvKtDSbK6BzJN
+	 W3WZejh3Aggkg0D5dX+Y9SGicnoUccEJdxG/JH0H8E++03sFkwaLAQl0V77wvJLjEI
+	 UPlayV0etE53Q==
+Message-ID: <sashiko-outbox-288347@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 11/11] arm64: dts: qcom: sm8750: Add CRM property to
+ dispcc node
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jagadeesh Kona" <jagadeesh.kona@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261225-cesta-sm870-dispcc-v2-11-236c24399aea@oss.qualcomm.com>
+References: <20261225-cesta-sm870-dispcc-v2-0-236c24399aea@oss.qualcomm.com>
+ <20261225-cesta-sm870-dispcc-v2-11-236c24399aea@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,59 +61,194 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 25 Dec 2026 16:49:58 +0000
 
-Since commit e72323f3b09f ("scsi: ufs: core: Configure only active lanes
-during link"), the UFS host controller fails to probe, so an ADLINK
-LEC-MTK-I1200 (MT8195) can no longer mount its root file system:
+Thank you for your contribution! Sashiko AI review found 11 potential
+issues to consider:
+- [High] arm64: dts: qcom: dispcc probes before disp_crm and silently
+  skips CRM ops
+- [High] soc: qcom: crm_send_cmd() deadlocks forever after timeout or
+  !cmd->wait vote
+- [Medium] clk: qcom: link failure with COMMON_CLK_QCOM=3Dy and QCOM_CRM=3Dm
+- [Medium] clk: qcom: stale parked_cfg breaks clk_rcg2_crm_recalc_rate()
+- [Medium] clk: qcom: kcalloc() freq_tbl leak in
+  clk_rcg2_crm_populate_freq_table()
+- [Medium] clk: qcom: runtime PM ref leak on error in
+  clk_rcg2_crm_determine_rate()
+- [Medium] soc: qcom: crm_get() drops device ref without device link or
+  crm_put()
+- [Medium] clk: qcom: ERR_PTR stored in crm_dev and unrolled ops
+  mutation oopses get_crm_drv()
+- [Medium] soc: qcom: crm_probe_get_irqs() requests IRQs before sw_votes
+  alloc and mishandles teardown
+- [Medium] soc: qcom: crm_probe_get_irqs() writes bogus IRQ_ENABLE
+  offsets for BW_PT_VOTE_VCD
+- [Low] clk: qcom: stale @regs member in struct clk_crm kernel-doc
+--
 
-    ufshcd-mtk 11270000.ufshci: Tx lane mismatch [config,reported] [2,1]
-    ufshcd-mtk 11270000.ufshci: link startup failed -67
-    ufshcd-mtk 11270000.ufshci: error -ENOLINK: Initialization failed with error -67
-    ufshcd-mtk 11270000.ufshci: probe failed -67
+commit a3aa0c5a1f6c01a280c449871695d79fabac1c92
+Author: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 
-The SoC has one UFS lane per direction. MediaTek's factsheet for the
-MT8395 (Genio 1200) lists the storage interface as "UFS 2.1, 1-lane" [1].
-Without lanes-per-direction, the UFS platform driver defaults to two
-lanes. That had no effect until the core started to compare the
-configured with the connected lanes.
+arm64: dts: qcom: sm8750: Add CRM property to dispcc node
 
-Set lanes-per-direction to 1. R-Car S4 had the same problem [2] and got
-the same fix in commit 8dc2615d5702 ("arm64: dts: renesas: r8a779f0: Set
-UFS lane count").
+This commit adds the qcom,crm phandle referencing disp_crm to the SM8750
+dispcc node so dispcc can control CESTA-managed display MDP clocks through
+CRM.
 
-Fixes: a28f98103890 ("scsi: arm64: dts: mediatek: mt8195: Add UFSHCI node")
-Link: https://www.mediatek.com/hubfs/Factsheet-Genio-1200.pdf [1]
-Link: https://lore.kernel.org/20260911073058.253000-1-den@valinux.co.jp [2]
-Cc: stable@vger.kernel.org # 7.2+
-Signed-off-by: Pin-Chien Chuang <1a2b3c4d5e17@gmail.com>
----
-- Tested on an ADLINK LEC-MTK-I1200 with v7.4. Without the property the
-  root disk is missing, with it the board boots. For the test the property
-  was set in the board file, which gives the same device tree.
-- mt8395-genio-1200-evk-ufs and mt8395-radxa-nio-12l enable the same
-  controller without the property. I could not test them.
-- The thread in [2] asks whether other platforms are affected. MT8195 is.
-- I used an AI coding assistant (Claude Code). It found the cause from the
-  boot log of my board, ran the tests and wrote the patch and this text.
+> diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/q=
+com/sm8750.dtsi
+> index a8e94e222f609..7de642fc7109a 100644
+> --- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+> @@ -3981,6 +3981,8 @@ dispcc: clock-controller@af00000 {
+>  			power-domains =3D <&rpmhpd RPMHPD_MMCX>;
+>  			required-opps =3D <&rpmhpd_opp_low_svs>;
+> =20
+> +			qcom,crm =3D <&disp_crm>;
+> +
+>  			#clock-cells =3D <1>;
+>  			#reset-cells =3D <1>;
+>  			#power-domain-cells =3D <1>;
 
- arch/arm64/boot/dts/mediatek/mt8195.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+[Severity: High]
+Can dispcc probe before disp_crm and silently fall back to non-CRM clock
+ops?
 
-diff --git a/arch/arm64/boot/dts/mediatek/mt8195.dtsi b/arch/arm64/boot/dts/mediatek/mt8195.dtsi
-index 9aaf8b6edcb5..6f96f89eab5d 100644
---- a/arch/arm64/boot/dts/mediatek/mt8195.dtsi
-+++ b/arch/arm64/boot/dts/mediatek/mt8195.dtsi
-@@ -1489,6 +1489,7 @@ ufshci: ufshci@11270000 {
- 			freq-table-hz = <0 0>, <0 0>, <0 0>,
- 					<0 0>, <0 0>, <0 0>,
- 					<0 0>, <0 0>;
-+			lanes-per-direction = <1>;
- 
- 			mediatek,ufs-disable-mcq;
- 			status = "disabled";
+of_supplier_bindings[] in drivers/of/property.c has no entry for qcom,crm,
+so fw_devlink does not order disp_crm ahead of dispcc.  Both drivers use
+module_platform_driver() and drivers/Makefile links clk/ before soc/, so
+built-in disp_cc_sm8750_driver probes before crm_driver binds.
 
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-2.34.1
+When disp_crm has not bound yet, crm_get() in drivers/soc/qcom/crm.c
+returns ERR_PTR(-ENODEV) instead of ERR_PTR(-EPROBE_DEFER), and
+qcom_cc_really_probe() in drivers/clk/qcom/common.c logs the error from
+qcom_cc_register_crm_clks() without returning it.  disp_cc_pll0 and
+disp_cc_mdss_mdp_clk_src then register with direct-register ops instead of
+CRM ops and attempt direct register writes on CESTA-managed clocks.
 
+[Severity: Medium]
+Does building with CONFIG_COMMON_CLK_QCOM=3Dy and CONFIG_QCOM_CRM=3Dm fail =
+to
+link vmlinux?
+
+COMMON_CLK_QCOM in drivers/clk/qcom/Kconfig has no dependency on
+QCOM_CRM || !QCOM_CRM, while include/soc/qcom/crm.h exposes the non-stub
+declarations under IS_ENABLED(CONFIG_QCOM_CRM).  Built-in clk-qcom.o then
+calls crm_get(), crm_read_lut(), and crm_write_bw_vote() from crm.ko,
+failing the link with undefined references.
+
+[Severity: Medium]
+Can a failed CRM bandwidth vote leave rcg->parked_cfg stale in
+clk_rcg2_crmb_set_rate()?
+
+clk_rcg2_crmb_set_rate() in drivers/clk/qcom/clk-rcg2.c updates
+rcg->parked_cfg before calling clk_rcg2_vote_bw() and does not restore it
+on error.  Since clk_change_rate() ignores the set_rate() return value and
+immediately caches clk_rcg2_crm_recalc_rate(), CCF records the failed
+target rate as the active rate.
+
+Also, clk_rcg2_crm_determine_rate() populates rcg->freq_tbl without
+initializing rcg->parked_cfg, so calling clk_round_rate() before the first
+clk_set_rate() makes clk_rcg2_crm_recalc_rate() return freq_tbl[0].freq
+instead of the current hardware rate.
+
+[Severity: Medium]
+Does clk_rcg2_crm_populate_freq_table() leak rcg->freq_tbl on unbind or
+rebind?
+
+It allocates freq_tbl with unmanaged kcalloc() in
+drivers/clk/qcom/clk-rcg2.c, and disp_cc_sm8750_driver has neither a
+.remove callback nor .suppress_bind_attrs =3D true.  Unbinding or unloading
+dispcc-sm8750 leaks the table, and rebinding overwrites rcg->freq_tbl with
+NULL in clk_rcg2_crm_init() without freeing the previous allocation.
+
+[Severity: Medium]
+Does clk_rcg2_crm_determine_rate() leak a runtime PM reference when
+pm_runtime_get_sync() fails?
+
+When !rcg->freq_tbl, clk_rcg2_crm_determine_rate() returns ret directly on
+pm_runtime_get_sync(dev) failure without calling pm_runtime_put_noidle().
+That leaves usage_count incremented and prevents dispcc and RPMHPD_MMCX
+from runtime suspending; using pm_runtime_resume_and_get() would avoid the
+leak.
+
+[Severity: Medium]
+Should crm_get() retain a device reference or add a supplier device link
+to disp_crm?
+
+crm_get() in drivers/soc/qcom/crm.c calls put_device(&pdev->dev) before
+returning crm->dev, and neither crm_get() nor fw_devlink adds a
+consumer-supplier link.  Because disp_crm is declared after dispcc in
+sm8750.dtsi, disp_crm suspends earlier during system suspend, and dispcc
+keeps an unreferenced crm->crm_dev pointer that would dangle if disp_crm
+is removed.
+
+[Severity: Medium]
+Can get_crm_drv() dereference an ERR_PTR after a probe retry or rebind
+where crm_get() fails?
+
+On an initial successful qcom_cc_register_crm_clks() call,
+qcom_register_crm_clk() mutates static disp_cc_mdss_mdp_clk_src_init.ops
+in place to &clk_rcg2_crmb_ops without restoring it on probe failure or
+unbind.  If a later probe fails crm_get(), qcom_cc_register_crm_clks()
+stores the ERR_PTR directly into static crm->crm_dev and
+qcom_cc_really_probe() continues registering the clock with the mutated
+ops.
+
+A subsequent clk_rcg2_vote_bw() -> crm_write_bw_vote() -> get_crm_drv()
+call checks only if (!dev) before dev_get_drvdata(dev), oopsing on the
+ERR_PTR.
+
+[Severity: Low]
+In drivers/clk/qcom/common.h, the kernel-doc comment for struct clk_crm
+documents a @regs member that does not exist in the struct definition,
+which causes a W=3D1 kernel-doc warning.
+
+[Severity: High]
+Can a single CRM completion timeout in crm_send_cmd() permanently deadlock
+subsequent clock operations?
+
+clk_rcg2_vote_bw() submits CRM_ACTIVE_STATE votes while CCF holds
+prepare_lock.  In drivers/soc/qcom/crm.c, crm_send_cmd() sets
+vcd->sw_votes[irq_idx].in_progress =3D true, and only crm_vote_completion()
+in crm_vote_complete_irq() clears it.
+
+If wait_for_completion_timeout() times out, crm_send_cmd() wakes waiters
+without clearing in_progress under drv->lock, so the next CRM_ACTIVE_STATE
+vote blocks forever in wait_event_lock_irq() while holding prepare_lock.
+
+Likewise, any CRM_ACTIVE_STATE vote with cmd->wait =3D=3D false sets
+in_progress =3D true, but crm_vote_complete_irq() skips
+crm_vote_completion() when !votes->cmd.wait, leaving in_progress stuck
+true permanently.
+
+[Severity: Medium]
+Can crm_vote_complete_irq() dereference a NULL vcd->sw_votes pointer if an
+interrupt fires during crm_probe_get_irqs()?
+
+crm_probe_get_irqs() in drivers/soc/qcom/crm.c calls devm_request_irq()
+without IRQF_NO_AUTOEN and enables hardware IRQs for earlier VCDs before
+vcd->sw_votes has been allocated for the remaining VCD types.  Because
+crm_vote_complete_irq() iterates over all MAX_VCD_TYPE entries, an
+interrupt firing mid-loop can read a non-zero IRQ_STATUS and dereference
+vcd->sw_votes[k] while it is still NULL.
+
+In addition, crm_vote_complete_irq() hardcodes num_irq =3D 1 for
+BW_PT_VOTE_VCD, so if hardware reports num_resources =3D=3D 0 (making
+devm_kcalloc() return ZERO_SIZE_PTR), a pending status bit will
+dereference ZERO_SIZE_PTR.  Also, if crm_probe_get_irqs() fails partway
+through, IRQ_ENABLE_BIT writes already made to hardware are never cleared.
+
+[Severity: Medium]
+Does crm_probe_get_irqs() write IRQ_ENABLE_BIT to unrelated MMIO offsets
+when BW_PT_VOTE_VCD has more than one resource?
+
+crm_vote_complete_irq() and crm_send_cmd() treat BW_PT_VOTE_VCD as having
+a single shared IRQ register block at index 0, but crm_probe_get_irqs()
+loops k from 0 to vcd->num_resources - 1 and writes IRQ_ENABLE_BIT to
+0xa8 + k * 0x10.  Whenever NUM_OF_NODES_PT > 1, this writes into unrelated
+DRV register offsets and past CRMB_PT_TRIGGER at 0x100 for k >=3D 6.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-cesta-sm87=
+0-dispcc-v2-0-236c24399aea@oss.qualcomm.com?part=3D11
