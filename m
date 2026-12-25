@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798201605;
-	b=qPMHdgxNBTS37P/Osd5D/HxopO/jSgbiLi13i1Et3xSo6PgQXWKP5vfmQtI5TAqEKpD9
-	 pKyz0G8XLouKLe/9kmLFZgOWP0YGQRgJ620jhOms1SuZWVX3Y38tWpIFLnmAOaZojRsd0
-	 aAWd7t1CvvH41Rg+WCZtxGQ0hdE2g8ZSh4aykgE+Ks2LDkUHfDWx3uvMcvLhbr2/zmhDa
-	 X/gx42VdTWgHpSShNPbqmW614WL8SsLslrehXbFLTVRjVeu74MKKKCIO6dhsZt/0YUYNR
-	 o0D5ljD013R3zi26DlCZdh3F4EMiodhTypJ/eFabX++kFytVtpwkPB5k4r+Qd9AWb+g==
+	b=3tgW/YMCCL73HwlGqVGRg+t94VDr9jYb3yuocZGYtyJ1xzxdg9tgxU6MZfbPy+ObTeIy
+	 d60dw/USJ80NhGkjzsyK3n+l8M+uE2IoovMnJ3VbnSqProkWGCRUqAbrpvXI55IHohkrj
+	 neth7QrRnK/+zW8CydTAdSd3kc7cuHI0t2hyi6Do/zka/LTa+vzTOMc8SYvrLY3rMzv8P
+	 yMZrD51FLMelxKfl+pvz1BB5e+zddnx5i9QQB5WLnhLY0Bfu4LdxBTA3Iii9zBZwgCSJi
+	 GwE34rvcLq8Q45vPPRnTA6Z7xrdLcdEYjmWSxmByCXP/DZMGm47DPY37+bpgr3yX3Mg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798201605;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jG2pu/j+p2V8yedRTkOxrQq0O07QPfoQlJOawW1Fxek=;
-	b=mhQ06N4u233mOgt4M2lKTSFbqyh4E34Rx0CAK4t88MH549yrZCFwmucWtSv0KMeOQt2H
-	 5C0lKtWS1cuZcNVhRdf1ugIY4pFGr4XWxB/3qjl6JE0qd4QmYmAEIKkEIMlZkQ+QfvBpP
-	 +37x0Old90Kd1B3bVEA/V1xQbOq8d5OkemiwJcHkjfawxUDvEXkJdq0DE7rXVCjNVKZux
-	 okx6h89ZhnJxoM2mwMCE6KC6/JxrYNg5JdIHT9wnG4gELwAzz/N4AGpP6bSjUCNVtk6MC
-	 oEQ7J/7wyFNPXVyPbGaEh9vCjgAQKIrR9FSVxD0LuVDt9DDCR2EhSYfgEzBXCcU6D+A==
+	bh=oz/SEZLYoA8NQ8j8mautymFSHiwHAvlQvvVLhkd2/pM=;
+	b=FsPH7PvsyNYOHX/0K+3VnhhdwKj4Ps+sK71OE7Sag6dA3cOlQcu6xCWxUXDOst7uPl8f
+	 2pxOxTq4K1o4ia0hX4XUEnrxuJvb9RbrcSZBJujyZy9hDj9Mx5mmZkC2iy1KimaJ9G6xC
+	 bm/G69qg+zSgekZb/rwBy0pQaUMKdQV1NeViPUBTYm+bcD9mSx8k5d0c3+gejmspMSjzg
+	 44jkRn70JdW6IL+RUdAFxjF7ss1Kr+RhTywFNaOTuAHbpxfXsVPSxnxFTAIaz5uPZVnsH
+	 +qaY+32DysNlq/SG8FHHbp4KFKUfjtwI8m7D0/oPXpLMRiriq9uthg5CqgdHNCTHG5w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+j5sS+J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGxAgCZf;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB73B606A323;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B36606A326;
 	Fri, 25 Dec 2026 12:26:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+j5sS+J
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGxAgCZf
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798201605;
-	b=TsXQ2Js3prtBG/wPoC6MXsFoRcxrP7LqG5xmZTIiPsO5w6BlDTVnKP72LXS8X9YI2IQp
-	 5pezwQtdEngqsPsm7h/pZs5Z5SNSVDTARvZTo2FW8UWNUFm+ok8o2Tp73IfhCKU8tBQ7R
-	 xHaYm9xePRwuaAti8tHUjQG7Ahcwx5Ol9eJypU5MfC0wE9QT1POaJCkeP4ZtVJZ9spFnU
-	 +6zdIWshVtTle8eh/M3ovJZUFxSuln1XuLOa2k8euKssOZN2esI9uP6BYg4gpx+wL/QZf
-	 ZrXev/PH/h7/Z+rg5CPmoD5ZtQwN6xR7ToS6tlhLLuK24yWRRYAd6RIKnKlxpWKgJYA==
+	b=TqStMsE2SFNKe/BEEzgJcP3HfjqOjBGwzD7nbkGhUenJp4h8VcAXkUi/zr9DkeWyo1rO
+	 OtaAu+8T0sKHOOQmvsfwPKJ7NgQ9EMQfIMI5knK9kWyL9ybs/UmJPYAPv+AnQdGUFHUBC
+	 d2evDgYm1XMNGsd5ljEjRBMVFedbjlEuSSquSGavI6ukMIq7+u/udCqzNbst6PtIkE/ge
+	 UOMxzjJk9jTQF/89yod/VmYfwNf3FeRqMQmmdweauPFI/1Od/mZCrprqGYs+0gSbraV8i
+	 F2MgjSCDVK3/oKrC81NojCTFibhI87qeQ1rtWbpBR7uiYGkb8zOpW8a4yBp+LjjQ4XQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798201605;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jG2pu/j+p2V8yedRTkOxrQq0O07QPfoQlJOawW1Fxek=;
-	b=ypwxIppOsBJjLlZg82wLC15iKyvb2XGm4HTGx8vTen2rJiFG/vb5Eas5bLZPPyZoN+gK
-	 /blYdnWTBagNav/ifCBNLCsQBttFco6mgvsfabOSyHugcolRb4RnQt39GDjUIDP9K+0L+
-	 9dGIiOaURUtysCG04ZQVN01N803vZEJ1Xfoegv4Ql9WkRkoxjzhvNa8LM9vDMvnL+ZRR/
-	 fRz99fZ5HDmResbLJgb+kkfSml0haCv6qsbPFff/KT5OYFmZScl9Vz0lVblYv79yi2kvW
-	 XsLgT1onf2H0AKHDSiz2Whv7cpdMY+nBAzvhrN7594CaPXtkk2RawRHVYaKnL/6lRwg==
+	bh=oz/SEZLYoA8NQ8j8mautymFSHiwHAvlQvvVLhkd2/pM=;
+	b=VxSEEX+v9zFx2/SCQirKfNqXoiKokrv/VQLne2gOt7PNzhTm98t9yYt2io2rbiehqloo
+	 u9fKTOBPycXCjYWxPULc2PtqRjVtqkEgG7FvBFFlSjsWYBpd+aE9Y49q/Di7nvokSpvh/
+	 W/f+wNvF71ggWlUroWog/ogalUOQpDEJMRNc3jsiLFCTWtSPn2+puKvUMK7Kvq7HZ4bKb
+	 niHDfZoS43My39M+e3tcWv4Xrphbo+5RjFxD1ClgthYfcduwnJfPr58jOGwB0r/iI9KTV
+	 QjM6ip2vI6J6XjelT7DSsy6ZrqQLytdguDQ17rkyWJkhYAd1ZGnj0sm0XBV5AR37emQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AB0EB1F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id E78B31F000DB;
 	Fri, 25 Dec 2026 12:26:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798201605;
-	bh=jG2pu/j+p2V8yedRTkOxrQq0O07QPfoQlJOawW1Fxek=;
+	bh=oz/SEZLYoA8NQ8j8mautymFSHiwHAvlQvvVLhkd2/pM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=k+j5sS+JLjKJA7cNU4wyGwOOxicB7Drrt6uY0lOQC2va6JNTaNr/O7y4bN1rD+Lkj
-	 OQFySJkzENCVDs3bvx+bvF6gAaibGWiH0decV5o2oeHux8ZvvE8B1pbY1zlQNOc42l
-	 QXtT7i+rR5D/je4tsmfc6r8AUYLPLl0lm3j28FO1H6ElEDzaIEx2mXnMGoTHZ5Xh6s
-	 3kdCwBnYLNP+ciYeQCSfsu8CRSCOax+1WPlcfpJSRA4YcFRgnUXWOdTV9G1v6KcCm1
-	 FUfvvExMLWQ9GsTA4UHYyUnlzzwHCHeTINVwcnm/QrZNv8RvvHqwTJhTyu23v0kdBL
-	 suyvpbsFssvBA==
+	b=mGxAgCZfOabpdB/V/vHE3MqvWUEWUsSCJh8t/uJJFt1Sd2g2O8U3ijI8s52lZ5f5U
+	 TFduhr8u5ZkhP6letIpToX2Mjtm21IRDhgNZxY7XkWhSJlcvuCna1mAcv1u9I/ocN7
+	 tnZcMImC61Te4Pk7I1HHgdwypABTOZQUNl8HB6ZSVdNUawXiPpkgLfwnjDM+F/BWWG
+	 YRj7joko6LI6S8HnZZsKEpujJINRJDXaPxF1cPMuidANM+mHwBaRci0RLN4mqOTEMe
+	 WvYfTkG+nBKFJ4PWpeLwYd3MHJ9IkYyGGrNVzUmQ83ZypVvikKjEo+mnIpzXF0Z0I8
+	 jNleNC6KIeOtg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3B6935796D;
+	by lkml.kernel.org (Postfix) with ESMTP id 7888557972;
 	Fri, 25 Dec 2026 12:26:44 +0000 (UTC)
 From: Nizat Mikayilli via B4 Relay <devnull+nacht.dxdmail.cc@kernel.org>
-Date: Fri, 25 Dec 2026 13:26:42 +0100
-Subject: [PATCH v2 1/4] dt-bindings: display: panel: anapass,ana38407: Drop
- vddio-supply
+Date: Fri, 25 Dec 2026 13:26:43 +0100
+Subject: [PATCH v2 2/4] drm/panel: anapass-ana38407: Drop vddio supply
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-gts9wifi-enable-display-v2-1-9753842637b4@dxdmail.cc>
+Message-Id: <20261225-gts9wifi-enable-display-v2-2-9753842637b4@dxdmail.cc>
 References: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
 In-Reply-To: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -99,11 +98,11 @@ Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Nizat Mikayilli <nacht@dxdmail.cc>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798201602; l=1428;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798201602; l=2972;
  i=nacht@dxdmail.cc; s=20261004; h=from:subject:message-id;
- bh=2uiXVSzCig/kCtEgKtTSqJjl5WbolnE2MRnZBOF+OmY=;
- b=Gu/Ls1n1AlaLHVQF7neiHEDI7qKAj3J+A+WDq7D9rtyECIU+gdzwuoyXJY4Xk/S0vKoS9xqft
- gXWuLFkYvdYA82OUlLTLUIi704ofrqGCqL9VlXqG6EogimBTJAW1lJ8
+ bh=r8Kpq0FyYjr4WPPibpoKhUuaFQ6FF3a4URdtu2Z1elw=;
+ b=Z6Bj9NjfB01DGc1rbCvzqq5G0cx1D4xWvmb/PNbOKWqG2ga9etLGbYznbNeaCIod87PL0HZR7
+ XM2GGF1X2NdCD6dx2gRgXc23pP8zn6yIadbYVk9yLKiNktYdh0g3kRg
 X-Developer-Key: i=nacht@dxdmail.cc; a=ed25519;
  pk=Kay3P3pOJq5klUD+0/I8QX8JGOh0CeQXEwRVv7CMm4k=
 X-Endpoint-Received: by B4 Relay for nacht@dxdmail.cc/20261004 with
@@ -116,44 +115,85 @@ From: Nizat Mikayilli <nacht@dxdmail.cc>
 
 The panel node in the vendor device tree of the Galaxy Tab S9 Wi-Fi lists
 only one supply, which the binding describes as vci. The panel also works
-with L12B, the vddio-supply in the example, turned off.
+with L12B turned off. The binding example used it as vddio-supply.
 
-Drop vddio-supply. The binding is new in 7.5 and no device tree uses it
-yet.
+vddio-supply is gone from the binding, so the driver would only get a
+dummy regulator and a warning. Request just vci, as a single regulator.
 
-Fixes: 175aac4cfd77 ("dt-bindings: display: panel: Document Anapass ANA38407 DDIC")
+Fixes: ca92eaa7e716 ("drm/panel: Add driver for Anapass ANA38407 DDIC")
 Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
 ---
- .../devicetree/bindings/display/panel/anapass,ana38407.yaml          | 5 -----
- 1 file changed, 5 deletions(-)
+ drivers/gpu/drm/panel/panel-anapass-ana38407.c | 25 +++++++++++--------------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/display/panel/anapass,ana38407.yaml b/Documentation/devicetree/bindings/display/panel/anapass,ana38407.yaml
-index 7811ea355026..a5903cdbc5c0 100644
---- a/Documentation/devicetree/bindings/display/panel/anapass,ana38407.yaml
-+++ b/Documentation/devicetree/bindings/display/panel/anapass,ana38407.yaml
-@@ -29,14 +29,10 @@ properties:
-   vci-supply:
-     description: Analog voltage rail
+diff --git a/drivers/gpu/drm/panel/panel-anapass-ana38407.c b/drivers/gpu/drm/panel/panel-anapass-ana38407.c
+index dbacdc658495..859608650e42 100644
+--- a/drivers/gpu/drm/panel/panel-anapass-ana38407.c
++++ b/drivers/gpu/drm/panel/panel-anapass-ana38407.c
+@@ -23,15 +23,10 @@ struct ana38407 {
+ 	struct drm_panel panel;
+ 	struct mipi_dsi_device *dsi;
+ 	struct drm_dsc_config dsc;
+-	struct regulator_bulk_data *supplies;
++	struct regulator *vci;
+ 	struct gpio_desc *reset_gpio;
+ };
  
--  vddio-supply:
--    description: I/O voltage rail
+-static const struct regulator_bulk_data ana38407_supplies[] = {
+-	{ .supply = "vddio" },
+-	{ .supply = "vci" },
+-};
 -
- required:
-   - compatible
-   - reg
-   - vci-supply
--  - vddio-supply
-   - reset-gpios
+ static inline struct ana38407 *to_ana38407(struct drm_panel *panel)
+ {
+ 	return container_of(panel, struct ana38407, panel);
+@@ -142,9 +137,11 @@ static int ana38407_prepare(struct drm_panel *panel)
+ 	struct ana38407 *ctx = to_ana38407(panel);
+ 	int ret;
  
- unevaluatedProperties: false
-@@ -55,7 +51,6 @@ examples:
+-	ret = regulator_bulk_enable(ARRAY_SIZE(ana38407_supplies), ctx->supplies);
+-	if (ret < 0)
++	ret = regulator_enable(ctx->vci);
++	if (ret < 0) {
++		dev_err(panel->dev, "Failed to enable vci: %d\n", ret);
+ 		return ret;
++	}
  
-             reset-gpios = <&tlmm 125 GPIO_ACTIVE_LOW>;
-             vci-supply = <&panel_vci>;
--            vddio-supply = <&vreg_l12b_1p8>;
+ 	usleep_range(11000, 12000);
+ 	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+@@ -157,7 +154,7 @@ static int ana38407_prepare(struct drm_panel *panel)
+ 	if (ret < 0) {
+ 		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+ 		usleep_range(15000, 16000);
+-		regulator_bulk_disable(ARRAY_SIZE(ana38407_supplies), ctx->supplies);
++		regulator_disable(ctx->vci);
+ 	}
  
-             port {
-                 panel_in: endpoint {
+ 	return ret;
+@@ -186,7 +183,7 @@ static int ana38407_unprepare(struct drm_panel *panel)
+ 
+ 	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+ 	usleep_range(15000, 16000);
+-	regulator_bulk_disable(ARRAY_SIZE(ana38407_supplies), ctx->supplies);
++	regulator_disable(ctx->vci);
+ 
+ 	return 0;
+ }
+@@ -257,10 +254,10 @@ static int ana38407_probe(struct mipi_dsi_device *dsi)
+ 	if (IS_ERR(ctx))
+ 		return PTR_ERR(ctx);
+ 
+-	ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(ana38407_supplies),
+-					    ana38407_supplies, &ctx->supplies);
+-	if (ret < 0)
+-		return ret;
++	ctx->vci = devm_regulator_get(dev, "vci");
++	if (IS_ERR(ctx->vci))
++		return dev_err_probe(dev, PTR_ERR(ctx->vci),
++				     "Failed to get vci-supply\n");
+ 
+ 	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
+ 	if (IS_ERR(ctx->reset_gpio))
 
 -- 
 2.56.1
