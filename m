@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798228152;
-	b=JRPyA2FpCxi2CZMkd4s7N9E6QR6irLkNXdqAFSiuioH2VneKJBgDqr3YcQz6o7zlSiJy
-	 X5TyXsmzkgAHjxxyMxtnnnk/y15d0f/4VOj5O3a8vsWjohKB5hRp26QjgP4P8jdPd0Ty5
-	 9l33Zm/yyPYi7aKmy7g1KP84nIRltKFGF86HdF4SghtAp2e+0Ixx2SLHgjKcYdYtHcINo
-	 awLHKHuvQfyNP30A9jSJU9m5W+OgOaA2bRm3L/XkQkdBy2YJX6vFNXd8ij5QJe9meVPLz
-	 nuh3wsaBUNk0HV8UTp1YB27SKq9+OCRaD3eAQPxcuDytGJcF0a0JxIiLx2Hog5k76eA==
+	t=1798230668;
+	b=3JnkvMxIelhF0lfEFONWcdBftO+7Yp+ODFBD6k5fy+vzjcy+81cvpGnFoC9cRCV3eTCV
+	 AuWm2D+Pn8abG6Ug+8bjcZnfmIC5j5+NU2nTigT1NVVPMRpAckoHsLdqc7V8pIyPnGAVi
+	 +G2wFGtDYKQlswMNSgP47zs06revVKJk88o/0yGD9TXYTFioxrrQGU5I/pcxKV67f2Cqt
+	 OY6UeeHeogGsrOeXK1mmB57nxcYD8IIUyh5D/GGQjfM/9GIBTyepaV9JV71KJLl0yGxam
+	 7QZ3apaaAeuhqNAEj5YbcM97mW2xPicCuSEaVOsUFww8wI+6Vr/ZUR6r4ombcge+F/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798228152;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=p0Bw4B7/E8LG2tnnkSoIKoVhW60LTxStLpqAoWqcLTw=;
-	b=PmbjDYPQnsgkBXh2HoQr2aTrsnNTQDvZ0ZXFSvhSFH2hv+OC073u4PtM1uDMiKWSMUQq
-	 DRccX5o9tf/huMVWX2a6T4qtv/SR0tWn36b0zfpOlKDp09/2rTcWBTj2HirgqBnexAEhP
-	 J3+wCiHBoZgqNBXK5m1R/9eoGvzyT+2DWaDbKgeilQXnwvEBWtu2957b+IAGokzE4dTO6
-	 hknKKYtA/RVm/l08mGYqXFV0QSrN+R2yuNk4bX1c2WV2znJ7s7CvsIAxUp1OI7Mutno2J
-	 f0xU0FxvVH4OvwIq5eAmEYKo5GSpSZ6FaYY/9REl5XuaonbcgqjF0VWX+Z9T5MUn8LA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798230668;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:
+	 References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=G/7cB/MM86QyGZ7E3JyBxK8rDlMz1lAy5E5fdHVgeI8=;
+	b=AvW7D6sCGuydOnOSKkCdBIzt3PsV+XOMXI0HCQMbe3clZp4StOSpBWYnwEXjYhDqYQGY
+	 CrTMlm/DU4N67Lh7KLFE3f4NXFfqOuqmrBH34CDjsXVxSedQhJrx+Of16Pl23JSl4dxVk
+	 tBuIrVtcSDF//OJOfajHoUeaizEyk6b9BD6A7vhhhYwQJsro+pLaOw+GPx7NwTqnAm5gn
+	 mS9TQ8LyMDhXM/Cs5Plh5AhtTW5jxY6I93sFJ/+g3ttjbFH8fPl0x2lxRZ0mXyOH2nLD1
+	 a4gxDhLFU5sqEaqCqRBiaGLAdbx5pb7qAxKmR8k6ISeT+Y/jJtPkiiBfE+ldLlEhROQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBGGEqNB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mainlining.org;
+	spf=pass smtp.mailfrom=mainlining.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=aaWEGHLz;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=Bdlmv1lE;
+	arc=none smtp.remote-ip=5.75.144.95
+Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60D7606A31F;
-	Fri, 25 Dec 2026 19:49:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D47E6606A31A;
+	Fri, 25 Dec 2026 20:31:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D47E6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBGGEqNB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 072721F000DA;
-	Fri, 25 Dec 2026 19:49:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798228152;
-	bh=p0Bw4B7/E8LG2tnnkSoIKoVhW60LTxStLpqAoWqcLTw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NBGGEqNBSTbbxiitUnfZOSG3/7/rBcyC4lUuGSh3aeUOHZjnVe4M0D5O1Gwb8d4mE
-	 oh1q4T1liNZBDo8YInbHgLLs/YZePKBHEzRuCrXudLLvnGSQJ536Kla7UrtNGn7zTG
-	 Wawd4GZc71cpUkDP3h8IO38ENirjGEmv1R44fP7k8qiQfTNvVVZfaG4WK+TLhlUWKJ
-	 LEoN1ZN/WJq6Cb+9LMj5aTkpl5O2w1uMuOODFDNkdAHDDJyOrqOHZVV7vAW6zf5DAf
-	 6suO2AL5Dsi15ZK3vzdvInh60FLW5X7d0c8Ghih5zt9I1mD2fFuGSSr60eLNx48y7A
-	 f74Kj/OpnDmMA==
-Message-ID: <sashiko-outbox-288411@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] power: supply: qcom_smbx: Configure the DCIN
- input
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "David Heidelberg" <david@ixit.cz>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225-smbx-dcin-v2-3-fc07f2c9d1ab@ixit.cz>
-References: <20261225-smbx-dcin-v2-0-fc07f2c9d1ab@ixit.cz>
- <20261225-smbx-dcin-v2-3-fc07f2c9d1ab@ixit.cz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=aaWEGHLz;
+	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=Bdlmv1lE
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=Message-ID:Subject:To:From:Date; t=1798230659; bh=G/7cB/MM86QyGZ7E3JyBxK8
+	rDlMz1lAy5E5fdHVgeI8=; b=aaWEGHLzmTqMK2hoMjoBqkPu6bR+NN+RZphNStGh30mQLuWwHE
+	ZUjscFigikWlPtlqZwORE4Bc6DG0vAFsJ3AA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=Message-ID:Subject:To:From:Date; t=1798230659; bh=G/7cB/MM86QyGZ7E3JyBxK8
+	rDlMz1lAy5E5fdHVgeI8=; b=Bdlmv1lEYp1IuQrB3ohpe2LfQ6iFcLoAC2zCOZboxroFvJtoMp
+	jUKZ2xYR1XXj25ZbpEI5tvSmC5tI+F1ULhxFcSBzICK5Y92Y4WgsLDawkYOg0gcPaP5XMuTEs06
+	gBW+52Lzk6zWulWJqTRm8FUy0KjxCSwzijebpTauT++THdBvG/xxs42R4x2J0OiS5AT4yEIC69E
+	BPHV2fwJDZhfoOFCbTZA4KJOnvlYy0hPT0rWUxYiN9/zxFPcCDLMDfTX+tcxgdAHXNlcM7mCvLs
+	Q5PEVTvuEXvu7/HAT5559mLetdd/21i5uWXR6ni1Iu8rXvZKFcWX1WScpjgBDO7cn5A==;
+Message-Instance: m=1; h=sha256:uVpmym8ItIZda1fPDELnXzuT2TJghM9OL36n1NBd
+	Fjg=:vN8dUvOoB7O+n5EbWcO8vDFd4iElkbrKWuQS445KuB4=;
+DKIM2-Signature: i=1; m=1; t=1798230659; d=mainlining.org; mf=PGJhcm5hYmFz
+	LmN6ZW1hbkBtYWlubGluaW5nLm9yZz4=; rt=PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PHJvYmhA
+	a2VybmVsLm9yZz4=,PHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5kZXY+,PGRldmljZXRy
+	ZWVAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==;
+	 s=v2-ed25519-20261206:ed25519-sha256:4bvK8PBBgEqjRXNlT2A3BkmI3GBX6bM+g7sr
+	x9n6fpUzJwTVgJZEKpUsGD251Jk1Xvex6rNaJEyI5LhCynfGDQ==|v2-mldsa44-20261206:
+	mldsa44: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|
+	v2-rsa-20261206:rsa-sha256:GrOzcqmUw0Xr+mX/qBCTHfpLqP4W/NNKZnbTA7B15U+cFzZ3
+	n4scXYGsWWykR//0+GWnAhgk4gIcSWp6aIvdMdr5cYO52T6Kncc+AOsuCtv2cG233JMp7w9l
+	6CXMSyNgiOtM3mpixkwJzY6vPrYNLluqtM1Mk6LRh05zKdm8y5hCr/JjhhPvJNSFT17T4aun
+	0wdFCKusUKuvXJr4NvGvJuZzLaY/1DI/59Asqw630VJv7bp89B9YMBOCdQrzIOL6hc4CoCLS
+	hOPqmr9UOG0lNdGnpHWalkEFs7tiwHvjUq93zumaofgttvzHGQuU73TQ6wrQMjfDlSAfEMj1
+	xx6IuQ==;
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,190 +115,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 19:49:11 +0000
+Date: Fri, 25 Dec 2026 21:30:59 +0100
+From: =?UTF-8?Q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?=
+ <barnabas.czeman@mainlining.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sdm450: Add initial support for
+ Samsung Galaxy A20s
+In-Reply-To: <sashiko-outbox-288398@kernel.org>
+References: <20261225-a20s-v2-0-bb6af1d21315@mainlining.org>
+ <20261225-a20s-v2-2-bb6af1d21315@mainlining.org>
+ <sashiko-outbox-288398@kernel.org>
+Message-ID: <88fbdea7ed12cab52863c9192773526d@mainlining.org>
+X-Sender: barnabas.czeman@mainlining.org
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] power: supply: qcom_smbx: ambiguous CURRENT_MAX and type with
-  multiplexed DCIN
-- [Medium] power: supply: qcom_smbx: inconsistent checks in
-  smb_get_prop_input_present()
-- [Medium] power: supply: qcom_smbx: unserialized race in
-  smb_set_input_suspend()
-- [Low] power: supply: qcom_smbx: dcin-plugin IRQ gates board-specific
-  wireless policy
-- [Low] power: supply: qcom_smbx: missing USBIN_CMD_IL rollback on DCIN
-  suspend error
---
+On 2026-12-25 20:29, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] arm64: dts: qcom: sdm450-samsung-a20s: spurious manual
+>   __symbols__ node
+> --
+> 
+> commit 95ac1eb289a14746c5a39ee14d6ee904ec52987a
+> Author: Barnabás Czémán <barnabas.czeman@mainlining.org>
+> 
+> arm64: dts: qcom: sdm450: Add initial support for Samsung Galaxy A20s
+> 
+> This commit adds the initial devicetree for the SDM450-based Samsung 
+> Galaxy
+> A20s and adds it to the Qualcomm arm64 dts Makefile.
+> 
+>> diff --git a/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts 
+>> b/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts
+>> new file mode 100644
+>> index 0000000000000..98b1c15ddaedc
+>> --- /dev/null
+>> +++ b/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts
+>> @@ -0,0 +1,292 @@
+> 
+> [ ... ]
+> 
+>> +	vph_pwr: regulator-vph-pwr {
+>> +		compatible = "regulator-fixed";
+>> +		regulator-name = "vph_pwr";
+>> +		regulator-min-microvolt = <3700000>;
+>> +		regulator-max-microvolt = <3700000>;
+>> +		regulator-always-on;
+>> +		regulator-boot-on;
+>> +	};
+>> +
+>> +	__symbols__ {};
+>> +};
+> 
+> [Severity: Low]
+> Should this empty __symbols__ node be dropped?
 
-commit 0ac34023d0f253d2e753b2db745554d35d04003a
-Author: David Heidelberg <david@ixit.cz>
-
-power: supply: qcom_smbx: Configure the DCIN input
-
-This commit adds DCIN input support to the Qualcomm SMBx charger driver
-when the optional dcin-plugin interrupt is present, configuring DCIN for
-a 700 mA plain DC supply and reporting online/charging status for any
-valid input.  It also extends the input suspend and current limit setters
-to handle DCIN.
-
-> diff --git a/drivers/power/supply/qcom_smbx.c b/drivers/power/supply/qcom=
-_smbx.c
-> index fb6370cff1398..08fb66de794ae 100644
-> --- a/drivers/power/supply/qcom_smbx.c
-> +++ b/drivers/power/supply/qcom_smbx.c
-
-[ ... ]
-
-> +/* Any valid input, USBIN or DCIN */
-> +static int smb_get_prop_input_present(struct smb_chip *chip, int *val)
-> +{
-> +	unsigned int stat;
-> +	int rc;
-> +
-> +	rc =3D smb_get_power_path_status(chip, &stat);
-> +	if (rc < 0)
-> +		return rc;
-> +
-> +	*val =3D !!(stat & P_PATH_VALID_INPUT_POWER_SOURCE_STS_BIT);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should smb_get_prop_input_present() also check the active power-path bits
-and chip->has_dcin?
-
-Both smb_get_prop_usb_online() and smb_get_prop_dcin_online() require
-P_PATH_USE_USBIN_BIT or P_PATH_USE_DCIN_BIT in addition to
-P_PATH_VALID_INPUT_POWER_SOURCE_STS_BIT.  Without that check,
-POWER_SUPPLY_PROP_ONLINE reports 1 and smb_get_prop_status() does not
-report discharging when a valid input is present but suspended.
-
-On a system with powered DCIN whose DTB omits dcin-plugin, chip->has_dcin
-is false, so the ONLINE and STATUS getters report DCIN as active while
-smb_set_input_suspend() and smb_set_current_limit() ignore DCIN.
-Checking P_PATH_VALID_INPUT_POWER_SOURCE_STS_BIT together with
-P_PATH_USE_USBIN_BIT or (chip->has_dcin && P_PATH_USE_DCIN_BIT) keeps the
-getters and setters consistent.
-
-[ ... ]
-
-> +static int smb_set_current_limit(struct smb_chip *chip, unsigned int val)
-> +{
-> +	int dcin_online =3D 0;
-> +	int rc;
-> +
-> +	if (chip->has_dcin) {
-> +		rc =3D smb_get_prop_dcin_online(chip, &dcin_online);
-> +		if (rc < 0)
-> +			return rc;
-> +		if (dcin_online)
-> +			return smb_set_input_current_limit(chip,
-> +							   DCIN_CURRENT_LIMIT_CFG,
-> +							   DCIN_CURRENT_LIMIT_MAX_UA,
-> +							   val);
-> +	}
-> +
-> +	return smb_set_input_current_limit(chip, USBIN_CURRENT_LIMIT_CFG,
-> +					   USBIN_CURRENT_LIMIT_MAX_UA, val);
->  }
-
-[Severity: Medium]
-Does multiplexing DCIN onto the single USB power supply make CURRENT_MAX
-and the supply type ambiguous for userspace?
-
-Because smb_psy_desc.type remains POWER_SUPPLY_TYPE_USB, charging over
-DCIN appears as an online USB charger with usb_type Unknown and zero
-current_now and voltage_now, with no way to distinguish it from an
-unidentified USB source.
-
-In addition, smb_set_current_limit() switches between
-DCIN_CURRENT_LIMIT_CFG (3000000 uA max) and USBIN_CURRENT_LIMIT_CFG
-(4800000 uA max) based on transient dcin_online state.  Userspace cannot
-configure the two inputs independently, and a write can silently throttle
-the other input or fail with -EINVAL if the active source changes.
-
-Finally, unlike USB plug-in handling, smb_handle_dcin_plugin() never
-restores the 700 mA default in DCIN_CURRENT_LIMIT_CFG, so a higher limit
-written for one DCIN source persists across unplug and replug onto a 5V
-baseline power profile wireless pad.
-
-[ ... ]
-
-> +static int smb_set_input_suspend(struct smb_chip *chip, bool suspend)
-> +{
-> +	int rc;
-> +
-> +	rc =3D regmap_update_bits(chip->regmap, chip->base + USBIN_CMD_IL,
-> +				USBIN_SUSPEND_BIT,
-> +				suspend ? USBIN_SUSPEND_BIT : 0);
-> +	if (rc < 0)
-> +		return rc;
-> +
-> +	if (chip->has_dcin) {
-> +		rc =3D regmap_update_bits(chip->regmap, chip->base + DCIN_CMD_IL,
-> +					DCIN_SUSPEND_BIT,
-> +					suspend ? DCIN_SUSPEND_BIT : 0);
-> +		if (rc < 0)
-> +			return rc;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can concurrent writes to POWER_SUPPLY_PROP_STATUS race in
-smb_set_input_suspend() and leave USBIN and DCIN in opposite suspend
-states?
-
-kernfs_fop_write_iter() only locks per open file descriptor, and
-power_supply_set_property() holds only a shared read lock on
-psy->epc_sem, so two concurrent writers can interleave the two
-regmap_update_bits() calls:
-
-CPU0                              CPU1
-smb_set_input_suspend(..., true)
-  regmap_update_bits(USBIN, 1)
-                                  smb_set_input_suspend(..., false)
-                                    regmap_update_bits(USBIN, 0)
-                                    regmap_update_bits(DCIN, 0)
-  regmap_update_bits(DCIN, 1)  <-- USBIN active, DCIN suspended
-
-Both callers return 0 while one input stays suspended and the other
-remains active.  Serializing the two register updates with a mutex in
-struct smb_chip would prevent this.
-
-[Severity: Low]
-If the DCIN_CMD_IL update fails after USBIN_CMD_IL succeeds, should
-smb_set_input_suspend() roll back USBIN_CMD_IL before returning the error?
-
-Otherwise sysfs reports failure while leaving USBIN suspended and DCIN
-active, or vice versa.  Using regmap_update_bits_check() on USBIN_CMD_IL
-and reverting it on a DCIN_CMD_IL error would avoid half-applied state.
-
-[ ... ]
-
-> @@ -993,6 +1135,12 @@ static int smb_probe(struct platform_device *pdev)
->  				     "Couldn't get usbin_i IIO channel\n");
->  	}
-> =20
-> +	dcin_irq =3D platform_get_irq_byname_optional(pdev, "dcin-plugin");
-> +	if (dcin_irq < 0 && dcin_irq !=3D -ENXIO)
-> +		return dev_err_probe(chip->dev, dcin_irq,
-> +				     "Couldn't get irq dcin-plugin\n");
-> +	chip->has_dcin =3D dcin_irq > 0;
-
-[Severity: Low]
-Is the dcin-plugin interrupt the right signal to gate the wireless
-receiver initialization in smb_dcin_init_seq[]?
-
-dcin-plugin is an internal PMI8998 PMIC interrupt rather than a board
-wiring property, and commit "arm64: dts: qcom: pmi8998: Add DCIN plugin
-interrupt to the charger" adds it to the shared pmi8998.dtsi.  That
-unconditionally applies the 700 mA / non-WiPower policy in
-smb_dcin_init_seq[] to every PMI8998 board, leaving boards with a
-higher-current DC input or WiPower receiver no clean way to opt out.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-smbx-dcin-=
-v2-0-fc07f2c9d1ab@ixit.cz?part=3D3
+The device is not working with erased dtbo partition, it requires a 
+minimal dtbo image with board-id
+to be able to boot, in this case vendor bootloader needs an empty 
+__symbols__ node to be able to
+apply the minimal overlay.
+> 
+> dtc generates /__symbols__ automatically with -@ and runs its checks 
+> first,
+> so a manual node triggers a W=2 node_name_chars_strict warning on the
+> underscores.  It also leaves an empty /__symbols__ node in DTBs built
+> without -@, causing fdtoverlay to suppress its missing-symbols 
+> diagnostic.
