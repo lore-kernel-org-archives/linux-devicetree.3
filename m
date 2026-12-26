@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798289615;
-	b=mh9S1RyBUKKH61w5RQ883lL/xGImGMg22cjfP1XtO2Mci4B1J74lUJabSbLnAasvftvJ
-	 BqhFt5E4rteMH5vzBvV7aobQA6fknWyo0J0zVkkil8wEqTYx0LTjYaxlC7RLQzuJijIk8
-	 fHMmdo67anaDKBkhJV+V9nmN+U2iGerxMvqA9oT4QcJiyi9Cu8fr/51CxXlo4XcpvIoCQ
-	 e0gU1E1eXJZILf1sT/241YCn/HToZF9p6+99WFOnb2ku9IBKNEKQDC/CzMB6NCDBqHIh8
-	 tgTmhn9FgNZXIqeSm0U/BhLl7WlbBmDysE09nzAY8EUeise/f9DCYDQMQKVUE/BLzAw==
+	t=1798290527;
+	b=i9anKYnAWZ6i/I1zfBa5h6Hd5P0RcKOsdBJr8ZSioDXU/zNAwv/GYckxTobjA82W0sqW
+	 VZ4h+HhrZAzTIFhXlvqWubcAIDlgAeI8SRVq13HEWVgnrACthBWkBIJXE2FIV9P8OqrKS
+	 5AkLfKVMuD2Osq4YrVAOCYIbJA02Xei+APW8P+5PuukrB5Q76ej+3TPGKsdebjCbIZIKl
+	 v7wuFsP2a/MiYxW5lmONN9CiVo+2BHoiCX2I4dWQbOIY43tt2Gbkrz99dxe574IUYTHju
+	 Rx+S7viguQRvGsOdDCTmoChvc1IO8NP1pdu0Dwp2s4VaD04a6yMNLyTOLzx1wbkZbeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798289615;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=wMhanQ1slOXZ4iOpa1F2UJagGGlcC9S+xCcwTtoKOlY=;
-	b=RoNp+lQ1D3nUHDdy953JRAys2h5GB4UXpgQJC9kEQ0WxOg7ed2RRZVwmtufwnj7wQcby
-	 o6lo8X5ObZOr3mitFWGlF26Cw56OzemV3z6YygCFkPacS1vOFPMRtVmY3JmwXnt1FvYDc
-	 TClgj+9W5rJQQnFJ9qxPYvPkNq1twL8vVCVztzXJ4p4wB2K0vIcURk0BJBeiNhEoUy3wn
-	 5J5lMMWABodxwNUUQBzFfLidOl3wTGC2aLTxEppZwnZStRFbkhZP7uMv+E+Tn5O7DqzYj
-	 zKXdvAfM4xmdGnqN9va7fSbG3JWxhmXdNlCQ6rBGG+AcKTa7jnmVzWGcAiF/it50sOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798290527;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Y/zaCzzc7zes4wMabpVtEiPKV8/vXr8bM1tdHCHoLv8=;
+	b=mCbicHVqPlpkNqJ6AZC9lu5oBR/Ojq/nFyDS9R6+WZsoRCjsu6kdcqz5x1LxhrYTvP/B
+	 TUu6JoKIHB5GPrlN1H/okLa5ddppHktcR15JMEy02tzyPFCO+P+YtVZCMJc10zsIFKWYN
+	 OilhXxEVq2CzcrL3nR40ex7HNPsWt7g7gS+b11XhyKJb2pzrmyI9uVB6tD3ncpE6YN0+x
+	 TzST7Y0Nd0o1rkGO1M7IAuPeUGKZ/XGK0euoEhwUb8jSRzFhyFskxVIloPk6umuA9XG4k
+	 wPgUhR81L4F7DbUIUCBHYZ3kmMUPMAHWSLIHygfJ1QEB4YL920FNp1LhVA5Z2CAqe3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TydjwPZ8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=thinkoid.org;
+	spf=none smtp.mailfrom=thinkoid.org;
+	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PGF4TxeP;
+	arc=none smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F67606A31A;
-	Sat, 26 Dec 2026 12:53:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54EDE606A31F
+	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 13:08:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54EDE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TydjwPZ8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D85601F000D9;
-	Sat, 26 Dec 2026 12:53:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798289615;
-	bh=wMhanQ1slOXZ4iOpa1F2UJagGGlcC9S+xCcwTtoKOlY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TydjwPZ8GuQv9zWUH5qSdXfXOlU1mQ6M2T1UqdxEMUrfBrwOWKCaUS0X8EfPAM4B7
-	 hVQUG3lfLh5KD3tOgmD8Exg3AZ+NFpLH1O0u0sMt6B/Q8yTMgaZiaUeVRog+RISFR8
-	 2LN2G68F0IqjQqL0ZdgYNI1zU9Pq1HaGchaJCCHosI0ixZdk/Q/fbxcthHgKQSC5gO
-	 AQEO/dqaOnnblOVs7CJO+h+AW1H6AmcCIjfHCpEa5aH/HVsXu1cw5SmvjMFxM2c0wK
-	 1yKdbJP3EnG8Nnll3nROR943pUvSLY6ISrUvyEe4j4Am2oqWpvN6o/fDGb5yRlSdaR
-	 w7u7C9uZniV4w==
-Message-ID: <sashiko-outbox-288945@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] power: supply: Add Qualcomm SMB1351 charger
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Adrian Nguyen" <thenguyen1024@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261226123826.63923-3-thenguyen1024@gmail.com>
-References: <20261226123826.63923-1-thenguyen1024@gmail.com>
- <20261226123826.63923-3-thenguyen1024@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PGF4TxeP
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94c3441515fso512842485a.0
+        for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 05:08:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798290525; x=1798895325; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Y/zaCzzc7zes4wMabpVtEiPKV8/vXr8bM1tdHCHoLv8=;
+        b=PGF4TxePfLugx4M/xi6n9+ITNRo283fHqJE0o+j1TvqylD1hLR8e1eXaq9dFhJrqOl
+         YlloTAdKBNP/Xnkjox8gI5o2Y6PKi5+yrfZCSjf9Q8z9RZ2rqu3B4NsUglSZqr13Qhcf
+         nr26mv9UTMFo0S22cPAPL+D+TM6p3M46B4mA4ppxFD06O5wXdn4s6TavUS/+OF2rDCk3
+         j1TBzerD3RE7qjeV1pO2sN5sby4GhSj6erm67To7cjNgfSjCjj1gDTPyV+LYsGkFYRl6
+         NEAvXjZ0t3gbISoUoBurIHvLwJKywc1hohlf3i0Vn8f8F3jVi5dkNKSQgKl7eF5w+Xmr
+         9yZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798290525; x=1798895325;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y/zaCzzc7zes4wMabpVtEiPKV8/vXr8bM1tdHCHoLv8=;
+        b=KgEowu6/wLKtx1yhuBDxXA0rKXwAGGHmHHl1TehNeF18zGC/NQOI6b60XRglaeWu9+
+         ZxU+i5e2bw/Di3i5dMAh14s5VTHjJeXI6g3T2x4NLK3tMAs09LMZgYK932EjtfL8qWZN
+         fbIFckbC7nx7u+NwMl7wvUPTM28ScfpKsVQklU9k7vg4iLhT4Gv1cA5MRRG9kGmnPmqm
+         mG4/M4CYTHeGU5ZuuJqX5yDftNzcQtblNnBLpjtPMWnYEDYRySPmWGDAClAJKuBd8u6Y
+         afogMW5Js+j0867VtetRx81wtJw3ZmJHckIQAw4oOhK54zJ3G193R1N6DyW3gq8yf7ct
+         UK+A==
+X-Forwarded-Encrypted: i=1; AL+hErHYWOAvo9SinNLm4m28lox4cxEia6/dm6YT2e318BE7PVzBfuMim/PVP3iWIOecChq90LErgx1zTQTK@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsitalR66Qd6EUx1P/ZvWUQ9wMMzkYghF8HUo6TrsXnljc/Lsb
+	vxZoAuXdpt7FSaEvxBhOnKILmJ7ESmttaWAcFmVzjTjYhtXs9WQPqQ0l+TQtMIdKJYw=
+X-Gm-Gg: AZFdTZctWYBpTvsI7uZIkCsWl5bDSGs4TQejAfER8yETiNnto/64U2vgWE1dDhTzq8x
+	exEuE/DC+QSmWmZhNzpsYonbT6XzjKIjW+05I6IQxoUbJyLEDtCuCYoijNiItj+YZFrUzfwbObN
+	MVZIQCBWSmCeHNgavvI/7qhf3VCATQz2oF8NBKa60PBKdoeJyXnn6gMWmIP2hfAF0BWhpYr+ZQW
+	LgzrTHup6GMuaniGyrh4E4T1hSs+TwtA7mJdZfb1VVlgFnWjFEow7secrkNvaaB67HDClH2Uqk7
+	F36+qClxBYA24o56Ga1tF5To+LZ83IJJ9s/uj4TmnkGKoC8jGYf3tQVydOo1N6R5eyK5vPmQlZZ
+	2DCXpZ0sYj1PtvyHhLjXCaLohsn4yMTUPCeiwki/1/6bcZU/CYOzQMGhyiC0Ol9SBn7aSY7eL43
+	+zB+tU/TMx6dYJ/3pHSoBEDAVWNQWu0VZfsSik0lpPX9k0rZDOCCnGDEpg/ARklBpKju+wZ6c5I
+	NMsC5eE38zT25PkzWoFrvqDt6XGd1KQBu0B3wVrcAsWOIz/OjitvPgnOTR12MJk9/eQEQ35mPxu
+	tPrhDUtni5G9MxHzPX24uD1oiRQ=
+X-Received: by 2002:a05:620a:2a05:b0:949:f8bf:b6e9 with SMTP id af79cd13be357-955a225818emr2648280785a.25.1798290525390;
+        Sat, 26 Dec 2026 05:08:45 -0800 (PST)
+Received: from armok ([2605:a601:9b7d:cc00::9])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9525408749csm1637072285a.29.2026.12.26.05.08.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 05:08:45 -0800 (PST)
+From: Liviu Nicoara <lnicoara@thinkoid.org>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] arm64: dts: qcom: hamoa: wire aoss_qmp on rpmh-stats
+Date: Sat, 26 Dec 2026 08:08:43 -0500
+Message-ID: <20261226130843.25875-1-lnicoara@thinkoid.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,157 +99,32 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 12:53:34 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] power: supply: qcom_smb1351 lacks wakeup source and PM ops for
-  freezable work
-- [Low] power: supply: qcom_smb1351: smb1351_charge_type() omits
-  hold-off check
-- [Low] power: supply: smb1351_work() leaves online true after configure
-  -ENXIO
---
+qcom_stats uses the AOSS QMP mailbox (qcom,qmp) to sync DDR frequency
+residency counters into MSG RAM before exposing ddr_stats in debugfs.
+Without qcom,qmp on sram@c3f0000, /sys/kernel/debug/qcom_stats/ddr_stats
+reports zero durations for all frequencies and DDR low-power states.
 
-commit 7974338fa5a69b156e3241afddea11a19d1dfde4
-Author: Adrian Nguyen <thenguyen1024@gmail.com>
+Wire qcom,qmp = <&aoss_qmp> on the qcom,rpmh-stats node in hamoa.dtsi.
 
-power: supply: Add Qualcomm SMB1351 charger driver
+Signed-off-by: Liviu Nicoara <lnicoara@thinkoid.org>
+---
+Verified on Dell XPS 13 9345 (X1E-80-100): /sys/kernel/debug/qcom_stats/ddr_stats
+now reports live DDR LPM and frequency residency ticks (200-4224 MHz).
 
-This commit adds a driver for the VBUS-powered Qualcomm SMB1351/SMB1350
-parallel charger that disables autonomous charging over I2C and reports
-input power status.
+base-commit: fe13a9e3e62e (qcom/for-next)
 
-> diff --git a/drivers/power/supply/qcom_smb1351.c b/drivers/power/supply/q=
-com_smb1351.c
-> new file mode 100644
-> index 0000000000000..abd4ea56917e5
-> --- /dev/null
-> +++ b/drivers/power/supply/qcom_smb1351.c
-
-[ ... ]
-
-> +static int smb1351_status(unsigned int stat)
-> +{
-> +	if (stat & SMB1351_STATUS_HOLD_OFF)
-> +		return POWER_SUPPLY_STATUS_NOT_CHARGING;
-> +
-> +	if (FIELD_GET(SMB1351_STATUS_CHG_MASK, stat) !=3D SMB1351_STATUS_CHG_NO=
-NE)
-> +		return POWER_SUPPLY_STATUS_CHARGING;
-> +
-> +	return POWER_SUPPLY_STATUS_NOT_CHARGING;
-> +}
-> +
-> +static int smb1351_charge_type(unsigned int stat)
-> +{
-> +	switch (FIELD_GET(SMB1351_STATUS_CHG_MASK, stat)) {
-> +	case SMB1351_STATUS_CHG_PRE:
-> +		return POWER_SUPPLY_CHARGE_TYPE_TRICKLE;
-> +	case SMB1351_STATUS_CHG_FAST:
-> +	case SMB1351_STATUS_CHG_TAPER:	/* constant voltage phase */
-> +		return POWER_SUPPLY_CHARGE_TYPE_FAST;
-> +	default:
-> +		return POWER_SUPPLY_CHARGE_TYPE_NONE;
-> +	}
-> +}
-
-[Severity: Low]
-Should smb1351_charge_type() also check SMB1351_STATUS_HOLD_OFF and
-return POWER_SUPPLY_CHARGE_TYPE_NONE when it is set?
-
-smb1351_status() treats SMB1351_STATUS_HOLD_OFF as overriding
-SMB1351_STATUS_CHG_MASK and reports POWER_SUPPLY_STATUS_NOT_CHARGING.
-Without the same check here, CHARGE_TYPE can report Trickle or Fast
-while STATUS reports Not charging for the same status register value.
-
-[ ... ]
-
-> +	/* The chip only answers while it has VBUS */
-> +	ret =3D regmap_read(chip->regmap, SMB1351_VERSION_REG, &version);
-> +	online =3D !ret;
-
-[ ... ]
-
-> +	if (online)
-> +		ret =3D smb1351_configure(chip);
-> +
-> +	scoped_guard(spinlock, &chip->lock) {
-> +		if (ret && time_before(jiffies, chip->retry_until)) {
-> +			queue_delayed_work(system_freezable_wq, &chip->work,
-> +					   msecs_to_jiffies(SMB1351_RETRY_MS));
-> +			return;
-> +		}
-> +
-> +		changed =3D online !=3D chip->online;
-> +		WRITE_ONCE(chip->online, online);
-
-[ ... ]
-
-> +	if (!online) {
-> +		/* Without VBUS the chip does not acknowledge its address */
-> +		if (ret !=3D -ENXIO)
-> +			dev_warn_ratelimited(chip->dev,
-> +					     "failed to read version: %pe\n",
-> +					     ERR_PTR(ret));
-> +	} else if (ret) {
-> +		dev_err_ratelimited(chip->dev,
-> +				    "failed to disable charging: %pe\n",
-> +				    ERR_PTR(ret));
-> +	}
-
-[Severity: Low]
-If VBUS drops during smb1351_configure() after the version read
-succeeds, does smb1351_work() leave chip->online set to true?
-
-When smb1351_configure() returns -ENXIO on the final attempt after
-chip->retry_until expires, online is still true from the version read.
-That writes chip->online =3D true, logs a spurious "failed to disable
-charging: -ENXIO" error, and stops retrying.
-
-If chip->online was already true, no uevent is emitted and
-POWER_SUPPLY_PROP_ONLINE stays stale until another PMIC event or status
-read.  Clearing online when smb1351_configure() returns -ENXIO would
-treat mid-configure VBUS loss like a failed version read.
-
-[ ... ]
-
-> +static void smb1351_external_power_changed(struct power_supply *psy)
-> +{
-> +	struct smb1351 *chip =3D power_supply_get_drvdata(psy);
-> +
-> +	guard(spinlock)(&chip->lock);
-> +
-> +	chip->busy =3D true;
-> +	chip->retry_until =3D jiffies + msecs_to_jiffies(SMB1351_SETTLE_MS +
-> +						       SMB1351_RETRY_TIMEOUT_MS);
-> +	mod_delayed_work(system_freezable_wq, &chip->work,
-> +			 msecs_to_jiffies(SMB1351_SETTLE_MS));
-> +}
-
-[Severity: High]
-Can system suspend freeze chip->work before smb1351_configure() disables
-charging?
-
-power_supply_changed_work() calls pm_relax() on the supplier as soon as
-smb1351_external_power_changed() returns, so nothing keeps the system
-awake across the 300 ms settle delay or the 2000 ms retry window in
-smb1351_work().
-
-If a USB cable wakes a suspended phone and the system suspends again
-during that window, system_freezable_wq is frozen before
-smb1351_configure() runs, leaving the chip charging the battery at its
-4.5 V OTP default for the entire suspend.
-
-smb1351_driver also registers no dev_pm_ops, so a VBUS drop and return
-during suspend that resets the chip without a wake notification is not
-re-verified on resume.
-
-Holding pm_stay_awake(&chip->psy->dev) while chip->busy is true (and
-calling pm_relax() when chip->busy clears and in smb1351_disable_work()),
-along with a PM resume callback to re-queue the check, would close both
-gaps.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226123826.6392=
-3-1-thenguyen1024@gmail.com?part=3D2
+diff --git a/arch/arm64/boot/dts/qcom/hamoa.dtsi b/arch/arm64/boot/dts/qcom/hamoa.dtsi
+--- a/arch/arm64/boot/dts/qcom/hamoa.dtsi
++++ b/arch/arm64/boot/dts/qcom/hamoa.dtsi
+@@ -6282,6 +6282,7 @@
+ 		sram@c3f0000 {
+ 			compatible = "qcom,rpmh-stats";
+ 			reg = <0 0x0c3f0000 0 0x400>;
++			qcom,qmp = <&aoss_qmp>;
+ 		};
+ 
+ 		spmi: arbiter@c400000 {
+-- 
+2.56.1
