@@ -1,108 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798274809;
-	b=YJs+LxbC9cayhFWljgxAeMectY0/pF9rgsToO7GQjoNwqB0JuoFC1NrzAFyOeQ3JTP3b
-	 J3VfHENaKUfB3XpKYFBuBgGSNFhM1Kf6R5WPyVvQfaGyA8r59utAJsRUhEwFKJgyD2mgL
-	 A0JvhdxvnFhF+pvyN7gZityX/Lk0mY7SkQTa4368kVVypLRktzN585GNMi8vf4Zd45J9N
-	 CoLI9QbKhwGImj+fV9Pe7EyhiyfR1Fe4iqDMkeQ4vYm5yBMGmA62Cdlp0vQ+fTdA7bNwk
-	 kQ72LeNuTQRWEknFdAf4bqROig8cXSApd39DSet0HghWZRMJgolJoR1Y3Hb8a/sqeiQ==
+	t=1798274822;
+	b=XFexTb1uDeFgNc/KHx2twPpEFpxjUW0T3Z2nynrn9tprNPDxvzafTP4E+Rdnb8QIZZkE
+	 1+EnuwIdO/2Vbn20qOeUrGb9fQIjW+wAqpWTrbHVQzew4snaRVzuX9RwRVX8l9YaGH9Ho
+	 aPJ+yUJ5WBCnoavwUPGDtlUXoUhumSrUv4DWHnzHTcn+v6n6ax+FGPcf5l7nAhwmbrlaC
+	 4AwmiuqErBf/VlVhwhe/Z2yv2wumftCff6vZjrbivJDxs4MCBtEQW9INuPvFbHsjhbBaJ
+	 udJrl5XcmtcS4sDRftJNt5JpPmH4XxFTUP4ki0Zyvyu7SHjAWa/G5LeiWu1tf4jbR3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798274809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798274822;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FjWXZ6nsc+ePzkjcss8H17/3m4FJGNe3P1q+HV3GEi8=;
-	b=eU0MmVOwa5pg2Fbj6e0TCKIE7eCtF59fmVTU2SriuvtI4JQiPPRCuL4FgYC7QyqPWYKo
-	 Gx+SCrgbPILVN1P6DNIXMXFxQJ9R6V7tsCg+Qi9DBp/fKSASYI1OKaPQv9Ni9QLdzbEfj
-	 8IA0eLYpf0ruUsU8RNrNc7yVLtfjckiohKICKa1YpN1kHGsXujZ+8hCkKt4KZLMOhV4Qh
-	 5UA1zWRPoEjwsni7WMkDS+59bou6qE+IhkT0aikSesXpQUjBAwvjms3HmkE9qKjd8OPTG
-	 JhfrqDJ4L6/6t5J571HybgHKFRWv7/Jaks18p3v3Nfv/Tln9Ht/fv1pxYUwzJ/p1/KQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=ccR3CPnHJ9QtUkYQiqILdxoAS33YpmwgOKTuqyPu4n4=;
+	b=Zk5vZSaHJMOyIvyLFq5RWMKYzd450AekR++upuOGBsKDH7QSZxF5L8a1y8jOZfaWfTkh
+	 dJ8umodzzt0E+Vk+WOT6QtPGzMMb2HfIkb76liJrrqQsbuOf8ryvjP+PsrJnHwu7i3s2J
+	 3Ewux1t3/hU22xVVCPQAuJkebHWZz9R8uFmylFfFjK+rW0ASUqe5H9YP6ZM66xxt8SxQK
+	 78Ua+pVffn4XX6AOK8Vr1M50GpGjLqC8ke56QmnFe1+7pOUxMzcvoJuJJg5Hp9PJJ81g7
+	 cBvQlItK2TIWpUIfuA0jYV30FCehBlLd1iKAjM9nvALOH5VpkRffZG+CRaTpfO2xzHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ogev/C1k";
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vO1OH1l2;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6DD6606A338
-	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 08:46:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6DD6606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FCED606A31F
+	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 08:47:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FCED606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ogev/C1k
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4eff4679153so3226208f8f.2
-        for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 00:46:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vO1OH1l2
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so1921793f8f.2
+        for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 00:47:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798274807; x=1798879607; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FjWXZ6nsc+ePzkjcss8H17/3m4FJGNe3P1q+HV3GEi8=;
-        b=ogev/C1kQMraZCgON7fKg2El8VqYgwnHv6m23167thxMLy9ppJUTZ37QlqmScNOPXZ
-         CE134+C0/ve/O+yGSE8SQ86Csc6NxNWQrevHO1OT6jsxC14DJPLLAzoIQWj6PprDg9/P
-         kmHYBNWyL2zxLstlUmn78Dgro9w+OB81C6H+fKtsHR8d3EXm3pjJnn6fW/X2t7Fys1vv
-         aUsQNnbNZ5QtDvkjz8corGfk33ZfS+8cYSs3cGuaJHBlpfqbFiuRybKcqEKKAFW21P3B
-         OuvgSK/HWWZr27bmlMniwgbmsUKSTMlhYdBO82R4D9f5Ngi9Z/frQkxhYzy8ChBIJc8i
-         SoSQ==
+        d=linaro.org; s=google; t=1798274820; x=1798879620; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=ccR3CPnHJ9QtUkYQiqILdxoAS33YpmwgOKTuqyPu4n4=;
+        b=vO1OH1l2iJzJGv75eoI314H/IUgxZnADMbrEe7Fg23dFHpRCxwtl4Upx4p/7PMeT4k
+         ryD2zlxsR+oKogmQTq2pOc0mCL80Xz1AIskH10NFZGPNDEJ39DH8Cee9KdJSH4C3U2sG
+         6JuaF3Crz8hefI9Nkd2w5AB9SgoF3ShFkX4unfh8VuO/CddvRlk5R8av1pvg1kyzGvcF
+         VB/JUk8sOHB40yJ3Q27NY5F0IKdzZ6T1wha1gVQZa4gP0GqzCh/fQa1eRHPXSbvS0Aa/
+         ICPL/I7NZzmtV28MQa+EMkrH0xmrqnZNx3f7HR8ehM8K+/aJYuHfx5m93EgUuBfBm9vp
+         l6yw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798274807; x=1798879607;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FjWXZ6nsc+ePzkjcss8H17/3m4FJGNe3P1q+HV3GEi8=;
-        b=eeFzLRif1AQODiL+7R8jr+6PBX6Vzb9+i8lpvO+BZLr2UwqCArmtXEmIQA7TSjkckk
-         nrxrvuKuTM1iY3r9amIbJlrM9Rw+rg9CIWuX7d9Ar/hqMSIVlvbtCeafimh17wS9SKQR
-         KId0ntWC7sUclGfZ52Zqs1S/17Zqkgo9neBbPEM8xOkjV5mhPJWzuCDOC+JhifU0fUNY
-         3t/bGrIQZJBdSse8SmXemedahCWSiEMfPFm2Ekl+6ToyOsSays/ijJBQyX8Yuv+qZEuI
-         0YxicTcJ/BUopcJ/AyW83Ap+mafPX/4RJlFOUiKxz+CGxSa8tyqTzAyNallkR89pq8PF
-         wV5Q==
-X-Forwarded-Encrypted: i=1; AL+hErHZYWg3WqyREXjHHULDxA67cFHLa3c2eV8hSGNWnz4E6KiKm/gX2KD1ZUgqHv0y5mOyjC944vZibTV9@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIRNyKi668Fs87wuvsvCMp5JovwXTKTLiW6p+2fWF/y/mtpeh6
-	hzxR22xAIloQ1ODSAaatWBEMbCQ4s38gloL9fvC33YHCNmxFdYwL9I5p
-X-Gm-Gg: AZFdTZdXeJMjnU/eDfhP9VDm856/3+9qaHM+78jXEd8kKpzzs4MGacyfDlMwj/zyVtK
-	k8DQDsgUVGigsLIm5UInTs2IjEkPdJSs7O0AkrWq2tk26pYCvLfj5ddsvVeNho72GKtztdVB2jZ
-	XeIQkXdOuariIVrGzrvpPJZF0kv5EOoIe19xvfqVsUhiWs4skfgEdVMUsGRwk2MTRV6cgx6yw4z
-	d/1JKpCtB/Kr1dRUUW0RoHevPgh8g8EbHIb2if5pPZ3rvB8dzIsSJJYp0DubzeIsIpC7gA5GeR0
-	ES0jn3+Dyp1EZ8xPUvL8IepwpZcXw4b116Jkr1h+YkNwmm6gd8twao8nt+PfGboCVOjVhxstj78
-	i5S2SDQ4g41kEQQFLP7Rz6JX+AWWUg4xkq2wdNb1IGF/NUukScoPINWZnyEFFI47OH3Qe7TXIrV
-	6huhxQpXRkTIflUrMkzXg1PoQz7PIHFKFskVxmF1pFkU0DcjNoJBrISQvPYqkNQJEjf++arHtIm
-	NhzmKXSby3BMUNj+fRtLrl7++kZNzv+9GlzgDE0dDyt7qzXrGL/0b1j+81wKLygYzNJpumWPl7k
-	3p6bWmkrfR0wTn/ptez+rVS8tv3ccbUPgOSvXVH+IXc0nyxPGe/Rr+0/quKRUB1IynTrbNBt
-X-Received: by 2002:a05:6000:4308:b0:4f0:29a4:e36f with SMTP id ffacd0b85a97d-4f029a4e3e4mr24853879f8f.1.1798274807152;
-        Sat, 26 Dec 2026 00:46:47 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm43877926f8f.58.2026.12.26.00.46.44
+        d=1e100.net; s=20260707; t=1798274820; x=1798879620;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ccR3CPnHJ9QtUkYQiqILdxoAS33YpmwgOKTuqyPu4n4=;
+        b=2RhrLD4J9bGpRUzFji4lD6BzF0V8KMqX8rPTordhPQcHZVZLPqMfPSCjKoMGoiOr2Q
+         e6+hq7DaKcXk/T0gyXL3NxS2hE8MUeUbEp1G1q9MAju9VGEwKH74kAipruwvIrrWm+yx
+         R/8cHFbv9+fmqgF6giDdnkSy/+0DZyF7wXjmMoJAKMPPHu434dsK2Trv4AlIWOul8ctA
+         k10t+y7JblX6q29OxgkD64NbSAk9KQotJMkD8RFoclbFixW/8IRFH61I1krwefbxA1XR
+         +lSnbAoHpBoS6ZTFVoAKdBSPww+BR2pWJscdujJPYmPYRcqz5ZHutiKEM7ybnrnk5umH
+         9M9w==
+X-Gm-Message-State: AB4q+uE4KAV2bprdgML7FG2D0WGnK6cjtW02jLkssjY2hQGprZ7py3qn
+	LAb6dyR0eegYK17ony1hKVKKDgyvoAS2UQXQlkDuz3lQHOR4g3qr52NxSR5APeYawTQ82Kvhq0H
+	fzHmU4M8=
+X-Gm-Gg: AZFdTZcI7chp2q5Xhj6r3ch3ivKA+kqIyd8U2GNwBImw1fujGA/ydlgZ6bO/MXoQ5Wt
+	ZvAmpxaa67Mwj3Ry+qTBhbZe/TPG+2CwK6XI8S5FlldQyWi1DUYmdneecBwTHjz6OAw/Au1tyuu
+	osFU6mgaB/oAIu0KxYFmOOPlUqMfbMGXAwBLM+q2RvncL+9JWYf7nMf3ZFSA1qwei8FCJ2M7nsH
+	7qDzhda+TrZN9iajRe94QXhEQmi+SH0NQc6vGigOn8U/H0rBg1YmBY9HFDlReyF2fikJGxWe+7t
+	t0xFV6j2/9izB1hp6E1NEF+IwJ4TLvwGmIn+/pC3YrkcclKZTw8dK4Y914CkRgRj8GSV38F3x1r
+	hockkk9/O5ISAsuaCmaBBv2v5kD7tWwdaEwhT9CR0QvGhPsff2i8Qxb8KII4WyOyxmQFWPQmOX6
+	q3kLZblD5tbJ/o9ap2DR7p62UkriOBxCQk6vph3JqIUC6tvuehh1nvbntQdzy9hnLLtdffZX2il
+	KVcfUFHy51NcEAGNtao1iAywhUKqbu7XElnBL+v8cGxH3rf1zcYvShPsGMWIGoAGZEeQWYFZsSM
+	rfyMzMp+mfMtGGjY5hozrKmR+te/8s8ZDx32uTmDujuxIrDbbwGiRiY=
+X-Received: by 2002:a05:6000:1845:b0:4f1:4df7:5270 with SMTP id ffacd0b85a97d-4f14df752f4mr12917770f8f.32.1798274820535;
+        Sat, 26 Dec 2026 00:47:00 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm39114859f8f.6.2026.12.26.00.46.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:46:46 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Lukas Schmid <lukas.schmid@netcube.li>,
-	Michal Piekos <michal.piekos@mmpsystems.pl>,
-	Alex Studer <alex@studer.dev>,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v3 2/2] ARM: dts: allwinner: t113s: Add CPU OPP table
-Date: Sat, 26 Dec 2026 09:46:39 +0100
-Message-ID: <20261226084639.784618-3-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226084639.784618-1-angelo.compagnucci@gmail.com>
-References: <20261226084639.784618-1-angelo.compagnucci@gmail.com>
+        Sat, 26 Dec 2026 00:47:00 -0800 (PST)
+Message-ID: <020876d84f45709dd0a808040010dce59f80ce5d.camel@linaro.org>
+Subject: Re: [PATCH v9 2/9] pmdomain: samsung: convert to using regmap
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Date: Sat, 26 Dec 2026 08:47:50 +0000
+In-Reply-To: <sashiko-outbox-288763@kernel.org>
+References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
+	 <20261226-gs101-pd-v9-2-82aed26e3e52@linaro.org>
+	 <sashiko-outbox-288763@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -112,96 +101,27 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The T113-S3 dtsi has CPU cooling maps but no OPP table. So cpufreq
-does not run, and the thermal zone has nothing to throttle.
+On Sat, 2026-12-26 at 08:39 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Should EXYNOS_PM_DOMAINS also depend on HAS_IOMEM now that
+> exynos_pd_init_regmap() calls devm_ioremap()?
+>=20
+> devm_ioremap() has no !CONFIG_HAS_IOMEM stub and is only built in
+> lib/devres.c when CONFIG_HAS_IOMEM is enabled.=C2=A0 On architectures wit=
+h
+> NO_IOMEM=3Dy such as ARCH=3Dum, enabling EXYNOS_PM_DOMAINS under COMPILE_=
+TEST
+> fails to link with an undefined reference to devm_ioremap.
 
-Add an OPP table from 480 MHz to 1104 MHz.
+This is a false positive: EXYNOS_PM_DOMAINS can only be enabled via
+ARCH_EXYNOS (arm/arm64, which never set NO_IOMEM) or via COMPILE_TEST,
+and COMPILE_TEST itself already has depends on HAS_IOMEM.
 
-The table stops at 1104 MHz:
+On any non-ARCH_EXYNOS configuration (including ARCH=3Dum or randconfig),
+EXYNOS_PM_DOMAINS cannot be selected when HAS_IOMEM=3Dn, so devm_ioremap()
+is always available.
 
-- The datasheet gives no maximum CPU frequency.
-- U-Boot already runs the CPU at 1008 MHz on all T113 boards.
-- 1104 MHz is the highest frequency tested: 1 hour of load on
-  both cores at a fixed 0.9 V, with no errors.
-- 1200 MHz is not stable at 0.9 V: the same test gives data
-  errors.
 
-VDD-CORE also supplies the rest of the SoC. The datasheet gives
-0.85 V to 0.99 V for it, 0.95 V typical. The T113-S3 boards in mainline
-use a fixed 0.88 V regulator. So each OPP asks for the typical 0.95 V,
-but accepts the whole datasheet range.
-
-Only the 1104 MHz OPP needs at least 0.9 V, the lowest voltage tested
-at that frequency. The boards at 0.88 V stop at 1008 MHz.
-
-Tested on a T113-S3 board only.
-
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
- arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi | 37 ++++++++++++++++++++
- 1 file changed, 37 insertions(+)
-
-diff --git a/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi b/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
-index 3ca0897353bec..766c1b4557dd9 100644
---- a/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
-+++ b/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
-@@ -21,6 +21,7 @@ cpu0: cpu@0 {
- 			reg = <0>;
- 			clocks = <&ccu CLK_CPUX>;
- 			clock-names = "cpu";
-+			operating-points-v2 = <&cpu_opp_table>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -30,10 +31,46 @@ cpu1: cpu@1 {
- 			reg = <1>;
- 			clocks = <&ccu CLK_CPUX>;
- 			clock-names = "cpu";
-+			operating-points-v2 = <&cpu_opp_table>;
- 			#cooling-cells = <2>;
- 		};
- 	};
- 
-+	cpu_opp_table: opp-table-cpu {
-+		compatible = "operating-points-v2";
-+		opp-shared;
-+
-+		opp-480000000 {
-+			opp-hz = /bits/ 64 <480000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-720000000 {
-+			opp-hz = /bits/ 64 <720000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-912000000 {
-+			opp-hz = /bits/ 64 <912000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-1008000000 {
-+			opp-hz = /bits/ 64 <1008000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-1104000000 {
-+			opp-hz = /bits/ 64 <1104000000>;
-+			opp-microvolt = <950000 900000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+	};
-+
- 	gic: interrupt-controller@1c81000 {
- 		compatible = "arm,gic-400";
- 		reg = <0x03021000 0x1000>,
--- 
-2.53.0
-
+Cheers,
+A.
