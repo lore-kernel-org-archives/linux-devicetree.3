@@ -1,99 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.13.23
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798247265;
-	b=3VUaJdPvEurf7uAq+hwQUGqx1L7i1JRLR5Uf+fvEaHAZBUO/m6gIoA2ShHKxrNz9nHOM
-	 sb3cWDyzm5n95BrZtS/RYMZe8OPNPGPg9rQjoZatWTJ8OimRRBnT59RVX2nXd8taAHGfa
-	 +lLGDKIZCa4I2DAKcqL3FYu0HPl8MEzcj0dPldJrnIINB8XYVU4KJj2cseIOE6eoKfMIp
-	 ifRYSqQTHlV2QpHYafM+IQOFE3xlHIiMBlcFAQHN+rSu7FnNMs5BYkztAatagYs3vtS5U
-	 2NqSEA8R6xmgcrCYHcOGb4tuzZR9/HAde4pSTbhY+5KrXcbNSyfNGvtH47dYIYogZIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798247265;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=LBh1j3QLmKKkDvNkwWhCYjSTJW2y+7hEailfiEZhKKY=;
-	b=H19gYVvTqXyQs3DT6Px6wsQL1vvzfohG02SB0M1MOCjdKQUtHq/c86K7ZP8NoZlgtK+E
-	 hCGe2naig7RrIwxNDtHUQvAM40r1IezKbGn9qEE3if0E39YX8fJ9qNhkl5U1gceKouks5
-	 YSlWym4+ZCf3Dvz7HbsvX/WdjWoLpDyh49QY2/6Ce2cZ0MuYw2MyGUT7ZvTzbZ2TGsoQK
-	 Ab9Kqn1lGC3fY63DexgbLVm+x/ZSMpcR2ncP9hHCBgRkd3Qsqfs+zwfe+TS4wFsHaMJzi
-	 kZgvsLL8nE19CjQ7N52j/fXZ0mQhL2fq0wKEwI1QU5ClVNoxBOCjoJJXZyK6kqLwoMg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=D6GLo6VH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.13.23
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazolkn19010023.outbound.protection.outlook.com [52.103.13.23])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798248427;
+	b=na+5tosp9PDkFsndJtnRugrzpl7QEmHLGq3s0L0MsZpJMahKDkezBEdvmPwQQH8Bih0e
+	 /HAmQcMpQQytHcSTMZVpYgtJndjIAxpt7dyn/R9vkEU65XNIeHlTKnNZuvHcR8RMYIWNo
+	 UGXRfWvRaLbmnFO51PmibbFXELM2rcIZqBbZ8sWA/yhqvUfE/B6wmaogbNoMXyauZy2Eu
+	 lV6oe76RL3JMu8bc0zmL5L912+L9inyqH4z6EuIzj8JwLPXgMyPWWGuINNh+mr8dQgf3W
+	 nK3OzsHPcjtejbBn4wYhMeV3sdjpkKk2pw5wEna9cRq7Av4D5uY9IivmTUjAmvnO3NA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798248427;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=c24ouE+M4pJ96XvH92gm4ur6WHRLeG5ExowyMqLAatQ=;
+	b=FOwTerGtklLkzexJhCCJt5m7eTYoJ5ZWh1I9ZLL6UYZ+tSdDrAuNuko+d9nyJG4ZZ7rS
+	 Cv/BaX61zyuoQSv9EyrBizzTD6jCJSiM6u6EM/a3BSKz8yPqGnrK/C+/SsInAYe1vxYyp
+	 BwxMwyzMOUdKmOBUY88xd6fBg7LTR8M1BiIq8Pyr+k+53n+BPVTtfec5x3m5kJOiQf+Py
+	 1jKhoz/oZsmcw//h9HQdFg898pi+EeCGX+cHYKVy2aoegZdOoblHiqm8/rh32xX0xXMjw
+	 QCdqshetJ+5159LFHe4WtuH1nKctjEb15cp1s16BLJ3dtW3OLPQcQTi0Pzgm8SrBKcA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=thinkoid.org;
+	spf=none smtp.mailfrom=thinkoid.org;
+	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ILsbzXtj;
+	arc=none smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D23606A31A;
-	Sat, 26 Dec 2026 01:07:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9D23606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36792606A31A
+	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 01:27:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36792606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=D6GLo6VH
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XIf41gqRnnUShut5Jgl4sBX+gre/dWcSGuOJZ9JSbUe1i+4awFE44Tx41tNhs3m035NGhjcHnQpwzsQCenyuFnIG0x5OzXTXDtC5y6OPBI8lJ6dIqfpPn2JZAgaBV7NdFyTD/aFwIjh/74ymoBZ5yVbGNEqarz9zVNRWKem7psOcKJqwgdqI8ijisf8g9ZE/pNmnjwbiHzajabFxe4UTfmWnyZhniEESCL7Qjp2a+kjcCPKcmWKy2m361IYgZni41TXozvh4oRGCq7mYFgbfN8uGlCzz81/Iw68UhD+lKAzZC0RUucvFvQC8elcs2JMgI/+2yFejt835HV21C4vDQA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LBh1j3QLmKKkDvNkwWhCYjSTJW2y+7hEailfiEZhKKY=;
- b=oRVsEIfxRMRADkJrKkMRXKGCu/MEGKolRyYdsV2ux7wIJiWe4mIu2OOsf3hkWoodyjNGb3WvEND1UvlSZqyFDFM69mFYs9uYvr/AJaSxryTpzWF5wEdrBPmY5MkeVaD/+VNqJJnIx8/FmjBpkEJvx9PgbFSm3RRyQ8hMPTA4EsetfeYfuM9wRpHPrnR/+zzrs3fL6jGczNg/xTTZcCMd+zKQczoRJyDKcY9q5QZ9g2KnpEsz1kIiERkvbAwYFA9d3TP5blwp53Blr0o2PLYVFR5hzxSBj0r+L0/f9lDx5cNXyOKPIrAoF45Gc4bzV/EA7ns3rwscldW8CBt/ClAWtQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LBh1j3QLmKKkDvNkwWhCYjSTJW2y+7hEailfiEZhKKY=;
- b=D6GLo6VHs9cITqdFVOMbcRdQpqnLoyNXZDZtSx5umtxX8YyIoZwmv8M4Wkt9jHi3CceiRzR2iQ8H+Xcg5kWKytTXXKMMLH5BlDB8pi6/X0q6OQn8ddhgmoaX976T6dPLYq7sR1dzivnNnbb3loZuFgmAW+cCDy76rp/STscrP4MXnyPXs3Z2vsOdNjvFx2Sol0BSgo9feLaUurn5+eeAP254rUIy5RqdPpDIGorb5ULpbVjoTeVYgba8VD72VI23aDaSe+Rx9//NGAJgBI8l9iNuWikwgkHTJIAGoM7q5enTfwEiJlOEtx8QmvTnBXo9bHUKghJ4fLtOMuvyLxESvA==
-Received: from LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM (2603:10b6:408:2fb::15)
- by LV8PR84MB3750.NAMPRD84.PROD.OUTLOOK.COM (2603:10b6:408:204::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Sat, 26 Dec
- 2026 01:07:42 +0000
-Received: from LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM
- ([fe80::9151:9e8:f98a:99e5]) by LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM
- ([fe80::9151:9e8:f98a:99e5%4]) with mapi id 15.21.0755.011; Sat, 26 Dec 2026
- 01:07:42 +0000
-From: Perry Dale <techluddite@outlook.com>
-To: Bjorn Andersson <andersson@kernel.org>,
+	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ILsbzXtj
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-92661384fa1so14030316d6.0
+        for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 17:27:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798248426; x=1798853226; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=c24ouE+M4pJ96XvH92gm4ur6WHRLeG5ExowyMqLAatQ=;
+        b=ILsbzXtjasNOZ2SIO1irWUvNGjhisA81jgISjXuCMm87T/eHk85gx25M2gOTNQ/9r0
+         OoxS4h0khIDgCT9Bt8JOjpb9rQmrwj/cocuBBRz0ou5155mebXgBMOx7hPqbaJn0fzcT
+         joXqRpgM8fPbD8NRsZmXcJ80JQM8DLih8EEGkpFKrHOTrMwX40hVKC726WOGVA5NPPkS
+         voeS6hjwBgZ3LVRbSUR38LEmNwaslVDlnZqknl/0iBG5lAJWi0RNmBBuA+vAbtclgI7d
+         zE40VfcNqiv61Znv7yseFGrldosN8U69bG9/fsvfEqxk3I85f1lK5o7u/tTbaQH8mLmY
+         fN9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798248426; x=1798853226;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c24ouE+M4pJ96XvH92gm4ur6WHRLeG5ExowyMqLAatQ=;
+        b=S7F5yBJ8ZvQQ5gyxaom/9p+lM6Wn3S+CftMmB/hyB44wqERQz8GVfw8dBsfWgia4Na
+         JXzz4CZeM+JnpEqtk4psU6VGBYW7bTzj02a7LybbHH+2y3090vA8piIlOLak3hUgx0FP
+         /Qs+LxvXHXt+VNs9FiFzJemzIGEVBrMjKcKFwM6zttTDx3u9PLXbqRHYLaZAyGZUfUe0
+         ITv+hXlTenNqkvmnCH4I8K/L/FUS7Lz4ZueRvtwnfw5M8XYamgNhOw0IxVr+MUmWGxRJ
+         og1HHiN7trwvU09j/WvoyyfH4uPlvyYi7nEI9W4mAbJ+FaecoxPSlDMnZrqYN6L40Hvi
+         wRmA==
+X-Forwarded-Encrypted: i=1; AL+hErEgCLtwNwxNuePS3n4jvOjrFu0759T5dyUMmmUM9iQ1zBfKkG3Hyps9IsHS/+IG0dAJECyzuYjDBs++@vger.kernel.org
+X-Gm-Message-State: AB4q+uFk7ihEttPz8qDOAGe08jN6uu0FYqgAQm8i99k5bS/pDUgwsQcI
+	XNQcKL2A21usWJHXDjKonPI0qzOgLx7wuiKWcahXSJRfK3Ab/vZrO2HcTfEBk4hiJLY=
+X-Gm-Gg: AZFdTZeCEnyYoFaUVtpOkKsgEozyxY8dXJSXXnNTTJfhfGQL13Q/9WlkesABbPLWWso
+	PUvE0i2V5UF2n8SS0WkMLzg2BbN74OwG8WWEpEtlhxsJpVKuZYgRLsPTfLxgocN0gQfOS0pGAZZ
+	ZhCg4glX0JnLFKNeDGeuhw5evU/XPBM95t3wAbvWLXz6mmdkibEqF5HH4lxy5tFXSB5UfrLj5dB
+	DD00VdjpN1NPJ7cIowfh6wQl0RlUPYeOzw3UiduhEWWfFnRx5U7OlJojpSWqgDTCLh/KZCKV+It
+	OxEzD2QgW+hHeoukh9HCFvU4QxvuBDzrL4iF56syDqcqIUCiS5EY9lC2IyGhLPM8/s9UMCusgA0
+	pKp5qjpc8OPPFsbAUoBz1rRBELtKd20CCZtVt7EOfytFiGlhyvQVBYvTu6xp36og/RrXiumNPeE
+	8AUsk/zbM5zDYRHQVcwju4bUHkbqO2Ftu8TvAHV54uPFvj1QLO72ZzLMfUyhns4zEepha9jyBqt
+	Z6r5sTO+lu1UaxO59fw39xgbIlxXEq/1onTMhsWpFp1AueQob0z7STK9P754BQJXborQrUcAB49
+	RNm3mPK81ft2ZehiI/Isr/BORkQ=
+X-Received: by 2002:ad4:5de1:0:b0:924:729e:afba with SMTP id 6a1803df08f44-9249fdc7b36mr221170586d6.10.1798248426152;
+        Fri, 25 Dec 2026 17:27:06 -0800 (PST)
+Received: from armok ([2605:a601:9b7d:cc00::9])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92490207a86sm139087596d6.37.2026.12.25.17.27.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 17:27:05 -0800 (PST)
+From: Liviu Nicoara <lnicoara@thinkoid.org>
+To: Aleksandrs Vinarskis <alex@vinarskis.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Teguh Sobirin <teguh@sobir.in>,
-	Aaron Kling <webgeek1234@gmail.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Kees Cook <kees@kernel.org>,
+	"Gustavo A . R . Silva" <gustavoars@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Tobias Heider <tobias.heider@canonical.com>,
+	Val Packett <val@packett.cool>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Stephan Gerhold <stephan.gerhold@linaro.org>,
 	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Perry Dale <techluddite@outlook.com>
-Subject: [PATCH] arm64: dts: qcom: qcs8550-ayntec-odin2portal: Drop touchscreen pre-rotation
-Date: Fri, 25 Dec 2026 17:07:34 -0800
-Message-ID:
- <LV5PR84MB4026E59F60C5868BF643E485A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM>
+	platform-driver-x86@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Subject: Re: [PATCH v9 0/3] Introduce EC driver for Snapdragon X1E based Dell XPS 13 9345
+Date: Fri, 25 Dec 2026 20:27:02 -0500
+Message-ID: <20261226012702.13779-1-lnicoara@thinkoid.org>
 X-Mailer: git-send-email 2.56.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: BY1P220CA0016.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:a03:5c3::13) To LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM
- (2603:10b6:408:2fb::15)
-X-Microsoft-Original-Message-ID:
- <20261226010734.1137146-1-techluddite@outlook.com>
+In-Reply-To: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com>
+References: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,117 +119,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV5PR84MB4026:EE_|LV8PR84MB3750:EE_
-X-MS-Office365-Filtering-Correlation-Id: f9801c1c-44f6-402d-35b0-08df62eca46c
-X-MS-Exchange-SLBlob-MailProps:
-	Cq7lScuPrnrlC5lHdFGci+YUsdS3F/CIYZGoNGuy8mpqBdYmNM9mGeO9I3EyhyEBc7NqxQQTMDyo6ZfR9CmH9m5Pn73PEZl/cG0UPklNu+Ep33ECvNZO85ttVI1WLEHkvV2eUdHm667XU9GcLX3lxeCYAd5VCchM7cKFp5e24SGPgIi3ubf1rTsOKGm3c1Gwr0q/rYIBl7heBty3T/YWqnoq86FxdSBfOPbGmwnTgPVH7OGVjLGLGrNiwNKFZ8S35GUPfTSg7wUXExSSSvGSaz9Q9mpSNSvJxGWt5O1SL3yCJoq4+QcIaj1jqcTTXBFGlPtr3eq8tHTXeoupYXQfxEWyZXfOHns/MrTvsT/FcrwJjn1pl9gOLj7RcjMnkxqJK1CtrtcZnF+uwI9qXSQDRtJDISCLCIIlbkC2mgg+lVAt5td79KOu+dbc55DmQbPOFYyJbJGdMIeb0atxZ7i8k1fz0wdEtRyuF/RQb4CZ/3RPvLsguTsi3jEn471ADswYbwohB3sXhpiJ0XUsUte2IAcoPJ6sIw1enQw+1EIZ/smtF0Wpx5cctkdzDz5sPCKDIsOYhVwp5Z24c2F2337RfzzF9y/gmqBeNe5fPxR21U416gO1NeMR+7JXaaCFYux1WBmYvLZPPKLyuDpcnYkQMNfmrL4E3KB4eiY+GXAc4f12As/utk+lgFhE7NcqqunOrNqsnxvkkwtWNFlS1Wq/GiypqzMSZUwJ5n/ERDoDkylakFI9FpmOFf4G7U9/q5zlBqVmPSuTPZc=
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|5072599009|15080799012|19110799012|5062599005|23021999003|24021099003|8060799015|25010399006|16041099003|4140399003|261223233016899003|260925184616899003|3412199025|440099028|40105399003|53005399003|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?TQ7i743nm01vliALeASGkLL2B97HldOpwg/gK6HaOwhzK7xVz3NQHpXN+mS1?=
- =?us-ascii?Q?LvagOms/8q8wue3M+ytdGaNgcClfXDwqDB5UeKfdX1qumbXqk6RFeXk/N81x?=
- =?us-ascii?Q?wA2QN29loEG96v3iedp0034RC1WXIlFNYPzyCghc3wnJHwGydtiCh51waESr?=
- =?us-ascii?Q?oTpTkKh7Rz0RSPVtwciNmG+w4L7rQqd45W3fJ95sbpHH0qWIzyW6d5e2TBQB?=
- =?us-ascii?Q?pZs6BqMsJGg1VHvy+XSeD1N/CJnEQiUdNuEq3QumttDz8fVkPvBWPjoBCmuR?=
- =?us-ascii?Q?tbHUwK6nIG7A9dIIZO+vc+AfidNAPlHYqpYM1BCQ/cBaRAYw9vjndEfMAb8E?=
- =?us-ascii?Q?BG2fWqS/fYdcA40AVUMiMNv2lx8kRKTsTzj+C0JPH17s4NYLFzsphLOYVGvB?=
- =?us-ascii?Q?a6JbJfz70ZoQMNzlaL0GIKbxII8B/MeV8GyxQggH4qNt1NbFkmIcSiLmGzv2?=
- =?us-ascii?Q?hAT/dt5NWZeQjA86aaHE4YBwwKXWvhCHJGimKDNzmk/rgyEuDV12DXWUuy1n?=
- =?us-ascii?Q?0c05mAZPupsujMuiE52GoWrOBMDH+CWSnUUJAYx39hJou0mdD273L1q2DwXl?=
- =?us-ascii?Q?fjBa9h6fn5/VNHN2EXvvqwk2uWPbZSfrRialwnnlaKSnM5OaRd4tTIRvXUOj?=
- =?us-ascii?Q?p0ypPFzteWqx8TBIUVzxeahe1K0RcG328+FnwYEnWrLicKrCkpeAOf5LysvL?=
- =?us-ascii?Q?YtcMPKV7IvAxqZQ20NgxS4IpMgLizeH9PcweV3CW1yYk2B2cmhC5y7anW65M?=
- =?us-ascii?Q?VrXzcBQhHtWv6gEtdUwKQdrx9+FH30qwEWY9bqiR6s0nlZcBQJrvmfPQxuVv?=
- =?us-ascii?Q?2C6FRbpb4EZZsEEq+0UYAhkxd6I3yVqVxCf7lTzjAkVMHz1n+hBk7MtzFupg?=
- =?us-ascii?Q?vjxsHDWWOLTFZiNdc+z/IFAm2LqClRcxaryiZsPHgmHdjIKuVN7m9s1HR6Zn?=
- =?us-ascii?Q?zh31ErHgFfl91jz/Mxj0nDRPk9h61wJD88PtCMXmvyZXlFMrah2+g35eeBCW?=
- =?us-ascii?Q?k/kD+4bcp16GqPmyDnJujfwJtw=3D=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?qFn7jCRekCEbVLzo08I95SSrOzUjwh65ybY+WZWq1vTBnH9oGGG+Y6jdvAYg?=
- =?us-ascii?Q?RoU4fMEFAf1g2jvRUtfu0WE6F7lF8P7LYHo7CWmXKkNzmrYv2awxoe30wZCz?=
- =?us-ascii?Q?XNxZlxwTl+vDhfZbzkTB3nf+PtnCliQJDrab9zjtQroz7t7NpMyIcsQn922Y?=
- =?us-ascii?Q?NPekUWWL6JAUu8vbPSqXdt4AqYAy9T8jmOFw5z/B3zB+HL/jNHsoIRbwP4nt?=
- =?us-ascii?Q?B6dNsD3J2rnFu455dVvGWdHiI/inoEFiN+w4sS8qTeS13dDHrDNmeirwPVoi?=
- =?us-ascii?Q?r5sNxMxwzqFs4e2b5zwEDAfF80xm7ryLAfMMW7fK+Cq9qa2mTZTu6+oCsYu8?=
- =?us-ascii?Q?G6ZOOjyrHbunD9lNrGKYOYQnsGsFXbhsnWgk7iSXvDEGvaF2eb5X7RErnwCa?=
- =?us-ascii?Q?eQosfYG/5DANgOoyPQmT87C5zawjiq8ZVK+mEL9olq0wsyCZ6+BNSYauBlFF?=
- =?us-ascii?Q?gvG0bipI86wuI9me4SSub7ObNR8vtAeY4H9gmqNGgbi7qmE6uPUmkMfx89Ps?=
- =?us-ascii?Q?EIVZ0cgTeUXe0iWsR6zuyJrefHVmdklFvBAHlNqonohefjRrbHaG4ldktueN?=
- =?us-ascii?Q?KsFzbmSIeGYSDJ7H8kOlB/mc0UcQTAOZ+G1RLQVvrgxkuAUoudOQFYCMSX/r?=
- =?us-ascii?Q?R2w6DPHc6cqDlqlMy1JztQk7AALpG4OaTeJlszp1VUaRMpKn86SHYdr0j6NG?=
- =?us-ascii?Q?3Y7iAT55kK94szTEl00jOh7qqogjcCxsDZBT+VCKfAp5fC+R1htLuws/ZSDP?=
- =?us-ascii?Q?VuUCtoCTyjVqiJrzuG7Gz+W9Muei7/RrjPB1ETTT9tuZpY4otK4JOakYDPMc?=
- =?us-ascii?Q?oLKYMACjq4Fag7gZB1753VggbygMJJmk3MPZUB7bdazw+vQOYuL51S7vYVUE?=
- =?us-ascii?Q?ZvXbaCjVujSng/Ux771/mDzEuJ0Q14FPfiSc4nhtk/RKiCWnbZKTJ48uYatP?=
- =?us-ascii?Q?MEOjJbB1tDjXUTt385+uLgCF/SopaxMYW/O61dCi5l634Tfd7PibgAQhGHoj?=
- =?us-ascii?Q?30BI0KQiMkegHZHDU8kJtJxtF522kb4i7PTkjKPwP8uPfzK1Y7+nhtkY6e9J?=
- =?us-ascii?Q?56bAWo3NYuv2iq6I19FNL3lx67ndpARr+xyxlMdRX7WRfRfMI1Y2FWx77Aa6?=
- =?us-ascii?Q?BcoYka0NpU54FXH/VOPAummAtwItncimvfYCuAk5Of4b97mqkP4kXR30tosU?=
- =?us-ascii?Q?wMiVRDiS+pB91ZXXaSsZUmSsTWyLr7yqO3S3Rt9Vu6INK1ctyvmMSOd2m+fF?=
- =?us-ascii?Q?gjRsIbfaNz3FrwB3+dR1VcOquesacJ8JmGwBfWshyb37wrTqr/2EpPkUG/I3?=
- =?us-ascii?Q?pCiLF1YaOvNO12xNvLNTtj2gqnjfzRd/f4d4wJcHudFkRMMDIPu+9bETywl/?=
- =?us-ascii?Q?KiPsxm8Fk3ZvN2qBOQGez/z0oV75?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f9801c1c-44f6-402d-35b0-08df62eca46c
-X-MS-Exchange-CrossTenant-AuthSource: LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Dec 2026 01:07:42.2198
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR84MB3750
+Content-Transfer-Encoding: 8bit
 
-The panel node describes the display in its native 1080x1920 portrait
-mode with rotation = <270>, so userspace rotates the output. The
-touchscreen node also sets touchscreen-swapped-x-y and
-touchscreen-inverted-y, so touch coordinates arrive already rotated
-while the display does not. A compositor that applies the output
-transform to the touch device, the usual configuration, then rotates
-touch a second time and places touches wrongly.
+On Mon, 07 Dec 2026 12:07:09 +0900, Aleksandrs Vinarskis wrote:
+> This series adds Embedded Controller (EC) driver for Dell XPS 13 9345.
 
-Other Qualcomm boards with a rotated panel report touch in panel-native
-coordinates. Drop the two properties so the Portal does the same.
+Thanks for doing the teardown and settling the thermistor map.
 
-Tested on an AYN Odin 2 Portal with Hyprland. Before the change, touches
-landed rotated against the display with the touch device set to the
-output's transform. After it, they land correctly with the same
-configuration.
+I tested v9 on my XPS 13 9345 (BIOS 2.15.0) on v7.4-rc5 with the merged
+board thermal zones (1738fe52e5fd) carried alongside; 1/3 and 2/3
+applied verbatim and 3/3 applied after re-contexting the pinctrl hunk
+against a local camera carry.
 
-Tool use: originally drafted with Claude Opus 5.5 and revised with Claude
-Fable 5.2 (Anthropic), run in Claude Code, from a prompt asking why touch
-was misplaced on the first mainline boot of the Portal, and rebased onto
-v7.4 with DTB compilation checks using Gemini 4 Neon (Antigravity CLI).
-The tools compared the device tree with the touchscreen helper and the
-compositor transform, wrote the change and this changelog, and ran the
-DTB build and checkpatch checks.
+1. Probe, IIO labels, and thermal zones: clean.
 
-Fixes: 0398b1a6d1fa ("arm64: dts: qcom: Add AYN Odin 2 Portal")
-Cc: stable@vger.kernel.org
-Cc: Teguh Sobirin <teguh@sobir.in>
-Cc: Aaron Kling <webgeek1234@gmail.com>
-Signed-off-by: Perry Dale <techluddite@outlook.com>
----
- arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dts | 2 --
- 1 file changed, 2 deletions(-)
+   dell_xps_ec probes and binds to i2c5 (0x3b) with no dmesg warnings
+   or missing-thermistor messages, and b94000.i2c polls steadily
+   (~90-100 IRQ/s). All seven in_temp*_label entries match your
+   teardown table and read within 0.025 C of sys-therm1..7:
 
-diff --git a/arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dts b/arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dts
-index 2c6e63f47cce..e628043f4e43 100644
---- a/arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dts
-@@ -77,8 +77,6 @@ touchscreen@38 {
- 
- 		touchscreen-size-x = <1080>;
- 		touchscreen-size-y = <1920>;
--		touchscreen-swapped-x-y;
--		touchscreen-inverted-y;
- 	};
- };
- 
--- 
-2.56.1
+     in_temp330  lpddr5_therm             40.241 C  (sys-therm1: 40.266)
+     in_temp331  sys_therm2               35.114 C  (sys-therm2: 35.108)
+     in_temp324  vph_pwr_therm            41.534 C  (sys-therm3: 41.541)
+     in_temp325  usb_charger_right_therm  35.084 C  (sys-therm4: 35.090)
+     in_temp326  ssd_conn_therm           36.309 C  (sys-therm5: 36.303)
+     in_temp327  vreg_rtmr0_1p8_therm     32.295 C  (sys-therm6: 32.283)
+     in_temp328  keyboard_therm           40.228 C  (sys-therm7: 40.228)
 
+2. Lid-close interrupt on TLMM 66 (IRQ_TYPE_LEVEL_LOW + IRQF_ONESHOT):
+   not an infinite storm, but a tight burst on every lid transition.
+
+   With handle-lid-switch inhibited and /proc/interrupts sampled every
+   second across a 14 s lid-closed hold:
+
+   - lid closed:  0 -> 856 in < 1 s, then flat at 856 while closed;
+   - lid opened:  856 -> 1330 (+474) in < 1 s, then flat.
+
+   By comparison, gpio-keys on TLMM 92 counted 2 interrupts total (one
+   close, one open). A later lid-closed suspend/resume cycle counted
+   1,169 on the EC line. So the EC deasserts EC_INT_N on its own after
+   a short active-low pulse, which keeps it from locking up the system,
+   but returning IRQ_HANDLED from the stub handler without clearing the
+   EC event causes Linux to re-enter the threaded handler several
+   hundred times per transition. Either acknowledging the event in the
+   handler, switching the trigger type, or deferring the IRQ request
+   until event handling is implemented would avoid that.
+
+3. Suspend/resume and key-wake behavior:
+
+   The 0xb9 suspend/resume command works well: the capacitive touch row
+   goes dark in deep suspend and comes back cleanly on resume (0.31 s
+   suspend, 0.71 s resume). Over a 29-minute lid-closed deep-sleep run
+   on battery (with USB host wakeups disabled and local RPMh clock
+   fixes), adding dell-xps-ec cut total drain by ~0.18 W (0.78 W down
+   to 0.60 W, 290 mWh over 1747 s asleep).
+
+   The key-wake shutdown from v6 is unchanged on v9: waking from
+   lid-open deep suspend with spacebar delivers no event on the i2c-hid
+   keyboard, while pm8941-pwrkey emits a short KEY_POWER press/release
+   that triggers logind's default HandlePowerKey=poweroff when no
+   desktop holds the power-key inhibitor. Holding
+   "elogind-inhibit --what=handle-power-key" blocks the shutdown and
+   resumes cleanly; lid-open wake via SW_LID is unaffected.
+
+Holding off on Tested-by for now because of (2) and (3), but happy to
+retest v10 once those are settled.
+
+Best,
+Liviu
