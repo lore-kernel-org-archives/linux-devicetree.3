@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798271803;
-	b=W1TWsYGsYwUjndrgjgpB2DZ8NSLSRsQNHkN9WKOBYzSNnmh1DJhSpuzJbU7iju744TeT
-	 wnlhV3fQB31VJitpS2/381xbgHIhCiTAqq8ONfUXLyb247Q5H2+WZDFkdfus7lk6dVCsA
-	 SvQyvBVWfluxkv0XJZVp4wrVy3WZbOHQSyYSUTaJGpqrMoxXl+M5XdKsLNKPATKimgC2q
-	 Cdr07lHfrTCfbLltlL0yBOuoT6zZqEGmvNs4S//KgYzgVSL/HqlJ9u/Oj2WLryOF4HJk8
-	 cwA3i3HSWzE3scACaxwvYACqWYWtn55WT02gd/O0/AEEkISKA/0QH+/oN8W1lVA5DuA==
+	t=1798271805;
+	b=Y7Ie5l0nTuRR0NX7tgDA8Ld5wXMtWzGc2Q5Lf7bPiz46YYaYvt0k4ez4BfYV2/5/ncHa
+	 ThgW0oUTJ7RUy7ZCOnPH8A/2orCruQ2HUTpaP5HjD/XRMWfRJ6sk0hJrl+hU8QdAhLEje
+	 w/knfrH8uMvgHJtOck8kjZ8Prc/kPjW8ZV6FghZjnM4GIrPEj4kFijRsHY4Ncqjdr7cJj
+	 375VZQ6jGcdZesfc97zfxoxmWQHicCCU0t7xe1UjskFGg4WiJ9SuzZF5rYB6LYvXuUSxR
+	 k6NTxqiZshS5eBcSHViQ7KtiPvBL6vIWZa834UG4+tSMRCv5+ev2AX5DBFqd026DFvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798271803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798271805;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=2IXKHlG0vxvN3IfmiL9pl89VhPV4baoehvg3yjOwaKU=;
-	b=nE78Mdz9QN99RVBfeeGnzdE4lKWhqYyHPM++4UZ17z0o42uq4PvaEzE98EQXpscs8sJI
-	 Z8aYz7mOG96uJilEj6jLt339ejlKcj0O9pq1lRMJqwy+IOx4OrAtH5BuvqSCMgiVFA2k9
-	 4KV4CDe3pcAHdw99GKt5mJJz4tUeGJlsbdFHhg+cqeh+KUXcx02UbInA6sjlXINaeSHBo
-	 0TNaVjdB6HYO1hacUhWy9hyDlI6oLU3M8TgfsoRodXFIpJXJZrGr/H+hWaP6RxsNhsB+E
-	 iMtio8s8UamRdu3YC+Y7GN3magJtuqA3wpYZIz9P8nvTu6iP6y9+YUqoB563fCyQTEg==
+	bh=lTWcwfiYVTVEgaGTo/LBSj+SgfbaTZjb7knRv6tqKQ4=;
+	b=rxOg45PiLANDQBOCYQ+li30286BjiIoIfr9FwZKr1tKYNd8thNZgMKiJO6MEJFsMug6d
+	 YwZN1QMH6J2hbMi1aWDkTlnz5zyDD2N2ctkXHzx2OeW8x3V2WqtGR5JO2/pPNF6sWTmyJ
+	 ZuuPtQx6+XQxoE9KBs2ECMV4lwL2AVqubbiWdppcdnZfjxTMk6TRl5EO0Y3FGVsnePJSb
+	 tzOt7DdJi581IZd7LGJrxpDtfwp/8VEfIyffGTnMWbeYVkp5kTerjfC6Gw3AeBzgfh8co
+	 CWuzuNA0EULJvrOuGZF42CydhZbgyZxdBGYNKrbY6mgH/vrgpiwsuFaAwDb/BIFpMCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5Dm60hT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H5N/P9QB";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 906BF606A31A;
-	Sat, 26 Dec 2026 07:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B10D606A321;
+	Sat, 26 Dec 2026 07:56:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5Dm60hT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2AC61F000DA;
-	Sat, 26 Dec 2026 07:56:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5N/P9QB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C22981F000DA;
+	Sat, 26 Dec 2026 07:56:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798271803;
-	bh=2IXKHlG0vxvN3IfmiL9pl89VhPV4baoehvg3yjOwaKU=;
+	s=k20260515; t=1798271805;
+	bh=lTWcwfiYVTVEgaGTo/LBSj+SgfbaTZjb7knRv6tqKQ4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=k5Dm60hTTN72NF/4oc3p23KZAcM/pKV2FGUQXMBylmErIuOQVfU05bycBWGTJYKRp
-	 9W5qjU8O9iuciwKyNrp4KJcWqpLpsNXoanyyK9oxNjRY4jrxAcPn1NZmiR09IxM1vr
-	 Wutt7bBRsa9KbDZSW1en7AIBR2FqLzFzYD8MJE+vmS3EmnZbPOCfB/1uGoYr8qBTOi
-	 aHcvw04V2GyH7BqUhtTNGs26yN8AwjfmFCRf1bEQiAhip6b2oCuf8GW05xUoizXa8N
-	 86E5BETaqh8v0kYTbUQRLHx/4/sxMZWKN+ulI2DqR+zraV09tNB+fQG6x6nodOAZS4
-	 UgGhiqk+q5RYw==
-Subject: Re: [PATCH v20 net-next 1/5] net: dsa: motorcomm: initialize
- dsa_switch based on chipid
+	b=H5N/P9QBaEOLKXdtMS+HGozEhUtHg0ViZAsW8tZe3En9CKBY1HKuReBAbbxRoCHu/
+	 yKeonM+CFJVI//KWej4Pe3rYLyKYDP8HiypVk6IZHfhUW5aiM/VlzolbafD4S1cFmU
+	 l7dIzsH1ssr+eR+WHohH7WTpnmPh1bii0LpQRCYmwZcW3PZTjR/vAra1TQECbJX8OT
+	 OTobdJlYAP9ac5fToYhT5Hvso9muFcISKnROYi4az8IvZzYD3FtnXKagJxd56nJPMX
+	 jtyZ3slyoD2l3hGANzoB5NakM3jFIdwTfBvaenptk2GW7aU4DeZAxXWKjI3B9GPTmH
+	 lVHvyVnRu8Ocg==
+Subject: Re: [PATCH v20 net-next 3/5] dt-bindings: net: dsa: motorcomm: merge
+ yt9224 into yt921x schema
 From: netdev-bot+sashiko@kernel.org
 To: kyle.switch@motor-comm.com
 Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
@@ -51,10 +51,10 @@ Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
  conor+dt@kernel.org, david.laight.linux@gmail.com, ming.xu@motor-comm.com,
  xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com,
  sijia.huang@gl-inet.com, robh@kernel.org, willemb@google.com, mail@tioan.org
-Date: Sat, 26 Dec 2026 07:56:41 +0000
-Message-ID: <179827180143.179043.15423311685460653295@kernel.org>
-In-Reply-To: <20261222071251.3430711-2-kyle.switch@motor-comm.com>
-References: <20261222071251.3430711-2-kyle.switch@motor-comm.com>
+Date: Sat, 26 Dec 2026 07:56:43 +0000
+Message-ID: <179827180337.179043.7841726247113353925@kernel.org>
+In-Reply-To: <20261222071251.3430711-4-kyle.switch@motor-comm.com>
+References: <20261222071251.3430711-4-kyle.switch@motor-comm.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,7 +71,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,180 +79,263 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message gives the wrong reason for moving the SMI
-  realignment and chip detection out of yt921x_chip_reset().
-- [Medium] The patch takes the SMI state-machine realignment
-  (yt921x_reg_mdio_reset()) out of the hardware-reset path.
-- [Low] The commit message describes changes against a prior state that
-  does not exist in the tree.
-- [Low] struct yt92xx_series (drivers/net/dsa/motorcomm/chip.h:520-521)
-  declares the boolean capability flags dscp_prio_mapping_is_global and…
+- [Medium] dt-bindings: duplicate sw_phy4 label in motorcomm,yt921x.yaml
+  examples
+- [Low] The commit message calls this patch a merge of an existing YT9224
+  binding into motorcomm,yt921x.yaml, done to "avoid duplicated schema…
+- [Low] The patch leaves
+  Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml…
+- [Low] The patch gives YT9224 its own compatible and describes a
+  port/PHY layout that differs from the YT921x parts.
 
 --
 
-net: dsa: motorcomm: initialize dsa_switch based on chipid
+dt-bindings: net: dsa: motorcomm: merge yt9224 into yt921x schema
 
-This commit adds struct yt92xx_series to describe per-family
-capabilities, plus a series table indexed by enum yt92xx_mode. A new
-yt92xx_register_switch(), called from probe, fills the dsa_switch fields
-from that table. The commit also moves SMI realignment and chip detection
-out of yt921x_chip_reset() and into probe, and replaces the hardcoded
-5000 with YT921X_AGEING_TIME_UNIT.
+This patch adds a "motorcomm,yt9224" compatible to the existing
+motorcomm,yt921x.yaml DSA switch binding. It also updates the title and
+descriptions to cover the YT922x family, adds a second binding maintainer,
+and adds a YT9224 example.
 
-> yt921x_chip_detect() now resolves priv->series directly from the
-> matched chip info instead of recomputing it from the major ID, and
-> yt92xx_register_switch() derives the dsa_switch configuration from
-> priv->series. This removes the need for a separate lookup path keyed
-> on the chip major.
+> Merge the YT9224 binding into motorcomm,yt921x.yaml to avoid duplicated
+> schema boilerplate:
 
 [Severity: Low]
-Does this paragraph describe an earlier version of the patch? Before this
-commit, drivers/net/dsa/motorcomm/ has no priv->series, no series table
-and no lookup keyed on the chip major. Nothing was being recomputed, and
-no lookup path is removed.
+Is "merge" the right word here? I can't find an existing YT9224 binding
+in the tree to merge from. Searching for yt9224 at the parent commit finds
+nothing, and this patch doesn't delete a motorcomm,yt9224.yaml.
 
-If this is a changelog between revisions, should it go below the ---
-line instead?
+The same applies to:
 
-Also, the new yt92xx_series_table[] has only a YT92XX_MODE_YT921X entry,
-and every yt921x_infos[] entry uses it. So all chips still get the same
-dsa_switch configuration. The subject says initialization is based on
-chipid. Could the message say that this is preparation for a later
-series?
+> - Keep the YT9224 example as a second example in the merged schema.
 
-> While at it, move the SMI state machine realignment and chip
-> detection from yt921x_chip_reset() into yt92xx_register_switch()
-> so detection happens before the hardware reset, and replace the
-> hardcoded 5000 with YT921X_AGEING_TIME_UNIT.
+As far as I can tell, the patch adds a new DT ABI compatible,
+"motorcomm,yt9224", and a new example.
 
-[Severity: Medium]
-Is "so detection happens before the hardware reset" accurate? Before this
-patch, yt921x_chip_reset() already ran in this order:
+Could the subject and body describe this as adding YT9224 support, so DT
+reviewers treat it as a new ABI?
 
-    yt921x_reg_mdio_reset(priv->reg_ctx);
-    yt921x_chip_detect(priv);
-    yt921x_reg_write(priv, YT921X_RST, YT921X_RST_HW);
+The commit message also doesn't mention the new maintainers entry:
 
-What changes is when this runs. The realignment and the CHIP_ID,
-CHIP_MODE, EXTMODE and SYS_CLK reads move out of the .setup callback.
-They now run in yt921x_mdio_probe()->yt92xx_register_switch(), before
-dsa_register_switch().
+  - Kyle Switch <kyle.switch@motor-comm.com>
 
-The message doesn't mention these side effects:
-
-- An undetectable or unsupported chip now fails probe with -ENODEV,
-  where before it failed in .setup.
-
-- Each time dsa_register_switch() returns -EPROBE_DEFER (for example
-  when the tagger isn't loaded yet), the next probe repeats the
-  realignment, the detection and the "Motorcomm ... ethernet switch"
-  dev_info.
-
-- The SMI realignment no longer runs before every RST_HW issued from
-  .setup.
-
-Could the message give the actual reason for the move? As far as I can
-tell, it is that ds->ops, ds->num_ports and the other fields must be set
-before dsa_register_switch(). Could it also describe the changes above?
-
-> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-> index 82f364986aebd..057459660183d 100644
-> --- a/drivers/net/dsa/motorcomm/chip.c
-> +++ b/drivers/net/dsa/motorcomm/chip.c
+> diff --git a/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
+> index 93ba5b181205b..cb34983c514e5 100644
+> --- a/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
+> +++ b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
 
 [ ... ]
 
-> @@ -2328,17 +2337,6 @@ static int yt921x_chip_reset(struct yt921x_priv *priv)
->  	u32 val;
->  	int res;
+> @@ -26,7 +30,9 @@ description: |
 >  
-> -	res = yt921x_reg_mdio_reset(priv->reg_ctx);
-> -	if (res) {
-> -		dev_err(dev, "Failed to realign SMI state machine: %i\n",
-> -			res);
-> -		return res;
-> -	}
-> -
-> -	res = yt921x_chip_detect(priv);
-> -	if (res)
-> -		return res;
-> -
->  	/* Reset */
->  	res = yt921x_reg_write(priv, YT921X_RST, YT921X_RST_HW);
->  	if (res)
-
-[Severity: Medium]
-With the realignment removed here, yt921x_chip_reset() goes straight to
-the RST_HW write on every yt921x_dsa_setup(). Can that write reach an SMI
-state machine that is out of alignment?
-
-The comment above yt921x_reg_mdio_reset() says:
-
- * An SMI register access is 4 MDIO frames. An interrupted access leaves the
- * machine in an unknown state, and every following access fails or acts on a
- * stale address.
- *
- * The driver used to assume every access succeeds, and relied on manual
- * resetting when the state machine wedged. However, without a dedicated reset
- * line, the reset itself goes through the same SMI interface, causing a
- * chicken-and-egg problem.
-
-The realignment now runs once per probe, in yt92xx_register_switch(). But
-.setup can run more than once per probe.
-
-In a multi-switch tree, unbinding any other member calls
-dsa_switch_remove()->dsa_tree_teardown() for the whole tree. When that
-member is bound again, dsa_tree_setup() calls .setup on this switch
-without probing it again. A failed dsa_tree_setup() that is retried has
-the same effect on members that are already bound.
-
-Suppose an earlier SMI access, at runtime or during teardown, was
-interrupted by an MDIO error. Wouldn't the next .setup then send RST_HW
-into the misaligned state machine?
-
-Should yt921x_chip_reset() keep calling yt921x_reg_mdio_reset() before
-the reset?
-
-This still seems to be the case at the end of the series. In "net: dsa:
-motorcomm: Add support for Motorcomm YT922x", yt921x_chip_reset() still
-starts directly with the RST_HW write.
-
-[ ... ]
-
-> @@ -2699,6 +2697,61 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
-
-[ ... ]
-
-> +static int yt92xx_register_switch(struct dsa_switch *ds)
-> +{
-
-[ ... ]
-
-> +	ds->assisted_learning_on_cpu_port =
-> +		priv->series->assisted_learning_on_cpu_port;
-> +	ds->dscp_prio_mapping_is_global =
-> +		priv->series->dscp_prio_mapping_is_global;
+>  properties:
+>    compatible:
+> -    const: motorcomm,yt9215
+> +    enum:
+> +      - motorcomm,yt9215
+> +      - motorcomm,yt9224
+>  
+>    reg:
+>      enum: [0x0, 0x1d]
+> @@ -38,17 +44,18 @@ properties:
+>      $ref: /schemas/net/mdio.yaml#
+>      unevaluatedProperties: false
+>      description:
+> -      Internal MDIO bus for the internal GbE PHYs. PHY 0-7 are used for Port
+> -      0-7 respectively.
+> +      Internal MDIO bus for the internal PHYs. For YT921x, PHY 0-7 are used for
+> +      Port 0-7 respectively. For YT9224, PHY 4-7 are used for Port 4-7
+> +      respectively.
 
 [Severity: Low]
-This isn't a bug with the current initializers, but struct yt92xx_series
-in chip.h declares these flags as u32:
+Should the schema enforce the YT9224 layout, rather than only describing
+it in the text?
 
-	u32 dscp_prio_mapping_is_global;
-	u32 assisted_learning_on_cpu_port;
+According to the new description, YT9224 has internal PHYs only at
+addresses 4-7 and SerDes on ports 0 and 8. On YT921x, port 0 is a GbE PHY
+port.
 
-The struct dsa_switch fields they are copied into are 1-bit bitfields:
+Even so, the only constraint on ports is still:
 
-	u32			assisted_learning_on_cpu_port:1;
-	u32			dscp_prio_mapping_is_global:1;
+allOf:
+  - $ref: dsa.yaml#/$defs/ethernet-ports
 
-Only bit 0 survives the assignment. A future series entry that sets
-either flag to a non-zero value other than 1 would silently turn the
-feature off.
+The mdio node is also just a $ref to /schemas/net/mdio.yaml#, and no
+if/then block is keyed on motorcomm,yt9224.
 
-Could these fields be bool in struct yt92xx_series, or be assigned
-with !!?
+So a YT9224 node would still pass dt_binding_check if it had any of these:
+
+  - phy@0..phy@3 under mdio
+  - ethernet-port@1..@3 or ethernet-port@9
+  - phy-mode = "internal" on ports 0 or 8
+
+This also doesn't fit the commit message calling the two bindings
+"structurally identical", since the description added here documents a
+different topology.
+
+For what it's worth, the YT921x SKUs under the yt9215 compatible are
+already unconstrained in the same way.
 
 [ ... ]
+
+> @@ -188,3 +195,94 @@ examples:
+
+[ ... ]
+
+> +                /* SerDes port 8, CPU port */
+> +                ethernet-port@8 {
+> +                    reg = <8>;
+> +                    phy-mode = "usxgmii";
+> +                    ethernet = <&eth0>;
+> +
+> +                    fixed-link {
+> +                        speed = <5000>;
+> +                        full-duplex;
+> +                    };
+> +                };
+> +            };
+> +        };
+> +    };
+> \ No newline at end of file
+
+[Severity: Low]
+After this patch the file ends without a trailing newline.
+
+Documentation/devicetree/bindings/.yamllint extends yamllint's relaxed
+preset, which leaves the new-line-at-end-of-file rule at error level.
+Won't the yamllint step of dt_binding_check report this? checkpatch warns
+about it too.
+
+Later patches in the series don't touch this file, so the missing newline
+is still there at the end of the series.
+
+[ ... ]
+
+> @@ -188,3 +195,94 @@ examples:
+>              };
+>          };
+>      };
+> +
+> +  - |
+> +    mdio {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        switch@1d {
+> +            compatible = "motorcomm,yt9224";
+> +            /* default 0x1d, alternate 0x0 */
+> +            reg = <0x1d>;
+> +
+> +            mdio {
+> +                #address-cells = <1>;
+> +                #size-cells = <0>;
+> +
+> +                sw_phy4: phy@4 {
+> +                    reg = <0x4>;
+> +                };
+> +
+> +                sw_phy5: phy@5 {
+> +                    reg = <0x5>;
+> +                };
+> +
+> +                sw_phy6: phy@6 {
+> +                    reg = <0x6>;
+> +                };
+> +
+> +                sw_phy7: phy@7 {
+> +                    reg = <0x7>;
+> +                };
+> +            };
+> +
+> +            ethernet-ports {
+> +                #address-cells = <1>;
+> +                #size-cells = <0>;
+> +
+> +                /* SerDes port 0 */
+> +                ethernet-port@0 {
+> +                    reg = <0>;
+> +                    label = "wan";
+> +                    phy-mode = "2500base-x";
+> +
+> +                    fixed-link {
+> +                        speed = <2500>;
+> +                        full-duplex;
+> +                    };
+> +                };
+> +
+> +                /* Internal PHY ports 4-7 */
+> +                ethernet-port@4 {
+> +                    reg = <4>;
+> +                    label = "lan1";
+> +                    phy-mode = "internal";
+> +                    phy-handle = <&sw_phy4>;
+> +                };
+> +
+> +                ethernet-port@5 {
+> +                    reg = <5>;
+> +                    label = "lan2";
+> +                    phy-mode = "internal";
+> +                    phy-handle = <&sw_phy5>;
+> +                };
+> +
+> +                ethernet-port@6 {
+> +                    reg = <6>;
+> +                    label = "lan3";
+> +                    phy-mode = "internal";
+> +                    phy-handle = <&sw_phy6>;
+> +                };
+> +
+> +                ethernet-port@7 {
+> +                    reg = <7>;
+> +                    label = "lan4";
+> +                    phy-mode = "internal";
+> +                    phy-handle = <&sw_phy7>;
+> +                };
+> +
+> +                /* SerDes port 8, CPU port */
+> +                ethernet-port@8 {
+> +                    reg = <8>;
+> +                    phy-mode = "usxgmii";
+> +                    ethernet = <&eth0>;
+> +
+> +                    fixed-link {
+> +                        speed = <5000>;
+> +                        full-duplex;
+> +                    };
+> +                };
+> +            };
+> +        };
+> +    };
+> \ No newline at end of file
+
+[Severity: Medium]
+Does this example build with make dt_binding_check? The existing
+motorcomm,yt9215 example in this file already defines the label sw_phy4
+on its own phy@4 node, and this new example defines it again.
+
+dt-extract-example combines all entries under examples: into a single
+motorcomm,yt921x.example.dts, with each example as a sibling subtree.
+Labels therefore have to be unique across the whole file, not just
+within one example.
+
+In scripts/dtc/checks.c the check is registered as an error rather than
+a warning:
+
+ERROR(duplicate_label, check_duplicate_label_node, NULL);
+
+So dtc should reject the combined file with a duplicate_label error on
+sw_phy4, and motorcomm,yt921x.example.dtb won't be built. That also
+means neither example gets validated against the schema, including the
+yt9215 one that worked before this patch.
+
+There is no runtime impact, but the failure is deterministic, and later
+patches in the series don't fix it.
+
+Could the labels in the second example be renamed so they are unique in
+the file, for example yt9224_phy4 through yt9224_phy7, with the
+phy-handle references in ethernet-port@4 through ethernet-port@7 updated
+to match? Only sw_phy4 collides today, but renaming all four would keep
+the example consistent.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222071251.3430711-1-kyle.switch%40motor-comm.com
