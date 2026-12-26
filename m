@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798323054;
-	b=CCuXnS4b65Bz8VGs/qAro67w+1TKszCYqtjLB7XoF5QUpgLbNiGsxGtAQqEa1zXB0WY6
-	 /CZey3Fdr3l7tJOKZhyO0br3152W6JJjHPWX3+GyBoZ9d3yjlq4kZqNcomoxVS5iHk/42
-	 KZ3jmn29TeIyB25o+tTg8RHppZ8EBpoug1VrE8hN2b4U75+5wH5W4a3xj2Xgu1exBzxaB
-	 +RgRja27V5QQz0ZatKC1bsBSFKnDJfl4GJRKRMYvS+rKGxBoy+XgvwSNJUShUgOXmCOgW
-	 9/+wG02sJ7auQGP4h12hL5icBUF4lWXNb5vD8SxIjI+WcFhc6TzXkUXbxiRSr77zQAA==
+	t=1798324164;
+	b=hL5JIk0LmqDt0I4PzUurHeyOXbhgs1mVINVyhU0bQmN0ed6vKL4JiF0qVzqubx15zz8E
+	 i8apMrMe46OaU29CqAMUBjPiVHc6Ken5t+0C9C0o+Q4PYz2oDAp5VybONp5OvRcyytdVC
+	 wti2WaNF21mLEeNXSe8BhH+qZBRD+3CQldP+OjSzxqIaS5YJrkfj8e7BNfwPUiiYZZa9z
+	 WunaUez4HQGIXVk5tw3B3gVxhu8+ft6RY55ao96YkLnJZzaeOh9fC0TUIwKYzsFT6euSx
+	 Qo4iYRCFqSGTj7li3HXrZ/Rm1yw62Bc8goKEDF40Fi1g1F4P4HUiL8koudzZLisAfkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798323054;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HwSPQRSyK8ZcIlmzgjZjccbSw4eTsH2umI/IWbrOEsM=;
-	b=LcgrIV3QgYav04qAppMgweZrFd+oN0fsysFHPks3tBzMXWlyJn8t7zRxcfcHutuWCpaa
-	 hItQJbuTIAgUUWGk9aUtrCIm0BJ9Y0QpPTMHAvNoZ3J6kEef4F53SKrOTwqFc0RkbuLPF
-	 XQLagYlB/mhYbhYLts6s9Js8q+OgSoegEG67oeksIoxID4g1LSLMCcx3jmOha3lhQlFhn
-	 f5GE9cPwaK1P8FHq1je2Kog9OT1gYjE7Z3hUrQQay3iuoyCHFYn8o426RWqm1J4LQH9nv
-	 Pc5Lxy6/WxA5diSQiayiCtNL88ap6WY/sErq+UtUOJlQfKfG3PUuBw0yMMfEdU8Snzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798324164;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Jij6gGbiq23vbpFBeCC+1ER20GyrEbvWGIqJX1u3jYs=;
+	b=kMd8cBBp8Ubs0n7LzXR0T03B2v98Hk9uxzKDN5EkmzllP1SzHE1P6/c90/veOiwfY8hc
+	 51A4ZjRMtBf+blHb7orIsqZnoyx03Blghl2zj7Ggbh4egciBrKFd6+VP7mpC1r3e/4NWf
+	 6BeDo4KEHCmdJ/K4fhjCnMheO82MbNLbH3ZAy1Vse1wvIPQVf+HZne96mcSxdJtKIXe8/
+	 Adf0abWPdt7PQ0S3kAPazlpkLKhcTCsqR5k7XrcJj2zBbOVdP+kTYrZ7RY7TksaD5q4EI
+	 Gf8PTRQ9BNUmJHJeIA5R4ppziNPLhvOuCUtMEbaWPfTrL0TlszQXkv2c3wxlJbTo6/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=dT3TojFf;
-	arc=none smtp.remote-ip=92.121.32.54
-Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TulKcKew;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DF9606A31A;
-	Sat, 26 Dec 2026 22:10:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12DF9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39781606A31A
+	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 22:29:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=dT3TojFf
-Received: from localhost (localhost [127.0.0.1])
-	by inva129.nxp.com (Postfix) with ESMTP id C1D6B6000096;
-	Sat, 26 Dec 2026 23:10:45 +0100 (CET)
-X-Virus-Scanned: amavis at nxp.com
-Received: from inva129.nxp.com ([127.0.0.1])
- by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id WBTrlqcH295M; Sat, 26 Dec 2026 23:10:45 +0100 (CET)
-Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva129.nxp.com (Postfix) with ESMTP id 0FC3B6000092;
-	Sat, 26 Dec 2026 23:10:45 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 0FC3B6000092
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1798323045;
-	bh=HwSPQRSyK8ZcIlmzgjZjccbSw4eTsH2umI/IWbrOEsM=;
-	h=From:To:Cc:Subject:Date:From;
-	b=dT3TojFfYs2KTaR96y/svLP+1hMC1c2eE1QHZw+tuZFn46K66msMvyacBa28erYnq
-	 wylEryE/HSTsmGqBZ0zuYKQTj88rpmkvtzYbjiM55WIKz1Zdsy24AFSMv1YowXAXgj
-	 0SCvCL4rSEwssNt1fiFr6+TmPTbKttpRCOJZgw4pHNF/sCYLPXljOR5XzVpoIDfULi
-	 U2xSh8fVX5Zdeo+m/CfK9HUDrSDhu/HMmvDVfeMSYykfaecoc7jQlzG36ERhTVoadu
-	 4JfLwzij6hxCjCnSfk4BUewt3wNuDaaRqtNEND8z/RvQm7k8A77MKJeZta0uq7jjR8
-	 4PnZo+7f/JsMw==
-Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 7DB9C18000AD;
-	Sun, 27 Dec 2026 06:10:42 +0800 (+08)
-From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-To: andi.shyti@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	peda@lysator.liu.se,
-	linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: vikash.bansal@nxp.com,
-	priyanka.jain@nxp.com,
-	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Subject: [PATCH v5 0/2] Add NXP PCA9641 I2C bus master arbiter support
-Date: Sun, 27 Dec 2026 03:40:36 +0530
-Message-Id: <20261226221038.4069835-1-shivprakash.gupta@nxp.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TulKcKew
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97FCE1F000D9;
+	Sat, 26 Dec 2026 22:29:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798324163;
+	bh=Jij6gGbiq23vbpFBeCC+1ER20GyrEbvWGIqJX1u3jYs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TulKcKewzVK+UF3jPpdTTAEdnqFhiDD2gCnvak+pOrbWLLaTMEhjt53eqDhb3ehyn
+	 png5nmCXu68tB1V5++iP7E8PxCFGpAVJIXbbYGbkVuVghBIumjoWFNkMb/Vc20ZZq2
+	 i/tyhl1gSN5MxfCSLrOmkz4RWOH19IdS5LEU/Lki6H+ioSprZhuwTNk/Rtm9g23cQi
+	 yo9eNNXp1LupFWuBgMYWEg1SEnHqGk8kNqMbb1x6hOOHAve+bGuu3MUzdY6jceZ5T5
+	 d+gK4aOxqYLhLijMGdn/J94iC6DvEWkEe0w/RalWmeBKPpN910T45XwNMnQQqh835T
+	 tOHza/64Xdfzg==
+Message-ID: <sashiko-outbox-289281@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/2] i2c: mux: Add NXP PCA9641 I2C bus master arbiter
+ driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shiv Prakash Gupta" <shivprakash.gupta@nxp.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261226221038.4069835-3-shivprakash.gupta@nxp.com>
+References: <20261226221038.4069835-1-shivprakash.gupta@nxp.com>
+ <20261226221038.4069835-3-shivprakash.gupta@nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,95 +61,180 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 26 Dec 2026 22:29:23 +0000
 
-This series adds a device tree binding and an I2C mux driver for the NXP
-PCA9641 2-to-1 I2C bus master arbiter. The PCA9641 lets two upstream I2C
-masters share a single downstream slave bus using a lock/grant protocol:
-a master sets LOCK_REQ, waits for LOCK_GRANT, sets BUS_CONNECT to close
-the switch, performs its transactions and then clears LOCK_REQ to release
-the bus. The driver plugs into the i2c-mux core as an I2C_MUX_ARBITRATOR.
-Ownership is awaited by polling or, when an interrupt is described and
-its provider is suitable, with the INT0/INT1 output.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] i2c: mux-pca9641: missing shutdown leaves work active and
+  disables unowned IRQ
+- [Medium] i2c: mux-pca9641: pca9641_wait_grant() ignores grant
+  completion and sleeps
+- [Medium] i2c: mux-pca9641: pca9641_probe() ignores vdd-supply and
+  reset-gpios
+- [Low] i2c: pca9641_irq_usable() inspects private struct irq_chip
+  callbacks
+--
 
-Changes in v5:
-- Binding: describe the hardware rather than the driver: INT0/INT1 is an
-  active-low output; add optional reset-gpios, vdd-supply,
-  interrupt-controller and #interrupt-cells for the INT_IN input.
-- Binding: use IRQ_TYPE_LEVEL_LOW in the interrupt example.
-- Binding: drop the Acked-by from Conor Dooley because the binding
-  changed; a fresh review is requested.
-- Driver: set IRQ_DISABLE_UNLAZY so a level-low interrupt is masked in
-  the hard handler. The handler disables only a level-triggered line;
-  an edge line stays enabled so a stale replayed edge cannot hide the
-  next genuine grant.
-- Driver: mask and acknowledge the device interrupt before disabling the
-  Linux IRQ, and clear any stale arbitration status before unmasking.
-- Driver: request ownership first and arm the interrupt only when the
-  bus is not granted immediately; mask repair is done only when a
-  previous cleanup failed.
-- Driver: back off failed release/cleanup retries from 100 ms up to
-  30 s instead of retrying every 100 ms.
-- Driver: use irq_get_chip() on the leaf chip instead of walking
-  parent_data, after the IRQ is requested disabled. Free the IRQ and
-  poll if the chip has bus-lock callbacks or no mask/disable callback.
-- Driver: the INT_IN interrupt controller, RESET and VDD are described
-  in the binding but not handled by the driver in this series.
+commit ae9c24fcf8cf5773bee4dd8baf1f1eeb23042ea1
+Author: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
 
-Changes in v4:
-- Address review comments from Andi Shyti <andi.shyti@kernel.org>:
-- Driver: use GENMASK() for PCA9641_MSK_ALL.
-- Driver: drop the stop_irq label in pca9641_select_chan() and request
-  ownership only when the preceding setup succeeded.
-- Driver: drop the -EPROBE_DEFER check on client->irq in probe; the I2C
-  core already defers probing in that case.
+i2c: mux: Add NXP PCA9641 I2C bus master arbiter driver
 
-Changes in v3:
-- Binding: unchanged, the Acked-by from Conor Dooley is retained.
-- Driver: the interrupt is now an exclusive hard IRQ that is disabled
-  while idle and armed only during select. The handler does not access
-  the bus; it disables the line and wakes the waiter, which masks and
-  acknowledges the sticky status under the parent adapter lock.
-- Driver: unmask only LOCK_GRANT and always verify LOCK_GRANT in CONTR,
-  so a spurious or missing interrupt only causes bounded polling.
-- Driver: use polling when the interrupt provider needs bus locking, when
-  the trigger is neither level low nor falling edge, or when the request
-  fails.
-- Driver: return -EOPNOTSUPP from select and deselect in atomic context;
-  atomic transfers are not supported.
-- Driver: cancel pending lock requests on failed acquisition and retry
-  failed bus releases and interrupt cleanup from delayed work while the
-  device remains bound.
-- Driver: set the Reserve Time register to 0.
-- Kconfig: describe only the implemented functionality.
-- MAINTAINERS: move the entry to its alphabetical position.
+This commit adds a driver for the NXP PCA9641 2-to-1 I2C bus master arbiter
+with interrupt-assisted and polling-based lock/grant arbitration, along with
+Kconfig, Makefile, and MAINTAINERS entries.
 
-Changes in v2:
-- Binding: add Acked-by from Conor Dooley; no functional changes.
-- Driver: drop IRQF_SHARED from the IRQ request.
-- Driver: clear the latched LOCK_REQ on every timeout path in
-  pca9641_select_chan() so a master that gives up does not block the
-  peer master.
-- Driver: reorder probe interrupt setup: mask all sources and clear
-  stale INT_STATUS before requesting the IRQ.
-- Driver: re-mask interrupts if i2c_mux_add_adapter() fails.
-- Driver: unregister the child adapter before masking interrupts in
-  pca9641_remove().
-- Driver: use a named initializer for the i2c_device_id table.
+> diff --git a/drivers/i2c/muxes/i2c-mux-pca9641.c b/drivers/i2c/muxes/i2c-=
+mux-pca9641.c
+> new file mode 100644
+> index 0000000000000..4ebfdda0e283d
+> --- /dev/null
+> +++ b/drivers/i2c/muxes/i2c-mux-pca9641.c
 
-Shiv Prakash Gupta (2):
-  dt-bindings: i2c: Add NXP PCA9641 I2C bus master arbiter
-  i2c: mux: Add NXP PCA9641 I2C bus master arbiter driver
+[ ... ]
 
- .../devicetree/bindings/i2c/nxp,pca9641.yaml  | 119 ++++
- MAINTAINERS                                   |   7 +
- drivers/i2c/muxes/Kconfig                     |  15 +
- drivers/i2c/muxes/Makefile                    |   1 +
- drivers/i2c/muxes/i2c-mux-pca9641.c           | 515 ++++++++++++++++++
- 5 files changed, 657 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml
- create mode 100644 drivers/i2c/muxes/i2c-mux-pca9641.c
+> +static bool pca9641_irq_usable(unsigned int irq)
+> +{
+> +	unsigned int type =3D irq_get_trigger_type(irq);
+> +	const struct irq_chip *chip =3D irq_get_chip(irq);
+> +
+> +	if (type !=3D IRQ_TYPE_LEVEL_LOW && type !=3D IRQ_TYPE_EDGE_FALLING)
+> +		return false;
+> +
+> +	return chip && !chip->irq_bus_lock && !chip->irq_bus_sync_unlock &&
+> +	       (chip->irq_disable || chip->irq_mask);
+> +}
 
--- 
-2.34.1
+[Severity: Low]
+Should pca9641_irq_usable() be inspecting struct irq_chip internals via
+irq_get_chip()?
 
+irq_get_chip() returns desc->irq_data.chip without holding desc->lock, and
+chip->irq_bus_lock / chip->irq_bus_sync_unlock are provider-internal fields
+that peripheral IRQ consumers do not touch.
+
+This check is also broader than needed: slow-bus expanders that set
+IRQ_NESTED_THREAD are already rejected with -EINVAL by devm_request_irq()
+when no thread_fn is supplied.  Meanwhile, on-SoC MMIO controllers that use
+irq_bus_lock solely for runtime PM (such as irq-imx-irqsteer or gpio-omap)
+get degraded to 1 ms polling, even for IRQ_TYPE_EDGE_FALLING where
+pca9641_irq_handler() never calls disable_irq_nosync().
+
+[ ... ]
+
+> +static int pca9641_wait_grant(struct pca9641 *data, ktime_t deadline,
+> +			      bool irq_armed)
+> +{
+> +	struct i2c_client *client =3D data->client;
+> +	unsigned long wait;
+> +	s64 remaining;
+> +	int ctrl;
+> +
+> +	for (;;) {
+> +		ctrl =3D pca9641_reg_read(client, PCA9641_CONTR);
+> +		if (ctrl < 0)
+> +			return ctrl;
+> +		if (ctrl & PCA9641_CTL_LOCK_GRANT)
+> +			return 0;
+> +
+> +		remaining =3D ktime_us_delta(deadline, ktime_get());
+> +		if (remaining <=3D 0)
+> +			return -ETIMEDOUT;
+> +
+> +		if (irq_armed && !atomic_read(&data->irq_fired)) {
+> +			/* Periodically check for a lost or miswired IRQ. */
+> +			wait =3D usecs_to_jiffies(min_t(s64, remaining,
+> +						      PCA9641_IRQ_CHECK_MS * 1000));
+> +			wait_for_completion_timeout(&data->grant, max(1UL, wait));
+> +		} else {
+> +			usleep_range(PCA9641_POLL_US, PCA9641_POLL_US + 500);
+> +		}
+> +	}
+> +}
+
+[Severity: Medium]
+Can pca9641_wait_grant() ignore a level-triggered grant IRQ and sleep for
+1.0 to 1.5 ms while holding the parent I2C bus lock?
+
+If the peer releases the bus after PCA9641_CONTR is sampled on SDA but
+before pca9641_wait_grant() checks irq_fired, the interrupt fires in that
+window:
+
+pca9641_wait_grant()
+  pca9641_reg_read(..., PCA9641_CONTR)  /* LOCK_GRANT not set yet */
+  <hardirq>
+    pca9641_irq_handler()
+      atomic_xchg(&data->irq_fired, 1)
+      disable_irq_nosync(irq)
+      complete(&data->grant)
+  if (irq_armed && !atomic_read(&data->irq_fired))  /* false */
+  usleep_range(PCA9641_POLL_US, ...)    <-- sleeps 1.0-1.5 ms
+
+Because irq_fired is already 1, the waiter skips
+wait_for_completion_timeout() and sleeps unconditionally, stalling both
+downstream transfers and sibling devices on the parent bus.  Checking
+try_wait_for_completion(&data->grant) before falling back to usleep_range()
+would re-read PCA9641_CONTR right away.
+
+[ ... ]
+
+> +static int pca9641_probe(struct i2c_client *client)
+> +{
+> +	struct i2c_adapter *adap =3D client->adapter;
+> +	struct i2c_mux_core *muxc;
+> +	int id, ret, release_ret;
+> +	struct pca9641 *data;
+> +
+> +	if (!i2c_check_functionality(adap, I2C_FUNC_SMBUS_BYTE_DATA))
+> +		return -EOPNOTSUPP;
+> +
+> +	id =3D i2c_smbus_read_byte_data(client, PCA9641_ID);
+> +	if (id < 0)
+> +		return dev_err_probe(&client->dev, id, "Failed to read ID\n");
+
+[Severity: Medium]
+Should pca9641_probe() enable vdd-supply and deassert reset-gpios before
+reading PCA9641_ID?
+
+Both properties are documented in
+Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml, but pca9641_probe()
+never requests them.  On boards with a switchable vdd-supply without
+regulator-always-on, probe either fails without deferring or
+regulator_late_cleanup() powers down the unclaimed regulator at
+late_initcall and breaks downstream I2C access for both masters.
+
+Similarly, if reset-gpios is left asserted at boot, ID detection fails
+because the arbiter stays in reset.  Because RESET is shared by both
+upstream ports, deasserting it with GPIOD_OUT_LOW without pulsing would
+avoid disrupting the peer master.
+
+[ ... ]
+
+> +static struct i2c_driver pca9641_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "pca9641",
+> +		.of_match_table =3D pca9641_of_match,
+> +	},
+> +	.probe =3D pca9641_probe,
+> +	.remove =3D pca9641_remove,
+> +	.id_table =3D pca9641_id,
+> +};
+
+[Severity: Medium]
+Does omitting .shutdown from pca9641_driver leave recovery_work running and
+disable an unowned IRQ on system shutdown?
+
+When driver->shutdown is NULL and client->irq > 0, i2c_device_shutdown()
+unconditionally calls disable_irq(client->irq).  If pca9641_probe() fell
+back to polling (for example, devm_request_irq() failed on a shared line or
+pca9641_irq_usable() rejected it), client->irq is still > 0 even though
+this driver does not own it, so shutdown disables another driver's IRQ.
+
+In addition, an armed recovery_work on system_freezable_wq is never
+canceled before the parent I2C controller shuts down.  That lets
+pca9641_recovery_work() issue SMBus transfers against a suspended or
+powered-down parent adapter and leaves any pending bus release unflushed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226221038.4069=
+835-1-shivprakash.gupta@nxp.com?part=3D2
