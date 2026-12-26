@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798291621;
-	b=Ca3FwqmR0yVf7Za8GffVtMOjDifr+2M5J67VHPHVi3HVLa7mR5Q9A9OId+p6NkNAm0GZ
-	 NdkVaeakSB6AIqiD+7DAPl7sgQjHEybsrOzh7RSPYoDl8CKWkySTWPr5MVyXmTJ3fd9Lt
-	 UzwhrwvbrTbuGdFo0qxwo89dRRzmD5u2sdT/ziuCH9cFjzkpT47N6r4cilBiMDoXsesZX
-	 lY9jICgA7wDgiZMBh8/TGJLJRV+54bP2ztcC4IKrGg5Gwvy/PmRUdRQehzOLtfwY5pLx/
-	 FPtVKsseK36s1clFQ1ol01m8VMN0CA3tzIvZ2xFNWWTzUOV25vsBZap+t1NUbpJ5LWA==
+	t=1798291716;
+	b=5dNJ+OkYbJAef4l0Ufrq6Qq3WkrftQ8sEzv7wCxJuFvAzxkP2/9gV3O8CbcHry20l+rL
+	 UZdtWp3Dx7YefLdrVEyCfnIUQJtAuV6AD6iXuwoxK8PmAjFoR5G3Y+clvHbl8GPDw2p+6
+	 OtS+sqLzHfEsFC6TdCcZ4ai1WNgk4OOSl8PUCGtwt2t7lGd4kCAiYRPUHk6CDfjYv0tFI
+	 bL2iSGMadunBl676AYzi+xB8szMsVXHGmvNk1JVSzin2aXGMet3GOLR10+JdV5Q/Dfo+X
+	 hvE9CJ8YszhpxM1gDkbRvYmDKxEDmurnmdQjs8m4Gbw+0y8R8J+FNyJ41acwUiAtuXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798291621;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=jQJ1ov5M7q3JhkAeUMeBhcwIUf5879j7JCnrKiJUCqE=;
-	b=KS8ProwETa7uyzNnbuSB0UAjLlxOKiji8TvBxd5r2ZKlJla/xR2qGz3rBbVjryguCdno
-	 rNZ1j16vqWLAmehyrYDVq5rtN699PUoJ1poKJG3jwUKA7BzB27wjFcm+sz9uETAEOV2JS
-	 sh+uMH1OhiitabcG3wyssoh1OhQvbo0D+vg81KsufvcU51gHdBacuDEvGPHnGvABUWRs8
-	 pkaWCuCudlhzhbC7fYDzLqAQqTqV2TjiUkBcm0JdWh/9CxgPXfh6k48K8Rka2SgcHy55C
-	 9E9JD4PdyBV5M5OF6SV0bmDG9TILE/A8FEs8Azk1/rcPVcAGa6HLcuINnkBypzcLAJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798291716;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bIVQOMz0IPQCl5X6O5DKw6VXVBGF85Un4rGZ14z2Yx0=;
+	b=VlBelKbXS2vqD/BRLRr2kQuReLFF9wv8iFzY7dEa1myArrLtXQxa0DrbU9TjKuPbuk/G
+	 orslTocQMRYWWoAyeS1YPx9NEWztmt9IRbtvkhAy3Kcl7U64QMF8pmz42ZVMt/AFRR5jg
+	 FVvrHlZem4v8HataV4ElMOwYtc8foPOpplvXGOTRoOG4ygj4MelITQP+cV0XDuTZCN6Th
+	 6LvbtLOYksNBy8MRujp8QubTlTN6UlZMx59/EdGwyKQbMNt6o/wRBT3wG/RkKjmcwlA8l
+	 MyKEpTCKLi0RPJFVolt6x3pTLRSN9knlW0peMfl4KzyduP+umME8MIkJsvdnmA/xBtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vinarskis.com;
-	spf=pass smtp.mailfrom=vinarskis.com;
-	dkim=pass header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=rYQyhTe3;
-	arc=none smtp.remote-ip=185.70.43.23
-Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hrmj0gg+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 757E3606A320;
-	Sat, 26 Dec 2026 13:26:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 757E3606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vinarskis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vinarskis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E943606A31A;
+	Sat, 26 Dec 2026 13:28:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=rYQyhTe3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vinarskis.com;
-	s=protonmail3; t=1798291616; x=1798550816;
-	bh=jQJ1ov5M7q3JhkAeUMeBhcwIUf5879j7JCnrKiJUCqE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=rYQyhTe3KxJsXit+1WFiSepIdIWVAGnDB/YwLetkUqMBePCb40QKwtyxiNvIJsArQ
-	 1WYI1NDpj1ryCSQyNYvSyq+VGfgrgXaYTUJC5PPQBJrlwHhazb6tHwZ4JFx5/ElsiX
-	 UlNHPa3nSa44ja7gbLJxYXoeqHI1DvpQ7WuIXfgdN38G2/XYIsrqw6hklD8Nz19TZh
-	 hRWE1wfsK5lJwfds2mDa9FkIm+xULcHVtIu4h35J3TbyC8j5e4ReCcSVQdR80GXciV
-	 +jAdH4DMsXwbjyLSCArxAMmfg5my+CzSgnmGqfxubGdbabM/JaFdzOtZA2khsGDq30
-	 N8kzIEuaxl2pw==
-Date: Sat, 26 Dec 2026 13:26:48 +0000
-To: Liviu Nicoara <lnicoara@thinkoid.org>
-From: Aleksandrs Vinarskis <alex@vinarskis.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Conor Dooley <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Kees Cook <kees@kernel.org>, "Gustavo A . R . Silva" <gustavoars@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Abel Vesa <abel.vesa@oss.qualcomm.com>, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Tobias Heider <tobias.heider@canonical.com>, Val Packett <val@packett.cool>, Neil Armstrong <neil.armstrong@linaro.org>, Stephan Gerhold <stephan.gerhold@linaro.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v9 0/3] Introduce EC driver for Snapdragon X1E based Dell XPS 13 9345
-Message-ID: <WNpYZMFw3WRGYisArRMKhtU1casAToXY4mj_J0dQ2VOJu9J6Bjh83YKUhUEVkOEpBLED9duvtugqe4edj_Yl_Lg0VEr5-4D5vnOdyRlW8AI=@vinarskis.com>
-In-Reply-To: <20261226012702.13779-1-lnicoara@thinkoid.org>
-References: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com> <20261226012702.13779-1-lnicoara@thinkoid.org>
-Feedback-ID: 158356072:user:proton
-X-Pm-Message-ID: a44b7ff33f1ec5c707ebfbdce94c0ec477b7de47
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hrmj0gg+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D2981F000D9;
+	Sat, 26 Dec 2026 13:28:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798291715;
+	bh=bIVQOMz0IPQCl5X6O5DKw6VXVBGF85Un4rGZ14z2Yx0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Hrmj0gg+jSiO/8a3GuluI/uTGjjHmfZtsOttCcP8skB2h/0fve8KycOVB7SSQOUvI
+	 ts+Jkig34vH6K7Dlj+pIQXiJGZOrubqtQNDxbkXCGWaoJnmHcQqZHLoE6xlAo6c0kJ
+	 D+YOs/tBAT6UQWkvmwK6hd5bp+9o0YhsGuo5feUM0v3ROag3iXpnz9CUAFFgQLcyX8
+	 deW3el0AHaC/RYvax6f7hHo9hNcazueu36vV2pLzinR6lNymTK4x6x0vwiWEI1t7Zh
+	 6a4DSLEIsViH826eZsOwfcFjHAXmadIW3NKYi+XRcZkokwxRJHTym04c6aS8Mkc2AN
+	 DtOedEvdqRJig==
+Message-ID: <sashiko-outbox-288968@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] arm64: dts: qcom: sm6150: Add Samsung Galaxy A70
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Giulio Barbagallo" <giulio.b@blu.it>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261226131203.15121-3-giulio.b@blu.it>
+References: <20261226131203.15121-1-giulio.b@blu.it>
+ <20261226131203.15121-3-giulio.b@blu.it>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,125 +60,161 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Sat, 26 Dec 2026 13:28:35 +0000
 
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] arm64: dts: qcom: missing GCC display clocks on
+  simple-framebuffer
+- [Medium] arm64: dts: qcom: unconsumed boot-on vreg_l18a_3p0 disabled
+  after boot
+- [Medium] arm64: dts: qcom: missing PM6150/PM6150L LDO parent supply
+  bindings
+- [Low] arm64: dts: qcom: missing DRMS properties on UFS supply
+  regulators
+- [Low] arm64: dts: qcom: deleting aggre1_noc clocks skips QoS setup
+--
 
+commit 1e45d50c4de11b71a46b77addfd6a5c3082939c2
+Author: Giulio Barbagallo <giulio.b@blu.it>
 
+arm64: dts: qcom: sm6150: Add Samsung Galaxy A70
 
+This patch adds an initial device tree for the SM6150-based Samsung Galaxy
+A70 (SM-A705FN) smartphone, enabling regulators, UFS, USB, SD card,
+simple-framebuffer display, pstore/ramoops, buttons, flash LED, haptics,
+Hall effect sensor, RTC, and thermal zones.
 
-On Saturday, December 26th, 2026 at 02:27, Liviu Nicoara <lnicoara@thinkoid=
-.org> wrote:
+> diff --git a/arch/arm64/boot/dts/qcom/sm6150-samsung-a70q.dts b/arch/arm6=
+4/boot/dts/qcom/sm6150-samsung-a70q.dts
+> new file mode 100644
+> index 0000000000000..3254bfd4d600f
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/sm6150-samsung-a70q.dts
+> @@ -0,0 +1,645 @@
 
-> On Mon, 07 Dec 2026 12:07:09 +0900, Aleksandrs Vinarskis wrote:
-> > This series adds Embedded Controller (EC) driver for Dell XPS 13 9345.
->=20
-> Thanks for doing the teardown and settling the thermistor map.
->=20
-> I tested v9 on my XPS 13 9345 (BIOS 2.15.0) on v7.4-rc5 with the merged
-> board thermal zones (1738fe52e5fd) carried alongside; 1/3 and 2/3
-> applied verbatim and 3/3 applied after re-contexting the pinctrl hunk
-> against a local camera carry.
->=20
-> 1. Probe, IIO labels, and thermal zones: clean.
->=20
->    dell_xps_ec probes and binds to i2c5 (0x3b) with no dmesg warnings
->    or missing-thermistor messages, and b94000.i2c polls steadily
->    (~90-100 IRQ/s). All seven in_temp*_label entries match your
->    teardown table and read within 0.025 C of sys-therm1..7:
->=20
->      in_temp330  lpddr5_therm             40.241 C  (sys-therm1: 40.266)
->      in_temp331  sys_therm2               35.114 C  (sys-therm2: 35.108)
->      in_temp324  vph_pwr_therm            41.534 C  (sys-therm3: 41.541)
->      in_temp325  usb_charger_right_therm  35.084 C  (sys-therm4: 35.090)
->      in_temp326  ssd_conn_therm           36.309 C  (sys-therm5: 36.303)
->      in_temp327  vreg_rtmr0_1p8_therm     32.295 C  (sys-therm6: 32.283)
->      in_temp328  keyboard_therm           40.228 C  (sys-therm7: 40.228)
->=20
-> 2. Lid-close interrupt on TLMM 66 (IRQ_TYPE_LEVEL_LOW + IRQF_ONESHOT):
->    not an infinite storm, but a tight burst on every lid transition.
+[ ... ]
 
-Hey,
+> +		framebuffer {
+> +			compatible =3D "simple-framebuffer";
+> +			memory-region =3D <&cont_splash_mem>;
+> +			width =3D <1080>;
+> +			height =3D <2400>;
+> +			stride =3D <(1080 * 4)>;
+> +			format =3D "a8r8g8b8";
+> +		};
 
->=20
->    With handle-lid-switch inhibited and /proc/interrupts sampled every
->    second across a 14 s lid-closed hold:
->=20
->    - lid closed:  0 -> 856 in < 1 s, then flat at 856 while closed;
->    - lid opened:  856 -> 1330 (+474) in < 1 s, then flat.
->=20
->    By comparison, gpio-keys on TLMM 92 counted 2 interrupts total (one
->    close, one open). A later lid-closed suspend/resume cycle counted
->    1,169 on the EC line. So the EC deasserts EC_INT_N on its own after
->    a short active-low pulse, which keeps it from locking up the system,
->    but returning IRQ_HANDLED from the stub handler without clearing the
->    EC event causes Linux to re-enter the threaded handler several
->    hundred times per transition. Either acknowledging the event in the
->    handler, switching the trigger type, or deferring the IRQ request
->    until event handling is implemented would avoid that.
+[Severity: High]
+Does simple-framebuffer need a clocks property here to keep the display
+alive past late_initcall_sync?
 
-Will check. I am not aware of the way to clear interrupt, as Windows
-does not appear to do that. Fwiw may as well just not register
-interrupt handler, but I need to validate it.
+With dispcc disabled later in this file and mdss disabled in talos.dtsi,
+GCC_DISP_HF_AXI_CLK and GCC_DISP_GPLL0_DIV_CLK_SRC have no Linux consumers.
+In drivers/clk/qcom/gcc-qcs615.c, neither clock sets CLK_IS_CRITICAL or
+CLK_IGNORE_UNUSED and neither is listed in gcc_qcs615_critical_cbcrs[].
 
->=20
-> 3. Suspend/resume and key-wake behavior:
->=20
->    The 0xb9 suspend/resume command works well: the capacitive touch row
->    goes dark in deep suspend and comes back cleanly on resume (0.31 s
->    suspend, 0.71 s resume). Over a 29-minute lid-closed deep-sleep run
->    on battery (with USB host wakeups disabled and local RPMh clock
->    fixes), adding dell-xps-ec cut total drain by ~0.18 W (0.78 W down
->    to 0.60 W, 290 mWh over 1747 s asleep).
->=20
->    The key-wake shutdown from v6 is unchanged on v9: waking from
->    lid-open deep suspend with spacebar delivers no event on the i2c-hid
->    keyboard, while pm8941-pwrkey emits a short KEY_POWER press/release
->    that triggers logind's default HandlePowerKey=3Dpoweroff when no
->    desktop holds the power-key inhibitor. Holding
->    "elogind-inhibit --what=3Dhandle-power-key" blocks the shutdown and
->    resumes cleanly; lid-open wake via SW_LID is unaffected.
+Without a clocks reference on framebuffer, clk_disable_unused() will gate
+those bootloader-enabled clocks during late_initcall_sync and blank or
+freeze simplefb scanout on every boot.  Adding clocks =3D <&gcc
+GCC_DISP_HF_AXI_CLK> (and GCC_DISP_GPLL0_DIV_CLK_SRC if active in the
+bootloader display RCGs) would keep them enabled.
 
+[ ... ]
 
-It was unchanged because on my setup (GNOME) waking with spacebar
-works fine, and the earlier reports did not make it clear what the
-actual problem was. It was also tested on Thena platform by multiple
-community members without such issue.
+> +&aggre1_noc {
+> +	/*
+> +	 * FIXME: Disable clocks since the probe triggers a
+> +	 * stall when configuring QoS.
+> +	 */
+> +	/delete-property/ clocks;
+> +};
 
-I looked into how `pm8941_pwrkey` events behave, and seems you are
-right - after notifying EC of suspend, it appears to cause a
-'power button' press on resume, which was not there previously.
-I _assume_ difference in behavior is because GNOME handles
-power button event differently and emitted key event on resume
-does not actually have effect of power button press.
+[Severity: Low]
+Deleting clocks on aggre1_noc causes qcom_icc_rpmh_probe() to take the
+skip_qos_config path (since qcs615_aggre1_noc sets qos_requires_clocks),
+bypassing static QoS setup for all aggre1_noc masters including UFS, SDHC2,
+and USB.
 
-When sending wakeup sequence to EC, it attempts to wake up
-the system (by sending "KPDPWR"? just a guess). The actual
-power press even is definitely simulated, as it happens too fast:
+Should the underlying SM6150 QoS or clock incompatibility be handled in the
+SoC dtsi or interconnect driver instead of removing real SoC clock links in
+a board dts?
 
-```
-Event: time 1798280557.276880, type 1 (EV_KEY), code 116 (KEY_POWER), value=
- 1
-Event: time 1798280557.276880, -------------- SYN_REPORT ------------
-Event: time 1798280557.276886, type 1 (EV_KEY), code 116 (KEY_POWER), value=
- 0
-Event: time 1798280557.276886, -------------- SYN_REPORT ------------
-```
+> +
+> +&apps_rsc {
+> +	regulators-0 {
+> +		compatible =3D "qcom,pm6150-rpmh-regulators";
+> +		qcom,pmic-id =3D "a";
+> +
+> +		vdd-s1-supply =3D <&vph_pwr>;
+> +		vdd-s2-supply =3D <&vph_pwr>;
+> +		vdd-s3-supply =3D <&vph_pwr>;
+> +		vdd-s4-supply =3D <&vph_pwr>;
+> +		vdd-s5-supply =3D <&vph_pwr>;
 
-Its a bit tricky; Cannot stop EC from attempting to wake the
-system, nor can change anything in EC driver to ignore it. I
-will look into pm8941-pwrkey driver (commit be8fc023ef64 looks
-like it may have something to do with it) and will append the
-series with patch there if applicable. If not, IMO it's not a
-bug in the EC driver, but rather how the EC is designed to work,
-now need to find a way around it.
+[Severity: Medium]
+Can omitting the vdd-l*-supply parent bindings here allow vreg_bob to be
+disabled while active PM6150 LDOs still depend on it?
 
-Alex
+regulators-0 lists vdd-s1-supply through vdd-s5-supply (despite defining no
+SMPS child nodes) while omitting all vdd-l*-supply properties for its 16
+LDOs, and regulators-1 omits vdd-l1-l8-supply for ldo1 and ldo8.  Under DT
+full constraints, regulator_resolve_supply() binds each unlinked LDO to
+dummy_regulator_rdev, so PM6150 LDOs such as vreg_l17a_3p1 (used by
+usb_1_hsphy) hold no parent reference on vreg_bob.
 
->=20
-> Holding off on Tested-by for now because of (2) and (3), but happy to
-> retest v10 once those are settled.
->=20
-> Best,
-> Liviu
-> 
+Because regulators-1 wires vreg_bob (without regulator-always-on) to the
+PM6150L LDOs used by sdhc_2 and ufs_mem_hc, suspending those consumers can
+drop vreg_bob's use_count to zero and send an RPMh disable vote while
+unlinked PM6150 PLDOs remain active.
+
+[ ... ]
+
+> +		vreg_l18a_3p0: ldo18 {
+> +			regulator-name =3D "vreg_l18a_3p0";
+> +			regulator-min-microvolt =3D <3000000>;
+> +			regulator-max-microvolt =3D <3008000>;
+> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
+> +			regulator-boot-on;
+> +		};
+
+[Severity: Medium]
+Will regulator_late_cleanup() turn off vreg_l18a_3p0 30 seconds after boot?
+
+vreg_l18a_3p0 sets regulator-boot-on without regulator-always-on and has no
+DT consumer.  In set_machine_constraints(), boot-on calls
+rpmh_regulator_enable(), changing vreg->enabled from -EINVAL to 1 while
+leaving rdev->use_count at 0.
+
+When regulator_late_cleanup() runs 30 seconds after late_initcall_sync, it
+sees use_count =3D=3D 0 and _regulator_is_enabled() > 0 and sends an RPMh
+disable vote, powering off whatever boot-initialized hardware vreg_l18a_3p0
+feeds (or causing an unintended enable/disable cycle if unused).  If it
+must stay on, it should be referenced by its consumer or use
+regulator-always-on; otherwise regulator-boot-on can be dropped.
+
+[ ... ]
+
+> +&ufs_mem_hc {
+> +	reset-gpios =3D <&tlmm 123 GPIO_ACTIVE_LOW>;
+> +
+> +	vcc-supply =3D <&vreg_l11c_3p0>;
+> +	vcc-max-microamp =3D <600000>;
+> +	vccq2-supply =3D <&vreg_l12a_1p8>;
+> +	vccq2-max-microamp =3D <600000>;
+> +
+> +	status =3D "okay";
+> +};
+
+[Severity: Low]
+Should vreg_l11c_3p0 and vreg_l12a_1p8 also set regulator-allow-set-load
+and regulator-allowed-modes?
+
+Setting vcc-max-microamp and vccq2-max-microamp causes
+ufshcd_config_vreg_load() to call regulator_set_load() when UFS transitions
+between active and low-power states.  Without those DRMS properties (as set
+on vreg_l4a_0p9), drms_uA_update() silently ignores the load requests and
+leaves both rails in HPM during UFS idle and suspend.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226131203.1512=
+1-1-giulio.b@blu.it?part=3D2
