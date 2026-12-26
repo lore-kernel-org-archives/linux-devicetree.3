@@ -1,66 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798299503;
-	b=XOMJ0e1bg8c0BnH98K/SQHWwwXydoT+aUTEmjVOczvuVLKDj6YBcbQtOiI7yyTJettFV
-	 cptMb+mCZPssXtP5k7Fco1/hA6a6z1UK1Z8xk2mfk4tKA7Psb4ahWWIxhHv9Q7au0I+CW
-	 2eADdSKcW+qa4hlbYhAE9ZMKzmt8/hoXkrIHYjbfq+y4ubsZ34T/rDIjzQwB4UHHAIuwZ
-	 EBQy2ZtFjg05DsYkxeNaMEq1xLAEYe9zfN5F66ipu8uNCnLSuajbWOy4yySQdzVJbqQGZ
-	 2QF78dEo2FbeqnTk1FC+fmWO7QgIjeqqXjx21asK+EdXNwvlN90yB7IE9oc1boyd1gw==
+	t=1798300535;
+	b=dYQ2kVKQ+e4kqWogN10khPkvWUQqJ2XViPdPPRyPAblmB2jIVH908tuTrw8gAe69a3rX
+	 IaN4kL0flG0hbmIN/4Cra50TJv3AZ7mBXxRwqcEbG01rlX3+dl/i/Y80HCg5tUYK7pJ4K
+	 4uxvetyFwGaZBj7opYqVgMaib145QbCQTRI4HSN6EYQ+553tHBer0ZP51Jxwz4N0oN5B7
+	 OXtHQhAYi7VxHIscFdDnRKuFXiPtpIoWKvdK6DSvJRaMKG6YB5rQKMa6u7DNq2ngoTC/q
+	 SE2/M6RYKZPP4RXxrenXYZBZ5moajNpMr3bh/sNXv55akKInw8sb/R3RGQVCRqrQZ2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798299503;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zwzDf5s71hcuJLdtYmY9dSMEa28J/8RDQN/dqvf4Pu8=;
-	b=00ED9UR4pX8UEdkKjDY9I5RmcrmwHV6BrjhV3+ECzfkP59sc7+zfi0JPyX1sGdJr3Uc7
-	 1jyOo320s9cfFNzHQ2Z6ElELqmNA7/aZ9ZfAlUeSYplZAXiNUu7WJIA1qih2+AgtC+ov/
-	 kxeXC71jxtD1GInnuJgs3K+sGspAYzrjJ/GUeopAKtChLXFAdlzRNpyDzRo14glTNINAN
-	 /CnGTztjH02UTzDkPHmEBCMq/o/hYbCgBuXTduB/IEtjGxQFXOmq+Zus3TYJkfTYG0yIY
-	 V4ABxp7AzGDIDsU6M950yX3B/8MatvU2TSzwyx+e2zLa+MasOeTVTwKs01BbOlZgr8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798300535;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=u1lfcfkUdevVRNFuwkgV9yTXhzi/kB3oh1bgSiyGVig=;
+	b=xFV2um0WJFVRuoyhULWNJkt0l/UNG1oUoPCEHrinVTgPjBBmHUAsu3tgP5DoK8toMr8p
+	 B6kzn57s5HTj+e6aQEEk8XInAj+fZkPS94MshmQRZg2LRb39mzDIOc4T2LM0Wpr3JQuBT
+	 KoIh2xV0EmafTs89rrqBUh47xEEbRmSsRycU4ZHDnEjsOk6HT9/3OjsvduuZTX8zdwL0U
+	 PWn57YWL5sDQfm//uufE/281pQiNeqJaGoCqz608FfqmmDspyHmiLbQPxuYxerN8fwC21
+	 KsOmtm8qLWmY1NyAMwIm7s0hNIw6qk5Sxni3U38TFMtTQ+zJrjyngNbUMCTUTmRo+8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=NQLVYelY;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dmarc=pass header.from=lineageos.org;
+	spf=pass smtp.mailfrom=fe-bounces.lineageos.org;
+	dkim=pass header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=jYiX19GB;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=Cxz369h0;
+	arc=none smtp.remote-ip=149.28.215.223
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B0C606A31A;
-	Sat, 26 Dec 2026 15:38:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72B0C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B57E606A31A
+	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 15:55:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B57E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lineageos.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.lineageos.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=NQLVYelY
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jxRZc5bFzzlfqB2;
-	Sat, 26 Dec 2026 15:38:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1798299493; x=1800891494; bh=zwzDf5s71hcuJLdtYmY9dSME
-	a28J/8RDQN/dqvf4Pu8=; b=NQLVYelYOfMaGnx78awZ5qJlSI67+FUONK58YDlU
-	/svCIiaKoOm9twIhu7Knc2fRbHhpFZ/2avzQkj5BpbaeNVCEL/CUmPJXdjxI/DpZ
-	/vcclBMNHlslGaSSCUxaQW/8UBjg+SZ8glFy7ju4suWR1nZjnIejfB4qhcA+8+dJ
-	hyGrdNo6uglGKL8ds9GW0IM28yTFwyNoX+V//xdKSh0H2dNOYDllLsL3fZkebdie
-	MrNlaEvNoLL/T65z6OdhGomxXLJb5OocAzgXtGpsj5BI/Yf7oK7obDvBgYwmxFBC
-	3oEC8XgoNn2Acz1cKvIwY3HbPA2kC2P93aANFtjCZzi+jQ==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id QBmzNILFqydj; Sat, 26 Dec 2026 15:38:13 +0000 (UTC)
-Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jxRZY0pD2zlfq9x;
-	Sat, 26 Dec 2026 15:38:13 +0000 (UTC)
-Message-ID: <d8ecd53a-c930-49ec-aaf7-86f2662b7a8d@acm.org>
-Date: Sat, 26 Dec 2026 07:38:12 -0800
+	dkim=pass (1024-bit key) header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=jYiX19GB;
+	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=Cxz369h0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lineageos.org;
+ h=Cc: To: Content-Transfer-Encoding: Content-Type: MIME-Version:
+ Message-Id: Date: Subject: From: CFBL-Address: CFBL-Feedback-ID;
+ q=dns/txt; s=fe-2eefaa527c; t=1798300528;
+ bh=u1lfcfkUdevVRNFuwkgV9yTXhzi/kB3oh1bgSiyGVig=;
+ b=jYiX19GBKFoidPeq+/pcZejecP3Q+felDE/WtrLhq4mFhmvYTAJvjifXhEv9crxiNE8Ztt4pz
+ 7uoCmIywERfCtxXeOPQ9AlLx1P3Ub49U66NOivzactwOqDuzX/LlmetHlqruDwY5dTIzYab9BUf
+ pqPBm4auxmkHieBeE+o37Ko=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=Cc: To: Content-Transfer-Encoding: Content-Type: MIME-Version:
+ Message-Id: Date: Subject: From: CFBL-Address: CFBL-Feedback-ID;
+ q=dns/txt; s=default; t=1798300528;
+ bh=u1lfcfkUdevVRNFuwkgV9yTXhzi/kB3oh1bgSiyGVig=;
+ b=Cxz369h06j0b8tENopzGJeaYGsikHgjVdNACAJpQ1vXkOgZTiZrWJ2DTZ82ei5d4i6l7V8yd7
+ bb5CAgk0f00vjoeup3SJDCCXhOviUItGzPtC7/9VLZWBne2WYj+Ik7CF8p4WalscInQP/iiApD1
+ tclCADkjw1Zm8ZHQjiAKdQA=
+CFBL-Feedback-ID: 6b2fe36e65b735d5819236b6:2e4e5e714b6ca9e5bac77a91f27f73f6
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b2fe36e65b735d5819236b6
+X-Forward-Email-Sender: rfc822; niclimcy@lineageos.org,
+ smtp.forwardemail.net, 149.28.215.223
+X-Forward-Email-Version: 2.19.56
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+From: Nicholas Lim <niclimcy@lineageos.org>
+Subject: [PATCH 0/3] ARM: EXYNOS: Fix Exynos4210 suspend and turn off more
+ supplies
+Date: Sat, 26 Dec 2026 23:55:09 +0800
+Message-Id: <20261226-i9100-suspend-v1-0-47d9e9d9a361@lineageos.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,32 +78,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/15] scsi: ufs: core: mask MCQ IAG interrupt with quirk
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
- Stanley Jhu <stanleyjhu@google.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Peter Griffin <peter.griffin@linaro.org>,
- Tudor Ambarus <tudor.ambarus@linaro.org>,
- Pedro Sousa <pedrom.sousa@synopsys.com>,
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com,
- google-soc@lists.linux.dev, linux-scsi@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-References: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
- <20261226-blazer-ufs-v1-3-b40144510d55@linaro.org>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261226-blazer-ufs-v1-3-b40144510d55@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf21gMqWW5CqlCzGjziaVDJVC8
+ O6C7wCvw7WZOjJ1ND3M7VuRKQ6EeZvqqsEKMkFYxigyBkuROfjPd60l6GPR18wlPYUxEPami/3
+ v7/05zwv41e8VXwAAAA==
+X-Change-ID: 20261226-i9100-suspend-e3fe7c0d9520
+To: Russell King <linux@armlinux.org.uk>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, 
+ Nicholas Lim <niclimcy@lineageos.org>
+X-Mailer: b4 0.14.3
 
-On 12/26/26 12:19 AM, Andr=C3=A9 Draszik wrote:
-> ufshcd_mcq_make_queues_operational() masks only MCQ_CQ_EVENT_STATUS whe=
-n
-> UFSHCD_QUIRK_MCQ_BROKEN_INTR is set, leaving MCQ_IAG_EVENT_STATUS
-> enabled on the legacy UFSHCI interrupt line.
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Hi everyone,
+
+LineageOS 17.0 on the Galaxy S II (GT-I9100) uses Samsung's 3.0 kernel,
+which turns off VDD_ARM and VDD_INT in sleep. When I did the same on 6.18,
+the device never woke up. Leaving them on works, but it didn't make sense to
+me that the old kernel could do this and the new one can't.
+
+The reason I found is that the L2 cache is not invalidated on resume.
+The 3.0 kernel does that. Mainline did too, but it got lost in 2012.
+Patch 1 adds it back.
+
+Patch 2 is a separate bug in the same file. After one suspend,
+CPU1 resumes from coupled AFTR into a corrupt context.
+
+Patch 3 turns off VDD_ARM, VDD_INT and the GPU supply in sleep on the
+Galaxy S II. It needs patch 1, or the device won't wake up.
+
+I tested all three on my device, with a kernel based on the Android Common
+Kernel (android17-6.18, 6.18.70). On mainline they are only build-tested.
+I have not tested Exynos4412, so it would help if someone can.
+
+I used an AI assistant (Claude Code) to help debug the hang,
+to write the patches, and to script some of the tests.
+
+Signed-off-by: Nicholas Lim <niclimcy@lineageos.org>
+---
+Nicholas Lim (3):
+      ARM: EXYNOS: Invalidate the L2 cache when resuming from sleep
+      ARM: EXYNOS: Restore S5P_CENTRAL_SEQ_OPTION after suspend
+      ARM: dts: samsung: exynos4210-i9100: Turn off VARM, VINT and G3D in sleep
+
+ arch/arm/boot/dts/samsung/exynos4210-i9100.dts | 12 ++++++++++++
+ arch/arm/mach-exynos/common.h                  |  1 +
+ arch/arm/mach-exynos/sleep.S                   |  7 +++++++
+ arch/arm/mach-exynos/suspend.c                 | 12 ++++++++++--
+ 4 files changed, 30 insertions(+), 2 deletions(-)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261226-i9100-suspend-e3fe7c0d9520
+
+Best regards,
+-- 
+Nicholas Lim <niclimcy@lineageos.org>
+
