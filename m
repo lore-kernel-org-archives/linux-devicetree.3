@@ -1,73 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798300546;
-	b=Uq0uoelcUcs8Y6mKWVHtsnd+UACyXZlkW459YmCockj1FSRSX5fHwwsTC15pS9Kkv/Au
-	 eD3Ggm7PC9SSVb/zh20tQj2R10JEwsLgnTY5U7rj/KgOKJ71PvluYzdHAPJMxB/fx5pwf
-	 blfAVP2ald5kvrHcu0xtuhJyIcjOE4BVGi4cM135PCvMFXLehgPSiPEAUPbdY7JtYqTTO
-	 v5Xjt5/9UJ/0jdD3rbmaHaukkAClFkJ5UIcY484oe/2JY2QIGDaDm3EkuQM8mRNkBFjdm
-	 zCSfTphszIjO9y1zSWvJLEBcjOw3iQF59Oj6vrYsDgAPbVVIGniMxt2EQsLqCcFiwBg==
+	t=1798301140;
+	b=Q5L8xWhToJnoJgSldUmf3SM2CfyGbSFl4Wxzdg6GBX7V24EC87T/Z/nZdqtH0hrxApg/
+	 Ick4BtwN78givPlIVpMjojFP5BLIEGg1KU4xSkpk9ZrK4O4kk/0NqFLtI0LUrh/jE0jU3
+	 Bw1mlzIsdns1c8G60KxCATNggDm2Mm5PpUVLhS2CtqaPhigrQ2OJrJSyBCmItexvnzPba
+	 AIJhy6vuJQxPA7Uvyzx/kwS0H3XRqNCRObTJtpUy84I/vNtzHycg7WgnYZUe/5ICUogLY
+	 c/M+6SzTC73a7/sbLmyf75AKy0/L5DD8QYyvmz59RNcqsJ2ix6GgoeXMslb75jVOsxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798300546;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=4cVwWSkU2LQ5tdwxq3onVvCE8CEGJpA/rjtKc2s0jBQ=;
-	b=0RWJduUJpbuaDx9jn4QpC9HsFi4kRKMBMhwsAwHsFXifKlfPpFGy9JAYnZdlM5CUd+ck
-	 bnbImBUwqoIbnAKw1l7UIVVzg2fEQBQHZSSNL0M658ioRSYiXvV8Ne+c3ioAA6EOa6lue
-	 ky2/u/RodzESGXItqtSX9vhCtJL16fVuKyz5tOj8EZUicoojTcr0kAE1FMSMae4WmLuym
-	 llx3ZWq+5j1MU96XgLfrfcpRYrNZOOFRDQ0s0PX4lyquglGahH+Ygb9YeGKG2mMfZvI8P
-	 o3j04Sx4fC3d1mb7cmhjYOOiesX44jK0vHUVIYouPYT1CfKGAb7imBsZeRFeXNP1vnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798301140;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ZI9g83BblpyZH7DDatkRifrO5Pj99rIwC4bfFIIUHZo=;
+	b=NZWQ3ERyd+i1u4vFCXtwNJHi2ofXeT/BLOO6HcPkNqUwvIokWCmteB+4HDM131ocFfl2
+	 emr4v7Afaqz7sO002uQ8LEw8nX9ZLH7b2IFr+xiaXdkQYyz0HA90Whdy3bjmnsbAmNv3F
+	 7dYnTsH8wsKIjY3BrltjHhayKXLPydrg5zcOKWMwY+hDwLn9ncDHCvxo0IBDuhAnpQeUt
+	 yJ28TPq05ydEupvauo6oFZq4GK2pFtt9y4b18gNNsIltlEHvT9WxJX7rGysoFBGMFfaVl
+	 z4t8X3ijwZJD126zF8vS2I71pvqvsK8fqx1eLNj3TjioLeiolD2H9HIW2RzPYfBdakg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lineageos.org;
-	spf=pass smtp.mailfrom=fe-bounces.lineageos.org;
-	dkim=pass header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=p+UXpxxy;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=BfAaLbpe;
-	arc=none smtp.remote-ip=121.127.44.66
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=citTOlDU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 880E0606A680
-	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 15:55:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 880E0606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lineageos.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.lineageos.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DA8606A31A
+	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 16:05:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=p+UXpxxy;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=BfAaLbpe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lineageos.org;
- h=Cc: To: In-Reply-To: References: Message-Id: Content-Transfer-Encoding:
- Content-Type: MIME-Version: Subject: Date: From: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=fe-2eefaa527c; t=1798300538;
- bh=4cVwWSkU2LQ5tdwxq3onVvCE8CEGJpA/rjtKc2s0jBQ=;
- b=p+UXpxxySoZrZNtRDPNKY+IqpRk8v+do184zhOKdFYBdR/kilAgdhM437gIM0tSPPOJdE9ult
- i0dieNXz0qUKwBX0zHB1MCpy7GUz0f03XVUdIWTDaqUbpc4TCAKc1YFPfywD87k/E3ovzJ078+O
- 0lEhFwwV4GaeX+QRUPla9XY=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Cc: To: In-Reply-To: References: Message-Id: Content-Transfer-Encoding:
- Content-Type: MIME-Version: Subject: Date: From: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=default; t=1798300538;
- bh=4cVwWSkU2LQ5tdwxq3onVvCE8CEGJpA/rjtKc2s0jBQ=;
- b=BfAaLbpeHuRI8rit6f7E0oWyyO5MRNfroAM7o5ayYdYa6PG580abLNEXUUCG8nwQ2VjAteB0y
- zCt3pbxHJvcnBM3IzZaV1V0Vk3bFN8ZIxdy4NFISfNd93rnVGR4LutaRVAAAg+4RhP3T2bCXTIs
- QUJVU31pUrvgClI5Cxnu+Os=
-CFBL-Feedback-ID: 6b2fe37965b735d581923784:c7654e2605363cf63754206abaa61226
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b2fe37965b735d581923784
-X-Forward-Email-Sender: rfc822; niclimcy@lineageos.org,
- smtp.forwardemail.net, 121.127.44.66
-X-Forward-Email-Version: 2.19.56
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Nicholas Lim <niclimcy@lineageos.org>
-Date: Sat, 26 Dec 2026 23:55:12 +0800
-Subject: [PATCH 3/3] ARM: dts: samsung: exynos4210-i9100: Turn off VARM,
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=citTOlDU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53DFF1F000D9;
+	Sat, 26 Dec 2026 16:05:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798301139;
+	bh=ZI9g83BblpyZH7DDatkRifrO5Pj99rIwC4bfFIIUHZo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=citTOlDUWHhzJwx81RPy86n5mHtZ+GuDoRkbCbB60K/XHL2dSwfLT1ZJgdltdykq5
+	 UY3JvA8IPJN5cwLVxfOiZJVJch7CkYFb62RsHt+XOPm6/oMrup32YGPsNNtOCeNFWX
+	 FYVQkC3/RaBCZ/eziraOKo9Md8QImZdVhr7nXkY199Hr5+4GuPDn1J+7DYu8H85TJ1
+	 RYqtLBGt7AGMPzqT27iA++t7hLHn/Ysb4+btK59x1IyW7CvmXX4tPHTzbYvQQh9p/O
+	 pqvz2G4uWah7P0Wb/7BAyqFGTE5JXzX3IraigFe0GxQD0cmAmMyXLrIIXz/XsUV7av
+	 3TWNdohzDVNfg==
+Message-ID: <sashiko-outbox-289083@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] ARM: dts: samsung: exynos4210-i9100: Turn off VARM,
  VINT and G3D in sleep
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nicholas Lim" <niclimcy@lineageos.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261226-i9100-suspend-v1-3-47d9e9d9a361@lineageos.org>
+References: <20261226-i9100-suspend-v1-0-47d9e9d9a361@lineageos.org>
+ <20261226-i9100-suspend-v1-3-47d9e9d9a361@lineageos.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,76 +61,88 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261226-i9100-suspend-v1-3-47d9e9d9a361@lineageos.org>
-References: <20261226-i9100-suspend-v1-0-47d9e9d9a361@lineageos.org>
-In-Reply-To: <20261226-i9100-suspend-v1-0-47d9e9d9a361@lineageos.org>
-To: Russell King <linux@armlinux.org.uk>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, 
- Nicholas Lim <niclimcy@lineageos.org>
-X-Mailer: b4 0.14.3
+Date: Sat, 26 Dec 2026 16:05:38 +0000
 
-Nothing needs these supplies in sleep.
-The L2 cache loses its contents with them,
-so this needs the L2 invalidate on resume.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ARM: dts: samsung: max8997 BUCK1-3 suspend-off lacks resume
+  enable restore
+--
 
-Signed-off-by: Nicholas Lim <niclimcy@lineageos.org>
----
-Depends on patch 1: the phone does not wake up without it.
+commit c3085697111ad23ddd81172ebc2c9aba80ab83c4
+Author: Nicholas Lim <niclimcy@lineageos.org>
 
-Tested with a kernel based on the Android Common Kernel (6.18.70) and its
-own device tree: 3 of 3 suspend cycles resume. That kernel also restores the
-enable bits in max8997-regulator.c on resume. This should not be needed
-here, as PWREN keeps the supplies on while awake. Power saving not measured.
----
- arch/arm/boot/dts/samsung/exynos4210-i9100.dts | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ARM: dts: samsung: exynos4210-i9100: Turn off VARM, VINT and G3D in sleep
 
-diff --git a/arch/arm/boot/dts/samsung/exynos4210-i9100.dts b/arch/arm/boot/dts/samsung/exynos4210-i9100.dts
-index 85e4d334a..d19e52d04 100644
---- a/arch/arm/boot/dts/samsung/exynos4210-i9100.dts
-+++ b/arch/arm/boot/dts/samsung/exynos4210-i9100.dts
-@@ -630,6 +630,10 @@ varm_breg: BUCK1 {
- 				regulator-min-microvolt = <65000>;
- 				regulator-max-microvolt = <2225000>;
- 				regulator-always-on;
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
- 			};
- 
- 			vint_breg: BUCK2 {
-@@ -637,6 +641,10 @@ vint_breg: BUCK2 {
- 				regulator-min-microvolt = <65000>;
- 				regulator-max-microvolt = <2225000>;
- 				regulator-always-on;
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
- 			};
- 
- 			vg3d_breg: BUCK3 {
-@@ -645,6 +653,10 @@ vg3d_breg: BUCK3 {
- 				regulator-max-microvolt = <1200000>;
- 				regulator-microvolt-offset = <50000>;
- 				regulator-always-on;
-+
-+				regulator-state-mem {
-+					regulator-off-in-suspend;
-+				};
- 			};
- 
- 			camisp_breg: BUCK4 {
+This commit adds regulator-off-in-suspend under regulator-state-mem for the
+MAX8997 BUCK1, BUCK2, and BUCK3 regulators on the Galaxy S2 (GT-I9100).
 
--- 
-2.98.0
+> diff --git a/arch/arm/boot/dts/samsung/exynos4210-i9100.dts b/arch/arm/bo=
+ot/dts/samsung/exynos4210-i9100.dts
+> index 85e4d334a5e67..d19e52d04b9b9 100644
+> --- a/arch/arm/boot/dts/samsung/exynos4210-i9100.dts
+> +++ b/arch/arm/boot/dts/samsung/exynos4210-i9100.dts
+> @@ -630,6 +630,10 @@ varm_breg: BUCK1 {
+>  				regulator-min-microvolt =3D <65000>;
+>  				regulator-max-microvolt =3D <2225000>;
+>  				regulator-always-on;
+> +
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +				};
+>  			};
+> =20
+>  			vint_breg: BUCK2 {
+> @@ -637,6 +641,10 @@ vint_breg: BUCK2 {
+>  				regulator-min-microvolt =3D <65000>;
+>  				regulator-max-microvolt =3D <2225000>;
+>  				regulator-always-on;
+> +
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +				};
+>  			};
+> =20
+>  			vg3d_breg: BUCK3 {
+> @@ -645,6 +653,10 @@ vg3d_breg: BUCK3 {
+>  				regulator-max-microvolt =3D <1200000>;
+>  				regulator-microvolt-offset =3D <50000>;
+>  				regulator-always-on;
+> +
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +				};
+>  			};
+> =20
+>  			camisp_breg: BUCK4 {
 
+[Severity: High]
+Will adding regulator-off-in-suspend to BUCK1, BUCK2, and BUCK3 leave their
+runtime enable bits permanently cleared after the first suspend/resume cycl=
+e?
+
+During suspend, regulator_suspend() calls max8997_reg_disable_suspend(),
+which clears bit 0 of BUCK1CTRL, BUCK2CTRL, and BUCK3CTRL -- the same bit
+checked by max8997_reg_is_enabled().  Because max8997_buck_ops has no .resu=
+me
+callback, regulator_resume() never restores saved_states[].
+
+Because all three rails have regulator-always-on, rdev->use_count stays
+non-zero across suspend, so later consumer regulator_enable() calls such as
+lima_device_resume() skip _regulator_do_enable() and never re-set bit 0.
+
+Even if PWREN keeps these rails physically powered while awake,
+max8997_reg_is_enabled() returns 0 after resume, causing
+_regulator_do_set_voltage() to skip max8997_set_voltage_buck_time_sel() and
+its ramp settling delay during CPUFreq (VARM) and GPU (G3D) voltage changes.
+
+If a rail such as BUCK3 (G3D) is not held on by PWREN, it also stays powered
+off after resume while lima_device_resume() accesses Mali-400 registers.
+
+max8997-regulator.c needs resume restoration (or PWREN-aware suspend control
+that does not clear the runtime enable bit) before enabling
+regulator-off-in-suspend on these rails.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-i9100-susp=
+end-v1-0-47d9e9d9a361@lineageos.org?part=3D3
