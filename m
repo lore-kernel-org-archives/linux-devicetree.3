@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798291716;
-	b=5dNJ+OkYbJAef4l0Ufrq6Qq3WkrftQ8sEzv7wCxJuFvAzxkP2/9gV3O8CbcHry20l+rL
-	 UZdtWp3Dx7YefLdrVEyCfnIUQJtAuV6AD6iXuwoxK8PmAjFoR5G3Y+clvHbl8GPDw2p+6
-	 OtS+sqLzHfEsFC6TdCcZ4ai1WNgk4OOSl8PUCGtwt2t7lGd4kCAiYRPUHk6CDfjYv0tFI
-	 bL2iSGMadunBl676AYzi+xB8szMsVXHGmvNk1JVSzin2aXGMet3GOLR10+JdV5Q/Dfo+X
-	 hvE9CJ8YszhpxM1gDkbRvYmDKxEDmurnmdQjs8m4Gbw+0y8R8J+FNyJ41acwUiAtuXQ==
+	t=1798293020;
+	b=mWzROcwGieaG+2ohgRN43yjnKKyLp+YuVwJtJZa7FZ2ClRwhUGMMq81XmPm7diKvFHWq
+	 DfEoAS+s+4k3cX+O7L7KRTcQcgwoEb9zjwc8P6W0KzHxQiqIl3TUBnDqU0Cf64OVZc2tl
+	 2915WR1TtrBsRcw+zuJUYkq2lM1ylCuqfM8CkAgfIQP9dYd6Egcf+GZE4pEsDZvW0ypt1
+	 QjKu+SXrbyYncg7PYWVraNVILGqNw4xb5POInlYEpiwOxFK2z+u9M+VWt+k0ud354rBrC
+	 FLwnvOxCLgRX59k0uJoq4Jjrcq00x1wFKGvaaxaGmCDE3oSLj+a7xbr68iZZPoeE2Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798291716;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=bIVQOMz0IPQCl5X6O5DKw6VXVBGF85Un4rGZ14z2Yx0=;
-	b=VlBelKbXS2vqD/BRLRr2kQuReLFF9wv8iFzY7dEa1myArrLtXQxa0DrbU9TjKuPbuk/G
-	 orslTocQMRYWWoAyeS1YPx9NEWztmt9IRbtvkhAy3Kcl7U64QMF8pmz42ZVMt/AFRR5jg
-	 FVvrHlZem4v8HataV4ElMOwYtc8foPOpplvXGOTRoOG4ygj4MelITQP+cV0XDuTZCN6Th
-	 6LvbtLOYksNBy8MRujp8QubTlTN6UlZMx59/EdGwyKQbMNt6o/wRBT3wG/RkKjmcwlA8l
-	 MyKEpTCKLi0RPJFVolt6x3pTLRSN9knlW0peMfl4KzyduP+umME8MIkJsvdnmA/xBtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798293020;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=U3XxiXMqqAB+vHRb/7BrgIY0KC9jTwA8roAH1qFTnIg=;
+	b=Z5yuG62L1PK7/ZWCaa8JBzkmmxqJ8CiYf9y1WH9784NQu5Wi8A5ASZ5/1Uu6mHLOAWFn
+	 Oij/QTMAdD8faJy5/CebCysx+QMU6s3N2ddmMHK45ZyfA/6HBljVOlrN0kb4shZDAqvaJ
+	 p0CEp6RVgL6V6SlaDK7++EKvH7oHsV+M5E7yjS2Xlis1nIuymY4UKKB+skdwoJ3mI46cR
+	 Dqchy/QU818tjN55l8FoAFelcI8TfW37IyRPc2CQ5wdKKzFH5qjjXId+wsbBYHd1Ww5gS
+	 aqT5qqw7NWc+GBuiHaGFV05OQAulwwtc0peoAPHwebaZ0jz62P32gw7Wak5ahnWMHvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hrmj0gg+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=vinarskis.com;
+	spf=pass smtp.mailfrom=vinarskis.com;
+	dkim=pass header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=JCNx0BOp;
+	arc=none smtp.remote-ip=109.224.244.119
+Received: from mail-244119.protonmail.ch (mail-244119.protonmail.ch [109.224.244.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E943606A31A;
-	Sat, 26 Dec 2026 13:28:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673CC606A31A;
+	Sat, 26 Dec 2026 13:50:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 673CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vinarskis.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vinarskis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hrmj0gg+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D2981F000D9;
-	Sat, 26 Dec 2026 13:28:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798291715;
-	bh=bIVQOMz0IPQCl5X6O5DKw6VXVBGF85Un4rGZ14z2Yx0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hrmj0gg+jSiO/8a3GuluI/uTGjjHmfZtsOttCcP8skB2h/0fve8KycOVB7SSQOUvI
-	 ts+Jkig34vH6K7Dlj+pIQXiJGZOrubqtQNDxbkXCGWaoJnmHcQqZHLoE6xlAo6c0kJ
-	 D+YOs/tBAT6UQWkvmwK6hd5bp+9o0YhsGuo5feUM0v3ROag3iXpnz9CUAFFgQLcyX8
-	 deW3el0AHaC/RYvax6f7hHo9hNcazueu36vV2pLzinR6lNymTK4x6x0vwiWEI1t7Zh
-	 6a4DSLEIsViH826eZsOwfcFjHAXmadIW3NKYi+XRcZkokwxRJHTym04c6aS8Mkc2AN
-	 DtOedEvdqRJig==
-Message-ID: <sashiko-outbox-288968@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: sm6150: Add Samsung Galaxy A70
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Giulio Barbagallo" <giulio.b@blu.it>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261226131203.15121-3-giulio.b@blu.it>
-References: <20261226131203.15121-1-giulio.b@blu.it>
- <20261226131203.15121-3-giulio.b@blu.it>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=JCNx0BOp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vinarskis.com;
+	s=protonmail3; t=1798293016; x=1798552216;
+	bh=U3XxiXMqqAB+vHRb/7BrgIY0KC9jTwA8roAH1qFTnIg=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=JCNx0BOpsXF9Rfd0glVi7EkBQY0YikfZkJuPIX8YvnazWTQHSwtiXOx4QGdQlTRmG
+	 FNKGWMmqKx7UWX6Z1IupvFjvRLNQkFcImzbCu4wUxTARsn6oOEhQMb8dMPSmdm+02i
+	 Vx26LYssSx1U0WkA37m75AS0O4sCI2pBLLAvFiPZTZgUArc5BZuNHC8vYOGfDYK4s/
+	 SxFIg23w+fJmNrbpqKaeYQGOoaG3VEtchJ3DuqDEk2eqNTWODjJcYoYJy+rzOfLQDV
+	 WWtw4Tua+9OtxFmFO6mGIkeqeh/m4YnnJUKUjBAiYGzMPgmG3yxvH2bPLiWnEAFVnE
+	 sVCm3SY7RR7jA==
+Date: Sat, 26 Dec 2026 13:50:10 +0000
+To: Liviu Nicoara <lnicoara@thinkoid.org>
+From: Aleksandrs Vinarskis <alex@vinarskis.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: x1e80100-dell-xps13-9345: wire touchscreen power enable GPIO
+Message-ID: <js9cgnIV77Amw1Mj9LiufOPQ19bKTj7P3x5uC6gaRpK84KnqEkIlMbhIUfXR32Ik7atr_rg9k-BnUVxuBKIJOxEjM93G1w7aiAYCmRU8bg8=@vinarskis.com>
+In-Reply-To: <20261226130851.25985-1-lnicoara@thinkoid.org>
+References: <20261226130851.25985-1-lnicoara@thinkoid.org>
+Feedback-ID: 158356072:user:proton
+X-Pm-Message-ID: 2a2b0d9e85f2eddb1094eb178495be757416724f
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,161 +64,117 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 13:28:35 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] arm64: dts: qcom: missing GCC display clocks on
-  simple-framebuffer
-- [Medium] arm64: dts: qcom: unconsumed boot-on vreg_l18a_3p0 disabled
-  after boot
-- [Medium] arm64: dts: qcom: missing PM6150/PM6150L LDO parent supply
-  bindings
-- [Low] arm64: dts: qcom: missing DRMS properties on UFS supply
-  regulators
-- [Low] arm64: dts: qcom: deleting aggre1_noc clocks skips QoS setup
---
 
-commit 1e45d50c4de11b71a46b77addfd6a5c3082939c2
-Author: Giulio Barbagallo <giulio.b@blu.it>
+On Saturday, December 26th, 2026 at 14:08, Liviu Nicoara <lnicoara@thinkoid=
+.org> wrote:
 
-arm64: dts: qcom: sm6150: Add Samsung Galaxy A70
-
-This patch adds an initial device tree for the SM6150-based Samsung Galaxy
-A70 (SM-A705FN) smartphone, enabling regulators, UFS, USB, SD card,
-simple-framebuffer display, pstore/ramoops, buttons, flash LED, haptics,
-Hall effect sensor, RTC, and thermal zones.
-
-> diff --git a/arch/arm64/boot/dts/qcom/sm6150-samsung-a70q.dts b/arch/arm6=
-4/boot/dts/qcom/sm6150-samsung-a70q.dts
-> new file mode 100644
-> index 0000000000000..3254bfd4d600f
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/sm6150-samsung-a70q.dts
-> @@ -0,0 +1,645 @@
-
-[ ... ]
-
-> +		framebuffer {
-> +			compatible =3D "simple-framebuffer";
-> +			memory-region =3D <&cont_splash_mem>;
-> +			width =3D <1080>;
-> +			height =3D <2400>;
-> +			stride =3D <(1080 * 4)>;
-> +			format =3D "a8r8g8b8";
-> +		};
-
-[Severity: High]
-Does simple-framebuffer need a clocks property here to keep the display
-alive past late_initcall_sync?
-
-With dispcc disabled later in this file and mdss disabled in talos.dtsi,
-GCC_DISP_HF_AXI_CLK and GCC_DISP_GPLL0_DIV_CLK_SRC have no Linux consumers.
-In drivers/clk/qcom/gcc-qcs615.c, neither clock sets CLK_IS_CRITICAL or
-CLK_IGNORE_UNUSED and neither is listed in gcc_qcs615_critical_cbcrs[].
-
-Without a clocks reference on framebuffer, clk_disable_unused() will gate
-those bootloader-enabled clocks during late_initcall_sync and blank or
-freeze simplefb scanout on every boot.  Adding clocks =3D <&gcc
-GCC_DISP_HF_AXI_CLK> (and GCC_DISP_GPLL0_DIV_CLK_SRC if active in the
-bootloader display RCGs) would keep them enabled.
-
-[ ... ]
-
-> +&aggre1_noc {
-> +	/*
-> +	 * FIXME: Disable clocks since the probe triggers a
-> +	 * stall when configuring QoS.
-> +	 */
-> +	/delete-property/ clocks;
-> +};
-
-[Severity: Low]
-Deleting clocks on aggre1_noc causes qcom_icc_rpmh_probe() to take the
-skip_qos_config path (since qcs615_aggre1_noc sets qos_requires_clocks),
-bypassing static QoS setup for all aggre1_noc masters including UFS, SDHC2,
-and USB.
-
-Should the underlying SM6150 QoS or clock incompatibility be handled in the
-SoC dtsi or interconnect driver instead of removing real SoC clock links in
-a board dts?
-
+> On the Dell XPS 13 9345, TLMM GPIO 75 controls the power rail for the
+> I2C-HID touchscreen on i2c8 (0x10). Currently ts0_default pins gpio75
+> output-high permanently, leaving the touchscreen controller powered
+> across system suspend.
+>
+> Model gpio75 as a fixed regulator (vreg_ts_3p3) with startup-delay-us =3D
+> <5000>, off-on-delay-us =3D <100000>, and regulator-boot-on, and wire it
+> as vdd-supply on touchscreen@10 with post-power-on-delay-ms =3D <200> so
+> i2c-hid-of powers the touchscreen down on suspend and brings it back
+> cleanly on resume.
+>
+> Signed-off-by: Liviu Nicoara <lnicoara@thinkoid.org>
+> ---
+> Tested on Dell XPS 13 9345 OLED (ELAN 04F3:4216 touchscreen on i2c8)
+> across short and 8-hour deep suspend/resume cycles: VREG_TS_3P3 binds
+> cleanly, disables in suspend, and touch input resumes with zero
+> i2c_hid_of errors. Combined with disabling five UEFI-enabled unconsumed
+> PMIC rails in qcom-rpmh-regulator, overnight lid-closed deep-suspend
+> drain dropped from 0.60 W (29-minute run) to 0.435 W gross / ~0.37 W
+> net (3,474 mWh over 7.99 h, 0.88%/h; per-patch share was not isolated
+> separately).
+>
+> base-commit: fe13a9e3e62e (qcom/for-next)
+>
+> diff --git a/arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts b/arch=
+/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts
+> --- a/arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts
+> +++ b/arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts
+> @@ -279,6 +279,24 @@
+>  =09=09regulator-boot-on;
+>  =09};
+>
+> +=09vreg_ts_3p3: regulator-ts-3p3 {
+> +=09=09compatible =3D "regulator-fixed";
 > +
-> +&apps_rsc {
-> +	regulators-0 {
-> +		compatible =3D "qcom,pm6150-rpmh-regulators";
-> +		qcom,pmic-id =3D "a";
+> +=09=09regulator-name =3D "VREG_TS_3P3";
+> +=09=09regulator-min-microvolt =3D <3300000>;
+> +=09=09regulator-max-microvolt =3D <3300000>;
 > +
-> +		vdd-s1-supply =3D <&vph_pwr>;
-> +		vdd-s2-supply =3D <&vph_pwr>;
-> +		vdd-s3-supply =3D <&vph_pwr>;
-> +		vdd-s4-supply =3D <&vph_pwr>;
-> +		vdd-s5-supply =3D <&vph_pwr>;
-
-[Severity: Medium]
-Can omitting the vdd-l*-supply parent bindings here allow vreg_bob to be
-disabled while active PM6150 LDOs still depend on it?
-
-regulators-0 lists vdd-s1-supply through vdd-s5-supply (despite defining no
-SMPS child nodes) while omitting all vdd-l*-supply properties for its 16
-LDOs, and regulators-1 omits vdd-l1-l8-supply for ldo1 and ldo8.  Under DT
-full constraints, regulator_resolve_supply() binds each unlinked LDO to
-dummy_regulator_rdev, so PM6150 LDOs such as vreg_l17a_3p1 (used by
-usb_1_hsphy) hold no parent reference on vreg_bob.
-
-Because regulators-1 wires vreg_bob (without regulator-always-on) to the
-PM6150L LDOs used by sdhc_2 and ufs_mem_hc, suspending those consumers can
-drop vreg_bob's use_count to zero and send an RPMh disable vote while
-unlinked PM6150 PLDOs remain active.
-
-[ ... ]
-
-> +		vreg_l18a_3p0: ldo18 {
-> +			regulator-name =3D "vreg_l18a_3p0";
-> +			regulator-min-microvolt =3D <3000000>;
-> +			regulator-max-microvolt =3D <3008000>;
-> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +			regulator-boot-on;
-> +		};
-
-[Severity: Medium]
-Will regulator_late_cleanup() turn off vreg_l18a_3p0 30 seconds after boot?
-
-vreg_l18a_3p0 sets regulator-boot-on without regulator-always-on and has no
-DT consumer.  In set_machine_constraints(), boot-on calls
-rpmh_regulator_enable(), changing vreg->enabled from -EINVAL to 1 while
-leaving rdev->use_count at 0.
-
-When regulator_late_cleanup() runs 30 seconds after late_initcall_sync, it
-sees use_count =3D=3D 0 and _regulator_is_enabled() > 0 and sends an RPMh
-disable vote, powering off whatever boot-initialized hardware vreg_l18a_3p0
-feeds (or causing an unintended enable/disable cycle if unused).  If it
-must stay on, it should be referenced by its consumer or use
-regulator-always-on; otherwise regulator-boot-on can be dropped.
-
-[ ... ]
-
-> +&ufs_mem_hc {
-> +	reset-gpios =3D <&tlmm 123 GPIO_ACTIVE_LOW>;
+> +=09=09gpio =3D <&tlmm 75 GPIO_ACTIVE_HIGH>;
+> +=09=09startup-delay-us =3D <5000>;
+> +=09=09off-on-delay-us =3D <100000>;
+> +=09=09enable-active-high;
 > +
-> +	vcc-supply =3D <&vreg_l11c_3p0>;
-> +	vcc-max-microamp =3D <600000>;
-> +	vccq2-supply =3D <&vreg_l12a_1p8>;
-> +	vccq2-max-microamp =3D <600000>;
+> +=09=09pinctrl-0 =3D <&ts0_reg_en>;
+> +=09=09pinctrl-names =3D "default";
 > +
-> +	status =3D "okay";
-> +};
+> +=09=09regulator-boot-on;
 
-[Severity: Low]
-Should vreg_l11c_3p0 and vreg_l12a_1p8 also set regulator-allow-set-load
-and regulator-allowed-modes?
+Is regulator-boot-on required here? Confirmed working
+without it.
 
-Setting vcc-max-microamp and vccq2-max-microamp causes
-ufshcd_config_vreg_load() to call regulator_set_load() when UFS transitions
-between active and low-power states.  Without those DRMS properties (as set
-on vreg_l4a_0p9), drms_uA_update() silently ignores the load requests and
-leaves both rails in HPM during UFS idle and suspend.
+Otherwise,
+Tested-by: Aleksandrs Vinarskis <alex@vinarskis.com>
+Reviewed-by: Aleksandrs Vinarskis <alex@vinarskis.com>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226131203.1512=
-1-1-giulio.b@blu.it?part=3D2
+P.S. Just curious, was this tested with or without EC driver?
+I wonder if EC kills power to anything else besides touch row
+when entering suspend.
+
+Alex
+
+> +=09};
+> +
+>  =09vreg_vph_pwr: regulator-vph-pwr {
+>  =09=09compatible =3D "regulator-fixed";
+>
+> @@ -932,6 +950,9 @@
+>  =09=09hid-descr-addr =3D <0x1>;
+>  =09=09interrupts-extended =3D <&tlmm 51 IRQ_TYPE_LEVEL_LOW>;
+>
+> +=09=09vdd-supply =3D <&vreg_ts_3p3>;
+> +=09=09post-power-on-delay-ms =3D <200>;
+> +
+>  =09=09pinctrl-0 =3D <&ts0_default>;
+>  =09=09pinctrl-names =3D "default";
+>  =09};
+> @@ -1360,12 +1381,6 @@
+>  =09};
+>
+>  =09ts0_default: ts0-default-state {
+> -=09=09disable-pins {
+> -=09=09=09pins =3D "gpio75";
+> -=09=09=09function =3D "gpio";
+> -=09=09=09output-high;
+> -=09=09};
+> -
+>  =09=09int-n-pins {
+>  =09=09=09pins =3D "gpio51";
+>  =09=09=09function =3D "gpio";
+> @@ -1381,6 +1396,13 @@
+>  =09=09};
+>  =09};
+>
+> +=09ts0_reg_en: ts0-reg-en-state {
+> +=09=09pins =3D "gpio75";
+> +=09=09function =3D "gpio";
+> +=09=09drive-strength =3D <2>;
+> +=09=09bias-disable;
+> +=09};
+> +
+>  =09wcn_sw_en: wcn-sw-en-state {
+>  =09=09pins =3D "gpio214";
+>  =09=09function =3D "gpio";
+> --
+> 2.56.1
+>
