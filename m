@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798253268;
-	b=2yZ3OO1DwcP2IetnPJ196q7EjZUU+qBOwXjWu7HXAyUgM2pmsyApp5XCLO1s7rEivrTu
-	 oquYJlLwwLgsqvvVxl1nacU5SImvvk/+CJJ9heVdOnl7WytSnllG4rTwyNyzLpaEMou4q
-	 6rBkOGu2eDBVYofqGBUJE7AbO9p5tyv8mW2Z59ljFq2ZvEptJIPLc4CE9KLvVFI83agE6
-	 26khO0APJovHqqCIsAm9Sjai3e75zONwk+55NU+nG0BISPdJRINWoI2klXJeN9c/25/cs
-	 iJEXBIKTmJKlaxKnZVkw9XqPk7juBGeCNd/19fl+fmBCemgntEHp1gZ2UZR6qsRN2Ww==
+	t=1798253415;
+	b=O2KIvM3vqdgab/cipCN0V5OFM38VTdBUwHj0p5H047Z7FiDwQECzml6k8S8IZILo8fBR
+	 UCfK0ZT89TM5r137IvX9FH17CQyeVPHYcCgMMxPtTqAjCublnZaPFW95MowF5txb33oRJ
+	 97Efeve2u0IguXtiEpm03u/fRlLLjwptCaG33GUDzDCOIuXiuP1zGvTQTyh6z7zO+Ku9e
+	 lWClWgKCyvitFwcnXtmE9CBDmwPEP83roW8D12BjQYoNcxA067PCxN0ZKXf6RQgnppE8I
+	 WNlM/JL/W5kEaW96LmmC1KSH1+xbeIitagiOnqyVDmFBkyccuCBJUThj/MtVFOCBxvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798253268;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Bzd12DQot3XUW5550KRcDyQueK+fWF7OTuhkxGdf51k=;
-	b=sCvS5CtPdcAnPHkNnVRttTPw034H8gWD9K+/wi3NQVGOC2yNAx2cWL8WuTEVS/H8KV47
-	 9zVXsJhxJfe667XFHuMvFJBkZbcI5aX7+cqmx+P4WfyPfffpulf/UMHjH7BRer/GxEQFb
-	 xldHOSBU+jZSWpxuJNfr2CJDA/+b40ZC7snlFPomIp27EWjCObrRiGl0ZJkE8ln2bo5hQ
-	 AP4S995cB8AiYCddydQqONr0cMvLqmOQnQ+OIpmPdV3+l+PKvmJUE/B/SzxjiaINZla7B
-	 vUhv68qS7rAO9qNmYJbRHWXYL07VFDobgjkux5ta8gv1IqMPTCEe3nfVyoLYI+IQu3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798253415;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=B2EDDmQMr2yqgagGTJsSILnRoDa7OCRDDRchhG+In2U=;
+	b=chHYY6dNh2HvVzVgez++iiLyc7G+h2yvYGsFWtoGpwVABzujyOuYvdxhKskEtzt2+ZAg
+	 JJ99g1fsNOseHn9XXJvVHC30aPUxHzCPQVlUJAbYgL8MXmVSTT6kyl0vucXQrrIbNPqJl
+	 2PDNFMNJbgfcWcBl5VkYUEvZM58rVG4a3zvrWZhrmzrkh3JdDIyQ/eGo3ayrJszPcIa1L
+	 XjZ27nGgK6M2N68KwHRblJLZ6rclT1nzZTkGRagNqzHUrRsWDci+EKnX4oZEZ3yQTL2wb
+	 7ZQoJBf1mgHkDV33Zwk90fFRuQqdtIxOyinGNZc49leQZGPPWmiGSz3mBFSj0h/CAng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dy7maPM7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qNldc6Le;
+	arc=none smtp.remote-ip=74.125.229.6
+Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60CA5606A321
-	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 02:47:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0AB4606A31A
+	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 02:50:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0AB4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dy7maPM7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E13771F000DB;
-	Sat, 26 Dec 2026 02:47:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798253268;
-	bh=Bzd12DQot3XUW5550KRcDyQueK+fWF7OTuhkxGdf51k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Dy7maPM7H0tm1/eBmDkUsO29kk7ERDMvk44ZRNqWJA+xZhbPWspqbezpR2tOR+ksX
-	 i1fBk6ZcWaX68E7ltt6+/leqL+OrSzQvkrI0yzVsWIn/6V/wAie61Hw+nFYb6nIt7e
-	 XHudGp15xkjk4nch2/RdK5/Fd1KXLCqVaWMzHAPplAo9iD66VfqMvvCMPEazImI2pG
-	 8AZH9bdMtG5GylB0ziAUapOoP1JLBpGd01NvwdWuhgUn5gSUlUYYfK3reIP7KUa/c6
-	 Pk3so9n4oTBJ9CHIh6AVEecBFYIkr9kufTY8LrtW+hxErjc51MaLtDz3lL/Y/XNpTq
-	 Un/ykZfNdlhAg==
-Message-ID: <sashiko-outbox-288613@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC net-next v21 5/5] net: dsa: motorcomm: Add support for
- Motorcomm YT922x
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kyle Switch" <kyle.switch@motor-comm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225024717.3956627-6-kyle.switch@motor-comm.com>
-References: <20261225024717.3956627-1-kyle.switch@motor-comm.com>
- <20261225024717.3956627-6-kyle.switch@motor-comm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qNldc6Le
+Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-38d2a81304dso905727eec.0
+        for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 18:50:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798253414; x=1798858214; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=B2EDDmQMr2yqgagGTJsSILnRoDa7OCRDDRchhG+In2U=;
+        b=qNldc6LeHZ5yILJAeiM/6rAT5MRsFr2KSaS81moql05Cxhm2LwvAXaUTfAvzwRrSiz
+         Z7qQig2JSBOJ4hBRSJR1CP4ASsqLZler08JHcZu9E575wK89yUYGvNpfQi0PLV6lgPZr
+         LJUnfMXWY4RvXykVw8zIvLvY6jkz2ddRMFWirjc+LjAWUI1Fsnssp5vbID7lKdbvjfAo
+         Zl8QzG3k6PNrbmr7OzuzWoR2T4Wj5KEQkfqjzubfWI25ef88tw2NNYRgtywKaZoTqu3R
+         HJqtTv4G9JLjHeRQXbTrN+qodZRWMcdK2oXbcgeKgR3J7y3ke3lqhO6JS5st04Swh0T4
+         /AeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798253414; x=1798858214;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=B2EDDmQMr2yqgagGTJsSILnRoDa7OCRDDRchhG+In2U=;
+        b=J0zw/4/LjydniO0ZAjjeA2N/g7eqqI4yjN+K0fFgUHieSa02hW39qb90viIu+m96gZ
+         uzrCQ9PHFn7wxZsCFQBajy019D4E5afKUwnujIrj3r4AvO1Qo+hP3FRfG9NaBAdbnDP3
+         KGP4Qsm0WrjebZJCyt4aBx3889k0mwt6m63ZPiDh+coN8a937L9v6tHxtbKFVAmL2Oa9
+         QxuygBivN9JXqw4jldu9mKZ/gZuQ8gCZepJHeoYC4gtPXJq8XbP+Qfv1vAo6eY/1RUKo
+         tumSPpqlNOIoklqQvDjzJzX/lVmVb9KxwTEOOwyGMFqEzsSE419xU/bj7F3cTTYyxL21
+         hZDQ==
+X-Forwarded-Encrypted: i=1; AL+hErH32Y1MnFPyu3CxAw6sGSoom1HjzcM6UPXZa988LvNwIRci7XWJ7zJWh/vEfaAoQXNQV8neVr57uQhQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uEkuwInP8X9ELwSBbfhGYY6SOt866yhL/EXeW25f6Gg306u6TAY
+	u4OAE9qG16usFcjeVJ4Cyhc7J8pWhGRZWRb4qhOUHTNoYdQS02C9rCYW
+X-Gm-Gg: AZFdTZfivk50EJUFzlyMC1Qhig+OHn5tWZEMsQzNpNGW9dzQ5EWlLNfei/+mlpJ20Q7
+	0WVRM1EymLF4Gnr6o7OZl64B7DmLbnmE0pKUbGm1ECgVrRBj4JsQGddZLzKpLrWiDeNJkpRV7xP
+	DaiJg2WS3RWXTe/y37GUb8oWCYosS/KGts3YeJu9zSKx6YxoqQ+nRGeWhKuPNbCN6PZwTpx/R7/
+	PAIoYZblNsCUaXvqKg0toUL70TiSffWpUpSXYRZmowcu9KifFRftNuECJysPxhIbsSWQvLUXErN
+	Zak2xfs23Lj407VCjip1J350zLmTaTPGhLLyqAiLR3pgxtsAhO9SJ+NkvsKry7F2vzHddEZozwB
+	rL/35wTiEOG25p3iV0fT6tOmSz5vnB3lTCGx+8GzDQF7eb0EnYgqihf3nJ3hpfNOSuE68pnq98X
+	L1rPe3wEDxZk70586X1uByKCWhuJR7sQY6G6Rdu4v38/CUntmxvhqL6TfAptTYK0hNekf1OXX0F
+	+3Y8AfF10Kr6WnKl3OSP7OYSrXyqYWbIiGKwxM1PvoZ833S90z7mNxVzbhL2zeXlI15fqaiGyKL
+	6X9BZarNmPm1I1VXrY/JxtSZW9hc//EtIdCf3u6tpy8PyI0TKKVaRfBi95yuS3Bod65rf6r7x1h
+	r
+X-Received: by 2002:a05:7300:2302:b0:38a:c804:4572 with SMTP id 5a478bee46e88-38b278d06ddmr18714616eec.10.1798253413601;
+        Fri, 25 Dec 2026 18:50:13 -0800 (PST)
+Received: from server.lan ([103.213.4.52])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm61127128c88.9.2026.12.25.18.50.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 18:50:13 -0800 (PST)
+From: Coia Prant <coiaprant@gmail.com>
+To: heiko@sntech.de
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	Coia Prant <coiaprant@gmail.com>
+Subject: [PATCH] arm64: dts: rockchip: rk3568-photonicat: provide PHY ID for SGMII PHY
+Date: Sat, 26 Dec 2026 10:50:05 +0800
+Message-ID: <20261226025005.3903917-1-coiaprant@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,138 +100,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 02:47:47 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] net: dsa: yt922x_port_up() clears YT922X_PORT_FC_AN set by
-  pcs_config
-- [Medium] net: dsa: yt922x_pcs_config() omits YT922X_PORT_FORCE_OP
-  trigger
---
+The SGMII PHY on the Photonicat board (YT8521 at MDIO address 3) is not
+reset by the bootloader on this platform.  When the kernel's MDIO bus
+code tries to auto-detect the PHY by reading its ID registers during
+registration, the PHY is still in reset and returns 0xffffffff, which
+causes the PHY driver probe to fail with -ENODEV:
 
-commit 4279287c1c1ba522842039ff90f980217f3ce031
-Author: Kyle Switch <kyle.switch@motor-comm.com>
+  rk_gmac-dwmac fe2a0000.ethernet lan: stmmac_open: Cannot attach to PHY (error: -19)
 
-net: dsa: motorcomm: Add support for Motorcomm YT922x
+The reset GPIO is already described in the PHY node, but it is only
+asserted after the MDIO bus has been scanned -- by which point the PHY
+driver has already failed to bind.  This is the classic chicken-and-egg
+problem for Ethernet PHYs on Rockchip boards where the bootloader does
+not perform the reset.
 
-This commit adds initial DSA switch, phylink MAC, and SerDes PCS support for
-the Motorcomm YT9224 switch alongside the existing YT921x driver.
+Bypass the broken auto-detection by providing the PHY ID in the
+compatible string.  The first group of digits is PHY ID register 1
+(0x0000, the OUI MSBs) and the second group is PHY ID register 2
+(0x011a, the OUI LSBs and model/revision), matching the YT8521.
 
-> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm=
-/chip.c
-> index 057459660183d..fb8ad0650298c 100644
-> --- a/drivers/net/dsa/motorcomm/chip.c
-> +++ b/drivers/net/dsa/motorcomm/chip.c
+The generic "ethernet-phy-ieee802.3-c22" compatible is kept as a
+fallback.
 
-[ ... ]
+Fixes: e977e7f46472 ("arm64: dts: rockchip: enable SGMII LAN port on rk3568-photonicat")
+Signed-off-by: Coia Prant <coiaprant@gmail.com>
+---
+ arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> @@ -2697,6 +2714,559 @@ static const struct dsa_switch_ops yt921x_dsa_swi=
-tch_ops =3D {
+diff --git a/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts b/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts
+index 0de422d67342..22f1554d52cd 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts
+@@ -361,7 +361,7 @@ &i2s0_8ch {
+ 
+ &mdio0 {
+ 	sgmii_phy: ethernet-phy@3 {
+-		compatible = "ethernet-phy-ieee802.3-c22";
++		compatible = "ethernet-phy-id0000.011a", "ethernet-phy-ieee802.3-c22";
+ 		reg = <0x3>;
+ 		reset-assert-us = <20000>;
+ 		reset-deassert-us = <100000>;
+-- 
+2.47.3
 
-[ ... ]
-
-> +static int
-> +yt922x_port_up(struct yt921x_priv *priv, int port, unsigned int mode,
-> +	       phy_interface_t interface, int speed, int duplex,
-> +	       bool tx_pause, bool rx_pause)
-> +{
-> +	struct yt921x_port *pp =3D &priv->ports[port];
-> +	int ps =3D ethtool_speed_to_yt921x(speed);
-> +	u32 mask;
-> +	u32 data;
-> +	u32 ctrl;
-> +	int res;
-> +
-> +	if (ps =3D=3D YT921X_SPEED_INVALID)
-> +		return -EINVAL;
-> +
-> +	mask =3D YT922X_PORT_SPEED_M | YT922X_PORT_TX_MAC_EN |
-> +	       YT922X_PORT_RX_MAC_EN | YT922X_PORT_TX_PAUSE |
-> +	       YT922X_PORT_RX_PAUSE | YT922X_PORT_DUPLEX_FULL |
-> +	       YT922X_PORT_LINK_AN | YT922X_PORT_CFG_RX_EN |
-> +	       YT922X_PORT_CFG_TX_EN | YT922X_PORT_FC_AN |
-> +	       YT922X_PORT_LINK;
-> +
-> +	ctrl =3D YT921X_PORT_SPEED(ps);
-> +
-> +	if (duplex =3D=3D DUPLEX_FULL)
-> +		ctrl |=3D YT922X_PORT_DUPLEX_FULL;
-> +	if (tx_pause)
-> +		ctrl |=3D YT922X_PORT_TX_PAUSE;
-> +	if (rx_pause)
-> +		ctrl |=3D YT922X_PORT_RX_PAUSE;
-> +	ctrl |=3D YT922X_PORT_RX_MAC_EN | YT922X_PORT_TX_MAC_EN |
-> +			YT922X_PORT_CFG_TX_EN | YT922X_PORT_CFG_RX_EN |
-> +			YT922X_PORT_LINK;
-> +
-> +	/* Link auto-negotiation: enable LINK_AN as long as inband is true */
-> +	if (pp->inband && pp->serdes)
-> +		ctrl |=3D YT922X_PORT_LINK_AN;
-> +
-> +	res =3D yt921x_reg_update_bits(priv, YT922X_PORTn_CTRL(port), mask, ctr=
-l);
-
-[Severity: Medium]
-Does yt922x_port_up() unintentionally clear YT922X_PORT_FC_AN here?
-
-YT922X_PORT_FC_AN is included in mask but never set in ctrl, so
-yt921x_reg_update_bits() clears it on every link-up right before pulsing
-YT922X_PORT_FORCE_OP.  This wipes out the in-band flow-control
-auto-negotiation bit configured by yt922x_pcs_config() for 1000BASE-X and
-2500BASE-X ports.
-
-Sibling yt921x_port_up() leaves YT921X_PORT_CTRL_PAUSE_AN out of mask to
-preserve the PCS configuration; removing YT922X_PORT_FC_AN from mask here
-would match it.
-
-[ ... ]
-
-> diff --git a/drivers/net/dsa/motorcomm/pcs-922x.c b/drivers/net/dsa/motor=
-comm/pcs-922x.c
-> new file mode 100644
-> index 0000000000000..23c8ea91f036f
-> --- /dev/null
-> +++ b/drivers/net/dsa/motorcomm/pcs-922x.c
-> @@ -0,0 +1,326 @@
-
-[ ... ]
-
-> +static int yt922x_pcs_config(struct phylink_pcs *pcs, unsigned int neg_m=
-ode,
-> +			     phy_interface_t interface,
-> +			     const unsigned long *advertising,
-> +			     bool permit_pause_to_mac)
-> +{
-
-[ ... ]
-
-> +	mask =3D YT922X_PORT_FC_AN | YT922X_PORT_LINK_AN;
-> +	ctrl =3D 0;
-> +	if (inband)
-> +		ctrl |=3D YT922X_PORT_LINK_AN;
-> +	if (neg_mode =3D=3D PHYLINK_PCS_NEG_INBAND_ENABLED && permit_pause_to_m=
-ac &&
-> +	    interface !=3D PHY_INTERFACE_MODE_SGMII &&
-> +	    interface !=3D PHY_INTERFACE_MODE_100BASEX &&
-> +	    interface !=3D PHY_INTERFACE_MODE_USXGMII)
-> +		ctrl |=3D YT922X_PORT_FC_AN;
-> +	res =3D yt921x_reg_update_bits(priv, YT922X_PORTn_CTRL(port), mask, ctr=
-l);
-> +	if (res)
-> +		goto err;
-
-[Severity: Medium]
-Should yt922x_pcs_config() pulse YT922X_PORT_FORCE_OP after updating
-YT922X_PORTn_CTRL(port)?
-
-Both yt922x_port_down() and yt922x_port_up() set YT922X_PORT_FORCE_OP to
-make writes to YT922X_PORTn_CTRL(port) take effect in hardware.  When
-phylink_change_inband_advert() invokes pcs_config() on runtime pause or
-advertisement changes while the link stays up, mac_link_up() is not called,
-so the YT922X_PORT_LINK_AN and YT922X_PORT_FC_AN updates would remain
-unlatched.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225024717.3956=
-627-1-kyle.switch@motor-comm.com?part=3D5
