@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798253266;
-	b=NokrjkqaD+5YsKmt5IZKlbm0YErpEcJdGu+dK+ZcovQdCuOnkIcut9YvlNdw4qMEERn9
-	 S00yHNnqc8Vksdoe+58vSiwRVSUB5sXKQkmeDTo4450bP6kAIJuq36kT2O1neLi/tU/hs
-	 tTnpzptbCuRHGlpjN951sNiwHXczHuaSsw3hMSFuVuOf7zZD+f1S/EmHkRhM1cZ6VcH+U
-	 mkzxSDaytOgX1vwVlRgT064LA9dd856b5EOq0svgorbkyzxjRg03Ta7Eb1MqCRkTwrtmb
-	 FzKR95YSQbNulltLRhz5NJfMTon2flOd4EN0Sqlm/lb9tvK3iAhWdEVouH+qAxYWbBQ==
+	t=1798253267;
+	b=SSgdi5NC+fXKx9EoO9xlTewbpRX/EjZ8gwjNbN5Fmzn0lTg2kj3UC1u/ZZuzMvilMmEP
+	 rxFRWVptx2IzY4Yd0oR8pRCVKIn3p6NhcEud9dizW0Cyf1nRiR0khcX0irucPPBXf9gq5
+	 BDbl016ZPfcWgM1ms7ay/VB6N2UUNSD40+hSgWU4UIAUlGL1YnCw8m/eKc3cuUtgYi0XZ
+	 e2E90SrCXVhyo++18r06HRSfaKyrY2yV/nepZqfHwCLKluO0WwgL6gOCabe0NQ6XPPRTk
+	 WVxTl8C7iaqkv3fwdZWCgNRMQUajpGJH+s2a8R/NMZ9CAM/BUrgQUzy5mDU5TItzrnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798253266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798253267;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8/6kFDucqsuS1jF/KMt8tA49E+TtqKMOVpejUdoo54A=;
-	b=WVp69WRwQsCwNW57+IrG8RQdl64AwXC7kGBRc/Zv0VpZSfOXz+E2/G51Xp1GvdKRlGPX
-	 FGetBWLCFFF+x09fDwJ5hZ8p+k663mkrysC1FBpjvWpHenWW1Ojez0knJiSAFLGRoQhyv
-	 cVXdmc0fC7Ajf7dvAWDAF94oOSjsipClkeiRsxZTAAlEv6e7/mJkgpGv7UGi+BVBIrZn0
-	 SsXsDZCu9ntAEWKl146GvUpUPdoMh16M1RYaAHam7gckVfBJHoTAzJ2iOMsxmV6jblb45
-	 kokwGmpNN3E7fwBpdsnWJqBFP5Ab1q180GcsAa4OQrC96PNW3SSMFU+3io8CbN6+e+g==
+	bh=PPVbWeocdT4dY7gVxlRx1flaz7hyoTXgQxZg+UTwbVw=;
+	b=3TdDVvwO73Bq9bnFdCknILef/i4ZuriOrLJk1CZK5oeP9k/7W1pCtov0pQkEC8OzW+3f
+	 QdUqFQSCbabKjxo9yMMZ8wZlUAvz73NZlI6WrtXvPMbRPYMOL8SDChlxwHVapTGLMC6lm
+	 KW8PdnFKJiJ28ibuBtbp4C9OqQ2ns2Stqpb4Yu3hNvQ47WVT+TBEnAawipQ31+xgLii6x
+	 AD9wcTw1pKJyceGWImNKo90z5SF88Tij/48LRu2GWHVgCAnSLBrQgi8dlK+ZACZOzQH4w
+	 LcDhssrGAIycmiNZXCFv1HXLpSA2eWNsrfj5h3GwqQOZFsn2aYSeFcPU570zUjXQGOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0AoBSIE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkWkaJAt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD75F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15D78606A321
 	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 02:47:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0AoBSIE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF391F000DA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkWkaJAt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A56CD1F000DB;
 	Sat, 26 Dec 2026 02:47:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798253266;
-	bh=8/6kFDucqsuS1jF/KMt8tA49E+TtqKMOVpejUdoo54A=;
+	bh=PPVbWeocdT4dY7gVxlRx1flaz7hyoTXgQxZg+UTwbVw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b0AoBSIEO66VErt+m5Q6UHaa9CumDO66A3jvKloyOPC80R6qWSPoMJCsbWti6kEKm
-	 oAnEe+Q6Rdgt0L9RepmVFLvMfnyYMz3ynJxYv2/fe0Tx1CixJSUd7rLTeWYRZ72wzG
-	 dVGs3zWuhkIJzNISvgFOYK3fC4yZ7y9FqfB3mw3jn8XeQbDo8TFrHauOYjkR6Zt36q
-	 TqnWfusPlJ2Jp7NjcjEmTGgNZfBVE+GCadC29GeksLfCQN/TH4UMFPb9aRnOVNvhFC
-	 ju07EfpBXTJK1ry4pDA0uPSwEJapYiotBeOVKaBAPPkOCROf2Z7WMLYQ1kupB3nsvB
-	 IK5SXQFVl5tUg==
-Message-ID: <sashiko-outbox-288609@kernel.org>
+	b=AkWkaJAt7qb7XW3/nyDQgwQBe1ldt9wKrQBA+FU2Kh7462s6MxxSv/AP51saVkIXy
+	 dkbhy/Ii8LOP/x4L2InT88IkECDSanwDA7NUMRwUWeAKLH2qE/TMAU3O8g/WQHB/mR
+	 9C6a0IP92Y0xqezENFTMUaSDnCl7JkcSu0/3wtnynV0NzvgWK9N9ujp2dsd64TffLh
+	 t64gU+XbjHwjds643nsC6KJc3/UO733zg7iyPz1DIH0tSX9Kd80c8lyOoevQdfpxhG
+	 HqsZqKuqIjOeWDMu0Lwr4aXcp4zuL7Mjax0999sfgb+VFX8Q5fMAEsEW2pa7bMeB00
+	 iz34MBddevxkA==
+Message-ID: <sashiko-outbox-288611@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC net-next v21 1/5] net: dsa: motorcomm: initialize
- dsa_switch based on chipid
+Subject: Re: [RFC net-next v21 3/5] dt-bindings: net: dsa: motorcomm: add
+ YT9224 support to yt921x schema
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kyle Switch" <kyle.switch@motor-comm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225024717.3956627-2-kyle.switch@motor-comm.com>
+In-Reply-To: <20261225024717.3956627-4-kyle.switch@motor-comm.com>
 References: <20261225024717.3956627-1-kyle.switch@motor-comm.com>
- <20261225024717.3956627-2-kyle.switch@motor-comm.com>
+ <20261225024717.3956627-4-kyle.switch@motor-comm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,35 +61,88 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 02:47:45 +0000
+Date: Sat, 26 Dec 2026 02:47:46 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] net: dsa: motorcomm: commit message misstates
-  yt92xx_series_table placement
+- [Low] dt-bindings: net: dsa: YT9224 example omits phy@4 on internal
+  mdio bus
 --
 
-commit ceccc9c0a814fc024ff8dca50ab8ad39de1405a5
+commit b72e91c7bb333da44d495a84166c68811eee049d
 Author: Kyle Switch <kyle.switch@motor-comm.com>
 
-net: dsa: motorcomm: initialize dsa_switch based on chipid
+dt-bindings: net: dsa: motorcomm: add YT9224 support to yt921x schema
 
-This commit introduces struct yt92xx_series to hold per-family switch
-capabilities and moves SMI realignment and chip detection into
-yt92xx_register_switch() so struct dsa_switch can be populated from
-priv->series before dsa_register_switch().
+This commit extends the Motorcomm yt921x DSA switch DT binding schema to
+cover the YT9224 switch and adds a YT9224 example.
 
-> Add a series_mode enum to struct yt921x_info so each chip entry in
-> yt921x_infos[] identifies its series table slot. Place the series
-> table before yt921x_chip_detect() so the function can index it when
-> resolving priv->series from the matched chip info.
+> diff --git a/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.y=
+aml b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
+> index 93ba5b181205b..bcdceb984e17a 100644
+> --- a/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
+> +++ b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
+
+[ ... ]
+
+> @@ -188,3 +195,91 @@ examples:
+>              };
+>          };
+>      };
+> +
+> +  - |
+> +    mdio {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        switch@1d {
+> +            compatible =3D "motorcomm,yt9224";
+> +            /* default 0x1d, alternate 0x0 */
+> +            reg =3D <0x1d>;
+> +
+> +            mdio {
+> +                #address-cells =3D <1>;
+> +                #size-cells =3D <0>;
+> +
+> +                sw_phy5: phy@5 {
+> +                    reg =3D <0x5>;
+> +                };
+> +
+> +                sw_phy6: phy@6 {
+> +                    reg =3D <0x6>;
+> +                };
+> +
+> +                sw_phy7: phy@7 {
+> +                    reg =3D <0x7>;
+> +                };
+> +            };
+> +
+> +            ethernet-ports {
+> +                #address-cells =3D <1>;
+> +                #size-cells =3D <0>;
+
+[ ... ]
+
+> +                /* Internal PHY ports 4-7 */
+> +                ethernet-port@4 {
+> +                    reg =3D <4>;
+> +                    label =3D "lan1";
+> +                    phy-mode =3D "internal";
+> +                    phy-handle =3D <&sw_phy4>;
+> +                };
 
 [Severity: Low]
-Is this description of yt92xx_series_table placement accurate?  In
-drivers/net/dsa/motorcomm/chip.c, only a forward declaration is placed
-before yt921x_chip_detect(); the yt92xx_series_table[] definition itself
-is placed after yt921x_chip_detect() and yt921x_dsa_switch_ops.
+Is phy@4 missing from the YT9224 internal mdio node?
+
+ethernet-port@4 references &sw_phy4, so this example fails to compile
+standalone.  It only passes dt_binding_check because all examples in the
+schema share one DTS label namespace, letting &sw_phy4 silently resolve
+to sw_phy4 from the YT9215 example above.
+
+Adding phy@4 here will also need distinct labels (such as yt9224_phy4
+through yt9224_phy7) to avoid colliding with sw_phy4 in the first
+example.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225024717.3956=
-627-1-kyle.switch@motor-comm.com?part=3D1
+627-1-kyle.switch@motor-comm.com?part=3D3
