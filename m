@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.119
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798293020;
-	b=mWzROcwGieaG+2ohgRN43yjnKKyLp+YuVwJtJZa7FZ2ClRwhUGMMq81XmPm7diKvFHWq
-	 DfEoAS+s+4k3cX+O7L7KRTcQcgwoEb9zjwc8P6W0KzHxQiqIl3TUBnDqU0Cf64OVZc2tl
-	 2915WR1TtrBsRcw+zuJUYkq2lM1ylCuqfM8CkAgfIQP9dYd6Egcf+GZE4pEsDZvW0ypt1
-	 QjKu+SXrbyYncg7PYWVraNVILGqNw4xb5POInlYEpiwOxFK2z+u9M+VWt+k0ud354rBrC
-	 FLwnvOxCLgRX59k0uJoq4Jjrcq00x1wFKGvaaxaGmCDE3oSLj+a7xbr68iZZPoeE2Ag==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798293020;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=U3XxiXMqqAB+vHRb/7BrgIY0KC9jTwA8roAH1qFTnIg=;
-	b=Z5yuG62L1PK7/ZWCaa8JBzkmmxqJ8CiYf9y1WH9784NQu5Wi8A5ASZ5/1Uu6mHLOAWFn
-	 Oij/QTMAdD8faJy5/CebCysx+QMU6s3N2ddmMHK45ZyfA/6HBljVOlrN0kb4shZDAqvaJ
-	 p0CEp6RVgL6V6SlaDK7++EKvH7oHsV+M5E7yjS2Xlis1nIuymY4UKKB+skdwoJ3mI46cR
-	 Dqchy/QU818tjN55l8FoAFelcI8TfW37IyRPc2CQ5wdKKzFH5qjjXId+wsbBYHd1Ww5gS
-	 aqT5qqw7NWc+GBuiHaGFV05OQAulwwtc0peoAPHwebaZ0jz62P32gw7Wak5ahnWMHvg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vinarskis.com;
-	spf=pass smtp.mailfrom=vinarskis.com;
-	dkim=pass header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=JCNx0BOp;
-	arc=none smtp.remote-ip=109.224.244.119
-Received: from mail-244119.protonmail.ch (mail-244119.protonmail.ch [109.224.244.119])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798293778;
+	b=L37LiRIas968nI9oDjazMCaZiW12+hg0t+Udhn1FrxnDEzXY2Gi2u6/CZnUn+JAo2dwE
+	 YYInfg2RephYFW05TO1j0aM+48XOUEnF0dp5Co2jx2tWPz1T3xrm7ZJW7gvMLxaKWbsXZ
+	 /pPs8oe2xjrvn+G3sfXTvAi4VfmqljyvKoXxsiTwxkPBjQL2Vdgd78Ak0xCEnrQhTwAG1
+	 xxVjYTu9OChViWXbGjEKw0DFWxFae8VqoMcVtMq4dXnRh9Cu+y/Qci7mCMOhlmWF0QoJa
+	 LmB4BNrQju4sDxQaV+xuUEoBgZhxzYM5HIBJ7LjGyydolfxhM0nUDVHvji4W9huS4hg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798293778;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=PccpRp/TtyjeSrjVbZ+Ox3Jz+zE2lofJ7IGfzkM2pYg=;
+	b=fzi2cSHERt7P0siYKL/dNVLdnHa4NYGhdGdbdAiTiphXHxeut0HAmQwqHnF7hWN1T5WT
+	 VVthxnvX+3h8rUYXeMdwqpt8AFrrXd0H+c42M8vFyp29xR+/KFSuDbq2fVlFq9lsSpbsw
+	 gI26GGwL2BIY4Nb8cJeeusl9QNNJoeIUbbXNCOke9XasSRR4cJ5+OrnxvPYNBfEtKo3s9
+	 NYxxAgrOLEKRRWvhneVFDyteVAFzoipwqTf/45cRgl2Hn1hB/8xtMa46qIaWlRVvW6miG
+	 PtSRSCs3sYypPkDjQvpdiK9IMs14VlpCsKcSYGpM2NfEuWZZGFsNenClLaoas83N33g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bjm4sUkE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673CC606A31A;
-	Sat, 26 Dec 2026 13:50:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 673CC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vinarskis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vinarskis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071AB606A320
+	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 14:02:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 071AB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=JCNx0BOp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vinarskis.com;
-	s=protonmail3; t=1798293016; x=1798552216;
-	bh=U3XxiXMqqAB+vHRb/7BrgIY0KC9jTwA8roAH1qFTnIg=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=JCNx0BOpsXF9Rfd0glVi7EkBQY0YikfZkJuPIX8YvnazWTQHSwtiXOx4QGdQlTRmG
-	 FNKGWMmqKx7UWX6Z1IupvFjvRLNQkFcImzbCu4wUxTARsn6oOEhQMb8dMPSmdm+02i
-	 Vx26LYssSx1U0WkA37m75AS0O4sCI2pBLLAvFiPZTZgUArc5BZuNHC8vYOGfDYK4s/
-	 SxFIg23w+fJmNrbpqKaeYQGOoaG3VEtchJ3DuqDEk2eqNTWODjJcYoYJy+rzOfLQDV
-	 WWtw4Tua+9OtxFmFO6mGIkeqeh/m4YnnJUKUjBAiYGzMPgmG3yxvH2bPLiWnEAFVnE
-	 sVCm3SY7RR7jA==
-Date: Sat, 26 Dec 2026 13:50:10 +0000
-To: Liviu Nicoara <lnicoara@thinkoid.org>
-From: Aleksandrs Vinarskis <alex@vinarskis.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: x1e80100-dell-xps13-9345: wire touchscreen power enable GPIO
-Message-ID: <js9cgnIV77Amw1Mj9LiufOPQ19bKTj7P3x5uC6gaRpK84KnqEkIlMbhIUfXR32Ik7atr_rg9k-BnUVxuBKIJOxEjM93G1w7aiAYCmRU8bg8=@vinarskis.com>
-In-Reply-To: <20261226130851.25985-1-lnicoara@thinkoid.org>
-References: <20261226130851.25985-1-lnicoara@thinkoid.org>
-Feedback-ID: 158356072:user:proton
-X-Pm-Message-ID: 2a2b0d9e85f2eddb1094eb178495be757416724f
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bjm4sUkE
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55eba406428so47839101cf.0
+        for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 06:02:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798293777; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mJ2t9B5HSrTe3FpwEGGbqztzxF1bSeb+jFL2AzOu+IMyHAyrWHOWAWpVngREIqQ7sL
+         GM4gtvxazIIy6/BDl6fHUETmwAcBk/0rBo+CvbR3Tq9gd7w3zGHG0Wgl7RE39vhvabET
+         XK3MbCyDBUiw6HEjeKzRwnJ0V55YNNQu53Ps2Dzgt+3K+ug7r5e9lxOt15JbC5nWV1X6
+         4DKT31Qz9dVXNYkWcFMPwQh7P1AknjzsRAlzjpUVN6N4Oevt0ehASyQiY+Wkjf3R21xN
+         lTKr76GEPWryLaziXyd1ii3Lbyi6vCs/uI2yH72JRmeGtb3tQ2bJgkVOWuJL+piWDmdS
+         Z3qg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=PccpRp/TtyjeSrjVbZ+Ox3Jz+zE2lofJ7IGfzkM2pYg=;
+        fh=Wc2UFaeXa7nqoH74usDnH6GvXYjp80wMU1CgwndLmk4=;
+        b=oHau8PlxCqnvamY/0vO3U5kSd1Wm7vZjWQiDapGBR3N4Qp90gfGwHxw+6DPPaxLwZS
+         ldmEwtPSZ8ajT9m2Oo6u5tlnqdhZ+QA5qVazsIiMZ6KJHYl7IHbTWCK/oHfGa6fW9FEM
+         EnzN77TDAuRLVrOut0IEkIQYFaW3AsncVEP4jSV/tUMMfPWH4xif8zWx3ApFq7EEgB8A
+         cq6jSsPc6pspk7xpHn7zoXEkR9HF2xgiSgGBMTXB4s8lwM2llJlTzYROqU8YGazmC28C
+         FcL2JULt5Ss/oEZ3D4edTkvkBTLQbZdv+dkv/OdzceT6kREVW2DIU75B5zFYxU2q2GEn
+         sZaQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798293777; x=1798898577; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PccpRp/TtyjeSrjVbZ+Ox3Jz+zE2lofJ7IGfzkM2pYg=;
+        b=Bjm4sUkER30oZzOPC1XdbeHOiwcJ8xM6T1KLMWSHbaqGOXGkWXGMf3jtC9embhOWVc
+         MzkrBuPoyCThPoSsdabo93wishXhqC/gnCkkuGuLq/mrndDOGPBh3qFhwLEba10Q3a/T
+         foA5O35091Nt7moivG7neWhZZBjP+4WymSRmcu4V0B7+xNOOicTolXNYLR5NMzvWlelP
+         UcJ3s56BvtJNrrkrvJVP5Phn3ORRmztRB6uzf1d2nw51W/6Vp7Rc0bBpqzWjmwuS3L/K
+         6tMXvzY5FtbDIjNOlrMo7OVLM+XuN89kaY69oRUEhGs9xDmv5iA808IV62A+pbggRWZk
+         /JsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798293777; x=1798898577;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PccpRp/TtyjeSrjVbZ+Ox3Jz+zE2lofJ7IGfzkM2pYg=;
+        b=n6ofgUS7p1wCiy84yaN+SpQ4UEsisfZ+ejNNQoHh4M6dZBqrUMVuA08MvVcHjE06Rc
+         lELWxpYvmmgOom0O/AWxuTzNkKF8kTM01c4S8p4cOg3wiai7KWR7cfP/3rfAr+mviklj
+         UDCVROhaE2Tp8Tyb6/2P+OtbN9mJSzbI3DjM/7x5sLJSd34qZJKO3RuPk5OOxojOsWb1
+         /d/TnKDeNHmpA8XqZWGAEIyZ8e61ikYa23RGc7P6JzsN41THjQFM5HHdBDXopWZ3Ko8R
+         4d3QyJJqXEesXS4vas0mLIDxTYnV8eySooHWfBa/0suUzdDMB6qPsL6xkXmn0KzoS4zG
+         lO2A==
+X-Forwarded-Encrypted: i=1; AL+hErEQqeJNY+gze0cqqqskUkAxACADRjJ7ULyBJC0cshF5P5B8Jxju3SnknVNy9WuP9KIyQwXvYXW4KsKu@vger.kernel.org
+X-Gm-Message-State: AB4q+uFC5vmktI9cWmKuMRTZgy12VDdSZNmZFqB3/6L5IDyoQXzNtW86
+	e1NplH5antdN/+FY54dggzjX4okS2AwaRI7R/r5RuQRxyj++qDgu3C/A8TN7nfVTC256RC5dHiG
+	uCf8fgTAnHBq5n5nBwy/KRlaxxsS1UBg=
+X-Gm-Gg: AZFdTZf+mgYa1TMlvYKCd0Hnii1bj2hYfCd5JTwuWy0hkwP/hSdBTK+2D8Gz3LJr33Q
+	GWd4ch1gtU9eCA9ghCvFKN3gTRvbD3+tjK9DrjId88IseZ6pNMuS4V70gxvDX8A9oSonu/mByJU
+	vRTHdhAj5Lj9uUu4GYNfFZdtmMAUQyhNkwfFJug/4YQ0p57FdhXE/JWTRrXNgMd2qE584mSaL5G
+	cCZEA59L/i2D6VAtqzFy6WfZDA4KDW1QfXfcpsG1QDuq52PZB0XSeW5fL2F9EXJ61ZC3HyPE9SY
+	5zU8tOZ4L9pUPZcUSAbeoq2Gas3xc5S9flhWT6m24BXs2yyXUTe1zwj7ZVF856c9Pw3cKAcJqca
+	YMnYFV2KbAYIcC9DF/JmKzxKpognSxvwwgBn/9s/aTGGK6rwpyMbaojyO1a82V2Az4/JN9Yr6Yr
+	c=
+X-Received: by 2002:a05:622a:8c1b:b0:560:94ee:96e0 with SMTP id
+ d75a77b69052e-56094eeab54mr245806101cf.75.1798293776958; Sat, 26 Dec 2026
+ 06:02:56 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,117 +104,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+References: <20260716171733.300885-1-akkun11.open@gmail.com>
+ <20260716171733.300885-2-akkun11.open@gmail.com> <4fa4fb82-2118-4ddf-9b8c-510b58835b5f@collabora.com>
+In-Reply-To: <4fa4fb82-2118-4ddf-9b8c-510b58835b5f@collabora.com>
+From: Akari Tsuyukusa <akkun11.open@gmail.com>
+Date: Sat, 26 Dec 2026 23:02:46 +0900
+X-Gm-Features: Aa3M54o86pKbdKNvxs6lfbalsLbbDWzT39tteLjyuQYrGudTYHxIPDrRP1Lwos8
+Message-ID: <CAKr_iV4Gqb2zqh-Dr3RuAWwbWGvahONu5SfwycOc=5vwdLA6fQ@mail.gmail.com>
+Subject: Re: [PATCH 1/3] dt-bindings: soc: mediatek: pwrap: Add compatible for
+ MT6589 SoC
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Sen Chu <sen.chu@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+	Macpaul Lin <macpaul.lin@mediatek.com>, Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, Flora Fu <flora.fu@mediatek.com>, 
+	Alexandre Mergnat <amergnat@baylibre.com>, 
+	"open list:MEDIATEK BOARD LEVEL SHUTDOWN DRIVERS" <linux-pm@vger.kernel.org>, 
+	"open list:MULTIFUNCTION DEVICES (MFD)" <mfd@lists.linux.dev>, 
+	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>, 
+	"open list:ARM/Mediatek SoC support" <linux-kernel@vger.kernel.org>, 
+	"moderated list:ARM/Mediatek SoC support" <linux-arm-kernel@lists.infradead.org>, 
+	"moderated list:ARM/Mediatek SoC support" <linux-mediatek@lists.infradead.org>
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Angelo,
 
-On Saturday, December 26th, 2026 at 14:08, Liviu Nicoara <lnicoara@thinkoid=
-.org> wrote:
+Sorry for the late reply...
+I'm currently working on v2 of this series.
 
-> On the Dell XPS 13 9345, TLMM GPIO 75 controls the power rail for the
-> I2C-HID touchscreen on i2c8 (0x10). Currently ts0_default pins gpio75
-> output-high permanently, leaving the touchscreen controller powered
-> across system suspend.
+> > @@ -19,8 +19,8 @@ description:
+> >
+> >     IP Pairing
+> >
+> > -  On MT8135 the pins of some SoC internal peripherals can be on the PMIC.
+> > -  The signals of these pins are routed over the SPI bus using the pwrap
+> > +  On MT6589 and MT8135, the pins of some SoC internal peripherals can be on the
 >
-> Model gpio75 as a fixed regulator (vreg_ts_3p3) with startup-delay-us =3D
-> <5000>, off-on-delay-us =3D <100000>, and regulator-boot-on, and wire it
-> as vdd-supply on touchscreen@10 with post-power-on-delay-ms =3D <200> so
-> i2c-hid-of powers the touchscreen down on suspend and brings it back
-> cleanly on resume.
+> Soon, this will become
 >
-> Signed-off-by: Liviu Nicoara <lnicoara@thinkoid.org>
-> ---
-> Tested on Dell XPS 13 9345 OLED (ELAN 04F3:4216 touchscreen on i2c8)
-> across short and 8-hour deep suspend/resume cycles: VREG_TS_3P3 binds
-> cleanly, disables in suspend, and touch input resumes with zero
-> i2c_hid_of errors. Combined with disabling five UEFI-enabled unconsumed
-> PMIC rails in qcom-rpmh-regulator, overnight lid-closed deep-suspend
-> drain dropped from 0.60 W (29-minute run) to 0.435 W gross / ~0.37 W
-> net (3,474 mWh over 7.99 h, 0.88%/h; per-patch share was not isolated
-> separately).
+> "On MT6589, MT8135, MT1234, MT3456, MT...." :-)
 >
-> base-commit: fe13a9e3e62e (qcom/for-next)
+> So, perhaps, it's a better idea if we say:
 >
-> diff --git a/arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts b/arch=
-/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts
-> --- a/arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts
-> +++ b/arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts
-> @@ -279,6 +279,24 @@
->  =09=09regulator-boot-on;
->  =09};
->
-> +=09vreg_ts_3p3: regulator-ts-3p3 {
-> +=09=09compatible =3D "regulator-fixed";
-> +
-> +=09=09regulator-name =3D "VREG_TS_3P3";
-> +=09=09regulator-min-microvolt =3D <3300000>;
-> +=09=09regulator-max-microvolt =3D <3300000>;
-> +
-> +=09=09gpio =3D <&tlmm 75 GPIO_ACTIVE_HIGH>;
-> +=09=09startup-delay-us =3D <5000>;
-> +=09=09off-on-delay-us =3D <100000>;
-> +=09=09enable-active-high;
-> +
-> +=09=09pinctrl-0 =3D <&ts0_reg_en>;
-> +=09=09pinctrl-names =3D "default";
-> +
-> +=09=09regulator-boot-on;
+> "In some SoCs, some of the internal peripherals may be accessible only
+> through the PMIC.
+> The signals of these pins are routed (blahblah)"
 
-Is regulator-boot-on required here? Confirmed working
-without it.
+As far as I've researched, only MT6589 and MT8135 support this feature,
+and since they are quite old, it's unlikely to be added to future SoCs.
 
-Otherwise,
-Tested-by: Aleksandrs Vinarskis <alex@vinarskis.com>
-Reviewed-by: Aleksandrs Vinarskis <alex@vinarskis.com>
+Since the list won't grow, do we still need to change it?
+Or is your point to improve the overall description of this section
+while adding support for the new SoC?
 
-P.S. Just curious, was this tested with or without EC driver?
-I wonder if EC kills power to anything else besides touch row
-when entering suspend.
-
-Alex
-
-> +=09};
-> +
->  =09vreg_vph_pwr: regulator-vph-pwr {
->  =09=09compatible =3D "regulator-fixed";
->
-> @@ -932,6 +950,9 @@
->  =09=09hid-descr-addr =3D <0x1>;
->  =09=09interrupts-extended =3D <&tlmm 51 IRQ_TYPE_LEVEL_LOW>;
->
-> +=09=09vdd-supply =3D <&vreg_ts_3p3>;
-> +=09=09post-power-on-delay-ms =3D <200>;
-> +
->  =09=09pinctrl-0 =3D <&ts0_default>;
->  =09=09pinctrl-names =3D "default";
->  =09};
-> @@ -1360,12 +1381,6 @@
->  =09};
->
->  =09ts0_default: ts0-default-state {
-> -=09=09disable-pins {
-> -=09=09=09pins =3D "gpio75";
-> -=09=09=09function =3D "gpio";
-> -=09=09=09output-high;
-> -=09=09};
-> -
->  =09=09int-n-pins {
->  =09=09=09pins =3D "gpio51";
->  =09=09=09function =3D "gpio";
-> @@ -1381,6 +1396,13 @@
->  =09=09};
->  =09};
->
-> +=09ts0_reg_en: ts0-reg-en-state {
-> +=09=09pins =3D "gpio75";
-> +=09=09function =3D "gpio";
-> +=09=09drive-strength =3D <2>;
-> +=09=09bias-disable;
-> +=09};
-> +
->  =09wcn_sw_en: wcn-sw-en-state {
->  =09=09pins =3D "gpio214";
->  =09=09function =3D "gpio";
-> --
-> 2.56.1
->
+Best regards,
+Akari
