@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273162;
-	b=2oB9IfsWAtg/002/1ItiKUSjvA0KC5RNEAT919HHwt5bAPKhHL+5CuCWarm69AwRLvTM
-	 I6RdLvdCYVgTd5zKDAfRXOtcIk6qmd+Fp2Db3NAaNbfuIgA3LDenz84ERzwiaID9zv0Ya
-	 ETsM4mmYT2V13lRqFRjb1KUYD9f9evFp0nsGU/nfP6d9cYI0vbhpx6glNWSPKDjtUuZRZ
-	 XeqVKOwahfWuMwMLeLBefu+zbsjw4jeQZyXignLL64p6ATWc0BBLCCVkNtcl3Wa3QV0HB
-	 VOiRY49RvPnANxSX1B+bFSjvGHnqjk2iXgZKsbI1TKSCJTGFEBx7c4jo5ATMve90w1g==
+	t=1798273164;
+	b=fQQCcvndq1DdCIWXsSSsErNLeewXabZjUrIZDFi1nSbbub3/UFcEI/1YYwz3vRoBbcQJ
+	 ftFHpYLIIxP6eS9RGE12BeGjYlQNRRR74ma5/y/qAufv0Ka1NWkxyKa/UKonOmKKiAEMq
+	 94MAS0DukODjlS5q7NZiZ2UdNTs7yQbSJRUKomQ7WjYhUWpa4KwD8Ye8AezEqFkL1sj8c
+	 JiOFc7/mlnGl6P6eFhN6J7R33PWWxFqgwTzVUZ7U+GWp7Ehg8j/VWJxY4c7V/2nsPAVcJ
+	 GISgKihOQ9TyLO9Oztvli9XjBDFauc68X97ohcpuBBpKKD7Z48hZPBHbvRuJPhgiO0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273164;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=BCWPl49qFYcW0Md2E1C99ScZMMqlVL0gkw4NJkfFkng=;
-	b=m9vPo8VV2p0YIT5ZxHiumsSrYc6GNSXSNhNuBMlN5jvHjsiRwZJeVPCgX6VktRxW7EXJ
-	 UseYAfuu337r3Xc5zA5xvLgsabGRbJ9aZXmZcZTnrSTGkmHB+BGRsq1SvSn3iXgqtxI1E
-	 08BIJnJDlgD4FeMiyNxKSduE5MeyUhp8dL7H7oRRpFzQRT37g8yQMnBQpv58Sy/lvpHID
-	 EDRYPZyFLLtA7qyShRa+E1oS0TZi4oKa4QhjRXwCZwz4JJrduT57HH2xh/6+L/45kItZ3
-	 LVg9utx+g8e4dikTwbWerV3s4bARlh7cchume5wLQqAPMAXWuTCEbW9adAA71e2pT3w==
+	bh=pUUJrYNkIJOJ8TJUN+f7kOYVnwiiIJ5yNiUZ6tkObUk=;
+	b=jWGdmuEr46E/dl3vhrkIxEe23sx58tK6E/skpfefq9EDRlWRJC0m6knEVzJkOWshDbPQ
+	 BI+dwgq8X/Davg4xE12/l8sDNHMTR2+iGtexOaK8xHrcbAhztBojS1cXELU+v3fmi4Bml
+	 KBxnPdAEjRBDwoNMSibtHdGW1GUMoQ1hmrLen9d4S5x3yo1gxuS7h2eDq++S/Ppzfprnd
+	 RTbcgpmmTURSzWTUCtNAp4b4A3YIR6GQJfTqoOGjLZop/gp/u9Zc9W/T0dXMGZFLlFFFf
+	 4/+K7uU1pJUzlLcfEJ0C5pK3yMZzxcGOnW9dmTQjoRJdvl5Mkt+HaB+ubn1BUme7/aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NCFfp8WF;
-	arc=none smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=E6tRniTx;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B3C606A324
-	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 08:19:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9B3C606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A21A1606A324
+	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 08:19:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A21A1606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NCFfp8WF
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so5510724a12.2
-        for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 00:19:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=E6tRniTx
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6d3b66201ceso3353701a12.1
+        for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 00:19:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798273160; x=1798877960; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798273162; x=1798877962; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BCWPl49qFYcW0Md2E1C99ScZMMqlVL0gkw4NJkfFkng=;
-        b=NCFfp8WF3/AgwEfjRfTO2Oi1DkrhlFc9Gv3hhIdsB8enMusebjY9WVY7SlRZspnggZ
-         /qkWzoqxUGZXb487U5UNj+ij1h7YqvtYZXOdY8u8x7sWgipGBTl3JHNlRXavcbyuAUI1
-         +5qrQSWrxY+EOmXaE+Z9zDbLeurr497UXCi8x5u5D6+JxtBlpYy3+tmiuORKm2d5zLdm
-         QrsWSqaf6SwWc5NyxftDjW1KpicrETKWwx2iYd3FrGieUUlRwWFc2SuUsdXLj7AlF3dq
-         10prl8R1LiRoUup8JX66hVlYXlT3I/bTMSvcvdmd0bH25hdXawFE3wdFkgIt2DkBoXZx
-         YMlQ==
+        bh=pUUJrYNkIJOJ8TJUN+f7kOYVnwiiIJ5yNiUZ6tkObUk=;
+        b=E6tRniTxah6YCTAh34aqWqldHUwJW8lP28WATZY8NyZa2kxtzvwuCeE0pdVPIx7S4k
+         93JHe7pzkLQeuaZEgjBdbl3QC/ZA7SRAVj4tWN18vr/ZUHmtPiqIL3J+lqPQpEP7RntZ
+         iagPUwvkSUk9sl7F1bQ3OpJzhm6drD4Eh3zcFxUYbhRSeZNN55vJw95BwpWmZn/uDHf+
+         Q8AK3SPcKuYecrgoKv0lS559J5fKLeB7D2K134E149rirpZTifTYDQuK/ZJPDPp1uzXq
+         iQr8HVk1ZuJuZWeG9VNorfRyZESBaR/uuay1/HTjXS9YJd64EAb1z00n0yIx9LqgSQwC
+         lVBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273160; x=1798877960;
+        d=1e100.net; s=20260707; t=1798273162; x=1798877962;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BCWPl49qFYcW0Md2E1C99ScZMMqlVL0gkw4NJkfFkng=;
-        b=mpR/bD37U/YpkBFKMGbCkei5G4NUl05nbmZGmdmZ996hxIEjqv08hjdqwbLkPaFBF3
-         U6lLU5Sv0NYVcBy6ap9TMlXsjjyDmKs93H/g/1xEDhKCE9aWSZAOLuEvGaSeBrZZSIPV
-         qoo7b1zLPbJ2tlS7TvoXYLKOwPRjCFaLsmamW5wMdJjl+NX8IO/Xr3K39mkLp4v8DNqk
-         mvg8IS5R2KMxpYDWifBkGgFKjHsjXJhj1oOJnsGU8UwYseioEuvZZQlkgC0U+A46l4aH
-         di4LxSbd9AnZZ/4OOxlwsZEcwd9aUIWao/Dxdzf4hv/9UM5bx9LSmhA/39XfFocCQfAe
-         m35g==
-X-Forwarded-Encrypted: i=1; AL+hErF5/KpIqlUjOgVx/LpVN2ajjqQJbnERJ3WZq1JMasECeDCqItDux4cuGjIfmIjbjLAr35NcoSExskFW@vger.kernel.org
-X-Gm-Message-State: AB4q+uET3rdj3RbOLdvMDFhLclr6vfLxlz8JeTMdoEgaFoMzdE1KPksv
-	w1cDc0hldBT3Z7Tmo83gxqxFJH7X8VS9lNZiJVmu3OtOt1vvg51kIEEKijtEpjhTuzI=
-X-Gm-Gg: AZFdTZdsZ38dlh4QR7ZwCT7hx5tOzmdN+GIY4NPijRT8t32B8cW8qANzC5kgyJY5ERf
-	ttDmG09bYgxlupQOc7ekN/Fe6vHv3I5EO3MsN1sSYk/hmviOtZvl9DkuXk7QPwDRro1B8ZUCa3/
-	qEg10D9YY4Cr202n6MWOf6xZkfWlFEKhnWXb80hF15bkr9oR4MDpRRzpfG6K9dA+AW3aMSX4IfA
-	kPDX0Sq7GMusyL1Y7V6L6bOFEM1hDBSIyoYFpHj+vAATHj7I2Ms2hodpmz79IZ2sL9p8kVIsheF
-	UV2hug+BfoA6sy/27u7prUYc5ISEGQz1njC7WdKsskIQSM7UWDNJsmzsz4FuI2MKrLt9yUbBtXe
-	OT3UpWwQne1WQZtzhHQgydGYxUnFAK+hUpNycIT2LV6ACpczzJZkVLpRcS7gnsHknx4sorJTIbn
-	W6ofjHIwmYCrSjGiNgwQRygfOfA4OE0OTbFLoH+7NdN7ZAzlS2YUIc1JZklQ8CZSiIv1VScsUId
-	L7kVKjvGfXHMbd7uZCn1ZI1QcK7pZ8eiIBEZubtVuTjcAscXgVywTCeMT6Faj6NVtQ0za3LNswU
-	WcM8hfLlyKfbH9ywRkMTyjnvEF6gJ9YoDpSJIFyIVUKcKtWyCzMwnP0U0z7CU3+42WsPI8Qftd+
-	g/zb1xVtiSScbfa9WY62pfj0K0Ie5l3+w8zDUkd8=
-X-Received: by 2002:a05:6402:5106:b0:6b7:8ace:4be0 with SMTP id 4fb4d7f45d1cf-6d2fed37720mr7088956a12.15.1798273160331;
-        Sat, 26 Dec 2026 00:19:20 -0800 (PST)
+        bh=pUUJrYNkIJOJ8TJUN+f7kOYVnwiiIJ5yNiUZ6tkObUk=;
+        b=FMjmdCnkSnZy1030UFmjVVQzKofy/FpnCXQAzUL8TKm6YMlyNgo8pwgqfPyCut/iEV
+         z6ykqAo8VFDazzSsvbLAK0R4sPL1vosUR7IOVZVNT9LcXTZgu84F1NINpMyO+25fy5rC
+         sS/P232572QB/OegCIG5DnhqTYUar6ogRw5lXjSBRhw9c8G5DX+y1oOaW0KmLsnJkaAP
+         xPWk4FnwzUqxc0BQVlRXpwD1oqm2f0UbOeKnBQ1uxEakUNp96lVsb94RdoAjl+kRlMzV
+         GE3j8ylUM9x315UbVKhuEYDR5a6pXmIcw9/4NspC8Ti1Z7vNNtMOOhatXbLSiRlfxlIS
+         32xA==
+X-Forwarded-Encrypted: i=1; AL+hErEoK3Xkqbq7U+nHlgps79pmzyHuHH9MYkBUeCBhnMSSGBHgCEbEA2/7laTHUwKO/OYxuux3lrELauPx@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtWSvxwTkLqYADETZl2zkIXpQ3mhPNG911QS9AxJm6Ghb4EW++
+	rc4buusFy0UaD2H5j6oS1r0wa9x+ehS4ewMSP3XrHaymQGZSgU20g71hNSeysZ5cIXI=
+X-Gm-Gg: AZFdTZctTjFcUBPefovlQs7OQ5mj4hHaibd4wF36XOsDT/fgoi5INC+DINcLHvdVj1p
+	237C5H66fpC51zJP/kgKKUPVsT7a1mrlWJzseccg2oELZi0Vg6von0a/LRBWSWFSvR3d0ZIqedd
+	5WDdvIGFjBIud7q/CTHWPnG877UN+m8+5Dm7TDmTiaIeW6fg6I/oU81lHTQ/PBxUZo48UG+NLjT
+	s/N0TQBGbn3OPkti23BiLzIprNVQmW6RQ6+uBadMxNulsjH1zyb40ctnqm1Fb+O1NmKPJVfiXkX
+	FsvmYd6TuMywg0ctitrmxNtHCI6y9O62nnDKZ6PDd0ZM0xOwWJoyPM1xC6CtlzJMfMRtY/hTHYW
+	pMudun5azQ9eXlImGUSreCxIZTf+u0xPwmOByrr26tUxx+xNLmVMuANRJivCSB1CAI7eAekOtYQ
+	NPxHSbQqB6zZzQ6Eh6y3EZrHrSdRlLLygLz3dMsvW7ww0GWUFM7b75qWqB20IXjXwWEpPqQcgd4
+	xjOE34AkWyi/U72d2wceghSyvNol06/5a8zlD6juzmcuDnK4yrMfwCPd5IGbAoUUdZ96TaehHcT
+	Ur1nJHDyzF0ZIRZBHIEPku6jrj88gfttX3yrxQMN1s1hhPTRHjvTZIyLf2K+PmAkG/5crxg4ijv
+	bCVhaOdi33fBLgoa4geNYxBT8BJbmoODuzszMTX8=
+X-Received: by 2002:a05:6402:5c9:b0:6d0:2a4c:e56a with SMTP id 4fb4d7f45d1cf-6d2ffabbd2amr7391237a12.26.1798273162125;
+        Sat, 26 Dec 2026 00:19:22 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm3257975a12.22.2026.12.26.00.19.18
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm3257975a12.22.2026.12.26.00.19.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:19:19 -0800 (PST)
+        Sat, 26 Dec 2026 00:19:21 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Sat, 26 Dec 2026 08:19:04 +0000
-Subject: [PATCH 06/15] scsi: ufs: core: add UFSHCD_QUIRK_SET_IID_TO_ONE
+Date: Sat, 26 Dec 2026 08:19:05 +0000
+Subject: [PATCH 07/15] scsi: ufs: core: add UFSHCD_QUIRK_AH8_BREAKS_DME
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261226-blazer-ufs-v1-6-b40144510d55@linaro.org>
+Message-Id: <20261226-blazer-ufs-v1-7-b40144510d55@linaro.org>
 References: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
 In-Reply-To: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
@@ -114,174 +114,92 @@ Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 
-Some UFS host controllers mishandle requests whose UPIU has task tag,
-LUN, and initiator ID all zero. In MCQ mode, the initial NOP OUT on
-reserved tag 0 with LUN 0 hits this combination.
+When Auto-Hibern8 is enabled on affected controllers such as the Google
+Tensor G5 UFS host controller, interrupting the sequence of UIC command
+register writes can break the UIC (DME) command.
 
-Add UFSHCD_QUIRK_SET_IID_TO_ONE so SCSI, query, NOP OUT, and task
-management UPIUs built by the core use initiator ID 1 instead of 0. On
-task management request UPIUs, update input_param3 alongside the basic
-header IID field when both are zero, as JESD220 requires both fields to
-indicate the same initiator ID and matches tasks by IID for QUERY TASK
-and ABORT TASK.
-
-Also replace a zero initiator ID with 1 on raw BSG and RPMB UPIUs, and
-store the effective initiator ID in lrbp->iid so ufshcd_mcq_sq_cleanup()
-programs the matching IID into REG_SQCTI.
-
-Hosts that do not set the quirk continue using initiator ID 0 with no
-functional change.
+Add UFSHCD_QUIRK_AH8_BREAKS_DME and extract the four register writes in
+ufshcd_dispatch_uic_cmd() into ufshcd_write_uic_cmd(), running them
+inside scoped_guard(irqsave) when the quirk is set. Move
+ufshcd_add_uic_command_trace() ahead of the register writes for all
+hosts so tracing stays outside the interrupt-disabled section.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/ufs/core/ufshcd-priv.h |  5 +++++
- drivers/ufs/core/ufshcd.c      | 27 ++++++++++++++++++++++-----
- include/ufs/ufshcd.h           |  8 ++++++++
- 3 files changed, 35 insertions(+), 5 deletions(-)
+ drivers/ufs/core/ufshcd.c | 28 ++++++++++++++++++++--------
+ include/ufs/ufshcd.h      |  7 +++++++
+ 2 files changed, 27 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/ufs/core/ufshcd-priv.h b/drivers/ufs/core/ufshcd-priv.h
-index f94084f7c118..8352c0dbda2e 100644
---- a/drivers/ufs/core/ufshcd-priv.h
-+++ b/drivers/ufs/core/ufshcd-priv.h
-@@ -482,6 +482,11 @@ static inline void ufshcd_mcq_update_cq_head(struct ufs_hw_queue *q)
- 	writel(q->cq_head_slot * sizeof(struct cq_entry), q->mcq_cq_head);
- }
- 
-+static inline u8 ufshcd_upiu_iid(const struct ufs_hba *hba)
-+{
-+	return (hba->quirks & UFSHCD_QUIRK_SET_IID_TO_ONE) ? 1 : 0;
-+}
-+
- static inline struct cq_entry *ufshcd_mcq_cur_cqe(struct ufs_hw_queue *q)
- {
- 	struct cq_entry *cqe = q->cqe_base_addr;
 diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index 81bdc7f66f57..0278d1f4de5a 100644
+index 0278d1f4de5a..fdf81a921e00 100644
 --- a/drivers/ufs/core/ufshcd.c
 +++ b/drivers/ufs/core/ufshcd.c
-@@ -2843,10 +2843,12 @@ ufshcd_prepare_req_desc_hdr(struct ufs_hba *hba, struct ufshcd_lrb *lrbp,
- /**
-  * ufshcd_prepare_utp_scsi_cmd_upiu() - fills the utp_transfer_req_desc,
-  * for scsi commands
-+ * @hba: per adapter instance
-  * @cmd: SCSI command
-  * @upiu_flags: flags
-  */
--static void ufshcd_prepare_utp_scsi_cmd_upiu(struct scsi_cmnd *cmd,
-+static void ufshcd_prepare_utp_scsi_cmd_upiu(struct ufs_hba *hba,
-+					     struct scsi_cmnd *cmd,
- 					     u8 upiu_flags)
- {
- 	struct ufshcd_lrb *lrbp = scsi_cmd_priv(cmd);
-@@ -2859,6 +2861,7 @@ static void ufshcd_prepare_utp_scsi_cmd_upiu(struct scsi_cmnd *cmd,
- 		.flags = upiu_flags,
- 		.lun = lrbp->lun,
- 		.task_tag = tag,
-+		.iid = ufshcd_upiu_iid(hba),
- 		.command_set_type = UPIU_COMMAND_SET_TYPE_SCSI,
- 	};
- 
-@@ -2893,6 +2896,7 @@ static void ufshcd_prepare_utp_query_req_upiu(struct ufs_hba *hba,
- 		.flags = upiu_flags,
- 		.lun = lrbp->lun,
- 		.task_tag = tag,
-+		.iid = ufshcd_upiu_iid(hba),
- 		.query_function = query->request.query_func,
- 		/* Data segment length only need for WRITE_DESC */
- 		.data_segment_length =
-@@ -2911,7 +2915,8 @@ static void ufshcd_prepare_utp_query_req_upiu(struct ufs_hba *hba,
- 		memcpy(ucd_req_ptr + 1, query->descriptor, len);
+@@ -21,6 +21,7 @@
+ #include <linux/delay.h>
+ #include <linux/hex.h>
+ #include <linux/interrupt.h>
++#include <linux/irqflags.h>
+ #include <linux/module.h>
+ #include <linux/pm_opp.h>
+ #include <linux/regulator/consumer.h>
+@@ -2595,6 +2596,19 @@ static inline u8 ufshcd_get_upmcrs(struct ufs_hba *hba)
+ 	return (ufshcd_readl(hba, REG_CONTROLLER_STATUS) >> 8) & 0x7;
  }
  
--static inline void ufshcd_prepare_utp_nop_upiu(struct scsi_cmnd *cmd)
-+static inline void ufshcd_prepare_utp_nop_upiu(struct ufs_hba *hba,
-+					       struct scsi_cmnd *cmd)
- {
- 	struct ufshcd_lrb *lrbp = scsi_cmd_priv(cmd);
- 	struct utp_upiu_req *ucd_req_ptr = lrbp->ucd_req_ptr;
-@@ -2922,6 +2927,7 @@ static inline void ufshcd_prepare_utp_nop_upiu(struct scsi_cmnd *cmd)
- 	ucd_req_ptr->header = (struct utp_upiu_header){
- 		.transaction_code = UPIU_TRANSACTION_NOP_OUT,
- 		.task_tag = tag,
-+		.iid = ufshcd_upiu_iid(hba),
- 	};
- }
- 
-@@ -2945,7 +2951,7 @@ static int ufshcd_compose_devman_upiu(struct ufs_hba *hba,
- 	if (hba->dev_cmd.type == DEV_CMD_TYPE_QUERY)
- 		ufshcd_prepare_utp_query_req_upiu(hba, cmd, upiu_flags);
- 	else if (hba->dev_cmd.type == DEV_CMD_TYPE_NOP)
--		ufshcd_prepare_utp_nop_upiu(cmd);
-+		ufshcd_prepare_utp_nop_upiu(hba, cmd);
- 	else
- 		ret = -EINVAL;
- 
-@@ -2971,7 +2977,7 @@ static void ufshcd_comp_scsi_upiu(struct ufs_hba *hba, struct scsi_cmnd *cmd)
- 				    cmd->sc_data_direction, 0);
- 	if (ioprio_class == IOPRIO_CLASS_RT)
- 		upiu_flags |= UPIU_CMD_FLAGS_CP;
--	ufshcd_prepare_utp_scsi_cmd_upiu(cmd, upiu_flags);
-+	ufshcd_prepare_utp_scsi_cmd_upiu(hba, cmd, upiu_flags);
- }
- 
- static void ufshcd_init_lrb(struct ufs_hba *hba, struct scsi_cmnd *cmd)
-@@ -3017,7 +3023,7 @@ static void __ufshcd_setup_cmd(struct ufs_hba *hba, struct scsi_cmnd *cmd,
- 	memset(lrbp->ucd_req_ptr, 0, sizeof(*lrbp->ucd_req_ptr));
- 
- 	lrbp->lun = lun;
--	lrbp->iid = 0;
-+	lrbp->iid = ufshcd_upiu_iid(hba);
- 	ufshcd_prepare_lrbp_crypto(ufshcd_is_scsi_cmd(cmd) ?
- 				   scsi_cmd_to_rq(cmd) : NULL, lrbp);
- }
-@@ -7646,6 +7652,13 @@ static int __ufshcd_issue_tm_cmd(struct ufs_hba *hba,
- 	task_tag = req->tag;
- 	hba->tmf_rqs[req->tag] = req;
- 	treq->upiu_req.req_header.task_tag = task_tag;
-+	if (!treq->upiu_req.req_header.iid) {
-+		u8 iid = ufshcd_upiu_iid(hba);
++static void ufshcd_write_uic_cmd(struct ufs_hba *hba,
++				 const struct uic_command *uic_cmd)
++{
++	/* Write Args */
++	ufshcd_writel(hba, uic_cmd->argument1, REG_UIC_COMMAND_ARG_1);
++	ufshcd_writel(hba, uic_cmd->argument2, REG_UIC_COMMAND_ARG_2);
++	ufshcd_writel(hba, uic_cmd->argument3, REG_UIC_COMMAND_ARG_3);
 +
-+		treq->upiu_req.req_header.iid = iid;
-+		if (!treq->upiu_req.input_param3)
-+			treq->upiu_req.input_param3 = cpu_to_be32(iid);
++	/* Write UIC Cmd */
++	ufshcd_writel(hba, uic_cmd->command & COMMAND_OPCODE_MASK,
++		      REG_UIC_COMMAND);
++}
++
+ /**
+  * ufshcd_dispatch_uic_cmd - Dispatch an UIC command to the Unipro layer
+  * @hba: per adapter instance
+@@ -2612,16 +2626,14 @@ ufshcd_dispatch_uic_cmd(struct ufs_hba *hba, struct uic_command *uic_cmd)
+ 		hba->active_uic_cmd = uic_cmd;
+ 	}
+ 
+-	/* Write Args */
+-	ufshcd_writel(hba, uic_cmd->argument1, REG_UIC_COMMAND_ARG_1);
+-	ufshcd_writel(hba, uic_cmd->argument2, REG_UIC_COMMAND_ARG_2);
+-	ufshcd_writel(hba, uic_cmd->argument3, REG_UIC_COMMAND_ARG_3);
+-
+ 	ufshcd_add_uic_command_trace(hba, uic_cmd, UFS_CMD_SEND);
+ 
+-	/* Write UIC Cmd */
+-	ufshcd_writel(hba, uic_cmd->command & COMMAND_OPCODE_MASK,
+-		      REG_UIC_COMMAND);
++	if (hba->quirks & UFSHCD_QUIRK_AH8_BREAKS_DME) {
++		scoped_guard(irqsave)
++			ufshcd_write_uic_cmd(hba, uic_cmd);
++	} else {
++		ufshcd_write_uic_cmd(hba, uic_cmd);
 +	}
+ }
  
- 	memcpy(hba->utmrdl_base_addr + task_tag, treq, sizeof(*treq));
- 	ufshcd_vops_setup_task_mgmt(hba, task_tag, tm_function);
-@@ -7781,6 +7794,8 @@ static int ufshcd_issue_devman_upiu_cmd(struct ufs_hba *hba,
- 
- 	/* update the task tag in the request upiu */
- 	req_upiu->header.task_tag = tag;
-+	if (!req_upiu->header.iid)
-+		req_upiu->header.iid = ufshcd_upiu_iid(hba);
- 	lrbp->iid = req_upiu->header.iid;
- 
- 	/* just copy the upiu request as it is */
-@@ -7945,6 +7960,8 @@ int ufshcd_advanced_rpmb_req_handler(struct ufs_hba *hba, struct utp_upiu_req *r
- 
- 	/* update the task tag */
- 	req_upiu->header.task_tag = tag;
-+	if (!req_upiu->header.iid)
-+		req_upiu->header.iid = ufshcd_upiu_iid(hba);
- 	lrbp->iid = req_upiu->header.iid;
- 
- 	/* copy the UPIU(contains CDB) request as it is */
+ /**
 diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
-index b5327dc1d021..63b79ebd1ea1 100644
+index 63b79ebd1ea1..e10f671811cd 100644
 --- a/include/ufs/ufshcd.h
 +++ b/include/ufs/ufshcd.h
-@@ -828,6 +828,14 @@ enum ufshcd_quirks {
- 	 * allowed by M-PHY spec ver 6.0.
+@@ -836,6 +836,13 @@ enum ufshcd_quirks {
+ 	 * be zero.
  	 */
- 	UFSHCD_QUIRK_EXTENDED_TX_EQTR_ADAPT_LENGTH_L0L1L2L3	= BIT_ULL(28),
+ 	UFSHCD_QUIRK_SET_IID_TO_ONE			= BIT_ULL(29),
 +
 +	/*
-+	 * This quirk indicates that the host controller mishandles requests
-+	 * whose UPIU has task tag, LUN, and initiator ID all zero, so
-+	 * initiator ID 1 is used when the UPIU initiator ID would otherwise
-+	 * be zero.
++	 * With Auto-Hibern8 enabled, the controller can break a UIC (DME)
++	 * command unless the UIC command registers are written without
++	 * interruption, so write them with local interrupts disabled.
 +	 */
-+	UFSHCD_QUIRK_SET_IID_TO_ONE			= BIT_ULL(29),
++	UFSHCD_QUIRK_AH8_BREAKS_DME			= BIT_ULL(30),
  };
  
  enum ufshcd_caps {
