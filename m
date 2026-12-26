@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285805;
-	b=XFRexfzvzJ4Y8mkcW0JUnGgljcdSYTaYVYuD8nNXAGw55z9YlvYC2bRO/o2bDHDrXWLQ
-	 b/A67xzJM3enHOZ5LdxGtl1NL9N/BG37jBcmgFH+28ruYompdNXAF7xfW8M4VIGFkqlWv
-	 aTEnGRbgS+orZPG+d66wbBgKhLLJFryNVs+Me4d81g8ziKp/Bdo4mbbN0HcE5C6KhVdmM
-	 ICEdMlkuqnlU7xo3kvTxrVC3GtImILlqCGZZeOxZME1EoD3ETQL8l9caMTvdupVB4JPU/
-	 Shp1abtrlZ98ZmdDtwB+KlGy2SPM9sGVihivzEyhPswjhOCZIReS88xI5nlI+i7E6Ew==
+	t=1798285806;
+	b=FsLKHk+pyC0GOZsHSIwH88ArUBBJHpzmSEGkdx4P1H9XeoWt/98LrZnihopI066y2jlK
+	 4qy2gDcntu0WQs418PrT7dzmNjdrDea7Spw3WIqLOWUcktuZ/eKFuqsgCgADeBXYSMsA+
+	 o+L/pw5q/G1Vp6JsD9xa9spxc44N+CU4jqEhsMiGdVxpmxnACWfnYoM1Hb17oTYFpGkhS
+	 rU2EnTe19fQxQ0EwYjEF5z+UoxEoPnUPIo0PJovWOowHq1j4/qOc1UYan6g0VaXK64YPr
+	 NT2VksrG0spgdfwcQK0WPLqfSpBz/9OLuRUv5zyeSIM+6Dmi4oNz57QUBO5QndVjwag==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285805;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=64rHeruv1HmXNTPNnvAJTvVFXPXx8FtZA58Wn+H2ykc=;
-	b=IOoCYGvc4Qsw8434Q/EOTjKWv+OJjTFbl5jIv6nTCoKN3tBOinsW8RuyW3Bxlegq0BOE
-	 DJI+R6xmaBp92ydK7dz+w1RzLHH7ZYtn8uFpztaAtTaciSLewecpEmGpjRAMlnbSx6Ihj
-	 r9KdxmkEWQB+uYr1gCPvsoy9kJB8lF0CXJeueNoViZ2MECWbbCrrcHFyuxedBsAFL9F7y
-	 1EVNAOkVJTdexmt4Xao4fZbuNTMsVYmBE00BMYo3a6x+QU8nZO6dIjIo2gfzWn+Nix4lM
-	 Dd1DFAnWZ64nNxZEhlBV40FGxFre+XuRtBo0dbNLozacRuto1fuyuTKuRSaPtf6tN9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285806;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mV/jXrTSnpYulHKrVWGx8haomR8Z1o0TTeQHZiMVk8Q=;
+	b=PRCOrIkFeXsk6TgqcxYn4AL6lcWK/LJ6uZiwKkkENYngcOzusKF3bRphwfvnTWkCs6p8
+	 Y1lCJN6dbaHfrBpO1EZLcD25yCI614qDI3ytrqyepto8LKhqWZsuDoBFPEaKQx63k/6Jt
+	 4WvnxoMFnOwrJBLhjooU09ppulqQo67mdduZfWeVuhWOGhy3k0juMLyBgRNl7nwIX/6tf
+	 H8hOqvQmeka9Fs/L78sUR4pQJFLA/i9yYh5O1jaN5qrGWc2MEfFIFbICjyNdkXigANkmT
+	 yGLZo/JF6RETcoJUrKGWCcXj7rJ6Q8AOj5OjBpxVQXl5Sb9TM/U320s76hhwJshnlfA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJANfRRO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iV/7v1BZ";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0A48606A695;
-	Sat, 26 Dec 2026 11:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6B37606A6A7;
+	Sat, 26 Dec 2026 11:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJANfRRO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iV/7v1BZ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285805;
-	b=hVYFEfvCDPzpK/hg/TOyaY2KLMGcw7lJngHnNnsaHDCpr1YhBxlmwnu6GBXdSJZE/yRk
-	 XYpYRGrow5z3NtbJskpd2ypwCiqbXSpyg0id3IGFyNhrV0LZnByB5x8XuCiTGTE8izQTx
-	 aMZx25sgp62vaLDX8k8981g1zAdKpTyiO9hLDGOWCH/XtZf8UjSD1/ImW5RseAHjD9aLQ
-	 92bCPu+iBVSVEeQJgSRlRRkvxmAQWQm622BtR0AfDl7hLri91lw/GxNRN4aLojByOhrWB
-	 C4EByPog78xj9LjQyo33kAMZk7Req3h8fEjd7IOgPTtyfr02SG+xkqHxvnt5pRzVFJQ==
+	t=1798285806;
+	b=FUsZ8eoo3dSo0EK4rlcX7EdCU8i0AYeUFrj7wdXyxw7fG8dfAK2VAMErd1nHD9uRwNgP
+	 gGlNsJ28jhw6dM+3RunQVHtHC6rkrV/uyBQMNIR1RbVs7cP8I29UL8xjZtWVG99gG0DLQ
+	 9rmAAkLtfd28q29brWlvc5fmLPPxkkTlmmvz18I2USFXbgQ5lUsSGeoQiump/FyOTHJeN
+	 9SWL02YfJM1IlHbtD4QtPA5eOpdz0ZtjOQAza8oonrCp0pjibNyEfKztmdGGV4h/GWJqv
+	 Vy3N3zOklCoE2rXS7WStQcggYyTmpbUCPKs/RnSjNbodhoH7qkh85SF0WLNWsSZTOQA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285805;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=64rHeruv1HmXNTPNnvAJTvVFXPXx8FtZA58Wn+H2ykc=;
-	b=Osuaz4wX6EInF7cBA9PyEnSeVx0g2eSr5EnFgqvOlCpyHS/7VemK9n5zBUnVBz+/YZbU
-	 musBORizFTZbrUKcAgdtI3PGa5dimiX5UWlwSJwpvAQ8xC8uO84qgF6kJa1w3p99fhoov
-	 Rc+13Oc6zT2aKYG3xlyfwmFDq0s4VIT6ItyFq2glkbE+jupthqay+7LbACBlOp8/L5kNF
-	 9Fqd9r43DjTB+HcUNKZZDEtp8/1hEAmvaXm+e5TW1DQWe/q9ro4qz7Fc9AsMbI/m9eQ+m
-	 O6Lwat62CDQKWzJztUa8i+pipm5fuNEt7p1O+hkcpdtaPcAveRhQDXRV9Rnl5kSqqxg==
+	c=relaxed/relaxed; t=1798285806;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mV/jXrTSnpYulHKrVWGx8haomR8Z1o0TTeQHZiMVk8Q=;
+	b=rHqdebtDthGzMPMUJhfGv5UnfT3PS99gAXlsO2uPrUWQaHycnqRO0fCn3KQDfyijn4l0
+	 By2TvU2KytjwgOvsOUZGaUydx51Wj+md86TeCtGdfYUDzfdGwPFAmO29A6lR+MgXH00Lw
+	 tq6kGo2pZuNvEz11Ylhf1hAPqX7Y0M42f448nTVmM37m79+WjYcmVkX/WKiaizm44FB9r
+	 DmPXVa42uZNRjUtyWB7FlICZGWBxNlTakn76Y3903NM7/P/kr8OhxcAhJaDWyp2xWxzbU
+	 YpflKLGrN7fuy/d53BfEQ6sU/q3NTUmfpuJvCxWvzKyaXfZ1x0xTYMDjz6GyucljnQw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CBAB71F00AEA;
-	Sat, 26 Dec 2026 11:50:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 58F231F000E8;
+	Sat, 26 Dec 2026 11:50:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285805;
-	bh=64rHeruv1HmXNTPNnvAJTvVFXPXx8FtZA58Wn+H2ykc=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=lJANfRROi6haETMBTWQAFCAXO8bU7HKVGoVezdgkpyQZIe9cxdTAfSLPiHex1w0fR
-	 w4H+lF5hlWEHHheLCAohmoEalsVRgx4SbtzTxFjBUf7jv9w8zl/MpkeEtUvbLEEcHn
-	 Yt0JuJbugXF5m96d4M+tQEaKT+CToqD6NWAk0fHjo3EX9ev28VTk7ahiDGmufeJSRy
-	 CP2AEK7xi10Nn5LcHQF4fyaJY5/yhCCflDv8lRxSwtXtMrNz9WgOzlRRcGQYUGQUVV
-	 LpIm8n+EDHzqrtasfNXFV5anf4ys65GU2o0pON8WsR/RH80SmCJWhHqbixNicY5ckg
-	 8/qeiSXH3F42Q==
+	s=k20260515; t=1798285806;
+	bh=mV/jXrTSnpYulHKrVWGx8haomR8Z1o0TTeQHZiMVk8Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=iV/7v1BZxzoUnxwsFCSluniqMQi4zrr+lV1LeZnU2TdyWwxGUA/ZyXXhcSnW032AF
+	 B2x+oHifydrK5gGuuc5tPHaSiLz0NtNWCLdh3ouJd5bK6otPgvaFCE8PyCnD461vq9
+	 dk5jy+yx3hGn3Q1FXGSK7RcJiD9Qj9XSbF3drw5BBHduF2HKJG+6wr0QUxd22n/+f9
+	 M9WtJf6lctIP3LI2ChHqJkBRhoMGVWLgUrRL3HM96aZmxOrlHdFhHsxpNgFJ2blv3c
+	 c/Y9a4CZYxpqGQ93jc8YXTXdWQYG82BHSIevcmSnoRjOi1KqgiKl5WDCQI1Y65TYP0
+	 YGwUTBBOHtKPA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 56FB357C90;
+	by lkml.kernel.org (Postfix) with ESMTP id D8A3857C9B;
 	Sat, 26 Dec 2026 11:50:04 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Subject: [PATCH v5 0/5] phy: samsung-usb2: Add Exynos7420 HSIC support
-Date: Sat, 26 Dec 2026 11:50:02 +0000
-Message-Id: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-0-e116e4d745e1@gmail.com>
+Date: Sat, 26 Dec 2026 11:50:04 +0000
+Subject: [PATCH v5 2/5] phy: samsung-usb2: Serialize power callbacks with a
+ mutex
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,14 +84,9 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XQwW6DMAwG4FdBOS9T4gTMetp7TDs4iSmZBrQEU
- FHVd19Kd6h6ao+/Yn3+47NIPEZOYlecxchLTHHocyjfCuFb6vcsY8hZgIJKAyh5aFeZqEtzv5d
- zciD5tPZDQpvf2hS9dFB5ZUzDJZDIzGHkJp62FV/ft5xm98N+urr/EyMf57x7uo0JR4mlH7ouT
- rtCeXAeGbGpyeYSZagCGSRl65waxhCsY7DiqrcxTcO4bv9Z9IY9X33RUkkLXJYauVFKf+47ir/
- vucmGL/AqCBks7QdW+SJodXgEzT2onwBNBlmbYLAmQkePoH0VtBk0AFxphUQB78HL5fIHpOBG4
- CECAAA=
-X-Change-ID: 20261220-phy-samsung-usb2-exynos7420-hsic-b26c033fe52a
+Message-Id: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-2-e116e4d745e1@gmail.com>
+References: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-0-e116e4d745e1@gmail.com>
+In-Reply-To: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-0-e116e4d745e1@gmail.com>
 To: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
  vkoul@kernel.org, peter.griffin@linaro.org, s.nawrocki@samsung.com
 Cc: m.szyprowski@samsung.com, linux-arm-kernel@lists.infradead.org, 
@@ -99,103 +94,104 @@ Cc: m.szyprowski@samsung.com, linux-arm-kernel@lists.infradead.org,
  linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, 
  alim.akhtar@samsung.com, linux-phy@lists.infradead.org, mani@kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285802; l=4603;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285802; l=2747;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=kgGIWChHY4tF42UrZEQeqZKadI/8KhVpL+7fjdw0uDE=;
- b=PolIOwtdRB5RC7mUu9yNpyfRGWf385spwuXqC2lMDIReMyZRNt1vCpXekcH0JZqV1F055hT5c
- 8d3tfJUh6EnD6XONg/kG2mQrVkuxtqsKngyC6cHOhq9dEnpFOmVbuq+
+ bh=p3ed43CDDubuuM4znLHt1xZLfJWIIJZCWgXitlbQRok=;
+ b=6UP45Yiqf4JjfzxIpPAU/hfYBT/awCRL7sQgcVLxM+ZuhAaoIGDZIpZCSwNT4txtkTqZwB5Kg
+ aysbAlpTCpQByA65GPLuZj0OpPZDunEwKS32Ca9VMpD7OvjR/xBvOBC
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
  auth_id=1914
 X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
 Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Describe the nine PHY inputs and add the power sequence for the
-internal modem link. This series builds without the FSYS0 clock
-changes. A board using the modem also needs the separate Exynos7
-FSYS0 clock series to provide the inputs.
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Samsung's downstream exynos7420.dtsi lists all nine gates on the EHCI,
-OHCI and USB2 PHY nodes [1]. Clock ownership across host and PHY
-remains open for review.
+PHY instances share registers, so power sequences need serialization
+across instances. The generic PHY core invokes these callbacks in
+sleepable context and the driver already prepares clocks and enables
+regulators there. Use a mutex to let a PHY sleep while its signals
+settle without allowing another instance to change the registers.
 
-The Exynos7420 CAL code releases host reset before setting up HSIC
-and does not issue the separate PHY reset pulse used on Exynos5250
-[2]. The last patch follows the Exynos7420 sequence.
-
-[1] https://github.com/project289/android_kernel_samsung_universal7420/blob/cfd6a2f80d15ff7b8e71a8a3c85b4d174c4bf378/arch/arm64/boot/dts/exynos7420.dtsi#L1127-L1155
-[2] https://github.com/project289/android_kernel_samsung_universal7420/blob/cfd6a2f80d15ff7b8e71a8a3c85b4d174c4bf378/drivers/usb/phy/phy-samsung-usb2-cal.c#L28-L67
-
-Changes in v5
-- Rename example phandle host_aclk to phy_aclk and align binding commit
-  message with the downstream clock evidence.
-- Set and verify extra clock rates and ref_rate before enabling PHY
-  clocks, snapshot every rate-configured extra clock before changing rates, roll
-  back modified rates in dependency order on any power_on() failure, and
-  restore them when the last powered instance powers off.
-- Use devm_regulator_get_optional() so non-ENODEV errors propagate.
-- Program HOSTOVRCURCTL after releasing HOSTPHYCTRL0_PHYSWRSTALL so the
-  override is not lost while the host block is held in reset (Samsung's
-  drivers/usb/phy/phy-samsung-usb2.c:242-252 writes it before
-  samsung_exynos5_cal_usb2phy_enable() with a REVISIT comment asking to
-  move it below that call; this driver follows that recommendation), and
-  reuse the full configure sequence when PMU isolation fails on
-  power-off.
-- Log clock rate mismatches and restore failures, keeping rates_changed
-  set until every clock restores, and roll back ref_rate/ref_reg_val on
-  power_on() failure.
-- Add a Kconfig prompt, COMPILE_TEST coverage and MAINTAINERS entry for
-  phy-exynos7420-usb2.c. Cite the vendor CAL commit and lines.
-- Preserve the nine-clock interface and Exynos7420 CAL reset sequence.
-- Link to v4: https://lore.kernel.org/r/20261221-phy-samsung-usb2-exynos7420-hsic-v4-0-322e6107aad7@gmail.com
-
-Changes in v4
-- Split locking, clock handling and VBUS handling from the new SoC.
-- Drop the frequency from the reference clock description.
-- Link the downstream clock lists and reset implementation. Keep
-  clock ownership and the Exynos7420 reset sequence unchanged.
-- Link to v3: https://lore.kernel.org/r/20261221-phy-samsung-usb2-exynos7420-hsic-v3-0-e13d378aa7ba@gmail.com
-
-Changes in v3
-- Split the PHY from the clocks as requested by Krzysztof Kozlowski.
-- Restore host then HSIC and wait 50 us after a failed isolation.
-- Exclude VBUS from the internal HSIC link. Keep the clock assignment
-  and normal reset sequence unchanged.
-- Link to v2: https://lore.kernel.org/r/20261220-phy-samsung-usb2-exynos7420-hsic-v2-0-54976033741d@gmail.com
-
-Changes in v2
-- Rename the two 60 MHz inputs to free and hsic_phy.
-- Select a separate Exynos7420 object and explain the reset sequence
-  and shared clock requirements.
-- Link to v1: https://lore.kernel.org/r/20261220-phy-samsung-usb2-exynos7420-hsic-v1-0-42e5517ef001@gmail.com
-
-Sashiko flagged issues in v2 and v4. This revision has not been tested on
-hardware.
-
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
-Jiang Tianyou (5):
-      dt-bindings: phy: samsung,usb2-phy: Describe Exynos7420 HSIC
-      phy: samsung-usb2: Serialize power callbacks with a mutex
-      phy: samsung-usb2: Support additional clocks and rate checks
-      phy: samsung-usb2: Allow internal links without VBUS
-      phy: samsung-usb2: Add Exynos7420 HSIC support
+ drivers/phy/samsung/phy-samsung-usb2.c | 12 ++++++------
+ drivers/phy/samsung/phy-samsung-usb2.h |  5 +++--
+ 2 files changed, 9 insertions(+), 8 deletions(-)
 
- .../devicetree/bindings/phy/samsung,usb2-phy.yaml  |  53 ++++-
- Documentation/driver-api/phy/samsung-usb2.rst      |  13 +-
- MAINTAINERS                                        |   1 +
- drivers/phy/samsung/Kconfig                        |  11 ++
- drivers/phy/samsung/Makefile                       |   1 +
- drivers/phy/samsung/phy-exynos7420-usb2.c          | 177 +++++++++++++++++
- drivers/phy/samsung/phy-samsung-usb2.c             | 218 +++++++++++++++++++--
- drivers/phy/samsung/phy-samsung-usb2.h             |  19 +-
- 8 files changed, 474 insertions(+), 19 deletions(-)
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261220-phy-samsung-usb2-exynos7420-hsic-b26c033fe52a
+diff --git a/drivers/phy/samsung/phy-samsung-usb2.c b/drivers/phy/samsung/phy-samsung-usb2.c
+index 307d33a..1d2d364 100644
+--- a/drivers/phy/samsung/phy-samsung-usb2.c
++++ b/drivers/phy/samsung/phy-samsung-usb2.c
+@@ -12,7 +12,7 @@
+ #include <linux/of.h>
+ #include <linux/phy/phy.h>
+ #include <linux/platform_device.h>
+-#include <linux/spinlock.h>
++#include <linux/mutex.h>
+ #include "phy-samsung-usb2.h"
+ 
+ static int samsung_usb2_phy_power_on(struct phy *phy)
+@@ -37,9 +37,9 @@ static int samsung_usb2_phy_power_on(struct phy *phy)
+ 	if (ret)
+ 		goto err_instance_clk;
+ 	if (inst->cfg->power_on) {
+-		spin_lock(&drv->lock);
++		mutex_lock(&drv->lock);
+ 		ret = inst->cfg->power_on(inst);
+-		spin_unlock(&drv->lock);
++		mutex_unlock(&drv->lock);
+ 		if (ret)
+ 			goto err_power_on;
+ 	}
+@@ -66,9 +66,9 @@ static int samsung_usb2_phy_power_off(struct phy *phy)
+ 	dev_dbg(drv->dev, "Request to power_off \"%s\" usb phy\n",
+ 		inst->cfg->label);
+ 	if (inst->cfg->power_off) {
+-		spin_lock(&drv->lock);
++		mutex_lock(&drv->lock);
+ 		ret = inst->cfg->power_off(inst);
+-		spin_unlock(&drv->lock);
++		mutex_unlock(&drv->lock);
+ 		if (ret)
+ 			return ret;
+ 	}
+@@ -162,7 +162,7 @@ static int samsung_usb2_phy_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	dev_set_drvdata(dev, drv);
+-	spin_lock_init(&drv->lock);
++	mutex_init(&drv->lock);
+ 
+ 	drv->cfg = cfg;
+ 	drv->dev = dev;
+diff --git a/drivers/phy/samsung/phy-samsung-usb2.h b/drivers/phy/samsung/phy-samsung-usb2.h
+index ebaf43b..e5d8832 100644
+--- a/drivers/phy/samsung/phy-samsung-usb2.h
++++ b/drivers/phy/samsung/phy-samsung-usb2.h
+@@ -13,7 +13,7 @@
+ #include <linux/phy/phy.h>
+ #include <linux/device.h>
+ #include <linux/regmap.h>
+-#include <linux/spinlock.h>
++#include <linux/mutex.h>
+ #include <linux/regulator/consumer.h>
+ 
+ #define KHZ 1000
+@@ -42,7 +42,8 @@ struct samsung_usb2_phy_driver {
+ 	void __iomem *reg_phy;
+ 	struct regmap *reg_pmu;
+ 	struct regmap *reg_sys;
+-	spinlock_t lock;
++	/* Serialize PHY register sequences shared by all instances. */
++	struct mutex lock;
+ 	struct samsung_usb2_phy_instance instances[];
+ };
+ 
 
-Best regards,
---  
-Jiang Tianyou <jiangtianyou189@gmail.com>
+-- 
+2.98.0
 
 
