@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798274822;
-	b=XFexTb1uDeFgNc/KHx2twPpEFpxjUW0T3Z2nynrn9tprNPDxvzafTP4E+Rdnb8QIZZkE
-	 1+EnuwIdO/2Vbn20qOeUrGb9fQIjW+wAqpWTrbHVQzew4snaRVzuX9RwRVX8l9YaGH9Ho
-	 aPJ+yUJ5WBCnoavwUPGDtlUXoUhumSrUv4DWHnzHTcn+v6n6ax+FGPcf5l7nAhwmbrlaC
-	 4AwmiuqErBf/VlVhwhe/Z2yv2wumftCff6vZjrbivJDxs4MCBtEQW9INuPvFbHsjhbBaJ
-	 udJrl5XcmtcS4sDRftJNt5JpPmH4XxFTUP4ki0Zyvyu7SHjAWa/G5LeiWu1tf4jbR3Q==
+	t=1798275482;
+	b=Iuys5ttMZLumAa7oQwJm6uKd3q9how8GH17B3/8u/kPqBTvKOeIhDQxtk+97QIPvh15P
+	 dZ3pggZ57dFH7UXOh7YS3siyPGI4pwBPoAzMArikEPHpKk4CANM6BV/26Z6zSc6DSouNl
+	 Mp46javtH6OTCyaWlsuMi84gCMLrU43wkB3SwsvLXLVKdUHwLjnaQ/KKOuALwrq+Hzgxd
+	 +AnUJpuDMXhhvTDcT1H0pZ7vo1Q8JnP/3iur+0zhhZ1fRh2YcOSBA4VUZa1fUxZjMzmFK
+	 sqykf+PwGi7aQqQdPnCBJNlZRar6tiDqgvPqtL007UFrRmAWAq1jXnOUnYmQyHN2wBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798274822;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=ccR3CPnHJ9QtUkYQiqILdxoAS33YpmwgOKTuqyPu4n4=;
-	b=Zk5vZSaHJMOyIvyLFq5RWMKYzd450AekR++upuOGBsKDH7QSZxF5L8a1y8jOZfaWfTkh
-	 dJ8umodzzt0E+Vk+WOT6QtPGzMMb2HfIkb76liJrrqQsbuOf8ryvjP+PsrJnHwu7i3s2J
-	 3Ewux1t3/hU22xVVCPQAuJkebHWZz9R8uFmylFfFjK+rW0ASUqe5H9YP6ZM66xxt8SxQK
-	 78Ua+pVffn4XX6AOK8Vr1M50GpGjLqC8ke56QmnFe1+7pOUxMzcvoJuJJg5Hp9PJJ81g7
-	 cBvQlItK2TIWpUIfuA0jYV30FCehBlLd1iKAjM9nvALOH5VpkRffZG+CRaTpfO2xzHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798275482;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=pgYyOVZ6ddL4shKXE5raWLNSjo19tx3/5bDx42p+72Y=;
+	b=kYbiQB53I98W+c+lF3CqlgsosfZJ3kyjiQ8JspoMmPosyyvc2YWD3WeqAkTvkD3xqHfy
+	 ZDpLtTFIwejmaelNRnfIY6Pgu2JXX/tc8G7secLCHugdmHCm+KGHlFe7CgUHqNq9i7naS
+	 5sn5/JBPZfMy4EZcezQnvGO6G5REOUubCgY28D4LAviUdLKcMhhJ4XXhF9L73DY5F91xF
+	 mjFCDzJrskhaYCBUo19PWFY85Sv4AENGYnhZFlXjbebCS8/fzpCM+jHarzItOrquttihV
+	 LI5wqVFg/+0jzSyGEs8uy5LV2dKp2uWC77r/MguWW/ws/WPk2qQIZv+1PdnM7NsfBvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vO1OH1l2;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJyeol7u;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FCED606A31F
-	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 08:47:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FCED606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8FE606A31A;
+	Sat, 26 Dec 2026 08:58:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vO1OH1l2
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so1921793f8f.2
-        for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 00:47:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798274820; x=1798879620; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=ccR3CPnHJ9QtUkYQiqILdxoAS33YpmwgOKTuqyPu4n4=;
-        b=vO1OH1l2iJzJGv75eoI314H/IUgxZnADMbrEe7Fg23dFHpRCxwtl4Upx4p/7PMeT4k
-         ryD2zlxsR+oKogmQTq2pOc0mCL80Xz1AIskH10NFZGPNDEJ39DH8Cee9KdJSH4C3U2sG
-         6JuaF3Crz8hefI9Nkd2w5AB9SgoF3ShFkX4unfh8VuO/CddvRlk5R8av1pvg1kyzGvcF
-         VB/JUk8sOHB40yJ3Q27NY5F0IKdzZ6T1wha1gVQZa4gP0GqzCh/fQa1eRHPXSbvS0Aa/
-         ICPL/I7NZzmtV28MQa+EMkrH0xmrqnZNx3f7HR8ehM8K+/aJYuHfx5m93EgUuBfBm9vp
-         l6yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798274820; x=1798879620;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ccR3CPnHJ9QtUkYQiqILdxoAS33YpmwgOKTuqyPu4n4=;
-        b=2RhrLD4J9bGpRUzFji4lD6BzF0V8KMqX8rPTordhPQcHZVZLPqMfPSCjKoMGoiOr2Q
-         e6+hq7DaKcXk/T0gyXL3NxS2hE8MUeUbEp1G1q9MAju9VGEwKH74kAipruwvIrrWm+yx
-         R/8cHFbv9+fmqgF6giDdnkSy/+0DZyF7wXjmMoJAKMPPHu434dsK2Trv4AlIWOul8ctA
-         k10t+y7JblX6q29OxgkD64NbSAk9KQotJMkD8RFoclbFixW/8IRFH61I1krwefbxA1XR
-         +lSnbAoHpBoS6ZTFVoAKdBSPww+BR2pWJscdujJPYmPYRcqz5ZHutiKEM7ybnrnk5umH
-         9M9w==
-X-Gm-Message-State: AB4q+uE4KAV2bprdgML7FG2D0WGnK6cjtW02jLkssjY2hQGprZ7py3qn
-	LAb6dyR0eegYK17ony1hKVKKDgyvoAS2UQXQlkDuz3lQHOR4g3qr52NxSR5APeYawTQ82Kvhq0H
-	fzHmU4M8=
-X-Gm-Gg: AZFdTZcI7chp2q5Xhj6r3ch3ivKA+kqIyd8U2GNwBImw1fujGA/ydlgZ6bO/MXoQ5Wt
-	ZvAmpxaa67Mwj3Ry+qTBhbZe/TPG+2CwK6XI8S5FlldQyWi1DUYmdneecBwTHjz6OAw/Au1tyuu
-	osFU6mgaB/oAIu0KxYFmOOPlUqMfbMGXAwBLM+q2RvncL+9JWYf7nMf3ZFSA1qwei8FCJ2M7nsH
-	7qDzhda+TrZN9iajRe94QXhEQmi+SH0NQc6vGigOn8U/H0rBg1YmBY9HFDlReyF2fikJGxWe+7t
-	t0xFV6j2/9izB1hp6E1NEF+IwJ4TLvwGmIn+/pC3YrkcclKZTw8dK4Y914CkRgRj8GSV38F3x1r
-	hockkk9/O5ISAsuaCmaBBv2v5kD7tWwdaEwhT9CR0QvGhPsff2i8Qxb8KII4WyOyxmQFWPQmOX6
-	q3kLZblD5tbJ/o9ap2DR7p62UkriOBxCQk6vph3JqIUC6tvuehh1nvbntQdzy9hnLLtdffZX2il
-	KVcfUFHy51NcEAGNtao1iAywhUKqbu7XElnBL+v8cGxH3rf1zcYvShPsGMWIGoAGZEeQWYFZsSM
-	rfyMzMp+mfMtGGjY5hozrKmR+te/8s8ZDx32uTmDujuxIrDbbwGiRiY=
-X-Received: by 2002:a05:6000:1845:b0:4f1:4df7:5270 with SMTP id ffacd0b85a97d-4f14df752f4mr12917770f8f.32.1798274820535;
-        Sat, 26 Dec 2026 00:47:00 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm39114859f8f.6.2026.12.26.00.46.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:47:00 -0800 (PST)
-Message-ID: <020876d84f45709dd0a808040010dce59f80ce5d.camel@linaro.org>
-Subject: Re: [PATCH v9 2/9] pmdomain: samsung: convert to using regmap
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Date: Sat, 26 Dec 2026 08:47:50 +0000
-In-Reply-To: <sashiko-outbox-288763@kernel.org>
-References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
-	 <20261226-gs101-pd-v9-2-82aed26e3e52@linaro.org>
-	 <sashiko-outbox-288763@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJyeol7u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 078391F000D9;
+	Sat, 26 Dec 2026 08:58:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798275482;
+	bh=pgYyOVZ6ddL4shKXE5raWLNSjo19tx3/5bDx42p+72Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EJyeol7uizmxhj/32peRLsOszhA75JzclZhPfbP6QY/5sJjGCLGFj04xFQDYaerGr
+	 v51nHAXSHfdgEK0YwMWHzSWQvjPOqut4GYKUju52NDfwpp+K7zG998aCgFqrXMxNBe
+	 CLKJ8Z+EeTFFH5xPntI5zNFhYTYy/n5eh3/jc+sooFsEHX8V98iVRHg49Wka4hazHR
+	 /XFUiaKuYVW2EaB2MIpaix5adShfovXnA8Gp2KI05gjtTsq0lgcrAeVXOXdsTnsjNQ
+	 L8x31VlZbdpWA5OSjLCFnnlDXjq5rNaNsnd7zxVLtObPZjwlEY8U/jtfUezuoG9t4F
+	 +vXGTBtZB+MAQ==
+Message-ID: <sashiko-outbox-288772@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/2] clk: sunxi-ng: d1: reparent CPUX during PLL
+ changes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Angelo Compagnucci" <angelo.compagnucci@gmail.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261226084639.784618-2-angelo.compagnucci@gmail.com>
+References: <20261226084639.784618-1-angelo.compagnucci@gmail.com>
+ <20261226084639.784618-2-angelo.compagnucci@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,27 +61,114 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Sat, 26 Dec 2026 08:58:01 +0000
 
-On Sat, 2026-12-26 at 08:39 +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Should EXYNOS_PM_DOMAINS also depend on HAS_IOMEM now that
-> exynos_pd_init_regmap() calls devm_ioremap()?
->=20
-> devm_ioremap() has no !CONFIG_HAS_IOMEM stub and is only built in
-> lib/devres.c when CONFIG_HAS_IOMEM is enabled.=C2=A0 On architectures wit=
-h
-> NO_IOMEM=3Dy such as ARCH=3Dum, enabling EXYNOS_PM_DOMAINS under COMPILE_=
-TEST
-> fails to link with an undefined reference to devm_ioremap.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] clk: sunxi-ng: d1: bypass clock pll-periph0 for cpux_nb can
+  be gated
+- [Medium] clk: sunxi-ng: d1: unchecked notifier registration in
+  sun20i_d1_ccu_probe()
+- [Medium] clk: sunxi-ng: d1: clocks published before PLL and CPU mux
+  notifiers
+--
 
-This is a false positive: EXYNOS_PM_DOMAINS can only be enabled via
-ARCH_EXYNOS (arm/arm64, which never set NO_IOMEM) or via COMPILE_TEST,
-and COMPILE_TEST itself already has depends on HAS_IOMEM.
+commit b0f8d84ad5c0cef4e35fbc40acbd0b354fd8582d
+Author: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
-On any non-ARCH_EXYNOS configuration (including ARCH=3Dum or randconfig),
-EXYNOS_PM_DOMAINS cannot be selected when HAS_IOMEM=3Dn, so devm_ioremap()
-is always available.
+clk: sunxi-ng: d1: reparent CPUX during PLL changes
 
+This commit adds a PLL re-lock notifier for pll-cpux and a mux bypass
+notifier for cpux_clk in the sun20i-d1 CCU driver, registering the PLL
+notifier before the CPU mux notifiers during probe.
 
-Cheers,
-A.
+> diff --git a/drivers/clk/sunxi-ng/ccu-sun20i-d1.c b/drivers/clk/sunxi-ng/=
+ccu-sun20i-d1.c
+> index e83d4fd40240f..a69eaaba6c3b2 100644
+> --- a/drivers/clk/sunxi-ng/ccu-sun20i-d1.c
+> +++ b/drivers/clk/sunxi-ng/ccu-sun20i-d1.c
+> @@ -1342,6 +1342,19 @@ static struct ccu_mux_nb sun20i_d1_riscv_nb =3D {
+>  	.bypass_index   =3D 4, /* index of pll-periph0 */
+>  };
+> =20
+> +static struct ccu_mux_nb sun20i_d1_cpux_nb =3D {
+> +	.common		=3D &cpux_clk.common,
+> +	.cm		=3D &cpux_clk.mux,
+> +	.delay_us	=3D 1, /* manual doesn't really say */
+> +	.bypass_index	=3D 4, /* PLL_PERI(1X), as recommended by manual */
+> +};
+
+[Severity: Medium]
+Can pll-periph0 be gated when sun20i_d1_cpux_nb switches cpux_clk onto
+it?
+
+ccu_mux_notifier_cb() writes bypass_index directly to hardware without
+enabling the fallback parent.  Its parent pll_periph0_4x_clk has gate
+BIT(27) without CLK_IS_CRITICAL or CLK_IGNORE_UNUSED, and no clock with
+CLK_IS_CRITICAL unconditionally keeps it enabled.
+
+If clk_disable_unused() clears BIT(27) when no consumer holds a child
+enabled, a later pll-cpux rate change switches the live CPU clock onto
+a gated clock and hangs the system.  Marking pll_periph0_4x_clk with
+CLK_IS_CRITICAL would keep the bypass clock enabled.
+
+[ ... ]
+
+> @@ -1389,7 +1402,15 @@ static int sun20i_d1_ccu_probe(struct platform_dev=
+ice *pdev)
+>  	if (ret)
+>  		return ret;
+> =20
+> -	/* Reparent CPU during PLL CPUX rate changes */
+> +	/*
+> +	 * Re-lock PLL CPUX after any rate changes. Must be registered before
+> +	 * the mux notifiers, so the CPUs go back to a locked PLL.
+> +	 */
+> +	ccu_pll_notifier_register(&sun20i_d1_pll_cpux_nb);
+> +
+> +	/* Reparent the CPUs during PLL CPUX rate changes */
+> +	ccu_mux_notifier_register(pll_cpux_clk.common.hw.clk,
+> +				  &sun20i_d1_cpux_nb);
+>  	ccu_mux_notifier_register(pll_cpux_clk.common.hw.clk,
+>  				  &sun20i_d1_riscv_nb);
+
+[Severity: Medium]
+Is it safe to register the PLL and CPU mux notifiers after
+devm_sunxi_ccu_probe() has already published the clock provider?
+
+of_clk_add_hw_provider() makes the clocks globally visible and runs
+of_clk_set_defaults() before returning, and each notifier registration
+releases clk_prepare_lock() separately:
+
+CPU0                               CPU1
+sun20i_d1_ccu_probe()
+  devm_sunxi_ccu_probe()
+    of_clk_add_hw_provider()
+  ccu_pll_notifier_register(...)
+    clk_prepare_unlock()
+                                   clk_set_rate(cpux_clk, ...)
+                                     ...
+                                     ccu_pll_notifier_cb()
+                                       toggle LOCK_ENABLE <-- CPU on PLL
+  ccu_mux_notifier_register(...)
+
+On an SMP system such as the dual-core T113, a parallel consumer (or
+assigned-clock-rates on the CCU DT node during of_clk_set_defaults())
+can reprogram or re-lock pll-cpux while the CPUs are still clocked from
+it, hanging the system.
+
+[Severity: Medium]
+Should the return values of ccu_pll_notifier_register() and
+ccu_mux_notifier_register() be checked?
+
+Both forward to clk_notifier_register(), which allocates struct
+clk_notifier and can fail with -ENOMEM.  If ccu_pll_notifier_register()
+fails while ccu_mux_notifier_register() succeeds, probe still returns 0
+and later rate changes switch CPUs back onto an unlocked pll-cpux.
+
+Checking the return values and unregistering any already-registered
+notifiers on failure would prevent silent partial setup.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226084639.7846=
+18-1-angelo.compagnucci@gmail.com?part=3D1
