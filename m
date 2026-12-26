@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798317454;
-	b=r3avGarW9S5W8FgGJi3pd6yyYMA3HCGnRIPuLE5KS5Rpzvd5qeAsAs1Er2RzMtpO8SJH
-	 vuP10ZwPYwemvu0O3tXniftuPmv9rl1d/vYG3zcWopRVfpojc3N3lApcWFHAyiIT50KSM
-	 +Zq5hjpWKh+ryb4fcOMzqOCcoYdGViQiFziRAP/z4Xgmugx1XYPJjCcKv7W5RfFhOgc5A
-	 fuhwBaQqDBD8Jl+oajJ5PqgrYimmuwWYpUeB/OPuvsBeTyMOyxK3Pz8EQ/Hw+Kb9/lI6X
-	 qQTPw+oMQKYxlWvH6TGMjcfWojLRA/+yluIdw0J+5x052GItllwhuQnOCDIs0GiiuuQ==
+	t=1798317491;
+	b=kgJp41A5F1DYeuSi2IjxvNN30VtNnG/5APjFnPAiENfks29GZzMLj5GGf8Dc94KtsrHU
+	 PsmN6guZIhg3kQQ5RlZuJUz1gAtRcL0VXmvneJZHn4y4uVvO5+/XHvDmGNAq91SFisIGU
+	 ziVTEJlvDjQE++F9rHDwRrP8MkaAYk7CfjT/QEfCJ85lGTuEV13HJbnnSLAsaNzTytnbO
+	 myFZ5U8zZzmBF5tHnDSHdi1t/Ax3j9cPEBmiCFjNcwfrNYznnOL+f5/xntTEMCpARctAt
+	 Q/gbDmsi5/4T2c+8K3QQh/WbvPT7KWtcmWl90jpeRQ8SI0D23dVhS2EyU46Ub4+dh0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798317454;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9WhJiRABJVg5YiVC6BX6BJjJEZ5w4easez+qNCvNrjQ=;
-	b=fIJ3gX3/P4CZIAXLd41BIuHQoSGLVTx56d7Jy0aaiWqxsy4qh9MQnFKFXlHxvYsDf0rI
-	 YqrV1bvnAORNsJ8w26+TKPVSX8IfkmQa1MLwjq6Rn9VZ2upSwRa607BZ8sJhl6ONPWuCP
-	 XQA/c8gujd2sqcGGgV1xoNFAugwpUDXOaCKWl9ophGfeZ4UhSjPem9Q9SVipzXMGIbaxR
-	 8iJraTp9Q2b9aM7jkXNKKjQ+78yk6YnFRHMFDMGLg9YDVuyLT4Pn+N8gEeVfZbHRv/Y9c
-	 ME80sBvIb2u43mmmvyTAPZ1uduc+eULWVe0T5nIWt9GNC69gRSKwg7lYHP4KxwM3axA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798317491;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=BRq/KkIROzj5CAl9e/5CPSBglqYy2sw3vuP4Dea7Vic=;
+	b=4x6XuX1wJI3j8tloc5i5cMZuYbe0M8VP1U8I+UeC3ZwUh1hiPirSF8bH/DzhI4oLzpRY
+	 nKYQLii5WW8Tip0Sr3CfkY4xpPZNWyJCCqrC/SrvYTWPfPdarYzZgLCif7/AP7qk1dB5P
+	 xOGXWQkKOkRgnqagoNqwGdi20dqwtmZ282+/uPjeT9v03ah6AryKUJC1FKL4JplIDVwVV
+	 O1RooHnfF9mrN0tL0Am9QCYqoafout/W1DbgXq+RFABTaduH96jf+CO2+0j+1o0wwTOp4
+	 G5OmhqPOU1V69vhxUJFzAEP/9UAQ5iCPJj7o4znqb44P6izCE9y92f+8wUwodxSB5bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYGkEaFX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VQnVa0W/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB911606A31A;
-	Sat, 26 Dec 2026 20:37:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C02606A31A;
+	Sat, 26 Dec 2026 20:38:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYGkEaFX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 249DA1F000D9;
-	Sat, 26 Dec 2026 20:37:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQnVa0W/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AB761F000D9;
+	Sat, 26 Dec 2026 20:38:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798317454;
-	bh=9WhJiRABJVg5YiVC6BX6BJjJEZ5w4easez+qNCvNrjQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iYGkEaFXoiFjMuQEdjMxvT1ZCazoRuS+REXtgWETisk4Ztc4VhqoETD150r9xr5R5
-	 Ua0qOqbmzFsCC1/ugAJLoGyugPfX5LT0cV2mC3owiysy9vU4TXChKizUL+RdmoGHlG
-	 tGD5+F38RErSmOPcmw/kNYIkbjwqRWk8xLOZn+5v4kJQqyo9BhdM1ZQ56ehUCmOj7G
-	 evTH8nR4n67c7F1+Kv2gn2HUi5nYcDpsAtRZlmgPgDx8YTeklI80YBKRNkriH/lpgY
-	 ku+fWQVFJQAxaCRt8ViLrgntBTQdZVOmwVsGDl7RRxaXYILgYRj5hjXE/0qvQWSqEC
-	 ctHZ1Tzn5f04g==
-Date: Sat, 26 Dec 2026 12:37:32 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Borislav Petkov <bp@alien8.de>,
-	Tony Luck <tony.luck@intel.com>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	linux-edac@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: edac: Add RISC-V RERI error bank
-Message-ID: <azAljBndl9mbvFTk@thelio>
-References: <20261222122507.3572-1-lianfeng.ouyang@starfivetech.com>
- <20261222122507.3572-2-lianfeng.ouyang@starfivetech.com>
+	s=k20260515; t=1798317490;
+	bh=BRq/KkIROzj5CAl9e/5CPSBglqYy2sw3vuP4Dea7Vic=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VQnVa0W/zQYDdfnPnETu+A9IvuH2ur1+L0dNX52CXOnsProISwBPa+pqej//Re3W/
+	 BkudNj6RdIsE+0eVLKXGOHiR1/DfCuJ/kpuzhq9VywNsG8QCFstjw9KmedFZXd73Wi
+	 +fJw7skbw2Zr6/LP0NNGNh0TBYq17CoPwJTFRZdEe+Vh1uANrdFfTmtXD0IdC6sFto
+	 fs6ProKvBtN38541L8KxNE8CGif+3x2RsSsbLvGxHa33HXLBmXVWUMs5bRg551bGVo
+	 kRFRbCFfBwS3RRGmz6HziBKUVagKlp9CqErTkq1WvbAtBM70U4WD99Hbx56PrXHBR1
+	 lvZ7vmzQ3aI+Q==
+Message-ID: <sashiko-outbox-289234@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] arm64: dts: qcom: msm8996-oneplus3t: Add
+ qcom,msm-id
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vladlen Grachev" <webholt@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261226-op3t-boot-usb-v1-1-e1592444dcf2@gmail.com>
+References: <20261226-op3t-boot-usb-v1-0-e1592444dcf2@gmail.com>
+ <20261226-op3t-boot-usb-v1-1-e1592444dcf2@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,60 +61,34 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222122507.3572-2-lianfeng.ouyang@starfivetech.com>
+Date: Sat, 26 Dec 2026 20:38:10 +0000
 
-On Tue, Dec 22, 2026 at 08:25:06PM +0800, lianfeng.ouyang wrote:
-> From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-> 
-> Add a binding for the error banks that implement the RISC-V RAS
-> Error-record Register Interface (RERI). An error bank logs the errors
-> detected by a hardware component in its error records, and can signal
-> them with a high-priority and a low-priority RAS signal. Each error
-> source of the component is wired to one error record of the bank.
-> 
-> The RERI registers do not tell which error source a record belongs to.
-> Describe the component with the standard "label" property and the error
-> sources with "riscv,record-names", one name per record, so that an error
-> can be attributed to the hardware that reported it.
-> 
-> The first user is the StarFive JHB100 SoC, which collects the SRAM ECC
-> and datapath parity errors of its partitions in RERI error banks. Its
-> error banks are clocked and reset by the Peripheral-1 clock and reset
-> generator. They do not record errors while the clock is gated or the
-> reset is asserted, and asserting the reset clears the error records.
-> 
-> RERI does not specify how the RAS signals are wired, so only require the
-> interrupts for the JHB100, which wires both signals of its error banks
-> to interrupt controllers.
-> 
-> Signed-off-by: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-> ---
-> Changes in v3:
-> - Only require interrupts and interrupt-names for the JHB100, RERI does
->   not specify how the RAS signals are wired, and use edac as the node
->   name in the example (Drew)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: qcom: missing Fixes trailer for commit 5a134c940cd3
+--
 
-Thanks for making these changes.
+commit 396452f24f9afe8f39042738275c322e96292ebf
+Author: Vladlen Grachev <webholt@gmail.com>
 
-[..]
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: starfive,jhb100-reri
-> +    then:
-> +      required:
-> +        - clocks
-> +        - resets
-> +        - interrupts
-> +        - interrupt-names
+> arm64: dts: qcom: msm8996-oneplus3t: Add qcom,msm-id
+>
+> The stock bootloader (LK) of the OnePlus 3T picks the appended device tree
+> by qcom,msm-id and qcom,board-id. Without qcom,msm-id it refuses to boot
+> with "dtb not found".
+>
+> The 3T has the MSM8996 Pro (MSM8996SG, id 305) v1.0; the vendor device
+> tree uses the same value.
+>
+> Signed-off-by: Vladlen Grachev <webholt@gmail.com>
 
-sashiko reported that this rejects interrupts-extended but that is not a
-problem. dt_binding_check passes for me with dtschema 2026.9.
+[Severity: Low]
+This fixes a boot failure from when msm8996-oneplus3t.dts was added without
+qcom,msm-id.  Should this include:
 
-Reviewed-by: Drew Fustini <fustini@kernel.org>
+Fixes: 5a134c940cd3 ("arm64: dts: qcom: msm8996: add support for oneplus3(t=
+)")
 
-Drew
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-op3t-boot-=
+usb-v1-0-e1592444dcf2@gmail.com?part=3D1
