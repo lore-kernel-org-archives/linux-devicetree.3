@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273168;
-	b=jpErsKT/lcgULq+/xDOJukizZyebIUAAhod/ZJrYUWoVUpmvDA5TLIgu+yoJ4Bw0SINR
-	 NF4p19Wz/RyzGTuuE2JUY/LX0ZxLdAKNUCD35N3DcsV2f+LFT/ZmYVHAvjnwCEaGfqZhY
-	 9PVqhp5uXzAwyxrGEF9+AFNCRs0V56j+k9EDWhiXBVHTpLaXftsxiAgmbSR7GGB9kQ9Aq
-	 ouwzx95drtfdaPen4ic1mBUyJdII+lJPcGQbA/W1PIsF1C+C2Z3QqIFhjpbSZ8Apf0gA+
-	 IgPdLbESHIf+CFIK2ci1StjBOVXU/7wHQiC2orMKXxOzMJMQmNl9ZcL601M3mFpbU8A==
+	t=1798273169;
+	b=0YDf2+eONvQaOUrXjIu0WDOXLurA+l9i1+pHikDcH0KIE/tWAX7+PfgbqNo5gUhdxxLW
+	 c4ae2CblHDpXy2PdZU0WHEVwDSPIbzQCMBevRhzIVjYXa5B2kLOqHOgAqcEoQ98+pNo/X
+	 xgufTRz5KfaAYhrxvCxQyApeCASlXnYq6dCwuFczNQQXJ47JeIQVDnDcIOMmgYsKxskY4
+	 MKJDPQmDYlqS3a67bqCgesxUK6JymUTNGieFKiCG7Uh9JvWw9rxb8Ga8XA7KZ9IdPYx0W
+	 YSuGG+/HukA34v7Tg+eB7gDGndB68B7XJuJG0qT7iEHo4xwlKDxdQZhVdhGqO03HxhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273169;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=yJvv6nWr8ljWNymLrmFjcp2+4TRm1yCKynez6xKcvbw=;
-	b=KD1IZgl5tbTORjHpi6Pm9kJlyQZRw3sYX7S86Is4pGDuBG5vEC+L5eiqYYNuemDJrCdF
-	 Ci637dw93HW/3WCURwSYlX+tyEMMePCknOcxsf+vFkU6xYpiOqaM4F2XRnp7jEXo9exCI
-	 a5IiIEtrLIG4k8ZoGdtFw2Y4uuDQ4alEdlibMnHBjYz9U1mJp64gZ5MjIhjuWDKP2QKoh
-	 u6yIYoKVrFWtvL7H+Xkpu/frK9s7ICxoZ0+P5Huf3CS1KToFDTstQS10iFsFSLG/opFrF
-	 pvCMXignfSU0hkkjnkkDY6DLi3FsZtc3AFce1auWWyqn8+3xQg76VPJPPS7HzxJfYWQ==
+	bh=Akzm0BW1UKBzpff3HE25BGZyoT3MRLG16r62bD0mfS0=;
+	b=me5v3mTRXPBX9fndlKgcBnleZjq9iM/6a2AMTEiLKFu5mG/YgPdcPKm4/H+xE9lZdZHm
+	 qGCNxOGfEKJDie+GYYGfDTvkup+NamZnEBIUwV29YkzEekHg+3sHx3bOHx/hihWSqr4XD
+	 0sYByEE2SPy8eSVCXmAy53oIz9sVo4ttHm5pjMaALD3vKyrTR5DZl01fshdW2yaOBP/BL
+	 0mhVl/O3YAIIltcIolP0WsLrT3r3vRXjVENZxmQO3jUWqIB6eizXG1ubrFIZoDYfyhyMm
+	 HXhzGHJ5zvPQvOCmSWVI0895mMn7+2pG5cX8c6cH2bvSfv1zaPvPIcH6FXNTvRRJ2jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CPh+QckH;
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WIpQN6oU;
+	arc=none smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B91606A324
-	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 08:19:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30B91606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C10CC606A321
+	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 08:19:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C10CC606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CPh+QckH
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so4920791a12.0
-        for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 00:19:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WIpQN6oU
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6cf7fdc7806so4161256a12.1
+        for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 00:19:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798273165; x=1798877965; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798273167; x=1798877967; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yJvv6nWr8ljWNymLrmFjcp2+4TRm1yCKynez6xKcvbw=;
-        b=CPh+QckHbd2mz3T5KAtkNW2PldoKEkbL+bulJkMGPk16aO3Y2sZKuKTedDKK0gO4YN
-         MXDMQbFor10sG4ZLrR52FyBiXFtrPWdDic7KRRN2t7Vyw6ALngVEOon1iSEtOWEvSOSp
-         +n5bH6jgBkee8ycfgnESvti/eWTdgMPJte/4L8kI9jA4xk5VUJz1cfHxwNdo4lU8oMK0
-         ZhfOhFrWBddtXDWosPzcFpvM32WzhHuu2KEA4QvRemvhJtrFyLOiv4cldUnb+Ne9oBpg
-         BYb3Et6QCg7JrNSKRZ1kSj4KJ4kG+vWwgsgUcZskGSUb5MuhNuEYJAQQ1KJ5jgErcBze
-         iN6Q==
+        bh=Akzm0BW1UKBzpff3HE25BGZyoT3MRLG16r62bD0mfS0=;
+        b=WIpQN6oUmOuXq80ZtU3DYbcaGgNrBWPKDGly5thOs9QbgmY5oSiMeuG28L37M/r+bq
+         LmPirQIqU/ccEFUY5c11ANHHem8OXA61VzaZuOkPE/Ta2KkkEVqvaZd3rK6gFSuwhIiZ
+         JWyM4icnRs77O0RzVZCmDeryU3Dfyc3KplV/m71K1gpYi0C5fSviKgzDsajMJaOry/bc
+         GOm3RuCynHIIzWRa9G1/OBHHGSCGWQxFPwDq4ZHtUiY4muofth3BcAvmlD4MPRQpkmxF
+         FW/sTmBP1aOnLTaok+/rYMtPFZr5qt9H6C1ab9ci/Ffmqa8WEvJjHRhi0EiuAWLOcTgb
+         cJcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273165; x=1798877965;
+        d=1e100.net; s=20260707; t=1798273167; x=1798877967;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yJvv6nWr8ljWNymLrmFjcp2+4TRm1yCKynez6xKcvbw=;
-        b=HUqCM2XLW6XOHeYd/pvHzrN3wUytaHBs3zlbrNmIxc6a3gsTO2aG3zZ5Yd2usPI7Wd
-         f2dVEPar9LRUCFmL8kpaAANlazkjT3BwIPKX5dwYIFlOwV97rjeAYcneqNoStz810wij
-         56/FIumuJ+wus7d5Qu3yzlq48LVdyhhzXyZJ2TUbB4Qjk6JrCmZPvbRYt/zIR85mXVs1
-         GqMTZSNYATfQXOQLQWYAPcLwvR/aWmUbRU/DuTCECfWDcndU/B4tYyvl4PV2htUizmfr
-         KXjPP5NkVf5Df82kVW4rfXAkdpUWk+67Y8yu0AgJWWEMXojVR3hUKKEbiQgB3nOTGnYj
-         BQ2g==
-X-Forwarded-Encrypted: i=1; AL+hErGztrQwLuneaSXz2WVke0h6kaWmdpgmehpqUxHvVs1NPWIuVaDSA20Bg3T78/O6AiIKuBuyfwawudTG@vger.kernel.org
-X-Gm-Message-State: AB4q+uGaI8E1vLuntNBgE0dX/cV16JvfVkjV5nmJba8xU5bGarjMHHFv
-	tx4Fsi0cOz+hYNrW367WHlG5dYP+hydW5C8lyMSixBv6LGsfoqiG6HddditIt4Gvet8=
-X-Gm-Gg: AZFdTZcKS/PhXDKukrYVgsh1Gi3EQ5kN/xnMbKBQpEkEOXsfo173Thhdv5q1wXGmtoh
-	2rTArbnetXMMTyloAqn5AANwlfQQ/7OPXZYKTvk2FEGz81BOMMU/Tw12tFHwDXwaQXTN7XzPSsR
-	5VPuWgPDZufhYznI5G9Ep5SeiwyG9SV2S6DWXcOohohGFS6eFMkCz0nlXx9Ues0XQoz/OgGz6xJ
-	V0+JNT9xUqtigQuoc1qmz4L1gNSyb9M2CjcugHb1NrLWq+g3s18Wlcms0Wo1MHJZ1bfzoLEJRkA
-	GE13Eyi6aRlftqVP7gPtw7IrL/gvdqt+rR3Fz/c25EE5f5wdimhBDUITKlcLe037z9hAepywB4h
-	YOOi1fYXj7GAEo5dQYDs+ZZyz1bivaEaDoE+VKn2KD5X/bA9CZfVMMNCAc6f+BYiiNycPWyPFq/
-	mHVJi6d9hPeFMm8PQ+BN8GA1Xt9jHZZ3yB4eWLJ0mdG1MtYpfVqNlIoNiFxhr6jerj+xZFMPs95
-	6aGQamOYv5r4Nyt5DnZ74ZT0vgPn5s5mdHgd9z5M+6jbL0CAUS8Za6htYuNgn5P03hsD6LASFxH
-	IPEZUTgIWDs1enVgisC55o4o4ESS5y7RwvcIF+gGwFFAvZ4l13yBQiYI827r0Us0qPynlS1TRJp
-	qei185Wi5JM0i44fOoMPZfyQu1aSN2cioyzZpM6E=
-X-Received: by 2002:a05:6402:5113:b0:6ba:9d0c:cca4 with SMTP id 4fb4d7f45d1cf-6d2ff8cc12fmr7731168a12.33.1798273165639;
-        Sat, 26 Dec 2026 00:19:25 -0800 (PST)
+        bh=Akzm0BW1UKBzpff3HE25BGZyoT3MRLG16r62bD0mfS0=;
+        b=S/ky1KOA0Ay9OtGCJxwrbLld/vfZJvbmqOnwmoSvTG3jj98DSjnfvTzFCUDRMMJFSX
+         Gxa3Z1cQPoKQjz5txQkBKa/GSBJesHtnV/eB49EFOUO8iVyzzZIqqGVkdcMg1+95u5X5
+         /r4zi+ndeNWbmq8AmfxZSiV/zx6er78ev+D4yAZipk7Hx13XGtyKrcvP3D6JVwQLzyQc
+         n5JmU0pLpXT1PJjNdHLVuTT+MjuYX1dlksCaAeHoLM+P8+gGRykj9nIgIvg0E5wzwsrw
+         fq1ZZIbiP1/ccBeKGqRB0yYV8YvSei9Gll9eAJ9xQQ8FuMe8cbduQ+niIaIgTE7nqR4l
+         06mQ==
+X-Forwarded-Encrypted: i=1; AL+hErG6a+ARNtCbzQBi96TIhmBoM2PBr9Mwq/nQIl1DlPTK9QwMwUwzN1rCKhy9lkoknFc7RyvJKOKe98tO@vger.kernel.org
+X-Gm-Message-State: AB4q+uFM8GUrEEuYyX9x2YrcMR9PYF4Ss3kbHzlq64T2VrLP+r0I3QhJ
+	7xQTxgZG/FgzeXg/UypRosiZZ/wr/GEDklA4JRFugw8P2vKMmhDwYjDPZ3plETzj1YQ=
+X-Gm-Gg: AZFdTZeJjjBYxazpH8qdsa5ZrlJgeVZ/ggdkccMBfwKqW6nA56yxWL0kXPcKODbAukD
+	3cHVvrZSTSvwjgM48XqnsfsX/mWKJjXOfQx0oS/xejY3Fob3gWyoETsCFmxXLTFtmnVnMaTbzbW
+	px/czMKnWL9evjDTHFGyc9uHO3+qKLMOZQJ8AJXjUD8UMgdiTzJ0ksCYtuHEbfeFXmHeKWrqPh7
+	mH0GcLdek3Xou0OHnyaSJfAJLXkJA+AWz+dHCLdzG/NQIXj+X5PMmcgtriBuqmEp7V/FTdj3wgV
+	CWhasKdFQmMCCyhzoRQZ7wa6EGFbFLVzXV798RSiBchu8M/OTT/pVJOI5rFklgwOOGUeqb5neg+
+	rYi4SH5kkiJRAHB8dlrkbO2lzZap9m/c1DPMCD/VTmfUdeRMF2YNnic78IZfcOzxxK3Cy15bGfq
+	7iAFfgC+og4yemdSVaB21nX3+pBLLNd8rxIYEtYTv+pR7/RdvqvKlUCLFZtJw6NS0Rb8oi60lju
+	WVIh8GUm/zqMV5SzOaGi3p4sxVs6B+RWzEZdRonsejHjNaHmDgRazNIHN5ld4czUoA3kM4DKqiJ
+	Hu4QNA+MqIVZ1ZkMPwGZ9pp/eWxp8YTiT22uBeO1VxA//4n/HXQB1KwmHe8iZjGCOPQIIx3IWIv
+	AO2El2BcJPvVSflRKOA2o9ojr9Js705At3k8sGRaWXKhmNX2z3hZ9lLMtQCMZ
+X-Received: by 2002:a05:6402:280d:b0:6bd:78a:2fdc with SMTP id 4fb4d7f45d1cf-6d2fcc61975mr7333518a12.5.1798273167413;
+        Sat, 26 Dec 2026 00:19:27 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm3257975a12.22.2026.12.26.00.19.23
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm3257975a12.22.2026.12.26.00.19.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:19:24 -0800 (PST)
+        Sat, 26 Dec 2026 00:19:26 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Sat, 26 Dec 2026 08:19:07 +0000
-Subject: [PATCH 09/15] scsi: ufs: core: add mcq_set_irq_state variant op
+Date: Sat, 26 Dec 2026 08:19:08 +0000
+Subject: [PATCH 10/15] scsi: ufs: dwc: export CPort connection setup
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261226-blazer-ufs-v1-9-b40144510d55@linaro.org>
+Message-Id: <20261226-blazer-ufs-v1-10-b40144510d55@linaro.org>
 References: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
 In-Reply-To: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
@@ -114,108 +114,125 @@ Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 
-Host drivers with per-queue MCQ interrupts enabled in vops->config_esi()
-can run their completion queue handlers while the controller or queues
-are not ready.
+ufshcd_dwc_connection_setup() is currently static, so external glue
+drivers can only reach it through ufshcd_dwc_link_startup_notify().
+ufshcd_dwc_connection_setup() also hardcodes an invalid host N_DeviceID
+(0) while setting the device's T_PeerDeviceID to 1, the device's own
+N_DeviceID.
 
-This happens during probe before queue initialization, on probe failure
-after ufshcd_config_mcq(), when HCE is cleared on reset, remove,
-shutdown, or link-off suspend, and while
-ufshcd_mcq_make_queues_operational() resets queue state without holding
-cq_lock.
+The upcoming Google Tensor G5 UFS glue driver runs the DesignWare UFS
+4.0 host controller with a valid host N_DeviceID (0) and the device's
+T_PeerDeviceID set to the host's ID (0). Without direct access to
+ufshcd_dwc_connection_setup(), that driver would have to duplicate the
+CPort attribute setup.
 
-The core triggers these gaps because ufshcd_hba_stop() disables only the
-main hba->irq before clearing HCE, ufshcd_init() does not disable
-host-managed MCQ interrupts on its error path, and ufshcd_config_mcq()
-calls vops->config_esi() before ufshcd_mcq_make_queues_operational().
-
-Add an mcq_set_irq_state() callback to struct ufs_hba_variant_ops. Call
-it with enable=false in ufshcd_hba_stop() before clearing HCE and in the
-ufshcd_init() error path before ufshcd_hba_exit() so host drivers can
-disable and synchronize their per-queue MCQ interrupts while the
-controller is stopped.
-
-Call it with enable=true in ufshcd_config_mcq() when ESI is enabled,
-after ufshcd_mcq_make_queues_operational() and ufshcd_mcq_config_mac()
-complete.
+Export ufshcd_dwc_connection_setup() and parameterize local
+N_DEVICEID_VALID and peer T_PEERDEVICEID. Update the existing caller to
+keep programming the same attributes as before.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/ufs/core/ufshcd-priv.h | 7 +++++++
- drivers/ufs/core/ufshcd.c      | 4 ++++
- include/ufs/ufshcd.h           | 5 +++++
- 3 files changed, 16 insertions(+)
+ drivers/ufs/host/ufshcd-dwc.c | 54 +++++++++++++++++++++++++------------------
+ drivers/ufs/host/ufshcd-dwc.h |  1 +
+ 2 files changed, 32 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/ufs/core/ufshcd-priv.h b/drivers/ufs/core/ufshcd-priv.h
-index 8352c0dbda2e..33dbdd03d0aa 100644
---- a/drivers/ufs/core/ufshcd-priv.h
-+++ b/drivers/ufs/core/ufshcd-priv.h
-@@ -305,6 +305,13 @@ static inline int ufshcd_mcq_vops_config_esi(struct ufs_hba *hba)
- 	return -EOPNOTSUPP;
+diff --git a/drivers/ufs/host/ufshcd-dwc.c b/drivers/ufs/host/ufshcd-dwc.c
+index fa6ef641e4c1..26c66da3a076 100644
+--- a/drivers/ufs/host/ufshcd-dwc.c
++++ b/drivers/ufs/host/ufshcd-dwc.c
+@@ -125,9 +125,29 @@ static int ufshcd_dwc_link_is_up(struct ufs_hba *hba)
+ 	return 1;
  }
  
-+static inline void ufshcd_mcq_vops_set_irq_state(struct ufs_hba *hba,
-+						 bool enable)
++static int ufshcd_dwc_setup_cport(struct ufs_hba *hba, u8 peer,
++				  u32 dev_id, u32 dev_id_valid, u32 peer_dev_id)
 +{
-+	if (hba->vops && hba->vops->mcq_set_irq_state)
-+		hba->vops->mcq_set_irq_state(hba, enable);
++	const struct ufshcd_dme_attr_val attrs[] = {
++		{ UIC_ARG_MIB(T_CONNECTIONSTATE), 0, peer },
++		{ UIC_ARG_MIB(N_DEVICEID), dev_id, peer },
++		{ UIC_ARG_MIB(N_DEVICEID_VALID), dev_id_valid, peer },
++		{ UIC_ARG_MIB(T_PEERDEVICEID), peer_dev_id, peer },
++		{ UIC_ARG_MIB(T_PEERCPORTID), 0, peer },
++		{ UIC_ARG_MIB(T_TRAFFICCLASS), 0, peer },
++		{ UIC_ARG_MIB(T_CPORTFLAGS), 0x6, peer },
++		{ UIC_ARG_MIB(T_CPORTMODE), 1, peer },
++		{ UIC_ARG_MIB(T_CONNECTIONSTATE), 1, peer },
++	};
++
++	return ufshcd_dwc_dme_set_attrs(hba, attrs, ARRAY_SIZE(attrs));
 +}
 +
- static inline u32 ufshcd_vops_freq_to_gear_speed(struct ufs_hba *hba, unsigned long freq)
+ /**
+  * ufshcd_dwc_connection_setup() - configure unipro attributes.
+  * @hba: pointer to drivers private data
++ * @host_id_valid: mark local N_DeviceID valid and set peer T_PeerDeviceID to
++ *                 the host's N_DeviceID (0) instead of the device's (1)
+  *
+  * This function configures both the local side (host) and the peer side
+  * (device) unipro attributes to establish the connection to application/
+@@ -138,31 +158,19 @@ static int ufshcd_dwc_link_is_up(struct ufs_hba *hba)
+  *
+  * Return: 0 on success non-zero value on failure.
+  */
+-static int ufshcd_dwc_connection_setup(struct ufs_hba *hba)
++int ufshcd_dwc_connection_setup(struct ufs_hba *hba, bool host_id_valid)
  {
- 	if (hba->vops && hba->vops->freq_to_gear_speed)
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index fe1719826a3d..ed9b748fb558 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -5217,6 +5217,7 @@ void ufshcd_hba_stop(struct ufs_hba *hba)
- 	int err;
+-	static const struct ufshcd_dme_attr_val setup_attrs[] = {
+-		{ UIC_ARG_MIB(T_CONNECTIONSTATE), 0, DME_LOCAL },
+-		{ UIC_ARG_MIB(N_DEVICEID), 0, DME_LOCAL },
+-		{ UIC_ARG_MIB(N_DEVICEID_VALID), 0, DME_LOCAL },
+-		{ UIC_ARG_MIB(T_PEERDEVICEID), 1, DME_LOCAL },
+-		{ UIC_ARG_MIB(T_PEERCPORTID), 0, DME_LOCAL },
+-		{ UIC_ARG_MIB(T_TRAFFICCLASS), 0, DME_LOCAL },
+-		{ UIC_ARG_MIB(T_CPORTFLAGS), 0x6, DME_LOCAL },
+-		{ UIC_ARG_MIB(T_CPORTMODE), 1, DME_LOCAL },
+-		{ UIC_ARG_MIB(T_CONNECTIONSTATE), 1, DME_LOCAL },
+-		{ UIC_ARG_MIB(T_CONNECTIONSTATE), 0, DME_PEER },
+-		{ UIC_ARG_MIB(N_DEVICEID), 1, DME_PEER },
+-		{ UIC_ARG_MIB(N_DEVICEID_VALID), 1, DME_PEER },
+-		{ UIC_ARG_MIB(T_PEERDEVICEID), 1, DME_PEER },
+-		{ UIC_ARG_MIB(T_PEERCPORTID), 0, DME_PEER },
+-		{ UIC_ARG_MIB(T_TRAFFICCLASS), 0, DME_PEER },
+-		{ UIC_ARG_MIB(T_CPORTFLAGS), 0x6, DME_PEER },
+-		{ UIC_ARG_MIB(T_CPORTMODE), 1, DME_PEER },
+-		{ UIC_ARG_MIB(T_CONNECTIONSTATE), 1, DME_PEER }
+-	};
++	int ret;
++
++	ret = ufshcd_dwc_setup_cport(hba, DME_LOCAL,
++				     0, host_id_valid ? 1 : 0, 1);
++	if (ret)
++		return ret;
  
- 	ufshcd_disable_irq(hba);
-+	ufshcd_mcq_vops_set_irq_state(hba, false);
- 	ufshcd_writel(hba, CONTROLLER_DISABLE,  REG_CONTROLLER_ENABLE);
- 	err = ufshcd_wait_for_register(hba, REG_CONTROLLER_ENABLE,
- 					CONTROLLER_ENABLE, CONTROLLER_DISABLE,
-@@ -9502,6 +9503,8 @@ static void ufshcd_config_mcq(struct ufs_hba *hba)
+-	return ufshcd_dwc_dme_set_attrs(hba, setup_attrs, ARRAY_SIZE(setup_attrs));
++	return ufshcd_dwc_setup_cport(hba, DME_PEER,
++				      1, 1, host_id_valid ? 0 : 1);
+ }
++EXPORT_SYMBOL_GPL(ufshcd_dwc_connection_setup);
  
- 	ufshcd_mcq_make_queues_operational(hba);
- 	ufshcd_mcq_config_mac(hba, hba->nutrs);
-+	if (hba->mcq_esi_enabled)
-+		ufshcd_mcq_vops_set_irq_state(hba, true);
+ /**
+  * ufshcd_dwc_link_startup_notify() - program clock divider.
+@@ -191,7 +199,7 @@ int ufshcd_dwc_link_startup_notify(struct ufs_hba *hba,
+ 			goto out;
+ 		}
  
- 	dev_info(hba->dev, "MCQ configured, nr_queues=%d, io_queues=%d, read_queue=%d, poll_queues=%d, queue_depth=%d\n",
- 		 hba->nr_hw_queues, hba->nr_queues[HCTX_TYPE_DEFAULT],
-@@ -11563,6 +11566,7 @@ int ufshcd_init(struct ufs_hba *hba, void __iomem *mmio_base, unsigned int irq)
- 	return 0;
+-		err = ufshcd_dwc_connection_setup(hba);
++		err = ufshcd_dwc_connection_setup(hba, false);
+ 		if (err)
+ 			dev_err(hba->dev, "Connection setup failed (%d)\n",
+ 									err);
+diff --git a/drivers/ufs/host/ufshcd-dwc.h b/drivers/ufs/host/ufshcd-dwc.h
+index 708206814900..7d45660d051c 100644
+--- a/drivers/ufs/host/ufshcd-dwc.h
++++ b/drivers/ufs/host/ufshcd-dwc.h
+@@ -82,6 +82,7 @@ struct ufs_dwc_phy_pair_data {
+ 	u32 value;
+ };
  
- out_release:
-+	ufshcd_mcq_vops_set_irq_state(hba, false);
- 	ufshcd_release(hba);
- out_disable:
- 	hba->is_irq_enabled = false;
-diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
-index c0eb33845360..f94fe6a1c20a 100644
---- a/include/ufs/ufshcd.h
-+++ b/include/ufs/ufshcd.h
-@@ -421,6 +421,10 @@ struct ufshcd_tx_eq_params {
-  * @op_runtime_config: called to config Operation and runtime regs Pointers
-  * @get_outstanding_cqs: called to get outstanding completion queues
-  * @config_esi: called to config Event Specific Interrupt
-+ * @mcq_set_irq_state: called from sleepable process context without spinlocks
-+ *	to enable or disable host-managed MCQ interrupts around controller stop,
-+ *	probe teardown, and MCQ queue setup. Must be idempotent and safe to call
-+ *	before @config_esi.
-  * @config_scsi_dev: called to configure SCSI device parameters
-  * @freq_to_gear_speed: called to map clock frequency to the max supported gear speed
-  * @apply_tx_eqtr_settings: called to apply settings for TX Equalization
-@@ -478,6 +482,7 @@ struct ufs_hba_variant_ops {
- 	int	(*get_outstanding_cqs)(struct ufs_hba *hba,
- 				       unsigned long *ocqs);
- 	int	(*config_esi)(struct ufs_hba *hba);
-+	void	(*mcq_set_irq_state)(struct ufs_hba *hba, bool enable);
- 	void	(*config_scsi_dev)(struct scsi_device *sdev);
- 	u32	(*freq_to_gear_speed)(struct ufs_hba *hba, unsigned long freq);
- 	int	(*get_rx_fom)(struct ufs_hba *hba,
++int ufshcd_dwc_connection_setup(struct ufs_hba *hba, bool host_id_valid);
+ int ufshcd_dwc_link_startup_notify(struct ufs_hba *hba,
+ 					enum ufs_notify_change_status status);
+ int ufshcd_dwc_dme_set_attrs(struct ufs_hba *hba,
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
