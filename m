@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798274135;
-	b=ile4JP8P37nT64Tw6zi/HmSO8k08AOTzG6YcrkAnCooxEWGmEeD7BMs/6ovJU8azjWq4
-	 K6aUT90lfGjycU+QvZiDAfm7OH8NrE9Ml+Fd8UjOaGaIaCPDz5g+TwLDwMJPpXHqJgXKU
-	 G3o9HYaE8Sbqa4L6XUjlInHaWZQEXUsjwe2vnLjZz8I2rt2gnsIhQ795oljyaE0aP51lj
-	 uF7soSxQSTiBvi598+F16pvTvKFkZqulv+H+ks0QqWQ7ezIYsBmvhcBhejEI1t4gipmio
-	 BgavDb5+Itn0qtYe3oYmbATam7GLKKTXGsj0X6nsbe53lHqMVKoIeFYep5pkCaY/KBg==
+	t=1798274202;
+	b=wnDE08rAZqZVZ57883cVyXOYMuU0Nj/LmDcKeLqDye17b708QPoAwFFEK5hhaI/KGbPv
+	 4F8SJkFjWdTPLTEWGxKAWyw1zrh9h1VZxZ0FDvrXUi9N86Uf15hBeGGRm/sldEk6ihkZd
+	 mnZ4nzEuWwC05ciKuLJCGCCNNwe/CLQT4SJ5kBg0VF5xVMgLvtJ2s/GOfWH6nJVeypArR
+	 knXhSGK9xXlTT4D0jy+hcO87QH6ZhpjsiHboEzZI/y3cDUHjLcCwE6oI5egaZh6E9xNAg
+	 nxkaCqvbOIMUTVR8k+9QFEaOp5++iYcOVN0pxR649edurljSr5f+FGZvAAS612b7bcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798274135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798274202;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1tGJedpmmGL6V08KFw6ZmuNk4xFyj/L14GirAGmMGFI=;
-	b=Dsy6+zOtzZlhG1pGTSxADYBye0rslPWAwxlGe8slh4BfpRloYN2kcnYWOiyTwuIKcQud
-	 10tih6R7NCYFeL/KuHeF9LIR7LnAMUOVNs5Vx5Xzct5vBIs1gEPELrcwV5PT3H75KWDdr
-	 A7D7le1mEZN6DiVYxpTm8OVgedvg2dHqFofN2VJ1WziI/7+Zm8zUc1eDPwGhF8FDuAbzt
-	 Hq23lTq4H/9u1wLv0gliScWRnJm9zb1FLw6VsfP1Ttk2k0fHZB0Dn+lzr7GjfdpTHSLqG
-	 pnD5/AIM5tdGNQo+KuHAXFzK/+RB93IkHJdTlKLmI5UgwRXrg6XSNaGYheTIt5EHX0g==
+	bh=x7ntNP68hqcRyYWwxGbivShMv6YMpjdkznFocmAKdM0=;
+	b=ZC9FEZPA80Hgt26nTJNctRQdJuMsVnfDPK+RqZqYzfwPNGMTeOINAUttp5t6ueZo1WK2
+	 06r4io4A13r5gpDj52c+06R2RJzmB3PF7+lPql3Wa1nUla96pNAufqyQhIgwuDb0i9FDt
+	 mFfUtRNBLgUcw8DKrhj314nqTeiWCRil/Wi/5MlG1YdC+2aLeADDeL2puKscKCHijEzl7
+	 p8c6SZtSzJRK/q0OaRLYMElapnzJ0WWBowO33WlnApQmQvwZDCI5mUd2v5Prwk3g96ppg
+	 +PKYY9TPi5xa1rBpEHs4s32q45TKHi1aqXhLvL9trzZnDUFEg3i9shp+uft8KKS2rNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JapOdVZi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUULDUd1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FD7C606A31F
-	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 08:35:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD3E7606A31A;
+	Sat, 26 Dec 2026 08:36:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JapOdVZi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97D001F000DA;
-	Sat, 26 Dec 2026 08:35:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUULDUd1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E33F1F000D9;
+	Sat, 26 Dec 2026 08:36:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798274134;
-	bh=1tGJedpmmGL6V08KFw6ZmuNk4xFyj/L14GirAGmMGFI=;
+	s=k20260515; t=1798274202;
+	bh=x7ntNP68hqcRyYWwxGbivShMv6YMpjdkznFocmAKdM0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JapOdVZiXtc8jDn3kqzH3fxJu6YOpeaxue2bo2uBhHqU7mKi6mToWhutI9Liz0eI3
-	 BOD/k/kCXd8WE07bB9Gfk2Sr+mD/UAGnTjjuZuG5wxILxvHI/xkhMxtSiAxsp+kY/N
-	 omq6AuIo8bqwNxDFeFXHVPInZUz6v20mWm03UUSZfVFl4j6o7z+9VvZG/P8gtm1ITs
-	 dk1ufNEIJP4oAIjgMEParbcd0r9f7CVYKLiWhnvlbvdIFmI2hxz9ytRIozvPivGYMn
-	 CwhBjlDp+JBvvg7grnb6BKA7Glip9zhQt3SA1nAQtekfCScZ5oLu6Qm87s0VIGIuN2
-	 Ol1amFxtXIH0w==
-Message-ID: <sashiko-outbox-288758@kernel.org>
+	b=WUULDUd1aYyQ6plGijWjJPsRpCRfGW0oQnSP00sfANToVEgtmt36fXwdS/3ibiTvH
+	 U9kqarVKY8EuturFV/NAVMtMNxSQAdPVumBo4vGMI6XyJ7qB23z+Dks1KWXqbcBzGk
+	 laLHS2+dRQBTAytjVCw6fpihdVIEyRkSMSz6CA9ql5OrKh+ShOggcJll2MndcnO5jp
+	 i7jLXD9yy4GLGHrL3WaYL4E4P/ePlJS2Ftd7SBM9lUBr6qoSYz/fp8SdKs99s8N8oT
+	 mNKzyscejp1QUT+bxkiXbpnIJt9nha2ngz3BcC4g9wBocQjUkTcU+VCHcznAFGbH/S
+	 sjvx8AMkc5STQ==
+Message-ID: <sashiko-outbox-288759@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/2] dt-bindings: bus: Add Altera AXI Timeout Bridge
+Subject: Re: [PATCH 14/15] scsi: ufs: dwc-google: enable per-queue MCQ IRQs
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vyacheslav Yurkov" <V.Yurkov.EXT@bruker.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261226-feature-timeout-ip-v5-1-8bdfccb30891@bruker.com>
-References: <20261226-feature-timeout-ip-v5-0-8bdfccb30891@bruker.com>
- <20261226-feature-timeout-ip-v5-1-8bdfccb30891@bruker.com>
+To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
+Cc: google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261226-blazer-ufs-v1-14-b40144510d55@linaro.org>
+References: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
+ <20261226-blazer-ufs-v1-14-b40144510d55@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,112 +60,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 08:35:34 +0000
+Date: Sat, 26 Dec 2026 08:36:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] dt-bindings: bus: child patternProperties rejects nested buses
-  without reg
-- [Low] dt-bindings: bus: non-canonical property order and raw IRQ cell
-  in example
-- [Low] dt-bindings: bus: hardcoding address/size-cells to 1 blocks
-  64-bit SoCFPGA
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] scsi: ufs: dwc-google: CQ IRQ affinity lost after suspend or
+  CPU hotplug
 --
 
-commit d35d20851fc40421ff179c0e96391abfec8abfe7
-Author: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
+commit 2ffff4b01914a0680d11f881347d87f6b4f38232
+Author: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
 
-dt-bindings: bus: Add Altera AXI Timeout Bridge
+scsi: ufs: dwc-google: enable per-queue MCQ IRQs
 
-This commit adds the Devicetree binding schema for the Altera AXI Timeout
-Bridge 22.2 IP core.
+This commit adds per-queue MCQ completion interrupt support for Tensor G5,
+mapping each non-poll completion queue to its own interrupt aggregation
+group and steering each IRQ to the CPUs mapped by blk-mq.
 
-> diff --git a/Documentation/devicetree/bindings/bus/altr,axi-timeout-bridg=
-e-22.2.yaml b/Documentation/devicetree/bindings/bus/altr,axi-timeout-bridge=
--22.2.yaml
-> new file mode 100644
-> index 0000000000000..b9dccaf28bacb
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/bus/altr,axi-timeout-bridge-22.2.=
-yaml
-> @@ -0,0 +1,86 @@
+> diff --git a/drivers/ufs/host/ufs-dwc-google.c b/drivers/ufs/host/ufs-dwc=
+-google.c
+> index f43fb779b6c08..f706427fa373c 100644
+> --- a/drivers/ufs/host/ufs-dwc-google.c
+> +++ b/drivers/ufs/host/ufs-dwc-google.c
 
 [ ... ]
 
-> +  "#address-cells":
-> +    const: 1
-> +
-> +  "#size-cells":
-> +    const: 1
-
-[Severity: Low]
-Should #address-cells and #size-cells allow 2 as well as 1?
-
-64-bit SoCFPGA platforms such as Stratix 10 and Agilex use 2-cell addressing
-for FPGA regions (e.g. socfpga_agilex.dtsi), and commit "bus: Add Altera AXI
-Timeout Bridge driver" already handles 64-bit fault addresses.  Hardcoding
-const: 1 causes dtbs_check to reject valid 64-bit AXI topologies.
-
-Using enum: [1, 2] for both properties matches sibling bus schemas under
-Documentation/devicetree/bindings/bus/.
-
-> +
-> +patternProperties:
-> +  "@[0-9a-f]+$":
-> +    type: object
-> +    description: |
-> +      Device connected to the timeout bridge.
-> +
-> +    required:
-> +      - compatible
-> +      - reg
-> +
-> +    additionalProperties: true
+> @@ -485,6 +685,90 @@ static int ufs_dwc_google_op_runtime_config(struct u=
+fs_hba *hba)
 
 [ ... ]
 
-> +additionalProperties: false
+> +static void ufs_dwc_google_set_cq_irq_affinity(struct ufs_hba *hba)
+> +{
 
-[Severity: Low]
-Does requiring compatible and reg on every @[0-9a-f]+$ child, together with
-additionalProperties: false, reject valid nested buses behind the bridge?
+[ ... ]
 
-Downstream FPGA fabric topologies can contain sub-buses or fpga-region nodes
-that define ranges without reg, or omit a single-cell hex unit address.
-Enforcing compatible and reg here causes dtbs_check to reject those nodes.
-
-Matching children with type: object only, or accepting either reg or ranges
-via anyOf as in fsl,imx8mp-aipstz.yaml, lets each child be validated by its
-own schema.
-
+> +		cpumask_and(mask, mask, cpu_online_mask);
+> +		if (cpumask_empty(mask))
+> +			continue;
 > +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +		ret =3D irq_set_affinity(host->cq_irqs[i].irq, mask);
+> +		if (ret)
+> +			dev_warn(hba->dev, "failed to set CQ%u IRQ affinity (%d)\n",
+> +				 i, ret);
+> +	}
 > +
-> +    bus@10000 {
-> +        compatible =3D "altr,axi-timeout-bridge-22.2";
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <1>;
-> +        reg =3D <0x10000 0x10>;
-> +        interrupts =3D <0 12 IRQ_TYPE_LEVEL_HIGH>;
-> +        ranges =3D <0x0 0x10010 0x1000>;
+> +	free_cpumask_var(mask);
+> +}
+> +
+> +static int ufs_dwc_google_config_esi(struct ufs_hba *hba)
+> +{
 
-[Severity: Low]
-Does the bus@10000 example trigger property-order warnings under
-scripts/dtc/dt-check-style strict mode?
+[ ... ]
 
-#address-cells and #size-cells appear before reg, and interrupts appears
-before ranges, instead of the canonical compatible, reg, ranges order from
-dts-coding-style.rst.  The schema's properties and required lists also place
-interrupts before ranges.
+> +	/* The blk-mq queue map is known now. This also runs after host reset. =
+*/
+> +	if (!host->cq_irqs_affinity_set) {
+> +		ufs_dwc_google_set_cq_irq_affinity(hba);
+> +		host->cq_irqs_affinity_set =3D true;
+> +	}
 
-Also, bus@10000 uses raw 0 instead of GIC_SPI in interrupts despite arm-gic=
-.h
-being included, and the explicit irq.h include is redundant since arm-gic.h
-already includes it.
+[Severity: Medium]
+Can per-queue CQ IRQ affinity be permanently lost after system suspend or C=
+PU
+hotplug?
+
+Because ufs_dwc_google_request_cq_irqs() requests unmanaged IRQs and
+disable_irq() leaves them started, offlining secondary CPUs during system
+suspend (pm_sleep_disable_secondary_cpus()) causes migrate_one_irq() to
+break their affinity to cpu_online_mask and route them to CPU 0.
+
+When secondary CPUs return online, irq_restore_affinity_of_irq() skips
+unmanaged IRQs, and host->cq_irqs_affinity_set prevents
+ufs_dwc_google_config_esi() from reapplying affinity.  All completion IRQs
+then stay on CPU 0, serializing completions and causing remote IPIs.
+
+Queues mapped to CPUs that are offline during probe are also skipped
+permanently.  Reading cpu_online_mask without cpus_read_lock() can also race
+with concurrent CPU offlining, causing irq_set_affinity() to fail with -EIN=
+VAL
+while cq_irqs_affinity_set is still latched.
+
+Configuring managed affinity via irq_update_affinity_desc() before enabling
+the IRQs, or restoring affinity on CPU online under cpus_read_lock(), would
+preserve the per-CPU steering.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-feature-ti=
-meout-ip-v5-0-8bdfccb30891@bruker.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-blazer-ufs=
+-v1-0-b40144510d55@linaro.org?part=3D14
