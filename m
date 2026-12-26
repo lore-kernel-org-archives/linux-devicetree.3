@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798253267;
-	b=SSgdi5NC+fXKx9EoO9xlTewbpRX/EjZ8gwjNbN5Fmzn0lTg2kj3UC1u/ZZuzMvilMmEP
-	 rxFRWVptx2IzY4Yd0oR8pRCVKIn3p6NhcEud9dizW0Cyf1nRiR0khcX0irucPPBXf9gq5
-	 BDbl016ZPfcWgM1ms7ay/VB6N2UUNSD40+hSgWU4UIAUlGL1YnCw8m/eKc3cuUtgYi0XZ
-	 e2E90SrCXVhyo++18r06HRSfaKyrY2yV/nepZqfHwCLKluO0WwgL6gOCabe0NQ6XPPRTk
-	 WVxTl8C7iaqkv3fwdZWCgNRMQUajpGJH+s2a8R/NMZ9CAM/BUrgQUzy5mDU5TItzrnw==
+	b=vCzgZlV4qWJO9XMrascefCZCAfW8vGi5haCEVxGfkITy27Le+Ijw/2wgJ9GZfSQZmFMr
+	 /wc3HKJdR6P5jk5KhWhtOdsE7olbyocMA3l+v0Bur3/R6JbjKFGW55pNLMdWhd+ag9YfD
+	 nKe18ZDfTpk8yYFnx19irFokjg8t2IPWOW+VwWjcyVxnC2DsQyh0u/5JcOgqx4nlL2A5w
+	 xu9RANFqel8dy2JC+IDeKhPSehY+uo/r8OwVtp1jCSqhJ6IXSWrZ8NnoDiNCdq9BO8qay
+	 Q1ELaLW0wGQa6vTE1pELWw8zWjplGvrZEEv2+noP3ivp/ODYzUtge3QLKVu3lNZVjGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798253267;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PPVbWeocdT4dY7gVxlRx1flaz7hyoTXgQxZg+UTwbVw=;
-	b=3TdDVvwO73Bq9bnFdCknILef/i4ZuriOrLJk1CZK5oeP9k/7W1pCtov0pQkEC8OzW+3f
-	 QdUqFQSCbabKjxo9yMMZ8wZlUAvz73NZlI6WrtXvPMbRPYMOL8SDChlxwHVapTGLMC6lm
-	 KW8PdnFKJiJ28ibuBtbp4C9OqQ2ns2Stqpb4Yu3hNvQ47WVT+TBEnAawipQ31+xgLii6x
-	 AD9wcTw1pKJyceGWImNKo90z5SF88Tij/48LRu2GWHVgCAnSLBrQgi8dlK+ZACZOzQH4w
-	 LcDhssrGAIycmiNZXCFv1HXLpSA2eWNsrfj5h3GwqQOZFsn2aYSeFcPU570zUjXQGOg==
+	bh=sk7xeUVNSF8i4hEJQpEqEGU9Q8wpNyUm6yPGFQIT2eQ=;
+	b=b3LHdNJgELuTLVLgQD85CR8uTzDsR3ieEDcj7V7kW88Ekid/AA30swZySUggbMJszNoC
+	 SP1yib0rc6HsX/4Zdgtl0wAB21Lidhuahhw/7zZtaoV8ATcDFje/sXMTOYXmbbIdcxfP2
+	 jje4Zo4ghsm5oX3uqhFBf5DeigcBsukDZbgC4gsU3b3KmvxEDrxrF21q9tIfBJDXaUiV3
+	 v7AJqrFzI5KWQc5jhjYzdi4YntvAUTZQGNTSN9KUZcoml2W8mDZ6wtcGdrMid5oiom0hw
+	 MbGkArOgjxrZiAodt1PaemVZe7lVogo51tf1nhQzmqBHkbh46vGB+gptX6vEKuuLuOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkWkaJAt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4OuFlWi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15D78606A321
-	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 02:47:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE16E606A321
+	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 02:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkWkaJAt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A56CD1F000DB;
-	Sat, 26 Dec 2026 02:47:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4OuFlWi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C0D01F000E4;
+	Sat, 26 Dec 2026 02:47:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798253266;
-	bh=PPVbWeocdT4dY7gVxlRx1flaz7hyoTXgQxZg+UTwbVw=;
+	s=k20260515; t=1798253267;
+	bh=sk7xeUVNSF8i4hEJQpEqEGU9Q8wpNyUm6yPGFQIT2eQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AkWkaJAt7qb7XW3/nyDQgwQBe1ldt9wKrQBA+FU2Kh7462s6MxxSv/AP51saVkIXy
-	 dkbhy/Ii8LOP/x4L2InT88IkECDSanwDA7NUMRwUWeAKLH2qE/TMAU3O8g/WQHB/mR
-	 9C6a0IP92Y0xqezENFTMUaSDnCl7JkcSu0/3wtnynV0NzvgWK9N9ujp2dsd64TffLh
-	 t64gU+XbjHwjds643nsC6KJc3/UO733zg7iyPz1DIH0tSX9Kd80c8lyOoevQdfpxhG
-	 HqsZqKuqIjOeWDMu0Lwr4aXcp4zuL7Mjax0999sfgb+VFX8Q5fMAEsEW2pa7bMeB00
-	 iz34MBddevxkA==
-Message-ID: <sashiko-outbox-288611@kernel.org>
+	b=O4OuFlWiD0lLAV5v0j5xC9OF6S+x1ueANEdzTBhe6ZjottwCuocTVuweeszZR0UEv
+	 R14EiFYp8Y6NTD1cg2sudOq85P9jRc/pnuOv9Aiw8L9WyYMTe8KTOmJsa8kOae+Ma5
+	 odIr5YTUF98Zj+vGW90H8gTgobovBDwJHlIhohxivGIePU3WeV0aBaSDXpjk8CBZfy
+	 05UChbLtZEr1iR7Rgg5iSc4Ga5w+5tUFzYUUQbf3YyoG2qUJCKjmYH/lkpYen3T8yA
+	 p+9wJM9EPOAOGjXjSdBjkwLu4hvcJNwx6ULMmfYhbz2IhOgj5k/KQdJrwOMEBgpm4Q
+	 Lcp7LQXHj795A==
+Message-ID: <sashiko-outbox-288612@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC net-next v21 3/5] dt-bindings: net: dsa: motorcomm: add
- YT9224 support to yt921x schema
+Subject: Re: [RFC net-next v21 4/5] net: dsa: tag_yt922x: add support for
+ Motorcomm YT922x tags
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kyle Switch" <kyle.switch@motor-comm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225024717.3956627-4-kyle.switch@motor-comm.com>
+In-Reply-To: <20261225024717.3956627-5-kyle.switch@motor-comm.com>
 References: <20261225024717.3956627-1-kyle.switch@motor-comm.com>
- <20261225024717.3956627-4-kyle.switch@motor-comm.com>
+ <20261225024717.3956627-5-kyle.switch@motor-comm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -65,84 +65,65 @@ Date: Sat, 26 Dec 2026 02:47:46 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: net: dsa: YT9224 example omits phy@4 on internal
-  mdio bus
+- [Low] net: dsa: tag_yt922x: yt922x_tag_xmit() wraps skb->priority >=3D 8
+  modulo 8
 --
 
-commit b72e91c7bb333da44d495a84166c68811eee049d
+commit d892a62f4a8a4392100cfc9b0864ebedf9d0f133
 Author: Kyle Switch <kyle.switch@motor-comm.com>
 
-dt-bindings: net: dsa: motorcomm: add YT9224 support to yt921x schema
+net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
 
-This commit extends the Motorcomm yt921x DSA switch DT binding schema to
-cover the YT9224 switch and adds a YT9224 example.
+This commit adds a DSA tag driver for Motorcomm YT922x switches, which
+use the same EtherType and 8-byte tag length as YT921x with a different
+tag layout.
 
-> diff --git a/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.y=
-aml b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
-> index 93ba5b181205b..bcdceb984e17a 100644
-> --- a/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
-> +++ b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
-
-[ ... ]
-
-> @@ -188,3 +195,91 @@ examples:
->              };
->          };
->      };
-> +
-> +  - |
-> +    mdio {
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <0>;
-> +
-> +        switch@1d {
-> +            compatible =3D "motorcomm,yt9224";
-> +            /* default 0x1d, alternate 0x0 */
-> +            reg =3D <0x1d>;
-> +
-> +            mdio {
-> +                #address-cells =3D <1>;
-> +                #size-cells =3D <0>;
-> +
-> +                sw_phy5: phy@5 {
-> +                    reg =3D <0x5>;
-> +                };
-> +
-> +                sw_phy6: phy@6 {
-> +                    reg =3D <0x6>;
-> +                };
-> +
-> +                sw_phy7: phy@7 {
-> +                    reg =3D <0x7>;
-> +                };
-> +            };
-> +
-> +            ethernet-ports {
-> +                #address-cells =3D <1>;
-> +                #size-cells =3D <0>;
+> diff --git a/net/dsa/tag_yt922x.c b/net/dsa/tag_yt922x.c
+> new file mode 100644
+> index 0000000000000..f4dd736cb7f54
+> --- /dev/null
+> +++ b/net/dsa/tag_yt922x.c
+> @@ -0,0 +1,128 @@
 
 [ ... ]
 
-> +                /* Internal PHY ports 4-7 */
-> +                ethernet-port@4 {
-> +                    reg =3D <4>;
-> +                    label =3D "lan1";
-> +                    phy-mode =3D "internal";
-> +                    phy-handle =3D <&sw_phy4>;
-> +                };
+> +#define YT922X_TAG_PRIO_M	GENMASK(12, 10)
+> +#define YT922X_TAG_PRIO_EN	BIT(13)
+> +#define  YT922X_TAG_PRIO(x)	(FIELD_PREP(YT922X_TAG_PRIO_M, (x)) | YT922X=
+_TAG_PRIO_EN)
+
+[ ... ]
+
+> +static struct sk_buff *
+> +yt922x_tag_xmit(struct sk_buff *skb, struct net_device *netdev)
+> +{
+> +	unsigned long ports;
+> +	__be16 *tag;
+> +	u16 ctrl;
+> +
+> +	skb_push(skb, YT922X_TAG_LEN);
+> +	dsa_alloc_etype_header(skb, YT922X_TAG_LEN);
+> +	tag =3D dsa_etype_header_pos_tx(skb);
+> +
+> +	tag[0] =3D htons(ETH_P_YT921X);
+> +	ports =3D dsa_xmit_port_mask(skb, netdev);
+> +	/*To fill in the case where the port index is not 0 */
+> +	ctrl =3D YT922X_TAG_PRIO(skb->priority) | YT922X_TAG_FORCE_DST |
+> +	       YT922X_TAG_PORTS(ports >> 1);
+> +	tag[1] =3D htons(ctrl);
 
 [Severity: Low]
-Is phy@4 missing from the YT9224 internal mdio node?
+Can YT922X_TAG_PRIO(skb->priority) wrap priorities >=3D 8 modulo 8?
 
-ethernet-port@4 references &sw_phy4, so this example fails to compile
-standalone.  It only passes dt_binding_check because all examples in the
-schema share one DTS label namespace, letting &sw_phy4 silently resolve
-to sw_phy4 from the YT9215 example above.
+FIELD_PREP() masks runtime values to the 3-bit YT922X_TAG_PRIO_M field
+while YT922X_TAG_PRIO_EN is always set.  When skb->priority is >=3D 8 (for
+example from SO_PRIORITY or a TC classid like 0x00010000), it wraps to
+internal priority 0 and demotes that traffic to the lowest hardware queue.
 
-Adding phy@4 here will also need distinct labels (such as yt9224_phy4
-through yt9224_phy7) to avoid colliding with sw_phy4 in the first
-example.
+Mapping via netdev_get_prio_tc_map() when traffic classes are configured
+and clamping to 7 with min_t(), as lan9645x_xmit() does in
+net/dsa/tag_lan9645x.c, would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225024717.3956=
-627-1-kyle.switch@motor-comm.com?part=3D3
+627-1-kyle.switch@motor-comm.com?part=3D4
