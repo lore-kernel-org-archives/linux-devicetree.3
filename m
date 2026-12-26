@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798255235;
-	b=GKAHwNMwBUfRZc14x0WK0Nc2FTMLZcmakwYxzEKaN3j3Qj5sqn3kIIRb4/m65ysVX9jY
-	 hq3IgsYusvPgcgjPJwMsNYJUzGo0rvgFxIobPuNuNYavdYubBQUwnNPkPXzCPODXm14Sv
-	 V3ESuhTXsJX5GlSnwRgsb/52mH/7wUALmyAx2wFtxqepfe+SweiodJ5+ZsLHihDB34Psf
-	 B6RSX9Cp/QeLyWjceM0LO0ygZLjlPKtS55ZpKINuHo1HvxzLeRBWfFFXd8ih9VQVuQ+Ag
-	 1QpMXZv1NaFn300VX+72KZnimGpW7SAcgA8n7uSfsP0aFhUsDtz/8clqiY4d6iT+mHg==
+	t=1798255767;
+	b=Gka0E0Vr1klztr1B+zFPsljw3lSaERRMYsHqeev4eubakuRMgONmE+Sks7qpLJK1xmha
+	 f358WT62m50n5FJ519IAvgjburujn/JTzLWSOJmOnDXgPL11ICuB+SjKsyd7hp+r1l85W
+	 4iKpKstg5VieEen76uvYuTBdTlff74UQiiuV9rskCjebQG7xpbNjFCP03dwPA3GWgh9s3
+	 rZGQBEd9k6I7G9uSJ+HFZkCwLGit2AQ4M544ZXjFvWcMlwvTvAPVUliiYRo0w3Pos7GSh
+	 IohqOMGzcVSR5eRVC0y0QoUQA/XE15eTQovxNy08EeO6X4fOX1F354c90cjM0Gzk4FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798255235;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=akzqD0FVSaqh8rYFzJ1nVnrlpitmn6oV35mIsOSGwWo=;
-	b=03GX5DwZVNFEfDwO0WsR3XoY7qSaqhzm6J9KdhW1n5q4AoWAQRW0OhMiu360/sJBIUD4
-	 WtVG08FwenkZOfOLPvtAElDLKvGLfnbKWk4CMAO2wMR08zvtMIO3lYKt8N/fxUTxGMmB2
-	 9Ok2U2YVQTvv5shD84wWTEFRlhZRCTh2WnGgWXGFxgMun8O9RsVan9y+T7QBO2xWj2y0a
-	 tj7xYzVkTSsJddnVRvePWljNFCCj3kWBdWOs+I7RQjUm+85n8ySGVZCeRQ0TXiJUgchjv
-	 TAjAs6m1E/2odlJggpzDReTFFx8lpDhdEUnJ48ZDHf8ZwhM52yPINRAdxBDccOgCi1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798255767;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=a9CIuBu1vIrg43iwaH83or8A9YXdT1YlnY39R1qUGNI=;
+	b=T5a/3/KwcAFouF8wVOvcZWSA7htQmS7/Z2OjfRQ3YU6DNjdUL34on+m1nq7ZGfMu523A
+	 w4xUUrpvu+GCUL94Q5F6OFAN2Ahy6VnhzhvVnplBD+BWdFQk8bBdynd1PVduvdMHdAOYL
+	 LB/DUy26w0TsCOiq7Ik8tzPvjsqKKzR9g+6dhbpnHSDBQo7v4446vcw1k5gG9LweuNSdO
+	 1BmefzpvCkcMEQ3J+u3w5km5b/1d2MuFST1RGokrCp3iCPWY0+Flapdnty8xe/IoLwkXQ
+	 +VsflYqenhIdlMzziSY6y5Bk1G0meTbFekGU65G7/mONthJbfP5RzeDYWRkeXZ/NEaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=dLWYL0YZ;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19AF7606A31A;
-	Sat, 26 Dec 2026 03:20:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19AF7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdaT5mgr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 096CA606A31A;
+	Sat, 26 Dec 2026 03:29:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=dLWYL0YZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=akzqD0FVSa
-	qh8rYFzJ1nVnrlpitmn6oV35mIsOSGwWo=; b=dLWYL0YZZrexLvJ2fNfUTdA0RI
-	wXw5wOtnLlb9reCrpOOMfdlBN21mqrR/ndYgdwUeUJ1Wt3m/oNlPvbOyZQ3E3Buo
-	n5hXnTrQAiSJA4wWsqU/I7KGpdxyKm7bEFtNEeZjFCa+TVC2E0/lgA+Y7Bh+V2UZ
-	jyazrC/rjxTTo75ZU=
-Received: from xuqianhui.ustc.edu.cn (unknown [114.214.186.175])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgBXyy92Mi9r32ydAQ--.63S2;
-	Sat, 26 Dec 2026 11:20:23 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org
-Cc: devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	konradybcio@kernel.org,
-	lumag@kernel.org,
-	abelvesa@kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Subject: [PATCH v9 0/3] drm/msm/mdss: reset all block resets described in DT
-Date: Sat, 26 Dec 2026 11:20:19 +0800
-Message-ID: <20261226032022.2058653-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdaT5mgr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46AA51F000D9;
+	Sat, 26 Dec 2026 03:29:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798255766;
+	bh=a9CIuBu1vIrg43iwaH83or8A9YXdT1YlnY39R1qUGNI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IdaT5mgr7LMFeT+/pZmoUl8tKb4iBZOw6dZHqelMQhgUVKGBd/Z/Rfde63cLpf4QT
+	 uZx9tM53KPVj85kh3cAf+xPAtGfbNtvvn/lnc9VTNq81lCpioQr52UY3iMhMUvDJTO
+	 t13q98ftUYK4KLPrmpRWM99UOdiWEE2igh1rj3JaQeR36sZGsUQhzJoBiWOAVfkGh9
+	 9tDenosbTpc307fAifqNa3O0k1LZtNbxoWa2cv7EVWZWzCLL81SHO686vlOO3p4NAw
+	 Ih0gY2BdvAucvZ+f3G2dHVHgLPVTCmMQHGxVTUZnkBL/AZM4mdGUu/sAHl3q4n8tRq
+	 E7mPqOwsmXYWg==
+Message-ID: <sashiko-outbox-288626@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 3/3] arm64: dts: qcom: sm8750: describe the second
+ MDSS block reset
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261226032022.2058653-4-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261226032022.2058653-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261226032022.2058653-4-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,89 +61,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgBXyy92Mi9r32ydAQ--.63S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxXF4kWr17Zr45CF1fKr13CFg_yoWrGF4kpr
-	97CFyDW3WjqFy2g392gFy8urWUXwnYy34fJFs8Za47ta15Jw43K34agryDXF4UCFWxZa48
-	tF47W3yav395Jr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvKb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
-	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
-	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kI
-	c2xKxwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbV
-	WUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF
-	67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42
-	IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF
-	0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxh
-	VjvjDU0xZFpf9x07j0fOwUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREMB2stqydX8ABTsl
+Date: Sat, 26 Dec 2026 03:29:25 +0000
 
-*** AI-assistance disclosure ***
-This cover letter and the three patches were prepared with the help of an
-LLM coding assistant.  The author reviewed every line, checked every
-statement against the tree and his own logs, and takes full responsibility
-for the content.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: qcom: sm8750: untested two-reset MDSS fix after
+  dropping RSCC
+- [Low] arm64: dts: qcom: sm8750: missing Fixes trailer for MDSS
+  cold-boot fix
+--
 
-This is v9 of the MDSS block-reset series.  It supersedes v8
-(<20261218043240.1908744-1-xiaqinghuan@mail.ustc.edu.cn>) and addresses
-the comments on the v8 patches:
+commit f7d9a265d77ecec440bf1452d5bcd25cebf55687
+Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-- 1/3 also limits qcom,sm7250-mdss.yaml to one reset; that binding is in
-  drm-msm-next, so the other 29 platforms are each capped (28 to one reset,
-  SM8750 to two).  The commit message no longer claims SM8750 is the only
-  SoC whose dispcc defines a second MDSS core reset: the series converts
-  SM8750 only and leaves the other platforms' bindings at one reset.
-- 2/3 releases the reset control array right after the reset pulse with
-  reset_control_put(), keeping the one-shot behavior: the resets are no
-  longer pinned by devres until unbind.
-- 3/3's diff is unchanged; its commit message now states why RSCC is not
-  part of the MDSS reset list, and it keeps its three Reviewed-by tags.
+> arm64: dts: qcom: sm8750: describe the second MDSS block reset
+>
+> The SM8750 display clock controller provides two block resets for the
+> MDSS core area: DISP_CC_MDSS_CORE_BCR and DISP_CC_MDSS_CORE_INT2_BCR,
+> at 0x8000 and 0xa000.  The second one belongs to a domain that dispcc
+> describes with its own GDSC (mdss_int2_gdsc) and its own clock family
+> (disp_cc_mdss_mdp1_clk, disp_cc_mdss_ahb1_clk, ...).  The RSCC is not
+> part of the MDSS node reset list: it is not described as an MDSS child
+> upstream, and dispcc keeps its AHB and VSYNC clocks enabled at boot
+> through disp_cc_sm8750_critical_cbcrs.
+>
+> Bootloaders hand over with the display hardware still running, so the
+> MDSS reset should return the whole group to a known state before any
+> display hardware is programmed.  Describe both resets so that the
+> array-API change in the previous patch asserts and releases the group
+> together.  On this board, resetting only DISP_CC_MDSS_CORE_BCR leaves
+> the display intermittently broken at cold boot (command DMA timeouts
+> followed by a panel init failure, 5 of 9 cold PORs), while asserting
+> the group gave 15 clean boots out of 15.  That measurement used the
+> three-reset shape that also included RSCC; the two-reset shape is
+> untested and the second reset was not isolated as a single variable.
+> Resetting the group correlates with a working display at cold boot.
+>
+> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
+[Severity: Low]
+This fixes intermittent cold-boot display failures after bootloader
+handover.  Should it include:
 
-Qianhui Xu (3):
-  dt-bindings: display: msm: mdss-common: describe additional block
-    resets
-  drm/msm/mdss: reset all block resets described in DT
-  arm64: dts: qcom: sm8750: describe the second MDSS block reset
+  Fixes: 818ae2b389bc ("arm64: dts: qcom: sm8750: Add display (MDSS) with D=
+isplay CC")
 
- .../devicetree/bindings/display/msm/mdss-common.yaml        | 4 +++-
- .../devicetree/bindings/display/msm/qcom,eliza-mdss.yaml    | 3 +++
- .../devicetree/bindings/display/msm/qcom,glymur-mdss.yaml   | 3 +++
- .../bindings/display/msm/qcom,kaanapali-mdss.yaml           | 3 +++
- .../devicetree/bindings/display/msm/qcom,milos-mdss.yaml    | 3 +++
- .../devicetree/bindings/display/msm/qcom,msm8998-mdss.yaml  | 3 +++
- .../devicetree/bindings/display/msm/qcom,qcm2290-mdss.yaml  | 3 +++
- .../devicetree/bindings/display/msm/qcom,qcs8300-mdss.yaml  | 3 +++
- .../devicetree/bindings/display/msm/qcom,sa8775p-mdss.yaml  | 3 +++
- .../devicetree/bindings/display/msm/qcom,sar2130p-mdss.yaml | 3 +++
- .../devicetree/bindings/display/msm/qcom,sc7180-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sc7280-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml  | 3 +++
- .../devicetree/bindings/display/msm/qcom,sc8280xp-mdss.yaml | 3 +++
- .../devicetree/bindings/display/msm/qcom,sdm670-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sdm845-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sm6115-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sm6125-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sm6150-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sm6350-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sm6375-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sm7150-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sm7250-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sm8150-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sm8250-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sm8350-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sm8450-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sm8550-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sm8650-mdss.yaml   | 3 +++
- .../devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml   | 6 +++++-
- .../devicetree/bindings/display/msm/qcom,x1e80100-mdss.yaml | 3 +++
- arch/arm64/boot/dts/qcom/sm8750.dtsi                        | 3 ++-
- drivers/gpu/drm/msm/msm_mdss.c                              | 4 +++-
- 33 files changed, 100 insertions(+), 4 deletions(-)
+> diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/q=
+com/sm8750.dtsi
+> index 798936179cbf4..b68015814a7b7 100644
+> --- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+> @@ -3562,7 +3562,8 @@ mdss: display-subsystem@ae00000 {
+>  				 <&gcc GCC_DISP_HF_AXI_CLK>,
+>  				 <&dispcc DISP_CC_MDSS_MDP_CLK>;
+> =20
+> -			resets =3D <&dispcc DISP_CC_MDSS_CORE_BCR>;
+> +			resets =3D <&dispcc DISP_CC_MDSS_CORE_BCR>,
+> +				 <&dispcc DISP_CC_MDSS_CORE_INT2_BCR>;
+> =20
+>  			interconnects =3D <&mmss_noc MASTER_MDP QCOM_ICC_TAG_ALWAYS
+>  					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
 
--- 
-2.53.0
+[Severity: Medium]
+Has this two-reset configuration been verified to fix the cold-boot
+display failures without DISP_CC_MDSS_RSCC_BCR?
 
+The 15-of-15 clean-boot test also asserted DISP_CC_MDSS_RSCC_BCR, and
+DISP_CC_MDSS_CORE_INT2_BCR was not isolated.  The mdss node only
+attaches MDSS_GDSC and primary clocks, not mdss_int2_gdsc or INT2
+clocks, while RSCC clocks stay enabled via disp_cc_sm8750_critical_cbcrs.
+
+If RSCC rather than the unattached INT2 domain cleared the handover
+state, cold-boot display bringup stays intermittently broken while
+asserting a reset in an unattached domain and locking the
+qcom,sm8750-mdss binding (minItems: 2) to an untested reset list.
+
+Testing this two-reset subset on hardware would confirm which reset is
+actually needed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226032022.2058=
+653-1-xiaqinghuan@mail.ustc.edu.cn?part=3D3
