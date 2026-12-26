@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798286845;
-	b=rjpQRCnvN5mXnx2fiAxsT/l54jJOpjYYApZHDNw2WYsjhwb+TXomzb+wltLnaEu2CoDT
-	 rrl27UkwYHq1NUfXAomlAFzUcpriUlCNpp/HCez0gNft9FFsV/A9ufctpG912MgQHgxlG
-	 ieOSPP+tvaYDzG5lha2tnHeMM9ZVgz1kzTrTIppHteUFero2iw/yZJDYjskOjlSE6tOwb
-	 o4SsnpB1K9zSzyoyu4lAZqN1rsIum7xCYHJoNu9Zmq8ajUBpy0PwP7MxZ/G5iKQZehdfN
-	 vzK2kiv9QcQUndXZH4rispHPJ1LfjIdRsOILgmP6iQPTFn/aW4W7lTPLDj2KSSUa+Nw==
+	t=1798287277;
+	b=HISzjJdJgyCAQlRineuEwTTrLZaVx7FahomCHgZQ67MpK8fVIIucQuW/J//i1PofhbJo
+	 gcFsz/6QN52ikofhbWkhdAaxBjBOerrTWjj8jUBb9hpRBQYkYXk8eZNVOJiewUPQ67itr
+	 gZWXUdtTwTj+ujX9TS3V4fBukDJp5oaYctKjuCUoCDIXU9HM7hj8G9H4M6HSszzfXGWFG
+	 n/aAAvilosb7bUnUjhBQaquSJxXHF80WC/tRzEQGwSCucrMrDTUGlE6awPGhwGafSYc+I
+	 lzYFV5MgCRRGH/uUysxPEbCfI3Q/cO5NtEDnNv/NZrzKHoGfTCyGeJN+jD1PEJan0xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798286845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798287277;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WRq0HFW4FqlTh5SfVDr/LFPD+8BOxWGO4QFT2Am2tSg=;
-	b=zFsodUW9FWHlrgKnqKesXtyYUjeb00l4h6seYW5GI/m2d7ArbkuIn+LJBqZ4udhc8u3S
-	 gX1DV22nx4gRcW5PBguqws/JaV8A5HExhqa2WOacUuHazS3Rw3mV4h+cg5ovkpBnDhAZl
-	 p92T2JWKAd5fBslvmGkLNcw7Tx1tBZp+I+KwrBp6whZ8hUzZJ7OJsekLoLmf2l8OBG4SB
-	 Cz7ExHlzhg5etc7/9JSq/NeufMFSQ/eCvlh2Lrn2P3Fst+UU/s6fP5t1t7/FZWE74iFf9
-	 SlW/+tqvQpZA54HWVex0RAmWEOVgeZgdHIJaLJ45eJso/3fyvfMfMEAlR3vhJrMR2Bg==
+	bh=Gx4OF+IxcGgSMFLG2/v2UsICWOFeowDKRxTMHQWK5bU=;
+	b=4GzxzVKAw137LddIW2Ahbhh4zaLsEeascn/+pJJnxyzUTdeqTIp9Q4TNtErbO8hrktZu
+	 GMf4aliqgYNfUXsNUZ8HAHVwBmuqDXYYBAWo9DpJNNPs5JPVh/Z0PTsRv1uLqafdzcK/e
+	 5jveUvqLo9Vz/4yCzLh9EsOV17GhNuXJDfsXb72zYD4pSJuO/cC1dEZm5l0cVk5PGfkkK
+	 ripUF6yzTiap51H6bgKx3hydVn+cXwWBNEuN8vLgn6MmPqjBqL0ElN5TmsuBYSIpyHYX3
+	 MN1LaSrJe2BoRU233lJ73/aFjC9zy8Xbv92jHdqpk0fKk8gYEccT+rDYdJ1gS7k/Nhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GQQ/e0/I";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=By98FKvC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F34606A31A;
-	Sat, 26 Dec 2026 12:07:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07636606A31A
+	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 12:14:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQQ/e0/I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0241F000D9;
-	Sat, 26 Dec 2026 12:07:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=By98FKvC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BFF81F000D9;
+	Sat, 26 Dec 2026 12:14:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798286845;
-	bh=WRq0HFW4FqlTh5SfVDr/LFPD+8BOxWGO4QFT2Am2tSg=;
+	s=k20260515; t=1798287276;
+	bh=Gx4OF+IxcGgSMFLG2/v2UsICWOFeowDKRxTMHQWK5bU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GQQ/e0/IQ/mFwe+xqMeXH2x0Xyj+hyPPzNKKGLeFeUBgT0h3whCviIhBKwIwT7uAd
-	 MdxQm0rOaSBD+UcFnxM7fieVc/SO5uiRgR6wa00esMIgCSj1XqTaLCxzNLrK5KQtn+
-	 TMG7kIHeRYG2+854OnmEjLMJXmOzlUlw6M+MXTZr2H42rZ40zBT/o7CdwBkitm7t85
-	 5BskaDgqWlHKT0LQ+/Agxv89Mqs+8EfoKcg96brid2GY8Zaq+oaBQdEwOdyHTCUdvv
-	 mcPu6h34RtEeEoN4lmP4A467FIFPC0vJj0oV3JSnNh3oROObjvARvMMUhV34tHxIfE
-	 iWSBhO9UWCnbw==
-Message-ID: <sashiko-outbox-288909@kernel.org>
+	b=By98FKvCGwEXECnutT2CtYcM+oHUNfzmMNpP4RjesPG09wyMkZ6HHNjhDXRv/F3yb
+	 OuJt8ph5KvrwhPjqJtBtq3LdXgMDgjFQeCNaRaTHuqYyFRFH73iRedoqP+e0Gt4J+s
+	 ZGTtvzOLqc2SJyi2P4mSPZMCh2bFTpe0Xy/h9m1V+0uEPaMcxycuVGJMStfxdkGd/2
+	 d1z8RzSQcCzEAXAYzlW6ttW5m4esQTkP/PEB9mttioET6/z0i6H86FEPjlS5/pnrIf
+	 emNOv/Pr5sFCoxh2JBgbA2Iu19xNEZmQNUirhLJdDfecRl33nhq30biNh6lxDqC/VD
+	 1aa6aaOdFzcrQ==
+Message-ID: <sashiko-outbox-288920@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/2] ASoC: codecs: Add Maxim MAX98505 speaker
- amplifier support
+Subject: Re: [PATCH v5 3/5] phy: samsung-usb2: Support additional clocks and
+ rate checks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261226-asoc-max98505-v5-2-d1981aeb8303@gmail.com>
-References: <20261226-asoc-max98505-v5-0-d1981aeb8303@gmail.com>
- <20261226-asoc-max98505-v5-2-d1981aeb8303@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-3-e116e4d745e1@gmail.com>
+References: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-0-e116e4d745e1@gmail.com>
+ <20261226-phy-samsung-usb2-exynos7420-hsic-v5-3-e116e4d745e1@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,80 +61,131 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 12:07:24 +0000
+Date: Sat, 26 Dec 2026 12:14:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: max98505: stuck hw_dirty skips volume writes after
-  active DAI error
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] phy: samsung-usb2: restoring clock rates in power_off()
+  disrupts co-consumers
+- [Medium] phy: samsung-usb2: samsung_usb2_phy_restore_clk_rates()
+  misses parent changes
 --
 
-commit 5fe5e01739522fd7a8aef55e1447e9daef529810
+commit 69e90f5ed2c957c5a55bb0c37991b6d8df1e0b39
 Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-ASoC: codecs: Add Maxim MAX98505 speaker amplifier support
+phy: samsung-usb2: Support additional clocks and rate checks
 
-This commit adds an ASoC codec driver for the Maxim MAX98505 Class-D mono
-speaker amplifier over I2C, supporting I2S playback with MCLK or BCLK
-clocking, speaker volume control, and DAPM/PM power management.
+This commit adds optional extra clock and reference rate configuration
+support to the Samsung USB 2.0 PHY driver, including snapshotting, setting,
+checking, and restoring extra clock rates across power_on() and power_off().
 
-> diff --git a/sound/soc/codecs/max98505.c b/sound/soc/codecs/max98505.c
-> new file mode 100644
-> index 0000000000000..40e6d310dd26e
-> --- /dev/null
-> +++ b/sound/soc/codecs/max98505.c
-> @@ -0,0 +1,884 @@
+> diff --git a/drivers/phy/samsung/phy-samsung-usb2.c b/drivers/phy/samsung=
+/phy-samsung-usb2.c
+> index 1d2d3649c941a..f786d9b9a1916 100644
+> --- a/drivers/phy/samsung/phy-samsung-usb2.c
+> +++ b/drivers/phy/samsung/phy-samsung-usb2.c
+> @@ -15,10 +15,152 @@
 
 [ ... ]
 
-> +static int max98505_spk_vol_put(struct snd_kcontrol *kcontrol,
-> +				struct snd_ctl_elem_value *ucontrol)
+> +/* Caller must hold drv->lock. Restore parents before child dividers. */
+> +static void samsung_usb2_phy_restore_clk_rates(struct samsung_usb2_phy_d=
+river *drv)
 > +{
-> +	struct snd_soc_component *comp =3D snd_kcontrol_chip(kcontrol);
-> +	struct max98505_priv *max98505 =3D snd_soc_component_get_drvdata(comp);
-> +	long sel =3D ucontrol->value.integer.value[0];
-> +	int ret;
+> +	const struct samsung_usb2_phy_config *cfg =3D drv->cfg;
+> +	bool all_restored =3D true;
+> +	unsigned int i;
 > +
-> +	if (sel < 0 || sel > 31)
-> +		return -EINVAL;
+> +	if (!drv->rates_changed)
+> +		return;
 > +
-> +	guard(mutex)(&max98505->lock);
-> +	if (max98505->volume =3D=3D sel)
-> +		return 0;
+> +	/*
+> +	 * .rate =3D=3D 0 entries are gate-only clocks whose rates are not mana=
+ged
+> +	 * by this driver. Skip 0 Hz pre-change snapshots rather than passing
+> +	 * 0 to clk_set_rate().
+> +	 */
+> +	for (i =3D 0; i < cfg->num_extra_clks; i++) {
+> +		unsigned long saved =3D drv->saved_rates[i];
+> +		unsigned long actual;
+> +		struct clk *clk;
+> +		int ret;
 > +
-> +	if (max98505->dapm_on && max98505->active && !max98505->hw_dirty &&
-> +	    !max98505->shutdown && !max98505->suspended) {
-> +		ret =3D regmap_write_bits(max98505->regmap, MAX98505_R02D_GAIN,
-> +					MAX98505_SPK_GAIN_MASK, sel);
-> +		if (ret) {
-> +			regcache_mark_dirty(max98505->regmap);
-> +			return ret;
+> +		if (!cfg->extra_clks[i].rate || !saved)
+> +			continue;
+> +
+> +		clk =3D drv->extra_clks[i].clk;
+> +		if (clk_get_rate(clk) =3D=3D saved)
+> +			continue;
+> +
+> +		ret =3D clk_set_rate(clk, saved);
+> +		actual =3D clk_get_rate(clk);
+> +		if (ret || actual !=3D saved) {
+> +			dev_warn(drv->dev,
+> +				 "Failed to restore clock %s rate to %lu Hz (actual %lu Hz): %d\n",
+> +				 cfg->extra_clks[i].name, saved, actual, ret);
+> +			all_restored =3D false;
 > +		}
 > +	}
 > +
-> +	max98505->volume =3D sel;
-> +	return 1;
+> +	if (all_restored)
+> +		drv->rates_changed =3D false;
 > +}
 
 [Severity: Medium]
-Can a stuck max98505->hw_dirty cause max98505_spk_vol_put() to silently
-skip writing MAX98505_R02D_GAIN while the amplifier stays active?
+Can restoring a later extra clock silently shift an earlier clock away from
+its saved rate?
 
-max98505_set_clock(), max98505_dai_set_fmt(), and max98505_dai_hw_params()
-set max98505->hw_dirty =3D true on any regmap write error, but none of them
-clear it or sync the dirty regcache on a later successful retry.  Only
-max98505_quiesce() and max98505_amp_enable() clear hw_dirty.
+If a later clock in extra_clks[] has CLK_SET_RATE_PARENT set, clk_set_rate()
+can propagate to a shared parent and alter an earlier sibling.  Unlike
+samsung_usb2_phy_set_clk_rates(), which checks all clocks after the loop,
+this function only verifies each clock right after its own clk_set_rate().
 
-On a DAI link with use_pmdown_time, snd_soc_dapm_stream_stop() defers
-power-down to rtd->delayed_work.  If hw_params() fails transiently and is
-retried with prepare() within pmdown_time, __soc_pcm_prepare() cancels the
-delayed work, so max98505_amp_enable() never runs.
+No warning is logged for the perturbed clock, drv->rates_changed is cleared,
+and the next power_on() overwrites drv->saved_rates[] with the perturbed
+rate.  Verifying all rate-configured clocks against drv->saved_rates[] in a
+second pass before clearing drv->rates_changed would catch this.
 
-hw_dirty then stays true for the rest of the session: Speaker Volume
-updates (including mute) return 1 without writing MAX98505_R02D_GAIN, and
-dirty DAI registers stay unsynced.  Flushing regcache and clearing
-hw_dirty on a successful active retry would avoid waiting for power-down.
+[ ... ]
+
+> @@ -65,15 +225,20 @@ static int samsung_usb2_phy_power_off(struct phy *ph=
+y)
+> =20
+>  	dev_dbg(drv->dev, "Request to power_off \"%s\" usb phy\n",
+>  		inst->cfg->label);
+> +	mutex_lock(&drv->lock);
+>  	if (inst->cfg->power_off) {
+> -		mutex_lock(&drv->lock);
+>  		ret =3D inst->cfg->power_off(inst);
+> -		mutex_unlock(&drv->lock);
+> -		if (ret)
+> +		if (ret) {
+> +			mutex_unlock(&drv->lock);
+>  			return ret;
+> +		}
+>  	}
+> +	clk_bulk_disable_unprepare(drv->cfg->num_extra_clks, drv->extra_clks);
+>  	clk_disable_unprepare(drv->ref_clk);
+>  	clk_disable_unprepare(drv->clk);
+> +	if (drv->power_count && --drv->power_count =3D=3D 0)
+> +		samsung_usb2_phy_restore_clk_rates(drv);
+> +	mutex_unlock(&drv->lock);
+
+[Severity: Medium]
+Does unconditionally restoring extra_clks rates here disrupt other consumers
+sharing those clocks or a common parent?
+
+In-tree callers such as exynos_ehci_suspend() and exynos_ohci_suspend()
+invoke phy_power_off() while still holding their shared usbhost clock
+enabled.  Reverting usbhost or a shared parent back to a pre-power-on
+snapshot can glitch active co-consumers or fail under CLK_SET_RATE_GATE.
+
+When restoration fails, drv->rates_changed stays latched true with the stale
+snapshot, causing warnings and repeated restore attempts on every later
+power-off.  Fixed SoC clock rates are normally configured via DT
+assigned-clock-rates or set on power-on without reverting shared clocks.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-asoc-max98=
-505-v5-0-d1981aeb8303@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-phy-samsun=
+g-usb2-exynos7420-hsic-v5-0-e116e4d745e1@gmail.com?part=3D3
