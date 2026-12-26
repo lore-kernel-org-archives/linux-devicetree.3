@@ -1,84 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798308287;
-	b=shPdIJpQyXSSTBP54hO877wNDEOGvhDmRPD+1VIrt2/NT44rq8j+A8SK4OgB27XLSUcB
-	 3ogFqKfLq3ShFGlFHhLlPUCNg9OUZdZeIYqAqTN1zadIH4TtD+kXt2fgwd6Op/D8Sx7W8
-	 dFCwfWCWIYMoKhomMRs/F2fpp8gv4vWqTGnqAd3EsV7ehjw8NB8RLDuLCNb6N4ZA/GnTE
-	 HHCH8cRSFRBZPDO6k1CWog6dSmgBIT7bjUMp/WU0N2/gZOYqXdEd9v44gSOj8FsIH17Jm
-	 mL7lv6AU5pee9PP8eqBD0R1C28Ki+b9qYdIJ67pk+6TQ1VTD1glzKqUmFz+Qp8+jaKQ==
+	t=1798308510;
+	b=YRQqY8LVR6eW6qvxd2cSvLL7fLvWxAEHbte7UcLIJ0o0i3gwYu0pu6hSMkaj27Bkenqm
+	 C1pKtCIUrSt5Fqjuyp17QykehQHcMp9ZAhEBhQ2PuFMff2j/sk4rh5LPtd/DYy3LryYoy
+	 RbR2EpUlNg5vFnQCA/Gp2imuwGHQmTrgbwsHF+2ZR9uxYoeL4wzocf4WJimCMZCq1Kkwq
+	 2iZlaY0svPfpHyIZKsqkT5WWDj0fFiAgoHLusYSCAgFIjYVqpXU9FOdgJF+RGdPlaFcB/
+	 jKwTuyHxNqlspZwS3JQaKI6gWiygDZZI6iUfIfE2aB5YPdsA/wH62YO/RHDz0bslneg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798308287;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:Date:X-OQ-MSGID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308510;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=bTEPXHiUBg+vFGYPjJEdLJjRi1alhyigKgPxAhu0sSg=;
-	b=UPabV3ntwceTl6cGJbXvpV8JiHX6Xm6m0xuk2L8Yl72dryo5eJaEODOASFc9t62FdX6l
-	 9TXLJoFydaeYF+g79eAmO+k4/XdOes5yMGcrc91u7aPDxk5z76v7xeG3YtOWxm6lelzFF
-	 z3bW1aAhpyKX2lEWxJhrZ90H82/RWevnTKIbRFvHQXG4V4caRUu1pYWMR9YyePW147haX
-	 CmAzZqcquwMXOnMW41TJsJ2e3FsQntCWxqSYBdaaX7BgdyQtxnuQnHcEK2BGx2MefPMzG
-	 fF5dRMH9T+QfxOK+t9Pq4IA4Wt4jbhmlp7MUx6kJoG1ZCGBxK9OM1HRBHnui8vNfOJA==
+	bh=01gJXVnyPl+CFSmMWg8kRshd5iJg0hiiIpHuUGzc9Gk=;
+	b=RM2QGDVbMb8O529kqZQvL7YJVkwjeZEWaw1NoUeNF9Ftk/h8++2Yp7SMX3VtVt3+/Utt
+	 HGwJr9A7MkP/rJZ9iG7Nfp0nmwguFQQmadRiq4OzHzLFjaKbeWcwWAz1H0Klb1Sxunaja
+	 EIHVt0O+nGptgCXSrcw6WjiVqP9Ans1GRwexqYgzBEBxJwpGKKJU1/psnSnAfz4WAKcj5
+	 bDzfNaIRdJXId7vRUkq2EeEGIXWDx4E3USZzfUdrcvau2SmWr3OW+RqMqzmumMxgUnbzd
+	 lJUIV7mf2iDUDJTOyjeV9h+/iI1is12zNTwT9BAtgDPxHlAUX+5X1jqV3738AIG/4GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vip.qq.com;
-	spf=pass smtp.mailfrom=vip.qq.com;
-	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=eIXR67X7;
-	arc=none smtp.remote-ip=43.163.128.50
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.50])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qMCzD4fV;
+	arc=none smtp.remote-ip=95.215.58.102
+Received: from out-102.mta1.migadu.com (out-102.mta1.migadu.com [95.215.58.102])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D2CA606A31F
-	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 18:04:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D2CA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B41D1606A31A
+	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 18:08:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B41D1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=eIXR67X7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798308283;
-	bh=bTEPXHiUBg+vFGYPjJEdLJjRi1alhyigKgPxAhu0sSg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=eIXR67X7wbgUZLeHpuDgnIrvuOImbBtb6YoQk7eI2X5XNyIVG/p7LYQa5ZKE4Prjl
-	 b6aUNks+5MEtOfepqnmrbByq7LOKddDHcZHhNkbyLhgpfHiTyIbL0MmkIlh7truQnt
-	 dwWUg0jqA4k10zERynvZqUq2i40AzwV3oaUj/OKs=
-Received: from localhost ([122.4.102.198])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 1290BCB0; Sun, 27 Dec 2026 02:04:41 +0800
-X-QQ-mid: xmsmtpt1798308281t6yu3dmvy
-Message-ID: <tencent_CE727716CC93B94C65F98B991DB90A1BC00A@qq.com>
-X-QQ-XMAILINFO: MwBdWHbzGTf0ZPIbfEs2RxyjIFTKYVk7DQBFSkQOjW60YUFM++N5ROOn+6docm
-	 H91nsLOMkvH1X1gMkvfBjBNbxxpS6kZEbH+Ct5GTFzjZbrsRM48tlIBopue0G89T4Lwxys7qPHhW
-	 CaeQjFZOPCD1T1hsLtH4DFRuGheZNY6mmX9/fMOdydOuran5pd9QesagDMVx69dG5deSctPZr3oG
-	 wqenqLIMItRJpACOJVE748oj5IgUkHB/xyS4UnmZxsinNE9Okqj/0jCku0SowrmhrAuH7A8W5Wf1
-	 Zl+bveOr4XwEQnKNf6U65m/s8766WSOM97mS2UShElAjdhAskZqsuN9t7eWXm3mstkXi8U2jNeb1
-	 TUL7OpWGGpNTEfolrudWqwkJE/76a3q3hfwXUqoPdhsu99H4Vn94fr9hKt51KZqtOPILIsum4Qr/
-	 sQjnp9SDxzo+xhaIy7KvaOdxVqJ/S+SAwjF3Wnh2qjZ5+t7nNdgzBlOBgzP42auVRbBR5Lt9OMK0
-	 3Dx070TopgWtrMvxfm/6tk5OVU1XrS9aW3c+8i38VVZl1lPfdPc57/wW+uaMCJNy5NzsjriNVhSQ
-	 s9+Xy5WzJEKfPgK37eJBRqqhs5SqE2uWkEGmob9CWFDh1cWjL8oxV1oFfSCEZ23nK4Z3UFOnZdaF
-	 AwSn1yqHAj47B7VsZc5d076dbpY8+fhxpViB/y2Km1cd6G/L1lgAcECREUFAcDeQyUyllD0X40Bb
-	 wTV+Yz8ogdUPodSYgyqZpOt+OcMAh+B42qw8MF5smP/AIxNjoKVn/AhP94W5LTIwHwNtcClTcVcH
-	 GI4ZM556FrrnqP/vpJmDbfVqenP/V82FK7PRNDiu7XiPXkQ/rhr/9JPlKUkw8pY5K0rumsxeHu/R
-	 44EdONL7uDE0txsts2vglNlzAGvhWi32I2GQ5iWpY+YFWJe+d1KiSKNC5RvWkxKtiib9zpzsUZbW
-	 3L1XhOSQ4cj1R1frn0WZsvMMdKEd86NmuUrhke/0CINaAxxA8/jFdKgy7R5fIbejEpFwBhmBv0E1
-	 JozvdGQiHFmDuIUUk72hU0HmJ3hpmHlx0CTVWew79zm8dwyXN+
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-Sender: pnut@vip.qq.com
-Date: Sun, 27 Dec 2026 02:04:40 +0800
-X-OQ-MSGID: <473c5989c52da1cbaf077ab1e8cb524a@vip.qq.com>
-From: Ruiqi Liu <Pnut@vip.qq.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Heiko Stuebner <heiko@sntech.de>,
- Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Andy Yan <andyshrk@163.com>,
- devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH v3 4/5] arm64: dts: rockchip: Enable USB-C sink role on Cool Pi CM5 GenBook
-In-Reply-To: <sashiko-outbox-288658@kernel.org>
-References: <20261226-b4-coolpi-genbook-dts-v3-0-b3988bb49215@vip.qq.com>
- <20261226-b4-coolpi-genbook-dts-v3-4-b3988bb49215@vip.qq.com>
- <sashiko-outbox-288658@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qMCzD4fV
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=F7FYvMXMdqxOjex2p2Lc2xAxo7ipOS5Vml2tB0Ih+AU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798308506; v=1; x=1798913306;
+ b=qMCzD4fVs4yumiFJL7TMzFL1KTcSWxz/ZqGS6rf5701o/6ZhghzFriOWrSdln1dW7nQfqbui
+ XP6VeA9o8NuTaxC+p/mjnA+Ex276R0H0bIS93WUeQkmHC2XPkeerJ7ibO1JV26xvx/XOqeHkRie
+ ThDir52nzWXY7QGTxis3aqSo=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 02ef26a5e8d8962e;
+	Sat, 26 Dec 2026 18:08:26 +0000
+X-Mizu-Trace-ID: 02ef26a5e8d8962e
+X-Migadu-Flow: FLOW_OUT
+Date: Sat, 26 Dec 2026 19:08:24 +0100
+From: Luka Gejak <luka.gejak@linux.dev>
+To: sashiko-reviews@lists.linux.dev, sashiko-bot@kernel.org,
+ Trijal Saha <trijalsaha2012@gmail.com>
+CC: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_1/5=5D_dt-bindings=3A_pinctrl=3A_samsu?=
+ =?US-ASCII?Q?ng=3A_Add_zuma_and_zumapro_pinctrl_compatibles?=
+In-Reply-To: <sashiko-outbox-289107@kernel.org>
+References: <20261226165841.95848-1-trijalsaha2012@gmail.com> <20261226165841.95848-2-trijalsaha2012@gmail.com> <sashiko-outbox-289107@kernel.org>
+Message-ID: <A0B3A0FF-F1FD-42D3-BD93-A82ACE4BEE0E@linux.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -88,32 +67,72 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-> Should this connector node specify pd-revision for the HUSB311?
+On December 26, 2026 6:04:54 PM GMT+01:00, sashiko-bot@kernel.org wrote:
+>Thank you for your contribution! Sashiko AI review found 1 potential
+>issue to consider:
+>- [Low] dt-bindings: pinctrl: samsung: inverted fallback order for zuma
+>  and zumapro
+>--
+>
+>commit 4d700fe730aee4c86ceab5a41e3c836d5a962dc1
+>Author: Trijal Saha <trijalsaha2012@gmail.com>
+>
+>dt-bindings: pinctrl: samsung: Add zuma and zumapro pinctrl compatibles
+>
+>This commit adds the google,zumapro-pinctrl and google,zuma-pinctrl
+>compatibles to the Samsung pinctrl DT binding schema, with
+>google,zumapro-pinctrl as a fallback for google,zuma-pinctrl and with
+>clocks required for google,zumapro-pinctrl.
+>
+>> diff --git
+>a/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
+>b/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
+>> index 7e49ca7b560a9..b2c2587d5971b 100644
+>> --- a/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
+>> +++ b/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
+>> @@ -34,35 +34,40 @@ properties:
+>>      pattern: "^pinctrl(@.*)?"
+>>  
+>>    compatible:
+>
+>[ ... ]
+>
+>> +          - google,gs101-pinctrl
+>> +          - google,zumapro-pinctrl
+>> +          - samsung,s3c64xx-pinctrl
+>
+>[ ... ]
+>
+>> +          - tesla,fsd-pinctrl
+>> +      - items:
+>> +          - const: google,zuma-pinctrl
+>> +          - const: google,zumapro-pinctrl
+>
+>[Severity: Low]
+>Should the fallback direction between google,zuma-pinctrl and
+>google,zumapro-pinctrl be reversed?
+>
+>zuma (Google Tensor G3) is the older SoC and zumapro (Google Tensor G4)
+>is its successor, and neither compatible exists upstream yet.  Per
+>Documentation/devicetree/bindings/writing-bindings.rst, fallback
+>compatibles should refer to prior implementations rather than newer ones.
+>
+>Having the older SoC fall back to the newer one locks in an inverted DT
+>ABI: if zumapro-specific features or quirks are later added to the driver,
+>they cannot safely match google,zumapro-pinctrl without explicitly
+>excluding google,zuma-pinctrl.
+>
+>Making google,zuma-pinctrl the standalone compatible (and matching it in
+>the allOf clocks rule) with google,zumapro-pinctrl falling back to
+>google,zuma-pinctrl would avoid this.
+>
+>-- 
 
-Thanks for pointing this out. In our earlier physical tests, the
-GenBook reached rev3 SNK_READY at 5 V / 1 A in both plug orientations.
-Those tests did not exercise Get_Sink_Cap_Extended.
+Makes sense, will fix in v2.
 
-The binding describes the HUSB311 as a rebranded RT1711H with PD 2.0
-support. The rt1711h driver leaves extended messages disabled for it,
-but TCPM can negotiate PD 3.0 and try to send an extended response.
-
-I propose adding this line to the usbc0 connector in the GenBook DTS.
-
-        pd-revision = /bits/ 8 <0x2 0x0 0x1 0x2>;
-
-Would you prefer this connector property or a common limit in the
-rt1711h driver for RT1711H and its PD 2.0 variants? Can you confirm
-that PD 2.0 v1.2 is correct for the HUSB311, in particular the last
-two bytes (0x1 0x2)? The binding specifies PD 2.0 but gives no
-version number.
-
-I'll wait for maintainer feedback and retest both orientations and
-dock operation with the agreed change before sending v4.
-
-Thanks,
-Ruiqi
-
+Best regards,
+Luka Gejak
