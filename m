@@ -1,77 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798278113;
-	b=RxngoMteK3wrc8XeaxJl0XXEtaVp1rjCAgGjFZHsXflJbP8nOviPGpe5oHlYuJNjtKZW
-	 kWgvD9QeAhfZcFMLWaEFsseeiQ2HMv/hVjfLGQJGhsXli4Eo+Ha6SwqaL3qhDKR7TvF+u
-	 p9opSsw/CaGV7YeptJOvUtSWlF8QNVffhGljn1crhBwpVMEFz0GPLkP1YTzqQcGEZtZgx
-	 VLXbK/XIy2y0sY72e5puxGRbYqKKDfWAaIyJVMBsxC26aHScq1DEg4YqWqxt7dk7zt5pQ
-	 OaLLvaMgxIKn/aXT0bBeYo4fFj768c8bBtbwfYtYeyZQGljjX3XTptyKZ8A/Ke+Z+Eg==
+	t=1798278227;
+	b=2p49YeSi38hZQZ1MO78e9OLLlqXN13J1kIjS+/cOWa/EVg11VQv5yxNUFFNUYpTfTXTK
+	 Nuw8baaLgbBfPpWttzuq7G9Z5ZWGyMAbEPd2O02zIsrWOikBE+IHP4LryuS+VpOssj1lT
+	 AieySSK6+A6dlIAVbq8PiFDIvBzb8WBncdRqVN9JbEIyJym7myhq6F+OThuC4DFdI8cXF
+	 SfXPJZx595T96NifaNqlBRcd8PJsLeYfWfMvVn9a61pe2+A04G8jglS0kGrDiOCxxJGGH
+	 FqVmggQ8LL65SDhHMi8B9JlkFx4a//gA3T+cHhx/byRaI/7Q8/aw6LWY9lFW7fTBu9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798278113;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=5BkiPPVTNbzfi8pt/Y+BjOgZ0JbIZy7N2WSrzoGIeC0=;
-	b=p0F2T0t6ecMrnFNIc3AEsXtGsTrqUJvkKT2iltuga49df1Zgs515Qd+rvlkiWjKSdmhi
-	 xK7j6BShLrbWkKoJBpE3K1CEIBtzDPHUuPa7r+51JrQT421RbeOVwMzlHaXGLB6g2Dyk+
-	 Ed5R9jJkpJQWx0eA0skZo8I+mcVDveylMw1oWuk1LAzaMK+6vsNDRBYbGXDPwngotPL18
-	 fLPLHIFSQAjbXbOBfCbE16aBePfUcUNhNPuUyTfYxq7nNH82/Up3Svka95V4mvGp/VhbU
-	 YtkbQv89leqTj/xRpiqlSIfk/ndiql7RTLWYYsCKbiS+PRaYGBdtoUSUF9HwnfMTVRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798278227;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=cp+54o+Nhj9q9HQaXOHpRXtrPpCPx2NNQA5e/99NpFs=;
+	b=MkHc1bi4VP0cSF8Y0FSJtYqFsDT49vVfot4nbg8r5L+knCn38MM19snVE0iGih1wCzl1
+	 DSf8dYu2g0fqJUwdGyD2OQWIx2pyThax7Fx7cUgDQIt9msIbGTeXvQ9yZF6rr9bSHYea3
+	 Zj7CyI3w7KcaICwpuS6ah4Sr5qf1h7oGTEznSvrCzzF4issvzSI89CmbNGeA4DJ/5wjuQ
+	 CPDnlJL/Kdn3xldIe/YCQc7MEDHWX2+Hro73CfvQpx4hl9oP8OZXSo2HTjhC/q3ZCRaSf
+	 j4l+1S/TLpTyyvOJBMsB9TPRrk+YuKw1PEeAv4gf0px/HS8aaJV3HvhdWhJvNP6zlWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.net;
-	spf=pass smtp.mailfrom=gmx.net;
-	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=G3TQ0reh;
-	arc=none smtp.remote-ip=212.227.17.22
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFVhuooi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3090F606A31A
-	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 09:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3090F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B303606A321;
+	Sat, 26 Dec 2026 09:43:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=G3TQ0reh
-DKIM2-Signature:  i=1; m=1; t=1798278110;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
- d=gmx.net;
- s=s31663417:rsa-sha256:N+65NKSXczVwZjmziG4CFgdaltMI
-   KyuOQPpk5I3XE7u4ycx1KG+DCjiNVmNRx5l597roOwzWKHBAKJeJuoG65w3b7iilFnj0pWfTZHw
-   JvyUfDwgc+zBqXzDlIwPRub7k6lKfS4B85Oc5a4N4HtIvAiq0xUo7rZTuQLTSWBpSp1yGSaWdak
-   GDybTbuNmRG1DGpi1W9eOM/f233HEIuybTq1lv3BpJUNxw+TwQ/s+KFUgdamjkMRqGbDMr+JNea
-   tq8FV2+Ypfm7hq4aU1pkgLhjOq0ri+P9eWedU6oHa7MMDWXahglDeyJ2TdcAyFq78rERzRCnSDE
-   tQorjoXex78ZXg==;
-Message-Instance:  m=1;
- h=sha256:
-   96IdtTK2HKabuPyLUsh2ianU1tufhQko6DYoGDrvq8c=:
-   lzVykv24INIcUM2sa+u7Z25b9JgG3rn49Yz0XrWHZX0=,
-  sha512:
-   Xhp1IpaHFYK92pkj4UCcCwIDIe+97FeNVwjcLLrqnNVBfHY6kkSukxg67SuFQIa1erBaKiiUmK7GP7BO7lGh9g==:
-   bxsoDkzgST9axdj6VNmVJ7jV5pAYxACt3X20qSiMCuxQ2Qoh3z+wtSbjY8qN3SgNkKavWNmejMvtO83W759i8w==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1798278073; x=1798882873; i=wahrenst@gmx.net;
-	bh=5BkiPPVTNbzfi8pt/Y+BjOgZ0JbIZy7N2WSrzoGIeC0=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=G3TQ0rehYtK4OUs0mi31JN+235GMMLIgAq84Vf65JzYTkMESicuLu9hegiw6Qd2/
-	 CrztwchaP575sJb5aFwnRmUzoZ4kqGCfiC9FVc1OuSTQEkur907s7oyCHZbwrff55
-	 FNKZwFRmAXrOglGKfVN5d2Nc1v4DtPfP6XDG89N3+O0xwGpkyb0GGqmWbpruqtiIq
-	 HtH5krqvYQYAWOs24Z3mD7yccfrWVPeEcaWUnKvNHe8aWzgx6g+QG+aPTmlO+jol+
-	 1e+xWZHkg0bJMhQuz5/JZco4dwXWSMcc15869XSUvbDx0cTtam+nF4018bicPsjA3
-	 OXDXENhx2VewNMBQxg==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1M3DJl-1xdoIv39bB-000T70; Sat, 26
- Dec 2026 10:41:12 +0100
-Message-ID: <a2d72262-88c4-4bf7-a8cc-ac3a2054b060@gmx.net>
-Date: Sat, 26 Dec 2026 10:41:11 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFVhuooi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 832EE1F000D9;
+	Sat, 26 Dec 2026 09:43:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798278226;
+	bh=cp+54o+Nhj9q9HQaXOHpRXtrPpCPx2NNQA5e/99NpFs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LFVhuooiu/mb295nvfie6kKvJt76uSU3e+YrGtZqglWC85G2eREVD70iNM0ECx0Jx
+	 nvOzbd0JslC6fmaaYTsnXNE+kAM8XB01MjEoYSr1n3Ic9kAus1IXYAijB5sCYE69B1
+	 H7QSjs78RyC64jHDBhH3Wgfn5zKhVhlGihQnDjxF57rcKG8AqoSoeE9NYc4LoYmc8Y
+	 zL6ZUIWNoTPlPq0Wi3Nht29dfZVLsrcTONhmobqGEzhnyxxu7+TQZ8dwzg3728PXEw
+	 d2cfv+m9p/g9qOCpi+2MI7jXd0X//OmaGfCAqitNO0aJWGhKf/p2G4VjZh3ksboW4n
+	 YM+htshWS+yoQ==
+Message-ID: <sashiko-outbox-288785@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/2] arm64: dts: qcom: sm6125: Add TSENS and thermal
+ zones
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Roman Linev" <admin@mswin.me>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261226093459.3957913-3-admin@mswin.me>
+References: <20261226093459.3957913-1-admin@mswin.me>
+ <20261226093459.3957913-3-admin@mswin.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -81,218 +61,160 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 05/28] dmaengine: bcm2835: Support dma flags for
- multi-beat burst
-To: Andrea della Porta <andrea.porta@suse.com>, Vinod Koul <vkoul@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
- Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui
- <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Saenz Julienne <nsaenz@kernel.org>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Phil Elwell <phil@raspberrypi.com>, Dom Cobley <popcornmix@gmail.com>,
- Maxime Ripard <mripard@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-6-andrea.porta@suse.com>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <20261127122236.4976-6-andrea.porta@suse.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:zrlZ/I2FL0mq5VDt/GGAQnAfiRvZXsY2pAeT5Z0IaEaiFnJ7L50
- I0h22lXuZygY2MZCApatbvYETFx78p5QwgpywJCBsytde3nZKkw7FAztUHBGtJIkv1bzbpg
- zVsv90lf3T1KvudyOKYMnWxMkFm+svUOQWVtcLYNJyoY0gjtrclfj/m+ukpwpXY6EH27L5W
- WCvxQOiTSCc9v7A3KdNrQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:tBsHVvJpl0Q=;3zfVeWtVira5enD+k1oEioaUhZj
- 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
- jXRIEKorjynpbCOEF69737qXNQAg==
+Date: Sat, 26 Dec 2026 09:43:46 +0000
 
-Hi Andrea,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: qcom: single-CPU cooling-device phandles break
+  cluster1 binding
+- [Low] arm64: dts: qcom: gpu-thermal polls every 250 ms without
+  cooling-maps
+--
 
-Am 27.11.26 um 13:21 schrieb Andrea della Porta:
-> From: Dom Cobley <popcornmix@gmail.com>
->
-> Use bit 30 of the dreq value to enable multi-beat bursts on a channel.
-> This improves DMA performance and is required for HDMI audio.
->
-> Signed-off-by: Dom Cobley <popcornmix@gmail.com>
-> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-in order to provide more context for "required for HDMI audio" this=20
-applies to the vc4 part [1] ?
-Maybe we should provide at least a link to this pull request.
+commit e60aa0b09bc642253a7dc2b3038285c02c8c9b6b
+Author: Roman Linev <admin@mswin.me>
 
-After this:
+arm64: dts: qcom: sm6125: Add TSENS and thermal zones
 
-Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
+This commit adds the TSENS v2 thermal sensor node, CPU cooling-cells,
+and thermal zones to the SM6125 device tree.
 
-[1] - https://github.com/raspberrypi/linux/pull/5458
-> ---
->   drivers/dma/bcm2835-dma.c | 12 ++++++++----
->   1 file changed, 8 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-> index 7bd1fbb2c36d..d65a93be5fa1 100644
-> --- a/drivers/dma/bcm2835-dma.c
-> +++ b/drivers/dma/bcm2835-dma.c
-> @@ -165,6 +165,8 @@ struct bcm2835_desc {
->   			BCM2835_DMA_S_WIDTH : 0)
->   #define WIDE_DEST(x) (((x) & BCM2835_DMA_FLAG_WIDE_DEST) ? \
->   		      BCM2835_DMA_D_WIDTH : 0)
-> +#define BURST_LENGTH(x) (((x) & BCM2835_DMA_FLAG_BURST) ? \
-> +			 BCM2835_DMA_BURST_LENGTH(3) : 0)
->  =20
->   /* debug register bits */
->   #define BCM2835_DMA_DEBUG_LAST_NOT_SET_ERR	BIT(0)
-> @@ -630,7 +632,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_p=
-rep_dma_memcpy(
->   	struct bcm2835_chan *c =3D to_bcm2835_dma_chan(chan);
->   	struct bcm2835_desc *d;
->   	u32 info =3D BCM2835_DMA_D_INC | BCM2835_DMA_S_INC |
-> -		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> +		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
->   	u32 extra =3D BCM2835_DMA_INT_EN;
->   	size_t max_len =3D bcm2835_dma_max_frame_length(c);
->   	size_t frames;
-> @@ -661,8 +664,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_p=
-rep_slave_sg(
->   	struct bcm2835_chan *c =3D to_bcm2835_dma_chan(chan);
->   	struct bcm2835_desc *d;
->   	dma_addr_t src =3D 0, dst =3D 0;
-> -	u32 info =3D WAIT_RESP(c->dreq) |
-> -		   WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> +	u32 info =3D WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
->   	u32 extra =3D BCM2835_DMA_INT_EN;
->   	size_t frames;
->  =20
-> @@ -714,7 +717,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_p=
-rep_dma_cyclic(
->   	struct bcm2835_chan *c =3D to_bcm2835_dma_chan(chan);
->   	struct bcm2835_desc *d;
->   	dma_addr_t src, dst;
-> -	u32 info =3D WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->=
-dreq);
-> +	u32 info =3D WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
->   	u32 extra =3D 0;
->   	size_t max_len =3D bcm2835_dma_max_frame_length(c);
->   	size_t frames;
+Link: https://github.com/MiCode/Xiaomi_Kernel_OpenSource/blob/d3766fc8cda2d=
+96de2850faa9ce58e5a37ea9f9c/arch/arm64/boot/dts/qcom/trinket.dtsi#L1151-L11=
+59
+Link: https://github.com/MiCode/Xiaomi_Kernel_OpenSource/blob/d3766fc8cda2d=
+96de2850faa9ce58e5a37ea9f9c/arch/arm64/boot/dts/qcom/trinket-thermal.dtsi#L=
+209-L563
 
+> diff --git a/arch/arm64/boot/dts/qcom/sm6125.dtsi b/arch/arm64/boot/dts/q=
+com/sm6125.dtsi
+> index 5f558b54807ef..7b1fcb95f2aa3 100644
+> --- a/arch/arm64/boot/dts/qcom/sm6125.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sm6125.dtsi
+
+[ ... ]
+
+> @@ -1635,6 +1657,322 @@ intc: interrupt-controller@f200000 {
+>  		};
+>  	};
+> =20
+> +	thermal-zones {
+
+[ ... ]
+
+> +		cpu4-thermal {
+> +			polling-delay-passive =3D <250>;
+> +
+> +			thermal-sensors =3D <&tsens0 9>;
+> +
+> +			cooling-maps {
+> +				map0 {
+> +					trip =3D <&cpu4_alert0>;
+> +					cooling-device =3D <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+> +				};
+> +			};
+
+[ ... ]
+
+> +		cpu5-thermal {
+> +			polling-delay-passive =3D <250>;
+> +
+> +			thermal-sensors =3D <&tsens0 10>;
+> +
+> +			cooling-maps {
+> +				map0 {
+> +					trip =3D <&cpu5_alert0>;
+> +					cooling-device =3D <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+> +				};
+> +			};
+
+[ ... ]
+
+> +		cpu6-thermal {
+> +			polling-delay-passive =3D <250>;
+> +
+> +			thermal-sensors =3D <&tsens0 11>;
+> +
+> +			cooling-maps {
+> +				map0 {
+> +					trip =3D <&cpu6_alert0>;
+> +					cooling-device =3D <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+> +				};
+> +			};
+
+[ ... ]
+
+> +		cpu7-thermal {
+> +			polling-delay-passive =3D <250>;
+> +
+> +			thermal-sensors =3D <&tsens0 12>;
+> +
+> +			cooling-maps {
+> +				map0 {
+> +					trip =3D <&cpu7_alert0>;
+> +					cooling-device =3D <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+> +				};
+> +			};
+
+[Severity: Medium]
+Will cpu5-thermal through cpu7-thermal fail to bind to the cluster1
+cpufreq cooling device once cpufreq is enabled on SM6125?
+
+SM6125 has two per-cluster frequency domains (qcom,sm6125-cpufreq-hw), so
+cluster1 (cpu4 through cpu7) shares one cpufreq policy.  cpufreq_online()
+calls of_cpufreq_cooling_register() once per policy and binds the cooling
+device only to policy->cpu's DT node (normally &cpu4).
+
+Because thermal_of_get_cooling_spec() checks cooling_spec.np =3D=3D cdev->n=
+p,
+zones listing only &cpu5, &cpu6, or &cpu7 fail to bind on normal boot, and
+cpu4-thermal fails if cpu4 is offline at policy creation.  Unbound zones
+poll without throttling until the 115 C shutdown trip fires.
+
+Listing all four cluster1 CPUs (&cpu4 through &cpu7) in cooling-device for
+each of cpu4-thermal through cpu7-thermal would let every zone bind
+regardless of which CPU brings up the policy.
+
+[ ... ]
+
+> +		gpu-thermal {
+> +			polling-delay-passive =3D <250>;
+> +
+> +			thermal-sensors =3D <&tsens0 15>;
+> +
+> +			trips {
+> +				trip-point0 {
+> +					temperature =3D <85000>;
+> +					hysteresis =3D <1000>;
+> +					type =3D "passive";
+> +				};
+> +
+> +				trip-point1 {
+> +					temperature =3D <95000>;
+> +					hysteresis =3D <2000>;
+> +					type =3D "passive";
+> +				};
+> +
+> +				trip-point2 {
+> +					temperature =3D <115000>;
+> +					hysteresis =3D <1000>;
+> +					type =3D "critical";
+> +				};
+> +			};
+> +		};
+
+[Severity: Low]
+Does gpu-thermal need polling-delay-passive without any cooling-maps?
+
+thermal_trip_crossed() increments tz->passive on crossing a passive trip
+even with no cooling device bound, so monitor_thermal_zone() polls every
+250 ms once sensor 15 reaches 85 C until it drops below 84 C.
+
+Because tsens_set_trips() already arms hardware threshold interrupts, this
+causes unnecessary wakeups and TSENS reads with no cooling action.
+Omitting polling-delay-passive until a GPU cooling device and cooling-maps
+are added would match the other zones without cooling-maps.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226093459.3957=
+913-1-admin@mswin.me?part=3D2
