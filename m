@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798253415;
-	b=O2KIvM3vqdgab/cipCN0V5OFM38VTdBUwHj0p5H047Z7FiDwQECzml6k8S8IZILo8fBR
-	 UCfK0ZT89TM5r137IvX9FH17CQyeVPHYcCgMMxPtTqAjCublnZaPFW95MowF5txb33oRJ
-	 97Efeve2u0IguXtiEpm03u/fRlLLjwptCaG33GUDzDCOIuXiuP1zGvTQTyh6z7zO+Ku9e
-	 lWClWgKCyvitFwcnXtmE9CBDmwPEP83roW8D12BjQYoNcxA067PCxN0ZKXf6RQgnppE8I
-	 WNlM/JL/W5kEaW96LmmC1KSH1+xbeIitagiOnqyVDmFBkyccuCBJUThj/MtVFOCBxvw==
+	t=1798253714;
+	b=X/iScFD9ebTvfROSjvA8IK8kkQFk1NVzOxtz9f/OnoemBoKl6MGGL6UieNf9J6Pkk/Cp
+	 o2ZtSOpLoFAUTCFPwIx1pA+PpAx5DmLoGeNUsq2VnaUsc0EcjIA1DWzFJaWZ84hlaTxbH
+	 irGqd3xRpqtpJOTC0ufAXWxOOiy5avBkdCaTEbVfYMms6qx/xybq5uqoA4qI5UF9B2bxJ
+	 POLeWARk+TR6041VIrWz+8rhAKsNW4G+W3KMhBL25PB66jeXAYpO7b5xm/QepOBPJmQvT
+	 AbajdIlKOXBpTU4LfGRH3tbqy2wtG5+ydR0xmFc2zftJ8EnIOmLwDjLui7/jZiaRULQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798253415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798253714;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=B2EDDmQMr2yqgagGTJsSILnRoDa7OCRDDRchhG+In2U=;
-	b=chHYY6dNh2HvVzVgez++iiLyc7G+h2yvYGsFWtoGpwVABzujyOuYvdxhKskEtzt2+ZAg
-	 JJ99g1fsNOseHn9XXJvVHC30aPUxHzCPQVlUJAbYgL8MXmVSTT6kyl0vucXQrrIbNPqJl
-	 2PDNFMNJbgfcWcBl5VkYUEvZM58rVG4a3zvrWZhrmzrkh3JdDIyQ/eGo3ayrJszPcIa1L
-	 XjZ27nGgK6M2N68KwHRblJLZ6rclT1nzZTkGRagNqzHUrRsWDci+EKnX4oZEZ3yQTL2wb
-	 7ZQoJBf1mgHkDV33Zwk90fFRuQqdtIxOyinGNZc49leQZGPPWmiGSz3mBFSj0h/CAng==
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=VaxVRoCuRGUvujNMdpSJaly5UHs/MpPyYnfK/9ycjSI=;
+	b=m9/VbadGsRgrTODlMhGzPuY2r76xf3s407RQCiU9wZ3CZAku28tJcKpkBFA4mk/hwa3y
+	 Z2Yzo3DXawZkP3nBJJ5t9tHQWR4T9cC2hVmnfFlBih41713L64SC/OqlzHK5mScXe+7PW
+	 AOglEfK0cVfsVk4/h9ix4012MnvPmrzi0MPwgrNg5AWOxOmMdkdFEPeVjV+IdK+lRo57Z
+	 9DenUTY+0InkBP6ewNwnJEJ58AgR3XCQC4m2Hs0Hk0t8vVZrAvnDNkODwi5IkmQsaAh+J
+	 am/NOJTzmCXg0daLMQM9RGtOzQ9iVdfNd703s+uh9SjXYdSaLcGsl2pOUVlNc/08phA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qNldc6Le;
-	arc=none smtp.remote-ip=74.125.229.6
-Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APKhxTrY;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0AB4606A31A
-	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 02:50:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0AB4606A31A
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C8AC8606A31A
+	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 02:55:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8AC8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qNldc6Le
-Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-38d2a81304dso905727eec.0
-        for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 18:50:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APKhxTrY
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1aefd1bf74aso3632366c88.1
+        for <devicetree@vger.kernel.org>; Fri, 25 Dec 2026 18:55:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798253414; x=1798858214; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=B2EDDmQMr2yqgagGTJsSILnRoDa7OCRDDRchhG+In2U=;
-        b=qNldc6LeHZ5yILJAeiM/6rAT5MRsFr2KSaS81moql05Cxhm2LwvAXaUTfAvzwRrSiz
-         Z7qQig2JSBOJ4hBRSJR1CP4ASsqLZler08JHcZu9E575wK89yUYGvNpfQi0PLV6lgPZr
-         LJUnfMXWY4RvXykVw8zIvLvY6jkz2ddRMFWirjc+LjAWUI1Fsnssp5vbID7lKdbvjfAo
-         Zl8QzG3k6PNrbmr7OzuzWoR2T4Wj5KEQkfqjzubfWI25ef88tw2NNYRgtywKaZoTqu3R
-         HJqtTv4G9JLjHeRQXbTrN+qodZRWMcdK2oXbcgeKgR3J7y3ke3lqhO6JS5st04Swh0T4
-         /AeA==
+        d=gmail.com; s=20260707; t=1798253713; x=1798858513; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VaxVRoCuRGUvujNMdpSJaly5UHs/MpPyYnfK/9ycjSI=;
+        b=APKhxTrY0nEFNPenHxrJVrY1tZRagiz3nrprKX4SXYqJ1xe0M0phc+TH1m9pBbM/rt
+         w9A4oMiE9Xu3Y3xuTyCoRVwkMjFGrMcph63S9NuAlIRIsia2DwfaJohs9KgKvv91H9xO
+         8wClzSGsCGXqeSik5MA+sfdiubwndURfTbzEKWLygeMAsVLZwLziFMApoo9pgOzAcJGe
+         5VmX6ZDFXr7dtpSsbelnK3oz4Wft/DBjdXvP3JTfKkbJEkHkRG3PLb35gCcbc0A+T9M+
+         Kmjug5urQxGo5NUJQmgNbUqZ08gmx68HhaYsHrzk5SRoZuo58T9NF6LPxs5ucvdwsSo7
+         iY5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798253414; x=1798858214;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=B2EDDmQMr2yqgagGTJsSILnRoDa7OCRDDRchhG+In2U=;
-        b=J0zw/4/LjydniO0ZAjjeA2N/g7eqqI4yjN+K0fFgUHieSa02hW39qb90viIu+m96gZ
-         uzrCQ9PHFn7wxZsCFQBajy019D4E5afKUwnujIrj3r4AvO1Qo+hP3FRfG9NaBAdbnDP3
-         KGP4Qsm0WrjebZJCyt4aBx3889k0mwt6m63ZPiDh+coN8a937L9v6tHxtbKFVAmL2Oa9
-         QxuygBivN9JXqw4jldu9mKZ/gZuQ8gCZepJHeoYC4gtPXJq8XbP+Qfv1vAo6eY/1RUKo
-         tumSPpqlNOIoklqQvDjzJzX/lVmVb9KxwTEOOwyGMFqEzsSE419xU/bj7F3cTTYyxL21
-         hZDQ==
-X-Forwarded-Encrypted: i=1; AL+hErH32Y1MnFPyu3CxAw6sGSoom1HjzcM6UPXZa988LvNwIRci7XWJ7zJWh/vEfaAoQXNQV8neVr57uQhQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkuwInP8X9ELwSBbfhGYY6SOt866yhL/EXeW25f6Gg306u6TAY
-	u4OAE9qG16usFcjeVJ4Cyhc7J8pWhGRZWRb4qhOUHTNoYdQS02C9rCYW
-X-Gm-Gg: AZFdTZfivk50EJUFzlyMC1Qhig+OHn5tWZEMsQzNpNGW9dzQ5EWlLNfei/+mlpJ20Q7
-	0WVRM1EymLF4Gnr6o7OZl64B7DmLbnmE0pKUbGm1ECgVrRBj4JsQGddZLzKpLrWiDeNJkpRV7xP
-	DaiJg2WS3RWXTe/y37GUb8oWCYosS/KGts3YeJu9zSKx6YxoqQ+nRGeWhKuPNbCN6PZwTpx/R7/
-	PAIoYZblNsCUaXvqKg0toUL70TiSffWpUpSXYRZmowcu9KifFRftNuECJysPxhIbsSWQvLUXErN
-	Zak2xfs23Lj407VCjip1J350zLmTaTPGhLLyqAiLR3pgxtsAhO9SJ+NkvsKry7F2vzHddEZozwB
-	rL/35wTiEOG25p3iV0fT6tOmSz5vnB3lTCGx+8GzDQF7eb0EnYgqihf3nJ3hpfNOSuE68pnq98X
-	L1rPe3wEDxZk70586X1uByKCWhuJR7sQY6G6Rdu4v38/CUntmxvhqL6TfAptTYK0hNekf1OXX0F
-	+3Y8AfF10Kr6WnKl3OSP7OYSrXyqYWbIiGKwxM1PvoZ833S90z7mNxVzbhL2zeXlI15fqaiGyKL
-	6X9BZarNmPm1I1VXrY/JxtSZW9hc//EtIdCf3u6tpy8PyI0TKKVaRfBi95yuS3Bod65rf6r7x1h
-	r
-X-Received: by 2002:a05:7300:2302:b0:38a:c804:4572 with SMTP id 5a478bee46e88-38b278d06ddmr18714616eec.10.1798253413601;
-        Fri, 25 Dec 2026 18:50:13 -0800 (PST)
-Received: from server.lan ([103.213.4.52])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm61127128c88.9.2026.12.25.18.50.10
+        d=1e100.net; s=20260707; t=1798253713; x=1798858513;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=VaxVRoCuRGUvujNMdpSJaly5UHs/MpPyYnfK/9ycjSI=;
+        b=fpJyBzpXBnoLdKF2Nfbe/zBvuFPj/GESSZ72gGYb4JZZ2ELDGG/Hb3hJ+Nk9lmTMro
+         t7nrXvWGePjs1B5Bbh1oXnsGugq1mQIw49iT/AJTxJjQRZxWdwnBuiqnuWypAlyKhifh
+         nahDcaLNZ8DV3GIOokwYkTKgicwvZGz2XHOQHZFspWrrI/siseKXoMFXG4yRME+zsWOh
+         1rO6GhwnruOpsgp6T29YCRjoHHNayuaiOzaMrkgmEzuZHvTh+a2/vyv5zQGrS6GBWCCD
+         Ez3AT11GdxbqRnL+6XYj/gKmA+9gj9PS5Xwj32Uf198ozWVGfpibtz9rMVHmJ7wuAfxT
+         g7ug==
+X-Forwarded-Encrypted: i=1; AL+hErEeSdq8z6SubVkneD+QKWs7toEiSGY9aYhyJ3vR+dAvGzWHwhf8k1x8cvH6gN/ySjiLQez90z7OUL1+@vger.kernel.org
+X-Gm-Message-State: AB4q+uGl61hJvH1WMJSoHWYnxKK9T7Nryos+FdS5k4Sqpy/k7lyNaZHL
+	q+USNAQ2o0SfMuA8lXVcTJztP4IqDRvk0tGrtJ4QqwYlLUk0yjjTiNty
+X-Gm-Gg: AZFdTZd0xUrCDiz/cpc31jdMjV4aEp7CCe3TJJrfGv0iaopO6tzNRB3EARWXyFF1Lxz
+	7kKV5Kyb3kYZjo6AVE0uyKWn6f9w+ZWW80kr7nHk9JhhaA2noDELhkdzhPMKBB2yLM/nUdWQYCf
+	Veqv7jzv5OE1T6uBA9c2BIukbbHd4aaVb/2C3GP7k3JxtzpXNUDe8OaKxQD9WOZM2YKsIvke2U1
+	/7Hqv8C1rp7qdfza6kkLg4+vVTuZm7nDGQt0IYgGsG3/iN2dwm5c1F0PjkLF7PoUHHS0UupZ3eD
+	JE5zO6adUGPhmvJ0+UmleXkzNDOBfWBYXwH2rJZ/CvznykT02gWVbm1sANhzate7v364TZt5+EG
+	H1M4xVjD8HLF9RWACZj04+t8DKAwwjPbPNtaLZtwNYlFjK6cdvZtKfPERmTGiJicLaa1RRKRH/T
+	S2Cy3QJBKz1dmCfiWJWVh20yApwk/z9WZEdoGKDbM9qK9RxxtUNd25qlx2CDfts3af2Yahx7NhE
+	wc9jzrbcSqzVtc6ehlHg71fOgJWe74XhpO6Uqg9XJc0L7pkHUq0RZoqx2Vg5m5ElBGW2XTNwO0H
+	Lsr85EoZ6QzJULjqRpBfTvR51XeCq+guq1EeYyJ9uMH6Mh/JB919hQWbKUfd1RcA7Md9vy0ON/9
+	vsB9A3gjacIxxUg==
+X-Received: by 2002:a05:701a:6962:10b0:1c6:77d1:15a2 with SMTP id a92af1059eb24-1c9b9c97489mr12806819c88.5.1798253712783;
+        Fri, 25 Dec 2026 18:55:12 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:9448:3a1:219d:d761])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm52781237c88.2.2026.12.25.18.55.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 18:50:13 -0800 (PST)
-From: Coia Prant <coiaprant@gmail.com>
-To: heiko@sntech.de
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
+        Fri, 25 Dec 2026 18:55:12 -0800 (PST)
+Date: Fri, 25 Dec 2026 18:55:11 -0800
+Message-ID: <eea0da343d0b5a05d964607c5bf80088@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Uwe Kleine-König <u.kleine-koenig@baylibre.com>,
+	Oleh Kuzhylnyi <kuzhylol@gmail.com>,
+	linux-input@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	Coia Prant <coiaprant@gmail.com>
-Subject: [PATCH] arm64: dts: rockchip: rk3568-photonicat: provide PHY ID for SGMII PHY
-Date: Sat, 26 Dec 2026 10:50:05 +0800
-Message-ID: <20261226025005.3903917-1-coiaprant@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 3/5] Input: hynitron-cst816x: release gesture keys
+In-Reply-To: <5312d67200e3251b2be08aef0a726d50d94fadde.1791233147.git.daniel@makrotopia.org>
+References: <cover.1791233147.git.daniel@makrotopia.org> <5312d67200e3251b2be08aef0a726d50d94fadde.1791233147.git.daniel@makrotopia.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -100,49 +105,85 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-The SGMII PHY on the Photonicat board (YT8521 at MDIO address 3) is not
-reset by the bootloader on this platform.  When the kernel's MDIO bus
-code tries to auto-detect the PHY by reading its ID registers during
-registration, the PHY is still in reset and returns 0xffffffff, which
-causes the PHY driver probe to fail with -ENODEV:
+Hi Daniel,
 
-  rk_gmac-dwmac fe2a0000.ethernet lan: stmmac_open: Cannot attach to PHY (error: -19)
+On Mon, Oct 05, 2026 at 10:11:45PM +0100, Daniel Golle wrote:
+> The gesture key is reported with the value of the touch flag, so it
+> stays pressed once the controller stops reporting the gesture code
+> while the finger is still down. Report the press on its own and
+> release the keys the input core still holds down on the first report
+> that carries no gesture code. Report a key only for the gesture codes
+> the binding names: the controller also sends codes such as single
+> click, and the index fallback aliased those onto the long-press
+> keycode. Keycodes above KEY_MAX are rejected, as that release looks
+> the key state up in the input core's key bitmap.
+>
+> Fixes: c87a819bec86 ("Input: add driver for Hynitron CST816x series")
+> Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+...
+> +	error = device_property_read_u32_array(dev, "linux,keycodes",
+> +					       priv->keycode, count);
+> +	if (error) {
+> +		dev_err(dev, "failed to read keycodes: %d\n", error);
+> +		return error;
+> +	}
+> +
+> +	for (i = 0; i < count; i++) {
+> +		if (priv->keycode[i] <= KEY_MAX)
+> +			continue;
+> +
+> +		dev_err(dev, "keycode %u out of range\n", priv->keycode[i]);
+> +		return -EINVAL;
+>  	}
+>  
+> +	priv->keycodemax = count;
 
-The reset GPIO is already described in the PHY node, but it is only
-asserted after the MDIO bus has been scanned -- by which point the PHY
-driver has already failed to bind.  This is the classic chicken-and-egg
-problem for Ethernet PHYs on Rockchip boards where the bootloader does
-not perform the reset.
+If validation fails here, priv->keycode[] stays populated while
+cst816x_probe() ignores the error and cst816x_gest_keycode() does not
+check priv->keycodemax. cst816x_probe() should fail on error instead,
+since absent "linux,keycodes" already returns 0.
 
-Bypass the broken auto-detection by providing the PHY ID in the
-compatible string.  The first group of digits is PHY ID register 1
-(0x0000, the OUI MSBs) and the second group is PHY ID register 2
-(0x011a, the OUI LSBs and model/revision), matching the YT8521.
+...
+> +static void cst816x_release_keys(struct cst816x_priv *priv)
+> +{
+> +	unsigned int key;
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < priv->keycodemax; i++) {
+> +		key = priv->keycode[i];
+> +		if (!test_bit(key, priv->input->key))
+> +			continue;
+> +
+> +		input_report_key(priv->input, key, 0);
+> +	}
+> +}
 
-The generic "ethernet-phy-ieee802.3-c22" compatible is kept as a
-fallback.
+Why poke into priv->input->key without holding priv->input->event_lock?
+input_report_key() already filters unpressed keys under event_lock and
+input_sync() drops empty frames, so you can report 0 unconditionally or
+track the active gesture key in priv.
 
-Fixes: e977e7f46472 ("arm64: dts: rockchip: enable SGMII LAN port on rk3568-photonicat")
-Signed-off-by: Coia Prant <coiaprant@gmail.com>
----
- arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+...
+> +	key = cst816x_gest_keycode(priv, tch.gest);
+> +	if (key != KEY_RESERVED)
+> +		input_report_key(priv->input, key, 1);
+> +	else
+> +		cst816x_release_keys(priv);
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts b/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts
-index 0de422d67342..22f1554d52cd 100644
---- a/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts
-@@ -361,7 +361,7 @@ &i2s0_8ch {
- 
- &mdio0 {
- 	sgmii_phy: ethernet-phy@3 {
--		compatible = "ethernet-phy-ieee802.3-c22";
-+		compatible = "ethernet-phy-id0000.011a", "ethernet-phy-ieee802.3-c22";
- 		reg = <0x3>;
- 		reset-assert-us = <20000>;
- 		reset-deassert-us = <100000>;
+What happens if one gesture is followed by a different gesture without
+an intervening report carrying no gesture code? The first key will stay
+pressed because cst816x_release_keys() is only called in the else
+branch.
+
+Also, see my question on patch 4/5: do we need to keep gesture keys
+held at all, or can we simply emit a press and immediate release for
+one-shot gestures?
+
+Thanks.
+
 -- 
-2.47.3
-
+Dmitry
