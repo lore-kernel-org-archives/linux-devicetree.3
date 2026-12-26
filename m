@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798305263;
-	b=ZpVzfVZymTM7vURMSMFbJvgtXFPFTE9FxkqVLR/zHtdH0NECJn5sq8l5FHySf+Q5HMYk
-	 cf3f8NvpSGmYQB23Om3RHP3UdkhhWAu+r71zmCM4GbP8lvg5JerWOtOiXSLNBrc9GdC4I
-	 +3DWBtjEyfyp3Qem2FQWzEKxaIdz3KIC7kS2jdB4sD1WxQiPNUdXoM80Yt4xKI0K+9yIP
-	 Z+p+MVtrnqlCsXL0ISNEKrWXFrkgN/QoK7gWKd55Kgm+ciio078uhOW2MsY8V1GhkZ7ba
-	 R9xGSdGPiYak/mHmjZzJUpxy8Wc7EsiYLmAHKMBfisajVMIZstKmiFQQ0tv/hyio9pg==
+	t=1798305926;
+	b=ezXq9HEeyZPrne8g1i45ZZxDOfXwYXg5caYhOrS9VW1SfoWDRozbQOqyF2b5LyE3+ya1
+	 oXRASqzBduFIOauRJZmGCnS0zF0DNhQgA5vdGGDJ0dmj62NQOLcMi3FAp2bSFxte58D0B
+	 0th0csc86EzfM0iSadfFw3YEHJ18Z4QZTBjNnAvTOFIc4+qFk5SdqVSJk+CWOGYfoIo2m
+	 HNldKub/y4sx6dRSq8SuLOVVQWcIDItyQjvOC8v593OVutnOIiAmZ5VI0qzsdEI6FiyXl
+	 7cbUN4Y+B68saDaT2yK4efWJRv4BhSMHErfIxgNh2BcEIwTbJRzqlAjM5rtqe1fGyGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798305263;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=kD7RdwIY/cpA3MzeKN/3gF+QKd9OMuOcR15WEaBY/vo=;
-	b=e2gFyw88g6MpqPRH13HItY6c7jHTt8nUPNLxG0I/tqI4T6OlcCkkfSDdL9BJvpbB2AS3
-	 eQM89xW1z6xsLBuhB84VzUAglh3wmPx7HbJnIm8W5QaOAglRBBhUX2gpHtQrC9jUDUNJc
-	 g93fllhi07e7EPv8CvlU7aluFUTYmIxn6w5Ro9F8ceksTT10oe5wj2ffscb4WcMulTRZf
-	 Gvoz7r874E8ZCj7zNikbcjwaNubNTfaSNxQL7NEKmHYNt0XYtp0S5YShFnxjPNNT24T+X
-	 NIH3DFWrD/CENOoPX1mD2Yz2Ni2NFW5z+6KwnlxfmBK5diqU4bTzEI/EXjSYsHbcz3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798305926;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VqQlE8KOBAFP03LsuEzvtHMc9bWHezWWuUYKOdDA7zo=;
+	b=lSPn5BUNMxzS4CLWbQSWyj0SHU6r5X5dBkIASBIdHZRcLlL05aRyqVcwSh11CR0vV5Ex
+	 jV2sgbsOqafoCJW1wBxkfnZKIFCSXjuhFGUOJSvVqiWclBXZFoRF0SUqOvQMQpwUiC+I5
+	 EIyT8uYMx5FdteUAuu7txIJgMterPFpaaptsFS1T36pptC1ETsavr5z4tfGm3mm9uOyy/
+	 xfz0zn5v6CNWc3ITqJbzXC9uDuvUTfQO862BBUnQcVZm7eoylF2VBw5iUSbuR6lzMYk6W
+	 61MBr0o5twuMRsKZGMP38mnvvKzCG/wGkYfMlLhTn3wV9nyhO2vz68s+EzKFECc4uqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQjAUYL0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xpg3v70w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47A7E606A32C;
-	Sat, 26 Dec 2026 17:14:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0550D606A31F;
+	Sat, 26 Dec 2026 17:25:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQjAUYL0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A76221F000D9;
-	Sat, 26 Dec 2026 17:14:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xpg3v70w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5AD81F000DA;
+	Sat, 26 Dec 2026 17:25:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798305262;
-	bh=kD7RdwIY/cpA3MzeKN/3gF+QKd9OMuOcR15WEaBY/vo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bQjAUYL06RV/DGFaa0MVtcNSMNX2iX3Bw533mtAvToLTiWg7KJWvVMnfb98/XuQaw
-	 g1M5ZpVaC58q+39I9/v4gIJ17PNTPQFS2gdR1JE1lbXyfVnbEnX8nDNA2qRGVblmKY
-	 G/7OlovfwijeA4S3pN12IQPrYby4jZNe4MMmSZaLOCslOpAeJxSBLk6lfl59jJF+EI
-	 sfYId5W36U2cxSKAbg5XFWrPp/RaSdA3KMmwk/04iwDu1629PumcFwRiwPi8ZBXDEp
-	 ptG4xcBcO+KflCA+PvMI3zQHD+3qbTfA7B+Mg5N3sjjKVhDEG9MHd/zNsCKfPYrf6t
-	 QJTqIkAahEv4A==
-Message-ID: <sashiko-outbox-289115@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] pinctrl: samsung: Add zumapro SoC pinctrl
- configuration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Trijal Saha" <trijalsaha2012@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261226165841.95848-6-trijalsaha2012@gmail.com>
-References: <20261226165841.95848-1-trijalsaha2012@gmail.com>
- <20261226165841.95848-6-trijalsaha2012@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798305925;
+	bh=VqQlE8KOBAFP03LsuEzvtHMc9bWHezWWuUYKOdDA7zo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Xpg3v70waDjJ8yk6GHtikilftZbvK6jW/pRwtuBYfSNVa7XNlHbCRFJ3PxURTypLc
+	 uN254NoXBSUsv5rCkTKy2rfNO8zByj0cL5tXaBULG8b+NZL+tk+NrBOQUJAcsNRGMy
+	 Knwu1FSlrS994lyJ8g34JK66201OKKxjV4fzimF1/DBG7EzdUYRtuPB9P3M4S5PGrp
+	 f60oygtyU9oMb0D1xZIQHfwgjKjbed+JSJ8bTBCshNMBm+0Hs+KtRc5ZcNyXamtO1M
+	 MjddP7+LSF8aj7Bw0BKaKJe3woU+cteZATbqxSREFraV7wo4EwTwBusx7TT+phrjYr
+	 L0+YosfMeO6mQ==
+Date: Sat, 26 Dec 2026 17:25:20 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Mayank Raut <msingh2127@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: amlogic: Add SC2
+ peripherals pin controller
+Message-ID: <20261226-override-humility-8d2b1778ee70@spud>
+References: <20261222-sc2-pinctrl-v2-0-1c5966113162@gmail.com>
+ <20261222-sc2-pinctrl-v2-1-1c5966113162@gmail.com>
+ <20261223-bazooka-mantra-61d57d5ce88e@spud>
+ <CAEsGsFnOomk53qAh4h+Y7oBvnjXay-5hBZt3mmcQbpV6t3uVLg@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,117 +68,41 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 17:14:22 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="vIhFARFF5h6vdhY+"
+Content-Disposition: inline
+In-Reply-To: <CAEsGsFnOomk53qAh4h+Y7oBvnjXay-5hBZt3mmcQbpV6t3uVLg@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] pinctrl: samsung: active dev_pm_ops alongside syscore_pm breaks
-  sleep/resume
---
+--vIhFARFF5h6vdhY+
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit d8e9fcc25c0c6df24c45406df43414eba97bc33b
-Author: Trijal Saha <trijalsaha2012@gmail.com>
+On Thu, Dec 24, 2026 at 02:58:52PM +0530, Mayank Raut wrote:
+> On Wed, Dec 23, 2026 at 11:10:07PM +0000, Conor Dooley wrote:
+> > On Tue, Dec 22, 2026 at 09:08:20AM +0000, Mayank Raut via B4 Relay wrot=
+e:
+> > > +#define GPIO_TEST_N 86
+> >
+> > Is this an actual pin?
+>=20
+> Yes.
 
-pinctrl: samsung: Add zumapro SoC pinctrl configuration
+I would ack on that basis then, but for the request later in the thread
+to reuse.
 
-This commit adds pinctrl bank tables and wakeup IRQ chip configuration for
-the Google Tensor G4 (zumapro) SoC, along with optional syscore callbacks
-to save and restore bank registers around the noirq sleep phase.
+Cheers,
+Conor.
 
-> diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.c b/drivers/pinctrl/=
-samsung/pinctrl-samsung.c
-> index 05d7abd75af27..6124fa184530a 100644
-> --- a/drivers/pinctrl/samsung/pinctrl-samsung.c
-> +++ b/drivers/pinctrl/samsung/pinctrl-samsung.c
+--vIhFARFF5h6vdhY+
+Content-Type: application/pgp-signature; name=signature.asc
 
-[ ... ]
+-----BEGIN PGP SIGNATURE-----
 
-> @@ -1256,6 +1261,12 @@ static int samsung_pinctrl_probe(struct platform_d=
-evice *pdev)
-> =20
->  	platform_set_drvdata(pdev, drvdata);
-> =20
-> +	if (of_data->syscore_pm) {
-> +		drvdata->syscore.ops =3D &samsung_pinctrl_syscore_ops;
-> +		drvdata->syscore.data =3D drvdata;
-> +		register_syscore(&drvdata->syscore);
-> +	}
-> +
->  	return 0;
-> =20
->  err_unregister:
-> @@ -1276,6 +1287,8 @@ static int __maybe_unused samsung_pinctrl_suspend(s=
-truct device *dev)
->  	struct samsung_pin_bank *bank;
->  	int i;
-> =20
-> +	drvdata->syscore_resumed =3D false;
-> +
->  	for (i =3D 0; i < drvdata->nr_banks; i++) {
->  		bank =3D &drvdata->pin_banks[i];
->  		const void __iomem *reg =3D bank->pctl_base + bank->pctl_offset;
-> @@ -1331,6 +1344,9 @@ static int __maybe_unused samsung_pinctrl_resume(st=
-ruct device *dev)
->  	struct samsung_pin_bank *bank;
->  	int i;
-> =20
-> +	if (drvdata->syscore_resumed)
-> +		return 0;
-> +
->  	for (i =3D 0; i < drvdata->nr_banks; i++) {
->  		bank =3D &drvdata->pin_banks[i];
->  		if (drvdata->resume)
-> @@ -1374,6 +1390,30 @@ static int __maybe_unused samsung_pinctrl_resume(s=
-truct device *dev)
->  	return 0;
->  }
-> =20
-> +/*
-> + * For firmware that resets the banks in system sleep. This runs after t=
-he noirq
-> + * callbacks of the consumers in suspend, and before them in resume.
-> + */
-> +static int samsung_pinctrl_syscore_suspend(void *data)
-> +{
-> +	struct samsung_pinctrl_drv_data *drvdata =3D data;
-> +
-> +	return samsung_pinctrl_suspend(drvdata->dev);
-> +}
-> +
-> +static void samsung_pinctrl_syscore_resume(void *data)
-> +{
-> +	struct samsung_pinctrl_drv_data *drvdata =3D data;
-> +
-> +	samsung_pinctrl_resume(drvdata->dev);
-> +	drvdata->syscore_resumed =3D true;
-> +}
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCay/4gAAKCRB4tDGHoIJi
+0h5PAQDpBWcRFVR1PNaY1zukGSJKvdV0WbYmYGUHigZz3RPjjQD/ROl3wbQtN97p
+bqg7NgfoGlPyZsp3yIY4IIsgFfFNAgg=
+=uSKI
+-----END PGP SIGNATURE-----
 
-[Severity: High]
-Should the dev_pm_ops suspend_late and resume_early callbacks be skipped
-when syscore_pm is enabled?
-
-Because samsung_pinctrl_pm_ops still wires samsung_pinctrl_suspend() and
-samsung_pinctrl_resume(), zumapro runs samsung_pinctrl_suspend() both in
-dpm_suspend_late() (before consumer suspend_noirq()) and again in
-syscore_suspend().
-
-On s2idle, syscore callbacks do not run and drvdata->syscore_resumed stays
-false.  dpm_resume_early() then runs samsung_pinctrl_resume() after
-consumer resume_noirq() and overwrites consumer pin and EINT state with the
-stale dpm_suspend_late() snapshot.
-
-The early dpm_suspend_late() pass also calls gs101_pinctrl_suspend() before
-consumer suspend_noirq() arms wakeup interrupts, prematurely switching
-wakeup EINT filters to analog and writing a stale wakeup mask.
-
-On suspend-to-RAM, samsung_pinctrl_suspend() runs twice while
-syscore_resumed skips the second resume.  That calls
-exynos_retention_enable() twice per wakeup controller for one disable,
-leaking exynos_shared_retention_refcnt and duplicating register saves.
-
-Skipping the dev_pm_ops suspend_late and resume_early paths when syscore_pm
-is set would avoid both issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226165841.9584=
-8-1-trijalsaha2012@gmail.com?part=3D5
+--vIhFARFF5h6vdhY+--
