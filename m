@@ -1,57 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.90.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798317506;
-	b=qR43SMzJwsaObmSPG5yzNolOkHzowsOntC/TrJgCSCGhASwDyccfE1QC8VqDvHfxGkGl
-	 U1Q0Sj9LL6CesKMkuFeGZHv3EMUwWsBK7YnbjJ4cHtqUWdnF++cAe0PpxydD7hp3/KmUz
-	 MjgDtaxkef5C0fv1fa1ZPvMpLqKOdSbSFpsS5Pa3/HoNjvlhB7+f9Xrrxs64w0cP6CV7o
-	 xBXk+FACapXYtfnb9gZ5EZSwKuVbqUgr5mI38eCS9kgPf8KfLrSJ6T+k9sXb5axWSbcf/
-	 QbxFnbdPKZaHjWV34O3/lUEk3nAiBx5tnmd7yEvX1st32LFTwbYdynuRBQ9/4gYPHXw==
+	t=1798318123;
+	b=JSMgVoEUxXdQ6iXTVdzLl3FXwZKYeLthhbjzKHrvbucnKAmMYmmy4bXANGW6P+MakoU5
+	 pxRqf6CBHI/1o2q4fXbOO8Mp4RPh2uAQy23T+J8WI9fsrGwVRU+iBiLj5w0A18R6IpRXL
+	 /w6O7wPjMeqwMJOzcSoe2CXg2gexIt74tqMyrwla3vTwpnUevI6tAIq0uSqmRtVWpG5b3
+	 Bpbn73oqAXH33lZQwkJlrQWwdBKUszSvT5cPXpYJKCxfLIHJVX+UciTBrMfKSPV+Jxkqr
+	 ek5BmQuW5A8SkzPlKE3wR2jM/IqUJ8e2hpsqsHZAevXRd1jRj//dcu0poG4DJnOVwWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798317506;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ysNkPjnPZ+0rgRGek19w3YFPEAZpcTGrWIPMCZvXsIQ=;
-	b=mUg26F6sXQLHPhsG9WC7rm9MbGxH81cRAk1ThvcqqYNE1P1zkYVC0OYMraTde7F/biP3
-	 iKikeh7I4WkbZVaLRtO0x/FtiTJdHaLAx/5eMAaMfL+v+LmZi6MFHu9KeE2FSLodWvp5a
-	 kPcL10LtJmBrJd78KXqbGHpDWcKpcMzaDgOvJtKSH9uZ1xeFvxGuW+jumjflbIG3VRE2H
-	 MlDrqmclW8kuTQvKdX7jAyAMPa+CW/twl1cgALfqYcofFTpxXcN/T2aPOEW0PprWNzeEI
-	 I/bEK41zfuaWzPV86Zz+JQeDwCNlLJH6gQ0FYRYYyDhUvYvFtz00zY3CVNcUa+a3Xpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798318123;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Info-Out:X-Proofpoint-GUID:X-JNJ;
+	bh=zfzeFCfV8HC+LIZrly410psL/h5OnJxSpl+VTc5bpRc=;
+	b=1axPtEYm76tnBzbnarnvhhpMgvoDSYr/97pzcKbI9E32eVBdTlcFjLwoEhl5hMybDGLq
+	 mZ6J5iGuQZ12omVqQFDHXZ6PDme6gr7qIvueIYtRa+eNyrN0mwJU0Al2yRQ/Y5uEKTmHf
+	 28XiUkp1/AvlA9ZLnHzHNTJdtP4ZrXIQ561QK6UJ428QROrXvREf6vh1D+pcRjKN+J4C2
+	 Azv/z1KQ+nkjjjdCiaZKfhCGiVhW4eUI3nEAzkItYJTxE+Dw0IFfQCxdBQV46JiyxRURc
+	 PE3AW5xVK1mrZPmLjg86QwWPMKt6ueGrixkzCCqzWksVwDMEEnd8Isqg4QdgGNrDd6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRbQ4h4T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dxdmail.cc;
+	spf=pass smtp.mailfrom=dxdmail.cc;
+	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=dsC3bHF+;
+	arc=none smtp.remote-ip=57.103.90.231
+Received: from outbound.ci.icloud.com (ci-2006j-snip4-11.eps.apple.com [57.103.90.231])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8C8606A31A;
-	Sat, 26 Dec 2026 20:38:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85CEF606A31F
+	for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 20:48:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85CEF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRbQ4h4T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566891F000D9;
-	Sat, 26 Dec 2026 20:38:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798317506;
-	bh=ysNkPjnPZ+0rgRGek19w3YFPEAZpcTGrWIPMCZvXsIQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NRbQ4h4TVzn59ysWC7NJajRB1f85JV54EZxFYxJr/PHFNmd6l2Dk+xfDGJcnu+SxA
-	 uBr5caIU4Dr3TlpVF+VOOMwzcQN6kFvubqaLphrJuk3GiQdogZkv2YJVAtkTh/0Qi/
-	 +dbjE5jFluUd9KVaLvbQ8oExukHggcPHxpOsuJfiDokauwAzCYhIm5RNlxKs7NKXg0
-	 2+G1PBs6Ls02lS8diQqaakEhTPKzBJ7kMyX/WJaOnCazv8tZZx5MxUqwZdcFwV98px
-	 3NiMnHq7mkcuBXbq6UFpG7TDhRT/jLFbYcdDxaoS8VY8oO+x3iiHRfWW8PNY1mU2xV
-	 bJae8dCeP29vQ==
-Message-ID: <sashiko-outbox-289235@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] arm64: dts: qcom: msm8996-oneplus-common: Set USB
- to peripheral mode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vladlen Grachev" <webholt@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261226-op3t-boot-usb-v1-2-e1592444dcf2@gmail.com>
-References: <20261226-op3t-boot-usb-v1-0-e1592444dcf2@gmail.com>
- <20261226-op3t-boot-usb-v1-2-e1592444dcf2@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=dsC3bHF+
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-60-percent-10 (Postfix) with ESMTPS id B87C418001BC;
+	Sat, 26 Dec 2026 20:48:40 +0000 (UTC)
+X-ICL-RepId: 01a2b41c-dee2-74c2-9e7b-55f66aad7484
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798318121; x=1829854121; bh=zfzeFCfV8HC+LIZrly410psL/h5OnJxSpl+VTc5bpRc=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=dsC3bHF+n/UoNS5rqW4vnqq2NiWQ1ciF4mmrsuKHCSiaEtm+Mk3F1OJ+KGkKI7zVYyyoI/dvpOp2eJrziAbcc0GhuUrK2lYcypCAev2EJaa9beAyW0bEeI9PEA9hZdpH8pGubyTIaRiswCI38IkytQfgqV08uxUwCK1YxTbtOfi/wi0lmmsKje0mNZsS2YgRe93Df14JXXAdwSzVKeV6zq8mzM3jNB0uhrrEzM2nTFPz+5tQsjXQcKXGq810AvNksOEqpUJlTLAF9fGDpiPy1Jl2iRGHXhqwL6BOkP1DVtoMjNucJZP03HFYot/u/uUkSbVAAjDZzbafRG4omJqjpA==
+mail-alias-created-date: 1790174225171
+Received: from [192.168.178.181] (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-60-percent-10 (Postfix) with ESMTPSA id F3CCF18000A1;
+	Sat, 26 Dec 2026 20:48:38 +0000 (UTC)
+Message-ID: <3e0da81c-2a4a-4047-bba8-15b872370d77@dxdmail.cc>
+Date: Sat, 26 Dec 2026 21:48:37 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,33 +56,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 20:38:25 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] media: i2c: Add SK Hynix Hi-1337 image sensor driver
+To: Hans de Goede <johannes.goede@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
+ linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
+ <20261226-hi1337-v1-2-0304832682ab@dxdmail.cc>
+ <1cec0ad1-db97-4a86-bace-82edd9031608@oss.qualcomm.com>
+Content-Language: en-US
+From: Nizat Mikayilli <nacht@dxdmail.cc>
+In-Reply-To: <1cec0ad1-db97-4a86-bace-82edd9031608@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: 6O5QszfakWWkUcSnCx4mALSxzUV8ZOm6
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA4MiBTYWx0ZWRfX1djsMGuyMs0y
+ vSTMkgL1vMyoinUEPf20KiAqkegROKuJYBN0NEnpRCZexuaGgp6oNOQKo3XHQu5yXnQEGR00xq0
+ /l1nkAmUJLZVWxeVNVX4g05zJCI4zaQ2RPx1LhtfNyL1PVSmWKbHG3qkXRRTCAT0U/OXYh/NBWr
+ KczfqeWHQZgtmA6NY4qMCzP1Q31E7IyX3/B5T+cnUviXOn/TqIzIqRxrUtQxB0du/z/IStvBjeq
+ ynxHtz2j77FebjHkenQHr0AOEkMaa/GKfCgPSqWlTlIhjr0WwB+4/gQZQV87tSa6xqCJsodB8uB
+ G3TIJbpQNHwzWq6+BEUn2OLWCrB3DKQvuTcRd0SJXBZrks9ecsVzUOv3xhH4Y8=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA4MiBTYWx0ZWRfX6Yp5zPetTwUL
+ Dgi097zUMZKVdzs+vzkOTVqf1zROcT2tY+3xHM2hl6Z9Uk4D3KOm4FvkbH53/dVZPvTStISq+g8
+ 0Hle/0haxEcyM6wORVtcEYzbM5yiIqU=
+X-Authority-Info-Out: v=2.4 cv=Cv8q4X4D c=1 sm=1 tr=0 ts=6b302829
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
+ a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Lz8lNifEoAKVmCoaIBl5:22 a=BNv5N7yem5ZazZjAFbAa:22 a=b8iX37R2JA2j8srVOXgA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: 6O5QszfakWWkUcSnCx4mALSxzUV8ZOm6
+X-JNJ: AAAAAAABai/jBBVsqlgflxgHNsvfdXBp8U5X81ab3BhgqT0zZ3pDL0vwPuBuUYR5QY5yGx
+ 2YpWkTy0eYU37TUHNJmI8w9oAr7m8qWVmNMNSA/T6mPL/uE4S9N0n9Kat++7dLIfHv0vkt
+ PYoZ3pYxe25h0hBWCgyS2AAxB/3Q7vPexN1UxE3dhT8/SaXigFIuCKYpRVfJA2Ec++wuKI
+ DyoPaxsAUj7+yKjT9pE4h0B6J1Tfsg3ecwX15XFB3n8SIO7YzkIhftQ8TV3b4Mu0Yk/iC+
+ T63kNa5XKxVLlf4FWZP5VFGqjD7cj6Sm7Xpt0fuAigOaCDu3Ppl/3/5hm4gCSsu3L1otEE
+ Tz3zKEcXqFUZK5JjZM1SIa5wdJGU3YNImHrqKsBMzfDSBSl4b7snhvCJoc/yeO6f++c0tK
+ QPmM03jXinJPOZP2OOcar5qZzXKKLBz2yB+2rFC22+HtHo1kKmNPeTFgGS1KqxWox9W5Wa
+ VFBaOyfYzYd40nZg5C2ZkR9AfWN/YZGsXc0wXfL6VuWXKcPYg0W73YZ7BGorh3sFqTlPmS
+ 0LIKJjKdUmG/aqlqe4vwhQSLH7pTJWKXX+374s3wh8SMNqc+/T+Rt5XV9WW3HgFvFdX8hs
+ QCsevbvIV1RI5LDOcalsuNRdFeC3M/g0mR5v+1EMboD+7hldf2b+VNQ4Rq0rXjRnZ6paAr
+ /UxDTjUJ+QXVR+BrYx7PpnlgHXz9XHYdy0DDqEKVqUcFAi+x+z8ev/Y2OVvPAhX9tFiVgB
+ 2Lf/T8MLMzg9hqNmNuc4iziUfgAr99W8GwwLZKVfSQuspnmHBJAGYgjZgwtNe+03XHPHfP
+ X2vYRFQAb6OFBUkMuHhEZV+iwk8xtBvtfgIpsampS5hXhUGtN4f3HLivgGA/15ALZCNy7z
+ GJc3PVhKttpX3rUbX2H8LQxh96tiZ/m35aRvf4FxmAZUnrzwz+xyKNX5hiR6OG7rfoRQww
+ sT8diTdIiWaBRgaDFW7P36hM7a4ld8PUFvelst9OrbyAw7XVqEqKvEuWPWGZgLEIDiXgfi
+ oReqj0ih/acSTH/bT5QZztaJWJZo2zBshyknYtTTt/HkJnUOJ3NKptS9KSACkcs4mBl+9A
+ enWJ4kd8A3z1rp4btUZQZwu1TnT6HzsuPQuYeH21dpmGMG/f5bjdwb6fbi+89sqxHVG3Rt
+ bPJUH1pJE/nL3u+st+ZsQaFNRGODZ4EhmYwEkHndm9uODHT+A8Ygv9roXymjrf1jjXDP7+
+ qgzs1b1ppYG9Lsg5aNp164fV/L34p1379X3dQh8NetHh4uoWwJemdwAm24y46d+2jN6o+R
+ waVfmRB4Y+RfjEfiU3t6NPvwqNPbl+WeqGOwhjEjFnPH1DXgg=
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: qcom: missing Fixes trailer for usb3_dwc3 dr_mode
-  fix
---
+> So despite the merging of the v4l2-ml-sensor helpers not being a done
+> deal yet, I hope you can give converting your driver on top a try.
 
-commit 0798a4dae2672dc3f094796cc7a62d89cc206253
-Author: Vladlen Grachev <webholt@gmail.com>
+Hi Hans,
 
-> arm64: dts: qcom: msm8996-oneplus-common: Set USB to peripheral mode
->
-> There is no upstream driver for the FUSB301 Type-C controller, so nothing
-> reports the USB role to the DWC3. Left in OTG mode it comes up as a host
-> and the phone never shows up as a USB device. Set it to peripheral mode,
-> as other Qualcomm phones without a role switch do.
->
-> Signed-off-by: Vladlen Grachev <webholt@gmail.com>
+Thanks for the quick look. Sure, I'll convert it and test it on the tablet.
+If something doesn't fit or breaks, I'll write it in your thread.
 
-[Severity: Low]
-This fixes USB peripheral mode on OnePlus 3/3T, where &usb3_dwc3 was
-originally added without dr_mode.  Should this include:
-
-  Fixes: 5a134c940cd3 ("arm64: dts: qcom: msm8996: add support for oneplus3=
-(t)")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-op3t-boot-=
-usb-v1-0-e1592444dcf2@gmail.com?part=3D2
+Best regards,
+Nizat
