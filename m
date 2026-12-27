@@ -1,118 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798360492;
-	b=sZ45QtLh10WCzamxO5R/06mYjCcAptoZlH6cubx06xODG+poaEQ8S7DW3v78GEj46nwA
-	 cFxQMb+lYXDejbzVe/d48PDINDlu3Yb1/ZViiPZOhrnFR3giqN8Pyn1a/jNtMCXRnnyZm
-	 dwg+83qFxykISMV1jhc+88r7K7VNEgMUvMdk2jGGzO9PMybMWRA76b0epXa65dmxhDj2R
-	 tVAhJHTHyrlPL/V2to7JqWFDHsMl3nWi7PuREy4LgmiFzByKCTGgm7WNQx3HWajLvTmAH
-	 bDoj7zXhlwjM3jZYVoA1sxCCZlLpliMaRO7CnwD+HIXg/qKIgGzyFnwzCCUy2XPaa9g==
+	t=1798361205;
+	b=JBThK1t0BnvMyP6MGTvNU6PfUUJqcPYho0gEr7+61m33WxsA9HyJuus1We7AV6fBWIK+
+	 YU3T/Z0XTHWA+VypOl6KBym85XIMBbUxepgKhzAe+zPqXxvkg/tzSHbO5WRCrDK/P/ebQ
+	 OIVITDR4W9HolEMtf7Z2ErJCZXCwYqRXQVNhnCMhZwXOITsB8UppofF9TXpqSixQC7G6B
+	 9ztRctYA9r6c18xibFZvmXF28c95ylU0XI6dqIQivxFQhImUIJwLJEIMUn8YeOy9kypA/
+	 27l69ZzBjX0ntADVlxrmxAF9FUL58G35DGGcrZ5CdNsAlbb6lqb1+DUddrZWnJhzA/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798360492;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=43r1+JDxLqvvwQfYs1/Bfgj7fWxcqVv2ecA3ZOCzAR0=;
-	b=Zs632f+lWllK16wxrNfizbe17zgpzeQ42rC2Qrvkfdl1YRxG6oLPMr3CmVCjUXp4IZ81
-	 YCdfoT3MJVzU5enS9sBodHjHQhHl2L95hXfWIvoCu35nQqIOEVsYEX6H+/M8BLkDptg1s
-	 RYrOfZwTQBx1YYcKcgcW+ev9lPT2F9TpXX8yLK8VGg+w2mZ2RDRQHtOhhhvbbbMUKMAfO
-	 CCpbJ2hngujtpnW2elgj4AbgIC70lpWrqZ+8Efq3eKoQkSJGotbFEoj4MwUEDcX7V0Tgg
-	 8E4rHFAVbG13BTlyUzbT32ileYMk3ZcCRmAWPCl1JGXTQPROvXTMyixm855+iNtAxeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798361205;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Frgc5623AWz/9D5BXDM39KkDzUDoaGAdSOnvbJegl80=;
+	b=ZoSBXmqMvJ5pNFeOIZoyvSzrOqzrDpZ356ijknMW1qpgBlkWmVoRxGCr3OjMoAMXGCXA
+	 uFR2hzFxEL3dJEHeIh9OwbO9cTD2rvVnA7dHBd5Nl10G6lCQ/IEqbjb5UZRsV/+s+pAzx
+	 r/3rjaTAdKprWJqD+RhtyD/PAmhJpkmAIq7hX3QQfCTnaRd+lZ6ei2d4xJCz7G3Em9qAI
+	 TSzmIVn1UWMDa/Lo6hcqTwmA4Jl8iOuDU2x3boE0hvC/C7PB0NF7qC6ObOkJyIXG/w+6J
+	 Kog9N85juqU9yy3fJImRwY3jtW3gRIZW/a3JKdM+bDcR/Cv6+AsocquMR75kXwITxPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=DUcpt+jJ;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=uaKS7VVa;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pnoJEwyg;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TvARGqZu;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B32606A32A;
-	Sun, 27 Dec 2026 08:34:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31B32606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670DA606A321
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 08:46:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 670DA606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=DUcpt+jJ;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=uaKS7VVa
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1798360481; bh=43r1+JDxLqvvwQfYs1/Bfgj
-	7fWxcqVv2ecA3ZOCzAR0=; b=DUcpt+jJ8cgLwi7CJvEE+UIhGmP3YbpUndV+Po1MqMgQJMwxQ7
-	55IB1C1px+XiMVvLltD3N+8Iedt8A3EI/TCQ==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1798360481; bh=43r1+JDxLqvvwQfYs1/Bfgj
-	7fWxcqVv2ecA3ZOCzAR0=; b=uaKS7VVaXtcPwBMTRdr02g4/Whe+8uFldF5gTwDjiGVK/wPCdt
-	tSd0jp2Bh/7S1yO8wZKRMSPjfvhyV2JIEKgUAlpNli6iLmZmpSqgz/ytHIItjl0yDIRTCL5rqx3
-	BX5U3emczWP1HKljK5LdY3J7euQM842iLh3jeIQshPaIRiggnsqLpbRqgxuNUHn0/wD1okrUByq
-	ebAo4EIzZyxPfIGIFlPJXu4GgIjQNSZm/DdfTC76gScsInrjEwFJ5yi9SJVkr8V8qo3gRlcBG/F
-	ylF90GzZYAzOvp4GflbnYnAWpZmVryZ3AHgzX1HZkxSZi52UsEJpWkLY5gnJjIRrg2g==;
-Message-Instance: m=1; h=sha256:1LLqaTN3TCxbj9lHAYwnq3YAXJcO+i7qgFZ4uJxb
-	ka4=:W0cqDByJ7N5OdqTg0H0DyPyUzdR5Fx+qKvlnCs/AP/A=;
-DKIM2-Signature: i=1; m=1; t=1798360481; d=mainlining.org; mf=PGJhcm5hYmFz
-	LmN6ZW1hbkBtYWlubGluaW5nLm9yZz4=; rt=PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFuZGVy
-	c3NvbkBrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtl
-	cm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PH5wb3N0
-	bWFya2V0b3MvdXBzdHJlYW1pbmdAbGlzdHMuc3IuaHQ+,PGJhcm5hYmFzLmN6ZW1hbkBtYWlu
-	bGluaW5nLm9yZz4=,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWFybS1t
-	c21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PHBo
-	b25lLWRldmVsQHZnZXIua2VybmVsLm9yZz4=; s=v2-ed25519-20261206:ed25519-sha256:
-	WwSd0e6GtqJHGKfucqp0W9b/PyJ1jUvSSsyqEWV4zGXhrFSVlIDj68JEIDyJeMiHbI/GJbhj
-	EE+CDGF0sCCPCw==|v2-mldsa44-20261206:mldsa44:tCNQF7kbQTOxc1Zv4jToTL1SjXEh
-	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
-	Y4+ZsL7h5fwAAAAAAAAAAAAAAA8jNEU=|v2-rsa-20261206:rsa-sha256:Uqwmlj3sdqnO
-	P7r27FaD+7H1gvnd2en/osI1bqiYZtNLCo+geynh7az43RtvsWxlFJR8vtdaD46G6aZZ3p+X
-	pd6rWKFz496hvyjVeJBz0+bFZ8zZaWspFcVbIY3IQz1zgBwVZBBUfFPniJRjeF+/XmeapodV
-	UGLLyxR4W97qn2e0BvVmKcyd4zKXBPeFyi/KuQ5zxYhznXPCZhKuleLdIe4qM4LHfZbehU+p
-	BimuCPM/DHg1LUJzNE8vNM8aO86ttPoUw7IUCgxF8GlLI2bxGhe5OIp1ctayGtG2VY2I/piJ
-	E9GDTmGw3OxwKNamJSxjPb6Ht6VxY1xZEC8pqegbnA==;
-From: =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>
-Date: Sun, 27 Dec 2026 09:34:28 +0100
-Subject: [PATCH 2/2] arm64: dts: qcom: sdm632: Add device tree for Xiaomi
- Redmi 7
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pnoJEwyg;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TvARGqZu
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BR7v54H1555867
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 08:46:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=Frgc5623AWz/9D5BXDM39K
+	kDzUDoaGAdSOnvbJegl80=; b=pnoJEwyg+AkuhpEPe7QZ+0/qLu/eneGhLNuQOe
+	e3xH1a6fRyielqbLChPkbpe7w2ywAmztPKxBftIVM5CTrp5JKzbxJ/TVPM9NPYNL
+	qJsxcZPd7F6s4Hh/T7QK4cXjWZSbzYCNguxufpO3BgQqPw8IBzLnhe8ZlE631KaB
+	a4H/wSNKbNbC4OG/WIvtXWc7MF4oVwT1hhhCQeXwTcddl2lZX++QZdyd7yDg5hXk
+	aGUr3ANv4QvMdASEhoJrNkd6cSlV+yNcSJS2NMVcychdaW0PljaxIvZz8D9UK/Rp
+	x4LPPklf0QQARijeh3ooLd5HC+ahk9PQ2Jg3CrqSK2Q1slBg==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5ns2627-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 08:46:43 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93909014c85so911393485a.0
+        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 00:46:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798361203; x=1798966003; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Frgc5623AWz/9D5BXDM39KkDzUDoaGAdSOnvbJegl80=;
+        b=TvARGqZuSXsothq5EQYIy4Qi4CymMWnD/aBT23qqluE0YKvRxOLlhMX1r3F23k/lgM
+         rPzODG3teO+btdvHMJ/BjMfxPFfZO/z8Hb8YX6CL2z8VpJ8vRny0nTYK255+Wv7TcxTC
+         +vsJ3R+S/+ru10bGJH+MYn8zk4G7snWhAuvccgIrziN2/rkULSCkqDNYrJcwF0VJILD8
+         5MlRYeUnSzgBhKM+bADUtK6cQPBamHK+QN4YjD99G3lSsWtmqjIf2rVCmhYCi9vs3p/G
+         DeVzSGEf0VN/G9YFAke+4g1TI1XC9PN0b7BqARoo/LCLCU5n4Kq8VQyomHI1VORbPvfF
+         sYYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798361203; x=1798966003;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Frgc5623AWz/9D5BXDM39KkDzUDoaGAdSOnvbJegl80=;
+        b=exjrkGirWmzEaqp6QASS9OI/A8vTu593Wdb/6qnIEKKbnfyi2lbtlOk8pwKdo/vXAz
+         gveMWmjVTaxJldYCd/3Y7yMdI3Kp/tMLsUhSBu2xi02Oiesd9uqoGyw8t7i1dbNDmVFU
+         3MoGpv5MlOfLMgruxtsgNYRTYnbIXNzmtmf+Ws+5jOUU2/Hx68ui8Qd+oPQiJZhzcoeM
+         iWlKp14X+7Y5I0l8k3at8HskGiCy7D0RYSr3UvVqyyvxQZXT6ismBHDah7PeRCFeR2/Z
+         brb99Nkv+lg9MeNH2rjGdkws6P2JeqmLHWz9mAQgrEN0WxVfBIeERRpkR3j9Z4nJMGkX
+         l/nQ==
+X-Forwarded-Encrypted: i=1; AL+hErECPqAVqMYNIjaXcPvL4++k0fWda1/Bj4UbUGW4Sjh7lt9LpD9olWLeL+W8dUwT9ms9mG9PtXrdi1IH@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbSmTqqBS0iPTY1skpPfa4UEgS3ns0zZ75ow7whfR3ORIJWXBO
+	6JMjm0RqXyD9muwnnlbqDQRTAwHkSbCRoGa0R9eN1JJfWaDN4EogUX+JKfVx9j0aCwULgjSHDmh
+	pJ922MuWmUwZw6Aw8Xw3+x93nPPkOynkC3zbuHvD7ewy2ZiBDzE6rnvofCiWe2vO8
+X-Gm-Gg: AZFdTZd48EcFcwWEGRy6+T2iSlijjwJgUokXb2uEqrZm/c5vcD1exgP5aKoEtAmA6JY
+	wQNMVm/jKiHWluRrdKaGfXH0PElW60ODlTbVXBSakVcetN6MtYnBC4BScRl1/jbh9HduW+o16nV
+	oKz96pFpJ5YRz7tJUATZvnY5m6jI/nk8and5kyoaUtv8cini6l+rGICRoieMnm/nDJwGADjZFK0
+	1GrGavyV3AKv5M77Np8n/BqO8ryrmsGKBBuEwH+BEbVCbKOgvYOm4rlru5tUd5hMICkKyCfKVMh
+	Lo3BqQJ8uNl0usJkrxIHGXZKn78+rxy4ujWuCHLdJpbGLB6sj3oyuwAQ6EBsnYScmxDFqkS7MXE
+	BhCcNWJqSp70FvoxVujsD4qcJ4eaMBCLIrLF29SMXO0jieaxgINbC5ZMyWQhEQ1t+CaZTIHnwYi
+	LF7wT+ryUPOJVx7SB8rQXK0OLrJLTCPZLHVyR0kPsOse9vTJoSFmS51+FHQNbkpqsA+7a5Qf2u
+X-Received: by 2002:a05:620a:4c96:b0:94a:9a6f:a9d2 with SMTP id af79cd13be357-9562cbada5cmr2045032785a.46.1798361202847;
+        Sun, 27 Dec 2026 00:46:42 -0800 (PST)
+X-Received: by 2002:a05:620a:4c96:b0:94a:9a6f:a9d2 with SMTP id af79cd13be357-9562cbada5cmr2045030685a.46.1798361202343;
+        Sun, 27 Dec 2026 00:46:42 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c6a0bf3dbdsm17072521fa.25.2026.12.27.00.46.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 00:46:40 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: [PATCH 0/5] remoteproc: qcom: Feed the SDM845 SLPI IMU its CLKIN
+ clock
+Date: Sun, 27 Dec 2026 10:42:30 +0200
+Message-Id: <20261227-sdm845-imu-clk-v1-0-13d6b5290782@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -123,397 +117,119 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261227-xiaomi-onclite-v1-2-be74722d614f@mainlining.org>
-References: <20261227-xiaomi-onclite-v1-0-be74722d614f@mainlining.org>
-In-Reply-To: <20261227-xiaomi-onclite-v1-0-be74722d614f@mainlining.org>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
- ~postmarketos/upstreaming@lists.sr.ht, 
- =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798360469; l=8536;
- i=barnabas.czeman@mainlining.org; s=20240730; h=from:subject:message-id;
- bh=W0cqDByJ7N5OdqTg0H0DyPyUzdR5Fx+qKvlnCs/AP/A=;
- b=vecWqKu0ep/DFfJP3cPdQYK6tEWwQGPlrtDzLKiyCts2axAbXcbYkyVQOcjo59MqydJsmJ3br
- RIsv61snCLmCIT23lLgfgNe5WJ3gATo1j61ogqT7y/0BeZrisGqFFex
-X-Developer-Key: i=barnabas.czeman@mainlining.org; a=ed25519;
- pk=TWUSIGgwW/Sn4xnX25nw+lszj1AT/A3bzkahn7EhOFc=
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAHbPMGsC/y2N227CMBAFfyXyM5bi9foSfqXiwbteg1sCNE6qS
+ oh/ryk8jjRnzl01Wao0tR/uapGf2ur10sHsBsWndDmKrrmzghG8AQi65Tmi03XeNJ+/tE8Uhcw
+ UQEbVR7dFSv39D34cXtw2+hRen5W3scj31p/Wl6ZuaeVT/9kPwQTnMcYxTEzFJvQCKRAAGhyzk
+ LdSzITTs0OpiebrPNe1DxGIHRXDBjJyij6LzegKW4shRGMt5OxQHR6PPwc5l8z0AAAA
+X-Change-ID: 20261227-sdm845-imu-clk-6ab8eb1972e0
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Mike Turquette <mturquette@linaro.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org,
+        Xilin Wu <sophon@radxa.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2651;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=vUs5VB5KOfR8w03M+ATvphK31DGlLKq3aeMgVXUck34=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMNBnM/pd4VCTf3GS/4sx9jWDkb/zF3wrZm34I
+ 18v5NSeB76JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazDQZwAKCRCLPIo+Aiko
+ 1czFCACF7uCjbPTZXX/nUqPlEiL87HpRpw6ddyhhr7N32kjQTKm0C8J9FIOpoj0tJEOyRclgDA7
+ p9HGBq3bZfoPu1QOoV6svosdlbLSGNy20i5RvoApI9SBqG4tuTVzEaRj6qYWn4qhYyA4ZM+av2p
+ oCqi/jlZZmC8FN+IL6x9Inqev9TQH5nFyAW9fB4Y6mh7vSQFvFvudIeBZ02PAlpAaLPVqI0yKQ+
+ oo+uTp9a3xGgOqKKElA0wia5gEXU5fKUxS0r4MxXY2qFJaDPWi3B20+0D34ZMGOqihqyMaqHmjO
+ QsZxP1YlZIK++mhvR+Z15LWikIOic65bMXcnqpJyM37uP70F
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDAzNCBTYWx0ZWRfX2EXfKaxsOhPk
+ ZG3OlwO1y16cuxT5hwrrhkCPDUorJqzbHVXhw0/fmCFZwkBC0FQCi6ILwHyvh+myDfiXvSDcfgF
+ H2D+gEFQxXTrGNGkC62dcbsirtKefV0=
+X-Authority-Analysis: v=2.4 cv=NIFAaE6g c=1 sm=1 tr=0 ts=6b30d073 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
+ a=ksxQWNrZAAAA:8 a=EUspDBNiAAAA:8 a=W6ECqNH7cMBAUVYJp3cA:9 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22 a=l7WU34MJF0Z5EO9KEJC3:22
+X-Proofpoint-GUID: krYxgIbcT9sbGk6vnCM_blpu-hOOHtN6
+X-Proofpoint-ORIG-GUID: krYxgIbcT9sbGk6vnCM_blpu-hOOHtN6
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDAzNCBTYWx0ZWRfX6f/EeE50U2h6
+ LNlSYb8upz3YJtvXs/iLLYlqjmJNHQuosqRlF+JwD5KYrUm+fqGKzdhm6KCWVWw1+MajSiQysPM
+ YYPpL/UJqwWjatiJXMQr+6PIcX0vIwBnXa5ShY6EtpJx1Zpgdrzo/SglhS21BZs0EQUOrH7hzYG
+ NIIUbzMOOoBz7BQAWrCzTqYII8Db/d39TYU3Y7N6dYoP9M4EEit1vIDBILnZO7u5wte+L9nJWMx
+ /77uXf9Px0K8AIIlh2S2D6PZXxUd6Xbm9wBAxUuyiYk87SiyOUGLTNmwe70o5GjJ2YbNBhtZGak
+ dx7VryCEDqSYoyLnpcu6nxq5heT6bsM5epU71xDIymnp6Xp1zqANu87C8egtOLG6W1T8QixYh5Z
+ 5hXVNKgI1YVlGDdA4tF0wAvxw0ouCzohjfk6A9l7YgDUC+t9XMtMA/bsEqqNplJKa5EU9rJJUjT
+ lBgDxZtjmzp5iJL+aGQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-27_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 lowpriorityscore=0 spamscore=0 phishscore=0 priorityscore=1501
+ suspectscore=0 adultscore=0 clxscore=1015 malwarescore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612270034
 
-Add devicetree for SDM632 based Xiaomi Redmi 7.
+On RB3 the SLPI firmware always programs the onboard ICM-42688 IMU to
+run from its CLKIN pin. Without a clock there the IMU initialises but
+never produces samples, and the firmware can't enable any GCC general
+purpose clock itself, so the clock has to come from the application
+processor.
 
-Signed-off-by: Barnabás Czémán <barnabas.czeman@mainlining.org>
+Let the PAS driver keep a clock described in an imu subnode of the SLPI
+running while the SLPI runs, routing it out through the pin states of
+that subnode, and use it on RB3 to feed the 32 kHz sleep clock from
+gcc_gp1 to GPIO78.
+
+The IMU pin carrying CLKIN is shared with INT2, and switch 6 of the
+board DIP switch (IMU_EXT_CLK_TOGGLE) connects it either to GPIO118 (the
+default) or to GPIO78. The IMU only produces samples with the switch set
+to GPIO78. With the navigation mezzanine the onboard IMU is disabled
+through switch 5 (ONBOARD_SENSORS_DISCONNECT); the IMU on the mezzanine
+is handled by the Linux driver and doesn't need the clock.
+
+Enabling gcc_gp1 from the sleep clock takes up to ~210 us, longer than
+the 200 us branch timeout, hence patch 1. Xilin's series [1] also
+reworks this timeout, scaling it to 3 cycles of the branch clock, but
+for gcc_gp1 that keeps the 200 us floor while the enable takes about 7
+cycles.
+
+The series depends on Xilin's clk_rcg2_calc_mnd() fix [1], without which
+gcc_gp1 can't be set to 32764 Hz. Sensors on RB3 also need the SLPI
+fastrpc fix [2] at runtime.
+
+[1] https://lore.kernel.org/r/20260406-clk-qcom-gpclk-fixes-v1-0-7a14fe64552d@radxa.com
+[2] https://lore.kernel.org/r/20261227-sdm845-slpi-v3-0-7c8e1e575302@oss.qualcomm.com
+
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/Makefile                  |   1 +
- arch/arm64/boot/dts/qcom/sdm632-xiaomi-onclite.dts | 343 +++++++++++++++++++++
- 2 files changed, 344 insertions(+)
+Dmitry Baryshkov (5):
+      clk: qcom: branch: Increase the halt check timeout
+      dt-bindings: remoteproc: qcom,adsp: Describe the SDM845 SLPI IMU clock
+      remoteproc: qcom_q6v5_pas: Enable the SLPI IMU clock
+      arm64: dts: qcom: sdm845-db845c: Feed the IMU CLKIN from GP1
+      arm64: dts: qcom: sdm845-db845c-navigation-mezzanine: Describe the IMU
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 61659615615e..60bd3e7a9fe3 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -399,6 +399,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sdm630-sony-xperia-nile-pioneer.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sdm630-sony-xperia-nile-voyager.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sdm632-fairphone-fp3.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sdm632-motorola-ocean.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= sdm632-xiaomi-onclite.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sdm636-sony-xperia-ganges-mermaid.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sdm660-xiaomi-lavender.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sdm670-google-bonito-tianma.dtb
-diff --git a/arch/arm64/boot/dts/qcom/sdm632-xiaomi-onclite.dts b/arch/arm64/boot/dts/qcom/sdm632-xiaomi-onclite.dts
-new file mode 100644
-index 000000000000..5e31abb47556
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/sdm632-xiaomi-onclite.dts
-@@ -0,0 +1,343 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2023, Barnabas Czeman
-+ */
-+/dts-v1/;
-+
-+#include <dt-bindings/arm/qcom,ids.h>
-+#include <dt-bindings/leds/common.h>
-+
-+#include "sdm632.dtsi"
-+#include "pm8953.dtsi"
-+#include "pmi632.dtsi"
-+
-+/delete-node/ &cont_splash_mem;
-+/delete-node/ &wcnss_fw_mem;
-+/delete-node/ &adsp_fw_mem;
-+/delete-node/ &qseecom_mem;
-+
-+/ {
-+	model = "Xiaomi Redmi 7";
-+	compatible = "xiaomi,onclite", "qcom,sdm632";
-+	chassis-type = "handset";
-+
-+	qcom,msm-id = <QCOM_ID_SDM632 0>;
-+	qcom,board-id = <QCOM_BOARD_ID_MTP 0>;
-+
-+	aliases {
-+		mmc0 = &sdhc_1;
-+		mmc1 = &sdhc_2;
-+	};
-+
-+	chosen {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		framebuffer {
-+			compatible = "simple-framebuffer";
-+			memory-region = <&framebuffer_mem>;
-+
-+			width = <720>;
-+			height = <1520>;
-+			stride = <(720 * 3)>;
-+			format = "r8g8b8";
-+
-+			power-domains = <&gcc MDSS_GDSC>;
-+
-+			clocks = <&gcc GCC_MDSS_AHB_CLK>,
-+				 <&gcc GCC_MDSS_AXI_CLK>,
-+				 <&gcc GCC_MDSS_VSYNC_CLK>,
-+				 <&gcc GCC_MDSS_MDP_CLK>,
-+				 <&gcc GCC_MDSS_BYTE0_CLK>,
-+				 <&gcc GCC_MDSS_PCLK0_CLK>,
-+				 <&gcc GCC_MDSS_ESC0_CLK>;
-+		};
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+
-+		pinctrl-0 = <&gpio_key_default>;
-+		pinctrl-names = "default";
-+
-+		key-volume-up {
-+			label = "Volume Up";
-+			gpios = <&tlmm 85 GPIO_ACTIVE_LOW>;
-+			linux,code = <KEY_VOLUMEUP>;
-+		};
-+	};
-+
-+	reserved-memory {
-+		qseecom_mem: qseecom@84a00000 {
-+			reg = <0x0 0x84a00000 0x0 0x1900000>;
-+			no-map;
-+		};
-+
-+		adsp_fw_mem: adsp@8d600000 {
-+			reg = <0x0 0x8d600000 0x0 0x1400000>;
-+			no-map;
-+		};
-+
-+		wcnss_fw_mem: wcnss@8ea00000 {
-+			reg = <0x0 0x8ea00000 0x0 0x700000>;
-+			no-map;
-+		};
-+
-+		framebuffer_mem: framebuffer@90001000 {
-+			reg = <0x0 0x90001000 0x0 (720 * 1520 * 3)>;
-+			no-map;
-+		};
-+	};
-+
-+	vph_pwr: regulator-vph-pwr {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vph_pwr";
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	__symbols__ {};
-+};
-+
-+&hsusb_phy {
-+	vdd-supply = <&pm8953_l3>;
-+	vdda-pll-supply = <&pm8953_l7>;
-+	vdda-phy-dpdm-supply = <&pm8953_l13>;
-+
-+	status = "okay";
-+};
-+
-+&i2c_3 {
-+	status = "okay";
-+
-+	touchscreen@14 {
-+		compatible = "goodix,gt1158";
-+		reg = <0x14>;
-+
-+		interrupt-parent = <&tlmm>;
-+		interrupts = <65 IRQ_TYPE_EDGE_FALLING>;
-+
-+		pinctrl-0 = <&tsp_int_rst_default>;
-+		pinctrl-names = "default";
-+
-+		reset-gpios = <&tlmm 64 GPIO_ACTIVE_HIGH>;
-+		irq-gpios = <&tlmm 65 GPIO_ACTIVE_HIGH>;
-+
-+		VDDIO-supply = <&pm8953_l6>;
-+		AVDD28-supply = <&pm8953_l10>;
-+
-+		touchscreen-size-x = <720>;
-+		touchscreen-size-y = <1520>;
-+
-+		status = "disabled";
-+	};
-+
-+	touchscreen@38 {
-+		compatible = "edt,edt-ft5406";
-+		reg = <0x38>;
-+
-+		interrupt-parent = <&tlmm>;
-+		interrupts = <65 IRQ_TYPE_EDGE_FALLING>;
-+
-+		pinctrl-0 = <&tsp_int_rst_default>;
-+		pinctrl-names = "default";
-+
-+		reset-gpios = <&tlmm 64 GPIO_ACTIVE_LOW>;
-+
-+		iovcc-supply = <&pm8953_l6>;
-+		vcc-supply = <&pm8953_l10>;
-+
-+		touchscreen-size-x = <720>;
-+		touchscreen-size-y = <1520>;
-+
-+		status = "disabled";
-+	};
-+};
-+
-+&pm8953_resin {
-+	linux,code = <KEY_VOLUMEDOWN>;
-+
-+	status = "okay";
-+};
-+
-+&pmi632_lpg {
-+	#address-cells = <1>;
-+	#size-cells = <0>;
-+
-+	status = "okay";
-+
-+	led@1 {
-+		reg = <1>;
-+		color = <LED_COLOR_ID_WHITE>;
-+		function = LED_FUNCTION_STATUS;
-+	};
-+};
-+
-+&pmi632_vib {
-+	status = "okay";
-+};
-+
-+&rpm_requests {
-+	regulators {
-+		compatible = "qcom,rpm-pm8953-regulators";
-+
-+		vdd_l1-supply = <&pm8953_s3>;
-+		vdd_l2_l3-supply = <&pm8953_s3>;
-+		vdd_l4_l5_l6_l7_l16_l19-supply = <&pm8953_s4>;
-+		vdd_l8_l11_l12_l13_l14_l15-supply = <&vph_pwr>;
-+		vdd_l9_l10_l17_l18_l22-supply = <&vph_pwr>;
-+		vdd_l23-supply = <&pm8953_s3>;
-+
-+		pm8953_s3: s3 {
-+			regulator-min-microvolt = <984000>;
-+			regulator-max-microvolt = <1240000>;
-+		};
-+
-+		pm8953_s4: s4 {
-+			regulator-min-microvolt = <1036000>;
-+			regulator-max-microvolt = <2040000>;
-+		};
-+
-+		pm8953_l1: l1 {
-+			regulator-min-microvolt = <975000>;
-+			regulator-max-microvolt = <1050000>;
-+		};
-+
-+		pm8953_l2: l2 {
-+			regulator-min-microvolt = <975000>;
-+			regulator-max-microvolt = <1175000>;
-+		};
-+
-+		pm8953_l3: l3 {
-+			regulator-min-microvolt = <925000>;
-+			regulator-max-microvolt = <925000>;
-+		};
-+
-+		pm8953_l5: l5 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+		};
-+
-+		pm8953_l6: l6 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+		};
-+
-+		pm8953_l7: l7 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1900000>;
-+		};
-+
-+		pm8953_l8: l8 {
-+			regulator-min-microvolt = <2900000>;
-+			regulator-max-microvolt = <2900000>;
-+		};
-+
-+		pm8953_l9: l9 {
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3300000>;
-+		};
-+
-+		pm8953_l10: l10 {
-+			regulator-min-microvolt = <2800000>;
-+			regulator-max-microvolt = <3000000>;
-+		};
-+
-+		pm8953_l11: l11 {
-+			regulator-min-microvolt = <2950000>;
-+			regulator-max-microvolt = <2950000>;
-+			regulator-allow-set-load;
-+			regulator-system-load = <200000>;
-+		};
-+
-+		pm8953_l12: l12 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <2950000>;
-+		};
-+
-+		pm8953_l13: l13 {
-+			regulator-min-microvolt = <3125000>;
-+			regulator-max-microvolt = <3125000>;
-+		};
-+
-+		pm8953_l16: l16 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+		};
-+
-+		pm8953_l17: l17 {
-+			regulator-min-microvolt = <2850000>;
-+			regulator-max-microvolt = <2850000>;
-+		};
-+
-+		pm8953_l19: l19 {
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1350000>;
-+		};
-+
-+		pm8953_l22: l22 {
-+			regulator-min-microvolt = <2800000>;
-+			regulator-max-microvolt = <2800000>;
-+		};
-+
-+		pm8953_l23: l23 {
-+			regulator-min-microvolt = <975000>;
-+			regulator-max-microvolt = <1225000>;
-+		};
-+	};
-+};
-+
-+&sdhc_1 {
-+	vmmc-supply = <&pm8953_l8>;
-+	vqmmc-supply = <&pm8953_l5>;
-+
-+	status = "okay";
-+};
-+
-+&sdhc_2 {
-+	vmmc-supply = <&pm8953_l11>;
-+	vqmmc-supply = <&pm8953_l12>;
-+
-+	cd-gpios = <&tlmm 133 GPIO_ACTIVE_HIGH>;
-+
-+	pinctrl-0 = <&sdc2_clk_on &sdc2_cmd_on &sdc2_data_on &sdc2_cd_on>;
-+	pinctrl-1 = <&sdc2_clk_off &sdc2_cmd_off &sdc2_data_off &sdc2_cd_on>;
-+	pinctrl-names = "default", "sleep";
-+
-+	status = "okay";
-+};
-+
-+&usb3 {
-+	status = "okay";
-+};
-+
-+&usb3_dwc3 {
-+	/delete-property/ usb-role-switch;
-+	dr_mode = "peripheral";
-+};
-+
-+&wcnss {
-+	vddpx-supply = <&pm8953_l5>;
-+	firmware-name = "qcom/msm8953/xiaomi/onclite/wcnss.mbn";
-+
-+	status = "okay";
-+};
-+
-+&wcnss_iris {
-+	compatible = "qcom,wcn3620";
-+
-+	vddxo-supply = <&pm8953_l7>;
-+	vddrfa-supply = <&pm8953_l19>;
-+	vddpa-supply = <&pm8953_l9>;
-+	vdddig-supply = <&pm8953_l5>;
-+};
-+
-+&tlmm {
-+	tsp_int_rst_default: tsp-int-rst-default-state {
-+		pins = "gpio64", "gpio65";
-+		function = "gpio";
-+		drive-strength = <8>;
-+		bias-pull-up;
-+	};
-+};
+ .../devicetree/bindings/remoteproc/qcom,adsp.yaml  |  26 ++++
+ .../qcom/sdm845-db845c-navigation-mezzanine.dtso   |  33 +++++
+ arch/arm64/boot/dts/qcom/sdm845-db845c.dts         |  27 ++++
+ drivers/clk/qcom/clk-branch.c                      |   2 +-
+ drivers/remoteproc/qcom_q6v5_pas.c                 | 156 ++++++++++++++++++++-
+ 5 files changed, 242 insertions(+), 2 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261227-sdm845-imu-clk-6ab8eb1972e0
+prerequisite-patch-id: 71756488079cbf3a46e2a7b224140deb63ef1949
 
--- 
-2.98.0
+Best regards,
+--  
+With best wishes
+Dmitry
 
