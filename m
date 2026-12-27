@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798395312;
-	b=feu/BAr0YfPBKMbJg4MCNyJgRNoky/+STQPbtH99To4fKfk5D3NC3i2fi3wEHuFgPZtZ
-	 A0OJYaqCMH8/B9fwTzSsD22sabLZc9QJ2co5v+82Mxj5+MXaQ+EQz2w9xTdWcBsMdDdXW
-	 xIL+Nm6BDREklUej+L4+uVc6u1e6G4ujAgouhcpqiiimiQUoblADbDAo+5FhZBGU6yAvs
-	 juSiPbYaEDaHgs3FPc26jZlcTsEv6p1O3LWrDjwd9qfXPJ0QPmQ+cARQyPJzH5OdnV1ur
-	 UQsn8O8tA+KUT6xMT6Uipy9znDIR4/AN2sXJaD1A3qC/MtA3lFT8UHQzlDb9B/+ttZQ==
+	t=1798395407;
+	b=YWyTj5pryPj+Ftc9W97IReF24mWxDG4mBad2wTB/qRFOkEwobJcs7OE45tdVQ9PfdKzK
+	 jIiI9AE9c4O47bce9EqFdiuDSJ5TLGDHOwHUIcv/5t0cUWx880WTWX2U8OBcq1PmCpDTx
+	 E05NVOvdmCxqDE/BGUk0QT59VjfH4TJ/HfA5IDf8kovle8ML0LK36qFaq0IOqflFQWXwz
+	 PHhGhNGQ6ksbV+0b86hwSideUAkomTEV7Lxsng7KociFbgftzPTtTJop0QAfemPFdg36V
+	 GrJfQQ5NBF4i2mpbEYmFbWHEoaOn3umeLHd6GNKlon9x2VwAPW2lVT3Oozeb7Q5Ew+Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798395312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798395407;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=EgZ5JF+m1KCTVDeuleLweQIQm0TrJbTxlk8kvCcP2HQ=;
-	b=xh9Z7AJTkGQQxa9+lLoRmy5hIa2dM545f0zTIJYYiy2H65q5Rquv2cJBKWo/eDLhOj4S
-	 zCkgI1LH9z+6sIQBeUAOSmq8thkopw+WBur6Fl/9w9G57Ut//kcS2THxrx5aTn5pas278
-	 y0vmB1So3BI2p1spv8OK7Edi1vxaNqbE0RARefIkIN7ek74lOh2Lxd19hdnzM1l8nc7Vq
-	 yfeu/hp7dkDg/zVV1SUz+Oqc0znx+yrtdcBHus/dfB+BhORW1dX9rDdXvFH1Ly9pvnBPz
-	 isPRmNIBE5Mtz7PuP5EW2AqXLVqEnsKSXnGOqB1THNjmiLAI2H9AuHUDSH9s9cMDeNQ==
+	bh=4BYVBxdo2Yk0Zjg15f5Q9ClXflBt2RiiKjv3G/j0HCQ=;
+	b=MVn2uM1yeeGmfHqhBYqyth+9HNy8cwC2uz1YHzZMUKF/htuUrFKJI9w5kXHo3eYAxKIG
+	 IjRMQpp5HIyP4oDZnx9lx+sKLlyh7AJeN21F7ipdiD7mjXkxQPmYUfNqzacxOmmEvZEyW
+	 dHRVprQ2UvGcUvYl++ZjPsb2ZBUZgTX4Dn55NCK3Du/Qw5dGxsFmyYYCSf3BIIU07b4sb
+	 ZYKlRC1JM4RHBS0xR2xdsoXwfynHQ5WQeOwM9nqAF0SEAJjWxd0LAigLibXtDRNOPUghj
+	 wQhbOD9A94ovcvmvg/Hbli42O+Dra+RRYk5mZW2VtB0xKajRrTrklLiP+iybnG9UIlA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KuAUPMhR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yl5gXndT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90727606A31A
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 18:15:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90727606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6AC3606A31A
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 18:16:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6AC3606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KuAUPMhR
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso32903345e9.0
-        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 10:15:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798395311; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yl5gXndT
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso2543584f8f.3
+        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 10:16:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798395405; cv=none;
         d=google.com; s=arc-20260327;
-        b=YgAtzBRXsOHxOoKXQhAno1w3WFiqE+YlY2W35AUh6npZ3KAfBhcERlFfpnyYGsd43l
-         f3YChvm/Ts1ACIIx9cARhcjCc7g1ky2UWyIbMAJ4zEZvA2B4ffokghNM1yKfpFuYxIhT
-         39H3KvzKsHLtUNt2rr3k1fq5UDxHwh+lumS14cxaB2+3F8QLem9KuLtJa0nm1LmtEHID
-         afFTUfGm1MM5oNqHf3UeymZnqDPPdDIu3V6vr165DX0lXMUB5PyoF7d41rsi4CREIXWk
-         jgCBjlTvXFII/RG1ofT+SOADjDayho8Y5MjNVH/UY2pcyZsW/jYswQ7n4K0q5JnTGysY
-         BG2g==
+        b=LM2+DlPMD7P7LKM3VDo1Uj24PB99DEmiMDV4M+hGbjGsherHQVt8eBhPglEMsBAuw+
+         Bg0R6zDTKuaLl+8lOcvp9HogGGPLRlWxYutD+8SPzaAUuJdHme2sNcpmfQPFlfVvzue5
+         jTa+r7WZ1wP4JtEHTgBKJKnP72BYmtsY+W+Rybn82gd8SPpwMWE+1dGdKrSbdNuGreTb
+         ib0AJh05hMWdm5VOPe10dKDZp8jqKFcr0F4LBTDCWHJYUYITHsX+XWpnMFiAwIP4ycTX
+         zBOQ0aTpatnZlJR/NME43As6k+9Kp+bcGXZekF6OFGe/IEvHhTvmylOEh2xb7W7o4I7n
+         8fpg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=EgZ5JF+m1KCTVDeuleLweQIQm0TrJbTxlk8kvCcP2HQ=;
+        bh=4BYVBxdo2Yk0Zjg15f5Q9ClXflBt2RiiKjv3G/j0HCQ=;
         fh=RU8nSI2EijC2y8B6rypEW77WbkjZMPjN4LQs4UIPXKo=;
-        b=k4cFrSbG/s1VDGOYXy6dGtiCYfEmWheeVYk7V/Qm5MeDC5mH7e6wtihfJA80RDXKUV
-         F1nUXDK7vZ58RltoQ0ErEkW5mjSrQkOc3S1EywQuQd14ZSV5WIPnGy8nKtqidm41srnj
-         xoPs++I6Xr++wMJ32Lh2jqekHJ1gIuAD3wVYWl7A1ksI+p/fgI957wDHOaCkYAyhEiYB
-         SYE4zO+YbSJhWwVuCaoYclSzxfiuq6+ebM3OPs8thd4/2ezpWqcFZBBHPxSheaYN1tY9
-         0ssfA9vMHWj00NuyynwOSmUwQsUZa0VpwOtKrfiLEaMCnMH7JSOkz38QszuDpRrDJcvv
-         emAg==;
+        b=EwbtIOjJOIOnSaO1V09os9c3odxyTljNAu+lW4IW25p1sp1lmt5Kjvw05qwX8zjAY2
+         lmfuLyR07SFzUrxg7EiEwyizyoluyKTHLZH2E7N/qWKzSF3jIE9yehZ02kPMobLFXY2d
+         oaG8aDQye8lHREoxpSLMEJl+j4tGyOnUQQm0VkqMNFVG1JfBZVxzcFqddLnr4NOFTJxA
+         L0NVws2RfczZ19oW5sIzlySqZ1puDIVNoHWU05PTA+q1LffVregFHxDRUWTjNNfVq6+S
+         RR3WBLw+1+LmVYD6+gzgPKuGIXYrCdDE3OZUELf5ijvtoClqvoHGyypkyAKoo2El+sNt
+         iMgA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798395311; x=1799000111; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798395405; x=1799000205; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=EgZ5JF+m1KCTVDeuleLweQIQm0TrJbTxlk8kvCcP2HQ=;
-        b=KuAUPMhRSsM1V0CtG9fsvBL/cOr1jDq4nUn+2lrFAT3lHkry4UVAdgH23uAkTblTUl
-         8LhzsyUskYB5jQEXgl1JdYKcIaDkoM/wsClNG4k1ifooMfJawwl3b67vclNBvl1WjapS
-         9TvVVzwOh/UEqIftKyz4CGUDDwadM7Hv/PofJRC/4r1Q7onpb6NpK0A5ittCNe3i46MA
-         gZDZThDoK6B9e3A5wdNhOmkh4C7DGsQeZzkn5l7ubq87BmC2DVbfmi6fKlqE8Kc1434+
-         9K8olhOMRkyW1E0eTGJONtkHYggoIbZTmMFqrx86H/yhoarzx/AdKNwye87ELmSFK/dA
-         wZ6A==
+        bh=4BYVBxdo2Yk0Zjg15f5Q9ClXflBt2RiiKjv3G/j0HCQ=;
+        b=Yl5gXndTdVf36b6eTeV3fGezJRiMX0WGykQ6wFD66sXOSQ1D7ziMnDX5SUwyJD7TTD
+         XOjhFxYtZ1rMVpYB1qa8pKPmoTfb18/GnUUau6GnHHzCrAi0ZnfLoQX6GG8dtOQql0z8
+         ikqW7XxBs/Q1aYIKib+J21Dx3rPLeHCzwt/zzV+EjxROUbWXtEwpfSLjJ4YgTxiwfrt2
+         nbLy/1z8G+Su/GgNrQbRBw0DuTCS/PmQvw1sH8lefQnVH9CNS4Z4kEvSMZeYO5xJgtrU
+         7+2T3cbc04mJ6RZXuEnLLWX7aCoYJqX8NsdLXncpnpohMCe4rxvmmich0rq2v/JcLzSI
+         6EBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798395311; x=1799000111;
+        d=1e100.net; s=20260707; t=1798395405; x=1799000205;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EgZ5JF+m1KCTVDeuleLweQIQm0TrJbTxlk8kvCcP2HQ=;
-        b=yc9AGsL6gFOPDmHHZF4Pe5h+BrWnYDBk9uG0jNetUlsNGuVW7/+d2r+5twXE+jK5NT
-         NCLQcarZPKEhFsFKBE4gGilx5G49id1uQ7yc3PEfM4d2I/dDuhGL+/hAx6oD6JAaKqDD
-         lCeM1HP7Xug1nDPDkh6Ae/phiGuOcHwUlP9xtJ+7c88ZHG31rwz+R90/K96k4/7ajr+C
-         z8eY1F94GlJXltMlnGVLSP5pm7kN6feXnndwjzOY5RWtL6XEsaOeFvMZNv9G1x2PZ/Qe
-         8eXHTeN+W54Wi63Wn7RP6W4ERKOf1VV5ktStGeZCp9j0OGQvcVRn09fSiNfSaXnnQIKx
-         X1Xg==
-X-Gm-Message-State: AB4q+uHf82gEbrJwcYuMxcbgVzlujfbn0iA4HyQCLZtpWKqBIzivr7Hu
-	slL6X9WSMteitPMzMEn7tlUYhN8xeARmqyv2kgQf1T8yiLqM16nXi+/PbZUy6ZbEw4DpD9/st/e
-	HizN/rSQsLg6Yzg6f//E9IrJPDCRwBdSit//X
-X-Gm-Gg: AZFdTZcU21QR0O5/hgxlVTtUYtHPol49rrsNNCiNVG72WXWj50y4fkf527fDUVDEqiA
-	yxu9O3qoIv1ieJX9kLrzaYenN8lOGWI459c48mrw+G6pfXxBi3Ziy+D6rtJtrbsURT/NfU6GKI1
-	xS22eWkNbAqYcGPWuup1nYegGvhkIyLSgxZJNPGKc/FdhYRQm3H1fhZq2pDBvTl7UE/SYupTuVn
-	Xig2kmWISxASF13zd7qaYDZI+ZmJb54OLDMAUo0QoNE0nCEEC5+298r6uYiGprZpi1vWmUNl3vN
-	Dp4TK98yjRAmwot3MdKtwqo3EvcfYom4spp7kcv726BhEhUatpasXNCyZwIoJjeycCQAaMtMckY
-	ygkKwAp97SWfhMaovwIs80ZTH2Gp4S4Mc6SjSR1jdeKaua5swqxWSA2GzsViIZnH4KiiAQfGEOK
-	ZEIH+SjaAiaIN/6HpLx00dtC//E8JiN2agi03YVl/gxp7lvaocP4wQtybr8+wCSjWSOdG7i6JE3
-	MkjVJV241U8wiNRipDXT4XHb7XU0dXBGz2EAWiuWg==
-X-Received: by 2002:a05:600c:4f4c:b0:4bf:341a:a8 with SMTP id
- 5b1f17b1804b1-4bf341a0169mr33177765e9.28.1798395310723; Sun, 27 Dec 2026
- 10:15:10 -0800 (PST)
+        bh=4BYVBxdo2Yk0Zjg15f5Q9ClXflBt2RiiKjv3G/j0HCQ=;
+        b=0ligPmdo8bYeqs4EBdC/GyXMN1AdEvDBaPJtHrYIS1rHmg0mg7F2Hbw3m7bbpARQMe
+         rjRicxT88x/geQsF/TA5HD9lnnM17gi9Hzq38kNgWckZZsWWIbhQGLKPZk6ZWEMBnhxN
+         F4ZrwGJIukyqrKTsM2a6XTu6GkZwEWc9zwgdUkG1nxj2emlMxT4Jo1LCDoF5GNzbRA2C
+         k8vhbGxFpWBesI6zHU/8bcmMAA3jbWlMRjMUxjJpl4DVMndbur96ppgj95TcFzAZpEyM
+         UL9iPvPjLEzz/8fQ7InhxtpW4FRyQxqHBg2pO7DBmJESNiiEJCltzAPshY2DZsQlGW0T
+         CajA==
+X-Gm-Message-State: AB4q+uFYHhmt+GWgcu6YR2Y2UtUDxAtYQEwT65kITccj3bSEKIZixP9J
+	tEJYoPQIYb5+lpYxyvbVfVD70uhXdqGhWATxr5rytuOxpMlxNhqezHYT9LLVxluqa7uySS9PJyd
+	HBsOW3K7C7s4ZsYAAOXSBcmJ9XbGdAgA=
+X-Gm-Gg: AZFdTZfrOynEG3LDq7lv1gyYdYodevnnx3oPZsrjVLApxBP4ZIIDswJA0IKa3QvPOXS
+	QZ8oyLkp/mNycUSm7FgguNuMosSa3s7EDRj2e5R8UueyplIovTh5kRowbjRb8OpM17Hl+jkFgdt
+	4B6yqq/3bbV4ZW5ttIZoAsujvPqBRZCh+8sVwzSs06q/A60se5K2kdMQErIgzwHnIT+99cvChTg
+	tLzllLd2BEWt/AVp6H+HtJ2hI82143Hs1kMRej4Q7UVm7VaCogn4xnssxI1X34FuP4TtoMRfYZG
+	wDoc3kTHG5EvbW5G2mhuAgh4syjNyAZQ2kHUNRAA9AJ17GW2DDr0OPm/xowjaTJTyvp7GSyXA5u
+	s6CnZ+uH2oE9H6zruzTl9gFIy1I1jj0CYAF8UJOHBQjYRjGrW2WsHM2LiZUEsfXRm9+78bAbhUu
+	RT/we/+yYoLS11LsNU+0BQyAtWAjZMVb9gDzbeAP2obeE9sWaSJYYQdZpzoBRAUoiJhlR0buT+v
+	tAWFQAzmRHKRJ0EUHa6fRiYKWew6phuja8WmfjFTg==
+X-Received: by 2002:a05:6000:3103:b0:4e3:f3d6:8e9b with SMTP id
+ ffacd0b85a97d-4effe8b8d6bmr30588334f8f.37.1798395405186; Sun, 27 Dec 2026
+ 10:16:45 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,14 +106,13 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <20261223220709.169970-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <20261223220709.169970-3-prabhakar.mahadev-lad.rj@bp.renesas.com> <sashiko-outbox-286612@kernel.org>
-In-Reply-To: <sashiko-outbox-286612@kernel.org>
+ <20261223220709.169970-8-prabhakar.mahadev-lad.rj@bp.renesas.com> <sashiko-outbox-286620@kernel.org>
+In-Reply-To: <sashiko-outbox-286620@kernel.org>
 From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Date: Sun, 27 Dec 2026 18:14:44 +0000
-X-Gm-Features: Aa3M54oXNvbNbJWxbN1aJjvFOLTQUY7a4NfMR1WmI09FL3SAEaepqf-Cra9lRak
-Message-ID: <CA+V-a8t4TVxcUMfuA=m6yOGxVcym0GzU8ttczkHm9Sj_1BOUSQ@mail.gmail.com>
-Subject: Re: [PATCH 2/7] arm64: dts: renesas: rzt2h-n2h-evk: Separate ETHSS
- mode 6 setup
+Date: Sun, 27 Dec 2026 18:16:18 +0000
+X-Gm-Features: Aa3M54psOfxBbRGc-uZAh7yRH86IJ-QyfhAGpzx10sfoGRtt-t2G4kQBPUWPkLQ
+Message-ID: <CA+V-a8vrpeBZtD952UAKba_HnX2GHyf0BAzAFZXd2F8Fmqrdkg@mail.gmail.com>
+Subject: Re: [PATCH 7/7] arm64: dts: renesas: rzt2h-n2h-evk: Enable Ethernet switch
 To: sashiko-reviews@lists.linux.dev
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
 	wsa+renesas@sang-engineering.com
@@ -122,60 +121,65 @@ Content-Transfer-Encoding: quoted-printable
 
 Hi,
 
-On Wed, Dec 23, 2026 at 10:12=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+On Wed, Dec 23, 2026 at 10:19=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] dts: renesas: unused pinctrl header in
->   rzt2h-n2h-evk-ethss-mode6.dtsi
+> - [High] arm64: dts: renesas: P11_0 conflict between ethsw reset and
+>   LCDC overlays
 > --
 >
-> commit c008276176fe0ecf6f077156df37bb61688d5610
+> commit e755099002f89721feb0a919b4d2072935078e65
 > Author: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 >
-> arm64: dts: renesas: rzt2h-n2h-evk: Separate ETHSS mode 6 setup
+> arm64: dts: renesas: rzt2h-n2h-evk: Enable Ethernet switch
 >
-> This patch moves the shared ETHSS mode 6 Ethernet configuration out of
-> rzt2h-n2h-evk-common.dtsi into a new rzt2h-n2h-evk-ethss-mode6.dtsi and
-> includes it from both the RZ/T2H and RZ/N2H EVK board DTS files.
+> This commit adds a shared Ethernet switch configuration for the RZ/T2H
+> and RZ/N2H EVKs and includes it in the ETHSS mode 0-5 overlays and the
+> default mode 6 DTS.
 >
-> > diff --git a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi=
- b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi
+> > diff --git a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi b/arc=
+h/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi
 > > new file mode 100644
-> > index 0000000000000..3a66b7d95de20
+> > index 0000000000000..371c71f02540c
 > > --- /dev/null
-> > +++ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi
-> > @@ -0,0 +1,85 @@
-> > +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> > +/*
-> > + * Ethernet configuration of the RZ/T2H and RZ/N2H EVK boards with ETH=
-SS in
-> > + * mode 6 (default): GMAC0 is the CPU port of the Ethernet switch, whi=
-ch
-> > + * controls ETH0 and ETH1, GMAC2 controls ETH2 and GMAC1 controls ETH3=
-.
-> > + *
-> > + * Copyright (C) 2026 Renesas Electronics Corp.
-> > + */
+> > +++ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi
+>
+> [ ... ]
+>
+> > +&ethsw {
+>
+> [ ... ]
+>
+> > +     status =3D "okay";
 > > +
-> > +#include <dt-bindings/net/mscc-phy-vsc8531.h>
-> > +#include <dt-bindings/net/renesas,r9a09g077-pcs-miic.h>
-> > +#include <dt-bindings/pinctrl/renesas,r9a09g077-pinctrl.h>
+> > +     mdio {
+> > +             clock-frequency =3D <2500000>;
+> > +             #address-cells =3D <1>;
+> > +             #size-cells =3D <0>;
+> > +             reset-gpios =3D <&pinctrl RZT2H_GPIO(11, 0) GPIO_ACTIVE_L=
+OW>;
 >
-> [Severity: Low]
-> Is the dt-bindings/pinctrl/renesas,r9a09g077-pinctrl.h include needed her=
-e?
+> [Severity: High]
+> Does claiming P11_0 here conflict with the LCDC overlays?
 >
-> This file only references pinctrl nodes by phandle and does not use any o=
-f
-> the RZT2H_* pinctrl macros.  The GMAC pinctrl definitions stay in
-> rzt2h-n2h-evk-common.dtsi, which already includes this header.
+> rzt2h-n2h-evk-ethss-mode6.dtsi includes this file, enabling ethsw in the
+> default RZ/T2H and RZ/N2H EVK DTBs.  Both r9a09g077m44-evk-cn15-lcdc.dtso
+> and r9a09g087m44-evk-cn20-lcdc.dtso apply on top of those DTBs and mux
+> P11_0 as LCDC_DATG0 via du_pins in rzt2h-n2h-evk-du-adv7513.dtsi.
 >
-Agreed I will drop it.
+> Because rzt2h_pinctrl_pmxops sets strict =3D true, pin_request() fails wi=
+th
+> -EINVAL for whichever of du or ethsw probes second, regressing both LCDC
+> overlay DTBs.  Should both LCDC overlays disable ethsw (and its gmac0
+> conduit and switch ports), as they already do for other conflicting nodes=
+?
+>
+Agreed, I will disable the switch and gmac0 in the overlay.
 
 Cheers,
 Prabhakar
 
 > --
 > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223220709.16=
-9970-1-prabhakar.mahadev-lad.rj@bp.renesas.com?part=3D2
+9970-1-prabhakar.mahadev-lad.rj@bp.renesas.com?part=3D7
