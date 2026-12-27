@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798397096;
-	b=2fjpRQllVIFq6ugc5ZREhgol+cTH5f9YAEPKLd1fnGA26tnh+l5t94/g0/GuCA8H/9ne
-	 GKDU7F8wYnLJdm457Ue7mt25PBvE5b0q9Sw/6HNhqzS3HYaqAevzTnzU8DHf1ojWEApT7
-	 sNIfkkRp73oFj45ys75EN7UfzoKnLKKxz/bQa/LE7RRh6iyeXxkA836ODdl0BXwhwcQn5
-	 7qVEbtJGvy3w5ix4NZG7KtnMGdEjD+tjv937SorzIUsP8KrPzXQjeYdvF4u9Z2M5fRZoo
-	 TsOW1IXXqCFgdVCPKWb4HbV4ngowo+m0pkOBR+IJZkfedfrGGlRQ4LsBCwwc966SUMg==
+	t=1798397229;
+	b=LHBKGEfcjnn6ivzUduvVLrATjdzbOMXTaMM4CGHhN+fIqqjehQEvV3yGm3spkdJ6bo4p
+	 k4J21D0tnnn2iHbTwqJyxG7uHYeK/juoWAqd1on0kQUrSrgA3GU62rbNmapxaXaWtewY7
+	 csHbWOg5g288cbbG129aDmOvhvKV429ElSVxQj/+voJ7/jpLT4FZH6jwo3gnXd6VJBWX6
+	 TOySb6Wc5n6PI67QofVej9ctLDEFxAPvtfmiLjcqK7ia4Sg3/i13SbxNPoAJUbWy5R9aT
+	 UiPFnNZsPju1HrR2tYHII9INRoIXGq1s43whCTr3uTYpi/RCyAi6So6ir5aieytHx6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798397096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798397229;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Ok8wnNVukq5VN7X+Y89EsvP4W43Zu6qupeXNqQQ0aRQ=;
-	b=5XpDYaFiKy7k+I57tx3Ubq/GebxXtsCb+2z2j2IgDJKqdNb2MNZuuMA79mww92nCTu/B
-	 gQ0OdH0FRu9r1InVLOQiECQUa9GrrowKbQ78ofWEfq1GKKwr/YfTJ3c2bOqe6FMZ+1xGT
-	 0tzU6H3px+tiB9UfY+1DUOqVwVTZoen1HDKHUQOGS+6BksST5CQyVvTAi7wczG5S/GS71
-	 OH96IT1ktn6rX0Fr5VYYBVt1l6jYwvop9tg2HVRqyIh3AS1Eysu88KUV/K9z3ZdNj0kFS
-	 M8OAO7W6VePkUnsta5sspgpbHgt/9/SA/b9A8YK4SdNB0yMZ+WDx8dWkMevo8OuHQ1Q==
+	bh=+GbPmUpzJwGM75R9U3/qwTV0u++FWVypM+4M+n+o2ZI=;
+	b=vUcebpideliAvgcboCSWYK2tWYp8KoDM0KjeuEEaxKWNAcqCn9GiZ4WEiuDxye1sHdj7
+	 n4SHSpXcmRDTJqJN57RmOl1fCWzNtEm9TKMCohCbUdiZ68CLPrIB9lkZPh74CvvlGMlcl
+	 +kXqM7jlSOIp8xQIQW/wcEu8FpNkCd7x+oa0Jo0RmIRAl91flWsRPQLXgWNZAeFmFF5Xk
+	 7iY/uNtQ587c6qASYwBfFclXH28DzBDnU82XqzOXG7FLNPMHlofZY7N9f+H1R+Af8npkx
+	 rnE5wAQkuVJ/X3QHYjOnJoO1hha5EtVp+QMCG0GlM7ZtyIS+P80IkNitOcYVSZy3PSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0LwkCbQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LnRj4W+9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435DF606A31A
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 18:44:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94A20606A31A
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 18:47:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0LwkCbQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F10C1F000D9;
-	Sun, 27 Dec 2026 18:44:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LnRj4W+9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFE281F000D9;
+	Sun, 27 Dec 2026 18:47:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798397095;
-	bh=Ok8wnNVukq5VN7X+Y89EsvP4W43Zu6qupeXNqQQ0aRQ=;
+	s=k20260515; t=1798397229;
+	bh=+GbPmUpzJwGM75R9U3/qwTV0u++FWVypM+4M+n+o2ZI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V0LwkCbQuAjkdtR8OiJdyJTnzNjKThd9ghHR5pX9/p+11zgpmCK3o6gzAKRTzfd4A
-	 7/qRBlko/Nels6bGyTi/EAhFDtVnEYzec+SoMU/hZ7mc9dZHSLDCrY9dY14hWnngAK
-	 9cwu9AUe5bvV48ER69yAqotmJHfAQsGE882Hr3GdnUABCh5E3nw4u77DngapYBtyXu
-	 3SZ3nWdFNuVm3z2uy8Ew7sfjf37xeiWHZB6HCKh3R1UyctHtN5sUf0Z42jGHotSmJP
-	 mKit8ghr9Km1VzHpWqdCzqChLigSmUzrWdgRd0WifOL/hEMS7/vIdLTD3mGVYboZbc
-	 FRfXlYWiPGicA==
-Message-ID: <sashiko-outbox-289751@kernel.org>
+	b=LnRj4W+9qf7w5VMJmEx7A2xLx/YMOxtYl7jOobrtDqoH7EgthcIEFxsbVhB5pyQhT
+	 J48TIbAxdDrH64e9r2dmQm0pL0YNdvNfCoOeaW0+n0LO+IbWuCcG/eCbGlCARl8vn6
+	 IFCTmOgudUZk10EhzftSAmzn+EpyZ9EzbHJU1GsNDZv2mF+7jo1nt9yygMnbpuj+gL
+	 eX3cCRLCzhC/J1O5I6JmPbDF4CCIzJ4nsW+k+xALKs0ZI64YiHWkaDXZ8IsLA1Ednr
+	 86OgHnLa34RSusIm2VegChL6VWC9Bp5/1gbcpAC+9BmGYSTISb8yt8Az3WnYNZ8uak
+	 HCSEz/gYNw7Aw==
+Message-ID: <sashiko-outbox-289753@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/7] arm64: dts: renesas: r9a09g077: Add ETHSW node
+Subject: Re: [PATCH v2 7/7] arm64: dts: renesas: rzt2h-n2h-evk: Enable
+ Ethernet switch
 Reply-To: sashiko-reviews@lists.linux.dev
 To: Prabhakar <prabhakar.csengg@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261227182644.3573308-6-prabhakar.mahadev-lad.rj@bp.renesas.com>
+In-Reply-To: <20261227182644.3573308-8-prabhakar.mahadev-lad.rj@bp.renesas.com>
 References: <20261227182644.3573308-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <20261227182644.3573308-6-prabhakar.mahadev-lad.rj@bp.renesas.com>
+ <20261227182644.3573308-8-prabhakar.mahadev-lad.rj@bp.renesas.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,49 +61,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 18:44:55 +0000
+Date: Sun, 27 Dec 2026 18:47:08 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] arm64: dts: renesas: undocumented renesas,r9a09g077-ethsw
-  compatible
+- [Low] arm64: dts: renesas: board switch_port3 phy-mode contradicts SoC
+  DTSIs
 --
 
-commit 576a5a94cc62de2024d72fad3223c3dbfacee43a
+commit 500bf1ed14ce0b002f3dd33f80cb5361a5734813
 Author: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-arm64: dts: renesas: r9a09g077: Add ETHSW node
+arm64: dts: renesas: rzt2h-n2h-evk: Enable Ethernet switch
 
-This commit adds the ETHSW Ethernet switch node (switch@80120000), including
-its interrupts, clocks, reset, power domain, and four port subnodes, to the
-RZ/T2H (R9A09G077) SoC dtsi.
+This commit adds a shared Ethernet switch DTSI for the RZ/T2H and RZ/N2H
+EVKs, enables the switch and GMAC0 conduit in the default mode 6 DTS and
+mode 0-5 overlays, and disables them in the LCDC overlays.
 
-> diff --git a/arch/arm64/boot/dts/renesas/r9a09g077.dtsi b/arch/arm64/boot=
-/dts/renesas/r9a09g077.dtsi
-> index 1be6a7ff08aa8..58d87634309a1 100644
-> --- a/arch/arm64/boot/dts/renesas/r9a09g077.dtsi
-> +++ b/arch/arm64/boot/dts/renesas/r9a09g077.dtsi
-> @@ -1027,6 +1027,84 @@ mii_conv3: mii-conv@3 {
->  			};
->  		};
-> =20
-> +		ethsw: switch@80120000 {
-> +			compatible =3D "renesas,r9a09g077-ethsw";
+> diff --git a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi b/arch/=
+arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi
+> new file mode 100644
+> index 0000000000000..371c71f02540c
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi
 
-[Severity: Medium]
-Is the compatible string "renesas,r9a09g077-ethsw" documented in a Devicetr=
-ee
-binding?
+[ ... ]
 
-It does not appear anywhere under Documentation/devicetree/bindings/.  The
-only existing Renesas switch binding (renesas,rzn1-a5psw.yaml) does not cov=
-er
-this compatible or its 24 interrupts, ts clock, and resets property.
+> +&switch_port3 {
+> +	phy-mode =3D "gmii";
+> +	status =3D "okay";
+> +};
 
-Without a binding schema in place first, make dtbs_check fails validation on
-switch@80120000 and this adds an unreviewed Devicetree ABI to the SoC dtsi,
-contrary to Documentation/devicetree/bindings/submitting-patches.rst.
+[Severity: Low]
+Should phy-mode on switch_port3 be set once in the SoC DTSIs rather than
+overridden here?
+
+Both r9a09g077.dtsi and r9a09g087.dtsi define switch_port3 with
+phy-mode =3D "internal" for this fixed internal link to gmac0.  Overriding
+it to "gmii" here leaves other boards inheriting "internal", which will
+fail phylink validation if a5psw_phylink_get_caps() expects GMII.
+
+If "gmii" is required for the CPU port, moving it into both SoC DTSIs
+would avoid per-board overrides; otherwise this property can be dropped.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227182644.3573=
-308-1-prabhakar.mahadev-lad.rj@bp.renesas.com?part=3D5
+308-1-prabhakar.mahadev-lad.rj@bp.renesas.com?part=3D7
