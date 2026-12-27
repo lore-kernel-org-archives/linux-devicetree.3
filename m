@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383195;
-	b=01EghOye6S6KyDZ6cu2/jeMHGodc1WTleu3db0k5CSAiuqHjf/s+OEq5fBYaFqg6yx1h
-	 5ic7Snt1ejK+liDOMBO+74qgiDN+sJe4+OIBLEgSVeNkJwW2PmbI9pBxRpchW2U0mW3e5
-	 UCGxXOrGx1qV5bQWIhXOuAl6aRA1FoJnDraM970zt7jgmVUbLx3U1bv0ndV0WvhPd6uzn
-	 vBCv8OD5XlAo+izWbj6qP5YUmAfdj92JICdmw1ZGuVClcESwo6xvNVdcI4ZexI2pMB1Hx
-	 /0dWplrH0SndyCq5Z8KsmGp9J2gpGrGsz1m41W3MDncFki0auCqjIw5RmnDTtGa4Xhw==
+	t=1798383196;
+	b=Ih9ZdBZFAHap2Z/IhXXzBqtzXf3+Ss6dFBdK+zAj3cQu55xs7XYIcTfuY728MO1HNURd
+	 F5N6MxBMj1iAdixm9Dpp5cOTvHZfAADhv3Yha9pQOQxubm85FTRV+NRcC/tPLjV5Y4XBl
+	 VE4mr38gqCiBQOnuW0C8gAWYkSFXPN33s1ScBNowoWkTHPgkdcBdUfstu+qakNYbGhq/q
+	 RcrvL3VjJRzaZblFroBqegl7ZaVUtSQg64ZgswI3JdgT1QvaD6Oudb6ckbN4IP2kkJ3yF
+	 BoszPKQBXDcpNvdnPGb29PRV5yaRPZYubIBda2dHUr32DPzm0XrOQbS7NFPONuT0pCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383196;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/cG+agvTF8/8Ogyn0l0gxLINCsSVk78VyB3kNfgnyI0=;
-	b=x8/A9A7QLoKr3oC4oa0QvDtMtyOunh6mSZJ+/nlmPeKeJinQPJNQqf8MjgFC96UkA8zL
-	 Qz3IYcDuowYeWY5PTExfX49YbHwJPdyJljZoa8er5aRDv+rOqcKtDnjtyILMbOEeaFAVj
-	 MFeJctexLIkn2G37ND5zds2KQTe1jzGNuziFR2WkIWo9M0HgHr12SzQGcx5OPwoCY8Ks/
-	 /MbG533jtyxB85xBuwVgooGsUFwJYTGsthrD7eyAMsstd59vlz3niLWBaxTvrjT9NIE5F
-	 wvX2OQSRFTswnf++x/jR88oCDMDxBnEnkfgnvJS3jxRzqjRYd3WglePdE0Zq4hTU/MA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=JDMVYOkJmeY2iryuWglm1PeNRYoRqHhLpAKZu1AGiS4=;
+	b=WsB9OmC+hYYYc3xhBGhFH/PXNfiNeBTomq7k8sC2F086ONtJ+qTnWIC/jBQsLCnryIOq
+	 GmU5H1rrHPTePlsEnwSFjT/v6QyO2Gv+u4+3NA32PpEcIwSqvZdf/Sq1QD5RXKWoixfCB
+	 hwQOVRoXjrD8Yb8nyvLusBLtu14XnUBezRbx3V/D9sshjCncN5ec2M+RQqwSK06qQOLfP
+	 V20NQGT3+huzkZCd4rX2uHad5C6hWd+ad+enLpKfBQzfKq+tLE1/3TWxlwh3pqNCtVv7K
+	 KQns0RVGwVtM4zETlVFieoGsE0hdQ+lC6MqjbD2IGbn65ectvA4OrVfRGJ1+KgKPyug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PeWCP3iy;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RrzsBhZK;
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 017AB606A31A
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 14:53:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 017AB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830A2606A32A
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 14:53:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 830A2606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PeWCP3iy
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-952863b7614so720614585a.2
-        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 06:53:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RrzsBhZK
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-951589aea94so473630085a.3
+        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 06:53:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798383194; x=1798987994; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/cG+agvTF8/8Ogyn0l0gxLINCsSVk78VyB3kNfgnyI0=;
-        b=PeWCP3iyVz0RA+fgkyb6gMsHrQ7WjeOKCRjfYbzg3ZDvljoesh66dEmk229AuFZEdv
-         6ZiCe/zo4s1tgf1zo6EG72EGtiFXXy3SvsRjTnyhYb6IvwN89vVahGji9bCQEVxQoq5s
-         EWWCDn+ArVk8nA7MvcEXv/G0MzbJkF80S9dAb/K/pQMbAyNUuE0Qo6Dt+wNRwIJxhVbO
-         a2OOXfua/bnkxzUjUfsgahrn50yLSUaRiAuvG5WmSCDlF1N8N3MfS2fehN5nSe1jHbaP
-         y5LNRlyAc/sqUcqNVAGksrmxxLP7kUtfFfEs+TI8kAx4RRvJUXLXJFACw/c+lwOWVLtU
-         raLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798383194; x=1798987994;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798383195; x=1798987995; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/cG+agvTF8/8Ogyn0l0gxLINCsSVk78VyB3kNfgnyI0=;
-        b=SWd+ua6X0JGL40D2vx/485ODYfXGNpf76CGtsDTO/tgiWiJfFEIJQLZRTTMN2T5JoM
-         Y5dokzDzv8qm06rJ5U2/eiMXduE4UOm3d/LGO8V1E+M+/kG5CfGULyQSyorlK++Dbuvm
-         7TYPaUAfKyVaJN5nK6eDmLKl0+mORD5bN40TyRXEoihQB3ql6ofs0lVtbfahLjF0VKNg
-         t2G+6MB6bChfU1BmoXQg3VSZibGA02wPGS48Gx5BPPF/LGEu+psQ9jPxxjBeiEVIhDNq
-         0tl/m/sTuE6Kt3p3u6ET4TnL7UYfXRtN6IraGshu8V4D+4rD0Xrpc3hfI5BF33Vik6fQ
-         j9rg==
-X-Forwarded-Encrypted: i=1; AL+hErF7D7I5leapnm1pyJJsEziFWHcu15qJchaEODRWV7hGkbdSA+WsMxXvb5Ci9fNzzW5NLuE1qQDT0x++@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIg9bXMNYpywSzU/EWGX4bofOTRV0qPusP7BZcaT9kD4dBzDjJ
-	H5P6qpi6orhfQmL+G0UjcoaECK/Yssyv4FAZ0SnFYsEMP/aavp1Qut8D
-X-Gm-Gg: AZFdTZfa0PU9uZDNVT/lIxr/ZYjHXixZG0ZHSrxQzZcvlfLqph0VBpJwdU7yl2x5+si
-	yOfJZMeHpUH3Nd67S65Khh7dEA0lKo+0PYKgEu3i9TZQlfNX2f0+hx/Fc+5QfO0t57Oqqz2ipuQ
-	NdZHnYYJDyscCxKnDmVFKg7xP2sQu2Rt6gkVfzwlb+q+9p8tCvl8R1pBTeDtqgAXhhW9WXzlExd
-	ZuO9HHNX1tHIgPICmimxA44wZuLbsct8pC4l9E/JdlP/S56x7T5RNmlq6rYHXI4FDuxYYeuginO
-	285AK0mMacr4wuo6ZfoLzGzn6QMXy8MBhPEDiEjne/0CFjJjjegDFNHoJ11dpJmwb+We/oSsfEI
-	gnp0FWf3vvWK0l6thDs5jITnZBYNJPUFOzXM7IKPSXJwinlNbKUgQuUOBZ3ykBZsxFG8Qg1eh/5
-	ogwJOgR8pQzbOMf15ktaaNXusO1+kgsPN7LVQpYc7V14b3OrS5lguWLJumqH+MG4v4yQ0JaBSde
-	fXxm/Yt7etFSmyAtNIMW9x9JXKi9nqDlKGoMXe19+fwaJ8kwe6b8GqXfCOpLOd0VJJqF6TUW1P4
-	7SOeuL38f4cGQKqwM21/m6zEztGgE0PSAmN+qS+kAmq7Q5hEVeh/W4+3o5C3aL+qUI/3DJ+VMOw
-	AaFnj0+YS3/9jnBkjGWFK3fBxrCodDSGzVRjf8uE3ds0QzUlEWa+C
-X-Received: by 2002:a05:620a:28c7:b0:93e:dc30:6acc with SMTP id af79cd13be357-95629264375mr2980025585a.11.1798383193983;
-        Sun, 27 Dec 2026 06:53:13 -0800 (PST)
+        bh=JDMVYOkJmeY2iryuWglm1PeNRYoRqHhLpAKZu1AGiS4=;
+        b=RrzsBhZKow3s+/0wY25+Y/YwXHULPFhkf8g6MlkiipjedDwUsr8jGD7w6OVhvUyutB
+         tNaZW5iKL79bEtWF7465bko9wD8gN73DzTn5UtUz6yDp63pRdMYpW/jZnvAw19ZMBIMV
+         cJf417Gi55UpPYmYVytkSGptd/2CFUHfQnqIaVJe5uCBWZpfMSWUkcqnrp2j3cy4w2tA
+         667J4RpatfZqV+3rQvmXhALe/Gxznkpyu1A9sYS8YeVhTCrmEVAU2DkXm/SDuqVc52Fv
+         FBxLwnun98X+IKhc0DK74DOmFWAtYsDhidAB472FHLcpYjAWq7maTmsse1fsnaXp7Qag
+         i7rw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798383195; x=1798987995;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JDMVYOkJmeY2iryuWglm1PeNRYoRqHhLpAKZu1AGiS4=;
+        b=eMwtaIt6q5QMNwHiW8+Xw4a63PoH1jxiAsFr92lHDZPwOfFUN/zmDr87rDGaKC1WGT
+         FUEYZI+uqqXlqeHDhe9CNXA5+bCDivjY+XBCHM8LyPjzojLpPvqF7bPYGika4a+XK7Nt
+         LL7KjAAyxvFHR8XIfN+mTzLEE7TP4SADjsrZm+RFJJelW7+tj/GhvsmuFFCq3lds9h1g
+         WyJA+oOsm74kCxnE+A8sgjLAiKX4SdBCu33SQnEoRDyfl4LMQ2NH8nTrO9zeZyhJAfiX
+         DVcSP1ivNTuecVaOupLAIugVuFTwRZY3DvzBdZcF3u2lNuB7VJUSFvYKGXP4XleGPWTZ
+         O00Q==
+X-Forwarded-Encrypted: i=1; AL+hErErdokSAkEJffKE37I2drXbk9H02Bx+d/YkHIOoQcoY1EeB82p6357nIMtISh7a8ghYWjt77KAtTTRx@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRrTdS2Mcds4PBD3nXDssbqG2O+FQ31sllYdq8ydn7rv86QSah
+	bq6dZbGGD+jw8s7NoE4mKywUo+Eh261YpzdfaZh13ObayUpvu7CtEJxZ
+X-Gm-Gg: AZFdTZf//hQ47qIrI3WBaM5A5ncDNSWd695eLk8BEKIZu1/QCfg+ATiP4wwsJTMctFs
+	XRGXwjKhwsB7oMNEpnZv9gei18aTNK8c9Y1QEt2+QNXdzfdaXcm9CP7zp2JkoBSxbuRTvPJyrWt
+	qz3iB4Lak/5TlweL/sIaqvaIVCbMW7CiZg3tohR+jtodxoi+pjGKoeqVq903E9bE7bcZk7b5l69
+	AD1u89UKTkbJpADNXSRfVfiAvYdIE7pguBnkth4fAk8TVBYV7n9FnIvP9r+H/fBu0puZQqyWfVJ
+	OpDtvtjjD9tLfjUB+M/2KvDbJY+VO7S79pgEx/k3sQsOOL1zhyCXD8CgoTmUzcP/gKq52ASrTi2
+	Z/hs+YJZrxTxrZJ2aAlY2wg86p4b3N91I+SjJ2dGQGrHCUR8z8+3Gp/+p49vNE83YTUFeLj4GxN
+	RbbzHtolmDPMHcEYxb+Q9YFdsacm0pRSgZRD5JqadlRqGiLZJ1SGHwjxNlhfayaTxbo+jUtLdK7
+	nz1chH+MtWicIZCtgKXIWJpabXsKppJcbRG43/R5Ek9JNfdjp9ufGr0nd1eMC8P5whi4WgL+/s+
+	oLBhcjN4sa8PyACKFYxJPwtaINKlgbWZA7oqs4lFvNp5d4AlSNAbgiVR/npWOIoPdW1IFQh5pfC
+	rMd/ydybf3cskGp3ylWIxiDZUvMqgKQQ9kPz7+wR5ctpv/7R0fWA=
+X-Received: by 2002:a05:620a:1a0a:b0:94a:e36a:1dd1 with SMTP id af79cd13be357-9562cca4cbamr3165126085a.61.1798383195437;
+        Sun, 27 Dec 2026 06:53:15 -0800 (PST)
 Received: from localhost.localdomain ([2600:4040:203c:a500:1016:a66c:3ddd:3b5])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-962d9807ae0sm134881685a.7.2026.12.27.06.53.13
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-962d9807ae0sm134881685a.7.2026.12.27.06.53.14
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 06:53:13 -0800 (PST)
+        Sun, 27 Dec 2026 06:53:15 -0800 (PST)
 From: Pengfei Zhang <zhangfeionline@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Saravana Kannan <saravanak@kernel.org>,
@@ -89,10 +90,12 @@ Cc: Johan Hovold <johan@kernel.org>,
 	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	zhangpengfei16@xiaomi.com
-Subject: [PATCH 0/2] of: Drop the bin_attribute from struct property
-Date: Sun, 27 Dec 2026 09:53:10 -0500
-Message-ID: <20261227145312.71222-1-zhangfeionline@gmail.com>
+Subject: [PATCH 1/2] sysfs: add private binary files
+Date: Sun, 27 Dec 2026 09:53:11 -0500
+Message-ID: <20261227145312.71222-2-zhangfeionline@gmail.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261227145312.71222-1-zhangfeionline@gmail.com>
+References: <20261227145312.71222-1-zhangfeionline@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,97 +107,262 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-struct property embeds a struct bin_attribute for the file that the
-property has in /sys/firmware/devicetree. That is 72 of the 112 bytes
-of a property on 64-bit, for every property of every node, in memory
-that is allocated at boot and never freed. The attribute says nothing
-that the property does not say itself: name, length, value.
+Every binary file in sysfs needs a struct bin_attribute, 72 bytes on
+64-bit, that lives as long as the file. That is wasteful for an object
+that creates its files from data. The devicetree has one file per
+property, 17351 of them for an SM8550 phone, and struct property
+already holds the name, the length and the value.
 
-What stood in the way of removing it is that sysfs has no file without
-an attribute. Patch 1 adds one: a read-only binary file that is
-described by a pointer of its owner, with one read function per
-kobj_type. Patch 2 uses it for the properties and drops the
-bin_attribute, and the copy of the name of the file that was kept to
-remove it.
+Add binary files that are described by a private pointer of their owner
+instead. sysfs_create_priv_bin_file() takes the name, mode and size of
+the file and that pointer. Reads go to kobj_type.priv_bin_ops->read(),
+which gets the pointer, and are bounded by the size of the file like
+the reads of a bin_attribute; sysfs_kf_bin_read_count() has the code
+for both. sysfs_remove_priv_bin_file() only removes a file that was
+created with the same pointer, because the name may belong to something
+else, for the devicetree to a child node.
 
-Why a new kind of file in sysfs for one user: because that user has
-tens of thousands of files, where the others have a handful per object,
-and a smaller bin_attribute would still be one per file. The changelog
-of patch 1 has the alternatives that were looked at.
+The files are read-only and cannot be mapped, which is all that the
+devicetree needs. Converting it saves 1488 KiB with the tree of that
+phone.
 
-Nothing changes for user space: names, modes, sizes and contents of the
-files are the same. Checked for the 17659 files of the fourth tree
-below, which is the one that the changelogs quote.
+A smaller struct bin_attribute was considered, but it would still
+repeat for every file what the property knows. Creating the kernfs
+nodes from drivers/of would go around sysfs, which nothing else does.
 
-Memory saved, measured on arm64 (QEMU virt, defconfig without modules,
-Debian 13) with the devicetree of a device hung below the one of the
-machine. It is what is reserved at boot for the unflattened tree plus
-the pages of the kmalloc-8 to kmalloc-64 caches, where the names of the
-files were, with and without the series; the same difference for a boot
-without the tree of the device is subtracted. Properties are counted as
-the kernel has them, with the name that it adds to every node:
-
-  devicetree                         nodes  properties     saved
-  OnePlus, SM8850                     5732       38111  3492 KiB
-  Samsung Galaxy S23 Ultra (SM8550)   5340       32538  2912 KiB
-  OnePlus, SM8750                     4101       19823  1708 KiB
-  OnePlus 12R (SM8550)                3591       17351  1488 KiB
-  Google Pixel 9 (Tensor G4)          2320       16891  1460 KiB
-  Google Pixel 8 Pro (Tensor G3)      2255       16341  1408 KiB
-
-The trees are built from the sources that the vendors publish, base
-tree plus the overlay of the device. The two biggest ones needed
-MAX_FDT_SIZE raised to boot under QEMU, which doubles the size of a
-tree that it is given. Systems that boot with ACPI have no such files
-and gain nothing.
-
-This depends on "of: Fixes for the sysfs side of the devicetree" [1].
-Patch 1 is for sysfs and patch 2 for the devicetree. If the new sysfs
-interface is acceptable, it may be easiest to take both through the
-devicetree tree with an Ack for patch 1. I will rebase and resend after
-v7.5-rc1 if that helps.
-
-An RFC posted at the same time, "of: Create the sysfs files of
-properties on demand", goes further and creates the files only when
-they are looked up. This series does not depend on it.
-
-[1] https://lore.kernel.org/r/20261227145155.70808-1-zhangfeionline@gmail.com
-
-Tested on arm64 under QEMU:
-- each patch builds without warnings (W=1) for arm64, also without
-  CONFIG_OF_DYNAMIC and without CONFIG_SYSFS, for powerpc
-  (pseries_le_defconfig) and for sparc64; checkpatch --strict; sparse
-- the OF unittest passes (471 tests)
-- a test module (not part of this) changes properties and nodes on
-  request; a script compares what user space sees after each step with
-  the kernel without the series: no difference
-- the same module changing a node in a loop while readers list and read
-  it, with KASAN, lockdep, DEBUG_ATOMIC_SLEEP and kmemleak: 4.6 million
-  changes in 5 minutes, no reports
-- failslab: every allocation in turn failed (fail-nth) while a property
-  is added, updated and removed, also with the name taken; then 10 % of
-  all allocations of readers failed at random. Only -ENOMEM comes back,
-  no oops, no leak, and afterwards the tree in sysfs is complete.
-
-Pengfei Zhang (2):
-  sysfs: add private binary files
-  of: Drop the bin_attribute from struct property
-
- drivers/of/kobj.c       |  54 +++++++++++--------
+Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
+---
  fs/sysfs/file.c         | 112 +++++++++++++++++++++++++++++++++++++---
  include/linux/kobject.h |   1 +
- include/linux/of.h      |   3 --
  include/linux/sysfs.h   |  36 +++++++++++++
- 5 files changed, 175 insertions(+), 31 deletions(-)
+ 3 files changed, 142 insertions(+), 7 deletions(-)
 
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-prerequisite-patch-id: 9874e45f9ce0114c0d8247f52a99c5dbdb77b9e7
-prerequisite-patch-id: c51fe04776d0f37bfc12ceeca43ce6da52b6748b
-prerequisite-patch-id: cfc2630693833d1c794d9b07cd2a4eb389faa89d
-prerequisite-patch-id: 5df4a3b5026a9cb9e14cd940b9443a8ab5a54f43
-prerequisite-patch-id: 9429236fad3685406fdf44346f74bf1e76dc91c8
-prerequisite-patch-id: 90d3d333ac77dfa5a71e9f1a81da72031d7ba2cb
+diff --git a/fs/sysfs/file.c b/fs/sysfs/file.c
+index 02b98c109..6cc50b039 100644
+--- a/fs/sysfs/file.c
++++ b/fs/sysfs/file.c
+@@ -79,22 +79,30 @@ static int sysfs_kf_seq_show(struct seq_file *sf, void *v)
+ 	return 0;
+ }
+ 
+-static ssize_t sysfs_kf_bin_read(struct kernfs_open_file *of, char *buf,
+-				 size_t count, loff_t pos)
++/* how much of @count can be read at @pos of a bin file with a size */
++static size_t sysfs_kf_bin_read_count(struct kernfs_open_file *of,
++				      size_t count, loff_t pos)
+ {
+-	const struct bin_attribute *battr = of->kn->priv;
+-	struct kobject *kobj = sysfs_file_kobj(of->kn);
+ 	loff_t size = file_inode(of->file)->i_size;
+ 
+-	if (!count)
+-		return 0;
+-
+ 	if (size) {
+ 		if (pos >= size)
+ 			return 0;
+ 		if (pos + count > size)
+ 			count = size - pos;
+ 	}
++	return count;
++}
++
++static ssize_t sysfs_kf_bin_read(struct kernfs_open_file *of, char *buf,
++				 size_t count, loff_t pos)
++{
++	const struct bin_attribute *battr = of->kn->priv;
++	struct kobject *kobj = sysfs_file_kobj(of->kn);
++
++	count = sysfs_kf_bin_read_count(of, count, pos);
++	if (!count)
++		return 0;
+ 
+ 	if (!battr->read)
+ 		return -EIO;
+@@ -102,6 +110,20 @@ static ssize_t sysfs_kf_bin_read(struct kernfs_open_file *of, char *buf,
+ 	return battr->read(of->file, kobj, battr, buf, pos, count);
+ }
+ 
++/* kernfs read callback for private bin sysfs files */
++static ssize_t sysfs_kf_priv_bin_read(struct kernfs_open_file *of, char *buf,
++				      size_t count, loff_t pos)
++{
++	struct kobject *kobj = sysfs_file_kobj(of->kn);
++
++	count = sysfs_kf_bin_read_count(of, count, pos);
++	if (!count)
++		return 0;
++
++	return kobj->ktype->priv_bin_ops->read(kobj, of->kn->priv, buf, pos,
++					       count);
++}
++
+ /* kernfs read callback for regular sysfs files with pre-alloc */
+ static ssize_t sysfs_kf_read(struct kernfs_open_file *of, char *buf,
+ 			     size_t count, loff_t pos)
+@@ -289,6 +311,10 @@ static const struct kernfs_ops sysfs_bin_kfops_mmap = {
+ 	.llseek		= sysfs_kf_bin_llseek,
+ };
+ 
++static const struct kernfs_ops sysfs_priv_bin_kfops_ro = {
++	.read		= sysfs_kf_priv_bin_read,
++};
++
+ int sysfs_add_file_mode_ns(struct kernfs_node *parent,
+ 		const struct attribute *attr, umode_t mode, kuid_t uid,
+ 		kgid_t gid, const struct ns_common *ns)
+@@ -629,6 +655,78 @@ void sysfs_remove_bin_file(struct kobject *kobj,
+ }
+ EXPORT_SYMBOL_GPL(sysfs_remove_bin_file);
+ 
++static bool sysfs_is_priv_bin_file(struct kernfs_node *kn)
++{
++	return kernfs_type(kn) == KERNFS_FILE &&
++	       kn->attr.ops == &sysfs_priv_bin_kfops_ro;
++}
++
++/**
++ * sysfs_create_priv_bin_file - create a private binary file for an object
++ * @kobj: object we are creating for
++ * @name: name of the file
++ * @mode: mode of the file, of which only the read bits are used
++ * @size: size of the file, 0 if it is not known; reads are not bounded then
++ * @priv: what &sysfs_priv_bin_ops.read gets to identify the file
++ *
++ * Return: 0 on success, a negative error code otherwise.
++ */
++int sysfs_create_priv_bin_file(struct kobject *kobj, const char *name,
++			       umode_t mode, size_t size, void *priv)
++{
++	static struct lock_class_key key;
++	struct kernfs_node *kn;
++	kuid_t uid;
++	kgid_t gid;
++
++	if (WARN_ON(!kobj || !kobj->sd || !kobj->ktype ||
++		    !kobj->ktype->priv_bin_ops))
++		return -EINVAL;
++
++	kobject_get_ownership(kobj, &uid, &gid);
++	kn = __kernfs_create_file(kobj->sd, name, mode & 0444, uid, gid, size,
++				  &sysfs_priv_bin_kfops_ro, priv, NULL, &key);
++	if (IS_ERR(kn)) {
++		if (PTR_ERR(kn) == -EEXIST)
++			sysfs_warn_dup(kobj->sd, name);
++		return PTR_ERR(kn);
++	}
++	return 0;
++}
++
++/**
++ * sysfs_remove_priv_bin_file - remove a private binary file of an object
++ * @kobj: object
++ * @name: name of the file
++ * @priv: what the file was created with
++ *
++ * Nothing is removed if @name is not the private binary file that was created
++ * with @priv. The caller must not create a file of that name at the same time.
++ *
++ * Return: 0 if the file was removed, -ENOENT if @kobj has nothing called
++ * @name, -EEXIST if @name is something else.
++ */
++int sysfs_remove_priv_bin_file(struct kobject *kobj, const char *name,
++			       const void *priv)
++{
++	struct kernfs_node *kn;
++	int ret = -EEXIST;
++
++	if (WARN_ON(!kobj || !kobj->sd))
++		return -EINVAL;
++
++	kn = kernfs_find_and_get(kobj->sd, name);
++	if (!kn)
++		return -ENOENT;
++
++	if (sysfs_is_priv_bin_file(kn) && kn->priv == priv) {
++		kernfs_remove(kn);
++		ret = 0;
++	}
++	kernfs_put(kn);
++	return ret;
++}
++
+ static int internal_change_owner(struct kernfs_node *kn, kuid_t kuid,
+ 				 kgid_t kgid)
+ {
+diff --git a/include/linux/kobject.h b/include/linux/kobject.h
+index 8a1332030..a0e0976fa 100644
+--- a/include/linux/kobject.h
++++ b/include/linux/kobject.h
+@@ -116,6 +116,7 @@ char *kobject_get_path(const struct kobject *kobj, gfp_t flag);
+ struct kobj_type {
+ 	void (*release)(struct kobject *kobj) __must_init;
+ 	const struct sysfs_ops *sysfs_ops;
++	const struct sysfs_priv_bin_ops *priv_bin_ops;
+ 	const struct attribute_group **default_groups;
+ 	const struct kobj_ns_type_operations *(*child_ns_type)(const struct kobject *kobj);
+ 	const struct ns_common *(*namespace)(const struct kobject *kobj);
+diff --git a/include/linux/sysfs.h b/include/linux/sysfs.h
+index b20ef1c95..b18918cda 100644
+--- a/include/linux/sysfs.h
++++ b/include/linux/sysfs.h
+@@ -345,6 +345,22 @@ struct bin_attribute {
+  */
+ #define sysfs_bin_attr_init(bin_attr) sysfs_attr_init(&(bin_attr)->attr)
+ 
++/**
++ * struct sysfs_priv_bin_ops - operations of an object's private binary files
++ * @read: read from the file that was created with @priv; called like
++ *	  &bin_attribute.read, with the object in place of the attribute
++ *
++ * A private binary file is a read-only binary file that is described by a
++ * private pointer of its owner instead of a &struct bin_attribute. This is
++ * for objects with so many files that an attribute for each of them is a
++ * burden. All such files of an object are served by its
++ * &kobj_type.priv_bin_ops.
++ */
++struct sysfs_priv_bin_ops {
++	ssize_t (*read)(struct kobject *kobj, void *priv, char *buf,
++			loff_t off, size_t count);
++};
++
+ /* macros to create static binary attributes easier */
+ #define __BIN_ATTR(_name, _mode, _read, _write, _size) {		\
+ 	.attr = { .name = __stringify(_name), .mode = _mode },		\
+@@ -438,6 +454,12 @@ int __must_check sysfs_create_bin_file(struct kobject *kobj,
+ void sysfs_remove_bin_file(struct kobject *kobj,
+ 			   const struct bin_attribute *attr);
+ 
++int __must_check sysfs_create_priv_bin_file(struct kobject *kobj,
++					    const char *name, umode_t mode,
++					    size_t size, void *priv);
++int sysfs_remove_priv_bin_file(struct kobject *kobj, const char *name,
++			       const void *priv);
++
+ int __must_check sysfs_create_link(struct kobject *kobj, struct kobject *target,
+ 				   const char *name);
+ int __must_check sysfs_create_link_nowarn(struct kobject *kobj,
+@@ -603,6 +625,20 @@ static inline void sysfs_remove_bin_file(struct kobject *kobj,
+ {
+ }
+ 
++static inline int sysfs_create_priv_bin_file(struct kobject *kobj,
++					     const char *name, umode_t mode,
++					     size_t size, void *priv)
++{
++	return 0;
++}
++
++static inline int sysfs_remove_priv_bin_file(struct kobject *kobj,
++					     const char *name,
++					     const void *priv)
++{
++	return 0;
++}
++
+ static inline int sysfs_create_link(struct kobject *kobj,
+ 				    struct kobject *target, const char *name)
+ {
 -- 
 2.47.3
 
