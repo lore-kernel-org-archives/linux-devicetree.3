@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798385925;
-	b=tHMojez8UOXtnX4MYIaJMCaod4gffaRlxl1AlIangqHqjSJ4F93Cr8/BSygbOCsR5OJm
-	 S9kt6lzXB7echoWGiDIgQ8Ye0dIhPUalwVZ4VZ95BoqJ471ueAgQ1SHcTpzq7TMc8w61q
-	 gOJ3/JUXqiiFc5cMiVCRlWIb7UgtX2adpCKXMrSeqRk2AESpGdeyr7KocEmau9FMYxR1h
-	 9TPeoJ4G6u1GR2RFC1McyCEnEvyeo5VMci47AGGBsg7QUh6Ii5LoeFX3N7Vxy0jskNH2M
-	 wED5Ey6hXTKZxrOqxxQhaqEvKtiBvgcyKfHpGz44tYXbFLWZB2jt0/qk0KHood9ECrw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798385925;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZL9Kwnpndjs/YvwNKw4kySOZfmnar0IEzDsR4UK4Ebo=;
-	b=wCht7QDH9brUzGDPFRwpH/9QT1yFCsa5E6u1uk96s28QKu6fI+Dv8sXTZe9l+cXGI673
-	 yrqUJ2zl+3VEO1vck2mGNJ/AAtcqjd/GT06UVuauDk+u1Bc2ddpigOiS3qpb6ZRr7QJV9
-	 YLBnoIcZaQt4xlboCpKe4mibOW0HsGJ5IygMbl7I2YiOTlUJvt492TYIT8xmXViJjJUvp
-	 sMRtgZ04d6W9bWYhyvwqlLOyjAvrkYTYlwEZdKcXvzQ1NO0lVaM9mut4GhlCmmnz9bgI1
-	 Lb8vGhrewLaZZBANzvrFEpK1AopkHWxcf/6/uDJNESz5Gi86GZyRyRIECbBpXpzuT9A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TzcX6/9z";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798387867;
+	b=x7HMMen1Gc4pekfwgkUHXjVhte8ZzveEC0iEqdcj/T/GEtYjN+O2QgZkMGcL3cnQOsPY
+	 WsYA9hTC6U//lMDp/bMnW09EhejFqNvdA29MTgFshu3f92E4hXO7wBEVBkqRXvW8nNYZV
+	 rMD8Ym9V8vfgTDsk6jE2JsM4iuOxAkinwgeCM5IouAeaosMGTN+x9a+ahdNFzINsvjJvg
+	 GOmRwfo74tt8SBD7qT/aOsQ6do+cvIrf2Y8ltur6tJHbQBO1rI2ELmjwLYVUSTRtzO86U
+	 gAs7SCSE1GIMKly8kwT+TMhM0evYF8TFVPVB1no/VxKIx2FICPlOyDdBUeNtyI/lSsw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798387867;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:MIME-Version:References:In-Reply-To:Reply-To:From:
+	 Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=g+KkOiOaXLGMy7AwfgBeeOxgvkOd+v0R1NC8SXbh6J0=;
+	b=GgNMaB0nB13ZBmuBD8A81yIR6SLdmi13o7fxDlhe6mFKhtwDPPkpXxJIyk0tHgyds2rc
+	 F1Z2Kv81VIqrufiptlOBhkNFWsz/xW93SFEFnKdzRfffWAPrzoxeoyEKlNwucdhCaLYAS
+	 O/iWFZDNS9sHva1L0fgcm3stjtuipIiWEFdqnR6I5WqygFbDi3hBHD47bTPTlx/xVWpyk
+	 lT9G9ltsbrbAKsiZU0El7US+YNyIUuwg7HOvTdnnY710oIi1jthPjJaAilGjRjqzhpqzN
+	 L7GuPSEGdndf3XPFE3gGx0SdcuwHqoVkFs5OPgKrKM3a6sXBAn1vpHJDqeJ3GVXlF2g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=danga.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC80606A31A
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 15:38:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzcX6/9z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCB0C1F000D9;
-	Sun, 27 Dec 2026 15:38:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798385925;
-	bh=ZL9Kwnpndjs/YvwNKw4kySOZfmnar0IEzDsR4UK4Ebo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TzcX6/9z87bs+zg3HUOs2HqhSuO+Bh4AXTdzjy8agVQopDZ7GTBa0eMjMHBfp0+2g
-	 +XZ3sRatNHDVnDaV56zuBgusNMphtsU7DQrCHtn4lFe9KI9S3reGPwY3urLE9mKvMo
-	 cMfYGVE/tvTMoGV8TtoiGbTmJUjt+xeGSgmH7UEfZrrOWRj2uf3wqcibR27XR0fkyE
-	 th1G0cvQj6b5GLTIFu99giJHgLoJ4L0/VusWsLkvUdQC2HXMD8SuD8gcMZqht8HtG8
-	 07VP3y9Dx29S8dgOnhhkTmLKIcevZDsy2Y9fLZzuHOzi1fnxoGryP2Ug3qt0lbFDYG
-	 QIAQReeHkA4Xw==
-Message-ID: <sashiko-outbox-289654@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: rockchip: enable HDMI on
- rk3566-nanopi-r3s
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Brad Fitzpatrick" <brad@danga.com>, devicetree@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261227-bradfitz-vop2-endpoint-interface-id-v1-2-e8f250e11f17@danga.com>
-References: <20261227-bradfitz-vop2-endpoint-interface-id-v1-0-e8f250e11f17@danga.com>
- <20261227-bradfitz-vop2-endpoint-interface-id-v1-2-e8f250e11f17@danga.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C7F606A31F
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 16:11:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64C7F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=danga.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-681d866374cso4366928d50.1
+        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 08:11:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798387866; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LU3N6h4VXi+4OFLv7MaSWxIqky11v5JFT01jp5t+hCcQqE7w4CJPo0V5JY0rMdn4Hf
+         rAKr633kD3ZzsFHRDp4C4Bhuwnbh7XSv957mxYiYKO2VLBZ7MiXPL8ir4+Ah9b2MUSE3
+         RNmP0sIXd1YnZt7etHYS8OV3gXmP3ZTOLTMvupONnoOos8vfrLwjBpqJNMc0qFbXovSa
+         qeo62DzXH44SYQ5b3qsPimI5S7cpEv1epkMOZEVJmh/oRhg5MAbt83LHoJ3uIM2rk+im
+         0Bf4qIEO6W8KYoOmeWtoN7ku9R2BUU4R8yS1uzoIaGS1FqeSoOWjOrtnA7dTT0RXm3D7
+         8/Bg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :reply-to:in-reply-to:references:mime-version;
+        bh=g+KkOiOaXLGMy7AwfgBeeOxgvkOd+v0R1NC8SXbh6J0=;
+        fh=Je5kR1NTo06qX7nR1XixkCUPJHMVSJVWU42vj/FymPA=;
+        b=ZNq+w8Bvs3p9/b769Z4BcpnRc0fRCuBmxCcCjrIL3VgBaKIYeWRXE2tPabNMKTKHW5
+         bx+q2EwAHWJ3u6EPJbuyS/2lZixiJrZq/2zucw9WWHU91lqt3HEzvI/uLUjNPi4ufRI0
+         2GMQs1u3RuQtj8TXul2vHoZZ4kib/p5Di96Xpqq2n5fUOUPkVKZ749yje4Z59rydM+39
+         TjkTI38pMw0sv0w4a3ZW+e6ADiRJ4WxC0qWVnn2tR8bK4VzpEROtPoI6/tlW7W+h3FZ6
+         IpQDMMq3VRdxRNyTpPHjpPnjMn7kaVoJg00eH5j4mW/KkehwFTkRh/CfMMmPjVyoQ8gF
+         /11g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798387866; x=1798992666;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g+KkOiOaXLGMy7AwfgBeeOxgvkOd+v0R1NC8SXbh6J0=;
+        b=HZyH//oonmcegh2geclBEyRIVK2Y4LAQkBi+CbcOLEONYExtMvRa9pxFxodXL+DwW7
+         pd73zs0r2XMTfpEFLqQ99ITguKRbWlyk8YEeHSuw3MDvd/BTDrGy+Zi7kNQo94qhPUN/
+         p17xwILbu4Mw6hx1HW8jaXIpzVPq9ER93+7U9pGXpZc7ES3vM9zYEF3J/rD82lEDbiBK
+         7kxPs8x8buSg1Z5NjIFH5eriSHkKmFpNLLUWTl8DjHpsBRywzrTFNPOA05lSVb03u6Yh
+         R+i7z4e0iQNRWSPSdovN5gADXHbBdKG9mxvdJi7AjImjfKvRjpBwnmO1kdYM/QGxKO/P
+         HxVA==
+X-Gm-Message-State: AB4q+uE//Vd9lubIXdQbWPCVPwstQDtSxqsvuorPTdILRB6MrWA1j0Cb
+	xDi62uNmWLbZGB+nMyiESrFIMc9J9Gs5GcctBu5wE/QmMg9KZ8GKtuq5LIUmTkss3e19/xKP/p5
+	h1NKJtLrQtnt66kPgju+BS6Xa0GhzYcb2AVHs
+X-Gm-Gg: AZFdTZezmQhJCDuhVbFKspU0EtuPO4pHkVpxAHhzFoBrO5VaqvHdLNhpJiG+Gm5VSsO
+	SUJ8SSWv7PJOqXqwo3eo3HKxtcCvtL8+ORrtR+XHILXCi+zYAGXQehIzqKo7Ax6CrfSVlnXxmnj
+	rhHTcgpu37hUEGzxpwi4yUc8g5pyqiCZkzf3uTPo/tZWFn7sKAii+/fD8e6Z8WuuqhEfBFrGbNj
+	jRqONq7vJlMU3u0UWatdKwFsz3YQPaNkeJCBtLcDJ6PXlOU9agEC/T3tWbfNqfUvyUyGNSDRS0w
+	kZRL/LZ0O/qrjI0rW9nsfLjvIBmHsoXiUx1v1MX2lOwT5fAJAnD4mX234oxbEbThVL996tOJrKJ
+	45i/O/S8thlo/CLsGYCU+ui26qsp51GdEcxnTCFsRaAFbG+IJdmNbcyIvITUUTTPqzKJL7k6CqP
+	svOmqqh0ehD04h1MmJ1ShD11TINP+0SBg+RrYLpQhbFCO1lw==
+X-Received: by 2002:a53:ee5b:0:b0:681:de00:849b with SMTP id
+ 956f58d0204a3-68208c1883amr4707742d50.34.1798387866237; Sun, 27 Dec 2026
+ 08:11:06 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,70 +89,31 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 15:38:44 +0000
+References: <20261227-bradfitz-vop2-endpoint-interface-id-v1-0-e8f250e11f17@danga.com>
+ <20261227-bradfitz-vop2-endpoint-interface-id-v1-2-e8f250e11f17@danga.com> <sashiko-outbox-289654@kernel.org>
+In-Reply-To: <sashiko-outbox-289654@kernel.org>
+Reply-To: brad@danga.com
+From: Brad Fitzpatrick <brad@danga.com>
+Date: Sun, 27 Dec 2026 08:10:53 -0800
+X-Gm-Features: Aa3M54pCb55-CZ-n0BcdxhKtqw42mRqiRu1Jw2MZNuJmeL-OfH8YV6a1zADRcHw
+Message-ID: <CAKPOmqNPHzrbcEyZgcbA_0WYfO2xgawy1UMFWT4kDHBU7joYPg@mail.gmail.com>
+Subject: Re: [PATCH 2/2] arm64: dts: rockchip: enable HDMI on rk3566-nanopi-r3s
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	robh@kernel.org, conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: rockchip: enables nonexistent HDMI on NanoPi R3S
---
+On Sun, Dec 27, 2026 at 7:38=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] arm64: dts: rockchip: enables nonexistent HDMI on NanoPi R3S
 
-commit b3da5d633f8725b236b71ce2562b440ce90e958a
-Author: Brad Fitzpatrick <brad@danga.com>
+Good bot. Indeed:
+https://wiki.friendlyelec.com/wiki/index.php/File:R3S_compared_to_R3SLTS.jp=
+g
 
-arm64: dts: rockchip: enable HDMI on rk3566-nanopi-r3s
+I have the R3S-LTS.
 
-This commit adds an HDMI Type-A connector node and enables the HDMI
-controller, HDMI audio, I2S0, and the VP0 HDMI endpoint in the NanoPi
-R3S devicetree.
-
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s.dts b/arch/ar=
-m64/boot/dts/rockchip/rk3566-nanopi-r3s.dts
-> index 840de1752202d..dc08ce0451ea3 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s.dts
-> +++ b/arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s.dts
-> @@ -68,6 +68,17 @@ wan_led: led-2 {
->  		};
->  	};
-> =20
-> +	hdmi-con {
-> +		compatible =3D "hdmi-connector";
-> +		type =3D "a";
-> +
-> +		port {
-> +			hdmi_con_in: endpoint {
-> +				remote-endpoint =3D <&hdmi_out_con>;
-> +			};
-> +		};
-> +	};
-> +
->  	vcc3v3_sys: regulator-vcc3v3-sys {
->  		compatible =3D "regulator-fixed";
->  		regulator-name =3D "vcc3v3_sys";
-> @@ -157,6 +168,28 @@ &gpu {
->  	status =3D "okay";
->  };
-> =20
-> +&hdmi {
-> +	avdd-0v9-supply =3D <&vdda0v9_image>;
-> +	avdd-1v8-supply =3D <&vcca1v8_image>;
-> +	status =3D "okay";
-> +};
-
-[Severity: High]
-Does the NanoPi R3S actually have an HDMI port?  Commit 50decd493c83
-("arm64: dts: rockchip: Add FriendlyARM NanoPi R3S board") describes a
-headless board with no HDMI output, contradicting the commit message
-claim that both the original and LTS revisions carry an HDMI port.
-
-Enabling &hdmi, &hdmi_sound, and &i2s0_8ch here causes
-dw_hdmi_rockchip_bind() to power on vdda0v9_image and vcca1v8_image,
-enable RK3568_PD_VO and the HDMI DDC/CEC pinmux from rk356x-base.dtsi,
-and expose phantom HDMI DRM and ALSA devices on every NanoPi R3S boot.
-
-If a separate board revision carries an HDMI port, it should use its own
-dts and compatible string sharing a common dtsi rather than enabling
-HDMI unconditionally in rk3566-nanopi-r3s.dts.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-bradfitz-v=
-op2-endpoint-interface-id-v1-0-e8f250e11f17@danga.com?part=3D2
+I can send a different board dts file for that in v2.
