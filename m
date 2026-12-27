@@ -1,91 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383118;
-	b=X+bnvOfc+ZqmPb+KN9xCHQEUAhUtRsh/SDrG9MaRSa6g/oo2Sx/rZujGBr+sqiBQOjP3
-	 myPBYxARRUlxM60b0ZcoSHq7TTVy/RARhYfNETxNrxVXK3V2cKvrNB3kSWC+riG/OBtvE
-	 kw3V2ALONz8ohXBeHKl5jd9XV7ymKe/xMELhIC6eiizbhG0lXtzUG/b7m0fwFSuJIxvX9
-	 bu+v8v6YYj0SQnMPHafEvNx2U/gVyJgn9rPSXS8AGc8DeigDHhQ/+5hcZESg/xMxSaQ3P
-	 syTVn7IIfX3RdCinuHgEAvpDE8PosFdeX5u+D/U2EIff/8FMYNl58xPZPQnc7wkEcug==
+	t=1798383119;
+	b=U3W0Hp39mnkks5uqLhnumz6eRy7ADtO1Epel5QetkR6EES5guiiULuFqPgfR0bx0cxCR
+	 pTjLZRh1xRembi1W4X7n0IQ2RbDCX+v5H/PIp9CvfxL1HrOX1JYWPXChkVRQZBCfLHgU4
+	 8W5sXEIa7Gr3X00CCJJR1t7Jvj1fzXCwWPKwTyp5N2jLixF+sI+6OM85dZgBMccpW1vEM
+	 +KdNkxJKbCggREoS/kSrf58l4e4pi9uKyuwbA/JurkOlZ+Vu5CwZv94vXKk9l/5vhpwKF
+	 ZlB5OwhKcE572aY+DF57imqean1jd7wBnnmnKHTM475gyPg+ro8aGw0wZOCPyDWc41w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383119;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=dr5Jx8b/GtnrvcuHsog1eXwNHUumPzQFGbMMG1/f/p8=;
-	b=QqQyYTxWxfnT/bD8a9UMd+G6ZPleo/NOVeOp4NfuaJ0OJZo5pIoYHLM6GQAoy29qx0ML
-	 ctRCsOEd07WN4RF66MnHY6tjnIqjq3AShIfb8+gAyj+hmaz1MiLNdnaeBm8fDoyO9A6vq
-	 96H6G2I9czFDp55f6q06OfPxracO41Zk6y75onVlfolkcbbYdBQxaESY6Fv65Kcc06e0U
-	 JX0Pg4kz2d7ArSeUpfEUpERh9aBi2YR1d09Xe+pi7KG4/dIX55Nf1R3z3I4JEta679/vB
-	 tb8ofHMGoY/6TaJuwbfgKxRQ3nYmUBZJZOpGCGphNi30puigDDmyLt2i8z6vH8o2gew==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4vN8703GMSvi48Yby2tUR1e2Jxj7bCCBsArb2abJFJs=;
+	b=P52hIKHkikfHWUB7wLuUg7ZQp5topxAISbXp0vARMjqRdPQfV2K39M7rTlQ5M1c7Ouxa
+	 HRfFn/DOaVGk7N7OtBNYSnAZZ4oq6EC8JJ6q8seG5XYiouHU1VO/rnXZmU/Kzpb3EiT2T
+	 PR4+/WjNtZzAZgZKuKT5frs0Ll6EyfzSuzoq5+WJaxC4iO7IE47bT3W5/VTYYbO9TUyl5
+	 Oz0tJzf1wiiMupyxWWjf5Sn5K04S87tX543WxMnUTquOfkToUPq4mYPxpkXWvcZy7Bf+Y
+	 OAW6YXq1nL9d5ZyU1xYSeFGpmHY9GY68+Tn0NvxaYU/LdonxvTdnKYSKffReCiodHyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hOG+Qi6M;
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0uKCAdFq;
+	arc=none smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C72A606A31A
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 14:51:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C72A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D380A606A323
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 14:51:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D380A606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hOG+Qi6M
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-92683777baeso2390456d6.2
-        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 06:51:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0uKCAdFq
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-926556efd5eso51157296d6.2
+        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 06:51:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798383117; x=1798987917; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dr5Jx8b/GtnrvcuHsog1eXwNHUumPzQFGbMMG1/f/p8=;
-        b=hOG+Qi6Mh7Xhc54DeBNipPP18gKvX4CzHvDhQ28movT6ObXbAlV/U2rgXe/IkT1zul
-         DmTNTPEu9YWxnk0kCyOlSJgyu95fFXD7j/ZZ+oTHp8/UOpBWdVfKJ90c9h2qwn8HdnvM
-         fh7YDubgxEn8tQ74+fmpR6A8glaP8GfBe6d7pwWbSUZJdx9qANFH3vxEjXdkTm7/3C7Z
-         h6y1PSBDQDwk8Km8CzNJkHij/th3a1ZNMfeaFPwC6A1LsF2nkj2pxj51UyBHK+JZ2rgz
-         4Muk4AB9kYKBdsBGFO888vl5e63BLuat/Ob0jJsccNHgWAZUrOJ8GQRMzFyIXU0hnMd4
-         qL3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798383117; x=1798987917;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798383118; x=1798987918; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dr5Jx8b/GtnrvcuHsog1eXwNHUumPzQFGbMMG1/f/p8=;
-        b=0oD3VzaEdIWwzbGvVDbpBtap5m5h3ubUr9h6pfrFcZeMIobRJjiKwFvyvMY8m9cP7f
-         Pw+pKoad7YjOfDc35JQOvBEMW7x9jCcgkjzCJHbv91tdYrBHeGXdeNZxKTHh7uE9/HT2
-         luZgffEf8h1Y37St4vE0UJ3E73rA+E1mRFI4eUj+a6d7fSCOgoF3Oe9Ve1TX0dg3Tl+J
-         dwgnXvSJNqY6Bv8Fv0Tj2RgLwybuSk48P80PyJBeYv/U4GVGX3eShKzbUsUBBhDWFvc+
-         paoV93zpgI2aGRkoBYVwV1yB/0ZWHD+LAHAHrH9fQHGOhuvkZLyD60V829Gob6TjLc+Q
-         Misw==
-X-Gm-Message-State: AB4q+uHoKnIjJdP9yW8sAvwVZV1pQ5g44CT5GwVk6gAHXcCHVjYXEkd7
-	1xxeqYW7nLCgrwYMST8p+LrHCi9zAxH4ObmXNsahsXxwnI8TCmNzBTxKhc79wnMgqyUFzg==
-X-Gm-Gg: AZFdTZe34iP2ED3GQBpqju/Ydnj7RVwZtUoZsOXVCoId8KxnpoNJOJ1eWZhsKWVp+z1
-	4tiMKUdEGXZRdzkxqnOj8Sz9QBAbn+ZvS9+5BaWpn7nqnpWHOiuUDI8nK20+bxjZnelNP78W/0g
-	9A6vzp2MwVP7uLQaTk9brOz4RSolB/QP++7jf8s/wM22QM7lAsPP+rkBz7H3VE8iPbrjFYEVqj9
-	ylEPO/UjLS5/ctKZ1+jKtUsyKlm2RsJAei+uckWqa8iMm6FzG9nKmP6uhFPOa3PveZQgcAcJ3TZ
-	2StMMmbEB7XdYB2QM1kA5ad8bY4EiKa3/VBY+vqzOChOZA6wa//QlMptJa+/mRbY3CB6XfN3ENb
-	VMnZOxz5uf6nxVSxIII6F8H3xLbbFdcrJlH4ueOTkH9NDCk/QoY3pC9O8UvP3+HUQ2/oYeIleQU
-	UB4djknnVKLzG5aKzE3Wsv+O3SZ1o8U5zwYPOS3b10C8p16krgVUvkA5sfZtp6uqFhB/noTtjnp
-	N+JfXcXkRlCl8713AzUWGoEgy8RABnmK1uVK5xu6kFktR+w01VElf2hdaIBmYlcw1UpeNwnZOXV
-	jauUh4EhOFakV5df5EXq6LQwHE+5GRrqFNjBdENC+c0fUNXMoiTEMt0g93wwnpXFtn/3c24JyoG
-	koULbaGn5V4uZCz65UKE+GGBj5Mau5Pd6QOM0orJcve8QKoqEgSQ=
-X-Received: by 2002:a05:6214:3d10:b0:926:5d00:93fd with SMTP id 6a1803df08f44-9265d0095edmr169715856d6.50.1798383117169;
+        bh=4vN8703GMSvi48Yby2tUR1e2Jxj7bCCBsArb2abJFJs=;
+        b=0uKCAdFqO+q+ODZffjnlWJBVjSslvL9KgR61ccIJuDRxrSVXJ++aKqYDs9oTDgf1P8
+         sPxFgAHm58hn5wuP63dqWEEZqWiAyduw2qHQdFPlOz7zWQDvMIlctHpvenC5Hd7X7FyE
+         8Psywta/pEqjNvffU/BImpn5qgRBMHdjhhEVelxQ4uZoqzlnEX8xGEktlBBG0GTkjkmC
+         fnj5bJ6S6gCJYm+tnq1TTYnxrf56l+OOGAJZV8k1QEfaZ85YBUo39AjKnlV0eg8KjQOw
+         kEeZyEXEhlaWg7K+79lgEO3ctXZuU1yqWsDG9CFty0iZEoXoPQ7TVzyxd1rhddIVuuHu
+         q3Vg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798383118; x=1798987918;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4vN8703GMSvi48Yby2tUR1e2Jxj7bCCBsArb2abJFJs=;
+        b=SxNMKyPtVeV8Vz1wtZFExIE9FowFVNDCtQ2hxS//i1I68ohkRqdmyyBXcCvwzx0dHA
+         E7FHxnzAg92fjWqMPxRgxPu+9FOXRiRymKa3HCj2tWzGP7jrK336B42G9DvS5h+DjMHE
+         ygYjVLRRUqG53NbY+DdOF3Uw1Yn1FSMxFgFZnjxZPt1MehVo1B4BelUmS8+fGcLT09d3
+         awHyzEezUhd0Cgq1h5eIdb4xIPz9N/7VATcSyEX7/SET3ak8yvt0ct3HGAh1oG1a7QDf
+         w3BxvGQSdwH+6KGtmeMWWls6llA1EI/tk6vB7Y7cF9pfqMY0iklop1IobgrPAlQ81pvQ
+         y5yA==
+X-Gm-Message-State: AB4q+uHdlYcfiL5g39MHo5jsSFpUEGltPusBJ9mCC4e4olY9AcWrSZXX
+	61MeiL+PGdv1gDPci5l0pT2a8S1mvJZvppIUgL7UQdyw0FuiKLhw0jlXwoXd+vQbSPTeCw==
+X-Gm-Gg: AZFdTZeaaqKJtewNNFdFfYJegt9Dla+BiPMUdQr9tKjWiufgM/UTaZ70knd0ViMc/rL
+	W7mEMN+Q8AsrCwx54vMK/2ROrlJo4eYTNuJUNhJtWJO20V6bLYV6PVUf0DOP/PhtK0/pC27Nm6s
+	Um9ebMHfwKn2uTxjUMBGTLlLGij26uGAm1JjYL8S7NtC8A6Bgu/o4JSY38GMyB8chGPBBuI1Ky4
+	syANxqLyp9F/gpXgmU75S6n8FpHpBZGZ9mBZAOAXnJkhfk5IL2wbAs3BUfH8wYxVW1k4pVx9cwe
+	lsLbimz9Tps8LWQ72wH+CQkQ62RftpovjOXDVw7mcRnutbfpWVHQJIk6XKq8xwtfsHdGQRVE3UL
+	0psDAwOydGDnV1X5RKoA4t4UgKAOgIfbbbOw76cDZaJuj364PYzFhrcftMFVlfsjEjoyAqDSjg+
+	HSWEM+zD+gLjtmFycpJdpfx9lBc2ppbH6OQm0MNwT3DmDfdpVqNUn9axWvOfsshuG+iq98pngYu
+	+GjlFyzI+v0bsM6/Y3kETcCTUR+sa1OSX1BopYgr2J1YY2lMLSuxErB5SRe8udsyDmvq54i+SDI
+	AnPAeWy9EBbsJ+nOl/Kxosf6cJBGxYO4nXkyp+n/HDuQZMB2ZWg9RGOEG9g71PpdHXYkG8gH756
+	pLqGTKRzfWNkr+sRfxss8XUxOe/jx8E+XeYb6qyMGqa6GwY26368=
+X-Received: by 2002:ad4:5ece:0:b0:924:9c9e:24d4 with SMTP id 6a1803df08f44-9249fe2f9b4mr303840066d6.21.1798383117878;
         Sun, 27 Dec 2026 06:51:57 -0800 (PST)
 Received: from localhost.localdomain ([2600:4040:203c:a500:1016:a66c:3ddd:3b5])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247ca269d3sm199071306d6.19.2026.12.27.06.51.56
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247ca269d3sm199071306d6.19.2026.12.27.06.51.57
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 06:51:56 -0800 (PST)
+        Sun, 27 Dec 2026 06:51:57 -0800 (PST)
 From: Pengfei Zhang <zhangfeionline@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Saravana Kannan <saravanak@kernel.org>
 Cc: devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	zhangpengfei16@xiaomi.com
-Subject: [PATCH 0/6] of: Fixes for the sysfs side of the devicetree
-Date: Sun, 27 Dec 2026 09:51:49 -0500
-Message-ID: <20261227145155.70808-1-zhangfeionline@gmail.com>
+Subject: [PATCH 1/6] of: Fix use after free in __of_update_property_sysfs()
+Date: Sun, 27 Dec 2026 09:51:50 -0500
+Message-ID: <20261227145155.70808-2-zhangfeionline@gmail.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261227145155.70808-1-zhangfeionline@gmail.com>
+References: <20261227145155.70808-1-zhangfeionline@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -97,68 +101,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Four fixes for the sysfs side of the devicetree, drivers/of/kobj.c, and
-two changes to the unittest. They were found while testing other
-changes to that file, which are posted separately on top of this.
+__of_update_property_sysfs() removes the sysfs file of the old property
+and adds one for the new property without checking that the node is
+attached, unlike __of_add_property_sysfs() and
+__of_remove_property_sysfs().
 
-Patch 1: updating a property of a node that is detached removes and
-adds a sysfs file in a directory that is gone. kernfs warns, and the
-name of the file is freed twice.
+When the node was detached, __of_detach_node_sysfs() has removed the
+files and freed their names, but the pointers to the names are still
+set. Updating a property then passes a freed name to kernfs, which
+prints it in a warning because the directory is gone, and the name is
+freed a second time:
 
-Patch 2: when safe_name() cannot allocate, a NULL name gets to kernfs,
-at once or when the property is updated or removed later.
+  BUG: KASAN: slab-use-after-free in string+0x370/0x3d0
+  Read of size 1 at addr ffff0000c0d8f3e0 by task bash/361
+  ...
+   __warn_printk+0x244/0x338
+   kernfs_remove_by_name_ns+0xd4/0xe0
+   sysfs_remove_bin_file+0x54/0x88
+   __of_update_property_sysfs+0x58/0xb8
+   __of_update_property+0x1c8/0x308
+   of_update_property+0xb4/0x128
+  ...
+  Freed by task 361:
+  ...
+   kfree+0x270/0x564
+   __of_detach_node_sysfs+0xc4/0x13c
+   __of_detach_node+0x164/0x214
+   of_detach_node+0xa8/0x108
 
-Patch 3: when a node could not be added to sysfs, detaching it drops a
-reference that was never taken, and the node is freed under its owner.
+This was seen on v7.4 on arm64 with a test module that calls
+of_detach_node() and then of_update_property() on a node. No in-tree
+caller does that: the overlay and changeset code attach a node before
+they change its properties.
 
-Patch 4: when a node could not be added to sysfs, attaching a child to
-it dereferences a NULL pointer.
+Return early if the node is not attached, like the other two functions
+do.
 
-Patch 5: the unittest adds the sysfs files of the properties of
-__symbols__ twice, which leaks the names of the first ones.
+Fixes: 75b57ecf9d1d ("of: Make device nodes kobjects so they show up in sysfs")
+Fixes: d9fc88072332 ("of: fix memory leak related to safe_name()")
+Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
+---
+ drivers/of/kobj.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Patch 6: a unittest that updates a property of a detached node. With
-KASAN or slub_debug it shows the bug of patch 1.
-
-Patch 1 needs no failure to trigger, but no in-tree caller updates a
-property of a detached node today. Patches 2 to 4 need an allocation to
-fail and were seen with failslab. The traces are in the patches.
-
-Tested on arm64 under QEMU:
-- each patch builds without warnings (W=1) for arm64, also without
-  CONFIG_OF_DYNAMIC and without CONFIG_SYSFS, for powerpc
-  (pseries_le_defconfig) and for sparc64; checkpatch --strict; sparse
-- the OF unittest: 466 tests pass before, 471 after
-- KASAN, lockdep and kmemleak, with a test module (not part of this)
-  that adds, updates and removes properties and attaches and detaches
-  nodes while readers list and read them: 4.8 million changes in 5
-  minutes, no reports, and kmemleak finds nothing after the unittest
-  and the test. Without the series the same test triggers the bug of
-  patch 1 within seconds.
-- failslab: every allocation in turn failed (fail-nth) while a property
-  is added, updated and removed, while a child node is attached and
-  detached, also with the name taken so that safe_name() has to rename,
-  and while a node is attached that gets a child afterwards: no oops
-  and no KASAN report. Without the series this oopses as described in
-  patches 2 and 4. What remains is the WARN in
-  __of_add_property_sysfs() when sysfs_create_bin_file() fails, which
-  is there on purpose.
-
-Pengfei Zhang (6):
-  of: Fix use after free in __of_update_property_sysfs()
-  of: Fix NULL pointer dereference after a failed safe_name()
-  of: Fix refcount underflow in __of_detach_node_sysfs()
-  of: Fix NULL pointer dereference when the parent of a node is not in
-    sysfs
-  of: unittest: Do not add the files of __symbols__ properties twice
-  of: unittest: Test of_update_property() on detached node
-
- drivers/of/kobj.c     | 17 ++++++++++---
- drivers/of/unittest.c | 59 +++++++++++++++++++++++++++++++++++++++----
- 2 files changed, 68 insertions(+), 8 deletions(-)
-
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+diff --git a/drivers/of/kobj.c b/drivers/of/kobj.c
+index 9f17305f1..0eec394e0 100644
+--- a/drivers/of/kobj.c
++++ b/drivers/of/kobj.c
+@@ -107,7 +107,7 @@ void __of_update_property_sysfs(struct device_node *np, struct property *newprop
+ 		const struct property *oldprop)
+ {
+ 	/* At early boot, bail out and defer setup to of_init() */
+-	if (!of_kset)
++	if (!of_kset || !of_node_is_attached(np))
+ 		return;
+ 
+ 	if (oldprop)
 -- 
 2.47.3
 
