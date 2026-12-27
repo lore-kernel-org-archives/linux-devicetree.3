@@ -1,105 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798396062;
-	b=GOUIMjpd/zdh+U0nsoz9Da0I9kydomoUjBX6oTBl/o2Up5GNHSI2YKgKG1ZhIINZqIxT
-	 5L17IKDXgwYSwAy0lY6NOWZRlEJ4mN3TUoEdUBLTXApC/WTvGjQywgYU1jAobRbSO7ObV
-	 VjvnlO4mpYcBltmKHO2mkSVJuLLrxKefrC+QAnBUXygCNy06MLG2uczF5oKbl+wLBbykg
-	 OpJowfiyV/UnMiW+h4P0pPrcxuZzwc0oPeA2CdsrzaOQbnTEL7QFY5HGPg9lr6P5yNvBC
-	 wuFR6e5H4bf6ZvtHwsyg6Wpisf7Va65532MdCZKJ9qKnSV3h3MAhdPp05WJgnrDivvg==
+	t=1798396206;
+	b=t17Ew39Z/6lJXR9hRyDzFuZZkHEnQaLFdRUTWxifUBlNoiHIHM2oYoLlV2rbAS5SQtKI
+	 s0XmAQNoVFl6YNnx/H4ag5FzamBjARkngITzqkRa4XXNKpkNPH3oYxfUSmMy6/Oqc0E9J
+	 uM7Kl7bdCCmBlwuDLx8ARwlmBB5PivFNHCy27Sf7uswyMk/IGNlQp8RJh5GeHj196Tb1Q
+	 1kww6x6bKXBFQ9f974ZFN/fOFuahVhzXc1l/2wt6ZTWUJVJFwlyNp/Yp63nai3yQAs0io
+	 NK4cfRPtab7urfBdbEYeOCFYGaQitkmMlO4lcHTBxThrhm3iUhGxsXDIgJl7HawVsUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798396062;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lANeFQMj1m0R8LDpUxaXBiN5TnvDBe7k/H/8cHjywPA=;
-	b=PuOPgF08q2AMa4IZ9NUQo+equKmw67KhwGkOg88qKe9svLSHtYP9CLcn8+62BLmt9v9V
-	 HLd7w61WdT/45hjIQ6ivEErs0MxWFeqHeoFN4qI3HeSbhiL6KY4IyrlUgeU2DeIoVPrBk
-	 FHCx/Mr34wQTBsmRggryzjqd0WLnQiMsrPXCOsNYfL8GspJLa8vKL5+N9CTM1WE3+4/2X
-	 xlnMnpL0gYW+fX+hfjzlwJr80vESkSOZS+UmzLuSdl6KUCVnHBN1yoWYBA/URlsjU9bOy
-	 ufEc/GPdeHBqewcJdyaxqzndSs/3pN2t8YB1zTid5iJWG7NB2UHaPe3rmOCUT0JlMMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798396206;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=hUWTJHjFx0XnoOdG9cYQFcdhHp9hQ69lrRUHF6zAv6U=;
+	b=JeWELjWYNfWDSyhvOLkHH5B4C+2lowbl63z4gpvsnQ5XSMAtVRDg8BZo+yXIpTXp7RDB
+	 a4f1DdYgAR/FWWJbwezhjneCN1sd/tnrgizmF/ZwwvQ5X+4h1ynzcJz8zMhoucuiWxB3E
+	 ssCvepiWnvhobM6IwgKR13XtEHJ9vVk2bPxNyfTAiTl9Sr0PEuJ79vmQycOXwPgVI2Piq
+	 u82g285oFCUmVYXqPFavkwuD91yrrqkB5boHsGy1E3lwVP99JLt0MYREu8sYsWxM/UQW5
+	 XADeJmwijyUsAxuNysqvQlh6NBuOxFczIRXbB/A6SGeg3Mn2/IlWLkbuXYFfRHDvwkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGUxqlqy;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp4Maof1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AE6606A6B7
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 18:27:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7AE6606A6B7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3587606A31A
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 18:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RGUxqlqy
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f14dee8137so1645948f8f.0
-        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 10:27:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798396060; x=1799000860; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lANeFQMj1m0R8LDpUxaXBiN5TnvDBe7k/H/8cHjywPA=;
-        b=RGUxqlqym3Pm8ZQG6POl5oc557ysHUMjIFvFo7iEgk6sGu9Hd58BovQhGjex2poAwe
-         LoDn62i/qVH7TN+YqXsqqQ2NJ2Lb2TfJNQujWlPWgt9qBpAXhXZ3ta1Eno18ZyGNFPFk
-         0HTC28kXjXG3NFXIHQ82tiXT/bienKDwZdKiLTItn2ZZXMlXcLNZlh1pjZUx85TTCuoJ
-         dVNEN3F9iZcJc8Dwbxc+x+1uODwQPqstMQF+5p9Oczi++78bnx8pkfH7Q/T4H4FIOSmM
-         Bgu3Zrw6IwvHmOc5fouTErVxQuzPicg1FTZx+x3L355dPXlu3usliNcv+KYKEge00fTP
-         6F8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798396060; x=1799000860;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lANeFQMj1m0R8LDpUxaXBiN5TnvDBe7k/H/8cHjywPA=;
-        b=pU6rnUsMSvxkh2/Bwgx+52MOUh507bvJ0Q+Gv3Qte6UwWH00iPBdjOwXJeHuw5vuso
-         r9QbGqu/VlwLjBNuZ1qAfZX/c1NPmDwd3i5Z1ho0bGzHu+l2zHorSgYLTKGuYFlPAaGf
-         WBTGDZz4oSOiXWcNRnkPhJRFA0/dvVRTZRCKD/7qjAEfi4T6j6W7qU6o1nZtTB51jgp5
-         Vd0UWFubewNCAwMUU4MT3AdXFcD1u5qvaUIlvUz2gUD0+8u5CHETQRotQvsfHvJ2/aSS
-         QKmkB72Gv55GK3Tb2yGM2W2ATGO5oMTJWz7cJQPt61NiBPW9A3uZQcEliHUUAmj4wpWD
-         dhyg==
-X-Forwarded-Encrypted: i=1; AL+hErFaDJGIYFpMK49rKCEZa8h72zy0+iG0heEEY0yqsadHeOI2arK7cVywg52Q0BDd7Drw2ICYTsABlETy@vger.kernel.org
-X-Gm-Message-State: AB4q+uEi/I5nzSlaySqGePQhl7lUr43s0QtsaRwY5NtAw8+hsalbuj9U
-	q/14gruHeRMfw3udHno7KNb0Q+NDdNdmYmomz69zpd++a3Tmg8N6JcQa
-X-Gm-Gg: AZFdTZdk2mxYoOm0WaBK4JJWeTQTZDdHCZT/tLguSl86khPAzMYq1FYPjC5CZKjV3lM
-	RRVuEfwJ8Ppytyypgegx44KAye05XD1YJi0c2CuZaSB00K0bGATA0E/ZW6wXAszIh/J+KgG+tDM
-	QzrbChnxW2q81miLCfunrWWZ0H/XbOoGO+NqCaxnjsoc367neToWACRijTo5eygwr+ueN55kFxo
-	SWZPwYrhcntYi4N7oFsO+2uixvQ271S1/1u/FYPfXszJhHSDRQh/jEvHTlwnms7lze7P4VNU+7w
-	uZwcYj7AUClaN4lWp/SGkFY+mX4mNDy+4EBqUgnZpz63aGhG7prNYw6k5uaT4AyvujNGyhrhoAB
-	d6QfLiau069TXcQmITktHO+xVnkTkhOCwt9uqHgzW2T4rJfgIdMrIgr7e/BeI6z9uDux1F5197e
-	n5OiqLgD1YBD/FQNxyekChSkHJ64aqxoBoDt4i5l1U6/3fxlQhANdQcHE9s5Zw6NoTgeh+5nzWs
-	mOJ33FyUEVh8E3xpu8/3V9u6ZldywpBmrlmIXXsRszUI6LET6EciE3y5okXMj52T+hYEGGJUg1C
-	VMAsgH30dsB5R6NV+X4jEbffFTcVb/lnE2HYjIrQRXpMd9nbiT0G+InS2HC1CcLSNljWEj/VjZD
-	KvQIJis2OG/pruAep+QB/tX9jQNbVgQ2TgcjJU1U2HeN1ArJ0Nf/c5GWvfP8u1AfvA1Opx+a0lT
-	CiqhidVVlMaZQhYac+OGw=
-X-Received: by 2002:a05:6000:4b10:b0:4f1:3e2b:fc8e with SMTP id ffacd0b85a97d-4f13e2bfcfcmr22673877f8f.54.1798396060045;
-        Sun, 27 Dec 2026 10:27:40 -0800 (PST)
-Received: from iku.lan ([2a00:23c8:254f:fd01:ed2f:af9e:d82c:597d])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm55489483f8f.9.2026.12.27.10.27.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 10:27:39 -0800 (PST)
-From: Prabhakar <prabhakar.csengg@gmail.com>
-X-Google-Original-From: Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-renesas-soc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Prabhakar <prabhakar.csengg+renesas@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: [PATCH v2 7/7] arm64: dts: renesas: rzt2h-n2h-evk: Enable Ethernet switch
-Date: Sun, 27 Dec 2026 18:26:44 +0000
-Message-ID: <20261227182644.3573308-8-prabhakar.mahadev-lad.rj@bp.renesas.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261227182644.3573308-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-References: <20261227182644.3573308-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp4Maof1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40F401F000D9;
+	Sun, 27 Dec 2026 18:30:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798396206;
+	bh=hUWTJHjFx0XnoOdG9cYQFcdhHp9hQ69lrRUHF6zAv6U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Cp4Maof1RJYBMrv5rkg9S8yKe9L55kWwfbOt66esjVVAPX5HkUn7FxUHWFBK/X7iq
+	 E6Vv8inPP/AZNlneZvJ+2A71uDYh45+04KA+cUicQNU787sIMAAAyWNnUAAUe1iYBA
+	 T4g6gQUW2VWv5LY28ux1J0I3INVYdPPH3p5tWxLfmd3zJnQrLtPyEpt48GtqhcFg6c
+	 a13XmYGxb6Tt2ScfG5xnIuOHGwFKPHCRs3M0t6Z2f5As681fzYjcuwn50SgteJwo/G
+	 EX9joqwmauXKmgHcVmM9qJsvQxeSLFiaQo50aAolmt1z8Xv9q0eD9D7pz2z3dJ8Tr4
+	 xdB2VbC+xeNlg==
+Message-ID: <sashiko-outbox-289743@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 4/5] bcma: add host driver for the BCM6362 integrated
+ WLAN backplane
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alessio Ferri" <alessio.ferri@mythread.it>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261227-bcm6362-wlan-v5-4-4c40ce5a2666@mythread.it>
+References: <20261227-bcm6362-wlan-v5-0-4c40ce5a2666@mythread.it>
+ <20261227-bcm6362-wlan-v5-4-4c40ce5a2666@mythread.it>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,452 +61,173 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 27 Dec 2026 18:30:05 +0000
 
-From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] bcma: unaligned buffer access in bcm6362
+  block_read()/block_write()
+- [Medium] bcma: reversed byte order in bcm6362
+  block_read()/block_write()
+- [Medium] bcma: unconditional unregister in bcma_modexit() after init
+  failure
+--
 
-The ETHSS mux can route EVK ports to the Ethernet switch, but Linux
-cannot use those ports while the switch is disabled.
+commit ca24422b15127eb843fd088a2899ae835338069a
+Author: Alessio Ferri <alessio.ferri@mythread.it>
 
-Share the switch configuration between the mode overlays and the
-default mode 6 DTS. Enable only the user ports routed to the switch in
-each mode and point their ethernet aliases at the corresponding DSA
-ports:
+bcma: add host driver for the BCM6362 integrated WLAN backplane
 
-  Mode  Switch ports
-  0     ETH0, ETH1, ETH2
-  2     ETH2
-  4     ETH0
-  5     ETH0, ETH2
-  6     ETH0, ETH1
+This commit adds a bcma SoC host driver for the Broadcom BCM6362
+integrated WLAN backplane, handling power-on sequencing, big-endian
+register and block I/O accessors, and wrapperless agent register
+emulation.
 
-Use GMAC0 as the DSA conduit over a fixed 1 Gbit/s full-duplex GMII
-link. Disable its MDIO bus and use the switch MDIO bus with the shared
-P11_0 PHY reset. Reuse the board's MII and RGMII pin groups, keeping
-the switch MDIO and PHYLINK pins in separate groups.
+> diff --git a/drivers/bcma/host_soc_bcm6362.c b/drivers/bcma/host_soc_bcm6=
+362.c
+> new file mode 100644
+> index 0000000000000..e8400cb624484
+> --- /dev/null
+> +++ b/drivers/bcma/host_soc_bcm6362.c
 
-Force the VSC8541 PHYs' LED1 outputs on and configure the MII
-converters for active-low PHYLINK. LED1 also drives the PHYLINK inputs,
-so activity blinking would look like a link drop.
+[ ... ]
 
-Disable the switch and its GMAC0 conduit in the LCDC overlays, where
-P11_0 carries LCDC_DATG0 instead of the shared PHY reset.
+> +#ifdef CONFIG_BCMA_BLOCKIO
+> +/* Buffers are kept in bus byte order, so copy them without swapping. */
+> +static void bcma_host_soc_bcm6362_block_read(struct bcma_device *core,
+> +					     void *buffer, size_t count,
+> +					     u16 offset, u8 reg_width)
+> +{
+> +	void __iomem *addr =3D core->io_addr + offset;
+> +
+> +	switch (reg_width) {
 
-Document the DIP switch and jumper settings.
+[ ... ]
 
-Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
----
-v2:
-  - disabled the switch and GMAC0 in the LCDC overlays
-  - updated the commit message to reflect the LCDC overlay changes
-v1: https://lore.kernel.org/all/20261223220709.169970-8-prabhakar.mahadev-lad.rj@bp.renesas.com/
----
- .../dts/renesas/rzt2h-n2h-evk-du-adv7513.dtsi |   9 +
- .../renesas/rzt2h-n2h-evk-ethss-mode0-5.dtsi  |  58 ++--
- .../renesas/rzt2h-n2h-evk-ethss-mode6.dtsi    |   4 +
- .../boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi | 260 ++++++++++++++++++
- 4 files changed, 311 insertions(+), 20 deletions(-)
- create mode 100644 arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi
+> +	case sizeof(u16): {
+> +		__be16 *buf =3D buffer;
+> +
+> +		WARN_ON(count & 1);
+> +		while (count) {
+> +			*buf =3D (__force __be16)__raw_readw(addr);
+> +			buf++;
+> +			count -=3D 2;
+> +		}
+> +		break;
+> +	}
+> +	case sizeof(u32): {
+> +		__be32 *buf =3D buffer;
+> +
+> +		WARN_ON(count & 3);
+> +		while (count) {
+> +			*buf =3D (__force __be32)__raw_readl(addr);
+> +			buf++;
+> +			count -=3D 4;
+> +		}
+> +		break;
+> +	}
 
-diff --git a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-du-adv7513.dtsi b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-du-adv7513.dtsi
-index d0242dc55161..ce7f4e6fc3cb 100644
---- a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-du-adv7513.dtsi
-+++ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-du-adv7513.dtsi
-@@ -11,6 +11,15 @@
- #define ADV7513_PARENT_I2C i2c1
- #include "rz-smarc-du-adv7513.dtsi"
- 
-+/* LCDC_DATG0 uses P11_0 instead of the switch PHY reset. */
-+&ethsw {
-+	status = "disabled";
-+};
-+
-+&gmac0 {
-+	status = "disabled";
-+};
-+
- &pinctrl {
- 	du_pins: du-group {
- 		du-data-pins {
-diff --git a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode0-5.dtsi b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode0-5.dtsi
-index 7a4932490470..e9ebee409f42 100644
---- a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode0-5.dtsi
-+++ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode0-5.dtsi
-@@ -16,39 +16,53 @@
-  * 4    | Switch  | ESC     | ESC     | GMAC1
-  * 5    | Switch  | ESC     | Switch  | GMAC1
-  *
-- * The tables below cover the enabled Linux Ethernet ports. Switch and ESC
-- * (EtherCAT) ports are not enabled by these overlays.
-+ * ESC (EtherCAT) ports are not enabled by these overlays. In switch modes,
-+ * GMAC0 is the switch CPU port and the enabled switch PHYs use the shared
-+ * P11_0 reset.
-  *
-- * ETH2/3 use 1.8 V (RGMII). CN9 (T2H) and JP35 (N2H) select the ETH2 MDIO
-- * supply and must match the ETH2 MDIO routing switch.
-+ * Keep the factory PHY I/O settings: ETH0/1 use 3.3 V (MII) and ETH2/3 use
-+ * 1.8 V (RGMII). CN9 (T2H) and JP35 (N2H) select the ETH2 MDIO supply and
-+ * must match the ETH2 MDIO routing switch.
-  *
-  * RZ/T2H EVK:
-  *
-  * Setting     | Mode 0  | Mode 1  | Mode 2  | Mode 3  | Mode 4  | Mode 5
-  * ------------|---------|---------|---------|---------|---------|--------
-- * SW2[6]      | -       | OFF     | -       | -       | -       | -
-- * SW2[7]      | -       | ON      | -       | -       | -       | -
-+ * SW2[6]      | ON      | OFF     | ON      | -       | -       | ON
-+ * SW2[7]      | ON      | ON      | ON      | -       | -       | ON
-  * SW2[8]      | ON      | ON      | ON      | ON      | ON      | ON
-- * SW6[1]      | -       | OFF     | -       | -       | -       | -
-- * SW6[2,3]    | -       | ON/OFF  | -       | -       | -       | -
-- * CN9         | -       | 2-3     | -       | -       | -       | -
-- * CN39        | -       | 1-2     | -       | -       | -       | -
-- * CN40        | 1-2     | 1-2     | 1-2     | 1-2     | 1-2     | 1-2
-+ * SW4[1,2]    | ON/OFF  | -       | -       | -       | -       | -
-+ * SW4[3,4]    | ON/OFF  | -       | -       | -       | -       | -
-+ * SW6[1,2,3]  | OFF/OFF/| OFF/ON/ | OFF/OFF/| -       | -       | OFF/OFF/
-+ *             | ON      | OFF     | ON      |         |         | ON
-+ * SW6[4,5]    | OFF/ON  | -       | OFF/ON  | -       | OFF/ON  | OFF/ON
-+ * CN9         | 1-2     | 2-3     | 1-2     | -       | -       | 1-2
-+ * CN37, CN38  | 2-3     | 2-3     | 2-3     | 2-3     | 2-3     | 2-3
-+ * CN39, CN40  | 1-2     | 1-2     | 1-2     | 1-2     | 1-2     | 1-2
-  *
-  * RZ/N2H EVK:
-  *
-  * Setting        | Mode 0  | Mode 1  | Mode 2  | Mode 3  | Mode 4  | Mode 5
-  * ---------------|---------|---------|---------|---------|---------|--------
-- * DSW5[6]        | -       | OFF     | -       | -       | -       | -
-- * DSW5[7]        | -       | ON      | -       | -       | -       | -
-+ * DSW5[6]        | ON      | OFF     | ON      | -       | -       | ON
-+ * DSW5[7]        | ON      | ON      | ON      | -       | -       | ON
-  * DSW5[8]        | ON      | ON      | ON      | ON      | ON      | ON
-- * DSW8[1,2]      | -       | ON/OFF  | -       | -       | -       | -
-+ * DSW8[1,2]      | OFF/ON  | ON/OFF  | OFF/ON  | -       | -       | OFF/ON
-+ * DSW12[3,4]     | OFF/ON  | -       | OFF/ON  | -       | OFF/ON  | OFF/ON
-  * DSW12[5,6]     | OFF/ON  | OFF/ON  | OFF/ON  | OFF/ON  | OFF/ON  | OFF/ON
-  * DSW12[7,8]     | -       | OFF/ON  | -       | -       | -       | -
-- * DSW13[7,8]     | -       | OFF/ON  | -       | -       | -       | -
-- * JP8            | -       | 1-2     | -       | -       | -       | -
-- * JP9            | 1-2     | 1-2     | 1-2     | 1-2     | 1-2     | 1-2
-- * JP35           | -       | 2-3     | -       | -       | -       | -
-+ * DSW13[1,2]     | ON/OFF  | -       | -       | -       | -       | -
-+ * DSW13[3,4]     | ON/OFF  | -       | -       | -       | -       | -
-+ * DSW13[5,6]     | ON/OFF  | -       | -       | -       | -       | -
-+ * DSW13[7,8]     | OFF/ON  | OFF/ON  | OFF/ON  | -       | -       | OFF/ON
-+ * DSW21[1,2,3]   | ON/OFF/ | -       | -       | -       | -       | -
-+ *                | ON      |         |         |         |         |
-+ * JP6, JP7       | 2-3     | 2-3     | 2-3     | 2-3     | 2-3     | 2-3
-+ * JP8, JP9       | 1-2     | 1-2     | 1-2     | 1-2     | 1-2     | 1-2
-+ * JP35           | 1-2     | 2-3     | 1-2     | -       | -       | 1-2
-+ *
-+ * ETH3 needs DSW5[8]: ON. DSW21[1,2,3] also route P34_4 to the BSC1
-+ * header (CN42), which must be left unused.
-  *
-  * Copyright (C) 2026 Renesas Electronics Corp.
-  */
-@@ -75,6 +89,10 @@
- #error "Select an ETHSS mode from 0 to 5"
- #endif
- 
-+#if ETHSS_MODE == 0 || ETHSS_MODE == 2 || ETHSS_MODE == 4 || ETHSS_MODE == 5
-+#include "rzt2h-n2h-evk-ethsw.dtsi"
-+#endif
-+
- &{/aliases} {
- 	ethernet3 = "/soc/ethernet@92000000";
- #if ETHSS_MODE == 1
-@@ -119,8 +137,8 @@ eth3_phy: ethernet-phy@3 {
- #endif
- 
- /*
-- * The converter inputs select the ETHSS mode even when their switch or
-- * EtherCAT endpoints are not yet supported.
-+ * The converter inputs select the ETHSS mode even when their EtherCAT
-+ * endpoints are not yet supported.
-  */
- &mii_conv0 {
- #if ETHSS_MODE == 0 || ETHSS_MODE == 4 || ETHSS_MODE == 5
-diff --git a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi
-index 9ed64a78a0c6..11a272bca036 100644
---- a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi
-+++ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi
-@@ -10,6 +10,10 @@
- #include <dt-bindings/net/mscc-phy-vsc8531.h>
- #include <dt-bindings/net/renesas,r9a09g077-pcs-miic.h>
- 
-+#define ETHSS_MODE	6
-+#include "rzt2h-n2h-evk-ethsw.dtsi"
-+#undef ETHSS_MODE
-+
- / {
- 	aliases {
- 		ethernet3 = &gmac1;
-diff --git a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi
-new file mode 100644
-index 000000000000..371c71f02540
---- /dev/null
-+++ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi
-@@ -0,0 +1,260 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/*
-+ * RZ/T2H and RZ/N2H EVK Ethernet switch configuration.
-+ *
-+ * Port | Pins (function)             | RZ/T2H          | RZ/N2H
-+ * -----|-----------------------------|-----------------|-----------------
-+ * ETH0 | P20_0-P21_3, P22_1-P22_4    | -               | -
-+ *      | (MII data/control)          |                 |
-+ *      | P21_4/P21_5 (ETHSW MDC/MDIO)| -               | -
-+ *      | P21_6 (ETHSW_PHYLINK0),     | -               | -
-+ *      | P21_7 (REFCLK), P22_0 (IRQ) |                 |
-+ *      | P11_0 (PHY0/1 reset)        | SW6[4,5]:       | DSW12[3,4]:
-+ *      |                             | OFF/ON (1)      | OFF/ON
-+ *      | VCC1833_0 3.3 V (MII)       | CN37: 2-3       | JP6: 2-3
-+ * -----|-----------------------------|-----------------|-----------------
-+ * ETH1 | P24_5-P26_0 (MII data/ctrl) | -               | -
-+ *      | P26_6 (ETH1_TXER)           | -               | DSW21[1,2,3]:
-+ *      |                             |                 | ON/OFF/ON (2)
-+ *      | P26_7 (ETH1_RXER)           | -               | DSW13[1,2]:
-+ *      |                             |                 | ON/OFF
-+ *      | P27_0 (ETH1_CRS)            | SW4[1,2]:       | DSW13[3,4]:
-+ *      |                             | ON/OFF          | ON/OFF
-+ *      | P27_1 (ETH1_COL)            | SW4[3,4]:       | DSW13[5,6]:
-+ *      |                             | ON/OFF          | ON/OFF
-+ *      | P21_4/P21_5 (ETHSW MDC/MDIO)| -               | -
-+ *      | P26_3 (ETHSW_PHYLINK1),     | -               | -
-+ *      | P26_4 (REFCLK), P26_5 (IRQ) |                 |
-+ *      | P11_0 (PHY0/1 reset)        | SW6[4,5]:       | DSW12[3,4]:
-+ *      |                             | OFF/ON (1)      | OFF/ON
-+ *      | VCC1833_1 3.3 V (MII)       | CN38: 2-3       | JP7: 2-3
-+ * -----|-----------------------------|-----------------|-----------------
-+ * ETH2 | P29_1-P30_4 (RGMII data)    | SW2[7]: ON      | DSW5[7]: ON
-+ *      | P31_0 (REFCLK)              | -               | -
-+ *      | P31_1 (IRQ13, T2H)          | -               |
-+ *      | P13_7 (IRQ14, N2H)          |                 | DSW13[7,8]:
-+ *      |                             |                 | OFF/ON
-+ *      | VCC1833_2 1.8 V (RGMII)     | CN39: 1-2       | JP8: 1-2
-+ *      |                             |                 |
-+ *      | ETH2 on switch port 2 (modes 0, 2 and 5):
-+ *      | P21_4/P21_5 (ETHSW MDC/MDIO)| SW2[6]: ON      | DSW5[6]: ON
-+ *      | VCC_ETH2_MDIO = VCC1833_0   | CN9: 1-2        | JP35: 1-2
-+ *      | P30_7 (ETHSW_PHYLINK2)      | -               | DSW5[7]: ON
-+ *      | P11_0 (PHY2 reset)          | SW6[1,2,3]:     | DSW8[1,2]:
-+ *      |                             | OFF/OFF/ON,     | OFF/ON,
-+ *      |                             | SW6[4,5]:       | DSW12[3,4]:
-+ *      |                             | OFF/ON          | OFF/ON
-+ *      |                             |                 |
-+ *      | ETH2 on GMAC2 (modes 1, 6 and 7):
-+ *      | P30_5/P30_6 (GMAC2 MDC/MDIO)| SW2[6]: OFF     | DSW5[6]: OFF
-+ *      | VCC_ETH2_MDIO = VCC1833_2   | CN9: 2-3        | JP35: 2-3
-+ *      | P17_5 (PHY2 reset, T2H)     | SW6[1,2,3]:     |
-+ *      |                             | OFF/ON/OFF      |
-+ *      | P03_1 (PHY2 reset, N2H)     |                 | DSW8[1,2]:
-+ *      |                             |                 | ON/OFF,
-+ *      |                             |                 | DSW12[7,8]:
-+ *      |                             |                 | OFF/ON
-+ * -----|-----------------------------|-----------------|-----------------
-+ * ETH3 | P33_2-P33_7, P34_0-P34_5    | SW2[8]: ON      | DSW5[8]: ON
-+ * GMAC1| (RGMII data)                |                 |
-+ *      | P34_6 (REFCLK)              | -               | DSW5[8]: ON
-+ *      | P26_1/P26_2 (GMAC1 MDC/MDIO)| -               | -
-+ *      | P27_2 (IRQ3, T2H)           | -               |
-+ *      | P17_3 (IRQ15, N2H)          |                 | -
-+ *      | P32_3 (PHY3 reset, T2H)     | -               |
-+ *      | P03_2 (PHY3 reset, N2H)     |                 | DSW12[5,6]:
-+ *      |                             |                 | OFF/ON
-+ *      | VCC1833_3 1.8 V (RGMII)     | CN40: 1-2       | JP9: 1-2
-+ *
-+ * (1) Tables 7-25/7-26 also list SW6[2,3]: OFF/ON, which joins the PHY2
-+ *     reset to P11_0. That is only needed when ETH2 is a switch port;
-+ *     otherwise PHY2 uses its own reset (P17_5, SW6[1,2,3]: OFF/ON/OFF).
-+ * (2) This also routes P34_4 (ETH3_RXD3) to the BSC1 header (CN42),
-+ *     which must be left unused.
-+ *
-+ * ETH3 is not a switch port; GMAC1 drives it in all switch modes.
-+ *
-+ * Copyright (C) 2026 Renesas Electronics Corp.
-+ */
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/net/mscc-phy-vsc8531.h>
-+#include <dt-bindings/pinctrl/renesas,r9a09g077-pinctrl.h>
-+
-+#define ETHSS_SW_PORT0	(ETHSS_MODE == 0 || ETHSS_MODE == 4 || \
-+			 ETHSS_MODE == 5 || ETHSS_MODE == 6)
-+#define ETHSS_SW_PORT1	(ETHSS_MODE == 0 || ETHSS_MODE == 6)
-+#define ETHSS_SW_PORT2	(ETHSS_MODE == 0 || ETHSS_MODE == 2 || ETHSS_MODE == 5)
-+
-+&{/} {
-+	aliases {
-+#if ETHSS_SW_PORT0
-+		ethernet0 = "/soc/switch@80120000/ethernet-ports/port@0";
-+#endif
-+#if ETHSS_SW_PORT1
-+		ethernet1 = "/soc/switch@80120000/ethernet-ports/port@1";
-+#endif
-+#if ETHSS_SW_PORT2
-+		ethernet2 = "/soc/switch@80120000/ethernet-ports/port@2";
-+#endif
-+	};
-+};
-+
-+&ethsw {
-+	pinctrl-0 = <&ethsw_mdio_pins
-+#if ETHSS_SW_PORT0
-+		     &gmac0_pins &ethsw0_pins
-+#endif
-+#if ETHSS_SW_PORT1
-+		     &gmac1_eth1_pins &ethsw1_pins
-+#endif
-+#if ETHSS_SW_PORT2
-+		     &gmac2_pins &ethsw2_pins
-+#endif
-+		     >;
-+	pinctrl-names = "default";
-+	dsa,member = <0 0>;
-+	status = "okay";
-+
-+	mdio {
-+		clock-frequency = <2500000>;
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		reset-gpios = <&pinctrl RZT2H_GPIO(11, 0) GPIO_ACTIVE_LOW>;
-+		reset-delay-us = <2000>;
-+		reset-post-delay-us = <15000>;
-+
-+#if ETHSS_SW_PORT0
-+		ethsw0phy0: ethernet-phy@0 {
-+			compatible = "ethernet-phy-id0007.0772", "ethernet-phy-ieee802.3-c22";
-+			reg = <0>;
-+			interrupts-extended = <&icu 27 IRQ_TYPE_EDGE_FALLING>; /* IRQ11 */
-+			vsc8531,led-0-mode = <VSC8531_LINK_100_ACTIVITY>;
-+			/*
-+			 * LED1 also drives ETHSW_PHYLINK0. Keep it on so
-+			 * activity does not appear as a link drop.
-+			 */
-+			vsc8531,led-1-mode = <VSC8531_FORCE_LED_ON>;
-+		};
-+#endif
-+
-+#if ETHSS_SW_PORT1
-+		ethsw0phy1: ethernet-phy@1 {
-+			compatible = "ethernet-phy-id0007.0772", "ethernet-phy-ieee802.3-c22";
-+			reg = <1>;
-+			interrupts-extended = <&icu 28 IRQ_TYPE_EDGE_FALLING>; /* IRQ12 */
-+			vsc8531,led-0-mode = <VSC8531_LINK_100_ACTIVITY>;
-+			/* LED1 also drives ETHSW_PHYLINK1. */
-+			vsc8531,led-1-mode = <VSC8531_FORCE_LED_ON>;
-+		};
-+#endif
-+
-+#if ETHSS_SW_PORT2
-+		ethsw0phy2: ethernet-phy@2 {
-+			compatible = "ethernet-phy-id0007.0772", "ethernet-phy-ieee802.3-c22";
-+			reg = <2>;
-+			interrupts-extended = <&icu ETHSS_PHY2_IRQ IRQ_TYPE_EDGE_FALLING>;
-+			vsc8531,led-0-mode = <VSC8531_ACTIVITY>;
-+			/* LED1 also drives ETHSW_PHYLINK2. */
-+			vsc8531,led-1-mode = <VSC8531_FORCE_LED_ON>;
-+		};
-+#endif
-+	};
-+};
-+
-+&gmac0 {
-+	phy-mode = "gmii";
-+	status = "okay";
-+
-+	fixed-link {
-+		speed = <1000>;
-+		full-duplex;
-+	};
-+};
-+
-+&mdio0 {
-+	status = "disabled";
-+};
-+
-+&pinctrl {
-+	ethsw_mdio_pins: ethsw-mdio-pins {
-+		pinmux = <RZT2H_PORT_PINMUX(21, 4, 0x11)>, /* ETHSW_MDC */
-+			 <RZT2H_PORT_PINMUX(21, 5, 0x11)>; /* ETHSW_MDIO */
-+		drive-strength-microamp = <5000>;
-+		slew-rate = <0>;
-+		input-schmitt-disable;
-+	};
-+
-+#if ETHSS_SW_PORT0
-+	ethsw0_pins: ethsw0-group {
-+		phylink-pins {
-+			pinmux = <RZT2H_PORT_PINMUX(21, 6, 0x11)>; /* ETHSW_PHYLINK0 */
-+		};
-+	};
-+#endif
-+
-+#if ETHSS_SW_PORT1
-+	ethsw1_pins: ethsw1-group {
-+		phylink-pins {
-+			pinmux = <RZT2H_PORT_PINMUX(26, 3, 0x11)>; /* ETHSW_PHYLINK1 */
-+		};
-+	};
-+#endif
-+
-+#if ETHSS_SW_PORT2
-+	ethsw2_pins: ethsw2-group {
-+		phylink-pins {
-+			pinmux = <RZT2H_PORT_PINMUX(30, 7, 0x11)>; /* ETHSW_PHYLINK2 */
-+		};
-+	};
-+#endif
-+};
-+
-+#if ETHSS_SW_PORT0
-+&mii_conv0 {
-+	renesas,miic-phy-link-active-low;
-+};
-+
-+&switch_port0 {
-+	label = "lan0";
-+	phy-mode = "mii";
-+	phy-handle = <&ethsw0phy0>;
-+	status = "okay";
-+};
-+#endif
-+
-+#if ETHSS_SW_PORT1
-+&mii_conv1 {
-+	renesas,miic-phy-link-active-low;
-+};
-+
-+&switch_port1 {
-+	label = "lan1";
-+	phy-mode = "mii";
-+	phy-handle = <&ethsw0phy1>;
-+	status = "okay";
-+};
-+#endif
-+
-+#if ETHSS_SW_PORT2
-+&mii_conv2 {
-+	renesas,miic-phy-link-active-low;
-+};
-+
-+&switch_port2 {
-+	label = "lan2";
-+	phy-mode = "rgmii-id";
-+	phy-handle = <&ethsw0phy2>;
-+	status = "okay";
-+};
-+#endif
-+
-+&switch_port3 {
-+	phy-mode = "gmii";
-+	status = "okay";
-+};
-+
-+#undef ETHSS_SW_PORT0
-+#undef ETHSS_SW_PORT1
-+#undef ETHSS_SW_PORT2
--- 
-2.56.1
+[Severity: Medium]
+Can casting buffer directly to __be16 * or __be32 * and dereferencing it
+cause unaligned accesses on MIPS?
 
+In b43 PIO mode, pio_rx_frame() calls skb_reserve(skb, 2) and passes
+skb->data + padding to b43_block_read() with sizeof(u32), which is only
+2-byte aligned when padding is 0.
+
+On 32-bit MIPS, unaligned 16-bit and 32-bit accesses trap into do_ade()
+on every word, causing software emulation overhead or a kernel crash
+under UNALIGNED_ACTION_SIGNAL.  bcma_host_soc_bcm6362_block_write() has
+the same issue on TX skb buffers.
+
+[ ... ]
+
+> +static void bcma_host_soc_bcm6362_block_write(struct bcma_device *core,
+> +					      const void *buffer, size_t count,
+> +					      u16 offset, u8 reg_width)
+> +{
+> +	void __iomem *addr =3D core->io_addr + offset;
+> +
+> +	switch (reg_width) {
+
+[ ... ]
+
+> +	case sizeof(u16): {
+> +		const __be16 *buf =3D buffer;
+> +
+> +		WARN_ON(count & 1);
+> +		while (count) {
+> +			__raw_writew((__force u16)*buf, addr);
+> +			buf++;
+> +			count -=3D 2;
+> +		}
+> +		break;
+> +	}
+> +	case sizeof(u32): {
+> +		const __be32 *buf =3D buffer;
+> +
+> +		WARN_ON(count & 3);
+> +		while (count) {
+> +			__raw_writel((__force u32)*buf, addr);
+> +			buf++;
+> +			count -=3D 4;
+> +		}
+> +		break;
+> +	}
+
+[Severity: Medium]
+Does copying words unswapped with __raw_writew()/__raw_writel() reverse
+the byte order expected by b43 PIO?
+
+The 802.11 PIO FIFO registers map stream byte 0 to bits 0..7, which are
+the least significant bits of the big-endian register word.  Writing a
+byte stream unswapped places byte 0 in bits 24..31, corrupting TX frames
+and dropping 1-3 byte tails in tx_write_4byte_queue().
+
+Symmetrically, bcma_host_soc_bcm6362_block_read() reverses RX words so
+pio_rx_frame() reads rxhdr->frame_len as 0 and drops every frame.
+
+Using get_unaligned_le16()/get_unaligned_le32() with
+iowrite16be()/iowrite32be() (and ioread16be()/ioread32be() with
+put_unaligned_le16()/put_unaligned_le32() on read) would fix both the
+byte order and the unaligned accesses.
+
+[ ... ]
+
+> diff --git a/drivers/bcma/main.c b/drivers/bcma/main.c
+> index 72f045e6ed513..4ccc9fb98f616 100644
+> --- a/drivers/bcma/main.c
+> +++ b/drivers/bcma/main.c
+> @@ -682,6 +682,11 @@ static int __init bcma_modinit(void)
+>  		pr_err("SoC host initialization failed\n");
+>  		err =3D 0;
+>  	}
+> +	err =3D bcma_host_soc_bcm6362_register_driver();
+> +	if (err) {
+> +		pr_err("BCM6362 WLAN host initialization failed\n");
+> +		err =3D 0;
+> +	}
+>  #ifdef CONFIG_BCMA_HOST_PCI
+>  	err =3D bcma_host_pci_init();
+>  	if (err) {
+> @@ -699,6 +704,7 @@ static void __exit bcma_modexit(void)
+>  #ifdef CONFIG_BCMA_HOST_PCI
+>  	bcma_host_pci_exit();
+>  #endif
+> +	bcma_host_soc_bcm6362_unregister_driver();
+>  	bcma_host_soc_unregister_driver();
+>  	bus_unregister(&bcma_bus_type);
+>  }
+
+[Severity: Medium]
+If bcma_host_soc_bcm6362_register_driver() fails in bcma_modinit(), won't
+bcma_modexit() still call bcma_host_soc_bcm6362_unregister_driver() on
+module unload?
+
+Because bcma_modinit() resets err =3D 0 without recording the failure,
+bcma_host_soc_bcm6362_driver.driver.p remains NULL and
+driver_unregister() will trigger WARN(1, "Unexpected driver unregister!\n").
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-bcm6362-wl=
+an-v5-0-4c40ce5a2666@mythread.it?part=3D4
