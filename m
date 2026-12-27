@@ -1,129 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798336557;
-	b=Cra1YmdEBZz9GnbbvV/5KATSuOafPOQPoe+gvWEhHCxdLMd/dzxDJRrSwswAcariinyP
-	 EWp8kLklOFqTx8ofcpupCnshTkuWF5DCwuGqbq8Im+CZ2F3yMZxrSQPtBfD/vXjGoMBJ8
-	 o7pa7XGKVY+MSuNvqj6uBHsdfHgmyE89+UMldkWA7GR3EMKnXDxfPrOw01Wz3gi50MZH2
-	 HxoXSP9Ds7eqXEQClzWqn9XDIkcke7651St+oj3pZWpGIq/PYmJ1evTENf5/VvXNFRkV1
-	 AYuCl8FmWyzNoud8Ep/eHoLbyvRba1yN3JAknaXMBVhWkM0JK1wkSK1z842csCVdfig==
+	t=1798336871;
+	b=nz4Q3KPHiTDdw9cJRkRHB879IpKeMESuJbKMO8gRG52PHpMEXzk0IxQgY9ie+AEx/DbK
+	 DtcGA+UqUTeMx2QfPwfajNvQjeKTe/08VjuXV3GsY6v1rJeeKSsO77Effz7eQ/gCssuGk
+	 r5uPDQ33jghhcghOxmwTFqvInUbvfxv4773iojeENNbwTOLIxZZ5TnymJ3H3wBJYiOp1k
+	 2GNEyq0Tj7lUxj8BjPM4AOMbrCs98Qh4kdAL/PFuQZOaXWCELAzkUU8wAJl0WqqfDhyqF
+	 snek/+EKlgehre2ziYT+ubsaCtjB9RayEjRvT0+AR6JBFNP/Bt6E7Z188gNffEi2Crw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798336557;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ZGjKb+lqdHe/NxGWFIkW2HaHenNGTEIVmbtEIZBn/tk=;
-	b=W45IcgjPowCh4xDtNyFhdyj3XQlf+D3Zr03bGmEBhDQIr8y9XUphRQIATbyPj+vqlNbq
-	 Cym7W/m4qGQ4yhEaHtlJ/rnVRxhGLJwL4gYUGT/NbjTH9Bm8ihAOkeqXsbjkSOWnmsLYT
-	 eqVytinsXU0YMYjC51a1TOfOSJAy5dGyVDnqj8KMglyqjmsLs734AXmXT9FMrXcp1Ak7d
-	 fohQ5NyqDsMjOyWQmj16n67BLO8+90U+ylDoVwrygDSObi+P/D0SjCzzWTSejLvRq+iM6
-	 tbUloSZp8DlXtJw1Klovqh6IJwxO6o+gUJdDP7NEL5JlffEno4cIlZ37w05IaHkwhjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798336871;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=/VDRTa7zEWYAS1OiyihMjOC6XKH91eK1NGGY1Ys/bTM=;
+	b=1sUo/KFu5uZtApFhX1o7uxWfxNPScF2b6NiZgQS1KQ1lGblROUcOm4TEo7/YAaKNmAE/
+	 8x2ASbkLLqvyZw51aN+VrG4hkmFhDgrwnC02C2OoKzoONwJG/OWj2076vrDZW2O5PzDmq
+	 nL5EEszz7VYxiR+eI2RXae4H4mOcDnc0yl/AwN2GSlUtxw9q2y5p9BxZbixI/xA8aVsGR
+	 pGzJw7QKH0xcJQSiBO3Cs89SzDOD+NXns/o0buVVLqa0wIYeeCV35kOcSauM+CkaD25DF
+	 wq2Pe6agokSpITuddUoGoss3XFHS3ws1GJkevjxJVL9I1kPoLk8i1Etzp0GmOoVg/NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="f7/s1vmb";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WmyV8kRA;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13930606A31F
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 01:55:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13930606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=A4jZbVx0;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13EAE606A320;
+	Sun, 27 Dec 2026 02:01:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13EAE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f7/s1vmb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WmyV8kRA
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BR0k7sp3873291
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 01:55:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=ZGjKb+lqdHe/NxGWFIkW2HaH
-	enNGTEIVmbtEIZBn/tk=; b=f7/s1vmboHJhTjGYgdU9BzQNFmmeGdJoTf9XVHho
-	VwlEOWr6gHMgsLtSHOVks+pygrbCHpCXsokQ4TU7MMrkQmjufDIQVzkxzpxVUxnx
-	N40VOHV/LOeIISU7iAN+oSpJxiWhs1Dd6hOC5o9kNA6Ex6Kzlnj4EzCFUD+r5hlk
-	WkLA5zWJZ454yGovGtTZD0VywqvwJee2qe+rrpWGGWWwrauAy8tI8sNZNuXeIQYR
-	QM67/nF8BAlvZcxGubvvIdFqkuuvAMzxeXzB0H3Ryx83Yw0iZ+w8GbRnfPPvRdXe
-	YJbIdvXP360kDHLKtBI9ndvQk2T05Z5b0tJjobMN4x4czg==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4k69say-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 01:55:54 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9547fb7cacbso908752185a.0
-        for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 17:55:54 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=A4jZbVx0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798336554; x=1798941354; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZGjKb+lqdHe/NxGWFIkW2HaHenNGTEIVmbtEIZBn/tk=;
-        b=WmyV8kRAb8FCjfyY53BiwvPMTmgBigK9pAbPJgNMxdJP2IyQtr8iJN7beLglL3xOEI
-         bbxNcRIxe7mtD4o4LLNuC/7IIyEzcxy8adiQFpXOiWGnXPXpERzje0cy3h0nbfOsAAii
-         /pbFgkyFOXtp/Y2K+HSEgtDquxbmMUZKW/HDcm6xMkXyW2Im4+pXb+YhRDiD/lyV4Fc1
-         OUn7HYG45ovnlSmwuVOAEG0t+sQGwDrOstYG5M3cxsaoxQy+w4vy6s3cFkMKPKZjES0g
-         UOAgKuZ/OhZb+RPD5c3k9FmxnoaSbEg85GcPo+JnBFGZkHixhzC5+F/jwz8SLkCumlpZ
-         l8ZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798336554; x=1798941354;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZGjKb+lqdHe/NxGWFIkW2HaHenNGTEIVmbtEIZBn/tk=;
-        b=jlSmtJI7JEJ8vk3EZQsn3hPbI8fN3tTv4sxNi9/7YPSsG2MhOKXOkhR4E7LUJaYJZU
-         hmzWvNHIM8SmUeyqNSY0hQ0chF2GvDbFrgQb5TAdYQmRef8qW3dYWFQeIlPRhTVO6BJ0
-         cYuzJD0u/10CsD8naGSRvBeB0smi45j5GVeCVtvf1nFVpHekGwMyZasua+r/5+6ILneL
-         gmBMgif6ktvXbmHQMeflAKBI0F1u+buB0Ck8Eo2grBFyMKFe3URjpIaen2AqbvqCsRNt
-         0VP+sve9QhJRrXIVS8COZOtjrNtMxHCtOKMP3G5jOmlYyvfd7RwZyGcilQlf5dvXD/3w
-         D50w==
-X-Forwarded-Encrypted: i=1; AL+hErEHR8RYL37bnKVpV6fEZNxgcybt3T3Hnr9lSm8s9vDvJ9LVQWDDyi01ObV0OIZ5f8W8tKXi+tgCeH2p@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqf/Xxf+cbhr8VQSjdhl/kQCXi8KqDww0sjuBf3fcvzP3yyew/
-	GstZhoW9RiqJZ9qqr4GF2VmJcxHy2em8lCd56Eo19t4YEhmG69oeMsWX5REQCaNsof/SdTyVDG9
-	U8kP1U94dvnbmEABDazWNknpqn56BqJg9EBWZyJjz4o5uZUTvo8rveVQgH04oSwe/
-X-Gm-Gg: AZFdTZfCHfQYyZuJVdRbMtiiGYnon+jmnN47NoDxbVxiqC8/psd9WSpfl9XUWOr9+KZ
-	qGwmdjH32L98sel6YhUHMWO58TIjSnyB0hOqE87TmN9GnaMynX/8njnU2KgDL7d6tQYpiSje8Ac
-	7Z5gV0OskGccT/tlEierwbkeSCTKELJj/74O3m8znUbqUWlDJhdX4otL/gjNNZGdwHfaJZNQuld
-	vxhR5RFzjDMF4dX/8OY9azX2hT/FNFlgPArCoNZDfQT8dln/zSpDfUqBcypILv4zhe0vUvUvpEx
-	D96UvyFrqem7yV8Y7aDg7rD9PzpXm3cY6BvnX6fVLYdXuvbEi0YR1aoL9VHDMrnLPWqpQnK0TON
-	GlNovUngfkNR0SwtB6qcruT+8IUmzcZS6UXAQ/XOENr6APW5mzK8oggpebBzxiDb+aR/aM6fJLC
-	1smrcX4Af1cRRNNCDQfMfOJ2wqxziKe4OsOZrR4vJPcDdjwqcYqu43cNXhPOp6NKfZVipyM/iG
-X-Received: by 2002:a05:620a:a404:20b0:949:6193:acc5 with SMTP id af79cd13be357-9562b93e360mr1959128585a.74.1798336554142;
-        Sat, 26 Dec 2026 17:55:54 -0800 (PST)
-X-Received: by 2002:a05:620a:a404:20b0:949:6193:acc5 with SMTP id af79cd13be357-9562b93e360mr1959126485a.74.1798336553618;
-        Sat, 26 Dec 2026 17:55:53 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e8d6842sm4395287e87.6.2026.12.26.17.55.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 17:55:52 -0800 (PST)
-Date: Sun, 27 Dec 2026 03:55:49 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
-        Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>,
-        Kiran Gunda <quic_kgunda@quicinc.com>,
-        Subbaraman Narayanamurthy <quic_subbaram@quicinc.com>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org, mfd@lists.linux.dev,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v4 4/6] arm64: dts: qcom: sm8150-hdk: fix FSA4480 address
-Message-ID: <zrqlip7em7ey7hv2kt77f2x2hvdcegmsv6whwwa4jcqbxsya2v@qq75llsanjlu>
-References: <20261219-sm8150-display-card-v4-0-693ea967f968@oss.qualcomm.com>
- <20261219-sm8150-display-card-v4-4-693ea967f968@oss.qualcomm.com>
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=/VDRTa7zEW
+	YAS1OiyihMjOC6XKH91eK1NGGY1Ys/bTM=; b=A4jZbVx0+YUtvyPFt4xrL/SZF1
+	6lw7pPOcxb/SuObzVxCMrviSBYSxsvYUYa3VswnoQDXclHohtqFDj3LYwLHgyqej
+	qk+/0KvY4WSZNSY1WnwqKshsmvk47AHBer+WAi4KUhtJVIIMpN1Tr0pZuaTiHxFT
+	NYFb7MGyey4B/hbh0=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.181.160])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCXCC1ScTBreXWgAQ--.966S2;
+	Sun, 27 Dec 2026 10:00:51 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Thinh.Nguyen@synopsys.com
+Cc: gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	balbi@kernel.org,
+	heikki.krogerus@linux.intel.com
+Subject: [PATCH v18 0/3] usb: roles: support two connectors sharing one HS data bus
+Date: Sun, 27 Dec 2026 10:00:47 +0800
+Message-ID: <20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -133,57 +65,72 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219-sm8150-display-card-v4-4-693ea967f968@oss.qualcomm.com>
-X-Proofpoint-ORIG-GUID: PFknVZH3owgFAuwuMHFZr5t6puHByGtb
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDAwNyBTYWx0ZWRfX5MgWOLI+c0Ey
- I/H7hKEeDh+8OrfEbDAOzs3mdthd8oiRp11UWp8UouE7apQ5CFsIMQmBL48cCD9gZLWfrJoAIhh
- 5LQEeu3dfUOArMLt22d/oQndhfx6IZw=
-X-Proofpoint-GUID: PFknVZH3owgFAuwuMHFZr5t6puHByGtb
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDAwNyBTYWx0ZWRfX33J2l/An80YU
- kD7UEjUWR+G/szEU8pkOdrUFC0fzLuUXdrjkWPzEikHidbaUFfl4e4wc0CMkKSqE9ECljsI56U+
- mV65E7JAP+fZ8TpWoYZetiKeCFKAR+0uibAMRezXF56wh0eO+Qkai7kEC9DBk94GKmi6l9Y+hWT
- LjxrX0tk5+1j+Em7w9lrkybnNYLlCazkLHz1dJ5e2UyFIiLE6B8GBzDWMMMSbOe+j1Lczmaz3Nl
- uVBpZpmQs6eUzFIdky6S5JTsQskhez4Uy4blvbb8xK3Dm8RgbUs08MV0uql4Rcpta1RZ0ehjRQF
- HeICeOsoGEkZpSoMul5reAEkob5Hk0vE9P6DT02cR8gNdhrMIIw2VejX3c0s57d7A117ZdbOE2k
- sFzY0jBFn2HppnczGvYs3524r3+2Qr6teo69hi7c/uoWnAKy1qmqLqCphHVhn1bFi9QFk+4MGRk
- AuPQXRrIUa2/LeEJGIQ==
-X-Authority-Analysis: v=2.4 cv=Nu9E4MdJ c=1 sm=1 tr=0 ts=6b30702a cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=VwQbUJbxAAAA:8 a=7xGhp1MdaaFubPLcB6IA:9 a=CjuIK1q_8ugA:10
- a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-27_01,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 suspectscore=0 spamscore=0 adultscore=0 phishscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612270007
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgCXCC1ScTBreXWgAQ--.966S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7KrW5CFW3Gr1xWFWfAFW7CFg_yoW8urW8pr
+	Z8tFsxAr4kX34fXwsrC3W8KFyrGa1kJr9rJFW2q34Uu34rAa1UZrW8tFW5WF9rCrn3Wr1Y
+	va47W3yvka47CaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU90b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjc
+	xK6I8E87Iv6xkF7I0E14v26r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG
+	64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r
+	1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628v
+	n2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7x
+	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
+	67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCw
+	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1x
+	MIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIda
+	VFxhVjvjDU0xZFpf9x07betCcUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARENB2su-KcOKQBVs2
 
-On Sat, Dec 19, 2026 at 01:13:00PM +0200, Dmitry Baryshkov wrote:
-> The FSA4480 on the SM8150 HDK responds at 0x43 rather than 0x42. With
-> the wrong address the mux driver fails to probe, the Type-C controller
-> and the DisplayPort controller keep waiting for it and the display
-> subsystem never binds.
-> 
-> Fixes: ba712fd55c7b ("arm64: dts: qcom: sm8150-hdk: enable DisplayPort and USB-C altmode")
-> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  arch/arm64/boot/dts/qcom/sm8150-hdk.dts | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
+Two USB Type-C receptacles can share one High Speed D+/D- pair when a
+multiplexer selects which connector drives the controller.  This series
+describes that mux in its own DT node and binding, adds role-switch lookup
+on graph endpoints, and adds a separate driver that owns the mux and both
+connector role switches.  dwc3 is unchanged against usb-testing.
 
-FWIW:
+Changes since v17:
+- the mux and both connector role switches are no longer in dwc3; they
+  live in drivers/usb/roles/usb-hs-mux.c and their own usb-hs-mux node
+  (1/3, 3/3)
+- switching connectors with the same role only flips the mux and does not
+  reinitialise the controller
+- rebased on usb-testing (ed33571be2468)
 
-Cc: stable@vger.kernel.org
+Testing: both connectors were exercised in device role on hardware; a
+same-role connector switch only moved the mux and did not reinitialise the
+controller.  In host role, a device enumerated through xHCI on each
+connector (SuperSpeed on one, high-speed on the other).
 
--- 
-With best wishes
-Dmitry
+Qianhui Xu (3):
+  dt-bindings: usb: add USB HS connector mux binding
+  usb: roles: look up role switches attached to a graph endpoint
+  usb: roles: add USB High Speed connector multiplexer driver
+
+ .../devicetree/bindings/usb/usb-hs-mux.yaml        | 120 ++++++++
+ MAINTAINERS                                        |   7 +
+ drivers/usb/roles/Kconfig                          |   9 +
+ drivers/usb/roles/Makefile                         |   1 +
+ drivers/usb/roles/class.c                          |  45 +++
+ drivers/usb/roles/usb-hs-mux.c                     | 327 +++++++++++++++++++++
+ 6 files changed, 509 insertions(+)
+
+base-commit: ed33571be246833f63e637e6333cceede7be2ab3
+
+---
+Prepared with AI assistance (LLM coding assistant); reviewed and edited by
+the author, who takes responsibility for the content.
+
+Changes in v18:
+- moved the receptacle mux and both connector role switches out of dwc3
+  into drivers/usb/roles/usb-hs-mux.c and a standalone binding
+- dwc3 core, core.h, drd.c and debugfs.c are unchanged against usb-testing
+- fixed same-role connector switching to only move the mux
+- added hardware testing of both connectors
+- Link: https://lore.kernel.org/linux-usb/20261130012603.189458-1-xiaqinghuan@mail.ustc.edu.cn/
+
+--
+2.53.0
+
