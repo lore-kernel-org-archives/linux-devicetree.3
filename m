@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798384464;
-	b=2wSOzdMwossdr2jqsbVfTME01FyG37f+0QuRuBLkNg39jP2DmslJXTl+vgsVTlqCym5T
-	 UyxV0z50tfjQxmPt9w5k8bFDWwxZSAlJv9f9zguq8WyUwwy8tDXrVDdM4kAAZYBHj2NPX
-	 lYaiWY8SfrBSSJUWjo5PRQ38VMfjTaH+T/q4AhpD/jpLBXLt469MXveyTSauOYSmM4jnN
-	 duY88qa5bTxSXzilzZuzDvLxbFGelvSFySHetNmJjdwdlcbqy8aF2FXxFPrKvs8lXhfYp
-	 GxP8gdUg4aXKYtRONZKIjnNclmMn5DFxI09DqPPS9QX1cZIxFjLQR4BxNraUStubF+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798384464;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=13o1+SStM9IHNV7zkI9p0n+ZPlIaom9iifaiYdDvYyk=;
-	b=jXgf0B5gs99YcBQvNr2m36KN9j1CSgD/Gy6cwefduKLd3RzpG23tSlRhyj8pZ/zX0dOl
-	 5+Cm5mY2pslaZGQwSp4QumI6bAFlOKw9BDdT87fKWdh+tGhyG8EK5aQkxH1PaL+IxG5nC
-	 7+XA2wJgCElH+0WV1Or1xMPMAFWNV1nz3hE4eJKRx+EkxOugUt2X6Brtswo7tLuwRv9JP
-	 E/VpZOVPGX4EHM5RCs0CE5CRyGx0GDYosJfsR5kyB1fxFYiutCp00YDz/By3SXJnK/sce
-	 MIVmp3Zmv+UWWgzdLK+BTuRIlI39nzH6ZzT3vByBN/6wDQmOxAEfRHKt2cS2OsHALXw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.net;
-	spf=pass smtp.mailfrom=gmx.net;
-	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b="RaBr/GXK";
-	arc=none smtp.remote-ip=212.227.17.21
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798385392;
+	b=Yi9TD44Yj6jQ5YQKI7LRm8B1VowrV2rXX5BL+i7plh5lRfr7Apex9gdF9UEwcn9J6YhR
+	 Ye7PCeAIoaPMUnUwSxWf4JpM5d8fajYzVMpyaQbZ7hdSCRIpJmAPpqgsXsbUlqW/9uHhD
+	 VxvzUBMgquqYrgYOOE6V5S/ZdioBG8YbpLCCJw/xZIxWBlE5QhIMhvJxAPiO/a8pMKgEa
+	 nzpMGU8vHH85HuI3z0dOeps4nBShvOTFkWEnjcdJ3DCPB8VX2wHB1cGnKohDw4rk1yGwX
+	 adZd4twWjg2RP05JwXUdQtNVFzDjd5Yk+BHcw4ndTctBkAQgTAb22E1GixPdwlbRTcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798385392;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=vvTmyJBU2pixP14HOIVdJXYGDx3crkX+efpi3OyqVmw=;
+	b=VI+ZrZuwpG8QEj5NF6fC4fFLhJftGIy9hOJBG2b3xQCZeAw7PmML7MY4EwNo6sckW3s7
+	 C3p//y9URBWsfv+p4qQ0krmOYSB/R5JHmEhrClyKS+lpL3/kD35ONxX4XdFYB0w+K2Jh4
+	 Jga8wBeKzt2Hwr2Na6NqpeiUlh6SuZvIQxewZhlNG3tAtxHmi2QX+R50FojMm/TKGTs1J
+	 RAcOlsJB5olF2K6nVmcI1Ff6kcKpvCHfr94NYNnvK6Nf1Pi7inENIfuZVN2ObhJ82pA8P
+	 3oOJl0Q2g0qZAMxz3iq4MUFATDnYh7RmPE62KbmmwrlZmG53oiDAqbvqVmZ+kk1qh0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zb6QRQIo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C89606A31F
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 15:14:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3C89606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3686B606A31A
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 15:29:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=RaBr/GXK
-DKIM2-Signature:  i=1; m=1; t=1798384461;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
- d=gmx.net;
- s=s31663417:rsa-sha256:OCUjOJzol1gojRZUsrpD3sqH64Mc
-   D/KMAN7NRgKu8ive3MPfTsR0nL0R4l7MeKJQ9M1BSuK6XDlBx1JoREZH2FhcXnFqEGB/bQb5mhX
-   IGerPovu9HS5oA5Ac8anAIPSVdmrBrpotLcH5ftUsXaYgU1uVyNZxjYJ+k3Kc4jjTKriKUz0rDI
-   UEXCG4H3Juj0K3vLoD8LFwi0M7kKDfbEjuoAkEskh1Rg0QPn5tzxljWAApBTuYRUttgfZIvaAbh
-   w26NAfEazHGnd6Pw0WlaXfrdC8cB+F6UFXyYosNNRTNvSODIkQ4RC33hCZt56qq6PtjIZ/uKl2o
-   9gxdlN4EsrYQ9Q==;
-Message-Instance:  m=1;
- h=sha256:
-   2xPFFe0OKH07fKVEAG0a0j9KCnTpU8Sy/Uz89JgXX+w=:
-   /aFwlbq2k+wT+G4B01u5iVHNOcF1PIv0jjS6UE8wC6w=,
-  sha512:
-   08Q9izC2L4/07VPURYZcEwz1z9R5P1rCvNsKgWKyRayrMU6jmqW6/XfEL9ag+qbJ+Vv6wjqd41Eu3LqL1+ZKzA==:
-   cRuC3VIsgo/bBDB/vFlSzrzjD25Ptvb33Om+p3hK2fzRdig7WjZTlW4LdDDPg2XCcPvhWtAekpvi5EVSZ/UPBQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1798384429; x=1798989229; i=wahrenst@gmx.net;
-	bh=13o1+SStM9IHNV7zkI9p0n+ZPlIaom9iifaiYdDvYyk=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=RaBr/GXK1JGSJ/fvLCTvlWU470OIVsI+LrNGrHcudfGTYGDekxaXLHzM/qo+XC4y
-	 H7wBW4hajrXWCIDLbGy1v+ULISn5tZeaYAJt91MRG8S0V6RYbhkv1RqCeSTKkKd2Z
-	 FxZf1m7kv+Q1K02Hc22gLh3M0icMG4OCwTxchJMtt8XwSHMkzgD6gdH9A5lj4KhHb
-	 N09MF5djxBStUv3uXkr2Vmd7imBS68ZtoEO3v/ayPzcAvn2roxa0kS6qbfSy0uFJK
-	 SnWg8Lxw6SFmcN7AIgmimnV1OCCtqwb/XfQgF38TjO3BtNUUcEnln27MwL+svH8G/
-	 ZN+qpNeR7bQo4rBBFg==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1My32F-1yY1cg1eU3-00w85T; Sun, 27
- Dec 2026 16:13:49 +0100
-Message-ID: <f1363f4a-6144-4af5-9d04-c45407dc7b21@gmx.net>
-Date: Sun, 27 Dec 2026 16:13:48 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zb6QRQIo
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798385391;
+	b=2LDR265o9eTS4o/3+jw0xbl4edFHGr9klMKDSMqQVyY7DH605psxR8INsE2zCNpEs9xD
+	 U1GsYqDeYflOsz0cppHusyet949ADx8wPPkPp9616JOf3RnDEjK/ZqSehcEyl66pZcYw0
+	 hw7lSzbT4URYU1XfVEP3JXvoVVxPqDgyYVtjm9a+5jZikucOz08cQSCSKAh0935k9ZgmC
+	 bxjjzts0rTHSqJkZP+M66GMl0ZGVaQxR5cZX8u2SWGbOoChHEqspyFm5hk/2ARQQqzCbX
+	 N54ANIVUNJS5pJF4mdruqfePcp5rAgWpXmytMvA1sGSO1xerkhJjEDxY6ug0xSQEGxA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798385391;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=vvTmyJBU2pixP14HOIVdJXYGDx3crkX+efpi3OyqVmw=;
+	b=u0Wjpe4An6Qq8Hay8XFSkPcrE5T+G1JjVBmiXMQ4SJe08faA8tAqp5c3LCiX+WNa0zjG
+	 HW+fxCKs7u38J0JEThJpe9JhwC4YFldfoF9PRf+DTk2Zen4rvPqmwfjUrrwHRS00Zdlg7
+	 nTf5Pcg8ryWaa5rDckDH2SBTVXmKTkMkkffpEXsfof0n32cNa/Q2IR6fB3IpPpjzbs50k
+	 Fn1KElbGposgoEENe3ZmMbPstWp5lmD8edlxm//HhyAZeL85pPxWg9FGFTpZ0FJM3vvW5
+	 JNv3g/OSpQW2d9VH6rKH63YIroJUhZch7DaNsPesqatqtu+TGAZHrsarFHOLb0QT6qg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0D4B51F000DA;
+	Sun, 27 Dec 2026 15:29:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798385391;
+	bh=vvTmyJBU2pixP14HOIVdJXYGDx3crkX+efpi3OyqVmw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Zb6QRQIoLUFv/NlVjQDi2iVkqFU/xngujB6u1qFQ5Vjhbi8BpTA2z+9rvSABxrST2
+	 vvIKjz0nqIefwHKppy/fEbb5rO0zl3DY/uamEtmJUuXgVb3D84tIlBCQ54w4lsEtwj
+	 SqPHOeP0j/HDF9KJVdpRym+0RqKZiIirVIge2tPQAXlm2QEj+mIP51BLVSgphQrsZs
+	 pD0NRrUYKig7+sJVIvObRNg9gu582RL1UXYeJ2oBEJstPILVKKdBSbQrPr+A0Wc3ch
+	 Di9u1FQVE/nKiz4kKiU/qjpgc16HA76H/IZnWovVspemJsGe/OgJrAO0mlisBAfiRx
+	 0ElRJTMXYuFCQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8EC2D58105;
+	Sun, 27 Dec 2026 15:29:50 +0000 (UTC)
+From: Brad Fitzpatrick via B4 Relay <devnull+brad.danga.com@kernel.org>
+Subject: [PATCH 0/2] drm/rockchip: vop2 endpoint ids and NanoPi R3S HDMI
+Date: Sun, 27 Dec 2026 15:29:50 +0000
+Message-Id: <20261227-bradfitz-vop2-endpoint-interface-id-v1-0-e8f250e11f17@danga.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -81,172 +83,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add
- compatible
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Gregor Herburger <gregor.herburger@linutronix.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>, devicetree@vger.kernel.org,
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- regressions@lists.linux.dev, Artem Martus <artemmartus2012@gmail.com>,
- Peter Robinson <pbrobinson@gmail.com>, Phil Elwell <phil@raspberrypi.com>
-References: <20260810-bcm2712-d-stepping-compatible-v4-0-73f74479539c@linutronix.de>
- <20260810-bcm2712-d-stepping-compatible-v4-2-73f74479539c@linutronix.de>
- <ay5oircIf0RCLGqV@monoceros> <a74b3a97-1aaf-40c7-a95f-f707f924c2a1@gmx.net>
- <azBmJwDKBRqGDbs7@monoceros> <azEZi38YEIVuAT5v@monoceros>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <azEZi38YEIVuAT5v@monoceros>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:JxAkU0S8BX+bngjmJzVtNv4VzdVsvlqW8hGzUFt6GB9AKmgPsuZ
- eXvqUdH9MYRDOFxa6ifNAuhQznM+hQ1GajJIg+Djyw65TOLrQTjubnyPUUb66tINa5yLiVx
- e96rBMf7epfO0ak/dahonOQa+97dF97xRWEu0/yL7fISTNPJsmQWX2BJeW5aMLHIilTW3Zx
- 1sMrPzM0vBsl+wOIhDsig==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:mI565XIdF0g=;BjoEYDNqw4sOIqRbSHDzBE6UPjN
- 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
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAO4uMWsC/yWNywrCMBBFf6XM2oFmsKb4K+Iij4mOiyQksYil/
+ 95UF3dx4HLOCpWLcIXrsELhRaqk2EGdBnBPEx+M4jsDjXRRRBptMT5I++KSMiFHn5PEhn1cgnH
+ HH0c1nz3ZWU9aQzflwkE+v8rt/uf6ti927VDDtu0fm9mShwAAAA==
+X-Change-ID: 20261227-bradfitz-vop2-endpoint-interface-id-0184d2b87577
+To: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+ Damon Ding <damon.ding@rock-chips.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+Cc: Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ Shawn Lin <shawn.lin@rock-chips.com>, Brad Fitzpatrick <brad@danga.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798385390; l=1265;
+ i=brad@danga.com; s=20261011; h=from:subject:message-id;
+ bh=bUbgwuxJj1C9n/2N+OwGJXgWq5oiIA6yEbng5FGv0cY=;
+ b=yANmMjeTtujm1bfdZp2bqkN6OpgmO1+OwmFjOFMwkWDUncOKMGx64v3oTPgv0DxBAC9R342tl
+ L6FX4sntfPJBZqIplNz5BBrwmMuO7psSxtj51i1b+dJ1NkOc7UGEu2B
+X-Developer-Key: i=brad@danga.com; a=ed25519;
+ pk=RL25YdOUenVJzQaiZDrw/Aqu9ZEwUQBon30yMHGsIKY=
+X-Endpoint-Received: by B4 Relay for brad@danga.com/20261011 with
+ auth_id=2018
+X-Original-From: Brad Fitzpatrick <brad@danga.com>
+Reply-To: brad@danga.com
 
-Hi Uwe,
->> While the documentation suggests this would work, it doesn't.
-> After some reports in this thread that os_check=3D0 help, I double check=
-ed,
-> and I still confirm I get
->
->   62.30 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
->   62.93 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm,bcm27=
-12
->   62.93 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
->   62.45 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string brcm,=
-bcm2712
->   62.52
->   62.53 The installed operating system (OS) does not indicate support fo=
-r Raspberry Pi 5
->   62.60 Update the OS or set os_check=3D0 in config.txt to skip this che=
-ck.
-So it seems your os_check entry in the config.txt seems to be ignored.
+Two related pieces from bringing up HDMI on a NanoPi R3S (RK3566),
+whose board dts ships the port disabled with no endpoints.
 
-Nevertheless there was a related issue [1], which has been fixed in the=20
-EEPROM bootloader. Could you please tell your firmware version?
+Patch 1 makes the vop2 binding require the output interface id on
+video port endpoints, so an accidentally miswritten zero reg fails
+dtbs_check at build time. (Which is what bit me while trying to write
+an overlay until I wrote patch 2 in the series, leading to mysterious
+port mux timeouts that look like a VOP2 timing bug.)
 
-Best regards
+Patch 2 wires the R3S's HDMI output. My little SBC's HDMI video and
+audio work on my TV now, both running current Linux master (after the
+7.5 merge window opened, and on 6.18 with the in-tree dts)
 
-[1] - https://github.com/raspberrypi/firmware/issues/2044
+Signed-off-by: Brad Fitzpatrick <brad@danga.com>
+---
+Brad Fitzpatrick (2):
+      dt-bindings: display: vop2: require the output interface id in port endpoints
+      arm64: dts: rockchip: enable HDMI on rk3566-nanopi-r3s
+
+ .../bindings/display/rockchip/rockchip-vop2.yaml   | 18 +++++++++
+ arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s.dts | 44 ++++++++++++++++++++++
+ 2 files changed, 62 insertions(+)
+---
+base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
+change-id: 20261227-bradfitz-vop2-endpoint-interface-id-0184d2b87577
+
+Best regards,
+--  
+Brad Fitzpatrick <brad@danga.com>
 
 
