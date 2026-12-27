@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383794;
-	b=ziQuEsK252szBft/Zf7ypOopeV8HrxpM6DnhOHa52Dp/eVgu2Qmy3hcnsW4V1yDNmyyk
-	 Y4zLBryKrol36ZcgwunEUoS2m6hWn1CnScoS+KxCBf/1hYKWcrhi5+vqMYfGCn6E9MziI
-	 PQq7RbxDWnFQVwdEHZ0vOXpkPt+Dp3Pp7YT53+FRtMyvm4HT8udIBTU4z6LKmcvoYsr/T
-	 KLkZg4eMvuHfYl6juxS/psFoONj+cI9CdOEtVz6jTyAFbHZxnyajyv9wi+AVgPabohOFi
-	 YZ6+GpNDljiYZFnd8LpvbA1UBSjqoN2UeRo53J/r5lpPgk8ir4CwYrGcLxn3KsRzqPg==
+	t=1798383911;
+	b=EiAF/coScPojVRa3q/ApLUfT9EnPu+IKhr+9WOiVJ8OI0NANlwAFYfAU4mHcuWEDxcY2
+	 lRYodr9hl/mz/CrKT3LpENeJnYqoJiKHvr6pnjopTrRJjXSEkWtrRKjK3Y3sp62L6UgMs
+	 9jUuRlJKgptn5ZQD8aNREdsLDooCr8hAYilgJDsNGvwEHZUU0ovcQm1SObS6BsE3EYZsd
+	 LP7YXg0jzb7YMWrLUq9y6sERPCuTqCqqi0GnAH+j0lzw3EGskxT11J8wYiikrx3RSU3+7
+	 9ACU8UTeFUv8SVpf531w2fc94UYCok3xuPFNyJqkTKUdexEDVYrhccvmTLN/ld0BkNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383911;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ITI8BX6mfvXZtZCfpiPKzg9lHWWIq+H8v8sdigRXUEg=;
-	b=M3aU01ojdLBr/WXGZrh8q0oA/fJyRjjsTfsB+09DcB7/6e4eeLRgac3cFR7GrQ0POrkT
-	 kX+RxoSSxu7BW17VZCqUqEN1ADNPFzfNB66XnFYBvrWcF3Y5QYYqq2lDMAmskD6HFcrOk
-	 D0UsWuVHgDp34FcqKEanGgJeiPfT6iLGQI/YyLBpw5gZKoNDrMFyTV+p0ckISeEbEhq35
-	 Q3ZB2qCp3tuWpHtncbDdbsdhQpKm6U6715v4RgC61Q4YmPxOwVskhffw1VeJxu+HDDvGZ
-	 JXN5BhI+8qEXxaXVeuJcQo+s7/TQoF0XmU2I/QDfSqI/0zun4otExQStPXbvZ0SURfA==
+	bh=EQLfCxec/vtJl0WfgJgJm1K2XUBzslM7QpDnvlnDn8o=;
+	b=HjeHe3zOIBWmjESx6trf+amHJT6a9gbOSE4FYEE/OYQWpsA09IDhALgwtDdjlwtbujs9
+	 4aCA+igxZnGQDK2VPGWyECmQCmWWWqSt6zYs9itvG+nwqk96c7GatE/MEHm6HFN94vgjR
+	 fwkoEJ7I8XWdV0WM8bVjKlUqUscYI30ZrVib7Zsx0qLxvtHJJshJvKS4pMdXqVLRXKxWI
+	 DcEzjTKB/NtEE/BYYpObH99f+ymrL18q3ApfvUSJHeB18LS4TGvxOK9Dl4hPbitAQWshF
+	 CMf5mYABdBHdc1NtV8YWKapTwfeRqYJFbZI2UMG468knI12a6pA8Ms0VC3ZqIQsJmKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TyfnHt/e";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XS4vt8Fk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F31B606A31A
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 15:03:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 238AB606A31A;
+	Sun, 27 Dec 2026 15:05:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyfnHt/e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C41491F000D9;
-	Sun, 27 Dec 2026 15:03:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XS4vt8Fk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 901761F000D9;
+	Sun, 27 Dec 2026 15:05:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798383794;
-	bh=ITI8BX6mfvXZtZCfpiPKzg9lHWWIq+H8v8sdigRXUEg=;
+	s=k20260515; t=1798383910;
+	bh=EQLfCxec/vtJl0WfgJgJm1K2XUBzslM7QpDnvlnDn8o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TyfnHt/egz4wAy/lcSRr2yuMghwHZ9eJrWMgIq+05KzApgenqjZxvT+QrX384GFN+
-	 rez2A4Ptu0kUi9laPvttiDVRJZDmU0DpE6px3XkHGOXY6PJPMI9QbTwnwr37LB6/Pq
-	 5n1MeDi1Z3apRaG9FrQMpzVQ5yY6LWynKdMHXa5Wy1T0MeaBQmGzqXuA8y+CTMb+NJ
-	 HWTuv3AoUBAIPjG49bAoVWVzE0vuHk0dxxp2jSWZrzbBoU+0bJbfMAOlNKZVkEZrOI
-	 sb2AVRaOwIcflSL0gXyBkOjtPBOiJiTtiieD558RKGk7pYJ1ufoMFeRqGQcRnlIXeY
-	 Hu0zdbxtYTx/Q==
-Message-ID: <sashiko-outbox-289622@kernel.org>
+	b=XS4vt8FkfWLBBF35++k3J5e9OrA1Ha+Vzt/W7ZGEx8v9z2CNrfG6eDuPIg4BNdw/e
+	 E/ijkCY4YD5hRpoDIjG3Q5yO3YRFLRxnbvzQfn87CCDb1oBq6c29hFGqcZqNQq1wxt
+	 RctVFTBjNW1syusOH2M05VUBD16nxcy55OXvK/0WUVP0ekzIz9vxG1b1kJXAnmvMNQ
+	 KbgXNdMrj6UFR3txZi0bovlWQ9K2rGJg06ZwGzuclwWE8E0G+c8lVBd4uyddYkdoxh
+	 vBAwUvQLDsFfiDfzuUd/eRBSl+icuC+c2J3+KqANuhcv8HTJS/W9qf/ugBdRdUyJjB
+	 7MrzVdQcs3CuA==
+Message-ID: <sashiko-outbox-289626@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] sysfs: add private binary files
+Subject: Re: [RFC PATCH 4/4] sysfs: remove the non-lazy private binary files
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Pengfei Zhang" <zhangfeionline@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261227145312.71222-2-zhangfeionline@gmail.com>
-References: <20261227145312.71222-1-zhangfeionline@gmail.com>
- <20261227145312.71222-2-zhangfeionline@gmail.com>
+Cc: devicetree@vger.kernel.org, selinux@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261227145429.71634-5-zhangfeionline@gmail.com>
+References: <20261227145429.71634-1-zhangfeionline@gmail.com>
+ <20261227145429.71634-5-zhangfeionline@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,111 +60,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 15:03:13 +0000
+Date: Sun, 27 Dec 2026 15:05:10 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] sysfs: shared static lock_class_key in
-  sysfs_create_priv_bin_file()
-- [Low] sysfs: inaccurate kernel-doc for sysfs_priv_bin_ops.read
-  parameters
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] sysfs: missing ordering and unmarked kobj->sd writes race
+  with lazy readdir
 --
 
-commit e2cadfdbf5e0544736da5fa809194829fb1db3c1
+commit dd8505751a415b63e659e95b7e3c17a52bbd8371
 Author: Pengfei Zhang <zhangfeionline@gmail.com>
 
-sysfs: add private binary files
+sysfs: remove the non-lazy private binary files
 
-This commit adds read-only private binary sysfs files backed by a private
-pointer and kobj_type.priv_bin_ops->read() instead of a per-file
-struct bin_attribute.
+This commit removes sysfs_create_priv_bin_file() and
+sysfs_remove_priv_bin_file() now that all private binary files are
+created lazily, and enables lazy directories whenever
+kobj_type.priv_bin_ops is set.
 
-> diff --git a/fs/sysfs/file.c b/fs/sysfs/file.c
-> index 02b98c109bbd1..6cc50b0397815 100644
-> --- a/fs/sysfs/file.c
-> +++ b/fs/sysfs/file.c
-
-[ ... ]
-
-> @@ -629,6 +655,78 @@ void sysfs_remove_bin_file(struct kobject *kobj,
->  }
->  EXPORT_SYMBOL_GPL(sysfs_remove_bin_file);
-
-[ ... ]
-
-> +int sysfs_create_priv_bin_file(struct kobject *kobj, const char *name,
-> +			       umode_t mode, size_t size, void *priv)
-> +{
-> +	static struct lock_class_key key;
-> +	struct kernfs_node *kn;
-> +	kuid_t uid;
-> +	kgid_t gid;
-> +
-> +	if (WARN_ON(!kobj || !kobj->sd || !kobj->ktype ||
-> +		    !kobj->ktype->priv_bin_ops))
-> +		return -EINVAL;
-> +
-> +	kobject_get_ownership(kobj, &uid, &gid);
-> +	kn =3D __kernfs_create_file(kobj->sd, name, mode & 0444, uid, gid, size,
-> +				  &sysfs_priv_bin_kfops_ro, priv, NULL, &key);
-> +	if (IS_ERR(kn)) {
-> +		if (PTR_ERR(kn) =3D=3D -EEXIST)
-> +			sysfs_warn_dup(kobj->sd, name);
-> +		return PTR_ERR(kn);
-> +	}
-> +	return 0;
-> +}
-
-[Severity: Low]
-Will sharing a single static lock_class_key in sysfs_create_priv_bin_file()
-cause false lockdep warnings across unrelated callers?
-
-Under CONFIG_DEBUG_LOCK_ALLOC, every private binary file shares this key in
-kn->dep_map, which kernfs_get_active() takes for reading around
-priv_bin_ops->read() and kernfs_drain() takes for writing on removal.
-
-If one subsystem takes a lock in priv_bin_ops->read() while another removes
-an unrelated private binary file under a lock ordered before it, lockdep
-will merge their dependency graphs and report a false ABBA deadlock.
-
-A per-callsite static lock_class_key via a macro wrapper or a key in
-struct sysfs_priv_bin_ops would keep unrelated callers in separate classes.
-
-[ ... ]
-
-> diff --git a/include/linux/sysfs.h b/include/linux/sysfs.h
-> index b20ef1c95aa6e..b18918cda1988 100644
-> --- a/include/linux/sysfs.h
-> +++ b/include/linux/sysfs.h
-> @@ -345,6 +345,22 @@ struct bin_attribute {
->   */
->  #define sysfs_bin_attr_init(bin_attr) sysfs_attr_init(&(bin_attr)->attr)
+> diff --git a/fs/sysfs/dir.c b/fs/sysfs/dir.c
+> index f8a5e0eeed1a8..62ee7646f82c4 100644
+> --- a/fs/sysfs/dir.c
+> +++ b/fs/sysfs/dir.c
+> @@ -65,8 +65,7 @@ int sysfs_create_dir_ns(struct kobject *kobj, const str=
+uct ns_common *ns)
+>  	}
 > =20
-> +/**
-> + * struct sysfs_priv_bin_ops - operations of an object's private binary =
-files
-> + * @read: read from the file that was created with @priv; called like
-> + *	  &bin_attribute.read, with the object in place of the attribute
-> + *
-> + * A private binary file is a read-only binary file that is described by=
- a
-> + * private pointer of its owner instead of a &struct bin_attribute. This=
- is
-> + * for objects with so many files that an attribute for each of them is a
-> + * burden. All such files of an object are served by its
-> + * &kobj_type.priv_bin_ops.
-> + */
-> +struct sysfs_priv_bin_ops {
-> +	ssize_t (*read)(struct kobject *kobj, void *priv, char *buf,
-> +			loff_t off, size_t count);
-> +};
+>  	kobj->sd =3D kn;
+> -	if (kobj->ktype && kobj->ktype->priv_bin_ops &&
+> -	    kobj->ktype->priv_bin_ops->lookup)
+> +	if (kobj->ktype && kobj->ktype->priv_bin_ops)
+>  		kernfs_enable_lazy_dir(kn);
+>  	return 0;
+>  }
 
-[Severity: Low]
-The @read kernel-doc says it is called like &bin_attribute.read "with the
-object in place of the attribute", which contradicts the signature.
-bin_attribute.read already takes a struct kobject *; here @priv replaces the
-bin_attribute and the struct file * parameter is omitted.
+[Severity: Medium]
+Can a concurrent readdir() observe KERNFS_LAZY_DIR before kobj->sd is
+visible and spuriously fail with -ENOENT?
+
+kernfs_create_dir_ns() makes kn visible and active before kobj->sd =3D kn.
+In kernfs_enable_lazy_dir(), down_write() is acquire-only on the fast
+path and WRITE_ONCE() is relaxed, so kobj->sd =3D kn can reorder past
+KERNFS_LAZY_DIR while kernfs_fop_readdir() reads flags locklessly:
+
+CPU0                               CPU1
+sysfs_create_dir_ns()
+  kernfs_create_dir_ns()
+  kobj->sd =3D kn (reordered)
+  kernfs_enable_lazy_dir(kn)
+    down_write(...)
+    WRITE_ONCE(kn->flags,
+      ... | KERNFS_LAZY_DIR)
+                                   kernfs_fop_readdir()
+                                     READ_ONCE(parent->flags)
+                                     kernfs_lazy_populate()
+                                       ...
+                                       sysfs_create_lazy_priv_bin_file()
+                                         READ_ONCE(kobj->sd)
+                                           <-- NULL, returns -ENOENT
+    up_write(...)
+
+On weakly-ordered architectures, sysfs_create_lazy_priv_bin_file() can
+read NULL from kobj->sd and fail userspace readdir() on the new
+directory with -ENOENT.
+
+In addition, the unmarked kobj->sd =3D kn store here and kobj->sd =3D NULL
+in sysfs_remove_dir() (which runs before kernfs_remove(kn) drains active
+references) race with lockless READ_ONCE(kobj->sd) in
+sysfs_create_lazy_priv_bin_file(), causing KCSAN data races.
+
+Using WRITE_ONCE() for both kobj->sd stores and smp_store_release() when
+setting KERNFS_LAZY_DIR in kernfs_enable_lazy_dir() avoids both issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227145312.7122=
-2-1-zhangfeionline@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227145429.7163=
+4-1-zhangfeionline@gmail.com?part=3D4
