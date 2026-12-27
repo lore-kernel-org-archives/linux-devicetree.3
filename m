@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798346796;
-	b=yHLBxx29vIkVaZ0B6BJ8F2VenxgZqpl2Q6W07iqjodXl6MLJjU2Em0kQ2LJ1aPC/aZ0o
-	 njACM40GZsMGazZNGUVHPX3GL8GQxHDyAV1DulvbdOKD8hjY7XcQicYGD6ndjIKuJzSEv
-	 CMsbuqE3qn8Zq0ohKmnvcPsNmiP6/NKf5/TGJZRRq1tmPF3NWmvx0S5t/t70BeIlWRrRr
-	 npNEmjQMSwr0YqprxXHeVGazf1BC1RYKiIqrInglPpzmOW9tjd9m4liFbjDJ8yh6PKZs+
-	 F95++T91NrPuwEl7y2ny3NNJfTLM5sd+lwDBqxMN6fPwEuhVMPdj4MpBwS/J5KQhGvA==
+	t=1798346792;
+	b=JV59i4LwQE8GZWpWlQZwnHKR2KPqNODxmpN8/ofFKrkncpOVbrC4hQ3nuBc7AYtq9nvV
+	 zudHJtYl4moenoOK3XTlPq7qGvMDrA7DGjY2Cl65/5cnS1kur9Yu0tfBzBcr3hLXUJ6Ab
+	 KxgqEg0/Vk8wqhLBeH8OauVv9GXmxcO2GfHmcuE2zDBJO4+6iQVVbf9IL3f1xyxEzYmsv
+	 AGR+XxiZN60wHDqi2vTFDtmcqBSV8/v+al0Yvau4O2LfyJITiXiiYaTIfOomES622uXqD
+	 HH4Yba8AERM0YpQkGIsVjs+Rl4fvOEW8jSbOdo/tnXxiOIQMKkpSN5QbgHanCZTa7wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798346796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798346792;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3U4w6LD+4P/FMIu6HC3wHMQ0DOhZoqKzacMP8bLxuR4=;
-	b=nhBu2TUXQF7lKIsDvxCvARowEtMxy+GAPI494yB570GqPxjirzGeMR7EtNXKFyjdp80f
-	 k13Lo6g1UBXCueK4gTjLv3Km53sT4b9bNgxB1Gp0vUyCn0DwozgboK2Xg9VHbDdgrKASd
-	 lK7vCHED0VOd8rLHkNueuQaE466oYOS2TWKKdaPoQaMOba1ilouK/hmQSUqxXezI482l9
-	 PDTiEjpNqWzpThudBsuUbDwMbCyL1Nbu5V8/DBzg9sM6N0aN9zc51VBNBEy+A94c8NtZJ
-	 AdBwoO9j0gV7o2ZAdneWyKrjSY4zYtNDJ9escqReIyuM9QiQHExH2iKgbg2wFcWxfHA==
+	bh=Qay7nUHPyiSTVm33Vn6IcPpoGQR9KWtP4ib5RtJdOmg=;
+	b=4mkr1Wr6xNIT1KtY3jCJbueKWrXMCs+0zGyhk6UesYdJt2lHGUgtqpLuPbUY3CB8iyfB
+	 rnFEpUM/7bFPeQqoCU63HgPRotKZZaO48q7t9ipAbZZ4JdzD9q5CY/rB3trqWA1ZjoAuR
+	 abhWfkytjDvAPXFlMgOFeJPG8qLxVXjbNgBtwedsMU2qgAiC2AImbtXiWFdx8TzBAggu5
+	 ajkTqqZlxi5QAu/c1rh8J6cA+cB2+6DbWMpkgFnxfdqeittrGL1pY8BfZmWWJmLb7tTjf
+	 HCm8KrboPSngSOcIM6jmTL0phA67dOKMAcEsoCA1kQgw+nf/lyf6pKwrvY+SAZdbZRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MWvfIhv4;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MB7ALh+m;
 	arc=none smtp.remote-ip=209.85.221.51
 Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2736606A693
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 04:46:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2736606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A69606A68A
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 04:46:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59A69606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MWvfIhv4
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f1507310a7so1232698f8f.0
-        for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 20:46:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MB7ALh+m
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f15e363f36so938531f8f.2
+        for <devicetree@vger.kernel.org>; Sat, 26 Dec 2026 20:46:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798346794; x=1798951594; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798346790; x=1798951590; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3U4w6LD+4P/FMIu6HC3wHMQ0DOhZoqKzacMP8bLxuR4=;
-        b=MWvfIhv4ZlB4rL9kFZHfPtVHDrlvZeFq7B9dpLK39BNRpU1LJDOhZbarFApzJwDIFd
-         kzSsYCdX3uuEs2IJudTJ3wMHsdYsXC6StTpDsQLQ7KUTnxsBcFuXUhxoMsDmeKgTTMI/
-         gWNiDKpbubzSa3pqhzWAejx93JXvPDOu2/8yEEsiQ2Crm5AXZmN88zBF1Tch3jaqGAkl
-         1hO4Syc6jC6dk8sLWOKIUGKk+3m6v9jcX6JMNp9S07kBymhXQ0RUVbxGdR3/r3+Pff0v
-         TSP94Ghet93rQeAU3NJWndfA8uhcJF6tTOH9/XTyobq7Y7Vxnou763MUxGEAIM+mgpYf
-         z9zQ==
+        bh=Qay7nUHPyiSTVm33Vn6IcPpoGQR9KWtP4ib5RtJdOmg=;
+        b=MB7ALh+mPzqmu1DF/EAOLH7a118QOgbidVt/goMNsdLpdkSHs70Y2tS+lxB8nxywDz
+         q2dhMN/11XiIp9CwldyMmq2UCQKiMg4Z4areCmxHYptd3mk+NF/em0ZyBG657DCTV492
+         egptJLsOowwpgLXCXfVqrlTVeiSYOwZIhqHToNTDlvv2YX2qlbRlxeiqp4sYFEpABTqu
+         YikRgrZbSrtf3ykb58MmCMZnAvNYLbP8zis2KDEEYqelear2hv+imWlhF5BvocQeJgCB
+         KidSfSCHLu2uwi7FL8nsE5dHn9YlrpxweGLUCutKZHfU8a/SIcXWyf67vD7Jwtqzlnsg
+         T9DA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798346794; x=1798951594;
+        d=1e100.net; s=20260707; t=1798346790; x=1798951590;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3U4w6LD+4P/FMIu6HC3wHMQ0DOhZoqKzacMP8bLxuR4=;
-        b=Sv4UqmLe+dpKdihZ7RahnSB4Z7BmXujuE5PM8JOorhAmYlBL7POR+YVVlp2+2ODpRV
-         pXhhBVJOlLI2uk+W1m/ZJVwOBHxbhMGsvBE2z0g8EZBF19mtf2j1ny4s5SBJucmav7om
-         kTZdYiMyI1CkUUxQQVNSWTtIFU+VkWK0/ivmK7lfLPMvF+MZwdY1ulQX1D6K0/rOosrK
-         qc12gt0xFpjWyJGA7x8zPykSaboOIeyE2Zb2rQPtNjzgk7ZjCknkZfCKXOiPIwM2H4NA
-         n+Bz5KLmlBV90dbpgu4o8RRpCYw2d9IBpUQbCVS92P6igRhRWgoWxqIKXrAK3SI61JyA
-         meGg==
-X-Gm-Message-State: AB4q+uFFo9vQWCWO8yDYs5c44auNTzLQHdwIngXQlxIsxXOC3SsQVaJ1
-	J/2PjYKiZp1jDxluWTMsojpxHEsVHjk0pQG8uwvK+ckjbbNlTpg+oGpz
-X-Gm-Gg: AZFdTZcz1rQLA7NmKoJdzqV2eyhvSMMgM5Jsv9viE2bakuOtt4P+YE0tNex2nDtpIHh
-	qsN2uzWds6TfLHgipGneVN0jbGSyRGCQSRs2AzRdIKMzyRJGKvHtmzVYfAMRBALH7kepDhWC5Q4
-	eA78X5rr0Uyj4LOcizTNY9oSx2DMISKsrwfPJtFYB1raG9Vw/dhYOzfnzJLkGXu0P2vwckdxdu5
-	NVcNad3/A3stk+6jhAYhX1jUV6hFSggmwC/Rz77bWcXyAEdQmnJOHbk1uEd8q4Pnb8S3I2O2JWV
-	IYrDQ06RZ7G607tqiojNNpBuq1JZRJsewa1XTDUubuF2lsB7GMUlLaSECevf45vh2rOT6wck0c3
-	lLmnrq0pRIJLCDKX4zrUdJrac4PJj58XQEO/XNFq0ZsADn1tdtV9ppfQHAPgU+B95+5UMOiZIfT
-	ZRNMLVrhZre+k47f1Odg0WpI8kOS9mLxMXywSXLYzorIboWXEe5ZRVs8cocJTXi7XEU7njsDryt
-	09+EwYNfjRD/EcvogvnI953zFKrv4THPLIp8zR7wM/8J3pvEBXFsJljwdObbyoxinEFdP8t8FML
-	Z5fvO3SVahwd5w6TX52SyicH2otpMXRgTac1PeZTpf0+xr6XWdzZAxZXkeYOBorX+JHqhRingPr
-	3rZlJjlwKhDPDtSqIHdCkm4SITdhbj9hQdlJPCOYrq3v+
-X-Received: by 2002:adf:e19d:0:b0:4f1:50fd:d879 with SMTP id ffacd0b85a97d-4f150fddcf8mr15291152f8f.7.1798346794174;
-        Sat, 26 Dec 2026 20:46:34 -0800 (PST)
+        bh=Qay7nUHPyiSTVm33Vn6IcPpoGQR9KWtP4ib5RtJdOmg=;
+        b=B0CgC42l3BbC/kT2eXF4Ppuu/kvvMYuEHjUThoPNnBj2kmA0ZxAqOZVyDHiCYIUJJT
+         miSaSW/zTtUz3o8Bb26AUiSbPr1sS0ANSvvy616Zd+2Kt/Bj/0WRpQqci2E7/XBPqSO6
+         +3Yjgpli9CKWIRhj714ykHVlkZqt4dU5yIj7OqMdr88eslR2CLtxaaSNbFWRz1qL/rmo
+         OApfC0VPuc6cEtzysmpUVUzlIMpmKM9xV1PMPTmqy7fQA+YamgcVkrVz2EA3cX/MOrOu
+         cB8gPF6q84+WvQzEqvewpneBAtjloA8ysoC6s/RRnZav/Ur0D0ojRGRXrCod6uku49Zs
+         7dHg==
+X-Gm-Message-State: AB4q+uFMQUKYeQWRmHnlHCaElyZC+WAlF9jXWjN8fmPxn9s+9Q1maCRX
+	9LtCH8luQvL9TL9f9mGG6eRvpqueC/P2Lxf1svquNSqreIVcT2FhZg7K
+X-Gm-Gg: AZFdTZcZLlwd3H9GnQEaty1MWryglP60pyzExqyffAyfORi+WR1HJE38Relb1nbqIF+
+	B6qqTI0eafsKM0uuleySGUoyhmvGxYy9+QVaRnfbciCV7/eHRcxLXLJ/aFj59qOaSN7O5hTH5hz
+	DBi03OfL/0hDWBfadF0suxjqnTZi3C+3sJtXeaxxQm2THPUP0An4JOSQcaL130p++VZwlCmXxXZ
+	TLRp8VPcR2rwPsbsqcXFY/9kDr/v3ew/OVE5saRZY/iFh2EPJMohfZ5OJF9ya9fcP1G3k8Zox+w
+	oz26PohApvKX0Dx4FlEdiBk+5JN73NXKIqJ5fPxKcI2yxgVPmzCFp7fM+2gBuLdsbE0VgpUKQJT
+	D9TQ8WiZ7WuRHn2xIREyus55SDswLCiQH4ybMv8fX8Z54LyrG5xOVqDnevRGUlET6KAGYL3o+Wa
+	qDnhpLK8d4XEzcJpbtKR06oN4nOE7lPD/HFEIjjCIrI1rOkE1xXcC/BqgcjXn/JL6z/s/jngvWG
+	MBDXe6So43eY+OH4Ly6dOUMTECmFpBO9/61bO6IQPvlJ+kBD1NgBZnbkFtdcY+10Ve8LUpNpMzr
+	6sud6If4y+s4vMwKfRLJde2cCEwzb7bW2mSb3ZuXEPzptkpmCVP19vBQGMV2Rh4QjpvOmSpiqWH
+	xxu/PYwkFlzpuYB4mc82aEnKOD1afPntFhOJ0gkF+mZ8lLE0/wx8FkQsIWzUa5XG5ww==
+X-Received: by 2002:a05:6000:2381:b0:4ee:c595:e4ab with SMTP id ffacd0b85a97d-4effb7a216emr25411399f8f.8.1798346789565;
+        Sat, 26 Dec 2026 20:46:29 -0800 (PST)
 Received: from DESKTOP-BJ3EVC4.lan (85-67-246-30.pool.digikabel.hu. [85.67.246.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm52219680f8f.9.2026.12.26.20.46.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm52219680f8f.9.2026.12.26.20.46.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 20:46:33 -0800 (PST)
+        Sat, 26 Dec 2026 20:46:29 -0800 (PST)
 From: Abdur Rofik <rofikcoga@gmail.com>
 To: linux-arm-msm@vger.kernel.org
 Cc: devicetree@vger.kernel.org,
@@ -89,9 +89,9 @@ Cc: devicetree@vger.kernel.org,
 	Krzysztof Kozlowski <krzk@kernel.org>,
 	Bjorn Andersson <andersson@kernel.org>,
 	Abdur Rofik <rofikcoga@gmail.com>
-Subject: [PATCH v9 7/7] arm64: dts: qcom: add LG V60 ThinQ 5G (timelm) support
-Date: Sun, 27 Dec 2026 05:46:23 +0100
-Message-Id: <20261227044623.20952-8-rofikcoga@gmail.com>
+Subject: [PATCH v9 3/7] drm/panel: add LG SW43103 panel driver
+Date: Sun, 27 Dec 2026 05:46:19 +0100
+Message-Id: <20261227044623.20952-4-rofikcoga@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261227044623.20952-1-rofikcoga@gmail.com>
 References: <20261227044623.20952-1-rofikcoga@gmail.com>
@@ -106,900 +106,728 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add device tree for the LG V60 ThinQ 5G (timelm), an SM8250-based
-smartphone released in 2020.
+Add support for the 1080x2460 SW43103 AMOLED panel. Handle power and
+reset sequencing, DCS backlight control, and the DSC configuration
+required by the panel.
 
-The description enables:
-- Memory reservations for bootloader and firmware log regions
-- Simple framebuffer continuous splash using memory-region, display
-  clocks, and MDSS power domain
-- Volume Down and Assistant keys via PM8150 GPIOs
-- Volume Up key via PM8150 RESIN
-- RPMh power supplies across PM8150, PM8150L, and PM8009
-- Storage via UFS 3.0 and SD card via SDHC2 with pinctrl states
-- Graphics via Adreno 650 GPU with GMU and ZAP shader firmware
-- High-Speed USB and SuperSpeed QMP PHY
-- Console output on GENI UART12
-- SW43103 FHD+ AMOLED display panel via MDSS DSI0
-- SW42902 touchscreen via GENI I2C13
-- USB Type-C CC logic via PM8150B with USB-C connector, VBUS
-  regulator, and orientation switching
-- Bluetooth HCI via GENI UART6 and QCA6390 power sequencer
+- Return 0 from ->disable() so a transient DSI error cannot leave
+  panel->enabled set and wedge every later enable, and publish the panel
+  only after dsi->dsc has been populated.
+- Take a mutex around the panel lifecycle and the backlight DCS transfers
+  so a sysfs brightness write cannot hit a powered-down or detaching DSI
+  link, and so sw43103_disable() cannot interleave with a brightness
+  update.
+- Do not write MIPI_DCS_WRITE_CONTROL_DISPLAY on every brightness change;
+  the init sequence already programs the default color mode there and the
+  write cleared bit 7 of it.
+- Never fail ->unprepare() on a regulator error. drm_panel_unprepare()
+  keeps panel->prepared set when the callback fails, which would make
+  every later prepare a no-op; retry the disable once instead.
+- Request reset-gpios as GPIOD_OUT_HIGH. The line is GPIO_ACTIVE_LOW, so
+  this asserts reset until prepare() runs, matching what ->unprepare()
+  enforces.
+- Add the missing GPIOLIB dependency to Kconfig.
 
 Signed-off-by: Abdur Rofik <rofikcoga@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/Makefile             |   1 +
- arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts | 849 ++++++++++++++++++
- 2 files changed, 850 insertions(+)
- create mode 100644 arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts
+ MAINTAINERS                              |   1 +
+ drivers/gpu/drm/panel/Kconfig            |  14 +
+ drivers/gpu/drm/panel/Makefile           |   1 +
+ drivers/gpu/drm/panel/panel-lg-sw43103.c | 636 +++++++++++++++++++++++
+ 4 files changed, 652 insertions(+)
+ create mode 100644 drivers/gpu/drm/panel/panel-lg-sw43103.c
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 88230c4e00ea9..84ed4bf513960 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -409,6 +409,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-mtp.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-sony-xperia-kumano-bahamut.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-sony-xperia-kumano-griffin.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-hdk.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lg-timelm.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-mtp.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-samsung-r8q.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-samsung-x1q.dtb
-diff --git a/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts b/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 3b8ba73aa2bca..a7dbaca40de64 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -15213,6 +15213,7 @@ LG SW43103 PANEL DRIVER
+ M:	Abdur Rofik <rofikcoga@gmail.com>
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/display/panel/lg,sw43103.yaml
++F:	drivers/gpu/drm/panel/panel-lg-sw43103.c
+ 
+ LG2160 MEDIA DRIVER
+ M:	Michael Krufky <mkrufky@linuxtv.org>
+diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
+index 7a520b4d60fef..4e6956204ea78 100644
+--- a/drivers/gpu/drm/panel/Kconfig
++++ b/drivers/gpu/drm/panel/Kconfig
+@@ -540,6 +540,20 @@ config DRM_PANEL_LG_LG4573
+ 	  Say Y here if you want to enable support for LG4573 RGB panel.
+ 	  To compile this driver as a module, choose M here.
+ 
++config DRM_PANEL_LG_SW43103
++	tristate "LG SW43103 panel"
++	depends on GPIOLIB
++	depends on OF
++	depends on DRM_MIPI_DSI
++	depends on BACKLIGHT_CLASS_DEVICE
++	select DRM_DISPLAY_DSC_HELPER
++	select DRM_DISPLAY_HELPER
++	help
++	  Say Y here if you want to enable support for the LG SW43103
++	  1080x2460 AMOLED panel used in the LG V60 ThinQ 5G smartphone.
++	  The panel operates in DSI command mode with Display Stream
++	  Compression (DSC).
++
+ config DRM_PANEL_LG_SW43408
+ 	tristate "LG SW43408 panel"
+ 	depends on GPIOLIB
+diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
+index da5175909d540..c6f3280cd5828 100644
+--- a/drivers/gpu/drm/panel/Makefile
++++ b/drivers/gpu/drm/panel/Makefile
+@@ -53,6 +53,7 @@ obj-$(CONFIG_DRM_PANEL_LINCOLNTECH_LCD197) += panel-lincolntech-lcd197.o
+ obj-$(CONFIG_DRM_PANEL_LG_LB035Q02) += panel-lg-lb035q02.o
+ obj-$(CONFIG_DRM_PANEL_LG_LD070WX3) += panel-lg-ld070wx3.o
+ obj-$(CONFIG_DRM_PANEL_LG_LG4573) += panel-lg-lg4573.o
++obj-$(CONFIG_DRM_PANEL_LG_SW43103) += panel-lg-sw43103.o
+ obj-$(CONFIG_DRM_PANEL_LG_SW43408) += panel-lg-sw43408.o
+ obj-$(CONFIG_DRM_PANEL_LXD_M9189A) += panel-lxd-m9189a.o
+ obj-$(CONFIG_DRM_PANEL_MAGNACHIP_D53E6EA8966) += panel-magnachip-d53e6ea8966.o
+diff --git a/drivers/gpu/drm/panel/panel-lg-sw43103.c b/drivers/gpu/drm/panel/panel-lg-sw43103.c
 new file mode 100644
-index 0000000000000..f2fcf68804666
+index 0000000000000..7a2a580a4a6f2
 --- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts
-@@ -0,0 +1,849 @@
-+// SPDX-License-Identifier: BSD-3-Clause
++++ b/drivers/gpu/drm/panel/panel-lg-sw43103.c
+@@ -0,0 +1,636 @@
++// SPDX-License-Identifier: GPL-2.0+
 +/*
-+ * Copyright (c) 2026 Abdur Rofik <rofikcoga@gmail.com>
-+ * Device Tree for LG V60 ThinQ 5G (timelm / LM-V600)
++ * Copyright (C) 2026 Abdur Rofik <rofikcoga@gmail.com>
++ * Panel driver for LG SW43103 FHD+ DSC Command Mode AMOLED panel
++ * (LG V60 ThinQ 5G - timelm)
 + */
 +
-+/dts-v1/;
++#include <linux/backlight.h>
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/regulator/consumer.h>
 +
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-+#include <dt-bindings/usb/pd.h>
-+#include "sm8250.dtsi"
-+#include "pm8150.dtsi"
-+#include "pm8150b.dtsi"
-+#include "pm8150l.dtsi"
++#include <video/mipi_display.h>
 +
-+/ {
-+	model = "LG V60 ThinQ 5G";
-+	compatible = "lg,timelm", "qcom,sm8250";
-+	chassis-type = "handset";
++#include <drm/drm_mipi_dsi.h>
++#include <drm/drm_panel.h>
++#include <drm/drm_probe_helper.h>
++#include <drm/display/drm_dsc.h>
++#include <drm/display/drm_dsc_helper.h>
 +
-+	aliases {
-+		serial0 = &uart12;
++#define NUM_SUPPLIES 2
++
++struct sw43103_panel {
++	struct drm_panel base;
++	struct mipi_dsi_device *link;
++
++	struct regulator_bulk_data supplies[NUM_SUPPLIES];
++
++	struct gpio_desc *reset_gpio;
++	struct gpio_desc *enable_gpio;
++
++	struct drm_dsc_config dsc;
++	bool prepared;
++	/* Serializes backlight DCS transfers against the panel lifecycle. */
++	struct mutex lock;
++};
++
++static inline struct sw43103_panel *to_panel_info(struct drm_panel *panel)
++{
++	return container_of(panel, struct sw43103_panel, base);
++}
++
++static void sw43103_init_sequence(struct mipi_dsi_multi_context *ctx)
++{
++	/* Manufacturer Command Protect Unlock */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb0, 0xa1);
++
++	/* Column Address Set: 0 to 1079 (0x0437) */
++	mipi_dsi_dcs_write_seq_multi(ctx, MIPI_DCS_SET_COLUMN_ADDRESS,
++				     0x00, 0x00, 0x04, 0x37);
++
++	/* Page Address Set: 0 to 2459 (0x099b) */
++	mipi_dsi_dcs_write_seq_multi(ctx, MIPI_DCS_SET_PAGE_ADDRESS,
++				     0x00, 0x00, 0x09, 0x9b);
++
++	/* HBM Mode2 */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0x55, 0x08);
++
++	/* Partial Address Row Set: 0 to 2459 */
++	mipi_dsi_dcs_write_seq_multi(ctx, MIPI_DCS_SET_PARTIAL_ROWS,
++				     0x00, 0x00, 0x09, 0x9b);
++
++	/* Partial Address Column Set: 0 to 1079 */
++	mipi_dsi_dcs_write_seq_multi(ctx, MIPI_DCS_SET_PARTIAL_COLUMNS,
++				     0x00, 0x00, 0x04, 0x37);
++
++	/* Tear Effect On */
++	mipi_dsi_dcs_set_tear_on_multi(ctx, MIPI_DSI_DCS_TEAR_MODE_VBLANK);
++
++	/* Manufacturer Command Protect */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb0, 0xca);
++
++	/* Sleep Out */
++	mipi_dsi_dcs_exit_sleep_mode_multi(ctx);
++	mipi_dsi_msleep(ctx, 120);
++
++	/* MCS Lv1 */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb0, 0xa1);
++
++	/* Workaround for AOD VBP Issue */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb3,
++				     0x91, 0x49, 0x00, 0x0f, 0x0c, 0x00,
++				     0x0f, 0x0c, 0x28, 0x00, 0x02, 0x14);
++
++	/* Global IRC */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb0, 0xa5);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb1,
++				     0x61, 0xc0, 0x00, 0x00, 0x00, 0x10, 0xff);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb2,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0xea, 0x6b, 0x60, 0x58, 0x50, 0x49, 0x41,
++				     0x3a, 0x33, 0x2c, 0x25, 0x1e, 0x17, 0x11, 0x0b,
++				     0x05, 0x6c, 0x61, 0x58, 0x50, 0x48, 0x40, 0x38,
++				     0x31, 0x29, 0x22, 0x1b, 0x14, 0x0d, 0x06, 0x00,
++				     0x62, 0x57, 0x4d, 0x44, 0x3c);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb3,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x34, 0x2d, 0x25, 0x1e, 0x16, 0x0f, 0x08,
++				     0x01, 0x00, 0x57, 0x4c, 0x42, 0x3a, 0x31, 0x29,
++				     0x22, 0x1a, 0x12, 0x0b, 0x03, 0x00, 0x00, 0x4c,
++				     0x42, 0x38, 0x2e, 0x26, 0x1e, 0x16, 0x0e, 0x07,
++				     0x00, 0x00, 0x00, 0x45, 0x39);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb4,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x2f, 0x25, 0x1c, 0x14, 0x0c, 0x04, 0x00,
++				     0x00, 0x00, 0x34, 0x2a, 0x21, 0x19, 0x10, 0x09,
++				     0x01, 0x00, 0x00, 0x00, 0x2e, 0x23, 0x19, 0x10,
++				     0x08, 0x00, 0x00, 0x00, 0x00, 0x25, 0x1b, 0x11,
++				     0x08, 0x00, 0x00, 0x00, 0x00);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb5,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1f,
++				     0x13, 0x09, 0x00, 0x00, 0x00, 0x00, 0x16, 0x0c,
++				     0x03, 0x00, 0x00, 0x00, 0x0e, 0x06, 0x00, 0x00,
++				     0x00, 0x0b, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb6,
++				     0x44, 0x31, 0x10, 0x00, 0x00, 0x64, 0x00, 0x59,
++				     0xf3, 0x10, 0x80, 0x30, 0x20, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x00);
++
++	/* Global IRC DCC Control */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xd1,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0xd0, 0x10, 0x02,
++				     0x00, 0x00, 0x00);
++
++	/* V256 Enable */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb0, 0xa3);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xee, 0x02, 0x00, 0x00);
++
++	/* Gamma Band 1 */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb8,
++				     0x00, 0x00, 0x83, 0xff, 0x5c, 0x96, 0xf2, 0x29,
++				     0x84, 0xb4, 0xd2, 0x77, 0x70, 0xa3, 0xcb, 0xe4);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb9,
++				     0x00, 0x00, 0x02, 0xff, 0x4d, 0xd7, 0xb4, 0xfe,
++				     0x66, 0xa0, 0xca, 0x6f, 0x6f, 0xa8, 0xce, 0xe6);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xba,
++				     0x00, 0x00, 0x84, 0xff, 0x89, 0x3d, 0xec, 0x28,
++				     0x83, 0xae, 0xd2, 0x7e, 0x77, 0xa8, 0xcb, 0xe0);
++
++	/* Gamma Band 2 */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xbb,
++				     0x00, 0x13, 0x83, 0xff, 0x61, 0x66, 0xed, 0x24,
++				     0x81, 0xaf, 0xd4, 0x7b, 0x6b, 0xa8, 0xce, 0xe4);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xbc,
++				     0x00, 0x13, 0x02, 0xff, 0x53, 0xb4, 0xad, 0xf4,
++				     0x5e, 0x9d, 0xc7, 0x71, 0x68, 0xaa, 0xcf, 0xe6);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xbd,
++				     0x00, 0x13, 0x84, 0xff, 0x8a, 0x05, 0xea, 0x23,
++				     0x80, 0xaf, 0xd3, 0x82, 0x74, 0xab, 0xce, 0xe3);
++
++	/* Gamma Band 3 */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xbe,
++				     0x00, 0x37, 0x83, 0xff, 0x77, 0x5c, 0xdd, 0x15,
++				     0x79, 0xaf, 0xcf, 0x72, 0x6f, 0xa7, 0xce, 0xe5);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xbf,
++				     0x00, 0x37, 0x02, 0xff, 0x65, 0xaa, 0xa0, 0xe5,
++				     0x52, 0x96, 0xc4, 0x64, 0x6b, 0xa9, 0xcf, 0xe7);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xc0,
++				     0x00, 0x37, 0x83, 0xff, 0x9d, 0xfd, 0xd8, 0x1c,
++				     0x7c, 0xac, 0xd0, 0x7b, 0x78, 0xac, 0xce, 0xe4);
++
++	/* Gamma Band 4 */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xc1,
++				     0x02, 0x24, 0x82, 0xff, 0x7e, 0xf1, 0xcc, 0x05,
++				     0x6e, 0xa4, 0xca, 0x6f, 0x6e, 0xab, 0xd2, 0xe8);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xc2,
++				     0x02, 0x24, 0x02, 0xff, 0x6e, 0x58, 0xa3, 0xd5,
++				     0x3d, 0x8c, 0xbc, 0x59, 0x66, 0xaa, 0xd2, 0xe8);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xc3,
++				     0x02, 0x24, 0x83, 0xff, 0x9e, 0x7e, 0xc5, 0x10,
++				     0x72, 0xab, 0xcd, 0x78, 0x79, 0xb0, 0xd5, 0xe9);
++
++	/* Gamma Band 5 */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xc4,
++				     0x04, 0x0f, 0x02, 0xff, 0x88, 0xa4, 0xc4, 0xe9,
++				     0x60, 0xa0, 0xc8, 0x64, 0x6b, 0xac, 0xd3, 0xe9);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xc5,
++				     0x04, 0x0f, 0x02, 0xff, 0x7a, 0x20, 0xac, 0xca,
++				     0x30, 0x7d, 0xb6, 0x4a, 0x5c, 0xa8, 0xd2, 0xe9);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xc6,
++				     0x04, 0x0f, 0x03, 0xff, 0xa8, 0x2e, 0xbd, 0xfa,
++				     0x65, 0xa3, 0xcc, 0x6e, 0x76, 0xb3, 0xd6, 0xea);
++
++	/* Gamma Band 6 */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xc7,
++				     0x06, 0x12, 0x02, 0xff, 0x99, 0x7d, 0xbc, 0xde,
++				     0x51, 0x8e, 0xc6, 0x58, 0x63, 0xaa, 0xd2, 0xe9);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xc8,
++				     0x06, 0x12, 0x02, 0xff, 0x8d, 0x02, 0x9a, 0xcf,
++				     0x1e, 0x6b, 0xb0, 0x37, 0x50, 0xa3, 0xd0, 0xe7);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xc9,
++				     0x06, 0x12, 0x03, 0xff, 0xbc, 0x04, 0xb3, 0xdb,
++				     0x63, 0x8f, 0xc6, 0x67, 0x6f, 0xb1, 0xd5, 0xea);
++
++	/* Gamma Band 7 */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xca,
++				     0x08, 0x0a, 0x02, 0xff, 0xa3, 0x44, 0xca, 0xda,
++				     0x2d, 0x8d, 0xbc, 0x4c, 0x5a, 0xa7, 0xd0, 0xea);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xcb,
++				     0x08, 0x0a, 0x01, 0xff, 0x97, 0xd5, 0xb4, 0xdb,
++				     0x21, 0x6f, 0xa1, 0x24, 0x42, 0x9d, 0xcd, 0xe7);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xcc,
++				     0x08, 0x0a, 0x02, 0xff, 0xc6, 0xc5, 0xb8, 0xc7,
++				     0x46, 0x98, 0xbd, 0x5a, 0x68, 0xaf, 0xd4, 0xea);
++
++	/* Gamma Band 8 */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xcd,
++				     0x0c, 0x02, 0x01, 0xff, 0xb2, 0xfd, 0xac, 0xd5,
++				     0x25, 0x6d, 0xb7, 0x3b, 0x45, 0x9e, 0xd0, 0xe6);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xce,
++				     0x0c, 0x02, 0x01, 0xff, 0xa5, 0x9a, 0xac, 0xe2,
++				     0x31, 0x68, 0xab, 0x0e, 0x2a, 0x90, 0xc9, 0xe3);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xcf,
++				     0x0c, 0x02, 0x02, 0xff, 0xd5, 0x74, 0xad, 0xe6,
++				     0x2f, 0x7c, 0xbf, 0x43, 0x58, 0xa6, 0xd3, 0xe9);
++
++	/* Gamma Band 9 */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xd0,
++				     0x12, 0x00, 0x01, 0xff, 0xc8, 0x97, 0x01, 0xb6,
++				     0x0b, 0x82, 0xab, 0x0a, 0x26, 0x8d, 0xc7, 0xe4);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xd1,
++				     0x12, 0x00, 0x01, 0xff, 0xbe, 0x4a, 0x01, 0xc0,
++				     0x44, 0x80, 0xb3, 0x03, 0x06, 0x76, 0xba, 0xde);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xd2,
++				     0x12, 0x00, 0x02, 0xff, 0xf2, 0x00, 0x01, 0xb1,
++				     0x11, 0x5f, 0xa8, 0x16, 0x30, 0x94, 0xc8, 0xe7);
++
++	/* Gamma Band 10 */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xd3,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xd4,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xd5,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00);
++
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb0, 0xa5);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xcd,
++				     0x10, 0x12, 0x01, 0x5a, 0x90, 0x00, 0x00, 0x00,
++				     0x00, 0x00, 0x5d);
++
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb0, 0xa1);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0x55,
++				     0x08, 0x00, 0x82, 0xa8, 0x1c, 0x61, 0x0a, 0x90,
++				     0x04, 0x00);
++
++	/* Dimming Frame Setting */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb0, 0xa3);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb3,
++				     0x1f, 0x63, 0x00, 0x00, 0x06);
++
++	/* Default Color Mode (Natural) */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0x53, 0x84);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb0, 0xa4);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb4,
++				     0x00, 0x03, 0x05, 0xaf, 0x03, 0x05, 0xaf, 0x03,
++				     0x05, 0xaf);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb5,
++				     0x00, 0xff, 0x94, 0x1f, 0xae, 0x37, 0xae, 0x1f,
++				     0x94, 0x00, 0xfb, 0x94, 0x1e, 0xad, 0x35, 0xab,
++				     0x1c, 0x90, 0x00, 0xdd, 0x8f, 0x16, 0x9f, 0x24,
++				     0x97, 0x04, 0x75);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb7,
++				     0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80,
++				     0x80, 0x80, 0x80, 0x80);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb8,
++				     0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80,
++				     0x80, 0x80, 0x80, 0x80);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb9,
++				     0x35, 0x2d, 0x2d, 0x37, 0x34, 0x35, 0x36, 0x36,
++				     0x36, 0x2d, 0x35, 0x33);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xba,
++				     0x80, 0x80, 0x80, 0x80, 0x88, 0x80, 0x80, 0x80,
++				     0x80, 0x80, 0x80, 0x7d);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xbb,
++				     0x80, 0x5a, 0x7b, 0x95, 0x65, 0x70, 0x96, 0x90,
++				     0x90, 0x90, 0x83, 0x72);
++
++	/* DCC(GCC) Off */
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb0, 0xa1);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xc2,
++				     0xf3, 0x20, 0x00, 0x00, 0x1d);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xb0, 0xa5);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xd1,
++				     0x0a, 0x00, 0x01);
++	mipi_dsi_msleep(ctx, 20);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xd1,
++				     0x02, 0x00, 0x01);
++	mipi_dsi_dcs_write_seq_multi(ctx, 0xd1,
++				     0x00, 0x00, 0x01);
++}
++
++static int sw43103_program(struct drm_panel *panel)
++{
++	struct sw43103_panel *sw43103 = to_panel_info(panel);
++	struct mipi_dsi_multi_context ctx = { .dsi = sw43103->link };
++	struct drm_dsc_picture_parameter_set pps;
++
++	sw43103_init_sequence(&ctx);
++
++	/* Transmit PPS in high speed mode */
++	sw43103->link->mode_flags &= ~MIPI_DSI_MODE_LPM;
++
++	drm_dsc_pps_payload_pack(&pps, sw43103->link->dsc);
++
++	mipi_dsi_picture_parameter_set_multi(&ctx, &pps);
++
++	/* Switch back to low power mode for DSC compression enable */
++	sw43103->link->mode_flags |= MIPI_DSI_MODE_LPM;
++
++	/* Enable DSC compression mode with PPS 0 */
++	mipi_dsi_compression_mode_ext_multi(&ctx, true,
++					    MIPI_DSI_COMPRESSION_DSC, 0);
++
++	return ctx.accum_err;
++}
++
++static int sw43103_prepare(struct drm_panel *panel)
++{
++	struct sw43103_panel *ctx = to_panel_info(panel);
++	int ret;
++
++	mutex_lock(&ctx->lock);
++
++	ret = regulator_bulk_enable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
++	if (ret < 0)
++		goto out;
++
++	if (ctx->enable_gpio)
++		gpiod_set_value_cansleep(ctx->enable_gpio, 1);
++
++	usleep_range(5000, 6000);
++
++	/* Hardware reset sequence: deassert, assert 2ms, deassert */
++	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
++	usleep_range(10000, 11000);
++	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
++	usleep_range(2000, 3000);
++	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
++	usleep_range(10000, 11000);
++
++	ret = sw43103_program(panel);
++	if (ret)
++		goto poweroff;
++
++	ctx->prepared = true;
++	goto out;
++
++poweroff:
++	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
++	if (ctx->enable_gpio)
++		gpiod_set_value_cansleep(ctx->enable_gpio, 0);
++	regulator_bulk_disable(ARRAY_SIZE(ctx->supplies), ctx->supplies);
++out:
++	mutex_unlock(&ctx->lock);
++	return ret;
++}
++
++static int sw43103_enable(struct drm_panel *panel)
++{
++	struct sw43103_panel *sw43103 = to_panel_info(panel);
++	struct mipi_dsi_multi_context ctx = { .dsi = sw43103->link };
++
++	/* Display On */
++	mipi_dsi_dcs_set_display_on_multi(&ctx);
++	mipi_dsi_msleep(&ctx, 20);
++
++	return ctx.accum_err;
++}
++
++static int sw43103_disable(struct drm_panel *panel)
++{
++	struct sw43103_panel *sw43103 = to_panel_info(panel);
++	struct mipi_dsi_multi_context ctx = { .dsi = sw43103->link };
++
++	/* Display Off (0x28) */
++	mipi_dsi_dcs_set_display_off_multi(&ctx);
++	mipi_dsi_msleep(&ctx, 20);
++
++	/* Sleep In (0x10) */
++	mipi_dsi_dcs_enter_sleep_mode_multi(&ctx);
++	mipi_dsi_msleep(&ctx, 80);
++
++	/*
++	 * drm_panel_disable() leaves panel->enabled set when disable() fails,
++	 * which makes every later drm_panel_enable() a no-op. The multi
++	 * helpers already log transfer errors, so never fail here.
++	 */
++	return 0;
++}
++
++static int sw43103_unprepare(struct drm_panel *panel)
++{
++	struct sw43103_panel *sw43103 = to_panel_info(panel);
++	int ret;
++
++	mutex_lock(&sw43103->lock);
++	sw43103->prepared = false;
++
++	gpiod_set_value_cansleep(sw43103->reset_gpio, 1);
++	if (sw43103->enable_gpio)
++		gpiod_set_value_cansleep(sw43103->enable_gpio, 0);
++
++	ret = regulator_bulk_disable(ARRAY_SIZE(sw43103->supplies),
++				     sw43103->supplies);
++	/*
++	 * regulator_bulk_disable() re-enables whatever it already turned off
++	 * when it fails, and drm_panel_unprepare() keeps panel->prepared set
++	 * on error, which would make every later drm_panel_prepare() a no-op
++	 * while the panel is held in reset. Retry once so the regulators do
++	 * not stay enabled behind our back, but never fail the unprepare.
++	 */
++	if (ret)
++		regulator_bulk_disable(ARRAY_SIZE(sw43103->supplies),
++				       sw43103->supplies);
++
++	mutex_unlock(&sw43103->lock);
++
++	return 0;
++}
++
++static const struct drm_display_mode sw43103_mode = {
++	.clock = 179177,
++	.hdisplay = 1080,
++	.hsync_start = 1080 + 50,
++	.hsync_end = 1080 + 50 + 30,
++	.htotal = 1080 + 50 + 30 + 50,
++	.vdisplay = 2460,
++	.vsync_start = 2460 + 4,
++	.vsync_end = 2460 + 4 + 2,
++	.vtotal = 2460 + 4 + 2 + 2,
++	.width_mm = 69,
++	.height_mm = 158,
++	.type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED,
++};
++
++static int sw43103_get_modes(struct drm_panel *panel,
++			     struct drm_connector *connector)
++{
++	return drm_connector_helper_get_modes_fixed(connector, &sw43103_mode);
++}
++
++static int sw43103_backlight_update_status(struct backlight_device *bl)
++{
++	struct sw43103_panel *ctx = bl_get_data(bl);
++	struct mipi_dsi_device *dsi = ctx->link;
++	u16 brightness = backlight_get_brightness(bl);
++	int ret;
++
++	/*
++	 * The panel may be powered down (or going down) at any time; only touch
++	 * the DSI link while the panel is prepared and the host is up.
++	 */
++	mutex_lock(&ctx->lock);
++	if (!ctx->prepared) {
++		mutex_unlock(&ctx->lock);
++		return 0;
++	}
++
++	/*
++	 * Leave 0x53 alone: the init sequence programs the default color mode
++	 * there, so writing it again on every brightness change would clobber
++	 * that setting. The init sequence has already enabled brightness
++	 * control, so only the brightness register needs updating.
++	 */
++	ret = mipi_dsi_dcs_set_display_brightness_large(dsi, brightness);
++
++	mutex_unlock(&ctx->lock);
++	return ret;
++}
++
++static const struct backlight_ops sw43103_backlight_ops = {
++	.update_status = sw43103_backlight_update_status,
++};
++
++static int sw43103_backlight_init(struct sw43103_panel *ctx)
++{
++	struct device *dev = &ctx->link->dev;
++	const struct backlight_properties props = {
++		.type = BACKLIGHT_PLATFORM,
++		.brightness = 1024,
++		.max_brightness = 2047,
 +	};
 +
-+	chosen {
-+		stdout-path = "serial0:115200n8";
++	ctx->base.backlight = devm_backlight_device_register(dev, dev_name(dev), dev,
++							     ctx,
++							     &sw43103_backlight_ops,
++							     &props);
 +
-+		framebuffer {
-+			compatible = "simple-framebuffer";
-+			memory-region = <&cont_splash_mem>;
-+			width = <1080>;
-+			height = <2460>;
-+			stride = <(1080 * 4)>;
-+			format = "a8r8g8b8";
-+			/*
-+			 * Keep the bootloader-programmed display alive until the
-+			 * MSM DRM driver takes over; otherwise clk_disable_unused()
-+			 * gates these and the splash freezes.
-+			 */
-+			clocks = <&dispcc DISP_CC_MDSS_AHB_CLK>,
-+				 <&gcc GCC_DISP_HF_AXI_CLK>,
-+				 <&gcc GCC_DISP_SF_AXI_CLK>,
-+				 <&dispcc DISP_CC_MDSS_VSYNC_CLK>,
-+				 <&dispcc DISP_CC_MDSS_MDP_CLK>,
-+				 <&dispcc DISP_CC_MDSS_BYTE0_CLK>,
-+				 <&dispcc DISP_CC_MDSS_BYTE0_INTF_CLK>,
-+				 <&dispcc DISP_CC_MDSS_PCLK0_CLK>,
-+				 <&dispcc DISP_CC_MDSS_ESC0_CLK>;
-+			power-domains = <&dispcc MDSS_GDSC>;
-+		};
-+	};
++	if (IS_ERR(ctx->base.backlight))
++		return dev_err_probe(dev, PTR_ERR(ctx->base.backlight),
++				     "Failed to create backlight\n");
 +
-+	gpio-keys {
-+		compatible = "gpio-keys";
++	return 0;
++}
 +
-+		pinctrl-0 = <&volume_down_state>, <&assist_state>;
-+		pinctrl-names = "default";
-+
-+		key-vol-down {
-+			label = "Volume Down";
-+			gpios = <&pm8150_gpios 6 GPIO_ACTIVE_LOW>;
-+			linux,code = <KEY_VOLUMEDOWN>;
-+			debounce-interval = <15>;
-+			linux,can-disable;
-+			wakeup-source;
-+		};
-+
-+		key-assistant {
-+			label = "Assistant";
-+			gpios = <&pm8150_gpios 1 GPIO_ACTIVE_LOW>;
-+			linux,code = <KEY_ASSISTANT>;
-+			debounce-interval = <15>;
-+			linux,can-disable;
-+			wakeup-source;
-+		};
-+	};
-+
-+	qca6390-pmu {
-+		compatible = "qcom,qca6390-pmu";
-+
-+		vddaon-supply = <&vreg_s6a_0p95>;
-+		vddpmu-supply = <&vreg_s6a_0p95>;
-+		vddrfa0p95-supply = <&vreg_s6a_0p95>;
-+		vddrfa1p3-supply = <&vreg_s8c_1p35>;
-+		vddrfa1p9-supply = <&vreg_s5a_1p9>;
-+		vddpcie1p3-supply = <&vreg_s8c_1p35>;
-+		vddpcie1p9-supply = <&vreg_s5a_1p9>;
-+		vddio-supply = <&vreg_s4a_1p8>;
-+
-+		wlan-enable-gpios = <&tlmm 20 GPIO_ACTIVE_HIGH>;
-+		bt-enable-gpios = <&tlmm 21 GPIO_ACTIVE_HIGH>;
-+
-+		pinctrl-0 = <&bt_en_state>, <&wlan_en_state>;
-+		pinctrl-names = "default";
-+
-+		regulators {
-+			vreg_pmu_rfa_cmn: ldo0 {
-+				regulator-name = "vreg_pmu_rfa_cmn";
-+			};
-+
-+			vreg_pmu_aon_0p59: ldo1 {
-+				regulator-name = "vreg_pmu_aon_0p59";
-+			};
-+
-+			vreg_pmu_wlcx_0p8: ldo2 {
-+				regulator-name = "vreg_pmu_wlcx_0p8";
-+			};
-+
-+			vreg_pmu_wlmx_0p85: ldo3 {
-+				regulator-name = "vreg_pmu_wlmx_0p85";
-+			};
-+
-+			vreg_pmu_btcmx_0p85: ldo4 {
-+				regulator-name = "vreg_pmu_btcmx_0p85";
-+			};
-+
-+			vreg_pmu_rfa_0p8: ldo5 {
-+				regulator-name = "vreg_pmu_rfa_0p8";
-+			};
-+
-+			vreg_pmu_rfa_1p2: ldo6 {
-+				regulator-name = "vreg_pmu_rfa_1p2";
-+			};
-+
-+			vreg_pmu_rfa_1p7: ldo7 {
-+				regulator-name = "vreg_pmu_rfa_1p7";
-+			};
-+
-+			vreg_pmu_pcie_0p9: ldo8 {
-+				regulator-name = "vreg_pmu_pcie_0p9";
-+			};
-+
-+			vreg_pmu_pcie_1p8: ldo9 {
-+				regulator-name = "vreg_pmu_pcie_1p8";
-+			};
-+		};
-+	};
-+
-+	reg_ts_vcl: regulator-ts-vcl {
-+		compatible = "regulator-fixed";
-+		regulator-name = "reg_ts_vcl";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&pm8150_gpios 8 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+	};
-+
-+	reg_ts_vdd: regulator-ts-vdd {
-+		compatible = "regulator-fixed";
-+		regulator-name = "reg_ts_vdd";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		gpio = <&pm8150_gpios 9 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+	};
-+
-+	reserved-memory {
-+		res_xbl_uefi_log_region: memory@80880000 {
-+			reg = <0x0 0x80880000 0x0 0x14000>;
-+			no-map;
-+		};
-+
-+		cont_splash_mem: memory@9c000000 {
-+			reg = <0x0 0x9c000000 0x0 0x1200000>;
-+			no-map;
-+		};
-+
-+		dfps_data_mem: memory@9e300000 {
-+			reg = <0x0 0x9e300000 0x0 0x100000>;
-+			no-map;
-+		};
-+
-+		ramoops: ramoops@b0000000 {
-+			compatible = "ramoops";
-+			reg = <0x0 0xb0000000 0x0 0x280000>;
-+			record-size = <0x40000>;
-+			console-size = <0x40000>;
-+			ftrace-size = <0x40000>;
-+			pmsg-size = <0x100000>;
-+			no-map;
-+		};
-+	};
-+
-+	vreg_s6c_0p88: smpc6-regulator {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vreg_s6c_0p88";
-+		regulator-min-microvolt = <880000>;
-+		regulator-max-microvolt = <880000>;
-+		regulator-always-on;
-+	};
-+
-+	vph_pwr: vph-pwr-regulator {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vph_pwr";
-+		regulator-min-microvolt = <3700000>;
-+		regulator-max-microvolt = <3700000>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
++static const struct drm_panel_funcs sw43103_funcs = {
++	.prepare = sw43103_prepare,
++	.unprepare = sw43103_unprepare,
++	.enable = sw43103_enable,
++	.disable = sw43103_disable,
++	.get_modes = sw43103_get_modes,
 +};
 +
-+&apps_rsc {
-+	regulators-0 {
-+		compatible = "qcom,pm8150-rpmh-regulators";
-+		qcom,pmic-id = "a";
-+
-+		vdd-s1-supply = <&vph_pwr>;
-+		vdd-s2-supply = <&vph_pwr>;
-+		vdd-s3-supply = <&vph_pwr>;
-+		vdd-s4-supply = <&vph_pwr>;
-+		vdd-s5-supply = <&vph_pwr>;
-+		vdd-s6-supply = <&vph_pwr>;
-+		vdd-s7-supply = <&vph_pwr>;
-+		vdd-s8-supply = <&vph_pwr>;
-+		vdd-s9-supply = <&vph_pwr>;
-+		vdd-s10-supply = <&vph_pwr>;
-+		vdd-l1-l8-l11-supply = <&vreg_s6c_0p88>;
-+		vdd-l2-l10-supply = <&vreg_bob>;
-+		vdd-l3-l4-l5-l18-supply = <&vreg_s6a_0p95>;
-+		vdd-l6-l9-supply = <&vreg_s8c_1p35>;
-+		vdd-l7-l12-l14-l15-supply = <&vreg_s5a_1p9>;
-+		vdd-l13-l16-l17-supply = <&vreg_bob>;
-+
-+		vreg_s4a_1p8: smps4 {
-+			regulator-name = "vreg_s4a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_s5a_1p9: smps5 {
-+			regulator-name = "vreg_s5a_1p9";
-+			regulator-min-microvolt = <1900000>;
-+			regulator-max-microvolt = <2040000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_s6a_0p95: smps6 {
-+			regulator-name = "vreg_s6a_0p95";
-+			regulator-min-microvolt = <950000>;
-+			regulator-max-microvolt = <1128000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l1a_0p88: ldo1 {
-+			regulator-name = "vreg_l1a_0p88";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l2a_3p1: ldo2 {
-+			regulator-name = "vreg_l2a_3p1";
-+			regulator-min-microvolt = <3072000>;
-+			regulator-max-microvolt = <3072000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3a_0p8: ldo3 {
-+			regulator-name = "vreg_l3a_0p8";
-+			regulator-min-microvolt = <800000>;
-+			regulator-max-microvolt = <800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l5a_0p88: ldo5 {
-+			regulator-name = "vreg_l5a_0p88";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6a_1p2: ldo6 {
-+			regulator-name = "vreg_l6a_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l7a_1p7: ldo7 {
-+			regulator-name = "vreg_l7a_1p7";
-+			regulator-min-microvolt = <1704000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l9a_1p2: ldo9 {
-+			regulator-name = "vreg_l9a_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l10a_1p8: ldo10 {
-+			regulator-name = "vreg_l10a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l12a_1p8: ldo12 {
-+			regulator-name = "vreg_l12a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l13a_ts: ldo13 {
-+			regulator-name = "vreg_l13a_ts";
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l14a_1p8: ldo14 {
-+			regulator-name = "vreg_l14a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l15a_1p8: ldo15 {
-+			regulator-name = "vreg_l15a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l16a_2p7: ldo16 {
-+			regulator-name = "vreg_l16a_2p7";
-+			regulator-min-microvolt = <2704000>;
-+			regulator-max-microvolt = <2960000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l17a_3p0: ldo17 {
-+			regulator-name = "vreg_l17a_3p0";
-+			regulator-min-microvolt = <2950000>;
-+			regulator-max-microvolt = <3008000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l18a_0p9: ldo18 {
-+			regulator-name = "vreg_l18a_0p9";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <912000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-1 {
-+		compatible = "qcom,pm8150l-rpmh-regulators";
-+		qcom,pmic-id = "c";
-+
-+		vdd-s1-supply = <&vph_pwr>;
-+		vdd-s2-supply = <&vph_pwr>;
-+		vdd-s3-supply = <&vph_pwr>;
-+		vdd-s4-supply = <&vph_pwr>;
-+		vdd-s5-supply = <&vph_pwr>;
-+		vdd-s6-supply = <&vph_pwr>;
-+		vdd-s7-supply = <&vph_pwr>;
-+		vdd-s8-supply = <&vph_pwr>;
-+		vdd-l1-l8-supply = <&vreg_s4a_1p8>;
-+		vdd-l2-l3-supply = <&vreg_s8c_1p35>;
-+		vdd-l4-l5-l6-supply = <&vreg_bob>;
-+		vdd-l7-l11-supply = <&vreg_bob>;
-+		vdd-l9-l10-supply = <&vreg_bob>;
-+		vdd-bob-supply = <&vph_pwr>;
-+
-+		vreg_bob: bob {
-+			regulator-name = "vreg_bob";
-+			regulator-min-microvolt = <3008000>;
-+			regulator-max-microvolt = <4000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_s8c_1p35: smps8 {
-+			regulator-name = "vreg_s8c_1p35";
-+			regulator-min-microvolt = <1350000>;
-+			regulator-max-microvolt = <1400000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l1c_1p8: ldo1 {
-+			regulator-name = "vreg_l1c_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l2c_1p2: ldo2 {
-+			regulator-name = "vreg_l2c_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3c_1p2: ldo3 {
-+			regulator-name = "vreg_l3c_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l4c_1p7: ldo4 {
-+			regulator-name = "vreg_l4c_1p7";
-+			regulator-min-microvolt = <1704000>;
-+			regulator-max-microvolt = <3000000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l5c_1p8: ldo5 {
-+			regulator-name = "vreg_l5c_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6c_2p9: ldo6 {
-+			regulator-name = "vreg_l6c_2p9";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <2960000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l7c_2p85: ldo7 {
-+			regulator-name = "vreg_l7c_2p85";
-+			regulator-min-microvolt = <2856000>;
-+			regulator-max-microvolt = <3104000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l8c_1p8: ldo8 {
-+			regulator-name = "vreg_l8c_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l9c_2p9: ldo9 {
-+			regulator-name = "vreg_l9c_2p9";
-+			regulator-min-microvolt = <2704000>;
-+			regulator-max-microvolt = <2960000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l10c_3p3: ldo10 {
-+			regulator-name = "vreg_l10c_3p3";
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3304000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l11c_3p0: ldo11 {
-+			regulator-name = "vreg_l11c_3p0";
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3312000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-2 {
-+		compatible = "qcom,pm8009-rpmh-regulators";
-+		qcom,pmic-id = "f";
-+
-+		vdd-s1-supply = <&vph_pwr>;
-+		vdd-s2-supply = <&vreg_bob>;
-+		vdd-l2-supply = <&vreg_s8c_1p35>;
-+		vdd-l5-l6-supply = <&vreg_bob>;
-+		vdd-l7-supply = <&vreg_s4a_1p8>;
-+
-+		vreg_s1f_1p2: smps1 {
-+			regulator-name = "vreg_s1f_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_s2f_0p5: smps2 {
-+			regulator-name = "vreg_s2f_0p5";
-+			regulator-min-microvolt = <512000>;
-+			regulator-max-microvolt = <1100000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l2f_1p3: ldo2 {
-+			regulator-name = "vreg_l2f_1p3";
-+			regulator-min-microvolt = <1304000>;
-+			regulator-max-microvolt = <1304000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l5f_2p8: ldo5 {
-+			regulator-name = "vreg_l5f_2p8";
-+			regulator-min-microvolt = <2800000>;
-+			regulator-max-microvolt = <2800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6f_2p8: ldo6 {
-+			regulator-name = "vreg_l6f_2p8";
-+			regulator-min-microvolt = <2800000>;
-+			regulator-max-microvolt = <2800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l7f_1p8: ldo7 {
-+			regulator-name = "vreg_l7f_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
++static const struct of_device_id sw43103_of_match[] = {
++	{ .compatible = "lg,sw43103" },
++	{ /* sentinel */ }
 +};
++MODULE_DEVICE_TABLE(of, sw43103_of_match);
 +
-+&cdsp {
-+	firmware-name = "qcom/sm8250/LG/timelm/cdsp.mbn";
++static int sw43103_add(struct sw43103_panel *ctx)
++{
++	struct device *dev = &ctx->link->dev;
++	int ret;
 +
-+	status = "okay";
++	ctx->supplies[0].supply = "vddi"; /* 1.8 V */
++	ctx->supplies[0].init_load_uA = 62000;
++	ctx->supplies[1].supply = "vpnl"; /* 3.0 V */
++	ctx->supplies[1].init_load_uA = 857000;
++
++	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(ctx->supplies),
++				      ctx->supplies);
++	if (ret < 0)
++		return ret;
++
++	/*
++	 * reset-gpios is GPIO_ACTIVE_LOW, so request it deasserted (physical
++	 * line high) to keep the panel held in reset until prepare().
++	 */
++	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(ctx->reset_gpio)) {
++		ret = PTR_ERR(ctx->reset_gpio);
++		return dev_err_probe(dev, ret, "cannot get reset gpio\n");
++	}
++
++	ctx->enable_gpio = devm_gpiod_get_optional(dev, "enable", GPIOD_OUT_LOW);
++	if (IS_ERR(ctx->enable_gpio)) {
++		ret = PTR_ERR(ctx->enable_gpio);
++		return dev_err_probe(dev, ret, "cannot get enable gpio\n");
++	}
++
++	ret = sw43103_backlight_init(ctx);
++	if (ret < 0)
++		return ret;
++
++	ctx->base.prepare_prev_first = true;
++
++	drm_panel_add(&ctx->base);
++	return 0;
++}
++
++static int sw43103_probe(struct mipi_dsi_device *dsi)
++{
++	struct sw43103_panel *ctx;
++	int ret;
++
++	ctx = devm_drm_panel_alloc(&dsi->dev, __typeof(*ctx), base,
++				   &sw43103_funcs, DRM_MODE_CONNECTOR_DSI);
++	if (IS_ERR(ctx))
++		return PTR_ERR(ctx);
++
++	dsi->mode_flags = MIPI_DSI_MODE_LPM;
++	dsi->format = MIPI_DSI_FMT_RGB888;
++	dsi->lanes = 4;
++
++	ctx->link = dsi;
++	mipi_dsi_set_drvdata(dsi, ctx);
++
++	mutex_init(&ctx->lock);
++
++	/* The panel works only in DSC mode. Set DSC params. */
++	ctx->dsc.dsc_version_major = 1;
++	ctx->dsc.dsc_version_minor = 1;
++
++	/* slice_count * slice_width == 2 * 540 = 1080 */
++	ctx->dsc.pic_width = 1080;
++	ctx->dsc.pic_height = 2460;
++	ctx->dsc.slice_height = 60;
++	ctx->dsc.slice_width = 540;
++	ctx->dsc.slice_count = 2;
++	ctx->dsc.slice_chunk_size = 540;
++	ctx->dsc.bits_per_component = 8;
++	ctx->dsc.bits_per_pixel = 8 << 4;
++	ctx->dsc.block_pred_enable = true;
++
++	dsi->dsc = &ctx->dsc;
++
++	/*
++	 * Publish the panel only once dsi->dsc is populated, so hosts that
++	 * resolve the bridge without mipi_dsi_attach() cannot run
++	 * sw43103_program() against a NULL DSC config.
++	 */
++	ret = sw43103_add(ctx);
++	if (ret < 0)
++		return ret;
++
++	ret = mipi_dsi_attach(dsi);
++	if (ret)
++		drm_panel_remove(&ctx->base);
++
++	return ret;
++}
++
++static void sw43103_remove(struct mipi_dsi_device *dsi)
++{
++	struct sw43103_panel *ctx = mipi_dsi_get_drvdata(dsi);
++	int ret;
++
++	ret = mipi_dsi_detach(dsi);
++	if (ret < 0)
++		dev_err(&dsi->dev, "failed to detach from DSI host: %d\n", ret);
++
++	drm_panel_remove(&ctx->base);
++}
++
++static struct mipi_dsi_driver sw43103_driver = {
++	.driver = {
++		.name = "panel-lg-sw43103",
++		.of_match_table = sw43103_of_match,
++	},
++	.probe = sw43103_probe,
++	.remove = sw43103_remove,
 +};
-+
-+&gmu {
-+	status = "okay";
-+};
-+
-+&gpi_dma0 {
-+	status = "okay";
-+};
-+
-+&gpi_dma1 {
-+	status = "okay";
-+};
-+
-+&gpi_dma2 {
-+	status = "okay";
-+};
-+
-+&gpu {
-+	status = "okay";
-+};
-+
-+&gpu_zap_shader {
-+	firmware-name = "qcom/sm8250/LG/timelm/a650_zap.mbn";
-+};
-+
-+&i2c13 {
-+	clock-frequency = <400000>;
-+
-+	status = "okay";
-+
-+	touchscreen@48 {
-+		compatible = "lg,sw42902";
-+		reg = <0x48>;
-+
-+		interrupts-extended = <&tlmm 39 IRQ_TYPE_LEVEL_LOW>;
-+
-+		pinctrl-0 = <&ts_int_default>;
-+		pinctrl-names = "default";
-+
-+		reset-gpios = <&tlmm 38 GPIO_ACTIVE_LOW>;
-+		vcl-supply = <&reg_ts_vcl>;
-+		vdd-supply = <&reg_ts_vdd>;
-+
-+		touchscreen-size-x = <1080>;
-+		touchscreen-size-y = <2460>;
-+	};
-+};
-+
-+&mdss {
-+	status = "okay";
-+};
-+
-+&mdss_dsi0 {
-+	vdda-supply = <&vreg_l9a_1p2>;
-+
-+	status = "okay";
-+
-+	panel@0 {
-+		compatible = "lg,sw43103";
-+		reg = <0>;
-+
-+		vddi-supply = <&vreg_l14a_1p8>;
-+		vpnl-supply = <&vreg_l11c_3p0>;
-+
-+		reset-gpios = <&tlmm 75 GPIO_ACTIVE_LOW>;
-+		enable-gpios = <&pm8150l_gpios 4 GPIO_ACTIVE_HIGH>;
-+
-+		port {
-+			panel_in: endpoint {
-+				remote-endpoint = <&mdss_dsi0_out>;
-+			};
-+		};
-+	};
-+};
-+
-+&mdss_dsi0_out {
-+	remote-endpoint = <&panel_in>;
-+	data-lanes = <0 1 2 3>;
-+};
-+
-+&mdss_dsi0_phy {
-+	vdds-supply = <&vreg_l5a_0p88>;
-+
-+	status = "okay";
-+};
-+
-+&pm8150_gpios {
-+	assist_state: assist-state {
-+		pins = "gpio1";
-+		function = "normal";
-+		input-enable;
-+		bias-pull-up;
-+		power-source = <0>;
-+	};
-+
-+	volume_down_state: volume-down-state {
-+		pins = "gpio6";
-+		function = "normal";
-+		input-enable;
-+		bias-pull-up;
-+		power-source = <0>;
-+	};
-+};
-+
-+&pm8150b_typec {
-+	vdd-pdphy-supply = <&vreg_l2a_3p1>;
-+
-+	status = "okay";
-+
-+	connector {
-+		compatible = "usb-c-connector";
-+
-+		power-role = "dual";
-+		data-role = "dual";
-+		self-powered;
-+
-+		op-sink-microwatt = <15000000>;
-+
-+		source-pdos = <PDO_FIXED(5000, 3000,
-+					 PDO_FIXED_DUAL_ROLE |
-+					 PDO_FIXED_USB_COMM |
-+					 PDO_FIXED_DATA_SWAP)>;
-+		sink-pdos = <PDO_FIXED(5000, 3000,
-+				       PDO_FIXED_DUAL_ROLE |
-+				       PDO_FIXED_USB_COMM |
-+				       PDO_FIXED_DATA_SWAP)
-+				       PDO_VAR(5000, 9000, 3000)>;
-+
-+		vbus-supply = <&pm8150b_vbus>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+
-+				pm8150b_hs_in: endpoint {
-+					remote-endpoint = <&usb_1_dwc3_hs_out>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+
-+				pm8150b_typec_mux: endpoint {
-+					remote-endpoint = <&usb_1_qmpphy_out>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&pm8150b_vbus {
-+	regulator-min-microamp = <500000>;
-+	regulator-max-microamp = <3000000>;
-+
-+	status = "okay";
-+};
-+
-+&pon_pwrkey {
-+	status = "okay";
-+};
-+
-+&pon_resin {
-+	linux,code = <KEY_VOLUMEUP>;
-+
-+	status = "okay";
-+};
-+
-+&qupv3_id_0 {
-+	status = "okay";
-+};
-+
-+&qupv3_id_1 {
-+	status = "okay";
-+};
-+
-+&qupv3_id_2 {
-+	status = "okay";
-+};
-+
-+&sdhc_2 {
-+	pinctrl-0 = <&sdc2_default_state>, <&sdc2_card_det_n>;
-+	pinctrl-1 = <&sdc2_sleep_state>, <&sdc2_card_det_n>;
-+	pinctrl-names = "default", "sleep";
-+
-+	cd-gpios = <&tlmm 77 GPIO_ACTIVE_LOW>;
-+	vmmc-supply = <&vreg_l9c_2p9>;
-+	vqmmc-supply = <&vreg_l6c_2p9>;
-+	bus-width = <4>;
-+	no-sdio;
-+	no-mmc;
-+
-+	status = "okay";
-+};
-+
-+&tlmm {
-+	gpio-reserved-ranges = <28 4>, <40 4>;
-+
-+	wlan_en_state: wlan-enable-state {
-+		pins = "gpio20";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		/*
-+		 * WLAN_EN is active-high, so do not pull it up: the pinctrl
-+		 * state is applied before the PMU driver requests the line as
-+		 * GPIOD_OUT_LOW, and a pull-up would assert it while the
-+		 * QCA6390 supplies are still off.
-+		 */
-+		bias-disable;
-+	};
-+
-+	bt_en_state: bt-enable-state {
-+		pins = "gpio21";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	ts_int_default: ts-int-default-state {
-+		pins = "gpio39";
-+		function = "gpio";
-+		drive-strength = <8>;
-+		bias-pull-up;
-+	};
-+
-+	sdc2_card_det_n: sd-card-det-n-state {
-+		pins = "gpio77";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-pull-up;
-+	};
-+
-+	sdc2_default_state: sdc2-default-state {
-+		clk-pins {
-+			pins = "sdc2_clk";
-+			drive-strength = <16>;
-+			bias-disable;
-+		};
-+
-+		cmd-pins {
-+			pins = "sdc2_cmd";
-+			drive-strength = <16>;
-+			bias-pull-up;
-+		};
-+
-+		data-pins {
-+			pins = "sdc2_data";
-+			drive-strength = <16>;
-+			bias-pull-up;
-+		};
-+	};
-+};
-+
-+&uart6 {
-+	status = "okay";
-+
-+	bluetooth {
-+		compatible = "qcom,qca6390-bt";
-+
-+		vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
-+		vddaon-supply = <&vreg_pmu_aon_0p59>;
-+		vddbtcmx-supply = <&vreg_pmu_btcmx_0p85>;
-+		vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
-+		vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
-+		vddrfa1p7-supply = <&vreg_pmu_rfa_1p7>;
-+	};
-+};
-+
-+&uart12 {
-+	status = "okay";
-+};
-+
-+&ufs_mem_hc {
-+	vcc-supply = <&vreg_l17a_3p0>;
-+	vcc-max-microamp = <800000>;
-+	vccq-supply = <&vreg_l6a_1p2>;
-+	vccq-max-microamp = <800000>;
-+	vccq2-supply = <&vreg_s4a_1p8>;
-+	vccq2-max-microamp = <800000>;
-+
-+	status = "okay";
-+};
-+
-+&ufs_mem_phy {
-+	vdda-phy-supply = <&vreg_l5a_0p88>;
-+	vdda-pll-supply = <&vreg_l9a_1p2>;
-+
-+	status = "okay";
-+};
-+
-+&usb_1 {
-+	status = "okay";
-+};
-+
-+&usb_1_dwc3_hs_out {
-+	remote-endpoint = <&pm8150b_hs_in>;
-+};
-+
-+&usb_1_hsphy {
-+	vdda-pll-supply = <&vreg_l5a_0p88>;
-+	vdda18-supply = <&vreg_l12a_1p8>;
-+	vdda33-supply = <&vreg_l2a_3p1>;
-+
-+	status = "okay";
-+};
-+
-+&usb_1_qmpphy {
-+	vdda-phy-supply = <&vreg_l18a_0p9>;
-+	vdda-pll-supply = <&vreg_l9a_1p2>;
-+
-+	status = "okay";
-+};
-+
-+&usb_1_qmpphy_out {
-+	remote-endpoint = <&pm8150b_typec_mux>;
-+};
++module_mipi_dsi_driver(sw43103_driver);
++
++MODULE_AUTHOR("Abdur Rofik <rofikcoga@gmail.com>");
++MODULE_DESCRIPTION("LG SW43103 FHD+ DSC Command Mode AMOLED panel");
++MODULE_LICENSE("GPL");
 -- 
 2.39.5
 
