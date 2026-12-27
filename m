@@ -1,74 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798381580;
-	b=daaBqE6VPvVXFOx3rO4SiXFjZOj4rtnz7bRwm/5prfZQXMl66zXQbJB1zGfQIer3o25o
-	 HkF446FNU3bd1nzZ6i5IKmCap1UW9UGcTtaWijoLVl9wwuJiYKKyFN5KdQXCMV3RpfCpI
-	 aR3Ombs34Xz5qUAYj4NgWb503p8ilawlwnKLL0KX7i/qiy/wgTP0MwADzccjIwCX5swPe
-	 d5TmDUI9WakKebIcVPJ9b/0p+xCylFrUC4ZBH/Xozz3JyOzqiwW0ocClOZpZeYoZGRJEM
-	 vtz5MxzySQFXgORQqYjLlAtsXlWKZM6eHX2AIQr/spYuYWT9RdUMKs1kDPbg7JrA3hA==
+	t=1798381969;
+	b=g8+BYECsyqaPAwW7oGtlovTPYp4JcRC9ogvFogD7Hhsvizr+ko+adX30Jfsw29UyVlCg
+	 1bJmWTMLavIFc5+5elj2x/7zEXPqreykhOFe7BBspgIvgnq/+WtuUsNISzVOCd06c5KbN
+	 h6GMouVNvasmwfaauVSwAeOkaIOtoXfwpllzcnqzuP1BLMRFg0sZZjmNxHmdtXQvMljUA
+	 LqhJPTm9wlb/5Q4AQXMubLnnse3/fPMTDPYrfjo3qDfadQkBEjUhZNLr/XPDvRhG7M8rP
+	 AUDsvZ4bQu6YrIppYD0SSdyJcaeYiJ7TEM90Ybl7frDi4ysgeiNDGRNE4Q455VmKdOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798381580;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=yV+pzN002/1LCn+pOuXp/an7LlRU5yyU2RCmCsn49b0=;
-	b=XFdrUIo5PoyCxnY3WIE/6VDKG/DyoAYS8qIT7wwVRyl1DIaIdYKCqt77wJmxNIYpi0HD
-	 yXZH9TduSLiK3t/jNEZejCknPgkH6VhIbHYIAnH9y+RqkxqQFjNc94ozOmAGyoz2ZbktD
-	 uYgKzp6f8H+tTF08Jh8RhCoVNDRzrJ7UPmbZgl8Ox1uiveVTLYrnc/tuOZyZ4bzmeeaeS
-	 e7d8AW57bDDf0CwkCPcjWgTCpAlcv1wTdvWbViwbBS2BwSylWVwwTcMwexRUPPe3CkeL5
-	 axFIjt7MmqLjdslqRocVJdZsRXUUJaIw+H+IvgtTlv4czatJ/Baa2LYxIKhq8jefPTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798381969;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=p3IUZ7DhybPJUjuXXAnclQscqlK1BeCWMrSW64noP2Q=;
+	b=1sDjaozguwVbadffatW7Iyb6z0t4Z0y8CcYqjfKZiQZjf35YjWds4HHtvU/02ZUdJ1/A
+	 Ax7tOcUdg5jv6LkbrznDF/LHL5Npwgvvn71tgmOGkUSrwHcY7BgnkPe3/9aXsEmcPDt9T
+	 U/TZk3ZsL1/I12zkxSTXiO3/8N4YgFD41BNwk2e6sqq0S85VKwDuOlL3uaMGvRgQ2e0vm
+	 dC4TRSceRMTsNZynsSgyUcWNLK9dhz/zwLRFceajNhRGcIhUPcsIkX8giMJNPmvBDww8j
+	 kjkawostSNyyN2H8Qijjx9p5z9A02g39Xx1Nk5kjGmnA9QqSXdXKT+XzSeGPMMAYQAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=none smtp.mailfrom=master.debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.master header.b=F2GIx+PA;
-	arc=none smtp.remote-ip=82.195.75.110
-Received: from master.debian.org (master.debian.org [82.195.75.110])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKLetvUl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F0A606A31A;
-	Sun, 27 Dec 2026 14:26:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3F0A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=master.debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A4E606A31A
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 14:32:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.master header.b=F2GIx+PA
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.master; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	In-Reply-To:References; bh=yV+pzN002/1LCn+pOuXp/an7LlRU5yyU2RCmCsn49b0=; b=F2
-	GIx+PA4kHSJMDEf3zPwtSJGglE6bbGdyc+5VDLkSakWSgc5H+eyXnTs0Lhm6jtfDmIYTPK6o7tYcP
-	SfprGuXvw6j5ygjTIfd+6tE8YIwvj7kgknop2tBoOu8+a7CX5NkU2b554Ror8xiQ/78b5+V7ZXaoU
-	3jHn+DkZ/SbJ5FdnxWvL5KoeIOTYTY7fSunRYTKWahQWQnZS2kT3h3S/J36fXAKhvOyZqd0gGL3U8
-	Rl4x0sj2b0rcmvIIrazfAq8H30/l7BwkUfV4uA8bYzvmkHyjWNyztmRszUL6wjR4DsNEMmKTrsb82
-	LFRmW9GGtV5BAHiJLa7TsbQLw97Qkm5w==;
-Received: from ukleinek by master.debian.org with local (Exim 4.96)
-	(envelope-from <ukleinek@master.debian.org>)
-	id 1xhpC9-00Dn7U-1I;
-	Sun, 27 Dec 2026 14:25:57 +0000
-From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@debian.org>
-To: Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <ray.jui@broadcom.com>,
-	Scott Branden <scott.branden@broadcom.com>,
-	Gregor Herburger <gregor.herburger@linutronix.de>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Eric Anholt <eric@anholt.net>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Artem Martus <artemmartus2012@gmail.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	stable@vger.kernel.org
-Subject: [PATCH] arm64: dts: broadcom: bcm2712-d-rpi-5-b: Add fallback compatible for brcm,bcm2712
-Date: Sun, 27 Dec 2026 15:25:37 +0100
-Message-ID: <20261227142537.2488276-2-ukleinek@debian.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKLetvUl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAC641F000D9;
+	Sun, 27 Dec 2026 14:32:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798381969;
+	bh=p3IUZ7DhybPJUjuXXAnclQscqlK1BeCWMrSW64noP2Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bKLetvUl8ITYHTlPzABrCoX3yEqiTqNEMQ8rROYoCMpEK5w0Iu4Au/Ajh4wr4SRXq
+	 kCSUSCV0dWyOXMYzKehIPyGaKwE0jPnlm11YSurkjIHk5qSU0w20t0lHJQDJybLVct
+	 1OE/Y75P59JJ8lWiMgqRZeuJpTaQFXhnnQyQm5Sa7X0W7VbIHXnljCYmEM9D2kmbBT
+	 UVMLy/JHqyaMgqkLZplQHM1/2DQ1DscDjppyv5A3Y5AY+DVczDZ992dvFeBGIuVmuO
+	 RkreinCEp1ch8jnEHnFgQ+XzB+fjiovexSN4iQXkWym7EKnFITXkWF2AKMlXKYXLq+
+	 AC+CunLsuX4xg==
+Message-ID: <sashiko-outbox-289603@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] arm64: dts: broadcom: bcm2712-d-rpi-5-b: Add fallback
+ compatible for brcm,bcm2712
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VXdlIEtsZWluZS1Lw7ZuaWc=?= <ukleinek@debian.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261227142537.2488276-2-ukleinek@debian.org>
+References: <20261227142537.2488276-2-ukleinek@debian.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -78,73 +60,96 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2489; i=ukleinek@debian.org; h=from:subject; bh=Yo+W0KJYMp0fb2DOlSpFOzggFSe3/hXU0zv1c9JCEVM=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrMR/hhgPCz6LzSl1X2ny9uKA0p0285QB+23/7h bj5sbb+AryJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCazEf4QAKCRCPgPtYfRL+ TnpKB/41deNj2QYGqI8vNNToTQoPLlcpLj3QrerxPo7g032G6iqkMbpi20P3i3qO+iUHw66YBVp VlxqADRJUAa84SHVMLEW+YSXoshJgjFeLCl/JRpQOp6QWzrAFKUpWiU5yFoJ8NBgx73WTLZ7Jou MVtzX1HyonpZg5+hJ8WI/7Rs7W9hb40ZBLhETaAKQXapgn3DV1IKhX/oxCT0QrKf26tdxVg7ccD T3mKrkLlSaYo/SPdbcDcfIcwOKKKGD75fsW8f3/t19szbVBXkae5rFGiod+R8svIQ8KtTVfGbIV 0vHWvH1uezIZ7p+efS6Lx1eQ9OHxWWs+L8xbkSvWJ1q+e2HA
-X-Developer-Key: i=ukleinek@debian.org; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
-Content-Transfer-Encoding: 8bit
+Date: Sun, 27 Dec 2026 14:32:48 +0000
 
-Without brcm,bcm2712 the bootrom loader on my rpi5 logs
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: binding schema and DTS changes combined in one
+  commit
+- [Low] dt-bindings: missing Fixes trailer for commit 38967fcac1e3
+--
 
-	...
-	 88.65 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
-	 88.86 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm,bcm2712
-	 88.87 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
-	 88.80 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string brcm,bcm2712
-	 88.87
-	 88.88 The installed operating system (OS) does not indicate support for Raspberry Pi 5
-	 88.95 Update the OS or set os_check=0 in config.txt to skip this check.
+commit 13fd504e3cfc50221965a2f879895aa3bd53c1e1
+Author: Uwe Kleine-K=C3=B6nig <ukleinek@debian.org>
 
-and then fails to boot. While some people report that os_check=0 makes
-the machine boot, it doesn't for me. Instead of reverting the commit
-that switched from brcm,bcm2712 to brcm,bcm2712-d0 add the former as
-fallback.
+> arm64: dts: broadcom: bcm2712-d-rpi-5-b: Add fallback compatible for brcm=
+,bcm2712
+>
+> Without brcm,bcm2712 the bootrom loader on my rpi5 logs
+>
+>         ...
+>          88.65 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
+>          88.86 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm=
+,bcm2712
+>          88.87 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
+>          88.80 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string=
+ brcm,bcm2712
+>          88.87
+>          88.88 The installed operating system (OS) does not indicate supp=
+ort for Raspberry Pi 5
+>          88.95 Update the OS or set os_check=3D0 in config.txt to skip th=
+is check.
+>
+> and then fails to boot. While some people report that os_check=3D0 makes
+> the machine boot, it doesn't for me. Instead of reverting the commit
+> that switched from brcm,bcm2712 to brcm,bcm2712-d0 add the former as
+> fallback.
+>
+> Fixes: ef76568f5191 ("arm64: dts: broadcom: bcm2712-d-rpi-5-b: add compat=
+ible")
+> Closes: https://lore.kernel.org/all/ay5oircIf0RCLGqV@monoceros
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Uwe Kleine-K=C3=B6nig <ukleinek@debian.org>
 
-Fixes: ef76568f5191 ("arm64: dts: broadcom: bcm2712-d-rpi-5-b: add compatible")
-Closes: https://lore.kernel.org/all/ay5oircIf0RCLGqV@monoceros
-Cc: stable@vger.kernel.org
-Signed-off-by: Uwe Kleine-König <ukleinek@debian.org>
----
-Hello,
+[Severity: Low]
+The existing Fixes: tag covers the DTS change, while the BCM2712-d0 entry in
+Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml was introduced
+separately.  Should the binding fix also include:
 
-I'm unsure if the binding change should be in a separate change, but as
-then both commits should go in together, it feels right to update both
-binding and dts in lockstep.
+  Fixes: 38967fcac1e3 ("dt-bindings: arm: bcm2835: Add 2712-d0 Stepping")
 
-Best regards
-Uwe
+> diff --git a/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml b/Doc=
+umentation/devicetree/bindings/arm/bcm/bcm2835.yaml
+> index 7ad6583f7fae0..a0f61ede0065b 100644
+> --- a/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml
+> +++ b/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml
+> @@ -34,6 +34,7 @@ properties:
+>            - enum:
+>                - raspberrypi,5-model-b-d0
+>            - const: brcm,bcm2712-d0
+> +          - const: brcm,bcm2712
+> =20
+>        - description: BCM2835 based Boards
+>          items:
+> diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts b/arch/ar=
+m64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts
+> index ae4b7c587dbc5..b8ebf75a4bd4b 100644
+> --- a/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts
+> +++ b/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts
+> @@ -4,7 +4,7 @@
+>  #include "bcm2712-rpi-5-b.dts"
+> =20
+>  / {
+> -	compatible =3D "raspberrypi,5-model-b-d0", "brcm,bcm2712-d0";
+> +	compatible =3D "raspberrypi,5-model-b-d0", "brcm,bcm2712-d0", "brcm,bcm=
+2712";
+>  	model =3D "Raspberry Pi 5 d0 Stepping";
+>  };
+> =20
 
+[Severity: Low]
+Should the Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml update be
+split into a separate preceding patch with a "dt-bindings: arm: bcm2835:"
+subject prefix?
 
- Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml | 1 +
- arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts     | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+Documentation/devicetree/bindings/submitting-patches.rst requires binding
+schema changes to be submitted separately from DTS changes and ordered
+before them, as was done in 38967fcac1e3 ("dt-bindings: arm: bcm2835: Add
+2712-d0 Stepping") and ef76568f5191 ("arm64: dts: broadcom:
+bcm2712-d-rpi-5-b: add compatible").  Splitting this into a two-patch
+series (both carrying Cc: stable@vger.kernel.org) keeps them together while
+letting each patch carry its own Fixes: tag.
 
-diff --git a/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml b/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml
-index 7ad6583f7fae..a0f61ede0065 100644
---- a/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml
-+++ b/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml
-@@ -34,6 +34,7 @@ properties:
-           - enum:
-               - raspberrypi,5-model-b-d0
-           - const: brcm,bcm2712-d0
-+          - const: brcm,bcm2712
- 
-       - description: BCM2835 based Boards
-         items:
-diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts b/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts
-index ae4b7c587dbc..b8ebf75a4bd4 100644
---- a/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts
-+++ b/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts
-@@ -4,7 +4,7 @@
- #include "bcm2712-rpi-5-b.dts"
- 
- / {
--	compatible = "raspberrypi,5-model-b-d0", "brcm,bcm2712-d0";
-+	compatible = "raspberrypi,5-model-b-d0", "brcm,bcm2712-d0", "brcm,bcm2712";
- 	model = "Raspberry Pi 5 d0 Stepping";
- };
- 
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.53.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227142537.2488=
+276-2-ukleinek@debian.org?part=3D1
