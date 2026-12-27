@@ -1,95 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383124;
-	b=1MGf+kL8Wk8Sdfq57UwEf3VpYJZ1tt1+KXHNjD3xMDqcL15E1JklMOQ/dqosjW/g6Yfl
-	 asG/N/Zy3koGkWZIT+nCTFmHe8RLa5C025P4MNZFX7fC2RQwAwyrX0/DFFIyvVUuzL4Uq
-	 PVHLyb5JUB3d/nwDMbtJCG6j8kLXBoUo7MaFDmMWuf9EXm/MM03sczuZ02SSCALCrs2dI
-	 OY/2V1aEQZM9HjziWblHiGSPdgTelviJrDlAIuFz9fBaRn2FejYbiID8c8pIfxRrBODJK
-	 fB4Saa2ebsied1V1gHzhCdwRjDrFJKUfE+wMh7PaKDvqu+N/VNtE23cuOW7W1gW3nhg==
+	t=1798383195;
+	b=01EghOye6S6KyDZ6cu2/jeMHGodc1WTleu3db0k5CSAiuqHjf/s+OEq5fBYaFqg6yx1h
+	 5ic7Snt1ejK+liDOMBO+74qgiDN+sJe4+OIBLEgSVeNkJwW2PmbI9pBxRpchW2U0mW3e5
+	 UCGxXOrGx1qV5bQWIhXOuAl6aRA1FoJnDraM970zt7jgmVUbLx3U1bv0ndV0WvhPd6uzn
+	 vBCv8OD5XlAo+izWbj6qP5YUmAfdj92JICdmw1ZGuVClcESwo6xvNVdcI4ZexI2pMB1Hx
+	 /0dWplrH0SndyCq5Z8KsmGp9J2gpGrGsz1m41W3MDncFki0auCqjIw5RmnDTtGa4Xhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383195;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=md1filhjgApYpc2A8WwBCo+eMJx7yRDlNuR0Q0EHpiY=;
-	b=aEjUScrncz8s6K+qEtdtKkCPsjRf9tM1QLmUn4QybnHDzunzu1GUPkYIHWVvMd+677OO
-	 TbFDtStg2EQLbTbW7TcTzFfHUOSxKRWBsN+F4heKPPDg4or25fcekGJ+6lqDjU1uPNwR3
-	 K1JXFITESUS3ozwbZEjn2QLpSjYtqgWv97dVc90ARbHoMfzM/LSpUdmMQW4iG5s04PFt5
-	 kz/QGM8BbxHGVFJdFXnGyGRYrxpODgSPNd0PsYYoLrXxJtkCntDEP245EFaFLTnkfLs84
-	 PgfPAJ98njJ1Oj+RqrTCppydnOuHtef39Lbed/Z2KP2UO0H0djv212/Nr2TaIaBfoLA==
+	bh=/cG+agvTF8/8Ogyn0l0gxLINCsSVk78VyB3kNfgnyI0=;
+	b=x8/A9A7QLoKr3oC4oa0QvDtMtyOunh6mSZJ+/nlmPeKeJinQPJNQqf8MjgFC96UkA8zL
+	 Qz3IYcDuowYeWY5PTExfX49YbHwJPdyJljZoa8er5aRDv+rOqcKtDnjtyILMbOEeaFAVj
+	 MFeJctexLIkn2G37ND5zds2KQTe1jzGNuziFR2WkIWo9M0HgHr12SzQGcx5OPwoCY8Ks/
+	 /MbG533jtyxB85xBuwVgooGsUFwJYTGsthrD7eyAMsstd59vlz3niLWBaxTvrjT9NIE5F
+	 wvX2OQSRFTswnf++x/jR88oCDMDxBnEnkfgnvJS3jxRzqjRYd3WglePdE0Zq4hTU/MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQt8dCVf;
-	arc=none smtp.remote-ip=209.85.219.52
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PeWCP3iy;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4BD606A69D
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 14:52:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD4BD606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 017AB606A31A
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 14:53:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 017AB606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQt8dCVf
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-9264bb8f4d1so35220376d6.2
-        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 06:52:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PeWCP3iy
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-952863b7614so720614585a.2
+        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 06:53:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798383123; x=1798987923; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=md1filhjgApYpc2A8WwBCo+eMJx7yRDlNuR0Q0EHpiY=;
-        b=EQt8dCVfEdRwQAoVS1xmok4NZ8qXTjTCCB/GOKrat4Lu0bAhdgPtBDEtlKM8lKK0aL
-         4uV9M1LSmgvlkMMx56zf/1nGPrgzE3MCW2X/2BpyUhGjalFG5qxK8P/JSyfDCLnxjB60
-         xEgNwgg2ImXIM7k51EZ9YOZ0egI1SYMlOMOco9K5RZOMGQH2e8xmjTzlQAnJ2XBLQD1M
-         TaODZV9zeIm+bmsKY8WYQW82lSVmp080PkGYKuW/PjdQh35Tl7WYp8npW8e83W8vpayQ
-         ciaXVdkFPyiy6+aVPccV+PZrb2jTfQpe8DuK3xToXaHnF7Yi3lDOlbNrEpCcGGMcJe7i
-         oTyA==
+        d=gmail.com; s=20260707; t=1798383194; x=1798987994; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/cG+agvTF8/8Ogyn0l0gxLINCsSVk78VyB3kNfgnyI0=;
+        b=PeWCP3iyVz0RA+fgkyb6gMsHrQ7WjeOKCRjfYbzg3ZDvljoesh66dEmk229AuFZEdv
+         6ZiCe/zo4s1tgf1zo6EG72EGtiFXXy3SvsRjTnyhYb6IvwN89vVahGji9bCQEVxQoq5s
+         EWWCDn+ArVk8nA7MvcEXv/G0MzbJkF80S9dAb/K/pQMbAyNUuE0Qo6Dt+wNRwIJxhVbO
+         a2OOXfua/bnkxzUjUfsgahrn50yLSUaRiAuvG5WmSCDlF1N8N3MfS2fehN5nSe1jHbaP
+         y5LNRlyAc/sqUcqNVAGksrmxxLP7kUtfFfEs+TI8kAx4RRvJUXLXJFACw/c+lwOWVLtU
+         raLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798383123; x=1798987923;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=md1filhjgApYpc2A8WwBCo+eMJx7yRDlNuR0Q0EHpiY=;
-        b=crV/w6n4bDSXW/84SRMVBaNFWt8q6PBtK1Sj+/Yz1T6NfWgYqcBhwym/tyw2vqV3H4
-         CkJr7bQK2xInBLnhh+wwWgFUYEKPvArkbu6QaDu95jwWUum8GtWyLslhsevzDG4+H3Ys
-         I8CtsUnbXmy7ZK9PtRYkJ6n5uoJXHFfrnHYzVRr5YQY92lraPJ6BCNrUGQugAkouqxMA
-         Udhr1MxxHjt9XiN+Ak9G8jPhM+iLobYnZ17uMCixG4/N/SfJKj18DpzX9SUePyDUM5LR
-         roobBoi4P0j9qKAfWvlSoQVHWIftKhGEziqNSHZhCaldsSlwUGPMx+ty1hK6zfyuM8PU
-         VNrA==
-X-Gm-Message-State: AB4q+uFYWhJTo5poHZnwCOdTbOjTr0KQhu1oasvG51+Vji4xX5WkBCZn
-	/bba0SAId5SA6oUrf2gghxA9DY+t7T+b0ZAczn3KykUqtaX0md2jlNS2
-X-Gm-Gg: AZFdTZdW/PQhcrBicD3ZlivPIRdxVnXCNKnkgHJPyL20v5T+3WyQMeycFbFFy26Wqim
-	xY2BxpC5YA/XF0jEpBaC/hGxvGNs12HhLzhDjfA/FPit5A1QRvVYamGwm/C8wmv2uPlHRCF1zUu
-	E4SZxj8g35/qG6druWid0Yl90gxkt1/Wh1NvELcZIkJXkJVquDdBcCq18i6zifZ50YiQB5xMIWh
-	UOcSAVj2hPKHJyZRIJ5V+zzUk2Rj38kDLLRTmYDoPWqoiTxJ123VPIqb7mScmTtadlTZT4AWMEc
-	Mx/Zx2fIMlQrT8kJoVXhuMjNGGjNHWN87tvt/Q8tx3wAzd0phRjimtH6mmyW0ayaQoJedq63F/g
-	aw+UmIdhTB0w+u7FiubbT3FA3YuvoFdQMMmPgvkBrTjj9Xm+coZeOMXYDM1LEPFAF7P/B3NVpun
-	Bb3v22uEcGXlAoYe7aCjEl0nMJWLV7/9oo4L610hFKehzoYFF4uf0SOlTvPZDbv9X11/GIoTLg8
-	WF9655/cRuUK6u/3oXP8ivHxrOys4tqBk4Bm58IcbzrDtDphUe4eZyYwI1GSaDQOR6ZKtsKRyHC
-	IJztsAX0QhNDSPSsmdxQtczyl5f+UT19VS8B9+MoqkRkzgU3s3Rg/n1ap3AMxsgSd01rWP+Zg/K
-	i4N+7OFOulKRjbqhAO0/pK0cWXvBLP8h3ytWmwTbwaFW8JS0ezDFtXUEyCysttqgjIgpotJZD
-X-Received: by 2002:ad4:5745:0:b0:924:7532:3667 with SMTP id 6a1803df08f44-9249fe0bbfdmr327107536d6.58.1798383122812;
-        Sun, 27 Dec 2026 06:52:02 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798383194; x=1798987994;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/cG+agvTF8/8Ogyn0l0gxLINCsSVk78VyB3kNfgnyI0=;
+        b=SWd+ua6X0JGL40D2vx/485ODYfXGNpf76CGtsDTO/tgiWiJfFEIJQLZRTTMN2T5JoM
+         Y5dokzDzv8qm06rJ5U2/eiMXduE4UOm3d/LGO8V1E+M+/kG5CfGULyQSyorlK++Dbuvm
+         7TYPaUAfKyVaJN5nK6eDmLKl0+mORD5bN40TyRXEoihQB3ql6ofs0lVtbfahLjF0VKNg
+         t2G+6MB6bChfU1BmoXQg3VSZibGA02wPGS48Gx5BPPF/LGEu+psQ9jPxxjBeiEVIhDNq
+         0tl/m/sTuE6Kt3p3u6ET4TnL7UYfXRtN6IraGshu8V4D+4rD0Xrpc3hfI5BF33Vik6fQ
+         j9rg==
+X-Forwarded-Encrypted: i=1; AL+hErF7D7I5leapnm1pyJJsEziFWHcu15qJchaEODRWV7hGkbdSA+WsMxXvb5Ci9fNzzW5NLuE1qQDT0x++@vger.kernel.org
+X-Gm-Message-State: AB4q+uEIg9bXMNYpywSzU/EWGX4bofOTRV0qPusP7BZcaT9kD4dBzDjJ
+	H5P6qpi6orhfQmL+G0UjcoaECK/Yssyv4FAZ0SnFYsEMP/aavp1Qut8D
+X-Gm-Gg: AZFdTZfa0PU9uZDNVT/lIxr/ZYjHXixZG0ZHSrxQzZcvlfLqph0VBpJwdU7yl2x5+si
+	yOfJZMeHpUH3Nd67S65Khh7dEA0lKo+0PYKgEu3i9TZQlfNX2f0+hx/Fc+5QfO0t57Oqqz2ipuQ
+	NdZHnYYJDyscCxKnDmVFKg7xP2sQu2Rt6gkVfzwlb+q+9p8tCvl8R1pBTeDtqgAXhhW9WXzlExd
+	ZuO9HHNX1tHIgPICmimxA44wZuLbsct8pC4l9E/JdlP/S56x7T5RNmlq6rYHXI4FDuxYYeuginO
+	285AK0mMacr4wuo6ZfoLzGzn6QMXy8MBhPEDiEjne/0CFjJjjegDFNHoJ11dpJmwb+We/oSsfEI
+	gnp0FWf3vvWK0l6thDs5jITnZBYNJPUFOzXM7IKPSXJwinlNbKUgQuUOBZ3ykBZsxFG8Qg1eh/5
+	ogwJOgR8pQzbOMf15ktaaNXusO1+kgsPN7LVQpYc7V14b3OrS5lguWLJumqH+MG4v4yQ0JaBSde
+	fXxm/Yt7etFSmyAtNIMW9x9JXKi9nqDlKGoMXe19+fwaJ8kwe6b8GqXfCOpLOd0VJJqF6TUW1P4
+	7SOeuL38f4cGQKqwM21/m6zEztGgE0PSAmN+qS+kAmq7Q5hEVeh/W4+3o5C3aL+qUI/3DJ+VMOw
+	AaFnj0+YS3/9jnBkjGWFK3fBxrCodDSGzVRjf8uE3ds0QzUlEWa+C
+X-Received: by 2002:a05:620a:28c7:b0:93e:dc30:6acc with SMTP id af79cd13be357-95629264375mr2980025585a.11.1798383193983;
+        Sun, 27 Dec 2026 06:53:13 -0800 (PST)
 Received: from localhost.localdomain ([2600:4040:203c:a500:1016:a66c:3ddd:3b5])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247ca269d3sm199071306d6.19.2026.12.27.06.52.02
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-962d9807ae0sm134881685a.7.2026.12.27.06.53.13
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 06:52:02 -0800 (PST)
+        Sun, 27 Dec 2026 06:53:13 -0800 (PST)
 From: Pengfei Zhang <zhangfeionline@gmail.com>
 To: Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>
-Cc: devicetree@vger.kernel.org,
+	Saravana Kannan <saravanak@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Johan Hovold <johan@kernel.org>,
+	devicetree@vger.kernel.org,
+	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	zhangpengfei16@xiaomi.com
-Subject: [PATCH 6/6] of: unittest: Test of_update_property() on detached node
-Date: Sun, 27 Dec 2026 09:51:55 -0500
-Message-ID: <20261227145155.70808-7-zhangfeionline@gmail.com>
+Subject: [PATCH 0/2] of: Drop the bin_attribute from struct property
+Date: Sun, 27 Dec 2026 09:53:10 -0500
+Message-ID: <20261227145312.71222-1-zhangfeionline@gmail.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261227145155.70808-1-zhangfeionline@gmail.com>
-References: <20261227145155.70808-1-zhangfeionline@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,94 +104,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-No test case updates a property of a node that is not attached.
+struct property embeds a struct bin_attribute for the file that the
+property has in /sys/firmware/devicetree. That is 72 of the 112 bytes
+of a property on 64-bit, for every property of every node, in memory
+that is allocated at boot and never freed. The attribute says nothing
+that the property does not say itself: name, length, value.
 
-Add one: attach a node, add a property to it, detach the node and
-update the property. The test checks that the update succeeds and that
-the node has the new value.
+What stood in the way of removing it is that sysfs has no file without
+an attribute. Patch 1 adds one: a read-only binary file that is
+described by a pointer of its owner, with one read function per
+kobj_type. Patch 2 uses it for the properties and drops the
+bin_attribute, and the copy of the name of the file that was kept to
+remove it.
 
-It also exercises the sysfs side of the update. If
-__of_update_property_sysfs() does not check that the node is attached,
-kernfs warns and the name of the property's sysfs file is freed twice,
-which a KASAN or slub_debug build reports when this test runs.
+Why a new kind of file in sysfs for one user: because that user has
+tens of thousands of files, where the others have a handful per object,
+and a smaller bin_attribute would still be one per file. The changelog
+of patch 1 has the alternatives that were looked at.
 
-Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
----
- drivers/of/unittest.c | 54 +++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
+Nothing changes for user space: names, modes, sizes and contents of the
+files are the same. Checked for the 17659 files of the fourth tree
+below, which is the one that the changelogs quote.
 
-diff --git a/drivers/of/unittest.c b/drivers/of/unittest.c
-index b552a95fd..ab1a17ca9 100644
---- a/drivers/of/unittest.c
-+++ b/drivers/of/unittest.c
-@@ -1036,6 +1036,59 @@ static void __init of_unittest_changeset(void)
- #endif
- }
- 
-+static void __init of_unittest_update_detached(void)
-+{
-+#ifdef CONFIG_OF_DYNAMIC
-+	struct property padd = { .name = "prop", .length = 4, .value = "old" };
-+	struct property pupdate = { .name = "prop", .length = 4, .value = "new" };
-+	struct property *ppadd, *ppupdate;
-+	struct device_node *parent, *np;
-+	const char *propstr = NULL;
-+	int ret;
-+
-+	parent = of_find_node_by_path("/testcase-data/changeset");
-+	np = __of_node_dup(NULL, "update-detached");
-+	ppadd = __of_prop_dup(&padd, GFP_KERNEL);
-+	ppupdate = __of_prop_dup(&pupdate, GFP_KERNEL);
-+	if (!parent || !np || !ppadd || !ppupdate) {
-+		unittest(0, "testcase setup failure\n");
-+		goto out;
-+	}
-+
-+	np->parent = parent;
-+	ret = of_attach_node(np);
-+	if (unittest(!ret, "fail attach node\n"))
-+		goto out;
-+
-+	ret = of_add_property(np, ppadd);
-+	unittest(!ret, "fail add prop\n");
-+	if (ret)
-+		__of_prop_free(ppadd);
-+	ppadd = NULL;
-+
-+	ret = of_detach_node(np);
-+	unittest(!ret, "fail detach node\n");
-+
-+	ret = of_update_property(np, ppupdate);
-+	unittest(!ret, "fail update prop of detached node\n");
-+	if (ret)
-+		__of_prop_free(ppupdate);
-+	ppupdate = NULL;
-+
-+	ret = of_property_read_string(np, "prop", &propstr);
-+	unittest(!ret && !strcmp(propstr, "new"),
-+		 "detached node does not have the updated prop\n");
-+
-+out:
-+	if (ppadd)
-+		__of_prop_free(ppadd);
-+	if (ppupdate)
-+		__of_prop_free(ppupdate);
-+	of_node_put(np);
-+	of_node_put(parent);
-+#endif
-+}
-+
- static void __init __maybe_unused changeset_check_string(struct device_node *np,
- 							 const char *prop_name,
- 							 const char *expected_str)
-@@ -4565,6 +4618,7 @@ static int __init of_unittest(void)
- 	of_unittest_property_string();
- 	of_unittest_property_copy();
- 	of_unittest_changeset();
-+	of_unittest_update_detached();
- 	of_unittest_changeset_prop();
- 	of_unittest_parse_interrupts();
- 	of_unittest_parse_interrupts_extended();
+Memory saved, measured on arm64 (QEMU virt, defconfig without modules,
+Debian 13) with the devicetree of a device hung below the one of the
+machine. It is what is reserved at boot for the unflattened tree plus
+the pages of the kmalloc-8 to kmalloc-64 caches, where the names of the
+files were, with and without the series; the same difference for a boot
+without the tree of the device is subtracted. Properties are counted as
+the kernel has them, with the name that it adds to every node:
+
+  devicetree                         nodes  properties     saved
+  OnePlus, SM8850                     5732       38111  3492 KiB
+  Samsung Galaxy S23 Ultra (SM8550)   5340       32538  2912 KiB
+  OnePlus, SM8750                     4101       19823  1708 KiB
+  OnePlus 12R (SM8550)                3591       17351  1488 KiB
+  Google Pixel 9 (Tensor G4)          2320       16891  1460 KiB
+  Google Pixel 8 Pro (Tensor G3)      2255       16341  1408 KiB
+
+The trees are built from the sources that the vendors publish, base
+tree plus the overlay of the device. The two biggest ones needed
+MAX_FDT_SIZE raised to boot under QEMU, which doubles the size of a
+tree that it is given. Systems that boot with ACPI have no such files
+and gain nothing.
+
+This depends on "of: Fixes for the sysfs side of the devicetree" [1].
+Patch 1 is for sysfs and patch 2 for the devicetree. If the new sysfs
+interface is acceptable, it may be easiest to take both through the
+devicetree tree with an Ack for patch 1. I will rebase and resend after
+v7.5-rc1 if that helps.
+
+An RFC posted at the same time, "of: Create the sysfs files of
+properties on demand", goes further and creates the files only when
+they are looked up. This series does not depend on it.
+
+[1] https://lore.kernel.org/r/20261227145155.70808-1-zhangfeionline@gmail.com
+
+Tested on arm64 under QEMU:
+- each patch builds without warnings (W=1) for arm64, also without
+  CONFIG_OF_DYNAMIC and without CONFIG_SYSFS, for powerpc
+  (pseries_le_defconfig) and for sparc64; checkpatch --strict; sparse
+- the OF unittest passes (471 tests)
+- a test module (not part of this) changes properties and nodes on
+  request; a script compares what user space sees after each step with
+  the kernel without the series: no difference
+- the same module changing a node in a loop while readers list and read
+  it, with KASAN, lockdep, DEBUG_ATOMIC_SLEEP and kmemleak: 4.6 million
+  changes in 5 minutes, no reports
+- failslab: every allocation in turn failed (fail-nth) while a property
+  is added, updated and removed, also with the name taken; then 10 % of
+  all allocations of readers failed at random. Only -ENOMEM comes back,
+  no oops, no leak, and afterwards the tree in sysfs is complete.
+
+Pengfei Zhang (2):
+  sysfs: add private binary files
+  of: Drop the bin_attribute from struct property
+
+ drivers/of/kobj.c       |  54 +++++++++++--------
+ fs/sysfs/file.c         | 112 +++++++++++++++++++++++++++++++++++++---
+ include/linux/kobject.h |   1 +
+ include/linux/of.h      |   3 --
+ include/linux/sysfs.h   |  36 +++++++++++++
+ 5 files changed, 175 insertions(+), 31 deletions(-)
+
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+prerequisite-patch-id: 9874e45f9ce0114c0d8247f52a99c5dbdb77b9e7
+prerequisite-patch-id: c51fe04776d0f37bfc12ceeca43ce6da52b6748b
+prerequisite-patch-id: cfc2630693833d1c794d9b07cd2a4eb389faa89d
+prerequisite-patch-id: 5df4a3b5026a9cb9e14cd940b9443a8ab5a54f43
+prerequisite-patch-id: 9429236fad3685406fdf44346f74bf1e76dc91c8
+prerequisite-patch-id: 90d3d333ac77dfa5a71e9f1a81da72031d7ba2cb
 -- 
 2.47.3
 
