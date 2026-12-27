@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798364770;
-	b=hUuop1GKZ7OER32WSkHQ7v9Gzbd8tZHrKW4Tmc8LVV3o5yrtd7YznAWKKkdKaxlujcrQ
-	 Hdo8X3GRDjG7isnhnStLAZ3gNlZM1Wa7iZC3SM5MlsOYc/p7o5h0UB9ZvHQ7ONZxtkH+i
-	 M/N82tMxvdqp/lSUHI0YHgtLmrIt+Triaxt15ERhOepShiyTgkDoHaaxHc1JrTlSQlk0F
-	 PMzx4Wav6RWmvNf81b5bhJX8DMtDACpsGdRYTF6QwpvecWmdv0SR75iutqazo1Q543pvF
-	 C7dSwkaT7AzwGimw5Hgpw1Keonxvkk6odJ4Jl+nEtFxBQ+YDR5Za80ACoOc961QDDTw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798364770;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=fzLIyveoS9U6i8yEBQha8UGLth1VtkNZtwlNNSGezyo=;
-	b=qCNI+9k0bi4Q2bM3uKWympMqNMQrJtsiTU4eYGgT9AytplFfDWrGv4wkFNj/ssZMPMW8
-	 f9FvlXd+7q9prZlPSlmxZ3qeyvpRf8c9CsufThkkQgyA6cEr9xQskc8vUaG6PgJD8P2cP
-	 XPTrnVjmXH1JKhoIQFtUmbpvoMhrXkdnSrJNNY/5xYZLnqJVER0fPPK1ohRDXMaJSrd84
-	 glAx359v09DCdOSbc5BtA+V5cjdu7JyBq9itcrE4lLlruhu9bJZNl1sJu/q5Wt59/gZgk
-	 mjd9AtKxs7Iafda02GHo4Dspx1VLPZoo4ByaHR1RKWvY3wncw9qtPVLSpgern+Dpdqg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=U5L2W3wd;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798369464;
+	b=JQJ5Nw7ElRIDwV+fLL2aitkVa0HYIvxh5NMOl/zAFzOcMxd1ZeW+MsG5M0ss3xVrvkFT
+	 KRUwt3/IZdciMFFaY+l8SANrjBccpDYhu8TFc3GvLT/WW95OlqZc3nQqbBFGhAA1pLkTp
+	 N0ReR5Jdme2O7Jiw2OTafHiYt5ZmxZC9bLJVho44MH6yTRDEXGMhCjRv+MFsyKjo7RIea
+	 Wgz8ztVdcS+gKRz2tkpIAQwNoFreCee+xgp353OlpiRjiWhSkSD2/giAMJin1OXSngvpb
+	 rZxfL8deoSs5INgFN3H8AcSY3dmUmgOuZon2clrfROB0ds0Gn7Nfjw8S70toldP9w7g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798369464;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pMf5rYVh6cV7thNmYVqNG9fH637Pg8ZNeN9qf6ZcXoE=;
+	b=H8xFsMaIIuFmIq13bKuI9uqwJwCU6MaGAbLj1zD29G0pdp19lKl1rEULp3bGnPzZMHR3
+	 3SaAKqith9tyZud1NugmDX/dkiiVLFAkbHbjl2RdiLk9UfJx7oIJUy/bODb/b0bPtrAsZ
+	 i4lPSfx7V23NXVIlDWU/j15VrelysmgqJ0qctiVF0VK8Gxd0KwP8Saf34auStI4oQsmkJ
+	 0HtOof3j5zHnUnqpUWaeEPbkQMKnPp0QN4I2DVZQhxgjGvONLP1oybfmqYCohAElFnIvx
+	 DvwIfIl7N0iyAkHI2I5fZFJELCcQdyp4X//Ts2ER4kyAvSnx1jfC6M7Nbbf1DUASRxQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKdPuD6L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 429C3606A31A;
+	Sun, 27 Dec 2026 11:04:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKdPuD6L
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798369463;
+	b=2iEyR7s3rZRgNdWkpksO3Vp7IHrNGXiktgnlWjAl47QOpzJxm0kpx/OF3P6/8lMtpum1
+	 vCFwXz9sxyTHOE2oRIBbJhCGXmIdMKTUvcUSr5gBxi8HI1KLnu+U0r0kincjzX0JenJ0h
+	 qUb6sQepWU5pVkrBgjJTQNK+pv4rmGEupSs4ESXHMSw1Cc/fiC2OL818lAIs2UU1HfYWq
+	 sw2YijgfQk4YjYetU4AkfAm8hJ0W0Zoy0glzDDfPOUxLI6Ptab0VXDpQpFnSe49+Diae+
+	 EuvBBQ09Ww/SdWCPHiDIUQ+A3hWb8JFlClvfdz2CdVmdT985YnkrO64XeYtBEanAjJg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798369463;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pMf5rYVh6cV7thNmYVqNG9fH637Pg8ZNeN9qf6ZcXoE=;
+	b=yFqetez5dHyWkXZh4x3SIfL5TSHxaUizIjo1naKQPfbbfLzgRaFoS3bB/3VmQP7VjXZP
+	 UwUc3PkagPFRjt7gHG6klgYGjozwcoMJ2SpRd7MHUgFGzy5tkKZ3KS3EihrwS30i2rtLq
+	 +C3fEb3nJNAZFHASJxyqh4i+oefVBjjmj0pDKFSvktpPyz8yO0ozFzzIwCF1xP2ELDwOp
+	 7k66lqpsvfQ1zhWJdIYea7ATi736GRfPjWpVgR8RxWbPOaOflIh/WHy3YEueyByZRPNqc
+	 1jVBLrslxqnKk5W2KAdsOTIfug5gO4CbsEs5J9LjTu/UwGjgwpgtacHELXHgCOZ6SeA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9FA606A321
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 09:46:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B9FA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=U5L2W3wd
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so41744245e9.0
-        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 01:46:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798364767; x=1798969567; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=fzLIyveoS9U6i8yEBQha8UGLth1VtkNZtwlNNSGezyo=;
-        b=U5L2W3wdH78Z/d27vyOkDZD+1PYl6BhNJgYj315baLRPMZkAsOfXBcVXJiMZB3CQfl
-         gRaxxfWPNzh8Q+Dx7A5g6yK9c8hup4n/yoG3nAE745oYtlGR03mYiv6gYBUwn/2gcFoM
-         Xbnwa2+6G6mFkTH2Q+Iz2hzmym04AE7zsKsJkknWG+hcU6Yqyy26CZYGsLDTMmYoR4RN
-         nOBicJnyDTGodykSIcetpgo+xOMjCFM38ZLkUgDXbIBN67he8G+VfSOsXVpkhH3L5fmp
-         9KWnggbigxHSb56ASs1QqBD8U9AWututTyajcwkTAgrsKpLwRaNWHd1S4NyUCQY5FBlY
-         A9PA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798364767; x=1798969567;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fzLIyveoS9U6i8yEBQha8UGLth1VtkNZtwlNNSGezyo=;
-        b=Ym6WsMRIT3cTuzLmhrLC8dKdEb3hcSx4AJcGFOLaKCbJuNQxp1mc1uubWVv7Y1po6Y
-         XaLKKNLvv4cp/E2K/nrkUYAVhA070aZTw9sx3Y6i0q0yobxXhhMcN6XhcnPX2PQjc1br
-         rYUhow2A4hNqvEIV4+UbStPCn9eGszAFGB5udTNwT5V6Oi7F0GOI6xX4yAED6cRYEdd4
-         HrOnFeg99yi4iR8X+8zviMv83FivCdt6q6Jr7yhax3ZZqLxBRqFezNz6vc8sMSpKkWmZ
-         HizN+t4FSSfbei4nibWdzhDqU4f0i7xbKczqZV/v6Tkq8iPo6fH42XuCnIh6lCku+wmO
-         AN2A==
-X-Forwarded-Encrypted: i=1; AL+hErEUK2RnOOUWsCrOefaKdPqnVk454jaIZNxFqjOheld7FHTOBRd6PzTG3zEqG7U9fiNEuEijt9U6SOHB@vger.kernel.org
-X-Gm-Message-State: AB4q+uE16SNxQ4sLA1J5v0QyPhHfx701Sh6aLqg3uXTCeVrAslftWz+9
-	9vOU6qsiTLRzgsg/38RSijQQaf5hS0AgY18LoLdUmoo8TxnUqNaVWDq98sfOGpT2uVQ=
-X-Gm-Gg: AZFdTZcJ5Lv9liUueVAjjpMTIsmp77Cwy92xzuGxiznZm1ELeS5qcsmhImbYJU5MtJO
-	u+YjlRdLy/3BTEtf/qL5DwhrSV77aSgcRGbvQ9/OXEW2RfVdsx0giCVGAoGmgn/6Pz2fXC5alRi
-	G4ocP1pAfrcK29cDe2lEUpzw1f3u3sNclq+VJ0MYvkzUaS416bEbpW6CrsJF3+BTRfo5bJRIBZS
-	oDH9/XiHUe+RXL99AuwNjtGe9VW4K4V5J3FjQJcZJ+HBW5y0/T6Fg3Oz+F19touote8zph9OYaB
-	dQecWNqttgRCXBbgk0epwRN82/oKyoExnQCKJPf8AHEvL+QRj8CVFC6A2WpY5cpqo/qX9J0cgJ1
-	CNuYuMV4R1GdPvW353fsUK0SSpBfAMUYPMnQcagXNL6yMii0/sfm3/bcgA9CFoAph+kYlmfqhDc
-	SmgZ0ETIa8YwNGDEeWCvVlD+a+PUfKYI1mMrH8PX2eYTWENQvFJFb614ocICalbe/G/udxTGQJU
-	UZT6IDao8cEjYeL5CVJMFzTKSuoyOtfJycZh8txFu7svqXwq2qUzTyrqTrezqM6RotFT1gaxRQ6
-	F8XxQGYuS8cC9Kp9RmxxqBULbCK/ooDc+Rp4QFvoYC1GzFvdxsqZtJA=
-X-Received: by 2002:a05:600c:8287:b0:4bd:813f:5587 with SMTP id 5b1f17b1804b1-4bdcf8b5828mr273173135e9.21.1798364767630;
-        Sun, 27 Dec 2026 01:46:07 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm704189235e9.3.2026.12.27.01.46.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 01:46:07 -0800 (PST)
-Message-ID: <a87ffbd9e82d98dccd24bf26961645829ec15846.camel@linaro.org>
-Subject: Re: [PATCH v5 3/4] mfd: sec: Add support for Samsung S2MPB02
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: jiangtianyou189@gmail.com, broonie@kernel.org, krzk+dt@kernel.org, 
-	lgirdwood@gmail.com, conor+dt@kernel.org, robh@kernel.org, lee@kernel.org
-Cc: dsankouski@gmail.com, linux-kernel@vger.kernel.org, 
-	linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
-Date: Sun, 27 Dec 2026 09:46:56 +0000
-In-Reply-To: <20261226-regulator-s2mpb02-v5-3-85b0775f4213@gmail.com>
-References: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
-	 <20261226-regulator-s2mpb02-v5-3-85b0775f4213@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1-4 
+	by smtp.kernel.org (Postfix) with ESMTPS id 57DF01F000DA;
+	Sun, 27 Dec 2026 11:04:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798369463;
+	bh=pMf5rYVh6cV7thNmYVqNG9fH637Pg8ZNeN9qf6ZcXoE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=fKdPuD6LlYxY+b2pXA2E5eocTzkJgS/f405vgot5nqYRpX3nNuflLNVbzmLm+Zw/e
+	 dQ9u5wm5KSPdCPLKQuc1p1+05le45c9AseEWyzI00lLnGW3pAiaLe304Wsx8xBvxRn
+	 xo3yWpM7uWDbHqFX++X9IuogXfjMMiDz/PrDDgf7czw68+aNp8vA9rJtNINyiiNu6A
+	 7HKVh85hhNVGbeGSkuc1Ah/iOKwVUIHO6JD9b1asWFiiWxXeZuTAKW4cAQ0fmRBPwk
+	 KxGXXKyuEP+aGEJbJRZ81Fuy/NlK85RQvB3sVqO8YRbuYjt9dFdS32tMDXw52q36Zu
+	 6QNGmKsIObtzQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CBCF55804F;
+	Sun, 27 Dec 2026 11:04:22 +0000 (UTC)
+From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
+Date: Sun, 27 Dec 2026 11:03:16 +0000
+Subject: [PATCH v5 1/2] dt-bindings: watchdog: gpio: Describe reset-enable
+ GPIOs
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,46 +83,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-gpio-wdt-enable-gpios-v5-1-d9a0f9182e78@wizle.tech>
+References: <20261227-gpio-wdt-enable-gpios-v5-0-d9a0f9182e78@wizle.tech>
+In-Reply-To: <20261227-gpio-wdt-enable-gpios-v5-0-d9a0f9182e78@wizle.tech>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Robert Marko <robert.marko@sartura.hr>
+Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Anatoliy Oleinikov <admin@wizle.tech>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798369461; l=1583;
+ i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
+ bh=7keWO9xFgj0KZrpWw2Vep0ILsA9gZydDKjr6wz9e3nQ=;
+ b=cqrop6LnFhZN7jldikQTFm8W77YAnwDN0/UWFjPVifhKbZm2Ml0tZaXX/UeVDliKEczf884+y
+ XTxo11OtTFFApFR2djyho9i3wBBnworqAEAEGkAH5vl4B8IW36OeLY0
+X-Developer-Key: i=admin@wizle.tech; a=ed25519;
+ pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
+X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
+ auth_id=1720
+X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
+Reply-To: admin@wizle.tech
+Content-Transfer-Encoding: 7bit
 
-On Sat, 2026-12-26 at 11:49 +0000, Jiang Tianyou via B4 Relay wrote:
-> From: Jiang Tianyou <jiangtianyou189@gmail.com>
->=20
-> The S2MPB02 companion PMIC shares its I2C address between the
-> regulators and a flash controller. Match it in the Samsung I2C
-> transport and limit accesses to the common register range through
-> LDO_DSCH3. As on S2MPS11 the revision register is at offset zero.
->=20
-> Add a regmap_irq_chip for S2MPB02 in sec-irq.c so that, when
-> interrupts is present in DT, all eight bits of INT1M (0x02) are
-> masked at probe while future child drivers can consume the domain.
-> Cover the documented IRLED_END source (bit 5) and group the seven
-> undocumented bits under an explicit 8-bit _UNUSED mask matching the
-> S2MPG10/S2MPG11 convention. INT1 (0x01) is clear-on-read in
-> Samsung's vendor driver, so omit ack_base, set .init_ack_masked =3D true
-> to perform an initial status read during probe, mark INT1 precious,
-> and keep INT1M non-volatile under REGCACHE_FLAT_S so incidental reads
-> do not clear pending status or trigger zero-initialized cache warnings.
-> When interrupts is absent in DT, sec_irq_init() still returns NULL.
->=20
-> Define the register offsets, regulator bitfield masks and regulator
-> IDs shared with the regulator driver in
-> include/linux/mfd/samsung/s2mpb02.h.
->=20
-> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
-> ---
-> =C2=A0drivers/mfd/Kconfig=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 2 +-
-> =C2=A0drivers/mfd/sec-common.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 8 +++++
-> =C2=A0drivers/mfd/sec-i2c.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 32 ++++++++++++++++++
-> =C2=A0drivers/mfd/sec-irq.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 20 ++++++++++++
-> =C2=A0include/linux/mfd/samsung/core.h=C2=A0=C2=A0=C2=A0 |=C2=A0 1 +
-> =C2=A0include/linux/mfd/samsung/irq.h=C2=A0=C2=A0=C2=A0=C2=A0 | 12 ++++++=
+From: Anatoliy Oleinikov <admin@wizle.tech>
+
+Some boards gate the reset output of a GPIO-fed watchdog with GPIOs: it
+resets the system only while those lines are asserted. The TPV706 on
+the TP-Link SG2218 switch needs two active-low lines.
+
+Describe them as reset-enable-gpios. They have to stay deasserted until
+the watchdog is fed, so a gpio-hog cannot drive them.
+
+Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
+---
+ Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
+index ae85f1b39..20e85121e 100644
+--- a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
++++ b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
+@@ -18,6 +18,13 @@ properties:
+     description: gpio connection to WDT reset pin
+     maxItems: 1
+ 
++  reset-enable-gpios:
++    description:
++      GPIOs that gate the reset output of the watchdog. It resets the system
++      only while all of them are asserted.
++    minItems: 1
++    maxItems: 2
 +
-> =C2=A0include/linux/mfd/samsung/s2mpb02.h | 65 ++++++++++++++++++++++++++=
-+++++++++++
-> =C2=A07 files changed, 139 insertions(+), 1 deletion(-)
+   hw_algo:
+     description: The algorithm used by the driver.
+     oneOf:
+@@ -73,6 +80,8 @@ examples:
+     watchdog {
+         compatible = "linux,wdt-gpio";
+         gpios = <&gpio3 9 GPIO_ACTIVE_LOW>;
++        reset-enable-gpios = <&gpio3 10 GPIO_ACTIVE_LOW>,
++                             <&gpio3 11 GPIO_ACTIVE_LOW>;
+         hw_algo = "toggle";
+         hw_margin_ms = <100000>;
+         hw-min-interval-ms = <1600>;
 
-Reviewed-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+-- 
+2.47.3
+
+
