@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798337673;
-	b=K23L6v4sgGIfYMuZh67VUowri9vNSJKVMealrs91OI3nIywFoZSZrcv0BxlhO4zvz+U2
-	 XZOS3BLDNFkR7/VIVE7on66jh9q45T1fqXFu5woxRmbh7C85H4xyS4gWPrR3Yk22oLKf1
-	 u5hXHX03omHTpngviP8s14Odf2rdWE7vRsjO9bvi1+ryQbLftiNQ0nUoYySUeLdtu0zxO
-	 JCYSksx6C8u/l2PUgkmgc9PdvCVTjJUy1zr03jEQ2V/Q1r2oNjyttw+rsfRcbHOqAY9PP
-	 v/PyTp1et29ELEAa0j/6X4iXuXQH8NWf51hVjnSm9n0LOSUlo38rJ8xWDVG/wxRgYQw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798337673;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=USNKw2k3zjQPYvjKXVJVmzxXLPTUoDOyLI5MtcRdZAU=;
-	b=3cTkydq1sS3OoCeTXAVXkoOX44cLS7PJfhibpOZu28Q+ZGAcTvFoHTKy+VkQZpxafxSM
-	 y6xj5FQQi2QDOZ24rUkHPupBOxhiJIOAIg398aZGv/j+3JLEiAy/pkaKWRdNV/a3o+jmg
-	 uvNnL4cRCY2pY637g//jCRuW/8G6tHv+trSs8e0j5O10T0vnnNGfHiBQ80pS+o+unA+LA
-	 3AzE+Tlz72d6pSEa6g/kJW154ZyGbimmGeOT2eUm8fSL8VlIBQlE535LDDG7wrPMLSmmf
-	 IinzMhrJd7nIrLlcf+sxH6eHRJE5t3rAzYNX7EQMoooUZD8sgTHURC3rhPdfs0RMrcg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngafuBEv;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798343761;
+	b=XeBvxYqLVAhd/+LBokDxeEE2G0yDCJAuSoDMdqwijeG2Dicl+FSTSzYM+b8hs/Rzz/vs
+	 LKLP/8JdUs/3Tbl4XmC5QYkgvhg7slQLitXmxqANuBJbKM0x6eB7VTV3j+lVs14zIQOW/
+	 ESi33W6pbTGH2JkWepC2Dnf8r5S/fdKl841Z0BODKiSbO7F7DW67EvS55E40Fv0KEQpZw
+	 /42d6JxTSVFplU26a3kAEzFirer5PE7ziaNYbrHWLAbZ1aXXn4gqwWcmH7F+AsSjnVGyb
+	 6XyaOardvKYKVhAYLM0NubeWiuYSyo22V321fUsv84NCdi68fUPuVqSYN/IhNyinqmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343761;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vKFvMCI+FH/FMW54RQifBiQTiHSDJXF8EG08Ww9TYGM=;
+	b=fk4IQiLYpBOdPg+H3YvXd6vrUJDaLs7XghOd3C8+pW919LCx6rOYGcFDmMD1P28cug+v
+	 Xc1z5+dZSC8UhB49vjBhRFMmqh/uVcDmkloUFqEbERPYWBE1LFldT9WkAIplC5jS+ikhn
+	 7C3uJcR0Ib2wZT6PtXT7vnfCuFbO8tzw0Ks7N6lasm7iHghjFrPu1jFwxX9pMV8OVnecK
+	 3yIjLb/gA91hmdCTXKVfn2fePJ6yG4P8/JJGHG2ObBhYIUpzS6SWCAdkdR2zACfFamqOj
+	 Gy6OTrh9kwgq9SyucRER+QjIHJ62y9BOja1G7NN31IQHtEaZA6dAECQaFuwStxDtCoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X43rJVTm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE105606A32E;
-	Sun, 27 Dec 2026 02:14:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CBB1606A320;
+	Sun, 27 Dec 2026 03:56:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngafuBEv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A8CA1F000DB;
-	Sun, 27 Dec 2026 02:14:33 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X43rJVTm
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798343760;
+	b=D0briJVpyPJGn3x2+7XHvVaDsodOjKhxSfnu2QntfClWfYXhxvXS/jcZucg7/+5AGEbb
+	 n/RVmPeKb4C0dsLdE2CoLtjL42ySk+QoSzOr1KcdBxXQRernjndRBKBuSIvVmllZ2OnKQ
+	 lsAyC+E7pCN9OSG+CA2cWlrLqgetOGkqvg8lrY2XmxL/oWk5n7lcq60ddEjPwKEMKRA6t
+	 URt1WKFo6upJcVc3cAsJpSO+AhKG5Lu/6aNOHAv5FqKBVJhYkQVQdQfx4GxKlfGz6cfvd
+	 hSXRpho1pwRkcINt3wyhEIaRqXss7nW38kY5OAMO1MqZwdl+DHrPi6GEdbD7r4EPN/w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798343760;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vKFvMCI+FH/FMW54RQifBiQTiHSDJXF8EG08Ww9TYGM=;
+	b=AqCZiP+mAfVHW/hiw6mwz7MSgB8itDzw7Cy9Pa9wba0DnpANHknuBqMis1c+Q8FZ/swW
+	 xLbp5ZtTxeLMHXTxXboHdoebfQ7GeccOVOgBbfLMKYFbzqcWnAZdJK/aNV1yyTIFRlVEs
+	 RI1tXFgVsPvGyRcb0GcvPaFKmtXStcGZWLTMLC79FRH0BOZjYqYPQpUKZaVoX/a6ImK28
+	 N1o0BbzTGBxZTOaMr3906BH0lWQuzqKGxuYtcDg0r2nYI0KyuBs0AJQsLbNl55jveB8Lu
+	 Oj00UHfTedR+iMLj82gRdHcyOPLYF+/8FtcoCAMaMJZZnmzsKC8AnpnmzJbjJ7nT6/A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A71C51F000DE;
+	Sun, 27 Dec 2026 03:55:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798337673;
-	bh=USNKw2k3zjQPYvjKXVJVmzxXLPTUoDOyLI5MtcRdZAU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ngafuBEvSe0XjvLepW2rOycSic2RGLutF7ukkuVQbD7v0UZcSpF2/dwEyTC53HbP8
-	 uZpJEWMRL645gmoRcpFUuBL3ns5v0PqVLIC4EStgTS5Z2WO+ZGh/mWO22vzuEDVcAd
-	 DDcPrFqNYEKTEgzvJU6QDgGjU94BTb/PtwprONE/GMySLqPbIDcFmN+w5geDZc79ty
-	 hPlAkLv/xvkn+elHNUsaFx7AJ4g+zqvchGExE6Yx6rJqWfD3nDjVmR7ia8iGtlFG96
-	 p1Timz7n34wAUYwWu4ePPkT6ji8FTc1x/Yof/GdnZBbyDnlPvJ5cy3WEf8shLkPvsF
-	 Wx/opBN0ppzxg==
-Message-ID: <sashiko-outbox-289325@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v18 3/3] usb: roles: add USB High Speed connector
- multiplexer driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261227020050.679134-4-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261227020050.679134-4-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798343760;
+	bh=vKFvMCI+FH/FMW54RQifBiQTiHSDJXF8EG08Ww9TYGM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=X43rJVTmx3xr+u7PGpb9oJ5JJGNJkDmJLbsX/Zgs77RJWX3CzeIXtuCXASVEn28fD
+	 PWZKM8Xr3FwMVOujmVKaIODP37oqMvwXRWtklT6fIDnM8TrSLRGS7gK+obamPbi73G
+	 Q06Yy8f2tMUieBXVvs62PEH1lz7yVpe68OQTmAFGg12VgsD1Uy4/DgyfuE1acfILRj
+	 dNnneolhpDW9r/bITYzO7q9P4vheVWIlIszGmBOJT5wSn4RCt/hq5smmDeKcnY9i1M
+	 b2antXDdOKvT1gzzARpW/evc1BVNOoPrzpu58Wws/qDaG/LEu6Gd7U64A6yjEdPvsw
+	 aGXb7EjHaKUoA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3321957F06;
+	Sun, 27 Dec 2026 03:55:59 +0000 (UTC)
+From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Date: Sun, 27 Dec 2026 05:55:06 +0200
+Subject: [PATCH RFC 02/48] dt-bindings: leds: leds-qcom-lpg: Allow using
+ NVMEM cells for SDAM
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,243 +83,167 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 02:14:32 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-2-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Sebastian Reichel <sre@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org, 
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, 
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
+ linux-sound@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2832;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=I/u15OLiBATCQosvxaOss6w2kmgCUPtte82dxqdy+Zw=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwe0UhrFD00BV0uB/JS7La8I/c8hwdVPZxab
+ a8HfGFZAymJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMHgAKCRCLPIo+Aiko
+ 1WQoCACVYprXMdFbrd/6oyrsEB8nmiKvRxnfmh+Ne5OBLJ2fwsyF/SbOsiXGzQ9wRG7BBa/ieGg
+ TQ9T+sIU2qSTqCCJ2Ff4C2IyhqM8XK/IRtpDixNhgTMn7Y3sbRgBsnjag19LepDk6Qbzntzlor6
+ QQBTsTQ7CX/1IXCb8LnuweKqu8uKXswqXLI3AHnc/GdyKal68/a7Fw1unPIw38Oi2O7LrFP4Bpx
+ oze4GQK1FWC/ME5EdW43rGgIL157QK30B6rtbjRz/gJlC3tt1oEORnXCE5auIObY237XJdtFC1E
+ XAxyW7vlC3mFE/9ZqbRFg3JZZxLkaHPI5v3y01VCnLpkUiQp
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Endpoint-Received: by B4 Relay for
+ dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
+X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reply-To: dmitry.baryshkov@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] usb: roles: usb_hs_mux_set_role() ignores mux and controller
-  errors
-- [Medium] usb: roles: usb_hs_mux_cleanup() leaves controller in active
-  USB role
-- [Medium] usb: roles: premature fwnode_handle_put() on
-  usb_hs_mux_probe() error
-- [Medium] usb: roles: leak endpoint fwnode reference on error in
-  usb_hs_mux_probe()
-- [Low] usb: roles: USB_HS_MUX depends on hidden MULTIPLEXER instead of
-  selecting it
-- [Low] usb: roles: usb_hs_mux_probe() defers forever on disabled
-  controller
-- [Low] usb: roles: wrong %d format for unsigned int in
-  usb_hs_mux_probe()
-- [Low] usb: roles: dead code in usb-hs-mux driver
---
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-commit ba132f6248335804fe79faaf692510a61c87f524
-Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+The LPG uses the nvmem property to refer to the SDAM modules with the
+channel data and the LUT, which requires each module to be an NVMEM device.
+This is not the case for the PMICs described by a single node: they have
+one NVMEM device for all SDAM modules and the nvmem property has no way to
+select one of them.
 
-usb: roles: add USB High Speed connector multiplexer driver
+Allow describing the modules with the NVMEM cells instead.
 
-This commit adds a platform driver for a High Speed USB data-line
-multiplexer that exposes one role switch per connector and forwards the
-selected role to the USB controller's role switch.
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+ .../devicetree/bindings/leds/leds-qcom-lpg.yaml    | 51 ++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
 
-> diff --git a/drivers/usb/roles/Kconfig b/drivers/usb/roles/Kconfig
-> index f8b31aa67526b..bf60bec4dd0ad 100644
-> --- a/drivers/usb/roles/Kconfig
-> +++ b/drivers/usb/roles/Kconfig
-> @@ -26,4 +26,13 @@ config USB_ROLES_INTEL_XHCI
->  	  To compile the driver as a module, choose M here: the module will
->  	  be called intel-xhci-usb-role-switch.
-> =20
-> +config USB_HS_MUX
-> +	tristate "USB High Speed connector multiplexer"
-> +	depends on USB_ROLE_SWITCH && MULTIPLEXER
+diff --git a/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml b/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
+index 3da0fe532e74..893081907ce5 100644
+--- a/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
++++ b/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
+@@ -94,6 +94,20 @@ properties:
+       - const: lpg_chan_sdam
+       - const: lut_sdam
+ 
++  nvmem-cells:
++    description:
++      The same SDAM modules as in the nvmem property, described by the cells
++      covering the whole memory of the module (128 bytes). It has to be used if
++      the PMIC provides a single NVMEM device for all of its SDAM modules.
++    minItems: 1
++    maxItems: 2
++
++  nvmem-cell-names:
++    minItems: 1
++    items:
++      - const: lpg_chan_sdam
++      - const: lut_sdam
++
+   qcom,pbs:
+     $ref: /schemas/types.yaml#/definitions/phandle
+     description: >
+@@ -165,6 +179,8 @@ allOf:
+       properties:
+         nvmem: false
+         nvmem-names: false
++        nvmem-cells: false
++        nvmem-cell-names: false
+ 
+   - if:
+       properties:
+@@ -177,6 +193,10 @@ allOf:
+           maxItems: 1
+         nvmem-names:
+           maxItems: 1
++        nvmem-cells:
++          maxItems: 1
++        nvmem-cell-names:
++          maxItems: 1
+ 
+   - if:
+       properties:
+@@ -190,6 +210,18 @@ allOf:
+           minItems: 2
+         nvmem-names:
+           minItems: 2
++        nvmem-cells:
++          minItems: 2
++        nvmem-cell-names:
++          minItems: 2
++
++  - if:
++      required:
++        - nvmem
++    then:
++      properties:
++        nvmem-cells: false
++        nvmem-cell-names: false
+ 
+ examples:
+   - |
+@@ -306,3 +338,22 @@ examples:
+         label = "blue";
+       };
+     };
++  - |
++    #include <dt-bindings/leds/common.h>
++
++    led-controller {
++      compatible = "qcom,pm8350c-pwm";
++
++      #address-cells = <1>;
++      #size-cells = <0>;
++      #pwm-cells = <2>;
++
++      nvmem-cells = <&lpg_chan_sdam>, <&lut_sdam>;
++      nvmem-cell-names = "lpg_chan_sdam", "lut_sdam";
++
++      led@1 {
++        reg = <1>;
++        color = <LED_COLOR_ID_GREEN>;
++        function = LED_FUNCTION_INDICATOR;
++      };
++    };
 
-[Severity: Low]
-Should this select MULTIPLEXER instead of depending on it?
+-- 
+2.47.3
 
-MULTIPLEXER is a promptless symbol in drivers/mux/Kconfig intended to be
-selected by consumer drivers, so depending on it hides USB_HS_MUX in
-menuconfig and drops it in olddefconfig unless MUX_CORE or another mux
-consumer is enabled.  The dependency on USB_ROLE_SWITCH is also redundant
-here since USB_HS_MUX is already inside the if USB_ROLE_SWITCH block.
 
-> diff --git a/drivers/usb/roles/usb-hs-mux.c b/drivers/usb/roles/usb-hs-mu=
-x.c
-> new file mode 100644
-> index 0000000000000..32e90bb2a5b7f
-> --- /dev/null
-> +++ b/drivers/usb/roles/usb-hs-mux.c
-
-[ ... ]
-
-> +	if (selected >=3D 0 && selected !=3D mux->active_port) {
-> +		if (mux->active_port >=3D 0)
-> +			mux_control_deselect(mux->mux);
-> +
-> +		ret =3D mux_control_select(mux->mux, mux->ports[selected].state);
-> +		if (ret) {
-> +			dev_err_ratelimited(mux->dev,
-> +					    "failed to select connector %d: %d\n",
-> +					    selected, ret);
-> +			mux->ports[selected].errors++;
-> +			mux->active_port =3D -1;
-> +		} else {
-> +			mux->active_port =3D selected;
-> +		}
-> +	}
-> +
-> +	/*
-> +	 * The controller's role switch is asynchronous but idempotent for an
-> +	 * unchanged role: a same-role move of the data path only flips the mux
-> +	 * and does not reinitialise the controller.
-> +	 */
-> +	ret =3D usb_role_switch_set_role(mux->ctrl_sw, selected_role);
-> +	if (ret)
-> +		dev_err_ratelimited(mux->dev, "controller role switch failed: %d\n",
-> +				    ret);
-> +
-> +	mutex_unlock(&mux->lock);
-> +
-> +	return 0;
-
-[Severity: Medium]
-Should usb_hs_mux_set_role() abort and propagate the error when
-mux_control_select() or usb_role_switch_set_role() fails?
-
-With the default MUX_IDLE_AS_IS idle state, mux_control_deselect() leaves
-the data lines routed to the old connector.  Falling through to
-usb_role_switch_set_role(mux->ctrl_sw, selected_role) after
-mux_control_select() fails drives the controller into the new role while
-the physical lines are still on the other port.
-
-Returning 0 on either failure also leaves port->role and mux->desired_port
-diverged from hardware and causes the role-switch core to update sw->role
-and emit KOBJ_CHANGE as if the switch succeeded.  Additionally, when an
-inactive port updates and neither selected nor selected_role changes,
-forwarding to mux->ctrl_sw still triggers unnecessary callbacks and
-KOBJ_CHANGE uevents.
-
-[ ... ]
-
-> +	if (mux->ctrl_sw) {
-> +		usb_role_switch_put(mux->ctrl_sw);
-> +		mux->ctrl_sw =3D NULL;
-> +	}
-> +
-> +	if (mux->active_port >=3D 0) {
-> +		mux_control_deselect(mux->mux);
-> +		mux->active_port =3D -1;
-> +	}
-
-[Severity: Medium]
-Does usb_hs_mux_cleanup() leave the USB controller stuck in an active role
-if the driver is unbound while a connector is in USB_ROLE_HOST or
-USB_ROLE_DEVICE?
-
-Once both port role switches are unregistered, connector drivers can no
-longer clear the role through them, and a later rebind selects connector 0
-while the controller is still running the previous role.  Resetting
-mux->ctrl_sw to USB_ROLE_NONE when a non-NONE role was forwarded would
-avoid leaving stale controller state without disturbing probe-failure
-unwind.
-
-[ ... ]
-
-> +	if (mux_control_states(mux->mux) < USB_HS_MUX_PORTS)
-> +		return dev_err_probe(dev, -EINVAL,
-> +				     "mux controller has %d states, need %d\n",
-> +				     mux_control_states(mux->mux),
-> +				     USB_HS_MUX_PORTS);
-
-[Severity: Low]
-mux_control_states() returns unsigned int, so the first format specifier
-should be %u rather than %d.
-
-> +	ctrl =3D fwnode_find_reference(dev_fwnode(dev), "usb-controller", 0);
-> +	if (IS_ERR(ctrl))
-> +		return dev_err_probe(dev, PTR_ERR(ctrl),
-> +				     "failed to find USB controller\n");
-> +
-> +	mux->ctrl_sw =3D usb_role_switch_find_by_fwnode(ctrl);
-> +	fwnode_handle_put(ctrl);
-> +	if (!mux->ctrl_sw)
-> +		return -EPROBE_DEFER;
-
-[Severity: Low]
-Can this defer probe indefinitely if the referenced usb-controller node is
-disabled?
-
-fwnode_find_reference() returns disabled DT nodes, which never probe or
-register a role switch, so checking fwnode_device_is_available(ctrl) and
-returning -ENODEV avoids permanent deferral for both this driver and
-connectors waiting on it.  Using dev_err_probe(dev, -EPROBE_DEFER, ...) on
-the deferral path would also record the deferral reason in debugfs.
-
-[ ... ]
-
-> +	fwnode_graph_for_each_endpoint(dev_fwnode(dev), ep) {
-> +		if (!fwnode_property_present(ep, "usb-role-switch"))
-> +			continue;
-> +
-> +		ret =3D fwnode_property_read_u32(ep, "mux-state", &state);
-> +		if (ret || state >=3D USB_HS_MUX_PORTS) {
-> +			ret =3D -EINVAL;
-> +			goto err;
-> +		}
-> +		if (mux->ports[state].fwnode) {
-> +			ret =3D -EINVAL;
-> +			goto err;
-> +		}
-
-[Severity: Medium]
-Do these error paths leak the fwnode reference held by ep?
-
-fwnode_graph_for_each_endpoint() holds a reference on the current endpoint
-until the next iteration, so exiting the loop early via goto err skips
-fwnode_handle_put(ep) before ep is stored in mux->ports[state].fwnode.
-
-[ ... ]
-
-> +	for (i =3D 0; i < USB_HS_MUX_PORTS; i++) {
-> +		snprintf(name, sizeof(name), "%s-port%u", dev_name(dev), i);
-> +		desc.name =3D name;
-> +		desc.fwnode =3D mux->ports[i].fwnode;
-> +		desc.set =3D usb_hs_mux_set_role;
-> +		desc.get =3D usb_hs_mux_get_role;
-> +		desc.driver_data =3D &mux->ports[i];
-> +		mux->ports[i].sw =3D usb_role_switch_register(dev, &desc);
-> +		if (IS_ERR(mux->ports[i].sw)) {
-> +			ret =3D PTR_ERR(mux->ports[i].sw);
-> +			mux->ports[i].sw =3D NULL;
-> +			mutex_unlock(&mux->lock);
-> +			goto err;
-> +		}
-> +	}
-
-[ ... ]
-
-> +err:
-> +	for (i =3D 0; i < USB_HS_MUX_PORTS; i++) {
-> +		if (mux->ports[i].fwnode)
-> +			fwnode_handle_put(mux->ports[i].fwnode);
-> +		mux->ports[i].fwnode =3D NULL;
-> +	}
-> +	return ret;
-
-[Severity: Medium]
-Does jumping to err: drop mux->ports[0].fwnode while mux->ports[0].sw is
-still registered?
-
-usb_role_switch_register() stores desc->fwnode in sw->dev.fwnode without
-taking a reference.  If registering port 1 fails, the err: loop puts
-mux->ports[0].fwnode before devm runs usb_hs_mux_cleanup() to call
-usb_role_switch_unregister(mux->ports[0].sw), which dereferences
-sw->dev.fwnode in component_del() and device_del().  Removing the fwnode
-put loop at err: and letting usb_hs_mux_cleanup() handle teardown keeps the
-reference alive until after unregistration.
-
-> +static void usb_hs_mux_remove(struct platform_device *pdev)
-> +{
-> +	/* cleanup runs through the devm action registered in probe */
-> +}
-
-[Severity: Low]
-Can usb_hs_mux_remove() be omitted since platform_driver.remove is optional
-when all cleanup runs via devm?  Similarly, platform_set_drvdata(pdev, mux)
-in usb_hs_mux_probe() and the errors counter in struct usb_hs_mux_port are
-never read anywhere in the driver.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227020050.6791=
-34-1-xiaqinghuan@mail.ustc.edu.cn?part=3D3
