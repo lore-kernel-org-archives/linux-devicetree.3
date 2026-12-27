@@ -1,85 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798387867;
-	b=x7HMMen1Gc4pekfwgkUHXjVhte8ZzveEC0iEqdcj/T/GEtYjN+O2QgZkMGcL3cnQOsPY
-	 WsYA9hTC6U//lMDp/bMnW09EhejFqNvdA29MTgFshu3f92E4hXO7wBEVBkqRXvW8nNYZV
-	 rMD8Ym9V8vfgTDsk6jE2JsM4iuOxAkinwgeCM5IouAeaosMGTN+x9a+ahdNFzINsvjJvg
-	 GOmRwfo74tt8SBD7qT/aOsQ6do+cvIrf2Y8ltur6tJHbQBO1rI2ELmjwLYVUSTRtzO86U
-	 gAs7SCSE1GIMKly8kwT+TMhM0evYF8TFVPVB1no/VxKIx2FICPlOyDdBUeNtyI/lSsw==
+	t=1798388051;
+	b=Pp0G5je5DbN/nWbUGkA55a06S/dprx1qgw09wmD150Vfxkxx1XfsPlLn7VhcTDFNxcCf
+	 7YjwFcBrHe8KMV3Xywljm7G88wmCLEXLmKvIf5FfDNeOG8KUSCLdNOaWAecu/QbR/jf4o
+	 luj7V4LamVW0WPGH+81ClkSyMGtV2Eg/CC7r/Wmf0MlL76kkpJFH9KpZC6dwS6bkx4qjV
+	 2ZtuYg86KuD/fY1nsEmJGpvpvN7z9YGM5vyVn3d1IJFUuK5l6GIJapZeQorh5O4o/Ei0P
+	 nBfBfSoFqdJwnhmZH2sJ6ssJ/lApBm91093AhtCE4czN7lkaoRbrRX4ZYLmV9se2dRw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798387867;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:MIME-Version:References:In-Reply-To:Reply-To:From:
-	 Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=g+KkOiOaXLGMy7AwfgBeeOxgvkOd+v0R1NC8SXbh6J0=;
-	b=GgNMaB0nB13ZBmuBD8A81yIR6SLdmi13o7fxDlhe6mFKhtwDPPkpXxJIyk0tHgyds2rc
-	 F1Z2Kv81VIqrufiptlOBhkNFWsz/xW93SFEFnKdzRfffWAPrzoxeoyEKlNwucdhCaLYAS
-	 O/iWFZDNS9sHva1L0fgcm3stjtuipIiWEFdqnR6I5WqygFbDi3hBHD47bTPTlx/xVWpyk
-	 lT9G9ltsbrbAKsiZU0El7US+YNyIUuwg7HOvTdnnY710oIi1jthPjJaAilGjRjqzhpqzN
-	 L7GuPSEGdndf3XPFE3gGx0SdcuwHqoVkFs5OPgKrKM3a6sXBAn1vpHJDqeJ3GVXlF2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798388051;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=1Y3WrFknVlUJgTxUTl8tE+spVym7J1sGRPlTtZX8nf4=;
+	b=dVJYzcT28bsLiBFtNQjNJz/bv6URTtGXv5br2OCN9+J+bAmG9ZLFdkL0n1pWhvn7Z1zt
+	 wFTuoBy5J2DrCt5J01iLBsOHpP/hGUA7NeoI2viaigXHOGVbk6wP17ZnQ28eiEh/zeM9F
+	 EvQVCbhE2EpxA88nYZcv+8ZzKwRacza4PbgNPq5h+BAjsVxQNqQheBkPJW/myH70ZIvUv
+	 PyZ+EB4Td0XnNDLR48VUgZyXvzOZoKUEACTf0zpfbjEvlvbqroIXw+//IF+rJ2TWpIQJ+
+	 H2bV+iBoLOYEuhMWa+56iLU6KG/qf4Z7UPUlWA/ov1lnIGKEtFfJnFcSC9Q02Goflcw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=danga.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0OrnuPR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19963606A31A
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 16:14:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0OrnuPR
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798388050;
+	b=gU1G+C0hi9MgaKcaMWfIgCrsm7pZGbArYCrSL8zuoK69WhigR4/reLjzJDN9lxx5UTWr
+	 e5J9Lw6cYyaWU2LEYavUQjRl2laBma/t0gh9fu3b8mh4scYA1KgBSc65oXHah9zg68mSY
+	 MlkZAREJxnw4/SWENrPXXIppWAHyoP1tn7M3bG3bkSELgrteqj4+k5lQQQVV4FxJxBZE7
+	 KOJpNoJ6p1Dcd5IV5D0IveBkWAjPrjAMTx0WWcLIYPIvd4GFg1mYgh1U6vkDrL7jpFMGP
+	 WA0QtVPC7vi8d5Io+VjsqA5tq8BJh/NehEogZf3zOu9a9IFtibuKfKxlVOOUw7UP7LQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798388050;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=1Y3WrFknVlUJgTxUTl8tE+spVym7J1sGRPlTtZX8nf4=;
+	b=ltpW6NOctW6jTmbdXmMK79JhH+x3Y6OCrXw91wdKT3k2JRQfIEE6x/zevG95LtNhEolP
+	 lgFBc5g3/+8J3j60h6nV2sIRi0RyhrG5GHF0FcFmA1hbgBQmTHThTp3auUi5/sIxu+XZE
+	 /0Ek8VYA91KUX16c4cbTO8GCWAKP4yauLWeJyf+bNiiCRlEhl+WeIWtVTRnnX24awX5MD
+	 55pRInwJWkmrCooP+Fu5FiYwO27fuhhQGoZdpj5i2muFFXvodnkfh9cdceBhLZDN0IOd8
+	 WTiK006ZYfxnLIqFGu7P40wpC8tMgKEz+ARSLXjmpyzFzLHHLOQ95u9qOzDsDXAILkQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C7F606A31F
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 16:11:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64C7F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=danga.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-681d866374cso4366928d50.1
-        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 08:11:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798387866; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LU3N6h4VXi+4OFLv7MaSWxIqky11v5JFT01jp5t+hCcQqE7w4CJPo0V5JY0rMdn4Hf
-         rAKr633kD3ZzsFHRDp4C4Bhuwnbh7XSv957mxYiYKO2VLBZ7MiXPL8ir4+Ah9b2MUSE3
-         RNmP0sIXd1YnZt7etHYS8OV3gXmP3ZTOLTMvupONnoOos8vfrLwjBpqJNMc0qFbXovSa
-         qeo62DzXH44SYQ5b3qsPimI5S7cpEv1epkMOZEVJmh/oRhg5MAbt83LHoJ3uIM2rk+im
-         0Bf4qIEO6W8KYoOmeWtoN7ku9R2BUU4R8yS1uzoIaGS1FqeSoOWjOrtnA7dTT0RXm3D7
-         8/Bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :reply-to:in-reply-to:references:mime-version;
-        bh=g+KkOiOaXLGMy7AwfgBeeOxgvkOd+v0R1NC8SXbh6J0=;
-        fh=Je5kR1NTo06qX7nR1XixkCUPJHMVSJVWU42vj/FymPA=;
-        b=ZNq+w8Bvs3p9/b769Z4BcpnRc0fRCuBmxCcCjrIL3VgBaKIYeWRXE2tPabNMKTKHW5
-         bx+q2EwAHWJ3u6EPJbuyS/2lZixiJrZq/2zucw9WWHU91lqt3HEzvI/uLUjNPi4ufRI0
-         2GMQs1u3RuQtj8TXul2vHoZZ4kib/p5Di96Xpqq2n5fUOUPkVKZ749yje4Z59rydM+39
-         TjkTI38pMw0sv0w4a3ZW+e6ADiRJ4WxC0qWVnn2tR8bK4VzpEROtPoI6/tlW7W+h3FZ6
-         IpQDMMq3VRdxRNyTpPHjpPnjMn7kaVoJg00eH5j4mW/KkehwFTkRh/CfMMmPjVyoQ8gF
-         /11g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798387866; x=1798992666;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=g+KkOiOaXLGMy7AwfgBeeOxgvkOd+v0R1NC8SXbh6J0=;
-        b=HZyH//oonmcegh2geclBEyRIVK2Y4LAQkBi+CbcOLEONYExtMvRa9pxFxodXL+DwW7
-         pd73zs0r2XMTfpEFLqQ99ITguKRbWlyk8YEeHSuw3MDvd/BTDrGy+Zi7kNQo94qhPUN/
-         p17xwILbu4Mw6hx1HW8jaXIpzVPq9ER93+7U9pGXpZc7ES3vM9zYEF3J/rD82lEDbiBK
-         7kxPs8x8buSg1Z5NjIFH5eriSHkKmFpNLLUWTl8DjHpsBRywzrTFNPOA05lSVb03u6Yh
-         R+i7z4e0iQNRWSPSdovN5gADXHbBdKG9mxvdJi7AjImjfKvRjpBwnmO1kdYM/QGxKO/P
-         HxVA==
-X-Gm-Message-State: AB4q+uE//Vd9lubIXdQbWPCVPwstQDtSxqsvuorPTdILRB6MrWA1j0Cb
-	xDi62uNmWLbZGB+nMyiESrFIMc9J9Gs5GcctBu5wE/QmMg9KZ8GKtuq5LIUmTkss3e19/xKP/p5
-	h1NKJtLrQtnt66kPgju+BS6Xa0GhzYcb2AVHs
-X-Gm-Gg: AZFdTZezmQhJCDuhVbFKspU0EtuPO4pHkVpxAHhzFoBrO5VaqvHdLNhpJiG+Gm5VSsO
-	SUJ8SSWv7PJOqXqwo3eo3HKxtcCvtL8+ORrtR+XHILXCi+zYAGXQehIzqKo7Ax6CrfSVlnXxmnj
-	rhHTcgpu37hUEGzxpwi4yUc8g5pyqiCZkzf3uTPo/tZWFn7sKAii+/fD8e6Z8WuuqhEfBFrGbNj
-	jRqONq7vJlMU3u0UWatdKwFsz3YQPaNkeJCBtLcDJ6PXlOU9agEC/T3tWbfNqfUvyUyGNSDRS0w
-	kZRL/LZ0O/qrjI0rW9nsfLjvIBmHsoXiUx1v1MX2lOwT5fAJAnD4mX234oxbEbThVL996tOJrKJ
-	45i/O/S8thlo/CLsGYCU+ui26qsp51GdEcxnTCFsRaAFbG+IJdmNbcyIvITUUTTPqzKJL7k6CqP
-	svOmqqh0ehD04h1MmJ1ShD11TINP+0SBg+RrYLpQhbFCO1lw==
-X-Received: by 2002:a53:ee5b:0:b0:681:de00:849b with SMTP id
- 956f58d0204a3-68208c1883amr4707742d50.34.1798387866237; Sun, 27 Dec 2026
- 08:11:06 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2A7C31F000D9;
+	Sun, 27 Dec 2026 16:14:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798388050;
+	bh=1Y3WrFknVlUJgTxUTl8tE+spVym7J1sGRPlTtZX8nf4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=T0OrnuPRAGZeFdqWIuBLj0a7pNOzAQvyh9gC356OISEzOYe/aWsNgXjqoBOx7mms0
+	 VzGTEmpIp+7JpOP6rNiK4YWO65OseHxQfbIDX/glwG5wWG7UUYDJCFOlHH+y5v05IF
+	 1pq72TL7zuaS3jHharEnyA8fXNnR5mzNDReg9l2v+qHyhmqGaPx7Icwt2Uv3QeYua7
+	 pIayzq6MzJdkSleRpV/JOGz4kLOBZicDwDgsY60WFY1K5wTHw4boEHEfpCPnNkK1GP
+	 OXn0+YllLUbmDq+S0qpXvc6RfEBITO2tjadF2bE5cqMS3Bvth/Dti+/1fAAtaFLfb2
+	 0iB3BSSNuX4PA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AE3E95813F;
+	Sun, 27 Dec 2026 16:14:09 +0000 (UTC)
+From: Brad Fitzpatrick via B4 Relay <devnull+brad.danga.com@kernel.org>
+Subject: [PATCH v2 0/3] drm/rockchip: vop2 endpoint ids and NanoPi R3S HDMI
+Date: Sun, 27 Dec 2026 16:14:09 +0000
+Message-Id: <20261227-bradfitz-vop2-endpoint-interface-id-v2-0-5b0e8bfa7c11@danga.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,31 +83,98 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227-bradfitz-vop2-endpoint-interface-id-v1-0-e8f250e11f17@danga.com>
- <20261227-bradfitz-vop2-endpoint-interface-id-v1-2-e8f250e11f17@danga.com> <sashiko-outbox-289654@kernel.org>
-In-Reply-To: <sashiko-outbox-289654@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAFE5MWsC/5WOQQ7CIBREr2JY+w0QK40r72G6oPCx30RoAIna9
+ O5CPYGLWbzkZWYWljASJnbeLSxioUTBV5D7HTOT9jcEspWZ5PIkpFQwRm0d5Q+UMEtAb+dAPkM
+ NRqdN84GL/mjl2KtOKVab5oiOXtvKdfhxeo53NLlVN2OilEN8bzeKaN5/i0UAB+yd7DgK4YS62
+ HpeH0x4sGFd1y89LAPC6AAAAA==
+X-Change-ID: 20261227-bradfitz-vop2-endpoint-interface-id-0184d2b87577
+To: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+ Damon Ding <damon.ding@rock-chips.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ Brad Fitzpatrick <brad@danga.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798388049; l=2665;
+ i=brad@danga.com; s=20261011; h=from:subject:message-id;
+ bh=qHzsrurOkyHpcqyGdH/bp/e20mE+TqWnMUhyDbnqdd8=;
+ b=U6nxPXgNl1xNJtD94TFEK+Uo4go/1viWLm5I2aTjp0rAHeB9E2Xclcri2TmD79m+93pDm1Sq1
+ DHtiD9vXpcFAkTDGppKDOK4DK1X//gsGrI4kyb7Nsolj+Hkn+CsHvFj
+X-Developer-Key: i=brad@danga.com; a=ed25519;
+ pk=RL25YdOUenVJzQaiZDrw/Aqu9ZEwUQBon30yMHGsIKY=
+X-Endpoint-Received: by B4 Relay for brad@danga.com/20261011 with
+ auth_id=2018
+X-Original-From: Brad Fitzpatrick <brad@danga.com>
 Reply-To: brad@danga.com
-From: Brad Fitzpatrick <brad@danga.com>
-Date: Sun, 27 Dec 2026 08:10:53 -0800
-X-Gm-Features: Aa3M54pCb55-CZ-n0BcdxhKtqw42mRqiRu1Jw2MZNuJmeL-OfH8YV6a1zADRcHw
-Message-ID: <CAKPOmqNPHzrbcEyZgcbA_0WYfO2xgawy1UMFWT4kDHBU7joYPg@mail.gmail.com>
-Subject: Re: [PATCH 2/2] arm64: dts: rockchip: enable HDMI on rk3566-nanopi-r3s
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	robh@kernel.org, conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 27, 2026 at 7:38=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] arm64: dts: rockchip: enables nonexistent HDMI on NanoPi R3S
+Two related pieces from bringing up HDMI on a NanoPi R3S (RK3566),
+whose board dts ships the port disabled with no endpoints.
 
-Good bot. Indeed:
-https://wiki.friendlyelec.com/wiki/index.php/File:R3S_compared_to_R3SLTS.jp=
-g
+Patch 1 makes the vop2 binding require the output interface id on
+video port endpoints, so an accidentally miswritten zero reg fails
+dtbs_check at build time. (Which is what bit me while trying to write
+an overlay until I wrote patch 2 in the series, leading to mysterious
+port mux timeouts that look like a VOP2 timing bug.)
 
-I have the R3S-LTS.
+Patch 2 adds a new NanoPi R3S-LTS board dts, because the
+original R3S has no HDMI port at all: only the LTS revision does,
+per FriendlyELEC's own revision comparison. The shared dts is left
+untouched. HDMI video and audio from the LTS wiring are verified on
+hardware.
 
-I can send a different board dts file for that in v2.
+To: devicetree@vger.kernel.org
+Cc: Shawn Lin <shawn.lin@rock-chips.com>
+To: Sandy Huang <hjc@rock-chips.com>
+To: Heiko Stübner <heiko@sntech.de>
+To: Andy Yan <andyshrk@163.com>
+To: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+To: Damon Ding <damon.ding@rock-chips.com>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: devicetree@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: Shawn Lin <shawn.lin@rock-chips.com>
+Changes in v2:
+- Reworked the NanoPi R3S HDMI patch into a new NanoPi R3S-LTS board
+  dts, after review pointed out that the original R3S has no HDMI
+  port: only the LTS revision does, per FriendlyELEC's own revision
+  comparison. The shared rk3566-nanopi-r3s dts is now untouched.
+- Added a rockchip.yaml compatible entry for the LTS board.
+
+Signed-off-by: Brad Fitzpatrick <brad@danga.com>
+---
+Brad Fitzpatrick (3):
+      dt-bindings: display: vop2: require the output interface id in port endpoints
+      dt-bindings: arm: rockchip: add NanoPi R3S-LTS board
+      arm64: dts: rockchip: add NanoPi R3S-LTS board
+
+ .../devicetree/bindings/arm/rockchip.yaml          |  5 ++
+ .../bindings/display/rockchip/rockchip-vop2.yaml   | 18 ++++++
+ arch/arm64/boot/dts/rockchip/Makefile              |  1 +
+ .../boot/dts/rockchip/rk3566-nanopi-r3s-lts.dts    | 66 ++++++++++++++++++++++
+ 4 files changed, 90 insertions(+)
+---
+base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
+change-id: 20261227-bradfitz-vop2-endpoint-interface-id-0184d2b87577
+
+Best regards,
+--  
+Brad Fitzpatrick <brad@danga.com>
+
+
