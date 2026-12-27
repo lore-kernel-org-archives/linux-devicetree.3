@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383121;
-	b=di+E2QlydkHn6SDTtDGnfbp54bgaDkkvv2QvnTSwuUXv8l1osR2SXgQ6xfhqLlmZw040
-	 Co8Lh/kI5s9pAKEsSPvtn7VujESn0+eAJ5p7HR6oTA4OJO4f/4tf0mYM760AQDXrDTled
-	 X7nx9L+vFaw1+4fw2KilrgGaHH972O81s6EBMU0eplDEMpTMTgIU9M0OuxD8qnFlGEWhB
-	 SCLhAbndPr/G+pPquGZZSaS9uJNc99UfEr5LcPsT6Egb0igBaCEg0zV/ReNqmVslUQ9J4
-	 nmpNUGpsqHrPwWGZ3s3LBOMwtTOIkidVMeFynCPeDjxzaJjtIkjz+WGc6ivggZTWYBQ==
+	t=1798383122;
+	b=Lf7/D6HiiHgir3cgj7LhJYZxur1zR9w8NixWoUzilT1Bq8/6e6fRVTp9Y/xwiyWV1UT3
+	 tcsJyucvFOuqs16T04/V8JNqX12WNXWAEjcje67mcX7bxfI3i/Z5oBAI9QEBA9bJZbgJi
+	 hzHHvkfsktX62plPXRDhV65307IZZcu+pNeULFfL4L6lShOoUf6M19/ZreTHWVLajhrTY
+	 sgqrZCAXyAxdCj9LsEy8vxbyKTVHCYg/9ZpXYZqFQYR0VZcVzA3Uw/rAkPy+KzqB6jnTk
+	 JUVOqT+/yC9cFqYfhkJM0z1s7SRFIuSfHBVQNwfTxbxaem9R0MwDKsWLXzPu2U4DneQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383122;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IEw4dbgoCApwoPssvVICYMvsedowJftJhEk2Rv5wj2E=;
-	b=xuwkjMPULQITm+nuNAYgdmdoZua78+CvwWzs90gxwK9zdP0nAkVmOwslmuQcnKV77VxX
-	 zYY9hUoNNhK11OgUEMve8Kutp3fjPmrhKdpC4K05xUNdIK5zh3gP5eo/C+yWKA3KacQh2
-	 WHlfvwczkao4nrUP8Mr6modfgY2+LZm4jgDVLaniMDIKeKFYxLFAQyTFlzCIiXDIa4vvK
-	 xja+gDlouWxn9zz+2kplOUIbopUp0FAE8ZJwxXQXUCxmyYX1S8vk+rT17LEisJKb1PIEU
-	 EzD3Fi2YGY+xcTSaSp9PyOj6BusOqJgxz4f+NvZOOqIb+EY3fELNY053D6wCVCr1o1w==
+	bh=WkJLYtqTatro7YRDGfV3oKvbDAJOHlQYKGlce9snerM=;
+	b=O12uswDefIFXe1m//N/PK3LwZ4DPiFss9Y4Zg8eIZAgXT3lZt1DxGr3zjnlXIAOSQ6Qv
+	 CWpvRXyfo1J1OZ6cgrbkg6/5jh0S6s8a09zM05K6M6WJ4XMP+zRnpogyvfzmlRlOb4/oI
+	 gxM9CgvgD/s7zuz2Lkn/mof/omL9GC/bZ5hny33eyoGQ7roPTx44GdAcigdOMLeD/BhZm
+	 FdVkqpPiTip+mgiI17fOcdmMlDFUhkvenSwHd8w9hNHPGqKGoqwIFBd1/j/WIHw6OVDEU
+	 dyhzq60kfvAfGfrXzjFMnUFyYlkL5KbZ3jKl6mL7+UgqEs7a1Gnag7kJb3PP2ysNO3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WAzpRd2B;
-	arc=none smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zb+XT7aN;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C0AD606A682
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 14:52:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C0AD606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526CF606A682
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 14:52:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 526CF606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WAzpRd2B
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-926505c05cbso36046066d6.3
-        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 06:52:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zb+XT7aN
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-954596b8e8cso512890785a.0
+        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 06:52:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798383120; x=1798987920; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798383121; x=1798987921; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IEw4dbgoCApwoPssvVICYMvsedowJftJhEk2Rv5wj2E=;
-        b=WAzpRd2Bewn/yUGtOSOXYUiTfN5z1O5FoQeVzGgtej2Kpi/JGbS10nVpGXi1PiirTX
-         wPOJc2ERP31PzhP7bdMc9bFFU+IVzMjrgbKOQtIYnrb85q1jTI5nPwW+3b460Gt8LqRV
-         tU37MLw6SOtGK1gpH6uxjHTYuza4gOMxmQklMXfhr0Yvka5V+lI9AQ2KHtajc5AEIJs3
-         TLjkMHzyL00k7m5e8DfU/dYqyTD68byXcHAF0yPFwStUhGbPof8i5j1KpB1XVLB67jaE
-         YUhm9KhrckqcUW62VF4WvepNU3jDMZ+R3OsdGwcDBFCBofq7XWLGWeJKFvI3vmQL6ulE
-         Ci8Q==
+        bh=WkJLYtqTatro7YRDGfV3oKvbDAJOHlQYKGlce9snerM=;
+        b=zb+XT7aNgwyvBs8AsVPu7gfTypg01OIvrjg3VXz3bzfpDpllvCSUzYf01uJSYiSzqK
+         uF1C10Xf7E4g6X4SeOdwS4kgJftEnKprk+ugNwAkieXgNRxlLAoBpPbA6kquigScOGfd
+         aYvTr/ODZGavia9Jk4+51LevKtUPU4h1ABoNvDhjdz1YjKgOFRRbaM7Y+koLhGmWGfLA
+         F0P8C+kzESCVN/YUPnfUW5/8GtH0uzNEvKWZeYYTyx2t3zuZD1NcYv3wVQGDCDUusMrK
+         vrdXGzCWjcva+2xSvWNFZksog+P3CZTifhwoSd0OUOzM9JqXDgKv7VhW1VbPqCIzRMth
+         hrFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798383120; x=1798987920;
+        d=1e100.net; s=20260707; t=1798383121; x=1798987921;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IEw4dbgoCApwoPssvVICYMvsedowJftJhEk2Rv5wj2E=;
-        b=cD0PlqexxvLHCwJatacx/xRLlcLyo6J4vtHmLyBreAe2pGPbr3ek27nagFXvXBOQUB
-         dWHGh9TrQ3tu2JGpDgdV5za2thRAxW0Ca64JhMML3+NVAwRxy3SjxozoXJEWYXrR20WC
-         rXRT+XpdwIAAatOtGvyiSnYNozs1A2Z1SbGToo6PfAZT0Zhqjcmnx3mY/qcExkS2Op7N
-         0hmcGWUoUPRQ3yfw/XsI6ufF+3J+cIAFJKNv91YGHIfWU5meL/XgJqD6NtbS0wLU5nkv
-         /SMqVEuLtawu0AHH1qPCqlyQYcOeLSwPFIXUusZmOdIgVzpG6uEtwtqKhOpdcuS04Zte
-         qIRA==
-X-Gm-Message-State: AB4q+uGEsjC6xrimm7Od+P4mkQHly0ge2vr6PviGB/8tQ3gBsAO4JP3T
-	DH+hnDlzcshq6WS9q9MB6ob9VYRRF7dS381eYavqm7uQV1QY25sZsQEW
-X-Gm-Gg: AZFdTZf8NF9rWN8puN9F7QsO32pnJWsnryjabGa/9APFajLIxgJSTpEXXmJfqjHWLmI
-	qqhyAh1LMHFW06FDzmox4deCWo2ZPEMTffH6UzQZq2s+NTtGz2V5AnmAgz1oKuX5JPftgGbu8qo
-	S930VRDKP+q1rsdO3eq8wAKCRTb/O0lpImkdgXeka19vTkFqqS75ydUnUTZfnJ2SKaEk0gii1Zi
-	ibNFY9OauqJTlmIbZapptygceXHU3IzJ70VGqSPy9Uy4EqziLFi4vOmsseHSVI0o1cy/aFEAsvB
-	O6UfLhziqVjDU6cq1BUD7nD6bDzsBCBd0iLfqAjdBfOqfb7NzbM7q4LApQn7l0HZJ2y16JKECkB
-	XPB7jzozVmLZPvQIefBOjRQOc+YjSSouLuz74pRFxQoa0FWntkHSPAw3jmLm2dmGMxtm0384Gm0
-	1GzQG5CSuNQGrcSu9nPn/FS1LlfnUDORBSfDYbWpOJ5Q47zWPwhNw2cIU2AU7S2qLCFRqb8tXmK
-	1wvsPTBsZVkuJxeT4BiWwY7MJBaE/0fk1SI8xh1JY9zSuLHW0kcwIfrbYM4ZN59dzaI3wHi6DH6
-	ZbO9X1YpCK+zAm6QPVmseLHS2/9ScNBWZ/NDeFyjxgaJXCqR0veXQ6Ib8WDVs1ztuFfzRKX+hS5
-	Q8ITOnYgLCKRSyZC0CvFhoAaMWZZgm3LWtmU3Y/KeukPmybDP3us=
-X-Received: by 2002:ad4:5dcb:0:b0:926:5ae5:6828 with SMTP id 6a1803df08f44-9265ae56987mr185291456d6.10.1798383120236;
-        Sun, 27 Dec 2026 06:52:00 -0800 (PST)
+        bh=WkJLYtqTatro7YRDGfV3oKvbDAJOHlQYKGlce9snerM=;
+        b=qM4aWrK1SEKnIQzd+rrapkTtIlIQIp7NAAVnANO3geFNdDwV4H0B+TERhxq3KuTgw6
+         IWcx46BVdEYteXHeb+FogB7vqJi/zBjyLlumT24/sLGrQv+rBioKGuP/HSde4VsjjGJk
+         OpIGlXi838NtCj/1UHvNo9je/kZJVmd5AFdBswcjv7ANQ8caQUGJ7uTtkvYwkix5f514
+         rNWUpC1Oh13DdBLTB+INbt+xqavGgyXhxQof35qGftUVfbkMAvkHv1QjN3vH2Utke904
+         /pWZjvkB1u4SP/Wi3cBkGg1fUR8QBr3h+blhp5C8M1pP4/FIxhs0BbwZyq6HGRMqsoNm
+         SAVA==
+X-Gm-Message-State: AB4q+uHPQC/FFEzbjCVJzQsj45xO++APFru5iosa+cjiO1l6HYYgpjMK
+	hSqi7BAwsDafE2ZRMAyJ4SI5I0zVz3BodYSQD/eoGF8aAWOtcg44mYxM
+X-Gm-Gg: AZFdTZdXiZ2LIO7FsufaMAz6ximzQTCQ1aUSLFbGk5lhbpHXLWdc0ZYROLmmVqOa3CO
+	5I47jHSuKp9GldZWKlcMeIrOrtA3VdBKBtUldGqooG2zNl090T88Rpf/vmphARoaVf2Y/T/Cvva
+	T9nuyCLki7mvkodE4BSj8Zl1YVXU6x2hSoYbFYCTP3FaqVmuF9ix3/MUtUtaKTCzLJBC/qjQDdz
+	TjL0iwZvWr6CFb26krCLz+lLF2AwokRBU5q4Uv1z0uyaIvjdV7bsxFc3co4VmzvTq602aZPEvhe
+	JaRuiQHhdR1ZRUNuqpbnKQ3FeHn94WEU9QN0zqsFLzSI6lgqeUKK2/wWvh6RUPq8iFK3utEMInj
+	0kWBioXhDkzgISe0dTxwxnxiXKQN0bbjbBbu1JTK4APsWYJqVvZfn3y7Y/1RTId+vuED5+NsNjq
+	TjsdqzDU14rRIoDqlzwaqDCEdjjRmJztA9kWlp2pjE3T5dOQwRXA3OwPQ7z0Vjqg8j72AfkRVzp
+	nz/w8cBtLwbPJ3DsajX2MaVbBl08DjjFpYGSz+ZOmC3gqEKrrbUthuYybVocOtUNxmbDkDiwbHb
+	5QnvK+DiylNZxaQ3TTSBc4Og5j3b2dkQdGsQXBJt73iSgdFMf4TMwVlV2TJEbK+VGbdmykL+aiL
+	O9WLuDUf7tEpCrWmhssYjJhiawohZNtgjhc26br+VG0P2WCgFS9I=
+X-Received: by 2002:a05:620a:3f97:b0:94c:97c2:6e50 with SMTP id af79cd13be357-956292647ffmr3076467585a.2.1798383121169;
+        Sun, 27 Dec 2026 06:52:01 -0800 (PST)
 Received: from localhost.localdomain ([2600:4040:203c:a500:1016:a66c:3ddd:3b5])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247ca269d3sm199071306d6.19.2026.12.27.06.51.58
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247ca269d3sm199071306d6.19.2026.12.27.06.52.00
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 06:51:59 -0800 (PST)
+        Sun, 27 Dec 2026 06:52:00 -0800 (PST)
 From: Pengfei Zhang <zhangfeionline@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Saravana Kannan <saravanak@kernel.org>
 Cc: devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	zhangpengfei16@xiaomi.com
-Subject: [PATCH 3/6] of: Fix refcount underflow in __of_detach_node_sysfs()
-Date: Sun, 27 Dec 2026 09:51:52 -0500
-Message-ID: <20261227145155.70808-4-zhangfeionline@gmail.com>
+Subject: [PATCH 4/6] of: Fix NULL pointer dereference when the parent of a node is not in sysfs
+Date: Sun, 27 Dec 2026 09:51:53 -0500
+Message-ID: <20261227145155.70808-5-zhangfeionline@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261227145155.70808-1-zhangfeionline@gmail.com>
 References: <20261227145155.70808-1-zhangfeionline@gmail.com>
@@ -101,57 +101,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__of_attach_node_sysfs() takes a reference on the node for its
-directory in sysfs, and __of_detach_node_sysfs() drops it. But
-__of_attach_node_sysfs() returns without the reference when safe_name()
-or kobject_add() fail, and __of_attach_node() ignores that.
-__of_detach_node_sysfs() then drops a reference that was never taken,
-and the node is freed under its owner:
+__of_attach_node() ignores a failure of __of_attach_node_sysfs(), so a
+node can be in the tree without a directory in sysfs. When a child is
+attached to such a node, safe_name() looks up the name of the child in
+the directory of the parent, which is NULL:
 
-  BUG: KASAN: slab-use-after-free in of_find_property+0x13c/0x160
-  Read of size 8 at addr ffff0000cb626a58 by task python3/371
+  KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
   Call trace:
-   of_find_property+0x13c/0x160
-   of_reconfig_get_state_change+0x60/0x298
-   of_platform_notify+0x84/0x2fc
-   notifier_call_chain+0x100/0x3a0
-   blocking_notifier_call_chain+0x68/0x9c
-   of_detach_node+0xc4/0x108
+   kernfs_root+0x5c/0x19c (P)
+   kernfs_find_and_get_ns+0x24/0x70
+   safe_name+0x5c/0x11c
+   __of_attach_node_sysfs+0xbc/0x204
+   __of_attach_node+0x150/0x320
+   of_attach_node+0xa8/0x108
 
-  Freed by task 371:
-   kfree+0x1ec/0x580
-   of_node_release+0x1cc/0x440
-   kobject_put+0x140/0x240
-   of_node_put+0x1c/0x2c
-   __of_detach_node_sysfs+0x100/0x15c
-   __of_detach_node+0x164/0x214
-   of_detach_node+0xa8/0x108
+This was seen on arm64 with failslab failing an allocation in
+__of_attach_node_sysfs() when a node is attached with of_attach_node(),
+and attaching a child to that node afterwards. An overlay attaches the
+nodes that it adds in that order.
 
-This was seen on arm64 with failslab failing the allocation in
-safe_name() when a node is attached with of_attach_node(), and
-detaching the node afterwards.
+Do not add a node to sysfs when its parent is not there.
 
-Only drop the reference of a node that is in sysfs.
-
-Fixes: 5b2c2f5a0ea3 ("of: overlay: add missing of_node_get() in __of_attach_node_sysfs")
+Fixes: 75b57ecf9d1d ("of: Make device nodes kobjects so they show up in sysfs")
 Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
 ---
- drivers/of/kobj.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/of/kobj.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/drivers/of/kobj.c b/drivers/of/kobj.c
-index a7386ddd3..8ffa0c61a 100644
+index 8ffa0c61a..7f97e28d0 100644
 --- a/drivers/of/kobj.c
 +++ b/drivers/of/kobj.c
-@@ -170,7 +170,6 @@ void __of_detach_node_sysfs(struct device_node *np)
- 		for_each_property_of_node(np, pp)
- 			__of_sysfs_remove_bin_file(np, pp);
- 		kobject_del(&np->kobj);
-+		of_node_put(np);
- 	}
--
--	of_node_put(np);
- }
+@@ -133,6 +133,10 @@ int __of_attach_node_sysfs(struct device_node *np)
+ 	if (!IS_ENABLED(CONFIG_SYSFS) || !of_kset)
+ 		return 0;
+ 
++	/* The parent could not be added to sysfs */
++	if (np->parent && !of_node_is_attached(np->parent))
++		return -ENOENT;
++
+ 	np->kobj.kset = of_kset;
+ 	if (!np->parent) {
+ 		/* Nodes without parents are new top level trees */
 -- 
 2.47.3
 
