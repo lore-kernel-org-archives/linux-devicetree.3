@@ -1,115 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798375937;
-	b=amT/zonUv6HSzyKgr7vmQnvqKH8a7NXGDMgcYj8nMLNLY1dDviAQ2xkiPE80BTqyxFxr
-	 aH+Wa6MjASNLEakHmiChWOQ8eubWBY87/ceMTHOm+VL1qKUxoEbqAySfQ4OQzxrmFAwIk
-	 4JgSfCsc3Kr5Ce82Oeu6QhcE8YTqA3UPjFh3KtwtXC4yuo73ooTRdWJRPVoJr7oepEqqk
-	 bjMwAUnvd8JypQx74pYTT9vAMkDXT48hsxmbhhlsaWC4bYwOLBu5zdKynYbdbjqXHQU6m
-	 yBUZZhTSDpdGBwOcchRDIIThzJhUmvRtROPMjkbX9SggfEAqcbcxBdcne1a4QU8arQw==
+	t=1798376082;
+	b=eJOwRDI27go8OtD/3Cgsvp7cKbUybu4GMRBVJ1jJHpj8m3J3bXx8Yupw2McSKC9hUTgh
+	 GVepdoMkzSS6qQP8Utypfdg4k3VdU/rnjkwbDUwSVEVHwUjfWJTSx50ZPD/WjSn8/4wQ9
+	 qLrA03mpFrThYlQz6urHrZ0N+kuVAfltBIrr/m5Z3NkhSqaHpdSQnFlQiDZ7WrtOptqiw
+	 cGrh5sBTeE0bPPO7Uc3jmlBFIVU2U/kySOzUKiQdvjLszSCFrXnON1IQrHGnFR80OImeu
+	 FHRfNsiElTWiE8oxTogltEdotNCoV9ktWia8/Jo+u6+CP/PY083TgQOVrHvepRoRVPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798375937;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798376082;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nJkdBTozN0OtBmpmdcBeR6tsbym4I+bL0JpH6nRht3U=;
-	b=TYGOdDjRrbziQqn5o4FN3bpI8VtbmweqZBWpUJRF5nkk4zWHUEZ0i818twECAKozBOdg
-	 JZaLNn3W2xmiVOMw3Oq8nFKSg3fzCRvSZLkH8E4uzaDiXdAhRWi1JnSe3tbu6CgK60zFS
-	 W8U2Fgk65WMgUKbXNEdUCBeddG/e9CVDM3MvkKqGqDFEqxZ6Ycd3tQ8hdppiU+G5bpL1f
-	 6CRamQDS9osjpYucQu+inaSa2Qcv2eSYa+hXSB8lCoDSR6+0wIzCSs+BPj2xqNLfMD7Wv
-	 fhNlLR3A4vrZHpqJR05ZZnrkVV34tycifHK/caK05AxeEAhXcBkO8Hz1XwpsxKc8GnA==
+	bh=ld5WiVgUbpEOLTHRAyWt8/gjqN97oAEj8s9DTk2AHdA=;
+	b=wIyxd9fBw9cdtCm2grAI4+ZFsiIzB/9FuULJlAZVjHsuyA/0GHXIS7nTnlxkV1Wnvidi
+	 D3EbTR0CUPYyMMHVmvJHPUeYv8fYmczEZ3rq1PhCMN376nZ6S3J3xQ1znMVOqBiQ5fLYd
+	 xCzTjbbQtVHfMWuQdQF8QAkc2MchxdnC1cL8RePJODy6pthTjqUb+ufS/rfmHR5V6v9pZ
+	 nLpYgr0GE7AbuWHj1Q8T19xaSpoIB+zfdRFpHSA3DDldZRCu1GbRxlM92VvjXVVmNOI/w
+	 8MvFbxe+snqWmkAh+9PnY6rqzvrDvUJjTBafGpD1NAmoatkZZjXnR2nUL38dks04EWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=alistair23.me;
-	spf=pass smtp.mailfrom=alistair23.me;
-	dkim=pass header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b="R9cgV/JD";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="GS0lu/gW";
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Diy8JUaT;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03989606A31F
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 12:52:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03989606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alistair23.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alistair23.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD63606A31A
+	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 12:54:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADD63606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm1 header.b=R9cgV/JD;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GS0lu/gW
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 4232A14002AA
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 07:52:16 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Sun, 27 Dec 2026 07:52:16 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm1;
-	 t=1798375936; x=1798462336; bh=nJkdBTozN0OtBmpmdcBeR6tsbym4I+bL
-	0JpH6nRht3U=; b=R9cgV/JDaxZ/0k5efWWhznBtQkZ+mwWDLTBOWAEyXThkfKbM
-	AxEjb8UVush3zVy3FaWdyGCfdR+swJlwk/mRRiEXg7SVKdmw1zFZZ8mVjAmPihN0
-	aPKKkqk/k1iuo0U3Ide+h6lJsTp5Na05f94lIxnCiG5+tMmMjnZnAa0Pz4wmwqhD
-	6fVUZLQcT4GPgMV/lX64gEqFXdfgymndB4SLc77ewl8O0Djd95ItcUUcNWGuyoiS
-	aKLg7ATGw0OLcnf2tGPn4/nvxdkobnxGnxWU3JuAO/tSDCt54cXPhxWTi9wsiuAj
-	57YAqhE6jNzHoQrEhITuFaGSk92PK7d2yWOYMA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798375936; x=
-	1798462336; bh=nJkdBTozN0OtBmpmdcBeR6tsbym4I+bL0JpH6nRht3U=; b=G
-	S0lu/gWgAJnZRcyq4cS+8Ol6Wxm4lYhu85RTrVSHcBrd1y5YUVi3vgG+IA+uxhx+
-	JcG0AxnxVa/qZvulGEvTOkLhnPFU8UE01GikcxBa94RO5DBLRQ65vUqaMi/+bslc
-	jwueJPWdh4Xw9ZOYPKkWvnAdXyJhgD6tZtB2UbSdJ6z2BwBQRv3A2QUItgktcIVe
-	da2jQ1vCQ0bPpPMYkWL963h9O2qAQgxmIn+B20PJ4mX/HezfGClQehXQhpnwjJWu
-	8bU9ujnUcYr0W4QD6tn3HqQyl8myL5UbQl3OMUG9XCnUrsouRXb+DHm4C0xTcITJ
-	HIaYG7Soj8h90Xa5dtaYw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=alistair23.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798375936; d=alistair23.me;
-	mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:eQ7n22+bBOkCPpeYFToQu3KWveHlDpxgnpUSWAyi++t2m8c
-	89xBjsN7qqnIfnB87zug2qqiC4ofAHMAG/vXFYbg5ulRoyr9NzPod+NMSLbwvtWK
-	Mxt+/pD7JgFKWmmSiSW3sHMqhi2qAtrlxkJkjmJPlLSy8YNWNlFiZEKPvPvLvfHc
-	Rl1sMTaQ6tlAMr3dEr/GJ83JxZIk4D19gQESPOXpH5qwXJ10Y7Mt6P7LaUTuhFNK
-	z0GcjQsR6eFs2oQ7TcxvKZdTRlmvCHqMAzX1c5kdfeBRUaKM+Py6Ij+NyOQIZYbP
-	ubNepkT6PtGFQOTUPn6PWc/c/H+F7DoKSBckZhg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:wm3Tr/UBDNIpYHR94x9EvNCK7nPnOKpUdqKoUokIpYg=:fVH09yrW7Ne+T0D33RG5+pz0ldS0OumPiRoi6J6xP7M=;
-X-ME-Sender: <xms:AAoxa6P-Elax_6yOqleYMW5uZ4y6-pAlJn1fDuTYULnSisdzqgCeAQ>
-    <xme:AAoxaxGvH_rBFgIDTbQFrH0qRHErFVLChhkXPJfSElkMx6BhZvxLPxmjuiuwfzbpn
-    pAg_7hEzzvfmlsXBqqKFYmpb9J8LIjl8XA7MRdc_c1SLxTsQ027VyEe>
-X-ME-Received: <xmr:AAoxawzeC-IVuo6L7gwg47kFPbTLWsUkxiN-FUq4pwY0SbbdknuBSY8BFq_m_mGZCQ>
-X-ME-Proxy-Cause: dmFkZTEFhEMGb4+Kr6qKSk1qvv+qaLlInKRom3qu03qSLx5taevzSxuEQjOlLtVkJqt1x1
-    L4cjbrf6U71hV4eincsURTssBe+wgZ8599r6yxUBU1bEmg6sq++4y8EAYk4hr2klc9Ws2g
-    66u1o/HjtAbp1gPH4Dk9D4EbDgwqp25ELubMI+/kEMO5pN9PGI+byLUhbmG+w91KHPJ+pu
-    qx0zTRhNRj6WGO03qFBsY/8XrvCPYDjHoOC9nTIK0hu9y0hSG4dy1KSJH/uNGtYeIoMFep
-    YfAOS0Ip0fT8mWiAdIaUQt8pxQxxmNPFt9IInXZEQYoT5kB2Sq2rj6XNJ5WDAWUxOuGweX
-    y0HzT9i5jLwGFWeVcSYiVusncKAWDYKc1I2/HlbtTJFcezUWJAoi6BVRrFZD50o3kMaJcV
-    NcEmapJTnjbaf7IMxB7mV8z0pXsIMZPHNVFiwm8OQvCirtjuBNVofpW09zQG7NxfzOVm4Q
-    Kw/pzp7dLfYqOjsdd4MalWZTqFfyizzBbkT1wKcwXA8MsjtMJ4DkzSyuNkwj6syYjSYXOp
-    klgj2iHt8NuEmWEQxOehhyUs950qbVzF3tjxIWEfnOZCTOtQKlblAeMiuIToHEeJ5yWwmR
-    yQueCZ/eRy+t3gCKLf1fSjSI1Y9jVsfbjsi2NBtbp5scOVLf7tAp5LdbRv0w
-X-ME-Proxy: <xmx:AAoxa6rRBlbgu-uo1Ux0FBXZyj1TDpa0TTYVJM0UD0ocArCrlesdBQ>
-    <xmx:AAoxa-ki7vJvo2GqESeXUlFZlyTQ8A1fO263y4a0BXHShyFdrxjQ2Q>
-    <xmx:AAoxa8XS-wTVj5aadCASOOgyW4NQso2rWQIxmi-tetrH8cQwKozrHw>
-    <xmx:AAoxa6rGGxvTFcjqB7ZRDCLVNDhDRJTdKoQp2ydGzdTYWMyAu3VPyA>
-    <xmx:AAoxa0WLYJryWn4aaOf9JTs4AZv1EC-QtPTBNQZvW8Dpr_qHvClEdnZf>
-Feedback-ID: ifd214418:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 27 Dec 2026 07:52:11 -0500 (EST)
-Message-ID: <e6f05a20-2be3-49f0-9345-686098d35da9@alistair23.me>
-Date: Sun, 27 Dec 2026 22:52:10 +1000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Diy8JUaT
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38abd922fc3so6998777eec.0
+        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 04:54:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798376081; x=1798980881; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ld5WiVgUbpEOLTHRAyWt8/gjqN97oAEj8s9DTk2AHdA=;
+        b=Diy8JUaT9DdGP/n92bFLFs9Ad6vSnAR5k2TUPfttSrdzSynA76csK+qaGA/33piJ9r
+         v8iW3Bhd5FwLJfWhtvmE8suSNbArQnoqrKW36mfS0OclqaKB3cm2NcqfEHkWRpPGhsz+
+         Z9jAiZB0SPHK+8ihpc2r7RcKVXmaOYqocOAusZ01YCDkiOsMvm7xeQPXPbFZZHihS/9a
+         Zmq7kDuWD9pmhX0OruLsqzH60E32eCze6aV4pul/UCYp56g0z5ERVXx/UX8hXSDDvuQz
+         E8BEXyADanxAMS/nAv++PeA/5Rs0Klwek0oembWJTJUYkiVOVN2egMGKd6Pn+O26I6Th
+         3FBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798376081; x=1798980881;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ld5WiVgUbpEOLTHRAyWt8/gjqN97oAEj8s9DTk2AHdA=;
+        b=c+Jca3o1Kj4axWeZg9axVp8q7cOz0WTndJe0yl5mGHGnabK4oNnz4uMiqiGeBjz44Z
+         9Mhd6F+tXWuxaSNzUnMPgl2hU3W3SQtk+U2NUvy0k+Yh3Qyi5jvkHyTOphGJSlCYKWmM
+         En7OMG9lManTUUyBFfA7KBKQyRL/to1fk2flu0wKs6iNIHQXiQzMaCcBa856zUx2s3R7
+         Fbf8AmM9gchFq4HMF+RvnJmgUXQVm1R10kaabH5eQIfgF8vmNcGaViSN0BNQ7u4yRsep
+         5nFUxfsTGgVJaQGD5oXNh+nW5AfoFpZY3iTvztWHps2OPlht7sbx0XlNHSBVofrDWHcG
+         qWVA==
+X-Forwarded-Encrypted: i=1; AL+hErHjbzQlYxsb4w1Re9SF0/IpXfbwL973vgPy9rLQKXJdtKH/Cp0ycc4EzBfr2yhP/YY20J4o8BqjkyMC@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHxUGCqW3igFKGmM8QHZmdAV2vg95KJo4E2hZ0S+pDSUgiG2PU
+	aHjk/ICPFc+7I1Oxhq5/iXj4uwetLP9KvfBJBL/24VnQJhhRvUEYSZHx
+X-Gm-Gg: AZFdTZdaBKGMG7nCt9TcSR1EEcJg6UfsN2bdBpZzl34tvhWzynUqC285lnVHuyxbYKa
+	AQg2kFIsope+pURFeXRHcjLSMYaqA+2OwaSsU6DPfBZb9FzSAAPik8CaTUJa9vzncnEgZFKzZtC
+	sib1Mm1VP4ArrpFGk1F/4I+kxe1cWUA4gi38SVhYEg4YIogAiHSmbl4cEtk4UAhMfFYPqNn/Ua+
+	TRKrqnBZdCCCS8F1/NL15xDbwTm44oX32Iia4i3Uq+Sqh/9iIzl4Ws1MqLX3tTDbUJqZuFjjju2
+	t34HcsBoU9XOV5aUvNpJhN2j6vIY7FZcFnHRxF/hdcuArD6m6gsPryrYEUT1BJCNJRfqidWSWbd
+	mHzm0fc5ug8hUWLdw1pShHjTVida+e3y/cR+qcGNPsMPqhFcyZ8AZFoJafO8pxx5o/5NL/13zVS
+	hQGtRGq8KcoyCHwqz4roo8Rt6cpziSdZ+GxiygBj/LjAw/ER237tpn3KCyJKPXKN6JZGJWHJiuT
+	NikXR/k4phzdc3CcYn4yFJln4nVrhKYxAHU2ixjisvKk3aS144H4cxTmd1uRnFfxgGiYAwBrdqn
+	WCL8ysvNDKB58bixnliy17PJhCCw4hyUoX9aoye6nDIYrZXzq/wWGQxeuppdjCw6Fkruba2lu5Y
+	wdGEGhqqSoD4l+yubPwRm0SzxadLXtMc6le3CONzW9moBJAtVtJNWNg2Prb7/0ek/1C5uVfpBrH
+	kHRmDFrElluEYVLr4lA7erhPIwjUpnz24=
+X-Received: by 2002:a05:693c:41cb:20b0:38d:2963:b845 with SMTP id 5a478bee46e88-38d2963bdafmr8295158eec.31.1798376080535;
+        Sun, 27 Dec 2026 04:54:40 -0800 (PST)
+Received: from rahuls-x2elite ([117.250.205.36])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm26284273eec.13.2026.12.27.04.54.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 04:54:40 -0800 (PST)
+From: Rahul Pon <theflyingrahul@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Douglas Anderson <dianders@chromium.org>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/4] arm64: dts: qcom: Add HP OmniBook 5 16
+Date: Sun, 27 Dec 2026 18:24:28 +0530
+Message-ID: <20261227125433.396-1-theflyingrahul@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -119,104 +111,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] Bluetooth: btrtl: Add support for RTL8822E with UART
- interface
-To: msingh2127@gmail.com, Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: Vasily Khoruzhick <anarsoul@gmail.com>, Max Chou <max.chou@realtek.com>,
- Hilda Wu <hildawu@realtek.com>, linux-bluetooth@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261222-rtl8822es-bt-v1-0-106cae069e73@gmail.com>
- <20261222-rtl8822es-bt-v1-2-106cae069e73@gmail.com>
-Content-Language: en-AU
-From: Alistair Francis <alistair@alistair23.me>
-In-Reply-To: <20261222-rtl8822es-bt-v1-2-106cae069e73@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+
+This adds the HP OmniBook 5 Laptop 16-bf1xxx, a 16" laptop with the
+Snapdragon X2 Elite X2E84100 (Mahua).
+
+Tested on next-20261221 with [1] and [2]: it boots to the desktop with
+the panel, GPU, keyboard, touchpad, lid switch, battery, Wi-Fi, NVMe,
+camera, speakers and microphones, and with USB storage on the USB-A
+port and behind a hub on both USB-C ports. Touch input, plugging the
+charger and suspend (s2idle) were tested on a 7.4-based Qualcomm
+integration kernel with the same nodes for these parts, not on linux-next.
+The version that ran on linux-next still had wakeup-event-action on the
+lid switch and qcom,uefi-rtc-info on the RTC; both are gone since.
+
+Runtime dependencies, none of them needed to build:
+- The panel runs at 2 lanes and 2.7 Gb/s and stays dark without the eDP
+  PHY update [1].
+- Lid events need the PDC mapping fix [2].
+- DisplayPort over USB-C needs the DP PHY series [3]. Without it the link
+  trains, but the monitor shows no picture. I have not tested linux-next
+  with it.
+
+Known problem: on linux-next, a full-speed USB device plugged directly
+into a port does not enumerate. It works behind a hub, and directly on the
+integration kernel, so this looks like the PHY or repeater drivers and
+not the device tree.
+
+Not described yet: the embedded controller (driver under review [4]),
+Bluetooth, the headset jack and the video codec. The RTC is described, but
+HP's firmware provides no variable for its offset, so it does not keep the
+time.
+
+The panel binding in patch 3 is for the display maintainers.
+
+This series was written with the help of an AI coding assistant,
+from the laptop's ACPI tables and Windows drivers. I reviewed it and
+tested it on the laptop.
+
+[1] https://lore.kernel.org/r/20261207-glymur-edp-phy-v2-0-8248f71f56d2@oss.qualcomm.com
+[2] https://lore.kernel.org/r/20261215-glymur-espi-fix-v1-1-a2681f511ba4@gmail.com
+[3] https://lore.kernel.org/r/20261217-glymur-phy-v3-v9-0-d3562462dfc1@oss.qualcomm.com
+[4] https://lore.kernel.org/r/20261216215233.1962-1-theflyingrahul@gmail.com
+
+Rahul Pon (4):
+  dt-bindings: arm: qcom: Add HP OmniBook 5 16
+  firmware: qcom: scm: Allow QSEECOM on HP OmniBook 5 16
+  dt-bindings: display: panel: samsung,atna33xc20: Document ATNA60KJ02
+  arm64: dts: qcom: Add HP OmniBook 5 16
+
+ .../devicetree/bindings/arm/qcom.yaml         |   1 +
+ .../display/panel/samsung,atna33xc20.yaml     |   2 +
+ arch/arm64/boot/dts/qcom/Makefile             |   1 +
+ .../dts/qcom/mahua-hp-omnibook-5-bf1xxx.dts   | 609 ++++++++++++++++++
+ drivers/firmware/qcom/qcom_scm.c              |   1 +
+ 5 files changed, 614 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/qcom/mahua-hp-omnibook-5-bf1xxx.dts
 
 
-
-On 22/12/26 19:29, Mayank Raut via B4 Relay wrote:
-> From: Mayank Raut <msingh2127@gmail.com>
-> 
-> The Bluetooth function of the RTL8822ES (SDIO Wi-Fi with UART
-> Bluetooth) reports lmp_subver 0x8822 and hci_rev 0x000e. Its firmware
-> patch has project ID 33.
-> 
-> btrtl already detects the 8822E through the vendor register read, but
-> the IC table has no UART entry for it. It then sends the drop firmware
-> command (0xfc66), which resets the controller and the H5 link. The
-> next register read times out and setup starts over, in a loop.
-> 
-> Add a UART 8822E entry with ROM version, configuration file and the
-> MSFT extension, as for the 8822C, recognise project ID 33 in the
-> firmware, and enable wideband speech for it.
-> 
-> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
-
-Reviewed-by: Alistair Francis <alistair@alistair23.me>
-
-Alistair
-
-> ---
->   drivers/bluetooth/btrtl.c | 14 ++++++++++++++
->   1 file changed, 14 insertions(+)
-> 
-> diff --git a/drivers/bluetooth/btrtl.c b/drivers/bluetooth/btrtl.c
-> index 35a2c9d3380c..c3f1e8b1fc78 100644
-> --- a/drivers/bluetooth/btrtl.c
-> +++ b/drivers/bluetooth/btrtl.c
-> @@ -69,6 +69,7 @@ enum btrtl_chip_id {
->   	CHIP_ID_8852A = 18,
->   	CHIP_ID_8852B = 20,
->   	CHIP_ID_8852C = 25,
-> +	CHIP_ID_8822E = 33,
->   	CHIP_ID_8851B = 36,
->   	CHIP_ID_8922A = 44,
->   	CHIP_ID_8852BT = 47,
-> @@ -257,6 +258,15 @@ static const struct id_table ic_id_table[] = {
->   	  .cfg_name = "rtl_bt/rtl8822cs_config",
->   	  .hw_info  = "rtl8822cs" },
->   
-> +	/* 8822E with UART interface */
-> +	{ IC_INFO(RTL_ROM_LMP_8822B, 0xe, 0xc, HCI_UART),
-> +	  .config_needed = true,
-> +	  .has_rom_version = true,
-> +	  .has_msft_ext = true,
-> +	  .fw_name  = "rtl_bt/rtl8822es_fw",
-> +	  .cfg_name = "rtl_bt/rtl8822es_config",
-> +	  .hw_info  = "rtl8822es" },
-> +
->   	/* 8822C with USB interface */
->   	{ IC_INFO(RTL_ROM_LMP_8822B, 0xc, 0xa, HCI_USB),
->   	  .config_needed = false,
-> @@ -668,6 +678,7 @@ static int rtlbt_parse_firmware(struct hci_dev *hdev,
->   		{ RTL_ROM_LMP_8852A, 18 },	/* 8852A */
->   		{ RTL_ROM_LMP_8852A, 20 },	/* 8852B */
->   		{ RTL_ROM_LMP_8852A, 25 },	/* 8852C */
-> +		{ RTL_ROM_LMP_8822B, 33 },	/* 8822E */
->   		{ RTL_ROM_LMP_8851B, 36 },	/* 8851B */
->   		{ RTL_ROM_LMP_8922A, 44 },	/* 8922A */
->   		{ RTL_ROM_LMP_8852A, 47 },	/* 8852BT */
-> @@ -1311,6 +1322,7 @@ void btrtl_set_quirks(struct hci_dev *hdev, struct btrtl_device_info *btrtl_dev)
->   	/* Enable WBS supported for the specific Realtek devices. */
->   	switch (btrtl_dev->project_id) {
->   	case CHIP_ID_8822C:
-> +	case CHIP_ID_8822E:
->   	case CHIP_ID_8852A:
->   	case CHIP_ID_8852B:
->   	case CHIP_ID_8852C:
-> @@ -1549,6 +1561,8 @@ MODULE_FIRMWARE("rtl_bt/rtl8822b_fw.bin");
->   MODULE_FIRMWARE("rtl_bt/rtl8822b_config.bin");
->   MODULE_FIRMWARE("rtl_bt/rtl8822cs_fw.bin");
->   MODULE_FIRMWARE("rtl_bt/rtl8822cs_config.bin");
-> +MODULE_FIRMWARE("rtl_bt/rtl8822es_fw.bin");
-> +MODULE_FIRMWARE("rtl_bt/rtl8822es_config.bin");
->   MODULE_FIRMWARE("rtl_bt/rtl8822cu_fw.bin");
->   MODULE_FIRMWARE("rtl_bt/rtl8822cu_config.bin");
->   MODULE_FIRMWARE("rtl_bt/rtl8851bu_fw.bin");
-> 
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+prerequisite-patch-id: ece1045d15b14976b5969e11fca4b4d0d15b95e0
+prerequisite-patch-id: 52091e5667909d30bd861a83f75782cf8fbb4ef6
+prerequisite-patch-id: aad106ef5434bb75f4489379406f735c7399880c
+-- 
+2.53.0
 
