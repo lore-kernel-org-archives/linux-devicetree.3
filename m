@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798435382;
-	b=fBOLhWCBbS4m1Tjkg1i7nekBslC3jUCQhYFn0NBWTPNQm6Rw3OcTQvIYFdYin3FTYhrC
-	 KcddbGgKonpQWrBx5UJsFewpKDnmd7irUBrsL2t2iG6sFRvYvObCM0DzvcTxLAYCtDJvv
-	 AX1gNtU6mjOXJTG+agV1i/YpyX9/qqYqIi3dCfFPWDvYM5JMz7Ffl+SBpg6/9LElMO1ku
-	 LiDL4SiKphwOuP8T6nkw5QHlLqPeCvJUA8uVoUMwklnxEdq9FwXofQBdT9FXL7Ker0p1Q
-	 OE1ULkai9552acz/HGtce3SuVaBjq9Bvge6DCdJAs8KYlL+WpfFJ5aQpB69HpVYszfw==
+	t=1798435396;
+	b=yts8s2QEOGhLDkNSsbVOoFwEw1F9P3uDFuZgYzfUkhrCMZviCgFGZH4vY42zj1tOrbXW
+	 GAND8hDL/MiYB0Jpm9xOvn0uazrMn8hisOuZ8TfYyLRpRqdofzfWvro+g2T8lvSsPAcJC
+	 7H86HlzzSIRqprjSLHGuFy/MorAkPEqBo97tsbRpk2bScoKpFnIpDmCrFynLhS5cO7Hm7
+	 xgcILMSrmMgTq1W7A2GCMNlnMCHSFBni2mhX+DsCQQAWw7eyvr0AzAtHFexZ5oncDReYu
+	 snnEar4kAAoZxpCpOwuUvo0cR0OEV/nQKxVwlcfRfxAtGDn2ik9876df4moHiCbmL6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798435382;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=bhy71ANaT8kU02slDfZzqpDhc+qgkQo9OLwvag7w4U4=;
-	b=ydcsFCfR/dov8zFah3+uOdHx5XMGVXr4O4F/X/eMf6w0Gbo+EV5OUE7IkGX+1nhwgCHL
-	 Of9EXnKY0tfyAEUmUNdlmFhsJjrY3C1NcqvCa4cZZHgUgx/d5+E5UezaUk+UgSQ0UeePR
-	 o9noP6F+PkPh+VrDrIv8ytL1mzCQ+eaLfXRgqXaDfcGQ/WWMcgstzoyvrSkZL5triPE1I
-	 BE7JKsdC9FHlWanAjG4jfW66p7nJigp0ziDA58A0xjqGLWfDM6U+hKSjD6Tw5I9zT9jS7
-	 0p52+eA7GI8//rrAd36ZRB7H7XfFhLXW1Dv3UzI4eCop22NiJKv5mgZYkb75Y6VZk1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798435396;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Yfb8fc269aAHPRoq4DDbdvGtlLL69BxtBbtb4k23VVU=;
+	b=c+WprVNdUTotKBT+gblcomp28NYqMy2OgH9zHBncmoWi8zDRsmJtKNkN2cxqV4qY13zi
+	 DSQN81SPvpCLzJ4AvicA+PJPQtZgGHpjepHqghLnIMLZIAaySVqv1S5z+FSImr3PaxqMb
+	 1RnSQMiesxDMEQV1yHoCrCVzegF12eMFKBzWVUmk41BiqL4eprJYDEavnKmc2bVZUmc39
+	 4pYz9PVKvmSid9KE5ZLCHmS5Ssn7D6Y+1tzIj4chv+/adF3DBFpaX6l+hUed29U+WnWxp
+	 63JLZtcBHaHTqoroXTkO1eMXw2ial2wE6AN+g1yfJK+agubaCVy51A1pae76JjOJTvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXAJFMxm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="vdQC7u/7";
+	arc=none smtp.remote-ip=95.215.58.172
+Received: from out-172.mta1.migadu.com (out-172.mta1.migadu.com [95.215.58.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93CB606A31F
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 05:23:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537E0606A31F
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 05:23:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 537E0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXAJFMxm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC09A1F000D9;
-	Mon, 28 Dec 2026 05:23:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798435382;
-	bh=bhy71ANaT8kU02slDfZzqpDhc+qgkQo9OLwvag7w4U4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hXAJFMxmGD7RWa2NRVkudX529JtiEV7cBFsemqJKPRFb0sTbrmfSy1DbwSsziUAfa
-	 hz0a71jaeVanwRv7ry81kuKC6URWqEWaad8nKcvuh1bR9afmsS0motc4UGcABVGDti
-	 dnu+aNKRHSL17h6Dj/CvvOSuU5lT9aLqFbRq4No8Hd3LL7JIkNsAEdLsmxPM3LH67P
-	 Ei09b3+PHUs2Dy4AyF8c64FOjb+Sd5PJQsAscVDyPoW1cqY5os1rc2ib3dh5fAL0wC
-	 Zcwqvz4XeAeJilFWIEa0j512JH6JbrFglfm7SONqJIVFC8MaC3ibcH/tlTNC0Bzq5W
-	 smwjdjyDWTHSg==
-Message-ID: <sashiko-outbox-289995@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/6] arm64: dts: amlogic: g12a: add CVBS DAC PHY
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cheng Li" <cheng.li@amlogic.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261228-cvbs-community-v2-5-aae2a041b48b@amlogic.com>
-References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
- <20261228-cvbs-community-v2-5-aae2a041b48b@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vdQC7u/7
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=wVd6+kV4/plDQqjIpaNoRC/EQYwszpt5B/VlhtlnvlY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798435393; v=1; x=1799040193;
+ b=vdQC7u/7Uw4Oq3/0dycoBcoqxCRBG90EB9/wU8g8hTctjd+8PzRx1ix7ZkyEPKQmVsGgE0z8
+ QhqCtDEpCELM7moRykut+uAGpc8FUAkLiHFxOF6Amnxos7zNbN3sPMVUS3KkO/ODkfL3SZ8Yrnj
+ 9EYlSf+qt2V5RCVz5CHRPhUA=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e023e707460565b5;
+	Mon, 28 Dec 2026 05:23:13 +0000
+X-Mizu-Trace-ID: e023e707460565b5
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 28 Dec 2026 05:23:08 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, u.kleine-koenig@baylibre.com,
+	siratul.islam@linux.dev, maxwell@maxwelld.cc
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: [PATCH v6 1/2] dt-bindings: iio: chemical: Add aosong acd10
+Message-ID: <da0b28ef023c6b69af95af0b7cb7f8bf45734017.1798434146.git.akhilesh.patil@linux.dev>
+References: <cover.1798434146.git.akhilesh.patil@linux.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,96 +67,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 05:22:59 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1798434146.git.akhilesh.patil@linux.dev>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: amlogic: vpu phys breaks display when CVBS PHY is
-  disabled
-- [Low] arm64: dts: amlogic: video-dac@2ec fails meson-gx-hhi-sysctrl
-  schema
---
+Add bindings for acd10 CO2 sensor. This sensor has UART serial interface
+with 1200 baudrate and can measure CO2 concentrations in the range of 400
+to 5000 ppm.
 
-commit 6237b0c462683cfb0663d97821ea927b4c205321
-Author: Cheng Li <cheng.li@amlogic.com>
+Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+---
+ .../bindings/iio/chemical/aosong,acd10.yaml   | 37 +++++++++++++++++++
+ MAINTAINERS                                   |  5 +++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
 
-arm64: dts: amlogic: g12a: add CVBS DAC PHY support
+diff --git a/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml b/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+new file mode 100644
+index 000000000000..ae80ef1ee3c8
+--- /dev/null
++++ b/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+@@ -0,0 +1,37 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/iio/chemical/aosong,acd10.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: aosong acd10 carbon dioxide sensor
++
++maintainers:
++  - Akhilesh Patil <akhilesh.patil@linux.dev>
++
++description:
++  aosong acd10 is NDIR CO2 sensor with measurement range of 400 to 5000 ppm.
++  It provides serial interface over UART communication with fixed baud rate
++  of 1200.
++
++properties:
++  compatible:
++    const: aosong,acd10
++
++  vcc-supply: true
++
++required:
++  - compatible
++  - vcc-supply
++
++additionalProperties: false
++
++examples:
++  - |
++    serial {
++        co2-sensor {
++            compatible = "aosong,acd10";
++            vcc-supply = <&vcc_5v0>;
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index e8f06145fb54..831f503f06f6 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1837,6 +1837,11 @@ L:	linux-sound@vger.kernel.org
+ S:	Maintained
+ F:	sound/aoa/
+ 
++AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
++M:	Akhilesh Patil <akhilesh.patil@linux.dev>
++S:	Maintained
++F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
++
+ APEX EMBEDDED SYSTEMS STX104 IIO DRIVER
+ M:	William Breathitt Gray <wbg@kernel.org>
+ L:	linux-iio@vger.kernel.org
+-- 
+2.47.3
 
-This commit adds the CVBS DAC PHY node under the G12 HHI system
-controller and references it from the VPU node.
-
-> diff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm=
-64/boot/dts/amlogic/meson-g12-common.dtsi
-> index 434df25f6247e..83ebce1688169 100644
-> --- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
-> +++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
-> @@ -1623,6 +1623,8 @@ hhi: system-controller@0 {
->  					compatible =3D "amlogic,meson-gx-hhi-sysctrl",
->  						     "simple-mfd", "syscon";
->  					reg =3D <0 0 0 0x400>;
-> +					#address-cells =3D <1>;
-> +					#size-cells =3D <1>;
-> =20
->  					clkc: clock-controller {
->  						compatible =3D "amlogic,g12a-clkc";
-> @@ -1683,6 +1685,13 @@ mipi_analog_dphy: phy {
->  						#phy-cells =3D <0>;
->  						status =3D "disabled";
->  					};
-> +
-> +					cvbs_dac: video-dac@2ec {
-> +						compatible =3D "amlogic,meson-g12a-cvbs-dac",
-> +							     "amlogic,meson-cvbs-dac";
-> +						reg =3D <0x2ec 0x8>;
-> +						#phy-cells =3D <0>;
-> +					};
->  				};
->  			};
-
-[Severity: Low]
-Does adding video-dac@2ec here fail dtbs_check against the HHI syscon
-binding?
-
-amlogic,meson-gx-hhi-sysctrl.yaml defines video-dac as a literal key
-under properties with additionalProperties: false, instead of matching
-^video-dac@[0-9a-f]+$ under patternProperties.
-
-Since amlogic,meson-cvbs-dac.yaml requires the unit address, dtbs_check
-rejects video-dac@2ec on all G12A, G12B, and SM1 DTBs.
-
-> @@ -2176,6 +2185,8 @@ vpu: vpu@ff900000 {
->  			#address-cells =3D <1>;
->  			#size-cells =3D <0>;
->  			amlogic,canvas =3D <&canvas>;
-> +			phys =3D <&cvbs_dac>;
-> +			phy-names =3D "cvbs-dac";
-> =20
->  			/* CVBS VDAC output port */
->  			cvbs_vdac_port: port@0 {
-
-[Severity: High]
-Can adding phys =3D <&cvbs_dac> unconditionally to vpu break all display
-outputs when CONFIG_PHY_MESON_CVBS_DAC is disabled?
-
-CONFIG_DRM_MESON uses imply PHY_MESON_CVBS_DAC rather than select, so
-builds with CONFIG_GENERIC_PHY=3Dy and CONFIG_PHY_MESON_CVBS_DAC=3Dn are
-valid (and older kernels booting this DTB also lack the PHY driver).
-
-On boards with a connected cvbs_vdac_port, meson_drv_bind_master() first
-tears down simplefb via aperture_remove_all_conflicting_devices() and
-then calls meson_encoder_cvbs_probe() -> meson_encoder_cvbs_get_phy() ->
-devm_phy_optional_get().
-
-Because phys is present in DT without a provider, _of_phy_get_with_args()
-permanently returns -EPROBE_DEFER instead of -ENODEV, so
-devm_phy_optional_get() propagates the error.  meson_drv_bind_master()
-then aborts before HDMI and DSI probe, leaving no display or simplefb.
-
-In addition, parse_phys in drivers/of/property.c creates a mandatory
-fw_devlink supplier link from video-dac@2ec to vpu, stalling VPU probe
-until deferred_probe_timeout expires (or indefinitely with
-deferred_probe_timeout=3D-1) even on HDMI-only and DSI-only boards.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-cvbs-commu=
-nity-v2-0-aae2a041b48b@amlogic.com?part=3D5
