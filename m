@@ -1,74 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467853;
-	b=w46CHTDSSTcLzAnhVmp94mvoUlhQPpiyKxhj5M6+s+CDwYBv5KNQFoxngvRD2bh/4UeK
-	 kLVw/wq7z/l6ZUV2yF/9Fl16NwaftEosHeNtRO6An2d2ss9r90Cqug0/OzBoVzoRox7KU
-	 EpN0Z5UJpKFR78AoantyyW4AB92CLDMvo2qZxKpFLboX6Qlq8IIUn+SUdypDkZaedqU1j
-	 uoprJiklmF6yLSv9Y/GiKdrrTJ9l9DwlSaXwaxe8vFDLU649/gaemGtRrm7BzXV6W/CiN
-	 QpHdjSwg4vVLstDCPETNmGZd1Wl6r8Mk670KsIm6zVIreHMDmLMfjZkMFGfD2wnRsog==
+	t=1798468296;
+	b=uY9gYkMle1eAufC3chvT0w/OOyL89M3CX8i9TQPNTPBEniQu5AdgQ8RLJD9HRVFNOMjR
+	 JoCrPdanRzAgDowUgUHMigD++jrU+kDs5DkgmLSIPxsH5G5eLytxKVOEzB8f5UCwChrnJ
+	 ksuNwUVCheviTvRxlO/j4Zkf7QAo6P7C+bBb+8pdB1cEodel6LrML+CqYRQ0yWHpvYwTI
+	 riGpKv1cw4NdncFHM51AQHPnkc09tc2dfj9Cke5NYmDpUUTY9oJ5YqheFBvl+iVJc++zG
+	 eHGEw8r4LRP6htdQH3PJbwj8Crmt9p9QuM7ckJI+NkQ2Tq2CKI2ON8oB01GT2VxTWNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467853;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=otYRWOOWj/KARRYnJMlwzzOmpC3Et9Bc9WSJBoU0KjE=;
-	b=4tJ8rYebejfsxkR5pHlnvJY5ARjKgzo1X5HnWG7UTj71dTWTgY58AfTfH0Dun9cVag7H
-	 utBTHZSgD5Z8MWrAw43lxpSozjrMq2v/jws4Pib+V0mK0pdYkzZS1GqVfDr1uqmArqywf
-	 6YSmv3mq5WUvSYMTMjV5K2OwBxu7NR8eTF5hWZNhz9xW5rgARzDj36ilWXJPMepirXCwE
-	 SB1ERhd33hfAHzrGqRVLNIuTVRNmsbpP20XSm5/siNjm6cKQMk/NfQfeM9BK32YcbBJZz
-	 1Owctlonl6VnT6wFG+EXquNbLlKp1DvSa2MyABkKssPprBnhwmUajwSjoJwg26Oh44Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468296;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=IQRwMmoUClPIavl+gryV17qdXVMD7LorIIX2B3DGR+Q=;
+	b=ReYhhrlGnQ3a20w0M2OH44uxljtWGEdR/sJMz6NVVHAr9R3268yUv/ilAsKMuBTsyapq
+	 2M7RsvScLsb5DU5uvfDdfwkoQa0jAf6fFAwf0uZv8sccfhW6a8khuL9lGrzWNN/9XTlle
+	 v5QyWSFFI/6grZxFM7QR7FGqoTyiJCvEffBttT1YySlIk8bZl6uftoKl1PgkTkNGTFawM
+	 kGylJocr+e7rxQvu+3s+8V5UAZxA/2tV0BF1PpdoeWe+nuIPjMWfPPyjjq4QbtCu04g+5
+	 r/otY+1yMGxfs/GwouNSiyXbh+UU1eNmnC05WJvY+AMVDqLON0RuJg8lb2BBjVFLrzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tpr38sEX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjqxPTDa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93CC6606A31F;
-	Mon, 28 Dec 2026 14:24:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D9F3606A31F
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 14:31:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tpr38sEX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64B191F000DA;
-	Mon, 28 Dec 2026 14:24:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjqxPTDa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAE441F000DA;
+	Mon, 28 Dec 2026 14:31:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798467853;
-	bh=otYRWOOWj/KARRYnJMlwzzOmpC3Et9Bc9WSJBoU0KjE=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Tpr38sEXRRD3p6hGPeJytWd/c2fmgsakGK0y3ONrIrlVBZIWPdvYIAmBf4oROrvtu
-	 tyQLeQp5UYp0BPBftNRdlEo9mSQBboCX8tAcuvi7tH5n+hXaJ2cfxFY6kFwznL6CCB
-	 k2cYT1PYf7WVF8QtuTcwZ2R+3/CEixK0OniuxU2ugOHv/0GSSdRgyUIfX0uJ1pytc4
-	 AK6R46Vj9y0WJsv1lVbiHnW9KjCE8qO6jbM5AV9AKaZy5bJgF8+HdcG3+333bMC22g
-	 drZBROU/bxwXWJbe8XMjDSbbBoka22sP8MnVHeN065OgN0bHg67H2nz/CefB2R241F
-	 ZtFe2zYuWZRLw==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 907DE4279558;
-	Mon, 28 Dec 2026 14:24:06 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Rob Herring <robh@kernel.org>, Jeff Johnson <jjohnson@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
- Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
- Balakrishna Godavarthi <quic_bgodavar@quicinc.com>, 
- Rocky Liao <quic_rjliao@quicinc.com>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
- Demeter Barna <me@fromdisposition.org>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261227-sm8350-wifi-v3-0-855d557c8922@oss.qualcomm.com>
-References: <20261227-sm8350-wifi-v3-0-855d557c8922@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v3 0/5] arm64: dts: qcom: enable WiFi/BT on
- SM8350 HDK
-Message-Id: <179839998470.962067.16872812121410265269.b4-ty@b4>
-Date: Sun, 27 Dec 2026 19:33:04 +0000
+	s=k20260515; t=1798468296;
+	bh=IQRwMmoUClPIavl+gryV17qdXVMD7LorIIX2B3DGR+Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KjqxPTDaCPC9JJGxiUvwi+LreAu1ztVr8hctn20Rpixe0lvbHWXZ7JL3J+qaKnykO
+	 FeQeUNyhMdbtGHfGpseoi8k9TgAnEgiJypr3xp4Fg2IIOaawvrYAx3jlFPt1/9SJWV
+	 xF7Yfnwp3bQbj0uUx71Tenn+QkyYPBy6J1vONoD9kHI1vhOBq200w6gPOy3RITvJoa
+	 qJveQf2s4NDYyEPDXewbcXFAzCNy7ViE6LcN8Li2x0u4PsWXM3QYZC8+R1URhDScKU
+	 4K0z2SwrZDx/hlvoVyoV5/J+cmPSXIjvJNvNYcycnO9tZfLc5ujOnDgkfg3m2gdI1P
+	 lZH7tu7oxm32g==
+Message-ID: <sashiko-outbox-290532@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/5] dt-bindings: phy: add spacemit,k3-usb3-phy binding
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Iker Pedrosa" <ipedrosa@redhat.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261228-usb3-phy-driver-v1-1-afedf9d632da@redhat.com>
+References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
+ <20261228-usb3-phy-driver-v1-1-afedf9d632da@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -78,53 +60,79 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1313; i=broonie@kernel.org;
- h=from:subject:message-id; bh=6xupK+cRwsGb9REbIf/E68sLBhXUURQ05/N4Qx++59A=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNChlPe6491HfwodHJjWf+sns4flWbcc/Ob9pyF1cl1
- 4Q9wsUSHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjI3SMM/3029rmWpfdzNuVk
- Wnj8fdw4U1+ER9jqV8Q01xVJPxsO/WL4H3tpRbvhxpCQntRn+zqkdobfUlvLwsw4oXpW5AN1l90
- yPAA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Date: Mon, 28 Dec 2026 14:31:35 +0000
 
-On Sun, 27 Dec 2026 20:54:01 +0200, Dmitry Baryshkov wrote:
-> arm64: dts: qcom: enable WiFi/BT on SM8350 HDK
-> 
-> The SM8350 HDK has an onboard WCN6851 WiFi/BT chip, which for a long
-> time was not supported. Bring up different pieces required to enable
-> this chip.
-> 
-> 
-> [...]
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: phy: invalid maxItems on ports node and
+  incomplete graph schema
+- [Low] dt-bindings: phy: redundant word binding in commit subject
+- [Low] dt-bindings: phy: redundant unconstrained pinctrl-0 and
+  pinctrl-names entries
+--
 
-Applied to
+commit f74e675bc01d27d877f5bcb10d57bd4a84dcec62
+Author: Iker Pedrosa <ipedrosa@redhat.com>
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+dt-bindings: phy: add spacemit,k3-usb3-phy binding
 
-Thanks!
+This commit adds the devicetree binding schema for the SpacemiT K3 USB 3.0
+Port A PHY, documenting its dual register regions, APB SPARE and APMU syscon
+phandles, and optional Type-C orientation switch graph.
 
-[2/5] regulator: dt-bindings: qcom,qca6390-pmu: document WCN6851
-      https://git.kernel.org/broonie/regulator/c/d217e25ae93b
+> dt-bindings: phy: add spacemit,k3-usb3-phy binding
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+[Severity: Low]
+The dt-bindings: prefix already indicates that this patch adds a binding, so
+the trailing word "binding" in the subject is redundant and can be dropped.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+> diff --git a/Documentation/devicetree/bindings/phy/spacemit,k3-usb3-phy.y=
+aml b/Documentation/devicetree/bindings/phy/spacemit,k3-usb3-phy.yaml
+> new file mode 100644
+> index 0000000000000..13fe7c95bf70e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/phy/spacemit,k3-usb3-phy.yaml
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+[ ... ]
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+> +  ports:
+> +    $ref: /schemas/graph.yaml#/properties/ports
+> +    maxItems: 1
+> +    properties:
+> +      port@0:
+> +        $ref: /schemas/graph.yaml#/properties/port
+> +        description: Output endpoint to the USB Type-C connector
 
-Thanks,
-Mark
+[Severity: Medium]
+Does maxItems: 1 on ports fail dt_binding_check?
 
+ports references /schemas/graph.yaml#/properties/ports, which is an object
+schema rather than an array.  dtschema meta-schema validation rejects
+maxItems on node schemas, and it does not limit the number of child port
+nodes.
+
+ports also omits required: [port@0] and additionalProperties or
+unevaluatedProperties, so an empty ports node or extra port@N children still
+pass validation when orientation-switch is set.
+
+Since this PHY only has a single output endpoint to the Type-C connector,
+replacing ports with a direct port property (and updating allOf and the
+second example) avoids the wrapper; otherwise, drop maxItems and constrain
+required and child properties.
+
+> +
+> +  pinctrl-0: true
+> +
+> +  pinctrl-names: true
+
+[Severity: Low]
+Are pinctrl-0: true and pinctrl-names: true needed here?
+
+dt-schema automatically allows common pinctrl-* consumer properties even wh=
+en
+additionalProperties: false is set, so they only need to be listed when the
+binding adds specific constraints such as required pinctrl state names.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-usb3-phy-d=
+river-v1-0-afedf9d632da@redhat.com?part=3D1
