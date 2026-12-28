@@ -1,62 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798481934;
-	b=488HrE+8difoJodjQ1f192GjDeUQrsemoK6tcZERyK84rjsBoLkxQF6Y/jF8NoZUnA/m
-	 +A1w7+1J26weABcCC3g3MfC+c+0VRknptTFwUtq0jjDMJHgwnzyb65mzSc5Zo2Q1qIWtH
-	 u+0+FCid+tIxsPq9guR5IyZEJn/57R2Gs5b1bWQNm4A0mSHNnfC2AI5KiiHP0+Jh3cpnN
-	 o/XlIWB2vI2MNFTu0OitBeQHIxQnggtwW8ivtOE03gViJOqdG91FOz8HcDEnyQetuMcrE
-	 9EZ4gjxCbl9kZm4LWfgKdWPGVnkDHlStdG/Bfjv+oWu2SCDLJ7ztGTUki7wmptR+l8g==
+	t=1798482011;
+	b=WtO+IlWL7I2TtiSLfKXoJv8yVpFpaEUZuXyfFwtmhLGRFcoFdcqLWhepp2Wt1TvlCcVo
+	 aLdXdc31f8WmdtLSFWdM3Ch1Dlb2deXRg5yUVyyCKHNVFIjIrorayBS7g29PJH9Z0NPdM
+	 NA3gDbWqjBB13RuQ2v5YB+WJ/tK3txbW51JF36B4kf9Gi2tJMESVpxiz+IMtE9KX6McpJ
+	 7HIKCXtURhTQXe4nJ/lIrrhWPbqbB2NtDZdOSfrrCrdrk8hdvwmq+xdpRgIawI09sXGSa
+	 FzaxylRM80XFl/7QCqJTCx08MM76HlosRbLKsLuHtWbf02xs0YW3abuPAuW9G9XedjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798481934;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3nmtuu9J5sGNmgmwghkypqcGLeRNxI2m0H47JJL9q90=;
-	b=C4bcLb/Q9jEhYFABqQZTCI7CwC/gTCMVEO+pxY3BdEKR2yph+rA82d+pdP9ljwehR6rg
-	 JWdTSzdHgg5PBjj38pocWq7q8/VcLKBtkAvwBNOkKUTiapqSvOTgvhnNzxqasBVGdlLdt
-	 JZustRUkPOVW8BhtGNkPB8TJLwClQU11HhADkT0IYAS6ec8OpIakUsGn1QXZxoXFOXO5C
-	 HDBwqVLopDgSjbzvGS5aBLC9eTGfGgfTLOAxHWt6Tp4orO70h4N/YDMDPN4YGOQYHY1Xm
-	 +MaoCZadykTWTmpXDiUXXxQ+uFO7MumzpcfDajv8smiS3eSo104XD/YsnL+7CysfXkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798482011;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=dyH0i1/Rdvx9ZK2f8stmx8S0Qo1FeBqiOQ1vZAEB9JI=;
+	b=d9S+lgtmzAnUEXEGOYeBVqB3ifcULGTwRLTGVgQdpWhsRTv0idkUdtpj2plsDzg/z+de
+	 9WE4oYl/WZ+Q6RQkQGskJ/63wOC8qs/CZIsU/v4CR4oSO4puvHmU1wtIqJBQ2Gp2opKD2
+	 uxLOXrzJkp26Ic6xmxUwuqy7b364/Kt660ZgcwQOT+YriMhd4rrZ8cEgFjBRndiuZc4Nw
+	 /oxx5G9KfIusoIYGRQGxmonle/X9qm83Jjg1JiG2WUfiC3PW9lsPMeZwCYzZIW3jIJHUu
+	 FOs9NxL4hYgZgP37qln8UoEe9AmmWxWdK6a3FpfqMn/AeY5xPSU3KE6C0GW5V9fAW9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYFRbN+X;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD2C606A31F;
-	Mon, 28 Dec 2026 18:18:53 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LiVZjpX7;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E16DB606A335
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 18:20:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E16DB606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYFRbN+X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80AAD1F000D9;
-	Mon, 28 Dec 2026 18:18:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798481933;
-	bh=3nmtuu9J5sGNmgmwghkypqcGLeRNxI2m0H47JJL9q90=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VYFRbN+X0ThefRqpNm4CK6wq4/h2AwMtf4w7b+FzM5fHxr2pFXeg8eeCGXjR3t3s0
-	 SsCATi0rKgO0GFiWSi4IRFIWzjz3boPCLJQbt/dPf6RPxtk04Rr3s0Z+j3L1yf3BJM
-	 Y/RZbfXLcpylaGGk+HqpQIYWEFAqohR+0i5Vt8txeLRNLyhwGflt2hapsz0LgMQc59
-	 EEfDwlh12uKSJuLobZWBUZ9ht9Tx/1ROCA1/KHRogAQhuEOggJZ0zrhVeIBZIPKZAx
-	 sE7TfxJ8bh/NMYc28K9dtY7u03r0VW6QSsjwmM1sBUmKYwvpvJPqeFvxdwRx0mdsg+
-	 qhlkEgQ8er+dA==
-Date: Mon, 28 Dec 2026 18:18:47 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Jiayu Du <duge1256@gmail.com>
-Cc: daniel.lezcano@kernel.org, rafael@kernel.org, rui.zhang@intel.com,
-	lukasz.luba@arm.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, dlan@kernel.org,
-	troy.mitchell@linux.spacemit.com, pjw@kernel.org,
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-	p.zabel@pengutronix.de, me@ziyao.cc, linux.amoon@gmail.com,
-	shuwei.wu@mailbox.org, ipedrosa@redhat.com,
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: thermal: Add SpacemiT K3 temperature
- sensor
-Message-ID: <20261228-reverence-mangle-fbfd9e5bd2de@spud>
-References: <20261228145434.47765-1-duge1256@gmail.com>
- <20261228145434.47765-2-duge1256@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LiVZjpX7
+Received: from linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net (linux.microsoft.com [13.77.154.182])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 9EFFA20B7167;
+	Mon, 28 Dec 2026 10:20:06 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 9EFFA20B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798482006;
+	bh=dyH0i1/Rdvx9ZK2f8stmx8S0Qo1FeBqiOQ1vZAEB9JI=;
+	h=From:To:Cc:Subject:Date:From;
+	b=LiVZjpX7t6TenY9Jn3p724C1fbsTLs5N8aNu5l+IAMaLc3uM4+phKhmQD0hktmFie
+	 E/Cb2Dqw9f05Kgr6/sM9kYI6dfFu7TJExIUBqC3eDRVKoU1P9SDAVpd20J5xgMbMvY
+	 q6Mfr+w9ZHVzqe5AYZAEn/G+yZsAGgGD0iR9B8ts=
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+To: ptsm@linux.microsoft.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	michal.simek@amd.com,
+	sven@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com
+Cc: ssengar@linux.microsoft.com,
+	tgopinath@linux.microsoft.com,
+	srivatsa@csail.mit.edu
+Subject: [PATCH v2 0/2] arm64: Route Versal NET SMMU interrupts via the
+Date: Mon, 28 Dec 2026 10:20:04 -0800
+Message-ID: <20261228182006.1167802-1-ptsm@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,27 +69,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="g1TaQ/vL3NEGbMWK"
-Content-Disposition: inline
-In-Reply-To: <20261228145434.47765-2-duge1256@gmail.com>
+Content-Transfer-Encoding: 8bit
 
---g1TaQ/vL3NEGbMWK
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+The Versal NET SMMU interrupts are gated by a CSR block that
+demultiplexes a single GIC SPI. This series adds that block in the DT
+and routes the SMMU eventq, gerror and priq interrupts through it, so
+each source is handled separately instead of through a single GIC
+interrupt.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+Patch 1 selects IRQCHIP_XILINX_SMMU_CSR for ARCH_ZYNQMP, so defconfig
+and existing ZynqMP kernels get the driver. Patch 2 adds the CSR node
+and reparents the SMMU interrupts to it.
 
---g1TaQ/vL3NEGbMWK
-Content-Type: application/pgp-signature; name=signature.asc
+The SMMU node is disabled by default, so only boards that enable it are
+affected.
 
------BEGIN PGP SIGNATURE-----
+Sashiko reported the lack of IRQCHIP_XILINX_SMMU_CSR in v1 and the boot
+failure due to it when SMMU is enabled for Versal NET SoC.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCazKoBwAKCRB4tDGHoIJi
-0kDkAPwKzRRxEBfIGkNjY/KbgleeC2qxwrnuRO+21Ut58o4q1QEAsK7jxR15D5CI
-4H4UdorwUUpRv3lFGn6GOd4uNld+5wk=
-=Tcoe
------END PGP SIGNATURE-----
+Changes in v2:
+- Add patch 1: select IRQCHIP_XILINX_SMMU_CSR for ARCH_ZYNQMP, so the
+  driver is built in defconfig (review feedback).
 
---g1TaQ/vL3NEGbMWK--
+Link to v1:
+https://lore.kernel.org/linux-arm-kernel/20261228115812.1124767-1-ptsm@linux.microsoft.com/
+
+Prasanna Kumar T S M (2):
+  arm64: Kconfig: Select IRQCHIP_XILINX_SMMU_CSR for ARCH_ZYNQMP
+  arm64: dts: xilinx: Route Versal NET SMMU interrupts via the CSR
+
+ arch/arm64/Kconfig.platforms               |  1 +
+ arch/arm64/boot/dts/xilinx/versal-net.dtsi | 19 +++++++++++++++++--
+ 2 files changed, 18 insertions(+), 2 deletions(-)
+
+-- 
+2.49.0
+
