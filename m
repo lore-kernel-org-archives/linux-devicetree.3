@@ -1,45 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462819;
-	b=VO0Se9PgPNKVjl6REokZtyrDa9AFfQB5K+ibr2QZwv72IEEtNpzO+4HhDe8QdE6GeTyG
-	 KKKvTe+NB0AqVMmIWSbz4EoSqWkA3B3gkGvOhb8qhqagPb+nQTf+1caGf1A3ewZf9YO+n
-	 IffDtvRdoxWQVOerBojOAi3o6qwChozbZsBnFs7gAZJTMDJl+Ja6sQ+0Utuq2aCM5dRE+
-	 GSrskQsLQUyp9Pgf5YkaoZmMb+XdX4A54is28LPX2sxL2ai3l5mjF/MPPrQ2qqgwbWZB5
-	 LopOREfo3CXLcQTsSNeySgNT/Rfp9xUxXEEYmwMZpY5g1eKU9dmnijkYsZf8SPIbTKQ==
+	t=1798463111;
+	b=GLd6An1fKFpcMYE2OuEJSHOSCsyvX1oT8l+/MToXb146sHBCLRWDH9DEhjHF0yrGnePp
+	 /CxNe/je7Y/lLvSd70Kad1a+YS3lWvY20LI4kr+RlwJvmlo0MRKRz48iBj5c6wHEgezDk
+	 nE5Jv8O+jlcpBFkWdCxtbBKLyHNjzu4CCzDOakfd/IuPd2VKqr6gpfEaTMqjx2TcqOW4D
+	 BXCG/wwt23yQc2vbuwiVTT/dfJ73I6az4Mao5w8NncCuHmyBoJEzZqjgpZ7thNYDEquoH
+	 9LeSPaohV0Gwlhz7e4ErTHXXHHerL0CGHE4z2j+u7S9Pj+ZxPVeNUwdepEepnZXfsCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462819;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=M6FHx7s1Uy2MTYiJJpfqVzzYoR7AxEzcPs92ulNgorY=;
-	b=n19I4UM5msuHC5VIRAEPYIQFoH2Z8BXfHoClfgX1Cwo7XSpLnRAFlaC2Y5COcJcafN7D
-	 lCpg3dZO+dF1XVM5e/QUppCuy1oiQkFEacoYaaxCVkU8rxXfV5LGclzu1OJPkmFzc/ZPp
-	 DtPkwZEbJpy3F+pKHWuk3rQunPZpETuhuQFnhTXAtkmVXslbBDRaROwfXV1kzG9A4W6ds
-	 PC7iB/b9aBVKcZeE1LUhx3EUqWo960XJfRR5vQPpotthk1iGM8LGhfUMT984Ms3gNv1s0
-	 lgq7cCKYZvtwQxIWMHPtJwvcTkqqUnaK9YY519O6iDt+EBJ/1bbQJlkYU5pbR5TDjew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798463111;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=NWQDy6J07Abr26epYbwBovN7wBlkVPEUZw7oeQFB6JY=;
+	b=2f7geq6U7UG9HXKuHZ9GNVGvh0DKqQAesHH1CEx90aahU3LxstfypkKsyyvOhDYmZEdJ
+	 ZdE69c1moRCMZH1yGVDQ3/eCHkHeMFZ3EwKZY+g2HSSI6bwy89VQAv/Zp9GiSMAIRaS6K
+	 aJaFazHRHG1Xk0BL3Donll2HLnMNJQ70Xa/QjJB2fFn238B2qQrflvWcXfGwGTMj/399e
+	 ksZthvFx6lpK8Y/MCcK+vEkVyxl0DIVAL8Es7pad368QsjVXKn6+0W5GYBDpvRAo2gE3W
+	 tm++4uKm6w0E/CDxNKWb/lN6eCL2lwnnAGxoNDz6ijQ2pATRAnRgbr2A3JZANPQgyIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpM0jTzt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=kYdYyPfA;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0486606A682;
-	Mon, 28 Dec 2026 13:00:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0868606A682
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 13:05:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0868606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpM0jTzt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C9CC1F000D9;
-	Mon, 28 Dec 2026 13:00:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798462819;
-	bh=M6FHx7s1Uy2MTYiJJpfqVzzYoR7AxEzcPs92ulNgorY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=PpM0jTztmrweUncLvrA2jmdloN1v0otS4MFqktwBYUz2XC5SkQCscctLt/g3tVmTl
-	 Qy1vhvp7fPq/mpM3gf4prVb0akXgekGcM9Xa/Y7imyW02xZDEdG6IHfDUO31htZlIJ
-	 AfITAjxSH2QUZwTde5Jco7cEyuGcO/uiDCf6c0tdFy4fn2f/UlOjH/TwH+/acoYEbK
-	 EFpXDOjICLSGb92isAstJCHDnbpKrJqxiCiw3KvDlbeV/fN9YlIrMkXzrKH7oMTCAX
-	 RuWcTkXv39b82SjRKfn0Ex7VVwKP7J7MATkXyAzQIMSsksuVW8IdH5NPR9KBEZ/MvD
-	 egYCsai78KWrQ==
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=kYdYyPfA
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f16819c856so801038f8f.1
+        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 05:05:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1798463109; x=1799067909; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NWQDy6J07Abr26epYbwBovN7wBlkVPEUZw7oeQFB6JY=;
+        b=kYdYyPfA5ZJ1ZjI5fGjEDw+ySdzhwklVIEhXflBS3Hq5TgetBQUyK/JCGz2zTzXvVS
+         caMBzTLWVZjQKhP2G8xmVXURHdHkNkYseChGtTcyGx9ImYO3qeubQi865WK7d5is7GC7
+         Tque6tj7YGwLv2LDS+DmKfTinrdFJGsRrBgHhMxcB4KMwPnTqAo1suus0W/6jgR+2109
+         3+Ayowv46Nal6R1N/MMkNGVebUSjIhIqfjEZ/N7J6jPBII9mQOJ0dk0AhBZvJgDNNweH
+         RN2fe7/dMYrXBv7tNfYGR7t8bjMOO7dqgbsl+C7g2t9mb3g6MhdEHqTn/+EhvUFsrdqE
+         pYaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798463109; x=1799067909;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NWQDy6J07Abr26epYbwBovN7wBlkVPEUZw7oeQFB6JY=;
+        b=YTf4qYUpi5ml5h9WEh/D98XIAYtvwu9bj74inTo8wtcB0xs6QiOSNeWT+UVpZyppXp
+         439swOrnB3loTwq6EIp8xvb6WXJzkliDZOdFzAB7cEAd7hmD9z+QOFFXhvBNWgcV1So7
+         XsehoApbYqQbZO+A9K7H9Z5mad2RzhTCx7U3IABbBc4Wc0GJrD6+80sJmvWYo2CK+ETy
+         pE4Ay802EtmNYawqGKzujGxeLpB93Qxl2ulfb+sPlAQOyNiT2ySAW0zzsH/o3tWrRY/n
+         /NQxZbzs5e0nL/Ds/CHJ2FK+K7Bbcg101HEuLza0dC77P0T3y0UEbiQsAi7lXcczOycK
+         IgPw==
+X-Forwarded-Encrypted: i=1; AL+hErGfqznMh6wWewH15lldqa5lz+7AY4YHhINUtKsA4czeXxa/u3caZGN4XOz2TL307sikw2xLu2EkmlMy@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfTTAchnPKPeQRxBaP3PdEgtDPJvm6XlDsNVc5fHr0oigr3iXc
+	ZjY0qln3uws06Kn5EJqVy/nUw0nmYDIxzRe5oFMoJ5touSU4pa1CqpPVMIMXLmNVxhU=
+X-Gm-Gg: AZFdTZfXV9k2EqE0AYhYAhr/6P8Rj2cxBN6+wt5e/4T0u8S2cOA281hwqxyiwJ860eQ
+	0hx9PLDBW0DBVG2VBGqFnbP+wRNxTeWNREg8Rgl8Kpb6alP+cOPm511MRK0PO7MZ5RkjmmHlany
+	hVoTDssu0EvrB0372bV9tcdzXH7lyX3RGExIT1poNVZ3RY+CpGlUmQCtkI2ZgszHHGPQlhlEO0V
+	QWa4iltoP9Ufk7r7o648AOhkF820WSZiBSWkDGxNp6JMCJrEtzTCdvcMphT8erVw3cIpv1DjJCQ
+	QwIToDtb9F9Rh9k0Aqc9HTkA7522QznlEw7gHsP+JL+8x93bYjPufQ1vJ7vlBS/dw+Gx9ZuKrwK
+	mwCdvZvuR9ZSBLdXir6rNGcPabO1UCacBZI6OvrANgIX7p08OYg5r6u+/DhhdCiF0mxCd3nuFbi
+	ssmQNzHp8LggN/V1hMyWYq7FtvAC0/4UGYFvWFoRPpACEwAPh1nOcphvMsOEB9ZSaI+ij+30Ezt
+	vtRGdgUgsoG8dZ+Me6u4OamVqAfPYafMuXBicqi0oATsF40yaB3JiZW7R/ueZWwW2qY7kEV+k9p
+	QT7ohMOkvKol767/AMn+oHe9tjSR1cTqzYvIhBconfy76SVFBd7rWumR
+X-Received: by 2002:a05:6000:2109:b0:4f1:490f:d653 with SMTP id ffacd0b85a97d-4f1490fd7a1mr20379976f8f.12.1798463108738;
+        Mon, 28 Dec 2026 05:05:08 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1426d1134sm34829351f8f.35.2026.12.28.05.05.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 05:05:07 -0800 (PST)
+Date: Mon, 28 Dec 2026 14:05:03 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Stefan Wahren <wahrenst@gmx.net>
+Cc: Gregor Herburger <gregor.herburger@linutronix.de>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+	devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	regressions@lists.linux.dev, Artem Martus <artemmartus2012@gmail.com>, 
+	Peter Robinson <pbrobinson@gmail.com>, Phil Elwell <phil@raspberrypi.com>
+Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add
+ compatible
+Message-ID: <azJTnz5xJot0kk_C@monoceros>
+References: <20260810-bcm2712-d-stepping-compatible-v4-0-73f74479539c@linutronix.de>
+ <20260810-bcm2712-d-stepping-compatible-v4-2-73f74479539c@linutronix.de>
+ <ay5oircIf0RCLGqV@monoceros>
+ <a74b3a97-1aaf-40c7-a95f-f707f924c2a1@gmx.net>
+ <azBmJwDKBRqGDbs7@monoceros>
+ <azEZi38YEIVuAT5v@monoceros>
+ <f1363f4a-6144-4af5-9d04-c45407dc7b21@gmx.net>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -49,47 +109,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 3/3] arm64: dts: qcom: shikra: mark Type-C port as
- wakeup source
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
-Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org, 
- devicetree@vger.kernel.org, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
- Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261228-add_wakeup_support_pmic_typec-v1-3-620b971aa401@oss.qualcomm.com>
-References: <20261228-add_wakeup_support_pmic_typec-v1-0-620b971aa401@oss.qualcomm.com>
- <20261228-add_wakeup_support_pmic_typec-v1-3-620b971aa401@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 14:00:14 +0100
-Message-Id: <179846281453.103090.17697855941676714357.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-
-On 2026-12-28 15:29 +0530, Rakesh Kota wrote:
-> Allow VBUS and cable attach/detach events on the Type-C port to wake
-> the system from suspend, on Shikra CQM and CQS EVK boards.
-> 
-> Signed-off-by: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
-> ---
->  arch/arm64/boot/dts/qcom/shikra-cqm-evk.dts | 4 ++++
->  arch/arm64/boot/dts/qcom/shikra-cqs-evk.dts | 4 ++++
-
-DTS cannot be combined in this patchset and must be split. Don't mix
-patches from independent subsystems when you send something explicitly
-targeting only one subsystem.
-See also: Documentation/devicetree/bindings/submitting-patches.rst
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="gtmpciduthpzgdgi"
+Content-Disposition: inline
+In-Reply-To: <f1363f4a-6144-4af5-9d04-c45407dc7b21@gmx.net>
 
 
-Best regards,
-Krzysztof
+--gtmpciduthpzgdgi
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add
+ compatible
+MIME-Version: 1.0
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Hallo Stefan,
+
+On Sun, Dec 27, 2026 at 04:13:48PM +0100, Stefan Wahren wrote:
+> > > While the documentation suggests this would work, it doesn't.
+> > After some reports in this thread that os_check=3D0 help, I double chec=
+ked,
+> > and I still confirm I get
+> >=20
+> >   62.30 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
+> >   62.93 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm,bcm2=
+712
+> >   62.93 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
+> >   62.45 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string brcm=
+,bcm2712
+> >   62.52
+> >   62.53 The installed operating system (OS) does not indicate support f=
+or Raspberry Pi 5
+> >   62.60 Update the OS or set os_check=3D0 in config.txt to skip this ch=
+eck.
+> So it seems your os_check entry in the config.txt seems to be ignored.
+>=20
+> Nevertheless there was a related issue [1], which has been fixed in the
+> EEPROM bootloader. Could you please tell your firmware version?
+
+rpi-eeprom-update tells:
+
+   CURRENT: Fri 25 Sep 15:59:09 UTC 2026 (1790351949)
+    LATEST: Wed  2 Dec 07:14:07 UTC 2026 (1796195647)
+
+After updating to the December version os_check=3D0 started working.
+
+Best regards
+Uwe
+
+--gtmpciduthpzgdgi
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsyXnsACgkQj4D7WH0S
+/k72Fgf8Cl2n2CqUKeZwS17Ox9sdkZYvE08fZu60Eqw97UMuy8D46V1VN5wMcyI/
+SPtMIsruehifOS09DZeEPBdI12poYdMFx8iXdOzXIZIch0ktIqD8eF8I/EtDGxj7
+HZP0jYl2++3AkP3L8LZ8GmgUu13fLyZ0Yf4vS3rym6aLhnsOViqhAIDebLgZOBm4
+q2c8nmB5WeYFFKmTiqkEORbIN6Ze1ZWnaVnDhl+jnZJReGeM3rBos05dB0DYly/8
+0f6mu7Qm8cu7aawIvEW2RZp8dY1gfyFi1TxFuXtqWci7Ra/thJL1R+LRkTuZXMMY
+YdLT7zs3TTOMoFBi3B6YBdwrYnQVNQ==
+=Q5Be
+-----END PGP SIGNATURE-----
+
+--gtmpciduthpzgdgi--
