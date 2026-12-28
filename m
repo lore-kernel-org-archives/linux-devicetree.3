@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798482011;
-	b=WtO+IlWL7I2TtiSLfKXoJv8yVpFpaEUZuXyfFwtmhLGRFcoFdcqLWhepp2Wt1TvlCcVo
-	 aLdXdc31f8WmdtLSFWdM3Ch1Dlb2deXRg5yUVyyCKHNVFIjIrorayBS7g29PJH9Z0NPdM
-	 NA3gDbWqjBB13RuQ2v5YB+WJ/tK3txbW51JF36B4kf9Gi2tJMESVpxiz+IMtE9KX6McpJ
-	 7HIKCXtURhTQXe4nJ/lIrrhWPbqbB2NtDZdOSfrrCrdrk8hdvwmq+xdpRgIawI09sXGSa
-	 FzaxylRM80XFl/7QCqJTCx08MM76HlosRbLKsLuHtWbf02xs0YW3abuPAuW9G9XedjA==
+	b=zHm7qUT/bUXY8MXlMTKhw8/APQTIhVgkcrbpCaMjDPHrhqKYlWfDOF+p/epKBnmQ6czu
+	 MJ6cLytTbJ3aci7D+5hX8dGRq0Oqled87BmA/P5IOwXwRsKI4YljDRfgja2baHG0f0iKI
+	 Z6/MepHmPkBaFnLWOfNVBPF6yaStyeS0OYTokPGGPBkYXQx/6rz0z8jyY+eoripPVVUct
+	 ge9r0Xpslm+dfRTqtoPbP4lu9P9sG2ik/1XCngigWsTO+2JPU0+CR84eT7++tKs+UDtxa
+	 7x/m2kGOQjOitJ8cP6CvqSos1AAdpkC9B0RF78LcN3WqOvOGd9+GtuB8hhlJBhdeQOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798482011;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=dyH0i1/Rdvx9ZK2f8stmx8S0Qo1FeBqiOQ1vZAEB9JI=;
-	b=d9S+lgtmzAnUEXEGOYeBVqB3ifcULGTwRLTGVgQdpWhsRTv0idkUdtpj2plsDzg/z+de
-	 9WE4oYl/WZ+Q6RQkQGskJ/63wOC8qs/CZIsU/v4CR4oSO4puvHmU1wtIqJBQ2Gp2opKD2
-	 uxLOXrzJkp26Ic6xmxUwuqy7b364/Kt660ZgcwQOT+YriMhd4rrZ8cEgFjBRndiuZc4Nw
-	 /oxx5G9KfIusoIYGRQGxmonle/X9qm83Jjg1JiG2WUfiC3PW9lsPMeZwCYzZIW3jIJHUu
-	 FOs9NxL4hYgZgP37qln8UoEe9AmmWxWdK6a3FpfqMn/AeY5xPSU3KE6C0GW5V9fAW9Q==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
+	bh=qouaIPDqSaTDt2Cu5/FoTHAPMf/gpY1VHICnYEB9j7M=;
+	b=XoOR+Mlmw2nVNLbV7L78pJp2jaep3I0mBZJb58lW2tUposbKr/e0Gi6nXD+rBZzfGFkK
+	 +b9EflhOGKvWz4YRzunOUUobPbQSBtGVRTqf7tMppzqogaCJOOlDI0Cz1Le2LDk3VMqon
+	 Q5UISEd3DrC7uj9wUiRfX1YEYzMHh8rdDuk83R11eFEAFi1UmNNQLQ6AU7SbCTwStBN3a
+	 hjwJI8jewxUn+R10dKsJGHsXdMOQYu/5rYJdPn11RY7Zq9WTyxRqih4xWpioZacmZJ5oi
+	 nPkOw0vpra9ScKd3oKs9d47HqyR6YsTyWR1raX7qXS9ey7a+6h0lA9J1zw+LlLcGyQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LiVZjpX7;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=WIAtnHag;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E16DB606A335
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 18:20:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E16DB606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16C59606A682
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 18:20:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16C59606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LiVZjpX7
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=WIAtnHag
 Received: from linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net (linux.microsoft.com [13.77.154.182])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 9EFFA20B7167;
+	by linux.microsoft.com (Postfix) with ESMTPSA id F203020B716B;
 	Mon, 28 Dec 2026 10:20:06 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 9EFFA20B7167
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com F203020B716B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1798482006;
-	bh=dyH0i1/Rdvx9ZK2f8stmx8S0Qo1FeBqiOQ1vZAEB9JI=;
-	h=From:To:Cc:Subject:Date:From;
-	b=LiVZjpX7t6TenY9Jn3p724C1fbsTLs5N8aNu5l+IAMaLc3uM4+phKhmQD0hktmFie
-	 E/Cb2Dqw9f05Kgr6/sM9kYI6dfFu7TJExIUBqC3eDRVKoU1P9SDAVpd20J5xgMbMvY
-	 q6Mfr+w9ZHVzqe5AYZAEn/G+yZsAGgGD0iR9B8ts=
+	s=default; t=1798482007;
+	bh=qouaIPDqSaTDt2Cu5/FoTHAPMf/gpY1VHICnYEB9j7M=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=WIAtnHagJzmdIPbvDWxwK6rtfb/fio3xImv6STHNWeMMMeOwtWJmsd1kRMWKuf5d1
+	 2N1UVlE2Oi6RCpVTkyuPU3SMdEx4U6dj3dAgs0n8fG/2QZDCJQo1lH9SZUtZ9+zNmP
+	 RyCTmd8FekP07DPN9b4+yeOeEpjYKnkzFiXy/hSw=
 From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 To: ptsm@linux.microsoft.com,
 	robh@kernel.org,
@@ -56,10 +56,12 @@ To: ptsm@linux.microsoft.com,
 Cc: ssengar@linux.microsoft.com,
 	tgopinath@linux.microsoft.com,
 	srivatsa@csail.mit.edu
-Subject: [PATCH v2 0/2] arm64: Route Versal NET SMMU interrupts via the
-Date: Mon, 28 Dec 2026 10:20:04 -0800
-Message-ID: <20261228182006.1167802-1-ptsm@linux.microsoft.com>
+Subject: [PATCH v2 1/2] arm64: Kconfig: Select IRQCHIP_XILINX_SMMU_CSR for ARCH_ZYNQMP
+Date: Mon, 28 Dec 2026 10:20:05 -0800
+Message-ID: <20261228182006.1167802-2-ptsm@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261228182006.1167802-1-ptsm@linux.microsoft.com>
+References: <20261228182006.1167802-1-ptsm@linux.microsoft.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,37 +73,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Versal NET SMMU interrupts are gated by a CSR block that
-demultiplexes a single GIC SPI. This series adds that block in the DT
-and routes the SMMU eventq, gerror and priq interrupts through it, so
-each source is handled separately instead of through a single GIC
-interrupt.
+The Versal NET SMMU interrupts are routed through the SMMU CSR
+interrupt controller. Without its driver SMMU is left without
+its interrupts.
 
-Patch 1 selects IRQCHIP_XILINX_SMMU_CSR for ARCH_ZYNQMP, so defconfig
-and existing ZynqMP kernels get the driver. Patch 2 adds the CSR node
-and reparents the SMMU interrupts to it.
+Select the driver for ARCH_ZYNQMP to get a working SMMU.
 
-The SMMU node is disabled by default, so only boards that enable it are
-affected.
+Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+---
+ arch/arm64/Kconfig.platforms | 1 +
+ 1 file changed, 1 insertion(+)
 
-Sashiko reported the lack of IRQCHIP_XILINX_SMMU_CSR in v1 and the boot
-failure due to it when SMMU is enabled for Versal NET SoC.
-
-Changes in v2:
-- Add patch 1: select IRQCHIP_XILINX_SMMU_CSR for ARCH_ZYNQMP, so the
-  driver is built in defconfig (review feedback).
-
-Link to v1:
-https://lore.kernel.org/linux-arm-kernel/20261228115812.1124767-1-ptsm@linux.microsoft.com/
-
-Prasanna Kumar T S M (2):
-  arm64: Kconfig: Select IRQCHIP_XILINX_SMMU_CSR for ARCH_ZYNQMP
-  arm64: dts: xilinx: Route Versal NET SMMU interrupts via the CSR
-
- arch/arm64/Kconfig.platforms               |  1 +
- arch/arm64/boot/dts/xilinx/versal-net.dtsi | 19 +++++++++++++++++--
- 2 files changed, 18 insertions(+), 2 deletions(-)
-
+diff --git a/arch/arm64/Kconfig.platforms b/arch/arm64/Kconfig.platforms
+index 49dcd7be82ce..da0c4c769cee 100644
+--- a/arch/arm64/Kconfig.platforms
++++ b/arch/arm64/Kconfig.platforms
+@@ -470,6 +470,7 @@ config ARCH_XGENE
+ 
+ config ARCH_ZYNQMP
+ 	bool "Xilinx ZynqMP Family"
++	select IRQCHIP_XILINX_SMMU_CSR
+ 	help
+ 	  This enables support for Xilinx ZynqMP Family
+ 
 -- 
 2.49.0
 
