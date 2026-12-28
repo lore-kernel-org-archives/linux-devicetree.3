@@ -1,108 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.138
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798416126;
-	b=NDdbNj6TeZhuIBE+Ft48fwiR8V2xs5tB98n8BFClzIjQk8HJCygK17jsfFHkej11fjsN
-	 UWgn/ncAVopvocn1KNCIghIKJZVUe4yL1cEJtBGf3L8EK8LgSRa/pOo5Gg59az/DKGzAC
-	 w4SeMA3p6ZOpV61a8kdFmyLgdJne3jAV5vsS5kO/9Chj1+E1vDJEB7rUDxdpLYYjE3ast
-	 79nfLdEUH297Nh30+niPjHTmrqbBM94xrRktHZWU2WcXlCebgwILJBn5lMtl3cb6R4VdQ
-	 aTOKLTVIQ7Foc6tKkIqR1oUYqlhjmyyfC4meOJEb4qJFVEq2G460KMjJ978s8Q6llmQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798416126;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q+dyBAKx58idL0BxPQp+qajWulMjYj2LUHAm6RXYDT4=;
-	b=EPypVtE41UZTvjjv6Fi/0F2jxCnTNGuAVzMtyo4KqLyoys1a9ioyL8UUxe3aYCxLam9Z
-	 /2izJwSy3nTqIVp6j/fHZ00tKvmAdHZdUO3AKzDo4HewV4oe8sitYuxLv+++jjVfjum1F
-	 kFNfMZIniiiV+JWy/Na0SuN3KAAM+Ma9Ozl6wfcOHIPLDF4pYladBb/3AU+X4kYZOFNYU
-	 Ek5YIZ+1whu0AK8GY8cu5Dt78YePAFReHgW667W7F8ZlZXykyhml93b9qg1ozgA9gsiOi
-	 Y9hWlk5+PVLsrMIarX0VeZOOredrhYfs8ruASZQQGrbogrXKFwz0WHgLvsi8k7Vsm3Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MT767+PP;
-	arc=none smtp.remote-ip=74.125.225.138
-Received: from mail-wm2-f10.google.com (mail-wm2-f10.google.com [74.125.225.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.64
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798420214;
+	b=B660Htd2vxb0Iz2U8DcXhN7a0cYsDknz/2vF9JAoPNoDl1Ns8eF3aHTODm5q8zTGaO57
+	 givzvqve2d2NfRAMY6Rx2GTaN5i3dDIKNK4/OnluSG/bWckz+Dw1dwEbfgKz7NPFGbheT
+	 Q4EtvC/dMDkKxFysHxkoVXJyAhzgGh+RcGrH/FCRQLnbiIuHxeCGR2uFXRpQQ1OXGVfdK
+	 cX/AD+6Ph4plFmxvUmfB9hiAnu/r9PyIZOjW0Xb8WRk4MV4GaPzIHjIE4+pxA0v7OAyRL
+	 SIP2sodhAqHG9AIQ6OFYRHw6NHmcECaFvtkBemPBh7gcLCfOM8dRm1ySb00GgFcxWxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798420214;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Subject:Date:
+	 Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=xJSM8JpzA7tLZKCnBGTj94f+L9kbMYxxNDh66xsPH2A=;
+	b=vu8g/kW3SCe8APRczurUMF7pWzE3aHa6nXABxGaFYYvyjX8qG8QB2Z1BDO0FAqR6Afph
+	 KVfmJVtw+POrKjipDMhFrp8SGouPPPzMwb69L673FOZYNh647K3h9A18XVEPhCqoBLsFy
+	 oMOyxeWkRCwd8NQUFdaa0RmA9nhVq2GVo2a5u+J/7sVlxPL+rGTf9zPATSaDLCb6gNWXS
+	 IHhB4LwLLY2gJ7f4uuzge7T2Wx17pQzPKiUpep/Zn0sWRUlpLJdR/ZJTV26Jm84PHF9dn
+	 UvYmySecquLkt6rGjbvjr1ZoWT0B33dtE51IknWWi8IGnKyM7GQfir6ndYP65HNEMIA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=altera.com;
+	spf=pass smtp.mailfrom=altera.com;
+	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=wmoSL0qq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.64
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010064.outbound.protection.outlook.com [52.101.56.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12D0F606A32C
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 00:02:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12D0F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2EB8606A31F
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 01:10:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2EB8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MT767+PP
-Received: by mail-wm2-f10.google.com with SMTP id 5b1f17b1804b1-4bc0a1df570so11463115e9.1
-        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 16:02:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798416124; x=1799020924; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q+dyBAKx58idL0BxPQp+qajWulMjYj2LUHAm6RXYDT4=;
-        b=MT767+PPVYDfaR5oQyRXHpovKv8BQHJTSVF7fMjxsRltloccmsaU9fsrzPnoHlfldg
-         rg5X0ejuMqePDLAl4WN1IwL+x7bHanF9sC1NOwOfGeXH0PBAkXABXiP3qigmrob4VQKM
-         LaLUMek1kuUZH+EFt86Sl0IZdbkMGl5MY/d48BBuKEWLJEo8mh2Y4ak/cqKJ8IO7KTeG
-         JUtlunQ09ectE13l2ev3cGydmdcHc4iQY1KrzvBc6DPpjJ58t2x3lFtIXGMZJrfiIimA
-         Kh7lzCtmsxrCKDpAOEBByWCCdBGjO6b3zqiMOFHwHuTYiuKmZjFxX42OLskyjnjrCtFE
-         M4Qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798416124; x=1799020924;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q+dyBAKx58idL0BxPQp+qajWulMjYj2LUHAm6RXYDT4=;
-        b=SFIVmgTjgE1og8vpirdynhtJoufGIVVBr0edgaY6XRPjk+JURJ2vNT3/LP10V/La9G
-         kPUgq0SVmQSEr8qc8QeADsWxMC6DHU/5gYF0WuW9nSsDTJVvIiBQBL3++SqzWV8ncYMc
-         lu/zlOA4lgBeBdxlesnqaXZjd4wf/L/4qjAtaLmkFoHTsqAuTO9AUpRzVznv79BxMs6m
-         asXKakAV8R0xJQeXjviQ/Pnzl7dPHNkQKCGEzuaeLVyrrPvRw7Ht5qi0zMxphwoM5OaG
-         vI8h48jgnyKE9Hp/ceKXDI1hTeCz0HRo+K/l9gLFvfbuypIK2rDk7Gm88n0lEhoKbcZn
-         TMsg==
-X-Forwarded-Encrypted: i=1; AL+hErGs6OsRml6jcxHGgWNT3r3skuZ6HZAt/QZlwnY4E84bkZN26InCVagOI6Tx2NcObNNcGKfHuAuEgEbo@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjTOBkJAdWwbya76ya2VkIjTVmTAzzUuBrxgc7/NAqShxvDKd9
-	z8/tN5wq5L1Snr7jIVwXY8mSuGb2ZuOCuLlP6t07akkEacIzt2SpvqO0
-X-Gm-Gg: AZFdTZfY0eNb8CNWsUIIZ+3OAY5hDfa5TXR431e2xd8Nnp16IOXsnsZR6ksCJJAC7u6
-	JIuABwSp6VVJQJ8hL/ar4cm6ozhhRC8HQYpJMI5CNDxpHZ+Z1N52Ndmxrs5BQgw8vstgBAmbwoa
-	78xXpciMog1UwHz4er5C6iE5oniUl5yq4FhDjP6/QnBOoDQnh0MpS33H9+JvJeMunxKsh21qE0Z
-	i0Cy1rRJnu/xNZLaISqnQXrEqG8hHwovTz0x5RLu5mm/gpUVSTnmelPVy1/DmuiXobqfi6XKPEr
-	6M4pl6CtJ2x0eXzvQmBBOCUQgmBJ4/ox5ZFhc/U+RvUyC7s2DiGbboPeAlHicITRvBooy0J8c0f
-	6OXDl4m+nUeI9rRRoIsjnF9IPh6LSM2YD2U3qnB23+Ws5yRK/lEpszD7UoH0WcDeimmFqyRnPtp
-	PRHZAoUP64qxa4dbD38HRmEd38F0LmKFiU9mv4tUk/8saGTXGd/FQAgDyaSqPd8VDPC/4JTrKjI
-	0eC+aEpo8DxwrRk6LQ6xhNkQSdaAMUcICO1PjmcgimS70XAZxG5JUgukCDYKIQAiblLZq95hVYu
-	VmoO7nw8TgvhVE2oHIuKvZuR/DVv6zSr6uGKufLqii/Xxi20R2DyPwbj3JGuVi0jS0BVPKfYdfE
-	9ktwBD3w/5QAMGUsTtwQOi5iQ/aIvqkRSKQ==
-X-Received: by 2002:a05:600c:a00f:b0:4bd:c852:6e34 with SMTP id 5b1f17b1804b1-4bdcf8c1cf5mr303168655e9.17.1798416124147;
-        Sun, 27 Dec 2026 16:02:04 -0800 (PST)
-Received: from lenovo-5-pro ([188.25.171.11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm56396817f8f.44.2026.12.27.16.02.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 16:02:03 -0800 (PST)
-From: Alexander Grec <alex092lap@gmail.com>
-To: alastair@d-silva.org,
-	wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	gregkh@linuxfoundation.org,
-	stern@rowland.harvard.edu,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: vinicius.eduardo.pedrosa@gmail.com,
-	paulojjj@gmail.com,
-	arnd@arndb.de,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 5/8] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable USB 2.0 host
-Date: Mon, 28 Dec 2026 02:01:47 +0200
-Message-ID: <20261228000147.3435458-1-alex092lap@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261220223254.3478569-6-alastair@d-silva.org>
-References: <20261220223254.3478569-6-alastair@d-silva.org>
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=wmoSL0qq
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=I39/95SVECNr2C5UcUqVWNnPh8yJY9L28O3zhFCasGOMKUMY56JNpds0tbmPx0aqHpEM39S8CMLcLsC4TRJf0HeRUjZuSefhGpNMdGME3sHSxF899kYB2xRSDoMW0jINEDpC+mn4WDC/8VJN36rNjr3TW5HS5l2lYb+rx20Y7gxeu5TUg9wuhHtcHGSboLdXbd0twQqwh42pWIZDB76nuoAqGDALBSqfzdXHjzk4lt40pGIiamgizwRdbloyApAN97FfwThIVk5U69w0Q1XgqyOv+kIWn9CVxUIGy2qAJ8iSKOof2elhCQB+C50gxmQLYvcoV6K3P51iniaGnKhM8g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xJSM8JpzA7tLZKCnBGTj94f+L9kbMYxxNDh66xsPH2A=;
+ b=UYspKHgnosXTQSfa0gQSky3bEXGVOVltoxDSptIrBBZ4r+Ukdp//6QFilrf7PI+2wzxwUMZxcWKuHKkIVv4AGz8/7hhNwVskCDdW2DKQJdeQekVbY1Smc71wWr2lIGnbVR61zHMygxU3BMTmGnNC0wLzbL1HRwnBIzCgjZT57cFC5wXftGfwJj+9N5t4WQRX1g9jNlFU9LAnXDKsclgG3xxnV8EGLRCpWrWuaHs1leYMvYlOtGOu2eBybGUWwUYlihsp0Bw1FZdXxJMoTNt0RXRU0ZRktk9TzfLXat/FM5lRT5V1JELdTBaQe++wkh9oiBLE1AMBhXqjqVOQVXQDMA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
+ dkim=pass header.d=altera.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xJSM8JpzA7tLZKCnBGTj94f+L9kbMYxxNDh66xsPH2A=;
+ b=wmoSL0qq3pFJqey9/sKHVIESZjMJlYmyRa0MNL+CrhB/AblTC+i0OJXwwZxLgeW8He8oUf6xwQ8D1y8vet5+DLAKSrIdQ1LdCuuSJPdCDxVNJ5uZ+Dh2hf+abu1v6XE6uzr3Cz1XNCyU6bV26QuOxumzTfZSanpYezMvFYo/aVrI2S20fdIu5l1x7EacpqOihh5bAKhCqbO4xkm4I2YSzjwL6Uq1sUgQ6Qv6ze/E2Ja26CU37ORY5n6/HVN73EbW/+MrhJJA9fPYBTaBR1yDtNBIQO51lsQWuUMxsrg0o2EdsaBNqibegl/l+EkyFQ487ZJ9jK8ghGJRnPBlISAMKA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=altera.com;
+Received: from SJ0PR03MB5950.namprd03.prod.outlook.com (2603:10b6:a03:2d3::20)
+ by MW4PR03MB6538.namprd03.prod.outlook.com (2603:10b6:303:125::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 01:10:09 +0000
+Received: from SJ0PR03MB5950.namprd03.prod.outlook.com
+ ([fe80::53a0:bf93:6b6b:de01]) by SJ0PR03MB5950.namprd03.prod.outlook.com
+ ([fe80::53a0:bf93:6b6b:de01%6]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 01:10:09 +0000
+From: tze.yee.ng@altera.com
+To: Dinh Nguyen <dinguyen@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org
+Subject: [PATCH v3 0/5] arm64: dts: socfpga: enable SD UHS and eMMC DDR modes on Agilex5/Agilex3 SoCDK
+Date: Mon, 28 Dec 2026 09:10:00 +0800
+Message-Id: <cover.1798419244.git.tze.yee.ng@altera.com>
+X-Mailer: git-send-email 2.19.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: MW4PR03CA0079.namprd03.prod.outlook.com
+ (2603:10b6:303:b6::24) To SJ0PR03MB5950.namprd03.prod.outlook.com
+ (2603:10b6:a03:2d3::20)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -112,39 +96,128 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR03MB5950:EE_|MW4PR03MB6538:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1c6e9bd0-9be6-4d21-1ea7-08df647f510f
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|366016|261223233116899003|23010399003|18002099003|55112099003|10067099003|260925022911599003|260925021311599003|260925021911599003|261021123027099003|261022105027099003|261009223027099003|261022075727099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003|11063799006|56012099006|4133799003;
+X-Microsoft-Antispam-Message-Info:
+	QabFs9abqo3azGeGzmu0xQD2q9siviprA8xbUmfVzC46WBnlPNY5qQyZGtnFBYdsF5jUtOknLR6/mjs9nWN8Q4uHftHDxYV5ciCxUE69NyeJ5ND2L9Ed7wL2Muiiukt6VO2JfYw/z05eFz1sCrnO038CVeYVkOrElI/sqaRHZvkXwmvF1/c6CJWZY3VlBQslERfjdjjCPXgPv3W1h6s4/5EZ4/ebdKo6OewhYj4XwlfYELRM5+qmAwLH6XCeUskd5ZW0l7o50kVhKkJYuwOthq6PJ0lofAISEozvDUuusOJpwFDCMqc1pYmICfGkmG0vSF3uhEx5UpqVKvQZTdDnOQErnjoODR1grR1B6OpK9ma1pCk5E3pIpNFMm8HopWqb4OkE9ssre9EMDCvAQqAH5jW6+MheF23X9CL3yjHhPGAfmderQkLh4iydnRTZBfgkO2IU3PB1VkzVNqcLynM5OMxdsGJD9S+2G5M92nJ3ULkf/hqGGYdzOKgk2GBz8jMsP26XhP2v3FK5KeHT8VVcjMXnTntg0b5iY7dKquUNqKGn4d5Vw5bWo+G4fzcBKBHOtb+tvRTNZgQujV1q4NbYVmciVK4/IA8HmvfAlD0md2sIGwmau9KeUkb99pWHyntR
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5950.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(261223233116899003)(23010399003)(18002099003)(55112099003)(10067099003)(260925022911599003)(260925021311599003)(260925021911599003)(261021123027099003)(261022105027099003)(261009223027099003)(261022075727099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(11063799006)(56012099006)(4133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?BLhZ8qjZIRzrd9LYc8NFUJoM4BM6RTrylJ8ALJmRIirPviYdY2DS0VVDK3zE?=
+ =?us-ascii?Q?QnjkU03CW98mQkJ12dn9NkrWbMB0y8BTqZPEnYDqkDC04wk3dGx9mCyAS31w?=
+ =?us-ascii?Q?rqo3fVDtrua9RZm4G2pm2C+ZE6FRHqZiUbxupYMvuO98ws8U12e7Wfc2dkPR?=
+ =?us-ascii?Q?pPFkAd6w/PWfwN5hUPEAjDnUp/VBBccMrQRPW1pK0j4KnMH3rpvzJzftvlJQ?=
+ =?us-ascii?Q?p1p9APqDa1y2voo3oPTrjKhL1rgOsekO9FL0IUmlM6mHtWC2fb6qmDFgl/AH?=
+ =?us-ascii?Q?WPyLoQmiDMloP+ekBWlgZu5LQt9wX4s5vEhCNZeUXqPDtB0+sWh/9XUdkjz3?=
+ =?us-ascii?Q?0WvP9rSD1P4Q2aRAvWoZrLHxK4F/3W4dr+0Gb7t/iL8S1PnwlmmBqwBYTywF?=
+ =?us-ascii?Q?h20x2bWl92a3/+3FxMDDpJnFmQW++QTAyjANQ/SL5NyNq/GNIRRhWYOEQnnX?=
+ =?us-ascii?Q?rKUxuAdnDeZUI4x8qHnv08AvXFtoHARlhOcpe64IGhzApPlLqOeU3LIGtXZ0?=
+ =?us-ascii?Q?RnhdptWddcQN4mZUqwIBHv1xmqFiQRCWz6Rj9+BFRGjatQkBlsJjptQXAhe1?=
+ =?us-ascii?Q?AuTxbk2urdSmjUwHRmEK//8X+6WDO/G+hyiTh35EM/iTaq9j1wVIHN9eEXrq?=
+ =?us-ascii?Q?p/UmifKYopnaRRCngZoY0fXE/EryHzteN2RHV483wp7RShMtIrhskTA0fCA6?=
+ =?us-ascii?Q?rJJa4m8ssQ9oMOcXf2lqucgPlFoF5BkKZfqhbI8zLDNIlXrynjJIB4bWtuYa?=
+ =?us-ascii?Q?dQuUGIiIjpb0a42TUzSjEdj391Ca1vS8nakacP8KoEM0Tm3A+MbSVLTqm2pZ?=
+ =?us-ascii?Q?csThvMobaNzD/51/Eh5qv9qswAYndpMQDbeSUG/IaK1ZkvU8dv4AMWKm+ksw?=
+ =?us-ascii?Q?g9cyHT2a1+jKbwB2fCYOnDaw+kHOqbM/3uClXnBMLxb9CH4zsuu9t0GlRyXx?=
+ =?us-ascii?Q?mg4PXhziEg34Z4aT+nkQTKpI/+nkBXXg7ETBstTD5Z6qzbunekMDxEz/pQCg?=
+ =?us-ascii?Q?isFXeUiBd08tfbwRuyIgvSXqZ8EgiNg+M56WUTc/xhVrmSEk+kltLwt5+9rW?=
+ =?us-ascii?Q?BvBON+UTmJt2caJO5h83FkWd3JVQhS5X/v3WBkjKPEePiSV/fIF3sUvhtGDw?=
+ =?us-ascii?Q?l9HIZuFu94aUib6TfmKTjNIhh9sgiIOBqygrOs1f77l36aFVlCbVnckfd7YI?=
+ =?us-ascii?Q?6D2e4BKDc8yqALdBN2Qv6hEn1oGgxBbYpcTqLYjoCY1J+4RfbFnz8s9xCuCX?=
+ =?us-ascii?Q?+2xVaxbPTIURg4kIsl7AOsIzLL/2usFgmau2Ab9mQToTB8r5fAiqs4IgjUyw?=
+ =?us-ascii?Q?CEh7K0MRcfMwG7mAh02YKmH1+PWfX2lfkC8PaUcuNnT+cBxs/I1nNFYdrhHN?=
+ =?us-ascii?Q?7diD7r+hnPef//euJCJZGw8aYdUc0ZjJH3QMi61GPOwDCrTp51CFj7EDZ8IY?=
+ =?us-ascii?Q?LXQ/shGZUeCa2UudffbIS+qjK3hsaz6U1I1Pz0YFLqfs7i1F6cLblE2nieB0?=
+ =?us-ascii?Q?uA78btQ9XkSbBPSuiRySoG8cuvnZddPXvP3JtCOKpYHFKQYSw56yv8GCXhBB?=
+ =?us-ascii?Q?sFgzGZk+Zz+JWzCrFzBeHrZzhlJ9quznQdzgVp7uMDNP8x3gTtrHv/a1hK+8?=
+ =?us-ascii?Q?4rG4zQChQ96dQV7RkzOW8IgFR8bnLnkDpOckQSXGlBo87aIk7UadaerCugnu?=
+ =?us-ascii?Q?f7N2TAM9V6F1bVjtot150Vu9pt2WDMgOVwhhJ6nZfFGerAE0D85dLK7qX4kc?=
+ =?us-ascii?Q?5+J5OusDTA=3D=3D?=
+X-OriginatorOrg: altera.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1c6e9bd0-9be6-4d21-1ea7-08df647f510f
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5950.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 01:10:09.7959
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nazBBfe946guOqAjBZg13GmIRgZcxqjMjJrwlFw41n3Zrh6p5+S1QsxSSGUAUJyJximhBRt6GnWzQpma+LvdQA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR03MB6538
 
-On Mon, 21 Dec 2026 09:32:51 +1100, Alastair D'Silva wrote:
-> arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable USB 2.0 host
+From: Tze Yee Ng <tze.yee.ng@altera.com>
 
-I tried this series on an Orange Pi 4 Pro (8 GB, Rev B) and USB 2.0 works.
+This series enables higher-speed SD/MMC modes on the Agilex5 and Agilex3
+SoC development kits.
 
-Tested on next-20261218 with, in this order:
+Patches 1-2 enable SD DDR50 and 1.8V eMMC DDR (DDR52) on the Agilex5
+SoCDK. Patches 3-5 bring up the micro-SD slot (regulators plus SDR104
+and DDR50) on the Agilex5 SoCDK modular, Agilex5 SoCDK 013B and Agilex3
+SoCDK.
 
-  - "arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support" v4
-  - "phy: sun4i-usb: A733 USB PHY binding and OTG bus clock" v4
-  - "Allwinner A733 AHB clock hierarchy and MSI-Lite MBUS power domains"
-  - this series
+Each board that enables an extended-read DDR mode sets its own Cadence
+SD6HC read-path tuning (cdns,ddr-no-lpbk-dqs and cdns,ddr-read-dqs-delay).
+The soldered-down boards use a read-DQS delay of 96; the modular SoM uses
+a smaller delay of 24, characterised for its longer board-to-board SD
+flight time. The eMMC variant keeps the recommended loopback DQS and
+only sets the read-DQS delay.
 
-The onboard hub (1a40:0101) comes up at 480 Mbit/s behind ehci1, and so
-does a Kingston DataTraveler plugged into it. Six reads of the first
-128 MiB, one every five seconds, gave 38.7 to 38.9 MB/s without errors.
-The MSI-Lite domain at 4400000 was on while ehci1 was in use, and
-nothing was left in devices_deferred.
+The sdhci-cadence driver changes and the cdns,sd6hc dt-bindings that
+define the cdns,ddr-* properties used here are already merged (applied to
+the MMC tree by Ulf Hansson [1]) and present in mainline, so this series
+only touches device trees and can be applied via the SoCFPGA tree.
 
-What I did not test: ohci1 only probed, as I had no low or full speed
-device connected. This was one warm boot, with the drivers built in and
-regulator_ignore_unused on the command line, so it doesn't show whether
-USB survives unused supplies being switched off. ehci0 and ohci0 are not
-enabled on this board.
+---
+Changes in v3:
+- Agilex5 SoCDK eMMC: reworded the commit message. DDR52 has no data
+  strobe (HS400/HS400ES-only), so the node keeps the controller's default
+  loopback DQS read path; the previous "drives a real data strobe"
+  wording was inaccurate. No DTS change.
+- Agilex5 SoCDK modular: add gpios-states = <0> to vqmmc_io_reg so the SD
+  I/O rail starts at 3.3V, matching the 013B and Agilex3 boards; without
+  it the gpio-regulator defaults the GPIO high and the rail comes up at
+  1.8V.
 
-For patches 2 to 5:
+Changes in v2:
+- Dropped the "add DDR50 read-path tuning to sdmmc" patch that placed the
+  tuning defaults in the shared Agilex5 sdmmc node. The tuning now lives
+  in each board DTS that enables a DDR mode, so board-specific values are
+  explicit and the shared node stays disabled with no defaults.
+- Renamed the tuning properties to match the merged binding:
+  cdns,ddr50-use-lpbk-dqs = <0> is now the boolean cdns,ddr-no-lpbk-dqs,
+  and cdns,ddr50-read-dqs-delay is now cdns,ddr-read-dqs-delay.
+- Agilex5 SoCDK modular: use cdns,ddr-read-dqs-delay = <24>, characterised
+  for the SoM's longer SD flight time, instead of the 96 default.
+- Dropped the "apply the driver series first" note now that the driver
+  and bindings are merged.
 
-Tested-by: Alexander Grec <alex092lap@gmail.com> # Orange Pi 4 Pro
+[1] https://lore.kernel.org/all/CAPx+jO-_0AX6LQ8ytkXbe8YZCx7C1dN9Po8et97=xQqjQ-xJGw@mail.gmail.com/
 
-I saw that v5 will go back to the generic compatibles and drop patches 2
-and 3. I have not tried that, but I can test v5 on this board.
+v2: https://lore.kernel.org/all/20261223052150.441213-1-tze.yee.ng@altera.com/
+v1: https://lore.kernel.org/all/cover.1790151203.git.tze.yee.ng@altera.com/
+---
 
-The test program and this mail were written with the help of Claude Code.
+Tze Yee Ng (5):
+  arm64: dts: socfpga: agilex5: enable SD UHS DDR50 on SoCDK
+  arm64: dts: socfpga: agilex5: enable eMMC 1.8V DDR on SoCDK eMMC
+  arm64: dts: socfpga: agilex5: enable SD card on SoCDK modular
+  arm64: dts: socfpga: agilex5: enable SD card on SoCDK 013B
+  arm64: dts: socfpga: agilex3: enable SD card on SoCDK
 
-Alexander
+ .../boot/dts/altera/socfpga_agilex3_socdk.dts | 35 ++++++++++++++
+ .../boot/dts/altera/socfpga_agilex5_socdk.dts |  3 ++
+ .../dts/altera/socfpga_agilex5_socdk_013b.dts | 35 ++++++++++++++
+ .../dts/altera/socfpga_agilex5_socdk_emmc.dts |  2 +
+ .../altera/socfpga_agilex5_socdk_modular.dts  | 46 +++++++++++++++++++
+ 5 files changed, 121 insertions(+)
+
+-- 
+2.19.0
+
