@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467820;
-	b=hQ8CtOBtVlQYldPSGrcMl7kITQ5IU1kgdFaTAYP9/2fQ2+iGYeWmzkuAbf3oIaCqw/AI
-	 U2AMgsRbFf7YCNXMuVKBjFQvJbGv0JjCZDtEVmW/mKixJ6tKeRcWnvYv0Kz2XPyPoJcKQ
-	 D96jrv/Y3FCNVJZsfbXJ3QQsCUdEUNofcE0/KwLW6x8UYRR5i+GiFJ/gi1HiKxdWbqTZo
-	 XInwtST6lap9ZStU5/Bq2t/Yy6Ewbc8aTtvNyuxdyva6SUJECqrRivaUEL/zETHd4tDT5
-	 p6ijF2hAf1L6OjhoQ9RuGhJLYdJxb4jJnNuwZwDgsnSqPiv/OQ1uTlDU5i0k6spdayA==
+	t=1798467825;
+	b=ZckCDQtp/7FYEUlyHy6rYUbv6ar5qRFMmJWdxZ26J9kMyHfs5rgCkVgT3oL6Fctq59LR
+	 hQhtHJcx+JLJ0Ny0MLOFZXDtSu5PO/V4Si/5O+UpNr1Qhn8x98hZrh+bRHaUThG93R4NJ
+	 Da39vQGLVHZbSrQql3nYvMasdxq+414bkbwpGZbMmXiw/GNoqxWGt8WCZ1PWKzbwLXd70
+	 FGH9ZyD+bclKQfSBkO0L2eefHngHupXQPIrWIb3JOnF9zgnOrYWtbM+UR9Lk3cPP0/tZg
+	 9xbCVUndTmcHM2L4KX/E/gwRlt3imyJStDN7PXPhgu1xtG1B4hrQccWBNu4IgqF9LZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798467825;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Scanned-By;
-	bh=WOxMAWAfmN8erSrgc6ch9SRgdhL+SDq2kdT9AKQs5uQ=;
-	b=vLrc1tlvCByUiRId+nuTHqDmEXGZ8EWTXkvkPmu3GklC6MagOJb0DnrtzHOpcU11nHc5
-	 lEryGVwdyQF38pKZAeZIpsaTfY6Qwsk4UQyjhTeo7Fj3MQH9T9or9g5t2M3G06Ll+mQ02
-	 9sSzobTlBs4AFxYUatceskvBi8v8sgizxD3LDgcFINilAV+ndpyQmKoik0NDNIGVlm9Dg
-	 GPwCplaRlShpXNcXbf7aoCxmrsdbEbCR5gQXB6b58WxzY7RrDR8QHsqnh1EqNLFLnfigw
-	 qt2IPO3Ov8M9uY4rFAvPpfRqR9FNc39dYCSKJtmFHb13iSIXtk2YgmlhlkEBWfOggTA==
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Scanned-By;
+	bh=sGKifR3Yu+dH5GICSM110Rot0b0MYW2FYWz5ZbOemTo=;
+	b=2VZZtVp1f+LlFJJ5BN+RUXiF3nR+A0JQf8EXCN60bpb/F76ucnVFoL1Lj5d9yweFbf98
+	 q9xB4lz5LQ2MQOnvcUj9mmNriyFzsxWwLEXR5OFPleRrK+5Nm4BAlEdN4NDQ9aIOeyrMc
+	 O72wq/MopRJduCvhZlxY3k5ZIR/Jg953w7anESfvwsd5ONAqmRyb5Po7K7OTnZkK7GNyH
+	 dlpL252Ai9XiqS8gZ6GVRy8rY6e5eRhS2A5p0/bLNR3PpXMQLAFp5EasPqlAXjh5LOazS
+	 nb4xEHcv2GXu2RjB35kHFgL8W1m0lILiYPxQHyZXfxrDyS2hFiMIfW3TtjQYlcjIohQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mkul56Lj;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M3cTUpkr;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CFB3606A68A
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 14:23:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CFB3606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E130606A31F
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 14:23:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E130606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mkul56Lj
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M3cTUpkr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798467818;
+	s=mimecast20190719; t=1798467824;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=WOxMAWAfmN8erSrgc6ch9SRgdhL+SDq2kdT9AKQs5uQ=;
-	b=Mkul56LjkCvYq6sC+eGyX13yXJ+HFsV7o1iXWjErEM2/3ixzr2pHzrVenNMZi082ooPTU/
-	VChnzSzr3hmSvYm95JVtgDbZCLnrW7qGWb7wkCzAPRY/FG8e/w5N7RAK6QEzsHx9YPpNTW
-	V6PhTkZ5kNILck67tJp5GlXO/5Fj5F0=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sGKifR3Yu+dH5GICSM110Rot0b0MYW2FYWz5ZbOemTo=;
+	b=M3cTUpkrfjD+JkYqm2eeu2ZEA/f464Z56NfI47hpgVcl5fVm+tlUEzZkiJKE3PALQ4aLvG
+	aegKDhyXmVygmH7+aqtnap/VXfYbYg5KQQjju6E+OqNpbQUBGZv76gwCfTsrtsSWDaQzOb
+	Y1NrlPAATczwMPJj6bARCjzdwfCAE3o=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-189-dTYc3CfLPdSWMkprq34gpA-1; Mon,
- 28 Dec 2026 14:23:34 +0000
-X-MC-Unique: dTYc3CfLPdSWMkprq34gpA-1
-X-Mimecast-MFC-AGG-ID: dTYc3CfLPdSWMkprq34gpA_1798467811
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-333-5Jkxk0gwNNiKgDQ6r9lioA-1; Mon,
+ 28 Dec 2026 14:23:39 +0000
+X-MC-Unique: 5Jkxk0gwNNiKgDQ6r9lioA-1
+X-Mimecast-MFC-AGG-ID: 5Jkxk0gwNNiKgDQ6r9lioA_1798467816
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B87E3180047B;
-	Mon, 28 Dec 2026 14:23:29 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 73D8A195608D;
+	Mon, 28 Dec 2026 14:23:35 +0000 (UTC)
 Received: from ipedrosa-thinkpadx1carbongen12.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6C5921956088;
-	Mon, 28 Dec 2026 14:23:23 +0000 (UTC)
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1B5AC195608B;
+	Mon, 28 Dec 2026 14:23:29 +0000 (UTC)
 From: Iker Pedrosa <ipedrosa@redhat.com>
-Subject: [PATCH 0/5] Add USB3 Port A PHY support for SpacemiT K3
-Date: Mon, 28 Dec 2026 15:23:11 +0100
-Message-Id: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
+Date: Mon, 28 Dec 2026 15:23:12 +0100
+Subject: [PATCH 1/5] dt-bindings: phy: add spacemit,k3-usb3-phy binding
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,10 +74,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDQAwF0KuEvzbQyaClcxXpQjtRs7GSoYMi3
- l3oO8A7UdRNCxKdcK1W7LsiUWgIn2VYZ2XLSAR5SBdEIv/KGHlbDs5uVZ2fU+zyOGh8SYuGsLl
- Otv/H/n1dN7uro9xhAAAA
-X-Change-ID: 20261223-usb3-phy-driver-7f36dbae3925
+Message-Id: <20261228-usb3-phy-driver-v1-1-afedf9d632da@redhat.com>
+References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
+In-Reply-To: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
 To: Vinod Koul <vkoul@kernel.org>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
  Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -94,55 +93,148 @@ Cc: Inochi Amaoto <inochiama@gmail.com>,
  linux-kernel@vger.kernel.org, Iker Pedrosa <ipedrosa@redhat.com>
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-The SpacemiT K3 Pico-ITX board exposes SoC USB Port A as its USB-C data
-port. Unlike ports B, C and D, which are served by the combo PHY driver,
-Port A has a dedicated USB 3.0 PHY outside the combo matrix,
-consisting of two identical copies, one per USB-C plug orientation;
-the APMU orientation mux selects the active one.
+The K3 SoC embeds a dedicated USB 3.0 PHY for USB Port A, the dual-role
+port, separate from the PCIe/USB3 combo-matrix PHYs that serve ports B,
+C and D.
 
-This series adds the binding, the driver and the SoC nodes and
-enables the port on the Pico-ITX in peripheral mode.
+The PHY has two identical register copies. A Type-C orientation mux in
+the APMU selects which copy drives the SuperSpeed lanes, either
+autonomously from the DIR pin of the CC controller or by software
+through the Type-C switch class.
 
-Validated on a K3 Pico-ITX: the board enumerates on a host as a
-high-speed mass-storage gadget (0525:a4a5) with no
-manual register pokes, and the phy exit/init round trip works cleanly
-through dwc3 unbind/rebind. System suspend cannot be woken from on
-this board yet, so suspend was not exercised directly.
+Document the two register regions, the APMU and APB SPARE syscon
+phandles, and the orientation-switch property with its graph, after the
+pattern of the qcom QMP USB3 PHY bindings.
 
-Full dual-role operation and SuperSpeed require a driver for the
-on-board FUSB301 CC controller, which will follow as a separate
-series. On this board orientation is handled in hardware through the
-controller's DIR pin, so no orientation graph is needed here.
-
-The DT nodes are based on an earlier withdrawn patch by Chunyan
-Zhang; the register sequence of the driver is based on the downstream
-driver by Junzhong Pan, credited in the commit.
-
-Link: https://lore.kernel.org/r/20261105103125.2727341-1-chunyan.zhang@linux.spacemit.com
 Signed-off-by: Iker Pedrosa <ipedrosa@redhat.com>
 ---
-Iker Pedrosa (5):
-      dt-bindings: phy: add spacemit,k3-usb3-phy binding
-      phy: spacemit: export USB3 port init helper
-      phy: spacemit: add K3 USB3 Port A PHY driver
-      riscv: dts: spacemit: k3: add USB3 Port A nodes
-      riscv: dts: spacemit: k3-pico-itx: enable USB-C
+ .../bindings/phy/spacemit,k3-usb3-phy.yaml         | 117 +++++++++++++++++++++
+ 1 file changed, 117 insertions(+)
 
- .../bindings/phy/spacemit,k3-usb3-phy.yaml         | 117 +++++++++
- arch/riscv/boot/dts/spacemit/k3-pico-itx.dts       |  19 ++
- arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi       |  13 +
- arch/riscv/boot/dts/spacemit/k3.dtsi               |  38 +++
- drivers/phy/spacemit/Kconfig                       |  12 +
- drivers/phy/spacemit/Makefile                      |   1 +
- drivers/phy/spacemit/phy-k3-common.c               |   9 +-
- drivers/phy/spacemit/phy-k3-common.h               |   1 +
- drivers/phy/spacemit/phy-k3-usb3.c                 | 287 +++++++++++++++++++++
- 9 files changed, 493 insertions(+), 4 deletions(-)
----
-base-commit: 73c7df93ca82b2ee8c8c3b91770361d0a3ea7519
-change-id: 20261223-usb3-phy-driver-7f36dbae3925
+diff --git a/Documentation/devicetree/bindings/phy/spacemit,k3-usb3-phy.yaml b/Documentation/devicetree/bindings/phy/spacemit,k3-usb3-phy.yaml
+new file mode 100644
+index 000000000000..13fe7c95bf70
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/spacemit,k3-usb3-phy.yaml
+@@ -0,0 +1,117 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/spacemit,k3-usb3-phy.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: SpacemiT K3 USB3 Port A PHY
++
++maintainers:
++  - Iker Pedrosa <ipedrosa@redhat.com>
++
++description:
++  The SpacemiT K3 SoC embeds a dedicated USB 3.0 PHY for USB Port A
++  (the dual-role port), separate from the PCIe/USB3 combo-matrix PHYs
++  that serve ports B, C and D (spacemit,k3-combo-phy).
++
++  The PHY has two identical register copies. A Type-C orientation mux
++  in the APMU selects which copy drives the SuperSpeed lanes, either
++  autonomously from the DIR pin of the CC controller or by software
++  through the Type-C switch class.
++
++properties:
++  compatible:
++    const: spacemit,k3-usb3-phy
++
++  reg:
++    items:
++      - description: first PHY register copy
++      - description: second PHY register copy, identical to the first,
++          used for reversed cable orientation
++
++  "#phy-cells":
++    const: 0
++
++  spacemit,apb-spare:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      Phandle to the APB SPARE system controller interface, used for
++      PHY calibration.
++
++  spacemit,apmu:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      Phandle to the APMU system controller, used to control the
++      Type-C orientation mux.
++
++  orientation-switch:
++    type: boolean
++    description:
++      Flag the PHY as handler of USB Type-C orientation switching for
++      a Type-C connector described by a graph. When set, the driver
++      registers with the Type-C switch class.
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++    maxItems: 1
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Output endpoint to the USB Type-C connector
++
++  pinctrl-0: true
++
++  pinctrl-names: true
++
++required:
++  - compatible
++  - reg
++  - "#phy-cells"
++  - spacemit,apb-spare
++  - spacemit,apmu
++
++allOf:
++  - if:
++      required: [orientation-switch]
++    then:
++      required:
++        - ports
++
++additionalProperties: false
++
++examples:
++  # Orientation handled in hardware: the DIR pin of the CC controller
++  # selects the PHY copy.
++  - |
++    phy@cad30000 {
++      compatible = "spacemit,k3-usb3-phy";
++      reg = <0xcad30000 0x200>, <0xcad40000 0x200>;
++      spacemit,apmu = <&apmu>;
++      spacemit,apb-spare = <&apb_spare>;
++      pinctrl-names = "default";
++      pinctrl-0 = <&usb_drd_dir_cfg>;
++      #phy-cells = <0>;
++    };
++
++  # Orientation handled in software through the Type-C switch class.
++  - |
++    phy@cad30000 {
++      compatible = "spacemit,k3-usb3-phy";
++      reg = <0xcad30000 0x200>, <0xcad40000 0x200>;
++      spacemit,apmu = <&apmu>;
++      spacemit,apb-spare = <&apb_spare>;
++      orientation-switch;
++      #phy-cells = <0>;
++
++      ports {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        port@0 {
++          reg = <0>;
++          endpoint {
++            remote-endpoint = <&typec_connector>;
++          };
++        };
++      };
++    };
 
-Best regards,
 -- 
-Iker Pedrosa <ipedrosa@redhat.com>
+2.56.1
 
