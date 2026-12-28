@@ -1,112 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.137
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492688;
-	b=3ncNKVTcxMwddSQq16ajvZJh8m1lq6yWPTfKxBaiGHtSRqNImRJvhzHLRuIdVCHlE5cq
-	 8c9+9G0/IWwYDqnR9wuMoovkENeqZGst6svXHXr6/xy7haxMzFqFKiRUeN9eYHOoncVwl
-	 PfWm8WuOz22LQV0EBjlpOf4cICd3w35/c+QAaN+YRpeLTf/LxpiIxEMiwp5zCvK7uAYdj
-	 tXR0i2bTogfAqocUKY9uii8icLK8uq6B2LXmGqIyPKLKxk/HFYnIygsh8eq8YE2HgehYH
-	 xjpBV1y170dRdAWXUbYZjKkO33VbesZNNbWQKh2ifijyxr50eGu3NGi4wpwnxGNZN3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492688;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qhSD14/DGmxiZq9MjO42PUBA+TZD3RBMBP+9C30oKoM=;
-	b=YPTMCkkZSUcpBn0BB9Ha6/GTTAUTZNjO8iokdF0geBRv/7ddNErH+qJUeQGhg+/wZqmO
-	 8Ta+zaY+UDS4QhTQqnFJXbsj1er6HfZNEXQbGqDOYs9Z7PFbn012ICo9btmK89XGGbgqP
-	 5e0Fg4f/QdivdyH8qQ92D4UgfxUOUgs9h+1eo5Outl9ihvbVne9TW2mnHKR0l8IRa3szR
-	 9JzvC6lBqMEFgA5vPUNasCW7SGbNol9YHBn95lNBV1rPBZWjbqhMJOeY+T+LXQVCpqOcJ
-	 gtZBw/g0zjcWh4/M64b4j3dtnsOwJ1tUxv4mzrbEw4nhCCpt8cg8J6bLGsqn/Oqn0uw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798495230;
+	b=WP/cv61rsX5cvr//iW6AQm6Ni3UNuVNTqTiPfhDpnhecOrStjnY79GOcBgWgFkakV+W9
+	 bxTeG0qTUlZtDHheHYN41NeQti0G+63nwdGHGvscto1f69hJMUxPuh1Me5qgZakvjoYI1
+	 cOEjfOHFfyDA1LKwKt0L+X14nKfrc2ZNoFfri18tS5v2YHMsmd5EP1JxMssTDIVdUHB4R
+	 3NJVSfOrFq0Y3baBhGI4xH4B8Hx7f11LYqhh4gNrWWwbRb2j3SJ0p3bUwY3Ds+4JoAfMj
+	 m3W1PVHaSYjGsLMDgUc1hEmCIxDBmHC+4rBS6uaSZuQQZL2nq+vwCMMjtHsdiEdTtPg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798495230;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:MIME-Version:References:In-Reply-To:Reply-To:From:
+	 Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JWLUK5DoTN3f+VKb+RZHK5pl6xwGevq+buR1Ici3fX0=;
+	b=E373Yg1P4PW/cpqjb5NcxSGoRKhgkhOUg5cEl0nkXgirQlSwjvD+PhOWVj4u2hZLpCGL
+	 gdKVVgebpJE0sOAi7i37LuG3QrRzN2b/MTQUF42v79P/GuJmRzJEWW3Cy/hzUnx9dBVRA
+	 ii750ZGH4utD29o/ji56r0Ja4ha73IyVeVkpomV1kgbF8Auqcu2Gi5UfBbPy8suY+uZ1M
+	 FM39WirtMGCYCN837Jj7yn1sDurrBdFYE6xLrDciP5qLvT2jIVTp1qJ9lvsXB01CT2zs4
+	 3V7Uc27WOu6cl1+kwOrJXYKFxQMr1T4izmOwfDFi5qt+gSCHM6anjJ7ICh+kAHKsvNg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=danga.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zWIfEIY2;
-	arc=none smtp.remote-ip=74.125.225.137
-Received: from mail-wm2-f9.google.com (mail-wm2-f9.google.com [74.125.225.137])
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B07606A695
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 21:18:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88B07606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04B4606A31F
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 22:00:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B04B4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=danga.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zWIfEIY2
-Received: by mail-wm2-f9.google.com with SMTP id 5b1f17b1804b1-4bf2c07f124so10430885e9.0
-        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 13:18:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492686; x=1799097486; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qhSD14/DGmxiZq9MjO42PUBA+TZD3RBMBP+9C30oKoM=;
-        b=zWIfEIY2M1YWVXtU9KbcNgaK9sVIFvdzplNslv5NEykmUNHRKb3oU2yDkFzTar6BX+
-         DDADZiOtxkLDfORurHFsVNpXxsAA/a7sFue76F7ycbcrNcZPylLHwOx9wFt74KIdEXp6
-         ioOXFsEa9dMjei+b+3A/Gh4YbIjKBAKtRT0HMNNkl4GmxIykVNOfektgvlmAWKrhuhpQ
-         tBXSSdE9RFXyIiXme0IFkBtgGzSPL1Yfsfu2NykdLvlx9HEI7Dnmk9I6YnbZ7c6Gx6bQ
-         FSCt/SHXcSawrd5kJ23+K0KOxqyKD5uco3WM2WSVpWcSDr9ic+z92R/OQhgpgdSxNVVQ
-         DV1Q==
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-68254272790so1587711d50.2
+        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 14:00:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798495229; cv=none;
+        d=google.com; s=arc-20260327;
+        b=C/OX2GfUX/zsT7x+Bu9EMWbBA9UJX7X3+0VmHCAV4fNBh37qDEvLnMfxypYceXIQIh
+         21GOWVSn5xzSsWD8Cyupn3pjgjP1O8z9emx3oY+ro3n5S8M4AHY+piFFnNLlYkaOdu13
+         Y3mwcEydx/KyHXBBFk0IpjlN4flppgE3TtV4PCB+Yics2K6ZQiGYKLgFLwKU/p5ppv9n
+         Y5son7zVLkFmGtEgzG6FoUtVj6q9fMoc4nPUXOY3Inb+zmyGWyGmxwPI+CLxdm35pYyc
+         fRKhfRv8kvqPsB3lVNcSlkAYxHUAPafSSh0Y/Li+/ptgOjGbe4ZG+wdcq5qOdXHzCCcc
+         DKiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :reply-to:in-reply-to:references:mime-version;
+        bh=JWLUK5DoTN3f+VKb+RZHK5pl6xwGevq+buR1Ici3fX0=;
+        fh=D7k0NqZhdgFE/TgGQHcvE2TXxe4JW88rZYrvwEegR1Y=;
+        b=qxZfkIt3/j4zAVxj+r+PBs+EkVNZbEoHRaCfnlLwgZeAD7ykAWBYvXIgfasCFilBDW
+         ai3QqzRaW+0tjKXefHVeFTUNVENlHJktDD4QJ7oiLT4dcNGW3VP2B6FfLs+mY+lTApYM
+         haGl/3XM3SlPTk6xkmVfZLkGpUYyDy1qQvRJzciOikikAbJvjKe60POAA7Qxn6Cl3lQC
+         DO0ZPt3jOOuDFN4mIwcN5EQBV/YFkh7zxjn8hAnBEFe97HniVWy4S/OW1cupejoDPNw4
+         IbvXEf+k1G8VRiPC3A+RIRs4pKeyAG96OAt3iQwAsAcaZ4KYKxW5IgU1C6UqKenHDocP
+         MgKw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492686; x=1799097486;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qhSD14/DGmxiZq9MjO42PUBA+TZD3RBMBP+9C30oKoM=;
-        b=ibbUHKlBtcICMDWkv309pHQdNa/i5dHU35yEffoQPhDaqwIQplXxOEh3KUDkC7xCl2
-         17eXbLiT2XEalAhtsiEQNuNkX2z9t7rEHc/ruxDqwH54r4KEcaoxe7jG85VmrjVVUyZ6
-         Ce0sYOCl0TrbUzVaaaUXdMF/ZNy0N/boI4ewxvSoiHn1Vg8M2taQ3aBInSNxry0hpbN7
-         dgtjNz/UVCNrlz3iOktkeLCq/r6O5+fw75hlAfawD+XzvFEUHVrR/qhXgVI4mAxdH0YI
-         E5hcQauhQnJx2yc1D/f2pIvEETe5uqWLj2VPIPceuqcNnuAQwchOMmNfS+XdnIpQ3BwV
-         asLg==
-X-Forwarded-Encrypted: i=1; AL+hErHReb/Kyf09H9zmpqb+0cQPDma02sTMo/3nYNlf4RkFuTUMeg5HpFbDx6qIyKHFS8zIbImXMEC/EWZl@vger.kernel.org
-X-Gm-Message-State: AB4q+uE2Q/oxyszLiAJDtU3QHtp95TBN86LI1yUyVkXRFMv9rEULuMK3
-	md/5yfmo/WLvC/QP3AvD9wZjwlqsJMsnuNLgFsxKCzpL3xrbkn9XUtHC
-X-Gm-Gg: AZFdTZdl0CgSW8ZCCfo1UJQaqttE1zCgECXvCysU68VMfL+fLRKbbcUV8eENL5XzSnb
-	f9Z9czDrOWgBvLASPU50tRXAOMtvi0HSbW1pO971gXSN5oWOw3S0WKpUSatQzB2NRsrf8u2sCpr
-	jUoo4GMJjFFV19x5o32+uOIDih3RLrLDUlHpcclCxrVgHiO0F15dQdH9Gtl3eY7vI6LO8flcWM8
-	5qGEfn7VYOu98FyDWIOtAwtfhkJQjvRfOcg/5oPf6FX4JnSgaYJUCqP8t8sbVfM3/tDKD6P13ms
-	iEwNl/mHhdpIEHSLyBVX5MHDBTm5zNA2N1r/XSKT8WqaEC0LnLR/0YHxRKLWjAhJZWctFjkRtgu
-	HwC2+2KSzX/4ib4VNnPN9rmZo+Bhk6G0Ox19gbJa3uiBTMAns8WxSWTCL0ppt2UFrXOj0Em24Jc
-	QKn3KneZZ2YBM+2nI/BmbEaAKFvpamftiAa0y5KD7MSKq6MBUw3TJDDkYwMRgKs755rEP0hZ70T
-	X2A69waFRB5cuAw29yjSTsIGSgmDR/dSqHw8UEg6+wgl7t4LGFpo1TwncxkKN+a93jILfMPL5Xp
-	hekGDZ6W2UCKQR2sVpF20Tz0788aNaAtzss8r5C8+XmxXDM7RtXDq9CscTVlwDxDT1lhX1xXnPi
-	8hejNLq7DK+sl1M6/CfIHjbJiqujE9GOz5nW5FhnzXxTCXuXHDz1bCw==
-X-Received: by 2002:a05:600c:3e85:b0:4bd:86e1:712c with SMTP id 5b1f17b1804b1-4bdcf8dc30bmr336332745e9.27.1798492685986;
-        Mon, 28 Dec 2026 13:18:05 -0800 (PST)
-Received: from lenovo-5-pro ([188.25.171.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm575783645e9.1.2026.12.28.13.18.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:18:05 -0800 (PST)
-From: Alexander Grec <alex092lap@gmail.com>
-To: alastair@d-silva.org
-Cc: wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	sboyd@kernel.org,
-	ulfh@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	jbrunet@baylibre.com,
-	p.zabel@pengutronix.de,
-	junhui.liu@pigmoral.tech,
-	andre.przywara@arm.com,
-	linux-sunxi@lists.linux.dev,
-	linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 4/4] arm64: dts: allwinner: sun60i-a733: Add MSI-Lite power domain nodes
-Date: Mon, 28 Dec 2026 23:18:03 +0200
-Message-ID: <20261228211803.467648-1-alex092lap@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261220222937.3460442-5-alastair@d-silva.org>
-References: <20261220222937.3460442-5-alastair@d-silva.org>
+        d=1e100.net; s=20260707; t=1798495229; x=1799100029;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JWLUK5DoTN3f+VKb+RZHK5pl6xwGevq+buR1Ici3fX0=;
+        b=Y21oHvWpTV9vI+utkkUhEdyvGAYLio81jFIc5oWODbhBeL8oDgnzyyH2bk9EQ1jB+l
+         vsh3YXz9+FFRA1BFN+CJyj23u2k5W33lyo6DdCEGEpa+tvE8zqjf/FZZNJFMqs/bGggM
+         elYb13reIfam5JnadQSD1Vu0QnJayDDUgKSLKYX+i4cxJWEEYwWT1s9LgxpBIDnE4GK3
+         o2/IU58V2GDr3z0e7tRiVcaq8VCZ08s/fMGVCdQQESX06nG5b9bS9yN8vYhFhs5n7zAn
+         v2D1CbXXJ8IGtdrINbQV1ednMNpfaxd0W4mQz24aF/uibedTuzJmW2IZ/wXAnW4yhgF5
+         XBuw==
+X-Gm-Message-State: AB4q+uF4AGt2gfCF5RiSHcWJ0IkUxbY628w28SyFazGt3DXdkohW/oLh
+	4jbHVnfA5ePhDBu0haEmQYja1vQ1+9AQTd0Ijl4Vog+YTp9CoLO4B7cEWMgLJuBl7/x8o6Nnkas
+	Qzh8aYAhvbPEcQtumyTv6shfA+fkVN8M=
+X-Gm-Gg: AZFdTZdcLlm8t0ojyG9TUPmCjRRMNyfwURRCtnSliSArEf1vgVnP290KeEqoQe+hfLH
+	dugo6XUGJ52JuyrBC7Rh5g6KH3iVOpK0FHi0vLzSvsYKI0ctAubPDL+gbMFRPRmeM3lzktJwVu0
+	jfdNg8g8EDyCYgDebw9lANYDMW0Beqe8P90m66EqGYzjvqLdxMJQdfW+Oz9NAX54aRrGa45NOL4
+	a3wCBgEyXz/zU5v6KWKQx3CjyyWwQSudvCok2YNGBLZ1umgxgaiVirNkXIr1FTUoeahi/M2JJr1
+	fEBFjXioeyHeTzKoZDwQrsHAP+ryEuJv4Oo/GWUxFLaW97o7xRjf5cKQHMy9U/6khxJFjEP6KlC
+	ol72rScU6SDYUj3D1Z6a4qmvtwGYhDk+wKDw90GM0rOq465NW5+IbBuo7w5Bgkbs6HVVtTXQWa0
+	m8hRB6CoDGX/CBTSUGXHDUt2uUn4hC3lmBuRs7rzqwKd4njNHN8Yb2px6xPzZNdjEsklY=
+X-Received: by 2002:a05:690e:128b:b0:682:1040:ea69 with SMTP id
+ 956f58d0204a3-6821040f627mr4874632d50.139.1798495228573; Mon, 28 Dec 2026
+ 14:00:28 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,47 +89,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261227-bradfitz-vop2-endpoint-interface-id-v2-0-5b0e8bfa7c11@danga.com>
+ <20261227-bradfitz-vop2-endpoint-interface-id-v2-1-5b0e8bfa7c11@danga.com> <14db8565-390a-4f6b-8841-db5e9e991a54@rock-chips.com>
+In-Reply-To: <14db8565-390a-4f6b-8841-db5e9e991a54@rock-chips.com>
+Reply-To: brad@danga.com
+From: Brad Fitzpatrick <brad@danga.com>
+Date: Mon, 28 Dec 2026 14:00:15 -0800
+X-Gm-Features: Aa3M54pieVlu4RcTgm85otEe9cpue1I0jfdJYnsgwBeYzoqMl9WtOdUfzZs1Z0k
+Message-ID: <CAKPOmqNFA12TXr_KGP4eG5y8WoMbtRFwgM5NRJctxbT_EAQOew@mail.gmail.com>
+Subject: Re: [PATCH v2 1/3] dt-bindings: display: vop2: require the output
+ interface id in port endpoints
+To: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Cc: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
+	=?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
+	Damon Ding <damon.ding@rock-chips.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org, 
+	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Alastair,
+On Sun, Dec 27, 2026 at 5:19=E2=80=AFPM Chaoyi Chen <chaoyi.chen@rock-chips=
+.com> wrote:
+>
+> Hi Brad,
+>
+> On 12/28/2026 12:14 AM, Brad Fitzpatrick via B4 Relay wrote:
+> > From: Brad Fitzpatrick <brad@danga.com>
+> >
+> > The reg of an endpoint under a VOP2 video port is the output interface
+> > id (ROCKCHIP_VOP2_EP_* from include/dt-bindings/soc/rockchip,vop2.h),
+> > not an endpoint index. rockchip_drm_encoder_set_crtc_endpoint_id()
+> > parses it to decide which interface mux to program, and id 0 is not a
+> > valid interface.
+> >
+> > The NanoPi R3S (RK3566) dts ships its HDMI port disabled with no
+> > endpoints, so I wired it up myself and got the vp0 endpoint wrong:
+> > reg =3D <0> instead of the interface id. It passes dtbs_check, but at
+> > runtime the interface mux is never programmed and the real cause hides
+> > behind "Invalid interface id 0 on vp0" followed by port mux done
+> > timeouts and flip_done warnings that look like a VOP2 timing bug.
+> >
+> > I verified dtbs_check still passes on the 130 in-tree arm64 dtbs with
+> > a vop2.
+> >
+> > Signed-off-by: Brad Fitzpatrick <brad@danga.com>
+> > ---
+> >  .../bindings/display/rockchip/rockchip-vop2.yaml       | 18 ++++++++++=
+++++++++
+> >  1 file changed, 18 insertions(+)
+> >
+> > diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchi=
+p-vop2.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip-v=
+op2.yaml
+> > index 93da1fb9adc47..4805b4a49e7f7 100644
+> > --- a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.=
+yaml
+> > +++ b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.=
+yaml
+> > @@ -112,6 +112,24 @@ properties:
+> >          $ref: /schemas/graph.yaml#/properties/port
+> >          description: Output endpoint of VP0/1/2/3.
+> >
+> > +        patternProperties:
+> > +          "^endpoint(@[0-9a-f]+)?$":
+> > +            $ref: /schemas/graph.yaml#/properties/endpoint
+> > +            description: |
+> > +              Connection to one of the VOP2 output interfaces. The reg
+> > +              value is the interface id, one of the ROCKCHIP_VOP2_EP_*
+> > +              defines from dt-bindings/soc/rockchip,vop2.h, and not an
+>
+> > +              endpoint index: the rockchip DRM code parses it to decid=
+e
+> > +              which interface mux to program. Interface id 0 is not
+> > +              valid, and a missing reg parses as 0, so both leave the
+> > +              interface never enabled behind a misleading port mux
+> > +              timeout.
+>
+> Please drop these comment.
+>
+> You don't need to explain what happens if an incorrect value is entered.
 
-I tried the series on an Orange Pi 4 Pro (8 GB, Rev B). The domains and
-the clock tree work, but it's worth knowing that anything behind
-MSI-Lite0 has to reference the domain, otherwise it stops working.
-mbus-msi-lite0 is only turned on by the domain now, and it ends up gated
-after boot.
-
-With Jerome's DMA patch (dma0 node as posted, no power-domains) on top:
-
-  0x020025e0 = 0x40000000
-  dmatest: dma0chan0-copy0: summary 20 tests, 20 failures
-
-Same kernel, with only bit 29 of that register set by hand first:
-
-  dmatest: dma0chan0-copy0: summary 20 tests, 0 failures
-
-And with this in the dma0 node instead:
-
-  power-domains = <&msi_lite0>;
-
-the domain comes up on its own and it's again 20 tests, 0 failures. So
-the DMA node needs that line. I think the DMA binding also needs
-power-domains added for it.
-
-Ethernet is similar. With Jerome's v3 driver and a gmac0 node of my own,
-opening the interface fails with "Failed to reset the dma". With
-power-domains in that node it comes up and links at 1 Gbps. I don't get
-any received packets on this linux-next build, also with
-clk_ignore_unused, so that's something else that I haven't tracked down.
-
-This is next-20261218 plus posted A733 patches. I haven't run it without
-your series, but from the code mbus-msi-lite0 isn't critical there
-either. I only tried memcpy on one DMA channel, nothing with SPI or the
-crypto engine. SD card reads were fine.
-
-For the series:
-
-Tested-by: Alexander Grec <alex092lap@gmail.com> # Orange Pi 4 Pro
-
-Thanks,
-Alexander
+Will do.
