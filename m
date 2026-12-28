@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798458333;
-	b=gktqbYOjyF9ZDOBLny9ItX0MEYclZxuGjaQ/TO1Ift7l4lyu6XgCIq3sAM/A11cpBbmb
-	 4YJcct76Xwn9oKJkMJxl01Fab/dtHUAfY38+LFaghovPUOMTTap0FAcDc9SrsE0npozLD
-	 yiCQSfEW4WCeezdqQR7IE0IXpifVLFRl+w+nnM15sAevTtkZAAsEOa/rJFfuqwqPok5rs
-	 5NBxyc/P6BEuvhoidraJ5czCTslL6YTXmr3q2ajCOgXXFYRn4MthM5zkuuqY1PIEDGWhV
-	 ueVhrtQ35O6s93P0gdN7PbbH3rpOhroUFn+bsXppoOu0fB6H/d3lVXLkustpdMLhHRw==
+	t=1798459097;
+	b=EIFrIhPIWjUQo7mKlAvjtrzKDOSOYsLn5wXEIlzaLKHL2gw9zS4efXtQ4i+3/IRLnrFx
+	 5PCHhGwSleYfwghC3k0lW89VHeG3LK+E9XiYTAXqURR0ayuBBpCg7yAb3L1a2yWNU3mJR
+	 Bar3mAHhwzL3d9e6EEa5cMptnMQiQk+AA3RpX5AQlTTlbG5fjIaoOEsuO/IdHUlGVCIkb
+	 xrmIwXorODJjG21P/tJTbJWXqWiNMJNTPkZ5yzmWjj5ExJhVON6OgCzyPssEeuyy8tTG/
+	 zChjyUOQ+wJvCA4Hac6pkU1F/iCuQnL0SAspCtPa1rwWih/xNwE5XjLYPYuBOhaVimg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798458333;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=AEn3SNfqSdmo7AM5YsYFhz+46O/9Z1n/VxUkyp9Pbqg=;
-	b=eZ8qvIEi6S/uKZ+s72fN2ycb/AJzUbG88XSazAs82C1EMAKXozaE3tzmeIfFY1yyrvgQ
-	 4YTDtUpvf+qiT4nhlKU9rcRqDZUQnvyrkPu1bLqILw+uHRXSzmD5l+cu6urBgfrfFmIWa
-	 fpg89LTDOSnGWxxmHjo4xti+bDGPp3lC0HmyTKid+UYao52LFccSK/ciOijdfE2zIgoR0
-	 vbqxKeHLH5mC5u5xVFO/typ8BinSRHw/I8Oxljm9/67WxcIoJspKu0srKy/jy17dTmLjD
-	 6QlB2IkjjAY4GbUVILpNZwfBCfWtLn2rf+atATUf/IGazcSp9sMPtPhsxmPZJ2pwO9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798459097;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=KxUxkY5MpU5lGlyvA5Vl39BwG+kN9rmnY/nnf811rSE=;
+	b=SJF7b3oowI9O43i7bPMD4diKB+qLY/ffLbH+RWy/hPYkS5b+Q+GzgRoH6H4nHNWJfryF
+	 sVs2WzMUMKc6gUK125q2gtQmLYGD6RGjamWAcUjN0U++HkEMGs5et5+NpXUr425wplBc+
+	 tzKQytNc37g9dm05rwhyUd8Qvtk55mLI6+6YDTkkxi+/p7POk1ZN2glrrnHTE4dMreoWE
+	 LtQZO5dgS+eyQLmYWWeWFkEP9rhIpaggfdxP6342kivbBUNU6D1/aEFHaS7PwEk8XsPjY
+	 w/X/QndxqVKVhO45FmDdp6ZR0B3bgQlR+E3Ctn1kT2gkJOOSFQjBuUnT3rVVJK7PgiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTUxVjo4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4859E606A31F
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 11:45:33 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Bal1PZ9b;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16320606A682
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 11:58:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16320606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTUxVjo4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E45691F000D9;
-	Mon, 28 Dec 2026 11:45:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798458333;
-	bh=AEn3SNfqSdmo7AM5YsYFhz+46O/9Z1n/VxUkyp9Pbqg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZTUxVjo4QKJ8EykAkSkDrjju5LXBdyr7wtKvA8yvTeTiOI6axI5C5Lb+bkPbdsyQr
-	 cnyL9wIswvTkL2rxfmWz3LJe6N6IMBNBh13nmNXAUge7IyA65F6k2pvAxh+wEO1BVl
-	 fWiq94R70l0qRGiQxo5AthpmUNc6m9a7HRf+DG/Uu4w25dkb6j1UwFQHLGWCDQid5W
-	 rGofsv/cbDJvlm71aPeFwvSqh1wOsnTq50udv7G6BmsGIOEhGV4pugbs5DdWl3vs2n
-	 OyKoynlnl6xR+dZpxRLyny3fXuEN+1pMzPwuQpP1siOl4i1DrWpmTulz/iIF6ZmN7S
-	 bIhM8ZsXFNBjA==
-Message-ID: <sashiko-outbox-290331@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 11/11] ARM: dts: ti/omap: omap4-embt2ws: Add displays
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andreas Kemnade" <andreas@kemnade.info>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261228-b2-panel-via-bridge-v2-11-d33db8c0c0b5@kemnade.info>
-References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
- <20261228-b2-panel-via-bridge-v2-11-d33db8c0c0b5@kemnade.info>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Bal1PZ9b
+Received: from linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net (linux.microsoft.com [13.77.154.182])
+	by linux.microsoft.com (Postfix) with ESMTPSA id CF3E420B7166;
+	Mon, 28 Dec 2026 03:58:12 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com CF3E420B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798459092;
+	bh=KxUxkY5MpU5lGlyvA5Vl39BwG+kN9rmnY/nnf811rSE=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Bal1PZ9b+0+PgCvQj0TVt9amY3VTG/LhLuXflxeVnDBVnGq1iG4v10oT4ClcP9nQm
+	 kONbcAUj7cibr0L54CwER88ub79M6xBK0YSQgkE96ROsckbIxi9pMLWEK2ek+97aZC
+	 j+1J59lrqF7b5TWX3hwbk6Qp43Woxfn8S6JHuKr4=
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+To: ptsm@linux.microsoft.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	michal.simek@amd.com,
+	sven@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: ssengar@linux.microsoft.com,
+	tgopinath@linux.microsoft.com,
+	srivatsa@csail.mit.edu
+Subject: [PATCH] arm64: dts: xilinx: Route Versal NET SMMU interrupts via the CSR
+Date: Mon, 28 Dec 2026 03:58:12 -0800
+Message-ID: <20261228115812.1124767-1-ptsm@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,202 +66,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 11:45:32 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] ARM: dts: omap4-embt2ws: inverted GPIO_ACTIVE_LOW on tc358762
-  reset-gpios
-- [High] drm/bridge: tc358762: devm SPI teardown breaks modular panel
-  autoload
-- [Medium] ARM: dts: omap4-embt2ws: commit message contradicts clock and
-  reset-gpios diff
-- [Medium] ARM: dts: omap4-embt2ws: missing required vdd-supply on dsi1
-  and dsi2
-- [Medium] drm/bridge: tc358762: leak regulator/GPIO on error in
-  tc358762_pre_enable()
-- [Medium] drm/bridge: tc358762: bad SYSPLL3 read checks in
-  tc358762_pre_enable()
-- [Medium] drm/bridge: tc358762: NULL deref on devm_spi_alloc_host() in
-  tc358762_probe()
-- [Medium] drm/bridge: tc358762: OF node refcount leak of spi_node in
-  tc358762_probe()
-- [Medium] drm/bridge: tc358762: leaked spi_node OF reference in
-  tc358762_probe()
-- [Medium] drm/panel: bt200: uninitialized found_data in
-  get_nvmem_data()
-- [Medium] drm/panel: bt200: ignored devm_add_action_or_reset() UAF in
-  get_nvmem_data()
---
+The SMMU interrupts on Versal NET are gated by a CSR block that
+demultiplexes a single GIC SPI. Add the CSR interrupt controller node
+and route the SMMU eventq, gerror and priq interrupts through it
+instead of a single GIC interrupt, so each source is handled separately.
 
-commit 02dc66873452ec2119c40dd1c7cabc4022948f2a
-Author: Andreas Kemnade <andreas@kemnade.info>
+Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+---
+ arch/arm64/boot/dts/xilinx/versal-net.dtsi | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-ARM: dts: ti/omap: omap4-embt2ws: Add displays
+diff --git a/arch/arm64/boot/dts/xilinx/versal-net.dtsi b/arch/arm64/boot/dts/xilinx/versal-net.dtsi
+index 21bb917bcba1..c8db19479795 100644
+--- a/arch/arm64/boot/dts/xilinx/versal-net.dtsi
++++ b/arch/arm64/boot/dts/xilinx/versal-net.dtsi
+@@ -10,6 +10,9 @@
+ 
+ /dts-v1/;
+ 
++#include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++
+ / {
+ 	compatible = "xlnx,versal-net";
+ 	model = "Xilinx Versal NET";
+@@ -1007,13 +1010,25 @@ serial1: serial@f1930000 {
+ 			clock-names = "uartclk", "apb_pclk";
+ 		};
+ 
++		/* CSR interrupt controller: one GIC SPI in, demuxed children out */
++		smmu_irq_csr: interrupt-controller@eca10000 {
++			compatible = "xlnx,versal-net-smmu-csr";
++			reg = <0 0xeca10000 0 0x1000>;
++			interrupt-controller;
++			#interrupt-cells = <1>;		/* single cell = child ID */
++			interrupt-parent = <&gic>;
++			interrupts = <GIC_SPI 169 IRQ_TYPE_LEVEL_HIGH>;
++		};
++
+ 		smmu: iommu@ec000000 {
+ 			compatible = "arm,smmu-v3";
+ 			status = "disabled";
+ 			reg = <0 0xec000000 0 0x40000>;
+ 			#iommu-cells = <1>;
+-			interrupt-names = "combined";
+-			interrupts = <0 169 4>;
++			/* Route SMMUv3 interrupts through the CSR instead of straight to GIC */
++			interrupt-parent = <&smmu_irq_csr>;
++			interrupt-names = "eventq", "gerror", "priq";
++			interrupts = <0>, <2>, <3>;
+ 			dma-coherent;
+ 		};
+ 
+-- 
+2.49.0
 
-This commit enables the OMAP4 DSS and both DSI interfaces on the Epson
-Moverio BT-200, adding the two TC358762 DSI-to-DPI bridges, their
-reference clock, shared reset GPIO, and SPI-attached BT-200 display panels.
-
-> Specifying the
-> required clock needs some more thought to find a sane rate, so leave it
-> out for now. Also do not enable the shared reset line yet, to have some
-> more recovery chances in case of possible display initialisation problems.
-
-[Severity: Medium]
-Does the commit message still match the diff?
-
-The diff defines tc358762_refclk at 19.2 MHz, wires both clocks and
-reset-gpios =3D <&gpio1 15 GPIO_ACTIVE_LOW> into &dsi1/bridge@0 and
-&dsi2/bridge@0, and removes pin 15 from &gpio1/high-hog.
-
-> diff --git a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts b/arch/arm=
-/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-> index 8137792dfdf41..ca9cf716be761 100644
-> --- a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-> +++ b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-
-[ ... ]
-
-> @@ -140,6 +157,126 @@ wl12xx_vmmc: wl12xx-vmmc {
->  	};
->  };
-> =20
-> +&dss {
-> +	status =3D "okay";
-> +};
-> +
-> +&dsi1 {
-> +	status =3D "okay";
-
-[Severity: Medium]
-Should &dsi1 and &dsi2 specify vdd-supply?
-
-Documentation/devicetree/bindings/display/ti/ti,omap4-dss.txt lists
-vdd-supply as required for ti,omap4-dsi, and neither omap4.dtsi nor
-omap4460.dtsi sets it.  Without it, omap_dsi_probe() falls back to a dummy
-regulator instead of managing the physical PMIC supply rail.
-
-> +	bridge@0 {
-> +		compatible =3D "toshiba,tc358762";
-> +		reg =3D <0>;
-> +		vddc-supply =3D <&unknown_reg>;
-> +		reset-gpios =3D <&gpio1 15 GPIO_ACTIVE_LOW>;
-
-[Severity: High]
-Is GPIO_ACTIVE_LOW inverted for reset-gpios on both &dsi1/bridge@0 and
-&dsi2/bridge@0?
-
-gpio1 pin 15 was previously hogged output-high to keep the bridges out of
-reset.  In drivers/gpu/drm/bridge/tc358762.c, tc358762_parse_dt() requests
-reset-gpios with GPIOD_OUT_LOW, tc358762_pre_enable() drives logical 1
-while the bridge is active, and tc358762_post_disable() drives logical 0.
-
-With GPIO_ACTIVE_LOW, tc358762_pre_enable() drives gpio1 pin 15 physically
-low, holding both TC358762 bridges in hardware reset whenever either
-display is enabled.  The other in-tree toshiba,tc358762 user specifies
-GPIO_ACTIVE_HIGH.
-
-> +		clocks =3D <&tc358762_refclk>;
-> +		dsi-lanes =3D <2>;
-
-[Severity: Medium]
-Can the 2-lane PLL error path in tc358762_pre_enable() leak ctx->regulator
-and leave ctx->reset_gpio asserted?
-
-Setting dsi-lanes =3D <2> exercises the 2-lane path added in commit
-"drm/bridge: tc358762: Basic support for 2 lanes".  tc358762_pre_enable()
-enables ctx->regulator and drives ctx->reset_gpio high before the
-dsi->lanes =3D=3D 2 block, whose early error returns skip setting
-ctx->pre_enabled =3D true.
-
-When the pipeline is later disabled, tc358762_post_disable() returns early
-on !ctx->pre_enabled without disabling the regulator or deasserting the
-shared reset GPIO.
-
-[Severity: Medium]
-Are the SYSPLL3 readback checks in tc358762_pre_enable() broken for 2-lane
-bridges?
-
-The first tc358762_read(ctx, SYSPLL3, &syspll) call ignores ret < 0,
-leaving the uninitialized stack variable syspll to be logged and compared
-against syspll_wanted on a read error.
-
-The verification read then checks if (ret || (syspll !=3D syspll_wanted)),
-but tc358762_read() returns mipi_dsi_generic_read()'s positive byte count
-on success, which treats any normal 4-byte read as a fatal PLL failure on
-DSI hosts that follow the mipi_dsi_generic_read() contract.
-
-[ ... ]
-
-> +		spi {
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <0>;
-
-[Severity: Medium]
-Can adding the spi child node trigger a NULL pointer dereference in
-tc358762_probe()?
-
-In the SPI host setup added by commit "drm/bridge: tc358762: add SPI master
-support to control panels", tc358762_probe() calls
-devm_spi_alloc_host(dev, 0) and passes ctx->spi directly to
-spi_controller_set_devdata() without checking for NULL, which also leaks
-the spi_node reference on failure.
-
-[Severity: Medium]
-Does tc358762_probe() leak the spi_node OF reference once
-devm_spi_register_controller() succeeds?
-
-of_get_child_by_name(dev->of_node, "spi") takes a reference on spi_node
-and assigns it to ctx->spi->dev.of_node, but of_node_put(spi_node) is only
-called if devm_spi_register_controller() fails.  Neither
-spi_unregister_controller(), spi_controller_release(), nor device_release()
-puts dev->of_node, so the reference leaks on driver unbind and on every
-later deferred probe.
-
-> +
-> +			display@0 {
-> +				compatible =3D "epson,panel-bt200";
-> +				reg =3D <0>;
-
-[Severity: High]
-Does placing display@0 under bridge@0/spi while bridge@0 port@1 depends on
-it break modular panel autoloading?
-
-tc358762_probe() registers the SPI controller with
-devm_spi_register_controller() (creating child display@0) and immediately
-calls tc358762_parse_dt() -> devm_drm_of_get_bridge().  If
-panel-epson-bt200.ko is not yet loaded, devm_drm_of_get_bridge() returns
--EPROBE_DEFER.
-
-That triggers devres cleanup -> spi_unregister_controller(), which
-immediately unregisters and deletes display@0 before udev can read its
-modalias to autoload panel-epson-bt200.ko, leaving both displays unprobed.
-
-> +				backlight =3D <&bl_right>;
-> +				nvmem-cells =3D <&panel_right_config>;
-
-[Severity: Medium]
-Is found_data uninitialized in get_nvmem_data() when an EEPROM cell is
-blank?
-
-Wiring up nvmem-cells exercises get_nvmem_data() in
-drivers/gpu/drm/panel/panel-epson-bt200.c (added in commit "drm: panel:
-Add panel for Epson Moverio BT200"), which declares bool found_data
-without initializing it to false.  If every byte in the cell is 0xff,
-if (!found_data) reads an uninitialized stack variable and can return the
-all-0xff buffer instead of NULL, causing init_lcd() to skip all panel
-initialization writes instead of using the hardcoded defaults.
-
-[Severity: Medium]
-Can get_nvmem_data() return a freed pointer to init_lcd()?
-
-get_nvmem_data() ignores the return value of
-devm_add_action_or_reset(dev, bt200_free_nvmem, data) and returns data
-unconditionally.  If devres registration fails, devm_add_action_or_reset()
-immediately frees data via bt200_free_nvmem(), causing a use-after-free
-when init_lcd() later reads ctx->nvmem_display_init.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-b2-panel-v=
-ia-bridge-v2-0-d33db8c0c0b5@kemnade.info?part=3D11
