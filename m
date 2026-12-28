@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798496545;
-	b=nojMqkHxh362Pplw9bkm2FTn88d0D311HC73Zj6vDIT/YtbJquZLfvLrSHZ5GSuxWYRR
-	 KrNgmxSM0tIb8PvqCQ2ZLO0nBBstj/tyiBoTevxubmozqGLuhrOaWi43nz3GudyDMCV2F
-	 iqR0dse9c29Ygdtk2WYnpIxdP+yLDaZfAa8hKGSz7mxL+Ds8rPTYpw35WmATeznTzU3r8
-	 dFPnNL+YV582tfj49y17H4KJ6oSvgelCkeA2YMF2Grlob8LvK4dzGiiDuE2yml8mZF8Nf
-	 dXYKoYOZzxf5AUYwhzBbO8+m5uQ3+5CVPi3VGxADz1NT47o+08I5OZi4MGHa8D3fHWg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798496545;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=YWoBNmndFtyPJ7HRMAVFZAB44dJnpjFJ1heP8vL2iNw=;
-	b=2U86O+QKS/fqqlIj7RO7CTPyxSP5/dVefemh6p4TrDUtNVVN9j54Jv2XSJrfZXG63owq
-	 5rYouUuHJtRCKIcCqKPAHAHKIgk9h7SH3obl+jYCXXJaywfeYQpq6IlfM5fFw7Gr4byLG
-	 Q9k5rfLQRBYDK37KL0oQk3qnZ9u+xkWRHYNOZZnq/2l9kUwWi4NJEKRQMlHGX0+ANFjtk
-	 OJIUNS/7gKwdjrXnge1kqMeC2l8/gWTCoZ8tk/v8sCkx9V7OmL0ncU5D5Vn2cnWnO3hKh
-	 GCE09S1d8P4qXoYmo+f++63V04KX16UElNkzSZhwjZ5fKxxfK8nTzyXTa3Y+VYvDHZg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=To592zNH;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798496751;
+	b=wenpfs1WChW9x4fNrGb+VS0kHH1duxwHUlcxz8Iu15x3NMGMVcfqpoCrqOQoYnk6GGnr
+	 Tf4lhRETj5+0VTDz1oqNkAp3z9seB02VVyl9DZOHKgu77SQYfZksJhmsB/60o2BkyIX3y
+	 kSM+GdznCgA8YKNH6KBulQ94pqgfOl3LAH5jq3Kl3Dav253ghbv1saiotWTYaJ0KqXj/3
+	 E2bWkAsjWLY4ratu8oUnLu1D0Ya0ot16u23T2+xVmqbc9qYmWkbdzYI+jaic11k2mURYw
+	 9PyVsfz1/wzXFLZ6oM9iA0r17r3YDLHK4Mx5DhJuN7XA9pX+5ZGx0E+emyUAwcTZr8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798496751;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=S9tBS3Cy6EN4kAMv3Gc4EGRv2Um4RqCR6QMkMqHmra0=;
+	b=dLf7jZD/5XrLiw+xtsBHE1GTZcn0wM/+EYMb9G/TPafXgAwGKoNuKOa2C3TmktUtFJhN
+	 5Bi1rPITPV8aJ9DKt7vpPAunCzrvhPTruN6gXH4Pne+o9yPRDQVw3IzaAdtQp42QOiCeS
+	 uIDSir2RUG4ZENwKe9N9BK9Z6EREVSLjg4vrvlnaNmC8/K37u6DFVZyM7uKF1SOceidsN
+	 HkZRasuiqzYnCPTxbkXN48QEN3azDuesTw3zOZnI/7nQ+iMFOUHwBCCEvJKXCKNUk1tRi
+	 8a9NAfdpRPH5iYIsVhaO0cl06+unnkbkheyPvfJS3BXjr8GahDx9GY3vTKlrZBfqAZA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQbebyFL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4967A606A682
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 22:25:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQbebyFL
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798496750;
+	b=ij9sH/q7SWFKSJAY2ZU5x9tvP1hUJ6NrYJJMqTlrqJZUyA8DfCUsPLLMrM2mjM1R/lWe
+	 xK2kmMJiBGjBh5P/DqrJ+X3L0fq1ojiKvrVfIaHoQNNShbPr9YDmO0DBCVgVUBT9YJt2m
+	 7Cgon+PLQex7rRVVd3lVhTCXqZQnd/sR7ZbzqGoBfNWI+YdvSjAR9X1xcgPVfOrq2lcZY
+	 bN7rgRtbFPuHKgIMdx9Fhu5HD9NUNET4Y1K6FIDS5Q/QQxChHtwv+vBg1slpqpZXwVx6n
+	 b2crTFBmT0WdXK4ZaCaeDCVqZzMaVmE1wjs80Mi+/PmpQpDoAn2H3i9YicUN/aAj6mA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798496750;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=S9tBS3Cy6EN4kAMv3Gc4EGRv2Um4RqCR6QMkMqHmra0=;
+	b=eu0dCJLKiMSfiwHk5ooCfJD6VELiTrnQYoJxNdOxJV535sFtQQR4H7QIl5AMYJD+OnxU
+	 rveNLnlbsI8yKTGZNcm4Y3EODEmMSyYX9Q8S40upof9Vk4dC8KAVcVakf3edz48Nwc13z
+	 AkB8/e5/1rCRV3FSWNyTp/F3T4UXlJedS94nIeMhtFZCxNgiqhKixAb7Y9BX48uuP4TXs
+	 ixoEdrgOffvam95A5yRNeYvbbFaaK0tUtVjccE1y/u5FNEU5F3C0HvoijvTmjBMpg/Agh
+	 Mf570rm+jl861gyc1N2AS+nTmvrMB2NIal0Jkd2qxJIjrNsxKTJYU7eLtp5WCnsTUjQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 094FB606A693
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 22:22:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 094FB606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=To592zNH
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f738ca2c22so33802995ad.2
-        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 14:22:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798496544; x=1799101344; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YWoBNmndFtyPJ7HRMAVFZAB44dJnpjFJ1heP8vL2iNw=;
-        b=To592zNHEnBUuuxQn/YvM/XApQ/eR1XewmcltP1TaIPqJ4ywJAWnJQ3TihMdIm0WEs
-         xxScCxgRWcEkwyq+ttvQALxCq+y/XPJRjOZfLwdadizSat3lyUQ534CXANt3ohryfBuv
-         FzJ4Ph4DdjxwKMmywE/FKJfmzHb7Xse6oIAqER87HOVwvB2AtRUjV5ERd0SBaaf+xOgX
-         GczpCpgj9NoA6Mq5ag8KA0pD+PLEWE73V8OMZKVGUzSqGW2PVrJ0PZsx3XV8RQOkOv7U
-         ipGbEl9gR6ngMHnkSAI01zZrT6GbElh6f+Blid4vllwQVivnsl+w7nQRNe8clrq1+yBh
-         KrRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798496544; x=1799101344;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YWoBNmndFtyPJ7HRMAVFZAB44dJnpjFJ1heP8vL2iNw=;
-        b=w7ASjwKkARpAYqe8hhK8bw0oxiGoe0DP2K+KX00qLlWMQ6A0tBE65W5Ymr8VI49pnp
-         arQxc6QpL/No42J7WIfTbcGTzb6J45lUmHqkof2k+vtDY/9cC1N002jkCG9XTtP3MkKy
-         EQd7k02pM/Esc4M/xVEUWkDpRAonfzSuYDhrhABb6KeAliUuyklUaNQvgbHLkGJMVo7f
-         TXDBd+YOytChYSDPczh/Cam/cI2pH5H5Mr9p9He5ToRud/ztcQygpq8jUdNFgY9OuxnC
-         heXqdymUPwEQKCsDBQODmFlNXKrQvhWIGQ1rCT++ZU06oYvde7z105f8mCc4bsuM7NjF
-         /oLA==
-X-Forwarded-Encrypted: i=1; AL+hErGi+Q5De1DIE52OXxUZASnZksRXTCnkVUYAR3h3NoM/W+f9umBbJ07MQkJB4yGTqEJIk+wFdWyio0o4@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9MzeSnzKVRH0GYQVQ8ZLGsXu3nNdTx7rOPLxX47FRuKJSHjNu
-	EAqhi36TV2dAP1xJNkVmsZLjjTjS+VYUCeVKVDN8Q2St1p1uKP0KGgbP
-X-Gm-Gg: AZFdTZfBN3rJu5TvnJtczja9fKhmTeMZ9gvC1p5IVw86YW2fyhNSnuMqCOUhPIPe8b8
-	ulXrVTdNMbceSO1SeAMYcoqBkSCFl4LWkEUiF3ipCSFJnsRiBHjfGRde1tVChEp/dKt2NstTXjt
-	kq+Ks9PPm1deF0XUqAai2WcA65G85cF/fgtJ8WaMuKTHFE73QNa7y5wTMMCiNXR+Wcrcp3L3/gA
-	4LTIBoLlco1sVJ4Oaj3WkEnkCWVg47kK7imEUrG4hNmvEkc8VjwwAM0XsL8dtBhFUbjMKsY14rn
-	MjUcKndc2n5cPzZgxHqbmy/e8GqOYg5ZYUNF1HqG6ADuWsffi4c5JhpD4oRRGK8VXBT6kPTw+z0
-	HD3RuIPyN5M0pt3Cxea9+tu48/yHJ3HGi6zlUaihkUTCsDxCGTnaIWi/5Q5qKDZwWR7tusUvNlw
-	JNWMQcsQ5pGV2EQqJnVhOQdpQBBb3qUBB/HpFuNkA+aWiHddzoDYl8YCAce5C1ll44oJGAhN2bC
-	yglyRfwEP7NjqEwyJOLhtVczmKlaHq1DMje1ixINDjTxYCFkqX3jyEabSOJUdDlB1jujeNqT4NO
-	ZBEltGVtMBjUQGweCyvNjIUeJrtAGqGuS1skn6J+WW0RcA73
-X-Received: by 2002:a17:903:98d:b0:2e2:e3aa:7a35 with SMTP id d9443c01a7336-2f7723259fdmr170200815ad.36.1798496544264;
-        Mon, 28 Dec 2026 14:22:24 -0800 (PST)
-Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7ced1ae2esm73673765ad.6.2026.12.28.14.22.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 14:22:23 -0800 (PST)
-Date: Tue, 29 Dec 2026 06:21:44 +0800
-From: Inochi Amaoto <inochiama@gmail.com>
-To: Iker Pedrosa <ipedrosa@redhat.com>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>
-Cc: Inochi Amaoto <inochiama@gmail.com>, 
-	Junzhong Pan <junzhong.pan@spacemit.com>, Chunyan Zhang <chunyan.zhang@linux.spacemit.com>, 
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/5] riscv: dts: spacemit: k3-pico-itx: enable USB-C
-Message-ID: <azLgK88XQBQBtgh1@inochi.infowork>
-References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
- <20261228-usb3-phy-driver-v1-5-afedf9d632da@redhat.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 315CC1F000D9;
+	Mon, 28 Dec 2026 22:25:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798496750;
+	bh=S9tBS3Cy6EN4kAMv3Gc4EGRv2Um4RqCR6QMkMqHmra0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=YQbebyFLSI+nRB4cWsBLHinkuCsc/Dpni4iMESYCv10sMbqKsbpvdZBzH/VBQFiJQ
+	 NQxCfSj5ZVBYr+RZkUdTuVOCWdxEt3xdSl1MyY55GslJAI3KdLCcsgXfich8Orc6PJ
+	 ELZYfWIuDcmkGQsx3muJD0XvarBPjK7WMJ6KZMT1H81hmA3rcpgDmIbwDT/29gB4W2
+	 Qxy4fcktl4vAnkpz6nV58WtnkZpIdSA4wwkCk4GoRBadWQW1Wa4hM2XySMbiDg+Pzm
+	 KXQ7j1NBdVbQS1QKVJyzeOegtHxrB0ikQs5rIj/gFiX9Xm8XMmZz9l0UVvFjVXUSQK
+	 xGj37IwGV2ebg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7D495584B4;
+	Mon, 28 Dec 2026 22:25:49 +0000 (UTC)
+From: Brad Fitzpatrick via B4 Relay <devnull+brad.danga.com@kernel.org>
+Subject: [PATCH v3 0/3] drm/rockchip: vop2 endpoint ids and NanoPi R3S HDMI
+Date: Mon, 28 Dec 2026 22:25:47 +0000
+Message-Id: <20261228-bradfitz-vop2-endpoint-interface-id-v3-0-71187a4b0368@danga.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,91 +83,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228-usb3-phy-driver-v1-5-afedf9d632da@redhat.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAOzhMmsC/52OOw7CMBBEr4JcY+RdCI6ouAei8GdNjEQc2cECo
+ twdOzS0UEzxpNGbmVii6Cmxw2pikbJPPvQFtusVM53qL8S9LcxQ4B4QJddRWefHF89hQE69HYL
+ vR15C0SlT+1xAu7OoW9lIyYppiOT8Y1k5nT+c7vpKZqzq2uh8GkN8Ljcy1N5vixm44NQ6bAQBO
+ JBHW86rjQk3Vhcz/uHE4my0oFY7JQ3At3Oe5zf1cEj1PAEAAA==
+X-Change-ID: 20261227-bradfitz-vop2-endpoint-interface-id-0184d2b87577
+To: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+ Damon Ding <damon.ding@rock-chips.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ Brad Fitzpatrick <brad@danga.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798496748; l=2800;
+ i=brad@danga.com; s=20261011; h=from:subject:message-id;
+ bh=08Dc3P/21YKUJE5l7fstt8bqz1unqfQpfqsvjpSLCMc=;
+ b=Xuaw4BM4qm0XcAwVhB9j678SMzPt8lc3dVgZfkWMrm6YN5f6Mh0V3KQeoM5q1fhlQ6rJQDEYL
+ tE/uvNXAY/aBMch6dn85EV+6qpWQkBEqwOJU6+awZXlWQspvsti+rB2
+X-Developer-Key: i=brad@danga.com; a=ed25519;
+ pk=RL25YdOUenVJzQaiZDrw/Aqu9ZEwUQBon30yMHGsIKY=
+X-Endpoint-Received: by B4 Relay for brad@danga.com/20261011 with
+ auth_id=2018
+X-Original-From: Brad Fitzpatrick <brad@danga.com>
+Reply-To: brad@danga.com
 
-On Mon, Dec 28, 2026 at 03:23:16PM +0100, Iker Pedrosa wrote:
-> Enable USB Port A, the board's USB-C data connector. The FUSB301 CC
-> controller drives the orientation mux autonomously through its DIR pin
-> on GPIO86, so no orientation graph is needed. Until the CC controller
-> gets a driver the port is limited to peripheral mode at high speed.
-> 
-> Mux GPIO86 to its usb30 drd dir function. The group sets no
-> drive-strength on purpose: the pad is an input, and setting
-> drive-strength makes the pinctrl driver rewrite the bank-wide IO power
-> domain register (pins 76-98), which the pcie0 perst and clkreq pads in
-> the same bank require at 1.8 V.
-> 
-> Tested on the board: the port enumerates on a host PC as a high-speed
-> mass storage gadget (0525:a4a5).
-> 
-> Signed-off-by: Iker Pedrosa <ipedrosa@redhat.com>
-> ---
->  arch/riscv/boot/dts/spacemit/k3-pico-itx.dts | 19 +++++++++++++++++++
->  arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi | 13 +++++++++++++
->  2 files changed, 32 insertions(+)
-> 
-> diff --git a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-> index 18d299b0f7fb..3a072090ae88 100644
-> --- a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-> +++ b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-> @@ -375,6 +375,25 @@ &usb2_phy {
->  	status = "okay";
->  };
->  
-> +&usb3a {
-> +	phys = <&usb3a_u2phy>, <&usb3a_u3phy>;
-> +	phy-names = "usb2-phy", "usb3-phy";
-> +	maximum-speed = "high-speed";
-> +	dr_mode = "peripheral";
-> +	status = "okay";
-> +};
-> +
-> +&usb3a_u2phy {
-> +	status = "okay";
-> +};
-> +
-> +&usb3a_u3phy {
-> +	/* PHY copy selected by the FUSB301 DIR output on GPIO86 */
-> +	pinctrl-names = "default";
-> +	pinctrl-0 = <&usb30_drd_dir_0_cfg>;
-> +	status = "okay";
-> +};
-> +
->  &usb3b {
->  	phys = <&usb3b_u2phy>;
->  	phy-names = "usb2-phy";
-> diff --git a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-> index 94b9d6698265..81dd3702bed1 100644
-> --- a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-> +++ b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-> @@ -821,4 +821,17 @@ mmc1-uhs-clk-pins {
->  			power-source = <1800>;
->  		};
->  	};
-> +
-> +	usb30_drd_dir_0_cfg: usb30-drd-dir-0-cfg {
-> +		usb30-drd-dir-0-pins {
-> +			/*
-> +			 * Input pad: no drive-strength on purpose, setting
-> +			 * it would rewrite the bank-wide IO power domain
-> +			 * (pins 76-98) that pcie0 keeps at 1.8 V.
-> +			 */
-> +			pinmux = <K3_PADCONF(86, 6)>;	/* usb30 drd dir */
-> +
-> +			bias-pull-down;
-> +		};
-> +	};
->  };
-> 
-> -- 
-> 2.56.1
-> 
+Two related pieces from bringing up HDMI on a NanoPi R3S (RK3566),
+whose board dts ships the port disabled with no endpoints.
 
-I have a doubt on this DT file. IIRC the PICO-ITX uses the fusb301
-as mux controller, and the type C port will has stay idle if no
-driver for this mux. so I think there is a node missed
+Patch 1 makes the vop2 binding require the output interface id on
+video port endpoints, so an accidentally miswritten zero reg fails
+dtbs_check at build time. (Which is what bit me while trying to write
+an overlay until I wrote patch 2 in the series, leading to mysterious
+port mux timeouts that look like a VOP2 timing bug.)
 
-Regards,
-Inochi
+Patch 2 adds a new NanoPi R3S-LTS board dts, because the
+original R3S has no HDMI port at all: only the LTS revision does,
+per FriendlyELEC's own revision comparison. The shared dts is left
+untouched. HDMI video and audio from the LTS wiring are verified on
+hardware.
+
+To: devicetree@vger.kernel.org
+Cc: Shawn Lin <shawn.lin@rock-chips.com>
+To: Sandy Huang <hjc@rock-chips.com>
+To: Heiko Stübner <heiko@sntech.de>
+To: Andy Yan <andyshrk@163.com>
+To: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+To: Damon Ding <damon.ding@rock-chips.com>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: devicetree@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: Shawn Lin <shawn.lin@rock-chips.com>
+Changes in v2:
+- Reworked the NanoPi R3S HDMI patch into a new NanoPi R3S-LTS board
+  dts, after review pointed out that the original R3S has no HDMI
+  port: only the LTS revision does, per FriendlyELEC's own revision
+  comparison. The shared rk3566-nanopi-r3s dts is now untouched.
+- Added a rockchip.yaml compatible entry for the LTS board.
+
+Changes in v3:
+- Dropped the verbose explanation of incorrect endpoint reg values
+  from the vop2 binding description, per review.
+
+Signed-off-by: Brad Fitzpatrick <brad@danga.com>
+---
+Brad Fitzpatrick (3):
+      dt-bindings: display: vop2: require the output interface id in port endpoints
+      dt-bindings: arm: rockchip: add NanoPi R3S-LTS board
+      arm64: dts: rockchip: add NanoPi R3S-LTS board
+
+ .../devicetree/bindings/arm/rockchip.yaml          |  5 ++
+ .../bindings/display/rockchip/rockchip-vop2.yaml   | 13 +++++
+ arch/arm64/boot/dts/rockchip/Makefile              |  1 +
+ .../boot/dts/rockchip/rk3566-nanopi-r3s-lts.dts    | 66 ++++++++++++++++++++++
+ 4 files changed, 85 insertions(+)
+---
+base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
+change-id: 20261227-bradfitz-vop2-endpoint-interface-id-0184d2b87577
+
+Best regards,
+--  
+Brad Fitzpatrick <brad@danga.com>
+
+
