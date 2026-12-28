@@ -1,105 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.58
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798454200;
-	b=eO8TyYsnpvqGPqEYSgogkEB8lSbeqlx55P2MkBGgdGLWcBbvh+lH6r+E6A/JZ0clJhRQ
-	 LpkqsHK1V1RkMjanUN7wlQfWS6XevPEhcMlppmcCGGUjmDZypMJQbXnVudNxuE3zcKg8t
-	 0Xdc6lZzW+EyshYDLi4UPsm5oKHiAEs7CS8eguabEkOSyUzaY4GaCRS1afiYADtiZ5DI2
-	 Qfy/34yGLB9AveUGR9fNbRPog4h+eLIKe5NhFMcIWGll4LWqh/fuhRQsM+XT/46xIHUu8
-	 AKBLCud8aK1jaUeBco6lBHeDgL9/6oJ4Dw0vV8l02YMgyfxWnkeNE1NupfH9kd23D5A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454200;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
-	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=keNOIqhHYaGxp1fpBIziJFivpZ3etFtMaPwYDbq/800=;
-	b=tXqnzcufbILugBP15IAgp0gnAxCJYK3UzMJhjr0ertB1Cm521tfrlQd2uRWC06whJlel
-	 2V6kjYPz8ZzNCZp+dcDZ0kFanIlotdY6b+N1FIQ2Olv5WN4sncu6C8beEx/WJOA/tllrb
-	 4ONpAPIFHubT8MrenJDUOO+8tJ2eADygON1tqq5RpvlTdPXcTabrqcKcuCDuhAPR5VWJz
-	 40IvhvEN6LuzNKRx+1g25Z4Ref3iB0MnMmncTTMmSQ/oM26sYE2f7uJbEeCUQl09LAg0/
-	 UqsMTQrO2xvZ6tgg/3YWU7WLiv+xsgo4GH86FB5lEfTNt+5zqVS6z0h7k90UR9LJx/A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axis.com;
-	spf=pass smtp.mailfrom=axis.com;
-	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b="hJedvl//";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.58
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013058.outbound.protection.outlook.com [52.101.72.58])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798454397;
+	b=00/kqXhnOC1twqQPaHxSUNr/KT9xXfisJocOzT/cegg3Ncuov5eySPjkxtNpuH/rODdn
+	 ApT6DMXNMOot47X/FnyUSGutwszAbphrZzzR7LE6mZSAPGh/QLr2oA9XdcHud1QHKFEAu
+	 rPrBfqMhNr+U48AJtD8P9Xr6rvk0eI60iqSF3q2nY9uC66tdbxe/TSvxjT/VreX/i2EHg
+	 kuvpsZrzCYGbSe/Rxma5aW08iFxRh4C7VvCRuRC4hhnVEeWWxLdlono24mbY+eE3chImT
+	 uq30CXhavlntypgEEwWcf5ms3QMy1mbEKDTDn7QuJM547czbmmot/l1EsAHvMLP8vSg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454397;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VrX/BLjYU7xWEHk5PtbbdbKVLQDOPu2PZrCMeBcxTDE=;
+	b=4h4bC3vgvB+F3sZdts6gk9Zyk1eSl105kmmbhiOChoJFjCtxZnnD98sixBDEH+maDZrR
+	 KXYCwXYb266CvCx2MEkMiMbn8jW0SwiJ1eIipWOSyQ2Q/QDyM29pqTLqjkeNzsrjkOBdV
+	 wD7BMT5tfWwmUgzrr8KIAvmA+bOnrykD5jPCIL1rqlAhM5i225zqy7+4upzMNcnPGVOfo
+	 1bgJ/6yioajRDA21PLW2ACVATCXSNdTyieD35ao2aHktDdp/8NYubMhA/8xtHncGgp7mc
+	 N9sPJTDGQi8sw6rxbUlRSgP2DSpl91ccum+NHAcftR8/6p4qZQXABuHBaKQMQE8BJZg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HNDpm4Rq;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 173C9606A31F;
-	Mon, 28 Dec 2026 10:36:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 173C9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11608606A31F
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 10:39:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11608606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=hJedvl//
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=urYZIsZvJoAP9tzu3N+jPW2pJL2GEwlkJHVyTy2E4z3nd+4drlY/leGY90NcrQENcPmpS/KEYgubWSmZmem3TXiCfNKrtQtKVe98fAYjpcfe3FiPVxDBsEF7MBB7fUJlCRVuDskpakFSq5Xbmgb2ii7k7vVPQlFMj+u0i/5ed1oY/C24DpxVfRk7xf/K+qeGuyphvxY+bIsGyTo6GTaVTHq+MG0XT4/HT0a6dNS62jK1gzPi+c2y2440ukGC9WFUTqvIjfVx5khiZUjedBzbrDk2SvoTnQpStfCb+YsVRgc52cGX5kXH5000u3eXu5rHY7OKaAVzlpda8Ak7ADdL7g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=keNOIqhHYaGxp1fpBIziJFivpZ3etFtMaPwYDbq/800=;
- b=HG2YXZWr6ogErbRBX2t0AnFQm4FMM6vQXl/mKxUzRnbn095XSLDGXL5c0wVXL13ODXh/1G9HUgjYtbMSSaXRodcHRiIW34jlnf80B7m45Bzu2IrFHijQdPZLUKrAgTkMpJpTIxSRFQYz1Z1WPYhE8PT/kS94hqd1NkJ6TJvNpBNI5PwQHW67h26U9X1gatjTleByfshxartj2fc8Yu0Fg9bNWj09KH9YLy/CxP3/faDfUAkcuIgqd8V2yNQQ9BM2r9zqvMQ5XAyWz6w0bhPsILHE0IbsPG2Dkd7yPaDiAoi0AtZcVatErLgKJuBte9rsQ7ITiPxqyAHywgqE4NY/aA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=kernel.org smtp.mailfrom=axis.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=axis.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=keNOIqhHYaGxp1fpBIziJFivpZ3etFtMaPwYDbq/800=;
- b=hJedvl//oga2VQcAlAnIVQgdVfqcfgbj4BtgPhQ+jHONzQLcseFquU2B7ld5X/63EVqdLO25fUeq6nZIlgls9QesgwMpbw9G3EPvd/EqK/wbQFD3fTJbJJm5mbatiTGdtw07TUW17PoaMU4XGCs70im3c8niazp+hxDeGAM0W5w=
-Received: from VI0P190CA0006.EURP190.PROD.OUTLOOK.COM (2603:10a6:800:29c::14)
- by AS8PR02MB6632.eurprd02.prod.outlook.com (2603:10a6:20b:254::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 10:36:36 +0000
-Received: from MI3PEPF0000847F.eurprd02.prod.outlook.com
- (2603:10a6:800:29c:cafe::26) by VI0P190CA0006.outlook.office365.com
- (2603:10a6:800:29c::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Mon,
- 28 Dec 2026 10:36:36 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- MI3PEPF0000847F.mail.protection.outlook.com (10.167.240.166) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 10:36:36 +0000
-Received: from se-mail10w.axis.com (10.20.40.10) by se-mail11w.axis.com
- (10.20.40.11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 28 Dec
- 2026 11:36:35 +0100
-Received: from se-intmail01x.se.axis.com (10.4.0.28) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Mon, 28 Dec 2026 11:36:35 +0100
-Received: from pc66231-2602.sto.se.axis.com (pc66231-2602.sto.se.axis.com [10.133.4.42])
-	by se-intmail01x.se.axis.com (Postfix) with ESMTP id 303864013;
-	Mon, 28 Dec 2026 11:36:35 +0100 (CET)
-Received: by pc66231-2602.sto.se.axis.com (Postfix, from userid 21940)
-	id 1F98F305C427; Mon, 28 Dec 2026 11:36:35 +0100 (CET)
-From: Kanak Shilledar <kanak.shilledar@axis.com>
-Date: Mon, 28 Dec 2026 11:35:56 +0100
-Subject: [PATCH v2 2/3] dt-bindings: samsung: exynos-pmu: Add compatible
- for ARTPEC-8 SoC
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HNDpm4Rq
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so34329815e9.3
+        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 02:39:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798454395; x=1799059195; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VrX/BLjYU7xWEHk5PtbbdbKVLQDOPu2PZrCMeBcxTDE=;
+        b=HNDpm4Rqj8QtkFsC/UjRzjGy499i3eipGPUlNKBsKJrJw3CbLMDO4KlJOQex0KsQzK
+         ZuPLIEiUfkM5cjAGSix6BslBeyWh6HXHABao4cWoOs68p7va2QmyVIOYiEiRK10tU4lG
+         LTMeMkJxrkRKL3rvuewlMc/bFmyO8Hr0M6rbj7cV2oHQM8yKp+g7nJMGseQ8JqWvec+x
+         RadAURFDE/DZzVw2zBe+IMJz1dhtIKAPAvzkKwii5b4GDS3snRzdNr5XAN/NrX8mrQ7+
+         Wim3CrxWBjVN1Gyr2tbp6818DaerJXvvHOVw9g4/tOvWpqyKQDeJAVZeANon+mdXAloq
+         YoXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798454395; x=1799059195;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VrX/BLjYU7xWEHk5PtbbdbKVLQDOPu2PZrCMeBcxTDE=;
+        b=c3vrjSaM6sxIE1EFej+Ou4N6V3syR9z1SIlTW7GWZh5zk2QvT96lxoKZGBtdXQgfnS
+         rBYsOyUVg0HKvAtr4W0Q8zKNF5mJlH5ynUlz9j9EtLso88lyTeu3FDzt/vL4vXFQhQJE
+         5Og5yQqoe77yLvoa6+6tiEberoGovMjQMzO+oY73n/73Uxh/Zl+Qr0cKY3ZO9pQatDBL
+         ZjdCiS9EFtl9TfxJuzQAXJB/qdSghQc3mLqB6leinw7aXB8aZrHdV08DIvc+vheC5fo2
+         /u8L6HxabJovtI0xCkj9GSr85e7YYYq8n/9fXzg7sXq2ZRPYzBmAetu7LZckTY1FBLeM
+         oyWA==
+X-Forwarded-Encrypted: i=1; AL+hErHkws8dJC6249s6ZcEAHMwIlLjj8bBGToIMHQ64Z3lKgNjMNlQhQjLXYBifxw5GUQJWocmrqZGW+fon@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtogeaRTUSHL7nlOLuTeqTWZ4w0bViJRj1FOK7bEf4hUUrYHe9
+	lJ2QcD23grMTf1BcE36UB6IbC2fLa+TG9qi19T5h8d3bT/xeXXA1N5EM
+X-Gm-Gg: AZFdTZcuO7Nr8m0sTnKHbT+7wk8MYI4kjzYSB5gIL0Y4wqIwXA5sPKhjBlKKgeEi/u9
+	gL5RrjEIuDKJs7San63ed8oYbwFs4Zfp6l3PCL5XhvKnpOT5eXplO0mbzbhfCrI4JXpXiig6H17
+	Ud7ih9UZAaWdrYhcQowyBTnRiuvkPVFgPb+K8a5qPc1PCvJzBk87Oycu/FFB4oKDKHqQBM+h3fm
+	Gjgw8QyoHJ5JLMeOHwjJltDJYUpL4yhGpJPg+OqiXA7L0PemB2p8sq93+3T8Nynh1mgH8kTvNVa
+	oqel/peOSlHf4abtOlxphvs7fRXAeTM1xeeUSySkC1PbzrQIycRS4jFiNNb3pQlHEcuAly+6gGY
+	VejQLVtpj0im2HDz+4wS3vZlNvWM5GuRXXmALvK2IlXwN+w4X/L/Byh8o32dhCURAtaj76+11aY
+	t7OzaZtswTMqvCKBcSrahvdXbFHtXvHAXCgQeB3NrsPclpakdfFRXKDRv0VH6ZvbMLgx8tdvHjq
+	hCGVKXvvbwuXTLI1oCy9QP36oRHWkohRFKdgTE+/u8STEwzcX97UzDLkn/7dYq7gecenM6yPVfx
+	dS9+fislDDlC1ALMsQGVgMxn0o4rubLE4i9n0zMDAEIggmE8ONNithSnYCorksrEWF2wHS0I71q
+	pLFIE9lvvBCAgLhuNjiUEjY6dMgjRPnbsrkzXO7UFNQCT2ACV7urjQN1lNJHpnniG2KFsQrsG0D
+	t5nDk=
+X-Received: by 2002:a05:600c:3f0d:b0:4bc:2e89:8d05 with SMTP id 5b1f17b1804b1-4bdcf85be62mr269655335e9.3.1798454395510;
+        Mon, 28 Dec 2026 02:39:55 -0800 (PST)
+Received: from fast-linux-poke (2a02-1810-4e2e-a00-dcd6-2c06-bf3c-f73c.ip6.access.telenet.be. [2a02:1810:4e2e:a00:dcd6:2c06:bf3c:f73c])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a5c3sm27675149f8f.3.2026.12.28.02.39.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 02:39:55 -0800 (PST)
+From: Igor Klochko <igor.klochko@gmail.com>
+To: wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	noodles@earth.li,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Igor Klochko <igor.klochko@gmail.com>
+Subject: [PATCH] ARM: dts: sun5i: chip: Add the Bluetooth reset GPIO
+Date: Mon, 28 Dec 2026 11:39:52 +0100
+Message-ID: <20261228103952.951895-1-igor.klochko@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,78 +105,57 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261228-artpec8-wdt-update-v2-2-d3f7a5e7e43f@axis.com>
-References: <20261228-artpec8-wdt-update-v2-0-d3f7a5e7e43f@axis.com>
-In-Reply-To: <20261228-artpec8-wdt-update-v2-0-d3f7a5e7e43f@axis.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck
-	<linux@roeck-us.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Peter Griffin
-	<peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, "Jesper
- Nilsson" <jesper.nilsson@axis.com>, Lars Persson <lars.persson@axis.com>
-CC: Krzysztof Kozlowski <krzk@kernel.org>, <linux-watchdog@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-samsung-soc@vger.kernel.org>, <linux-arm-kernel@axis.com>, "Kanak
- Shilledar" <kanak.shilledar@axis.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=863;
- i=kanak.shilledar@axis.com; h=from:subject:message-id;
- bh=Gou210qitXYb9rA2rnEx5n9Q4KZ8riGv+HeHKfl+p8s=;
- b=owGbwMvMwCV2JPnG7+2HZqUznlZLYsg2sl4p5y3ns7+uZfPlnxb/7T92bxH7KHc7LD5ghrFNZ
- 7jUNO0PHRNZGMS4GCzFFFnOGW2P3p/8T3eOtNMlmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
- EMjQMWLg4hSAqQ66wvDPaGHEBSuGzrX8HUmXy09va01NTy5stjg1tf2Un9468WmpjAxdGumHpWP
- b1M2UVzH2F6lmmn6rYpNKrg9bkCdwNkFnKQMA
-X-Developer-Key: i=kanak.shilledar@axis.com; a=openpgp;
- fpr=CDB0F1C8EAD5B522C7B3A77928221FF065DB55F9
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PEPF0000847F:EE_|AS8PR02MB6632:EE_
-X-MS-Office365-Filtering-Correlation-Id: 84fe9c3e-8ad2-4f2b-0bc9-08df64ce730f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|30052699003|376014|7416014|261223233116899003|82310400026|23010399003|1800799024|22082099003|18002099003|10067099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	mXhx0w5MN/GCs22VhLSa62xePENxf61yIUaY4GnK862BVcckFMfHyuCyoJJgCrqFBtTl3E07sp9bx2vCAiY9kr5fjdP2hWJmoEGSUpEGuNKY/p4yyZ6FyFxh6EjQMfBIV4yOTdiQcbmEfGE52EtiRx9R8PHrVJgdgR068U8n20uOikh85uwoJ6NfJK8aIQeFurYS2Ik/DUN+ijJ7oHD4OxfZeF+YcqViY+isjuhttntFQBTaj7zNXRp6SpUCIbjgvFGo63bxW6xRRlr8qzXIpTovkio5KZJwGpVdWZidbyf0pTostfU54wzjzPtck5FDIBf1r3I+QrgGW0XAF6I/ODX9SN3fd1ynAdCzN6kFDSu347TF6eYBvh9Ke9fPUzYm+qjIDq4xypI2rq0sjczKSN/H/wXmFw5JyrCbJISgYQt1Hodq9bwMAtASbaGDu/r64hF9R56hf/3Nx/L2mghDQXO7wU1k6hvUMkzqWhPa/y0hrosbcbqM4iyyn27O+wGxqixiqji5qm7ANsDNCfddzvKwPJ+jVNGfqEQH7yCQz/ss+fM1iSDh3vN2PSwPc63K83rJm9VcpE8xTaIApTK0oi9Bq1JE89zvpL/zrI0OF0MkxDz/Gn5a7d6+BF7vKXyAwFGe2+UnJ+iKIlN2GEOS1IDlEyQUZYKz9Snn7gWiukuld+wSQd0i3prNsRWUm0HQI58BLXR9t1l32NJd4b4TWw==
-X-Forefront-Antispam-Report:
-	CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(30052699003)(376014)(7416014)(261223233116899003)(82310400026)(23010399003)(1800799024)(22082099003)(18002099003)(10067099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	pe5uL6XcxphLSuHkHGdeIRVGkXX3nH0vmpZ3DWRtDbnC/0ahDhQ3UvxRE5ZoQHokD0yjoxg0IxMX1yREMqCw43LnyKuEey26AVnHab0g5YyxlEnoxuAXI76OCTUGaGdx6Zu6TQvNLMl4stcuDfMjvoaJs0Mh1pvlibi8a51Hw9YJUc/QQBRvg0FUxs8NaORy54qgFeBk44ms3Joic8sUBjbbWPgFA81IMuPDCz3t3HYOneZcKXCBsRO4YPgBDHihtyZlLypULo4qyPy/7A2Dj94Ids2wedeVKNQsFsJ0wyXFR0XTuBmGohI0gOSZB0PquIHH7KVgJY1JwRGxEbXjyRa/8mgO2LemU3xMuz9/XcUARjLXsvIeeW5pddfnZequrm69AUV64epU4klOrCV7EysanVR4GPF9hNR32JH+EepOCsJzDCYNipfVtcsowTqC
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 10:36:36.5693
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 84fe9c3e-8ad2-4f2b-0bc9-08df64ce730f
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF0000847F.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR02MB6632
+Content-Transfer-Encoding: 8bit
 
-Add Axis ARTPEC-8 PMU compatible to the bindings documentation. It
-reuses the samsung,exynos7-pmu design.
+On the C.H.I.P., Bluetooth is missing after a warm reboot and only comes
+back after a power cycle. hci_h5 registers, but the RTL8723BS never answers
+and no hci device shows up. Nothing is logged.
 
-Signed-off-by: Kanak Shilledar <kanak.shilledar@axis.com>
+The driver has no way to reset the chip. It opens the port at 115200 baud,
+but the previous boot has switched the controller to another rate, which it
+most likely keeps over the reboot.
+
+According to the C.H.I.P. v1.0 schematic, the Bluetooth reset pin is wired
+to PB4 (net BT-RST-N). Describe it as enable-gpios, which hci_h5 already
+pulses before it talks to the controller.
+
+Tested on a PocketCHIP (C.H.I.P. with a carrier board) running v7.4.
+Without this change the controller did not answer after either of 2 warm
+reboots. With it, it answered after all 16.
+
+The cause was found, and this change and its description were written, with
+the help of an AI coding assistant, using
+the schematic, the driver source and boot logs from the device.
+
+Fixes: efb09e4ea81a ("ARM: dts: sun5i: chip: Enable bluetooth")
+Signed-off-by: Igor Klochko <igor.klochko@gmail.com>
 ---
- Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml | 1 +
+In 1 of the 16 warm reboots with this change, the controller answered, but
+the firmware upload then failed:
+
+  Bluetooth: hci0: Invalid header checksum
+  Bluetooth: hci0: command 0xfc20 tx timeout
+  Bluetooth: hci0: RTL: download fw command failed (-110)
+
+That looks like a separate problem and is not addressed here.
+
+ arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml b/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml
-index 5bd39876e3b36..4f97cc3810eef 100644
---- a/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml
-+++ b/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml
-@@ -31,6 +31,7 @@ properties:
-           - const: syscon
-       - items:
-           - enum:
-+              - axis,artpec8-pmu
-               - axis,artpec9-pmu
-               - samsung,exynos2200-pmu
-               - samsung,exynos7870-pmu
+diff --git a/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts b/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts
+index 8c784a2c0..a03dea273 100644
+--- a/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts
++++ b/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts
+@@ -258,6 +258,7 @@ &uart3 {
+ 
+ 	bluetooth {
+ 		compatible = "realtek,rtl8723bs-bt";
++		enable-gpios = <&pio 1 4 GPIO_ACTIVE_HIGH>; /* PB4 */
+ 		device-wake-gpios = <&axp_gpio 3 GPIO_ACTIVE_HIGH>;
+ 		host-wake-gpios = <&pio 1 3 GPIO_ACTIVE_HIGH>; /* PB3 */
+ 	};
 
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
-2.43.0
+2.56.1
 
