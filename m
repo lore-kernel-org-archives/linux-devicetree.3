@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798483810;
-	b=kVudjZMBnKGfwYLZnmaisUgfcj6Gj6S7GFx9TyoQ732bIi0p1QhaNERGtq5Qt7ycKNfV
-	 uuqY6rTKJHXbuYNEoYg0e/DT2IWfe4rb01Bpf6nHc2Ao/bS5Z9bNzfUQa2YJ7w/ZN1uoO
-	 KfqfmJfzgri+KkVcP/bChZRpCVTSMer//IcP/lY4RgkvvG9OJC6DFSKb/corBq+8xL8E7
-	 MFjCggVn9uJcuhvyGxjFZ4iZzv09txKwDXG77A+mgCc1KSN05icpqqW5B6ccXx4R15f5H
-	 K2ASrr4t8uIi0QfLjr6Lnof+D9rgck6Aewoft56gorYonpKbh4cyleJMNSdjvUDZQKA==
+	t=1798485073;
+	b=LXH9eBQm2H51NXNLvFlQvbLBHGryslHTNsQXiF3BaSbOf6cmDl+vhsEmaaAeIRkBr4Bb
+	 6EuLGv8jBRPFBncQ7/uP/QIGHgmnZaqGmYm+vYh9qplsseZMtmr05ZCl0mP9dZR2aQnef
+	 4dDzDr++AFXgygGTdmBOykeMwiF9ZicB8Gwnqg/TqzVTVea/wJ5GO3cCl083VBJMcepXF
+	 LmF8kNCfprv6nq190WwKWc0+dMgYgu8EQDVbp9lJQXENZYrq85XTytScEF8Mh5w97dBLN
+	 uVXxw6RsXq3hUW9Y2APW+2iyNT9GswC8dzUP8dqZLZrI4N6WtVgk7jSAWHZoWPkTLiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798483810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798485073;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=An6iyXVDg8WxaC9i6+BPmxne9OVYx2MTaGsDCvIIeuo=;
-	b=LT39Qe6xbFRFqArHLkCVeh+aULsBWYbzkXmiNTFdMZBtH4/y8fgO55di6imlwLskc8XG
-	 volbAbLA2x+Eq0ErKLJBU7oqMonnpjDyWtfksuVuLQPo2+fAX5ZJb1dD4IBA3L5qpvM3m
-	 hrVh8eOuIfCKhQk0SYtH60+RFzKoSBjsAV0BAMSyTZvW1SHo7z3b4hZa4lWGO1R+jYrQN
-	 Yfl7S7IpqsCRzIHFER3lD7EMkxYo5Mapar1DMUahkCgWIeI+JD+rzyPkl52n2YzCrlz+y
-	 hJpPHXfzDbn3fX8emfH825iX/l3zNqSEvyywegcKeIWXNAisrSZ+O0IcjglqFQOJ+AA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Lcy+3wI43qnLbVPt78eTNiWERnGQiOZyeQi15NELbg0=;
+	b=JDFxVz9qCNn0PLDLuGs9jbpgLcYI0TVvJ/YZL2BMjHa/X76B8p+hjf3HNjIvCoTFun8a
+	 2Pnrnzbq12foKFRCX9IR+sHtOATOUAhXfAYBUNlJDT8XwCpn0TIOoquKI7Jadm7Y0Bvkp
+	 WG5NVNFp+YaTN2mqF7LYSlskJwCVcqgp0dYeYkuOzM6S676DiHCGBh6+VX/IXK2wr8TII
+	 UTq2tX/nNPdu3Yz0tOgGM9IJjF8erjp3di+gzq8DC67S9q3imQurhoc2IL2DSWy1kivCl
+	 Mb28ejLRf0yYXvKHODVhX9OwwzF7iWvEnZL05yxhkkNF9zvbjTxpVhz/hxg+CVydqvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ui7xckeU;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L8wiLBTj;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30566606A31F
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 18:50:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30566606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E53AD606A335
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 19:11:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E53AD606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ui7xckeU
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso7693708c88.0
-        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 10:50:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L8wiLBTj
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so8080216c88.1
+        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 11:11:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798483809; x=1799088609; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798485072; x=1799089872; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=An6iyXVDg8WxaC9i6+BPmxne9OVYx2MTaGsDCvIIeuo=;
-        b=ui7xckeUbF+7eqlwr4A2y5i212KBXiPN8d9Mi408Xc/EcW0EP8I5QoJaUCzjLUihQZ
-         bwciV1UEZfB6177JSi+MZAVOsw3Zm/0hypLYEPkFAUfdDe37+QHFRLNpTb2yO90NuNLC
-         ZxQN1areBSocCuIjFHvX5mCXrtr8PkQyhjc2jr74v19WOH4Ro9d02/IO/JADI2/SJS8f
-         nhvdbv3Y4ojSvpqWXCZLP/WjoTE0skOTp4LhVUFoGJMYjYQUEfzfah55iY6/KLpWmEbJ
-         sCNVYD5e0t5rfAWThDbSSXtjcL60xDbKLoRKb3k7UrIJ7gxm/y8tyeCCqepFIbrRp0X6
-         LQkw==
+        bh=Lcy+3wI43qnLbVPt78eTNiWERnGQiOZyeQi15NELbg0=;
+        b=L8wiLBTjDh9635dQjvYwZBMKyZvJx4Gfaew2fm2yXGJOydvB2UWMmzvr9EfC7p/E/E
+         XoNY2HsuscDjL3bpkLcC705WwOir+3BZeo1WohYFL5pcWIuTIgZ1/lpu7C0RaS6LeGa5
+         vt0m6hLkO3peewgFk4E0z92BZKA2eDdtZhtQpQU/MmEtMEdRAk20abwPavUuAadEorXH
+         SCzRnayV80wgyrKmc8HoxweVNlA9KLQWa/b8avyQ13Frbstx4mJnBeI1eA+uNHjVcuO/
+         wQHmLrY3vw6JX/uBhTn9H1vkHPf946bpPO9xEm0uN+ZGRo5YfTVNlqHXcNnGnCwwSaIh
+         +c+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798483809; x=1799088609;
+        d=1e100.net; s=20260707; t=1798485072; x=1799089872;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=An6iyXVDg8WxaC9i6+BPmxne9OVYx2MTaGsDCvIIeuo=;
-        b=mXDfhfOAUdrqga4EyV7yqIeoGlBVTUaHD9aT6MYbKwMNdt6hQEoPEI5X76NQ7tOBzu
-         xQv9/3FJ95z+0ocCEGlXyX1vsx2OYO/++jiUgk83V0SakLP1ETZ77fIkzkvAYqnhTSYc
-         GoWVePz9IOYgKCjGZZbXm4cZBEgHVZKpHJHCy2MbS0Z2SyOjSpIaqYyAP0/VRIIKMcjC
-         UCmmsGPjCdAWexfQn9HlB8Ik/hAx0FlPhJO3DHElgTEUCHZMISL9LGJY5exglDRm4hOg
-         eb8OlQT42U3pCkcvZo9Sk00IxmT7bPgCaVNrLeV/R2RPzYUvAOfPJ1yUgHAd6qLkewxu
-         dn8A==
-X-Forwarded-Encrypted: i=1; AL+hErGodhDsUXylFtkJz8qyBfFePvKLm7xMrtPppLMkUG5dhZVjvcE6+en1C0VKVocaRHh77iP9EhPfDVLp@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgt48qNUXnOuUPPKu2aOC10k5QpNEHL+Dl8EJ4bsGMq5ld+eXr
-	CO2G39HD33EgodDIK3X1BRQtoich/1a33/iG7u0Nzz8OCJm9Tj+KFa/G
-X-Gm-Gg: AZFdTZecjk0ODuOunKI+0QYEh/vge11Y1bYfK2o9f8B85X0UUSPd2DMlVCyHE8uv9c0
-	DEAEGLuU7KAc7KEr8OUhTXHguuU4Z2yO71TllIr6vVuW0FfkOvfOtkfCOcVrXbKE0BM01oQ6gsa
-	a6uTBvddxtMQg+aBqmHIReFzDTckuI4fRS6gCE5EyVt0Lwg3arJFPbp/wBM/wF/66mQfsR5Cpgh
-	SZ6VFYH5jG8z7cUl8uIuewTCt1z6NBF1cj4HpRdu19NpWxZam7eGryL1MtIhhTdfrmNECLrRths
-	Oh6GAIGijMsNyBEXhemXaBHc4b64vfItGHhywJNwGXhUzOwXL4VRM2Biv4JQHq90DgsJQ8GxMFP
-	ZbVXGC7PYaNEVS7C+5JsVwv3bBdjw1J2MV2ZK8sf8HVbRqfmuYR98kxUCcpRw4MNM4oMQuQboji
-	+nSZEEeOWT0bsxdxwcrW1JYROLMwFCn3ytf+o5CCf0fFidE6zw+RYLDWhgu6Iut5Ri9BZBZaAS+
-	+EEzm/QXeEtmKN358SSEk5iTPvyx185rc6bZlkFLnURxKK9E0inljNchs+OEnHmTVmuZ69T1aHT
-	JqlSCTSaX3SwzpzwCFJPoE3jslMrdGR19vULgw82EA1tZLrazBcl6JvD8T/x3LHR68TPRmLq1Wb
-	QTDUNxFzkxMbj
-X-Received: by 2002:a05:701a:cc4f:20b0:166:b307:5855 with SMTP id a92af1059eb24-1c9adab7401mr20567233c88.0.1798483809154;
-        Mon, 28 Dec 2026 10:50:09 -0800 (PST)
-Received: from localhost.localdomain ([2402:8100:317b:9d36:1850:db3c:f557:e4ec])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm83138626c88.13.2026.12.28.10.49.59
+        bh=Lcy+3wI43qnLbVPt78eTNiWERnGQiOZyeQi15NELbg0=;
+        b=HiKZAlK/DFRD2y6RutmRRVlbnuuRfl8vlqBtxJ40ez5t/0xgvbbu0TbMhJI8FRnh90
+         yFP+o83nQ1H4Q8uUHzLcn4h3NvtouPlwJJ7xsT0cp9N1S1Efz/Es7jeSpIYbyAx5Xh0K
+         BWMcXQCbF6vJbMAitWNk5gNH+QH56IR0Ghd0WSro6zL6ub4d7xf3Riujzd7CyAasO1oE
+         m8Rf1z9l715fCdLCGoJuNuZ3kXPcHCOEF3+IY8rj5Zp8UGmZzm7bZsLdf/GwiPGTz8cU
+         w6Rdq2I5I4mqUPhLV12jP14LpxCiSzW07IL5F6TeOhWodJx+g2GQfQGBP/il/mJsmlL2
+         1uBA==
+X-Gm-Message-State: AB4q+uGKfDpAdlpW8MmRHlKqNAwjw70XCRGU83Q5lGHfl3AjJ610bddj
+	KsAxd9NH7U22auAHsr7Ge+Ur/IGZxAoqpVoC+dqNts/IpjYMRWR+PJ4W
+X-Gm-Gg: AZFdTZdtY1xe3UFBcvaNBYCRTG53H8dsKlQ9E8KFjqWfbwJe7qiYLpbIHqZ4trATE5c
+	B6hhtWhMCPvVEtW1m1SNbii2pf+6PXaslq+nyDljN8iGNdy5Pz1Q8VSUKYw6/ws1vIera0gi80r
+	vTfiE+fKnYvdeMzUVGn3B0EpihLUdjeU2iHTzCC8BGxOe0phHA9acabrEv6hGfmofcMTpkMR2wR
+	tAM1ILuYD4wgFBtS+I61Do/92NIFYqu5bl4USk5JTnG6nvHmxMOmfOs/5KwGx6LNqx0ncqyAVFZ
+	1tyqU3P+q9PDZ2Z0cyO3uw0DE5KZA+9zAMzO8ajREavX/a04qpGZukPaF8XEND/ZFhPmPcFP2p5
+	q6u8h35O9Mw4p97JuMGDpuYxLLtuxEhiyRwixvB1ru71mgv6roe5run2zilZTNuxMXAM9fuIN/a
+	b+tQdMvRjTbZU4txF+tqTX+KHso0hU0cvwd09v6j+nAzMq3E61+U5CPeqyVZ2eUK5h3bopqeSDG
+	nqnu3eQ5tka9IwxRlz1sEpoYKqPUeXKt+5B/ibdDgVXSZdUxVIMHihQV0WNxj+ZbCLViTARqlen
+	gRsV+n23sjVfLRPrquTOsKZVAPM7r6MXm5wJn7OVDIeiysfG3/H2BSerdrIX0AL1PjIlW9J2zwl
+	rlaW6meeiWnARPqHq/KQYuM5apHOPiObF6ChWIEvqTBo5iyEVI8qcPKae4eu2X1YTkESdLAJ4Xy
+	MRJSo7dVxp5zxi2TFvZ7WGpbSh1YnH5UaT57JkCCi3DFj34uE=
+X-Received: by 2002:a05:7300:6d23:b0:38d:290a:a201 with SMTP id 5a478bee46e88-38d290ab644mr19301405eec.5.1798485071876;
+        Mon, 28 Dec 2026 11:11:11 -0800 (PST)
+Received: from suraj-HP-Laptop-15s-fq2xxx.tailee6f87.ts.net ([2402:a00:163:3509:9372:5047:63db:fde8])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm109020719eec.24.2026.12.28.11.11.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 10:50:08 -0800 (PST)
-From: Shubham Suryawanshi <shubhamsuryawanshi646@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
+        Mon, 28 Dec 2026 11:11:11 -0800 (PST)
+From: Suraj Sonawane <surajsonawane0215@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: devicetree@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Swati Agarwal <swati.agarwal@oss.qualcomm.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Shubham Suryawanshi <shubhamsuryawanshi646@gmail.com>
-Subject: [PATCH] arm64: dts: qcom: lemans-evk: Fix swapped secondary USB QMP PHY supplies
-Date: Tue, 29 Dec 2026 00:19:27 +0530
-Message-ID: <20261228184927.7699-1-shubhamsuryawanshi646@gmail.com>
-X-Mailer: git-send-email 2.47.1.windows.1
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	surajsonawane0215@gmail.com
+Subject: [PATCH 0/3] media: i2c: Add SmartSens SC2336 image sensor driver
+Date: Tue, 29 Dec 2026 00:39:58 +0530
+Message-Id: <20261228191001.19030-1-surajsonawane0215@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,52 +101,124 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The QMP PHY expects the vdda-phy supply to be the lower voltage (~0.8V)
-and the vdda-pll supply to be the higher voltage (~1.2V). But these two
-supplies are swapped for the secondary USB QMP PHY on this board, feeding
-1.14V to vdda-phy and 0.72V to vdda-pll.
+This series adds support for the SmartSens SC2336, a 2 megapixel CMOS
+image sensor with a 10-bit RAW Bayer output over a 2-lane MIPI CSI-2
+interface.
 
-Commit 932113c3c778 ("arm64: dts: qcom: lemans: Fix swapped USB QMP PHY
-vdda-phy/vdda-pll supplies") fixed the same mistake for the primary USB
-QMP PHY on this board and for both USB QMP PHYs on the Lemans Ride
-boards, but missed the secondary one on this board.
+Patch 1 adds the SmartSens vendor prefix, patch 2 the devicetree
+binding and patch 3 the driver.
 
-Fix it by swapping the two supplies back, so that both USB QMP PHYs use
-the same regulators in the same order.
+The driver is based on the Rockchip BSP sc2336 driver. It supports
+1920x1080 at 30 fps with 2 lanes at 405 Mbps per lane, and exposes
+exposure, analogue and digital gain, vertical blanking, flip and test
+pattern controls.
 
-Found by SiliconScout, a tool I built that compares the QMP PHY supply
-voltages of all Qualcomm boards.
+Testing:
 
-Fixes: 224d718f2f6b ("arm64: dts: qcom: lemans-evk: Enable secondary USB controller in host mode")
-Assisted-by: Claude:opus-5-6
-Signed-off-by: Shubham Suryawanshi <shubhamsuryawanshi646@gmail.com>
----
+The driver was tested on an i.MX8MM custom board with an SC2336
+module, using the imx-mipi-csis and imx7-media-csi capture drivers.
+The test ran on a 6.18.2 kernel, with the driver adapted only for
+the older set_fmt signature and the devm_kzalloc() allocation call.
+Frames were captured with v4l2-ctl in BG10 format.
 
-Notes:
-    Compile-tested only, with no new dtc warnings. Not tested on hardware,
-    and dtbs_check was not run. In the compiled dtb only these two properties
-    change, and they now match the primary USB QMP PHY on this board.
+v4l2-compliance -u /dev/v4l-subdev2
+v4l2-compliance 1.28.1-5233, 64 bits, 64-bit time_t
+v4l2-compliance SHA: fc15e229d9d3 2024-07-23 19:22:15
 
- arch/arm64/boot/dts/qcom/lemans-evk.dts | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Compliance test for device /dev/v4l-subdev2:
 
-diff --git a/arch/arm64/boot/dts/qcom/lemans-evk.dts b/arch/arm64/boot/dts/qcom/lemans-evk.dts
-index 603a3fa18..f5fbed755 100644
---- a/arch/arm64/boot/dts/qcom/lemans-evk.dts
-+++ b/arch/arm64/boot/dts/qcom/lemans-evk.dts
-@@ -1253,8 +1253,8 @@
- };
- 
- &usb_1_qmpphy {
--	vdda-phy-supply = <&vreg_l1c>;
--	vdda-pll-supply = <&vreg_l7a>;
-+	vdda-phy-supply = <&vreg_l7a>;
-+	vdda-pll-supply = <&vreg_l1c>;
- 
- 	status = "okay";
- };
+Driver Info:
+	Driver version   : 6.18.2
+	Capabilities     : 0x00000000
+	Client Capabilities: 0x0000000000000003
+streams interval-uses-which 
+Required ioctls:
+	test VIDIOC_SUDBEV_QUERYCAP: OK
+	test invalid ioctls: OK
 
-base-commit: fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
+Allow for multiple opens:
+	test second /dev/v4l-subdev2 open: OK
+	test VIDIOC_SUBDEV_QUERYCAP: OK
+	test for unlimited opens: OK
+
+Debug ioctls:
+	test VIDIOC_LOG_STATUS: OK (Not Supported)
+
+Input ioctls:
+	test VIDIOC_G/S_TUNER/ENUM_FREQ_BANDS: OK (Not Supported)
+	test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+	test VIDIOC_S_HW_FREQ_SEEK: OK (Not Supported)
+	test VIDIOC_ENUMAUDIO: OK (Not Supported)
+	test VIDIOC_G/S/ENUMINPUT: OK (Not Supported)
+	test VIDIOC_G/S_AUDIO: OK (Not Supported)
+	Inputs: 0 Audio Inputs: 0 Tuners: 0
+
+Output ioctls:
+	test VIDIOC_G/S_MODULATOR: OK (Not Supported)
+	test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+	test VIDIOC_ENUMAUDOUT: OK (Not Supported)
+	test VIDIOC_G/S/ENUMOUTPUT: OK (Not Supported)
+	test VIDIOC_G/S_AUDOUT: OK (Not Supported)
+	Outputs: 0 Audio Outputs: 0 Modulators: 0
+
+Input/Output configuration ioctls:
+	test VIDIOC_ENUM/G/S/QUERY_STD: OK (Not Supported)
+	test VIDIOC_ENUM/G/S/QUERY_DV_TIMINGS: OK (Not Supported)
+	test VIDIOC_DV_TIMINGS_CAP: OK (Not Supported)
+	test VIDIOC_G/S_EDID: OK (Not Supported)
+
+Control ioctls:
+	test VIDIOC_QUERY_EXT_CTRL/QUERYMENU: OK
+	test VIDIOC_QUERYCTRL: OK
+	test VIDIOC_G/S_CTRL: OK
+	test VIDIOC_G/S/TRY_EXT_CTRLS: OK
+	test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: OK
+	test VIDIOC_G/S_JPEGCOMP: OK (Not Supported)
+	Standard Controls: 13 Private Controls: 0
+
+Format ioctls:
+	test VIDIOC_ENUM_FMT/FRAMESIZES/FRAMEINTERVALS: OK (Not Supported)
+	test VIDIOC_G/S_PARM: OK (Not Supported)
+	test VIDIOC_G_FBUF: OK (Not Supported)
+	test VIDIOC_G_FMT: OK (Not Supported)
+	test VIDIOC_TRY_FMT: OK (Not Supported)
+	test VIDIOC_S_FMT: OK (Not Supported)
+	test VIDIOC_G_SLICED_VBI_CAP: OK (Not Supported)
+	test Cropping: OK (Not Supported)
+	test Composing: OK (Not Supported)
+	test Scaling: OK (Not Supported)
+
+Codec ioctls:
+	test VIDIOC_(TRY_)ENCODER_CMD: OK (Not Supported)
+	test VIDIOC_G_ENC_INDEX: OK (Not Supported)
+	test VIDIOC_(TRY_)DECODER_CMD: OK (Not Supported)
+
+Buffer ioctls:
+	test VIDIOC_REQBUFS/CREATE_BUFS/QUERYBUF: OK (Not Supported)
+	test CREATE_BUFS maximum buffers: OK
+	test VIDIOC_REMOVE_BUFS: OK
+	test VIDIOC_EXPBUF: OK (Not Supported)
+	test Requests: OK (Not Supported)
+
+Total for device /dev/v4l-subdev2: 45, Succeeded: 45, Failed: 0, Warnings: 0
+
+Suraj Sonawane (3):
+  dt-bindings: vendor-prefixes: Add SmartSens Technology
+  dt-bindings: media: i2c: Add SmartSens SC2336 image sensor
+  media: i2c: Add SmartSens SC2336 image sensor driver
+
+ .../bindings/media/i2c/smartsens,sc2336.yaml  | 108 ++
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |   8 +
+ drivers/media/i2c/Kconfig                     |  10 +
+ drivers/media/i2c/Makefile                    |   1 +
+ drivers/media/i2c/sc2336.c                    | 901 ++++++++++++++++++
+ 6 files changed, 1030 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/smartsens,sc2336.yaml
+ create mode 100644 drivers/media/i2c/sc2336.c
+
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
-2.47.1.windows.1
+2.34.1
 
