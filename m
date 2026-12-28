@@ -1,45 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.47.186.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798425049;
-	b=idNFWRMmgw9kYFNtetO2OPktTcedf6vrfhROTXoNjBlqsl/s8imcpym1Qqgo/IF/XGsa
-	 ghMDxoKz96dOg2gxdwBPbR4awCnbnKHL1xL9h0buCZckS4DwqBxbY/DEIBxM5Ww4QY2J/
-	 BxcM9L4csTRHO6nkmkL0P/vvYVfiByXZT/+9NxKcLFVD7H3SZx34jBpgL/jrdqlpDmouM
-	 7m2QsChJbpIce4D+4wGZS2JNFC3LHltKCTUdCmebiqI+KKWAyZAyQxZugyHpMSPWw01cV
-	 N5icBAuIO8tjkNzmJA7rPQkBjHumuiG3e5MtcQpj77yNC24lVlRClsMyLijEcj1vqCw==
+	t=1798426619;
+	b=nHv6OvSZO+3Lv6thJCfGhmEML4+arpoB6t4x4tZHly+jl7jAp9yzQf97qycUUoyWtvo+
+	 VHFL0/K18aHR/U3Hy6UPHepOoaTrQVOoL1sX+u+P/YqTdGeUodZQnUAkjTpIJri8Ar1z0
+	 7FpNPVFjO9DRjqmRG/nuP5Xa8YvH0d2FH2nyp8fT3tT/Zi9vbHneNXDnMgZsJAt/C98Im
+	 qKcQyXXk0fgKLnuKQ2FCBvdyolWh2LCFz6fMEA3s+bcFJmPfmQ5ZLgrkREVXrv8CWp4s5
+	 hDS/21rvooSG041ZU5m9JfF8sQ67ORFEOFcXjcPgJ25UDF2WU/fREC3lRBlngnHzyrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798425049;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=3wLWEk+GHp3WnrSTouUX5paSKyico4gm4FUrVsSroCY=;
-	b=KWThfADzscd/mY4eRZyaNAonbF/29FODB9D9BDr0awJYXjmutZ6NPbTwUgu50TO9s4Ze
-	 RKM01XGyGYb4uz/Wq5YtaeHwsrrbLbFsNRxjw4CTc4igfmrlkSBl1suedW0YZSuHXsfsD
-	 Ae6v6WB+4tcHN6btoqcCP+ckgvEHZBx5Ii8rvUrmGjRLAlH+gi4E4Ul4Y6Xi7uirGe471
-	 xWAJ3O6H2RJp1TfCuOri/yuvP2JZQMNHD3d/MGQcUeptgpUXYWzK0P4OIhZ4tL7LOtCM7
-	 twdKeG38Uol7e76EeRZoZrhLRql4Yfhn5jdBUc6Ie+jn0jvLI5ojrpe8F+aYTlCEEcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798426619;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MkCLzgOrs1vLHi/l4wwc38x5UPgzE4db9pXFWBZ0w28=;
+	b=bkecdfJ4cwinhfT2gmyEhqd8U5a1OhrlQYB2EbN28c5tRlVyt7Jnz0vcKd7ijvKaHkIA
+	 QBR/Qw+kcVFFillXd/zQJIZSy5o8n0XY5rqLE0f6eUve7yUbpG6hVdQaJbjAP4/krMiwG
+	 p9XRKpvNUwvyt6hPy40mxVkm0yRY2gbLA4gQkDNJ8C5237PpNJg+hfJQ/NruNxW5hvhoJ
+	 TASZar360X/wPsmMUs9AZs6ODw2u7txMCnfuXrgdOlb52yxTvyBfvwiCY3oMbpbc/LBdP
+	 ecwXRUDB40OBmOZezc2V8nvczWwBvLTVEs17m6/xsQyy4+CssTtRC+PKxErbdLJ1/+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=krgm.moe;
-	spf=pass smtp.mailfrom=krgm.moe;
-	arc=none smtp.remote-ip=103.47.186.116
-Received: from krgm.moe (krgm.moe [103.47.186.116])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 974E5606A31F;
-	Mon, 28 Dec 2026 02:30:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 974E5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krgm.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krgm.moe
-Received: from yuno-loong.localnet (unknown [114.242.206.180])
-	by krgm.moe (Postfix) with ESMTPSA id C6664818;
-	Mon, 28 Dec 2026 08:00:39 +0530 (IST)
-From: SignKirigami <prcups@krgm.moe>
-To: Dra <oss@bydra.dev>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/4] clk: qcom: Add the Netrani global clock controller
-Date: Mon, 28 Dec 2026 10:29:19 +0800
-Message-ID: <nIN88tTMT3mQnH8xcy5GBg@krgm.moe>
-In-Reply-To: <20261224223121.97870-1-oss@bydra.dev>
-References:
- <20261125-netrani-clock-v3-v3-2-9b19d320f422@krgm.moe>
- <20261224223121.97870-1-oss@bydra.dev>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWz0odqC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33DB606A685;
+	Mon, 28 Dec 2026 02:56:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWz0odqC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51E3D1F000DB;
+	Mon, 28 Dec 2026 02:56:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798426618;
+	bh=MkCLzgOrs1vLHi/l4wwc38x5UPgzE4db9pXFWBZ0w28=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KWz0odqCtVAOgZJITPMP5MpeDvuo4Wm60v1r/OBDJ9mPpUdnCKtPXIzlqveg/wpuS
+	 q5zmGNS5U8iYS1hGF2919kVMGKlaNwn7FFpIGh3B46eN10wAk8XTx/O5t1zVapbInd
+	 B/dhDB3DJkVoLqe6qnCVuXMzIrGeWRQC6NZOTojdHfW+jaGUijcNusrOoz16Eojnwb
+	 QXNAmZ3lwQsLSwNdgjo8p0rZeXIc4AvqeWgkIfIHxDU7jWv/qUrZAtkVD+v5nTp3/f
+	 DBnr7KsrXMyA9+7myLDqvf5XJK8ihXG5R1CQDYh+jd1YuTkthvkWRklTCG0OatTnUD
+	 qlAJQfXbDyMVg==
+From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
+To: James.Bottomley@HansenPartnership.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	Ajay Neeli <ajay.neeli@amd.com>
+Cc: "Martin K . Petersen" <mkp@kernel.org>,
+	alim.akhtar@samsung.com,
+	bvanassche@acm.org,
+	beanhuo@micron.com,
+	stanleyjhu@google.com,
+	peter.wang@mediatek.com,
+	can.guo@oss.qualcomm.com,
+	sai.krishna.potthuri@amd.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-scsi@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	git@amd.com,
+	michal.simek@amd.com,
+	srinivas.goud@amd.com,
+	radhey.shyam.pandey@amd.com
+Subject: Re: [PATCH v5 0/2] UFS: Add reference clock support for AMD Versal2
+Date: Sun, 27 Dec 2026 21:56:35 -0500
+Message-ID: <179788642742.1776527.7129895600976005381.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211072223.657495-1-ajay.neeli@amd.com>
+References: <20261211072223.657495-1-ajay.neeli@amd.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -49,48 +79,28 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On 2026=E5=B9=B412=E6=9C=8825=E6=97=A5=E6=98=9F=E6=9C=9F=E4=BA=94 =E4=B8=AD=
-=E5=9B=BD=E6=A0=87=E5=87=86=E6=97=B6=E9=97=B4 06:31:21=EF=BC=8CDra wrote=EF=
-=BC=9A
-> On 25 Nov 2026, SignKirigami wrote:
-> > +static const struct freq_tbl ftbl_gcc_ufs_phy_ice_core_clk_src[] =3D {
-> > +	F(100000000, P_GCC_GPLL0_OUT_MAIN, 6, 0, 0),
-> > +	F(200000000, P_GCC_GPLL0_OUT_MAIN, 3, 0, 0),
-> > +	F(403000000, P_GCC_GPLL4_OUT_MAIN, 2, 0, 0),
-> > +	{ }
-> > +};
->=20
-> Is the 403 MHz UFS ICE rate specific to SM7435?
->=20
-> I'm investigating mainline support for the Motorola Moto G57 (SM6435).
-> Motorola's related parrot driver lists 75, 150 and 300 MHz for the
-> clock at the same register offset (0x87074) [1]. Its device tree
-> specifies 300 MHz as the maximum for core_clk_ice [2].
->=20
-> With the ceiling lookup, a 300 MHz request would select the 403 MHz
-> entry in this patch. Do you know whether the two SoCs need different
-> rate tables here?
->=20
-> I compared the sources with AI assistance and haven't tested this
-> driver on hardware.
->=20
-> Thanks,
-> Dra
->=20
-> [1] https://github.com/MotorolaMobilityLLC/kernel-msm/blob/b51ed36a9427c9=
-8d59eec120854b9c68611fdefe/drivers/clk/qcom/gcc-parrot.c#L1076-L1103
-> [2] https://github.com/MotorolaMobilityLLC/kernel-devicetree/blob/64a11ce=
-2c479de36e0fb0a4bc036cfd2780cd182/qcom/parrot.dtsi#L1918-L1947
->=20
+On Fri, 11 Dec 2026 12:52:21 +0530, Ajay Neeli wrote:
 
-You are right, there are some places to be different from downstream
-kernel and may from SM4450. Next time I will check whole code and fix
-them. Thanks for reminding me.
+> This series adds reference clock support for AMD Versal2 UFS.
+> 
+> The first patch updates the common UFS code to recognize "ref" as the
+> reference clock name while retaining support for "ref_clk" for existing
+> devicetree users.
+> 
+> The second patch adds the optional reference clock to the AMD Versal2
+> UFS devicetree binding.
+> 
+> [...]
 
-Regards
-SignKirigami
+Applied to 7.5/scsi-queue, thanks!
 
+[1/2] scsi: ufs: core: Support "ref" clock name
+      https://git.kernel.org/mkp/scsi/c/53e3e640c39f
+[2/2] dt-bindings: ufs: amd,versal2-ufs: Add reference clock
+      https://git.kernel.org/mkp/scsi/c/7d95652428a6
 
+-- 
+Martin K. Petersen
