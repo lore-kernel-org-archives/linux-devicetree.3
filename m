@@ -1,79 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798478979;
-	b=gOuOxSy3/CA018iz20Y9BxOAF9ea+QsTHkg4Kd9hVZedfroaSVfh9UY1bCKk1rLyfp6u
-	 3cvE0IqIfYLarzgnsjoQ/H5D7bOFkdh5UHAw8+I0vH7OO7ALg7ViGbFKlLsKHnApSpfe0
-	 t4hmqh5S5UjjA/jG+ZM3mx5ifREoDQKL1FXCi3hfIaPMxzJkvzkZRtpIT5IpLvMyhSNMm
-	 PvVqmkpSeujUb62mgQRnrGZAuexNoCElLgfjA294DFzhjemeQZRnNttQsFtq3ADU7+13Q
-	 10tPYDbXhGHm+eozXpd8Sg9SDqr8nYPmzUGHLcf60hzKs7ZlKojF/MEQ6neS8BgfXeg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798478979;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=d4qw+hVwfxpRYmiHE3fDqak4DOe8qoQG75cXd/ZVNgk=;
-	b=ONNV5QW6YzacAqpJMXAeFM8HYKh5vGi8jy21PHgyi/kP8bopJokVYRwKCiDfSXDf77qi
-	 pVBkOV4fwn8NeFc9WTlErkBCXpWF9Jn0UMivFws3l0O5FMlV8fDtKhr/tlJv2upjQQKZw
-	 vKEnQnNlmS4bYjpIaMzuWvfO0djhUCy6Qbw92XUys+w/RS2dVp00dAIv8PwVua1GGPGuB
-	 AGjD8tXLQgP6F0LLQAak4X34TGPfrReAUb9ImPQvDihd/h6AhZsHJOiaKUJ67BYumnQB4
-	 nRKkaGK9kkQYqOuzIMpnz8ZfXRJzBn1XKSi6IKvWclUpGI9kgNsrxeC0T/Q3PLcm8NA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8BvmD3u;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15049606A6AF;
-	Mon, 28 Dec 2026 17:29:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8BvmD3u
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798478978;
-	b=qboy68lXLY8HH1SpJS3hNHq1UPxlqk5YHs3BamiFgURDzfKEavEwAHoToxsvnWRVFK0o
-	 DgLdJoZZXhfNG5K68xeEJF3itpKBVYmSvJs7HNh10xu+V5ol/vFRCI6Gth/esTwvG3VaP
-	 A3JW6+RurwvDb3QvEV3OB+0REX+UPrtMUj2AuYiuPveexkoG0cjrAevQ+oJ6uk93/cQ0p
-	 bAxzEzCDn+RkmfyO4sn1ZF5Sr2TmTq1pz12I2eK2P9Qp/9u55NmZxRnmxQj9tkSc2YSuE
-	 uugdUpDUIAKuipIHrfnsb9o9CeYEUnTGHMJoeKXWNO5DMw6w4X6LSf4v/cUGz1oJFwQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798478978;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=d4qw+hVwfxpRYmiHE3fDqak4DOe8qoQG75cXd/ZVNgk=;
-	b=oCrxIpz/5/uWbHAnGftFIUji+MaMl/vFthwjEygb32KVH3EIANBSWagm3f4QISs0B0FF
-	 bqNKR8MT4oVj08E5r3gLqk4gbvSHIheSy3UAh5NhHOO6GpJMK7EMeCwv/rxYd+rUtOTBa
-	 mq0NdHcemzp51xsKJTBZN4zVb0rynaD+c5AAOlXmP6n0npmUzoOYg6jSWA395pKjWKiGL
-	 e5W8dZ08ddUmB2y+e3jQkIc08xgXWHg8C//puA0Qgweo952VVmsCZt3wiFjm+mIB9yE3h
-	 3IKaS91aKRxChoD60BC4SKFzDPeg3+nmNNEa7vqCInHbLxT4AoznvMTAIUEu9A1bTww==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798479028;
+	b=tUIG80ykJ0089kJvFr8LV//MrwHb4Z2gphaFLBD1XJBtVAmiovQyMxCHP+dakL3kOh7g
+	 x/TntSpX10gJ6jLYMLFZ5nq4HRdY8jhOHPZb3aaUlALTVg1R9hrr245dHeSKWTrbBNFtA
+	 DB43LE6VhkZofWOw0ZFCWrTn0bji06Vz3/HVOZpbvS9W4NQ0ofQHmQ21vyBoKuMrqhPga
+	 tCLKMHnhtaabmI5chF2PCwxIO9q89V8je6Xkas//3CtH5rT/UkJ0Qr32SNgXQgwUo6NSx
+	 jQxSUeamZxucwzXuINiyHW3npz0LneXSoqnqloBb3L+ie6RTXuPw71jFO14C+Rn7Icw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798479028;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=K2zRKzqVvh0hRmMRmPEogi3z01gT75SfX+XJ/T2kPrQ=;
+	b=J/+oFrQXK9zY0X1/Opm84VoJjt86xu07z0zLnTFnyhu6Mz+G3BcZOWCJJLxVTOH6c0zA
+	 hvd3Rs1UkHmULRcDIEghMShOH6odZz7yoAtxMmgqOuGbW3OLhLYLmFL4PPsjpwPgWyKHe
+	 PK1+4mx0qbP6C29h97D5NcIkFtEJvAWg2PlKwiHcX0mthrW8yDl2X7ckNsPRtr+wSvFAl
+	 fTRGA+xqizgQcDMD6t2y0Nd+zpJWBXxi4MikKIg/hR73ggpMZ01VlTIgG87B+8YiYgEbI
+	 7k6j0QlLdieH2iRQ4QsHEc1wok26TIkqcqa3Pk4Z46dDr1EM6jVO0bC4Ze99JjPANBw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n0r3AQIR;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CC3811F000E8;
-	Mon, 28 Dec 2026 17:29:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798478978;
-	bh=d4qw+hVwfxpRYmiHE3fDqak4DOe8qoQG75cXd/ZVNgk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Y8BvmD3u2xKqI9JgMIkx15I1K3TzkVFAbPm3VOG/YRpG1Rzx8t/SdkJlWXgI0UjTx
-	 xsn2+3t75l1uFgkX8sbNuQE+TmldrZX4GZ1eXaw5KSlm/Tt6H5kv3NH7fwQL+W+C11
-	 xqt5ZSF2D5S5h/O8tLhaOfKjZjlhHN9cBuZwy/KEGoS9YZmEkt0mnqZB666j1kfNND
-	 jsloQ/LKFVMi+sAXQWz6BUkz2OCNg+I8ocZ5eACucfio6dwDcdMesWMAlqCRaNLPBw
-	 R+wKvgHwKPgrqa2WW65lEgRHR/iqNLEFzs1YDv9z04b4qtWkOOK0dj97Lafq1HJ4Zt
-	 p7t+wcpsC8J1g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5060D5842A;
-	Mon, 28 Dec 2026 17:29:37 +0000 (UTC)
-From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Mon, 28 Dec 2026 18:28:43 +0100
-Subject: [PATCH v7 06/11] dt-bindings: display: amlogic,meson-dw-hdmi: Add
- phys
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2C3606A683
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 17:30:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C2C3606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n0r3AQIR
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f16b07fb09so744006f8f.3
+        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 09:30:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798479027; x=1799083827; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K2zRKzqVvh0hRmMRmPEogi3z01gT75SfX+XJ/T2kPrQ=;
+        b=n0r3AQIRosPQLjolq8FXa7qcFBwQ0AQS9eSr+1dPIZ5baPWTNTscRcFnvv1WMtHK1Y
+         F/bonnaT9ftU6ZSOC1zt0fs9+eFlXL+hsvdZsXI5fuI3F4d+T75IvI6ljiu4wMLsr0ne
+         ugs51U2KmKNzkCsk9lIl/p6ld1/XDTD6rHtJ1oBCXxceCf5dU23UeCtWirRT7H9oKq8l
+         t2AjAcu8JuPAY1K62P6MDvC7H/ewhb+9frywOWargapjVKL572mUKI+huSKuW0XhPiAv
+         Lm1AErcogV0FhxkYKG72ICZ64AUTqvAEQztvzpZelD90OOibF9gbhiJQGnvnMsaVHfAK
+         X+Zg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798479027; x=1799083827;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K2zRKzqVvh0hRmMRmPEogi3z01gT75SfX+XJ/T2kPrQ=;
+        b=qtOMkRiNYE05TXla/zUAZUprt/+PlAb2MNZi6LgxGalp/0hAtO63cLP0NscBTU2jSf
+         ryaOqlaGiJWOwNzaxO+ixS2JDNSULnwegRH6X8oXB8vA2wS1tlnXtvLBx8k4M4chQrcZ
+         tfAuBzztXh8ZSzUxrhZzXTZMLBpRAp/5tz86S7gE0+fshsOh3XXKwHuGX2CmnfFTrUSw
+         Z3A5Fzn9o7zekI1YUrRELsvu1nm/879pGFVXw4cHCiH/9G10Cjedcs058QE4WHv7ixhp
+         WOugKqUxv97HSYrw0XjhmDdM9hrsr1kJx+9h42LGST+Xthw3KG/V+11ZaZTCYJGB9MC2
+         fccQ==
+X-Forwarded-Encrypted: i=1; AL+hErGYEzK1IqsuBYcyHyxeZdbeNNwo9M3sRdr2S9ZrpWpnbJePyxgdqLTQWAcM5zhPQSSRfTx5EMQXhqCn@vger.kernel.org
+X-Gm-Message-State: AB4q+uHiMTVgoR5MB8xb8liqCp2PY0YQplWmPEtiar/rRKEQGbbyXxCp
+	JbIzeqVMqe5gXXxVtxFadJEUJY/s4pdiaQulSlqSqDlmLih7NmrIUSbr
+X-Gm-Gg: AZFdTZcb62YOtHKhFpi0qai+nIuvWfckao8Xvkm1M1XA2VYFvcsSALIJjq3ESzjb8Ms
+	gwcDq1O1SH4r15kkx4tAhY6T58ZQAVx3RAI6kAMyzfPJ6wP2z4pGJI3JyZmIW6EDIYfDu47bBbO
+	tB6/wHH/5xxMw6J4RiK2Tb7FwueElxuPQYf9vEnntnbtB7Iyh4zpz7ExtXnVvtUJQK4VsDPg8b8
+	NZND2s24pwMDt2PS+RrZV6ASjUlpCySINhX4DfA9Z4YoseG8Qmkm+EJ30BxbLQ+3AM+vykBqIzo
+	xAeBrBy44wpvQxyRgm7X77A1pjVSVg6uO9x46rQXfRN8sth2JxxcEZepvZr2fWz2kvvapdHa73n
+	YLptiC8pyXh44tLCIq0eaGsVovrFAvJCyz4W53FOSLj9pUb7eV/vgjoyhYKYADj1/FbAvlPZb27
+	naBjLFgKjb4bOp8HwlQos9h6/RqjA0STKRoYCnBx5s+1k6AQMMh+JvyrEl0lh6SrjLHcNw007fM
+	ihPaW4JMZGE4DSk+WqwsynqQYPUyezUsLhTaPZvs5ur0qJNJAdSNJQWhtyWeMfjI/TicTy64Vs4
+	OlATp/rgdpSzhO3FvFHacQNQ4QOAWS00M8rtnGRQf/3iJ9ElL7lrkXVVDl5LNpQ6W71kheoDdD2
+	DjggxNZuZRSV/82ocOsA1EfL5fB9CmQFOrIVRTjmYjEBcckYsXpQ3remlaIAvJ/hlQoF9RBuGxz
+	YBaOBX0reHE/q1mCuqLayCyWnY
+X-Received: by 2002:a5d:5c05:0:b0:4ef:6f5e:7bbc with SMTP id ffacd0b85a97d-4effbcc8530mr31445787f8f.28.1798479026299;
+        Mon, 28 Dec 2026 09:30:26 -0800 (PST)
+Received: from machine.tailc46b99.ts.net ([2a0d:3344:57f6::1031])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff9fd21dasm45977857f8f.47.2026.12.28.09.30.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 09:30:25 -0800 (PST)
+From: Luka Panio <lukapanio@gmail.com>
+To: andreas@kemnade.info
+Cc: lee@kernel.org,
+	danielt@kernel.org,
+	jingoohan1@gmail.com,
+	pavel@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	deller@gmx.de,
+	griffin@kroah.com,
+	junjie.cao@linux.dev,
+	mitltlatltl@gmail.com,
+	dri-devel@lists.freedesktop.org,
+	linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-fbdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/6] dt-bindings: leds: backlight: Add Awinic AW99703 backlight
+Date: Mon, 28 Dec 2026 18:30:21 +0100
+Message-ID: <20261228173021.55758-1-lukapanio@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261205105528.33771db4@kemnade.info>
+References: <20261205105528.33771db4@kemnade.info>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,79 +113,25 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-meson-drm-create-hdmitx-phy-v7-6-69cab331c28c@aliel.fr>
-References: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
-In-Reply-To: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- Ronald Claveau <linux-kernel-dev@aliel.fr>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1328;
- i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=q3swKaqZOO8UHP6ZxV4FGyz8li12DKcn4O7EQ96DKN0=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bRnMrrR26JeHIoGH/xXfM2Z/2pOdIWXfOk3z/5lr7zY
- 4PQyeBbHaUsDGJcDLJiiiz9cy1PvLt89MzXPeopMHNYmUCGMHBxCsBEDDoYGZq+Ljv7aJH44fM8
- AeUJSyZLzIpgFQ13ZyjrmPHeuim0fCojw5G9c6uPy9gV/fhhYCZ6OHvHoYeKbt/6CxisNpT/+OU
- swg0A
-X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
- fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
-X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
- auth_id=744
-X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Reply-To: linux-kernel-dev@aliel.fr
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+On Sat, 5 Dec 2026 10:55:28 +0100, Andreas Kemnade wrote:
+>> +  awinic,pwm-input:
+>> +    description:
+>> +      The PWM input pin is connected and its duty cycle is combined with the
+>> +      brightness set over I2C.
+>> +    type: boolean
+>> +
+> Hmm, shouln't this be a type object and a phandle for a pwm intput.
+> But no idea what is a sane way to translate brightness input into pwm
+> duty cycle and brightness register setting.
+> The driver can just ignore that for now.
 
-The HDMI TX PHY now has its own binding and driver. Describe the link
-between the HDMI TX controller and its PHY with a "phys" property
-holding a single phandle, and update the example accordingly.
+Neither the Nexphone nor the Kobo uses the PWM input, so
+for v3 I can drop the property and the driver will keep the PWM input
+disabled, if you prefer that? If a board needs it later, it can be added as a proper
+"pwms" phandle together with a way to split the brightness between the
+two.
 
-The property is optional so that existing DT, which do not describe
-the PHY, keep validating; the driver falls back to creating the PHY
-itself in that case.
-
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
----
- Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml b/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml
-index 416fe263ac92..7ece4ea262bd 100644
---- a/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml
-+++ b/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml
-@@ -108,6 +108,9 @@ properties:
- 
-   sound-name-prefix: true
- 
-+  phys:
-+    maxItems: 1
-+
- required:
-   - compatible
-   - reg
-@@ -136,6 +139,7 @@ examples:
-         power-domains = <&pd_vpu>;
-         #address-cells = <1>;
-         #size-cells = <0>;
-+        phys = <&hdmi_tx_phy>;
- 
-         /* VPU VENC Input */
-         hdmi_tx_venc_port: port@0 {
-
--- 
-2.56.1
-
-
+Thanks,
+Luka
