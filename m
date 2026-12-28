@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798479959;
-	b=FTA7XGtzVKeEZsM+4sizwkwPDHDowwfOpRj4DA+InPgHE157WYT5h8kgtiqQps8Q7xbT
-	 T3lJzpqoX6fQvra6dRaNI4iv1kud78YcP3XxF72wpbSMxMUX0+Fzgi4ATn+16Z01wppAP
-	 tFYmW0ra7pt4hhwUMbdoZIRN2g5cZya1DkrMkr2q+csKYgZ54NfBBPX0ZIW6XDlqFvn3h
-	 spaK41Z7vhoK0p0tjRCUkbT5vqGGty4pXn/wIVqOCYPaQHg6vrkcWlb0qhvAwiQUz7Q5W
-	 TTE/VjYzMh4Y8XFUIlt4WHCzgdkwQ/OhDOjcUSvZXaSXtNbtDM0I9uLa6kPolfqZo9A==
+	t=1798480194;
+	b=JDAgznT+zb2b0l8fECLI3nL1qGk79bxuFq8M+xrg7rHQGw+xKjxE1mKF4QvTS3D6rMRI
+	 sYgRRdlNooUILQgw25rGw+5MwpuLYqugtkjSrKSagS9vguoH2lpPHH1jDpDMZKeTLHki1
+	 55JLY/WJequfU4EqqWA8O4d+jRw0rTkHoofmSPdBUV2Ic+P9RS8Gy9z3i6EE0xN7IO3O8
+	 WkynndOd+Ru9da0fRO8lP+eofM6gv8m5hENo1sABO2WcmT9se4q4nbqMU3K54N/4mYSso
+	 ZAWOC39e4hAPttnHBw+7RP/OqI+Gao9p23sW14qI1b3xOErej0RRxohV9s4nUokSjpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798479959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798480194;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Bi/glxaP8fgsGtwSa9UZ6lXIG32gx5MQkwN7bW1B+7Q=;
-	b=Mqs4c1uJDurvpDthKw7sDlLFnXwMgkuX15H4KRjhYyYhc+bwhXQBFxPoUntR1hT6Olvb
-	 z4WE6sIxe70LwQvnm2+zpV6tJBVXvxS+RJ75/xQ3uZp5SEyWUorPM12+Pm+NuXqwZC9x6
-	 JHPcZsomyvKIh+R1i0UmBF2kRRYv+eWRKTBQn+I/bCFIBMP+hIc0UvRDL6RAUgLcv9BoB
-	 k3N8HmwfIN9qczVUBJnJypytZkzuIlPhkzkIWzjUQMzRp9+59TR898h0UqGZI3B1Iml2Q
-	 RTzoTUJ/1sZGc6oteB+uGN/zryM873jzuOmoYF55VDKHiRn3RKPTr4p7wGFeUynIFow==
+	bh=+3I6Ja4xCHEBWlg1BiiqT3x8pYLJuWNARMHhx6vHD8c=;
+	b=JT3D2CadYgu4c6Pc8RA/Ea2yf7UziwFYF2Y3yucajer6JOEKYnJ105jxZZFuyW7hGZRM
+	 dvtukJ0BJ0YrWUTpTqlBpVhFjLPB9397sVnBKq56KHHIMMIfTXzPzHOhXjhllH3anidM7
+	 +X/6a/JYJAcF+7hPuC0YQcHSnc5k3j1riPImtWi32k7e2OOvefrwIugGbupDHl5rUKKHR
+	 6DJzq1pz81rYb1WVpuurS/EUhdEZfR8QWWOns3CidGhMlJJGpBq3i7AVf+SV8TFGqJc/o
+	 bY0vgo8O5TTpGTKs3A/LROWcrB15git2Q1YYJUI2K9UxfwkkI7eMO7hiyHrhpRudsBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apD3DMu+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQlu52fP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3153606A31F
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 17:45:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3715606A31F
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 17:49:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apD3DMu+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1981B1F000DA;
-	Mon, 28 Dec 2026 17:45:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQlu52fP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 328FE1F000DC;
+	Mon, 28 Dec 2026 17:49:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798479959;
-	bh=Bi/glxaP8fgsGtwSa9UZ6lXIG32gx5MQkwN7bW1B+7Q=;
+	s=k20260515; t=1798480193;
+	bh=+3I6Ja4xCHEBWlg1BiiqT3x8pYLJuWNARMHhx6vHD8c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=apD3DMu+qM0NGvOk1A0pe6ngwW/AIBc1ukPxJHcLvou6gKFbEuHvycXZ5CJWLewvv
-	 Qzj4vB80Zldn0K8816aibfDFp7QuHbw/1Q7SYOphE21hnw/vAHNqHcUPjfSRekV2/P
-	 Ii0CyFULCGrX9Vis3ZRgvTF0Uyr6IWnu9fBiENbhE+sI/E4MkW7qnKHO8Ft8slHyav
-	 JW+L+VHEIG1DtyIzKZa1FP92omAYn59rESXv8S5W+Bz0hTyK3j24iCdLrZaQOhee+1
-	 Zmyg2Elnm6XiD7Rl4uBoY/pfU8IjjuYD3R5NHIAkB5LJgTLiwATzJ6dxeu9ysFqUOd
-	 MnX/0OKmRSRZQ==
-Message-ID: <sashiko-outbox-290691@kernel.org>
+	b=MQlu52fPZ4A2c0qNV+JbjPbLtl6Tcy1PYMLxCbQBk6zndjoqrxF79jE0oP4NyECXf
+	 Zi1BCgzNL2dJgkwX2XCkInCdsTuS9VsqT4Ul6iXN+M/ZEJNBu1697+bSOXq1xusKDL
+	 087xk8hnlR5cENzz59tKi+eGOdu349c6YX87yxS9fb8lSnzGWq5o4h21P5IPnYpaxG
+	 mcvOfAHdsPQAsxxBb1VxuOy790z0lHPuQXSPtGpHvp3Gliqh671TCSocfZTMdBEM6h
+	 BsfKZ8vCUlZyBkexSTvM7hHviMwTjRxedemLxH4wpNMpC/+8w0puKVSoCoUSaWYV9/
+	 mvqHRb05RipCQ==
+Message-ID: <sashiko-outbox-290692@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 05/11] phy: amlogic: meson-hdmi-tx: Add GXBB, GXL,
- GXM and G12A support
+Subject: Re: [PATCH v7 08/11] drm/meson: dw-hdmi: Use the generic PHY
+ framework for the HDMI TX PHY
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
 Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261228-meson-drm-create-hdmitx-phy-v7-5-69cab331c28c@aliel.fr>
+In-Reply-To: <20261228-meson-drm-create-hdmitx-phy-v7-8-69cab331c28c@aliel.fr>
 References: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
- <20261228-meson-drm-create-hdmitx-phy-v7-5-69cab331c28c@aliel.fr>
+ <20261228-meson-drm-create-hdmitx-phy-v7-8-69cab331c28c@aliel.fr>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,149 +61,35 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 17:45:58 +0000
+Date: Mon, 28 Dec 2026 17:49:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] phy: amlogic: meson_hdmi_phy_probe() requires removed clocks
-  property on Meson8
-- [Medium] phy: amlogic: meson8_data.max_rate caps TMDS rate at 297 MHz,
-  breaking higher modes
-- [Low] phy: amlogic: commit message omits additional Meson8 behavior
-  changes
-- [Low] phy: amlogic: meson_hdmi_phy_create_legacy() lacks devm_ prefix
-  and API docs
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/meson: commit message claims named hdmi PHY lookup instead
+  of unnamed
 --
 
-commit 5516221a248e25040efb4bd97bca84bc2132f1dc
+commit 8d0872825b4c2dc2c09e2d60e1a2a6142ddcd5b4
 Author: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-phy: amlogic: meson-hdmi-tx: Add GXBB, GXL, GXM and G12A support
+drm/meson: dw-hdmi: Use the generic PHY framework for the HDMI TX PHY
 
-This commit extends the Amlogic Meson HDMI TX PHY driver to support GXBB,
-GXL, GXM, and G12A SoCs using per-SoC match data and generic PHY HDMI
-configuration callbacks, and exports a legacy PHY creation helper for DTs
-lacking a phys property.
+This commit converts meson_dw_hdmi to use the generic PHY framework for the
+HDMI TX PHY, with a legacy fallback when the device tree omits "phys", and
+adjusts suspend/resume ordering for the PHY lifecycle.
 
-> The Meson8 behaviour is preserved,
-> except that the analog settings are now programmed from .configure()
-> instead of .power_on(), and that the reset sequence uses
-> read-modify-write updates of the CNTL1 enable bits.
+> The "hdmi" PHY is looked up through the "phys" property of the HDMI TX
+> node.
 
 [Severity: Low]
-Does this commit message accurately describe all Meson8 behaviour changes?
+Is the "hdmi" wording here accurate?  Quoting "hdmi" suggests a named
+phy-names lookup, whereas meson_dw_hdmi_bind() passes NULL to
+devm_phy_optional_get() and the DT binding defines a single unnamed
+phys entry with no phy-names property.
 
-The diff also changes meson_hdmi_phy_init() to write HHI_HDMI_PHY_CNTL1 and
-HHI_HDMI_PHY_CNTL0 via meson_hdmi_phy_set_init_state(), changes
-meson_hdmi_phy_power_off() to clear HHI_HDMI_PHY_CNTL1 before writing
-HHI_HDMI_PHY_CNTL0, drops the mandatory IORESOURCE_MEM check in
-meson_hdmi_phy_probe(), and restricts accepted TMDS rates to 25..297 MHz.
-
-> diff --git a/drivers/phy/amlogic/phy-meson-hdmi-tx.c b/drivers/phy/amlogi=
-c/phy-meson-hdmi-tx.c
-> index e4e606ab4eefa..158b13e26a551 100644
-> --- a/drivers/phy/amlogic/phy-meson-hdmi-tx.c
-> +++ b/drivers/phy/amlogic/phy-meson-hdmi-tx.c
-
-[ ... ]
-
-> +/* Meson8, Meson8b, Meson8m2 */
-> +static const struct meson_hdmi_phy_rate meson8_rates[] =3D {
-> +	/* 2.97Gbps */
-> +	{ 297000000, 0x08c31e8b },
-> +	/* below 2.97Gbps, down to 250Mbps */
-> +	{ 25000000,  0x08c34d0b },
-> +};
-
-[ ... ]
-
-> +static const struct meson_hdmi_phy_data meson8_data =3D {
-> +	.rates =3D meson8_rates,
-> +	.num_rates =3D ARRAY_SIZE(meson8_rates),
-> +	.max_rate =3D 297000000, /* HDMI 1.4b limited to 4k@30 */
-> +	.has_tmds_clk =3D true,
-
-[Severity: Medium]
-Does setting meson8_data.max_rate equal to meson8_rates[0].min_rate
-unintentionally reject valid Meson8 HDMI modes above 297 MHz?
-
-Because meson_hdmi_phy_find_rate() rejects any rate above data->max_rate,
-the 297000000 Hz entry in meson8_rates[] only matches that single exact
-integer rate.  Previously, meson_hdmi_phy_power_on() applied 0x08c31e8b for
-all rates >=3D 297 MHz with no 297 MHz ceiling, and drivers/clk/meson/meson=
-8b.c
-documents Meson8/8b/8m2 HDMI PLL support for 2975 MHz (297.5 MHz TMDS
-character rate), while HDMI 1.4b allows up to 340 MHz.  Any such mode now
-fails meson_hdmi_phy_validate() and meson_hdmi_phy_configure() with -EINVAL.
-
-[ ... ]
-
-> +static int meson_hdmi_phy_probe(struct platform_device *pdev)
-> +{
-
-[ ... ]
-
-> +	if (data->has_tmds_clk) {
-> +		tmds_clk =3D devm_clk_get(dev, NULL);
-> +		if (IS_ERR(tmds_clk))
-> +			return dev_err_probe(dev, PTR_ERR(tmds_clk),
-> +					     "failed to get TMDS clock\n");
-> +	}
-
-[Severity: High]
-Will meson_hdmi_phy_probe() fail with -ENOENT on any Meson8/8b/8m2 DT that
-conforms to the updated binding?
-
-Earlier in this series, commit "dt-bindings: phy: amlogic: add GXBB, GXL and
-G12A HDMI TX PHY" removed the clocks property from
-amlogic,meson-hdmi-tx-phy.yaml (which has additionalProperties: false) and
-from both Meson8 examples because the clock is managed by the VPU.  With
-has_tmds_clk set on meson8_data and a mandatory devm_clk_get() here, any
-binding-compliant Meson8 DT fails to probe.  Either drop tmds_clk and
-has_tmds_clk, or switch to devm_clk_get_optional() if older DTs carrying
-clocks still need to be tolerated.
-
-> diff --git a/include/linux/phy/phy-meson-hdmi-tx.h b/include/linux/phy/ph=
-y-meson-hdmi-tx.h
-> new file mode 100644
-> index 0000000000000..fe76a5f7efdb2
-> --- /dev/null
-> +++ b/include/linux/phy/phy-meson-hdmi-tx.h
-> @@ -0,0 +1,19 @@
-> +/* SPDX-License-Identifier: GPL-2.0-or-later */
-> +#ifndef __PHY_MESON_HDMI_TX_H
-> +#define __PHY_MESON_HDMI_TX_H
-> +
-> +struct device;
-> +struct regmap;
-> +
-> +enum meson_hdmi_phy_soc {
-> +	MESON_HDMI_PHY_GXBB,
-> +	MESON_HDMI_PHY_GXL,	/* GXL and GXM */
-> +	MESON_HDMI_PHY_G12A,
-> +};
-> +
-> +/* DEPRECATED: compat for DTs without "phys" on the HDMI TX node */
-> +struct phy *meson_hdmi_phy_create_legacy(struct device *dev,
-> +					 struct regmap *hhi,
-> +					 enum meson_hdmi_phy_soc soc);
-> +
-> +#endif /* __PHY_MESON_HDMI_TX_H */
-
-[Severity: Low]
-Should meson_hdmi_phy_create_legacy() have a devm_ prefix and document its
-ownership contract?
-
-It allocates priv and the struct phy with devm_kzalloc_obj() and
-devm_phy_create(), so the returned handle is devres-managed and does not
-hold the consumer module and device references taken by phy_get().  If a
-caller releases it with phy_put() or of_phy_put() instead of
-devm_phy_destroy(), of_phy_put() underflows module_put() and drops the
-device reference early, leading to a use-after-free on devres teardown.
-
-The header also omits a forward declaration of struct phy and a stub for
-when CONFIG_PHY_MESON_HDMI_TX is disabled.
+Dropping the quotes around hdmi, or clarifying that an unnamed PHY is
+looked up via phys, would match the code and binding.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-meson-drm-=
-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr?part=3D5
+create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr?part=3D8
