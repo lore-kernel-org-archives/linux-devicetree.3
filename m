@@ -1,57 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499326;
-	b=cV+LtLcpmz3pVp5U/XXDOmggTyZBPaW98AoJ2IBBuIyx3zOa258vTHzW/qkwjGfHDe78
-	 kezLf+8dZHUn7DYGkML0G8UgnbpwZDxARFmtGhLPOCspMhBhrXBDkAbv1D9YifW5jgjWz
-	 +8V2Il3qrkcCXP8Dbrmg6Wb0HknFFvYne+rS2bu+WVrTalT4FxuQ/A4yUoy7p5NNxFNHe
-	 DWk81MJHNG2w7tCJnGVK5GpqnjPfn7cwXD/Xd9LrdLOekeChx2L+S7hQ/G490Kzf/pq3d
-	 J4PZJOZaU4PfOlJZUGHrUExHIWZyTNptUdPal8UJObdePeNI66Z/91wBRPCnxKp+s1A==
+	t=1798500780;
+	b=emFLjUh8odyJlKoDdC+xCRz3DzWn+9X7WgDnDTCPQrKJxoyQoyUkB0RiBhyA8f+k0nG6
+	 gZ4iputDuN4GtsOMO0yp8VyJq6QRCcMM1dxbcirp5nuZtvhEyJfNRR8SrQ38fBD0vFVns
+	 /RO4Jpmh46FjK6k/tg2PA01VGkgFBPbq6VmgOudo0k/OaWULAYzHCfOhGayUsyFh0251W
+	 tfLYN+T2TifdAPiAUfEUIUgsBJURhkK9FoNBj2gPze+tHLDjKne8fjMNCyZXyUqkTpR10
+	 4vIvGLUfiVrmec/5Uzv1q5aoHg9aahDpmZZWvpQQP4fM6QruHN0tBhz0KCw0qRMcYTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499326;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=QGefmmEbGoPrAQ4HeP+8qG1kPyYWjf9Z9OGQLMl9Sos=;
-	b=0HA+3S8j5k3xSIJwZpZrpA025X/raKmFjnsQLYe3hhuT0HtpvY8invgpFuqz3EF5M6v0
-	 QbWH77wQsu6B/vQOiYbgkOKUdmTmRyGEm1VIiV8CclMFiKdNvrd9m1uS0fuasc9bQ+QeO
-	 6lbziJ/6NV9Sg1x5HPxDI3ltuCMCUjf5IN8P2fDJHfwseu5/m6KNNtpaMpfscRy9iszWN
-	 s9MPl3aTrfR/Bu42/axfN0l7Kpl5zJZ8wMKcLx4Uan0NnWhoGmF8vvGuseA422O0sQuDY
-	 F1XT7sEW/6KYJK60h/l0yII2jZDwhYDhEph1ATIR12vlEoGL5+OipXgBj2D6/z8sB/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500780;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ya0IK0aKOWxjU+oc+hBhnTn3RGLrJe83qKqVVrM08Io=;
+	b=A8yDcP45S5Q0HW3kLiiR3lFdOqILOcvsqOIGFoCsN6VhHHhMIVKp7D/Z7duGYtowMmHS
+	 +boKluBiEGwSKDlFj+9pcGdEyhPw/OLrjAdtzUKK/wSqJbOc11KZtER8cMgh5e/Mytqmc
+	 ztq1IgFfl+RGQjKeKDkMusMuH2X7SwxATOcCc8uat5F38ytoXoZ9Fs022per57G+q6kGj
+	 ZoOrMTxAAWQTYJy8Ta1gF9n0boiQz+JcDGX9wYi4IFLs0qQfvNefyW4agZPDWTq7WIMta
+	 wLY+HOL5mviAsQYCPjEAsZvNXiJTlDM2+52zRB1A9oMXhBOhc4UYz3rHwJLnXIUvvww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=or1cES22;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eFP9VMbc;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9726E606A31F;
-	Mon, 28 Dec 2026 23:08:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEED0606A335
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 23:32:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEED0606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=or1cES22
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E188D1F000D9;
-	Mon, 28 Dec 2026 23:08:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798499326;
-	bh=QGefmmEbGoPrAQ4HeP+8qG1kPyYWjf9Z9OGQLMl9Sos=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=or1cES22xMBXf1VPzUwWQcSlp6KG9XYLRlwNYgoIG2rGNwxp/Iv8ttnzJCvbOGVpP
-	 aphs/KunYXjqp1LfY2avqLFHDFMb4OlXp8w6lHSDCM3OWwH/FkPXtnjxgzTfnnsIji
-	 ZuNvHsLQCL86r3LSleHAN1A7uIiUpyY6oLS0bSZZYQF1L8gh9fem9MPe0JRDMc/WR7
-	 TN/+5gt+X4Vjv6idqd4oAh5+Km+2vOzjiEzcPWhzyFrhJ1bLCATnyFYKBYiF8LGwnj
-	 HgkQcShF8NBBFTyA6yOPTo3muWBMXxKMjgeVKLv/TPsA2B6mXFxlNP/0SlAZS1HAZR
-	 3538oRIZG859A==
-Message-ID: <sashiko-outbox-290980@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 2/2] arm64: dts: qcom: Add hamoa Samsung Galaxy
- Book4 Edge devicetrees
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Maxim Storetvedt" <mstoretv@cern.ch>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261228225255.16660-3-mstoretv@cern.ch>
-References: <20261228225255.16660-1-mstoretv@cern.ch>
- <20261228225255.16660-3-mstoretv@cern.ch>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eFP9VMbc
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so42092395e9.2
+        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 15:32:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798500778; x=1799105578; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ya0IK0aKOWxjU+oc+hBhnTn3RGLrJe83qKqVVrM08Io=;
+        b=eFP9VMbcKEtYBM0gHUkKtoYNYpB8wBtYPeQJt2+VRUFQnR8A7KN63WP4P4V4+WpAiC
+         u87jloEcRfN9E5pgU2oU3XNG6OkJmHJydcZ7mWl6ABx2VaOPlbMxPa6BEOIslVJ2jcX3
+         WUt+rDX9nAosy3kCAx0IRveRCUZNExXIqsMunLSRXfZ91T0Sh2xZBHROZdjMwQ5cBxpY
+         mk+xEypL/Q1vOLYKTxM49bm6u/mpar95YC67l0AHPPT4/CfVpQmEhYX/+cnecalfbwwu
+         59Fc91MbtEzE8pLQWQv5oi6sLnVgH+nVmOMXH/AU9AEwuf7SX6OHndQU/QkGMBW34qER
+         sT4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798500778; x=1799105578;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ya0IK0aKOWxjU+oc+hBhnTn3RGLrJe83qKqVVrM08Io=;
+        b=MJxbrP5KQYkyctBh/BLoWDnEG0rJO8e5lNAzDgP6r/+nUAgk3qGNG5pSHZkrfnP/Ad
+         m9nd5yK6d9IWOn+BZDo21D4BKZA/1PgsJMnfkfD0vEPEUukLZmIHfYqqlYLrFEXJVYCI
+         c3AArpUruf3ZvuhtFOd2zI2G1kqYIT4YeTKatesK54P0JCHOfB9IFJvUYo+SccobOZ+5
+         c/arZ1Kt4I48tfjPv2/CQgPhbLp5eDY29LEn7IYA/D5k40hr4tJgorW35sAO5FfPrqMb
+         3R/4/IEpCcyf7uBO1EjIYq4l++b1wfDcVZaROzEucmgRrQYlNf34tPFODjm/LOgZ1aDw
+         afqQ==
+X-Forwarded-Encrypted: i=1; AL+hErFfJvmDSUlMXJEtfWZw3KUb+9IZkPg180ljiHcNQbeIKuDCVCscTQcFXWYXpgc/1RBjltkbvIPqRdEG@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBiMnkuBeVlNFCs0t0NQMB83QvzexDaH4SBcurKEVh3HexYXD9
+	onoiSeWaaG0tJLZ10K75WH2VIP42q8bHrYFnU64lJ8R+v1GP4FQb2hFmGzyZ+5Dl2NnZeAND5iy
+	QvI8Yrzg=
+X-Gm-Gg: AZFdTZfqvX1zMHdJV7eQ9trRgMdjSCyJA6awK6rIt3cFK6h4Uok+hq7Yb3gLZUMqxuo
+	jmZybU0EKVaQM6fOzjbSjTXzu5GD18XChk2uNM+bklhr46fR52CR11S40fxuwi+bMElvke1vAWR
+	Gyzfwy/7v8TVzimCMFuo33UN52tTAojGqpemcg9cbP0RAB9Tsqg0CG0SHIy6uTdqaZUW7PJ1Clr
+	F+OlWAVcE9r9oOYxCIFV+qd6qWejUqRvMYSbwz0oXxHjr3lcq71lhDzpMy49FXs18PvpqQc3YXq
+	DPxyb2pXq2fk0FlIPwT+jvJc9flMn1wioQGM6KXk7o6YTJPC779Y7gUmj8JRoBI4944oCB49mYT
+	yQYePc/eU/yfV5LmE+4IGgzN5xZ4wxW314Jf+aTCqicqJwzwsAWE91oM3j2zBHIR3bdZGSLulyO
+	bdxKHq40hVbhlKCgHc0eh8pMxXVPhqg/8I5bk/euZqhpdZoX43HBF/jBC8crgXU7XPe/QDO6PcY
+	kXBqrVg6WL3jvS46uxiE9CS2aX/BchH0sK3GjTAQvN5tYllzd6RqtskjCNMVQYrYkFYjxFJvSDV
+	JYfcaqakjUFh8FvRV27n2epVQRfr4mHqsJa2LFKA0C6uEX96StYglD/q6CokHjE=
+X-Received: by 2002:a05:600c:4e41:b0:4bd:8bd5:f38a with SMTP id 5b1f17b1804b1-4bdcf892644mr317016025e9.10.1798500778245;
+        Mon, 28 Dec 2026 15:32:58 -0800 (PST)
+Received: from [192.168.0.167] ([64.43.135.153])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm621776315e9.12.2026.12.28.15.32.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 15:32:57 -0800 (PST)
+Message-ID: <e25f1d8f-5179-48db-8c45-78225f4d8a31@linaro.org>
+Date: Mon, 28 Dec 2026 23:32:55 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,239 +91,37 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 23:08:45 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] usb: typec: qcom-pmic-typec: support waking system
+ from USB events
+To: Rakesh Kota <rakesh.kota@oss.qualcomm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
+ devicetree@vger.kernel.org, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+ Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+References: <20261228-add_wakeup_support_pmic_typec-v1-0-620b971aa401@oss.qualcomm.com>
+ <20261228-add_wakeup_support_pmic_typec-v1-2-620b971aa401@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261228-add_wakeup_support_pmic_typec-v1-2-620b971aa401@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] arm64: dts: qcom: missing status okay on i2c5 breaks 16-inch
-  USB-A
-- [Medium] arm64: dts: qcom: deprecated perst-gpios and wake-gpios on
-  pcie4 host bridge
-- [Medium] arm64: dts: qcom: regulator-always-on on eDP supplies blocks
-  panel power cycle
-- [Medium] arm64: dts: qcom: missing link-frequencies on mdss_dp2_out
-  caps HDMI
-- [Medium] arm64: dts: qcom: placeholder pmic-glink node for absent
-  Type-C/battery HW
-- [Medium] arm64: dts: qcom: mdss_dp0_out/dp1_out cap DisplayPort
-  Altmode to 2 lanes
-- [Low] arm64: dts: qcom: conflicting bias-pull-up and output-low on
-  gpio70
---
-
-commit 8238bbc95737b47333643fe5a324e306153b4a1c
-Author: Maxim Storetvedt <mstoretv@cern.ch>
-
-arm64: dts: qcom: Add hamoa Samsung Galaxy Book4 Edge devicetrees
-
-This commit adds devicetrees for the 14-inch and 16-inch Hamoa SKUs of the
-Samsung Galaxy Book4 Edge, along with a shared dtsi and Makefile entries.
-
-> diff --git a/arch/arm64/boot/dts/qcom/x1-samsung-galaxy-book4-edge.dtsi b=
-/arch/arm64/boot/dts/qcom/x1-samsung-galaxy-book4-edge.dtsi
-> new file mode 100644
-> index 0000000000000..3160e0c10b867
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/x1-samsung-galaxy-book4-edge.dtsi
-> @@ -0,0 +1,1380 @@
-
-[ ... ]
-
-> +	/* Still needed until there's a proper driver for type-c controller */
-> +	pmic-glink {
-> +		compatible =3D "qcom,x1e80100-pmic-glink",
-> +			     "qcom,sm8550-pmic-glink",
-> +			     "qcom,pmic-glink";
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <0>;
-> +		orientation-gpios =3D <&tlmm 121 GPIO_ACTIVE_HIGH>,
-> +				    <&tlmm 123 GPIO_ACTIVE_HIGH>;
-
-[Severity: Medium]
-As reported by Antheas Kapenekakis on v7 [1], should this placeholder
-pmic-glink node be dropped since the Galaxy Book4 Edge does not have
-Qualcomm PMIC GLINK Type-C or battery hardware?
-
-When qcom,pmic-glink is present, pmic_glink_probe() unconditionally spawns
-ucsi, altmode, and power-supply auxiliary devices, causing
-qcom_battmgr_probe() to register dead battery and charger power_supply
-devices to userspace.  Dropping pmic-glink (along with its remote-endpoint
-references and SBU mux nodes) while leaving mdss_dp0 and mdss_dp1 disabled
-prevents MDSS from waiting on missing USB-C altmode bridges, keeping eDP,
-HDMI, and USB host mode working.
-
-[ ... ]
-
-> +	vreg_octa_vdd: regulator-octa-vdd {
-
-[ ... ]
-
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +	};
-> +
-> +	vreg_display_vdd: regulator-display-vdd {
-
-[ ... ]
-
-> +		vin-supply =3D <&vreg_octa_vdd>;
-> +
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +	};
-> +
-> +	vreg_edp_3p3: regulator-edp-3p3 {
-
-[ ... ]
-
-> +		vin-supply =3D <&vreg_display_vdd>;
-> +
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +	};
-
-[Severity: Medium]
-Does setting regulator-always-on on vreg_octa_vdd, vreg_display_vdd, and
-vreg_edp_3p3 prevent the samsung,atna33xc20 panel driver from power-cycling
-the eDP panel?
-
-When the panel is blanked or suspended, atana33xc20_disable() deasserts
-EL_ON3 and atana33xc20_suspend() calls regulator_disable(p->supply), which
-_regulator_disable() skips when regulator-always-on is set.  Because the
-ATNA33XC20 panel requires a full power cycle after EL_ON3 drops, the
-backlight can fail to turn back on at the next enable.  Dropping
-regulator-always-on while keeping regulator-boot-on keeps the rails on
-during boot while allowing the driver to power-cycle them.
-
-[ ... ]
-
-> +&mdss_dp0_out {
-> +	data-lanes =3D <0 1>;
-> +	link-frequencies =3D /bits/ 64 <1620000000 2700000000 5400000000 810000=
-0000>;
-> +};
-> +
-> +&mdss_dp1 {
-> +	status =3D "okay";
-> +};
-> +
-> +&mdss_dp1_out {
-> +	data-lanes =3D <0 1>;
-> +	link-frequencies =3D /bits/ 64 <1620000000 2700000000 5400000000 810000=
-0000>;
-> +};
-
-[Severity: Medium]
-Should data-lanes =3D <0 1> be removed from mdss_dp0_out and mdss_dp1_out?
-
-hamoa.dtsi already defines data-lanes =3D <0 1 2 3> for these fixed SoC
-connections between the DP controllers and QMP Combo PHYs.  Overriding them
-to two lanes causes msm_dp_link_parse_dt() to set max_dp_lanes =3D 2,
-clamping negotiated USB-C DisplayPort Altmode output to two lanes in
-msm_dp_panel_read_sink_caps().
-
-> +
-> +&mdss_dp2 {
-> +	status =3D "okay";
-> +};
-> +
-> +&mdss_dp2_out {
-> +	data-lanes =3D <0 1 2 3>;
-> +};
-
-[Severity: Medium]
-Is link-frequencies missing from mdss_dp2_out?
-
-Without link-frequencies, msm_dp_link_parse_dt() falls back to
-DP_LINK_RATE_HBR2 (5.4 Gbps/lane) instead of HBR3 (8.1 Gbps/lane), capping
-the negotiated link rate to the Realtek RTD2171 HDMI bridge in
-msm_dp_panel_read_sink_caps() and preventing higher-bandwidth HDMI modes.
-The data-lanes =3D <0 1 2 3> property here is also already defined in
-hamoa.dtsi.
-
-[ ... ]
-
-> +&pcie4 {
-> +	perst-gpios =3D <&tlmm 146 GPIO_ACTIVE_LOW>;
-> +	wake-gpios =3D <&tlmm 148 GPIO_ACTIVE_LOW>;
-> +
-> +	pinctrl-0 =3D <&pcie4_default>;
-> +	pinctrl-names =3D "default";
-> +
-> +	status =3D "okay";
-> +};
-
-[Severity: Medium]
-Should perst-gpios and wake-gpios be moved from pcie4 to pcie4_port0 (with
-perst-gpios renamed to reset-gpios)?
-
-Both properties are deprecated on the PCIe host bridge node.  Leaving
-perst-gpios on pcie4 causes qcom_pcie_parse_perst() to emit a boot-time
-warning ("Reusing PERST# from Root Complex node. DT needs to be fixed!"),
-and wake-gpios on the host bridge is silently ignored because
-pci_configure_of_wake_gpio() only looks it up on the root port node
-(pcie4_port0), breaking PCIe WAKE# for the WCN7850 Wi-Fi device.
-
-[ ... ]
-
-> +	edp_reg_en: edp-reg-en-state {
-> +		pins =3D "gpio70";
-> +		function =3D "gpio";
-> +		drive-strength =3D <16>;
-> +		bias-pull-up;
-> +		output-low;
-> +	};
-
-[Severity: Low]
-Does combining bias-pull-up with output-low on gpio70 make the pin fight
-its own internal pull-up resistor?
-
-Because vreg_edp_3p3 uses gpio70 as an active-low enable, enabling the
-internal pull-up while driving the pin low causes static leakage current
-for the entire time the eDP panel is on, and duplicates the output state
-managed by regulator-fixed.  Using bias-disable and dropping output-low
-avoids this.
-
-> diff --git a/arch/arm64/boot/dts/qcom/x1e84100-samsung-galaxy-book4-edge-=
-16.dts b/arch/arm64/boot/dts/qcom/x1e84100-samsung-galaxy-book4-edge-16.dts
-> new file mode 100644
-> index 0000000000000..cd614e672281b
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/x1e84100-samsung-galaxy-book4-edge-16.dts
-> @@ -0,0 +1,82 @@
-
-[ ... ]
-
-> +&i2c5 {
-> +	eusb6_repeater: redriver@4f {
-> +		compatible =3D "nxp,ptn3222";
-> +		reg =3D <0x4f>;
-> +		#phy-cells =3D <0>;
-> +
-> +		vdd3v3-supply =3D <&vreg_l13b_3p0>;
-> +		vdd1v8-supply =3D <&vreg_l4b_1p8>;
-> +
-> +		reset-gpios =3D <&tlmm 184 GPIO_ACTIVE_LOW>;
-> +
-> +		pinctrl-0 =3D <&eusb6_reset_n>;
-> +		pinctrl-names =3D "default";
-> +	};
-> +};
-
-[Severity: High]
-Is status =3D "okay" missing on i2c5?
-
-hamoa.dtsi marks i2c5 as disabled, so eusb6_repeater is never instantiated
-or registered as a PHY provider.  Because usb_mp_hsphy0 references
-phys =3D <&eusb6_repeater>, snps_eusb2_hsphy_probe() gets -EPROBE_DEFER from
-_of_phy_get_with_args() indefinitely, which in turn blocks usb_mp in
-dwc3_core_get_phy() and breaks the 16-inch USB-A port on every boot.
-Omitting clock-frequency =3D <400000> also leaves i2c5 at the 100 kHz
-default once enabled.
-
-[1] https://lore.kernel.org/r/CAGwozwGwccsppaCUETVJzNN8uGd8Pzujf9pz08SyHUQF=
-KEOxCQ@mail.gmail.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228225255.1666=
-0-1-mstoretv@cern.ch?part=3D2
+On 28/12/2026 09:59, Rakesh Kota wrote:
+> The Type-C port IRQs (VBUS change, CC state change, attach/detach,
+> etc.) are requested without ever being marked as wakeup sources, so
+> connecting or disconnecting a USB cable cannot wake the system from
+> s2idle suspend.
+> 
+> Add support for marking the Type-C port as a wakeup source based on
+> the new "wakeup-source" DT property, so VBUS and cable attach/detach
+> events can wake the system from suspend.
+> 
+> Signed-off-by: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
+> ---
+Acked-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
