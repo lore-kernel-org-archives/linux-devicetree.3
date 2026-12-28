@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798448715;
-	b=xiMjqw3F9nHQx/UkgAhF9b8PNkEs4qsZlje7WSSFN0C94YuU/dvBJZoD5DvT91mcOGX1
-	 VzbqN1jIRpTiQvGIHNEz16kLGmAO0sklylZTxLMNku37NEzrk1Yw1G9mMr5KBIgOb4ztQ
-	 n54CQHmyIZloIrWn0dJW7VaB9TcWXLJAxauzLz6ug8BFC6CDOEcQtAFr6cpaoI7x8wZ3f
-	 IBUbW7sDVp3hefp6y9hzysLqiDUZMr5PsnPp6rviKMgBXEG+KZpp6rcCYgZejBk/avA+e
-	 zsj+95ck3LXhu5M0AY8GR2xnsYxFodwY/Am/MAIl65hO5t08P3Y9eww+Lcer5zJFOZg==
+	t=1798449211;
+	b=geIcYzk8CJbWdLMx2EEJyMBwmznZqJjYrFfhWhMP4Slhx6Jum9QAsZb5lfIRloFoy6cw
+	 GEN+hDljJICSBjMCl3oizNdN3EIIlI0eMP7Z9mIMpszh9mPSioCV+lbEP/OuAX+OzcVQP
+	 7kxtLpM3YE1pu0MvZhAz79/aEvnKXpLAcRtiYO8FWfHSJpP3bBOnp8+gpGonnT4OMYGo6
+	 iNkLqYPl6tA3Lb0QYnfBzGPk7Rv9bu6Bx/YRv6bdX0yr/h0iV25SIULyJ+EOGQ+42gDWJ
+	 d9rm24B7K1t9pNFVnMEDUeRf7BOJpnhCzEsw37Ssau1Ln0NA6B3AxA9CHTVq+jhPBWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798448715;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BenoPtH5J6d3S6RGFJXdKM7Ud7WfMJqatUXy9Yp1lxg=;
-	b=OMzNGaD060tEfVswR/wwofwELjPI0JpNntO4srggxn132gaZOZJGOEbelNbQBAJtdlaF
-	 moCoIEHFWupAh2uTZmiA/b8l1o3jFcKBA3a92BwHXYCJdf2V3VzUj8IukrNP1c4m4l0dp
-	 UgsOkdC7zmrPBIiKC5+0snNLB7j8Od+Kl0m1Bn4J/KVa0YjrdoQvDNA8UYeyjNOIzKDVa
-	 ptoyVEMemw10V46XVkVcI4cOKY5vFSv7tBX41KFxqr/iRLFZn/FOuNTrKU3HWTlzbVTwk
-	 d8nVg60EMW1ziCFOCuf98ygRh/WJbQ0cNaV/nJVoa1Oi/eKMSJYPaZn8RlKqja4A42w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449211;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pVq8f1/namirdc32pQyEuDiNLcJmrQ/HpWJ+ilA06+M=;
+	b=Rqg2Tw7sjGX/mtf5YnaezCfjhN8PIRMfkG3oXt2uUSHHn6plN9nKdXLYAhYLFzz7waXS
+	 PKfyqpUnx0R2Jayo2gH4U4DWYH1Zpx1tr07uPgpmTSnxfBtY3pVGUkVCtKkmlSs3+pO+T
+	 fQKycaAKgmJxZkfvG1uT0JYI+Qkvci8fo0TQlyCOY5N5OOB6S20BKnd892kEijQcKFNlu
+	 Y2pmwzofS+7o0z9KXENRlEkHgcS9KoNQEaRamLvewU1icifvfR+oDyszo9y+wl9LrPuc+
+	 mvS/ww9JuR806ryEs914oYLxScVLqMrAj2P+Y72bkYtLaO/FoGM8UdIjCQOoqXBHByg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBBqKIiB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtRs1gSw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E169606A31F
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 09:05:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9164606A682;
+	Mon, 28 Dec 2026 09:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBBqKIiB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E87391F000D9;
-	Mon, 28 Dec 2026 09:05:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtRs1gSw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89BC01F000D9;
+	Mon, 28 Dec 2026 09:13:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798448715;
-	bh=BenoPtH5J6d3S6RGFJXdKM7Ud7WfMJqatUXy9Yp1lxg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KBBqKIiBmoNci7P3ckhpCB4m/6JyyTyI6H46+wtw306stmAZE+vNYYCQl5yg2De9u
-	 SssBjsgGz7pM548bdMDJc6lVCvrS85mL1GIDlmvqK1r1M9tUv+7NiXZaIDP0Psv+sd
-	 WU0mEGgJ5X9mhzVV2fVkHwfhQH+J3NHftD91oOk4l6CWkhhAuIyXS3Egq9RRLZ0G8p
-	 Cuzd69UUEkxu43ilS8woOvWuLUZ0xAooEsAfFvWqNMvNBcac/g4ZVoj1lxahOw8j5T
-	 SfKhvtkF8pgCe28aki5f9ES5lvXMzqJeLTxEGZcRTHt88zczNpaI6ujBVuPB5I56zJ
-	 MpFLmbfnEfmwQ==
-Message-ID: <sashiko-outbox-290177@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: i2c: Add HiSilicon Hi3516CV610 I2C
- controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Liu Yufei" <lyf98405@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261228-b4-hi3516cv610-i2c-v1-1-73099003ab35@gmail.com>
-References: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
- <20261228-b4-hi3516cv610-i2c-v1-1-73099003ab35@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798449211;
+	bh=pVq8f1/namirdc32pQyEuDiNLcJmrQ/HpWJ+ilA06+M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jtRs1gSwqHFehlkRu7z5IwQtEVp54D6+kannBn4Z0RTHcMpnPsSKKKXXhHHOi7RO3
+	 eSC6pv5wOY6stSqNMq6pU2tMQXCXF1jyp9Jk49AsszDYXO3hicLWKIkYFZWWEDRwQX
+	 4dmgiUq+/vu+BQFUo8oeVC82y0jryecxn3R+LL6TB7x60icEhLK3B1NFC2WSzmMHY4
+	 zyJWurV0LJ3zig/XoYkOLwR/hyneBOthM4gKQ7P4YYY/gJ9Qsr2maUew2PU/OCXd8E
+	 mF9VYRYPhCLFL4wKV2iOAGkyCKxsAB6y8St2fDZjI4h1X9kYIKFOjl1iqd+3TbHSk3
+	 VGfiMiLsoaLcA==
+Date: Mon, 28 Dec 2026 11:13:25 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Pasha Tatashin <tatashin@kernel.org>
+Cc: akpm@linux-foundation.org, baoquan.he@linux.dev, pratyush@kernel.org,
+	robh@kernel.org, saravanak@kernel.org, devicetree@vger.kernel.org,
+	graf@amazon.com, kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	liveupdate@lists.linux.dev
+Subject: Re: [PATCH v1 3/3] of: kexec: remove stale kho properties even
+ without kho support
+Message-ID: <azIoNZnFL0y9UY8b@kernel.org>
+References: <20261224222938.811248-1-tatashin@kernel.org>
+ <20261224222938.811248-4-tatashin@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,69 +61,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 09:05:14 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261224222938.811248-4-tatashin@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: i2c: list clocks before interrupts in Hi3516CV610
-  schema
---
+On Thu, Dec 24, 2026 at 05:29:38PM -0500, Pasha Tatashin wrote:
+> A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
+> properties in /chosen and can reuse the memory they describe. On the
+> next kexec it copies its boot FDT, but the code that removes those
+> properties is compiled out. A third kernel with kho enabled can then
+> try to revive state at addresses that no longer belong to the handover.
+> 
+> Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
+> new properties only when the current kernel supplies a handover.
+> 
+> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+> ---
+>  drivers/of/kexec.c | 4 +---
+>  1 file changed, 1 insertion(+), 3 deletions(-)
+> 
+> diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
+> index bb4e0d9bfd38..2c5e1edc1ed1 100644
+> --- a/drivers/of/kexec.c
+> +++ b/drivers/of/kexec.c
+> @@ -258,7 +258,6 @@ static inline int setup_ima_buffer(const struct kimage *image, void *fdt,
+>  static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node)
+>  {
+>  	int ret = 0;
+> -#ifdef CONFIG_KEXEC_HANDOVER
+>  	phys_addr_t fdt_mem = 0;
+>  	phys_addr_t fdt_len = 0;
+>  	phys_addr_t bootmem_arr = 0;
+> @@ -271,7 +270,7 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
+>  	if (ret && ret != -FDT_ERR_NOTFOUND)
+>  		return ret;
+>  
+> -	if (!image->kho.fdt || !image->kho.bootmem)
+> +	if (!IS_ENABLED(CONFIG_KEXEC_HANDOVER) || !image->kho.fdt || !image->kho.bootmem)
 
-commit cde5303f3c9bc6d9bf781e4874dcbbeb799032f8
-Author: Liu Yufei <lyf98405@gmail.com>
+Can the new case go as a separate if? Would be a tad more readable.
 
-dt-bindings: i2c: Add HiSilicon Hi3516CV610 I2C controller
+>  		return 0;
+>  
+>  	fdt_mem = image->kho.fdt;
+> @@ -288,7 +287,6 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
+>  	ret = fdt_appendprop_addrrange(fdt, 0, chosen_node, "linux,kho-bootmem",
+>  				       bootmem_arr, bootmem_len);
+>  
+> -#endif /* CONFIG_KEXEC_HANDOVER */
+>  	return ret;
+>  }
+>  
 
-This commit adds the Devicetree binding schema for the HiSilicon
-Hi3516CV610 I2C controller.
-
-> diff --git a/Documentation/devicetree/bindings/i2c/hisilicon,hi3516cv610-=
-i2c.yaml b/Documentation/devicetree/bindings/i2c/hisilicon,hi3516cv610-i2c.=
-yaml
-> new file mode 100644
-> index 0000000000000..f5a705031f1c9
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/i2c/hisilicon,hi3516cv610-i2c.yaml
-> @@ -0,0 +1,58 @@
-
-[ ... ]
-
-> +properties:
-> +  compatible:
-> +    const: hisilicon,hi3516cv610-i2c
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    maxItems: 1
-
-[ ... ]
-
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts
-> +  - clocks
-> +  - resets
-
-[ ... ]
-
-> +    i2c@11060000 {
-> +        compatible =3D "hisilicon,hi3516cv610-i2c";
-> +        reg =3D <0x11060000 0x1000>;
-> +        interrupts =3D <GIC_SPI 15 IRQ_TYPE_LEVEL_HIGH>;
-> +        clocks =3D <&crg 22>;
-
-[Severity: Low]
-Should clocks be listed before interrupts in properties, required, and
-the example node?  DT binding schemas follow the canonical property
-order (compatible, reg, clocks, interrupts, ...), placing clocks ahead
-of interrupts.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-b4-hi3516c=
-v610-i2c-v1-0-73099003ab35@gmail.com?part=3D1
+-- 
+Sincerely yours,
+Mike.
