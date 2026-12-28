@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798468296;
-	b=uY9gYkMle1eAufC3chvT0w/OOyL89M3CX8i9TQPNTPBEniQu5AdgQ8RLJD9HRVFNOMjR
-	 JoCrPdanRzAgDowUgUHMigD++jrU+kDs5DkgmLSIPxsH5G5eLytxKVOEzB8f5UCwChrnJ
-	 ksuNwUVCheviTvRxlO/j4Zkf7QAo6P7C+bBb+8pdB1cEodel6LrML+CqYRQ0yWHpvYwTI
-	 riGpKv1cw4NdncFHM51AQHPnkc09tc2dfj9Cke5NYmDpUUTY9oJ5YqheFBvl+iVJc++zG
-	 eHGEw8r4LRP6htdQH3PJbwj8Crmt9p9QuM7ckJI+NkQ2Tq2CKI2ON8oB01GT2VxTWNg==
+	t=1798468337;
+	b=hefFV4woxCwZrjKt+EwGoLXL0vM3ovGrZkaXu5oGzD3+TgpBqPe3h1EY5uG8ovHj3zH6
+	 20i+1uds923Phyk4YL7mxfCDmnmlIDGuZ7eik1rGHiaW5Xl/K1dMruHGCpxBGdWtKp0W9
+	 BX5eU3euTaPE7rPtJ1eK717VBnoCMvKy5lLZEX/jxX3V/kZXgZ14zb2pA/Q7s7nfcH++c
+	 FnZtERTLfNhZeVm/+ecTqFp/2r/fKcIhdeUAcLkh4ye4t6/cLd9FaKI8/TrsW+Ezyu8cJ
+	 O/7uIRsmpycNxuz2TMrQqxGxwVBHQCKmxZ05sdBhJ3r6E1aZ7mYTA9U7DTn+LMCREFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798468296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468337;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=IQRwMmoUClPIavl+gryV17qdXVMD7LorIIX2B3DGR+Q=;
-	b=ReYhhrlGnQ3a20w0M2OH44uxljtWGEdR/sJMz6NVVHAr9R3268yUv/ilAsKMuBTsyapq
-	 2M7RsvScLsb5DU5uvfDdfwkoQa0jAf6fFAwf0uZv8sccfhW6a8khuL9lGrzWNN/9XTlle
-	 v5QyWSFFI/6grZxFM7QR7FGqoTyiJCvEffBttT1YySlIk8bZl6uftoKl1PgkTkNGTFawM
-	 kGylJocr+e7rxQvu+3s+8V5UAZxA/2tV0BF1PpdoeWe+nuIPjMWfPPyjjq4QbtCu04g+5
-	 r/otY+1yMGxfs/GwouNSiyXbh+UU1eNmnC05WJvY+AMVDqLON0RuJg8lb2BBjVFLrzw==
+	bh=jHa23jtv1j7QvqnH+XTS6eSCLrgHJYF/SiHO1o7s8b0=;
+	b=gB4CeWw9Efcw8VJxLTcGzc7/fFa+ievYTIhwS/qd15vqi+sojhJLCOh5kDoKl1iBPL53
+	 VauuBmQKl79Rm3dQKhNS4JDe2B8Cr0H+pY2s/vbEiD7keawqpZU+erw41R5+MyroEG4Gy
+	 RB89yrGNRrjSAKtceoFbB23uSoIxaLOVjKkzmWRsXhHmrOiL4pMAwXCbb1JqPTWPDVMTe
+	 SFuPjrh5Ks7ujXvIhtDDqISlk1Wiref5FIRZmEU1Jh7R19wp6gax2/BMypYwa8QlA//fg
+	 DGDFT/rq1O+euhtrVesWEygDSOD4w77YmEbbvChsOTmC6bne1R0EoeTVPtUp8UL8Ojw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjqxPTDa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUOMRCQk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D9F3606A31F
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 14:31:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 261BE606A31F
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 14:32:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjqxPTDa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAE441F000DA;
-	Mon, 28 Dec 2026 14:31:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUOMRCQk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BEE31F000DA;
+	Mon, 28 Dec 2026 14:32:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798468296;
-	bh=IQRwMmoUClPIavl+gryV17qdXVMD7LorIIX2B3DGR+Q=;
+	s=k20260515; t=1798468336;
+	bh=jHa23jtv1j7QvqnH+XTS6eSCLrgHJYF/SiHO1o7s8b0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KjqxPTDaCPC9JJGxiUvwi+LreAu1ztVr8hctn20Rpixe0lvbHWXZ7JL3J+qaKnykO
-	 FeQeUNyhMdbtGHfGpseoi8k9TgAnEgiJypr3xp4Fg2IIOaawvrYAx3jlFPt1/9SJWV
-	 xF7Yfnwp3bQbj0uUx71Tenn+QkyYPBy6J1vONoD9kHI1vhOBq200w6gPOy3RITvJoa
-	 qJveQf2s4NDYyEPDXewbcXFAzCNy7ViE6LcN8Li2x0u4PsWXM3QYZC8+R1URhDScKU
-	 4K0z2SwrZDx/hlvoVyoV5/J+cmPSXIjvJNvNYcycnO9tZfLc5ujOnDgkfg3m2gdI1P
-	 lZH7tu7oxm32g==
-Message-ID: <sashiko-outbox-290532@kernel.org>
+	b=DUOMRCQk/GafRPX+HWV83p73gW1qTVuCoU7dL9BRFNuHS2F5zdXCEV2O6220TTjLA
+	 45fwRmp0Pn+Ffw5ar/pVuLmTlZrIZ2wI916UZTzV1m9s0Gg5DkQxah54TDQCcVzzVN
+	 2ChLOJcVV2Xg8yjLIqAdtmdhEkQAvHU4+YdLPesE33kHFCx9BBpqIwDyAX0pD0zmVd
+	 R3pWRs4/eZB7oj68xmEbQYl+Tq+rFrkiNsnEOlY7elLXMI6cBeKYoLPlu0/ehxNHXi
+	 hhvUHSffWCLFQjPshZu9NYi63oTi2kPPdcNPuqGPDLEHBNtQvowSGM0PQmZlQ1RCr4
+	 z1q9F68u/afRg==
+Message-ID: <sashiko-outbox-290533@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/5] dt-bindings: phy: add spacemit,k3-usb3-phy binding
+Subject: Re: [PATCH 4/5] riscv: dts: spacemit: k3: add USB3 Port A nodes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Iker Pedrosa" <ipedrosa@redhat.com>
 Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261228-usb3-phy-driver-v1-1-afedf9d632da@redhat.com>
+In-Reply-To: <20261228-usb3-phy-driver-v1-4-afedf9d632da@redhat.com>
 References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
- <20261228-usb3-phy-driver-v1-1-afedf9d632da@redhat.com>
+ <20261228-usb3-phy-driver-v1-4-afedf9d632da@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,79 +60,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 14:31:35 +0000
+Date: Mon, 28 Dec 2026 14:32:16 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] dt-bindings: phy: invalid maxItems on ports node and
-  incomplete graph schema
-- [Low] dt-bindings: phy: redundant word binding in commit subject
-- [Low] dt-bindings: phy: redundant unconstrained pinctrl-0 and
-  pinctrl-names entries
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] riscv: dts: spacemit: usb3a omits phy_type contradicting dwc3
+  core
 --
 
-commit f74e675bc01d27d877f5bcb10d57bd4a84dcec62
+commit 01869a9ba307f2359dc3cd8ed3f05ee92809bc9c
 Author: Iker Pedrosa <ipedrosa@redhat.com>
 
-dt-bindings: phy: add spacemit,k3-usb3-phy binding
+riscv: dts: spacemit: k3: add USB3 Port A nodes
 
-This commit adds the devicetree binding schema for the SpacemiT K3 USB 3.0
-Port A PHY, documenting its dual register regions, APB SPARE and APMU syscon
-phandles, and optional Type-C orientation switch graph.
+This commit adds the DWC3 controller node and its USB 2.0 and USB 3.0 PHY
+nodes for USB Port A to the SpacemiT K3 device tree.
 
-> dt-bindings: phy: add spacemit,k3-usb3-phy binding
+Link: https://lore.kernel.org/r/20261105103125.2727341-1-chunyan.zhang@linu=
+x.spacemit.com
 
-[Severity: Low]
-The dt-bindings: prefix already indicates that this patch adds a binding, so
-the trailing word "binding" in the subject is redundant and can be dropped.
-
-> diff --git a/Documentation/devicetree/bindings/phy/spacemit,k3-usb3-phy.y=
-aml b/Documentation/devicetree/bindings/phy/spacemit,k3-usb3-phy.yaml
-> new file mode 100644
-> index 0000000000000..13fe7c95bf70e
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/phy/spacemit,k3-usb3-phy.yaml
-
-[ ... ]
-
-> +  ports:
-> +    $ref: /schemas/graph.yaml#/properties/ports
-> +    maxItems: 1
-> +    properties:
-> +      port@0:
-> +        $ref: /schemas/graph.yaml#/properties/port
-> +        description: Output endpoint to the USB Type-C connector
+> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/s=
+pacemit/k3.dtsi
+> index e89d2cc5ca8cc..26d7bdc5fde37 100644
+> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
+> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
+> @@ -687,6 +687,44 @@ gmac2_axi_setup: stmmac-axi-config {
+>  			};
+>  		};
+> =20
+> +		usb3a: usb@cad00000 {
+> +			compatible =3D "spacemit,k3-dwc3";
+> +			reg =3D <0x0 0xcad00000 0x0 0x10000>;
+> +			interrupts =3D <118 IRQ_TYPE_LEVEL_HIGH>;
+> +			interrupt-parent =3D <&saplic>;
+> +			clocks =3D <&syscon_apmu CLK_APMU_USB3_PORTA_BUS>;
+> +			clock-names =3D "usbdrd30";
+> +			resets =3D <&syscon_apmu RESET_APMU_USB3_A_AHB>,
+> +				 <&syscon_apmu RESET_APMU_USB3_A_VCC>,
+> +				 <&syscon_apmu RESET_APMU_USB3_A_PHY>;
+> +			reset-names =3D "ahb", "vcc", "phy";
+> +			snps,dis_enblslpm_quirk;
+> +			snps,dis_u2_susphy_quirk;
+> +			snps,dis_u3_susphy_quirk;
+> +			snps,dis-del-phy-power-chg-quirk;
+> +			snps,dis-tx-ipgap-linecheck-quirk;
+> +			snps,parkmode-disable-ss-quirk;
+> +			status =3D "disabled";
+> +		};
 
 [Severity: Medium]
-Does maxItems: 1 on ports fail dt_binding_check?
+Should usb3a specify phy_type =3D "utmi" like the sibling spacemit,k3-dwc3
+nodes (usb3b, usb3c, usb3d, and usb2_host)?
 
-ports references /schemas/graph.yaml#/properties/ports, which is an object
-schema rather than an array.  dtschema meta-schema validation rejects
-maxItems on node schemas, and it does not limit the number of child port
-nodes.
-
-ports also omits required: [port@0] and additionalProperties or
-unevaluatedProperties, so an empty ports node or extra port@N children still
-pass validation when orientation-switch is set.
-
-Since this PHY only has a single output endpoint to the Type-C connector,
-replacing ports with a direct port property (and updating allOf and the
-second example) avoids the wrapper; otherwise, drop maxItems and constrain
-required and child properties.
-
-> +
-> +  pinctrl-0: true
-> +
-> +  pinctrl-names: true
-
-[Severity: Low]
-Are pinctrl-0: true and pinctrl-names: true needed here?
-
-dt-schema automatically allows common pinctrl-* consumer properties even wh=
-en
-additionalProperties: false is set, so they only need to be listed when the
-binding adds specific constraints such as required pinctrl state names.
+The commit message states that the dwc3 core never parses phy_type, but
+dwc3_get_properties() calls of_usb_get_phy_mode(), which reads the
+phy_type property.  When phy_type is omitted, dwc3_hs_phy_setup() skips
+programming DWC3_GUSB2PHYCFG_PHYIF and DWC3_GUSB2PHYCFG_USBTRDTIM,
+leaving those fields dependent on reset or bootloader defaults.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-usb3-phy-d=
-river-v1-0-afedf9d632da@redhat.com?part=3D1
+river-v1-0-afedf9d632da@redhat.com?part=3D4
