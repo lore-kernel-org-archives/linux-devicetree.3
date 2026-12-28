@@ -1,56 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798422147;
-	b=hDX8sT2GuCSP9R1WF3UtFjvhQLulEoSeNJOmLoHzZ0CLe1jrW6MuJclRWfH9nAvkLrNf
-	 qXfNQ++MSJcvdCz5Nr5lGdcEyVf/BqqAWdgUZ18liYeHcJHrtgWRgwuLQ++a4iCqENiMX
-	 BT2MFDN0uRrJAoYKmKoWWGbLO1/sNUGFdkdyV9eM/9jYzXbay+AvEEiYY4uAxbHJJD6X8
-	 5MP2FHohCUMMafl01igpq9SA0j9El5z0k6PBR9EsK2t1xGiVi8nGSocSBzoBGPR3d3Ie/
-	 U84UnPLPwdLSnjHrJsM/4ywlRUtf0jw1T2+mtvfrHmodxwHD0hJ6aI7AJRKzAwJotEQ==
+	t=1798423134;
+	b=kt9NbQAmkEZyrnErCAN81bmn/kyJ+8fKuPSYCd1dOHPUbLx+84Ok+O9y3v/e9ycGO+Br
+	 sEzSOnXTlyQqWXQkGBbX3YrYyCtNvD2vuGEjS87o384t5WsOmqVaeOqi8XOkzAyi1hByB
+	 O/tGJHcdTd9wcpGCCyPNLZ9FMWPvIjwzQaR7UXQ7qVcK+tS2RfhdsQq7p5D0cAgO+5Eyx
+	 COEdQsfSaAHGAFQU/VwRNkn9oEQtcFRN2LBpcBJYH1rCiBDNPsKjKHiU4+6tLqwTNufJ9
+	 EtHwEChT5Hhagk05aCWTC/4ktzBbV26IypfMLSdkc9EByfKB47p1rzLjJG2l7uO71ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798422147;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/JWy8+TLV1KqeB20s6mcM10gT06LbC/njr+RCEz3EZY=;
-	b=i3IkVMXyxUXFi61L3wadCdnkaExGLbNEVcIt/RMliJAquobEw1WMZJZe0TFItpUEiFKS
-	 ulWudslRUV5I8edXx67hVl0JcplK814oL8GOUyf+yWBHOHu8QECu5MTcZJnAgvA4XDAJr
-	 EJ2AUZk6G/UJNzunNGnJOczx+MuiqSNphVbHOQD8iToCveG5AMqkdRmERPMe/UgCIMHfl
-	 0ySC+289LUvRBSiLYvmbqv8sa9otje2ZoogZadlShhiPMziEMBHwnNEruTdFAipHKgTkX
-	 Dh/r1g9yxkde86/YCpxNKqGfWs6mJQx3kgTzGuN3ynQB/PeAUWkt1b8lGndEuauDkMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798423134;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ecdB4gCyqlKecVFtQqwH7undzxnHVE/IIR/Sms0EXQU=;
+	b=tCOw5COD/Zy/vvXzkQ79UDumWVmbY7SKr1q+/dc/gXdE9B6wz5m2F3kZDls10LDNx9j3
+	 9/xhYQfll90wS4t6pcCqtCauUM1fewH7w2KMmEwNhBbv0KioHUXBhWtxFG+GNf3iOOW7G
+	 CizwGIYTpwmn48AP7VZ310/Y9a6hP7nmmo/FRieBJPJBnezBAMJe1nNrFSj5NyywQIqFB
+	 8QpUPMIOHr8nUU42HWXpnBo4guexXn2d6/+M4HYP7CCLn9rU3ZaYP24JDyxZMDi16L5xR
+	 HW+mUje7DWVQjUoKDQAP/tYUTQdEJOFJkrPbSjOQUJ+q4B+b7grMMc915+jz+V74DHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQjOzfIR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TWvZJbyG;
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E04E606A31F;
-	Mon, 28 Dec 2026 01:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55FB9606A32A
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 01:58:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55FB9606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQjOzfIR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60A0B1F000D9;
-	Mon, 28 Dec 2026 01:42:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798422146;
-	bh=/JWy8+TLV1KqeB20s6mcM10gT06LbC/njr+RCEz3EZY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NQjOzfIRi2qmBfH5Gc2hRzTJ7YWcT5od61+usiERarho3LaQxz5J7T9yq+pDFcvFT
-	 76dKd9U97HjD+FTwKiAIgHsmWGuDDP8/SPDDsbmay5Frgq5a92LLEzRZI9jlD/fL4x
-	 rdLy9TvSqJFUsCOXWFvdZc8vI6ft6TgHHS1rvFAmHohiC6peX7TWAnFRVfftbaaoWd
-	 3Kh0HH5nCj1Z/EIiBQcZZLPNXGa5aD3gIT6z6gxyKQhl+uR7w/V/8gD0vxYfo2nsv4
-	 h5TvYue2Ki7tVQlHpWIleglwsKdAS3B0ILSsqvCyV0yBXtnEqpLxqocve5yfUdCUZ0
-	 ZoHFdSkXvo60g==
-Message-ID: <sashiko-outbox-289919@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/7] media: sophgo: Add SG2000 ISP RAW capture driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shuwei Wu" <shuwei.wu@mailbox.org>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, lee@kernel.org
-In-Reply-To: <20261228-sg2000-camera-v1-5-f5e7c5b5377e@mailbox.org>
-References: <20261228-sg2000-camera-v1-0-f5e7c5b5377e@mailbox.org>
- <20261228-sg2000-camera-v1-5-f5e7c5b5377e@mailbox.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TWvZJbyG
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-5604f82e240so68381781cf.0
+        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 17:58:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798423133; x=1799027933; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ecdB4gCyqlKecVFtQqwH7undzxnHVE/IIR/Sms0EXQU=;
+        b=TWvZJbyGFkalDRgKW12xXJPHp0XsMSjZmNSVwKeESJHirMDchRPqZkG8uexP10k3dn
+         nQ9HwoKj29HwcxTll6EWxSG0JGwSKUkAY2yw9t2iD9sqx1Y2bB6BYQThboP/I6NVF+NR
+         ZGtydrrD+jnV5oUANqjZ+KZYa+m/fpkd4vqOPNrO6F4e0uRdtxQLtP3Upnu515Vfirvz
+         1SVDUQqpkNQWi7v/Ig5LlDNh0/i3ufD+UfH7CvwVKn6R2FEzNk+YEK6ov/pqjOU2fG1x
+         6q1oa2m5ZSg3g3wq8Gq/arcNERvel5Cx7NkOe87TL800XPN3TuHIJZmYhc325SH3lztR
+         Kdrw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798423133; x=1799027933;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ecdB4gCyqlKecVFtQqwH7undzxnHVE/IIR/Sms0EXQU=;
+        b=a+bS/u57GXErRmJ+N0JdCYaZIOlh0O7LCH7HwgNAkH8lUTS3pO/O663mVKX9Tr0NpD
+         jh2izzpobeQhFYxvdEIgx/NTq2tkEIr1Hj0uPfs6GeAsuTmyChxkxNQG42LFZ62dUVX5
+         L2tgnVX26kqEjkfiS4Jgg+EbtaC4MSnWsYPDsm3+GVweg2nq5XS/+K4I4kexk0pj/DdS
+         cnPHsJENhi23Kuo2aBfB23cRTNcniuVshty4GIkfahwNenID+UtIsjVds53bDutaTSYo
+         mOKL3ZuegWpMpdGWCJu+ciFdNhZso3LZqb1VncgXoJ9AvCmtIOIpNLXuG4AD2M+Fqsw5
+         yN8A==
+X-Forwarded-Encrypted: i=1; AL+hErFp/yKjy2cWdcOJDpgIWgOCdlbVZvVT3wIKBWht2XeTKfrKHEjztdvIJ6DFf44+Jk927xR1BzMO5mu9@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPuOZju9AMqqe8h6IAKCCG9YlM+VI8dmmhN0D3xDJWb34Lmf4o
+	OIRS1olZi3fMp7WdEWpjhb75UE1BPirsJBAB74g/0MfWsBqhQX6t2/l/
+X-Gm-Gg: AZFdTZcB2v0l17ZFZikICRfsi0h+1sr64PTnV8eXg4kMD8R8CVd9gh7D3TW0KYl4Lod
+	+t9afo40rBl3O6RiZmfRtPpwVN+RyXUrIMykOW7PAhJrdQ4yRy4eBa0rDJjgHwrTGKsUoHJeM7E
+	oyN6ONnIlLcwmc1XsZni1uRtE0Kj4THI5XfojduV3pbilt/75dN5Y5e115Yc15r3zHU/nVmBKjD
+	vYxPfia0Vkjc++nD8DKOGC/w+vasheeXYqwblvTZtNNx2Xh1ZNM1VZTuloNtXlY+aNpnXgfjHS3
+	OXY8drnndJtfnTR+tvkPBN9iA6CV5K6bv/6o0xq6tL2/k+SR6lwjTN/xI7aFMDmVcxOvcX8Avpe
+	q1fzQ8OqkViRgYAPyBaNOfr1idGvkvB5C7MZrMncc2kqXSA6YqzPTxuL9k4Cu5XK7oU2x1Zei6T
+	DTu/p4KpVJOgrOwR458+Ku9cuFeOPHkW4BaOIY3amwJlNElB7Ay2JCGGcD3JXMbdaDQAR//q72U
+	v/NC3eCn5DMwCj7/kY7ALAlZ3h8xZP4GPu2Zcu5ySfXmqVDOnBdQZPR1Wg/ax0sFSsqxbteShw0
+	G3xqOX4c9nf8yg/fJgps/HB3bkl91o5NCyCysqRTCG36HiYi6qPy5jWOHKx15/0+WicTPKGLDwE
+	suNB6s70LjentMas9Pelw4NRGJMty/0C8gjB+zdti1RPPHqTY8wo=
+X-Received: by 2002:a05:622a:4c85:b0:560:8fd8:9375 with SMTP id d75a77b69052e-5608fd8a026mr295044911cf.41.1798423133271;
+        Sun, 27 Dec 2026 17:58:53 -0800 (PST)
+Received: from localhost.localdomain ([2600:4040:203c:a500:1016:a66c:3ddd:3b5])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a63cc22sm215812641cf.9.2026.12.27.17.58.51
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 17:58:52 -0800 (PST)
+From: Pengfei Zhang <zhangfeionline@gmail.com>
+To: Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: sashiko-bot@kernel.org,
+	Johan Hovold <johan@kernel.org>,
+	devicetree@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	selinux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	zhangpengfei16@xiaomi.com
+Subject: Re: [RFC PATCH 0/4] of: Create the sysfs files of properties on demand
+Date: Sun, 27 Dec 2026 20:58:50 -0500
+Message-ID: <20261228015850.64081-1-zhangfeionline@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261227145429.71634-1-zhangfeionline@gmail.com>
+References: <20261227145429.71634-1-zhangfeionline@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,255 +108,85 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 01:42:25 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] media: sophgo: lockless remote pad lookup and UAF in capture
-  streaming ops
-- [Medium] media: sophgo: incomplete front-end stop and idle check
-  during stream quiesce
-- [Medium] media: sg2000-isp: unregister async notifier before capture
-  video devices
-- [Low] media: sophgo: mix goto and scoped_guard() in
-  sg2000_capture_start_streaming()
---
+Sashiko has commented on all four patches [1]. Most of it is right.
+One answer for all of them, since some points come up for several
+patches. What I changed will be in v2.
 
-commit 6c193c05b5bb61df04eb4f03a9ccf3574f252650
-Author: Shuwei Wu <shuwei.wu@mailbox.org>
+1. readdir calls populate() again for every getdents() and for every
+   later listing (patches 1, 2, 3)
 
-media: sophgo: Add SG2000 ISP RAW capture driver
+True. KERNFS_LAZY_DIR now means that the directory may lack files.
+sysfs clears it when populate() has created all of them, and
+kernfs_invalidate_lazy_dir() sets it again. A directory that has
+been listed once is then listed, and looked up in, without the
+callbacks and without the mutex. The biggest node of the tree of a
+phone, __symbols__ with 1540 properties, on a kernel without debug
+options:
 
-This commit adds a V4L2 and Media Controller driver for the RAW capture
-front ends of the Sophgo SG2000 ISP, exposing two video capture nodes for
-FE0 and FE1 that write linear Bayer RAW10 input to memory as packed
-RAW12P.
+              listing it again   lookup of a name that is not there
+  mainline         116 us                  1.4 us
+  this RFC         695 us                  4.7 us
+  with that        126 us                  1.4 us
 
-> diff --git a/drivers/media/platform/sophgo/sg2000/isp/sg2000-isp-capture.=
-c b/drivers/media/platform/sophgo/sg2000/isp/sg2000-isp-capture.c
-> new file mode 100644
-> index 0000000000000..259780b682c58
-> --- /dev/null
-> +++ b/drivers/media/platform/sophgo/sg2000/isp/sg2000-isp-capture.c
-> @@ -0,0 +1,637 @@
+The first listing, which creates the files, takes 538 us, 198 us
+without the series.
 
-[ ... ]
+2. A concurrent readdir can see KERNFS_LAZY_DIR before kobj->sd
+   (patches 1, 2, 4)
 
-> +		if (frame_done) {
-> +			if (cap->stopping) {
-> +				complete(&cap->last_frame_done);
-> +			} else {
-> +				if (cap->frame_error)
-> +					state =3D VB2_BUF_STATE_ERROR;
-> +				done =3D sg2000_capture_finish_frame(cap);
-> +			}
-> +		}
+I could not trigger it, but nothing orders the two stores for a
+reader that tests the flag without a lock. sysfs_create_dir_ns() now
+sets the flag with the mutex held that the callbacks take.
+sysfs_remove_dir() clears kobj->sd with WRITE_ONCE(), for the
+READ_ONCE() in sysfs_create_lazy_priv_bin_file().
 
-[ ... ]
+3. Lookup and readdir change the times of the directory, and
+   kernfs_invalidate_lazy_dir() does not (patch 1)
 
-> +static void sg2000_capture_quiesce(struct sg2000_capture *cap)
-> +{
-> +	unsigned long left;
-> +
-> +	scoped_guard(spinlock_irqsave, &cap->qlock)
-> +		cap->stopping =3D true;
-> +
-> +	left =3D wait_for_completion_timeout(&cap->last_frame_done,
-> +					   msecs_to_jiffies(SG2000_EOF_MS));
-> +
-> +	scoped_guard(spinlock_irqsave, &cap->qlock) {
-> +		cap->stopping =3D false;
-> +		cap->streaming =3D false;
-> +		sg2000_isp_fe_stop(cap);
-> +		sg2000_isp_top_stop(cap);
-> +	}
-> +
-> +	synchronize_irq(cap->isp->irq);
-> +	if (!left)
-> +		sg2000_isp_fe_recover(cap);
-> +}
+True for a directory that has iattrs. The times now follow the files
+of the owner and not their kernfs_nodes: kernfs_invalidate_lazy_dir()
+updates them, and creating a file in a lazy directory does not. With
+that mtime changes exactly when it does on mainline, for lookups,
+listings and for properties that are added, updated and removed.
 
-[Severity: Medium]
-Can CSIBDG be disabled mid-frame and left busy here when stopping a
-stream?
+4. KCSAN and kn->flags (patch 1)
 
-sg2000_capture_stop_streaming() calls sg2000_capture_quiesce() before
-v4l2_subdev_disable_streams(), so upstream frames keep arriving.  When
-frame_done fires with cap->stopping set, sg2000_isp_capture_irq() wakes
-the waiter without calling sg2000_isp_fe_stop():
+kernfs_lockdep() and kernfs_ns_enabled() read the flags without a
+lock today, and __kernfs_remove() sets KERNFS_REMOVING with
+WRITE_ONCE() on a node that is in use, so I think that this is not
+new. I can mark the two readers if that is wanted.
 
-CPU0                               <hardirq>
-sg2000_capture_quiesce()
-  wait_for_completion_timeout()
-                                   sg2000_isp_capture_irq()
-                                     complete(&cap->last_frame_done)
-  (scheduling delay > VBLANK)      /* CSIBDG still enabled, next */
-                                   /* frame starts               */
-  sg2000_isp_fe_stop(cap)          <-- stops CSIBDG mid-frame
-  synchronize_irq()
-  if (!left) /* false, skipped */
+5. A lookup miss takes a global mutex and walks the properties, and
+   the mutex is held while kernfs_remove() waits (patches 2, 3)
 
-Because wait_for_completion_timeout() returned non-zero,
-sg2000_isp_fe_recover() is skipped and SG2000_CSIBDG_CH0_IDLE_STATUS is
-never checked before freeing cap->scratch and returning VB2 buffers.
-This can leave the channel wedged or allow active DMA to outlive buffer
-teardown when the other channel keeps runtime PM active.
+With 1., only for a directory that may lack files: one that was not
+listed since its last change, or that has a property hidden by a child
+node. And a miss leaves a negative dentry. The wait in kernfs_remove()
+is for readers of that one file, and kernfs holds the active reference
+only around ->read(), which is a memcpy() here; it copies to user
+space afterwards.
 
-Calling sg2000_isp_fe_stop() directly in the cap->stopping branch of
-sg2000_isp_capture_irq() and calling sg2000_isp_fe_recover()
-unconditionally after synchronize_irq() (it already returns immediately
-when idle) would close this window.
+6. An update that only changes the case of the name on SPARC skips
+   the warning about a hidden property (patch 3)
 
-[ ... ]
+Right, it has to go through __of_add_property_sysfs().
 
-> +static int sg2000_capture_start_streaming(struct vb2_queue *queue,
-> +					  unsigned int count)
-> +{
-> +	struct sg2000_capture *cap =3D vb2_get_drv_priv(queue);
-> +	struct sg2000_isp *isp =3D cap->isp;
-> +	struct media_pad *src_pad;
-> +	struct v4l2_subdev *src_sd;
-> +	int ret;
-> +
-> +	src_pad =3D media_pad_remote_pad_unique(&cap->pad);
-> +	if (IS_ERR(src_pad)) {
-> +		ret =3D PTR_ERR(src_pad);
-> +		goto err_buffers;
-> +	}
-> +	src_sd =3D media_entity_to_v4l2_subdev(src_pad->entity);
-> +
-> +	ret =3D video_device_pipeline_alloc_start(&cap->vdev);
-> +	if (ret)
-> +		goto err_buffers;
-> +
-> +	ret =3D sg2000_capture_alloc_scratch(cap);
-> +	if (ret)
-> +		goto err_pipeline;
-> +
-> +	ret =3D pm_runtime_resume_and_get(isp->dev);
-> +	if (ret < 0)
-> +		goto err_scratch;
-> +
-> +	ret =3D v4l2_subdev_enable_streams(src_sd, src_pad->index, BIT_ULL(0));
-> +	if (ret)
-> +		goto err_pm;
-> +
-> +	reinit_completion(&cap->last_frame_done);
-> +	cap->sequence =3D 0;
-> +	cap->frame_error =3D false;
-> +
-> +	scoped_guard(spinlock_irqsave, &cap->qlock) {
-> +		dma_addr_t addr =3D sg2000_capture_next_buffer(cap);
-> +
-> +		sg2000_isp_top_start(cap);
-> +		sg2000_isp_fe_start(cap, addr);
-> +		cap->streaming =3D true;
-> +	}
+7. The locking contract of the callbacks (patch 2)
 
-[Severity: Low]
-This isn't a bug, but sg2000_capture_start_streaming() mixes goto-based
-error unwinding with scoped_guard().  Using explicit
-spin_lock_irqsave()/spin_unlock_irqrestore() (or converting the whole
-function to scope-based cleanup) would match the cleanup API convention.
+Right: "needs no lock of its own" was wrong. The kernel-doc now says
+that the callbacks must not take a lock that is held around
+sysfs_update_priv_bin_file(), and that what they pass as priv must
+stay valid until that has returned.
 
-[ ... ]
+Tested again as described in the cover letter: the OF unittest, 55
+million changes in 5 minutes against readers with KASAN, lockdep and
+kmemleak, failslab, lookups racing with the addition of a property
+(0 of 3000 miss), W=1 builds for arm64, powerpc and sparc64, sparse.
+No reports.
 
-> +static void sg2000_capture_stop_streaming(struct vb2_queue *queue)
-> +{
-> +	struct sg2000_capture *cap =3D vb2_get_drv_priv(queue);
-> +	struct media_pad *src_pad =3D media_pad_remote_pad_unique(&cap->pad);
-> +	struct v4l2_subdev *src_sd;
-> +	int ret;
-> +
-> +	sg2000_capture_quiesce(cap);
-> +
-> +	if (!IS_ERR(src_pad)) {
-> +		src_sd =3D media_entity_to_v4l2_subdev(src_pad->entity);
-> +		ret =3D v4l2_subdev_disable_streams(src_sd, src_pad->index,
-> +						  BIT_ULL(0));
+[1] https://sashiko.dev/#/patchset/20261227145429.71634-1-zhangfeionline@gmail.com
 
-[Severity: Medium]
-Can sg2000_capture_stop_streaming() dereference a freed src_pad and
-src_sd after sg2000_capture_quiesce()?
-
-src_pad is looked up before sg2000_capture_quiesce() sleeps for up to
-500 ms.  If sg2000-csi2 is unbound via sysfs during that window, its
-subdev and device memory are torn down before the cached pointer is used:
-
-CPU0                               CPU1
-sg2000_capture_stop_streaming()
-  src_pad =3D media_pad_remote_pad_unique()
-  sg2000_capture_quiesce()
-    wait_for_completion_timeout()
-                                   sg2000_csi2_remove()
-                                     sg2000_csi2_async_unregister()
-                                     sg2000_csi2_pm_disable()
-                                     sg2000_csi2_subdev_deinit()
-                                     devres frees sg2000_csi2_dev
-  src_sd =3D media_entity_to_v4l2_subdev(src_pad->entity)
-  v4l2_subdev_disable_streams(src_sd, ...)
-                                   <-- use-after-free
-
-Both sg2000_capture_start_streaming() and sg2000_capture_stop_streaming()
-also call media_pad_remote_pad_unique(&cap->pad) without holding
-isp->media_dev.graph_mutex (and before video_device_pipeline_alloc_start()
-in start_streaming()).  That walks cap->vdev.entity.links locklessly and
-races with media_create_pad_link() adding a zeroed backlink during async
-bind and __media_entity_remove_link() unlinking and freeing it on unbind.
-
-> diff --git a/drivers/media/platform/sophgo/sg2000/isp/sg2000-isp-dev.c b/=
-drivers/media/platform/sophgo/sg2000/isp/sg2000-isp-dev.c
-> new file mode 100644
-> index 0000000000000..338c0ea6bbf34
-> --- /dev/null
-> +++ b/drivers/media/platform/sophgo/sg2000/isp/sg2000-isp-dev.c
-> @@ -0,0 +1,472 @@
-
-[ ... ]
-
-> +static void sg2000_isp_remove(struct platform_device *pdev)
-> +{
-> +	struct sg2000_isp *isp =3D platform_get_drvdata(pdev);
-> +
-> +	sg2000_isp_captures_unregister(isp);
-> +	sg2000_isp_async_nf_unregister(isp);
-> +	sg2000_isp_pm_disable(&pdev->dev);
-> +}
-
-[Severity: Medium]
-Can unregistering the capture devices before the async notifier trigger a
-BUG_ON(!mdev) panic in media_gobj_create()?
-
-When no userspace file descriptor is open, sg2000_isp_captures_unregister()
-immediately runs v4l2_device_release(), which unregisters the capture
-media entity and clears vdev->entity.graph_obj.mdev to NULL.  Because
-isp->notifier is still registered until sg2000_isp_async_nf_unregister(),
-a concurrently probing upstream CSI-2 subdevice can bind in that window:
-
-CPU0                               CPU1
-sg2000_isp_remove()
-  sg2000_isp_captures_unregister()
-    vb2_video_unregister_device()
-      ...
-        media_gobj_destroy()       /* entity.graph_obj.mdev =3D NULL */
-                                   v4l2_async_register_subdev()
-                                     sg2000_isp_notify_bound()
-                                       v4l2_create_fwnode_links_to_pad()
-                                         media_create_pad_link()
-                                           media_gobj_create(NULL, ...)
-                                           <-- BUG_ON(!mdev)
-  sg2000_isp_async_nf_unregister()
-
-If all async connections finish binding in the same window,
-sg2000_isp_notify_complete() can also register subdev nodes during device
-removal.
-
-Note that simply swapping the two calls is not sufficient while streaming
-is active, because sg2000_capture_stop_streaming() looks up the upstream
-subdev via the media link that sg2000_isp_async_nf_unregister() removes;
-active queues need to be stopped (or the bound upstream subdev tracked
-directly) before unregistering the notifier.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-sg2000-cam=
-era-v1-0-f5e7c5b5377e@mailbox.org?part=3D5
+Thanks,
+Pengfei
