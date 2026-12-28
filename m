@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798441823;
-	b=ug8zfYSLlSNiJ/G83D1pg5astRwgdBM+PHdkbyNrpA1cKvKemfmj7V2qAtkl5VcP7tLR
-	 yWIv9o28XuPWsMAYBQMO+1AtyJ0BK/LFM0Y0/8V1ms8/oSFz1eKEnZx2Wwzr1nYPkhzLk
-	 2anA3sDjE2oF9IU2UZuNFQjJq4edsVv6wPjEPF9KTdPeiyCHRwEu7GPVcPI0Gg8BHyMTN
-	 KxCAE0GIQOtIrIdq/ba0uuqrnh/p5coK5R2Ud3jT6Ur2xXHqiFcn31J6uhlzoVooN40k9
-	 XHT8iOOxdwIau21HPm90db3ZXZg0+Bu10BxG7/A678+3MNrQTQQK3NzJb8OA/NRfdXw==
+	t=1798442524;
+	b=47zAL5mdhg0LUQMaJYOG1lmLyU88bRZMaVTZFmMVDNmmqx9i0Uj44/PdlMc7mEAKOVhH
+	 ukwjVLs/53vET3R9R7/xCQ87keok02rY4ZXIa1YlAY3yeeK3WmYzgb6DdI63r1XinDwpZ
+	 iWF0iluASlvNZ7kO3LvY5I7A26Kt6yE7lCIJknF4C4ImiopRt65Vruxm3EBtmfuCCZDu2
+	 +f51FFU5J1Qn8uPvWjIdArR2SlMGYBXKiYKQX3wBYJ6X2DeDXS0yCgz7l2AJ/zuBTu+B8
+	 kL+ltn3eM14irJ5QsymNgQ5eDKz4W19nbmsy944ZYTwyTX0j8Nkgslb1W3p42w1t7+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798441823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798442524;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=H+cLmQmNB4HIt83CKky83usi6dM+9z0eTM7GIldlLoU=;
-	b=YGOPCRHvV9y7pnqTPT2kGB0hzN44l9uikGR6Cni8cEI9OV8YWqaoVOpn9CREqfEC1kNR
-	 U6tH2BBd+G8QsV7rEDyUl7W7q+jHU6jycAZMT5ozLo0aoGZ9QHsiMJ0nE8L0DaWbe8agx
-	 nCXN1SOqisN7DwAakoZafmDACke1e0YaETHjNxuDplO+db5HsHneyAUb6MewjExBmJK8T
-	 Xkjwdl4UawzLkXO9ZEH7UQz5cQ70JkqNqCP7QyWPl7KUBoSlcOjFmYZmtkfHwdoBDAFpp
-	 MNj8NK0ZDVrM2Be4guKT8fsHva3eqw/GOM6512EMS6Rr11Rp8IHj9kX2O0jYnQfNmnw==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=2soFUO/3q0FaI/3R71ZPFOyf9KvmlD8HWTZmURrrQTA=;
+	b=IWb7qhIHQ5Ph5K6SZ7Dti9eRwswZEI9fJ0uxLLg/zTrHtbJgoFCk0UN3f20U8YtPFHTa
+	 cp0QM/25/MgwpgbpzBCARzZFM8CJi+/M/ugjx3tuT1Tk7Btv/tXoWSo8NXPZqO2K4U079
+	 5CiOYBlMa66eZ8VVYCLgH3YLZlJMNq9oHJisLc/Lj2v4U5fW6XHNWjfk+CRSRe3QIbmS8
+	 zVlh/OX98Se6MEdk4msf/wbcOJlVp/6B3FMejXgJWf24s7wh1JTkjhSo/4F2Xj/GofbRD
+	 SkzxVJXZ82cgVWXiGg6iGRceOtF4LDWGWsSvKY8arW/Jb8pK7ADkjOfyTyHe6PyI9tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHFqeDK1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+eSNlJ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D74606A31F;
-	Mon, 28 Dec 2026 07:10:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FBA606A682;
+	Mon, 28 Dec 2026 07:22:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHFqeDK1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 360901F000D9;
-	Mon, 28 Dec 2026 07:10:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+eSNlJ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5EDF1F000D9;
+	Mon, 28 Dec 2026 07:22:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798441822;
-	bh=H+cLmQmNB4HIt83CKky83usi6dM+9z0eTM7GIldlLoU=;
+	s=k20260515; t=1798442524;
+	bh=2soFUO/3q0FaI/3R71ZPFOyf9KvmlD8HWTZmURrrQTA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AHFqeDK1XHjiQGoishTUPj2d/N8bhJP9Q7MqjicbII5vLS6J/EWXbyRvlbuebACEL
-	 +Mhl9E+CLMuG7OSo7fkHSqMAO6OxJozPgNAqZi/1MY1A+UkVZBdFktvuOzz/NhE8yz
-	 c+XQEQ34FpV72wZx7eMT2pladq83E5KcjcGJ0dLQ/nJjrin2uoakyRYhHaTdJwTCpS
-	 7YvJ/MLE8MnuSsA60V/k7kGrKOafGrpUH95rT5Ro5ubtf7zxWvVYutjpkvP3a5EJAA
-	 4dw+B1yceML+Evp0Oq4MZoJ6LaqNbb4KvhAjla+Kw+x/ejfE7ZRVCRRNSfJepDdE2I
-	 n0RVVPH4wc3Bg==
-Date: Mon, 28 Dec 2026 08:10:17 +0100
+	b=Y+eSNlJ5YLzwq+xZr4TtEF+tZxoP59R7qUUxrcPfsX7I4y7vfGGvdjHC0bXGrSd6v
+	 0slUToK6+R1HsTQk5J3o8aftQ94lSaVvLUFsbYSh5K5OGAzNTwjrvgeDhHjqPCSR7s
+	 RIELPfxsOB3usGpS/yuWW/dKXl+zOBqRNYX5W+BCm35CD93/X/hMAbemq6A2MZ4Yl0
+	 DLGInXYR9ozSCmhNWsJFxiKWmzA5ZSQctaRunzdAFfVF4y4pW4O5gZZymCU9HnoBMz
+	 x3iPqlWVyc+mJZ3k8EfEF1agf9fHgE+4VrEWKfpnB6uNwQS6n7UKXFnPK1/kiG7iTp
+	 jV50GHQrsa9cA==
+Date: Mon, 28 Dec 2026 08:21:58 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: "Tsao, Bruce" <Bruce.Tsao@analog.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, 
-	"Hennerich, Michael" <Michael.Hennerich@analog.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	"linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>, David Lechner <dlechner@baylibre.com>, 
-	"Sa, Nuno" <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	linux <linux@analog.com>
-Subject: Re: [PATCH v2 1/4] dt-bindings: iio: dac: adi,ad5758: add AD5413
-Message-ID: <20261228-rich-opalescent-yak-bad6e8@quoll>
-References: <20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com>
- <20261220-ad5413-upstream-v2-1-d4ec64d1431c@analog.com>
- <20261220141417.1f5cf5ad@jic23-hlaptop>
- <DS2PR03MB8418C5B40405AB8EC639528AFB27A@DS2PR03MB8418.namprd03.prod.outlook.com>
+To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
+Cc: emcp@enser.io, Sebastian Reichel <sre@kernel.org>, 
+	Hans de Goede <hansg@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, Purism Kernel Team <kernel@puri.sm>, 
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 4/6] dt-bindings: power: supply: max17042: Add a
+ temperature io-channel
+Message-ID: <20261228-ordinary-prawn-of-luck-6a8e7d@quoll>
+References: <20261224-b4-max17042-v2-0-56e1d576995b@enser.io>
+ <20261224-b4-max17042-v2-4-56e1d576995b@enser.io>
+ <796e7bed2f9c5e241c887526f1bc05f277be5453.camel@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,53 +65,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <DS2PR03MB8418C5B40405AB8EC639528AFB27A@DS2PR03MB8418.namprd03.prod.outlook.com>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <796e7bed2f9c5e241c887526f1bc05f277be5453.camel@linaro.org>
 
-On Wed, Dec 23, 2026 at 11:38:02AM +0000, Tsao, Bruce wrote:
-> On Sun, 20 Dec 2026 14:14:17 +0000
-> Jonathan Cameron <jic23@kernel.org> wrote:
-> 
-> > The addition of all these supplies made me wonder.  How as the ad5758
-> > powered?  Answer seems to be that it is an old binding from the text
-> > file days and we weren't too careful around supplies.
-> >
-> > If these are actually required for the older part, let us fix that up
-> > first in a precursor patch.  Given I doubt we have any users in tree
-> > I'm fine with annoying those out of tree with warnings.  So make them
-> > required if they are in practice required for that device to work
-> > (some might be optional, I haven't checked beyond looking at the block
-> > diagram in figure 1 of
-> > https://www.analog.com/media/en/technical-documentation/data-sheets/ad5758.pdf
-> >
-> > That should reduce the rules that you have to apply a bit.
-> 
-> Thanks. For v3 I am moving the supplies to a precursor patch for the
-> AD5758, as you asked. From the data sheet, AVDD1, AVDD2 and VLOGIC are
-> needed, so those are required. AVSS can be tied to AGND only for a
-> unipolar current output, so avss-supply is required for the voltage
-> output and for the current ranges with a negative lower limit. There
-> are no in-tree users of adi,ad5758, so I expect only out-of-tree device
-> trees to get a warning.
-> 
-> Two questions before I continue:
-> 
-> 1. reset-gpios polarity. The AD5758 driver uses its own convention: it
->    requests the line high, then sets 0 and 1, so the flag 0 in the
->    example means that a logical high releases reset. The AD5413 uses
->    the reset framework, where the flag describes the asserted state
->    (GPIO_ACTIVE_LOW). For v3 I documented both. If the AD5758 also
->    moved to the reset framework, as suggested for patch 4, then as far
->    as I can tell a device tree with the old flag 0 would hold the chip
->    in reset without any warning, and dtschema cannot check the flag.
->    Is that acceptable for the AD5758, with the binding asking for
->    GPIO_ACTIVE_LOW from now on, or would you rather keep the legacy
->    GPIO path for it?
+On Sat, Dec 26, 2026 at 07:37:34AM +0000, Andr=C3=A9 Draszik wrote:
+> On Thu, 2026-12-24 at 03:28 +0000, Erik Peterson via B4 Relay wrote:
+> > diff --git a/Documentation/devicetree/bindings/power/supply/maxim,max17=
+042.yaml
+> > b/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
+> > index 2d9bad1c658c..44ae3bc07844 100644
+> > --- a/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
+> > +++ b/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
+> > @@ -43,6 +43,15 @@ properties:
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Resistance of rsns resistor in mic=
+ro Ohms (datasheet-recommended value is 10000).
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Defining this property enables cur=
+rent-sense functionality.
+> > =C2=A0
+> > +=C2=A0 io-channels:
+> > +=C2=A0=C2=A0=C2=A0 maxItems: 1
+> > +=C2=A0=C2=A0=C2=A0 description:
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ADC channel that measures the battery's=
+ thermistor, on boards that
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 wire the thermistor to an ADC instead o=
+f the gauge.
+> > +
+> > +=C2=A0 io-channel-names:
+> > +=C2=A0=C2=A0=C2=A0 const: temp
+> > +
+> > =C2=A0=C2=A0 maxim,cold-temp:
+> > =C2=A0=C2=A0=C2=A0=C2=A0 $ref: /schemas/types.yaml#/definitions/int32
+> > =C2=A0=C2=A0=C2=A0=C2=A0 description:
+> > @@ -67,6 +76,9 @@ properties:
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Voltage threshold to report batter=
+y as over voltage (in mV).
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Default is not to report over-volt=
+age events.
+> > =C2=A0
+> > +dependentRequired:
+> > +=C2=A0 io-channels: [ io-channel-names ]
+> > +
+>=20
+> Adding the reverse (io-channel-names: [ io-channels ]) as well would reje=
+ct
+> a stray io-channel-names without io-channels (similar to e.g.
+> maxim,max8903.yaml)
 
-You cannot change the semantic of existing reset GPIO handling in the
-driver, because it will break all users.
-
-New device however should be handled in the correct way respecting the
-true polarity (vs logical state of the line).
+It's already done, no bindings need that.
 
 Best regards,
 Krzysztof
