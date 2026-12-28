@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462212;
-	b=vNyLOvKsimqzoe90ZIYRsJwOr3V32J9aqix99W+bX0yg/7LeB4aK3VDMyldGhKQdMGT1
-	 1e3lNR9b5LNPY8BOo4RK4T8ObY1VlWKScmLn2xbwRAKCSZKrwR9ybnhAZz+y34oHYNxOK
-	 y4mh9SATRFXMIjFgeSm6SqQGkYYVoFRVu3gPBapbvd4KrnztIQRP0iS88mShh2csh5fFz
-	 hMIw6Zwgsi6Iv2qzVF6u0ttopSx8GBgjfEQoUpkR+f8E+fREtBwIXx0tD0FaQz5QiyqUu
-	 VkZ/lUBgQ/4r5nTkOsIoeBdXiw50IP7buy1j/olWSZUCUIQ2FQ7iKHH3uTrK9gCl1uQ==
+	t=1798462238;
+	b=WUwuPOQ3uqUDZoMSFBEUQSKLOMwPsHYhfDfspdrxzQc791G4ztCRDaiijiUQ7AZS2SAk
+	 Jl1QuUdSKxijRnnkNXt9QhTuUL6bRuzNqqdJ9PJ8rJudOzd/dgvxJZROEAJE9EjKnxIlP
+	 zzPGj4za5z9nJP5jSKgiWHQYJ/K6i9hDNVW64+A9sMsKnELx6qDNHkjmoYyXY6AUAiwrp
+	 d48MQTj0XLOFJgNO1Gy6D6QscYVTuiULU2A6hCFodTaxu8TNnI7Hsvmweh9s5AI8EB7vR
+	 5amcJWR0Rbi7dfH5ORMRkCrv5pj2Sc1vC3onY1P3waSdkbZUhSh3u9mM81R/utHvo6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462238;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=XvaBZWXMFm8GZ5YNVxxlovimFEEUIwgN0Y1xfPf0NaI=;
-	b=LWrcPi+7yl8ZekrkezVnQStFfwvLnCONGum1umndVbnPKKrJJB4WpiP335/UAGFWj9G5
-	 LWpeg/bVrh2l899txayJkjxmz2L3oe/EDjB2RsA3fDxTEl9KRU4ZRyb6mrDSX/zHwcgyW
-	 IzKiGAEQ05x5ka9sVNWk5+QSp0D8Ueh54/bc0UegI6DRmmBTWm+ZZov2wewFCl+EOtRJy
-	 HqQVrvH4WofCfrx161li3la9BvFnjaEXNsKJhau/knD/HuxUwzR7XR8FmsW0KcZI/ic2z
-	 4LF3jZFcLcDHs7+FV11hhqpWwSMLAO6dPkC5Hjw8BtHG8TCgsyqENAjxUHhrb9yLV5w==
+	bh=bZSaXkjxKPT8zYAn0D83riQS3FsfRY/4bNdIPyqHDfk=;
+	b=J41kiYtg3y25FOG5MD4bjgPo5sDAXYEIeSvrEwipwSJpGZK38XBQnQWa9yk1b3Ho8ZBc
+	 OFog8ITnHiWr/wvqRLtRJwgcdo21/1kXgjp12WSd4nYTtIrCzngajLeGMuY0thSHlt2UC
+	 skS36VBYw1qLrE0FCoeUSfsQ09AQoAKlI76t5dEkMju6fCVjbMkTLUonI0MhDRiHYnnhv
+	 dKNDBeu1zvsnw+Mggt0LS8nxOjF4lx6LwhuKNJAqG+03WJ+qbQCKCcouS3v5J0rTTpaTk
+	 VXlAQhS0acRDAXuL1DtPZOv2uZQQYHmxuwDPwo2wLOZczIT/Ra8Rc5F+jscmbwjVDwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJc2jo+i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N34qwniP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1640606A31F
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 12:50:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F9EA606A31F
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 12:50:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJc2jo+i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 613731F000D9;
-	Mon, 28 Dec 2026 12:50:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N34qwniP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73031F000D9;
+	Mon, 28 Dec 2026 12:50:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798462211;
-	bh=XvaBZWXMFm8GZ5YNVxxlovimFEEUIwgN0Y1xfPf0NaI=;
+	s=k20260515; t=1798462238;
+	bh=bZSaXkjxKPT8zYAn0D83riQS3FsfRY/4bNdIPyqHDfk=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=SJc2jo+i4LzfoQUSnniZfkzSqACJsmbxVfXGCdTxQljcNRJKhC4tRcre3fbsU/fyn
-	 poLug4vci2sPVfIuMBhlrFjO99hjH2qICx9YhtrOSbCjqJdtFw7eWfVxD5JKwS7PQJ
-	 3dYVUe/y8dT1vM4XN7vC4Lc6EDzrWCshYKWfvMhaprQF0KgsX16onFOQeluSuQd9UP
-	 QAWjA7WaYQkZXs7xU6ChNqiPU0cmSxkLfqy38oUflx/4t+dO64nODeuNy8fX5wJlth
-	 WzVkKkxFy8gnrlSDzWYRyCtNHWHXGYBYE//O89jqabt0tBvDeWwUMlB1Aufl6CSB5J
-	 N1GpWNJmB5wRw==
+	b=N34qwniPYPIyJmd0rvHigbd4UlXfbUUMAuJpNAb0kuvC5wx2arm3IHLf5WeVn8O3k
+	 dJAn73XahgUjL3/qxaJRmOYSuZqdHs8hHclcyU50nfhvH+vMNkNMdm9sHgKEhajSyq
+	 hFHG1BVgLkU5LeTv7Ze+gRA6FSen2fxqrV6geTcJgyuODvw3217AmXN6dbdTs4+6sV
+	 MybxX05I2q/ll8RghIIGMct9cUpregiiB3FbhqB52ZCwE3KXACuQZiwdpSH10xi0xi
+	 LBZSNR+AZVknj2PyhOPqhpvUZ/Xk0BlidKUD1I9NApWeaNqKtITBmhIwHzB8XmMVdL
+	 rBRSxn+wKx+yg==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,7 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/3] dt-bindings: vendor-prefixes: Add Aislpc
+Subject: Re: [PATCH 2/3] dt-bindings: display: panel: rocktech,jh057n00900:
+ Add Aislpc R36Max panel
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Chris Jean <gaarai@gaarai.com>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -66,22 +67,21 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org, 
  dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
  linux-rockchip@lists.infradead.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261226-r36max-st7703-v1-1-cf923fe4b369@gaarai.com>
+In-Reply-To: <20261226-r36max-st7703-v1-2-cf923fe4b369@gaarai.com>
 References: <20261226-r36max-st7703-v1-0-cf923fe4b369@gaarai.com>
- <20261226-r36max-st7703-v1-1-cf923fe4b369@gaarai.com>
-Date: Mon, 28 Dec 2026 13:50:06 +0100
-Message-Id: <179846220666.103090.17846600133109144060.b4-reply@b4>
+ <20261226-r36max-st7703-v1-2-cf923fe4b369@gaarai.com>
+Date: Mon, 28 Dec 2026 13:50:33 +0100
+Message-Id: <179846223331.103090.6686467249933278709.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
 On 2026-12-26 11:33 -0600, Chris Jean wrote:
-> Add a vendor prefix for Aislpc. The R36Max handheld game console is
-> sold under this name ("AISLPC R36MAX" in its sales listings); the
-> device itself and its box name no manufacturer.
+> Add the compatible for the 4.0" 720x720 Sitronix ST7703 based panel of
+> the Aislpc R36Max handheld game console.
 > 
 > This patch was prepared with an AI coding assistant (Claude Code,
 > Claude Opus 5.5); see the cover letter.
 
-This does not belong to commit msg, but changelog.
+You should not trust your LLM in such case.
 
 Best regards,
 Krzysztof
