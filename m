@@ -1,45 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462238;
-	b=WUwuPOQ3uqUDZoMSFBEUQSKLOMwPsHYhfDfspdrxzQc791G4ztCRDaiijiUQ7AZS2SAk
-	 Jl1QuUdSKxijRnnkNXt9QhTuUL6bRuzNqqdJ9PJ8rJudOzd/dgvxJZROEAJE9EjKnxIlP
-	 zzPGj4za5z9nJP5jSKgiWHQYJ/K6i9hDNVW64+A9sMsKnELx6qDNHkjmoYyXY6AUAiwrp
-	 d48MQTj0XLOFJgNO1Gy6D6QscYVTuiULU2A6hCFodTaxu8TNnI7Hsvmweh9s5AI8EB7vR
-	 5amcJWR0Rbi7dfH5ORMRkCrv5pj2Sc1vC3onY1P3waSdkbZUhSh3u9mM81R/utHvo6g==
+	t=1798462489;
+	b=eCT+i52eoD4SA7cZriAM8ruomEgrXttRq3EyRCHUkCK9hhZjbvz+Y4RrRWWpsiIX7Xn1
+	 4uPWergelJ9fh0XbcvdLFI2iA2VWPmep8B6CPA+fEoIr4cmeD3uJ+8HzfdZB/QZLi2kmt
+	 Amyq1fhJRLbIhO1dK9/pm8HC7eUq8NSoG9TAUuENZdK9W2ktSYyqAg0d9vCefLMbiKbuc
+	 mdzJ3MRny8J06484nomalShSggbGM4e8KXgCfTG3qEpQJixGarM1xzpMhxUmeOz7m2dFC
+	 jVmIo09DADSJvqLTsTNpbyuxfCZU7cbg/BmNKHUV8bIWf6t9sMJM1KK1Da9wPALTc0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462238;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=bZSaXkjxKPT8zYAn0D83riQS3FsfRY/4bNdIPyqHDfk=;
-	b=J41kiYtg3y25FOG5MD4bjgPo5sDAXYEIeSvrEwipwSJpGZK38XBQnQWa9yk1b3Ho8ZBc
-	 OFog8ITnHiWr/wvqRLtRJwgcdo21/1kXgjp12WSd4nYTtIrCzngajLeGMuY0thSHlt2UC
-	 skS36VBYw1qLrE0FCoeUSfsQ09AQoAKlI76t5dEkMju6fCVjbMkTLUonI0MhDRiHYnnhv
-	 dKNDBeu1zvsnw+Mggt0LS8nxOjF4lx6LwhuKNJAqG+03WJ+qbQCKCcouS3v5J0rTTpaTk
-	 VXlAQhS0acRDAXuL1DtPZOv2uZQQYHmxuwDPwo2wLOZczIT/Ra8Rc5F+jscmbwjVDwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462489;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ph0hD1rwzNfzVy/6zZvLoha58LMNOMqTvPQ6n53fB24=;
+	b=so8X+dQHgrcMEWLd/qvADwg4myNa1hKojgmsd0SA6XbuRsNkNBB6p4qP8zrFLj53dQCQ
+	 mQccEr14eLyrKLo952DUn/py0Fgj/30sZzcCUGfLsAZ1mLsmswt9tvYm3xvkhS4dYBC48
+	 jwJmZWsbVE+muaqybVNlUa+sQ7FUeRCqZ2GGVOFDyEmLmR5/XVWGfCEP7NxwYaDjJ6tj+
+	 701+xiLMf1zso5PzzppTh54UtnxJBQD0gyONxRSJE881KaeQQA7zn7n3b4xm+Krcovxjn
+	 mISejqEwfW7sM0uW8N9hmdJa4ru3eaVsndQlhxsEMxCx/C8XEqUc6evucLcnmG2p4+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N34qwniP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=FroH4Zvy;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F9EA606A31F
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 12:50:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3317A606A684
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 12:54:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3317A606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N34qwniP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73031F000D9;
-	Mon, 28 Dec 2026 12:50:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798462238;
-	bh=bZSaXkjxKPT8zYAn0D83riQS3FsfRY/4bNdIPyqHDfk=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=N34qwniPYPIyJmd0rvHigbd4UlXfbUUMAuJpNAb0kuvC5wx2arm3IHLf5WeVn8O3k
-	 dJAn73XahgUjL3/qxaJRmOYSuZqdHs8hHclcyU50nfhvH+vMNkNMdm9sHgKEhajSyq
-	 hFHG1BVgLkU5LeTv7Ze+gRA6FSen2fxqrV6geTcJgyuODvw3217AmXN6dbdTs4+6sV
-	 MybxX05I2q/ll8RghIIGMct9cUpregiiB3FbhqB52ZCwE3KXACuQZiwdpSH10xi0xi
-	 LBZSNR+AZVknj2PyhOPqhpvUZ/Xk0BlidKUD1I9NApWeaNqKtITBmhIwHzB8XmMVdL
-	 rBRSxn+wKx+yg==
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=FroH4Zvy
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=Ph0hD1rwzNfzVy/6zZvLoha58LMNOMqTvPQ6n53fB24=; t=1798462488; x=1799672088; 
+	b=FroH4ZvypP+l2pjyFRXgP4w3min/DsTb+ui9dWNvnwhTY23SR5r63VYo5WyuZCmF95XPgmSTgtm
+	zweBP3JpJXg4V2hWpiIlhvADomzQT+ha0y65hNZ+AbDIf7B68s/Y37b7OOOk7NQq0rfgjlTuvhCv4
+	yooEVwbBzzKrnD5e9spcs9pQeL6qPJgsoDffc1P8yMVeU8TNCmf4tqrIrYi5jP+Z7repVz1W+L8yr
+	VRe/Y1rnNIZxCcMrtZf371YjNpTM8UcmKEdzMxtZvjdYCQV5JhonkB9PL7bNlYbWthb1H61k+vIdx
+	TYzCEam2g03eZehAupRLcTfLWjbEE1tQ4Dog==;
+Date: Mon, 28 Dec 2026 13:54:37 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v2 11/11] ARM: dts: ti/omap: omap4-embt2ws: Add displays
+Message-ID: <20261228135437.4c17b08f@kemnade.info>
+In-Reply-To: <sashiko-outbox-290331@kernel.org>
+References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+	<20261228-b2-panel-via-bridge-v2-11-d33db8c0c0b5@kemnade.info>
+	<sashiko-outbox-290331@kernel.org>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -49,42 +63,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/3] dt-bindings: display: panel: rocktech,jh057n00900:
- Add Aislpc R36Max panel
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Chris Jean <gaarai@gaarai.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
- Purism Kernel Team <kernel@puri.sm>, Ondrej Jirman <megi@xff.cz>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261226-r36max-st7703-v1-2-cf923fe4b369@gaarai.com>
-References: <20261226-r36max-st7703-v1-0-cf923fe4b369@gaarai.com>
- <20261226-r36max-st7703-v1-2-cf923fe4b369@gaarai.com>
-Date: Mon, 28 Dec 2026 13:50:33 +0100
-Message-Id: <179846223331.103090.6686467249933278709.b4-reply@b4>
-X-Mailer: b4 0.17-dev
 
-On 2026-12-26 11:33 -0600, Chris Jean wrote:
-> Add the compatible for the 4.0" 720x720 Sitronix ST7703 based panel of
-> the Aislpc R36Max handheld game console.
+On Mon, 28 Dec 2026 11:45:32 +0000
+sashiko-bot@kernel.org wrote:
+
+[...]
+> [Severity: High]
+> Is GPIO_ACTIVE_LOW inverted for reset-gpios on both &dsi1/bridge@0 and
+> &dsi2/bridge@0?
 > 
-> This patch was prepared with an AI coding assistant (Claude Code,
-> Claude Opus 5.5); see the cover letter.
+> gpio1 pin 15 was previously hogged output-high to keep the bridges out of
+> reset.  In drivers/gpu/drm/bridge/tc358762.c, tc358762_parse_dt() requests
+> reset-gpios with GPIOD_OUT_LOW, tc358762_pre_enable() drives logical 1
+> while the bridge is active, and tc358762_post_disable() drives logical 0.
+> 
+> With GPIO_ACTIVE_LOW, tc358762_pre_enable() drives gpio1 pin 15 physically
+> low, holding both TC358762 bridges in hardware reset whenever either
+> display is enabled.  The other in-tree toshiba,tc358762 user specifies
+> GPIO_ACTIVE_HIGH.
+> 
+There is a fix in drm-misc-fixes but not in drm-misc-next. So this issue will
+go away by itself in the next version.
 
-You should not trust your LLM in such case.
+> > +		clocks = <&tc358762_refclk>;
+> > +		dsi-lanes = <2>;  
+> 
+> [Severity: Medium]
+> Can the 2-lane PLL error path in tc358762_pre_enable() leak ctx->regulator
+> and leave ctx->reset_gpio asserted?
+> 
+> Setting dsi-lanes = <2> exercises the 2-lane path added in commit
+> "drm/bridge: tc358762: Basic support for 2 lanes".  tc358762_pre_enable()
+> enables ctx->regulator and drives ctx->reset_gpio high before the
+> dsi->lanes == 2 block, whose early error returns skip setting
+> ctx->pre_enabled = true.
+> 
+> When the pipeline is later disabled, tc358762_post_disable() returns early
+> on !ctx->pre_enabled without disabling the regulator or deasserting the
+> shared reset GPIO.
+> 
+I had the impression that these problems already exist. But maybe I
+misread tc358762_post_disable()
 
-Best regards,
-Krzysztof
+[...]
+> > +
+> > +			display@0 {
+> > +				compatible = "epson,panel-bt200";
+> > +				reg = <0>;  
+> 
+> [Severity: High]
+> Does placing display@0 under bridge@0/spi while bridge@0 port@1 depends on
+> it break modular panel autoloading?
+>
+> tc358762_probe() registers the SPI controller with
+> devm_spi_register_controller() (creating child display@0) and immediately
+> calls tc358762_parse_dt() -> devm_drm_of_get_bridge().  If
+> panel-epson-bt200.ko is not yet loaded, devm_drm_of_get_bridge() returns
+> -EPROBE_DEFER.
+> 
+> That triggers devres cleanup -> spi_unregister_controller(), which
+> immediately unregisters and deletes display@0 before udev can read its
+> modalias to autoload panel-epson-bt200.ko, leaving both displays unprobed.
+> 
+hmm, shouldn't udev get an event about the new device, autoload the module.
+Ok, then, something must trigger the deferred probe again. Maybe do
+the two displays help each other here? That seems to be itchy.
+Never seen this issue in practice.
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Regards,
+Andreas
