@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462594;
-	b=dWyCdKCKOGwCG9bxYEsI/lDwuaqxvxOswV41E6wrkKuvP8/ORttXA6A8FlkdonpFazf2
-	 dE9dRmwG0u2QPfiF9D/gxXsLYBKX36IGNZVEUzQXKVphcU2vrsAfo9KITYAAvg00HhCWj
-	 xUCs5117G4tvizF6l5FTbw8JMB0914h7g078r6Pd/0kBUW2t9QzkaSq7thzgPoILDhc2R
-	 sD/sG4pzIOEEnWaEYg7LbCkxo4nMIPeZQWT3LoE+qIa4tvuWDpwWo/MieuG9oVaMlcKFV
-	 njZR2qPYJQ7CvKMqe0EtB8fLzOkB/BBncp+qmNOrD6jtxEN0znd3jJX2s+WT7vLiOqg==
+	t=1798462797;
+	b=K/nUGHLN3xxedgm+NW7HK8VuSl4ntIrdHhSyqVrD/a40mnBGqQrwSKginAqHEcKqt1hi
+	 4jU2yW/qWGlG5IfkUgKYXvCga3FRqK5EswwyPXCqY4kPrgg7T5vLuKdkVPaghFwY29AgB
+	 KoSfD+VeEVtV+9b4DqsSvhFc/fNpXCjUVSFzjrezjk6xLry2BOnlYc+0MD/BAb+kHSPZ1
+	 Hm/JzjLdwF7BLov9y0BY9se4+wOpdB3GJPE4hBOk7wW8z89QF+hKcPx/ct3uSxUf1Regf
+	 D3qosJB2gvmiQ6Tl8X754/fDjY2/X8pTf93pUGVBlzfWKPxW5rhDs/0lV/OG81ZYVeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462797;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=/NBLCqrkdvv7M2wL1skiYYsMKHjYRlhnGlsO8pHDi0Q=;
-	b=f7UMRRvvTgDCkgxE05BdkL28GE6ypL51kGDsnbSKn7OGVkmqCS72Tc6ykQXwwhR/c7dF
-	 8AU/TPcVSYQMq8a/jh3miaZbv1dCXdf9ldiboZCXTSFMJrB1SmRgSKASUsp2pyoECu0E+
-	 doLRzEsARxv/Y37XHxt0d13kBAhNBrXRxuoChdEYyXRjAN5CPdMgk0f5p2WrJYygsH1Vk
-	 YvDgWR3mKid9ZlWAOuQKMk5cYjga9eaV5aUOXi/ouV0/XsIYB1qltlD8/oaLTslI8qBp9
-	 Y0jB6sZB5SB89JVYX9NxdxndSEaVsS32pC29Hr6iauGfYnJHfjRNBqdDuekv9kY1v4w==
+	bh=hX6MIBG6cqOqcFQda77coVx5UJftPRDTutKU7yIUjKk=;
+	b=VKA2nQerKch6mPkpdI723Mu6bVrzzEWwgIhvBS1Yj1cSHTty6U7GovHyXvbqokmx7nW8
+	 uVemYKClgNltTqU7GxFymtIk08djXyWye0Ap2Ngb5Gcw0TjiY38qtlS4uNCKEYdVi9bz/
+	 Xc9tnWpMVazDrOSUstkEnQFEcq11Qd5Yb25xai6DY+c6IFJnkZawQ6WtVTRLvj28m9Ddb
+	 bmlA+ceN4q62x8Shv1tSetKJWh+gBFbhXz2qnON+/H/BKPTPqSRJL1pmB0pOdRHly0lxw
+	 QRP0ytvry9bBSQuduldKhcAidirmEtdhcbZSjznKovrFLiLBUQNHXlncENfp5ohW1ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGubOYU1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbiFu22o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59CB6606A31F;
-	Mon, 28 Dec 2026 12:56:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E748606A684;
+	Mon, 28 Dec 2026 12:59:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGubOYU1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E31161F000DA;
-	Mon, 28 Dec 2026 12:56:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbiFu22o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2C261F000DA;
+	Mon, 28 Dec 2026 12:59:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798462593;
-	bh=/NBLCqrkdvv7M2wL1skiYYsMKHjYRlhnGlsO8pHDi0Q=;
+	s=k20260515; t=1798462797;
+	bh=hX6MIBG6cqOqcFQda77coVx5UJftPRDTutKU7yIUjKk=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=lGubOYU1pVCD23GH2ek+OWjGZusGvja4xCTxbhcwDFK9HIDwUK/GMA1EhQxdzcgSg
-	 A7+RfGrkzrAgFwDx9T+fD2n8yoA6smnTU1xuqRSj2Fn0Ozg6gZNL+sWAVg0ccn17rS
-	 yO2YpV4FU7yOSOAwjTfRwu/eINTT6BO3YzXnpHFi7YF5psZEDwcKjIduguRp/kEZL7
-	 Ikt3RU/A5Yp5A5gHldz2odABS80NSMyB5ZrpIE7QUI0ifUiYCXXveJbSCax5+p2bCj
-	 OSx8VHM+cEutUuVs2KGJ6Y8jgKk0qCCS0RyKnTvkkduJ/tTMyjbQB1BZvVCFbu61qa
-	 S5jHa7Jprag3A==
+	b=bbiFu22om91zwf3iaXr9hjDMB/LoP/XWVuVP2I8F3guzSc/ATSjgJq3jLGYVJfzWz
+	 9lqP1N8mCMBGfEsQbnBP74I9LEH2fmO4icqdOIieJ5Bp6QmaUarw8YF4bo61q2kuFq
+	 C+TXWjwy8+Bl6y+mixWStUY+cc4GVvVpskjFiWJwPO6RHPIh0H+feb/g0feM2pvJJd
+	 6AHO+RDpknZUonwUwJlGQtsY5TLfUTavDUD8Uybfbf3tu1UYJi1CwKWzAQtqHDcaeO
+	 a2Fs2a72+Csioi6glFa2+5c0AcJPfJN1neozx1EyurUe9WxkDI/gtRSUP7hQZhYqp2
+	 oO7KPQVrG5ZIw==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,85 +51,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/6] dt-bindings: phy: Add bindings for the Amlogic
- Meson CVBS DAC
+Subject: Re: [PATCH 1/3] dt-bindings: usb: qcom,pmic-typec: document
+ wakeup-source property
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Cheng Li <cheng.li@amlogic.com>
-Cc: vkoul@kernel.org, neil.armstrong@linaro.org, mani@kernel.org, 
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
- khilman@baylibre.com, jbrunet@baylibre.com, 
- martin.blumenstingl@googlemail.com, maarten.lankhorst@linux.intel.com, 
- mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, 
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+To: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
+Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org, 
+ devicetree@vger.kernel.org, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
+ Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>, 
  Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
-References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
- <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
-Date: Mon, 28 Dec 2026 13:56:30 +0100
-Message-Id: <179846259035.103090.4654263661909754400.b4-reply@b4>
+In-Reply-To: <20261228-add_wakeup_support_pmic_typec-v1-1-620b971aa401@oss.qualcomm.com>
+References: <20261228-add_wakeup_support_pmic_typec-v1-0-620b971aa401@oss.qualcomm.com>
+ <20261228-add_wakeup_support_pmic_typec-v1-1-620b971aa401@oss.qualcomm.com>
+Date: Mon, 28 Dec 2026 13:59:52 +0100
+Message-Id: <179846279237.103090.14734913121991678637.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-28 05:11 +0000, Cheng Li wrote:
-> +examples:
-> +  - |
-> +    video-dac@2f4 {
-> +      compatible = "amlogic,meson8-cvbs-dac", "amlogic,meson-cvbs-dac";
-> +      reg = <0x2f4 0x8>;
-> +
-> +      #phy-cells = <0>;
-> +
-> +      nvmem-cells = <&cvbs_trimming>;
-> +      nvmem-cell-names = "cvbs_trimming";
-> +    };
-> +  - |
-
-One example is enough,
-
-> +    video-dac@2ec {
-> +      compatible = "amlogic,meson-g12a-cvbs-dac", "amlogic,meson-cvbs-dac";
-> +      reg = <0x2ec 0x8>;
-> +
-> +      #phy-cells = <0>;
-> +    };
-> +  - |
-> +    video-dac@82c0 {
-> +      compatible = "amlogic,meson-s4-cvbs-dac", "amlogic,meson-cvbs-dac";
-> +      reg = <0x82c0 0x8>;
-> +
-> +      #phy-cells = <0>;
-> +    };
-> diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-> index f3a85c67ce8a8..0285ac1dad891 100644
-> --- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-> +++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-> @@ -24,9 +24,18 @@ properties:
->    reg:
->      maxItems: 1
->  
-> +  "#address-cells":
-> +    const: 1
-> +
-> +  "#size-cells":
-> +    const: 1
-> +
->    clock-controller:
->      type: object
->  
-> +  video-dac:
-
-
-You never bothered to test your code... So this is waste of our time.
-
-> +    $ref: /schemas/phy/amlogic,meson-cvbs-dac.yaml#
-> +
->    power-controller:
->      $ref: /schemas/power/amlogic,meson-ee-pwrc.yaml
->  
+On 2026-12-28 15:29 +0530, Rakesh Kota wrote:
+> Add the wakeup-source boolean property so the Type-C port can be
+> marked as a wakeup source, allowing VBUS and cable attach/detach
+> events to wake the system from suspend.
 > 
+> Signed-off-by: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/usb/qcom,pmic-typec.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
 
-Missing update to the example.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
 
 -- 
 Krzysztof Kozlowski <krzk@kernel.org>
