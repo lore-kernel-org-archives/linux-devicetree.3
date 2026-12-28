@@ -1,85 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798495230;
-	b=WP/cv61rsX5cvr//iW6AQm6Ni3UNuVNTqTiPfhDpnhecOrStjnY79GOcBgWgFkakV+W9
-	 bxTeG0qTUlZtDHheHYN41NeQti0G+63nwdGHGvscto1f69hJMUxPuh1Me5qgZakvjoYI1
-	 cOEjfOHFfyDA1LKwKt0L+X14nKfrc2ZNoFfri18tS5v2YHMsmd5EP1JxMssTDIVdUHB4R
-	 3NJVSfOrFq0Y3baBhGI4xH4B8Hx7f11LYqhh4gNrWWwbRb2j3SJ0p3bUwY3Ds+4JoAfMj
-	 m3W1PVHaSYjGsLMDgUc1hEmCIxDBmHC+4rBS6uaSZuQQZL2nq+vwCMMjtHsdiEdTtPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798495230;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:MIME-Version:References:In-Reply-To:Reply-To:From:
-	 Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JWLUK5DoTN3f+VKb+RZHK5pl6xwGevq+buR1Ici3fX0=;
-	b=E373Yg1P4PW/cpqjb5NcxSGoRKhgkhOUg5cEl0nkXgirQlSwjvD+PhOWVj4u2hZLpCGL
-	 gdKVVgebpJE0sOAi7i37LuG3QrRzN2b/MTQUF42v79P/GuJmRzJEWW3Cy/hzUnx9dBVRA
-	 ii750ZGH4utD29o/ji56r0Ja4ha73IyVeVkpomV1kgbF8Auqcu2Gi5UfBbPy8suY+uZ1M
-	 FM39WirtMGCYCN837Jj7yn1sDurrBdFYE6xLrDciP5qLvT2jIVTp1qJ9lvsXB01CT2zs4
-	 3V7Uc27WOu6cl1+kwOrJXYKFxQMr1T4izmOwfDFi5qt+gSCHM6anjJ7ICh+kAHKsvNg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=danga.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798495832;
+	b=Fi8S0czhziRxNUEja9nIclOMG/AVD7fBe36W5D12438yp8tCBuOpJT20Pd5OjMUKmpoc
+	 SXHxeqOUsGcCDAZCZ3ezE/LXRWisUnE4X0Tp1VKme9D0wttuBg2hwAiv3bPt31HwP3OA5
+	 DQSgVFm8NnuhisQIUhRUo2yUKNFaZ6nTglMN9R9qC7sMCpCUpHn+y6GU7nCV7biK5/sPd
+	 jAk9FAGhhY9fAVGhNUMUBpf/PnFr1TgrsdUqtkw7G+goSYwARxMKY0xwPlP7D/Td9w6jl
+	 QcqNe6M9lU5bbYNloRtw9q5zjYQtXUWPWptR9lrhPqez9UhNXfyCGO50eNZBuCfdzvg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798495832;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
+	bh=pupXMKE2cM7eS1pNeMv1gio3Qz/MSf24c4HHDoE6IbM=;
+	b=CndCh1iM1Gh4sIm05DIN5nEbbxhiWgVb4Nn3wJAT8Q7uHXyCc3u17Q6mekhwfgtwHNSA
+	 S4ofqBeGEy7X5nREj0JZnRaOhEnrbvVyylJ9D15LWQe9Yr17Xw6RuOGXvdUnkenkEJwf8
+	 pYTCrp7zjpITWDgwsVV6UmxDOgOjjSbfx6uNDZTEhyKqapEa1tt5fjvRagqm5VdoiBsX3
+	 wjEFE6YwGbq3S4wC6KCbBc9+FxSgMZbgbPYrv1mbbyAyoD02364+/d6ZoBii+7OMAmdP+
+	 yknt3MlX5LL98NXDZWuzt6+n1AY0vI9NZ4iBiaRaM6CNEZwWP8MOXbufpm916JN3a8w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=Jtxfo0eS;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04B4606A31F
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 22:00:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B04B4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=danga.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-68254272790so1587711d50.2
-        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 14:00:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798495229; cv=none;
-        d=google.com; s=arc-20260327;
-        b=C/OX2GfUX/zsT7x+Bu9EMWbBA9UJX7X3+0VmHCAV4fNBh37qDEvLnMfxypYceXIQIh
-         21GOWVSn5xzSsWD8Cyupn3pjgjP1O8z9emx3oY+ro3n5S8M4AHY+piFFnNLlYkaOdu13
-         Y3mwcEydx/KyHXBBFk0IpjlN4flppgE3TtV4PCB+Yics2K6ZQiGYKLgFLwKU/p5ppv9n
-         Y5son7zVLkFmGtEgzG6FoUtVj6q9fMoc4nPUXOY3Inb+zmyGWyGmxwPI+CLxdm35pYyc
-         fRKhfRv8kvqPsB3lVNcSlkAYxHUAPafSSh0Y/Li+/ptgOjGbe4ZG+wdcq5qOdXHzCCcc
-         DKiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :reply-to:in-reply-to:references:mime-version;
-        bh=JWLUK5DoTN3f+VKb+RZHK5pl6xwGevq+buR1Ici3fX0=;
-        fh=D7k0NqZhdgFE/TgGQHcvE2TXxe4JW88rZYrvwEegR1Y=;
-        b=qxZfkIt3/j4zAVxj+r+PBs+EkVNZbEoHRaCfnlLwgZeAD7ykAWBYvXIgfasCFilBDW
-         ai3QqzRaW+0tjKXefHVeFTUNVENlHJktDD4QJ7oiLT4dcNGW3VP2B6FfLs+mY+lTApYM
-         haGl/3XM3SlPTk6xkmVfZLkGpUYyDy1qQvRJzciOikikAbJvjKe60POAA7Qxn6Cl3lQC
-         DO0ZPt3jOOuDFN4mIwcN5EQBV/YFkh7zxjn8hAnBEFe97HniVWy4S/OW1cupejoDPNw4
-         IbvXEf+k1G8VRiPC3A+RIRs4pKeyAG96OAt3iQwAsAcaZ4KYKxW5IgU1C6UqKenHDocP
-         MgKw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798495229; x=1799100029;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JWLUK5DoTN3f+VKb+RZHK5pl6xwGevq+buR1Ici3fX0=;
-        b=Y21oHvWpTV9vI+utkkUhEdyvGAYLio81jFIc5oWODbhBeL8oDgnzyyH2bk9EQ1jB+l
-         vsh3YXz9+FFRA1BFN+CJyj23u2k5W33lyo6DdCEGEpa+tvE8zqjf/FZZNJFMqs/bGggM
-         elYb13reIfam5JnadQSD1Vu0QnJayDDUgKSLKYX+i4cxJWEEYwWT1s9LgxpBIDnE4GK3
-         o2/IU58V2GDr3z0e7tRiVcaq8VCZ08s/fMGVCdQQESX06nG5b9bS9yN8vYhFhs5n7zAn
-         v2D1CbXXJ8IGtdrINbQV1ednMNpfaxd0W4mQz24aF/uibedTuzJmW2IZ/wXAnW4yhgF5
-         XBuw==
-X-Gm-Message-State: AB4q+uF4AGt2gfCF5RiSHcWJ0IkUxbY628w28SyFazGt3DXdkohW/oLh
-	4jbHVnfA5ePhDBu0haEmQYja1vQ1+9AQTd0Ijl4Vog+YTp9CoLO4B7cEWMgLJuBl7/x8o6Nnkas
-	Qzh8aYAhvbPEcQtumyTv6shfA+fkVN8M=
-X-Gm-Gg: AZFdTZdcLlm8t0ojyG9TUPmCjRRMNyfwURRCtnSliSArEf1vgVnP290KeEqoQe+hfLH
-	dugo6XUGJ52JuyrBC7Rh5g6KH3iVOpK0FHi0vLzSvsYKI0ctAubPDL+gbMFRPRmeM3lzktJwVu0
-	jfdNg8g8EDyCYgDebw9lANYDMW0Beqe8P90m66EqGYzjvqLdxMJQdfW+Oz9NAX54aRrGa45NOL4
-	a3wCBgEyXz/zU5v6KWKQx3CjyyWwQSudvCok2YNGBLZ1umgxgaiVirNkXIr1FTUoeahi/M2JJr1
-	fEBFjXioeyHeTzKoZDwQrsHAP+ryEuJv4Oo/GWUxFLaW97o7xRjf5cKQHMy9U/6khxJFjEP6KlC
-	ol72rScU6SDYUj3D1Z6a4qmvtwGYhDk+wKDw90GM0rOq465NW5+IbBuo7w5Bgkbs6HVVtTXQWa0
-	m8hRB6CoDGX/CBTSUGXHDUt2uUn4hC3lmBuRs7rzqwKd4njNHN8Yb2px6xPzZNdjEsklY=
-X-Received: by 2002:a05:690e:128b:b0:682:1040:ea69 with SMTP id
- 956f58d0204a3-6821040f627mr4874632d50.139.1798495228573; Mon, 28 Dec 2026
- 14:00:28 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C1C606A68C;
+	Mon, 28 Dec 2026 22:10:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22C1C606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=Jtxfo0eS
+Received: from [192.168.0.21] (ip-095-090-242-213.vkd79.pools.vodafone-ip.de [95.90.242.213])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id BDC974C2C90B5E;
+	Mon, 28 Dec 2026 23:09:39 +0100 (CET)
+Message-ID: <8a232466-b5ae-4279-8885-5e102ebafd0e@molgen.mpg.de>
+Date: Mon, 28 Dec 2026 23:09:38 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,87 +51,73 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227-bradfitz-vop2-endpoint-interface-id-v2-0-5b0e8bfa7c11@danga.com>
- <20261227-bradfitz-vop2-endpoint-interface-id-v2-1-5b0e8bfa7c11@danga.com> <14db8565-390a-4f6b-8841-db5e9e991a54@rock-chips.com>
-In-Reply-To: <14db8565-390a-4f6b-8841-db5e9e991a54@rock-chips.com>
-Reply-To: brad@danga.com
-From: Brad Fitzpatrick <brad@danga.com>
-Date: Mon, 28 Dec 2026 14:00:15 -0800
-X-Gm-Features: Aa3M54pieVlu4RcTgm85otEe9cpue1I0jfdJYnsgwBeYzoqMl9WtOdUfzZs1Z0k
-Message-ID: <CAKPOmqNFA12TXr_KGP4eG5y8WoMbtRFwgM5NRJctxbT_EAQOew@mail.gmail.com>
-Subject: Re: [PATCH v2 1/3] dt-bindings: display: vop2: require the output
- interface id in port endpoints
-To: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-Cc: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
-	=?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
-	Damon Ding <damon.ding@rock-chips.com>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org, 
-	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 17/18] clk: mediatek: Fix MT8173 onecell IDs after
+ common probe migration
+To: Akari Tsuyukusa <akkun11.open@gmail.com>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Ryan Brue <ryanbrue.dev@gmail.com>,
+ Chen-Yu Tsai <wenst@chromium.org>, Daniel Golle <daniel@makrotopia.org>,
+ Jianhui Zhao <zhaojh329@gmail.com>, Ryder Lee <ryder.lee@kernel.org>,
+ Sam Shih <sam.shih@mediatek.com>, Miles Chen <miles.chen@mediatek.com>,
+ linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org
+References: <20261221134402.3672780-1-akkun11.open@gmail.com>
+ <20261221134402.3672780-18-akkun11.open@gmail.com>
+Content-Language: en-US
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+In-Reply-To: <20261221134402.3672780-18-akkun11.open@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798495781; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=pupXMKE2cM7eS1pNeMv1gio3Qz/MSf24c4HHDoE6IbM=; 
+	b=Jtxfo0eS0c86o0g/htnTERD8DEe2yQnHIehnsmtzHZWfUGMT6QeEsY3tVwuP6p1zhzVEUezJYeRc
+	zQrzAaNK5YAirupCQdOJr6lC4WfoWsHC5aJD+MipPCJCW4teD2Bt9GTXYOsZ7LJdm+7Rl74xw6aONS
+	qPU8RaMyyUEOYas3uJuzjAOGGt2HMBKKNFnq3CtVmsKJco9QRzL6U27U0taHFsp9YgN23Im4xAk9SA
+	de6VUmk22H8gpOfybnAsR5x6YMR4E1bk8IA7LZxslvLXmBlYbM+NlojstQHclSV+D4KV7a4bllTeit
+	IiDGhN8315n7tk4Kqt62pBkdG+Q2pETQ==
 
-On Sun, Dec 27, 2026 at 5:19=E2=80=AFPM Chaoyi Chen <chaoyi.chen@rock-chips=
-.com> wrote:
->
-> Hi Brad,
->
-> On 12/28/2026 12:14 AM, Brad Fitzpatrick via B4 Relay wrote:
-> > From: Brad Fitzpatrick <brad@danga.com>
-> >
-> > The reg of an endpoint under a VOP2 video port is the output interface
-> > id (ROCKCHIP_VOP2_EP_* from include/dt-bindings/soc/rockchip,vop2.h),
-> > not an endpoint index. rockchip_drm_encoder_set_crtc_endpoint_id()
-> > parses it to decide which interface mux to program, and id 0 is not a
-> > valid interface.
-> >
-> > The NanoPi R3S (RK3566) dts ships its HDMI port disabled with no
-> > endpoints, so I wired it up myself and got the vp0 endpoint wrong:
-> > reg =3D <0> instead of the interface id. It passes dtbs_check, but at
-> > runtime the interface mux is never programmed and the real cause hides
-> > behind "Invalid interface id 0 on vp0" followed by port mux done
-> > timeouts and flip_done warnings that look like a VOP2 timing bug.
-> >
-> > I verified dtbs_check still passes on the 130 in-tree arm64 dtbs with
-> > a vop2.
-> >
-> > Signed-off-by: Brad Fitzpatrick <brad@danga.com>
-> > ---
-> >  .../bindings/display/rockchip/rockchip-vop2.yaml       | 18 ++++++++++=
-++++++++
-> >  1 file changed, 18 insertions(+)
-> >
-> > diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchi=
-p-vop2.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip-v=
-op2.yaml
-> > index 93da1fb9adc47..4805b4a49e7f7 100644
-> > --- a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.=
-yaml
-> > +++ b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.=
-yaml
-> > @@ -112,6 +112,24 @@ properties:
-> >          $ref: /schemas/graph.yaml#/properties/port
-> >          description: Output endpoint of VP0/1/2/3.
-> >
-> > +        patternProperties:
-> > +          "^endpoint(@[0-9a-f]+)?$":
-> > +            $ref: /schemas/graph.yaml#/properties/endpoint
-> > +            description: |
-> > +              Connection to one of the VOP2 output interfaces. The reg
-> > +              value is the interface id, one of the ROCKCHIP_VOP2_EP_*
-> > +              defines from dt-bindings/soc/rockchip,vop2.h, and not an
->
-> > +              endpoint index: the rockchip DRM code parses it to decid=
-e
-> > +              which interface mux to program. Interface id 0 is not
-> > +              valid, and a missing reg parses as 0, so both leave the
-> > +              interface never enabled behind a misleading port mux
-> > +              timeout.
->
-> Please drop these comment.
->
-> You don't need to explain what happens if an incorrect value is entered.
+Dear Akari,
 
-Will do.
+
+Thank you for your patch.
+
+Am 21.12.26 um 14:44 schrieb Akari Tsuyukusa:
+> Migrating the MT8173 infracfg clock driver to the common probe/remove
+> helpers stopped using CLK_*_NR for onecell data allocation, causing
+> a out-of-bounds registration due to an missing dummy slot for ID 0.
+> 
+> Add the missing dummy slot so all clock IDs stay within bounds.
+> 
+> Fixes: 8c9dacbf42f1 ("clk: mediatek: mt8173-infracfg: Switch to common probe/remove helpers")
+> Signed-off-by: Akari Tsuyukusa <akkun11.open@gmail.com>
+> Tested-by: Ryan Brue <ryanbrue.dev@gmail.com> # MT8173, amazon-suez
+
+Without the change, CPU frequency scaling does not work on the Acer 
+Chromebook R13 (MT8173, google,elm), as the clock for the Cortex-A72 
+cores is not found, and they stay at 851 MHz:
+
+     cpu cpu2: error -ENOENT: cpu2: failed to get cpu clk
+     mtk-cpufreq mtk-cpufreq: probe with driver mtk-cpufreq failed with 
+error -2
+
+With the same one-line change on top of commit a79543c10b20 (plus 
+unrelated local patches), the errors are gone, and both clusters scale 
+with the load, the Cortex-A72 cores up to 2106 MHz.
+
+In Linus’ master branch, the commit in the Fixes: tag is 21a99b158f84.
+
+Tested-by: Paul Menzel <pmenzel@molgen.mpg.de> # MT8173, Acer Chromebook 
+R13 (google,elm)
+
+
+Kind regards,
+
+Paul
