@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455041;
-	b=lVUP0rW+du5jwuDpe2be5ZpF5GfJZXfc+gXTbbr1AJrUVNuVk70HO9TSuaAwXDp1T3jy
-	 Cg7YwXrPYgf28hILQFPw7xnSJBODQ3YYwFbKkXBhGXwJ6u1VB2APUWo1OSE8g1ROIpDL5
-	 phkWHyiesDs1+IuMyZBqRsJ4j4O05GN562rqJHT5+XZ0Veg7MTzx/kiO9cgImCyP4zbrC
-	 Hgb1mG0StmAPfzpUmHYlkk5NUqUCo6+HPueMfyc2GQDbclnkHsO8tcRo4bz2n4CeW7tTk
-	 bPq8AOOpjgE/vc1heWTWqCGLBPDOQTFEeDFkMNoF5kAfKq25dP3wEOTn+tgqwT0Omvg==
+	t=1798455068;
+	b=FIEur7rsna5ZIFFVsZxhd058B5Ih9GtBFmYe784WVu5NlxV2pmbzC9AH6Y5GqDW6RgUV
+	 /tNnzCvq8PGa5X7j+eZq7/w7EHhIQd9V383frkCxijbeA7v0/ixn8L8yA5rraJrcxiZrF
+	 5fkaXK9+ly7DyxPac6ZAoHheYELiM4536HofVlkLOGj7qngloJnp2TmfWOxVpXijGNzoM
+	 ZiYVZkNVPNKCLKMazxc4J+fOGHmNHAC4DgUs50x5mHtYa1tM6yzAzjiO1eI2tZGRYj8zK
+	 lWxhFDI5Rgev7/LgxPP68/QevUW/J/LC8W0hUdXWzBwptg9wlIcaRR7KP7MdFjuTuxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455041;
-	h=DMARC-Filter:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
-	bh=NFvFgLoLUwEILXhSoUsqmpJkblG9eriPMA3P0bZlf9s=;
-	b=GJpuWETpfiUFNftcOOOCRh9Pt+2viZQ7MA4lbxLLwT+dYFpi2nVKnfuTbyCz6Fen5Qce
-	 7NHO6eCLZ/dDUDu/SIjf9qibV5MxlVi+bjiuhoyM5t3WAgqur35HPjo+9LSpPVZ/wat9H
-	 HGiWGdZ5BAewsl6Qt/qqIh2xP3fwB6Tgd7BKNxCM0uSSaiMs6omN3WF2w9lcdVXd4PWXY
-	 DPXOh6Yl8VUUQshoyMMmZ5vI+uWaszkTxBqAEzXScEYG8LfdQC2ctUrK13TEfs+FCEbzo
-	 rKm6x+HtDzbXpHjSJVEC591AnQ1knv8L3ljzRGBLPafEHlb5ChJ8lJvUmmBaefpCWVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455068;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=VlCIqOeX3gtguefaozYz4Y86Xy87c0uQUcUbtZHRbjY=;
+	b=OYzB4hl/afydwRhVDYq+TDR8wZekY+V+HTDiBw7WYBVWuadVD2q42ytBPATHyZffl6us
+	 Hpd9J/GM7QkA+QRl5hykIP7DCrrAl7GvTKtOuClTtatBVZK4ArpklZP7Uk98CgCw9fSxr
+	 YRbuJEGlOpEfNiv5wKzN93kB8k8kzfZWQgWnp+sHl8IbMeaFAXjxJxoIVIbZ/BRdnMc+e
+	 OXau3due5dC699bqnkDyUTMah5fjdPN/oHTdpTaFnKnBeoQENdIH5W8L/ZiJwYbPosCei
+	 WxYBvYvipx+1wYm+KyW+8vNgGRVrM6xLHXpCNdG6GFyE0Tey2Hf9owzI/HHmwdtNPMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	arc=none smtp.remote-ip=64.106.246.77
-Received: from mailsc.amlogic.com (unknown [64.106.246.77])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7taeJQ2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13EE2606A31F;
-	Mon, 28 Dec 2026 10:50:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13EE2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
-Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 28 Dec
- 2026 02:50:20 -0800
-From: Cheng Li <cheng.li@amlogic.com>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-CC: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
-	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
-	<khilman@baylibre.com>, <jbrunet@baylibre.com>,
-	<martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
-	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <linux-phy@lists.infradead.org>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-amlogic@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v2 2/6] phy: amlogic: Add a new driver for the CVBS DAC (CVBS PHY)
-Date: Mon, 28 Dec 2026 10:50:07 +0000
-Message-ID: <20261228105007.3561025-1-cheng.li@amlogic.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <azItV8RIxpOd3SSo@monoceros>
-References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com> <20261228-cvbs-community-v2-2-aae2a041b48b@amlogic.com> <azItV8RIxpOd3SSo@monoceros>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33A3606A31F;
+	Mon, 28 Dec 2026 10:51:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7taeJQ2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80D7C1F000DA;
+	Mon, 28 Dec 2026 10:51:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798455067;
+	bh=VlCIqOeX3gtguefaozYz4Y86Xy87c0uQUcUbtZHRbjY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Y7taeJQ2p71DWbpKfJHYrJLZAWwBJkHRaHanruhB/ijOgCcABdvhI0fj5CNp7cz/9
+	 kkRcNDJcwpe2AYK2vjhVurbsxPh2hlHyBzE7J/9qHxCkZ3pCMw1TKohxbY6qWx+nlM
+	 Hvno0b6vMkIulTEjzaQqgCNZwtTFNyVWIjMerRJf4NrxAi6VGXtF3Jj9dGVmFePgJE
+	 iyyZE48Vg3ANZgqxpimI0u838GNtBdQpUv3bbjMNzBNn8O9Ytouw5untxKHiJRCNQ9
+	 b2M8K+sa2kmtYq/2Gt3zk9tAjjHDiu2psUT8MMC9oFiw7Yk+u85qmHeqIDWMezOc1/
+	 bHPL9k8OltN/w==
+Date: Mon, 28 Dec 2026 11:51:02 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
+Cc: Mark Brown <broonie@kernel.org>, 
+	Marek Szyprowski <m.szyprowski@samsung.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Alexey Klimov <alexey.klimov@linaro.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Ulf Hansson <ulfh@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, Alim Akhtar <alim.akhtar@samsung.com>, 
+	Peter Griffin <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v9 9/9] pmdomain: samsung: add support for google,gs101-pd
+Message-ID: <20261228-handsome-super-fulmar-adeabb@quoll>
+References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
+ <20261226-gs101-pd-v9-9-82aed26e3e52@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,16 +64,35 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261226-gs101-pd-v9-9-82aed26e3e52@linaro.org>
 
-Hello Uwe,
 
-Thanks for the review. I've dropped the <linux/mod_devicetable.h> include
-and changed the '=' alignment in phy_meson_cvbs_dac_driver to single
-spaces as you suggested. Both will be included in v3.
+On Sat, 26 Dec 2026 08:29:02 +0000, Andr=C3=A9 Draszik wrote:
+> Now that parent-PMU regmap lookup, driver removal, DTZPC SMC
+> save/restore, and optional domain-supply regulator control are in
+> place, wire up Google GS101 power domains.
+>=20
+> On GS101, power domain local power configuration and status use a
+> single bit (BIT(0)), registers are accessed via the parent PMU's
+> regmap, and DTZPC SMC calls use offset 0x0204 from the access
+> controller base address.
+>=20
+> Add gs101_cfg and the google,gs101-pd match table entry.
+>=20
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+> ---
+>  drivers/pmdomain/samsung/exynos-pm-domains.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+>=20
+
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
-Cheng Li
+Krzysztof
+
+
+
+
