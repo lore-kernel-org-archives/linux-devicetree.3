@@ -1,75 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798426619;
-	b=nHv6OvSZO+3Lv6thJCfGhmEML4+arpoB6t4x4tZHly+jl7jAp9yzQf97qycUUoyWtvo+
-	 VHFL0/K18aHR/U3Hy6UPHepOoaTrQVOoL1sX+u+P/YqTdGeUodZQnUAkjTpIJri8Ar1z0
-	 7FpNPVFjO9DRjqmRG/nuP5Xa8YvH0d2FH2nyp8fT3tT/Zi9vbHneNXDnMgZsJAt/C98Im
-	 qKcQyXXk0fgKLnuKQ2FCBvdyolWh2LCFz6fMEA3s+bcFJmPfmQ5ZLgrkREVXrv8CWp4s5
-	 hDS/21rvooSG041ZU5m9JfF8sQ67ORFEOFcXjcPgJ25UDF2WU/fREC3lRBlngnHzyrg==
+	t=1798426636;
+	b=Bq6kwASgtgwTT55NB1YST01Ro4w/M1oI9GsyX3Q9MJJmGUccWjLxhpRFOlbU8qzL2ob/
+	 1NVBQw9PqB0hCOw8cNdcJvwIbEZwbnKbMeaXv6L6s+zLrOpIFSBQF0ntHkmTzGI30mIMS
+	 OXDHvflZhhal6RhpRDZLtdtA6adl6xWNJcnXF8Bfa1078mX9hzdln2WPazesSVsY69sQG
+	 tbVYmV4jP3TVRh257RLTnrg5ADENynwSfAsp+SEImh85l9ur4gggKJQZy5/idIZJeGaUV
+	 VkuUr+0bwrPN8lvVx+GP8hEiS4yGKrYE9wWfZ2de6jDh+9MderJYde1uKwtcLWTlJnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798426619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798426636;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=MkCLzgOrs1vLHi/l4wwc38x5UPgzE4db9pXFWBZ0w28=;
-	b=bkecdfJ4cwinhfT2gmyEhqd8U5a1OhrlQYB2EbN28c5tRlVyt7Jnz0vcKd7ijvKaHkIA
-	 QBR/Qw+kcVFFillXd/zQJIZSy5o8n0XY5rqLE0f6eUve7yUbpG6hVdQaJbjAP4/krMiwG
-	 p9XRKpvNUwvyt6hPy40mxVkm0yRY2gbLA4gQkDNJ8C5237PpNJg+hfJQ/NruNxW5hvhoJ
-	 TASZar360X/wPsmMUs9AZs6ODw2u7txMCnfuXrgdOlb52yxTvyBfvwiCY3oMbpbc/LBdP
-	 ecwXRUDB40OBmOZezc2V8nvczWwBvLTVEs17m6/xsQyy4+CssTtRC+PKxErbdLJ1/+A==
+	bh=SXFA3TrPqC2+joXIs1+Bod/SyjEWLIRlxXcQApjEhX8=;
+	b=JkjMdfy8zRY9L3AoFfZWAi7LLfVg3UJJUgToSrOSoHOxngFTm9lxejjvX3V3otCgkH0k
+	 i+JmsGLkbSpo0iSJvWpiQH5kNHoaI8T4K3mgGsIcdzd4QX26dtt/YrULvHGpp0NevG8oa
+	 fY66L9TKaKRPFdcllxj+cw3bFnnPbt+S9SW2Ds5RKeZT7rC1KnkXH9J48kwiH/qqao69T
+	 HyAUEgwfcOImXGiifOd1opPlEFPyqkLVObnJDXs8hbw99ECEXscw3HzjDW81xsizU9uas
+	 0qROHMYUTpr8BhnRmbyWcrfQA2zFCLAHJA2PWqxg+1MQeNeuAwNuW3cG567VqxjKAjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWz0odqC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMpDrBVq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33DB606A685;
-	Mon, 28 Dec 2026 02:56:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8372A606A69D;
+	Mon, 28 Dec 2026 02:57:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWz0odqC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51E3D1F000DB;
-	Mon, 28 Dec 2026 02:56:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMpDrBVq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF4D91F000DC;
+	Mon, 28 Dec 2026 02:57:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798426618;
-	bh=MkCLzgOrs1vLHi/l4wwc38x5UPgzE4db9pXFWBZ0w28=;
+	s=k20260515; t=1798426636;
+	bh=SXFA3TrPqC2+joXIs1+Bod/SyjEWLIRlxXcQApjEhX8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KWz0odqCtVAOgZJITPMP5MpeDvuo4Wm60v1r/OBDJ9mPpUdnCKtPXIzlqveg/wpuS
-	 q5zmGNS5U8iYS1hGF2919kVMGKlaNwn7FFpIGh3B46eN10wAk8XTx/O5t1zVapbInd
-	 B/dhDB3DJkVoLqe6qnCVuXMzIrGeWRQC6NZOTojdHfW+jaGUijcNusrOoz16Eojnwb
-	 QXNAmZ3lwQsLSwNdgjo8p0rZeXIc4AvqeWgkIfIHxDU7jWv/qUrZAtkVD+v5nTp3/f
-	 DBnr7KsrXMyA9+7myLDqvf5XJK8ihXG5R1CQDYh+jd1YuTkthvkWRklTCG0OatTnUD
-	 qlAJQfXbDyMVg==
+	b=iMpDrBVqkODawDQXVtodkIiUskyBHECpKvWwhpnNnvhdUD7RNt3Umvgyn6VxZc/hU
+	 iM0xoi+BLyMvfRe1qTcUyU8ejVMdnF7VW6PSCyl8Tht3aWjayLmY6Ik1te/GUuLY6S
+	 BWta4iL6VjThulR2/ufa/eX9T1x5rq74PpwgbNSVDGBGgHZUBfZ6wmnZK+qtZ5v5Cb
+	 qDue2sVMwMN4sLJNFyclBmPkmxx6reCtthL/SdeRwq9uTEGgSYRkJdXP8xqyUBG1aA
+	 18vVND7r94JHUN7dqL+b8V0+zNBWq5RI5DJRY/YubnpXolRYcgrtut1OcoIOI3aMMK
+	 Y/Z2EcEkdjuLA==
 From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: James.Bottomley@HansenPartnership.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	Ajay Neeli <ajay.neeli@amd.com>
+To: Manivannan Sadhasivam <mani@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Bean Huo <beanhuo@micron.com>,
+	Stanley Jhu <stanleyjhu@google.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>,
+	Yadu M G <yadu.mg@oss.qualcomm.com>
 Cc: "Martin K . Petersen" <mkp@kernel.org>,
-	alim.akhtar@samsung.com,
-	bvanassche@acm.org,
-	beanhuo@micron.com,
-	stanleyjhu@google.com,
-	peter.wang@mediatek.com,
-	can.guo@oss.qualcomm.com,
-	sai.krishna.potthuri@amd.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-scsi@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	git@amd.com,
-	michal.simek@amd.com,
-	srinivas.goud@amd.com,
-	radhey.shyam.pandey@amd.com
-Subject: Re: [PATCH v5 0/2] UFS: Add reference clock support for AMD Versal2
-Date: Sun, 27 Dec 2026 21:56:35 -0500
-Message-ID: <179788642742.1776527.7129895600976005381.b4-ty@b4>
+	Bartosz Golaszewski <brgl@kernel.org>
+Subject: Re: [PATCH v4] scsi: ufs: dt-bindings: Add compatible for Seca SA8787P UFS Host Controller
+Date: Sun, 27 Dec 2026 21:56:49 -0500
+Message-ID: <179788642744.1776527.6938438956222334245.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211072223.657495-1-ajay.neeli@amd.com>
-References: <20261211072223.657495-1-ajay.neeli@amd.com>
+In-Reply-To: <89ff7849fac80d644e36c8df4f3da3c5e79069f7.1796993526.git.yadu.mg@oss.qualcomm.com>
+References: <89ff7849fac80d644e36c8df4f3da3c5e79069f7.1796993526.git.yadu.mg@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,25 +74,16 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Fri, 11 Dec 2026 12:52:21 +0530, Ajay Neeli wrote:
+On Fri, 11 Dec 2026 18:29:06 +0530, Yadu M G wrote:
 
-> This series adds reference clock support for AMD Versal2 UFS.
-> 
-> The first patch updates the common UFS code to recognize "ref" as the
-> reference clock name while retaining support for "ref_clk" for existing
-> devicetree users.
-> 
-> The second patch adds the optional reference clock to the AMD Versal2
-> UFS devicetree binding.
-> 
-> [...]
+> Document the UFS host controller on the Qualcomm Seca SA8787P SoC,
+> where it is managed by firmware over SCMI and is compatible with the
+> SA8255P controller.
 
 Applied to 7.5/scsi-queue, thanks!
 
-[1/2] scsi: ufs: core: Support "ref" clock name
-      https://git.kernel.org/mkp/scsi/c/53e3e640c39f
-[2/2] dt-bindings: ufs: amd,versal2-ufs: Add reference clock
-      https://git.kernel.org/mkp/scsi/c/7d95652428a6
+[1/1] scsi: ufs: dt-bindings: Add compatible for Seca SA8787P UFS Host Controller
+      https://git.kernel.org/mkp/scsi/c/d54a2964572c
 
 -- 
 Martin K. Petersen
