@@ -1,78 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798496752;
-	b=qq2abXPVLe0OqAC/R/JoNJtIxPle8OFl8O0l0sZGMsgqFaGmVgH4eoBz3QgLh0oDvuLX
-	 pbgqlVVgOOeD0ku01Xb3x5Gm+DBISOrKd7IQeWcMXe/nY1cmy9rh2MXjH4MDSrQq9gnKf
-	 kiqqS2biddlzsm5MhtVlf/BtDwiF1fbwMbTH5c6+clHl2WhBx/w98Z11lsO8DOss2P+Q9
-	 o2vxaXf9ft2as42TWSQzMs45SMhBEJmwWyE63EK7443+LW732vpwUOOl2XAeU8n9VDSRo
-	 oUJWSnalCYqO0nP6tJHoz9Pq1gzwUkqmCuzzDcM/DP9xE+GF0g0RbDl7gYufM3s4tsQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798496752;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TglMg4Dwp24JwHTX7eiNZAxp3WaqUmKIQkCyg6F2Ds4=;
-	b=kMET91yr6u20XfFNSjx/jyhrFHIfBbD5y9Vo9n8tfIGv3zeCj3syyr9ghEaD7LkNLHTB
-	 sPhBacW/8cmyW78su5SeUxSqsbd1vZDvk3I1IRQ2Z3KPFvjpcIk65jJ7+E5VPbEojvmGJ
-	 UcUdC+NNNyenyUj2nZFC4k6Hp9DZD2a3CwPJWxyM8QvqHPz9YCtYqWfLVyCCeCfp0xYBs
-	 Z0bDJmMqhsgXqAOIGTLXWqxJhLWAEJsIO6BotPNLaUCyS8slbBuSXOE/6QbDEgTh9n49c
-	 XFe4I++fFIeRxbfx5lbT88b3zyZT4dUtYQ8dPvekqaKtTXtBcctkCMUx3C9D7ldelyw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUWhHpm5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD96606A68B
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 22:25:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUWhHpm5
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798496752;
-	b=SBK0tlNtilSG3TenuPcOLQNzAHtd9ys4YK8pLJRZSDiRDS/tKlPpROpjaus6JGhPlF0r
-	 ppGsnRaOTgpK0q53Tbeu6au3JrY9mQq0rQi697nn5D+qnDyyUZIZpn2ve9TSYeF70QJAf
-	 s/P3TiQhI777IfFL4rzLrDIZkTZUFsUuaoAeMC7sZFlef2BKwwhq8+18+D9Ibb1yTRwE8
-	 280dE3VyWlDIOs9v7eGxpmu0BS+v97uQPMf+Ry7K5xxEQFYKh+eYUHwN01ZfmKKz/dpbc
-	 q3otRlckOPLq1/OGxfBgOonPvy/qE+KAcuNLHLIjqnbfeiETwS9ZV47vTIx0JiHUf9Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798496752;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TglMg4Dwp24JwHTX7eiNZAxp3WaqUmKIQkCyg6F2Ds4=;
-	b=OjydhA0a0/PBNmifNXmKVGlj6ZoOUlSo8KC/fW74IwdgstmaeiIBuph4AaI08/mynMIm
-	 1bwBsK7SMKCqBKiTI9EHuwXbA/Xxq119d6jCsWxXf75JbNSXAvZV9GWCPmXa7S+exVWdq
-	 TuyqTtTZUZEIIwNhhbdH1c3WRHsf+gCqWqHn/HFrD0cAZFcAnRSs/zNHWDxq7v+zidMbn
-	 XrY76wPhblwkrBKRCh57OUT38RRC6TFXyAv568e9D12kFIm9mWOA8wOATVHthWrFZ6g+2
-	 iZsxbT/Uay+eSx7X88IbojPRNhe9ujn9xM/eyyCXqaFf2k70k5z6uZIrLFm/jNh/dvA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798497103;
+	b=3RT9SSSVACYVbPmkLZ0w06XX7t0z6QUV1RrIqmsJ3My7N1AyI1fuLtCWUFHgMMurSi4X
+	 YPUHizBqgcQbSBagNEgRdmrmU2B2LteCU4ZAfKzGq/ba9rIJGVAfDyr9ShXIvZT7uGuiB
+	 kcd0CIvaVG9IOxPrG159sx9Ivec0g2lH2w2UV8bPe/8BIpoFqeN8wuKO0tzo8puumiEaV
+	 6fs9okgh/EXlnnW0oBFdNpMjsOdTnSRDUdQLTPtwYuqncfwMrlma9iALxm1U9XmUj2Mry
+	 MoaXjQ1kYV+NVCTTrK0VIoO7PetbIR7D/fy4hi7aiDlx9qIlExMlaG+Rkb+kd6XEp8w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798497103;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=s/hrn7kfwZS2foG47Tfs9yZT0oE5PLJyhZF6rdsCdv8=;
+	b=qYn5f5mWcWDoeRUu7LpNh0BK04f2IV9qLTO5wlABXdooxiqf/0cPl+otZx5JROXZ/5qX
+	 hhG+B36zN0juHQ6t1xNyB6KNjKrhSmk1kK+1Y8Sgf98DabrbYGe+5qCYT+3F38kzPyKKm
+	 /Sl/HUYCfOCvcx2/MXxrQtBZPYpdSTOFo1GuK3MvWXC1FIhfW38O/A1wiMSeTMrqkaF41
+	 amohLZ/vvvpc4CuYpwFjJQJcTLNCoay9+KUqhln5euBc/1b/PuXmy9VO9yHQo1I4rr6SY
+	 CAlMoqkn5pY7m7fXW3+AVRHUtCPjBPLIcm/yRgpnL1GF2kj2yyYwqRkLLIT4b+lTOTQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r8xygbDD;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 519361F000DC;
-	Mon, 28 Dec 2026 22:25:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798496751;
-	bh=TglMg4Dwp24JwHTX7eiNZAxp3WaqUmKIQkCyg6F2Ds4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oUWhHpm59wqk/PgKrKhuQNgb+/NOnLic2pBgaFQmQFaLQJ/PaSRpXIsqojGDcUmIO
-	 0o6Y4xTCFLO/rI9vFplcqRT4WofmCIjsjqoMD7noFW9H9Yel5S/b51thLkjsJ9b0lQ
-	 jVXDHfzLxFTh4pbLZrfY1J13M5TmfXZeFbewaimGFC/hwsHCI/xCx+vfdiHSjsGw+p
-	 ZENvd1Xs5nGyXCjfRTM9z3uHViLLrhWhYUzxnhxKA37LeG4i4mnX6FZdwHuDuxIeLW
-	 tqFvJsw8fHZGrb4zq3T33TJLPoUXM6RbUWGtjoAx6JQL/nHRZQ62whu/CFclrsOQCK
-	 qjPd0yDlNE0zA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CDB8E584BB;
-	Mon, 28 Dec 2026 22:25:50 +0000 (UTC)
-From: Brad Fitzpatrick via B4 Relay <devnull+brad.danga.com@kernel.org>
-Date: Mon, 28 Dec 2026 22:25:50 +0000
-Subject: [PATCH v3 3/3] arm64: dts: rockchip: add NanoPi R3S-LTS board
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70332606A335
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 22:31:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70332606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r8xygbDD
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so2334835a12.1
+        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 14:31:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798497103; x=1799101903; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=s/hrn7kfwZS2foG47Tfs9yZT0oE5PLJyhZF6rdsCdv8=;
+        b=r8xygbDDaveKwHinWh0WqcCdKZVOBARvZCRXshn2gGLQqHkrYxBCO5DSb8t6/e9LqK
+         NDfEM5/5VSbcxQQqdcvqFxXjPvAdWfQ1Q3z/xeKT7Y9ojSOaJ/Ci0WD7rHD33WSF3ZYT
+         8rTi/Hrbqk69dnTJN1pCeOVucFwWspV/1yifhf7BhoHPbQJleFSrB+I0D//+//vVaPh8
+         Nn6drBu3SM2DoYzcEPDCPOviheV6Yi1rA5Mex4ChF4uX1PxVlMsutR5VDU194hApmK5l
+         BH08k0hXsmRPkaNhc+ZKBR22EFw6/zlrS66tMtsll1wFqMt5Y0wOg2KV96HXojgLQhcI
+         mNjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798497103; x=1799101903;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s/hrn7kfwZS2foG47Tfs9yZT0oE5PLJyhZF6rdsCdv8=;
+        b=W0yWYPYh3TUWliLdHwIg8n6o0kbLuc5v1wFMxzqyFlpz8yv0Iq28oJQGNuYSM8N95t
+         ThEU+4GSHFmdFdzdFIJYIOMOfxDhxYbSP/PMkc3uEvCtOzOuMm0KtwmJDYYXxrBzzh2F
+         ARZSRs8niK8IzfMm5Fp4fL3GCUzcAHTmuQ9xslEX2ey96FGw2HFIr0PPxRB8PwfapRqZ
+         YjjjKw9lvwz2NpYwXzGmINJkQRBx3USe9yQuFcNT38HC7e1IcErYUysfL+N5XMgdRXRR
+         79y3lTEKr9aEANKDjgkVlFRJ8oNdDebmZybNKNZlesuYo1rGHSZ/8zEBgoBJoKXhkU+P
+         HESQ==
+X-Forwarded-Encrypted: i=1; AL+hErEgMTTtFOItIgwyM03UiZJLkJz6TcfeIwqLatfqbKWbwb99z2FH8EIS0PP3ri/yskGbwLhniHwJ3lJz@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAVTTjKlZ/BUqVkqvlxkBRzWFl7sH4sdBy/4u3XaKOxedB73Pd
+	S5VOUYf06jyOY/BhxlAGm1koDlgyAxZxjFH7Glb4byT1JRmXNDdKk0uU
+X-Gm-Gg: AZFdTZd809fCG196gTstraC4kkbrI9Lzd/PQLIECw4jI1Fzk5xjABhGsrG3KqBHtP5g
+	TWxceaxhjT5w0hmyW+ICxsxr0kxkz8kFP3FEGxfrzYdGe+aYfPoyrhiIsHSowQ4GMUu4uIfGXNs
+	9bCcWjYvSMBGL9LDrap0g5+rbR0CM0QFtQhhvq/fYPqnYWty6xYfRyrXEVsASZmhvmaRT3+ig7h
+	UMCsfN64Qrt1i4LsAk7lQuCCXV4ZHOdcM/WptJlbZWJQqBx5feOHOA/8DEeXPFYIi2xz3ya3Lof
+	GxjpA4ax+m80DMdJbYxJPFxYrwJR02NlvjYmZ1i0kBxOu+ztMoWRKnpgmwy+4fKLb8ALpxUMjz9
+	fEsF83Cz1HEswdxa9OkzEhagzP9bqithhThDvGSxcZG75ohgd5xD59roTJagFg6JqebqfTJRXv1
+	i0SbxrzRFgGo8os1me5eK7LXBfc2zC36GcY7DsxJRDdMLpGXishLx3CPei8Bwpu4aE7OGcXr/bT
+	5QoYScfSaNFazMIqI6MV9Z+3RxGCAGIEf1pRNTV2VvEw6q0F2V6uirbMxttn6lh41lw/dPzhqAy
+	9ZUqQW673+omV8aVJf8rxOE5E8k/2Dvc4CMIcNih3fjpiol08eKU4zI+ctSZEEv/2nC1hA==
+X-Received: by 2002:a17:90b:3b91:b0:3bb:f479:e25f with SMTP id 98e67ed59e1d1-3bbf479e3d6mr17919830a91.8.1798497102757;
+        Mon, 28 Dec 2026 14:31:42 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm25475073a91.4.2026.12.28.14.31.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 14:31:41 -0800 (PST)
+Date: Tue, 29 Dec 2026 06:31:07 +0800
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Iker Pedrosa <ipedrosa@redhat.com>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>
+Cc: Inochi Amaoto <inochiama@gmail.com>, 
+	Junzhong Pan <junzhong.pan@spacemit.com>, Chunyan Zhang <chunyan.zhang@linux.spacemit.com>, 
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 5/5] riscv: dts: spacemit: k3-pico-itx: enable USB-C
+Message-ID: <azLjDS0yWjJaNpmL@inochi.infowork>
+References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
+ <20261228-usb3-phy-driver-v1-5-afedf9d632da@redhat.com>
+ <azLgK88XQBQBtgh1@inochi.infowork>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,138 +106,97 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-bradfitz-vop2-endpoint-interface-id-v3-3-71187a4b0368@danga.com>
-References: <20261228-bradfitz-vop2-endpoint-interface-id-v3-0-71187a4b0368@danga.com>
-In-Reply-To: <20261228-bradfitz-vop2-endpoint-interface-id-v3-0-71187a4b0368@danga.com>
-To: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
- Damon Ding <damon.ding@rock-chips.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- Brad Fitzpatrick <brad@danga.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798496748; l=2941;
- i=brad@danga.com; s=20261011; h=from:subject:message-id;
- bh=O34nBoiM8vRsVRP8UJEHDNEnX8L2hQumdSXV+Dtf4Ag=;
- b=qsnmWzh94K+Fl03gFTKJzHy15rgSkRuMewHPU+Gsj7Ah2pXaLksnn8xqmn6oX855ORZOSjv1J
- 8qk4SyCwWS2Cwn29n3D/rEUy7bB9MuL3ZsK4s24cLxt03N2itI+Bl+G
-X-Developer-Key: i=brad@danga.com; a=ed25519;
- pk=RL25YdOUenVJzQaiZDrw/Aqu9ZEwUQBon30yMHGsIKY=
-X-Endpoint-Received: by B4 Relay for brad@danga.com/20261011 with
- auth_id=2018
-X-Original-From: Brad Fitzpatrick <brad@danga.com>
-Reply-To: brad@danga.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <azLgK88XQBQBtgh1@inochi.infowork>
 
-From: Brad Fitzpatrick <brad@danga.com>
+On Tue, Dec 29, 2026 at 06:21:44AM +0800, Inochi Amaoto wrote:
+> On Mon, Dec 28, 2026 at 03:23:16PM +0100, Iker Pedrosa wrote:
+> > Enable USB Port A, the board's USB-C data connector. The FUSB301 CC
+> > controller drives the orientation mux autonomously through its DIR pin
+> > on GPIO86, so no orientation graph is needed. Until the CC controller
+> > gets a driver the port is limited to peripheral mode at high speed.
+> > 
+> > Mux GPIO86 to its usb30 drd dir function. The group sets no
+> > drive-strength on purpose: the pad is an input, and setting
+> > drive-strength makes the pinctrl driver rewrite the bank-wide IO power
+> > domain register (pins 76-98), which the pcie0 perst and clkreq pads in
+> > the same bank require at 1.8 V.
+> > 
+> > Tested on the board: the port enumerates on a host PC as a high-speed
+> > mass storage gadget (0525:a4a5).
+> > 
+> > Signed-off-by: Iker Pedrosa <ipedrosa@redhat.com>
+> > ---
+> >  arch/riscv/boot/dts/spacemit/k3-pico-itx.dts | 19 +++++++++++++++++++
+> >  arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi | 13 +++++++++++++
+> >  2 files changed, 32 insertions(+)
+> > 
+> > diff --git a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
+> > index 18d299b0f7fb..3a072090ae88 100644
+> > --- a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
+> > +++ b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
+> > @@ -375,6 +375,25 @@ &usb2_phy {
+> >  	status = "okay";
+> >  };
+> >  
+> > +&usb3a {
+> > +	phys = <&usb3a_u2phy>, <&usb3a_u3phy>;
+> > +	phy-names = "usb2-phy", "usb3-phy";
+> > +	maximum-speed = "high-speed";
+> > +	dr_mode = "peripheral";
+> > +	status = "okay";
+> > +};
+> > +
+> > +&usb3a_u2phy {
+> > +	status = "okay";
+> > +};
+> > +
+> > +&usb3a_u3phy {
+> > +	/* PHY copy selected by the FUSB301 DIR output on GPIO86 */
+> > +	pinctrl-names = "default";
+> > +	pinctrl-0 = <&usb30_drd_dir_0_cfg>;
+> > +	status = "okay";
+> > +};
+> > +
+> >  &usb3b {
+> >  	phys = <&usb3b_u2phy>;
+> >  	phy-names = "usb2-phy";
+> > diff --git a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
+> > index 94b9d6698265..81dd3702bed1 100644
+> > --- a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
+> > +++ b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
+> > @@ -821,4 +821,17 @@ mmc1-uhs-clk-pins {
+> >  			power-source = <1800>;
+> >  		};
+> >  	};
+> > +
+> > +	usb30_drd_dir_0_cfg: usb30-drd-dir-0-cfg {
+> > +		usb30-drd-dir-0-pins {
+> > +			/*
+> > +			 * Input pad: no drive-strength on purpose, setting
+> > +			 * it would rewrite the bank-wide IO power domain
+> > +			 * (pins 76-98) that pcie0 keeps at 1.8 V.
+> > +			 */
+> > +			pinmux = <K3_PADCONF(86, 6)>;	/* usb30 drd dir */
+> > +
+> > +			bias-pull-down;
+> > +		};
+> > +	};
+> >  };
+> > 
+> > -- 
+> > 2.56.1
+> > 
+> 
+> I have a doubt on this DT file. IIRC the PICO-ITX uses the fusb301
+> as mux controller, and the type C port will has stay idle if no
+> driver for this mux. so I think there is a node missed
+> 
+> Regards,
+> Inochi
 
-The original NanoPi R3S has no HDMI port; FriendlyELEC added one on the
-LTS revision, which shares this SoC and most other hardware. Add a
-board dts for the LTS carrying the HDMI output, its connector node, and
-the i2s0_8ch DAI that the SoC dtsi wires to hdmi-sound. The shared
-rk3566-nanopi-r3s dts stays untouched, safe for the original board.
+Sorry, I forgot you commit message. Please this noise.
 
-Verified on hardware: 4K video and HDMI audio from this wiring.
-
-Signed-off-by: Brad Fitzpatrick <brad@danga.com>
----
- arch/arm64/boot/dts/rockchip/Makefile              |  1 +
- .../boot/dts/rockchip/rk3566-nanopi-r3s-lts.dts    | 66 ++++++++++++++++++++++
- 2 files changed, 67 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
-index 442d322a20cf7..716a95592ed32 100644
---- a/arch/arm64/boot/dts/rockchip/Makefile
-+++ b/arch/arm64/boot/dts/rockchip/Makefile
-@@ -137,6 +137,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-soquartz-model-a.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-box-demo.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-lckfb-tspi.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-lubancat-1.dtb
-+dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-nanopi-r3s-lts.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-nanopi-r3s.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-bigtreetech-cb2-manta.dtb
- dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-bigtreetech-pi2.dtb
-diff --git a/arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s-lts.dts b/arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s-lts.dts
-new file mode 100644
-index 0000000000000..0942c2ef82604
---- /dev/null
-+++ b/arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s-lts.dts
-@@ -0,0 +1,66 @@
-+// SPDX-License-Identifier: (GPL-2.0-or-later OR MIT)
-+/*
-+ * FriendlyELEC NanoPi R3S-LTS
-+ *
-+ * The LTS revision carries an HDMI output that the original
-+ * NanoPi R3S lacks, plus a speaker interface and a third
-+ * button; only the HDMI is wired here, the rest waits on
-+ * vendor confirmation of the exact pins.
-+ *
-+ * Copyright (c) 2026 Brad Fitzpatrick <brad@danga.com>
-+ */
-+
-+/dts-v1/;
-+#include "rk3566-nanopi-r3s.dts"
-+
-+/ {
-+	model = "FriendlyELEC NanoPi R3S-LTS";
-+	compatible = "friendlyarm,nanopi-r3s-lts", "rockchip,rk3566";
-+
-+	hdmi-con {
-+		compatible = "hdmi-connector";
-+		type = "a";
-+
-+		port {
-+			hdmi_con_in: endpoint {
-+				remote-endpoint = <&hdmi_out_con>;
-+			};
-+		};
-+	};
-+};
-+
-+&hdmi {
-+	avdd-0v9-supply = <&vdda0v9_image>;
-+	avdd-1v8-supply = <&vcca1v8_image>;
-+	status = "okay";
-+};
-+
-+&hdmi_in {
-+	hdmi_in_vp0: endpoint {
-+		remote-endpoint = <&vp0_out_hdmi>;
-+	};
-+};
-+
-+&hdmi_out {
-+	hdmi_out_con: endpoint {
-+		remote-endpoint = <&hdmi_con_in>;
-+	};
-+};
-+
-+
-+&hdmi_sound {
-+	status = "okay";
-+};
-+
-+
-+&i2s0_8ch {
-+	status = "okay";
-+};
-+
-+
-+&vp0 {
-+	vp0_out_hdmi: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {
-+		reg = <ROCKCHIP_VOP2_EP_HDMI0>;
-+		remote-endpoint = <&hdmi_in_vp0>;
-+	};
-+};
-
--- 
-2.43.0
-
-
+Regards,
+Inochi
