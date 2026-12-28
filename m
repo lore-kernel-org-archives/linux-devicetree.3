@@ -1,56 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798457624;
-	b=WJWmweLnzBWr/yp7zsq8jVfOysnAt2sjl+LQn7OJA8mVyaydXpcpUOQLLY102hvMQICq
-	 pVtqVXOBmKYlrXIYkFVdl6qszqdMR7+VTRkocyqvKvjVWoqxqZ961TsoCXhSsiwRMSLuR
-	 jy+eQu1chifKWAqfk29gNOTnTquvxIf7zzoZq1p236sZez5t7FtWCCVaVlhY+mm+hmQkz
-	 f8SWpoBAzjYctCyV9ve9RSNMZGHCq0BEQTcvI6hMOgC/cPpo/jRdkN/2z+obhgoN3WtRy
-	 Q0o6aRQz5L2tgulf7tJ2TGyPqZ3CMWwRD0nu1t9jF1DDMaVL7Uy8vRgSFvR9vJTXuwg==
+	b=jY9Oo3YeiQWq+mB+5ZuZ0RoFS9m/3rqK7CbR66APiVuLJIy/YHi2t8aOto6naPi03OR9
+	 pH1ZUsCjjS80Keg3cv9ogxzoIA5jV94xgPqSMicX60yMymFvE+qRR/Vq+l4hZxw6mGIUU
+	 WgtsdbNwoWlqPvmW2wSf/ZPrdmgdg6zMzLTg8/4h6UbjIKcN0iWa9AsDhAqdRLEvxgQ0Z
+	 VytUygZD3rnHhM058pox5yCbpWrNn7gA7bgAQfvv6iL11HpYcmvJJcBfpbipM/BeMQSCf
+	 AsxlXDJYoAJWxwDwSCLQN9dtmhG2mWEL1trB9rc/7E7Bd5du/Spw6EWMcEnU9nJhVmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798457624;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JIUagLArZFMIhoRSQ7S3dC+83P5TkGyBz6hg3M0PnQw=;
-	b=Gz1VPvhX3rxu7lqaSzqxRPwvxqiyzuG8ImV880Waw3F3nm8BOM3sFCotoca9WyDtFTTo
-	 QNOJE97qy+83DxbbTZ66M5ZG/FITs5JLuNA/XfLfZgTOwiLC5IS9RlWo6edjzU0Q9Y7pg
-	 ZYRg1bukAmBT1R5tECIrlAsu5F5LrD8HebmjLETFTXWuRDP5LlmWGQSr3amueYCCx80Ed
-	 qKcnRnNWBHKqYFNEEULWN6pAf92SQwQCWV8imc79meMxVTImD8n1adQ7RwA+QxaUEbhgf
-	 bFfx72QQgoz9MfshEjxuEofyNhIV5mBsTgOPgGG+Xa7chzfcx9lQM4I3N0WuFIUKV2A==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZrAI0VWxOMsYF+s3H1L5YvQpO0kHvzzuQlICb0T1muw=;
+	b=Ff929Kir/LVy/MnrvFyCvSEBdZTn+xfMLPJu6294j0bwwsM7W/W3oHATZF8MhX7F5iiZ
+	 G1y/9OGh4H1ZuNbHPHPuCSQLg2pyCcYkq831cxQZU+2ecfeNtr90BU1JcKTJzjUpiPsfn
+	 K6xcmgVNlz0U1x2GbP6yM+DzjDA4D/MIDgZPKKRdAXCei0+tI568NyPRQL5Eiam9/G4Yh
+	 A3UXyo0TXda2UnSrZjqOAYyyB3wRIKTi84G8Q6J+/p6ZL9eTxUCLdNW9Uxh7dWFjJtDFY
+	 E7zGbNnCvvXh0h1GCVT+DPXF/FD0Rd4RL0wk60xjHI7R0ZlFR1EEs5s7DqFvi6tXt7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTFdK9tJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YmKqUd//";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53251606A68A
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 11:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7839606A690;
+	Mon, 28 Dec 2026 11:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTFdK9tJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F11731F000DB;
-	Mon, 28 Dec 2026 11:33:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmKqUd//
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30E3B1F000D9;
+	Mon, 28 Dec 2026 11:33:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798457624;
-	bh=JIUagLArZFMIhoRSQ7S3dC+83P5TkGyBz6hg3M0PnQw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GTFdK9tJgBSx+rZP0lUpcRwE4fhY9g71Z4GjYpVyYkBpJ2LGbFYhZYf8gt0tjl81V
-	 7nQBkLFh3ttmR4X2r37AATTM7280YedFB4W7UgVsL/qkgQn48PvL32sA1ss4DKs2Mk
-	 yDQIHyuVRQFWGCk3KSV+VkK1aDuGQuZUUg8TOry1iRVruGcFtitFiYzHJWFfL1ID5n
-	 sntSR4d6lXgga3lfscBUkA0eVFfgZG/xy+I49SXdFmFxlPYSNGeN2fyqcjXgt4L42t
-	 RgqpmcclGyjCKUrQIaqBHma6WYoqB5PZCrbLBYWiSc1kxQK7SNJAQ0biDCGX25pZLe
-	 fe8XJY6g1rNFA==
-Message-ID: <sashiko-outbox-290311@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 02/11] drm: panel: Add panel for Epson Moverio BT200
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andreas Kemnade" <andreas@kemnade.info>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261228-b2-panel-via-bridge-v2-2-d33db8c0c0b5@kemnade.info>
-References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
- <20261228-b2-panel-via-bridge-v2-2-d33db8c0c0b5@kemnade.info>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	bh=ZrAI0VWxOMsYF+s3H1L5YvQpO0kHvzzuQlICb0T1muw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=YmKqUd//uwkao9ZEeqN0F3rGfACqOKJ8ZBqv9bpRuF91bAOSn9uKVi1P84AceJAHi
+	 XkNKiwnr3fhN9X3jRGZridLP/HrOc6qQv5EO2aPpptPluD6vpwYlHLPOvYhhrhNV/V
+	 s8GoCZl1ErWADQ/qzC27UVgjj0i6hfCpwzJVVsHyysmqx9t2diCDinZYj8G4i4xonr
+	 6dZqf1ZE5i7j4TtPrdLzWGxHdnrsHmHY/7ukob3/DFRPoEwdNPKE0nLY9CGpwSJSkD
+	 FPNU6xnKhDlYCwGiqkf3Brz+cbBFAPXIMBH3N3FTc8LaxwStq3Ut5LLQlhpd/4N/NM
+	 WozsHekiLXq4w==
+Date: Mon, 28 Dec 2026 11:33:20 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC 05/48] driver core: platform: Add
+ platform_get_match_data()
+Message-ID: <20261228113320.30109780@jic23-hlaptop>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+	<20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,152 +90,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 11:33:43 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] drm/panel: bt200: uninitialized found_data in
-  get_nvmem_data()
-- [Medium] drm/panel: bt200: UAF on ignored devm_add_action_or_reset()
-  failure
-- [Medium] drm/panel: bt200: UAF of nvmem_display_init after SPI unbind
-- [Medium] drm/panel: bt200: dropped 0xE6 register write in lcddr_init
-  fallback path
-- [Low] drm/panel: bt200: DMA-unsafe stack buffer passed to spi_write()
---
+On Sun, 27 Dec 2026 05:55:09 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-commit a6244122bf1b075ac45435bea1bb2d4c7c02fc22
-Author: Andreas Kemnade <andreas@kemnade.info>
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> A platform device can be matched either by the firmware node or by the
+> platform device ID table. device_get_match_data() handles only the former
+> case, so the drivers which support both have to look at the ID table entry
+> on their own.
+> 
+> Add a helper which checks both, similar to i2c_get_match_data() and
+> spi_get_device_match_data().
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Good.  I've asked a few folk to do this as part of various driver submissions
+over the years, but it never quite happened and I never got to it myself.
 
-drm: panel: Add panel for Epson Moverio BT200
+There are some sashiko comments on possible use after free, but I think
+they apply to paths that don't matter for the ways this will typically
+be used.  Maybe it could be hardened though so take a look and
+make your own choice.
 
-This commit adds an SPI DRM panel driver for the 960x540 panel used in
-the Epson Moverio BT200, supporting initialization from an NVMEM cell or
-fallback register tables.
+For me this is good enough!
 
-> diff --git a/drivers/gpu/drm/panel/panel-epson-bt200.c b/drivers/gpu/drm/=
-panel/panel-epson-bt200.c
-> new file mode 100644
-> index 0000000000000..70c045b4187d5
-> --- /dev/null
-> +++ b/drivers/gpu/drm/panel/panel-epson-bt200.c
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-[ ... ]
 
-> +static int bt200_panel_write(struct bt200_panel *ctx, u8 addr, u8 data)
+> ---
+>  drivers/base/platform.c         | 26 ++++++++++++++++++++++++++
+>  include/linux/platform_device.h |  2 ++
+>  2 files changed, 28 insertions(+)
+> 
+> diff --git a/drivers/base/platform.c b/drivers/base/platform.c
+> index 7e3d874c9208..766c77d661f0 100644
+> --- a/drivers/base/platform.c
+> +++ b/drivers/base/platform.c
+> @@ -1232,6 +1232,32 @@ platform_match_id(const struct platform_device_id *id, struct platform_device *p
+>  	return NULL;
+>  }
+>  
+> +/**
+> + * platform_get_match_data - get match data of a platform device
+> + * @pdev: platform device
+> + *
+> + * Get the data from the firmware match table of the driver and, if there is
+> + * none, from its platform device ID table.
+> + *
+> + * Return: match data or NULL if there is none.
+> + */
+> +const void *platform_get_match_data(const struct platform_device *pdev)
 > +{
-> +	u8 val[2];
+> +	const struct platform_device_id *id;
+> +	const void *data;
 > +
-> +	val[0] =3D addr;
-> +	val[1] =3D data;
+> +	data = device_get_match_data(&pdev->dev);
+> +	if (data)
+> +		return data;
 > +
-> +	return spi_write(ctx->spi, val, sizeof(val));
+> +	id = platform_get_device_id(pdev);
+> +	if (!id)
+> +		return NULL;
+> +
+> +	return (const void *)id->driver_data;
 > +}
-
-[Severity: Low]
-Is it safe to pass the stack-allocated val[] buffer to spi_write()?
-
-spi_write() places val[] directly into spi_transfer.tx_buf, which must
-be DMA-safe.  On a controller whose can_dma() allows 2-byte transfers,
-__spi_map_msg() DMA-maps the stack buffer, tripping CONFIG_DMA_API_DEBUG
-and risking cache-coherency issues.
-
-Using spi_write_then_read() or a DMA-safe buffer in struct bt200_panel
-satisfies the SPI API contract.
-
-[ ... ]
-
-> +	{0x69, 0x00}, {0x6A, 0x00}, {0x6B, 0x00}, {0x6C, 0x00},
-> +	{0xF1, 0x00}, {0xF2, 0x00}, {0xF3, 0x00}
-> +};
-
-[Severity: Medium]
-Was the {0xE6, 0x00} entry dropped from lcddr_init[] by mistake?
-
-In v1, lcddr_init[] wrote 0x00 to register 0xE6 right after 0xE1.  After
-splitting registers 0x70-0xE1 into calib70 through calibd0 (calibd0 ends
-at 0xE1), register 0xE6 is no longer written on the fallback init path
-when NVMEM calibration data is not used.
-
-[ ... ]
-
-> +static u8 *get_nvmem_data(struct device *dev, struct nvmem_cell *cell)
-> +{
-> +	u8 *data;
-> +	size_t len;
-> +	bool found_data;
+> +EXPORT_SYMBOL_GPL(platform_get_match_data);
 > +
-> +	data =3D nvmem_cell_read(cell, &len);
-> +	if (IS_ERR(data))
-> +		return NULL;
+>  #ifdef CONFIG_PM_SLEEP
+>  
+>  static int platform_legacy_suspend(struct device *dev, pm_message_t mesg)
+> diff --git a/include/linux/platform_device.h b/include/linux/platform_device.h
+> index 3bd0f1f0d870..60ffe95fe794 100644
+> --- a/include/linux/platform_device.h
+> +++ b/include/linux/platform_device.h
+> @@ -43,6 +43,8 @@ struct platform_device {
+>  
+>  #define platform_get_device_id(pdev)	((pdev)->id_entry)
+>  
+> +const void *platform_get_match_data(const struct platform_device *pdev);
 > +
-> +	if (len !=3D NVMEM_DISPLAY_INIT_LEN) {
-> +		kfree(data);
-> +		return NULL;
-> +	}
-> +
-> +	for (size_t i =3D 0; i < len; i++)
-> +		if (data[i] !=3D 0xff)
-> +			found_data =3D true;
-> +
-> +	if (!found_data) {
-> +		kfree(data);
-> +		return NULL;
-> +	}
+>  #define dev_is_platform(dev) ((dev)->bus == &platform_bus_type)
+>  #define to_platform_device(x) container_of((x), struct platform_device, dev)
+>  
+> 
 
-[Severity: Medium]
-Can found_data be read uninitialized here when the NVMEM cell is all
-0xff?
-
-Because found_data is not initialized to false, an erased EEPROM cell
-leaves it indeterminate.  If it evaluates to true, init_lcd() skips
-every 0xff byte and leaves the panel uninitialized instead of falling
-back to lcddr_init[].
-
-> +	devm_add_action_or_reset(dev, bt200_free_nvmem, data);
-> +	return data;
-> +}
-
-[Severity: Medium]
-Does this return a freed pointer if devm_add_action_or_reset() fails?
-
-When __devm_add_action() fails (for example on -ENOMEM),
-devm_add_action_or_reset() calls bt200_free_nvmem(data) immediately.
-Discarding its return value stores the dangling pointer in
-ctx->nvmem_display_init, causing a use-after-free read in init_lcd().
-
-> +static int bt200_probe(struct spi_device *spi)
-> +{
-> +	struct bt200_panel *ctx;
-> +	struct nvmem_cell *cell;
-> +	int ret;
-> +
-> +	ctx =3D devm_drm_panel_alloc(&spi->dev, struct bt200_panel, panel,
-> +				   &bt200_panel_funcs, DRM_MODE_CONNECTOR_DPI);
-> +	if (IS_ERR(ctx))
-> +		return PTR_ERR(ctx);
-> +
-> +	cell =3D nvmem_cell_get(&spi->dev, NULL);
-> +	if (IS_ERR(cell)) {
-> +		if (PTR_ERR(cell) =3D=3D -EPROBE_DEFER)
-> +			return -EPROBE_DEFER;
-> +	} else {
-> +		ctx->nvmem_display_init =3D get_nvmem_data(&spi->dev, cell);
-
-[Severity: Medium]
-Can init_lcd() hit a use-after-free on ctx->nvmem_display_init after
-the SPI device is unbound?
-
-devm_drm_panel_alloc() reference-counts struct bt200_panel, so it stays
-alive after SPI unbind while a DRM consumer holds a reference.
-bt200_free_nvmem() frees ctx->nvmem_display_init during SPI devres
-teardown without clearing the pointer.
-
-A later drm_panel_prepare() from that consumer then reads freed memory
-in init_lcd().  Embedding u8 nvmem_display_init[NVMEM_DISPLAY_INIT_LEN]
-(plus a valid flag) in struct bt200_panel ties its lifetime to the
-panel and avoids needing a devm cleanup action.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-b2-panel-v=
-ia-bridge-v2-0-d33db8c0c0b5@kemnade.info?part=3D2
