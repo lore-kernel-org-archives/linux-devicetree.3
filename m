@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798453232;
-	b=3wc8i0oQU9r5ivXxOpF7vvTAb4aUXKc8NC6XqQ+pDmR6II5Zuva0uMEjy/ecJyUgvlv9
-	 g1FDqDTaETCRyxOEbUu3LY+Nkm5W1XgoCCDCbXd/N1pfCw6ibi/19OcBWFEHWjL88xusC
-	 339MTDP4Ay8iehio1BWOIpBd9T5AGE9iyw5zPoQN+GSaP0j+FKN/uQlVSRCED6lwy/vmE
-	 6FwNZBe0uBaI9AC31i7hsBkINs+shAzOHC/G3yUMlnXC7v71WGey+djsc7S0pRY1oi03v
-	 UzYzYbpKfoYK8ePdrQgP5OGDVFy96+x+0EliH8Cj4pTCEevQ1pM4DxiqoBdrT9tpNQg==
+	t=1798453233;
+	b=oiJxMtq75mRpBi/AHozdzFmcSIPRUSiZs0EQ06I7bDsiLar4IfH6u/w3kxzuQPdB6Q4l
+	 Ih8RapPPngmWGMYgEfOGZgHtQCwhkmAsb4Xi0to4NGip1+XFBwyfWy04fFBBp4NqSytDj
+	 nANLxCdP9nb1XrC0F5R4zaGe759/L3NXhiLAU/Jd7FvTOM0P+zahAXkBAUqoFxNughdQ6
+	 eKX41uaSa+F/S/CEvqf2+dpUCHymanGqu8hNCZ8JtRbtu2vVvIPOiMO1PTlzhfsjLcEk+
+	 KRUXWXXO8TU3w96cLIBBn5rp3jph45AMpN05FubVPPDnaZx8M15RVq51Q6dklyStPPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798453232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798453233;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=nGGYjH2eJJT9FHX+QP2S7k+k+oGxSDWSA2KpWcQGzts=;
-	b=rFspejZgzAx6d2tLqpyqaby+PXmHTCe1BrTAi+kHyn+9d6/W/ORUVnVecVrLVDxAuLA9
-	 jHFx9m5mFCJJVW5l0u99sYOOHOQY8O9luw9yk7UHvKa4q2JIiTVhLZXQC3uGxsIzLsyRI
-	 Us19obkkgOZvr/8wBPaiJQYtJpNXLtDt8GpiAQ6RZ4dsvTVc9ntOOE/pVQsGqMs1gB511
-	 hhcOjbAnJTOTqpTx2qUXBzHAGUFK9ohG8WRqlzUPaxYpseUTHy5jZlAY6bmH1ZkLN5ARe
-	 +U00fWgZqA+a3nwK1gAoVg7KBQNVfhtd2Zv6z/0JHNegaQSri1DzbIQ1vE7poxCRvyw==
+	bh=X+hYyOtlFQgZq7qk46RZRTLI+jyMV8GbF5zDHyb2o80=;
+	b=o+LdsFVfV+5FoYrcPwi9UDwG5vmX9rz2+1jYkvzlaZwx+RhC0vhJryYhOZ9VC9TmlHC1
+	 2ZsQ/YAsjGJmVX52NFQ0K3npAgZSq3KEo2Pv5t4dJUHyYm7/nnkhRvwpzR8N1AYLLwQ8d
+	 NvZXoepaY4FIL2/KzYzEAEuY2tZCytjHIaTAbj1/GTxBEj+npz9G7bID+vxppo9TWVgeS
+	 +Nv5EibHkQ5bbAIOU9HtVEFFE5jKDT7FaTpeCuWllkVdhpgekRkWHH+y9dlQBdcbWRwMd
+	 mltyhKhTQQFpBsrg8GbS/ecCWV0euUSN3veGi2/8sdPEpFbojnR9uwaeKcddUOJ3CGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="NooFZS/K";
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=c8aANWmr;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0527606A693
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 10:20:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0527606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F427606A682
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 10:20:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F427606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NooFZS/K
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso3040812f8f.2
-        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 02:20:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=c8aANWmr
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so35932455e9.2
+        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 02:20:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798453230; x=1799058030; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798453232; x=1799058032; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nGGYjH2eJJT9FHX+QP2S7k+k+oGxSDWSA2KpWcQGzts=;
-        b=NooFZS/K8L5kBfUB7eYKqB0QAgxzBzuQ1yeiFAtQa1jMJVZzr5PDYqIqlIILoU748n
-         an0y03+uQPQXFwxXoeaTtXq040F5k6jeCmbMydyEqOVnYwnOnmO9D72ZG9cz9ZzW3S/6
-         vTbVbSMWKilwZZXo1Ki4JlOh1KINqJdsSurIoI/Sz/sf3Lp404ezlWJOyAF66spIn1wJ
-         0+fa2sI93xkSpYvTZBTZ8lkM5Di0/nJjCk2o9Kh5S9SiJf7yafupHyeF2vNSJ5j81duI
-         1q0JuaV8RR0x+2l503vm1ZBSaU71J6WNRVc42jUcGWu/RtuoB48OwC6jUhS2G0puRxbm
-         jYVg==
+        bh=X+hYyOtlFQgZq7qk46RZRTLI+jyMV8GbF5zDHyb2o80=;
+        b=c8aANWmrw8ptNFhWMG9ptir5pIHawyDPcqZdWafhVvcGPJXqfqURiMnFAOHyXaJoxj
+         ZVy/+GEC92Fp7q7eNgO9TAnhhww46/zhOJqcUyaGqXoqCsJcmioYM4tXTTpOvglT3kLD
+         CRlPdz1nv4mhlfT97BtXjudvv3AcMSi/L3DfbV9WWb2Q5fKwb50+H3iOZb2I8YNV0kFh
+         tEBcW6f1CAk8NFogMmIX8U4q6yDp90iz9C9NpAkVj6YMgG+2sgDVhQtGux0ouNfQp4lA
+         o7JrNj17JK8QhOQUgeiwM6FH+4x6bt8aNmug5J1AYc0oqMCPFvDRHpp/Zfm18bLnzTbw
+         LL5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798453230; x=1799058030;
+        d=1e100.net; s=20260707; t=1798453232; x=1799058032;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nGGYjH2eJJT9FHX+QP2S7k+k+oGxSDWSA2KpWcQGzts=;
-        b=Hoj2NFFg0AGRyg5fxLrbkAS2WHxd4RqiPHCvsGc23zXU43vY2aOYeIHnh/dFH9vFix
-         8jfmYhhVvamZvNgFmjbrdmMZTWyeR/BHKV1XXCrcOQT2rMuPZD8Lu2/kaAFYybCKSjmK
-         Sjb+gWMdeItaOMYTFt+zrob0pDXooX+HO7zhuWFinE1hmzoBAV7lwDzWnAK/3yF4xiN1
-         f9mMP8BY2jNL1n6q1GM3D57Z9t6ucEYMTQvtiXHNfftYIcFVZrGp6TVKyuT/JtO5ygOm
-         81W7vVPPCNnW4A1v8kIeHIc0jo+5QdcRc7qND/z7DGJZpDY+0KyJkhVxpNHqhIRx5UpK
-         tbag==
-X-Forwarded-Encrypted: i=1; AL+hErFXVdFJ+wDHbkPJg8EvWYFw6FtcjqWnBKt54NKClHaRITL0vWJd4LVfyh3RerELS4rUSj4gxuzrb8NR@vger.kernel.org
-X-Gm-Message-State: AB4q+uEByBv5azh08BIANGv315ScKDhaUUgkbzeRlPEiDs+0iN+wUKxV
-	MH6gaWO/QM7yT7YlrHfCY27XVp095eJjA1TLhzZoR/vvrXocLa5WYmgoOHia1TC+Vv4=
-X-Gm-Gg: AZFdTZcHMg3Y1Z/3QHCeom8jvjl4eaZ+EPIq1ZJMbTfl0sNcH0arHJBgwIffOKuPE7P
-	nLEud44BI4AipBVUEFf5UqdsTgcTkBCV7c0jbXMZioWTTtktY4zfDou1Lhsi+9P45Iwv4zSdNqy
-	N3ElBf7Ac40dm0KBdGQ2yrItBAUlNKa6igdQtV5G200luD6BXB6PSMC7OOwE4iTtJWAdu3stBdc
-	kdWUM6I+2xW7DDXxeSqwN9JlKJtfQGn6yNU4WTbGkmdT72DxcvSFNhqIbF47t3ZB099u0vgpbyt
-	jiGCVA2JguHKroFZq/E2N0nfm8o3sovuIkoKlJdCYwYmsDpuLQy8ZQINIQ/Q2KI+br7idX6DdWo
-	L8RenriyQIF8oOKLYOyGu5dQKNCcBe+DZ5B64RPYe2wur4G4li/PKv8PZmqlS0QvC5+g5jgacvX
-	IoOHNGImLkdCNlTHPPgopGfMVCKIrqpPfiINqUt6Nn3/nCOlWQBWciDK71CIko5Rpgjaa6Rz+Lr
-	hsmynKPgzfP4bQJCUs9TZQcpPJ6bdLxa5ZLgy3e2wNeZOC+MR9G5rb6qwdQzltXoIPnEWXfj3bq
-	OaMlLFKSyzj/9dU5prxoNPieE8ZuYsLcTsx6jOD0W3bHO1t8VpqgqOqUoVoA
-X-Received: by 2002:a05:6000:188e:b0:4f1:5768:1422 with SMTP id ffacd0b85a97d-4f157681706mr15349300f8f.39.1798453230263;
-        Mon, 28 Dec 2026 02:20:30 -0800 (PST)
+        bh=X+hYyOtlFQgZq7qk46RZRTLI+jyMV8GbF5zDHyb2o80=;
+        b=HIUkHvnVKMrDw95qWDPK2W40HCTDE30AVzU/q/lN49ZBAC1AldSemek+4Q7PE8xIUs
+         bYlv5wfS9jJG5ANj1+jYooK2jP3mE0La2Y/u6eDp2Qse3M9PDZsrWY31KG2WBivMqtFi
+         auGoXmGq6fxinM3vJvrvi+WvpisqUBkreUpIoA2Qe4o4nYX6vvfKoMF1IK0+AnxVDEnZ
+         v10u4v2aFNnrLuIpPmuXzo+a2Dr+Ay65DSwAhBaxn1uqQcGkx9A0QUYoVRMYCp2tntCt
+         L8pv6ynbWvLSUQZf/pe/vHG8kpWrAJh+uF4b1eE9oXO2TSPp9xB1+RhWGP/Kze/rTY+n
+         NyFw==
+X-Forwarded-Encrypted: i=1; AL+hErHsx8a4C29knunhADmOIJZcKxCr43zywx9yLJz/R6n90GJXhammXY5O7wbXLiFRZfr9qkqNrKtSQ9GM@vger.kernel.org
+X-Gm-Message-State: AB4q+uEf0YnG8UDkPSqnGqaaAZMIEoddcjWmAKMHb9i8dwZ+IN3lEH+p
+	HTxw9Rr7m+HxbtT2PtbRJnPfTbHiLoY8gQst9nlTnwbA/Rh0neDZECbCt6AK4NTj2jE=
+X-Gm-Gg: AZFdTZfSCF6aMSHCioMuCddBUIifrvTUmmUc4TT58GmMTxqVD6Dw7o+Rf9yse+yIkZI
+	7iGOcxo6TjhnxJT1dSUSrJ7ZrOYbLxXfEJB9gYwK109AQR+nIQ61GXMly0O9pdFLgfrBPHLhRi0
+	GuQpjUUpI8Sf4meEi5pCFkXkkAAZXCFUTf7i3b5WkFBs+NRGCnGne1o0oP1q8BP/3dL5MUR/GiG
+	eOaM5l19sDfU9RKfaiTdim8Efduwy5SqwQiZP6Yoi6SxchE6QRrGJofVgCI1++2vDyPpOI8vUGp
+	xuo7sfFAPR0njOsAwl8mnXV0gsnAzMyGLNmebs+pcxEDYVQl+D3vEIUdKWYAP8h5GY30mCOCDPm
+	QKk8mqFqXuwj30XqZECjDnV1AtB/kSzL3G2r6Ur5NAWzE/YIeiEtV0j3ucDm9JvIpMFJTvollKI
+	9CZ7vMdTBYPy1QoZYygfzemJMoMVeGzcz96f2LBtkX8MZp0O2PjiZv7ABqeF1W2WcYWwmdyhmVk
+	XDmzaWpkQlxkgx6wqIimFYoq8EqUHARGIgD1uVptmIS18a/roFg6SJzgMqQmcLffS7bl40SLZ3b
+	NvDg7b9ovzmaZviDbThQufqjg2GaOxQUUFESeYR3avYsmx6+fETswPIejhnX
+X-Received: by 2002:a05:600c:83c4:b0:4bb:b6a5:3747 with SMTP id 5b1f17b1804b1-4bdcf8a0addmr283706995e9.18.1798453231785;
+        Mon, 28 Dec 2026 02:20:31 -0800 (PST)
 Received: from [127.0.0.2] ([2a02:2454:ff25:4f10:b72d:660:bf6:9ca6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm62533836f8f.53.2026.12.28.02.20.29
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm62533836f8f.53.2026.12.28.02.20.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:20:29 -0800 (PST)
+        Mon, 28 Dec 2026 02:20:30 -0800 (PST)
 From: Stephan Gerhold <stephan.gerhold@linaro.org>
-Date: Mon, 28 Dec 2026 11:19:41 +0100
-Subject: [PATCH 4/9] pinctrl: qcom: spmi-mpp: Don't cache new config until
- it is applied
+Date: Mon, 28 Dec 2026 11:19:42 +0100
+Subject: [PATCH 5/9] pinctrl: qcom: spmi-mpp: Fix current sink drive
+ strength encoding
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-spmi-mpp-fixes-v1-4-6892b3a73c69@linaro.org>
+Message-Id: <20261228-spmi-mpp-fixes-v1-5-6892b3a73c69@linaro.org>
 References: <20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org>
 In-Reply-To: <20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -106,60 +106,72 @@ Cc: "Ivan T. Ivanov" <iivanov@mm-sol.com>,
  linux-gpio@vger.kernel.org, devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-pmic_mpp_config_set() modifies the cached pad settings while it parses
-the new configuration, before writing any register. If a later parameter
-is rejected or one of the register writes fails, the cache keeps values
-that were never applied. A subsequent configuration change can then
-silently apply those values to the hardware.
+The "drive-strength" property in the DT is specified in mA, but the driver
+writes the value to SINK_CTL as is. The register holds values 0-7 for 5-40
+mA in steps of 5 mA, so e.g. "drive-strength = <5>" currently selects 30 mA
+instead of the expected 5 mA.
 
-Work on a local copy of the pad and only update the cache after all
-writes have succeeded.
+Convert between mA and register values and reject currents that the
+hardware cannot provide. This matches the conversion in the SSBI MPP driver
+and the register encoding documented by the downstream qpnp-pin driver.
 
-This is similar to commit 21d7ff7d6531 ("pinctrl: qcom: spmi-gpio: don't
-cache new config until we know it's applied").
+No upstream device tree currently sets "drive-strength" on MPPs.
 
 Cc: stable@vger.kernel.org
-Fixes: cfb24f6ebd38 ("pinctrl: Qualcomm SPMI PMIC MPP pin controller driver")
+Fixes: 89c68b102f13 ("pinctrl: qcom: spmi-mpp: Fix drive strength setting")
 Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
 ---
- drivers/pinctrl/qcom/pinctrl-spmi-mpp.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/pinctrl/qcom/pinctrl-spmi-mpp.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-index 98bc53f472c4..bf13689ce77f 100644
+index bf13689ce77f..d36bdbf9728b 100644
 --- a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
 +++ b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-@@ -406,12 +406,14 @@ static int pmic_mpp_config_set(struct pinctrl_dev *pctldev, unsigned int pin,
- 			       unsigned long *configs, unsigned nconfs)
- {
- 	struct pmic_mpp_state *state = pinctrl_dev_get_drvdata(pctldev);
--	struct pmic_mpp_pad *pad;
-+	struct pmic_mpp_pad *old, *pad, cpy;
- 	unsigned param, arg;
- 	unsigned int val;
- 	int i, ret;
+@@ -80,6 +80,11 @@
+ /* PMIC_MPP_REG_EN_CTL */
+ #define PMIC_MPP_REG_MASTER_EN_SHIFT		7
  
--	pad = pctldev->desc->pins[pin].drv_data;
-+	old = pctldev->desc->pins[pin].drv_data;
-+	cpy = *old;
-+	pad = &cpy;
- 
- 	/* Make it possible to enable the pin, by not setting high impedance */
- 	pad->is_enabled = true;
-@@ -514,7 +516,12 @@ static int pmic_mpp_config_set(struct pinctrl_dev *pctldev, unsigned int pin,
- 
- 	val = pad->is_enabled << PMIC_MPP_REG_MASTER_EN_SHIFT;
- 
--	return pmic_mpp_write(state, pad, PMIC_MPP_REG_EN_CTL, val);
-+	ret = pmic_mpp_write(state, pad, PMIC_MPP_REG_EN_CTL, val);
-+	if (ret < 0)
-+		return ret;
++/* PMIC_MPP_REG_SINK_CTL, 5 mA to 40 mA in steps of 5 mA */
++#define PMIC_MPP_REG_SINK_MASK			0x7
++#define PMIC_MPP_SINK_STEP_MA			5
++#define PMIC_MPP_SINK_MAX_MA			40
 +
-+	*old = cpy;
-+	return 0;
- }
- 
- static void pmic_mpp_config_dbg_show(struct pinctrl_dev *pctldev,
+ /* PMIC_MPP_REG_AIN_CTL */
+ #define PMIC_MPP_REG_AIN_ROUTE_SHIFT		0
+ #define PMIC_MPP_REG_AIN_ROUTE_MASK		0x7
+@@ -119,7 +124,7 @@
+  * @aout_level: Analog output level
+  * @pullup: Pullup resistor value. Valid in Bidirectional mode only.
+  * @function: See pmic_mpp_functions[].
+- * @drive_strength: Amount of current in sink mode
++ * @drive_strength: SINK_CTL register value selecting the sink mode current
+  * @dtest: DTEST route selector
+  */
+ struct pmic_mpp_pad {
+@@ -388,7 +393,8 @@ static int pmic_mpp_config_get(struct pinctrl_dev *pctldev,
+ 		arg = 1;
+ 		break;
+ 	case PIN_CONFIG_DRIVE_STRENGTH:
+-		arg = pad->drive_strength;
++		arg = pad->drive_strength & PMIC_MPP_REG_SINK_MASK;
++		arg = (arg + 1) * PMIC_MPP_SINK_STEP_MA;
+ 		break;
+ 	case PMIC_MPP_CONF_ANALOG_LEVEL:
+ 		arg = pad->aout_level;
+@@ -463,7 +469,11 @@ static int pmic_mpp_config_set(struct pinctrl_dev *pctldev, unsigned int pin,
+ 			pad->dtest = arg;
+ 			break;
+ 		case PIN_CONFIG_DRIVE_STRENGTH:
+-			pad->drive_strength = arg;
++			if (arg < PMIC_MPP_SINK_STEP_MA ||
++			    arg > PMIC_MPP_SINK_MAX_MA ||
++			    arg % PMIC_MPP_SINK_STEP_MA)
++				return -EINVAL;
++			pad->drive_strength = arg / PMIC_MPP_SINK_STEP_MA - 1;
+ 			break;
+ 		case PMIC_MPP_CONF_AMUX_ROUTE:
+ 			if (arg >= PMIC_MPP_AMUX_ROUTE_ABUS4)
 
 -- 
 2.56.1
