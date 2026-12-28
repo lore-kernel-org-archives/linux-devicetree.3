@@ -1,86 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798415195;
-	b=Rjd1i1HMqbzWzMiE1xbCqA2/4t+OcuB7A9KiPO1x/kF3KK1ihKH5dvSTEGXt4zyBnelD
-	 BXRROr7ReE29s1NkDSRULw24iUp+u4sZplwDId5vQNcVbTqIZa6l66AQwhopj1LjIt8k9
-	 picu5wcTSDnss4dCeu4N+5jy2L/EZZ/mNewhDQB3A8qfQ65055IZFMfU9Ny4rFM6rGSI1
-	 qGND7BMf0qjSb2NMoykAxnEiqqxc+sj1hGfagzjT4G0QzyV+skfQT0TJT7hMfn04kPXww
-	 d8cmdY/GQALi+sOXcaa4YyDFYTBR3RxVF0ydcZ8LCW03bmTb2m+Y5c9iDXl9a887u9g==
+	t=1798416012;
+	b=sgoy1HBBMpxaMusokfG/vAGmlA4nI28vazH7AIuMGif9Ao3sp/cJ+KYKoTDCEBTic6GL
+	 78E/8xwvG1elp9hPwcg3jv3K8MQcNopYCCy7qv/6F1/6oTwvgYrp9HkwB5p1W8n/9P0e7
+	 aqHKdIwFr0nqzXz58am17Qkn1dEvnjFW7yWgPSxx4yJX+DeYh0g0Aklaal1MiC4D9Mvrr
+	 ElcScAqzKXdFpH/LkwHI5cesc16xjyTlV0+MELR/ZK4v3+rxh9drb9Ed3x6Dx3eI9cXb+
+	 snAsQMkF0aEC96Hr+GILyqBhZYnJis2iIOsYUs53QGBJeKyPz3b/eZMrJrq/UNphOvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798415195;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=5XANjql6hpz8rvao7aPhKNK0inNGaDnx40MjUcbk2p4=;
-	b=glyOXxShjZfyCYrrdStEs66E2Dr8ztLdDwmezGKDS0GOvy8FtxkodfnCk04NswzO5xch
-	 LFhb2n+vjopqiRdxYpYvoqW1zLgiZhco1bWQUH4prciJtzd2Z0tVByoIhCSoofNVPQNp3
-	 GDBOl1MFpHuur/WV45TQW+Y8C8LoiASFtsWGSxyEJ6H2342dmUJh95In4Wy+nwO/+Bx5O
-	 8qfjDRh5wLwdeAS4IDzWGy9kxt2WCTR/++VLRZ/Oaxt21TGRo9yR+xtmio+cKsbfvb8YK
-	 TErWSQTmLURWVbsOQmJ0r2OvDO6bwmWAI40Ol08dDb/e2LpXtKxaLLp8MoLewRNWS8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798416012;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=lG4zwQ/1/uax+1xDzyoDdfhODgoCpxRaiqR2msonAIY=;
+	b=BSVrXjGpjSiThX0wNKN2xBtCI3mUMsVy9wFSqW5Cuox5LuDeb45NRGUcH0v7McHOXXzq
+	 3Nv4LZKQ4SYzTwgH0Wmb+0EnIjcfHO//ZLg9V/KE211RvoM22hI7UcdKhSQDDwG020OaO
+	 mBgg9/kEllNkXpuymch2Hw+RVDj2mOhSAyMlEzMrN7bhibifkBFys3rurURPzO3SjUSmD
+	 Oh20wNtMqlA4l/9virczfYxEgjSguLp+LVGhns0h2TWg5ru9UkhCP5QLQxY0AvWfCYYGz
+	 dt7hyiO3GE7+PNsObsTF+4ploolhvJAgckJYpzAxoZ5PJNcm1bhnHIeP9ZnWijLo5gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QRKBQsgt;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 767B8606A32D
-	for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 23:46:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 767B8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=vhgypi8N;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80017606A32C;
+	Mon, 28 Dec 2026 00:00:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80017606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QRKBQsgt
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso37665475e9.1
-        for <devicetree@vger.kernel.org>; Sun, 27 Dec 2026 15:46:34 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=vhgypi8N
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798415193; x=1799019993; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5XANjql6hpz8rvao7aPhKNK0inNGaDnx40MjUcbk2p4=;
-        b=QRKBQsgtV05SpEMHnu4HkrLyPu2IcXv0XQ1hUIAOz2k8oEeVywvguTE48ExmrPGhhR
-         7Np1cWP2h1sjltXfnRifOdjVgD5SPAmUTZA33j2jA1kcK8mOSJ2RliOO67UJO+7PPv9t
-         zP3TW73Ic7faruOi+yJm6gXgg2VtwIhtiFWXvtjtMhMyqZpeudaKE+azbmzafdno3tub
-         jkdkbAR9Jj780nhvO8KUCAz7G53xEy4LpPvMEGpJHny48xybTvSGLMSbR7wHnMvsFwde
-         2qoNB65aRLSJdyCRmJ/17zW/0xLRb7Tl5KCOM/14syzsDZCDDk9ROuOizBfjj1rv+d5P
-         khGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798415193; x=1799019993;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5XANjql6hpz8rvao7aPhKNK0inNGaDnx40MjUcbk2p4=;
-        b=J4kkx+LYpThPpBmPaEM+wzA6KC0NMzJ4PbOBqhBfGWBH2ow1y25vqn8gfx0gdr8axd
-         8ThGJ5s8k/V09+QI3A0AMlu4dZTsQ4V5oO/4Twz6QVN1EjY8eFb+JkneqTfUU3h20oGL
-         vTvsq+fKHoiQXAmjfKNgbIS7XqLzakpxjbwC369H2MGvVAWpAwMQW7ajH+1HB9Y3vfE2
-         VfWrWMmcqJ8t56hh+2Ip6uO2pyWUyg2sVuF7iJkK4V1kLXyEQcE4bsHWk8BQvFol160m
-         rdYyx7qF46PUSVuUIcdx0tKStOfpWazkDohjxx8tBchrzXGFixAxW97hNWBryCaIULwM
-         qERw==
-X-Forwarded-Encrypted: i=1; AL+hErEoQyg5yFOf735ibND/xbovQ368dTVTmk+CksFN/0Z4WNZH9OOpGnKICPkf14XumnoHU6IS4q5QdGey@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvMsXP3AOKSDzuCw03P3bnfcm3Bq6isI7qSmDqsDE8AER+cYmb
-	MSmY3UxfI26ibYOFzCkjbmMWI/vG2yIMEJdxGq/dlodZ66KSrCXfp4vYSHsbpEXnDYQ=
-X-Gm-Gg: AZFdTZf2bQ2dQ319koGJQSaJub8sYS7QQ3TMOOPqsy88KjTfrIgEJzfBPYx8CoCNj6L
-	z0Di491chQ6d2uvO5ikUe5DZf+mqW6WJoVmlCv9fyCVBM0fj2+it995seWwR0QQDvlz94sgriwa
-	MG5hCNwDJR565+yEJ7WEhX4nn1mvFc+DqlBCZFu0HtBYxadwiDh5ahPcqrR9AJ1C/eGyONydl30
-	nFFIC/M3V9jqZZMhzcBI8uRGeT6zEcmxSZI8S/RNwOJIiy09ew1IxT6cl5/88+cV0PJ+xwca0gH
-	7+3yTnZlKmLOLxofqamKQRPPNEYNZuCLXWcRwJy6LM0LxP/K1dH1a0GkYuD88Lf7nRhx5ljTG0G
-	6Re4TsyfbnHqn4Cf88sxpr1XNX5M1uZ3x7LB7+3ATyIzyLi970JcYDNOKq+VjQKfU2JCNGmMa5o
-	9pe4NP1tl5DozaTArdCgpCiKGJUXIZ0Vg1cYh3ln+nLyx19jwus1ncSJrZMozcJglocAC3xF+3M
-	NVzzvvwaQOk/wsDz7h1kLiyUD1iYNiQyiwuOlT+IeBMxqOY+l2gQI8ZXeZRcYTMgJXscDgEyYOC
-	MahsSaN82G5UfJcSODJdo+t4vv9NlnpDc/4eyBtSF7OqJrrpZpg2tgN6MF7WMg==
-X-Received: by 2002:a05:600c:4f06:b0:4bc:67b9:d1f1 with SMTP id 5b1f17b1804b1-4bdcf8beb44mr289497765e9.7.1798415192925;
-        Sun, 27 Dec 2026 15:46:32 -0800 (PST)
-Received: from [192.168.0.163] ([51.37.238.74])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm637774855e9.14.2026.12.27.15.46.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 15:46:31 -0800 (PST)
-Message-ID: <74ba3a4b-f1e1-4695-a0f7-8897a70548e0@linaro.org>
-Date: Sun, 27 Dec 2026 23:46:28 +0000
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=lG4zwQ/1/u
+	ax+1xDzyoDdfhODgoCpxRaiqR2msonAIY=; b=vhgypi8NhHwYYmtcWDj56VERk9
+	RhCHbK9VpS/pAqGfftyDnULrDZ56k5ktii2qrfaBjVEXyAfTIeBDS6S3pY8jD3XV
+	uRF717Y7cA98LqymEcZMghCm762nFNRtFeBeIJ6dbGQVZS9xiDgVTAti0vhFz+mU
+	MzVvg7gpIkdQZnxQc=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.181.160])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDnYziFpjFrA7OiAQ--.1864S2;
+	Mon, 28 Dec 2026 08:00:05 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	abelvesa@kernel.org
+Subject: [PATCH v2] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video codec
+Date: Mon, 28 Dec 2026 08:00:05 +0800
+Message-ID: <20261228000005.397233-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,61 +63,57 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 27/48] regulator: qcom_usb_vbus: Support devices
- created by the PMIC driver
-To: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>,
- Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Sebastian Reichel <sre@kernel.org>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck
- <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
- <20261227-b4-spmi-pmic-flat-v1-27-b3488aad9392@oss.qualcomm.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-27-b3488aad9392@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgDnYziFpjFrA7OiAQ--.1864S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrZF1UZw45Xr1DKw1DJrWfGrg_yoWkZFcEyF
+	47CFy8Kw4rAr42q3Z8Wr1SqFWak3y8uFWrJ347XFnrJry7J398JFWDta1kCF1DuFW0krZ3
+	CF45Jayqyw1jyjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUb2AYjsxI4VWxJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFyl
+	42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJV
+	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAK
+	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r
+	4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY
+	6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j1rWrUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREPB2sxn6gCtwAAsA
 
-On 27/12/2026 03:55, Dmitry Baryshkov via B4 Relay wrote:
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> The driver depends on the device node of the function for the register
-> base and the match data. This prevents it from being used if the
-> function is instantiated by the PMIC driver, as such a function has no
-> reg or compatible properties.
-> 
-> Use the helpers which support both cases and add a platform device ID
-> table, so that the driver can be matched and loaded for such devices.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+The iris video codec is wired on this board and the signed firmware
+(vpu35_4v.mbn) is available from the stock firmware.  Enable the node and
+point firmware-name at a board-specific path, so a shared rootfs carries
+one firmware image per board instead of relying on the driver default.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  I
+reviewed every line, checked every quoted claim against the tree, and
+take responsibility for the content.
+---
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index 73f4452f46120..c25e80f39987b 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -61,6 +61,12 @@ &gpi_dma2 {
+ 	status = "okay";
+ };
+ 
++&iris {
++	firmware-name = "qcom/sm8750/LENOVO/elden/vpu35_4v.mbn";
++
++	status = "okay";
++};
++
+ &qupv3_2 {
+ 	status = "okay";
+ };
+-- 
+2.53.0
+
