@@ -1,63 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798435396;
-	b=yts8s2QEOGhLDkNSsbVOoFwEw1F9P3uDFuZgYzfUkhrCMZviCgFGZH4vY42zj1tOrbXW
-	 GAND8hDL/MiYB0Jpm9xOvn0uazrMn8hisOuZ8TfYyLRpRqdofzfWvro+g2T8lvSsPAcJC
-	 7H86HlzzSIRqprjSLHGuFy/MorAkPEqBo97tsbRpk2bScoKpFnIpDmCrFynLhS5cO7Hm7
-	 xgcILMSrmMgTq1W7A2GCMNlnMCHSFBni2mhX+DsCQQAWw7eyvr0AzAtHFexZ5oncDReYu
-	 snnEar4kAAoZxpCpOwuUvo0cR0OEV/nQKxVwlcfRfxAtGDn2ik9876df4moHiCbmL6w==
+	t=1798435403;
+	b=ncGX7AP5pgaQuN43dlqZTsL7JViZTYO6DtwzdpgtQJBNMW/Jp23yu8Q8HKSBsh3TZhW9
+	 zFND3QQnYTQoq6x2O2f6hEBP05LT89E3pQUuGFvdPTd1wcp2zIPG6THVt2SwA7S82E8Oo
+	 X6OEsi4S6u8+8+7Bof21Ln/0kfdz8fVKZQNOaTVuPXi5jimLpuhle2IcZ8Gabn/+R5dvf
+	 dwe3Ca+lCY9/PitVA9SgiW5FiSmdHImvYTKvebwjy4mFVNHLF75e5Objz1UBybzzlZDQp
+	 abcj6Uv3b8jg9xRwXPJJkKQUFxAadJaALMODFTA3jfIIFwgJsnaSxGgJ77KKh754XXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798435396;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Yfb8fc269aAHPRoq4DDbdvGtlLL69BxtBbtb4k23VVU=;
-	b=c+WprVNdUTotKBT+gblcomp28NYqMy2OgH9zHBncmoWi8zDRsmJtKNkN2cxqV4qY13zi
-	 DSQN81SPvpCLzJ4AvicA+PJPQtZgGHpjepHqghLnIMLZIAaySVqv1S5z+FSImr3PaxqMb
-	 1RnSQMiesxDMEQV1yHoCrCVzegF12eMFKBzWVUmk41BiqL4eprJYDEavnKmc2bVZUmc39
-	 4pYz9PVKvmSid9KE5ZLCHmS5Ssn7D6Y+1tzIj4chv+/adF3DBFpaX6l+hUed29U+WnWxp
-	 63JLZtcBHaHTqoroXTkO1eMXw2ial2wE6AN+g1yfJK+agubaCVy51A1pae76JjOJTvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798435403;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ymQq7+sO1YMQ+EqKb7gmeMkr4KrkkJfd5HXJUhqcT+o=;
+	b=wccqx9eaYq5R/oca0LGCWyQS2koG/xT047SJo0YWCydil9xWmEMyhnI6LlBxPrq5sDPH
+	 1pM3DD5UevtRDFE/yo+wBsl/jZ3fTsDqGF+3/rbGysFZVwOwFshaffl/IpbwJdy62vlKr
+	 SRI7sWPVoMYFjxo5pc/Lf+iAjnGWLMYbbW79KDmxNpAtc3MvFc6xoWzXHIBK89rXs0FFH
+	 2L/CLoHMtlZGcvB60cNNs2DSJcBQxjI3KyucwGLeXSyumOeHXX6DvCxYZi8oQV6CY+5sg
+	 PgLUMqlNPidEx2nUKEMgHii4CklgOb5p8Y6ZOqEgqJ3+OXiETa8xW0Y1BZChyLuX3kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="vdQC7u/7";
-	arc=none smtp.remote-ip=95.215.58.172
-Received: from out-172.mta1.migadu.com (out-172.mta1.migadu.com [95.215.58.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaehOsVj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537E0606A31F
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 05:23:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 537E0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92E25606A31F
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 05:23:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vdQC7u/7
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=wVd6+kV4/plDQqjIpaNoRC/EQYwszpt5B/VlhtlnvlY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798435393; v=1; x=1799040193;
- b=vdQC7u/7Uw4Oq3/0dycoBcoqxCRBG90EB9/wU8g8hTctjd+8PzRx1ix7ZkyEPKQmVsGgE0z8
- QhqCtDEpCELM7moRykut+uAGpc8FUAkLiHFxOF6Amnxos7zNbN3sPMVUS3KkO/ODkfL3SZ8Yrnj
- 9EYlSf+qt2V5RCVz5CHRPhUA=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e023e707460565b5;
-	Mon, 28 Dec 2026 05:23:13 +0000
-X-Mizu-Trace-ID: e023e707460565b5
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 05:23:08 +0000
-From: Akhilesh Patil <akhilesh.patil@linux.dev>
-To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, u.kleine-koenig@baylibre.com,
-	siratul.islam@linux.dev, maxwell@maxwelld.cc
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: [PATCH v6 1/2] dt-bindings: iio: chemical: Add aosong acd10
-Message-ID: <da0b28ef023c6b69af95af0b7cb7f8bf45734017.1798434146.git.akhilesh.patil@linux.dev>
-References: <cover.1798434146.git.akhilesh.patil@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaehOsVj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D267B1F000D9;
+	Mon, 28 Dec 2026 05:23:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798435403;
+	bh=ymQq7+sO1YMQ+EqKb7gmeMkr4KrkkJfd5HXJUhqcT+o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AaehOsVj4bFXYBev7URzs8SEI/XaWA9ER391KuIk36U5c0kyQIVxbQJ59g/U3UIUv
+	 61DiDZWTjPK6oFZPFXs1iQ0VD5R83Zwrzi4xN/Xt30wW4b6ksIT6Hry8f19Fgvypzs
+	 4VSPmTiSNnGeRkD1YK6hmZou6kbeeb13VkMZAcH5aRMpuYSekfS94AmrfuJVtRcTzH
+	 63tNgfngm1uO/KVQKWkII/4gOZiEyL5AteSILbwqdL7YkA+UrGdNg9Ekqy3JVz2aui
+	 Cc3jQp4Ln7m+w8dEz4q66+/WPYC5wiem2Z0C2B1tD/spSsH+3474PiDul+ED6x+bnD
+	 ohgXl0RMYHOgA==
+Message-ID: <sashiko-outbox-289996@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/6] dt-bindings: phy: Add bindings for the Amlogic
+ Meson CVBS DAC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Cheng Li" <cheng.li@amlogic.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
+In-Reply-To: <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
+References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
+ <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,81 +61,163 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1798434146.git.akhilesh.patil@linux.dev>
+Date: Mon, 28 Dec 2026 05:23:22 +0000
 
-Add bindings for acd10 CO2 sensor. This sensor has UART serial interface
-with 1200 baudrate and can measure CO2 concentrations in the range of 400
-to 5000 ppm.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] dt-bindings: soc: amlogic: literal video-dac breaks child
+  node validation
+- [Medium] dt-bindings: phy: invalid generic fallback compatible
+  amlogic,meson-cvbs-dac
+- [Low] dt-bindings: phy: hardware clocks and S4 reset omitted from CVBS
+  DAC schema
+- [Low] dt-bindings: soc: amlogic: video-dac allowed on AO and AXG
+  sysctrl variants
+- [Low] dt-bindings: phy: 2-space example indentation fails
+  dt-check-style strict
+- [Low] dt-bindings: phy: commit subject repeats redundant word bindings
+--
 
-Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
----
- .../bindings/iio/chemical/aosong,acd10.yaml   | 37 +++++++++++++++++++
- MAINTAINERS                                   |  5 +++
- 2 files changed, 42 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+commit dcc20220bed14d293fb32a87e3991a2b8834e658
+Author: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 
-diff --git a/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml b/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
-new file mode 100644
-index 000000000000..ae80ef1ee3c8
---- /dev/null
-+++ b/Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
-@@ -0,0 +1,37 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/iio/chemical/aosong,acd10.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: aosong acd10 carbon dioxide sensor
-+
-+maintainers:
-+  - Akhilesh Patil <akhilesh.patil@linux.dev>
-+
-+description:
-+  aosong acd10 is NDIR CO2 sensor with measurement range of 400 to 5000 ppm.
-+  It provides serial interface over UART communication with fixed baud rate
-+  of 1200.
-+
-+properties:
-+  compatible:
-+    const: aosong,acd10
-+
-+  vcc-supply: true
-+
-+required:
-+  - compatible
-+  - vcc-supply
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    serial {
-+        co2-sensor {
-+            compatible = "aosong,acd10";
-+            vcc-supply = <&vcc_5v0>;
-+        };
-+    };
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index e8f06145fb54..831f503f06f6 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1837,6 +1837,11 @@ L:	linux-sound@vger.kernel.org
- S:	Maintained
- F:	sound/aoa/
- 
-+AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
-+M:	Akhilesh Patil <akhilesh.patil@linux.dev>
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
-+
- APEX EMBEDDED SYSTEMS STX104 IIO DRIVER
- M:	William Breathitt Gray <wbg@kernel.org>
- L:	linux-iio@vger.kernel.org
--- 
-2.47.3
+dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
 
+This commit adds the Devicetree binding for the Amlogic Meson CVBS DAC
+PHY and adds it as a child node in the Meson HHI sysctrl binding.
+
+> dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
+
+[Severity: Low]
+The "dt-bindings:" prefix already indicates this adds a binding, so
+"bindings" in the subject is redundant (for example, "dt-bindings: phy:
+Add Amlogic Meson CVBS DAC").
+
+[ ... ]
+
+> The VDAC clock is part of the VPU clock tree and is currently managed
+> by the DRM CVBS encoder through the VPU node, so this binding does not
+> describe a clock for the PHY.
+
+[Severity: Low]
+Should the binding describe the hardware clocks and S4 reset line even
+though the DRM driver currently manages the VDAC clock through the VPU
+node?
+
+All covered SoCs have a dedicated VDAC clock gate (CLKID_CTS_VDAC0 or
+CLKID_CTS_VDAC), and S4 also has a separate CLKID_CDAC clock outside
+the VPU clock tree (in drivers/clk/meson/s4-peripherals.c) plus
+RESET_VDAC.
+
+Because the schema sets additionalProperties: false without clocks or
+resets, DTS nodes cannot describe these hardware inputs.
+
+> diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac=
+.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+> new file mode 100644
+> index 0000000000000..e759890563f0c
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+> @@ -0,0 +1,90 @@
+
+[ ... ]
+
+> +  On GXBB, GXL, GXM and G12A SoCs the CVBS DAC node is the child of a
+> +  syscon node with the required property:
+
+[ ... ]
+
+> +  compatible:
+> +    items:
+> +      - enum:
+> +          - amlogic,meson8-cvbs-dac
+> +          - amlogic,meson8b-cvbs-dac
+> +          - amlogic,meson-gxbb-cvbs-dac
+> +          - amlogic,meson-gxl-cvbs-dac
+> +          - amlogic,meson-g12a-cvbs-dac
+> +          - amlogic,meson-s4-cvbs-dac
+> +      - const: amlogic,meson-cvbs-dac
+
+[Severity: Medium]
+Should the generic "amlogic,meson-cvbs-dac" fallback be dropped from
+compatible?
+
+These SoCs do not share a single programming interface: GXBB, GXL/GXM,
+and G12A use different register offsets and enable/disable values in
+drivers/gpu/drm/meson/meson_encoder_cvbs.c, Meson8/8b need nvmem
+trimming, and S4 is a standalone MMIO node instead of an HHI child.
+
+Generic family fallbacks are disallowed when software cannot operate
+the device generically; incompatible generations should use
+SoC-specific compatibles, falling back to an older SoC compatible only
+where the programming model matches.
+
+Also, the description mentions GXM, but compatible neither lists a GXM
+string nor documents a fallback for it.
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    video-dac@2f4 {
+> +      compatible =3D "amlogic,meson8-cvbs-dac", "amlogic,meson-cvbs-dac";
+> +      reg =3D <0x2f4 0x8>;
+> +
+> +      #phy-cells =3D <0>;
+> +
+> +      nvmem-cells =3D <&cvbs_trimming>;
+> +      nvmem-cell-names =3D "cvbs_trimming";
+> +    };
+
+[Severity: Low]
+All three examples use 2-space indentation, which fails
+scripts/dtc/dt-check-style in strict mode (it requires 4-space
+indentation for YAML DTS examples).
+
+> diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-=
+gx-hhi-sysctrl.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic=
+,meson-gx-hhi-sysctrl.yaml
+> index f3a85c67ce8a8..0285ac1dad891 100644
+> --- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-=
+sysctrl.yaml
+> +++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-=
+sysctrl.yaml
+> @@ -24,9 +24,18 @@ properties:
+>    reg:
+>      maxItems: 1
+> =20
+> +  "#address-cells":
+> +    const: 1
+> +
+> +  "#size-cells":
+> +    const: 1
+> +
+>    clock-controller:
+>      type: object
+> =20
+> +  video-dac:
+> +    $ref: /schemas/phy/amlogic,meson-cvbs-dac.yaml#
+
+[Severity: Medium]
+Does listing video-dac as a literal key under properties break
+dtbs_check for unit-addressed child nodes?
+
+amlogic,meson-cvbs-dac.yaml requires reg and a name matching
+^video-dac@[0-9a-f]+$, while this schema sets additionalProperties:
+false without patternProperties.  Any valid child like video-dac@2ec
+is rejected by the parent, and a unitless node fails the child schema.
+
+Moving this entry to patternProperties with "^video-dac@[0-9a-f]+$"
+would allow unit-addressed children to validate.
+
+[Severity: Low]
+Should the AO and AXG sysctrl variants disallow #address-cells,
+#size-cells, and the CVBS DAC child node in their allOf blocks?
+
+This schema already forbids unsupported children per variant in allOf,
+and only amlogic,meson-hhi-sysctrl and amlogic,meson-gx-hhi-sysctrl
+have CVBS DAC hardware.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-cvbs-commu=
+nity-v2-0-aae2a041b48b@amlogic.com?part=3D1
