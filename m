@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798468864;
-	b=S9V7f2774xiMI3JREaCdJ7EtyK+pEctHw0OUKbPNM/L7r1S4hoDn5RB2RUrgTPoeA9YZ
-	 BFEF0A0bFbe1WeHrGudRa0eC9PY3y9IXS72QTSWxEGVF8l3XdeZVzb2ONWGIjWd/T7mxH
-	 uIpBggD2GX0JDVkdy4hp87iYvv83wTp3TLce4Pj7FdJwm9F1cYrmIhHDt7zbayXKGDUY2
-	 VK60e5/GpvLffE0JmnMAQYhwZ7GeiAquisgpI85ixxh8iFsm9JmcuYQBN3imy7BLOeOuw
-	 tHjmTzc/gvGwDFmYiDY/lT2k0ZyRcl/4yLcSqhhb7To82CBHGvf0j0K1Jov6gw7/2GQ==
+	t=1798469381;
+	b=dWY8b3oYh0knJf2Fdm/5UzfgQ+F3GRB5B5vdGMJxvWT/X5g7xqhn1JettAzTbkUDcuRT
+	 I7Fn/4z+oBWfR88mXVRORml13pDmQ4QxMDeg702R6AxC0kt7ooKJmjn6G68V8dJRJKVoL
+	 uKLN7/VfCm0rO7KW1bFNixCIbYbngyKkNXorWho/eSTRdG0EofXko6ZM15+3m6ucnIZDR
+	 aTUstY4vKqhPKwe7mcJ30hxT5R0HWQD/GUx+KxT079MvX/MPd+H05rWOz8jmPRhDmYU3K
+	 iwgRERMNsZoQy1JlcUo+L9S2CHwYZamKcNWph36KVyZui5N7oq1DybGIYD294dM8T0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798468864;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=KJ2CNcjbAQwrOVto7mVHxGPUUkG0UHnmEqwdMoNxUGs=;
-	b=aL8WrPhnkc850A38ndRdso+qcCKOFKChvW6+K+3gRFgr68X52gG5PSQ5CaRgUksklsw2
-	 pbE9Sos5LvcacRYA6H9N/iqGbjbIIemDA8INgVZ2mY600Qs/X3FYIc0ELf8XFf4mKPujJ
-	 NK2haDxIQz/z8FD0mlXHdOnE2fyXsmbs/k2pI3eUxT2vZwmip+EniHlyWuav78+K/CJ0p
-	 Yn8/Uj+8E0nQO34RAOagyPHWJ0lSR/N46C82svd2Qlm5XFM7fYSJ6XtQ4VMy46quu1Dpu
-	 llIwGN6o8qGjqueG/CZCJIHZ792U33DS230PmqGrb87N1+o8C+mOj8WErfwd0jcb8bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469381;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=Pzn30Zsx/i59l2Xm2o/6+QfptyNZ+0LaGvchi412ZaY=;
+	b=URgn5EpDjocAWl634KiY49hYMrgiAKL0Mlp8lc1is4K9I7ogdY2vwoXKR6uLAq+mmt4r
+	 sdS/nISa66O989wDz3oCcJnPTndNFEQZy9GbVl6qqe04sGBOTKrtFIQLIHFtie4/TGPNx
+	 xeRoqMti8XvYWp+QFAisG61W/D1CYV5QYKzJqfDLlXi8hnjbsFOAiDZuEtPHoLH0v0j6z
+	 pSdyPIqstsZPUQiKrQCqJous3OGyslnTKqw7sRDYowm6Y9muerK2jM5/PRImjcp5CHeYB
+	 qwnKy1ZW8LvWKUYevo3XS2SP+7O+Yq8A3yt2XnoKTkXscb2Wm+7uo8e5FSpuosl34dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjfp15ym;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSN7NQ6C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF08F606A31F;
-	Mon, 28 Dec 2026 14:41:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A892606A31F;
+	Mon, 28 Dec 2026 14:49:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjfp15ym
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45E031F000D9;
-	Mon, 28 Dec 2026 14:41:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSN7NQ6C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00B3C1F000D9;
+	Mon, 28 Dec 2026 14:49:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798468863;
-	bh=KJ2CNcjbAQwrOVto7mVHxGPUUkG0UHnmEqwdMoNxUGs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jjfp15ymidPJ0YmrVrIjRzhxcgrsmIbrXcf51W9Eo1AGyJBjHgoU7yxbRxtwGmWlI
-	 g5LknCG6rCgoAlmFswFuzUbXwA4cHl+pKKUD6Xz02I8j4rL2gv4m+bMBniEUISt1PU
-	 HtX1DsrjUB7YrFSEcertL7Ld1SSlRJQg2hEwqyT7IqClHOus+Z0hlYUeM2lAT5b54d
-	 SlDPYaxBQIqJ2jOhEu6E48EvoeNWJJ9vw+QtXKo+m9CtvSv5q+5y9i/fjKyUFJvWzi
-	 dHd2gxlcosN8jHveP8eVwIVw9QfDf6qfi8Jh26wGNta/K4GKfVC+36G7ftPeaivmDi
-	 22vI+9xUKpD8Q==
-Message-ID: <sashiko-outbox-290547@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dt-bindings: leds: lp55xx: allow chan-name in a
- multi-led
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Julius Bairaktaris" <julius@bairaktaris.de>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <183ee9a2e82c6dd35a7cab3fdfa045e6d636b143.1798035621.git.julius@bairaktaris.de>
-References: <183ee9a2e82c6dd35a7cab3fdfa045e6d636b143.1798035621.git.julius@bairaktaris.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798469380;
+	bh=Pzn30Zsx/i59l2Xm2o/6+QfptyNZ+0LaGvchi412ZaY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iSN7NQ6CkUUxjGVNYay7UNIh2OGbsOv9ptCxRC0h5DaLsoNU/HDvQYSXsyqyOdJBQ
+	 dDXPecMe8BBe5eEUQOJtW9FkzjxE4tHK4BYyQk7aqxNDggURdYBsPkgmT4jUM0hfRd
+	 tvIndMELMz4ON9k30tYY+J1VFwTCwloMMHfsqz1VCenK5uNrc3NBlFUC20z5+iGN17
+	 mn8+NKsIrLhIrTnXnr26o+UCyl7+QLPENRYVet6HpZyYL4taR9uGgVH+EGyZHouWJP
+	 0cO7QXNiuUSFjG7Qf92rEFIzfdRzYZBleN15cXYnEoKVHfo2ItUU2cedtfMv8W8ouQ
+	 mdjzOuST7BKUw==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 8FBE9427A557; Mon, 28 Dec 2026 14:49:27 +0000 (GMT)
+Date: Mon, 28 Dec 2026 14:49:27 +0000
+From: Mark Brown <broonie@kernel.org>
+To: xingjian.du97@gmail.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: regulator: add Intersil ISL6271A
+Message-ID: <8c1d3532-6fe3-408a-a730-11d44c403ba0@sirena.org.uk>
+References: <20261227-b4-series-2-isl6271a-v1-0-5854436b4ab5@gmail.com>
+ <20261227-b4-series-2-isl6271a-v1-1-5854436b4ab5@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,58 +62,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 14:41:02 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="U8E+KHzIRhII+ok4"
+Content-Disposition: inline
+In-Reply-To: <20261227-b4-series-2-isl6271a-v1-1-5854436b4ab5@gmail.com>
+X-Cookie: Phasers locked on target, Captain.
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: leds: lp55xx: legacy chan-name misplaced on
-  multi-led sub-nodes
---
 
-commit 7442163f4b4dafd3336a2b2fdcd77bc23b2dd8ca
-Author: Julius Bairaktaris <julius@bairaktaris.de>
+--U8E+KHzIRhII+ok4
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-dt-bindings: leds: lp55xx: allow chan-name in a multi-led
-
-This commit adds the chan-name property to the led@[0-8] sub-nodes under
-multi-led@[0-8] in the LP55xx LED controller DT binding.
-
-> diff --git a/Documentation/devicetree/bindings/leds/leds-lp55xx.yaml b/Do=
-cumentation/devicetree/bindings/leds/leds-lp55xx.yaml
-> index 67637efac3783..0a447badba635 100644
-> --- a/Documentation/devicetree/bindings/leds/leds-lp55xx.yaml
-> +++ b/Documentation/devicetree/bindings/leds/leds-lp55xx.yaml
-> @@ -112,6 +112,10 @@ patternProperties:
->            reg:
->              maximum: 8
+On Sun, Dec 27, 2026 at 11:38:52PM -0500, Xingjian Du via B4 Relay wrote:
+> From: Xingjian Du <xingjian.du97@gmail.com>
 >=20
-> +          chan-name:
-> +            $ref: /schemas/types.yaml#/definitions/string
-> +            description: name of channel
+> Add a YAML Device Tree binding schema for the Intersil ISL6271A I2C
+> voltage regulator used with Intel/Marvell PXA27x SoCs.
 
-[Severity: Medium]
-Should the legacy chan-name property be added to individual color channel
-child nodes under multi-led@[0-8]?
+Please submit patches using subject lines reflecting the style for the
+subsystem, this makes it easier for people to identify relevant patches.
+Look at what existing commits in the area you're changing are doing and
+make sure your subject lines visually resemble what they're doing.
+There's no need to resubmit to fix this alone.
 
-multi-led@[0-8] already references leds-class-multicolor.yaml#, which
-provides standard LED naming properties (function, color,
-function-enumerator, and label) on the parent multicolor node itself, as
-the binding's own multi-led@2 example already uses.
+--U8E+KHzIRhII+ok4
+Content-Type: application/pgp-signature; name="signature.asc"
 
-In drivers/leds/leds-lp55xx-common.c, lp55xx_parse_multi_led() calls
-lp55xx_parse_multi_led_child() -> lp55xx_parse_common_child() for each
-child led@[0-8] with the same child_number, writing chan-name into the
-single cfg[led_number].name slot.
+-----BEGIN PGP SIGNATURE-----
 
-If more than one channel sets chan-name, as "name of channel" invites,
-each sibling silently overwrites the previous one so only the last child
-names the entire parent multicolor LED.
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazJ29wAKCRAv73Ows9A4
+ie2uAQDW7HOWcz4UKjO0XvUNHLNcEpGHk3mbumFq1VjtHMBpLQD9GGPxo68R/JNA
+/2a3D6fAwaHv6GI3yATyZeIRJZMAdwI=
+=uSaD
+-----END PGP SIGNATURE-----
 
-Multicolor LEDs fall back to <label>:channel<n> because lp55xx_init_led()
-calls devm_led_classdev_multicolor_register() instead of the _ext variant
-with the multi-led fwnode in struct led_init_data; fixing the driver to
-use _ext would enable standard DT naming without extending the DT ABI.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/183ee9a2e82c6dd35a7=
-cab3fdfa045e6d636b143.1798035621.git.julius@bairaktaris.de?part=3D1
+--U8E+KHzIRhII+ok4--
