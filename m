@@ -1,56 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798459513;
-	b=gdMuUCnZvS+0dsFkVK4dtEQGxtJxYz+32HrevTlFsTnti5LcAlm1zX+GGE7K5oDHFchV
-	 rFgSqSjCNZMg/JxV5JyThD9+l/HHDqCahLfjboAx7DMUZIEZhW6SGKd6pdDFhrgdKFAAf
-	 4JeENQO1uqgRaF7hZL/vpHzemzOD7oLl4jd2eaiNgk/LkWGCIldtqPGrjcFfiTwT61CxA
-	 QrICsdjoDtN44gIQtUogWU98LtEbhdTpybyx0wY0QzigE+iERNZkFPW/d0gpODtprw163
-	 57D+4+OqIOR25rt12aKhDCKZUkfGbRnGQ4X7eZSsEFq3wqI0yw5U+EL43cszUJHIpgQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798459513;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=o3Uj3HHcy95Hepo7H//hoQiZZ5Ucvz4LVeiZKs9PO4M=;
-	b=JYkvgSEmObC4bE5D2r1XYACccmQySiMHti5lPZfLju1s5edBsi+BzphmdqLb1u7XHTQ1
-	 5jJ7k9zlcReU6cmPdbxSCCZYkZnX43ol80Ctpt0eKIWFdpCIyaMGicu12g1n3FzZdB3+3
-	 mMpMqG3iZZDLMcDEsNyNU7t9SCWYSFuBOccmcJy43mgu7TWtw7eS/36mWssn5DlcWx4Jr
-	 rMa7m6gl7wW9yeCTTA9zh+Wdj2TZTgKk9AQvuMbYLxSbg3jrtn02nEqlTH2csQc+RNHKI
-	 AMKWc+/57oUHumOkVEAGdeV0aEdkSNhLooOeTNgIQF7nChdP1otGbBENbkEj6Vo9+LA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jH/q9bip";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798459704;
+	b=zwTxiWXeH8u7Py9qiyB9mYU6FqvPORd/KjwdCBbs6s8qYo9M4e+EeQI8slmvzoM35Ihe
+	 4GUjsPbi4aawo/e0m6f6u6UGIK/goMZEDcLCBUjxIecEbndOLeiFRXzdCOwBQw4kOhCDD
+	 OubEfHHW3Iz4u+K2mAL0djfNTpnQSKn4BrU3nXd5t7awjrxJwauQDtH+6sXP4jseNWQrB
+	 NIEFobwlTODH58m+4aBJvTT0oX5cTfrxOEDjOH3B8geC7dZ3K52n2vK/XccowHUANrqIY
+	 TmNOWkPTwnP6N4mdJzKm+bVBrZYzWXsXlhq6Eb64xMOmo8kXRH7LiphRDcfjXj6YQGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798459704;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=3/o1+KzMp0wDVqnkyrrix5lgqJHq2IqWbVW2d7vcxEo=;
+	b=XLV4eurclSBFBoB/SfcuoUsH4b9BhM5SqDUOgNkUv9iJx5WNw11p3T1/qFf10pQSWa+P
+	 QnUhlVXfQb65I4clL9n6ce5HKHrarLfi45soozR51sCJfmXDI/DcrOplh+h1at6S8aI8q
+	 kLt+BB0/M0yWnbnQMyxacUrBiV6BQqL59kzAit370Pdcyn9+5kG84ZTnzqh2R5Wn/kkSx
+	 zNcELfJN3XVcUgxgPcw+tFUyN5FIkxdIfDVCHBQWjK2OhLdYJBg04x2dRNiubBhvxLIzX
+	 GD5XuR0OJXsfYbPYxpgZkjSMXx+I7UD0jfKz916PgXS4rBUG2yugmdm7i0+LQYlkwpg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RLppBd3+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2290606A690
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 12:05:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9DCA606A68E
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 12:08:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9DCA606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jH/q9bip
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 156511F000DC;
-	Mon, 28 Dec 2026 12:05:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798459513;
-	bh=o3Uj3HHcy95Hepo7H//hoQiZZ5Ucvz4LVeiZKs9PO4M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jH/q9bipDHKSxGSWJoCAT248J3rokoKcXr5JaJxKnfcDmSz9QCRFilFCUsU0RKALd
-	 z74SKLR/E+ka+gX9Gy897U101PkowJ/zzT6o+cXKfRD4ywbja2Z8Xrjw5EDhPXcnl6
-	 2iZvJ7lDkABrmld7Bl4x22u2uCzxKhE0+Y5i1KC0ON0Y8n5PmarkNXqDngPHU27Z0a
-	 9OE5qGlA7LmM4Y3KDFQX2zo3uytU63whRPUzwKcxBVPPru4hq3TF51nEIiSerGy7RT
-	 7WiWPu/wV6CMjaGTEuqwUrL3iKO/IizeHfixY+o7vf2LFmzdVS8j6eTWXFKX3JJBz2
-	 VMC7259mtsAmw==
-Message-ID: <sashiko-outbox-290350@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: dts: xilinx: Route Versal NET SMMU interrupts
- via the CSR
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Prasanna Kumar T S M" <ptsm@linux.microsoft.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261228115812.1124767-1-ptsm@linux.microsoft.com>
-References: <20261228115812.1124767-1-ptsm@linux.microsoft.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RLppBd3+
+Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-682562fe257so1004511d50.0
+        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 04:08:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798459703; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VQNpXcgAvyE4H4hNwxJBcU/gKIOsJOwYJXRwS8mgwS5zGed7nwF1PQp/yO6xWkK6wd
+         Hup6SdxeJGdcuxw1aKDKgiXipc7xdkfTy3e00LNWxt0s0DcREcZspvF1yrU08iZcdwkS
+         +FViGxQpkniS1nLzaF++sRKMxwKOgGGhVs7bX34x1O8QrzixRNcK5M4XApDTNxCkrMAa
+         T1wbErUTEJGU7ShAKDHr7sxDHXXbTA2EJvVazoBnePMiwImTKuxrCjfLHbbL7O5bM3ca
+         tgzBuaNMnloY8wpekMHK1C+kYGZ9IT1RPOVVxI1F5OBQnut6m+YAcxag3+Z6Ksn53GAk
+         7reg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=3/o1+KzMp0wDVqnkyrrix5lgqJHq2IqWbVW2d7vcxEo=;
+        fh=i+G1Abs/h3TnXRdyIkoKxvuufhhGDpf/k0ogR2j0Py4=;
+        b=AhxnIsMiEAHb48jn9Wzpa5eOl66AG4T81I9di5gBG7XKCGGzbKceRE3m5HOnp04XEr
+         g/4Qe6fOQ/P1b2wAVThswkEJ3jR1/+GCeFNbJWNsJdnKHmuW28E1R9jUye8XCrg6hvWF
+         NXKgVXMRjLTm1leHlsX60AHRw4nFmJZHF0j+tLaxdwHCQctxyfJYZYpfAIkAsKinX6QA
+         hGaj1YqKe5/FEvzkxHxNMCIvs0xkRKK6u69eh1uEfVm+tbveACHSj7k72nQqXQGqm2xw
+         BC1J3aSgv9oHFCVSI74EKhUVlo/w+jpsxYICDdK8MvCYJDDKOhqaZT0VG6RzkIwW3k/X
+         0NzQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798459703; x=1799064503; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3/o1+KzMp0wDVqnkyrrix5lgqJHq2IqWbVW2d7vcxEo=;
+        b=RLppBd3++Kk6S/uoWFMNw0WnSWqNVGdebhN12IyTQ2ElSCH12Zom+/DFJ0e7+SVfJb
+         ZIZImFVWX3WpXqEEe3YZzark0rZGy+ykrVbsXs9ZQt0fjeP/kQz4SeSvyG9PXl7kxqAT
+         agZKtUBfPcn4AeC8gdIff1Vv0ig9R9OmGYQF2wRI7MlLE978uHI+DA+iHLLOhlYTUqh8
+         oJtZvipV/Na/lZkGiqiAPQCztbbuBdRJHkrEYLA4WbVD9qkXDvXFUQizOtLSfa/AY31W
+         khUzJ29ZQz9Nxrtx+1UcNig07EvG2Ql3KV2qFuXkoKKV8UQX4/Xn17yhqbl/S84C/wfN
+         RezA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798459703; x=1799064503;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3/o1+KzMp0wDVqnkyrrix5lgqJHq2IqWbVW2d7vcxEo=;
+        b=RKuGjE30yKWo7nhDBeg7pRZcTj7MnHDsf1rw04mfF5xZ0O9eb9V1vrMDaf68yMrOrF
+         jLX93QYX7x0Wlx1DRmD8L89LSW8CeELV/6+2rxhNaniEHPXd/v5t3xPiz6Zq5/CKRJaP
+         n8F46P9yhjqt8QZWkmhu1kZBG0RZVKHBu9ZPwHJZAxHwAvAHih7FMyW5Vhzoqi/fSKp2
+         9hIDBwXfCGGUvD3ifZL14Xzd4xOD8Rjb+eylp5YelVqQ/Bttso8OWNtatVhZxmm3I7fB
+         GyMfS2n+PzwfbWi3o784UmRE4/1IrUvwA5IsYVs6jFSHIJhMBVPfrmR0n6Hd1nnsK63w
+         ya4Q==
+X-Forwarded-Encrypted: i=1; AL+hErFTAAIRciyNyZU6uZn6GsYv1w06gFK/AeVNhMgyEONGve4Xj/vn16fZrhpVqhKmSZVTyDJi8zvnsFZk@vger.kernel.org
+X-Gm-Message-State: AB4q+uEnXdxhWS2OvQt38+yICzHXpjguW2Dhmx66agYSxWRE9r+Es3qi
+	Ujt/Dl93SGFNHRquchjt8fyzQaSApiKB3j1OWxYEZTRq9rgTGOuS64LPRf94M4/SiOF+gqHFuYh
+	AM5Z3KooPzpFZHjeV1D3ZqUGu/eHiSvY=
+X-Gm-Gg: AZFdTZfuZFZUCijQWIqbgka9ekUsnuR1lDPXJadHk+3Mej0pInRQtTfy744VBlhjYZQ
+	o380p+IwiUmsQZaX4A62V0ipqDXB+cNTxxzSTjNVBfIZlyr5FBUKMV0IkQ6F33BXMt5CYPhgVq2
+	cln5wYfCAN7MC8VBWERHW4/sHxo0ErKuew9bMrLLPsvn0CHnKEEKiox/+RTAN47Lnqlt0IBRVV1
+	G5K3v18upqu6uZY3S8Pc1Md3dqo+VUtHlHQQuSDMJh0MoHBiqXNkEmF/z+vni5XITWWMLFkKtt8
+	vlbkwmoSbpc49rJZ2SNLRktWSg78bnLbtVOdRDgrysNno1xxdSLfOUO2O3ZROdfuoceHZXlCTsm
+	id6dBirSI+APijtJYF8w2uzRBgPq9e91ZXiBIbxZAUqsoZJbE5OGtN1hrZlXYLSzC/Aknfn9cBk
+	I4zXxqww5/KkpN4L740Qa+OCtR8piajrYQz/g7rerp+HvKcJumOOt1BHViKmW+OMjGuwiZDY441
+	40781wLc1Vhm4PSH2HH07+9Fu+x1vMhA/W5rMJhHuDv5zCaNXiMKSb9tbdVCqwo6bvFzLBhNAHy
+	7XeFLtfowhXRYyCuINMjBYlvKtzdK1iMdXs82x0=
+X-Received: by 2002:a05:690e:4006:b0:681:f5f5:3ea3 with SMTP id
+ 956f58d0204a3-6820eb723bbmr6153248d50.37.1798459702649; Mon, 28 Dec 2026
+ 04:08:22 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,81 +107,80 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 12:05:12 +0000
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+ <20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com> <20261228113320.30109780@jic23-hlaptop>
+In-Reply-To: <20261228113320.30109780@jic23-hlaptop>
+From: Andy Shevchenko <andy.shevchenko@gmail.com>
+Date: Mon, 28 Dec 2026 14:07:46 +0200
+X-Gm-Features: Aa3M54pkHcfDxmNy-8sOirGOKkkxZTpWqf2ldsrdy3S4no96dvfQP_tazPZ7-cg
+Message-ID: <CAHp75Vdtm6hwy_DwNoeb0vxKgBEQRX61Ey2N_DTh9qqRsJtLgg@mail.gmail.com>
+Subject: Re: [PATCH RFC 05/48] driver core: platform: Add platform_get_match_data()
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>, 
+	dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+	Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
+	Amit Kucheria <amitk@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+	Sebastian Reichel <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
+	Nam Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela <perex@perex.cz>, 
+	Takashi Iwai <tiwai@suse.com>, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org, 
+	linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, 
+	linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
+	linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: xilinx: smmu_irq_csr dependency breaks default
-  arm64 SMMU boot
---
+On Mon, Dec 28, 2026 at 1:33=E2=80=AFPM Jonathan Cameron <jic23@kernel.org>=
+ wrote:
+>
+> On Sun, 27 Dec 2026 05:55:09 +0200
+> Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@=
+kernel.org> wrote:
+>
+> > From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> >
+> > A platform device can be matched either by the firmware node or by the
+> > platform device ID table. device_get_match_data() handles only the form=
+er
+> > case, so the drivers which support both have to look at the ID table en=
+try
+> > on their own.
+> >
+> > Add a helper which checks both, similar to i2c_get_match_data() and
+> > spi_get_device_match_data().
+> >
+> > Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Good.  I've asked a few folk to do this as part of various driver submiss=
+ions
+> over the years, but it never quite happened and I never got to it myself.
+>
+> There are some sashiko comments on possible use after free, but I think
+> they apply to paths that don't matter for the ways this will typically
+> be used.  Maybe it could be hardened though so take a look and
+> make your own choice.
+>
+> For me this is good enough!
 
-commit 2a3481ef1b1cbbbbaecc9d83a73d244c1e7a761c
-Author: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-
-arm64: dts: xilinx: Route Versal NET SMMU interrupts via the CSR
-
-This commit adds the Versal NET SMMU CSR interrupt controller node and
-reparents the SMMUv3 eventq, gerror, and priq interrupts through it
-instead of using the combined GIC SPI directly.
-
-> diff --git a/arch/arm64/boot/dts/xilinx/versal-net.dtsi b/arch/arm64/boot=
-/dts/xilinx/versal-net.dtsi
-> index 09717d120f018..adf86fd3f2561 100644
-> --- a/arch/arm64/boot/dts/xilinx/versal-net.dtsi
-> +++ b/arch/arm64/boot/dts/xilinx/versal-net.dtsi
-
-[ ... ]
-
-> @@ -1000,13 +1003,25 @@ serial1: serial@f1930000 {
->  			clock-names =3D "uartclk", "apb_pclk";
->  		};
-> =20
-> +		/* CSR interrupt controller: one GIC SPI in, demuxed children out */
-> +		smmu_irq_csr: interrupt-controller@eca10000 {
-> +			compatible =3D "xlnx,versal-net-smmu-csr";
-> +			reg =3D <0 0xeca10000 0 0x1000>;
-> +			interrupt-controller;
-> +			#interrupt-cells =3D <1>;		/* single cell =3D child ID */
-> +			interrupt-parent =3D <&gic>;
-> +			interrupts =3D <GIC_SPI 169 IRQ_TYPE_LEVEL_HIGH>;
-> +		};
-> +
->  		smmu: iommu@ec000000 {
->  			compatible =3D "arm,smmu-v3";
->  			status =3D "disabled";
->  			reg =3D <0 0xec000000 0 0x40000>;
->  			#iommu-cells =3D <1>;
-> -			interrupt-names =3D "combined";
-> -			interrupts =3D <0 169 4>;
-> +			/* Route SMMUv3 interrupts through the CSR instead of straight to GIC=
- */
-> +			interrupt-parent =3D <&smmu_irq_csr>;
-> +			interrupt-names =3D "eventq", "gerror", "priq";
-> +			interrupts =3D <0>, <2>, <3>;
->  			dma-coherent;
->  		};
-
-[Severity: High]
-Does reparenting smmu interrupts to smmu_irq_csr break boot on arm64
-defconfig and existing ARCH_ZYNQMP kernels?
-
-CONFIG_IRQCHIP_XILINX_SMMU_CSR in drivers/irqchip/Kconfig has no default,
-is not selected by ARCH_ZYNQMP, and is not enabled in
-arch/arm64/configs/defconfig (which enables CONFIG_ARCH_ZYNQMP and
-CONFIG_ARM_SMMU_V3).
-
-Without that driver, smmu_irq_csr has no irq_domain and fw_devlink stalls
-probing of smmu and its IOMMU consumers (gem1, ospi, and sdhci1 on
-versal-net-vn-x-b2197-01-revA.dts) until deferred_probe_timeout expires.
-
-Once arm_smmu_device_probe() runs, platform_get_irq_byname_optional()
-returns -EPROBE_DEFER and is ignored, leaving SMMUv3 with no wired
-eventq, gerror, or priq interrupts.
-
-Should CONFIG_IRQCHIP_XILINX_SMMU_CSR default to ARCH_ZYNQMP (or be
-enabled in arch/arm64/configs/defconfig) before routing smmu interrupts
-through smmu_irq_csr?
+The very similar code was already submitted as a part of some other
+series (and I believe Jonathan in the Cc list there as well). Since
+that one is not an RFC, I believe it has more chances to land first.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228115812.1124=
-767-1-ptsm@linux.microsoft.com?part=3D1
+With Best Regards,
+Andy Shevchenko
