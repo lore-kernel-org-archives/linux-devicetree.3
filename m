@@ -1,105 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798463111;
-	b=GLd6An1fKFpcMYE2OuEJSHOSCsyvX1oT8l+/MToXb146sHBCLRWDH9DEhjHF0yrGnePp
-	 /CxNe/je7Y/lLvSd70Kad1a+YS3lWvY20LI4kr+RlwJvmlo0MRKRz48iBj5c6wHEgezDk
-	 nE5Jv8O+jlcpBFkWdCxtbBKLyHNjzu4CCzDOakfd/IuPd2VKqr6gpfEaTMqjx2TcqOW4D
-	 BXCG/wwt23yQc2vbuwiVTT/dfJ73I6az4Mao5w8NncCuHmyBoJEzZqjgpZ7thNYDEquoH
-	 9LeSPaohV0Gwlhz7e4ErTHXXHHerL0CGHE4z2j+u7S9Pj+ZxPVeNUwdepEepnZXfsCQ==
+	t=1798463147;
+	b=mURw73kQunTB+5sVzk88UjN6DxR04h/WLRZrZDWM5srW4v87cnHu4PLJzMv5GoVMtVaf
+	 ugj0X6JHw9/s1NZJ+TQaOADHpdVwjCp/+S9dmi1wKnmYSAMaxdiEYDKU5ecCiv/XmH4MQ
+	 8OCq9Ee+TqOinbiBs4EmA6TmEpgQsM7NXKAjOOI14IbTQZa+EWmnYog6KXp6yK6BcoBHJ
+	 BChtxYCE8gBAKhDNUjIY4yf8ILBLTIgZNKpb46aj9RMkNXPgXpVWZEI6EYWrV1r5Gy1SG
+	 k+uS0nnb3ZUj5/ShY+JV+sUvhuUNUk2i0eNFsOUKbyEJpY2y7jtxlojCIuLE3AYQ4jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463111;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=NWQDy6J07Abr26epYbwBovN7wBlkVPEUZw7oeQFB6JY=;
-	b=2f7geq6U7UG9HXKuHZ9GNVGvh0DKqQAesHH1CEx90aahU3LxstfypkKsyyvOhDYmZEdJ
-	 ZdE69c1moRCMZH1yGVDQ3/eCHkHeMFZ3EwKZY+g2HSSI6bwy89VQAv/Zp9GiSMAIRaS6K
-	 aJaFazHRHG1Xk0BL3Donll2HLnMNJQ70Xa/QjJB2fFn238B2qQrflvWcXfGwGTMj/399e
-	 ksZthvFx6lpK8Y/MCcK+vEkVyxl0DIVAL8Es7pad368QsjVXKn6+0W5GYBDpvRAo2gE3W
-	 tm++4uKm6w0E/CDxNKWb/lN6eCL2lwnnAGxoNDz6ijQ2pATRAnRgbr2A3JZANPQgyIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798463147;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QwewsdetElTJaozHWinOtAxl4A3fHwacLSSt8rgwVmo=;
+	b=h+yO5fx0XBhLdc1x5tBG6nhDfe98JHA8HpwXbkg6FTIhtjC/Q9lV13nymByFfxuV6Ucm
+	 2Kh8jf7NGQvefvIexYFnGwfvC8vGZf5bwRb3QVxVaOY611KJ67oGYWl567gwUGiUii6hP
+	 qCwx74rmPvhrA+NF8p8UMvONBPGH9M7sCuJ6GkVSBVgytechPZMpcyMXhvCXfFJIuPPLr
+	 7zJHv+Zi0P+jqq4HTvzSzhYx+jz+AFCkmO6VzBMOMaC6IdTbfT60awI3CudgEOMmpHaBw
+	 kyvhlgpsRR7uUrytziNIxXwDFJ0C4Scg3drysxLdGt68/ILDd4APr1O75vuS/88HoIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=kYdYyPfA;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=4jQEye+N;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0868606A682
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 13:05:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0868606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EACD606A31F
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 13:05:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EACD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=kYdYyPfA
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f16819c856so801038f8f.1
-        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 05:05:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798463109; x=1799067909; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NWQDy6J07Abr26epYbwBovN7wBlkVPEUZw7oeQFB6JY=;
-        b=kYdYyPfA5ZJ1ZjI5fGjEDw+ySdzhwklVIEhXflBS3Hq5TgetBQUyK/JCGz2zTzXvVS
-         caMBzTLWVZjQKhP2G8xmVXURHdHkNkYseChGtTcyGx9ImYO3qeubQi865WK7d5is7GC7
-         Tque6tj7YGwLv2LDS+DmKfTinrdFJGsRrBgHhMxcB4KMwPnTqAo1suus0W/6jgR+2109
-         3+Ayowv46Nal6R1N/MMkNGVebUSjIhIqfjEZ/N7J6jPBII9mQOJ0dk0AhBZvJgDNNweH
-         RN2fe7/dMYrXBv7tNfYGR7t8bjMOO7dqgbsl+C7g2t9mb3g6MhdEHqTn/+EhvUFsrdqE
-         pYaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798463109; x=1799067909;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NWQDy6J07Abr26epYbwBovN7wBlkVPEUZw7oeQFB6JY=;
-        b=YTf4qYUpi5ml5h9WEh/D98XIAYtvwu9bj74inTo8wtcB0xs6QiOSNeWT+UVpZyppXp
-         439swOrnB3loTwq6EIp8xvb6WXJzkliDZOdFzAB7cEAd7hmD9z+QOFFXhvBNWgcV1So7
-         XsehoApbYqQbZO+A9K7H9Z5mad2RzhTCx7U3IABbBc4Wc0GJrD6+80sJmvWYo2CK+ETy
-         pE4Ay802EtmNYawqGKzujGxeLpB93Qxl2ulfb+sPlAQOyNiT2ySAW0zzsH/o3tWrRY/n
-         /NQxZbzs5e0nL/Ds/CHJ2FK+K7Bbcg101HEuLza0dC77P0T3y0UEbiQsAi7lXcczOycK
-         IgPw==
-X-Forwarded-Encrypted: i=1; AL+hErGfqznMh6wWewH15lldqa5lz+7AY4YHhINUtKsA4czeXxa/u3caZGN4XOz2TL307sikw2xLu2EkmlMy@vger.kernel.org
-X-Gm-Message-State: AB4q+uEfTTAchnPKPeQRxBaP3PdEgtDPJvm6XlDsNVc5fHr0oigr3iXc
-	ZjY0qln3uws06Kn5EJqVy/nUw0nmYDIxzRe5oFMoJ5touSU4pa1CqpPVMIMXLmNVxhU=
-X-Gm-Gg: AZFdTZfXV9k2EqE0AYhYAhr/6P8Rj2cxBN6+wt5e/4T0u8S2cOA281hwqxyiwJ860eQ
-	0hx9PLDBW0DBVG2VBGqFnbP+wRNxTeWNREg8Rgl8Kpb6alP+cOPm511MRK0PO7MZ5RkjmmHlany
-	hVoTDssu0EvrB0372bV9tcdzXH7lyX3RGExIT1poNVZ3RY+CpGlUmQCtkI2ZgszHHGPQlhlEO0V
-	QWa4iltoP9Ufk7r7o648AOhkF820WSZiBSWkDGxNp6JMCJrEtzTCdvcMphT8erVw3cIpv1DjJCQ
-	QwIToDtb9F9Rh9k0Aqc9HTkA7522QznlEw7gHsP+JL+8x93bYjPufQ1vJ7vlBS/dw+Gx9ZuKrwK
-	mwCdvZvuR9ZSBLdXir6rNGcPabO1UCacBZI6OvrANgIX7p08OYg5r6u+/DhhdCiF0mxCd3nuFbi
-	ssmQNzHp8LggN/V1hMyWYq7FtvAC0/4UGYFvWFoRPpACEwAPh1nOcphvMsOEB9ZSaI+ij+30Ezt
-	vtRGdgUgsoG8dZ+Me6u4OamVqAfPYafMuXBicqi0oATsF40yaB3JiZW7R/ueZWwW2qY7kEV+k9p
-	QT7ohMOkvKol767/AMn+oHe9tjSR1cTqzYvIhBconfy76SVFBd7rWumR
-X-Received: by 2002:a05:6000:2109:b0:4f1:490f:d653 with SMTP id ffacd0b85a97d-4f1490fd7a1mr20379976f8f.12.1798463108738;
-        Mon, 28 Dec 2026 05:05:08 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1426d1134sm34829351f8f.35.2026.12.28.05.05.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:05:07 -0800 (PST)
-Date: Mon, 28 Dec 2026 14:05:03 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Stefan Wahren <wahrenst@gmx.net>
-Cc: Gregor Herburger <gregor.herburger@linutronix.de>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Dave Stevenson <dave.stevenson@raspberrypi.com>, 
-	devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	regressions@lists.linux.dev, Artem Martus <artemmartus2012@gmail.com>, 
-	Peter Robinson <pbrobinson@gmail.com>, Phil Elwell <phil@raspberrypi.com>
-Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add
- compatible
-Message-ID: <azJTnz5xJot0kk_C@monoceros>
-References: <20260810-bcm2712-d-stepping-compatible-v4-0-73f74479539c@linutronix.de>
- <20260810-bcm2712-d-stepping-compatible-v4-2-73f74479539c@linutronix.de>
- <ay5oircIf0RCLGqV@monoceros>
- <a74b3a97-1aaf-40c7-a95f-f707f924c2a1@gmx.net>
- <azBmJwDKBRqGDbs7@monoceros>
- <azEZi38YEIVuAT5v@monoceros>
- <f1363f4a-6144-4af5-9d04-c45407dc7b21@gmx.net>
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=4jQEye+N
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=QwewsdetElTJaozHWinOtAxl4A3fHwacLSSt8rgwVmo=; t=1798463147; x=1799672747; 
+	b=4jQEye+NQO3O05jvdZLX5PPjeN+/I8dTWRHiMcjLEYzzxDxnGBWbNOsFwPBtwvzvNCLRJ9P6dM4
+	zs97RBmbK7zqtJ52GYQcre//yzG3/sOXus+71AAsS7NIm5y26Yc2M9VJnYkQeBpkApqwrA/+ST7iO
+	MBH8S9IhBrOLC+zinyKxbZCY5Qmbgmt2TudifTIvwuBFTIVfDW61UQea70jIg9EIwfxTLb7b/oQP6
+	UOMuDf5f/+LvVKgXTUS483dVmp7GN7NeSAZIX8ETPk7CP03QreSKM/vViNzTUZHk+N/l9CZM4mZb9
+	aqY/upovWmpwGjYCLD3LHULY27RnkR/ibr0Q==;
+Date: Mon, 28 Dec 2026 14:05:38 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, Kevin
+ Hilman <khilman@baylibre.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Subject: Re: [PATCH v2 09/11] ARM: OMAP2+: enable shared gpios
+Message-ID: <20261228140538.5ef6d93d@kemnade.info>
+In-Reply-To: <sashiko-outbox-290328@kernel.org>
+References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+	<20261228-b2-panel-via-bridge-v2-9-d33db8c0c0b5@kemnade.info>
+	<sashiko-outbox-290328@kernel.org>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,67 +65,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="gtmpciduthpzgdgi"
-Content-Disposition: inline
-In-Reply-To: <f1363f4a-6144-4af5-9d04-c45407dc7b21@gmx.net>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
+On Mon, 28 Dec 2026 11:43:17 +0000
+sashiko-bot@kernel.org wrote:
 
---gtmpciduthpzgdgi
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add
- compatible
-MIME-Version: 1.0
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] ARM: OMAP2+: HAVE_SHARED_GPIOS breaks Exynos regulator fwnode
+>   GPIO lookups
+> - [Medium] ARM: OMAP2+: HAVE_SHARED_GPIOS triggers can_sleep WARN_ON in
+>   tlv320aic3x
+> - [Medium] ARM: OMAP2+: HAVE_SHARED_GPIOS defers shared-GPIO consumers
+>   without proxy
+> --
+> 
+> commit 62b3746a5f8fad842636c0a7bbc81b9f2a70b24a
+> Author: Andreas Kemnade <andreas@kemnade.info>
+> 
+> ARM: OMAP2+: enable shared gpios
+> 
+> This commit selects HAVE_SHARED_GPIOS for ARCH_OMAP4 so that OMAP4
+> platforms can use the shared GPIO infrastructure for a shared reset pin.
+> 
+> > diff --git a/arch/arm/mach-omap2/Kconfig b/arch/arm/mach-omap2/Kconfig
+> > index 79f8afe3a6bfa..c137e5e8f9caf 100644
+> > --- a/arch/arm/mach-omap2/Kconfig
+> > +++ b/arch/arm/mach-omap2/Kconfig
+> > @@ -35,6 +35,7 @@ config ARCH_OMAP4
+> >  	select ARM_GIC
+> >  	select HAVE_ARM_SCU if SMP
+> >  	select HAVE_ARM_TWD if SMP
+> > +	select HAVE_SHARED_GPIOS
+> >  	select OMAP_INTERCONNECT
+> >  	select OMAP_INTERCONNECT_BARRIER
+> >  	select PL310_ERRATA_588369 if CACHE_L2X0  
+> 
+> [Severity: High]
+> Can selecting HAVE_SHARED_GPIOS break Exynos regulator GPIO lookups in
+> multi_v7_defconfig builds?
+> 
+That is more itchier than I thought. Probably better to stick
+CONFIG_RESET_GPIO to not create such mess. That perfectly works
+for me, but does not honor the gpiolib-quirks for broken devicetrees out
+there. Probably that needs to be fixed. My idea would be to solve that
+issue separately and accept one non-working display for now. That is
+still better that no working displays.
 
-Hallo Stefan,
-
-On Sun, Dec 27, 2026 at 04:13:48PM +0100, Stefan Wahren wrote:
-> > > While the documentation suggests this would work, it doesn't.
-> > After some reports in this thread that os_check=3D0 help, I double chec=
-ked,
-> > and I still confirm I get
-> >=20
-> >   62.30 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
-> >   62.93 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm,bcm2=
-712
-> >   62.93 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
-> >   62.45 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string brcm=
-,bcm2712
-> >   62.52
-> >   62.53 The installed operating system (OS) does not indicate support f=
-or Raspberry Pi 5
-> >   62.60 Update the OS or set os_check=3D0 in config.txt to skip this ch=
-eck.
-> So it seems your os_check entry in the config.txt seems to be ignored.
->=20
-> Nevertheless there was a related issue [1], which has been fixed in the
-> EEPROM bootloader. Could you please tell your firmware version?
-
-rpi-eeprom-update tells:
-
-   CURRENT: Fri 25 Sep 15:59:09 UTC 2026 (1790351949)
-    LATEST: Wed  2 Dec 07:14:07 UTC 2026 (1796195647)
-
-After updating to the December version os_check=3D0 started working.
-
-Best regards
-Uwe
-
---gtmpciduthpzgdgi
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsyXnsACgkQj4D7WH0S
-/k72Fgf8Cl2n2CqUKeZwS17Ox9sdkZYvE08fZu60Eqw97UMuy8D46V1VN5wMcyI/
-SPtMIsruehifOS09DZeEPBdI12poYdMFx8iXdOzXIZIch0ktIqD8eF8I/EtDGxj7
-HZP0jYl2++3AkP3L8LZ8GmgUu13fLyZ0Yf4vS3rym6aLhnsOViqhAIDebLgZOBm4
-q2c8nmB5WeYFFKmTiqkEORbIN6Ze1ZWnaVnDhl+jnZJReGeM3rBos05dB0DYly/8
-0f6mu7Qm8cu7aawIvEW2RZp8dY1gfyFi1TxFuXtqWci7Ra/thJL1R+LRkTuZXMMY
-YdLT7zs3TTOMoFBi3B6YBdwrYnQVNQ==
-=Q5Be
------END PGP SIGNATURE-----
-
---gtmpciduthpzgdgi--
+Regards,
+Andreas
