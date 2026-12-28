@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798437928;
-	b=TrOjlLv/VBnWs/GnCL2UQpFINDdUsRdPcrx6QObRN18qYEHeUgi8w+UFiYc+nhq/x9KD
-	 pscrjp3mDbBTMOGAVhpmLRrVdRrKtoPzmx/7QDZBBNEE0Asphdq2D3ERA+VHKWnsQ8zeo
-	 cSMoIKeFekw51I9Iotk2u0/tgkvafRH7HoB8wFHBLAr8TdV1wYk7+autqWAeo0KKNk1+3
-	 jasyZz5NNdJrvJKEMUOjHwUD3NYu6BrtsC9jnL6TEAXb0q5qFqQwlldFUH2aTJuUBxxpI
-	 h3XKIibg+UW6HVIwYi7au2ZcOZyM6Et4sLwUnRe1gejotGF+gvrvdUa67saPIaMVm0A==
+	t=1798438433;
+	b=Xww/Irg7YCaUALdy4DGDTQqNLGYTtW/ccfAHVzIjB/DADm6QBdWnrgJ8xiCTSLR4YTf7
+	 70bbV/RiBzKgT/6gr4fuM123cE4TdijVXO2vcddh/9jCTbOl228pjfraQEcMLFsD37HI3
+	 ubh5wrFnMKeGdjk0fRCJdCdGSf1NyUU48ij8mcvMmy5EWo456oNYKmFcEiQASGC97g0W/
+	 uEy2965JbMkLVUKzYu75hpLepPiHNvGpRG1NdMkuXHbb3TaMaFrWhnXmzJg8ZT2xjHWEr
+	 Y4UgDxXKaSZIwsLxCCMpUibOxS44XEMCGx8Cc4ZCp/4JLEP7B7eOvCU7aLqBFaeQ6Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798437928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798438433;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cJdv4PePOk9yeyh9qismiQRQXUXshEWXoettZijNFE4=;
-	b=b6s0YUUO4r7itUmlmzaNBwNTaIK4RNV5OmNMOXpCoheKwo+WL5k0jsqy4CNqmUnyg1Fk
-	 4gJa9B/OBqbFr+N7UQlvu9yWQ8ObKb2KD6Ekr0PC5RMrd3x+ZEBcUMdZt144V13AXbxcT
-	 NUnKIhbAHPlmKPgTlLqPQPw9sClUaGb9WY+P+1Iqt1M8oi2yIuaiM7NI9CZrxi1MumHUK
-	 sOuQwUH3Y6XEXjA9awdN7/pQj2HDLXMJXGzukdULKg4ZF1c7aYVEYweFAseq6579KIslK
-	 A/BhXxw3g3EqVASLnqoOXxAwpzSLNrSjxpJ8p8k22BJsDyl4VVm7ooyLI6ut0oAAFqg==
+	bh=xv57V044ZiTwwFPCjj9YoPdwsNjGrVQScF8FEy/Mm0g=;
+	b=Auurgh68dOsLIi2bJ1Y74BWTG7i9XTT+9Tb+zRpM5v2eSymGw1a6B/4RgsyttZfQcH54
+	 2m7Y8YvhiOWeL6n5o5vWl3M6ruiOO6+TPyDeVPgFbxAbW6v9qVyivNK7VnGS6sCXDHsJN
+	 LI2IZ/3f3+41Vgukq5HrVpFWxAuhOlKILkiw2kTHRwVtO2BvKM/cKQblh5lWSN94cS/c4
+	 CSugoi6WKyR1ELwISaoQlFva275sU/Wh+HwDi5LNbVBlgkDsuYMz9GJXHpc/KbXiuIcis
+	 BQp41G89WfTq2295pw59X/qezEusd8Ezgjqh5K/rfpCMCTVqY3GyAx8FTYvWjuk/jJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUj9k7mA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ef1DTJ/h";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6299606A31F;
-	Mon, 28 Dec 2026 06:05:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 459E7606A31F;
+	Mon, 28 Dec 2026 06:13:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUj9k7mA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6AEE1F000DA;
-	Mon, 28 Dec 2026 06:05:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ef1DTJ/h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E91BA1F000D9;
+	Mon, 28 Dec 2026 06:13:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798437928;
-	bh=cJdv4PePOk9yeyh9qismiQRQXUXshEWXoettZijNFE4=;
+	s=k20260515; t=1798438433;
+	bh=xv57V044ZiTwwFPCjj9YoPdwsNjGrVQScF8FEy/Mm0g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EUj9k7mAsGHG48mTwAVUWAinq6DR0GkMqB2c8I/4tXAKj8gb0nk2RBcm6Y1kBShAV
-	 uY8pRLpPQNFwnuGRVFZhgRhgxABdI1zA8WaSmWFTlFHpQ1+DgX3oJkjZ4Pal6FI/49
-	 O4afjNO0leFB9X5Ch+uk9wY+elDVENOC24uQC/trHAG8DiCZoFTgOCVnuxs6s0z1Rp
-	 uNABOwlFa+irrG2zSYs8AC3RCB78RDxCxW+3wQEVBiXaFpScT50k3pRTJxYiXONXoT
-	 8y+wN1hFxoTwgqBv/Y9a9Zj/mLdbsQsNXHB+ecfeOiTk16DfQ4LekSLY7L784Q/zlW
-	 Nj5YMdBXrq9JA==
-Date: Mon, 28 Dec 2026 07:05:22 +0100
+	b=Ef1DTJ/hec8Qf6mlZPKK7vtsSVbAmxjy7f+axHszrwofFlOcktCb9Xqi18P3+mTEP
+	 0Yjd4Cs5xF7+iZWyjDu7m6M8TByJaHoKz0cj/HpSbLJRH27Nn8bnZ2teaD7KEYyCTl
+	 BVI3WC37PJVQmMi/dkA0aDNr249V6hrqbTN+w4Bxk+CmrachEBz739KZayaRgupooa
+	 pq+pHZZH3Hl7P09ECkR3qHGZva6QN9UrsA8RkpUHj9UbKHf095DfO/KzYayvAf2+lC
+	 svVwV0vv6G/fskUAG9hcs7q2KC/WMqcytA3T3m7H1nIRdQ7k8WLYF/Z94SljfP0HKA
+	 omYytAkn53gHQ==
+Date: Mon, 28 Dec 2026 07:13:48 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Monish Chunara <monish.chunara@oss.qualcomm.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	linux-mmc@vger.kernel.org, devicetree@vger.kernel.org, 
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Sachin Gupta <quic_sachgupt@quicinc.com>, 
-	Ram Prakash Gupta <quic_rampraka@quicinc.com>
-Subject: Re: [PATCH v7 1/5] dt-bindings: mmc: Add dll-presets values for
- HS400 and HS200 modes
-Message-ID: <20261228-resourceful-caracara-of-current-be0ca6@quoll>
-References: <20261227-sdhci_dll_presets-v7-0-d1dce62f3ddd@oss.qualcomm.com>
- <20261227-sdhci_dll_presets-v7-1-d1dce62f3ddd@oss.qualcomm.com>
+To: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+Cc: andi.shyti@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, peda@lysator.liu.se, linux-i2c@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, vikash.bansal@nxp.com, 
+	priyanka.jain@nxp.com
+Subject: Re: [PATCH v5 1/2] dt-bindings: i2c: Add NXP PCA9641 I2C bus master
+ arbiter
+Message-ID: <20261228-clever-fragrant-serpent-e2024f@quoll>
+References: <20261226221038.4069835-1-shivprakash.gupta@nxp.com>
+ <20261226221038.4069835-2-shivprakash.gupta@nxp.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,38 +62,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261227-sdhci_dll_presets-v7-1-d1dce62f3ddd@oss.qualcomm.com>
+In-Reply-To: <20261226221038.4069835-2-shivprakash.gupta@nxp.com>
 
-On Sun, Dec 27, 2026 at 01:08:49AM +0530, Monish Chunara wrote:
-> Document the 'dll-presets' property for MMC device tree bindings.
-> The 'dll-presets' property defines the DLL configurations for HS400
-> and HS200 modes.
+On Sun, Dec 27, 2026 at 03:40:37AM +0530, Shiv Prakash Gupta wrote:
+> +  i2c-arb:
+> +    type: object
+> +    $ref: /schemas/i2c/i2c-controller.yaml
+> +    unevaluatedProperties: false
+> +    description:
+> +      I2C bus node representing the downstream slave bus controlled by the
+> +      PCA9641. Downstream slave devices are declared as child nodes here.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - i2c-arb
+> +
+> +dependencies:
+> +  interrupt-controller: ["#interrupt-cells", interrupts]
+> +  "#interrupt-cells": [interrupt-controller]
+
+You should only need dependency on interrupts, rest is from dtschema.
+
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    /* No interrupt output connected */
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        i2c-arbiter@74 {
+> +            compatible = "nxp,pca9641";
+> +            reg = <0x74>;
+> +
+> +            i2c-arb {
+> +                #address-cells = <1>;
+> +                #size-cells = <0>;
+> +
+> +                eeprom@50 {
+> +                    compatible = "atmel,24c32";
+> +                    reg = <0x50>;
+> +                };
+> +            };
+> +        };
+> +    };
+> +
+> +  - |
+> +    /* INT0 wired to SoC GPIO */
+
+Make the example complete - missing interrupt-controller.
+
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        i2c-arbiter@70 {
+> +            compatible = "nxp,pca9641";
+> +            reg = <0x70>;
+> +            interrupt-parent = <&gpio1>;
+> +            interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
+> +
+> +            i2c-arb {
+> +                #address-cells = <1>;
+> +                #size-cells = <0>;
+> +
+> +                temperature-sensor@48 {
+> +                    compatible = "national,lm75";
+> +                    reg = <0x48>;
+> +                };
+> +            };
+> +        };
+> +    };
+> -- 
+> 2.34.1
 > 
-> QC SoCs can have 0 to 4 SDHCI instances, and each one may need
-> different tuning.
-> 
-> Co-developed-by: Sachin Gupta <quic_sachgupt@quicinc.com>
-> Signed-off-by: Sachin Gupta <quic_sachgupt@quicinc.com>
-> Co-developed-by: Ram Prakash Gupta <quic_rampraka@quicinc.com>
-> Signed-off-by: Ram Prakash Gupta <quic_rampraka@quicinc.com>
-> Signed-off-by: Monish Chunara <monish.chunara@oss.qualcomm.com>
-> ---
->  .../devicetree/bindings/mmc/qcom,sdhci-msm.yaml    | 22 ++++++++++++++++++++++
->  1 file changed, 22 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/mmc/qcom,sdhci-msm.yaml b/Documentation/devicetree/bindings/mmc/qcom,sdhci-msm.yaml
-> index cc43a3ea1d41..798c2ea4582c 100644
-> --- a/Documentation/devicetree/bindings/mmc/qcom,sdhci-msm.yaml
-> +++ b/Documentation/devicetree/bindings/mmc/qcom,sdhci-msm.yaml
-> @@ -153,6 +153,28 @@ properties:
->      description:
->        phandle to the Inline Crypto Engine (ICE) hardware block for this controller.
->  
-> +  qcom,dll-presets:
-
-So after long waiting, I see you provided DTS and as I suspected, that
-DTS confirms this is SoC specific, not board specific.
-
-Best regards,
-Krzysztof
-
