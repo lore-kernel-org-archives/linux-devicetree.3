@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798448465;
-	b=x9228dIA44LM/tOK4JtgO4rMs7imZIQ38mMpPnfRc867CWBlpKPyjpjMdU+IjUieVMsz
-	 DStXVjgoaj96Br/62kiRzfsFpeVlxCUrNaPmtGaHecdsBSfhBDbpnIHBPcxYVDVJTdtBy
-	 ONM+dVeJOfZiMHVeLcEyery5wsS2p04t2CX5NVX+WfAgfjz+Se6SAjaNJXNF1ON+GPNcp
-	 c8ZlYoL2k10FuMsmugC4mbFYQf6AZGzNpK7WuqF0+Dyw/RcLMzXkrjyDdqCzx6GSRL9kc
-	 lxLHaV6w2XPCqoGurIs4DQTGvBIz//CiybYCo0LdFsBApOxcAcMmjLMBLFSK+077pJw==
+	b=Wxd1rXv9DW0slqbhiS1H+268ksZxhtd+40mDBGwebeC6DOz8+bdvPKe6wKjZGsIn7hef
+	 AbghIgEYtH2Lp9toMOJokAIF6MrO618b6uyWye6++enPmNhC6UuhvSiFWrLxmx1/2srn/
+	 gLCjOGyb5NpQJw9fmc89wt8+kriPTJUlvWrp+3wM6+UbYSKzH6PAkPvFyeEPEFJvS3J34
+	 /EqTGnqTeXPMGLjPughp0jN82BHrjtFE3Pm0rgp9SkRv+1sZDPqD+E+e4RRqFvnhscnQW
+	 +RL3KcsJLvgzFmuzWwE4SkQiUg1k0nH1PfYx/ZeMBgijMguLZ+SXFLyhoWmrHjzB3/Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798448465;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=cwtaet9/FXk+k3I/kvHZIh28sV6OEP/N/bboL6fi/IY=;
-	b=e5po/o72bAyHituQdo50XrUPuOYxz7NcxUVJqdSISkepglQ/0mLxtU+EQR3gX2EJx8YL
-	 TOjTOnN5fBQpoJHSnkH474+YoxhoshtcQXwh43589jGz67S7SeBleeg32LA4IDZL3K+M0
-	 NhGICjEfo1ohIomKWOIrOEnUeK6le27ZwlIhyEwLWLzsqfwWmGaDIHxoS7b8JgzPrvdEu
-	 Ds0CJHpaABvzVNp66mMZwWe5I+XC+iTb94fc2A1GjJoq6J/a+l9Szvrlh4BMlJcyKuAZk
-	 CCR9X9nUaoYOeghAyUZHhYAsKvyrrd1i/Yj8ZnuCZQgNASibvHweUOpyz4CEFAHP/NA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=28zCm1t+ykaIhHlUfpm4jhF3+1hUmNgHN6en05rH35k=;
+	b=qOKX3KI8kJYhx914v23iBC+oxZUuk/erOXxQTMdEpYq9nBOMPvGOWRiJLjIXdWpgoylI
+	 ST4UwMR3MDKVnPqnmoADPOR2vQgIcVk7G2nSjmuUMhUxHn8+TS5xnOyD3DmKRY6F5Fm5p
+	 +eJsRrbSlkumqKy7IdDIBVqMbrmw5my5WNPrSC2yoYzm4L6kRJQe0sb1BfsmxjkcRCgD/
+	 y+dqWcKe0iEgLvuoy/k8+RQ44CGJtZZxGkzEMkHnpU+YkGhxyvfWQsSIWC0JO+47S6vuZ
+	 crbEq4C6PWKKiCbc/Ir/DNR/qZBr/9P3WZNH8W8jGMx3pXzQT7oC7N5oDd8pN29RXPQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BsjlQ/wc";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O3ClpyQ/";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3214606A682;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3192606A31F;
 	Mon, 28 Dec 2026 09:01:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BsjlQ/wc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3ClpyQ/
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798448465;
-	b=UOyuT9OsKMbCFrIZhL3hBG4xXzQ4tRUrAIp/T64KbbwSW8edkiOgx76bi0ViTvuF4PlZ
-	 behaXmiH7gHEAqtGT93gjzO+jBm5e4K8ZiDzFkTDpQW3gsrY94XoT+vuJyJOEwCkW1sNM
-	 jSSARhg88fKYzcsvBJVFeUrQ7iSbA8S0xNL67qZ53ku+MbS9xsMPo2+lxfiB1Bm8fKhKs
-	 Bda3AveghWKMl0yeeiTCtjLG48Etlb0sNdR5SooivsS3E+efbrF2+B31bifwkuUSYtPuF
-	 ndiWZLUyv5SJn54dXJfFv0Q6kFfhQ/bCwX3x2HYuTe8JR9DOr3oeOfIMMqlt4qiOB6A==
+	b=HPGfooRQRqPeZmWj6wdp2FHVxDvj/Bh1k+ek2LlizZEehyPwh2VF/g41yDOFytQLIJ6w
+	 pfgipACx7y4KWhGKW8a5PZldZCODqCYJI56kk2D1SCC4SqPJI9ndABT9rJe/R59e9JE6s
+	 cqQQ2GtPeFNZgK/n426MGV3HTSZOEfLfS7HaxpTCrHuyT6IZ73Td1LuXlTh8aNwMNuFf2
+	 lywTnx0dpVmmSVjn4YrXTEyKM+PZFlo4hTZy4zkqMtVzhOSe+sila6VfxemyZlMWIJzA1
+	 cIde9sMCLSSYg58S7prO+p0K1leYHutMv5TT+z2pbaL7uKgQ5XOCLmYTD85gZ+7cRwQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798448465;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=cwtaet9/FXk+k3I/kvHZIh28sV6OEP/N/bboL6fi/IY=;
-	b=tnDCmEYHdrhLw6LillxsicqbgFqezgpkvJ1ODm+VXXOLnO02D/afCFrwu/8GMA8fgv+V
-	 AF4KqY/x4by53ScrsfrV1/PuEeoMDyEDcuTcYsWHy2AqUFB8Iy+oahlYmxoWJC7aiFimm
-	 AXEfF8DMKiV3G9RLZJcfxJaYqq8mONlStG2CuQ2uNiZ+rr0Hmjea0T2FacZVtL1jyDESw
-	 mVRJtrucB7DkUKxucC0SWZvplNJLxyFXQU1lE8eHg9fQA0qX3ZMj71JV+FXA0rVesj0eB
-	 m06xST0DpPMMvrQp/Frz3MdgA3eocrkTEHeblpYBQv9j4uUtV0bO1XNPUA6/qr04Mfw==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=28zCm1t+ykaIhHlUfpm4jhF3+1hUmNgHN6en05rH35k=;
+	b=T2SvLhXiTJbvSe+KYo4p3pa1mp3yqw4Z/rzJfyVjs70UK2IKn80Fxds/BcN1vvrO7GM3
+	 GBlWn3RhDxoHBm3FHicVgm5ZPbQf/c/6JZ6FnyOVITcKci7bAwkkgQdYtywAk05Aqbznh
+	 8iBnrzUJVlkpfW1VMwEX1iXnkEEomxeN1npELbRtCGoBfLu1RiaPTRGZhev4ZBqkQgxau
+	 z4BzQf7zi/DUGitZ9hlnzn9XC44cLnHxy/7aWP+uNB2BtGu5IbLEM/NW/1VqxZ8X3ePQW
+	 USCkNmStQvqL2u43PSSJrW5FE8nlNZFIvBy+NOtuHUO6DZcG75jALVcR3I4P1z06Y3Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CE2601F000D9;
-	Mon, 28 Dec 2026 09:01:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 132F21F000DA;
+	Mon, 28 Dec 2026 09:01:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798448465;
-	bh=cwtaet9/FXk+k3I/kvHZIh28sV6OEP/N/bboL6fi/IY=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=BsjlQ/wcnjTHUTxo4/CCOdo3JRlYGE1y5guHLi3I5UGgwu0nEPp0ROZpKHfkTS280
-	 ZT6iX9PO1ztLJg+rswfAGFi/yFVlPRB5CKaSZVflW1qYefUsufCQFvOScf6Vq9zRqU
-	 VbuiQ9V2Xi+d9ePN9W249EDyOrU9x+v9eyLUqJiR6tJH4tC5WnO5TD6MH6i23ZkSg1
-	 sEqhztMNWz9tGXZWsadXng85ZpWitk0jbq5SuYXT3ABFyjMH22SugdWDAILCnb4eZ7
-	 QjsXvdo2MC8P5MJ9umO0Q7/BNO+yjgfg0YBTUKo+TtJ4F1x64OhVkQsAqiHAmrvfbR
-	 Vt0tkU5r/1GaA==
+	bh=28zCm1t+ykaIhHlUfpm4jhF3+1hUmNgHN6en05rH35k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=O3ClpyQ/FHZlxPr8izg+HgqvZir5oTczfJMdoVa4bGbnmEsX7PQPCEjlNNSHMJdv6
+	 8CFd2ty6E9TzQvTKvo7gh7J0cPZvgRas+prumeKJ9b3AFGAvbqYDl93xUYng1GaeXS
+	 H82QWjNn+MNlyBM7YFWMoltiiKjzS3BDA/DbWiTWWq2rAqES7D/d5DekColRmXUR8Y
+	 LdHQvTUz0X9yko9O5nVA7ERNK7t/5lpJ3tq3vxE4Qx8ONaBtxTgdo59b5sUrw7eauj
+	 WyKM4byUzCYVaLvmIxVfc9BSexla/5EyqnLBGK+2t9vufIuEP3RghAJKVa8YaDI6hC
+	 4jsdv5yWOzDGg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 31830582ED;
+	by lkml.kernel.org (Postfix) with ESMTP id 978B9582AE;
 	Mon, 28 Dec 2026 09:01:04 +0000 (UTC)
 From: Liu Yufei via B4 Relay <devnull+lyf98405.gmail.com@kernel.org>
-Subject: [PATCH 0/2] i2c: Add HiSilicon Hi3516CV610 I2C controller support
-Date: Mon, 28 Dec 2026 17:01:02 +0800
-Message-Id: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
+Date: Mon, 28 Dec 2026 17:01:03 +0800
+Subject: [PATCH 1/2] dt-bindings: i2c: Add HiSilicon Hi3516CV610 I2C
+ controller
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,68 +84,103 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAE4lMmsC/yWMQQ7CIBBFr9LM2kkAW2K8inHBwCDjAg3TNiZN7
- 27R5fv5722g3IQVrsMGjVdRedUD7GmAWEJ9MEo6GJxx3jp3QRqxyHmyPq7eGhQX0WSaKJEPYw5
- wiO/GWT6/6O3+Z13oyXHupf6goIzUQo2lT2lW2PcvwOK564wAAAA=
-X-Change-ID: 20261228-b4-hi3516cv610-i2c-0fb5bdb6a4fa
+Message-Id: <20261228-b4-hi3516cv610-i2c-v1-1-73099003ab35@gmail.com>
+References: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
+In-Reply-To: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
 To: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
 Cc: linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Liu Yufei <lyf98405@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798448463; l=1589;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798448463; l=1814;
  i=lyf98405@gmail.com; s=20261028; h=from:subject:message-id;
- bh=LEVl2B2nulrnbUOSp6CpqBMzfhcpFXg3/IgEeoiq/oc=;
- b=w2l/dnhMKaOLDMqniHoAKWn4ktRZB1SB7jTevdRukhHULCuAOBIAFxJrkeoB3z9nuZJL9hRFL
- BAKJCSVyUZQAGKTEqB91DtevqkseZF+xuAx4U83JEXJn9PeU2bKhs/7
+ bh=GQB4me/j133/+4EubEPCbDKV9Qz30foaIGi+T64twc8=;
+ b=fS/Ifqaf8WvtFaQD8vlDHqHRtiIZZGxo8ujYPzy6DuG6lyS8l4cLpLCuvzCPIa+uQ1M3Gwz15
+ cRXahTBwhpHApuEwv2o6iJu69SIfpR7y7N3zRopcnubMXCSYRvM5eUo
 X-Developer-Key: i=lyf98405@gmail.com; a=ed25519;
  pk=lc+pS6pGKgsSIrWd9Plh5gs4dnZRQT6qkyv+hvAy7hs=
 X-Endpoint-Received: by B4 Relay for lyf98405@gmail.com/20261028 with
  auth_id=1873
 X-Original-From: Liu Yufei <lyf98405@gmail.com>
 Reply-To: lyf98405@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This series adds Devicetree bindings and a driver for the HiSilicon
-Hi3516CV610 I2C controller.
+From: Liu Yufei <lyf98405@gmail.com>
 
-The controller implements a hardware timing command sequence engine with
-64-byte TX/RX FIFOs, supporting standard (100 kHz) and fast (400 kHz)
-modes, single read/write transfers, and combined write-then-read transfers
-via repeated START.
+Add Devicetree binding schema for the HiSilicon Hi3516CV610 I2C controller.
 
-Tested on a HiSilicon Hi3516CV610 DEMB board against an on-panel Hynitron
-CST3530 touch controller (address 0x58 on I2C1), covering single-byte
-read/write, combined write-then-read (50 bytes and 72 bytes across FIFO
-watermarks and full FIFO depth), and NACK/arbitration-lost error handling.
-
-Public TRM: https://gitcode.com/HiSpark/Hi3516CV610
-
-To: Andi Shyti <andi.shyti@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-Cc: linux-i2c@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-
+Signed-off-by: Liu Yufei <lyf98405@gmail.com>
 ---
-Liu Yufei (2):
-      dt-bindings: i2c: Add HiSilicon Hi3516CV610 I2C controller
-      i2c: hi3516cv610: Add HiSilicon Hi3516CV610 I2C controller driver
+ .../bindings/i2c/hisilicon,hi3516cv610-i2c.yaml    | 58 ++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
 
- .../bindings/i2c/hisilicon,hi3516cv610-i2c.yaml    |  58 +++
- drivers/i2c/busses/Kconfig                         |  10 +
- drivers/i2c/busses/Makefile                        |   1 +
- drivers/i2c/busses/i2c-hi3516cv610.c               | 529 +++++++++++++++++++++
- 4 files changed, 598 insertions(+)
----
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
-change-id: 20261228-b4-hi3516cv610-i2c-0fb5bdb6a4fa
+diff --git a/Documentation/devicetree/bindings/i2c/hisilicon,hi3516cv610-i2c.yaml b/Documentation/devicetree/bindings/i2c/hisilicon,hi3516cv610-i2c.yaml
+new file mode 100644
+index 000000000..f5a705031
+--- /dev/null
++++ b/Documentation/devicetree/bindings/i2c/hisilicon,hi3516cv610-i2c.yaml
+@@ -0,0 +1,58 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/i2c/hisilicon,hi3516cv610-i2c.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: HiSilicon Hi3516CV610 I2C controller
++
++maintainers:
++  - Liu Yufei <lyf98405@gmail.com>
++
++allOf:
++  - $ref: /schemas/i2c/i2c-controller.yaml#
++
++properties:
++  compatible:
++    const: hisilicon,hi3516cv610-i2c
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  clock-frequency:
++    default: 100000
++    maximum: 400000
++
++  resets:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - clocks
++  - resets
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c@11060000 {
++        compatible = "hisilicon,hi3516cv610-i2c";
++        reg = <0x11060000 0x1000>;
++        interrupts = <GIC_SPI 15 IRQ_TYPE_LEVEL_HIGH>;
++        clocks = <&crg 22>;
++        resets = <&crg 16>;
++        clock-frequency = <400000>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++    };
 
-Best regards,
---  
-Liu Yufei <lyf98405@gmail.com>
+-- 
+2.53.0
 
 
