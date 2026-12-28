@@ -1,114 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469724;
-	b=CHUOqy5vomG/0Zdno+xJ6+ZobiDdgsfiewTS5cQ0QPDmnOh2WpCvKNEX9P4SbNlz5SxM
-	 YUMsnTklqL8l3AJqnX7mO8aiKJaKK7IuX6jKmffPCtB9r5V06ZioIIDFxEjdBNl+KxEk8
-	 3iT3e4SoTHpUFqoQMluZSJ0IRWyQAIZtlg1Ecbu7Zy0NKrt2hbUlvXW5tIdJ0aUgFjlwi
-	 hd1GCMRlDav/+44b4QVOnbMRqWE4shMuviO/HJqYY/7sEBLfk/F4OoaSkgCRef3/KNVva
-	 KhIggdwz0eSIGz28qwusYWwqD1IoV84aO2yQ4OGzU+OLgBfKgsw1xZqz0tfhbKdB72w==
+	t=1798469800;
+	b=pnJqVxuIn2vgppJSaND5grttdwrMxwrOEjEWaskefWGo8tFgKgk6C/HzganmutGBpAFA
+	 sUomGYkOqAe1SN5DC1ruyPF19ppD2I8l2CGSMW+twDJUVl8HVkUVRDAmxy5GVslTNbQeg
+	 APFM1vZyIgRXQTU7WaJBoN7hB2gJqPBoSRpmX6EWqqz4Suumq3FUjPrO5A5iKwlYn8fHg
+	 YkDqimeDW2xP6Z6yIqAeHfs6eJNrxj/HicpjARjTMCeJruAVzVciazRiUS3N4zzkSm2zU
+	 8gX1QVetuBNz6qipOv3s/KTf6p/uT8in82yrNRRUumM3qglvqHYzRKvIx5u3Tp1z5Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469724;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5RKsxd2Qc45eJ8jU08BFmuvdtsPyojupr4mundeCiSg=;
-	b=iSE+tDKPHXTrCNb3rZyJ1rcGMlskw0xSLC9HwWD0b6SuFg2H1QKJ3n5AUQhV/JWzrJNA
-	 WsyL3xmcbezA7t6xyPwTbujKyN1BCFV8lzyxtHn8H0mRPSeSxcZvdoneJReWZuMEaia1o
-	 T92me+D/keTsBIbdXLpki/611+G+1v/esvjw/QJC4LCIS0MSVWDXtDiIWJBmuJrsutdqu
-	 Bud0vbYhmArOEHzI0/4uJB3xQhqxOoQT4Sr+7BAP4C+zoSulNpVp2zqPZtCzhz1nwmNwc
-	 gu+1DKAqw6+LEiPcfD4hxDcKYmcxhgHY+QPGie9DL5eDWyoMLDMZ+U9yWX4UJR5IwUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469800;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8QTLZqZSP9awwjocaCeGgUPe0XLHxhOZ3M4dfBe9R8A=;
+	b=0PFaq2/XiPvq4wcjQVflZESPBc/XgQcZjqJ25zy3m12JOG0x7RJv1hKYBWEtqNZzWvG8
+	 uSiaScNkRz9fygcrXehA1Jq+DcpriO97qUK1+HWTok6Xw4hlfOcK3U46JsrDMrpt++Daf
+	 2R7JCjLIjq45CRmYZpAa1fZzLejP/HAt13wEIP4oa+Lwo6ENoPzUgWeOobS8aCY8CXhLR
+	 XR+RXA8PaLFfiwyX40KkljVARRNHKg1Lbc9xZg3xVrm+dUcxiuBBgIqImkpd50eWmMToi
+	 +4oP3bl4izXb/1DKtzFQUJTt/MkYNRQPwYxdE0zpc9/EdOw00VhHVJ2vxQhFc0oum6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RFW9C9rc;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHwmCq9Q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4808A606A692
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 14:55:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4808A606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73062606A682;
+	Mon, 28 Dec 2026 14:56:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RFW9C9rc
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3bca557f9adso190492a91.1
-        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 06:55:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798469724; x=1799074524; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5RKsxd2Qc45eJ8jU08BFmuvdtsPyojupr4mundeCiSg=;
-        b=RFW9C9rcQIUFxOen2QzmP0P9a1JaafGw0fLFYH17YHYRYs79wbqGIGZlBMo0R0Ru4I
-         +lp1nmP4vRM2zVUxWjhcQKvnrvQ81PVg9A+0hq8eF4PiGZUTNKdB095afRzty6fotnnk
-         YxNtSDPqlE43AEvi1TgYdBfnaeKx0OSbCuxCFkKChbHtomv6wqXV5XLDeec8Sh8ziQTS
-         Zj0NIRZYRm9zeuNQELpsLBwHvqeSUXb/44iPb0U8Hn6DWeaO/7bfvB0XB1fe9t7H7sK+
-         Ha0bOtdiSQhVli6PbwYqJZIBBWIyp4kbtsPD++yvtoTm3cOpycYwVOCfdhjbbaDDXt30
-         3dmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798469724; x=1799074524;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5RKsxd2Qc45eJ8jU08BFmuvdtsPyojupr4mundeCiSg=;
-        b=NEkS9+7Ri6+owi0GsJUXDij9Jsd9xBQSvsiGjd5rivn01US5owcwyVMnBh9mZBAyT4
-         aaM8hNidvnYcjDzbkH/hbgnVH8h8Z2EEjinhMpDjAb6eQ4MxXTCx+qOTGFdCUEO9QQvx
-         NGeUsW6FvEzk8cT/mm4cCo/ETRU1jYJYegOKOJeE7gwq7myN/dB06O6oKXaCsFlLRHf9
-         8HdwEC2tW7+nWpmVRbnVrQXPthGC4405txifOh74LhQJvNQBitKdK7t+eW1fp9E0XcrT
-         La7nt0faXtVdSrUtyyfd4cTux4ckY1ilkdCsiy7YP+2db59+SRoty7wACTpADk+qUC4y
-         QkmA==
-X-Forwarded-Encrypted: i=1; AL+hErEW79B5tlioqPfchc+l0VaRD3vwlslORdqf2Ndcgf8NqwVn84amYfWvxl/j1dBuQ0PbNe75Kbpmkrxu@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/S81MFpjxjuhnTnsberYxOptl4KaVWxBj05KUXvz6GndS+pT8
-	JnFuWLjMoLq9rw/7x4u1+1MxID85vr0rb0CDwe1TtL1ygAYA4ou9dd1b
-X-Gm-Gg: AZFdTZfY65p4R00Eork/lEx5qSiqsMCzQYx234iRYVxTuAw5QLIC2MOQzbfxUA4HqGP
-	wpfwlEotHKOxA4X5FVKJA0CTLqRBMgajXlZkKO9ZVA4KcXOJk8LOBr8qkOFh8ZhV4BuhUdW4Ruz
-	BtL+gSn6/3KvF+6H7Ipo6/KMbIUqSBlD7WcDsbxv1Fw77ULlD3Wtt2nTgxR19XUfP5tJw1a8sBe
-	JBQPFrxV6ioBfQ6DlfNd76Uf9qZVlIOdk5R/g0aRbVMrhMvTU+0+UrfWwv+rAi02KBc1Veq+qhQ
-	Dyj1HKGH4lIl3Heba0Ax1Ff/vW+d+yLl9+rl2wIHHoKryx9Bw5Nc6RZzP8Yxss0n1TALZoMZKz9
-	3uqfcOAeaxGkdzE6P2tBi5zULdWceFFTmoUemy/joaw0RRa0snRvyvLMAb/0c0SWvZ1/qJjtqxK
-	9b80rRHO2OIc/uup4pXp+3gnY9skOLBF8otFS+O3fxaQgJ2myoX9bb0et6rjzxOsYFeTzkYwDbp
-	9raKdEj/jF8qciiHt1PjoFngLdukS0KwqRHSbTfu+hQTiKOXwT4TngwDLEycW6AUYgUaCh2j3f1
-	wML1WoIcp8A50l7nI+zC2cCsvsEqfNBq4dEuMaFtrIMYMnE3YtZHFKxUNs6oEeWRRkvyQpY=
-X-Received: by 2002:a17:90b:4a8e:b0:3bc:2c13:6574 with SMTP id 98e67ed59e1d1-3bc2c136dc7mr8150656a91.48.1798469723521;
-        Mon, 28 Dec 2026 06:55:23 -0800 (PST)
-Received: from duge-G3-3500.taila331c7.ts.net ([138.199.21.229])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcad1da1bfsm259912a91.3.2026.12.28.06.55.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:55:23 -0800 (PST)
-From: Jiayu Du <duge1256@gmail.com>
-To: daniel.lezcano@kernel.org,
-	rafael@kernel.org
-Cc: rui.zhang@intel.com,
-	lukasz.luba@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	dlan@kernel.org,
-	troy.mitchell@linux.spacemit.com,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	p.zabel@pengutronix.de,
-	me@ziyao.cc,
-	linux.amoon@gmail.com,
-	shuwei.wu@mailbox.org,
-	ipedrosa@redhat.com,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Jiayu Du <duge1256@gmail.com>
-Subject: [PATCH 3/3] riscv: dts: spacemit: Describe K3 temperature monitoring
-Date: Mon, 28 Dec 2026 22:54:34 +0800
-Message-ID: <20261228145434.47765-4-duge1256@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261228145434.47765-1-duge1256@gmail.com>
-References: <20261228145434.47765-1-duge1256@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHwmCq9Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC181F000D9;
+	Mon, 28 Dec 2026 14:56:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798469799;
+	bh=8QTLZqZSP9awwjocaCeGgUPe0XLHxhOZ3M4dfBe9R8A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lHwmCq9QaltrlsbDdbWCkeMoK2V41jHC115hANIq0Etk632M66kggZkYjGMDYUrcO
+	 FIcdIagcGe7dmbJsIDOXLyKdWVGMUWjKx/YcaTOKRhY6iLMhMg7qpg3r6hMPFIH0XH
+	 umLybiO1MlU6TIRiozB1qfqeuEqlRWPNsmxoJvFaqflzWCuirfDZZP28o5aVal5IQQ
+	 68dQqbvPYXK5CCOdOiwAUe1xP+OWxodlE/tayUt5FIA7vDZWrtm1wIKEI2Y/5HtgcB
+	 IHWlk9dUZWEVgD8ADz1MiKjlEx9VPa2K/n4FTwp6NqFIzw5T02xWY1/F7aBLlT73yX
+	 VtKfUZZQZQUKA==
+Date: Mon, 28 Dec 2026 08:56:38 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Fabricio Akio <fabricioakio@gmail.com>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Robin Murphy <robin.murphy@arm.com>, iommu@lists.linux.dev,
+	Martin Botka <martin.botka@somainline.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>,
+	Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Alexey Minnekhanov <alexeymin@minlexx.ru>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Dmitry Baryshkov <lumag@kernel.org>, linux-kernel@vger.kernel.org,
+	Abel Vesa <abelvesa@kernel.org>
+Subject: Re: [PATCH 1/4] dt-bindings: iommu: arm,smmu: Allow interconnects on
+ non-Adreno SDM630 SMMUs
+Message-ID: <179846979753.4177386.10825769130351014188.robh@kernel.org>
+References: <20261224-sdm630-mmss-smmu-path-v1-0-59eb5f9fc6d7@gmail.com>
+ <20261224-sdm630-mmss-smmu-path-v1-1-59eb5f9fc6d7@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -118,87 +72,24 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261224-sdm630-mmss-smmu-path-v1-1-59eb5f9fc6d7@gmail.com>
 
-Enable the K3 temperature sensor controller and add seven polling thermal
-zones for the SoC, VPU, GPU and four CPU clusters. Connect the sensor to
-the primary and backup calibration cells in eFuse.
 
-Signed-off-by: Jiayu Du <duge1256@gmail.com>
-Tested-by: Shuwei Wu <shuwei.wu@mailbox.org>
-Tested-by: Iker Pedrosa <ipedrosa@redhat.com>
----
- arch/riscv/boot/dts/spacemit/k3.dtsi | 50 ++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
+On Thu, 24 Dec 2026 14:37:56 -0300, Fabricio Akio wrote:
+> The MMSS SMMU of SDM630 and SDM660 sits behind the multimedia NoC and
+> needs that NoC's bus clock. The CPU reaches the SMMU's registers through
+> the same NoC.
+> 
+> Allow the interconnects property on SDM630's SMMUs, except on the Adreno
+> one, to describe that path.
+> 
+> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+> ---
+>  .../devicetree/bindings/iommu/arm,smmu.yaml          | 20 +++++++++++++-------
+>  1 file changed, 13 insertions(+), 7 deletions(-)
+> 
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-index af1a758788ff..630f92e95adc 100644
---- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-@@ -433,6 +433,43 @@ osc_32k: clock-32k {
- 		};
- 	};
- 
-+	thermal_zones: thermal-zones {
-+		soc-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 0>;
-+		};
-+
-+		vpu-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 2>;
-+		};
-+
-+		gpu-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 3>;
-+		};
-+
-+		cluster0-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 4>;
-+		};
-+
-+		cluster1-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 5>;
-+		};
-+
-+		cluster2-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 6>;
-+		};
-+
-+		cluster3-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 7>;
-+		};
-+	};
-+
- 	soc: soc {
- 		compatible = "simple-bus";
- 		interrupt-parent = <&saplic>;
-@@ -894,6 +931,19 @@ uart9: serial@d4017800 {
- 			status = "disabled";
- 		};
- 
-+		thermal: thermal@d4018000 {
-+			compatible = "spacemit,k3-tsensor";
-+			reg = <0x0 0xd4018000 0x0 0x100>;
-+			interrupts = <61 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&syscon_apbc CLK_APBC_TSEN>,
-+				 <&syscon_apbc CLK_APBC_TSEN_BUS>;
-+			clock-names = "core", "bus";
-+			resets = <&syscon_apbc RESET_APBC_TSEN>;
-+			nvmem-cells = <&soc_rtemp_trim>, <&soc_rtemp_trim1>;
-+			nvmem-cell-names = "soc_rtemp_trim", "soc_rtemp_trim1";
-+			#thermal-sensor-cells = <1>;
-+		};
-+
- 		i2c6: i2c@d4018800 {
- 			compatible = "spacemit,k3-i2c", "spacemit,k1-i2c";
- 			reg = <0x0 0xd4018800 0x0 0x38>;
--- 
-2.43.0
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
