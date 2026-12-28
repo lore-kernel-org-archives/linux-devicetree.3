@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457676;
-	b=vbC01THYeBJedK/03i+zxTPl4ApB6Aw5XdSj2iweaMywlUonWb0s0PA4OfPkvPX7dcLU
-	 oU5PCnIt30t866pbz4asG5310yTiRF7Dd+zLzuwRJumhc1Xa4NQ3RZcZhjvn5uF347Qef
-	 RsGHW0MCk5yUNBJqPseE7zFtny649k1Ldv7PMhY/jg5Y5b9PQF1ZSnxGXzFe/qip1hGQF
-	 DPUvC5mEtrirLaAZBd1pT52VhVIVA4Ync9Acr0JC1aX03xZ7PP8LnJDrPC2icQYqM72kw
-	 bnnvSyHFaQnR0bhfO7S5xV6ZKr9VodRRg3ncIC3G/EXmq2dvSvYi6Ouds7+Y+Z2PZSw==
+	t=1798457819;
+	b=CFTgfx3nCFso7Wyq+7Ykz4DtAyclvCFomndMU7y6Wex/U3U8D8D8iJAKm+v6UkowT2xU
+	 Nx20zkr5sRmRD8V1otcmryvdty9SjWxrLwLiSjhTCSrq737wivKqINM+XEpWZ3fVk4zaW
+	 x+KqiexoatxlEmu9qNAxIwNXvBSERsHE9r+AZ21LMvTmlnLpH3KfNHhHn3b9YGu7rePEA
+	 y/CXUQe5upINbzk7EdmNhwa+I2nEYrLsI2YeQWiEJKjtFd20KlL6GZbpzTUBNIXiZn/lY
+	 aRvTCMzmvYPz5swlFkti2PyaUw6d2UjFT9k/9iQvf47lywZIoXa/9zPanH0zFQNbh7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457819;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8bkB8Q6oSVDahkTuail633I9qD0N610UlvyRbic7NEE=;
-	b=4okycaZA49hDMHA3/HvKgGNC9IuHrwQ0R0WvsrTANcMl+U82yRlKojKigqYTEjDjJgwc
-	 fHgZs4A8axkOqWQMV7enTqBCcb2LT5e6ptloktfsiCqfedlqr4JALl6VR+Ofu036O1Mg5
-	 CQxYJUkiNsBi56/AB2hturSPmqiZ4xV5uRLJGML1FJDgtrDsvc3809ArUSfleGFT7c2xh
-	 ifFxvidio17LN06tuvmCOUVQTd/4snzSpeT0dH1R2bfx3kbJaubUAaZLVHEoHWbLj1SdI
-	 SgtBmc9+m3rOwEO1N5hxoHRuVizqVAEuRvuZKDvp8Yb8H65Hg1reAHnc4+TcgNXfBIg==
+	bh=CxZdMCszH4o6y2J+KpQPitcUPgpprz2UOtHIXHCYTbE=;
+	b=uA0/uw9fsymNFRNijJQQKnT1MiE/I04zRzv5Ou9frWGc87CItljFkihl/09OmemA72q8
+	 PEvGHDAIwt4Lyg8T7du71KiyG/1xm/rs7sKvjRqy7dkUIucMhF0iKWz4Jy2P1Pd6nGmGb
+	 db7CCPV35CzuK/cVCDZendc181pfB8FpqiI4ezUyDOhgDitaCrStUizmt7dKR6qioytlE
+	 cebtUFSKbHmMCpKQ3Tbcuy3we8U4G1Sqslbce8UOMPZXRet9Ph04R7hBqFLUFyw1THoc4
+	 qpJJXDpIoZvyQGcrr2MR8mE/AIMrx2VjJkeLjjs8S7xH9VfgPPOzF0OKNxryt+QCEXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hk7tJaeW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCyKghZX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F4E606A31F
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 11:34:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE20606A31F
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 11:36:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hk7tJaeW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E26A1F000D9;
-	Mon, 28 Dec 2026 11:34:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCyKghZX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F9E21F000D9;
+	Mon, 28 Dec 2026 11:36:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798457675;
-	bh=8bkB8Q6oSVDahkTuail633I9qD0N610UlvyRbic7NEE=;
+	s=k20260515; t=1798457818;
+	bh=CxZdMCszH4o6y2J+KpQPitcUPgpprz2UOtHIXHCYTbE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hk7tJaeWdVPxeBKt9KsllPFZZrjoCoiIADU3bVp4h3dXYbk4RHv+00nMcsjgPHEKR
-	 aGVnjpKzWiEcFeLiK5i4P26Nni5zVWdNoyxH8p5U0vxO6SYRrywOSSBL+Nd4xy3aUG
-	 0Q3C/lNUSfWMnfoxe1Fef7Z5kbWj+fuTamebVJQVhEJIxIXJr1PwIXXcCNgpOff2Km
-	 2aLi3OJC3euR8bWkjkXRrTZqE4dnHGQgYqRtlvYSVuTEW3/wMoS4iOwd0mDnrQGmvu
-	 heMdhZj6oteShfE0qx8ic9vSqGabORHj2vENvPf5dTdBKBdJC91QazccWemHohyNH5
-	 e2CN/TtEbOksw==
-Message-ID: <sashiko-outbox-290312@kernel.org>
+	b=PCyKghZXWPw3A539ZKs3+tMkSBSelH5TnV0G+wobq4pCPWOxx2jq5mlMLrWkc7WPX
+	 L2lB8UoteFi/oVzJQ3q9wi/PK9t+zDEbqNlSOFzTXuAJH+swSwAbBiFOLM9aWu1j86
+	 T1s3tn3CCtrUNNkmK/A3ywG5dS9uQG6QqUV76b6wdrSH+K5V5U4rvdU4KrlDxQMWKT
+	 jjDZI0rtoaSrJiEMxhxhMQte5ooN/jhVSQn9wLPLIW4QmtGuPDt2vuFMfOiU97r8eG
+	 pqecEfydEBWibhNJRScb/yLxiIcq48e/Cx0y+w5Mfhamy1cyhyX+Lo5IIPRyx/LfnA
+	 i2DG+eEHvi+2g==
+Message-ID: <sashiko-outbox-290314@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 06/11] drm/bridge: tc358762: make LPTXTIMECNT
- configurable
+Subject: Re: [PATCH v2 07/11] drm/bridge: tc358762: read back ID register
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andreas Kemnade" <andreas@kemnade.info>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261228-b2-panel-via-bridge-v2-6-d33db8c0c0b5@kemnade.info>
+In-Reply-To: <20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5@kemnade.info>
 References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
- <20261228-b2-panel-via-bridge-v2-6-d33db8c0c0b5@kemnade.info>
+ <20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5@kemnade.info>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,122 +60,171 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 11:34:35 +0000
+Date: Mon, 28 Dec 2026 11:36:58 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] drm/bridge: tc358762: tc358762_spi_transfer_one() returns
-  positive byte count
-- [Medium] drm/bridge: tc358762: raw DT register ABI for clock-dependent
-  PPI_LPTXTIMECNT
-- [Medium] drm/bridge: tc358762: unchecked NULL from
-  devm_spi_alloc_host() in probe
-- [Medium] drm/bridge: tc358762: OF node reference leak for spi child in
+- [Medium] drm/bridge: tc358762: format mismatch logging ssize_t ret in
+  tc358762_read()
+- [Medium] drm/bridge: tc358762: uninitialized stack read on short DSI
+  read
+- [Medium] drm/bridge: tc358762: unlocked DSI write in tc358762_enable()
+  races with SPI
+- [Medium] drm/bridge: tc358762: unchecked devm_spi_alloc_host() NULL in
   tc358762_probe()
+- [Low] drm/bridge: tc358762: spurious and duplicate dev_err() in
+  tc358762_read()
+- [Low] drm/bridge: tc358762: IDREG reads and pre_enabled set after init
+  failure
 --
 
-commit 64795a96cc692cf0782815102b36dbf0418a7971
+commit 148ad01e53a1b74080943137b78cb0944030d2d3
 Author: Andreas Kemnade <andreas@kemnade.info>
 
-drm/bridge: tc358762: make LPTXTIMECNT configurable
+drm/bridge: tc358762: read back ID register
 
-This commit replaces the hardcoded LPX_PERIOD constant with a per-device
-lpx_period field read from the optional "toshiba,lptxtimecnt" device
-property, defaulting to 3.
+This commit adds a tc358762_read() helper, configures RDPKTLN, and reads
+back the IDREG register at the end of tc358762_pre_enable() to verify
+communication with the bridge.
 
 > diff --git a/drivers/gpu/drm/bridge/tc358762.c b/drivers/gpu/drm/bridge/t=
 c358762.c
-> index c5ddfce549bfb..929d330a86188 100644
+> index 929d330a86188..26278729a4823 100644
 > --- a/drivers/gpu/drm/bridge/tc358762.c
 > +++ b/drivers/gpu/drm/bridge/tc358762.c
 
 [ ... ]
 
-> @@ -225,7 +225,7 @@ static void tc358762_pre_enable(struct drm_bridge *br=
-idge,
->  	tc358762_write(ctx, PPI_D1S_CLRSIPOCOUNT, 5);
->  	tc358762_write(ctx, PPI_D0S_ATMR, 0);
->  	tc358762_write(ctx, PPI_D1S_ATMR, 0);
-> -	tc358762_write(ctx, PPI_LPTXTIMECNT, LPX_PERIOD);
-> +	tc358762_write(ctx, PPI_LPTXTIMECNT, ctx->lpx_period);
+> @@ -122,6 +126,27 @@ static int tc358762_clear_error(struct tc358762 *ctx)
+>  	return ret;
+>  }
+> =20
+> +static int tc358762_read(struct tc358762 *ctx, u16 addr, u32 *val)
+> +{
+> +	struct mipi_dsi_device *dsi =3D to_mipi_dsi_device(ctx->dev);
+> +	ssize_t ret;
+> +	u8 addr_buf[2];
+> +	u8 buf[4];
+> +
+> +	put_unaligned_le16(addr, addr_buf);
+> +
+> +	ret =3D mipi_dsi_generic_read(dsi, addr_buf, 2, buf, sizeof(buf));
+> +	if (ret < 0) {
+> +		dev_err(ctx->dev, "gen read failed: %d\n", ret);
+> +		return ret;
+> +	}
+
+[Severity: Medium]
+Should %zd be used instead of %d when logging ret?  ret has type ssize_t,
+so %d triggers a -Wformat warning and fails the build under CONFIG_WERROR=
+=3Dy
+on 64-bit architectures such as arm64.
+
+> +	dev_dbg(ctx->dev, "read return %02x %02x %02x %02x\n",
+> +		buf[0], buf[1], buf[2], buf[3]);
+> +
+> +	*val =3D get_unaligned_le32(buf);
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Can tc358762_read() return uninitialized stack bytes in *val on a short or
+0-byte DSI read?
+
+buf is uninitialized on the stack and only ret < 0 is rejected.  DSI hosts
+used with this bridge, such as samsung_dsim_read_from_fifo(), return 0
+without filling rx_buf on an acknowledge-and-error report (and
+vc4_dsi_host_transfer() writes at most 2 bytes on short packets), causing
+uninitialized stack memory to be stored in *val and printed via dev_dbg()
+and dev_info().
+
+Separately, returning the raw positive byte count from
+mipi_dsi_generic_read() instead of 0 on success will break callers that
+check for non-zero return values.  Zero-initializing buf, rejecting short
+reads where hosts report byte counts, and returning 0 on success would
+avoid both problems.
 
 [ ... ]
 
-> @@ -340,6 +340,9 @@ static int tc358762_parse_dt(struct tc358762 *ctx)
->  	if (IS_ERR(ctx->reset_gpio))
->  		return PTR_ERR(ctx->reset_gpio);
+> @@ -287,6 +315,18 @@ static void tc358762_pre_enable(struct drm_bridge *b=
+ridge,
+>  	if (ret < 0)
+>  		dev_err(ctx->dev, "error initializing bridge (%d)\n", ret);
 > =20
-> +	ctx->lpx_period =3D 3;
-> +	device_property_read_u32(dev, "toshiba,lptxtimecnt", &ctx->lpx_period);
+> +	/*
+> +	 * This generates an ack with error if the device is reinitialized
+> +	 * without reset, ignore the error here, the second read should be
+> +	 * successful.
+> +	 */
+> +	tc358762_read(ctx, IDREG, &id);
+> +	ret =3D tc358762_read(ctx, IDREG, &id);
+> +	if (ret < 0)
+> +		dev_err(ctx->dev, "read id  failed (%d)\n", ret);
+> +	else if (id !=3D 0x6200)
+> +		dev_info(ctx->dev, "unknown chip with id %x\n", id);
+
+[Severity: Low]
+Will the first tc358762_read(ctx, IDREG, &id) still log a dev_err() even
+though the comment says to ignore its error?
+
+Because tc358762_read() unconditionally calls dev_err() on negative
+returns, reinitializing without a reset emits a spurious error log, and a
+real failure on the second read logs two error messages for the same read.
+Also, "read id  failed" has a doubled space.
+
 > +
->  	return 0;
+>  	guard(mutex)(&ctx->spi_lock);
+>  	ctx->pre_enabled =3D true;
 >  }
 
-[Severity: Medium]
-Should PPI_LPTXTIMECNT be computed from the DSI timing instead of adding a
-raw register value property "toshiba,lptxtimecnt" to the DT ABI?
+[Severity: Low]
+Should tc358762_pre_enable() skip the IDREG reads when earlier init writes
+failed, and avoid setting ctx->pre_enabled =3D true if reading IDREG fails?
 
-The commit message states that the real meaning of this value is not known
-from public sources, but sibling Toshiba TC3587xx drivers compute
-LPTXTIMECNT as the MIPI D-PHY T_LPX counter in HS byte-clock cycles minus
-1 so that (LPTXTIMECNT + 1) * T_hsbyteclk >=3D 50 ns (see
-tc358768_bridge_atomic_pre_enable() in drivers/gpu/drm/bridge/tc358768.c
-and tc358746_apply_dphy_config() in drivers/media/i2c/tc358746.c).
-
-On the Epson Moverio BT-200 at 36.8 MHz pixel clock, the hardcoded count
-of 3 falls below the 50 ns T_LPX minimum, which explains why register
-readback fails.  Hardcoding a static register count in DT locks in a
-permanent ABI that breaks whenever the mode, lane count, or HS byte clock
-changes; tc358762_pre_enable() already has mode->clock and the DSI lane
-and format configuration to derive this value dynamically.
-
-[Severity: High]
-In commit "drm/bridge: tc358762: add SPI master support to control
-panels", can tc358762_spi_transfer_one() cause every SPI transfer to time
-out on standard MIPI DSI hosts?
-
-drivers/gpu/drm/bridge/tc358762.c:tc358762_spi_transfer_one() {
-	...
-	return mipi_dsi_generic_write(dsi, data, t->len + 2);
-}
-
-mipi_dsi_generic_write() returns the positive number of bytes transmitted
-on success (for example in dw_mipi_dsi_host_transfer()).  In
-spi_transfer_one_message(), any positive return from transfer_one() tells
-the SPI core to wait in spi_transfer_wait() for
-spi_finalize_current_transfer(), which this driver never calls, so the
-transfer blocks until it fails with -ETIMEDOUT.  Storing the ssize_t
-result and returning ret < 0 ? ret : 0 would avoid this.
+Proceeding after a write failure incurs up to two DSI read timeouts against
+an unconfigured bridge, and setting ctx->pre_enabled when the bridge is
+disconnected lets tc358762_spi_transfer_one() keep issuing WCMDQUE writes
+instead of returning -ENODEV.  Any early exit would need to keep regulator
+and reset state balanced with tc358762_post_disable().
 
 [Severity: Medium]
-Also in commit "drm/bridge: tc358762: add SPI master support to control
-panels", does tc358762_probe() dereference a NULL ctx->spi when
-devm_spi_alloc_host() fails?
+Can tc358762_enable() race with tc358762_spi_transfer_one() on the DSI
+host?  This was introduced earlier in this series by commit "drm/bridge:
+tc358762: add SPI master support to control panels".
+
+CPU0                            CPU1
+tc358762_pre_enable()
+  ctx->pre_enabled =3D true
+  unlock(&ctx->spi_lock)
+                                tc358762_spi_transfer_one()
+                                  lock(&ctx->spi_lock)
+tc358762_enable()
+  tc358762_write(ctx, LCDCTRL, ...)
+    mipi_dsi_generic_write()      mipi_dsi_generic_write()  <-- race
+
+Unlike tc358762_post_disable(), tc358762_enable() writes LCDCTRL without
+holding ctx->spi_lock.  Because DSI hosts such as dw_mipi_dsi_host_transfer=
+()
+do not serialize transfers internally, concurrent DSI writes can corrupt
+packets or time out.  Holding ctx->spi_lock around the write in
+tc358762_enable() would prevent the race.
+
+[Severity: Medium]
+Can tc358762_probe() dereference a NULL pointer if devm_spi_alloc_host()
+fails?  This was introduced earlier in this series by commit "drm/bridge:
+tc358762: add SPI master support to control panels":
 
 drivers/gpu/drm/bridge/tc358762.c:tc358762_probe() {
-	...
-	ctx->spi =3D devm_spi_alloc_host(dev, 0);
-	spi_controller_set_devdata(ctx->spi, ctx);
-	ctx->spi->transfer_one =3D tc358762_spi_transfer_one;
-	...
+    ...
+			ctx->spi =3D devm_spi_alloc_host(dev, 0);
+			spi_controller_set_devdata(ctx->spi, ctx);
+			ctx->spi->transfer_one =3D tc358762_spi_transfer_one;
+    ...
 }
 
-devm_spi_alloc_host() returns NULL on allocation or devres registration
-failure, so spi_controller_set_devdata() immediately dereferences
-&ctlr->dev.  The !ctx->spi error path also needs to call
-of_node_put(spi_node) before returning -ENOMEM.
-
-[Severity: Medium]
-Also in commit "drm/bridge: tc358762: add SPI master support to control
-panels", does tc358762_probe() leak the spi_node OF reference after
-devm_spi_register_controller() succeeds?
-
-of_node_put(spi_node) is only called when devm_spi_register_controller()
-returns an error, and neither spi_unregister_controller() nor
-spi_controller_release() drops ctlr->dev.of_node.  This leaks a reference
-on spi_node on every deferred probe (such as tc358762_parse_dt() returning
--EPROBE_DEFER) and on device unbind.
+devm_spi_alloc_host() returns NULL on allocation failure, so missing a NULL
+check causes an immediate NULL pointer dereference and leaks spi_node.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-b2-panel-v=
-ia-bridge-v2-0-d33db8c0c0b5@kemnade.info?part=3D6
+ia-bridge-v2-0-d33db8c0c0b5@kemnade.info?part=3D7
