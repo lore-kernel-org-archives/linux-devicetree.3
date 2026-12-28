@@ -1,86 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457236;
-	b=mrrCFFVLxD1f8/a6Lb9n4gvHKcLshDZC1eti8NZJJ7QyEYladQQjMOaLTMlRFd74PDgK
-	 Ie2VJJ7iCM6ZvwCtgimDzVietoyP6BIFKI2SXrmcDKYyfCiaU0jAFITLg2oojZvo8VqtC
-	 +eSs4tfDd1L1eqNC1gCRcdvOjYRLWFYRLjWoRxmXCyLAfw3tLieuGzrngWXRpz6O6HJui
-	 QDObso23WqApiWmQo/W9jsKo62nokdyxfI1t0Fo6ujXhdYCrq0dmJpCQTTTwk359+mVkI
-	 j5BxlSBrOG+pISdpF0fZl6f7V2Jiy9ueDfqwUpVjWYw6d22aIOfOI57wkRW08Gfqf9Q==
+	t=1798457470;
+	b=p8YpxJrAkWjP9HWyabmjVNhLVenZGEFl5Ou+RScDM2nwv3nygVoOVT90ASou8jGzG/J5
+	 X0YFN5wECV8c0ex8BOH+2NHi0HcNyG1j5nhx8NLIJ38jwLymbKmPZ1BpEzgnZ3Ka6tGVY
+	 Ho6/Xianr8lfd8zT85MTBZqEkadHg4jkvLKU2ZJDaxpQwMMuzLwEftmbX5jdwXm8s36Oc
+	 wmOfVJEpUxk+7kUWlcVFRnnf7qcke/O+M9OzL5yULZVvbJrkeKA7d3HhNMxT9R5f3cc9t
+	 nnBWvjvCM3E2cg/z8vZbzkOieb+R3JIrThrErUIab11N9nxWyk9l0UJCYyi98H40whQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457236;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jnRDiN2AU4pKd2B6d84W7lTDbhUH/JFuIMrPVfIzYsw=;
-	b=c1ZltksYhdklW03I4ix+oPZ3aTGfXfOhHbZPfBz+ak/r1SQemJh0Wi60iV50/MN1PXEz
-	 Fydh5OVOB+H5zzGCPWZSM0iOAyQ5Eb+pMCmRIBjeo+oaI1eTNXZTXyJW9d85Onrukcyzj
-	 tMoja4KZrdrC97wGNxxIm3WEaGP71IRmcItsi3zEiOpxNVA/RRzkamvIyIo4CHCwHSEsx
-	 0LkeuTGy5MLeEBlsLjTUH8QTZ4ItUSqa8OmamjTsZgjHR+tlt0ZPhGYyPB5386nsTSmVk
-	 Ks+/WVH9P/m4BJRJRXFsqatGIn40Af0WdSRePTpgyF+x/YFbm77ihGDsyT1fK5/fX0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457470;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0DkrjVKvotvad3yc2XkR/yHpeyxOF7ndS/odclDLXME=;
+	b=iI/43s8cG+IwrL0lObj2I1zBDvwynasL2nySNZs+IjT2MmkgDb1G/Od4vXWJwp24vVt4
+	 OYR83JMQhGGYCw1hRfz2852TsNGAFKg6DLqVDiGikbIy/udEHcDyEnuaGI/eVw3SQLCPw
+	 RHBV6WlTLBFUZOX2kIFXbknh6gHB8DI6EOMMOsKbTAE7pnu8kflKsfyLPRMGWezIstWHK
+	 gR2giFP9AzfgLr7Djdhh2Txg5pRoP5PG0mAV34C43xPhaP8jXnCcWDMqS0C+LL2XOw1Lu
+	 +l4fzRcvj+p3YtKOEYlXmF7KHuFLYw2r8xe7/ckHTnCcf9Goev4Z0Pd4iw2IHMT4ZiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeeLocWD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ia+kPUvJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B9E606A31F;
-	Mon, 28 Dec 2026 11:27:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064B3606A691
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 11:31:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeeLocWD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635CC1F000D9;
-	Mon, 28 Dec 2026 11:26:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ia+kPUvJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 683CE1F000DC;
+	Mon, 28 Dec 2026 11:31:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798457236;
-	bh=jnRDiN2AU4pKd2B6d84W7lTDbhUH/JFuIMrPVfIzYsw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=EeeLocWDoaM/zRvksrmu5+TLd5F6oHRbXH/G9pdxNVFis1aAb9pc058yKwJ+8fhxd
-	 hJzc2bsOb5KrprRUjZbi4/RHzqIwvpEEutKFfJgzJN3WJ3+u01WK/lXfK4ouIQ1gDM
-	 WK1hPq1y/HCw7S8x2m+AXzSFn4vN02ySlkKgMkkdcn6KTWbopoccfwfoGHKxadE86t
-	 ZoD6W+N2nyzCD8ZFYNdhVD+j/y5rDNNXtTaM8XH9R5gPwIOwnutyxVHsoqHjMNvI2F
-	 AuSGtYmcW5E5sD296KQKYixoEnSR/jZcsdK8pwAcxhRlQCgyXCNKJQGd7e4ptDq2qd
-	 +gGxddWf7cBLg==
-Date: Mon, 28 Dec 2026 11:26:52 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
- Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
- <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
- <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
- <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
- Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
- Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 04/48] driver core: platform: Prefer IRQ resources
- if the OF node is reused
-Message-ID: <20261228112652.21317503@jic23-hlaptop>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-4-b3488aad9392@oss.qualcomm.com>
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
-	<20261227-b4-spmi-pmic-flat-v1-4-b3488aad9392@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798457469;
+	bh=0DkrjVKvotvad3yc2XkR/yHpeyxOF7ndS/odclDLXME=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ia+kPUvJ9peo7xj268QodmUmlGhl0jncQczyJ1N0aJOwDaeo3wGiq0P5fsnylthNy
+	 2txDzJweK3LWRSOGfdyqMa8Eo2nMVjxqj3Ikqq+RfOTBqb2/5FUNfTom4Ks+sfkyet
+	 hOhyUGIwPp5gurEQwg6oP+D5Y8vLTY705iDo6l1a+Fp7AbSB0AdnaWKrB/uVt36SRa
+	 2ynt7MC5fS2EVIl4AK9OBQg3BOriotcnNOVSbKUc+m3SYJnm3+GfB1WyzhSCnhJv3t
+	 Qau5VoJVnCsJmh5IX9VhrqBtA8ipcz0dCXtcGpoD/c0TByB8GEpKX+TVOUcxSwVyTu
+	 tr1cjo6BuaCvQ==
+Message-ID: <sashiko-outbox-290308@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 01/11] dt-bindings: display: panel: Add panel for
+ Epson Moverio BT-200
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andreas Kemnade" <andreas@kemnade.info>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261228-b2-panel-via-bridge-v2-1-d33db8c0c0b5@kemnade.info>
+References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+ <20261228-b2-panel-via-bridge-v2-1-d33db8c0c0b5@kemnade.info>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,55 +61,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Mon, 28 Dec 2026 11:31:09 +0000
 
-On Sun, 27 Dec 2026 05:55:08 +0200
-Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: panel: SPI reg hardcoded to const 0 instead of
+  maxItems 1
+- [Low] dt-bindings: panel: required list places port before reg
+--
 
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> A platform device can share the OF node with its parent. If the node
-> describes interrupts, platform_get_irq() returns the interrupt of the
-> parent, even if the device has an interrupt resource of its own. For
-> example, functions of an MFD chip get the interrupt line of the chip
-> rather than the interrupt provided by its IRQ controller.
-> 
-> The drivers have to work around that by assigning the node only after
-> getting the interrupt. This is fragile: max77620_thermal does that, but
-> the node stays assigned after unbinding the driver, so binding it again
-> returns the interrupt of the parent.
-> 
-> Use the interrupt resource, if there is one, for the devices which reuse
-> the OF node of another device. The devices which rely on the interrupts
-> of their parent have no such resource and are not affected.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+commit 836a536ba8435ce2711b77080d3ff2ae70ef9948
+Author: Andreas Kemnade <andreas@kemnade.info>
 
-Should work, but overall it feels to me like we need some docs to explain
-the priority in this function between potential places to get an interrupt
-number from.  The code is getting a tiny bit too complex for that
-to be obvious any more!
+dt-bindings: display: panel: Add panel for Epson Moverio BT-200
 
+This commit adds a devicetree binding schema for the SPI-controlled DPI
+panels in the Epson Moverio BT-200 head unit.
 
-> ---
->  drivers/base/platform.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/base/platform.c b/drivers/base/platform.c
-> index 9317bb2ece2a..7e3d874c9208 100644
-> --- a/drivers/base/platform.c
-> +++ b/drivers/base/platform.c
-> @@ -193,7 +193,9 @@ int platform_get_irq_affinity(struct platform_device *dev, unsigned int num,
->  	struct fwnode_handle *fwnode = dev_fwnode(&dev->dev);
->  	struct resource *r;
->  
-> -	if (is_of_node(fwnode)) {
-> +	if (is_of_node(fwnode) &&
-> +	    !(dev_of_node_reused(&dev->dev) &&
-> +	      platform_get_resource(dev, IORESOURCE_IRQ, num))) {
->  		ret = of_irq_get(to_of_node(fwnode), num);
->  		if (ret > 0 || ret == -EPROBE_DEFER)
->  			goto out;
-> 
+> diff --git a/Documentation/devicetree/bindings/display/panel/epson,panel-=
+bt200.yaml b/Documentation/devicetree/bindings/display/panel/epson,panel-bt=
+200.yaml
+> new file mode 100644
+> index 0000000000000..18d85001f8d55
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/display/panel/epson,panel-bt200.y=
+aml
+> @@ -0,0 +1,52 @@
 
+[ ... ]
+
+> +allOf:
+> +  - $ref: panel-common.yaml#
+> +  - $ref: /schemas/spi/spi-peripheral-props.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: epson,panel-bt200
+> +
+> +  reg:
+> +    const: 0
+
+[Severity: Low]
+Should reg use maxItems: 1 instead of const: 0?  For SPI peripherals, reg
+is the board-specific chip-select number rather than a fixed device
+address, so const: 0 rejects valid devicetrees wiring the panel to any
+other chip select.
+
+> +
+> +  nvmem-cells:
+> +    items:
+> +      - description: calibrated display init data
+> +
+> +required:
+> +  - compatible
+> +  - port
+> +  - reg
+
+[Severity: Low]
+Per writing-schema.rst and dts-coding-style.rst, required should match
+the canonical order used in properties, with reg directly after
+compatible and child nodes like port listed last.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-b2-panel-v=
+ia-bridge-v2-0-d33db8c0c0b5@kemnade.info?part=3D1
