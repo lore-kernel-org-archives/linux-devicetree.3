@@ -1,86 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457624;
-	b=jY9Oo3YeiQWq+mB+5ZuZ0RoFS9m/3rqK7CbR66APiVuLJIy/YHi2t8aOto6naPi03OR9
-	 pH1ZUsCjjS80Keg3cv9ogxzoIA5jV94xgPqSMicX60yMymFvE+qRR/Vq+l4hZxw6mGIUU
-	 WgtsdbNwoWlqPvmW2wSf/ZPrdmgdg6zMzLTg8/4h6UbjIKcN0iWa9AsDhAqdRLEvxgQ0Z
-	 VytUygZD3rnHhM058pox5yCbpWrNn7gA7bgAQfvv6iL11HpYcmvJJcBfpbipM/BeMQSCf
-	 AsxlXDJYoAJWxwDwSCLQN9dtmhG2mWEL1trB9rc/7E7Bd5du/Spw6EWMcEnU9nJhVmw==
+	t=1798457676;
+	b=vbC01THYeBJedK/03i+zxTPl4ApB6Aw5XdSj2iweaMywlUonWb0s0PA4OfPkvPX7dcLU
+	 oU5PCnIt30t866pbz4asG5310yTiRF7Dd+zLzuwRJumhc1Xa4NQ3RZcZhjvn5uF347Qef
+	 RsGHW0MCk5yUNBJqPseE7zFtny649k1Ldv7PMhY/jg5Y5b9PQF1ZSnxGXzFe/qip1hGQF
+	 DPUvC5mEtrirLaAZBd1pT52VhVIVA4Ync9Acr0JC1aX03xZ7PP8LnJDrPC2icQYqM72kw
+	 bnnvSyHFaQnR0bhfO7S5xV6ZKr9VodRRg3ncIC3G/EXmq2dvSvYi6Ouds7+Y+Z2PZSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457624;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZrAI0VWxOMsYF+s3H1L5YvQpO0kHvzzuQlICb0T1muw=;
-	b=Ff929Kir/LVy/MnrvFyCvSEBdZTn+xfMLPJu6294j0bwwsM7W/W3oHATZF8MhX7F5iiZ
-	 G1y/9OGh4H1ZuNbHPHPuCSQLg2pyCcYkq831cxQZU+2ecfeNtr90BU1JcKTJzjUpiPsfn
-	 K6xcmgVNlz0U1x2GbP6yM+DzjDA4D/MIDgZPKKRdAXCei0+tI568NyPRQL5Eiam9/G4Yh
-	 A3UXyo0TXda2UnSrZjqOAYyyB3wRIKTi84G8Q6J+/p6ZL9eTxUCLdNW9Uxh7dWFjJtDFY
-	 E7zGbNnCvvXh0h1GCVT+DPXF/FD0Rd4RL0wk60xjHI7R0ZlFR1EEs5s7DqFvi6tXt7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457676;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=8bkB8Q6oSVDahkTuail633I9qD0N610UlvyRbic7NEE=;
+	b=4okycaZA49hDMHA3/HvKgGNC9IuHrwQ0R0WvsrTANcMl+U82yRlKojKigqYTEjDjJgwc
+	 fHgZs4A8axkOqWQMV7enTqBCcb2LT5e6ptloktfsiCqfedlqr4JALl6VR+Ofu036O1Mg5
+	 CQxYJUkiNsBi56/AB2hturSPmqiZ4xV5uRLJGML1FJDgtrDsvc3809ArUSfleGFT7c2xh
+	 ifFxvidio17LN06tuvmCOUVQTd/4snzSpeT0dH1R2bfx3kbJaubUAaZLVHEoHWbLj1SdI
+	 SgtBmc9+m3rOwEO1N5hxoHRuVizqVAEuRvuZKDvp8Yb8H65Hg1reAHnc4+TcgNXfBIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YmKqUd//";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hk7tJaeW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7839606A690;
-	Mon, 28 Dec 2026 11:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F4E606A31F
+	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 11:34:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmKqUd//
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30E3B1F000D9;
-	Mon, 28 Dec 2026 11:33:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hk7tJaeW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E26A1F000D9;
+	Mon, 28 Dec 2026 11:34:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798457624;
-	bh=ZrAI0VWxOMsYF+s3H1L5YvQpO0kHvzzuQlICb0T1muw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YmKqUd//uwkao9ZEeqN0F3rGfACqOKJ8ZBqv9bpRuF91bAOSn9uKVi1P84AceJAHi
-	 XkNKiwnr3fhN9X3jRGZridLP/HrOc6qQv5EO2aPpptPluD6vpwYlHLPOvYhhrhNV/V
-	 s8GoCZl1ErWADQ/qzC27UVgjj0i6hfCpwzJVVsHyysmqx9t2diCDinZYj8G4i4xonr
-	 6dZqf1ZE5i7j4TtPrdLzWGxHdnrsHmHY/7ukob3/DFRPoEwdNPKE0nLY9CGpwSJSkD
-	 FPNU6xnKhDlYCwGiqkf3Brz+cbBFAPXIMBH3N3FTc8LaxwStq3Ut5LLQlhpd/4N/NM
-	 WozsHekiLXq4w==
-Date: Mon, 28 Dec 2026 11:33:20 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
- Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
- <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
- <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
- <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
- Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
- Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 05/48] driver core: platform: Add
- platform_get_match_data()
-Message-ID: <20261228113320.30109780@jic23-hlaptop>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
-	<20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798457675;
+	bh=8bkB8Q6oSVDahkTuail633I9qD0N610UlvyRbic7NEE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hk7tJaeWdVPxeBKt9KsllPFZZrjoCoiIADU3bVp4h3dXYbk4RHv+00nMcsjgPHEKR
+	 aGVnjpKzWiEcFeLiK5i4P26Nni5zVWdNoyxH8p5U0vxO6SYRrywOSSBL+Nd4xy3aUG
+	 0Q3C/lNUSfWMnfoxe1Fef7Z5kbWj+fuTamebVJQVhEJIxIXJr1PwIXXcCNgpOff2Km
+	 2aLi3OJC3euR8bWkjkXRrTZqE4dnHGQgYqRtlvYSVuTEW3/wMoS4iOwd0mDnrQGmvu
+	 heMdhZj6oteShfE0qx8ic9vSqGabORHj2vENvPf5dTdBKBdJC91QazccWemHohyNH5
+	 e2CN/TtEbOksw==
+Message-ID: <sashiko-outbox-290312@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 06/11] drm/bridge: tc358762: make LPTXTIMECNT
+ configurable
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andreas Kemnade" <andreas@kemnade.info>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261228-b2-panel-via-bridge-v2-6-d33db8c0c0b5@kemnade.info>
+References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+ <20261228-b2-panel-via-bridge-v2-6-d33db8c0c0b5@kemnade.info>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,90 +61,122 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Mon, 28 Dec 2026 11:34:35 +0000
 
-On Sun, 27 Dec 2026 05:55:09 +0200
-Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] drm/bridge: tc358762: tc358762_spi_transfer_one() returns
+  positive byte count
+- [Medium] drm/bridge: tc358762: raw DT register ABI for clock-dependent
+  PPI_LPTXTIMECNT
+- [Medium] drm/bridge: tc358762: unchecked NULL from
+  devm_spi_alloc_host() in probe
+- [Medium] drm/bridge: tc358762: OF node reference leak for spi child in
+  tc358762_probe()
+--
 
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> A platform device can be matched either by the firmware node or by the
-> platform device ID table. device_get_match_data() handles only the former
-> case, so the drivers which support both have to look at the ID table entry
-> on their own.
-> 
-> Add a helper which checks both, similar to i2c_get_match_data() and
-> spi_get_device_match_data().
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Good.  I've asked a few folk to do this as part of various driver submissions
-over the years, but it never quite happened and I never got to it myself.
+commit 64795a96cc692cf0782815102b36dbf0418a7971
+Author: Andreas Kemnade <andreas@kemnade.info>
 
-There are some sashiko comments on possible use after free, but I think
-they apply to paths that don't matter for the ways this will typically
-be used.  Maybe it could be hardened though so take a look and
-make your own choice.
+drm/bridge: tc358762: make LPTXTIMECNT configurable
 
-For me this is good enough!
+This commit replaces the hardcoded LPX_PERIOD constant with a per-device
+lpx_period field read from the optional "toshiba,lptxtimecnt" device
+property, defaulting to 3.
 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> diff --git a/drivers/gpu/drm/bridge/tc358762.c b/drivers/gpu/drm/bridge/t=
+c358762.c
+> index c5ddfce549bfb..929d330a86188 100644
+> --- a/drivers/gpu/drm/bridge/tc358762.c
+> +++ b/drivers/gpu/drm/bridge/tc358762.c
 
+[ ... ]
 
-> ---
->  drivers/base/platform.c         | 26 ++++++++++++++++++++++++++
->  include/linux/platform_device.h |  2 ++
->  2 files changed, 28 insertions(+)
-> 
-> diff --git a/drivers/base/platform.c b/drivers/base/platform.c
-> index 7e3d874c9208..766c77d661f0 100644
-> --- a/drivers/base/platform.c
-> +++ b/drivers/base/platform.c
-> @@ -1232,6 +1232,32 @@ platform_match_id(const struct platform_device_id *id, struct platform_device *p
->  	return NULL;
+> @@ -225,7 +225,7 @@ static void tc358762_pre_enable(struct drm_bridge *br=
+idge,
+>  	tc358762_write(ctx, PPI_D1S_CLRSIPOCOUNT, 5);
+>  	tc358762_write(ctx, PPI_D0S_ATMR, 0);
+>  	tc358762_write(ctx, PPI_D1S_ATMR, 0);
+> -	tc358762_write(ctx, PPI_LPTXTIMECNT, LPX_PERIOD);
+> +	tc358762_write(ctx, PPI_LPTXTIMECNT, ctx->lpx_period);
+
+[ ... ]
+
+> @@ -340,6 +340,9 @@ static int tc358762_parse_dt(struct tc358762 *ctx)
+>  	if (IS_ERR(ctx->reset_gpio))
+>  		return PTR_ERR(ctx->reset_gpio);
+> =20
+> +	ctx->lpx_period =3D 3;
+> +	device_property_read_u32(dev, "toshiba,lptxtimecnt", &ctx->lpx_period);
+> +
+>  	return 0;
 >  }
->  
-> +/**
-> + * platform_get_match_data - get match data of a platform device
-> + * @pdev: platform device
-> + *
-> + * Get the data from the firmware match table of the driver and, if there is
-> + * none, from its platform device ID table.
-> + *
-> + * Return: match data or NULL if there is none.
-> + */
-> +const void *platform_get_match_data(const struct platform_device *pdev)
-> +{
-> +	const struct platform_device_id *id;
-> +	const void *data;
-> +
-> +	data = device_get_match_data(&pdev->dev);
-> +	if (data)
-> +		return data;
-> +
-> +	id = platform_get_device_id(pdev);
-> +	if (!id)
-> +		return NULL;
-> +
-> +	return (const void *)id->driver_data;
-> +}
-> +EXPORT_SYMBOL_GPL(platform_get_match_data);
-> +
->  #ifdef CONFIG_PM_SLEEP
->  
->  static int platform_legacy_suspend(struct device *dev, pm_message_t mesg)
-> diff --git a/include/linux/platform_device.h b/include/linux/platform_device.h
-> index 3bd0f1f0d870..60ffe95fe794 100644
-> --- a/include/linux/platform_device.h
-> +++ b/include/linux/platform_device.h
-> @@ -43,6 +43,8 @@ struct platform_device {
->  
->  #define platform_get_device_id(pdev)	((pdev)->id_entry)
->  
-> +const void *platform_get_match_data(const struct platform_device *pdev);
-> +
->  #define dev_is_platform(dev) ((dev)->bus == &platform_bus_type)
->  #define to_platform_device(x) container_of((x), struct platform_device, dev)
->  
-> 
 
+[Severity: Medium]
+Should PPI_LPTXTIMECNT be computed from the DSI timing instead of adding a
+raw register value property "toshiba,lptxtimecnt" to the DT ABI?
+
+The commit message states that the real meaning of this value is not known
+from public sources, but sibling Toshiba TC3587xx drivers compute
+LPTXTIMECNT as the MIPI D-PHY T_LPX counter in HS byte-clock cycles minus
+1 so that (LPTXTIMECNT + 1) * T_hsbyteclk >=3D 50 ns (see
+tc358768_bridge_atomic_pre_enable() in drivers/gpu/drm/bridge/tc358768.c
+and tc358746_apply_dphy_config() in drivers/media/i2c/tc358746.c).
+
+On the Epson Moverio BT-200 at 36.8 MHz pixel clock, the hardcoded count
+of 3 falls below the 50 ns T_LPX minimum, which explains why register
+readback fails.  Hardcoding a static register count in DT locks in a
+permanent ABI that breaks whenever the mode, lane count, or HS byte clock
+changes; tc358762_pre_enable() already has mode->clock and the DSI lane
+and format configuration to derive this value dynamically.
+
+[Severity: High]
+In commit "drm/bridge: tc358762: add SPI master support to control
+panels", can tc358762_spi_transfer_one() cause every SPI transfer to time
+out on standard MIPI DSI hosts?
+
+drivers/gpu/drm/bridge/tc358762.c:tc358762_spi_transfer_one() {
+	...
+	return mipi_dsi_generic_write(dsi, data, t->len + 2);
+}
+
+mipi_dsi_generic_write() returns the positive number of bytes transmitted
+on success (for example in dw_mipi_dsi_host_transfer()).  In
+spi_transfer_one_message(), any positive return from transfer_one() tells
+the SPI core to wait in spi_transfer_wait() for
+spi_finalize_current_transfer(), which this driver never calls, so the
+transfer blocks until it fails with -ETIMEDOUT.  Storing the ssize_t
+result and returning ret < 0 ? ret : 0 would avoid this.
+
+[Severity: Medium]
+Also in commit "drm/bridge: tc358762: add SPI master support to control
+panels", does tc358762_probe() dereference a NULL ctx->spi when
+devm_spi_alloc_host() fails?
+
+drivers/gpu/drm/bridge/tc358762.c:tc358762_probe() {
+	...
+	ctx->spi =3D devm_spi_alloc_host(dev, 0);
+	spi_controller_set_devdata(ctx->spi, ctx);
+	ctx->spi->transfer_one =3D tc358762_spi_transfer_one;
+	...
+}
+
+devm_spi_alloc_host() returns NULL on allocation or devres registration
+failure, so spi_controller_set_devdata() immediately dereferences
+&ctlr->dev.  The !ctx->spi error path also needs to call
+of_node_put(spi_node) before returning -ENOMEM.
+
+[Severity: Medium]
+Also in commit "drm/bridge: tc358762: add SPI master support to control
+panels", does tc358762_probe() leak the spi_node OF reference after
+devm_spi_register_controller() succeeds?
+
+of_node_put(spi_node) is only called when devm_spi_register_controller()
+returns an error, and neither spi_unregister_controller() nor
+spi_controller_release() drops ctlr->dev.of_node.  This leaks a reference
+on spi_node on every deferred probe (such as tc358762_parse_dt() returning
+-EPROBE_DEFER) and on device unbind.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-b2-panel-v=
+ia-bridge-v2-0-d33db8c0c0b5@kemnade.info?part=3D6
