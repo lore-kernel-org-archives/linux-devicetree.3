@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798485094;
-	b=xA5TGPYE1lBYsVOW5VHBKPooKa2VnKN0ZMH0BhzwcqFJW+kzWqv5EieXGjspkt+z4IsN
-	 3NW3Reym0LMCffeH+vzTAfCN58/CHXWqTtLkadxsV5zMp32NwuKIHOZc2L0W5vk5vbvXC
-	 AH1HZw8xPp8dH64zmsgwSCrTXkccTytim/BrBL1EJicR3nkE2HgSqmcmjwwFRRJfSc/e+
-	 rbx7bZOxD5Vp7l0w9jhqPAHXTlOvFlY+InCU2UPiz/x7L9GDQyi+Z5j84Hl+3/yfRuide
-	 GYmgaK2qyjLoXExYr0CxbtYVSUoYCZRGAOtFquxxJVDQdKDqzpgxZoOAv95pAAaFlDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798485094;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JDyIWmJKJauyOcpIOo/BVCuXmUTZ4WDxnqXZHQAwnqw=;
-	b=V5ZTne84a9/KZSOAQ6OYXqj6hAFODg3gcPJl2xVgomx/tJx/xDjhnPP9Ux1h2F5Z/a7A
-	 bnSm20kEUH0baIcQgrftxHWvQFJ537RMMgZku8QaiMj+NB46f3/DrLD5Y1ADGFlPrSjZR
-	 h51kyRPFTaR91Jagx+2+4tCabAsJS14SNU6jYW3IXB3Z+c7u2DzaB/PdRb4X4pOK0wH30
-	 VzVNpihqocNH7eBD54b9ib5Mj1kRxR2O6Ii7HC/h9MWqqcSDuqok9oFcr25NgPnuru7/O
-	 Sa6FUO6WSqZFVogEGhXqGxqk411FV1Di08eTqqJp2HkDeJh3FPc6JC87hq85O8PDh2w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=adZ69Tvd;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798485782;
+	b=F2pfg3UkyCVyABjG3wv2IJhVDenq58cm4T8vlC37Wf8TPA4XQmsgKehZxR4N67m8hLHo
+	 5ItuXda8gBuOHkPe1TaQcs6OlhG/K3qWY3FndgAdwGAwPdOKpKrOEq7tPgvBc8GjEKBmG
+	 eY0Yq4WUXU1Gu0ThePnHsyF1XpOEFcup1b9TDdghaSDuHKQ2SJH1VcMJDbvPRhECvigLQ
+	 //PdtBeuFtKZ6TjE0MD1dzhJzEvQ7GYiRJucUTDtwEqwoTFCxL3toXPkIG8+Pgp3hact/
+	 xoMKBTwSGgByOdFiB9nRFlrsEtHJKFMBnP2GQxSod55KCIqhH7/RCP8HYfOxAAgZG4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798485782;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=eBtQEm8WPL/+xyyHclL23vqiRs2stVMS163fGoONo10=;
+	b=OFM8GHrrvP6iMPCHUa8XmvvVmCN/tZeu+HtR+KlTCVqToSmumMlLLYsFjDGCwRRBonI1
+	 a67O9r4c62VwGSmdladBzwAXSKmItKKYfrGaJUmymwsRCvJhst7nVDMvMU9Rm01+s6Jof
+	 fjfDYONoh2th1c0dfer4ioFEALfIpFosW7YX13Fs/SVn+hpMo2vYeSnoX8vnbpirsJs43
+	 y5dh8Y4KJyi0Qssly0W6SKt/gF5M+k2am2mPl2D1hoGFgw9kJRyo31RViVhJVJR7m57Uz
+	 R55Q6jcyzGirJSVkGfMloQFMyvLF6jSXkUN1cuFvq6vUIRvFSTO5aj/ch9Hl4o/WIxA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=UP5bDOds;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.16
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013016.outbound.protection.outlook.com [40.107.162.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F36BB606A682
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 19:11:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F36BB606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9EBC606A31F;
+	Mon, 28 Dec 2026 19:23:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9EBC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=adZ69Tvd
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1d6231bbce7so4784522c88.0
-        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 11:11:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798485092; x=1799089892; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JDyIWmJKJauyOcpIOo/BVCuXmUTZ4WDxnqXZHQAwnqw=;
-        b=adZ69Tvd34KcvYat7DxbDubM0KXYigx/377NQICNo4x4cwVPx7d9fFtBLfsM0zZQOK
-         hZaAAcmudxduNhYKVJL/Ftl1oVYY9j2IR68j9xI+YX7SMimdhZjGiD/r8+IpBGvPT/ye
-         aq1icWaK/jqYn580b3lkgDbuis8JRDiqoS60qA3aH8NWdyAvRubK23tQ1Rmaap6/2ZYE
-         u32sDnT5pG2UCPgxG5nSLZS2rVZrQicyJWgyNTSUnQiqqGr8Yl4HwXvYEYL5rbPCQQHM
-         OwvFKwkaDg0i/pbqGf9/DHSVD7wJBLEKt2bcc0S1JEwRTNfd4Le6/pGKWPg6wsE3BFhu
-         CD2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798485092; x=1799089892;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JDyIWmJKJauyOcpIOo/BVCuXmUTZ4WDxnqXZHQAwnqw=;
-        b=Ly6vVyKD0UN/IIs9wN+suxUExCBPJmyXnfsQOhM1XRt1eg331d2EeRBSGPLjAnANXg
-         3OygoztAEqtHrE1htwZu+XXrpAl/FZrWL+jwMZHYMm+KYjFd2f7PjgQYUgMwt6umDZKU
-         ygSGlsPHSTVrKfWY+HedjvhkHWf58boZhiazQwzElXIpMO6gPIOMqfLrQvaKJ+wkzMA/
-         y9fvEaPvhlVNOsUYXqb9MshCIv/184yca40w+Gka8tfymerhJ8fopZ/C6lW+beBcFzA7
-         YZtMCNSUi7c+a3XJYhD8Ig2lY6IYZa7jjssaCD1pRExffBz6Wmh90OPQRt4CIVTMECzY
-         HDSw==
-X-Gm-Message-State: AB4q+uF09H9Od9dWuGEdfAnOYgsVGkJQLZCXviv77JdRK2Tds0z1AxsZ
-	zpvBcENxtOta2kW+V98S2NFJRDCavIr8CQP4DS3PgAIfzzLvcXyCY5emDgSm/WVL
-X-Gm-Gg: AZFdTZfi0FSeV0XgIvXIukoz3tvGsF9M33+FF7yWtsWTxAiRo/fc3VHmmkSjipm68Iu
-	X8J+67l9WNOwB0LShiQbqKdkJQMfoxta0OoTUvKc38LRq3D5uZw5VJRbXTakfso3o0/HcqX8QVw
-	I6pHRThz5zum/u/HKA72J+LCKd4wEDjBORFqc/zduKj+uq+mNQdwIbVHW+iiTuUJeTXW87hJaMZ
-	Uyrd89RKzedHkxGkj4wcI8pe5MXNny7pDmk0I9eZgW50tkPII0kNM2lq96aSabZsPu73wcgUFrZ
-	jY4yC3/WdZm65Fy7gme93dltpHeuhBpo0EAFXcq1+ef7kOEnHk7T7lebfyYRlyf/n8pEt6oFbYS
-	EyWsCdSwv2MJE2KmESmwp+W7YAWe6LX9+g+vy5R7XPZSbdIQjnnsyBTFnNB/bJGKuI2lJO7m2gE
-	bmYLi44oS9m9Yha3KkHbnrM7GMnzDsCbTPOuncdiAXCVkpZBy6ceBNozIdLIl6dYwRB2B06M9nt
-	D5o1R/MK/uVfRSgQGbxqJ5ErdR8njkN5cjsl6c2q29j27F5JLUZnhKDgIRap2e9Weumz/2utwX3
-	LsmrS+xB5A8RAy+8c1pi7rwRWLrMze4PlXDxTHCsPgU9GfZ4RBN9ecUbZ/hHcpt9gC0cji/5PnW
-	NIdJV7yRVxO4NB73OlIsCacKVXmOnKfdMeNhgobLUfXtEwkKlpgfn+CzbbQf/XV1EuIOF5p77B7
-	n0d/rpgUF6Dk/f6gWWIkS7+JshCZQvUs0j4wR5KNQ4XRzvn5w=
-X-Received: by 2002:a05:693c:8809:20b0:38d:1c2:d943 with SMTP id 5a478bee46e88-38d01c2daf6mr19600778eec.29.1798485091770;
-        Mon, 28 Dec 2026 11:11:31 -0800 (PST)
-Received: from suraj-HP-Laptop-15s-fq2xxx.tailee6f87.ts.net ([2402:a00:163:3509:9372:5047:63db:fde8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm109020719eec.24.2026.12.28.11.11.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 11:11:31 -0800 (PST)
-From: Suraj Sonawane <surajsonawane0215@gmail.com>
-To: linux-media@vger.kernel.org
-Cc: devicetree@vger.kernel.org,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=UP5bDOds
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=c2wam0b2LMw9QAnpHhADjHbGi9PePxVLd7Zu7tGFeuFsZCGnJmqC21MWztyzCDkAP8GZIVsNH2swxhNAAkZ9B5y3pojTWoKj2Audjzy2RZXXd1vZAdkhX5FgerX0yKLvkjUCgLvZYOmDJpSjK9D6vZDb3di3PrOiOM1dMF1RM31t/9+BYUPhvPjjjV3VOddYA+SW55irGnlClXdqS2DEarpDwZLRxuHtqMpDfzpYuX0zyNzYP17FRgv9nt7oIfztZIzsYF90RO/djVDTaLkJPux54ifoH73d0XiScMq1JCnx+o8OSENjB2rNfnqWmdOJk/EXP50dzbrkq+qV616Jqg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=eBtQEm8WPL/+xyyHclL23vqiRs2stVMS163fGoONo10=;
+ b=B4od0DGhtWEIU+GujuL7xUWCW2SNPmjmM78GuN/1LEoQX+fO1Ftzo9sJGKkpPWrFvhSy+/aG0eCCgGqHtxf/ockene6n4n9zIXYwjNmPMcJnyac3M8/6mBEWV3FHc2ENCjZKr4C/G2FE9QTD871hZoDH0Snoef0PL26N/NHFIfVpSK0eeS9MclNhFzz68nlP8MFOuAJazj7VGroO/6QllvQ3MpS8L/sfXd7m8vZh3wOzpe3R0pTY1YnGgcuCQIQyWLLa094GsrOxUehZ8MboY7WA4egDNWbmvlUxWdvfvUmOuzDsMpCUqulubUZkjJXMMN1AeL/94CvwCQildy1B2Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=eBtQEm8WPL/+xyyHclL23vqiRs2stVMS163fGoONo10=;
+ b=UP5bDOdsshR44hZyIIs2AuDJswDH8LFlBjfn3Mgb6D5WhC4J3qP1rF6Qf+FYqA0w+WwEHzDivbhpU7r8ilIESf7hmcFfr0/C4TC0rTTfuA9Iv3G5QvrzEl6Adc9k9CNQCAy6GbHp5jC2Ev6hOOFC4tuJ5irqelo9MLlVKzMVyY0EGAMvst2i1maCKARMicG9fE5K5KMCJ/Qe0KL0CAK3N8wXksGH+A/06EcfhKiCuqnvNRQOoFAyXDLOLiUDJZTMrta95k9mDYUvaoM/DL+KfSqmK8upvoNcX/CpcS3qX2ZrDABGW+k7OK46vqsIowbAf9Zb7FvhNOVOBQ0iLaMAWA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
+ by GV2PR04MB12433.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 28 Dec
+ 2026 19:22:55 +0000
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0%4]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 19:22:55 +0000
+From: =?UTF-8?q?=C8=98tefan=20Ghe=C8=9Bu?= <stefan.ghetu@nxp.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	surajsonawane0215@gmail.com
-Subject: [PATCH 3/3] media: i2c: Add SmartSens SC2336 image sensor driver
-Date: Tue, 29 Dec 2026 00:40:01 +0530
-Message-Id: <20261228191001.19030-4-surajsonawane0215@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261228191001.19030-1-surajsonawane0215@gmail.com>
-References: <20261228191001.19030-1-surajsonawane0215@gmail.com>
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	LnxRevLi@nxp.com,
+	=?UTF-8?q?=C8=98tefan=20Ghe=C8=9Bu?= <stefan.ghetu@nxp.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] arm64: dts: imx95-19x19-evk-sof: disable the CM7 remoteproc
+Date: Mon, 28 Dec 2026 21:22:46 +0200
+Message-ID: <20261228192246.25921-1-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: AS4PR10CA0005.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5dc::13) To AM6PR04MB4472.eurprd04.prod.outlook.com
+ (2603:10a6:20b:23::20)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,986 +105,104 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|GV2PR04MB12433:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 94591e3a-8cd7-4cc4-b21d-2939b95ca54c
+request-id: 9666f071-cf1f-485b-6b53-08df6517f919
+X-MS-Office365-Filtering-Correlation-Id: 9666f071-cf1f-485b-6b53-08df6517f919
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|261223233116899003|23010399003|366016|7416014|376014|1800799024|56012099006|11063799006|261009223027099003|18002099003|261102123227099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	uGpqKl0AvPSLAK0CXVxAVop3eHv80bX7Qkwse9QcXA6BBQOgU8GTKzmA6uDlDDnm1OHPs2V62cCk4ghx+8hJkjWgny470Ep3aKZihL0Z8FRkloabp35tLlXoP8DmQQ9ZBzA15sur7ua/ApjwyiFrw/REtW2MmuWL+OOoHBIvIVFM2Bbo19+guNv91O8AE09pvvABW2BkjM6WM1XpLVtO/5hxqwXysmxV/RjNF9SlLiiZBepOHSLy9zT54kT2sNURBOun5pC4bfRFQDFTeb+A/V3EDTMJW0ov9FTHBEpQgH4U6CDyMuDzXZTkIEA1cF/0piYM3m3l/K7HLMfQz2lf86F8feeCG+WVCUHp25uJbtGcTz6cVXYDs+vWoqtMn3KI5hE4ev1vxzanh20bXrnW6gK+jxiVZ8Ay9bn1o5hsMoen5lB9nE5CckGDlurCPXTgpzo5uLtP5+Nzd6ef5/zYfFk8pai/h8nZejaxGsZ8Ig7yIkVuCpJRMV3iBK6MYD4oXk3B/IttbJlTxTYMBsxtivGVogCkSD2z0ylKpqtHD0uwZETqvW1YJ1xVayt3ELNXvPuLjCnJPGVM8xe5LYf5lExHgTDgwxnBRf6Jyq3CNd1QImu4fB/FSgOf03I8x8FcBv+BGE+t8cxjnGr/yZYFvIlSBCbohwcp17fumgZOwKc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(261223233116899003)(23010399003)(366016)(7416014)(376014)(1800799024)(56012099006)(11063799006)(261009223027099003)(18002099003)(261102123227099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?czNnWDlhYkpKQkhTK0MyNzcvbTBwamRwUXJkSExrOUxsRkphVjNPSWpRTHRq?=
+ =?utf-8?B?aFBKb0JVTmF5REQwMkpQZDBjVWdpSGgwZXZhcFQ1TGFiU0xyajFCTDNiV2Rj?=
+ =?utf-8?B?QnJvck40R1JHSHQ1UmtxajdrQlVKK2VUaTRnbm90a1hIZllNYmxWYnVlLzZL?=
+ =?utf-8?B?cFl4b09KVUdOaU1ndmlBY1crOFAvbXNsMzVSZ3FENW0vYW5KMDBESncwNTY4?=
+ =?utf-8?B?bllJTGpoUjI3MVVwbzJNU0FSNVNSa3VDTGRBdkJ6ZGU0QUhqalNlZEJsbnVr?=
+ =?utf-8?B?NEFVUUJJbnlSVlFQa2VGaThvVzZNZWJvNmplMUxoOVVSS0k0ZFo5RFhMMzZC?=
+ =?utf-8?B?TEdXTGtvK213TlZlSm1IeG9hRGRiRXRadEQzUzFCZEw5a1dudDd3Wko0aU9r?=
+ =?utf-8?B?NFNWUjdQdEc2L2o1Rjd0WnE0YmVYRC9BWkhKUzVCRUNuazk0bldneEd2Nmhp?=
+ =?utf-8?B?N202U2xubDYvUjdzUUkwL2VnOG8yTVhGaE9JMGgycnY4eDZLNFRuaUx5N1JP?=
+ =?utf-8?B?N2NST1NzYlJCMFNuWlk2bGZ5OWkwWEc4b3IvRW02TXZMVkxhcVllZmZFQ0Mz?=
+ =?utf-8?B?QnpvWmdzTGprNDJYTE1pYmhZLzZJbXdrQnUrbGlpSlFJeVhsQ0loeEIyeDdl?=
+ =?utf-8?B?dUpwbXJKNWZaSURWSm1jWlhMQmVGS2k4UUQxK21XdXNaSVE3N0EvZTZpMW5n?=
+ =?utf-8?B?NGJCTWlXOFNTUHNFdFpLaDlhcTFLbSsxZCttYXUrVk8vb0drampUNWMzeXZJ?=
+ =?utf-8?B?Z2JhK05rVTRVSkhnQU1UY0tuU3dudEF2VHphbnZqa2FRSVRtOUNIejhLMmxT?=
+ =?utf-8?B?ZUpCZEo2NnVaYnkyQm5nSTlxc2pLc3R1LytpUDVPeGN6U3hhMW82RDE2aEpk?=
+ =?utf-8?B?VkYzYVgwZjc3UTBkckFKS3lLdHFDY3h1QjQvMWZ5dFpLYWFkL3cyNmcwWm90?=
+ =?utf-8?B?MVJZQXJ6YW1GL3l5M0svd2pDbW5hbHdOK1JONE5TdXFibWVyZi9jejJ3UEo3?=
+ =?utf-8?B?eVQ5aTNzTm9jc2RWU3lzektwbHlYRUtnMkZXSTVUN0NPcmg4K1k3MDNCSFlw?=
+ =?utf-8?B?c0N4eFYrVTlkY2lOYi8vbEZKQ1VsY240QnRnTElURGpZL3NKaFVaMnp1N3hI?=
+ =?utf-8?B?dFhWS1R2ejJDY1RpeVcrOXR6YzhOc3ZMTXlDUDhGOHYzbXRoZDMrRTRTN3Va?=
+ =?utf-8?B?VmtubE1kRVFHdi9yLzFjVEJjUGxHYTlwNkgrd0k0b3NHZXROSnp4WkEzQkIy?=
+ =?utf-8?B?STlKQkI1cWZrdzgyNkFkRi92VmVaSTVZUGVJUjFpTUJ1eGtRV1hCNU5QYy9T?=
+ =?utf-8?B?LzFDSXBKbUJzZmFiY1lDckhETGVqVHFXTzgyc1ZqOXdKY2t0MEhyTHlzcmMw?=
+ =?utf-8?B?UWcxUFF0Nkx2VUpFZjFHbE9JTldIQnp6MGJTVnphTHc0ZUUzdUYyRldEWkJN?=
+ =?utf-8?B?NC93OHZnL2MzVFFsK0wyKy9FclQ4eUtWZlYvTmlocy8xS1RtWUwvbHM4M3Zm?=
+ =?utf-8?B?Si9nMm9BTmJla3ZNU3BHWmNBdE9Fbno4MWsvRm95U3dnTXFCd2pmM0I0MHhX?=
+ =?utf-8?B?Y040ZEhVM0dFaCt2U2FEK3Qvc0tobk50UFhBRHZKNzM1a0I3NWFDeStZVTFO?=
+ =?utf-8?B?RHZ1eW1vTXFhRWRWdnFuSXFNUFVhdXlFWkF6SWMrL29ZQUtQOGJkWWJtaG0w?=
+ =?utf-8?B?SkpyTVFZRWEzb1ZpbWlPZk9oR3pCb0FpQ1RLYnZ1bVZyZDBuSm5EeU9SMXN3?=
+ =?utf-8?B?cWlWMDM2Q1hlR2pvVUJ1WC9MZ3VibVFma2Y0UEFmbTlJUGFEaGJOcDF5bEF0?=
+ =?utf-8?B?UENRQXBReFZDeEo4UE9RODhXUXVFcTE4dTVnYkJzcDFpaG1ha2syWit2aC9q?=
+ =?utf-8?B?aXB6M0R1WVBGU0FTdTRxVUttc1pFVXcyS2I2cnZseXV3WUozUUE3NERyVFFV?=
+ =?utf-8?B?d1c1OU96ZFBIMTdDVEMySmRMNHNndVo4YWJYVG1CS2xNc0JwKy8xRXdrc1RY?=
+ =?utf-8?B?SllZdFFFK0ZqRFZ4K1pmVkVWODZkeTM4cE5xK2YvS29PN3g4ZW9NWG5qYnBL?=
+ =?utf-8?B?bHFxYmlwWWhpQ2Z3YXNaUnBGYkErYWJwNEdTeFNzNW1NazJ2TzFpbm9mR3N4?=
+ =?utf-8?B?TWQ3RU53TVgwSnBha3R5ak1yY1Izb3Z2K2pUcjJ6d2t3aVBHT3RMTEVkd3dG?=
+ =?utf-8?B?WDlMd3gxZW1Ed0UwOTh4T2Z1YVR6Y0dhakhBa3QrKyt5Ym54cHM2QW5WUzBr?=
+ =?utf-8?B?VkZBamtqWHRmUU9JbGtLOXFXaVRNRjBGcXh2K1RVbm1aVzhYRVpCbVVRV0ZO?=
+ =?utf-8?B?YUtvVm1WU3RVcGdueVJJK0JrK1JDK3BLc2JSaFpySkZQemI5TU5jZz09?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9666f071-cf1f-485b-6b53-08df6517f919
+X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 19:22:55.1023
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: tx4Q78vwV7DhaMd+Z+GpMoZ5Yq3eJhfrKemc4Xnr+oA8ODFzeE59UkNSELAgt8Jf3LJig5WrOD8sw1YxrWG5sw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB12433
 
-Add a V4L2 subdevice driver for the SmartSens SC2336, a 2 megapixel
-CMOS image sensor with a 2-lane MIPI CSI-2 interface.
+SOF runs on the Cortex-M7, and its node covers the memory at 0x80000000.
+The board now also has a remoteproc node for the same core, which claims
+that memory first, so the SOF driver fails to probe:
 
-The driver supports:
- - 1920x1080 at 30 fps, 10-bit RAW Bayer (SBGGR10)
- - 2 data lanes at 405 Mbps per lane, from a 24 MHz input clock
- - exposure, analogue gain, digital gain and vertical blanking controls
- - horizontal and vertical flip
- - test pattern
- - runtime PM with optional reset and powerdown GPIOs
+  sof-audio-of-imx9 80000000.cm7-cpu: error -EBUSY: can't request region for resource [mem 0x80000000-0x860fffff]
+  sof-audio-of-imx9 80000000.cm7-cpu: failed to probe DSP -16
 
-The driver is based on the Rockchip BSP sc2336 driver. Starting from a
-version of that driver ported to and tested on an i.MX8MM board, rework
-it for current mainline APIs, using the CCI register helpers, the subdev
-active state and the enable_streams and disable_streams operations. The
-register settings are unchanged from the Rockchip driver.
+Disable the remoteproc node in the SOF device tree.
 
-Signed-off-by: Suraj Sonawane <surajsonawane0215@gmail.com>
+Fixes: db8398bb31d7 ("arm64: dts: imx95-19x19-evk: Add CM7 node and related memory nodes")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ștefan Ghețu <stefan.ghetu@nxp.com>
 ---
- MAINTAINERS                |   1 +
- drivers/media/i2c/Kconfig  |  10 +
- drivers/media/i2c/Makefile |   1 +
- drivers/media/i2c/sc2336.c | 901 +++++++++++++++++++++++++++++++++++++
- 4 files changed, 913 insertions(+)
- create mode 100644 drivers/media/i2c/sc2336.c
+ arch/arm64/boot/dts/freescale/imx95-19x19-evk-sof.dts | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index fa25a0e39bfe..ffd84b5c083e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -25888,6 +25888,7 @@ L:	linux-media@vger.kernel.org
- S:	Maintained
- T:	git git://linuxtv.org/media.git
- F:	Documentation/devicetree/bindings/media/i2c/smartsens,sc2336.yaml
-+F:	drivers/media/i2c/sc2336.c
+diff --git a/arch/arm64/boot/dts/freescale/imx95-19x19-evk-sof.dts b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-sof.dts
+index 264703f6eef64..f82be89631fb8 100644
+--- a/arch/arm64/boot/dts/freescale/imx95-19x19-evk-sof.dts
++++ b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-sof.dts
+@@ -48,6 +48,11 @@ sof-sound {
+ 			  "IN1R", "Headset Mic";
+ 	};
  
- SMBDIRECT (RDMA Stream Transport with Read/Write-Offload, MS-SMBD)
- M:	Namjae Jeon <linkinjeon@kernel.org>
-diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
-index 25fca08fcaab..2b31ee4c2a2c 100644
---- a/drivers/media/i2c/Kconfig
-+++ b/drivers/media/i2c/Kconfig
-@@ -912,6 +912,16 @@ config VIDEO_S5KJN5
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called s5kjn5.
- 
-+config VIDEO_SC2336
-+	tristate "SmartSens SC2336 sensor support"
-+	select V4L2_CCI_I2C
-+	help
-+	  This is a Video4Linux2 sensor driver for the SmartSens
-+	  SC2336 2MP 10-bit RAW MIPI CSI-2 camera sensor.
-+
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called sc2336.
-+
- config VIDEO_SONY_STARVIS2
- 	tristate "Sony Starvis 2 sensor support"
- 	depends on GPIOLIB
-diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
-index 338b67feb189..55fc52c5bb0a 100644
---- a/drivers/media/i2c/Makefile
-+++ b/drivers/media/i2c/Makefile
-@@ -148,6 +148,7 @@ obj-$(CONFIG_VIDEO_SAA711X) += saa7115.o
- obj-$(CONFIG_VIDEO_SAA7127) += saa7127.o
- obj-$(CONFIG_VIDEO_SAA717X) += saa717x.o
- obj-$(CONFIG_VIDEO_SAA7185) += saa7185.o
-+obj-$(CONFIG_VIDEO_SC2336) += sc2336.o
- obj-$(CONFIG_VIDEO_SONY_BTF_MPX) += sony-btf-mpx.o
- obj-$(CONFIG_VIDEO_SONY_STARVIS2) += sony-starvis2.o
- obj-$(CONFIG_VIDEO_ST_MIPID02) += st-mipid02.o
-diff --git a/drivers/media/i2c/sc2336.c b/drivers/media/i2c/sc2336.c
-new file mode 100644
-index 000000000000..6accd41bb0d1
---- /dev/null
-+++ b/drivers/media/i2c/sc2336.c
-@@ -0,0 +1,901 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * V4L2 Support for the SC2336
-+ *
-+ * Copyright (C) 2026 Vicharak Computers Pvt. Ltd.
-+ *
-+ * Based on Rockchip sc2336 Camera Driver
-+ * Copyright (C) 2022 Rockchip Electronics Co., Ltd.
-+ */
-+
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/units.h>
-+
-+#include <media/v4l2-cci.h>
-+#include <media/v4l2-common.h>
-+#include <media/v4l2-ctrls.h>
-+#include <media/v4l2-device.h>
-+#include <media/v4l2-fwnode.h>
-+#include <media/v4l2-subdev.h>
-+
-+#define SC2336_XCLK_FREQ		(24 * HZ_PER_MHZ)
-+#define SC2336_LINK_FREQ_405MBPS	202500000ULL
-+#define SC2336_NUM_LANES		2
-+#define SC2336_BITS_PER_SAMPLE		10
-+
-+#define SC2336_REG_MODE_SELECT		CCI_REG8(0x0100)
-+#define SC2336_MODE_STANDBY		0x00
-+#define SC2336_MODE_STREAMING		0x01
-+
-+#define SC2336_REG_SOFTWARE_RESET	CCI_REG8(0x0103)
-+#define SC2336_SOFTWARE_RESET		0x01
-+
-+#define SC2336_REG_CHIP_ID		CCI_REG16(0x3107)
-+#define SC2336_CHIP_ID			0xcb3a
-+
-+#define SC2336_REG_FLIP_MIRROR		CCI_REG8(0x3221)
-+#define SC2336_MIRROR_MASK		(BIT(1) | BIT(2))
-+#define SC2336_FLIP_MASK		(BIT(5) | BIT(6))
-+
-+#define SC2336_REG_VTS			CCI_REG16(0x320e)
-+#define SC2336_VTS_MAX			0x7fff
-+
-+/* Exposure in lines, stored in bits [19:4] of a 24-bit register */
-+#define SC2336_REG_EXPOSURE		CCI_REG24(0x3e00)
-+#define SC2336_EXPOSURE_SHIFT		4
-+#define SC2336_EXPOSURE_MIN		1
-+#define SC2336_EXPOSURE_STEP		1
-+#define SC2336_EXPOSURE_MARGIN		6
-+
-+#define SC2336_REG_DIG_GAIN		CCI_REG8(0x3e06)
-+#define SC2336_REG_DIG_FINE_GAIN	CCI_REG8(0x3e07)
-+#define SC2336_REG_ANA_GAIN		CCI_REG8(0x3e09)
-+
-+/* Digital fine gain in 1/128 steps, must be a multiple of 4 */
-+#define SC2336_DGAIN_MIN		0x80
-+#define SC2336_DGAIN_MAX		0xfc
-+#define SC2336_DGAIN_STEP		4
-+#define SC2336_DGAIN_DEFAULT		0x80
-+
-+#define SC2336_REG_TEST_PATTERN		CCI_REG8(0x4501)
-+#define SC2336_TEST_PATTERN_ENABLE	BIT(3)
-+
-+static const char * const sc2336_supply_names[] = {
-+	"avdd",		/* Analog power */
-+	"dovdd",	/* Digital I/O power */
-+	"dvdd",		/* Digital core power */
-+};
-+
-+#define SC2336_NUM_SUPPLIES ARRAY_SIZE(sc2336_supply_names)
-+
-+struct sc2336_mode {
-+	u32 width;
-+	u32 height;
-+	u32 hts;
-+	u32 vts;
-+	const struct cci_reg_sequence *regs;
-+	unsigned int num_regs;
-+};
-+
-+struct sc2336 {
-+	struct device *dev;
-+	struct regmap *regmap;
-+	struct clk *xclk;
-+	struct gpio_desc *reset_gpio;
-+	struct gpio_desc *powerdown_gpio;
-+	struct regulator_bulk_data supplies[SC2336_NUM_SUPPLIES];
-+
-+	struct v4l2_subdev sd;
-+	struct media_pad pad;
-+
-+	struct v4l2_ctrl_handler ctrl_handler;
-+	struct v4l2_ctrl *link_freq;
-+	struct v4l2_ctrl *pixel_rate;
-+	struct v4l2_ctrl *hblank;
-+	struct v4l2_ctrl *vblank;
-+	struct v4l2_ctrl *exposure;
-+
-+	unsigned int link_freq_index;
-+};
-+
-+static inline struct sc2336 *to_sc2336(struct v4l2_subdev *sd)
-+{
-+	return container_of(sd, struct sc2336, sd);
-+}
-+
-+/* 1920x1080 @ 30 fps, RAW10, 24 MHz input clock, 2 lanes @ 405 Mbps */
-+static const struct cci_reg_sequence sc2336_1920x1080_regs[] = {
-+	{ CCI_REG8(0x36e9), 0x80 },
-+	{ CCI_REG8(0x37f9), 0x80 },
-+	{ CCI_REG8(0x301f), 0x02 },
-+	{ CCI_REG8(0x3106), 0x05 },
-+	{ CCI_REG8(0x320c), 0x08 },
-+	{ CCI_REG8(0x320d), 0xca },
-+	{ CCI_REG8(0x320e), 0x04 },
-+	{ CCI_REG8(0x320f), 0xb0 },
-+	{ CCI_REG8(0x3248), 0x04 },
-+	{ CCI_REG8(0x3249), 0x0b },
-+	{ CCI_REG8(0x3253), 0x08 },
-+	{ CCI_REG8(0x3301), 0x09 },
-+	{ CCI_REG8(0x3302), 0xff },
-+	{ CCI_REG8(0x3303), 0x10 },
-+	{ CCI_REG8(0x3306), 0x68 },
-+	{ CCI_REG8(0x3307), 0x02 },
-+	{ CCI_REG8(0x330a), 0x01 },
-+	{ CCI_REG8(0x330b), 0x18 },
-+	{ CCI_REG8(0x330c), 0x16 },
-+	{ CCI_REG8(0x330d), 0xff },
-+	{ CCI_REG8(0x3318), 0x02 },
-+	{ CCI_REG8(0x3321), 0x0a },
-+	{ CCI_REG8(0x3327), 0x0e },
-+	{ CCI_REG8(0x332b), 0x12 },
-+	{ CCI_REG8(0x3333), 0x10 },
-+	{ CCI_REG8(0x3334), 0x40 },
-+	{ CCI_REG8(0x335e), 0x06 },
-+	{ CCI_REG8(0x335f), 0x0a },
-+	{ CCI_REG8(0x3364), 0x1f },
-+	{ CCI_REG8(0x337c), 0x02 },
-+	{ CCI_REG8(0x337d), 0x0e },
-+	{ CCI_REG8(0x3390), 0x09 },
-+	{ CCI_REG8(0x3391), 0x0f },
-+	{ CCI_REG8(0x3392), 0x1f },
-+	{ CCI_REG8(0x3393), 0x20 },
-+	{ CCI_REG8(0x3394), 0x20 },
-+	{ CCI_REG8(0x3395), 0xff },
-+	{ CCI_REG8(0x33a2), 0x04 },
-+	{ CCI_REG8(0x33b1), 0x80 },
-+	{ CCI_REG8(0x33b2), 0x68 },
-+	{ CCI_REG8(0x33b3), 0x42 },
-+	{ CCI_REG8(0x33f9), 0x78 },
-+	{ CCI_REG8(0x33fb), 0xe0 },
-+	{ CCI_REG8(0x33fc), 0x0f },
-+	{ CCI_REG8(0x33fd), 0x1f },
-+	{ CCI_REG8(0x349f), 0x03 },
-+	{ CCI_REG8(0x34a6), 0x0f },
-+	{ CCI_REG8(0x34a7), 0x1f },
-+	{ CCI_REG8(0x34a8), 0x42 },
-+	{ CCI_REG8(0x34a9), 0x06 },
-+	{ CCI_REG8(0x34aa), 0x01 },
-+	{ CCI_REG8(0x34ab), 0x28 },
-+	{ CCI_REG8(0x34ac), 0x01 },
-+	{ CCI_REG8(0x34ad), 0x90 },
-+	{ CCI_REG8(0x3630), 0xf4 },
-+	{ CCI_REG8(0x3633), 0x22 },
-+	{ CCI_REG8(0x3639), 0xf4 },
-+	{ CCI_REG8(0x363c), 0x47 },
-+	{ CCI_REG8(0x3670), 0x09 },
-+	{ CCI_REG8(0x3674), 0xf4 },
-+	{ CCI_REG8(0x3675), 0xfb },
-+	{ CCI_REG8(0x3676), 0xed },
-+	{ CCI_REG8(0x367c), 0x09 },
-+	{ CCI_REG8(0x367d), 0x0f },
-+	{ CCI_REG8(0x3690), 0x22 },
-+	{ CCI_REG8(0x3691), 0x22 },
-+	{ CCI_REG8(0x3692), 0x22 },
-+	{ CCI_REG8(0x3698), 0x89 },
-+	{ CCI_REG8(0x3699), 0x96 },
-+	{ CCI_REG8(0x369a), 0xd0 },
-+	{ CCI_REG8(0x369b), 0xd0 },
-+	{ CCI_REG8(0x369c), 0x09 },
-+	{ CCI_REG8(0x369d), 0x0f },
-+	{ CCI_REG8(0x36a2), 0x09 },
-+	{ CCI_REG8(0x36a3), 0x0f },
-+	{ CCI_REG8(0x36a4), 0x1f },
-+	{ CCI_REG8(0x36d0), 0x01 },
-+	{ CCI_REG8(0x36ea), 0x09 },
-+	{ CCI_REG8(0x36eb), 0x0c },
-+	{ CCI_REG8(0x36ec), 0x1c },
-+	{ CCI_REG8(0x36ed), 0x28 },
-+	{ CCI_REG8(0x3722), 0xe1 },
-+	{ CCI_REG8(0x3724), 0x41 },
-+	{ CCI_REG8(0x3725), 0xc1 },
-+	{ CCI_REG8(0x3728), 0x20 },
-+	{ CCI_REG8(0x37fa), 0x09 },
-+	{ CCI_REG8(0x37fb), 0x32 },
-+	{ CCI_REG8(0x37fc), 0x11 },
-+	{ CCI_REG8(0x37fd), 0x37 },
-+	{ CCI_REG8(0x3900), 0x0d },
-+	{ CCI_REG8(0x3905), 0x98 },
-+	{ CCI_REG8(0x391b), 0x81 },
-+	{ CCI_REG8(0x391c), 0x10 },
-+	{ CCI_REG8(0x3933), 0x81 },
-+	{ CCI_REG8(0x3934), 0xc5 },
-+	{ CCI_REG8(0x3940), 0x68 },
-+	{ CCI_REG8(0x3941), 0x00 },
-+	{ CCI_REG8(0x3942), 0x01 },
-+	{ CCI_REG8(0x3943), 0xc6 },
-+	{ CCI_REG8(0x3952), 0x02 },
-+	{ CCI_REG8(0x3953), 0x0f },
-+	{ CCI_REG8(0x3e01), 0x4a },
-+	{ CCI_REG8(0x3e02), 0xa0 },
-+	{ CCI_REG8(0x3e08), 0x1f },
-+	{ CCI_REG8(0x3e1b), 0x14 },
-+	{ CCI_REG8(0x440e), 0x02 },
-+	{ CCI_REG8(0x4509), 0x38 },
-+	{ CCI_REG8(0x4819), 0x06 },
-+	{ CCI_REG8(0x481b), 0x03 },
-+	{ CCI_REG8(0x481d), 0x0b },
-+	{ CCI_REG8(0x481f), 0x03 },
-+	{ CCI_REG8(0x4821), 0x08 },
-+	{ CCI_REG8(0x4823), 0x03 },
-+	{ CCI_REG8(0x4825), 0x03 },
-+	{ CCI_REG8(0x4827), 0x03 },
-+	{ CCI_REG8(0x4829), 0x05 },
-+	{ CCI_REG8(0x5799), 0x06 },
-+	{ CCI_REG8(0x5ae0), 0xfe },
-+	{ CCI_REG8(0x5ae1), 0x40 },
-+	{ CCI_REG8(0x5ae2), 0x30 },
-+	{ CCI_REG8(0x5ae3), 0x28 },
-+	{ CCI_REG8(0x5ae4), 0x20 },
-+	{ CCI_REG8(0x5ae5), 0x30 },
-+	{ CCI_REG8(0x5ae6), 0x28 },
-+	{ CCI_REG8(0x5ae7), 0x20 },
-+	{ CCI_REG8(0x5ae8), 0x3c },
-+	{ CCI_REG8(0x5ae9), 0x30 },
-+	{ CCI_REG8(0x5aea), 0x28 },
-+	{ CCI_REG8(0x5aeb), 0x3c },
-+	{ CCI_REG8(0x5aec), 0x30 },
-+	{ CCI_REG8(0x5aed), 0x28 },
-+	{ CCI_REG8(0x5aee), 0xfe },
-+	{ CCI_REG8(0x5aef), 0x40 },
-+	{ CCI_REG8(0x5af4), 0x30 },
-+	{ CCI_REG8(0x5af5), 0x28 },
-+	{ CCI_REG8(0x5af6), 0x20 },
-+	{ CCI_REG8(0x5af7), 0x30 },
-+	{ CCI_REG8(0x5af8), 0x28 },
-+	{ CCI_REG8(0x5af9), 0x20 },
-+	{ CCI_REG8(0x5afa), 0x3c },
-+	{ CCI_REG8(0x5afb), 0x30 },
-+	{ CCI_REG8(0x5afc), 0x28 },
-+	{ CCI_REG8(0x5afd), 0x3c },
-+	{ CCI_REG8(0x5afe), 0x30 },
-+	{ CCI_REG8(0x5aff), 0x28 },
-+	{ CCI_REG8(0x36e9), 0x53 },
-+	{ CCI_REG8(0x37f9), 0x53 },
-+};
-+
-+static const struct sc2336_mode sc2336_modes[] = {
-+	{
-+		.width = 1920,
-+		.height = 1080,
-+		.hts = 2250,
-+		.vts = 1200,
-+		.regs = sc2336_1920x1080_regs,
-+		.num_regs = ARRAY_SIZE(sc2336_1920x1080_regs),
-+	},
-+};
-+
-+static const s64 sc2336_link_freq_menu[] = {
-+	SC2336_LINK_FREQ_405MBPS,
-+};
-+
-+/* Analogue gain of 2^N for a control value of N */
-+static const u8 sc2336_again_regs[] = {
-+	0x00, 0x08, 0x09, 0x0b, 0x0f, 0x1f,
-+};
-+
-+static const char * const sc2336_test_pattern_menu[] = {
-+	"Disabled",
-+	"Horizontal Gradient",
-+};
-+
-+static u64 sc2336_pixel_rate(unsigned int link_freq_index)
-+{
-+	return div_u64(sc2336_link_freq_menu[link_freq_index] * 2 *
-+		       SC2336_NUM_LANES, SC2336_BITS_PER_SAMPLE);
-+}
-+
-+static int sc2336_set_ctrl(struct v4l2_ctrl *ctrl)
-+{
-+	struct sc2336 *sc2336 = container_of(ctrl->handler, struct sc2336,
-+					     ctrl_handler);
-+	struct v4l2_subdev_state *state;
-+	const struct v4l2_mbus_framefmt *format;
-+	s64 exposure_max;
-+	int ret = 0;
-+
-+	state = v4l2_subdev_get_locked_active_state(&sc2336->sd);
-+	format = v4l2_subdev_state_get_format(state, 0);
-+
-+	if (ctrl->id == V4L2_CID_VBLANK) {
-+		exposure_max = format->height + ctrl->val -
-+			       SC2336_EXPOSURE_MARGIN;
-+		ret = __v4l2_ctrl_modify_range(sc2336->exposure,
-+					       sc2336->exposure->minimum,
-+					       exposure_max,
-+					       sc2336->exposure->step,
-+					       exposure_max);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	if (!pm_runtime_get_if_in_use(sc2336->dev))
-+		return 0;
-+
-+	switch (ctrl->id) {
-+	case V4L2_CID_EXPOSURE:
-+		cci_write(sc2336->regmap, SC2336_REG_EXPOSURE,
-+			  ctrl->val << SC2336_EXPOSURE_SHIFT, &ret);
-+		break;
-+	case V4L2_CID_ANALOGUE_GAIN:
-+		cci_write(sc2336->regmap, SC2336_REG_ANA_GAIN,
-+			  sc2336_again_regs[ctrl->val], &ret);
-+		break;
-+	case V4L2_CID_DIGITAL_GAIN:
-+		cci_write(sc2336->regmap, SC2336_REG_DIG_FINE_GAIN,
-+			  ctrl->val, &ret);
-+		break;
-+	case V4L2_CID_VBLANK:
-+		cci_write(sc2336->regmap, SC2336_REG_VTS,
-+			  format->height + ctrl->val, &ret);
-+		break;
-+	case V4L2_CID_HFLIP:
-+		cci_update_bits(sc2336->regmap, SC2336_REG_FLIP_MIRROR,
-+				SC2336_MIRROR_MASK,
-+				ctrl->val ? SC2336_MIRROR_MASK : 0, &ret);
-+		break;
-+	case V4L2_CID_VFLIP:
-+		cci_update_bits(sc2336->regmap, SC2336_REG_FLIP_MIRROR,
-+				SC2336_FLIP_MASK,
-+				ctrl->val ? SC2336_FLIP_MASK : 0, &ret);
-+		break;
-+	case V4L2_CID_TEST_PATTERN:
-+		cci_update_bits(sc2336->regmap, SC2336_REG_TEST_PATTERN,
-+				SC2336_TEST_PATTERN_ENABLE,
-+				ctrl->val ? SC2336_TEST_PATTERN_ENABLE : 0,
-+				&ret);
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		break;
-+	}
-+
-+	pm_runtime_put_autosuspend(sc2336->dev);
-+
-+	return ret;
-+}
-+
-+static const struct v4l2_ctrl_ops sc2336_ctrl_ops = {
-+	.s_ctrl = sc2336_set_ctrl,
-+};
-+
-+static int sc2336_init_controls(struct sc2336 *sc2336)
-+{
-+	struct v4l2_ctrl_handler *hdl = &sc2336->ctrl_handler;
-+	const struct sc2336_mode *mode = &sc2336_modes[0];
-+	struct v4l2_fwnode_device_properties props;
-+	s64 vblank_def, hblank, exposure_max;
-+	u64 pixel_rate;
-+	int ret;
-+
-+	ret = v4l2_fwnode_device_parse(sc2336->dev, &props);
-+	if (ret)
-+		return ret;
-+
-+	v4l2_ctrl_handler_init(hdl, 12);
-+
-+	sc2336->link_freq = v4l2_ctrl_new_int_menu(hdl, NULL,
-+						   V4L2_CID_LINK_FREQ,
-+						   ARRAY_SIZE(sc2336_link_freq_menu) - 1,
-+						   sc2336->link_freq_index,
-+						   sc2336_link_freq_menu);
-+	if (sc2336->link_freq)
-+		sc2336->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+
-+	pixel_rate = sc2336_pixel_rate(sc2336->link_freq_index);
-+	sc2336->pixel_rate = v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_PIXEL_RATE,
-+					       pixel_rate, pixel_rate, 1,
-+					       pixel_rate);
-+
-+	hblank = mode->hts - mode->width;
-+	sc2336->hblank = v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_HBLANK,
-+					   hblank, hblank, 1, hblank);
-+	if (sc2336->hblank)
-+		sc2336->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+
-+	vblank_def = mode->vts - mode->height;
-+	sc2336->vblank = v4l2_ctrl_new_std(hdl, &sc2336_ctrl_ops,
-+					   V4L2_CID_VBLANK, vblank_def,
-+					   SC2336_VTS_MAX - mode->height, 1,
-+					   vblank_def);
-+
-+	exposure_max = mode->vts - SC2336_EXPOSURE_MARGIN;
-+	sc2336->exposure = v4l2_ctrl_new_std(hdl, &sc2336_ctrl_ops,
-+					     V4L2_CID_EXPOSURE,
-+					     SC2336_EXPOSURE_MIN, exposure_max,
-+					     SC2336_EXPOSURE_STEP,
-+					     exposure_max);
-+
-+	v4l2_ctrl_new_std(hdl, &sc2336_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
-+			  0, ARRAY_SIZE(sc2336_again_regs) - 1, 1, 0);
-+
-+	v4l2_ctrl_new_std(hdl, &sc2336_ctrl_ops, V4L2_CID_DIGITAL_GAIN,
-+			  SC2336_DGAIN_MIN, SC2336_DGAIN_MAX,
-+			  SC2336_DGAIN_STEP, SC2336_DGAIN_DEFAULT);
-+
-+	v4l2_ctrl_new_std(hdl, &sc2336_ctrl_ops, V4L2_CID_HFLIP, 0, 1, 1, 0);
-+	v4l2_ctrl_new_std(hdl, &sc2336_ctrl_ops, V4L2_CID_VFLIP, 0, 1, 1, 0);
-+
-+	v4l2_ctrl_new_std_menu_items(hdl, &sc2336_ctrl_ops,
-+				     V4L2_CID_TEST_PATTERN,
-+				     ARRAY_SIZE(sc2336_test_pattern_menu) - 1,
-+				     0, 0, sc2336_test_pattern_menu);
-+
-+	v4l2_ctrl_new_fwnode_properties(hdl, &sc2336_ctrl_ops, &props);
-+
-+	if (hdl->error) {
-+		ret = hdl->error;
-+		v4l2_ctrl_handler_free(hdl);
-+		return ret;
-+	}
-+
-+	sc2336->sd.ctrl_handler = hdl;
-+
-+	return 0;
-+}
-+
-+static void sc2336_update_pad_format(const struct sc2336_mode *mode,
-+				     struct v4l2_mbus_framefmt *fmt)
-+{
-+	fmt->width = mode->width;
-+	fmt->height = mode->height;
-+	fmt->code = MEDIA_BUS_FMT_SBGGR10_1X10;
-+	fmt->field = V4L2_FIELD_NONE;
-+	fmt->colorspace = V4L2_COLORSPACE_RAW;
-+	fmt->ycbcr_enc = V4L2_YCBCR_ENC_601;
-+	fmt->quantization = V4L2_QUANTIZATION_FULL_RANGE;
-+	fmt->xfer_func = V4L2_XFER_FUNC_NONE;
-+}
-+
-+static const struct sc2336_mode *
-+sc2336_find_mode(const struct v4l2_mbus_framefmt *fmt)
-+{
-+	return v4l2_find_nearest_size(sc2336_modes, ARRAY_SIZE(sc2336_modes),
-+				      width, height, fmt->width, fmt->height);
-+}
-+
-+static int sc2336_enable_streams(struct v4l2_subdev *sd,
-+				 struct v4l2_subdev_state *state, u32 pad,
-+				 u64 streams_mask)
-+{
-+	struct sc2336 *sc2336 = to_sc2336(sd);
-+	const struct sc2336_mode *mode;
-+	int ret;
-+
-+	mode = sc2336_find_mode(v4l2_subdev_state_get_format(state, 0));
-+
-+	ret = pm_runtime_resume_and_get(sc2336->dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = cci_write(sc2336->regmap, SC2336_REG_SOFTWARE_RESET,
-+			SC2336_SOFTWARE_RESET, NULL);
-+	if (ret)
-+		goto err_rpm_put;
-+
-+	usleep_range(5000, 6000);
-+
-+	ret = cci_multi_reg_write(sc2336->regmap, mode->regs, mode->num_regs,
-+				  NULL);
-+	if (ret) {
-+		dev_err(sc2336->dev, "failed to write mode registers: %d\n",
-+			ret);
-+		goto err_rpm_put;
-+	}
-+
-+	ret = __v4l2_ctrl_handler_setup(sd->ctrl_handler);
-+	if (ret)
-+		goto err_rpm_put;
-+
-+	/* Wait for the PLL to lock after leaving bypass mode */
-+	usleep_range(5000, 6000);
-+
-+	ret = cci_write(sc2336->regmap, SC2336_REG_MODE_SELECT,
-+			SC2336_MODE_STREAMING, NULL);
-+	if (ret)
-+		goto err_rpm_put;
-+
-+	return 0;
-+
-+err_rpm_put:
-+	pm_runtime_put_autosuspend(sc2336->dev);
-+	return ret;
-+}
-+
-+static int sc2336_disable_streams(struct v4l2_subdev *sd,
-+				  struct v4l2_subdev_state *state, u32 pad,
-+				  u64 streams_mask)
-+{
-+	struct sc2336 *sc2336 = to_sc2336(sd);
-+	int ret;
-+
-+	ret = cci_write(sc2336->regmap, SC2336_REG_MODE_SELECT,
-+			SC2336_MODE_STANDBY, NULL);
-+	if (ret)
-+		dev_err(sc2336->dev, "failed to stop streaming: %d\n", ret);
-+
-+	pm_runtime_put_autosuspend(sc2336->dev);
-+
-+	return ret;
-+}
-+
-+static int sc2336_set_fmt(struct v4l2_subdev *sd,
-+			  const struct v4l2_subdev_client_info *ci,
-+			  struct v4l2_subdev_state *state,
-+			  struct v4l2_subdev_format *fmt)
-+{
-+	struct sc2336 *sc2336 = to_sc2336(sd);
-+	const struct sc2336_mode *mode;
-+	s64 hblank, vblank_def;
-+	int ret;
-+
-+	mode = sc2336_find_mode(&fmt->format);
-+	sc2336_update_pad_format(mode, &fmt->format);
-+	*v4l2_subdev_state_get_format(state, fmt->pad) = fmt->format;
-+
-+	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
-+		return 0;
-+
-+	hblank = mode->hts - mode->width;
-+	ret = __v4l2_ctrl_modify_range(sc2336->hblank, hblank, hblank, 1,
-+				       hblank);
-+	if (ret)
-+		return ret;
-+
-+	vblank_def = mode->vts - mode->height;
-+	ret = __v4l2_ctrl_modify_range(sc2336->vblank, vblank_def,
-+				       SC2336_VTS_MAX - mode->height, 1,
-+				       vblank_def);
-+	if (ret)
-+		return ret;
-+
-+	return __v4l2_ctrl_s_ctrl(sc2336->vblank, vblank_def);
-+}
-+
-+static int sc2336_enum_mbus_code(struct v4l2_subdev *sd,
-+				 struct v4l2_subdev_state *state,
-+				 struct v4l2_subdev_mbus_code_enum *code)
-+{
-+	if (code->index > 0)
-+		return -EINVAL;
-+
-+	code->code = MEDIA_BUS_FMT_SBGGR10_1X10;
-+
-+	return 0;
-+}
-+
-+static int sc2336_enum_frame_size(struct v4l2_subdev *sd,
-+				  struct v4l2_subdev_state *state,
-+				  struct v4l2_subdev_frame_size_enum *fse)
-+{
-+	if (fse->index >= ARRAY_SIZE(sc2336_modes))
-+		return -EINVAL;
-+
-+	if (fse->code != MEDIA_BUS_FMT_SBGGR10_1X10)
-+		return -EINVAL;
-+
-+	fse->min_width = sc2336_modes[fse->index].width;
-+	fse->max_width = fse->min_width;
-+	fse->min_height = sc2336_modes[fse->index].height;
-+	fse->max_height = fse->min_height;
-+
-+	return 0;
-+}
-+
-+static int sc2336_init_state(struct v4l2_subdev *sd,
-+			     struct v4l2_subdev_state *state)
-+{
-+	sc2336_update_pad_format(&sc2336_modes[0],
-+				 v4l2_subdev_state_get_format(state, 0));
-+
-+	return 0;
-+}
-+
-+static const struct v4l2_subdev_video_ops sc2336_video_ops = {
-+	.s_stream = v4l2_subdev_s_stream_helper,
-+};
-+
-+static const struct v4l2_subdev_pad_ops sc2336_pad_ops = {
-+	.enum_mbus_code = sc2336_enum_mbus_code,
-+	.enum_frame_size = sc2336_enum_frame_size,
-+	.get_fmt = v4l2_subdev_get_fmt,
-+	.set_fmt = sc2336_set_fmt,
-+	.enable_streams = sc2336_enable_streams,
-+	.disable_streams = sc2336_disable_streams,
-+};
-+
-+static const struct v4l2_subdev_ops sc2336_subdev_ops = {
-+	.video = &sc2336_video_ops,
-+	.pad = &sc2336_pad_ops,
-+};
-+
-+static const struct v4l2_subdev_internal_ops sc2336_internal_ops = {
-+	.init_state = sc2336_init_state,
-+};
-+
-+static const struct media_entity_operations sc2336_entity_ops = {
-+	.link_validate = v4l2_subdev_link_validate,
-+};
-+
-+static int sc2336_power_on(struct device *dev)
-+{
-+	struct v4l2_subdev *sd = dev_get_drvdata(dev);
-+	struct sc2336 *sc2336 = to_sc2336(sd);
-+	int ret;
-+
-+	ret = regulator_bulk_enable(SC2336_NUM_SUPPLIES, sc2336->supplies);
-+	if (ret) {
-+		dev_err(dev, "failed to enable regulators: %d\n", ret);
-+		return ret;
-+	}
-+
-+	ret = clk_prepare_enable(sc2336->xclk);
-+	if (ret) {
-+		dev_err(dev, "failed to enable clock: %d\n", ret);
-+		goto err_regulators;
-+	}
-+
-+	usleep_range(1000, 2000);
-+
-+	gpiod_set_value_cansleep(sc2336->powerdown_gpio, 0);
-+	gpiod_set_value_cansleep(sc2336->reset_gpio, 0);
-+
-+	usleep_range(10000, 12000);
-+
-+	return 0;
-+
-+err_regulators:
-+	regulator_bulk_disable(SC2336_NUM_SUPPLIES, sc2336->supplies);
-+	return ret;
-+}
-+
-+static int sc2336_power_off(struct device *dev)
-+{
-+	struct v4l2_subdev *sd = dev_get_drvdata(dev);
-+	struct sc2336 *sc2336 = to_sc2336(sd);
-+
-+	gpiod_set_value_cansleep(sc2336->reset_gpio, 1);
-+	gpiod_set_value_cansleep(sc2336->powerdown_gpio, 1);
-+	clk_disable_unprepare(sc2336->xclk);
-+	regulator_bulk_disable(SC2336_NUM_SUPPLIES, sc2336->supplies);
-+
-+	return 0;
-+}
-+
-+static int sc2336_identify_module(struct sc2336 *sc2336)
-+{
-+	u64 chip_id;
-+	int ret;
-+
-+	ret = cci_read(sc2336->regmap, SC2336_REG_CHIP_ID, &chip_id, NULL);
-+	if (ret)
-+		return dev_err_probe(sc2336->dev, ret,
-+				     "failed to read chip id\n");
-+
-+	if (chip_id != SC2336_CHIP_ID)
-+		return dev_err_probe(sc2336->dev, -ENODEV,
-+				     "chip id mismatch: expected 0x%04x, got 0x%04llx\n",
-+				     SC2336_CHIP_ID, chip_id);
-+
-+	return 0;
-+}
-+
-+static int sc2336_parse_fwnode(struct sc2336 *sc2336)
-+{
-+	struct v4l2_fwnode_endpoint bus_cfg = {
-+		.bus_type = V4L2_MBUS_CSI2_DPHY,
++	/* the CM7 and its memory are used by SOF */
++	remoteproc-cm7 {
++		status = "disabled";
 +	};
-+	struct device *dev = sc2336->dev;
-+	struct fwnode_handle *ep;
-+	unsigned long link_freq_bitmap;
-+	int ret;
 +
-+	ep = fwnode_graph_get_endpoint_by_id(dev_fwnode(dev), 0, 0, 0);
-+	if (!ep)
-+		return dev_err_probe(dev, -EPROBE_DEFER,
-+				     "waiting for fwnode graph endpoint\n");
-+
-+	ret = v4l2_fwnode_endpoint_alloc_parse(ep, &bus_cfg);
-+	fwnode_handle_put(ep);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to parse endpoint\n");
-+
-+	if (bus_cfg.bus.mipi_csi2.num_data_lanes != SC2336_NUM_LANES) {
-+		ret = dev_err_probe(dev, -EINVAL,
-+				    "only %u data lanes are supported, got %u\n",
-+				    SC2336_NUM_LANES,
-+				    bus_cfg.bus.mipi_csi2.num_data_lanes);
-+		goto out_free;
-+	}
-+
-+	ret = v4l2_link_freq_to_bitmap(dev, bus_cfg.link_frequencies,
-+				       bus_cfg.nr_of_link_frequencies,
-+				       sc2336_link_freq_menu,
-+				       ARRAY_SIZE(sc2336_link_freq_menu),
-+				       &link_freq_bitmap);
-+	if (ret)
-+		goto out_free;
-+
-+	sc2336->link_freq_index = __ffs(link_freq_bitmap);
-+
-+out_free:
-+	v4l2_fwnode_endpoint_free(&bus_cfg);
-+	return ret;
-+}
-+
-+static int sc2336_get_resources(struct sc2336 *sc2336)
-+{
-+	struct device *dev = sc2336->dev;
-+	unsigned long rate;
-+	unsigned int i;
-+	int ret;
-+
-+	sc2336->xclk = devm_v4l2_sensor_clk_get(dev, NULL);
-+	if (IS_ERR(sc2336->xclk))
-+		return dev_err_probe(dev, PTR_ERR(sc2336->xclk),
-+				     "failed to get clock\n");
-+
-+	rate = clk_get_rate(sc2336->xclk);
-+	if (rate != SC2336_XCLK_FREQ)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "unsupported clock rate %lu Hz\n", rate);
-+
-+	for (i = 0; i < SC2336_NUM_SUPPLIES; i++)
-+		sc2336->supplies[i].supply = sc2336_supply_names[i];
-+
-+	ret = devm_regulator_bulk_get(dev, SC2336_NUM_SUPPLIES,
-+				      sc2336->supplies);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to get regulators\n");
-+
-+	sc2336->reset_gpio = devm_gpiod_get_optional(dev, "reset",
-+						     GPIOD_OUT_HIGH);
-+	if (IS_ERR(sc2336->reset_gpio))
-+		return dev_err_probe(dev, PTR_ERR(sc2336->reset_gpio),
-+				     "failed to get reset gpio\n");
-+
-+	sc2336->powerdown_gpio = devm_gpiod_get_optional(dev, "powerdown",
-+							 GPIOD_OUT_HIGH);
-+	if (IS_ERR(sc2336->powerdown_gpio))
-+		return dev_err_probe(dev, PTR_ERR(sc2336->powerdown_gpio),
-+				     "failed to get powerdown gpio\n");
-+
-+	return 0;
-+}
-+
-+static int sc2336_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct sc2336 *sc2336;
-+	int ret;
-+
-+	sc2336 = devm_kzalloc_obj(dev, *sc2336);
-+	if (!sc2336)
-+		return -ENOMEM;
-+
-+	sc2336->dev = dev;
-+
-+	ret = sc2336_parse_fwnode(sc2336);
-+	if (ret)
-+		return ret;
-+
-+	ret = sc2336_get_resources(sc2336);
-+	if (ret)
-+		return ret;
-+
-+	sc2336->regmap = devm_cci_regmap_init_i2c(client, 16);
-+	if (IS_ERR(sc2336->regmap))
-+		return dev_err_probe(dev, PTR_ERR(sc2336->regmap),
-+				     "failed to init CCI\n");
-+
-+	v4l2_i2c_subdev_init(&sc2336->sd, client, &sc2336_subdev_ops);
-+
-+	ret = sc2336_power_on(dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = sc2336_identify_module(sc2336);
-+	if (ret)
-+		goto err_power_off;
-+
-+	ret = sc2336_init_controls(sc2336);
-+	if (ret) {
-+		dev_err_probe(dev, ret, "failed to init controls\n");
-+		goto err_power_off;
-+	}
-+
-+	sc2336->sd.internal_ops = &sc2336_internal_ops;
-+	sc2336->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
-+	sc2336->sd.entity.ops = &sc2336_entity_ops;
-+	sc2336->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
-+	sc2336->pad.flags = MEDIA_PAD_FL_SOURCE;
-+
-+	ret = media_entity_pads_init(&sc2336->sd.entity, 1, &sc2336->pad);
-+	if (ret) {
-+		dev_err_probe(dev, ret, "failed to init entity pads\n");
-+		goto err_ctrl_free;
-+	}
-+
-+	sc2336->sd.state_lock = sc2336->ctrl_handler.lock;
-+	ret = v4l2_subdev_init_finalize(&sc2336->sd);
-+	if (ret) {
-+		dev_err_probe(dev, ret, "failed to init subdev\n");
-+		goto err_entity_cleanup;
-+	}
-+
-+	pm_runtime_set_active(dev);
-+	pm_runtime_enable(dev);
-+	pm_runtime_set_autosuspend_delay(dev, 1000);
-+	pm_runtime_use_autosuspend(dev);
-+
-+	ret = v4l2_async_register_subdev_sensor(&sc2336->sd);
-+	if (ret) {
-+		dev_err_probe(dev, ret, "failed to register subdev\n");
-+		goto err_rpm;
-+	}
-+
-+	pm_runtime_idle(dev);
-+
-+	return 0;
-+
-+err_rpm:
-+	pm_runtime_dont_use_autosuspend(dev);
-+	pm_runtime_disable(dev);
-+	pm_runtime_set_suspended(dev);
-+	v4l2_subdev_cleanup(&sc2336->sd);
-+err_entity_cleanup:
-+	media_entity_cleanup(&sc2336->sd.entity);
-+err_ctrl_free:
-+	v4l2_ctrl_handler_free(&sc2336->ctrl_handler);
-+err_power_off:
-+	sc2336_power_off(dev);
-+	return ret;
-+}
-+
-+static void sc2336_remove(struct i2c_client *client)
-+{
-+	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-+	struct sc2336 *sc2336 = to_sc2336(sd);
-+
-+	v4l2_async_unregister_subdev(sd);
-+	v4l2_subdev_cleanup(sd);
-+	media_entity_cleanup(&sd->entity);
-+	v4l2_ctrl_handler_free(&sc2336->ctrl_handler);
-+
-+	pm_runtime_dont_use_autosuspend(sc2336->dev);
-+	pm_runtime_disable(sc2336->dev);
-+	if (!pm_runtime_status_suspended(sc2336->dev))
-+		sc2336_power_off(sc2336->dev);
-+	pm_runtime_set_suspended(sc2336->dev);
-+}
-+
-+static DEFINE_RUNTIME_DEV_PM_OPS(sc2336_pm_ops, sc2336_power_off,
-+				 sc2336_power_on, NULL);
-+
-+static const struct of_device_id sc2336_of_match[] = {
-+	{ .compatible = "smartsens,sc2336" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, sc2336_of_match);
-+
-+static struct i2c_driver sc2336_i2c_driver = {
-+	.driver = {
-+		.name = "sc2336",
-+		.pm = pm_ptr(&sc2336_pm_ops),
-+		.of_match_table = sc2336_of_match,
-+	},
-+	.probe = sc2336_probe,
-+	.remove = sc2336_remove,
-+};
-+module_i2c_driver(sc2336_i2c_driver);
-+
-+MODULE_AUTHOR("Suraj Sonawane <surajsonawane0215@gmail.com>");
-+MODULE_DESCRIPTION("SmartSens SC2336 image sensor driver");
-+MODULE_LICENSE("GPL");
+ 	sound-wm8962 {
+ 		status = "disabled";
+ 	};
 -- 
-2.34.1
+2.53.0
 
