@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798433159;
-	b=tKGx5jc+EdIZC7X80JAZATnlCV6UgxZK2XmwhM7XcwW1I3TZkaWHE/I4MxBuGpFWm8gn
-	 LiW5l7FhUP4qiR3j+QfQKAipOsSxMeIfo0PMic4LY8q2AgEqMDYX2NqwdhEeane2vGoP0
-	 7TlDUadqPbveuIHcm53qzSPTq4Wr7plhf7QbUVsVLNdbMujPBupMrfikHBun5i18xiR99
-	 j83QTAD0I7P614276mqYQtzj+rt0qIDnKyPYfotuiExRJNcmvOz+VXKfDk11ct2sEh1As
-	 hFfS22bmgXEiNiaK1LVlKBujk9pBYd42/5TVDeYyOr4vWJQsjwX9MQ+MVaogaGDMZDQ==
+	t=1798434705;
+	b=3CbSJUmsVzWamkrOOqcEQfpm1X+B8uR+UirrJLOUF7g82WxXjmEUtOvdfYep78b6bQv7
+	 +oXCjAC8FHSb6Z1qqrjs4FR1kjOUtW7rZEYx3xmxx3zWegTONybYtTBRA0v9W5H8u6s4y
+	 UdWWACmHLYFEDaXj4PoCBhpr0/5AjqcpvgJEan8x2wruvc7koD3M/J7S9eaK36BGNbsZi
+	 HrpfSJ3Zm/tihS4WR44pketvm8PsyLu94d1fxCfLJJQt4uWhwBCSf+XW56ImO6bt0nvXN
+	 ArIPQr2p5lfD2mGl6QcXiEeM3by8CReqB9dr8GzWZSmMcFZ6HsQDImxWRniuRX/fgag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798433159;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pw2ClUn8DKWyqFO46bhSlOjS3fPydcYVJd/yPFmm4iE=;
-	b=P+cHC3P5Kzair50wjvaZ+uDcxeZf7TU5+EUggZhInNKLJfPPCvE5nHMsB6wcLd9AiIRQ
-	 H82KmDooMN/isWed7jReke7xPQdhnPm02RMHmwwDVwAHcuQDzAH3FLA+6Tj5KCPSVugGm
-	 WYuHjzNrpjuSTwjQEhLd6vume6XqhPBh2VbUifOzMcfb3NM+ck6xwE/7S97lfpfI6h8OW
-	 9BwAxnChIXGsXVfFnExglNjNTDU3bznuLRUvTOqoVsZsO6RpQy4hw2imcLvtu8HAx549w
-	 52RM3AAfkzhStx9rIjXpmz+FDIUOtLcMcjqKYGDqtyqVu6P+aDu6d94U5yXnOCKU+dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798434705;
+	h=DMARC-Filter:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=CxRQFPnkOkZL2modfAKyiZeM8D8usftBfK9Bu11vTas=;
+	b=EaHkw/woA9L72IgLPplagzJYNlYINBakREq8YflCSXFJzQ9eNMdwO15y8rRJLOMLU3hw
+	 vMmkPpDNT7CfDQfT88etVEJPGainmEbpxnxE8EYKDeVMZPIGU18lPBLoR9kd7Glr0q/zN
+	 vbEELEvciVo6fR2Er5TeqagG+4/7Y4MT2EPiMD1CRo45aBeMkVFmbYRdik2P4FNqS2xD2
+	 idof8psFqh55+2fs0omNTGcZilx2A8iQELuofqjQtTQqiL4IG177YCX6uOba7y6dEJx1Q
+	 poIZFoCY8kRGAWsoy1KAn7el5xBLuxNXe+uX4LLroeCZUdNmgxv4880pYftXchxiUNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWmotlKV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	arc=none smtp.remote-ip=64.106.246.77
+Received: from mailsc.amlogic.com (unknown [64.106.246.77])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC89C606A31F
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 04:45:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWmotlKV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80BD01F000D9;
-	Mon, 28 Dec 2026 04:45:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798433159;
-	bh=pw2ClUn8DKWyqFO46bhSlOjS3fPydcYVJd/yPFmm4iE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RWmotlKVGkrDOXmhq/n0oECyLzrGFGSs9QOa65qPjQQ8pQkb0/sHTCee42EPav9h8
-	 Jtjg4ggcGr7vrvMgyT2IpjN1Fo5Z8ba+TQIKHyXmm9weLQUaBQkLY7TWVsr7ZG/kyg
-	 Klp6F2ygqokxOFIVI07gOfxHc76FmfwVFoImOOtyON0HhnpEYhd46yqLJyRddrK5Fw
-	 ahtn09flv1pNVAR3o83HBkTuBaue1CrGbZnFuuHUlr741ONrZugpvo01X0mOMMr+v5
-	 RQmjo0UWOLEOuoJuT1dJjYOIvNtL9zjYlvHq1qU2KTUaTm7NGdfS5y4UjEunrzUkxi
-	 QeJq7s7T47tow==
-Message-ID: <sashiko-outbox-289979@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] regulator: isl6271a: add DT support, mask readback,
- keep slew rate
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xingjian Du" <xingjian.du97@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261227-b4-series-2-isl6271a-v1-2-5854436b4ab5@gmail.com>
-References: <20261227-b4-series-2-isl6271a-v1-0-5854436b4ab5@gmail.com>
- <20261227-b4-series-2-isl6271a-v1-2-5854436b4ab5@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5116606A31F;
+	Mon, 28 Dec 2026 05:11:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5116606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sun, 27 Dec
+ 2026 21:11:33 -0800
+From: Cheng Li <cheng.li@amlogic.com>
+To: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
+	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+	<khilman@baylibre.com>, <jbrunet@baylibre.com>,
+	<martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
+	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
+	<simona@ffwll.ch>
+CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>
+Subject: [PATCH v2 1/6] dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
+Date: Mon, 28 Dec 2026 05:11:10 +0000
+Message-ID: <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
+References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,50 +58,149 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 04:45:59 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] regulator: isl6271a: missing Fixes tag for get_voltage_sel()
-  mask regression
---
+From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 
-commit 7a098a6607d547770cf2cf6b53ec21f248e2d7fa
-Author: Xingjian Du <xingjian.du97@gmail.com>
+Amlogic Meson SoCs embed a Composite Video Baseband Signal DAC. Add the
+bindings for this IP.
 
-> regulator: isl6271a: add DT support, mask readback, keep slew rate
->
-> The ISL6271A driver previously only supported legacy board-file platform
-> data, which has been removed for PXA27x machines such as the Sharp
-> Zaurus SL-Cxx00 series. Add Device Tree matching (isil,isl6271a) with
-> regulator subnode names (core-buck, ldo1, ldo2), and fix register
-> handling and probing for reliable DVFS:
->
-> - Mask the readback value in isl6271a_get_voltage_sel() with 0x0f. Per
->   the ISL6271A datasheet, bits 3:0 hold the 4-bit voltage DAC code while
->   bits 5:4 hold the slew-rate setting. On Zaurus hardware the chip reads
->   back 0x1a (1.35 V with 1 mV/us slew rate), which exceeds n_voltages
->   (16) if left unmasked.
-> - Preserve bits D5:D4 =3D 01 (0x10, 1 mV/us default slew rate) when
->   writing the voltage selector byte in isl6271a_set_voltage_sel(),
->   rather than clearing them to 00 (0.5 mV/us).
-> - Set ramp_delay =3D 500 (500 uV/us, a 2x safety margin over the 1 mV/us
->   nominal slew rate) on Core Buck so the regulator core waits for the
->   core rail to settle before cpufreq-dt raises the CPU frequency.
-> - Check that the chip responds over I2C with an initial
->   i2c_smbus_read_byte() in probe(), and log isl_rd[i].name via
->   dev_err_probe() instead of dereferencing i2c_client_get_device_id(),
->   which can be NULL on Device Tree probes.
->
-> Signed-off-by: Xingjian Du <xingjian.du97@gmail.com>
+The VDAC clock is part of the VPU clock tree and is currently managed
+by the DRM CVBS encoder through the VPU node, so this binding does not
+describe a clock for the PHY.
 
-[Severity: Low]
-Masking the readback value in isl6271a_get_voltage_sel() fixes a regression
-where the 0xf mask was dropped during the conversion to get_voltage_sel().
-Should this include:
+Also declare the compatible for the S4 SoC, which shares the same
+programming interface.
 
-  Fixes: a9b2899b9dee ("regulator: isl6271a: Convert to get_voltage_sel")
+Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Signed-off-by: Cheng Li <cheng.li@amlogic.com>
+---
+ .../bindings/phy/amlogic,meson-cvbs-dac.yaml       | 90 ++++++++++++++++++++++
+ .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  |  9 +++
+ 2 files changed, 99 insertions(+)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-b4-series-=
-2-isl6271a-v1-0-5854436b4ab5@gmail.com?part=3D2
+diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+new file mode 100644
+index 0000000000000..e759890563f0c
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+@@ -0,0 +1,90 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++# Copyright (C) 2026 Amlogic, Inc. All rights reserved
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/amlogic,meson-cvbs-dac.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Amlogic Meson Composite Video Baseband Signal DAC
++
++maintainers:
++  - Martin Blumenstingl <martin.blumenstingl@googlemail.com>
++
++description: |+
++  On Meson8 and Meson8b SoCs the CVBS DAC node should be the child of a
++  syscon node with the required property:
++
++  compatible = "amlogic,meson-hhi-sysctrl", "simple-mfd", "syscon"
++
++  On GXBB, GXL, GXM and G12A SoCs the CVBS DAC node is the child of a
++  syscon node with the required property:
++
++  compatible = "amlogic,meson-gx-hhi-sysctrl", "simple-mfd", "syscon"
++
++  Refer to the bindings described in
++  Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
++
++  On S4 the CVBS DAC registers are located in the ANACTRL register area
++  which is not modeled as a syscon. The CVBS DAC node is then a standalone
++  node with its own reg property describing the VDAC registers.
++
++properties:
++  $nodename:
++    pattern: "^video-dac@[0-9a-f]+$"
++
++  compatible:
++    items:
++      - enum:
++          - amlogic,meson8-cvbs-dac
++          - amlogic,meson8b-cvbs-dac
++          - amlogic,meson-gxbb-cvbs-dac
++          - amlogic,meson-gxl-cvbs-dac
++          - amlogic,meson-g12a-cvbs-dac
++          - amlogic,meson-s4-cvbs-dac
++      - const: amlogic,meson-cvbs-dac
++
++  reg:
++    maxItems: 1
++
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    items:
++      - const: cvbs_trimming
++
++  "#phy-cells":
++    const: 0
++
++required:
++  - compatible
++  - reg
++  - "#phy-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    video-dac@2f4 {
++      compatible = "amlogic,meson8-cvbs-dac", "amlogic,meson-cvbs-dac";
++      reg = <0x2f4 0x8>;
++
++      #phy-cells = <0>;
++
++      nvmem-cells = <&cvbs_trimming>;
++      nvmem-cell-names = "cvbs_trimming";
++    };
++  - |
++    video-dac@2ec {
++      compatible = "amlogic,meson-g12a-cvbs-dac", "amlogic,meson-cvbs-dac";
++      reg = <0x2ec 0x8>;
++
++      #phy-cells = <0>;
++    };
++  - |
++    video-dac@82c0 {
++      compatible = "amlogic,meson-s4-cvbs-dac", "amlogic,meson-cvbs-dac";
++      reg = <0x82c0 0x8>;
++
++      #phy-cells = <0>;
++    };
+diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+index f3a85c67ce8a8..0285ac1dad891 100644
+--- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
++++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+@@ -24,9 +24,18 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 1
++
+   clock-controller:
+     type: object
+ 
++  video-dac:
++    $ref: /schemas/phy/amlogic,meson-cvbs-dac.yaml#
++
+   power-controller:
+     $ref: /schemas/power/amlogic,meson-ee-pwrc.yaml
+ 
+
+-- 
+2.49.0
