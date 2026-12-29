@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798529614;
-	b=USDkFOkMi2jpN/ojmS2bllN/GjZNME2lNw++Pf1D3kjzg+LuCiU7Lzcwb+Imxi9VT5/h
-	 GDM7rlZuEZRc5cMfuByRq/wwFB5E2yfjAfXlkNbXXjZNku0HhTmAZUEjqfj/uMW17Seb8
-	 tcRYmvN7iD9C7dkFDBhU1aBhJqkzrVAt9iyDEFAjP5KKcxGwk0vmBV9vMJosNItVIrqv9
-	 dkOiYjp1lzLXb3wtwVU9PoMHJX/zRGGSHEvncwOURTXk0DrXpOOpMw9Gh+YUS++seRWQJ
-	 MRGCY+zhjNfYfPHcMSP1tOIA0APHPvMmy9vLLUMmh+FrMVxE8BPQwhqpmCnlJh/2/IA==
+	t=1798529701;
+	b=d5fGf4MIdsUbm/xot2oAEq//RGarzHpTdjjgpiYtiLbIwZN3hwMX7dbiVkTUD/4vSvAO
+	 AbwZZV3XKyYFDlwo2HDNib3dtd7gs2aTy5AqQc9cCsGWxk8Q64Pwq8uBza7QftWoQEK+3
+	 OSf3IH0vgr4fObT8TSisPXrhMeJQ0Si4Qjr0rflzCK4MfyVukwj/PB8157YNGO0bQHq+u
+	 OyPunl51C1P3k43DKKtjVS4SrR0loFHznJ05uwHFLxF0dEz1LZP3vNIVL92SP2dn/Lo8k
+	 1r+G0Q6oxGWtGBPT2Lrp5w4cpJE40/jLvq9UAcICwznN8bxSLzV3CW0nVXDzy74H7fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798529614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798529701;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Vm1Ml5sXHUQ7NV0Smctg+hyB/F9wfORyWCf/LfJonm0=;
-	b=tL3NzTtLoZDjDfB9ZCumwLe7ywlP82C+Z/le9ghnfDMx3dHfdP/7ne5IVMvjDUjtPxSR
-	 iwizfpzCTrYBXx/4hOr/P8gRA+/Ze3MRnCUyK87Kgx/flJXauhraT6/qvYKyGyEUMFAVi
-	 pLDceqGV4ntg76mtgBBtl97kS5CiRSue7J5zsVGYu3mLIwMo6SFNgTzpqomkqjHz4l6bN
-	 vWbxzF3hLxfoZdDAWZBIjhteQDbO63/qkFu9ZJ5j7tB6K4L42klKybK8bOH8ysCS1Duuw
-	 yz6oRsdgaLr5PAF+QmT6g8NxGOjPCrSlxPwnD1P7eU+34PK+wEZapzqHCMv0pWtlp0A==
+	bh=Y+nVlzx0WvkRYoXj9Z6TmBaShKmfWI429fVRbL9+tkE=;
+	b=XADEwwTp3GOxaBd0Mk6wWmpR6vOwV+affupl7GzqVALDutMcwLTIqOLhJ+SngZqE9zIH
+	 tS5pGjd3E+PDGhFzgyYvm0dqkli7jnTRMS3QxlxuUeHCahRE2gusULcEtA+KUqG6CnsUb
+	 suLgvIAsHPpEM8KKekZkZ+LqCVuGRoKm8nWNEbEnetQF/UX3bXX+C4nA9gvEIS7OMfyw/
+	 HV+Lo2WhMuaANHnotZQM8ulcJWfXVGqDVHhpzNWeFhxh2Jx5nputVqOU1X9vMywyDYU4H
+	 Q+5W810fyYpbdTI9bQqwAQo6osyegS6nZV7+ScOHWxiGNaGGopus7mrEkTRUVdxptlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xubu4gxA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4eJTsDk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD1C606A31F;
-	Tue, 29 Dec 2026 07:33:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F1E606A31F;
+	Tue, 29 Dec 2026 07:35:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xubu4gxA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 957361F000D9;
-	Tue, 29 Dec 2026 07:33:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4eJTsDk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6F651F000D9;
+	Tue, 29 Dec 2026 07:34:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798529614;
-	bh=Vm1Ml5sXHUQ7NV0Smctg+hyB/F9wfORyWCf/LfJonm0=;
+	s=k20260515; t=1798529700;
+	bh=Y+nVlzx0WvkRYoXj9Z6TmBaShKmfWI429fVRbL9+tkE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Xubu4gxAhb3Gxl5RWhltMgmEbdvnNGFRLbYrw7/tuLuSF7JTU5jmob7OUmNvTMB3G
-	 uNwa/q8ZvFPv0aeiE7dwz+/Jl0UyWFuLNh74z43A3xL1ZUt5auUAhQdi03p0ItuFzH
-	 463jqJOaBvLgR5tBdoEI2tV2eA/KxsoF/Qfh0SCyfguP95wg3L/2DJQvhj8BP1Gqey
-	 nSh4tUKQ25dpgUs6vwdklk73/9DwWmaTKsweJ6LfTqGm5qcX7ZQ/f1TtwCAICaK5no
-	 pFBUqlemH0DD2yrOYU1pyXyr80uIK89i6sHSE24ij9CHwbCMuVirFzDq/Rttm6hqOx
-	 obkBsvQNmzlBA==
-Message-ID: <c00d6d5d-4d9f-4a84-bfea-2d519d83863e@kernel.org>
-Date: Tue, 29 Dec 2026 08:33:25 +0100
+	b=B4eJTsDkAog8hw9qvwXF0tze+kseB+tCFheIfdtH1ezdgn/a/tlEGf33mICUBI5x3
+	 cf1Lm3umpI053e8l9zdRkDr75uhoUT1MKcZZ+o7jBfVDbeh6w2Pbwj+ne/dNutNFmj
+	 bllEVzA1g7nk7e74RONqQQLQa2ptQ00+v1tN2/n8lDDXjueKrS2I7lGwcTcXg4XIj3
+	 S3wmx2pL9lKrW3cu+rTfqoFr1pIJxYbPDYqtbR+0S0Bd4VNHO9tkxh2EPlnBhT+e58
+	 k3MxBhFMuDtpocNv3W+nDLjtKiTmTGnRrF3Gqfh8xxmd/ofr3OARu3geMG7j7dfyLf
+	 P0iMFa/08g/+g==
+Message-ID: <0db9a672-6590-4023-86b8-caf04e461492@kernel.org>
+Date: Tue, 29 Dec 2026 08:34:54 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,20 +52,16 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] arm64: defconfig: Enable Anapass ANA38407 panel
- driver
-To: nacht@dxdmail.cc, Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+Subject: Re: [PATCH v2 1/2] arm64: defconfig: Enable Novatek NT37802 panel
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
- <20261225-gts9wifi-enable-display-v2-4-9753842637b4@dxdmail.cc>
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20261224-b4-jshekhar-maili-dcp-enable-v2-0-f984855a485d@oss.qualcomm.com>
+ <20261224-b4-jshekhar-maili-dcp-enable-v2-1-f984855a485d@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -111,18 +107,18 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261225-gts9wifi-enable-display-v2-4-9753842637b4@dxdmail.cc>
+In-Reply-To: <20261224-b4-jshekhar-maili-dcp-enable-v2-1-f984855a485d@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 25/12/2026 13:26, Nizat Mikayilli via B4 Relay wrote:
-> From: Nizat Mikayilli <nacht@dxdmail.cc>
-> 
-> The SM8550-based Samsung Galaxy Tab S9 Wi-Fi uses a panel with the
+On 24/12/2026 08:03, Jayant Shekhar wrote:
+> Enable the Novatek NT37802 panel driver as a module in arm64
+> defconfig for use by the Maili MTP DCP display.
 
-"Qualcomm SM8550-based..."
-You are changing defconfig for all platforms, not an only one
-vendor-specific.
+Samsung Maili? Why half of defconfig patches from Qualcomm are so
+one-vendor oriented? Understand finally that you work in a community
+with all other vendors.
+
 
 Best regards,
 Krzysztof
