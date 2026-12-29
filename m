@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561191;
-	b=U5wPMJdVYLXhkvraa+8mvgVShrcqsUq2Xe6CiznG20nB1SS5otwHZQZo/v+dnjj/xBiz
-	 5HFyJWx/OQg6pit8BtXexGUCEcN2IhkMgZ1xZvGtUvE2NGALceQFF8KY216U7kwKtR2Xv
-	 zH5O3z1/PqxHmLduuF7wMqHKbUTYH7A7SMGaNECFObxYvxy2PmFVcBrXGdaEOk3IpJlzL
-	 7CftjctinFIlgl7NBkuaVsn9e50A12nSzX1XuXc6amXbbgbB/1Gy0FMdxVCHSHcXh5pCB
-	 yQEfjR9a6uCDvkZIqo6A7K/bHT/qBdoznA853Im0a6Vo659/E6FFDC3AQm9PM5uWTNA==
+	t=1798561199;
+	b=p25fN5ht7IXrgB/6a3yvxbPSJ2hGAaAFLlWA4B/RcPJokOYFh/kMkQ/bst/gU/+lxhOw
+	 UlfOG1gjwKdcPw3ZXXaJU7lWPLj23PSx+JWv8WE4kbHxbIC/5TPiNEfeXJY94134EKlRQ
+	 d1KUFqRkFF+eQpd2dph63YRlWEiB7lBhVN4gxO0elR1wqzxWgDSM51jdK+5Y+C3DGTlsU
+	 TI2zaOqSyRTDK2Qm2SmVXtbvZAn8gze7YJsQNrl/hwpuqp2zVLFFE8D3H/jx1vHCQuBNy
+	 4ALf244e4TLqClVacuiIzNC+UlOoA/jFGZ0gkHH9h8HmISvPg0kh12K40/1f8WL+m+g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561199;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DmKtHGrKgoCXjEEEmy68sW0fUngm0r63F7XBLVaZBPc=;
-	b=qD0MWfExJJU5Nc1vXriJ60XqLiS2bOV184SQCgy25d7F9drD8aNHhr9J5xAwIgvDEwpd
-	 fXKPaPrNC9dYVpRzuc3hKHUW8dLeKPLePmAfdHLr/gIZ1JHXGGcKCGZJ93Vc9rpmk76ag
-	 Mx9t0DHauq6ZHT7isOhi2h7ejZcyRTmyyr1s+hK7Je2By/+buUgsw/mEBGad3MfCPsULR
-	 CBVEI23MghUqgfhS+d71J1oMABMiNAAKx3ykiHy/Oi9+0vOB/BMNqaQNHbq0RSJJ7Hljw
-	 DFuWMOPtKC/WBCj7Js1xLTKdIelo9KYtlh2KThY3TpLpIeAAc19s3In6mddnAjnberQ==
+	bh=h1oRXwkYC4/BeSnu1/HrmGoaSy4mgh4duCoilIslmWo=;
+	b=nz/obDw+1dmXkeG2dvCOsASUDQEgBCMkF+hWVhSojN6OiGt4aBxTlSWnCHaRBFQgazVg
+	 YoBQ9lr15sy0XgDN6JLywDzDFWiLeBQL/EdWN1fm8dGrebTWe6zORytpavX1ft+OtArbY
+	 2xjPBtz6D91hv6rzVh9ArQlMc9jbUKERy9Ze06Pcp+aM4fr8IrqtB1nIceqrZr4o5Aibo
+	 SYI6ACgBtjLsq+CqKU3gOfUg760i+wnfows/sUiAbga1qcmAW1G2K0/EIR85qhx2dfeIK
+	 nZ7iofxDnbMqU117XNc7fMjWqoJOlBM+NSqf75fdcxl0y/cr/nftv+LiMfGU+sAo+5g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OVZ/rW+4";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8sTuWnP;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE9F60707D9;
-	Tue, 29 Dec 2026 16:19:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1431E606B54F;
+	Tue, 29 Dec 2026 16:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVZ/rW+4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8sTuWnP
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561191;
-	b=FbmEpTJWr4EWMzuBg86NQ0xLWgMlv+5652Bq4As9ntm06sfEjr35qKRPO1KBxDe/eLlF
-	 fFTk3H8hzu+ZzUaZnt2rtZL05w84Jo5NOMfDe3MdbCuhvNDYuhRUKa9V//XP4rW+gLX9B
-	 Xx45fsPLN+DgWBajAr68ak0Q9uG3dgfhfS5hq3kN4Q3k4cDqOLCLBA52H5F1XgHnxBC89
-	 7mOG6KgGObt3+WXQUzjF5yW4rnKuYKdCjwag3Na+9aep+WVTH6mpVyZuw/vfgjGMgmwBG
-	 hI/3gFo2REvO2i6JtcrwtXCS0kY7AmvErWuyCihhoXSR86nP/3Ob9GCJGk2Dnme6dpA==
+	t=1798561198;
+	b=lFJR8rck1ZGMRgKBly8GWICa4UXS3ZEEhGUO7xxVdnAo0YQf2lmdlOM9RV2Y6yfbdE+0
+	 1svC4qtVtlTi18CXXhgSzt3WFtuPnpK98vybvoSF1dblb09nun3GE5sF+RRZk4SEO94DV
+	 tMC+z2IE79byYPlgx6KB7yaPSPzDdQMdySggUwyPmxZt4/ZCIR1TjHoAiS0b5eRPuYSg0
+	 qqNcF3QKz6EaxCYVv9PMxtkY2mk8+dPL340IeAfpdNvNhValXWPAALlf/33z3nKGgrCz4
+	 m2GFepRLUlJtuchFiXVrPA3dinUtPe4EU4CkrZvQDdDNbx4ZmtYx5adrXqUovLYfuTA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561191;
+	c=relaxed/relaxed; t=1798561198;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DmKtHGrKgoCXjEEEmy68sW0fUngm0r63F7XBLVaZBPc=;
-	b=Qu5SAI/+8YwQlisCGLaNUR1HjuRzynutvEgRoxu7HdAeVfnlcJxA+2k0/ooMvfp78KRo
-	 yeAW+1XWUyELcjRdVc29mt3E+Cy9CTmQpWqNKVdWmflURC8gynD9t0FgZj+WiDJrEjAzU
-	 8VJqZ/tFdPnU+ZnssQpIYs96pjyyZ/gr9sK3ZiUwyFfYh1uKwkvlwM1nfKItQDf0m+WLm
-	 QRrznBOukqF9WH6LL6GJmA6mOsmJ4c3VXJNgAHaSt3X7WQCPOBW36ICAYjfacwNu1F/OG
-	 bEdxlh9kQgp0heks/qO36BGjh6BznrUTNWSmARDthZocv0c8Da2O3u9wnzXVXXraxyw==
+	bh=h1oRXwkYC4/BeSnu1/HrmGoaSy4mgh4duCoilIslmWo=;
+	b=m7FSwR/HrYtt2DAJC3UIRBojaFKQkLP3Wt4zNERhfuH50/HzUGKnKHOb3s6IjSzVmHsL
+	 pj7MF23evmzYVAepkqXCWQNZocoHB4xUd9zkqOR3pWSHy78NMQzcESK7gFT7yJV0f8vDd
+	 Dg6C//JcRG0qyiDAvxYmYR8zhNHgT0ep/HUnma6Eu00DP00HfX2dklM4A4ehA+kR42QCN
+	 yJNZfkCJ2GSwZ+qCCvOQXN//Cs96aHv9NXG3y2Gi2mZeFTxSsupLL5o/9iImoBqzRFMwz
+	 gWK3TPlXv0zVmjcaTLt+YI2pxGAPuDvEMNUiO8Mvpz1ohYwKmjdATdP3RnrLpMqNvrg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B6C9A1F02830;
-	Tue, 29 Dec 2026 16:19:43 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 780DA1F0182C;
+	Tue, 29 Dec 2026 16:19:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561191;
-	bh=DmKtHGrKgoCXjEEEmy68sW0fUngm0r63F7XBLVaZBPc=;
+	s=k20260515; t=1798561198;
+	bh=h1oRXwkYC4/BeSnu1/HrmGoaSy4mgh4duCoilIslmWo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OVZ/rW+4Hke2mpHttvnCyUT8fPQsv+jX7ParBXuYfuTyjnJGKxn64LHG/caljSGIG
-	 Wnt3xd/0knYEQmmBb3yVL7hKgtYEXOmMnszrMsqUe6NgHB2zQvlOUhOUVqgRyaHMw5
-	 7ISAncQi/hT7B5eJwoUCJ+6h5vmpBIGt9xb7+66wZtRMHTnMkqS2HpPJcQPzRxPyRB
-	 31C/uZQkX2CXOYCrl9T18wuPAp4Mhk63T3vdsC7Ku4BqeMKIRzsgpZM5NqgCeXQqyX
-	 eH26umRePmiA16EN2cf+7Ocj7HkYNzK2qkvoWxVyYKH46AuGqVHqfnfwzIeNr+G5J8
-	 9eUoLv0aEsO2Q==
+	b=C8sTuWnPUOaAAGcDXqAPaCJBa6bu1SNS/extP4yiv3cmc+9uxL7aq+lt7Bz9N2MmQ
+	 FzmDu4TOuTZ7qwi6BgRPMyarxUDsE9vRH+yiKBJRFLXdflhyq9MkS3SRP9guvUT7go
+	 zIXe22ToQ7TuKPLjZ7fwDvXdrZYs9S4ADyayUqz1u2qNbsySF7qNnEOJFS1CxA8ifQ
+	 bwQgZgy4utRqnoJvLH93lq7/dLv5xiyD37B9dFxJCeaXbo59xYTV15KvWQD11sMKC9
+	 okLkD8t3OfilVEf4b6COkYSgVB560ssgwLq3PDG46JO9UjgGetXcC4QIcelxPIWPiT
+	 BYTvnX1NATDIg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D4D94587E3;
-	Tue, 29 Dec 2026 16:19:22 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 77C9658817;
+	Tue, 29 Dec 2026 16:19:26 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:34 +0200
-Subject: [PATCH RFC v2 38/55] mfd: qcom-spmi-pmic: Support PMICs described
- by a single device node
+Date: Tue, 29 Dec 2026 18:17:47 +0200
+Subject: [PATCH RFC v2 51/55] arm64: dts: qcom: qcs6490-rb3gen2: Describe
+ PMICs in the board file
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-38-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-51-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=15745;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=17958;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=FZbeE99GXnFWBkq3GXmweSI3KNM3khxKDNOtt3nl7kI=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM91XIR+Y2GIcnEKFlzJwMxyflvxUS+Etdhzwl
- re73n/w7iSJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdVwAKCRCLPIo+Aiko
- 1XGWB/9DWLkmLohLxMlqKvp+TgHlMpblw4RMTV9DbmRZUgzcf8NH08uWZBCA7GH4ZXg4mNKnxky
- 0unvKJq0rD2ReneX9xsKVo1k+OS7n+fsFQdNlFxCzmZA4kFgS0iYPJMEnV1PuTk3zJfghS5hUIB
- LuO5qhqoKxjetHkOfJqYp1DrDsPr9kOLW0gtqGClvcdpClMMd8sLQEz0lvjDJcYeu6twfGyvDLd
- yfy0Li9GGktW0pmdnPNy9w+HYnCc798KNR70UH0Tu4SRdzPw+tSQYfWCDANSQGjkTd7FhVcACrH
- /0v80jobOxGSNnatg00ZkLyaPZMDFsa0mn9BoO5H37HM891w
+ bh=mwiFhmXcIgAjbmRCbULtKb6M+iaHIVBd6+gPPH3vox8=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM910QIleHl1l61jDenbPz2vA9oROEbCb7RGnc
+ TSEIavyACeJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPddAAKCRCLPIo+Aiko
+ 1RxqB/9MJ9MOMPAaX1IS/avqkOz4+5pvP9Ncu8UlN9r7Vx50yIDImhd0qWQ/0xvpuGiedal7znb
+ 1h6pYSyk8cUeCmB1foHncGKuLzqvS41tthTbBpS6W8sCeaeDFfrkAy49v/RmVbJ899szdiVmiQh
+ KaEdnKHgePws1fG5FePlhzgGtBzUY/cocz7khYDJhDo/Vmf+/8SPMvP3I2sNRDCWV7xsRiN0QYE
+ TCq1u4JFI27bPvegU8zWbTp4lAKBYg5eQ3yeRyZ5T+SxD4IANdb3SSIzUmP4V7WMrp2/XHYVJlw
+ GGfk1MREfevW+O2ql3pPYagmk1APdgsqKhlbVl4HCKmE817Y
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,515 +142,795 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The driver relies on the device tree to describe all functions of the
-PMIC, including register offsets and interrupts. These do not depend on
-the board, so all users have to repeat the same data, adjusting the
-SPMI user ID in each of the interrupts specifiers if the PMIC is
-assigned a different one.
+Description of the PMICs is split between the board file and four PMIC
+DTSI files, with the latter describing the internals of the PMICs and the
+former overriding parts of them. PM7250B can use different user IDs, so the
+board also has to define them before including the corresponding file.
 
-Let the driver supply this data for PM8150. If the PMIC node uses the
-new bindings, register an SPMI device for each additional user ID listed
-in the reg property and create platform devices for the PMIC functions,
-passing the resources to them. The parent of each function is the SPMI
-device it is accessed through, so function drivers can continue looking
-up the regmap in the same way. qcom_pmic_get() works only for the
-functions of the first user ID, none of the functions using it is located
-elsewhere.
+Switch to the new bindings, which leave only the board-specific data in the
+device tree, and describe the PMICs in the board file. The thermal zones,
+the reboot mode and the ADC channels of PM7250B come from the PMIC DTSI
+files.
 
-The thermal monitoring function is configured by the ADC node, where
-the monitored channels are marked with qcom,adc-tm. It is registered only
-if there are such channels, like the other functions which are
-registered only if they are configured. The device reuses the node, so
-that its interrupts and pin states are not looked up there.
+The thermistor zones refer to the ADC channels, which are marked for
+monitoring instead of being described again in the adc-tm nodes.
 
-A function whose interrupts can't be mapped, as they are routed to
-another processor, is registered without interrupts. Its driver may be
-able to work without them, like the RTC with the qcom,no-alarm property.
-
-PMICs described by the old device trees are handled as before. The new
-description is recognised by the lack of #address-cells and by the reg
-property listing all user IDs. The former is not enough on its own: the
-second nodes of PM6125, PMC8180C, PMP8074 and PMS405 omit it.
+All SDAM modules of PMK8350 are now a single NVMEM device. The LPG uses the
+cells covering SDAM 21 and 22 instead of the devices. The reboot reason is
+still stored at the same place, but it is now the byte 8 of the second
+128-byte page, so the name of the cell in sysfs changes from
+reboot-reason@48,1 to reboot-reason@88,1.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/mfd/Kconfig          |   1 +
- drivers/mfd/qcom-spmi-pmic.c | 395 ++++++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 393 insertions(+), 3 deletions(-)
+ arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts | 649 ++++++++++++++++++---------
+ 1 file changed, 425 insertions(+), 224 deletions(-)
 
-diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index 86da51203dc1..90ac9bdf76b6 100644
---- a/drivers/mfd/Kconfig
-+++ b/drivers/mfd/Kconfig
-@@ -1350,6 +1350,7 @@ config MFD_SPMI_PMIC
- 	depends on ARCH_QCOM || COMPILE_TEST
- 	depends on OF
- 	depends on SPMI
-+	select IRQ_DOMAIN
- 	select REGMAP_SPMI
- 	help
- 	  This enables support for the Qualcomm SPMI PMICs.
-diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
-index 5ac75acc3c77..f4dd400311a9 100644
---- a/drivers/mfd/qcom-spmi-pmic.c
-+++ b/drivers/mfd/qcom-spmi-pmic.c
-@@ -3,17 +3,26 @@
-  * Copyright (c) 2014, The Linux Foundation. All rights reserved.
-  */
+diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
+index 6cdaf5d23546..bf21f67d1daa 100644
+--- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
++++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
+@@ -5,20 +5,16 @@
  
-+#include <linux/cleanup.h>
- #include <linux/device.h>
- #include <linux/errno.h>
- #include <linux/gfp.h>
-+#include <linux/ioport.h>
-+#include <linux/irqdomain.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/of_device.h>
-+#include <linux/of_irq.h>
- #include <linux/of_platform.h>
-+#include <linux/platform_device.h>
-+#include <linux/slab.h>
- #include <linux/spmi.h>
-+#include <linux/string.h>
- #include <linux/types.h>
- #include <linux/regmap.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
+ /dts-v1/;
+ 
+-/* PM7250B is configured to use SID8/9 */
+-#define PM7250B_SID 8
+-#define PM7250B_SID1 9
+-
+ #include <dt-bindings/iio/qcom,spmi-adc7-pmk8350.h>
+ #include <dt-bindings/iio/qcom,spmi-adc7-pm7325.h>
++#include <dt-bindings/iio/qcom,spmi-vadc.h>
++#include <dt-bindings/input/input.h>
+ #include <dt-bindings/leds/common.h>
++#include <dt-bindings/nvmem/qcom,pmic-sdam.h>
+ #include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
+ #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
 +#include <dt-bindings/spmi/spmi.h>
- #include <soc/qcom/qcom-spmi-pmic.h>
+ #include "kodiak.dtsi"
+-#include "pm7250b.dtsi"
+-#include "pm7325.dtsi"
+-#include "pm8350c.dtsi"
+-#include "pmk8350.dtsi"
+ #include "qcs6490-audioreach.dtsi"
  
- #define PMIC_REV2		0x101
-@@ -27,14 +36,165 @@
+ /delete-node/ &ipa_fw_mem;
+@@ -183,7 +179,7 @@ gpio-keys {
  
- #define PMIC_REV4_V2		0x02
+ 		key-volume-up {
+ 			label = "Volume Up";
+-			gpios = <&pm7325_gpios 6 GPIO_ACTIVE_LOW>;
++			gpios = <&pm7325 6 GPIO_ACTIVE_LOW>;
+ 			linux,code = <KEY_VOLUMEUP>;
+ 			linux,can-disable;
+ 		};
+@@ -240,9 +236,83 @@ vph_pwr: regulator-vph-pwr {
+ 		regulator-max-microvolt = <3700000>;
+ 	};
  
-+#define PMIC_MAX_USIDS		2
-+#define PMIC_PERIPH_SIZE	0x100
++	reboot-mode {
++		compatible = "nvmem-reboot-mode";
++		nvmem-cells = <&reboot_reason>;
++		nvmem-cell-names = "reboot-mode";
++		mode-recovery = <0x01>;
++		mode-bootloader = <0x02>;
++	};
 +
- struct qcom_spmi_dev {
- 	int num_usids;
- 	struct qcom_spmi_pmic pmic;
+ 	thermal-zones {
+-		sdm-skin-thermal {
+-			thermal-sensors = <&pmk8350_adc_tm 3>;
++		pm7250b-thermal {
++			polling-delay-passive = <100>;
++
++			thermal-sensors = <&pm7250b>;
++
++			trips {
++				trip0 {
++					temperature = <95000>;
++					hysteresis = <0>;
++					type = "passive";
++				};
++
++				trip1 {
++					temperature = <115000>;
++					hysteresis = <0>;
++					type = "hot";
++				};
++
++				trip2 {
++					temperature = <145000>;
++					hysteresis = <0>;
++					type = "critical";
++				};
++			};
++		};
++
++		pm7325-thermal {
++			polling-delay-passive = <100>;
++
++			thermal-sensors = <&pm7325>;
++
++			trips {
++				trip0 {
++					temperature = <95000>;
++					hysteresis = <0>;
++					type = "passive";
++				};
++
++				pm7325-crit {
++					temperature = <115000>;
++					hysteresis = <0>;
++					type = "critical";
++				};
++			};
++		};
++
++		pm8350c-thermal {
++			polling-delay-passive = <100>;
++
++			thermal-sensors = <&pm8350c>;
++
++			trips {
++				trip0 {
++					temperature = <95000>;
++					hysteresis = <0>;
++					type = "passive";
++				};
++
++				pm8350c-crit {
++					temperature = <115000>;
++					hysteresis = <0>;
++					type = "critical";
++				};
++			};
++		};
++
++		quiet-thermal {
++			thermal-sensors = <&pmk8350_vadc PM7325_ADC7_AMUX_THM1_100K_PU>;
+ 
+ 			trips {
+ 				active-config0 {
+@@ -253,8 +323,8 @@ active-config0 {
+ 			};
+ 		};
+ 
+-		quiet-thermal {
+-			thermal-sensors = <&pmk8350_adc_tm 1>;
++		sdm-skin-thermal {
++			thermal-sensors = <&pmk8350_vadc PM7325_ADC7_AMUX_THM3_100K_PU>;
+ 
+ 			trips {
+ 				active-config0 {
+@@ -266,7 +336,7 @@ active-config0 {
+ 		};
+ 
+ 		xo-thermal {
+-			thermal-sensors = <&pmk8350_adc_tm 0>;
++			thermal-sensors = <&pmk8350_vadc PMK8350_ADC7_AMUX_THM1_100K_PU>;
+ 
+ 			trips {
+ 				active-config0 {
+@@ -281,7 +351,7 @@ active-config0 {
+ 	vreg_pcie0_1p05: regulator-pcie0-1p05v {
+ 		compatible = "regulator-fixed";
+ 		regulator-name = "PCIE0_1.05V";
+-		gpio = <&pm7250b_gpios 4 GPIO_ACTIVE_HIGH>;
++		gpio = <&pm7250b 4 GPIO_ACTIVE_HIGH>;
+ 		regulator-min-microvolt = <1050000>;
+ 		regulator-max-microvolt = <1050000>;
+ 		enable-active-high;
+@@ -292,7 +362,7 @@ vreg_pcie0_1p05: regulator-pcie0-1p05v {
+ 	vreg_pcie0_3p3: regulator-pcie0-3p3v-dual {
+ 		compatible = "regulator-fixed";
+ 		regulator-name = "PCIE0_3.3V_Dual";
+-		gpio = <&pm7250b_gpios 1 GPIO_ACTIVE_HIGH>;
++		gpio = <&pm7250b 1 GPIO_ACTIVE_HIGH>;
+ 		regulator-min-microvolt = <3300000>;
+ 		regulator-max-microvolt = <3300000>;
+ 		enable-active-high;
+@@ -303,7 +373,7 @@ vreg_pcie0_3p3: regulator-pcie0-3p3v-dual {
+ 	vdd_ntn_0p9: regulator-vdd-ntn-0p9 {
+ 		compatible = "regulator-fixed";
+ 		regulator-name = "VDD_NTN_0P9";
+-		gpio = <&pm8350c_gpios 2 GPIO_ACTIVE_HIGH>;
++		gpio = <&pm8350c 2 GPIO_ACTIVE_HIGH>;
+ 		regulator-min-microvolt = <899400>;
+ 		regulator-max-microvolt = <899400>;
+ 		enable-active-high;
+@@ -315,7 +385,7 @@ vdd_ntn_0p9: regulator-vdd-ntn-0p9 {
+ 	vdd_ntn_1p8: regulator-vdd-ntn-1p8 {
+ 		compatible = "regulator-fixed";
+ 		regulator-name = "VDD_NTN_1P8";
+-		gpio = <&pm8350c_gpios 3 GPIO_ACTIVE_HIGH>;
++		gpio = <&pm8350c 3 GPIO_ACTIVE_HIGH>;
+ 		regulator-min-microvolt = <1800000>;
+ 		regulator-max-microvolt = <1800000>;
+ 		enable-active-high;
+@@ -713,7 +783,7 @@ lt9611_codec: hdmi-bridge@2b {
+ 		#sound-dai-cells = <1>;
+ 
+ 		interrupts-extended = <&tlmm 24 IRQ_TYPE_EDGE_FALLING>;
+-		reset-gpios = <&pm7250b_gpios 2 GPIO_ACTIVE_HIGH>;
++		reset-gpios = <&pm7250b 2 GPIO_ACTIVE_HIGH>;
+ 
+ 		vdd-supply = <&lt9611_1v2>;
+ 		vcc-supply = <&vreg_l11c_2p8>;
+@@ -886,7 +956,7 @@ tc9563: pcie@0,0 {
+ 
+ 		i2c-parent = <&i2c0 0x77>;
+ 
+-		resx-gpios = <&pm8350c_gpios 1 GPIO_ACTIVE_LOW>;
++		resx-gpios = <&pm8350c 1 GPIO_ACTIVE_LOW>;
+ 
+ 		pinctrl-0 = <&tc9563_resx_n>;
+ 		pinctrl-names = "default";
+@@ -1004,138 +1074,6 @@ pci-ep-bus@4 {
+ 	};
  };
  
-+/**
-+ * struct pmic_spmi_irq - interrupt of a PMIC function
-+ * @name:	interrupt name, if the function driver looks it up by name
-+ * @periph:	peripheral ID
-+ * @irq:	interrupt number within the peripheral
-+ * @type:	trigger type
-+ */
-+struct pmic_spmi_irq {
-+	const char *name;
-+	u8 periph;
-+	u8 irq;
-+	u8 type;
-+};
-+
-+/**
-+ * struct pmic_spmi_cell - PMIC function which has no device node of its own
-+ * @name:	platform device name, an ID known to the function driver
-+ * @prop:	prefix of a PMIC property which must be present for the function to
-+ *		be used
-+ * @node:	name of the PMIC subnode with the configuration of the function,
-+ *		NULL if the function shares the device node of the PMIC
-+ * @child_prop:	property of a child of @node which must be present for the
-+ *		function to be used
-+ * @shared:	@node also configures another function, which is registered first
-+ * @optional:	register the function even if @node is absent
-+ * @usid:	index of the USID which hosts the function
-+ * @reg:	base addresses, zero-terminated unless full
-+ * @irqs:	interrupts used by the function
-+ * @num_irqs:	number of entries in @irqs
-+ */
-+struct pmic_spmi_cell {
-+	const char *name;
-+	const char *prop;
-+	const char *node;
-+	const char *child_prop;
-+	bool shared;
-+	bool optional;
-+	u8 usid;
-+	u16 reg[2];
-+	const struct pmic_spmi_irq *irqs;
-+	unsigned int num_irqs;
-+};
-+
-+struct pmic_spmi_data {
-+	int num_usids;
-+	const struct pmic_spmi_cell *cells;
-+	unsigned int num_cells;
-+};
-+
- static DEFINE_MUTEX(pmic_spmi_revid_lock);
- 
--#define N_USIDS(n)		((void *)n)
-+#define PMIC_IRQS(...)							\
-+	.irqs = (const struct pmic_spmi_irq[]) { __VA_ARGS__ },		\
-+	.num_irqs = ARRAY_SIZE(((const struct pmic_spmi_irq[]) { __VA_ARGS__ }))
-+
-+#define PMIC_IRQ(_periph, _irq, _type)					\
-+	{ .periph = (_periph), .irq = (_irq), .type = (_type) }
-+
-+#define PMIC_CELL_GPIO(_name)						\
-+	{								\
-+		.name = (_name),					\
-+		.prop = "gpio-controller",				\
-+		.reg = { 0xc000 },					\
-+	}
-+
-+#define PMIC_CELL_TEMP_ALARM						\
-+	{								\
-+		.name = "spmi-temp-alarm",				\
-+		.prop = "#thermal-sensor-cells",			\
-+		.reg = { 0x2400 },					\
-+		PMIC_IRQS(PMIC_IRQ(0x24, 0, IRQ_TYPE_EDGE_BOTH)),	\
-+	}
-+
-+#define PMIC_CELL_ADC5							\
-+	{								\
-+		.name = "qcom-spmi-adc5",				\
-+		.node = "adc",						\
-+		.reg = { 0x3100 },					\
-+		PMIC_IRQS(PMIC_IRQ(0x31, 0, IRQ_TYPE_EDGE_RISING)),	\
-+	}
-+
-+#define PMIC_CELL_ADC_TM5						\
-+	{								\
-+		.name = "qcom-spmi-adc-tm5",				\
-+		.node = "adc",						\
-+		.child_prop = "qcom,adc-tm",				\
-+		.shared = true,						\
-+		.reg = { 0x3500 },					\
-+		PMIC_IRQS(PMIC_IRQ(0x35, 0, IRQ_TYPE_EDGE_RISING)),	\
-+	}
-+
-+#define PMIC_CELL_PON(_name)						\
-+	{								\
-+		.name = (_name),					\
-+		.prop = "mode-",					\
-+		.reg = { 0x800 },					\
-+	}
-+
-+#define PMIC_CELL_PWRKEY						\
-+	{								\
-+		.name = "pm8941-pwrkey",				\
-+		.node = "pwrkey",					\
-+		.reg = { 0x800 },					\
-+		PMIC_IRQS(PMIC_IRQ(0x8, 0, IRQ_TYPE_EDGE_BOTH)),	\
-+	}
-+
-+#define PMIC_CELL_RESIN							\
-+	{								\
-+		.name = "pm8941-resin",					\
-+		.node = "resin",					\
-+		.reg = { 0x800 },					\
-+		PMIC_IRQS(PMIC_IRQ(0x8, 1, IRQ_TYPE_EDGE_BOTH)),	\
-+	}
-+
-+#define PMIC_CELL_RTC(_type)						\
-+	{								\
-+		.name = "pm8941-rtc",					\
-+		.node = "rtc",						\
-+		.optional = true,					\
-+		.reg = { 0x6000, 0x6100 },				\
-+		PMIC_IRQS(PMIC_IRQ(0x61, 1, (_type))),			\
-+	}
-+
-+#define PMIC_CELL_SDAM(_name, _base)					\
-+	{								\
-+		.name = (_name),					\
-+		.node = "nvram",					\
-+		.reg = { (_base) },					\
-+	}
-+
-+static const struct pmic_spmi_cell pm8150_cells[] = {
-+	PMIC_CELL_GPIO("pm8150-gpio"),
-+	PMIC_CELL_ADC5,
-+	PMIC_CELL_TEMP_ALARM,
-+	PMIC_CELL_ADC_TM5,
-+	PMIC_CELL_SDAM("pm8150-sdam", 0xb000),
-+	PMIC_CELL_PON("pm8998-pon"),
-+	PMIC_CELL_PWRKEY,
-+	PMIC_CELL_RESIN,
-+	PMIC_CELL_RTC(IRQ_TYPE_NONE),
-+};
-+
-+#define N_USIDS(n)							\
-+	(&(const struct pmic_spmi_data) { .num_usids = (n) })
-+
-+#define PMIC_CELLS(n, _cells)						\
-+	(&(const struct pmic_spmi_data) {				\
-+		.num_usids = (n),					\
-+		.cells = (_cells),					\
-+		.num_cells = ARRAY_SIZE(_cells),			\
-+	})
- 
- static const struct of_device_id pmic_spmi_id_table[] = {
- 	{ .compatible = "qcom,pm660", .data = N_USIDS(2) },
-@@ -44,7 +204,7 @@ static const struct of_device_id pmic_spmi_id_table[] = {
- 	{ .compatible = "qcom,pm8019", .data = N_USIDS(2) },
- 	{ .compatible = "qcom,pm8028", .data = N_USIDS(2) },
- 	{ .compatible = "qcom,pm8110", .data = N_USIDS(2) },
--	{ .compatible = "qcom,pm8150", .data = N_USIDS(2) },
-+	{ .compatible = "qcom,pm8150", .data = PMIC_CELLS(2, pm8150_cells) },
- 	{ .compatible = "qcom,pm8150b", .data = N_USIDS(2) },
- 	{ .compatible = "qcom,pm8150c", .data = N_USIDS(2) },
- 	{ .compatible = "qcom,pm8150l", .data = N_USIDS(2) },
-@@ -250,8 +410,234 @@ static const struct regmap_config spmi_regmap_config = {
- 	.fast_io	= true,
+-&pm7325_gpios {
+-	kypd_vol_up_n: kypd-vol-up-n-state {
+-		pins = "gpio6";
+-		function = PMIC_GPIO_FUNC_NORMAL;
+-		power-source = <1>;
+-		bias-pull-up;
+-		input-enable;
+-	};
+-};
+-
+-&pm7325_temp_alarm {
+-	io-channels = <&pmk8350_vadc PM7325_ADC7_DIE_TEMP>;
+-	io-channel-names = "thermal";
+-};
+-
+-&pmk8350_adc_tm {
+-	status = "okay";
+-
+-	xo-therm@0 {
+-		reg = <0>;
+-		io-channels = <&pmk8350_vadc PMK8350_ADC7_AMUX_THM1_100K_PU>;
+-		qcom,ratiometric;
+-		qcom,hw-settle-time-us = <200>;
+-	};
+-
+-	quiet-therm@1 {
+-		reg = <1>;
+-		io-channels = <&pmk8350_vadc PM7325_ADC7_AMUX_THM1_100K_PU>;
+-		qcom,ratiometric;
+-		qcom,hw-settle-time-us = <200>;
+-	};
+-
+-	sdm-skin-therm@3 {
+-		reg = <3>;
+-		io-channels = <&pmk8350_vadc PM7325_ADC7_AMUX_THM3_100K_PU>;
+-		qcom,ratiometric;
+-		qcom,hw-settle-time-us = <200>;
+-	};
+-};
+-
+-&pm8350c_pwm {
+-	nvmem = <&pmk8350_sdam_21>,
+-		<&pmk8350_sdam_22>;
+-	nvmem-names = "lpg_chan_sdam",
+-		      "lut_sdam";
+-
+-	#address-cells = <1>;
+-	#size-cells = <0>;
+-
+-	status = "okay";
+-
+-	led@1 {
+-		reg = <1>;
+-		color = <LED_COLOR_ID_GREEN>;
+-		function = LED_FUNCTION_INDICATOR;
+-		function-enumerator = <3>;
+-		linux,default-trigger = "none";
+-		default-state = "off";
+-		panic-indicator;
+-	};
+-
+-	led@2 {
+-		reg = <2>;
+-		color = <LED_COLOR_ID_GREEN>;
+-		function = LED_FUNCTION_INDICATOR;
+-		function-enumerator = <2>;
+-		linux,default-trigger = "none";
+-		default-state = "off";
+-	};
+-
+-	led@3 {
+-		reg = <3>;
+-		color = <LED_COLOR_ID_GREEN>;
+-		function = LED_FUNCTION_INDICATOR;
+-		function-enumerator = <1>;
+-		linux,default-trigger = "none";
+-		default-state = "off";
+-	};
+-};
+-
+-&pmk8350_rtc {
+-	status = "okay";
+-};
+-
+-&pmk8350_vadc {
+-	channel@3 {
+-		reg = <PMK8350_ADC7_DIE_TEMP>;
+-		label = "pmk8350_die_temp";
+-		qcom,pre-scaling = <1 1>;
+-	};
+-
+-	channel@44 {
+-		reg = <PMK8350_ADC7_AMUX_THM1_100K_PU>;
+-		label = "xo_therm";
+-		qcom,hw-settle-time = <200>;
+-		qcom,pre-scaling = <1 1>;
+-		qcom,ratiometric;
+-	};
+-
+-	channel@103 {
+-		reg = <PM7325_ADC7_DIE_TEMP>;
+-		label = "pm7325_die_temp";
+-		qcom,pre-scaling = <1 1>;
+-	};
+-
+-	channel@144 {
+-		reg = <PM7325_ADC7_AMUX_THM1_100K_PU>;
+-		qcom,ratiometric;
+-		qcom,hw-settle-time = <200>;
+-		qcom,pre-scaling = <1 1>;
+-		label = "pm7325_quiet_therm";
+-	};
+-
+-	channel@146 {
+-		reg = <PM7325_ADC7_AMUX_THM3_100K_PU>;
+-		qcom,ratiometric;
+-		qcom,hw-settle-time = <200>;
+-		qcom,pre-scaling = <1 1>;
+-		label = "pm7325_sdm_skin_therm";
+-	};
+-};
+-
+-&pon_pwrkey {
+-	status = "okay";
+-};
+-
+-&pon_resin {
+-	linux,code = <KEY_VOLUMEDOWN>;
+-
+-	status = "okay";
+-};
+-
+ &qup_spi3_cs {
+ 	drive-strength = <8>;
+ 	bias-disable;
+@@ -1315,6 +1253,341 @@ can@0 {
+ 	};
  };
  
-+static void pmic_spmi_usid_remove(void *data)
-+{
-+	spmi_device_remove(data);
-+}
++&spmi_bus {
++	pmk8350: pmic@0 {
++		compatible = "qcom,pmk8350", "qcom,spmi-pmic";
++		reg = <0x0 SPMI_USID>;
 +
-+static struct spmi_device *pmic_spmi_add_usid(struct spmi_device *base, u8 usid)
-+{
-+	struct spmi_device *sdev;
-+	struct regmap *regmap;
-+	int ret;
++		gpio-controller;
++		#gpio-cells = <2>;
++		gpio-ranges = <&pmk8350 0 0 4>;
 +
-+	sdev = spmi_device_alloc(base->ctrl);
-+	if (!sdev)
-+		return ERR_PTR(-ENOMEM);
++		interrupt-controller;
++		#interrupt-cells = <2>;
 +
-+	sdev->usid = usid;
++		pmk8350_vadc: adc {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			#io-channel-cells = <1>;
++			#thermal-sensor-cells = <1>;
 +
-+	ret = spmi_device_add(sdev);
-+	if (ret) {
-+		spmi_device_put(sdev);
-+		return ERR_PTR(ret);
-+	}
++			channel@3 {
++				reg = <PMK8350_ADC7_DIE_TEMP>;
++				label = "pmk8350_die_temp";
++				qcom,pre-scaling = <1 1>;
++			};
 +
-+	ret = devm_add_action_or_reset(&base->dev, pmic_spmi_usid_remove, sdev);
-+	if (ret)
-+		return ERR_PTR(ret);
++			channel@44 {
++				reg = <PMK8350_ADC7_AMUX_THM1_100K_PU>;
++				label = "xo_therm";
++				qcom,hw-settle-time = <200>;
++				qcom,pre-scaling = <1 1>;
++				qcom,ratiometric;
++				qcom,adc-tm;
++			};
 +
-+	regmap = devm_regmap_init_spmi_ext(sdev, &spmi_regmap_config);
-+	if (IS_ERR(regmap))
-+		return ERR_CAST(regmap);
++			channel@103 {
++				reg = <PM7325_ADC7_DIE_TEMP>;
++				label = "pm7325_die_temp";
++				qcom,pre-scaling = <1 1>;
++			};
 +
-+	return sdev;
-+}
++			channel@144 {
++				reg = <PM7325_ADC7_AMUX_THM1_100K_PU>;
++				qcom,ratiometric;
++				qcom,hw-settle-time = <200>;
++				qcom,pre-scaling = <1 1>;
++				label = "pm7325_quiet_therm";
++				qcom,adc-tm;
++			};
 +
-+static void pmic_spmi_irq_dispose(void *data)
-+{
-+	irq_dispose_mapping((unsigned long)data);
-+}
++			channel@146 {
++				reg = <PM7325_ADC7_AMUX_THM3_100K_PU>;
++				qcom,ratiometric;
++				qcom,hw-settle-time = <200>;
++				qcom,pre-scaling = <1 1>;
++				label = "pm7325_sdm_skin_therm";
++				qcom,adc-tm;
++			};
++		};
 +
-+static int pmic_spmi_map_irq(struct spmi_device *base, struct spmi_device *parent,
-+			     struct device_node *irq_np, const struct pmic_spmi_irq *irq)
-+{
-+	struct irq_fwspec fwspec = {
-+		.fwnode = of_fwnode_handle(irq_np),
-+		.param_count = 4,
-+		.param = { parent->usid, irq->periph, irq->irq, irq->type },
++		nvram {
++			nvmem-layout {
++				compatible = "fixed-layout";
++				#address-cells = <1>;
++				#size-cells = <1>;
++
++				reboot_reason: reboot-reason@88 {
++					reg = <PMIC_SDAM(2, 0x08) 0x1>;
++					bits = <1 7>;
++				};
++
++				pmk8350_sdam_21: sdam@a00 {
++					reg = <PMIC_SDAM(21, 0x0) 0x80>;
++				};
++
++				pmk8350_sdam_22: sdam@a80 {
++					reg = <PMIC_SDAM(22, 0x0) 0x80>;
++				};
++			};
++		};
++
++		pwrkey {
++			linux,code = <KEY_POWER>;
++		};
++
++		resin {
++			linux,code = <KEY_VOLUMEDOWN>;
++		};
 +	};
-+	unsigned int virq;
-+	int ret;
 +
-+	virq = irq_create_fwspec_mapping(&fwspec);
-+	if (!virq)
-+		return -ENXIO;
++	pm7325: pmic@1 {
++		compatible = "qcom,pm7325", "qcom,spmi-pmic";
++		reg = <0x1 SPMI_USID>;
 +
-+	ret = devm_add_action_or_reset(&base->dev, pmic_spmi_irq_dispose,
-+				       (void *)(unsigned long)virq);
-+	if (ret)
-+		return ret;
++		gpio-controller;
++		#gpio-cells = <2>;
++		gpio-ranges = <&pm7325 0 0 10>;
 +
-+	return virq;
-+}
++		interrupt-controller;
++		#interrupt-cells = <2>;
 +
-+static void pmic_spmi_cell_unregister(void *data)
-+{
-+	platform_device_unregister(data);
-+}
++		#thermal-sensor-cells = <0>;
++		io-channels = <&pmk8350_vadc PM7325_ADC7_DIE_TEMP>;
++		io-channel-names = "thermal";
 +
-+static bool pmic_spmi_has_prop(const struct device_node *np, const char *prefix)
-+{
-+	const struct property *prop;
-+
-+	for_each_property_of_node(np, prop)
-+		if (strstarts(prop->name, prefix))
-+			return true;
-+
-+	return false;
-+}
-+
-+static bool pmic_spmi_child_has_prop(const struct device_node *np, const char *name)
-+{
-+	for_each_available_child_of_node_scoped(np, child)
-+		if (of_property_present(child, name))
-+			return true;
-+
-+	return false;
-+}
-+
-+/* Returns the node of a function, NULL if it has none, or an error if it is unused */
-+static struct fwnode_handle *pmic_spmi_cell_fwnode(struct device *dev,
-+						   const struct pmic_spmi_cell *cell)
-+{
-+	struct device_node *np;
-+
-+	if (cell->prop && !pmic_spmi_has_prop(dev->of_node, cell->prop))
-+		return ERR_PTR(-ENODEV);
-+
-+	if (!cell->node)
-+		return fwnode_handle_get(dev_fwnode(dev));
-+
-+	np = of_get_child_by_name(dev->of_node, cell->node);
-+	if (!np)
-+		return cell->optional ? NULL : ERR_PTR(-ENODEV);
-+
-+	if (!of_device_is_available(np) ||
-+	    (cell->child_prop && !pmic_spmi_child_has_prop(np, cell->child_prop))) {
-+		of_node_put(np);
-+		return ERR_PTR(-ENODEV);
-+	}
-+
-+	return of_fwnode_handle(np);
-+}
-+
-+static void pmic_spmi_unmap_irqs(struct device *dev, const struct resource *res,
-+				 unsigned int num_res)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < num_res; i++)
-+		if (resource_type(&res[i]) == IORESOURCE_IRQ)
-+			devm_release_action(dev, pmic_spmi_irq_dispose,
-+					    (void *)(unsigned long)res[i].start);
-+}
-+
-+static int pmic_spmi_add_cell(struct spmi_device *base, struct spmi_device *parent,
-+			      struct device_node *irq_np, const struct pmic_spmi_cell *cell)
-+{
-+	struct device *dev = &base->dev;
-+	struct platform_device_info info = {
-+		.parent = &parent->dev,
-+		.name = cell->name,
-+		.id = PLATFORM_DEVID_AUTO,
-+		.of_node_reused = !cell->node || cell->shared,
++		pinctrl {
++			kypd_vol_up_n: kypd-vol-up-n-state {
++				pins = "gpio6";
++				function = PMIC_GPIO_FUNC_NORMAL;
++				power-source = <1>;
++				bias-pull-up;
++				input-enable;
++			};
++		};
 +	};
-+	struct platform_device *pdev;
-+	unsigned int i, num_regs = 0, num_res;
-+	int virq;
 +
-+	struct fwnode_handle *fwnode __free(fwnode_handle) = pmic_spmi_cell_fwnode(dev, cell);
-+	if (IS_ERR(fwnode))
-+		return 0;
++	pm8350c: pmic@2 {
++		compatible = "qcom,pm8350c", "qcom,spmi-pmic";
++		reg = <0x2 SPMI_USID>;
 +
-+	struct resource *res __free(kfree) =
-+		kzalloc_objs(*res, ARRAY_SIZE(cell->reg) + cell->num_irqs);
-+	if (!res)
-+		return -ENOMEM;
++		gpio-controller;
++		#gpio-cells = <2>;
++		gpio-ranges = <&pm8350c 0 0 9>;
 +
-+	for (i = 0; i < ARRAY_SIZE(cell->reg) && cell->reg[i]; i++)
-+		res[num_regs++] = DEFINE_RES_REG(cell->reg[i], PMIC_PERIPH_SIZE);
++		interrupt-controller;
++		#interrupt-cells = <2>;
 +
-+	num_res = num_regs;
-+	for (i = 0; i < cell->num_irqs; i++) {
-+		virq = pmic_spmi_map_irq(base, parent, irq_np, &cell->irqs[i]);
-+		if (virq == -ENXIO) {
-+			/* The interrupts of the peripheral are routed to another processor */
-+			dev_warn(dev, "%s: failed to map IRQ %#x.%u, adding without IRQs\n",
-+				 cell->name, cell->irqs[i].periph, cell->irqs[i].irq);
-+			pmic_spmi_unmap_irqs(dev, res, num_res);
-+			num_res = num_regs;
-+			break;
-+		}
-+		if (virq < 0)
-+			return virq;
++		#thermal-sensor-cells = <0>;
 +
-+		res[num_res++] = DEFINE_RES_IRQ_NAMED(virq, cell->irqs[i].name);
-+	}
++		pinctrl {
++			ntn_0p9_en: ntn-0p9-en-state {
++				pins = "gpio2";
++				function = "normal";
 +
-+	info.fwnode = fwnode;
-+	info.res = res;
-+	info.num_res = num_res;
++				bias-disable;
++				input-disable;
++				output-enable;
++				power-source = <0>;
++			};
 +
-+	pdev = platform_device_register_full(&info);
-+	if (IS_ERR(pdev))
-+		return PTR_ERR(pdev);
++			ntn_1p8_en: ntn-1p8-en-state {
++				pins = "gpio3";
++				function = "normal";
 +
-+	return devm_add_action_or_reset(dev, pmic_spmi_cell_unregister, pdev);
-+}
++				bias-disable;
++				input-disable;
++				output-enable;
++				power-source = <0>;
++			};
 +
-+static int pmic_spmi_add_cells(struct spmi_device *sdev, const struct pmic_spmi_data *data)
-+{
-+	struct spmi_device *usids[PMIC_MAX_USIDS] = { sdev };
-+	struct device *dev = &sdev->dev;
-+	unsigned int i;
-+	int ret;
++			upd_hub_rst_state: upd-hub-rst-state {
++				pins = "gpio4";
++				function = "normal";
 +
-+	struct device_node *irq_np __free(device_node) = of_irq_find_parent(dev->of_node);
-+	if (!irq_np)
-+		return -ENXIO;
++				bias-disable;
++				input-disable;
++				output-enable;
++				output-high;
++				power-source = <0>;
++			};
 +
-+	for (i = 1; i < data->num_usids; i++) {
-+		u32 reg[2 * PMIC_MAX_USIDS];
++			tc9563_resx_n: tc9563-resx-state {
++				pins = "gpio1";
++				function = "normal";
 +
-+		ret = of_property_read_u32_array(dev->of_node, "reg", reg, 2 * (i + 1));
-+		if (ret)
-+			return dev_err_probe(dev, ret, "missing USID %u\n", i);
++				bias-disable;
++				input-disable;
++				output-enable;
++				power-source = <0>;
++			};
++		};
 +
-+		if (reg[2 * i] >= SPMI_MAX_SLAVE_ID || reg[2 * i + 1] != SPMI_USID)
-+			return dev_err_probe(dev, -EINVAL, "invalid USID %u\n", i);
++		pwm {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			#pwm-cells = <2>;
 +
-+		usids[i] = pmic_spmi_add_usid(sdev, reg[2 * i]);
-+		if (IS_ERR(usids[i]))
-+			return dev_err_probe(dev, PTR_ERR(usids[i]),
-+					     "failed to add USID %u\n", i);
-+	}
++			nvmem-cells = <&pmk8350_sdam_21>, <&pmk8350_sdam_22>;
++			nvmem-cell-names = "lpg_chan_sdam", "lut_sdam";
 +
-+	for (i = 0; i < data->num_cells; i++) {
-+		const struct pmic_spmi_cell *cell = &data->cells[i];
++			led@1 {
++				reg = <1>;
++				color = <LED_COLOR_ID_GREEN>;
++				function = LED_FUNCTION_INDICATOR;
++				function-enumerator = <3>;
++				linux,default-trigger = "none";
++				default-state = "off";
++				panic-indicator;
++			};
 +
-+		ret = pmic_spmi_add_cell(sdev, usids[cell->usid], irq_np, cell);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "failed to add %s\n", cell->name);
-+	}
++			led@2 {
++				reg = <2>;
++				color = <LED_COLOR_ID_GREEN>;
++				function = LED_FUNCTION_INDICATOR;
++				function-enumerator = <2>;
++				linux,default-trigger = "none";
++				default-state = "off";
++			};
 +
-+	return 0;
-+}
++			led@3 {
++				reg = <3>;
++				color = <LED_COLOR_ID_GREEN>;
++				function = LED_FUNCTION_INDICATOR;
++				function-enumerator = <1>;
++				linux,default-trigger = "none";
++				default-state = "off";
++			};
++		};
++	};
 +
-+/*
-+ * Nodes with a subnode per function have addressable children. Some of them
-+ * have no #address-cells, but those describe only one of the USIDs.
-+ */
-+static bool pmic_spmi_is_single_node(struct device_node *np, const struct pmic_spmi_data *data)
-+{
-+	return !of_property_present(np, "#address-cells") &&
-+	       of_property_count_u32_elems(np, "reg") == 2 * data->num_usids;
-+}
++	pm7250b: pmic@8 {
++		compatible = "qcom,pm7250b", "qcom,spmi-pmic";
++		reg = <0x8 SPMI_USID>, <0x9 SPMI_USID>;
 +
- static int pmic_spmi_probe(struct spmi_device *sdev)
- {
-+	const struct pmic_spmi_data *data = device_get_match_data(&sdev->dev);
- 	struct regmap *regmap;
- 	struct qcom_spmi_dev *ctx;
- 	int ret;
-@@ -264,7 +650,7 @@ static int pmic_spmi_probe(struct spmi_device *sdev)
- 	if (!ctx)
- 		return -ENOMEM;
++		gpio-controller;
++		#gpio-cells = <2>;
++		gpio-ranges = <&pm7250b 0 0 12>;
++
++		interrupt-controller;
++		#interrupt-cells = <2>;
++
++		#thermal-sensor-cells = <0>;
++		io-channels = <&pm7250b_adc ADC5_DIE_TEMP>;
++		io-channel-names = "thermal";
++
++		pm7250b_adc: adc {
++			#address-cells = <1>;
++			#size-cells = <0>;
++			#io-channel-cells = <1>;
++
++			channel@0 {
++				reg = <ADC5_REF_GND>;
++				qcom,pre-scaling = <1 1>;
++				label = "ref_gnd";
++			};
++
++			channel@1 {
++				reg = <ADC5_1P25VREF>;
++				qcom,pre-scaling = <1 1>;
++				label = "vref_1p25";
++			};
++
++			channel@6 {
++				reg = <ADC5_DIE_TEMP>;
++				qcom,pre-scaling = <1 1>;
++				label = "die_temp";
++			};
++
++			channel@7 {
++				reg = <ADC5_USB_IN_I>;
++				qcom,pre-scaling = <1 1>;
++				label = "usb_in_i_uv";
++			};
++
++			channel@8 {
++				reg = <ADC5_USB_IN_V_16>;
++				qcom,pre-scaling = <1 16>;
++				label = "usb_in_v_div_16";
++			};
++
++			channel@9 {
++				reg = <ADC5_CHG_TEMP>;
++				qcom,pre-scaling = <1 1>;
++				label = "chg_temp";
++			};
++
++			channel@e {
++				reg = <ADC5_AMUX_THM2>;
++				qcom,hw-settle-time = <200>;
++				qcom,pre-scaling = <1 1>;
++				label = "smb1390_therm";
++			};
++
++			channel@1e {
++				reg = <ADC5_MID_CHG_DIV6>;
++				qcom,pre-scaling = <1 6>;
++				label = "chg_mid";
++			};
++
++			channel@4b {
++				reg = <ADC5_BAT_ID_100K_PU>;
++				qcom,hw-settle-time = <200>;
++				qcom,pre-scaling = <1 1>;
++				qcom,ratiometric;
++				label = "bat_id";
++			};
++
++			channel@83 {
++				reg = <ADC5_VPH_PWR>;
++				qcom,pre-scaling = <1 3>;
++				label = "vph_pwr";
++			};
++
++			channel@84 {
++				reg = <ADC5_VBAT_SNS>;
++				qcom,pre-scaling = <1 3>;
++				label = "vbat_sns";
++			};
++
++			channel@99 {
++				reg = <ADC5_SBUx>;
++				qcom,pre-scaling = <1 3>;
++				label = "chg_sbux";
++			};
++		};
++
++		pinctrl {
++			upd_pwr_en1_state: upd-pwr-en1-state {
++				pins = "gpio1";
++				function = "normal";
++
++				output-enable;
++				input-disable;
++				power-source = <0>;
++			};
++
++			lt9611_rst_pin: lt9611-rst-state {
++				pins = "gpio2";
++				function = "normal";
++
++				output-high;
++				input-disable;
++				power-source = <0>;
++			};
++
++			upd_pwr_en2_state: upd-pwr-en2-state {
++				pins = "gpio4";
++				function = "normal";
++
++				output-enable;
++				input-disable;
++				power-source = <0>;
++			};
++		};
++	};
++};
++
+ &swr2 {
+ 	status = "okay";
  
--	ctx->num_usids = (uintptr_t)device_get_match_data(&sdev->dev);
-+	ctx->num_usids = data->num_usids;
+@@ -1341,49 +1614,6 @@ right_spkr: speaker@0,2 {
+ 	};
+ };
  
- 	/* Only the first slave id for a PMIC contains this information */
- 	if (sdev->usid % ctx->num_usids == 0) {
-@@ -281,6 +667,9 @@ static int pmic_spmi_probe(struct spmi_device *sdev)
- 	spmi_device_set_drvdata(sdev, ctx);
- 	mutex_unlock(&pmic_spmi_revid_lock);
+-&pm8350c_gpios {
+-	ntn_0p9_en: ntn-0p9-en-state {
+-		pins = "gpio2";
+-		function = "normal";
+-
+-		bias-disable;
+-		input-disable;
+-		output-enable;
+-		power-source = <0>;
+-	};
+-
+-	ntn_1p8_en: ntn-1p8-en-state {
+-		pins = "gpio3";
+-		function = "normal";
+-
+-		bias-disable;
+-		input-disable;
+-		output-enable;
+-		power-source = <0>;
+-	};
+-
+-	upd_hub_rst_state: upd-hub-rst-state {
+-		pins = "gpio4";
+-		function = "normal";
+-
+-		bias-disable;
+-		input-disable;
+-		output-enable;
+-		output-high;
+-		power-source = <0>;
+-	};
+-
+-	tc9563_resx_n: tc9563-resx-state {
+-		pins = "gpio1";
+-		function = "normal";
+-
+-		bias-disable;
+-		input-disable;
+-		output-enable;
+-		power-source = <0>;
+-	};
+-};
+-
+ &tlmm {
+ 	gpio-reserved-ranges = <32 2>, /* ADSP */
+ 			       <48 4>; /* NFC */
+@@ -1552,35 +1782,6 @@ &edp_hot_plug_det {
+ 	bias-disable;
+ };
  
-+	if (data->cells && pmic_spmi_is_single_node(sdev->dev.of_node, data))
-+		return pmic_spmi_add_cells(sdev, data);
-+
- 	return devm_of_platform_populate(&sdev->dev);
- }
- 
+-&pm7250b_gpios {
+-	upd_pwr_en1_state: upd-pwr-en1-state {
+-		pins = "gpio1";
+-		function = "normal";
+-
+-		output-enable;
+-		input-disable;
+-		power-source = <0>;
+-	};
+-
+-	lt9611_rst_pin: lt9611-rst-state {
+-		pins = "gpio2";
+-		function = "normal";
+-
+-		output-high;
+-		input-disable;
+-		power-source = <0>;
+-	};
+-
+-	upd_pwr_en2_state: upd-pwr-en2-state {
+-		pins = "gpio4";
+-		function = "normal";
+-
+-		output-enable;
+-		input-disable;
+-		power-source = <0>;
+-	};
+-};
+-
+ &sdc2_clk {
+ 	bias-disable;
+ 	drive-strength = <16>;
 
 -- 
 2.47.3
