@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798531330;
-	b=DVM2zRdOoxYmtO2W7iBdQFalHydE/3VZ934TYkUWtJucgU4GcDocfxsmGWMvb8IEi20F
-	 CWHQ7dnDQ62f/g15touj4+yiIgj8ydqmRNFO7DHhcLld5qHPkptp6fY3f6UcLjgAI1v8I
-	 E+VHPC3xMkxtoKeoGpZgMoI7gV4uihq3mh2RzYsgLEQEjLdK7cG0jzUdc/S16n/T538l3
-	 CMhO8EreqqPo+1TYJj2f7nOPIT5e1GMQ91Ukej7AYqa7NoQwv1b1zZMIA5qjTNm65ROc+
-	 mMdqgQ/dllEA5l1Vl0tljZxV6avvmcw/2cMBGZyhGKJ3LmP6bnpHBqkbKgAk89zZVIA==
+	t=1798531464;
+	b=BBWjhK+AhlNj/6HeFCzg2MN8e6J5ay5r2avmDWeud090t8Ezs1DG98rzyVtZn/r2OnpL
+	 UMG4HgjBnst1b9+GUbLag5Tprs3DcIx1sd49JT7RE6geSGKg+B6hdhA1an35BP6+FN0vE
+	 Je5Zr2rW22m3HyCQRT9AOOf1Cuq/GF3GS2bEFzgXUmbV3SG8OHnaiVhfzkyPtY876wSjw
+	 dNX5CCx6H/w/vI04kLDJUlZ3kvcA4ScCllbdqL8qRTByorpKgfIi1X0ogBON5eI4/OxVN
+	 2+JAZLRGvh3ioWbFtHvDvtfSTCZFZOr+LzxwJJM9bODcpy3lQDWkdNUftNe5ITwOOaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798531330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798531464;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sMqWojYVyjkY7OlnVdy/cSE4m8490YURTCG7KNRP684=;
-	b=ll4MVCfUMq8Ie96UvDW3sgaRirII3yZCYfMjtFLEiFHbFfnfpJYNpw6Gk04YjgmdpdFt
-	 29uW5cXXsLuNYDJhhWPruzcmVr7dmpAXvoi7hrc1F/u+btJPvkYpbcWkz7JfVNpfbLBsE
-	 A/T08VExNcDTaQbr8Ng1yZelA0tC9uouHMvxPA6lCGHKkoi6+vYDLFSFBIm6Y9dZvsMFQ
-	 ngc/G9wLX+71KGJx4cmx4uxq1ULDeRHKULaQOrPbsQf1ROBR3Sg5bZENeWF9pcw+Dgqeb
-	 GvS1zfOBNgLFLLUG5rvWZbkeALvmzJiI6QYwcFGUji71sGAhRCzzKqzU1OGPTtT83bg==
+	bh=MzGbrZVztyG3oAjm1WCsdiqpD3CRmmLitF4ShFza42g=;
+	b=OCjpXYtnlCqSuX5EZGhr0Xpp5wGmc6THKISGNzA3muXpFq23bKhL5GGbnyBhh2+Bd0sv
+	 +OPZB184ubBa7+GkOXn3L//9rrw3cfqaKqtvvklUGjm5qS+h9TnG7qHDsfUTr3eUQXW11
+	 XfGesarYjhUa0rsV54bN/ZbxPaudTcK2UuXTHKsbkHgT6k8mFVCXakcApfikgKCZrTYCe
+	 JO66Mvk2bARK3qlJz+SDUHZtcu8JuinuxPoSnvneJcdmvCy/HHYTCO3ruOYi1embGYILj
+	 Yw9b0yYI5t9245jcBTX7zA2b+N3IOP0Gscly+LAbFPRoerzoTJpIW/+ecJk3Z5kX1xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mS2V4F1d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aYi4JJKZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4548C606A330
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 08:02:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F87606A31F;
+	Tue, 29 Dec 2026 08:04:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mS2V4F1d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6D791F000D9;
-	Tue, 29 Dec 2026 08:02:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aYi4JJKZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 162A91F000D9;
+	Tue, 29 Dec 2026 08:04:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798531329;
-	bh=sMqWojYVyjkY7OlnVdy/cSE4m8490YURTCG7KNRP684=;
+	s=k20260515; t=1798531464;
+	bh=MzGbrZVztyG3oAjm1WCsdiqpD3CRmmLitF4ShFza42g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mS2V4F1daMj8MNDMG4lXXce42UOyI+uxxf64NnVLt8GE3i/CYk8uoRQWRzJkwlM3A
-	 ppnpn1UJDKwHVEmWy104tcvxZIKSZlH7h3di8l8sPx5XbGP1QpQlJurAG0MxUELNQH
-	 1oXEuM0R+Rmkn3PEmyr7u5qAhPaGzrlt0FhJ4QaSCkBcNxCugauNGM0KPUe3OXwZ7v
-	 ZeIgZzY59+AdtOwuYbq0pH1NULp1/kJAPRoLqGS5n4DXE6CQrjSChVPLJ4IEw2DYz3
-	 t7qIcbtxXz8LUTqXjqGwb0+tka9OxikzvGYmur2cKf3v/lp9Ur16nZlV7+GASWtM6y
-	 94MMTKaPl1AAw==
-Date: Tue, 29 Dec 2026 09:02:05 +0100
+	b=aYi4JJKZTDROGkmx1kCO54X6yhdtLZ8R1Na6PNx0xjxLtG4+urUTTWY+J1IaEiLcG
+	 VdNu4fmPojftc7p54qceO8qOxMU898cwuNBBpLsXUXLzlP9mrqdpHeq7vGtM6bCijW
+	 mOS3uKzYrmVydL2Dwd75W0U4DqeJqCsUmwC40X3JOMSJHBLdBFdF2ECQUvTDgirXfN
+	 3BnYZ2sWAJ09/ZOdBXNPtzsBE1Bi2Lp9PS60UQTUkrJEsrHXzvpETU6IIk/yhwdkr6
+	 A1dzNheYQ769uOOigRfPSs81KlDgD9Pm1YoER9kGmvtXvQx+P5ivHzpUNdppecc+qk
+	 Y5mU4XfJphGPw==
+Date: Tue, 29 Dec 2026 09:04:19 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Brad Fitzpatrick <brad@danga.com>
-Cc: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
-	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Damon Ding <damon.ding@rock-chips.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org, 
-	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3 2/3] dt-bindings: arm: rockchip: add NanoPi R3S-LTS
- board
-Message-ID: <20261229-shapeless-eagle-of-swiftness-0219ab@quoll>
-References: <20261228-bradfitz-vop2-endpoint-interface-id-v3-0-71187a4b0368@danga.com>
- <20261228-bradfitz-vop2-endpoint-interface-id-v3-2-71187a4b0368@danga.com>
+To: Maxim Storetvedt <mstoretv@cern.ch>
+Cc: andersson@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, lkml@antheas.dev, marcus@nazgul.ch, 
+	marijn.suijten@somainline.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, abel.vesa@oss.qualcomm.com, johan@kernel.org, 
+	konradybcio@kernel.org, kirill@korins.ky
+Subject: Re: [PATCH v10 1/2] dt-bindings: display: panel: samsung,atna33xc20:
+ Document ATNA40CU07 and ATNA60CL07
+Message-ID: <20261229-cute-turaco-of-plenty-bfc76a@quoll>
+References: <20261228225255.16660-1-mstoretv@cern.ch>
+ <20261228225255.16660-2-mstoretv@cern.ch>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,37 +63,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261228-bradfitz-vop2-endpoint-interface-id-v3-2-71187a4b0368@danga.com>
+In-Reply-To: <20261228225255.16660-2-mstoretv@cern.ch>
 
-On Mon, Dec 28, 2026 at 10:25:49PM +0000, Brad Fitzpatrick wrote:
-> The LTS revision of the NanoPi R3S is distinct hardware from the original
-> (FriendlyELEC's comparison shows it gained an HDMI output, a speaker
-> interface, and a third button), so it gets its own board compatible
-> for the upcoming board dts.
-> 
-> Signed-off-by: Brad Fitzpatrick <brad@danga.com>
-> ---
+On Mon, Dec 28, 2026 at 11:52:50PM +0100, Maxim Storetvedt wrote:
+> Panels are 2880x1800p eDP panels used by the 14inch Samsung Galaxy
+> Book4 Edge (ATNA40CU07) and the 16inch Samsung Galaxy Book4 Edge (ATNA60CL07)
 
-<form letter>
-This is a friendly reminder during the review process.
+Please wrap commit message according to Linux coding style / submission
+process (neither too early nor over the limit):
+https://elixir.bootlin.com/linux/v6.4-rc1/source/Documentation/process/submitting-patches.rst#L597
 
-It looks like you received a tag and forgot to add it.
-
-If you do not know the process, here is a short explanation:
-Please add Acked-by/Reviewed-by/Tested-by tags when posting new
-versions of patchset, under or above your Signed-off-by tag, unless
-patch changed significantly (e.g. new properties added to the DT
-bindings). Tag is "received", when provided in a message replied to you
-on the mailing list. Tools like b4 can help here. However, there's no
-need to repost patches *only* to add the tags. The upstream maintainer
-will do that for tags received on the version they apply.
-
-Please read:
-https://elixir.bootlin.com/linux/v6.12-rc3/source/Documentation/process/submitting-patches.rst#L577
-
-If a tag was not added on purpose, please state in the patch changelog
-or cover letter why and what changed.
-</form letter>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
