@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798516011;
-	b=ZiWVyeY6uuSpe9CVBdLVPP5UzqowrnNBjz+zQvkZGRiPlwmklT7itKsut5vnxUdEhi+r
-	 5tolf/aZRXIhNcX8tzH66pG3Fq4VH6thtBRG1asIvY6d3n4xJmrDSBnpWMIAZXZ8BZ+QK
-	 FoTSsxTWNtgi2TYu7sertnGqWCkfxtUZuPxvdhtymJyQCrhZWZtFIcvqNthmlTk3OFU8L
-	 AjJST81pAfSVid6tDdBHNWXTxCJ9HP62zLY5NlIRR4TT+HDkLO9TT7iL7AJkIL94zpyH8
-	 yCT/lnco3xqC6PtXOIlI61vse6QglPO/o7YBmwZWp/Og7Q3VByS8CwQRSub7Oe5go5A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798516011;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
-	b=ydyG4EspRvrqIGLNMD38mbx6Z6K/6UVYoLrDUUMaeUanns4kTE1Ydyn8xRvqA5WPJ4sb
-	 Ucft4ZWSxmjxNAl3TUwW2N0+UXy5n8EzPMknFyriMbQycJ2EQj0Dp3F/0cyJM4ozWhYHL
-	 W39pgCYFUYCppKydLhF3JtNoFaPMSYXNEJgjn6MmLUDsWnkbiY+voLDT8TxIzA+8l8aIq
-	 wapcMEDGdAqmBX8+Vf1AXDiZ7Dsbzmk6I+i6KSKxazvWGnDukaNNbOwEVbjIKz9tggtGS
-	 sd/zOxISk8hf6q8dVxBark5wrOhTU6ZY5TMy+rITwwk+Uz7SxcV80nBReoSBMi/Jkxg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pjo0qO2T;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.131
-Received: from mail-oo2-f3.google.com (mail-oo2-f3.google.com [74.125.231.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.227
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798516186;
+	b=xr4zsk/IyilZ/jWsVy9cOhwQxluvXI+6FWpkG+AcF0wt//srJTAHgvaHYrDbKpp4Na9b
+	 gO0qDKbhdzW5a5De3xVApyF3I0MRoP2G1ym1FaQB0vpawrMKF9jcQEqCp+moy4uqoV2e8
+	 syOYP9tSOD0hj/2n+8LslfrNPMwMjo/q3K5EOwkEIbCKcDmLXLC5lhRJFktnS0P07W6wR
+	 cUdVoUiR/sjXAh59v/BR/87atNiMU4OiKmM0WONH46l9Ri7XilzhG3xE6GQksk18SoNuS
+	 pizHTSyvjQptl37XUgh3xPJzHt12EFKBf3hJRZyb2OIjcmG/IAC8gRxnxOdr4wS2pUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516186;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=baTmBR0RUB6oS6EqN1U5FPzwYpqULlXQ6jWukIwgdEw=;
+	b=VuQkHaxwuS/AcZ9xfwFhsn7njhWYwslLX5np9Lv4ps66PtDnCQpos9SuxlXyivE6+noY
+	 xqA+DAYziGEdWrJ1cuqH0AvRCYXAViYdczb8tpCe7QmlhKb+JJGS+bRRwG68k/llmXV1G
+	 ggpQ6yaknMyMmWt6wBY7LpXbZW70avN/2RxiskL85oPS6luuNfBw9+vJOxrYVmaoOLNFe
+	 w9NmC8fk6w2aKJDzG6N08bGRiee8uXCr9XxH66DVgf7EDkF9QAm/O8FT8mSd25ItHK2He
+	 SR78vAO9L3Rsf42uP+A7/0iVY9P+4dfkmRNzJl1avQl62a05lHtF+haB43nFWeKjNqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TGxuooMh;
+	arc=none smtp.remote-ip=209.85.210.227
+Received: from mail-pf1-f227.google.com (mail-pf1-f227.google.com [209.85.210.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 904D8606A31F
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 03:46:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 904D8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82694606A682
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 03:49:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82694606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pjo0qO2T
-Received: by mail-oo2-f3.google.com with SMTP id 006d021491bc7-731620c118cso2060132eaf.1
-        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 19:46:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798516010; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iHTQPzcH7G1nKOcFcE9sxcJAmTx2XBTup8ehuQhwa11M7MgBiuXVbvyAhhQ7NqrwRP
-         2ZoMIrZDcpKEcXJ/ITpds+OE3MrLoUd3KIq/8YiArCLm1Igenyj/e4rtQChxWWAjA+my
-         eHW0yDUSHvmiDEjkoMFZRyc4SMzGiBfQVMOUBmEvkNWw2MOPQsY3wZWOXY8ZEGhhbfFz
-         eXQM7H93DnX1PFvSPjhCwXdonCtJVOdeLwVA6KuMxmYzpst3W3GDQ+zHtIql7R4Od77b
-         ZRPkgob+aKS/A86FlC69OAabsXGdvsb2N2w7/l+8/608AO9mqrFsiWnp2EMOGAs+i8z6
-         w/xw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
-        fh=TD7WZkJfymOoYxmW1dAcC7xFAcfxk6o2X00L7hiHFM0=;
-        b=IlCU0xIj7zIblJIPH7D74lyaARCwahGWGb4+9orymP608dkl3/Xd3ACVWg6JkyvHJ+
-         XzovZjEs0aKja/So1o6OzyRUEKSqqg/dU5rQ6jKeIRTcSb0k2pksl23LsMFskjPFbqev
-         InhRS1KxNkmuj14ozVjW4FkR8+cYvR9+8V/l+MHsB7A2kMA7YTH3iY0ue9MlRf7qT+cH
-         bIfmxirCwto7FvKr1HbbMcJTLNs8G9/V/L6VCzF1tbaLxMoxgxLjx4jzEWWSbhk5rYub
-         9ALY7R5yvQaDEtp89aUodPznu+FbIcCswzhLe8a7WcUf6LOpTDcWj7S34Wm/V1851VvF
-         ZrMQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798516010; x=1799120810; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
-        b=Pjo0qO2T9gtdH00cUFW/lZ+hMsx/PZtUO8ufJDpGQ3XJ8ou2oy6d50PzI0/nTDF8Kx
-         QtKew6VMByfaOsSiMABDZ0FUsbajB6+fo4pU6Dm43cX7/zRKoj0A5UXokKWBl7VP1Sg2
-         Jc+9W2/ndH7UChzAdJyvQz16hTs/fNV2VAa4l7KAP6/9Vz1X/PmLqlBPSRvnudWHLAfj
-         7HnuYS3alPa7uzCIZ8yXjVv3z6Cqu4BlNv9VRBJuG7JdP9XCmxG1X3v7Ntdw8ZOly9f0
-         E7gMr9pNNOvLtSY1l/gyZPDDmNk/uHYpA73W3QlXhUeTLF0qeD+Jh2951cw6pArxG1XP
-         GA6A==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TGxuooMh
+Received: by mail-pf1-f227.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso3962518b3a.0
+        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 19:49:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798516010; x=1799120810;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
-        b=XcgBHSBVePivroc8SxTKoVa/4arodsDdaSkp3wbXhphdp2pBtXuPGkOVmNq2lQbvC1
-         K85Kyh7IMWZc3Kw01w+Vog3AULTVKVGCvKRVFInbasWSWNnrFjyp44BlnUhGel3EdwL0
-         MESkEvFSqnY981vMFmyswe12dMe5nco3iR+8HNYOYZfeMG/3ruZyHFXkkg42TLJGIYBh
-         MtjhHY9P2SpkiIs0EBzib9vlDXfDr5VD6Op+3Y6wRe5hKygcFjfaizs3cST36S0MgT3G
-         cIPmmQse5pq8dqtBraHB9zFo23kU8/QeD6uU9WtOQAVsRGSgOViTzmQcC3xPU8MQ8CSj
-         dtow==
-X-Forwarded-Encrypted: i=1; AL+hErGLl7k7h0phy6hv5K9zucoOWfe+zJU2c57boX6Ji6lmZXedWKfw5g1BldIaLZp6prST+Ml+gZz6eMcx@vger.kernel.org
-X-Gm-Message-State: AB4q+uHV8t5d9X1oCgtuQPoBY3Wmcwq29TmGsGFLlmNvly867jkBEdjC
-	YtJohYDmXpP9tdwlaaGpeSQKeZ//3oIL1EUK73FMOzMNF1X1/rL8XgUJ2nECi6FUXo2UHRYZe3B
-	Fe78qwu+/n4W+2B0P9HMuaJwvC9M/qEa/L89fKcg=
-X-Gm-Gg: AZFdTZegmMv5Yx8rWvK80OGmqsVXM+qYroj3Ni+ODqxIC5HzcYoO9NLn4vTYjW9Vuok
-	XdSj5l0Db4DK5la9ySffrz6OYLEIFkDFKJ7v9A+NUg7wBr2ZxUjnvdCbRBvTsLOB2syljV4h66v
-	M1K93BxDislMffjCl/kA+30FOjo+kZNdYPFO7jkj5FWYCDijjNX8sHABRJenjFWxa+GJhF2Tj9c
-	prAfjerSn3/ayBj25QlEhFwnwdIGNMP4U8sXfibf+7z1/VC2FT4k8rZKEmL/tC4E2RtsK32O5fa
-	IBWeK+r8WK8O9yqRbh0BN+OreoFalhvONJ1+9vg74pmGz/u1B1pvXEV5hIRhedYMaaQJfOAjkYm
-	2I/zT3X3nX9AkCUrohDv4KahhGhfz6tqTHK0o12x2GEntQ2MMXxrc0Ap/
-X-Received: by 2002:a05:6820:5711:10b0:715:21d1:b81 with SMTP id
- 006d021491bc7-73ac85476c4mr11736938eaf.80.1798516010464; Mon, 28 Dec 2026
- 19:46:50 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 22:46:47 -0500
+        d=1e100.net; s=20260707; t=1798516185; x=1799120985;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=baTmBR0RUB6oS6EqN1U5FPzwYpqULlXQ6jWukIwgdEw=;
+        b=FrZsfwJ+pA46A5eq/d758c+45nHL5JOMGQs1MO9EXOH1/nzV3yiQKibjAxg/Suop2K
+         TBCvo0rpZwnb1nwGepGNuJr/ZbxZwEeBW1TAw1f454cYPYTa85pZOXyXxbns1ALRh0hP
+         /X6qPMqcSb7eq25fNtgYCZ+rkQi2kR7Hyeh7ITub4uusjAtCW6UUZMhW9AlwIcIwDbZo
+         7VkiX+T/QsBqdOa/YyenfrnrWmKroTLwFobCFV25uqKt5TjrdmvJKM5sQ1ku5OfK72k/
+         pVTJrgqhlNYjOFYB6dSImLQvYlndG7wlRCPVcDPVzDs4dtd/hGMyZdcT8BSoD7n8Pxh0
+         ROeA==
+X-Forwarded-Encrypted: i=1; AL+hErG64n58x7nYHjrp4COFREiNWXIu0x0rKAw++cQ51w2QH2abVus3heyQ/ufPm1oolS6jTzDXsmqlAMsh@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOVdtNsHc1/ViuBeUcQM7JQyMFjup+xZimy8sCUPAApkRo7NjL
+	5Vtvwe9QfG8JlDCW386CW/pUMsq2NICuSvaiuTc0JBk/rDG0qB2z5zxA1vTJSfz5QNCtAgcb7CV
+	5LzugYK9lf/x6uMHHnCckByqCKCrpzuwyu9GW6Epx87XkDOU6aKcjDyq3RXfx06Zg9LyIYS/fNd
+	opXezJu7Tw6Evd5q1cyWKKDe97IRj0tbYl3aj/l0EX/at6oi3/yOc6CKPMagQBXNs4vPad7idPq
+	WKEi8LDZgnmBprBCUh1lw==
+X-Gm-Gg: AZFdTZfRsvp5+LbjcR100qo5HXTEcBXdyds6h1APhCdp2QMHAN+NMkCXv3lVgLzayZ5
+	Y4MFu/tKD5zhCUYhJA32shNEtT2ZlrK9chA0p09YyHHnTlsFQZTlSOdxhhMqN13mePGn4apaKW9
+	zm0sBWh7GL4QX3XPC7w6fR8kZc4iQCxZg7Dfo8i/yTi4puMo/pAKWeyMJOKLiqUOd2VKRha/ICD
+	1bMgHWfGEqX/2JNJ7Hi08tCx/xBBC92vjdb45eoKN6B5gSCxp6QZZSUq7y1/B6N94yZkjZlCePd
+	6cMpA5gUMAVAt+H8dornqIB7jx38RCydUw4mVq7HqrUgRZPTqAzyEE3YTU/lHIxYlhYL3YWrQyP
+	JVzL5h8zVAcfJKAY5Tbx2d3tm2OzpN10XIS7us1qYoEbNEVT0p7qfSRO9e3w40QIeHCXHJNKMB/
+	q+wTHtu2IcCMvLiym1gpWezX3iObDwcN0pa5Q4ZhLzXUxgmuWpBAk=
+X-Received: by 2002:a05:6a00:2e15:b0:8f2:2cb8:2f92 with SMTP id d2e1a72fcca58-8f274dbb63amr18074626b3a.48.1798516184723;
+        Mon, 28 Dec 2026 19:49:44 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
+        by smtp-relay.gmail.com with ESMTPS id d2e1a72fcca58-8f246274ab7sm832915b3a.9.2026.12.28.19.49.44
+        for <devicetree@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 28 Dec 2026 19:49:44 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38ab6e9c69bso5514734eec.0
+        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 19:49:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1798516183; x=1799120983; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=baTmBR0RUB6oS6EqN1U5FPzwYpqULlXQ6jWukIwgdEw=;
+        b=TGxuooMh13rT8I5p6ga0Q7i6z6tsBk85hXXpj2kbZBaAezdG8d2i3F8cnu89GwTjXm
+         sCHtElH3DN/C9qY0hJz+bWpzicmURqk+LgCe6ELprRip5JrnT6+4YmUvQf0lUiYsWADK
+         C9a/ndh7dYr1/n4ySFg/w3DGNFebmard0PRZE=
+X-Forwarded-Encrypted: i=1; AL+hErGuC7aB0k6X0emE2Pz+KIuolYbG/bII42B/E6VC+gEo8t6n0/PhhBmrAsJRJRAsO20F14fzOcnBq5oZ@vger.kernel.org
+X-Received: by 2002:a05:7300:d507:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-38b1487aeb9mr32665223eec.1.1798516182804;
+        Mon, 28 Dec 2026 19:49:42 -0800 (PST)
+X-Received: by 2002:a05:7300:d507:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-38b1487aeb9mr32665192eec.1.1798516182102;
+        Mon, 28 Dec 2026 19:49:42 -0800 (PST)
+Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm52270264eec.11.2026.12.28.19.49.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 19:49:41 -0800 (PST)
+Message-ID: <fa9f09e9-b989-415f-9e01-9e37de9ba0dd@broadcom.com>
+Date: Mon, 28 Dec 2026 19:49:38 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,88 +106,103 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <31d99bd2-4d22-4de4-b799-d218025a77c2@kernel.org>
-References: <20261226-mfd-exynos-lpass-exynos7420-v2-0-88eb74fe39b1@gmail.com>
- <20261226-mfd-exynos-lpass-exynos7420-v2-1-88eb74fe39b1@gmail.com>
- <20261228-deft-neon-cuscus-84ef8c@quoll> <31d99bd2-4d22-4de4-b799-d218025a77c2@kernel.org>
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Date: Mon, 28 Dec 2026 22:46:47 -0500
-X-Gm-Features: Aa3M54pyi9Q_50Gf2upS_IHq7WU9EAKoXHWSIvWXOl_AtxVaxSvtcyvee9YrL6Y
-Message-ID: <CANiBRxc_UueC=EJP=eQG9c34b_+93MeO8+PVKJJoAhVvjZDvfA@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] dt-bindings: mfd: samsung,exynos5433-lpass:
- Describe Exynos7420
-To: krzk@kernel.org
-Cc: peter.griffin@linaro.org, s.nawrocki@samsung.com, conor+dt@kernel.org, 
-	robh@kernel.org, lee@kernel.org, krzk+dt@kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	alim.akhtar@samsung.com, linux-samsung-soc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: broadcom: bcm2712-d-rpi-5-b: Add fallback
+ compatible for brcm,bcm2712
+To: Stefan Wahren <wahrenst@gmx.net>, =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?=
+ <ukleinek@debian.org>, Ray Jui <ray.jui@broadcom.com>,
+ Scott Branden <scott.branden@broadcom.com>,
+ Gregor Herburger <gregor.herburger@linutronix.de>,
+ Eric Anholt <eric@anholt.net>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Artem Martus <artemmartus2012@gmail.com>,
+ Karl Mehltretter <kmehltretter@gmail.com>, devicetree@vger.kernel.org,
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Arnd Bergmann <arnd@arndb.de>, stable@vger.kernel.org,
+ Peter Robinson <pbrobinson@gmail.com>
+References: <20261227142537.2488276-2-ukleinek@debian.org>
+ <80bc0827-cd04-4843-bebf-b04da2539b59@gmx.net>
+Content-Language: en-US
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <80bc0827-cd04-4843-bebf-b04da2539b59@gmx.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Hi Krzysztof,
 
-Sorry about the confusing wording in my previous replies. I didn't
-review some of the AI-assisted text carefully enough before sending
-it.
 
-I've gone back to the stock G9209 kernel and DTBs. You're right that
-the missing gate in the downstream clock driver doesn't tell us
-whether SFR0 has its own clock.
+On 12/28/2026 9:03 AM, Stefan Wahren wrote:
+> [Add Peter]
+> 
+> Am 27.12.26 um 15:25 schrieb Uwe Kleine-König:
+>> Without brcm,bcm2712 the bootrom loader on my rpi5 logs
+>>
+>>     ...
+>>      88.65 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
+>>      88.86 dt-match: compatible: raspberrypi,5-model-b-d0 match: 
+>> brcm,bcm2712
+>>      88.87 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
+>>      88.80 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string 
+>> brcm,bcm2712
+>>      88.87
+>>      88.88 The installed operating system (OS) does not indicate 
+>> support for Raspberry Pi 5
+>>      88.95 Update the OS or set os_check=0 in config.txt to skip this 
+>> check.
+>>
+>> and then fails to boot. While some people report that os_check=0 makes
+>> the machine boot, it doesn't for me. Instead of reverting the commit
+>> that switched from brcm,bcm2712 to brcm,bcm2712-d0 add the former as
+>> fallback.
+>>
+>> Fixes: ef76568f5191 ("arm64: dts: broadcom: bcm2712-d-rpi-5-b: add 
+>> compatible")
+>> Closes: https://lore.kernel.org/all/ay5oircIf0RCLGqV@monoceros
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Uwe Kleine-König <ukleinek@debian.org>
+>> ---
+> Maybe the commit log needs a little update, after your EEPROM update.
 
-I could identify the DMAC and SRAMC gates, but not the SFR0 clock. I
-also found that the downstream driver enables DMAC before all three
-resets (MEM, I2S and DMA), not just the DMA reset as described in v2.
+That would be appreciated since this gives useful information for 
+people. Uwe, do you mind resubmitting?
 
-Does anyone have an Exynos7420 TRM or a CMU_AUD/LPASS clock diagram
-they can share? In particular, I'd like to find out which clock feeds
-SFR0 and whether the LPASS reset logic itself needs the DMAC clock or
-only the PL330 does.
+Thanks!
+-- 
+Florian
 
-I'll hold off on v3 until I can clarify these points.
-
-Thanks,
-Jiang Tianyou
-
-On Mon, 28 Dec 2026 08:40:35 +0100, Krzysztof Kozlowski <krzk@kernel.org> wrote:
-> On 28/12/2026 08:36, Krzysztof Kozlowski wrote:
-> > On Sat, Dec 26, 2026 at 11:49:52AM +0000, Jiang Tianyou wrote:
-> >> Add samsung,exynos7420-lpass alongside samsung,exynos5433-lpass.
-> >> Exynos7420 (hardware VERSION register 0x00370100 observed on silicon;
-> >> Samsung's universal7420 driver maps the compatible to LPASS_VER_370210
-> >> without reading a version register) retains both the LPASS TOP
-> >> (0x11400000) and LPASS-s (0x11500000) register ranges, matching
-> >> exynos7420.dtsi and sound/soc/samsung/lpass.c.
-> >>
-> >> Keep the existing Exynos5433 sfr0_ctrl clock and example untouched.
-> >
-> > I do not see how you kept sfr0_ctrl untouched. Or what is this even
-> > about. Your new device does not have sfr0_ctrl, so are you speaking
-> > about existing device? But how could you even touch existing binding?
-> >
-> > Sorry, this does not go to the right direction and LLM gives you all the
-> > time wrong hints.
-> >
-> >> Unlike Exynos5433's CLK_PCLK_SFR0_CTRL, Exynos7420 CMU_AUD does not
-> >> register a pclk_sfr0 gate (drivers/clk/samsung/clk-exynos7420.c:80,
-> >> 3320-3332 declares the enum entry without a gate). For Exynos7420,
-> >
-> > Drivers are irrelevant. You describe here hardware.
-> >
-> >> describe the sramc clock and the reset-only dmac clock (briefly
-> >> enabled around the DMA software reset pulse so ADMA can clock-gate
-> >> independently afterward) and provide a full example with power-domains
-> >> and child nodes. The example uses literal clock IDs corresponding to
-> >> ACLK_ADMA (5), ACLK_SRAMC (8), PCLK_I2S (3), SCLK_I2S (1),
-> >> PCLK_UART (6) and SCLK_UART (7) from the Exynos7 clock series so it
-> >> validates standalone.
-> >
-> > I understand nothing from entire commit msg.
->
-> And to be clear: whatever you claim here that Exynos7420 does not have
-> SFR0 is not true. It has. Its address space is almost the same as
-> Exynos5433, so SFR exists and it has the same or almost the same
-> register layout as Exynos5433. Exynos7420 comes additionally with two
-> watchdogs, sysreg and VIC.
->
-> Best regards,
-> Krzysztof
