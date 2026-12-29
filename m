@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584795;
-	b=UCdLn/QpfpkKOYNsLvITaI7ZdgKSY7fCdl/Ox/5cANtgiqrQ1Su5sn1hCaPIP/f3li+M
-	 Moxpr6ZFVqd7IJtefMBrJzE/sqdpkOx0qqyHDq6N36BxwMYWLc79Uh2G202U1ZvMuHb94
-	 4tQncP8kAiT22xaoijcFAsN7/GlHSnQAZctOh6Md3jX78WRpYhd36a9fnIJalWoOq21rB
-	 NOj05//B+5ANNsNJJKHCiyULlzoxuKHGvQZUguz+vcENOA1QrFmoGLqFYff1BEmCpJX8M
-	 /bT+KVRwPBz0HUDSiOT1jHJsE+dO8Sovb8mZlyRVPINnMdOPMmJQGCzBRxIYJ24f+SA==
+	t=1798585002;
+	b=y0/YwrqcOpOqj1mrg6P4ZHegpqsGH0IMtM2MQxiHuYdiZQnsMY3foIYEWAb9cHaFGnIk
+	 4WdKjH6rqOPBmYci4oT+WvXQn0koqr4DnRjv8Rx4SrCsZIHIVJp7uByjdi7w8d/3GifR1
+	 yrcdwMp8RVXWhTvngMPDvHF6cyso/e9s2mazV+WVfUh7OzrB/U1tl/UlT41YhoAxPb6Sy
+	 M2FtXhJ/epL1knzLZTauzsZX3K7isqSre6EPg9g5DUHkpiCDpMJL4W5ZhIbWbubRwQWt+
+	 hL17WG6QPYgfX9I5rcDTn8bt6QbQYNlW3B1uNoae2vyZF0iFLoymLrNKp42dBJdWlHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584795;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZqNjSXtIgr3+JGw1omZQ1rPd0+oMTQuo1+wJmJJsbvI=;
-	b=NVloeNQQ/afw4Fciqr0k66RvUCuXnkaEfUre9dvhJAjeCRjsnbNHbPc7pqIUAciN0cL3
-	 6ywpwmCvDGYPEZ0bAX9CjkfI4djoVhafOsjzp5mmaJIhfe7BtI6+fQDLD0TbOCculTEpE
-	 xEz4OjUaT17guR4Yg/Epw0KSOprmfIvwO4EIjRydlxovZnhW7n3yC+qhhG3SZA6keuK4o
-	 c5haPLZLzlhodWaZUuWrFoPVx4W+IEuMdsCzyTC1wJ/CX9IlNzD8q9DpFybXAGULW+cuN
-	 Bhl8Mc5UkCLG30z2WKCAp4clRTlGGkPRSEliYYqnqWmAYelXT8eTr/ZIhLPa7evO+VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585002;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Nv8SV8e79cyBbEEKQHjRVwd4zj661fkKC/EEfbc9NJE=;
+	b=2fHAQ9ir3D4fgVEmIQ25Je8NiHJxqxugmWxZwtfnSt57wYdPHLkptO6YXyALRRror0hG
+	 HMGPh/phfN/3DcD3Q+nodEmyfU4I1TLE+8t3tqWUeKK5TJhwvywtZK20aViqSiuswxXsD
+	 9hokSnxRRymnYdsllTnd20TNqQjlfUk0tMiaP2AVgI9eSbMjKqUsBK8bbHoJxvIH6mT6W
+	 Ll7oKr54zzL7qWDan2l+9EcILWbWY1EtacLhf9Qmt1bNPDwes7P5QoKeAv0q5Jkj1Zj4F
+	 Kq5c9aMXOTZqxuLbsowRZiWgRf3ZHVVYQ/z9uoJSorwIOP3F2qQJhaWOmSyr8/KdTiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mGR/mx8T";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LtV9fCQA;
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BAD606A31F;
-	Tue, 29 Dec 2026 22:53:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 990AF606A335
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 22:56:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 990AF606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGR/mx8T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CADA61F000D9;
-	Tue, 29 Dec 2026 22:53:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798584795;
-	bh=ZqNjSXtIgr3+JGw1omZQ1rPd0+oMTQuo1+wJmJJsbvI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mGR/mx8ToToeDTtCWncFyGelNtg3RVgwEMr9/14ZReLBLVywfJOqqVcY3dBm97cHl
-	 giE02dO3RmvOEyE9g+pJIOBuJ78t+aD+Rb7R5TISarxp1FiLEZqe526NOd5SIRxxwL
-	 5kvOx4Z6qFhGyU/WQL719Nb6rk/d1QJayr7AP8muXAKDXwl4Zi5P1pefpzcYKPq4T+
-	 C39dHhyD7y+i83fF6UQibeOrbDk7Sz+cRHnnAckxoJoTEQr3hMtazqioD3fgK1S+dx
-	 vRCMmXLk3XwG2KrGIUJTL9Kp1LakMa+AcSUEp74u+003Dfa4PJP5kPYtrKoCja0+YX
-	 dH4srxhyCK+cA==
-Date: Tue, 29 Dec 2026 16:53:13 -0600
-From: Rob Herring <robh@kernel.org>
-To: Pengfei Zhang <zhangfeionline@gmail.com>
-Cc: Saravana Kannan <saravanak@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	devicetree@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, zhangpengfei16@xiaomi.com
-Subject: Re: [PATCH 2/2] of: Drop the bin_attribute from struct property
-Message-ID: <20261229225313.GA3522784-robh@kernel.org>
-References: <20261227145312.71222-1-zhangfeionline@gmail.com>
- <20261227145312.71222-3-zhangfeionline@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LtV9fCQA
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-952863b7614so1034454685a.2
+        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 14:56:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798585001; x=1799189801; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Nv8SV8e79cyBbEEKQHjRVwd4zj661fkKC/EEfbc9NJE=;
+        b=LtV9fCQAzDLp8ellDSL3w7bBW/tMUgEUnIn4KbQQxCu52s3ptde2fumSdwVLqERzHJ
+         f88H3fYlVVpD2YuZ4zMv2gmDc1wfamQ4KD4fzvRhe2QKSFMP1a5HXlXy+kS/YCD+cmm2
+         QlI/5ugafqoSvTHK7IfzvvDgicQiFyuAYy7ZfYYephbEOND+7pcpAbcBrDUhwNopXHnM
+         spqe521Zz1N9UN5kV23cZNW5QCOsusne9GqU9wpiIN7p7z0sw+80Ip0q16LV1T4UVUOp
+         bopfjIwj2auQiAQmfsqdXubLyRdghb4PWTP/3iUWaCdAGrWQh5vG4EC2TQ+fKRk7cds4
+         Fqlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798585001; x=1799189801;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Nv8SV8e79cyBbEEKQHjRVwd4zj661fkKC/EEfbc9NJE=;
+        b=xpq5UXeGIEluzUYcjzFS1u9F10RRp1dnolC9SoX9Yd+MBAT22dNaekCub9ugfu04kR
+         xKjQ5WonsEeZeIJQaF7RcDPQs3LJDnf+hhZgUrLsJACnvwBgQzgRv5whI7GrmzypZUmX
+         ajSpA6kdqJo4n3nEd7KxOksZoUC6Jvr+rb9sifDUakXr1+DV7hIKpDlPoQr3d0Fz/pkI
+         QzFOiLt2puCONhYQJy7QZC8Y5nsl88soJcOGBroPmy+achDk/+TbTRCFR1f0uRtPTLKQ
+         ya2uQBeP1jRYnKtFsISHlfNnmNQtcRsEjWMvRG3bbMnjlvcZQ5ut75wwCZ0EiObkkHAS
+         fW+Q==
+X-Forwarded-Encrypted: i=1; AL+hErGF/z4TWBlDMmO1WwCJb3dSd3RiAKauJCNHYdqtkaIjVDORwNknXpvcjQSQGx8ChkbbPWg4RfZ7Ty/4@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuUlW7mOwkf/60HO7fOSBxuvrO8KzPwW2iYKEOHbPorB/IEz/6
+	t6GYowd7q6HIPyCJPBmlxUzf3LW9Ga+tI/zPSUaFK4zwO8rN2HuGc7E=
+X-Gm-Gg: AZFdTZc7RV256Qr+9oGZ80Y7zjC1wthxAKvkhqixhWKNZHmGHSHrOmJCU6JLEIsiftZ
+	jvXX0wQUnZVnClacA9Npi3eHyZhb4g8YB6Yk95B4uIu2XJ7MJIU1Irmif5ejt9mkCxfDo5JZ9+/
+	XcBiMVB5R9R7QuIKRMiStN0BtNNciyB0hqSoQnENCdfj4WLrVwwdDfMRloNW/jv6FeLX7+B4cPt
+	gVnnWX29sEmHcNAVxjzDdexAcLaPg87oVLmX7p0xMNWEBuQyWUq/oh3GiE4hGz6Pwz2JrN3VDlg
+	9yOATxCditr5aXYNIBSDkCfBkmkaL942kYJLtOBkRZLiahKqd9AbgINc4OJDbWVUEJY4f475C5w
+	n/CRVuvEmtt/qLSNNqSYoxofmE1OKOgPRZP1KohXjhDbJCN6+I2mCnVRt5+S8ecEcdDlqd8Iub0
+	bbI6T+sIZMhgaWACKzNJTekRYn/MV6QUVszknwEzoUnh5QWn/VvFkOO3/tzMeBFkZuaXZIazfoc
+	Cm5l9s1VGp981PsL2Bod4DPoRQNLYd/5VE4sZWUlPSVsjeSjkkSIAh+vhl6tSCa3wdGOEKGgXKT
+	t1wYGXEmkQ7qXNPS41xFS4l5+v/Hh+DRW67mkVxNldJ/dY5b/6jKHlia/imYZwlTMidBLxtiCKi
+	cDFSbHZVkFJ6A9I8wLHA=
+X-Received: by 2002:a05:620a:c41:b0:94d:4dcf:4e71 with SMTP id af79cd13be357-9562926311fmr3963125185a.2.1798585000544;
+        Tue, 29 Dec 2026 14:56:40 -0800 (PST)
+Received: from earl.dab-ling.ts.net ([2601:46:900:b332:15c3:6348:9e4c:d2b6])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dfafaadbsm2485024785a.30.2026.12.29.14.56.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 14:56:39 -0800 (PST)
+From: Burke Cates <burke.cates@gmail.com>
+To: andersson@kernel.org,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] arm64: dts: qcom: glymur-asus-zenbook-a16: Protect the OOB QUP clocks
+Date: Tue, 29 Dec 2026 17:55:24 -0500
+Message-ID: <20261229225524.52753-1-burke.cates@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,177 +103,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227145312.71222-3-zhangfeionline@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 27, 2026 at 09:53:12AM -0500, Pengfei Zhang wrote:
-> Every struct property embeds a struct bin_attribute for its file in
-> /sys/firmware/devicetree, which repeats the name, the length and the
-> value of the property.
-> 
-> Use private binary files of sysfs and drop it. struct property goes
-> from 112 to 40 bytes on 64-bit with CONFIG_OF_DYNAMIC. The name of the
-> file is not kept either: to remove the file, try the name of the
-> property and then the names that safe_name() may have given it,
-> OF_SAFE_NAME_TRIES of them.
-> 
-> The pointer that identifies a file is the property. The file is gone,
-> and all reads of it have returned, before of_remove_property() or
-> of_update_property() return, so the pointer is not used after the
-> caller frees the property, as pseries does. For that reason the names
-> for the removal are allocated with __GFP_NOFAIL.
-> 
-> Nothing changes for user space. On arm64, with the devicetree of an
-> SM8550 phone (3591 nodes, 17351 properties), 1216 KiB less are
-> reserved at boot for the unflattened tree, and the kmalloc caches that
-> had the names of the files have 272 KiB less in use.
+TrustZone needs GCC_QUPV3_OOB_M_AHB_CLK and GCC_QUPV3_OOB_S0_CLK to write
+non-volatile EFI variables. The firmware leaves both running, but nothing
+in the device tree uses them, so clk_disable_unused() gates them during
+boot. After that, every non-volatile SetVariable call through uefisecapp
+stalls for about 3.4 seconds and fails with EFI_DEVICE_ERROR, which
+efivarfs reports as -EIO.
 
-The same duplication exists for node names. It's worse because there is 
-'name' and 'full_name' for without and with the unit-address, 
-respectively. I'd like to get rid of all users of 'name' and make them 
-store it themselves if they need it (there's a printk format specifier 
-to get the string) or have them use full_name instead. But that should 
-be indirect because I also want to make the node and property structs 
-opaque.
+List the two clocks in protected-clocks, so that Linux doesn't register
+them and leaves them running. Writes then take about 0.6 seconds and the
+variables persist across a reboot.
 
-We also store 'name' as a property. We could probably just get rid of 
-that (at least on anything but powerpc or sparc) or make it just a 
-sysfs attr and not a property.
+The firmware TPM needs the same two clocks.
 
-> 
-> Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
-> ---
->  drivers/of/kobj.c  | 54 ++++++++++++++++++++++++++++------------------
->  include/linux/of.h |  3 ---
->  2 files changed, 33 insertions(+), 24 deletions(-)
-> 
-> diff --git a/drivers/of/kobj.c b/drivers/of/kobj.c
-> index 7f97e28d0..cf12396ae 100644
-> --- a/drivers/of/kobj.c
-> +++ b/drivers/of/kobj.c
-> @@ -26,18 +26,26 @@ static void of_node_release(struct kobject *kobj)
->  }
->  #endif /* CONFIG_OF_DYNAMIC */
->  
-> +static ssize_t of_node_property_read(struct kobject *kobj, void *priv,
-> +				     char *buf, loff_t offset, size_t count)
-> +{
-> +	struct property *pp = priv;
-> +
-> +	return memory_read_from_buffer(buf, count, &offset, pp->value, pp->length);
-> +}
-> +
-> +static const struct sysfs_priv_bin_ops of_node_priv_bin_ops = {
-> +	.read = of_node_property_read,
-> +};
-> +
->  const struct kobj_type of_node_ktype = {
->  	.release = of_node_release,
-> +	.priv_bin_ops = &of_node_priv_bin_ops,
->  };
->  EXPORT_SYMBOL_IF_KUNIT(of_node_ktype);
->  
-> -static ssize_t of_node_property_read(struct file *filp, struct kobject *kobj,
-> -				const struct bin_attribute *bin_attr, char *buf,
-> -				loff_t offset, size_t count)
-> -{
-> -	struct property *pp = container_of(bin_attr, struct property, attr);
-> -	return memory_read_from_buffer(buf, count, &offset, pp->value, pp->length);
-> -}
-> +/* how many names safe_name() tries after the original one */
-> +#define OF_SAFE_NAME_TRIES	16
+Fixes: e8fbbca94db7 ("arm64: dts: qcom: glymur: Add Asus Zenbook A16 (UX3607OA)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Burke Cates <burke.cates@gmail.com>
+---
 
-It has never been clear to me when we would ever need more than 
-one try...
+Notes:
+    Tested on the A16 (BIOS 314) on mainline a79543c10b20 with no patches
+    except this one. Same kernel image, with and without the property:
+     - without (1 boot): 3 of 3 non-volatile writes fail with -EIO after 3.4 s
+     - with (2 boots): 6 of 6 writes work and read back, in about 0.6 s
+    
+    Tested earlier on 7.4-rc3 with out-of-tree Glymur patches and BIOS 312:
+    the same result, and a variable was read back after a reboot. With an
+    out-of-tree TPM driver, the firmware TPM's first command fails and the TPM
+    stays in failure mode in 5 of 5 boots without the two clocks.
+    
+    Another A16 owner reports the same EFI write failure, fixed by TPM patches
+    that include this change:
+    https://github.com/FixItFoundry/zenbook-a16-linux/pull/45
+    
+    I don't know what TrustZone has on this serial engine. The other Glymur
+    boards reserve the same "OOB UART" pins, so they may need this too, but I
+    can only test the A16. Would you rather have it in glymur.dtsi?
+    
+    The cause was found and this patch drafted with an AI coding assistant
+    (Claude Code), including the tests, which ran on my laptop.
 
->  
->  /* always return newly allocated name, caller must free after use */
->  static const char *safe_name(const struct kobject *kobj, const char *orig_name)
-> @@ -47,7 +55,7 @@ static const char *safe_name(const struct kobject *kobj, const char *orig_name)
->  	int i = 0;
->  
->  	/* don't be a hero. After 16 tries give up */
-> -	while (i < 16 && (kn = sysfs_get_dirent(kobj->sd, name))) {
-> +	while (i < OF_SAFE_NAME_TRIES && (kn = sysfs_get_dirent(kobj->sd, name))) {
->  		sysfs_put(kn);
->  		if (name != orig_name)
->  			kfree(name);
-> @@ -67,6 +75,7 @@ static const char *safe_name(const struct kobject *kobj, const char *orig_name)
->  
->  int __of_add_property_sysfs(struct device_node *np, struct property *pp)
->  {
-> +	const char *name;
->  	int rc;
->  
->  	/* Important: Don't leak passwords */
-> @@ -78,30 +87,33 @@ int __of_add_property_sysfs(struct device_node *np, struct property *pp)
->  	if (!of_kset || !of_node_is_attached(np))
->  		return 0;
->  
-> -	sysfs_bin_attr_init(&pp->attr);
-> -	pp->attr.attr.name = safe_name(&np->kobj, pp->name);
-> -	if (!pp->attr.attr.name)
-> +	name = safe_name(&np->kobj, pp->name);
+ .../boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts      | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-If we guarantee that child node names are created after properties, then 
-we don't need safe_name() here. That's only needed for child node name 
-and property name colliding. And we should probably modify the node 
-names rather than modifying property names.
+diff --git a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
+index 39d6706276b2..c65e80144522 100644
+--- a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
++++ b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
+@@ -500,6 +500,12 @@ vreg_s8f0: smps8 {
+ 	};
+ };
+ 
++&gcc {
++	/* Used by TrustZone, e.g. to write EFI variables */
++	protected-clocks = <GCC_QUPV3_OOB_M_AHB_CLK>,
++			   <GCC_QUPV3_OOB_S0_CLK>;
++};
++
+ &gpu {
+ 	status = "okay";
+ };
 
-> +	if (!name)
->  		return -ENOMEM;
-> -	pp->attr.attr.mode = secure ? 0400 : 0444;
-> -	pp->attr.size = secure ? 0 : pp->length;
-> -	pp->attr.read = of_node_property_read;
->  
-> -	rc = sysfs_create_bin_file(&np->kobj, &pp->attr);
-> +	rc = sysfs_create_priv_bin_file(&np->kobj, name, secure ? 0400 : 0444,
-> +					secure ? 0 : pp->length, pp);
-> +	kfree(name);
->  	WARN(rc, "error adding attribute %s to node %pOF\n", pp->name, np);
->  	return rc;
->  }
->  
->  void __of_sysfs_remove_bin_file(struct device_node *np, const struct property *prop)
->  {
-> -	if (!IS_ENABLED(CONFIG_SYSFS))
-> -		return;
-> +	const char *name;
-> +	int i, rc;
->  
-> -	/* safe_name() failed, there is no file */
-> -	if (!prop->attr.attr.name)
-> +	if (!IS_ENABLED(CONFIG_SYSFS))
->  		return;
->  
-> -	sysfs_remove_bin_file(&np->kobj, &prop->attr);
-> -	kfree(prop->attr.attr.name);
-> +	/* The file has the name of the property, unless safe_name() renamed it */
-> +	rc = sysfs_remove_priv_bin_file(&np->kobj, prop->name, prop);
-> +	for (i = 1; rc && i <= OF_SAFE_NAME_TRIES; i++) {
-> +		/* The file must go, the caller may free the property */
-> +		name = kasprintf(GFP_KERNEL | __GFP_NOFAIL, "%s#%i", prop->name, i);
-> +		rc = sysfs_remove_priv_bin_file(&np->kobj, name, prop);
-> +		kfree(name);
-> +	}
->  }
->  
->  void __of_remove_property_sysfs(struct device_node *np, const struct property *prop)
-> diff --git a/include/linux/of.h b/include/linux/of.h
-> index 44d83133a..ae28613c8 100644
-> --- a/include/linux/of.h
-> +++ b/include/linux/of.h
-> @@ -36,9 +36,6 @@ struct property {
->  #if defined(CONFIG_OF_PROMTREE)
->  	unsigned int unique_id;
->  #endif
-> -#if defined(CONFIG_OF_KOBJ)
-> -	struct bin_attribute attr;
-> -#endif
->  };
->  
->  #if defined(CONFIG_SPARC)
-> -- 
-> 2.47.3
-> 
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.56.1
+
