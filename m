@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798537724;
-	b=N2lHmqatke78a7/Jjt0P6jiE3ez4T70z9+bKZc9R9uqLZTjrrnY3LudNEUsMkFXd7eew
-	 tkpNpBlsAkldfoF7pKUJrgKEZjFoDnjnXidNr40k0Eah3Nvi42ytqG6B4EX6fH86qzIJ4
-	 aOIS6dhOm9BOXqSX4E3FADrAALBxC0N5+DIMtBjpFJswIPvHqj0ScWwTJjhvh43fuTNGa
-	 pbl5oLg8nf97QLwJ3JBVh+mx29j/ExCeFMdbR8EtGqPtdbkbpj8oOg7QF68WH3q4/CGTL
-	 6iQPjACLc2YXl21MQaSNN2EmE4SEHreyVCtP3MZSm3j88CuQEVB/XlQaVztz4oMgf7g==
+	t=1798537734;
+	b=zbyTDKvJmVZY2p1ipIZ0EWNxqyKT5zZz4nF4Aw4XjodwRDgxDG9t+ByPU4qYvAoy1bJq
+	 trXw11tLKu3xrd0VL/mwObqDd1xKFKPq6EgBzzf6XSVb1WLevFHredcaeT9jKMNR5dqeP
+	 psyZkjnBEDD0q+Fg5o2khyeevlgl3AKmcb6uOhW7mTQjdLUkq87/4ag0mRV6dL7JwslAZ
+	 fSQIJtOOK0MeB+xqK1IIesJb4zf7E9LMpGGCJOPpEDvCPfMr99a47yO5MAfOb05WCKWas
+	 UY9fmO33uxUXPa1RSsl4cZsbwwWNB5HzOCAHUntizJthauR/YZ2Gug1PuJwWJ1XYZew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798537724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798537734;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=W7eyx/TMXTOlRuxd8mQgPbjYwmYYZth6JGtZsabVx7Q=;
-	b=JrRt449tXWjl9nU98qXTrmS1SxyRsMf+gHv3baaqAKsI5iejerJUeHW90XgMwoRDMjzi
-	 qF+nrtwV9fz3E4odOMn4QopOfGHYCpZ2bWrQVx5ngwbgGOoft6MQHjdO0KEeDos4D1M1o
-	 agcgBh3y2FAn7+79n6RdZCSsflTlov5whAu82/f3cLJ2f3UCHJzv1kH/mBjyoZyCcevue
-	 v6VNBiGeNjJwKL3D7wvtI+vGBsa13LGf2Tw5tizQWnuXKhGpyoCCWzBQ4iOKSdYt3kzDM
-	 TEC4jk8Fl2SzgkjGNms3JTQL0vi98kFuEbQUQpysa+zvLNcGD1i2lZtGxkwmEbXdnZQ==
+	bh=9S7CPN3Dhlh/UtWQVoGsdnC/b8+q4bwRqJUxMc83Yas=;
+	b=BbswZQ5o8nyv1dNC2WpgdtZ7lL7Qfwu+AXs0PFIsVRR+nB1d4Le7m3clkRepvaQk66fD
+	 FXnsDPomQH5bUgwXZyZ/Vm/86dCgZf6k0Yi9w8KvXhyrCK71gfokNveGr324cJb1oDnqS
+	 wqc7p2GxbUQL1MhNpK3QyRHOwDj1a/2nVaYmQpSipUrUFXikriFNiXWwlNE8kBVVb4Yqs
+	 +Qb21b5iZtpvQqyCTyJEYRywLLb0q8VyOCt5MoEjVUwipwrxdDUTPe0e29fg559LGwZTc
+	 PF+UGGs4GO5e5GTOtsXE6y3bnzASN+C0GuGtro24ZiSTC5re1w1qjG2gmCnPtO6ZP1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tewcey6Z;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nxuxXSs3;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93CE606A31F
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 09:48:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B93CE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E7D1606A31F
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 09:48:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E7D1606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tewcey6Z
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1d46385cc95so3253153c88.0
-        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 01:48:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nxuxXSs3
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so8906393c88.1
+        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 01:48:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798537723; x=1799142523; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798537733; x=1799142533; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=W7eyx/TMXTOlRuxd8mQgPbjYwmYYZth6JGtZsabVx7Q=;
-        b=Tewcey6ZykZ2R3/QJoQO7MdTQRxGm2aKamQymc+LwIe/QTB1Tr8etz3PBwwXL1R76d
-         ++jpqmUg+ugsbNAReIxrp6oUDrx89L2gKNqeGRLRE1SxH/Q5RT/pbCt4aPTJZN9A4cuN
-         FKxVzW41D7ARUyPTqQv0sVD/7KDu5mpxmgTHccKIG9HNLVMthPscXqVMvTw7tWtpZsjO
-         e8sx/MsVAeH+auURXttWLl+HKgs+AWmn9n7TuyE/sLMPFta6BpJywb0sj6PxXMVdEhfC
-         eUTn7dSwakL02MoKbCyPL7E20TUktKWXTxuuzyaCir9LGuumh0musfg2cc4O3QQJK37p
-         Cj5g==
+        bh=9S7CPN3Dhlh/UtWQVoGsdnC/b8+q4bwRqJUxMc83Yas=;
+        b=nxuxXSs3Vi34vRQ5be+huuXepoyEOks2dssZKjeXnVf9iLO64YyVy1gMIJB6nFgOT1
+         yH0sjEJ4Dv5y4FujCJnEJrGHtgHJww1gXfA3tleQDuieFNTMS+dyWeyu78BitqluGTbs
+         8nEHwmHlcN1soQt9jD9itvkQBUtTGfmBY1FhSJH354ejBDeI7r1ajA0wvo+gkqDJzuQJ
+         /8PbPsKzXN91nSGd0hcnAuDS9LcsjnKHIgxK0XdX6nshCIMHHe9S8v2zT3yGm1FXRKnT
+         mkjQXKJZSn5b3SQMllVQV1U2VhdH+6qtY0ic2cXJiajKhMFzv4Ky4lGILhoUPB0rqv5t
+         nadA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798537723; x=1799142523;
+        d=1e100.net; s=20260707; t=1798537733; x=1799142533;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=W7eyx/TMXTOlRuxd8mQgPbjYwmYYZth6JGtZsabVx7Q=;
-        b=tQkpY3Fk6bVOWx/G9WAz7zNqPJ9G2ZasHS5ndx6itDhB+aFxFnKjelCFm3wZpmEy97
-         yJLqFO6cWcbXwVMrllh8QFqr2lfccXScmxFc/R9al7P2e0oSGtDsDYcwp/CC2szEiRd4
-         0X6sCTgOGd3bWprkVKWMq23gvAra96Jxw8FD1z+S4e5rpnasu8Bebg32gLs+QSb5W+ER
-         Dx6RMEdZS+e4O2Puky/QJdLqRqd07m9GnZtW0LyRIfGWJEREa3ulTbEztv7U64KSN7P7
-         1OCBTNw+Mxb4QiQ43tXrSwam3KB/yy+NiqmA/g1enAoYs9HPjK2oShHYBEs982KRRjFo
-         ZT0Q==
-X-Forwarded-Encrypted: i=1; AL+hErGnqSTFxRAG4/awr3Zs/nbJHwGggDXrHfTUNTFsJWnofWbutfvz1OUVZkrFhvpenrCn3SLeegg+FQlp@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6E5RRNzOxrzbWxpaGhEkN4JPlklvBaxlGQrh4DBawPdCQZ4KF
-	+7Jvp3IFXdkqpDTBI956mOkh+m3JYpWcSC562Sr/i2nIcsC/o7Pd7Ncs
-X-Gm-Gg: AZFdTZetBsZkuObDBqTz/cHWoIcVAULhnveoTZ1Im5B17afB6Qr8IoKuNKiHzUoscnA
-	zDysTXRS9XprtE4NgjLPTYWXGzl9SukIPe281biwJrTHPkCWk3rboVcv7vbdI58kbsk2tIlmqlj
-	XPq5KO7qy1mHIkC/F8f2c7x2Q7SWKZTBU7Nzw45ZmXb4MC0wwUIcEXMV+DEKFE8eO4uMp1vK7mJ
-	fnkCu+kjqiqA0R3J27ju6n+99iE+4iO7UmeY+SHcHhViyLYofDxNpVfqc4UQ1nF6Eq68ifNShLs
-	WWLZDtlttufBGE4XiBuCXFB1RPHgIpL89XhEp481shFhSUz7GgN6EN1VphnauneGWFnz3zIjnI3
-	9h+LGLdhkvi78NjrcPq+AwOHKn2Gs0xyLWHdhQ2pEy5kUB3y9t+kjAeEh4ST+qb+fesOHpkBSen
-	87/ZtPibX5KqqoCzLcYxuCc+vCdBrKmLGPm8d7ig5isvHWU7zibDauQZhRg0m/SqRUgtWtBYZW+
-	zS+Sj8thYQAZNZ+zxJyDqJkgjRbcSI2rrIyJVW8ltHT7tbN4dt+HP/9u1sCJVNzH4awkqOE4NPq
-	CDHokEGyZEmZwyFsn64dvbZ+BAwFIRUWKspGXvMoINCog+gJwP0M3kiwnOO0hruv7SlP0ebhg+c
-	q2KNQjknN9CW5o/u2XGP4jA==
-X-Received: by 2002:a05:701a:6954:20b0:1c4:eeca:e052 with SMTP id a92af1059eb24-1c9b76f9530mr22189049c88.8.1798537722744;
-        Tue, 29 Dec 2026 01:48:42 -0800 (PST)
+        bh=9S7CPN3Dhlh/UtWQVoGsdnC/b8+q4bwRqJUxMc83Yas=;
+        b=Nht0F36wdilEmpPFyjKp2DBXH6a8hcyA7bTPLLJ5hfowdD4oCLGsam+bWc5AjoM1Ei
+         oSDTeUbBlu5b4RvFwtJOm3asfBObD4BIDCUMla8gU2VHu5ayX7Lq9gkuIlt+2eQeybKb
+         dHTnK6IPmKzkNfyABFn3L8mMeCe0bzuliHQswz9A53oxDluZ09pQmeICQ1hIW7SuGGsH
+         eksV5d7LgafddIS85c5LiO/t6P02zhyVYdbFbY0Zl+pK9xufN2QQB7DXaSFipzCF3p6g
+         SykxrGsF9xlLBOaOxSVnxvw7VxTzGsxx3kWin5hJZuv1GcMqt19SUD08hrQVtIzgmjRs
+         BHDg==
+X-Forwarded-Encrypted: i=1; AL+hErGjjbLFI4s6MzXujXSeScKn5mrKEIp7/wi9o+SrhqWK6AWBGZYWJ2FRxDpQEbpdVYnyH3vJVftkknya@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVSU/3tL17TopTwkwhhe9IRa11iTCXlIluTqLJ7Ljvekvz3rH9
+	ixK3bUleiFvEGCowt/r7tcw3t4Vjtpy38Vn9Fb/7rf0KObicTmrYq08i
+X-Gm-Gg: AZFdTZe0sbfYVyBUmDuBp1qbXvXHa2XfFr4CZsrZFm4J4TEbO9X2S9+0zjnTKG2TYU6
+	UiynYGABP7eLlWcVyITuveayUWzdNAkhCkIIP15RLK7JpMvmJ/P2M29/We+nSmrR0fyoLxHZlqq
+	S2848fbaQqdEamZ3egR4sAoETS8pMVrVZtVpG20hOm5eKy0DCuLdRXf0pYqpwuU2Oh30LFJYO8v
+	GFuQGY8ec738voSaapFd/UdGxPRuMGK+afcQMY85SVww4MzJT475TJ3go7smOZ/IYHYtfFVq3ee
+	iOv5wBy8YUzakTqM+vL5JFuCsI02R4v+AhYKmK9WcVnSZrykRvTIeqXI2NHF2OtDa1cuEAbIHSI
+	QvBPLaMnVytwHZ1WORSzcxofzhaqDR4WZNd998VUBQmyBG1zI03OxkBs+X/zJ9tac7qy83Rqajm
+	Xn9lZWvujqVNM4TOP5ecu1s2LtNeA1e6sefLEzGjdyrZbtPZV3r8yaQ+jsMrPjCeqqhTGPEt6EU
+	vCe6AmQYrCHU9xEI4fWYOkdOW71bKlhak94xDtMkthlUWNVszJywR0m3ssNBB42WZ0JAswEbjw3
+	FuaxkrTOaZiJFFut5OKjewg/9jx1MqFSoaxeYKLDxmmL6LlfnR4BvS87cUrUnj7dowx6JAuEhBT
+	xU2lkItj54r1OvYNJ9Bx4LQ==
+X-Received: by 2002:a05:701a:cc8b:20b0:1bb:cd1b:ced with SMTP id a92af1059eb24-1c9b6885df3mr19311708c88.11.1798537733219;
+        Tue, 29 Dec 2026 01:48:53 -0800 (PST)
 Received: from not-op-Victus-by-HP-Gaming-Laptop-15-fb3xxx ([2409:40d2:54:87a2:b8ce:da1f:a9b0:f8c4])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm102560134c88.11.2026.12.29.01.48.36
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm102560134c88.11.2026.12.29.01.48.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 01:48:42 -0800 (PST)
+        Tue, 29 Dec 2026 01:48:52 -0800 (PST)
 From: Akshat Chandra <notmissinge@gmail.com>
 To: jic23@kernel.org,
 	linux-iio@vger.kernel.org
@@ -90,9 +90,9 @@ Cc: dlechner@baylibre.com,
 	conor+dt@kernel.org,
 	devicetree@vger.kernel.org,
 	Akshat Chandra <notmissinge@gmail.com>
-Subject: [PATCH v3 1/3] dt-bindings: iio: chemical: Add Sensirion SGP41
-Date: Tue, 29 Dec 2026 15:17:54 +0530
-Message-ID: <20261229094756.105166-2-notmissinge@gmail.com>
+Subject: [PATCH v3 2/3] iio: chemical: Add support for Sensirion SGP41
+Date: Tue, 29 Dec 2026 15:17:55 +0530
+Message-ID: <20261229094756.105166-3-notmissinge@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261229094756.105166-1-notmissinge@gmail.com>
 References: <20261229094756.105166-1-notmissinge@gmail.com>
@@ -107,70 +107,631 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a Device Tree binding for the Sensirion SGP41 VOC and NOx gas
-sensor. Document its compatible string, I2C address, optional VDD
-supply, and an example node.
+Add an I2C IIO driver for the Sensirion SGP41 sensor.
+
+Support raw VOC and NOx measurements, temperature and humidity
+compensation, sensor conditioning, CRC validation, and runtime
+power management.
 
 Signed-off-by: Akshat Chandra <notmissinge@gmail.com>
 ---
- .../iio/chemical/sensirion,sgp41.yaml         | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/iio/chemical/sensirion,sgp41.yaml
+ drivers/iio/chemical/Kconfig  |  11 +
+ drivers/iio/chemical/Makefile |   1 +
+ drivers/iio/chemical/sgp41.c  | 571 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 583 insertions(+)
+ create mode 100644 drivers/iio/chemical/sgp41.c
 
-diff --git a/Documentation/devicetree/bindings/iio/chemical/sensirion,sgp41.yaml b/Documentation/devicetree/bindings/iio/chemical/sensirion,sgp41.yaml
+diff --git a/drivers/iio/chemical/Kconfig b/drivers/iio/chemical/Kconfig
+index b22afa1f6d59..43ef284c879c 100644
+--- a/drivers/iio/chemical/Kconfig
++++ b/drivers/iio/chemical/Kconfig
+@@ -210,6 +210,17 @@ config SENSIRION_SGP40
+ 	  To compile this driver as module, choose M here: the
+ 	  module will be called sgp40.
+ 
++config SENSIRION_SGP41
++	tristate "Sensirion SGP41 gas sensor"
++	depends on I2C
++	select CRC8
++	help
++	  Say Y here to build I2C interface support for the
++	  Sensirion SGP41 gas sensor.
++
++	  To compile this driver as a module, choose M here:
++	  the module will be called sgp41.
++
+ config SPS30
+ 	tristate
+ 	select IIO_BUFFER
+diff --git a/drivers/iio/chemical/Makefile b/drivers/iio/chemical/Makefile
+index 2287a00a6b75..7619aa3d2be7 100644
+--- a/drivers/iio/chemical/Makefile
++++ b/drivers/iio/chemical/Makefile
+@@ -25,6 +25,7 @@ obj-$(CONFIG_SEN0322)	+= sen0322.o
+ obj-$(CONFIG_SENSEAIR_SUNRISE_CO2) += sunrise_co2.o
+ obj-$(CONFIG_SENSIRION_SGP30)	+= sgp30.o
+ obj-$(CONFIG_SENSIRION_SGP40)	+= sgp40.o
++obj-$(CONFIG_SENSIRION_SGP41) += sgp41.o
+ obj-$(CONFIG_SPS30) += sps30.o
+ obj-$(CONFIG_SPS30_I2C) += sps30_i2c.o
+ obj-$(CONFIG_SPS30_SERIAL) += sps30_serial.o
+diff --git a/drivers/iio/chemical/sgp41.c b/drivers/iio/chemical/sgp41.c
 new file mode 100644
-index 000000000000..ce1ee75ca566
+index 000000000000..3f83be060dd9
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/iio/chemical/sensirion,sgp41.yaml
-@@ -0,0 +1,48 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/iio/chemical/sensirion,sgp41.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/iio/chemical/sgp41.c
+@@ -0,0 +1,571 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Sensirion SGP41 Gas Sensor
++ *
++ * Copyright (C) 2026 Akshat Chandra <notmissinge@gmail.com>
++ *
++ * I2C slave address: 0x59
++ *
++ * Datasheet can be found here:
++ * https://www.sensirion.com/file/datasheet_sgp41
++ *
++ * The driver supports the following functionalities:
++ *
++ * 1) Read raw logarithmic resistance values from sensor
++ *    --> useful to pass it to the algorithm of the sensor vendor for
++ *    measuring deteriorations and improvements of air quality.
++ *    The values can be read from the in_resistance_voc_raw and
++ *    in_resistance_nox_raw attributes.
++ *
++ * 2) Compensation values for relative humidity and temperature can be
++ *    configured through the output attributes out_humidityrelative_raw,
++ *    out_temp_raw.
++ *
++ * 3) Conditioning runs before the first raw measurement, once per second
++ *    for a total of 10 seconds.
++ *
++ * 4) The sensor heater is turned off when the device is removed or suspended.
++ *
++ * 5) Runtime PM suspend the device after 1s of inactivity.
++ */
 +
-+title: Sensirion SGP41 VOC and NOx gas sensor
++#include <linux/bits.h>
++#include <linux/cleanup.h>
++#include <linux/crc8.h>
++#include <linux/delay.h>
++#include <linux/device.h>
++#include <linux/i2c.h>
++#include <linux/iio/iio.h>
++#include <linux/math64.h>
++#include <linux/minmax.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/once.h>
++#include <linux/pm_runtime.h>
++#include <linux/regulator/consumer.h>
++#include <linux/types.h>
 +
-+maintainers:
-+  - Akshat Chandra <notmissinge@gmail.com>
++#define SGP41_CRC8_POLYNOMIAL	0x31
++#define SGP41_CRC8_INIT		0xff
 +
-+description:
-+  Sensirion SGP41 indoor air quality sensor measuring raw VOC and NOx
-+  signals over I2C.
++#define SGP41_COND_ITERATIONS	10
 +
-+  The VDD and VDDH pins must be connected to the same power supply.
++#define SRAW_VOC	1
++#define SRAW_NOX	2
 +
-+  Datasheet: https://sensirion.com/products/catalog/SGP41
++/* The datasheet defined a maximum power-up time of 0.6ms. */
++#define SGP41_POWER_UP_DELAY_US	600
 +
-+properties:
-+  compatible:
-+    const: sensirion,sgp41
++/*
++ * Command definitions for sgp41.
++ * sgp41_common_msb represent the common msb of
++ * both execute_conditioning and measure_raw commands.
++ */
++#define SGP41_COMMON_MSB		0x26
++#define SGP41_EXECUTE_CONDITIONING_LSB	0x12
++#define SGP41_MEASURE_RAW_LSB		0x19
++#define SGP41_TURN_HEATER_OFF_MSB	0x36
++#define SGP41_TURN_HEATER_OFF_LSB	0x15
 +
-+  reg:
-+    maxItems: 1
++DECLARE_CRC8_TABLE(sgp41_crc8_table);
 +
-+  vdd-supply:
-+    description: Supply voltage for the sensor.
++struct sgp41_data {
++	struct i2c_client *client;
 +
-+required:
-+  - compatible
-+  - reg
++	/* Device has a single external voltage source vdd. */
++	struct regulator *vdd;
 +
-+additionalProperties: false
++	/* Protects sensor state and I2C transaction. */
++	struct mutex lock;
 +
-+examples:
-+  - |
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
++	/* Prevents repeated sensor conditioning after successful completion. */
++	bool conditioned;
 +
-+        gas-sensor@59 {
-+            compatible = "sensirion,sgp41";
-+            reg = <0x59>;
-+            vdd-supply = <&vdd>;
-+        };
-+    };
-+...
++	int rht;
++	int temp;
++};
++
++/*
++ * Measurement command payload containing humidity
++ * and temperature compensation values with CRC bytes.
++ */
++struct sgp41_tg_measure {
++	u8 command[2];
++	__be16 rht_ticks;
++	u8 rht_crc;
++	__be16 temp_ticks;
++	u8 temp_crc;
++} __packed;
++
++/*
++ * SGP41 measurement response containing VOC and NOx
++ * resistance values with CRC bytes.
++ */
++struct sgp41_tg_result {
++	__be16 voc_res_ticks;
++	u8 voc_res_crc;
++	__be16 nox_res_ticks;
++	u8 nox_res_crc;
++} __packed;
++
++static const struct iio_chan_spec sgp41_channels[] = {
++	{
++		.type = IIO_RESISTANCE,
++		.channel = SRAW_VOC,
++		.extend_name = "voc",
++		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),
++	},
++	{
++		.type = IIO_RESISTANCE,
++		.channel = SRAW_NOX,
++		.extend_name = "nox",
++		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),
++	},
++	{
++		.type = IIO_TEMP,
++		.output = 1,
++		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),
++	},
++	{
++		.type = IIO_HUMIDITYRELATIVE,
++		.output = 1,
++		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),
++	},
++};
++
++/*
++ * Provides the sensor with needed humidity,temperature
++ * compensation values using the formula described in datasheet
++ */
++static void temp_rht_payload(struct sgp41_data *data,
++			     struct sgp41_tg_measure *tg)
++	__must_hold(&data->lock)
++{
++	u64 ticks;
++	u16 ticks16;
++
++	ticks = div_u64((u64)data->rht * 65535, 100000);
++	ticks16 = (u16)clamp(ticks, 0u, 65535u);
++	tg->rht_ticks = cpu_to_be16(ticks16);
++	tg->rht_crc = crc8(sgp41_crc8_table, (u8 *)&tg->rht_ticks, 2,
++			   SGP41_CRC8_INIT);
++
++	ticks = div_u64((u64)(data->temp + 45000) * 65535, 175000);
++	ticks16 = (u16)clamp(ticks, 0u, 65535u);
++	tg->temp_ticks = cpu_to_be16(ticks16);
++	tg->temp_crc = crc8(sgp41_crc8_table, (u8 *)&tg->temp_ticks, 2,
++			    SGP41_CRC8_INIT);
++}
++
++/*
++ * SGP41 has an integrated hotplates that must be
++ * turned off when no longer in use.
++ */
++static int sgp41_heater_off(struct sgp41_data *data)
++	__must_hold(&data->lock)
++{
++	u8 heater_off_cmd[2] = { SGP41_TURN_HEATER_OFF_MSB, SGP41_TURN_HEATER_OFF_LSB };
++	int ret;
++
++	ret = i2c_master_send(data->client, heater_off_cmd,
++			      sizeof(heater_off_cmd));
++	if (ret != sizeof(heater_off_cmd)) {
++		dev_warn(&data->client->dev,
++			 "i2c_master_send ret: %d sizeof: %zu\n",
++			 ret, sizeof(heater_off_cmd));
++		return ret < 0 ? ret : -EIO;
++	}
++	data->conditioned = false;
++
++	dev_dbg(&data->client->dev, "heater turned off\n");
++
++	return 0;
++}
++
++static int sgp41_run_conditioning(struct sgp41_data *data)
++	__must_hold(&data->lock)
++{
++	struct sgp41_tg_measure tg = {
++		.command = { SGP41_COMMON_MSB,
++			SGP41_EXECUTE_CONDITIONING_LSB },
++	};
++	int i;
++	int ret;
++
++	for (i = 0; i < SGP41_COND_ITERATIONS; i++) {
++		temp_rht_payload(data, &tg);
++		ret = i2c_master_send(data->client, (const char *)&tg,
++				      sizeof(tg));
++		if (ret != sizeof(tg)) {
++			dev_warn(&data->client->dev,
++				 "i2c_master_send ret: %d sizeof: %zu\n",
++				 ret, sizeof(tg));
++			return ret < 0 ? ret : -EIO;
++		}
++	/*
++	 * Delay for every conditioning cmd execution: 50ms.
++	 * For maintaining the 1sec gap we add 950ms delay.
++	 */
++		msleep(50);
++
++		if (i != SGP41_COND_ITERATIONS - 1)
++			msleep(950);
++	}
++
++	data->conditioned = true;
++
++	return 0;
++}
++
++static int sgp41_measure_raw(struct sgp41_data *data,
++			     u16 *voc_raw, u16 *nox_raw)
++{
++	struct sgp41_tg_measure tg = {
++		.command = { SGP41_COMMON_MSB,
++			SGP41_MEASURE_RAW_LSB },
++	};
++	struct sgp41_tg_result tgres;
++	u8 crc;
++	int ret;
++
++	guard(mutex)(&data->lock);
++
++	temp_rht_payload(data, &tg);
++
++	if (!data->conditioned) {
++		ret = sgp41_run_conditioning(data);
++		if (ret)
++			return ret;
++	}
++
++	ret = i2c_master_send(data->client, (const char *)&tg, sizeof(tg));
++	if (ret != sizeof(tg)) {
++		dev_warn(&data->client->dev,
++			 "i2c_master_send ret: %d sizeof: %zu\n",
++			 ret, sizeof(tg));
++		return ret < 0 ? ret : -EIO;
++	}
++
++	msleep(50);
++
++	ret = i2c_master_recv(data->client, (u8 *)&tgres, sizeof(tgres));
++	if (ret < 0)
++		return ret;
++
++	if (ret != sizeof(tgres)) {
++		dev_warn(&data->client->dev,
++			 "i2c_master_recv ret: %d sizeof: %zu\n",
++			 ret, sizeof(tgres));
++		return -EIO;
++	}
++
++	crc = crc8(sgp41_crc8_table, (u8 *)&tgres.voc_res_ticks, 2,
++		   SGP41_CRC8_INIT);
++	if (crc != tgres.voc_res_crc) {
++		dev_err(&data->client->dev, "CRC error during voc measurement\n");
++		return -EIO;
++	}
++
++	crc = crc8(sgp41_crc8_table, (u8 *)&tgres.nox_res_ticks, 2,
++		   SGP41_CRC8_INIT);
++	if (crc != tgres.nox_res_crc) {
++		dev_err(&data->client->dev, "CRC error while nox measurement\n");
++		return -EIO;
++	}
++
++	*voc_raw = be16_to_cpu(tgres.voc_res_ticks);
++	*nox_raw = be16_to_cpu(tgres.nox_res_ticks);
++
++	return 0;
++}
++
++static int sgp41_read_pm_managed(struct sgp41_data *data,
++				 u16 *voc_raw, u16 *nox_raw)
++{
++	int ret;
++
++	ret = pm_runtime_resume_and_get(&data->client->dev);
++	if (ret)
++		return ret;
++
++	ret = sgp41_measure_raw(data, voc_raw, nox_raw);
++	if (ret) {
++		pm_runtime_put_autosuspend(&data->client->dev);
++		return ret;
++	}
++
++	ret = pm_runtime_put_autosuspend(&data->client->dev);
++	if (ret)
++		return ret;
++
++	return 0;
++}
++
++static int sgp41_read_raw(struct iio_dev *indio_dev,
++			  struct iio_chan_spec const *chan, int *val,
++			  int *val2, long mask)
++{
++	struct sgp41_data *data = iio_priv(indio_dev);
++	u16 voc_raw;
++	u16 nox_raw;
++	int ret;
++
++	switch (mask) {
++	case IIO_CHAN_INFO_RAW:
++		switch (chan->type) {
++		case IIO_RESISTANCE: {
++			ret = sgp41_read_pm_managed(data, &voc_raw, &nox_raw);
++			if (ret)
++				return ret;
++			switch (chan->channel) {
++			case SRAW_VOC:
++				*val = voc_raw;
++				return IIO_VAL_INT;
++			case SRAW_NOX:
++				*val = nox_raw;
++				return IIO_VAL_INT;
++			default:
++				return -EINVAL;
++			}
++		}
++		case IIO_TEMP: {
++			guard(mutex)(&data->lock);
++			*val = data->temp;
++			return IIO_VAL_INT;
++		}
++		case IIO_HUMIDITYRELATIVE: {
++			guard(mutex)(&data->lock);
++			*val = data->rht;
++			return IIO_VAL_INT;
++		}
++		default:
++			return -EINVAL;
++		}
++	default:
++		return -EINVAL;
++	}
++}
++
++/*
++ * Allow userspace to configure the relative humidity and
++ * temperature compensation values through the IIO sysfs
++ * interface. These values are used during sensor measurements.
++ */
++static int sgp41_write_raw(struct iio_dev *indio_dev,
++			   struct iio_chan_spec const *chan, int val,
++			   int val2, long mask)
++{
++	struct sgp41_data *data = iio_priv(indio_dev);
++
++	switch (mask) {
++	case IIO_CHAN_INFO_RAW:
++		switch (chan->type) {
++		case IIO_TEMP: {
++			if (val < -45000 || val > 130000)
++				return -EINVAL;
++
++			guard(mutex)(&data->lock);
++			data->temp = val;
++			return 0;
++		}
++		case IIO_HUMIDITYRELATIVE: {
++			if (val < 0 || val > 100000)
++				return -EINVAL;
++
++			guard(mutex)(&data->lock);
++			data->rht = val;
++			return 0;
++		}
++		default:
++			return -EINVAL;
++		}
++	default:
++		return -EINVAL;
++	}
++}
++
++static const struct iio_info sgp41_info = {
++	.read_raw = sgp41_read_raw,
++	.write_raw = sgp41_write_raw,
++};
++
++static int sgp41_suspend(struct device *dev)
++{
++	struct i2c_client *client = to_i2c_client(dev);
++	struct iio_dev *indio_dev = i2c_get_clientdata(client);
++	struct sgp41_data *data = iio_priv(indio_dev);
++
++	int ret;
++
++	guard(mutex)(&data->lock);
++
++	ret = sgp41_heater_off(data);
++	if (ret)
++		return ret;
++
++	if (data->vdd) {
++		ret = regulator_disable(data->vdd);
++		if (ret)
++			return ret;
++	}
++	return 0;
++}
++
++static void sgp41_cleanup(void *arg)
++{
++	struct sgp41_data *data = arg;
++
++	sgp41_suspend(&data->client->dev);
++}
++
++static int sgp41_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct iio_dev *indio_dev;
++	struct sgp41_data *data;
++	int ret;
++
++	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
++	if (!indio_dev)
++		return -ENOMEM;
++
++	i2c_set_clientdata(client, indio_dev);
++
++	data = iio_priv(indio_dev);
++	data->client = client;
++
++	DO_ONCE(crc8_populate_msb, sgp41_crc8_table, SGP41_CRC8_POLYNOMIAL);
++
++	ret = devm_mutex_init(dev, &data->lock);
++	if (ret)
++		return ret;
++
++	/* Default values for rht and temp. */
++	data->rht = 50000;
++	data->temp = 25000;
++
++	/*
++	 * VDD is the only managed supply and may optionally be
++	 * controlled through a regulator.
++	 */
++	data->vdd = devm_regulator_get_optional(dev, "vdd");
++	if (IS_ERR(data->vdd)) {
++		ret = PTR_ERR(data->vdd);
++		if (ret == -ENODEV) {
++			data->vdd = NULL;
++		} else {
++			return dev_err_probe(dev, ret,
++					     "failed to get VDD regulator\n");
++		}
++	}
++
++	/* As per datasheet the vdd,vddh must be between 1.7 V to 3.6 V */
++	if (data->vdd) {
++		ret = regulator_set_voltage(data->vdd, 1700000, 3600000);
++		if (ret) {
++			dev_err(dev, "failed to set VDD voltage\n");
++			return ret;
++		}
++
++		ret = regulator_enable(data->vdd);
++		if (ret)
++			return dev_err_probe(dev, ret,
++					"failed to enable VDD\n");
++	}
++	fsleep(SGP41_POWER_UP_DELAY_US);
++
++	pm_runtime_get_noresume(dev);
++	ret = devm_pm_runtime_set_active_enabled(dev);
++	if (ret)
++		return dev_err_probe(dev, ret,
++			     "failed to activate/enable runtime PM\n");
++
++	ret = devm_add_action_or_reset(dev, sgp41_cleanup, data);
++	if (ret)
++		return ret;
++
++	pm_runtime_set_autosuspend_delay(dev, 1000);
++	pm_runtime_use_autosuspend(dev);
++	pm_runtime_put(dev);
++
++	indio_dev->info = &sgp41_info;
++	indio_dev->name = "sgp41";
++
++	indio_dev->modes = INDIO_DIRECT_MODE;
++	indio_dev->channels = sgp41_channels;
++	indio_dev->num_channels = ARRAY_SIZE(sgp41_channels);
++
++	ret = devm_iio_device_register(dev, indio_dev);
++	if (ret) {
++		dev_err(dev, "failed to register iio device\n");
++		return ret;
++	}
++	return 0;
++}
++
++/*
++ * If the regulator is available, transition the sensor to
++ * idle mode before disabling its power supply.
++ * Otherwise the sensor just goes into idle mode.
++ */
++static int sgp41_runtime_suspend(struct device *dev)
++{
++	int ret;
++
++	ret = sgp41_suspend(dev);
++	if (ret)
++		return ret;
++
++	return 0;
++}
++
++static int sgp41_runtime_resume(struct device *dev)
++{
++	struct i2c_client *client = to_i2c_client(dev);
++	struct iio_dev *indio_dev = i2c_get_clientdata(client);
++	struct sgp41_data *data = iio_priv(indio_dev);
++	int ret;
++
++	if (data->vdd) {
++		ret = regulator_enable(data->vdd);
++		if (ret) {
++			dev_err(dev, "failed to enable VDD regulator\n");
++			return ret;
++		}
++	}
++	fsleep(SGP41_POWER_UP_DELAY_US);
++	return 0;
++}
++
++static DEFINE_RUNTIME_DEV_PM_OPS(sgp41_dev_pm_ops, sgp41_runtime_suspend,
++				 sgp41_runtime_resume, NULL);
++
++static const struct i2c_device_id sgp41_id[] = {
++	{ .name = "sgp41" },
++	{ }
++};
++
++MODULE_DEVICE_TABLE(i2c, sgp41_id);
++
++static const struct of_device_id sgp41_dt_ids[] = {
++	{ .compatible = "sensirion,sgp41" },
++	{ }
++};
++
++MODULE_DEVICE_TABLE(of, sgp41_dt_ids);
++
++static struct i2c_driver sgp41_driver = {
++	.driver = {
++		.name = "sgp41",
++		.of_match_table = sgp41_dt_ids,
++		.pm = pm_ptr(&sgp41_dev_pm_ops),
++	},
++	.probe = sgp41_probe,
++	.id_table = sgp41_id,
++};
++
++module_i2c_driver(sgp41_driver);
++
++MODULE_AUTHOR("Akshat Chandra <notmissinge@gmail.com>");
++MODULE_DESCRIPTION("Sensirion SGP41 gas sensor");
++MODULE_LICENSE("GPL");
 -- 
 2.53.0
 
