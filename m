@@ -1,116 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798575836;
-	b=lWO+Z5qNVVXorZvtgMlGG/kxMZEnSN//9faqPn9Ys5B/YYrKWK2uoWS5kRMQ2laYoZ+1
-	 E1j3uiThl+mJ20+QJ4XDXKm/5bDnCcYB9o0Y7+qLusqq5HBuJ84Mh5ehMp4pLBr6Msan4
-	 ead43YvsT0M5Y2a9HJWHBw+a3hJXX/poo+B1cFMgKj9aUGlhHOM6/TRFMo1+SYIefaYd0
-	 4lf3m1+98YcikYDig9gplC326qDalZsHej7Dab68Y8gafCvV2KED1G9Dfwdm1VJQZBy3G
-	 M+tPZ6gEWhuoybL/gYJLmrsrX3U1jAp9QlByZ2dweMnS3xhDCfyXaBSMUNrsRCm5Acg==
+	t=1798575991;
+	b=QPg3Ei1OB7Nkwuo2TZqWrRDKV14qvo08xJGCCyalPRgFZEPkoEH+mT2NnMmWBvwxlVB/
+	 dog8U6M6gmq6XZSybZZ0Ii2sSNQ4DLUuCZHAKdLilSzW676u3raVtAYjuNJ1nMEvY3Y8m
+	 FsyQ659w1prl8YV9WDRCAen/HEvUS4CiIjbRNUaZdDL2XA2TMs6v++GmqxSwqxsrKTO4N
+	 HWHReCSd/0xE4VE0f9vp8s/WwZVlN/UO06wM17asl8b2vliroVYnoHmBirBmCakIN+WGv
+	 N2Ez6g6tzZ/zajxh/SBySlaR/ogIbMK2M2ikf5m4aEHNEvIrtLASS/4MhT9XTnZSEIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798575836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575991;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UbJQudg941k0Lx+eLzG150+xOoxbd2HP+sPKQpXr2Ws=;
-	b=Z5fKmXXE5/Syf80/ytwN3v09+1Gsj6ULb7HfkiWJ5pjqnJs1CxMGp8zEb2WL+UCCa+ND
-	 gBqFm03TqcQqM9h35fTKxKNWrr60/FWiQydF3CDe9li5YvCGzgij3JH+9WL3GatWt+fXl
-	 ONrRmhGhnlGT2yoGFc9o89TQn4RUbisKOnBsAti+QxrpPPIt8RKBy2w1VlpMnNGptBRoS
-	 q7x5RTND57K7DI8OB4YFJUd6by8/pqmsMTo05mKFTnw4OjbtF+m6owovOpQJKHq91FC9t
-	 rlZt4kglsad0RyYNlrIn+eNpObbBaKF9TBZU7jGJ1jtwORzX8rhEIYDTr75FSYDjvKQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FsfgXvh9e2+CuCyilqicBSXIR83muAnINM/bvjKFBsI=;
+	b=j7hj9FdRsvasqmZ/Pa70gGh46LFUa3Fd4Bi356JfSlU+agpcGWukGx+5WLs+ivAjle2x
+	 Y1faZRx4kHo6aG3lreapfveuepgGw7N582Pr7YqOzjARsyJd1Vid+iYp1DEJRUZIpYGdN
+	 fgKi1MhHWTji2oZIIbMR0Di4W72JaantfxPBhynCqa3KYKlHpXdMhrHhlX0MtsOfvnyvz
+	 /lByNNjqDbv7mooG6Bq4g2ZjoHRBKuniDQBU6LeQvLmVhyf+CDPUpOd9GFWS0tfTzI1jr
+	 PKRtbwJl/AAVz5CQVhtnJcDMthTRLhMydtlXzI8T4ydVHJ3Ctc1WrJTAnYtRjLHx1Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cw6F0bX+;
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KN83N8zG;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 099E560A3836
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 20:23:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 099E560A3836
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60338606A31F
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 20:26:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60338606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cw6F0bX+
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5624511ebc5so22129531cf.3
-        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 12:23:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KN83N8zG
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-952a565e2b2so449917585a.1
+        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 12:26:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798575835; x=1799180635; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UbJQudg941k0Lx+eLzG150+xOoxbd2HP+sPKQpXr2Ws=;
-        b=cw6F0bX+AiYe1JuqLZO/wKVnnCgdth2/b1StS/mhc93vp/SaGxMMwvLYzRcPy2gLJp
-         X2CD4sN5w7kJzaubrS8mzEcUz35xrDtgfHj074UuUCNQBVOVizcrstg9cZ8fsvN9Fxa/
-         7Ota79Apqsh4r5PFGj1JnYDl3dBx4GG4AifnM8d5nzfH14hfP6Q6vgiGFFS9DGMe9LKB
-         vxnkGKby/NAmr1hpSDF8v/XG9kMnjgGlgVqR7eaUuH/3I0itjeskMo7TYt6m1YUTyGtR
-         6me2ioNt4pS1tKTlrQv5hhDgQ1yrfXCa/F6a4JUa/XcbMS6+FE2+fFxagP8MhRAY8g5v
-         TE6Q==
+        d=gmail.com; s=20260707; t=1798575990; x=1799180790; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FsfgXvh9e2+CuCyilqicBSXIR83muAnINM/bvjKFBsI=;
+        b=KN83N8zGqO8luoOrd4DTUisl+KAHRv5BX8roXlHMRnsmX+J+Eie39YjyEh4ncm2K4P
+         dQb5x4P63y6GYVROFlhZ2QziZZAhpysNdmb9gAVrjSWPLWrlhXrFhC2G9EOEdBqkSTYj
+         s+Jjh/hh94EL3FrcdZeXlKTjuVgcO0YSruxIxzW23niXeJYsXztfcMWqQGrl9S3n0Bq1
+         98fkGzdSY42q4OHiMHxWCFY9GLMk/TS04lTj4yqrerly7dyu8CHyXoHPprHoKOePBpJd
+         a12oXUox5x4EAvCCZJV3v/SfGepCYzbhK4hb5NAG0dEZj0UeH9oEcKtji4quOKutapDo
+         I7UA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798575835; x=1799180635;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UbJQudg941k0Lx+eLzG150+xOoxbd2HP+sPKQpXr2Ws=;
-        b=VEZY0KHd+D3AKA2UC0eBlbzseu40Ob+aOGV/L4CQjCZp6vbCU4kSZqgGgFMi2bCoZu
-         Ef1h/qMgrtxYVoj7vcfXlq0qKQV7DgPYDr37nU3y2b5vvsjJIts/N9zksyxhAz74q/FP
-         5u/lJOWIqa4COvosH+84mQwu6pirXlY6nN26b1ttYsOOfgtnmjSGEUrxHx6KcOvYhHH5
-         abJz5cb3TRhIMbzT29uPWydE4R8Uu7yzBqjVD7tjXnMKbNBsHoOMXIGmag0hPjH8IpDR
-         E75z9YmxPV4seVthY7iVj9S5re80mpokjt/H35p8sfg9uerkiweO2Ufttd7yPXU5yDvm
-         rgyg==
-X-Forwarded-Encrypted: i=1; AL+hErEFyg+EbndEXkYgGMUjpev+t0n2W6j0jDvvxVPWh4jBwdtTmRssqjfomFCehiLC+bL30vjROcGyWqO+@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+CEZbN8APzXPVszoblxSfey8xuxuoWiUsSpOQ6y8gjmhqjHPq
-	vhySGtZZ8uH4UpBxyQ9g2XaECGay7K+BM6/Y18dqctgB12UBKk7P0zQz
-X-Gm-Gg: AZFdTZe1nmuCFSnT2ZM3TU1CTKzIKwTBfS65hJ7QNVOtI3CkeOrtieg5MOk1KzN6oef
-	HmM3vVqop2yPOjwLs459uBJ5YmBy0aNmHLDUh81Qcc8sNYY0zTP3C9QUi6LK2Ue/ZEAvuuHyibf
-	r4QFKRBDxxm0ATdw99fMYBA69PyRJPQ3F+YK4hH4c6kZrFDrzQUAgIeHDVY8XYm0s/QojRoVHZu
-	mGmRDWrxIyjfGMUb1u4GBkv9gWIkRj+WPVf7l0f0enppD4AOfyGwa0GyqezaDpe6AcN2Kxvrfob
-	EwIXiQ8xKOcBizwhpez+4dAqFidFI+dQ69kubhoLK79nsc3aO1IWHVtw9kc/Qb2eDCLHZcgLqc8
-	0weaYOiLLyQ/QnTtas8qfueT4scdPnHYhWqjNoHj8/FuDNzF7jELl4CYodbiRV1jlFecvlLSdy+
-	tnaEKjf53h5GNaKvSUgYr6aBCfvmJIiDdeZPHDu/D4jqX6iGwMa9oUUlJXKE2fYVaCLDi0hPD6S
-	g1GvMWxelqhnuRwpYsj9OeBomBhvvaoDCT97k0k6A838sqS8ihO0KD6rClm6NxcXoRMYVxpkwv3
-	hDkUqetwS8V2r5z2ddCQSgG84OFqsgsj3QTXGZsreJ6r3ytfaaR1HOijNe/StvoFSb8ENk/4LId
-	om0HFzFY2t86sgep7Mk2/E8ogslvBQF1LNevu3lLP/h8v5zX5iFO8PFH4Spkw
-X-Received: by 2002:ac8:598b:0:b0:560:83da:8177 with SMTP id d75a77b69052e-5608f42edf8mr416868431cf.9.1798575834900;
-        Tue, 29 Dec 2026 12:23:54 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798575990; x=1799180790;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FsfgXvh9e2+CuCyilqicBSXIR83muAnINM/bvjKFBsI=;
+        b=zgKO+88mp4Wo0S6XSB17+BGeBjmWA8nnrShT3Sfanbc5Z5HDVmLQxFGAAjqGumGEC1
+         I1tlH/hP9Htfdv+o4vsEVQCYJFsraaAVuHSDIFMu9cfmuiVnNMWr4m0DTqRM6vgyhsro
+         clYWQPzi3EA0KWJ9ZGl70bPXpr3P/T+zNqETpVp29w5OptlDeFkT9ctxAnY72im3xptu
+         +D9MstESWA1n0BFxvaqb37UHZB9hGQdQ8+4V+GeOs+EgqdJiIYrZyMJ79idxSB8DdrgV
+         UMktoq8+wW+IUKn7oeoK5HnMDH8jxHIaZIjKRKBA+XkpFw5baUyA7o04lzaDxUEj9Dce
+         y9Cw==
+X-Forwarded-Encrypted: i=1; AL+hErFn/58V6EUFgLElss4J2CxFuva8MRPzYU+nBUhzG3gQnyIiVnVMOV72pTplz2Hz+47fHviCmaMA2DN1@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2NZi7f4dHlQjEDdnw4eX71uInRJrsUZPYKZ+US9FpXCSCfDkE
+	b97sXDKqfJ105KNcZcFF7qTGqYJA131TtZK7DKpI13ZypoU9JjEwHLJU
+X-Gm-Gg: AZFdTZdS/nOpiS7dtOtZ+eFNSgwRuxflMGUfR3pQiq9sbdnacceA+JvzZFULEeISbdQ
+	1Ua/stsx1la+caEm75Y0RmywykVS4e6nTmf0Te5J7+uU4Tx4EiCUPWYv3KFQDpDlagCa/JnNJbG
+	ndir8BDAPYhCjiwZn9p/GLYnqdGOmBd9ZYZAcE59behovt049ptsJ+gpvOi5qedRu/40xux8Wb4
+	9x5U3d51c/p8SUr+R1gCM/VSyrmjnq8cVoX/MDGWKvx04D7LBb/wt5KT+hWUrcHLXMdtlBfbLWR
+	kQeB1cyrMRKuG+K3Nrc3EMzYI/WfyPUC/Ypo0RScusoK2RVY9rIBWnRA5SoAKlIiHDWvSrrdtzD
+	cbF/IH/6jyr2PQwCX6YFuMb61ye+qED6zAwsYdJflxH4VBPjeiY5hRTXvb+6iib3oKk1hj+TkWW
+	24jdaa62ENXhEoJP0/4/YVgkwy1jdx0lMjBrYlJxXiHsAsrG2YUvSwefOu/249RNoS0citLLvzc
+	9fmbxVT9BNeO0LC2eAWvE1QM+d4GdVlKTaR8uu5Ul75T/emZt0XgO69T94xYP/K8u/+2upivpZN
+	2DT9iKsnBORHM6wif7aTkwpmmuMcqK/RJTgoC14LtFNYHAvWvJwbQKWGJY8+M/0SM+PrWPKJdCA
+	JnpaqCqlMYmSSfDiBa05wBLPQ9X0VsWR/pcYrNjSWwFS0yp04k67jM1JsHcx1
+X-Received: by 2002:a05:620a:471e:b0:94c:92fd:38c8 with SMTP id af79cd13be357-9562ec8fb0cmr4923313785a.82.1798575990484;
+        Tue, 29 Dec 2026 12:26:30 -0800 (PST)
 Received: from cachyos-mpg-x870e ([142.188.21.115])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607c73cae7sm230888251cf.20.2026.12.29.12.23.53
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef15f87sm268036966d6.8.2026.12.29.12.26.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 12:23:54 -0800 (PST)
+        Tue, 29 Dec 2026 12:26:30 -0800 (PST)
 From: Trijal Saha <trijalsaha2012@gmail.com>
 To: Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
 	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>
+	Peter Griffin <peter.griffin@linaro.org>,
+	Linus Walleij <linusw@kernel.org>
 Cc: Rob Herring <robh@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
 	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
 	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Marcus Ramberg <marcus@means.no>,
-	Luka Gejak <luka.gejak@linux.dev>,
-	Arjun Talekar <arjun22talekar@gmail.com>,
 	Trijal Saha <trijalsaha2012@gmail.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Tomasz Figa <tomasz.figa@gmail.com>,
+	Marcus Ramberg <marcus@means.no>,
+	Luka Gejak <luka.gejak@linux.dev>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-samsung-soc@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 12/12] arm64: dts: exynos: google: Add initial Pixel 9 family board support
-Date: Tue, 29 Dec 2026 15:19:55 -0500
-Message-ID: <20261229201955.731569-13-trijalsaha2012@gmail.com>
+Subject: [PATCH v2 0/6] pinctrl: samsung: Add gs301 and gs401 SoC support
+Date: Tue, 29 Dec 2026 15:26:21 -0500
+Message-ID: <20261229202627.735341-1-trijalsaha2012@gmail.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261229201955.731569-1-trijalsaha2012@gmail.com>
-References: <20261229201955.731569-1-trijalsaha2012@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -122,431 +113,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Describe the memory, the boot framebuffer and the power and volume keys of
-the five Pixel 9 boards, and enable both watchdogs with a timeout of 30
-seconds. The first 8 GiB of memory are common to all boards, and all but
-the Pixel 9a add further banks. The bootloader requires the empty bootargs
-property.
+This series adds the pin controllers of Google Tensor G3 (GS301) and G4
+(GS401), which have the same banks. The three controllers in gs401.dtsi
+need the PMU support in patch 9 of the SoC series [1] to probe.
 
-The framebuffer depends on the bootloader leaving automatic refresh enabled
-on the display controller.
+Testing: booted on a Pixel 9 Pro XL together with [1]. With my development
+tree, which has the same callbacks, suspend-to-idle and suspend-to-RAM both
+work.
 
-Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
-Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
-Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
----
- arch/arm64/boot/dts/exynos/google/Makefile    |   7 +-
- .../boot/dts/exynos/google/gs401-caiman.dts   |  50 +++++++
- .../boot/dts/exynos/google/gs401-comet.dts    |  50 +++++++
- .../boot/dts/exynos/google/gs401-komodo.dts   |  50 +++++++
- .../dts/exynos/google/gs401-pixel-common.dtsi | 126 ++++++++++++++++++
- .../boot/dts/exynos/google/gs401-tegu.dts     |  30 +++++
- .../boot/dts/exynos/google/gs401-tokay.dts    |  40 ++++++
- 7 files changed, 352 insertions(+), 1 deletion(-)
- create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-caiman.dts
- create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-comet.dts
- create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-komodo.dts
- create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-pixel-common.dtsi
- create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-tegu.dts
- create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-tokay.dts
+Based on for-next of the Samsung pin controller tree.
 
-diff --git a/arch/arm64/boot/dts/exynos/google/Makefile b/arch/arm64/boot/dts/exynos/google/Makefile
-index 7385f82b03c9..0ba5d7262183 100644
---- a/arch/arm64/boot/dts/exynos/google/Makefile
-+++ b/arch/arm64/boot/dts/exynos/google/Makefile
-@@ -2,4 +2,9 @@
- 
- dtb-$(CONFIG_ARCH_EXYNOS) += \
- 	gs101-oriole.dtb \
--	gs101-raven.dtb
-+	gs101-raven.dtb \
-+	gs401-caiman.dtb \
-+	gs401-comet.dtb \
-+	gs401-komodo.dtb \
-+	gs401-tegu.dtb \
-+	gs401-tokay.dtb
-diff --git a/arch/arm64/boot/dts/exynos/google/gs401-caiman.dts b/arch/arm64/boot/dts/exynos/google/gs401-caiman.dts
-new file mode 100644
-index 000000000000..d42dd8623ad6
---- /dev/null
-+++ b/arch/arm64/boot/dts/exynos/google/gs401-caiman.dts
-@@ -0,0 +1,50 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Caiman Device Tree
-+ *
-+ * Copyright (C) 2025-2026 Trijal Saha <trijalsaha2012@gmail.com>
-+ * Copyright (C) 2026 Luka Gejak <luka.gejak@linux.dev>
-+ */
-+
-+/dts-v1/;
-+
-+#include "gs401-pixel-common.dtsi"
-+
-+/ {
-+	model = "Caiman";
-+	compatible = "google,gs401-caiman", "google,gs401";
-+
-+	memory@a00000000 {
-+		device_type = "memory";
-+		reg = <0xa 0x00000000 0x80000000>;
-+	};
-+
-+	memory@a80000000 {
-+		device_type = "memory";
-+		reg = <0xa 0x80000000 0x80000000>;
-+	};
-+
-+	memory@b00000000 {
-+		device_type = "memory";
-+		reg = <0xb 0x00000000 0x80000000>;
-+	};
-+
-+	memory@b80000000 {
-+		device_type = "memory";
-+		reg = <0xb 0x80000000 0x60f83000>;
-+	};
-+};
-+
-+&cont_splash_mem {
-+	reg = <0x0 0xfac00000 (1280 * 2856 * 4)>;
-+
-+	status = "okay";
-+};
-+
-+&framebuffer0 {
-+	width = <1280>;
-+	height = <2856>;
-+	stride = <(1280 * 4)>;
-+
-+	status = "okay";
-+};
-diff --git a/arch/arm64/boot/dts/exynos/google/gs401-comet.dts b/arch/arm64/boot/dts/exynos/google/gs401-comet.dts
-new file mode 100644
-index 000000000000..fcac61d5caa9
---- /dev/null
-+++ b/arch/arm64/boot/dts/exynos/google/gs401-comet.dts
-@@ -0,0 +1,50 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Comet Device Tree
-+ *
-+ * Copyright (C) 2025-2026 Trijal Saha <trijalsaha2012@gmail.com>
-+ * Copyright (C) 2026 Luka Gejak <luka.gejak@linux.dev>
-+ */
-+
-+/dts-v1/;
-+
-+#include "gs401-pixel-common.dtsi"
-+
-+/ {
-+	model = "Comet";
-+	compatible = "google,gs401-comet", "google,gs401";
-+
-+	memory@a00000000 {
-+		device_type = "memory";
-+		reg = <0xa 0x00000000 0x80000000>;
-+	};
-+
-+	memory@a80000000 {
-+		device_type = "memory";
-+		reg = <0xa 0x80000000 0x80000000>;
-+	};
-+
-+	memory@b00000000 {
-+		device_type = "memory";
-+		reg = <0xb 0x00000000 0x80000000>;
-+	};
-+
-+	memory@b80000000 {
-+		device_type = "memory";
-+		reg = <0xb 0x80000000 0x60f83000>;
-+	};
-+};
-+
-+&cont_splash_mem {
-+	reg = <0x0 0xfac00000 (2076 * 2152 * 4)>;
-+
-+	status = "okay";
-+};
-+
-+&framebuffer0 {
-+	width = <2076>;
-+	height = <2152>;
-+	stride = <(2076 * 4)>;
-+
-+	status = "okay";
-+};
-diff --git a/arch/arm64/boot/dts/exynos/google/gs401-komodo.dts b/arch/arm64/boot/dts/exynos/google/gs401-komodo.dts
-new file mode 100644
-index 000000000000..badda2c933f1
---- /dev/null
-+++ b/arch/arm64/boot/dts/exynos/google/gs401-komodo.dts
-@@ -0,0 +1,50 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Komodo Device Tree
-+ *
-+ * Copyright (C) 2025-2026 Trijal Saha <trijalsaha2012@gmail.com>
-+ * Copyright (C) 2026 Luka Gejak <luka.gejak@linux.dev>
-+ */
-+
-+/dts-v1/;
-+
-+#include "gs401-pixel-common.dtsi"
-+
-+/ {
-+	model = "Komodo";
-+	compatible = "google,gs401-komodo", "google,gs401";
-+
-+	memory@a00000000 {
-+		device_type = "memory";
-+		reg = <0xa 0x00000000 0x80000000>;
-+	};
-+
-+	memory@a80000000 {
-+		device_type = "memory";
-+		reg = <0xa 0x80000000 0x80000000>;
-+	};
-+
-+	memory@b00000000 {
-+		device_type = "memory";
-+		reg = <0xb 0x00000000 0x80000000>;
-+	};
-+
-+	memory@b80000000 {
-+		device_type = "memory";
-+		reg = <0xb 0x80000000 0x60f83000>;
-+	};
-+};
-+
-+&cont_splash_mem {
-+	reg = <0x0 0xfac00000 (1344 * 2992 * 4)>;
-+
-+	status = "okay";
-+};
-+
-+&framebuffer0 {
-+	width = <1344>;
-+	height = <2992>;
-+	stride = <(1344 * 4)>;
-+
-+	status = "okay";
-+};
-diff --git a/arch/arm64/boot/dts/exynos/google/gs401-pixel-common.dtsi b/arch/arm64/boot/dts/exynos/google/gs401-pixel-common.dtsi
-new file mode 100644
-index 000000000000..0ae0f4a72e16
---- /dev/null
-+++ b/arch/arm64/boot/dts/exynos/google/gs401-pixel-common.dtsi
-@@ -0,0 +1,126 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Device Tree nodes common for all GS401-based Pixel phones
-+ *
-+ * Copyright (C) 2025-2026 Trijal Saha <trijalsaha2012@gmail.com>
-+ * Copyright (C) 2026 Luka Gejak <luka.gejak@linux.dev>
-+ */
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include "gs401-pinctrl.h"
-+#include "gs401.dtsi"
-+
-+/ {
-+	chosen {
-+		/* Required by the bootloader. */
-+		bootargs = "";
-+
-+		framebuffer0: framebuffer-0 {
-+			compatible = "simple-framebuffer";
-+			memory-region = <&cont_splash_mem>;
-+			format = "a8r8g8b8";
-+
-+			status = "disabled";
-+		};
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+		pinctrl-0 = <&key_power>, <&key_voldown>, <&key_volup>;
-+		pinctrl-names = "default";
-+
-+		button-power {
-+			label = "KEY_POWER";
-+			gpios = <&gpa4 0 GPIO_ACTIVE_LOW>;
-+			wakeup-source;
-+			linux,code = <KEY_POWER>;
-+		};
-+
-+		button-vol-down {
-+			label = "KEY_VOLUMEDOWN";
-+			gpios = <&gpa4 1 GPIO_ACTIVE_LOW>;
-+			wakeup-source;
-+			linux,code = <KEY_VOLUMEDOWN>;
-+		};
-+
-+		button-vol-up {
-+			label = "KEY_VOLUMEUP";
-+			gpios = <&gpa6 2 GPIO_ACTIVE_LOW>;
-+			wakeup-source;
-+			linux,code = <KEY_VOLUMEUP>;
-+		};
-+	};
-+
-+	memory@80000000 {
-+		device_type = "memory";
-+		reg = <0x0 0x80000000 0x80000000>;
-+	};
-+
-+	memory@880000000 {
-+		device_type = "memory";
-+		reg = <0x8 0x80000000 0x80000000>;
-+	};
-+
-+	memory@900000000 {
-+		device_type = "memory";
-+		reg = <0x9 0x00000000 0x80000000>;
-+	};
-+
-+	memory@980000000 {
-+		device_type = "memory";
-+		reg = <0x9 0x80000000 0x80000000>;
-+	};
-+
-+	reserved-memory {
-+		cont_splash_mem: splash@fac00000 {
-+			reg = <0x0 0xfac00000 0x0>;
-+			no-map;
-+
-+			status = "disabled";
-+		};
-+	};
-+};
-+
-+&ext_24_5m {
-+	clock-frequency = <24576000>;
-+};
-+
-+&ext_200m {
-+	clock-frequency = <200000000>;
-+};
-+
-+&pinctrl_gpio_alive {
-+	key_power: key-power-pins {
-+		samsung,pins = "gpa4-0";
-+		samsung,pin-function = <GS401_PIN_FUNC_EINT>;
-+		samsung,pin-pud = <GS401_PIN_PULL_UP>;
-+		samsung,pin-drv = <GS401_PIN_DRV_2_5_MA>;
-+	};
-+
-+	key_voldown: key-voldown-pins {
-+		samsung,pins = "gpa4-1";
-+		samsung,pin-function = <GS401_PIN_FUNC_EINT>;
-+		samsung,pin-pud = <GS401_PIN_PULL_NONE>;
-+		samsung,pin-drv = <GS401_PIN_DRV_2_5_MA>;
-+	};
-+
-+	key_volup: key-volup-pins {
-+		samsung,pins = "gpa6-2";
-+		samsung,pin-function = <GS401_PIN_FUNC_EINT>;
-+		samsung,pin-pud = <GS401_PIN_PULL_NONE>;
-+		samsung,pin-drv = <GS401_PIN_DRV_2_5_MA>;
-+	};
-+};
-+
-+&watchdog_cl0 {
-+	timeout-sec = <30>;
-+
-+	status = "okay";
-+};
-+
-+&watchdog_cl1 {
-+	timeout-sec = <30>;
-+
-+	status = "okay";
-+};
-diff --git a/arch/arm64/boot/dts/exynos/google/gs401-tegu.dts b/arch/arm64/boot/dts/exynos/google/gs401-tegu.dts
-new file mode 100644
-index 000000000000..2868a9f9ea4e
---- /dev/null
-+++ b/arch/arm64/boot/dts/exynos/google/gs401-tegu.dts
-@@ -0,0 +1,30 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Tegu Device Tree
-+ *
-+ * Copyright (C) 2025-2026 Trijal Saha <trijalsaha2012@gmail.com>
-+ * Copyright (C) 2026 Luka Gejak <luka.gejak@linux.dev>
-+ */
-+
-+/dts-v1/;
-+
-+#include "gs401-pixel-common.dtsi"
-+
-+/ {
-+	model = "Tegu";
-+	compatible = "google,gs401-tegu", "google,gs401";
-+};
-+
-+&cont_splash_mem {
-+	reg = <0x0 0xfac00000 (1080 * 2424 * 4)>;
-+
-+	status = "okay";
-+};
-+
-+&framebuffer0 {
-+	width = <1080>;
-+	height = <2424>;
-+	stride = <(1080 * 4)>;
-+
-+	status = "okay";
-+};
-diff --git a/arch/arm64/boot/dts/exynos/google/gs401-tokay.dts b/arch/arm64/boot/dts/exynos/google/gs401-tokay.dts
-new file mode 100644
-index 000000000000..81c0ecd42e32
---- /dev/null
-+++ b/arch/arm64/boot/dts/exynos/google/gs401-tokay.dts
-@@ -0,0 +1,40 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Tokay Device Tree
-+ *
-+ * Copyright (C) 2025-2026 Trijal Saha <trijalsaha2012@gmail.com>
-+ * Copyright (C) 2026 Luka Gejak <luka.gejak@linux.dev>
-+ */
-+
-+/dts-v1/;
-+
-+#include "gs401-pixel-common.dtsi"
-+
-+/ {
-+	model = "Tokay";
-+	compatible = "google,gs401-tokay", "google,gs401";
-+
-+	memory@a00000000 {
-+		device_type = "memory";
-+		reg = <0xa 0x00000000 0x80000000>;
-+	};
-+
-+	memory@a80000000 {
-+		device_type = "memory";
-+		reg = <0xa 0x80000000 0x80000000>;
-+	};
-+};
-+
-+&cont_splash_mem {
-+	reg = <0x0 0xfac00000 (1080 * 2424 * 4)>;
-+
-+	status = "okay";
-+};
-+
-+&framebuffer0 {
-+	width = <1080>;
-+	height = <2424>;
-+	stride = <(1080 * 4)>;
-+
-+	status = "okay";
-+};
+Changes in v2:
+- Rename zuma and zumapro to gs301 and gs401 (Krzysztof).
+- Make gs301 the fallback of gs401, not the other way around.
+- Store the wakeup interrupt numbers of gs101 in the bank data too, and
+  remove the counter.
+- Move the system core callbacks to their own patch, and skip saving and
+  restoring the banks in the device callbacks when they are used.
+
+[1] https://lore.kernel.org/all/20261229201955.731569-1-trijalsaha2012@gmail.com/
+
+v1: https://lore.kernel.org/all/20261226165841.95848-1-trijalsaha2012@gmail.com/
+
+Trijal Saha (6):
+  dt-bindings: pinctrl: samsung: Add gs301 and gs401 pinctrl compatibles
+  dt-bindings: pinctrl: samsung: Add gs301 and gs401 wakeup-eint
+  pinctrl: samsung: Store the wakeup interrupt numbers in the bank data
+  pinctrl: samsung: Bound the gs101 wakeup mask index
+  pinctrl: samsung: Support system sleep in the system core callbacks
+  pinctrl: samsung: Add gs301 and gs401 SoC pinctrl configuration
+
+ .../samsung,pinctrl-wakeup-interrupt.yaml     |   6 +
+ .../bindings/pinctrl/samsung,pinctrl.yaml     |  64 ++---
+ .../pinctrl/samsung/pinctrl-exynos-arm64.c    | 221 +++++++++++++++++-
+ drivers/pinctrl/samsung/pinctrl-exynos.c      |  34 ++-
+ drivers/pinctrl/samsung/pinctrl-exynos.h      |   6 +-
+ drivers/pinctrl/samsung/pinctrl-samsung.c     |  57 ++++-
+ drivers/pinctrl/samsung/pinctrl-samsung.h     |  15 +-
+ 7 files changed, 352 insertions(+), 51 deletions(-)
+
+
+base-commit: d795f062a8d693600b8bda45ad820ac39ef2b9e9
 -- 
 2.98.0
 
