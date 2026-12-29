@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798535036;
-	b=1aqODhLY84iMWbbTZEUyPWusJpo1eFSUr/lI1OrW1R8b3vf9Y9ZhIr6QWpkCuUqlWekD
-	 muckui8fGSMCsRQ7GJIKsFcKZWbhaEW43HmZP348J3vtiVD4o48ShpwSo3VR7LFDOxl+e
-	 MEkEcyMJqvz5VwIIt9vyxUmZnQ8gCgeKrZbK+QtQni3y0FP1JytU7lxd1ptTRyBbQyb37
-	 lG7V2O2gj9oO+9bZs0XWPEJk5nUFHk+AEof8EjXjhqVDrqI+TCH4hHHuv2Xg8eSM/tNP6
-	 +hJzYB6bpovxlyEk2qoQA1kKHoMQ3hu3PoNA4tMgSYF7YcC3syE8USm+/XRINvlUxGA==
+	t=1798535078;
+	b=xM1ABNkokdqDGLEdA5UsHnLDOdQOITxPI853PPgSWZ/NMXE7PPCHkUgq34+us155veVn
+	 gV1O8Sg/aMS9mI+cqvDyLZPiuy4HKhZ0sF+zLOROJoY54ffjYH/pBKiFXa+JoRNBRPXgh
+	 SjYkATFqGReJ6AN9uz2DFWbMOa4969ZrvQbziXAwjYVALZ5YgA+f0pPGXUvI3BAAlhUeJ
+	 Nu2Ui2V/tfOqbi3+Uv93Do6RALVTufx1QOeNdLPw7FdqRXy0uZVe7b7+viAf7Iat2CDNA
+	 04F9Kospk4lmv9+DaJb9bXUgiZVdDdXCL+OwGL9Sidz/bzHqGsknzLdVeN2XWzreq5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798535036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798535078;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LNMo6VEewKLYj73bwMl0Y2or5Sx0h2xhOqirew4CZyA=;
-	b=Y+ZlPwOCXmd2zlF+jDbUSXiHbPi6ShaWsNXDzBE/IN025+Fes+40iGvLr57waLN7UNpD
-	 jRN0z4Wl3vvDC/Jtu0XMXB8VBSgNlilLh9klGwf2bX2ZD9Ua5u2qC3ap7GbJXS7mXOUAM
-	 9L7oo5lGYmwAsWAKrpzhA5c+JPukuyNCmJmUkXyRXxo1pscvrFmb3O7Ky+5JHzEgw1GXs
-	 +HrprEcokqVBgDpfa5TvwUiZ+pwYzTt1HD6EUf7+eAs09at7pVo1YRU0h8GUWNpnZu2au
-	 21ZIysnnEXlzm/hFQ/uD2DziWszmgbObh9cEe2szwh21pnRWLsP5Xg+wVkIIW0Pqzwg==
+	bh=snMCaZcntU1xNumzOWnQSHfxCOIBeQM3O7uYOZirSko=;
+	b=oxEAIaoRwbp6WaCt8/1ay8s3UnHcF3O3UaArLQuJwNYAw6yjf6QdzkenDlFSEOu1fRro
+	 Ku/jZ5K67w4Nf6JnUDPAdAtiV1glZn5nbYl49LBQXKiWj0WkxjuAL55ZZaaJfQthnSmWz
+	 M3z34k/9wWDmUl1m0TQ/JQGKNjrkcZ1Wou4Upj1Xckehd5vE62OrDNIDFotcad6lSDSuc
+	 AnQKv881WwveZ3+fEomGRj24zpqBY58tIRRmgaJWg9dRoJPJY02kqEZIOeUmVi/5gpSRy
+	 /gSZ/QhkvJ2Bes05vY7sk0I81Vq5Shk1XaBZIuMgH0cAcsKxqUBQ4Qn1z6gsLJ+oWfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeflZzgT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUF7HPvN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C60D7606A31F
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 09:03:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BACA1606A31F
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 09:04:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeflZzgT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E198B1F000DA;
-	Tue, 29 Dec 2026 09:03:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUF7HPvN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1A341F000DB;
+	Tue, 29 Dec 2026 09:04:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798535036;
-	bh=LNMo6VEewKLYj73bwMl0Y2or5Sx0h2xhOqirew4CZyA=;
+	s=k20260515; t=1798535078;
+	bh=snMCaZcntU1xNumzOWnQSHfxCOIBeQM3O7uYOZirSko=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LeflZzgT4FUmAR+jKszvyBVmIazS3/i7RlcX7L9exmwpWIrM7NKyhUXO8mG9zIg9W
-	 MKKCVqXpGFOWM7UCtejhqNkf3VxwluIqshviOXWXS7LvUa3R4qnIOshEbDPwLBT5ia
-	 VEUvMvN9gYukSRyeq49ofW2JVsKxHXXZjXi4hcXfqB5s1SSTf4rmdhA/Nq3k0bzIib
-	 5A/29dFoB3MAjVpT9CHatJWx7x9oRGLfYXbRula+Mx8Vc7aQWeNNzZiDdqD4tc52qM
-	 G/CEHo+piX7Xp2ySYbrFrHlOH3Jzo9hJO7vM6BQ6ajiOrW0m/pKCrHxMZpC5Vt88oH
-	 QHsclKxlp/AeQ==
-Message-ID: <sashiko-outbox-291306@kernel.org>
+	b=BUF7HPvNt0NNZ9RwqpU8gTaMFmTKle3YhLbo13ShKjRXX0Kzi2Fb1biLl01G4A16H
+	 Dl6U35AmC5+F6PMDGVWw/zpVUddDxy0LoLjgfZgA9mLrwE+UP6axciKt4L2yECaFRI
+	 mmhaqtVHrzdZ/dtEy5eifOrpPe5NpiZ8MtlWPgYlTd3SliGPhTgs/4Vv/np6hidxkE
+	 TiJG/7qy1KtdxOfeK0ZV94BbX9JHtxfwnmQJmUc21uj19KTU5sTZd2hkuM1X2CIAi6
+	 CYwiKS9yo4qcQdriZemwQjG8/vxehV0cYtwxw0OPu+eWpoYKVG0g5Nj2M9YxPiUEsC
+	 2Po2LxtF6pcNA==
+Message-ID: <sashiko-outbox-291309@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/6] arm64: dts: amlogic: g12a: add CVBS DAC PHY
- support
+Subject: Re: [PATCH v3 4/6] drm/meson: cvbs: switch to PHY consumer API
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Cheng Li" <cheng.li@amlogic.com>
 Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261229-cvbs-community-v3-5-04e920cf14ea@amlogic.com>
+In-Reply-To: <20261229-cvbs-community-v3-4-04e920cf14ea@amlogic.com>
 References: <20261229-cvbs-community-v3-0-04e920cf14ea@amlogic.com>
- <20261229-cvbs-community-v3-5-04e920cf14ea@amlogic.com>
+ <20261229-cvbs-community-v3-4-04e920cf14ea@amlogic.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,68 +60,207 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 09:03:55 +0000
+Date: Tue, 29 Dec 2026 09:04:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] drm/meson: UAF of CVBS DAC PHY and meson_drm in
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] drm/meson: UAF of devm-managed CVBS PHY in
   meson_encoder_cvbs_detach()
+- [High] drm/meson: missing managed device link for fallback CVBS PHY
+  causes unbind UAF
+- [High] drm/meson: deferred-probe livelock in
+  meson_encoder_cvbs_get_pdev_phy()
+- [Medium] drm/meson: non-DT CVBS PHY fallback fails on async or
+  deferred probe
+- [Medium] drm/meson: removing VDAC disable in meson_venc_init() breaks
+  resume/non-CVBS
 --
 
-commit e179dab1da350fd43fe1bc9348edd5d49030765d
+commit 449b4557e987e8765fd1e08e913577fd6fdcfd5a
 Author: Cheng Li <cheng.li@amlogic.com>
 
-arm64: dts: amlogic: g12a: add CVBS DAC PHY support
+drm/meson: cvbs: switch to PHY consumer API
 
-This commit adds the cvbs_dac PHY node to the G12A HHI syscon and
-references it from the VPU node via phys and phy-names.
+This commit switches the Meson CVBS encoder from direct HHI_VDAC_CNTL
+register writes to the generic PHY consumer API, adding a dynamic
+platform-device fallback for older DTBs and removing the VDAC disable
+writes from meson_venc_init().
 
-> diff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm=
-64/boot/dts/amlogic/meson-g12-common.dtsi
-> index 434df25f6247e..84f2500a49158 100644
-> --- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
-> +++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
+> diff --git a/drivers/gpu/drm/meson/meson_encoder_cvbs.c b/drivers/gpu/drm=
+/meson/meson_encoder_cvbs.c
+> index f5de3d5c2dfb0..02f5300fe3de3 100644
+> --- a/drivers/gpu/drm/meson/meson_encoder_cvbs.c
+> +++ b/drivers/gpu/drm/meson/meson_encoder_cvbs.c
 
 [ ... ]
 
-> @@ -2176,6 +2184,8 @@ vpu: vpu@ff900000 {
->  			#address-cells =3D <1>;
->  			#size-cells =3D <0>;
->  			amlogic,canvas =3D <&canvas>;
-> +			phys =3D <&cvbs_dac>;
-> +			phy-names =3D "cvbs-dac";
-> =20
->  			/* CVBS VDAC output port */
->  			cvbs_vdac_port: port@0 {
+> +static void meson_encoder_cvbs_detach(struct drm_bridge *bridge)
+> +{
+> +	struct meson_encoder_cvbs *meson_encoder_cvbs =3D
+> +					bridge_to_meson_encoder_cvbs(bridge);
+> +	int ret;
+> +
+> +	if (!meson_encoder_cvbs->phy)
+> +		return;
+> +
+> +	ret =3D phy_exit(meson_encoder_cvbs->phy);
+> +	if (ret)
+> +		dev_warn(meson_encoder_cvbs->priv->dev,
+> +			"Failed to exit the CVBS DAC\n");
+> +}
 
 [Severity: High]
-Can wiring cvbs_dac to vpu trigger a use-after-free of struct phy in
-meson_encoder_cvbs_detach() when cvbs_dac is unbound while /dev/dri/card0
-is open?
+Can meson_encoder_cvbs_detach() use-after-free meson_encoder_cvbs->phy and
+priv when the driver is unbound while a DRM fd is still open?
 
-In commit "drm/meson: cvbs: switch to PHY consumer API",
-meson_encoder_cvbs_get_phy() obtains the DT PHY with
-devm_phy_optional_get(priv->dev, "cvbs-dac"), tying phy_put() to vpu's
-devres group rather than the DRM device lifetime.
-
-With fw_devlink making cvbs_dac a supplier of vpu, unbinding cvbs_dac
-first unbinds vpu via take_down_aggregate_device() -> meson_drv_unbind().
-With /dev/dri/card0 open, drm_dev_put() defers drm_mode_config_cleanup(),
-and meson_encoder_cvbs_remove() does not detach the bridge.
-
-take_down_aggregate_device() then runs devres_release_group(), releasing
-the PHY reference via devm_phy_release() and freeing priv (struct
-meson_drm).  cvbs_dac then finishes unbinding and frees struct phy via
-phy_destroy().
-
-When userspace later closes /dev/dri/card0, final drm_dev_put() runs
+Both the PHY reference and priv are tied to priv->dev devres, whereas
+meson_encoder_cvbs_detach() runs from drmm-managed
 drm_mode_config_cleanup() -> drm_encoder_cleanup() -> drm_bridge_detach()
--> meson_encoder_cvbs_detach(), calling phy_exit() on the freed struct
-phy and dereferencing freed priv->dev if phy_exit() fails.
+on the final drm_dev_put().
 
-Managing the PHY reference and private data used during teardown with
-drmm instead of devm would keep them alive until final DRM cleanup.
+If userspace holds /dev/dri/cardX open during meson_drv_unbind(),
+devres_release_group() puts the PHY, unregisters phy_pdev (destroying
+phy->mutex and freeing struct phy in phy_release()), and frees priv.  When
+the fd is later closed, phy_exit() locks the freed phy->mutex.
+
+The error path also dereferences freed priv->dev, and modeset ioctls before
+close can call phy_power_on() or phy_power_off() on the freed PHY.  Tying
+the PHY lifetime to drmm would keep it alive until detach completes.
+
+[ ... ]
+
+> +static struct phy *meson_encoder_cvbs_get_pdev_phy(struct device *dev,
+> +						   const char *phy_name)
+> +{
+> +	struct phy *phy;
+> +	struct meson_encoder_cvbs_pdev_ctx *ctx;
+> +	int ret;
+> +
+> +	ctx =3D devm_kzalloc(dev, sizeof(*ctx), GFP_KERNEL);
+> +	if (!ctx)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	ctx->phy_pdev =3D platform_device_register_data(dev, phy_name,
+> +						      PLATFORM_DEVID_NONE,
+> +						      NULL, 0);
+> +	if (IS_ERR(ctx->phy_pdev))
+> +		return ERR_CAST(ctx->phy_pdev);
+> +
+> +	ret =3D devm_add_action_or_reset(dev, meson_encoder_cvbs_pdev_release,
+> +				       ctx);
+> +	if (ret)
+> +		return ERR_PTR(ret);
+
+[Severity: High]
+Does registering ctx->phy_pdev here cause an infinite deferred-probe
+livelock when a later step in meson_drv_bind_master() defers?
+
+meson_drv_bind_master() calls meson_encoder_cvbs_probe() before
+meson_encoder_hdmi_probe() and meson_encoder_dsi_probe().  Registering
+ctx->phy_pdev synchronously binds phy-meson-cvbs-dac, incrementing
+deferred_trigger_count in driver_bound().
+
+If a later probe step returns -EPROBE_DEFER, devres teardown runs
+meson_encoder_cvbs_pdev_release() to unregister ctx->phy_pdev, while
+driver_probe_device() sees the changed deferred_trigger_count and
+immediately re-queues the device onto deferred_probe_active_list.
+
+This loops indefinitely re-creating and unregistering ctx->phy_pdev and
+hangs boot in deferred_probe_initcall()'s flush_work().
+
+> +	ctx->consumer_pdev =3D platform_device_register_data(dev, "cvbs-dac",
+> +							   PLATFORM_DEVID_NONE,
+> +							   NULL, 0);
+> +	if (IS_ERR(ctx->consumer_pdev)) {
+> +		devm_release_action(dev, meson_encoder_cvbs_pdev_release, ctx);
+> +		return ERR_CAST(ctx->consumer_pdev);
+> +	}
+> +
+> +	phy =3D phy_get(&ctx->consumer_pdev->dev, "cvbs-dac");
+
+[Severity: High]
+What prevents a use-after-free in phy-meson-cvbs-dac if ctx->phy_pdev is
+unbound via sysfs while meson-drm remains bound?
+
+phy_get() only adds a DL_FLAG_STATELESS link from the driverless
+consumer_pdev to phy->dev, and ctx->phy_pdev has no of_node for
+fw_devlink.  Because phy_meson_cvbs_dac_driver leaves sysfs unbind
+enabled, unbinding ctx->phy_pdev frees priv and priv->regs[] via devres.
+
+meson-drm stays bound with a dangling phy_get_drvdata(phy), so any later
+modeset calling phy_power_on() or phy_power_off() dereferences freed
+memory.  Setting suppress_bind_attrs on phy_meson_cvbs_dac_driver or
+adding a managed device link would prevent this.
+
+[ ... ]
+
+> +	encoder_cvbs->phy =3D meson_encoder_cvbs_get_pdev_phy(priv->dev, phy_na=
+me);
+> +	if (IS_ERR(encoder_cvbs->phy)) {
+> +		if (PTR_ERR(encoder_cvbs->phy) =3D=3D -EPROBE_DEFER)
+> +			return -EPROBE_DEFER;
+> +
+> +		dev_warn(priv->dev, "CVBS DAC PHY unavailable, CVBS disabled\n");
+> +		encoder_cvbs->phy =3D NULL;
+> +	}
+
+[Severity: Medium]
+Can this fallback permanently disable CVBS output when phy-meson-cvbs-dac
+probes asynchronously or defers?
+
+If asynchronous probing is enabled (e.g. driver_async_probe=3D*),
+platform_device_register_data() returns before phy_meson_cvbs_dac_probe()
+runs phy_create_lookup().  Because consumer_pdev has no of_node, phy_get()
+calls phy_find(), which returns -ENODEV rather than -EPROBE_DEFER.
+
+meson_encoder_cvbs_get_pdev_phy() then immediately unregisters
+ctx->phy_pdev (potentially while the async probe is running) and returns
+-ENODEV, which meson_encoder_cvbs_get_phy() turns into a permanent CVBS
+disablement instead of deferring.
+
+> diff --git a/drivers/gpu/drm/meson/meson_venc.c b/drivers/gpu/drm/meson/m=
+eson_venc.c
+> index 4abd0c09b442e..502e04f8064f6 100644
+> --- a/drivers/gpu/drm/meson/meson_venc.c
+> +++ b/drivers/gpu/drm/meson/meson_venc.c
+
+[ ... ]
+
+> @@ -1968,15 +1964,6 @@ void meson_venc_disable_vsync(struct meson_drm *pr=
+iv)
+> =20
+>  void meson_venc_init(struct meson_drm *priv)
+>  {
+> -	/* Disable CVBS VDAC */
+> -	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
+> -		regmap_write(priv->hhi, HHI_VDAC_CNTL0_G12A, 0);
+> -		regmap_write(priv->hhi, HHI_VDAC_CNTL1_G12A, 8);
+> -	} else {
+> -		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 0);
+> -		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 8);
+> -	}
+> -
+>  	/* Power Down Dacs */
+>  	writel_relaxed(0xff, priv->io_base + _REG(VENC_VDAC_SETTING));
+
+[Severity: Medium]
+Does removing the HHI VDAC disable writes from meson_venc_init() regress
+non-CVBS boards and system PM resume?
+
+On boards without a CVBS connector node in DT, meson_encoder_cvbs_probe()
+returns early without acquiring the PHY, and phy_meson_cvbs_dac_probe()
+does not disable the VDAC.  Any VDAC left enabled by the bootloader is
+therefore never powered down.
+
+On system resume, meson_drv_pm_resume() calls meson_venc_init() and
+drm_mode_config_helper_resume() without re-running phy_init() or powering
+off an inactive VDAC, and phy_meson_cvbs_dac_driver has no dev_pm_ops.
+
+Because phy_meson_cvbs_dac_power_on() only updates HHI_VDAC_CNTL0 bits
+0..23, bits 24..31 (which are only cleared once in
+phy_meson_cvbs_dac_init()) are not re-cleared if HHI state is lost across
+suspend.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-cvbs-commu=
-nity-v3-0-04e920cf14ea@amlogic.com?part=3D5
+nity-v3-0-04e920cf14ea@amlogic.com?part=3D4
