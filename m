@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798531939;
-	b=qOeg2Fb0vuiCzCYLQU273Zbawj00rYaMKMNEfMUJTmVdB7C4OBMGMBk+toL8UubxUgDB
-	 D48riSQdvtuHz2FUKSYjJRzGbPqxnokOUEAx5snJVzXAK8KCzph7kS6ky0D24NkaDa+As
-	 glxge+H/aPi6A9dvBFrMnk/fP+2+bMr5OS5VyNv+6vQmwaalRJNN4XqZ9R6++B5moDb71
-	 RIFMCEMW5f7nUcsHhioyrgqxxxXtY5IYUUJ/8mCrQPlnUVO8GkLgufIrPTX2OvP+e8Oue
-	 M0M0zVntSyztld6Jd4P5HUSQSkMiUXktxpwa4NxJj9EmjIz/B7USNlF1b/J1AUG7Pag==
+	t=1798532038;
+	b=1ksRzwUeEbptoIG0cCL0xeCC3iq27D+5qbwmAxkLqb0QfYOPyseFq3be4PS3cSx5RfQ8
+	 ASBTtdTN5W5fXG0eZSLQKKjG+Y9sfj0IIF0xnD7pzzazvoQuF5JBafH+uClHvbeIlcfqg
+	 Acsc1r5LmBhpnsxQ0tWUnGgwRvVI+PO98X33N7yCO35YlBGBcMeZ04kc404ZG19H00lqd
+	 DGQ03vlME/a30EP4JETNJgFYc0BlAIDw2oafxP1su1ckcIklUv18dLgJtK6vbURZ0MiOw
+	 BNp+FqmpznAyk1UWSiDftPPqbCenVU6chKBgbkPXKbXVaal4Tyvw7XotQs787dRrQCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798531939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798532038;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vauidakwivAOm60dO1+iSEDVX4k5rJ4d5nvKGGCZaCo=;
-	b=YFjZi65PTDz+zavOOKkhrq1YYW90ZtTxtD7p9k/VM6l5njU9bZsDvrqClNfN+fv0A6Jl
-	 gsvXKak3iTQXtgYbPh0dNvgUdFEKXhhVAwfF2vUhRmUQ/Y4zn2suXIRvt5zdOgazmvEh8
-	 VRBsPdWqjCus+9AsFYgmnfOxDqAT/ZBrr9ba9oTz7Ni6Bbe9BC44zcsKzgHT4s2/0xpd4
-	 ofLkzyYiBM5FnxRiZstCqnZ2wTJH1QMZ6we8iIawFBvMqz/UwXTISPEFJuLMZRvCmkgPu
-	 5brqgeBP/IK8T3CV2vMUrmzhtiw/wFGkvWU8ihvo+F3GZ/MeFoePlMzuMhduBC5+O/A==
+	bh=64c+xya5f95CSOpJAyM9+lkbZRFurOGDJg3fr7wGfoo=;
+	b=G6v6BkRyLck9p5Cv4VepGzAhQbz1jvuTRO3yMf9kM3UbWEnLRwwRXBADIrOZzStz1Qzz
+	 7Ip2vM2SRJChinzACvkK44wjP+wYAZVeJWo+2Vx0mO+f4I0FMSyQLK5OuxZEhh/NJx+ow
+	 b0yQwT5OSCXhgHkBAQ1R0ykDdxDLnWwK/oOdSEVSoAdVPSGDL/sjFmMIv5AQBL0f7kiOt
+	 r2aHcCvFG7YbsmqfKwGzX8sQmb34rYoWt1lP8WaRls/ofpgMKPEiUvV3Ce616wqrNqIsn
+	 FQW6jbr8qVJaNdlSAN2nwubGU5cNOuAU2xVUWK0YLseWVT1X+VPIk3KMkkt7Yz24ABA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nG7xDZq0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nrAPKdUY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA197606A31F;
-	Tue, 29 Dec 2026 08:12:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D4A606A31F;
+	Tue, 29 Dec 2026 08:13:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nG7xDZq0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 646A71F000D9;
-	Tue, 29 Dec 2026 08:12:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nrAPKdUY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E82EB1F000DA;
+	Tue, 29 Dec 2026 08:13:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798531938;
-	bh=vauidakwivAOm60dO1+iSEDVX4k5rJ4d5nvKGGCZaCo=;
+	s=k20260515; t=1798532038;
+	bh=64c+xya5f95CSOpJAyM9+lkbZRFurOGDJg3fr7wGfoo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nG7xDZq08mgI85tcLFr+7axNxEVsKZSLkEVBliKBKOh2dIhhR/2dpNpAzBSJkiSy6
-	 B0yLz5usJTO7mumg+xJFj0gTMmpoZQW0gQOHGqHG3ZW8qhbP35BoiTDCRmSCGxECja
-	 BBI3TJhqI1uVOdfLOa0fOpy8KjFnE+a+FErTSaeJuaKqa0dzSqQuIEMAIx/3FKjz2N
-	 4GJ+jLkgimEjZzKvBQ6DPlDdqpJD3Ibqairz2BbK0T1KfFcE8TxoK3q5RraoD8fZxy
-	 tprmNNnmHDZKGhX6IKaPCvC1jU5L+ynaMANO4Ka9jsrjtypksITwagpNWU6QXYey0P
-	 thZ0+EnGVHO7A==
-Date: Tue, 29 Dec 2026 09:12:14 +0100
+	b=nrAPKdUYmjSnjAYyVhbdpucgETmtlsm7/IpOobybPGRsvKALMJmhJjQUmQesXgCe6
+	 0HS7IaxHXAEYx92rRWOsV00Vc/QKe6/uEziVs69TM8cVW6zlaIKCqYzPNnl4NdXFOF
+	 A36fHE29iMW46xY1fODe7IUxplA2Yea6tgON4ST5C9B4Geigle/umHA1T+dn0IMkKh
+	 eSjE0BRwJuSqXdT3zhUn44vC5RG+zTe0RqMVK9r9+0T/uWMy+pWN8Tzm0BRnGLO1rB
+	 3JcS5f9HzdFMBGV+AaFZQmOYMuz5VYGWwrk0JXzucuXJba1Ph4rHLrnDSZ6Oso91cN
+	 d+/RkOT2zyEeg==
+Date: Tue, 29 Dec 2026 09:13:52 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Ronald Claveau <linux-kernel-dev@aliel.fr>
 Cc: Rob Herring <robh@kernel.org>, 
@@ -52,11 +52,11 @@ Cc: Rob Herring <robh@kernel.org>,
 	Thomas Zimmermann <tzimmermann@suse.de>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
 	linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v7 02/11] dt-bindings: phy: amlogic: add GXBB, GXL and
- G12A HDMI TX PHY
-Message-ID: <20261229-jade-curassow-of-development-bb9ae6@quoll>
+Subject: Re: [PATCH v7 03/11] dt-bindings: soc: amlogic:
+ meson-gx-hhi-sysctrl: Add hdmi-phy child node
+Message-ID: <20261229-scrupulous-wondrous-markhor-e4ef17@quoll>
 References: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
- <20261228-meson-drm-create-hdmitx-phy-v7-2-69cab331c28c@aliel.fr>
+ <20261228-meson-drm-create-hdmitx-phy-v7-3-69cab331c28c@aliel.fr>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,30 +68,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261228-meson-drm-create-hdmitx-phy-v7-2-69cab331c28c@aliel.fr>
+In-Reply-To: <20261228-meson-drm-create-hdmitx-phy-v7-3-69cab331c28c@aliel.fr>
 
-On Mon, Dec 28, 2026 at 06:28:39PM +0100, Ronald Claveau wrote:
-> Extend the existing Meson8 HDMI TX PHY binding to also cover the PHY
-> found on the GXBB, GXL and G12A SoCs, using the following compatible
-> strings:
+On Mon, Dec 28, 2026 at 06:28:40PM +0100, Ronald Claveau wrote:
+> The HDMI TX PHY found on Amlogic Meson SoCs is a child of the HHI
+> system controller.
 > 
->   - amlogic,meson-gxbb-hdmi-tx-phy
->   - amlogic,meson-gxl-hdmi-tx-phy
->   - amlogic,meson-g12a-hdmi-tx-phy
+> Add an optional "hdmi-phy" child node referencing the
+> amlogic,meson-hdmi-tx-phy binding, and add it to the example.
 > 
-> The PHY is a child of the HHI system controller.
-> 
-> Since the binding is no longer specific to the Meson8 family, rename it
-> to amlogic,meson-hdmi-tx-phy.yaml and update its title accordingly.
+> Also add "#address-cells" and "#size-cells" properties needed to
+> describe its "reg" property.
 
-Filename must match compatible.
+Drop sentence. You should explain here why, not what.
 
 > 
-> Also remove the "clocks" property and drop it from the examples as it is
-> managed by the VPU.
+> The node is forbidden for the other system controller variants.
+> 
+> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+> ---
+>  .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  | 23 ++++++++++++++++++++++
+>  1 file changed, 23 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+> index 285edac4c082..137d3b6aad9f 100644
+> --- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+> +++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+> @@ -36,6 +36,17 @@ properties:
+>    phy:
+>      type: object
+>  
+> +  "#address-cells":
+> +    const: 1
+> +
+> +  "#size-cells":
+> +    const: 1
+> +
+> +patternProperties:
+> +  "^hdmi-phy@[0-9a-f]+$":
+> +    type: object
+> +    $ref: /schemas/phy/amlogic,meson-hdmi-tx-phy.yaml
 
-I don't understand how this is relevant and related. You add new device,
-so old/existing device loses clocks? Really, how?
+You have already children without MMIO, so don't introduce
+inconsistency.
 
 Best regards,
 Krzysztof
