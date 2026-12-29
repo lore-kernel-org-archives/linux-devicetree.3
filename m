@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798575818;
-	b=ElH6pE9Sel2I9a2M9RmUB8kgNY7qV/yZnvKdFOS0s5ILPbPUIB29sgBpLMS8jdFeJ1kE
-	 3P2sW4h6xrKZxhCB5IlhOwq5LSj3EnVgYTDUjeBeOM/2zitSjNZHVDI5/CNUG8d3LeHlO
-	 w25g19BNwya4Z0ywnxkfZyvbLfxzk19UMGnNLn++Vu0XLOQ0U+k4A3eswd1EXVMO+tNNz
-	 cbS5mQcria9h+QCBKVJWLgDeO/7Pg6R0E/6SCGQUXWi2iKJJZQSr6NVUHK+ITPHVkIG9v
-	 aC3buBB6JQ2954+8WV+6dm189z4PULn7r4kiKbnU74e6ibZq72hok/65YUUcAYCYbtg==
+	t=1798575821;
+	b=2+ouZpY757omvrAvocVMCF/yocOKGz/d1M6FUWf3801STO4mXveMlonAbFn5pLpFF5hW
+	 G/2ogQaUJbeyNBdfuWqknVEqfn1C//NBmB/tt8leJzCiSEezstRdoEHFgM9kiEXrELSHz
+	 luSvrsSATJEcbPYRbAkZ2CZEKslceoiYcQr5fH/kA0v2ESB9vjrSQK+jMt0nBaWJJ+sjv
+	 FuRLxrM36cR7aswefXKsF41BPmneamqBAdbuG9AHfuir9wAahBJlEGjJWMnX/ksqePpzP
+	 P29FNcGYoc9DQSmJ2Xm/3aZOlY41pold/SfjwfATu7+wxu1v9MlH4RdyBiHQ63yg0vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798575818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575821;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DrV5hLP1C+FZfPCpc+CjkM1xEf3NbnuC20I6kxOCpfk=;
-	b=ycFZ1MzckBrks88vhT16/Z+lbUQ4vUD2yXk7pv6KBKym6w87ebEuHCEM1ihndPWTuoi1
-	 9sXCLs5iMTUku1KrgUOIOqLfzO4fqyWM1LDWT/ssWNCVPFfe653c+KUQvguPjGtlmzpJA
-	 i8fjTVtRlfCzwIQgyNAspIB6V2qxosE3M6uUo3jB+7pwRAvdVcHaPm1gvc42z0/dm0ZpG
-	 fahJwrW05WwTlUXzuYKJ/hsS9Ag+JYPTp6XdhrBcvTZmjws/z4yeQIi8N9VduGbyelC7t
-	 nfvUBK33xeUiZwwJCrGdDpT0wNnQyx8/HtoENGEOJPSznAhIjk3gs3Oalf36O1lidiw==
+	bh=J8sNRjNYNnu2iIeMJtSjWalWuSCkhOLiZeY9nx8117Q=;
+	b=jyM5p6rhJe3ewUXAL0ZPMzvGekBbogPthm2wmSHW41w/J9PMBI62ic2bDpKYSVXxZ9yQ
+	 MS5jogN2pmf87LEFt8e0ptFWLnwgLNqzyvUOgm+AkIlJb58AsQG9zujFXn9KAGwgLz0+I
+	 TtDYMj2dWguHGpCybtKNGNz86ZttJ1nJinnQLNQZWfJMPQSbWIdm1rmRXxL+QDlQO4jKS
+	 6TwXBU4ULx9vagwlHXmsStscW8l2yB/Qve3pVYN9kUnqv/xiMv/El0t2RGGOBeo6/q02H
+	 leDdSywuRO5WcpXQZLBL7HO2wC+PjQiRjIAW2DZWKzzr1Mya5COrsoNagVZy0UYUI3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tYFIYQJl;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EVc7WLWK;
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BA7E60A2606
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 20:23:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BA7E60A2606
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43EC606A6B6
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 20:23:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C43EC606A6B6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tYFIYQJl
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-56074c14164so77659531cf.0
-        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 12:23:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EVc7WLWK
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-560203069c7so75899881cf.1
+        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 12:23:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798575817; x=1799180617; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798575820; x=1799180620; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DrV5hLP1C+FZfPCpc+CjkM1xEf3NbnuC20I6kxOCpfk=;
-        b=tYFIYQJlGRsAmhFaTBUzeX00FbrDdmtbvMXqVeVi1psj9dm0GUplHNSp03+o6N2qAH
-         fbOWhHQ1TJ18+S2F00Y7Juau7w7PHxrnjFot8yTjdvvs00/VVcLcCWnboN1AwEgv6AnH
-         2jXuLKVK6tuhIxpdKd5masfn4zyidCH9ajm1M5rOK55fUUiXAb02rKSAXFhp5ACclYv9
-         eemKtUKSfx8eDN8XHGe0fvIkPS56888FWHtBEdDuyluLXleg9OcK6mc4o2VfydBuXkdZ
-         lAYCB4u5KmNGL6zISXPfbX3x7OjjWCat3xe/nVq6KAK8eiciNhqz399W8KhgGuQuAuik
-         t/OQ==
+        bh=J8sNRjNYNnu2iIeMJtSjWalWuSCkhOLiZeY9nx8117Q=;
+        b=EVc7WLWKjW5YECWRRmZJ5BRy+bX37cENKZO6PHJmj4Y2a7nDwaAKe5sZtSwBNayH73
+         cP6cJE811W0xo771TrjV28yr89MtdBvJoSWYi3+MMqTosL1EKy6RPfH7dwnbF5qeafMW
+         n8BTD6KqrDrklbVcv15eawMdk6w1MZvY+q7bhLZWbHQsWAStjRyVoYgGZgQa0WJJNMzg
+         2HwyK/Jr8s9BNBq1z6PLinLYjFZWX3LsrzNf994zUNVjvkzKzyni+tOLXkioGe0CRSTm
+         UG7q7xo5R05of5QdH0k8OvAn2Y9CQ8Bk/4okvsOGxfiJE1m8+l5ZKmN4eBB4v5fv+Fk5
+         Br6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798575817; x=1799180617;
+        d=1e100.net; s=20260707; t=1798575820; x=1799180620;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DrV5hLP1C+FZfPCpc+CjkM1xEf3NbnuC20I6kxOCpfk=;
-        b=wtVyTjd4/+4KBppBIW1YLCmQCn2aMeT+Buh/f1OyrCw8SfhyCAjbQOpqFlJIZzVFYa
-         sDLeDAv+gKioQt+8wyT2HE2NOnRLbXwrchuzxYGUGytrqNxKCVczd9inxBta20K+mX9O
-         LwMR6Tkv1orpC4inKgqULJjyZa1EOeKSk9cGJJsj4d99xo52w0hya2uCcMm+DOSLxjdc
-         L8pNeoeMXzP1os0rN4ec91suDSwa0F5+fqO87W5polWOLCyK2xBC07t5DhdvoCeJ8eF6
-         WWKFTVPiGqqQer0lRVBi/ymvNmm3Yb5AvCVy0nEO+SONdy49MOlnkMjaR+sRxTFCdLfL
-         Hdtg==
-X-Forwarded-Encrypted: i=1; AL+hErHvKc4FdeRg6ZgHfFNZPmEE3Ttvuco9y1rFyNkjKc7pk0lujx5jF2ZWzNz0V5/6l9Az/QdMEFR/a6WM@vger.kernel.org
-X-Gm-Message-State: AB4q+uEDBu47TP3igX55Si6LT7I71lh51D2MB1deZRJKdTBgkQbek1mB
-	+65CtbsKOoh3wJLBgyFGLCKJ9vS6qf7/3DN6uVaxUUrifDvHg45mk1n5
-X-Gm-Gg: AZFdTZdcYILh2uDXRPVZ5vlv7hGpzJnX4WWT3B0R1vP3G8CjB+Wt36eq8mbMIDq9Uis
-	8+Jkl6dKNIE9EEDopDzPgldxovyNk8M9tSACMidUeAMS/rPXVrJ/Latd487wjy9uyEBzC6FmdS5
-	Irnplhsi5hiQyZe8TSiANdfCIu5HwNJiGWC6Hv19W3J2uFUbbS2Y2hhcwK+SkFiCpcAJiTTpx8T
-	xIvbIR4MeR+kTovB8ZFMIXFXElnC6gge3M61AOCrr/lz+3q/D7eRZ746OlAmrOg+HmHiYjD5SSx
-	p/y0UBgwSwpP8SUqmMCppvtu+k/Di1USmSHLyDcZuodA3F2r6pl3Meek01U166tOfcgLDkDsYOx
-	IaFj7BayDz/jRdQ5Kelxvp1buYJEPT4Ff8e9xc+6y04u8jJzSvFOXu/0O/cJjfzFj/Pu6xAJjXi
-	7/sx9WCdiMcaeEjbo4BBojPGppYaYjl2xOMC36B5Ldkhjszqs2K//Nlk68es14hx/23GBH8Oj2W
-	Lcd0Cyel1Wxa7WSOrUXNhwMjqkTOpIeOZz78D1EFHPIH9bqN0HfWKkJXm+mzNoy+nN/6oD6gBSi
-	ahOnsvbNnzGDDgdwExfuatg8GztN8PKP9PMw1V7yU4elEjp+aXjVMVwglxyyXpnGN7P//CT9Z6h
-	LCyaShstpozgnGZRdoWITC/OWoDWJD0GbPvZWkUDjUIchhwNvsCmazOR8ob63vShy2SA+fv+nA3
-	1XyYbodw==
-X-Received: by 2002:ac8:5746:0:b0:55e:296a:d6df with SMTP id d75a77b69052e-5608f4a0964mr402401551cf.71.1798575817494;
-        Tue, 29 Dec 2026 12:23:37 -0800 (PST)
+        bh=J8sNRjNYNnu2iIeMJtSjWalWuSCkhOLiZeY9nx8117Q=;
+        b=N0UkjEKAHU4Vcps3hb+PX+Ti3vzQ+Bb4HBHmiXhPIFZc8uSlV3Mxp+vkosgVexRKcT
+         2C/LTWFEEMNcRQKOINOVXKNuCkG4SHh/OgZZmHLm0YqJGJW29PCjAmKPPjVYJiDoXIK7
+         ETqboZpkuiSXppKoeYbCC8y5Y1PF9cFuKn0qNP5s0QmWtDxlgQARbC6sN5Af2jbFr6WW
+         hBNNU2hN3j+PMnK9IyFyy4SgrtS915cykGq0tDCgXbUNeIATlTj2pWDaXfQ4AlSPwNFx
+         AjvXcVjyx8MeaGVky9ukRQfC9rQW6wdnAg6vMFNs1QDri/Pz6e0VuWOfAeevaAg+w/Ni
+         2rnA==
+X-Forwarded-Encrypted: i=1; AL+hErHIsFsOgYxJjdcOoBf9gYfptv98PY61TN7KlU29MKb+st9lhvqKfyufDS0CbMYnal5fhHH7ooO8Z9yq@vger.kernel.org
+X-Gm-Message-State: AB4q+uEuZ4J1TVc+XzAvqQDSUkqBwuaBCeGL8J/xe+UfS/818U2PYSGf
+	AVT1D14zu0mxqzMv0OzH/G2ulXV+iMywwe7KBS4JfdP9XoRFj9i7FkhS
+X-Gm-Gg: AZFdTZdv2Ps0qIKXIOfVVPqiSaXDEyB4ONTmMynYC9j1i0PxtwG3E7VK+4kjn1Z7MnL
+	zf6HwDot0uVz3i6xKdie3kBwLziJJ98EJfuNS1wQ1H9pWA9sTHG6r5zKfoJe9yoLbTUdu6XhnHh
+	rCXpbyRsCumrxYpPSf5MJtMMR7rj6ngcXN0WJktF+fPAy3ENKISfBv7+3m4f63iUjc/YAR7EH6N
+	cOu1gr4NGj7REpZPY2p4ywuZOCeKW1N9OfkGjZBd5RkUPJHGm1R5PIt1B72cCR4pyga03lbeZYj
+	hHQsmNPZpxiH49o4m/qjzzChNs7KkEcaOHJi0opsdPUcobm9QRit/zu+WMhowMsEC9Fs4W5qwha
+	+jN/hU0aNJrERzU/3Pzq4+4niMwKDoDRvCIZA27UHawjqY3d7ckD25jcEcwMXxU15cQWMJnQn2K
+	pQdqcOQqV1xynpKhwO+bODEYIeH2hapnx0h3pVkIx6Swfok0qeoPYc2tAS4Zm4bYtWQgWoX9Njq
+	xE+JQ+89Cp1UnF8Vq3smmR0TJ6Qs36I5ws90669dxBIoZd4e5+bDEE1yLMSmJ9dmqg87B5dNbOQ
+	ZegJunGcqnPM1vFqjh7JLnd22JMH1ENOowN3iMEIoIwVv/aq6q0fxoG+FyE+DbXWVj3V/pOJ3Cf
+	9IuEuRVf+OoTq05lw8vHa2AAJL0MwNDk5xLQYmMERx694EUsWOTCcIsyDxt/ZT/kBBBcF3zdRkY
+	CiAz8s1w==
+X-Received: by 2002:ac8:5d09:0:b0:560:7d48:a58b with SMTP id d75a77b69052e-5608f3d4bd3mr434538301cf.4.1798575819875;
+        Tue, 29 Dec 2026 12:23:39 -0800 (PST)
 Received: from cachyos-mpg-x870e ([142.188.21.115])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607c73cae7sm230888251cf.20.2026.12.29.12.23.35
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607c73cae7sm230888251cf.20.2026.12.29.12.23.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 12:23:37 -0800 (PST)
+        Tue, 29 Dec 2026 12:23:39 -0800 (PST)
 From: Trijal Saha <trijalsaha2012@gmail.com>
 To: Krzysztof Kozlowski <krzk@kernel.org>,
 	Peter Griffin <peter.griffin@linaro.org>,
@@ -106,9 +106,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-clk@vger.kernel.org,
 	linux-watchdog@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 04/12] dt-bindings: watchdog: samsung-wdt: Add gs301 and gs401
-Date: Tue, 29 Dec 2026 15:19:47 -0500
-Message-ID: <20261229201955.731569-5-trijalsaha2012@gmail.com>
+Subject: [PATCH 05/12] dt-bindings: arm: google: Add the Pixel 9 family
+Date: Tue, 29 Dec 2026 15:19:48 -0500
+Message-ID: <20261229201955.731569-6-trijalsaha2012@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229201955.731569-1-trijalsaha2012@gmail.com>
 References: <20261229201955.731569-1-trijalsaha2012@gmail.com>
@@ -123,69 +123,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Google Tensor G3 (GS301) and Google Tensor G4 (GS401) have two watchdogs,
-with the indices 0 and 1, and the same PMU register layout. Unlike on
-gs101, CLUSTER1_NONCPU_OUT is at 0x1520 and CLUSTER1_NONCPU_INT_EN is at
-0x1544, and bit 4 of the OUT register of each cluster enables the counter.
-
-Describe what the cluster index and the PMU phandle are for, instead of
-listing the SoCs that use them.
+Document the five Pixel 9 boards that use Google Tensor G4 (GS401). The
+bootloader requires an empty ect node, as it does for the gs101 boards.
 
 Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
 ---
- .../devicetree/bindings/watchdog/samsung-wdt.yaml    | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ .../devicetree/bindings/arm/google.yaml       | 22 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/watchdog/samsung-wdt.yaml b/Documentation/devicetree/bindings/watchdog/samsung-wdt.yaml
-index a32c47831577..cb37d489e72a 100644
---- a/Documentation/devicetree/bindings/watchdog/samsung-wdt.yaml
-+++ b/Documentation/devicetree/bindings/watchdog/samsung-wdt.yaml
-@@ -19,6 +19,7 @@ properties:
-     oneOf:
-       - enum:
-           - google,gs101-wdt                      # for Google gs101
-+          - google,gs301-wdt
-           - samsung,s3c6410-wdt                   # for S3C6410, S5PV210 and Exynos4
-           - samsung,exynos5250-wdt                # for Exynos5250
-           - samsung,exynos5420-wdt                # for Exynos5420
-@@ -28,6 +29,9 @@ properties:
-           - samsung,exynos990-wdt                 # for Exynos990
-           - samsung,exynosautov9-wdt              # for Exynosautov9
-           - samsung,exynosautov920-wdt            # for Exynosautov920
-+      - items:
-+          - const: google,gs401-wdt
-+          - const: google,gs301-wdt
-       - items:
-           - enum:
-               - tesla,fsd-wdt
-@@ -51,14 +55,13 @@ properties:
-     $ref: /schemas/types.yaml#/definitions/uint32
-     enum: [0, 1, 2]
-     description:
--      Index of CPU cluster on which watchdog is running (in case of Exynos850,
--      Exynos990 or Google gs101).
-+      Index of the watchdog, which selects its registers in the PMU.
+diff --git a/Documentation/devicetree/bindings/arm/google.yaml b/Documentation/devicetree/bindings/arm/google.yaml
+index b5977e20f393..080790830e5f 100644
+--- a/Documentation/devicetree/bindings/arm/google.yaml
++++ b/Documentation/devicetree/bindings/arm/google.yaml
+@@ -13,9 +13,8 @@ description: |
+   ARM platforms using SoCs designed by Google branded "Tensor" used in Pixel
+   devices.
  
-   samsung,syscon-phandle:
-     $ref: /schemas/types.yaml#/definitions/phandle
-     description:
--      Phandle to the PMU system controller node (in case of Exynos5250,
--      Exynos5420, Exynos5515, Exynos7, Exynos850, Exynos990 and gs101).
-+      Phandle to the PMU system controller node, which controls the reset of
-+      the watchdog and, on some SoCs, its counter.
+-  Currently upstream this is devices using gs101 SoC which is found in Pixel
+-  6, Pixel 6 Pro and Pixel 6a and Laguna SoC canonically referred to as lga
+-  found in Pixel 10, Pixel 10 Pro and Pixel 10 Pro XL.
++  The supported SoC families are gs101 (Tensor G1), gs401 (Tensor G4) and
++  lga, also known as Laguna (Tensor G5).
  
- required:
-   - compatible
-@@ -75,6 +78,7 @@ allOf:
+ properties:
+   $nodename:
+@@ -30,6 +29,19 @@ properties:
+               - google,gs101-raven
+           - const: google,gs101
+ 
++      # Google Tensor G4 AKA gs401 SoC and boards
++      - description:
++          Google Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold, 9a (Tokay, Caiman,
++          Komodo, Comet, Tegu).
++        items:
++          - enum:
++              - google,gs401-caiman
++              - google,gs401-comet
++              - google,gs401-komodo
++              - google,gs401-tegu
++              - google,gs401-tokay
++          - const: google,gs401
++
+       # Google Tensor G5 AKA lga (laguna) SoC and boards
+       - description:
+           Google Pixel 10, 10 Pro, 10 Pro XL (Frankel, Blazer,
+@@ -53,7 +65,9 @@ allOf:
+       properties:
+         compatible:
            contains:
-             enum:
-               - google,gs101-wdt
-+              - google,gs301-wdt
-               - samsung,exynos850-wdt
-               - samsung,exynosautov9-wdt
-               - samsung,exynosautov920-wdt
+-            const: google,gs101
++            enum:
++              - google,gs101
++              - google,gs401
+     then:
+       required:
+         - ect
 -- 
 2.98.0
 
