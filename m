@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573789;
-	b=K14fYHKcpEdZLtA57oLJY+ql8jhzvsYkiQp/FWo/8AZhwResjw+6/2opW2d0Zpdumsi+
-	 sNvgMiC8vuvNfkLZDWeJwV1VFTEBORB8gu7E5HXjBuqG/ixvolZAC6HtG+ftWwmfwweNk
-	 qkSZWDASRZlb/Iz3F101eeWOpIiOGZWNI0lW9pOOeLUeM8J0lpD6+AX/HWhK/sAIhMqjj
-	 BEwn+aqawxeJa5oNOCHu6AgfiekewwmTLFrBTY9L8mLPQi9RCeeXrvL7Sey51wawaKar0
-	 rES5NZbDXpmpQtpiyVhr8iGBjO3Gw+A7wE06lOFG5kzVDDnLE6xdyKQLRUEbPk7WrpQ==
+	t=1798573832;
+	b=hOkt+9V80hrdIVBRtzJSzztm5ORVKBiHRCzZugN3L3UCHl3bWTzDUxEUrqb9oV18s38v
+	 n5TW5ivho4J3R5/RPt+iXwCpFPDc9cvmcntq3cC5CbxNSVdRv9Mt2KOQpha9aYqV+5/b4
+	 hFfvQnLT6w4vmf4sxbjmOGWvBfIRe6hq4GwUfosLnY7dKjghtg8F8xZ0LermKwA9AQAr+
+	 i2/pWxzSXA6QZo1h/z1G1sADTl9hSm0jHk2OUr7VNQGqyEzZeVPtljRoLis44uJqEekWH
+	 z5KPWa5QFH58/qkylLHSvIZ3xW+PclPZqpOacEXoBwLd3cIVUqHENioHCtSnnC84n2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573789;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=APeJ0L37NDdb7eMWdrTqJPgG+wxn/fbgrLTNtlNS+/U=;
-	b=37Knppxxwt58q9xRg98ZpaZbSu/03s/zQIc+uYv74DWaj4JYcISzA3dGOtnOb/FehTl0
-	 BXhpc4u8Jpq6nSwZRH/ctKEDYHvgzaRkdN4qlQ6mFg9s8imNyp1mCLkbEAxXmkE179TIk
-	 4o8/bSa4tfDtIjrE1HF4Jd2V0Co/U+Ws0/94fA1cooGDxdzx/6mL2JQyxSy5x0qik7t+s
-	 Z43V78AhQrom1i4HpXwPiDckJvJJuEqcwllgI4hZh55/R4oUzFD04lK8+vmuWBj6lxTPX
-	 Zvp6wIx+ieTU0KQaY4P5gIdQokU3hfEA2WdNhy9KutzJAFcFCiySwIL1uGcnqmxXGlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798573832;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=iRACuZvLr7Kx97TOZBvx4jYGKYpTg7360HFCWS7ji/g=;
+	b=krBK3+LqKL9R4FC+C0T7TeX5CCPMMqx9HgHBXoZb39NcU/shLmHWSMXEcsw4X67zRqxh
+	 aT3KjOixHZ9wkRgzU/RxxxXy7kR3+x9RueBdg9evsqKqN+fpfCPLZ6U3fQC6+ekaWMGUg
+	 E5VMz2JR0mDZavBCPk1IAIKIuX+PSlZBrTMh2LK/PQ3bMORZY3oTWT7+3sl4QqNpSxGhy
+	 dpSYMGtin6GDuL2yVSe8X80yeVYUDcv4eQ4MhxheZHaP3WadzhtmAhq/c73lSMc5bJUCV
+	 Tm6Wdn31CkjBitgVPEbVfNRsA1roGFfNZmr8o9qKKuLB7BnwLdPAiPlnVwuZCHqCWQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OdLgYlDT;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gqZF+BDr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79CDD606A335
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 19:49:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79CDD606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46318606A31F
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 19:50:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OdLgYlDT
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-49d05d51553so46393895e9.2
-        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 11:49:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798573788; x=1799178588; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=APeJ0L37NDdb7eMWdrTqJPgG+wxn/fbgrLTNtlNS+/U=;
-        b=OdLgYlDThvqn6qEo98SC3nHXmeA31Loqcdyplz9dzWnryDa/gBCzhj3DFAl9YKrIhV
-         UXn7s5WscITLR2BYsyvamqF22HDh7Crj6MrzBiasKAYwf/72ms0JoSPOOFDpVe3aBry3
-         tq9EsX/N821mxWYnqvds/lUKdp+Te+jOmDUt8iTxXM8TACe8BuV4kBCOQB/3hHuc8YyM
-         EnRqGrjz+PFoJSPbkRoRbKpJDcLOymLdx7LutCPkr4DL1JB7Mm+ZOII4NuVlO6VHJj0t
-         1xmBeh7RupfhhWeD9wDv+W1Sz5pVUXDk+SKRN2XgfW0GGeCMI6KA9LWZJM0q5Lp+OKbo
-         NrPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798573788; x=1799178588;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=APeJ0L37NDdb7eMWdrTqJPgG+wxn/fbgrLTNtlNS+/U=;
-        b=BMb5nXcDonE4NFK8bYhQ+Yo021cll8Wb6k592t4pF4khp+vM1Qw7MMI7v8izkP6PLN
-         QTfYeUP7KtNyC9f8uTRBSRUrNCyzWrLic8ubBUMh82zaZAlCUMo66o9bCL6t4hwEb7Qz
-         oFVNco5C4UCCBda7oVc2Jy+CoftlbJzUeqCULL0hrkGVFHWnLDWjGtehjWwAT/iXTAEw
-         spzoaCH0/u5LwMkmPXrmwXslCLKWxejCuz7b5D3bWwi9bOEnP7Sb/4KUYLz9WZQIr/tf
-         xzjyoBkOdOcGQM8vD74mkWk/LUOfZhuISp1RBbFueOQwsRgSDuIrbtCcvZwbEibHzry7
-         cIpQ==
-X-Forwarded-Encrypted: i=1; AL+hErHm3hNwR9aBpx3SzkvgHp/hDqvgcRRK28BInn+fHzbb1LcJ2JZ6rK1fVoVsT9lw5Aeefc7IqkhNKuna@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcHaQH+ObkLvNEw5uUKFHragKiYlMt3x3YVD0oH9mWT8E7DUEV
-	SCl7aMZir7wS4mKtimZmjRIUp+t0zl+lt9BUNokQWEOjN5Boi2N0wzsv
-X-Gm-Gg: AZFdTZc3UVkPKoxx9rWuji4JFSOZWiQClLWLCImDWJMuiMuBL6Oazh4yQVlVnQqGfjN
-	NRjc6pUdmzDQsQH6SUrXDuLd+FerPR2aXMutMmT5v2HaaRpTPpXO2QfHibMCp83uI0D95OSPvt9
-	Y3vBPL0NPVHz0TgfSjXiq1btbSK+u8c2u4wpGG0wsj+CAewtWFywrz2mWK04PxEe7EuJZFmeprF
-	d982QbCUALgHTmDGTwyhyMLm4h5KbKNULUytFhILos1hoWRfmxlSfbYwR8U88GpecqgG6vQLGYD
-	AVI6edksDbRaNR1NONbUddgC4NxpOO8HKs7yzspjReeREZ8zclMjN0PZ8b/tSL9B3FAb2A20cWg
-	Njj122eVcCPRO4eg4VQwGD6iCWlm7hnwZgmB7mv/JlQaTY7sqhTC9fK1f3SlkYJcMa+Fqyq5IVG
-	i81nMlndGsahIqjqvR99xyHLt5dWz33xzvg+9jA+k2Aw0LgJ7uoaTyXImTwYF8QJ3ZLUoDlou2I
-	TeQG9wzCxWbuXLbo4CA+ySeJ5rEgR9BLp+r4Je55oQXmsdaXRJi3MGl1PXIkY45dSjpMi8ANDWg
-	e7MRgkPscis8VlrHxntxxy8zOtqnyF8iQKAVSjWaA+0QbuNjqKyJLC40NI9ip+lVqhQTMlRRXxo
-	Lsr0kAEjyCUfG7/Q=
-X-Received: by 2002:a05:600c:e544:b0:4bd:b2e4:98a3 with SMTP id 5b1f17b1804b1-4bdcf8df17bmr280593255e9.29.1798573787817;
-        Tue, 29 Dec 2026 11:49:47 -0800 (PST)
-Received: from [192.168.1.102] ([90.244.140.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1379f6f89sm44458967f8f.52.2026.12.29.11.49.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 11:49:46 -0800 (PST)
-Message-ID: <2d87bc1d-8c01-4bf3-a133-80254b2811a6@gmail.com>
-Date: Tue, 29 Dec 2026 19:49:45 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gqZF+BDr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A99941F000D9;
+	Tue, 29 Dec 2026 19:50:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798573831;
+	bh=iRACuZvLr7Kx97TOZBvx4jYGKYpTg7360HFCWS7ji/g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gqZF+BDroHyHcToPXH9jgRLi3uBkm3CRmw/AaVFsi77UJKcB5bneWvDlOI2g7iyrw
+	 lbjjpCBdwndQV1QNrbQyRBxVBLps+ksXD7z8ET5EyrnSguYYXk2x7/GyDfWBgk/5qt
+	 j6oZh8r1/CwcYecYaUfDG3uTI0RfyDnVua0sumvPaBvlMAapAjqGI5roKaGvIu35ms
+	 VwO+gv0Bpb8iUbiab18cVifD/tDbt32K1QMwDqEt88YqlTL7kIc4H1E2+f3KonscGh
+	 ZdfIk0gTXXpuurr7fz+GBzGgksWKddJrk+cfWOXEZ2NVGz4aZoqDA3+WmMymLOXMhC
+	 oznl/q3tHYwHQ==
+Message-ID: <sashiko-outbox-292029@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 1/5] iio: backend: Add calibration source interface
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Marcelo Schmitt" <marcelo.schmitt@analog.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <c4c04ecb7ff46754a5265b0f74dc2b72ac363cd3.1798572990.git.marcelo.schmitt@analog.com>
+References: <cover.1798572990.git.marcelo.schmitt@analog.com>
+ <c4c04ecb7ff46754a5265b0f74dc2b72ac363cd3.1798572990.git.marcelo.schmitt@analog.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,52 +60,51 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] leds: flash: lm3643: Add support for the TI LM3643
- dual LED flash driver
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org, lee@kernel.org
-References: <20261229190601.231571-1-rillian.grant@gmail.com>
- <20261229190601.231571-3-rillian.grant@gmail.com>
- <sashiko-outbox-291996@kernel.org>
-Content-Language: en-US
-From: Rillian Grant <rillian.grant@gmail.com>
-In-Reply-To: <sashiko-outbox-291996@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Tue, 29 Dec 2026 19:50:31 +0000
 
-> [Severity: Medium]
-> Can lm3643_torch_set_brightness() abort or overwrite an active flash strobe?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] iio: backend: iio_backend_calibration_source_set() omits enum
+  max check
+--
 
-Yes, on the same LED the last request wins. -EBUSY is only intended to 
-protect the other LED.
+commit b8ba49fdcd05df0bcf3284f2dfa3519c739b123a
+Author: Marcelo Schmitt <marcelo.schmitt@analog.com>
 
-> [Severity: Low]
-> Should lm3643_regmap_config define a precious_reg callback for
-> LM3643_REG_FLAGS1 and LM3643_REG_FLAGS2?
+iio: backend: Add calibration source interface
 
-This only matters the registers are dumped through debugfs, most similar 
-drivers don't mark theirs.
+This commit adds enum iio_backend_calib_source and the
+iio_backend_calibration_source_set() backend operation so front-end
+drivers can restrict which digital interface error source is monitored
+during calibration.
 
-> [Severity: Low]
-> Should flash_cdev->brightness.max be rounded down to an achievable hardware
-> step before clamping brightness.val?
+> diff --git a/drivers/iio/industrialio-backend.c b/drivers/iio/industriali=
+o-backend.c
+> index 7cc227818618a..aaf11cceb1451 100644
+> --- a/drivers/iio/industrialio-backend.c
+> +++ b/drivers/iio/industrialio-backend.c
+> @@ -869,6 +869,34 @@ int iio_backend_interface_data_align(struct iio_back=
+end *back, u32 timeout_us)
 
-The value is rounded down when it is written, so the limit is never
-exceeded.
+[ ... ]
 
-> [Severity: Medium]
-> Is the enable GPIO ever deasserted on probe failure or driver removal?
-> 
-> devm_gpiod_release() frees the descriptor without changing the output level,
-> so HWEN stays high while devres disables vin-supply right afterward.  A
-> devm_add_action_or_reset() callback calling gpiod_set_value_cansleep(hwen, 0)
-> would put the chip into shutdown before regulator teardown.
+> +int iio_backend_calibration_source_set(struct iio_backend *back,
+> +				       enum iio_backend_calib_source source,
+> +				       unsigned int lane)
+> +{
+> +	return iio_backend_op_call(back, calibration_source_set, source, lane);
+> +}
+> +EXPORT_SYMBOL_NS_GPL(iio_backend_calibration_source_set, "IIO_BACKEND");
 
-No. I've reviewed the datasheet and HWEN should not stay high once VIN 
-is off, so I'll drive it low on teardown in v5.
+[Severity: Low]
+Should iio_backend_calibration_source_set() check whether source >=3D
+IIO_BACKEND_CALIB_SOURCE_MAX and return -EINVAL?
 
--- 
-Rillian Grant
+All other enum-based wrappers in industrialio-backend.c (such as
+iio_backend_filter_type_set()) validate the enum against its *_MAX sentinel.
+Without this check, IIO_BACKEND_CALIB_SOURCE_MAX is unused and backends
+without calibration_source_set return -EOPNOTSUPP instead of -EINVAL.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798572990.gi=
+t.marcelo.schmitt@analog.com?part=3D1
