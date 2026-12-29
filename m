@@ -1,156 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.38
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798515942;
-	b=Tc5q4jQXncGZ8KiuXVQcaCg4capMoxq3jNxPgMKMCjyDdjYQ8GH2dlWxz89cu5yLFhtZ
-	 /8RUwVPydCqQjsxzc1pHtbXXFFX16eE+8uExGNFgOsJdIUKDHknyZVoxh4UvIwHxz1vh1
-	 gMmv9abR0slYKClVkykPqqI/DcMwcR5Ol+xjpA+NAUoUVBreg9lWmfiAkRWkOoBt6vdWN
-	 xZ1cEzxgzDYN4A+eBjLGYvlVXH6YjHvjTuquayY01895JwGuoVqHCHCzvlLUKcRgIqqpS
-	 d31NKz9bDTKdrOe/CAcS9aEpEzxZlcF+huU0kVNNt768Wg71JuVB3QkaLtYkcx5CEtA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798515942;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5h4fxNqmF1S1EnDq2cA/2nco+MaOFbsNIeObEPuW+rs=;
-	b=17juQSKYP9Id6+xnFihFFF7ZRan4XmMyP8SkVrXsKPb8d4uH2kCxjopAPN7lpGthrz1X
-	 23YCH4vBTKgWly2VrwabRhdWLZmLMROc5DE6abPH2sCZJhkmRbHYEW/9wMA//3Ait/dvy
-	 3m2iIsy+Pd8lgitnSq1D8leNcb6aq92PXhVFAub7F81xEInRrRd805MF0poX+3CK+TqEN
-	 43jEROelqcsrjBs+5X6e9fWJG34SDxeagWrMpm+1NSpNEv/MOx7J84auMdxiog1cQ9I0B
-	 iLtOUj2cAEZqvlZzWXbzT63lgIyxAdrMfE+rnKMT5lA3Nqm7sJsTRtMQNA964k7n0JQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pSz36hh1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.38
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010038.outbound.protection.outlook.com [52.101.56.38])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798515967;
+	b=zQTA8G85YYmGI8sHV+rP+oHvXVCCfkp0OW8H74ENqDLanK8Xzu16k6VuSYaI6KdjusP3
+	 kspKvdXS5mIe9pfEKjIoYtS9W062RyDLGdxUpq6SoaXisW6XtmnVrZ06nNy5NUmG7xxfk
+	 ZxDgQfQG2B5aKygpW8Zp61pxnZ6Nrq8If1ZRnLdGOpZ48s15tkP6IuxL8UwSLqfTHBz5E
+	 YdPcTqBZJDmWjhsDYWu0jb2jYI91dXoGJjMJ5Ysp+yokFtlW0F5AUPkdTMIY+CoMictIZ
+	 7UaRblB3NgCym+ERujKEv3UqF+20X8beB0D/OGBT6AwjxTXT332BglweUCMSnRyb6jw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798515967;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=iJsgYpAGS85oyft+/r33Tc9svRXw1aVzxd6I10RbQCM=;
+	b=tHnwbmpY6UvWRg7t8ANNlh51HyEifci22FlHZjW/hGBaSn9bo1Rh1Z9CsZmC5eUoMtKg
+	 T/tX/Exsc8IRZWr1sq35rAdUhH8cKgkxwEYknO7pmKD2/i3ejUip9WZFcRx1xzqqqxAOw
+	 0dpj6kp1DkyHWs2FNG3MPlFcbqVuk2ZVdkys+GPwTWC0I4pmcxfMtl0p2OHAqVd4o86Z7
+	 eUU6LUl9lgDTpZ0+BYTNbf9B1J6By9IEoz+fp6l0dmlITuwGe2DqGuITzBOK/FdE6lA2v
+	 1AT3KceMxbLEtNwqI9AMxlP8ybltDADEORfO+w6BWrPpoeC7hhDUH19WRWqXJzM0pgA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjV8nKOq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A4C7606A31F
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 03:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A4C7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5BF606A31F;
+	Tue, 29 Dec 2026 03:46:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pSz36hh1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VShGZZGEEwP6UDX+tedoEY8p/jz1HTP8sAKUxelJhT+QDbsijdmFyFlmRXRqnxmblloC/1cwCZZZrdNOdS+SwBFW5e67CB4wjaRL24I586NMZXa93lUD/Si74FwdC2meQSLtpMRvyFv0oqyBqqowb++uo+CAnFiwqldtXuIeYb2Ir6cofrxwRaJLiLim644rH5QsN1G4iruKT79FKIKX/kRR5CL4JK408P1vcbRcLr6NtjIr4PxuKhIDjd4aYT0gNFwpso00TOP6g1Vh1Ca6hiEg+Zh2CTKM7EgNgEw+ggXftEA1jOrAJJHfltGXbznvOWuInJ5nWZa87bglPtTg2w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5h4fxNqmF1S1EnDq2cA/2nco+MaOFbsNIeObEPuW+rs=;
- b=khM8pqoml5k6x0Dt0fvMDTzjqmGPgj/jCrRNm8YMoBRdmu9nQag2mqCBAGc7bNEPF5QT/oeWb6B7aQDbJEyMh4hUAuWDYMaXUNAzI+J10Wy+GCPooQ3uN4CbRhoAqGhlVU7tsSg7QZIPlRsdy3rOuUJmXXn3UOw8m+67xnm7CRnp2yTJJHyOzGKxeXCTLdvGcpNdCKn5MLf7IbI1rgUJUeSgoMjKm3nFnAb3+s6NcpLyQA8sDnFotCCsuzWbFs796QZTU+YwJzOMXEkNBGXy/YpnC9GIrMrMHGAYSuyaeJGhF3+AlEtm0Xf6EuHH8h8wJRKT9RwPSAL4EIHFuyevMg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5h4fxNqmF1S1EnDq2cA/2nco+MaOFbsNIeObEPuW+rs=;
- b=pSz36hh1haI6Xy6TOJq430bFJGK9XeX6VJ+ZRM8KRNH9Dib3cf83B0g7obicCacD8fs4zJM4Lqx501RzfKnWfWJHAII486KvEQD8I7WPmrP193Fh7oqTxYV99QLhWzGtJznwAY7QOH15bCXuTxOK71TcGRFBtRLfTDJX5S50Mh0=
-Received: from LV5PR12MB9828.namprd12.prod.outlook.com (2603:10b6:408:304::19)
- by LV0PR12MB999068.namprd12.prod.outlook.com (2603:10b6:408:32d::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
- 2026 03:45:39 +0000
-Received: from LV5PR12MB9828.namprd12.prod.outlook.com
- ([fe80::f132:7e75:fd38:8685]) by LV5PR12MB9828.namprd12.prod.outlook.com
- ([fe80::f132:7e75:fd38:8685%3]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 03:45:39 +0000
-From: "Datta, Shubhrajyoti" <shubhrajyoti.datta@amd.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
-CC: "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"robh@kernel.org" <robh@kernel.org>, "conor+dt@kernel.org"
-	<conor+dt@kernel.org>
-Subject: RE: [PATCH v6 2/7] EDAC/versalnet: Add bounds validation in
- rpmsg_cb()
-Thread-Topic: [PATCH v6 2/7] EDAC/versalnet: Add bounds validation in
- rpmsg_cb()
-Thread-Index: AQHdlDzUQQ84dzO4yUuQOgt0DYfYCbdtYO6AgAYDkNA=
-Date: Tue, 29 Dec 2026 03:45:38 +0000
-Message-ID:
- <LV5PR12MB982815A9C7029436925208FA8121A@LV5PR12MB9828.namprd12.prod.outlook.com>
-References: <20261225065339.317471-1-shubhrajyoti.datta@amd.com>
- <20261225065339.317471-3-shubhrajyoti.datta@amd.com>
- <sashiko-outbox-288012@kernel.org>
-In-Reply-To: <sashiko-outbox-288012@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-29T03:41:27.0000000Z;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD
- General
- v26;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: LV5PR12MB9828:EE_|LV0PR12MB999068:EE_
-x-ms-office365-filtering-correlation-id: 36a8819c-9bee-4b4a-a241-08df655e345f
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|376014|261223233116899003|1800799024|11063799006|56012099006|4143699003|261009223027099003|38070700021|18002099003|22082099003|261022075727099003|261022113327099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|10067099003;
-x-microsoft-antispam-message-info:
- 5Wh1t8qmQEfIqpwQ03a+CSITO1Jo/lspIFsUNC6ayNsxsY6cMm+dQQlTy1nCu8uaDsl3Oxt/CaxgYRfPnXUqwvavgYjZ29l89/4rYSbz+nD2b02S0ZzUQpFyNoiutcl4/xBUB0I2I3D3I4/ALjAEr2Rs6w17243QNQpx1xHAZN5R3vYculanZfE87tMVI7VJsOK7la91DYrncMnuxApCrPa7b8RO77Ewh3fBBeDU9FmzdO83J+g7beSjnAMRphL0STJaGSvAOnaStGClg+UhJ9z3K7XjQb5kZ6ZVCCmmnUbAHeD3p1LqY2UFLP2ErNSCbCRwgnNKxmreISHe1HA6Oh738fAihXwSBSIfBYAbQ02Uk3IZV6V6PkZNxSCqjoN1OEVgevWt9ZWT7276eYt4+BKYWtTBTvbgWvOMoln+AdAw4Fw9CahxV6SF9ewJnoLVEZ34bQ2Fq8R+YYwFtrHqTOw+Rxt5isW0T2iEer0ZK69qEU8S3U1iefh6IF5h+8veyZSJRDgPZjEG3oUgTsQ3hgHcgy2ZUjuRtPt3KTJgyI8YPzMBGZTA+S35b4j00HdAnJZ1OWlVjeMNc5ugUjefeEkioTOX2GKoNdZxrevP46S9802H3JjX9vQ6EpxcBl57tbyddYJWA+LxPiLGcfHut5Pz6atv7d1KRqDYN8O+Uug4Wy6lpNZpsNEl0sDw4OD9PP3jDYe6Mtgsjli19QZO1yip1JhseSsNL3IgShGKyDg=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV5PR12MB9828.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(261223233116899003)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(38070700021)(18002099003)(22082099003)(261022075727099003)(261022113327099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?cVlKUkNPMU9iUUpEV1QrZVVxdjEvVVhtUFRaN3lqZXMyWHZ0Q25xTTBnSjJ5?=
- =?utf-8?B?N2NaZFg3NEx3N2FzemYrQzVpYTdZZDRvQ3NVL0syQzd5RDdDKzBZY1dGcy8z?=
- =?utf-8?B?SGdqZE1kQU81b1NQQWdMTVo4eHovOGNhWXRNcjR5bFdpeWZqZHhORk5TTXNz?=
- =?utf-8?B?cHNFNytLOWc0T09Td2MyUW9ZRkFicjVUbEFqdmZxUzljTTgxc3plb21YdHBx?=
- =?utf-8?B?MXZIUmpxUHp4UE00MDVFZ2J0K2dSU280SGlXLzFvYnJMRGtYNVU1cHU1RUdv?=
- =?utf-8?B?R3ZnZTQ1Nlk3bDRvRzA3SlBvOEt0OUxOZ3dDdWZlNGJmNlZLT3NPSHZUN3FY?=
- =?utf-8?B?Rld6RmcvQTRLWDZiM3RJd241Tys3UjE5em8zLzNVZmdnRDlhbkhiOFdIOVh0?=
- =?utf-8?B?NThKNVIvSy9rNlUwZ2xNaXBQdWlaRVZxL284amlWMDFiMVF4djlCS3BORk5z?=
- =?utf-8?B?Q3g1N1NqUHlxMnhNV3czZ0k5RW5wazJ6ZDVPbFlidWwxNlptbm9YeWJ0Q3Fr?=
- =?utf-8?B?dW52ZFBiWDZONWhpdFBaV25jZXFtV0gzYmZWaml6WENRcDdvblBkZFRxUElU?=
- =?utf-8?B?RjZPTy9BS2dibm05blQvcVoyYnhWUGdUVFFyMndoYmIxOGpVa1lGRlgyZ1FQ?=
- =?utf-8?B?STdKNEs2OUlUTjBIZWNic3BnaFRpWlNaVXlKQUNiY1JicENick1naHhwZVM5?=
- =?utf-8?B?SU04VlBXWlNCaXZwVlpyVStWNWl0a0FLYndyOWV5WTZveFRGZGwwa09RUFVU?=
- =?utf-8?B?bmlUQWF4bm1rdFB5ckhRaW9LOERvU0NFSmFETUs1VmFhZ0E4K2loRmRUdGsx?=
- =?utf-8?B?MTZ6VUNiZVUwVlY1eXFKcUU3V1kxTmQreU1WMWlzSTJoaGp4MURXYWlvcU5V?=
- =?utf-8?B?S21sVTVHdk53Wm1MNUdiQU9ZdjhDT2ZsTVhpazAyTUdiME9uK3BYbzhSZE80?=
- =?utf-8?B?YTBDdGQxT1QzeVUwbFl1TWVITnZMZEhIS29IcDdrYWZSVmp6dFQxQldleE9z?=
- =?utf-8?B?eFdzdHFxNWkyQWpLaU1JaFVTV1IwYk8yNDk2UjU4MnFtN2VRZmdrVXVlWmZJ?=
- =?utf-8?B?ZEhBWU1mZTM3VGRuakdLR25TTVhma2ZxbHZvVDRTdS8zS1E2L1RIa2dEUTRx?=
- =?utf-8?B?eldGVG9sYVBxcHZwTC9QcHFHWmZmdXd5S0c4SHZiaEZ0SW1OMml1N2l5eC9K?=
- =?utf-8?B?eE1FTTdYNVk3d1pKYXp5emdvZGJrYTdRNngvRzJVTDAzbzQxNVVEblRya1pz?=
- =?utf-8?B?bjVkb0dTM2FBcDh3NjNnaXZwUi8vWUlocFRGOUR2NGFkWUhVcnFxTnlaR2NZ?=
- =?utf-8?B?Z3dlNGtkZnpkZEszSkdDVW80SjlIM0RKejdmeWIvMGdZTTJXTkhzck8yMXFI?=
- =?utf-8?B?QjVoWkNmbitDMUE1dm5kNjJhU2ptY2N0Zy84R0N3VzBpTm5lS2MzY2hwYmVL?=
- =?utf-8?B?clNBM0dzWkhGTmE5NHdYeWxEWGoxWGx1ZWV5MWl6eGpQdTdyMVFuU0NidUdY?=
- =?utf-8?B?WnJzdzA5VTliNUFHQnBjS0t0VTFvVDE3ZVByVGNpcGxnRmU1Ylp0UXF5SkJr?=
- =?utf-8?B?Y0x3bWZRdzVpU2U4eXp3dkJpWVVtMUNTOGZSUjV3SW9XSjJUeU01R1l5YXZh?=
- =?utf-8?B?bEoxOHorREozWmpBVXhFcVc4dDUyNXl4cytsTkxnZGdtNXNNYW5ySjZPVW5o?=
- =?utf-8?B?dnFoTExYYVVVQTNKcXZ2Y1dhTlBSVjljMVYxNXFGM1NPVVBET1lpUnZsdmZ0?=
- =?utf-8?B?SjJWZWdzdWxEWFpEYWFvWVpEUFlPdzk5aGluUCtvb1ppem1vZ3NlYTFpYW5S?=
- =?utf-8?B?Z25Xd3NMbU0wM3JmQWVpbWNJaTJVbzBHdVdyWHdVV0FlUzNHeXlBdUM1Ujhi?=
- =?utf-8?B?Y3VpK1d3OGg1dUhlM1l1YVEzYmtWMStkMEVBS200aC9aenJnSU10WDVIbnpB?=
- =?utf-8?B?dkwrZ0s1Y3ZTbHZSTTRvdS96cDhJdmF5SkdCc0psN05YTGdUemNndFVsR2tK?=
- =?utf-8?B?RVR1MWZEemFnOWZRL1luUjR2QXA1ay9EOFJNVVV5b0U4L0JPOUZ1Rk5rMnMr?=
- =?utf-8?B?cmwva3ZBR2x0b3hXbzRmcTBJd1g4M2VVS1A2REg4Y3dwM0UyemNUaGJBQlJM?=
- =?utf-8?B?WWgzQnNnTzAwajdKOXFuRFFOVWREZG9yZE8rb1JRditoMFV0K1ZSaTFNOWVH?=
- =?utf-8?B?Z1N3LzhoY0xYWEdVeWpCZlJHOXROUXIyQ0ZDdDY1TWZ2MDViWU1SV1Z2dUhv?=
- =?utf-8?B?TUdUaHpReGZ2SXFGbkFzL3VQMHcwcnZyZTM1RUVFMFByOFB5c2NqdVZ4Tmg5?=
- =?utf-8?Q?ZOvzlgZCg2NgPQC0tc?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjV8nKOq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDA851F000D9;
+	Tue, 29 Dec 2026 03:46:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798515967;
+	bh=iJsgYpAGS85oyft+/r33Tc9svRXw1aVzxd6I10RbQCM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SjV8nKOqOZZ8R45Me7AB6+LMFXwh4eEwkVjWx3oRJA9PokybIPOSelRBq6GGzRHMM
+	 fkCU+pr42i/V9TIaQCA0RJvyzkQxBEjr2Jdunga6kJlM6Ei7V2MdViliydCElWFZcY
+	 US4kQa6IPCjFRJ8MFTEBayXjJqouNYK47NuwFg6EcaT7HPhMeajzi4znHue5JWxZXV
+	 SFaTuFa/JDcodDvHgqGQ5EtoHnoVcQuZEqA25+FO6y/j6lo6inhxS+KItxsGIvAe++
+	 cvhH9Q6Xnhc6xuSa2v5DPAi6jl8Gi8oruFI8mm27bzIaXmT8wnwao4by3vSuMzqpBe
+	 fpEGKJ+ni2hnw==
+Message-ID: <sashiko-outbox-291133@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v19 3/3] usb: roles: add USB High Speed connector
+ multiplexer driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261229032908.1239380-4-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261229032908.1239380-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261229032908.1239380-4-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -160,72 +61,235 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: LV5PR12MB9828.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 36a8819c-9bee-4b4a-a241-08df655e345f
-X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Dec 2026 03:45:38.9798
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: J49D26w4uZgFMBKIId3hfSnn4dZXui4SsO+d9rB0DG8Bo9siW0ye4vj+iin7HflFZs58NhJnxY2rKmKcKCIQGw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB999068
+Date: Tue, 29 Dec 2026 03:46:06 +0000
 
-QU1EIEdlbmVyYWwNCg0KPiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBzYXNo
-aWtvLWJvdEBrZXJuZWwub3JnIDxzYXNoaWtvLWJvdEBrZXJuZWwub3JnPg0KPiBTZW50OiBGcmlk
-YXksIERlY2VtYmVyIDI1LCAyMDI2IDE6MjEgUE0NCj4gVG86IERhdHRhLCBTaHViaHJhanlvdGkg
-PHNodWJocmFqeW90aS5kYXR0YUBhbWQuY29tPg0KPiBDYzogZGV2aWNldHJlZUB2Z2VyLmtlcm5l
-bC5vcmc7IHJvYmhAa2VybmVsLm9yZzsgY29ub3IrZHRAa2VybmVsLm9yZw0KPiBTdWJqZWN0OiBS
-ZTogW1BBVENIIHY2IDIvN10gRURBQy92ZXJzYWxuZXQ6IEFkZCBib3VuZHMgdmFsaWRhdGlvbiBp
-bg0KPiBycG1zZ19jYigpDQo+DQo+IENhdXRpb246IFRoaXMgbWVzc2FnZSBvcmlnaW5hdGVkIGZy
-b20gYW4gRXh0ZXJuYWwgU291cmNlLiBVc2UgcHJvcGVyIGNhdXRpb24NCj4gd2hlbiBvcGVuaW5n
-IGF0dGFjaG1lbnRzLCBjbGlja2luZyBsaW5rcywgb3IgcmVzcG9uZGluZy4NCj4NCj4NCj4gVGhh
-bmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQgMSBw
-b3RlbnRpYWwgaXNzdWUgdG8NCj4gY29uc2lkZXI6DQo+IC0gW01lZGl1bV0gRURBQy92ZXJzYWxu
-ZXQ6IG1zZ19pc192YWxpZCgpIGxhY2tzIGNyb3NzLWZyYWdtZW50DQo+ICAgdG90YWwvaWQvbGVu
-Z3RoIGNoZWNrcw0KPiAtLQ0KPg0KPiBjb21taXQgYjY3ZWE4NWFiOWQwMTM3NGNiYzA4MjNhYWFm
-MDQ1ZDMyZThmMzhjMA0KPiBBdXRob3I6IFNodWJocmFqeW90aSBEYXR0YSA8c2h1YmhyYWp5b3Rp
-LmRhdHRhQGFtZC5jb20+DQo+DQo+IEVEQUMvdmVyc2FsbmV0OiBBZGQgYm91bmRzIHZhbGlkYXRp
-b24gaW4gcnBtc2dfY2IoKQ0KPg0KPiBUaGlzIGNvbW1pdCBhZGRzIG1zZ19pc192YWxpZCgpIHRv
-IHZhbGlkYXRlIHRoZSBSUE1zZyBoZWFkZXIgbGVuZ3RoLCBmcmFnbWVudA0KPiBvZmZzZXQsIGxl
-bmd0aCwgdG90YWwgcmVnaXN0ZXIgY291bnQsIGFuZCBtaW5pbXVtIEREUiBlcnJvciBzaXplIGJl
-Zm9yZQ0KPiBycG1zZ19jYigpIGluZGV4ZXMgbWNfcHJpdi0+cmVnc1tdLCBhbmQgcmVqZWN0cyBt
-ZXNzYWdlcyBzaG9ydGVyIHRoYW4gc3RydWN0DQo+IGNkeF9kd29yZC4NCj4NCj4gPiBkaWZmIC0t
-Z2l0IGEvZHJpdmVycy9lZGFjL3ZlcnNhbG5ldF9lZGFjLmMNCj4gPiBiL2RyaXZlcnMvZWRhYy92
-ZXJzYWxuZXRfZWRhYy5jIGluZGV4IDdhMmMzYTc4NjY1Y2QuLjlmNzRkMWFiOTQ0NjANCj4gPiAx
-MDA2NDQNCj4gPiAtLS0gYS9kcml2ZXJzL2VkYWMvdmVyc2FsbmV0X2VkYWMuYw0KPiA+ICsrKyBi
-L2RyaXZlcnMvZWRhYy92ZXJzYWxuZXRfZWRhYy5jDQo+DQo+IFsgLi4uIF0NCj4NCj4gPiBAQCAt
-NTg3LDYgKzU4OSw0OSBAQCBzdGF0aWMgY29uc3QgZ3VpZF90IGFtZF92ZXJzYWxuZXRfZ3VpZCA9
-DQo+IEdVSURfSU5JVCgweDgyNjc4ODg4LCAweGE1NTYsIDB4NDRmMiwNCj4gPiAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDB4YjgsIDB4YjQsIDB4NDUsIDB4
-NTYsIDB4MmUsDQo+ID4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAweDhjLCAweDViLCAweGVjKTsNCj4gPg0KPiA+ICtzdGF0aWMgYm9vbCBtc2dfaXNfdmFs
-aWQoc3RydWN0IHJwbXNnX2RldmljZSAqcnBkZXYsIHN0cnVjdCBtY19wcml2DQo+ICptY19wcml2
-LA0KPiA+ICsgICAgICAgICAgICAgICAgICAgICAgY29uc3QgdTMyICpyZXN1bHQsIGludCBsZW4p
-IHsNCj4gPiArICAgICB1MzIgdG90YWwsIGxlbmd0aCwgb2Zmc2V0LCBlcnJvcl9pZCwgZXhwZWN0
-ZWQ7DQo+ID4gKw0KPiA+ICsgICAgIGlmIChsZW4gPCBFUlJPUl9EQVRBICogc2l6ZW9mKHUzMikp
-IHsNCj4gPiArICAgICAgICAgICAgIGRldl93YXJuX3JhdGVsaW1pdGVkKCZycGRldi0+ZGV2LA0K
-PiA+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIlJlamVjdGluZyBtZXNzYWdl
-IHNob3J0ZXIgdGhhbiBoZWFkZXI6ICVkIGJ5dGVzXG4iLA0KPiA+ICsgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgbGVuKTsNCj4gPiArICAgICAgICAgICAgIHJldHVybiBmYWxzZTsN
-Cj4gPiArICAgICB9DQo+ID4gKw0KPiA+ICsgICAgIHRvdGFsICAgID0gcmVzdWx0W1RPVEFMX0VS
-Ul9MRU5HVEhdOw0KPiA+ICsgICAgIGxlbmd0aCAgID0gcmVzdWx0W01TR19FUlJfTEVOR1RIXTsN
-Cj4gPiArICAgICBvZmZzZXQgICA9IHJlc3VsdFtNU0dfRVJSX09GRlNFVF07DQo+ID4gKyAgICAg
-ZXJyb3JfaWQgPSByZXN1bHRbRVJST1JfSURdOw0KPiA+ICsNCj4gPiArICAgICBpZiAoIW9mZnNl
-dCkNCj4gPiArICAgICAgICAgICAgIG1jX3ByaXYtPnBhcnRfbGVuID0gMDsNCj4gPiArDQo+ID4g
-KyAgICAgaWYgKGxlbmd0aCA+IFJFR19NQVggfHwgb2Zmc2V0ID4gUkVHX01BWCAtIGxlbmd0aCB8
-fA0KPiA+ICsgICAgICAgICBvZmZzZXQgKyBsZW5ndGggPiB0b3RhbCB8fCB0b3RhbCA+IFJFR19N
-QVggfHwNCj4gPiArICAgICAgICAgb2Zmc2V0ICE9IG1jX3ByaXYtPnBhcnRfbGVuIHx8DQo+ID4g
-KyAgICAgICAgIGxlbiA8IChFUlJPUl9EQVRBICsgbGVuZ3RoKSAqIHNpemVvZih1MzIpKSB7DQo+
-ID4gKyAgICAgICAgICAgICBkZXZfd2Fybl9yYXRlbGltaXRlZCgmcnBkZXYtPmRldiwNCj4gPiAr
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJSZWplY3RpbmcgbWVzc2FnZTogb2Zm
-c2V0ICV1IGxlbmd0aCAldSB0b3RhbCAldSBsZW4NCj4gJWRcbiIsDQo+ID4gKyAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICBvZmZzZXQsIGxlbmd0aCwgdG90YWwsIGxlbik7DQo+ID4g
-KyAgICAgICAgICAgICByZXR1cm4gZmFsc2U7DQo+ID4gKyAgICAgfQ0KPg0KPiBbU2V2ZXJpdHk6
-IE1lZGl1bV0NCj4gQ2FuIGNvbnRpbnVhdGlvbiBmcmFnbWVudHMgZnJvbSBhIGRpZmZlcmVudCBl
-cnJvciBtZXNzYWdlIHN0aWxsIGJlIHNwbGljZWQgaW50bw0KPiBtY19wcml2LT5yZWdzW10/DQo+
-DQpGaXJtd2FyZSBlbnN1cmVzIHRoYXQgYWxsIGZyYWdtZW50cyBiZWxvbmdpbmcgdG8gYW4gZXJy
-b3IgbWVzc2FnZSBhcmUgc2VudCBiZWZvcmUgcHJvY2Vzc2luZyBhbm90aGVyIGVycm9yIG1lc3Nh
-Z2UuIFRoaXMgcHJldmVudHMgZnJhZ21lbnRzIGZyb20gZGlmZmVyZW50IGVycm9yIG1lc3NhZ2Vz
-IGZyb20gYmVpbmcgaW50ZXJsZWF2ZWQuDQo=
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] usb: roles: cached ctrl_role in usb_hs_mux_probe() drops role
+  updates
+- [High] usb: roles: usb_hs_mux_set_role() switches mux before
+  controller teardown
+- [Medium] usb: roles: usb_hs_mux_rollback() restores disconnected port
+  role and seq
+- [Medium] usb: roles: failed rollback mux select blocks USB_ROLE_NONE
+  in usb_hs_mux
+- [Medium] usb: roles: usb_hs_mux_probe() registers switches before mux
+  selection
+- [Low] usb: roles: name[64] truncates port suffix in usb_hs_mux_probe()
+--
+
+commit fbe958beea00863b25761c0975d9d74e33407e46
+Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+
+usb: roles: add USB High Speed connector multiplexer driver
+
+This commit adds a driver for a two-port USB High Speed data-line
+multiplexer that exposes a USB role switch per connector and forwards
+the winning connector's role to the controller's role switch.
+
+> diff --git a/drivers/usb/roles/usb-hs-mux.c b/drivers/usb/roles/usb-hs-mu=
+x.c
+> new file mode 100644
+> index 0000000000000..0cfe6fe301dc3
+> --- /dev/null
+> +++ b/drivers/usb/roles/usb-hs-mux.c
+
+[ ... ]
+
+> +static void usb_hs_mux_rollback(struct usb_hs_mux *mux,
+> +				struct usb_hs_mux_port *port,
+> +				enum usb_role old_role, u64 old_seq,
+> +				int old_desired, int old_active)
+> +{
+> +	unsigned long flags;
+> +
+> +	if (mux->active_port !=3D old_active) {
+> +		if (mux->active_port >=3D 0)
+> +			mux_control_deselect(mux->mux);
+> +		mux->active_port =3D -1;
+> +		if (old_active >=3D 0 &&
+> +		    !mux_control_select(mux->mux,
+> +					mux->ports[old_active].state))
+> +			mux->active_port =3D old_active;
+> +	}
+
+[Severity: Medium]
+Can a failed rollback mux_control_select() leave mux->active_port at -1
+and block later USB_ROLE_NONE teardowns?
+
+If a fatal signal is pending (causing down_killable() in
+mux_control_select_delay() to return -EINTR) or the mux bus is failing,
+both the initial select and the rollback select fail.  That silently
+leaves mux->active_port at -1 while restoring port->role and leaving
+mux->ctrl_role active.
+
+On a later USB_ROLE_NONE call for the active port, selected !=3D -1 still
+enters the mux_control_select() path in usb_hs_mux_set_role() and aborts
+before turning off mux->ctrl_sw.  A role update on the idle peer port
+also fails if re-selecting the active port fails.
+
+> +
+> +	spin_lock_irqsave(&mux->state_lock, flags);
+> +	port->role =3D old_role;
+> +	port->seq =3D old_seq;
+> +	mux->desired_port =3D old_desired;
+> +	spin_unlock_irqrestore(&mux->state_lock, flags);
+> +}
+
+[Severity: Medium]
+Should usb_hs_mux_rollback() restore port->role and port->seq when the
+caller is reporting USB_ROLE_NONE?
+
+If connector 0 disconnects while connector 1 is waiting, and either
+mux_control_select() or usb_role_switch_set_role() fails during the
+handoff, rolling back restores connector 0's old active role and earliest
+sequence number.
+
+Connector drivers such as usb_conn_detect_cable() and tcpm_reset_port()
+treat USB_ROLE_NONE as a one-shot disconnect and do not retry on error.
+Connector 0 then stays stuck as a phantom active port in
+usb_hs_mux_pick(), starving connector 1 until connector 0 is plugged and
+unplugged again.
+
+[ ... ]
+
+> +	/* Move the data path before the role so a new role sees its connector.=
+ */
+> +	old_active =3D mux->active_port;
+> +	if (selected !=3D mux->active_port) {
+> +		if (mux->active_port >=3D 0)
+> +			mux_control_deselect(mux->mux);
+> +		mux->active_port =3D -1;
+> +
+> +		ret =3D mux_control_select(mux->mux, mux->ports[selected].state);
+> +		if (ret) {
+> +			dev_err_ratelimited(mux->dev,
+> +					    "failed to select connector %d: %d\n",
+> +					    selected, ret);
+> +			usb_hs_mux_rollback(mux, port, old_role, old_seq,
+> +					    old_desired, old_active);
+> +			mutex_unlock(&mux->lock);
+> +			return ret;
+> +		}
+> +		mux->active_port =3D selected;
+> +	}
+> +
+> +	/* A same-role move only flips the mux, not the controller. */
+> +	if (selected_role !=3D mux->ctrl_role) {
+> +		ret =3D usb_role_switch_set_role(mux->ctrl_sw, selected_role);
+
+[Severity: High]
+Does switching the mux before tearing down the controller bridge a live
+controller onto the other connector?
+
+When the active connector disconnects and the other is waiting in the
+opposite role, mux_control_select() routes D+/D- to the peer before
+mux->ctrl_sw is notified.  Controllers such as dwc3 queue mode changes
+asynchronously with a 100 ms soft-reset delay, leaving a live host or
+gadget bridged onto the peer connector in the wrong role.
+
+On a same-role handoff, skipping usb_role_switch_set_role() altogether
+means UDC drivers like dwc2 and dwc3-qcom never see USB_ROLE_NONE to
+drop VBUS override or assert soft-disconnect, hot-switching the first
+host's gadget session onto the second host.  In host mode with a default
+MUX_IDLE_AS_IS gpio-mux, the lines flip without an SE0 disconnect period.
+
+When switching away from an active connector, transitioning mux->ctrl_sw
+to USB_ROLE_NONE first before flipping the mux and applying the new role
+avoids both problems.
+
+[ ... ]
+
+> +	/* Match the role the controller is already running. */
+> +	mux->ctrl_role =3D usb_role_switch_get_role(mux->ctrl_sw);
+
+[Severity: High]
+Can caching mux->ctrl_role at probe drop required role notifications on
+first attach?
+
+dwc3_setup_role_switch() initializes its default mode without running
+glue notifiers, while dwc3_usb_role_switch_get() already returns
+USB_ROLE_DEVICE or USB_ROLE_HOST.  On the first attach in that role,
+selected_role =3D=3D mux->ctrl_role skips usb_role_switch_set_role(), so
+glue callbacks such as dwc3_qcom_vbus_override_enable() or
+dwc3_imx_pre_set_role() never run and enumeration fails.
+
+Controllers that omit .get and initialize hardware after registration,
+such as dwc2, report USB_ROLE_NONE at probe, causing later USB_ROLE_NONE
+teardowns to be skipped.  Sysfs role changes on ctrl_sw also leave
+mux->ctrl_role stale and drop matching connector updates.
+
+In addition, selecting connector 0 unconditionally during probe severs
+D+/D- if the controller was already active on connector 1 from early
+boot.
+
+> +
+> +	/* Hold the lock so a found switch cannot call in before both are ready=
+. */
+> +	mutex_lock(&mux->lock);
+> +
+> +	for (i =3D 0; i < USB_HS_MUX_PORTS; i++) {
+> +		snprintf(name, sizeof(name), "%s-port%d", dev_name(dev), i);
+
+[Severity: Low]
+Can the 64-byte stack buffer name[] truncate the "-port%d" suffix?
+
+Because usb-hs-mux DT nodes have no reg property, of_device_make_bus_id()
+concatenates parent node names with ':'.  When dev_name(dev) is 58 bytes
+or longer, both ports truncate to the same name and registering port 1
+fails with -EEXIST.  Allocating the name with kasprintf() avoids this.
+
+> +		desc.name =3D name;
+> +		desc.fwnode =3D mux->ports[i].fwnode;
+> +		desc.set =3D usb_hs_mux_set_role;
+> +		desc.get =3D usb_hs_mux_get_role;
+> +		desc.driver_data =3D &mux->ports[i];
+> +		mux->ports[i].sw =3D usb_role_switch_register(dev, &desc);
+> +		if (IS_ERR(mux->ports[i].sw)) {
+> +			ret =3D PTR_ERR(mux->ports[i].sw);
+> +			mux->ports[i].sw =3D NULL;
+> +			mutex_unlock(&mux->lock);
+> +			goto err;
+> +		}
+> +	}
+> +
+> +	/* Mux state cannot be read back, so start on connector 0. */
+> +	ret =3D mux_control_select(mux->mux, 0);
+> +	if (ret) {
+> +		mutex_unlock(&mux->lock);
+> +		return dev_err_probe(dev, ret,
+> +				     "failed to select initial connector\n");
+> +	}
+
+[Severity: Medium]
+Can a connector driver acquire a published role switch here before
+mux_control_select() fails and unregisters it?
+
+Holding mux->lock only delays usb_hs_mux_set_role(); it does not block
+usb_role_switch_get() from finding the switch in role_class and pinning
+sw->module:
+
+CPU0                              CPU1
+usb_hs_mux_probe()
+  mutex_lock(&mux->lock)
+  usb_role_switch_register(...)
+  mux_control_select(mux, 0)
+    ... (sleeps)                  usb_conn_probe()
+                                    usb_role_switch_get()
+                                    (succeeds, pins module)
+    -> returns error
+  mutex_unlock(&mux->lock)
+  usb_hs_mux_cleanup()
+    usb_role_switch_unregister()
+                                  usb_conn_detect_cable()
+                                    usb_role_switch_set_role()
+                                      -> -EOPNOTSUPP  <-- stranded
+
+The consumer is left bound to an unregistered switch whose role updates
+all fail with -EOPNOTSUPP, while pinning the usb-hs-mux module despite
+probe failure.  Selecting connector 0 before registering the role switches
+avoids publishing them prematurely.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229032908.1239=
+380-1-xiaqinghuan@mail.ustc.edu.cn?part=3D3
