@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798529428;
-	b=ZBa4+7rYq5ChDbAm0ouKatkBXcwDzkuiElHyyShF+s7nZNc/qgKdAYdvz916na/Aq2Qb
-	 ctBSHWfZLCnGeuo9zzhM5EQFTJQajFtqla1olpwNpFXFwt18ffff3/ZLP2XOVm/6hG9sr
-	 7exlY7Gpz4poYAp3YLh0q4tfcLqUWwRsps6IGaWf0+ck7QOpyTgqzycf9weA8xvOpH/Lf
-	 jVUTG5QH9KpvroT9nODMXL5RB+HKAdhdS5/rVpsXo3OmTHpIr0RXib/CePQ7/GmwofF31
-	 goXCmFaTys66eUx/bjB0FGf+oZHZz+Ye2vvYihUoZQ+86bS7yxy33EDNGGxfKFkRPcQ==
+	t=1798529614;
+	b=USDkFOkMi2jpN/ojmS2bllN/GjZNME2lNw++Pf1D3kjzg+LuCiU7Lzcwb+Imxi9VT5/h
+	 GDM7rlZuEZRc5cMfuByRq/wwFB5E2yfjAfXlkNbXXjZNku0HhTmAZUEjqfj/uMW17Seb8
+	 tcRYmvN7iD9C7dkFDBhU1aBhJqkzrVAt9iyDEFAjP5KKcxGwk0vmBV9vMJosNItVIrqv9
+	 dkOiYjp1lzLXb3wtwVU9PoMHJX/zRGGSHEvncwOURTXk0DrXpOOpMw9Gh+YUS++seRWQJ
+	 MRGCY+zhjNfYfPHcMSP1tOIA0APHPvMmy9vLLUMmh+FrMVxE8BPQwhqpmCnlJh/2/IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798529428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798529614;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=DlFyraZxgpiV9AxBOkr0g2EqivfEGj1vW4cHWk08rF4=;
-	b=kSg37XnhIzhYiwcst9GXvCY8GnjolP5d3Fy3XZhc3mccHxVEOSduICVzkDtrRzUWvJgI
-	 ktdz+vtJynbJjqhDYuB0Sm3CMMuU7KvtnIftzOXU3IECyTvW8oIcspl2+JSy+SCpBHq4M
-	 bwyGimI6ARtEWoddJ0YCsi78wraBJ6Zhd9L6gsERvEbTorbMFsOfwJdbjkXKRRZgrkw7y
-	 1KWFzLCa60cDAQl4YhfR7MJu4rnWDsvfkIqGx4bfEmOPObDRTJ9JLzVtHzc8xQOBPl7oc
-	 K4jHq2oePkKKD+/Cm+/xGmV95H5Ale/4CRwuME51aRp5NCOf4pgxWEcVsuVGRMuT58A==
+	bh=Vm1Ml5sXHUQ7NV0Smctg+hyB/F9wfORyWCf/LfJonm0=;
+	b=tL3NzTtLoZDjDfB9ZCumwLe7ywlP82C+Z/le9ghnfDMx3dHfdP/7ne5IVMvjDUjtPxSR
+	 iwizfpzCTrYBXx/4hOr/P8gRA+/Ze3MRnCUyK87Kgx/flJXauhraT6/qvYKyGyEUMFAVi
+	 pLDceqGV4ntg76mtgBBtl97kS5CiRSue7J5zsVGYu3mLIwMo6SFNgTzpqomkqjHz4l6bN
+	 vWbxzF3hLxfoZdDAWZBIjhteQDbO63/qkFu9ZJ5j7tB6K4L42klKybK8bOH8ysCS1Duuw
+	 yz6oRsdgaLr5PAF+QmT6g8NxGOjPCrSlxPwnD1P7eU+34PK+wEZapzqHCMv0pWtlp0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZLh9M4I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xubu4gxA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17CFF606A31F;
-	Tue, 29 Dec 2026 07:30:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD1C606A31F;
+	Tue, 29 Dec 2026 07:33:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZLh9M4I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 145651F000D9;
-	Tue, 29 Dec 2026 07:30:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xubu4gxA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 957361F000D9;
+	Tue, 29 Dec 2026 07:33:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798529427;
-	bh=DlFyraZxgpiV9AxBOkr0g2EqivfEGj1vW4cHWk08rF4=;
+	s=k20260515; t=1798529614;
+	bh=Vm1Ml5sXHUQ7NV0Smctg+hyB/F9wfORyWCf/LfJonm0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=KZLh9M4IXb2LJp/u1MVbMgQHi7meXTftA68Hg7JWSYGTT2S76CdGit8YLV1hAq0uL
-	 8e5Rlp+ILZhQE8RdBIJ09P8fWJQClbwoCgNKXXjjp+GajKnGyBOzTgonlWfudFoOVn
-	 HaPbJLPenpXF0ws+iFf9tpBgglsX0SFD0GEXTCfws38djGmSJ0VMaMRaK/MrYh3N8H
-	 nJvky6O5Dci9/nzzJCon5KfLQUVaVjWaW5XKx7JdGxTLSPMA7EM4FHTFvGsrZ6meT+
-	 PkfyULMjYAB9h1KnQlZIaXMydfTQY/z/ZF9qDV2cPeLvH7jZGR/L71Vr57qCuZCsoe
-	 sV+tlgsmaqOIw==
-Message-ID: <37154950-fecf-49e4-b0cb-962e4cf8d468@kernel.org>
-Date: Tue, 29 Dec 2026 08:30:19 +0100
+	b=Xubu4gxAhb3Gxl5RWhltMgmEbdvnNGFRLbYrw7/tuLuSF7JTU5jmob7OUmNvTMB3G
+	 uNwa/q8ZvFPv0aeiE7dwz+/Jl0UyWFuLNh74z43A3xL1ZUt5auUAhQdi03p0ItuFzH
+	 463jqJOaBvLgR5tBdoEI2tV2eA/KxsoF/Qfh0SCyfguP95wg3L/2DJQvhj8BP1Gqey
+	 nSh4tUKQ25dpgUs6vwdklk73/9DwWmaTKsweJ6LfTqGm5qcX7ZQ/f1TtwCAICaK5no
+	 pFBUqlemH0DD2yrOYU1pyXyr80uIK89i6sHSE24ij9CHwbCMuVirFzDq/Rttm6hqOx
+	 obkBsvQNmzlBA==
+Message-ID: <c00d6d5d-4d9f-4a84-bfea-2d519d83863e@kernel.org>
+Date: Tue, 29 Dec 2026 08:33:25 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,15 +52,20 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 1/3] dt-bindings: edac: Add Xilinx XilSEM
-To: Rama devi Veggalam <rama.devi.veggalam@amd.com>, bp@alien8.de,
- tony.luck@intel.com, michal.simek@amd.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org,
- devicetree@vger.kernel.org, james.morse@arm.com, mchehab@kernel.org,
- rric@kernel.org, git@amd.com
-References: <1798443135-2867654-1-git-send-email-rama.devi.veggalam@amd.com>
- <1798443135-2867654-2-git-send-email-rama.devi.veggalam@amd.com>
+Subject: Re: [PATCH v2 4/4] arm64: defconfig: Enable Anapass ANA38407 panel
+ driver
+To: nacht@dxdmail.cc, Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
+ <20261225-gts9wifi-enable-display-v2-4-9753842637b4@dxdmail.cc>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -106,57 +111,18 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <1798443135-2867654-2-git-send-email-rama.devi.veggalam@amd.com>
+In-Reply-To: <20261225-gts9wifi-enable-display-v2-4-9753842637b4@dxdmail.cc>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 28/12/2026 08:32, Rama devi Veggalam wrote:
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - xlnx,versal-xilsem
-> +      - xlnx,versal-net-xilsem
-> +
-> +  reg:
-> +    items:
-> +      - description:
-> +          XilSEM region in the PLM Run-Time Configuration Area (RTCA), which
-> +          the PLM firmware updates and Linux only reads, used to read the CRAM
-> +          and NPI scan status
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    bus {
-> +        #address-cells = <2>;
-> +        #size-cells = <2>;
-> +
-> +        edac@f2014050 {
-> +            compatible = "xlnx,versal-xilsem";
-> +            reg = <0x0 0xf2014050 0x0 0xc4>;
-> +        };
-> +    };
+On 25/12/2026 13:26, Nizat Mikayilli via B4 Relay wrote:
+> From: Nizat Mikayilli <nacht@dxdmail.cc>
+> 
+> The SM8550-based Samsung Galaxy Tab S9 Wi-Fi uses a panel with the
 
-One example is enough, they are the same. Drop the second.
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-> +  - |
-> +    bus {
-> +        #address-cells = <2>;
-> +        #size-cells = <2>;
-> +
-> +        edac@f2014050 {
-> +            compatible = "xlnx,versal-net-xilsem";
-> +            reg = <0x0 0xf2014050 0x0 0xc4>;
-> +        };
-> +    };
-
+"Qualcomm SM8550-based..."
+You are changing defconfig for all platforms, not an only one
+vendor-specific.
 
 Best regards,
 Krzysztof
