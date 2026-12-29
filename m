@@ -1,55 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798537028;
-	b=ED+V3rTlv2N4xbYv34YyArl660vlCGmn1tfEgYNDuGE+c4P43icdkf220QyylERHzm+L
-	 3qaqIvGO6HjMvcg4vATOWzQrr5ncmEwFeBzqei/E6DQd370FT/dJU3M13m1b3RuM8tVxf
-	 ZGrqRx8UyQ29GKuYP4OwIcpjAaRuVnfle/QL8zojUaHpu0RbJ45z5aSomIeH0xMjw9Gc4
-	 aMMSl8hZ1rT3n/ZOTx8bcwIGNt1jugCL8rscaAp+B60NKV+9wYeYeLTRR8XaTyT1VF8Wo
-	 CPwEgXw4900TRE1oz1M+iL2qeVnXP7pC4f7EAqQ6bq7d7qn/fOEj4J96yxAc/LO7VAQ==
+	t=1798537176;
+	b=sibUeno7DpQUzbkqKsx4hoI4UquPqpUQ85OQzRwOZLwfWHRgR6NM+ir6NE2+wyJQo67q
+	 LeFaYvArKxCLQij3/v/pPPaon1s3knlbK1eW/PRTt3UwhzIzPnPbWUib1MHMJ0olici8+
+	 3EGGPYjsUvwVunvQHuvtLNBI5SvgegrzjWVmEmFeJH36WgCAAbHEB4wjEr6rji1mVdYIS
+	 J6z7I/JB5MALMSCH3wUTbxRmmLSrbiFrgYAT4vJiHs5OdE6Zzl5GvNC6u+oIjGFBj+Wuh
+	 UN61x+hw7utlti8qR/1+0hBYBWwK/5AjqjASmYBrMu0IpAXSOINDNXlWDBHPRFPcsqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798537028;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=dhQKSd8omTsWsATSQ3/tV+i4dqDs9DX+wZkBbGADNMs=;
-	b=w3OJID3G6p1DzNkJnN0CsvHBT1XJ3khbbSOOgyaOPepOlTzhBUqbfgCRvNpkZ33QcLix
-	 tL4pFso+VL4L3PkVdo67ePKu7h7G95TFETRptRvk1gZnjPR5ywxXOffbyxNIYaCEnVW7o
-	 W8lz3m+b4PWPteIV6XTOcmtF74ouJ19ysmwAilBLoDvd/NagNMH5a7rR3yJMaq++26Q4+
-	 CXOOlKYlNnvqrC5Ybk5rHuItxYcKXzew8lDHmOp114T3ghthd1n0ioHr9g+uXkFnlrgRA
-	 T99FFS+P3Vs6cS7k/Cpg/V2xomNkr8yQ2lW0mEYd70mss6MwIOpjVnEC1Q0K3ardc+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798537176;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=RMeNx/Y1z9WJsNEBiU23MInL6AagMLyb3thB5t1Mu78=;
+	b=i1DvWMJacPdG1YRd1HBLSfW1or69Oaj9VDFwJjj3CDlncE3c7ZiVYSJaV2MFyPNQosH8
+	 QRFhW2GD522dZNOt4kVitmLAccG301kS9nXQuhdvOrW4ra8NKOA06GyxtjNe25pbyv3zZ
+	 5ZBL6WAt02ij6tkygfInW1oSbVh6iWONNnT8gT1DaScGsZb5E4zjIsWBBsiiro5A/KmCH
+	 fXTD/zGY22idIiPHAI1FG3bah9Xr3Edx2vCVwx4YMJszbb5hPFG907Q+dwTeeNwcNcxX1
+	 tdDflzfpkPNNMDNN/82idvz3q4rYTE0Nv2xml9M5mYzBRW+fNcGZRH61U49RT6d1jzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hj9mjfL+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=WkY41wsT;
+	arc=none smtp.remote-ip=160.236.53.235
+Received: from mail-m16023653235.xmail.ntesmail.com (mail-m16023653235.xmail.ntesmail.com [160.236.53.235])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B31B606A31F
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 09:37:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28072606A330
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 09:39:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28072606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hj9mjfL+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 800B91F000D9;
-	Tue, 29 Dec 2026 09:37:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798537027;
-	bh=dhQKSd8omTsWsATSQ3/tV+i4dqDs9DX+wZkBbGADNMs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hj9mjfL+WXTnWxtC6a/RUys6bEiBkrEImjtgcrqXLAfNfkRmG55o2+d28/ZorMTQp
-	 Q6wdHSo+KxBbJVZtHcb+M2vxhPBgeTambddSF6vKXSBCaxSlMpp/wnpn56uWkaYN2H
-	 93iiV6q7cI8MA91D2qzhguMOnrfbuO4iZMbOgf4FewY/EwrFBqRtKV0SEcQxgcTwgY
-	 rTWQqEi7TmgIHkeC7jn1YLyxJOpwepuLui2okdBJ5sfRErKmp/AGboUc02fdSvgudw
-	 oWM5662RDcpzXv4nhZ/g25LMjsA2km0M2QwDHAY0C6KyApoISpqhPPKl9P1Jg4PLw/
-	 H0fSU1+hFEJcg==
-Message-ID: <sashiko-outbox-291330@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] memory: mtk-smi: Use contiguous MT8189 IDs for OSTD
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Congcong Yao" <congcong.yao@mediatek.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261229-8189-smi-ostd-id-fix-v2-1-3ac95bd986af@mediatek.com>
-References: <20261229-8189-smi-ostd-id-fix-v2-1-3ac95bd986af@mediatek.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=WkY41wsT
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7299c8088;
+	Tue, 29 Dec 2026 17:39:22 +0800 (GMT+08:00)
+Message-ID: <2689ebca-36ca-4a96-a159-802b73c90bad@rock-chips.com>
+Date: Tue, 29 Dec 2026 17:39:22 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,120 +48,110 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 09:37:07 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/6] drm/rockchip: dw_hdmi_qp: Keep the PHY initialized
+ while bound
+To: Alexey Charkov <alchark@flipper.net>, Vinod Koul <vkoul@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ dri-devel@lists.freedesktop.org
+References: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
+ <20261224-rk3576-hdmi-supplies-v1-3-de2670cf7eb9@flipper.net>
+Content-Language: en-US
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <20261224-rk3576-hdmi-supplies-v1-3-de2670cf7eb9@flipper.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa2c12b2ef203a8kunmc74372bd67dc56
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGh5MVkkZSh1KThkdGEofSVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	tNT01VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=WkY41wsTLR6JsplPYmBC6O3NfQ8J9jbeQh5WUVX+0JZUnvy9zfskpA9ra+jftLVL+a6Ir9h7tCU3U+9vZBL1KQPzqV9AuWK3yYVKAMkvRn6gwbSpZIvhMZ+TZ9O2M/78ql72aY/TWsKq6m/kFkb2aKXiIZrd7bcjHPcM7uLkRRQ=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=RMeNx/Y1z9WJsNEBiU23MInL6AagMLyb3thB5t1Mu78=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: memory: mt8189: renaming SMI_L*_ID breaks DT
-  source compatibility
-- [Medium] memory: mtk-smi: unsized MT8189 ostd table causes OOB read
-  for larbid 13..31
---
+Hi Alexey,
 
-commit 34e8521851cf2fa0912e53dda8efda83ef673112
-Author: Congcong Yao <congcong.yao@mediatek.com>
+On 12/24/2026 9:06 PM, Alexey Charkov wrote:
+> The controller depends on the supplies of its PHY for more than driving
+> the link: with the PHY's 0.75V rail off, EDID reads over the controller's
+> DDC fail, and its register accesses lock up the system, even while the
+> PHY itself is powered off. That is the case on hotplug, on CEC traffic
+> and right after a display gets disabled, as the PHY only gets powered
+> while a display is enabled.
+> 
+> Initialize the PHY for as long as the controller is bound, which keeps
+> the PHY supplies enabled without powering the PHY itself. Keeping the
+> 0.75V rail on with HDMI idle costs about 4mW, as measured on an RK3576
+> board with a power monitor on this rail.
+> 
+> Release the PHY through devres rather than in unbind, so that its
+> supplies outlast the controller's interrupts, whose handlers access the
+> controller registers.
+> 
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
+> ---
+>   drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c | 21 +++++++++++++++++++++
+>   1 file changed, 21 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+> index 8ce991a5275c..033072b20438 100644
+> --- a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+> +++ b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+> @@ -605,6 +605,13 @@ static const struct of_device_id dw_hdmi_qp_rockchip_dt_ids[] = {
+>   };
+>   MODULE_DEVICE_TABLE(of, dw_hdmi_qp_rockchip_dt_ids);
+>   
+> +static void dw_hdmi_qp_rockchip_phy_exit(void *data)
+> +{
+> +	struct rockchip_hdmi_qp *hdmi = data;
+> +
+> +	phy_exit(hdmi->phy);
+> +}
+> +
+>   static int dw_hdmi_qp_rockchip_bind(struct device *dev, struct device *master,
+>   				    void *data)
+>   {
+> @@ -740,6 +747,20 @@ static int dw_hdmi_qp_rockchip_bind(struct device *dev, struct device *master,
+>   	if (ret)
+>   		return dev_err_probe(dev, ret, "Failed to init encoder\n");
+>   
+> +	/*
+> +	 * The controller relies on supplies of the PHY for more than the
+> +	 * link itself: without them, its DDC and register accesses fail even
+> +	 * while the PHY is powered off. Keep the PHY initialized until the
+> +	 * interrupts requested by dw_hdmi_qp_bind() are freed.
+> +	 */
+> +	ret = phy_init(hdmi->phy);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to init phy\n");
+> +
+> +	ret = devm_add_action_or_reset(dev, dw_hdmi_qp_rockchip_phy_exit, hdmi);
+> +	if (ret)
+> +		return ret;
+> +
+>   	hdmi->hdmi = dw_hdmi_qp_bind(pdev, encoder, &plat_data);
+>   	if (IS_ERR(hdmi->hdmi))
+>   		return dev_err_probe(dev, PTR_ERR(hdmi->hdmi),
+> 
 
-memory: mtk-smi: Use contiguous MT8189 IDs for OSTD
+I'd nack this approach. The HDPTX PHY driver should keep its supplies
+available on its own, to support the scenario where the PHY is active as
+a VOP clock source while HDMI is disabled.
 
-This commit prefixes the MT8189 SMI LARB ID macros in the memory port DT
-binding header and reindexes mtk_smi_larb_mt8189_ostd to use those contiguo=
-us
-IDs instead of physical LARB numbers.
+Best regards,
+Damon
 
-> diff --git a/drivers/memory/mtk-smi.c b/drivers/memory/mtk-smi.c
-> index 5b3c6ecb27ae6..ab8e84aa3e098 100644
-> --- a/drivers/memory/mtk-smi.c
-> +++ b/drivers/memory/mtk-smi.c
-
-[ ... ]
-
-> @@ -423,27 +424,30 @@ static const u8 mtk_smi_larb_mt8188_ostd[][SMI_LARB=
-_PORT_NR_MAX] =3D {
->  };
-> =20
->  static const u8 mtk_smi_larb_mt8189_ostd[][SMI_LARB_PORT_NR_MAX] =3D {
-> -	[0] =3D {0x8, 0x20, 0x20, 0x20, 0x20, 0x20, 0x10,},
-
-[ ... ]
-
-> -	[20] =3D {0x7, 0x7, 0x3, 0x3, 0x1, 0x1,},
-> +	[MT8189_SMI_L0_ID] =3D {0x8, 0x20, 0x20, 0x20, 0x20, 0x20, 0x10,},
-
-[ ... ]
-
-> +	[MT8189_SMI_L20_ID] =3D {0x7, 0x7, 0x3, 0x3, 0x1, 0x1,},
->  };
-
-[Severity: Medium]
-Can shrinking mtk_smi_larb_mt8189_ostd[] cause an out-of-bounds read in
-mtk_smi_larb_config_port_gen2_general()?
-
-Reindexing to MT8189_SMI_L0_ID..MT8189_SMI_L20_ID (0..12) shrinks the unsiz=
-ed
-first dimension from 21 rows to 13, while mtk_smi_larb_probe() and the DT
-binding allow mediatek,larb-id values up to MTK_LARB_NR_MAX - 1 (31).
-
-mtk_smi_larb_config_port_gen2_general() indexes ostd[larb->larbid] without a
-row-count check, so a DTB supplying a larb-id in 13..31 reads past
-mtk_smi_larb_mt8189_ostd into adjacent .rodata and writes those bytes to
-SMI_LARB_OSTDL_PORTx().  Sizing the table to [MTK_LARB_NR_MAX] (as done for
-mtk_smi_larb_clamp_port_mt8188) or bounds-checking larb->larbid against the
-table size would avoid this.
-
-> diff --git a/include/dt-bindings/memory/mediatek,mt8189-memory-port.h b/i=
-nclude/dt-bindings/memory/mediatek,mt8189-memory-port.h
-> index 849fead3d0f72..b128a5148e149 100644
-> --- a/include/dt-bindings/memory/mediatek,mt8189-memory-port.h
-> +++ b/include/dt-bindings/memory/mediatek,mt8189-memory-port.h
-> @@ -8,19 +8,19 @@
-> =20
->  #include <dt-bindings/memory/mtk-memory-port.h>
-> =20
-> -#define SMI_L0_ID		(0)
-> -#define SMI_L1_ID		(1)
-> -#define SMI_L2_ID		(2)
-> -#define SMI_L4_ID		(3)
-> -#define SMI_L7_ID		(4)
-> -#define SMI_L9_ID		(5)
-> -#define SMI_L11_ID		(6)
-> -#define SMI_L13_ID		(7)
-> -#define SMI_L14_ID		(8)
-> -#define SMI_L16_ID		(9)
-> -#define SMI_L17_ID		(10)
-> -#define SMI_L19_ID		(11)
-> -#define SMI_L20_ID		(12)
-> +#define MT8189_SMI_L0_ID		(0)
-> +#define MT8189_SMI_L1_ID		(1)
-> +#define MT8189_SMI_L2_ID		(2)
-> +#define MT8189_SMI_L4_ID		(3)
-> +#define MT8189_SMI_L7_ID		(4)
-> +#define MT8189_SMI_L9_ID		(5)
-> +#define MT8189_SMI_L11_ID		(6)
-> +#define MT8189_SMI_L13_ID		(7)
-> +#define MT8189_SMI_L14_ID		(8)
-> +#define MT8189_SMI_L16_ID		(9)
-> +#define MT8189_SMI_L17_ID		(10)
-> +#define MT8189_SMI_L19_ID		(11)
-> +#define MT8189_SMI_L20_ID		(12)
-
-[Severity: Medium]
-Does renaming SMI_L0_ID..SMI_L20_ID without compatibility aliases break DT
-source compatibility?
-
-Commit 812df545e3e4 ("dt-bindings: mediatek: mt8189: Add bindings for MM &
-APU & INFRA IOMMU") published SMI_L0_ID..SMI_L20_ID, and MediaTek DTS files
-consume those names directly (for example, mediatek,larb-id =3D <SMI_L4_ID>=
- in
-mt8188.dtsi).  Removing the old names breaks compilation for any external or
-pending MT8189 DTS referencing them.
-
-This also bundles an include/dt-bindings/ change into a driver fix, and
-prefixing SMI_L*_ID does not make the header safe to include alongside other
-MediaTek memory port headers because IFR_IOMMU_PORT_PCIE_0 still collides
-with mediatek,mt8188-memory-port.h.  Using driver-local indices or keeping
-SMI_L*_ID aliases in a separate dt-bindings patch would avoid breaking
-consumers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-8189-smi-o=
-std-id-fix-v2-1-3ac95bd986af@mediatek.com?part=3D1
