@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544650;
-	b=GxubFJSoNZR0d2WQRAU9tWfiL+xawuvcjev3vOwt9ILvxsl3AfNSnhHvJSaupUQF9Dya
-	 p2fbWIS1y6342Oo7Ja/qlERvQ8JZptp4slWFS/I51/Xj8LpCikPmuVy/ExdyHez6Ax7t+
-	 apfj+m8KwfabJgWaF6qkhP88+fjZZqXwLIUC8cmt4ne7fnaVNtoBaZdtKi+ZesYJC5eZY
-	 3+wxjN7lUoTh+zOz4D+xiQLVy5BKflTeheI9T/F6Wye93SJ7VbN4JxUA5nP9SYiwj6OrY
-	 uG8AKx9sXjvMW5Vpa8jchs8NjO54bHgBL4qUBYdSZSqwoKqsK8BwPfvoTlgPTrmbXgA==
+	t=1798544651;
+	b=RPZnvjXpeaLJjEW3gPuWh7Ch/1CSYpAhphqyMvvVqs7J8w6wbrOXRf/efLVb4FXXy0Pn
+	 JFlG0cXwiJOPnpe7F46pYoHkuAwAc+3sDrrNJyqvpo+yU91no+p65dqsEI23uwyutKyIu
+	 UNCOCivnMJ7geRolSR/o2Lmg4Hut0xUVLzUazLkI054CFXxkUcpH2HT32fBZgfV/bHNgm
+	 ElY3SqFLSOFhW1yomzbZBVOy3+xUXh1HeJpcqHROgSY9zTUCvzJTTGJae8njkxb9YkXqo
+	 xwtjEy/n4bSQTc001Xo0tf2EYUHK0or6ElD1ISAN2/InUDEhDfGGgbYbQIvqfIAMz8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544650;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544651;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=21OTBwmFGBDowCtzk3qFwOVLwnqg8x0kxsEEL2P0RrU=;
-	b=yZBOTfhFh4PUZLArOyGv6OcXj0ZTml71lKHPQdLo9oqSqm8zqsPi2NsaPRz+lBCHdfpk
-	 ACQExPbfq6BHvUczOe3HOx2tdrSqVyNKjEEK41TSawPm6aNNi15oq4CiVhEgDE5uUzXiz
-	 Wi96rr2tLCKylDhuzWgv6vPymnP2OuOjXSulHDxDXrrgJGWKRnzQij2d3DcXpQ3LSffCa
-	 cNoB9XGtQLbLGPxcW1qzcWOc3j/Nq24P11qPGjqxbJrrxfZY3oyCnL/qC+5rYlzAuot6C
-	 6KXtOq6GZeEWSJy5GreDQ+EHz6uuqLKUutV3kpMN45AzCuaqirqG8XQcC+iDHisRcfQ==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=wkWFZYCOfrxMoYYgpY3XL14pFNM8fpyVISk6XnVouDI=;
+	b=OkT/dH3OyWsGhNB3b0zPguvg/3iyj80eTi1q/QI8AETriuAndtWBpFB/UkyWuu51DXPQ
+	 7DOptsUHQasI0ys+/EibJ8GtCYBQumWoNY2ohb3HP8fi7Q5fPIBrEO5y2p9edQCkObpEG
+	 3uFQtGmlFIahFTBN4NDE7RE8ssNrLz9mUInqksY6G4sDHi7U4PlqGaH7NYnuP5r8Hw3hR
+	 YIj+mAVowAOcx8Bzx8jn4amFDy2Zf3mIIC+gn0is1/8deYlqE6vms6YLoKuKt3glzJnZN
+	 tX3blwuKILnrMN0sjlMeBuDy89eYp1f+g2z+s/bGlFRKSc2eMC58uC6WOdm5qVqFKlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eXSEmFKZ;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="FZIdrL/h";
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90394606A330
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 11:44:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90394606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B25F9606A69A
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 11:44:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B25F9606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eXSEmFKZ
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so40859775e9.3
-        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 03:44:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=FZIdrL/h
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd84544573so40973555e9.0
+        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 03:44:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798544647; x=1799149447; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=21OTBwmFGBDowCtzk3qFwOVLwnqg8x0kxsEEL2P0RrU=;
-        b=eXSEmFKZHtoTa6LsNofOno8V0NKGF1HjeI8hxw31HDYtpUjdreX4D9e55dPEo79001
-         zciWlZtHBsypuGXrTyv3dFCE6c5YTyVq2kwHaqZAaZ7FxrHZNzm0xMlCgx8vrktiCmYV
-         Wddzno0PviPigtfneZwt4mja+Hj0sW4BO0BhKESqAYv0Bhqj/lLaZVFwg+uCw/jRn2+j
-         QMGDQ0t5jXY4v2Xfzf0ON8UoD8nxvaFeky/ZtDqE87Bz9lV5YahjIcHc58JI9T/UmxVQ
-         5okPC5hjDrpDep1ck+WOCZmUWh3AgCWfgvFyc239q5006uwlB+Vn1Xq2ldaEU1vg7xsK
-         SZsg==
+        d=baylibre.com; s=google; t=1798544649; x=1799149449; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wkWFZYCOfrxMoYYgpY3XL14pFNM8fpyVISk6XnVouDI=;
+        b=FZIdrL/hp3gRYh8f5jRpRz8gTm17aIq7t/DcksWx3Sbt+31YBKktuTsdHKSD9Jz88h
+         ToR3iT820JsfZJLLtsaAIpQiHidMQu7G1ibEXGJrKmnnIm1WWAJwELkqfSx7ZSd2RBcl
+         2fqRv4P4YDZcqz7P6+1aLuPD8o9jlUdbJV21NRKgBpj1m5Ft1X74vYsn/BmWdjo3od0N
+         vnM0EqtaTfSf/1uKuy3JT38QpV07wFhzev+P1KjTo1XytXq5wyc+y6AFKYK0JNQoTFmS
+         IQScHhWrvckPaGPdxPG3fAJvXsiJZ57Fm4Qu92EK5dGfU4XAqSrcIQWB0KpVXHzWjaBz
+         wOoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798544647; x=1799149447;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=21OTBwmFGBDowCtzk3qFwOVLwnqg8x0kxsEEL2P0RrU=;
-        b=A3B4EvYv7LL8+5ZDTC7IRSOlqF10ZkWma1GyGs+4LBAKh0GxynJL0Z+b1eouRAxD9X
-         CYA+FG32ACb7w1G/Q33pvjw9x5nCftHY/1cs8uiT+se9OE3w3brUpRmHz3NEKgXpVmSu
-         KUe+RBS8VZ4y/ukFdEzYszdzbJEmv8SBLB5DyXlzW8wBd05QbfmuQO/kVg72imcUsRFK
-         2HLE9SWoXadoDLJ0UDahkQ61S9YzrDC0EDcDxKR1WvfpDVCp0ulfJmrjitZ2kClIG8r+
-         LqJIlLq8zmhTA5StHX3Uf2CckX7uh4pWKhQeryVp3PpZA+Lx3O0ZnJ0rvh3RrcJhSOfh
-         HLAg==
-X-Forwarded-Encrypted: i=1; AL+hErFEcIIKXpSftNrLTGjXbTzFsuAvcuJJ+Q4RKpgAxnvt12EKHSY4mKQcnCDt43at8ATe0XPHGjcerGr8@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8uA5yLZvTd3IZS+GIAvKmXoKZkRTzBanoIXIkzCMNnsQ6SGV5
-	R6Upepr8474HjE6CguHfwALW17Y1BuTYub8MSeGwP+QvJQIG9CfVUb1DQcD7gZ8prLU=
-X-Gm-Gg: AZFdTZdfcfNDQQsrsklgdzmBtbyGfF70E3oNZ/TFzxY2lIdvzN4U6GOrNc/H3FZuMAT
-	lepdl8pGEN+LEnOleHGZquJjPd0Tmy59/bwl06vEDiJtJKlgHqUe2/ClT8pWtfeOkULicLoTiXK
-	yYhRdepSHWmvAqeu7cEb0IuLmA4XmDP35Lt0uaNJG/q+jr7BZVVU3oHt/NYUSrAUD47uzsX2u+9
-	laHOZJLIcCE/mffbP/H8+jzVoACq9eN7WQNv2ubzCbLzdQi+vrGFsrw8Pi/783QiUd6KalN2F2k
-	oF5sgCBJfGuyJAosY/jxjZ7/7hYlNM3J6VE/aKa4MsfLIPCU+Yrg93WFWOtxzo5wqPFXMIrOGk/
-	pHrH2N71yjyX/kzGG2u7MEf/u4FakxEe/dnw1ObUavB+C79Wp0xe7gifn/ELoUC5tM6X+/QfDhh
-	Jcbs0RCsZDaM3yzql7XNA4HcJ+FgAv5/XjgTftgO4ILqYTQ7aq/54cmZu8/dimoQxdzrvAbKQSg
-	Z85OXox9df6ZmqWKTL/Aj4Lsp2VE0DdMGPlqa4vOdMTxdaKsH6fwO77Y+PA6COX/uvtK/+HGSWH
-	NtgVobwcCgkQ5CbjNrZQe5YyMXocbkmF4kLoQKjznfCpfhLuC+Rv9zK7z7ScA81VRLJAAmqa/st
-	3hsjQGpjtPGxF9WLPRkCL9NguxA/7sXJkVJpODYJadF4BaJLF9OryqJB3BbQAXZi8pXJpvlFiAf
-	PfRUk=
-X-Received: by 2002:a05:600d:2:b0:4a3:59c9:a754 with SMTP id 5b1f17b1804b1-4bdcf8b1a52mr267959885e9.22.1798544646899;
-        Tue, 29 Dec 2026 03:44:06 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798544649; x=1799149449;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wkWFZYCOfrxMoYYgpY3XL14pFNM8fpyVISk6XnVouDI=;
+        b=WlSVPSbEm91GtUiVg2lEwXr0GgP9feeAGryYbWNaP22oRqxafbe248Tg3Wo5A/ZRvD
+         6+87BORBGDtWR5C7StWghI8yzsVmz1hsLWeUmcAvf/F4tjUnvpE7RRe7oyTZeB3tGfdh
+         iUtHstQmR63EobbVC34p/Wms2yhL/gjA+A26kiN9+i+VqV2Hnitec6lqeVfhrYhku25F
+         Be24Ele8FQUF/r31YGFC4k5+D0eDASwxWGFxaoLsRQEq3UUiigxDBNlb1CXOQcQcLPh3
+         1V5CQPpr78I5szXDCWJBN3bJjJC2Ys07S0Rz6UivcikAdWYhUkiNdNxTm5VCRzKFO3Qb
+         ssUQ==
+X-Forwarded-Encrypted: i=1; AL+hErHzprAsBK5UiYQ3pac5i3SIVkCx+zACbDod6LwB/SeD+OBIHx5xrRnoCX9foqs6lprAbfDvR9MfL72c@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDw704xfQvL/X/j2XT5u4+TPrYy3w3NpvAZb3Ay7H582Vn9rIL
+	ZBrZdbvwHSrdkS1tzcM7HH+ORGBH+xvWJ/N+k2+StlEb7Var2yX85Rg/y0t9dnwK+XI=
+X-Gm-Gg: AZFdTZcj+cUTTTiQ1tX1rvMd9nQ0jkLWpVHjEcnUH3BqTKN8oNm5XNlWNYhfK7dAnYi
+	02UqJupzbH1aGKb5Ok9WjuBSe3ZSHStTqCLmp8PsTnldZwXGAOqiWmraCdAlPgOeraX/dT1krsI
+	gbaCPhTIMKzmdrIutNz37kNjk9GeI6UeYJFwfEwYzp/jNU6w3r13eV9XJ/bg6r1zCTHbtZmNuCp
+	QWhwpQxsCpezzB1yActHejO3OkW55TJIAdRHAansjcDozTzHKfRgD/vbaPxbcBhtdcd2giw4dd/
+	HsF+cfvLAFl9pDl2nckUecHCmQEBLqVjr0kBRXo+JZj1TzprQ8b78mM4JODj2fnJDi+AWrQDscX
+	00tVRp4/QQ//OCRq0g21+Wh/rziIBJBFpYUorX7ADTSLl6XXHgXnhmxtkwAbQ1/bUp1134T/njJ
+	7CSZt3+M5lktjVb4xybyFwEFYixqkZLMtv0+2v2tW3Pk+8iNtGttX+4kPY+c1l0zJEYi8EYTPKd
+	A2B/ogn59xQPDuPOaSkf03UHrbkRJRmTlrw6KWxNkLhVek5/VP8ZOD/3Od47H85Gsy7Q5IhYHdP
+	T5UwTE8C6Pz7wA8PTmoC1SNwl0DX6L1V3ykXxXdb9I1da5nwh6awj6dDP4OMoDcQ3XlEJSo0Xm+
+	DLJX9SrGnLYOG1QtLBYxM1OJmK0qd87RcRFZWq6z1zyC/E8uXWhgIkzpu8A==
+X-Received: by 2002:a05:600c:4f06:b0:4bb:f74e:eafc with SMTP id 5b1f17b1804b1-4bdcf8bed1fmr367206645e9.31.1798544648848;
+        Tue, 29 Dec 2026 03:44:08 -0800 (PST)
 Received: from macbook.tail959722.ts.net (host-95-246-144-141.retail.telecomitalia.it. [95.246.144.141])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm775495545e9.9.2026.12.29.03.44.05
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm775495545e9.9.2026.12.29.03.44.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:44:06 -0800 (PST)
+        Tue, 29 Dec 2026 03:44:08 -0800 (PST)
 From: Carlo Caione <ccaione@baylibre.com>
-Subject: [PATCH 0/2] Add Amlogic S7 audio clock controller
-Date: Tue, 29 Dec 2026 12:44:03 +0100
-Message-Id: <20261229-s7-audio-clk-v1-0-3e46e97f5e82@baylibre.com>
+Date: Tue, 29 Dec 2026 12:44:05 +0100
+Subject: [PATCH 2/2] clk: amlogic: axg-audio: Add S7 support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,10 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQqDMBBG4avIrB0wEWLxKsWFJn/r1KIloyKId
- zfV5bd4bydFFCjV2U4Rq6hMY4LJM/J9O77BEpLJFtYZaxxrxe0SZGL/Hdh1D4cAW/gSlJJfxEu
- 2a/dsbuvSfeDn/4OO4wTvrD6+cAAAAA==
-X-Change-ID: 20261216-s7-audio-clk-6b86ede20c3e
+Message-Id: <20261229-s7-audio-clk-v1-2-3e46e97f5e82@baylibre.com>
+References: <20261229-s7-audio-clk-v1-0-3e46e97f5e82@baylibre.com>
+In-Reply-To: <20261229-s7-audio-clk-v1-0-3e46e97f5e82@baylibre.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
  Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>, 
@@ -112,26 +110,177 @@ Cc: Chuan Liu <chuan.liu@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
  Carlo Caione <ccaione@baylibre.com>
 X-Mailer: b4 0.16.0
 
-This series adds the audio clock controller of the Amlogic S7 SoC
-family (S905Y5, S805X3).
-
-It derives from the S4 one, without the clocks of the blocks S7 lacks
-(PDM, eARC RX and a few others) and without the audio top clock
+The S7 audio clock controller is a reduced S4 one: several audio blocks
+are gone, along with their clocks. It also has no audio top clock
 selection: its gates run from the bus clock, as on AXG and G12A.
 
----
-Carlo Caione (2):
-      dt-bindings: clock: meson: Add S7 audio clock controller
-      clk: amlogic: axg-audio: Add S7 support
+Add the S7 clocks so that the S7 audio devices can get their clocks.
 
- .../bindings/clock/amlogic,axg-audio-clkc.yaml     |   3 +
- drivers/clk/meson/axg-audio.c                      | 134 +++++++++++++++++++++
- 2 files changed, 137 insertions(+)
+Signed-off-by: Carlo Caione <ccaione@baylibre.com>
 ---
-base-commit: a4b9f7723cd96be08908ebf3928efe5c3a835884
-change-id: 20261216-s7-audio-clk-6b86ede20c3e
+ drivers/clk/meson/axg-audio.c | 134 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 134 insertions(+)
 
-Best regards,
---  
-Carlo Caione <ccaione@baylibre.com>
+diff --git a/drivers/clk/meson/axg-audio.c b/drivers/clk/meson/axg-audio.c
+index ab8c05b0509e..66b465eb32ba 100644
+--- a/drivers/clk/meson/axg-audio.c
++++ b/drivers/clk/meson/axg-audio.c
+@@ -1303,6 +1303,128 @@ static struct clk_hw *s4_audio_hw_clks[] = {
+ 	[AUD_CLKID_EARCRX_DMAC]		= &sm1_earcrx_dmac_clk.hw,
+ };
+ 
++/*
++ * Array of all S7 clocks provided by this provider
++ * The input clocks of the controller will be populated at runtime
++ */
++static struct clk_hw *s7_audio_hw_clks[] = {
++	[AUD_CLKID_DDR_ARB]		= &ddr_arb.hw,
++	[AUD_CLKID_TDMIN_A]		= &tdmin_a.hw,
++	[AUD_CLKID_TDMOUT_A]		= &tdmout_a.hw,
++	[AUD_CLKID_TDMOUT_B]		= &tdmout_b.hw,
++	[AUD_CLKID_TDMOUT_C]		= &tdmout_c.hw,
++	[AUD_CLKID_FRDDR_A]		= &frddr_a.hw,
++	[AUD_CLKID_FRDDR_B]		= &frddr_b.hw,
++	[AUD_CLKID_FRDDR_C]		= &frddr_c.hw,
++	[AUD_CLKID_TODDR_A]		= &toddr_a.hw,
++	[AUD_CLKID_TODDR_B]		= &toddr_b.hw,
++	[AUD_CLKID_SPDIFIN]		= &spdifin.hw,
++	[AUD_CLKID_SPDIFOUT]		= &spdifout.hw,
++	[AUD_CLKID_SPDIFOUT_B]		= &spdifout_b.hw,
++	[AUD_CLKID_MST_A_MCLK_SEL]	= &sm1_mst_a_mclk_sel.hw,
++	[AUD_CLKID_MST_B_MCLK_SEL]	= &sm1_mst_b_mclk_sel.hw,
++	[AUD_CLKID_MST_C_MCLK_SEL]	= &sm1_mst_c_mclk_sel.hw,
++	[AUD_CLKID_MST_D_MCLK_SEL]	= &sm1_mst_d_mclk_sel.hw,
++	[AUD_CLKID_MST_E_MCLK_SEL]	= &sm1_mst_e_mclk_sel.hw,
++	[AUD_CLKID_MST_F_MCLK_SEL]	= &sm1_mst_f_mclk_sel.hw,
++	[AUD_CLKID_MST_A_MCLK_DIV]	= &sm1_mst_a_mclk_div.hw,
++	[AUD_CLKID_MST_B_MCLK_DIV]	= &sm1_mst_b_mclk_div.hw,
++	[AUD_CLKID_MST_C_MCLK_DIV]	= &sm1_mst_c_mclk_div.hw,
++	[AUD_CLKID_MST_D_MCLK_DIV]	= &sm1_mst_d_mclk_div.hw,
++	[AUD_CLKID_MST_E_MCLK_DIV]	= &sm1_mst_e_mclk_div.hw,
++	[AUD_CLKID_MST_F_MCLK_DIV]	= &sm1_mst_f_mclk_div.hw,
++	[AUD_CLKID_MST_A_MCLK]		= &sm1_mst_a_mclk.hw,
++	[AUD_CLKID_MST_B_MCLK]		= &sm1_mst_b_mclk.hw,
++	[AUD_CLKID_MST_C_MCLK]		= &sm1_mst_c_mclk.hw,
++	[AUD_CLKID_MST_D_MCLK]		= &sm1_mst_d_mclk.hw,
++	[AUD_CLKID_MST_E_MCLK]		= &sm1_mst_e_mclk.hw,
++	[AUD_CLKID_MST_F_MCLK]		= &sm1_mst_f_mclk.hw,
++	[AUD_CLKID_SPDIFOUT_CLK_SEL]	= &spdifout_clk_sel.hw,
++	[AUD_CLKID_SPDIFOUT_CLK_DIV]	= &spdifout_clk_div.hw,
++	[AUD_CLKID_SPDIFOUT_CLK]	= &spdifout_clk.hw,
++	[AUD_CLKID_SPDIFOUT_B_CLK_SEL]	= &spdifout_b_clk_sel.hw,
++	[AUD_CLKID_SPDIFOUT_B_CLK_DIV]	= &spdifout_b_clk_div.hw,
++	[AUD_CLKID_SPDIFOUT_B_CLK]	= &spdifout_b_clk.hw,
++	[AUD_CLKID_SPDIFIN_CLK_SEL]	= &spdifin_clk_sel.hw,
++	[AUD_CLKID_SPDIFIN_CLK_DIV]	= &spdifin_clk_div.hw,
++	[AUD_CLKID_SPDIFIN_CLK]		= &spdifin_clk.hw,
++	[AUD_CLKID_MST_A_SCLK_PRE_EN]	= &mst_a_sclk_pre_en.hw,
++	[AUD_CLKID_MST_B_SCLK_PRE_EN]	= &mst_b_sclk_pre_en.hw,
++	[AUD_CLKID_MST_C_SCLK_PRE_EN]	= &mst_c_sclk_pre_en.hw,
++	[AUD_CLKID_MST_D_SCLK_PRE_EN]	= &mst_d_sclk_pre_en.hw,
++	[AUD_CLKID_MST_E_SCLK_PRE_EN]	= &mst_e_sclk_pre_en.hw,
++	[AUD_CLKID_MST_F_SCLK_PRE_EN]	= &mst_f_sclk_pre_en.hw,
++	[AUD_CLKID_MST_A_SCLK_DIV]	= &mst_a_sclk_div.hw,
++	[AUD_CLKID_MST_B_SCLK_DIV]	= &mst_b_sclk_div.hw,
++	[AUD_CLKID_MST_C_SCLK_DIV]	= &mst_c_sclk_div.hw,
++	[AUD_CLKID_MST_D_SCLK_DIV]	= &mst_d_sclk_div.hw,
++	[AUD_CLKID_MST_E_SCLK_DIV]	= &mst_e_sclk_div.hw,
++	[AUD_CLKID_MST_F_SCLK_DIV]	= &mst_f_sclk_div.hw,
++	[AUD_CLKID_MST_A_SCLK_POST_EN]	= &mst_a_sclk_post_en.hw,
++	[AUD_CLKID_MST_B_SCLK_POST_EN]	= &mst_b_sclk_post_en.hw,
++	[AUD_CLKID_MST_C_SCLK_POST_EN]	= &mst_c_sclk_post_en.hw,
++	[AUD_CLKID_MST_D_SCLK_POST_EN]	= &mst_d_sclk_post_en.hw,
++	[AUD_CLKID_MST_E_SCLK_POST_EN]	= &mst_e_sclk_post_en.hw,
++	[AUD_CLKID_MST_F_SCLK_POST_EN]	= &mst_f_sclk_post_en.hw,
++	[AUD_CLKID_MST_A_SCLK]		= &mst_a_sclk.hw,
++	[AUD_CLKID_MST_B_SCLK]		= &mst_b_sclk.hw,
++	[AUD_CLKID_MST_C_SCLK]		= &mst_c_sclk.hw,
++	[AUD_CLKID_MST_D_SCLK]		= &mst_d_sclk.hw,
++	[AUD_CLKID_MST_E_SCLK]		= &mst_e_sclk.hw,
++	[AUD_CLKID_MST_F_SCLK]		= &mst_f_sclk.hw,
++	[AUD_CLKID_MST_A_LRCLK_DIV]	= &mst_a_lrclk_div.hw,
++	[AUD_CLKID_MST_B_LRCLK_DIV]	= &mst_b_lrclk_div.hw,
++	[AUD_CLKID_MST_C_LRCLK_DIV]	= &mst_c_lrclk_div.hw,
++	[AUD_CLKID_MST_D_LRCLK_DIV]	= &mst_d_lrclk_div.hw,
++	[AUD_CLKID_MST_E_LRCLK_DIV]	= &mst_e_lrclk_div.hw,
++	[AUD_CLKID_MST_F_LRCLK_DIV]	= &mst_f_lrclk_div.hw,
++	[AUD_CLKID_MST_A_LRCLK]		= &mst_a_lrclk.hw,
++	[AUD_CLKID_MST_B_LRCLK]		= &mst_b_lrclk.hw,
++	[AUD_CLKID_MST_C_LRCLK]		= &mst_c_lrclk.hw,
++	[AUD_CLKID_MST_D_LRCLK]		= &mst_d_lrclk.hw,
++	[AUD_CLKID_MST_E_LRCLK]		= &mst_e_lrclk.hw,
++	[AUD_CLKID_MST_F_LRCLK]		= &mst_f_lrclk.hw,
++	[AUD_CLKID_TDMIN_A_SCLK_SEL]	= &tdmin_a_sclk_sel.hw,
++	[AUD_CLKID_TDMIN_B_SCLK_SEL]	= &tdmin_b_sclk_sel.hw,
++	[AUD_CLKID_TDMIN_C_SCLK_SEL]	= &tdmin_c_sclk_sel.hw,
++	[AUD_CLKID_TDMIN_LB_SCLK_SEL]	= &tdmin_lb_sclk_sel.hw,
++	[AUD_CLKID_TDMOUT_A_SCLK_SEL]	= &tdmout_a_sclk_sel.hw,
++	[AUD_CLKID_TDMOUT_B_SCLK_SEL]	= &tdmout_b_sclk_sel.hw,
++	[AUD_CLKID_TDMOUT_C_SCLK_SEL]	= &tdmout_c_sclk_sel.hw,
++	[AUD_CLKID_TDMIN_A_SCLK_PRE_EN]	= &tdmin_a_sclk_pre_en.hw,
++	[AUD_CLKID_TDMIN_B_SCLK_PRE_EN]	= &tdmin_b_sclk_pre_en.hw,
++	[AUD_CLKID_TDMIN_C_SCLK_PRE_EN]	= &tdmin_c_sclk_pre_en.hw,
++	[AUD_CLKID_TDMIN_LB_SCLK_PRE_EN] = &tdmin_lb_sclk_pre_en.hw,
++	[AUD_CLKID_TDMOUT_A_SCLK_PRE_EN] = &tdmout_a_sclk_pre_en.hw,
++	[AUD_CLKID_TDMOUT_B_SCLK_PRE_EN] = &tdmout_b_sclk_pre_en.hw,
++	[AUD_CLKID_TDMOUT_C_SCLK_PRE_EN] = &tdmout_c_sclk_pre_en.hw,
++	[AUD_CLKID_TDMIN_A_SCLK_POST_EN] = &tdmin_a_sclk_post_en.hw,
++	[AUD_CLKID_TDMIN_B_SCLK_POST_EN] = &tdmin_b_sclk_post_en.hw,
++	[AUD_CLKID_TDMIN_C_SCLK_POST_EN] = &tdmin_c_sclk_post_en.hw,
++	[AUD_CLKID_TDMIN_LB_SCLK_POST_EN] = &tdmin_lb_sclk_post_en.hw,
++	[AUD_CLKID_TDMOUT_A_SCLK_POST_EN] = &tdmout_a_sclk_post_en.hw,
++	[AUD_CLKID_TDMOUT_B_SCLK_POST_EN] = &tdmout_b_sclk_post_en.hw,
++	[AUD_CLKID_TDMOUT_C_SCLK_POST_EN] = &tdmout_c_sclk_post_en.hw,
++	[AUD_CLKID_TDMIN_A_SCLK]	= &tdmin_a_sclk.hw,
++	[AUD_CLKID_TDMIN_B_SCLK]	= &tdmin_b_sclk.hw,
++	[AUD_CLKID_TDMIN_C_SCLK]	= &tdmin_c_sclk.hw,
++	[AUD_CLKID_TDMIN_LB_SCLK]	= &tdmin_lb_sclk.hw,
++	[AUD_CLKID_TDMOUT_A_SCLK]	= &g12a_tdmout_a_sclk.hw,
++	[AUD_CLKID_TDMOUT_B_SCLK]	= &g12a_tdmout_b_sclk.hw,
++	[AUD_CLKID_TDMOUT_C_SCLK]	= &g12a_tdmout_c_sclk.hw,
++	[AUD_CLKID_TDMIN_A_LRCLK]	= &tdmin_a_lrclk.hw,
++	[AUD_CLKID_TDMIN_B_LRCLK]	= &tdmin_b_lrclk.hw,
++	[AUD_CLKID_TDMIN_C_LRCLK]	= &tdmin_c_lrclk.hw,
++	[AUD_CLKID_TDMIN_LB_LRCLK]	= &tdmin_lb_lrclk.hw,
++	[AUD_CLKID_TDMOUT_A_LRCLK]	= &tdmout_a_lrclk.hw,
++	[AUD_CLKID_TDMOUT_B_LRCLK]	= &tdmout_b_lrclk.hw,
++	[AUD_CLKID_TDMOUT_C_LRCLK]	= &tdmout_c_lrclk.hw,
++	[AUD_CLKID_TOP]			= &axg_aud_top,
++	[AUD_CLKID_LOCKER]		= &locker.hw,
++	/* EN1 bit 0 is reserved in the datasheet, but it gates FRDDR D */
++	[AUD_CLKID_FRDDR_D]		= &frddr_d.hw,
++};
++
+ /*
+  * Array of all SM1 clocks provided by this provider
+  * The input clocks of the controller will be populated at runtime
+@@ -1572,6 +1694,15 @@ static const struct audioclk_data s4_audioclk_data = {
+ 	.max_register = AUDIO_EARCRX_DMAC_CLK_CTRL,
+ };
+ 
++static const struct audioclk_data s7_audioclk_data = {
++	.hw_clks = {
++		.hws = s7_audio_hw_clks,
++		.num = ARRAY_SIZE(s7_audio_hw_clks),
++	},
++	.rst_drvname = "rst-sm1",
++	.max_register = AUDIO_CLK_SPDIFOUT_B_CTRL,
++};
++
+ static const struct audioclk_data sm1_audioclk_data = {
+ 	.hw_clks = {
+ 		.hws = sm1_audio_hw_clks,
+@@ -1591,6 +1722,9 @@ static const struct of_device_id clkc_match_table[] = {
+ 	}, {
+ 		.compatible = "amlogic,s4-audio-clkc",
+ 		.data = &s4_audioclk_data
++	}, {
++		.compatible = "amlogic,s7-audio-clkc",
++		.data = &s7_audioclk_data
+ 	}, {
+ 		.compatible = "amlogic,sm1-audio-clkc",
+ 		.data = &sm1_audioclk_data
+
+-- 
+2.56.1
 
