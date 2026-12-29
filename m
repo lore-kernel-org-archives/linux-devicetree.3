@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549205;
-	b=R69aUzI+b76ucBNNwT/SUgdKVQF4PgRMYgMM5vNEgZKjmLG7qNdvdE2L+7fkwuuNUQPA
-	 mFuDjVwNu99PhtVno3uWo6h530eDgSy0mekTuSoyg0ocYr2Xe4Aeji7TgTg3Cu4hj+fbe
-	 YOWqzqmiVlgF7GzuqCk/v15LEMY0zOkgV3VLq5JIiLZp1XWD28othq9F2phIVUKnDQS3e
-	 QV7Yay76MRQkwNZgX4ySUCatfDsNekjyyrcwhcsoC9Gi34eGeBio+0wfj4sStMcPrbPQM
-	 vErajjqIfjPTEj9N7PzLr+qvEGW/cBuaityh+c/ORMBBvVN9ANjN3k+z5S4i7XiWxIQ==
+	t=1798549276;
+	b=wA2rt6BdH4Gc3ocl6QDKGPTWBo0kY1YBLoxR2VbQtK6csWjHnjlHaaID+YmAYWd6gMtY
+	 EQA3zyBNlued3g6FuHn2XYLEeDJ4vURULN2OaezEDuESgi8NxVHZhAjcFWumY1ZVT6/I6
+	 EvxQYi3BeLkMCPPTCeKfdM+SkLvzlOkF3wss8qjlBZ/TicvUOZrVoWU3uh6I+D3uMgSjv
+	 UF+be1kNzfvlNngnxS90i/GUpv3zUpjRKJHwOy9D+vD5M3OWBAl8SozXbqfKblR77i7G+
+	 zlrlR8LqXGwlr0oCjMMF9YT+lBklGdCpvRGVQ+9Tswh/QM5n69Jnl4jPY+Xate74Ggw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549276;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=hNcWZCCDgx5yiUpT8MKOCmejcomxf/MXECb3rq8UA/o=;
-	b=04YtzvDFUvorhR+YiR73oO8dWvgksE+EP4PDdJClg4+rYZrPYxbY9gcoApYA7qir7Bdp
-	 bN+9KO6S/lzjQM53STfkf57qiK7/eyvIUrO+LVKn+QdNkVnt89Jg5H9xCiTcbn5gPYx7m
-	 Fv1oJuGdVE3FM1xv2HmKd4eI2rHHkinSOdPG16VjhuVHBK/EafUpfbe9InbraADNGuy4q
-	 X5zV7L3tzohR19ioQyG05pe9rD60LJmRND61MpiEF6WHZn8jIzPiKDL+C7lsS5VIqv9sK
-	 DdohMPSB3ZWJWvB443m8xPdh+lDXt/KBh4KffczZMzbytCm/8ghUx0th4xzZM6xDQBg==
+	bh=KtUUL33GsgjZGBtLM7qZXIE9IFWECgoTtqw2HbBGT8c=;
+	b=EPY207XvvNnGcz+fOjOVVSow4VR6yqxyGG1rlC42htL5E7Xxhn3x5k/ggVCihxGkR62e
+	 RblhCCzHvdGLWtOmsj6jZSftGVGJ0kdGAIEbP8JvfMfIHUfzgo5bHGhKrfNuSJ529DPao
+	 /5bGL5N7TDVtDcAnsxQ+NqlX3ZPxruDtuiCBD4/byx02sfjJ46z2MU1HYd1dKr/pW3z54
+	 OF6jM8RQ8W03mExOBYO8+oOS9DWpBsTtSvO/nedw+vkD0++fzZ/DFGtMXm17atI5yC1sr
+	 m9qB323Urxuz188M/25LQLk9gu2ggnrRHJ956F+QeAcfayg0FnBaf5ORIe0VE801VEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOkS+DdJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRq0SDNJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E72F606A31F;
-	Tue, 29 Dec 2026 13:00:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 508A4606A31F;
+	Tue, 29 Dec 2026 13:01:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOkS+DdJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B51911F000E4;
-	Tue, 29 Dec 2026 12:59:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRq0SDNJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 449EE1F000E7;
+	Tue, 29 Dec 2026 13:01:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798549205;
-	bh=hNcWZCCDgx5yiUpT8MKOCmejcomxf/MXECb3rq8UA/o=;
+	s=k20260515; t=1798549275;
+	bh=KtUUL33GsgjZGBtLM7qZXIE9IFWECgoTtqw2HbBGT8c=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cOkS+DdJ32/cezfe2J2l9vuCy2C96dLiFnjpC8KVAy+5X3Bo2HGkV86CzoGs3SuGH
-	 gSQkNSeG/0uLl+ErCj+bLMSkWzxNX+H05IiXB414yQUK4oQ4RdJCyLE+Lsru3MhUdM
-	 KTyh2+45jttlwGu7NsH7WyfdehGrm3R9IegmbYQ4tcjHgxYUMAPLf46yR2bpWnSVG5
-	 JB1ovDoaRNL/peE1x1LXCMS5YFR+zjGEtildUKleg+YZgUISN2SAd5IgJv145kFaRq
-	 OS0tb0KW/bBmqDLpokBZP/CZ1maQbTtqwD7CT1sUw5OC3uSsqSS1hPMNV8FnA6l4Aj
-	 AiDBJ//hrhztg==
-Message-ID: <553dce41-ffd4-440b-a353-8e718e2b59ba@kernel.org>
-Date: Tue, 29 Dec 2026 13:59:56 +0100
+	b=ZRq0SDNJG4ASTZBnaj7kmZoFtPwR07hmY6AW3IuML3uZysHUTMPufv6zKmoxnMiBS
+	 yImsjgC6ASfZUIComGeLaiOc++6tMMoSe4oXyHvR2eVkc87wpVLfvoUbCmO/shEgO2
+	 LaKwqftUL2A/KZ7fv4AwvJe9xXv1aDq7Uil/vsjAwrg87l+ueM8gelzcxxmqvaZRu1
+	 9MSp9uTOtWwlbpjdO6Z1LgyB84XnGC8bdJyiZsZhtNl20dCV3PKZjBtO/61FrV3yOv
+	 tE39yQLU1jcfywijBSEUc+M5rcxT9pvq30krx3x8O6g76DjFpRQKdzWq4oPX6IZkzd
+	 N1Lgk0CSKwkhg==
+Message-ID: <39d05f3b-1954-4a32-beda-38bf04841e67@kernel.org>
+Date: Tue, 29 Dec 2026 14:01:00 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,24 +52,29 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [Letux-kernel] [PATCH 1/2] dt-bindings: clock: fix indentation of
- constants for ingenic, jz4780-cgu
-To: "H. Nikolaus Schaller" <hns@goldelico.com>
-Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, devicetree@vger.kernel.org,
- Stephen Boyd <sboyd@kernel.org>, linux-mips@vger.kernel.org,
- Paul Cercueil <paul@crapouillou.net>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, linux-clk@vger.kernel.org,
- Discussions about the Letux Kernel <letux-kernel@openphoenux.org>
-References: <cover.1796745379.git.hns@goldelico.com>
- <1a80f89b9697cf188bde2909312d45c372ab0bc3.1796745379.git.hns@goldelico.com>
- <20261221-simple-teal-capybara-4aa084@quoll>
- <C06A4434-BCD7-49AF-BA0D-FAC564EF704F@goldelico.com>
- <721de0b2-6498-4af4-9018-cc341fdf28d6@kernel.org>
- <792D1FE7-8527-4AA1-8FFA-79BD07B3DF70@goldelico.com>
- <537FD691-8304-4C6F-9F24-6DCA3D83A8C8@goldelico.com>
- <49871786-C57D-4A7C-81CB-0C702F22B720@goldelico.com>
+Subject: Re: [PATCH v2 01/11] dt-bindings: display: panel: Add panel for Epson
+ Moverio BT-200
+To: Andreas Kemnade <andreas@kemnade.info>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Andrzej Hajda <andrzej.hajda@intel.com>,
+ Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Marek Vasut <marex@denx.de>,
+ Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>,
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+ hns@goldelico.com, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+ <20261228-b2-panel-via-bridge-v2-1-d33db8c0c0b5@kemnade.info>
+ <20261229-hairy-blue-seagull-af8556@quoll>
+ <20261229104013.1f715b7b@kemnade.info>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -115,22 +120,37 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <49871786-C57D-4A7C-81CB-0C702F22B720@goldelico.com>
+In-Reply-To: <20261229104013.1f715b7b@kemnade.info>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 29/12/2026 11:18, H. Nikolaus Schaller wrote:
->> This shows that the values of LCD0PIXCLK, LCD1PIXCLK and EXCLK_DIV512 start at column 33, whereas all other clock IDs start at column 41.
->>
->> The patch adds the missing tabs so that all 75 clock IDs are consistently aligned at column 41.
->>
->> So the misalignment is indeed present in the original source, independently of how the web frontends or text editors render it,
->> and should be fixed.
+On 29/12/2026 10:40, Andreas Kemnade wrote:
+> On Tue, 29 Dec 2026 09:23:38 +0100
+> Krzysztof Kozlowski <krzk@kernel.org> wrote:
 > 
-> What is the status of this patch? Is the explanation now sufficient about what I have fixed in the indentation of constants for ingenic, jz4780-cgu?
->
-No, explanation in commit msg is not sufficient. It tells nothing about
-what is being fixed. I already asked for that...
+>> On Mon, Dec 28, 2026 at 12:09:54PM +0100, Andreas Kemnade wrote:
+>>> The Epson Moverio BT200 has two DPI panels with SPI control
+>>> input in its glasses. The chip is unknown and not feasible to
+>>> non-destructively find out more, so just add a more generic
+>>> compatible.
+>>>
+>>> Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+>>> ---
+>>>  .../bindings/display/panel/epson,panel-bt200.yaml  | 52 ++++++++++++++++++++++
+>>>  1 file changed, 52 insertions(+)
+>>>   
+>>
+>> Feedback from Sashiko looks reasonable and I do not see it being
+>> responded to. Dropping from DT Patchwork.
+>>
+> What do you expect? A new patch series within hours? A mail "I will change it"
+> within hours? I will send mails if I think something is questionable. and
+> include changes done in the cover letter?
+
+Sorry, it was just a template answer, of which indeed the "do not see
+... " is not applicable. Goal was just to let you know the status in DT
+patchwork.
+
 
 Best regards,
 Krzysztof
