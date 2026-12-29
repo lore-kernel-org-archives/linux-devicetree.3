@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798525879;
-	b=X467Ngn9StqGlA/b4SkJ/i1X7rsrInIwLnAzL/IFqqZVrd9SuVWcNus+7rfXg0HR8dig
-	 BBrQtWiFKH3Ybe3FFBRjloNzlZx6RcVV4Ugnzyn5jgaKR783VcgnZ4j+SH5yX0mAdgq+1
-	 ZaG1Rp4p8ZFxksJ7IveIM9GebuHcPx1Q/bYGKgVt7T5TCVErve3GZnml6wI5bHdeuHaDG
-	 7Y/FXIXonLkT177MkklJKm/8o7A7TCIsK0pha2X3vBv7P6jcpP9l2vNPIL0Ox+UtxPd7R
-	 +BV5d18Zqona1RKiuuuM7B+bEECk/m1rmOfiTMSLoKxZGOVaNBXltPPdPKXfdGqTTEQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798525879;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798526307;
+	b=C5nD9EbKFVan98NtPaLvc4LyhGSdhV6hJ6f6yYVlo/QkgSGNbU5KCn5uAVBB/9+lAUv/
+	 rxpLAA4TJuP+uJqZpVDsuuqeNH5VhIzE+GPtvMUF06Z/VI30tzfYTKbqZZgwICnOc1DN0
+	 xcBz8lzcbo/eTQeNJ3SaTSpPiFh/WLAuuel4aOXjkp2jiK1dyp260YKMBrplS7R/YfQkO
+	 aIlqRuaCVcExKc1xWwyhYS84vdmfwUS2SONVeoHstjDUaMruB+XRtUONyBm9e5QGT3PVC
+	 2dUUcw+pUlV5jPO8zWc+SGQFSCby8UXI2rQIXW2iAANQkxu2RkOCFge0K80vo4dlZeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526307;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Th5yIdzww7GRLymwQALb95AYm0p8VxMeSiusBKZ2rho=;
-	b=q88WxUISNZApYHyI5fbHT5SvlzLbiZ/vlWXwc1w0zlTpqEzbCA37q/qLFwZm1HTo5wQy
-	 /4FZ5j9WzYdpmiazrcqxgqktBUGyYli6ozcYb7IH4BvlAZKy6SxFx4dw0TVPq43gFKfsw
-	 3ybu0QfhS/pgRzqBNwNtwXoAuJn+zfsi/AiI9ELKUnGONS81r8dUiyY2OTpjfsGfxgrDL
-	 nH8iLefS7lrjraUVLmbRWvqcYcIQiJOYVGB4RwOauoikd88PZ3ijX6+JAmn4kFqk8QYom
-	 O8o2Vxypuqa9Dlkk3Ae+BmhhPaE73MTwjSnkn4n5JXcC2ud3Dov0QK6wuYjIuvNM3pQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s0tywOeF;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WcJtC/t/SkzehX0fv8mm5y3NvzT96KbUtIgpz//Ati4=;
+	b=xR8XsJl5N9EpVgxGQZtO9cWzC0M8H5EjsC5zq9AWf6tme6ELRUj3p6MbYCXUFTJmxr0i
+	 8f/aRUmZYsnAYEax6oZ6EkUvhPWA6pn7Vu9hHwgAThC7zL2I+v/vpNGTfdQetuzNfCasJ
+	 SoHZNotDWpCCxMnTQrvIMBN4vRK0GycJdmDnyVFxC7ijfcuRiAZ8jjpk0OPdg4f6pTqlk
+	 oeoMWS9QfR+1BTOUUCQjhNQpfWqj5qMPJIiyFjxcPJJ7W8ZXNijFxX9mH0onQgF47ibuf
+	 btFKiEct6Ff4H1B2fPbsAgSu0d21V7oJCx0wEnx9ddo8zUw2CPJftuRTA+w/x7K9gKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s4b+nssM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D922606A31F
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 06:31:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D922606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9383D606A31F
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 06:38:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9383D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s0tywOeF
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b6202bd026so1889748c88.0
-        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 22:31:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s4b+nssM
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3c574cc21ffso24417101fa.0
+        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 22:38:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798526305; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Dl03xH0MmWYUCG/M0qaBrS5D4hjTU8UoTdGID4Y9muXT/8nHJ6tKk/wI6k1tdRYS4r
+         WwMzZg18nPlIwTjh5DrrpinjkS+TZP7n0j8lA4CK70zIygr8ALISQvsN973x2pE/uQhV
+         uCaRNd/orZZleDIH7m+sUlCMfFXtPg3R74E1qKI+0u3oXch2NonBGGYMq9l6972KGiVG
+         JKCpBpj9AAuKXIzoGfaHDOqAsnECVR+2RRZc4UWPEqRVWyR5OrXuI3GZHlSXU2abkvIf
+         IM73imDezXxRZOPQCjaVWRcIhol+SyfqHNiHPD+KHOJVKc5uqbmDX6DOJ2CCCYCiZ6Ae
+         Vckg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WcJtC/t/SkzehX0fv8mm5y3NvzT96KbUtIgpz//Ati4=;
+        fh=cSo6vXiaXqrha/p2DQIgEo9YYcwDMYvSaeFTFUOsMpY=;
+        b=c1TWLJ4N++lEOfHDa/2Y0cyvzw6RUEQJQp+bb6nXWGIUfRf4XKr53GCTlumrWwVa8B
+         zL7NInJneV32eg/Po6+ZOLWPfzr/3W6IxTe/UH4VYt+wemS0WLg/dPrqupc2CQxqPcC1
+         EiK7xDXM6LxoprFfEPEG33fVYe5QCVxh+FLvclVi2kiIJe/Vvp3mOFOrnJ8ahip8dGv1
+         DjltYfsm/ICQbxjE2EHPgx7uo2skjbKfB1idXjOHEvbSDmjnFG0U2Fy/qmCha+uUirE+
+         lE8MWDccHl30+koTu2HiCv92ioaK+yK7VJPmduZljioCZX/AEubr1BC8kfworr40AQKr
+         IQ9Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798525877; x=1799130677; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798526305; x=1799131105; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Th5yIdzww7GRLymwQALb95AYm0p8VxMeSiusBKZ2rho=;
-        b=s0tywOeFgM4Y0tgM18FRH91P/AAzaPj3yD+WJMLfLvCcCWGvj9gn26O5+3rdkWJXg/
-         7c1MMW2q+lY46SwOOPoNEWdH0l6RcJjTQ2UGhNw+FRtePKBB7WeWq54E4JDp+zNITPNv
-         46ALP0KBmEC/Yn38TiNoEO/WFY+WAX9XzpMBDoflXBpPVuOYR/8MM3T+OmCv7t00m189
-         Q/qbldCSDSgNGmfhHs1sjsJY4kY0gHlW6NT5Gb9LlzCZfdyGdNRdR7w5mh0y31uFklin
-         /1to5NfphKbqfiMuIqi5mA1FgwwQvVKpic1ysxcwacIiaPvyhOvvXQ6ckMvgV6tQgo93
-         pmRA==
+        bh=WcJtC/t/SkzehX0fv8mm5y3NvzT96KbUtIgpz//Ati4=;
+        b=s4b+nssMDYcwQ3alNpg3qfR8x1AxdTo9dd+Hg30GxWEiMtBCC1J5O6QsF+FQcOYyxr
+         Av6mSvtBfYT+r48Ya6Dw5z1sNFAEkutQhAcdlX++o7M9QsMmlAbZZhxUi203NTf5eAFi
+         kg7mYFFqi16ll0f349TDDwBC2L6p8y+iYOnYAEwWjO09H0TWnPgwBhITPcMeNwKlMV19
+         62ecuw/3Jzx6KrFYZqBp+5Jqe5NnwPeAdF1Rf2HqeLMYVQe+qTeoYqQ7f9tcCW55aaUe
+         0pcT/LiiO7I9qt9vEV7ZTYVovBnY/8igMN8owpGnFVeMzge9r2OWg7CLaAH1Vs8BtIRS
+         6cpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798525877; x=1799130677;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1798526305; x=1799131105;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Th5yIdzww7GRLymwQALb95AYm0p8VxMeSiusBKZ2rho=;
-        b=hdrGEdXo/ZXRumV3v47mC3o8iC3/1wsQwoe/A6bChnOiCIDUsdl1D6O4j7jYExBQNG
-         /uOVJVAFbuTcbtAjTQtQMO7JzwvolwJM0vqAnjWgIOSdcOIhlEo1qQc+4FC4w3L9d8H2
-         JwYSx/2Y2GwWmzDUcuNZnTUIOlwtaUXd7HFf7RlRbJt+K0Z/uFCrXbqBosTZjVtZGLHv
-         rpWvajSMuuzhEG+pjdKs74YoHtYVQqRsY+TDg8MEck2W/sSmbWJ9c49YqWkZXUO4uIIi
-         c2tLhLOl/kP/4uDFUe/QMmZVl1SRgChntFSar2lKcRYbfGvWGS89YqKIcpmQgbN7v3Wl
-         H5RQ==
-X-Forwarded-Encrypted: i=1; AL+hErG3pU9O0imf58Oszlkh6vNhU9OIlwC9cBtFpNYMlMoP8Abj0tbAUTNo27QkIXuswMqv3/1UoQjBBAiO@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIZJbiqvmCWpZLlVthVsdCEUelhBWhNwwHW39ud+reX2UAMTYq
-	NODf+142VfCHEIdMOmMbr9Njow3wHc6Z4fHLwJcv8ZWhQ8Y2EHQli3YtEFjjBiCm+pQ=
-X-Gm-Gg: AZFdTZc8xLvu4ONhc2e1u3vYzjDX87QQ7jrPoQxnkc5u+1e0pnraOxsAzcizh66dLyI
-	e6ST7Mbl0+/+zYa1Wiukh6wc2lc3rJFrt9pXHYVkSAS4vtTbQtoBTRgfJBc++bgZ73gNdC7VGhV
-	2WqT1L3zwiBY6L+YPxv8tkqObZpK5JBeIZeNkaHSUapYXnIQY3+jbClJ2iU2pT+j+utMRKsG18Y
-	r7oC/E2c1Dx4f1OkqzaNr5SIr9j9o4XqGd5FQAkPZjbVYI4E1BC7x6U8lHIiXm47+BGWJ5dtbtj
-	c9Jd6R15MR8GmMd9D+PPyB9EGx0ClykuWjtXDqTm4lMgu3ZxqT4Lq56t39gorYwoRwaSjeuyGTB
-	aVF3w3riaIDpT6iTV6Qg9R5NCPJKcAgIORS1Rf6W33Doyw9kKsDcsStIchf3sIk84ElrtDiQz3P
-	ig1W0hhwJyBeaDZftrsD2P19ZbM91UktQAq0Lw+errYPlRK2cFPtidLYiTkCyslvswfIwZxPqgJ
-	7aCafjXPhJ9CJstPeCTq4An5n4B5RwFnB4wavRasxuaGclHj8QS3pYfHCjXt9RQm6iCrsUZ29w8
-	4ryG+xZq7o3fO5w5iBZScG4wPm0rCO0LoS1JMpKTJYUjjQ4RV8I=
-X-Received: by 2002:a05:7022:296:10b0:1b7:ab79:3321 with SMTP id a92af1059eb24-1c8b6996b99mr23436761c88.9.1798525877098;
-        Mon, 28 Dec 2026 22:31:17 -0800 (PST)
-Received: from localhost ([122.172.87.76])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm86193535c88.9.2026.12.28.22.31.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 22:31:16 -0800 (PST)
-Date: Tue, 29 Dec 2026 12:01:13 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: dmitry.baryshkov@oss.qualcomm.com
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 02/14] cpufreq: qcom-cpufreq-hw: report the applied
- frequency on OSM platforms
-Message-ID: <azNTsR9OIGzzdR7I@vireshk-B250M-D3H>
-References: <20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@oss.qualcomm.com>
- <20261223-qcom-cpufreq-hw-fixes-v1-2-5ac11efbcc23@oss.qualcomm.com>
+        bh=WcJtC/t/SkzehX0fv8mm5y3NvzT96KbUtIgpz//Ati4=;
+        b=yaLZRLfNk0DaozCr5UTTYXRklj8ymQxjEyyvzlsgdbGZ7Ntbnwmy6cIb9UHMDpOf3T
+         5HjKlK2gDIJjWrS1pZTpp+YyoGzv19xk84v3IfXP9h2uiW33yxj0aUE0oQRU4T8iLaK5
+         dJ+DehwciIIafV2t6Bm2Vx/0p4ECOlGprRAmcarJL1jECGtM5PnCEmrrlfUyx4Scl832
+         xdklKwFnRaN1KdNV3U8N2UYk23Djr/QdYoRFZgEWtWEQOOXoE7ZicvztE+C6xue8+Ilx
+         QjJJyRlVfR7APqgiuBnUOXTo96Hn/BNSFpucD3MfEkfZCTCdEfEsAgBBEg8EI1RP6tCt
+         1R4w==
+X-Forwarded-Encrypted: i=1; AL+hErHmI9/4dm6uDdhoCpn9fWipnPVMg9SD+S8tqiA9i8W69VxnyOhHMd5RvOf53uV7yzXYB8S8WQ+TstVk@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGNxkGaXxIpC6JTOBQXs+sb4mKlA0meuSzVfSR8VZdN3qTTO12
+	AQaTlDQyWqINocwhR4PPCEKa/P1PBTNGnEu5ZdjM7yTST3I9wASV37LfqWB4ARVJ7f7mDpoY6sb
+	IiNDi/5nPmqLem7kM7F9ud2g+Nq5v7Zk=
+X-Gm-Gg: AZFdTZcqk0cTtqjgZhyMEWAjNqgDOjYtd6xoAL7UP30aNcjyK9ogRN6DHqs9GTjag82
+	To2xek9wuKS3w8PQ+T2AiqUyYGR7n3mkKdv6O/hRvTcXT6gJ6BFiTBNCJ12amDt3sa5yDNOY1W4
+	i703I7BBXm5X9XhSjI2LFfElkP8/YX4dlejS1g4tmeW7HCtVYAp2HzjSS5wj2RGMVvqAzHux+f+
+	hzy5FGsqV02rwrcO8u89QdvrhJPvqxLdJs4jwLK82hbGbSyQD7NpIx/lGq8+bj7frpxOJfj4hCY
+	mJzli4Ww+QPFoMX0FskcPoSJ/zFl+pakuB5peA4hacWTIl5PTkyc2oiFHEKnUFIwpu6E6+0yNYW
+	+dv8WssBhdRL2PVj5Go2+JRwEgwQGDt2X21Pg+muWhvCNE5ZrxBVy/AlgypoB4e/JeQYC5Ox5uA
+	hLzSWHvLuXtvQA8yAcAZeBZV4GaM2cFDm0SB3WY6EGoRukgfxgK85H6PYPKOfm
+X-Received: by 2002:a05:651c:a187:b0:3a3:3170:5420 with SMTP id
+ 38308e7fff4ca-3c2518f43c0mr60720051fa.3.1798526304514; Mon, 28 Dec 2026
+ 22:38:24 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,33 +105,160 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223-qcom-cpufreq-hw-fixes-v1-2-5ac11efbcc23@oss.qualcomm.com>
+References: <20261225121641.64137-1-zichun.zhang.dev@gmail.com>
+ <20261225122054.64442-1-zichun.zhang.dev@gmail.com> <20261228171516.40bc89b3@jic23-hlaptop>
+In-Reply-To: <20261228171516.40bc89b3@jic23-hlaptop>
+From: zichun zhang <zichun.zhang.dev@gmail.com>
+Date: Tue, 29 Dec 2026 14:38:13 +0800
+X-Gm-Features: Aa3M54rBA7sB4aBkTG5163C_dvt-cH4B3ck3ZRy5uYWllSek9N0NBcwPLFD3r8g
+Message-ID: <CAHp7He4hhGUDAKDZRGeeFprXwjP7MR-PTP-8TH6FUGyTdzbsAg@mail.gmail.com>
+Subject: Re: [PATCH 2/2] iio: imu: Add initial support for Bosch BMI423
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: jagathjog1996@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com, 
+	andy@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 23-12-26, 02:18, Dmitry Baryshkov via B4 Relay wrote:
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> On OSM platforms with an LMh interrupt, such as Qualcomm SDM845 and
-> QCM2290, cpufreq_driver->get() returns the frequency from register
-> 0x704. That register holds the LMh frequency limit rather than the
-> frequency the cluster runs at: it reads 2995.2 MHz whenever the cluster
-> is not throttled, whatever cpufreq has requested, so cpuinfo_cur_freq
-> reports a frequency the CPU never runs at.
-> 
-> Bits 23:16 of register 0x700 hold the L value OSM applies: the request,
-> capped by the active limits. On SDM845, QCM2290 and SM8150 it follows
-> the requested frequency and the LMh throttling. Report it instead. Keep
-> using the limit for the HW pressure, as it describes the capacity
-> available regardless of the current request.
-> 
-> Fixes: c72cf0cb1d77 ("cpufreq: qcom-hw: Fix the frequency returned by cpufreq_driver->get()")
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  drivers/cpufreq/qcom-cpufreq-hw.c | 26 +++++++++++++++++++++-----
->  1 file changed, 21 insertions(+), 5 deletions(-)
+Hi Jonathan,
 
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Thanks for the review!
 
--- 
-viresh
+> Sashiko made a few comments, in particular around enabling the supplies.
+> For a first driver keep it simple and just do devm_regulator_get_enabled(=
+)
+> for them before accessing the device.  You may need a sleep if the datash=
+eet
+> suggests some time between power up and device ready.
+
+I'll enable both supplies using devm_regulator_bulk_get_enable() and
+add a delay before the first register access, based on the typical
+power-on time of 1.2 ms specified in Table 2 of the datasheet.
+
+> This is a fairly complex device, so we need to be a bit careful that we d=
+on't
+> wall ourselves into an ABI corner.  In particular the FIFO framing.
+> Thankfully it seems that this particular device just fills in repeats of
+> earlier sensor readings if a given sensor is at a lower ODR than the maxi=
+mum
+> one across all sensors.  To me that means we loose little by keeping this
+> as exporting a single IIO device, which makes things simpler than some ot=
+her
+> IMU drivers!  So I can't immediately spot a problem with what you have he=
+re.
+
+Agreed, a single IIO device makes sense here.
+
+> A few minor things inline.  A nice simple starting point for supporting t=
+his
+> device. If you plan to add more features feel free to add additional patc=
+hes
+> in v2.  That probably won't slow me down in taking this one but might sho=
+w
+> any pitfalls that lie ahead.
+
+Thanks for the suggestion. I'd prefer to keep the initial driver
+simple and add more features in follow-up patches.
+
+> > +#include <linux/regmap.h>
+> > +#include <linux/iio/iio.h>
+>
+> why the iio header in here?
+
+It's not needed here. I'll remove it in v2.
+
+> > +#define BMI423_CHIP_ID_REG        0x00
+> > +#define BMI423_CHIP_ID_VAL        0xAB
+> > +#define BMI423_CHIP_ID_MASK       GENMASK(7, 0)
+>
+> I'm a great fan of using indentation to make it easy to tell
+> that we have different types of define. E.g.
+>
+> #define BMI423_CHIP_ID_REG          0x00
+> #define   BMI423_CHIP_ID_MASK       GENMASK(7, 0)
+> #define     BMI423_CHIP_ID_VAL      0xAB
+>
+> Note the reorder to have the field (which is defined by the mask) before
+> the value that can be found in it.
+
+That makes sense. I'll reorder and indent the register definitions
+as suggested.
+
+> > + if (raw =3D=3D cpu_to_le32(BMI423_INVALID_SAMPLE))
+> > + return -EAGAIN;
+>
+> Sashiko wasn't happy with this but I couldn't follow what it is going on =
+about.
+> Perhaps it will make more sense to you.
+
+I think Sashiko was concerned that if the upper byte were
+zero-padded, the invalid sample would be read as 0x00800000
+and would not match 0xff800000 before sign extension.
+
+However, sections 5.6.1 and 5.6.2 of the datasheet specify
+that both sensors provide sign-extended 32-bit values. The
+valid range is 0xff800001 to 0x007fffff, with 0xff800000
+indicating an invalid sample.
+
+The current check should therefore work as intended. I've
+also explained this in my reply to Sashiko.
+
+To avoid confusion, I'll remove the redundant sign extension
+and use the following in v2:
+
+        u32 sample;
+
+        sample =3D le32_to_cpu(raw);
+        if (sample =3D=3D BMI423_INVALID_SAMPLE)
+                return -EAGAIN;
+
+        *val =3D (s32)sample;
+
+I'll also add a comment explaining the hardware data format.
+
+> > + return ret ? ret : IIO_VAL_INT;
+>
+> Elivis if you want to do this,  return ret :? IIO_VAL_INT;
+> Though mostly I find it more readable to just do
+> if (ret)
+> return ret;
+>
+> return IIO_VAL_INT;
+>
+> as it  makes it more obvious there is a good exit path!
+
+Agreed. I'll use an explicit if statement for better readability.
+
+> > + if (FIELD_GET(BMI423_ERR_ACC_CONF_MASK, error) ||
+> > +    FIELD_GET(BMI423_ERR_GYRO_CONF_MASK, error))
+> > + return -EIO;
+>
+> Probably a good idea to decode the error and print something if we ever s=
+ee
+> one. Might give a user an idea of what broke and whether it is recoverabl=
+e!
+> Particularly wrt to configuration errors vs fatal errors or the i3c ones
+> when support for that is added.
+
+Agreed. I'll decode the relevant error bits in ERR_REG and
+provide more specific error messages in v2.
+
+> > +static int bmi423_i2c_probe(struct i2c_client *i2c)
+> > +{
+> > + struct device *dev =3D &i2c->dev;
+> > + struct bmi423_i2c_priv *priv;
+> > + struct regmap *regmap;
+> > +
+>
+> Given you are using some what unusual i2c calls, would be good to have
+> a sanity check on them being available. There are lots of examples in tre=
+e
+> of how to query supported i2c features.
+
+I'll add a check for I2C_FUNC_I2C and I2C_FUNC_SMBUS_WRITE_I2C_BLOCK
+in bmi423_i2c_probe().
+
+Best regards,
+Zhang Zichun
+
+=E2=80=94=E2=80=94=E2=80=94
