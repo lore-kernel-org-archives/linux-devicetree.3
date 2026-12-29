@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798558060;
-	b=2xo5FRbp6n8gBTQyc3qs/cJGO+ITRLazcDHQH0GMtvfxm4ytvdPOwiqpO0mzs0WbZiiX
-	 dk+7rfe2mf3A8vFYJJ8ZtxbpYFOhvyVvm2SELeGzxf2Q6KscLCMnaoMVylM+Sm3kKVU3Y
-	 M9PmUtUXjTyVbzAqtxWUz7gJVbHPo6+lQNEG67v7wnivvoHOH5TsPcwIWX+8No8CXxMT8
-	 CuraECrt3nYVK9qHYby+DQ1S3KFTeKffkoMYx9jSs1ZN2feZ7OtTA8Szklb10qrrk30lM
-	 U9K8JXPs3vPgO/oo/BzFeakwDpwwaktd2cdsgIB0nQvfQWnaDHkz4u9Uo/FwQmp3qPA==
+	t=1798558696;
+	b=Rh85RMD31IRoga+acTenj1pLvkqEXSdTFnlFtCtn5Hc3CNut/V1wJzXe0hoo9UgJFVIw
+	 0qpVBlncEhPVBYjodZGHQGDXB2M/D4Ow/O+ToLNEuDPhSb1QCyx5/xo366mXW2pgxlG7q
+	 0euI09OSW4dhIn/AYeu1CVg71bXa/ca8jmpjkEaeIXnBNA2SeAE0oz79Q0EfMRPhkC1UX
+	 Z/BuZRj404MIC1XoqC8P4Yw0/RueUxZb1K4pXDCYhRHq6+Ve7LpF2+zWyjy4NaBF+SMZq
+	 oJB+x8xLmFsmXpZRz9vOHqPToyeC55rUbHQDJkGiGy9whbv1WXxOmh93twZ5kFcEeAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798558060;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=1JkFDjLBnOme6cnYukNyECfug2WUgISPm9NQNiHdMrU=;
-	b=VgMsLNC48KKoub7p90ZhaTj9aiLtCCuzAwakZQq7lrseoATTZFU0JRw5IarhESqfpbek
-	 vkoanUmN7DjCV0EeqkzxjR0mTIyhoqfq3vEAcCWLyecP/9VKgLttEV+J3oYm+9GsZa3b0
-	 fL0qXvMRkL9Zfi4joqKtOCnz2xsCyHVyCkGVW8+Qu4/NXs8GOD/AueDRmAGsimZX+mVrC
-	 CCONwW0MyGwY2x2piS6eyUWvuePi3IClDqO9w3m4ez1KE8okW3SmJw/2VHR5KcByiImtX
-	 TsRtL5pDLUs8U/qEoILKzEkhG9zgP5hR56syE+hPybvV13ymJPkmVvIviL5xG/FPN/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798558696;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=n9oQcKipjpNvPJTOuQs3412IMSC5zlt0l/Hg/ckNtlo=;
+	b=QlzXyYuJFzI7VKo8VE7xfDLo3DtsINvBZzadfz0h94heA2JIgmYsxM0Ngvrwlw57prhk
+	 smuKR3d01aS5WldPPKtDVGgJzCGjySY6su+SQWnnvb2edFfZQpEAQ4YcFG5cAnIFm6PCh
+	 NdewZw9dc/pC2OZ2gRza2Ewmys7+Gx76tZAd/WTteFowKFLEIB4AgzgUZ2XbohlcqnUgk
+	 aenv8ENNbEVh18kyjxXvdErvEACRuGHVU5HEFy6P4dX8iCwRbjv8fuuJ6qS7c79EHhCrg
+	 4PucOMHswGaUU19wDrJ5vz8Uqn8KJbr+iuvvR8G7Y9gpRrGu0M6m3KnHG6wBeIKJ8jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUftPcWk;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOyLtkiv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E524606A31F
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 15:27:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E524606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6BAD606A31F;
+	Tue, 29 Dec 2026 15:38:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUftPcWk
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bf379eea15so12440135e9.2
-        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 07:27:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798558058; x=1799162858; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1JkFDjLBnOme6cnYukNyECfug2WUgISPm9NQNiHdMrU=;
-        b=jUftPcWkmaSO68v9u0Ma4zSQhyyMGMr/4G7xi7+KEbUPiUeq+WHh+ZkmRLaHfWB7zL
-         hGKnwMGq/usj/8SaRaIREC32jHD2uN7i1hYsVAlTUSmRVBiY2OijDrR/aTXLBf6zcOtI
-         qv30Uth3641bIk0X/mw2hSzbZ9czAZrbCtA6BlmDktQs7uimDrRk7GNenWJ8D+vGmF04
-         V27B3F2U+BdrR3tBlr7kkVb7YKJ7KqiJvSO9Xc28F/9iRIy2ZnWpwjc5zSee4pXv3Iol
-         kAtX0PwLA84I7a1ER6L2Ldg46uhchUlSmw+KYnIfEckgFSnIprcPHDWub6/VSD44mi2A
-         bc0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798558058; x=1799162858;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1JkFDjLBnOme6cnYukNyECfug2WUgISPm9NQNiHdMrU=;
-        b=hnXtQz3jn0jO2yolptUfbn6+AEIf0GXxDvJQh+fNpXOpTOLNAMgxI2Pij1JpRRQs7U
-         RurClUrhIYSKy5Odx6AgK6PZN0+aaiwwlau/k8y2NzPfPCWLQCzneaCDkCraDkXmjFNO
-         ea2MietoLOlC9A6vNJ5Sq55LtxnpAxRVotsquFst74UXmEUyjBEXJ38OTiBG+/k2Vm2i
-         eXRJaqOpzvdjPgqa2GZEKRYaW8EiXVm7JXwbKNH9Gw30XH2AUsfzKRkKbQl+kIE0XAUB
-         DqPEcpCdc41G+jojFLD25DceoqaRmbM47z82GdFUn6Ro98fCvgLYjCHCt27QKQ7FptLT
-         z0Cw==
-X-Forwarded-Encrypted: i=1; AL+hErGYB+ElOOSM1BQS9hJHegnSQDIzsedTPxFlMzhgcSXScQRYfpOb1FpSF5MEQFG4h0yX0Z0LDQ6oASkL@vger.kernel.org
-X-Gm-Message-State: AB4q+uEukm11MgUjiZhZQD95SgTg0bC+PVzxN/rys7mhWDliwyaM1h/2
-	IBHJjPRUg7w2tKGVTHz5d9g73VDT6pLuX1CP963bobZMphbB3L8ul8qi
-X-Gm-Gg: AZFdTZc2FMnaXwSutyUJAW2JpZoCo7v1iFXQABloozh0bVZiqth3qMnEfUQER9sznSX
-	Uc0AUerIyQH0oGbKhs5cOc1nwGEr95VjDTyuWbyIeR8USiCEnUZdTPPxD86yNrz6kJX9UndokGJ
-	4LOeXbgIAJsadCdBaHWcarwxeboAyKES/e1sOP8kIDiXhfvrOTVCUKLKV+nPcgUSiGEwIePAEsE
-	s93mU61I7gXdQikOVtuBGvy6nzOs1XMNrr29lmDrjNZr1vIKTFeEfUszz9LE63JuCTRkz/vG5nu
-	cmiL5sTIEq2a3H+XXRZh/xR/pwcmVnlHW1x4iKpPNC5TerAJwXH8iDnrO+TGZdy39tG2eoqOZZR
-	SN9RUATTXUCQP/80cuDlxz1ijC54NEn4csokxqh6lgxA9KOnBQe6dsDtGQbc0SrhcchIkP+7Xiz
-	/BlappoB1Qp62svPNuZxmRnsYAAbo6Go0Ihh1h9NwCRxqY9Xaq+azy8kCzAy8Fx50gp9iV3rNWY
-	o4s7v2TvcVJIavlSFaKbLrlpUiYQr0d7zJ9YVcaT/LPJRTwHI57mbtYZwQQRQkc+ON0UJpUY37t
-	QeKWx9pNKBr1Ye5440Niy2MbfE/NEpmDqxFvMvPG06Gx/0xdo/M3qAs=
-X-Received: by 2002:a05:600c:8b32:b0:4bc:549a:d69 with SMTP id 5b1f17b1804b1-4bdcf8958efmr346030115e9.8.1798558058311;
-        Tue, 29 Dec 2026 07:27:38 -0800 (PST)
-Received: from [127.0.1.1] ([2001:861:3201:3d10:21d4:3664:9500:2a70])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46d19f1sm351781875e9.2.2026.12.29.07.27.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:27:37 -0800 (PST)
-From: Gary Bisson <bisson.gary@gmail.com>
-Subject: [PATCH 0/4] ASoC: mediatek: Add MT8188+WM8962 support for Tungsten
- devices
-Date: Tue, 29 Dec 2026 16:27:20 +0100
-Message-Id: <20261229-mtkaudio-v1-0-07b0e52667f0@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOyLtkiv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D2D31F000DA;
+	Tue, 29 Dec 2026 15:38:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798558695;
+	bh=n9oQcKipjpNvPJTOuQs3412IMSC5zlt0l/Hg/ckNtlo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NOyLtkivuV99csqqMgAQuUfxK4OhOgjBCIF2HR/rz38eWAZlwOe1SCR7X2zX+QvDs
+	 y32m5M3ugj3gDbkt+N2aarzgkTFk7xfhstvVrVLtJF92saoZTR89hUmtYEWgCQsauI
+	 yKFdMCCt6HehtywzwMNW3LSe8Uypzx+3mXo+6Qv69GQ/AF6V01ZhefVRIW5R79t2+T
+	 i3OowTTvmEiN3FVXu7PB+m5DX/x5Z+a7bPuBBBAX2GCu5J6k0IwUTVSzo0ke1MWDYq
+	 c2IwvQ2XBuSVRkDFuGEEjPp+J7o4GUgpnCpysMgKmXtYZHgzmthssjRHPdOCrtyu0k
+	 m5YRjmoJ7ZyXA==
+Message-ID: <sashiko-outbox-291740@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/4] ASoC: mediatek: mt8188-mt6359: drop SOF links when
+ there is no ADSP
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gary Bisson" <bisson.gary@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261229-mtkaudio-v1-1-07b0e52667f0@gmail.com>
+References: <20261229-mtkaudio-v1-0-07b0e52667f0@gmail.com>
+ <20261229-mtkaudio-v1-1-07b0e52667f0@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,62 +61,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFjRM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyNL3dyS7MTSlMx83WRjSzMLi5RU05Q0UyWg8oKi1LTMCrBR0bG1tQA
- pKubCWgAAAA==
-X-Change-ID: 20261229-mtkaudio-c39688de5df5
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Alexandre Mergnat <amergnat@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Trevor Wu <trevor.wu@mediatek.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- devicetree@vger.kernel.org, Gary Bisson <bisson.gary@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798558057; l=1339;
- i=bisson.gary@gmail.com; s=20251201; h=from:subject:message-id;
- bh=bb6v8uFagz6VxJ7h2uhnUgO/m7+KKYlUcjP4vObykIw=;
- b=KpES0IbaPyvGlzx0UnI+ULKtP5fWLHxNAcyz/yVV040NYN+IDdo/Mz+96KjSlTkae2Fn/UA+H
- b/TIQIZo5ECCb2Q/t4kUCp4/7Q77kgrchhdZ3rzvRxiGuyOcUBnmedY
-X-Developer-Key: i=bisson.gary@gmail.com; a=ed25519;
- pk=eaOrLwovHUZBMoLbrx+L1ppj+AH+TfgxkVhIEyrhkeE=
+Date: Tue, 29 Dec 2026 15:38:15 +0000
 
-This series adds support for the WM8962 (I2S) codec with the mt8188
-soundcard so that it can be used on Tungsten510/700 devices that are
-already upstream.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: mediatek: late num_links truncation skips SOF link
+  cleanup
+- [Medium] ASoC: mediatek: static card num_links not restored on unbind
+--
 
-The series includes 4 patches:
-1. small fix to allow probing the soundcard when the adsp is not enabled
-2. dt-bindings addition
-3. wm8962 support to the mt8188-mt6359 soundcard
-4. tungsten dts update to enable I2S and HDMI audio support
+commit 15280a826d32da357508bbf8f37332631e506967
+Author: Gary Bisson <bisson.gary@gmail.com>
 
-With this series I was able to verify playback & capture over I2S as
-well as playback over HDMI.
+ASoC: mediatek: mt8188-mt6359: drop SOF links when there is no ADSP
 
-Signed-off-by: Gary Bisson <bisson.gary@gmail.com>
----
-Gary Bisson (4):
-      ASoC: mediatek: mt8188-mt6359: drop SOF links when there is no ADSP
-      ASoC: dt-bindings: mediatek,mt8188-mt6359: add WM8962 sound card
-      ASoC: mediatek: mt8188-mt6359: add WM8962 support
-      arm64: dts: mediatek: tungsten-smarc: add audio support
+This commit sets card->num_links to DAI_LINK_REGULAR_NUM in
+mt8188_mt6359_soc_card_probe() when soc_card_data->sof_priv is NULL,
+omitting the AFE_SOF_* DAI links when no ADSP is configured.
 
- .../bindings/sound/mediatek,mt8188-mt6359.yaml     |   1 +
- .../boot/dts/mediatek/mt8390-tungsten-smarc.dtsi   |  50 ++++++++++-
- sound/soc/mediatek/Kconfig                         |   3 +-
- sound/soc/mediatek/mt8188/mt8188-mt6359.c          | 100 +++++++++++++++++++++
- 4 files changed, 152 insertions(+), 2 deletions(-)
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261229-mtkaudio-c39688de5df5
+> diff --git a/sound/soc/mediatek/mt8188/mt8188-mt6359.c b/sound/soc/mediat=
+ek/mt8188/mt8188-mt6359.c
+> index f07aeb6371083..0406e3bcaa407 100644
+> --- a/sound/soc/mediatek/mt8188/mt8188-mt6359.c
+> +++ b/sound/soc/mediatek/mt8188/mt8188-mt6359.c
+> @@ -1336,6 +1336,9 @@ static int mt8188_mt6359_soc_card_probe(struct mtk_=
+soc_card_data *soc_card_data,
+>  	if (legacy)
+>  		return -EINVAL;
+> =20
+> +	if (!soc_card_data->sof_priv)
+> +		card->num_links =3D DAI_LINK_REGULAR_NUM;
+> +
+>  	for_each_card_prelinks(card, i, dai_link) {
+>  		if (strcmp(dai_link->name, "DPTX_BE") =3D=3D 0) {
+>  			if (dai_link->num_codecs &&
 
-Best regards,
--- 
-Gary Bisson <bisson.gary@gmail.com>
+[Severity: Medium]
+Is truncating card->num_links inside mt8188_mt6359_soc_card_probe() too
+late?
 
+mtk_soundcard_common_probe() runs the platforms->of_node loop and
+parse_dai_link_info(card) across all links before calling
+pdata->soc_probe().  Without adsp_node, it writes platform_node into the
+static AFE_SOF_* links and acquires any codec references parsed on them.
+
+After card->num_links is shortened to DAI_LINK_REGULAR_NUM,
+clean_card_reference() skips the AFE_SOF_* entries on error or unbind,
+leaking those codec references and leaving dangling codecs pointers.
+The SOF links should be excluded before those loops run.
+
+[Severity: Medium]
+Does mutating card->num_links here leave static mt8188_mt6359_soc_card
+permanently truncated across unbind and rebind?
+
+mtk_soundcard_common_probe() saves orig_num_links, but only restores it on
+probe failure under err_restore_dais and not on unbind.  A later rebind
+with mediatek,adsp present (for example via a DT overlay) then loses the
+AFE_SOF_* links and fails with -EINVAL in mtk_sof_dailink_parse_of().
+
+Registering a devm action to restore orig_num_links on unbind, similar to
+mtk_soundcard_restore_name(), would keep the static card intact.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-mtkaudio-v=
+1-0-07b0e52667f0@gmail.com?part=3D1
