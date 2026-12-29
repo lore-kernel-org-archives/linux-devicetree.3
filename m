@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798541830;
-	b=fCzA0eK8uXkQNnPHsoZv4vtCAlwciTS9TVmQlJbKWBumvWCEbB7NqI48wMcJIlsOBpJu
-	 bLb5b5pif2RPKjivDkkfcb50oXkCl+plUw5MXOvqhykf5JHSU69wu55EHn+RN/1ykG/Z8
-	 d+A7yn6u/lEqfaHzAah2oxmvl5IAj/CQBMTLxWYdAewUssPvT0T8X5Ghr8pKNJK9Cu7wh
-	 n8yUa2vHoeH5SgG14WrdXn5ENH1HEJdZgCy23xVe5M9NK7bLuGMMXAVifkgJZE7lE7m8r
-	 Jjm78Gk4UU5fXZ/qY4wmcB4Z/YmubwZiLg/afM5Cq5ijlwANRvlnls8bBIwpLzkKX3Q==
+	t=1798542172;
+	b=bV534bju+6VPzEP+qty9KoGXUfijfQpZ/DPsINCfcA0YRAt30ZOnG6UR4/1zAOcW/05T
+	 L7Ne0jjbzujJOIiHtmGXPRGOAwFp8cWQomHcnmgRN7CkPB1V84ttjWDSY7GSuOivnqWyu
+	 gAZQK0pmKDjF6JJFPWpyCKZ8oeCI6VoqJuezk+opAJk5okLU3dmXnmV4lQFm1EIyonok4
+	 6xsPNLe042Utt5ERD9PrV3njpddeL9gjJx+XK2KsmToDbkzxKTGBmclnXQyb1qiRWlaDD
+	 aZhXuBOGfY2sG4flb3LKa8FZtpGnKyGbHwBtO7H1pJN8wF0d0ldsL9jcMTJooUOaKCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798541830;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=YMstt16c7juJYNr2EX/B3HNDfeXWgzw6+hZTy25SxQY=;
-	b=V1PLHl7qtjpUGTe4N/LVqXjzLZnMbMtIGkWzZ6j9VJnNiYTu5fAriVLPjr1fwjp4IZDL
-	 46yV2XGRE2kIKtHvkLkDXJ/9DN42IEAIEsfuFfOfQ8+EUb/WQkr5rqly+9nMJ3Edfj27C
-	 qs5VM9447oI3xUFTWwhUvzKC5w+SbzFK3BjLSwt4A4kbm40438iTY+poH6fFdXJLk3rUU
-	 n/GWTLmnJlf4k5JFfNL7muw8fR5xUZIYj0MW7Oa5tY8cijmf459NoN8wSWzJppWdYOxk/
-	 BtcqQviG0U+30tSBzSYHH1c1T0zjS1/26VSMD2c5AWL7OJNpvKraJZv7nuXP1SGRHjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798542172;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Provags-ID:
+	 X-Spam-Flag:UI-OutboundReport;
+	bh=14EEp1X+IrViK2ShIgFIqGMHqHdeG2PVWJvOSkGuR8g=;
+	b=pX3oNfYWJ7BaxJ9WqsM5rpmt/+ZrI8qbDgMLR7Mgq/Aq4DZGqIoVhSAKTMEMn+CjdgPt
+	 uZaEmFdOckpTonWnqgnhixqXTTIv9RZ8VLnHvQeNmwU6jvn9+MCgnA27hcfpUHMyZ1sGs
+	 B++B5rsWNmSHcJjGZxM/XRIJz9hNIJa71cAKKOo3vtIvbmWKUdcap4kO+JePi/cSSgxNG
+	 +7XVBc0ckiUFtTlgZkPmxi+2EPYkLVH/qM4ghAuJWmHfVZ1lgd7t4r21ypjw/N0cgoRwo
+	 UEh6X0Kwctj5wz8wD7Jm6y5fIuPTm9PHymfmIYzFOAXex6FspowcXA5zLGraAcsZUQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QXjY8gej;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=jonasjelonek.de;
+	spf=pass smtp.mailfrom=jonasjelonek.de;
+	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=acIGIf7e;
+	arc=none smtp.remote-ip=212.227.126.130
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14AFB606A330;
-	Tue, 29 Dec 2026 10:57:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14AFB606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F6FF606A31F
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 11:02:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F6FF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QXjY8gej
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT7kZEi2405466;
-	Tue, 29 Dec 2026 10:57:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	YMstt16c7juJYNr2EX/B3HNDfeXWgzw6+hZTy25SxQY=; b=QXjY8gejLpJ8SwnF
-	g3U/nkHPaRyrb+VX05/2lAVd5JzByb7VV2kWsGPnlOIWM5C6/F5em7sP87yVjovy
-	VtfylUQi1N16PkeORUKw5lRc/2qL6JdmWWBb01fardZRRap0FfLof9ccC3Wd5QGL
-	0PX8vt6riqlAZWDWA1IUGq28qXgF4UlzyhT9wKweCd7IR4GhKTQvQODB/ZbKFIoR
-	pGO7IfVv9g019VH4K9smiWUlW4ofeIp7/dQ6m4tmRkvYzKxgi3UfCfPRlCPZpy4f
-	q8bWYgEfFKylvKcG3Jbl6k7jn23RpyIGZIW3PKS1B2ULjVwaE9QlZZEySphAhM69
-	8vtqbQ==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juy4qj2yw-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 29 Dec 2026 10:57:07 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTAv4QH146675;
-	Tue, 29 Dec 2026 10:57:04 GMT
-Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-kotarake-hyd.qualcomm.com [10.213.97.140])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6BTAv4q5146667
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 29 Dec 2026 10:57:04 +0000 (GMT)
-Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 2389607)
-	id 5DD4CB6A; Tue, 29 Dec 2026 16:27:04 +0530 (+0530)
-Date: Tue, 29 Dec 2026 16:27:04 +0530
-From: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Sebastian Reichel <sre@kernel.org>,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-pm@vger.kernel.org, raj.aryan@oss.qualcomm.com,
-        kamal.wadhwa@oss.qualcomm.com, jishnu.prakash@oss.qualcomm.com,
-        rakesh.kota@oss.qualcomm.com
-Subject: Re: [PATCH v2 1/3] dt-bindings: soc: qcom: pmic-glink: Document
- battmgr-interfaces property
-Message-ID: <20261229105704.gctd55who7254ica@hu-kotarake-hyd.qualcomm.com>
-References: <20261201-add_dc_in_support-v2-0-ce0714828365@oss.qualcomm.com>
- <20261201-add_dc_in_support-v2-1-ce0714828365@oss.qualcomm.com>
- <179630774680.127483.13867571938163965143.b4-reply@b4>
- <20261210130024.h5algsagmkg2y3ee@hu-kotarake-hyd.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=acIGIf7e
+DKIM2-Signature:  i=1; m=1; t=1798542163;
+ mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
+ rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+ d=jonasjelonek.de;
+ s=s1-ionos:rsa-sha256:eooeYZyNd/uFUR5LZgt2eRQKyOL1
+   cndQLeAaFh/q8gffCIOT2zPSjtaRglxQjRtSRtd9vc8Q6aM2BL2oTWuySFQEEYiAFhKH9kRkVx8
+   os5S+E4AF8dmZHAWSecMWeitd+DGsPbjUO57wsHgdt0vAzbgosAh5ebaPEpq9ypHrBLK1s1dVT0
+   4iDFfRMM2Z22oS62S+b8tvSnIoCbY+y6rXA7D1MW7zwcv6SDZ0OIHbh58VZjMsojNTn5WMSwXBu
+   sq2l1MRjPCsK9KJvpmtSu2Sf3W270BcprnGyNWLJMjxJlDteZo/3rXvLlPaU+1hZvmujIGimA9G
+   lBB22KnPRxB8Wg==;
+Message-Instance:  m=1;
+ h=sha256:
+   XfHNlPlTdAxOIgHTW1X2vR/Et30Ljl85XUnyjT6zR7Q=:
+   GzVxpdr613Po94CpLNrmFkCgzVd20ais7+yZv41O6P8=,
+  sha512:
+   RKz6zV/jbCxWCHepbi4MIkQFQ9r1Le7K0c69LgAPZzVt4g9zCnuPfn1kVuP/QZ3H3umUvYM4nyN1VK/wa1f4OQ==:
+   QTm8kZpuYWNAid0HP56K8brDcCVZ07rrPobELCZEzWaXNUvrtWUrsZog+oHze5LlXePyFhVfGjU6oyzMF8hVug==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
+	s=s1-ionos; t=1798542163; x=1799146963; i=jonas@jonasjelonek.de;
+	bh=14EEp1X+IrViK2ShIgFIqGMHqHdeG2PVWJvOSkGuR8g=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=acIGIf7efCYENQ7U2Gv3DtmXJaVz4B/LJmnatAWlVqj5KtgLwq8mT5tVtseOhQrX
+	 kduIsM8+Lh/VVmBv7Ks1/PnbB+PVog3INndS6uvBT5d43W5CDHWCNMQz8ZAZUCEbs
+	 RJXJXmwoJOv+KSF3gT1DE7MwVk7wWhJPAUb2wNnRz9W35BOOYJ/nQTZu7SZFQY0x0
+	 r/Oab5SJB/GCzXWP8Hc3WWPFqbVf85G77tZuLf0ToH4XQssWWsO4EIh5pdI0U5nq5
+	 h7LaFkf16AWo0wQ+tjxsSaUzKeBEkfDcuoLFrTDc+JJJe9Vhw0Z34JWHJ5Xulpv9b
+	 bpkKl2Lmgena9t+VUg==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue011
+ [213.165.67.97]) with ESMTPSA (Nemesis) id 1M3Upe-1xhwkC3rww-002DXn; Tue, 29
+ Dec 2026 12:02:43 +0100
+From: Jonas Jelonek <jonas@jonasjelonek.de>
+To: Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Rustam Adilov <adilov@tutamail.com>,
+	Jonas Jelonek <jonas@jonasjelonek.de>
+Subject: [PATCH v4 0/9] i2c: rtl9300: add support for the RTL9330 family
+Date: Tue, 29 Dec 2026 11:02:19 +0000
+Message-ID: <20261229110228.3051048-1-jonas@jonasjelonek.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,135 +92,199 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261210130024.h5algsagmkg2y3ee@hu-kotarake-hyd.qualcomm.com>
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=Sq8Fe/O0 c=1 sm=1 tr=0 ts=6b339203 cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
- a=VwQbUJbxAAAA:8 a=E_C2QRdf8xHOcOJCCe4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: nrmTv_QbxQjqn-LvFFV2_n7IIqH5geoc
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0MyBTYWx0ZWRfX/R1elgDa5zkF
- s3YC9Ny5hWMiq3qRuY3YvON16af4ZCCPEm6s37TuzO1jpbagQGkXOeRBzUW3YhD2xZIBoTU1irk
- E2VJBgjsi6HqF1qkzJlXYT3z/3C22WEiEnIULcy8xOLv4X3hQM1jXtpSlkst4Ev/I/zkUzZZK4A
- gTP0LmrroEL12JX9ODZ+L5fAfcUc2KaPa56MqrCwqR2VhuoLsAQXRQIUByAHYy4QXqv4ArH/pKs
- v4TVxRFmDgQ6kxnDQWXsmfrCQp4hWfT50Nc93NsMfEiecwCkilMD1cnt+kPnvJxdkQRqyn6vFaD
- UlsmHHK5nwbtkvHq0GOzTAMmAyloCG+GUmMwu2WF1HDU80fccODGDwkn2h0KBxrVr+9EQ1VeD5g
- dCK1mGiPmvwS0VjLwcpXN5Jc7/il1Inv4wf79KO0gmWTsMJqjIxUSNFJNZjUX0Uc5kf/QnAhSqv
- EniZR3qO/RwfcCOdMQQ==
-X-Proofpoint-GUID: nrmTv_QbxQjqn-LvFFV2_n7IIqH5geoc
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0MyBTYWx0ZWRfXzlrId6I22eIX
- mUUz4qTpIFdgprECRu3DZQk4IbLqcOp+iwBJXiDLyAh3AU19JSk2xm3J7pXHdgmVIdqAV6z+fjd
- GhIwo99hak3drjdAUwBRMxCQLs18mjw=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 priorityscore=1501 bulkscore=0 suspectscore=0
- adultscore=0 clxscore=1015 phishscore=0 lowpriorityscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290043
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:BPqQdaEgmQKIU7TcFtpyi+h1eDoQNiCCjCKmKT+hqItgs2mfAX2
+ Mtz5Nu0SgFJvcemfWjUBbUdQEBuztYoMjUG1MiX4wlJNPqNJpRKMKTBQfHV6SYdCft+CpBW
+ Idqw21O3U8e3VpAC/LNv9vfkN8vIi7hUD6uO+XRpfY3ol9tZCKvGVGsDKIgpl7jWSQziHe0
+ fENlouCjV2vY62CecJpmg==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:C+sXgLqOihE=;TqKcxE1k842wK+tMWuFxrTf/5Ei
+ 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
 
-On Thu, Dec 10, 2026 at 06:30:24PM +0530, Rakesh Kota wrote:
-> On Thu, Dec 03, 2026 at 03:22:26PM +0100, Krzysztof Kozlowski wrote:
-> > On 2026-12-01 11:30 +0530, Rakesh Kota wrote:
-> > > Document the "qcom,battmgr-interfaces" device tree property for the
-> > > PMIC Glink battery manager node.
-> > > 
-> > > This optional string-list property names the power-supply interfaces
-> > > (ac, battery, usb, wireless) that are actually implemented on a given
-> > > board. The pmic-glink firmware is generic across qcs6490-rb3gen2-based
-> > > targets and exposes all four interfaces regardless of what hardware is
-> > 
-> > I don't understand reference to the board name. The board - RB3Gen2 -
-> > has FIXED hardware, thus interfaces are also FIXED.
-> 
-> You’re right - RB3Gen2 has a fixed set of power-supply interfaces in its hardware.
-> The property does not make those interfaces configurable on RB3Gen2,
-> it describes which interfaces are physically present. Customers using
-> RB3Gen2 as a reference design can update this string list in their Device Tree
-> if their own board design differs, so the driver only exposes the interfaces
-> implemented on their hardware.
-> 
-> > 
-> > > actually present, so boards need a way to describe their own
-> > > configuration. When the property is absent, all four interfaces are
-> > > registered, preserving existing behaviour.
-> > > 
-> > > This replaces the narrower "qcom,batteryless" property: a board with
-> > 
-> > There is no such property, so how can it be replaced with this?
-> > 
-> You’re right—there is no existing qcom,batteryless. I’ll correct this in the next patch series.
-> 
-> > > no battery and no wireless charging hardware, powered from a 12V DC
-> > > adapter, can now list only "ac" instead of relying on a MAINS-vs-BATTERY
-> > > boolean.
-> > > 
-> > > Signed-off-by: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
-> > > ---
-> > >  .../bindings/soc/qcom/qcom,pmic-glink.yaml          | 21 +++++++++++++++++++++
-> > >  1 file changed, 21 insertions(+)
-> > > 
-> > > diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-> > > index 8ca057c4e3e6..4204df0fa4fc 100644
-> > > --- a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-> > > +++ b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-> > > @@ -80,6 +80,27 @@ properties:
-> > >        - const: charge_limit_end
-> > >        - const: charge_limit_delta
-> > >  
-> > > +  qcom,battmgr-interfaces:
-> > > +    $ref: /schemas/types.yaml#/definitions/string-array
-> > > +    minItems: 1
-> > > +    maxItems: 4
-> > > +    items:
-> > > +      enum:
-> > > +        - ac
-> > > +        - battery
-> > > +        - usb
-> > > +        - wireless
-> > 
-> > Don't we need something generic? How other devices handle missing power
-> > connectors?
-> 
-> Thanks. I agree that a generic solution would be preferable if there is
-> an existing binding for this use case.
-> 
-> In this case, the driver registers the power-supply interfaces independently
-> of whether the firmware reports the corresponding hardware as present.
-> On RB3Gen2, Batt_ID is hard-wired to ground through a 10 kΩ resistor,
-> so the firmware reports the battery interface and provides dummy battery values
-> for the Debug_Board configuration. This differs from Hamoa and Glymur,
-> where a debug-board DIP switch indicates the configuration.
-> 
-> The proposed Device Tree property lets the board describe which interfaces
-> the driver should register. This avoids exposing a battery supply—and creating
-> its associated thermal zone—when no battery is present, while preserving
-> the firmware’s behavior for the hardware.
-> 
-> I’m not aware of a generic property that controls registration of these
-> PMIC-GLINK power-supply interfaces. If there is an existing generic binding
-> for this purpose, I’d be happy to use it; otherwise, would a property
-> on the PMIC-GLINK node be acceptable ?
+This series extends the Realtek I2C driver to support the RTL9330 family.
+These SoCs have one I2C engine containing four independent controllers
+with dedicated SCL/SDA pairs. The engine is represented by one node with
+four bus children identifying the hardware controllers. Clients and
+clock-frequency belong below the corresponding bus child.
 
-A gentle reminder: Could you please advise whether a generic property exists
-to control registration of these PMIC-GLINK power-supply interfaces, or whether
-qcom,battmgr-interfaces would be acceptable?
+Patches 1-4 address existing driver issues and can be taken independently
+of RTL9330 support. Patches 1-3 are functional fixes; patch 4 is a
+non-functional const-correctness cleanup. Patches 5-9 prepare the shared
+driver and add the RTL9330-family feature.
 
-regards
-Rakesh kota
->
-> regards
-> Rakesh kota
-> > 
-> > Best regards,
-> > Krzysztof
-> > 
-> > -- 
-> > Krzysztof Kozlowski <krzk@kernel.org>
+Fixes and cleanup (patches 1-4):
+
+  1. Select the required syscon support so that the driver does not depend
+     on unrelated configuration options enabling syscon and regmap.
+
+  2. Initialize the hardware before registering adapters, since adapter
+     registration can probe clients and initiate transfers immediately.
+     Initialization errors are also reported before exposing adapters.
+
+  3. Skip disabled bus nodes, restoring the available-child traversal used
+     before the fwnode-to-OF conversion. Keep adapter registration
+     consistent with the available-child count used for the channel limit.
+
+  4. Remove unnecessary casts from the OF match table. Its data member is
+     already const void *, so the driver-data pointers need no casts.
+
+RTL9330-family feature support (patches 5-9):
+
+  5. Extract adapter registration into a shared helper so that controller
+     discovery can evolve without duplicating clock and adapter setup.
+
+  6. Separate controller state from shared device resources. Each
+     controller owns its register fields, buffers, channel-selection state
+     and transaction lock; the device retains the regmap and clock.
+
+  7. Prepare the shared driver for multiple controllers per device, using
+     counted flexible arrays, hardware controller IDs and separate control
+     and data-buffer strides. Initialize controller contexts before
+     registering adapters and propagate clock-configuration errors.
+
+  8. Add a separate RTL9330-family binding, leaving the existing binding
+     unchanged. Describe the engine's complete 0x74-byte register block
+     at switch-core-relative offset 0x1000 and bus children numbered 0-3.
+     Add RTL9332 and RTL9335 compatibles with an RTL9330 fallback and
+     document the supported bus frequencies.
+
+  9. Add the RTL9330 register layout and callbacks, selecting four
+     controllers with one bus each through variant data. Configure the
+     supported 50, 100 and 400 kHz divider encodings and allow the driver
+     to be selected under ARCH_REALTEK.
+
+The existing SDA-channel layout and DT ABI are retained for the other
+variants. RTL9330 controllers have independent transaction locks, allowing
+transfers on different controllers to proceed concurrently.
+
+I am adding myself to the existing driver MAINTAINERS entry to maintain
+the RTL9330-family support and am listed as maintainer of the new binding.
+
+Tested on RTL9335 with successful client communication on controller 0.
+Controllers 1-3 register adapters, but scans found no responding devices.
+Their board routing is unknown and the signals were inaccessible for
+measurement. Simultaneous successful transfers across controllers have not
+been verified.
+
+AI assistance was used for parts of the driver, binding, documentation
+and validation.
+
+=2D--
+Changes in v4:
+- bindings: fix line wrap in description
+- bindings: include Reviewed-by of Rob
+- rebased
+v3: https://lore.kernel.org/all/20261225222611.470496-1-jonas@jonasjelonek=
+.de/
+
+Changes in v3:
+- Add a separate preparatory fix restoring available-child traversal so
+  disabled bus nodes do not register adapters and counting matches
+  registration.
+- Represent RTL9330 as one engine node with four controller bus children,
+  rather than separate compatible-bearing nodes with four ranges each.
+  Put clients and clock-frequency beneath the corresponding bus child.
+- Describe the complete register block as <0x1000 0x74>, including the
+  slave-control register, which the driver leaves untouched.
+- Replace RTL9330-specific register-layout validation with the shared
+  register-base path and variant-provided control and data-buffer strides.
+  Derive register addresses from hardware controller IDs, preserving
+  correct addressing for sparse or disabled bus children.
+- Add two preparatory commits separating controller state from device
+  resources and introducing generic multi-controller support. Keep the
+  final support commit limited to RTL9330-specific additions.
+- Initialize all controller contexts before registering adapters, ensuring
+  controller resources outlive adapters and clients during teardown.
+- Keep transaction locks per controller, not per engine, and use counted
+  flexible arrays for controller pointers and channels.
+- Move clock-configuration error propagation into the shared preparation.
+- Move the OF match-data cast cleanup before adapter-helper extraction.
+- Drop the unused optional clocks property from the RTL9330 binding.
+- Use four-space indentation in the binding's DTS example.
+- Rebase.
+v2: https://lore.kernel.org/all/20261220232305.2548219-1-jonas@jonasjelone=
+k.de/
+
+Changes in v2:
+- Add a prerequisite fix selecting MFD_SYSCON so that syscon and regmap
+  support are available independently of unrelated configuration options.
+- Add a Fixes tag to the initialization-ordering fix.
+- Introduce a separate RTL9330-family binding, leaving the existing
+  RTL9301-family binding unchanged.
+- Describe all four register ranges per master, with explicit ordering
+  and sizes (4, 4, 4 and 16 bytes), instead of only the MST_CTRL_0 offset.
+  Document switch-core-relative addressing, with one address cell and
+  one size cell in the parent, and require the I2C bus cell properties.
+- Validate the complete register layout and resource sizes before
+  controller initialization, rejecting inconsistent master resources.
+  Use the matched layout's data-buffer address.
+- Add myself to the existing driver MAINTAINERS entry for RTL9330-family
+  support and as maintainer of the new binding.
+v1: https://lore.kernel.org/all/20261214103439.870334-1-jonas@jonasjelonek=
+.de/
+
+=2D--
+Jonas Jelonek (9):
+  i2c: rtl9300: select required syscon support
+  i2c: rtl9300: initialize hardware before registering adapters
+  i2c: rtl9300: skip disabled bus nodes
+  i2c: rtl9300: remove unnecessary casts from OF match data
+  i2c: rtl9300: extract adapter registration helper
+  i2c: rtl9300: separate controller state from device resources
+  i2c: rtl9300: prepare for multiple controllers per device
+  dt-bindings: i2c: add support for Realtek RTL9330 family
+  i2c: rtl9300: add support for RTL9330 family
+
+ .../bindings/i2c/realtek,rtl9330-i2c.yaml     |  99 +++++
+ MAINTAINERS                                   |   2 +
+ drivers/i2c/busses/Kconfig                    |   5 +-
+ drivers/i2c/busses/i2c-rtl9300.c              | 418 ++++++++++++------
+ 4 files changed, 396 insertions(+), 128 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/i2c/realtek,rtl9330-=
+i2c.yaml
+
+
+base-commit: 4535c040ac4a3ca924846ae144bf874c01ad5321
+=2D-=20
+2.53.0
+
