@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798567106;
-	b=HPb+UyhfUYE3En3NaaZoUJVHTx9GrUXVOuZ91yc9z0XfJO0Vkffl/7jeD2XTQL3dJ8uk
-	 n3y56XrNC7sd7UFq2iWfkPYDw1mjpZgePFsGqfyY3tmdmg+wTE4BLQCjE2OytlzlZDSfh
-	 QsL9dlDWqD3ukyg27V4i6+Srw3ta6dHrZh1j7xdS9RwbTXay46EdkYq+JRYqy6h3gQLNa
-	 mGScJaF8O2Lart1g+fmDTxsJ6MS1+GdbJr7WceJdEl9PX+Ksk4SwK9HOq/uVqzNoWrOAj
-	 Ywb4kF8/TI3RzMVOjFgG5jpwRUUUDJSc1KXt90qWWDJg1iT8rWJgehPd4F/0A2lY27w==
+	t=1798567154;
+	b=2nIhUncrwRAeyAiwEW5WZu4ZiiI7nt8IDOTba6aCFUWTbXEYPP06NIuFt1HWMEVHW+Sk
+	 ayUURbRG9ZOUf0oe8YsbioOVs/FBJKPp7gGDmEn8jBZyM8XLAYzvh7M+LcqsWl/QGyGYJ
+	 gPRzR3jKZ6S+ipiodQqbNpJu7bkntaRTyxEf2SvOroASTHj5OVnLhJwSqy8cwIoAe1fN6
+	 ubmuY4UEWbHfjOjkioQOA7rUV/mIlT56b9KzSLWKHg87fXqMpzgo8hstcjYhetV3aUcZV
+	 6XYkVO60PWxGBw94zqn7z+65tzA+SkoQml56DYR8mVlQ4HD83naBA0DODnUbLCxZ1xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567154;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fwqqMVzZLUqXErHtDmYDvpc3cJxOVuiLAF1FxLyguVI=;
-	b=k9j2LahfnnlR7lZ+jmjsSXmUQUhXu9H54q0AgEgLzZgezyewvE7IsI3rxt9ExqHgthwT
-	 shtYqN7RAaC4OKzHhYff2t3nmRwy0kOHWU+I8vD1wfwTgwb4HCo+oclVE2b3Z2iiCzz/A
-	 VjzcDnIu1nOVb0Q3vsmZrZVNPFGmSdgMa10WaVynoJ8PLg5uwkprHjB6ti6OoT3oYYwIV
-	 whCIbJFK52T7o+/2e36MOMK5B5IdE+t4f03SqWsBY+AQ80RXbPmUFcE52kcmcps4MtmFg
-	 LISVgr9kJlFm5aehALuO1eotWwSAuleD5RwVvm+Golp5ngLQygx3II90UTOMaxtXXYw==
+	bh=dH6phZJ2C5oKTELyaNwvQ+2qZyq6Af7svE9yI3bpL7k=;
+	b=sqa8IUdqDJsRCDscnla4MtEWFe2oEGm9EwLVMFw/7k0YSMF1gfufSHqDLnwj7KCpwmIq
+	 Mbqw48tXcz6UNSpPoqybTGRVlX7YCMm1fZ497rIULJv3aowsDJnS6XfAMYowerhegb8rJ
+	 JFGtaj7qCZbAO0Nctnc+CpcpqfB4wJIlY9YHuQ8pHJKpSDntODH3Klj80baX5nebNwtbj
+	 r5vSMQ969SgyifA922zXww3ldeWkfA2ul9vTAvaZZaoSmyyZrVteHgQ7O3XxBFkrwTWYK
+	 aKCeo2qvDWeB+6+ytrSDE3GY/OjBgssrkZBGrj/Se19dqzGG4zB8qEU515Z6y0CMJ7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SajAT/AZ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RB4/7esV";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA5B606A31F;
-	Tue, 29 Dec 2026 17:58:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A7A2606A31F;
+	Tue, 29 Dec 2026 17:59:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SajAT/AZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD7371F000DA;
-	Tue, 29 Dec 2026 17:58:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RB4/7esV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABD1C1F000D9;
+	Tue, 29 Dec 2026 17:59:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798567106;
-	bh=fwqqMVzZLUqXErHtDmYDvpc3cJxOVuiLAF1FxLyguVI=;
+	s=k20260515; t=1798567153;
+	bh=dH6phZJ2C5oKTELyaNwvQ+2qZyq6Af7svE9yI3bpL7k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SajAT/AZjHrYc/vSqp19mlkNnR9mq5ZQkFbUamm5uS7bOAK5YncxrDNSkGwNCA7Ae
-	 HK34aXs3GXXqTmHFeDHUNgYYLcagLxt/vYIfRtjulm7YEfrDqbjaLXCEGsmcLm09QJ
-	 +Sfz4CjPlUbzgTJfXB8Zye4cGo3tLO7K8WxS/Ne9G1kqQx/m/Mfe3DkjLMeLnqosyL
-	 +K40aF2CTp+c7lcvlEYM5VeHWS4JkrDs4ofvIyvWxJ8vTSOgwJDt/kL/eITHebg2oe
-	 cl2OdSmmpJZZ/enPP3Od9xVI1Jwb1Mb+X5hoJsCEiTAXPN+XKfk8i8kH5ilkj1w7ba
-	 TmO6cc/Umdk7Q==
-Message-ID: <sashiko-outbox-291930@kernel.org>
+	b=RB4/7esVeK0DvTC1PyoLlZDZ1aFQyBxkjdZgQwz+5TxchUfMGn3bUYoZfQeJ0gDlB
+	 DN2ToNj3G+RvB2W9QKXZa4pW8hNgBt9yktKpmO9ls/xtG9UZbH8ti1ANeD1f+pb9P5
+	 1gdEQsw49qS1+aAnAKY8jwKb7XP5rmNuS96Ek9rCTPQdUfg3dhocWXN9dEQZg1ECqL
+	 Cbzahxfeb96daseRHjLHgwmbMv3+hQZ0BFovQmOr2dhgauDuQjotxT42a+j6onl9rD
+	 rNhFXkZlV5NOAzNoZ5H/w8b7IwFzGQ+722WWD+Wi4SemOTavggmIEnPSHR+fMAghk7
+	 fWtX4NrcvSyXw==
+Message-ID: <sashiko-outbox-291931@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 6/6] arm64: dts: qcom: msm8998: add the CPU BWMON
+Subject: Re: [PATCH v3 5/6] arm64: dts: qcom: msm8998: add interconnects
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261229-msm8998-icc-v3-6-2a9e88f2cf4c@oss.qualcomm.com>
+In-Reply-To: <20261229-msm8998-icc-v3-5-2a9e88f2cf4c@oss.qualcomm.com>
 References: <20261229-msm8998-icc-v3-0-2a9e88f2cf4c@oss.qualcomm.com>
- <20261229-msm8998-icc-v3-6-2a9e88f2cf4c@oss.qualcomm.com>
+ <20261229-msm8998-icc-v3-5-2a9e88f2cf4c@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,98 +60,118 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 17:58:25 +0000
+Date: Tue, 29 Dec 2026 17:59:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] arm64: dts: qcom: msm8998: venus video-mem lacks bw tables in
-  load_scale_bw()
-- [Medium] arm64: dts: qcom: msm8998: A540 disable_clk() pins bimc_clk
-  at 412 MHz
+- [High] arm64: dts: qcom: msm8998: mnoc breaks simple-framebuffer on
+  OnePlus 5/5T
+- [Medium] arm64: dts: qcom: msm8998: adreno_gpu OPP pins BIMC at 412
+  MHz on suspend
+- [Medium] arm64: dts: qcom: msm8998: venus interconnects starve
+  bandwidth to 1000 kBps
 --
 
-commit 3010ca08448a802206e3fbd98a30b1d7da581f3b
+commit f47e0b6a488622b2a96c03d60ba3db3e7eefe7ff
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-arm64: dts: qcom: msm8998: add the CPU BWMON
+arm64: dts: qcom: msm8998: add interconnects
 
-This commit adds the CPU bandwidth monitor node (pmu@1008000) and its
-OPP table to the MSM8998 devicetree so the CPUs can vote on DDR
-bandwidth via the GNOC to BIMC interconnect path.
+This commit adds the eight NoC interconnect provider nodes to msm8998.dtsi
+and wires up interconnect paths and OPP bandwidth entries for the GPU,
+MDSS, Venus, PCIe, UFS, USB, SDHC2, and BLSP controllers.
 
 > diff --git a/arch/arm64/boot/dts/qcom/msm8998.dtsi b/arch/arm64/boot/dts/=
 qcom/msm8998.dtsi
-> index bf9dcecd89814..627447437634d 100644
+> index bd8b69e323e12..bf9dcecd89814 100644
 > --- a/arch/arm64/boot/dts/qcom/msm8998.dtsi
 > +++ b/arch/arm64/boot/dts/qcom/msm8998.dtsi
-> @@ -861,6 +861,69 @@ qusb2_hstx_trim: hstx-trim@23a {
->  			};
->  		};
-> =20
-> +		pmu@1008000 {
-> +			compatible =3D "qcom,msm8998-bwmon";
-> +			reg =3D <0x01008000 0x300>, <0x01001000 0x200>;
-> +			reg-names =3D "monitor", "global";
-> +			interrupts =3D <GIC_SPI 183 IRQ_TYPE_LEVEL_HIGH>;
-> +			interconnects =3D <&gnoc MASTER_APSS_PROC RPM_ACTIVE_TAG
-> +					 &bimc SLAVE_EBI RPM_ACTIVE_TAG>;
+
+[ ... ]
+
+> +		mnoc: interconnect@1740000 {
+> +			compatible =3D "qcom,msm8998-mnoc";
+> +			reg =3D <0x01740000 0x10000>;
+> +
+> +			clocks =3D <&mmcc MNOC_AHB_CLK>,
+> +				 <&mmcc MNOC_MAXI_CLK>;
+> +			clock-names =3D "iface",
+> +				      "mnoc_bus";
+> +
+> +			#interconnect-cells =3D <2>;
 
 [Severity: High]
-Does commit "arm64: dts: qcom: msm8998: add interconnects" leave Venus
-hardware video streams starved of MNOC and BIMC bandwidth once
-icc_sync_state() drops boot votes?
+Does enabling mnoc here break simple-framebuffer on OnePlus 5 and 5T?
 
-That commit wires video-mem on the venus node, so venus_probe() acquires
-core->video_path, but msm8998_res in drivers/media/platform/qcom/venus/core=
-.c
-leaves bw_tbl_enc and bw_tbl_dec unset.  In load_scale_bw(), mbs_to_bw()
-then returns 0 and falls back to voting 1000 kBps average and 0 peak.
+Unlike msm8998-clamshell.dtsi, msm8998-oneplus-common.dtsi keeps mmcc
+enabled so framebuffer0 can hold the MDSS clocks and GDSC, while leaving
+mdss and venus disabled.  With all eight NoC providers enabled, mnoc
+probes and all providers reach sync_state.
 
-Since neither msm8998_mnoc nor msm8998_bimc sets keep_alive and this CPU
-BWMON does not vote on MNOC, active Venus decode and encode streams will
-be starved of memory bandwidth and drop frames unless the MSM8998 Venus
-bandwidth tables are added before wiring video-mem.
+Because framebuffer0 has no interconnect vote and msm8998_mnoc leaves
+keep_alive false, icc_sync_state() calls qcom_icc_set() to vote rate 0
+for mmaxi_0_clk in both active and sleep RPM sets, gating the MMSS NoC
+AXI bus clock underneath the active bootloader display scanout.
 
+[ ... ]
+
+> @@ -1541,6 +1635,10 @@ adreno_gpu: gpu@5000000 {
+>  				"rbcpr",
+>  				"core";
+> =20
+> +			interconnects =3D <&bimc MASTER_OXILI RPM_ALWAYS_TAG
+> +					 &bimc SLAVE_EBI RPM_ALWAYS_TAG>;
+> +			interconnect-names =3D "gfx-mem";
 > +
-> +			operating-points-v2 =3D <&cpu_bwmon_opp_table>;
-> +
-> +			cpu_bwmon_opp_table: opp-table {
-> +				compatible =3D "operating-points-v2";
-> +
-> +				opp-0 {
-> +					opp-peak-kBps =3D <800000>;
-> +				};
-> +
-> +				opp-1 {
-> +					opp-peak-kBps =3D <1200000>;
-> +				};
-> +
-> +				opp-2 {
-> +					opp-peak-kBps =3D <1600000>;
-> +				};
-> +
-> +				opp-3 {
-> +					opp-peak-kBps =3D <2400000>;
-> +				};
-> +
-> +				opp-4 {
+>  			interrupts =3D <GIC_SPI 300 IRQ_TYPE_LEVEL_HIGH>;
+>  			iommus =3D <&adreno_smmu 0>;
+>  			operating-points-v2 =3D <&gpu_opp_table>;
+
+[ ... ]
+
+>  				opp-257000000 {
+>  					opp-hz =3D /bits/ 64 <257000000>;
+>  					opp-level =3D <RPM_SMD_LEVEL_MIN_SVS>;
 > +					opp-peak-kBps =3D <3296000>;
-> +				};
+>  					opp-supported-hw =3D <0xff>;
+>  				};
 
 [Severity: Medium]
-Can the Adreno A540 suspend path pin bimc_clk at 412 MHz and defeat opp-0
-through opp-3 here?
+Will this pin bimc_clk at 412 MHz during GPU runtime suspend and system
+sleep?
 
-Commit "arm64: dts: qcom: msm8998: add interconnects" wired gfx-mem on
-adreno_gpu with RPM_ALWAYS_TAG and opp-peak-kBps =3D <3296000> on its lowest
-OPP (opp-257000000).  On suspend, disable_clk() in msm_gpu.c calls
-dev_pm_opp_set_rate(&gpu->pdev->dev, 27000000) instead of rate 0.
+Adreno 540 suspends via a5xx_pm_suspend() -> disable_clk(), which calls
+dev_pm_opp_set_rate(&gpu->pdev->dev, 27000000) rather than dropping the
+OPP.  Because 27000000 is non-zero, dev_pm_opp_set_rate() selects
+opp-257000000 instead of disabling the OPP table.
 
-Because target_freq is non-zero, dev_pm_opp_set_rate() skips
-_disable_opp_table(), selects opp-257000000, and keeps the 3296000 kBps
-vote.  Once the GPU resumes once, bimc_clk stays pinned at 412 MHz in both
-RPM active and sleep sets during idle and suspend, increasing power draw.
+With RPM_ALWAYS_TAG on gfx-mem, that 3296000 kBps vote stays in both
+active and sleep RPM sets, keeping bimc_clk (buswidth 8) at or above
+412 MHz whenever the GPU is suspended after its first resume.
+
+[ ... ]
+
+> @@ -3181,6 +3395,12 @@ venus: video-codec@cc00000 {
+>  				 <&mmcc VIDEO_AXI_CLK>,
+>  				 <&mmcc VIDEO_MAXI_CLK>;
+>  			clock-names =3D "core", "iface", "bus", "mbus";
+> +
+> +			interconnects =3D <&mnoc MASTER_VENUS RPM_ALWAYS_TAG
+> +					 &bimc SLAVE_EBI RPM_ALWAYS_TAG>,
+> +					<&gnoc MASTER_APSS_PROC RPM_ACTIVE_TAG
+> +					 &mnoc_ahb SLAVE_VENUS_CFG RPM_ACTIVE_TAG>;
+> +			interconnect-names =3D "video-mem", "cpu-cfg";
+>  			iommus =3D <&mmss_smmu 0x400>,
+
+[Severity: Medium]
+Should wiring up the venus interconnects wait until msm8998_res in
+drivers/media/platform/qcom/venus/core.c has bandwidth tables?
+
+Without bw_tbl_enc and bw_tbl_dec, load_scale_bw() falls back to voting
+1000 kBps average and 0 peak on video-mem.  On boards enabling both mmcc
+and venus, once icc_sync_state() drops boot votes, MNOC and BIMC only get
+that 1000 kBps vote during streaming, starving video bandwidth.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-msm8998-ic=
-c-v3-0-2a9e88f2cf4c@oss.qualcomm.com?part=3D6
+c-v3-0-2a9e88f2cf4c@oss.qualcomm.com?part=3D5
