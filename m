@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798536319;
-	b=PyOnXpg43pcLprz6QcSZO7U5PW1lVXN5c65bEHTK1LTdxjP2bBz+tsQB1LEvPUJbtopZ
-	 vd7YbyH1h62in4010UNr0hxFbFOWUmT/98mNSGbNLc3SsmrE8O14fJCUit212nxwSnVDB
-	 QFp/1+JFEDB/sgZlwuPGe4/tMACzgri0qDtmHXqmJi5KYSa1DG05tlvQvgIUrL0pmc21h
-	 +mOEsxnZyXiRslB5lZvzIbDJi6x6sjUVo5La6zO91kAjDAbzPOjUj9s8CC94dDVRhPdbj
-	 dQlnYag12ej4wH7/3UGRKQFGl6+SNwRWiLkxZKspPY7RZ/FSTIDeNv8xLFMJgLiqwlw==
+	t=1798536373;
+	b=A1IaWeQLTKnU5S5uTGr07AsLgN9M/y+aQPkXqEP1X4m51VihfTpQVgUHrNTwJjrEgoAv
+	 LW9G0ODvOo8qxIL90Y8lGh1VbBQN+Z0d79ZBZfWTiaY9yf3ExHhrjOaZec/cuDVKshYJs
+	 HAkC0Ik2ALU7PEODyf49RKAcnIVIwyB7Lf8PGTfclClV9/GtSZ5CzfDVW9Q4bLxe7qYN0
+	 6J3zap+d7Hx69CRK0x7eWW4rLxEi/OosD9BzWkoFQg0KtNn+8KY2OvrWny2V0kRGVPfCu
+	 ChlZsDJwbdva/xNZhDh0r5chswegMnUuga4SOWtVKxtYs8K3W+wpyAEjc2q0g/kHoBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798536319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798536373;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fkNddM6iJX+wlIKA9510yVtgR14A49Ch6g2Ag1bgQ48=;
-	b=29uhgE9zCOwbMOZRVCdW3ttUn07/tsbK0x9LbfBh/KT+OsQ/Qj1eGWdFRX62Oz4sQ9Xl
-	 bLdG3Vx7XWrO3SOOJ7S5AxZnO5Dreg4U3Is9OuYxefHy55pfllbLOSl5TnFygUxpasj8A
-	 pga4AS2sq3z/X7dHQLNY8isOWwwkh3EbN8Jd4G4H9SZ0skZM9gntMHeFQkETRL1thyiY8
-	 +zQ2g4nw42k58G0JsqIDmXUW9hARbln9ABSwXBc3nl/hqtOo9AOj7mkxD42ab5+ITcjt1
-	 Zb5K8hKX21+XryHw7wLGzwqkrr4J9qKirpNX5F5y/Qv5kzP0nIVBiqi5EOjCWrUFKXw==
+	bh=MxKpzOOyRkSOyNcb2fCr2VErFjaaZF+ftSr39ElRGx4=;
+	b=ZD33UqUG0WfKH5xujVFC5fQ1Yw1JmqNNgkjEJTH0nS3lEh4ZVVNHqIKwKHWUUQ2A+9j8
+	 J7cjcPBnUoqWO9H+/Sm6EDnyEtmyEVPgmVcR5wVUT9fHWF3BPOf5zXYmnYBcOTsLFUuA8
+	 tW+v0mH7JrZZ9xPINC000bZ/r5oa3T3Ca3Tk1me12NUyGHd7dhqNa0XFaJGzyMKDjYQog
+	 MEe2LFW1SfmTewCyNwJGe159/7+CVKTrb93PAk9yuwtzV72v4HHWWDC7HhhWLthHXhcpH
+	 AqU5jvCm8mfwv/QfxLAa4X5CNJjqs3ggXgIkPVRAdY4MruoUDxLzud+E2K4pTW051Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dO/ODg3y";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EetPfeno;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FC1606A31F
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 09:25:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA976606A31F
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 09:26:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dO/ODg3y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33CD21F000D9;
-	Tue, 29 Dec 2026 09:25:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EetPfeno
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 022B61F000D9;
+	Tue, 29 Dec 2026 09:26:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798536319;
-	bh=fkNddM6iJX+wlIKA9510yVtgR14A49Ch6g2Ag1bgQ48=;
+	s=k20260515; t=1798536373;
+	bh=MxKpzOOyRkSOyNcb2fCr2VErFjaaZF+ftSr39ElRGx4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dO/ODg3yDBI8mbZzTRXuOWE5JUbqpoC3azT2L2EXl0iQKIj+9KZEvTgn4j3tkDJK6
-	 xKeAlRMQGIhYtSw/kynkeAsO4N4ETrLrLifvLIdkWusPkEGyBmAxT8oT/jgA/1xu4O
-	 vR5GBWq1Y8fhHhF1z5MmjnZQDoaqfpdXfQUEtIDnUud6wjLfXMLlwWpRxCH8udqRtX
-	 m56rckpvorlpeEFRs/eVO4R+PTgjQH7JiEXlNuDmSPEFBfrGLH0CBG63FT7jn8J6r9
-	 iSfN3m/UjRWhEcWbcLq59nGe2Nnj6lcgLXJqqHTbdw3th5kCPUbRyp33dA4+SjqQhH
-	 ZAdgD9gp37MIg==
-Message-ID: <sashiko-outbox-291320@kernel.org>
+	b=EetPfenowUtQppf+qFTdr/kOXntkf0MCl1l5sHKXg+sFZWL9y/sSNjCrynbcW6GTB
+	 Vld5MxCi5Je0iTNoRBh2AjPJG0bVgw/IWSMZ4QDCHVCIq8CJeK62+2/7g71FKiNAet
+	 SK+3DC+zCoCttjuJH+ohKBalIwsUOFE9mGYno+1FgGYVmzISHy4rg3LGqHVARaNX9g
+	 cGrNL7ngjs56sg48KKmm5OSEm2126ksdNRvijM2Iqlw4FCsRXsxo4FaDqxHOpUhYu4
+	 hkHTRNnuqRqnq+aFbiAxtZXYb3gVxLg7Fkm+V6Hef3V97FgAEKiwoyKYJbfpnwl8U0
+	 p+fudDKxHiaNA==
+Message-ID: <sashiko-outbox-291321@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/6] dt-bindings: media: dongwoon,dw9719: Add DW9800W
+Subject: Re: [PATCH 5/6] dt-bindings: media: Add OmniVision OV13358 sensor
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mathesh Velayudan" <123v.mathesh@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261229091725.345469-1-123v.mathesh@gmail.com>
+In-Reply-To: <20261229091725.345469-5-123v.mathesh@gmail.com>
 References: <20261229091725.345469-1-123v.mathesh@gmail.com>
+ <20261229091725.345469-5-123v.mathesh@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -59,102 +60,155 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 09:25:18 +0000
+Date: Tue, 29 Dec 2026 09:26:12 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] dt-bindings: media: unconstrained dongwoon,sac-mode for
-  dongwoon,dw9800w
-- [Low] dt-bindings: media: inaccurate DW9800K/DW9800W description in
-  dw9719 binding
-- [Low] dt-bindings: media: YAML line folding splits digital-to-analog
-  in description
+- [Medium] dt-bindings: media: ov13358 example uses undefined &cci_i2c1
+  reference
+- [Medium] dt-bindings: media: ov13358 defines deprecated
+  clock-frequency property
+- [Medium] dt-bindings: media: ov13358 defines deprecated pwdn-gpios
+  property
+- [Medium] dt-bindings: media: ov13358 uses 0-based CSI-2 data-lanes
+  without clock-lanes
+- [Low] dt-bindings: media: ov13358 YAML file is missing trailing
+  newline
+- [Low] dt-bindings: media: ov13358 duplicates ovti,ov13855.yaml
+  verbatim
+- [Low] dt-bindings: media: ov13358 port and endpoint omit required
+  properties
 --
 
-commit 0d18015e3a5ccca64a8e62463541deefed878041
+commit 4fe97ad59db271323f1c53ff9abf85ba28396ccf
 Author: Mathesh Velayudan <123v.mathesh@gmail.com>
 
-dt-bindings: media: dongwoon,dw9719: Add DW9800W
+dt-bindings: media: Add OmniVision OV13358 sensor
 
-This commit adds the dongwoon,dw9800w compatible string and updates the
-binding description for the DW9800K and DW9800W VCM drivers.
+This commit adds a Devicetree binding schema for the OmniVision OV13358
+13MP monochrome CMOS image sensor.
 
-> diff --git a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.=
-yaml b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml
-> index 8e8d62436e0d0..f8aea61784dcf 100644
-> --- a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml
-> +++ b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml
-> @@ -10,10 +10,12 @@ maintainers:
->    - Andr=C3=A9 Apitzsch <git@apitzsch.eu>
-> =20
->  description:
-> -  The Dongwoon DW9718S/9719/9761 is a single 10-bit digital-to-analog co=
-nverter
-> -  with 100 mA output current sink capability, designed for linear contro=
-l of
-> -  voice coil motors (VCM) in camera lenses. This chip provides a Smart A=
-ctuator
-> -  Control (SAC) mode intended for driving voice coil lenses in camera mo=
-dules.
-> +  The Dongwoon DW9718S/9719/9761/9800K/9800W is a single 10-bit digital-=
-to-
-> +  analog converter with output current sink capability, designed for lin=
-ear
-
-[Severity: Low]
-Breaking "digital-to-analog" across lines inside a plain YAML scalar
-causes YAML line folding to turn the newline into a space, producing
-"digital-to- analog" in the parsed description.  Wrapping before
-"digital-to-analog" avoids this.
-
-> +  control of voice coil motors (VCM) in camera lenses. These chips provi=
-de a
-> +  Smart Actuator Control (SAC) mode intended for driving voice coil lens=
-es in
-> +  camera modules. The DW9800K/DW9800W are bi-direction VCM drivers that =
-share
-> +  the DW9719 register layout and differ mainly in their default VCM freq=
-uency.
-
-[Severity: Low]
-Is this description (and the commit message) accurate in saying DW9800K
-and DW9800W share the DW9719 register layout?
-
-In drivers/media/i2c/dw9719.c, DW9800K lacks the DW9719_INFO register and
-places a 2-bit SAC field at DW9800K_MODE_SAC_SHIFT (bit 6) with default 1
-and no mode_low_bits.  DW9719 uses a 3-bit SAC field at bit 4 with
-default 4 and mode_low_bits.
-
-DW9800W shares the DW9800K layout and differs from DW9800K in its default
-VCM frequency (0x60 vs 0x10; DW9719 already uses 0x60).
-
-The first sentence also groups DW9800K/DW9800W as output current sink
-DACs, which contradicts calling them bi-direction VCM drivers here.
+> diff --git a/Documentation/devicetree/bindings/media/i2c/ovti,ov13358.yam=
+l b/Documentation/devicetree/bindings/media/i2c/ovti,ov13358.yaml
+> new file mode 100644
+> index 0000000000000..7875b8d88515f
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/media/i2c/ovti,ov13358.yaml
+> @@ -0,0 +1,119 @@
 
 [ ... ]
 
-> @@ -22,6 +24,7 @@ properties:
->        - dongwoon,dw9719
->        - dongwoon,dw9761
->        - dongwoon,dw9800k
-> +      - dongwoon,dw9800w
+> +properties:
+> +  compatible:
+> +    const: ovti,ov13358
+
+[Severity: Low]
+Can ovti,ov13358 be added to the compatible enum in ovti,ov13855.yaml
+(introduced in commit "dt-bindings: media: Add OmniVision OV13855 sensor")
+instead of duplicating the entire schema?  Every property, constraint,
+supply, GPIO, port definition, and required entry is identical between the
+two files with no variant differences.
+
+[ ... ]
+
+> +  clock-frequency:
+> +    description:
+> +      Frequency of the xvclk clock in Hertz.
 
 [Severity: Medium]
-Should dongwoon,sac-mode be constrained for dongwoon,dw9800w (and
-dongwoon,dw9800k) via allOf?
+Should clock-frequency be omitted here and in the example?  It was
+deprecated for camera sensors in aa1826696a55 ("dt-bindings: media:
+Deprecate clock-frequency property for camera sensors") in favor of
+assigned-clocks and assigned-clock-rates.
 
-The top-level property allows values 0 through 7 with default 4, but
-dw9719_power_up() defaults to 1 and shifts sac_mode left by
-DW9800K_MODE_SAC_SHIFT (6) into the 8-bit DW9719_MODE register.
+On Device Tree platforms, non-legacy devm_v4l2_sensor_clk_get() ignores
+clock-frequency for clk_set_rate(), so a DTS following this example will
+fail to configure the 24 MHz MCLK rate whenever the clock's default rate
+differs.
 
-Values 4 through 7 (including the schema's documented default of 4)
-overflow 8 bits and are silently truncated by 1-byte cci_write(),
-programming the wrong mode (for example, 4 << 6 becomes 0x00, selecting
-Direct mode instead of SAC3).
+[ ... ]
 
-Constraining dongwoon,sac-mode to 0..3 with default 1 for these
-compatibles would match the hardware and driver.
+> +  pwdn-gpios:
+> +    description:
+> +      Phandle and specifier for the GPIO controlling sensor power-down /
+> +      standby. Optional; when absent the sensor is taken out of standby =
+via
+> +      the mode_select register.
+> +    maxItems: 1
+
+[Severity: Medium]
+Should this binding use powerdown-gpios instead of pwdn-gpios?
+Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml marks
+pwdn-gpios as deprecated in favor of powerdown-gpios, so introducing it
+here locks in a deprecated DT ABI property.
+
+> +
+> +  port:
+> +    $ref: /schemas/graph.yaml#/$defs/port-base
+> +    additionalProperties: false
+> +
+> +    properties:
+> +      endpoint:
+> +        $ref: /schemas/media/video-interfaces.yaml#
+> +        unevaluatedProperties: false
+> +
+> +        properties:
+> +          data-lanes:
+> +            minItems: 1
+> +            maxItems: 4
+> +
+> +          link-frequencies: true
+
+[Severity: Low]
+Should port require endpoint, and should endpoint require data-lanes and
+link-frequencies?  Because video-interfaces.yaml defines no required
+properties, an empty port node or an endpoint missing data-lanes and
+link-frequencies currently passes dt_binding_check.
+
+[ ... ]
+
+> +    &cci_i2c1 {
+> +        camera-sensor@36 {
+> +            compatible =3D "ovti,ov13358";
+> +            reg =3D <0x36>;
+
+[Severity: Medium]
+Does &cci_i2c1 break dtc compilation during make dt_binding_check?
+dt-extract-example wraps each example inside a synthetic subnode where
+&label node overrides are invalid and cci_i2c1 is undefined.
+
+Placing the sensor node inside an i2c bus node with #address-cells =3D <1>
+and #size-cells =3D <0> fixes the example build.
+
+[ ... ]
+
+> +            port {
+> +                mono_cam_ep: endpoint {
+> +                    data-lanes =3D <0 1 2 3>;
+> +                    remote-endpoint =3D <&csiphy0_ep>;
+> +                    link-frequencies =3D /bits/ 64 <550000000 275000000>;
+> +                };
+> +            };
+
+[Severity: Medium]
+Should data-lanes in the example be <1 2 3 4> instead of <0 1 2 3>?  Per
+video-interfaces.yaml, MIPI CSI-2 D-PHY places the clock lane on physical
+lane 0 by default, and v4l2_fwnode_endpoint_parse_csi2_bus() assigns
+physical lane 0 to both bus->clock_lane and bus->data_lanes[0] when
+data-lanes starts at 0 without clock-lanes.
+
+In the schema above, constraining data-lanes items to 1..4 would also
+reject lane 0 and out-of-range lane indices.
+
+> +        };
+> +    };
+> +...
+> \ No newline at end of file
+
+[Severity: Low]
+This file is missing a trailing newline after "...", which triggers a
+yamllint new-line-at-end-of-file error during make dt_binding_check.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229091725.3454=
-69-1-123v.mathesh@gmail.com?part=3D1
+69-1-123v.mathesh@gmail.com?part=3D5
