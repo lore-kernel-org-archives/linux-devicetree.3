@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534093;
-	b=PS0lDqwzoT99NXpQW+dLIwiCeDbkqXFjYr+B5UKDidy/bXbMxJHlLVAg0PjX3knw6lNc
-	 XBYuRuMOHj7GAhELYqNEOCxA2ArsBLDkoz8WQZ2vSw6bXZDKvXTJcY71uvjYjZJIzVJdi
-	 AJ2UyFZ9JtX2+MwwGcHi8m0H4C7rjrRlVTJJsGj74GSZiADxFdtavdqAdKNr/R74T93q/
-	 TKnU66via0HPSANsL0F8g82+9qfus9w/2hqUaScUcIhVyzDGEVxfTc5NOmXiFmrCeFd+R
-	 80z5rTNBuk1/+5xF5BEXuJikvH9tvKWf6cgr9UIITY7AvDH87ySV0CLrHKlIseq1DqQ==
+	t=1798534200;
+	b=xqtjIe+keNyig94YFsFWr/2MVDyMsBNvkit7oCfp4K17KqEQl9vkbkJlO9CewiZLICH4
+	 82Ws8wEoDLAmOrKrZkOQG3+It91SzF149kBPubXV06pbPXvzyRqHHVt6x8ATrxjpol+Xn
+	 1rpnVWS/fu+l2LETo4yCDwqGijIz2AUxP9edjhJ5cFUX7ekPBxI83Y4dQczxikZ9bvtDU
+	 kpUgNZH+g0WLAzp0wiqVuc8ySw+aNGANIpahpg6y3GNbvmlrMLu07kswjgP8VNcpwuBPA
+	 vGGzrsiQTCG5pn90JR1c0T83wn3G57+DnOwcswtn3tYdgR0IdzevaRfzLSZqEOedQwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534200;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=G+iFu312SeqHdEDadFeuMTGLLJ8wFKlvRrsNVyNLVTE=;
-	b=bq7dXmqPpKu+iKHQAktrAYRAQ2eEj9+N2fz84F4/GaOUyWFJEQneVEzmv9ObstmE41LD
-	 bb2TeX/1e0Vrr8ZekC2Umcgd8xS82LuwV0fYEy1ZsVc/r8BCm26GO+GGFRpDazbAOUdg+
-	 sSN+LzZRwkSR75t0ugKOq516HMfEimOohPpYBzjC9v8QFvYNDuqNibsP45ipTPegMUMt8
-	 WPWb6AgmdJO2bxAejHnMkt9mZgZgncleBqcEMMVyZl/ACFWEskcF12KLeNNNxBu9HjYjJ
-	 cbVNWsyxFwSLxPELU96mr0uV5+3GBfaeaR8esfizcKYc7+BNy+VO9tCIspFV82ZG49Q==
+	bh=vRHaCJKVL1/QV955PykOX5GzodqOoFoH7CYhUgLgKZs=;
+	b=GDKQz1lil2/JaFMRyigplGWI8JzFLXaKku5wGqn3StxdgZA65djxAQr3Hrlr/AleIRWU
+	 cv9OzekDamez3Cp4mf7Mgebojk/tHUKjJj2976VI/H1ZudMwx5SjVUpg+ECTSz7nv80xA
+	 /FNhNgpxoQHG/T9on7pG7xsDfZNCyRLzvo7zvjHgKW8//JXQegRAlsvrLavgzIf95VkrN
+	 r2Vy/2gxrVYbDlYTPe1gItkqf/qXAh61ryZOII1NDRqrOU58RsyUu+JUTr87G4VS7mPE5
+	 NZaFDVXIzLdZ3UsD+w9Ol6iDfc8hrgwLBI+YPeia74zjK8YQBgVfqPsf0Dhdn4RCYIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuxpXWt+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3CnPlbf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1166D606A687;
-	Tue, 29 Dec 2026 08:48:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE386606A330;
+	Tue, 29 Dec 2026 08:49:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuxpXWt+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C3E41F000DB;
-	Tue, 29 Dec 2026 08:48:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3CnPlbf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95F111F000DA;
+	Tue, 29 Dec 2026 08:49:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798534092;
-	bh=G+iFu312SeqHdEDadFeuMTGLLJ8wFKlvRrsNVyNLVTE=;
+	s=k20260515; t=1798534198;
+	bh=vRHaCJKVL1/QV955PykOX5GzodqOoFoH7CYhUgLgKZs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VuxpXWt+35vAUqkXmi1xazLkITpCsurgrzXU2FNHFskmuFTjK9yv8jCLNAqQ9acaB
-	 k6zuZINRyFMNsqSnGnd87gB08/2G0cuIiFp+/XN0Pym6Hvc3BAjk9QNdLQcWoYT6Ov
-	 ELjncKktmkEWtVtdFT1eUKd+1ZbTm1z65LB+Xr5h5qEQierjTCcJRJnLSPREzme77d
-	 6bg6wKgTezevs3wcJNDBMkq9nJSYawluispN5PZjqUbhz6EU5fNjr6v3LM6YlJLNqW
-	 2/6VrVURUxAZiCt1UzC6NkFu0guPfEQAmQEdhTd6akPyRP3xB2kVU4KEMXI/MsRp8d
-	 0IaQ8zWYmw8vw==
-Date: Tue, 29 Dec 2026 09:48:08 +0100
+	b=e3CnPlbf4Ac8bWVdlyxeaWDSG6ygIrHk++KT4c+g0I7jZfYliJVbwPTrH4/YN7tox
+	 DTkYl3LA8madlglB3tKRsaXWAdtU3b66HZsQQ3OaGGlVA2YnlN5YY3AsnC5ElAQ//3
+	 brNmIQ72PL59jlAu39ncZgxb4Dc03gFHrY6nJ+UYHBSbSevVUZY1TgonYVJd6Y+0+T
+	 0wWbmEJqS9tI/pp8KBC0VKhC+cEwoElhW63Ew0TiNDZiLVM4wL9QutCs/a97OUcaFZ
+	 VQdi1jwDmxnMn9pVwEbZ+//Pqmcnu1m0JZM9ntn1sA1DV66E0yyjuYAT3I2Ws9pKCK
+	 Lua/O3W1LK2VQ==
+Date: Tue, 29 Dec 2026 09:49:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Liu Yufei <lyf98405@gmail.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] i2c: hi3516cv610: Add HiSilicon Hi3516CV610 I2C
- controller driver
-Message-ID: <20261229-uncovered-hedgehog-of-might-8b6b0a@quoll>
-References: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
- <20261228-b4-hi3516cv610-i2c-v1-2-73099003ab35@gmail.com>
+To: Stephan Gerhold <stephan.gerhold@linaro.org>
+Cc: Linus Walleij <linusw@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Stephen Boyd <swboyd@chromium.org>, Rob Herring <robh@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+	Bartosz Golaszewski <brgl@kernel.org>, "Ivan T. Ivanov" <iivanov@mm-sol.com>
+Subject: Re: [PATCH 8/9] dt-bindings: pinctrl: qcom,pmic-mpp: Add
+ drive-strength
+Message-ID: <20261229-legendary-cat-of-biology-cc5e7e@quoll>
+References: <20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org>
+ <20261228-spmi-mpp-fixes-v1-8-6892b3a73c69@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,40 +64,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261228-b4-hi3516cv610-i2c-v1-2-73099003ab35@gmail.com>
+In-Reply-To: <20261228-spmi-mpp-fixes-v1-8-6892b3a73c69@linaro.org>
 
-On Mon, Dec 28, 2026 at 05:01:04PM +0800, Liu Yufei wrote:
-> Add driver for the HiSilicon Hi3516CV610 I2C controller.
+
+On Mon, 28 Dec 2026 11:19:45 +0100, Stephan Gerhold wrote:
+> Both the SPMI and SSBI MPP drivers use "drive-strength" to set the current
+> limit of the "sink" function, but the binding rejects the property.
 > 
-> The controller uses a hardware timing command sequence engine with 64-byte
-> TX/RX FIFOs, supporting standard (100 kHz) and fast (400 kHz) modes, single
-> read/write messages, and combined write-then-read transfers via repeated
-> START.
+> Add it with supported hardware values: 5 mA to 40 mA in steps of 5 mA.
 > 
-> Public TRM: https://gitcode.com/HiSpark/Hi3516CV610
-> 
-> Signed-off-by: Liu Yufei <lyf98405@gmail.com>
+> Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
 > ---
->  drivers/i2c/busses/Kconfig           |  10 +
->  drivers/i2c/busses/Makefile          |   1 +
->  drivers/i2c/busses/i2c-hi3516cv610.c | 529 +++++++++++++++++++++++++++++++++++
->  3 files changed, 540 insertions(+)
+>  Documentation/devicetree/bindings/pinctrl/qcom,pmic-mpp.yaml | 3 +++
+>  1 file changed, 3 insertions(+)
 > 
-> diff --git a/drivers/i2c/busses/Kconfig b/drivers/i2c/busses/Kconfig
-> index d7b895083..c6a5b16c9 100644
-> --- a/drivers/i2c/busses/Kconfig
-> +++ b/drivers/i2c/busses/Kconfig
-> @@ -706,6 +706,16 @@ config I2C_GXP
->  	  This enables support for GXP I2C interface. The I2C engines can be
->  	  either I2C master or I2C slaves.
->  
-> +config I2C_HI3516CV610
-> +	tristate "HiSilicon Hi3516CV610 I2C controller"
-> +	depends on ARCH_HISI || COMPILE_TEST
 
-Where is the HI3516CV610 SoC patchset? Why would we want a driver for
-hardware which is currently completely unusable?
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
