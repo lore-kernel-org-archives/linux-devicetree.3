@@ -1,83 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584313;
-	b=Dnromi2UTxsXBsL+nw1CbjeQGn9TOtysIalh0n848QWOcqDzNwQPZjQxz2TIXmwBYRgr
-	 fMyRNjq70zvzFkQaFpX1hY51oEsdP2BhkXziOn+72MypiVzo+pVsxcuD0TEiUu50hXLzQ
-	 Wp3ybPB3FiEPjX+IqQ0VF6HQ/AbcrjH5EqfvkR1+Vi4LvF+1B+QTAwtkaMKDZYmUcTFlQ
-	 jIouvQQki/mnqbyc9YLduJ0+EE+QVrgaoI5cYMj50GdLRT1J3u+/HJMd1h3zKRRVMux3Q
-	 FFfOa1g5iPI3ZD0zNwUVp3qDCzf1vAStsZe/m6v0TghQfRGzx7NxSoLYgqGJwX2TdNQ==
+	t=1798584795;
+	b=UCdLn/QpfpkKOYNsLvITaI7ZdgKSY7fCdl/Ox/5cANtgiqrQ1Su5sn1hCaPIP/f3li+M
+	 Moxpr6ZFVqd7IJtefMBrJzE/sqdpkOx0qqyHDq6N36BxwMYWLc79Uh2G202U1ZvMuHb94
+	 4tQncP8kAiT22xaoijcFAsN7/GlHSnQAZctOh6Md3jX78WRpYhd36a9fnIJalWoOq21rB
+	 NOj05//B+5ANNsNJJKHCiyULlzoxuKHGvQZUguz+vcENOA1QrFmoGLqFYff1BEmCpJX8M
+	 /bT+KVRwPBz0HUDSiOT1jHJsE+dO8Sovb8mZlyRVPINnMdOPMmJQGCzBRxIYJ24f+SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584313;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=0NuxZ/+rl2vW1Q526J2fBSrsqirpQ9gZWCnhcZSEiDw=;
-	b=wWrwzfV1abdjOZAPBaPXV3JqTFdpLlWQK/bV1jd0+UclE4ZyrufrSIrVygA8GAFAPd1/
-	 0pvjTuBXYGZlHebBnncnNyWRfXXFJRI6TZMuMghiCDRkE/3FneBSlb9cp0+TIbaXJ2t5F
-	 LlWD8RlG/SO/yqVyyHfpWhPcsBvKjE5v1LHOa+oEKgGuO5DTbyj4TLi2V8C4NhFypY18M
-	 D+Qtc2bWn7N+ttSw0Aq5Sa/qI0U8/t+XrmL6VJZEU9sWaUKAG95s9SeEbhk5ugD1RTmV3
-	 NGUSNmGoFdIWENKnZwU81El4bFSg1XqJ1W/ii3jpNVejf1iJv+ULJIY3c1c+wMLYV7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584795;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZqNjSXtIgr3+JGw1omZQ1rPd0+oMTQuo1+wJmJJsbvI=;
+	b=NVloeNQQ/afw4Fciqr0k66RvUCuXnkaEfUre9dvhJAjeCRjsnbNHbPc7pqIUAciN0cL3
+	 6ywpwmCvDGYPEZ0bAX9CjkfI4djoVhafOsjzp5mmaJIhfe7BtI6+fQDLD0TbOCculTEpE
+	 xEz4OjUaT17guR4Yg/Epw0KSOprmfIvwO4EIjRydlxovZnhW7n3yC+qhhG3SZA6keuK4o
+	 c5haPLZLzlhodWaZUuWrFoPVx4W+IEuMdsCzyTC1wJ/CX9IlNzD8q9DpFybXAGULW+cuN
+	 Bhl8Mc5UkCLG30z2WKCAp4clRTlGGkPRSEliYYqnqWmAYelXT8eTr/ZIhLPa7evO+VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gcl7bGtR;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mGR/mx8T";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A80B606A31F;
-	Tue, 29 Dec 2026 22:45:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A80B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BAD606A31F;
+	Tue, 29 Dec 2026 22:53:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gcl7bGtR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798584312; x=1830120312;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=0NuxZ/+rl2vW1Q526J2fBSrsqirpQ9gZWCnhcZSEiDw=;
-  b=Gcl7bGtRDG8H+x21Zre9DYkBs+k0yPLjKor4Zw7PFsFwlEMWLrez2tld
-   XF177fCgdh18AaC4H222mXTSU7tgAfVOTcxri7MC7IUcGl2V6y0c3TZHR
-   PrykRGwnuUXgu9UHtLS4vSjzsQbSzHxvrHgplmPpxM2rEfEUjSyceqc01
-   Ue6e1EE6Z7aZsw9GRngldvCroPlV2zhHvdZrc5jx1pip8Qx8adEDiFp/w
-   6Y06xRvKADhL+HUkFOaDRDtmD3+76oS+HBL0cgNfbNdzMVD9/+LXhVtzA
-   By3VxRAPH9Qg7DmT7/AS5ILu7oiNmUJsJU7e815a1Z6T7jq/1D4/lYdf1
-   w==;
-X-CSE-ConnectionGUID: 634dk1PoTGeVCotxy4ANsg==
-X-CSE-MsgGUID: 0vHEy9LwRMCbehiruVdp5A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7516576"
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7516576"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 14:45:12 -0800
-X-CSE-ConnectionGUID: kaPBMwt0QxSNYYekhmC/Yw==
-X-CSE-MsgGUID: jOwa7G1hQgGAhweVFec8YQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="21074684"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 29 Dec 2026 14:45:09 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xifwI-000000004N9-14cL;
-	Tue, 29 Dec 2026 22:45:06 +0000
-Date: Tue, 29 Dec 2026 23:44:57 +0100
-From: kernel test robot <lkp@intel.com>
-To: Mathesh Velayudan <123v.mathesh@gmail.com>, mchehab@kernel.org,
-	sakari.ailus@linux.intel.com, dan.scally@ideasonboard.com,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, git@apitzsch.eu,
-	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mathesh Velayudan <123v.mathesh@gmail.com>
-Subject: Re: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor
- driver
-Message-ID: <20261229233418.eIGF6wCN-lkp@intel.com>
-References: <20261229091725.345469-6-123v.mathesh@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGR/mx8T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CADA61F000D9;
+	Tue, 29 Dec 2026 22:53:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798584795;
+	bh=ZqNjSXtIgr3+JGw1omZQ1rPd0+oMTQuo1+wJmJJsbvI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mGR/mx8ToToeDTtCWncFyGelNtg3RVgwEMr9/14ZReLBLVywfJOqqVcY3dBm97cHl
+	 giE02dO3RmvOEyE9g+pJIOBuJ78t+aD+Rb7R5TISarxp1FiLEZqe526NOd5SIRxxwL
+	 5kvOx4Z6qFhGyU/WQL719Nb6rk/d1QJayr7AP8muXAKDXwl4Zi5P1pefpzcYKPq4T+
+	 C39dHhyD7y+i83fF6UQibeOrbDk7Sz+cRHnnAckxoJoTEQr3hMtazqioD3fgK1S+dx
+	 vRCMmXLk3XwG2KrGIUJTL9Kp1LakMa+AcSUEp74u+003Dfa4PJP5kPYtrKoCja0+YX
+	 dH4srxhyCK+cA==
+Date: Tue, 29 Dec 2026 16:53:13 -0600
+From: Rob Herring <robh@kernel.org>
+To: Pengfei Zhang <zhangfeionline@gmail.com>
+Cc: Saravana Kannan <saravanak@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	devicetree@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, zhangpengfei16@xiaomi.com
+Subject: Re: [PATCH 2/2] of: Drop the bin_attribute from struct property
+Message-ID: <20261229225313.GA3522784-robh@kernel.org>
+References: <20261227145312.71222-1-zhangfeionline@gmail.com>
+ <20261227145312.71222-3-zhangfeionline@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,72 +63,175 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261229091725.345469-6-123v.mathesh@gmail.com>
+In-Reply-To: <20261227145312.71222-3-zhangfeionline@gmail.com>
 
-Hi Mathesh,
+On Sun, Dec 27, 2026 at 09:53:12AM -0500, Pengfei Zhang wrote:
+> Every struct property embeds a struct bin_attribute for its file in
+> /sys/firmware/devicetree, which repeats the name, the length and the
+> value of the property.
+> 
+> Use private binary files of sysfs and drop it. struct property goes
+> from 112 to 40 bytes on 64-bit with CONFIG_OF_DYNAMIC. The name of the
+> file is not kept either: to remove the file, try the name of the
+> property and then the names that safe_name() may have given it,
+> OF_SAFE_NAME_TRIES of them.
+> 
+> The pointer that identifies a file is the property. The file is gone,
+> and all reads of it have returned, before of_remove_property() or
+> of_update_property() return, so the pointer is not used after the
+> caller frees the property, as pseries does. For that reason the names
+> for the removal are allocated with __GFP_NOFAIL.
+> 
+> Nothing changes for user space. On arm64, with the devicetree of an
+> SM8550 phone (3591 nodes, 17351 properties), 1216 KiB less are
+> reserved at boot for the unflattened tree, and the kmalloc caches that
+> had the names of the files have 272 KiB less in use.
 
-kernel test robot noticed the following build warnings:
+The same duplication exists for node names. It's worse because there is 
+'name' and 'full_name' for without and with the unit-address, 
+respectively. I'd like to get rid of all users of 'name' and make them 
+store it themselves if they need it (there's a printk format specifier 
+to get the string) or have them use full_name instead. But that should 
+be indirect because I also want to make the node and property structs 
+opaque.
 
-[auto build test WARNING on robh/for-next]
-[also build test WARNING on linuxtv-media-pending/master sailus-media-tree/master linus/master v7.4 next-20261229]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+We also store 'name' as a property. We could probably just get rid of 
+that (at least on anything but powerpc or sparc) or make it just a 
+sysfs attr and not a property.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Mathesh-Velayudan/media-i2c-dw9719-Add-support-for-DW9800W/20261229-144719
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/robh/linux.git for-next
-patch link:    https://lore.kernel.org/r/20261229091725.345469-6-123v.mathesh%40gmail.com
-patch subject: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor driver
-config: m68k-allmodconfig (https://download.01.org/0day-ci/archive/20261229/20261229233418.eIGF6wCN-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229233418.eIGF6wCN-lkp@intel.com/reproduce)
+> 
+> Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
+> ---
+>  drivers/of/kobj.c  | 54 ++++++++++++++++++++++++++++------------------
+>  include/linux/of.h |  3 ---
+>  2 files changed, 33 insertions(+), 24 deletions(-)
+> 
+> diff --git a/drivers/of/kobj.c b/drivers/of/kobj.c
+> index 7f97e28d0..cf12396ae 100644
+> --- a/drivers/of/kobj.c
+> +++ b/drivers/of/kobj.c
+> @@ -26,18 +26,26 @@ static void of_node_release(struct kobject *kobj)
+>  }
+>  #endif /* CONFIG_OF_DYNAMIC */
+>  
+> +static ssize_t of_node_property_read(struct kobject *kobj, void *priv,
+> +				     char *buf, loff_t offset, size_t count)
+> +{
+> +	struct property *pp = priv;
+> +
+> +	return memory_read_from_buffer(buf, count, &offset, pp->value, pp->length);
+> +}
+> +
+> +static const struct sysfs_priv_bin_ops of_node_priv_bin_ops = {
+> +	.read = of_node_property_read,
+> +};
+> +
+>  const struct kobj_type of_node_ktype = {
+>  	.release = of_node_release,
+> +	.priv_bin_ops = &of_node_priv_bin_ops,
+>  };
+>  EXPORT_SYMBOL_IF_KUNIT(of_node_ktype);
+>  
+> -static ssize_t of_node_property_read(struct file *filp, struct kobject *kobj,
+> -				const struct bin_attribute *bin_attr, char *buf,
+> -				loff_t offset, size_t count)
+> -{
+> -	struct property *pp = container_of(bin_attr, struct property, attr);
+> -	return memory_read_from_buffer(buf, count, &offset, pp->value, pp->length);
+> -}
+> +/* how many names safe_name() tries after the original one */
+> +#define OF_SAFE_NAME_TRIES	16
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229233418.eIGF6wCN-lkp@intel.com/
+It has never been clear to me when we would ever need more than 
+one try...
 
-All warnings (new ones prefixed by >>):
+>  
+>  /* always return newly allocated name, caller must free after use */
+>  static const char *safe_name(const struct kobject *kobj, const char *orig_name)
+> @@ -47,7 +55,7 @@ static const char *safe_name(const struct kobject *kobj, const char *orig_name)
+>  	int i = 0;
+>  
+>  	/* don't be a hero. After 16 tries give up */
+> -	while (i < 16 && (kn = sysfs_get_dirent(kobj->sd, name))) {
+> +	while (i < OF_SAFE_NAME_TRIES && (kn = sysfs_get_dirent(kobj->sd, name))) {
+>  		sysfs_put(kn);
+>  		if (name != orig_name)
+>  			kfree(name);
+> @@ -67,6 +75,7 @@ static const char *safe_name(const struct kobject *kobj, const char *orig_name)
+>  
+>  int __of_add_property_sysfs(struct device_node *np, struct property *pp)
+>  {
+> +	const char *name;
+>  	int rc;
+>  
+>  	/* Important: Don't leak passwords */
+> @@ -78,30 +87,33 @@ int __of_add_property_sysfs(struct device_node *np, struct property *pp)
+>  	if (!of_kset || !of_node_is_attached(np))
+>  		return 0;
+>  
+> -	sysfs_bin_attr_init(&pp->attr);
+> -	pp->attr.attr.name = safe_name(&np->kobj, pp->name);
+> -	if (!pp->attr.attr.name)
+> +	name = safe_name(&np->kobj, pp->name);
 
-   drivers/media/i2c/ov13358.c:2746:20: error: initialization of 'int (*)(struct v4l2_subdev *, const struct v4l2_subdev_client_info *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' from incompatible pointer type 'int (*)(struct v4l2_subdev *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' [-Wincompatible-pointer-types]
-    2746 |         .set_fmt = ov13358_set_pad_format,
-         |                    ^~~~~~~~~~~~~~~~~~~~~~
-   drivers/media/i2c/ov13358.c:2746:20: note: (near initialization for 'ov13358_pad_ops.set_fmt')
-   drivers/media/i2c/ov13358.c:2505:12: note: 'ov13358_set_pad_format' declared here
-    2505 | static int ov13358_set_pad_format(struct v4l2_subdev *sd,
-         |            ^~~~~~~~~~~~~~~~~~~~~~
->> drivers/media/i2c/ov13358.c:2718:12: warning: 'ov13358_runtime_suspend' defined but not used [-Wunused-function]
-    2718 | static int ov13358_runtime_suspend(struct device *dev)
-         |            ^~~~~~~~~~~~~~~~~~~~~~~
->> drivers/media/i2c/ov13358.c:2709:12: warning: 'ov13358_runtime_resume' defined but not used [-Wunused-function]
-    2709 | static int ov13358_runtime_resume(struct device *dev)
-         |            ^~~~~~~~~~~~~~~~~~~~~~
+If we guarantee that child node names are created after properties, then 
+we don't need safe_name() here. That's only needed for child node name 
+and property name colliding. And we should probably modify the node 
+names rather than modifying property names.
 
-
-vim +/ov13358_runtime_suspend +2718 drivers/media/i2c/ov13358.c
-
-  2708	
-> 2709	static int ov13358_runtime_resume(struct device *dev)
-  2710	{
-  2711		struct i2c_client *client = to_i2c_client(dev);
-  2712		struct v4l2_subdev *sd = i2c_get_clientdata(client);
-  2713		struct ov13358 *ov13358 = to_ov13358(sd);
-  2714	
-  2715		return ov13358_power_on(ov13358);
-  2716	}
-  2717	
-> 2718	static int ov13358_runtime_suspend(struct device *dev)
-  2719	{
-  2720		struct i2c_client *client = to_i2c_client(dev);
-  2721		struct v4l2_subdev *sd = i2c_get_clientdata(client);
-  2722		struct ov13358 *ov13358 = to_ov13358(sd);
-  2723	
-  2724		ov13358_power_off(ov13358);
-  2725	
-  2726		return 0;
-  2727	}
-  2728	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> +	if (!name)
+>  		return -ENOMEM;
+> -	pp->attr.attr.mode = secure ? 0400 : 0444;
+> -	pp->attr.size = secure ? 0 : pp->length;
+> -	pp->attr.read = of_node_property_read;
+>  
+> -	rc = sysfs_create_bin_file(&np->kobj, &pp->attr);
+> +	rc = sysfs_create_priv_bin_file(&np->kobj, name, secure ? 0400 : 0444,
+> +					secure ? 0 : pp->length, pp);
+> +	kfree(name);
+>  	WARN(rc, "error adding attribute %s to node %pOF\n", pp->name, np);
+>  	return rc;
+>  }
+>  
+>  void __of_sysfs_remove_bin_file(struct device_node *np, const struct property *prop)
+>  {
+> -	if (!IS_ENABLED(CONFIG_SYSFS))
+> -		return;
+> +	const char *name;
+> +	int i, rc;
+>  
+> -	/* safe_name() failed, there is no file */
+> -	if (!prop->attr.attr.name)
+> +	if (!IS_ENABLED(CONFIG_SYSFS))
+>  		return;
+>  
+> -	sysfs_remove_bin_file(&np->kobj, &prop->attr);
+> -	kfree(prop->attr.attr.name);
+> +	/* The file has the name of the property, unless safe_name() renamed it */
+> +	rc = sysfs_remove_priv_bin_file(&np->kobj, prop->name, prop);
+> +	for (i = 1; rc && i <= OF_SAFE_NAME_TRIES; i++) {
+> +		/* The file must go, the caller may free the property */
+> +		name = kasprintf(GFP_KERNEL | __GFP_NOFAIL, "%s#%i", prop->name, i);
+> +		rc = sysfs_remove_priv_bin_file(&np->kobj, name, prop);
+> +		kfree(name);
+> +	}
+>  }
+>  
+>  void __of_remove_property_sysfs(struct device_node *np, const struct property *prop)
+> diff --git a/include/linux/of.h b/include/linux/of.h
+> index 44d83133a..ae28613c8 100644
+> --- a/include/linux/of.h
+> +++ b/include/linux/of.h
+> @@ -36,9 +36,6 @@ struct property {
+>  #if defined(CONFIG_OF_PROMTREE)
+>  	unsigned int unique_id;
+>  #endif
+> -#if defined(CONFIG_OF_KOBJ)
+> -	struct bin_attribute attr;
+> -#endif
+>  };
+>  
+>  #if defined(CONFIG_SPARC)
+> -- 
+> 2.47.3
+> 
