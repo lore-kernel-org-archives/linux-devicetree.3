@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798535078;
-	b=xM1ABNkokdqDGLEdA5UsHnLDOdQOITxPI853PPgSWZ/NMXE7PPCHkUgq34+us155veVn
-	 gV1O8Sg/aMS9mI+cqvDyLZPiuy4HKhZ0sF+zLOROJoY54ffjYH/pBKiFXa+JoRNBRPXgh
-	 SjYkATFqGReJ6AN9uz2DFWbMOa4969ZrvQbziXAwjYVALZ5YgA+f0pPGXUvI3BAAlhUeJ
-	 Nu2Ui2V/tfOqbi3+Uv93Do6RALVTufx1QOeNdLPw7FdqRXy0uZVe7b7+viAf7Iat2CDNA
-	 04F9Kospk4lmv9+DaJb9bXUgiZVdDdXCL+OwGL9Sidz/bzHqGsknzLdVeN2XWzreq5A==
+	t=1798535897;
+	b=fO43q2W3L+NkM6Q2bLbYYkb6mdeHxEg/kFV5FCZfHeNf2M8th/AdLUryzKd/X73kFeQR
+	 EZYqFw38dFwMZNQwAc+MRtIHk0v+VruBtZZS3wTiIEQIigjfzGOPWqRgI1bpKjjHCYWtb
+	 cU5LGxAbZWpo10NaFSA7CSfjnW810IDH0pmV0035p3z77x+4O1shhnDgoem7WJdS5YzuG
+	 OmRnEKWb+tub7rlrrAfYX0+xHQZJaxJtTqgKqbwmmnDD0WpgTEGxUwHrJCNZZrkZK/98C
+	 Qd+xOtR251Zs3L9CidEGp00Pi3GXLA/KFkNC0ZlpT/YFWpeickNI9DRjI4oJb2YaP6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798535078;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=snMCaZcntU1xNumzOWnQSHfxCOIBeQM3O7uYOZirSko=;
-	b=oxEAIaoRwbp6WaCt8/1ay8s3UnHcF3O3UaArLQuJwNYAw6yjf6QdzkenDlFSEOu1fRro
-	 Ku/jZ5K67w4Nf6JnUDPAdAtiV1glZn5nbYl49LBQXKiWj0WkxjuAL55ZZaaJfQthnSmWz
-	 M3z34k/9wWDmUl1m0TQ/JQGKNjrkcZ1Wou4Upj1Xckehd5vE62OrDNIDFotcad6lSDSuc
-	 AnQKv881WwveZ3+fEomGRj24zpqBY58tIRRmgaJWg9dRoJPJY02kqEZIOeUmVi/5gpSRy
-	 /gSZ/QhkvJ2Bes05vY7sk0I81Vq5Shk1XaBZIuMgH0cAcsKxqUBQ4Qn1z6gsLJ+oWfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798535897;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dn6pAt0j9W1lJCXgjcT72pBFnS3g6XoTM8DcdKeyC7E=;
+	b=bJikeGSkXjKhbzy8mqWwV/+kwI0HkPQiY6Qa7ERjeUcHmwSbTVCnmNkytAQGQoIqHxBi
+	 3BMBh5/fAazWs4aBVWuMtXleMmMZ0o+HvmjNwt2Dy190NlD0l48Of6Z7pHjdUfOF+7/nu
+	 +Max4aPFcir/pDHdyCiHGu+CjyRqTuYfRphLVDcNN3qn+SR5JMSq8o55QTCTA9TM7OHVH
+	 5k4YgoA19AK4b3Cnvi5m4Y4wdk+rLyo5mgqeOWYMlEFRsIm5sHhGh5byzshNBCX5QdlLg
+	 b3uYS1HDi0RUn9OKtb42nBb9mcS7j1OWjpdevhAe8OZoanXJ65mg52WAHnMah9fktvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUF7HPvN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PNGA6Ocj;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BACA1606A31F
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 09:04:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98282606A31F
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 09:18:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98282606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUF7HPvN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1A341F000DB;
-	Tue, 29 Dec 2026 09:04:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798535078;
-	bh=snMCaZcntU1xNumzOWnQSHfxCOIBeQM3O7uYOZirSko=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BUF7HPvNt0NNZ9RwqpU8gTaMFmTKle3YhLbo13ShKjRXX0Kzi2Fb1biLl01G4A16H
-	 Dl6U35AmC5+F6PMDGVWw/zpVUddDxy0LoLjgfZgA9mLrwE+UP6axciKt4L2yECaFRI
-	 mmhaqtVHrzdZ/dtEy5eifOrpPe5NpiZ8MtlWPgYlTd3SliGPhTgs/4Vv/np6hidxkE
-	 TiJG/7qy1KtdxOfeK0ZV94BbX9JHtxfwnmQJmUc21uj19KTU5sTZd2hkuM1X2CIAi6
-	 CYwiKS9yo4qcQdriZemwQjG8/vxehV0cYtwxw0OPu+eWpoYKVG0g5Nj2M9YxPiUEsC
-	 2Po2LxtF6pcNA==
-Message-ID: <sashiko-outbox-291309@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/6] drm/meson: cvbs: switch to PHY consumer API
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cheng Li" <cheng.li@amlogic.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261229-cvbs-community-v3-4-04e920cf14ea@amlogic.com>
-References: <20261229-cvbs-community-v3-0-04e920cf14ea@amlogic.com>
- <20261229-cvbs-community-v3-4-04e920cf14ea@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PNGA6Ocj
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso8661447c88.0
+        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 01:18:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798535896; x=1799140696; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dn6pAt0j9W1lJCXgjcT72pBFnS3g6XoTM8DcdKeyC7E=;
+        b=PNGA6Ocj1re0NTuQGdJR5eYFU4FvDGK/WPPuBPAUsBK62kOYI2C2w2Cld9OlPrtvjz
+         my0cRl3kJL0+XJ15xFL6MM3k94hh5flHrueQdbh9X16uTtPFXMLCXXZOaTBzHvx/8/wV
+         GVfqDzIWCTd5O4dHF3Q0KbkIL4M5UfRsfssdlFTbdFpNbLDh2czGHuB4DWr6cwp8xG54
+         G8E56ALeFE+s55arBJ7zmXly5bzVTw7vR2sVznWuYmml1HsAN5afqVYxm8qEh1oJbEuf
+         aozVEb+ndASnbxJHLpMQd/FsqsscVvq/zIy4KsjIaoNgv82K26YPGjqVgykTmWHi7qNo
+         vzvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798535896; x=1799140696;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dn6pAt0j9W1lJCXgjcT72pBFnS3g6XoTM8DcdKeyC7E=;
+        b=TRkGOcAv+ItUGQXoPMHjup2u7QuHe+JKLnyGKQimgc+jakim1qPi52cqW3sLaacN2/
+         ZcFxHCcusFjq7pGvyki4HGq1I6ThvH04eBmfspF/VV31LFP5Y4UcSwNFVz3Ej5GtPZaO
+         MZr25OnHSz2l8tIA1nlDvFrN1cen5r9CPrV3pcgs+ctccsL7r9c4wcqOK0E7uQZ6HeNY
+         05zNv4R4oGSZeqLCNRuDsn5BZTLm5jPMnHfcP1L6QZJJNLSuVt6SWwN+CYRgzlEks+hc
+         1X45qBffocAqsrtxNauaUGf3WH7pPIuIa7dJ3utb1wjc9jmgM4gVdmMno5Sd6CBYLxGd
+         89/w==
+X-Forwarded-Encrypted: i=1; AL+hErGaoDonzPxk+2j0kLPkIhbkeewOYFNFFyOQC5SypcB0rNJtXdKALuMQHVTA43oN9jhIgZONXCZc3LwU@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDSwJIGm35plVip80e8s6OmVRC3dEbomYHLu3OX4xnAtS4ySZA
+	m8rdfnLdprGTcXKGpQzxFWR27HsQ5kAffLQolzRXA2xxt4/tJuCIm7vE
+X-Gm-Gg: AZFdTZff2z1rZEpjLxUfwyo5rGgl4idKvuSIKdjls3RYln7i+d9S2S257i8Nd575o5s
+	Nn1In8EqIg96+VYukavEnT3lOP5QodIfF/QMG6mfn1tyMOXpe5T3Izw5EJE7/4QsHUiEcg8x1zv
+	0G0SEuRQWf/OS1CsWT43yrVxQluXowxwqRDmHo7xkst12qQOXIVPXGDqz7eC0/F1qnPeJy+Eudu
+	e1TDM2x27gWW0J4XPJvBQQWObfXPAW+LOL1zxTM+IkmAO5KqpzE/aDP01E4bHGQa445Tjzg5pfd
+	QjitevweQXeHetkAzvlqVdMCpJZRhW9y1RzWXKUveZOXr19Pw1r90RK73IQ1XW8Co1zo11HlPTB
+	t72kyOfSuUcAIeyfknw3cWb3bi18lRCufMuB6FQRDsnoXPAcq8mY689oKGJUQh1WIJ8kfDJhI5o
+	0jabrAjC5yD1xi0skojI4RRmEvpo2FZnjS94zzOWFPqWqw326kYwY1JLtd5RgG9PYjdBrawGc3d
+	Vq7Rg7hoP2ULMkM20YjjpJ8xOuror+pMNCD2Oh9gYgWqlSJmJEm6NDNZ2BCyhU2/t0106bXVCv+
+	FBSLzHY2Nda58o+AhMDy0h2Axywm2WjAgJitBC03D3hAIhoLvRy66Yui50c5+akmYiLfB7eFEJP
+	pGEtb
+X-Received: by 2002:a05:7022:b045:10b0:1c5:3da4:8891 with SMTP id a92af1059eb24-1c9b96cdee7mr23982646c88.27.1798535895535;
+        Tue, 29 Dec 2026 01:18:15 -0800 (PST)
+Received: from predatorphn1671 ([124.123.83.182])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm88894516c88.14.2026.12.29.01.18.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 01:18:15 -0800 (PST)
+From: Mathesh Velayudan <123v.mathesh@gmail.com>
+To: mchehab@kernel.org,
+	sakari.ailus@linux.intel.com,
+	dan.scally@ideasonboard.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: git@apitzsch.eu,
+	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mathesh Velayudan <123v.mathesh@gmail.com>
+Subject: [PATCH 1/6] dt-bindings: media: dongwoon,dw9719: Add DW9800W
+Date: Tue, 29 Dec 2026 14:47:18 +0530
+Message-ID: <20261229091725.345469-1-123v.mathesh@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,207 +104,41 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 09:04:36 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] drm/meson: UAF of devm-managed CVBS PHY in
-  meson_encoder_cvbs_detach()
-- [High] drm/meson: missing managed device link for fallback CVBS PHY
-  causes unbind UAF
-- [High] drm/meson: deferred-probe livelock in
-  meson_encoder_cvbs_get_pdev_phy()
-- [Medium] drm/meson: non-DT CVBS PHY fallback fails on async or
-  deferred probe
-- [Medium] drm/meson: removing VDAC disable in meson_venc_init() breaks
-  resume/non-CVBS
---
+Add the dongwoon,dw9800w compatible string for the DW9800W VCM driver,
+which shares the DW9719/DW9800K register layout and differs in its
+default VCM switching frequency.
 
-commit 449b4557e987e8765fd1e08e913577fd6fdcfd5a
-Author: Cheng Li <cheng.li@amlogic.com>
-
-drm/meson: cvbs: switch to PHY consumer API
-
-This commit switches the Meson CVBS encoder from direct HHI_VDAC_CNTL
-register writes to the generic PHY consumer API, adding a dynamic
-platform-device fallback for older DTBs and removing the VDAC disable
-writes from meson_venc_init().
-
-> diff --git a/drivers/gpu/drm/meson/meson_encoder_cvbs.c b/drivers/gpu/drm=
-/meson/meson_encoder_cvbs.c
-> index f5de3d5c2dfb0..02f5300fe3de3 100644
-> --- a/drivers/gpu/drm/meson/meson_encoder_cvbs.c
-> +++ b/drivers/gpu/drm/meson/meson_encoder_cvbs.c
-
-[ ... ]
-
-> +static void meson_encoder_cvbs_detach(struct drm_bridge *bridge)
-> +{
-> +	struct meson_encoder_cvbs *meson_encoder_cvbs =3D
-> +					bridge_to_meson_encoder_cvbs(bridge);
-> +	int ret;
-> +
-> +	if (!meson_encoder_cvbs->phy)
-> +		return;
-> +
-> +	ret =3D phy_exit(meson_encoder_cvbs->phy);
-> +	if (ret)
-> +		dev_warn(meson_encoder_cvbs->priv->dev,
-> +			"Failed to exit the CVBS DAC\n");
-> +}
-
-[Severity: High]
-Can meson_encoder_cvbs_detach() use-after-free meson_encoder_cvbs->phy and
-priv when the driver is unbound while a DRM fd is still open?
-
-Both the PHY reference and priv are tied to priv->dev devres, whereas
-meson_encoder_cvbs_detach() runs from drmm-managed
-drm_mode_config_cleanup() -> drm_encoder_cleanup() -> drm_bridge_detach()
-on the final drm_dev_put().
-
-If userspace holds /dev/dri/cardX open during meson_drv_unbind(),
-devres_release_group() puts the PHY, unregisters phy_pdev (destroying
-phy->mutex and freeing struct phy in phy_release()), and frees priv.  When
-the fd is later closed, phy_exit() locks the freed phy->mutex.
-
-The error path also dereferences freed priv->dev, and modeset ioctls before
-close can call phy_power_on() or phy_power_off() on the freed PHY.  Tying
-the PHY lifetime to drmm would keep it alive until detach completes.
-
-[ ... ]
-
-> +static struct phy *meson_encoder_cvbs_get_pdev_phy(struct device *dev,
-> +						   const char *phy_name)
-> +{
-> +	struct phy *phy;
-> +	struct meson_encoder_cvbs_pdev_ctx *ctx;
-> +	int ret;
-> +
-> +	ctx =3D devm_kzalloc(dev, sizeof(*ctx), GFP_KERNEL);
-> +	if (!ctx)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	ctx->phy_pdev =3D platform_device_register_data(dev, phy_name,
-> +						      PLATFORM_DEVID_NONE,
-> +						      NULL, 0);
-> +	if (IS_ERR(ctx->phy_pdev))
-> +		return ERR_CAST(ctx->phy_pdev);
-> +
-> +	ret =3D devm_add_action_or_reset(dev, meson_encoder_cvbs_pdev_release,
-> +				       ctx);
-> +	if (ret)
-> +		return ERR_PTR(ret);
-
-[Severity: High]
-Does registering ctx->phy_pdev here cause an infinite deferred-probe
-livelock when a later step in meson_drv_bind_master() defers?
-
-meson_drv_bind_master() calls meson_encoder_cvbs_probe() before
-meson_encoder_hdmi_probe() and meson_encoder_dsi_probe().  Registering
-ctx->phy_pdev synchronously binds phy-meson-cvbs-dac, incrementing
-deferred_trigger_count in driver_bound().
-
-If a later probe step returns -EPROBE_DEFER, devres teardown runs
-meson_encoder_cvbs_pdev_release() to unregister ctx->phy_pdev, while
-driver_probe_device() sees the changed deferred_trigger_count and
-immediately re-queues the device onto deferred_probe_active_list.
-
-This loops indefinitely re-creating and unregistering ctx->phy_pdev and
-hangs boot in deferred_probe_initcall()'s flush_work().
-
-> +	ctx->consumer_pdev =3D platform_device_register_data(dev, "cvbs-dac",
-> +							   PLATFORM_DEVID_NONE,
-> +							   NULL, 0);
-> +	if (IS_ERR(ctx->consumer_pdev)) {
-> +		devm_release_action(dev, meson_encoder_cvbs_pdev_release, ctx);
-> +		return ERR_CAST(ctx->consumer_pdev);
-> +	}
-> +
-> +	phy =3D phy_get(&ctx->consumer_pdev->dev, "cvbs-dac");
-
-[Severity: High]
-What prevents a use-after-free in phy-meson-cvbs-dac if ctx->phy_pdev is
-unbound via sysfs while meson-drm remains bound?
-
-phy_get() only adds a DL_FLAG_STATELESS link from the driverless
-consumer_pdev to phy->dev, and ctx->phy_pdev has no of_node for
-fw_devlink.  Because phy_meson_cvbs_dac_driver leaves sysfs unbind
-enabled, unbinding ctx->phy_pdev frees priv and priv->regs[] via devres.
-
-meson-drm stays bound with a dangling phy_get_drvdata(phy), so any later
-modeset calling phy_power_on() or phy_power_off() dereferences freed
-memory.  Setting suppress_bind_attrs on phy_meson_cvbs_dac_driver or
-adding a managed device link would prevent this.
-
-[ ... ]
-
-> +	encoder_cvbs->phy =3D meson_encoder_cvbs_get_pdev_phy(priv->dev, phy_na=
-me);
-> +	if (IS_ERR(encoder_cvbs->phy)) {
-> +		if (PTR_ERR(encoder_cvbs->phy) =3D=3D -EPROBE_DEFER)
-> +			return -EPROBE_DEFER;
-> +
-> +		dev_warn(priv->dev, "CVBS DAC PHY unavailable, CVBS disabled\n");
-> +		encoder_cvbs->phy =3D NULL;
-> +	}
-
-[Severity: Medium]
-Can this fallback permanently disable CVBS output when phy-meson-cvbs-dac
-probes asynchronously or defers?
-
-If asynchronous probing is enabled (e.g. driver_async_probe=3D*),
-platform_device_register_data() returns before phy_meson_cvbs_dac_probe()
-runs phy_create_lookup().  Because consumer_pdev has no of_node, phy_get()
-calls phy_find(), which returns -ENODEV rather than -EPROBE_DEFER.
-
-meson_encoder_cvbs_get_pdev_phy() then immediately unregisters
-ctx->phy_pdev (potentially while the async probe is running) and returns
--ENODEV, which meson_encoder_cvbs_get_phy() turns into a permanent CVBS
-disablement instead of deferring.
-
-> diff --git a/drivers/gpu/drm/meson/meson_venc.c b/drivers/gpu/drm/meson/m=
-eson_venc.c
-> index 4abd0c09b442e..502e04f8064f6 100644
-> --- a/drivers/gpu/drm/meson/meson_venc.c
-> +++ b/drivers/gpu/drm/meson/meson_venc.c
-
-[ ... ]
-
-> @@ -1968,15 +1964,6 @@ void meson_venc_disable_vsync(struct meson_drm *pr=
-iv)
-> =20
->  void meson_venc_init(struct meson_drm *priv)
->  {
-> -	/* Disable CVBS VDAC */
-> -	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
-> -		regmap_write(priv->hhi, HHI_VDAC_CNTL0_G12A, 0);
-> -		regmap_write(priv->hhi, HHI_VDAC_CNTL1_G12A, 8);
-> -	} else {
-> -		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 0);
-> -		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 8);
-> -	}
-> -
->  	/* Power Down Dacs */
->  	writel_relaxed(0xff, priv->io_base + _REG(VENC_VDAC_SETTING));
-
-[Severity: Medium]
-Does removing the HHI VDAC disable writes from meson_venc_init() regress
-non-CVBS boards and system PM resume?
-
-On boards without a CVBS connector node in DT, meson_encoder_cvbs_probe()
-returns early without acquiring the PHY, and phy_meson_cvbs_dac_probe()
-does not disable the VDAC.  Any VDAC left enabled by the bootloader is
-therefore never powered down.
-
-On system resume, meson_drv_pm_resume() calls meson_venc_init() and
-drm_mode_config_helper_resume() without re-running phy_init() or powering
-off an inactive VDAC, and phy_meson_cvbs_dac_driver has no dev_pm_ops.
-
-Because phy_meson_cvbs_dac_power_on() only updates HHI_VDAC_CNTL0 bits
-0..23, bits 24..31 (which are only cleared once in
-phy_meson_cvbs_dac_init()) are not re-cleared if HHI state is lost across
-suspend.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-cvbs-commu=
-nity-v3-0-04e920cf14ea@amlogic.com?part=3D4
+Signed-off-by: Mathesh Velayudan <123v.mathesh@gmail.com>
+---
+diff --git a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml
+index 8e8d62436e0d..f8aea61784dc 100644
+--- a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml
++++ b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml
+@@ -10,10 +10,12 @@ maintainers:
+   - André Apitzsch <git@apitzsch.eu>
+ 
+ description:
+-  The Dongwoon DW9718S/9719/9761 is a single 10-bit digital-to-analog converter
+-  with 100 mA output current sink capability, designed for linear control of
+-  voice coil motors (VCM) in camera lenses. This chip provides a Smart Actuator
+-  Control (SAC) mode intended for driving voice coil lenses in camera modules.
++  The Dongwoon DW9718S/9719/9761/9800K/9800W is a single 10-bit digital-to-
++  analog converter with output current sink capability, designed for linear
++  control of voice coil motors (VCM) in camera lenses. These chips provide a
++  Smart Actuator Control (SAC) mode intended for driving voice coil lenses in
++  camera modules. The DW9800K/DW9800W are bi-direction VCM drivers that share
++  the DW9719 register layout and differ mainly in their default VCM frequency.
+ 
+ properties:
+   compatible:
+@@ -22,6 +24,7 @@ properties:
+       - dongwoon,dw9719
+       - dongwoon,dw9761
+       - dongwoon,dw9800k
++      - dongwoon,dw9800w
+ 
+   reg:
+     maxItems: 1
