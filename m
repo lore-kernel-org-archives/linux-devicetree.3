@@ -1,97 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=40.107.74.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798556138;
-	b=su4D0IQjz9JJspG1sYMfXMeFPq81SgElmzHBdCEvI1XRDfrFUEJVuuK6d/4zh2E1iSRv
-	 h5u9NeJ6TWO+yrIUsv6BFgkhztbjitasJMHeUsFGN+wHvjAiknAs+0/bPLUVpLUeZsGdw
-	 J/Busncn1glKZm8JVTn+QAvsNx2RlQQRUPl8rIOxa3EF8PTU8wPfF5ULgTF7aASkpEoLS
-	 yThoj5HfY6n8xCr1LImzWbi634eLLI2CKJRraBTHFLg6nSbZGXi7jp7pyCg8aic93/uEk
-	 Lfho4IX+UMQOWbX6h875iZPHsYPbrIHDXib+YuJs9gkQ2aZW/weB5+wmFRCxBJpEJ7A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798556138;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Goo5q63lQgxTKZq71+ihoQ7lLC/9Y6V3IrYzh1Hq4m8=;
-	b=eva2wxpWpRWOAW1JPSK4a2o/1hrjKi4fGj8ZsGlzEDq+9BtKBODqu/crz4Gk+vIPLyc5
-	 KoEir1wi8LPvdl0J62ZHB4Fi+kGRLKkd9HRz1ufBdzKmThIBBJoHXBNiTQeSv1CK8EdzW
-	 5VgbASJnCOqIv8CIX2L3sVtEZ/ipX2DjZH38Bvp3PD0O96lztyTBMbSvBY47nR2Y9DkCA
-	 Fr+EMqzNQM6023U5wuu42MwGTW065nTua+iV9oIg6mppfFXGjuOQE5S8Qc+n/ViuomEhh
-	 W8Q3w8DvnNOVnvBzFj9fjl5JiXoiB5EOkFhChPKNQ7J8V4hrf/HdfWm74WdKZhP4yVQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=fail reason="signature verification failed" header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=qlmLIiRw;
-	arc=fail smtp.remote-ip=40.107.74.8
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011008.outbound.protection.outlook.com [40.107.74.8])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798556719;
+	b=Aqq2+yIdMttYzwEFpH37H/m6hDrvd/nsZ+ek2qtSj9m4Zw44LisShyVv5IVPQiVEW0PL
+	 ZdNMnuFfLLy4yJY+DHAaGTGVYbMerEyQl+3ZDUibOLNrQpzjt0TYmfnACDUJtmYF5JWK5
+	 i1hBgypIOy0MVBRQadRgPiXeyDgCyLFh4cbrjJwD+CNERYjosSeM20rNu5iHxeRg3d6U1
+	 +Tpa/XTCxU31lhAVPvV/C6FFCgqCaSx/uJL1rc/zcXWxCnza3SZ2J9L3o3sR98lrFLqSe
+	 ztXElVhzCOMsxfKVJn9qOn7YDAL4dakoGTKHP0ty3HjnHoOVgwKJMUz0LYp/0QBpBSA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798556719;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iZfNsLNtW9YfA7N4CHOsTs82McrnYKYDGmmnMBgJG9o=;
+	b=dyymTT1FhyP5QPMmkD8I82RT6jTA4c1I/gu5wXWQ19A0bttY4JxCZhaIQWhkEk9ohiOl
+	 RiLqOhirdH4RtT17tB1xYHOOEXvXHy/SvJ7D9ya9FaHPuAOdVj+W4qlkQ65rHZLo61wPy
+	 KBGkKjPez/Itiwc5yNHk70mrU+j/mVHLeoiTaLAn3hK3wajgvk0hUuWP4Ws4lHcu2JLOW
+	 8x8/+geHdOrpQIh+DkKS/FUa40TpvXQpHwo29FWDuqxhRRPBnaCbCxZttmW4NypBfiaV2
+	 kBv2SYfoGpjOXuWtwh+sg8VAexsghdhlc3dGOtXDWkH0VJ9dUVURe3qCOLe5W0goHAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gxacXgyl;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D515606A31F
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 14:55:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D515606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A334606A683
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 15:05:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A334606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=qlmLIiRw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=asFKnkyrSmiZxki7DZj33HiWcQK+7ZLLr7k4GhBFaG7mJ14ksOT0KXaBMK9z61S5jNiSVynXsKtNF4YgLiZnFp2Wk0wSH/T22iFQrZ5WzjZCYP/ObF2qu3uaBpnqGONsmlZkD9GlZzq0pFpoI+27PaS82u+DOScibPaptAgHr70MGfdwgQ/J7DD/Zwf5R6HOciOi9Xc7JR8H9zo5E7t5CG7Hs67uWqyw3HQRT/gpCeUIvb5XEZRDyeaYPvs/SxKdqZ2ZdcqmQ0q8B96DLKre3+50wQqp4MkBEC9+SyB2E6s2vhvYogrBNZqnubl3HuaoiXrF+Ky4FqAuiE/qceO9vQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NBX5FVh32W03A32nEsqdGAc7822adSZ1revpevxjOzY=;
- b=X7hXaz2cKv10ip2FUKK/FWakrNTBGs4onnASV+AKlZrRkJkVruTPtPeQoOjDbR2VNlHD0FEte1SU73SpDMOPykETHW3FBMF1qWjixacxi2B40tdjlZtk9nflIO5dJFn1N1YP7Z7O0vCxo21uH9O9no8poUpKgRZp8BJV2crx9KhU9pb2JPkhxCqel5PGPV4+u3bgI2ncQ96CGR+j+g5J5KDp0cfO8EcJjyTEfR7VdUySvA9MH83CqOXA7Ees4cH+zn8hxinbySlFi2+791blzpaNjR4aFv9wzO9fMpCIjF5Es8BCEiLFM1UOpoFzHVq33AV4k35XwJEV77GrQyW+Lw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NBX5FVh32W03A32nEsqdGAc7822adSZ1revpevxjOzY=;
- b=qlmLIiRwJOCCC8+2FJl7LJt7W3mt4wXkSu8N2+VqKbnPv9KOUCzzUZXrq0B7hmkkuu5I/jCReH2cz3JVqr+IBE84vZVhlkDhNQEcAQokOeDt6tWHdE8BV8E4mBo71DrVhtqAzVypJjToNeIk5ir+rhsG9srwNa7ulFDEK/ulN1E=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15) by OS7PR01MB18577.jpnprd01.prod.outlook.com
- (2603:1096:604:4bd::16) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Tue, 29 Dec
- 2026 14:55:35 +0000
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0779.007; Tue, 29 Dec 2026
- 14:55:35 +0000
-Date: Tue, 29 Dec 2026 15:55:19 +0100
-From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-	robh@kernel.org, conor+dt@kernel.org,
-	wsa+renesas@sang-engineering.com
-Subject: Re: [PATCH v12 12/13] drm: renesas: rz-du: Add RZ/G3E (R9A09G047) DU
- support
-Message-ID: <azPJ13S4nuImZWdA@tom-desktop>
-References: <cover.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
- <1e50569492fea8ad46b81952219329549e2355c8.1798024270.git.tommaso.merciai.xr@bp.renesas.com>
- <sashiko-outbox-286071@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-286071@kernel.org>
-X-ClientProxiedBy: ZR0P278CA0208.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:910:6a::20) To OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gxacXgyl
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so54109635e9.2
+        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 07:05:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798556718; x=1799161518; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iZfNsLNtW9YfA7N4CHOsTs82McrnYKYDGmmnMBgJG9o=;
+        b=gxacXgylbmJjmAlinf9QUwcoZVmIfkOPD+P4Gd5UZNyuTQ8V+lH5TtXkDpME7oYr9a
+         sbKehE5WaPjepm/SFfoPCfKyFkDa6p4FfxaUFNmMWzEUTk2iTFKawugST/h31iW1hBAQ
+         IrzxdXBNBTQaTuvF5M/L5g+/J56w/OQL7DjqeBs1mmPMiHl2DEZ+4tmMQPRu4HZWw/cb
+         9AIJEiI3B1lsGfuETOmDnrMBp38dszpXC4e/+JIkc9NUkJzvHlQAFX9OnukE5SFweJkP
+         aUTN9eA7wAT3MDAy0rQK6ESolm8qATuAoQ2YTEAwJAo865WP/3MMjv8wykZbp/IbN+G1
+         CAUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798556718; x=1799161518;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iZfNsLNtW9YfA7N4CHOsTs82McrnYKYDGmmnMBgJG9o=;
+        b=fmla694FGF24Hba+hrmXfVsAfrcZt37pOmbDo0evfhDhClXEc2WvU6ItReHC8kvq9K
+         HtJUSbZuGMcOh6SkYKWpeSdnUHxER7pt/bBZnLLGrkifGY9shy+xasyxdzP056eJgS6x
+         J35guAnPZqV10gqmpskhb33pUpgTgU8Mz6ZpZsyEdhHhU+gNnNMS/lIeYjrLa7msuK/P
+         A+Zb8lYDFmLiph0zu30XOJDIsC8baRAO12584NJNdFVmAABg/cKrMGYaDia1HusnG6EB
+         YXMS4g9pqYRTjr9apIXkSbAjLnfANmDl2o508ZOQiHCNc2CLalQl6VC4lonTk2wqtwYn
+         Yn3Q==
+X-Forwarded-Encrypted: i=1; AL+hErFyU59sGYgVArt+q8rhW6JpP7IPk9az+h36MuWVx/EMm/xNzFMpqgQxXK6xp6ThBT6IMqvljHY4R2mQ@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEsh5srtI6xjiRlsCowrpYrWbWjUKXfY75IvYCkO96ui35BkAZ
+	eOpkbMKbEYPVuZgzA/fyQ1j9JGQBbL1wm1qRA5OI4bF8N35+xMMITbX0
+X-Gm-Gg: AZFdTZdbLmQ2sFyyqnlV0ldaIPayLyOXJZ+gPPVs8DLHk+rUragjbtQvgMpJRg+fQ2e
+	XwTOfGxK3lUTD5j3ocLOyPOsuo02VqmjKAWyMTJ6Y0ibzESkcMeo9WhB6p3dcb6ED4T1DeG4pA+
+	I1dHCw/9KFnITYXhO9wy6xpTMt8o0sZJ16zqerb9ro/hKbU8362W+pq0eUOVQ6tua+PIZamg2KN
+	+/VT9o5yI/+UjXImc5aOn3aMhudaWaQXt9pNOpFAUt/96unaSKLGhowmoVkqNE96iTjOcMbKi2M
+	Gt8sZNXvxOKMtS/UeOb/FWeoKtJrOspuBChdtgGTfbvEZd30Dy9USPwE9SxQ7QLEieRAiZBGjyK
+	42kHc3pOxc78lFgHrYKG99Vyc17TpaypR6E5XrNZR4xTdL4cj48d1s9+3aAGw+rM5ywTUZyCzHY
+	OljUOZFxZoz/wnc97yUXxeH/0mns/3Rbofjvcd6iqvVtC7jHJFJ3d4sYCtVho+6D95K4MUZ4KN/
+	qMFccFLlT8PeJjt01X9UcMuCsgJWYdIdqC07PsE/0hH0sXQM0uwebYtrTT6qX7Z+ZWixRoErpPk
+	dP0LOstrYdGtzNFN0gDHN9rDR9E9OALBsAtOVTs380bR7fUMErC0CJkLTQ9bJacecpM0txiJxm0
+	54z/BaUseF8Aiy4LF9KLkRpUK651JH5MOmZmCmNkTAiHoSi2kWfvRvGEqpwzDR9QyBgV0XNqD+w
+	==
+X-Received: by 2002:a05:600c:474a:b0:4bd:c09f:8d95 with SMTP id 5b1f17b1804b1-4bdcf891592mr403181775e9.8.1798556717541;
+        Tue, 29 Dec 2026 07:05:17 -0800 (PST)
+Received: from Developer ([216.234.217.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm845813615e9.13.2026.12.29.07.05.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 07:05:17 -0800 (PST)
+From: Seke Kazuru <kazuruuni@gmail.com>
+To: Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <tatashin@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	liveupdate@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	regressions@lists.linux.dev,
+	Chen Pei <cp0613@linux.alibaba.com>
+Subject: [PATCH v2 0/2] kho: compatible string and warning for the bootmem rename
+Date: Tue, 29 Dec 2026 17:05:03 +0200
+Message-ID: <20261229150506.1644-1-kazuruuni@gmail.com>
+X-Mailer: git-send-email 2.51.0.windows.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,199 +106,50 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|OS7PR01MB18577:EE_
-X-MS-Office365-Filtering-Correlation-Id: acba5572-39b4-41b5-a478-08df65bbcadc
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|23010399003|366016|52116014|376014|1800799024|5023799004|11063799006|56012099006|4143699003|6133799003|3023799007|22082099003|18002099003|261021123027099003|261021121427099003|260925021311599003|260925021911599003|260925022911599003|261102123227099003|261028144727099003|261009223027099003|261022075727099003|261026121527099003|261026140227099003|261022105027099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	mrfrK67/UTPA8f37UHWAjG3LAvuqIiCmTb1HWWAK106dRIRiGW16vI99a/tRl6Y8zDdnvQHhmXw8fZHQTIleSdVjF3os17j9zUcqTxGRYX2RB9Yaj1T9FUi2Zw35vILV/cj0rjOtq1ZDCOXNwGwMiSNyC9+uPwaA7x+2trXmxPGy6YqD08Zr4YmB7bdHlICm7sTd6b/jsZzXB6IS6pAJmTuPKGLt/sVBnKogvPl8f/dY7P9ND5n0fG82m184w1oNHojjyfVhrFLxKtt/4DjKxTpClkRYfjZRTrZizol+IajaeZ+GnYKk+KIE5JAX4IM2qBFljZaifaxTAVrfF9+ItPdaoD1YKuen0yie/0tXF+0+YI5hXw4JSVYEPb9qEee2svFDum04hACSUGA++DcCX1912TEtqkvViiaXdcZrOuO6lGPeyUM1z4quwmEd/Q/mKHx6K5aZeX8baKLRRPiCzw3cAxHc+MhtC7DFK4esEhSLB4VQNOA8nrNCF1SKGMesiNaaFvjQ3ac2UZO5qwCoVxTZyEUrH9CER6ZwN3rMlUtwOC9UfNP0bXWJiSOfSogH0mrYX+Xukcg2/2EI09QyP0DwG9db6Hmhku0xcy6/5zW+9ffJBifbCtWQAatMMoKrDMsnVUBrsDXCaBCMLV+s9fmV0JtB2Q3K3W0D/YgtPdw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(366016)(52116014)(376014)(1800799024)(5023799004)(11063799006)(56012099006)(4143699003)(6133799003)(3023799007)(22082099003)(18002099003)(261021123027099003)(261021121427099003)(260925021311599003)(260925021911599003)(260925022911599003)(261102123227099003)(261028144727099003)(261009223027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261022105027099003)(38350700014)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?iso-8859-1?Q?5lhqPNQy4F5yYLfafSbOHj1wafAXvd61Nmow6qHw7vNO9NlJZx5ecbmMxH?=
- =?iso-8859-1?Q?k1p4z0oOLFCGKPVEfDcBuWNjqpMKO/GexWQRciGfOwRZzpsGjaeaAgN96m?=
- =?iso-8859-1?Q?fwL1jf4o1JPnaGvifxp3kCY5ABCzJyMWwYcuNiPAdAybxScUdQS4n0pxZE?=
- =?iso-8859-1?Q?xjX6FFgsyVvO3KcGHkBkKUmaj6EGw+PWviSTv1LQdyUxgs3j4Pl73U9Y1+?=
- =?iso-8859-1?Q?NC0L14ABcjfddeiqr5OUieYBNWIg+8UH8daqJsRZ+P/WX7UD2cbbF4Z37J?=
- =?iso-8859-1?Q?yF0kVmLZG4vxn8A9Dz5o+oWiIaIXlVPe4osnD6qlbupq/FgzbHTCkl2Qa7?=
- =?iso-8859-1?Q?TjqVBchk6tMhFkiBiXSFz/jHabARiym8NIrS2x7rrY3tp3zgPj+SPsoNnZ?=
- =?iso-8859-1?Q?mxPuc6dd+WosCd6suWyAjA4qopxImdRjYSWzDiix1YuqdrLW/Dhp4FrKq5?=
- =?iso-8859-1?Q?6fevIuMt97IJl57SycU6a+Qw6cOIXwXD7+wjCCjBOkg7f1iW7OTtttmAS6?=
- =?iso-8859-1?Q?64dUSqhE82ok3KGFtwAGEosMg5YbVDYaywhUpPPpUmMK0aQz2TeHTNgKph?=
- =?iso-8859-1?Q?ZWpIuitNVMEAIryZTkrSTcAHx+KPXTTMAGyTkH70p6CSPpNFzi6Y4WtgIP?=
- =?iso-8859-1?Q?YJP67dwDbkXIM/gbgh9+dEPjVFe3AFCWgqttkyHjEw/3iw6EA97L+qFB21?=
- =?iso-8859-1?Q?ZTYGEZ5P7EWE/5Bz4BhoS6Hp19FdoWsbrUqWXzdfLP5Fu8yAeeefqCH4Zv?=
- =?iso-8859-1?Q?PyMnhtzQUwIjhoswWIZT75636Okh1rItYPNWjIsJP9dn46hIPQf3/dN7Qk?=
- =?iso-8859-1?Q?QEwWIw2pXvyK1CwBLvDrCfofKagNv5/eBw8YkhBdUe+mFJCbJ/SGYrCF9y?=
- =?iso-8859-1?Q?EPRNvAzVVHGatVycPi3XHCR0cEpOO/YxzbnoMrsuixMMc5UgMpFydt1kQ5?=
- =?iso-8859-1?Q?IwmqHvY7Z50jxqw1z0nfHyk0PMYk7mS+lLIBjoagH8nM9HO+R9nfgS7nax?=
- =?iso-8859-1?Q?SLXrAr2uS1XfdSs0huZI0oPoXBJDr8+GZcQZWNmYg+bHDHV6dLJSA3kWo5?=
- =?iso-8859-1?Q?M1AWQVv4UGN+h63hJfbM63nNuYrDAEsxdXG+hsK5DRjBIoj4xXvvIZsijy?=
- =?iso-8859-1?Q?6fIT+vudCFUHmJ/UvXY2X6zFOLncqcdxTlowFeOam0UQW7jkaztDaagUv1?=
- =?iso-8859-1?Q?DHEzQzersIYdSmeC3yDFGW5dqLqrBjkdhC7q9lZE2gyU/Mctwf8lQAqect?=
- =?iso-8859-1?Q?6NzwWPjzxWyqqqIAGiwot/G00kLd98Ew2dNnqBe5d1wDF/eea4BCCnsRpq?=
- =?iso-8859-1?Q?f3Lp0lhZywMyHFGqXnEVo12S4Wby0jSyOxhLNtNxMUNo6wCMtsH80ptPRD?=
- =?iso-8859-1?Q?On8FI1t344rhRXsQIxYOAWv3ROSx9t/jyPSCCCC/0bS1rUGbgK+9p8g9cx?=
- =?iso-8859-1?Q?EhF4k3y53v2GsLNulsD7ezAe1+AI5f0Ae7kbQEoj9ChhUplonbQOSkfie3?=
- =?iso-8859-1?Q?YdR2BeX5L4IbPYcaWiM1rp3/DJ0m2UbguCaDdFnEW0cFI73qgvev0be9WG?=
- =?iso-8859-1?Q?Ebb+1Z94dtHOlSm3pcon/tz3xswun/bmHS1ykL67c+iTJPQEid1wTvqYd0?=
- =?iso-8859-1?Q?8OWNUDkh9UjCVcMEPscjThxmmcvts0UiYHOz6SLCMxNcX6ycXhzZZVxNDV?=
- =?iso-8859-1?Q?U0xbrbbhtDryFrpHIWehZUOuMZVd3b/U2a6zSHJkrOin5kEQQ8JFTlCa6D?=
- =?iso-8859-1?Q?dEvZbf6pyMqR6vf7bL2JMw4qvWDTEM/z3vLH/S7O67kdGO9MHt1TkNuOXh?=
- =?iso-8859-1?Q?lfwn3Kyqgkan1qZkmdZeHDjhU7bHu74NI5Gf+Fr4ZP8PowfwZEMP?=
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: acba5572-39b4-41b5-a478-08df65bbcadc
-X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 14:55:34.9411
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: LqTyb0EDT2PRZ9ibFjg8+H1ITZH3/g5tgAwcvTlgBFXHRX8TKIzdSig6W3gbGFCHy6MhZxNrwf6vwSv4ibzMuyAO+jiyjSAdNgOTItv3ciukZxkm0gjnYNryDXFExhz5
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS7PR01MB18577
+Content-Transfer-Encoding: 8bit
 
+v1 restored the old property name. Mike pointed out that the rename
+should have changed the compatible string, so v2 does that and keeps
+the new name.
 
-On Wed, Dec 23, 2026 at 12:17:25PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] drm/renesas/rz-du: overly permissive possible_clones on
->   RZ/G3E encoders
-> - [Medium] drm/renesas/rz-du: UAF race between component DU1 unbind and
->   DU0 shutdown
-> --
-> 
-> commit 476e01995dc227bcab8928910e6dd9e8a4af9254
-> Author: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-> 
-> drm: renesas: rz-du: Add RZ/G3E (R9A09G047) DU support
-> 
-> This commit adds RZ/G3E (R9A09G047) Display Unit device info using
-> RZG2L_DU_FEATURE_COMPONENT to expose both DU instances through one DRM
-> device, adds the LVDS1 output, and requests the 4/7 LVDS duty cycle for
-> LVDS1 in rzg2l_du_encoder_atomic_mode_set().
-> 
-> > diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
-> > index 68f30aaf2f35a..6b3fb2833d031 100644
-> > --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
-> > +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
-> > @@ -79,6 +79,31 @@ static const struct rzg2l_du_device_info rzg2l_du_r9a08g046_info = {
-> >  	.mode_clock_max = 87000,
-> >  };
-> >  
-> > +static const struct rzg2l_du_device_info rzg2l_du_r9a09g047_info = {
-> > +	.channels_mask = BIT(0),
-> > +	.routes = {
-> > +		[RZG2L_DU_OUTPUT_DSI0] = {
-> > +			.possible_outputs = BIT(0),
-> > +			.port = 0,
-> > +		},
-> > +		[RZG2L_DU_OUTPUT_DPAD0] = {
-> > +			.possible_outputs = BIT(0),
-> > +			.port = 1,
-> > +		},
-> > +		[RZG2L_DU_OUTPUT_LVDS0] = {
-> > +			.possible_outputs = BIT(0),
-> > +			.port = 2,
-> > +		},
-> > +		[RZG2L_DU_OUTPUT_LVDS1] = {
-> > +			.possible_outputs = BIT(0),
-> > +			.port = 3,
-> > +		},
-> > +	},
-> > +	.features = RZG2L_DU_FEATURE_COMPONENT,
-> > +	.mode_clock_min = 5400,
-> > +	.mode_clock_max = 87000,
-> > +};
-> 
-> [Severity: Medium]
-> Can enabling RZG2L_DU_FEATURE_COMPONENT cause a use-after-free of ddev and
-> DU1's devres resources if DU1 is unbound via sysfs while DU0 is shutting
-> down?
-> 
-> device_shutdown() holds device_lock(parent) and device_lock(DU0), while
-> sysfs unbind of platform device DU1 holds only device_lock(DU1) and
-> component_mutex.  rzg2l_du_shutdown() reads platform_get_drvdata(pdev)
-> without taking a reference on ddev or synchronizing with rzg2l_du_drm_fini():
-> 
-> CPU0                                CPU1
-> device_shutdown()
->   device_lock(parent)
->   device_lock(DU0)
->   rzg2l_du_shutdown(DU0)
->     ddev = platform_get_drvdata()
->                                     device_lock(DU1)
->                                     rzg2l_du_remove(DU1)
->                                       component_del(DU1, ...)
->                                         take_down_aggregate_device()
->                                           rzg2l_du_drm_fini(DU0, true)
->                                             component_unbind_all(...)
->                                               devres_release_group(DU1, ...)
->                                             dev_set_drvdata(DU0, NULL)
->                                           devres_release_group(DU0, adev)
->                                             drm_dev_put(ddev)
->     drm_atomic_helper_shutdown(ddev)  <-- use-after-free
-> 
-> When no DRM file descriptor is open, devres_release_group(DU0, adev) runs
-> devm_drm_dev_init_release() and frees ddev, while component_unbind_all()
-> unmaps DU1's MMIO and releases its clocks and reset control before CPU0
-> runs drm_atomic_helper_shutdown(ddev).
-> 
-> [ ... ]
-> 
-> > diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
-> > index e147db784785a..320b1634e15c7 100644
-> > --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
-> > +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
-> > @@ -81,7 +81,8 @@ static void rzg2l_du_encoder_atomic_mode_set(struct drm_encoder *encoder,
-> >  	 * - LVDS path has DUTY H/L=4/3, 4/7 duty cycle.
-> >  	 * - DSI/RGB path has symmetric 50% duty cycle.
-> >  	 */
-> > -	if (renc->output == RZG2L_DU_OUTPUT_LVDS0)
-> > +	if (renc->output == RZG2L_DU_OUTPUT_LVDS0 ||
-> > +	    renc->output == RZG2L_DU_OUTPUT_LVDS1)
-> >  		clk_set_duty_cycle(clk_parent, 4, 7);
-> >  	else
-> >  		clk_set_duty_cycle(clk_parent, 1, 2);
-> 
-> [Severity: Medium]
-> Does rzg2l_du_modeset_init_finish() leave encoder->possible_clones too
-> permissive for RZ/G3E?
-> 
-> drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c:rzg2l_du_modeset_init_finish() {
-> 	...
-> 	list_for_each_entry(encoder, &dev->mode_config.encoder_list, head) {
-> 		...
-> 		encoder->possible_crtcs |= route->possible_outputs << rcdu->index;
-> 		encoder->possible_clones = (1 << num_encoders) - 1;
-> 	}
-> 
-> Because all bits are set in possible_clones, drm_atomic_check_valid_clones()
-> accepts a cloned atomic modeset combining LVDS0 or LVDS1 with DSI0 or DPAD0
-> on one CRTC.  Each RZ/G3E DU has a single video clock parent mux whose
-> parent rzv2h_cpg_plldsi_smux_set_duty_cycle() switches based on the duty
-> cycle, so the second encoder's atomic_mode_set() overwrites the clock mux
-> parent needed by the first.
-> 
-> In addition, on RZ/G3E DU0 drives DSI0, LVDS0, and LVDS1 while DU1 drives
-> DSI0, DPAD0, and LVDS1, so LVDS0 and DPAD0 have disjoint possible_crtcs yet
-> are advertised to userspace as mutually cloneable.
-> 
-> Should rzg2l_du_modeset_init_finish() restrict possible_clones to encoders
-> that share a CRTC and a compatible clock mux configuration?
+Patch 1 changes KHO_FDT_COMPATIBLE to "kho-v5".
+Patch 2 prints a warning when linux,kho-fdt is present without
+linux,kho-bootmem. On arm64 that case returns before the compatible
+string is checked.
 
-Both comments were already discussed in v11, please see [1] and [2].
+v7.4 was released with "kho-v4". With patch 1, a live update between
+v7.4 and a patched kernel is refused in both directions, although the
+two use the same property name. The same is true on x86 between v7.3
+and a patched kernel, which works today.
 
-[1] https://lore.kernel.org/all/ayWDKUIMb4mTE_GS@tom-desktop/
-[2] https://lore.kernel.org/all/ayV72A5RisPGVxFF@tom-desktop/
+Tested on v7.4 with the liveupdate selftest luo_kexec_simple, on QEMU
+arm64 (virt, TCG) and x86_64 (KVM), three runs each:
 
-Thanks, Tommaso
+  arm64   v7.4 + v2 -> v7.4 + v2   state retrieved
+  arm64   v7.3.8    -> v7.4 + v2   not retrieved, new warning
+  arm64   v7.4 + v2 -> v7.3.8      not retrieved, no message
+  arm64   v7.4      -> v7.4 + v2   refused, "incompatible with 'kho-v5'"
+  arm64   v7.4 + v2 -> v7.4        refused, "incompatible with 'kho-v4'"
+  x86_64  v7.4 + v2 -> v7.4 + v2   state retrieved
+  x86_64  v7.3.9    -> v7.4 + v2   refused, "incompatible with 'kho-v5'"
+  x86_64  v7.4 + v2 -> v7.3.9      refused, "incompatible with 'kho-v4'"
+  x86_64  v7.4      -> v7.4 + v2   refused, "incompatible with 'kho-v5'"
+  x86_64  v7.4 + v2 -> v7.4        refused, "incompatible with 'kho-v4'"
 
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/cover.1798024270.git.tommaso.merciai.xr@bp.renesas.com?part=12
+Both patches also apply to mainline ec4bfec84a86 and build there without
+warnings. Patched mainline to itself, and v7.4 to patched mainline, give
+the same results on both architectures, as does v7.3.8 to patched
+mainline on arm64. Not tested on real hardware or riscv.
+
+v7.3 itself is unchanged, so an update from a patched kernel back to
+v7.3 on arm64 still loses the state without a message.
+
+v1: https://lore.kernel.org/all/20261216102159.1434-1-kazuruuni@gmail.com/
+
+Seke Kazuru (2):
+  kho: bump the compatible string for the bootmem rename
+  of/fdt: warn when KHO data comes without its boot memory range
+
+ include/linux/kho/abi/kexec_handover.h | 6 +++---
+ drivers/of/fdt.c                       | 4 +++-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
