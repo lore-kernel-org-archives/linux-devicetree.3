@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562128;
-	b=qUwn7VMvEto+9AHzV90YwJ5AC6ZGK1TxAj11eRzulI3APqVUCMk32M7pH/aq13ncJbA0
-	 cmmn4UMNsJiMA77ivW3IFrtCHWc82lXE/ALI5+5zqOGWEpIsaEd3R+90Or5PDKvql22rh
-	 GTngQ++kclwRT+S5BxCPA2UtZ+uk+Gq3J3XDD8YAmqq14ayjOxV2xi5drLPa9fl55umwg
-	 fbyZOaNZKAhp3fxZC5cwpZtBBeQPMBHjmlRKF6hb+Ar+JOEMdu+TGDaiwur6uiLX0Fw+H
-	 B8vZNryLkFsAGXmrRVJMItBbNCT5dPkCYh3QWaP8XARHszdXl1I3zt5W+0a6qOGotOQ==
+	t=1798562137;
+	b=Bv+mMd8zKzVrWsF7SiP+LM0S31xvyaoCLCXU9+h2xfGyK/zJNK2QB6f99Dkg0mod0VSX
+	 XhOIUaLPmvAKIUdxtnf0vEFd5a8yevrSjWCvkPJdo4wkCPoQ4Dv6culg6MTcOl++3Ta+m
+	 T50PQ8Vwy3/YMGFoGLBGfXJUwvm0WvTTD1NgqZ/RsiPvvVfvTEbMW0ie5odyj+RU9nmoT
+	 4A7OHZ3/ZYSscdVJl79FTaGT00mOVoxqxB140INc80ITfyRNP2gHzG4EjEhrwb1maj/OP
+	 +4rSU2nTygBbzdqQVqJxl0DGLWcTXIzig5dFnBOo76cLWCEyS4Xb03MFOoVhD6Vmmsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562128;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=1dwoMoj0gS0eL7JS60C7a/0dWphQ3C5BDjTd4iGotv0=;
-	b=34WSo+5GIOKhnmJ2cAV8iI4b3MLrSmbOOq93GhKx91b5brPEg1SLJzIXmPf0f7vgvRoO
-	 6q1C0/w/6vlveaIl9Ma0QH3tSdQZBYyx7ymwJMWvVX53OKVtqe/KZrRyRNA0VHPSDjq6s
-	 mcMe5j2HkbGgyQlCamUWa2VE2PXJQ51h/m2TFpiR4NmEv8Wokt+zdOcT3QA6B1Hk94ylI
-	 VKlUMbmPQGFVohlS7tKQqdEg1ItgGzH2fMASWneGfFK2YCVMejnf87ynGArPVBWp8vtKt
-	 OemRqGnS+x2Z17FqDoxUV272CFMOrpmWcqzYfxjHkYDVJUOessoAxF2UfTennMpog+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798562137;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=YC9PJB8hp41zergAcdhmJSEbr2YoRruopwh7q/FwO+I=;
+	b=rsAij096hS4RIniG1FPD7Xy/SyRgGDoIXhizhctcaoSzjwRDHuevfH3E2+V8fWfVZPVy
+	 eixEU+3g6g3PdortwiW0imsXPxklGdKQl+QS44ACnPyNuRs3wfDI7pl0bakum8svYmWcn
+	 jfIDpepI8Is9F7CSUBReoMK9YyEBc7NqG/XTqQpB1MHt7jtUgr4DYs8mwYT0ZN6lPy7Jk
+	 tYbCuBPA+xYjsV1p3B6PPneoeWEG7ECydzVdarb8047RMzhfhgA5T8HNpFvr5maxJ2W7U
+	 hkLFkWM7yZRxebNJbTr8JNOgfcoeKwtEC4UL8pS8C7I++I+qtAXIlSQzrfUN/JZE6wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=g4CYDT0w;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nqSOe/Bv";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB9C606A31F;
-	Tue, 29 Dec 2026 16:35:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CB9C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45987606A31F
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 16:35:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=g4CYDT0w
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=1dwoMoj0gS0eL7JS60C7a/0dWphQ3C5BDjTd4iGotv0=; b=g4CYDT0wQh+9hua0zzMItZDJhp
-	Lme9qLnmCYlF6jq/riOzPWwT3vyYrYbiEv7rjtKAyGmLkEzS6gmXuSeRrj3hZOhv7a/3BteY1x1Qe
-	VrN8QVAkrnrfGQVDE5aZvuj/s8ns6OAyWUN5Sd3XgpMmHuFh8Ur1VRkpgH2VBEf+Yfe8=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xiaAS-007U3H-B9; Tue, 29 Dec 2026 17:35:20 +0100
-Date: Tue, 29 Dec 2026 17:35:20 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: krzk@kernel.org, olteanv@gmail.com, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	linusw@kernel.org, luizluca@gmail.com, alvin.sipraga@analog.com,
-	robh@kernel.org, conor+dt@kernel.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] dt-bindings: net: dsa: realtek: require the mdio
- node on MDIO switches
-Message-ID: <908a95cb-e4ff-434c-a4fa-ec11ff30ba2b@lunn.ch>
-References: <4f7a5e450a6191302547c1118cf10e5a645cb217.1798035621.git.julius@bairaktaris.de>
- <72aafd2e-9742-4b07-9d9f-54e748e9a867@kernel.org>
- <20261229131939.6748-1-julius@bairaktaris.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqSOe/Bv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E4D21F000DB;
+	Tue, 29 Dec 2026 16:35:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798562136;
+	bh=YC9PJB8hp41zergAcdhmJSEbr2YoRruopwh7q/FwO+I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nqSOe/Bvep4C2fHcQm9SL+UlUs0rYuL5GLCWFqsSPdsGj9r85wznUjmKbn3KBEh/h
+	 Ggej0EwGd0g+azoFqRmsCuJotY/PSFVYqEKUgJHQ87uHA5i9bhWqb6u7nfuLxQjSyc
+	 OQRUvagYCKbGPo0mfAiwuQRrJKybrKD6proYsBbCL7gDdLUD9gZ9GKT/1yAJNmPBEN
+	 ZAeBtKp4etyOl/ra8sjqJAqztvj4wrYCN4q9JRGbfCcUNKJMCyXIgYk0DI/GYNylbN
+	 na+WI/NjcstbQP/AMEDXxuxfLw5dXyy3CylXIst/OMRGgbgKyBT9qPNVhqbLq/igIN
+	 +uNdmvNcVFhSA==
+Message-ID: <sashiko-outbox-291807@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: Add
+ fallback compatible for brcm,bcm2712
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VXdlIEtsZWluZS1Lw7ZuaWc=?= <ukleinek@debian.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261229162441.2715594-2-ukleinek@debian.org>
+References: <20261229162441.2715594-2-ukleinek@debian.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,22 +60,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229131939.6748-1-julius@bairaktaris.de>
+Date: Tue, 29 Dec 2026 16:35:36 +0000
 
-On Tue, Dec 29, 2026 at 02:19:39PM +0100, Julius Bairaktaris wrote:
-> On Tue, 29 Dec 2026 09:53:33 +0100, Krzysztof Kozlowski wrote:
-> > > I found this with dtbs_check on OpenWrt's boards with such a switch. With
-> > > the change dtbs_check of the E54C is clean and dt_binding_check passes.
-> >
-> > No, stop using downstream arguments for upstream changes.
-> 
-> I will drop that sentence in v2. The user is in mainline: the dtbs_check
-> error in the commit message is from
-> arch/arm64/boot/dts/rockchip/rk3582-radxa-e54c.dts.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: missing Fixes trailer for commit 38967fcac1e3
+--
 
-Please also look at it from the other direction. You need to confirm
-it does not create any new warnings from other boards in mainline.
+commit b161363c9badab7dd14a6ed2e5057f79f99cda20
+Author: Uwe Kleine-K=C3=B6nig <ukleinek@debian.org>
 
-   Andrew
+> arm64: dts: broadcom: bcm2712-d-rpi-5-b: Add fallback compatible for brcm=
+,bcm2712
+>
+> Without brcm,bcm2712 in the list of compatibles the bootrom loader on my
+> rpi5 logs
+>
+>         ...
+>          88.65 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
+>          88.86 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm=
+,bcm2712
+>          88.87 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
+>          88.80 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string=
+ brcm,bcm2712
+>          88.87
+>          88.88 The installed operating system (OS) does not indicate supp=
+ort for Raspberry Pi 5
+>          88.95 Update the OS or set os_check=3D0 in config.txt to skip th=
+is check.
+>
+> and then fails to boot. Setting os_check=3D0 didn't work on the bootrom
+> version I initially used ("Fri 25 Sep 15:59:09 UTC 2026"), but works
+> after an update (to version "Wed  2 Dec 07:14:07 UTC 2026").
+>
+> To fix this issue without people having to be aware of that config
+> switch (and having the right bootrom version), add a fallback compatible
+> for brcm,bcm2712. This makes the rpi5 boot again irrespective of bootrom
+> version and the os_check switch.
+>
+> Fixes: ef76568f5191 ("arm64: dts: broadcom: bcm2712-d-rpi-5-b: add compat=
+ible")
+> Cc: stable@vger.kernel.org
+> Tested-by: James Clark <jjc@jclark.com>
+> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
+> Signed-off-by: Uwe Kleine-K=C3=B6nig <ukleinek@debian.org>
+
+[Severity: Low]
+This patch also updates
+Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml, whose BCM2712-d0
+compatible entry was added separately from ef76568f5191 ("arm64: dts:
+broadcom: bcm2712-d-rpi-5-b: add compatible").  Should this also include:
+
+  Fixes: 38967fcac1e3 ("dt-bindings: arm: bcm2835: Add 2712-d0 Stepping")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229162441.2715=
+594-2-ukleinek@debian.org?part=3D1
