@@ -1,83 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798576210;
-	b=G1efAOstJyrPVojp9wDEETqU69jWFomQwen0AW5lINTV12BEDwu8Y4i5nzGpyRi3obg4
-	 tzJNDKpbc33p0iiQhJH485ia254zvK4EpuGBOP+0cQH5MBVhbM16+LvSB+ij7ZheeEMKw
-	 /KntKfh/1pznqNI+oGtnTY3MvkAf1/+XzlDYlyS0kCatVPORIOs4gq2VSMUO3vm0mWZ6Z
-	 03DBpExV4PGLE9Oo5OcuGb3Qohkd0BBiy2GAVx2HIr8HwsF/Uear/hD9nJsPi/BI+IOJu
-	 44Q30ZL6Tq7eh3GvZuHn1O0vyOA3I0dsv3r3C233S/MrZdpyiIFXvAE7lbKsYOMPOtA==
+	t=1798576426;
+	b=msD5qYGkMSptxP7CCuuLsYfrT4eqNKlTUbhbAW+iKbv6bgF3+dgCAW6hrUzArBQ5sc5u
+	 TMZ6bg35W2rfP4REVA7xqdEpw1/aRnYNHqO46DvVYcZINmse7ApQzd+bhnqNqekg1tHCz
+	 EvhKkAH+V9eryGj65W54b1l+isSbPl4ikZxM1N8nLq6oybH1U/gWof8ZRyrBUgTPT84h8
+	 fOOIetS0H3g2Z5G/QxC5ASCNYwWEKvPX5rPYcbltQgx9c5HV3CanyuDtt6B9tam5Ff5Yg
+	 fomxZSktERvf6P7kZ7sdgd0q8TkxMBVOA5qPdRMj6vci6Fd3nTscfnmPmtWfUEVI0Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798576210;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=L6YkmwVVQbiIKiTp4AaurMPrnMa/KFmcOWKPVcJTivg=;
-	b=TJZ/qJUQC/byaTyNnc2fguO1yr4RhzXLP6i2euZU4vA8LyJywUb9oxP/vBItY1ffiTdU
-	 u2hC1I1VZS9xiTSBM6z8W3LO6gxQ2G3tuVjUVbNUeQxSyK70DR554ekdJtyeo6SWT+ZOZ
-	 0O/BB4JTMYDyPC9/cUDYxhI4YhMuNIQYt4Bv7oLpeCBkZfDX3Df6PP+aqyOzZ8d5sAHMy
-	 uEVeVdqmEttKxLny//tzy2KlO6R0pnnJaUnLEYKcunN5y3mM6WrMlYTEUbDsC2051HwmI
-	 ocPUXpcH3+bEgsLWFnaUIeEofvWy7TwHybzhP8qHnlaxFLRD1Q1HrJv/ymUctnC+xOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798576426;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OJbjWR0SidWNoSUWb1naiQ6ZDFqfaxxE99l5v2o5Nkw=;
+	b=f6519Xyp3FhK60zwzSemhpjjqkvIJWBsfcaBjjwMK03hlpkHComc9iwUhjUdQG7+NvXr
+	 JpIPuXnLltyLtLQ1qASCxOwIoGnHMYPwUDKZ7/pWPLyGtVabQjx0L5dhYqefzL7Tl/IoW
+	 AFhyPWt5A0AohRXwgnmU7uEwbIfA1HGYNtS3c4wvYynfgxuFnuE87EEzIWkygpW5111sR
+	 uHDB7iN0Tt0l6s2yvbWxYNngpPRz1u7w9P6BKPqgFd5Mm4caQN6iAc5uCfHpl6eeqYGmL
+	 w1RsC3QYDWDglQg27AyW14K4uBi1sPPD8r4z3YCSqTLWFj2jwrp6IATpn7Z+dxaLbkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RKG4HByo;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0FUxR+W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953D9606A335;
-	Tue, 29 Dec 2026 20:30:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 953D9606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DA2606A31F;
+	Tue, 29 Dec 2026 20:33:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RKG4HByo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798576209; x=1830112209;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=L6YkmwVVQbiIKiTp4AaurMPrnMa/KFmcOWKPVcJTivg=;
-  b=RKG4HByooPJUe+lj0R42yXRtlLaymUxk/gb7LuT+ncK/axljqQndJtNl
-   BQcAqPOgsMhpquZlnX/ra3D8NLa8DQ3KZ/LmzM8Ci373STwhs/iiDHXv1
-   5X5E3dMOjmj2x/PcMMXTJHalD2JR/1qzBM1B1HDUYSObBThl6h1MB2Eyd
-   3lrSHtcPsqeYorEIWwX6zXG9kKFQfQAyS3CzH35t/1/8ZDsWSqpC8gBAs
-   0y5yoMFVPfDnGxTDyC3XmaTf4stH2yIHcpISepIBu3dfBRe+jeyq6/9y9
-   4+4f/mDgXmJBEN+qmX0zyTsCB8w1R6+1pXkuUMLaZW1bcCXlLYRjX1Pk2
-   A==;
-X-CSE-ConnectionGUID: lME27sJVQo6wvDmm596nWQ==
-X-CSE-MsgGUID: 0B+58ziHS7io0qDI8/UFnQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7530140"
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7530140"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 12:30:09 -0800
-X-CSE-ConnectionGUID: uidvzmGdR1WKd4yMOvVzZw==
-X-CSE-MsgGUID: s2tSsw8xQbCC6r5ZKHx+QQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="20517733"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 29 Dec 2026 12:30:06 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xidpc-000000004L5-15Yu;
-	Tue, 29 Dec 2026 20:30:04 +0000
-Date: Tue, 29 Dec 2026 21:29:31 +0100
-From: kernel test robot <lkp@intel.com>
-To: Mathesh Velayudan <123v.mathesh@gmail.com>, mchehab@kernel.org,
-	sakari.ailus@linux.intel.com, dan.scally@ideasonboard.com,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, git@apitzsch.eu,
-	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mathesh Velayudan <123v.mathesh@gmail.com>
-Subject: Re: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor
- driver
-Message-ID: <20261229212222.Wa7VeuS0-lkp@intel.com>
-References: <20261229091725.345469-6-123v.mathesh@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0FUxR+W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C83E1F000D9;
+	Tue, 29 Dec 2026 20:33:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798576426;
+	bh=OJbjWR0SidWNoSUWb1naiQ6ZDFqfaxxE99l5v2o5Nkw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=L0FUxR+WWn3Z9SIqFV6ujxnv1Dc69AUDNbso0Z+28wmrXC3fLJj+8FyDzpbrxMYFD
+	 FS0Bvjhki5SlNW3SM8AxofZnRyLgmYOi73HQWTyVI48RRtrkTihBZu+9FHugOdX0m4
+	 yNavxcniMpuuotdQyOx1ulMrsg5JLA7y6mN3Wq+P3g0s3AZcdk298G82nRP7laKTJ2
+	 tF31GANHT2rFgjX3oY/XGd86nOqBDKuUvUVbSoCNjSjUmxgdZ+RK0aPsMDQCjU6jFK
+	 L79WjM4crf6N9LhLPXNV9pfrVywcLkokSHKDdLsnRs94KHtFmJKle7DddPuFPqXgGz
+	 /SP+4Qp5Tg9mw==
+Date: Tue, 29 Dec 2026 20:33:37 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Miao Tianzhong <3514767322@qq.com>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Krzysztof
+ Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Conor Dooley
+ <conor.dooley@microchip.com>, Guenter Roeck <linux@roeck-us.net>, Aurelien
+ Jarno <aurelien@aurel32.net>, Maxwell Doose <maxwell@maxwelld.cc>, Joshua
+ Crofts <crofts@kernel.org>
+Subject: Re: [PATCH v4 0/3] iio: adc: add NXP PCF8591 driver
+Message-ID: <20261229203337.6b816c87@jic23-hlaptop>
+In-Reply-To: <tencent_53A6002739D6A8C17BAEDC0B850DFF6B4A0A@qq.com>
+References: <20261220-iio-pcf8591-v1-v4-0-5be1c0a301c9@qq.com>
+	<20261220131042.5773d4e4@jic23-hlaptop>
+	<tencent_53A6002739D6A8C17BAEDC0B850DFF6B4A0A@qq.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,55 +65,31 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229091725.345469-6-123v.mathesh@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Mathesh,
+On Tue, 22 Dec 2026 09:47:44 +0800
+Miao Tianzhong <3514767322@qq.com> wrote:
 
-kernel test robot noticed the following build errors:
+> Hi Jonathan,
+> 
+> Thanks for the review. The PCF8591 does not require the external clock to
+> be present before VDD; the safer order is to enable VDD first and the
+> optional clock afterwards, so the clock is not driven into an unpowered
+> input. I reordered the probe accordingly and will send v5 as a follow-up.
+> With devres the clock is also disabled before the supply on teardown.
+Sounds good. I'll pick that v5 up once you've sent it.
+No rush though as we are very early in the cycle.
 
-[auto build test ERROR on robh/for-next]
-[also build test ERROR on linuxtv-media-pending/master linus/master v7.4 next-20261229]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+thanks,
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Mathesh-Velayudan/media-i2c-dw9719-Add-support-for-DW9800W/20261229-144719
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/robh/linux.git for-next
-patch link:    https://lore.kernel.org/r/20261229091725.345469-6-123v.mathesh%40gmail.com
-patch subject: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor driver
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261229/20261229212222.Wa7VeuS0-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229212222.Wa7VeuS0-lkp@intel.com/reproduce)
+Jonathan
+> 
+> I left the control byte ASCII art as it is for now, since it is not needed
+> for this fix; I can turn it into a define and drop the drawing as a
+> separate follow-up if you prefer.
+> 
+> Thanks,
+> Miao
+> 
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229212222.Wa7VeuS0-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> drivers/media/i2c/ov13358.c:2746:20: error: initialization of 'int (*)(struct v4l2_subdev *, const struct v4l2_subdev_client_info *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' from incompatible pointer type 'int (*)(struct v4l2_subdev *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' [-Wincompatible-pointer-types]
-    2746 |         .set_fmt = ov13358_set_pad_format,
-         |                    ^~~~~~~~~~~~~~~~~~~~~~
-   drivers/media/i2c/ov13358.c:2746:20: note: (near initialization for 'ov13358_pad_ops.set_fmt')
-   drivers/media/i2c/ov13358.c:2505:12: note: 'ov13358_set_pad_format' declared here
-    2505 | static int ov13358_set_pad_format(struct v4l2_subdev *sd,
-         |            ^~~~~~~~~~~~~~~~~~~~~~
-
-
-vim +2746 drivers/media/i2c/ov13358.c
-
-  2742	
-  2743	static const struct v4l2_subdev_pad_ops ov13358_pad_ops = {
-  2744		.enum_mbus_code = ov13358_enum_mbus_code,
-  2745		.get_fmt = ov13358_get_pad_format,
-> 2746		.set_fmt = ov13358_set_pad_format,
-  2747		.enum_frame_size = ov13358_enum_frame_size,
-  2748	};
-  2749	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
