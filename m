@@ -1,57 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798539971;
-	b=lDwFeo/pP1tscN4KYbZeh4xMA5jBmHIr7Eil4rLLB/Ths86sLSaCiDJ8uzleAl5u7GO7
-	 wZWPCcy8FKiJoWbWScv72kyAMJI6sdGHu6NcMoXmUaTQg/5dGONlsnwzJZx92bs7vk8cf
-	 WaXZOJ8f477gI95HSTbMjBDySGNZTTzj22iMYRDBouw8KkTBtcr3wYQVIz1mkTY3SzLfK
-	 6oCGHlJ8N6FH0FS2FIm4/c5QQLRRyqcD7+xu33vZYZRgLZsViGzXVPbq971eVesuHVbuF
-	 ctdg0K93YkFFxkj+VReOpL6lzL8dm512zGhXrc9oTLTY5Id2yvFPrsxUfHXg5UkMvdA==
+	t=1798540273;
+	b=fk8ypDCVgMJlkPdxUmMxZ3cQNCWFS+rzFwPZH/PxTv96+Ubf6U7TRFI0tth1TMPgKDll
+	 0crK+Nu2kLvyapTeZXjFIrNQVxnHjw2vWmj/H5UnYeDWuOHsPDrf8r9P9H8nJEM2iEiZ+
+	 /xNVNgviRJv9vMEKsKL4mBmyiIV3Lgohnt79oA3zC/hbaQSJpBFHztm/9Fe2Ud8Sfw/Q1
+	 EQLaEzvQ9HV5nIbQygZqcPoPCRWU/XhxbMBfe3ug4KTubUB51g1TPi0tYyOzCTrPKMVNe
+	 d+RTUsL/DB4tgBqOiqdLi1L0IqSLePBE74OgLyXf7m+h5X+Y67Cy2IVPvHSmWQ1aBIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798539971;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WZvt1lvpi613TRing3rU1LpFnOGsdwjlpVL0M+UQW7U=;
-	b=1D28WHC1U+MO0uV9oDshR+ceSk2/tfn1jEVguMKJaYFKstC7Di6omHcbY8mSr2DbvhJU
-	 dEt8FftowLtMcnxzkFbUAlYUBnlmhxpLQGeJx0DW/cNB2+6KbgaThYPQYSl1LttX5urBm
-	 glcapK23byymSCG/Bmv8jBtdcCL556foXLK0SHWGvbtUvxLYF2JFPKzYenDRInlwwrVXi
-	 bjWtJxPFjoS1qrNdMoh1yXG8uoJ6ydzhNVm6ToRi7cBnoQO0sG6H9FdZjsk+OPKZ5dAbO
-	 +DqsQus4GdKryuqw+8KMlGEtPx/OlCxeLV/57Myke9gE9qVIZv0Kl0jZ7G4v+Hm3ljA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798540273;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=3f5LiXiU38kpSrVEAlHUBxggAazsJ1hiAXHdGsY25zM=;
+	b=rDEfrdAZN2g5l/2N1bZ9DV/Skhuhv3nJwTTyzn8guR2hv8NumcPxbaffkYmzsbn4Vx+6
+	 0UxDHD2J1BtD/86d8AJEcqw9qi6hdEzpZdDMU2POKHf70AZJ8PZZnTgSL3LEMktaQycKl
+	 8ilazlGhst8u8wsZPLDDb8mUS9WU6wEwKZNyCkB2SeVJclHwyPZYVWgl1qEND0NFPWnBh
+	 d4fihCiNgLxIT2dQoiGPAxWO4LLH93tw2BMS20H8/c5k6SulYDAiZmSXUWyPajJuL5j82
+	 3KWA8rVvfb5UJleO/s1Xd/aKUqjEzb2xNJcZDD33EWd5ox38agObTgNHb2KxEbxvvHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jweCwh1K;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sso1Xfmz;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B17606A31F;
-	Tue, 29 Dec 2026 10:26:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E399D606A31F;
+	Tue, 29 Dec 2026 10:31:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E399D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jweCwh1K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F092D1F000DC;
-	Tue, 29 Dec 2026 10:26:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798539971;
-	bh=WZvt1lvpi613TRing3rU1LpFnOGsdwjlpVL0M+UQW7U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jweCwh1K0cdkhE/dTZh3N+hZ4m9DZCnVQC3kXkJ6gotqjst/kU008XHSjZpSEgq8L
-	 b4boLV4OesOuTg2UHapy78EgIGAx8hSIe6/SY2+RokTxE0sr9N46mknAP7EbmtN2eB
-	 Z2+osCWxdlJTPXagPtcvILN1b5uWq9tmopMqldP1V4C9e0eMJbSFuhrs+sRov9LW+S
-	 Z9teoVfJQFS8eQ99LfAUz9pzyigNA9RMWXeRhFke/4n5cN1QrT4J0Qv4R6+Vr6dRjC
-	 2BXWOkpwyj1+YzoN8V8O8i5AYZeoIwN9oc6hJ9gkwHvVb3Uva8YisWoXvK8F8VbrDK
-	 dHhyjx6JDYZuQ==
-Message-ID: <sashiko-outbox-291348@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] usb: typec: qcom-pmic-typec: support waking
- system from USB events
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rakesh Kota" <rakesh.kota@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261229-add_wakeup_support_pmic_typec-v2-2-12278a46ea38@oss.qualcomm.com>
-References: <20261229-add_wakeup_support_pmic_typec-v2-0-12278a46ea38@oss.qualcomm.com>
- <20261229-add_wakeup_support_pmic_typec-v2-2-12278a46ea38@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sso1Xfmz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798540273; x=1830076273;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=3f5LiXiU38kpSrVEAlHUBxggAazsJ1hiAXHdGsY25zM=;
+  b=Sso1XfmzctW7pMu+KLyGbqJD+g5l5/ZlEnGUx0pWRMrHDSNjv/svY6Xt
+   HCkVeb/KICNQfVL/G1pa511W4u5ApnXtx4kHz0+u10GxHLBtS6Zt0cjTH
+   PvuWpYOmT/gymsC53KHwL/nnIQdTvKXywjOIhmIa+muCm53gXJwMCl5A2
+   zolO1wtuj7uHLMDKss49lnPxV90KJvWwPfX12ghHIBulbRKVA1EgqUO2E
+   BFK84srveoM0S1zZ3zT/AbNZE4Ui7Sf1FtX9n8tR+I0v0eUiooGA2v5tA
+   8WOY1HNCfNMKIWGDbzOYKOKbP3cPH3LJa2oRpZQXIDlXfHRKxgP7ISqhM
+   g==;
+X-CSE-ConnectionGUID: XHfcbRoTQ1iICSP5LuG5+w==
+X-CSE-MsgGUID: bQZZVtV1Sx6rLcHEN4tHgw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7409275"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7409275"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:31:13 -0800
+X-CSE-ConnectionGUID: XmDqIfskR5e2nR1RL9kfwA==
+X-CSE-MsgGUID: LEK0HjHLR36Zjvacn/F+cg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="20113764"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.230])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:31:09 -0800
+Date: Tue, 29 Dec 2026 12:31:06 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Jonathan Santos <jonathan.santos@analog.com>, linux-iio@vger.kernel.org,
+	linux@analog.com, devicetree@vger.kernel.org,
+	marcelo.schmitt@analog.com, nuno.sa@analog.com,
+	Michael.Hennerich@analog.com, dlechner@baylibre.com,
+	andy@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Subject: Re: [PATCH v2 2/3] iio: adc: ad4000: Use HZ_PER_KHZ and HZ_PER_MHZ
+ for sample rates
+Message-ID: <azOL6qsGKfMWswIc@ashevche-desk.local>
+References: <cover.1797985718.git.Jonathan.Santos@analog.com>
+ <ebb3b9c9e8e8854fcd356f42e1a5fc0b3900b3ad.1797985718.git.Jonathan.Santos@analog.com>
+ <20261223172956.2760c3b5@jic23-hlaptop>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,164 +85,48 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 10:26:10 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223172956.2760c3b5@jic23-hlaptop>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] usb: typec: qcom-pmic-typec: leak wakeup source on probe
-  error and remove
-- [Medium] usb: typec: qcom-pmic-typec: unchecked enable_irq_wake()
-  errors in suspend
-- [Medium] usb: typec: qcom-pmic-typec: enable_irq_wake() on unhandled
-  port IRQs
-- [Medium] usb: typec: qcom-pmic-typec: suspend omits cc_debounce_dwork
-  flush
-- [Low] usb: typec: qcom-pmic-typec: port suspend/resume callbacks
-  should be static
---
+On Wed, Dec 23, 2026 at 05:29:56PM +0000, Jonathan Cameron wrote:
+> On Tue, 22 Dec 2026 22:34:03 -0300
+> Jonathan Santos <jonathan.santos@analog.com> wrote:
 
-commit 842690c31a3bd685a201b9acb4484a8edd5350ed
-Author: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
+...
 
-usb: typec: qcom-pmic-typec: support waking system from USB events
+> > -	.max_rate_hz = 1 * MEGA + 333 * KILO + 333,
+> > +	.max_rate_hz = 1 * HZ_PER_MHZ + 333 * HZ_PER_KHZ + 333,
+> 
+> I clearly missed these when reviewing before, but to me this looks very
+> odd.  I'm keen on these constants for avoiding counting lots of zeros, but not
+> so much as a way to express the 1, 333, 333 in the above vs 1333333 which
+> is same number of digits to count.
+> 
+> Maybe others have a view on this? 
 
-This commit adds suspend and resume callbacks to the Qualcomm PMIC Type-C
-driver to mark the Type-C port IRQs as wakeup sources when the
-"wakeup-source" devicetree property is present.
+Ah, I missed that.
 
-[ ... ]
+In my point of view it might be either a plain number here 1333333 or simply
+(10 * HZ_PER_MHZ) / 3 with a comment /* 1333333 */.
 
-> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers=
-/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> index d433fc3e7e563..599ad1a945ba4 100644
-> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> @@ -701,6 +701,34 @@ static void qcom_pmic_typec_port_stop(struct pmic_ty=
-pec *tcpm)
->  	disable_delayed_work_sync(&pmic_typec_port->cc_debounce_dwork);
->  }
-> =20
-> +int qcom_pmic_typec_port_suspend(struct pmic_typec *tcpm)
-> +{
-> +	struct pmic_typec_port *pmic_typec_port =3D tcpm->pmic_typec_port;
-> +	int i;
-> +
-> +	if (!device_may_wakeup(pmic_typec_port->dev))
-> +		return 0;
-> +
-> +	for (i =3D 0; i < pmic_typec_port->nr_irqs; i++)
-> +		enable_irq_wake(pmic_typec_port->irq_data[i].irq);
+...
 
-[Severity: Medium]
-Should this loop only call enable_irq_wake() on the IRQs that
-pmic_typec_port_isr() actually handles?
+> > -	.max_rate_hz = 1 * MEGA + 333 * KILO + 333,
+> > +	.max_rate_hz = 1 * HZ_PER_MHZ + 333 * HZ_PER_KHZ + 333,
 
-pm8150b_port_res registers 7 port IRQs, but pmic_typec_port_isr() only acts
-on PMIC_TYPEC_VBUS_IRQ, PMIC_TYPEC_CC_STATE_IRQ, and
-PMIC_TYPEC_ATTACH_DETACH_IRQ, ignoring vpd-detect, vconn-oc,
-legacy-cable-detect, and try-snk-src-detect.
+Ditto.
 
-Because pmic_arb_irqchip sets IRQCHIP_MASK_ON_SUSPEND, marking those 4
-unhandled IRQs as wakeup sources keeps them unmasked during suspend and
-allows spurious s2idle wakeups that the ISR discards.
+...
 
-> +
-> +	return 0;
-> +}
+Note, that the original code also prone to the same issue, so it's not new.
+With that being said, I think this patch can be applied as is (as it does
+not change that approach), and a followup to fix the unreadability.
 
-[Severity: Medium]
-Does qcom_pmic_typec_port_suspend() need to flush cc_debounce_dwork before
-entering suspend?
+-- 
+With Best Regards,
+Andy Shevchenko
 
-qcom_pmic_set_cc_debounce() sets debouncing_cc to true and schedules
-cc_debounce_dwork for 2 ms in jiffies.  If suspend starts while that work is
-still pending, jiffies stop advancing during sleep, and a cable attach or
-detach wakeup IRQ replayed by resume_device_irqs() can run
-pmic_typec_port_isr() before the timer expires.
 
-Because pmic_typec_port_isr() checks !pmic_typec_port->debouncing_cc, it
-silently drops the notification and leaves the newly attached device
-undetected.
-
-> +
-> +int qcom_pmic_typec_port_resume(struct pmic_typec *tcpm)
-> +{
-> +	struct pmic_typec_port *pmic_typec_port =3D tcpm->pmic_typec_port;
-> +	int i;
-> +
-> +	if (!device_may_wakeup(pmic_typec_port->dev))
-> +		return 0;
-> +
-> +	for (i =3D 0; i < pmic_typec_port->nr_irqs; i++)
-> +		disable_irq_wake(pmic_typec_port->irq_data[i].irq);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-What happens if enable_irq_wake() fails for one of the IRQs during suspend?
-
-qcom_pmic_typec_port_suspend() ignores the return value, skips rolling back
-earlier IRQs, and returns 0.  A failed enable_irq_wake() leaves
-desc->wake_depth at 0 in irq_set_irq_wake(), so qcom_pmic_typec_port_resume=
-()
-later calls disable_irq_wake() on that IRQ and hits
-WARN(1, "Unbalanced IRQ %d wake disable\n", irq).
-
-Checking enable_irq_wake(), unwinding earlier IRQs with disable_irq_wake(),
-and returning the error avoids this.
-
-[ ... ]
-
-> @@ -781,6 +809,10 @@ int qcom_pmic_typec_port_probe(struct platform_devic=
-e *pdev,
-> =20
->  	tcpm->port_start =3D qcom_pmic_typec_port_start;
->  	tcpm->port_stop =3D qcom_pmic_typec_port_stop;
-> +	tcpm->port_suspend =3D qcom_pmic_typec_port_suspend;
-> +	tcpm->port_resume =3D qcom_pmic_typec_port_resume;
-> +
-> +	device_init_wakeup(dev, of_property_read_bool(dev->of_node, "wakeup-sou=
-rce"));
-
-[Severity: Medium]
-Does this leak the wakeup_source when qcom_pmic_typec_probe() fails after
-qcom_pmic_typec_port_probe() or when the driver is removed?
-
-device_init_wakeup() is not devres-managed, and neither the later error and
-deferral paths in qcom_pmic_typec_probe() (such as
-qcom_pmic_typec_pdphy_probe() or tcpm_register_port()) nor
-qcom_pmic_typec_remove() call device_init_wakeup(dev, false).
-
-On deferred re-probe or rebind, the leftover dev->power.wakeup stays attach=
-ed
-to the platform device and causes device_wakeup_attach() to fail with
--EEXIST.  Using devm_device_init_wakeup(dev) gated on the property (and
-checking its return value), or clearing it on probe error and remove, avoids
-the leak.
-
-> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.h b/drivers=
-/usb/typec/tcpm/qcom/qcom_pmic_typec_port.h
-> index 2ca83a46cf3b5..3bcceae3b674f 100644
-> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.h
-> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.h
-> @@ -32,4 +32,7 @@ int qcom_pmic_typec_port_probe(struct platform_device *=
-pdev,
->  			       struct regmap *regmap,
->  			       u32 base);
-> =20
-> +int qcom_pmic_typec_port_suspend(struct pmic_typec *tcpm);
-> +int qcom_pmic_typec_port_resume(struct pmic_typec *tcpm);
-
-[Severity: Low]
-Can qcom_pmic_typec_port_suspend() and qcom_pmic_typec_port_resume() be
-static in qcom_pmic_typec_port.c and dropped from this header?
-
-Both functions are only assigned to tcpm->port_suspend and tcpm->port_resume
-in qcom_pmic_typec_port_probe() and called through those pointers in
-qcom_pmic_typec.c, matching the static qcom_pmic_typec_port_start() and
-qcom_pmic_typec_port_stop() callbacks.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-add_wakeup=
-_support_pmic_typec-v2-0-12278a46ea38@oss.qualcomm.com?part=3D2
