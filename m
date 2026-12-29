@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549428;
-	b=lGALeOBWBuykm7F9MdTJ2qzbne4JhUOgfn0a1C7SJmGHoNcD6eKO1jfou+bPG22tMSkb
-	 o5DBInLN94Z9ToC+zbY0P80CMx9b6mTPs+QNmRQlUFOiqJFXQ94cnVo3wie5xToWWxjcm
-	 2U7d2mHgx+LxBu4smtJk13DBOylYYFRpxLgpDsofms4JEO7Y1EOrH0dB2A5F0+D6X7dN5
-	 e4dRlcVnQGFwdl9WUUSDmfdzLjY1XR/0GpwJ/KcVA7u+il6cfGll+1HGecSUjxYrbNX5M
-	 bjWgXKlG6TeoY5u4xOLZzHxoJ7oORoFQNxzF6iMDsE2h6suCGUUqwlRYD/CMVIa2kJQ==
+	t=1798549436;
+	b=rslQDPpcUSuxBbhI1AC0OeierJIH91yFZREuhx3PAF0akppeCeblrERUWQ1IiI5FSe9X
+	 K1gCwoaZeSeBgEuSW4eANBX1P1l5YkslOsBWpaUWoUx3DP5wjniNHWbKyV3n6d2chv4Lp
+	 7JIOaGzc1ltb74cwIyYp4Td0PesUUSIMQ491uj1GsgCIrsAMQLw5wuaywjyZqBnzkhila
+	 FRPw6VGRbDzbFZ8p/ZLScmLZtEeKhQNWiiFAj+MQ1jQ4wWe9hTUmOD1LhaYzMBMoZ4ZO6
+	 QDVFrbAfryTsGLUvujmE/vVrA3u3QwgU/sPIPn7CCh6dGFzHfjEP5KxLarJKANW+dcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549436;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HAGiAQHg2jxPAaISlukyMxoUv1RNDq12D1JEctsddlE=;
-	b=PV2tRvaOTZ8TOpB4FPSQL+2vjNwHjv2m+VuXJWTwyvG8Te6VMlNQiY/ALI3YxSakRM+a
-	 QszbGcBoV9904QxN0QMiXcWPN2gWAEOPlPokYHd+JVhoQ0EAN8uqWc7hF1bRn9BXui0AM
-	 ahtfi7aYkXnT1/bKGxSVLwtNL3LqlWil9e2BQfeSn2NsRsh2tLiWx8nbhiZjso7/uyKNx
-	 bOendoCaPf2mEPuTsrogXyRG/NJ9Z0+L1ySFhJRJgG+LppLB3sXWgGN5cunsxKNoU1WB3
-	 hfkLql9Jy3g/KRnW1fzCpSmXn2mVTKNmaw4ZcLV+ZW2cCPf35op9p7huJQHPCgw/KKQ==
+	bh=ap7sv7ELWJC5CESmBpdPhGLHRWMooda8O6LARISFzmg=;
+	b=KgysUKPdUTF56Et+19naoLmZ4AkWNwtHMwljKLgh12qvyyjCXfZ6kkNHUpGLXSsVfoDI
+	 4Gxj582XQplTgEIwqEiaKejx+sQcqkm+Q7IyuSV+KM21fd2hfEE4n2jBaO6ouJiknFA11
+	 HXwUEVgNxf+e2NCqHCJ8Jr+5I3ymRIgtYTL4ZuCS19xHLBVBXHdxRrMjgfQDC8V3z8r4H
+	 UmhKwQTLYNE+Ip8v9XxILQ0s4oSL5vxatHWTBAc6Jf29gFHZYpIe1/jtB77w7JwTkOejt
+	 ie8ApOpFSA/ac++WsB5LURnHZxShEQDtF8iPyifs44LwkUipl5qqVbutaTKCJVFDU5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ffroot.co.za;
 	spf=pass smtp.mailfrom=ffroot.co.za;
-	dkim=pass header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="l9/GYnbv";
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cPd3lqXy;
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDC3606A31F
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 13:03:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DDC3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8EDC606A31F
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 13:03:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8EDC606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ffroot.co.za
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ffroot.co.za
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=l9/GYnbv
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so2189943b3a.2
-        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 05:03:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cPd3lqXy
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so2577338a12.1
+        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 05:03:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ffroot-co-za.20260707.gappssmtp.com; s=20260707; t=1798549428; x=1799154228; darn=vger.kernel.org;
+        d=ffroot-co-za.20260707.gappssmtp.com; s=20260707; t=1798549435; x=1799154235; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HAGiAQHg2jxPAaISlukyMxoUv1RNDq12D1JEctsddlE=;
-        b=l9/GYnbvQe767DsjzLe+OZqGqrxCJ52Wv6mbpG34uFLxSTd5CDnga1MHFm4MTjwrxV
-         ugZwrW9dfZoHJlCWFg7SoIEgPVs03qz4VD9igPVBGJg5QXwB7ecA5TvT3DmNmqolUXJv
-         xSgDGSPCaBQE4eDpy8NnSsYwaVKFgmVdyj07b0uOeObITHZgNHaZp8Uz+hDdCNJnOtgb
-         SAgYhdWR0+w8hqcafW+kSyzu4Z5rWFC4LZA3fqdOmh9duSDlbT5LCq9HTSehSe+aRrfH
-         rDQ3eee45lVeFBbkthHCvnrUm7d7QmaW9KdN/HkXHOc2IwkZLyuMVSZNwIeDocC87/Yd
-         fdyw==
+        bh=ap7sv7ELWJC5CESmBpdPhGLHRWMooda8O6LARISFzmg=;
+        b=cPd3lqXyda2Ta3OUY2Bzd05RdPKySnN5t0ifSgoPtdJAe/dh7SDpxokKFk/Jev8dSN
+         JyDI6BPBRUMmJEwXOmO88dAAwUHbCWNe9+FHv3MFnpnXtLMPnNKatMWcKlkVBWflJ1b+
+         OfT/DIXaHZJM0ZPmh/yZZysX+yejm6An2ksRBxIXsec7fTNl2rjuVVOJVRhwYh3ernf7
+         nGFCQHSp/eeZ1+aLJ48annQO3svERNLV2mbKViDey7lT185vCzT04Z7mHE5OjyBl7TE5
+         j0neZZWQMkoYCFRstroIcIZ/7Z3PKVhXY/PQ/X4RSGIO3tDNwGgabctTpjQbqKLo6ry3
+         1bmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798549428; x=1799154228;
+        d=1e100.net; s=20260707; t=1798549435; x=1799154235;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HAGiAQHg2jxPAaISlukyMxoUv1RNDq12D1JEctsddlE=;
-        b=Q8vK6lDgqnMn7DGSbzA1zC38Oe8YWv/1oPJYCAN98/MQTlf4Qc/1D35+48lm5rOWZ9
-         c7SGWP3jSLPz4gAqyN1pVQIlYaxw4549T2PPLO8ycrglbUH3uxDuYFrjCvASIgKiNKLD
-         6lSrfQtWw8CKeg9kKRH9IxJu44LJmyxhGSHIG0hvbnaVDusVUXm0sNyG4J3lSCb8nKqM
-         dCAVEBlIdglHus1bYO2VOqRgj69sYnCbPeq+rpkdBUm3ei4jGSJDGf+x48Bbfn6D8bii
-         Xeu8lBWEdFjPYq+NKExpJ7VWz7xQJ+0H1r/W44HulK5eXiWOLx0UrahmssxvusDtfts2
-         EmgA==
-X-Forwarded-Encrypted: i=1; AL+hErGLAmTQtjE1FyQtdwp/aviucX0ERx4gZP0PCPMmmdOHWD4pTV2SZhrjUtYbywQKB45kPNjAOeuS+KTd@vger.kernel.org
-X-Gm-Message-State: AB4q+uHg//7JJK6+qLc7rmxJ1NJIaKsI9RwkO4atmwR4bRwW4jFEnZcq
-	swzCc9ehCPK+k8YpdTo8waiOF3qlT7kQK53DqNheFIbfcZ1pUVy4n1R6FTgfIsXNoWQ=
-X-Gm-Gg: AZFdTZedDRiDxf5TzZp5Vosgx/xmaKGzum+mSwA1yS5Y/+ZyK2N29RBcg4A7M1XLtAx
-	gMQ6bZanXMcfgaYobXg5ckw0x+mhhJ5X6QxcmZwyiFjnXuQaVSNIiSi6Vk+5iIwc51ElaAc7egk
-	TW7lxxjy0v9FZtUP1D0TD0z3ipeRV1hvCVYE2XRIfSUujZBwDeA60sJIypeHka7N5mCX0XbbuDu
-	imdC4XAc43iMgYB+GQ65klKswB8/d+8M4IytCFf9DKvhs5onaCEoAHazkBXOOvUz5plNqVz18vv
-	lM/4NChApme+NTGzbe7ELZAVbekrteD/zOI2H/WswOGiW0dR8MXxrTSgEgR57atoO9ANZvyCadz
-	fsAh5dqedzb7wa7IJoBGP4EMN16NW+49r8Ha/S+tVkJzoooWM+Rzee+ugibngPQfJsUKThDiTMb
-	8nTICyUXTlGOQL52w9CxSKnQiHkD99mSi2StxFE7tFs1faVcsqSeMUFVIXaXenObDLURmgQTPjn
-	sceHBuCs5nlfBEqzR1M9MEyo+Lhda/7Q4/u8MBi9ym5meagv5ZrQt9I03GQ18lX78mxR5v7vD4I
-	FgIbgHONfZRsFrdmcK2OkyidMFvHqu2ht6B62mPxz7QaRqBePVn1MP2RwTtUnkylHO8J01ZtDQf
-	SLxAf
-X-Received: by 2002:a17:90a:d88c:b0:3b9:5cd4:1ecd with SMTP id 98e67ed59e1d1-3bbbb456e37mr16960431a91.37.1798549427703;
-        Tue, 29 Dec 2026 05:03:47 -0800 (PST)
+        bh=ap7sv7ELWJC5CESmBpdPhGLHRWMooda8O6LARISFzmg=;
+        b=upFgIlor2+tr3mlBq2OHDhd+pE03F3R0j1vYWeP+o5l3uj4+0g2wPzRPh9SObU1tO4
+         MP1D4T7C1yAGLf9/DHnhReWz+BOOSfvDFd2BrPcgD2GNeSlcorz3yHwxJXyJdNhGJT5N
+         M8hgri+/xEO6eb5bZEiLgkf0624q8T8CqTVrbZZG5XcAWrBqR3YVdiTHPLauIa0SLW/6
+         g30gtdjUzm659w1JHcYrGERL6LQTaZpfU1UJcfG+9m9O4hceEjvcgyEvCEG+abDII0br
+         WUt/rcenzjKRzK6TmucSw7zlG980bE8mbXLnHw6c+SRd0IbxVJifQR4A/KGFCkznXiRt
+         uIwg==
+X-Forwarded-Encrypted: i=1; AL+hErHHEamBHwAjPi2r9RLZX0xMTQarka8LNHYSGW2FAyEjbfUZ1pFlsw6S4yaSXQhUWPUWo5OJ8YJylcBy@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8qmcSl2bb4t0cadPPx0Y/p2OeeUG7oIdnaF60xZlSyas3QUE4
+	4D0bnPDk8+IcU7eLlFy3t9C1tiPQMWoQUC5nvpbq/f4C1u8M+MepaLvWWQ9ZFcQ0n/E=
+X-Gm-Gg: AZFdTZeJITlneqF1xE6zUI3UHPK9iw+d2K28Wt6UdPxMHkQ+NXKBgZv7FrizWvEjOLh
+	FyZlQPyTBkcorZ1iZh9VSg5lfL5Nm6BEI2zu1nQO98CBNTObJx8EupngGNRgVFHFj3QOzFBFBDD
+	i9NrqICkF3cDJvafs1nXg1PLS+GL+bydJN2MgYh8kkj4zls5aNfF4V0cmI4C8eyT3ZgWNHF1e5H
+	R98DfgVzU+ebtAJZRvINWRfByVu+ZRxDhmO6/4JNtZvqj4zdyN88DHz8WoC89leraOjbeBQ1ODG
+	RDJnaysQBfYT9gROqEK+CdXVLX/T1Y4roTjNeYo2iQhCQdzoR3KJ2CbbnLmN0vThLqSSCXzsaRc
+	aI8i8LUkYOY8Iv8eHsVRd/zuYrXfrVBpWSc7mkuyPUK+/qu7lY2TzP3ifvCKincJFBQ1/q49UXK
+	GZoe1QSJlBvPK+pVv4sX3mZzIYghPFt5tRve/qLlwKeygdUI24kfjixmBTfBhrOb909rsecht9G
+	tAK2Cjy/AFIpZBsyHF9XqxpRDV8qtZjhaaXqQrZwjDHo+5pdVJE80SwTJVsDhJZgdRNl22BtAqP
+	9JKB3Nsh2C69uOQHtKTSBo7EUbm+BwOOU+ktAPnTsbD7qA3IcUsmCxbtg5aVmokZoifZMpQ+gv3
+	DjTiqwwPLe/u4p9Z0zeL1b4FZww==
+X-Received: by 2002:a17:90b:3ec7:b0:3bc:188f:d875 with SMTP id 98e67ed59e1d1-3bc188fdbdfmr12647087a91.66.1798549434946;
+        Tue, 29 Dec 2026 05:03:54 -0800 (PST)
 Received: from localhost ([102.33.165.38])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm26176353a91.15.2026.12.29.05.03.41
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm26176353a91.15.2026.12.29.05.03.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 05:03:47 -0800 (PST)
+        Tue, 29 Dec 2026 05:03:54 -0800 (PST)
 From: Andrew Gaylard <ag@ffroot.co.za>
 To: Qin Jian <qinjian@cqplus1.com>,
 	Qin Jian <qinjian@sunmedia.com.cn>,
@@ -90,9 +90,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org,
 	Andrew Gaylard <ag@ffroot.co.za>
-Subject: [PATCH v7 3/6] ARM: dts: sunplus: add PWM, watchdog and MMC nodes to SP7021 DTSI
-Date: Tue, 29 Dec 2026 15:03:08 +0200
-Message-ID: <20261229130311.189856-4-ag@ffroot.co.za>
+Subject: [PATCH v7 4/6] ARM: sunplus: enable SMP via PSCI on SP7021
+Date: Tue, 29 Dec 2026 15:03:09 +0200
+Message-ID: <20261229130311.189856-5-ag@ffroot.co.za>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261229130311.189856-1-ag@ffroot.co.za>
 References: <20261229130311.189856-1-ag@ffroot.co.za>
@@ -107,179 +107,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add device nodes for the peripherals that have upstream drivers:
-- PWM controller
-- Watchdog controller
-- eMMC controller
+The SP7021 firmware implements PSCI 0.2 via SMC. Add the psci node
+and enable-method = "psci" on each CPU node to allow the kernel to
+bring up all four Cortex-A7 cores.
 
-Move the memory node from the DTS into the DTSI; this chip has the RAM
-integrated and it's not possible to add external RAM.
+Verified by boot log: "psci: SMC Calling Convention v1.0" and
+"smp: Brought up 1 node, 4 CPUs".
 
-Remove three board-specific pinmux nodes that do not belong in the DTSI:
-- emac_pins: Ethernet pinmux, unreferenced in any upstream board DTS.
-  Will be defined in board DTS files that enable ethernet.
-- emmc_pins: eMMC pinmux, moved to the LTPP3G2 board DTS.
-- sdcard_pins: SD card pinmux; the SD driver is not yet implemented.
-
-Move the gpio-leds node and its leds_pins pinmux, which are board
-hardware, to the Demo V3 board DTS, and rename its LED node from
-system-led to led-0, the node name the gpio-leds binding expects. Use
-color and function instead of the deprecated label: the LED is red.
-This renames the LED in sysfs from system-led to red:heartbeat.
-
+Acked-by: Qin Jian <qinjian@cqplus1.com>
 Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
 ---
- .../dts/sunplus/sunplus-sp7021-demo-v3.dts    | 22 ++++-
- arch/arm/boot/dts/sunplus/sunplus-sp7021.dtsi | 82 +++++++------------
- 2 files changed, 47 insertions(+), 57 deletions(-)
+ arch/arm/boot/dts/sunplus/sunplus-sp7021-achip.dtsi | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/arch/arm/boot/dts/sunplus/sunplus-sp7021-demo-v3.dts b/arch/arm/boot/dts/sunplus/sunplus-sp7021-demo-v3.dts
-index d5c5ffc20565..a6331087458c 100644
---- a/arch/arm/boot/dts/sunplus/sunplus-sp7021-demo-v3.dts
-+++ b/arch/arm/boot/dts/sunplus/sunplus-sp7021-demo-v3.dts
-@@ -8,6 +8,7 @@
- /dts-v1/;
- 
- #include "sunplus-sp7021-achip.dtsi"
-+#include <dt-bindings/leds/common.h>
- 
- / {
- 	compatible = "sunplus,sp7021-demo-v3", "sunplus,sp7021";
-@@ -23,8 +24,23 @@ chosen {
- 		stdout-path = "serial0:115200n8";
- 	};
- 
--	memory@0 {
--		device_type = "memory";
--		reg = <0x00000000 0x20000000>;
-+	leds {
-+		compatible = "gpio-leds";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&leds_pins>;
-+
-+		led-0 {
-+			color = <LED_COLOR_ID_RED>;
-+			function = LED_FUNCTION_HEARTBEAT;
-+			gpios = <&pctl 0 GPIO_ACTIVE_HIGH>;
-+			default-state = "off";
-+			linux,default-trigger = "heartbeat";
-+		};
-+	};
-+};
-+
-+&pctl {
-+	leds_pins: pinmux-leds-pins {
-+		sunplus,pins = < SPPCTL_IOPAD(0, SPPCTL_PCTL_G_GPIO, 0, SPPCTL_PCTL_L_OUT) >;
- 	};
- };
-diff --git a/arch/arm/boot/dts/sunplus/sunplus-sp7021.dtsi b/arch/arm/boot/dts/sunplus/sunplus-sp7021.dtsi
-index ae9bbe0320b8..6af90d1ba535 100644
---- a/arch/arm/boot/dts/sunplus/sunplus-sp7021.dtsi
-+++ b/arch/arm/boot/dts/sunplus/sunplus-sp7021.dtsi
-@@ -17,6 +17,11 @@ / {
- 	compatible = "sunplus,sp7021";
- 	model = "Sunplus SP7021";
- 
-+	memory@0 {
-+		device_type = "memory";
-+		reg = <0x00000000 0x20000000>; /* 512MB integrated */
-+	};
-+
- 	clocks {
- 		extclk: osc0 {
- 			compatible = "fixed-clock";
-@@ -84,50 +89,6 @@ pctl: pinctrl@100 {
- 			clocks = <&clkc CLK_GPIO>;
- 			resets = <&rstc RST_GPIO>;
- 
--			emac_pins: pinmux-emac-pins {
--				sunplus,pins = <
--					SPPCTL_IOPAD(49,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_CLK_OUT,0)
--					SPPCTL_IOPAD(44,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_MAC_SMI_MDC,0)
--					SPPCTL_IOPAD(43,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_MAC_SMI_MDIO,0)
--					SPPCTL_IOPAD(52,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_P0_MAC_RMII_TXEN,0)
--					SPPCTL_IOPAD(50,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_P0_MAC_RMII_TXD0,0)
--					SPPCTL_IOPAD(51,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_P0_MAC_RMII_TXD1,0)
--					SPPCTL_IOPAD(46,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_P0_MAC_RMII_CRSDV,0)
--					SPPCTL_IOPAD(47,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_P0_MAC_RMII_RXD0,0)
--					SPPCTL_IOPAD(48,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_P0_MAC_RMII_RXD1,0)
--					SPPCTL_IOPAD(45,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_P0_MAC_RMII_RXER,0)
--					SPPCTL_IOPAD(59,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_P1_MAC_RMII_TXEN,0)
--					SPPCTL_IOPAD(57,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_P1_MAC_RMII_TXD0,0)
--					SPPCTL_IOPAD(58,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_P1_MAC_RMII_TXD1,0)
--					SPPCTL_IOPAD(54,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_P1_MAC_RMII_CRSDV,0)
--					SPPCTL_IOPAD(55,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_P1_MAC_RMII_RXD0,0)
--					SPPCTL_IOPAD(56,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_P1_MAC_RMII_RXD1,0)
--					SPPCTL_IOPAD(53,SPPCTL_PCTL_G_PMUX,MUXF_L2SW_P1_MAC_RMII_RXER,0)
--				>;
--				sunplus,zerofunc = <
--					MUXF_L2SW_LED_FLASH0
--					MUXF_L2SW_LED_FLASH1
--					MUXF_L2SW_LED_ON0
--					MUXF_L2SW_LED_ON1
--					MUXF_DAISY_MODE
--				>;
--			};
--
--			emmc_pins: pinmux-emmc-pins {
--				function = "CARD0_EMMC";
--				groups = "CARD0_EMMC";
--			};
--
--			leds_pins: pinmux-leds-pins {
--				sunplus,pins = < SPPCTL_IOPAD(0,SPPCTL_PCTL_G_GPIO,0,SPPCTL_PCTL_L_OUT) >;
--			};
--
--			sdcard_pins: pinmux-sdcard-pins {
--				function = "SD_CARD";
--				groups = "SD_CARD";
--				sunplus,pins = < SPPCTL_IOPAD(91, SPPCTL_PCTL_G_GPIO, 0, 0) >;
--			};
--
- 			spi0_pins: pinmux-spi0-pins {
- 				sunplus,pins = <
- 					SPPCTL_IOPAD(26,SPPCTL_PCTL_G_GPIO,0,0)
-@@ -291,17 +252,30 @@ uart4: serial@8780 {
- 			pinctrl-0 = <&uart4_pins>;
- 			status = "disabled";
+diff --git a/arch/arm/boot/dts/sunplus/sunplus-sp7021-achip.dtsi b/arch/arm/boot/dts/sunplus/sunplus-sp7021-achip.dtsi
+index 493d32357e4e..b73cfde7ace4 100644
+--- a/arch/arm/boot/dts/sunplus/sunplus-sp7021-achip.dtsi
++++ b/arch/arm/boot/dts/sunplus/sunplus-sp7021-achip.dtsi
+@@ -24,27 +24,36 @@ cpu0: cpu@0 {
+ 			device_type = "cpu";
+ 			reg = <0>;
+ 			clock-frequency = <931000000>;
++			enable-method = "psci";
  		};
--	};
- 
--	leds {
--		compatible = "gpio-leds";
--		pinctrl-names = "default";
--		pinctrl-0 = <&leds_pins>;
--		system-led {
--			label = "system-led";
--			gpios = <&pctl 0 GPIO_ACTIVE_HIGH>;
--			default-state = "off";
--			linux,default-trigger = "heartbeat";
-+		pwm: pwm@7a00 {
-+			#pwm-cells = <2>;
-+			compatible = "sunplus,sp7021-pwm";
-+			reg = <0x7a00 0x80>;
-+			clocks = <&clkc CLK_DISP_PWM>;
-+			status = "disabled";
-+		};
-+
-+		wdt: watchdog@630 {
-+			compatible = "sunplus,sp7021-wdt";
-+			reg = <0x630 0x08>, <0x274 0x04>;
-+			clocks = <&clkc CLK_STC0>;
-+			resets = <&rstc RST_STC0>;
-+			status = "disabled";
-+		};
-+
-+		mmc0: mmc@3b00 {
-+			compatible = "sunplus,sp7021-mmc";
-+			reg = <0x3b00 0x180>;
-+			interrupts = <20 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&clkc CLK_CARD_CTL0>;
-+			resets = <&rstc RST_CARD_CTL0>;
-+			status = "disabled";
+ 		cpu1: cpu@1 {
+ 			compatible = "arm,cortex-a7";
+ 			device_type = "cpu";
+ 			reg = <1>;
+ 			clock-frequency = <931000000>;
++			enable-method = "psci";
+ 		};
+ 		cpu2: cpu@2 {
+ 			compatible = "arm,cortex-a7";
+ 			device_type = "cpu";
+ 			reg = <2>;
+ 			clock-frequency = <931000000>;
++			enable-method = "psci";
+ 		};
+ 		cpu3: cpu@3 {
+ 			compatible = "arm,cortex-a7";
+ 			device_type = "cpu";
+ 			reg = <3>;
+ 			clock-frequency = <931000000>;
++			enable-method = "psci";
  		};
  	};
- };
+ 
++	psci {
++		compatible = "arm,psci-0.2";
++		method = "smc";
++	};
++
+ 	gic: interrupt-controller@9f101000 {
+ 		compatible = "arm,cortex-a7-gic";
+ 		interrupt-controller;
 -- 
 2.53.0
 
