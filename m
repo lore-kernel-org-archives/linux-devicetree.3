@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798524084;
-	b=A0NGzWh4wrSC6F+0yYOG4lg8Zg2StTvRQ9Yjgk09cUMHyqLF1Td5d9PVyYr3RiirW9LG
-	 BgrXfrV2SzQ49CmeJI8rjdgZmxF4S65Uo+MavHrSVBanZUkWoUdF6FWiN+A+o3pYYDoGJ
-	 MUIXtiTMdQ2urAqHe+im0VcAn/u2vyVdWW4/8WJKlAfyaKAQ08ITYxjTqQdNMstWPuA+8
-	 yXcukDEhpQnmkEbvUbpt5dkicjUWNWUVKkRkwSAw+fr4ku2U0m7amZUtmVJhdFpLtVWvo
-	 LbscVtkyDGuHe6psEeXBtH8PgzxrLR439By3pDAwOVUIx40V94+4n1+fjOTf1uI44Dg==
+	t=1798525122;
+	b=DmzYURVRUb2rDjzwLodAarP89lJjcrXrbeyYzrJM7MUw7NOZIf71ijIx95MzFOsq5Rgy
+	 cmh0KIbSLpVAinBQ0wi6rX4EDuoYydAfnmXurttNo9MbooEmvXyqt37OoR3/MXn+kl9RV
+	 EOEd0vqC3mVgWTOWbzSDxqytZLgxl9uD3H/aU0RRtrYbOVxUOwV5pC1yWNjHJ9V6cuvxv
+	 snZAAKtlgC/yPZynGHnboxddV9+JDhOcGE8pfilzTd0dgbEKgVcAxxagzDAl+Xw7jZNFF
+	 F/rigzOhGLq1nCpOMa+4KK8Jo9Mv05F8hEyj11G0fdXw9mmHM6TfvN3GXEHUJ2/EyVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798524084;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ZfscuMilKPkFsz/iMKTrDYPoWZziKJP+/aD+SkKlD/s=;
-	b=u+00Bx1wY2oTKzZ7Na1LpvnCPDjkwO14EXlasv9C6H0WA7EI5G6SIpq9Nr/V0pKHJg6T
-	 Z9kE0peNiouoWRixuaxKmbQ9yp1LJu89D/UXR7/iJ9JgY0seSREtkRifQkStqXL99KzhP
-	 zCIoEQi6iJObHUJ/tu9PJqV/XRUuDLvw+bk2AUovbBSgw4evCyBxYbtOReib3PRvfYVX+
-	 Nr1Etr0l1PKH166UZ4voXoZdwQaqlvkwk2pxwka3SXwisIxFcRnAP/C1em+k+GWQE115U
-	 AnQW9JPVwuI0Bg2GTb1ZyBKIRrhTIwKHYSkrTRRjrn1M+KZhPyRqJf7T045378fXJwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798525122;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UFfEi5MvGcUu5wWysafjM7zPZxUxHUbcsXOIjwaj4C4=;
+	b=SQphjZ3Z6WfuOyHJAaO/oxMa7sQoolHLKSyWOS5v7w/2SOQbV8jaXiZAISa3iVC6yWxY
+	 JTtdFjM6qoSTPhgXlvhTfU1A78FljJO3q2kv8yhSfY9MwjTY5t7fjrEFIVn++/AOUv+5a
+	 vYTlkcXObLVvfAlpo3W3GNMgTmFbt43b+Ui21gw9L1gYBQ5j8wrhyP9Z/Zv63zopFuZVv
+	 IljdHjfvlyT/3QjiY1rr4hKNoz7FHqIPixv10eLl1BHWZ7BQMDlOtUQiy16A6M/uVlnsD
+	 OTbnoYC/8npY+QlCTselZYzdV+Z0/ysxHqz0tENoxgx6yaQDAJf0B3yJJrNLTiPLR2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QTBRLbvu;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="J7JX/1//";
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B25A606A684;
-	Tue, 29 Dec 2026 06:01:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B25A606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A610606A330
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 06:18:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A610606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QTBRLbvu
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J7JX/1//
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38ab8092b33so9201149eec.1
+        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 22:18:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798524083; x=1830060083;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ZfscuMilKPkFsz/iMKTrDYPoWZziKJP+/aD+SkKlD/s=;
-  b=QTBRLbvubcJgDcQyRzytkaSGI1DD6whYmYVMvEQz0h2QRbJSIJkvRijU
-   F5xQ1EEhxpXyb2br040fWSWHE3ROW1K9Uav8JJG4rfMtNsCLlgulY7r6I
-   lHZuzFowfQAZOU9UkkNPXO3dfTyiHfODn/0oXxOyMRZifQDoUd+T/+JRz
-   n7lhJfto4NpRLjQu7NMttwpZ767+ba448uZcTup9UkEcj2LvZvtrp8juV
-   MNtyExJ7xNymI6ahXtDSM+WGswKhRlHLOS7LOSLF58szVo0Y1t6Vyzqt8
-   q4nqqF/Wz7545JhP+u7uAN1UYcl8eA/ktdH/WyvwDc2FMxCY1ftATAJrC
-   w==;
-X-CSE-ConnectionGUID: qoMBrQcyQmGuJAFxTmk0sQ==
-X-CSE-MsgGUID: HiBv2lR2RxmJub9aqlSSEQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7392486"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7392486"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 22:00:52 -0800
-X-CSE-ConnectionGUID: sO9SwPBnTwSgY7gbzfgUKg==
-X-CSE-MsgGUID: 26uLEEQSSy+jMGBVpsMU5A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="20263318"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 28 Dec 2026 22:00:48 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiQGL-0000000045T-3oP9;
-	Tue, 29 Dec 2026 06:00:45 +0000
-Date: Tue, 29 Dec 2026 07:00:09 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
+        d=gmail.com; s=20260707; t=1798525121; x=1799129921; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UFfEi5MvGcUu5wWysafjM7zPZxUxHUbcsXOIjwaj4C4=;
+        b=J7JX/1//35r0qX2AwuXPXHOCLlx7d90srmUFmhD1EK+SAM8YJa+YZZt2nT3nLPxFyk
+         uTCZFnHmQ8vPQF8QSyeHzZZG90ZczjZofIyKikrFbZ3VYK27SJneA5U1ML2gqSCFD7/1
+         oZmtKV4MCNt4kI8hdl4LDu4fG2fytcQkUdz9zfVeEULTBpbZUW6wds8rPQNyst62G2Pu
+         UAbpc+8F+90YJEtooUKg8RsIFRWjymSuNAtp6+SRF1X9Wo+X5F823VpdkveXz9GY+sCe
+         ttpgFDwIzHAhBKj2cbCE+lOupdZQfRcMC8lCrxr43q7nkrS5r+E16ppBWO65acIa54r9
+         gQLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798525121; x=1799129921;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UFfEi5MvGcUu5wWysafjM7zPZxUxHUbcsXOIjwaj4C4=;
+        b=Np6bBtKMS/WK562dZcJWjIRRfqeGO57fkigYfe/nFanqWmKSGs9Urv3+LbQQd1eAaF
+         fGBsfn3rXSX228wH0EqBEMHze4q4PuQivQNSpi4Mt2fFu0WwUyynbrzDaAh2LyRCFKax
+         OyYb2odsVFfF6B8czvfkK08YgBOto1HnRw4pLlaNMWQfeG4v9a9xcChJSMCYq3sVSuv2
+         L7RtFmyi0IzY2luSJDyXNR8a1pBryZL57AckkngYw31EXYX/IkW1uUPpUPtB6IxUoUEo
+         8Ji8x/QSDT0WMKROhRxlTIC6DuhOVgzjG+EzfjpQGF60ZyOPBI71Tbe1vYhtNOdb2nIx
+         bAHQ==
+X-Forwarded-Encrypted: i=1; AL+hErEqHGoz1Lgw7ipXBtSTNtZVuZZ4HqhJSDX4N2zI9dF6LvdXxJ2V+sPuSEStFOdkr4jQMZaMT6hJljaC@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1Od19cYIGy6CHa7dWc8SxTsr1QE1EzuBbWiO3k4LshfFdR2lC
+	hfOnLAlSTAZkO8v2fH2AaYcAEYJDrE3jN3XTLEVYj0OLx0nE/wB11cib
+X-Gm-Gg: AZFdTZciRLlc/+kQNE/yM7DETF9dp9HRx/sd/tLCQx0eDvJ2qTpJsuKHFLdqHwQtsY+
+	LpMZi7dezf6/kV3+ZaspuQjkGKR9g8sbsprbU4+D4KXOHZ2JHP8bAfTymzK31uPOOa1XODTYaZl
+	CUu23JVbF/4R5mazz9m5gb8BnwWTrcoe43LwH5Aay6en/jICBCsVVvuc+Hn55pQCy47C1ehCxGH
+	mPvc1RokDH6LNPsRb5H2qfGKOlyz/+UjeAvh/BtT54o8NZBaC1Ucm+q3ImhnQM3u8MgexCnXCA5
+	kBfrD0U1pJMCoJPeelI10oSgoXxjTvezpPRoOyresGmIFa/oVsPkro7KdyKdUWm6cfFLgzQTWhX
+	R9FTpFc1JLb7r6XMlLvGlrdzCE+k7WRzPFaMsGTZS3JMv+0spnaMl/5xba8KwJgfjz63dhUy0hj
+	EHlIp425Sfztr6bUVXbWxh3fR3qwaK5Rndam6tZ2xzH7MMuUEQUc8cURL7uA/AeOyIWMrRqc4HW
+	1a0BhQIXjVbT1HdOBPqlkNLCr+6go+IRpO3ex+RR60wDu9cDBPQ5Fzk8FuHket9tGnhGbLFdQ1W
+	IcsJxIc586E66mJ2JOhugngg0fZZoEffdhnmGNs1Ds1CTSK1ilotPwLPgcC+oRYNyx0=
+X-Received: by 2002:a05:7300:7313:b0:38d:19f9:e110 with SMTP id 5a478bee46e88-38d19f9e322mr23062696eec.23.1798525121017;
+        Mon, 28 Dec 2026 22:18:41 -0800 (PST)
+Received: from aaron-m75q ([188.253.120.162])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm59535806eec.12.2026.12.28.22.18.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 22:18:40 -0800 (PST)
+From: Yaozhong Li <yaozhonguwl@gmail.com>
+To: Kevin Hilman <khilman@baylibre.com>
+Cc: Heiko Stuebner <heiko@sntech.de>,
 	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Michael Turquette <mturquette@baylibre.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-	Imran Shaik <imran.shaik@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
-	Maulik Shah <maulik.shah@oss.qualcomm.com>,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-Subject: Re: [PATCH v2 07/11] clk: qcom: clk-rcg2: Add support for CRM based
- RCG ops
-Message-ID: <20261229065648.0MbMj2IK-lkp@intel.com>
-References: <20261225-cesta-sm870-dispcc-v2-7-236c24399aea@oss.qualcomm.com>
+	Kever Yang <kever.yang@rock-chips.com>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: rockchip: fix vdd_cpu_b suspend voltage selector on rk3399-firefly
+Date: Tue, 29 Dec 2026 14:18:25 +0800
+Message-ID: <20261229061827.354-1-yaozhonguwl@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.3
+In-Reply-To: <20261211-rk3399-firefly-vdd-cpu-b-v1-1-1e2a3b277fa3@baylibre.com>
+References: <20261211-rk3399-firefly-vdd-cpu-b-v1-1-1e2a3b277fa3@baylibre.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -100,37 +104,36 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261225-cesta-sm870-dispcc-v2-7-236c24399aea@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Jagadeesh,
+Hi Kevin,
 
-kernel test robot noticed the following build errors:
+Could you clarify how you checked GPIO1_C2 and whether it was already
+low before Linux probed regulator@40?
 
-[auto build test ERROR on 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
+I ask because Heiko dropped the same selector change in 2018 after a
+KernelCI Firefly stopped booting [1]. He later reported a pull-up
+on CPU_B_SLEEP_H and proposed explicitly selecting the pull-down [2].
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jagadeesh-Kona/dt-bindings-soc-qcom-Add-CESTA-Resource-Manager/20261225-215737
-base:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
-patch link:    https://lore.kernel.org/r/20261225-cesta-sm870-dispcc-v2-7-236c24399aea%40oss.qualcomm.com
-patch subject: [PATCH v2 07/11] clk: qcom: clk-rcg2: Add support for CRM based RCG ops
-config: microblaze-randconfig-r2110-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229065648.0MbMj2IK-lkp@intel.com/config)
-compiler: microblaze-linux-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229065648.0MbMj2IK-lkp@intel.com/reproduce)
+I checked the live DT on my working Firefly with Armbian 6.18.45.
+The SYR827 at 0x40 has selector 1, and its default pinctrl state
+selects GPIO1_C2 as GPIO with bias-pull-down. The fan53555 driver is
+bound. With your patch applied to ec4bfec84a86, the compiled DTB has
+selector 1 but no pinctrl-0 on that regulator. The vsel1_pin group is
+defined but unused there. The U-Boot v2026.10 DTB I built with
+firefly-rk3399_defconfig has no pinctrl-0 on it either.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229065648.0MbMj2IK-lkp@intel.com/
+I haven't measured the pin or booted the selector-only change on my
+board. Could the fix depend on the state left by earlier firmware?
+Heiko mentioned SPL and rkloader as a possible difference [3]. It
+would be useful to know if the board revision or first-stage loader
+matters before this goes to stable.
 
-All errors (new ones prefixed by >>):
+[1] https://lore.kernel.org/all/10782218.jfpm9omiT7@phil/
+[2] https://lore.kernel.org/all/20181204124653.3872-1-heiko@sntech.de/
+[3] https://lore.kernel.org/all/5740207.Zs2D9gmsc0@phil/
 
-   microblaze-linux-ld: drivers/clk/qcom/clk-rcg2.o: in function `clk_rcg2_vote_bw':
->> (.text+0x1af4): undefined reference to `crm_write_bw_vote'
-   microblaze-linux-ld: drivers/clk/qcom/clk-rcg2.o: in function `clk_rcg2_crm_determine_rate':
->> (.text+0x21c8): undefined reference to `crm_read_lut'
->> microblaze-linux-ld: (.text+0x21e8): undefined reference to `crm_read_lut'
+OpenAI Codex assisted with the archive search, DT checks and drafting.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Yaozhong
