@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798567154;
-	b=2nIhUncrwRAeyAiwEW5WZu4ZiiI7nt8IDOTba6aCFUWTbXEYPP06NIuFt1HWMEVHW+Sk
-	 ayUURbRG9ZOUf0oe8YsbioOVs/FBJKPp7gGDmEn8jBZyM8XLAYzvh7M+LcqsWl/QGyGYJ
-	 gPRzR3jKZ6S+ipiodQqbNpJu7bkntaRTyxEf2SvOroASTHj5OVnLhJwSqy8cwIoAe1fN6
-	 ubmuY4UEWbHfjOjkioQOA7rUV/mIlT56b9KzSLWKHg87fXqMpzgo8hstcjYhetV3aUcZV
-	 6XYkVO60PWxGBw94zqn7z+65tzA+SkoQml56DYR8mVlQ4HD83naBA0DODnUbLCxZ1xQ==
+	t=1798567736;
+	b=m3jLj/j8aTOijsfdpQTVrkzKSm9HgF0R3b86sWkPe6dQVQBItrpVFvF58JbX3DO9qFhg
+	 zmKvHM2JMVFS5md0Sm2GRVBnLaqw+iOnoXoICnsqthOGrNHojz4w0TrKvdCRcwC3otX6S
+	 82RRqpUwwylnstoMUJMrfZWaU1fq1SoiT2bR53mx3Ip6VKMwfQIZvXaI4PJfcytvCawtz
+	 K9q0lRAwL3JvQ24jzPH2vtZC+oE8zL04Fkti+wTR/aiqiNWJz9vyZ1v2Vigk4Upr6oGbF
+	 dPA7pfiv90hXEyC0JI1Oj5ak0HXezwfvfBqYKczesGBnFRTVNyiuLgD1p2hPI8AfRwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567154;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=dH6phZJ2C5oKTELyaNwvQ+2qZyq6Af7svE9yI3bpL7k=;
-	b=sqa8IUdqDJsRCDscnla4MtEWFe2oEGm9EwLVMFw/7k0YSMF1gfufSHqDLnwj7KCpwmIq
-	 Mbqw48tXcz6UNSpPoqybTGRVlX7YCMm1fZ497rIULJv3aowsDJnS6XfAMYowerhegb8rJ
-	 JFGtaj7qCZbAO0Nctnc+CpcpqfB4wJIlY9YHuQ8pHJKpSDntODH3Klj80baX5nebNwtbj
-	 r5vSMQ969SgyifA922zXww3ldeWkfA2ul9vTAvaZZaoSmyyZrVteHgQ7O3XxBFkrwTWYK
-	 aKCeo2qvDWeB+6+ytrSDE3GY/OjBgssrkZBGrj/Se19dqzGG4zB8qEU515Z6y0CMJ7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567736;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=dH11OLllO7XXPsDlvvINGAx4hdl/CUBPT94yjYcXx3s=;
+	b=eRH3e+O16uf2IWXGVZlxjSuMKGpUhzd1OF8smddUq5NpM51ACOarc6K4DtrflPIoO9oO
+	 Bne8LJXypnDn0aon3rsEhOOoWiWDDqguB7nNfakkmKGGTxJY/dKEVQrzGfSKeYW0N9jhV
+	 k7mYwu8IDscoOCqKhndU2phtqhCowkDWZW0uSaTteBOPJHwogkjyLG5WdcS2Zp0yAjR4O
+	 n+n11wrXGfTm+R01rUkldamdh34lQloqoRD/sfSYAh/gYzNlzeAorVEHkVTqFTajxEiuo
+	 9RdDZY+z2O4DjQ7gHw45JCvcRdZPGUfhvacEwuztLq7x+0VfjtNUMiyO1jIgGFk5Lrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RB4/7esV";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnEC0GsT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A7A2606A31F;
-	Tue, 29 Dec 2026 17:59:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E43606A31F;
+	Tue, 29 Dec 2026 18:08:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RB4/7esV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABD1C1F000D9;
-	Tue, 29 Dec 2026 17:59:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnEC0GsT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EB441F000DD;
+	Tue, 29 Dec 2026 18:08:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798567153;
-	bh=dH6phZJ2C5oKTELyaNwvQ+2qZyq6Af7svE9yI3bpL7k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RB4/7esVeK0DvTC1PyoLlZDZ1aFQyBxkjdZgQwz+5TxchUfMGn3bUYoZfQeJ0gDlB
-	 DN2ToNj3G+RvB2W9QKXZa4pW8hNgBt9yktKpmO9ls/xtG9UZbH8ti1ANeD1f+pb9P5
-	 1gdEQsw49qS1+aAnAKY8jwKb7XP5rmNuS96Ek9rCTPQdUfg3dhocWXN9dEQZg1ECqL
-	 Cbzahxfeb96daseRHjLHgwmbMv3+hQZ0BFovQmOr2dhgauDuQjotxT42a+j6onl9rD
-	 rNhFXkZlV5NOAzNoZ5H/w8b7IwFzGQ+722WWD+Wi4SemOTavggmIEnPSHR+fMAghk7
-	 fWtX4NrcvSyXw==
-Message-ID: <sashiko-outbox-291931@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/6] arm64: dts: qcom: msm8998: add interconnects
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261229-msm8998-icc-v3-5-2a9e88f2cf4c@oss.qualcomm.com>
-References: <20261229-msm8998-icc-v3-0-2a9e88f2cf4c@oss.qualcomm.com>
- <20261229-msm8998-icc-v3-5-2a9e88f2cf4c@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798567735;
+	bh=dH11OLllO7XXPsDlvvINGAx4hdl/CUBPT94yjYcXx3s=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=MnEC0GsTaApHuYKuCPxpItGG6REovKrrBvH04gQB8Ypu8NOi4CuWfx3PRx6Ru0nDL
+	 t7ya6zre5C98GzyrM34Sp4lnpSyEEa0zW6DvPLiRS9fzfTuUXsTPMNdEfXSDlbTTcU
+	 O+DppQSJrxrFXA4G34ai5qwrooXnrXv2hBXfGY3K76QIxh0lClr9yGba8igvnKseuY
+	 Rb5D/Z0P7rgw0Y4K8J3KUlAFvnMAPQ8RzNGxtYi8/T13x0AGkPO97ZUFcuVFwqjPV5
+	 Hn24dip8M21fSYo+RjP4KtdJgwZcinaV/POdS6P2CxP39rctWh18le58D6h1+RXn58
+	 VCiLC0wPC4GHA==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,118 +49,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 17:59:13 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 2/8] liveupdate: expose incoming session state in
+ sysfs
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Rob Herring <robh@kernel.org>, 
+ Saravana Kannan <saravanak@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ x86@kernel.org, liveupdate@lists.linux.dev, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ kernel-team@meta.com, Breno Leitao <leitao@debian.org>, 
+ sashiko-bot@kernel.org
+In-Reply-To: <9f058b8bf37126f1a03153092c28f2e90364821a.1798561164.git.chris@chrisdown.name>
+References: <cover.1798561164.git.chris@chrisdown.name>
+ <9f058b8bf37126f1a03153092c28f2e90364821a.1798561164.git.chris@chrisdown.name>
+Date: Tue, 29 Dec 2026 13:08:49 -0500
+Message-Id: <179856772922.942462.7085903241980398757.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=851; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=0crunCKglmf6m5E72SMFN4RT6vGOTGi8Qg7bGegjRKk=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrM/cyRZ61ABWXCbQVgpInDLqC0A+duz74sx9XQ
+ V27VOTep0+JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazP3MgAKCRC7dyhM23N6
+ 3r3iD/9TXeBRa4qOlbtqQEbosqUTdd9vlNlfgL7vOrrC7UKtmbc0bWz99piLtw+BVoYmfV1Ab/K
+ 2kn6zYw4jxyr25bDdTG2LKg03OkxAJr3XDk/OHo4v3Xrrr9w105ttQnJM/wl4VrOPCYCMtIg3HM
+ CuUpOsMNfHAh3s3Jo/gHlH/N4fCEVMiER5RholiZgW+7TCl4m44hTrjHc5z+eOGKHsortHOvh2b
+ oSX/JK/CNamsMH61TGx7i+zguYhQatmOO9eNriPCaV/2RMvaNrgatbPNCCQph/xGH7FgDfXJNBc
+ J5PbO5bq8xRUOhQLXQ6IEmPDILP73uc6UmumOXTTBPERExvyNYOQk9p8A5fD1kxfFM5LJ7HYIQn
+ WJjv/tPcW6W7q+9PtYBaZ7IPSAE5kHSIc1AInJf8KFTZEnNhCVYB02xbUzHaTdj06fKTrof9W5Z
+ Mg6iklW7ANsgy25UbTzbe58ww8glInfykrhga/mkLaAMDBfs3gltQfCdQum3ZFo6ST/WKStm7k9
+ pFCOC7LTsBkTrJbRsDmuO6eVwJuRtTl6p9x8PIuwgAL+jylGoKpmZtogcGaVPw+7RU774cDO+zJ
+ bJ26A1RWdFa2GhCS3DdlKKM0H/IBU3/u6L0ooAKtWWqZpZ6GZ93j9wBVKYA7dsSlZft5llGK351
+ OfjZqV/JS6TNpFQ==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] arm64: dts: qcom: msm8998: mnoc breaks simple-framebuffer on
-  OnePlus 5/5T
-- [Medium] arm64: dts: qcom: msm8998: adreno_gpu OPP pins BIMC at 412
-  MHz on suspend
-- [Medium] arm64: dts: qcom: msm8998: venus interconnects starve
-  bandwidth to 1000 kBps
---
+On Tue, 29 Dec 2026 16:20:26 +0000, Chris Down <chris@chrisdown.name> wrote:
+> At Meta, we want to use live update to upgrade hypervisors in place and
+> preserve service fd stores across systemctl kexec. Our kernel rollout
+> stops automatically when host health checks fail, and it needs to stop
+> if the new kernel can't give back state that a VMM or service handed
+> over.
+> 
+> Today only the process that opens /dev/liveupdate learns whether the
+> incoming sessions could be deserialised. Opening /dev/liveupdate to
+> check would itself trigger deserialisation on the first open and can get
+> in the way of the real restorer because the device is exclusive-open.
+> The collector polls procfs and sysfs, so it needs a result it can read
+> after the event.
+> 
+> [...]
 
-commit f47e0b6a488622b2a96c03d60ba3db3e7eefe7ff
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
-arm64: dts: qcom: msm8998: add interconnects
+-- 
+Pasha
 
-This commit adds the eight NoC interconnect provider nodes to msm8998.dtsi
-and wires up interconnect paths and OPP bandwidth entries for the GPU,
-MDSS, Venus, PCIe, UFS, USB, SDHC2, and BLSP controllers.
-
-> diff --git a/arch/arm64/boot/dts/qcom/msm8998.dtsi b/arch/arm64/boot/dts/=
-qcom/msm8998.dtsi
-> index bd8b69e323e12..bf9dcecd89814 100644
-> --- a/arch/arm64/boot/dts/qcom/msm8998.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/msm8998.dtsi
-
-[ ... ]
-
-> +		mnoc: interconnect@1740000 {
-> +			compatible =3D "qcom,msm8998-mnoc";
-> +			reg =3D <0x01740000 0x10000>;
-> +
-> +			clocks =3D <&mmcc MNOC_AHB_CLK>,
-> +				 <&mmcc MNOC_MAXI_CLK>;
-> +			clock-names =3D "iface",
-> +				      "mnoc_bus";
-> +
-> +			#interconnect-cells =3D <2>;
-
-[Severity: High]
-Does enabling mnoc here break simple-framebuffer on OnePlus 5 and 5T?
-
-Unlike msm8998-clamshell.dtsi, msm8998-oneplus-common.dtsi keeps mmcc
-enabled so framebuffer0 can hold the MDSS clocks and GDSC, while leaving
-mdss and venus disabled.  With all eight NoC providers enabled, mnoc
-probes and all providers reach sync_state.
-
-Because framebuffer0 has no interconnect vote and msm8998_mnoc leaves
-keep_alive false, icc_sync_state() calls qcom_icc_set() to vote rate 0
-for mmaxi_0_clk in both active and sleep RPM sets, gating the MMSS NoC
-AXI bus clock underneath the active bootloader display scanout.
-
-[ ... ]
-
-> @@ -1541,6 +1635,10 @@ adreno_gpu: gpu@5000000 {
->  				"rbcpr",
->  				"core";
-> =20
-> +			interconnects =3D <&bimc MASTER_OXILI RPM_ALWAYS_TAG
-> +					 &bimc SLAVE_EBI RPM_ALWAYS_TAG>;
-> +			interconnect-names =3D "gfx-mem";
-> +
->  			interrupts =3D <GIC_SPI 300 IRQ_TYPE_LEVEL_HIGH>;
->  			iommus =3D <&adreno_smmu 0>;
->  			operating-points-v2 =3D <&gpu_opp_table>;
-
-[ ... ]
-
->  				opp-257000000 {
->  					opp-hz =3D /bits/ 64 <257000000>;
->  					opp-level =3D <RPM_SMD_LEVEL_MIN_SVS>;
-> +					opp-peak-kBps =3D <3296000>;
->  					opp-supported-hw =3D <0xff>;
->  				};
-
-[Severity: Medium]
-Will this pin bimc_clk at 412 MHz during GPU runtime suspend and system
-sleep?
-
-Adreno 540 suspends via a5xx_pm_suspend() -> disable_clk(), which calls
-dev_pm_opp_set_rate(&gpu->pdev->dev, 27000000) rather than dropping the
-OPP.  Because 27000000 is non-zero, dev_pm_opp_set_rate() selects
-opp-257000000 instead of disabling the OPP table.
-
-With RPM_ALWAYS_TAG on gfx-mem, that 3296000 kBps vote stays in both
-active and sleep RPM sets, keeping bimc_clk (buswidth 8) at or above
-412 MHz whenever the GPU is suspended after its first resume.
-
-[ ... ]
-
-> @@ -3181,6 +3395,12 @@ venus: video-codec@cc00000 {
->  				 <&mmcc VIDEO_AXI_CLK>,
->  				 <&mmcc VIDEO_MAXI_CLK>;
->  			clock-names =3D "core", "iface", "bus", "mbus";
-> +
-> +			interconnects =3D <&mnoc MASTER_VENUS RPM_ALWAYS_TAG
-> +					 &bimc SLAVE_EBI RPM_ALWAYS_TAG>,
-> +					<&gnoc MASTER_APSS_PROC RPM_ACTIVE_TAG
-> +					 &mnoc_ahb SLAVE_VENUS_CFG RPM_ACTIVE_TAG>;
-> +			interconnect-names =3D "video-mem", "cpu-cfg";
->  			iommus =3D <&mmss_smmu 0x400>,
-
-[Severity: Medium]
-Should wiring up the venus interconnects wait until msm8998_res in
-drivers/media/platform/qcom/venus/core.c has bandwidth tables?
-
-Without bw_tbl_enc and bw_tbl_dec, load_scale_bw() falls back to voting
-1000 kBps average and 0 peak on video-mem.  On boards enabling both mmcc
-and venus, once icc_sync_state() drops boot votes, MNOC and BIMC only get
-that 1000 kBps vote during streaming, starving video bandwidth.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-msm8998-ic=
-c-v3-0-2a9e88f2cf4c@oss.qualcomm.com?part=3D5
