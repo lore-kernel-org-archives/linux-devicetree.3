@@ -1,58 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562599;
-	b=wifJwloJEd+cuGqv0ymHmBhq0xTs5GwBqVzdtwkDzNyQxXnmhfgcRu5hPwioYIt9ALnn
-	 +3G9sWniFQ1LY7rd5ApT6s3Ie+RB9Ao92vlMWnjNbb1OmmGYBs2IHXCP237Pg5C2+JwMK
-	 YgFtD7Qzht+FiGhrHZG8gAkAYB2YkaCOmh3SA4Za3U/TpKYc9T70/VRfIxu4CMJnNuE+c
-	 EKYOyt6P0Z635nDfsMGPj+yIvQMfrnz3T6bVCVPtN3d8CkND6l2phiD9DrX2beaFN1tSD
-	 3ZIVOue5HRtz1sXSmcfBFgg8Xlh72fca5GknKnsuZv6eWvpC+FwbbAOpzZIb0hynKCw==
+	t=1798563412;
+	b=5NjXP/OW2BLlPkchgSjL6EXxbJPVn8tFKak5mWVoOub1SiqvH1FVnOkjBg4lZGQ7cyuF
+	 RJuHYO5c2XGfR2k1cAA4m4XKeSXD0AHus6lQseKumxuin1Lw5Rre9VZTItUl7dzRt8Lb2
+	 /eB3G99Yd/1vVshbeQzDO17vI8xFaX6W8Eb7qP3iKa4w6ntuZxL94d2cem3S2KSs9Lfz9
+	 gUux05HPYkOuRibkYDvjwWDmmdJXyb/NRa+6W2YeH1t8H1Wl6WrRt2bDv1G+jmBG/WCRp
+	 GKepzPdgdIQKMmo+k4J0Jmip4PInicqnVajbMhFJ6oHmSgtCdeZDWk1Do+rI3yTQ/Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562599;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1NyOXNk3NRRgdcJrSep8I4SZ26dUtcYhBLNC5Bzlm0g=;
-	b=q+2yOg8LuX8qJ5WOCHYyHoGa887jpeByhQzZaYFlZdsx69Lr2JZSyAkLee6/TpchAnFr
-	 Uf8d2fmO0S6nVrXAgZqRj6xj7ktI9oX22D6RrrTeXCClKJfi9oGVHhUWDRww10j7/xra/
-	 uSsDaTbRZhLOZKdgyK6Yw6cQ1PAK2nPMSqFTo61BRmJef71l0uuy878xhAE2Oq+CyrVQM
-	 69r/YNJSC2N7P3Xl6skdeHnsXqkgUBtPRUs4MWXlQxNo5w496uaSvme1FyvsXT3yYRMNA
-	 YrsPBvie5BBscofmLCZNEQ/J+SUoaWOl1VLdU1onaDL+av4+lzPZpLYmLkcOHCY3xKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563412;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yjx5mWAeKN3vmlRmf4NYYU9UAsv5sZ68ck2X3wRj5Ww=;
+	b=TEHa4kDTcQGV1jNyYFe4csnJ4I4mUeVX7nBzZX5igQIwdgziXTP3gzOVjHoDB4CIMjhU
+	 TThOu3sryDsigQv/pgQ+I6pOYkRPa251xq4Drft8lat7bQ4wu4qsmu2mi67YCxS0Oq1ON
+	 cCNdKbIFgXTYmmQPCQAJi4p6mLzE4sFbw5Zj4Em5AfDLdOCjmz5beUteLF1rBSFnKY8cN
+	 lJ6CLpwW1txwUqLYeGC2VZWRmZj2zxRS+4ggMm62DuJ/CeZh4gR49+QLgdLhZ9jdluRpT
+	 oaU6vCoM42wsu3VP5oQ/tbDo4c0ZLc9TdSSTiHF4meA3JPSoraqoO9kImSYyGhb142Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ouf9eWK/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="l/l2dONd";
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13023606A31F;
-	Tue, 29 Dec 2026 16:43:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A72D5606A68A
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 16:56:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A72D5606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ouf9eWK/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2A5B1F000D9;
-	Tue, 29 Dec 2026 16:43:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798562598;
-	bh=1NyOXNk3NRRgdcJrSep8I4SZ26dUtcYhBLNC5Bzlm0g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ouf9eWK/zPmXsNIA1k8RxgONp/HNpIL+HDMyLr3h6D3QIHtjMRMzzkBFJNuVvbQjf
-	 1c2ZLHdr/xSA8Aw+++NTZEF4aZbfv7i0PXRlX0Ciyo3vRKRf98f2DwmGmEq2Fba1FZ
-	 d2x8pqKpxb++Xm7xeDK8oAOpBHgSsHpcgCnfAO4NkLjQIMQaV98iWUgkiBib44GRXf
-	 QvYCNEtZsPT1z9GcI8AMRhi0nlwO86fwm4cJ71FYh8FlPDgcp3m2Rk7Nhk5Xs+DpKj
-	 rS/yrL9i5cG4Fh6wVilcqHOwV62a4sreMjhcUJAxJ3/TAmZgj0ZXWehxzXs970t4t5
-	 K2u3tYaTOELug==
-Message-ID: <sashiko-outbox-291841@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 38/55] mfd: qcom-spmi-pmic: Support PMICs
- described by a single device node
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, "Alexandre
- Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-38-93df25316059@oss.qualcomm.com>
-References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
- <20261229-b4-spmi-pmic-flat-v2-38-93df25316059@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l/l2dONd
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-952a565e2b2so437757285a.1
+        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 08:56:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798563410; x=1799168210; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yjx5mWAeKN3vmlRmf4NYYU9UAsv5sZ68ck2X3wRj5Ww=;
+        b=l/l2dONduegz3wsgvQs9xgwhknTFl2vGgn9yV4NrDk6YYvEiZKwUtZ1o1EPwsvFrdk
+         qUInlyVnHdjMm81409lU2h3BUc06FPNS7F7TqYUdN2rli7UauNIBAY5898JFoKE5sB0g
+         +mwp9LwfT3KdSChbs3EIg5IB1yl5O8fFqqqfzcPOFpKJ1Y8Y9xDUvbh4l2/hq3vURSJq
+         AEyFaM8HRMt/F4nHfVV+QWwWTkCVxwqxTJVn5EN37Q7f3yYV5lZt0ZdMDzmhifjC8NHX
+         dkEW3Qs05bKupUpQUGLgGdsbR8tiEqfX55PAB/zWtjgFHexvCBcq/cusmDP1RFuEZdZ4
+         bWMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798563410; x=1799168210;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yjx5mWAeKN3vmlRmf4NYYU9UAsv5sZ68ck2X3wRj5Ww=;
+        b=y3aZ0MXSOidJu7Zz4kG0kgH903hRj/UcRPuSxS25wSYqVTnnP6mxkmMoMRvnXKPeZI
+         ABHTzFcmX120Zcr2wj+FBmSkhkL1QK9fC8I4ZMsD3BODSneRm0AF3iVhNUBhILRGkFxH
+         JM2l9tVv1xZpCxP/RsmoHlkAuCAgwE6AUw5qnSDdsI53H/uchjhnvho2DCV3XWQNFjVF
+         ViO48dkUce2yyBIAUwerYpDlyqOcw/rsXfwJYMVWea/m0cgXzdoqyzyFSf2vmm/MkFb3
+         LVuYzG5McSVubJvO1cbgBfZEfkd/a8CHBaJMBuQF2wW+v0ljlJKRK85RuRFwQehLzPVc
+         RCzQ==
+X-Gm-Message-State: AB4q+uGVcZb+IDe5dJO+9/CwsD9/hAaBqVEXFeoo7sNbyc7qEi7To1zp
+	wXrhFnsWFZdNsZbjJe/u0HFonKHu4N84XoO5SYLRE0msPi+ZySDdDBD74kiwP0iD
+X-Gm-Gg: AZFdTZe7NPy80JAyuFGCUagJ+U2GuWeMzf7c9Kd1dISaJrozIoVcGLMUa+4134OIJai
+	/FlFB8O6tYL9tiyWvpJ8Y/gDIw9TWqJKYDkKssCjNOI6lY3H96N5lzkSa5/lLB0C7Y5sH5kqqVJ
+	lznxUTUAoxWMqyjziHZeg5dsGPIcEnrJ4hSNl9j5xHL7yoI4u7FvMbA/DVbpLgYL9FzmvoP1A46
+	z+BdSxmTqxz00t3b01dphH57f55olOwuJnu+vBEa7ohq9u7j8yWKXzW1wzuUiNmhig7wRPzcewD
+	pSuo0Sz2DFsqUt8pqq8J1QRnE0tvgQ+QE4xZh6KPvzYfklwFlEb5/XFlO9OvvZrH7M8a6xoVStN
+	7Y+TacI9/oMnENrk8Qyf9JXACWfCTncCBXsX8khnVBMdDdm8F7Jr5n0iowhCA6Z4Li0UbAGglbX
+	7+PKO+1qtsN0I9FnKiuHqm7leCYB+L7ziw+M2hSk+a+GTTPx5qG7nZ7+dV9v8kWQFtCDHF46i9w
+	pduA5BMaXyQUM91O6mFOIBt9/0SuR/A9sV/VShaH9gj7Y3czCayaXdTfUU2i+uP4pr/lR1JCST5
+	JzOZfJtz2TbtymrUjFuNHzwxA/JitRcpHxlXvVLIj7X8KDr7WjPkrv8yZFE3Wmwr2Rv2WNkt2WR
+	ao6Gat0cOIDMHF7U7rOgdzA/lUSJox8cpugzLF9EiZMpddFagzVFhvR9MRFMd+gn3lVNuQRpU2c
+	0=
+X-Received: by 2002:a05:620a:4049:b0:949:33a9:8eea with SMTP id af79cd13be357-956267c4ee5mr4367737585a.0.1798563410037;
+        Tue, 29 Dec 2026 08:56:50 -0800 (PST)
+Received: from localhost.localdomain ([2600:4040:203c:a500:f4d5:5bc2:8e7a:cce3])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42d52bsm2350481685a.19.2026.12.29.08.56.49
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 29 Dec 2026 08:56:49 -0800 (PST)
+From: Pengfei Zhang <zhangfeionline@gmail.com>
+To: Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>
+Cc: devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	zhangpengfei16@xiaomi.com
+Subject: [PATCH v2] of: Fix use after free in __of_update_property_sysfs()
+Date: Tue, 29 Dec 2026 11:56:48 -0500
+Message-ID: <20261229165648.82167-1-zhangfeionline@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261229152509.GA2223172-robh@kernel.org>
+References: <20261229152509.GA2223172-robh@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,64 +100,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:43:17 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mfd: qcom-spmi-pmic: pass chip ID instead of cell arrays in
-  of_device_id.data
---
+__of_update_property_sysfs() removes the sysfs file of the old property
+and adds one for the new property without checking that the node is
+attached, unlike __of_add_property_sysfs() and
+__of_remove_property_sysfs().
 
-commit 7380e7d446f8383e898d5f6868cebfb4c738fe0d
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+When the node was detached, __of_detach_node_sysfs() has removed the
+files and freed their names, but the pointers to the names are still
+set. Updating a property then passes a freed name to kernfs, which
+prints it in a warning because the directory is gone, and the name is
+freed a second time:
 
-mfd: qcom-spmi-pmic: Support PMICs described by a single device node
+  BUG: KASAN: slab-use-after-free in string+0x370/0x3d0
+  Read of size 1 at addr ffff0000c0d8f3e0 by task bash/361
+  ...
+   __warn_printk+0x244/0x338
+   kernfs_remove_by_name_ns+0xd4/0xe0
+   sysfs_remove_bin_file+0x54/0x88
+   __of_update_property_sysfs+0x58/0xb8
+   __of_update_property+0x1c8/0x308
+   of_update_property+0xb4/0x128
+  ...
+  Freed by task 361:
+  ...
+   kfree+0x270/0x564
+   __of_detach_node_sysfs+0xc4/0x13c
+   __of_detach_node+0x164/0x214
+   of_detach_node+0xa8/0x108
 
-This commit adds support for registering PMIC child functions from
-driver-supplied cell tables when a Qualcomm SPMI PMIC is described by a sin=
-gle
-device tree node, starting with PM8150.
+This was seen on v7.4 on arm64 with a test module that calls
+of_detach_node() and then of_update_property() on a node. No in-tree
+caller does that: the overlay and changeset code attach a node before
+they change its properties.
 
-> diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
-> index 5ac75acc3c77a..f4dd400311a97 100644
-> --- a/drivers/mfd/qcom-spmi-pmic.c
-> +++ b/drivers/mfd/qcom-spmi-pmic.c
+Remove the file with __of_remove_property_sysfs(), which checks that
+the node is attached like __of_add_property_sysfs() does. The two also
+check of_kset, so that __of_update_property_sysfs() does not have to.
 
-[ ... ]
+Fixes: 75b57ecf9d1d ("of: Make device nodes kobjects so they show up in sysfs")
+Fixes: d9fc88072332 ("of: fix memory leak related to safe_name()")
+Suggested-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
+---
+v2: reimplemented as Rob suggested [1]. On top of dt/linus, which has
+patches 2 to 6 of v1.
 
-> +#define N_USIDS(n)							\
-> +	(&(const struct pmic_spmi_data) { .num_usids =3D (n) })
-> +
-> +#define PMIC_CELLS(n, _cells)						\
-> +	(&(const struct pmic_spmi_data) {				\
-> +		.num_usids =3D (n),					\
-> +		.cells =3D (_cells),					\
-> +		.num_cells =3D ARRAY_SIZE(_cells),			\
-> +	})
-> =20
->  static const struct of_device_id pmic_spmi_id_table[] =3D {
->  	{ .compatible =3D "qcom,pm660", .data =3D N_USIDS(2) },
-> @@ -44,7 +204,7 @@ static const struct of_device_id pmic_spmi_id_table[] =
-=3D {
->  	{ .compatible =3D "qcom,pm8019", .data =3D N_USIDS(2) },
->  	{ .compatible =3D "qcom,pm8028", .data =3D N_USIDS(2) },
->  	{ .compatible =3D "qcom,pm8110", .data =3D N_USIDS(2) },
-> -	{ .compatible =3D "qcom,pm8150", .data =3D N_USIDS(2) },
-> +	{ .compatible =3D "qcom,pm8150", .data =3D PMIC_CELLS(2, pm8150_cells) =
-},
->  	{ .compatible =3D "qcom,pm8150b", .data =3D N_USIDS(2) },
+Until this is applied, of_unittest_update_detached() from "of:
+unittest: Test of_update_property() on detached node" in dt/linus
+runs into the bug: kernfs warns, and KASAN or slub_debug report the
+name that is freed twice.
 
-[Severity: Low]
-This isn't a bug, but MFD convention prefers storing a chip enum or integer=
- ID
-in of_device_id.data rather than passing child cell arrays through the match
-table.
+v1: https://lore.kernel.org/r/20261227145155.70808-2-zhangfeionline@gmail.com
+[1] https://lore.kernel.org/r/20261229152509.GA2223172-robh@kernel.org
+ drivers/of/kobj.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-Selecting num_usids and the static const cell array with a switch in
-pmic_spmi_probe() would follow that convention and avoid emitting an anonym=
-ous
-compound-literal struct pmic_spmi_data for each match-table entry.
+diff --git a/drivers/of/kobj.c b/drivers/of/kobj.c
+index 71965765f..7042d2b9f 100644
+--- a/drivers/of/kobj.c
++++ b/drivers/of/kobj.c
+@@ -114,12 +114,8 @@ void __of_remove_property_sysfs(struct device_node *np, const struct property *p
+ void __of_update_property_sysfs(struct device_node *np, struct property *newprop,
+ 		const struct property *oldprop)
+ {
+-	/* At early boot, bail out and defer setup to of_init() */
+-	if (!of_kset)
+-		return;
+-
+ 	if (oldprop)
+-		__of_sysfs_remove_bin_file(np, oldprop);
++		__of_remove_property_sysfs(np, oldprop);
+ 	__of_add_property_sysfs(np, newprop);
+ }
+ 
+-- 
+2.47.3
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-b4-spmi-pm=
-ic-flat-v2-0-93df25316059@oss.qualcomm.com?part=3D38
