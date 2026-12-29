@@ -1,57 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798566787;
-	b=jnV0B1W5dgMuzhEtJHDWS+0bvg3b8+gt5UIla9KJ91KRmM2Wi/6Um41vIBkId/HHPD1C
-	 YXXqFbVWGKdcbNcxRnQvE1hgvfRxGE8s+9nkwbOD6RvAopTYtXjRbMhx6MQNMB63q37UK
-	 nzXHpCW8dhvkoCGZsOYZ8GytWwXOWZs74IbxysdMprHONd0po5uXdBXhYIpQjN3rLHxKv
-	 0/1l/2YPSugAQ1bq1eJqie3sdIzJhIMR0w0PKxDqeC2VRI4WsNFVsnkLBpK3RPlKZQwvy
-	 MD+QlETk+UnHSFGUiF4xjdnmyPRTXfvi2tu91XaygdeJbJK8UcL0uWKysFaJZVpCStg==
+	t=1798566838;
+	b=LUtvEPnyU9Qv+cXXVLQHM92mhfqx4xPegFzAuJVxZjDQJXWytpb5Hf7GhceWiX3mW643
+	 qE+S8b4dUT1cKcHUncyIG5ctIqsdDZYs8ZckI4qam7QNAdIAjY6qCVYN8WYS/jgU7buHl
+	 VkFlrq2jsK4z3ORV1qTrN3eU5MTMsukEuBPbsXat5Hde7sYfVGQgcyZvCQwDnD1zCWMZ8
+	 +vBl5bcoqIY4kUMWOvtWdNj4FPN3OLYo4EStpDQIdMlDoYXQeVlfXv1FF/3nrTMRtWHGk
+	 EoNYiYaztNRTvtcxjcASGR2Jcq6Exe+D0Kme8dE33gi2gKrZQSoNpCYCscGuQqK+6Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566787;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XtT3CVicwGnUEeJ68GiIo8gHu6IVz9fWA1u/qJ9m/3w=;
-	b=XrJ6XR7VshY9m+ValbO5rHsmWlyWAAbLmaE+ivoJQTwfWBumk2icPtqdrEUVzt9bhjJW
-	 aOR1OIn3zaU57+RJrUgKnWvsfc3ppnj370sazhuc3XVuJydawH7u7KrdSein4sNDM4UfK
-	 LoZUeiC+eDSgV2zZ/0ILLEMLt5Lr7/q15IJRtAVs2cnEQHnaTFg0rErld/Ks4a/XtGyyZ
-	 C3fhI5kgmZJuh6wiUBjrkNYXIjVwuN4pBFz+lCwohutQhdJJrQpKXfW2157I+Efzh+vTH
-	 Vz2Dng02uI8dlcJZUYe0a+zMozZUh98C12untbnDyndujs76GLa227RW9pSztMj+JUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566838;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tU/oh+bdxm/TlQpbZfhCvHhSJNmy07x+7gJ3hpRhcU8=;
+	b=QzcbX92JYSDBla+/6urnNXvH9FH80zvT9Qq4lRsX+pZqkCkpcdGGcUAzdh/+s/R6lYeD
+	 otGToXuLN7J4/fz+YGxvQbU/ZkeYYWBLXHsL/B+5+1wkkfawHtK24yHwGKXi8upSmPi9W
+	 ngrQ2zwNWX9UtcAkrmapKIljz5kNmLFX1qOb6lA6JarArFWLyjCCNhbMEmgsAWgAcqcL8
+	 QsFFBw5D5AGTqP0S7XoYlybq7MbQEAM5/GSO7mBhGkLIQU8RB69EqX5u6+yJEH5/fCp12
+	 UksXMDdWbr0iLvn9u91IJHtQ6VfjAaoNneEWIoSZGyvNdoLMG31uhGnPDKuWPV/FplA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J/pQ2Dcs";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1XnCuxJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8CCA606A31F;
-	Tue, 29 Dec 2026 17:53:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA887606A31F;
+	Tue, 29 Dec 2026 17:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/pQ2Dcs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4694B1F000D9;
-	Tue, 29 Dec 2026 17:53:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1XnCuxJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0CF41F000D9;
+	Tue, 29 Dec 2026 17:53:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798566786;
-	bh=XtT3CVicwGnUEeJ68GiIo8gHu6IVz9fWA1u/qJ9m/3w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=J/pQ2DcsaHBqKbd+1oeTnPWqEc1EGP+PrjmoRKfaA5rvr0HRFRP8dRcmlh3QkL8bz
-	 KEz/g8ZgK13oxdrCMbyIK/1EibSTepACJgjkkJzOnuxfk76zkTH6Js1QwcbyFE8/dL
-	 /dA44U2L6js0dZhLDg+uwJHQ2eu1mtik/9O+GoHuvCKqs7lHGAxZkQ1wE/yKNifCA4
-	 FuLyOOd47MG/MnZ5KNhoguEQ45+n+T4I+LtP1ijqxydfISGASCCgrOstB70F20t6gd
-	 MHwGCUxt/YOW65RsfO2vOFSBanVqU5IRz7HIG1JCvcZOpN5jmSe+DX4l0Y23pBOF08
-	 Fj1EQbGvd+dFg==
-Message-ID: <sashiko-outbox-291926@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/6] dt-bindings: interconnect: add Qualcomm MSM8998
- NoC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261229-msm8998-icc-v3-1-2a9e88f2cf4c@oss.qualcomm.com>
-References: <20261229-msm8998-icc-v3-0-2a9e88f2cf4c@oss.qualcomm.com>
- <20261229-msm8998-icc-v3-1-2a9e88f2cf4c@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798566837;
+	bh=tU/oh+bdxm/TlQpbZfhCvHhSJNmy07x+7gJ3hpRhcU8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=L1XnCuxJA7QJgQpuJ0QtoE4hj73CjZNn4SWFColLjFkXkXabpzFz+1u0uVveEHU03
+	 a7kKwjiylUPzOphnHSkzHQGCylK8OvdH7rB6En+H/j04io8JmesHn1OeXVOcxz1TlJ
+	 gUb5b2AhqWgL5QgKurAGPa9jfLKj9SfFcO0djMEFNDCR8JtkqBfCjdwnBS2YL1eIA5
+	 /w7kmIqf3FQLCwwvqyiTZmXA6WLij5ZHOVEjDra/A2iRyVnUsBf3xp2/h+jnVnfZGp
+	 856LcBivkNSK26cd+LdEvhEFfem/6sip/NzrjOyGJDkzEQv6l9nv7OkHmeDcF6qhF5
+	 dULwnXCk3uqog==
+Date: Tue, 29 Dec 2026 17:53:33 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC v2 21/55] thermal: qcom: adc-tm5: Support devices
+ created by the PMIC driver
+Message-ID: <20261229175333.0b25939f@jic23-hlaptop>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-21-93df25316059@oss.qualcomm.com>
+References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
+	<20261229-b4-spmi-pmic-flat-v2-21-93df25316059@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,62 +90,144 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 17:53:05 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: interconnect: remove unused qcom,gcc-msm8998.h
-  include in example
---
+On Tue, 29 Dec 2026 18:17:17 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-commit 482e5b2cf188a4bd5a92d0c6175d5b6b76157b2c
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> The driver depends on the device node of the function for the register
+> base and the match data. This prevents it from being used if the
+> function is instantiated by the PMIC driver, as such a function has no
+> reg or compatible properties.
+> 
+> Moreover, the channel nodes of the ADC_TM function repeat the settings
+> of the ADC channels they monitor and refer to them by io-channels. The
+> reg property of these nodes is the index of the monitoring slot, which
+> the thermal zones have to use as the sensor ID, although it has no
+> meaning outside of the driver.
+> 
+> Use the helpers which support both cases and add a platform device ID
+> table, so that the driver can be matched and loaded for such devices.
+> 
+> The PMIC driver creates the function with the node of the ADC, as it
+> does for ADC5 Gen3. Monitor the channels marked with qcom,adc-tm, taking
+> the settings from the ADC channel and assigning the slots in the order
+> of the channels. Use the ADC channel number as the sensor ID and fail if
+> more channels are marked than there are slots.
+> 
+> Gen1 ADC_TM applies one decimation and number of samples to all
+> channels, while the ADC applies them per channel. Keep describing them
+> per channel rather than adding ADC_TM-wide properties to the ADC node:
+> take them from the monitored channels and fail if they differ. The
+> hardware settling time is read in the units used by the ADC, the delays
+> which only the older ADC5 versions support are rejected. Channels
+> without qcom,pre-scaling are monitored with 1:1 pre-scaling, the default
+> of the thermistor channels.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-dt-bindings: interconnect: add Qualcomm MSM8998 NoC
+The usage of the new IIO functions looks fine to me.  One passing
+comment on a cleaner if slightly more way to handle optional dt properties.
 
-This commit adds the device tree binding schema and interconnect ID header
-for the Qualcomm MSM8998 NoC interconnect providers.
+> ---
+>  drivers/thermal/qcom/qcom-spmi-adc-tm5.c | 267 +++++++++++++++++++++++--------
+>  1 file changed, 202 insertions(+), 65 deletions(-)
+> 
+> diff --git a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+> index 12d30affcc5d..d2c04054cfb6 100644
+> --- a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+> +++ b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
 
-> diff --git a/Documentation/devicetree/bindings/interconnect/qcom,msm8998.=
-yaml b/Documentation/devicetree/bindings/interconnect/qcom,msm8998.yaml
-> new file mode 100644
-> index 0000000000000..3e3a947f27ee8
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/interconnect/qcom,msm8998.yaml
-
-[ ... ]
-
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/qcom,gcc-msm8998.h>
-> +    #include <dt-bindings/clock/qcom,mmcc-msm8998.h>
+> @@ -774,12 +782,83 @@ static int adc_tm5_gen2_init(struct adc_tm5_chip *chip)
+>  	return ret;
+>  }
+>  
+> +static int adc_tm5_get_dt_channel_config(struct adc_tm5_chip *adc_tm,
+> +					 struct adc_tm5_channel *channel,
+> +					 struct device_node *node,
+> +					 const char *hw_settle_prop,
+> +					 const unsigned int *hw_settle)
+> +{
+> +	const char *name = node->name;
+> +	struct device *dev = adc_tm->dev;
+> +	u32 value, varr[2];
+> +	int ret;
 > +
-> +    interconnect@1008300 {
-> +        compatible =3D "qcom,msm8998-bimc";
-> +        reg =3D <0x01008300 0x77d00>;
-> +        #interconnect-cells =3D <2>;
-> +    };
-> +
-> +    interconnect@1740000 {
-> +        compatible =3D "qcom,msm8998-mnoc";
-> +        reg =3D <0x01740000 0x10000>;
-> +        clocks =3D <&mmcc MNOC_AHB_CLK>, <&mmcc MNOC_MAXI_CLK>;
-> +        clock-names =3D "iface", "mnoc_bus";
-> +        #interconnect-cells =3D <2>;
-> +
-> +        interconnect {
-> +            compatible =3D "qcom,msm8998-mnoc-ahb";
-> +            clocks =3D <&mmcc AHB_CLK_SRC>;
-> +            clock-names =3D "bus";
-> +            #interconnect-cells =3D <2>;
-> +        };
-> +    };
+> +	ret = of_property_read_u32_array(node, "qcom,pre-scaling", varr, 2);
+> +	if (!ret) {
 
-[Severity: Low]
-Is the dt-bindings/clock/qcom,gcc-msm8998.h include needed in this example?
-All three clock macros referenced here (MNOC_AHB_CLK, MNOC_MAXI_CLK, and
-AHB_CLK_SRC) are defined in dt-bindings/clock/qcom,mmcc-msm8998.h.
+I'd do what we are tending to do in IIO for optional properties and
+improve handling of malformed properties on which we typically want to error out.
+It's a bit long winded though so up to you / thermal folk.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-msm8998-ic=
-c-v3-0-2a9e88f2cf4c@oss.qualcomm.com?part=3D1
+	prop_name = "qcom,pre-scaling";
+	if (of_property_present(node, propname)) {
+		ret = of_property_read_u32_array(node, "qcom,pre-scaling", varr, 2);
+		if (ret)
+			return ret;
+
+		ret = qcom...
+
+> +		ret = qcom_adc5_prescaling_from_dt(varr[0], varr[1]);
+> +		if (ret < 0) {
+> +			dev_err(dev, "%s: invalid pre-scaling <%d %d>\n",
+> +				name, varr[0], varr[1]);
+> +			return ret;
+> +		}
+> +		channel->prescale = ret;
+> +	} else {
+> +		/* 1:1 prescale is index 0 */
+> +		channel->prescale = 0;
+> +	}
+> +
+> +	ret = of_property_read_u32(node, hw_settle_prop, &value);
+> +	if (!ret) {
+> +		ret = qcom_adc5_hw_settle_time_from_dt(value, hw_settle);
+> +		if (ret < 0) {
+> +			dev_err(dev, "%s invalid %s %d\n", name, hw_settle_prop, value);
+> +			return ret;
+> +		}
+> +		channel->hw_settle_time = ret;
+> +	} else {
+> +		channel->hw_settle_time = VADC_DEF_HW_SETTLE_TIME;
+> +	}
+> +
+> +	if (of_property_read_bool(node, "qcom,ratiometric"))
+> +		channel->cal_method = ADC_TM5_RATIOMETRIC_CAL;
+> +	else
+> +		channel->cal_method = ADC_TM5_ABSOLUTE_CAL;
+> +
+> +	if (adc_tm->data->gen == ADC_TM5_GEN2 || dev_of_node_reused(dev)) {
+> +		ret = of_property_read_u32(node, "qcom,decimation", &value);
+> +		if (!ret) {
+> +			ret = qcom_adc5_decimation_from_dt(value, adc_tm->data->decimation);
+> +			if (ret < 0) {
+> +				dev_err(dev, "invalid decimation %d\n", value);
+> +				return ret;
+> +			}
+> +			channel->decimation = ret;
+> +		} else {
+> +			channel->decimation = ADC5_DECIMATION_DEFAULT;
+> +		}
+> +
+> +		ret = of_property_read_u32(node, "qcom,avg-samples", &value);
+> +		if (!ret) {
+> +			ret = qcom_adc5_avg_samples_from_dt(value);
+> +			if (ret < 0) {
+> +				dev_err(dev, "invalid avg-samples %d\n", value);
+> +				return ret;
+> +			}
+> +			channel->avg_samples = ret;
+> +		} else {
+> +			channel->avg_samples = VADC_DEF_AVG_SAMPLES;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+
+
+
