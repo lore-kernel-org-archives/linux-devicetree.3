@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798535958;
-	b=g7sFmGRLGkBZ2ZDeK8p8pid8cWC3/PSP0G+RugsIvS7b0VrQlwemxfUT+jAZRF4OhBjd
-	 WpgOSrP1MIOn0sN61sv2ZiZxg+wj/ky1kNDf4zJMTVcUkDQOY438vuWMFxvKzH23ZUxxD
-	 6rZRdvZ2ctED53pkiLR0TaU8SAZmPHIRcus3F5bylroboibn4zvp9kSlDV9Os1tBfbknp
-	 tGAxkuDOwSBaB9RNJPPSAqH/plVs7QfeLL5+7I+Dkri8XoTLXsMCc8LBd5XWbaitT8MAd
-	 v0XQszeOY8vY0peg1dIrUkzIK9Bd4AHhjyRdKSAoKS4jEwmsQcEXCCI7q/XpxfR/pFg==
+	t=1798536319;
+	b=PyOnXpg43pcLprz6QcSZO7U5PW1lVXN5c65bEHTK1LTdxjP2bBz+tsQB1LEvPUJbtopZ
+	 vd7YbyH1h62in4010UNr0hxFbFOWUmT/98mNSGbNLc3SsmrE8O14fJCUit212nxwSnVDB
+	 QFp/1+JFEDB/sgZlwuPGe4/tMACzgri0qDtmHXqmJi5KYSa1DG05tlvQvgIUrL0pmc21h
+	 +mOEsxnZyXiRslB5lZvzIbDJi6x6sjUVo5La6zO91kAjDAbzPOjUj9s8CC94dDVRhPdbj
+	 dQlnYag12ej4wH7/3UGRKQFGl6+SNwRWiLkxZKspPY7RZ/FSTIDeNv8xLFMJgLiqwlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798535958;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6w754YiSxGTf5FNROw5VO8QWaBYcXIE98tvHzOgY+Mk=;
-	b=MIZYTAqrFf8DMKtPN+UpXMq57rNOUmq9GF32I5g4XOaG7C2phG28Tp+b/b48FuZBWGL1
-	 PKd8PpywaTcQSlBJXu0NDGlvcQIGVVUp/DkSXFOeAetQqAb3P4fTOH+a9NELBdS0SmREP
-	 Huo8I6XgnFvkox84EvNbnlENYV0X6LavRj/KmQMey4TZn5Oyk+kKYfwrL6ffvyrxuzi50
-	 LvWKr9HFlKjtAwyXf/2yNCzEnVU4BgqGT69yeGulQuFaIFKpc4qS1P4HdfC6P0kEj3LFi
-	 A0FJ6KdYseD+eIw8Jq8YQdLBv2HUAx8ndL9C1Ka/WT+8/fU6XJJivzgAdCxo7Qpch5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798536319;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=fkNddM6iJX+wlIKA9510yVtgR14A49Ch6g2Ag1bgQ48=;
+	b=29uhgE9zCOwbMOZRVCdW3ttUn07/tsbK0x9LbfBh/KT+OsQ/Qj1eGWdFRX62Oz4sQ9Xl
+	 bLdG3Vx7XWrO3SOOJ7S5AxZnO5Dreg4U3Is9OuYxefHy55pfllbLOSl5TnFygUxpasj8A
+	 pga4AS2sq3z/X7dHQLNY8isOWwwkh3EbN8Jd4G4H9SZ0skZM9gntMHeFQkETRL1thyiY8
+	 +zQ2g4nw42k58G0JsqIDmXUW9hARbln9ABSwXBc3nl/hqtOo9AOj7mkxD42ab5+ITcjt1
+	 Zb5K8hKX21+XryHw7wLGzwqkrr4J9qKirpNX5F5y/Qv5kzP0nIVBiqi5EOjCWrUFKXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=geJ5AX8B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dO/ODg3y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E631606A31F;
-	Tue, 29 Dec 2026 09:19:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FC1606A31F
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 09:25:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=geJ5AX8B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E4B41F000D9;
-	Tue, 29 Dec 2026 09:19:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dO/ODg3y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33CD21F000D9;
+	Tue, 29 Dec 2026 09:25:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798535957;
-	bh=6w754YiSxGTf5FNROw5VO8QWaBYcXIE98tvHzOgY+Mk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=geJ5AX8BYm21Llxfy/DnypzKhwwOgQYm+vkeC4As7twO1W/NFvtd/7OcS+1vN/Kqi
-	 cHjNyaQSSfg8B/ZFMASZkT95Y2mFnYA+DLH5B5tJbBJMOEqNUYmmfbk/pjZr+QQgAh
-	 mvUMpiZkdicAb+PaPgN6t7Pjuom/XjFcpx3Owd04+j9F7aY3Em0GUThM/4aAjchKKL
-	 YCdp+I84/jvnFufYSlKPasGj5Y1+RMreFfhyvafe5jdfM2EKrMXqZ0/VqUZAzZlf5E
-	 5uc6ERVzblNlj2Tn8w7xWsTczzLrvMeGBW2uIGgcD45UFpG420tK9bdACy7QCuslmg
-	 3gN0DhNLF6xEw==
-Date: Tue, 29 Dec 2026 10:19:13 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Iker Pedrosa <ipedrosa@redhat.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Inochi Amaoto <inochiama@gmail.com>, 
-	Junzhong Pan <junzhong.pan@spacemit.com>, Chunyan Zhang <chunyan.zhang@linux.spacemit.com>, 
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/5] dt-bindings: phy: add spacemit,k3-usb3-phy binding
-Message-ID: <20261229-curvy-fervent-quail-bded4a@quoll>
-References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
- <20261228-usb3-phy-driver-v1-1-afedf9d632da@redhat.com>
+	s=k20260515; t=1798536319;
+	bh=fkNddM6iJX+wlIKA9510yVtgR14A49Ch6g2Ag1bgQ48=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dO/ODg3yDBI8mbZzTRXuOWE5JUbqpoC3azT2L2EXl0iQKIj+9KZEvTgn4j3tkDJK6
+	 xKeAlRMQGIhYtSw/kynkeAsO4N4ETrLrLifvLIdkWusPkEGyBmAxT8oT/jgA/1xu4O
+	 vR5GBWq1Y8fhHhF1z5MmjnZQDoaqfpdXfQUEtIDnUud6wjLfXMLlwWpRxCH8udqRtX
+	 m56rckpvorlpeEFRs/eVO4R+PTgjQH7JiEXlNuDmSPEFBfrGLH0CBG63FT7jn8J6r9
+	 iSfN3m/UjRWhEcWbcLq59nGe2Nnj6lcgLXJqqHTbdw3th5kCPUbRyp33dA4+SjqQhH
+	 ZAdgD9gp37MIg==
+Message-ID: <sashiko-outbox-291320@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/6] dt-bindings: media: dongwoon,dw9719: Add DW9800W
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathesh Velayudan" <123v.mathesh@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261229091725.345469-1-123v.mathesh@gmail.com>
+References: <20261229091725.345469-1-123v.mathesh@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,43 +59,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261228-usb3-phy-driver-v1-1-afedf9d632da@redhat.com>
+Date: Tue, 29 Dec 2026 09:25:18 +0000
 
-On Mon, Dec 28, 2026 at 03:23:12PM +0100, Iker Pedrosa wrote:
-> +  orientation-switch:
-> +    type: boolean
-> +    description:
-> +      Flag the PHY as handler of USB Type-C orientation switching for
-> +      a Type-C connector described by a graph. When set, the driver
-> +      registers with the Type-C switch class.
-> +
-> +  ports:
-> +    $ref: /schemas/graph.yaml#/properties/ports
-> +    maxItems: 1
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: media: unconstrained dongwoon,sac-mode for
+  dongwoon,dw9800w
+- [Low] dt-bindings: media: inaccurate DW9800K/DW9800W description in
+  dw9719 binding
+- [Low] dt-bindings: media: YAML line folding splits digital-to-analog
+  in description
+--
 
-You cannot redefine core properties.
+commit 0d18015e3a5ccca64a8e62463541deefed878041
+Author: Mathesh Velayudan <123v.mathesh@gmail.com>
 
-> +    properties:
-> +      port@0:
-> +        $ref: /schemas/graph.yaml#/properties/port
-> +        description: Output endpoint to the USB Type-C connector
-> +
-> +  pinctrl-0: true
-> +
-> +  pinctrl-names: true
+dt-bindings: media: dongwoon,dw9719: Add DW9800W
 
-Drop both, why do you need them here?
+This commit adds the dongwoon,dw9800w compatible string and updates the
+binding description for the DW9800K and DW9800W VCM drivers.
 
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - "#phy-cells"
-> +  - spacemit,apb-spare
-> +  - spacemit,apmu
+> diff --git a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.=
+yaml b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml
+> index 8e8d62436e0d0..f8aea61784dcf 100644
+> --- a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml
+> +++ b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml
+> @@ -10,10 +10,12 @@ maintainers:
+>    - Andr=C3=A9 Apitzsch <git@apitzsch.eu>
+> =20
+>  description:
+> -  The Dongwoon DW9718S/9719/9761 is a single 10-bit digital-to-analog co=
+nverter
+> -  with 100 mA output current sink capability, designed for linear contro=
+l of
+> -  voice coil motors (VCM) in camera lenses. This chip provides a Smart A=
+ctuator
+> -  Control (SAC) mode intended for driving voice coil lenses in camera mo=
+dules.
+> +  The Dongwoon DW9718S/9719/9761/9800K/9800W is a single 10-bit digital-=
+to-
+> +  analog converter with output current sink capability, designed for lin=
+ear
 
-Best regards,
-Krzysztof
+[Severity: Low]
+Breaking "digital-to-analog" across lines inside a plain YAML scalar
+causes YAML line folding to turn the newline into a space, producing
+"digital-to- analog" in the parsed description.  Wrapping before
+"digital-to-analog" avoids this.
 
+> +  control of voice coil motors (VCM) in camera lenses. These chips provi=
+de a
+> +  Smart Actuator Control (SAC) mode intended for driving voice coil lens=
+es in
+> +  camera modules. The DW9800K/DW9800W are bi-direction VCM drivers that =
+share
+> +  the DW9719 register layout and differ mainly in their default VCM freq=
+uency.
+
+[Severity: Low]
+Is this description (and the commit message) accurate in saying DW9800K
+and DW9800W share the DW9719 register layout?
+
+In drivers/media/i2c/dw9719.c, DW9800K lacks the DW9719_INFO register and
+places a 2-bit SAC field at DW9800K_MODE_SAC_SHIFT (bit 6) with default 1
+and no mode_low_bits.  DW9719 uses a 3-bit SAC field at bit 4 with
+default 4 and mode_low_bits.
+
+DW9800W shares the DW9800K layout and differs from DW9800K in its default
+VCM frequency (0x60 vs 0x10; DW9719 already uses 0x60).
+
+The first sentence also groups DW9800K/DW9800W as output current sink
+DACs, which contradicts calling them bi-direction VCM drivers here.
+
+[ ... ]
+
+> @@ -22,6 +24,7 @@ properties:
+>        - dongwoon,dw9719
+>        - dongwoon,dw9761
+>        - dongwoon,dw9800k
+> +      - dongwoon,dw9800w
+
+[Severity: Medium]
+Should dongwoon,sac-mode be constrained for dongwoon,dw9800w (and
+dongwoon,dw9800k) via allOf?
+
+The top-level property allows values 0 through 7 with default 4, but
+dw9719_power_up() defaults to 1 and shifts sac_mode left by
+DW9800K_MODE_SAC_SHIFT (6) into the 8-bit DW9719_MODE register.
+
+Values 4 through 7 (including the schema's documented default of 4)
+overflow 8 bits and are silently truncated by 1-byte cci_write(),
+programming the wrong mode (for example, 4 << 6 becomes 0x00, selecting
+Direct mode instead of SAC3).
+
+Constraining dongwoon,sac-mode to 0..3 with default 1 for these
+compatibles would match the hardware and driver.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229091725.3454=
+69-1-123v.mathesh@gmail.com?part=3D1
