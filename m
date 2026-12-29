@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798530564;
-	b=QNJXMuBhPhypuT5vwxqGMaMleHW73PjfFLqA7bAY+Qvl5AmJrPVAr5PY3HtUd4CCHaww
-	 dl1JkTY/KStP9uPdlFSq4VCF4s1p4SAbiKS/s7N/YEoCG2/SQBAMmGNoHJwCg+lG4X9/c
-	 WEh2Bw2m5RJEwpdJTXquFhyHSYHFQL6efnQDjD0BIWF/G/h88sa0rGaaOcpgX0vvUY2lj
-	 80eVqP4y9YG7mm4QjhsQGAQqkEGdMggLTRJRJhUVNCvnyC9ZIl8WdHiMZW8BBZVZ8q6GK
-	 vUaBpHVhZ+l+/Eor5fjZAAZRVmHDw4nGDhc154/bT6a+I+5edmNLC/NmBbACP9VKx2A==
+	t=1798531330;
+	b=DVM2zRdOoxYmtO2W7iBdQFalHydE/3VZ934TYkUWtJucgU4GcDocfxsmGWMvb8IEi20F
+	 CWHQ7dnDQ62f/g15touj4+yiIgj8ydqmRNFO7DHhcLld5qHPkptp6fY3f6UcLjgAI1v8I
+	 E+VHPC3xMkxtoKeoGpZgMoI7gV4uihq3mh2RzYsgLEQEjLdK7cG0jzUdc/S16n/T538l3
+	 CMhO8EreqqPo+1TYJj2f7nOPIT5e1GMQ91Ukej7AYqa7NoQwv1b1zZMIA5qjTNm65ROc+
+	 mMdqgQ/dllEA5l1Vl0tljZxV6avvmcw/2cMBGZyhGKJ3LmP6bnpHBqkbKgAk89zZVIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798530564;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=aHBkI1z0UvsHFNdG8twslpQcOYo/f/hFVaGhZb+3qbQ=;
-	b=VwPKXk6qRLPq3GNuAxxFzEGIz/XLGCymtWpq4fhuNG9ABS5OIzDqMwou5oJaipEzuaYH
-	 W+jf4f8yku9NlORBGp3fDm5ty2862rnVetjqvIroBpa3BFEnvvl7z16nPvbtKBbN5DE+V
-	 F3u2eH89hsqKiM/cQvhC670VJgDq999jnqrBApGxCNSZq2tdCFw9QWIU5QaAa9Ly9DUMx
-	 2tCqRKNHnSQR4VJpFUjniLGWuraUzc1BQCqtoMT0Ns9TdPrY1EpMlhx+xF474zSQGzl0t
-	 F8rZR2LpfJvYk0K5rjI5G0aliNb16JIUVcljf86SN2k/Yj50wHfmW2N9gl6KlRHznfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798531330;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sMqWojYVyjkY7OlnVdy/cSE4m8490YURTCG7KNRP684=;
+	b=ll4MVCfUMq8Ie96UvDW3sgaRirII3yZCYfMjtFLEiFHbFfnfpJYNpw6Gk04YjgmdpdFt
+	 29uW5cXXsLuNYDJhhWPruzcmVr7dmpAXvoi7hrc1F/u+btJPvkYpbcWkz7JfVNpfbLBsE
+	 A/T08VExNcDTaQbr8Ng1yZelA0tC9uouHMvxPA6lCGHKkoi6+vYDLFSFBIm6Y9dZvsMFQ
+	 ngc/G9wLX+71KGJx4cmx4uxq1ULDeRHKULaQOrPbsQf1ROBR3Sg5bZENeWF9pcw+Dgqeb
+	 GvS1zfOBNgLFLLUG5rvWZbkeALvmzJiI6QYwcFGUji71sGAhRCzzKqzU1OGPTtT83bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVNVDZHz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mS2V4F1d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBE04606A31F;
-	Tue, 29 Dec 2026 07:49:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4548C606A330
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 08:02:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVNVDZHz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E8B91F000D9;
-	Tue, 29 Dec 2026 07:49:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mS2V4F1d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6D791F000D9;
+	Tue, 29 Dec 2026 08:02:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798530564;
-	bh=aHBkI1z0UvsHFNdG8twslpQcOYo/f/hFVaGhZb+3qbQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eVNVDZHzpFTbYJPJ2+RiamdJJV1wx1Gisby5jvwdUfQw9SXm4gzWOZtjxjl66BEWA
-	 rKOjudr+nWQonQk85hvA7Vd2vkjxG624y1+nle3nIs5Bq6JzAxau7hBzJAiuqpAOFl
-	 cdAGdMuK+DMnVJDvnkUWFNqQI34fejxzEyIslyxUM4sD4uB4UDvknOvx6L18D7AYCC
-	 bRnCIM0LauppQPNRgHhRAVroMxX4t2OtIyu5OHZoLWmnRy/rhMbhZWqF7VSLw2BKGv
-	 ZsqsMYVbO11vao6oR9iEI/kCxCH0+/JQRGgIt8sXu5/xAcSJFqX6ae/DiGObsttUZw
-	 qB8cmNOdZLBfA==
-Message-ID: <sashiko-outbox-291260@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: uvc: expose frame-based buffer size
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Akash Kumar" <akash.kumar@oss.qualcomm.com>
-Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261229073748.821892-1-akash.kumar@oss.qualcomm.com>
-References: <20261229073748.821892-1-akash.kumar@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798531329;
+	bh=sMqWojYVyjkY7OlnVdy/cSE4m8490YURTCG7KNRP684=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mS2V4F1daMj8MNDMG4lXXce42UOyI+uxxf64NnVLt8GE3i/CYk8uoRQWRzJkwlM3A
+	 ppnpn1UJDKwHVEmWy104tcvxZIKSZlH7h3di8l8sPx5XbGP1QpQlJurAG0MxUELNQH
+	 1oXEuM0R+Rmkn3PEmyr7u5qAhPaGzrlt0FhJ4QaSCkBcNxCugauNGM0KPUe3OXwZ7v
+	 ZeIgZzY59+AdtOwuYbq0pH1NULp1/kJAPRoLqGS5n4DXE6CQrjSChVPLJ4IEw2DYz3
+	 t7qIcbtxXz8LUTqXjqGwb0+tka9OxikzvGYmur2cKf3v/lp9Ur16nZlV7+GASWtM6y
+	 94MMTKaPl1AAw==
+Date: Tue, 29 Dec 2026 09:02:05 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Brad Fitzpatrick <brad@danga.com>
+Cc: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
+	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Damon Ding <damon.ding@rock-chips.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org, 
+	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v3 2/3] dt-bindings: arm: rockchip: add NanoPi R3S-LTS
+ board
+Message-ID: <20261229-shapeless-eagle-of-swiftness-0219ab@quoll>
+References: <20261228-bradfitz-vop2-endpoint-interface-id-v3-0-71187a4b0368@danga.com>
+ <20261228-bradfitz-vop2-endpoint-interface-id-v3-2-71187a4b0368@danga.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,84 +65,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 07:49:23 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261228-bradfitz-vop2-endpoint-interface-id-v3-2-71187a4b0368@danga.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] usb: gadget: uvc: non-spec dwMaxVideoFrameBufferSize exposed
-  for framebased
-- [Low] usb: gadget: uvc: missing ABI doc and inaccurate commit message
-  for new attr
-- [Low] usb: gadget: uvc: missing Fixes trailer for commit 7b5a58952fc3
---
+On Mon, Dec 28, 2026 at 10:25:49PM +0000, Brad Fitzpatrick wrote:
+> The LTS revision of the NanoPi R3S is distinct hardware from the original
+> (FriendlyELEC's comparison shows it gained an HDMI output, a speaker
+> interface, and a third button), so it gets its own board compatible
+> for the upcoming board dts.
+> 
+> Signed-off-by: Brad Fitzpatrick <brad@danga.com>
+> ---
 
-commit 9f116b4aa098b3c3689c2ebdd0f03bca539bccd1
-Author: Akash Kumar <akash.kumar@oss.qualcomm.com>
+<form letter>
+This is a friendly reminder during the review process.
 
-> usb: gadget: uvc: expose frame-based buffer size
->
-> - Issue: The frame-based configfs group omits the existing
->   dwMaxVideoFrameBufferSize attribute. The platform usb scripts cannot
->   configure 4K framebased formats(eg. H.264).
->   The kernel keeps its 460800-byte default, and userspace applications
->   rejects larger encoded frames.
-> - Solution: Add the existing frame-buffer-size attribute to the
->   frame-based attribute list. No new ABI or store handler is
->   introduced.
+It looks like you received a tag and forgot to add it.
 
-[Severity: Low]
-Is the claim that no new ABI is introduced accurate?  Adding
-uvcg_frame_attr_dw_max_video_frame_buffer_size to uvcg_frame_attrs2 creates
-a new userspace configfs file,
-streaming/framebased/<name>/<name>/dwMaxVideoFrameBufferSize.
+If you do not know the process, here is a short explanation:
+Please add Acked-by/Reviewed-by/Tested-by tags when posting new
+versions of patchset, under or above your Signed-off-by tag, unless
+patch changed significantly (e.g. new properties added to the DT
+bindings). Tag is "received", when provided in a message replied to you
+on the mailing list. Tools like b4 can help here. However, there's no
+need to repost patches *only* to add the tags. The upstream maintainer
+will do that for tags received on the version they apply.
 
-If this attribute is kept, Documentation/ABI/testing/configfs-usb-gadget-uvc
-also needs an update to document dwMaxVideoFrameBufferSize and its
-V4L2-only semantics.
+Please read:
+https://elixir.bootlin.com/linux/v6.12-rc3/source/Documentation/process/submitting-patches.rst#L577
 
-> Signed-off-by: Akash Kumar <akash.kumar@oss.qualcomm.com>
+If a tag was not added on purpose, please state in the patch changelog
+or cover letter why and what changed.
+</form letter>
 
-[Severity: Low]
-This looks like a bug fix for the 460800-byte frame-based buffer size limit.
-Should it include:
+Best regards,
+Krzysztof
 
-  Fixes: 7b5a58952fc3 ("usb: gadget: uvc: configfs: Add frame-based frame f=
-ormat support")
-
-> diff --git a/drivers/usb/gadget/function/uvc_configfs.c b/drivers/usb/gad=
-get/function/uvc_configfs.c
-> index 8a54a227a770a..86eea062a7048 100644
-> --- a/drivers/usb/gadget/function/uvc_configfs.c
-> +++ b/drivers/usb/gadget/function/uvc_configfs.c
-> @@ -2022,6 +2022,7 @@ static const struct configfs_attribute *const uvcg_=
-frame_attrs2[] =3D {
->  	&uvcg_frame_attr_w_height,
->  	&uvcg_frame_attr_dw_min_bit_rate,
->  	&uvcg_frame_attr_dw_max_bit_rate,
-> +	&uvcg_frame_attr_dw_max_video_frame_buffer_size,
->  	&uvcg_frame_attr_dw_default_frame_interval,
->  	&uvcg_frame_attr_dw_frame_interval,
->  	&uvcg_frame_attr_dw_bytes_perline,
-
-[Severity: Medium]
-Should dwMaxVideoFrameBufferSize be exposed in the frame-based configfs
-group when the UVC Frame-Based Video Frame Descriptor has no such field?
-
-struct uvc_frame_framebased omits dwMaxVideoFrameBufferSize, and
-__uvcg_copy_framebased_desc() never puts dw_max_video_frame_buffer_size on
-the USB wire.  Exposing it creates a permanent configfs ABI attribute for a
-nonexistent descriptor field, while setups that omit it stay stuck at 46080=
-0.
-
-The 460800-byte cap comes from uvc_get_frame_size() in uvc_v4l2.c, where
-uvc_v4l2_get_bytesperline() returns 0 for UVCG_FRAMEBASED and
-uvc_v4l2_try_format() unconditionally overwrites fmt->fmt.pix.sizeimage.
-
-Fixing frame-based sizing in uvc_v4l2.c (using dwBytesPerLine * w_height
-for fixed-size formats and letting VIDIOC_TRY_FMT/VIDIOC_S_FMT negotiate
-sizeimage for variable-size formats) avoids adding a non-spec configfs
-attribute.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229073748.8218=
-92-1-akash.kumar@oss.qualcomm.com?part=3D1
