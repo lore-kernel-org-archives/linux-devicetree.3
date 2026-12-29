@@ -1,101 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798552326;
-	b=bWX0KgMzmcLYRCbapK/gFqdUV21D+lYn/WrHJ3zn8atHqmFXE3UmFbcz6blu+ngzUAHf
-	 Aj+Mro93rNfQX6uQ6P72nXzSNUO2fumoBFK9v51HMQI9rPdgH0slKHl3h8oXSv4p/Rk+V
-	 py6iIMMGM/PKSvI6YIU+jOdlhZZdLoTtLJV/SaVtQ6XilEpaoJvRbpX6/UNcygfzEat0G
-	 KwTLy2uYdPQJzsMxflx7TDpiN3G9GTVoF5WlzwIvIBbZlp6QECJyOPqo+T5xpNEzH7eUF
-	 2kR04irykVjVjkUaG4+FVnT30NjUvWLPzz72X7Yuhb11gQNX1XavLOTu+wbbxnBV55g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798552326;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zwKjRfCZ00QPmQ8tozh3m8nxDBpqZpWQWcMtW7q31qk=;
-	b=eJ02ZDXV9mJLv+5C4dQYipeS/GUa3f8isMrl8HsQwxBKM3somfx3erDcop0KqYnf6rQ9
-	 7wLQcqz59KvojWYx3VoD16D1IzhBuLOc8crIzHfwWqId9FkMsrfoVfxDMiX3NBbTb6pSh
-	 VhrNNhq6hr8B7pei1g5HKOIniI51u76BU8uI+K7354F1BOwG4ITXhvYDhbV34yOKamEBQ
-	 RRouePB0mIhkErm/xXzSqZ5B9nkjx/4x8wwnQv+xW1XCRZkguhNi1lDw/gv6ahdRqsXmN
-	 i5r3MeZcOhrIHWIJu01u/E1ieJ0udiFTzaDdgVWA2bCV+45Bl+K3CcX6wNXmDhjZZoA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ffroot.co.za;
-	spf=pass smtp.mailfrom=ffroot.co.za;
-	dkim=pass header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cLDbGE89;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798552821;
+	b=LW/V6o5rEolHqScuT/ceo9O0ZqZocQMYoc5jz6GgJ935JpLuxNpddL2664KndAZoQduL
+	 a42FtBEvwn8OsGfW2fYd0HvSyFfjw03/w23topGpEe46djNLHmWQzgm973oz2QqjtR9nK
+	 G4cq3XHQ93Llbm865RLLs+ZOXe9G/5JqWYW59Y2LFLb+BiHfIRYiYDRwmYUjsX2Q3mZLA
+	 D842r2MFf20TkMDfRzoI21hPV+tCJtoMEMHxOq7Bzn5DSJEfn30vRiosTe/ySDkCsv5am
+	 alcUkGoI9dHzpDfM+HgVv3buGH6s9OdnsgFYs6AdFZAuEZ1bFIeyrlk2C70jGc1MMMQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798552821;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=a0IzY2+Xyu7H6E4Al9nt3A9T4GfsPasOKS+cuYCUqGc=;
+	b=tM6QWRkpTPIv9+GCz0U1gCB95YYDV3iBMYLE7XeJLsUBwuMLjFmUXwTujtqLFQiVr4Ls
+	 FXUD1/r+xDkuWo3wTydmxBmtnC8FqSEznssq7E+osz0uq4701i2gGoWu+BYN7SORKCHwN
+	 RoLkUFTYKxtgcB3d0u1NpytZjBz456di8O14lXXQC8l/lHl5OvmPkNalmWvUJvre9Vpdb
+	 4KXrE9GrhLdxVmk28Y6s6VajYr9vZIhnhi8OZNytP+CEp4SYfBBOZEMdV5AgoNaIt0ddh
+	 0fMWq+88TMAh6OaUIfON3JFqZFZaGGNKQf+FWPs8Ai9pauqi4sHCTW7WWHXHlJ/+qyA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goldelico.com;
+	spf=pass smtp.mailfrom=goldelico.com;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=afn6wbcW;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="xM6CA/lh";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.169
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [81.169.146.169])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C956606A335
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 13:52:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C956606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ffroot.co.za
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ffroot.co.za
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED1D606A335;
+	Tue, 29 Dec 2026 14:00:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BED1D606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ffroot-co-za.20260707.gappssmtp.com header.i=@ffroot-co-za.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cLDbGE89
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38ab58f2d41so14835248eec.0
-        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 05:52:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ffroot-co-za.20260707.gappssmtp.com; s=20260707; t=1798552325; x=1799157125; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zwKjRfCZ00QPmQ8tozh3m8nxDBpqZpWQWcMtW7q31qk=;
-        b=cLDbGE895ya/13iOxBxQbXi0CBRial3E3nEX/YcoF8XSvqzG1fG2MroJPwEX3MQEC0
-         mceEJjFT2CuKpR0/gWvCs/LxJQX9E9lxk93nZ1mrE9haI0BesAGezTSMtpAb8DC/NKoM
-         OCepPB438wlg8ukDaVPAW2ImewuSLmpPzkIDBSwVoxWAK4/GOvil++tgL4+6TVgBh7dG
-         FGV0EfT6ydV+bJFXduC2sb8ynMCH61Upord78gG/UVihmLVp1BKwjYnmC0o/tRaaCy12
-         /tK3RKcyRptSYyenxgkXLvsMm7JnFda1Io6KaJ8444Bs0nzVN2Ri5K8xsAOaNWB0DHgq
-         4TLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798552325; x=1799157125;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zwKjRfCZ00QPmQ8tozh3m8nxDBpqZpWQWcMtW7q31qk=;
-        b=ahqSv7dajgtcpM54XbpeZsspA33Y8pVcFneayIK+PqmLN46607iKOozBIh5TZO6/bj
-         ftrA5NXko8LwyHRH0eYRZBG6T6XMZQhFQ5Lg+nAI6RIjAxlLSV6vBA5BqAcRcIqeHb8L
-         MRpk5mS5YxmAWWYc+v6YNTqZRIyc4BEQ2R/j8Lcm1FOJ+S2oz1+6i2tJdNOKkvJpkx5R
-         csumDrk7MjH1aOy5CrHLmyguPzGrg4FeER8bF1UWtmcjEfl19wXxbzft2PKe7qKnIb2e
-         Cod3zhd+Q+bo5EIWxkaFBgaNnK3R4sVA4qA8ibk0jRaa/BTOZkMVDuSj+vbRNBcoa6ap
-         xFCA==
-X-Forwarded-Encrypted: i=1; AL+hErHG0RQOsU3zAj0xQHCM3lZVJEJ9TasyRz9N0ZuSXmI/lvi4odNuJ9J+gow0oNjgAEuqKWfeikYGgc98@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8zKYz7VkBvK1yrz/UDI/MrQStM4UQCeDlMZviKZxaHMm9yYxb
-	I7XtcXGn3qRN8D7OMhfmQkxUO06wJ1sAMFFxNZMFpg5UJCkAHODGvHBVkj/45ChPsAU=
-X-Gm-Gg: AZFdTZeKNfXe815VeBq9ZZoE3S5bwE66R5jdSyWuRvGnNKDhhZVYeBWvzNdB/bozR4x
-	7qVmaGFoPrOElEHicF9bVhUdk2dhpTIX9TTjbsVW0FNLL7oJX7ULjA4K34zTJNgOa9dRvlBPxCc
-	xJ7BhHbEqi/vwgfUJNxEUyWHLtOI/PC+BM6jC2BYBEnU8COWFIQJANoSiI+Vj9CqRZs7zAIfWpO
-	+FZQrYiJ+01UZFFUMtVZ45XYvBB6kg3ROiyyetzGB6pGWyhy2Iax5B4HC+sPNC4EuXpOGWPb57e
-	M6DK/LUJG+YYR8aajIB1Aa4xi7kH/q+zxcvmQsWFK8KYxuZcfahXRGl95+IajphcHs67BReIgPV
-	YJFu9VEBdBCQ2jgLD8ALsVqPmBCjv4zdfUk4altIB9eSdJxCTWeHfIpPhInj1Rrx2KkUg12m+DP
-	rqpuo8wd6Mnc5g1G+Z29JbXdSj+F2pBPA/8/MwTDDilTD30oJlihD+KHUaCRFeY0/chtfR4T/ti
-	PmbPRbQe0hIPO/Ii7OpN+ZuxsSojJ+jWVetO1pOilQi2SyCeIHH5iWVpg2XplaaXM1onx0pR+rE
-	wF5uomje1fazTa9Uq/LibIpctZ+9zcjFNAa4qCVG/D5pPWcsWFpTlg2qFMmBp0o5Z1VW3Dfb17u
-	5AF5NIF1P+no0UyD1vbt0GbTngg==
-X-Received: by 2002:a05:7300:541:b0:38a:b962:e631 with SMTP id 5a478bee46e88-38b2796e5c4mr33445647eec.28.1798552325320;
-        Tue, 29 Dec 2026 05:52:05 -0800 (PST)
-Received: from localhost ([102.33.165.38])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm63428700eec.28.2026.12.29.05.51.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 05:52:05 -0800 (PST)
-From: Andrew Gaylard <ag@ffroot.co.za>
-To: Qin Jian <qinjian@cqplus1.com>,
-	Qin Jian <qinjian@sunmedia.com.cn>,
-	soc@kernel.org
-Cc: Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=afn6wbcW;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=xM6CA/lh
+ARC-Seal: i=1; a=rsa-sha256; t=1798552804; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=BRR/s7hKZyyxs1i3IKHwWAtj7tKHEBtEHKwA6Jy8YDXp10TpzlVObO/wrz9DQGTtb5
+    SQt1KKS+qNQoI6LJmk08yWJI36Iv3X1/pESyAL3xOzht6ecDw2uqJRq9vmIeQaNx/a7R
+    VMe0gS7n3ICup+rk3gJe6DdRcQt97mZruFWuq6iKtYpIOQdjpR0BYM+bJszpUr6AsgNl
+    sm3EQ/js9hqMFXejvn5xF2Mw4sohp/z29qSdlYTgUTTqSex/stZMlCCsj3uYgK0bWcdN
+    bW/IoYsom/jqqhlkRgKFhJlH15iLvuxCuQaPXQ9lkOqV53LP9CITTkPYN7HgXkrljMIj
+    x6rw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1798552804;
+    s=strato-dkim-0002; d=strato.com;
+    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
+    From:Subject:Sender;
+    bh=a0IzY2+Xyu7H6E4Al9nt3A9T4GfsPasOKS+cuYCUqGc=;
+    b=PLzJcojaEpiKZAxiuzbxTgMnHtUstE7oJyCR4C9f0PBhSw49cZvkLybVs8geaMcKIE
+    7VzVqy2sW7uhQ4VeWLO0QxbWMZlpZlL21X87zhdG/++ZisJCsVa+s3kGNSsGVDZClVvh
+    6Lwe0HhaJS8urZiZYtumrTqNcfLE37DMuVATd47RsN9PaGBy1C2fxdE3zTHZh0+Uj2kM
+    PYwZ53pyhc9nBnbSv9Q/qXKXJ/K92CV2uXorHJhq/dDBr6MH2UdTYrJqdVJ/NXD38t+l
+    nt7QNcKye5IhVktCz+d5qTEy2WmiaFV0vcmxPR3jc/CgCyGEfj5MLoFg9QSJyIwe4Txx
+    nCDQ==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo02
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1798552804;
+    s=strato-dkim-0002; d=goldelico.com;
+    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
+    From:Subject:Sender;
+    bh=a0IzY2+Xyu7H6E4Al9nt3A9T4GfsPasOKS+cuYCUqGc=;
+    b=afn6wbcWu2JttueVUS7Mw9VHD3P/MTuicRrgTZpyH4F080uYool3vrsq97mrWb8tTZ
+    sA9K0ES+eIko0Jz5DFbysn2x/M+ln/6CsJzxdyJw7C7KcWeJqnuK5tUTmbCNeplkqhHs
+    aofP1EkRQJmoCLgCE27LZgSuGQIEOyJPWZjfS4k/6X0aXMz/bcJ18fQvNcCs1luUVNss
+    37yC16OxArfl4WDrMvCdMChWEtr1cDvo7ZOWNlBRprmNoVid9H0Gl4NX2zYWEfFlG51F
+    mQzpLa6lEByNW0gL+zQ01Ln58KMLjRkeUDCEeAR1JNnJSpknyYYS4ZpuamQrzUnS/bMz
+    MztQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1798552804;
+    s=strato-dkim-0003; d=goldelico.com;
+    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
+    From:Subject:Sender;
+    bh=a0IzY2+Xyu7H6E4Al9nt3A9T4GfsPasOKS+cuYCUqGc=;
+    b=xM6CA/lhB6fjbsC4vCqLXNCDf6lrucCQM+QxBGkn7kuTEZeiCYwYQnYTb43K1p9Nuw
+    sDQAVeJioqz2dxUvLDCg==
+X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrQjJoIz8iNe8CKH4TnbbHXqbn6HKUkBilNjYdb"
+Received: from 088fdaf6-6098-4e36-94e2-bde39a2839c8.fritz.box
+    by smtp.strato.de (RZmta 55.6.9 AUTH)
+    with ESMTPSA id Qd712a2BTE04M1J
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Tue, 29 Dec 2026 15:00:04 +0100 (CET)
+From: "H. Nikolaus Schaller" <hns@goldelico.com>
+To: Paul Cercueil <paul@crapouillou.net>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	linux-arm-kernel@lists.infradead.org,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-mips@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	Andrew Gaylard <ag@ffroot.co.za>
-Subject: [PATCH v8 6/6] ARM: configs: sp7021: fix defaults and enable existing device drivers
-Date: Tue, 29 Dec 2026 15:51:07 +0200
-Message-ID: <20261229135107.209293-7-ag@ffroot.co.za>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261229135107.209293-1-ag@ffroot.co.za>
-References: <20261229135107.209293-1-ag@ffroot.co.za>
+	letux-kernel@openphoenux.org,
+	"H. Nikolaus Schaller" <hns@goldelico.com>
+Subject: [PATCH v2 2/2] clk: ingenic: jz4780: fix indentation of constants
+Date: Tue, 29 Dec 2026 15:00:02 +0100
+Message-ID: <1fc4f4c8513939ef7b90231ad66b4378c0dc0348.1798552801.git.hns@goldelico.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <cover.1798552801.git.hns@goldelico.com>
+References: <cover.1798552801.git.hns@goldelico.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,121 +112,130 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
 
-The LTPP3G2 is based on a SP7021 and has a Cortex-A7 CPU, Ethernet,
-eMMC, SPI, EEPROM via I2C via GPIO, watchdog, RTC, NVMEM, LEDs, and a
-buzzer driven by PWM.
+https://elixir.bootlin.com/linux/v7.4/source/drivers/clk/ingenic/jz4780-cgu.c
 
-Apply these settings:
-- ARM_ERRATA_814220=y   # needed for Cortex-A7
-- CGROUPS=y
-  CGROUP_SCHED=y
-  MEMCG=y
-  NET=y
-  UNIX=y
-  INET=y
-  NETDEVICES=y
-  SECURITY=y
-  SECURITY_NETWORK=y    # needed to boot the shipped rootfs
+and
 
-Enable these drivers:
-- SP7021_EMAC
-- SPI_SUNPLUS_SP7021
-- I2C_GPIO
-- EEPROM_AT24
-- MMC_SUNPLUS
-- SUNPLUS_WATCHDOG
-- RTC_DRV_SUNPLUS
-- NVMEM_SUNPLUS_OCOTP
-- LEDS_GPIO
-- PWM_SUNPLUS
-- INPUT_PWM_BEEPER
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/clk/ingenic/jz4780-cgu.c
 
-Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
+show different alignment of constants for jz4780.
+
+I've checked the actual source using 8-character tab stops, as specified by
+the Linux kernel coding style:
+
+git show v7.4:drivers/clk/ingenic/jz4780-cgu.c | expand -t 8 | \
+	awk '/^#define / { match($0, /^#define[[:space:]]+[^[:space:]]+[[:space:]]+/); printf "%2d %s\n", RLENGTH + 1, $0 }'
+
+This reports that most values in upstream code start at column 41, whereas
+some start at column 33 or 49.
+
+I.e. the indentation of constants for jz4780-cgu should be fixed in source
+code.
+
+The patch adds the missing or removes extra tabs so that all 75 clock IDs
+are consistently aligned at column 41.
+
+So the misalignment is present in the upstream source, independently of how
+web frontends or text editors render it, and should be fixed.
+
+No functional change.
+
+Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
 ---
- arch/arm/configs/sp7021_defconfig | 34 +++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
 
-diff --git a/arch/arm/configs/sp7021_defconfig b/arch/arm/configs/sp7021_defconfig
-index ec723401b440..18e258eec525 100644
---- a/arch/arm/configs/sp7021_defconfig
-+++ b/arch/arm/configs/sp7021_defconfig
-@@ -5,6 +5,9 @@ CONFIG_PREEMPT=y
- CONFIG_IKCONFIG=y
- CONFIG_IKCONFIG_PROC=y
- CONFIG_LOG_BUF_SHIFT=14
-+CONFIG_CGROUPS=y
-+CONFIG_MEMCG=y
-+CONFIG_CGROUP_SCHED=y
- # CONFIG_RD_GZIP is not set
- # CONFIG_RD_BZIP2 is not set
- # CONFIG_RD_LZMA is not set
-@@ -15,6 +18,7 @@ CONFIG_CC_OPTIMIZE_FOR_SIZE=y
- CONFIG_PERF_EVENTS=y
- CONFIG_ARCH_SUNPLUS=y
- # CONFIG_VDSO is not set
-+CONFIG_ARM_ERRATA_814220=y
- CONFIG_SMP=y
- CONFIG_THUMB2_KERNEL=y
- CONFIG_ARCH_FORCE_MAX_ORDER=11
-@@ -24,20 +28,48 @@ CONFIG_MODULES=y
- CONFIG_MODULE_UNLOAD=y
- CONFIG_MODVERSIONS=y
- # CONFIG_CORE_DUMP_DEFAULT_ELF_HEADERS is not set
-+CONFIG_NET=y
-+CONFIG_UNIX=y
-+CONFIG_INET=y
- CONFIG_UEVENT_HELPER=y
- CONFIG_UEVENT_HELPER_PATH="/sbin/hotplug"
- CONFIG_DEVTMPFS=y
- CONFIG_DEVTMPFS_MOUNT=y
- CONFIG_BLK_DEV_LOOP=y
-+CONFIG_NETDEVICES=y
-+CONFIG_SP7021_EMAC=y
- CONFIG_INPUT_SPARSEKMAP=y
- CONFIG_INPUT_EVDEV=y
- # CONFIG_INPUT_KEYBOARD is not set
- # CONFIG_INPUT_MOUSE is not set
-+CONFIG_INPUT_MISC=y
-+CONFIG_INPUT_PWM_BEEPER=y
- # CONFIG_LEGACY_PTYS is not set
- # CONFIG_HW_RANDOM is not set
-+CONFIG_I2C=y
-+CONFIG_I2C_CHARDEV=y
-+CONFIG_I2C_GPIO=y
-+CONFIG_SPI=y
-+CONFIG_SPI_SUNPLUS_SP7021=y
- # CONFIG_HWMON is not set
-+CONFIG_WATCHDOG=y
-+CONFIG_WATCHDOG_SYSFS=y
-+CONFIG_SUNPLUS_WATCHDOG=y
-+CONFIG_MMC=y
-+CONFIG_MMC_SUNPLUS=y
-+CONFIG_NEW_LEDS=y
-+CONFIG_LEDS_CLASS=y
-+CONFIG_LEDS_GPIO=y
-+CONFIG_LEDS_TRIGGERS=y
-+CONFIG_LEDS_TRIGGER_HEARTBEAT=y
-+CONFIG_RTC_CLASS=y
-+CONFIG_RTC_DRV_SUNPLUS=y
- # CONFIG_IOMMU_SUPPORT is not set
-+CONFIG_PWM=y
-+CONFIG_PWM_SUNPLUS=y
- CONFIG_RESET_CONTROLLER=y
-+CONFIG_EEPROM_AT24=y
-+CONFIG_NVMEM_SUNPLUS_OCOTP=y
- CONFIG_EXT4_FS=y
- # CONFIG_DNOTIFY is not set
- CONFIG_FANOTIFY=y
-@@ -51,6 +83,8 @@ CONFIG_NLS_CODEPAGE_437=y
- CONFIG_NLS_ASCII=y
- CONFIG_NLS_ISO8859_1=y
- CONFIG_NLS_UTF8=y
-+CONFIG_SECURITY=y
-+CONFIG_SECURITY_NETWORK=y
- CONFIG_PRINTK_TIME=y
- CONFIG_DYNAMIC_DEBUG=y
- CONFIG_MAGIC_SYSRQ=y
+Notes:
+    Changes in V2:
+    - added a detailled commit description
+
+ drivers/clk/ingenic/jz4780-cgu.c | 50 ++++++++++++++++----------------
+ 1 file changed, 25 insertions(+), 25 deletions(-)
+
+diff --git a/drivers/clk/ingenic/jz4780-cgu.c b/drivers/clk/ingenic/jz4780-cgu.c
+index 1e88aef7ac0f3..7fda387848947 100644
+--- a/drivers/clk/ingenic/jz4780-cgu.c
++++ b/drivers/clk/ingenic/jz4780-cgu.c
+@@ -19,8 +19,8 @@
+ #include "pm.h"
+ 
+ /* CGU register offsets */
+-#define CGU_REG_CLOCKCONTROL	0x00
+-#define CGU_REG_LCR				0x04
++#define CGU_REG_CLOCKCONTROL		0x00
++#define CGU_REG_LCR			0x04
+ #define CGU_REG_APLL			0x10
+ #define CGU_REG_MPLL			0x14
+ #define CGU_REG_EPLL			0x18
+@@ -55,31 +55,31 @@
+ 
+ /* bits within the USBPCR register */
+ #define USBPCR_USB_MODE			BIT(31)
+-#define USBPCR_IDPULLUP_MASK	(0x3 << 28)
++#define USBPCR_IDPULLUP_MASK		(0x3 << 28)
+ #define USBPCR_COMMONONN		BIT(25)
+ #define USBPCR_VBUSVLDEXT		BIT(24)
+-#define USBPCR_VBUSVLDEXTSEL	BIT(23)
+-#define USBPCR_POR				BIT(22)
++#define USBPCR_VBUSVLDEXTSEL		BIT(23)
++#define USBPCR_POR			BIT(22)
+ #define USBPCR_SIDDQ			BIT(21)
+ #define USBPCR_OTG_DISABLE		BIT(20)
+-#define USBPCR_COMPDISTUNE_MASK	(0x7 << 17)
++#define USBPCR_COMPDISTUNE_MASK		(0x7 << 17)
+ #define USBPCR_OTGTUNE_MASK		(0x7 << 14)
+-#define USBPCR_SQRXTUNE_MASK	(0x7 << 11)
+-#define USBPCR_TXFSLSTUNE_MASK	(0xf << 7)
+-#define USBPCR_TXPREEMPHTUNE	BIT(6)
+-#define USBPCR_TXHSXVTUNE_MASK	(0x3 << 4)
+-#define USBPCR_TXVREFTUNE_MASK	0xf
++#define USBPCR_SQRXTUNE_MASK		(0x7 << 11)
++#define USBPCR_TXFSLSTUNE_MASK		(0xf << 7)
++#define USBPCR_TXPREEMPHTUNE		BIT(6)
++#define USBPCR_TXHSXVTUNE_MASK		(0x3 << 4)
++#define USBPCR_TXVREFTUNE_MASK		0xf
+ 
+ /* bits within the USBPCR1 register */
+-#define USBPCR1_REFCLKSEL_SHIFT	26
+-#define USBPCR1_REFCLKSEL_MASK	(0x3 << USBPCR1_REFCLKSEL_SHIFT)
+-#define USBPCR1_REFCLKSEL_CORE	(0x2 << USBPCR1_REFCLKSEL_SHIFT)
+-#define USBPCR1_REFCLKDIV_SHIFT	24
+-#define USBPCR1_REFCLKDIV_MASK	(0x3 << USBPCR1_REFCLKDIV_SHIFT)
+-#define USBPCR1_REFCLKDIV_19_2	(0x3 << USBPCR1_REFCLKDIV_SHIFT)
+-#define USBPCR1_REFCLKDIV_48	(0x2 << USBPCR1_REFCLKDIV_SHIFT)
+-#define USBPCR1_REFCLKDIV_24	(0x1 << USBPCR1_REFCLKDIV_SHIFT)
+-#define USBPCR1_REFCLKDIV_12	(0x0 << USBPCR1_REFCLKDIV_SHIFT)
++#define USBPCR1_REFCLKSEL_SHIFT		26
++#define USBPCR1_REFCLKSEL_MASK		(0x3 << USBPCR1_REFCLKSEL_SHIFT)
++#define USBPCR1_REFCLKSEL_CORE		(0x2 << USBPCR1_REFCLKSEL_SHIFT)
++#define USBPCR1_REFCLKDIV_SHIFT		24
++#define USBPCR1_REFCLKDIV_MASK		(0x3 << USBPCR1_REFCLKDIV_SHIFT)
++#define USBPCR1_REFCLKDIV_19_2		(0x3 << USBPCR1_REFCLKDIV_SHIFT)
++#define USBPCR1_REFCLKDIV_48		(0x2 << USBPCR1_REFCLKDIV_SHIFT)
++#define USBPCR1_REFCLKDIV_24		(0x1 << USBPCR1_REFCLKDIV_SHIFT)
++#define USBPCR1_REFCLKDIV_12		(0x0 << USBPCR1_REFCLKDIV_SHIFT)
+ #define USBPCR1_USB_SEL			BIT(28)
+ #define USBPCR1_WORD_IF0		BIT(19)
+ #define USBPCR1_WORD_IF1		BIT(18)
+@@ -89,13 +89,13 @@
+ #define USBRDT_USBRDT_MASK		0x7fffff
+ 
+ /* bits within the USBVBFIL register */
+-#define USBVBFIL_IDDIGFIL_SHIFT	16
+-#define USBVBFIL_IDDIGFIL_MASK	(0xffff << USBVBFIL_IDDIGFIL_SHIFT)
+-#define USBVBFIL_USBVBFIL_MASK	(0xffff)
++#define USBVBFIL_IDDIGFIL_SHIFT		16
++#define USBVBFIL_IDDIGFIL_MASK		(0xffff << USBVBFIL_IDDIGFIL_SHIFT)
++#define USBVBFIL_USBVBFIL_MASK		(0xffff)
+ 
+ /* bits within the LCR register */
+-#define LCR_PD_SCPU				BIT(31)
+-#define LCR_SCPUS				BIT(27)
++#define LCR_PD_SCPU			BIT(31)
++#define LCR_SCPUS			BIT(27)
+ 
+ /* bits within the CLKGR1 register */
+ #define CLKGR1_CORE1			BIT(15)
 -- 
-2.53.0
+2.56.0
 
