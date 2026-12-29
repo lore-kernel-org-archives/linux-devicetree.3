@@ -1,111 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528074;
-	b=IPCTUVV/zbSkZjETI0LEb6PEP8OVpPGRVVltGI8ffO035m6qGpZotnOZ/XCcbzXvc7Hw
-	 i++Gcsml6F6FW9RZ5/geS2mhTatFYq0PJKxEVsUwBWq3/TPqwiiMmcchm9TJAbg3Nndf7
-	 0vwhAWhArTLu/8ZDiXFPbOvPDbaTYZ22+qz5JEtojyCW5K0fNkAWcEf/cZBk6wEM3rfNo
-	 SohaMTt9rsesB2RmoHTE7SO1XGazTcgOR8v0FPsCoquIBSEhTU2KufNs7suPV9/q0SDLc
-	 soOn2Hup2REP2vHwKX1mq7U7zPSPuUh51mLvPdxBk7Seh6izCV3EoTv5GSKMBRGq6pQ==
+	t=1798528077;
+	b=oZoJjQpSxJ4jYZuX7GbTb1jUs2FOlyNUve5SAeQ+Aaes7Dibws5IcPsV+pHSyk2ndn0h
+	 5yCW3ZtxNRlGrP+3X/A36rwAtAc3EJMoMwbHlCA4QfKsRbnLq2qFN0K7Qm9Px7dAeRpMV
+	 6l7WXD3IzPmsJRGOKsu95I3pjTStwk6EWpJkEcyxoyZNhPujV3/7S22GsCYumbBf+qWWw
+	 J5lLHka/b/0zVu3VgaDvYSNC6mw1uo0L7K4+N9K4OeKDBGY23FSM1bvDeyxK3kh3PfnnS
+	 2RK71GR9tE2ZxLlFtfYgim/WSbth0obZrCNkYQAa7VYTCIQkb36GOkCo611bgzpRhYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798528077;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=bb5H9czMF06T+JoMi+nkubNefFkfI2B6oQb+3v/sERw=;
-	b=lETUwMFSKxy0MradG6lM+sCd1VafTIoulnSnVDPvSXGfjUaop4Mg//bedKjWKPlg4+fJ
-	 T4XN2HZphj/hrcZVzm1mpo+NtXmiExgUxbtOVZjHvpJv6+bF3RoOSy+B3uo9KhngxHZMR
-	 aoaWDzijD5fySYw5xyyPs+AE0TZx+GHhyyqlU//VFfEB+rzkELhOkOz1RI1gQx6D3uA85
-	 WjNtd7f5WGnySpdqcW7ny6WwlgQnomgBtkSHjYxVtl4U9nfmniAiRs8wwc67tQiMVNm2U
-	 KVh/UNZus8FasBHiEWXQG+zxEK3hmvFx6v1911pYHA4uyh54jxWIG5h3H76tA6s1wrw==
+	bh=924SAd4FKtA9JQeJ1+3a6Y5ikkCedTLY66tLq3vvWdw=;
+	b=D2V0rsbM2bNr9DaKK8LKXe47p23De3e5oo26htfVp+gy4m4z+86uec0eCwG0WYrFxeHm
+	 1+zzQEkiwn4QMK+W4fS7dxrq5LVpWKx75n1kLNnieXZFbTmEAg9L8jr4Ix/Nc0ojja8wg
+	 gRuMToZ6/Wm3SVU4vY2v7gZ3aHOkCP7JFolw8ThdHSDioxU9vGqqqKDVfSMrBg3UA3/Lk
+	 DN9cGsmI8vjjrCd/KETTsEJZdTjU6C926U11htk6NoTJPAW0BGHwu2Yag6yII7d3WHF2F
+	 Zv00iokgp0Q/hovxa7ejzO+0WnXkKCjU8FwjLYJS8iZt6jU+qJnphfvGkbJZmz/LMWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PYcJgVAZ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g5EyiXoM;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KXmcYoG8;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GOOU1kmN;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76246606A335
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 07:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76246606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 384E3606A686
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 07:07:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 384E3606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PYcJgVAZ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g5EyiXoM
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT3mpGw2149715
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 07:07:52 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KXmcYoG8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GOOU1kmN
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT3mFU73220701
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 07:07:56 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=bb5H9czMF06T+JoMi+nkub
-	NefFkfI2B6oQb+3v/sERw=; b=PYcJgVAZEwdnbq7QMavVo7+INudHazSzb8Brhq
-	DgEE9vprKdKLtd1o3qzksll8Zvu07F04wr9MdgJtg0jzMaLfr9WOqQpcd+AxbI3i
-	0dSpjTdJNMVQCkm9pLOPDkYJhjdIhEjpINMydczNuPqasrVwWHpYN9MQrNL0i0zb
-	IlZGOaT8lBE6kKIqeD+C+kXZ8u7ryaSw7+GoOpmu+thcl3NNH/yBGbbqPwoPzMxC
-	HVbWZG+k9eNFOMhyPzRIal36Dy90wNyIH7qbN3WnufONcI9nlTp5eXsJWUn3skVY
-	X4SB4CsdnbFxkwRyG6QrcTq+utfYI2KPnSfsS8fQng0nVU2Q==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juuu7hyqp-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	924SAd4FKtA9JQeJ1+3a6Y5ikkCedTLY66tLq3vvWdw=; b=KXmcYoG8r8nUBoLL
+	lEVsUTvY++JP4YRa6Iy8H0F5MNGY6bwrtnAXY47Kmt+j54w1b6bulIOqeRap+ITy
+	Z/gGpaTC2wpv3lESfMHjGIkpW2yf0VnPIRoUPCth0hQhocipVvKm0LsU0f87/uMa
+	e4TSDUeqEiwJHszHtfPUQPdOxy+1wFI3hVCvWeY4EQIec7UM1vwFW2F3v6KVA5Qt
+	GB/OqBWOh+XOydtNIX0hjS7L/ulGgKPtUa61aQq1HgY0j5421pAyMR3e0oRvwcIm
+	AoBMhvOjbB6ArWizAFwUBOaxen9rAk7Iz0O9s/W16ZRVtfVU26S+7qgHb4LHWv8M
+	xPQiAQ==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jupgn31av-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 07:07:52 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bba327a527so8241684a91.3
-        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 23:07:52 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 07:07:56 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bbf7ced1a2so3949258a91.1
+        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 23:07:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798528071; x=1799132871; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bb5H9czMF06T+JoMi+nkubNefFkfI2B6oQb+3v/sERw=;
-        b=g5EyiXoMN18sDg2lYfLcu25r8hG79AQWXpZziNT08PyUT3S9pf6RaHML2q0wAFoh+z
-         YIVPJpTEQ2wn2vS/6fGQaF43ualXZgG1Jpmvr9zF0wqRU9OFYNOZZjJwgnDJohd3BD64
-         +3qYECvHVZwWRDm28QpSDlENxKiQZD+JS2suC1Q8dflUy3l1iWzw6pxhru96FcYEPl+b
-         qxl0dZmhqT8iVfnSGy4rn/4AlDyiQ1C6Du7UqaQJGCT7sOwcZgnurPqwHZ2WhnU06PgO
-         WyozTOPte5OrC4ABsuUa0EMvruNCM92A6lnk4O/tWE9bLSidFRc0JV7bhqMGBsZstb/Z
-         aFCg==
+        d=oss.qualcomm.com; s=google; t=1798528075; x=1799132875; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=924SAd4FKtA9JQeJ1+3a6Y5ikkCedTLY66tLq3vvWdw=;
+        b=GOOU1kmNoI2+6C9pHQvoQShYV1Tay82ZELg3WVkZGUtP5i6wyKY+57w+P8fWE+hhRG
+         QSULeUYAX0dIn7BVknP3892SJBKKO2H9ubjurTy2TNYWlBEokSbawUTpoqRM84kYWDrx
+         xr47wAxDk3pgDkU1wbWfGj5MwnbONuHErk78GCoK5FVxkglIUdzTWpyWxqXlOV7JzFw1
+         IEQGdmvDVz6yavzmp9Eu1AW8b8l0RiOFsoe634Fzyy4LD5weKYa8036MGqHEb5Nsz4R5
+         JpZS1hYmsz4EGCGNlcfza0YR0vdfUqJfHFjnlCeMaNK6kaiJ3V6wrRrCiIbjdjJYm1AH
+         qnaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798528071; x=1799132871;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bb5H9czMF06T+JoMi+nkubNefFkfI2B6oQb+3v/sERw=;
-        b=14W6fLPGVrMdRi8N3wiwc2ZA0sQu/FJzhnpmNSdXYdZwuflHrZAAzTnJkfiZ9FWldx
-         WyiY8T4U5Co1xvS0PC/dxm9WfI4/UUuOQ9vXZhiguFr+Pof+dXRee2XSTa4rIZ1QufJQ
-         qGpWfVUELgRtj1/F9gF65i0Vy1MYmiZ6XzhBESNLbj3eyA14s2g2P+u/0HHmIiViO463
-         kejSJlUiM6D7BVo1UwnhQlZzfziB9FDOix4+A/5Jqv/EfuKNSa/W7DABPW8LTmCDwOmU
-         ei2zzk9DuyWR0CflohhDk6LiWjbjoxw0KdZ/85ph30Bx4LmZcWYE+P3FFcS7mwYDUv9S
-         r6Mg==
-X-Forwarded-Encrypted: i=1; AL+hErF89nFtjcK55VSkfwbTPChGvd6cfe4QtQ6QFz5GHiTMyrTZd1w7eziRHAVSyUxghE5OrPboIqxZqXFO@vger.kernel.org
-X-Gm-Message-State: AB4q+uEojUJrVT9pVxzXYYk2QFa+Te/n5C+UaIr/dvB1AiR3D3ic5Qh/
-	zl+FK/K4gbHocupnLz3ocL9LwMUpLJxlLLw16gys8ajJ2MaJDaoV8DDQNzUZ5m/cbfKy/Nye1bc
-	c6S4fP7YKSZ/qWPcRtbBHsQZPmXaCIVDW3ggzNh4cKFHKKRgasqGOwRtHFqLC8Psk
-X-Gm-Gg: AZFdTZcjzlmP5tYgcq3+AC0IH+PMrbCevpB2J1VpXCddG2FWnWhfBNJOX/OZQKKEH2p
-	raxzz1n+RCivEj15raWO4U/0LKB23rlk/eKy/TE03EsvrYn5K7uziGiJtfA5uH1WnR3/zYCgp3p
-	n+DjPkzIM2MiXdFXWuRdqb13qTymmCb646ezcQszGUZAFz6i5MKr4wFopAqPTUN2VEyRJQOvmU+
-	/MWJNjDojFqlZevwRRTYcH2dKP1usQQsW1Aeb31N6QygLUcN7TeuP1yrP7FjPYfaEFRG9gCYbbq
-	9FcXGc8fm1Kxr0A8QsDkMP5PBRsySbdjPz/uMb6f2rkGv+rvQ5y3L2FdChFA2766xOBaDTTs8xs
-	Rw4QmY9JDpaJm8wH1LGJq7wFvgNuWsqijc1KJleaTEfnoinXpQ6KmoUmPso2QAfeMDDrajrSo5J
-	fPxRItV6ZNd8c5WEa5
-X-Received: by 2002:a17:90b:3c84:b0:3bb:a3ae:9d27 with SMTP id 98e67ed59e1d1-3bbbb7c7013mr18107855a91.41.1798528071275;
-        Mon, 28 Dec 2026 23:07:51 -0800 (PST)
-X-Received: by 2002:a17:90b:3c84:b0:3bb:a3ae:9d27 with SMTP id 98e67ed59e1d1-3bbbb7c7013mr18107839a91.41.1798528070840;
-        Mon, 28 Dec 2026 23:07:50 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798528075; x=1799132875;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=924SAd4FKtA9JQeJ1+3a6Y5ikkCedTLY66tLq3vvWdw=;
+        b=XQBenL6kAYm3Fu7o7iCFoDF9BI5BrLMNxAR7/NpgJum0HdztKV2bpof58iWKaQ8TOM
+         mE1PefApAt3CWXd4aoIDwkC/b3KLjdNYTDSQOzYtu9E/P+e/CCG2iULUvHThOHNlkCQN
+         0Yv7Oo+wql9w/3O/IDdZ/45oh4dquH78bIcd8+8JuwXQY41QsnvM/OwmRf6AL+3zvIFv
+         dc36ymiRG905BgjbX4n2YWE9cOhk3kkUVU4Fn9c0HaFFeIukzqBpiZvE12s19L5TwTQi
+         2pS+CSl1OvwqQ8lTApQZN6aducIgxUqphrhEu7iuVJlce1Ip2i3htq4Ci/fzcTpYNawH
+         hNhA==
+X-Forwarded-Encrypted: i=1; AL+hErGinDmYzd2Bs17t92VD4CJg5DeQ5pe3WYPZ+gz+wymXDCQ+dQarXg+QZqUV+MkBqdIZ5k2/9wt1UTIW@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEh+Hf3UvLQEh5iTQWU8he0OcexI6bYtjWGiHEjZgwZvf95NY1
+	9rbrHxbfgvbC1v6kYl0miXJHSokdaOJ0n8rWVZSFIYcPqMDJQEBGRbwMscEXw5spjJd9LzUivz1
+	agiOk/wVi/a/S0uTv9+NuMLBR4CFdUPea3fxLDHKzzXEVB1Q1ITpIDxgj1vOYLsQ0
+X-Gm-Gg: AZFdTZdGmEGp7dVU380+an1S8H+0ti6MLFmnHOawK4wtBTWBtz7LcIaJhhIq9zCPsQn
+	gQ8gEZcRc6TbQ56FoskzuS6W/wybclat+SFmPZpGtEShC0O/EMS5xBlcUVEguMfFXKNfiSzR3JW
+	Nb7fGnpWYBtucXvw6/N9m6MDuk6BnoZOAvbJGfbQ+RhtKaDcGM0YHeypJX8DvX1sOEEVfFPVBTc
+	n69d1Gwp0JFfaQZgweJCAM9UoY60aesowPv3Xk+X+zQplaU+VEDHV3OrIhQI6Ebp7G7lCKD51bU
+	efTLyKN4fcAmjNrFqkrf3LB2+ifMUKtPVTURTGYvgWbinlp0TowRhRPvX0CiQym0eJmbZeLDxtq
+	iAOaM0FzygUtIf9J06Z4TIWMBYCpxMspKx3ik5EYBv/1Kf3s2oXpOOHjFn99AMDQMRKZ5bgUGSK
+	oJ1x3PqPaMc3ax+Yf6
+X-Received: by 2002:a17:90b:3c83:b0:3b9:730d:678c with SMTP id 98e67ed59e1d1-3bbbb42112dmr14045861a91.20.1798528075161;
+        Mon, 28 Dec 2026 23:07:55 -0800 (PST)
+X-Received: by 2002:a17:90b:3c83:b0:3b9:730d:678c with SMTP id 98e67ed59e1d1-3bbbb42112dmr14045851a91.20.1798528074650;
+        Mon, 28 Dec 2026 23:07:54 -0800 (PST)
 Received: from hu-kuldsing-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm26890961a91.1.2026.12.28.23.07.47
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm26890961a91.1.2026.12.28.23.07.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 23:07:50 -0800 (PST)
+        Mon, 28 Dec 2026 23:07:54 -0800 (PST)
 From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-Subject: [PATCH RFC v2 0/6] Add support to display QTEE/OPTEE secure logs
- on Qualcomm platforms
-Date: Tue, 29 Dec 2026 12:37:18 +0530
-Message-Id: <20261229-qcom_secure_log_rfc-v2-0-e04302779d2d@oss.qualcomm.com>
+Date: Tue, 29 Dec 2026 12:37:19 +0530
+Subject: [PATCH RFC v2 1/6] dt-bindings: firmware: qcom: Document TrustZone
+ diagnostic log
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -117,11 +118,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIACZcM2sC/32NQQqDMBREryJ/3UhiVWpXhUIP0G0RifFHU9TUf
- JUW8e6Ndt/NwAxvZhYgdAYJzsECDmdDxvbeRIcAVCP7GpmpvIeIR6nwwgZlu4JQTQ6L1taF04o
- deSyxypIyLWPwzZdDbd776gPutyvkv5Cm8olq3PY2rDE0WvfZv2exw39vZsE4y1Dq7KRFnPLkY
- onCYZKth7vQC+Trun4BpV2qqdQAAAA=
-X-Change-ID: 20261202-qcom_secure_log_rfc-304aed95b6b4
+Message-Id: <20261229-qcom_secure_log_rfc-v2-1-e04302779d2d@oss.qualcomm.com>
+References: <20261229-qcom_secure_log_rfc-v2-0-e04302779d2d@oss.qualcomm.com>
+In-Reply-To: <20261229-qcom_secure_log_rfc-v2-0-e04302779d2d@oss.qualcomm.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
         Conor Dooley <conor+dt@kernel.org>,
         Bjorn Andersson <andersson@kernel.org>,
@@ -131,132 +130,146 @@ Cc: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
         linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfX3ff30ytPzKtW
- CMGGX4z65tWviniYjY291PoGQLA1UQyHWePBxl+S9T2oH0NBsaBNfQ/ftfkh+UTbXtqF852jarL
- v93exJLEWQxMkfUOIRC9rxc8Jw6/5oE=
-X-Authority-Analysis: v=2.4 cv=QqfLTlyd c=1 sm=1 tr=0 ts=6b335c48 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfX6zquC+Gu/H+8
+ 90ckPKEbcXXOxsaRo1Z/C42qye88MGnW0B2l7ncBNXDMv6xfvTX2x4979D6CruzMq9gmmaYKHyr
+ 9QGnM9U8xlzEb69hC+18zUOnRCY/Np4+/JNP5HTwW+hl5R941h81siHmqMyB4uxza/xseU3HfXl
+ BfLiE/4oSYWJaS3oqj2La9Nl477YzTa6ewkprY4bX0VOo9J8xa/PheFnjIrvDAzLj+CWAxAqCuD
+ +jlezz69DLApSjcCVJYtAkvRdoH9s66QV3sSKngYYaeqnEfvoNi35TnlaCatXcS+fmI0h+mh7wc
+ EwtCrw2XetnnI61Vj3l0KcHvWZhCHlEyKnHFYkovStbtgtZ//aGDWVKP7oxA+B9H7MtomHfLOPD
+ j0FICmGBUtgBcmb3hkouWUm+7qstnv/M5/U6KZOpvM0IOBnekCeO9FGM9SNutoHNorzP91m3zmG
+ Ymyt36Fgok74XX+Dz+w==
+X-Proofpoint-GUID: SfMreH_rEevTXaa6sKr4_GV4AKGuGlfO
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfXzZUkF3g1ULQO
+ qyYv3IKmgpv+A4oKeYPMTiHRq/ndVVo1IcRaneYErW30BA94PTVcQhEr85QseckFrnTLBGl3Ly/
+ 5VoMdXqsqZkWltRQC3QVeUsb9DLRNS4=
+X-Proofpoint-ORIG-GUID: SfMreH_rEevTXaa6sKr4_GV4AKGuGlfO
+X-Authority-Analysis: v=2.4 cv=W96txhWk c=1 sm=1 tr=0 ts=6b335c4c cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=nOa358QJ0SWhr_NhiUwA:9
- a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22 a=FO4_E8m0qiDe52t0p3_H:22
-X-Proofpoint-ORIG-GUID: T9FwHIZTM9VVjARCnrX9fD6cTxONBW9y
-X-Proofpoint-GUID: T9FwHIZTM9VVjARCnrX9fD6cTxONBW9y
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfX464PHTJah8N/
- ekITZZpwRUusIqFt/tJdrZuO4/m4ggA8CaZUj9QnKoNAOLS/HAYvIzaJWsNK8SQxVOzdJ2GlLNv
- NHX4ayX1vTEQvveRm+E2FnaXs8VZCr7uGYwWAaHGWzatzfUBfexeAf8rH49OximLmwIce0PjTEf
- q/O9P/PSkrJRM3w59K45LZLgA4Hy17iHUE0b+pcLaOZP2KzgUgrqEwuaDMlYu/RXlqxPxPzLnle
- f/M0WB0ni0ok8unYKva6OSF2P9+bPiU4wgMmgqG2YCfQODaHialKPMmGdDwW/bzA/jhkp3pHwY7
- I6KIwjTqh320NCkrB4kfNISj1gmHMwgIMtwZ4+dfDtq+X4Rp0XfMy9x+jDzN7fy5gwz9v+P8Odx
- 4oBXSi3QMSE5ISAeMx2l4gk2jpQRFhBo82eYIWEw8Jp0GgQ8K6kaS00gR3N2rl148+q2P2XjZhJ
- coAu+nDy3S5qFHWlZ5Q==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=ll6eEwBeLtD6ROshoHEA:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22 a=sptkURWiP4Gy88Gu7hUp:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-29_01,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 malwarescore=0 clxscore=1015 phishscore=0
- priorityscore=1501 bulkscore=0 impostorscore=0 suspectscore=0 spamscore=0
+ adultscore=0 lowpriorityscore=0 bulkscore=0 spamscore=0 suspectscore=0
+ clxscore=1015 priorityscore=1501 phishscore=0 malwarescore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290028
 
-Hi,
+Qualcomm TrustZone firmware maintains a diagnostic log buffer whose
+physical address is published through IMEM. Document the IMEM location
+containing the diagnostic buffer address and the size of the
+firmware-owned buffer.
 
-Qualcomm secure firmware maintains diagnostic logs for TrustZone and
-QSEE applications, which are useful for investigating secure firmware
-and application failures.
-
-This RFC adds support for collecting plaintext TZ and QSEE logs
-through the Linux tracing infrastructure.
-
-The two log sources use different mechanisms:
-
-- TZ diagnostic logs reside in a firmware-owned buffer whose physical
-  address is published through IMEM. The buffer size is described in
-  Device Tree.
-
-- Legacy QSEE logs use an HLOS-allocated DMA-coherent buffer registered
-  with secure firmware through SCM. The buffer is retained while
-  firmware may access it.
-
-The driver checks whether plaintext logging is permitted and
-periodically collects available log data while tracing is enabled.  It
-tracks independent consumer positions, handles ring-buffer wraparound
-and overwrites, and preserves partial lines across collection intervals.
-
-Complete log lines are emitted through the common trace event
-qcom_secure_log:qcom_log, with the source identified as TZ or QSEE.
-
-Future work:
-------------
-
-- QCOMTEE CSecureLog: Explore support for the separate CSecureLog
-  IDL interface using QCOMTEE memory objects and SMCInvoke rather
-  than the legacy SCM registration mechanism.
-
-- Firmware notifications: Explore event-driven log collection to
-  avoid periodic polling when firmware provides suitable notification
-  support.
-
-- FF-A support: Investigate FF-A-based memory sharing and
-  notifications on platforms where the required firmware
-  capabilities are available.
-
-These are not implemented in this RFC and would be considered
-separately based on firmware capabilities.
-
-Tested on kaanapali-mtp, sm8750-mtp and glymur-crd.
+This allows the operating system to locate the diagnostic buffer without
+allocating or registering it.
 
 Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
 ---
-Changes in v2:
-- Replace userspace buffer access with tracefs-based log collection.
-- Move ring-buffer management and overwrite handling into the kernel.
-- Add a common trace event for TZ and QSEE logs.
-- Add SCM interfaces for secure log queries and QSEE registration.
-- Add TZ diagnostic buffer descriptions for Kaanapali, Glymur and
-  SM8750.
-- Link to v1: https://patch.msgid.link/20261202-qcom_secure_log_rfc-v1-0-9eaf98f14605@oss.qualcomm.com
+ .../devicetree/bindings/firmware/qcom,tz-log.yaml  | 62 ++++++++++++++++++++++
+ .../devicetree/bindings/sram/qcom,imem.yaml        |  3 ++
+ Documentation/devicetree/bindings/sram/sram.yaml   |  3 ++
+ 3 files changed, 68 insertions(+)
 
-To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
+diff --git a/Documentation/devicetree/bindings/firmware/qcom,tz-log.yaml b/Documentation/devicetree/bindings/firmware/qcom,tz-log.yaml
+new file mode 100644
+index 000000000000..3055bd548cf6
+--- /dev/null
++++ b/Documentation/devicetree/bindings/firmware/qcom,tz-log.yaml
+@@ -0,0 +1,62 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/firmware/qcom,tz-log.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm TrustZone diagnostic log pointer
++
++maintainers:
++  - Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
++
++description: |
++  Qualcomm secure firmware publishes the physical address of its TrustZone
++  diagnostic buffer in a 64-bit little-endian word in IMEM. The diagnostic
++  buffer is owned and populated by secure firmware.
++
++  This node is a child of the IMEM SRAM node. It describes the pointer slot
++  and the size of the firmware-owned buffer it points to.
++
++properties:
++  $nodename:
++    pattern: "^tz-log@[0-9a-f]+$"
++
++  compatible:
++    const: qcom,tz-log
++
++  reg:
++    description: IMEM pointer slot, relative to the parent SRAM.
++    items:
++      - items:
++          - description: Offset within IMEM.
++          - const: 8
++
++  qcom,tz-log-size:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: Size in bytes of the firmware-owned TZ diagnostic buffer.
++    minimum: 1
++
++required:
++  - compatible
++  - reg
++  - qcom,tz-log-size
++
++additionalProperties: false
++
++examples:
++  - |
++    sram@14680000 {
++        compatible = "qcom,kaanapali-imem", "mmio-sram", "simple-mfd";
++        reg = <0x14680000 0x1000>;
++        ranges = <0 0x14680000 0x1000>;
++        no-memory-wc;
++
++        #address-cells = <1>;
++        #size-cells = <1>;
++
++        tz-log@720 {
++            compatible = "qcom,tz-log";
++            reg = <0x720 0x8>;
++            qcom,tz-log-size = <0x3000>;
++        };
++    };
+diff --git a/Documentation/devicetree/bindings/sram/qcom,imem.yaml b/Documentation/devicetree/bindings/sram/qcom,imem.yaml
+index 2f120376a8f4..e12c4fdd1d48 100644
+--- a/Documentation/devicetree/bindings/sram/qcom,imem.yaml
++++ b/Documentation/devicetree/bindings/sram/qcom,imem.yaml
+@@ -66,6 +66,9 @@ properties:
+     $ref: /schemas/power/reset/syscon-reboot-mode.yaml#
+ 
+ patternProperties:
++  "^tz-log@[0-9a-f]+$":
++    $ref: /schemas/firmware/qcom,tz-log.yaml#
++
+   "^minidump-sram@[0-9a-f]+$":
+     type: object
+     description:
+diff --git a/Documentation/devicetree/bindings/sram/sram.yaml b/Documentation/devicetree/bindings/sram/sram.yaml
+index b09a70b3d576..09295306427f 100644
+--- a/Documentation/devicetree/bindings/sram/sram.yaml
++++ b/Documentation/devicetree/bindings/sram/sram.yaml
+@@ -75,6 +75,9 @@ properties:
+     type: boolean
+ 
+ patternProperties:
++  "^tz-log@[0-9a-f]+$":
++    $ref: /schemas/firmware/qcom,tz-log.yaml#
++
+   "^([a-z0-9]+-)*sram(-section)?@[a-f0-9]+$":
+     type: object
+     description:
 
----
-Kuldeep Singh (6):
-      dt-bindings: firmware: qcom: Document TrustZone diagnostic log
-      arm64: dts: qcom: kaanapali: Add TrustZone diagnostic log
-      arm64: dts: qcom: glymur: Add TrustZone diagnostic log
-      arm64: dts: qcom: sm8750: Add TrustZone diagnostic log
-      firmware: qcom_scm: Add secure logging SCM interfaces
-      firmware: qcom: Add TrustZone and QSEE log tracing
-
- .../devicetree/bindings/firmware/qcom,tz-log.yaml  |  62 +++
- .../devicetree/bindings/sram/qcom,imem.yaml        |   3 +
- Documentation/devicetree/bindings/sram/sram.yaml   |   3 +
- MAINTAINERS                                        |   8 +
- arch/arm64/boot/dts/qcom/glymur.dtsi               |   8 +-
- arch/arm64/boot/dts/qcom/kaanapali.dtsi            |   8 +-
- arch/arm64/boot/dts/qcom/sm8750.dtsi               |  15 +
- drivers/firmware/qcom/Kconfig                      |  12 +
- drivers/firmware/qcom/Makefile                     |   2 +
- drivers/firmware/qcom/qcom_scm.c                   | 109 ++++
- drivers/firmware/qcom/qcom_scm.h                   |   6 +
- drivers/firmware/qcom/qcom_secure_log.c            | 559 +++++++++++++++++++++
- drivers/firmware/qcom/qcom_secure_log.h            |  33 ++
- include/linux/firmware/qcom/qcom_scm.h             |   6 +
- 14 files changed, 832 insertions(+), 2 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261202-qcom_secure_log_rfc-304aed95b6b4
-
-Best regards,
---  
-Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+-- 
+2.34.1
 
