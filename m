@@ -1,87 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798500780;
-	b=emFLjUh8odyJlKoDdC+xCRz3DzWn+9X7WgDnDTCPQrKJxoyQoyUkB0RiBhyA8f+k0nG6
-	 gZ4iputDuN4GtsOMO0yp8VyJq6QRCcMM1dxbcirp5nuZtvhEyJfNRR8SrQ38fBD0vFVns
-	 /RO4Jpmh46FjK6k/tg2PA01VGkgFBPbq6VmgOudo0k/OaWULAYzHCfOhGayUsyFh0251W
-	 tfLYN+T2TifdAPiAUfEUIUgsBJURhkK9FoNBj2gPze+tHLDjKne8fjMNCyZXyUqkTpR10
-	 4vIvGLUfiVrmec/5Uzv1q5aoHg9aahDpmZZWvpQQP4fM6QruHN0tBhz0KCw0qRMcYTA==
+	t=1798503295;
+	b=WBReXNjYhezh6v4H998VeREMlEcXNBjKhhg3N9/vywPdBktdbtmZAylxzBnYVZ/REYqc
+	 jxzMjb+G+SWEFI62mQhtkjbvf9di/WEh5iVJCSCR+cymsOq7y7ivmXVPzRb/59loKlyEC
+	 ZbrOCPDfc7nHcNuouRMYuGqWFnXfuqe6Mo6pw/Z8LdslhzG879+5dvm6gFjwPkFrocxyn
+	 AqsXn9wthduoXbUQGlbNv+FHJ/II5nJgnDiJ8mWsEfns3LzvpSiX9EA1Rs99KTNGYS82h
+	 etYs1004LLkBxbQPRuAguafQJRvDtlB6fXNegtkEBnDG34fb7L8g81C2JOOpbPD4Zjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798500780;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ya0IK0aKOWxjU+oc+hBhnTn3RGLrJe83qKqVVrM08Io=;
-	b=A8yDcP45S5Q0HW3kLiiR3lFdOqILOcvsqOIGFoCsN6VhHHhMIVKp7D/Z7duGYtowMmHS
-	 +boKluBiEGwSKDlFj+9pcGdEyhPw/OLrjAdtzUKK/wSqJbOc11KZtER8cMgh5e/Mytqmc
-	 ztq1IgFfl+RGQjKeKDkMusMuH2X7SwxATOcCc8uat5F38ytoXoZ9Fs022per57G+q6kGj
-	 ZoOrMTxAAWQTYJy8Ta1gF9n0boiQz+JcDGX9wYi4IFLs0qQfvNefyW4agZPDWTq7WIMta
-	 wLY+HOL5mviAsQYCPjEAsZvNXiJTlDM2+52zRB1A9oMXhBOhc4UYz3rHwJLnXIUvvww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798503295;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=WNHNZMrN3JHHnMU9SsBj5tOouRsHj3lpKbSyNo8otIw=;
+	b=fTDFno9ikBgatNqBZ2ui3p/8t/7n3GJgsJUiRRr9BiTnvJ540CqLocPRMdtNKQAwlwEX
+	 tOKDkgJhpkeD6BbOcBS26AxvP/D1v85gOa5dh1h1smEiD45bkag+7423JElL/cmp1u1rX
+	 XZ0D1CDg1mdADFh6Cgczn3ToWeFPpoOLC8IQhe9+ARnPpzOnY7tEGUMsyjxlNb6H/xN/a
+	 cw139FqMcOZ6ZE7Rl1AMaIbC0eM9gvAtHXdX82iWfTDhhkNDB25q3z1ciJUFFFutkKNuD
+	 cGtiLqzP9kUqhtUcov1IhkfQlCvSBVOSGFc6iJ2V4IaUoMsnzCAzGtGPG5WZzb7yyjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eFP9VMbc;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEED0606A335
-	for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 23:32:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEED0606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Vmv3xwSh;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 786B8606A31F;
+	Tue, 29 Dec 2026 00:14:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 786B8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eFP9VMbc
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so42092395e9.2
-        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 15:32:59 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Vmv3xwSh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798500778; x=1799105578; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ya0IK0aKOWxjU+oc+hBhnTn3RGLrJe83qKqVVrM08Io=;
-        b=eFP9VMbcKEtYBM0gHUkKtoYNYpB8wBtYPeQJt2+VRUFQnR8A7KN63WP4P4V4+WpAiC
-         u87jloEcRfN9E5pgU2oU3XNG6OkJmHJydcZ7mWl6ABx2VaOPlbMxPa6BEOIslVJ2jcX3
-         WUt+rDX9nAosy3kCAx0IRveRCUZNExXIqsMunLSRXfZ91T0Sh2xZBHROZdjMwQ5cBxpY
-         mk+xEypL/Q1vOLYKTxM49bm6u/mpar95YC67l0AHPPT4/CfVpQmEhYX/+cnecalfbwwu
-         59Fc91MbtEzE8pLQWQv5oi6sLnVgH+nVmOMXH/AU9AEwuf7SX6OHndQU/QkGMBW34qER
-         sT4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798500778; x=1799105578;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ya0IK0aKOWxjU+oc+hBhnTn3RGLrJe83qKqVVrM08Io=;
-        b=MJxbrP5KQYkyctBh/BLoWDnEG0rJO8e5lNAzDgP6r/+nUAgk3qGNG5pSHZkrfnP/Ad
-         m9nd5yK6d9IWOn+BZDo21D4BKZA/1PgsJMnfkfD0vEPEUukLZmIHfYqqlYLrFEXJVYCI
-         c3AArpUruf3ZvuhtFOd2zI2G1kqYIT4YeTKatesK54P0JCHOfB9IFJvUYo+SccobOZ+5
-         c/arZ1Kt4I48tfjPv2/CQgPhbLp5eDY29LEn7IYA/D5k40hr4tJgorW35sAO5FfPrqMb
-         3R/4/IEpCcyf7uBO1EjIYq4l++b1wfDcVZaROzEucmgRrQYlNf34tPFODjm/LOgZ1aDw
-         afqQ==
-X-Forwarded-Encrypted: i=1; AL+hErFfJvmDSUlMXJEtfWZw3KUb+9IZkPg180ljiHcNQbeIKuDCVCscTQcFXWYXpgc/1RBjltkbvIPqRdEG@vger.kernel.org
-X-Gm-Message-State: AB4q+uHBiMnkuBeVlNFCs0t0NQMB83QvzexDaH4SBcurKEVh3HexYXD9
-	onoiSeWaaG0tJLZ10K75WH2VIP42q8bHrYFnU64lJ8R+v1GP4FQb2hFmGzyZ+5Dl2NnZeAND5iy
-	QvI8Yrzg=
-X-Gm-Gg: AZFdTZfqvX1zMHdJV7eQ9trRgMdjSCyJA6awK6rIt3cFK6h4Uok+hq7Yb3gLZUMqxuo
-	jmZybU0EKVaQM6fOzjbSjTXzu5GD18XChk2uNM+bklhr46fR52CR11S40fxuwi+bMElvke1vAWR
-	Gyzfwy/7v8TVzimCMFuo33UN52tTAojGqpemcg9cbP0RAB9Tsqg0CG0SHIy6uTdqaZUW7PJ1Clr
-	F+OlWAVcE9r9oOYxCIFV+qd6qWejUqRvMYSbwz0oXxHjr3lcq71lhDzpMy49FXs18PvpqQc3YXq
-	DPxyb2pXq2fk0FlIPwT+jvJc9flMn1wioQGM6KXk7o6YTJPC779Y7gUmj8JRoBI4944oCB49mYT
-	yQYePc/eU/yfV5LmE+4IGgzN5xZ4wxW314Jf+aTCqicqJwzwsAWE91oM3j2zBHIR3bdZGSLulyO
-	bdxKHq40hVbhlKCgHc0eh8pMxXVPhqg/8I5bk/euZqhpdZoX43HBF/jBC8crgXU7XPe/QDO6PcY
-	kXBqrVg6WL3jvS46uxiE9CS2aX/BchH0sK3GjTAQvN5tYllzd6RqtskjCNMVQYrYkFYjxFJvSDV
-	JYfcaqakjUFh8FvRV27n2epVQRfr4mHqsJa2LFKA0C6uEX96StYglD/q6CokHjE=
-X-Received: by 2002:a05:600c:4e41:b0:4bd:8bd5:f38a with SMTP id 5b1f17b1804b1-4bdcf892644mr317016025e9.10.1798500778245;
-        Mon, 28 Dec 2026 15:32:58 -0800 (PST)
-Received: from [192.168.0.167] ([64.43.135.153])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm621776315e9.12.2026.12.28.15.32.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 15:32:57 -0800 (PST)
-Message-ID: <e25f1d8f-5179-48db-8c45-78225f4d8a31@linaro.org>
-Date: Mon, 28 Dec 2026 23:32:55 +0000
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=WNHNZMrN3JHHnMU9SsBj5
+	tOouRsHj3lpKbSyNo8otIw=; b=Vmv3xwShSe6UWbPjoUYRrIxhpQPYJTC9SkCXc
+	Onm4WGT2+Xe4zTKbFyecKc5UbTmHDMcMM5+sBxKzpoZlEED5VaRxvJrKze0ReVU8
+	LJrUSPwlt9URxnxdaj9uUuzCrfe9wasV4EsUXFamAIAajSZS+trINXz/phNNGiXG
+	ol9M40=
+Received: from [127.0.1.1] (unknown [114.214.181.160])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAntEhq+zJrLAKoAQ--.787S2;
+	Tue, 29 Dec 2026 08:14:34 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Rob Herring <robh@kernel.org>
+Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org,
+ linux-usb@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, balbi@kernel.org,
+ heikki.krogerus@linux.intel.com
+Subject:
+ Re: [PATCH v18 1/3] dt-bindings: usb: add USB HS connector mux binding
+Date: Tue, 29 Dec 2026 08:14:34 +0800
+Message-ID: <179850327448.277783.9274545052695610851@mail.ustc.edu.cn>
+In-Reply-To: <20261228160900.GA437253-robh@kernel.org>
+References: <20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261227020050.679134-2-xiaqinghuan@mail.ustc.edu.cn>
+ <20261228160900.GA437253-robh@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,37 +68,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] usb: typec: qcom-pmic-typec: support waking system
- from USB events
-To: Rakesh Kota <rakesh.kota@oss.qualcomm.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
- devicetree@vger.kernel.org, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
- Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-References: <20261228-add_wakeup_support_pmic_typec-v1-0-620b971aa401@oss.qualcomm.com>
- <20261228-add_wakeup_support_pmic_typec-v1-2-620b971aa401@oss.qualcomm.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261228-add_wakeup_support_pmic_typec-v1-2-620b971aa401@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:3pYKCgAntEhq+zJrLAKoAQ--.787S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Ww4rGry5Xw1kuFWUtr4DCFg_yoW8XFy5pF
+	W5tFs7Ar4DWFW5C3Wvva10ka4S9an5Xr47Ja48Xw4UAayYg34UXa1xtrZYvFy7Cr95Za4j
+	yw1Yqa1UXan3u3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvGb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
+	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
+	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
+	wI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
+	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
+	17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
+	C0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
+	6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa
+	73UjIFyTuYvjxU2wIDUUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREPB2sxn6iBKwAks7
 
-On 28/12/2026 09:59, Rakesh Kota wrote:
-> The Type-C port IRQs (VBUS change, CC state change, attach/detach,
-> etc.) are requested without ever being marked as wakeup sources, so
-> connecting or disconnecting a USB cable cannot wake the system from
-> s2idle suspend.
-> 
-> Add support for marking the Type-C port as a wakeup source based on
-> the new "wakeup-source" DT property, so VBUS and cable attach/detach
-> events can wake the system from suspend.
-> 
-> Signed-off-by: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
-> ---
-Acked-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+> What h/w is there that's a mux and not part of some other device or 
+> doesn't have power supplies? Please point to specific h/w.
+
+Lenovo Legion Y700 Gen 4 (SM8750): two Type-C receptacles share the DWC3
+controller's HS D+/D- pair; TLMM GPIO 29 drives a board-level 2:1 switch
+between them (node binds the mux + connector role-switch driver, no supply
+control).  GPIO 29 follows the receptacle; both enumerated in host role.
+
+> This should be a port instead. If there's no mux, you would have a graph 
+> connection from the HC to the connector. The HC and connector nodes 
+> should be no different here, but you insert a mux in the middle.
+
+The rework drops `usb-controller`: the controller's HS endpoint connects to
+the mux's upstream port and the two connectors to its downstream ports, so
+the controller and connector nodes look the same as without the mux.
+
+> Don't define a new property similar to existing one (mux-states). And it 
+> is strongly preferred to not put properties in endpoint nodes (other 
+> than properties of the link).
+
+`mux-state` is dropped in favour of the existing `mux-states` from
+mux/mux-consumer.yaml; the endpoint keeps only the graph link properties.
+
+> Already has a type.
+
+`usb-role-switch` moves out of the endpoint and uses the existing
+definition in usb/usb-drd.yaml instead of a local `$ref`.
+
+> You've duplicated everything from 'port@0'.
+
+Both ports will share one port schema definition.
+
+---
+Prepared with an LLM writing assistant; the hardware facts and the binding
+decisions are mine.
+
