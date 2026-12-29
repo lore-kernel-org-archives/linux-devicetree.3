@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798515967;
-	b=zQTA8G85YYmGI8sHV+rP+oHvXVCCfkp0OW8H74ENqDLanK8Xzu16k6VuSYaI6KdjusP3
-	 kspKvdXS5mIe9pfEKjIoYtS9W062RyDLGdxUpq6SoaXisW6XtmnVrZ06nNy5NUmG7xxfk
-	 ZxDgQfQG2B5aKygpW8Zp61pxnZ6Nrq8If1ZRnLdGOpZ48s15tkP6IuxL8UwSLqfTHBz5E
-	 YdPcTqBZJDmWjhsDYWu0jb2jYI91dXoGJjMJ5Ysp+yokFtlW0F5AUPkdTMIY+CoMictIZ
-	 7UaRblB3NgCym+ERujKEv3UqF+20X8beB0D/OGBT6AwjxTXT332BglweUCMSnRyb6jw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798515967;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iJsgYpAGS85oyft+/r33Tc9svRXw1aVzxd6I10RbQCM=;
-	b=tHnwbmpY6UvWRg7t8ANNlh51HyEifci22FlHZjW/hGBaSn9bo1Rh1Z9CsZmC5eUoMtKg
-	 T/tX/Exsc8IRZWr1sq35rAdUhH8cKgkxwEYknO7pmKD2/i3ejUip9WZFcRx1xzqqqxAOw
-	 0dpj6kp1DkyHWs2FNG3MPlFcbqVuk2ZVdkys+GPwTWC0I4pmcxfMtl0p2OHAqVd4o86Z7
-	 eUU6LUl9lgDTpZ0+BYTNbf9B1J6By9IEoz+fp6l0dmlITuwGe2DqGuITzBOK/FdE6lA2v
-	 1AT3KceMxbLEtNwqI9AMxlP8ybltDADEORfO+w6BWrPpoeC7hhDUH19WRWqXJzM0pgA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjV8nKOq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798516011;
+	b=ZiWVyeY6uuSpe9CVBdLVPP5UzqowrnNBjz+zQvkZGRiPlwmklT7itKsut5vnxUdEhi+r
+	 5tolf/aZRXIhNcX8tzH66pG3Fq4VH6thtBRG1asIvY6d3n4xJmrDSBnpWMIAZXZ8BZ+QK
+	 FoTSsxTWNtgi2TYu7sertnGqWCkfxtUZuPxvdhtymJyQCrhZWZtFIcvqNthmlTk3OFU8L
+	 AjJST81pAfSVid6tDdBHNWXTxCJ9HP62zLY5NlIRR4TT+HDkLO9TT7iL7AJkIL94zpyH8
+	 yCT/lnco3xqC6PtXOIlI61vse6QglPO/o7YBmwZWp/Og7Q3VByS8CwQRSub7Oe5go5A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516011;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
+	b=ydyG4EspRvrqIGLNMD38mbx6Z6K/6UVYoLrDUUMaeUanns4kTE1Ydyn8xRvqA5WPJ4sb
+	 Ucft4ZWSxmjxNAl3TUwW2N0+UXy5n8EzPMknFyriMbQycJ2EQj0Dp3F/0cyJM4ozWhYHL
+	 W39pgCYFUYCppKydLhF3JtNoFaPMSYXNEJgjn6MmLUDsWnkbiY+voLDT8TxIzA+8l8aIq
+	 wapcMEDGdAqmBX8+Vf1AXDiZ7Dsbzmk6I+i6KSKxazvWGnDukaNNbOwEVbjIKz9tggtGS
+	 sd/zOxISk8hf6q8dVxBark5wrOhTU6ZY5TMy+rITwwk+Uz7SxcV80nBReoSBMi/Jkxg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pjo0qO2T;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.131
+Received: from mail-oo2-f3.google.com (mail-oo2-f3.google.com [74.125.231.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5BF606A31F;
-	Tue, 29 Dec 2026 03:46:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 904D8606A31F
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 03:46:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 904D8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjV8nKOq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDA851F000D9;
-	Tue, 29 Dec 2026 03:46:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798515967;
-	bh=iJsgYpAGS85oyft+/r33Tc9svRXw1aVzxd6I10RbQCM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SjV8nKOqOZZ8R45Me7AB6+LMFXwh4eEwkVjWx3oRJA9PokybIPOSelRBq6GGzRHMM
-	 fkCU+pr42i/V9TIaQCA0RJvyzkQxBEjr2Jdunga6kJlM6Ei7V2MdViliydCElWFZcY
-	 US4kQa6IPCjFRJ8MFTEBayXjJqouNYK47NuwFg6EcaT7HPhMeajzi4znHue5JWxZXV
-	 SFaTuFa/JDcodDvHgqGQ5EtoHnoVcQuZEqA25+FO6y/j6lo6inhxS+KItxsGIvAe++
-	 cvhH9Q6Xnhc6xuSa2v5DPAi6jl8Gi8oruFI8mm27bzIaXmT8wnwao4by3vSuMzqpBe
-	 fpEGKJ+ni2hnw==
-Message-ID: <sashiko-outbox-291133@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 3/3] usb: roles: add USB High Speed connector
- multiplexer driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261229032908.1239380-4-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261229032908.1239380-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261229032908.1239380-4-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pjo0qO2T
+Received: by mail-oo2-f3.google.com with SMTP id 006d021491bc7-731620c118cso2060132eaf.1
+        for <devicetree@vger.kernel.org>; Mon, 28 Dec 2026 19:46:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798516010; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iHTQPzcH7G1nKOcFcE9sxcJAmTx2XBTup8ehuQhwa11M7MgBiuXVbvyAhhQ7NqrwRP
+         2ZoMIrZDcpKEcXJ/ITpds+OE3MrLoUd3KIq/8YiArCLm1Igenyj/e4rtQChxWWAjA+my
+         eHW0yDUSHvmiDEjkoMFZRyc4SMzGiBfQVMOUBmEvkNWw2MOPQsY3wZWOXY8ZEGhhbfFz
+         eXQM7H93DnX1PFvSPjhCwXdonCtJVOdeLwVA6KuMxmYzpst3W3GDQ+zHtIql7R4Od77b
+         ZRPkgob+aKS/A86FlC69OAabsXGdvsb2N2w7/l+8/608AO9mqrFsiWnp2EMOGAs+i8z6
+         w/xw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
+        fh=TD7WZkJfymOoYxmW1dAcC7xFAcfxk6o2X00L7hiHFM0=;
+        b=IlCU0xIj7zIblJIPH7D74lyaARCwahGWGb4+9orymP608dkl3/Xd3ACVWg6JkyvHJ+
+         XzovZjEs0aKja/So1o6OzyRUEKSqqg/dU5rQ6jKeIRTcSb0k2pksl23LsMFskjPFbqev
+         InhRS1KxNkmuj14ozVjW4FkR8+cYvR9+8V/l+MHsB7A2kMA7YTH3iY0ue9MlRf7qT+cH
+         bIfmxirCwto7FvKr1HbbMcJTLNs8G9/V/L6VCzF1tbaLxMoxgxLjx4jzEWWSbhk5rYub
+         9ALY7R5yvQaDEtp89aUodPznu+FbIcCswzhLe8a7WcUf6LOpTDcWj7S34Wm/V1851VvF
+         ZrMQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798516010; x=1799120810; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
+        b=Pjo0qO2T9gtdH00cUFW/lZ+hMsx/PZtUO8ufJDpGQ3XJ8ou2oy6d50PzI0/nTDF8Kx
+         QtKew6VMByfaOsSiMABDZ0FUsbajB6+fo4pU6Dm43cX7/zRKoj0A5UXokKWBl7VP1Sg2
+         Jc+9W2/ndH7UChzAdJyvQz16hTs/fNV2VAa4l7KAP6/9Vz1X/PmLqlBPSRvnudWHLAfj
+         7HnuYS3alPa7uzCIZ8yXjVv3z6Cqu4BlNv9VRBJuG7JdP9XCmxG1X3v7Ntdw8ZOly9f0
+         E7gMr9pNNOvLtSY1l/gyZPDDmNk/uHYpA73W3QlXhUeTLF0qeD+Jh2951cw6pArxG1XP
+         GA6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798516010; x=1799120810;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
+        b=XcgBHSBVePivroc8SxTKoVa/4arodsDdaSkp3wbXhphdp2pBtXuPGkOVmNq2lQbvC1
+         K85Kyh7IMWZc3Kw01w+Vog3AULTVKVGCvKRVFInbasWSWNnrFjyp44BlnUhGel3EdwL0
+         MESkEvFSqnY981vMFmyswe12dMe5nco3iR+8HNYOYZfeMG/3ruZyHFXkkg42TLJGIYBh
+         MtjhHY9P2SpkiIs0EBzib9vlDXfDr5VD6Op+3Y6wRe5hKygcFjfaizs3cST36S0MgT3G
+         cIPmmQse5pq8dqtBraHB9zFo23kU8/QeD6uU9WtOQAVsRGSgOViTzmQcC3xPU8MQ8CSj
+         dtow==
+X-Forwarded-Encrypted: i=1; AL+hErGLl7k7h0phy6hv5K9zucoOWfe+zJU2c57boX6Ji6lmZXedWKfw5g1BldIaLZp6prST+Ml+gZz6eMcx@vger.kernel.org
+X-Gm-Message-State: AB4q+uHV8t5d9X1oCgtuQPoBY3Wmcwq29TmGsGFLlmNvly867jkBEdjC
+	YtJohYDmXpP9tdwlaaGpeSQKeZ//3oIL1EUK73FMOzMNF1X1/rL8XgUJ2nECi6FUXo2UHRYZe3B
+	Fe78qwu+/n4W+2B0P9HMuaJwvC9M/qEa/L89fKcg=
+X-Gm-Gg: AZFdTZegmMv5Yx8rWvK80OGmqsVXM+qYroj3Ni+ODqxIC5HzcYoO9NLn4vTYjW9Vuok
+	XdSj5l0Db4DK5la9ySffrz6OYLEIFkDFKJ7v9A+NUg7wBr2ZxUjnvdCbRBvTsLOB2syljV4h66v
+	M1K93BxDislMffjCl/kA+30FOjo+kZNdYPFO7jkj5FWYCDijjNX8sHABRJenjFWxa+GJhF2Tj9c
+	prAfjerSn3/ayBj25QlEhFwnwdIGNMP4U8sXfibf+7z1/VC2FT4k8rZKEmL/tC4E2RtsK32O5fa
+	IBWeK+r8WK8O9yqRbh0BN+OreoFalhvONJ1+9vg74pmGz/u1B1pvXEV5hIRhedYMaaQJfOAjkYm
+	2I/zT3X3nX9AkCUrohDv4KahhGhfz6tqTHK0o12x2GEntQ2MMXxrc0Ap/
+X-Received: by 2002:a05:6820:5711:10b0:715:21d1:b81 with SMTP id
+ 006d021491bc7-73ac85476c4mr11736938eaf.80.1798516010464; Mon, 28 Dec 2026
+ 19:46:50 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 22:46:47 -0500
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,235 +105,88 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 03:46:06 +0000
+In-Reply-To: <31d99bd2-4d22-4de4-b799-d218025a77c2@kernel.org>
+References: <20261226-mfd-exynos-lpass-exynos7420-v2-0-88eb74fe39b1@gmail.com>
+ <20261226-mfd-exynos-lpass-exynos7420-v2-1-88eb74fe39b1@gmail.com>
+ <20261228-deft-neon-cuscus-84ef8c@quoll> <31d99bd2-4d22-4de4-b799-d218025a77c2@kernel.org>
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Date: Mon, 28 Dec 2026 22:46:47 -0500
+X-Gm-Features: Aa3M54pyi9Q_50Gf2upS_IHq7WU9EAKoXHWSIvWXOl_AtxVaxSvtcyvee9YrL6Y
+Message-ID: <CANiBRxc_UueC=EJP=eQG9c34b_+93MeO8+PVKJJoAhVvjZDvfA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: mfd: samsung,exynos5433-lpass:
+ Describe Exynos7420
+To: krzk@kernel.org
+Cc: peter.griffin@linaro.org, s.nawrocki@samsung.com, conor+dt@kernel.org, 
+	robh@kernel.org, lee@kernel.org, krzk+dt@kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	alim.akhtar@samsung.com, linux-samsung-soc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] usb: roles: cached ctrl_role in usb_hs_mux_probe() drops role
-  updates
-- [High] usb: roles: usb_hs_mux_set_role() switches mux before
-  controller teardown
-- [Medium] usb: roles: usb_hs_mux_rollback() restores disconnected port
-  role and seq
-- [Medium] usb: roles: failed rollback mux select blocks USB_ROLE_NONE
-  in usb_hs_mux
-- [Medium] usb: roles: usb_hs_mux_probe() registers switches before mux
-  selection
-- [Low] usb: roles: name[64] truncates port suffix in usb_hs_mux_probe()
---
+Hi Krzysztof,
 
-commit fbe958beea00863b25761c0975d9d74e33407e46
-Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Sorry about the confusing wording in my previous replies. I didn't
+review some of the AI-assisted text carefully enough before sending
+it.
 
-usb: roles: add USB High Speed connector multiplexer driver
+I've gone back to the stock G9209 kernel and DTBs. You're right that
+the missing gate in the downstream clock driver doesn't tell us
+whether SFR0 has its own clock.
 
-This commit adds a driver for a two-port USB High Speed data-line
-multiplexer that exposes a USB role switch per connector and forwards
-the winning connector's role to the controller's role switch.
+I could identify the DMAC and SRAMC gates, but not the SFR0 clock. I
+also found that the downstream driver enables DMAC before all three
+resets (MEM, I2S and DMA), not just the DMA reset as described in v2.
 
-> diff --git a/drivers/usb/roles/usb-hs-mux.c b/drivers/usb/roles/usb-hs-mu=
-x.c
-> new file mode 100644
-> index 0000000000000..0cfe6fe301dc3
-> --- /dev/null
-> +++ b/drivers/usb/roles/usb-hs-mux.c
+Does anyone have an Exynos7420 TRM or a CMU_AUD/LPASS clock diagram
+they can share? In particular, I'd like to find out which clock feeds
+SFR0 and whether the LPASS reset logic itself needs the DMAC clock or
+only the PL330 does.
 
-[ ... ]
+I'll hold off on v3 until I can clarify these points.
 
-> +static void usb_hs_mux_rollback(struct usb_hs_mux *mux,
-> +				struct usb_hs_mux_port *port,
-> +				enum usb_role old_role, u64 old_seq,
-> +				int old_desired, int old_active)
-> +{
-> +	unsigned long flags;
-> +
-> +	if (mux->active_port !=3D old_active) {
-> +		if (mux->active_port >=3D 0)
-> +			mux_control_deselect(mux->mux);
-> +		mux->active_port =3D -1;
-> +		if (old_active >=3D 0 &&
-> +		    !mux_control_select(mux->mux,
-> +					mux->ports[old_active].state))
-> +			mux->active_port =3D old_active;
-> +	}
+Thanks,
+Jiang Tianyou
 
-[Severity: Medium]
-Can a failed rollback mux_control_select() leave mux->active_port at -1
-and block later USB_ROLE_NONE teardowns?
-
-If a fatal signal is pending (causing down_killable() in
-mux_control_select_delay() to return -EINTR) or the mux bus is failing,
-both the initial select and the rollback select fail.  That silently
-leaves mux->active_port at -1 while restoring port->role and leaving
-mux->ctrl_role active.
-
-On a later USB_ROLE_NONE call for the active port, selected !=3D -1 still
-enters the mux_control_select() path in usb_hs_mux_set_role() and aborts
-before turning off mux->ctrl_sw.  A role update on the idle peer port
-also fails if re-selecting the active port fails.
-
-> +
-> +	spin_lock_irqsave(&mux->state_lock, flags);
-> +	port->role =3D old_role;
-> +	port->seq =3D old_seq;
-> +	mux->desired_port =3D old_desired;
-> +	spin_unlock_irqrestore(&mux->state_lock, flags);
-> +}
-
-[Severity: Medium]
-Should usb_hs_mux_rollback() restore port->role and port->seq when the
-caller is reporting USB_ROLE_NONE?
-
-If connector 0 disconnects while connector 1 is waiting, and either
-mux_control_select() or usb_role_switch_set_role() fails during the
-handoff, rolling back restores connector 0's old active role and earliest
-sequence number.
-
-Connector drivers such as usb_conn_detect_cable() and tcpm_reset_port()
-treat USB_ROLE_NONE as a one-shot disconnect and do not retry on error.
-Connector 0 then stays stuck as a phantom active port in
-usb_hs_mux_pick(), starving connector 1 until connector 0 is plugged and
-unplugged again.
-
-[ ... ]
-
-> +	/* Move the data path before the role so a new role sees its connector.=
- */
-> +	old_active =3D mux->active_port;
-> +	if (selected !=3D mux->active_port) {
-> +		if (mux->active_port >=3D 0)
-> +			mux_control_deselect(mux->mux);
-> +		mux->active_port =3D -1;
-> +
-> +		ret =3D mux_control_select(mux->mux, mux->ports[selected].state);
-> +		if (ret) {
-> +			dev_err_ratelimited(mux->dev,
-> +					    "failed to select connector %d: %d\n",
-> +					    selected, ret);
-> +			usb_hs_mux_rollback(mux, port, old_role, old_seq,
-> +					    old_desired, old_active);
-> +			mutex_unlock(&mux->lock);
-> +			return ret;
-> +		}
-> +		mux->active_port =3D selected;
-> +	}
-> +
-> +	/* A same-role move only flips the mux, not the controller. */
-> +	if (selected_role !=3D mux->ctrl_role) {
-> +		ret =3D usb_role_switch_set_role(mux->ctrl_sw, selected_role);
-
-[Severity: High]
-Does switching the mux before tearing down the controller bridge a live
-controller onto the other connector?
-
-When the active connector disconnects and the other is waiting in the
-opposite role, mux_control_select() routes D+/D- to the peer before
-mux->ctrl_sw is notified.  Controllers such as dwc3 queue mode changes
-asynchronously with a 100 ms soft-reset delay, leaving a live host or
-gadget bridged onto the peer connector in the wrong role.
-
-On a same-role handoff, skipping usb_role_switch_set_role() altogether
-means UDC drivers like dwc2 and dwc3-qcom never see USB_ROLE_NONE to
-drop VBUS override or assert soft-disconnect, hot-switching the first
-host's gadget session onto the second host.  In host mode with a default
-MUX_IDLE_AS_IS gpio-mux, the lines flip without an SE0 disconnect period.
-
-When switching away from an active connector, transitioning mux->ctrl_sw
-to USB_ROLE_NONE first before flipping the mux and applying the new role
-avoids both problems.
-
-[ ... ]
-
-> +	/* Match the role the controller is already running. */
-> +	mux->ctrl_role =3D usb_role_switch_get_role(mux->ctrl_sw);
-
-[Severity: High]
-Can caching mux->ctrl_role at probe drop required role notifications on
-first attach?
-
-dwc3_setup_role_switch() initializes its default mode without running
-glue notifiers, while dwc3_usb_role_switch_get() already returns
-USB_ROLE_DEVICE or USB_ROLE_HOST.  On the first attach in that role,
-selected_role =3D=3D mux->ctrl_role skips usb_role_switch_set_role(), so
-glue callbacks such as dwc3_qcom_vbus_override_enable() or
-dwc3_imx_pre_set_role() never run and enumeration fails.
-
-Controllers that omit .get and initialize hardware after registration,
-such as dwc2, report USB_ROLE_NONE at probe, causing later USB_ROLE_NONE
-teardowns to be skipped.  Sysfs role changes on ctrl_sw also leave
-mux->ctrl_role stale and drop matching connector updates.
-
-In addition, selecting connector 0 unconditionally during probe severs
-D+/D- if the controller was already active on connector 1 from early
-boot.
-
-> +
-> +	/* Hold the lock so a found switch cannot call in before both are ready=
-. */
-> +	mutex_lock(&mux->lock);
-> +
-> +	for (i =3D 0; i < USB_HS_MUX_PORTS; i++) {
-> +		snprintf(name, sizeof(name), "%s-port%d", dev_name(dev), i);
-
-[Severity: Low]
-Can the 64-byte stack buffer name[] truncate the "-port%d" suffix?
-
-Because usb-hs-mux DT nodes have no reg property, of_device_make_bus_id()
-concatenates parent node names with ':'.  When dev_name(dev) is 58 bytes
-or longer, both ports truncate to the same name and registering port 1
-fails with -EEXIST.  Allocating the name with kasprintf() avoids this.
-
-> +		desc.name =3D name;
-> +		desc.fwnode =3D mux->ports[i].fwnode;
-> +		desc.set =3D usb_hs_mux_set_role;
-> +		desc.get =3D usb_hs_mux_get_role;
-> +		desc.driver_data =3D &mux->ports[i];
-> +		mux->ports[i].sw =3D usb_role_switch_register(dev, &desc);
-> +		if (IS_ERR(mux->ports[i].sw)) {
-> +			ret =3D PTR_ERR(mux->ports[i].sw);
-> +			mux->ports[i].sw =3D NULL;
-> +			mutex_unlock(&mux->lock);
-> +			goto err;
-> +		}
-> +	}
-> +
-> +	/* Mux state cannot be read back, so start on connector 0. */
-> +	ret =3D mux_control_select(mux->mux, 0);
-> +	if (ret) {
-> +		mutex_unlock(&mux->lock);
-> +		return dev_err_probe(dev, ret,
-> +				     "failed to select initial connector\n");
-> +	}
-
-[Severity: Medium]
-Can a connector driver acquire a published role switch here before
-mux_control_select() fails and unregisters it?
-
-Holding mux->lock only delays usb_hs_mux_set_role(); it does not block
-usb_role_switch_get() from finding the switch in role_class and pinning
-sw->module:
-
-CPU0                              CPU1
-usb_hs_mux_probe()
-  mutex_lock(&mux->lock)
-  usb_role_switch_register(...)
-  mux_control_select(mux, 0)
-    ... (sleeps)                  usb_conn_probe()
-                                    usb_role_switch_get()
-                                    (succeeds, pins module)
-    -> returns error
-  mutex_unlock(&mux->lock)
-  usb_hs_mux_cleanup()
-    usb_role_switch_unregister()
-                                  usb_conn_detect_cable()
-                                    usb_role_switch_set_role()
-                                      -> -EOPNOTSUPP  <-- stranded
-
-The consumer is left bound to an unregistered switch whose role updates
-all fail with -EOPNOTSUPP, while pinning the usb-hs-mux module despite
-probe failure.  Selecting connector 0 before registering the role switches
-avoids publishing them prematurely.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229032908.1239=
-380-1-xiaqinghuan@mail.ustc.edu.cn?part=3D3
+On Mon, 28 Dec 2026 08:40:35 +0100, Krzysztof Kozlowski <krzk@kernel.org> wrote:
+> On 28/12/2026 08:36, Krzysztof Kozlowski wrote:
+> > On Sat, Dec 26, 2026 at 11:49:52AM +0000, Jiang Tianyou wrote:
+> >> Add samsung,exynos7420-lpass alongside samsung,exynos5433-lpass.
+> >> Exynos7420 (hardware VERSION register 0x00370100 observed on silicon;
+> >> Samsung's universal7420 driver maps the compatible to LPASS_VER_370210
+> >> without reading a version register) retains both the LPASS TOP
+> >> (0x11400000) and LPASS-s (0x11500000) register ranges, matching
+> >> exynos7420.dtsi and sound/soc/samsung/lpass.c.
+> >>
+> >> Keep the existing Exynos5433 sfr0_ctrl clock and example untouched.
+> >
+> > I do not see how you kept sfr0_ctrl untouched. Or what is this even
+> > about. Your new device does not have sfr0_ctrl, so are you speaking
+> > about existing device? But how could you even touch existing binding?
+> >
+> > Sorry, this does not go to the right direction and LLM gives you all the
+> > time wrong hints.
+> >
+> >> Unlike Exynos5433's CLK_PCLK_SFR0_CTRL, Exynos7420 CMU_AUD does not
+> >> register a pclk_sfr0 gate (drivers/clk/samsung/clk-exynos7420.c:80,
+> >> 3320-3332 declares the enum entry without a gate). For Exynos7420,
+> >
+> > Drivers are irrelevant. You describe here hardware.
+> >
+> >> describe the sramc clock and the reset-only dmac clock (briefly
+> >> enabled around the DMA software reset pulse so ADMA can clock-gate
+> >> independently afterward) and provide a full example with power-domains
+> >> and child nodes. The example uses literal clock IDs corresponding to
+> >> ACLK_ADMA (5), ACLK_SRAMC (8), PCLK_I2S (3), SCLK_I2S (1),
+> >> PCLK_UART (6) and SCLK_UART (7) from the Exynos7 clock series so it
+> >> validates standalone.
+> >
+> > I understand nothing from entire commit msg.
+>
+> And to be clear: whatever you claim here that Exynos7420 does not have
+> SFR0 is not true. It has. Its address space is almost the same as
+> Exynos5433, so SFR exists and it has the same or almost the same
+> register layout as Exynos5433. Exynos7420 comes additionally with two
+> watchdogs, sysreg and VIC.
+>
+> Best regards,
+> Krzysztof
