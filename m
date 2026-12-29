@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798536409;
-	b=EUPR39pL2v7ybrJeJ041xq5fDDba/ggncqZGeEKalTYUExZ66uxHKYRBJyi6TlMDCGK+
-	 Navit4lhfFUeD9+lniLo/Ha71p4AqJJw6WtrdcDkeWzSF+GEsbrqLYFHe2xLS9f9XEfvm
-	 Q8n7Z4TKUgtUQkCufx3g8tg7GOx/Dwp+ZNbXVC7Q5edTT1ftn7Q4v5+X98rX7ttkUDWlq
-	 oRNehABTtygbw/sZmSfMg+MiRbOZH1QsCqGevUY6bU438VW5V9py0aXHecoQiH5wdCzKz
-	 lvxq6ncLGBdYDShAosKylz5X07JIl2hW7ly0/hzG6dE4KOrtpfOUvhCQyZp0lRfyH3g==
+	b=qHzBRdNewI2JXphPiuTNbCdpjz9coxxzSqKnDc3TYDikGA9ydLfcTKs30QOXDa01j6nT
+	 oqYj5MrkQOM0TqJ7atYRu+udQzm+hOQVd+MDJYrFwZvYVycaIbmCAjlnQ/I18HLgRK7O4
+	 Otb516alkVi4cUzPqsxrttkIssWNvFZ1FsJ10Psq7iefVHMB9QInvlrdxuoLgHaRogqaS
+	 WEj21EJoBJ1tTMu82l2OGeOs5TuYlIb/NpEtzp8WL43TFSI+8/6TMhGMDgG9jYXyKE2iK
+	 g+j0twaOvwMHfBQ7jD7+V1kV403hHzqnctK68Jim97AQQzSnGt2CyLTAcjjtNSUfVNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798536409;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=5DQBcOF7A7ynwX1SpR5nUlE672CehbgG7nwCKSJK4zM=;
-	b=mCI/HWQef+aKJTZ522YIKQJQOV4iZa40107ffqW8u4/tcG9RZVN+x4gYLWyTHenakqFF
-	 2eQQEb/CwMADMkeLwBb45ZshSPvB5bS3pSjN8EQduSXX9AjfGFWt21oSBcskh+7GiezO2
-	 E1EXfKynfTnm+6IbykSPzeXLG+7e2q0WwXtYT8WBgdOWUfgLdNBNwgOcFXVm1PQy8QrgJ
-	 2cMi42BdTDYO2OPkFOYoXvOU1Ks06a6ga90W1D0B1E1SBkwWd6tFD0suo1Y5oMKedxJXU
-	 DSuxRXfsS/sDkledVsYTLa0e278QAods0qUQFQnNRI9IfWhZSoKS27hTVyr+njQdouA==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=I2d5LF4tYTT1mX1jaIwOF/kz6O3Dfah9NWmRV7YDFoE=;
+	b=V7B+aqZYD9EABrOOCHhh5WYWaGHetCOzoihfq9YkfpQ9kGCEO7h6qj2Dkl062kysQM5W
+	 wctutxgHi761ns6v7ADpJd+g20QLX+jWKGe734OelVl68KIjGR5ZTxh3shPewwjkE7U/d
+	 0IG7UDRxDgU6GyA9YlM1QcnI7RQkVeDRy2gcLrgxRELT6R2XGg7NafKldHxO/U6xTPqmt
+	 EFH5hdanTYGapMk4qsX/DoEFM2SG6q1FWcuJzuJbxgH8wSDSjEPqgP54uZjzGMYm50faa
+	 cOcpEFnZePJyG1RIInf6ihVjJwcjRSbWy8rKkzg8R9xZHisjkifwQPYxxUdOc9P7nhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HftK9mJg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APeJxNvU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B06F606A682
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 09:26:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HftK9mJg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9DDE1F000DB;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B833606A685;
 	Tue, 29 Dec 2026 09:26:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APeJxNvU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 979D11F000DA;
+	Tue, 29 Dec 2026 09:26:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798536409;
-	bh=5DQBcOF7A7ynwX1SpR5nUlE672CehbgG7nwCKSJK4zM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HftK9mJg2osKZXg/m60JEsvr7/aE+ghfgGfktdLi8ioxJtOyagSKMIh8zQulJDCk2
-	 maX6bLnX+mPJ77HYl1zFIKUxKN/0C9uJwsqYI4o7cmLRo71DL5aiPoW6+yNlscMCOj
-	 WCOTBOWMNGT7Ywu47Qfd+IpeUFXEIFFgdoNaZiEqBgIECDnJwtfd5tJp2CSuAnC5JW
-	 EJUj0dLVkgIjZDGQH2zipROAs36RHw41V9w/Cpn5+Ge7+mRtdxtzaS7KKPY6xZ7ePM
-	 dDfHA4+4mh8mF+bXzsL1Utw3TuWAlefdlBgMa9OGa4STvAUgNxqv47H0id/Svf9kuY
-	 IDbwezXSIsB2Q==
-Message-ID: <sashiko-outbox-291322@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/6] dt-bindings: media: Add OmniVision OV13855 sensor
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathesh Velayudan" <123v.mathesh@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261229091725.345469-3-123v.mathesh@gmail.com>
-References: <20261229091725.345469-1-123v.mathesh@gmail.com>
- <20261229091725.345469-3-123v.mathesh@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798536408;
+	bh=I2d5LF4tYTT1mX1jaIwOF/kz6O3Dfah9NWmRV7YDFoE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=APeJxNvUN03SpM6dQCeE3FuYRVrkz4QbCO42OoPFZ4Ra+fZVstXqAz0s7vv/AuPJl
+	 UREewIHMHpmC9BELw/tH+VotCZM4E4ueVgeHT4P7Kn5I7rQbxgmWA1xrJnAr2SQSp6
+	 iernVs8+hfGUB2uvUEvXfXQfs/CH06xWq5dkawyihomekhSGVtGZ2GJmv+WQdp0AZ3
+	 jVZi655ycMUE17jGpGVH2iZMsOVSa3TiJTQNF1GkxOrd6fh6qrQSMSUsUTiu9R9CeK
+	 HB3vVjA71grPOgU1S2WU7ZnTLFoUInQW8DI3d/2tGhQvZprYhLflxqriu6z6tp5PCB
+	 DJzGfZvj7r6cQ==
+Date: Tue, 29 Dec 2026 10:26:44 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Stephan Gerhold <stephan.gerhold@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
+	Jaroslav Kysela <perex@perex.cz>, Rob Herring <robh@kernel.org>, linux-sound@vger.kernel.org, 
+	Takashi Iwai <tiwai@suse.com>, Conor Dooley <conor+dt@kernel.org>, 
+	Liam Girdwood <lgirdwood@gmail.com>, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/7] ASoC: dt-bindings: qcom,q6dsp-lpass-ports: Add PCM
+ port and clock IDs
+Message-ID: <20261229-elegant-chivalrous-nuthatch-debea6@quoll>
+References: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
+ <20261228-qdsp6-pcm-v1-1-27884c52e380@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,152 +61,29 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 09:26:48 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261228-qdsp6-pcm-v1-1-27884c52e380@linaro.org>
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] dt-bindings: media: ov13855 example uses &cci_i2c0 instead of
-  i2c node
-- [Low] dt-bindings: media: ov13855 introduces deprecated
-  clock-frequency property
-- [Low] dt-bindings: media: ov13855 0-based data-lanes collides with
-  clock lane 0
-- [Low] dt-bindings: media: ov13855 uses deprecated pwdn-gpios property
-- [Low] dt-bindings: media: ov13855 YAML file lacks trailing newline at
-  EOF
-- [Low] dt-bindings: media: ov13855 port/endpoint schemas omit required
-  properties
-- [Low] dt-bindings: media: ov13855 example defines unused rear_cam_ep
-  label
---
 
-commit 2f52fdc3c9ba5203e75d8d7550372c9f46e978bb
-Author: Mathesh Velayudan <123v.mathesh@gmail.com>
+On Mon, 28 Dec 2026 15:51:49 +0100, Stephan Gerhold wrote:
+> Add DAI IDs for the primary through senary PCM interfaces supported by
+> Q6AFE. Each interface has separate RX and TX ports, similar to MI2S and
+> TDM. The binding already defines bit clock IDs for the first five PCM
+> interfaces. Add IDs for the internal and external bit clocks of the senary
+> interface so DT consumers can request them as well.
+> 
+> Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
+> ---
+>  include/dt-bindings/sound/qcom,q6dsp-lpass-ports.h | 15 +++++++++++++++
+>  1 file changed, 15 insertions(+)
+> 
 
-dt-bindings: media: Add OmniVision OV13855 sensor
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-This commit adds the devicetree binding schema for the OmniVision OV13855
-CMOS image sensor.
+Best regards,
+Krzysztof
 
-> diff --git a/Documentation/devicetree/bindings/media/i2c/ovti,ov13855.yam=
-l b/Documentation/devicetree/bindings/media/i2c/ovti,ov13855.yaml
-> new file mode 100644
-> index 0000000000000..cefc3ecfbc24b
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/i2c/ovti,ov13855.yaml
-> @@ -0,0 +1,118 @@
 
-[ ... ]
 
-> +  clock-frequency:
-> +    description:
-> +      Frequency of the xvclk clock in Hertz.
 
-[Severity: Low]
-Should clock-frequency be dropped from this new binding?  Commit
-aa1826696a55 ("dt-bindings: media: Deprecate clock-frequency property for
-camera sensors") deprecated it for camera sensors in favor of Common Clock
-Framework properties.
-
-Since clocks is already required here, the example below can use
-assigned-clocks and assigned-clock-rates for the programmable SoC clock
-instead.
-
-[ ... ]
-
-> +  pwdn-gpios:
-> +    description:
-> +      Phandle and specifier for the GPIO controlling sensor power-down /
-> +      standby. Optional; when absent the sensor is taken out of standby =
-via
-> +      the mode_select register.
-> +    maxItems: 1
-
-[Severity: Low]
-Should this property be named powerdown-gpios instead of pwdn-gpios?
-Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml marks
-pwdn-gpios as deprecated in favor of powerdown-gpios, so a new binding
-should not introduce the deprecated name.
-
-> +  port:
-> +    $ref: /schemas/graph.yaml#/$defs/port-base
-> +    additionalProperties: false
-> +
-> +    properties:
-> +      endpoint:
-> +        $ref: /schemas/media/video-interfaces.yaml#
-> +        unevaluatedProperties: false
-> +
-> +        properties:
-> +          data-lanes:
-> +            minItems: 1
-> +            maxItems: 4
-> +
-> +          link-frequencies: true
-
-[Severity: Low]
-Are required lists missing under port and endpoint?  Without required
-entries for endpoint under port and for data-lanes and link-frequencies
-under endpoint, an empty port or an endpoint omitting mandatory MIPI CSI-2
-properties passes dtbs_check.
-
-In addition, link-frequencies: true under properties is redundant because
-unevaluatedProperties: false with video-interfaces.yaml already permits it.
-
-[ ... ]
-
-> +    &cci_i2c0 {
-> +        camera-sensor@10 {
-> +            compatible =3D "ovti,ov13855";
-> +            reg =3D <0x10>;
-
-[Severity: Medium]
-Does wrapping the example in &cci_i2c0 break make dt_binding_check?
-dt-extract-example places each example inside a child node under the root
-node, where dtc rejects label references and cci_i2c0 is undefined.
-
-Examples also default to #address-cells =3D <1> and #size-cells =3D <1>, wh=
-ich
-mismatches reg =3D <0x10>.  Wrapping camera-sensor@10 in an i2c bus node wi=
-th
-#address-cells =3D <1> and #size-cells =3D <0> fixes both.
-
-[ ... ]
-
-> +            port {
-> +                rear_cam_ep: endpoint {
-
-[Severity: Low]
-Can the rear_cam_ep label be dropped here?  It is not referenced anywhere
-in the example, which goes against
-Documentation/devicetree/bindings/writing-schema.rst and triggers the
-unused-labels rule in scripts/dtc/dt-check-style.
-
-> +                    data-lanes =3D <0 1 2 3>;
-> +                    remote-endpoint =3D <&csiphy1_ep>;
-> +                    link-frequencies =3D /bits/ 64 <550000000 275000000>;
-> +                };
-
-[Severity: Low]
-Does data-lanes =3D <0 1 2 3> collide with the default MIPI CSI-2 D-PHY clo=
-ck
-lane?  When clock-lanes is omitted, v4l2_fwnode_endpoint_parse_csi2_bus()
-defaults clock_lane to 0, so 4-lane D-PHY should use 1-based <1 2 3 4>.
-
-The data-lanes property schema above also only bounds minItems and maxItems,
-so invalid physical lane numbers such as 0 or 5..8 from
-video-interfaces.yaml are not rejected.
-
-[ ... ]
-
-> +...
-> \ No newline at end of file
-
-[Severity: Low]
-Is a trailing newline missing at the end of the file?  make dt_binding_check
-runs yamllint with the relaxed preset, which flags
-new-line-at-end-of-file as an error.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229091725.3454=
-69-1-123v.mathesh@gmail.com?part=3D3
