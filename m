@@ -1,45 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798582538;
-	b=2KY+Y3gTNwcXT6wLFXMoEu/r08fxQ+y786b+DvVYams5fihymk6EHeEks+tmfDNZtFbK
-	 cdx/gwVGC7QJIZWbbKsurkYoWkEMBOLf+Z3XlwVGUjVIWAO95lwRn4i3+V759Vs2SVU63
-	 MqGRSIbX5jAakITAJDQJ224e1KTSXiuYE+Z2g/T7kLaQ21hb8qoUbsaYUJkvk5Q+IdS1g
-	 R0/tn6syTshpHUJFXGaNfsyoJ94XndrstPzqCqH+o5Xfz73UEORYE/87rmfPi35q9oXJu
-	 SrfxAAC6ZS1LDT106NkSX1yxLULsgONsMEN/Nf/hBHJhF3xnBddR2qHca7Fj1U7rN8g==
+	t=1798584313;
+	b=Dnromi2UTxsXBsL+nw1CbjeQGn9TOtysIalh0n848QWOcqDzNwQPZjQxz2TIXmwBYRgr
+	 fMyRNjq70zvzFkQaFpX1hY51oEsdP2BhkXziOn+72MypiVzo+pVsxcuD0TEiUu50hXLzQ
+	 Wp3ybPB3FiEPjX+IqQ0VF6HQ/AbcrjH5EqfvkR1+Vi4LvF+1B+QTAwtkaMKDZYmUcTFlQ
+	 jIouvQQki/mnqbyc9YLduJ0+EE+QVrgaoI5cYMj50GdLRT1J3u+/HJMd1h3zKRRVMux3Q
+	 FFfOa1g5iPI3ZD0zNwUVp3qDCzf1vAStsZe/m6v0TghQfRGzx7NxSoLYgqGJwX2TdNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798582538;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=BrzZZkITI27NqvnpjjL5ORGuKOAM1Wu5b9Xv2s3WRfY=;
-	b=l3eRhbJ4S2Bguhcb+ezVdm86JjdD7B8F8bjweCfb3TDAbFllbKsgAk9u6dzUY5UshH+0
-	 BMtDpCUiu0zg8YytZICKa9mJe8IqyoCLyiT+388SC73nYRuFN7YKzHBzWWHpwRCyGWnlU
-	 ZPnbk2v0uUoCzPf0/BWULCfhBJF11rr15Aa9ANM1Hn0WQ6gspUNiiOrZoqI022aUBFOBM
-	 0CMsk3pZyW2vBuaG9XH5FTCyGy5HkhettWuwpUkm9jt5H/ZhRLg/+n8HXM2aa2wzdkN8s
-	 RgJkLZS1QxJMX/v1mzAWsVWPDoGqcfKxyPYYFrBiNjma/OpqGIBDscdyNzUjRwYG0kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584313;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=0NuxZ/+rl2vW1Q526J2fBSrsqirpQ9gZWCnhcZSEiDw=;
+	b=wWrwzfV1abdjOZAPBaPXV3JqTFdpLlWQK/bV1jd0+UclE4ZyrufrSIrVygA8GAFAPd1/
+	 0pvjTuBXYGZlHebBnncnNyWRfXXFJRI6TZMuMghiCDRkE/3FneBSlb9cp0+TIbaXJ2t5F
+	 LlWD8RlG/SO/yqVyyHfpWhPcsBvKjE5v1LHOa+oEKgGuO5DTbyj4TLi2V8C4NhFypY18M
+	 D+Qtc2bWn7N+ttSw0Aq5Sa/qI0U8/t+XrmL6VJZEU9sWaUKAG95s9SeEbhk5ugD1RTmV3
+	 NGUSNmGoFdIWENKnZwU81El4bFSg1XqJ1W/ii3jpNVejf1iJv+ULJIY3c1c+wMLYV7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZoLr5st;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gcl7bGtR;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C723E606A31F;
-	Tue, 29 Dec 2026 22:15:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A80B606A31F;
+	Tue, 29 Dec 2026 22:45:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A80B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZoLr5st
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73C311F000D9;
-	Tue, 29 Dec 2026 22:15:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798582538;
-	bh=BrzZZkITI27NqvnpjjL5ORGuKOAM1Wu5b9Xv2s3WRfY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=dZoLr5stsOpT+1qq0HbsRIRpSU2EZ5DU+JVZg7uonRkJHsaECJU6HR3SXTf+SpBwl
-	 aU4Oih/LldlAaQGl+AS+pBYNjWvlgzN0pU+3vjcCx/cPe0710WWdjtgYbmw/68FMeH
-	 fGtwy0ykCFvcIkqAsmLmuKyaq+svA/MpYNh4HEztFyStKzIbfHLW4gn6HPYn1jjSYT
-	 yk1GkFXp6H6kUWXhnqZQbc4WmkhpFcVeoo8LGU1yA1DhS0y0nCLScxyYq80HbhEWOW
-	 UiYRkL45AAKaIKsROj0rVDtFJjOnPNpVcxoOMbgw9JzyS05ZjDlIKjxcb4++AVLxrf
-	 cveKV/bdJcZQw==
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gcl7bGtR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798584312; x=1830120312;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=0NuxZ/+rl2vW1Q526J2fBSrsqirpQ9gZWCnhcZSEiDw=;
+  b=Gcl7bGtRDG8H+x21Zre9DYkBs+k0yPLjKor4Zw7PFsFwlEMWLrez2tld
+   XF177fCgdh18AaC4H222mXTSU7tgAfVOTcxri7MC7IUcGl2V6y0c3TZHR
+   PrykRGwnuUXgu9UHtLS4vSjzsQbSzHxvrHgplmPpxM2rEfEUjSyceqc01
+   Ue6e1EE6Z7aZsw9GRngldvCroPlV2zhHvdZrc5jx1pip8Qx8adEDiFp/w
+   6Y06xRvKADhL+HUkFOaDRDtmD3+76oS+HBL0cgNfbNdzMVD9/+LXhVtzA
+   By3VxRAPH9Qg7DmT7/AS5ILu7oiNmUJsJU7e815a1Z6T7jq/1D4/lYdf1
+   w==;
+X-CSE-ConnectionGUID: 634dk1PoTGeVCotxy4ANsg==
+X-CSE-MsgGUID: 0vHEy9LwRMCbehiruVdp5A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7516576"
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="7516576"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 14:45:12 -0800
+X-CSE-ConnectionGUID: kaPBMwt0QxSNYYekhmC/Yw==
+X-CSE-MsgGUID: jOwa7G1hQgGAhweVFec8YQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="21074684"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa006.fm.intel.com with ESMTP; 29 Dec 2026 14:45:09 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xifwI-000000004N9-14cL;
+	Tue, 29 Dec 2026 22:45:06 +0000
+Date: Tue, 29 Dec 2026 23:44:57 +0100
+From: kernel test robot <lkp@intel.com>
+To: Mathesh Velayudan <123v.mathesh@gmail.com>, mchehab@kernel.org,
+	sakari.ailus@linux.intel.com, dan.scally@ideasonboard.com,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, git@apitzsch.eu,
+	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mathesh Velayudan <123v.mathesh@gmail.com>
+Subject: Re: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor
+ driver
+Message-ID: <20261229233418.eIGF6wCN-lkp@intel.com>
+References: <20261229091725.345469-6-123v.mathesh@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -49,81 +87,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 3/3] of: kexec: remove stale kho properties even
- without kho support
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
- baoquan.he@linux.dev, pratyush@kernel.org, robh@kernel.org, 
- saravanak@kernel.org, devicetree@vger.kernel.org, graf@amazon.com, 
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- liveupdate@lists.linux.dev
-In-Reply-To: <azIoNZnFL0y9UY8b@kernel.org>
-References: <20261224222938.811248-1-tatashin@kernel.org>
- <20261224222938.811248-4-tatashin@kernel.org>
- <azIoNZnFL0y9UY8b@kernel.org>
-Date: Tue, 29 Dec 2026 17:15:36 -0500
-Message-Id: <179858253622.942462.8368755536360971250.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1747; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=22r9E19bApsh13VbtJUIYQ1qzWKvJKWlNPwojneAz/g=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNDEIJ7wCRCuaAeHudzxUfiXut58WDdUu+FKlZ
- 4JQAX+jbP2JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazQxCAAKCRC7dyhM23N6
- 3l+DD/oDKzRf2JiH1iRQerzH2kxCN0zFKOQqt3L3fS6MJbrOtojx2PhdpWTcg9XmV2WAsLrmaLJ
- 9iKir2U+HUE+IYfOSTRxOZQp6TGQKAaA7DkbN1wta2LKAxBP7cC5I3o/FtteX/x68k2QWHhEaC5
- p456uG5IDMTE3DztqRFlYioV/f4LZw+SmesymvJ1t2WfHCAvcICcbS2790ZFh8ZqcXpqZSkch2k
- dSUrx8WPIHAuqqca7AgPtmoLWGSDpU570NDr3vMNaTp8RyIYxtyttSyrJ8P8HLLmCxNJ2P7NbQr
- 34Jf489CrlypiIkp/ZalqaXoMVc7xV7+0EBcZHh6tqiPViIz6o9FvrHKds/yDOQyLzLzOzD0hSk
- zhWQSitlKhvy+Vh2OyWUiqGBIduL5lWqaOJe2AM8CVlvdXsYck0gXxx1kur3jrFEit/6A+e7kJT
- SwK90IMwtKpu3xJy1vz+5/hibcpqyYI7zxjuX1Irl8/TdaDFkLIidYb10mQ1SFZskSXAMWpzmmt
- eq7hOPP0DIpcP0o38u9ljIDGZijabLIeHBHuVB/OY/HH6kEV7j7QEIpTp+jE7dGSrsbehm7AJu4
- 4fFrHtKOD5CSr+IOH4nRQjZXXxmCSEB/AdEIeVBcuqCDQI7PJbt3ETZ6V9kjZz/j1xrf5T5/cD1
- R6iC9MMRLXBWSEA==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229091725.345469-6-123v.mathesh@gmail.com>
 
-On 2026-12-28 11:13:25+02:00, Mike Rapoport wrote:
-> On Thu, Dec 24, 2026 at 05:29:38PM -0500, Pasha Tatashin wrote:
-> 
-> > A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
-> > properties in /chosen and can reuse the memory they describe. On the
-> > next kexec it copies its boot FDT, but the code that removes those
-> > properties is compiled out. A third kernel with kho enabled can then
-> > try to revive state at addresses that no longer belong to the handover.
-> > 
-> > Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
-> > new properties only when the current kernel supplies a handover.
-> > 
-> > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> > ---
-> >  drivers/of/kexec.c | 4 +---
-> >  1 file changed, 1 insertion(+), 3 deletions(-)
-> > 
-> > diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
-> > index bb4e0d9bfd38..2c5e1edc1ed1 100644
-> > --- a/drivers/of/kexec.c
-> > +++ b/drivers/of/kexec.c
-> > @@ -258,7 +258,6 @@ static inline int setup_ima_buffer(const struct kimage *image, void *fdt,
-> >  static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node)
-> >  {
-> >  	int ret = 0;
-> > -#ifdef CONFIG_KEXEC_HANDOVER
-> >  	phys_addr_t fdt_mem = 0;
-> >  	phys_addr_t fdt_len = 0;
-> >  	phys_addr_t bootmem_arr = 0;
-> > @@ -271,7 +270,7 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
-> >  	if (ret && ret != -FDT_ERR_NOTFOUND)
-> >  		return ret;
-> >  
-> > -	if (!image->kho.fdt || !image->kho.bootmem)
-> > +	if (!IS_ENABLED(CONFIG_KEXEC_HANDOVER) || !image->kho.fdt || !image->kho.bootmem)
-> 
-> Can the new case go as a separate if? Would be a tad more readable.
+Hi Mathesh,
 
-Sure, I will send a v2.
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on robh/for-next]
+[also build test WARNING on linuxtv-media-pending/master sailus-media-tree/master linus/master v7.4 next-20261229]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Mathesh-Velayudan/media-i2c-dw9719-Add-support-for-DW9800W/20261229-144719
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/robh/linux.git for-next
+patch link:    https://lore.kernel.org/r/20261229091725.345469-6-123v.mathesh%40gmail.com
+patch subject: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor driver
+config: m68k-allmodconfig (https://download.01.org/0day-ci/archive/20261229/20261229233418.eIGF6wCN-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229233418.eIGF6wCN-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261229233418.eIGF6wCN-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   drivers/media/i2c/ov13358.c:2746:20: error: initialization of 'int (*)(struct v4l2_subdev *, const struct v4l2_subdev_client_info *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' from incompatible pointer type 'int (*)(struct v4l2_subdev *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' [-Wincompatible-pointer-types]
+    2746 |         .set_fmt = ov13358_set_pad_format,
+         |                    ^~~~~~~~~~~~~~~~~~~~~~
+   drivers/media/i2c/ov13358.c:2746:20: note: (near initialization for 'ov13358_pad_ops.set_fmt')
+   drivers/media/i2c/ov13358.c:2505:12: note: 'ov13358_set_pad_format' declared here
+    2505 | static int ov13358_set_pad_format(struct v4l2_subdev *sd,
+         |            ^~~~~~~~~~~~~~~~~~~~~~
+>> drivers/media/i2c/ov13358.c:2718:12: warning: 'ov13358_runtime_suspend' defined but not used [-Wunused-function]
+    2718 | static int ov13358_runtime_suspend(struct device *dev)
+         |            ^~~~~~~~~~~~~~~~~~~~~~~
+>> drivers/media/i2c/ov13358.c:2709:12: warning: 'ov13358_runtime_resume' defined but not used [-Wunused-function]
+    2709 | static int ov13358_runtime_resume(struct device *dev)
+         |            ^~~~~~~~~~~~~~~~~~~~~~
+
+
+vim +/ov13358_runtime_suspend +2718 drivers/media/i2c/ov13358.c
+
+  2708	
+> 2709	static int ov13358_runtime_resume(struct device *dev)
+  2710	{
+  2711		struct i2c_client *client = to_i2c_client(dev);
+  2712		struct v4l2_subdev *sd = i2c_get_clientdata(client);
+  2713		struct ov13358 *ov13358 = to_ov13358(sd);
+  2714	
+  2715		return ov13358_power_on(ov13358);
+  2716	}
+  2717	
+> 2718	static int ov13358_runtime_suspend(struct device *dev)
+  2719	{
+  2720		struct i2c_client *client = to_i2c_client(dev);
+  2721		struct v4l2_subdev *sd = i2c_get_clientdata(client);
+  2722		struct ov13358 *ov13358 = to_ov13358(sd);
+  2723	
+  2724		ov13358_power_off(ov13358);
+  2725	
+  2726		return 0;
+  2727	}
+  2728	
 
 -- 
-Pasha
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
