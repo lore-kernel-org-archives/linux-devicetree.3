@@ -1,55 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798533866;
-	b=e2iQ+fR5m+JewoNmOhMUavR5PwQLIvrBGEQRBnXuaHRG7S/iNrUGK6kMzOLJlTtpxKyA
-	 8Rr0lu1T/ckZyseledBHbxNpXpfwOhF90wXSofqyHuxv56WsLsPn0JJ32YQkHWyBoIz94
-	 ICC+K75ddAFwJ2NChkdtcUcpyx8GTCYG1bTHeVJjCiCFU7Z9T/mpAEfV5S2gQzcwAf5CL
-	 DOYBKXmia0Q/qjlEhOWONXcsdE/hf4hm0mDklX4qgHLsHpt/pq+G672+DxvGca4aVUeMo
-	 8/UGOPHSuvyFDaCV13qQG4ofru3vJfXWfPFCIkvMI3Y/gTaMoStf6H+xVDeO/2Mt1EA==
+	t=1798533949;
+	b=eX7x+ab39tGLRj3Y9n+8vo1PS/8YitEHiUQ4FzYkXXB1axhO9ECLzBTj1gLHC46qDQLK
+	 sMyRgpCcs7+gv0M0tM+re8IahcgZEdwZKBYroj+RZ6tDgkuM7vGdmZ6B6Evrko8QiHu3+
+	 x1B97Zd4QyRdDyzkRbnP9tNudHYnJTDHzs4XKIRf9iidvsh9vfbW5JVh1hHCl6tWpZ0La
+	 40qA09Ny2TYxu7+yChsps1yGymk+a/CEoBNVlZ8z7TmzbxErtNGyBX8h6uKuZ+WLT/T5g
+	 5k3PksNPD4XII+z2++p398ANMzjbpt1m+Q680MRI52LSVsez43IuryKOQdu3+WPHG8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533866;
-	h=DMARC-Filter:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
-	bh=OuYX6lJqJ8aKVZwMXvVuCTfo/OGSvzxY4o1qYq54Le8=;
-	b=Mb2mhLP3d61LQfwE/nRdG+r7qJ3BlRLGgVIARbptsuAO3QQZky2ssseIqRA7dOhZIZvQ
-	 r1pFPKl8/HKmUvSIPppFPUpUGsZoej3jm5rgqVSgkIkKpxsZsJjOtySN1vUfVXHYL1cIa
-	 c0ajIuQaFWpvnVyAnvoUJ2OHissu2pQFCHwGZDcTrJ13SmQKbz6zHwNQfx/cXmkh+dIGs
-	 vr15VNYX6+Oyn603lrkl1tME8hJufp+x3sOrD3Fi+QblEjDAQEcUQQwT0D9RFNRugJJK2
-	 qNVZ48G4ZGTdjAdo1kvu6V5XDK8KmHtgPTkqrQjz5VqVRzRzlCaFiF8Ce/yA3AEIJvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798533949;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bOm8WL8vVfnHZPHgByxyWT7pgcEfEtzKpOtDe1zq9GI=;
+	b=VhkmQmQIuNMmDnRsDEc6MmCknafnmM/dzBc3jkp36N3y9zzbX/lkYHh7sW4nAGv4mGC/
+	 TEcSu+3CLXmlqSWnCOEdgXhaGbTOhgt4lkKEXSKqKbIKZyWUT7N/PhSJjZcjR9A1tfBw4
+	 k7SFNONaZdSI6zpDOlYPCUbbEVnLTFZhHvdHzk5q9GAaiDwXN046hzo8JyxopfoRgVDiX
+	 gpoUG4rnLpo7sBEeTl6aKG3SZPOnHaWL5l5HU0uuv0HYQbS7m5jk4kl9QbnypRG1Hb/ye
+	 QRVx4I7Qvp31F0LPHRyD1xrIRNaxAMrB6rsL2hs9MailJSc1DFQtKHpRGJKjS3uk7Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	arc=none smtp.remote-ip=64.106.246.77
-Received: from mailsc.amlogic.com (unknown [64.106.246.77])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4XeH0BU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00EA9606A31F;
-	Tue, 29 Dec 2026 08:44:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00EA9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
-Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 29 Dec
- 2026 00:44:15 -0800
-From: Cheng Li <cheng.li@amlogic.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-CC: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
-	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
-	<khilman@baylibre.com>, <jbrunet@baylibre.com>,
-	<martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
-	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <linux-phy@lists.infradead.org>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-amlogic@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v2 1/6] dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
-Date: Tue, 29 Dec 2026 08:44:01 +0000
-Message-ID: <20261229084401.3744071-1-cheng.li@amlogic.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <db1215c4-88a1-424d-aef4-988236977503@kernel.org>
-References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com> <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com> <179846250314.103090.3795572184682660547.b4-reply@b4> <179846259035.103090.4654263661909754400.b4-reply@b4> <20261229023921.3722146-1-cheng.li@amlogic.com> <db1215c4-88a1-424d-aef4-988236977503@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2877606A31F;
+	Tue, 29 Dec 2026 08:45:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4XeH0BU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 842351F000D9;
+	Tue, 29 Dec 2026 08:45:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798533948;
+	bh=bOm8WL8vVfnHZPHgByxyWT7pgcEfEtzKpOtDe1zq9GI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=E4XeH0BUWp4d1h7CO1u2Ne5x7whBMOMxdIuLmSQn+LtExcCEMq/jkgUrlBFkAlGay
+	 3gIYfqW9Borobu8vDD8U7n6ej7fuYeFq5K7a57ZFxUfaK8phnd0D2Z/Y9ebIIZXTnL
+	 uzuB6qfZjXVQh8DY3l+3V0zQYC8KmGSlky+QLtnBd6fXjYEtAaL7L/ahg8fQZgHAmc
+	 UhIrARricUgHVVJZGE3XnsBpy72eeYutKcN0oRN/C8vEZ1YaAi8wK/DF70ESzoHnPi
+	 zKJ4lkrBWBGy3Ry3w15O8wsYiwpXALKVnbLHvzFaIXJnGACjsa0nr23oR924Qn09x/
+	 js6fE8Y3V3OTQ==
+Date: Tue, 29 Dec 2026 09:45:43 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Liu Yufei <lyf98405@gmail.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] i2c: Add HiSilicon Hi3516CV610 I2C controller support
+Message-ID: <20261229-glorious-groundhog-of-triumph-21a248@quoll>
+References: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,19 +57,28 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
 
-On 29/12/2026 07:19, Krzysztof Kozlowski wrote:
-> Heh? You cut entire context. What is this about? Also are you just
-> confirming here with output of LLM? What's with such practice...
+On Mon, Dec 28, 2026 at 05:01:02PM +0800, Liu Yufei wrote:
+> This series adds Devicetree bindings and a driver for the HiSilicon
+> Hi3516CV610 I2C controller.
+> 
+> The controller implements a hardware timing command sequence engine with
+> 64-byte TX/RX FIFOs, supporting standard (100 kHz) and fast (400 kHz)
+> modes, single read/write transfers, and combined write-then-read transfers
+> via repeated START.
+> 
+> Tested on a HiSilicon Hi3516CV610 DEMB board against an on-panel Hynitron
+> CST3530 touch controller (address 0x58 on I2C1), covering single-byte
+> read/write, combined write-then-read (50 bytes and 72 bytes across FIFO
+> watermarks and full FIFO depth), and NACK/arbitration-lost error handling.
+> 
+> Public TRM: https://gitcode.com/HiSpark/Hi3516CV610
 
-Sorry about that. My previous reply was meant to address your comments on
-v2 patch 1/6, but I dropped the quoted context and sent a bare summary to
-the list. I'll keep the quotes and reply inline from now on. I'm preparing
-v3 with the fixes from your review and will send it shortly.
+Where exactly? I went to above URL but see no TRM.
 
 Best regards,
-Cheng Li
+Krzysztof
+
