@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528875;
-	b=V/8ebeYZf6NRXyNfktkKwRh/G6IlZU913n6N0d2pSrrkkKE3OK1TJBDBqfgd9v8BpIzN
-	 XUvyBZ9lo5zfI5c4mnAY7dZTptH3bS9Rq4GAMALjeujhGMDfqVC2FARFEDrqxVwkKfy4W
-	 d6JZhh6iylcKPDdQg5ZbXJj88QKhXm5hwNo5/u42f2k4MHrAH8dsWNe3zKQ5fOIIn3swo
-	 y3fS43DwLdfb6JDxAqQG0doa91ZDFR+OatRsNgYTK1NtfApF7XpJnwRrFuIHgSba9gf8y
-	 66i17YS72WRUxb1141mQIexbglSU2Q12IRwtAh5YzhZ8TXqDVCk55mfJQWlYe6ow4ow==
+	t=1798529255;
+	b=MnduF5eSvvgOCjC7hMWH9ym/OV3X+BbtESYpKz/iUTCslXTNiWYGXAxraXqMWz0EG64c
+	 40vyE1BRixKHYnOPuFyGJkAKsKzG2bOp7RpjsSPgy0zRZ+eaWRl90ZrJ/4dqMc06z60pm
+	 f7KmMlMweNJT0S0RNUbjKKO74YWxP3XS9dpzUciWenQ/LaFhSoyRS8oBKXSu/ywYDfZpd
+	 9w+OnXyHFeGxVMxxqDMbzfbaQxKApXGh+fbHhAl3QByDSI+xK2H6xX/DcNE8VnadZ1Tlr
+	 K9eHNaiWK6wnSNr1vlXccrwknS8IAdVKj9kVpTY3fXgdlPqM5/Fj7i/cDSptNI55NAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798529255;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=C6fjpw82CVoYHIZrxJKgNdB3j8QfBS/0vkYzQGwNlXk=;
-	b=esMJTgcFtdNPWFbobXPZgwx4M5G1dQAizPdKYOS40m/A4sVP5ByFxvQfUXVhwdPiTumz
-	 BKaNFejCavda7gnmgUQ3QYdZW1BeIQHuc0WSXipj9OEH7NA7Qu+2Qi4mNfYp43bLTze2f
-	 TxzOyoPcrJiEoYR8L93a9DQJ0LMAYkn0qTYlD/EiLatr5Hgz5hDBd1AYxj2875U0/IYHi
-	 o10CFZKPXNVNYUSfQTzyZOzqpuFO3h1G1jEXbh/+OMRYoEGL8uwNguG16nmJm74AIW4D1
-	 4/jtQTw0Vjq6WdWpGQRwoWUsap6QIdd7UeXHS9FsyxZgj//ZQrGAFb5Rpevp/elNzWA==
+	bh=b4MRUuOlfiaEpSYqcYkYkWQuyJPfE1PAlI8/nirdMug=;
+	b=lT3ZtCbFxT2lVZCfRg+40J2J5U10qpTneW89UI2R5euMX25wePsWiJdGN2/oKtgcSdTu
+	 Om2M5qSt+ZbPdR3q5Yssk4Y5LpC76/kAd92omJIgla6dSf3PXAofCOAmlFq/mBQygfW1c
+	 VCWW1gH/8CQ+82oQUY0VC/cdStJARyRnnrfQ3NfdF6MM3kIswrQUPedBYe5qbHDl2Sjka
+	 qCHdpC2t4ZIiMRpyT5mYbQopys14EX7upHwWLgdj6CBHVvg0hUTnmMoqQbDwEBBYiN5du
+	 miDMfXZ3F8ehj2OXH41hyeAQ15eoLXJqvcL/4rtEW1melAyqeC62KTcr9pilCbuUdxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7mmdYPT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEcC297o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5BB2606A31F;
-	Tue, 29 Dec 2026 07:21:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F53606A330;
+	Tue, 29 Dec 2026 07:27:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7mmdYPT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CABC1F000D9;
-	Tue, 29 Dec 2026 07:21:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEcC297o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28D1E1F000D9;
+	Tue, 29 Dec 2026 07:27:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798528875;
-	bh=C6fjpw82CVoYHIZrxJKgNdB3j8QfBS/0vkYzQGwNlXk=;
+	s=k20260515; t=1798529255;
+	bh=b4MRUuOlfiaEpSYqcYkYkWQuyJPfE1PAlI8/nirdMug=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L7mmdYPT30IRZoMLksXoBt7Cb9xPcjWVEVB6N0omv50yr8lMioo5DmC8ERTLHlzxs
-	 j+ANq8xsOQpZuaEZ7IuDS/6rP6gsmBEs4vZJfQrY89Aivez/UCGPjrvFyf46yc65F3
-	 LZr6vg3UKBJhXCQENQnNvtUNP5llr1INk/Wo4q1a8kYkH6+yXoJsuWGeV8GQCohI6l
-	 l7lFsWpYP1DfX2jigb3xRKjhRbywY68Ab2FTN7q5vhaHxtf1UJzmgWpd7Gbe4PKHog
-	 IxHKiRgRh5dSreIQw1mMwqWFu9gGTu0DIq7ynCgAfhFzWP2H/z+1sVJfIBio5vlydl
-	 ibi6y0nTIDCWQ==
-Message-ID: <sashiko-outbox-291244@kernel.org>
+	b=UEcC297o4f+8YeEot20eBNMLBe4IRLZSPrZCYJrzF1gcpKUUWT/jHgXSU6uHhcuSu
+	 JSCXOS6z3eIMxUgyodWvP7kM7CUi1/X1ULJ/kaZwhBflBcslYk8S7wUbkpmjTb+2Dk
+	 RJZQ/bwi0hEIgvCfXLgY+h4MzrufB+ZjBPpLyU3clkf+DD4XERSOlMQdjnv91qtD8/
+	 nd5YW+onn5cpzEp7V+yUJr7U91WYtdItRdFj7A+OMYbksc7pKLf8dFwFuiLDjgXZ18
+	 0r6l+R29KuSJxX3yr6KdKt7qoenxxs38yvuapGYRwUrV+2ZnTDETeQPdzLM21H/rnb
+	 x7oA+qR5I7vCw==
+Message-ID: <sashiko-outbox-291249@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 5/6] firmware: qcom_scm: Add secure logging SCM
- interfaces
+Subject: Re: [PATCH RFC v2 6/6] firmware: qcom: Add TrustZone and QSEE log
+ tracing
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261229-qcom_secure_log_rfc-v2-5-e04302779d2d@oss.qualcomm.com>
+In-Reply-To: <20261229-qcom_secure_log_rfc-v2-6-e04302779d2d@oss.qualcomm.com>
 References: <20261229-qcom_secure_log_rfc-v2-0-e04302779d2d@oss.qualcomm.com>
- <20261229-qcom_secure_log_rfc-v2-5-e04302779d2d@oss.qualcomm.com>
+ <20261229-qcom_secure_log_rfc-v2-6-e04302779d2d@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,231 +61,308 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 07:21:15 +0000
+Date: Tue, 29 Dec 2026 07:27:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Medium] firmware: qcom_scm: qcom_scm_register_qsee_log_buf() narrows
-  u64 status to int
-- [Medium] firmware: qcom_scm: QSEELOG helpers misroute under
-  SMC_CONVENTION_LEGACY
-- [Low] firmware: qcom_scm: qcom_scm_get_feat_version() doc contradicts
-  code
-- [Low] firmware: qcom_scm: qcom_scm_register_qsee_log_buf() doc
-  contradicts code
-- [Low] firmware: qcom_scm: qcom_scm_get_feat_version() duplicates
-  qseecom version call
-- [Low] firmware: qcom_scm: QSEELOG macros placed in SIP section of
-  qcom_scm.h
+- [Medium] firmware: qcom: ignore HLOS-unmapping flag in
+  qcom_secure_log_query_status()
+- [Medium] firmware: qcom: unbind/rebind orphans QSEE buffer and fails
+  with -EBUSY
+- [Medium] firmware: qcom: non-atomic cursor reads tear in
+  qcom_log_read_position()
+- [Medium] firmware: qcom: per-poll kvmalloc()/kvfree() churn in
+  qcom_log_read_log()
+- [Low] firmware: qcom: qcom_secure_log_get_layout() falls back to
+  legacy on >9.4
+- [Low] firmware: qcom: mix guard(mutex) and goto unwind in
+  qcom_secure_log_qsee_init()
+- [Low] firmware: qcom: one-shot IMEM slot kept mapped in
+  qcom_secure_log_tz_init()
+- [Low] firmware: qcom: separate 50 ms pollers in qcom_log_collect()
+  double wakeups
 --
 
-commit d9dc0ab40522cc6d06c6ed8cb3c3ad3c531b76e8
+commit 508e9fc9451c83abae63629b370eb7b12b453cc1
 Author: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
 
-firmware: qcom_scm: Add secure logging SCM interfaces
+firmware: qcom: Add TrustZone and QSEE log tracing
 
-This commit adds SCM helper functions to query secure firmware feature
-versions, check secure log encryption and access policy, and register an
-HLOS-owned QSEE log buffer.
+This commit adds the qcom_secure_log driver to poll plaintext TrustZone
+and QSEE diagnostic ring buffers and emit complete log lines through the
+qcom_secure_log:qcom_log trace event.
 
-> diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qco=
-m_scm.c
-> index ee2d801892b0c..242dce5775dc0 100644
-> --- a/drivers/firmware/qcom/qcom_scm.c
-> +++ b/drivers/firmware/qcom/qcom_scm.c
-> @@ -410,6 +410,38 @@ static bool __qcom_scm_is_call_available(struct devi=
-ce *dev, u32 svc_id,
->  	return ret ? false : !!res.result[0];
->  }
-> =20
-> +/**
-> + * qcom_scm_get_feat_version() - Query a secure firmware feature version
-> + * @feature_id: Firmware feature identifier
-> + * @version: Destination for the firmware's encoded feature version
-> + *
-> + * The returned value is feature data, not a firmware status code. Its
-> + * interpretation depends on the feature being queried. The destination
-> + * is updated only when the SCM call succeeds.
-> + *
-> + * Return: 0 on success, -EINVAL for a NULL destination, -ENODEV if SCM
-> + * is not initialized, or a negative error from the SCM call.
-> + */
-> +int qcom_scm_get_feat_version(u32 feature_id, u64 *version)
-> +{
-> +	struct qcom_scm_desc desc =3D {
-> +		.svc =3D QCOM_SCM_SVC_INFO,
-> +		.cmd =3D QCOM_SCM_INFO_GET_FEAT_VERSION_CMD,
-> +		.owner =3D ARM_SMCCC_OWNER_SIP,
-> +		.arginfo =3D QCOM_SCM_ARGS(1, QCOM_SCM_VAL),
-> +		.args[0] =3D feature_id,
-> +	};
-> +	struct qcom_scm_res res =3D {};
-> +	int ret;
-> +
-> +	ret =3D qcom_scm_call(__scm->dev, &desc, &res);
-> +	if (!ret)
-> +		*version =3D res.result[0];
-> +
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_GPL(qcom_scm_get_feat_version);
-
-[Severity: Low]
-Does the kernel-doc for qcom_scm_get_feat_version() match its implementatio=
-n?
-
-The Return comment promises -EINVAL for a NULL version pointer and -ENODEV
-when SCM is not initialized, but the function dereferences __scm->dev witho=
-ut
-checking qcom_scm_is_available() and writes *version directly.  Future
-callers relying on the documented contract could omit those checks.  Either
-add the checks or update the kernel-doc to match the caller-precondition
-convention used by other qcom_scm helpers.
-
-[Severity: Low]
-Can qcom_scm_qseecom_get_version() in this same file reuse
-qcom_scm_get_feat_version()?
-
-qcom_scm_qseecom_get_version() already issues the exact same SIP svc=3D0x06
-cmd=3D0x03 feature-version SCM call using private duplicate enums
-(QSEECOM_TZ_OWNER_SIP, QSEECOM_TZ_SVC_INFO, QSEECOM_TZ_CMD_INFO_VERSION).
-Reusing qcom_scm_get_feat_version() avoids maintaining two parallel copies =
-of
-the same interface.
+> diff --git a/drivers/firmware/qcom/qcom_secure_log.c b/drivers/firmware/q=
+com/qcom_secure_log.c
+> new file mode 100644
+> index 0000000000000..efb58c23a6a36
+> --- /dev/null
+> +++ b/drivers/firmware/qcom/qcom_secure_log.c
 
 [ ... ]
 
-> @@ -1128,6 +1160,83 @@ bool qcom_scm_restore_sec_cfg_available(void)
->  }
->  EXPORT_SYMBOL_GPL(qcom_scm_restore_sec_cfg_available);
-> =20
-> +/**
-> + * qcom_scm_query_encrypted_log_feature() - Query secure log encryption =
-state
-> + * @enabled: Destination for the firmware's log encryption state
-> + *
-> + * This legacy query does not report plaintext availability or QSEE buff=
-er
-> + * access requirements. A zero result does not establish HLOS log access.
-> + *
-> + * Return: 0 on success or a negative errno. The output is unchanged on =
-error.
-> + */
-> +int qcom_scm_query_encrypted_log_feature(u64 *enabled)
+> +static int qcom_secure_log_get_layout(struct device *dev, bool *enlarged)
 > +{
-> +	struct qcom_scm_desc desc =3D {
-> +		.svc =3D QCOM_SCM_SVC_QSEELOG,
-> +		.cmd =3D QCOM_SCM_QUERY_ENCR_LOG_FEAT_ID,
-> +		.owner =3D ARM_SMCCC_OWNER_TRUSTED_OS,
-> +	};
-> +	struct qcom_scm_res res =3D {};
+> +	u64 version;
+> +	u32 major, minor;
 > +	int ret;
 > +
-> +	ret =3D qcom_scm_call(__scm->dev, &desc, &res);
-> +	if (!ret)
-> +		*enabled =3D res.result[0];
+> +	ret =3D qcom_scm_get_feat_version(QCOM_SCM_FEAT_DIAG_ID, &version);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Cannot query TZ diagnostic feature ver=
+sion\n");
 > +
-> +	return ret;
+> +	major =3D FIELD_GET(GENMASK_ULL(31, 22), version);
+> +	minor =3D FIELD_GET(GENMASK_ULL(21, 12), version);
+> +	/* Diagnostic feature versions 9.2, 9.3 and 9.4 use 32-bit positions. */
+> +	*enlarged =3D major =3D=3D 9 && (minor =3D=3D 2 || minor =3D=3D 3 || mi=
+nor =3D=3D 4);
+> +	return 0;
 > +}
-> +EXPORT_SYMBOL_GPL(qcom_scm_query_encrypted_log_feature);
 
-[Severity: Medium]
-Can qcom_scm_query_encrypted_log_feature(),
-qcom_scm_query_secure_log_status(), and qcom_scm_register_qsee_log_buf()
-misroute calls under SMC_CONVENTION_LEGACY?
+[Severity: Low]
+What happens on firmware reporting a diagnostic feature version newer than
+9.4, such as 9.5 or 10.0?
 
-All three helpers pass .owner =3D ARM_SMCCC_OWNER_TRUSTED_OS and
-.svc =3D QCOM_SCM_SVC_QSEELOG (0x01) to qcom_scm_call().  In
-drivers/firmware/qcom/qcom_scm-legacy.c, scm_legacy_call() ignores
-desc->owner and encodes only SCM_LEGACY_FNID(desc->svc, desc->cmd).  Because
-QCOM_SCM_SVC_QSEELOG shares service ID 0x01 with QCOM_SCM_SVC_BOOT, calling
-any of these helpers on a legacy-convention platform silently sends commands
-0x0b, 0x0f, or 0x06 to the boot service instead of returning -EOPNOTSUPP.
-Rejecting SMC_CONVENTION_LEGACY (or non-SIP owners in scm_legacy_call())
-would prevent this aliasing.
+Right now any version outside 9.2..9.4 silently falls back to *enlarged =3D
+false, so the driver allocates a 32 KiB QSEE buffer and parses 32-bit
+cursor fields as 16-bit halves.  Rejecting unknown versions with
+-EOPNOTSUPP (or matching a version range if 32-bit positions remain
+forward-compatible) would avoid silent cursor corruption.
 
 [ ... ]
 
-> +/**
-> + * qcom_scm_register_qsee_log_buf() - Register an HLOS-owned QSEE log bu=
-ffer
-> + * @buf: Physical address of the buffer
-> + * @len: Buffer size in bytes
-> + *
-> + * Return: 0 on success, a negative errno on call or validation failure,=
- or
-> + * a nonzero firmware status if registration is rejected.
-> + */
-> +int qcom_scm_register_qsee_log_buf(phys_addr_t buf, size_t len)
+> +static bool qcom_log_read_position(struct qcom_log_ring *log,
+> +				   struct qcom_log_cursor *pos)
 > +{
-> +	struct qcom_scm_desc desc =3D {
-> +		.svc =3D QCOM_SCM_SVC_QSEELOG,
-> +		.cmd =3D QCOM_SCM_QSEELOG_REGISTER,
-> +		.owner =3D ARM_SMCCC_OWNER_TRUSTED_OS,
-> +		.args[0] =3D buf,
-> +		.args[1] =3D len,
-> +		.arginfo =3D QCOM_SCM_ARGS(2, QCOM_SCM_RW, QCOM_SCM_VAL),
-> +	};
-> +	struct qcom_scm_res res =3D {};
-> +	int ret;
+> +	union {
+> +		struct qcom_log_position_legacy legacy;
+> +		struct qcom_log_position wide;
+> +	} state;
 > +
-> +	ret =3D qcom_scm_call(__scm->dev, &desc, &res);
-> +	return ret ?: (int)res.result[0];
-> +}
-> +EXPORT_SYMBOL_GPL(qcom_scm_register_qsee_log_buf);
-
-[Severity: Low]
-Does the kernel-doc for qcom_scm_register_qsee_log_buf() promise validation
-that the function does not perform?
-
-The Return comment states it returns a negative errno on validation failure,
-but buf, len, and qcom_scm_is_available() are not checked before
-dereferencing __scm->dev and calling qcom_scm_call().  Either add the
-intended checks or update the comment.
+> +	if (log->source =3D=3D QCOM_LOG_TZ) {
+> +		const struct qcom_tz_log *tz =3D container_of(log, struct qcom_tz_log,=
+ ring);
+> +		size_t size =3D qcom_log_position_size(log);
+> +
+> +		memcpy_fromio(&state, tz->base + tz->ring_off - size, size);
+> +	} else {
+> +		const struct qcom_qsee_log *qsee =3D container_of(log, struct qcom_qse=
+e_log, ring);
+> +
+> +		if (log->enlarged) {
+> +			const struct qcom_log_position *producer =3D qsee->buf;
+> +
+> +			state.wide.wrap =3D READ_ONCE(producer->wrap);
+> +			state.wide.offset =3D READ_ONCE(producer->offset);
+> +		} else {
+> +			const struct qcom_log_position_legacy *producer =3D qsee->buf;
+> +
+> +			state.legacy.wrap =3D READ_ONCE(producer->wrap);
+> +			state.legacy.offset =3D READ_ONCE(producer->offset);
+> +		}
+> +	}
 
 [Severity: Medium]
-Can casting res.result[0] to int silently hide firmware rejections or colli=
-de
-with Linux errnos?
+Can qcom_log_read_position() return a torn (wrap, offset) cursor?
 
-res.result[0] is a 64-bit u64, so any nonzero firmware rejection status with
-zero lower 32 bits truncates to 0 and looks like success to callers.  In
-addition, QSEE OS returns failure codes such as QSEECOM_RESULT_FAILURE
-(0xFFFFFFFF), which (int)res.result[0] turns into -1 (-EPERM), colliding wi=
-th
-negative errnos from qcom_scm_call(), while positive nonzero statuses would
-be missed by callers checking ret < 0.  Checking the full 64-bit
-res.result[0] against zero and mapping rejections to a standard negative
-errno (or returning the raw u64 via an output parameter) avoids both issues.
+On arm64, generic memcpy_fromio() falls back to byte-by-byte __raw_readb()
+whenever count < sizeof(long) (always true for 4-byte legacy TZ cursors)
+or the address is not 8-byte aligned, and qcom_secure_log_tz_init() only
+checks 4-byte alignment on phys without checking tz->ring_off.  For QSEE,
+wrap and offset are read with two separate READ_ONCE() loads.
 
-> diff --git a/drivers/firmware/qcom/qcom_scm.h b/drivers/firmware/qcom/qco=
-m_scm.h
-> index 06d750814d091..ce77abd5e2819 100644
-> --- a/drivers/firmware/qcom/qcom_scm.h
-> +++ b/drivers/firmware/qcom/qcom_scm.h
-> @@ -114,8 +114,14 @@ int qcom_scm_shm_bridge_enable(struct device *scm_de=
-v);
->  #define QCOM_SCM_IO_READ		0x01
->  #define QCOM_SCM_IO_WRITE		0x02
-> =20
-> +#define QCOM_SCM_SVC_QSEELOG		0x01
-> +#define QCOM_SCM_QSEELOG_REGISTER		0x06
-> +#define QCOM_SCM_QUERY_ENCR_LOG_FEAT_ID	0x0b
-> +#define QCOM_SCM_QUERY_SECURE_LOG_STATUS	0x0f
+kworker (qcom_log_read_log)        TrustZone / QSEE firmware
+producer =3D {W, 200}
+qcom_log_copy() [100..200)
+                                   wraps to {W + 1, 250},
+                                   overwriting [100..200)
+qcom_log_read_position(&after)
+  reads old wrap W, new offset 250 <-- torn cursor
+advanced =3D 50 <=3D ring_len - count  <-- overrun missed
+
+A torn post-copy sample bypasses overrun detection and emits overwritten
+bytes, while a byte tear on TZ offset can read stale or unwritten ring
+data.  Validating natural alignment on the TZ cursor, using single aligned
+loads (readl()/readq() or a single 32-bit/64-bit READ_ONCE()), and
+stabilizing with a bounded re-read loop if firmware writes wrap and offset
+separately would prevent torn samples.
+
+[ ... ]
+
+> +	data =3D kvmalloc(count, GFP_KERNEL);
+> +	if (!data)
+> +		return;
+
+[ ... ]
+
+> +		if (skipped =3D=3D count)
+> +			goto out;
+> +	}
 > +
->  #define QCOM_SCM_SVC_INFO		0x06
->  #define QCOM_SCM_INFO_IS_CALL_AVAIL	0x01
-> +#define QCOM_SCM_INFO_GET_FEAT_VERSION_CMD	0x03
+> +	if (overwritten) {
+> +		log->line_len =3D 0;
+> +		log->discard_line =3D true;
+> +	}
+> +
+> +	for (i =3D skipped; i < count; i++)
+> +		qcom_log_emit_char(log, data[i]);
+> +	*consumer =3D *producer;
+> +out:
+> +	kvfree(data);
+> +}
+
+[Severity: Medium]
+Does per-poll kvmalloc()/kvfree() in qcom_log_read_log() cause unnecessary
+vmalloc churn and TLB shootdowns?
+
+Whenever count exceeds PAGE_SIZE (up to 128 KiB for QSEE v2),
+__kvmalloc_node_noprof() drops __GFP_DIRECT_RECLAIM on the kmalloc path
+and falls back to vmalloc under fragmentation, so kvfree() triggers
+vfree() and lazy vmap TLB shootdown IPIs.  During sustained overruns where
+skipped =3D=3D count, consumer is never updated and every 50 ms poll repeats
+the full ring_len allocation, and GFP_KERNEL reclaim in vmalloc can also
+stall qcom_log_trace_disable() while it holds qcom_secure_logs_lock and
+tracepoints_mutex.
+
+Reusing a per-ring scratch buffer allocated on trace enable and freed on
+disable would avoid per-poll allocations.
+
+[ ... ]
+
+> +static int qcom_secure_log_query_status(struct device *dev)
+> +{
+> +	u64 encrypted;
+> +	u32 status;
+> +	int ret;
+> +
+> +	ret =3D qcom_scm_query_secure_log_status(&status);
+> +	if (!ret) {
+> +		if (!(status & QCOM_SCM_SECURE_LOG_PLAIN_TEXT) ||
+> +		    status & QCOM_SCM_SECURE_LOG_ENCRYPTED)
+> +			return dev_err_probe(dev, -EOPNOTSUPP,
+> +					     "Only unencrypted secure logs are supported\n");
+> +		return 0;
+> +	}
+
+[Severity: Medium]
+Should qcom_secure_log_query_status() also reject the HLOS-unmapping
+policy flag in status?
+
+qcom_scm_query_secure_log_status() documents that status carries
+encryption, plaintext, and HLOS-unmapping flags, but only
+QCOM_SCM_SECURE_LOG_ENCRYPTED and QCOM_SCM_SECURE_LOG_PLAIN_TEXT are
+checked here.  If firmware reports plaintext alongside the HLOS-unmapping
+flag, probe proceeds to map and read the TZ diagnostic buffer and register
+and read the QSEE buffer directly from HLOS, risking a synchronous
+external abort or XPU fault.
+
+Checking for the HLOS-unmapping bit (or rejecting any unsupported policy
+bits in status) would fail closed.
+
+[ ... ]
+
+> +	/* IMEM is shared with the parent SRAM driver. */
+> +	slot =3D devm_ioremap(dev, res->start, sizeof(u64));
+> +	if (!slot)
+> +		return -ENOMEM;
+> +	addr =3D readq(slot);
 
 [Severity: Low]
-Should QCOM_SCM_SVC_QSEELOG and its commands be moved to the
-ARM_SMCCC_OWNER_TRUSTED_OS section of qcom_scm.h?
+Does slot need to remain mapped for the lifetime of the device?
 
-Placing this 0x01 service ID between QCOM_SCM_SVC_IO (0x05) and
-QCOM_SCM_SVC_INFO (0x06) breaks the ascending numeric order of the SIP
-section, collides visually with QCOM_SCM_SVC_BOOT (0x01), and separates it
-from the existing ARM_SMCCC_OWNER_TRUSTED_OS calls block below.
+It is only used for this single readq() during probe, yet devm_ioremap()
+keeps the mapping and devres entry around until detach.  Using ioremap()
+and iounmap(slot) (or devm_iounmap(dev, slot)) right after reading addr
+would release it immediately.
+
+[ ... ]
+
+> +	guard(mutex)(&qcom_secure_logs_lock);
+> +	if (qcom_qsee_log_dev)
+> +		return -EBUSY;
+
+[ ... ]
+
+> +delete_bridge:
+> +	qcom_tzmem_shm_bridge_delete(bridge);
+> +free_buf:
+> +	dma_free_coherent(dev, alloc_size, qsee->buf, dma);
+> +free_line:
+> +	devm_kfree(dev, qsee->ring.line);
+> +free_qsee:
+> +	devm_kfree(dev, qsee);
+> +	return ret;
+> +}
+
+[Severity: Low]
+This isn't a bug, but qcom_secure_log_qsee_init() mixes guard(mutex) with
+goto-based error unwinding, while the rest of this file uses explicit
+mutex_lock()/mutex_unlock().  Per Cleanup API conventions, it would be
+more consistent to either use explicit mutex_lock()/mutex_unlock() here or
+convert the remaining error paths in this function to scope-based cleanup.
+
+[ ... ]
+
+> +	mutex_lock(&qcom_secure_logs_lock);
+> +	qcom_log_add(&log->tz.ring);
+> +	if (log->qsee)
+> +		qcom_log_add(&log->qsee->ring);
+> +	mutex_unlock(&qcom_secure_logs_lock);
+
+[Severity: Low]
+Can TZ and QSEE polling share a single delayed_work on
+system_power_efficient_wq?
+
+Both rings poll at the same 50 ms cadence and are enabled and disabled
+together, yet registering two separate delayed_work items lets their
+timers drift out of phase and double periodic wakeups to 40 Hz while
+tracing is active.  schedule_delayed_work() also queues onto
+system_percpu_wq rather than system_power_efficient_wq, even though
+qcom_log_collect() has no per-CPU affinity.
+
+[ ... ]
+
+> +static void qcom_secure_log_remove(struct platform_device *pdev)
+> +{
+> +	struct qcom_secure_log *log =3D platform_get_drvdata(pdev);
+> +
+> +	mutex_lock(&qcom_secure_logs_lock);
+> +	list_del(&log->tz.ring.node);
+> +	disable_delayed_work_sync(&log->tz.ring.work);
+> +	if (log->qsee) {
+> +		list_del(&log->qsee->ring.node);
+> +		disable_delayed_work_sync(&log->qsee->ring.work);
+> +	}
+> +	mutex_unlock(&qcom_secure_logs_lock);
+> +}
+
+[ ... ]
+
+> +static struct platform_driver qcom_secure_log_driver =3D {
+> +	.probe =3D qcom_secure_log_probe,
+> +	.remove =3D qcom_secure_log_remove,
+> +	.driver =3D {
+> +		.name =3D "qcom_secure_log",
+> +		.of_match_table =3D qcom_secure_log_of_match,
+> +	},
+> +};
+
+[Severity: Medium]
+Can unbinding and rebinding this driver via sysfs orphan the registered
+QSEE buffer and disable QSEE logging until reboot?
+
+qcom_secure_log_qsee_init() permanently pins THIS_MODULE,
+qcom_qsee_log_dev, the coherent DMA buffer, and the SHM bridge, but stores
+qsee->buf only in devm-allocated log->qsee.  Unbinding frees log->qsee and
+loses the CPU pointer to the buffer while leaving those resources pinned,
+and every later rebind fails QSEE init with -EBUSY because
+qcom_qsee_log_dev is never cleared.
+
+Setting .suppress_bind_attrs =3D true (as qcom_scm_driver does), or keeping
+the registered QSEE buffer state in static storage so rebind can reattach,
+would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-qcom_secur=
-e_log_rfc-v2-0-e04302779d2d@oss.qualcomm.com?part=3D5
+e_log_rfc-v2-0-e04302779d2d@oss.qualcomm.com?part=3D6
