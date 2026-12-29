@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798556719;
-	b=Aqq2+yIdMttYzwEFpH37H/m6hDrvd/nsZ+ek2qtSj9m4Zw44LisShyVv5IVPQiVEW0PL
-	 ZdNMnuFfLLy4yJY+DHAaGTGVYbMerEyQl+3ZDUibOLNrQpzjt0TYmfnACDUJtmYF5JWK5
-	 i1hBgypIOy0MVBRQadRgPiXeyDgCyLFh4cbrjJwD+CNERYjosSeM20rNu5iHxeRg3d6U1
-	 +Tpa/XTCxU31lhAVPvV/C6FFCgqCaSx/uJL1rc/zcXWxCnza3SZ2J9L3o3sR98lrFLqSe
-	 ztXElVhzCOMsxfKVJn9qOn7YDAL4dakoGTKHP0ty3HjnHoOVgwKJMUz0LYp/0QBpBSA==
+	t=1798556724;
+	b=La84AV1LLA38t7UWGx1pBZqKWFIQONevDnmCPBsUqZ5oCnnauTTO8W7Co3GogEQC4tAS
+	 O36kYSZ6GqVVhhIO36pbsfOziwxisy3r7xIkZUEVif3z9ATaONAgCb6XsDdgmdo5ez3Ot
+	 PnDXKnzFXfg4J5tvF1ihQLy57Dy1SSnXIbTn0zyiF2wiJrWadWEFyDXlqkIziCb5VV00A
+	 UXLGdYvXw3bwnXAWsAH+V9Cl24rQbBT08r1I8S3jAIzRCFEy+cIpYtOgSHPCPePHtRY6a
+	 6oS/d9rA+hK9vEWE8USwsNXaG6sZMpjVh7/EsaHv7eCTxs32MNxE2n+I3GwD3e1heyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798556719;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798556724;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iZfNsLNtW9YfA7N4CHOsTs82McrnYKYDGmmnMBgJG9o=;
-	b=dyymTT1FhyP5QPMmkD8I82RT6jTA4c1I/gu5wXWQ19A0bttY4JxCZhaIQWhkEk9ohiOl
-	 RiLqOhirdH4RtT17tB1xYHOOEXvXHy/SvJ7D9ya9FaHPuAOdVj+W4qlkQ65rHZLo61wPy
-	 KBGkKjPez/Itiwc5yNHk70mrU+j/mVHLeoiTaLAn3hK3wajgvk0hUuWP4Ws4lHcu2JLOW
-	 8x8/+geHdOrpQIh+DkKS/FUa40TpvXQpHwo29FWDuqxhRRPBnaCbCxZttmW4NypBfiaV2
-	 kBv2SYfoGpjOXuWtwh+sg8VAexsghdhlc3dGOtXDWkH0VJ9dUVURe3qCOLe5W0goHAw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=VKjGb46DSt8Z68qf9+j8ZPU3tyCkIJ/4lc7Oa4Yq3OA=;
+	b=POJOxqBaMCUyBDwFBc5UKAZvDOYh3yCIt1lZ2N7wG2bF7kUyH+zh3sd7UaD0zI/UgVgr
+	 zU3pqnM1lefOW2NA+wyRqTfIvEHi6RnRXWIZc35s1gWhFKYbulDSXfR/1GsXG2tY/EGPw
+	 AFXm9CLLp+3gL5qjGgCzIswcKFedaYW2vxGK4VKdWkYqtop6Ty/aRrlWooJVXlAUL1HC4
+	 HFv38inszO7rmu12xbrhMNfud1S1UwXwPCYlOAOPYcd6fhCcbeX73IkI6pR5cwJPqc7au
+	 Eg237T6iNbf/AsE5uk/uEqgu5m/6HZU2/4aJzs13VAk7UrXzTfH8m/IcpXhr9lgKORQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gxacXgyl;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hPviVDso;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A334606A683
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 15:05:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A334606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C364606A68B
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 15:05:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C364606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gxacXgyl
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so54109635e9.2
-        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 07:05:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hPviVDso
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so39173755e9.2
+        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 07:05:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798556718; x=1799161518; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iZfNsLNtW9YfA7N4CHOsTs82McrnYKYDGmmnMBgJG9o=;
-        b=gxacXgylbmJjmAlinf9QUwcoZVmIfkOPD+P4Gd5UZNyuTQ8V+lH5TtXkDpME7oYr9a
-         sbKehE5WaPjepm/SFfoPCfKyFkDa6p4FfxaUFNmMWzEUTk2iTFKawugST/h31iW1hBAQ
-         IrzxdXBNBTQaTuvF5M/L5g+/J56w/OQL7DjqeBs1mmPMiHl2DEZ+4tmMQPRu4HZWw/cb
-         9AIJEiI3B1lsGfuETOmDnrMBp38dszpXC4e/+JIkc9NUkJzvHlQAFX9OnukE5SFweJkP
-         aUTN9eA7wAT3MDAy0rQK6ESolm8qATuAoQ2YTEAwJAo865WP/3MMjv8wykZbp/IbN+G1
-         CAUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798556718; x=1799161518;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798556722; x=1799161522; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iZfNsLNtW9YfA7N4CHOsTs82McrnYKYDGmmnMBgJG9o=;
-        b=fmla694FGF24Hba+hrmXfVsAfrcZt37pOmbDo0evfhDhClXEc2WvU6ItReHC8kvq9K
-         HtJUSbZuGMcOh6SkYKWpeSdnUHxER7pt/bBZnLLGrkifGY9shy+xasyxdzP056eJgS6x
-         J35guAnPZqV10gqmpskhb33pUpgTgU8Mz6ZpZsyEdhHhU+gNnNMS/lIeYjrLa7msuK/P
-         A+Zb8lYDFmLiph0zu30XOJDIsC8baRAO12584NJNdFVmAABg/cKrMGYaDia1HusnG6EB
-         YXMS4g9pqYRTjr9apIXkSbAjLnfANmDl2o508ZOQiHCNc2CLalQl6VC4lonTk2wqtwYn
-         Yn3Q==
-X-Forwarded-Encrypted: i=1; AL+hErFyU59sGYgVArt+q8rhW6JpP7IPk9az+h36MuWVx/EMm/xNzFMpqgQxXK6xp6ThBT6IMqvljHY4R2mQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEsh5srtI6xjiRlsCowrpYrWbWjUKXfY75IvYCkO96ui35BkAZ
-	eOpkbMKbEYPVuZgzA/fyQ1j9JGQBbL1wm1qRA5OI4bF8N35+xMMITbX0
-X-Gm-Gg: AZFdTZdbLmQ2sFyyqnlV0ldaIPayLyOXJZ+gPPVs8DLHk+rUragjbtQvgMpJRg+fQ2e
-	XwTOfGxK3lUTD5j3ocLOyPOsuo02VqmjKAWyMTJ6Y0ibzESkcMeo9WhB6p3dcb6ED4T1DeG4pA+
-	I1dHCw/9KFnITYXhO9wy6xpTMt8o0sZJ16zqerb9ro/hKbU8362W+pq0eUOVQ6tua+PIZamg2KN
-	+/VT9o5yI/+UjXImc5aOn3aMhudaWaQXt9pNOpFAUt/96unaSKLGhowmoVkqNE96iTjOcMbKi2M
-	Gt8sZNXvxOKMtS/UeOb/FWeoKtJrOspuBChdtgGTfbvEZd30Dy9USPwE9SxQ7QLEieRAiZBGjyK
-	42kHc3pOxc78lFgHrYKG99Vyc17TpaypR6E5XrNZR4xTdL4cj48d1s9+3aAGw+rM5ywTUZyCzHY
-	OljUOZFxZoz/wnc97yUXxeH/0mns/3Rbofjvcd6iqvVtC7jHJFJ3d4sYCtVho+6D95K4MUZ4KN/
-	qMFccFLlT8PeJjt01X9UcMuCsgJWYdIdqC07PsE/0hH0sXQM0uwebYtrTT6qX7Z+ZWixRoErpPk
-	dP0LOstrYdGtzNFN0gDHN9rDR9E9OALBsAtOVTs380bR7fUMErC0CJkLTQ9bJacecpM0txiJxm0
-	54z/BaUseF8Aiy4LF9KLkRpUK651JH5MOmZmCmNkTAiHoSi2kWfvRvGEqpwzDR9QyBgV0XNqD+w
+        bh=VKjGb46DSt8Z68qf9+j8ZPU3tyCkIJ/4lc7Oa4Yq3OA=;
+        b=hPviVDsoe1FfU7uDWP/v6ldq8BFWGLLH2yHD0mcvXjRk+N+gVuoGMT9Ic6P+LOukx9
+         gRYDVlxrxNTH2PBy6xYN1mQ/CH1TSx2wqhaa83r3+YtIl/5n6rwtzTPV1116WGdcATJ8
+         +3/1Tk863wFhxK3c/Q78cHUVTiXp1Q63MAq77Fo3tQicu/dEtfAbA/iLLJ4yDJIbYJjf
+         wFQOvqzZCWhlWrnRGXqMWfFlXT6QruA8YNgtbhBDknpcuDdEfzZMwzeFkM5+apCRqtaP
+         fNIkYNVwScg8qbAocycM9LDFpGEptnw09Nt5kZ3tA83Ds/K+6Lku2aJ6KQjliqYAiZmT
+         TAqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798556722; x=1799161522;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VKjGb46DSt8Z68qf9+j8ZPU3tyCkIJ/4lc7Oa4Yq3OA=;
+        b=Yu71+ZH6hr0ggRqO7XBy5gtf9VYKuvD3PHg7L64D4a2I20GLYnhYbdCdjH6eQsJu5N
+         T12jl/jk/w4UxmepQAj+dOjJeoM3xXLFdNC4hMvBmBtdoBxk55PwnAeShaOJmzuXLK0V
+         j184Fy7tEE4ompz8V9+YZzdAdtOfXjUjxoMrpxWIJZwo1T7wvgM8DUeJtIvkGcvfFotG
+         brGj2OhMXirwDRxtSr7ZHijGFX6Tvtt3CL3aHRlWoxddV4S+xitONx4eEUwpTTTxhOTk
+         SnwhAnTBDntNuRqEbxbhP8qlQutTCO2r/wYfLEneXuPMBJ7hN33lk0ChpHuVX2nmOpX5
+         jcZA==
+X-Forwarded-Encrypted: i=1; AL+hErFIYSx6hgJPJi7ltCv799SD1qVzHSs5tMLb5IHeJGpLMB74ThaOE2mH3/bBDrjJb+YufaIbFCOBNe0n@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLntPdMHRdImy9+545Rh0lZhRX8RXmW8fGM8xIaTrVMGeetn4w
+	aLIepjhnBZrJVehVbOATsTgeYExgRtKf9BTQwnCruD4tj0cxpTMjffZA
+X-Gm-Gg: AZFdTZcpyE1srjKM+UDEYH8y/kU0zmQBOtRmGuGoxCfpVZIg2zK8xN1JwKl6RWQQ2xb
+	SUvQl/6NfFGImoRqkZQJnkpIyhsvPTtqV2cJcCCFq0dzAkilhz94yfK0hw0lKAng4tFb1D1D0c2
+	UFujjMWCD+PmSZPMvlnepfFDN4sFd8NvjXzt8te4/+aitL++/TZKUYaxOfihtwbwmw10ItFIK9m
+	ro4dal2nX4ku2jKi/tLNxwvw4RBvFxNg7KsXSbURTEf3C2zTm1sU8v1wV02gFC/faVBnoVbQ9xH
+	VvL6C1vxZuCvZcHJzGct1tlFeO2an2apCnELMek+T2Csp27zzjHoIbwvROLwhHXqocjU60TA+1i
+	CSGu83DFwz+bzo5OYN11qfxbYLWkMdII2xsCFKwV8V6typ8BMo7e8ZaMLvykcNoTTIuIDOYWBvc
+	IkOjOItKDXmT7Etg0hwBILbPZ987VrKDj/vLO5nR+w56LxdJLwk6yfMPF6zUQo/kQHsl3KQq+l8
+	ellv2Ju9CSGMJ8D/0wl+FZqNVS0NgpIntuwGdLMzorllI8FN27D8mwRO1XlwdN10L2KuaVFulsX
+	4F9OAp1nAdtpzHiuzYWj535zwZa80I6a3KPlDglejCSuSugr9HPbW3fH14pA3+aZQbuc7sjO2H4
+	0okKMJzERmr1w88tZ9+pq2NhsfTnyRbfwpHcXsXJGfkWusSOjsRXZaZzg+dj6+FxEhyRjxBHqYA
 	==
-X-Received: by 2002:a05:600c:474a:b0:4bd:c09f:8d95 with SMTP id 5b1f17b1804b1-4bdcf891592mr403181775e9.8.1798556717541;
-        Tue, 29 Dec 2026 07:05:17 -0800 (PST)
+X-Received: by 2002:a05:600c:46c6:b0:4bd:d54b:90e1 with SMTP id 5b1f17b1804b1-4bdd54b9cb2mr368175965e9.11.1798556722462;
+        Tue, 29 Dec 2026 07:05:22 -0800 (PST)
 Received: from Developer ([216.234.217.26])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm845813615e9.13.2026.12.29.07.05.12
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm845813615e9.13.2026.12.29.07.05.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:05:17 -0800 (PST)
+        Tue, 29 Dec 2026 07:05:22 -0800 (PST)
 From: Seke Kazuru <kazuruuni@gmail.com>
 To: Mike Rapoport <rppt@kernel.org>,
 	Pasha Tatashin <tatashin@kernel.org>,
@@ -93,10 +94,12 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-riscv@lists.infradead.org,
 	regressions@lists.linux.dev,
 	Chen Pei <cp0613@linux.alibaba.com>
-Subject: [PATCH v2 0/2] kho: compatible string and warning for the bootmem rename
-Date: Tue, 29 Dec 2026 17:05:03 +0200
-Message-ID: <20261229150506.1644-1-kazuruuni@gmail.com>
+Subject: [PATCH v2 1/2] kho: bump the compatible string for the bootmem rename
+Date: Tue, 29 Dec 2026 17:05:04 +0200
+Message-ID: <20261229150506.1644-2-kazuruuni@gmail.com>
 X-Mailer: git-send-email 2.51.0.windows.1
+In-Reply-To: <20261229150506.1644-1-kazuruuni@gmail.com>
+References: <20261229150506.1644-1-kazuruuni@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,48 +111,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-v1 restored the old property name. Mike pointed out that the rename
-should have changed the compatible string, so v2 does that and keeps
-the new name.
+Commit 8ebd2eb87f50 ("kho: rename KHO scratch to KHO bootmem") renamed
+the /chosen property that carries the KHO boot memory range from
+"linux,kho-scratch" to "linux,kho-bootmem", but left the compatible
+string at "kho-v4". A v7.3 and a v7.4 kernel therefore claim the same
+ABI version, while on device tree platforms neither finds the range the
+other one passes.
 
-Patch 1 changes KHO_FDT_COMPATIBLE to "kho-v5".
-Patch 2 prints a warning when linux,kho-fdt is present without
-linux,kho-bootmem. On arm64 that case returns before the compatible
-string is checked.
+Change the string to "kho-v5". The comment above it still said
+"kho-v3"; update it as well.
 
-v7.4 was released with "kho-v4". With patch 1, a live update between
-v7.4 and a patched kernel is refused in both directions, although the
-two use the same property name. The same is true on x86 between v7.3
-and a patched kernel, which works today.
-
-Tested on v7.4 with the liveupdate selftest luo_kexec_simple, on QEMU
-arm64 (virt, TCG) and x86_64 (KVM), three runs each:
-
-  arm64   v7.4 + v2 -> v7.4 + v2   state retrieved
-  arm64   v7.3.8    -> v7.4 + v2   not retrieved, new warning
-  arm64   v7.4 + v2 -> v7.3.8      not retrieved, no message
-  arm64   v7.4      -> v7.4 + v2   refused, "incompatible with 'kho-v5'"
-  arm64   v7.4 + v2 -> v7.4        refused, "incompatible with 'kho-v4'"
-  x86_64  v7.4 + v2 -> v7.4 + v2   state retrieved
-  x86_64  v7.3.9    -> v7.4 + v2   refused, "incompatible with 'kho-v5'"
-  x86_64  v7.4 + v2 -> v7.3.9      refused, "incompatible with 'kho-v4'"
-  x86_64  v7.4      -> v7.4 + v2   refused, "incompatible with 'kho-v5'"
-  x86_64  v7.4 + v2 -> v7.4        refused, "incompatible with 'kho-v4'"
-
-Both patches also apply to mainline ec4bfec84a86 and build there without
-warnings. Patched mainline to itself, and v7.4 to patched mainline, give
-the same results on both architectures, as does v7.3.8 to patched
-mainline on arm64. Not tested on real hardware or riscv.
-
-v7.3 itself is unchanged, so an update from a patched kernel back to
-v7.3 on arm64 still loses the state without a message.
-
-v1: https://lore.kernel.org/all/20261216102159.1434-1-kazuruuni@gmail.com/
-
-Seke Kazuru (2):
-  kho: bump the compatible string for the bootmem rename
-  of/fdt: warn when KHO data comes without its boot memory range
-
+Fixes: 8ebd2eb87f50 ("kho: rename KHO scratch to KHO bootmem")
+Signed-off-by: Seke Kazuru <kazuruuni@gmail.com>
+---
  include/linux/kho/abi/kexec_handover.h | 6 +++---
- drivers/of/fdt.c                       | 4 +++-
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/include/linux/kho/abi/kexec_handover.h b/include/linux/kho/abi/kexec_handover.h
+index 2f4fb9c63..6f12f5037 100644
+--- a/include/linux/kho/abi/kexec_handover.h
++++ b/include/linux/kho/abi/kexec_handover.h
+@@ -41,7 +41,7 @@
+  *   restore the preserved data.::
+  *
+  *     / {
+- *         compatible = "kho-v3";
++ *         compatible = "kho-v5";
+  *
+  *         preserved-memory-map = <0x...>;
+  *
+@@ -62,7 +62,7 @@
+  *     };
+  *
+  *   Root KHO Node (/):
+- *     - compatible: "kho-v3"
++ *     - compatible: "kho-v5"
+  *
+  *       Identifies the overall KHO ABI version.
+  *
+@@ -90,7 +90,7 @@
+  */
+ 
+ /* The compatible string for the KHO FDT root node. */
+-#define KHO_FDT_COMPATIBLE "kho-v4"
++#define KHO_FDT_COMPATIBLE "kho-v5"
+ 
+ /* The FDT property for the preserved memory map. */
+ #define KHO_FDT_MEMORY_MAP_PROP_NAME "preserved-memory-map"
+-- 
+2.43.0
+
