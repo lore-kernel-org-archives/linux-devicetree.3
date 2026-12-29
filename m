@@ -1,56 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798538468;
-	b=AlKtZJreYFSQTtef9eX69rHagpW9J13qaViJw8iMKMEBp9lMBqyfRBPLLzuX4SpQDXGO
-	 hUNx4IMSptVQm+jA2ZMAOnvbf4j7uTWM6JEXY4SePs9hTRXpJmsyLTmZBQEtXxc8t/VmO
-	 L3iGZ/qpVeXknvgke8Fuz39x4GtKToof/2/EXOqupvr+MMm/jGcQPUwSijAiU9/taErjt
-	 uCXna8QMj1lHY92pS6miwOhg/HzooJGaTG8C4CweExJbgoaD91y14kEbRgI/X4gCtp+aW
-	 7kGUs0TRN/HYhKZ9hz9hH838Ph1hysg5+MWb8ko+n1Rmy+fyu/SpsS+y01+HgILwvtA==
+	t=1798539330;
+	b=PEGecKG/N16Av6UobhwUYIg4w8sO03j+5Y33wvHvHgz1d4xYerwEdcQi5CBE2hij1c/N
+	 kuN1GCBcX9Mrak65yyySOpsKxMKNgcDdmx/DD/YT2rInTREjJVAbsjfXApJvNp3oOI4VZ
+	 pHx7/IVkqF2TQ8RWllczXw+MghkVt7OgqJQqQfl992r/UYEKAOWz4h0qv5207mZxpa4ln
+	 kJ5HJANJffdjkBbdrnf3Saup4Rul/DsnvInpyKZtmIEgAcqAVpULi4AH5P4V/HLCNs1p4
+	 m57o74UHtRrbawjZr14VN/fLmEAh3DbO5sTrQLKBiPVJir1t9NdRU3/jD5g8p3nTdvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798538468;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PkTvXSJqlKc5HC6PgqBkAEFn0vqa9CorWcNm+8XoIsk=;
-	b=kSuMDDQQgAhVMN3sSBdA99h1ASHXUiSthmZTG1ugsUe6Noss5QCRoBOIU/bu265j6uOy
-	 kmjT4a8/Cf5ZDFgQ6q2L0g2NxOl/9/vibGbYP3rLSy/jpxcz5lG6Gq8sRsY76F5DnBbmY
-	 Ex6T4fDZgEbOo+Q7SFKbSzGOOoIQLKrBQsR4DMnuOBlpuHurpk/SUoS2K0KEHaTjfQg2u
-	 NbLeWQI/ylLZSDO6J+JufXO5dSTr5wjUvQUTikGkfNXdD6S3zmbCpnQO3JCmKLjDp6mkf
-	 DfekHnIFGx6K9SKdAgLOrvnkN0C1b6ymhH/uZ31ThZeBhUXhNE8zjt8ccwefp9vCmKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798539330;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Hm8PcfGZFd73kDMOJf9JU0XKijLAOIgwp5O31Esb7v4=;
+	b=L7m0ThrmWdHbIBR8FqvUCpuN4ROoOBCEYvdoqWheDf5A/iJhe/tiziOCe4bhkDlJPwZT
+	 NxRukM1xTAjuS8h/y74PLPkyW/cXmzbA9bRrXzcd1uNk15zBel6CTke2LojRyl1Wucs6i
+	 fBBXdTWS6DsWh2A/vQbtYRaPP+2BUeSDXZszmeEnPU9+7Wha6NTIJJTNUekHSbQBUtIOU
+	 ExIT8uTbF6MwkBB46NZ+Jy458yFm53uqwBZ6To2XKFimhFTisBjzouqFqVvGiyNjPrc1e
+	 W1CjTxe1baAulVUI+ffznLskXG2MV3k2ImMffdugJpxwsSCsjrtbzMPTO3QxoSqhjKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6+K8tH2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IZM+OUIr;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JQQ6LZJ9;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E957606A31F
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 10:01:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E170606A683
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 10:15:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E170606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6+K8tH2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 869F21F000DA;
-	Tue, 29 Dec 2026 10:01:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798538467;
-	bh=PkTvXSJqlKc5HC6PgqBkAEFn0vqa9CorWcNm+8XoIsk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M6+K8tH2G6apnbIN54PKzfs7/xpIg1XYZR78uUwG291+pY25wHkmLrSi5ogGJhJsF
-	 YaD70u0p+f8lAB97mYu3z/xE7TOqtntJOpuADoun8R4VrakLofjXpHlZ/4NJKLCK4g
-	 qSjHwFjWxJFAdDoeWiIWSmTZuwAvGFVo9ItZzGAjtc1JlNy3xt4fZA64Td8kouz6+I
-	 Yn4s/Xk9zhHqcesvNlKYw4LlKO84uNZrKRo6aLxXhCWGq17eQEdG8dmTXsQeL8wmKT
-	 7Ht8Gs86Kiiwxq8VF4kxIoCqYWSECtM85NR0LXl2AmBOVGYjUKAjZtgscs8yB77Vr2
-	 5ejA+/ZAgYTsg==
-Message-ID: <sashiko-outbox-291337@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] iio: chemical: Add support for Sensirion SGP41
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Akshat Chandra" <notmissinge@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261229094756.105166-3-notmissinge@gmail.com>
-References: <20261229094756.105166-1-notmissinge@gmail.com>
- <20261229094756.105166-3-notmissinge@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IZM+OUIr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JQQ6LZJ9
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT7kWqD2522964
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 10:15:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=Hm8PcfGZFd73kDMOJf9JU0
+	XKijLAOIgwp5O31Esb7v4=; b=IZM+OUIrFo6jKyKaGh6dXcLWWjRi8vaGI1Vp4C
+	iuxnTwWHvg8yGHlc/Nv9n08gUAtkQMWpavIGlpbk0ZYCLlFepeuGM9MySVe1hAGs
+	1GU02wvqZiAO6pYej1SAZYHfMmn/jVbea9YSTp80Af+1U3IV11EjzJxAq6TVKG5K
+	IFbgcWQxNgwLbnbjpwdLLcgXPqTD9HpqMYelyUW52nOCiD3rmZDTotKAwo7vFVe3
+	i2KAmhuLCP9hzQaecQ241rvhS6PYJVR/UzM9/TwJA0C7UUI22zq78kleqiv+iXFy
+	SvUHoginIDYsMYmcMa2aMpLXkVHCpMb1aNGPbHb3Ibo5SqeA==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juphn3m01-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 10:15:28 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f79fd09dcdso49229315ad.2
+        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 02:15:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798539327; x=1799144127; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Hm8PcfGZFd73kDMOJf9JU0XKijLAOIgwp5O31Esb7v4=;
+        b=JQQ6LZJ99+A/2SVxaTW9bMnlHtVR0hUB0AxaN9f43h4saRGS+h4gcRJfTkWDM6iQQm
+         7ehN5kKmhW+9pATHV1HnBNcTbCqrKj0/AXpdhVvgdrhHDz8r9UXdWm4AuoTin+Bojq4K
+         y0+IWDGjZ1vf7dUAs4J5T5EP1TH4kTrQDRsa6jaTmlzcBvvXq8TpA4HblIzFjlemgWu/
+         lClzMVym02haEvB/zX73Ob3OTEQysGotPi4rj7TlKIL0ZdzH9Xf4bEEXX7MavsAF56//
+         ahnib5bNpjixCUWTqXnMCb2UcnY+9QAwEaLzf1OGMCkZAtEsWMxcRlj3do0NG7f4+505
+         WM1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798539327; x=1799144127;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Hm8PcfGZFd73kDMOJf9JU0XKijLAOIgwp5O31Esb7v4=;
+        b=q7wHbepCoM+ajUockJrefMn9cTm1c/x6y+iYaL+lT/0+on580MzkYiHxK/j9QSEXtk
+         iTRIHn+fL8q3oC/SA2+ZXulROc9Dn6eB1BQ9zS+WMRHAUPBQpzrD/AaydYDF+mtp4zKK
+         jzhsQFyqVOfH//ZxETczDPkGuN4x6ssTh4U3UXz2XRdsjOoKrtB+ObrWcpG9MvbEXkju
+         V9lqtMQzOpWBkVIuW0ZlQycDktFmMRzw6uyk8VGpg0zVxHAOlxh5AJ2H4XQb/6IJhqKR
+         Fr8QobxUfmXxdsgaaH66RC5wT250Zopt5Zs+Y5mqceZ//wX6AKEmFayN9S9yfZsZweBA
+         j4jQ==
+X-Forwarded-Encrypted: i=1; AL+hErGWvOsEaasT8Pnw/RS25ThJqExkUJbkxXMh5F91R+pYGvQ+f1j2rdQW81BlMRuIVMh1hQ4YV2R7OYSb@vger.kernel.org
+X-Gm-Message-State: AB4q+uFv+xtAoE/Iiou/qoZVO/dG7QHU4qE7Wz5G8YyKIWM3CfAB6ch8
+	XFtrK+HpNCNP7vrnaa25D7+Nw+jQ8Cz1pnTq/+/aUaOkcsx0gPy4BwU3wmKRyfAkNTZvqOhV+5O
+	4YIYQRyz6wKZVuEhEbGORdUjJrcYPbhEG8uumkuyJACTeS12QBoB3VWMBjY/oWoE=
+X-Gm-Gg: AZFdTZedxaq7MHZEpOHFein2UxxMQ7OcGbr8YJZ1RU/4tBxcn5AbAHH3zm8Dl4nxsHC
+	1yRh2wNDrmWeSOYMgmq3Qy7tJVz34/klLIRqzzDO6I6USgACHCEZIFXU4aW5X0sZWETPKIv0t9E
+	+YM2BGAGBPzAML1vseh5E7z+YnkAnEGEKC3NwKGa4bblnbsgb2DLUjpEw2n+hEB+7C+eG0AHrCz
+	O8/3QoQuNpibe1dOt6CgXRzovJvh4yqcF0l6vhgFGvVGisMoXEASFLpWik85yYewvHAaxHUAVnr
+	vf799cv4AFpag1z8Bes07uzJOJ9iAPwrLC0CBkquUhi32N94B0O6diHiuhhMkVvBzgGbwDPm2NM
+	Te34f0MU8CszRhUUotKDI4H9iXGz4s/gOVY2vYkZ4We76xHX+ei3AQ1WA3pfOWLcMyJtQS5a/0W
+	XyNCrQkc+NXFkbYg==
+X-Received: by 2002:a17:903:1c9:b0:2f1:767:6f76 with SMTP id d9443c01a7336-2f7722c9bdamr200056785ad.28.1798539327235;
+        Tue, 29 Dec 2026 02:15:27 -0800 (PST)
+X-Received: by 2002:a17:903:1c9:b0:2f1:767:6f76 with SMTP id d9443c01a7336-2f7722c9bdamr200056475ad.28.1798539326739;
+        Tue, 29 Dec 2026 02:15:26 -0800 (PST)
+Received: from hu-kotarake-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52c7ebsm206219065ad.73.2026.12.29.02.15.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 02:15:26 -0800 (PST)
+From: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
+Subject: [PATCH v2 0/2] usb: typec: Add wakeup support for pmic-typec
+Date: Tue, 29 Dec 2026 15:45:19 +0530
+Message-Id: <20261229-add_wakeup_support_pmic_typec-v2-0-12278a46ea38@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,406 +115,112 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 10:01:07 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADeIM2sC/4WOyw6CMBREf4V0bUlbDQ9X/ochzaVcpSq09oESw
+ r8L6N7NJCeZnJmJeHQaPTkmE3E4aK9Nv4DYJUS10F+R6mZhIpjIuOA5haaRL7hjtNJHa40L0nZ
+ ayTBaVLTIGVcZ7EVZAlkc1uFFvzf/ufqyj/UNVVila6PVPhg3bgcGvvZ+W6L4szVwymgmWF3mH
+ ODA+Ml4nz4jPJTpunQJUs3z/AHqqWfP4wAAAA==
+X-Change-ID: 20261217-add_wakeup_support_pmic_typec-8701c6a3299a
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
+        devicetree@vger.kernel.org,
+        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+        Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
+        Rakesh Kota <rakesh.kota@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798539321; l=2031;
+ i=rakesh.kota@oss.qualcomm.com; s=20250919; h=from:subject:message-id;
+ bh=Xr19oR9fv+i3fDyydss2ZlpLYqcZYIjZE0OFhIGFJEE=;
+ b=YHqj/DAg5qEwllvmi3MiFCQvQqFnGwjBgGbkiIVhl3VMpIDYpVqmY1sWjLAX0vuNvyx4UlMvk
+ DGOdA/15jPsAgubFEQYf91qB7g41PnhSLMyBTdRB2hQyUtmUJIWKdJb
+X-Developer-Key: i=rakesh.kota@oss.qualcomm.com; a=ed25519;
+ pk=dFhv9yPC8egZglsSLDMls08cOvZKZkG6QQn1a/ofwNU=
+X-Proofpoint-GUID: east_F3YHYEWLQ6g_uDuYFFrT3MfHbwg
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0MCBTYWx0ZWRfXx2YaCnfwSoTO
+ 30TglU5tsV5BfISy6402Z5vqXrbmLn0Vwhya+x1PZPihMjPF9WYH2ekMXPFwTZLJBhzuCuSHerP
+ XzrkD1WJWN0zeLl6SwbkZuL87nSVX0Y=
+X-Authority-Analysis: v=2.4 cv=OYMNnRTY c=1 sm=1 tr=0 ts=6b338840 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=ag1SF4gXAAAA:8
+ a=VwQbUJbxAAAA:8 a=QyXUC8HyAAAA:8 a=5DQnSytGUZgGUODXr0oA:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22 a=FO4_E8m0qiDe52t0p3_H:22 a=cvBusfyB2V15izCimMoJ:22
+ a=Yupwre4RP9_Eg_Bd0iYG:22
+X-Proofpoint-ORIG-GUID: east_F3YHYEWLQ6g_uDuYFFrT3MfHbwg
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0MCBTYWx0ZWRfX9Dw/yChAZBNC
+ c3tRkep5CksgcgzkMfWlElxyRbBl4YP0LXEdGwXrL46uuMdm3IxLQ16vDnksVdSR59mOlucYbWR
+ ncgFJOgJH+0KZ7+War0AjhEL/RrqUg5NDnXOMiic7zGvRg40lmSE+wRbJhvlicBL19Jk7Ts3dRU
+ CJZ4YN5p3s+ZydPzrg01viPiqbehrqjd4zVFinbSLEAmjk2bDD/Z1CyycMZneP2/MVBMAa8Y2IU
+ HCFnRZy7/FaFgnuQKTWkxxpOyC9v02JjJV7ss7RYSq2l3IiEE4tXrXhY7sypqB9pOHip7XL9oti
+ BDHJm5F7ni2J8VXNc+o7EWX/pto68ao7jlJxp1xzpYe4VL059X0tdmMKhGsmaSulh9BojMtDnWa
+ ZmZEqJPeiqUnlznTRTm97Qr/bhEq0dAjgsfW/u2ZUr6oZha+uO/ARA668e/HVeiiYUKSHHH5ntB
+ lRUZmLpYb7GGUh2TtWQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 impostorscore=0 bulkscore=0 lowpriorityscore=0
+ clxscore=1015 malwarescore=0 priorityscore=1501 spamscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290040
 
-Thank you for your contribution! Sashiko AI review found 12 potential
-issues to consider:
-- [High] iio: sgp41: propagating pm_runtime_put_autosuspend() breaks
-  reads
-- [High] iio: sgp41: sgp41_cleanup() races with runtime PM and
-  double-suspends
-- [Medium] iio: sgp41: regulator_set_voltage() in sgp41_probe() breaks
-  supplies
-- [Medium] iio: sgp41: sgp41_probe() leaks VDD enable and runtime PM ref
-  on error
-- [Medium] iio: sgp41: sgp41_cleanup() leaks VDD enable on I2C
-  heater-off error
-- [Medium] iio: sgp41: 1s autosuspend delay repeatedly resets 9s
-  conditioning
-- [Medium] iio: sgp41: holding mutex across 9s uninterruptible msleep()
-  stalls
-- [Medium] iio: chemical: sgp41: heater left active after failed
-  conditioning
-- [Medium] iio: chemical: sgp41: sgp41_run_conditioning() skips final
-  950 ms wait
-- [Low] iio: sgp41: deprecated extend_name used in sgp41_channels
-- [Low] iio: sgp41: sgp41_write_raw() ignores val2 and truncates
-  fractions
-- [Low] iio: chemical: sgp41: missing 1 ms wait after turn_heater_off
-  command
---
+This series adds support for waking the system from suspend (s2idle)
+on USB Type-C VBUS and cable attach/detach events.
 
-commit ad16971726ff009e80e9ef4ae7f796fa5c571a2b
-Author: Akshat Chandra <notmissinge@gmail.com>
+Currently, the Type-C port IRQs on Qualcomm PMICs (vbus-change,
+cc-state-change, attach-detach, etc.) are requested but never marked
+as wakeup sources, so connecting or disconnecting USB cannot wake the
+system from suspend.
 
-iio: chemical: Add support for Sensirion SGP41
+This series fixes that by adding a "wakeup-source" devicetree
+property for the Type-C port binding, and wiring up
+device_init_wakeup()/enable_irq_wake() in the pmic-typec driver so
+the port IRQs act as wakeup sources when the property is present.
 
-This commit adds an I2C IIO driver for the Sensirion SGP41 gas sensor,
-supporting raw VOC and NOx resistance reads, temperature and humidity
-compensation, sensor conditioning, CRC validation, and runtime PM.
+Signed-off-by: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
+---
+Changes in v2:
+- Dropped the dt change from this series, posted as a separate
+  series as suggested by Krzysztof Kozlowski.
+- Link to v1: https://patch.msgid.link/20261228-add_wakeup_support_pmic_typec-v1-0-620b971aa401@oss.qualcomm.com
 
-> diff --git a/drivers/iio/chemical/sgp41.c b/drivers/iio/chemical/sgp41.c
-> new file mode 100644
-> index 0000000000000..3f83be060dd9e
-> --- /dev/null
-> +++ b/drivers/iio/chemical/sgp41.c
-> @@ -0,0 +1,571 @@
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+Cc: devicetree@vger.kernel.org
 
-[ ... ]
+---
+Rakesh Kota (2):
+      dt-bindings: usb: qcom,pmic-typec: document wakeup-source property
+      usb: typec: qcom-pmic-typec: support waking system from USB events
 
-> +static const struct iio_chan_spec sgp41_channels[] =3D {
-> +	{
-> +		.type =3D IIO_RESISTANCE,
-> +		.channel =3D SRAW_VOC,
-> +		.extend_name =3D "voc",
-> +		.info_mask_separate =3D BIT(IIO_CHAN_INFO_RAW),
-> +	},
-> +	{
-> +		.type =3D IIO_RESISTANCE,
-> +		.channel =3D SRAW_NOX,
-> +		.extend_name =3D "nox",
-> +		.info_mask_separate =3D BIT(IIO_CHAN_INFO_RAW),
-> +	},
+ .../devicetree/bindings/usb/qcom,pmic-typec.yaml   |  5 ++++
+ drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c      | 18 ++++++++++++
+ drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h      |  2 ++
+ drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c | 32 ++++++++++++++++++++++
+ drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.h |  3 ++
+ 5 files changed, 60 insertions(+)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261217-add_wakeup_support_pmic_typec-8701c6a3299a
 
-[Severity: Low]
-Should these new IIO_RESISTANCE channels avoid the deprecated extend_name
-field?  struct iio_chan_spec documents extend_name as deprecated in favor of
-iio_info->read_label().
+Best regards,
+--  
+Rakesh Kota <rakesh.kota@oss.qualcomm.com>
 
-Using extend_name without indexed =3D 1 creates non-standard sysfs filenames
-(in_resistance_voc_raw and in_resistance_nox_raw) instead of indexed channe=
-ls
-paired with per-channel labels.
-
-[ ... ]
-
-> +static int sgp41_heater_off(struct sgp41_data *data)
-> +	__must_hold(&data->lock)
-> +{
-> +	u8 heater_off_cmd[2] =3D { SGP41_TURN_HEATER_OFF_MSB, SGP41_TURN_HEATER=
-_OFF_LSB };
-> +	int ret;
-> +
-> +	ret =3D i2c_master_send(data->client, heater_off_cmd,
-> +			      sizeof(heater_off_cmd));
-> +	if (ret !=3D sizeof(heater_off_cmd)) {
-> +		dev_warn(&data->client->dev,
-> +			 "i2c_master_send ret: %d sizeof: %zu\n",
-> +			 ret, sizeof(heater_off_cmd));
-> +		return ret < 0 ? ret : -EIO;
-> +	}
-> +	data->conditioned =3D false;
-
-[Severity: Low]
-Does sgp41_heater_off() need to wait 1 ms for the turn_heater_off command
-(0x3615) to complete?
-
-When data->vdd is absent or always-on, the sensor stays powered across
-sgp41_runtime_suspend(), and sgp41_runtime_resume() only sleeps 600 us
-(SGP41_POWER_UP_DELAY_US).  A read arriving immediately after suspend can
-then send execute_conditioning while the sensor is still busy, failing with
-an I2C NACK.
-
-[ ... ]
-
-> +static int sgp41_run_conditioning(struct sgp41_data *data)
-> +	__must_hold(&data->lock)
-> +{
-> +	struct sgp41_tg_measure tg =3D {
-> +		.command =3D { SGP41_COMMON_MSB,
-> +			SGP41_EXECUTE_CONDITIONING_LSB },
-> +	};
-> +	int i;
-> +	int ret;
-> +
-> +	for (i =3D 0; i < SGP41_COND_ITERATIONS; i++) {
-> +		temp_rht_payload(data, &tg);
-> +		ret =3D i2c_master_send(data->client, (const char *)&tg,
-> +				      sizeof(tg));
-> +		if (ret !=3D sizeof(tg)) {
-> +			dev_warn(&data->client->dev,
-> +				 "i2c_master_send ret: %d sizeof: %zu\n",
-> +				 ret, sizeof(tg));
-> +			return ret < 0 ? ret : -EIO;
-> +		}
-
-[Severity: Medium]
-As reported by Jonathan Cameron on v2 [1], does sgp41_run_conditioning()
-leave the hotplate heater turned on if i2c_master_send() fails after the
-first iteration?
-
-Because data->conditioned stays false and neither sgp41_run_conditioning()
-nor sgp41_measure_raw() calls sgp41_heater_off() on error, a follow-up read
-starts another full 10-second conditioning loop without turning the heater
-off first, risking exceeding the 10-second conditioning limit and degrading
-the NOx sensing material.
-
-> +	/*
-> +	 * Delay for every conditioning cmd execution: 50ms.
-> +	 * For maintaining the 1sec gap we add 950ms delay.
-> +	 */
-> +		msleep(50);
-> +
-> +		if (i !=3D SGP41_COND_ITERATIONS - 1)
-> +			msleep(950);
-> +	}
-
-[Severity: Medium]
-Does skipping msleep(950) on the last iteration cut conditioning short to
-9.05 seconds instead of 10 seconds?
-
-sgp41_measure_raw() immediately sends measure_raw (0x2619) only 50 ms after
-the 10th execute_conditioning command, cutting short the 10th second of NOx
-hotplate conditioning and potentially degrading initial NOx readings.
-
-[ ... ]
-
-> +static int sgp41_measure_raw(struct sgp41_data *data,
-> +			     u16 *voc_raw, u16 *nox_raw)
-> +{
-> +	struct sgp41_tg_measure tg =3D {
-> +		.command =3D { SGP41_COMMON_MSB,
-> +			SGP41_MEASURE_RAW_LSB },
-> +	};
-> +	struct sgp41_tg_result tgres;
-> +	u8 crc;
-> +	int ret;
-> +
-> +	guard(mutex)(&data->lock);
-> +
-> +	temp_rht_payload(data, &tg);
-> +
-> +	if (!data->conditioned) {
-> +		ret =3D sgp41_run_conditioning(data);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-Does holding data->lock across the uninterruptible msleep() calls in
-sgp41_run_conditioning() stall callers and power management for over 9
-seconds?
-
-Because sgp41_run_conditioning() uses msleep() rather than
-msleep_interruptible(), userspace readers sit unkillable in D-state during
-conditioning, while unrelated in-memory out_temp_raw /
-out_humidityrelative_raw accesses, system suspend, and device unbind all
-block on data->lock for the entire cycle.
-
-[ ... ]
-
-> +static int sgp41_read_pm_managed(struct sgp41_data *data,
-> +				 u16 *voc_raw, u16 *nox_raw)
-> +{
-> +	int ret;
-> +
-> +	ret =3D pm_runtime_resume_and_get(&data->client->dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D sgp41_measure_raw(data, voc_raw, nox_raw);
-> +	if (ret) {
-> +		pm_runtime_put_autosuspend(&data->client->dev);
-> +		return ret;
-> +	}
-> +
-> +	ret =3D pm_runtime_put_autosuspend(&data->client->dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return 0;
-> +}
-
-[Severity: High]
-Does propagating the return value of pm_runtime_put_autosuspend() break VOC
-and NOx reads?
-
-When CONFIG_PM is disabled, pm_runtime_put_autosuspend() calls the stub
-__pm_runtime_suspend() which unconditionally returns -ENOSYS, failing every
-read.  Under CONFIG_PM, normal runtime PM returns such as -EAGAIN on a
-concurrent read also discard valid measurements.
-
-Worse, if pm_runtime_put_autosuspend() returns 1 (already RPM_SUSPENDED),
-sgp41_read_raw() returns 1 (IIO_VAL_INT) without initializing *val, causing
-iio_read_channel_info() to format 4 bytes of uninitialized stack memory to
-userspace.  Ignoring the return value of pm_runtime_put_autosuspend() here
-avoids all three issues.
-
-[ ... ]
-
-> +static int sgp41_write_raw(struct iio_dev *indio_dev,
-> +			   struct iio_chan_spec const *chan, int val,
-> +			   int val2, long mask)
-> +{
-> +	struct sgp41_data *data =3D iio_priv(indio_dev);
-> +
-> +	switch (mask) {
-> +	case IIO_CHAN_INFO_RAW:
-> +		switch (chan->type) {
-> +		case IIO_TEMP: {
-> +			if (val < -45000 || val > 130000)
-> +				return -EINVAL;
-> +
-> +			guard(mutex)(&data->lock);
-> +			data->temp =3D val;
-> +			return 0;
-> +		}
-> +		case IIO_HUMIDITYRELATIVE: {
-> +			if (val < 0 || val > 100000)
-> +				return -EINVAL;
-> +
-> +			guard(mutex)(&data->lock);
-> +			data->rht =3D val;
-> +			return 0;
-> +		}
-
-[Severity: Low]
-Can fractional inputs bypass validation here because sgp41_write_raw()
-ignores val2 and sgp41_info omits write_raw_get_fmt?
-
-Without write_raw_get_fmt, the IIO core parses writes as fixed-point values,
-so writing -0.5 to out_humidityrelative_raw yields val =3D 0 and val2 =3D
--500000, bypassing val < 0 and silently setting data->rht to 0.  Providing
-write_raw_get_fmt returning IIO_VAL_INT (or rejecting val2 !=3D 0) fixes th=
-is.
-
-[ ... ]
-
-> +static int sgp41_suspend(struct device *dev)
-> +{
-> +	struct i2c_client *client =3D to_i2c_client(dev);
-> +	struct iio_dev *indio_dev =3D i2c_get_clientdata(client);
-> +	struct sgp41_data *data =3D iio_priv(indio_dev);
-> +
-> +	int ret;
-> +
-> +	guard(mutex)(&data->lock);
-> +
-> +	ret =3D sgp41_heater_off(data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (data->vdd) {
-> +		ret =3D regulator_disable(data->vdd);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does an I2C failure in sgp41_heater_off() leak data->vdd's enable count
-during irreversible devres teardown via sgp41_cleanup()?
-
-sgp41_cleanup() ignores the error return from sgp41_suspend(), so returning
-early before regulator_disable(data->vdd) leaves data->vdd enabled when
-devm_regulator_release() runs _regulator_put(), triggering
-WARN_ON(regulator->enable_count) and leaking the regulator use count.
-
-> +static void sgp41_cleanup(void *arg)
-> +{
-> +	struct sgp41_data *data =3D arg;
-> +
-> +	sgp41_suspend(&data->client->dev);
-> +}
-
-[Severity: High]
-Can sgp41_cleanup() double-suspend the sensor and race with runtime PM on
-unbind?
-
-sgp41_probe() registers sgp41_cleanup() after
-devm_pm_runtime_set_active_enabled(), so LIFO devres unwinding runs
-sgp41_cleanup() while runtime PM is still active and before
-pm_runtime_disable_action():
-
-CPU0                              CPU1
-sgp41_cleanup()
-  sgp41_suspend()
-    mutex_lock(&data->lock)
-    sgp41_heater_off()
-    regulator_disable(vdd)
-    mutex_unlock(&data->lock)
-                                  sgp41_runtime_suspend()
-                                    sgp41_suspend()
-                                      mutex_lock(&data->lock)
-                                      sgp41_heater_off()
-                                      regulator_disable(vdd) <-- unbalanced
-
-Even without a race, unbinding while already RPM_SUSPENDED calls
-sgp41_suspend() a second time (hitting WARN("unbalanced disables") in
-_regulator_disable() or sending I2C to an unpowered chip), and unbinding
-while RPM_ACTIVE suspends in sgp41_cleanup() before
-pm_runtime_disable_action() -> pm_runtime_dont_use_autosuspend() ->
-rpm_idle() synchronously calls sgp41_runtime_suspend() again.  Concurrent
-sgp41_runtime_resume() can also re-enable data->vdd without holding
-data->lock.
-
-Registering sgp41_cleanup() before devm_pm_runtime_set_active_enabled() and
-skipping suspend when pm_runtime_status_suspended(dev) is true avoids this.
-
-[ ... ]
-
-> +	/* As per datasheet the vdd,vddh must be between 1.7 V to 3.6 V */
-> +	if (data->vdd) {
-> +		ret =3D regulator_set_voltage(data->vdd, 1700000, 3600000);
-> +		if (ret) {
-> +			dev_err(dev, "failed to set VDD voltage\n");
-> +			return ret;
-> +		}
-
-[Severity: Medium]
-Does calling regulator_set_voltage(data->vdd, 1700000, 3600000) break probe
-on voltage-less fixed regulators and lower shared rails?
-
-A fixed or GPIO-switched regulator without microvolt properties leaves
-fixed_uV as 0, causing regulator_set_voltage() to fail with -EINVAL and
-abort probe.  On an adjustable or shared PMIC rail, requesting a 1.7V-3.6V
-range drives the rail toward 1.7V even if the I2C bus pull-ups operate at a
-higher voltage; supply voltage selection should be left to board or DT
-constraints.
-
-> +		ret =3D regulator_enable(data->vdd);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret,
-> +					"failed to enable VDD\n");
-> +	}
-> +	fsleep(SGP41_POWER_UP_DELAY_US);
-> +
-> +	pm_runtime_get_noresume(dev);
-> +	ret =3D devm_pm_runtime_set_active_enabled(dev);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret,
-> +			     "failed to activate/enable runtime PM\n");
-> +
-> +	ret =3D devm_add_action_or_reset(dev, sgp41_cleanup, data);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Do these error returns leak data->vdd's enable count and the runtime PM
-usage_count?
-
-If devm_pm_runtime_set_active_enabled() fails, sgp41_probe() returns
-without disabling data->vdd (triggering WARN_ON(regulator->enable_count) in
-_regulator_put() during devres unwind) and without calling
-pm_runtime_put_noidle(dev).  A failure in devm_add_action_or_reset() also
-skips pm_runtime_put_noidle(dev), leaking dev->power.usage_count.
-
-> +	pm_runtime_set_autosuspend_delay(dev, 1000);
-> +	pm_runtime_use_autosuspend(dev);
-> +	pm_runtime_put(dev);
-
-[Severity: Medium]
-Does a 1-second autosuspend delay repeatedly force a 9-second conditioning
-stall during normal periodic polling?
-
-Any idle gap over 1 second (including 1 Hz polling with normal scheduling
-jitter) triggers sgp41_runtime_suspend() -> sgp41_heater_off(), clearing
-data->conditioned and making the next read block in sgp41_run_conditioning()
-instead of completing in 50 ms.
-
-[1] https://lore.kernel.org/r/20261122203101.453545fd@jic23-hlaptop
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229094756.1051=
-66-1-notmissinge@gmail.com?part=3D2
