@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798575832;
-	b=xSFeMp3yHd98kFS2eq6yEKrG/n3Ibpw8eEgMjjfGVHP3aY4ZulQ8zihFSlI9DaCoXVNh
-	 2KPDQiD34wb3UryXrQYflliL6GsTg2uCNMQT/CsJdar+TNnWob292vww2gPTon7Y4nLaR
-	 pa/2RjIPQOgwKEXYSvrcNnH7H/bOR53nBbTUuMHSpi1ZD+ncG0AXynkxScIwajPOI//ZL
-	 KAP6N5j0adW701h9CvHHCqbgwBufM/gyvrM4P/bHYqTs0kPXJnlgA5ykyC59jJhSa3RPG
-	 7tzi2TALrbiH5KoQ2YRr2JlNS7LPJrQ8UQGyP8wB9Ydw/yE0/mHjJDGw/zD/j1zpxxg==
+	t=1798575835;
+	b=aliHo80flOkvQ9Dk2PtO9orzx6EUuOypgyQbYuw14OzUVyXFvbBoQDm43uNTWK59rpx3
+	 8EalYuoRCAuD9GgMoxL4zwOEbj+ARzySr/uXIaUzlCqzGzFIEoBnKPdY17n2EGQFEYAKK
+	 lxyqLL+0DYfxYLe3RAA9L61wuJ4OKh5wcgOOmsN4oG2qOfxNvyyxMu425B21XZt2smnwZ
+	 SP8oxp6zq3ySyVptpY1yg+4i6GW5JYOD8j2IZmdyrS0Dcg6Hi3MjaRIMw5HnWnyXLfCJt
+	 spevQass/0LBE2CtbIKjMtJxTbfB/8lUZFKK25oGtAyYF+bPAc6k8Q7fT25Qn8eBobg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798575832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575835;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5sMrpb7kcLV5k+/ZHZdCmdVLyhUi7OYj6Om/h8i8Lp4=;
-	b=GsjNSVWC+k9xs7M+mnMGGRPV3VIPKfM0P4MYDvDyrrTmbd4WU77QjJwVodo3K5RnqT84
-	 jMx14Mc2n2/wAMTpXHq1eZ1MjaO8YIH+WfqALd+Q08JAheeKsPIa6CPnnhURIFcZ3KaG5
-	 KqTm7Vo4A3B7X0llQRUxNXRPcsTqACra+10MY5eBaMP9toK0qi4skMtoESUJdQKY2tALj
-	 R15Hb75p3Gl8iCdI/uiQjQ/r62FMRya3w9REnpjbREhUar49uUhWoU++U+8qjm8kH6ttI
-	 +6FlSnViFyKof6r8V9ZKH6hALMmFOcfbqlJgKtkfs32mY51IQgG+3+umi6e5WMUbsbA==
+	bh=1qlaqjl/+FVqREevHXlI4ZCEGM/INruF1XpyvRrDY4Y=;
+	b=hZucg5iuAWVH+oeLHClceXCpIkUKDJu4bXdETLJHou4v0NycY/XtUMWUJc9d3bFCQ09v
+	 mEBLa5vhR+C3cqulh2QMHs95eCrT7E8SNPmEvrg5ZxTr8t5ZB0NDalz/kaKf//UvmA2jg
+	 V0OZDlslTdhyUz0EKbU4Ks2zR7URc8K6tyXZ1gPX0YXNl688MSiVVvkL1ou5yrEixCutP
+	 uoVqT+RPOwfBP2+aEZ2knkF4BHPwpnY/qUdjeUByWsKXa8GmAq0pUQF1ti9Pifrrg/Fhw
+	 cA+Z1HtyfqHNblwJbPR42WPSgvRaAE4o/0ipY9NuDJ1j640szXZqpUlXDRSjnKM/FMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oONr4uQq;
-	arc=none smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rkZ/wtMY";
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1526E60A261E
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 20:23:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1526E60A261E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED36160A2624
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 20:23:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED36160A2624
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oONr4uQq
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-56226c4b58aso32785801cf.2
-        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 12:23:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rkZ/wtMY
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-56077e73778so70091241cf.2
+        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 12:23:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798575831; x=1799180631; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798575833; x=1799180633; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5sMrpb7kcLV5k+/ZHZdCmdVLyhUi7OYj6Om/h8i8Lp4=;
-        b=oONr4uQqfYZVy4d7GR5gGfT78NmeLxDyKhkvEeNSHyzrdffmdMra/TFdH9r/G7hrNI
-         hmby7HnVIwGSlLEKVp6AntTjn14IiK+Spf7TFWmJBQhKE9J+HDh7dR/TBIngIQ6NrIPJ
-         vyhkcGFwwl5jzuc+p4NL/lDziolpTjJH+/jPnI/BB3HFDVmxiVa16bsBHM5i6E08LxFb
-         Ox6SigKXMsWlv/mWKJHetssRWgvXQf4R0wR+zvbwj2q+ekm/HUvygaMZaid+7+1SMTI9
-         +5WWDuaeF0O6v7XPBfOq/ulFXQcGFUTfJ5sJBgHveo5DvvpuzxD3UxNbuNVWFcSCAybB
-         I6zw==
+        bh=1qlaqjl/+FVqREevHXlI4ZCEGM/INruF1XpyvRrDY4Y=;
+        b=rkZ/wtMYq6S0HahsX2UOwilUjVlJWxQyVfH6/7QFhPcZMAuwrBem6SJy4j4QFolzOG
+         iF6n89vvyq+tpYAN2m7PNpFcWIQY0n1GQhr/Y/NighBlaBMkUmx6zFqlVCcbbJuqS7UG
+         RMcVdgQV9YM4qFBDP6wT20cf/7enKA6ZCUFZpyCZdRJOJjn1PJdfizYlVbn+6GCIt8nE
+         U/jTijCdYyog87QRhhw8Ql4jMG2tL6pfQxLzCXjegQBmdT+aWkvbgPOfsPvOvkyJcSBr
+         tvMt0CDAMUbRXZgRMW5djfS+qY4TUUvYRDiBsNDTgJoUySpMIxKpLS8r9xoqsqnpvMej
+         WaLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798575831; x=1799180631;
+        d=1e100.net; s=20260707; t=1798575833; x=1799180633;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5sMrpb7kcLV5k+/ZHZdCmdVLyhUi7OYj6Om/h8i8Lp4=;
-        b=wA6nW4iVz33v9/0IEJ1QZJkPXXtnOC+IvUbsrnOKWOdkslBdPz0iZ8iLHv2nMupzaP
-         3u9LxGQdO8USFBBzIUJ0tUGEkkh/4GB6AVV1mt4fSyAxyd6kpVsbYK6T+cuIjRmd4O1w
-         JffezIUJJUsQ3wQzAqN1HmbUs4m6YqtDQGQmCfEI1KAP7knCtdxQ5vBX99gCBd+2s9tP
-         n1aBOeaI7z4Io5bEOr/mqbY7eA7zJ+dP6i+6PQ5Fpe/yHTjCNdAAhzYTDVSys5XF30p5
-         tCcFt89Nk09p2djwa08MegxVudwdCzdSiI69CqRcm3aFWzFzBaa0getSORrTy9r7DjQw
-         7z5w==
-X-Forwarded-Encrypted: i=1; AL+hErEHGcyXxKIfi0pPHTeRt2rOq4/VfZvHOPWjGX+HUbgM3oajMNgcBmYBY4Is4o4hSP+abaVeVyXXIDwV@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTwHrFCRTCWOqeVgy76W24NhCqwZRUhz9MXGi8VDQafGSsrty+
-	OLEpxLVZsWC2gm0ShN5b4m54OVaNSbk4dlMmpxcEZfYgFJCVqHYdo2ch
-X-Gm-Gg: AZFdTZcytD379qX3yW6WRiBW2imo/+dxk6CkaDKl13sS3UIo05ufq9tpa//gi70NS+E
-	MXdr57oKED6Us2pMRMcFxrFhf+/+BhNrtKAg+dJN1XgIO1TZxSSTq14SjvYEzbL95Wzt8YT1/N9
-	2Ajn64s11lCN28PhB/YGmU+yYblawAYeSG2bQVIyGwUR/2cDVPuh9pXBAlUDznZD1ypj0EWUOhz
-	Xl31UnIJAEFG6MkkxgpJ7DIhk1EqvGSk9pT9gVljY3lskWfe7zLaCl9XB84Sm0AA1XOGUY6PdXc
-	Ih4TSSIcf3ihBhjnz49KZdVZ/ETsj8qesAFNZwvET/Ls3t8U5/aJrWu363j1Znv/Ptd3AfrVhuw
-	84Ek57yhRLevEo69GFtJdJn1R4Mxvd06VmIjCO5tleINg4xGv0BxH8MGBGq0o57cELBojFwxqOo
-	Jsp4PSZsRD0G1eUy/zT1cc1WiRE2OB/sRw8qqTpVu9YcjZhgLD6B52Higz6M1CajyZan421vsBY
-	xok1Pzy4X1waYQR8ZYiJ4Pl7HO/1TY1Z5wh5R20cqBrVdaAyJSM6C76e+iWd5xyZpFbvIoIk2l3
-	YXyYBydDyzonCpMtZ4e5HsBZipn9rFoUdLAlXufcIs/YEp+8sS4QRsKHBnklyu4dRVjMHFca13q
-	JzOnlN7PGrMl9iUzimNi9ev0Q6frxrUJGRANIr7MuyDLqI62MEEUNcS//IN8q
-X-Received: by 2002:ac8:5a03:0:b0:560:82f8:2a81 with SMTP id d75a77b69052e-5608f4e1933mr417237281cf.23.1798575831041;
-        Tue, 29 Dec 2026 12:23:51 -0800 (PST)
+        bh=1qlaqjl/+FVqREevHXlI4ZCEGM/INruF1XpyvRrDY4Y=;
+        b=fcoIF6uSrzY2AzQrbrq7jXuAMJT2jGCnNKUgWoXcuZzW2W2Dgf8LkK7jkeG+qFPZNJ
+         tmkXbfpWyHEhlT9Bgzq8bFCZ9kHVV96nDei3NLlMVm//5FPzcS1Hxac7Id0gIaQtafAb
+         zuOa08jvIdTpybKOoUkkZtuJ1jlVDFoiUhhDE2iGg0seryz9radBaT7uKwmPFRFK7qZB
+         0IT+BrZhF5sjMvQdNYnC4mvTKdZjaj4vYsxca77bDq/MZniFTytXsdE98vxIlUsPjg/X
+         Irt8H07aq1njdoBtmwm9gCEjSOrvrbtBqmTubKv13xSq8J9a8UaxueQ6GMmyMTHk/zpz
+         QpCQ==
+X-Forwarded-Encrypted: i=1; AL+hErHo461CWz6njaUF6KYZUW+t6mmTJ3PTda3FJEZDiNAMtSh++vYsQMdakjIQS/6W1CYYZfIq1e1BarkY@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4RxRIz0cv+W9HH0zSfCgDideZJiE3qg/OYoYeuhdVkL/BILR4
+	xsAhrWROSMQ4BjYghIlKgjphauew3WufgIDqqAx2vT+FsdS/hvT9Q2/N
+X-Gm-Gg: AZFdTZes8CKF6R47Dmrx9f1f+MsK7ckevd0W1UcIbnfAJZEzrUfBSMbXcNILnks4wTc
+	hoO9oXBvWYNnlJt0LQwogKOMN6vW5MY8c5UD/FSPhKO1n5AT5ArubUZFrZZMsFb1H804dbybLlr
+	kKOCzwYQwrORjiE81+0IMn1aosS0dHaEyRiO1L784a03FR1u8GNBKs/Kjj4F/Nf6q7NPSKpBiSg
+	8j20dFHb9C+pgX6XE5q7oKiXPokHFdkiV8OZUYALDeM6OdDxIzrExKrhpk0JD8U1oU6OXYbFaL+
+	Gtj9GZ2uaX92k1pkcB61jDFgAc9Ft9Ofu5Ahk4C3i/CY4mn8UnCksIs+aoOuwZSQT5/jumWo/zk
+	NKPMR7d0Ga6AH1/S22KbOPedaEC9KmdEgRurx/0jiRmwCs+fvCvULiUd/g9NxBSJVRZsYPaxL4y
+	F/fvl7/LcwTUQ6vmFRPg9KgaVFFCbas65Ps+6Q1shb1NVKRvmZLHCiJUQ6xj6GSK4lk+D35LcoH
+	LH21nClnQsBcsjV+G/inPK49hoDf4CoRV9qU+z5Oj+VyI5UBj1s9W271GizPIrHKyhnRtOysRkj
+	ZPK6GypBdlb4FogWXTLy45L2eOyFjmpAjAmDVyHwUgWrfPXXpYhZFCu4U/kjTMNXUh8DEV8SXoD
+	Cz1uuRaVO0KcQYnC4yrvhz1W/+c32sPrbRgDfNhhVyOTWmc8okAb9DAwm+uYDw+foQ0jSjPlzaR
+	7msLu4eQ==
+X-Received: by 2002:a05:622a:1391:b0:55f:5dc8:ba15 with SMTP id d75a77b69052e-5608f463295mr423635481cf.12.1798575833008;
+        Tue, 29 Dec 2026 12:23:53 -0800 (PST)
 Received: from cachyos-mpg-x870e ([142.188.21.115])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607c73cae7sm230888251cf.20.2026.12.29.12.23.48
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607c73cae7sm230888251cf.20.2026.12.29.12.23.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 12:23:50 -0800 (PST)
+        Tue, 29 Dec 2026 12:23:52 -0800 (PST)
 From: Trijal Saha <trijalsaha2012@gmail.com>
 To: Krzysztof Kozlowski <krzk@kernel.org>,
 	Peter Griffin <peter.griffin@linaro.org>,
@@ -105,9 +106,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-clk@vger.kernel.org,
 	linux-watchdog@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 10/12] watchdog: s3c2410_wdt: Add support for gs301 and gs401
-Date: Tue, 29 Dec 2026 15:19:53 -0500
-Message-ID: <20261229201955.731569-11-trijalsaha2012@gmail.com>
+Subject: [PATCH 11/12] arm64: dts: exynos: google: Add initial gs401 SoC support
+Date: Tue, 29 Dec 2026 15:19:54 -0500
+Message-ID: <20261229201955.731569-12-trijalsaha2012@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229201955.731569-1-trijalsaha2012@gmail.com>
 References: <20261229201955.731569-1-trijalsaha2012@gmail.com>
@@ -122,98 +123,843 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The watchdogs of Google Tensor G3 (GS301) and Google Tensor G4 (GS401) are
-like the ones of gs101, but CLUSTER1_NONCPU_OUT is at 0x1520 instead of
-0x1420 and CLUSTER1_NONCPU_INT_EN is at 0x1544 instead of 0x1444. Bit 4 in
-the OUT register of each cluster enables the counter of that cluster.
+Add the basic device tree of Google Tensor G4 (GS401), which is found in
+the Pixel 9 phones. Describe the CPUs, the interrupt controller, PMUs,
+timer, clock controllers, watchdogs and the GPIO banks in the APM block.
+The GPIO banks need the pin controller series for gs401. The GPIO banks,
+the watchdogs and the reboot modes need gs301 support in the Exynos PMU
+driver. The bootloader reads the page at 0xfd3fe000 for information about
+the kernel. With only the PMU recording the reboot reason, a request to
+reboot into the bootloader on a Pixel 9 Pro XL reached fastboot on a warm
+reset. A cold reset booted normally.
 
-Tested-by: Arjun Talekar <arjun22talekar@gmail.com> # Google Pixel 8, Tensor G3 (gs301)
+The CPU clusters follow the three core types, which have separate clocks.
+The CPU capacities come from CoreMark scores per MHz, measured on a Pixel 9
+Pro XL. Two Cortex-A520 cores share one L2 cache, while each of the other
+cores has its own. The cache sizes were read from the CPUs.
+
 Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
 ---
- drivers/watchdog/s3c2410_wdt.c | 37 +++++++++++++++++++++++++++++++++-
- 1 file changed, 36 insertions(+), 1 deletion(-)
+ .../boot/dts/exynos/google/gs401-pinctrl.dtsi | 230 ++++++++
+ .../boot/dts/exynos/google/gs401-pinctrl.h    |  18 +
+ arch/arm64/boot/dts/exynos/google/gs401.dtsi  | 544 ++++++++++++++++++
+ 3 files changed, 792 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-pinctrl.dtsi
+ create mode 100644 arch/arm64/boot/dts/exynos/google/gs401-pinctrl.h
+ create mode 100644 arch/arm64/boot/dts/exynos/google/gs401.dtsi
 
-diff --git a/drivers/watchdog/s3c2410_wdt.c b/drivers/watchdog/s3c2410_wdt.c
-index 7053963fb0ac..10221b469ec3 100644
---- a/drivers/watchdog/s3c2410_wdt.c
-+++ b/drivers/watchdog/s3c2410_wdt.c
-@@ -85,6 +85,10 @@
- #define GS_CLUSTER2_NONCPU_INT_EN		0x1644
- #define GS_RST_STAT_REG_OFFSET			0x3B44
- 
-+#define GS301_CLUSTER1_NONCPU_OUT		0x1520
-+#define GS301_CLUSTER1_NONCPU_INT_EN		0x1544
-+#define GS301_CLUSTER_CNT_EN_BIT			4
+diff --git a/arch/arm64/boot/dts/exynos/google/gs401-pinctrl.dtsi b/arch/arm64/boot/dts/exynos/google/gs401-pinctrl.dtsi
+new file mode 100644
+index 000000000000..9e53ba5e988d
+--- /dev/null
++++ b/arch/arm64/boot/dts/exynos/google/gs401-pinctrl.dtsi
+@@ -0,0 +1,230 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * GS401 SoC pin configuration device tree source
++ *
++ * Copyright 2019-2023 Google LLC
++ * Copyright 2023 Linaro Ltd <peter.griffin@linaro.org>
++ * Copyright (C) 2026 Trijal Saha <trijalsaha2012@gmail.com>
++ * Copyright (C) 2026 Luka Gejak <luka.gejak@linux.dev>
++ */
 +
- #define EXYNOS990_CLUSTER2_NONCPU_OUT		0x1620
- #define EXYNOS990_CLUSTER2_NONCPU_INT_EN	0x1644
- #define EXYNOS990_CLUSTER2_WDTRESET_BIT		23
-@@ -359,6 +363,32 @@ static const struct s3c2410_wdt_variant drv_data_gs101_cl1 = {
- 		  QUIRK_HAS_DBGACK_BIT,
- };
- 
-+static const struct s3c2410_wdt_variant drv_data_gs301_cl0 = {
-+	.mask_reset_reg = GS_CLUSTER0_NONCPU_INT_EN,
-+	.mask_bit = 2,
-+	.mask_reset_inv = true,
-+	.rst_stat_reg = GS_RST_STAT_REG_OFFSET,
-+	.rst_stat_bit = 0,
-+	.cnt_en_reg = GS_CLUSTER0_NONCPU_OUT,
-+	.cnt_en_bit = GS301_CLUSTER_CNT_EN_BIT,
-+	.quirks = QUIRK_HAS_PMU_RST_STAT | QUIRK_HAS_PMU_MASK_RESET |
-+		  QUIRK_HAS_PMU_CNT_EN | QUIRK_HAS_WTCLRINT_REG |
-+		  QUIRK_HAS_DBGACK_BIT,
++&pinctrl_gpio_alive {
++	gpa0: gpa0-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 10 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 11 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 12 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpa1: gpa1-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 14 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 15 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 17 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 19 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpa2: gpa2-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 20 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 21 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 22 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 23 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpa3: gpa3-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 24 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 26 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 27 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpa4: gpa4-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 28 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 29 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpa6: gpa6-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 31 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 32 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 33 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 34 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 35 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpa7: gpa7-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 36 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 40 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 41 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 42 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 43 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpa8: gpa8-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 44 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 45 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 46 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 47 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpa9: gpa9-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 48 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 49 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 50 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 51 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 52 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 53 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 54 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpa10: gpa10-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 55 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 56 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 57 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 58 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 59 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
 +};
 +
-+static const struct s3c2410_wdt_variant drv_data_gs301_cl1 = {
-+	.mask_reset_reg = GS301_CLUSTER1_NONCPU_INT_EN,
-+	.mask_bit = 2,
-+	.mask_reset_inv = true,
-+	.rst_stat_reg = GS_RST_STAT_REG_OFFSET,
-+	.rst_stat_bit = 1,
-+	.cnt_en_reg = GS301_CLUSTER1_NONCPU_OUT,
-+	.cnt_en_bit = GS301_CLUSTER_CNT_EN_BIT,
-+	.quirks = QUIRK_HAS_PMU_RST_STAT | QUIRK_HAS_PMU_MASK_RESET |
-+		  QUIRK_HAS_PMU_CNT_EN | QUIRK_HAS_WTCLRINT_REG |
-+		  QUIRK_HAS_DBGACK_BIT,
++&pinctrl_gpio_custom_alive {
++	gpn0: gpn0-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 0 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpn1: gpn1-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 1 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpn2: gpn2-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 2 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpn3: gpn3-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpn4: gpn4-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 4 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpn5: gpn5-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 5 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpn6: gpn6-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 6 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpn7: gpn7-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 7 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpn8: gpn8-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 8 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++
++	gpn9: gpn9-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
 +};
 +
- static const struct s3c2410_wdt_variant drv_data_exynosautov920_cl0 = {
- 	.mask_reset_reg = EXYNOSAUTOV920_CLUSTER0_NONCPU_INT_EN,
- 	.mask_bit = 2,
-@@ -388,6 +418,8 @@ static const struct s3c2410_wdt_variant drv_data_exynosautov920_cl1 = {
- static const struct of_device_id s3c2410_wdt_match[] = {
- 	{ .compatible = "google,gs101-wdt",
- 	  .data = &drv_data_gs101_cl0 },
-+	{ .compatible = "google,gs301-wdt",
-+	  .data = &drv_data_gs301_cl0 },
- 	{ .compatible = "samsung,s3c6410-wdt",
- 	  .data = &drv_data_s3c6410 },
- 	{ .compatible = "samsung,exynos5250-wdt",
-@@ -720,10 +752,11 @@ s3c2410_get_wdt_drv_data(struct platform_device *pdev, struct s3c2410_wdt *wdt)
- 			   platform_get_device_id(pdev)->driver_data;
- 	}
- 
--	/* Choose Exynos850/ExynosAutov9 driver data w.r.t. cluster index */
-+	/* Choose the driver data by the cluster index */
- 	if (variant == &drv_data_exynos850_cl0 ||
- 	    variant == &drv_data_exynosautov9_cl0 ||
- 	    variant == &drv_data_gs101_cl0 ||
-+	    variant == &drv_data_gs301_cl0 ||
- 	    variant == &drv_data_exynosautov920_cl0 ||
- 	    variant == &drv_data_exynos990_cl0) {
- 		u32 index;
-@@ -744,6 +777,8 @@ s3c2410_get_wdt_drv_data(struct platform_device *pdev, struct s3c2410_wdt *wdt)
- 				variant = &drv_data_exynosautov9_cl1;
- 			else if (variant == &drv_data_gs101_cl0)
- 				variant = &drv_data_gs101_cl1;
-+			else if (variant == &drv_data_gs301_cl0)
-+				variant = &drv_data_gs301_cl1;
- 			else if (variant == &drv_data_exynosautov920_cl0)
- 				variant = &drv_data_exynosautov920_cl1;
- 			break;
++&pinctrl_far_alive {
++	gpa5: gpa5-gpio-bank {
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupts = <GIC_SPI 60 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 61 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 62 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 63 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 64 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 65 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 66 IRQ_TYPE_LEVEL_HIGH 0>,
++			     <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH 0>;
++	};
++};
+diff --git a/arch/arm64/boot/dts/exynos/google/gs401-pinctrl.h b/arch/arm64/boot/dts/exynos/google/gs401-pinctrl.h
+new file mode 100644
+index 000000000000..eb33156d9ab3
+--- /dev/null
++++ b/arch/arm64/boot/dts/exynos/google/gs401-pinctrl.h
+@@ -0,0 +1,18 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Pinctrl binding constants for GS401
++ *
++ * Copyright 2020-2023 Google LLC
++ */
++
++#ifndef __DTS_ARM64_SAMSUNG_EXYNOS_GOOGLE_PINCTRL_GS401_H__
++#define __DTS_ARM64_SAMSUNG_EXYNOS_GOOGLE_PINCTRL_GS401_H__
++
++#define GS401_PIN_PULL_NONE		0
++#define GS401_PIN_PULL_UP		3
++
++#define GS401_PIN_DRV_2_5_MA		0
++
++#define GS401_PIN_FUNC_EINT		0xf
++
++#endif /* __DTS_ARM64_SAMSUNG_EXYNOS_GOOGLE_PINCTRL_GS401_H__ */
+diff --git a/arch/arm64/boot/dts/exynos/google/gs401.dtsi b/arch/arm64/boot/dts/exynos/google/gs401.dtsi
+new file mode 100644
+index 000000000000..2711ca06e64b
+--- /dev/null
++++ b/arch/arm64/boot/dts/exynos/google/gs401.dtsi
+@@ -0,0 +1,544 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * GS401 SoC
++ *
++ * Copyright (C) 2025-2026 Trijal Saha <trijalsaha2012@gmail.com>
++ * Copyright (C) 2026 Luka Gejak <luka.gejak@linux.dev>
++ */
++
++#include <dt-bindings/clock/google,gs301.h>
++#include <dt-bindings/interrupt-controller/arm-gic.h>
++
++/ {
++	compatible = "google,gs401";
++	#address-cells = <2>;
++	#size-cells = <1>;
++
++	interrupt-parent = <&gic>;
++
++	aliases {
++		pinctrl0 = &pinctrl_gpio_alive;
++		pinctrl1 = &pinctrl_gpio_custom_alive;
++		pinctrl2 = &pinctrl_far_alive;
++	};
++
++	ext_24_5m: clock-1 {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++	};
++
++	ext_200m: clock-2 {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-output-names = "ext-200m";
++	};
++
++	cpus {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		cpu-map {
++			cluster0 {
++				core0 {
++					cpu = <&cpu0>;
++				};
++
++				core1 {
++					cpu = <&cpu1>;
++				};
++
++				core2 {
++					cpu = <&cpu2>;
++				};
++
++				core3 {
++					cpu = <&cpu3>;
++				};
++			};
++
++			cluster1 {
++				core0 {
++					cpu = <&cpu4>;
++				};
++
++				core1 {
++					cpu = <&cpu5>;
++				};
++
++				core2 {
++					cpu = <&cpu6>;
++				};
++			};
++
++			cluster2 {
++				core0 {
++					cpu = <&cpu7>;
++				};
++			};
++		};
++
++		cpu0: cpu@0 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a520";
++			reg = <0x0000>;
++			enable-method = "psci";
++			i-cache-size = <0x10000>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <256>;
++			d-cache-size = <0x10000>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <256>;
++			next-level-cache = <&l2_cache0>;
++			capacity-dmips-mhz = <443>;
++		};
++
++		cpu1: cpu@100 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a520";
++			reg = <0x0100>;
++			enable-method = "psci";
++			i-cache-size = <0x10000>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <256>;
++			d-cache-size = <0x10000>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <256>;
++			next-level-cache = <&l2_cache0>;
++			capacity-dmips-mhz = <443>;
++		};
++
++		cpu2: cpu@200 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a520";
++			reg = <0x0200>;
++			enable-method = "psci";
++			i-cache-size = <0x10000>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <256>;
++			d-cache-size = <0x10000>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <256>;
++			next-level-cache = <&l2_cache1>;
++			capacity-dmips-mhz = <443>;
++		};
++
++		cpu3: cpu@300 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a520";
++			reg = <0x0300>;
++			enable-method = "psci";
++			i-cache-size = <0x10000>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <256>;
++			d-cache-size = <0x10000>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <256>;
++			next-level-cache = <&l2_cache1>;
++			capacity-dmips-mhz = <443>;
++		};
++
++		cpu4: cpu@400 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a720";
++			reg = <0x0400>;
++			enable-method = "psci";
++			i-cache-size = <0x10000>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <256>;
++			d-cache-size = <0x10000>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <256>;
++			next-level-cache = <&l2_cache2>;
++			capacity-dmips-mhz = <894>;
++		};
++
++		cpu5: cpu@500 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a720";
++			reg = <0x0500>;
++			enable-method = "psci";
++			i-cache-size = <0x10000>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <256>;
++			d-cache-size = <0x10000>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <256>;
++			next-level-cache = <&l2_cache3>;
++			capacity-dmips-mhz = <894>;
++		};
++
++		cpu6: cpu@600 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a720";
++			reg = <0x0600>;
++			enable-method = "psci";
++			i-cache-size = <0x10000>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <256>;
++			d-cache-size = <0x10000>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <256>;
++			next-level-cache = <&l2_cache4>;
++			capacity-dmips-mhz = <894>;
++		};
++
++		cpu7: cpu@700 {
++			device_type = "cpu";
++			compatible = "arm,cortex-x4";
++			reg = <0x0700>;
++			enable-method = "psci";
++			i-cache-size = <0x10000>;
++			i-cache-line-size = <64>;
++			i-cache-sets = <256>;
++			d-cache-size = <0x10000>;
++			d-cache-line-size = <64>;
++			d-cache-sets = <256>;
++			next-level-cache = <&l2_cache5>;
++			capacity-dmips-mhz = <1024>;
++		};
++
++		l2_cache0: l2-cache0 {
++			compatible = "cache";
++			cache-level = <2>;
++			cache-unified;
++			cache-size = <0x80000>;
++			cache-line-size = <64>;
++			cache-sets = <1024>;
++			next-level-cache = <&l3_cache>;
++		};
++
++		l2_cache1: l2-cache1 {
++			compatible = "cache";
++			cache-level = <2>;
++			cache-unified;
++			cache-size = <0x80000>;
++			cache-line-size = <64>;
++			cache-sets = <1024>;
++			next-level-cache = <&l3_cache>;
++		};
++
++		l2_cache2: l2-cache2 {
++			compatible = "cache";
++			cache-level = <2>;
++			cache-unified;
++			cache-size = <0x80000>;
++			cache-line-size = <64>;
++			cache-sets = <1024>;
++			next-level-cache = <&l3_cache>;
++		};
++
++		l2_cache3: l2-cache3 {
++			compatible = "cache";
++			cache-level = <2>;
++			cache-unified;
++			cache-size = <0x80000>;
++			cache-line-size = <64>;
++			cache-sets = <1024>;
++			next-level-cache = <&l3_cache>;
++		};
++
++		l2_cache4: l2-cache4 {
++			compatible = "cache";
++			cache-level = <2>;
++			cache-unified;
++			cache-size = <0x80000>;
++			cache-line-size = <64>;
++			cache-sets = <1024>;
++			next-level-cache = <&l3_cache>;
++		};
++
++		l2_cache5: l2-cache5 {
++			compatible = "cache";
++			cache-level = <2>;
++			cache-unified;
++			cache-size = <0x200000>;
++			cache-line-size = <64>;
++			cache-sets = <4096>;
++			next-level-cache = <&l3_cache>;
++		};
++
++		l3_cache: l3-cache {
++			compatible = "cache";
++			cache-level = <3>;
++			cache-unified;
++			cache-size = <0x600000>;
++			cache-line-size = <64>;
++			cache-sets = <8192>;
++		};
++	};
++
++	/* Required by the bootloader. */
++	ect {
++	};
++
++	pmu-0 {
++		compatible = "arm,cortex-a520-pmu";
++		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_cluster0>;
++	};
++
++	pmu-1 {
++		compatible = "arm,cortex-a720-pmu";
++		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_cluster1>;
++	};
++
++	pmu-2 {
++		compatible = "arm,cortex-x4-pmu";
++		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_cluster2>;
++	};
++
++	pmu-3 {
++		compatible = "arm,dsu-pmu";
++		interrupts = <GIC_SPI 178 IRQ_TYPE_LEVEL_HIGH 0>;
++		cpus = <&cpu0>, <&cpu1>, <&cpu2>, <&cpu3>,
++		       <&cpu4>, <&cpu5>, <&cpu6>, <&cpu7>;
++	};
++
++	psci {
++		compatible = "arm,psci-1.0";
++		method = "smc";
++	};
++
++	reserved_memory: reserved-memory {
++		ranges;
++		#address-cells = <2>;
++		#size-cells = <1>;
++
++		gsa_reserved_protected: gsa@90200000 {
++			reg = <0x0 0x90200000 0x00400000>;
++			no-map;
++		};
++
++		gxp_scratchpad_reserved: gxp-scratchpad@91300000 {
++			reg = <0x0 0x91300000 0x00060000>;
++			no-map;
++		};
++
++		iif_wait_table_reserved: iif-wait-table@91360000 {
++			reg = <0x0 0x91360000 0x00020000>;
++			no-map;
++		};
++
++		iif_signal_table_reserved: iif-signal-table@91380000 {
++			reg = <0x0 0x91380000 0x00020000>;
++			no-map;
++		};
++
++		gxp_secure_data_reserved: gxp-secure-data@91400000 {
++			reg = <0x0 0x91400000 0x00900000>;
++			no-map;
++		};
++
++		gxp_fw_reserved: gxp-fw@91d00000 {
++			reg = <0x0 0x91d00000 0x00300000>;
++			no-map;
++		};
++
++		gxp_mcu_fw_reserved: gxp-mcu-fw@92000000 {
++			reg = <0x0 0x92000000 0x00400000>;
++			no-map;
++		};
++
++		tpu_fw_reserved: tpu-fw@92e00000 {
++			reg = <0x0 0x92e00000 0x01200000>;
++			no-map;
++		};
++
++		aoc_reserved: aoc@94000000 {
++			reg = <0x0 0x94000000 0x03000000>;
++			no-map;
++		};
++
++		dss_log_reserved: dss-log-reserved@fd3f0000 {
++			reg = <0x0 0xfd3f0000 0x0000e000>;
++			no-map;
++		};
++
++		debug_kinfo_reserved: debug-kinfo-reserved@fd3fe000 {
++			reg = <0x0 0xfd3fe000 0x00001000>;
++			no-map;
++		};
++
++		bldr_log_reserved: bldr-log-reserved@fd800000 {
++			reg = <0x0 0xfd800000 0x00100000>;
++			no-map;
++		};
++	};
++
++	soc: soc@0 {
++		compatible = "simple-bus";
++		ranges = <0x0 0x0 0x0 0x40000000>;
++		#address-cells = <1>;
++		#size-cells = <1>;
++
++		cmu_misc: clock-controller@10010000 {
++			compatible = "google,gs401-cmu-misc",
++				     "google,gs301-cmu-misc";
++			reg = <0x10010000 0x10000>;
++			#clock-cells = <1>;
++			clocks = <&cmu_top CLK_DOUT_CMU_MISC_NOC>,
++				 <&cmu_top CLK_DOUT_CMU_MISC_SC>,
++				 <&ext_24_5m>;
++			clock-names = "bus", "sss", "oscclk";
++			samsung,sysreg = <&sysreg_misc>;
++		};
++
++		sysreg_misc: syscon@10030000 {
++			compatible = "google,gs401-misc-sysreg",
++				     "google,gs301-misc-sysreg", "syscon";
++			reg = <0x10030000 0x10000>;
++			clocks = <&cmu_misc CLK_GOUT_MISC_SYSREG_MISC_PCLK>;
++		};
++
++		watchdog_cl0: watchdog@10060000 {
++			compatible = "google,gs401-wdt", "google,gs301-wdt";
++			reg = <0x10060000 0x100>;
++			clocks = <&cmu_misc CLK_GOUT_MISC_WDT_CLUSTER0_PCLK>,
++				 <&ext_24_5m>;
++			clock-names = "watchdog", "watchdog_src";
++			interrupts = <GIC_SPI 767 IRQ_TYPE_LEVEL_HIGH 0>;
++			samsung,cluster-index = <0>;
++			samsung,syscon-phandle = <&pmu_system_controller>;
++
++			status = "disabled";
++		};
++
++		watchdog_cl1: watchdog@10070000 {
++			compatible = "google,gs401-wdt", "google,gs301-wdt";
++			reg = <0x10070000 0x100>;
++			clocks = <&cmu_misc CLK_GOUT_MISC_WDT_CLUSTER1_PCLK>,
++				 <&ext_24_5m>;
++			clock-names = "watchdog", "watchdog_src";
++			interrupts = <GIC_SPI 768 IRQ_TYPE_LEVEL_HIGH 0>;
++			samsung,cluster-index = <1>;
++			samsung,syscon-phandle = <&pmu_system_controller>;
++
++			status = "disabled";
++		};
++
++		gic: interrupt-controller@10400000 {
++			compatible = "arm,gic-v3";
++			reg = <0x10400000 0x10000>, /* GICD */
++			      <0x10440000 0x100000>; /* GICR */
++			#address-cells = <0>;
++			#interrupt-cells = <4>;
++			interrupt-controller;
++			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH 0>;
++
++			ppi-partitions {
++				ppi_cluster0: interrupt-partition-0 {
++					affinity = <&cpu0 &cpu1 &cpu2 &cpu3>;
++				};
++
++				ppi_cluster1: interrupt-partition-1 {
++					affinity = <&cpu4 &cpu5 &cpu6>;
++				};
++
++				ppi_cluster2: interrupt-partition-2 {
++					affinity = <&cpu7>;
++				};
++			};
++		};
++
++		pinctrl_gpio_custom_alive: pinctrl@15060000 {
++			compatible = "google,gs401-pinctrl",
++				     "google,gs301-pinctrl";
++			reg = <0x15060000 0x00001000>;
++			clocks = <&cmu_apm
++				  CLK_GOUT_APM_APBIF_GPIO_CUSTOM_ALIVE_PCLK>;
++			clock-names = "pclk";
++
++			wakeup-interrupt-controller {
++				compatible = "google,gs401-wakeup-eint",
++					     "google,gs301-wakeup-eint",
++					     "samsung,exynos850-wakeup-eint",
++					     "samsung,exynos7-wakeup-eint";
++			};
++		};
++
++		cmu_apm: clock-controller@15400000 {
++			compatible = "google,gs401-cmu-apm",
++				     "google,gs301-cmu-apm";
++			reg = <0x15400000 0x10000>;
++			#clock-cells = <1>;
++			clocks = <&ext_24_5m>;
++			clock-names = "oscclk";
++			samsung,sysreg = <&sysreg_apm>;
++		};
++
++		sysreg_apm: syscon@15420000 {
++			compatible = "google,gs401-apm-sysreg",
++				     "google,gs301-apm-sysreg", "syscon";
++			reg = <0x15420000 0x10000>;
++		};
++
++		pmu_system_controller: system-controller@15460000 {
++			compatible = "google,gs401-pmu", "google,gs301-pmu";
++			reg = <0x15460000 0x10000>;
++
++			reboot-mode {
++				compatible = "syscon-reboot-mode";
++				offset = <0x0810>; /* EXYNOS_PMU_SYSIP_DAT0 */
++				mode-bootloader = <0xfc>;
++				mode-charge = <0x0a>;
++				mode-dm-verity-device-corrupted = <0x50>;
++				mode-fastboot = <0xfa>;
++				mode-reboot-ab-update = <0x52>;
++				mode-recovery = <0xff>;
++				mode-rescue = <0xf9>;
++				mode-shutdown-thermal = <0x51>;
++				mode-shutdown-thermal-battery = <0x51>;
++			};
++		};
++
++		pinctrl_gpio_alive: pinctrl@154d0000 {
++			compatible = "google,gs401-pinctrl",
++				     "google,gs301-pinctrl";
++			reg = <0x154d0000 0x00001000>;
++			clocks = <&cmu_apm CLK_GOUT_APM_APBIF_GPIO_ALIVE_PCLK>;
++			clock-names = "pclk";
++
++			wakeup-interrupt-controller {
++				compatible = "google,gs401-wakeup-eint",
++					     "google,gs301-wakeup-eint",
++					     "samsung,exynos850-wakeup-eint",
++					     "samsung,exynos7-wakeup-eint";
++			};
++		};
++
++		pinctrl_far_alive: pinctrl@154e0000 {
++			compatible = "google,gs401-pinctrl",
++				     "google,gs301-pinctrl";
++			reg = <0x154e0000 0x00001000>;
++			clocks = <&cmu_apm
++				  CLK_GOUT_APM_APBIF_GPIO_FAR_ALIVE_PCLK>;
++			clock-names = "pclk";
++
++			wakeup-interrupt-controller {
++				compatible = "google,gs401-wakeup-eint",
++					     "google,gs301-wakeup-eint",
++					     "samsung,exynos850-wakeup-eint",
++					     "samsung,exynos7-wakeup-eint";
++			};
++		};
++
++		cmu_top: clock-controller@26040000 {
++			compatible = "google,gs401-cmu-top",
++				     "google,gs301-cmu-top";
++			reg = <0x26040000 0x10000>;
++			#clock-cells = <1>;
++			clocks = <&ext_24_5m>;
++			clock-names = "oscclk";
++		};
++	};
++
++	timer {
++		compatible = "arm,armv8-timer";
++		interrupts = <GIC_PPI 13 IRQ_TYPE_LEVEL_LOW 0>,
++			     <GIC_PPI 14 IRQ_TYPE_LEVEL_LOW 0>,
++			     <GIC_PPI 11 IRQ_TYPE_LEVEL_LOW 0>,
++			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW 0>,
++			     <GIC_PPI 12 IRQ_TYPE_LEVEL_LOW 0>;
++	};
++};
++
++#include "gs401-pinctrl.dtsi"
 -- 
 2.98.0
 
