@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798529255;
-	b=MnduF5eSvvgOCjC7hMWH9ym/OV3X+BbtESYpKz/iUTCslXTNiWYGXAxraXqMWz0EG64c
-	 40vyE1BRixKHYnOPuFyGJkAKsKzG2bOp7RpjsSPgy0zRZ+eaWRl90ZrJ/4dqMc06z60pm
-	 f7KmMlMweNJT0S0RNUbjKKO74YWxP3XS9dpzUciWenQ/LaFhSoyRS8oBKXSu/ywYDfZpd
-	 9w+OnXyHFeGxVMxxqDMbzfbaQxKApXGh+fbHhAl3QByDSI+xK2H6xX/DcNE8VnadZ1Tlr
-	 K9eHNaiWK6wnSNr1vlXccrwknS8IAdVKj9kVpTY3fXgdlPqM5/Fj7i/cDSptNI55NAw==
+	t=1798529428;
+	b=ZBa4+7rYq5ChDbAm0ouKatkBXcwDzkuiElHyyShF+s7nZNc/qgKdAYdvz916na/Aq2Qb
+	 ctBSHWfZLCnGeuo9zzhM5EQFTJQajFtqla1olpwNpFXFwt18ffff3/ZLP2XOVm/6hG9sr
+	 7exlY7Gpz4poYAp3YLh0q4tfcLqUWwRsps6IGaWf0+ck7QOpyTgqzycf9weA8xvOpH/Lf
+	 jVUTG5QH9KpvroT9nODMXL5RB+HKAdhdS5/rVpsXo3OmTHpIr0RXib/CePQ7/GmwofF31
+	 goXCmFaTys66eUx/bjB0FGf+oZHZz+Ye2vvYihUoZQ+86bS7yxy33EDNGGxfKFkRPcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798529255;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=b4MRUuOlfiaEpSYqcYkYkWQuyJPfE1PAlI8/nirdMug=;
-	b=lT3ZtCbFxT2lVZCfRg+40J2J5U10qpTneW89UI2R5euMX25wePsWiJdGN2/oKtgcSdTu
-	 Om2M5qSt+ZbPdR3q5Yssk4Y5LpC76/kAd92omJIgla6dSf3PXAofCOAmlFq/mBQygfW1c
-	 VCWW1gH/8CQ+82oQUY0VC/cdStJARyRnnrfQ3NfdF6MM3kIswrQUPedBYe5qbHDl2Sjka
-	 qCHdpC2t4ZIiMRpyT5mYbQopys14EX7upHwWLgdj6CBHVvg0hUTnmMoqQbDwEBBYiN5du
-	 miDMfXZ3F8ehj2OXH41hyeAQ15eoLXJqvcL/4rtEW1melAyqeC62KTcr9pilCbuUdxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798529428;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=DlFyraZxgpiV9AxBOkr0g2EqivfEGj1vW4cHWk08rF4=;
+	b=kSg37XnhIzhYiwcst9GXvCY8GnjolP5d3Fy3XZhc3mccHxVEOSduICVzkDtrRzUWvJgI
+	 ktdz+vtJynbJjqhDYuB0Sm3CMMuU7KvtnIftzOXU3IECyTvW8oIcspl2+JSy+SCpBHq4M
+	 bwyGimI6ARtEWoddJ0YCsi78wraBJ6Zhd9L6gsERvEbTorbMFsOfwJdbjkXKRRZgrkw7y
+	 1KWFzLCa60cDAQl4YhfR7MJu4rnWDsvfkIqGx4bfEmOPObDRTJ9JLzVtHzc8xQOBPl7oc
+	 K4jHq2oePkKKD+/Cm+/xGmV95H5Ale/4CRwuME51aRp5NCOf4pgxWEcVsuVGRMuT58A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEcC297o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZLh9M4I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F53606A330;
-	Tue, 29 Dec 2026 07:27:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17CFF606A31F;
+	Tue, 29 Dec 2026 07:30:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEcC297o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28D1E1F000D9;
-	Tue, 29 Dec 2026 07:27:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZLh9M4I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 145651F000D9;
+	Tue, 29 Dec 2026 07:30:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798529255;
-	bh=b4MRUuOlfiaEpSYqcYkYkWQuyJPfE1PAlI8/nirdMug=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UEcC297o4f+8YeEot20eBNMLBe4IRLZSPrZCYJrzF1gcpKUUWT/jHgXSU6uHhcuSu
-	 JSCXOS6z3eIMxUgyodWvP7kM7CUi1/X1ULJ/kaZwhBflBcslYk8S7wUbkpmjTb+2Dk
-	 RJZQ/bwi0hEIgvCfXLgY+h4MzrufB+ZjBPpLyU3clkf+DD4XERSOlMQdjnv91qtD8/
-	 nd5YW+onn5cpzEp7V+yUJr7U91WYtdItRdFj7A+OMYbksc7pKLf8dFwFuiLDjgXZ18
-	 0r6l+R29KuSJxX3yr6KdKt7qoenxxs38yvuapGYRwUrV+2ZnTDETeQPdzLM21H/rnb
-	 x7oA+qR5I7vCw==
-Message-ID: <sashiko-outbox-291249@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 6/6] firmware: qcom: Add TrustZone and QSEE log
- tracing
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261229-qcom_secure_log_rfc-v2-6-e04302779d2d@oss.qualcomm.com>
-References: <20261229-qcom_secure_log_rfc-v2-0-e04302779d2d@oss.qualcomm.com>
- <20261229-qcom_secure_log_rfc-v2-6-e04302779d2d@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798529427;
+	bh=DlFyraZxgpiV9AxBOkr0g2EqivfEGj1vW4cHWk08rF4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=KZLh9M4IXb2LJp/u1MVbMgQHi7meXTftA68Hg7JWSYGTT2S76CdGit8YLV1hAq0uL
+	 8e5Rlp+ILZhQE8RdBIJ09P8fWJQClbwoCgNKXXjjp+GajKnGyBOzTgonlWfudFoOVn
+	 HaPbJLPenpXF0ws+iFf9tpBgglsX0SFD0GEXTCfws38djGmSJ0VMaMRaK/MrYh3N8H
+	 nJvky6O5Dci9/nzzJCon5KfLQUVaVjWaW5XKx7JdGxTLSPMA7EM4FHTFvGsrZ6meT+
+	 PkfyULMjYAB9h1KnQlZIaXMydfTQY/z/ZF9qDV2cPeLvH7jZGR/L71Vr57qCuZCsoe
+	 sV+tlgsmaqOIw==
+Message-ID: <37154950-fecf-49e4-b0cb-962e4cf8d468@kernel.org>
+Date: Tue, 29 Dec 2026 08:30:19 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,308 +51,112 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 07:27:34 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 1/3] dt-bindings: edac: Add Xilinx XilSEM
+To: Rama devi Veggalam <rama.devi.veggalam@amd.com>, bp@alien8.de,
+ tony.luck@intel.com, michal.simek@amd.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org,
+ devicetree@vger.kernel.org, james.morse@arm.com, mchehab@kernel.org,
+ rric@kernel.org, git@amd.com
+References: <1798443135-2867654-1-git-send-email-rama.devi.veggalam@amd.com>
+ <1798443135-2867654-2-git-send-email-rama.devi.veggalam@amd.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <1798443135-2867654-2-git-send-email-rama.devi.veggalam@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] firmware: qcom: ignore HLOS-unmapping flag in
-  qcom_secure_log_query_status()
-- [Medium] firmware: qcom: unbind/rebind orphans QSEE buffer and fails
-  with -EBUSY
-- [Medium] firmware: qcom: non-atomic cursor reads tear in
-  qcom_log_read_position()
-- [Medium] firmware: qcom: per-poll kvmalloc()/kvfree() churn in
-  qcom_log_read_log()
-- [Low] firmware: qcom: qcom_secure_log_get_layout() falls back to
-  legacy on >9.4
-- [Low] firmware: qcom: mix guard(mutex) and goto unwind in
-  qcom_secure_log_qsee_init()
-- [Low] firmware: qcom: one-shot IMEM slot kept mapped in
-  qcom_secure_log_tz_init()
-- [Low] firmware: qcom: separate 50 ms pollers in qcom_log_collect()
-  double wakeups
---
-
-commit 508e9fc9451c83abae63629b370eb7b12b453cc1
-Author: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-
-firmware: qcom: Add TrustZone and QSEE log tracing
-
-This commit adds the qcom_secure_log driver to poll plaintext TrustZone
-and QSEE diagnostic ring buffers and emit complete log lines through the
-qcom_secure_log:qcom_log trace event.
-
-> diff --git a/drivers/firmware/qcom/qcom_secure_log.c b/drivers/firmware/q=
-com/qcom_secure_log.c
-> new file mode 100644
-> index 0000000000000..efb58c23a6a36
-> --- /dev/null
-> +++ b/drivers/firmware/qcom/qcom_secure_log.c
-
-[ ... ]
-
-> +static int qcom_secure_log_get_layout(struct device *dev, bool *enlarged)
-> +{
-> +	u64 version;
-> +	u32 major, minor;
-> +	int ret;
+On 28/12/2026 08:32, Rama devi Veggalam wrote:
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - xlnx,versal-xilsem
+> +      - xlnx,versal-net-xilsem
 > +
-> +	ret =3D qcom_scm_get_feat_version(QCOM_SCM_FEAT_DIAG_ID, &version);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Cannot query TZ diagnostic feature ver=
-sion\n");
+> +  reg:
+> +    items:
+> +      - description:
+> +          XilSEM region in the PLM Run-Time Configuration Area (RTCA), which
+> +          the PLM firmware updates and Linux only reads, used to read the CRAM
+> +          and NPI scan status
 > +
-> +	major =3D FIELD_GET(GENMASK_ULL(31, 22), version);
-> +	minor =3D FIELD_GET(GENMASK_ULL(21, 12), version);
-> +	/* Diagnostic feature versions 9.2, 9.3 and 9.4 use 32-bit positions. */
-> +	*enlarged =3D major =3D=3D 9 && (minor =3D=3D 2 || minor =3D=3D 3 || mi=
-nor =3D=3D 4);
-> +	return 0;
-> +}
-
-[Severity: Low]
-What happens on firmware reporting a diagnostic feature version newer than
-9.4, such as 9.5 or 10.0?
-
-Right now any version outside 9.2..9.4 silently falls back to *enlarged =3D
-false, so the driver allocates a 32 KiB QSEE buffer and parses 32-bit
-cursor fields as 16-bit halves.  Rejecting unknown versions with
--EOPNOTSUPP (or matching a version range if 32-bit positions remain
-forward-compatible) would avoid silent cursor corruption.
-
-[ ... ]
-
-> +static bool qcom_log_read_position(struct qcom_log_ring *log,
-> +				   struct qcom_log_cursor *pos)
-> +{
-> +	union {
-> +		struct qcom_log_position_legacy legacy;
-> +		struct qcom_log_position wide;
-> +	} state;
+> +required:
+> +  - compatible
+> +  - reg
 > +
-> +	if (log->source =3D=3D QCOM_LOG_TZ) {
-> +		const struct qcom_tz_log *tz =3D container_of(log, struct qcom_tz_log,=
- ring);
-> +		size_t size =3D qcom_log_position_size(log);
+> +additionalProperties: false
 > +
-> +		memcpy_fromio(&state, tz->base + tz->ring_off - size, size);
-> +	} else {
-> +		const struct qcom_qsee_log *qsee =3D container_of(log, struct qcom_qse=
-e_log, ring);
+> +examples:
+> +  - |
+> +    bus {
+> +        #address-cells = <2>;
+> +        #size-cells = <2>;
 > +
-> +		if (log->enlarged) {
-> +			const struct qcom_log_position *producer =3D qsee->buf;
+> +        edac@f2014050 {
+> +            compatible = "xlnx,versal-xilsem";
+> +            reg = <0x0 0xf2014050 0x0 0xc4>;
+> +        };
+> +    };
+
+One example is enough, they are the same. Drop the second.
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+> +  - |
+> +    bus {
+> +        #address-cells = <2>;
+> +        #size-cells = <2>;
 > +
-> +			state.wide.wrap =3D READ_ONCE(producer->wrap);
-> +			state.wide.offset =3D READ_ONCE(producer->offset);
-> +		} else {
-> +			const struct qcom_log_position_legacy *producer =3D qsee->buf;
-> +
-> +			state.legacy.wrap =3D READ_ONCE(producer->wrap);
-> +			state.legacy.offset =3D READ_ONCE(producer->offset);
-> +		}
-> +	}
+> +        edac@f2014050 {
+> +            compatible = "xlnx,versal-net-xilsem";
+> +            reg = <0x0 0xf2014050 0x0 0xc4>;
+> +        };
+> +    };
 
-[Severity: Medium]
-Can qcom_log_read_position() return a torn (wrap, offset) cursor?
 
-On arm64, generic memcpy_fromio() falls back to byte-by-byte __raw_readb()
-whenever count < sizeof(long) (always true for 4-byte legacy TZ cursors)
-or the address is not 8-byte aligned, and qcom_secure_log_tz_init() only
-checks 4-byte alignment on phys without checking tz->ring_off.  For QSEE,
-wrap and offset are read with two separate READ_ONCE() loads.
-
-kworker (qcom_log_read_log)        TrustZone / QSEE firmware
-producer =3D {W, 200}
-qcom_log_copy() [100..200)
-                                   wraps to {W + 1, 250},
-                                   overwriting [100..200)
-qcom_log_read_position(&after)
-  reads old wrap W, new offset 250 <-- torn cursor
-advanced =3D 50 <=3D ring_len - count  <-- overrun missed
-
-A torn post-copy sample bypasses overrun detection and emits overwritten
-bytes, while a byte tear on TZ offset can read stale or unwritten ring
-data.  Validating natural alignment on the TZ cursor, using single aligned
-loads (readl()/readq() or a single 32-bit/64-bit READ_ONCE()), and
-stabilizing with a bounded re-read loop if firmware writes wrap and offset
-separately would prevent torn samples.
-
-[ ... ]
-
-> +	data =3D kvmalloc(count, GFP_KERNEL);
-> +	if (!data)
-> +		return;
-
-[ ... ]
-
-> +		if (skipped =3D=3D count)
-> +			goto out;
-> +	}
-> +
-> +	if (overwritten) {
-> +		log->line_len =3D 0;
-> +		log->discard_line =3D true;
-> +	}
-> +
-> +	for (i =3D skipped; i < count; i++)
-> +		qcom_log_emit_char(log, data[i]);
-> +	*consumer =3D *producer;
-> +out:
-> +	kvfree(data);
-> +}
-
-[Severity: Medium]
-Does per-poll kvmalloc()/kvfree() in qcom_log_read_log() cause unnecessary
-vmalloc churn and TLB shootdowns?
-
-Whenever count exceeds PAGE_SIZE (up to 128 KiB for QSEE v2),
-__kvmalloc_node_noprof() drops __GFP_DIRECT_RECLAIM on the kmalloc path
-and falls back to vmalloc under fragmentation, so kvfree() triggers
-vfree() and lazy vmap TLB shootdown IPIs.  During sustained overruns where
-skipped =3D=3D count, consumer is never updated and every 50 ms poll repeats
-the full ring_len allocation, and GFP_KERNEL reclaim in vmalloc can also
-stall qcom_log_trace_disable() while it holds qcom_secure_logs_lock and
-tracepoints_mutex.
-
-Reusing a per-ring scratch buffer allocated on trace enable and freed on
-disable would avoid per-poll allocations.
-
-[ ... ]
-
-> +static int qcom_secure_log_query_status(struct device *dev)
-> +{
-> +	u64 encrypted;
-> +	u32 status;
-> +	int ret;
-> +
-> +	ret =3D qcom_scm_query_secure_log_status(&status);
-> +	if (!ret) {
-> +		if (!(status & QCOM_SCM_SECURE_LOG_PLAIN_TEXT) ||
-> +		    status & QCOM_SCM_SECURE_LOG_ENCRYPTED)
-> +			return dev_err_probe(dev, -EOPNOTSUPP,
-> +					     "Only unencrypted secure logs are supported\n");
-> +		return 0;
-> +	}
-
-[Severity: Medium]
-Should qcom_secure_log_query_status() also reject the HLOS-unmapping
-policy flag in status?
-
-qcom_scm_query_secure_log_status() documents that status carries
-encryption, plaintext, and HLOS-unmapping flags, but only
-QCOM_SCM_SECURE_LOG_ENCRYPTED and QCOM_SCM_SECURE_LOG_PLAIN_TEXT are
-checked here.  If firmware reports plaintext alongside the HLOS-unmapping
-flag, probe proceeds to map and read the TZ diagnostic buffer and register
-and read the QSEE buffer directly from HLOS, risking a synchronous
-external abort or XPU fault.
-
-Checking for the HLOS-unmapping bit (or rejecting any unsupported policy
-bits in status) would fail closed.
-
-[ ... ]
-
-> +	/* IMEM is shared with the parent SRAM driver. */
-> +	slot =3D devm_ioremap(dev, res->start, sizeof(u64));
-> +	if (!slot)
-> +		return -ENOMEM;
-> +	addr =3D readq(slot);
-
-[Severity: Low]
-Does slot need to remain mapped for the lifetime of the device?
-
-It is only used for this single readq() during probe, yet devm_ioremap()
-keeps the mapping and devres entry around until detach.  Using ioremap()
-and iounmap(slot) (or devm_iounmap(dev, slot)) right after reading addr
-would release it immediately.
-
-[ ... ]
-
-> +	guard(mutex)(&qcom_secure_logs_lock);
-> +	if (qcom_qsee_log_dev)
-> +		return -EBUSY;
-
-[ ... ]
-
-> +delete_bridge:
-> +	qcom_tzmem_shm_bridge_delete(bridge);
-> +free_buf:
-> +	dma_free_coherent(dev, alloc_size, qsee->buf, dma);
-> +free_line:
-> +	devm_kfree(dev, qsee->ring.line);
-> +free_qsee:
-> +	devm_kfree(dev, qsee);
-> +	return ret;
-> +}
-
-[Severity: Low]
-This isn't a bug, but qcom_secure_log_qsee_init() mixes guard(mutex) with
-goto-based error unwinding, while the rest of this file uses explicit
-mutex_lock()/mutex_unlock().  Per Cleanup API conventions, it would be
-more consistent to either use explicit mutex_lock()/mutex_unlock() here or
-convert the remaining error paths in this function to scope-based cleanup.
-
-[ ... ]
-
-> +	mutex_lock(&qcom_secure_logs_lock);
-> +	qcom_log_add(&log->tz.ring);
-> +	if (log->qsee)
-> +		qcom_log_add(&log->qsee->ring);
-> +	mutex_unlock(&qcom_secure_logs_lock);
-
-[Severity: Low]
-Can TZ and QSEE polling share a single delayed_work on
-system_power_efficient_wq?
-
-Both rings poll at the same 50 ms cadence and are enabled and disabled
-together, yet registering two separate delayed_work items lets their
-timers drift out of phase and double periodic wakeups to 40 Hz while
-tracing is active.  schedule_delayed_work() also queues onto
-system_percpu_wq rather than system_power_efficient_wq, even though
-qcom_log_collect() has no per-CPU affinity.
-
-[ ... ]
-
-> +static void qcom_secure_log_remove(struct platform_device *pdev)
-> +{
-> +	struct qcom_secure_log *log =3D platform_get_drvdata(pdev);
-> +
-> +	mutex_lock(&qcom_secure_logs_lock);
-> +	list_del(&log->tz.ring.node);
-> +	disable_delayed_work_sync(&log->tz.ring.work);
-> +	if (log->qsee) {
-> +		list_del(&log->qsee->ring.node);
-> +		disable_delayed_work_sync(&log->qsee->ring.work);
-> +	}
-> +	mutex_unlock(&qcom_secure_logs_lock);
-> +}
-
-[ ... ]
-
-> +static struct platform_driver qcom_secure_log_driver =3D {
-> +	.probe =3D qcom_secure_log_probe,
-> +	.remove =3D qcom_secure_log_remove,
-> +	.driver =3D {
-> +		.name =3D "qcom_secure_log",
-> +		.of_match_table =3D qcom_secure_log_of_match,
-> +	},
-> +};
-
-[Severity: Medium]
-Can unbinding and rebinding this driver via sysfs orphan the registered
-QSEE buffer and disable QSEE logging until reboot?
-
-qcom_secure_log_qsee_init() permanently pins THIS_MODULE,
-qcom_qsee_log_dev, the coherent DMA buffer, and the SHM bridge, but stores
-qsee->buf only in devm-allocated log->qsee.  Unbinding frees log->qsee and
-loses the CPU pointer to the buffer while leaving those resources pinned,
-and every later rebind fails QSEE init with -EBUSY because
-qcom_qsee_log_dev is never cleared.
-
-Setting .suppress_bind_attrs =3D true (as qcom_scm_driver does), or keeping
-the registered QSEE buffer state in static storage so rebind can reattach,
-would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-qcom_secur=
-e_log_rfc-v2-0-e04302779d2d@oss.qualcomm.com?part=3D6
+Best regards,
+Krzysztof
