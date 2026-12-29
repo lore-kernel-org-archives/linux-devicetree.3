@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573832;
-	b=hOkt+9V80hrdIVBRtzJSzztm5ORVKBiHRCzZugN3L3UCHl3bWTzDUxEUrqb9oV18s38v
-	 n5TW5ivho4J3R5/RPt+iXwCpFPDc9cvmcntq3cC5CbxNSVdRv9Mt2KOQpha9aYqV+5/b4
-	 hFfvQnLT6w4vmf4sxbjmOGWvBfIRe6hq4GwUfosLnY7dKjghtg8F8xZ0LermKwA9AQAr+
-	 i2/pWxzSXA6QZo1h/z1G1sADTl9hSm0jHk2OUr7VNQGqyEzZeVPtljRoLis44uJqEekWH
-	 z5KPWa5QFH58/qkylLHSvIZ3xW+PclPZqpOacEXoBwLd3cIVUqHENioHCtSnnC84n2g==
+	t=1798573907;
+	b=3mgV+YPLz8URHUv+c1Ciw0E/uH/8K6eOKj3JqeoE0sfZH0aIIaMuGWWaUuItIWtepPHl
+	 L2evdSzqnyoNaeKkmCrAjOAb4gRcJmKLtusDLw97PFAOSXhWpcNPoifqnKTn/pohuB2/T
+	 tfvSs4Y0U1+1M315WjQ9lNh3Jugy7HW7ri4j94bTHY2OJi0sQXD1S56T+U7pmEJOkp5MS
+	 LesgANQhyp3ra/l/s6DGfY1SKybj3K4uBkzUI5RAat2zSIBhKeclgdDwdMnjH6XMWHkuk
+	 yExZ2+UoJLmt7zcfkOlecr5mHvacCauKgPml2OLH/DH+qz1N8tbjo3TR8azpIOlOR0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798573907;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=iRACuZvLr7Kx97TOZBvx4jYGKYpTg7360HFCWS7ji/g=;
-	b=krBK3+LqKL9R4FC+C0T7TeX5CCPMMqx9HgHBXoZb39NcU/shLmHWSMXEcsw4X67zRqxh
-	 aT3KjOixHZ9wkRgzU/RxxxXy7kR3+x9RueBdg9evsqKqN+fpfCPLZ6U3fQC6+ekaWMGUg
-	 E5VMz2JR0mDZavBCPk1IAIKIuX+PSlZBrTMh2LK/PQ3bMORZY3oTWT7+3sl4QqNpSxGhy
-	 dpSYMGtin6GDuL2yVSe8X80yeVYUDcv4eQ4MhxheZHaP3WadzhtmAhq/c73lSMc5bJUCV
-	 Tm6Wdn31CkjBitgVPEbVfNRsA1roGFfNZmr8o9qKKuLB7BnwLdPAiPlnVwuZCHqCWQQ==
+	bh=vOnUNYdUYiGmtuTkVdJaTiXK1rKial4b2jy7k5djJmc=;
+	b=B0UrtSBh/gsiJRecIfbo5Vkzi0SHZ+Wu/q7FxJUX9WMbIrufWtjnDxdCWNKUoRsrYvyD
+	 n4y72Wc533tLa1/YRyyxl9ONJruNj3PwltYNBnRdysZcWnvYOEm/Kx4U6FdobQ9luAHiA
+	 3r7X3dfsyoLmDkKzU46X5IDEQObVudGNjFXWikRH89YvnG8Lk7zoDLpGDqEmnFt7MyXy9
+	 ULLe7osSH8XjO7SylQRi/0/N89h5dWhkQBiQWgXZYqB1GBLhgRVWAC3ZCxDp+G9CKGaGk
+	 vp8KkANTycqATAeGYsE5KFkuSZi9zo8NPj3N6LSvnL1cZL0KeqjdYQ8yUEUesNZgk3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gqZF+BDr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhCy+Mos;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46318606A31F
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 19:50:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6469C606A31F
+	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 19:51:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gqZF+BDr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A99941F000D9;
-	Tue, 29 Dec 2026 19:50:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhCy+Mos
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 155791F000DA;
+	Tue, 29 Dec 2026 19:51:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798573831;
-	bh=iRACuZvLr7Kx97TOZBvx4jYGKYpTg7360HFCWS7ji/g=;
+	s=k20260515; t=1798573907;
+	bh=vOnUNYdUYiGmtuTkVdJaTiXK1rKial4b2jy7k5djJmc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gqZF+BDroHyHcToPXH9jgRLi3uBkm3CRmw/AaVFsi77UJKcB5bneWvDlOI2g7iyrw
-	 lbjjpCBdwndQV1QNrbQyRBxVBLps+ksXD7z8ET5EyrnSguYYXk2x7/GyDfWBgk/5qt
-	 j6oZh8r1/CwcYecYaUfDG3uTI0RfyDnVua0sumvPaBvlMAapAjqGI5roKaGvIu35ms
-	 VwO+gv0Bpb8iUbiab18cVifD/tDbt32K1QMwDqEt88YqlTL7kIc4H1E2+f3KonscGh
-	 ZdfIk0gTXXpuurr7fz+GBzGgksWKddJrk+cfWOXEZ2NVGz4aZoqDA3+WmMymLOXMhC
-	 oznl/q3tHYwHQ==
-Message-ID: <sashiko-outbox-292029@kernel.org>
+	b=RhCy+Mos7DrY1g/Y4akN161/tG8wwoBvD8/uN513/d3cHi5mN5DqtdRcDZia3lHdX
+	 Lx1NAfjdHgHFesc4FugYcbAuPb4Y8jTThZmW2UDkqYZkxkQv2csGklG+HqfBJf6UEk
+	 VojEouZJNpVc3HO4NjkLbwhKuCUOdPcpztsiBakHggCme7Cq63fafKH/Xz/qbyWzl5
+	 8WzKUhdyCoXeKrBWYjyRVneolurzlRDx7NkG6XB8Eas7gx2MfcU3AA2MmX7pc4PTgs
+	 x0Zevl88uAubExkwUui/UMMr4Te7RivWBFrC3evOyE0OW+iFgOUpv5LG3qmGdVq4K+
+	 r3JBtngLCh+0Q==
+Message-ID: <sashiko-outbox-292030@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/5] iio: backend: Add calibration source interface
+Subject: Re: [PATCH v4 4/5] dt-bindings: iio: adc: Add ADA4355
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Marcelo Schmitt" <marcelo.schmitt@analog.com>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <c4c04ecb7ff46754a5265b0f74dc2b72ac363cd3.1798572990.git.marcelo.schmitt@analog.com>
+In-Reply-To: <e40e8736bfedd58e07e24078a2e93ebf3c760bca.1798572990.git.marcelo.schmitt@analog.com>
 References: <cover.1798572990.git.marcelo.schmitt@analog.com>
- <c4c04ecb7ff46754a5265b0f74dc2b72ac363cd3.1798572990.git.marcelo.schmitt@analog.com>
+ <e40e8736bfedd58e07e24078a2e93ebf3c760bca.1798572990.git.marcelo.schmitt@analog.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,51 +60,82 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 19:50:31 +0000
+Date: Tue, 29 Dec 2026 19:51:46 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] iio: backend: iio_backend_calibration_source_set() omits enum
-  max check
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: iio: adc: missing maxItems: 1 on adi,fsel-gpios
+- [Low] dt-bindings: iio: adc: non-canonical and inconsistent property
+  ordering
 --
 
-commit b8ba49fdcd05df0bcf3284f2dfa3519c739b123a
+commit 62db3188ab9fc58c1d6cc4f24fae8294d4891ebf
 Author: Marcelo Schmitt <marcelo.schmitt@analog.com>
 
-iio: backend: Add calibration source interface
+dt-bindings: iio: adc: Add ADA4355
 
-This commit adds enum iio_backend_calib_source and the
-iio_backend_calibration_source_set() backend operation so front-end
-drivers can restrict which digital interface error source is monitored
-during calibration.
+This commit adds the devicetree binding schema for the Analog Devices ADA43=
+55
+and ADA4356 transimpedance receivers, along with a MAINTAINERS entry for it.
 
-> diff --git a/drivers/iio/industrialio-backend.c b/drivers/iio/industriali=
-o-backend.c
-> index 7cc227818618a..aaf11cceb1451 100644
-> --- a/drivers/iio/industrialio-backend.c
-> +++ b/drivers/iio/industrialio-backend.c
-> @@ -869,6 +869,34 @@ int iio_backend_interface_data_align(struct iio_back=
-end *back, u32 timeout_us)
+> diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ada4355.yaml b=
+/Documentation/devicetree/bindings/iio/adc/adi,ada4355.yaml
+> new file mode 100644
+> index 0000000000000..fc6ebc1bfe158
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/adc/adi,ada4355.yaml
+> @@ -0,0 +1,106 @@
 
 [ ... ]
 
-> +int iio_backend_calibration_source_set(struct iio_backend *back,
-> +				       enum iio_backend_calib_source source,
-> +				       unsigned int lane)
-> +{
-> +	return iio_backend_op_call(back, calibration_source_set, source, lane);
-> +}
-> +EXPORT_SYMBOL_NS_GPL(iio_backend_calibration_source_set, "IIO_BACKEND");
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - adi,ada4355
+> +      - adi,ada4356
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  spi-max-frequency:
+> +    maximum: 50000000
+> +
+> +  spi-3wire: true
+> +
+> +  spi-cpha: true
+> +
+> +  vcc-supply:
+> +    description: 3.3V power supply.
+> +
+> +  vea-supply:
+> +    description: 1.8V analog power supply to ADC.
+> +
+> +  ved-supply:
+> +    description: 1.8V digital power supply to ADC.
+> +
+> +  clocks:
+> +    maxItems: 1
 
 [Severity: Low]
-Should iio_backend_calibration_source_set() check whether source >=3D
-IIO_BACKEND_CALIB_SOURCE_MAX and return -EINVAL?
+Should clocks be placed right after reg here to follow the canonical
+devicetree property order (compatible, reg, clocks, ...)?
 
-All other enum-based wrappers in industrialio-backend.c (such as
-iio_backend_filter_type_set()) validate the enum against its *_MAX sentinel.
-Without this check, IIO_BACKEND_CALIB_SOURCE_MAX is unused and backends
-without calibration_source_set return -EOPNOTSUPP instead of -EINVAL.
+The relative order of the spi-* properties and vcc-supply also differs
+across properties, required, and examples, whereas writing-schema.rst
+expects properties and required to use the same order.
+
+[ ... ]
+
+> +  adi,fsel-gpios:
+> +    description:
+> +      GPIO connected to FSEL for internal low pass filter bandwidth sele=
+ction.
+
+[Severity: Low]
+Should adi,fsel-gpios specify maxItems: 1?  Without it, the phandle-array
+length is unconstrained, allowing device tree nodes with multiple entries
+for this single pin to pass schema validation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798572990.gi=
-t.marcelo.schmitt@analog.com?part=3D1
+t.marcelo.schmitt@analog.com?part=3D4
