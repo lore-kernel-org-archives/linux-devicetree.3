@@ -1,105 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561269;
-	b=HSA7j2nZCsgTjMMoi5NCtImnEjy7BkumSOs+Qu2dEd1mHni4oCnLG8IDowzaOY/s/f1I
-	 RSj39ml3IefEKselLVddqYfyYKNtGNG7m7Sxgrmu/RYh16DoVt7VlZrY01iwOoGkO6sqg
-	 WF7f1d4Qk4DIQbe4Q/tylzhILF+04x9I2lgtMCFzRhmYe2y0tPOHVLIYadUXH/p6UvQKa
-	 1+k3iZ/rClDK8MausWwiCOL1O4sT9CA1VX9WbhMVo8d6vsr7MyzqKcyFsKmV0MJgflst9
-	 Ra1BFphlW8/OVo9ANd6VcBeS3LidlYKfSwxFLqTdEgcvF0QaFpUi1w7J+wV4paeuoNg==
+	t=1798561523;
+	b=xzxRRVoXyvrH6OY0z2pqrKFa0XMdFtdRUKSEDwfmjzlRGI7yg8aelzcRXYuRLWe3Y20G
+	 QpCG2rRlgNx9ZNTIFqZuXnyO9yDcJ56I6H6euHnkgzLvH00HHHCs2nboZFvEEasnRXNhs
+	 MsTIo58pCyxkGQsXsZTok8PEk7cdZGfoIumUnl6syGzVxRyfUFR2aayofKqtu77R7/ZQg
+	 rVQqeLcygPN3hhbLnhDZFiVT/+KFpDG8bLqsAAdWAwNScQRm6qG4C1MedUwFB5lx6wVO5
+	 2wM9dcci72oHfOx8j4QOt4B5NQARdJoey5Wb84F/TSSv9iqjMBuulFQ4KJxM4RSov8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561269;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=AX6aO4BahSbvEmuIgty7byDggffncQXejJO5neaOTxg=;
-	b=KHVQVecBFNxf5BwAbYqSKJtSXKXcbYQE3ZwBjHzuVbBhOPla00bmUiMqq3wMY13lpUfz
-	 0KmU0nzwkb79VzOv99K3etiPc9QwSNe1sLyYyRUT6rjYWIx5bPubI8PiSjLdzwhESlem8
-	 A/XUmojzcoN2mSU3YjXRAYu1dUq2MIOVH4JN4fJ2TdU2hpQmiO8sVTN9wWQHRS775tN9x
-	 eiQbPZcKON/OXoERKnBvjXTAZIKtPvC51EzAQq8Bhu76JkM5EzNkVCdoHMgnl1jUJHXVT
-	 il4MZSrRIG2Q8o4XRktKxOcW3VOmdngGClBA2ClH0LVnlx9aJPN3KfRUHPjmu1R38DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561523;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=bGdc0xtSH4Sg2mb199My5BeeSlM4bui6Y+6R4mS+x1o=;
+	b=Rg809adkMCtGDzbrt3uQCOw21hDoqLY07YQVSZAOgCbBf6aduAKFzDfrqRSkM37FUOCr
+	 NfnYWUAbSLg0y6JIcqLQxqcaeBzMD8pRZO7ZNoIrREQMdP0RgXUQx0quVsIZaaDZkBPYR
+	 FMUKmoAb8FExfUtQmlq7isp0TtvCrrl9m3qLFmjjN4tf/+DMD+R2ZJ92NLUNCL0j/EJnK
+	 Ol2iie1z4vScFjs4VYY7c1TN4b2VXFMZ67V75I6XQHf3lHH9aeh+RgG8rlWJfEDn74d3+
+	 82TrWQ9x1mNA2FDR4idb+3JkvIXWCrqQU5xq1T1R+ag1Zp3Yw+RIJScEr0NO/kPXxvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=eXM7icrG;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=debian.org;
+	spf=none smtp.mailfrom=master.debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.master header.b=REAaF1kB;
+	arc=none smtp.remote-ip=82.195.75.110
+Received: from master.debian.org (master.debian.org [82.195.75.110])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 791E8606D664
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 16:21:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 791E8606D664
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20833606A31F;
+	Tue, 29 Dec 2026 16:25:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20833606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=master.debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=eXM7icrG
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso41571185e9.3
-        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 08:21:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1798561268; x=1799166068; darn=vger.kernel.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=AX6aO4BahSbvEmuIgty7byDggffncQXejJO5neaOTxg=;
-        b=eXM7icrGL7vNUzfs+jMIttuXgYG+aPHrw4e3QhKoyjSvGveXnSl5c8wA9YJB+NCN+w
-         FvYb/eTZ7Q0TL6O5N6RDcVBDTvmBMCWGb8bs7/m2XQHWX4Y5ONeM79sWwf1Ic3CXR+Pt
-         x/U8y8caq19mh4hu3reDBIpnx7Q/Pj36bVaGM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798561268; x=1799166068;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AX6aO4BahSbvEmuIgty7byDggffncQXejJO5neaOTxg=;
-        b=HrOftHwFjk0dtPEkGvldJhtud3k/GGXP3NVZJ8Q+BF9Lfg+mmOLQ4HKUd1r4bfUNAI
-         3MKuIn5vF9wr2kKJarBU56J+ia5C+tDxhxmU/TrSNxwQJwQ5ADSZe7k7PSeZz0VEcXWc
-         ALB079/4xLwoeIEegj8PiYhCxczJ3WhhfzaSnZILgIPz+JaFPUNzWhQI9Ktet5NuTaCd
-         FSTzIggUGKKQYHFEsem3btLpIL355wiNXuzDWHjWPZ96aoipmGgN5YHb+4+OhD2Ed85j
-         RaDCqfph3HgHx2tgPpETF+Ga9XlXv+jJNXbNVF09GzyDAoOfReNUYVSNLm3mbEr7IyIQ
-         1BRQ==
-X-Forwarded-Encrypted: i=1; AL+hErExhQ5ObD7ldIxcH+rqWytoFL3gQnOUD6t4uu5R6wQqIu7pPxfMO/KuTwHdlnQW6S8hFD527kZLp4uX@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+VriPN7YL7U/lsQ7wLLUkuCCMjG2roxo7EC6T77pDtHaSiGnv
-	X+OkX00Wa4CtMpojClf2mHcXCUY2emFfrOJQvgujjPx9epnzLH0i3MAPq7tW5UkwvjE=
-X-Gm-Gg: AZFdTZfRMtQuFk3eKT7zqf38cBqytsWKnyacskF05697lPNYEfMVV/DKiyPOZ+7jIQn
-	n7pWPCToEHT6pDX0pfIaR6Hepih3U8ZtpKXWP/DxXObZr/ijEZ4cKAyFPqE5UkY4NRlq0JF72pJ
-	jauAoA48GpTAsidQF5owFbJi+hoN/ehLPD2XQhD8g8Qo44G44F7Pi6J5wNEvy7xEHq59QiHAa9k
-	+oTMEFXUkgyq1i/RwnBLUMQoZBJE1rKPtgT+uJ8WxQukfoqpLJiSHmV9zvFG98F7FpDC6/Nvr1Q
-	UIN6WCax1sUWDa/Mb/wkviVUJm/ZflnCBNKGut9qxO3gw2WTZy/MQ4Cv+dKib6DJbJtGXqngQ3W
-	JJXTnt56OAVvU0ibwctr5C2s6D38cZVjiwjJ9bcXmWHM++BotYM0dQNODwiDPE7bla4LULEjUzH
-	p97VIiA4b8kHxz6tymsUHtP8xcMFV74njpnBiUKjOR531FFB7OfZ3uburiAfeCcV4MeO6uPlGDQ
-	0AbWv4Z/VxkF6lHgdcMmMNxhTI3tWeJDXQQfq06Zgx8pzZmkDj/wYj4NF20klzifLIRTYVN2hCC
-	9uYVRXw5aDpGb6OtRFUNueO7kzih8cYtcqiBByE0picqt4FhEWA4kyYs0AEcDr/Bupr5iTWK6EV
-	TPUPooRRJHRyXy6qZV3LuX+r6Oxhsnm0QYfXaHwo3sDOdLGq3jbDNfx3V7dzvPETXgL296zQ/uQ
-	+udPFiyScq4Jm6z9jGx7WUFCqdCCvVum+rxBaCsgJZvPd94XYzFdSkmlZ0PD8XpK2zA/OLeKB/d
-	j2p4XPSFek8
-X-Received: by 2002:a05:600c:354c:b0:4bb:60b1:4409 with SMTP id 5b1f17b1804b1-4bdcf8cf479mr417143155e9.19.1798561267773;
-        Tue, 29 Dec 2026 08:21:07 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a05::c00])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm580215715e9.13.2026.12.29.08.21.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 08:21:07 -0800 (PST)
-Date: Tue, 29 Dec 2026 16:20:58 +0000
-From: Chris Down <chris@chrisdown.name>
-To: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>
-Cc: Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
-	Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, x86@kernel.org,
-	liveupdate@lists.linux.dev, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: [PATCH v4 8/8] selftests/liveupdate: check handover revival,
- sequence and memory stats
-Message-ID: <7cbfd56fd2dc29b37778acb3338fc5a4cb944e1e.1798561164.git.chris@chrisdown.name>
-References: <cover.1798561164.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.master header.b=REAaF1kB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.master; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	In-Reply-To:References; bh=bGdc0xtSH4Sg2mb199My5BeeSlM4bui6Y+6R4mS+x1o=; b=RE
+	AaF1kBzjGaB8zBs3UZ4FbuHORb0txiPim/0KpJQTvq+iCXaqsEm2Mcvj2oyazNd9/SNvLwqU6iPpx
+	4yS92Rhv4QJd6+7xiNTy5wTi+ouNZeibavkjhWWplGxnzgdMzNXIk7xNJMk2tPngT7MzOmeVHQd78
+	b41huhY21F+dpMlvYPBQEZV9gGQbCJDsTPZD+4Qa62a8KxkOAWKC6yT3RH/ugyqyWEu/vU8zB+tOB
+	cDx9DaOgdR+z2QbQwhfUl2eoI9Ym9cPiNDV0YAKRZT22V025CBQCpj5e+hfmBSNzU7w2ra6e/DJFF
+	xWR5qVbruk7Ec1szphyf1sks8QUn265w==;
+Received: from ukleinek by master.debian.org with local (Exim 4.96)
+	(envelope-from <ukleinek@master.debian.org>)
+	id 1xia0U-00Gpjn-0j;
+	Tue, 29 Dec 2026 16:25:02 +0000
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@debian.org>
+To: Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <ray.jui@broadcom.com>,
+	Scott Branden <scott.branden@broadcom.com>,
+	Gregor Herburger <gregor.herburger@linutronix.de>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Eric Anholt <eric@anholt.net>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Artem Martus <artemmartus2012@gmail.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	devicetree@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	stable@vger.kernel.org,
+	James Clark <jjc@jclark.com>
+Subject: [PATCH v2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: Add fallback compatible for brcm,bcm2712
+Date: Tue, 29 Dec 2026 17:24:40 +0100
+Message-ID: <20261229162441.2715594-2-ukleinek@debian.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,217 +79,93 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1798561164.git.chris@chrisdown.name>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+Content-Type: text/plain; charset=UTF-8
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3388; i=ukleinek@debian.org; h=from:subject; bh=DbyAXelysXqtWkXwou6S0KNISAedQ5IeUkvwTVPggjc=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrM97J84wwRm+XLvq3vFhJS0OctvelKpjACRtCU t3V9OnsEgqJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCazPeyQAKCRCPgPtYfRL+ TmQkB/9U20ghnPDGSaVNu9/a8t02thjfgfq0GL/ts5oh1kJ+Fxrh1AFpVXk53nWPierYSEKVCin G1y6i2PJHVXLwy1r8XDvezjIpn4mjkawLH6ilQZ7zs1pLL3TEij/MnIOB8kYyWBbOmqqYYtHMHz i44ckCHF+qAIMGJErtwHoAy0Vt94Hr4pZ4KYN8xGvfmdA1GSMIh/PIh1ry+OGGgJ3Ddm7fQUrdo CFQDWtTrgEYZDSe+6USlAqenKnjd5Tp4g0Gs7QUEFaFEK0JVavltUEYWGILT2vP4rbyPZ+WLYji tar8v0dm2FdqI0IZ1DsSpF7IRPqByA1CSn6yNK1Lq3uLF5X1
+X-Developer-Key: i=ukleinek@debian.org; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
+Content-Transfer-Encoding: 8bit
 
-Extend the handover stats test to cover the new files. On the first
-boot, kho/incoming/state should be none, liveupdate_num 0, and both KHO
-sizes 0. After the kexec, the handover should be revived and
-liveupdate_num should be 1.
+Without brcm,bcm2712 in the list of compatibles the bootrom loader on my
+rpi5 logs
 
-restored_size should grow by at least a page each time a memfd is
-retrieved or dropped. The memfd in the unclaimed session is retrieved
-last, once everything else is done.
+	...
+	 88.65 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
+	 88.86 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm,bcm2712
+	 88.87 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
+	 88.80 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string brcm,bcm2712
+	 88.87
+	 88.88 The installed operating system (OS) does not indicate support for Raspberry Pi 5
+	 88.95 Update the OS or set os_check=0 in config.txt to skip this check.
 
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
-Signed-off-by: Chris Down <chris@chrisdown.name>
+and then fails to boot. Setting os_check=0 didn't work on the bootrom
+version I initially used ("Fri 25 Sep 15:59:09 UTC 2026"), but works
+after an update (to version "Wed  2 Dec 07:14:07 UTC 2026").
+
+To fix this issue without people having to be aware of that config
+switch (and having the right bootrom version), add a fallback compatible
+for brcm,bcm2712. This makes the rpi5 boot again irrespective of bootrom
+version and the os_check switch.
+
+Fixes: ef76568f5191 ("arm64: dts: broadcom: bcm2712-d-rpi-5-b: add compatible")
+Cc: stable@vger.kernel.org
+Tested-by: James Clark <jjc@jclark.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
+Signed-off-by: Uwe Kleine-König <ukleinek@debian.org>
 ---
- .../selftests/liveupdate/luo_handover_stats.c | 78 ++++++++++++++++---
- 1 file changed, 69 insertions(+), 9 deletions(-)
+Hello,
 
-diff --git a/tools/testing/selftests/liveupdate/luo_handover_stats.c b/tools/testing/selftests/liveupdate/luo_handover_stats.c
-index 4c23ad0c140d..8e6ca20448b8 100644
---- a/tools/testing/selftests/liveupdate/luo_handover_stats.c
-+++ b/tools/testing/selftests/liveupdate/luo_handover_stats.c
-@@ -10,6 +10,7 @@
- #include <libliveupdate.h>
+previous submission:
+https://lore.kernel.org/all/20261227142537.2488276-2-ukleinek@debian.org/
+
+Changes since then:
+
+ - Update commit log to note that on the September bootrom version
+   os_check=0 didn't work
+ - Add tags by James, Rob and Stefan
+   I hope that's ok for you despite the changes in the commit log
+
+Sashiko nudged to split this patch into a binding change and the
+compatible update in the .dts. I ignored that with Rob's blessing, as
+then both patches have to be applied and backported together anyhow.
+
+IMHO that os_check switch hurts more than it helps. Typically booting
+with a wrong dtb doesn't damage a machine. And then failing to boot
+because fearing that booting will fail isn't very cooperative. 🤷
+
+Best regards
+Uwe
+
+ Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml | 1 +
+ arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts     | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml b/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml
+index 7ad6583f7fae..a0f61ede0065 100644
+--- a/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml
++++ b/Documentation/devicetree/bindings/arm/bcm/bcm2835.yaml
+@@ -34,6 +34,7 @@ properties:
+           - enum:
+               - raspberrypi,5-model-b-d0
+           - const: brcm,bcm2712-d0
++          - const: brcm,bcm2712
  
- #define LUO_DIR "/sys/kernel/liveupdate/"
-+#define KHO_INCOMING_DIR "/sys/kernel/kho/incoming/"
+       - description: BCM2835 based Boards
+         items:
+diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts b/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts
+index ae4b7c587dbc..b8ebf75a4bd4 100644
+--- a/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts
++++ b/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts
+@@ -4,7 +4,7 @@
+ #include "bcm2712-rpi-5-b.dts"
  
- #define SESSION_CLAIMED "stats-claimed"
- #define SESSION_UNCLAIMED "stats-unclaimed"
-@@ -34,13 +35,13 @@ static struct {
- 	unsigned long long files;
- } before_open;
+ / {
+-	compatible = "raspberrypi,5-model-b-d0", "brcm,bcm2712-d0";
++	compatible = "raspberrypi,5-model-b-d0", "brcm,bcm2712-d0", "brcm,bcm2712";
+ 	model = "Raspberry Pi 5 d0 Stepping";
+ };
  
--static void read_luo(const char *name, char *buf, size_t len)
-+static void read_sysfs(const char *dir, const char *name, char *buf, size_t len)
- {
- 	char path[128];
- 	ssize_t n;
- 	int fd;
- 
--	snprintf(path, sizeof(path), LUO_DIR "%s", name);
-+	snprintf(path, sizeof(path), "%s%s", dir, name);
- 	fd = open(path, O_RDONLY);
- 	if (fd < 0)
- 		fail_exit("open %s", path);
-@@ -60,6 +61,11 @@ static void read_luo(const char *name, char *buf, size_t len)
- 		buf[n - 1] = '\0';
- }
- 
-+static void read_luo(const char *name, char *buf, size_t len)
-+{
-+	read_sysfs(LUO_DIR, name, buf, len);
-+}
-+
- static void expect_state(const char *state, const char *expected)
- {
- 	if (strcmp(state, expected))
-@@ -67,13 +73,13 @@ static void expect_state(const char *state, const char *expected)
- 				   expected);
- }
- 
--static unsigned long long read_number(const char *name)
-+static unsigned long long read_number(const char *dir, const char *name)
- {
- 	unsigned long long val = 0;
- 	char buf[32];
- 	char *p;
- 
--	read_luo(name, buf, sizeof(buf));
-+	read_sysfs(dir, name, buf, sizeof(buf));
- 	for (p = buf; *p >= '0' && *p <= '9'; p++) {
- 		if (val > (ULLONG_MAX - (*p - '0')) / 10)
- 			break;
-@@ -81,19 +87,45 @@ static unsigned long long read_number(const char *name)
- 	}
- 	if (p == buf || *p)
- 		ksft_exit_fail_msg("%s%s reads '%s', not a 64-bit unsigned number\n",
--				   LUO_DIR, name, buf);
-+				   dir, name, buf);
- 	return val;
- }
- 
- static void expect_count(const char *name, unsigned long long expected)
- {
--	unsigned long long val = read_number(name);
-+	unsigned long long val = read_number(LUO_DIR, name);
- 
- 	if (val != expected)
- 		ksft_exit_fail_msg("%s is %llu, expected %llu\n", name, val,
- 				   expected);
- }
- 
-+static void expect_kho_state(const char *expected)
-+{
-+	char state[16];
-+
-+	read_sysfs(KHO_INCOMING_DIR, "state", state, sizeof(state));
-+	if (strcmp(state, expected))
-+		ksft_exit_fail_msg("kho/incoming/state is '%s', expected '%s'\n",
-+				   state, expected);
-+}
-+
-+static unsigned long long kho_size(const char *name)
-+{
-+	return read_number(KHO_INCOMING_DIR, name);
-+}
-+
-+static unsigned long long expect_more_restored(unsigned long long prev)
-+{
-+	unsigned long long restored = kho_size("restored_size");
-+
-+	if (restored < prev + getpagesize() ||
-+	    restored > kho_size("preserved_size"))
-+		ksft_exit_fail_msg("restored_size went from %llu to %llu\n",
-+				   prev, restored);
-+	return restored;
-+}
-+
- static void expect_counts(unsigned long long retrieved,
- 			  unsigned long long dropped)
- {
-@@ -118,8 +150,8 @@ static void read_before_open(void)
- 	}
- 
- 	read_luo("incoming/state", before_open.state, sizeof(before_open.state));
--	before_open.sessions = read_number("incoming/sessions/count");
--	before_open.files = read_number("incoming/files/count");
-+	before_open.sessions = read_number(LUO_DIR, "incoming/sessions/count");
-+	before_open.files = read_number(LUO_DIR, "incoming/files/count");
- }
- 
- static void expect_before_open(const char *state, unsigned long long sessions,
-@@ -145,6 +177,10 @@ static void run_stage_1(int luo_fd)
- 
- 	ksft_print_msg("[STAGE 1] Checking state on a cold boot...\n");
- 	expect_before_open("none", 0, 0);
-+	expect_count("incoming/liveupdate_num", 0);
-+	expect_kho_state("none");
-+	if (kho_size("preserved_size") || kho_size("restored_size"))
-+		ksft_exit_fail_msg("KHO sizes aren't 0 on a cold boot\n");
- 
- 	create_state_file(luo_fd, STATE_SESSION_NAME, STATE_MEMFD_TOKEN, 2);
- 
-@@ -178,11 +214,16 @@ static void run_stage_1(int luo_fd)
- 
- static void run_stage_2(int luo_fd, int state_session_fd)
- {
--	int claimed_fd, err, mfd, stage;
-+	int claimed_fd, unclaimed_fd, err, mfd, stage;
-+	unsigned long long restored;
- 
- 	ksft_print_msg("[STAGE 2] Checking state before and after the first open...\n");
- 	expect_before_open("pending", 3, 4);
- 	expect_counts(0, 0);
-+	expect_count("incoming/liveupdate_num", 1);
-+	expect_kho_state("revived");
-+	if (!kho_size("preserved_size"))
-+		ksft_exit_fail_msg("kho/incoming/preserved_size is 0\n");
- 
- 	restore_and_read_stage(state_session_fd, STATE_MEMFD_TOKEN, &stage);
- 	if (stage != 2)
-@@ -197,6 +238,7 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 	if (claimed_fd < 0)
- 		fail_exit("luo_retrieve_session for '%s'", SESSION_CLAIMED);
- 
-+	restored = kho_size("restored_size");
- 	mfd = restore_and_verify_memfd(claimed_fd, MFD_RETRIEVED_TOKEN,
- 				       MFD_RETRIEVED_DATA);
- 	if (mfd < 0)
-@@ -204,6 +246,7 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 			  MFD_RETRIEVED_TOKEN);
- 	close(mfd);
- 	expect_counts(2, 0);
-+	restored = expect_more_restored(restored);
- 
- 	mfd = restore_and_verify_memfd(claimed_fd, MFD_RETRIEVED_TOKEN,
- 				       MFD_RETRIEVED_DATA);
-@@ -225,6 +268,7 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 	close(claimed_fd);
- 
- 	expect_counts(2, 1);
-+	expect_more_restored(restored);
- 
- 	ksft_print_msg("[STAGE 2] Finishing the state session...\n");
- 	if (luo_session_finish(state_session_fd) < 0)
-@@ -233,6 +277,22 @@ static void run_stage_2(int luo_fd, int state_session_fd)
- 
- 	/* Finishing the state session must not drop anything. */
- 	expect_counts(2, 1);
-+	restored = kho_size("restored_size");
-+
-+	ksft_print_msg("[STAGE 2] Retrieving the memfd in '%s'...\n",
-+		       SESSION_UNCLAIMED);
-+	unclaimed_fd = luo_retrieve_session(luo_fd, SESSION_UNCLAIMED);
-+	if (unclaimed_fd < 0)
-+		fail_exit("luo_retrieve_session for '%s'", SESSION_UNCLAIMED);
-+	mfd = restore_and_verify_memfd(unclaimed_fd, MFD_UNCLAIMED_TOKEN,
-+				       MFD_UNCLAIMED_DATA);
-+	if (mfd < 0)
-+		fail_exit("restore_and_verify_memfd for token %#x",
-+			  MFD_UNCLAIMED_TOKEN);
-+	close(mfd);
-+	close(unclaimed_fd);
-+	expect_counts(3, 1);
-+	expect_more_restored(restored);
- 
- 	ksft_print_msg("\n--- HANDOVER STATS TEST PASSED ---\n");
- }
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-2.98.0
+2.53.0
 
