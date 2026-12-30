@@ -1,121 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798612387;
-	b=HERcGn9HMqi3RGJjCtaQfbhC5T8i+chlUQZttLx1srfnjvgAeSiQGtd9sl5VibeP6RvA
-	 Ix6MdLkIQrXeR/+nWSpMqq1Kwoju11G4yRmM2bgoEazFhp7tqf18TwrYW+kyboBgUyiZ8
-	 Dbq8nGkNH/i6RGceX/yH9xe1SPQrBT/YUKi19nBcKfaRPHkovCl22KXNQ2OARBQb1x/nM
-	 UQ3Ng+1PD3ZJKjjiUwx4DBT5Cw4QSXi4uh7HitxHSTZnS39CLymmaB2NdQUOAl4O9Itsv
-	 9b2cOXbmiwYNbQVhRuAEnxakGrRIWI9dMxvcRQdOE+JhF48RWvKQH0tXWUIMblW7ebA==
+	t=1798612388;
+	b=X4vBLaGRDp0lHzOXdx42dDBxCFFXstoI826QsAhSkxlFJ5ezyOgvlC/eurLDWcW5QeT2
+	 wVYcNX9ouNUUhUXjDWokrsk8nCBWysckT9KAiKZtj+p5PwAifM/zX/T+3ryubdc88tMKp
+	 mU4zPH4RcS49Q/3uQhFNWdh+reDD7BOZuS1vPs4QC47okz6+1m5EtHC5HmD+WJTbDZDDP
+	 obIjXRFHB7wxM+ajNPOl6yxsMsakwsAGGJr2hNngy5Gn04PhMsopRaEQUw83siPjSsEex
+	 wBU0LgaJ/bMjsKHZH4XCg8qILm/TOdPXVs2La35Lz57SkRUeqUjfIsc5tVB/J2vjsAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798612387;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=kqNSNqWZtBdE4KCMuOFWXD5W3ePuP7mnzMUKryq06+o=;
-	b=Uu6YXpcEvwCdU6ks6iOuamyy/sumsDhtJJWeu6S/gxt7jgjjJ/qBwzK+zUWVEDvskJ1M
-	 Aao7XauwIbP07n1YeO0FCFKd4KoRZxxMChjhqsgFCynxBNeoHCrzH39WWEQve7Or6nqWm
-	 DSrG7KF9cx62JEqDCOtA12n1nLZH89VRvwM02SU++Gduflq+skmvLhigE9HbPnzJTjhTj
-	 NzQ4woSITeMbRTwzTRWBth61SGVxLMGKsCApoyEGMimiZtDu53GnNgaWRReV9V9nmq5Do
-	 WDcOquNGSqKadhsdETX+dY88m/MPYbuXBqquwloLs3hSL5EVieBhq6c4m2SMV1uHfjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798612388;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=v7/C3BmTDwfUWXGbks9nRPpacJj/hLTZ4UXR5YBkjPs=;
+	b=p4nOoAq+nDCD8E2Cya9gJad6dpd+taxU+5MfAyi+Wj84MZf/EsbUfoq6HnKBsA2Ae2EG
+	 UKKa/AsCC50mG1WVx1TrW5mLc7ChOlXSkTIhCQASUU2ITp9Yv7ICrNG7QLR3TWs8J92ur
+	 MLVRJXOKvRdct7PHVjiXs3EvR4pTxoA6vI6/v8b6JKOvljYQd3sWWOBUD0PojvDLwSrTf
+	 NAh8icSEc/yeLNvKOgE58H2oAJIToyEeAPf2rP4r7gry7WcqPBbrcUW3glXeVAYNuQH9F
+	 FUjyzttMDPje06xh2qJTkz4k7AJgz82jiUtpwQ7FNE4Icv/rpp+hvIN/IhayLDSAgAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ax1bcDHw;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FVNXQ3rz;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngBMqZyj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B78606A68A
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86B78606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FB2606A685;
+	Wed, 30 Dec 2026 06:33:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ax1bcDHw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FVNXQ3rz
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU2Z1Nq925510
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:33:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=kqNSNqWZtBd
-	E4KCMuOFWXD5W3ePuP7mnzMUKryq06+o=; b=ax1bcDHwxEA8dDJ5c2P1q0QJ4kG
-	8dcX7lsUvo/YnwXsc6XjNFOvAjeTqsiTh8aji3TlmUMEJ2Q5eXtQBYrVQO2CJ6V1
-	TTEY14birHazYzabQsUD8BQT2olsD/Iwk6HO8TzeRZW3UikRbdreUuXmTI2js5w+
-	RIpJNS2E+vO2PMNMylonaImJoZXaT6ZWgWujj8qBucFCb7q3LhHavK3Euq4Gu8f0
-	imiq8KJuxVv4Kv0ZbxFdICfOLJ920Snof9f5yWQTZiqH8K1/fACs3OoyoHf4/5BZ
-	Z2iTydRgdjg+3nYeU88G54kQ82oJZAR2QOkk8yWwY8TucovxS2x1T4A2+Aw==
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvsa40n6j-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:33:05 +0000 (GMT)
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce1ba3fb3d7so4000920a12.0
-        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 22:33:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798612384; x=1799217184; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kqNSNqWZtBdE4KCMuOFWXD5W3ePuP7mnzMUKryq06+o=;
-        b=FVNXQ3rz9BkH56Kbqr3pSm0gIKvhcTD41DmzJJPJ2YCO1FeB0BiY0GQV+JP5IfyRKE
-         LbrpKdTgjZ3+tqBvyfUREwIu44hvyYCWX2vGRgob+fbbanK39Zvl3A9XecUVkjP9TucF
-         FxSD36/sWS2HeUfH9tJwOxjBmXq2TnG72cTRUSiDwRfwMIiyB8ifjPpKyjnVxmHIIu+9
-         mXohOi5ND3L7ttCiV5U0RzgpaNosR58Q2nAjHWiNussHcuWwYiynZQxWugwEdVt6+Qgk
-         GnNPrz3WqrbCwDS4EaPYMz5cwS8OpZlWUmyw7L8jGmZbpNtdshyks1r5HFnc4GBP7Aai
-         C4sQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798612384; x=1799217184;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kqNSNqWZtBdE4KCMuOFWXD5W3ePuP7mnzMUKryq06+o=;
-        b=2M8s9s0e/Ey+lOwsevZUrbFNHkM3VzgUCqKHUBCX+wYyFb/8Yn9+aubPxrzjuWbfIt
-         pJPtowQupyatbhEKWBPLJtR5v1/P+KW8eubu9djX8g6dYUZ7Gt/hTC92d+JmIESZo61P
-         Q+ncimoW+/ZWvkm6KlXcYnWWJrPDQ/5co0Bia6UyJ06ek/SQvUfHoOkP9awzfyNvxgck
-         SeI8DRAkas5xQ2WFbG6y3GHwW9h2Wv9qbIDyv/aBXJpiS+3VPu8bpBAZkIUm0G2p1mJ9
-         Zyfi52yvmyV+V8LiPtZbD+cSYhD60iNogUu1guj8B/9zUdWGBF+v1wwyD/bgADt78fzC
-         xN9w==
-X-Forwarded-Encrypted: i=1; AL+hErEMGt0CoSvGfKaph2bPByFksXOVy4r7S7JZxdbbshGnb8+y1Lyy2jlEFUt3aV2OcOCRqxGd4yZTapiN@vger.kernel.org
-X-Gm-Message-State: AB4q+uHrk3eRYeA3q4QmNrIKHf0yv7MYa0Hcex6zdAQAw82KKBK/oOfo
-	4uWy8vUNJSCW94WIj2PEjJc27qzYTqHTBAQiK60j1qyPkoAcF4/qwMfb4pWP4AeSWnkQVZ8tGxB
-	U4irJ73ajnmavG856dF2Pw7JNqyx7YOkdHnkh+ep4/uLAuTt8vMeJ+0PQ69OxyAWK
-X-Gm-Gg: AZFdTZe2Zarku5iKbI8Qhl/8VIgFo3EFU4wK1g3cNSBMFd9QDtAj/MCQMywPJGBGRpV
-	pvTObM09w7sksKAqZGTUJeYjyQq3iWwmvNuSRv3veKG7VOQtXlOQRDiATfazGuXD3xdNCd/Vw+d
-	+TroUH8VPtVjn5qHJhB5xcjOzaFQbRcwYyemYwpABi94LQPOEnDND9wWQXsxK2HSCquMCU598Fe
-	ThXIbl+gvfoyyxvuMd5CMl9o4RpS74CgKQ8rkFTrfeEsE9oa0PrN1O5bpZ8Y5AtOpiFSo9Md3P5
-	uRK/ZtL8p8L2c0HDPzTIFn0lRmWnp5lQ7Lfvf93d3QEbfKSMMsMMu4SXnEI41haZNwKtpb1HZDh
-	EZyvhqX7R9AfmsNc79l/k0de7jkgh6wTYL4ZSqZItHgvGk2xRgDzEuTZbc7JI8bUkpe6ifrGC3R
-	v6IGF+I9mZMKcY2cWw0zQ=
-X-Received: by 2002:a05:6a21:3986:b0:42e:5291:1286 with SMTP id adf61e73a8af0-430de6efd87mr22853197637.65.1798612384101;
-        Tue, 29 Dec 2026 22:33:04 -0800 (PST)
-X-Received: by 2002:a05:6a21:3986:b0:42e:5291:1286 with SMTP id adf61e73a8af0-430de6efd87mr22853171637.65.1798612383584;
-        Tue, 29 Dec 2026 22:33:03 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc6csm23037014a12.23.2026.12.29.22.33.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:33:03 -0800 (PST)
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Dmitry Baryshkov <lumag@kernel.org>, devicetree@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH RFC v3 1/2] dt-bindings: arm: qcom: Add Nord "AD" SKU boards
-Date: Wed, 30 Dec 2026 14:32:45 +0800
-Message-ID: <20261230063246.2151156-2-shengchao.guo@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230063246.2151156-1-shengchao.guo@oss.qualcomm.com>
-References: <20261230063246.2151156-1-shengchao.guo@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngBMqZyj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34D5B1F000DD;
+	Wed, 30 Dec 2026 06:33:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798612388;
+	bh=v7/C3BmTDwfUWXGbks9nRPpacJj/hLTZ4UXR5YBkjPs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ngBMqZyj/w9orQipzVVSTXqoi6b2E3iU6oSmj6n077QN8Qi3sY4XGCxtbvjrHLCtT
+	 P3FMkudzkR4pQ5kEurvkMMI1VQzY6vyVKtMu0TjxPE8GOZkEA0vQKPD6uD7bqsftqc
+	 2T1CUVfudYQwIsLx0vlfas+dQbTwnVi0pP54r0p4iJSBEpvxQpznXljqnuI9JnDlGc
+	 uizyEbicpkZQLA0tTnCvvQEg3BsC9RIoPFuiJxDJB1L9PgLFB3W9p7FqYudVPiZir0
+	 aksunVN2b9WiHwDRKrwt4EWgOQi8wpDTVDvxlIT1yKsCAX77+pJZK9wkhX4DFOvJdU
+	 +X01pNBzKbHdA==
+Message-ID: <sashiko-outbox-292361@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 13/25] drm/msm/dcp: Add DCP planes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
+Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261230-jshekhar-dcp-v4-v5-13-a036104d5bbf@oss.qualcomm.com>
+References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
+ <20261230-jshekhar-dcp-v4-v5-13-a036104d5bbf@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -125,64 +61,804 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNSBTYWx0ZWRfX7hJ14TUzzBS6
- eC7j0XJpkkYYaWtCSNIVyqJ3yjjA646r6z/BA1c/Q4nDi9tDqzbVfSuau4hET+ofTzg69V6WVk6
- MNTHDKxrrXUCB3lgdYUlW6NnpJrvn1F30WbI+7aUDTeaHMtPQDx6+9un85hYLZXt1fHX1Uq/XZD
- qg4qeE/Co9b/FK9w/HLWSRwqGYZSVrjst8ajFIoQvdv96svi8LHfpUK0ugCvyMRhGLfLIixgCiW
- JV/SAFPlF1BjAdVMwLc+6dMVQaLKf1VGR8nvsjK8xuWQS8qQ20EalaiqGeCGVjMVETNfUeBt+ZK
- 5d2WP2hiFKUmp6SLspFbqqEB1PNDnthwiJdomgK82POhvqKcG3gGmQnEuW1TeZa4mkLVb70yUGx
- t5GjMg68KZYha3zECd5haB9+Piqaxd/w7Pe0zz7YX2TQJO3xvm7x1plp7fiJ7SmxaNuUI9I686G
- YkR70rKMK7Wnr+YK1ww==
-X-Proofpoint-ORIG-GUID: 05WH2-AqYYBAaK9NBn7WYtp5WxYhSr4B
-X-Authority-Analysis: v=2.4 cv=GN2dgeNK c=1 sm=1 tr=0 ts=6b34a5a1 cx=c_pps
- a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
- a=vgxs_ViV84PJ_VZJSUoA:9 a=3WC7DwWrALyhR5TkjVHa:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNSBTYWx0ZWRfX82WOr9m2tWk5
- l+OWovB/HnGAHnyOfiLCPGM2o0TwH4/BYBKkzXxBwoYEqmVSm1MnLP3xchDI4oFusVXaxIWP/fB
- QevF2s8PYPLIs9uiay2odzY/gAgdVVg=
-X-Proofpoint-GUID: 05WH2-AqYYBAaK9NBn7WYtp5WxYhSr4B
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 clxscore=1015 spamscore=0 phishscore=0
- impostorscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300025
+Date: Wed, 30 Dec 2026 06:33:07 +0000
 
-Nord "AD" SKUs, such as QAM8797P-AD and IQ10800MD-AD, have NSP2/3 fused
-off and need a different DT than the full-feature parts. Both RRD and
-Ride boards are shipped with AD parts.
+Thank you for your contribution! Sashiko AI review found 27 potential
+issues to consider:
+- [High] drm/msm/dcp: dcp_hfi_scale_alpha() left-shifts 16-bit alpha on
+  8-bpc displays
+- [High] drm/msm/dcp: cross-CRTC nonblocking race on shared HFI pipes
+- [Medium] drm/msm/dcp: stale firmware bandwidth votes when active CRTC
+  hides planes
+- [Medium] drm/msm/dcp: missing mode scanout clock floor in
+  dcp_crtc_aggregate_bw()
+- [Medium] drm/msm/dcp: VIG-first sticky pipe allocation starves
+  YUV/scaled planes
+- [Medium] drm/msm/dcp: rejects clipped off-screen planes and sends
+  unclipped ROIs
+- [Medium] drm/msm/dcp: dcp_plane_pipe_busy() blocks same-commit pipe
+  handoffs
+- [Medium] drm/msm/dcp: plane HFI commits lack commit_pm_active, active,
+  and hfi_error guards
+- [Medium] drm/msm/dcp: under-calculated YUV and downscaled BW in
+  dcp_plane_calc_bw()
+- [Medium] drm/msm/dcp: stale hfi_pipe_id on disabled planes causes
+  spurious -ENOSPC
+- [Medium] drm/msm/dcp: sub-pixel RGB source size truncates to zero in
+  HFI SRC_ROI
+- [Medium] drm/msm/dcp: old CRTC hfi_error not set on cross-CRTC detach
+  failure
+- [Medium] drm/msm/dcp: dcp_plane_atomic_create_state() returns NULL on
+  OOM
+- [Medium] drm/msm/dcp: stale hfi_pipe_id causes false busy and ENOSPC
+  in check
+- [Medium] drm/msm/dcp: unratelimited drm_err() in
+  dcp_plane_atomic_check()
+- [Medium] drm/msm/dcp: HFI ATTACH_LAYER packed after SRC_ROI and
+  DEST_ROI
+- [Medium] drm/msm/dcp: non-alpha formats not forced opaque in HFI plane
+  props
+- [Medium] drm/msm/dcp: missing UBWC plane address and stride handling
+  in HFI
+- [Medium] drm/msm/dcp: unvalidated 90/270-degree rotation on DCP planes
+- [Medium] drm/msm/dcp: blocking HFI sync detach in atomic plane
+  disable/update
+- [Low] drm/msm/dcp: ignored plane property creation errors in
+  dcp_plane_init()
+- [Low] drm/msm/dcp: unsynchronized writes to live plane->state in
+  atomic_update
+- [Low] drm/msm/dcp: negative drm_mode_vrefresh() sign-extension in
+  calc_perf()
+- [Low] drm/msm/dcp: quadratic dcp_plane_prepare_visibility() in
+  atomic_check()
+- [Low] drm/msm/dcp: O(M^2) nested plane scan in dcp_plane_pipe_busy()
+- [Low] drm/msm/dcp: raw hfi->packet_id increment in
+  dcp_plane_submit_update()
+- [Low] drm/msm/dcp: oversized prop_pkt in dcp_plane_state and stack
+  payload
+--
 
-Document distinct compatibles for the AD variants of the IQ10 RRD,
-SA8797P Ride and SA8797P Ride Embedded boards, so that firmware and
-boot loaders that select a DTB by compatible (e.g. systemd-stub) can
-tell them apart from the full-feature boards.
+commit b6156475c2335925e3556c3910e915063022c651
+Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
----
- Documentation/devicetree/bindings/arm/qcom.yaml | 3 +++
- 1 file changed, 3 insertions(+)
+drm/msm/dcp: Add DCP planes
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index d659fb000036..8c5b882a67aa 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -462,8 +462,11 @@ properties:
-       - items:
-           - enum:
-               - qcom,iq10-rrd
-+              - qcom,iq10-sku-ad-rrd
-               - qcom,sa8797p-ride
-               - qcom,sa8797p-ride-embedded
-+              - qcom,sa8797p-sku-ad-ride
-+              - qcom,sa8797p-sku-ad-ride-embedded
-           - const: qcom,nord
- 
-       - description: Qualcomm Technologies, Inc. Robotics RB1
--- 
-2.43.0
+This commit adds DRM plane support for the Qualcomm DCP display backend,
+including atomic state validation, firmware pipe assignment, bandwidth and
+clock calculation, HFI property packet construction, and CRTC bandwidth
+aggregation.
 
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_crtc.c b/drivers/gpu/drm/msm/dcp=
+/dcp_crtc.c
+> index 05f699ae3beff..55286ef2a8b13 100644
+> --- a/drivers/gpu/drm/msm/dcp/dcp_crtc.c
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_crtc.c
+
+[ ... ]
+
+> @@ -84,6 +85,36 @@ dcp_crtc_atomic_create_state(struct drm_crtc *crtc)
+>  	return &cstate->base;
+>  }
+> =20
+> +static void dcp_crtc_aggregate_bw(struct drm_crtc_state *crtc_state,
+> +				  bool enable)
+> +{
+> +	struct dcp_crtc_state *cstate =3D to_dcp_crtc_state(crtc_state);
+> +	struct drm_plane *plane;
+> +	const struct drm_plane_state *pstate;
+> +
+> +	cstate->dram_ib  =3D 0;
+> +	cstate->dram_ab  =3D 0;
+> +	cstate->llcc_ib  =3D 0;
+> +	cstate->llcc_ab  =3D 0;
+> +	cstate->core_clk =3D 0;
+> +
+> +	if (!enable)
+> +		return;
+> +
+> +	drm_atomic_crtc_state_for_each_plane_state(plane, pstate, crtc_state) {
+> +		if (!pstate->visible)
+> +			continue;
+> +
+> +		const struct dcp_plane_state *dcp_pstate =3D to_dcp_plane_state(pstate=
+);
+> +
+> +		cstate->dram_ib  =3D max(cstate->dram_ib, dcp_pstate->fetch_bw);
+> +		cstate->dram_ab +=3D dcp_pstate->fetch_bw;
+> +		cstate->llcc_ib  =3D max(cstate->llcc_ib, dcp_pstate->fetch_bw);
+> +		cstate->llcc_ab +=3D dcp_pstate->fetch_bw;
+> +		cstate->core_clk =3D max(cstate->core_clk, dcp_pstate->clk);
+> +	}
+> +}
+
+[Severity: Medium]
+Should cstate->core_clk start from the CRTC display mode scanout clock floor
+instead of 0?
+
+dcp_plane_calc_clk() scales each plane's clock by its destination width
+dst_w rather than mode->hdisplay.  When an active CRTC only displays a
+narrow plane (such as a 64x64 overlay on a 1920x1080 mode), cstate->core_clk
+is voted far below the full-width scanout rate needed by the mixer and timi=
+ng
+engine, risking underruns.  _dpu_core_perf_calc_clk() in dpu_core_perf.c
+initializes the floor to (u64)mode->vtotal * mode->hdisplay *
+drm_mode_vrefresh(mode) before taking the max over planes.
+
+[ ... ]
+
+> @@ -369,6 +400,9 @@ void dcp_crtc_complete_commit(struct drm_crtc *crtc)
+>  	pending_seq_id =3D dcp_crtc->pending_seq_id;
+>  	spin_unlock_irqrestore(&dcp_crtc->spin_lock, flags);
+> =20
+> +	if (!crtc->state->active)
+> +		dcp_crtc_aggregate_bw(crtc->state, false);
+> +
+
+[Severity: Medium]
+What happens to firmware bandwidth votes when an active CRTC transitions
+from visible planes to having zero visible planes?
+
+In that case dcp_crtc_aggregate_bw() leaves dram_ib and core_clk at 0, so
+dcp_crtc_atomic_begin() skips dcp_hfi_crtc_set_bw() because of its
+(cstate->core_clk > 0 || cstate->dram_ib > 0) guard.  The previous frame's
+non-zero DRAM, LLCC, and core clock votes then stay pinned in firmware until
+the next visible plane commit or CRTC disable.
+
+Also, mutating live post-swap crtc->state here sends no HFI update and the
+fields are already zeroed by kzalloc_obj() on state duplication when the CR=
+TC
+is inactive.
+
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_plane.c b/drivers/gpu/drm/msm/dc=
+p/dcp_plane.c
+> new file mode 100644
+> index 0000000000000..b9036209f66f9
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_plane.c
+
+[ ... ]
+
+> +static bool dcp_plane_pipe_busy(struct drm_atomic_commit *state,
+> +				struct drm_plane *self, u32 pipe_id)
+> +{
+> +	struct drm_plane *plane;
+> +	struct drm_plane *iter_plane;
+> +	struct drm_plane_state *old_plane_state;
+> +	struct drm_plane_state *new_plane_state;
+> +	int i;
+> +
+> +	drm_for_each_plane(plane, state->dev) {
+> +		if (plane =3D=3D self)
+> +			continue;
+> +
+> +		/*
+> +		 * The pipe allocator private state serializes atomic checks and
+> +		 * state swaps, so current plane states stay alive while inspected.
+> +		 */
+> +		old_plane_state =3D plane->state;
+> +		if (old_plane_state && old_plane_state->crtc &&
+> +		    old_plane_state->visible &&
+> +		    to_dcp_plane_state(old_plane_state)->hfi_pipe_id =3D=3D pipe_id)
+> +			return true;
+
+[Severity: Medium]
+Does checking plane->state unconditionally here block same-commit pipe
+handoffs?
+
+When a single atomic commit disables Plane A (holding the last free VIG
+pipe) and enables Plane B with a YUV or scaled buffer, plane->state still
+holds Plane A's pre-commit state during atomic_check, so
+dcp_plane_pipe_busy() reports the pipe as busy and fails the commit with
+-ENOSPC even though Plane A is releasing it in the same commit.
+
+> +
+> +		for_each_new_plane_in_state(state, iter_plane, new_plane_state, i) {
+> +			if (iter_plane !=3D plane)
+> +				continue;
+> +
+> +			if (new_plane_state->crtc && new_plane_state->visible &&
+> +			    to_dcp_plane_state(new_plane_state)->hfi_pipe_id =3D=3D pipe_id)
+> +				return true;
+> +		}
+> +	}
+> +
+> +	return false;
+> +}
+
+[Severity: Low]
+Can this inner for_each_new_plane_in_state() loop be replaced with an O(1)
+drm_atomic_get_new_plane_state(state, plane) lookup?
+
+As written, dcp_plane_pipe_busy() scans all planes in state for every
+registered plane without breaking on match, inside dcp_plane_assign_pipe()'s
+candidate pipe loops.
+
+> +
+> +static u32 dcp_plane_assign_pipe(struct dcp_dpu_kms *dcp_kms,
+> +				 struct drm_atomic_commit *state,
+> +				 struct drm_plane *plane,
+> +				 struct dcp_plane_state *pstate,
+> +				 bool yuv, bool scaling)
+> +{
+> +	const struct dcp_caps *caps =3D dcp_kms->caps;
+> +	u32 i, pipe_id;
+> +
+> +	/* YUV scanout requires a VIG pipe with the CSC path. */
+> +	if (dcp_plane_hfi_pipe_valid(dcp_kms, pstate->hfi_pipe_id) &&
+> +	    (!yuv || dcp_plane_pipe_is_vig(caps, pstate->hfi_pipe_id)) &&
+> +	    (!scaling || dcp_plane_pipe_is_vig(caps, pstate->hfi_pipe_id)) &&
+> +	    !dcp_plane_pipe_busy(state, plane, pstate->hfi_pipe_id))
+> +		return pstate->hfi_pipe_id;
+> +
+> +	/*
+> +	 * R1/virtual pipes are intentionally not allocated as independent
+> +	 * planes yet. They require transactional physical-pipe/R1 ownership
+> +	 * and multirect programming, which will be added with the resource
+> +	 * manager.
+> +	 */
+> +	for (i =3D 0; i < caps->num_vig_pipes; i++) {
+> +		pipe_id =3D caps->vig_pipe_ids[i];
+> +		if (!dcp_plane_pipe_busy(state, plane, pipe_id))
+> +			return pipe_id;
+> +	}
+> +
+> +	if (yuv || scaling)
+> +		return U32_MAX;
+> +
+> +	for (i =3D 0; i < caps->num_dma_pipes; i++) {
+> +		pipe_id =3D caps->dma_pipe_ids[i];
+> +		if (!dcp_plane_pipe_busy(state, plane, pipe_id))
+> +			return pipe_id;
+> +	}
+> +
+> +	return U32_MAX;
+> +}
+
+[Severity: Medium]
+Won't allocating VIG pipes before DMA pipes starve YUV and scaled planes?
+
+Because planes start with hfi_pipe_id =3D U32_MAX, initial unscaled RGB pla=
+nes
+take all VIG pipes first and then keep them pinned via the reuse check abov=
+e.
+A subsequent YUV or scaled plane then fails with -ENOSPC even while DMA pip=
+es
+are idle.  Preferring DMA pipes first when !yuv && !scaling (as
+dpu_rm_reserve_sspp() does) avoids this.
+
+[ ... ]
+
+> +static u32 dcp_hfi_scale_alpha(const struct drm_plane_state *state, u32 =
+alpha)
+> +{
+> +	if (to_dcp_crtc_state(state->crtc->state)->topology_bits_per_component =
+>=3D 10)
+> +		return alpha;
+> +
+> +	return alpha << 8;
+> +}
+
+[Severity: High]
+Should this shift 16-bit DRM alpha right instead of left on < 10 bpc
+topologies?
+
+state->alpha and dcp_compute_bg_alpha() are 16-bit values in [0, 0xffff],
+and dcp_crtc_atomic_create_state() defaults topology_bits_per_component to =
+8.
+Left-shifting by 8 turns opaque alpha (0xffff) into 0x00ffff00 with a zero
+low byte, corrupting HFI_PROPERTY_LAYER_ALPHA and HFI_PROPERTY_LAYER_BG_ALP=
+HA
+on every default 8-bpc commit.
+
+> +
+> +static u64 dcp_plane_calc_bw(u32 bpp,
+> +			     const struct drm_display_mode *mode,
+> +			     const struct drm_rect *src,
+> +			     const struct drm_rect *dst)
+> +{
+> +	int src_w =3D drm_rect_width(src) >> 16;
+> +	int src_h =3D drm_rect_height(src) >> 16;
+> +	int dst_h =3D drm_rect_height(dst);
+> +	int fps   =3D drm_mode_vrefresh(mode);
+> +	int vbp   =3D mode->vtotal - mode->vsync_end;
+> +	int vpw   =3D mode->vsync_end - mode->vsync_start;
+> +	int vfp   =3D mode->vsync_start - mode->vdisplay;
+> +	u32 hw_latency =3D 25;
+> +	u64 scale_factor =3D (src_h > dst_h) ? mult_frac(src_h, 1, dst_h) : 1;
+> +	u64 plane_bw, prefill_bw;
+> +
+> +	if (vbp + vpw + vfp <=3D 0)
+> +		return 0;
+> +
+> +	plane_bw =3D (u64)src_w * mode->vtotal * fps * bpp * scale_factor;
+
+[Severity: Medium]
+Does mult_frac(src_h, 1, dst_h) truncate fractional vertical downscale
+ratios to an integer floor?
+
+With a multiplier of 1, mult_frac(src_h, 1, dst_h) reduces to src_h / dst_h,
+so downscaling 1080p to 720p (1.5x) produces scale_factor =3D 1 and
+under-votes bandwidth by up to nearly 50%.  Multiplying plane_bw by src_h
+before dividing by dst_h (as dcp_plane_calc_clk() does) preserves the
+fraction.
+
+In addition, dcp_plane_calc_perf() only queries drm_format_info_bpp() for
+plane 0, omitting subsampled chroma plane traffic for the five 4:2:0 YUV
+formats (NV12, NV21, P010, YUV420, YVU420) and under-voting their bandwidth
+by 33%.
+
+[ ... ]
+
+> +void dcp_plane_calc_perf(const struct drm_plane_state *state,
+> +			 const struct drm_display_mode *mode,
+> +			 struct dcp_plane_perf *perf)
+> +{
+> +	struct drm_rect src, dst;
+> +	u32 bpp;
+> +
+> +	memset(perf, 0, sizeof(*perf));
+> +
+> +	if (!state || !state->visible || !state->fb || !mode || !mode->clock ||
+> +	    !drm_mode_vrefresh(mode))
+> +		return;
+
+[Severity: Low]
+Should this guard against drm_mode_vrefresh(mode) <=3D 0 instead of only 0?
+
+drm_mode_vrefresh() truncates its 64-bit result to signed int without
+clamping to INT_MAX, so a crafted userspace mode with a large clock and
+small htotal/vtotal can return a negative int.  Multiplying a u64 by that
+negative fps in dcp_plane_calc_bw() and dcp_plane_calc_clk() sign-extends it
+and wraps the bandwidth and clock votes.
+
+[ ... ]
+
+> +	hfi_rotation =3D dcp_drm_to_hfi_rotation(state->rotation);
+> +	hfi_blend_op =3D dcp_drm_to_hfi_blend_op(state->pixel_blend_mode);
+> +
+> +	src_x =3D state->src_x >> 16;
+> +	src_y =3D state->src_y >> 16;
+> +	src_w =3D state->src_w >> 16;
+> +	src_h =3D state->src_h >> 16;
+> +	dst_x =3D state->crtc_x;
+> +	dst_y =3D state->crtc_y;
+> +	dst_w =3D state->crtc_w;
+> +	dst_h =3D state->crtc_h;
+> +
+> +	hfi_alpha =3D dcp_hfi_scale_alpha(state, state->alpha);
+> +	hfi_bg_alpha =3D dcp_hfi_scale_alpha(state,
+> +					   dcp_compute_bg_alpha(state->pixel_blend_mode,
+> +								state->alpha));
+
+[Severity: Medium]
+Should formats without an alpha channel (!fb->format->has_alpha) force
+opaque blending instead of using state->pixel_blend_mode directly?
+
+DRM defaults pixel_blend_mode to DRM_MODE_BLEND_PREMULTI, so non-alpha
+formats like XRGB8888 or NV12 get programmed with HFI_BLEND_OP_PREMULTIPLIED
+and bg_alpha =3D (fg_alpha !=3D 0xffff) ? fg_alpha : 0 instead of
+HFI_BLEND_OP_OPAQUE and DRM_BLEND_ALPHA_OPAQUE - fg_alpha (matching
+_dpu_crtc_setup_blend_cfg() in dpu_crtc.c).
+
+> +
+> +	for (i =3D 0; i < 4 && i < fb->format->num_planes; i++)
+> +		pitches[i] =3D fb->pitches[i];
+> +
+> +	for (i =3D 0; i < HFI_MAX_PLANES && i < fb->format->num_planes; i++)
+> +		fb_iova[i] =3D msm_framebuffer_iova(fb, i);
+
+[Severity: Medium]
+Is this missing UBWC bitstream and metadata plane address/stride calculation
+for DRM_FORMAT_MOD_QCOM_COMPRESSED buffers?
+
+dcp_plane_formats[] and dcp_fmt_table[] advertise UBWC for five RGB formats
+and NV12/P010, and msm_framebuffer_init() packs all UBWC sub-planes into
+bos[0] while leaving offsets[1] and pitches[1] unused and unvalidated.
+Linearly copying fb->pitches[i] and msm_framebuffer_iova(fb, i) leaves
+metadata slots 2 and 3 zeroed and forwards unvalidated user plane-1
+offset/pitch values for UBWC NV12 and P010.
+
+> +
+> +	num_props_ptr =3D p++;
+> +
+> +	p =3D prop_roi(p, HFI_PROPERTY_LAYER_SRC_ROI, lid,
+> +		     src_x, src_y, src_w, src_h);
+> +	num_props++;
+> +
+> +	p =3D prop_roi(p, HFI_PROPERTY_LAYER_DEST_ROI, lid,
+> +		     dst_x, dst_y, dst_w, dst_h);
+> +	num_props++;
+> +
+> +	p =3D prop_attach(p, lid);
+> +	num_props++;
+
+[Severity: Medium]
+Should prop_attach() precede HFI_PROPERTY_LAYER_SRC_ROI and
+HFI_PROPERTY_LAYER_DEST_ROI?
+
+hfi_properties_display.h documents HFI_PROPERTY_DISPLAY_ATTACH_LAYER as
+associating a layer before its properties are programmed.  If firmware
+processes the property array in order, the two ROI properties arrive before
+the layer is attached on initial enable or after a detach.
+
+[ ... ]
+
+> +static int dcp_plane_prepare_visibility(struct drm_atomic_commit *state)
+> +{
+> +	struct drm_plane *plane;
+> +	struct drm_plane_state *plane_state;
+> +	struct drm_crtc_state *crtc_state;
+> +	int i, ret;
+> +
+> +	for_each_new_plane_in_state(state, plane, plane_state, i) {
+> +		if (!plane_state->crtc || !plane_state->fb) {
+> +			plane_state->visible =3D false;
+> +			continue;
+> +		}
+> +
+> +		crtc_state =3D drm_atomic_get_new_crtc_state(state, plane_state->crtc);
+> +		if (!crtc_state)
+> +			return -EINVAL;
+> +
+> +		/* Compute prospective visibility before shared pipes are chosen. */
+> +		ret =3D drm_atomic_helper_check_plane_state(plane_state, crtc_state,
+> +							  0, S32_MAX, true, true);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+Can dcp_plane_prepare_visibility() run once per commit instead of once per
+plane?
+
+Because dcp_plane_atomic_check() calls it unconditionally for every plane in
+state, a commit with P planes runs drm_atomic_helper_check_plane_state()
+O(P^2) times on unchanged coordinates and modes.
+
+[ ... ]
+
+> +	/*
+> +	 * Every plane allocation check takes this private state. It serializes
+> +	 * cross-CRTC pipe ownership and protects plane->state until state swap.
+> +	 */
+> +	pipe_alloc_state =3D
+> +		drm_atomic_get_private_obj_state(state, &dcp_kms->pipe_alloc_obj);
+> +	if (IS_ERR(pipe_alloc_state))
+> +		return PTR_ERR(pipe_alloc_state);
+
+[Severity: High]
+Does pipe_alloc_obj serialize nonblocking commits across different CRTCs in
+commit_tail?
+
+Acquiring pipe_alloc_obj only holds pipe_alloc_obj.lock across atomic_check
+and swap_state.  Because drm_atomic_helper_wait_for_dependencies() does not
+wait on drm_private_obj states and msm_kms does not attach a drm_crtc_commit
+to pipe_alloc_obj in atomic_commit_setup, two nonblocking commits on
+disjoint CRTCs can race on the same physical HFI pipe:
+
+Commit A (CRTC 0, Plane 0 on P0)     Commit B (CRTC 1, Plane 1)
+atomic_check() + swap_state()
+  plane0->state =3D disabled
+  unlock(pipe_alloc_obj.lock)
+  queue commit_work(A)
+                                     dcp_plane_atomic_check()
+                                       dcp_plane_pipe_busy(..., P0)
+                                         sees plane0->state disabled
+                                       assigns P0 to Plane 1
+                                     commit_work(B):
+                                       ATTACH_LAYER(P0) on CRTC 1 <-- race
+commit_work(A):
+  dcp_plane_atomic_disable(Plane 0)
+    DETACH_LAYER(P0) on CRTC 0
+
+This allows firmware to see P0 attached on CRTC 1 while still active on
+CRTC 0, or detached after CRTC 1 has claimed it.  Storing a drm_crtc_commit
+reference in the private state during atomic_commit_setup and waiting on the
+previous commit before programming planes would order these handoffs.
+
+> +
+> +	ret =3D dcp_plane_prepare_visibility(state);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (!new_state->crtc || !new_state->fb || !new_state->visible)
+> +		return 0;
+
+[Severity: Medium]
+Should this early return clear pstate->hfi_pipe_id to U32_MAX?
+
+When a higher-indexed Plane B is disabled, returning here leaves its old
+hfi_pipe_id (say VIG0) intact.  If a later commit updates lower-indexed
+Plane A (currently owning VIG0) and re-enables Plane B,
+dcp_plane_prepare_visibility() sets Plane B's new_state->visible =3D true
+before Plane B has run atomic_check, causing dcp_plane_pipe_busy() to treat
+Plane B's stale hfi_pipe_id as busy and fail Plane A with -ENOSPC.
+
+[ ... ]
+
+> +	pstate->hfi_pipe_id =3D dcp_plane_assign_pipe(dcp_kms, state, plane,
+> +						    pstate, new_state->fb->format->is_yuv,
+> +						    scaling);
+> +	if (pstate->hfi_pipe_id =3D=3D U32_MAX) {
+> +		drm_err(plane->dev, "plane%u: no compatible HFI pipe available\n",
+> +			plane->base.id);
+> +		return -ENOSPC;
+> +	}
+
+[Severity: Medium]
+Should the validation rejection logs in dcp_plane_atomic_check() use
+drm_dbg_atomic() instead of drm_err()?
+
+There are eight unratelimited drm_err() calls in this function (pipe
+exhaustion, plane state check, destination bounds, unsupported format,
+oversized fb, oversized pitch, and YUV size/alignment), including one right
+after an identical drm_dbg_atomic() for unsupported format.  A compositor
+probing overlay promotion with DRM_MODE_ATOMIC_TEST_ONLY every frame will
+flood the kernel log.
+
+[ ... ]
+
+> +	if (!new_state->visible)
+> +		return 0;
+> +	if (new_state->crtc_x < 0 || new_state->crtc_y < 0 ||
+> +	    new_state->crtc_w <=3D 0 || new_state->crtc_h <=3D 0 ||
+> +	    (u64)new_state->crtc_x + new_state->crtc_w >
+> +			crtc_state->adjusted_mode.hdisplay ||
+> +	    (u64)new_state->crtc_y + new_state->crtc_h >
+> +			crtc_state->adjusted_mode.vdisplay) {
+> +		drm_err(plane->dev,
+> +			"plane%u: destination out of bounds: (%d,%d %ux%u), mode %ux%u\n",
+> +			plane->base.id, new_state->crtc_x, new_state->crtc_y,
+> +			new_state->crtc_w, new_state->crtc_h,
+> +			crtc_state->adjusted_mode.hdisplay,
+> +			crtc_state->adjusted_mode.vdisplay);
+> +		return -EINVAL;
+> +	}
+
+[Severity: Medium]
+Why reject partially off-screen planes here after
+drm_atomic_helper_check_plane_state() has already clipped new_state->src and
+new_state->dst?
+
+Checking the raw unclipped crtc_x/crtc_y/crtc_w/crtc_h returns -EINVAL for
+any cursor or overlay extending past a display edge.
+dcp_plane_build_one_hfi_props_packet() likewise packs the raw unclipped
+state->src_* and state->crtc_* fields into HFI_PROPERTY_LAYER_SRC_ROI and
+HFI_PROPERTY_LAYER_DEST_ROI instead of the clipped state->src and
+state->dst rectangles.
+
+[ ... ]
+
+> +	if (new_state->fb->format->is_yuv) {
+> +		u32 src_x =3D src.x1 >> 16;
+> +		u32 src_y =3D src.y1 >> 16;
+> +		u32 src_w =3D drm_rect_width(&src) >> 16;
+> +		u32 src_h =3D drm_rect_height(&src) >> 16;
+> +
+> +		if (src_w < 2 || src_h < 2) {
+
+[Severity: Medium]
+Can an RGB plane with a sub-pixel 16.16 source width or height (< 1.0 px)
+pass atomic_check and send a zero-sized SRC_ROI to firmware?
+
+Minimum integer source dimensions are only checked for YUV formats.  An RGB
+plane with src_w =3D 0x8000 (0.5 px) and crtc_w =3D 1 passes the 20x VIG up=
+scale
+limit, then right-shifts to 0 in dcp_plane_calc_bw() (giving a zero
+bandwidth vote) and in dcp_plane_build_one_hfi_props_packet() (packing a
+zero-width HFI_PROPERTY_LAYER_SRC_ROI).
+
+[ ... ]
+
+> +	pstate->prop_pkt_id =3D
+> +		(u32)atomic_inc_return(&dcp_kms->hfi->packet_id);
+
+[Severity: Low]
+Should this call dcp_hfi_next_packet_id(dcp_kms->hfi) instead of
+incrementing hfi->packet_id directly?
+
+dcp_hfi_next_packet_id() skips 0 on 32-bit wraparound to preserve the
+non-zero packet ID invariant, and all other HFI senders use it to assign
+distinct non-zero IDs for header_id and packet_id.
+
+[ ... ]
+
+> +	pstate->prop_pkt_size =3D 0;
+
+[Severity: Low]
+Is writing pstate->prop_pkt_size (here and in
+dcp_plane_build_one_hfi_props_packet()) and pstate->prop_pkt_id (in
+dcp_plane_submit_update()) on the live plane->state safe without
+plane->mutex?
+
+In a nonblocking commit, swap_state installs new_state as plane->state and
+drops plane->mutex before commit_work runs, so these writes race with
+dcp_plane_atomic_print_state() (reading prop_pkt_size under plane->mutex)
+and dcp_plane_atomic_duplicate_state() (reading prop_pkt_id under
+plane->mutex).
+
+> +
+> +	old_layer_released =3D old_state->visible && old_state->fb &&
+> +		(old_state->crtc !=3D new_state->crtc || !new_state->visible ||
+> +		 !new_state->fb ||
+> +		 old_pstate->hfi_pipe_id !=3D pstate->hfi_pipe_id);
+> +	if (old_layer_released && old_pstate->hfi_pipe_id !=3D U32_MAX) {
+> +		ret =3D dcp_plane_submit_disable(plane, old_state);
+> +		if (ret) {
+> +			drm_err(plane->dev,
+> +				"plane%u: old HFI pipe detach failed: %d\n",
+> +				plane->base.id, ret);
+> +			dcp_plane_set_hfi_error(new_state, ret);
+> +			return;
+> +		}
+> +	}
+
+[Severity: Medium]
+When a plane migrates across CRTCs (old_state->crtc !=3D new_state->crtc) a=
+nd
+dcp_plane_submit_disable() fails, shouldn't hfi_error also be set on
+old_state->crtc?
+
+Because dcp_plane_set_hfi_error() is only called on new_state,
+old_state->crtc's cstate->hfi_error stays 0, so dcp_crtc_atomic_flush() and
+dcp_crtc_commit_kickoff() still send SCAN_SEQUENCE_ID and FRAME_TRIGGER to
+the source CRTC even though the layer failed to detach.
+
+> +
+> +	if (!new_state->visible || !new_state->fb)
+> +		return;
+> +
+> +	ret =3D dcp_plane_submit_update(plane, new_state);
+
+[Severity: Medium]
+Should dcp_plane_atomic_update() and dcp_plane_atomic_disable() check
+dcp_kms->commit_pm_active, crtc->state->active, and cstate->hfi_error before
+sending HFI commands?
+
+msm_atomic_commit_tail() calls drm_atomic_helper_commit_planes() without
+DRM_PLANE_COMMIT_ACTIVE_ONLY.  If runtime PM resume failed
+(!dcp_kms->commit_pm_active) or dcp_crtc_atomic_begin() aborted with
+cstate->hfi_error on a CRTC with an open session, the CRTC callbacks skip
+HFI traffic while the plane callbacks still submit SET_PROPERTY and
+DETACH_LAYER commands without runtime PM or a matching frame trigger.
+
+[ ... ]
+
+> +static void dcp_plane_atomic_disable(struct drm_plane *plane,
+> +				     struct drm_atomic_commit *state)
+> +{
+> +	struct drm_plane_state *old_state =3D
+> +		drm_atomic_get_old_plane_state(state, plane);
+> +	struct dcp_plane_state *pstate =3D to_dcp_plane_state(old_state);
+> +	int ret;
+> +
+> +	drm_dbg_driver(plane->dev,
+> +		       "plane%u: atomic_disable pipe_id=3D%u\n",
+> +		       plane->base.id, pstate->hfi_pipe_id);
+> +
+> +	ret =3D 0;
+> +	if (old_state->visible && old_state->fb &&
+> +	    pstate->hfi_pipe_id !=3D U32_MAX)
+> +		ret =3D dcp_plane_submit_disable(plane, old_state);
+
+[Severity: Medium]
+Does dcp_plane_submit_disable() need to block synchronously on a firmware
+response during atomic commit?
+
+All other per-frame HFI commands in the commit path are queued
+asynchronously on the ordered command virtqueue, but dcp_hfi_plane_disable()
+calls dcp_hfi_set_display_property() -> dcp_hfi_send_sync() with
+HFI_TX_FLAGS_RESPONSE_REQUIRED.  Every disabled, hidden, or reassigned plane
+stalls the commit thread waiting for a full VirtIO round-trip before
+subsequent plane updates and FRAME_TRIGGER can be queued.
+
+[ ... ]
+
+> +	__drm_atomic_helper_plane_duplicate_state(plane, &pstate->base);
+> +	pstate->hfi_pipe_id     =3D old_pstate->hfi_pipe_id;
+
+[Severity: Medium]
+Can copying old_pstate->hfi_pipe_id from a disabled plane into the new
+duplicated state cause false busy conflicts during multi-plane commits?
+
+If a disabled plane (Plane 1) still carries the hfi_pipe_id of a VIG pipe P0
+that an active lower-indexed plane (Plane 0) now owns, re-enabling Plane 1
+in the same commit causes dcp_plane_prepare_visibility() to mark Plane 1
+visible before Plane 1's atomic_check runs.  dcp_plane_pipe_busy() then sees
+Plane 1's duplicated hfi_pipe_id =3D=3D P0 and forces Plane 0 off its own p=
+ipe
+or fails the commit with -ENOSPC.
+
+[ ... ]
+
+> +static struct drm_plane_state *
+> +dcp_plane_atomic_create_state(struct drm_plane *plane)
+> +{
+> +	struct dcp_plane_state *pstate;
+> +	u32 hfi_pipe_id =3D to_dcp_plane(plane)->hfi_pipe_id;
+> +
+> +	pstate =3D kzalloc_obj(*pstate, GFP_KERNEL);
+> +	if (!pstate)
+> +		return NULL;
+
+[Severity: Medium]
+Should this return ERR_PTR(-ENOMEM) instead of NULL?
+
+drm_mode_config_plane_create_state() only checks IS_ERR(plane_state), so
+returning NULL is treated as success and leaves plane->state set to NULL.
+
+[ ... ]
+
+> +	ret =3D drm_plane_create_zpos_property(plane, 0, 0, DCP_ZPOS_MAX);
+> +	if (ret)
+> +		drm_dbg_driver(plane->dev, "plane%u: zpos property failed\n", hfi_pipe=
+_id);
+> +
+> +	drm_plane_create_alpha_property(plane);
+> +
+> +	drm_plane_create_blend_mode_property(plane,
+> +					     BIT(DRM_MODE_BLEND_PIXEL_NONE) |
+> +		BIT(DRM_MODE_BLEND_PREMULTI) |
+> +		BIT(DRM_MODE_BLEND_COVERAGE));
+
+[Severity: Low]
+Should dcp_plane_init() propagate errors from drm_plane_create_zpos_propert=
+y(),
+drm_plane_create_alpha_property(), drm_plane_create_blend_mode_property(),
+and drm_plane_create_rotation_property() instead of returning a partially
+initialized plane on allocation failure?
+
+> +
+> +	drm_plane_create_rotation_property(plane,
+> +					   DRM_MODE_ROTATE_0,
+> +		DRM_MODE_ROTATE_0 | DRM_MODE_ROTATE_90 |
+> +		DRM_MODE_ROTATE_180 | DRM_MODE_ROTATE_270 |
+> +		DRM_MODE_REFLECT_X | DRM_MODE_REFLECT_Y);
+
+[Severity: Medium]
+Does every DCP plane and format actually support 90/270-degree rotation?
+
+dcp_plane_init() advertises DRM_MODE_ROTATE_90 and DRM_MODE_ROTATE_270 on
+all planes, while dcp_plane_assign_pipe() and dcp_plane_atomic_check()
+accept 90/270 rotation on DMA pipes, linear modifiers, and arbitrary formats
+and heights.  On DPU hardware (see dpu_plane_check_inline_rotation()),
+inline 90/270 rotation requires a VIG pipe with inline rotation support, a
+UBWC modifier, a supported format, and a height limit; accepting unsupported
+configurations during TEST_ONLY prevents compositors from falling back to
+GPU composition.
+
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_plane_state.h b/drivers/gpu/drm/=
+msm/dcp/dcp_plane_state.h
+> new file mode 100644
+> index 0000000000000..aafa93cb69b95
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_plane_state.h
+
+[ ... ]
+
+> +struct dcp_plane_state {
+> +	struct drm_plane_state base;
+> +
+> +	u64 fetch_bw;
+> +	u64 clk;
+> +
+> +	u8     prop_pkt[DCP_PLANE_PROP_PKT_MAX_SIZE];
+> +	size_t prop_pkt_size;
+> +	u32 prop_pkt_id;
+
+[Severity: Low]
+Does prop_pkt need to live inside struct dcp_plane_state?
+
+pstate->prop_pkt is only built and immediately copied into a dcp_hfi_buf in
+dcp_plane_submit_update(), never read again.  Embedding 512 bytes in every
+plane state pushes struct dcp_plane_state from kmalloc-256 to kmalloc-1024,
+forces kzalloc_obj() to zero it on every plane duplicate, and adds an extra
+copy on top of the oversized 512-byte stack payload array (for a fixed
+252-byte payload) in dcp_plane_build_one_hfi_props_packet().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-jshekhar-d=
+cp-v4-v5-0-a036104d5bbf@oss.qualcomm.com?part=3D13
