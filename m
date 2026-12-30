@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798610867;
-	b=RjmMhLRictIm+Io6vKCzo13Df/68zkBV47ygUvaKssjXMY0VvehMlZKYApOl7eIkbLsj
-	 5vZqzOD0HK51DedKzlZ6wTIaO1W3/HgAjbLl+0K5yS5H5W0GCDQi9g4ndX8YOy64D5Heo
-	 xxaHyymMtZpOo7dtI1EM7HIEBhwjbtxbi8aUO0/dMfrtG0QLy1YleNDDR37nJhlC5s0oG
-	 DmOjCmEzfg9PsoVYsFRasQUiZ4OTKeQHCIMLw8uIDFYtAMwjdo/7Z6pGQ6CP55b+/g23q
-	 SIMCHxVShIPlRsKPfXSuGsdlJ6qGiJ1jwjm6b3/5tR/WRksySCbw+Y3/43rBEgcdJgg==
+	t=1798611175;
+	b=eRThPifA7wL8cgbVJXWd7yB59lbjcrErudq3JTP52xZPU02VOtCn5CPK9HH/DI885V+1
+	 0Q6y2ZOXAlO8MN/4iz4oWhJw4fx5n97s5V3bP0/+iMHMLtkWTU4ZAsvrgiz5szRng4F+l
+	 CfozWBJWqf4UcfMSS1rd9kKXRl68FCCBb8xjGF5SKA3zIlNW8YTvLdrNR40plDjVQe6Dl
+	 R7D/d7XMNDEaqkzHxMt5oXMy6IHh4T7vKDjS7qvChMH+KSdhECC86YwxYlQTdnVreA4+L
+	 y1qQfEpw8IVPwSOZeY2GfT8QCxcnhH+3dD1rMIKZFhhrRyUfWVZMHc3V5oJXZu1u/gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798610867;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nsggerBxK3gK+F9SqZ4VxVMAVydwRC56wNm9KAyn8Ks=;
-	b=4frnouyyfcFxpSMU5cDJXvhFlHOulqRmdw9PGbf/a3Sk8owABn8mJqMi9GXiSRjXHhtK
-	 6shnr4llMg7ZeOaNuNiC2TdtgvkXceLO9HxJERlsPWtCQrDbxK3N2mEzIQ4XbqrEN26zG
-	 2N0rxiBI+PR8SFkyghUDtx4XZ6OoW1ArD2d+1HyS1UJF3xS4MSSE0lruyMyVuGMPq87Vk
-	 1ReCv58F97rDAzN66zwXpa012ulf34shfjd0Ht/hoiBHD7S6MIv5TeO8z4+G/WKJZ3LpL
-	 zO0MiWrBgI2jfrxPjyUQfbpmerlhp4iDdcKhyRNc+sB+uUO9T/L5H94gGe90QwCjmwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798611175;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Kms+bAI8koXsmOz3G2vkPF0Lkn5LJBgScDToK9BVsHI=;
+	b=1Lo9YIL/v+kLyAIGnzbR9Daierp2Jqsoc7aUfCqht4VCj4KJ8TtrHwdkCc7715rhWTVi
+	 raEZpX6V6JU+h8zug0tmcr88BoJKcbCXaR6wg7zCLjq8rEhrRwGIAizsG5xpAwkC8yVIH
+	 tRDZmyq3sMzSbz2jDODSq5NASrlU4F3RpgA0/tTMLz9oLI9L/5zlnNgEWeK9+EPMs+NOO
+	 jAjXalBNDX33YM+UytZL9c3XDHw4H+HS70ImRm9V5LfgF9vZuO4Fju+gY8bb3qz9glyI7
+	 WPowU9kFWuGHcBAL9RvRuBYlGT2LgBfmcl4DijInGDJPi0YxM802orsrIFy13/9oKWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrpYV3zc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="FS4sU/uA";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ceGY9K7c;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 824A0606A31F;
-	Wed, 30 Dec 2026 06:07:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDCD606A335
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:12:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FDCD606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrpYV3zc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB65D1F000DA;
-	Wed, 30 Dec 2026 06:07:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798610867;
-	bh=nsggerBxK3gK+F9SqZ4VxVMAVydwRC56wNm9KAyn8Ks=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UrpYV3zcTXaO9ZYgQHE2KtZmppwPShWUJULT62HQ/LbMAOtJGWgbzc+PEsdNw8oD3
-	 /6WdL6ghgt17N6im5d2BEOHFMDBx3lziwgQkqmRNbmkisPR186VZT/J8qnZ0OwfOqW
-	 /6+Gk+GwkzikKbnV5FZb1RPap9Z1a37Foqygh5+6DQ3d+0Hy0/I44PrtigeyyLioLM
-	 HmeqkePi4FurWu5s2D0sOw5o3X7MZlhHGO5RgWWkviRZv3bxz1By2wGkrgv4DO0ihR
-	 O3MbMKQ7y44vaslFqSyY3BQHQ09hkioTGukW5uYHNDQRqbJ6lchimUWiIEuWfQIHCP
-	 KiGmet5fOmckA==
-Message-ID: <sashiko-outbox-292335@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/4] clk: qcom: Add the Netrani global clock
- controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: SignKirigami <prcups@krgm.moe>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230-netrani-clock-v3-v4-2-d9c833c70099@krgm.moe>
-References: <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe>
- <20261230-netrani-clock-v3-v4-2-d9c833c70099@krgm.moe>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FS4sU/uA;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ceGY9K7c
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTNbAbs2515806
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:12:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=Kms+bAI8koXsmOz3G2vkPF
+	0Lkn5LJBgScDToK9BVsHI=; b=FS4sU/uAD4rDAaLd5DqgwSodhZSjQxSM2VjNVV
+	MaUs7Jl8XQ0ZI/JmVix179EvgW5XIYYb91P50nJqY8Pwqxe1h5ogPonqSvrffivQ
+	ryXvnLLLjGPg72Lj2Sqypu+nmm0kuzIaJMSQAZVdWZhMw3yzVRfeS8dYQMCnMhw0
+	zOKCdAqG5f7HPYukyKRb5CHhwg6SVhljdRRSbRk0GF9N2XJvsIYCoLXWMn8yXMsd
+	lHW74fYoVaaaxlLAWJXv7f2nq7pZjebNCHO7ApGYYmFIlivfiP4fIiCBLPxAhe39
+	YNvJln6QemM8Wvm/qaFTP/xzNZQt96Enb2r/+hEh0wxGdXZg==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjp31k5v-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:12:53 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3bbdf41fc50so7045194a91.3
+        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 22:12:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798611173; x=1799215973; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Kms+bAI8koXsmOz3G2vkPF0Lkn5LJBgScDToK9BVsHI=;
+        b=ceGY9K7ccdYK8K9ZSr86OnchoiRTpD5WnIgmjOz0Re1EhfMXPO7DNtxRcwXVyIgiAY
+         a8OssDBX29q/XuJPb0vViDvma5aX0p1NeI2qe5BeXEk1B0NC1+nxNE/JON6B2B/bF63l
+         Z0i1sEX28eWfNa0EUqpf5ucML78/UCzW6HJ6BxBDyPTPsXZoNMHeOzeIs0p3LUPXtuXk
+         L3NzRuoQduyvXkgyHdwGGoJmdziA6CZr7PLJw9wOe87SPS7eTtYj+Jy4KBgTusqwRiwc
+         x6no4hS7zvchZPonmf2dBMH6c9V7D0/x2+wvtghfC3ej9YZJflsJhe4MZWvO3shiL9Ss
+         kxMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798611173; x=1799215973;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Kms+bAI8koXsmOz3G2vkPF0Lkn5LJBgScDToK9BVsHI=;
+        b=Dq/myXwaAleI01b+nRFKkPlMC3cZ78NyGtyBHvnmgIOhT1eflpxcMdyCeS2qPJ0/TB
+         HMaeP8lJtGWKfYPhpiv5A82Riht6kgQnW1aAkiWmtRDGgFWSlyucU8IriZUqBMVRvHk3
+         y/iz/44tD2Jr4WsC4iw3Rbj+RiNt6Ilq98pcbmSrW2omZ7LtM5RL0ELsSJFEpmkNP7zq
+         Df+vpbpTTJzanT6GZEyK66nLgRC2/BoYvwWbf5J8emtsy1tHtZ5VRuwmfrGp/IX3TQ6a
+         szicjVtaTiev0ZMlptYY+0KFoIvcKflnoz6b1maTKKjWpwc04v+l35H8VlhsfeeDGYl9
+         JqGA==
+X-Forwarded-Encrypted: i=1; AL+hErFC8ndSwzFtrZ8HCf2w/sCEJMYGJ9pasZ4oMbYJ+jh3a+IcOHt4r9vafYXWUwpikT7If3WGyCGlAcI8@vger.kernel.org
+X-Gm-Message-State: AB4q+uEkFSYhW86NKY951M3qZg6K6iloVEF5lmLE33Q+TnzhYRnaxQIu
+	Meh/WWB2TMCKP+XwZzQ9+npO9SFkxT6jdH8Pz6UIpLvtj9U9t86R6PTz7/CwqW2MGo+pAEZRB2N
+	E/0s31n2eEKVP17zjrgTgaAjxJFOeOzt/JbU6uzZeInoOW7j8RIPt3G65XOXN7+Tn
+X-Gm-Gg: AZFdTZfJN7XgnMpUPZtXmdQ2UyJDXx1YHPVllGx+/FGsyZT/TNeWhc304JHtR4BGavz
+	d0SEUhRJ+yBeMiLD9jGjCLvGhCfbrFi/KBuDipIKiin/02wEl5eXW297Oz+gaFq5BzZuKfpNLs7
+	64L4jxBC3WIZb/2TCz/tqfbQwKYT/EWtHZlKN/F0HN/JDiAitBWEPhllO1yEEDkBzJeZh9bO64G
+	sgcjEWANp4IcMblc8isuL6YYOyRqpqvCg/cyCyxkMKiB29W864oC/TF30MEhGgcYZUEfrW7MjFu
+	csgbUEincFNIZMttQa+5fL4+KWIcYDS3Og5vTJH0BlyrdRvTquIYTB3nGwq+xJKS87BQ6tw20/m
+	Mw147+n1cUT+et/FaUtdNh6AcC5FCMbW1TeNKZotSdk6KghnqjW7F6hVBZUzisJCRaZGV5aAW1W
+	42t+/O/h69jtFjewFu+3E=
+X-Received: by 2002:a17:90a:d2d0:b0:3bc:ce5b:1f0d with SMTP id 98e67ed59e1d1-3bcce5b2106mr2305331a91.0.1798611172954;
+        Tue, 29 Dec 2026 22:12:52 -0800 (PST)
+X-Received: by 2002:a17:90a:d2d0:b0:3bc:ce5b:1f0d with SMTP id 98e67ed59e1d1-3bcce5b2106mr2305270a91.0.1798611172252;
+        Tue, 29 Dec 2026 22:12:52 -0800 (PST)
+Received: from hu-jshekhar-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm53063060a91.8.2026.12.29.22.12.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 22:12:51 -0800 (PST)
+From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Subject: [PATCH v5 00/25] drm/msm/dcp: Add Qualcomm DCP display support
+Date: Wed, 30 Dec 2026 11:42:34 +0530
+Message-Id: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,121 +115,351 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 06:07:46 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIANKgNGsC/2WPzW6DMBCEXwX5XEe28Q9wyntUOazX6+K0CcQG1
+ Cri3Qukt15WGml2Zr4nK5QTFdZVT5ZpSSUN902Yt4phD/cP4ilsmimhrFRS82vp6bOHzAOOfNF
+ cBDIArnbCItu+xkwxfR+J75eXLrO/Ek57zJ8j02PeqqaXjY0wYb8VdRURxmAtGOObqLzzKqILz
+ oZGmgiIIHTTBiH2HA+FOA63W5q6yrdkyShtDbbWSR+FsLXUQktoYxODUc7F1ku2b+pTmYb8c0A
+ v+pjw4lP/+XZEjmhVHWUgAHEeSjk9Zvjaq0/bYZd1XX8BP/OHHkkBAAA=
+X-Change-ID: 20261214-jshekhar-dcp-v4-0de5aa73706c
+To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+        =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Jean-Philippe Brucker <jpb@kernel.org>,
+        Sumit Semwal <sumits@kernel.org>,
+        =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+        Philipp Stanner <phasta@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>,
+        Saravana Kannan <saravanak@kernel.org>,
+        Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
+        virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+        iommu@lists.linux.dev,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798611161; l=12102;
+ i=jayant.shekhar@oss.qualcomm.com; s=20260925; h=from:subject:message-id;
+ bh=TkQ/lKIpylYwURY4JJKN38dOAieT5HXAukMTrCsXdOc=;
+ b=byV6fyYWG5m3KduBjXSZAzB0xzmY1JasneD3UimY9moVmqWPRFbtlMx//5gYrTqRGD+Q2vfHz
+ al+nFkUgkgpCB0e8B6Nhg9RNS4haPS91GtEU+v9dcAt5wCUMfzEE/sl
+X-Developer-Key: i=jayant.shekhar@oss.qualcomm.com; a=ed25519;
+ pk=saYTwtCCpug4b0Hz0jHFoATgDtdhFVicwMzDJo2z5ZE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfX26jw0UjmAV7X
+ XY5QEcssccadWsGAnAlOG9hU3pcWrk6F6Hvfb02Bf47GaB8UJg1yCIOSe46+lDrkyO7pBmh9rsz
+ wnrBqF2UVZGaHCOMMuGB5RH50kKyoNOBBqcOP553QcSdzcUCAjt2pssXcy6FFq8PPvyYTKxiAIk
+ yRfnqVd5EQ9fWPqeklgJWUwnn31mGNaUPLSCCsknnw0UQjEU6RWGh4hnyqMEkt/GOHvvk3e392M
+ xiMDycvvLuoK4KZl5Y9S/s39khLZI+9UFxYPNjSRHuNcNU82qrB3QqtpnaKtJjFLrML0JrqX+0N
+ Y1ewD8d9qmY2PK/+6Lu2dYZvAYKBVUHqC6qC2cFILFz9dnQRwyAPIqZq8Vj+qBHRRlCnZKcCUvz
+ KKG8xrVD2U6hK0Gla1UIjEfvwamTANd/jHIgZfqTwpKUz1F9Wbb1EfskVbQT/u34H3qoLpV3oib
+ OTFTB1xsjGRR/+XqtZw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfXyHLyRD8PvSSr
+ IQgThRPCMiZA+snBgOJTjSWZmHtZOBT9bkA7rW9OcOvqhJ+HjccLCKEZeWA4O5r3p3B/iVsRoWe
+ p4KRRB6KPjODQ5HeGdV0kjpP4MW/jCY=
+X-Proofpoint-ORIG-GUID: 3kw_xe8Wq6kzN0-tuqJjJpPdJQbNmkkf
+X-Proofpoint-GUID: 3kw_xe8Wq6kzN0-tuqJjJpPdJQbNmkkf
+X-Authority-Analysis: v=2.4 cv=PuQG/AM3 c=1 sm=1 tr=0 ts=6b34a0e5 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=bC-a23v3AAAA:8 a=20KFwNOVAAAA:8
+ a=pGLkceISAAAA:8 a=SRrdq9N9AAAA:8 a=tVI0ZWmoAAAA:8 a=QyXUC8HyAAAA:8
+ a=zd2uoN0lAAAA:8 a=tA7aZXjiAAAA:8 a=7CQSdrXTAAAA:8 a=hD80L64hAAAA:8
+ a=e5mUnYsNAAAA:8 a=KKAkSRfTAAAA:8 a=MkOu3c_ptsTcjno7gIIA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22 a=FO4_E8m0qiDe52t0p3_H:22
+ a=-BPWgnxRz2uhmvdm1NTO:22 a=kIIFJ0VLUOy1gFZzwZHL:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+ a=Vxmtnl_E_bksehYqCbjh:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 lowpriorityscore=0 impostorscore=0 adultscore=0
+ priorityscore=1501 phishscore=0 bulkscore=0 clxscore=1015 suspectscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612300024
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] clk: qcom: gcc-netrani: asymmetric QUPv3 SE5 div and QSPI0
-  offsets
-- [Medium] clk: qcom: gcc-netrani: wrong BRANCH_HALT check on clkref_en
-  clocks
-- [Medium] clk: qcom: gcc-netrani: NULL deref on rebind without
-  suppress_bind_attrs
---
+On Qualcomm platforms using the Display Co-Processor (DCP), firmware owns
+and programs the display hardware. Linux cannot directly access the display
+controller, DSI controller or PHY, display clocks, or pipeline registers.
 
-commit 4348051a6dd1413635cce252e34fb245c3cb60f3
-Author: SignKirigami <prcups@krgm.moe>
+This series adds a DCP display-function driver as an MSM DRM/KMS backend.
+It discovers display capabilities through HFI over VirtIO and translates
+DRM atomic operations into firmware commands, while preserving the existing
+MSM DRM device and userspace interfaces.
 
-clk: qcom: Add the Netrani global clock controller
+The series adds:
 
-This commit adds the Global Clock Controller (GCC) driver for Qualcomm
-Netrani, providing clocks, reset controls, and power domains for peripherals
-including QUP, PCIe, USB, and UFS.
+- HFI protocol definitions, packet helpers, command and response handling,
+  capability discovery, and asynchronous display-event processing.
+- DRM planes, CRTCs, an encoder, a DSI host and bridge, and KMS integration
+  for firmware-owned display resources.
+- HFI-based DSI mode validation, display power and session management,
+  bridge configuration, and DCS transfers.
+- A DCP VirtIO function driver that carries HFI traffic over VirtIO queues
+  and handles the display function's DMA and IOMMU requirements.
+- A DCP IPCC notification driver that wakes firmware before registering
+  the VirtIO-MMIO child and coordinates notifications across suspend and
+  resume.
+- Device-tree bindings and Hawi device-tree support for the DCP display
+  function, framebuffer IOMMU context, and DSI connections.
 
-> diff --git a/drivers/clk/qcom/gcc-netrani.c b/drivers/clk/qcom/gcc-netran=
-i.c
-> new file mode 100644
-> index 0000000000000..93645c3e6d3a0
-> --- /dev/null
-> +++ b/drivers/clk/qcom/gcc-netrani.c
-> @@ -0,0 +1,2764 @@
+The series uses generic virtio-mmio instead of a separate
+Qualcomm-specific host-transport series. The DCP platform driver initializes
+IPCC, sends the wake notification before registering the VirtIO-MMIO child,
+and coordinates notifications across suspend and resume. The DCP function
+driver initializes HFI, discovers firmware resources, and registers the
+display backend with MSM DRM.
 
-[ ... ]
+DCP is integrated as an MSM KMS backend rather than a separate DRM device.
+Firmware reports the available display resources and owns the display
+pipeline. Linux retains standard DRM/KMS atomic, framebuffer, bridge, and
+event handling. Firmware delivers display events over HFI, so the display
+backend does not require a host-visible display IRQ.
 
-> +static struct clk_branch gcc_eusb3_0_clkref_en =3D {
-> +	.halt_reg =3D 0x9c00c,
-> +	.halt_check =3D BRANCH_HALT,
-> +	.clkr =3D {
-> +		.enable_reg =3D 0x9c00c,
-> +		.enable_mask =3D BIT(0),
-> +		.hw.init =3D &(const struct clk_init_data) {
-> +			.name =3D "gcc_eusb3_0_clkref_en",
-> +			.ops =3D &clk_branch2_ops,
-> +		},
-> +	},
-> +};
+The initial implementation supports the DSI output described below.
+Split-pipe, multirect, cursor-pipe, partial-update, DisplayPort, and
+writeback support are deferred.
 
-[Severity: Medium]
-Should gcc_eusb3_0_clkref_en and the other four *_clkref_en clocks
-(gcc_pcie_0_clkref_en, gcc_ufs_0_clkref_en, gcc_ufs_pad_clkref_en, and
-gcc_usb3_0_clkref_en) use BRANCH_HALT_DELAY instead of BRANCH_HALT?
+Testing/Validation:
+ - Platform: Qualcomm Hawi MTP with an NT37801 DSC command-mode panel:
+ - Display console screen comes up after kernel boots.
+ - Panel initialization and DCS transfers complete successfully.
+ - Suspend/resume works.
+ - modetest -M msm-kms -s 36:#0 -v runs at 120 fps.
 
-These 1-bit CLKREF_EN registers lack BIT(31) halt status, and the
-register-compatible gcc-sm4450.c uses BRANCH_HALT_DELAY at the same 0x9c0xx
-offsets.  With BRANCH_HALT, disabling one during suspend or unbind makes
-clk_branch_wait() spin 200 us and WARN("... status stuck at 'on'").
+Device-tree topology
+====================
 
-[ ... ]
+qcom,dcp-power (IPCC mailbox and notification IRQ)
+  └── virtio@N (virtio,mmio)
+        └── display-subsystem (virtio,device34)
+              ├── framebuffer IOMMU context
+              ├── port@N ──────────────────> downstream display endpoint
+              └── dsi@N ───────────────────> DSI peripheral
 
-> +static struct clk_regmap_div gcc_qupv3_wrap0_s5_div_clk_src =3D {
-> +	.reg =3D 0x2774c,
-> +	.shift =3D 0,
-> +	.width =3D 4,
+The INTF graph endpoint connects directly to the downstream display
+endpoint. Firmware-internal paths, including the INTF-to-DSI connection,
+are discovered and managed by firmware rather than described in DT.
 
-[ ... ]
+Runtime architecture
+====================
 
-> +static struct clk_branch gcc_qupv3_wrap0_qspi0_clk =3D {
-> +	.halt_reg =3D 0x27744,
-> +	.halt_check =3D BRANCH_HALT_VOTED,
+Linux DRM/KMS
+  └── MSM DCP KMS backend
+        ├── planes, CRTCs, encoder, and DSI bridge
+        └── HFI command and event handling
+              │
+              │ VirtIO queues
+              ▼
+        VirtIO core / DCP function driver
+              │
+              ▼
+        generic virtio-mmio device
+              │
+              ▼
+        DCP firmware
+          ├── display pipeline and resources
+          ├── DSI controller and PHY
+          └── display clocks
 
-[ ... ]
+Probe and initialization
+========================
 
-> +static struct clk_regmap_div gcc_qupv3_wrap1_s5_div_clk_src =3D {
-> +	.reg =3D 0x28744,
-> +	.shift =3D 0,
-> +	.width =3D 4,
+DCP IPCC driver initializes the mailbox and notification IRQ
+  │
+  ▼
+Send the wake notification and wait for its acknowledgment
+  │
+  ▼
+Register the VirtIO-MMIO child
+  │
+  ▼
+VirtIO core binds the DCP function driver
+  │
+  ▼
+Initialize HFI queues, send DEVICE_INIT, and query capabilities
+  │
+  ▼
+Register the MSM DRM/KMS backend
 
-[ ... ]
+The VPU IOMMU series provides IOVA handling required for firmware-visible
+DMA mappings:
+https://lore.kernel.org/all/20260926-vpu_iommu_iova_handling-v5-4-0322ca5dc10c@oss.qualcomm.com/
 
-> +static struct clk_branch gcc_qupv3_wrap1_qspi0_clk =3D {
-> +	.halt_reg =3D 0x28748,
-> +	.halt_check =3D BRANCH_HALT_VOTED,
+Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+---
+Changes in v5:
+- Removed the DCP genpd provider. (Krzysztof)
+- Updated DCP mailbox/IRQ routing and drop interrupt-names. (Krzysztof)
+- Described iommu-ranges as a uint32-matrix in the VirtIO-MMIO binding. (Krzysztof)
+- Fix Sashiko comments
 
-[Severity: Medium]
-Are the register offsets for the QUPv3 wrapper 0 and wrapper 1 SE5 dividers
-and QSPI0 branch clocks swapped or misaligned?
+Link to v4:
+https://patch.msgid.link/20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com/
 
-Every other register in wrapper 0 (0x27000) and wrapper 1 (0x28000) is
-symmetric with a +0x1000 stride.  Here, wrapper 0 puts qspi0_clk at +0x744
-and s5_div_clk_src at +0x74c, while wrapper 1 reverses them with
-s5_div_clk_src at +0x744 and qspi0_clk at +0x748.
+Link to v3:
+https://lore.kernel.org/all/20261126-jshekhar-v3-dcp-v3-0-f1e9d7505039@oss.qualcomm.com/
 
-Sibling QUPv3 drivers (gcc-halliday.c and gcc-sc8280xp.c) place qspi0_clk
-symmetrically 4 bytes before the SE divider.  On the misconfigured wrapper,
-enabling or disabling qspi0_clk polls CBCR_CLK_OFF on the wrong register, a=
-nd
-rate queries on s5_div_clk_src read a CBCR or wrong register as the divider.
+Link to v2:
+https://lore.kernel.org/dri-devel/20261026-jshekhar-dcp-hlos-v2-0-7cf014efdee1@oss.qualcomm.com/
 
-[ ... ]
+Link to v1:
+https://patch.msgid.link/20261015-jshekhar-drm-msm-dcp-v1-v1-0-48aad0fe4f72@oss.qualcomm.com/
 
-> +static struct platform_driver gcc_netrani_driver =3D {
-> +	.probe =3D gcc_netrani_probe,
-> +	.driver =3D {
-> +		.name =3D "gcc-netrani",
-> +		.of_match_table =3D gcc_netrani_match_table,
-> +	},
-> +};
+To: "Michael S. Tsirkin" <mst@redhat.com>
+To: Jason Wang <jasowangio@gmail.com>
+To: Eugenio Pérez <eperezma@redhat.com>
+To: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+To: Dmitry Baryshkov <lumag@kernel.org>
+To: Abhinav Kumar <abhinav.kumar@linux.dev>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Sean Paul <sean@poorly.run>
+To: Marijn Suijten <marijn.suijten@somainline.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+To: Jean-Philippe Brucker <jpb@kernel.org>
+To: Sumit Semwal <sumits@kernel.org>
+To: Christian König <christian.koenig@amd.com>
+To: Philipp Stanner <phasta@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: "Joerg Roedel (AMD)" <joro@8bytes.org>
+To: Will Deacon <will@kernel.org>
+To: Robin Murphy <robin.murphy@arm.com>
+To: Saravana Kannan <saravanak@kernel.org>
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: virtualization@lists.linux.dev
+Cc: linux-arm-msm@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: freedreno@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linaro-mm-sig@lists.linaro.org
+Cc: iommu@lists.linux.dev
 
-[Severity: Medium]
-Can unbinding and rebinding gcc-netrani via sysfs cause a NULL pointer
-dereference?
+---
+Jayant Shekhar (25):
+      virtio: Add vendor-specific device ID
+      dt-bindings: virtio: mmio: add iommu-ranges
+      dt-bindings: display: msm: Add Qualcomm DCP
+      drm/msm/dcp: Add HFI packet helpers
+      drm/msm/dcp: Add HFI device definitions
+      drm/msm/dcp: Add HFI display definitions
+      drm/msm/dcp: Add HFI panel definitions
+      drm/msm/dcp: Add HFI VirtIO transport
+      drm/msm/dcp: Handle asynchronous HFI responses
+      drm/msm/dcp: Add generic HFI display commands
+      drm/msm/dcp: Add HFI DSI and panel commands
+      drm/msm/dcp: Add DCP CRTCs
+      drm/msm/dcp: Add DCP planes
+      drm/msm/dcp: Route HFI display events
+      drm/msm/dcp: Add DCP encoder
+      drm/msm/dcp: Add DCP DSI host and panel support
+      drm/msm/dcp: Integrate the DSI bridge with KMS
+      drm/msm/dcp: Register DCP display pipeline
+      drm/msm: Export GPU component matching helper
+      drm/msm: Factor DRM private data devres registration
+      drm/msm/dcp: Add DCP IPCC power notification driver
+      drm/msm/dcp: Add DCP VirtIO driver
+      drm/msm: Support KMS backends without a display IRQ
+      drm/msm: Register the DCP backend
+      arm64: dts: qcom: hawi: Add DCP support
 
-gcc_netrani_clocks[] holds file-scoped static clk_regmap structs, and
-__clk_register() clears hw->init to NULL on first probe.  Without
-.suppress_bind_attrs =3D true, rebinding via sysfs re-enters __clk_register=
-()
-with hw->init =3D=3D NULL and dereferences init->name.
+ .../bindings/display/msm/qcom,dcp-power.yaml       |   96 ++
+ .../devicetree/bindings/display/msm/qcom,dcp.yaml  |  177 +++
+ Documentation/devicetree/bindings/virtio/mmio.yaml |    8 +
+ arch/arm64/boot/dts/qcom/hawi-mtp.dts              |  108 ++
+ arch/arm64/boot/dts/qcom/hawi.dtsi                 |   52 +
+ drivers/gpu/drm/msm/Kconfig                        |   25 +
+ drivers/gpu/drm/msm/Makefile                       |   21 +
+ drivers/gpu/drm/msm/dcp/dcp_crtc.c                 |  818 +++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_crtc.h                 |   87 ++
+ drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c              |  791 +++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h              |   62 +
+ drivers/gpu/drm/msm/dcp/dcp_drv.c                  |  216 ++++
+ drivers/gpu/drm/msm/dcp/dcp_drv.h                  |   46 +
+ drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.c           | 1042 +++++++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.h           |   75 ++
+ drivers/gpu/drm/msm/dcp/dcp_dsi_config.h           |   72 ++
+ drivers/gpu/drm/msm/dcp/dcp_encoder.c              |   29 +
+ drivers/gpu/drm/msm/dcp/dcp_encoder.h              |   16 +
+ drivers/gpu/drm/msm/dcp/dcp_hfi.h                  |  264 +++++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_core.c             | 1231 ++++++++++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_crtc.c             |  178 +++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_dsi.c              |  166 +++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_dsi_config.c       |  629 ++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_encoder.c          |   60 +
+ drivers/gpu/drm/msm/dcp/dcp_hfi_kms.c              |  348 ++++++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_plane.c            |   44 +
+ drivers/gpu/drm/msm/dcp/dcp_hfi_priv.h             |   47 +
+ drivers/gpu/drm/msm/dcp/dcp_plane.c                | 1125 ++++++++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_plane.h                |   36 +
+ drivers/gpu/drm/msm/dcp/dcp_plane_state.h          |   37 +
+ drivers/gpu/drm/msm/dcp/dcp_power.c                |  300 +++++
+ drivers/gpu/drm/msm/dcp/dcp_power.h                |   16 +
+ drivers/gpu/drm/msm/dcp/dcp_virtio.c               |  339 ++++++
+ drivers/gpu/drm/msm/dcp/dcp_virtio.h               |   12 +
+ drivers/gpu/drm/msm/dcp/hfi/hfi_commands_device.h  |   78 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_commands_display.h |  105 ++
+ .../drm/msm/dcp/hfi/hfi_commands_display_events.h  |   90 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_commands_panel.h   |   27 +
+ drivers/gpu/drm/msm/dcp/hfi/hfi_defs_common.h      |  182 +++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_defs_device.h      |   61 +
+ drivers/gpu/drm/msm/dcp/hfi/hfi_defs_display.h     |  464 ++++++++
+ .../gpu/drm/msm/dcp/hfi/hfi_defs_display_color.h   |  247 ++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_defs_panel.h       |  287 +++++
+ .../gpu/drm/msm/dcp/hfi/hfi_pack_unpack_common.h   |   79 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_packer.c           |  106 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_packer.h           |   65 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_packet.h           |   76 ++
+ .../gpu/drm/msm/dcp/hfi/hfi_properties_device.h    |  102 ++
+ .../gpu/drm/msm/dcp/hfi/hfi_properties_display.h   |  480 ++++++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_properties_panel.h |  198 ++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.c         |  157 +++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.h         |   77 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_utils.c            |   62 +
+ drivers/gpu/drm/msm/dcp/hfi/hfi_utils.h            |   56 +
+ drivers/gpu/drm/msm/msm_drv.c                      |   28 +-
+ drivers/gpu/drm/msm/msm_drv.h                      |   12 +
+ drivers/gpu/drm/msm/msm_kms.c                      |    2 +-
+ include/uapi/linux/virtio_ids.h                    |    1 +
+ 58 files changed, 11607 insertions(+), 8 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261214-jshekhar-dcp-v4-0de5aa73706c
+prerequisite-patch-id: eecfd66a55b8f2b7b2fc7d76d815facca0489d00
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-netrani-cl=
-ock-v3-v4-0-d9c833c70099@krgm.moe?part=3D2
+Best regards,
+--  
+Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+
