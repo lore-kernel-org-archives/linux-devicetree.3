@@ -1,134 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798605071;
-	b=STmQXT5JL4eZu03k80Y3U7tH/5KTNxD35GHhT84xv1pYESfnGlq0w8HAUgLdtBC9VZRI
-	 lFbvvgTdjnyE38nPWPBMkRTv08Tr72kce3Zf/ZVZLXWTj5d/DnzASkSsJIMSg+b29ilPq
-	 6ZJHktYf76At7z/HEk1bAGtdYGrsdVDtnH92dJlNmHZw10rCW3pMZ5WDeBL4kDpGVujSp
-	 VXVJr7pGTS2HrhL2/Nb8N6B9NJON144ycZkbg/dUrhwzDgqLF3LH/n8Lski65PMNWbCFL
-	 rMZtwTUuffdGvPTy+uatVMU3PvnvqylsBcGS4f8AQ6rOnJar1c/vnH2dzEeJwxOQoZw==
+	t=1798605366;
+	b=Tl2VfgVlVFhuePh0jnBkK72IBm2+EO4j+hVuHoOpFAveqXuIptHI99qIL5OJUFPa9JYq
+	 wS5bTxPmcPuGr53V+aXj/qZQaUbhtz5TmPoizN8Yf4DbGAFrlX8aEEeUK9dCJ81OJEpCg
+	 Ya7uL0jX0JTXRszl8UEQ1AINQ/Q65N8O3sl55Hi6plgnLRCHaRcbFLn7ZdrcJnIPUmkIg
+	 sFleCQeunJe4NgGeAJ8+W3oTYq+GyYL9RDDhqXnFJ5cnOlomvDpMgpF5qdeFrLqLHduHM
+	 IC75WaoKXW8qnLAtY3upYEr3V3e9pSnCTC0f+nNCt1Zg9QxP7NaF0H/uq6HzgWYgiLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798605071;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=psUEezRQ1/f18hyleUsYShxW4EWgeoBbFhLjOCQDabg=;
-	b=RoeUDB4T3S4vKXj1hT9dsgd++VRg+gecVULEnlqtUYaHKTFy0zik8kuvvC+mAvXXNGpw
-	 7CL+TFjpI51uBTtNb1u6Izu82ffsKyPT4MlMzuUjV2cI1g98cX3sG2hsVDUmSqC2tC9XU
-	 Jpbd+3+5oz7X079CkPmbwlwuTtHNd9n5HCseI7D+5XpTswMYpv740q4WLarxf/C+IhXbH
-	 mrEBfXExBG1XMmECpVBgK5JdnSaAzZYYBEVvGxrO80k9/+tNQJPbb9Lab0CfF/yciCNUf
-	 yfC5+mFWYH03ipKdJeDx2aT0jouc1u3rwUQk9erJupeN8V+Bh4Wmm2UdiUD/L4tIQyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798605366;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=chce/QdXiXR+633sJVZ9Y3qfTyHiAC8tKYN3UbDtVQw=;
+	b=oMGiqNYEONR7JUEmCPo6vAKSnA1DwDrhwoAP1mkFNI3ahPaKjgL8LxbfQ2dR8Bhctf4h
+	 o/i7aFEtDzBPH3TtOtwBPVNFBb7fqihvIa925z9yuAWCSyVd+kfRKGhTXOTA3enPT/Y0b
+	 C9idcsNZbF5/dbmwSxtI4G0ftcy5P8W004YYQQF58qn2hd0Xys0qbj5/exnXFRNXuHY47
+	 C1JxOCkJb2VcJryzYwvDiSTMGm4cjxZZNZprW/HJQj9m4JGkuIaM1e120BoOFspqMST0e
+	 Uv43fDWwjY+Z9pgcwMtOm3a8vFYQrvEDJjMGkxE9yATheMJcmqQ53r2GG9IWWYYmTGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gahingwoo.com;
-	spf=pass smtp.mailfrom=gahingwoo.com;
-	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=abYpzP71;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Px527S6J;
-	arc=none smtp.remote-ip=202.12.124.145
-Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6iiNgne;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18652606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 04:31:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18652606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B95A606A31F
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 04:36:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=abYpzP71;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Px527S6J
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailfout.stl.internal (Postfix) with ESMTP id 9F5EE1D0015C
-	for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 23:31:09 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-11.internal (MEProxy); Tue, 29 Dec 2026 23:31:09 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1798605067; x=
-	1798691467; bh=psUEezRQ1/f18hyleUsYShxW4EWgeoBbFhLjOCQDabg=; b=a
-	bYpzP717hAvzHz7/lqa2dp5CIGRRieMLVU43LqVf7eGS5pVKmaOCVC/lffp6bES/
-	Q6wQExL9MRZarPWhRrSZfdxYoR9ievBJXV1tiOAqGa7yi7wJzPYQJGjduwv5AZdP
-	CfWfCle7kJkACjhvuwBOnF40aAykS6oANA9hzc20lvXqKrrd6M7kWlvtv9lzHbD9
-	R8YiXGijopQTCCEECvzJtlAphERhDwm5VIbvSuoSEWzLrBmoOmhH29SNZkWz9A9W
-	k29kN6VMnkq8w0A/56d54CEt/DDyCQlmBZnlAP0YLLF8wXb/RUMEHyzp059r+uKG
-	9WJL6Csh4U60axVrD8QEw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798605067; x=1798691467; bh=p
-	sUEezRQ1/f18hyleUsYShxW4EWgeoBbFhLjOCQDabg=; b=Px527S6JVujuzrlOn
-	u3fOwKaJCl8ii7YjkHlcuoEtrNPon8DVbVENgzycXF2DKMkJSnEGSObP+gQ81y1i
-	D+iWd3XJeS2cNE5lhlo1flhC+cv7VJG6Cmr09uNK+wfRoc90qTik2mNMsP/rTdqE
-	8OVu5Cr5jpBxknalEVDnKzT1huj08H0DmOtFdH5FKYlfTzzO6BsBSYey7n9ynQI/
-	noWTbTpqvalBg3Oh4iiR2e7IBVx+EUaB3jbtKBD4Meh0i0Wet7RjJlj9Sz2IemVS
-	DyzA/SvQlih1hThtevzfOk7kXcQMi4wsFra3zw1VlYSd65EGTHVcH/mRtZbIPGjf
-	8qhQQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798605067; d=gahingwoo.com;
-	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:FzDvkV6+XrMY2qcRlCxvCVGp+hY37hcMviAzLLtj+eWjKW+
-	Dh2Db1XZkB1D+ShNYSBsJ1O5yoztKWDpmB7xFWKZiR1pUn2fXii59azPvcIgL3WI
-	e+SF5sW/ys/IebO5oT2aYReNWflAWJqA4dQzMtso+KoA6pesv55XUfzLxNvHX53X
-	RCoBl2IN1rF0Jgojo0RPtgqQjLSq2DhHgrlcARHuXibRWl2zc/eqDO7zjwzHgRgd
-	QMLypm7H68XqME4jCmg7HD2j73a4WLgTvfD5R6SPim10nCbKP0dOSPO51RzFF3d6
-	UBqbI6XL8PDfh/9O1SnZ4QrLnhVioYA4j5OrO+A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:CSunkEwEIe17sbgKmLBpif6IUH+0+F2T8/tp3RyavGI=:pboVbRT8zoqTTERdY74ZizN7iu1M1DXpNuN3Os6H2EE=;
-X-ME-Sender: <xms:C4k0az-dnGpywArWO309wD3Zt180ww1xrIaNJPwBG6oaw5I6vc_R1A>
-    <xme:C4k0a6Zmr9RqLZa3SQspdfdkm-1paZLbRF9mfPTRazspnrQdGB-miy0i3GV20wiBb
-    7dKZf4WftfXvG7ZFJTdqsvTSHhvXted4MyCOyLoizj-YYfPBf1g0Gkr>
-X-ME-Received: <xmr:C4k0a3qLr8bg0R288FBDs_wIAhkhuKZdhI92am-h30JI5etqZUCI7AGCZ5Mjplal-h6NuPLl9wSSmmKvJR_L84x8Pfs3oE6Id8eG8_ltSQ>
-X-ME-Proxy-Cause: dmFkZTFfzxTLvyWk8itE7j6MFmtjysQAltcBCbS4C8O0I/oCnrqgZw0krlXTMvC2JT1xRX
-    gkaFpk4HwvP4enGm03uJQ/h9cTHdBFaEl36/az1rItzzkZ6SQv+ijF4nNxgk//5mn7M4YH
-    w50Hwb2UjEDTKP808gWuRLxp4v+ns32hS/vjjg9l9BhRbiQWbnMiGezDV+AuWXQi73H1bv
-    GpO5jtYmFB2TjKbF6rx247mmCgSIZK8BDfXzI+5xHJIvHqVkC3OWY9BYU6ul3N6q1/YaFS
-    ZdQp4jGCUEOU5rabFGKy7JfAxeebHM3Vsbw7t7Wgey/nCg5pLIvOWV7g6cf5c5zUqG2GOK
-    zegR0jCPA9csiscrLllZHL0Dj2Vd16zSYBPL+s1Sw9ornLcVGtkpEF1dS+1JutjC3P+o9Y
-    mtgJL2+En8vYWiJLD9xxXB/9w3ztZeoE80BbTvqBxrTbxRxFw9wV21FAb7Z26etoN2v8cc
-    587f/jdpkmOVEeD+xZKvnKcV9pdCbjvhbNMwYdG6dW3rt/bktbALmIuyCpQTfwKT2Cishp
-    P69Y0kh9fxY2UE3i5ddKCi0T98KJNI7xrQ5K5OT+dAnGNFj0lf7AIsu/x9Ufsp/acC2kcz
-    uF70oMqF1WrNw2zMqKt61YbXEfZXkoftd+bSF9e9UDylhMhC07jhna/A46ww
-X-ME-Proxy: <xmx:C4k0a6aark3ZhgO6M_-Umh6seOAFXD00ruggVQ2UZrGWtmoK7dviXA>
-    <xmx:C4k0ay4c8MG-FC9vCtRM8MyPEvPixQdCBlk1uwffmfq3X2scaQ_bGg>
-    <xmx:C4k0a9TqD40WbM2Yeo3NLGd_Q8rCOfUM3Ozih1WWGbrY3bis2p9Dig>
-    <xmx:C4k0a6sz6EtOLjrIidgoIokqNpUov9cu8M6Q8ldjYQRj8k7DYRs6gQ>
-    <xmx:C4k0a9clPPMa6OMY9fPRY3nFRChAICtV1R7-FVjpzkU5QAy6vud5DgC8>
-Feedback-ID: i7a5e4b5f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 29 Dec 2026 23:31:03 -0500 (EST)
-From: Jiaxing Hu <gahing@gahingwoo.com>
-To: Heiko Stuebner <heiko@sntech.de>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Robin Murphy <robin.murphy@arm.com>,
-	Igor Velkov <iav@iav.lv>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	iommu@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] arm64: dts: rockchip: add the missing clock of the RK3576 vdec IOMMU
-Date: Wed, 30 Dec 2026 17:30:30 +1300
-Message-ID: <20261230043030.3150867-2-gahing@gahingwoo.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230043030.3150867-1-gahing@gahingwoo.com>
-References: <20261230043030.3150867-1-gahing@gahingwoo.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6iiNgne
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E3321F000D9;
+	Wed, 30 Dec 2026 04:36:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798605365;
+	bh=chce/QdXiXR+633sJVZ9Y3qfTyHiAC8tKYN3UbDtVQw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=g6iiNgneIUVEx1tBcnCSTf4/R64ObZipo93xy4OzTL6gS6nLW1kZg/zz4Aww/6pR3
+	 K2FOVjQAWWz4U0dUFWxceImZvP7QNPaRsv/3g4Bs2XsaD8Lls1N/TzzChb+1/wuVp6
+	 LP7GsJK6SYTydAIPiTPnHuCRhIEPWdMoh72wcPWWafPOWBjzCIFwOlk5yWI1EkTffY
+	 ffuIr9wYzzy3kHho4idbg0M0rwkbEY/PrUat0sxoT5umq5tOWTssis6K3ClcFpy+8P
+	 41qByj2tZA44cjKf4AhfNGKMs7UnCNldZgWq9Mu8jfCdAX+kUQs1uxCbvs2NK9dswp
+	 KMZGE7qazxykg==
+Message-ID: <sashiko-outbox-292295@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] iio: imu: Add initial support for Bosch BMI423
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zhang Zichun" <zichun.zhang.dev@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261230042634.107495-3-zichun.zhang.dev@gmail.com>
+References: <20261230042634.107495-1-zichun.zhang.dev@gmail.com>
+ <20261230042634.107495-3-zichun.zhang.dev@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -138,47 +60,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 04:36:05 +0000
 
-The IOMMU of the video decoder also needs ACLK_RKVDEC_ROOT_BAK. This went
-unnoticed because the rkvdec driver keeps all of its clocks enabled from
-probe. When it leaves them to runtime PM, the board hangs as soon as the
-decoder is suspended after the first decode.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] iio: imu: bmi423: signed int pointers passed to regmap_read()
+--
 
-Fixes: da0de806d8b4 ("arm64: dts: rockchip: Add the vdpu383 Video Decoder on rk3576")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
----
-Reported and discussed here:
-https://lore.kernel.org/all/179606297701.348956.13811482124364500509.b4-ty@collabora.com/
+commit a5260f1a691c1e7825e53ca97cd31819e5b1088e
+Author: Zhang Zichun <zichun.zhang.dev@gmail.com>
 
-"media: rkvdec: Do not keep the clocks enabled from probe" should not reach
-a release or stable before this patch.
+iio: imu: Add initial support for Bosch BMI423
 
-Tested on a TaishanPi 3M with 7.3.11 and that rkvdec patch, only the DTB
-changed:
-- without this patch: hang after the first decode, 2 of 2 boots
-- with it: 60 of 60 decode and idle rounds passed
+This commit adds initial IIO driver support for the Bosch BMI423 6-axis IMU
+over I2C, split into core and I2C modules.  It provides basic accelerometer
+and gyroscope raw readings with fixed scale values.
 
- arch/arm64/boot/dts/rockchip/rk3576.dtsi | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/drivers/iio/imu/bmi423/bmi423_core.c b/drivers/iio/imu/bmi42=
+3/bmi423_core.c
+> new file mode 100644
+> index 0000000000000..f39448b0c1e5c
+> --- /dev/null
+> +++ b/drivers/iio/imu/bmi423/bmi423_core.c
+> @@ -0,0 +1,311 @@
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-index f8bc79ac47ac..9d762b299698 100644
---- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-@@ -1396,8 +1396,9 @@ vdec_mmu: iommu@27b00800 {
- 			compatible = "rockchip,rk3576-iommu", "rockchip,rk3568-iommu";
- 			reg = <0x0 0x27b00800 0x0 0x40>, <0x0 0x27b00900 0x0 0x40>;
- 			interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_HIGH>;
--			clocks = <&cru CLK_RKVDEC_CORE>, <&cru HCLK_RKVDEC>;
--			clock-names = "aclk", "iface";
-+			clocks = <&cru CLK_RKVDEC_CORE>, <&cru HCLK_RKVDEC>,
-+				 <&cru ACLK_RKVDEC_ROOT_BAK>;
-+			clock-names = "aclk", "iface", "aclk_bak";
- 			power-domains = <&power RK3576_PD_VDEC>;
- 			rockchip,disable-mmu-reset;
- 			#iommu-cells = <0>;
--- 
-2.43.0
+[ ... ]
 
+> +static int bmi423_init(struct bmi423_data *data)
+> +{
+> +	int ret, val, chip_id;
+> +	struct device *dev =3D regmap_get_device(data->regmap);
+> +
+> +	ret =3D regmap_read(data->regmap, BMI423_CHIP_ID_REG, &val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	chip_id =3D FIELD_GET(BMI423_CHIP_ID_MASK, val);
+> +	if (chip_id !=3D BMI423_CHIP_ID_VAL)
+> +		dev_info(dev, "Unknown chip id: 0x%04x\n", chip_id);
+
+[ ... ]
+
+> +static int bmi423_configure_imu(struct bmi423_data *data)
+> +{
+> +	int ret, val, error;
+> +	struct device *dev =3D regmap_get_device(data->regmap);
+
+[ ... ]
+
+> +	ret =3D regmap_read(data->regmap, BMI423_ERR_REG, &error);
+
+[Severity: Low]
+Should val, chip_id, and error be declared as unsigned int instead of int?
+
+regmap_read() expects an unsigned int * output parameter, so passing &val
+in bmi423_init() and &error in bmi423_configure_imu() is a pointer
+signedness mismatch.  Using unsigned int also matches the bitfields passed
+to regmap_write() and regmap_update_bits() and the 0x%04x format specifier.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230042634.1074=
+95-1-zichun.zhang.dev@gmail.com?part=3D2
