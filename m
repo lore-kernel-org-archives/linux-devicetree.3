@@ -1,59 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798652392;
-	b=Z5j0ixUv8NUxJrsMsTDPkHD6QZlvDvu6mbj5KfagetfpXwf4fmfVi7NZYkLmmYiSrufu
-	 maL9VE/0rd7qB+UN0HuIqnSD1n+l+BibPdBkb5R7rzB1xTMMAgrlutA9eKiuJIqbbpf+6
-	 q/9vAn4QMj8EuxNzihRXJ1FUh3oMoafqmO/jqVYIqSS4P0kQCnrcMFnILMePEZ0pVZa+2
-	 kcqcNa9SfuNXvNhxgxkFN7TZ186fTjxCaZU1CCHjVkHdCQeaxL4JJU2cjaa9N3i070Oym
-	 kSQsIZsFlCA7NwS/YPvcGCfAlRc+uPr44m35az9or6+cZveAzR+Lj9hYvntTo3PZ/dw==
+	t=1798652539;
+	b=DV+f3hk443EvHo8KFI2U2F7cBVTpd3LeKGmX+bbjASEl7gOd2tmb8LALWnQnWhVLNjPF
+	 zDITB4a8eQkFyfYRzr6nk3/cx441+MXZZsLoMP7gGdOYJaEpiS3Q9m82OVdhJ1zqLupzp
+	 uJM5Q0KOZpNt4sApYirlaNaxgOBqSVfT6Lc0CriizhGe1VwgAC+nTAh18DNsp+8KfJZ6g
+	 xJvwAxoGwEvfjWss/XrybzeB5rDgJKhBMn/G7Hag+GPQxrKNzLlLig/JW9jLMTlCkyq5X
+	 agqzYn5pkqNBK8shqkL8tYNnf0A42XDWsD6p2yGcIc4HNu2PVxJHKO9phskkC6VMRIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652539;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XUjyyqVMwe1PFzlE0FabLNCqipafkhgup2Yg9gUvCA0=;
-	b=bMzyabGHx2qlEACa1vyRo0JN9v5t0l7VWMNQP9kfTZnf97kHjXI9l1Cf8lpSj0KJjClA
-	 P/teqgZrq6LQtpjnwM55/zh78WzFmh2kDEzG4lq2rQ1dr6/2B4W4F2gmGXT9hGCscC3O8
-	 C5GqdIWwJzoE/8sRCTf93SyoqKB+xZVRjw+T0uEx14v3XsV7DGcRsRQI2LKQZMuYcH93y
-	 AY30RuOix4JSuoZTsx2AnyTn216c7Eac2aIklqiKGxdSWk1RC6jNHlg7PA+oBUdfKBGMm
-	 XI14UjARyeFqIz+J+xFJK5+QZYbBZ/S6W74MBAJQZebc6uCpyZ6RDf5MPpi9U8Es3GQ==
+	bh=PawYk/AHpNCt4lfMukVvWSkD30mENHK0Gthuxzr7tIU=;
+	b=xdmnF/WhCuzdBocQP+9UxTc37FAjT/5lAF1gUizE6PIh3FLUFpvBr33qh8vEvlxigaN+
+	 fuUPmyKwiUqjdbrd/T/Vf+h5I4D+vVU2g7KqTusjxLadSO78RLYXGMdCDgXu19eogGjuV
+	 81GyRNmwX1LBn0/X8ZLgVg3tDF2s9n4ofqbwbWiURUnGT1calt1GIJg0f0jIZXwnjRUWH
+	 C5r3ixIihZCISGMMCq4jwrP8P8NBMOyLBU/xYNi+jy79WxEQDpUaCVjfSFsE5ikQs9H61
+	 A6l6MuJ2AZPRyTWKNy9tKuathlRibNlQ0XRmIdh09aj13t9CLHv2M069heeQXjHCxpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojUp+GBL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItiOQ9SY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A84606A697;
-	Wed, 30 Dec 2026 17:39:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 163C5606A31F;
+	Wed, 30 Dec 2026 17:42:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojUp+GBL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DA911F000C2;
-	Wed, 30 Dec 2026 17:39:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItiOQ9SY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41B871F000C2;
+	Wed, 30 Dec 2026 17:42:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798652392;
-	bh=XUjyyqVMwe1PFzlE0FabLNCqipafkhgup2Yg9gUvCA0=;
+	s=k20260515; t=1798652538;
+	bh=PawYk/AHpNCt4lfMukVvWSkD30mENHK0Gthuxzr7tIU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ojUp+GBLVHXqhpELJdEJRgl9kD/MAAfCtiP2TPDzI1DRes+yTSHx6lbYpju7uH5VH
-	 ryEdVV8jY9TyT6z7h5mKCkRxGlDmfHL9bpYrj8cJTUET1vqww+T0Nu0gvZ07xQqVhx
-	 xb2UghVIVaZ08f0D8dMu53zPmveVAAwNcf5fXPhV7BUofGtTUaDr732rBQjNysTLb1
-	 xR7pO0dPAVJEwDBRyq6TpURU9S/EGeTI9PyaI4hs1hZyfKz5gSTz/VXFVzR1Kg49YS
-	 mMMfdpysYtQ7EOHN7dMIDNGTGBI4jTXduukLsRegGcq3gXguqz54zdZ9DdWc3+6gLF
-	 7S9flzIyHoh9A==
-Date: Wed, 30 Dec 2026 11:39:51 -0600
+	b=ItiOQ9SYMOPzOwXLjGw7gKPzIEMYnwMrCbJfie4Oy2SXm2lEZmnQv3kTmh1iVFtGM
+	 LcG6gmcQX7fFP1SsnRj6HOlJqJP23+FLLef5TiVccGO7nW3R2uUTRPUB09Y80X2iZK
+	 5rgb07uaSBiJNrIPh9oPwZ6Ki0Z6Qz68gtwaQmpDDgBHrJP7NSm/1htRFgm439Clc0
+	 TCBab+NH3hzujUJHKiadKofyEl1DY9PRTQnlV/y53DRD5CdFH3N7KZ/5N0c/tOdATG
+	 VU+502DLSTt+fTSmhpwvZkYY+40x/cvhbQf5g8SJ/g9UqnEg+xSuuMXrLmsEUxsUrQ
+	 L6Jo/RB8StJaA==
+Date: Wed, 30 Dec 2026 11:42:17 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Seke Kazuru <kazuruuni@gmail.com>
-Cc: regressions@lists.linux.dev, Mike Rapoport <rppt@kernel.org>,
-	linux-kernel@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>,
-	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
-	liveupdate@lists.linux.dev, Chen Pei <cp0613@linux.alibaba.com>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, linux-mm@kvack.org,
-	Pasha Tatashin <tatashin@kernel.org>
-Subject: Re: [PATCH v2 2/2] of/fdt: warn when KHO data comes without its boot
- memory range
-Message-ID: <179865238866.4194206.1482172358576838861.robh@kernel.org>
-References: <20261229150506.1644-1-kazuruuni@gmail.com>
- <20261229150506.1644-3-kazuruuni@gmail.com>
+To: Pengfei Zhang <zhangfeionline@gmail.com>
+Cc: zhangpengfei16@xiaomi.com, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Saravana Kannan <saravanak@kernel.org>
+Subject: Re: [PATCH v2] of: Fix use after free in __of_update_property_sysfs()
+Message-ID: <179865253522.5571.2767960465796947499.robh@kernel.org>
+References: <20261229152509.GA2223172-robh@kernel.org>
+ <20261229165648.82167-1-zhangfeionline@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,24 +60,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261229150506.1644-3-kazuruuni@gmail.com>
+In-Reply-To: <20261229165648.82167-1-zhangfeionline@gmail.com>
 
 
-On Tue, 29 Dec 2026 17:05:05 +0200, Seke Kazuru wrote:
-> early_init_dt_check_kho() returns before kho_populate() when
-> "linux,kho-bootmem" is missing, so the compatible string is never
-> checked. A v7.3 kernel passes the range as "linux,kho-scratch". On
-> arm64, a kexec from v7.3 then boots as if from a cold boot, and the
-> preserved state is lost without a message.
+On Tue, 29 Dec 2026 11:56:48 -0500, Pengfei Zhang wrote:
+> __of_update_property_sysfs() removes the sysfs file of the old property
+> and adds one for the new property without checking that the node is
+> attached, unlike __of_add_property_sysfs() and
+> __of_remove_property_sysfs().
 > 
-> Print a warning when "linux,kho-fdt" is present and
-> "linux,kho-bootmem" is not.
+> When the node was detached, __of_detach_node_sysfs() has removed the
+> files and freed their names, but the pointers to the names are still
+> set. Updating a property then passes a freed name to kernfs, which
+> prints it in a warning because the directory is gone, and the name is
+> freed a second time:
 > 
-> Signed-off-by: Seke Kazuru <kazuruuni@gmail.com>
+>   BUG: KASAN: slab-use-after-free in string+0x370/0x3d0
+>   Read of size 1 at addr ffff0000c0d8f3e0 by task bash/361
+>   ...
+>    __warn_printk+0x244/0x338
+>    kernfs_remove_by_name_ns+0xd4/0xe0
+>    sysfs_remove_bin_file+0x54/0x88
+>    __of_update_property_sysfs+0x58/0xb8
+>    __of_update_property+0x1c8/0x308
+>    of_update_property+0xb4/0x128
+>   ...
+>   Freed by task 361:
+>   ...
+>    kfree+0x270/0x564
+>    __of_detach_node_sysfs+0xc4/0x13c
+>    __of_detach_node+0x164/0x214
+>    of_detach_node+0xa8/0x108
+> 
+> This was seen on v7.4 on arm64 with a test module that calls
+> of_detach_node() and then of_update_property() on a node. No in-tree
+> caller does that: the overlay and changeset code attach a node before
+> they change its properties.
+> 
+> Remove the file with __of_remove_property_sysfs(), which checks that
+> the node is attached like __of_add_property_sysfs() does. The two also
+> check of_kset, so that __of_update_property_sysfs() does not have to.
+> 
+> Fixes: 75b57ecf9d1d ("of: Make device nodes kobjects so they show up in sysfs")
+> Fixes: d9fc88072332 ("of: fix memory leak related to safe_name()")
+> Suggested-by: Rob Herring (Arm) <robh@kernel.org>
+> Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
 > ---
->  drivers/of/fdt.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
+> v2: reimplemented as Rob suggested [1]. On top of dt/linus, which has
+> patches 2 to 6 of v1.
+> 
+> Until this is applied, of_unittest_update_detached() from "of:
+> unittest: Test of_update_property() on detached node" in dt/linus
+> runs into the bug: kernfs warns, and KASAN or slub_debug report the
+> name that is freed twice.
+> 
+> v1: https://lore.kernel.org/r/20261227145155.70808-2-zhangfeionline@gmail.com
+> [1] https://lore.kernel.org/r/20261229152509.GA2223172-robh@kernel.org
+>  drivers/of/kobj.c | 6 +-----
+>  1 file changed, 1 insertion(+), 5 deletions(-)
 > 
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Applied, thanks!
 
