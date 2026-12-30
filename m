@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620044;
-	b=xHoYC7fX5a14gZta+nlmhxg3mVbh9StW38sdVBvNvFPwcWF6ZWJhRu7alVXPkacQipEz
-	 vMbSZ+zJNSz7aRGssOVEjpt+WwGiWsTA8BkUZO9p9KAy+NEPE3ULkDU24ieeQZ5UA7+6I
-	 9fmYFctvLKTUkKu+5ZEntXLSe8/9xdAqe/PLbba+OTQUIwsDcM07m/+F2rsZpXqHLzZZo
-	 q6EWTUn1206cayoaP1wKO0movevVqkYV+f0itXIZqZOU2T/ksf3QKzSifqqkbCycdUUhX
-	 vwhUzM5CJlcJKeQzP37LxOt7LYcX/pdu5uR47IXuc8Fztnv/s2Sr6QvUMzffJymfmgQ==
+	t=1798620054;
+	b=S9LiWgRpW0NoIqhzTVAMgjMBYLNy01Y28wjRmvFflQpcn3GiMgE756RGW+98IsMm6EPk
+	 /nuHAHSekrT3vW/FW34i/JmSrywIUWJqAsIDvTObO2wuR5lxQ8lSoveAEZGS524EfW+L5
+	 hdswmvraJIJXBQFk6tdQMNS1+oYcQ/9H6R0Wd2K8B8ZMSAZwUTW6EHoNpAkyCLycomgfd
+	 G/1vdgchLatC0kwS38RMGh6nEoFekcW5WPo8ujM0Xr8cIBNuDq/rYjOWCgXYtqNgFkCzs
+	 B7T7M0lJYOqMRV3NtZyR7s+/sP2xAXgEefnEFBsQsKUQXegGGjAuyS3p4CD7Hg0rzNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620044;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=R0A0GIJVZJQ23Gdlav8jTQAu+Yhl9KRGt62ddDp4xtk=;
-	b=lQ7I1q0YCDEfnHP02caWqpavhtO8YoSPfQj6BWCSvzeTS+kod6c9fSziqhJkCCutabEm
-	 SIe4uGhcDxXORheNmeZwkDoBfQQSjplni0mF8aEzZohRs9N6XzGfY24cQITYSLpwhGPxu
-	 WeQRBFIFEdcWQ657NkoZ1ylx4SudT4EvtyOuLB2lKeKyrpVP6sGOO+Q1Ucvo8/l1qcmrl
-	 c6HhBzsih72jPDpTBMb7HNdA+5wYKXMko9EbwaClqPRUpHxkQ0qaFrwcrIo95qXkwgj09
-	 qpVCbCRsJJTgk3VIQt3zurBOAtAWeMjdQHyauB7KwsxkgGlTzCEWGS6N1fMNz6xHyHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620054;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ojakhitNUzAyFexOz+AlaTeoonnQfgJuuzPHrBd8OfA=;
+	b=BIjR//87bVHKdb/TiBrMwfcq/5AUreX38yex5KIpRnq+RHBh1pOzvg3T26mrYRjQrqlM
+	 hm5PqPEnuY5l8YwwMbTADpJ7q9XLFSzJrP78hawfKE79Hw2r5y+YydmpZkstvF2FD7CdP
+	 AamOHBiNj/MsB70Q6xMKrDhKUBsBP9t9AXYbxKUv/76nUKG4VwciCFzv9DhMpL89ZkMAO
+	 51ndJ/zFRfknmRcqNi9HdMGRFxCAIQFkSUCQhpNo6gOlq/1trKgSC0aLtQjvDj/LHJLhL
+	 xDpKYxDKxV9xECVxRTaewgE9KjX+XS3Hbzyz+DIaBaJMrd1DZJg94WsqHnRvnhEVDoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oISBmQFI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEVI0La6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C7F606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 08:40:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DEFB606A31F;
+	Wed, 30 Dec 2026 08:40:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oISBmQFI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 035C01F000DA;
-	Wed, 30 Dec 2026 08:40:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEVI0La6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE00C1F000D9;
+	Wed, 30 Dec 2026 08:40:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798620044;
-	bh=R0A0GIJVZJQ23Gdlav8jTQAu+Yhl9KRGt62ddDp4xtk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oISBmQFI3XFAibMGFkoNaOJDESmEZ2BUQUJh9WbmiqkNPnZrtbvqylttKvzpgb1zg
-	 rQZofxJzAaEh6uctrUhi/6WEYynq55ddbQ3v1aMNAT3z8XMwl7tXRQGXNnnwKQvV1Y
-	 PZgWy0vXhZlL7ljIVe2s2k465fyx3vf6ebAHfT3wCGHfOJdKNGmP8mRR8/hgYS/UrE
-	 CK4lIigQYgJGMhpiiPXr+jH617bNX62A9CghanwG7EQPQ2pGEX/GyvE3LnMjaei431
-	 UMM6B8xkbPF7QJQkCG4feVdO2sMmA0jN74pKNF27Kof1CSg6vW2SgkecL4+ZKC3Sgc
-	 FLbhqO0YyRUAg==
-Message-ID: <sashiko-outbox-292503@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/12] iio: accel: bmi088: support INT1/INT2 interrupt
- pins
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jun Yan" <jerrysteve1101@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230082334.1664618-6-jerrysteve1101@gmail.com>
-References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
- <20261230082334.1664618-6-jerrysteve1101@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798620054;
+	bh=ojakhitNUzAyFexOz+AlaTeoonnQfgJuuzPHrBd8OfA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mEVI0La6JOFXB+BxLMJpB1SNkkWnrAe+51Z/1gMwHdIh0Y82HEqExDpUGfOuf8Av5
+	 nCrOA3efpPEvHTPSqW7bziw9+YjZGKI/X5Te2T5W9Duq1cgWL371TxJ9qNv1wCtMQr
+	 rqmwWFrBzokn6aOTKhI4wpl9yRFaxCvTkhax4rLGA8buoLjAymUUeGyDidswFI1U+6
+	 0U8QTVolnDJO6w/O7ud2NhlzHrLv6IgsNeek6JIAQu6tY4GVrTwxa43Gf6BFco5i7z
+	 /MKQbe/3xr9BKju12e8GcHhTIZRbgxLZT9cTNfgELa8SlB4e/G5m4o7BEQdg/a6AUh
+	 PRoCfif9T2F8w==
+Date: Wed, 30 Dec 2026 09:40:49 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Cheng Li <cheng.li@amlogic.com>
+Cc: vkoul@kernel.org, neil.armstrong@linaro.org, mani@kernel.org, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, khilman@baylibre.com, 
+	jbrunet@baylibre.com, martin.blumenstingl@googlemail.com, 
+	maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, 
+	simona@ffwll.ch, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v3 1/6] dt-bindings: phy: Add bindings for the Amlogic
+ Meson CVBS DAC
+Message-ID: <20261230-imperial-delightful-seal-fef4ff@quoll>
+References: <20261229-cvbs-community-v3-0-04e920cf14ea@amlogic.com>
+ <20261229-cvbs-community-v3-1-04e920cf14ea@amlogic.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,161 +63,82 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 08:40:43 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261229-cvbs-community-v3-1-04e920cf14ea@amlogic.com>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] iio: accel: bmi088: bmi088_accel_config_irq() writes IO_CONF
-  while suspended
-- [Medium] iio: accel: bmi088: bus irq > 0 gate skips named INT2 lookup
-  when slot 0 is empty
-- [Medium] iio: accel: bmi088: bmi088_accel_get_irq() swallows lookup
-  errors and picks INT1
-- [Medium] iio: accel: bmi088: external triggered buffer reads sensor
-  while powered down
---
+On Tue, Dec 29, 2026 at 08:50:34AM +0000, Cheng Li wrote:
+> From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> 
+> Amlogic Meson SoCs embed a Composite Video Baseband Signal DAC. Add the
+> bindings for this IP.
+> 
+> The VDAC clock is part of the VPU clock tree and is currently managed
+> by the DRM CVBS encoder through the VPU node, so this binding does not
+> describe a clock for the PHY.
+> 
+> Also declare the compatible for the S4 SoC, which uses the G12A
+> programming interface, with its registers in a standalone ANACTRL block.
+> 
+> Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> Signed-off-by: Cheng Li <cheng.li@amlogic.com>
 
-commit ccec390e10aea46a65e2534a57f09e81e96cb4bb
-Author: Jun Yan <jerrysteve1101@gmail.com>
+I see half of the issues still not resolved...
 
-iio: accel: bmi088: support INT1/INT2 interrupt pins
-
-This commit adds support for selecting either INT1 or INT2 via
-interrupt-names, defaulting to INT1, and routes the data-ready interrupt
-to the chosen pin.
-
-> diff --git a/drivers/iio/accel/bmi088-accel-core.c b/drivers/iio/accel/bm=
-i088-accel-core.c
-> index ea4c4acc5eed6..e428c0b52f1b3 100644
-> --- a/drivers/iio/accel/bmi088-accel-core.c
-> +++ b/drivers/iio/accel/bmi088-accel-core.c
-
-[ ... ]
-
-> @@ -513,22 +526,61 @@ static const unsigned long bmi088_accel_scan_masks[=
-] =3D {
-
-[ ... ]
-
-> +static int bmi088_accel_get_irq(struct device *dev, int irq,
-> +				enum bmi088_accel_int_pin *pin)
-> +{
-> +	int pin_irq;
+> ---
+>  .../bindings/phy/amlogic,meson-cvbs-dac.yaml       | 65 ++++++++++++++++++++++
+>  .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  | 29 ++++++++++
+>  2 files changed, 94 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+> new file mode 100644
+> index 0000000000000..fffaf816d543d
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+> @@ -0,0 +1,65 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +# Copyright (C) 2026 Amlogic, Inc. All rights reserved
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/phy/amlogic,meson-cvbs-dac.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +	*pin =3D BMI088_ACCEL_PIN_INT1;
+> +title: Amlogic Meson Composite Video Baseband Signal DAC
 > +
-> +	/*
-> +	 * Prefer INT1, then INT2.  Without interrupt-names, keep the bus
-> +	 * IRQ and default to INT1.
-> +	 */
-> +	pin_irq =3D fwnode_irq_get_byname(dev_fwnode(dev), "INT1");
-> +	if (pin_irq =3D=3D -EPROBE_DEFER)
-> +		return pin_irq;
-> +	if (pin_irq > 0)
-> +		return pin_irq;
+> +maintainers:
+> +  - Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 > +
-> +	pin_irq =3D fwnode_irq_get_byname(dev_fwnode(dev), "INT2");
-> +	if (pin_irq =3D=3D -EPROBE_DEFER)
-> +		return pin_irq;
-> +	if (pin_irq > 0) {
-> +		*pin =3D BMI088_ACCEL_PIN_INT2;
-> +		return pin_irq;
-> +	}
+> +description: |+
+> +  On Meson8, Meson8b, GXBB, GXL, GXM and G12A SoCs the CVBS DAC node is a
+> +  child of the HHI system controller described in
+> +  Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
 > +
-> +	return irq;
->  }
-
-[Severity: Medium]
-Should bmi088_accel_get_irq() propagate lookup errors other than
--EPROBE_DEFER instead of falling back to INT1?
-
-fwnode_irq_get_byname() can fail with errors like -ENOMEM in
-fwnode_property_match_string(), or -ENODATA when interrupt-names is
-present with an unrecognized entry.  On a board wired only to INT2,
-swallowing that error returns the INT2 bus IRQ paired with
-BMI088_ACCEL_PIN_INT1, so probe succeeds with INT1 configured instead of
-INT2 and data-ready interrupts never arrive.  Propagating unexpected
-errors, similar to adxl367_set_int_map_reg(), would avoid silently
-misconfiguring the pin.
-
-> =20
->  static int bmi088_accel_config_irq(struct bmi088_accel_data *data)
->  {
-> -	unsigned int mask;
-> +	struct device *dev =3D regmap_get_device(data->regmap);
-> +	unsigned int reg, mask;
+> +  On S4 the CVBS DAC registers are located in the ANACTRL register area
+> +  which is not modeled as a syscon. The CVBS DAC node is then a standalone
+> +  node with its own reg property describing the VDAC registers.
 > +
-> +	dev_dbg(dev, "using interrupt pin %s\n",
-> +		bmi088_accel_int_pin_names[data->irq_pin]);
-> =20
-> -	/* Enable the INT1 output driver, active high push-pull */
-> +	reg =3D (data->irq_pin =3D=3D BMI088_ACCEL_PIN_INT1) ?
-> +		BMI088_ACCEL_REG_INT1_IO_CONF : BMI088_ACCEL_REG_INT2_IO_CONF;
+> +  GXM reuses the GXL programming interface and is therefore described using
+> +  the amlogic,meson-gxl-cvbs-dac compatible.
+
+Do not write schema in free form text.
+
 > +
-> +	/* Enable the interrupt output driver, active high push-pull */
->  	mask =3D BMI088_ACCEL_INT1_IO_CONF_BIT_ENABLE_OUT |
->  	       BMI088_ACCEL_INT1_IO_CONF_BIT_LVL;
-> =20
-> -	return regmap_update_bits(data->regmap, BMI088_ACCEL_REG_INT1_IO_CONF,
-> -				  mask, mask);
-> +	return regmap_update_bits(data->regmap, reg, mask, mask);
->  }
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - amlogic,meson8-cvbs-dac
+> +      - amlogic,meson8b-cvbs-dac
+> +      - amlogic,meson-gxbb-cvbs-dac
+> +      - amlogic,meson-gxl-cvbs-dac
+> +      - amlogic,meson-g12a-cvbs-dac
+> +      - amlogic,meson-s4-cvbs-dac
 
-[Severity: High]
-Can bmi088_accel_config_irq() write INT1_IO_CONF or INT2_IO_CONF while
-the accelerometer is still suspended?
+What happened with the fallback compatible? First you claim ALL of these
+were compatible. Now you claim NOTHING is compatible.
 
-In bmi088_accel_core_probe(), bmi088_accel_chip_init() resets the sensor
-without powering it up, and runtime PM is left suspended before calling
-bmi088_accel_trigger_probe() -> bmi088_accel_config_irq().  Writing the
-IO configuration register while the chip is in hardware suspend and
-runtime-PM suspended can be dropped or fail, while REGCACHE_MAPLE caches
-the value and bmi088_accel_config_irq() is never called again, leaving
-the interrupt output driver disabled.  Wrapping the access with
-pm_runtime_resume_and_get() and pm_runtime_put_autosuspend(), as the
-other configuration register accesses do, would wake the sensor first.
+This is just confusing and with several comments unaddressed I am
+assuming you just send us slop.
 
-> =20
->  static irqreturn_t bmi088_accel_trigger_handler(int irq, void *p)
+Best regards,
+Krzysztof
 
-[Severity: Medium]
-Does bmi088_accel_trigger_handler() read stale or invalid samples when
-driven by an external trigger?
-
-bmi088_accel_core_probe() registers the triggered buffer with NULL
-setup_ops and does not implement validate_trigger, while runtime PM
-resume only happens in bmi088_accel_data_rdy_trigger_set_state().  With
-an external trigger such as hrtimer or sysfs (the only option on boards
-without a wired IRQ), the sensor stays powered down during
-regmap_bulk_read().  Adding buffer preenable and postdisable ops to
-manage runtime PM, similar to bmg160_buffer_setup_ops, would keep the
-chip awake for any trigger.
-
-> @@ -606,6 +658,10 @@ static int bmi088_accel_trigger_probe(struct bmi088_=
-accel_data *data,
->  	struct device *dev =3D regmap_get_device(data->regmap);
->  	int ret;
-> =20
-> +	irq =3D bmi088_accel_get_irq(dev, irq, &data->irq_pin);
-> +	if (irq < 0)
-> +		return irq;
-> +
->  	ret =3D bmi088_accel_config_irq(data);
->  	if (ret)
->  		return ret;
-
-[Severity: Medium]
-Is bmi088_accel_get_irq() unreachable when interrupt slot 0 is empty?
-
-bmi088_accel_core_probe() only calls bmi088_accel_trigger_probe() when
-irq > 0, and both spi_probe() and i2c_device_probe() only resolve index
-0 (clamping errors other than -EPROBE_DEFER to 0).  If a Device Tree
-uses interrupts-extended with a <0> placeholder at index 0 and wires
-INT2 at index 1 with interrupt-names, the bus passes irq =3D=3D 0 and the
-device silently probes without a data-ready trigger.  Calling
-bmi088_accel_get_irq() before the irq > 0 check in
-bmi088_accel_core_probe() would let the named lookup succeed.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230082334.1664=
-618-1-jerrysteve1101@gmail.com?part=3D5
