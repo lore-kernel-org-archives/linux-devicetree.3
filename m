@@ -1,129 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798658974;
-	b=BZ6/i5noC9519RgYJb+MhMO94jXo7dszTqna+nkjfdojb4kiOYGaQgdnmfvw+GHuCfp8
-	 VrgilXJAWNVIAyIZ+S9jumRB73xL4xI3YH/EXNribb+nChu48Pgv01hGbC9DhsEAAw62o
-	 HLUoBcpYkwgYUnJA+7WoJ+9wOkzSlcbwemUZWwa1YSPu7sJeYKcTrYq6rR2In/R25VUUl
-	 hH2OUiwcrL2axJ8WDkH1dyU6bnfX5Eaa1y7YA0rap41K0g1HuE4K2Hw9BN+6jM91O3XyO
-	 6ifhu1EiSCdQwNE8vokWKK2neQzCwmJDQDlGAp0ENYxvjiTOMyGI4tuQkrGc8HVKS1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798658974;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798658999;
+	b=DWz0f3+dxYLzrQIlt4AP94pG/O6ghvfBt04wzQ6sGDYS6Xe9DMR2Imn3wZRUQDr+bYlF
+	 SciI1lPXTrDjDJ9V77XB8L43jTab4bvEvmxU03vxM7gR3daCpMCC4vVsQZeaZcdjoXRzO
+	 SHIJFZFb8Mxl3GhGoDgANuNwvtK51LBPAxPezUhioVEwhS5FoR7A4Oc3RwtATXj2qnW0m
+	 rdRvEs8egHfAU4dLDXIJzAtUK0OHnfWr0ydPP3/BfnnDFhEKjZrItB4QyxY5ZOXVlUpRW
+	 +c0eOqy56f9Yk4B1yYF7Hh++7dVOkLUKTNjslG0Ntaj7F6larHRu629cOU3k8Vioxiw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798658999;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=8qQnQ0Sauco7wFAKOTboucWlycIseiC98YzmeSOI4dg=;
-	b=xnZpENzRnMPfMkaorcPsdBDEB7mVHyyVm3oQJCf+oLatikTNeFzOL73olynVWavzmZRL
-	 hLxP7Rus6sJeAEIvf3aDja36SErpnHShbGMDfFWlcW7nb2KHDfOgLamSMGP1cE5iSue6E
-	 lKltsNAJFcXpK0H+WNFqck3z6Di0gAxPmo6+iarD83VrcZNG1yf/+LAr3g0FWR35pdQFQ
-	 LcwBxYdJ+l1/GXCiAJQyOqgfdHvbpTZBtVwa9l1AP1MZnmMKSSyJyaM/spny6bJ18Mayf
-	 NxMdMZ6SorqMCpBeDDjxYPMpIhlDeu1OU++fM0GZAv4k34PHZ8YZQN5hbJzUgSUSv4Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=SS8vZLOi;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=PjI4avhT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=s1L78ROjVRR70GLnXTz/k317X65f/wgQLlIb76aB/Ck=;
+	b=zCcqiOXm5sVOUDVASyW4QMPbYHyHRo7zQJzdW2vueuNwkWTqRwxyXee97NSTm4TuMtrO
+	 ELCY7stLKzrI1WSlkfDhzWzx9Kh7uVPo2vtWZmMbrpxWH1piy9pnfHrB3XKxIL6H9XPqP
+	 Qsnq8anRMPKqW/w7uXJU8f48+phWc7D6zGb04OQ2sDplFhTZNaY6IgLwYasQyU810polq
+	 7Pwum8wiGHyPg20g1E9As8AnslcLgTSjK8dn++O8qNJg3MTxcLdGh/W25NfOFS3BAEh6n
+	 HN1HF04Nds5N/H8Uz+0qCAZijahCWDbVEogBMNMHnvmvQ6Ab1LwQKo2W+j0KGxYDFbg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Pqnabzko;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gNYxNgk6;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2663C606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 19:29:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2663C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3380606A684
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 19:29:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3380606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=SS8vZLOi;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=PjI4avhT
-Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUGJ6ck4046245;
-	Wed, 30 Dec 2026 13:29:08 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=8qQnQ0Sauco7wFAKOTboucWlycIseiC98YzmeSOI4
-	dg=; b=SS8vZLOitlNcjk8aE7a2PGBXmHZm9917cFfSmLLBXJwBJyGbyMh2LNlCF
-	XxZDd+53xD34tdRbqtPf/ePjuuG3QQ2/HnFcdlrxm+M8y9HGeoCzmqLxbSBYjog8
-	PKqp96bkOPkFTzhGXbVdAqlm3nIwvkpXzIcxxB2SYRs9HsNlvrZD8qI1C+3+cs4k
-	P5funM75gp3BA7UjRWh32u2SwyXhCYJYe8Vx/6mxY7vfJ8pQtIlAY1BtfX2qutPM
-	a5q+Z3bCgVcw+o2AcUtulxHfPECQT5zNL08p14pfSbHmPPKSg/ID25zGCA8USvbT
-	EYalZNzhkO0mbJ8WCCG55yXLWHfEw==
-Received: from dm5pr21cu001.outbound.protection.outlook.com (mail-centralusazon11011008.outbound.protection.outlook.com [52.101.62.8])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jvy4xjanb-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 30 Dec 2026 13:29:08 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jBHtv/ynLUzGKQmcpCFG+nZ8FK3b0ClyiEwB5L/SqNyNg+Uw6QwAMiOMhIrf+yu49KOj3H1tOtFVY/XUdy881JRPkvTQPd8fmNp1db9IYl6JlkUp1K9pbFDhsTR+hj5APi4IiAP5D8EQ5e0vakeLS1OV8MmumUIec/frUGy43J/OQBnfSdis+fEbcptMo8n6/xXYeVl5r3nzvvO8mjA/usFeAcrBxvro4AkGspU0qrwRNWkKIBaAxkDeorT85ibdCwyfWcETRTp9nca2s83XAaCBrLqZHDo2xhb1NKNoaPhfrRpvjlhGAL8U6kjbYZrA8XXZM42+08XnaAoW+nhcLQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8qQnQ0Sauco7wFAKOTboucWlycIseiC98YzmeSOI4dg=;
- b=t12RYQh0MWX6GTsBY6/1ItFMw0bwH+137e+emoBhvSxzMZ8XfMtZsA2zdp9jAnroDR+1qlsN/LVH2oSyNaaw829U2pssfqgrqxAcZpASke5K8ACEmrgiWEd9J9860Px2zA9Z3Ap4vQTFtMh+Y2eGLXWRv6HpgDTQvD0Zj08iAIF7Tb1ugoUU2GoBVyQWlZlqrSu6BXlJxn4mYwtMSk62fEAjYhHsnFwTYzqBNZN5DtGPpThj79QpIoj2BvBf46rQpdieln5zxZYU/dTiF5iZd0r6i9wiSlrLxEYOoxVevRoftDcFJXhCNwpCtU13OnYhm+Vf292LPpUMRt2MQ5+66w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.194) smtp.rcpttodomain=kernel.org smtp.mailfrom=ti.com; dmarc=pass
- (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
- (message not signed); arc=none (0)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Pqnabzko;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gNYxNgk6
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUIuBPs2824606
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 19:29:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	s1L78ROjVRR70GLnXTz/k317X65f/wgQLlIb76aB/Ck=; b=PqnabzkoISnAQbMQ
+	ioVjAV0RKA4Yfsf0EonI40P01vZIZzuRXFQAjUzBLOsO81qPJKqoUnzcYnPZOY71
+	x/rmxZKfYtqUeuNppun+ccF69eGj9aNVrXRW4UUOInjpJDkE5eI5+jjlYtVF0fOo
+	71TWMt0zrirgCzxa9Fzr2dOn+6+9dzIFxIh2ltVUnoKBMug/WD6YHEPAjJ0cM2lF
+	/2vB6XlpwQm6qUXgwDgciuTVBY+jUZOsKdnaTual+/F8JNTVqQovmjI/SXk61Omz
+	eYKouf6nfKbX/OZbbq+40biODCFUnjwf2yNoWdcDkMBiNIyOOq1+BksLPGec51OJ
+	ZkoRSA==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjn8burq-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 19:29:58 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b57ee0749fso5963118a91.1
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 11:29:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8qQnQ0Sauco7wFAKOTboucWlycIseiC98YzmeSOI4dg=;
- b=PjI4avhTLlfjDyM5TobRK3qgMHONRl1im/5PJ0dSEVxA2W8qy2nprn3Uqxi6St0YbFRE7mWD2NQENI+XuMvLrpCpYqKW2E398bcUCiybBkl570P0+lCY/jVsQ/ufVhmNzQFTz9PMyKJ9BD/Hc6BL50179oLJDLXjS8RL17cmUtM=
-Received: from SJ0PR03CA0337.namprd03.prod.outlook.com (2603:10b6:a03:39c::12)
- by DS4PR10MB997647.namprd10.prod.outlook.com (2603:10b6:8:31f::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Wed, 30 Dec
- 2026 19:27:57 +0000
-Received: from MW2PEPF00014678.namprd04.prod.outlook.com
- (2603:10b6:a03:39c:cafe::28) by SJ0PR03CA0337.outlook.office365.com
- (2603:10b6:a03:39c::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Wed, 30
- Dec 2026 19:27:56 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
-Received: from lewvzet200.ext.ti.com (198.47.23.194) by
- MW2PEPF00014678.mail.protection.outlook.com (10.167.249.185) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.8 via Frontend Transport; Wed, 30 Dec 2026 19:27:56 +0000
-Received: from DLEE207.ent.ti.com (157.170.170.95) by lewvzet200.ext.ti.com
- (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 30 Dec
- 2026 13:27:37 -0600
-Received: from DLEE202.ent.ti.com (157.170.170.77) by DLEE207.ent.ti.com
- (157.170.170.95) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 30 Dec
- 2026 13:27:36 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE202.ent.ti.com
- (157.170.170.77) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Wed, 30 Dec 2026 13:27:36 -0600
-Received: from [10.24.50.21] (santhoshkumark.dhcp.ti.com [10.24.50.21])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BUJRUNW3199137;
-	Wed, 30 Dec 2026 13:27:31 -0600
-Message-ID: <4ae48ff1-6386-4934-b727-24b0329795d0@ti.com>
-Date: Thu, 31 Dec 2026 00:57:30 +0530
+        d=oss.qualcomm.com; s=google; t=1798658997; x=1799263797; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s1L78ROjVRR70GLnXTz/k317X65f/wgQLlIb76aB/Ck=;
+        b=gNYxNgk6mohlCSwe+Bls8paqnZTNeNTnEh7DjAgbeIrtFAf7cemQgw5WLkcjIyeC1n
+         ssJg7LCluRbVNb1w/pdf0kikN37hiilZhZCci8Xe9MGUghtV+ya/FmGUIJVwrUiFgaa6
+         4maoxkbDSEh5aGo388UzLIFUn5RGxe2z6aFFGLtICmhMuwpIXEybGcDYGXhR3l5pTUFZ
+         35f+H3n4nfEXHN5OlJi8p6GCfUfYCGRTbi0lrXaxR0nW6eXznomUlsElLfjaukO9PpJO
+         Xx2isRtMmjXQ50Vjp88zMcDDMtDX8J9xPwnCZyct4tgfPiwnLbIAGSRVK66YG0f1i/T7
+         XYMg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798658997; x=1799263797;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=s1L78ROjVRR70GLnXTz/k317X65f/wgQLlIb76aB/Ck=;
+        b=UwjhcKlkMjIGfNJgy2TR+fF4rS+WbwDrsPn/DmZFn4naHorUcaAYVr1F6UsEhZslop
+         osQk268hMiCZ3n5cIEzkg5+4IcQGI0K6PqzkDhmzeDWVaGWo3HFwK8bVdzEDoFUSHTey
+         57mMEEZaNbYG64IhKzO5XdFjN6rw+rpduVgKmw0nzKh3LWJ5Pw3+lSfsoVw16aAuUDTu
+         hvOS7UpbuwD5XEOEGLbNVsCauKEHMHJLLRDAFNj9VssZaU4qPzVSNgxLg/DCGPUBST/T
+         8uXfKxaQZqw+pEvv/P1d0ngbyQEjm9+Mv45xnXc7JrEyzp8wL4nJBnBkjj+nLoWkL+Am
+         joGg==
+X-Forwarded-Encrypted: i=1; AL+hErE3mUNlXZxFctukRWzN9Gcjwv2eXcD0sqxH/sDe+QhkUBS+Zkel14w9iGGH5TXUb5/WGyvPPHFgmjfX@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8O2/eFA41GEYXXkzA2gn7R3FsCYrzIqi4/pdJqJRubkd4ouOi
+	CSkQb5x2diUE1W0b/bvLZ9G0u+e2byLG950i2bGetzSgLlnpNkVqJaUBhJ7cyagrGg5GoIkRNNp
+	ZhuEcgmkKy+GxiVWqlcnJpYVUkOeuZ16TFJ4EToQ0anrZzCDQ6EBKmtiOocWh1ZTS
+X-Gm-Gg: AZFdTZfNLqLRl8uwDMZ462lxz437/CMGpqM1gCitdlPGync2J/8ovb/945wroItYacw
+	caJWEOWgBbZjaqdbO4wxyMe1BA1Jfljmhgl77CEP32sFATcuQmPlhVyVnZYTL2Z2ZGJAsZjUWwv
+	D61Rksqw+xEH7VQJigu+IyNoe99mcZkz/8Y63Ni4LTdYShsD3+dwLczz/6bPZ2sahc6Dnzzv2+U
+	jn+YPRqM/EiDU8p5TRqBJliIdu07UsrYA9q2GlVOMmMw2nAu4010XkC0KLWwb3UCOM5uIZCVECe
+	78ogQqKHYW/EFK4E9SOurGqG2uxpC1k13pEeeus9BE5o2K3zFmaePHZTLYuG4cJgpjJ+tW92XgY
+	ee6dBjbkAlc6NC7vZpVToEpgHTAt+3w5w4CAiu6REPL926PeGQ/I2Jmk1bjj3ppR9U8aHaRizXq
+	MsYnQnEgwl
+X-Received: by 2002:a17:90b:3c46:b0:3bb:bda3:b33 with SMTP id 98e67ed59e1d1-3bbc4060688mr19473835a91.46.1798658997329;
+        Wed, 30 Dec 2026 11:29:57 -0800 (PST)
+X-Received: by 2002:a17:90b:3c46:b0:3bb:bda3:b33 with SMTP id 98e67ed59e1d1-3bbc4060688mr19473812a91.46.1798658996829;
+        Wed, 30 Dec 2026 11:29:56 -0800 (PST)
+Received: from [10.204.104.211] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm58093104a91.10.2026.12.30.11.29.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 11:29:56 -0800 (PST)
+Message-ID: <7d252fa3-7291-4cee-9634-bedc244f2068@oss.qualcomm.com>
+Date: Thu, 31 Dec 2026 00:59:46 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -134,310 +117,101 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 16/19] mtd: spinand: negotiate optimal controller
- operating point before dirmap creation
-To: <sashiko-reviews@lists.linux.dev>, <broonie@kernel.org>, <robh@kernel.org>,
-        <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
-        <miquel.raynal@bootlin.com>, <richard@nod.at>, <vigneshr@ti.com>,
-        <pratyush@kernel.org>, <mwalle@kernel.org>,
-        <takahiro.kuwano@infineon.com>, <grmoore@opensource.altera.com>,
-        <marex@denx.de>, <computersforpeace@gmail.com>
-CC: <devicetree@vger.kernel.org>, <linux-mtd@lists.infradead.org>,
-        <praneeth@ti.com>, <sebin.francis@ti.com>, <u-kumar1@ti.com>,
-        <srikanth.boyapally@amd.com>, <m-shah@ti.com>, <s-k6@ti.com>
-References: <20261222203126.648930-1-s-k6@ti.com>
- <20261222203126.648930-17-s-k6@ti.com> <sashiko-outbox-284979@kernel.org>
+Subject: Re: [PATCH v2 3/5] arm64: dts: qcom: nord: Add GPU and GMU nodes
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org,
+        Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar
+ <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, linux-kernel@vger.kernel.org,
+        devicetree@vger.kernel.org, Shivam Rawat <shivrawa@qti.qualcomm.com>
+References: <20261118-nord-gpu1-v2-0-8d6d9908b7c5@oss.qualcomm.com>
+ <20261118-nord-gpu1-v2-3-8d6d9908b7c5@oss.qualcomm.com>
+ <cc795db5-76b7-47b7-a2fb-f361c78b5eb5@oss.qualcomm.com>
 Content-Language: en-US
-From: Santhosh Kumar K <s-k6@ti.com>
-In-Reply-To: <sashiko-outbox-284979@kernel.org>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
+From: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+In-Reply-To: <cc795db5-76b7-47b7-a2fb-f361c78b5eb5@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW2PEPF00014678:EE_|DS4PR10MB997647:EE_
-X-MS-Office365-Filtering-Correlation-Id: 760806f2-3333-4f38-f63d-08df66ab01ea
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|376014|261223233116899003|7416014|82310400026|23010399003|1800799024|22082099003|18002099003|921020|10067099003|261026140227099003|261022075727099003|261021121427099003|261022105027099003|261026121527099003|261009223027099003|261028144727099003|261102123227099003|6133799003|56012099006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	vu/j5qk91HWrdtuWrjeG9tFSo3lTl+nguIo1UD1HrdbIn8flarEz8yUACPYSAsgnvlvgFJFx+K5HUjUJilNjAmdOhy+hU1arsqqeYPmBFjewnC7D5fe2ZP4XROnCFRpJfB1nA7gjvR2J1ZLmwAJGIpaoFL7zxRDO9UFHjwnZxEbhVQtPub/IHZYmIDB+U6oAEKJYO5l/wCqlU73LgCv1FGpWxAl/Tj5HynwuJS7jEqTrYKp2XWskcvO3J8RllzWc+AOCn15OEOnOcALLFI3e4eW9f2st9s2DKuZrtOAkRdPITaFYPjOFS2oVlUVzaB3+QIpq6VsVtKVB0Fwek0Ae1eU3jpFKewwG4URQKejCIc2H9dcaGy7S94cdKHQJVJwGTLtx0+0a5li2pR+3rqSZ3dvKvqfRlMEFfP7g2ZCmI+aZzHb7SUuuEXmbD3X0a09xK674pjmDS+L36uNJRXN0lQz8QK9NHLX8GUvPfeVoSB6GtpOt3UAc1M04X9WDGFpyF7no9xOdG0fRBvaKnYwIxzjYZsSQJFf6EUYJ2ZxWwetvrgx/jnw2+WPsrN1KePMCLLhK8XqP5U6914mG7Cz2iwNhk1tpHy2vKu5NnQauZMSbtadbXIR2yyeVhjrukrYijrk0kuZwQQAwaDVcIiaxrvPDK67gCpc5cMFER0J48g5O/fVagaz0Kd4RgwQQq+ITr4YGYbYEJRwp3eunGWf9DouHXkELtYjOrXSA9elxZu93rXYWGmBb4cKTzl0Hxef2
-X-Forefront-Antispam-Report:
-	CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(261223233116899003)(7416014)(82310400026)(23010399003)(1800799024)(22082099003)(18002099003)(921020)(10067099003)(261026140227099003)(261022075727099003)(261021121427099003)(261022105027099003)(261026121527099003)(261009223027099003)(261028144727099003)(261102123227099003)(6133799003)(56012099006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	qWSOv2OQ3+Sb9bdHVfXmVwClqX/1k48JrD69NH6lx/0c5kpRp5qhxji5d4jzETSf+nxKLL6B4FGLQLQLMFnucBLpbeCb2Z8sSOrUlqG8k0U49n7mHIIJe3BBAvB++zefLlZcBbOCG4mgI/YP8KZb8EbIEPZCgiRsJq5b81hZ4w9cRvaPgB3lt9JZPD9seHlbCE3l0wssanqpMcMdngmhiAwjcruIpgy+GV/xMGlkvXIa8y+G+wknF0AnfRpzFBt/8LEeLGlSpsLc4coQYA9htN0RjfcBW7CB7ZfncxOvQeX/Wv1TLu/de43KT2R0b/X1PBY9niDMyEpRmzqJnsRo6LMx5juVlOWqVrqLqDGv7mYSp1pXVL6NPptU0J0Q/TI79+kEcqiGCx2taHBXP5ix/wP1rxTmzQBghvou+OkPqIByYnRX4+3dKvG2Fz/lrAeO
-X-Exchange-RoutingPolicyChecked:
-	g6WFj2PwuIKIDUlTA8yOaY1ZguRDTB8DKLqQ067DfPg7AWMFk74TuEGXy6PBgQobNC1DWxXk56nN6YepIGIAel5lUxPjSVMpcONDT3ZNMXHUjfqrHgDMuCAjLY89EhdmCBQknJ7+P6xKXVzCe4g3a6OE0us/H6shJIP/Ytdi3cb9K/2qe25/cM73iMsii2JoF5CI4X6oHDBYhVA0PuFsYTux5vmuxnV48RHNdehbgjrZMjFAIUUwF9GYugGAUPTYehgXk5THcSImi1PdQ5ywuzxD5tZ8OySRlUuUbwsVN1Snh6lh/gSIXiKvNvKbmEZdMhflZqDxf1IUu76N4j2Z8A==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 19:27:56.6130
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 760806f2-3333-4f38-f63d-08df66ab01ea
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MW2PEPF00014678.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR10MB997647
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3NSBTYWx0ZWRfX+Qd0mroYiiiu
- GOfX62U7+IXajsVAcIViJJd0sXlM5ilUYUBgrNmd6ajOShoNvMCGPMNCK5rNz8Q3h6V8caIDs5d
- OSSUZOWou6DGJCKWWoe0RSuqKQj8apxN+FDiJ3ltECYlbD95LZYiZeLg6HEXjZXLT5xQ6ztDEaH
- 0TEmxDjS376VloMzGCZreQslousVaEqPYLq7TA/klYruvIpt3hyOZjrNX2uCdohVVD4ZgN/7aC9
- /57ctZKQpM7iodzIJXVCyhuDdOz+Zy3aNqN2LPextKzYeK0/kflNAbVXfKhPY7fxdQL9SyHdJKx
- dvT8a8RIUOyHD5x0iZP1ZiBeVtQOP17ju1d6sd3eovbn5yzAodsqOW7J3o0BLB1qx9mbGkUL0vH
- pRgz/otIbC/U4D3T17IzvESq0xy0GFTqM7W5In6xz3S84G8iWOekVwUEFgYHB9nrHhzrHhyMJN6
- oKm0tUWggYVB/km+2Lw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3NSBTYWx0ZWRfXzA1kh1gLl1cV
- qVUK7EAT6YauNBkt4oYPcHNLqYX1mFaPVwlEIPOX9+SZt8thr3s8R0EtyTa6z0/F8/LKb+nlkGZ
- z2poxH1cgmIn2/Gkdc3On+RMP3qRLFo=
-X-Proofpoint-ORIG-GUID: vP_hfD-55OYJTSvUcQPzemBwChc7qGkX
-X-Authority-Analysis: v=2.4 cv=Y81tIReN c=1 sm=1 tr=0 ts=6b355b84 cx=c_pps
- a=fYaSdR3m0whpxnlOBVIaHQ==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22 a=VwQbUJbxAAAA:8
- a=sozttTNsAAAA:8 a=2verlnqNDkQjjw3rlGsA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: vP_hfD-55OYJTSvUcQPzemBwChc7qGkX
-X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=12011
- signatures=596817
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3NSBTYWx0ZWRfX/InWutA3Q2Nu
+ KXbcBEkyq86w57i/m+jAKxK43gZLCOjOuskF+o2zEuqWOdl/gV2PnXgjT1bgFDbLgyxV75xncW7
+ jl8dEu5EfiTmvyPqrMSVhKmCBHHlIKzPF/Rs1mhkamgrvksjagVI9RxJQvItUsblLFHAHTwyxSr
+ AxK0FtQ36R/evg+Re0b+LiMtETuU+CjT6C6p0NWOP7zOUnkofuuJ9Crgi3Gbp97VYBBQcK0l7ge
+ q9bYprF0r51nyGT2BXQfLOScIfhUK+SKi13KiiyDwNvjTCdQGBiziCH5DcW6VWW6yyAHXsDtPZF
+ qvxa+Ly36bR+pVYyQ55mb7src+gGzm1Vfg9HTedj7/5vMEE+Jz4mOz2PSAFBOtlRGI07NiOx47V
+ vUnumQAz91uqNhYeOSd5U161M0b2fdmz5WPfldoidMwYSJ0i5MtJG37ghK0QEy8aW2pzSi+zOqj
+ nzfZpcwYnrVxi+pnN7Q==
+X-Proofpoint-ORIG-GUID: JxtMZExA-t8iSDLvCeaGLsxu2EYlV-tU
+X-Authority-Analysis: v=2.4 cv=Vru2kO2n c=1 sm=1 tr=0 ts=6b355bb6 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=GMqeiC-AThkal4myrkQA:9 a=QEXdDO2ut3YA:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-GUID: JxtMZExA-t8iSDLvCeaGLsxu2EYlV-tU
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3NSBTYWx0ZWRfX351zT1oNlicX
+ D5e/gDRMblb5RdrrLRA6MIpAK1OY/NwcHwauIr/HVJdhUvSZrWXIGpQ3qMsSPyOx2STiS1SpbWG
+ otAJRxqtY6EZKD+yVnWdfwjiw2wbrJc=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-30_04,2026-12-30_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 clxscore=1015 spamscore=0 impostorscore=0
- adultscore=0 priorityscore=1501 lowpriorityscore=0 malwarescore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612300075
+ bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0 clxscore=1015
+ impostorscore=0 suspectscore=0 malwarescore=0 adultscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300075
 
 
 
-On 23/12/26 02:26, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [Medium] mtd: spinand: ranked tuning fallback can demote to slower bus
->    mode
-> - [Medium] mtd: spinand: cont_read_possible stays false after tuning
->    switches op
-> - [Medium] mtd: spinand: 1S-1S-1S fallback sets W35N0xJW SINGLE_SDR with
->    octal writes
-> - [Medium] mtd: spinand: missing write enable before
->    spi_mem_execute_tuning()
-> - [Low] mtd: spinand: write_cache tuned freq applied to mismatched
->    update_cache
-> --
+On 12/17/2026 4:43 PM, Konrad Dybcio wrote:
+> On 11/18/26 12:00 AM, Akhil P Oommen wrote:
+>> From: Shivam Rawat <shivrawa@qti.qualcomm.com>
+>>
+>> Nord SoC integrates an Adreno 753 GPU as its primary GPU, belonging to
+>> the A7xx Gen3 family, along with its Graphics Management Unit (GMU).
+>>
+>> Add the GPU and GMU nodes together with their OPP tables. The GPU sits
+>> behind adreno_smmu_0 and uses the gen71300 zap shader, while the GMU is
+>> clocked and powered from GPUCC.
 > 
-> commit 126f8c457a26a50219cc71d387c22a08b8932a57
-> Author: Santhosh Kumar K <s-k6@ti.com>
+> [...]
 > 
-> mtd: spinand: negotiate optimal controller operating point before dirmap creation
 > 
-> This commit adds spinand_optimize_controller() to tune SPI NAND read and
-> write op frequencies before dirmap creation, falling back through ranked
-> variants and from ODTR to SSDR when a per-op skip occurs.
-> 
->> diff --git a/drivers/mtd/nand/spi/core.c b/drivers/mtd/nand/spi/core.c
->> index ebd34903f7f88..ec40b656564b0 100644
->> --- a/drivers/mtd/nand/spi/core.c
->> +++ b/drivers/mtd/nand/spi/core.c
-> 
-> [ ... ]
-> 
->> @@ -1309,6 +1316,8 @@ static int spinand_create_dirmap(struct spinand_device *spinand,
->>   	info.length = nanddev_page_size(nand) + nanddev_per_page_oobsize(nand);
->>   	info.primary_op_tmpl = *spinand->op_templates->update_cache;
->>   	info.primary_op_tmpl.data.ecc = enable_ecc;
->> +	spinand_apply_tuned_freq(&info.primary_op_tmpl,
->> +				 spinand->max_write_op.max_freq);
->>   	desc = devm_spi_mem_dirmap_create(&spinand->spimem->spi->dev,
->>   					  spinand->spimem, &info);
->>   	if (IS_ERR(desc))
-> 
-> [Severity: Low]
-> Can spinand_apply_tuned_freq() apply a tuned frequency validated on
-> write_cache to an incompatible update_cache op?
-> 
-> spinand_optimize_controller() and spinand_try_ranked_variant() pass
-> templates->write_cache to spi_mem_execute_tuning(), while
-> spinand_create_dirmap() builds wdesc from op_templates->update_cache.  In
-> drivers/mtd/nand/spi/winbond.c, write_cache_octal_variants includes
-> 1S-1S-8S whereas update_cache_octal_variants does not.
-> 
-> On a controller supporting 1S-1S-8S without 1S-8S-8S, write_cache is 8-bit
-> while update_cache falls back to 1-bit 1S-1S-1S, so the 8-bit tuned rate is
-> applied to the 1-bit op without checking buswidth or DTR compatibility.
-> Checking that update_cache matches write_cache's buswidth and DTR mode
-> before applying the tuned rate would avoid the mismatch.
-
-Not with cadence-quadspi. Here, write_cache and update_cache resolve to
-the same width, and the write op is used only to load the pattern, at
-the base rate. A shape check can be added if another controller needs one.
-
-> 
-> [ ... ]
-> 
->> @@ -2080,6 +2168,277 @@ static void spinand_cleanup(struct spinand_device *spinand)
-> 
-> [ ... ]
-> 
->> +static void spinand_pair_cont_read(struct spinand_device *spinand,
->> +				   struct spinand_mem_ops *templates,
->> +				   const struct spi_mem_op *read_op,
->> +				   enum spinand_bus_interface iface)
->> +{
->> +	if (!spinand->all_cont_read_variants)
->> +		return;
+>> +&gpu_0 {
+>> +	operating-points-v2 = <&gpu_opp_table_0>;
 >> +
->> +	templates->cont_read_cache =
->> +		spinand_find_cont_read_variant(spinand, read_op, iface);
->> +	if (!templates->cont_read_cache)
->> +		spinand->cont_read_possible = false;
->> +}
-> 
-> [Severity: Medium]
-> Can spinand->cont_read_possible remain permanently false after tuning
-> switches to a read_cache variant that supports continuous read?
-> 
-> spinand_cont_read_init() runs inside spinand_init() before
-> spinand_optimize_controller() and only sets cont_read_possible when the
-> initial op_templates->cont_read_cache is non-NULL.  On Winbond W25N01JW, if
-> the pre-selected 1S-1D-2D or 1S-1D-1D read variant (which has no
-> cont_read_cache op) is replaced during tuning by a variant like 1S-2S-2S
-> that does have one, spinand_pair_cont_read() sets
-> templates->cont_read_cache but never re-enables cont_read_possible.
-> 
-> As a result, spinand_create_dirmap() skips the secondary continuous-read
-> template and all multi-page reads fall back to page-by-page transfers.
-> Moving spinand_cont_read_init() after spinand_optimize_controller() would
-> evaluate cont_read_possible against the final op templates.
-
-Right. Rather than moving the init, v13 will re-evaluate
-cont_read_possible whenever tuning re-pairs cont_read_cache, using the
-same rules as spinand_cont_read_init().
-
-> 
-> [ ... ]
-> 
->> +static int spinand_try_ranked_variant(struct spinand_device *spinand,
->> +				      struct spi_mem *mem,
->> +				      enum spinand_bus_interface iface,
->> +				      u32 *tried_mask)
->> +{
->> +	const struct spinand_op_variants *variants = spinand->all_read_variants;
->> +	struct spinand_mem_ops *templates = iface == ODTR ?
->> +		&spinand->odtr_op_templates : &spinand->ssdr_op_templates;
->> +	const struct spi_mem_op *orig = templates->read_cache;
->> +	const struct spi_mem_op *best;
->> +	int ret = -ENOENT;
+>> +	interconnects = <&hscnoc MASTER_GFX3D QCOM_ICC_TAG_ALWAYS
+>> +			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
+>> +	interconnect-names = "gfx-mem";
 >> +
->> +	while ((best = spinand_op_find_best_variant(spinand, variants, iface,
->> +						    *tried_mask, NULL))) {
->> +		*tried_mask |= BIT(best - variants->ops);
+>> +	gpu_opp_table_0: opp-table {
+>> +		compatible = "operating-points-v2-adreno",
+>> +			     "operating-points-v2";
 >> +
->> +		templates->read_cache = best;
->> +		if (spinand_configure_iface(spinand, iface))
->> +			continue;
->> +
->> +		spinand->max_read_op = *best;
->> +		spinand->max_write_op = *templates->write_cache;
+>> +		opp-468000000 {
+>> +			opp-hz = /bits/ 64 <468000000>;
+>> +			opp-level = <RPMH_REGULATOR_LEVEL_SVS>;
+>> +			opp-peak-kBps = <781250>;
+>> +		};
 > 
-> [Severity: Medium]
-> Can switching templates->read_cache to a 1S-1S-1S variant leave Winbond
-> W35N0xJW configured in single-lane mode while writes remain octal?
-> 
-> On W35N0xJW, w35n0xjw_vcr_cfg() sets the flash IO mode VCR solely from
-> ssdr_op_templates.read_cache.  If SSDR ranked iteration walks down to the
-> 1S-1S-1S entries in read_cache_octal_variants, spinand_configure_iface()
-> programs W35N01JW_VCR_IO_MODE_SINGLE_SDR while templates->write_cache and
-> templates->update_cache stay octal (1S-8S-8S or 1S-1S-8S).
-> 
-> That sends octal program load commands to a chip in single-lane mode during
-> tuning, and if 1S-1S-1S tuning succeeds, spinand_create_dirmap() builds an
-> octal write dirmap for a single-lane chip, corrupting later writes.
+> No speedbins?
 
-No, single SDR mode (VCR 0xFF) is the chip's power-on mode, and the chip
-accepts octal program loads in it. Also, with the duration check below
-and the in-tree rates, a 1S-1S-1S candidate will not be tried.
+Sorry, I missed this question. Yeah. as of now, there are no SKUs.
+
+-Akhil
 
 > 
->> +		ret = spi_mem_execute_tuning(mem, &spinand->max_read_op,
->> +					     &spinand->max_write_op);
->> +		if (ret == -EOPNOTSUPP)
->> +			break;
->> +		if (ret)
->> +			dev_dbg(&mem->spi->dev, "%s optimization failed: %d\n",
->> +				iface == ODTR ? "ODTR" : "SSDR", ret);
->> +		if (!ret && spinand->max_read_op.max_freq) {
->> +			spinand_pair_cont_read(spinand, templates, best, iface);
->> +			return 0;
->> +		}
->> +	}
-> 
-> [Severity: Medium]
-> Can this fallback accept a tuned variant that is slower than the untuned
-> pre-selected variant?
-> 
-> Neither spinand_try_ranked_variant() nor spinand_optimize_controller()
-> compares a tuned candidate's transfer duration at post_config_max_speed_hz
-> against the untuned pre-selected op at max_speed_hz.
-> 
-> For example, on Winbond W35N01JW with max_speed_hz at 50 MHz and
-> post_config_max_speed_hz at 80 MHz, a per-op skip on 8D-8D-8D (16
-> bits/cycle, 800 Mbps untuned) falls back to tuned 1S-8S-8S (8 bits/cycle,
-> 640 Mbps) and permanently clears odtr_op_templates; if wider SDR variants
-> fail tuning, the loop can continue down to 1S-1S-1S.
-
-It can. v13 will try a candidate only if it is rated for the post-config
-rate and, once tuned, reads a page faster than the pre-selected variant
-does untuned. The switch to SSDR will be skipped when no SSDR variant
-meets this.
-
-> 
-> Comparing each candidate's duration via spi_mem_calc_op_duration() against
-> the untuned baseline before tuning or accepting it would avoid silently
-> demoting throughput.
-> 
-> [ ... ]
-> 
->> +static void spinand_optimize_controller(struct spinand_device *spinand,
->> +					struct spi_mem *mem)
->> +{
->> +	enum spinand_bus_interface iface = spinand->bus_iface;
->> +	u32 tried_mask;
->> +	int ret;
->> +
->> +	/* Skip entirely when no post-config target is configured. */
->> +	if (!mem->spi->post_config_max_speed_hz)
->> +		return;
->> +
->> +	/* Pass the datasheet ratings in; tuning returns the tuned rate or 0 */
->> +	spinand->max_read_op = *spinand->op_templates->read_cache;
->> +	spinand->max_write_op = *spinand->op_templates->write_cache;
->> +
->> +	ret = spi_mem_execute_tuning(mem, &spinand->max_read_op,
->> +				     &spinand->max_write_op);
-> 
-> [Severity: Medium]
-> Does spi_mem_execute_tuning() need spinand_write_enable_op() before running
-> max_write_op, both here and in spinand_try_ranked_variant()?
-> 
-> After spinand_reset_op() (or a VCR write in spinand_configure_iface()), WEL
-> is 0, and controller tuning helpers such as cqspi_write_pattern_to_cache()
-> execute the program load write_op directly without sending write enable.
-> 
-> On flashes that require WEL=1 to accept program load commands (such as the
-> Winbond W25N family), the cache load is ignored, pattern checking fails
-> with -EAGAIN, and spinand_optimize_controller() aborts tuning and leaves
-> the flash at its base speed.
-> 
-> Issuing spinand_write_enable_op() before spi_mem_execute_tuning() and
-> disabling write enable afterward would align tuning with
-> spinand_write_page().
-
-It does. v13 will send WRITE ENABLE before each tuning attempt. It will
-not send WRITE DISABLE afterwards, because no program execute follows
-the load, and spinand_write_page() does not send one either.
-
-Regards,
-Santhosh.
-
-> 
+> Konrad
 
