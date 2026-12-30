@@ -1,116 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798649578;
-	b=xOXmlznokPvHHUBDwVXUtcPi1sz0GhcEPAY6bifaZ5BbSq96cPAGb/BpkFJYsDpVN1l0
-	 Oth4UJZ9a6qrkLeWOtKAKn6v4OtTj7j9pGlf5rGB5vipSmMcMYC7k8ElXFGW8a21RfzEL
-	 J7xzPkUsSYTre646nYFl4tzn9FepF5nfnsTbXDO+C+RnVg16OqxmgG7hz1XUJSx+MeoBB
-	 YiMivJuKTtO4oIH6AHytUy4KnoBAS8V7nAFARTQi+w8NqY6yT2UP1Ke92nk/rkss25gCy
-	 Q4Ol9MRpSdV+4uH9yJATn0J5hOzjyn/XBV6vVy3FpyAMmWs6PJldSZGJQ7jbeHUtSbA==
+	t=1798649579;
+	b=l4ZR2WZ88BYxna/7mvtOEDNbT/MvKdf9CiESBgtN9A7aiC65sFf7xez2nobIizirpMqW
+	 Tz/dQzU5xk8bFbL60J5hUhUw0Wz1anavbAv73yhvGqOo3Qf2WeVCuW1vOKRXVWsay7QLH
+	 oa/6rv1YB3Sv9A79aUjrzkK2dkjdFlfl0B6ryLsbyu8duyHYWnTb8/atzIspKdWNfjHAu
+	 NvKFYDUbz9hmMaCgeaa5Q+FhqTsPMBVUZywjreOPhxdcNEZ+Sb3UAK69ExrbbTcfLfTV8
+	 1OuUJcsWFkrKUbLGpCUfpVVIRX7O+fAMYbPmA7G5Ds8OvL31RBnBpduE8OxbMiUvCeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798649578;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qfXRInMHs9YCyf+EuGrRcJUPWfxXO6Q19tK9Sl5R7+o=;
-	b=WnZa2DFPfFLINIzgC7HZNtA0NEc9VteJpUvkgsM734NA4Wg4w+5I65GqqqeJ/90gkh7g
-	 +PaWyUth2ln9lRXuUoC4iXN3Itp4YK5kk+RRDPaDk5nGUiKBsqA6KQMdD41i/SX3aJnpT
-	 9/F78Ib60SdTQsqCilzjyoAgJBW2YEXDhRr0oASilMMPrFF1wzIXgHcy5xb8D2fY6Yc9/
-	 0/TShHrtKv4RcwMXIcTApgy6S0slIa4l23mL/+uAOQlie/r5I/WrRvWpU6X6izRL3oJMX
-	 1GkMvmfbbPyvrWLUM9cGdFqrZxmNB9wsHrjdizw27optRBCin3KASnm5zc6Ravm7olA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798649579;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=mzGvZKLS0DmYN9qJOyT58+eIMGhD0zi0KXA9TEXugBI=;
+	b=LDtw38xXbkLh9Dk885fGBbsDH9raSB0O1KdVuKJazufN23HX1ipkmhCT/MxqKPD/0jJn
+	 tjjYv6wzD/QOb1h7FMb5oah379Rme0B+1aTuhF8pOE/LelE5AxCzb+hY/VVfJyF3aFcK8
+	 0HmTt5G3bB8axY4cgMP6k94x770yp/Qf6ZXvT5x3H6QYlf5CcJO8va0zJioFkhZrRt6FM
+	 QWbAwqX9SsXQLT9hIYP0Wd6A1G1Nvd2WDx1e3nRxKfWSrl/aqQU/Zi5oYsZlVxwArjqWx
+	 oplOoaqWCgrWcjJxXRgCSgRucnnzWVfZ+9Qhx0dAXySv0WOae20fBJ2A0lPKy6fpQ5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0VjMEEv8;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WwWmRb8C;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UrBNIE6E;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 416B8606A6B7
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 16:52:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 416B8606A6B7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 720A3606A693
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 16:52:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 720A3606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0VjMEEv8
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bf3936422aso23651705e9.0
-        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 08:52:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WwWmRb8C;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UrBNIE6E
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUGqcsO3648321
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 16:52:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=mzGvZKLS0Dm
+	YN9qJOyT58+eIMGhD0zi0KXA9TEXugBI=; b=WwWmRb8CxJrAksP5iZGt05O1ht7
+	VH07wC7TjRcTKARyQaXygnCrul6pKN93pRS97GHbK5DMfisLLG2SKM4FYoAo8UT8
+	x7UEQEtLaL48UMuhySarRihfD6zGPA54AGRGBDuetQwwfGmBU9PlwtqBEx6n3+OW
+	KT7iLnfROEAbUBHmt2QHOTJM5Bo0LGKA1qgsAzqW9ThxbXvO4MMViP3/i8VJXsUj
+	Co+HbgmiIL4BHLhzhU47Z5iGLbTWPFduE1ixhJicgVVVRr33Mfan6a0ml9mF9N0g
+	WhuG6qLd71Q3iA+1VScwxYqjLaCMlXFlp4tx2jbmTwKMZ6QZdkGLo+6Q3NQ==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jw3m38d1x-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 16:52:58 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8f2e97cf962so544445b3a.0
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 08:52:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798649576; x=1799254376; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798649578; x=1799254378; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qfXRInMHs9YCyf+EuGrRcJUPWfxXO6Q19tK9Sl5R7+o=;
-        b=0VjMEEv8YbKZ54ff3jDJpDmxPIR8vmT7tXOo0EMJLuHaKdgTKe4z+Asty7Med5rj6S
-         78JEDyDe6CJ8p8n/5kUmqimbWep15rctpy18CCADWmPWgctRGURIBjPEZEyUwQ27boB+
-         RRaTPATk3bvgRbYDmmhrAOydDQdDi1eqkbJ7+4JM1J8GFBKoUVokuJ+xABY8BxhIaN04
-         B4uIYCKNnX+QBs7R5Ae7qcYva6lKunJgwV0J8FdkPwPRW36YsbIZ4z3ZUlAKJFGQJoav
-         MOX48eZIPzGW56J8KkgwMPI71+bdkZ22db73icjtaofnecNB5cQDSSqQM84ds+w9VebR
-         b2eA==
+        bh=mzGvZKLS0DmYN9qJOyT58+eIMGhD0zi0KXA9TEXugBI=;
+        b=UrBNIE6ESPpufvbZVaYFneBx34MriX4amFQW4MPXXpo4EjVMmm0mwoorr6GhqbDq9C
+         gHtFOZfJUuMYnxxkuCJRli47YtQDX2vMvGQJpOVjB8/eFtV3rZYwADIKnbjJCm2Qo8Qx
+         rVnJyVoCW8WdeP9Q2d2arWhCI/ZUM8I0zHvltqk+ELNdsu0rxrfHDMdBf/3Zf8V5qhRt
+         IRg3bpcEUtUOK5HCp49e5T326W/vvpyehoW2e/x3V6f9gB8AN2udwM5UYxMApEEQ32/j
+         6WxXy0ukp4exVvA3uuCOD1QvG2a6wwUvxNqictf7PHng8XdFe/3xaVtLiH9fqst36Phq
+         BaLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798649576; x=1799254376;
+        d=1e100.net; s=20260707; t=1798649578; x=1799254378;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qfXRInMHs9YCyf+EuGrRcJUPWfxXO6Q19tK9Sl5R7+o=;
-        b=w8sPit3yesnwtFFJbgPeOSzKbezlY/k+y29qed2a8gvAueAU1QNNMo6/chLRKGo84b
-         75MKCYFFfpZcfXjVaqVU2ruO5+7o/SB0dpaJIY7vm1iDTAI4X990ifQFIhbNBkl1Pb0F
-         q8PqGOBD9WtMICyzz0ag+TReKO1YrjRnoKyD8XPWvXVlm4Pjpe2Il7kXa7w1E5baVafs
-         qd9mUH9EPySE9x7DsO66xRVtVWOvoAfnsgulQ50MaZ0/Fpxf2ovfwUY2uOaGU6+6u84G
-         krWZP2899ILt4Tul0KX6P72f1mdEfVVKvof/BmeM/6JNlc37fPeOFYaE0bHYGCDiQeBy
-         AX9g==
-X-Forwarded-Encrypted: i=1; AL+hErEQozLftB1VsqLNVgjkv13HOJ96zsf7a/S33Oer/BY5JBQimhNOTaFUI3Bdy6whj0tYiO6T+9bUxxK0@vger.kernel.org
-X-Gm-Message-State: AB4q+uHeAOxvz39JILntZgdh7AFqVQMd1E3wDY9HjcZcC47rF7dRX5z5
-	Z5/Gzei/1N3UOLvtBjByYe48zRZGL3ToYMTOvrr/JZoWw59ASNDgBNwT
-X-Gm-Gg: AZFdTZeHG5iUNQUgXq2hN75fhAPuRlSFz6r7TuXdLfvUfDLTzRPnLlBYbiJALL5152R
-	WKexy/IcbgS0hfBr5suLybaT8mV1drvhPiufERG0jFteJuuRB5NkfLhhjSINqIy9jIS1RxdIwOM
-	T+BIRVjZa1zliihPwKomXvJU+jW5n6y2wCb2BWCOW4xC8askQoYejAlshxFC7l1NYV6AJxTNAp0
-	YfsTHEhsqGoCV7n5HxkB8SwxLJt+zCQ0Ehuk58jyGBmP7SVwcSjnYde/F2ZsVBlOTpCKRYXXghl
-	88A+u9q1MEGNY2Np8LkKcT+l4mdreHiJi59a5pfePmsf0/y74pK/109RJUtWOEbSwBEZH67/voH
-	sEhVO2h3EF+S8QSwDWE6omID+qgmzuHvLpEwZfdvpyKJ+bkIHbamKA9Us2+j9g8Jm/UbHR/YeLl
-	sgfumiwU7GhMLBsBOi2MQIOGUChAV/xU3jkOxaygbFFHNXbohTF5u/EixC7HDn5o7silupgorpP
-	y4YplmlbWri+pcB13PLCZdpFFyOM9wNQLOBpbOy8bwu5lN1oq+hEnOqU2KN+jCL69TYQt0WYrbJ
-	8Fgp7zFmoqhh+Eanmhr5zQaBV9Rg2hpj1LOYvBHQkxkXMpN11p92tTxpT01rvcQlGKlu2zVoI+M
-	Ji7nXNj2yikNyrQAEwIsndky5xd6JFJSvYVIrh89+c+S9b0eiudj67ljC85w5bPTesMro7NJIhL
-	V/jyZuaruPOniK
-X-Received: by 2002:a05:600c:a316:b0:4bd:828c:22fc with SMTP id 5b1f17b1804b1-4bdcf85c5e6mr298542525e9.3.1798649575523;
-        Wed, 30 Dec 2026 08:52:55 -0800 (PST)
-Received: from bojack.localdomain ([185.2.144.28])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm496283455e9.0.2026.12.30.08.52.53
+        bh=mzGvZKLS0DmYN9qJOyT58+eIMGhD0zi0KXA9TEXugBI=;
+        b=2pv728arIrTipPP6m7kg6I2sOQVVJmHqssIMbtvX0ueQ5yc4DSgcwudgM8nt/TTx45
+         7D3Rth1L1Y0hsoaR2bP+lZr54+PZ2M/TZmQi00BZ8/MZnd5FTO959z6LnoOy7wOWlmlH
+         Nm4UopyfV3tFuQrhq5Xcc1M0Qr85WImWzD99v4sGCGQ1/5hJmOd7XttiW/O/k9DDekvr
+         VJxMDlgDO1TBzubUa03gfMmxcO83vnumDCGLcCLKmTZi8OhLDh1c35a+i5zZ98nxOBrG
+         pIezUSwodEpoG7mvEJLyvILm823mOJGMTW+BAvqS8UJgmMp79OfO0gtjdnMPaAjcXKmj
+         yVjg==
+X-Gm-Message-State: AB4q+uGx7XxsWodXipQNZXL5C/vdgfZgagE5L0NmJl1tfm93/Fo7UrEY
+	pefqQABTkI584Tr/J9WzLoAzOwVgvAXO7cM01kGHgNWDZKJfh9nUEJvFyrKeylbiUPym2+eZk6Z
+	cnnb55szcuF+GFFex0m09JPY7XQQyIr1KaZTJgIvtYivXZJUkWRhE3b62cazwLT24AkkWksRijZ
+	4=
+X-Gm-Gg: AZFdTZc7yyD2uZDMujX55+dp+FHX2dbHtlvGHjlC9aLXo6JoJAELnI9lZsF3wHITkSh
+	9eplIBN6d5LqjoVDT4CKv09g6hTSyiqhNEjs+o3haf87HIiAkpe84WBOHxFgjOX/nee9G3ewluq
+	C7JXIloOs3gGzlcwwnbEE0J8mEUPxpy1QQSluw2l6YdeVS1BCBJ/KLSNxnovBfBwscRkMODClL1
+	F+VXXpBck+Ba5b1cfMrGM85Msl7KyAc0x9oV9Y8XaoCHi1T3MuNWbYotTZ40x3KoDoawUIoq5sk
+	E7jbDL997ePRBVNfEmv5fM181hb4cXUl9SVgCAKGa8Km7cEdb+zUcshmlHJLSAQzj/4Dsxdct5c
+	gD/tUlerzX4RGnHKLY2hrEZ5tFE/xXcOtvf6RIu9/+2lfgY3f8CZLWuI+vryeCP6ofXBwG1bciQ
+	UwkguA+JO7J31rEJh8CXcscCHaEVTbwwzyY+wJgN6rqBechE7kcKoHpw7GCBvtg+jxhI1fp+rbJ
+	Xg=
+X-Received: by 2002:a05:6a00:21c2:b0:8e9:301c:89c9 with SMTP id d2e1a72fcca58-8f274c10189mr20034071b3a.7.1798649577656;
+        Wed, 30 Dec 2026 08:52:57 -0800 (PST)
+X-Received: by 2002:a05:6a00:21c2:b0:8e9:301c:89c9 with SMTP id d2e1a72fcca58-8f274c10189mr20034045b3a.7.1798649577163;
+        Wed, 30 Dec 2026 08:52:57 -0800 (PST)
+Received: from hu-rsargar-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623aa64sm24854615b3a.10.2026.12.30.08.52.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 08:52:55 -0800 (PST)
-From: Stefano Radaelli <stefano.radaelli21@gmail.com>
-X-Google-Original-From: Stefano Radaelli <stefano.r@variscite.com>
-To: Frank Li <Frank.Li@nxp.com>,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Cc: pierluigi.p@variscite.com,
-	Stefano Radaelli <stefano.r@variscite.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Daniel Baluta <daniel.baluta@nxp.com>,
-	Joseph Guo <qijian.guo@nxp.com>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	Josua Mayer <josua@solid-run.com>,
-	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>,
-	Maud Spierings <maudspierings@gocontroll.com>,
-	Benjamin Hahn <B.Hahn@phytec.de>,
-	Mehmet Fide <mehmet.fide@screeningeagle.com>,
-	Markus Niebel <Markus.Niebel@ew.tq-group.com>,
-	Shawn Guo <shawnguo@kernel.org>
-Subject: [PATCH v1 3/3] arm64: dts: imx952-var-dart: Add support for Variscite Sonata board
-Date: Wed, 30 Dec 2026 17:51:49 +0100
-Message-ID: <2b583d7a195f94430a307618d96e2b0387727724.1798555375.git.stefano.r@variscite.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1798555375.git.stefano.r@variscite.com>
-References: <cover.1798555375.git.stefano.r@variscite.com>
+        Wed, 30 Dec 2026 08:52:56 -0800 (PST)
+From: Ram Sargar <ram.sargar@oss.qualcomm.com>
+To: devicetree@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
+        linux-arm-msm@vger.kernel.org
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Jassi Brar <jassisinghbrar@gmail.com>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>,
+        Komal Bajaj <komal.bajaj@oss.qualcomm.com>, mfd@lists.linux.dev,
+        linux-kernel@vger.kernel.org
+Subject: [PATCH 2/8] dt-bindings: mailbox: qcom-ipcc: Add RTSS client IDs
+Date: Wed, 30 Dec 2026 22:22:33 +0530
+Message-Id: <20261230165239.3626774-3-ram.sargar@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261230165239.3626774-1-ram.sargar@oss.qualcomm.com>
+References: <20261230165239.3626774-1-ram.sargar@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -121,674 +131,60 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=KLTPn1Fo c=1 sm=1 tr=0 ts=6b3536ea cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
+ a=_CERGKnfinuD59yQKzQA:9 a=OpyuDcXvxspvyRM73sMx:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NSBTYWx0ZWRfX2CnCdoWWDU0E
+ vpdMksZPiPMFoWIGhJ0iq53oCD2uAB53A5dcoriAcpINpCnFwvyBTHXDFjLr7fHvZ8RGV40b+Pm
+ RwzC5RLBHU1RDwtsRrRRkJB5l0pcvhk=
+X-Proofpoint-ORIG-GUID: tAqYCbQOVAKUTmIsnrQUwGcqDXWP_tVW
+X-Proofpoint-GUID: tAqYCbQOVAKUTmIsnrQUwGcqDXWP_tVW
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NSBTYWx0ZWRfX2gWnHOVgCJu1
+ eY/WCxaoHmoCKx1w/yDcMKs9yHu2TAVFCKtLeqfAJqA1dnw11FANxc91nbPqlFiq78wSBqlSW/T
+ 0AkPL2WrrcVyMLU4Cw7NkX1fsRa/4ypJqyrGxu0mNhQFqF59YcycgovKQKRNnNOAg38tDCVs21E
+ 74S28rsWDQzqmKjdHcu79RSETz961XeTiYi2sI0lvrKZ4nhkFBDgziXQ4Sv1eEK5xh7X7KnZsOu
+ iZCEk1HKbUpnQLDaJ7PPndUpxEu37hDMWOLKSlLX0P+cpJYlXA+UhTGfma+VoAIMOlCjLwpWUYo
+ PzwliJCmgoVNeZdTb8yaD/00Zq7nBYS8r7vZdwSxzRwjHnq9hgbDC2B4OtQdHVKaO0FXHvluyim
+ z0mYqqfQzJH/L/Rbvjs72CZSnlx/b8c6RcgVywt+tvt55a8t1otQxbeTB+gxb0hl2ZER1va66yP
+ K9xNUx/TWyezOPF1NYw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-30_04,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 impostorscore=0 bulkscore=0
+ suspectscore=0 adultscore=0 phishscore=0 spamscore=0 clxscore=1015
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612300065
 
-From: Stefano Radaelli <stefano.r@variscite.com>
+Add IPCC client IDs associated with the Real-Time
+Subsystem (RTSS) cores on the lemans and monaco platforms.
 
-Add device tree support for the Variscite Sonata carrier board with
-the DART-MX952 system on module.
+These identifiers represent the RTSS communication endpoints
+exposed through the SoC IPCC hardware.
 
-The Sonata board includes:
-- microSD card slot
-- USB host ports and a dual-role USB-C port
-- UART interfaces
-- GPIO expanders, buttons and LEDs
-- RTC and TPM
-- Capacitive and resistive touch interfaces
-- SoC and SPI CAN controllers
-
-Add a Cortex-M7 variant with remoteproc support and the peripherals
-reserved by the M7 firmware.
-
-Link: https://variscite.com/carrier-boards/sonata-board/
-Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
+Signed-off-by: Ram Sargar <ram.sargar@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/freescale/Makefile        |   3 +
- .../dts/freescale/imx952-var-dart-m7.dtsi     |  68 +++
- .../freescale/imx952-var-dart-sonata-m7.dts   |  71 +++
- .../dts/freescale/imx952-var-dart-sonata.dts  | 467 ++++++++++++++++++
- 4 files changed, 609 insertions(+)
- create mode 100644 arch/arm64/boot/dts/freescale/imx952-var-dart-m7.dtsi
- create mode 100644 arch/arm64/boot/dts/freescale/imx952-var-dart-sonata-m7.dts
- create mode 100644 arch/arm64/boot/dts/freescale/imx952-var-dart-sonata.dts
+ include/dt-bindings/mailbox/qcom-ipcc.h | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/freescale/Makefile b/arch/arm64/boot/dts/freescale/Makefile
-index a86861e3d801..27a05231f950 100644
---- a/arch/arm64/boot/dts/freescale/Makefile
-+++ b/arch/arm64/boot/dts/freescale/Makefile
-@@ -1150,6 +1150,9 @@ dtb-$(CONFIG_ARCH_MXC) += imx952-evk-mqs.dtb
+diff --git a/include/dt-bindings/mailbox/qcom-ipcc.h b/include/dt-bindings/mailbox/qcom-ipcc.h
+index fd85a79381b3..b9f358a9b7ae 100644
+--- a/include/dt-bindings/mailbox/qcom-ipcc.h
++++ b/include/dt-bindings/mailbox/qcom-ipcc.h
+@@ -33,6 +33,10 @@
+ #define IPCC_CLIENT_NSP1		18
+ #define IPCC_CLIENT_TME			23
+ #define IPCC_CLIENT_WPSS		24
++#define IPCC_CLIENT_RTSS0		27
++#define IPCC_CLIENT_RTSS1		28
++#define IPCC_CLIENT_RTSS2		29
++#define IPCC_CLIENT_RTSS3		30
+ #define IPCC_CLIENT_GPDSP0		31
+ #define IPCC_CLIENT_GPDSP1		32
  
- dtb-$(CONFIG_ARCH_MXC) += imx952-frdm.dtb
- 
-+dtb-$(CONFIG_ARCH_MXC) += imx952-var-dart-sonata.dtb \
-+			   imx952-var-dart-sonata-m7.dtb
-+
- imx8mm-kontron-dl-dtbs			:= imx8mm-kontron-bl.dtb imx8mm-kontron-dl.dtbo
- imx8mm-kontron-bl-lte-dtbs		:= imx8mm-kontron-bl.dtb imx8mm-kontron-bl-lte.dtbo
- 
-diff --git a/arch/arm64/boot/dts/freescale/imx952-var-dart-m7.dtsi b/arch/arm64/boot/dts/freescale/imx952-var-dart-m7.dtsi
-new file mode 100644
-index 000000000000..7353d388d894
---- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx952-var-dart-m7.dtsi
-@@ -0,0 +1,68 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Cortex-M7 configuration for the Variscite DART-MX952
-+ *
-+ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com/
-+ */
-+
-+/ {
-+	reserved-memory {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		m7_reserved: memory@80000000 {
-+			no-map;
-+			reg = <0 0x80000000 0 0x1000000>;
-+		};
-+
-+		vdev0vring0: vdev0vring0@88000000 {
-+			reg = <0 0x88000000 0 0x8000>;
-+			no-map;
-+		};
-+
-+		vdev0vring1: vdev0vring1@88008000 {
-+			reg = <0 0x88008000 0 0x8000>;
-+			no-map;
-+		};
-+
-+		vdev1vring0: vdev1vring0@88010000 {
-+			reg = <0 0x88010000 0 0x8000>;
-+			no-map;
-+		};
-+
-+		vdev1vring1: vdev1vring1@88018000 {
-+			reg = <0 0x88018000 0 0x8000>;
-+			no-map;
-+		};
-+
-+		vdev0buffer: vdev0buffer@88020000 {
-+			compatible = "shared-dma-pool";
-+			reg = <0 0x88020000 0 0x100000>;
-+			no-map;
-+		};
-+
-+		rsc_table: rsc-table@88220000 {
-+			reg = <0 0x88220000 0 0x1000>;
-+			no-map;
-+		};
-+	};
-+
-+	cm7: remoteproc-cm7 {
-+		compatible = "fsl,imx95-cm7";
-+		mbox-names = "tx", "rx", "rxdb";
-+		mboxes = <&mu7 0 1>,
-+			 <&mu7 1 1>,
-+			 <&mu7 3 1>;
-+		memory-region = <&vdev0buffer>, <&vdev0vring0>, <&vdev0vring1>,
-+				<&vdev1vring0>, <&vdev1vring1>, <&rsc_table>,
-+				<&m7_reserved>;
-+		memory-region-names = "vdev0buffer", "vdev0vring0", "vdev0vring1",
-+				      "vdev1vring0", "vdev1vring1", "rsc-table",
-+				      "m7-reserved-ddr";
-+	};
-+};
-+
-+&mu7 {
-+	status = "okay";
-+};
-diff --git a/arch/arm64/boot/dts/freescale/imx952-var-dart-sonata-m7.dts b/arch/arm64/boot/dts/freescale/imx952-var-dart-sonata-m7.dts
-new file mode 100644
-index 000000000000..2f440da1c550
---- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx952-var-dart-sonata-m7.dts
-@@ -0,0 +1,71 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright 2027 Variscite Ltd.
-+ */
-+
-+#include "imx952-var-dart-sonata.dts"
-+#include "imx952-var-dart-m7.dtsi"
-+
-+/ {
-+	model = "Variscite DART-MX952 M7 on Sonata-Board";
-+
-+	/* SAI3 requires eDMA2, which is reserved for the Cortex-M7. */
-+	sound-wm8904 {
-+		status = "disabled";
-+	};
-+};
-+
-+/* Reserve the peripherals used by the Cortex-M7 firmware. */
-+&edma1 {
-+	status = "reserved";
-+};
-+
-+&edma2 {
-+	status = "reserved";
-+};
-+
-+&flexcan1 {
-+	status = "reserved";
-+};
-+
-+/* Keep Linux I2C, SPI and UART controllers running in PIO mode. */
-+&lpi2c3 {
-+	/delete-property/ dmas;
-+	/delete-property/ dma-names;
-+};
-+
-+&lpi2c4 {
-+	status = "reserved";
-+};
-+
-+&lpi2c8 {
-+	/delete-property/ dmas;
-+	/delete-property/ dma-names;
-+};
-+
-+&lpspi7 {
-+	/delete-property/ dmas;
-+	/delete-property/ dma-names;
-+};
-+
-+&lpuart1 {
-+	/delete-property/ dmas;
-+	/delete-property/ dma-names;
-+};
-+
-+&lpuart3 {
-+	status = "reserved";
-+};
-+
-+&lpuart5 {
-+	/delete-property/ dmas;
-+	/delete-property/ dma-names;
-+};
-+
-+&lpuart8 {
-+	status = "reserved";
-+};
-+
-+&sai3 {
-+	status = "disabled";
-+};
-diff --git a/arch/arm64/boot/dts/freescale/imx952-var-dart-sonata.dts b/arch/arm64/boot/dts/freescale/imx952-var-dart-sonata.dts
-new file mode 100644
-index 000000000000..5e6d5676c4ae
---- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx952-var-dart-sonata.dts
-@@ -0,0 +1,467 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Variscite Sonata carrier board for DART-MX952
-+ *
-+ * Link: https://variscite.com/carrier-boards/sonata-board/
-+ *
-+ * Copyright (C) 2027 Variscite Ltd. - https://www.variscite.com/
-+ *
-+ */
-+
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/leds/common.h>
-+#include "imx952-var-dart.dtsi"
-+
-+/ {
-+	model = "Variscite DART-MX952 on Sonata-Board";
-+	compatible = "variscite,var-dart-mx952-sonata",
-+		     "variscite,var-dart-mx952",
-+		     "fsl,imx952";
-+
-+	aliases {
-+		gpio0 = &gpio1;
-+		gpio1 = &gpio2;
-+		gpio2 = &gpio3;
-+		gpio3 = &gpio4;
-+		gpio4 = &gpio5;
-+		i2c0 = &lpi2c1;
-+		i2c1 = &lpi2c2;
-+		i2c2 = &lpi2c3;
-+		i2c3 = &lpi2c4;
-+		i2c4 = &lpi2c5;
-+		i2c5 = &lpi2c6;
-+		i2c6 = &lpi2c7;
-+		i2c7 = &lpi2c8;
-+		mmc0 = &usdhc1;
-+		mmc1 = &usdhc2;
-+		mmc2 = &usdhc3;
-+		serial0 = &lpuart1;
-+		serial4 = &lpuart5;
-+		serial7 = &lpuart8;
-+		spi6 = &lpspi7;
-+	};
-+
-+	chosen {
-+		stdout-path = &lpuart1;
-+	};
-+
-+	clk_osc_can0: clock-osc-40m {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <40000000>;
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+
-+		button-back {
-+			gpios = <&pca6408_1 7 GPIO_ACTIVE_LOW>;
-+			label = "Back";
-+			wakeup-source;
-+			linux,code = <KEY_BACK>;
-+		};
-+
-+		button-down {
-+			gpios = <&pca6408_1 6 GPIO_ACTIVE_LOW>;
-+			label = "Down";
-+			wakeup-source;
-+			linux,code = <KEY_DOWN>;
-+		};
-+
-+		button-home {
-+			gpios = <&pca6408_1 4 GPIO_ACTIVE_LOW>;
-+			label = "Home";
-+			wakeup-source;
-+			linux,code = <KEY_HOME>;
-+		};
-+
-+		button-up {
-+			gpios = <&pca6408_1 5 GPIO_ACTIVE_LOW>;
-+			label = "Up";
-+			wakeup-source;
-+			linux,code = <KEY_UP>;
-+		};
-+	};
-+
-+	gpio-leds {
-+		compatible = "gpio-leds";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_gpio_leds>;
-+
-+		led-heartbeat {
-+			label = "Heartbeat";
-+			gpios = <&gpio3 27 GPIO_ACTIVE_HIGH>;
-+			linux,default-trigger = "heartbeat";
-+		};
-+	};
-+
-+	reg_usdhc2_vmmc: regulator-vmmc-usdhc2 {
-+		compatible = "regulator-fixed";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_reg_usdhc2_vmmc>;
-+		regulator-name = "VDD_SD2_3V3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&gpio3 7 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		off-on-delay-us = <12000>;
-+	};
-+};
-+
-+&flexcan1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_flexcan1>;
-+	status = "okay";
-+};
-+
-+&gpio1 {
-+	status = "okay";
-+};
-+
-+&lpi2c3 {
-+	clock-frequency = <400000>;
-+	pinctrl-names = "default", "gpio", "sleep";
-+	pinctrl-0 = <&pinctrl_lpi2c3>;
-+	pinctrl-1 = <&pinctrl_lpi2c3_gpio>;
-+	pinctrl-2 = <&pinctrl_lpi2c3_gpio>;
-+	sda-gpios = <&gpio2 28 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-+	scl-gpios = <&gpio2 29 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-+	status = "okay";
-+
-+	pca9534: gpio@22 {
-+		compatible = "nxp,pca9534";
-+		reg = <0x22>;
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		interrupt-parent = <&gpio5>;
-+		interrupts = <17 IRQ_TYPE_LEVEL_LOW>;
-+	};
-+
-+	/* Capacitive touch controller */
-+	ft5x06_ts: touchscreen@38 {
-+		compatible = "edt,edt-ft5206";
-+		reg = <0x38>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_captouch>;
-+		reset-gpios = <&pca6408_2 4 GPIO_ACTIVE_LOW>;
-+		interrupt-parent = <&gpio5>;
-+		interrupts = <13 IRQ_TYPE_EDGE_FALLING>;
-+		touchscreen-size-x = <800>;
-+		touchscreen-size-y = <480>;
-+		touchscreen-inverted-x;
-+		touchscreen-inverted-y;
-+		wakeup-source;
-+	};
-+
-+	typec@3d {
-+		compatible = "nxp,ptn5150";
-+		reg = <0x3d>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_ptn5150>;
-+		interrupt-parent = <&gpio5>;
-+		interrupts = <14 IRQ_TYPE_LEVEL_HIGH>;
-+
-+		port {
-+			typec_dr_sw: endpoint {
-+				remote-endpoint = <&usb1_drd_sw>;
-+			};
-+		};
-+	};
-+
-+	/* DS1337 RTC module */
-+	rtc@68 {
-+		compatible = "dallas,ds1337";
-+		reg = <0x68>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_rtc>;
-+		interrupt-parent = <&gpio5>;
-+		interrupts = <12 IRQ_TYPE_EDGE_FALLING>;
-+		wakeup-source;
-+	};
-+};
-+
-+&lpi2c4 {
-+	clock-frequency = <400000>;
-+	pinctrl-names = "default", "sleep";
-+	pinctrl-0 = <&pinctrl_lpi2c4>;
-+	pinctrl-1 = <&pinctrl_lpi2c4>;
-+	status = "okay";
-+};
-+
-+&lpi2c8 {
-+	pca6408_1: gpio@20 {
-+		compatible = "nxp,pcal6408";
-+		reg = <0x20>;
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		interrupt-parent = <&gpio5>;
-+		interrupts = <17 IRQ_TYPE_LEVEL_LOW>;
-+	};
-+
-+	pca6408_2: gpio@21 {
-+		compatible = "nxp,pcal6408";
-+		reg = <0x21>;
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		interrupt-parent = <&gpio5>;
-+		interrupts = <17 IRQ_TYPE_LEVEL_LOW>;
-+	};
-+
-+	st33ktpm2xi2c: tpm@2e {
-+		compatible = "st,st33ktpm2xi2c", "tcg,tpm-tis-i2c";
-+		reg = <0x2e>;
-+		label = "tpm";
-+		reset-gpios = <&pca9534 0 GPIO_ACTIVE_LOW>;
-+	};
-+
-+};
-+
-+&lpspi7 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_lpspi7>;
-+	cs-gpios = <&gpio2 4 GPIO_ACTIVE_LOW>,
-+		   <&gpio1 7 GPIO_ACTIVE_LOW>;
-+	status = "okay";
-+
-+	/* Resistive touch controller */
-+	ads7846: touchscreen@0 {
-+		compatible = "ti,ads7846";
-+		reg = <0>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_restouch>;
-+		interrupt-parent = <&gpio2>;
-+		interrupts = <24 IRQ_TYPE_EDGE_FALLING>;
-+		pendown-gpio = <&gpio2 24 GPIO_ACTIVE_LOW>;
-+		spi-max-frequency = <1500000>;
-+		wakeup-source;
-+		ti,x-min = /bits/ 16 <125>;
-+		ti,x-max = /bits/ 16 <4008>;
-+		ti,y-min = /bits/ 16 <282>;
-+		ti,y-max = /bits/ 16 <3864>;
-+		ti,x-plate-ohms = /bits/ 16 <180>;
-+		ti,pressure-max = /bits/ 16 <255>;
-+		ti,debounce-max = /bits/ 16 <10>;
-+		ti,debounce-tol = /bits/ 16 <3>;
-+		ti,debounce-rep = /bits/ 16 <1>;
-+		ti,settle-delay-usec = /bits/ 16 <150>;
-+		ti,keep-vref-on;
-+	};
-+
-+	/* CAN controller */
-+	can0: can@1 {
-+		compatible = "microchip,mcp251xfd";
-+		reg = <1>;
-+		clocks = <&clk_osc_can0>;
-+		interrupt-parent = <&gpio5>;
-+		interrupts = <15 IRQ_TYPE_LEVEL_LOW>;
-+		microchip,rx-int-gpios = <&gpio2 22 GPIO_ACTIVE_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_can>;
-+		spi-max-frequency = <12000000>;
-+	};
-+
-+};
-+
-+/* Console */
-+&lpuart1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_uart1>;
-+	status = "okay";
-+};
-+
-+/* Header (J6.4, J6.6) */
-+&lpuart8 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_uart8>;
-+	status = "okay";
-+};
-+
-+&usb1 {
-+	dr_mode = "otg";
-+	hnp-disable;
-+	srp-disable;
-+	adp-disable;
-+	usb-role-switch;
-+	disable-over-current;
-+	samsung,picophy-pre-emp-curr-control = <3>;
-+	samsung,picophy-dc-vol-level-adjust = <7>;
-+	status = "okay";
-+
-+	port {
-+		usb1_drd_sw: endpoint {
-+			remote-endpoint = <&typec_dr_sw>;
-+		};
-+	};
-+};
-+
-+&usb2 {
-+	dr_mode = "host";
-+	adp-disable;
-+	hnp-disable;
-+	srp-disable;
-+	disable-over-current;
-+	status = "okay";
-+};
-+
-+&usdhc2 {
-+	pinctrl-names = "default", "state_100mhz", "state_200mhz", "sleep";
-+	pinctrl-0 = <&pinctrl_usdhc2>, <&pinctrl_usdhc2_gpio>;
-+	pinctrl-1 = <&pinctrl_usdhc2_100mhz>, <&pinctrl_usdhc2_gpio>;
-+	pinctrl-2 = <&pinctrl_usdhc2_200mhz>, <&pinctrl_usdhc2_gpio>;
-+	pinctrl-3 = <&pinctrl_usdhc2>, <&pinctrl_usdhc2_gpio>;
-+	cd-gpios = <&gpio3 0 GPIO_ACTIVE_LOW>;
-+	vmmc-supply = <&reg_usdhc2_vmmc>;
-+	bus-width = <4>;
-+	status = "okay";
-+};
-+
-+&scmi_iomuxc {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_hog>;
-+
-+	pinctrl_hog: hoggrp {
-+		fsl,pins = <
-+			/* GPIO Expanders shared IRQ */
-+			IMX952_PAD_GPIO_IO37__WAKEUPMIX_TOP_GPIO5_IO_17		0x31e
-+		>;
-+	};
-+
-+	pinctrl_can: cangrp {
-+		fsl,pins = <
-+			IMX952_PAD_GPIO_IO35__WAKEUPMIX_TOP_GPIO5_IO_15		0x31e
-+			IMX952_PAD_GPIO_IO22__WAKEUPMIX_TOP_GPIO2_IO_22		0x31e
-+		>;
-+	};
-+
-+	pinctrl_captouch: captouchgrp {
-+		fsl,pins = <
-+			IMX952_PAD_GPIO_IO33__WAKEUPMIX_TOP_GPIO5_IO_13		0x31e
-+		>;
-+	};
-+
-+	pinctrl_flexcan1: flexcan1grp {
-+		fsl,pins = <
-+			IMX952_PAD_PDM_CLK__AONMIX_TOP_CAN1_TX			0x39e
-+			IMX952_PAD_PDM_BIT_STREAM0__AONMIX_TOP_CAN1_RX		0x39e
-+		>;
-+	};
-+
-+	pinctrl_gpio_leds: ledgrp {
-+		fsl,pins = <
-+			IMX952_PAD_CCM_CLKO2__WAKEUPMIX_TOP_GPIO3_IO_27		0x31e
-+		>;
-+	};
-+
-+	pinctrl_lpi2c3: lpi2c3grp {
-+		fsl,pins = <
-+			IMX952_PAD_GPIO_IO28__WAKEUPMIX_TOP_LPI2C3_SDA		0x40000b9e
-+			IMX952_PAD_GPIO_IO29__WAKEUPMIX_TOP_LPI2C3_SCL		0x40000b9e
-+		>;
-+	};
-+
-+	pinctrl_lpi2c3_gpio: lpi2c3gpiogrp {
-+		fsl,pins = <
-+			IMX952_PAD_GPIO_IO28__WAKEUPMIX_TOP_GPIO2_IO_28		0x31e
-+			IMX952_PAD_GPIO_IO29__WAKEUPMIX_TOP_GPIO2_IO_29		0x31e
-+		>;
-+	};
-+
-+	pinctrl_lpi2c4: lpi2c4grp {
-+		fsl,pins = <
-+			IMX952_PAD_GPIO_IO30__WAKEUPMIX_TOP_LPI2C4_SDA		0x40000b9e
-+			IMX952_PAD_GPIO_IO31__WAKEUPMIX_TOP_LPI2C4_SCL		0x40000b9e
-+		>;
-+	};
-+
-+	pinctrl_lpspi7: lpspi7grp {
-+		fsl,pins = <
-+			/* j16.4 ADS7846 */
-+			IMX952_PAD_GPIO_IO04__WAKEUPMIX_TOP_GPIO2_IO_4		0x3fe
-+			/* j14.4 MCP2518FDT */
-+			IMX952_PAD_UART2_TXD__AONMIX_TOP_GPIO1_IO_7		0x3fe
-+			IMX952_PAD_GPIO_IO05__WAKEUPMIX_TOP_LPSPI7_SIN		0x3fe
-+			IMX952_PAD_GPIO_IO06__WAKEUPMIX_TOP_LPSPI7_SOUT		0x3fe
-+			IMX952_PAD_GPIO_IO07__WAKEUPMIX_TOP_LPSPI7_SCK		0x3fe
-+		>;
-+	};
-+
-+	pinctrl_ptn5150: ptn5150grp {
-+		fsl,pins = <
-+			IMX952_PAD_GPIO_IO34__WAKEUPMIX_TOP_GPIO5_IO_14		0x31e
-+		>;
-+	};
-+
-+	pinctrl_reg_usdhc2_vmmc: regusdhc2vmmcgrp {
-+		fsl,pins = <
-+			IMX952_PAD_SD2_RESET_B__WAKEUPMIX_TOP_GPIO3_IO_7	0x31e
-+		>;
-+	};
-+
-+	pinctrl_restouch: restouchgrp {
-+		fsl,pins = <
-+			IMX952_PAD_GPIO_IO24__WAKEUPMIX_TOP_GPIO2_IO_24		0x31e
-+		>;
-+	};
-+
-+	pinctrl_rtc: rtcgrp {
-+		fsl,pins = <
-+			IMX952_PAD_GPIO_IO32__WAKEUPMIX_TOP_GPIO5_IO_12		0x31e
-+		>;
-+	};
-+
-+	pinctrl_uart1: uart1grp {
-+		fsl,pins = <
-+			IMX952_PAD_UART1_RXD__AONMIX_TOP_LPUART1_RX		0x31e
-+			IMX952_PAD_UART1_TXD__AONMIX_TOP_LPUART1_TX		0x31e
-+		>;
-+	};
-+
-+	pinctrl_uart8: uart8grp {
-+		fsl,pins = <
-+			IMX952_PAD_GPIO_IO13__WAKEUPMIX_TOP_LPUART8_RX		0x31e
-+			IMX952_PAD_GPIO_IO12__WAKEUPMIX_TOP_LPUART8_TX		0x31e
-+		>;
-+	};
-+
-+	pinctrl_usdhc2_gpio: usdhc2gpiogrp {
-+		fsl,pins = <
-+			IMX952_PAD_SD2_CD_B__WAKEUPMIX_TOP_GPIO3_IO_0		0x31e
-+		>;
-+	};
-+
-+	pinctrl_usdhc2: usdhc2grp {
-+		fsl,pins = <
-+			IMX952_PAD_SD2_CLK__WAKEUPMIX_TOP_USDHC2_CLK		0x158e
-+			IMX952_PAD_SD2_CMD__WAKEUPMIX_TOP_USDHC2_CMD		0x138e
-+			IMX952_PAD_SD2_DATA0__WAKEUPMIX_TOP_USDHC2_DATA0	0x138e
-+			IMX952_PAD_SD2_DATA1__WAKEUPMIX_TOP_USDHC2_DATA1	0x138e
-+			IMX952_PAD_SD2_DATA2__WAKEUPMIX_TOP_USDHC2_DATA2	0x138e
-+			IMX952_PAD_SD2_DATA3__WAKEUPMIX_TOP_USDHC2_DATA3	0x138e
-+			IMX952_PAD_SD2_VSELECT__WAKEUPMIX_TOP_USDHC2_VSELECT	0x51e
-+		>;
-+	};
-+
-+	pinctrl_usdhc2_100mhz: usdhc2-100mhzgrp {
-+		fsl,pins = <
-+			IMX952_PAD_SD2_CLK__WAKEUPMIX_TOP_USDHC2_CLK		0x158e
-+			IMX952_PAD_SD2_CMD__WAKEUPMIX_TOP_USDHC2_CMD		0x138e
-+			IMX952_PAD_SD2_DATA0__WAKEUPMIX_TOP_USDHC2_DATA0	0x138e
-+			IMX952_PAD_SD2_DATA1__WAKEUPMIX_TOP_USDHC2_DATA1	0x138e
-+			IMX952_PAD_SD2_DATA2__WAKEUPMIX_TOP_USDHC2_DATA2	0x138e
-+			IMX952_PAD_SD2_DATA3__WAKEUPMIX_TOP_USDHC2_DATA3	0x138e
-+			IMX952_PAD_SD2_VSELECT__WAKEUPMIX_TOP_USDHC2_VSELECT	0x51e
-+		>;
-+	};
-+
-+	pinctrl_usdhc2_200mhz: usdhc2-200mhzgrp {
-+		fsl,pins = <
-+			IMX952_PAD_SD2_CLK__WAKEUPMIX_TOP_USDHC2_CLK		0x15fe
-+			IMX952_PAD_SD2_CMD__WAKEUPMIX_TOP_USDHC2_CMD		0x13fe
-+			IMX952_PAD_SD2_DATA0__WAKEUPMIX_TOP_USDHC2_DATA0	0x13fe
-+			IMX952_PAD_SD2_DATA1__WAKEUPMIX_TOP_USDHC2_DATA1	0x13fe
-+			IMX952_PAD_SD2_DATA2__WAKEUPMIX_TOP_USDHC2_DATA2	0x13fe
-+			IMX952_PAD_SD2_DATA3__WAKEUPMIX_TOP_USDHC2_DATA3	0x13fe
-+			IMX952_PAD_SD2_VSELECT__WAKEUPMIX_TOP_USDHC2_VSELECT	0x51e
-+		>;
-+	};
-+};
 -- 
-2.47.3
+2.34.1
 
