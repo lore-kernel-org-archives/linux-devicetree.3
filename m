@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619782;
-	b=GMdkFWw+Z8fwDT2pdLSbX5v/0QXipwmIl8p0IYZCzIgwmP7zQSBqX8H+OnmeCuwDUAnD
-	 Fer001H8muMoDdBlv4UI7olE5CYkK6f1GDu0fYuRINywTaSTBbH2OQgsDhYmyaU2NqzWg
-	 pIvAYNAA+idgjFdecmW78K1sOPbpnUcm1Urisolly+iyIyNBAuRxNwEk+LHnSL565hUMw
-	 dbdEctj2cGywiFEGr8WnImU56aA+EaCAnrgKYI4v+ocz065myjcSaWgFU3FPIhyRXuep5
-	 hauaZmYM3Rp9H8O1cTcDvqVx1Xh7T2DTO8HDAafg5Kb0devqyyGTbn3v2FYXlY6TaQw==
+	t=1798619809;
+	b=SNbvh7Tg6sN+OKDVrRTLvngqxn1MfMa3N2+MV4hOAwaJ995crDrKjm3BphdYav0/JJCY
+	 iU9cLCtLkFdmWBxDd0NHeZOeO1UzYVJNvP9OHkb7IZBHIS+pLHrF05MMxdnCY9+WDqT80
+	 ahdqjuDd5xIKHwjb0yh96M7O3AzEtGcH5KDw0lE89xIWD4GAe6I8guI4uf7fALr5afrwi
+	 YB6YA6A/U4A+ZHcRIdXh1yuSrKxPN2ltkavELe85o8Izknh/MKzArovKlnmyq0XNZikKx
+	 IdC+ElTf5Ub4lcG9d9sCrX+o22KI9f7pqc8yluOuvBc+Z++g8ZIuNsM3+sYMYbe/z0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619809;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pXYMFibydCHFezy6JGQb8iZ/HpfZtg/RPDArSaO8mmw=;
-	b=UW42ZE0GTugoCYQGEPl1jWUFTP3bLzkX/U5pSp3fMOBOoPlDQhzT0fxXcDfHdyMxgNHP
-	 8UweggOAFKaXgLAXipBOkUGwt60iyEUq99EDXFizTpYhHdazNvmg7cxTNAqtWXx0VdANL
-	 P6Z0d1PbXGx+q4Ms7QVY/KTanc4f3qMiVDczFkrbD0+TqbQBFACBuJNNIEJBbhj2FusdP
-	 Roc7My/mMnTUEvxnmzRjL0Ue0QmVSCO1M2D6pFVFRJ2XeMX/lhYtsZm5dWGp8Mbdce+OQ
-	 J7bqNzEA/6PdombrQ+2S75nrvHkbea730AXHVKpj5LwteTPOfp+YNL4ascZumw5otOg==
+	bh=mgmfWLdlQg5y4m17oxsXPIInuyCXd8BSQRPX/Qv/ikI=;
+	b=o6p4kyAJrs5yY+n9o+q/E5+cJ7lubCmZz73RNSe3mUQ1VmiX4L+Q2KZWHKJWgawDXJZG
+	 xDRlz8iCo8tL5vY7oJli6KDNYl7AAuZsuLsFHEAub8ezL/n+yTLc51s5TTq9h0x6nV306
+	 i5lcoQMDWVXBeT8OkYFkxIIlqg2YtVpe1/fcJhcCL/FtSAKdCZmBnNo1zq4Hy1Vy73uk3
+	 4fLyv+32HADSA4lbT8O9X04hie4e7PNipaP1XWmXVrMVQlEk2Ku34OSNVbwbb8AKRmhMl
+	 TZgFxo8Rt9DJQW1c0y2IjpnY+uqibz0drb40GIweyEo2wIjrq/ZwEIoO2uHLLhQPc8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLWkZll1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KM1q3ktM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25AAD606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 08:36:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E24F5606A31F
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 08:36:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLWkZll1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8281D1F000DA;
-	Wed, 30 Dec 2026 08:36:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KM1q3ktM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51F951F000DA;
+	Wed, 30 Dec 2026 08:36:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798619781;
-	bh=pXYMFibydCHFezy6JGQb8iZ/HpfZtg/RPDArSaO8mmw=;
+	s=k20260515; t=1798619808;
+	bh=mgmfWLdlQg5y4m17oxsXPIInuyCXd8BSQRPX/Qv/ikI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oLWkZll1d33RMXr3vGcMZnsDqJEE+SHVFlIR3n9eLSSqa6WfAby8iPmu3LBG9fX2N
-	 pBbTgm69p+RimkNLQosVAyRJWWj2H3uBNYVLELcfy+aPBI71OzajQsIk20RdHqYsR9
-	 wUQdV0oH59co3o1TUoWrVscbfywQyZ6EAvxTm5XBum51/Cf7ZBI32ZdwUdeTcfIHv8
-	 1LRutAjmKKqKcXL+yN8zoZOcGfSgi1bs1op5+SA99PmWbvIZiaDOb5VAchi191Ai0/
-	 koHtipH2SnUiPmA/sgOvXdR/7npIme0SK3D6dlU6eLWzj6nki4Maz2fb+LrEQj7mbR
-	 NiBGhmzE1uq3Q==
-Message-ID: <sashiko-outbox-292493@kernel.org>
+	b=KM1q3ktMN6f09eXHTdmCUTie8yOJRzxF4T0LWzHYB4Tn0/gto6bWvR+VyCu+JL9Vm
+	 HyZ6y8ubtS2Y6zsxrfmwyMc6h1OCIs+oVhItVLaPz1GNFkXIHwjjBINFSO5gniQHD0
+	 EhRKqfRWNfwjAVvFWRTGUl+OxjxySC+zRB4nMWpu2IBizBqRrBS+YULdDsqOTjFrxW
+	 X1MoJiGnNBqkAI1R0kZdblHh6EL3rZYrIq0Aix5SIrx7Cx3r/L3y/8c29Kd82/q56K
+	 iJ5PTvm+rSzYZ3v33aXMXfuB/DIAuS+qy6WQq2M6833v7sBzlXKUsKo9/zqdRDr2P1
+	 dMwqee+CVkfjw==
+Message-ID: <sashiko-outbox-292494@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 10/12] iio: gyro: bmg160: move trigger setup into a
- helper
+Subject: Re: [PATCH 12/12] iio: gyro: bmg160: support interrupt trigger type
+ and open-drain
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jun Yan" <jerrysteve1101@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230082334.1664618-11-jerrysteve1101@gmail.com>
+In-Reply-To: <20261230082334.1664618-13-jerrysteve1101@gmail.com>
 References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
- <20261230082334.1664618-11-jerrysteve1101@gmail.com>
+ <20261230082334.1664618-13-jerrysteve1101@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,96 +61,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 08:36:21 +0000
+Date: Wed, 30 Dec 2026 08:36:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] iio: bmg160: bmg160_trigger_probe() splits error cleanup with
-  caller
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] iio: bmg160: rejecting IRQF_TRIGGER_NONE in
+  bmg160_trigger_probe() breaks probe
+- [Low] iio: bmg160: commit message contradicts diff on LVL bit and
+  omits -EINVAL break
 --
 
-commit c57f802e4b6d7ef4e1e04fe7964282ab4f5187e2
+commit 81f6a971616af89cf30c8657b83dfe142da321eb
 Author: Jun Yan <jerrysteve1101@gmail.com>
 
-iio: gyro: bmg160: move trigger setup into a helper
+iio: gyro: bmg160: support interrupt trigger type and open-drain
 
-This commit extracts the IRQ request and IIO trigger allocation and
-registration from bmg160_core_probe() into a new bmg160_trigger_probe()
-helper and removes the unused irq field from struct bmg160_data.
+This commit reads the IRQ trigger type and the drive-open-drain property in
+bmg160_trigger_probe() to configure the interrupt pin polarity and drive
+mode, and passes the retrieved trigger type to devm_request_threaded_irq().
+
+> The BMG160 interrupt pins support active high or active low polarity and
+> push-pull or open-drain drive, but the driver ignored the DT trigger type
+> and always requested a rising edge while leaving the LVL bit at its reset
+> value.
+
+[Severity: Low]
+Is this description accurate?  Commit "iio: gyro: bmg160: add INT1/INT2
+interrupt pin support" already added bmg160_config_int_pin(data, true,
+false), which explicitly sets the LVL bit to active-high.
+
+The commit message also omits the new behavior of rejecting untyped or
+non-edge IRQs with -EINVAL during probe.
 
 > diff --git a/drivers/iio/gyro/bmg160_core.c b/drivers/iio/gyro/bmg160_cor=
 e.c
-> index b007f46d3fd62..aa9966a0c946b 100644
+> index b0e7ca6589353..bcc0d0cf06886 100644
 > --- a/drivers/iio/gyro/bmg160_core.c
 > +++ b/drivers/iio/gyro/bmg160_core.c
 
 [ ... ]
 
-> @@ -1062,6 +1061,57 @@ static const struct iio_buffer_setup_ops bmg160_bu=
-ffer_setup_ops =3D {
->  	.postdisable =3D bmg160_buffer_postdisable,
->  };
+> @@ -1144,20 +1143,35 @@ static int bmg160_trigger_probe(struct bmg160_dat=
+a *data, int irq)
+>  {
+>  	struct device *dev =3D regmap_get_device(data->regmap);
+>  	struct iio_dev *indio_dev =3D dev_get_drvdata(dev);
+> +	bool irq_active_high, irq_open_drain;
+> +	unsigned int irq_type;
+>  	int ret;
 > =20
-> +static int bmg160_trigger_probe(struct bmg160_data *data, int irq)
-> +{
-
-[ ... ]
-
-> +	data->motion_trig =3D devm_iio_trigger_alloc(dev,
-> +						   "%s-any-motion-dev%d",
-> +						   indio_dev->name,
-> +						   iio_device_id(indio_dev));
-> +	if (!data->motion_trig) {
-> +		data->dready_trig =3D NULL;
-> +		return -ENOMEM;
-> +	}
+>  	irq =3D bmg160_get_irq(dev, irq, &data->int_pin);
+>  	if (irq < 0)
+>  		return irq;
+> =20
+> -	ret =3D bmg160_config_int_pin(data, true, false);
+> +	irq_open_drain =3D device_property_read_bool(dev, "drive-open-drain");
 > +
-> +	data->dready_trig->ops =3D &bmg160_trigger_ops;
-> +	iio_trigger_set_drvdata(data->dready_trig, indio_dev);
-> +	ret =3D iio_trigger_register(data->dready_trig);
-> +	if (ret) {
-> +		data->dready_trig =3D NULL;
-> +		data->motion_trig =3D NULL;
-> +		return ret;
+> +	irq_type =3D irq_get_trigger_type(irq);
+> +	if (irq_type =3D=3D IRQF_TRIGGER_FALLING) {
+> +		irq_active_high =3D false;
+> +	} else if (irq_type =3D=3D IRQF_TRIGGER_RISING) {
+> +		irq_active_high =3D true;
+> +	} else {
+> +		dev_err(dev, "Invalid interrupt type 0x%x specified\n",
+> +			irq_type);
+> +		return -EINVAL;
 > +	}
-> +
-> +	data->motion_trig->ops =3D &bmg160_trigger_ops;
-> +	iio_trigger_set_drvdata(data->motion_trig, indio_dev);
-> +	ret =3D iio_trigger_register(data->motion_trig);
-> +	if (ret) {
-> +		data->motion_trig =3D NULL;
-> +		return ret;
-> +	}
-> +
-> +	return 0;
-> +}
 
-[ ... ]
+[Severity: High]
+Can returning -EINVAL here regress probe when the IRQ has no trigger type
+set?
 
-> +	if (irq > 0) {
-> +		ret =3D bmg160_trigger_probe(data, irq);
->  		if (ret) {
-> -			data->motion_trig =3D NULL;
-> +			dev_err(dev, "Error probing trigger\n");
->  			goto err_trigger_unregister;
->  		}
->  	}
+Previously, bmg160_trigger_probe() always passed IRQF_TRIGGER_RISING to
+devm_request_threaded_irq().  Because bmg160 also supports ACPI (BMG0160)
+and board-file instantiation, irq_get_trigger_type() can return
+IRQF_TRIGGER_NONE or a firmware-configured non-edge trigger type.
 
-[Severity: Low]
-Should bmg160_trigger_probe() unregister data->dready_trig itself when
-registering data->motion_trig fails, instead of splitting cleanup with
-bmg160_core_probe()?
-
-Because bmg160_core_probe() jumps to err_trigger_unregister on any
-error, the helper must clear unregistered pointers on earlier failure
-paths.  A future error path that misses this would pass an unregistered
-trigger to iio_trigger_unregister().
-
-Calling iio_trigger_unregister(data->dready_trig) inside
-bmg160_trigger_probe() when motion_trig registration fails would drop
-all four NULL assignments and let bmg160_core_probe() return ret
-directly.
+Any error from bmg160_trigger_probe() aborts bmg160_core_probe(), disabling
+the entire gyroscope device.  Falling back to IRQF_TRIGGER_RISING when
+irq_type is IRQF_TRIGGER_NONE would preserve backwards compatibility.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230082334.1664=
-618-1-jerrysteve1101@gmail.com?part=3D10
+618-1-jerrysteve1101@gmail.com?part=3D12
