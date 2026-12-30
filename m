@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798615665;
-	b=2GWZ7JEbJexMzBkOrULVq668M8xv6YgySNXMniyjS5YkcGZzHoxnv8K+MXUPM1w4Y7/D
-	 03MtKr6qs35PWvpZYeRDIazeuVnZ7oh3p3S8gu4BHM9VPoG1kWJljjAachaKigbqQw8P2
-	 g+dTy9SUpFcJAS+z54CxiEdZip5M2T1sm491TTfPLTM0eru5BJSyMKXapq87f9M8rogNS
-	 i0eNRjkkPI+WoBDphbrj0Zlb5UFRKxYUuNIt8TyUh/uu2GKCLqTOX/DzKCN2tmjMYEjZJ
-	 0lfZ1CrQvqc6R/PEBA9ZBeCRIWiuodcdHxaVqlW1Qs3BLGnOWydWSq9zQ2x2z02aDrw==
+	t=1798615787;
+	b=YZR8KR8FOiV9W0lPRoy32R+OOhf8Kq/8lw9860tG7Ga9hXJjJuWAkulfASLG7tKAha+Q
+	 nZsiA6KTUBwIHg9g5PO4X9wx15szb377gBVBt0MSItF9r4XO+OWwh2M/NqcrS0zpuB/KK
+	 LyNEPkCl2ngJUY8oZgJktjAQ5CqeF9uSn8v3wvZAyXjme4D5JhWEGW/KHxIaXn14sZ5E5
+	 d5nLejbUOhGElymsoSFLrCAzXaBby14+5uua7rZVfneAmQIlaCNDtH4a2k6NO3RZksToJ
+	 zl3TDfnOnqoecGa5TXKMIqvR+ho1ZPK/Yg4JQ7JV+CdGxrc4r82uFWPc/y2krRTmsGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798615665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798615787;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=jv3b4ZsOmi45xCMge9FkDOmTQ3PdvDTLD4iFVfkPgPw=;
-	b=D1WGoZtQx97a/1ut0B22KbB71ApKqcBD9K+9YPEi/JxltrhiZkXHFmz5re10tybhspza
-	 BCQl8SDsbTmiHgVqYgakDfdX7ovwNDZBfiJW5THVCa51xZqJvlwNUTZ3B86aHUo63WxpD
-	 lFpmMsF2w4/V4LTnhjg7VtwUQxllhnBxhInJZ3sHH2S/imIUji0A/FZcDqtHDMRY0kLjA
-	 YyJOJ+KO3CIZpbCGf9pXiHO0CYAgyJYOwmsSj/cJJXtnfe0YGw4gnf9M86VSEKvt5qr94
-	 KNt6ePT725ymyAyPTozThZEN5NX+IwmHM+Vl6TJh9d75U6vp1f2n3JlXmchnv8bG0KA==
+	bh=Sin9XYkF2bb8vBEyL6eRt6WCteyiBD7EMK4egX9ixTw=;
+	b=TslBvz9NnliYtim445QSKcFB81WL7wGHLCEd/BoyC9UTTXBbZBWC+ghiLNAxEUVNbsYm
+	 EcwdyJrYuamxfnBUIVGcC3obxG0KnuxJdraRDCfQ1KWiXnxV8aMuBo/qvJaIZc6Pu5Bx0
+	 VAuH/YBQ7iDn1eS8XLWVo9kBhXXjX+V0b2hpK7ppf6qnXbfyxbnMRn3dkWrAIcv+zUSgK
+	 PLNcX8m4q5nLbMPPBV5QTPre7K+2xw/S0wmye/IF2wDA0TZvZs81MgCWX9H8RfP9gv8pS
+	 kn2I1vZI9Axx8nsiE0vYrtwvEMCcedokPj5Qx55Dlz7E7pp22YuPqo37WZamqqGQYmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQHiSggR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ukg1W6j3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8BF606A31F;
-	Wed, 30 Dec 2026 07:27:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F19606A31F;
+	Wed, 30 Dec 2026 07:29:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQHiSggR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 444A81F000D9;
-	Wed, 30 Dec 2026 07:27:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ukg1W6j3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 415D51F000DA;
+	Wed, 30 Dec 2026 07:29:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798615665;
-	bh=jv3b4ZsOmi45xCMge9FkDOmTQ3PdvDTLD4iFVfkPgPw=;
+	s=k20260515; t=1798615787;
+	bh=Sin9XYkF2bb8vBEyL6eRt6WCteyiBD7EMK4egX9ixTw=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=dQHiSggRRbhX5UXQk1tZQw+hduThintOAB5l900ao64hkFw46H2APa11CdCbIXhpE
-	 mFYFsyC/EUaD/5/61Ig6JZd027fUvtT5ioEet5yeaqUuILCMffmUhGv5h4a9OaQTL8
-	 J0X45ajQyN6Bz3rd5LLdcsRYgS38h3+w+TbjVmI2ufLMHC47j4kRVzPTuALz0XPxR0
-	 dFq10v21b/Glw7daUOr2gxJVBU6x4QInPzXEDY0BOfxRb0dROqlXeLlCVzv3M2S65m
-	 5uvrUGJx1qqaMrQ9DK1jc17IFYlh0gfB2ZPWn0KiVrxPbh51AwKRB6zngIItdJGfrb
-	 ECXaK+qL2aHaA==
-Message-ID: <2170767b-b1ae-4d04-8c68-70ee04596e1a@kernel.org>
-Date: Wed, 30 Dec 2026 08:27:32 +0100
+	b=Ukg1W6j3Y0+Y+3DEcMXKYcN6LsmTY1EBKQahWrdWTtQaq+TcAVCt87jt1y9zxs8ud
+	 UyfCGNJbqwxofLdddew2v+OxTwF4yDammgmBiePf4EPfx2XXyU/24DRrCZQ2oL2/wR
+	 A+mk540XOzcPmFMvqpqc4OBvkbehHaLXFJ8XvdZs+yfK9YM9Ahdkojd/nSV7QVws+5
+	 gcahZvSjY2ODFZ6n8XaeaD1/QuyZKtKUm/BKguNi/TY5jiEGQkYkcApwdgV7Aldgtk
+	 rGtDEM4RfW3AiUBR69DoyoE4701ffI/T10+/3eCrzktIrkX//0meVYDpSCdzAu4FOG
+	 KjjGIuC/YpWsQ==
+Message-ID: <478242b7-d629-40f1-9d30-aea2b8304ec5@kernel.org>
+Date: Wed, 30 Dec 2026 08:29:40 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,25 +52,16 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 02/11] dt-bindings: phy: amlogic: add GXBB, GXL and
- G12A HDMI TX PHY
-To: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
-References: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
- <20261228-meson-drm-create-hdmitx-phy-v7-2-69cab331c28c@aliel.fr>
- <20261229-jade-curassow-of-development-bb9ae6@quoll>
- <4bce4604-f614-4c78-8b36-eaeb04512102@aliel.fr>
+Subject: Re: [PATCH v3 1/2] arm64: defconfig: Enable Novatek NT37802 panel
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20261230-b4-jshekhar-maili-dcp-enable-v3-0-eef0f904c981@oss.qualcomm.com>
+ <20261230-b4-jshekhar-maili-dcp-enable-v3-1-eef0f904c981@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -116,39 +107,15 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <4bce4604-f614-4c78-8b36-eaeb04512102@aliel.fr>
+In-Reply-To: <20261230-b4-jshekhar-maili-dcp-enable-v3-1-eef0f904c981@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 29/12/2026 18:50, Ronald Claveau wrote:
-> On 12/29/26 09:12, Krzysztof Kozlowski wrote:
->> On Mon, Dec 28, 2026 at 06:28:39PM +0100, Ronald Claveau wrote:
->>> Extend the existing Meson8 HDMI TX PHY binding to also cover the PHY
->>> found on the GXBB, GXL and G12A SoCs, using the following compatible
->>> strings:
->>>
->>>   - amlogic,meson-gxbb-hdmi-tx-phy
->>>   - amlogic,meson-gxl-hdmi-tx-phy
->>>   - amlogic,meson-g12a-hdmi-tx-phy
->>>
->>> The PHY is a child of the HHI system controller.
->>>
->>> Since the binding is no longer specific to the Meson8 family, rename it
->>> to amlogic,meson-hdmi-tx-phy.yaml and update its title accordingly.
->>
->> Filename must match compatible.
->>
-> 
-> Ok, I will revert to the original name if renaming is discouraged. To
-> better understand, does the rule for generic names only apply to newly
-> created files?
-> 
-> According to the bindings guidelines [1] "In case of multiple
-> compatibles in the binding, use one of the fallbacks or a more generic
-> name, yet still matching compatible style."
+On 30/12/2026 07:52, Jayant Shekhar wrote:
+> Enable the Novatek NT37802 panel driver as a module in arm64
+> defconfig.
 
-There is simply no point in renaming files. You gain nothing but git log
-gets trickier.
+Why?
 
 Best regards,
 Krzysztof
