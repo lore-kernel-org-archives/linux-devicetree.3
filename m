@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.120.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620376;
-	b=Qpoe61KJW7WoYJPwZPyqxDJKthPJGJUo8yPBYCrrSkEnREpy0ziZ6PHZJO+eCdVw3L29
-	 QZ6e1e+LNjLtttJ6vdRAEbojN73EOxeltCV22yx+mHoC0D8EktUzDO/1y22QVkTrupWIW
-	 rr8aNu8MiagheB4hR4Io3BfZQuK/rfLhgzJAZtTFhEJBh8r2rVgfFQ6GioU+z5URuX+dF
-	 sqwTg6tHlgDnmZweNboSE/RpohzBu/ed+qRq1c5LSRCWe/iRjPQXTCuq9cF33K6bTHKiC
-	 Lhf5d0U7V/Ag2q1ZfTyviAqnK3Mwc+pSZ4a3b3LX8brySAdvdgyvPbIBWQRzfA/WBMw==
+	t=1798620797;
+	b=lRguJbZl1bX4K5X5lHVv799RIZ3m170cZgC/SBHGleABlqZjBfVRnbSAFaC8U+aRbE/S
+	 9NEZIeo8xxI6AWQjeZDpXkgN19F+bChZekk+2R3f+z+poAXZvx130su3qrf58EJFYEgQn
+	 u+M8rjwvkE/egZEQQMtm5HlCloPEsnMTKnbN0julGmKD0d72gt55DsqFS6udS19u/IsKK
+	 4jfiwz38rtDaHpWMdFtrh99Li2kmiZpt1A1MH+9Aby9yiMcWek5f1KXMcAEd8MT3mQA33
+	 Day8ktKQrpt7mV18rBOFhmmXAkraN7GaSRJvJFw7D5YpQe8vTK7aGM9gEM9rhZikUGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620376;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=IN0XLpWz/d89dm5SZvVfbqenjzubuqnHcXDomuU2UNE=;
-	b=XRRLpD7+v0i9JCu0ezHcL52Kx9DYcHDzDvQmKxUxN6zciKofbYoSCS2jU9VeElQRVZRN
-	 +RMt0GAYdqhRbG/9QXj93CUWqQ3vPAYZ4FwTcBt+FA1kxR6HJPstPzt17nDvyixHbs7eQ
-	 Pu3I6eUpHc1p9lqzQs7zjMZ1pfHmTnaQ+w17aOfHAXXmZBe7UkWc5CCAxQiM5KUgxBZSq
-	 FJTFbvylrp+p8J8ZbAdfRMdPJzn/jNVicU+w/JVi+UV1hBssN6yMcgT8rHUPf7gyPI+xN
-	 YMv0tqCVAzrkZxQnYaH+J5ZTWya84MHGv6r4ep8BhP5l5Fr1UaVrP8q1tCC67vadqMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620797;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=D3ie510OrSBRsXZb9zlu3fZubxUlQGIV2F9tm9Q+3Cc=;
+	b=YgKmYLsBmOzv78QakQOc7a0MX5QkknO2tmNorqKgohFnDFCIaqvliEDcaI1IUZ6Ph6nG
+	 WIGHFf9vTaM6UCVGZYZXGcEkB3AmjCMRknX9O6n/XCzM8QOW6myFbFKBhThtbiAlLwWib
+	 To/UQcpBKuNKhgtq5hBwek4oKt4slWfw3ahmkxHTvJ88Z7h+kbVbudmGxNHmNiVJ6uO3C
+	 vKKJMBRIJutwiQ01DnHsapyTdzZRDHkvn+ZAPRK0EjSz3bqM2v/RoUY+4CjS7T9WKIak7
+	 jWxJ0hb0cSOm5XoIU7VsFYiz/KAAxq8wdJq6+dyJLPmHBvbq/7iGF3Jrhko13PsN/eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=erikinkinen.fi;
-	spf=pass smtp.mailfrom=erikinkinen.fi;
-	arc=none smtp.remote-ip=172.234.120.78
-Received: from mail.erikinkinen.fi (mail.erikinkinen.fi [172.234.120.78])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObuQHsge;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A48C606A69C;
-	Wed, 30 Dec 2026 08:46:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A48C606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=erikinkinen.fi
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=erikinkinen.fi
-Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 76AD2200C7;
-	Wed, 30 Dec 2026 08:46:06 +0000 (UTC)
-From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-To: Lee Jones <lee@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	ChiYuan Huang <cy_huang@richtek.com>,
-	Andy Shevchenko <andy.shevchenko@gmail.com>,
-	ChiaEn Wu <chiaen_wu@richtek.com>,
-	mfd@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH 1/2] dt-bindings: mfd: mediatek: Make the MT6370 indicator optional
-Date: Wed, 30 Dec 2026 10:44:38 +0200
-Message-ID: <393d7461b7cdc2d3d85d5c48e870bc937ab79643.1798619643.git.erik.inkinen@erikinkinen.fi>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
-References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20658606A683;
+	Wed, 30 Dec 2026 08:53:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObuQHsge
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 761511F000D9;
+	Wed, 30 Dec 2026 08:53:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798620796;
+	bh=D3ie510OrSBRsXZb9zlu3fZubxUlQGIV2F9tm9Q+3Cc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ObuQHsgeL6EoDK7EtepWZky0R8WPtl+T1OWJqZGTDK0YZYhj3NY0Ey26oEbj8piuo
+	 YGOSyWOYh5y87VqvEtFk89JxiHcRFGTWPb2Ju7SXcyNrssVI7jxCWNBFoL5l8dmsPy
+	 pN3ebLezrgIdffsbD3RBoEwaGdWPfAAtoWFmzKoPNJFQJAGUngrCAlqFOWeh3eE6p2
+	 gO1W6pQ0Oav6uSL694jN1tByy6c48vljTtFOg/ua6TRJnoFGJ4N540cJfue+i6Iya4
+	 ndQ0faPqnK2eOge/bUtC4VF6LTRR5bqurnuLuQODg7AXqBrojWoxrHIp6jTKnhCbrd
+	 l9YGdcTY7WZlA==
+Message-ID: <sashiko-outbox-292528@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/3] arm64: dts: mediatek: tungsten-smarc: add audio
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gary Bisson" <bisson.gary@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261230-mtkaudio-v2-3-ebe7539ac293@gmail.com>
+References: <20261230-mtkaudio-v2-0-ebe7539ac293@gmail.com>
+ <20261230-mtkaudio-v2-3-ebe7539ac293@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,29 +61,30 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 08:53:16 +0000
 
-The Volla Phone and Volla Phone X use the MT6370 flashlight outputs
-but have no LEDs connected to the indicator outputs. Requiring an
-indicator node makes both device trees fail validation.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: mediatek: commit message wrongly claims to enable
+  adsp
+--
 
-Allow boards to omit the indicator node. Keep the existing constraints
-on the node when present and leave the flashlight requirement intact.
+commit 54cbcd6d42774d53fd40a015a08792da1bac50d7
+Author: Gary Bisson <bisson.gary@gmail.com>
 
-Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
----
- Documentation/devicetree/bindings/mfd/mediatek,mt6370.yaml | 1 -
- 1 file changed, 1 deletion(-)
+arm64: dts: mediatek: tungsten-smarc: add audio support
 
-diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt6370.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt6370.yaml
-index c9574b243046..abd498876f14 100644
---- a/Documentation/devicetree/bindings/mfd/mediatek,mt6370.yaml
-+++ b/Documentation/devicetree/bindings/mfd/mediatek,mt6370.yaml
-@@ -104,7 +104,6 @@ required:
-   - regulators
-   - adc
-   - backlight
--  - indicator
-   - tcpc
-   - charger
-   - flashlight
+This commit adds the sound card node and ETDM configuration for the
+Tungsten510 and Tungsten700 SMARC modules, wiring up analog audio on the
+WM8962 codec and HDMI audio output.
+
+> Enable the adsp as the soundcard wouldn't probe without it.
+
+[Severity: Low]
+Is this sentence accurate for what the diff changes?  The &adsp node
+already has status =3D "okay" in mt8390-tungsten-smarc.dtsi and is not
+modified here; the patch only adds mediatek,adsp =3D <&adsp> to &sound.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-mtkaudio-v=
+2-0-ebe7539ac293@gmail.com?part=3D3
