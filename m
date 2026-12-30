@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639449;
-	b=lF5UHAUVeuU3UgUcs3i7xy9KIGsfBT0AgdmJajZQuHs2Vk9CUrDTr28fB48LyozUdywp
-	 yaBpAhbTiJcm7OTQz5bE/hl2cgUBKLlsVfxtHC2By6jkePUAiYnWSF0/N7JGkV2eEByQp
-	 QjH3NiUqQuoGSCl2yD5ZLrCVWXT3Z/m5ifF/k+j98zmfIwrtwmaeQ3qWTa+r475u/RpX/
-	 Rybn41RLHnk6AF4iUVBLI6Sg8/5lHVFBGqC5m3Fv5B2q8bg8Ydr3o/g6kKosMFgHAF2DA
-	 JKM33Tfrn7DdHtefNJ3ekW5dr+bJkgDy5EEldCpj0s7jj5CFro4zzK1xoRvBug45kVw==
+	t=1798639470;
+	b=R6cA2V3jgarMCEToW+3q+t8uNV/JF6m4w84jIj9aF5H8NC8ctzFM2qQ2rEiz1QTEVQNl
+	 ECxny/p7cypFgNfb1kzAVMmdjbJxon5ZRMvYiG1DDW5i4qgMtsjKPw4qhVyubnz6Ldd8Q
+	 TG/8Tvl2bFZkaV+LICzFjbw52yYYC4PJXjL7DwftlsTz44xxNVNwUxt1WUGFsJAcPLtUp
+	 A3+NqJYoSOj+Mjpex5t5tP/tgPEgyHH/wiC6ZVSC/3pSrcuWiCwRrZZmnZqJx+dFqXMoj
+	 iuJxAuYkUEDZdY/oHtpRLW0s7dNbFZ5nAXhX3idOhetvQzTGsi57xnsej8+XJN8ELig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639449;
-	h=DMARC-Filter:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
-	bh=uLnMC9I9je0dNI0MLnaX0SfrRLGqe3vIcfdRw4R/3rU=;
-	b=KtJ0AVpjetSjIiYWWqYjdc7etppjhcVTggHjmMmPYkli1vrOKCJQ58NpPCI6lQ4/SHUd
-	 nZOp7MneN5/EoQ4lnL60m6CoL+10cf4p7U0sbBwAKIE9TNHUMC2pueUiDilgFAJKO0+vs
-	 S7j13iCNqkttpiHSy1Wz9Tl79QYUjg9x519/Gk9KBKfgZoPOIoG7GXwsPVlNPSsBlkiUZ
-	 ecj0Z9nRPFIML9FM+7HdxrrpQ9XzVPIup9wbbrxQYXRIqWJb8wFmwRIOwjmAifTMr2VU+
-	 5Ul1WD2/07ymqPOItaaHKLJA9rX4Hvysj0zDLLHPL57lpY0D8MvcTYBqWaC/mm0u1oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639470;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vJJRBBtDoYz3TGtepudMyg2l9hMYEE0EAGZKt+w6Nko=;
+	b=IRt4o0et3/qyXrstDL8vyFnbo9X940g6VOWkjUD24245Vj8xvqDahi6Tm2oVQdM0KAfB
+	 IdsTRvyeq74kBU8/eBfGN8a5uAOcbuk5gVF12DgjbtrOaxPe8Jna32UFdbOX5lkhS/WQg
+	 Vjc+EiI5aj7o5SP2el9FTQvSDfOgCUCYb0A/dmcmXWtcsFcEPWl/BAnB75ZfzVAtYalbS
+	 fmatkCLZc5WA6NTHyCQD8jefJHMaSAgXRgHp2KKYaQA8yhYCYIFDeIwYklGHWLGa+ZxbL
+	 GeIzV3QdNgKW69YFpoRpBIKarVpe0Zq8+F03jDo0w6WubR+xbg+DLgzGL9vwHwUY8SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	arc=none smtp.remote-ip=64.106.246.77
-Received: from mailsc.amlogic.com (unknown [64.106.246.77])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zjvag8Ku;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A644606A31F;
-	Wed, 30 Dec 2026 14:04:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A644606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
-Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 30 Dec
- 2026 06:04:03 -0800
-From: Cheng Li <cheng.li@amlogic.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-CC: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
-	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
-	<khilman@baylibre.com>, <jbrunet@baylibre.com>,
-	<martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
-	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <linux-phy@lists.infradead.org>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-amlogic@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v3 1/6] dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
-Date: Wed, 30 Dec 2026 14:03:50 +0000
-Message-ID: <20261230140350.1299809-1-cheng.li@amlogic.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230-imperial-delightful-seal-fef4ff@quoll>
-References: <20261229-cvbs-community-v3-0-04e920cf14ea@amlogic.com> <20261229-cvbs-community-v3-1-04e920cf14ea@amlogic.com> <20261230-imperial-delightful-seal-fef4ff@quoll>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D566C606A686
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 14:04:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D566C606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zjvag8Ku
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso56144265e9.1
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:04:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798639468; x=1799244268; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vJJRBBtDoYz3TGtepudMyg2l9hMYEE0EAGZKt+w6Nko=;
+        b=Zjvag8KuczIo3NxdxpMlcNEFRsy/sFhPwT0bll8rLddTglpD1kSo452ZcKyjnAgZyt
+         00le/dCaTDBkMZQrnQOfmuIYZvBr4OtgM0oAssCrtRaEa01wzgmsldrOP31AvbcMm34s
+         O2GN0d7rfIXqj9AS9MmUYfGufvUzijjIh0m6tVVYVvieEyP2ZceHACYqq91fp9FZ0oAA
+         rV7EzOZsMRtHBzSEtPwgravkTPYt1Izcd3CpEJTAaVVZsagrDgtlE6EOZsB5IbeFpGVJ
+         CjPLu70Xp3SxRP6F4fUp3HPTcjY7PEJh0/oIsRZDl04kCWEf1gP2EYlWgQZExVpmwJTQ
+         FaKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798639468; x=1799244268;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vJJRBBtDoYz3TGtepudMyg2l9hMYEE0EAGZKt+w6Nko=;
+        b=2b+w2HLgGj+tMk2tofMpGwPi+88fH1yI6PlESdgRBVOiDGUTSkrvnvO6PpibgLkYnJ
+         nZnryYJJVxRlvt4YO+pwozD7UOZ89AetIm1AKcuAetamzcwo90RdRksmzhEYgHJFvDTh
+         0Qe/+8Xdh2sin8nSoZsDYMQl8s2susYiNBdQPLT7iLq0ZjcYS1kFc2oXCf0B/bTrEyXl
+         QROd3li6J+cRUZt6qc7i9XxQDXJigcn28kvwn1cOUhBr9hVI+JxUQJyEmgTbMJot1GNp
+         V2Jl7XODd301XtcpJKLBnQ0fEjazKvSYdOHGrSHgxZ2MwXOturryaMg8Q9IUba53Ot1g
+         NcgA==
+X-Forwarded-Encrypted: i=1; AL+hErF9Lia8SbtG8vMer/GWYprehymFHZvl9ijS4uhHV92ZfqJxVKeFH7dQ7Og3WuNmEx6mvp0uL0pN320n@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJ5w4rvNPGJXXnQJJ37Yytgk0+OS2fr5y5HtPWlfWjcD6ifMnJ
+	rdpgfdd2UV/HLKcGlKwA3wTkpMEHTWClCnJfNZTvNHZRF/4iqKpblbN2
+X-Gm-Gg: AZFdTZdn0dARvamLnVWA+tEQBWdPFzGWu/XKB8QgZiHZt9oOgktTrl5kFGp38pWVHoM
+	E2kLOz54hUHpw8sLTz9gSPLUN8NbkHxMX+kfVbag3G3ocKkGKa5pPzdqmrR6ELJIGNd9aJ7RxTA
+	fqKuYP5jhlNoZK8cvLDusnm7gXZR+RtBY23tS+z8VfLvdiTN93WDnKupTFVNf+Uxv0x5UicqUb8
+	JKkCy3sW2fh0cVXlfLL5w/YaM+t6Yyl8oZepXl6YjQQomntGS/l9A6KhEqUZ+7h4F1baL3ITJnZ
+	OQjPEVRecPRrBWgowpEIYJXR0xHat/7QbhshSpMyPRkN0WBSdAzYn3VlwKvUJZNPRUCXmab3nXz
+	AjJx2hOp0Jm1C2ljtQVarZTlN8iigNGPRw3okSzho5Wst3SWizQXjf9qBS0cuEy+o+QyvjaRweh
+	qclJ/Q29I1JdYHoZu6jp9OASxENLdEiHvyMMEnP1df/F8gSmDH68e6i/KXy6xDpxku/tWbAgYs6
+	dAgDBLiAkKiFEM4LB92EAbN9CCFsD8Ab8/Fetshy6IYGZ6YyXur2qr//hSw8CyYdWzPgJ9fEptU
+	dNzy45TPgfK5/KsfXSFwj/V5lf+jcnM9iuKk4x2ETA==
+X-Received: by 2002:a05:600c:1d97:b0:4bd:ae52:3308 with SMTP id 5b1f17b1804b1-4bdcf8d69edmr408194755e9.20.1798639468070;
+        Wed, 30 Dec 2026 06:04:28 -0800 (PST)
+Received: from pipa ([109.166.136.56])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm598063475e9.4.2026.12.30.06.04.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 06:04:27 -0800 (PST)
+From: Illia Novikov <illania22@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Arec Kao <arec.kao@intel.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Illia Novikov <illania22@gmail.com>
+Subject: [PATCH 0/3] media: ov13b10: Add DT support and enable on Xiaomi Pad 6
+Date: Wed, 30 Dec 2026 14:04:04 +0000
+Message-ID: <20261230140407.72041-1-illania22@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,61 +106,24 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
 
-On Wed, 30 Dec 2026 09:40:49 +0100, Krzysztof Kozlowski wrote:
-> On Tue, Dec 29, 2026 at 08:50:34AM +0000, Cheng Li wrote:
-> >   GXM reuses the GXL programming interface and is therefore described using
-> >   the amlogic,meson-gxl-cvbs-dac compatible.
->
-> Do not write schema in free form text.
+This series adds DT bindings and OF match support for the OmniVision
+OV13B10 sensor and enables it on the Xiaomi Pad 6 (sm8250-xiaomi-pipa).
 
-Ack, I'll remove that sentence from description in v4 and express it in
-compatible below.
+Based on earlier downstream pipa DTS work by Armandas Kvietkus (rmux).
+Tested on Xiaomi Pad 6.
 
-> > properties:
-> >   compatible:
-> >     enum:
-> >       - amlogic,meson8-cvbs-dac
-> >       - amlogic,meson8b-cvbs-dac
-> >       - amlogic,meson-gxbb-cvbs-dac
-> >       - amlogic,meson-gxl-cvbs-dac
-> >       - amlogic,meson-g12a-cvbs-dac
-> >       - amlogic,meson-s4-cvbs-dac
->
-> What happened with the fallback compatible? First you claim ALL of these
-> were compatible. Now you claim NOTHING is compatible.
+Illia Novikov (3):
+  media: dt-bindings: Add OmniVision OV13B10 sensor
+  media: i2c: ov13b10: add OF match support
+  arm64: dts: qcom: sm8250-xiaomi-pipa: add ov13b10 camera node
 
-Sorry, I misread your v2 comment and dropped all fallbacks instead of
-only removing the generic one. The register layouts and programming
-differ between meson8, gxbb, gxl, g12a and s4, while gxm matches gxl
-and meson8b matches meson8 in the driver. In v4 I'll use:
+ .../bindings/media/i2c/ovti,ov13b10.yaml      | 125 ++++++++++++++++++
+ .../boot/dts/qcom/sm8250-xiaomi-pipa.dts      |  86 +++++++++++-
+ drivers/media/i2c/ov13b10.c                   |   9 ++
+ 3 files changed, 219 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov13b10.yaml
 
-  compatible:
-    oneOf:
-      - enum:
-          - amlogic,meson8-cvbs-dac
-          - amlogic,meson-gxbb-cvbs-dac
-          - amlogic,meson-gxl-cvbs-dac
-          - amlogic,meson-g12a-cvbs-dac
-          - amlogic,meson-s4-cvbs-dac
-      - items:
-          - const: amlogic,meson-gxm-cvbs-dac
-          - const: amlogic,meson-gxl-cvbs-dac
-      - items:
-          - const: amlogic,meson8b-cvbs-dac
-          - const: amlogic,meson8-cvbs-dac
+-- 
+2.98.0
 
-> This is just confusing and with several comments unaddressed I am
-> assuming you just send us slop.
-
-Fair enough. I already dropped $nodename, trimmed the parent syscon
-text, reduced to one example and updated the HHI sysctrl example in v3,
-and ran dt_binding_check/CHECK_DTBS=y, though I missed the free-form
-text and over-corrected the fallback compatible. I'll fix both and
-wait for any other reviews before sending v4 next week.
-
-Best regards,
-Cheng Li
