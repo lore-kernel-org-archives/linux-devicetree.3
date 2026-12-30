@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798645381;
-	b=WmlkMw29l4A7g21vJx5MBN9Ms6oRnmiLcwzM2r6eWXHHTj6SfxUtx2WPlEEOPko9xRcZ
-	 Nw9Pjhk/64APreyS9ZrdKlXye0tKJc2pOIbqpJ9zbd8tc995awDxipUm7922t5Rj2lD3N
-	 ipR05meRF16LckCUIdvgFGNMIP8HySYHdW2JE/qQMYkfHecH1/yUmdpKmUTzoLtZanyKs
-	 hqEwSARSYC0FAUSC8DZYyJIRNk3H57U6ACimppG6TKPlIjfihS2a1+df2LnT3p5F4KwpQ
-	 tuu2xLcxZ5Qs34z5fvrGJlpLRJbkej/6afbuXwHh0IDaqTEiShRJm5EWlD0GV68LeJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645381;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=c6RYmv5QmCGquM70SHeNxv2gmxVkl2hZYpiVNoqGilc=;
-	b=kUeHjzC5mWi/eO9KR2cOtNhQ4UgrS4tJtCsqXWzFHb89T2QBJt7JbQTAkj5GwoeuvVUp
-	 YPfqAElSuMhta7g6YKZZUJ0RgY9SSpd6EoDpRIOhMs8Ca8TfnpDlRefaGKQnpjUCxPeL9
-	 +GSe4ouFBjpUCp1QXC3NolgS+yj1FdNZTT9sJnrUfuhMFyy/gjvdXuv8acOzDNel92u68
-	 vhEW6U3Yb6V/Jx8hSVptcSy9Yyu1RmpMHJeUQaIBz2cUlAtTQM2HoEQ/e/aoz29quQHqo
-	 i6OlfbydUUiVP7v75zTYZo69q+Eqrkh6Nk+NYlmY2pSIeOIDkqF5ID/56PPg7zR6aXQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hfaLQKw3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798645691;
+	b=sAAmouOkx/pi2xrmci68h1l0LvEUnL4va70trWtaWXYpTmtVL7AaloMAJPP95vzjd87z
+	 WtP9WnwErYpxeePL54rDtN6k/V2JPUEAh5NS0xZiSy82YxaVOdETqITFCMN873VZ/XNeK
+	 ZLkXIBnBoprGlt+phYExe4MnfLGSHRgg6hkrdvOnASiycV1keGQi2nr4vYG9qlLz8Yg9g
+	 KlRvTv7Y1O+DV4V/ynywBcz4SZOJouIm3godazFVLvNuF4iFIC8e2HV16KuKFy9YP1WYR
+	 NNbO39ShamnDJ0TLIitBGTdOagN/q3J8KQtiOuvv5mdFDd3A7wEOMTq7CyKHp+A0jkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645691;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=LXKDxs7zLNQd3pFClp3kCEXPgcJ0eY6i52qVvS4CGQM=;
+	b=fnfxBHtRuFcNMHTvtrv6J6+a5OoYhOFBWV+SLXHc5K93wXYnPFpjFQMRCO18sYhOpGtl
+	 qi7IXliMWo2hfBh6tcPjI3Hw9pQROdyo7EGlfUmGLF60ff3k3dwOTRIyQ9TzzS3P8LRrA
+	 G2DBAsPSSSe0q+S9aeLp4kZQ/YiLN7rN4IXWwu9wd5QGbn2vIN2hPJPItwhqntJdjFXj0
+	 0Fw8qMGDOKQU9EGjAVOAUgBHBy57y7MfVzJmdGfVdCRgIne9LvpX0cYuK6LQsTiTxjf/E
+	 oGtMaZRom9RGdCmMtjhZRN5wUs4/JqUt2aWbX3EN7qqWmM4Zvr3Jg1eyR28pVjMMDmA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	arc=none smtp.remote-ip=79.135.106.118
+Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B527606A683
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 15:43:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B527606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hfaLQKw3
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6d02bc3dc44so100382a12.0
-        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 07:43:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798645379; cv=none;
-        d=google.com; s=arc-20260327;
-        b=O+hBnxx9CZ3TAsNH6VC2zhZcbGXDqgBNdE/ZueW1Stx73xrj45O8nqe59vjC5cbgGL
-         h1xtNNmVP1s+5LT3l+a7vFPQPWgrnc8HmoQxhJRPBWO/Sj/ug55yaTkcphIDDE33tW0N
-         zEabv8uN5aS98ZWQFmsuLaRE8jt4dtwGc9vV8EqTxMqEoN32hC6klWjUCZuwL6qc+q0X
-         807PDQdx30jhCMLolJYWAXV6xqEgrU2uNGkTdce/HcJ2Q5dVChR6PpjN8CVQZe3FJtUU
-         CATdDPFtq+0+vngVMJZqH1G15dBmf79vFDpHfZFXKkgnHjFkUkNq6VBfCrXVGfP9Na5S
-         CuKQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=c6RYmv5QmCGquM70SHeNxv2gmxVkl2hZYpiVNoqGilc=;
-        fh=+Kn94FVzl6rE7mDhn4pFvEHlRshbQ57dQ5o19v04Oyg=;
-        b=NxO/05mkaYiYaJdPqN2WMJjSlobuKYmBqA6PYY3aYc/4lWeVyGcsSah3tn6GSWi9r6
-         nO7YAK/6I0GStc5rCK8A1eyTgFejCmSgwd2jGXbXMQ7LyZn5DscTeqWty5e6X98nsY4h
-         iUd0TgmEtP+ATwE+RLiL+AE5uJaBK8B6UEKmwNHP6slFWeSURlLxC8cSFYVzvj6TtXuq
-         6f40prUrPfZ7pG3D0svNEAAOA1jMsxLfWmNBVeinV6KvR61Y27ERXgfgrZ7pC83bE4Uh
-         6tl8X7prMfnfj4JNh5jTkSmGzFUzmS0JFwbalbko04g1JmRogDPnZ9XSKUwA8fPKm4RS
-         egUw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798645379; x=1799250179; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c6RYmv5QmCGquM70SHeNxv2gmxVkl2hZYpiVNoqGilc=;
-        b=hfaLQKw3yeEj5hkLICnVnoLWA+Xs+hatnSs0paBqq9fNpsa1aqYk+FesN3zmZCtCIN
-         zdn26mmNP7EBgASNXdV9TgRj2Qujx2xkqqdrRfglHFbrGSqpTCCW2i/BVuV8QgKxkvB2
-         iWVHJexqyD4P8GELzR9m0J/PpjqHm/BPFZq5jf77ek55O6KzorSpvMs8u9WSLVJHyvGS
-         2rmyQF6T1QjYMBDddbr6KBsF49gbyZcUsrqeP8d2RYpuZWyvcl3LHZM/e2dcHUTcWYW6
-         TWNWOcMf/jUlJEwZUHjTb3uVMF+/bKv4clUZzHc0dDoKNVuH0uIxUvvgLoGERdkK5bNc
-         UKew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798645379; x=1799250179;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=c6RYmv5QmCGquM70SHeNxv2gmxVkl2hZYpiVNoqGilc=;
-        b=EMM6tNmxCmBW4uR2x2XEAfBqAnXLlIkFv43d/Wy+mtKAQ6d1o21NE9X4fygNhIbRhP
-         WxnIFzm8r6Y8sC4YMEMYW1PP1x9RrJna/qI6dFybvbgNHlRh65T7qd1T1c19XAHGrbYG
-         M59ZZX4Q1uzQpzValHWu9DomDsRXyyQLaz9O0RKTMJlYRCezbFz2Fmxv488yo3VYb5I5
-         xpONcP3YGbn1P6Eiz7218bL17Wl3M/xUnW9whZhh1/Os0wAeryCjI6YIuitFEUTap8Sl
-         HMpnQrwIWc8ONFO7z1ya1wW8UIsrD38QGsXboXVaNL678uTIepXr4d89WgqkpF2XP6Q1
-         UhaQ==
-X-Gm-Message-State: AB4q+uGKLSG336Zk1XU7ZBttRL5WuyIetQDJW5cuief3tsQczUuUunIb
-	7pLHV/wQL4wapPfJaXZCzkNQ6h9Cwn17gnV1vVbZz0E6aWa26bdGswf6OjESZrajW4q4HeU8s97
-	/bfltMi9Dg0yYiN3BQsrGaLRqWresTkjr6ranJWpYZA==
-X-Gm-Gg: AZFdTZc1ckwP0CreGeDgPcZ06ZrWwIeFE4fuTgr2asgSyXPfIcxTCcVIgofschCR65a
-	IcymqATag3akBka7q/ihbNj7+W2b1Pzu6q359e5WY7nx6w8eoBMz7A/qRXoxEwzOO8D1FAI9Ubb
-	W+S6Oz65nigmk7FUiALzf5785VTB0DFVK8zFXWTYJhUlRt3lXQtiDPGe+0DvYz+VzL+DVJCiUxU
-	pzIqJPC7qn5UClmCAKcVobcLrIwM4f2xvd641BySjgmOKVKJMuVnJmUVM6F3Eb9m708drHCTMoD
-	6wc6w1yV26ApXPSplxs0yGvlXXPnEqXckbvwrDrkWs9IIR/gwNHBNT6ParfQ3XJfGtqdbr4lAnB
-	giRsm9IP9ua64ydYt+G3hHLKLyCfdYuOiDmsTOPPHzevbXXGEM4TsWwDKJLilzxnCbkckfM9x7N
-	DNUCFmVCq1HzOfgYDbWPF/
-X-Received: by 2002:a05:6402:c303:b0:6b7:8b02:726e with SMTP id
- 4fb4d7f45d1cf-6d266a8e96cmr10689773a12.18.1798645378620; Wed, 30 Dec 2026
- 07:42:58 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD5A606A683
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 15:48:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD5A606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798645683; x=1798904883;
+	bh=LXKDxs7zLNQd3pFClp3kCEXPgcJ0eY6i52qVvS4CGQM=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=gmg4XClZfMfSlwjBJHDYUcmi91gvLBIZpMvmqT7lmj1EKIygIYDUpGuUeVM9+d4qz
+	 bhSGN+qwIMv61zOqrcsgFZQkdBZN1owYkqhfUCf3eZzXHIK/LlsA5905QIVbpdBG4L
+	 eUpveFxvCpBVf9bKiXozsW+KStC1skjusk7+o+/5u3WN+f/zyhyX1jpXUwUjypcIs5
+	 FhyIdnHjnEtDuHhhaxCYDpWq5STEPCMxzOXrm5keAaMQgWQ/67vbvdijpAD4YdYe82
+	 oI4nYKyil1si4vx8YnBNixWOIBme1Yerz5/x8Tdozy/aZNPqEld5qeJkbxSfSoyv1F
+	 /ygkT6GrbcgDQ==
+Date: Wed, 30 Dec 2026 15:47:55 +0000
+To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, ChiYuan Huang <cy_huang@richtek.com>, Andy Shevchenko <andy.shevchenko@gmail.com>, ChiaEn Wu <chiaen_wu@richtek.com>, mfd@lists.linux.dev, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 0/2] mfd: mt6370: Allow boards without indicator LEDs
+Message-ID: <4EQNE6RgNIP748DOVLnCMX2k67ws6Ce52yqOsUV2hz3gNpehttSaKCz3seEdfN1HflKJWZj8ekbTvdrewZrbQ5arWOcufSM7DCOcaNfZr4E=@protonmail.com>
+In-Reply-To: <20261230151352.19935-1-erik.inkinen@erikinkinen.fi>
+References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi> <l_QN1-_Peus6Q8ZQVCQeEjqrAfyrKgFEbjDtI29JMvL2OZYnybtf7Y2WX3nySqtw0LVFdCVtAULRI2Z0OCX4eYIthWQ444nz2CCsqzp305o=@protonmail.com> <20261230151352.19935-1-erik.inkinen@erikinkinen.fi>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: f605aa5cd6b9edbe2b3320a84b02e08dfe71960a
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -103,26 +61,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
- <20261230082334.1664618-8-jerrysteve1101@gmail.com> <sashiko-outbox-292487@kernel.org>
-In-Reply-To: <sashiko-outbox-292487@kernel.org>
-From: Jun Yan <jerrysteve1101@gmail.com>
-Date: Wed, 30 Dec 2026 23:42:46 +0800
-X-Gm-Features: Aa3M54rE6RogjRD9ZMEuVuyCYFsuADSd2qcFGyAl3DlvYwpdg5a01s4-UUZdYdA
-Message-ID: <CADOC9A9psfHx3pWB=B60=8zmE5nzXwQT_UCOce5r13H-riSKYA@mail.gmail.com>
-Subject: Re: [PATCH 07/12] dt-bindings: iio: gyroscope: bosch,bmg160: allow
- falling-edge interrupts
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Sashiko,
+On Wednesday, December 30th, 2026 at 5:14 PM, Erik Inkinen <erik.inkinen@er=
+ikinkinen.fi> wrote:
 
-> Commit 1f22b1319a86 ("dt-bindings:iio:gyro:bosch,bmg180: txt to yaml format
-> conversion.") only converted the existing bmg160.txt binding, which already
-> required IRQ_TYPE_EDGE_RISING.  Should the Fixes tag cite the commit that
-> originally introduced that requirement instead?
+> Dear Roman,
+>=20
+> Thank you for reviewing the series. I included the Devicetree
+> maintainers and mailing list in Cc. Could you please clarify which
+> recipients you would expect in To for the binding patch?
+
+The binding patch has only Lee in the To list, but there are also YAML
+schema maintainer and general devicetree maintainers. Please consider
+using scripts/get_maintainer.pl or b4.
+
+> > Are you sure the chip is physically present on the board?
+>=20
+> Yes. On the Volla Phone, register 0x00 at I2C address 0x34 returned
+> 0xe6 on five consecutive reads. The upper nibble identifies the MT6370.
+> I verified that flash channel 1 drives the rear LED on both phones.
+> On the Volla Phone X, I also tried all four indicator outputs. None
+> produced any visible light.
+>=20
+> I should have been clearer about "downstream". I reproduced the probe
+> failure on both phones and tested the same driver change as patch 2/2
+> on both. The kernels were based on v7.4-rc7 for the Volla Phone and
+> next-20261218 for the Volla Phone X, with out-of-tree board support.
+
+Makes sense. That's usually called 'staging tree', while 'downstream'
+in the phone context is vendor kernel.
+
+> I tested the standalone series in User-Mode Linux (UML) with a
+> simulated I2C adapter. I had no board with indicator LEDs fitted.
+>=20
+> > Perhaps, add mt6370.dtsi like most PMICs do, include it in your board,
+> > [...]
+>=20
+> I agree that a separate check for each unused function would not scale.
+> I tried adding an indicator node with status =3D "disabled" and no LED
+> children to both board DTBs. That cleared the missing-indicator error
+> with the existing binding.
+>=20
+> In UML with CONFIG_SYSFS=3Dy, the unmodified MFD core skipped the
+> disabled indicator and the flash driver bound successfully.
+>=20
+> I did find one exception. With CONFIG_SYSFS=3Dn, CONFIG_OF_KOBJ is also
+> off, so the kernel drops disabled nodes when unflattening the tree.
+> In that configuration the MFD core registered the indicator device
+> and the RGB driver failed to probe, just as when the node was absent.
 >
->   Fixes: e8379e05e811 ("dt-bindings: iio: add Bosch BMG160 gyroscope sensor")
+> Both phones use CONFIG_SYSFS=3Dy, so a shared mt6370.dtsi with the
+> indicator disabled by default looks sufficient for these boards.
+>=20
+> Would the MFD and Devicetree maintainers prefer the shared .dtsi
+> approach, leaving the CONFIG_OF_KOBJ=3Dn case to be addressed separately?
 
-Will be fixed in v2.
+I belive this affects every MFD_CELL_OF then. If I understand correctly,
+the indicator driver failure shouldn't prevent other parts of PMIC
+working? In any case, hiding the issue in mt6370 doesn't look correct.
+
+I'll leave the final call to the MFD and DT maintainers though.
+
+Best regards,
+Roman
