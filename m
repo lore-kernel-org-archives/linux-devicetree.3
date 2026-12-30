@@ -1,57 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624435;
-	b=vO9GZ0l84pn8KOnA5RWpjEJZN5y/R2YVMb3OzJAQmQ7oc/z/eXZF+W9i3sI4HBG6kEg8
-	 hf/isb4JYwjOMjYkNHth9F0GECWkq3yzaxrmg5HJXdWOEhxZJbhNtRFAS6+JEt+6rnP5C
-	 0TO6SSq6kJy4FfllndWEelNRbCvdi/hF9IriQuScQ+3SV/FCI+kFR4ZT151RIa17flXiR
-	 YHmNW/Z2l1Z/9pwZofgKC/5Lu/V4tirkhFR6R3Vo93BYwDZ6vp8pu+T5VKJR5Ibenr4se
-	 2gXWNNgCQWqSUHafALXUZXbDzumKyE1qn6SMu8ownKygGo/A+CYT+4ggMYQzF+w1RxQ==
+	t=1798624438;
+	b=4pYSuQcUuYfGP7L6ixi3ASe0rbOjnmb6gfx/f1Eqkb8PPZkr8qwrhcneCA+CSl2TjfLv
+	 qXkC6xf7umpepRYM3nYupwkyRY8lxmt6cv1/D2cidVwq2LD3G06pzHJYG2oPd1NoJUNp0
+	 AHwO5R5ij+nadoyH+hwtpH+tsb2qV0NHat/FtNmQ31rsKKy/eopmji62ltGqpNL5BFyr7
+	 bOZGzc2m/2FDfNxbaDCSSJrwMd9aGmSnnV53kD4I+IyJZajzkOOtkxXCm5h1fnwl1J8ev
+	 +VoIip4LSJGoYU8XrfvG01DLUsQKGbNUmcHpKLz+BhMfxECaMkiZ9EyQz+Phf8AUkkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624435;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9iW4pmmCAPrilKIPLsujv2JVFiJ1jd0lYXq4SgAi35U=;
-	b=H+J2Fws3j/Zeoee0+QepGu40Y5JKrcIRd2THZxmQdLNwZSJxOMeLs69kKx5iUkd/U9YZ
-	 vG/2I+mQ/LNEf0LJjCeuFwUNkHGcWHHIpRgToBsYyXMKseZruA9rRQ1ceo49swlD6S28o
-	 oBZ1sct4FxkcONW61JwSdSn5Jdg237Jv/avGMo5d04bBW6GuEsVNpERBDjYKFPxKUWDrI
-	 6vvuvzfhMpoHLJiUsQZOkb0eKTduLepzaMp+3JMVhHxYw/ph8V0vpQRY6IJHBWOMPYZrf
-	 OZQJcu9ci0N11kKi60+Pwf6SXFQ1tar9EB8MD9iSaL5UPCikXko1RiN0WpWyuUszFzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624438;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UFI2FCNz3/OUUYdNi78KpI03W5/ZsojwTumlWb4jMac=;
+	b=j/w5TdNbhxAYWrvWYrCwVdgo6dUFehG3HWzXPpOLBh4ND+KQb6vdN7DnSDO78GP6jlbM
+	 xRaUWnz8gM2DQqhC/VglhEa7bjc1lGrL9MKH1cpXDYIWKdz1uyAuoqdkGpoyhYbQiz+8N
+	 6n0ErFmF8GVAPfYcksnLltCES8tVq4IgfYh7SO9ZOKfVs6gvGekhsG4XR2Ey33eGUionz
+	 33NPM0XwPdUnBT9BbnE8KdNDdvjDPHq2DwvliWr4kCQ0FnVmKvDodsdot/+n4no/jFzGo
+	 OhGuk57TkDxqkO5gNCXSPomCsTOtYw7yYO2PNHUSrOdGG+pI973KXHfc9jV32PTtmXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZl7lJJ0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uzHeSR9L;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 642C6606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:53:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74987606A31F
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:53:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74987606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZl7lJJ0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 186931F000DD;
-	Wed, 30 Dec 2026 09:53:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798624435;
-	bh=9iW4pmmCAPrilKIPLsujv2JVFiJ1jd0lYXq4SgAi35U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NZl7lJJ0pLQS7c2hAVz5YLcxs0QwoOrWQhl7BqLePbgWXWOdhn8Sgq2i1WnWGaIwC
-	 y/ay28uPelX9u/2yyL2i4x4lTB6jzlw0D98aiZWllSsHVHnYH2zKddITpfsIAyDtnI
-	 hlWFIi0e33CQ7sX93of4Xou0Pc+MZ4Y4msLuLGa0I9SAgq4TP+NOsYeyOFgpYKwoV9
-	 c3M4yRHNqby8MCLXqAMUb8qKlehblOreU+/K+vkZuHRPwF/6IjWDtLyLwaA4TxZMna
-	 5+orBWntG5hUF4MfOfNoLGQlp2om6wVwdyCFnbgon8BjXC5jfw4akl8JEWHmZwqhMg
-	 wHT0tPe7IdGpQ==
-Message-ID: <sashiko-outbox-292646@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/5] Bluetooth: hci_aml: move TCI operation parameters
- into device data
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ye He" <ye.he@amlogic.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230-bt-aml-w165s1-full-v1-1-1d9da20034c4@amlogic.com>
-References: <20261230-bt-aml-w165s1-full-v1-0-1d9da20034c4@amlogic.com>
- <20261230-bt-aml-w165s1-full-v1-1-1d9da20034c4@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uzHeSR9L
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f29820c39fso2155433b3a.0
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 01:53:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798624438; x=1799229238; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UFI2FCNz3/OUUYdNi78KpI03W5/ZsojwTumlWb4jMac=;
+        b=uzHeSR9LQpMiJPzgVXWESAX8DRHKnZYPEB8m/szAkKXmP1V2JLEFebRZfxZbb0ZaQf
+         O7gF+FdqiFCGiDCiyNvT0XIjDIozVOqJJKTaUO26xOYjXizuIa+2kW1uBxEhYVyXwoTn
+         z2uV7I1mSd2+dzj7qH+hyBTkJEns0mwEXtWobe1sLWRXWyl1OeM/j+lzi4ZnjheHlJXZ
+         Jb9LsdpPpLz7g8RtsTIxRIPTk5bo3V6UkdF5ZQLvu8mVFb+ijGsNuraSN7/JP3xjKXyq
+         GrTffDAUVOQVrz1FV1vMZ0OPPszMNZzqyGhrcati4pkVZTaPy3vWekCQ2HSTCyzZMw/Y
+         Lb/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798624438; x=1799229238;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UFI2FCNz3/OUUYdNi78KpI03W5/ZsojwTumlWb4jMac=;
+        b=QG2pVMBf0wDpj5jwAp9AO2ukceNmlRMne4tCb3MKrp0kMKVyNbScdD139YyhnTBex+
+         Hi3ilBbSVg1yCJ3UWD/P4H3xo8JxiK0swgE37owCL6i+Yamk3A6ZdXSFGpsLGyQks15G
+         T44WvqAYJy8lTEp5Q5uZREgcvdscP3ae0yvv+7FtRjZNG/In+fJ1Nj5schPkqMe0zMeo
+         eUE9nC0IxxPwN1HblEJEYWJtJ4/lJPfGik0ubBl4mdcUNO4RW2mx7e4n5jW0ghGZL2ce
+         m+JkjLSYK2d5ugX4xHsSpcloK7kY0ZGVuiaO2G8A/bXmOZDptytN7X7T/RdiZ7xgzSQu
+         0+nQ==
+X-Forwarded-Encrypted: i=1; AL+hErHG5VnDNx4yRgwF1vVY+fU1u8osWXoFeX07rLzsuoJAGDnmFmpm0Rn27bTssySKV8SJKTVr013tXVyj@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhXywphNYJycOOWqoyc+rucHewOQ8hvxiyOOP9A5eJEwjwyUZk
+	X4MAsKu7/zAxqYL0DT5peYbkqpdmbkOenQ/x/nRVCa+TOdPjoKgvrpVc
+X-Gm-Gg: AZFdTZefs6N3RnT/HvzCP7hX2pGxvHJPdVAIp0rstqBQ1VTioUd+UVqPc57A3Q9D0Jj
+	NSJCK7Q9ooTvS2fcsfo7rrTcOxs95pfhzAork/SzWSREKgYpiJMY7wiPglCz//vayaztNG/Yrwj
+	TfGsBg3HTHUzFf3Ht/ixQD6YAsoTN+xhhFF5FzFq4+FxGNACzkZDgBAVydgxcZNy0m6kynW/X4h
+	e6FfkEoarK/E92QTEXrR0WzT5I9B9TB1lOTSDhkr1v042b9Vd1rTcg8vq7XU/F16cgkJ3TZm/mx
+	szbVtiFtlgBEcXlr/bdwMnE8JKQo4Pz3D9b867BdBJyWL2EHnSwnUsOa2hlYfEa6LSHPPeo8KnX
+	lEpT4/KYn7wJqBmupp1IOylDJ/yAhT1KJCj0rIZzhg+DUWkeW2cf1asWi598cDPsXj0sGB4fkzi
+	HJ0Mrk7vwNxuTeTeRcHz5H7oPgJumtoFgoyIADNTgmQIPEgIqmqm8qLMjBODuhepWKpNqBV3aAD
+	mJ2gWX+GowDCxAvn3c1WMm3/7v5Fen33+ObYxEXmjjDMtIMCXZeGMxs+Mg7SSj+4C5DZ97HxXr0
+	xv0lUyOH4c67A7nQ8nyy6LqrMmM7Vn0LUpOeFO2FuKJZT3a/26h6fAZO3RRyM/1P5QdaZl4vOBd
+	s0qqCxzTAQweOn/4+DhqYhaqQdskemtnnFdXwWhpv5iPX7LxLaY3xD1jJZfHXypGbl0mPIrbKLv
+	Iog4HCisruNz4=
+X-Received: by 2002:a05:6a00:181b:b0:8f2:50bc:d27c with SMTP id d2e1a72fcca58-8f274daf8e5mr20904612b3a.54.1798624437638;
+        Wed, 30 Dec 2026 01:53:57 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b276sm24167047b3a.20.2026.12.30.01.53.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 01:53:57 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Hsieh Hung-En <hungen3108@gmail.com>,
+	Bob Hui <bg9oxa@163.com>,
+	Binbin Zhou <zhoubinbin@loongson.cn>,
+	Chancel Liu <chancel.liu@nxp.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Romain Perier <romain.perier@collabora.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	John Keeping <john@keeping.me.uk>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-sound@vger.kernel.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH 2/2] ASoC: codecs: es8328: Allow arbitrary SYSCLK in consumer mode
+Date: Wed, 30 Dec 2026 16:53:12 +0700
+Message-ID: <20261230095312.164558-3-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261230095312.164558-1-phucduc.bui@gmail.com>
+References: <20261230095312.164558-1-phucduc.bui@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,50 +120,41 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:53:54 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] Bluetooth: hci_aml: duplicated tci_data lookup chain across five
-  helpers
---
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-commit 32136e55e12fe2ed716d64fd93b88d49219a1a49
-Author: Ye He <ye.he@amlogic.com>
+es8328_set_sysclk() currently rejects frequencies outside the predefined
+MCLK ratio tables regardless of clock role. In consumer mode, BCLK and
+LRCLK come from the CPU DAI, so predefined SYSCLK constraints are not
+needed.
 
-Bluetooth: hci_aml: move TCI operation parameters into device data
+Allow arbitrary frequencies in consumer mode by clearing sysclk_constraints
+and mclk_ratios, while continuing to return -EINVAL in provider mode.
 
-This commit moves hardcoded TCI register addresses and operation parameters
-into a per-device struct aml_tci_data referenced from struct aml_device_dat=
-a.
+Fixes: 45749c918129 ("ASoC: es8328: Support more sample rates")
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+---
+ sound/soc/codecs/es8328.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-> diff --git a/drivers/bluetooth/hci_aml.c b/drivers/bluetooth/hci_aml.c
-> index 13c3a5811768e..235913a14f643 100644
-> --- a/drivers/bluetooth/hci_aml.c
-> +++ b/drivers/bluetooth/hci_aml.c
+diff --git a/sound/soc/codecs/es8328.c b/sound/soc/codecs/es8328.c
+index 5a0fd72bd00a..74ae1eeb2783 100644
+--- a/sound/soc/codecs/es8328.c
++++ b/sound/soc/codecs/es8328.c
+@@ -599,7 +599,11 @@ static int es8328_set_sysclk(struct snd_soc_dai *codec_dai,
+ 		es8328->mclk_ratios = ratios_12288;
+ 		break;
+ 	default:
+-		return -EINVAL;
++		if (es8328->provider)
++			return -EINVAL;
++		es8328->sysclk_constraints = NULL;
++		es8328->mclk_ratios = NULL;
++		break;
+ 	}
+ 
+ 	es8328->mclkdiv2 = mclkdiv2;
+-- 
+2.43.0
 
-[ ... ]
-
-> @@ -169,18 +170,26 @@ static int aml_send_tci_cmd(struct hci_dev *hdev, u=
-16 op_code, u32 op_addr,
->  static int aml_update_chip_baudrate(struct hci_dev *hdev, u32 baud)
->  {
->  	u32 value;
-> +	struct hci_uart *hu =3D hci_get_drvdata(hdev);
-> +	struct aml_serdev *amldev =3D serdev_device_get_drvdata(hu->serdev);
-> +	const struct aml_device_data *data =3D amldev->aml_dev_data;
-> +	const struct aml_tci_data *tci_data =3D data->tci_data;
-
-[Severity: Low]
-Can this four-line tci_data lookup chain be moved into a small helper (or
-passed down from aml_setup()) instead of repeating it across
-aml_update_chip_baudrate(), aml_start_chip(), aml_send_firmware_segment(),
-aml_download_firmware(), and aml_config_rf()?
-
-All five helpers are called only from aml_setup(), which already has amldev,
-and aml_send_firmware_segment() runs this lookup on every 248-byte firmware
-segment.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-bt-aml-w16=
-5s1-full-v1-0-1d9da20034c4@amlogic.com?part=3D1
