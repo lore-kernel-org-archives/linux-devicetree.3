@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798626210;
-	b=eLzcxweGHcIrbZ0zRc1AQY3ZT60lsxGfIuXPEOpCimSXJtCVwWptW9wMp3H2dOrDJHIV
-	 s8OR2O7RXx9NZX5BbSHupQiDL+cg3gkc6keidQFqfrZostoqtp8T9PYer0cnO2erXNwTq
-	 EZlpvfY3XtkBB/ulhnHq/eT4S7RAZDCE5Hs8qMvtoy9WGf+blL2PbYJ7sxINOocSCu5mD
-	 69HNPgb3WYH9UGET7YJjRGvld+zYQp2AvQkfPlZSFZDYf7e2dXvruIGlANgk2RvAglvSj
-	 Cl5lwJCA8Oj9JV9xcR6sQOC5LJWwT+MW0TFvefZ5FeQGgCpFverxa/aaAG6GcRYPR+w==
+	b=3TuxiGVOiL6/tqAiQ0kcfzvn2eXOHsvss8rakiYv6/pdPqGBDOVhGvFgJG/MpjBjhQkO
+	 E1KTpffDVjfLxNAIhm25Y2p/ss9aQT49BMD5+MkNJgROh2yRe5U2s82X9qVt0duyj1/xa
+	 LK2rk1AniCgTjoF69Rh5KTLJNvOhl1GFlFYcgIwZuQNzdB1IbI+u92EWLb69sep9YPNS/
+	 M8edFxHgQihfVzBuB9ARRKsu4i2CbBSRvLz4F4o6+7aghIbCMa4t+7agq8duMlCCEQVeR
+	 CE3X58od5tNm9Kt+TxdWO2Eju8PWP4GgKQDcMpz5yTpoOZJ1Cyusr0G2S5M+IruvuWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798626210;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
@@ -14,36 +14,36 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=unHAvpjaedilk+WKFGDz6I0jf/7waoliWqWv31NAZ2U=;
-	b=fRW4K6eODCVnPkmSteK7UIVFb/UrMktZVbaHfBnuI48mEapVeNiQa5FF+zzDp4THMN+w
-	 EEOOU5H60anLg3D0eeRrcONg8qmPq9JSeGzDzcRqCcl30x2/o7KfhKE2+vY8sQ6SceYGV
-	 Wa5JZzYU9CyuJJ81Xe769oHodSKBCTRX8LqaXjHl2pSaPnMUPkWMlV6LJv1cA8o6fIURx
-	 Np86fUNlWxH7vAPWn2WnGPvZBCkSY/aEM63OxXGezVBrArw1b5hN49uxM/+o2bYMN/p20
-	 mh5GxT2xKW2qAoct6lN1IQTEsk+sartUC9HfVcUAtHWQYu3VekhKPRBv5DHeA9GqtLg==
+	bh=KjFte1nMCz1qdkHlDv9FsVq4DYiD6ItL40+hx9VZqsI=;
+	b=i5XtEkWmSUKpaTYNNk8cnzhZo7wrdsNtooTQsZdfCFe2wvwrGHL+yGUQ418GC+msqV/2
+	 L98f6Gc8Lhh4/XN/8Txx0PPqCZ4mcZfaJiD/vWbWeyrtHUuMJbg6xNx0B261IDQaY1aMo
+	 TBuXuaCFHQrfXOUNw15cFYMcQEjJb3fBQiFe9emrSajVYXeYO+ePhkQ7IO+FOOk+fmVT/
+	 Sm0qROLYSMpUs6ltUCK4t8ASdRQaoQkUUc4FGBaosoCy4mddAgeMfxh3utkHTkkKn9mGm
+	 kgSJU/bhqrqyC36P1t/H+Kd6X0vplMA0jFfNmrb1LZ1zkYdzYe+vULZoCBI+udmXcAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=radxa.com;
 	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=52.59.177.22
-Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
+	arc=none smtp.remote-ip=54.207.22.56
+Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F47606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B95F606A335
 	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 10:23:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F47606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B95F606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip3t1798626197t3a24defd
-X-QQ-Originating-IP: Kn90sW5CPGf5p3kEIZOoUS4o6zC9qKtNfuz/hJzRMkE=
+X-QQ-mid: zesmtpip3t1798626190td7c8c293
+X-QQ-Originating-IP: SXHniuG5M39HMLWF9xiHZ0OXRPI8FY5OOmDzt8YwkC8=
 Received: from [192.168.30.32] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 30 Dec 2026 18:23:14 +0800 (CST)
+	id ; Wed, 30 Dec 2026 18:23:07 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 4642247079065586884
+X-BIZMAIL-ID: 303016137356488464
 EX-QQ-RecipientCnt: 25
 From: Xilin Wu <sophon@radxa.com>
-Date: Wed, 30 Dec 2026 18:22:56 +0800
-Subject: [PATCH 3/5] arm64: dts: qcom: add the Radxa rCore-Q8280 module
+Date: Wed, 30 Dec 2026 18:22:54 +0800
+Subject: [PATCH 1/5] dt-bindings: arm: qcom: add Radxa DragonStation 6
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-b4-ps786-dts-v1-3-75d7b44a4204@radxa.com>
+Message-Id: <20261230-b4-ps786-dts-v1-1-75d7b44a4204@radxa.com>
 References: <20261230-b4-ps786-dts-v1-0-75d7b44a4204@radxa.com>
 In-Reply-To: <20261230-b4-ps786-dts-v1-0-75d7b44a4204@radxa.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -75,782 +75,60 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
  Songjun Li <lisongjun@radxa.com>, Stephen Chen <stephen@radxa.com>, 
  dragon@radxa.com, Xilin Wu <sophon@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=18402; i=sophon@radxa.com;
- h=from:subject:message-id; bh=lLWZp7Sj6OOP0Z7D77BCN4sXGnWWvgKmvwNuCWbVQRA=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNkmt9s/LD+UwDhV85F/7ZmXJhf+TZMWyL1bfvix/vLJ9
- w4aT5ld11HKwiDGxSArpsiiEM8wl70y99pTsVI9mDmsTCBDGLg4BWAiizMYGbYfeXxOQ1pU5k+F
- y1Sh1xYOTJIXWUInZNcuvLrxkol01DtGhuWsT60atBfflVFp45a1KI2ayewV9iH65M0TTcWrL3y
- 8yggA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=888; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=3v1EPBnAwgiAUcaAn/zGnAW3amfGxp7MhMEyWYeqfTk=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNkmt9sVG3L/hr1erzn/lZnDFvmDl5vncTW+eOlw6bbtr
+ 75TUV0HO0pZGMS4GGTFFFkU4hnmslfmXnsqVqoHM4eVCWQIAxenAEyEwYfhf0iJyEvJU2W6yUL/
+ a0QOqr4ryF56tluuV5DjVHuhh5fiPUaGMw2/X0VdendF9KbAAZbtewyeNN1j3h3RVcv8Rzzourk
+ bCwA=
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: OJvPoNpK6EipQ07k1JRzSuvSEoGY8jv2f819XWrqUuDWrcUZG4UrvrTo
-	txKcgXJcHCYP3MxA84uw0V4ZuP7tZvWaxoIxQ1DuDEXeihJ+vqmILwoJCMP9Z/67qjObxdV
-	LGwMuPC/7qUKyf5NEeEV8aoC0QfiSv50QO/Try6GNjL8amATCzy9uZCsQl43VgraWjdQlvU
-	J3Jq6sdtj5Un3g82rp4DYRHkIch/rS7mNoWU2yFeECTc0/vYGbL8eqa5p27LJfrNDBWY5Uj
-	rU1+m6MfikAQNv4yo+AoYeJrIqve3UWqMu4KRLVgTzV8CKh0eTpWhE9oW26tZYMnpA2vSQI
-	d5od7ray9C6iz8xZfireq8XgHIuzFwdboeADsHEdEe5t5g/1RnE7oqWX8Hhax9pJ/6JNbcP
-	5LRibdk8xcz2W6/UlwXm8HekHljds2rkBeW8XSFPxW9PQzQB/MepXkk+k7yZoPRqlyHM1IN
-	aK38ARt3TJ9K4CayeRhYlXvogWF7jFSbgDBC2zT6IcC0MPIfj5hm51QNRuqVhRtSA6i6XQx
-	mlrUDffsOA0jW95VkSEXFy0u/Ox9j2NmbFeJ/dxSNNrBq913DOARccOjqr6S9SFO2PaH0Xs
-	s04SfS37EbYhjYiI3ikRPXIyJIt4+UDVjqvRyMNl9fkfR/0ULcgvD40ibBY1shBJQ3436cE
-	MFgiZiCYC6fj5Noloj56VSCoN8l/5/2+V+5av28127ZoHoBd06QfKA4C/rirDHZCBECJziY
-	R4xU0dllIuFDQDh8NOE7blIyoS7sKuFaPaKIur3Ll+FqiasTll4CZI7SmuJm00M4FTSBEdy
-	/9j2Xz10TECAitXDVdUiLO4x5dbZdvB+BnmiF829WCZ9GkT/peImGND6w6HPE9ADZ9KtFTe
-	f8Tam5ySIGLA2Bc6YLsSs+hO5IixqkMgRSG7/kqiThVSixKqlyWWwAAGIXa2H9xyKfrwhsg
-	cSsZki8djvQIOg5RsBPPUHVTOqb74/tNWW8gptvSlbqON9JBURMy9Td8IcLU4qA393VQWpw
-	fGmEXhzmjlruP6f+fO5KoM3MuYbDCNb02bLLnkQrg8EAcdnM7aRegU4PMkWEp6lyrupiB/G
-	w==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-XMAILINFO: M/XbA9SOeszP7k+NKwwM15agXpolzVA0VAVutapHyOdVLvzYz2IGj2JJ
+	kJ6lt31f0nN8dJDBh+tzZXsD5uCtYY+sjIWcv4wsEt3efqeJnR2RbppGXuxdpsN1x3OaP8f
+	DlUW9KbQ3l7iprUnn5ql1do2vFmSGjjtoj1vUlmMtsCEgX3oOJD5FqeA4sy6YNXeR1FUjpg
+	C8hKeMxSrgK/zUWeDDNPyEo5XQFukDtg6o8iHTRIAgI6lz2x+VUwLUA1AN5zapZDuAaeKwd
+	IYe/2BNrE6Ayaxpz/6c+UhNqGzh/NA5wAZRJgHehBPX288JT6Js7BhkwR+8Y1guqFHkjNRD
+	eCbGKibkRUjSdUiPQYr6PmjbpTtgop1hoEZ5VaFXwGNiaX2PzvXwINGnHAut9Epp2UDl4Ii
+	+KqnHzuR0H/EjE3MtnqgK3lcTAJD6NrGKTcSZCUWGjaHpxT5fwh5xc535j1VI5TTIu9ftRO
+	j8jkiSCKnkSGAZHPrEqZlxI/igPyHOogA6Hj3MMqbN3isUrPSRsyZgkKi5S8fLw5ac+Ggk4
+	tIYn/F9GIOef3D9rcpbFILpLk+ISOSy6BIbtQvdHwbYq3xqDiRPRq+KiCwalMIIXfTygAGP
+	6aMUzwQeAlKKokh3inGEfLjHyIDbsLuPGLR6BwT3MWiPd4io+cGoX09ilJwsknaBKIi2iMl
+	ZVOUKJEEpzMIPbmz7Nsvnv+vUW9VjR4I17SLAbQDg2deUE+/9ZDcFeublWD1N5lwEwLSFCr
+	yTiNf4YilWh3k4mPaE7Nmvl05bmXEwqE/lStdsGiHF845FoNvD6+t3eu2sKlDjLRDzv3loV
+	/N06hGNWitJEuPvAd1USl92v1zQMWKV9qtVnUaS14QWgAXB20YLtz4uW9s6TnRk0+Bo9XDG
+	Dnis5WP64bqE+N5wo3OkXSOBngQ5gUbl/MZ61bLSxfRuq7xtTFNHRRUZaWziu7YjuJDlGtX
+	knFGHuBBJTA+B7mNx5Gd/f0j7gRAL1S7SK9JQg3e8eH/CNRqYiWfeducd2VpOBcEo/GF3F6
+	bZGcQSGZ/K4j6zuVwTvZYQh1U3lJf4TjneQ/bJPNIeKHgWSxoE2e8ierOlEjF/0XixxAxfF
+	IfKJ0LXhCty
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
 X-QQ-RECHKSPAM: 0
 
-From: Songjun Li <lisongjun@radxa.com>
+DragonStation 6 combines the rCore-Q8280 system-on-module with the RC786
+carrier. Add the board and module compatibles for this SC8280XP system.
 
-The Radxa rCore-Q8280 (RM782) is an SC8280XP system-on-module.
-Describe the PMIC supplies, debug UART, EEPROM, thermistors, GPU
-and remote processors shared by its carrier boards.
-
-Signed-off-by: Songjun Li <lisongjun@radxa.com>
-Co-developed-by: Stephen Chen <stephen@radxa.com>
-Signed-off-by: Stephen Chen <stephen@radxa.com>
-Co-developed-by: Xilin Wu <sophon@radxa.com>
 Signed-off-by: Xilin Wu <sophon@radxa.com>
 ---
- .../boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi  | 725 +++++++++++++++++++++
- 1 file changed, 725 insertions(+)
+ Documentation/devicetree/bindings/arm/qcom.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi
-new file mode 100644
-index 000000000000..04d1e14f70c3
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi
-@@ -0,0 +1,725 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026 Radxa Computer (Shenzhen) Co., Ltd.
-+ */
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/leds/common.h>
-+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-+
-+#include "sc8280xp.dtsi"
-+#include "sc8280xp-pmics.dtsi"
-+
-+/delete-node/ &pil_video_mem;
-+/delete-node/ &pil_nsp1_mem;
-+/delete-node/ &remoteproc_nsp1;
-+
-+/ {
-+	aliases {
-+		i2c12 = &i2c12;
-+		serial0 = &uart17;
-+	};
-+
-+	gpio-leds {
-+		compatible = "gpio-leds";
-+		pinctrl-0 = <&user_led>;
-+		pinctrl-names = "default";
-+
-+		user-led {
-+			label = "som::blue:status";
-+			color = <LED_COLOR_ID_BLUE>;
-+			function = LED_FUNCTION_STATUS;
-+			gpios = <&tlmm 4 GPIO_ACTIVE_HIGH>;
-+			linux,default-trigger = "heartbeat";
-+		};
-+	};
-+
-+	vph_pwr: regulator-vph-pwr {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vph_pwr";
-+		regulator-min-microvolt = <4200000>;
-+		regulator-max-microvolt = <4200000>;
-+		regulator-always-on;
-+	};
-+
-+	reserved-memory {
-+		linux,cma {
-+			compatible = "shared-dma-pool";
-+			size = <0x0 0x8000000>;
-+			reusable;
-+			linux,cma-default;
-+		};
-+
-+		pil_video_mem: video-region@8c600000 {
-+			reg = <0 0x8c600000 0 0x700000>;
-+			no-map;
-+		};
-+	};
-+
-+	thermal-zones {
-+		eeprom-thermal {
-+			thermal-sensors = <&pmk8280_adc_tm 2>;
-+		};
-+
-+		led-thermal {
-+			thermal-sensors = <&pmk8280_adc_tm 6>;
-+		};
-+
-+		left-edge-2-thermal {
-+			thermal-sensors = <&pmk8280_adc_tm 7>;
-+		};
-+
-+		left-edge-thermal {
-+			thermal-sensors = <&pmk8280_adc_tm 5>;
-+		};
-+
-+		pmc8280c-thermal {
-+			cooling-maps {
-+				map0 {
-+					trip = <&pmc8280c_alert1>;
-+					/* Throttle X1C cores to 2496MHz at 105C */
-+					cooling-device = <&cpu4 5 5>,
-+							 <&cpu5 5 5>,
-+							 <&cpu6 5 5>,
-+							 <&cpu7 5 5>;
-+				};
-+			};
-+
-+			trips {
-+				pmc8280c_alert0: trip0 {
-+					temperature = <95000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				pmc8280c_alert1: trip1 {
-+					temperature = <105000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		smb2351-thermal {
-+			thermal-sensors = <&pmk8280_adc_tm 3>;
-+		};
-+
-+		top-left-thermal {
-+			thermal-sensors = <&pmk8280_adc_tm 0>;
-+		};
-+
-+		top-right-thermal {
-+			thermal-sensors = <&pmk8280_adc_tm 1>;
-+		};
-+	};
-+};
-+
-+&apps_rsc {
-+	regulators-0 {
-+		compatible = "qcom,pm8350-rpmh-regulators";
-+		qcom,pmic-id = "b";
-+		vdd-l1-l4-supply = <&vreg_s12b>;
-+		vdd-l2-l7-supply = <&vreg_bob>;
-+		vdd-l3-l5-supply = <&vreg_s11b>;
-+		vdd-l6-l9-l10-supply = <&vreg_s12b>;
-+		vdd-l8-supply = <&vreg_s12b>;
-+
-+		vreg_l1b: ldo1 {
-+			regulator-name = "vreg_l1b";
-+			regulator-min-microvolt = <912000>;
-+			regulator-max-microvolt = <912000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3b: ldo3 {
-+			regulator-name = "vreg_l3b";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-boot-on;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l4b: ldo4 {
-+			regulator-name = "vreg_l4b";
-+			regulator-min-microvolt = <912000>;
-+			regulator-max-microvolt = <912000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6b: ldo6 {
-+			regulator-name = "vreg_l6b";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-boot-on;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_s10b: smps10 {
-+			regulator-name = "vreg_s10b";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-always-on;
-+		};
-+
-+		vreg_s11b: smps11 {
-+			regulator-name = "vreg_s11b";
-+			regulator-min-microvolt = <1272000>;
-+			regulator-max-microvolt = <1272000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+
-+		vreg_s12b: smps12 {
-+			regulator-name = "vreg_s12b";
-+			regulator-min-microvolt = <984000>;
-+			regulator-max-microvolt = <984000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+	};
-+
-+	regulators-1 {
-+		compatible = "qcom,pm8350c-rpmh-regulators";
-+		qcom,pmic-id = "c";
-+		vdd-bob-supply = <&vph_pwr>;
-+		vdd-l1-l12-supply = <&vreg_s1c>;
-+		vdd-l2-l8-supply = <&vreg_s1c>;
-+		vdd-l3-l4-l5-l7-l13-supply = <&vreg_bob>;
-+		vdd-l6-l9-l11-supply = <&vreg_bob>;
-+		vdd-l10-supply = <&vreg_s11b>;
-+
-+		vreg_bob: bob {
-+			regulator-name = "vreg_bob";
-+			regulator-min-microvolt = <3008000>;
-+			regulator-max-microvolt = <3960000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+			regulator-always-on;
-+		};
-+
-+		vreg_l1c: ldo1 {
-+			regulator-name = "vreg_l1c";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6c: ldo6 {
-+			regulator-name = "vreg_l6c";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <2960000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l8c: ldo8 {
-+			regulator-name = "vreg_l8c";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l9c: ldo9 {
-+			regulator-name = "vreg_l9c";
-+			regulator-min-microvolt = <2960000>;
-+			regulator-max-microvolt = <2960000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l12c: ldo12 {
-+			regulator-name = "vreg_l12c";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l13c: ldo13 {
-+			regulator-name = "vreg_l13c";
-+			regulator-min-microvolt = <3072000>;
-+			regulator-max-microvolt = <3072000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_s1c: smps1 {
-+			regulator-name = "vreg_s1c";
-+			regulator-min-microvolt = <1888000>;
-+			regulator-max-microvolt = <1888000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+	};
-+
-+	regulators-2 {
-+		compatible = "qcom,pm8350-rpmh-regulators";
-+		qcom,pmic-id = "d";
-+		vdd-l1-l4-supply = <&vreg_s11b>;
-+		vdd-l2-l7-supply = <&vreg_bob>;
-+		vdd-l3-l5-supply = <&vreg_s11b>;
-+		vdd-l6-l9-l10-supply = <&vreg_s12b>;
-+		vdd-l8-supply = <&vreg_s12b>;
-+
-+		vreg_l2d: ldo2 {
-+			regulator-name = "vreg_l2d";
-+			regulator-min-microvolt = <3072000>;
-+			regulator-max-microvolt = <3072000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3d: ldo3 {
-+			regulator-name = "vreg_l3d";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			/*
-+			 * Also feeds VDDPX_9. In LPM the OCP limit is only 60-90 mA
-+			 * and it trips during suspend, which resets the board.
-+			 */
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l4d: ldo4 {
-+			regulator-name = "vreg_l4d";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6d: ldo6 {
-+			regulator-name = "vreg_l6d";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l7d: ldo7 {
-+			regulator-name = "vreg_l7d";
-+			regulator-min-microvolt = <3072000>;
-+			regulator-max-microvolt = <3072000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l8d: ldo8 {
-+			regulator-name = "vreg_l8d";
-+			regulator-min-microvolt = <912000>;
-+			regulator-max-microvolt = <912000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l9d: ldo9 {
-+			regulator-name = "vreg_l9d";
-+			regulator-min-microvolt = <912000>;
-+			regulator-max-microvolt = <912000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+			/*
-+			 * Left on by the firmware for the PCIe PHY QREF and the USB0
-+			 * PHYs. Turning it off when a deferred PCIe PHY drops the only
-+			 * vote hangs the SoC, so keep it on.
-+			 */
-+			regulator-always-on;
-+		};
-+
-+		vreg_l10d: ldo10 {
-+			regulator-name = "vreg_l10d";
-+			regulator-min-microvolt = <912000>;
-+			regulator-max-microvolt = <912000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+};
-+
-+&dispcc0 {
-+	status = "okay";
-+};
-+
-+&gpi_dma0 {
-+	dma-channel-mask = <0x3f>;
-+	status = "okay";
-+};
-+
-+&gpi_dma1 {
-+	dma-channel-mask = <0x3f>;
-+	status = "okay";
-+};
-+
-+&gpi_dma2 {
-+	dma-channel-mask = <0x3f>;
-+	status = "okay";
-+};
-+
-+&gpu {
-+	status = "okay";
-+};
-+
-+&gpu_zap_shader {
-+	/* Reuse firmware from x13s as the SoC is unfused */
-+	firmware-name = "qcom/sc8280xp/LENOVO/21BX/qcdxkmsuc8280.mbn";
-+};
-+
-+&i2c12 {
-+	clock-frequency = <400000>;
-+	pinctrl-0 = <&qup_i2c12_data_clk>;
-+	pinctrl-names = "default";
-+	status = "okay";
-+
-+	eeprom@50 {
-+		compatible = "belling,bl24c16f", "atmel,24c16";
-+		reg = <0x50>;
-+		pagesize = <16>;
-+		vcc-supply = <&vreg_s10b>;
-+		wp-gpios = <&tlmm 3 GPIO_ACTIVE_LOW>;
-+		read-only;
-+
-+		nvmem-layout {
-+			compatible = "fixed-layout";
-+			#address-cells = <1>;
-+			#size-cells = <1>;
-+
-+			mac_addr0: mac-address@9e {
-+				reg = <0x9e 0x6>;
-+			};
-+
-+			mac_addr1: mac-address@a4 {
-+				reg = <0xa4 0x6>;
-+			};
-+		};
-+	};
-+};
-+
-+&iris {
-+	firmware-name = "qcom/vpu/vpu20_p4_gen2_s6.mbn";
-+	memory-region = <&pil_video_mem>;
-+};
-+
-+&lpass_tlmm {
-+	status = "okay";
-+};
-+
-+&mdss0_dp2_phy {
-+	vdda-phy-supply = <&vreg_l3b>;
-+	vdda-pll-supply = <&vreg_l6b>;
-+};
-+
-+&pcie2a_phy {
-+	vdda-phy-supply = <&vreg_l6d>;
-+	vdda-pll-supply = <&vreg_l4d>;
-+	vdda-qref-supply = <&vreg_l9d>;
-+};
-+
-+&pcie2b_phy {
-+	vdda-phy-supply = <&vreg_l6d>;
-+	vdda-pll-supply = <&vreg_l4d>;
-+	vdda-qref-supply = <&vreg_l9d>;
-+};
-+
-+&pcie3a_phy {
-+	vdda-phy-supply = <&vreg_l6d>;
-+	vdda-pll-supply = <&vreg_l4d>;
-+	vdda-qref-supply = <&vreg_l9d>;
-+};
-+
-+&pcie3b_phy {
-+	vdda-phy-supply = <&vreg_l6d>;
-+	vdda-pll-supply = <&vreg_l4d>;
-+	vdda-qref-supply = <&vreg_l9d>;
-+};
-+
-+&pcie4_phy {
-+	vdda-phy-supply = <&vreg_l6d>;
-+	vdda-pll-supply = <&vreg_l4d>;
-+	vdda-qref-supply = <&vreg_l9d>;
-+};
-+
-+&pmk8280_adc_tm {
-+	status = "okay";
-+
-+	sys-therm@0 {
-+		reg = <0>;
-+		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM1_100K_PU(1)>;
-+		qcom,hw-settle-time-us = <200>;
-+		qcom,avg-samples = <2>;
-+		qcom,ratiometric;
-+	};
-+
-+	sys-therm@1 {
-+		reg = <1>;
-+		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM2_100K_PU(1)>;
-+		qcom,hw-settle-time-us = <200>;
-+		qcom,avg-samples = <2>;
-+		qcom,ratiometric;
-+	};
-+
-+	sys-therm@2 {
-+		reg = <2>;
-+		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM3_100K_PU(1)>;
-+		qcom,hw-settle-time-us = <200>;
-+		qcom,avg-samples = <2>;
-+		qcom,ratiometric;
-+	};
-+
-+	sys-therm@3 {
-+		reg = <3>;
-+		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM4_100K_PU(1)>;
-+		qcom,hw-settle-time-us = <200>;
-+		qcom,avg-samples = <2>;
-+		qcom,ratiometric;
-+	};
-+
-+	sys-therm@5 {
-+		reg = <5>;
-+		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM2_100K_PU(3)>;
-+		qcom,hw-settle-time-us = <200>;
-+		qcom,avg-samples = <2>;
-+		qcom,ratiometric;
-+	};
-+
-+	sys-therm@6 {
-+		reg = <6>;
-+		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM3_100K_PU(3)>;
-+		qcom,hw-settle-time-us = <200>;
-+		qcom,avg-samples = <2>;
-+		qcom,ratiometric;
-+	};
-+
-+	sys-therm@7 {
-+		reg = <7>;
-+		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM4_100K_PU(3)>;
-+		qcom,hw-settle-time-us = <200>;
-+		qcom,avg-samples = <2>;
-+		qcom,ratiometric;
-+	};
-+};
-+
-+&pmk8280_pon_pwrkey {
-+	status = "okay";
-+};
-+
-+&pmk8280_rtc {
-+	qcom,uefi-rtc-info;
-+};
-+
-+&pmk8280_vadc {
-+	channel@144 {
-+		reg = <PM8350_ADC7_AMUX_THM1_100K_PU(1)>;
-+		qcom,hw-settle-time = <200>;
-+		qcom,ratiometric;
-+		label = "sys_therm1";
-+	};
-+
-+	channel@145 {
-+		reg = <PM8350_ADC7_AMUX_THM2_100K_PU(1)>;
-+		qcom,hw-settle-time = <200>;
-+		qcom,ratiometric;
-+		label = "sys_therm2";
-+	};
-+
-+	channel@146 {
-+		reg = <PM8350_ADC7_AMUX_THM3_100K_PU(1)>;
-+		qcom,hw-settle-time = <200>;
-+		qcom,ratiometric;
-+		label = "sys_therm3";
-+	};
-+
-+	channel@147 {
-+		reg = <PM8350_ADC7_AMUX_THM4_100K_PU(1)>;
-+		qcom,hw-settle-time = <200>;
-+		qcom,ratiometric;
-+		label = "sys_therm4";
-+	};
-+
-+	channel@345 {
-+		reg = <PM8350_ADC7_AMUX_THM2_100K_PU(3)>;
-+		qcom,hw-settle-time = <200>;
-+		qcom,ratiometric;
-+		label = "sys_therm6";
-+	};
-+
-+	channel@346 {
-+		reg = <PM8350_ADC7_AMUX_THM3_100K_PU(3)>;
-+		qcom,hw-settle-time = <200>;
-+		qcom,ratiometric;
-+		label = "sys_therm7";
-+	};
-+
-+	channel@347 {
-+		reg = <PM8350_ADC7_AMUX_THM4_100K_PU(3)>;
-+		qcom,hw-settle-time = <200>;
-+		qcom,ratiometric;
-+		label = "sys_therm8";
-+	};
-+};
-+
-+&qup0 {
-+	firmware-name = "qcom/sc8280xp/qupv3fw.elf";
-+	status = "okay";
-+};
-+
-+&qup1 {
-+	firmware-name = "qcom/sc8280xp/qupv3fw.elf";
-+	status = "okay";
-+};
-+
-+&qup2 {
-+	firmware-name = "qcom/sc8280xp/qupv3fw.elf";
-+	status = "okay";
-+};
-+
-+&qup_i2c12_data_clk {
-+	drive-strength = <2>;
-+	bias-disable;
-+};
-+
-+&remoteproc_adsp {
-+	/* Radxa rCore-Q8280 currently reuses the validated Dragon Q8B ADSP firmware. */
-+	firmware-name = "qcom/sc8280xp/radxa/dragon-q8b/qcadsp8280.mbn";
-+	status = "okay";
-+};
-+
-+&remoteproc_nsp0 {
-+	firmware-name = "qcom/sc8280xp/qccdsp8280.mbn";
-+	status = "okay";
-+};
-+
-+&rxmacro {
-+	status = "okay";
-+};
-+
-+&tlmm {
-+	gpio-reserved-ranges = <74 6>, /* QSPI Flash */
-+			       <125 5>; /* SPI (TPM) */
-+
-+	user_led: user-led-state {
-+		pins = "gpio4";
-+		function = "gpio";
-+		bias-pull-up;
-+	};
-+};
-+
-+&uart17 {
-+	compatible = "qcom,geni-debug-uart";
-+	status = "okay";
-+};
-+
-+&ufs_mem_phy {
-+	vdda-phy-supply = <&vreg_l6b>;
-+	vdda-pll-supply = <&vreg_l3b>;
-+};
-+
-+&usb_0 {
-+	dr_mode = "otg";
-+	usb-role-switch;
-+};
-+
-+&usb_0_hsphy {
-+	vdda-pll-supply = <&vreg_l9d>;
-+	vdda18-supply = <&vreg_l1c>;
-+	vdda33-supply = <&vreg_l7d>;
-+};
-+
-+&usb_0_qmpphy {
-+	vdda-phy-supply = <&vreg_l9d>;
-+	vdda-pll-supply = <&vreg_l4d>;
-+};
-+
-+&usb_1 {
-+	dr_mode = "otg";
-+	usb-role-switch;
-+};
-+
-+&usb_1_hsphy {
-+	vdda-pll-supply = <&vreg_l4b>;
-+	vdda18-supply = <&vreg_l1c>;
-+	vdda33-supply = <&vreg_l13c>;
-+};
-+
-+&usb_1_qmpphy {
-+	vdda-phy-supply = <&vreg_l4b>;
-+	vdda-pll-supply = <&vreg_l3b>;
-+};
-+
-+&usb_2_hsphy0 {
-+	vdda-pll-supply = <&vreg_l1b>;
-+	vdda18-supply = <&vreg_l1c>;
-+	vdda33-supply = <&vreg_l7d>;
-+};
-+
-+&usb_2_hsphy1 {
-+	vdda-pll-supply = <&vreg_l8d>;
-+	vdda18-supply = <&vreg_l1c>;
-+	vdda33-supply = <&vreg_l7d>;
-+};
-+
-+&usb_2_hsphy2 {
-+	vdda-pll-supply = <&vreg_l10d>;
-+	vdda18-supply = <&vreg_l8c>;
-+	vdda33-supply = <&vreg_l2d>;
-+};
-+
-+&usb_2_hsphy3 {
-+	vdda-pll-supply = <&vreg_l10d>;
-+	vdda18-supply = <&vreg_l8c>;
-+	vdda33-supply = <&vreg_l2d>;
-+};
-+
-+&usb_2_qmpphy0 {
-+	vdda-phy-supply = <&vreg_l1b>;
-+	vdda-pll-supply = <&vreg_l4d>;
-+};
-+
-+&usb_2_qmpphy1 {
-+	vdda-phy-supply = <&vreg_l8d>;
-+	vdda-pll-supply = <&vreg_l4d>;
-+};
-+
-+&vamacro {
-+	vdd-micb-supply = <&vreg_s10b>;
-+	qcom,dmic-sample-rate = <4800000>;
-+	status = "okay";
-+};
-+
-+&xo_board_clk {
-+	clock-frequency = <38400000>;
-+};
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index d659fb000036..33a99ddb915e 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -980,6 +980,11 @@ properties:
+               - qcom,sc8280xp-qrd
+           - const: qcom,sc8280xp
+ 
++      - items:
++          - const: radxa,dragonstation-6
++          - const: radxa,rcore-q8280
++          - const: qcom,sc8280xp
++
+       - items:
+           - enum:
+               - inforce,ifc6560
 
 -- 
 2.56.1
