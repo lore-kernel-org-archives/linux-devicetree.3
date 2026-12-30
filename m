@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622989;
-	b=l8rI/LCzon2bem/YsrExgpXVbXNkS6S8OX/l4/UXfX4JTuc/m3xJpvouLe4tBTqj0FVB
-	 ecMW97rC/i524VqgFyhUv9mE9iE15T+BFjgNpMwdK78xHePRDYTfWV0/3HDZIHFJAeepu
-	 WFP0hzkYu49yEUrvu6MUNxmoXpT2ypNoKkAMajJzhomWYGxFUZ6Gzs0fN1lLEadM6Thp+
-	 NdxrEJBuXjkRmYAEUaU823FgVzRitZcBiRhiEn5gdsP4uH3fPqj1yX3ATyV+k89BK5roS
-	 m/LANtyOBc8231IYyfRIJeLQQLobSm8q/YXzll8Plm+aZFpeh4lSeN1U/iXx3f9ufNg==
+	t=1798623010;
+	b=JUBumvU1HKoaZwbcf4Y+raz3kgErigJtq2TjBlYJM09ULpA3o7WvJfMK2tDrng5JIZL9
+	 ZfAzpz4Mne5+Jxuu/ooTH8rwn5D22u7jSS0K0hybdpofDDXxvIcHaJDqWZ124KQmsmq3y
+	 czXoIBsrmIcs1SjKV+a+nAJ6xtfIGqXs6Ejb/wNCjq8iEBLUb/g3OBuuRl7m2832z1cud
+	 QA3ZnOiwaBcIFTH33Kfkee9k2PfL0Ima/feKNKcwPm+F12btMgFj6nxJqBHXr9rrydR/r
+	 qTLfyG4YZEpQx3psoJ7oCkBV+0aOwCOHvw9pk8GA0n01D7A3ncfyUhl8JFz+Qyrzq3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798623010;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=9JytRHbtjPPTmiMv9KN6LBxXhajghdS1moG7sC/Bszg=;
-	b=N4VV1HtuuVTmLueSp65XPt7g8gRL6E9Cs9gsokaqz7kdRudMEHL7ZQty4hUqu5oRufG9
-	 EBkfLvDWdMgvcV5MwjBLRMGfBBbPXfhjBVlI2diN+NLwW4ir8KWywr7l3iD94d1wgrF6n
-	 A0ertFMlQAHxy9ylOtmP6l2y32gFryoU5Uo2w0/UPKcbLs54xBWXZpwQ5NKL4VUAw+dI1
-	 K/dSQiNQWzhfKuoeJH7FBaw7eSUavX/Qp9XuOOTnrhmuYL072jOLgYVGHFvgI3jzWfZ+g
-	 1zC4I0Dsq4sdkS8p3ldWe5PWNikP250uTvREvqTYCNgiz90sg2eGixqruVlZqI5D19A==
+	bh=dO6VH09jlqNxkLiZKwxh9p/9OLKKssotymjdE4ujlM8=;
+	b=24MGpFFaXoV+kDFI1o+nOLdSSYqAHxxmnHEyuzejUH9L+2cBY+LDj3zL00fTRtNZ5HQl
+	 C9BSrZVoMFubsCN8G6q6e7PWfa3vbRE7/aYuOz2AND5jMaRQYxinYSaOL1BG/ghZgHLf8
+	 qgKmE5PNyRDQgQZvgqvyZNv7DLLsE2FPUFHIid+BWhAxgPdJLiZjTBfvLANgwleLrGMj1
+	 LIFc3zUVqxFpRdK0tfm5l8LAAloqtv5EQLIseKFLDTLwbFadWD/omjnUV3Vm9MAfR0KfI
+	 ylJjt6xc/LUFF5NvPp55QYcFiVJGr/bI2SWQifk3ZGWOvmQZu3UR6i2QRTcaj0A4ClA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+gUQUe8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQhn1Ad6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D9DC606A682
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:29:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 957B9606A687
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:30:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+gUQUe8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 193D11F000DB;
-	Wed, 30 Dec 2026 09:29:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQhn1Ad6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D17281F000DA;
+	Wed, 30 Dec 2026 09:30:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798622989;
-	bh=9JytRHbtjPPTmiMv9KN6LBxXhajghdS1moG7sC/Bszg=;
+	s=k20260515; t=1798623010;
+	bh=dO6VH09jlqNxkLiZKwxh9p/9OLKKssotymjdE4ujlM8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m+gUQUe8PuFrDN3LOOJibHXm9lp9mBhjDPcRckVYIX0eyYAuseeyPqsXlswMdIg/c
-	 bQJMIC+H5IneJFhPUbQRBz7vLSgS9+zeZK4iCFlEDMRLu18yp4E4YSt5vW9s0fwVv4
-	 r5wibfj9KP9E2SiLYoJd+xSG7Qoo3zPGu5U6n4Xahr1tKhrSzjaXX+xGI8rdn4LlrH
-	 gJ++WFWoNSHbQgCsJhQ8UY8vLjwVBcZhRchf8VClraDLZY02xEsg8emncAuy3hpbe/
-	 wBnF0T8hljGYRfpKjCHkINPYfkIOrnZ/5ydabEgd9reLO3ZuUIlnbnzQp4rwNwvWiq
-	 YDKD7R5eGgU8w==
-Message-ID: <sashiko-outbox-292605@kernel.org>
+	b=ZQhn1Ad6e6ZnNN7KWVnjkFiR7ADSwWEzXGIgaFbgimgDmR3gpFhq4HJQaRZgKtGzc
+	 qjnln4hWU5Fr1wAEsk0Tgd48elFfVHElwSFQn9nZscVriLKOFdC7oTP2nLhxwHyu08
+	 O2pi/bvbFTOCatADCuPEaYdtKsufMFO2L8VCnTzX7u7ydHyy16Bgvj1XxZeavIY314
+	 rM3Vhh+Od/eJQvdUgBgPvsSbIoIHAVF+nXQboH9w762HWfdbHX0ZgfHVR/x6aKf+iz
+	 eZMjvyLaosc+bA8Uwav/O5vWWqHUU+24Bp6eE46tr11q+NJco5gKnBsDp86cvlmNAq
+	 sSQhAvZfTfiwg==
+Message-ID: <sashiko-outbox-292606@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 5/5] powerpc/perf: Add DTS-based event
- constraints
+Subject: Re: [RFC PATCH v2 4/5] powerpc/perf: Add DTS-based MMCR computation
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shivani Nittor" <shivani@linux.ibm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230091413.516195-6-shivani@linux.ibm.com>
+In-Reply-To: <20261230091413.516195-5-shivani@linux.ibm.com>
 References: <20261230091413.516195-1-shivani@linux.ibm.com>
- <20261230091413.516195-6-shivani@linux.ibm.com>
+ <20261230091413.516195-5-shivani@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,268 +60,207 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:29:48 +0000
+Date: Wed, 30 Dec 2026 09:30:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] powerpc/perf: init_dts_pmu() fails to set PPC_FEATURE2_EBB in
-  HWCAP2
-- [High] powerpc/perf: omitted DT constraint nodes disable EBB/BHRB and
-  conflict checks
-- [Medium] powerpc/perf: stale group_constraint_mask/val in dts_pmu and
-  pmu_dts_setup()
-- [Medium] powerpc/perf: dts_check_attr_config() rejects exclude_hv on
-  non-LPAR hosts
-- [Medium] powerpc/perf: dts_check_attr_config() misses POWER9 reserved
-  sample 0xC
-- [Medium] powerpc/perf: PMC-less events ignore max_counter below 4 in
-  DTS PMU
-- [Medium] powerpc/perf: non-threshold events accept config1 and corrupt
-  MMCRA
-- [Low] powerpc/perf: missing mask overlap and thresh-cmp width checks
-  in DT parser
+- [High] powerpc/perf: isa207_compute_mmcr_dts() omits MMCR2 privilege
+  exclusion bits
+- [High] powerpc/perf: isa207_compute_mmcr_dts() omits SDAR, BHRB IFM
+  and gated fields
+- [Low] powerpc/perf: silent fallback to bit 0 on malformed DT target
+  properties
+- [Low] powerpc/perf: missing lower bound on ibm,target-field-shift in
+  DT parser
+- [Low] powerpc/perf: inaccurate commit message claims and omitted
+  MMCR0_C56RUN
 --
 
-commit 9a5ddcc3edf98dcc85ba0c6f5deabd6f62ea314a
+commit 800e5bd50e8594cd45b6e571f9c669bf4764cc13
 Author: Shivani Nittor <shivani@linux.ibm.com>
 
-powerpc/perf: Add DTS-based event constraints
+powerpc/perf: Add DTS-based MMCR computation
 
-This commit parses PMU event constraint descriptions from the device tree
-and wires them into dts_pmu via isa207_get_constraint_dts(),
-dts_check_attr_config(), dts_get_alternatives(), and MMCR2 privilege
-filtering in isa207_compute_mmcr_dts().
+This commit parses the event-code-format device tree node to build MMCR
+field mappings and adds isa207_compute_mmcr_dts() to compute MMCR values
+from those mappings for the DTS PMU.
 
-> diff --git a/arch/powerpc/perf/dts_pmu.c b/arch/powerpc/perf/dts_pmu.c
-> index 4389325ad0572..dea84abe8a08a 100644
-> --- a/arch/powerpc/perf/dts_pmu.c
-> +++ b/arch/powerpc/perf/dts_pmu.c
-
-[ ... ]
-
-> @@ -177,6 +182,79 @@ static int dts_compute_mmcr(u64 event[], int n_ev, u=
-nsigned int hwc[],
->  	return ret;
->  }
-> =20
-> +/*
-> + * Reject events the PMU cannot honour instead of silently counting
-> + * something else: config1 bits beyond thresh_cmp, and exclude_* modes t=
-hat
-> + * the device tree does not list as supported.
-> + */
-> +static int dts_check_attr_config(struct perf_event *ev)
-> +{
-> +	const struct dts_privilege_constraints *priv =3D &dts_constraints.privi=
-lege;
-> +	u64 thr_cmp =3D 0;
-> +
-> +	/* config1 is only used from ISA 3.1 */
-> +	if (cpu_has_feature(CPU_FTR_ARCH_31))
-> +		thr_cmp =3D (u64)p10_EVENT_THR_CMP_MASK << p10_EVENT_THR_CMP_SHIFT;
-> +
-> +	if (ev->attr.config1 & ~thr_cmp)
-> +		return -EINVAL;
-
-[Severity: Medium]
-Can a non-threshold event on ISA 3.1 pass non-zero attr.config1 bits here
-and corrupt MMCRA?
-
-isa207_get_constraint_dts() only validates and constrains thresh_cmp when
-event_is_threshold() is true, whereas isa207_compute_mmcr_dts()
-unconditionally ORs thresh_cmp_val() from attr.config1 into MMCRA for any
-PMC1..4 event.  Co-scheduling a non-threshold event with non-zero config1
-alongside a threshold event bypasses conflict detection and corrupts the
-shared MMCRA threshold compare field, and also programs it when
-dts_constraints.threshold.supported is false.
-
-> +
-> +	if ((ev->attr.exclude_user && !priv->user) ||
-> +	    (ev->attr.exclude_kernel && !priv->kernel) ||
-> +	    (ev->attr.exclude_hv && !priv->hv))
-> +		return -EINVAL;
-
-[Severity: Medium]
-Will this reject exclude_hv on non-LPAR hosts when the device tree
-privilege node omits hv?
-
-power_pmu_event_init() calls ppmu->check_attr_config() before clearing
-event->attr.exclude_hv when !firmware_has_feature(FW_FEATURE_LPAR).  On a
-bare-metal system without an hv privilege node, standard perf events with
-:u or :k modifiers that set exclude_hv will fail with -EINVAL unless this
-check is gated on FW_FEATURE_LPAR.
-
-> +
-> +	/* Sample value 0x10 is reserved on P10/P11 */
-> +	if (cpu_has_feature(CPU_FTR_ARCH_31)) {
-> +		u64 val =3D (ev->attr.config >> EVENT_SAMPLE_SHIFT) &
-> +			  EVENT_SAMPLE_MASK;
-> +
-> +		if (val =3D=3D 0x10)
-> +			return -EINVAL;
-> +	}
-> +
-> +	if (cpu_has_feature(CPU_FTR_ARCH_300))
-> +		return isa3XX_check_attr_config(ev);
-
-[Severity: Medium]
-Does this miss the POWER9 reserved sample value 0xC?
-
-power9_check_attr_config() rejects sample value 0xC because
-isa3XX_check_attr_config() does not cover it.  On POWER9
-(CPU_FTR_ARCH_300 without CPU_FTR_ARCH_31), a raw event with sample value
-0xC will be accepted and programmed into MMCRA instead of returning
--EINVAL.
-
-[ ... ]
-
-> +	/* Shifts must be valid and the field must fit inside its mask */
-> +	if (field->event_shift > 63 || field->constraint_shift > 63 ||
-> +	    ((field->event_mask << field->constraint_shift) >>
-> +	     field->constraint_shift) !=3D field->event_mask ||
-> +	    ((field->event_mask << field->constraint_shift) &
-> +	     ~field->constraint_mask)) {
-> +		pr_err("%pOFn: invalid constraint field\n", np);
-> +		bad_constraint =3D true;
-> +	}
+> DTS PMU Integration:
+> - Adds dts_compute_mmcr() as the compute_mmcr callback for
+>   the DTS-based PMU.
+> - Enables ISA207 helper callbacks for memory data source,
+>   memory weight and PMC disabling.
+> - Configures the DTS PMU with the required Power10 PMU flags
+>   and extended register capabilities.
+> - Exposes the thresh_cmp format attribute through the PMU sysfs
+>   interface.
 
 [Severity: Low]
-Should parse_constraint_field() also reject masks that overlap reserved
-adder bits 0..15 or previously parsed constraint fields?
+Is this section of the commit message accurate?
 
-dts_pmu fixes .add_fields and .test_adder to the ISA 2.07 layout, so a DT
-constraint_mask overlapping bits 0..15 or another field silently corrupts
-scheduling constraints instead of failing parse_constraints().
+The ISA207 helper callbacks, Power10 PMU flags, extended register
+capabilities, and thresh_cmp format attribute were already added in commit
+"powerpc/perf: Register a DTS-based PMU with the perf subsystem and expose
+events"; only .compute_mmcr changes in dts_pmu here.
 
-Similarly, on ISA 3.1, isa207_get_constraint_dts() writes an 11-bit value
-from p10_thresh_cmp_val() masked with cmp->constraint_mask, so validating
-thresh-cmp only against the 10-bit event_mask allows a narrower
-constraint_mask to silently drop bit 10 of the encoded threshold compare
-value.
+Conversely, dts_compute_mmcr() unconditionally sets MMCR0_C56RUN in
+mmcr->mmcr0, which changes PMC5/PMC6 counting behavior when CTRL[RUN] is 0
+and is not mentioned in the commit message.
 
+> diff --git a/arch/powerpc/perf/dts_pmu.c b/arch/powerpc/perf/dts_pmu.c
+> index 7595baffbcae9..4389325ad0572 100644
+> --- a/arch/powerpc/perf/dts_pmu.c
+> +++ b/arch/powerpc/perf/dts_pmu.c
 [ ... ]
-
-> +	child =3D of_get_child_by_name(np, "pmc-constraints");
-> +	if (child) {
-> +		if (of_property_read_u32(child, "max-counter",
-> +					 &dts_constraints.max_counter))
-> +			pr_warn("no max-counter, using %u\n",
-> +				dts_constraints.max_counter);
-> +
-> +		if (dts_constraints.max_counter >
-> +		    min_t(u32, dts_pmu.n_counter, DTS_MAX_PMC)) {
-> +			dts_constraints.max_counter =3D
-> +				min_t(u32, dts_pmu.n_counter, DTS_MAX_PMC);
-> +			pr_warn("max-counter too large, using %u\n",
-> +				dts_constraints.max_counter);
-> +		}
-
-[Severity: Medium]
-Can PMC-less events bypass max-counter when the device tree sets it below
-4 (or to 0)?
-
-isa207_get_constraint_dts() always passes pmc =3D=3D 0 through the
-max_counter check and tests the NC adder against the hardcoded 4-counter
-ISA207_TEST_ADDER, and isa207_compute_mmcr_dts() loops pmc from 1 to 4
-without checking dts_constraints.max_counter.  Scheduling more than
-max_counter PMC-less events will therefore program counters above the DT
-limit.
-
-Rejecting max_counter =3D=3D 0, adjusting the NC bias in dts_pmu.test_adder
-for min(max_counter, 4), and capping the dynamic PMC loop in
-isa207_compute_mmcr_dts() to min(4U, dts_constraints.max_counter) would
-enforce the limit.
-
-[ ... ]
-
-> +	child =3D of_get_child_by_name(np, "ebb");
-> +	if (child) {
-> +		parse_constraint_field(child, &dts_constraints.ebb);
-> +		dts_constraints.require_pmc_for_ebb =3D
-> +			of_property_read_bool(child, "require-pmc");
-> +		of_node_put(child);
-> +	}
-> +
-> +	child =3D of_get_child_by_name(np, "bhrb");
-> +	if (child) {
-> +		parse_constraint_field(child, &dts_constraints.bhrb);
-> +		dts_constraints.bhrb_requires_ebb =3D
-> +			of_property_read_bool(child, "requires-ebb");
-> +		of_node_put(child);
-> +	}
-
-[Severity: High]
-Does omitting optional constraint nodes in the device tree silently
-disable EBB, BHRB, and shared-register conflict checks?
-
-The binding in Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml
-only requires pmc-constraints, and its Power10 example omits ebb, bhrb,
-cache, l1-qualifier, and radix-scope.  Leaving those fields zeroed and
-booleans false when absent breaks several invariants while dts_pmu and
-isa207_compute_mmcr_dts() still accept and program the corresponding
-event bits:
-
-- Without ebb, CNST_EBB_MASK and require_pmc_for_ebb are disabled.
-  Because group_can_go_on() only checks the task context's own active
-  list, a task-pinned exclusive EBB event can be co-scheduled with a
-  CPU-wide non-EBB event, breaking core-book3s.c's EBB exclusivity
-  invariant (is_ebb_event(cpuhw->event[0])), and EBB events with pmc =3D=3D=
- 0
-  are no longer rejected.
-
-- Without bhrb, bhrb_requires_ebb is false, so an unprivileged user can
-  open a non-EBB, non-branch-stack raw event with EVENT_WANTS_BHRB set.
-  isa207_compute_mmcr_dts() clears MMCRA_BHRB_DISABLE on ISA 3.1 without
-  incrementing cpuhw->bhrb_users, so power_pmu_sched_task() never issues
-  PPC_CLRBHRB on context switch.
-
-- Without cache, l1-qualifier, radix-scope, sample, or thresh-cmp,
-  apply_constraint() ORs zero masks, allowing conflicting shared-register
-  fields to be silently bitwise-ORed together in isa207_compute_mmcr_dts().
-
-[ ... ]
-
-> @@ -553,6 +878,17 @@ static int pmu_dts_setup(struct device_node *np)
->  	if (ret)
->  		return ret;
+> @@ -280,6 +296,137 @@ static int parse_ctrl_regs(struct device_node *pmu_=
+np)
+>  	return 0;
+>  }
 > =20
-> +	ret =3D parse_constraints(np);
-> +	if (ret)
-> +		return ret;
-
-[Severity: High]
-Does init_dts_pmu() forget to set PPC_FEATURE2_EBB in
-cur_cpu_spec->cpu_user_features2 after register_power_pmu()?
-
-feat_enable_ebb() in dt_cpu_ftrs.c leaves PPC_FEATURE2_EBB unset for PMU
-init code to advertise, and init_ppc64_pmu() skips all built-in PMU
-drivers once init_dts_pmu() succeeds.  Without setting PPC_FEATURE2_EBB,
-userspace loses the EBB bit in AT_HWCAP2 on systems booting with a
-/pmus/pmu node, breaking EBB users and selftests that probe HWCAP2.
-
+> +static int parse_event_code_format(struct device_node *pmu_np)
+> +{
+[ ... ]
+> +		has_base =3D !of_property_read_u32(field_np, "ibm,target-field-base",
+> +						 &f->target_field_base);
+> +		has_pgm =3D !of_property_read_u32_array(field_np, "ibm,target-fields",
+> +						      pgm, 2);
 > +
-> +	if (dts_constraints.cache_pmc4.constraint_mask) {
-> +		dts_pmu.group_constraint_mask =3D
-> +			dts_constraints.cache_pmc4.constraint_mask;
-> +		dts_pmu.group_constraint_val =3D
-> +			dts_constraints.cache_pmc4.constraint_mask;
+> +		if (f->mmcr !=3D 4 && has_base) {
+
+[Severity: Low]
+Can a malformed ibm,target-fields or ibm,target-field-base property silently
+fall back to programming bit 0 of the target MMCR?
+
+of_property_read_u32() and of_property_read_u32_array() return -ENODATA for
+an empty property and -EOVERFLOW for a truncated one (for example, a
+single-cell ibm,target-fields), rather than -EINVAL for absence.  Collapsing
+the return codes into booleans leaves both has_base and has_pgm false, so
+execution falls through with f->pgm_start left at 0 instead of warning and
+skipping the field.
+
+Also, when f->mmcr !=3D 4 and both ibm,target-field-base and ibm,target-fie=
+lds
+are present, this branch silently ignores ibm,target-fields without warning,
+unlike the MMCR4 branch.
+
+> +			/* per-PMC field: shift =3D base - pmc * shift */
+> +			if (of_property_read_u32(field_np, "ibm,target-field-shift",
+> +						 &f->target_field_shift)) {
+> +				pr_warn("%s: missing ibm,target-field-shift, skipped\n",
+> +					f->name);
+> +				continue;
+> +			}
+> +
+> +			/* Only PMC1 to PMC4 are programmed through the event code */
+> +			hi =3D (s64)f->target_field_base - f->target_field_shift;
+> +			lo =3D (s64)f->target_field_base -
+> +			     4 * (s64)f->target_field_shift;
+> +			if (lo < 0 || hi + width > 64) {
+> +				pr_warn("%s: target position out of range, skipped\n",
+> +					f->name);
+> +				continue;
+> +			}
+
+[Severity: Low]
+Should this also reject target_field_shift =3D=3D 0 or target_field_shift <=
+ width?
+
+When ibm,target-field-shift is 0 (which violates the binding minimum of 1)
+or smaller than width, hi and lo still pass the range check, causing
+isa207_compute_mmcr_dts() to OR PMC1..PMC4 values into identical or
+overlapping bit ranges of the target MMCR.
+
+> diff --git a/arch/powerpc/perf/isa207-common.c b/arch/powerpc/perf/isa207=
+-common.c
+> index 2b3547fdba4a1..04a0792f24732 100644
+> --- a/arch/powerpc/perf/isa207-common.c
+> +++ b/arch/powerpc/perf/isa207-common.c
+[ ... ]
+> @@ -742,6 +743,132 @@ int isa207_compute_mmcr(u64 event[], int n_ev,
+>  	return 0;
+>  }
+[ ... ]
+> +	for (ev =3D 0; ev < n_ev; ev++) {
+> +		pmc =3D pmc_arr[ev];
+> +		hwc[ev] =3D pmc - 1;
+> +
+> +		for (i =3D 0; i < dts_field_count; i++) {
+> +			struct dts_field_map *f =3D &dts_field_maps[i];
+> +			u64 val;
+> +			s64 shift;
+> +
+> +			val =3D extract_bits(event[ev], f->bits_start,
+> +					   f->bits_end);
+> +			if (f->is_pmc)
+> +				continue;
+> +
+> +			if (pmc =3D=3D 5 || pmc =3D=3D 6)
+> +				continue;
+> +
+> +			if (f->use_target_field_shift)
+> +				shift =3D (s64)f->target_field_base -
+> +					(s64)pmc * f->target_field_shift;
+> +			else
+> +				shift =3D f->pgm_start;
+> +
+> +			/* positions are validated at parse time; stay safe */
+> +			if (shift < 0 || shift > 63)
+> +				continue;
+> +
+> +			mmcr_val[f->mmcr] |=3D (val << shift);
+> +		}
+[ ... ]
+> +		if (cpu_has_feature(CPU_FTR_ARCH_31) &&
+> +		    ((pevents && pevents[ev] && has_branch_stack(pevents[ev])) ||
+> +		     (event[ev] & EVENT_WANTS_BHRB)))
+> +			mmcr_val[4] &=3D ~MMCRA_BHRB_DISABLE;
 > +	}
 
-[Severity: Medium]
-Can stale group_constraint_mask and group_constraint_val bits remain
-armed when cache-pmc4 is absent or on ISA 3.1?
+[Severity: High]
+Does switching dts_pmu.compute_mmcr to isa207_compute_mmcr_dts() regress
+MMCRA[SDAR_MODE], EBB BHRB IFM, and conditionally gated MMCR fields?
 
-dts_pmu statically sets both fields to CNST_CACHE_PMC4_MASK /
-CNST_CACHE_PMC4_VAL (bit 54), while isa207_get_constraint_dts() never
-applies cache_pmc4 on CPU_FTR_ARCH_31 and applies 0 when it is omitted.
-If a device tree reuses bit 54 for another constraint field,
-power_check_constraints() masks that bit out of per-event conflict checks
-and rejects valid events whose value in bit 54 is 0.
+First, mmcra_sdar_mode() is omitted.  Normal unmarked events with zero
+sdar_mode (including PMC5/PMC6, which skip the field loop) leave
+MMCRA[SDAR_MODE] at 0b00 instead of defaulting to MMCRA_SDAR_MODE_DCACHE on
+POWER9+, and co-scheduling a marked event fails to clear MMCRA[SDAR_MODE] to
+MMCRA_SDAR_MODE_NO_UPDATES.
 
-Clearing group_constraint_mask and group_constraint_val unless
-!cpu_has_feature(CPU_FTR_ARCH_31) and cache_pmc4.constraint_mask is
-non-zero would keep them in sync with isa207_get_constraint_dts().
+Second, for EBB events with EVENT_WANTS_BHRB, MMCRA_BHRB_DISABLE is cleared
+but EVENT_IFM is never copied to MMCRA_IFM_SHIFT.  power_pmu_enable() only
+calls config_bhrb() when cpuhw->bhrb_users > 0, so EBB+BHRB events always
+run with MMCRA[IFM] =3D 0b00.
+
+Third, the field loop unconditionally ORs every non-PMC DT field without
+unit =3D=3D 6 gating for POWER10 MMCR2[L2L3_SEL] or is_event_marked() gatin=
+g for
+MMCRA[SAMP_MODE/SAMP_ELIG].  Omitting L2L3_SEL from DT leaves unit-6 L2/L3
+events unprogrammed, while defining either field ORs unconstrained bits from
+non-unit-6 or unmarked events into MMCR2 or MMCRA.
+
+[ ... ]
+> +	mmcr->mmcr1 =3D mmcr_val[1];
+> +	mmcr->mmcra =3D mmcr_val[4];
+> +	mmcr->mmcr2 =3D mmcr_val[2];
+> +	mmcr->mmcr3 =3D mmcr_val[3];
+
+[Severity: High]
+Does isa207_compute_mmcr_dts() omit the MMCR2 privilege and idle exclusion
+bits (MMCR2_FCP, MMCR2_FCH, MMCR2_FCS, MMCR2_FCWAIT)?
+
+Because dts_pmu sets PPMU_ARCH_207S, power_pmu_enable() skips setting MMCR0
+privilege-exclusion freeze bits and relies on compute_mmcr() to populate
+cpuhw->mmcr.mmcr2 from pevents[ev]->attr.exclude_*.
+
+With those bits left zero, an unprivileged user under default
+perf_event_paranoid =3D 2 who opens an event with exclude_kernel =3D 1 and
+exclude_hv =3D 1 passes perf_allow_kernel(), yet PMCs continue counting and
+sampling in kernel and hypervisor mode.
+
+Commit "powerpc/perf: Add DTS-based event constraints" later in this series
+restores MMCR2 exclusion programming, so this is a bisect-breaking
+regression on this commit.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230091413.5161=
-95-1-shivani@linux.ibm.com?part=3D5
+95-1-shivani@linux.ibm.com?part=3D4
