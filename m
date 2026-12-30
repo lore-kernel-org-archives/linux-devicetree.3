@@ -1,60 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656423;
-	b=3kBbQm+2+QG2hHckxqDr+EdJXSlJMQ0M4daAsPHjw8e+utb7u7yEVcrLIyCittOQndrm
-	 GG6WJo4He6ucn/CeGfIKwk/WgmHTnxL3w60SolFVKl3jQffmsw37YXzhfDGQTlMFGS8kJ
-	 8xx0xCyZySBZaHxvQSFfwWVZY7C63l8FboLy91FpQ0S8+XIy0HNZ9NwQ5r2H6OHdRXRqf
-	 IqzqaYFWG8sbzyfnou4MupFwCADJUn3MtyzGwX1ZADsHLRHCTDy+ey4vxjYzMHAl60leD
-	 U3exj5tVHlXwMJUpxORuHSDcB/Fd+jh826E/wy66qH6r/k1qAs4m7ebLlbP6Ni0gi7g==
+	t=1798656476;
+	b=vuJ8IsldK6h4+YNgE1ln/v0RhxmL8TjJfp4JZMZt8Rg7YqMIEc1yoh8Vfm3i2H7NOKA7
+	 q4bxD5brkYMSffqUrqvMRrtxc0yK5ZnVaVvejCyzzA8FyRqE6yQz8xPZeZZz0Xg97U4Or
+	 lD286IG2OpmaL0pWDxxOe1PUAY2tpgI5eO/TMr+3CKluH2lWYro+nJtVDN4w6C1xNbNvg
+	 FnkChLS9T5/6kSXkg6uBaf+06NnQGtEO7WktJh84rzCYRN0yYbupiVJ2XDqT/JkCL8ZOc
+	 KpEt7kcQ3LMT++LpuXzRbcJgC9JXDyskbSvPZHW5QZpD+whSGNDZz9EzXbJNhizk0kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656423;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=P96Ch6Uv25ex4H0rpcSVHGlcPhVQcvcisk9Me6ZFvfM=;
-	b=1iR7s3HpiZ0dVKGwZ9v4JhMez0M1A4KkK7IAACK+37Sk86T6adqtJ+9TVD7bDZRlg0bL
-	 1B7yQaivRdXVum6+Ho6zq95eLkD+3vC8JgV/k+S8IvC0qZH22KjHw785hCQup+UcLtnq+
-	 EYDnqHDu/9HaxUaApr/wcb1XLJGsBS8qoind9iDfraVJA3wMV0fJztzei4P5RI+tzwZnv
-	 dB/XwCm+6LjLTPsFfYWUdMfkU1KufFAPNXuJXNKRN0yX3kLNDrrEHjpTUszvBsyH+yuHe
-	 Wi40xk4eZlpu0AWlf2vYPwmnnHXrpiGzDPyOtf1IC76mK4Oh+1dMFY1lsHL2AmLpv3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656476;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=/qIDDvqQBVMORF5ApocTDqXhePDDNxxuHg99msFYmEY=;
+	b=f67CCT4w1c83M9iJgpbVdsu+oP7JDof4zi5YLOuHZjU2fTCnFF9ch+5j9xh4I0kmhnev
+	 XQrDXVBH2GAIDxvUPUrR92/5EW4B6z/4KNObDJ3JzyPY0drneuHik/Zvl2bj/WfbCdIku
+	 CFUY8PM6jLnS2mEeH7v7tCze2qoXVod/rPfXP+0hyV62rQkQmPDfsNmIBN749VqiUySLm
+	 9qxX6wbXl6ohdkaPd2EtxXp9dgLgds57OwuvC/i3Fz+oOEB5a86or2vML5v3UR3xxO/4l
+	 YmydRKYDDVWFCNw+23UPn+codlkzVMimpn+PP8hoXdid2asb59N0w2P10Fmv5ia44Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTMfy3A7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHFAt9yY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D36FB606A31F;
-	Wed, 30 Dec 2026 18:47:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A281606A31F;
+	Wed, 30 Dec 2026 18:47:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mTMfy3A7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9879E1F000DA;
-	Wed, 30 Dec 2026 18:46:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHFAt9yY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5B9D1F000DA;
+	Wed, 30 Dec 2026 18:47:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798656423;
-	bh=P96Ch6Uv25ex4H0rpcSVHGlcPhVQcvcisk9Me6ZFvfM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=mTMfy3A7VL0Ay1jM/B7qdv3u5Vt0BgiK8TL1gbWJf7VHf6t4rs+HaTQWBl2QcXmEt
-	 bpvFp6Kko9JZpSrSP+/Oowyz/VDZb7ZtUqQViWDgMVPVwx7RQ1rQcsYNuK834Jd02/
-	 /RO3SNNslN6nW9dnIdYoKWlHh9ePTYMio+XJMHH47d44calQzfhQuPj0l+42JzTzFQ
-	 eJiN7EuIOMR/hWCwe4vidtgczd682tU7D8gcO1szlLHOXEQWVNH9WA9Pwl+aq/IPys
-	 lBFJt2vUe9uwoCu8s8gmDMlp6GW5cn/3UtlANH2db/Fr6bxl+Um8l3tdSrg2kAmEIf
-	 iultNST8+lUFQ==
-Date: Wed, 30 Dec 2026 18:46:53 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux@analog.com, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Arnd
- Bergmann <arnd@arndb.de>, Andy Shevchenko <andriy.shevchenko@intel.com>
-Subject: Re: [PATCH v3 0/9] iio: adc: ad7793: drop platform data and add
- firmware support
-Message-ID: <20261230184653.6a9c825b@jic23-hlaptop>
-In-Reply-To: <20261216-iio-adi-legacy-platdata-v3-0-4c998810324f@analog.com>
-References: <20261216-iio-adi-legacy-platdata-v3-0-4c998810324f@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798656475;
+	bh=/qIDDvqQBVMORF5ApocTDqXhePDDNxxuHg99msFYmEY=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=kHFAt9yYwqcWYGu8fYlt4HT+y02EHDSgxVma+1qqFI032ztdPA+4zGVLG7j/pIHsx
+	 8vc3lb5YrjUGaI7Ezx74Q50GdEdZWa8Fqqm0qk/X9u4c8XyVZMZyBG+qJ23xj5Nw81
+	 OOpXC3SSMDpJqnsXk0T58ZvvEC33U2TbZr2B1hpkGIwB3dpsxA54TuOCj54/Ufb7AI
+	 d5dRCAsdc5eFHwzV+Z8zFZ5z4X3Ho3NLD9PQpNvAw5mltGQIiMTS7OZq5Ehul8WN/o
+	 1dDEyOMjRme8ZhGNrUXCEP1wOiwso7wgZTHWP32rD6IiVNcS2v9JLOqkvvyZwC/tvK
+	 MEnlcqSp8ij/Q==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,76 +49,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v1 0/3] kho: fix FDT property access and stale handover
+ data
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
+ baoquan.he@linux.dev, pratyush@kernel.org, robh@kernel.org, rppt@kernel.org, 
+ saravanak@kernel.org, devicetree@vger.kernel.org, graf@amazon.com, 
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ liveupdate@lists.linux.dev
+In-Reply-To: <ay699qEcHm2aYxlm@chrisdown.name>
+References: <20261224222938.811248-1-tatashin@kernel.org>
+ <ay699qEcHm2aYxlm@chrisdown.name>
+Date: Wed, 30 Dec 2026 13:47:53 -0500
+Message-Id: <179865647351.942462.16040865126715343593.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=883; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=WKdFtllIhRICU4VYKVuxxV8p16c/xqcTNScjB5nETbM=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNVHZVTEYZ+RAd1yK0aujLBuMBk12nUQ64A4WU
+ Kxgf3Bv/siJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazVR2QAKCRC7dyhM23N6
+ 3o5LD/42rOsVV01r0qTOxF/jhvDe+M8GhbAIDp/0D14TtNeG8R7KLQ/J5LeYzHPgOlRA18cuR6/
+ DY4HZstExwJyzF6ik/DSG2N/cwUWpMCUfPeDIJUgNSBjwNs1V0/jeFOKASFvskp4YGvRYWdhtTP
+ wML8ItgugWAcY00fDyRPDJ+HsWImrn8iYBT64tvT1X5dKydq1ph8vaVAaIOejkUn/FyYYN/122o
+ 5neygVQdtMZapemTIbqauV+cEnEKabkdoJmvYLjpMdkdAd1GY3GLPkoIy5e+1y8httxvVl1JQmt
+ +MVw2xd0sNBXun3Tr3OGm3OvoAFVSGo12ccAtOdqWN18zPkek6r0FM6f9ZkFy6R/vfvRSI51WP2
+ M/wB7OhhUcpgi/ABayBCGYnBfrriq4Galu2lOCd9Gn4IOGfrosZ6unWh1ddt4OkTQZ/qKQVPZaV
+ 5Bq8lnsGMnFZq9GjX3mWF1vXwSpvwrt3Ao4pvs3/v5Lzlt6Lwf+6dov9DRoEuJmnGAhYya3bRPA
+ wgz8ZO9kZXK0Af07BhF0utlBy+jELIS69Ql6frqMgeHkMgLTPVEdvQ4UVoLqmPbl8DuMENQeRkY
+ Ho7i3e7X2zMfZIs3mvdMXZ48hxG4Em9WuNVxm+pPB0nyDJXgD7qPwKMRuGnGKQ8eAws5yqGDyhs
+ D81+VkVAXviyWcg==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Wed, 16 Dec 2026 12:01:43 +0000
-Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
+On 2026-12-25 19:03:18+00:00, Chris Down wrote:
+> Hi Pasha,
+> 
+> Thanks, these look good. I reproduced each of these and have verified that
+> this series fixes them.
+> 
+> As an aside, this isn't necessarily something for this series to fix, but
+> stale properties can also get in through kexec_load() as far as I can tell
+> since userspace supplies the device tree there.
+> 
+> On arm after kexec -s in my tests doing kexec -c from the second kernel
+> ends up passing both properties on, and the third kernel then oopses in
+> __kho_radix_walk_tree() during early boot.
+> 
+> By comparison it booted fine when I removed the two properties from the DTB
+> first, so maybe that's something to think about as a followup.
+> 
+> For the series:
+> 
+> Reviewed-by: Chris Down <chris@chrisdown.name>
+> Tested-by: Chris Down <chris@chrisdown.name>
 
-> The ad7793 driver can still only be configured through platform data,
-> which nothing in tree provides anymore, and it refuses to probe without
-> it. That leaves the driver unusable on any modern system. This series
-> drops the platform data and adds a binding and firmware properties
-> instead.
->=20
-> The ad7266, ad7887 and ad7791 patches from previous revisions were
-> already applied, so only the ad7793 ones are left.
->=20
-> I want to keep the changes to a minimum and not end up with a big
-> refactor.
->=20
-> This series was also prepared with the help of AI tools.
-With tweaks applied patches 2-8.
+Thank you!
 
-Thanks,
-
-Jonathan
-
->=20
-> Changes in v3:
-> - Drop the ad7887, ad7266 and ad7791 patches (applied).
-> - Collect Reviewed-by tags from Rob and Andy.
-> - Patches 2-3 (new):
->   - Sort the includes alphabetically and follow IWYU, as requested by
->     Andy, before the firmware support adds more of them.
-> - Patch 4:
->   - Return -ENODATA instead of -ENODEV if there's no match data.
-> - Patch 9:
->   - Check for adi,excitation-current-microamp presence first, so that
->     errors reading a present property are no longer ignored.
->   - Split the adi,excitation-pins error handling so that a read error
->     and a wrong number of entries are reported separately.
->   - Add a comment explaining why device_property_match_string() can
->     not be used for adi,excitation-pins.
->   - Use _mV for the new reference voltage variables.
->   - Put the ad7793_parse_excitation() prototype on a single line.
-> - Link to v2: https://patch.msgid.link/20261202-iio-adi-legacy-platdata-v=
-2-0-0fd64abe73f4@analog.com
->=20
-> ---
-> Nuno S=C3=A1 (9):
->       dt-bindings: iio: adc: add AD7793 and similar ADCs
->       iio: adc: ad7793: sort includes alphabetically
->       iio: adc: ad7793: follow IWYU principle for includes
->       iio: adc: ad7793: use spi_get_device_match_data()
->       iio: adc: ad7793: enable the AVDD and DVDD supplies
->       iio: adc: ad7793: move platform data definitions into the driver
->       iio: adc: ad7793: rename platform data to config
->       iio: adc: ad7793: drop burnout current support
->       iio: adc: ad7793: add firmware support
->=20
->  .../devicetree/bindings/iio/adc/adi,ad7793.yaml    | 228 +++++++++++++
->  MAINTAINERS                                        |   9 +
->  drivers/iio/adc/ad7793.c                           | 378 +++++++++++++++=
-++----
->  include/linux/platform_data/ad7793.h               | 111 ------
->  4 files changed, 551 insertions(+), 175 deletions(-)
-> ---
-> base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
-> change-id: 20261111-iio-adi-legacy-platdata-63eaa0e33063
-> --
->=20
-> Thanks!
-> - Nuno S=C3=A1
->=20
+-- 
+Pasha
 
