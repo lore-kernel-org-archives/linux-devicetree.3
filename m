@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798647302;
-	b=ibV2kwjAR4G+anTOWshfkEopyMMCZ7iY6uXWJTIACdkgx+aTPvsLQkYwFyWGxAGCG8xI
-	 SEzm2oUC2ltXWWOYBrtg3cBC9vtUYEaYhBWs/xqOWtkIM/FhcceVwbOgNhc7afDB76rxx
-	 B0YEwHgTh9K+mgQzYI2DPpBjHLDEbwBrSJ6Jld917nWYJhHBHn0rQGhd5OOYGJ22wy0Z5
-	 d5AGt9v51TfjRitgd1GXsVmrILoeJAspmLrRa7ABdzyGqkxhF3vwiVwQZQCwGaRi3JI5g
-	 nq1epqgedDUYUANZc+bQSkW92frwuxORIeCFM3AyTRHpIM6I7Luyug2PjT6wl16jVaA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647302;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=iE/AKOL6ZJA1elLhVhsSO7KuwSmS6Uv3txGEcEY54JI=;
-	b=UWzIEz0AYkFHOwPKWUvtCtoRly9h/yLMWuNjarwiMELA5/7ABT7+rnjHLNVKysWGECG2
-	 A74LARKz5wn9YdMUiBGCNSTe5A8eMaT6YRjsl3SILU3KiDndfLYxGHUsSiNqKdMIA7FUZ
-	 H0QfnZLpa43MSMgAv8m6ysi6rlIUU9JyuLGn/d0JmDmLG2JwLtnir4LzGQu3Q5UIq0U0I
-	 u5CYIsfe7TSKckQ1JwtvSfzx6F9fwwqvteW2MeAcaJcBASfFhE3ZKPgE6V9EiYFwfylIy
-	 H+salLUvxfeShzlHrzSHS5u0pu6cuge35NkkrADxglCKy/+GeT/galHWSMqxHoBhcnw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Faq04z8n;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798647626;
+	b=cElb0n8X+4OWKaP4sp/Vw14rv9C45uXMPIkw8cCcKw+3p5h/EUC379a5kc292OPkhyxl
+	 iuz97iTv4bTGqAbItTbK7VDb+glYhfJzC7ILs0T1hXb0E68JyxbE+z4KLWUzuPhkTn+tx
+	 jnD9gIA1nKVywAFbyiht8d0vqmpgwa+unjC0gw3iK1Ee1sdcpH7ix4zAEV/Cj/dXTEyL/
+	 u44KAmnoQQiZ7Yc5PpIso0QXQvv9GlkRQSYXpX6p5BrjeWo+PoRmzFcKWvpJT2hrFx3QV
+	 KswPq+NYqpUq4k/fTX3RKZTE3wbMN5lYF/1kmHBBC0QJmpSSYqlVf2DVjgH+oeewdbw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647626;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ouSbnpJWhiHMEkVyFHFP973zbg0Orxbv5FxvIvpcbO4=;
+	b=vhVnB6a9zJNTmqIITphEvW7XPEgyHowb4dnktZkYtalrZbMERLaVxQqwr/7PimRfNpCz
+	 t/ozr+2iDagWx5IJERizpf/Wta07l0bGmxpDtjD/w3jvWEqBRIExcdx4tG27Rt9DgsmDr
+	 Eci3a3l0Sw7TeBbN6hWPg3hG+klsz46wjHdl1K3S95Gyw/EtNOfttQDn5tyvfNf1QJhhh
+	 zuz6VaEb1Y4FeulluMOCwM4CiX0te8sM2m/Lf7Mnigi+EH1Klo/2hkh8hMEfUfRQdikOI
+	 fESdneHmkbJlyCAuBuUOS/tsVElhVnlrgzsrgCqbZcy8ITFsQJQ8vO+edAoOywwaInA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WASmjr3t;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55719606A684
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 16:15:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F37606A31F
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 16:20:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Faq04z8n
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798647301;
-	b=Xv8yZsx3cawfWi8qjQbmUKaj80GkrzUTEcv8TSXvGX8w3H9Mk+a9q+tCESZ3qUb3o42h
-	 4JoJliZW3IZH9ASCtArRWSbIumrOn9y2zdFWGiJdeAn0a+zpFk0yZoKKs+kGr2XdTNLqM
-	 u6+nAxSO6BQKPq0ugoYWNIUH6ndI60I8SkzxBxtc5Ce+8z0C6x+6osUYk2L4K4dfocWgA
-	 o4MwRjmJ1nimMjDJdveqzUA2Xdaser3X7NvqLsNGBnF0ZGDOucAGk1i7ERariMU959S+8
-	 qkBJkGGThKnk6sT6YySyVwHU48IyvSfVlJIGe89Jsf1r/pSZQOFVpijfIA393waFQrw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798647301;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=iE/AKOL6ZJA1elLhVhsSO7KuwSmS6Uv3txGEcEY54JI=;
-	b=MIzo3OeQU2uPw8J//0d6SLmjekb9j4Tvb3Z1DG8nSpZFopM0h6CcYbVlNLmIImt7PjPg
-	 yosZxuAcJNM3rRoi+z4+2r6K9YsIxRUJMvHpZEfO+MZcZoJW9NTjUfTyZVfrmsnoEr8Q0
-	 THzu2PZbedAaEQeMpf56d7hfPGNR8GeSlmMlnfSNDnThjYCGJdcAltc4CCw9x5v5Y4eEk
-	 NUgeV8S/SEZwA9lfIrbHlsmiSPZE3YQufCYWZ/4mmQlexKvG3Q7Y6b2i0vaQ+enHO6GSR
-	 J/xiD2SfgG1JI6aJWTgcrxIEPgGLTrCx0M2hZm3hj3ggzfUUmW8BcXY1u+xjxTq5QOA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1A3131F000D9;
-	Wed, 30 Dec 2026 16:15:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WASmjr3t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1A7F1F000D9;
+	Wed, 30 Dec 2026 16:20:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798647301;
-	bh=iE/AKOL6ZJA1elLhVhsSO7KuwSmS6Uv3txGEcEY54JI=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Faq04z8nKtNc3xXyxVINvdzd1SFsdIM18AiflGNDtvmN09toio1nHsotqEKAW+ocC
-	 jnyWZaqk2un2Dr2MOOvOAc9vTzG4YbJDEKZ8VkH+6nbC8Zcp1OwH3Hxcb5s3DSRR/J
-	 Tp/ltoJYKlZFo6d+4wstBAVKoiaDjn3/UxwCEaBD/BvOozqd+p7kKcQX4evQZbGQBj
-	 rKiXF8fBhdC+Ifr0IKpUE0NHbr8WudAvvR9r/8F3oyFCEYUY9fK+JYC2ndhSPgfvT9
-	 q1SGkjz6Q3w2OuZLJV80/lzjHxYOuYoWCdluqUjxU5jy4zcdqZCXbXf/ObVDbvkWIl
-	 nvv0wb5s7AyGw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6914858BBF;
-	Wed, 30 Dec 2026 16:15:00 +0000 (UTC)
-From: Brad Fitzpatrick via B4 Relay <devnull+brad.danga.com@kernel.org>
-Subject: [PATCH v5 0/3] drm/rockchip: vop2 endpoint ids and NanoPi R3S HDMI
-Date: Wed, 30 Dec 2026 16:14:59 +0000
-Message-Id: <20261230-bradfitz-vop2-endpoint-interface-id-v5-0-b5e00755bbb9@danga.com>
+	s=k20260515; t=1798647626;
+	bh=ouSbnpJWhiHMEkVyFHFP973zbg0Orxbv5FxvIvpcbO4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WASmjr3tRCHnc6wG7Ww2S5e0D4bqtdDLWMA3Pl2uAdDq7dDFfqcQX+xcX1AAxQweh
+	 YKGvSaf2AICsxu3/fM7FFCSwBvyWi3pUY7BR7M3PwS/2whCQwtCMML+Mf9DiA0ep1I
+	 PIkKUODjroXZBqtxAR/Eyo/wRkMRhXVInFNespSawn4yolrwpPLRXmOn5OJVE8khUg
+	 ZUGu0HyQ27K9kt/96VarTtkaCbRGsHOfMXFjlZPdVfOWLqFFvvz0zNlUefccfBlW7L
+	 gUzNNRSKMmL9aCOaPy8Ct9tjF85+Uq2jlxHZ541WFqoTIM3oSaWF8vpZSYFaYRMwUt
+	 97a9GFfnMSpAg==
+Message-ID: <sashiko-outbox-293059@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] media: i2c: Add OmniVision OV12A10 image sensor
+ driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Franco Biasin" <franconbiasin@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261230160959.4030891-3-franconbiasin@gmail.com>
+References: <20261230160959.4030891-1-franconbiasin@gmail.com>
+ <20261230160959.4030891-3-franconbiasin@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,114 +61,98 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAMuNWsC/53OPW4DIRAF4KtY1MFiWFhIqtwjcsHPEBMpywo2y
- Im1dzfYzcqVnWKKJz19b86kYI5YyNvuTDLWWGKaWpAvO+KOZvpEGn3LhDM+AueK2mx8iMsfrWn
- mFCc/pzgttB3mYFzvUwZaeG61kkqRJs0ZQzxdVz4Ot1x+7Be6pdO9cYxlSfn3+kaF3ntusQJlF
- HXgkiFAAPXu2/Nm79I36YuV/8PkzZSWobbBKAdwbw5bUz9mDs1UAFoZYdkw6ntTbM3Xx0zRzFF
- De9R7K+SwNdd1vQCEZJNw5AEAAA==
-X-Change-ID: 20261227-bradfitz-vop2-endpoint-interface-id-0184d2b87577
-To: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
- Damon Ding <damon.ding@rock-chips.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- Brad Fitzpatrick <brad@danga.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798647300; l=3158;
- i=brad@danga.com; s=20261011; h=from:subject:message-id;
- bh=ZJySYPT3Y/dbGwy8Tamc0sJA5JBOCwA15CfrlTh6FrY=;
- b=dkHA6FC+hiPDKRoXvmLPiw5vK8oaGVBcWZwHmcZROtzQpzoAGfggFx1XdPSiAMceM09dqjP1K
- 3zFjgYMnwURBMtPBQL0bPIWXh68nidKIEPcHdQACL+QqTxgwglYiNEV
-X-Developer-Key: i=brad@danga.com; a=ed25519;
- pk=RL25YdOUenVJzQaiZDrw/Aqu9ZEwUQBon30yMHGsIKY=
-X-Endpoint-Received: by B4 Relay for brad@danga.com/20261011 with
- auth_id=2018
-X-Original-From: Brad Fitzpatrick <brad@danga.com>
-Reply-To: brad@danga.com
+Date: Wed, 30 Dec 2026 16:20:25 +0000
 
-Two related pieces from bringing up HDMI on a NanoPi R3S (RK3566),
-whose board dts ships the port disabled with no endpoints.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] media: ov12a10: transient exposure clamp in ov12a10_set_fmt()
+--
 
-Patch 1 makes the vop2 binding require the output interface id on
-video port endpoints, so an accidentally miswritten zero reg fails
-dtbs_check at build time. (Which is what bit me while trying to write
-an overlay until I wrote patch 2 in the series, leading to mysterious
-port mux timeouts that look like a VOP2 timing bug.)
+commit 3fd5fcd7964b488603b70b124a6477862583dc5e
+Author: Franco Biasin <franconbiasin@gmail.com>
 
-Patch 2 adds a new NanoPi R3S-LTS board dts, because the
-original R3S has no HDMI port at all: only the LTS revision does,
-per FriendlyELEC's own revision comparison. The shared dts is left
-untouched. HDMI video and audio from the LTS wiring are verified on
-hardware.
+media: i2c: Add OmniVision OV12A10 image sensor driver
 
-To: devicetree@vger.kernel.org
-Cc: Shawn Lin <shawn.lin@rock-chips.com>
-To: Sandy Huang <hjc@rock-chips.com>
-To: Heiko Stübner <heiko@sntech.de>
-To: Andy Yan <andyshrk@163.com>
-To: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-To: Damon Ding <damon.ding@rock-chips.com>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-To: Maxime Ripard <mripard@kernel.org>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: devicetree@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-rockchip@lists.infradead.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: Shawn Lin <shawn.lin@rock-chips.com>
-Changes in v2:
-- Reworked the NanoPi R3S HDMI patch into a new NanoPi R3S-LTS board
-  dts, after review pointed out that the original R3S has no HDMI
-  port: only the LTS revision does, per FriendlyELEC's own revision
-  comparison. The shared rk3566-nanopi-r3s dts is now untouched.
-- Added a rockchip.yaml compatible entry for the LTS board.
+This commit adds a V4L2 subdevice driver for the OmniVision OV12A10
+12-megapixel CSI-2 image sensor, supporting five modes with CCI register
+helpers, active subdev state, and runtime PM.
 
-Changes in v3:
-- Dropped the verbose explanation of incorrect endpoint reg values
-  from the vop2 binding description, per review.
+> diff --git a/drivers/media/i2c/ov12a10.c b/drivers/media/i2c/ov12a10.c
+> new file mode 100644
+> index 0000000000000..11213825f25d4
+> --- /dev/null
+> +++ b/drivers/media/i2c/ov12a10.c
 
-Changes in v4:
-- Restored the Signed-off-by dropped from patch 1 during the v3
-  rework.
-- Carried Krzysztof's Acked-by for the rockchip.yaml patch.
+[ ... ]
 
-Changes in v5:
-- Reworded the endpoint reg description to describe the VOP2-side
-  hardware port, and dropped the dtbs_check verification note from
-  the schema patch's commit message, per review.
+> +static int ov12a10_set_ctrl_limits(struct ov12a10 *ov, const struct ov12=
+a10_mode *mode)
+> +{
+> +	u32 hblank =3D OV12A10_HTS - mode->width;
+> +	u32 exp_max;
+> +	int ret;
+> +
+> +	ret =3D __v4l2_ctrl_modify_range(ov->hblank, hblank, hblank, 1, hblank);
+> +	if (ret)
+> +		return ret;
+> +	ret =3D __v4l2_ctrl_modify_range(ov->vblank, mode->vts_min - mode->heig=
+ht,
+> +				       OV12A10_VTS_MAX - mode->height, 1,
+> +				       mode->vts - mode->height);
+> +	if (ret)
+> +		return ret;
+> +
+> +	exp_max =3D mode->height + ov->vblank->cur.val - OV12A10_EXPOSURE_MARGI=
+N;
+> +	return __v4l2_ctrl_modify_range(ov->exposure, OV12A10_EXPOSURE_MIN,
+> +					exp_max, 1, exp_max);
+> +}
+> +
+> +static int ov12a10_set_fmt(struct v4l2_subdev *sd, const struct v4l2_sub=
+dev_client_info *ci,
+> +			   struct v4l2_subdev_state *state,
+> +			   struct v4l2_subdev_format *fmt)
+> +{
 
-Signed-off-by: Brad Fitzpatrick <brad@danga.com>
----
-Brad Fitzpatrick (3):
-      dt-bindings: display: vop2: require the output interface id in port endpoints
-      dt-bindings: arm: rockchip: add NanoPi R3S-LTS board
-      arm64: dts: rockchip: add NanoPi R3S-LTS board
+[ ... ]
 
- .../devicetree/bindings/arm/rockchip.yaml          |  5 ++
- .../bindings/display/rockchip/rockchip-vop2.yaml   | 13 +++++
- arch/arm64/boot/dts/rockchip/Makefile              |  1 +
- .../boot/dts/rockchip/rk3566-nanopi-r3s-lts.dts    | 66 ++++++++++++++++++++++
- 4 files changed, 85 insertions(+)
----
-base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
-change-id: 20261227-bradfitz-vop2-endpoint-interface-id-0184d2b87577
+> +	/*
+> +	 * The limits are set even if vblank keeps its value, as s_ctrl() does
+> +	 * not run then and the exposure range must follow the new height.
+> +	 */
+> +	ret =3D ov12a10_set_ctrl_limits(ov, mode);
+> +	if (!ret)
+> +		ret =3D __v4l2_ctrl_s_ctrl(ov->vblank, mode->vts - mode->height);
+> +	if (ret) {
+> +		/*
+> +		 * A register write failed. The control it was for kept its
+> +		 * value, which fits the old mode, so put the old format and
+> +		 * limits back.
+> +		 */
+> +		*format =3D old_format;
+> +		*crop =3D old_crop;
+> +		ov12a10_set_ctrl_limits(ov, ov12a10_find_mode(old_format.width,
+> +							      old_format.height));
+> +	}
 
-Best regards,
---  
-Brad Fitzpatrick <brad@danga.com>
+[Severity: Medium]
+Can calling ov12a10_set_ctrl_limits() before __v4l2_ctrl_s_ctrl() on
+ov->vblank transiently clamp and clobber ov->exposure?
 
+Switching from 4096x3072 (vblank 274, exposure 3338) to 2048x1536 (vblank
+range 154..31223, default 1810) leaves ov->vblank->cur.val at 274 during
+__v4l2_ctrl_modify_range().  ov12a10_set_ctrl_limits() then computes
+exp_max =3D 1536 + 274 - 8 =3D 1802 and clamps ov->exposure down to 1802.
 
+__v4l2_ctrl_s_ctrl(ov->vblank, 1810) then widens the exposure range back
+to 4..3338, but ov->exposure remains clobbered at 1802 even though 3338 is
+valid in both modes.  If that vblank write fails, the rollback also leaves
+ov->exposure at the clamped value.
+
+Updating the vblank range, setting vblank via __v4l2_ctrl_s_ctrl(), and
+then updating the exposure range would avoid evaluating exposure against a
+mismatched height and vblank.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230160959.4030=
+891-1-franconbiasin@gmail.com?part=3D2
