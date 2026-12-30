@@ -1,105 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613202;
-	b=o3txzLSdHu7G2t8BoH/LrLo0EbkxlT8Lctmz6AhIrnUE4IihjfGda2D42qLyQcIL0EY9
-	 8EsfMvT6IcfkoGf+HvWvtr+YxcBidC1ZcRDgwnKc7GupA4WnenmiY+YiBuY0Yjd9+vYEJ
-	 ZN9xS8J1hxfR2bhajvIYWZAKifkkv0lU4G6bNfeWQHljTGhYhq162qNXamQccAXQID+34
-	 3jTO+57AEz3dx/1QMNdup2TlUp9TsA7/Pz0Yt8Tu+mr/K4XRz9fOjC6qx9F9IKljPGeFM
-	 Q1msxq/+AhrZO+kOYx5yy5z8AeCtht1uNAelGtEW7Zk5ukOykDhAGtC33WN7lryLvKA==
+	t=1798613230;
+	b=oFrcmAk+9FvNP1UmOCm6WVGFXIbuFbKBtQYqDqwsXP+HHksV5sMJ1REE9EFDFFqHJV7X
+	 BmPEiXXybEL4S5v8Y5ZNVdBmRRz/OND/0UEo9E4eAK32rrPLCYhdZ4W4L+RqzenzQLnWD
+	 NATUqh3hZx2JiDB0YU07esCphlkBqKqgGdLuvc4TilusUDFk6WHeW3IYTV42hWCu20mIV
+	 pTSD7rqhG0lS0vMMLc7wIRGhQSzSSYUMzEa5QZzF60ULPBfQ5TruMauIIGgU6W34Rimga
+	 0/rhdTJUcClT8Hi0nmLM0KxjnpN+NNYcC1D7XtQ4GdMOAIQ4Z46T8fzmXy71P56rGEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613202;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=AD4yYsDwBFsZSzQMZJlrTseYWEtQ8z9gCSy6r9F6tD0=;
-	b=wozopyPSaCxYDmt21OpsCNaY0AD0Q0w+H+OgdJGR1NVlojtenM8BGE2Z00BQ+eVKwtlU
-	 H9mQ2D11FdPp18jbe/RE3YR0K8dbEUBtnjJ/yYwb+hlJJ7/omF84BEkNEHVSFQlfQpQx6
-	 7ymflyODKJaisL+hBsj03cJjuHbmX31sX2uNC/YUF2crLTfaivaCGbCaxQbrYVa9ouVDN
-	 ZIbadnnr96qpY2AiaiXIOjMPePBDVD1K1Kmd3ccMmJv+omoKhJE9NKfkIzcTpsx6wNjt6
-	 QlVP9IRT0VGpMIukkFQHPBvZR1kVg/uXn0D9kuAZIeBuC//qQKoLq3Qm9QT5MtvSb4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613230;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OFmvd7b3IM9dUkYL38LN3zomV0WVpzG2gUlgYqNpnu8=;
+	b=zDZhqCL1BQIvYA11mvy9EwTGpqYJtoE98MIHL/V5cAcngSFZjNgpAMhtktQ3ZssNm12g
+	 SpP/a/vjeBEmsV9dMAPh0EK+/9DwTUHRPqPMZyL0AhAFBfPNZPJuYCdiTY4ySwronCwIs
+	 ejSZxO4apZNwflHR6JAiG9K67xkim/RfFbuY6bpy5e4aJ+4tbBRCEMxP5T4cxZE8y5kka
+	 xO4sjoO4RcMIiNf8iUBt1cz/fMy8Pd2w/aOYalOiSTNQD733qKI89h9RT3HolyN/AGx5t
+	 P3zoO+lDgvFUlV7KmNIba2WMFuTIPYyTEy+pVO4nb/hyty6g9CLP9eS0XqOPez4ySFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sifive.com;
-	spf=pass smtp.mailfrom=sifive.com;
-	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=HSXIS7t2;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aLO/aC29";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC255606A335
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC255606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770B1606A31F;
+	Wed, 30 Dec 2026 06:47:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=HSXIS7t2
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bb81a06d39so3250313a91.2
-        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 22:46:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1798613201; x=1799218001; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AD4yYsDwBFsZSzQMZJlrTseYWEtQ8z9gCSy6r9F6tD0=;
-        b=HSXIS7t2gwbrURfqC43IHB0Kq1RsvcM0coJNLiwf2pyngad+jCetaJDwjg2L5BULNI
-         snWDkZeCUllJOS6MpzshfJ3csBvO+dq8vmgRTojJeV3/8lI4k1T8Yp4qDn3FL9cvj1R6
-         VHOywX+fbi5imdJ3X6ONFHcQxP2gpfcTfz2APmulN1iEhmYamFLqOysyPrHduaLXM0Ly
-         uH8/eUljybpqatAhqgzlNT2eE4LD89MPJB2+OeduYfc9cYGuS9kdM9evHYG7ZA8qc1n+
-         54bYb7+LSVb/sUZ/5Hj0Xfo4/NrQX3S1jRngELYWrYuaJsmUHSmST+c+L3IVxx5/j7mP
-         dPdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798613201; x=1799218001;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AD4yYsDwBFsZSzQMZJlrTseYWEtQ8z9gCSy6r9F6tD0=;
-        b=H6UUGlmS7sPUOYtzFhTeaOUi9b6rFwcinIC3RHuXlaujeuu7ku2r/qvIwYnbvvyc8J
-         Fmqrx1wUsmvw+lfyvek3/pJOeFiPYmk1OtFHi+OlhEQ0wv1Q3NMO4aUnlWCxHVTEgURp
-         23nC7C2C10mrmSPEog4mhvrztVRZpICHlM/qSAdh46R14DTcqy40/uEHLj78sV1o7vOt
-         KL06oj8ESu1tb2hhIJU0Cp/HY6ASBCm3VROFxEc5m330BY1rK6tyGIpkI6uWe6UWrtef
-         t2fhQhhKxCl96dZFbnjUWr31Ffsin1ingeYZ9Eh0nEJpLYWhjDOJqY5Swi7ZLDbJdyEs
-         RqkQ==
-X-Forwarded-Encrypted: i=1; AL+hErHsNf1JoVJT0QLFdLossAfQ5JXsKQ6+xn4m42arE8tNEBnXuKG/PiQukkmUaWMAeR0HeeVSLsYTP13l@vger.kernel.org
-X-Gm-Message-State: AB4q+uFue7Xd6MVMKEJ8GTjifhGFuu5NelWQYTyVkTn+5sE1i4U/MYRU
-	bVuDveoa3T2nPHwKHkKGbvEU67DwCbP2H4m4LGXhko02YXCiDMPwUxzNNPYgufKkWIw=
-X-Gm-Gg: AZFdTZewXBha+lZJYNYVLdP4PzzH9xLc6FL8b6P1MXPdHe4PZM6CpOm1qi5o/41knGV
-	JSBCwzCTS1vNQCNb5JWMKePMK8VokWkG4XiEneRJ2I4vJhrPDJ5VRVH/ZCqV/6JbXigX1lvzi/i
-	q95GCwYwXnZpvpp5SEgcPb9puRhaEtWMC8+fSzeiiiO2+2Z3+pYEqPgNQmztsSPBTWZC0rkbWVL
-	Cy8AAxvMGkAYPmWP4M/+W9kfL1B3MnGZOSwVMe0sio/12H1A650WaoPmckuokoPnlA3IntMz9Ki
-	7RgoGhk7X8vX0765QMq6uhPcg1IAochgqsZGuR5g0aHzgqwzJNqHzntER58tsalX6XsDnYk8Wg+
-	g3sbBoCE/Iz+ifEecCa36O7HjgTi4dgOYlV/w50mwgvu+rzun311dlh6ltXuuly6XUNA0uYyWA1
-	RHooxselp3psx+k1PMgSpDY4ZfAzY7oSseve1DU8U4s31dGHzuOOC22yHB7QGzQX5WfSGUelL5a
-	290H0dxshfhrBxrQu2D1C/Gd9qRLlrtFkUL+Xx/eUUD5cX9VwRcjHPyFTF0GlKFE/J1V0cqJQbP
-	7UwJXbaxbBL2foGNbJwqHDlsRTp9HGV2TJns7j1s5lLZBewXZHH5zTAQee0rn1aKhK4RpQ==
-X-Received: by 2002:a17:90a:6c90:b0:3bb:bc5b:a344 with SMTP id 98e67ed59e1d1-3bbbc6ae7d3mr13298647a91.44.1798613201044;
-        Tue, 29 Dec 2026 22:46:41 -0800 (PST)
-Received: from localhost ([136.226.240.189])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd5be0efcsm41333303a91.11.2026.12.29.22.46.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:46:40 -0800 (PST)
-From: Yu-Chien Peter Lin <peter.lin@sifive.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: sashiko-bot@kernel.org,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	samuel.holland@sifive.com,
-	jim.shu@sifive.com,
-	zong.li@sifive.com,
-	greentime.hu@sifive.com,
-	robin.randhawa@sifive.com,
-	raymond.mao@riscstar.com
-Subject: Re: [PATCH] dt-bindings: access-controllers: Add SiFive WorldGuard Checker
-Date: Wed, 30 Dec 2026 14:46:38 +0800
-Message-Id: <20261230064638.4144215-1-peter.lin@sifive.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <sashiko-outbox-258551@kernel.org>
-References: <sashiko-outbox-258551@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLO/aC29
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA0601F000D9;
+	Wed, 30 Dec 2026 06:47:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798613230;
+	bh=OFmvd7b3IM9dUkYL38LN3zomV0WVpzG2gUlgYqNpnu8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aLO/aC29ZesXEFVCyswWDp4McjgDsOBVYwBBz6ywfa1rBIRrzUOqfJxwR/16Yejvy
+	 5FhoDtqFQcZ1X70Kfrx9XyBS+2/MARQDKiWSOXW20arHVTnSkibFxOKC7RLIRjkb9i
+	 ivH2vDIbiFwhbCUVWvH37qZD7rok7lMZ2xeXM7bJG0Ct+3z65Wa38JECTEsYLt4XA5
+	 hEolO40JO/9/f9X9WnYjWnGoSbsf2QZ1W93u7AjXIjmhzLZvPrESN/oJUDUjLihfSY
+	 ReiXFTC0w/202cPulKG1FJLtfPdNu5pmiVEc9IJ8Y4WUJoFM3ycrBGy8mCM3y5YKKw
+	 TAsl49qTREJmQ==
+Message-ID: <sashiko-outbox-292385@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 25/25] arm64: dts: qcom: hawi: Add DCP support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
+Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261230-jshekhar-dcp-v4-v5-25-a036104d5bbf@oss.qualcomm.com>
+References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
+ <20261230-jshekhar-dcp-v4-v5-25-a036104d5bbf@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,137 +61,299 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 06:47:09 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 12 potential
+issues to consider:
+- [High] arm64: dts: qcom: hawi: unparsed iommu-ranges on dcp_virtio
+- [High] arm64: dts: qcom: hawi: display-subsystem inherits dma-coherent
+- [Medium] arm64: dts: qcom: hawi: dcp-power enabled in dtsi with empty
+  endpoint
+- [Medium] drm/msm/dcp: dcp_dpu_kms_destroy() detaches kms->vm before
+  unmapping DCS
+- [Medium] drm/msm/dcp: double msm_kms_init() leaks workqueue and
+  kthread workers
+- [Medium] drm/msm/dcp: OF node refcount leak on dcp_np in
+  dcp_dsi_bridge_init()
+- [Medium] arm64: dts: qcom: hawi: dcp_virtio bypasses soc@0 36-bit
+  dma-ranges
+- [Medium] drm/msm/dcp: dcp_dsi_dual_map_buf() maps DCS IOVAs without
+  reserving in kms->vm
+- [Low] arm64: dts: qcom: hawi: sde_disp0_vdd_active violates pmic-gpio
+  schema
+- [Low] arm64: dts: qcom: hawi: duplicate panel sleep pinctrl and
+  missing reset state
+- [Low] arm64: dts: qcom: hawi: duplicate tlmm block, unsorted nodes,
+  raw macros
+- [Low] arm64: dts: qcom: hawi: use DT macros instead of raw IPCC and
+  PMIC GPIO IDs
+--
 
-Below are my responses and planned updates for v2.
+commit 731b8aeb9fa75d3d2dbbcaf4f4bd3b83f35df9e9
+Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-> [Severity: Medium]
-> Can the 0xFFFFFFFF sentinel in #access-controller-cells actually guarantee
-> that no access is granted?
->
-> Because wgChecker matches by address range, omitting a partition only
-> denies access if an unspecified catch-all deny policy is active and no
-> other partition overlaps the consumer.  Standard DT marks inaccessible
-> devices with status = "disabled" or omits the node instead.
+arm64: dts: qcom: hawi: Add DCP support
 
-Agreed on the 0xFFFFFFFF sentinel. In v2 I will remove the sentinel and
-change #access-controller-cells to 0 so all partition child nodes under a
-wgChecker are active and enforced by the provider, with non-overlapping
-address ranges.
+This commit adds Qualcomm DCP transport, VirtIO-MMIO, display-subsystem,
+and DSI panel nodes to the Hawi SoC and MTP board devicetrees.
 
-I will also document the default violation reporting and lock properties
-(sifive,bus-error-on, sifive,interrupt-on, sifive,lock) directly on the
-wgChecker node so the catch-all policy is explicit.
+> diff --git a/arch/arm64/boot/dts/qcom/hawi-mtp.dts b/arch/arm64/boot/dts/=
+qcom/hawi-mtp.dts
+> index c38e5fab7a2cb..50484d006db6b 100644
+> --- a/arch/arm64/boot/dts/qcom/hawi-mtp.dts
+> +++ b/arch/arm64/boot/dts/qcom/hawi-mtp.dts
 
-> In addition, sifive,wg-region manually splits 64-bit base and size into a
-> four-cell uint32-array instead of using standard DT address/size encoding
-> or uint64-array, and duplicates a peripheral consumer's reg without
-> defining mismatch or overlap handling.
+[ ... ]
 
-wgChecker is not a bus container (a single memory region can sit behind
-multiple wgCheckers on different ingress paths), so ranges does not apply;
-and the protected address range is not a register block belonging to the
-wgChecker itself, so it is kept out of reg. Keeping a 4-cell
-<base_hi base_lo size_hi size_lo> uint32-array follows the usual 64-bit DT
-<hi lo> cell convention without requiring /bits/ 64 in DTS, while
-uniformly covering 34-bit physical addresses on RV32 and 64-bit physical
-addresses on RV64.
+> @@ -995,3 +1007,99 @@ &usb_dp_qmpphy {
+>  &usb_dp_qmpphy_out {
+>  	remote-endpoint =3D <&pmic_glink_ss_in>;
+>  };
+> +
+> +&dcp_dsi0 {
+> +	panel@0 {
+> +		compatible =3D "novatek,nt37801";
+> +		reg =3D <0>;
+> +
+> +		pinctrl-0 =3D <&sde_te_active &sde_esync0_suspend
+> +			     &sde_mdp_vsync_p_1p2_active &sde_mdp_vsync_p_1p8_active
+> +			     &sde_disp0_rst_1p2_active &sde_disp0_rst_1p8_active>;
+> +		pinctrl-1 =3D <&sde_te_active &sde_esync0_suspend
+> +			     &sde_mdp_vsync_p_1p2_active &sde_mdp_vsync_p_1p8_active
+> +			     &sde_disp0_rst_1p2_active &sde_disp0_rst_1p8_active>;
+> +		pinctrl-names =3D "default", "sleep";
+> +
+> +		vddio-supply =3D <&vreg_l12b_1p8>;
+> +		vci-supply =3D <&vreg_l13b_3p0>;
+> +		vdd-supply =3D <&display_panel_vdd>;
+> +
+> +		reset-gpios =3D <&tlmm 210 GPIO_ACTIVE_LOW>;
 
-In other words: sifive,wg-region is not a 1:1 duplication of a consumer's
-reg:
-- A single memory node is commonly split into multiple partitions for
-  different worlds.
-- Conversely, one partition may cover multiple adjacent MMIO peripherals,
-  or a device with separate MMIO domains (e.g., APLIC M-mode and S-mode
-  domains) may need distinct partitions with different world permissions.
+[Severity: Low]
+Is pinctrl-1 ("sleep") meant to configure suspend pin states here?
+Currently pinctrl-1 lists the exact same six phandles as pinctrl-0
+("default"), so the sleep state changes no pins, and reset-gpios
+(tlmm 210) has no TLMM pinctrl state for its drive-strength and bias.
+Either add distinct suspend and reset pinctrl states or drop the
+duplicate sleep state.
 
-> Finally, reg allows an arbitrary 32-bit partition ID while sibling
-> properties configure hardware checker slots, without specifying whether
-> reg maps 1:1 to a hardware slot index, how overlapping regions are
-> prioritized, or how the default catch-all slot is configured.
+[ ... ]
 
-In v2:
-- Because #access-controller-cells is now 0 and there is no runtime
-  partition-ID lookup, I will drop #address-cells, #size-cells, and
-  partition reg altogether, using named child nodes matching
-  ^partition-[a-z0-9-]+$ instead. This removes the unused numeric ID and
-  avoids any ambiguity about mapping to hardware slot indices (the trusted
-  agent allocates hardware slots for each partition).
-- Partition address ranges within a wgChecker are required to be
-  non-overlapping, so no overlap prioritization is needed.
-- Default catch-all violation reporting and lock configuration are
-  described on the parent wgChecker node via sifive,bus-error-on,
-  sifive,interrupt-on, and sifive,lock.
+> +&pmd8028_e1_gpios {
+> +	sde_disp0_vdd_active: sde_disp0_vdd_active {
+> +		pins =3D "gpio2";
+> +		function =3D "normal";
+> +		input-disable;
+> +		output-enable;
+> +		bias-disable;
+> +		power-source =3D <2>;
+> +		qcom,drive-strength =3D <2>;
+> +	};
+> +};
 
-> [Severity: Medium]
-> Should M-mode firmware security policy and raw hardware register bitfields
-> be encoded in the Devicetree binding?
->
-> The partition child nodes embed software-chosen policy as raw register
-> values: arbitrary DRAM splits, a 64-bit WID permission bitmap in
-> sifive,slot-permissions, and hardware slot control bits (bus error,
-> interrupt reporting, and slot lock) in sifive,slot-config.
+[Severity: Low]
+Will sde_disp0_vdd_active fail dtbs_check against qcom,pmic-gpio.yaml?
+The binding sets additionalProperties: false and requires child pin
+state nodes to end in -state, so this node should use hyphens and the
+-state suffix (sde-disp0-vdd-active-state).  The raw <2> for
+qcom,drive-strength can also use PMIC_GPIO_STRENGTH_MED from the
+already-included qcom,pmic-gpio.h.
 
-Agreed on avoiding raw hardware register bitfields. In v2 I will replace
-sifive,slot-permissions with semantic uint32-array properties
-(sifive,read-worlds and sifive,write-worlds) and replace sifive,slot-config
-with semantic properties (sifive,bus-error-on, sifive,interrupt-on, and
-sifive,lock).
+[ ... ]
 
-> Existing access-controllers provider bindings in the tree (such as
-> st,stm32-etzpc.yaml, st,stm32mp25-rifsc.yaml, and fsl,imx8mp-aipstz.yaml)
-> do not embed firewall policy tables, permission bitmaps, or lock register
-> bits as DT child nodes.
+> +&tlmm {
+> +	sde_te_active: sde-te-active-state {
+> +		pins =3D "gpio86";
+> +		function =3D "mdp_vsync";
+> +		drive-strength =3D <2>;
+> +		bias-pull-down;
+> +	};
+> +
+> +	sde_esync0_suspend: sde-esync0-suspend-state {
+> +		pins =3D "gpio88";
+> +		function =3D "mdp_esync0";
+> +		drive-strength =3D <2>;
+> +		bias-pull-down;
+> +	};
+> +
+> +};
 
-Unlike those bindings which only describe the Linux-visible side of a
-peripheral firewall, this binding is consumed by the trusted agent
-(holding the trusted WID) — e.g., M-mode firmware such as OpenSBI, and
-possibly other DT-based trusted S-mode OSes — to configure static
-boot-time hardware partitioning on Worlds-capable platforms. Having the
-partition schema here allows the complete platform DT to be validated
-with dt-schema in one place.
+[Severity: Low]
+hawi-mtp.dts already has an &tlmm override block earlier in the file;
+sde_te_active and sde_esync0_suspend should be merged into it instead of
+appending a duplicate &tlmm block.  The new override blocks and the new
+regulator-display-panel-vdd and dcp-power root nodes are also placed out
+of the alphabetical order used by the rest of hawi-mtp.dts and
+hawi.dtsi.
 
-> Indexing sifive,slot-permissions directly by numeric WID also freezes a
-> WID-based DT ABI before any RISC-V Worlds or WID bindings exist under
-> Documentation/devicetree/bindings/riscv/, risking an incompatible ABI
-> once those bindings are defined.
+> diff --git a/arch/arm64/boot/dts/qcom/hawi.dtsi b/arch/arm64/boot/dts/qco=
+m/hawi.dtsi
+> index 77d704fa6cf74..523355c605460 100644
+> --- a/arch/arm64/boot/dts/qcom/hawi.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/hawi.dtsi
+> @@ -6854,4 +6854,56 @@ timer {
+>  			     <GIC_PPI 11 IRQ_TYPE_LEVEL_LOW>,
+>  			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW>;
+>  	};
+> +
+> +	dcp-power {
+> +		compatible =3D "qcom,dcp-power";
+> +		#address-cells =3D <2>;
+> +		#size-cells =3D <2>;
+> +		ranges;
 
-World IDs 0..31 are the 5-bit numeric IDs carried on the interconnect and
-matched directly by SiFive wgChecker v2 hardware. Referencing those
-numeric WIDs in sifive,read-worlds and sifive,write-worlds reflects the
-wgChecker hardware interface itself and does not depend on how future
-RISC-V ISA DT bindings represent Worlds extensions on CPU nodes.
+[Severity: Medium]
+Does placing dcp-power at the root node bypass soc@0's 36-bit
+dma-ranges?
 
-For the preview, the next version of wgChecker node will be:
+In hawi.dtsi, soc@0 declares dma-ranges =3D <0x0 0x0 0x0 0x0 0x10 0x0>,
+which clamps all other apps_smmu clients to 36 bits.  With dcp-power
+under / and no dma-ranges, of_dma_get_range() returns -ENODEV and leaves
+dev->bus_dma_limit unset on dcp_virtio while virtio_mmio_probe() sets a
+64-bit DMA mask.  Because iommu-ranges is not parsed by the kernel,
+iommu_dma_alloc_iova() allocates top-down from the full Stage-1 SMMU VA
+aperture, which can exceed the 36-bit SoC bus width and truncate upper
+IOVA bits.  Consider adding dma-ranges to dcp-power (and its binding) or
+placing it under soc@0.
 
-  serial@c0000 {
-      compatible = "ns16550a";
-      reg = <0xc0000 0x1000>;
-      interrupts = <10 4>;
-      access-controllers = <&wgchecker0>;
-  };
+> +
+> +		mboxes =3D <&ipcc 13 5>;
+> +		interrupt-parent =3D <&ipcc>;
+> +		interrupts =3D <13 5 IRQ_TYPE_EDGE_RISING>;
 
-  wgchecker0: access-controller@c1000 {
-      compatible = "qemu,wgchecker2", "sifive,wgchecker2";
-      reg = <0xc1000 0x1000>;
-      #access-controller-cells = <0>;
-      interrupts = <80 4>;
-      sifive,bus-error-on = "read", "write";
-      sifive,interrupt-on = "read", "write";
-      sifive,lock;
+[Severity: Low]
+Can mboxes and interrupts use IPCC_MPROC_DCP from the already-included
+hawi-ipcc.h instead of the raw client ID 13, matching the rest of
+hawi.dtsi?  Similarly, sde_disp0_vdd_active in hawi-mtp.dts hardcodes
+qcom,drive-strength =3D <2> instead of PMIC_GPIO_STRENGTH_MED.
 
-      partition-uart {
-          sifive,wg-region = <0x0 0x000c0000 0x0 0x00001000>;
-          sifive,read-worlds = <0 3>;
-          sifive,write-worlds = <0 3>;
-          sifive,bus-error-on = "read", "write";
-          sifive,interrupt-on = "read", "write";
-          sifive,lock;
-      };
-  };
+> +
+> +		dcp_virtio: virtio@9be8000 {
+> +			compatible =3D "virtio,mmio";
+> +			reg =3D <0x0 0x09be8000 0x0 0x1000>;
+> +			interrupt-parent =3D <&intc>;
+> +			interrupts =3D <GIC_ESPI 956 IRQ_TYPE_LEVEL_HIGH>;
+> +			iommus =3D <&apps_smmu 0x15a3 0x0>;
 
-Thanks,
-Peter
+[Severity: Medium]
+Does enabling dcp_virtio trigger a double msm_kms_init() that leaks a
+workqueue and kthread workers on every boot?
+
+dcp_virtio_probe() calls msm_kms_init(&dcp_kms->base,
+&dcp_dpu_kms_funcs), which allocates kms->wq and the pending_timers
+kthread workers.  Later probe error paths never call msm_kms_destroy(),
+and on normal component bind dcp_kms_init() calls msm_kms_init() a
+second time on dcp_kms->base, overwriting and leaking the first
+workqueue and kthread workers.
+
+> +			iommu-ranges =3D <0x0 0x84000000 0x0 0x04000000>;
+
+[Severity: High]
+Does anything in the kernel actually parse or enforce iommu-ranges?
+
+No C code in drivers/of/, drivers/iommu/, drivers/virtio/, or
+drivers/gpu/drm/msm/dcp/ reads iommu-ranges (of_iommu_get_resv_regions()
+only parses memory-region nodes with iommu-addresses).  With
+virtio_mmio_probe() setting a 64-bit DMA mask, iommu_dma_alloc_iova()
+allocates VirtIO vrings, HFI pools in dcp_hfi_init(), and DSI DCS
+buffers top-down from the end of the SMMU aperture instead of within
+[0x84000000, 0x88000000), causing SMMU faults or firmware DMA failures.
+
+> +			dma-coherent;
+> +
+> +			display-subsystem {
+> +				compatible =3D "virtio,device34";
+> +				iommus =3D <&apps_smmu 0x400 0x2>;
+
+[Severity: High]
+Does display-subsystem unintentionally inherit dma-coherent from
+dcp_virtio?
+
+dcp_subsystem_dev_init() runs of_dma_configure_id() on
+display-subsystem, and of_dma_is_coherent() walks up to dcp_virtio and
+marks dcp_subsystem_dev as DMA coherent.  Because dcp_subsystem_dev is
+used as drm_dev_dma_dev(), iommu_dma_sync_sg_for_device() skips CPU
+cache cleaning on freshly zeroed MSM_BO_WC shmem pages in get_pages(),
+while msm_gem_pgprot() still maps them write-combining (Normal
+Non-Cacheable).  On ARM64 that creates CPU cache aliasing that can leak
+stale DRAM contents to userspace or corrupt framebuffer writes when
+dirty cached zeroes are evicted.  Should display-subsystem specify
+dma-noncoherent?
+
+> +
+> +				#address-cells =3D <1>;
+> +				#size-cells =3D <0>;
+> +
+> +				ports {
+> +					#address-cells =3D <1>;
+> +					#size-cells =3D <0>;
+> +
+> +					port@1 {
+> +						reg =3D <1>;
+> +						dcp_intf1_out: endpoint {
+> +						};
+> +					};
+> +				};
+
+[Severity: Medium]
+Should dcp-power be labeled and marked status =3D "disabled" in hawi.dtsi
+(and enabled in hawi-mtp.dts), and should the empty dcp_intf1_out
+endpoint be omitted until a board connects a panel?
+
+As written, dcp-power is enabled unconditionally in the SoC dtsi, which
+contradicts the commit message and causes dcp_power_probe() to block up
+to 10 seconds waiting for an IPCC wake response on boards without DCP
+firmware.  The empty endpoint also fails qcom,dcp.yaml validation
+(remote-endpoint is required) and causes dcp_dpu_kms_init_dsi_bridges()
+to register an unbindable dsi@0 component match when no panel is
+attached.
+
+> +
+> +				interface@1 {
+> +					reg =3D <1>;
+> +					#address-cells =3D <1>;
+> +					#size-cells =3D <0>;
+> +
+> +					dcp_dsi0: dsi@0 {
+> +						reg =3D <0>;
+> +						#address-cells =3D <1>;
+> +						#size-cells =3D <0>;
+> +					};
+> +				};
+
+[Severity: Medium]
+Can GEM framebuffer allocations in kms->vm collide with the dual-mapped
+DSI DCS buffers?
+
+dcp_dpu_kms_hw_init() calls dcp_dsi_bridge_map_buffers() ->
+dcp_dsi_dual_map_buf(), which maps dcs_tx_iova and dcs_rx_iova directly
+into display-subsystem's IOMMU domain without reserving those intervals
+in kms->vm's drm_mm allocator ([0x1000, 0x100000000)).  Because
+iommu-ranges places dcp_virtio's window at [0x84000000, 0x88000000)
+inside that range, msm_gem_vma_new() can allocate an overlapping GEM
+VMA, triggering WARN_ON and -EEXIST in arm_lpae_map_pages() when pinning
+the framebuffer.
+
+[Severity: Medium]
+Does dcp_dpu_kms_destroy() detach kms->vm before unmapping the DSI DCS
+buffers?
+
+Unlike the error path in dcp_dpu_kms_hw_init(), dcp_dpu_kms_destroy()
+detaches and frees kms->vm without calling
+dcp_dsi_bridge_unmap_buffers(), leaving dsi_bridge->dcs_mapped set.  On
+dcp_component_unregister(), dcp_dpu_kms_cleanup_bridges() then calls
+iommu_unmap() on the restored default domain instead of the display
+domain, and on component rebind dcp_dsi_bridge_map_buffers() returns
+early without mapping the DCS buffers into the new display domain.
+
+[Severity: Medium]
+Does the err_unwind_dma path in dcp_dsi_bridge_init() leak the OF node
+reference on dcp_np?
+
+dcp_dsi_bridge_init() acquires a reference via of_node_get(dcp_np)
+before allocating the DCS DMA buffers and registering the MIPI DSI host,
+but err_unwind_dma never calls of_node_put(dsi_bridge->dcp_np).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-jshekhar-d=
+cp-v4-v5-0-a036104d5bbf@oss.qualcomm.com?part=3D25
