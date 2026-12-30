@@ -1,57 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618132;
-	b=Ei2pyvdyW9FNFuhnkTEiuUrRwag+alT4Fscq0i0ISaT4igcKoEeVGnDqZKz2yE6ZnIno
-	 AIB5FI5ep+2El8I67lKvs350n65e8i10JmAUFmx8ibVbh5JWNeSvsQSaloMlV+/Me85jR
-	 E36mmN50vKCmt5FOPrH8XPaaoLqP4JEALR8Y8EjYj0KzsNO9r4M930tANFWRWJn+17deK
-	 yu/4ZBlQAV80dNJgh6Y/TEpZVfs/SGnuiF0sfLz5mXcqWY8Hl8vRGCAMfhMeG9NrkmjN+
-	 NXqN6uMKht9QXpKFHof8G4bGZikY/erDVqtyUcKlAsqLU/1zrqHivcbcLsrqO7MYVug==
+	t=1798618161;
+	b=0X0Wki+0I05lfHSqw/+GAJ0Xn4r87Qg1UUUCSI+D/agzBBHATi/4cuCDByBdb1DNV5ry
+	 AMjocrfF/GS3RjBjH9mgSyYmLTrm/D00efXvXRS5l8v04pfpk1e3lftXYiutf4vTSG70z
+	 /JTdVmdJcVElkZMZZ7pKehPKgwSXOKa8FBxtkHS9rJhbJxburFxSwyQWzFQcoFjhnztea
+	 a/W3jxpYDebTzUm3nv/AGtUsyDz5ybq6Vlm/Q+Eu6eZXZWYFyWSeXXkPNGa14JvlnazO8
+	 H+w+cImpaUXTV9x/a9qEX0PI7vYZ9ld5ma/Bfd2IXsCR9B/l6k4TSTMrEx6L6hO0WTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618132;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=k+/ZpuWyB+BnZYAbqhvBpqj4ykAyu4nCbIeqzUrWZwk=;
-	b=SsP9ZPd7fqbFpZ2yCFEnq3Di+ZAo5HEf0ulfqeSS/SORTHOtMof36J1Zw4IyNsWETgDN
-	 g90L7UF9LOziY7eX8nYhV4UCVHDGPZyjhVHs6z2PBMugEfO0TQd1OKiFnOY6QsBYZHdjs
-	 jlpZymfI7hJQnCX2DNT/gsqLI0lr3PZzHwxEL/2AxVU/rfJ9W962s9EC9yU6mzCI9zuhi
-	 Tve/yvi02a8/DqbVcXrZlxBk1BwgpnAMVq+ub4y4Ur0WLsWFGl/whguL0+rx4sghQ2Peh
-	 PDYzV4iWRLttJCkXDGNKVoi/zsdiDfVLAc84c7nhrnofvVXdwbFkn9kBRjXaNQp0bGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618161;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MMgL3DFMIljAnfo2vghO9iBCzUF/U32w2EsP5pTgv3Y=;
+	b=Ef6IJ8PWPWQtFBgV0ATtYho47btpm54ZOhWX+pdmdRzIE8+C7PJiJ/EoVfcBJg3fSSD6
+	 2+tw4rVHoNAM4jWEZVHp/njSx+e6kCfVrAm/lSQrImWiJr4u0yAUdOoM3aeLEKv7Rdhdd
+	 /2Kly+Wl366AgeeDR8FkKDbJXqNgD1KO4JqEJLEOa4pSXGCgmbb96L0ivqNqeAhe8sJ8c
+	 PgXHy2t7OSVPqd3VweENgRXD3/lMtAUbt4pK8Gci/SdTBbOtTXhkkiagQ/xFJ1SeCt9wl
+	 xm9BJDNXGWx5DRKZkPs/Nqbea1naDX+A/sJMxLjyp+9m825W88x57udA0dpllb490pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSB5eBsY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGo7hiIJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DBE6606A31F;
-	Wed, 30 Dec 2026 08:08:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6372B606A31F;
+	Wed, 30 Dec 2026 08:09:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSB5eBsY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82B2E1F000D9;
-	Wed, 30 Dec 2026 08:08:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGo7hiIJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292171F000D9;
+	Wed, 30 Dec 2026 08:09:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798618131;
-	bh=k+/ZpuWyB+BnZYAbqhvBpqj4ykAyu4nCbIeqzUrWZwk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NSB5eBsYESG+boYcxjVqUVzSQj+V14hX6JlKg+WRkw10KtAYuJNCX+lgWPgmM0DHi
-	 T9m9X3ZGbTdKfizINxJMUUK0ovZ1woTFYZz4fl9MeKdMQhR0JE96ImRXmUu+Iyi5og
-	 fHJS24vjXU1JziBtRNKDAGjW1VcAwMsuKAb8d9FePh+mhqROABSebWMPk7/LBeru7z
-	 5nQ5vrXfw/iahs16pHqhMId52MPD3pdciun/fUMLkOybHZOHXFq45H5i9eTJflZftL
-	 nEKxJObEdhmngul22qCrdrzPLygX6WtPDmOq1HzEMBu8nWzo7tG1uqb2F0cLHqf54j
-	 5sCaEutkdZaSA==
-Message-ID: <sashiko-outbox-292458@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: sc8280xp: Describe PCIe PHY QREF
- supply
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xilin Wu" <sophon@radxa.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261230-sc8280xp-pcie-qref-v1-2-82fab6b9f286@radxa.com>
-References: <20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com>
- <20261230-sc8280xp-pcie-qref-v1-2-82fab6b9f286@radxa.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798618161;
+	bh=MMgL3DFMIljAnfo2vghO9iBCzUF/U32w2EsP5pTgv3Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CGo7hiIJr38rXxfkCf14a0BUGGaidxuzImfaAfNekfZd2Uzb80FR8+eW/5amZRiLs
+	 bFpJqwK6E/EhmyL/26Xr4PPKv2jA1GgK2ExYdIqHyccEMji92aqLrLjXxOcwJTsM2e
+	 TAh3t3dV7s3hv46Q2F7CNxBFhW3ahdczgYx3IeDlHibmmyUJrJQ5E9HC/B/LR4Qwil
+	 F0rpgm57u8PbomeGDXY4H8km3kSFoq9UdV1Dh+Ezunpg3LLuONqTgJqmbpjeoIwCcy
+	 nXLZF7dfi38MpRGd8U1PnuBb7X6pGyzslymzNQJgAiwjZCkCr0l6RU7YEs9iXdzYzL
+	 yq46/LNg37b2Q==
+Date: Wed, 30 Dec 2026 09:09:16 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Rob Clark <robin.clark@oss.qualcomm.com>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+	Marijn Suijten <marijn.suijten@somainline.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jean-Philippe Brucker <jpb@kernel.org>, Sumit Semwal <sumits@kernel.org>, 
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev
+Subject: Re: [PATCH v5 03/25] dt-bindings: display: msm: Add Qualcomm DCP
+Message-ID: <20261230-thick-aardwolf-of-attraction-fde4c3@quoll>
+References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
+ <20261230-jshekhar-dcp-v4-v5-3-a036104d5bbf@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,50 +73,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 08:08:51 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261230-jshekhar-dcp-v4-v5-3-a036104d5bbf@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: qcom: missing vdda-qref-supply on SA8295P and
-  SA8540P PCIe PHYs
---
+On Wed, Dec 30, 2026 at 11:42:37AM +0530, Jayant Shekhar wrote:
+> Add a binding for the Qualcomm DCP VirtIO display function.
+> Document the framebuffer IOMMU context, DCP INTF output graph, DSI host
+> indices, and connections to the external display chain. Firmware-owned
+> display resources and internal paths are discovered at runtime.
+> 
+> Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+> ---
+>  .../bindings/display/msm/qcom,dcp-power.yaml       |  96 +++++++++++
+>  .../devicetree/bindings/display/msm/qcom,dcp.yaml  | 177 +++++++++++++++++++++
+>  2 files changed, 273 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml b/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml
+> new file mode 100644
+> index 000000000000..4d827d39c711
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml
+> @@ -0,0 +1,96 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/display/msm/qcom,dcp-power.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm Display Co-Processor (DCP) host interface
+> +
+> +maintainers:
+> +  - Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+> +
+> +description: |
 
-commit 666a8529f29fae6c941c7e4c1fe804897506fb9d
-Author: Xilin Wu <sophon@radxa.com>
+Do not need '|' unless you need to preserve formatting.
 
-arm64: dts: qcom: sc8280xp: Describe PCIe PHY QREF supply
+> +  The Qualcomm Display Co-Processor (DCP) is a firmware-controlled display
+> +  subsystem. Its host interface comprises a VirtIO-MMIO register window and an
+> +  IPCC mailbox channel with an interrupt for notification signaling.
+> +
+> +properties:
+> +  compatible:
+> +    const: qcom,dcp-power
 
-This commit adds vdda-qref-supply referencing vreg_l9d to the enabled PCIe
-PHY nodes in the five SC8280XP board devicetrees.
+As discussed some time ago, you need SoC specific compatibles. Only.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-crd.dts b/arch/arm64/boot/=
-dts/qcom/sc8280xp-crd.dts
-> index f0e19e3a2dfca..82d357ee5b3c3 100644
-> --- a/arch/arm64/boot/dts/qcom/sc8280xp-crd.dts
-> +++ b/arch/arm64/boot/dts/qcom/sc8280xp-crd.dts
-> @@ -644,6 +644,7 @@ &pcie2a {
->  &pcie2a_phy {
->  	vdda-phy-supply =3D <&vreg_l6d>;
->  	vdda-pll-supply =3D <&vreg_l4d>;
-> +	vdda-qref-supply =3D <&vreg_l9d>;
-> =20
->  	status =3D "okay";
->  };
+Best regards,
+Krzysztof
 
-[Severity: Medium]
-Should sa8295p-adp.dts and sa8540p-ride.dts also describe vdda-qref-supply
-for their PCIe PHYs?
-
-sa8540p.dtsi includes sc8280xp.dtsi and inherits the pcie*_phy nodes with
-their SC8280XP compatibles unchanged.  Commit "phy: qcom: qmp-pcie: Add
-QREF supply for SC8280XP PHYs" added vdda-qref to the non-optional
-regulator list requested by qmp_pcie_vreg_init() for those compatibles.
-
-Without vdda-qref-supply in sa8295p-adp.dts and sa8540p-ride.dts, each
-enabled PCIe PHY logs a dummy-regulator warning from _regulator_get() at
-probe and leaves the QREF rail unvoted, keeping those boards exposed to
-the same shutdown SError if their QREF rail is shared with USB0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-sc8280xp-p=
-cie-qref-v1-0-82fab6b9f286@radxa.com?part=3D2
