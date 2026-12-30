@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798628249;
-	b=LIctBKWAnGde2PdzmNFFJ/6TseDqZoPvWKYRo0Z2nJrTLVK/Ju7t4l4xJmDgMgIbhYfu
-	 WGjjCuT4W4Z0J370IjHA8LMiY45E/ZfMDkEaDbsHCGcitksdN5KrdyeMdJU2JUcf6i2gs
-	 A4Q4p6qmxC/Xb1uyuqzm9RmQX5ls6c62on91IWrjOSgNpS4nv1te+m/bJGcg+WzwTXvxw
-	 k/EJUB0sogqE7pyuQyKzphgdrfF9S7E0avJmvupN01aX8XsoK7FaNSsZHXZPpgBf/4anJ
-	 LZrhyGB/5ubXQAun6KjfszS/QH7Y5v4gtsuRD6U67w2E3Qos6BicmYLI5ZGIfw9Jw+w==
+	t=1798628269;
+	b=Elj5UtIiVK/OOz4krWK4Nb9WqffhnbpRLixI0byQrHMkwO0q2xJTKNVBWNH8i/Hy3hHm
+	 jT5FpwyoI+8m26cozS7lPwIbUXXZWGF74TsmrpxW67KZqfg/LZvvpVI3g4TMxvgeOLdqU
+	 rL/OHyrPNMvIJjxju+gPHjZ2HMK278M4rFPR/7UtgNblIY0Ce9wMNNDsX7F/NLiHz9rhY
+	 4ykBjsYW1wbqwe41cx8M3J9sIMvqQaRhBNqg0MlRk454yuMFavGMaO0TwmRdWmr9EPN8s
+	 IYHesPSDPysab8mVgheRXt77xARk14CCvLiVs6ygvnpPMK0jp+k+5x+kN1iVYs5m5wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798628249;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=L5CBp5U5tcBWiwclzjyCK5VOl0H2jYIhheeFwFoJB6s=;
-	b=Mdc4spyiNOHFsgbb51yk3pkkjesTba+fzFhArjZfKwoUowsY1DdVBwtsXN2qPZ9dXxlO
-	 6aBK61mcoZ2vIwpAEYj9ikvCu6MH3r0gSYaQGYd+jbtqCP7Wf2aYA33RsMzDoezolwXkK
-	 Mt29CkJSV6IS/DV1LNA3gAZWtHTmi79u7IajvMhE+UvIxzdbK4PGVg6xO+9zsssu7cghE
-	 IyIpa4UzvpkiHH32Bsrw/L/mXAZSpGkQLAYvSfmazd5kmtvJdj+4m0M7Jvs3iChtYOs/X
-	 G/qPCqvoUso8dPcdLduoALc/h/qIDhVywlqJbwC+nXYp+w22+yCSeXYZrWky1rvjUZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798628269;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=wNpa2QlHykP91myB2YW/6T/kkJK7dt2CHIUmUlRkjL4=;
+	b=TWz8c8pRTsTUYol1bsHOABsBS4flU1ncAN8s2yo0EwxAz17CuKY5eobc6l0c/cvKz6Du
+	 fm63nPdIC5ZC7aEapHtmdfMyAMjptTyMxYrxq9J3sFxpWPhrhPYCFxA9VbOr3SKEZ22TM
+	 H2y2q7Ad50OqV4BoZJY+9XMQKEoNg819+DkWqGhAFn08K/p++JAFPBHDoq3bjsasNR+b5
+	 w8fVsEe8EaMR3ZvuOQv63x906CtCX9m0EvTkX1MTdT2HHSQjogXgHNQXLsIrQtZ3u0jX+
+	 jL8IOyPFSL6wq6VI20BE3hcOtbtTYs7rBP6C8TCzXiR94kjYnRMNd2kTuP0c0eD3SXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dvf9EqqW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B7E3606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 10:57:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dvf9EqqW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1F441F000D9;
-	Wed, 30 Dec 2026 10:57:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798628249;
-	bh=L5CBp5U5tcBWiwclzjyCK5VOl0H2jYIhheeFwFoJB6s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Dvf9EqqWFxfpUSLhl+h5c1RG5zT1dfaph3mH9VNPsspRecICm3o7onno+A4gMp1OP
-	 /7GS9jeUu6cuRq81KkED3r08C/+mG1PjjdNcRxKeOAGS9KJclKAVrW+gFyVBbiDsnQ
-	 FG03IBNfC9Rc1lm3yW2Zt9QWgNg8/DYxg3wKcwkl6bwg5nVimK16xDhioXCB6AufAr
-	 lb1hY21pTRu12E8W9hZ1cEME1BTF9YiKqu94hEj0D39sYOVskpq/R4WpTwlkPh1apS
-	 jc1lXiGhPib/ljT2W+06z+9mlF9ydKtGP1zv48vuTLy2m49WHPi4G59wfIg615tChF
-	 NufflNdmvn0AA==
-Message-ID: <sashiko-outbox-292727@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 7/9] pmdomain: samsung: implement SMC to save /
- restore TZ config
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230-gs101-pd-v10-7-634993bf6c3e@linaro.org>
-References: <20261230-gs101-pd-v10-0-634993bf6c3e@linaro.org>
- <20261230-gs101-pd-v10-7-634993bf6c3e@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dmarc=none header.from=phytium.com.cn;
+	spf=pass smtp.mailfrom=phytium.com.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 97643606A335;
+	Wed, 30 Dec 2026 10:57:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97643606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phytium.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phytium.com.cn
+Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
+	by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwC3H7qo4zRryr4BAA--.2661S2;
+	Wed, 30 Dec 2026 18:57:44 +0800 (CST)
+Received: from localhost.localdomain (unknown [218.76.62.144])
+	by mail (Coremail) with SMTP id AQAAf8DwS3Km4zRrDwYQAQ--.50S3;
+	Wed, 30 Dec 2026 18:57:43 +0800 (CST)
+From: Cui Chao <cuichao1753@phytium.com.cn>
+To: Will Deacon <will@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	linux-pci@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	Wang Yinfeng <wangyinfeng@phytium.com.cn>
+Subject: [PATCH 1/3] dt-bindings: vendor-prefixes: Add Phytium
+Date: Wed, 30 Dec 2026 18:57:40 +0800
+Message-Id: <a04b8b2e3af9e31938e092936472d2bc49fed11f.1798627369.git.cuichao1753@phytium.com.cn>
+X-Mailer: git-send-email 2.33.0
+In-Reply-To: <cover.1798627369.git.cuichao1753@phytium.com.cn>
+References: <cover.1798627369.git.cuichao1753@phytium.com.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,84 +64,37 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 10:57:28 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:AQAAf8DwS3Km4zRrDwYQAQ--.50S3
+X-CM-SenderInfo: pfxlux1drrlkut6sx5pwlxzhxfrphubq/1tbiAQAFAGs0CkoFAAABsf
+Authentication-Results: hzbj-icmmx-7; spf=neutral smtp.mail=cuichao175
+	3@phytium.com.cn;
+X-Coremail-Antispam: 1Uk129KBjvdXoW7JF4xCF43Wr47Xw1kWFykZrb_yoW3urXEvF
+	4xA3Z8ur45tF4Fqr4qya1xG345A3W3Cryku3W5tayqkFy7u39xGas7t3yFyw1xua17uF1f
+	AFZ3WrZrXr17GjkaLaAFLSUrUUUUbb8apTn2vfkv8UJUUUU8wcxFpf9Il3svdxBIdaVrnU
+	Uv73VFW2AGmfu7jjvjm3AaLaJ3UjIYCTnIWjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRUUUUU
+	UUUU=
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] pmdomain: samsung: exynos_pd_probe_access_controller() leaves
-  SMC unpaired
---
+Add the vendor prefix for Phytium Technology Co., Ltd.
 
-commit fce03a6c4b4b5d1706d5603669c715d2ed2dd04c
-Author: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+Signed-off-by: Cui Chao <cuichao1753@phytium.com.cn>
+---
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-pmdomain: samsung: implement SMC to save / restore TZ config
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 3dbc42c2ade9..6c84d3c12ee4 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -1355,6 +1355,8 @@ patternProperties:
+     description: Phontech
+   "^phytec,.*":
+     description: PHYTEC Messtechnik GmbH
++  "^phytium,.*":
++    description: Phytium Technology Co., Ltd.
+   "^picochip,.*":
+     description: Picochip Ltd
+   "^pine64,.*":
+-- 
+2.33.0
 
-This commit adds SMC calls to save and restore Distributed TrustZone
-Protection Control (DTZPC) configuration around power domain transitions on
-newer Exynos platforms, probing support during initialization and marking
-unsupported domains always-on.  It also splits the power-on and power-off
-paths to handle error rollback.
-
-Link: https://lore.kernel.org/all/20230308233822.31180-4-semen.protsenko@li=
-naro.org/ [1]
-
-> diff --git a/drivers/pmdomain/samsung/exynos-pm-domains.c b/drivers/pmdom=
-ain/samsung/exynos-pm-domains.c
-> index a0e42943624c7..2aa3ad6cb3fed 100644
-> --- a/drivers/pmdomain/samsung/exynos-pm-domains.c
-> +++ b/drivers/pmdomain/samsung/exynos-pm-domains.c
-
-[ ... ]
-
-> +static void exynos_pd_probe_access_controller(struct exynos_pm_domain *p=
-d)
-> +{
-> +	int ret;
-> +
-> +	if (!pd->ac_pa)
-> +		return;
-> +
-> +	/*
-> +	 * For some domains, TZ save/restore might not be implemented. Only
-> +	 * probe while the domain is physically powered on to avoid EL3
-> +	 * accessing an unpowered block (SError) and because ALWAYS_ON domains
-> +	 * must be powered on when registered with pm_genpd_init(). If the SMC
-> +	 * is unsupported, mark the domain always-on so a power cycle cannot
-> +	 * lose the bootloader's TZ configuration.
-> +	 */
-> +	ret =3D exynos_pd_access_controller_power(pd, false);
-> +	if (ret =3D=3D -ENOENT || ret =3D=3D -EOPNOTSUPP) {
-> +		pd->ac_pa =3D 0;
-> +		pd->pd.flags |=3D GENPD_FLAG_ALWAYS_ON;
-> +	} else if (ret) {
-> +		dev_warn(pd->dev,
-> +			 "unexpected SMC error probing access controller: %d\n",
-> +			 ret);
-> +	}
-> +}
-
-[Severity: Medium]
-Does exynos_pd_probe_access_controller() leave the EXYNOS_GET_IN_PD_DOWN SMC
-unpaired when the probe succeeds?
-
-When exynos_pd_probe() runs on a boot-on domain with samsung,dtzpc and EL3
-returns 0, the domain stays physically powered on and is registered as acti=
-ve
-via pm_genpd_init(), without issuing a matching EXYNOS_WAKEUP_PD_DOWN SMC.
-
-This leaves EL3 in the prepared-for-power-down state while the domain remai=
-ns
-active, so the first exynos_pd_power_off() sends a second consecutive
-EXYNOS_GET_IN_PD_DOWN with no intervening wakeup.  Depending on the EL3
-firmware, that can disrupt DTZPC access or cause the power-off SMC to fail.
-
-exynos_pd_power_off() already pairs its power-off rollback with
-exynos_pd_access_controller_power(pd, true).  Calling
-exynos_pd_access_controller_power(pd, true) here when ret =3D=3D 0 would ke=
-ep EL3
-state balanced while the domain stays on.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-gs101-pd-v=
-10-0-634993bf6c3e@linaro.org?part=3D7
