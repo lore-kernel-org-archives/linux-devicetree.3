@@ -1,57 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798662561;
-	b=iYp9PceCVnhjmIzLWjb71M/C8xvrMnIlEdfSo3XTSvXOboSSPFJOex8Gqb8J7Ygh3uFL
-	 Ed2sm0KJkhrG5+0E6BFNN1hK+3RMeqEEROhxbS8qGq/xR12LycXd0JKIjwpn+ofsf8U5h
-	 /yrPqlLttIOwMSnum/x0tEX6kFV4dJV4HbwgiWgPim5sLH9IQBd+f5AAD1fAhaHru5+7r
-	 Kdk0GF1lNFkt/9KFqOTpjKRwwjpenMUUZLJ/hwjwUlkDCbLVVz20PxG+6Wq7b239yTegX
-	 uEtvsh474WyYMsglkIgzIIKordEsDtSzRFk13qB2RAdj9HL53p8EzjqQ8MgbB0lV2QA==
+	t=1798663086;
+	b=kmocWuNAd4EH/ZzOCAMy7gTQbqX9YiKlzDWtb0LYD/vaGB05aIIPSYKg7o8+ezHIVO1H
+	 vP04y8t5BEvgnBkGvIKs4Ck8T7uEWbqoypaHAKusM/beYz3pUhQOgOYIOspkx14nLMSyr
+	 89wsmVBfK2PTudjWGjsQ9G5Exn4IO/QkaK6feE9K5wSNX5GcQW7bkGE4EMH8Oz7tHBdk0
+	 0+Nzcw+ZpKmFaY/Jqxfq6yI+nfSnVKFjEaa9KkEPAwtKsDgjeRbFQfo1pxbSKHfJNtKhi
+	 AEq5xwk4iC38dpZWcRRm40NWG5oY1vtI58b40HtAJTtsZb2M3l2i4n+BUJjlw8Lo6wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798662561;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=e1JDlMlSIAZXh3QO/jAsXIyuD8YZnxoCpIIWvFy88lQ=;
-	b=VrNHFMH5D5RA4tYO/8+3vg30Riq68gJtPDkKD7xMAu4NAGudY0N0zpO5QBZVt5LacD3N
-	 xOPmtpG7ZcHRH/PJZBYJFIAqubgJRqCO5BsCyGRT9n7gNtcdoTdKltk1/Pq0xvBBHjDw+
-	 Nyt9wCzCc7iHuo5auotOlCoU/IgjpfzHlXOGKIuYyp5HYcxlI/WJOnsIc29zJgjIleKaW
-	 i9ckKdWZ2YeznxmRgUslI9lsZReOrJcMxnvpRqaQgbByt0CZ3Hxn8+27gVmeQ298MXb7g
-	 WYTHf3bNqc1fn6ag3Gcu88Zz01sTbrcO42nuUIPfy82VyHVFNNQqqX0FLjrH+Co95ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663086;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:Date:X-OQ-MSGID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QyvkxIpBVhbaC0ghmdS4jobvkZOBD/2PNe4WprfuizE=;
+	b=W8wORsv7pU7NDTRlt+KIBM7matFasIeYPvE1BoYHuGjieEPoJgFOAEwXKMaU91CmgXoy
+	 uHkLW1W2FQBneSRnqPxnhQ7subAlZwTtZCnLfd+rYtNP9TSoD6jQyHf2J1lbzVKZh7Y66
+	 WVwCMF6kf7oGA3DhMOkYqeHtEVEqvMDFEyqVi6W0Ol0WrqXvBDfFCpsOwbBK92GjPJVzM
+	 ypxk3AoIX68nFJIacODNGzPUBdLc4mWHKSvglWQuKAkM5RAxoqyjnNrhW3TyxkWlnfd/u
+	 7V+0wJV+87fOLlKZqJcVMl7FdeEe/ylsWc5jKHowRL8fENPckMHYMwDEXS6ovsO5J3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3Aicmkb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=vip.qq.com;
+	spf=pass smtp.mailfrom=vip.qq.com;
+	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=WyEWCCwW;
+	arc=none smtp.remote-ip=43.163.128.48
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65893606A31F;
-	Wed, 30 Dec 2026 20:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F32B606A31F
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 20:38:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F32B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3Aicmkb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2FB41F000DA;
-	Wed, 30 Dec 2026 20:29:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798662561;
-	bh=e1JDlMlSIAZXh3QO/jAsXIyuD8YZnxoCpIIWvFy88lQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I3Aicmkb0enLzCp2eemmU6KbD6nU3up1cJOWYUvqIof2Amwrws4ukUMPn7xmjkwbd
-	 Fx5ryBfVXLGdkB8RZk91csSkjdoYg85nKNVN/HzyMeSdCcaESAjUjzLj4RtLKzPC/H
-	 rK3Oud3XNKAqPr2eUVRwh6vKNw0jxQXbJmfYycFQaj5n4g+Id8zGAfa8zkVMUaK8vY
-	 DTZlDa5i6fglmDjAdzaYzrSGHOLwW+w3ApC+8F9tlxUFyO+TZScq3Q/CtIliqgLf5K
-	 zMQOk/5CL0tgv8x8dZGD3xm/75HwUjR111lAK2gjUw3imGS5Rftf31GPx6Vskow/qB
-	 B+ZAXjnqIfDaQ==
-Message-ID: <sashiko-outbox-293294@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 2/2] input: misc: Add PixArt PAJ7620 gesture sensor
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Harpreet Saini" <sainiharpreet29@yahoo.com>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261230-paj7620-v8-2-49d10781b37f@yahoo.com>
-References: <20261230-paj7620-v8-0-49d10781b37f@yahoo.com>
- <20261230-paj7620-v8-2-49d10781b37f@yahoo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=WyEWCCwW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+	s=s201512; t=1798663082;
+	bh=QyvkxIpBVhbaC0ghmdS4jobvkZOBD/2PNe4WprfuizE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=WyEWCCwWkX1okFuTWZ7XCYg69iIHdMVbRvWTXp58Wbrr3fAb0LIggsGxUr9xw8455
+	 W793qtFA2VfBcIua8LVpXEjCa2cN079ZbaNcDy+vb0oCso4dcLahYjk2TnRWHQ5VMV
+	 Qn96szYdMGiQeKri76vLJvFJZ4RujM5lK4i+sg3I=
+Received: from localhost ([122.4.102.198])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 97B88C1A; Thu, 31 Dec 2026 04:37:59 +0800
+X-QQ-mid: xmsmtpt1798663079the48vo5p
+Message-ID: <tencent_4EA933621ED3852D8B54ECFB4843B80AD605@qq.com>
+X-QQ-XMAILINFO: NGZp1yYNf7Y+VfVO4Tym1LafWKf/0Hid7O3OPedh9cLXsLbOgl5KijVdGR59kL
+	 fgmU0cNBCGUSQbIQEl2Oj+yo5iAyl5u0Wati4e+F0eGyNH/xi5uPPbZTPMZgZWG+s85v75vBD4XP
+	 +inIMzfVtY/ijC1EIPFn3MxNqOCAon8YGWkB/OChFWqtQLP9w/dGc49Ci+6It7nf5zY2yVmtXESh
+	 uhKJOpUbu3N+sJxCPLj1GROHIAue3UHrzAnX62kJ/ReZ2O0bvNzq/333WdSRv11g/0VTFp521qyM
+	 ITnirKZoK1OeKeuUk/80BzVHAIET6AJENKIabFXKRt667blXIJDDi4YXz3SvetU+zRbipVWft0K6
+	 eaMUc+N12JVg/jDyvgxzFoUizEZHxa2Syzy9Mn0BOw//FeMsyqCkgla7C9kpvud8Tgm48iVYSXqX
+	 rKTBhliNzuL2zTsEImdG7Wj8Hr+j94NhUJnRgvBtClDeOzydMeq9uas+djs368JkpBxn7Xhnm+EH
+	 kqqqBj57RKJ4REDWV5mFewVG2OhLbUIk0hiV/ziQJzcGqZ4pgNI6o/TREwvHT1eZXYlMRZGgsMzg
+	 ADAHmWeFR0opetPwQUvbFIHZFEKsxN/o37vvg3XoZiAgkBQkDKk7kCKwzy6+nPgmQKDsVofrdJrs
+	 eTET5rjRulFZtf/g7YNxt5k2wyR2mX3h6kK9q++KhsPLS+NhnwtgFdGjg2UGEKLP104bICV8WxM0
+	 hqv4v74r4bPG4ZGX2TiQ+7PrChfxK5qT5I+6VQoUM4WzrCPEzojWZXh7QjCTJ0qED3EEPARoXIFI
+	 yPFOwyU2JR6yBkj+N2TC96+I1yFCFMQY6i9ZhkpUl5FKZU0JZZ2FrJ9dchQFg58wkk41okF+OSQw
+	 Zz5AGw6LhMDtUNLt6vY089m8A1P0Rxm2+B/q8hBhf43kOPat08hIw2YYP91pdZUeHnA13VoeiRV2
+	 R5+SIrjSKqVga8Lmmq6Umdo2wOrFVw1Jvpgrzk1axqa7X1efGI892biSBRi1NrB5v8bj/DuRdwhb
+	 aHyLFJ7VCc4hbZl89ZHpcnUbOS/hK+HQS3ostc/xNojTXWIg2r3ZgDs7bMrwwUfN4bPOkgAvTiwP
+	 CGGmKtCBPJGHJOlfAiKsQFMgP27sSUWT/Pu7Yq
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+Sender: pnut@vip.qq.com
+Date: Thu, 31 Dec 2026 04:37:59 +0800
+X-OQ-MSGID: <f9acf70b9f626a5aa75eed72d19d3c63@vip.qq.com>
+From: Ruiqi Liu <Pnut@vip.qq.com>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Andy Yan <andyshrk@163.com>,
+ devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org,
+ sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v3 4/5] arm64: dts: rockchip: Enable USB-C sink role on Cool Pi CM5 GenBook
+In-Reply-To: <tencent_CE727716CC93B94C65F98B991DB90A1BC00A@qq.com>
+References: <20261226-b4-coolpi-genbook-dts-v3-0-b3988bb49215@vip.qq.com>
+ <20261226-b4-coolpi-genbook-dts-v3-4-b3988bb49215@vip.qq.com>
+ <sashiko-outbox-288658@kernel.org>
+ <tencent_CE727716CC93B94C65F98B991DB90A1BC00A@qq.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,222 +90,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 20:29:20 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] input: paj7620_report_keys() scrambles directional gesture
-  keymap mapping
-- [Medium] input: paj7620: unbalanced IRQ and regulator disable after
-  failed resume
-- [Medium] input: paj7620: wake-up NACK aborts poll and skips sleep
-  clear
-- [Medium] input: paj7620: wrong suspend registers leave sensor active
-  on power off
-- [Low] input: paj7620: missing sleep sequence in probe and power-on
-  error path
-- [Low] input: paj7620: unchecked regmap_read() clearing latched gesture
-  flags
-- [Low] input: paj7620: data race on keymap between IRQ and
-  input_set_keycode()
---
+Hi Krzysztof, Heiko,
 
-commit d18e770c376777d333e6541e71efe7e629d54c57
-Author: Harpreet Saini <sainiharpreet29@yahoo.com>
+Quick correction on my previous reply regarding pd-revision for
+patch 4/5: I borrowed the 01 02 version bytes in that earlier proposal
+from a board with a different controller.
 
-input: misc: Add PixArt PAJ7620 gesture sensor driver
+Page 12 of the Hynetek HUSB311 datasheet, Rev. 2.2 [1], lists these
+read-only defaults for USBPD_REV_VER:
 
-This commit adds an I2C input driver for the PixArt PAJ7620 gesture
-sensor, reporting 9 hand gestures as key events with power management
-support.
+  0x08  USBPD_VER  0x11   Version 1.1
+  0x09  USBPD_REV  0x20   Revision 2.0
 
-> diff --git a/drivers/input/misc/paj7620.c b/drivers/input/misc/paj7620.c
-> new file mode 100644
-> index 0000000000000..d11e6c034b758
-> --- /dev/null
-> +++ b/drivers/input/misc/paj7620.c
+In the binding's byte order that gives:
 
-[ ... ]
+  pd-revision = /bits/ 8 <0x02 0x00 0x01 0x01>;
 
-> +static const struct reg_sequence paj7620_suspend_regs[] =3D {
-> +	{ PAJ7620_REG_BANK_SEL, 0x00 },
-> +	{ PAJ7620_REG_SLEEP_BANK0, 0x01 },
-> +	{ PAJ7620_REG_BANK_SEL, 0x01 },
-> +	{ PAJ7620_REG_SLEEP_BANK1, 0x01 },
-> +};
+The GenBook V20 schematic lists HUSB311/FUSB302BMPX at U41. I have not
+verified the fitted part against the production BOM or read those
+registers directly on this board, so the datasheet defaults alone
+cannot confirm the compliance level of the assembled port.
 
-[Severity: Medium]
-Do these register writes actually put the PAJ7620 into suspend mode?
+There is also a separate display bug in tcpm.c (minor is placed in the
+low nibble while the Type-C/PD class code displays the high nibble), so
+a local sysfs version of 1.0 cannot settle this either.
 
-In the PAJ7620 register map, Bank 0 0x65 and Bank 1 0x05 are not
-suspend-enable registers.  Suspending the sensor requires clearing Bank 1
-0x72 (enabled by init_register[]), masking gesture interrupts in Bank 0
-0x41 and 0x42, and writing 0x01 to Bank 0 0x03.
+Would you prefer 02 00 01 01 based on the documented HUSB311 defaults,
+or 02 00 00 00 to leave the version unspecified pending board-vendor
+confirmation? I will wait for your guidance before preparing v4.
 
-On boards with always-on or shared regulators, the IR LED and gesture
-engine will stay active and keep asserting the interrupt line while the
-input device is closed or the system is suspended.
+[1] https://www.hynetek.com/uploadfiles/site/219/news/d40a93a7-ce16-42d4-bee6-8e782a1fb480.pdf#page=12
 
-> +
-> +static void paj7620_report_keys(struct paj7620_data *data, unsigned int =
-gesture)
-> +{
-> +	int i;
-> +
-> +	for (i =3D 0; i < PAJ_MAX_GESTURES; i++) {
-> +		if (gesture & BIT(i)) {
-> +			unsigned int key =3D data->keymap[i];
-> +
-> +			input_report_key(data->idev, key, 1);
-> +			input_sync(data->idev);
-> +			input_report_key(data->idev, key, 0);
-> +			input_sync(data->idev);
-> +		}
-> +	}
-> +}
+Thanks,
+Ruiqi
 
-[Severity: High]
-Does indexing data->keymap[] directly by BIT(i) scramble the four
-directional gestures?
-
-In PAJ7620_REG_GES_RESULT1 (0x43), bits 0 through 3 represent Right, Left,
-Up, and Down, whereas paj7620_default_keymap[] and the linux,keycodes DT
-binding order indices 0 through 3 as Up, Down, Left, and Right.  As a
-result, Right reports KEY_UP, Left reports KEY_DOWN, Up reports KEY_LEFT,
-and Down reports KEY_RIGHT.
-
-Mapping the hardware flag bits through an explicit lookup table would
-align the reported events with the DT binding.
-
-[Severity: Low]
-Can reading data->keymap[i] here race with EVIOCSKEYCODE?
-
-paj7620_probe() exposes data->keymap as data->idev->keycode, so userspace
-can update entries concurrently under dev->event_lock:
-
-CPU0 (ioctl)                      CPU1 (IRQ thread)
-evdev_do_ioctl(EVIOCSKEYCODE)
-  input_set_keycode()
-    lock(&dev->event_lock)
-    input_default_setkeycode()
-      k[index] =3D ke->keycode;
-                                  paj7620_irq_thread()
-                                    paj7620_report_keys()
-                                      key =3D data->keymap[i]; <-- data race
-
-struct input_dev documents that keymap accesses after registration must
-hold event_lock.  Taking data->idev->event_lock with
-scoped_guard(spinlock_irqsave, ...) just to read key before calling
-input_report_key() would close the data race without recursive locking.
-
-[ ... ]
-
-> +	/* Select Bank 0 and clear sleep registers in case supplies stayed on */
-> +	error =3D regmap_write(data->regmap, PAJ7620_REG_BANK_SEL, 0x01);
-> +	if (!error)
-> +		regmap_write(data->regmap, PAJ7620_REG_SLEEP_BANK1, 0x00);
-> +
-> +	error =3D regmap_write(data->regmap, PAJ7620_REG_BANK_SEL, 0x00);
-> +	if (error)
-> +		return error;
-> +
-> +	regmap_write(data->regmap, PAJ7620_REG_SLEEP_BANK0, 0x00);
-> +
-> +	error =3D regmap_read_poll_timeout(data->regmap, PAJ7620_REG_PART_ID_L,
-> +					 id_l, id_l =3D=3D (PAJ7620_PART_ID & 0xff),
-> +					 1000, 15000);
-
-[Severity: Medium]
-Will an I2C NACK during sensor wake-up abort polling immediately instead
-of waiting for the 15 ms window?
-
-regmap_read_poll_timeout() uses "__ret || (cond)" as its exit condition,
-so any non-zero error from regmap_read() (such as a NACK while the sensor
-wakes) exits on the first attempt without sleeping or retrying, causing
-probe, open, or resume to fail.
-
-In addition, if the first PAJ7620_REG_BANK_SEL write is NACKed, clearing
-PAJ7620_REG_SLEEP_BANK1 is skipped and the next write fails immediately
-with no wake-up delay.  The return values of both sleep-register writes
-are also discarded, so I2C errors clearing them go unnoticed.
-
-[ ... ]
-
-> +	/* Clear any stale latched gesture flags so edge-triggered IRQs fire */
-> +	regmap_read(data->regmap, PAJ7620_REG_GES_RESULT1, &dummy);
-> +	regmap_read(data->regmap, PAJ7620_REG_GES_RESULT2, &dummy);
-> +
-> +	return 0;
-
-[Severity: Low]
-Should these regmap_read() return values be checked?
-
-If either read fails, stale latched gesture flags remain uncleared while
-paj7620_power_on() still returns 0 and the caller enables the IRQ, which
-can prevent edge-triggered interrupts from firing on later gestures.
-
-[ ... ]
-
-> +static int paj7620_resume(struct device *dev)
-> +{
-> +	struct paj7620_data *data =3D dev_get_drvdata(dev);
-> +	struct input_dev *idev =3D data->idev;
-> +	int error;
-> +
-> +	guard(mutex)(&idev->mutex);
-> +
-> +	if (input_device_enabled(idev)) {
-> +		error =3D paj7620_power_on(data);
-> +		if (error)
-> +			return error;
-> +
-> +		enable_irq(data->client->irq);
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can a failed paj7620_resume() lead to unbalanced regulator and IRQ
-disables?
-
-paj7620_suspend() has already disabled the IRQ and regulators.  If
-paj7620_power_on() fails here, device_resume() only logs the error and
-leaves the input device bound and open with input_device_enabled(idev)
-still true.
-
-A later paj7620_input_close() or paj7620_suspend() then calls
-disable_irq() and paj7620_power_off() a second time, triggering
-unbalanced disable WARN splats in _regulator_disable(), writing I2C
-registers to an unpowered sensor, and bumping the IRQ disable depth so
-future opens leave the IRQ masked.  Tracking whether the sensor is
-currently active in struct paj7620_data under idev->mutex would avoid the
-double disable.
-
-[ ... ]
-
-> +	/* Power on briefly to verify the 16-bit part ID, then power down */
-> +	error =3D regulator_bulk_enable(ARRAY_SIZE(data->supplies), data->suppl=
-ies);
-> +	if (error)
-> +		return dev_err_probe(&client->dev, error, "Failed to enable regulators=
-\n");
-> +
-> +	error =3D paj7620_wake_and_check_id(data);
-> +	regulator_bulk_disable(ARRAY_SIZE(data->supplies), data->supplies);
-> +	if (error)
-> +		return dev_err_probe(&client->dev, error, "Failed to detect sensor\n");
-
-[Severity: Low]
-Does calling regulator_bulk_disable() directly here leave the sensor
-awake after probe on boards with always-on or shared supplies?
-
-paj7620_wake_and_check_id() has just woken the sensor, so calling
-paj7620_power_off() on success would put it back to sleep before
-disabling the regulators.  The err_disable_regulators path in
-paj7620_power_on() has the same gap when a register-sequence write fails
-after wake-up.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-paj7620-v8=
--0-49d10781b37f@yahoo.com?part=3D2
