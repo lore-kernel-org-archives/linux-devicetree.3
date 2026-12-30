@@ -1,112 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624424;
-	b=wcO8IbUxpeTOi/0HYPsc1xTZcU+XfslTm/FfdLhN62AmOcoNvCX4noHk3e6C2/LNleV9
-	 sLgMtUW7/b4Iz0HJPLFF3p/XKXxsIbC2u11jaSRCuX3GYoNIVBeKVQVzG2AB5I4dOAnsI
-	 lDy2yKIzMOWdayyGptDfg6cfKSl0VcsyJjVEc7QiBlXvA1GaWa4rqIXqHaA2X/a2BI/98
-	 /BbeHIxu83d5AnQ6iHyfhNUURtMo3wMNgAg/wpXuMCKGOMVmpaogS7fYP0IQ3Y170ywUo
-	 S3RLUbQyyY2bThvAiJq5OWhY2k+bO4EcMV0MuZ/HQDPhhxJViO9STvrE02u5QpPTJ3A==
+	t=1798624430;
+	b=ck387z62areHhw4b1FY6mRbpAoBz2dD/UXsZajoq8585pUW7VRwU/QydPC2dl68U6cEY
+	 nbAli6RpcgENXGG7dSC91hbqxTSUz1AIZMbUnCNDC7/ZT3/90/a4KJ7YJkrTcLT351sPM
+	 a4ISfuMeZPgtZqogjb02Z3HvwYf7aRyV3d1GGgsNQVtFN9G8a2QsgALS9ldDrZJjJih27
+	 hYcjdmR0ZznKozK5qKp0vzL+WibWyEw/qfi759OVUiWMLaVmix43gOckzQwFbR1R5JcRn
+	 ztIi2Y+9p3Sus51DK4AEBaFH2GoC7Y/+NuhIH3YcYT7vLjAYUY3SCtWFuUooIcEXPcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624424;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=890oPvrSIEHqtOABa9mgwgb0S0Euzj8IAo6n9TA34T4=;
-	b=TcQoTnNTf+vVbhq0vAKdMmwXbYD7Dh0QXLXDppkao3oylVYO8YXrCY3ClK+QUdBL2p6Z
-	 HqbQgVPMzaNSj/p3I8xNB4AZTbCCzDlEhhawfLvTaZ0SVNwwyQ/QPT3FzAnVeqNxJvaaR
-	 L3yfIiPu/EwfUUNcRYyyO+7KWC/nGkyJ5B01NTgKm41lQ9Tir9IpAYuzxRLGJXU8QSUNH
-	 akTdZMBy9IoIgyFUcJNwJiUi4aPTdIOOT8c2NNJo5YMfOJIMCToCW2+QkORzXiNcuKm5q
-	 EKLssDlwL2kd3H6/VsKgVvwMy8xNoT8P8q79J0ba70P6HklCVbQH1Eilb3vxE8g3lNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624430;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6zhQa/YYjPKfOXLHTAVcUswZq7HIGMwmjQE+zBduXWs=;
+	b=KlMRiVBrYKU7LfeMHBW0zBRGMk5oPesMMNPg2PBBnvF57SS/DZ0btuJ3MgP14dzIXIZQ
+	 wsbKKa4wMalZqj/mp745ZLbc4X+iI03Iy3Tizf4BbIjTs9jZUuRGyvBOYZBXCS4kA9clN
+	 +1cGEFoOk5BkzIQwno/KNO3wd2j+GRRgjTjtHWJUTQLE2X4wx5MyUExGDVwvDVGLOl3/U
+	 O++UFtPXglyhAxSdVcWkV7sdkuFEc5HQ0Kmhr6T66XZo7XkZUCZcRoqs2uvTTeuMT93AF
+	 fMpQEH12fKpffh2J1TjLoc9eHKcO4agHjnEIpiJwNC5CPkeBE2EBKyGoc62VOtUniXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qDMVDOHX;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CosYPMfU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF03E606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:53:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF03E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D253606A31F
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:53:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qDMVDOHX
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b2382bf051so3643001b3a.3
-        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 01:53:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798624422; x=1799229222; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=890oPvrSIEHqtOABa9mgwgb0S0Euzj8IAo6n9TA34T4=;
-        b=qDMVDOHXey7Wcv9epLr3vrDEoW/GQyFjI5F4HPULIUguaolW/kPK6E14Q4rDUEqv8H
-         HeYa0LYa+s/Q1aD1eMZOyjhKiR5b9Htmlbw7FhRf3wUmDwzk8chF6cY2N4JarvAIOqJC
-         JOOp/DTpJKJpfGgUeN0h8YVt4BZh6ysm11xx6a4afMQdPGuAF5bC5QaWU+0KbIBpqgsz
-         bf/nQKrTQr0SuhiPSj1EJW2dXsFQmt5o84N9M3WiiVjtF/9xrHY+3iBmcqfk6Mh2iD31
-         RGdbAykhcybmufAVB9rCzZlA1JNNprKeMkb05y85VDZ5ejqPzMRf1Te1v6wigv9zRK6t
-         Cz1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798624422; x=1799229222;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=890oPvrSIEHqtOABa9mgwgb0S0Euzj8IAo6n9TA34T4=;
-        b=sR1OOem78UOLakqA41+kSfOket4qoV2pnny6B2I+qNOXviYqmP+nWJsZ0Da1F8xz4t
-         9WfUZULp5jU8oyCCoqFJY8sI4HYOjEKBrLCjkXjVMkMXLHYWKUFjwmxt7tpctZcjXsLn
-         Ov2PQF+NGAqsZOqsP7bJNJJBnTgPYz+rzFZipiQ5lzi4otRhnEZ0lD3hAHixqwrJGmqq
-         aGQ2RheMkZpBeHTmgoZl8E9Hhp3BgKuNMoo8me2rL+Rur0rjPJETkZMPhbVbqH+TNX6O
-         Fq97N3BIl0UYrfNXZffVgAQavbVc1oGXIHJXBrdJv3a5LF2n5WzjA8oRbJJF+CJto2V9
-         ZGLw==
-X-Forwarded-Encrypted: i=1; AL+hErFtodfPQRpchEq8Aht1jbtpqRjC6wWj01GE1f4cVZvcBLuuvO7Na4Hfgy5psZY+k89IWKOlvoo6yS9T@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJKBLRCZRWOByaG/f0h3GUUOdV4hzp/JfzsrOm8nz7TqKTzKq7
-	lS/hsklQltiP618h0uJjMKzQyZiEkP574uXGXLV7N7h7QQV7sb3SICuC
-X-Gm-Gg: AZFdTZcwpMqDqAUOHNvQmqgwkUIlLkc7dB7SYfXyeIYfaPvb3yPqpw2TcJ5C0n3kWEl
-	U1Ki1B//GZGJ7u4XXCqthGpsnZsn/QqurZ/X0bFnPhPHV6L0o9WmNDq77c433xMnCLj0aRqGUV8
-	6L7oKboS834sl6fsM1k6X1phywMOQ7o4kPykfB2RZJTlfiMnk86nqkpcc04FqyRapYyD9mw669F
-	O/g9a1oP9eLlzQ/C8VJktf6lce8ebdXVQD+bvatMha7nkoppTVDCv1HCkzrua6+SfIY32Il8fTu
-	kqA7d+fODF0WNiVWVlbwlAAqQwt28uexpgHc3yvcM4nko7NlN3v9eE5HC+0CCIURB0wnJVsQ6Q7
-	w1pv98gXtRGQdWS6ooG+lVIU/c47waBMAhGNuNq1au0U+UtznAytou+QidcuHMjr1G6FyBOHza7
-	etAPKnEJzDAZTtiCwZW39vCJEK3gZFQIOEcyTVaBqSzbZySVhQtAN0eolVNQDLCi27qvZYnByZc
-	txD2eJH9Zk3x3uaFDZn1YiAdtg4rxXk/zIUipGZgfxH37X86Nb5G+O/Ls7TFc4M5wKK2tO6w3e9
-	e3dxkDvZXZC7azkY1NqRLXRvZrGrER/qo5dxn/Sv7roCHZIHaUnqmk7d3buSGX9Gxmpxz6DznRo
-	/3bBwwS+11THdpuBRYsItUwWl2UIjb1rTTyA6IhGIdQu+TrMB1xZ31okJHl8p9xH0kA==
-X-Received: by 2002:a05:6a00:2e19:b0:8f2:3ad8:43dc with SMTP id d2e1a72fcca58-8f274d70797mr21438629b3a.24.1798624422114;
-        Wed, 30 Dec 2026 01:53:42 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b276sm24167047b3a.20.2026.12.30.01.53.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:53:41 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Hsieh Hung-En <hungen3108@gmail.com>,
-	Bob Hui <bg9oxa@163.com>,
-	Binbin Zhou <zhoubinbin@loongson.cn>,
-	Chancel Liu <chancel.liu@nxp.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Romain Perier <romain.perier@collabora.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	John Keeping <john@keeping.me.uk>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-sound@vger.kernel.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 0/2] Fix audio sample rate support on ArmSoM Sige5
-Date: Wed, 30 Dec 2026 16:53:10 +0700
-Message-ID: <20261230095312.164558-1-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CosYPMfU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 715D51F000DA;
+	Wed, 30 Dec 2026 09:53:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798624429;
+	bh=6zhQa/YYjPKfOXLHTAVcUswZq7HIGMwmjQE+zBduXWs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CosYPMfUivL5Ic7VngR28Rj7O9QsERUclFI1PRKtfEN3LZdr6k679pWYrVQDcvLVZ
+	 gobDG6N/VLZDXu1HRlYrNmGsyxkKIR2XYCGgqCWAvOuN16WYkDEIUiy1z5eDn27xuI
+	 mGweAIorF6SHK414/a+OSbW5Gwn201yT69Rl0p0lJNadD4CVXFsA1azzE7PMJRqggd
+	 OC07213b2abWSX+casld/ElIgrPZu36zOb+bb0fSOpiwCuOpo+AqNiFgzU1flyeE+T
+	 dz7KyOvsvWX+A1bl8J2MHSQ7L+8QeDWZ3jWfEpyjgiqPg/hzGKXOuIK0sqKwPqA804
+	 P1cpqD0FtvErg==
+Message-ID: <sashiko-outbox-292645@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 5/5] Bluetooth: hci_aml: add support for Amlogic W165S1
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ye He" <ye.he@amlogic.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261230-bt-aml-w165s1-full-v1-5-1d9da20034c4@amlogic.com>
+References: <20261230-bt-aml-w165s1-full-v1-0-1d9da20034c4@amlogic.com>
+ <20261230-bt-aml-w165s1-full-v1-5-1d9da20034c4@amlogic.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,44 +60,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 09:53:49 +0000
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] Bluetooth: hci_aml: hardcoded W155S2 TCI addresses used for
+  W165S1
+--
 
-Hi all,
+commit 44dc1719964bc834aa5334bf859e76d0310f0fb6
+Author: Ye He <ye.he@amlogic.com>
 
-The ES8388 audio codec on the ArmSoM Sige5 board currently supports
-only 48 kHz for direct playback and capture through the ALSA hardware
-PCM device.
+Bluetooth: hci_aml: add support for Amlogic W165S1
 
-This happens because the device tree specifies a fixed MCLK frequency,
-which, combined with mclk-fs, adds a PCM constraint limiting the sample
-rate to 48 kHz. In addition, the ES8328 codec driver rejects SYSCLK
-frequencies outside its predefined MCLK ratio tables even in consumer
-mode.
+This commit adds TCI register parameters, device data, and an OF match
+entry for the Amlogic W165S1 Bluetooth controller using the extended
+firmware format.
 
-This series fixes both issues by removing the fixed MCLK frequency from
-the Sige5 device tree and allowing arbitrary SYSCLK frequencies in
-ES8328 consumer mode.
+> diff --git a/drivers/bluetooth/hci_aml.c b/drivers/bluetooth/hci_aml.c
+> index 81c07bae2c122..9707d25c98edc 100644
+> --- a/drivers/bluetooth/hci_aml.c
+> +++ b/drivers/bluetooth/hci_aml.c
+> @@ -909,6 +909,23 @@ static const struct aml_tci_data tci_data_w155s2 =3D=
+ {
+>  	.param_hw_reset      =3D BIT(8) | BIT(9) | BIT(10),
+>  };
+> =20
+> +static const struct aml_tci_data tci_data_w165s1 =3D {
+> +	.addr_uart_mode      =3D 0xF7782128,
+> +	.addr_fw_dw_evt      =3D 0xF7783200,
+> +	.addr_rf_cfg         =3D 0xf6f800f4,
+> +	.addr_hw_reset       =3D 0xF6F83030,
+> +	.addr_iccm_base      =3D 0xF7080000,
+> +	.addr_dccm_base      =3D 0xF7200000,
+> +	.addr_add_base       =3D 0xF7510000,
+> +
+> +	.param_uart_clk_src  =3D 20000000,
+> +	.param_fw_dw_evt_en  =3D 0x03,
+> +	.param_fw_dw_evt_dis =3D 0x22222222,
+> +	.param_rf_ant_single =3D BIT(2),
+> +	.param_rf_ant_double =3D BIT(3),
+> +	.param_hw_reset      =3D 0x302C,
+> +};
 
-Tested on the ArmSoM Sige5 board with aplay and arecord using the ALSA
-hardware PCM device (S16_LE, S24_LE, and S32_LE, 8 kHz - 192 kHz). Most
-rates matched the requested values. As expected, 24 kHz, 64 kHz, and
-176.4 kHz were configured as 22.05 kHz, 48 kHz, and 192 kHz,
-respectively, due to the intersection of the SAI and codec
-SNDRV_PCM_RATE_* masks.
+[Severity: Medium]
+Should AML_OP_RAM_POWER_CTR (0x00F03050) and AML_OP_MEM_HARD_TRANS_EN
+(0x00A7000C) also be moved into struct aml_tci_data or skipped for
+W165S1?
 
-Best regards, 
-Phuc
+All of the parameterized W165S1 registers relocate to 0xF6F8xxxx and
+0xF778xxxx, yet aml_download_firmware() still unconditionally accesses
+0x00F03050 and aml_start_chip() still writes BIT(27) to 0x00A7000C.
 
-bui duc phuc (2):
-  arm64: dts: rockchip: Remove fixed MCLK frequency from Sige5
-  ASoC: codecs: es8328: Allow arbitrary SYSCLK in consumer mode
+During W165S1 setup, issuing TCI accesses to these W155S2 addresses can
+fail TCI commands or prevent controller initialization.
 
- arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts | 1 -
- sound/soc/codecs/es8328.c                            | 6 +++++-
- 2 files changed, 5 insertions(+), 2 deletions(-)
-
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-bt-aml-w16=
+5s1-full-v1-0-1d9da20034c4@amlogic.com?part=3D5
