@@ -1,47 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.120.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620292;
-	b=arPBjboYvg8t1Z7hWs1THppXnXb+HuyhPNF6EwtpGQ4botUoez2d23zGwYBiyXPT0rD8
-	 iZko7lCtLSiD287vClLztf7iKVCGqXHo5JZKs1wTSsha+NBCvW8+9Jzp0ddwZBwowDqs5
-	 ngLOITNYrBA2jamjbgGZeAB2fCcB/jgHcKzKadJaDkAXrruoomWvJkGNKEpx9a+SzHx6l
-	 KRjFmUGKAqDWihhGepTx5r40ZkukV4ouEfg+hiQkyPpHTDZh/ON8fO1w0p+n7Ho7od3Zj
-	 xMq5irySiLob7v94AWW34I6hzu7iZkN1NNN729VT0oAIrxHHNOvVnujxEMgQn2m74WQ==
+	t=1798620371;
+	b=cWC5UvOc1IN2xX1HVSXqAnLfNQyrUKzmb+NoGFhn9O6bGPiaPNfSZfOeiP2nlW58rzYe
+	 HjB7m0hW9xvov8p8tE88WI17GwRM9hWcjADjmwF6nJyYHXD0IhkUFT+MkO0gJfNVlx4k9
+	 NHyE/wqExUtbnfhkdfNKE4uf0l+kf/18FbvvmUlXzomP8bsXzO1u5zFtVCpjBrj4B8MQ5
+	 DRuajx+BeArvMRjkYqzBkZGHF93P6jH07wvb7VMXP9XM7jpgdFXI9GtFM5yDaqhOtQhJH
+	 RGsoSm7npH+0PaU9qZehy6N4G1/ltUUFfP8IrzzBbtevO3t2N7AEuUIf6AJtHFJelXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620292;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XTNZygEL3NRt7Oieyrtms6uLyNU7O+HEQsUSWXr2fqI=;
-	b=1I8rMnbIuolkMJvMDV297VCS5reqMWBE0dsOdnUxAZMYbHarrRFddlJjum/IjK/Uiebk
-	 q8kzOmmLJg03vfIDTgycMvFg20RrkAOhV3DA3bNLyM2p9in8scLdS1VN7/JjZP9hzbUdK
-	 CPtQPcHTDThWRwSH/1DlnrnG9SmA3eqKkp1mZVw+na7Tq4Ay/BTlYgOWsAtCk7XwHhvdT
-	 0gzea6eKRVGUNTlKSKbSr/AOo0glIMmP2FFHcKuPGgmPLUWdzWSycWXiARyPQR9xuOdAg
-	 rcno1QyGNs+FZ1epeVLoNDvX8lk5zkblQktPht+8h55HebfDm7FlWPEEPCalXryJ1gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620371;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=H2HPtlRMhv6VTOrIkHsSerBrkz+uB/12ttrvN1/dDLE=;
+	b=RqTVJb4gW4OMJ7LJRA28zqSgR2pa0vf2daSFIfbnpJTPG5gRDZT1YIByb3gjr1SGgoov
+	 v1FiJguKlSEZx82KLW6VSAUOErLMu1WzGtQwRaA/P6IFA8bIuWgaAADd6qan29dgKcz3U
+	 Z6VWAJVePXxOm2r8AJ2k2YHRnHLkjJ0iueSqoeHMuWhQStxuYhWE7E7Fu3p3BDeeKhXYV
+	 0H6bkW0lZinWN5IumsheXIDdzBAhxGgGyPuGcZiwGj9wqe5nEYGFlB3VAwQNzWv3ZB5Oc
+	 fleKXJNEH9HJrSbaCh3gwdr13A3TNs2Gb/+PSXomfzvDLiEBQbj84tW2DttnzVfjEyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3JSnwJL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=erikinkinen.fi;
+	spf=pass smtp.mailfrom=erikinkinen.fi;
+	arc=none smtp.remote-ip=172.234.120.78
+Received: from mail.erikinkinen.fi (mail.erikinkinen.fi [172.234.120.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE22D606A69B;
-	Wed, 30 Dec 2026 08:44:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3JSnwJL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BD9B1F008B4;
-	Wed, 30 Dec 2026 08:44:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798620292;
-	bh=XTNZygEL3NRt7Oieyrtms6uLyNU7O+HEQsUSWXr2fqI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=m3JSnwJLCwRWUUt2i4lTPNMqo3meGDjD/M4+3/oUtRRBy3GXRpD53/yQ0jF0zUvzR
-	 CLQPNu1Fz/9xt+L37+AIEKG5ztnC/egKeMcI30gnKLeujITGXZc0BdkR6dJXISUo3y
-	 FtT8GAoITdd+n/+8sdMyamiAQKYuZ65MQRPLCA2qz09HgoVKaxBFJOCZC12cPVxwvi
-	 38DMrVNhxd3WCYrUpVb45Nnsv8aDlSJCMC5IbO61ji/HKEQRxQhhueN5FY2sKMqQVd
-	 CRoWcfxPApTFVUeg6v5tWuy7VQVMD671gb5K1U01nbJAbemNPq6wdCmVFs4S3jmz7a
-	 KBuopN72OG8MQ==
-Message-ID: <ff1bcaa7-3d5d-4380-b59b-68df6b4456c7@kernel.org>
-Date: Wed, 30 Dec 2026 09:44:53 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E27606A696;
+	Wed, 30 Dec 2026 08:46:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76E27606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=erikinkinen.fi
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=erikinkinen.fi
+Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 6E23020076;
+	Wed, 30 Dec 2026 08:46:02 +0000 (UTC)
+From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+To: Lee Jones <lee@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	ChiYuan Huang <cy_huang@richtek.com>,
+	Andy Shevchenko <andy.shevchenko@gmail.com>,
+	ChiaEn Wu <chiaen_wu@richtek.com>,
+	mfd@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH 0/2] mfd: mt6370: Allow boards without indicator LEDs
+Date: Wed, 30 Dec 2026 10:44:37 +0200
+Message-ID: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,52 +60,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v5 2/3] iio: adc: add NXP PCF8591 driver
-To: 3514767322@qq.com, Jonathan Cameron <jic23@kernel.org>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor.dooley@microchip.com>, Guenter Roeck
- <linux@roeck-us.net>, Aurelien Jarno <aurelien@aurel32.net>,
- Maxwell Doose <maxwell@maxwelld.cc>
-References: <20261230-iio-pcf8591-v1-v5-0-e28a37bc427b@qq.com>
- <20261230-iio-pcf8591-v1-v5-2-e28a37bc427b@qq.com>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261230-iio-pcf8591-v1-v5-2-e28a37bc427b@qq.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 30-Dec-26 3:38, Miao Tianzhong via B4 Relay wrote:
-> From: Miao Tianzhong <3514767322@qq.com>
-> 
-> The PCF8591 is currently supported by the hwmon driver, although it is
-> an A/D converter with a single D/A output. Add an IIO driver for it, so
-> that the support can move to the IIO subsystem.
-> 
-> The driver is based on the old hwmon driver, which is referenced in the
-> file header together with its copyright.
-> 
-> The driver exposes all input configurations as channels: the four
-> single-ended inputs and the differential pairs AIN0-AIN1, AIN0-AIN3,
-> AIN1-AIN3 and AIN2-AIN3. The analog output is exposed as an output
-> voltage channel; its powerdown state is available as an attribute.
-> 
-> The reference voltage is taken from vref-supply; if it is not available
-> (for example when the device is instantiated from sysfs), only raw
-> values are exposed. The vdd supply is required and enabled before the
-> optional external clock input.
-> 
-> The module is named pcf8591-adc so that it does not conflict with the
-> existing hwmon module, which is marked as deprecated in a following
-> patch.
-> 
-> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
-> ---
+Dear Maintainers,
 
-I think this is ready for applying.
+Please consider this two-patch series for inclusion in the MFD tree
+following Devicetree review.
 
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
+The Volla Phone and Volla Phone X use the MT6370 to drive the rear
+camera flash. Neither board has LEDs connected to the separate
+indicator outputs. Omitting the indicator node causes both device
+trees to fail validation. At boot, the MFD core also registers an
+indicator device without any LED outputs, causing the RGB driver to
+fail with -EINVAL.
 
--- 
-Kind regards,
-Joshua Crofts
+The first patch makes the indicator node optional. The second limits
+registration to boards with an available, compatible child node.
+Neither patch changes how the camera flash is registered.
+
+The MT6370 binding passed dt_binding_check. The missing-indicator
+diagnostic was resolved on both boards. Three unrelated charger
+diagnostics on the Volla Phone remained unchanged. The MFD, RGB and
+flash driver objects built without warnings with W=1 in both built-in
+and modular configurations using Clang on arm64 and GCC on x86-64.
+
+Testing under User-Mode Linux with a simulated I2C adapter reproduced
+the probe failure before the fix. With the patches applied, the RGB
+driver bound successfully when the indicator was present. No indicator
+device was created when the node was absent or disabled. The flash
+driver bound in all three cases.
+
+Earlier testing on the Volla Phone confirmed that the rear flash
+remained available with the same driver change in a downstream kernel.
+Testing with indicator LEDs was limited to simulation.
+
+Thank you for your time and consideration.
+
+Yours sincerely,
+Erik Inkinen
+
+Erik Inkinen (2):
+  dt-bindings: mfd: mediatek: Make the MT6370 indicator optional
+  mfd: mt6370: Register the indicator only when described
+
+ .../bindings/mfd/mediatek,mt6370.yaml         |  1 -
+ drivers/mfd/mt6370.c                          | 25 ++++++++++++++-----
+ 2 files changed, 19 insertions(+), 7 deletions(-)
+
+
+base-commit: 5a05cba5d4d4d5cd80e893bc0be7c36e3273c5b9
