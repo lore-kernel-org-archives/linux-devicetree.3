@@ -1,86 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663086;
-	b=kmocWuNAd4EH/ZzOCAMy7gTQbqX9YiKlzDWtb0LYD/vaGB05aIIPSYKg7o8+ezHIVO1H
-	 vP04y8t5BEvgnBkGvIKs4Ck8T7uEWbqoypaHAKusM/beYz3pUhQOgOYIOspkx14nLMSyr
-	 89wsmVBfK2PTudjWGjsQ9G5Exn4IO/QkaK6feE9K5wSNX5GcQW7bkGE4EMH8Oz7tHBdk0
-	 0+Nzcw+ZpKmFaY/Jqxfq6yI+nfSnVKFjEaa9KkEPAwtKsDgjeRbFQfo1pxbSKHfJNtKhi
-	 AEq5xwk4iC38dpZWcRRm40NWG5oY1vtI58b40HtAJTtsZb2M3l2i4n+BUJjlw8Lo6wg==
+	t=1798663546;
+	b=C+I8m9fxqfi/agIz3zc87ypPrNwrg0s5jVfjb5T+2ixjYdXOgjyc8UstZ7I4NzCRapol
+	 dVs4SRWiiAJFmaCwnpT3bPIyDkVo53nzPHDdLpnYMgzcLFuedTiH+IEPy0a+JjsYXiEk3
+	 By/7WLTnU5fhxsyHSy1TK8bCMGJYlzvbOInddqTwCRWcbLhFbHx1YoL3wb+DXLXYHrvow
+	 n2hT6qgCxXm+x3C1Ggt5PqZw3PnMepxNioMF2/mbqhbOBDS5sPeYmh18XES+T1qJqhxxC
+	 tLoSyUUcNuaBLKkc9vWV0Zw/w3F4/PGkagQdn5t7Oop9CD92MySNkWPut8wjtv61PhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663086;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:Date:X-OQ-MSGID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QyvkxIpBVhbaC0ghmdS4jobvkZOBD/2PNe4WprfuizE=;
-	b=W8wORsv7pU7NDTRlt+KIBM7matFasIeYPvE1BoYHuGjieEPoJgFOAEwXKMaU91CmgXoy
-	 uHkLW1W2FQBneSRnqPxnhQ7subAlZwTtZCnLfd+rYtNP9TSoD6jQyHf2J1lbzVKZh7Y66
-	 WVwCMF6kf7oGA3DhMOkYqeHtEVEqvMDFEyqVi6W0Ol0WrqXvBDfFCpsOwbBK92GjPJVzM
-	 ypxk3AoIX68nFJIacODNGzPUBdLc4mWHKSvglWQuKAkM5RAxoqyjnNrhW3TyxkWlnfd/u
-	 7V+0wJV+87fOLlKZqJcVMl7FdeEe/ylsWc5jKHowRL8fENPckMHYMwDEXS6ovsO5J3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663546;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=bllno/+Wlfn2llhmovRp3wOYNdHj5GrBoPXWi7xOZzs=;
+	b=YeqncN9Cu6zCiL4g2RbcpW6qCElz4G47ztLv7d/yw+3wIB1RwK+DLLYG7N4Ki/VUX7Yd
+	 82qtX1txdFH8g4PXEQAxZDZWXOfr26eudWTKr6Bx3U2PGIPFP1XOOKBtsGcEIYpsKEb9O
+	 em6IIpsdWa8E2y1h/LxOvid5tkHnxiB0AJkQNdZvlo5a9YJZjV4DMfr+bPVYYgqe1ilxx
+	 i4CXiwWaD3mYw6dMKb1u2/Ew4HjwrBSpS/qShoFaSChUqN6QTp1s4RaG9W6C566eQlLY7
+	 wn2QcnA7dHhl4gjUkQi0Z8654T50tg7mf3IER8fB8/zsexu0YrpPE4YqPK9dDpQTYJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vip.qq.com;
-	spf=pass smtp.mailfrom=vip.qq.com;
-	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=WyEWCCwW;
-	arc=none smtp.remote-ip=43.163.128.48
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.48])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=szelinsky.de;
+	spf=pass smtp.mailfrom=szelinsky.de;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=aGmXjP0Z;
+	arc=none smtp.remote-ip=85.214.127.56
+Received: from szelinsky.de (szelinsky.de [85.214.127.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F32B606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 20:38:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F32B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E34DA606A684;
+	Wed, 30 Dec 2026 20:45:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E34DA606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=WyEWCCwW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798663082;
-	bh=QyvkxIpBVhbaC0ghmdS4jobvkZOBD/2PNe4WprfuizE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=WyEWCCwWkX1okFuTWZ7XCYg69iIHdMVbRvWTXp58Wbrr3fAb0LIggsGxUr9xw8455
-	 W793qtFA2VfBcIua8LVpXEjCa2cN079ZbaNcDy+vb0oCso4dcLahYjk2TnRWHQ5VMV
-	 Qn96szYdMGiQeKri76vLJvFJZ4RujM5lK4i+sg3I=
-Received: from localhost ([122.4.102.198])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id 97B88C1A; Thu, 31 Dec 2026 04:37:59 +0800
-X-QQ-mid: xmsmtpt1798663079the48vo5p
-Message-ID: <tencent_4EA933621ED3852D8B54ECFB4843B80AD605@qq.com>
-X-QQ-XMAILINFO: NGZp1yYNf7Y+VfVO4Tym1LafWKf/0Hid7O3OPedh9cLXsLbOgl5KijVdGR59kL
-	 fgmU0cNBCGUSQbIQEl2Oj+yo5iAyl5u0Wati4e+F0eGyNH/xi5uPPbZTPMZgZWG+s85v75vBD4XP
-	 +inIMzfVtY/ijC1EIPFn3MxNqOCAon8YGWkB/OChFWqtQLP9w/dGc49Ci+6It7nf5zY2yVmtXESh
-	 uhKJOpUbu3N+sJxCPLj1GROHIAue3UHrzAnX62kJ/ReZ2O0bvNzq/333WdSRv11g/0VTFp521qyM
-	 ITnirKZoK1OeKeuUk/80BzVHAIET6AJENKIabFXKRt667blXIJDDi4YXz3SvetU+zRbipVWft0K6
-	 eaMUc+N12JVg/jDyvgxzFoUizEZHxa2Syzy9Mn0BOw//FeMsyqCkgla7C9kpvud8Tgm48iVYSXqX
-	 rKTBhliNzuL2zTsEImdG7Wj8Hr+j94NhUJnRgvBtClDeOzydMeq9uas+djs368JkpBxn7Xhnm+EH
-	 kqqqBj57RKJ4REDWV5mFewVG2OhLbUIk0hiV/ziQJzcGqZ4pgNI6o/TREwvHT1eZXYlMRZGgsMzg
-	 ADAHmWeFR0opetPwQUvbFIHZFEKsxN/o37vvg3XoZiAgkBQkDKk7kCKwzy6+nPgmQKDsVofrdJrs
-	 eTET5rjRulFZtf/g7YNxt5k2wyR2mX3h6kK9q++KhsPLS+NhnwtgFdGjg2UGEKLP104bICV8WxM0
-	 hqv4v74r4bPG4ZGX2TiQ+7PrChfxK5qT5I+6VQoUM4WzrCPEzojWZXh7QjCTJ0qED3EEPARoXIFI
-	 yPFOwyU2JR6yBkj+N2TC96+I1yFCFMQY6i9ZhkpUl5FKZU0JZZ2FrJ9dchQFg58wkk41okF+OSQw
-	 Zz5AGw6LhMDtUNLt6vY089m8A1P0Rxm2+B/q8hBhf43kOPat08hIw2YYP91pdZUeHnA13VoeiRV2
-	 R5+SIrjSKqVga8Lmmq6Umdo2wOrFVw1Jvpgrzk1axqa7X1efGI892biSBRi1NrB5v8bj/DuRdwhb
-	 aHyLFJ7VCc4hbZl89ZHpcnUbOS/hK+HQS3ostc/xNojTXWIg2r3ZgDs7bMrwwUfN4bPOkgAvTiwP
-	 CGGmKtCBPJGHJOlfAiKsQFMgP27sSUWT/Pu7Yq
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-Sender: pnut@vip.qq.com
-Date: Thu, 31 Dec 2026 04:37:59 +0800
-X-OQ-MSGID: <f9acf70b9f626a5aa75eed72d19d3c63@vip.qq.com>
-From: Ruiqi Liu <Pnut@vip.qq.com>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>
-Cc: Rob Herring <robh@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Andy Yan <andyshrk@163.com>,
- devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org,
- sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v3 4/5] arm64: dts: rockchip: Enable USB-C sink role on Cool Pi CM5 GenBook
-In-Reply-To: <tencent_CE727716CC93B94C65F98B991DB90A1BC00A@qq.com>
-References: <20261226-b4-coolpi-genbook-dts-v3-0-b3988bb49215@vip.qq.com>
- <20261226-b4-coolpi-genbook-dts-v3-4-b3988bb49215@vip.qq.com>
- <sashiko-outbox-288658@kernel.org>
- <tencent_CE727716CC93B94C65F98B991DB90A1BC00A@qq.com>
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=aGmXjP0Z
+Received: from localhost (localhost [127.0.0.1])
+	by szelinsky.de (Postfix) with ESMTP id 218CFE831F1;
+	Wed, 30 Dec 2026 21:45:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
+	s=mail; t=1798663543;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bllno/+Wlfn2llhmovRp3wOYNdHj5GrBoPXWi7xOZzs=;
+	b=aGmXjP0ZM0AjE9vHhUGo24rTwgYmFbmciBRvAyeNLKq40vVsSy2Ga1Ci+6zuGDPRdxfEs0
+	1JpeKMga2xpoDhVABkIs0WcRT1PRu+e2bmYZ+bbySLFo/nJyS29CBiFHCWPs3PwWZpY0X6
+	dioSfsUuNHZ28BMTkZYWMZ4/fzbQAUUlV0YxmnIl3+9q5S04JwnM+k+RIBqkosaGQy6bx2
+	rGk1m2TVf/jyI6z9vTjT2IW+PBvCaYdlSndYL51bww6t4mi29KLN27w32XndNPSWaiQc5W
+	zbiNzH1r7QVUJFHw7PuFUYWRzrH2s/zEtDbidbq1nmwYhA+livjatgI8fVafBQ==
+X-Virus-Scanned: Debian amavis at szelinsky.de
+Received: from szelinsky.de ([127.0.0.1])
+ by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
+ id ZCW7UNOTpL6A; Wed, 30 Dec 2026 21:45:43 +0100 (CET)
+Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
+	by szelinsky.de (Postfix) with ESMTPSA;
+	Wed, 30 Dec 2026 21:45:42 +0100 (CET)
+From: Carlo Szelinsky <github@szelinsky.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Lee Jones <lee@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Manuel Stocker <mensi@mensi.ch>,
+	Bevan Weiss <bevan.weiss@gmail.com>,
+	Markus Stockhausen <markus.stockhausen@gmx.de>,
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	mfd@lists.linux.dev,
+	linux-watchdog@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 4/5] watchdog: Add Hasivo switch management MCU watchdog
+Date: Wed, 30 Dec 2026 21:45:35 +0100
+Message-ID: <20261230204535.1926399-1-github@szelinsky.de>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-293278@kernel.org>
+References: <sashiko-outbox-293278@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,40 +87,22 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Krzysztof, Heiko,
+On Wed, 30 Dec 2026 20:12:02 +0000, sashiko-bot@kernel.org wrote:
+> - [Medium] watchdog: hasivo_mcu_wdt leaves min_timeout unset allowing
+>   timeout 0
 
-Quick correction on my previous reply regarding pd-revision for
-patch 4/5: I borrowed the 01 02 version bytes in that earlier proposal
-from a board with a different controller.
+Right. I could reproduce it in QEMU: after WDIOC_SETTIMEOUT with 0,
+the core stops pinging and the MCU would reset the board. Will fix in
+v2 by setting min_timeout to 1.
 
-Page 12 of the Hynetek HUSB311 datasheet, Rev. 2.2 [1], lists these
-read-only defaults for USBPD_REV_VER:
+> - [Medium] watchdog: hasivo_mcu_wdt_start() leaves MCU armed on ping
+>   failure
 
-  0x08  USBPD_VER  0x11   Version 1.1
-  0x09  USBPD_REV  0x20   Revision 2.0
+Right, also reproduced: after a magic close, opening the device again
+with a failing ping leaves the MCU armed while the core treats it as
+stopped. Will fix in v2: when start() fails, it disarms the MCU again,
+unless nowayout is set.
 
-In the binding's byte order that gives:
-
-  pd-revision = /bits/ 8 <0x02 0x00 0x01 0x01>;
-
-The GenBook V20 schematic lists HUSB311/FUSB302BMPX at U41. I have not
-verified the fitted part against the production BOM or read those
-registers directly on this board, so the datasheet defaults alone
-cannot confirm the compliance level of the assembled port.
-
-There is also a separate display bug in tcpm.c (minor is placed in the
-low nibble while the Type-C/PD class code displays the high nibble), so
-a local sysfs version of 1.0 cannot settle this either.
-
-Would you prefer 02 00 01 01 based on the documented HUSB311 defaults,
-or 02 00 00 00 to leave the version unspecified pending board-vendor
-confirmation? I will wait for your guidance before preparing v4.
-
-[1] https://www.hynetek.com/uploadfiles/site/219/news/d40a93a7-ce16-42d4-bee6-8e782a1fb480.pdf#page=12
-
-Thanks,
-Ruiqi
-
+Carlo
