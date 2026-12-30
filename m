@@ -1,51 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798626205;
-	b=UvAnNZOd1WRPepfQnG1kpet6tgZ09b3bRp1K6SlaqHDPuTw1ITivsw10Q7/XlcQPK2aU
-	 adCk20VeNLZtJNqe2KBuSpR3Ka4i98/0KeQgIxYSs1YmqshV1FGP/Hu3L8W0mo/fIOaJC
-	 2PGBv9Fammz1F7Q4ITE96xcr77n4x9cfLcO0Ox32Q9ky2+stqKbhXMtsp9hIz5RzzVYne
-	 Sz/4knmowZtgE90pM4DyrqXDHmDz75jYlZQEARDv3oLjqcxa7AvYS8T7bHvSnN/cTYCv/
-	 tK0qksYtoqriCzmJBZaUD/wHg4xE5J8lEvGQVmnzQl5yOZfBb1iEr9+MZUvs6yG1pfg==
+	t=1798626210;
+	b=eLzcxweGHcIrbZ0zRc1AQY3ZT60lsxGfIuXPEOpCimSXJtCVwWptW9wMp3H2dOrDJHIV
+	 s8OR2O7RXx9NZX5BbSHupQiDL+cg3gkc6keidQFqfrZostoqtp8T9PYer0cnO2erXNwTq
+	 EZlpvfY3XtkBB/ulhnHq/eT4S7RAZDCE5Hs8qMvtoy9WGf+blL2PbYJ7sxINOocSCu5mD
+	 69HNPgb3WYH9UGET7YJjRGvld+zYQp2AvQkfPlZSFZDYf7e2dXvruIGlANgk2RvAglvSj
+	 Cl5lwJCA8Oj9JV9xcR6sQOC5LJWwT+MW0TFvefZ5FeQGgCpFverxa/aaAG6GcRYPR+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798626205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798626210;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=n5kxYTE+d+25hOQlQZQgyqhaFmzZ6U8xST+7rQYcMuU=;
-	b=y+SOaRdHBMMcGMJSOid4kQ5pSnxsuK9oorxXzHhzLPxmsCcKsKpdG0ZuMnI/wKYTfzXQ
-	 GhcpqwRZRZxjk6mSIZ9pjRonf+eOd4babkzh5s5845WQXLjMG6n/5NY9sVk962eKaYiz6
-	 9pzQ5Sc5LOLlyghTyPuHZocQ6sA3urTl3CUwQgJPSw1ARyVVD1VWXVB4LlBnvEuS/7Uh5
-	 i05iT13tFUE/g4v2InBpVytkSJYpY5x/LZ+5PwrL4svUIvcMQfuGqyWda8ataqoOQYlak
-	 +VgyF/QBdtcsNzTvFLvH+eNZI8OReDuSuQMQgsvrcqvwYnotLTDr5VplI8xYVnGRi7g==
+	bh=unHAvpjaedilk+WKFGDz6I0jf/7waoliWqWv31NAZ2U=;
+	b=fRW4K6eODCVnPkmSteK7UIVFb/UrMktZVbaHfBnuI48mEapVeNiQa5FF+zzDp4THMN+w
+	 EEOOU5H60anLg3D0eeRrcONg8qmPq9JSeGzDzcRqCcl30x2/o7KfhKE2+vY8sQ6SceYGV
+	 Wa5JZzYU9CyuJJ81Xe769oHodSKBCTRX8LqaXjHl2pSaPnMUPkWMlV6LJv1cA8o6fIURx
+	 Np86fUNlWxH7vAPWn2WnGPvZBCkSY/aEM63OxXGezVBrArw1b5hN49uxM/+o2bYMN/p20
+	 mh5GxT2xKW2qAoct6lN1IQTEsk+sartUC9HfVcUAtHWQYu3VekhKPRBv5DHeA9GqtLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=radxa.com;
 	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.254.200.128
-Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
+	arc=none smtp.remote-ip=52.59.177.22
+Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D965B606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 10:23:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D965B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F47606A31F
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 10:23:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F47606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip3t1798626186td39aec00
-X-QQ-Originating-IP: 2MTSkyP0f8hh72PwTlXSiZKKrEqNeAb/YAzK7Ta0NY0=
+X-QQ-mid: zesmtpip3t1798626197t3a24defd
+X-QQ-Originating-IP: Kn90sW5CPGf5p3kEIZOoUS4o6zC9qKtNfuz/hJzRMkE=
 Received: from [192.168.30.32] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 30 Dec 2026 18:22:58 +0800 (CST)
+	id ; Wed, 30 Dec 2026 18:23:14 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 2635535058650642086
+X-BIZMAIL-ID: 4642247079065586884
 EX-QQ-RecipientCnt: 25
 From: Xilin Wu <sophon@radxa.com>
-Subject: [PATCH 0/5] arm64: dts: qcom: Add support for Radxa DragonStation
- 6
-Date: Wed, 30 Dec 2026 18:22:53 +0800
-Message-Id: <20261230-b4-ps786-dts-v1-0-75d7b44a4204@radxa.com>
+Date: Wed, 30 Dec 2026 18:22:56 +0800
+Subject: [PATCH 3/5] arm64: dts: qcom: add the Radxa rCore-Q8280 module
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -57,12 +55,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WOy07DMBBFfyXymkG24/gRIcR/oC7s8ZgakUfjJ
- ESq+u+kLWLBBrE80p1z5swKTZkKa6szm2jNJQ/9DuKhYnj0/RtBjjszyaUWsuYQFIzFWA1xLqB
- IKsWTJZ0C20/GiVLebrrXw53LEt4J56vjezHRadk7833GOirF3zpt9fSTKWil5dsII2aC0+6FV
- QAHK5MPOrgkrX6ZfNz8Iw7d81X9hyh9+HmmHuIn1rBKECBdUugsJRTqfy6/xDyMEY7kx+tfAry
- WHFNoDJr0yxV8Idihy3NbmRQMF6StRi9r12AQTntlai2Mcq5pTOTUaGSHy+ULtgrd2p0BAAA=
-X-Change-ID: 20261230-b4-ps786-dts-4e2440f8e6fb
+Message-Id: <20261230-b4-ps786-dts-v1-3-75d7b44a4204@radxa.com>
+References: <20261230-b4-ps786-dts-v1-0-75d7b44a4204@radxa.com>
+In-Reply-To: <20261230-b4-ps786-dts-v1-0-75d7b44a4204@radxa.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -80,95 +75,783 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
  Songjun Li <lisongjun@radxa.com>, Stephen Chen <stephen@radxa.com>, 
  dragon@radxa.com, Xilin Wu <sophon@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3039; i=sophon@radxa.com;
- h=from:subject:message-id; bh=vF6OQOBoNwIm7cNGwLTQ6m+5eNnnYc5ZkxJwEAFIXs8=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNkmt5seXDwudXnZ6cXcscc5DavnTrt3ZrnMT/ZEc9m67
- dP4LZtrOkpZGMS4GGTFFFkU4hnmslfmXnsqVqoHM4eVCWQIAxenAEzkiAQjw+c0Aa+5q6SN3unw
- ZRrKvkxdqJz54/7E24kHLAQ57d+XMDL8T5RZIHWpa1bXd/efmybmOwSVid3xyspdv/aTnZxS0xk
- vPgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=18402; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=lLWZp7Sj6OOP0Z7D77BCN4sXGnWWvgKmvwNuCWbVQRA=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNkmt9s/LD+UwDhV85F/7ZmXJhf+TZMWyL1bfvix/vLJ9
+ w4aT5ld11HKwiDGxSArpsiiEM8wl70y99pTsVI9mDmsTCBDGLg4BWAiizMYGbYfeXxOQ1pU5k+F
+ y1Sh1xYOTJIXWUInZNcuvLrxkol01DtGhuWsT60atBfflVFp45a1KI2ayewV9iH65M0TTcWrL3y
+ 8yggA
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: Nh43UXexc6D5k14IAFZyW2aGJif8dF1o+iBND30oi+64AzB7xhOTtc6R
-	hCbaQTdl3xblKRED2tF8NRrm58kCVjuPU/gM/HZw8dd96vdluLy0Dia02nyfluTjmNwJzz/
-	KgqfJkNjyWoQGehFpviKD0KWtHsJgLp9jvEfPSYL3NkIfPYNXkw2QebxiEKWapD3g6BQYds
-	pAMaysmp5mRgqb9N5UC89TWLDCSYPsnxlYzvbYBcdTQqdC08b4EhYWov4nrmEYFvymkQT9r
-	zVxIQ51KtjRDZYq0YMs9NIs8alQVzJcfZS1DNPO93uWgiX+rgCMiSD++8oDqXhU9a7PiKV5
-	NoGmFfmnpHXXqGAD6yJhSW4peXyEUhHLQOIXidZJwNrfd7gaYyKIqoRqz3NbtQdIZs0Dbud
-	C//4oXeVRWm8B0F7pYvb0lRjZTTtzhKTbNFIOEvqLnJ4T2hhPGA2A0yMIzSe23Rp1Pq5dqd
-	fqKlO+Lj+aeVC5OzGjGEMV3bHep0ynyY3SfIUMZzPQphtuWMJhG5h1q1LLqJZjYpT5m56PF
-	uh9aljO3ix6Ixv57RQiehRMGYlq/cXiv5BCsgyzdElY7ULcS6+YI9Ik+VTiXB5DfDXHOqpN
-	q6do9pkR6oQggsy6HNUlMknkliBg8dEi7fT7MfZ0KalwLLACVrMLweBJD/hgjU368dIPj7S
-	giMiHNUUUn0qNpGxwKJc24J3tz4LNX2l11bkPvk6PPGpbRoP+Uwh38NRqGy5lPDIA/9waPf
-	t6XFTNAU7U1lB7do8H0ypSQrwJ8dIdunlk/u86nTpc0Dqb7YwSJOfxK7lpSOCAL9FUJFTRj
-	nwey95aa3dDGMCMA1+t0qOW4va5Byt9q4uTkC8GhD15G7n4Be6u62R6zFkt5XWeGfDY3oU6
-	a+zZ8xV1Xvy7hZr2dDNXl7+ZpF2sE+JVjMVsrV8sGyjWnBchGGsdb41rsF1hqQm1MPs88pF
-	Z0mWTSWZ/UBAuFw+cpLDnO7ifSF5QxC18TpetHmzHocSQ2mzAd8/KjKDP+xS3lMkpnGIETd
-	YKPBa2oh+Z+1RqKwsHQz1uFqqWm8s1kMV9CF9JMQG+/F6XmSzZNKNLYETHqB6eLTw8EvY37
-	J2kisOdmjvv
+X-QQ-XMAILINFO: OJvPoNpK6EipQ07k1JRzSuvSEoGY8jv2f819XWrqUuDWrcUZG4UrvrTo
+	txKcgXJcHCYP3MxA84uw0V4ZuP7tZvWaxoIxQ1DuDEXeihJ+vqmILwoJCMP9Z/67qjObxdV
+	LGwMuPC/7qUKyf5NEeEV8aoC0QfiSv50QO/Try6GNjL8amATCzy9uZCsQl43VgraWjdQlvU
+	J3Jq6sdtj5Un3g82rp4DYRHkIch/rS7mNoWU2yFeECTc0/vYGbL8eqa5p27LJfrNDBWY5Uj
+	rU1+m6MfikAQNv4yo+AoYeJrIqve3UWqMu4KRLVgTzV8CKh0eTpWhE9oW26tZYMnpA2vSQI
+	d5od7ray9C6iz8xZfireq8XgHIuzFwdboeADsHEdEe5t5g/1RnE7oqWX8Hhax9pJ/6JNbcP
+	5LRibdk8xcz2W6/UlwXm8HekHljds2rkBeW8XSFPxW9PQzQB/MepXkk+k7yZoPRqlyHM1IN
+	aK38ARt3TJ9K4CayeRhYlXvogWF7jFSbgDBC2zT6IcC0MPIfj5hm51QNRuqVhRtSA6i6XQx
+	mlrUDffsOA0jW95VkSEXFy0u/Ox9j2NmbFeJ/dxSNNrBq913DOARccOjqr6S9SFO2PaH0Xs
+	s04SfS37EbYhjYiI3ikRPXIyJIt4+UDVjqvRyMNl9fkfR/0ULcgvD40ibBY1shBJQ3436cE
+	MFgiZiCYC6fj5Noloj56VSCoN8l/5/2+V+5av28127ZoHoBd06QfKA4C/rirDHZCBECJziY
+	R4xU0dllIuFDQDh8NOE7blIyoS7sKuFaPaKIur3Ll+FqiasTll4CZI7SmuJm00M4FTSBEdy
+	/9j2Xz10TECAitXDVdUiLO4x5dbZdvB+BnmiF829WCZ9GkT/peImGND6w6HPE9ADZ9KtFTe
+	f8Tam5ySIGLA2Bc6YLsSs+hO5IixqkMgRSG7/kqiThVSixKqlyWWwAAGIXa2H9xyKfrwhsg
+	cSsZki8djvQIOg5RsBPPUHVTOqb74/tNWW8gptvSlbqON9JBURMy9Td8IcLU4qA393VQWpw
+	fGmEXhzmjlruP6f+fO5KoM3MuYbDCNb02bLLnkQrg8EAcdnM7aRegU4PMkWEp6lyrupiB/G
+	w==
 X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
 X-QQ-RECHKSPAM: 0
 
-The Radxa DragonStation 6 (PS786) [1] is an all-flash NAS designed
-for network storage and local AI workloads. It has six M.2 slots for
-NVMe SSDs and two 10GbE ports.
+From: Songjun Li <lisongjun@radxa.com>
 
-The system combines an SC8280XP-based rCore-Q8280 module (RM782) [2]
-with the RC786 carrier. This series describes them separately so other
-carriers can reuse the module description.
+The Radxa rCore-Q8280 (RM782) is an SC8280XP system-on-module.
+Describe the PMIC supplies, debug UART, EEPROM, thermistors, GPU
+and remote processors shared by its carrier boards.
 
-Two TC9563 PCIe switches provide four of the six M.2 slots. This
-series uses the existing PCIe switch support. The integrated dual 10GbE
-Ethernet controllers are outside its scope.
-
-The CH7218A on the HDMI path needs power for HPD before the first
-modeset. The bridge change can go through the DRM tree independently.
-The QSEECOM entry enables EFI variable access on the module.
-
-The DTS patches depend on the SC8280XP PCIe QREF series [3], the USB
-controller conversion [4] and the Audio PD remote heap reservation [5].
-
-With a monitor connected at boot, next-20261229 also needs the MSM
-DisplayPort fix [6] to read the EDID. With that fix, HDMI ran at
-3840x2160 at 60 Hz and recovered across DPMS off/on cycles.
-
-[1] https://radxa.com/blog/DragonStation-and-DragonBay-AI-NAS-Systems/
-[2] https://radxa.com/products/rcore/rcore-q8280
-[3] https://lore.kernel.org/r/20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com
-[4] https://lore.kernel.org/r/20261230-sc8280xp-flatten-dwc3-v2-1-29f4c98efc14@radxa.com
-[5] https://lore.kernel.org/r/20261230-sc8280xp-audiopd-heap-v1-1-a620cfb57c7f@radxa.com
-[6] https://lore.kernel.org/r/20261210-msm-dp-prebootfix-v1-1-e41513b19782@oss.qualcomm.com
-
+Signed-off-by: Songjun Li <lisongjun@radxa.com>
+Co-developed-by: Stephen Chen <stephen@radxa.com>
+Signed-off-by: Stephen Chen <stephen@radxa.com>
+Co-developed-by: Xilin Wu <sophon@radxa.com>
+Signed-off-by: Xilin Wu <sophon@radxa.com>
 ---
-Songjun Li (2):
-      arm64: dts: qcom: add the Radxa rCore-Q8280 module
-      arm64: dts: qcom: add Radxa DragonStation 6
+ .../boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi  | 725 +++++++++++++++++++++
+ 1 file changed, 725 insertions(+)
 
-Xilin Wu (3):
-      dt-bindings: arm: qcom: add Radxa DragonStation 6
-      drm/bridge: simple-bridge: keep CH7218A powered for HPD
-      firmware: qcom: scm: Allow QSEECOM on Radxa rCore-Q8280
+diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi
+new file mode 100644
+index 000000000000..04d1e14f70c3
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi
+@@ -0,0 +1,725 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) 2026 Radxa Computer (Shenzhen) Co., Ltd.
++ */
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/leds/common.h>
++#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
++
++#include "sc8280xp.dtsi"
++#include "sc8280xp-pmics.dtsi"
++
++/delete-node/ &pil_video_mem;
++/delete-node/ &pil_nsp1_mem;
++/delete-node/ &remoteproc_nsp1;
++
++/ {
++	aliases {
++		i2c12 = &i2c12;
++		serial0 = &uart17;
++	};
++
++	gpio-leds {
++		compatible = "gpio-leds";
++		pinctrl-0 = <&user_led>;
++		pinctrl-names = "default";
++
++		user-led {
++			label = "som::blue:status";
++			color = <LED_COLOR_ID_BLUE>;
++			function = LED_FUNCTION_STATUS;
++			gpios = <&tlmm 4 GPIO_ACTIVE_HIGH>;
++			linux,default-trigger = "heartbeat";
++		};
++	};
++
++	vph_pwr: regulator-vph-pwr {
++		compatible = "regulator-fixed";
++		regulator-name = "vph_pwr";
++		regulator-min-microvolt = <4200000>;
++		regulator-max-microvolt = <4200000>;
++		regulator-always-on;
++	};
++
++	reserved-memory {
++		linux,cma {
++			compatible = "shared-dma-pool";
++			size = <0x0 0x8000000>;
++			reusable;
++			linux,cma-default;
++		};
++
++		pil_video_mem: video-region@8c600000 {
++			reg = <0 0x8c600000 0 0x700000>;
++			no-map;
++		};
++	};
++
++	thermal-zones {
++		eeprom-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 2>;
++		};
++
++		led-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 6>;
++		};
++
++		left-edge-2-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 7>;
++		};
++
++		left-edge-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 5>;
++		};
++
++		pmc8280c-thermal {
++			cooling-maps {
++				map0 {
++					trip = <&pmc8280c_alert1>;
++					/* Throttle X1C cores to 2496MHz at 105C */
++					cooling-device = <&cpu4 5 5>,
++							 <&cpu5 5 5>,
++							 <&cpu6 5 5>,
++							 <&cpu7 5 5>;
++				};
++			};
++
++			trips {
++				pmc8280c_alert0: trip0 {
++					temperature = <95000>;
++					hysteresis = <0>;
++					type = "passive";
++				};
++
++				pmc8280c_alert1: trip1 {
++					temperature = <105000>;
++					hysteresis = <0>;
++					type = "passive";
++				};
++			};
++		};
++
++		smb2351-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 3>;
++		};
++
++		top-left-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 0>;
++		};
++
++		top-right-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 1>;
++		};
++	};
++};
++
++&apps_rsc {
++	regulators-0 {
++		compatible = "qcom,pm8350-rpmh-regulators";
++		qcom,pmic-id = "b";
++		vdd-l1-l4-supply = <&vreg_s12b>;
++		vdd-l2-l7-supply = <&vreg_bob>;
++		vdd-l3-l5-supply = <&vreg_s11b>;
++		vdd-l6-l9-l10-supply = <&vreg_s12b>;
++		vdd-l8-supply = <&vreg_s12b>;
++
++		vreg_l1b: ldo1 {
++			regulator-name = "vreg_l1b";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3b: ldo3 {
++			regulator-name = "vreg_l3b";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-boot-on;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l4b: ldo4 {
++			regulator-name = "vreg_l4b";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l6b: ldo6 {
++			regulator-name = "vreg_l6b";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <880000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-boot-on;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s10b: smps10 {
++			regulator-name = "vreg_s10b";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++			regulator-always-on;
++		};
++
++		vreg_s11b: smps11 {
++			regulator-name = "vreg_s11b";
++			regulator-min-microvolt = <1272000>;
++			regulator-max-microvolt = <1272000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++		};
++
++		vreg_s12b: smps12 {
++			regulator-name = "vreg_s12b";
++			regulator-min-microvolt = <984000>;
++			regulator-max-microvolt = <984000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++		};
++	};
++
++	regulators-1 {
++		compatible = "qcom,pm8350c-rpmh-regulators";
++		qcom,pmic-id = "c";
++		vdd-bob-supply = <&vph_pwr>;
++		vdd-l1-l12-supply = <&vreg_s1c>;
++		vdd-l2-l8-supply = <&vreg_s1c>;
++		vdd-l3-l4-l5-l7-l13-supply = <&vreg_bob>;
++		vdd-l6-l9-l11-supply = <&vreg_bob>;
++		vdd-l10-supply = <&vreg_s11b>;
++
++		vreg_bob: bob {
++			regulator-name = "vreg_bob";
++			regulator-min-microvolt = <3008000>;
++			regulator-max-microvolt = <3960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++			regulator-always-on;
++		};
++
++		vreg_l1c: ldo1 {
++			regulator-name = "vreg_l1c";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l6c: ldo6 {
++			regulator-name = "vreg_l6c";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <2960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l8c: ldo8 {
++			regulator-name = "vreg_l8c";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l9c: ldo9 {
++			regulator-name = "vreg_l9c";
++			regulator-min-microvolt = <2960000>;
++			regulator-max-microvolt = <2960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l12c: ldo12 {
++			regulator-name = "vreg_l12c";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l13c: ldo13 {
++			regulator-name = "vreg_l13c";
++			regulator-min-microvolt = <3072000>;
++			regulator-max-microvolt = <3072000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s1c: smps1 {
++			regulator-name = "vreg_s1c";
++			regulator-min-microvolt = <1888000>;
++			regulator-max-microvolt = <1888000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++		};
++	};
++
++	regulators-2 {
++		compatible = "qcom,pm8350-rpmh-regulators";
++		qcom,pmic-id = "d";
++		vdd-l1-l4-supply = <&vreg_s11b>;
++		vdd-l2-l7-supply = <&vreg_bob>;
++		vdd-l3-l5-supply = <&vreg_s11b>;
++		vdd-l6-l9-l10-supply = <&vreg_s12b>;
++		vdd-l8-supply = <&vreg_s12b>;
++
++		vreg_l2d: ldo2 {
++			regulator-name = "vreg_l2d";
++			regulator-min-microvolt = <3072000>;
++			regulator-max-microvolt = <3072000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3d: ldo3 {
++			regulator-name = "vreg_l3d";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			/*
++			 * Also feeds VDDPX_9. In LPM the OCP limit is only 60-90 mA
++			 * and it trips during suspend, which resets the board.
++			 */
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l4d: ldo4 {
++			regulator-name = "vreg_l4d";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l6d: ldo6 {
++			regulator-name = "vreg_l6d";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <880000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l7d: ldo7 {
++			regulator-name = "vreg_l7d";
++			regulator-min-microvolt = <3072000>;
++			regulator-max-microvolt = <3072000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l8d: ldo8 {
++			regulator-name = "vreg_l8d";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l9d: ldo9 {
++			regulator-name = "vreg_l9d";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++			/*
++			 * Left on by the firmware for the PCIe PHY QREF and the USB0
++			 * PHYs. Turning it off when a deferred PCIe PHY drops the only
++			 * vote hangs the SoC, so keep it on.
++			 */
++			regulator-always-on;
++		};
++
++		vreg_l10d: ldo10 {
++			regulator-name = "vreg_l10d";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++};
++
++&dispcc0 {
++	status = "okay";
++};
++
++&gpi_dma0 {
++	dma-channel-mask = <0x3f>;
++	status = "okay";
++};
++
++&gpi_dma1 {
++	dma-channel-mask = <0x3f>;
++	status = "okay";
++};
++
++&gpi_dma2 {
++	dma-channel-mask = <0x3f>;
++	status = "okay";
++};
++
++&gpu {
++	status = "okay";
++};
++
++&gpu_zap_shader {
++	/* Reuse firmware from x13s as the SoC is unfused */
++	firmware-name = "qcom/sc8280xp/LENOVO/21BX/qcdxkmsuc8280.mbn";
++};
++
++&i2c12 {
++	clock-frequency = <400000>;
++	pinctrl-0 = <&qup_i2c12_data_clk>;
++	pinctrl-names = "default";
++	status = "okay";
++
++	eeprom@50 {
++		compatible = "belling,bl24c16f", "atmel,24c16";
++		reg = <0x50>;
++		pagesize = <16>;
++		vcc-supply = <&vreg_s10b>;
++		wp-gpios = <&tlmm 3 GPIO_ACTIVE_LOW>;
++		read-only;
++
++		nvmem-layout {
++			compatible = "fixed-layout";
++			#address-cells = <1>;
++			#size-cells = <1>;
++
++			mac_addr0: mac-address@9e {
++				reg = <0x9e 0x6>;
++			};
++
++			mac_addr1: mac-address@a4 {
++				reg = <0xa4 0x6>;
++			};
++		};
++	};
++};
++
++&iris {
++	firmware-name = "qcom/vpu/vpu20_p4_gen2_s6.mbn";
++	memory-region = <&pil_video_mem>;
++};
++
++&lpass_tlmm {
++	status = "okay";
++};
++
++&mdss0_dp2_phy {
++	vdda-phy-supply = <&vreg_l3b>;
++	vdda-pll-supply = <&vreg_l6b>;
++};
++
++&pcie2a_phy {
++	vdda-phy-supply = <&vreg_l6d>;
++	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
++};
++
++&pcie2b_phy {
++	vdda-phy-supply = <&vreg_l6d>;
++	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
++};
++
++&pcie3a_phy {
++	vdda-phy-supply = <&vreg_l6d>;
++	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
++};
++
++&pcie3b_phy {
++	vdda-phy-supply = <&vreg_l6d>;
++	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
++};
++
++&pcie4_phy {
++	vdda-phy-supply = <&vreg_l6d>;
++	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
++};
++
++&pmk8280_adc_tm {
++	status = "okay";
++
++	sys-therm@0 {
++		reg = <0>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM1_100K_PU(1)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@1 {
++		reg = <1>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM2_100K_PU(1)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@2 {
++		reg = <2>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM3_100K_PU(1)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@3 {
++		reg = <3>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM4_100K_PU(1)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@5 {
++		reg = <5>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM2_100K_PU(3)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@6 {
++		reg = <6>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM3_100K_PU(3)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@7 {
++		reg = <7>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM4_100K_PU(3)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++};
++
++&pmk8280_pon_pwrkey {
++	status = "okay";
++};
++
++&pmk8280_rtc {
++	qcom,uefi-rtc-info;
++};
++
++&pmk8280_vadc {
++	channel@144 {
++		reg = <PM8350_ADC7_AMUX_THM1_100K_PU(1)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm1";
++	};
++
++	channel@145 {
++		reg = <PM8350_ADC7_AMUX_THM2_100K_PU(1)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm2";
++	};
++
++	channel@146 {
++		reg = <PM8350_ADC7_AMUX_THM3_100K_PU(1)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm3";
++	};
++
++	channel@147 {
++		reg = <PM8350_ADC7_AMUX_THM4_100K_PU(1)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm4";
++	};
++
++	channel@345 {
++		reg = <PM8350_ADC7_AMUX_THM2_100K_PU(3)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm6";
++	};
++
++	channel@346 {
++		reg = <PM8350_ADC7_AMUX_THM3_100K_PU(3)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm7";
++	};
++
++	channel@347 {
++		reg = <PM8350_ADC7_AMUX_THM4_100K_PU(3)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm8";
++	};
++};
++
++&qup0 {
++	firmware-name = "qcom/sc8280xp/qupv3fw.elf";
++	status = "okay";
++};
++
++&qup1 {
++	firmware-name = "qcom/sc8280xp/qupv3fw.elf";
++	status = "okay";
++};
++
++&qup2 {
++	firmware-name = "qcom/sc8280xp/qupv3fw.elf";
++	status = "okay";
++};
++
++&qup_i2c12_data_clk {
++	drive-strength = <2>;
++	bias-disable;
++};
++
++&remoteproc_adsp {
++	/* Radxa rCore-Q8280 currently reuses the validated Dragon Q8B ADSP firmware. */
++	firmware-name = "qcom/sc8280xp/radxa/dragon-q8b/qcadsp8280.mbn";
++	status = "okay";
++};
++
++&remoteproc_nsp0 {
++	firmware-name = "qcom/sc8280xp/qccdsp8280.mbn";
++	status = "okay";
++};
++
++&rxmacro {
++	status = "okay";
++};
++
++&tlmm {
++	gpio-reserved-ranges = <74 6>, /* QSPI Flash */
++			       <125 5>; /* SPI (TPM) */
++
++	user_led: user-led-state {
++		pins = "gpio4";
++		function = "gpio";
++		bias-pull-up;
++	};
++};
++
++&uart17 {
++	compatible = "qcom,geni-debug-uart";
++	status = "okay";
++};
++
++&ufs_mem_phy {
++	vdda-phy-supply = <&vreg_l6b>;
++	vdda-pll-supply = <&vreg_l3b>;
++};
++
++&usb_0 {
++	dr_mode = "otg";
++	usb-role-switch;
++};
++
++&usb_0_hsphy {
++	vdda-pll-supply = <&vreg_l9d>;
++	vdda18-supply = <&vreg_l1c>;
++	vdda33-supply = <&vreg_l7d>;
++};
++
++&usb_0_qmpphy {
++	vdda-phy-supply = <&vreg_l9d>;
++	vdda-pll-supply = <&vreg_l4d>;
++};
++
++&usb_1 {
++	dr_mode = "otg";
++	usb-role-switch;
++};
++
++&usb_1_hsphy {
++	vdda-pll-supply = <&vreg_l4b>;
++	vdda18-supply = <&vreg_l1c>;
++	vdda33-supply = <&vreg_l13c>;
++};
++
++&usb_1_qmpphy {
++	vdda-phy-supply = <&vreg_l4b>;
++	vdda-pll-supply = <&vreg_l3b>;
++};
++
++&usb_2_hsphy0 {
++	vdda-pll-supply = <&vreg_l1b>;
++	vdda18-supply = <&vreg_l1c>;
++	vdda33-supply = <&vreg_l7d>;
++};
++
++&usb_2_hsphy1 {
++	vdda-pll-supply = <&vreg_l8d>;
++	vdda18-supply = <&vreg_l1c>;
++	vdda33-supply = <&vreg_l7d>;
++};
++
++&usb_2_hsphy2 {
++	vdda-pll-supply = <&vreg_l10d>;
++	vdda18-supply = <&vreg_l8c>;
++	vdda33-supply = <&vreg_l2d>;
++};
++
++&usb_2_hsphy3 {
++	vdda-pll-supply = <&vreg_l10d>;
++	vdda18-supply = <&vreg_l8c>;
++	vdda33-supply = <&vreg_l2d>;
++};
++
++&usb_2_qmpphy0 {
++	vdda-phy-supply = <&vreg_l1b>;
++	vdda-pll-supply = <&vreg_l4d>;
++};
++
++&usb_2_qmpphy1 {
++	vdda-phy-supply = <&vreg_l8d>;
++	vdda-pll-supply = <&vreg_l4d>;
++};
++
++&vamacro {
++	vdd-micb-supply = <&vreg_s10b>;
++	qcom,dmic-sample-rate = <4800000>;
++	status = "okay";
++};
++
++&xo_board_clk {
++	clock-frequency = <38400000>;
++};
 
- Documentation/devicetree/bindings/arm/qcom.yaml    |    5 +
- arch/arm64/boot/dts/qcom/Makefile                  |    2 +
- .../dts/qcom/sc8280xp-radxa-dragonstation-6.dts    | 1454 ++++++++++++++++++++
- .../boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi  |  725 ++++++++++
- drivers/firmware/qcom/qcom_scm.c                   |    1 +
- drivers/gpu/drm/bridge/simple-bridge.c             |  114 +-
- 6 files changed, 2298 insertions(+), 3 deletions(-)
----
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-change-id: 20261230-b4-ps786-dts-4e2440f8e6fb
-prerequisite-message-id: <20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com>
-prerequisite-patch-id: 693302682a8f23631b9f2af8a7ee96a66b141be7
-prerequisite-patch-id: bfa91a2e53da909cb51a49757b6cc756417b449d
-prerequisite-message-id: <20261230-sc8280xp-flatten-dwc3-v2-1-29f4c98efc14@radxa.com>
-prerequisite-patch-id: c9ec5852c9d63a3187b800bc2ecf18b3bb60990c
-prerequisite-message-id: <20261230-sc8280xp-audiopd-heap-v1-1-a620cfb57c7f@radxa.com>
-prerequisite-patch-id: 16194a569ad62ac5645b29a64087cc4e46e1dc93
-
-Best regards,
---  
-Xilin Wu <sophon@radxa.com>
+-- 
+2.56.1
 
