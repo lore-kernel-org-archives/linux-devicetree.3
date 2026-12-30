@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798627399;
-	b=G6PLzpSmmOSHIVI/gBcF6P02y6n/Gg703JhZfqssOuiLUOU/nanl0Ss4i9euq/BDlL7k
-	 ZLhgTvc3S9wQKBVwcqU3Tv24P9pRHL9ceLWloGbqiPwKpoXKtz8A0AGOKOk/jik9WLVqH
-	 S4aGWXNdDSeuww5GBKaTb2rU1hDIIiUK2T1cuvTHprcEKss6fndOE02SPhmNO6IKrIDLv
-	 lmEDRaHTbpIGaaJbAwvAOEfPL7MjmQRFTnahFRYZ0M+qUF7DCwgzQXxGgxgqA88qDwDpY
-	 ZLykV/5TzP9WfQ5mEDTfSq158PFKXccI2vI+2r1wjOp8vVCGQBCWvfa2I31jMMjr6FQ==
+	b=DhItvKQFJFSf8VedDcYJJQZgPkBhZRVMFeCbShxpivhNm3iK94036xP16aXii/JzIqfE
+	 FVvl7yY+Hmgyz6cLgonbGNb9NgnRti8nCXHWcM3rVPrfZwW7qGx6GMfWRCORykTnssNr0
+	 d8t5xzRIm0sWcf6yU1wGAx9Z9SnaNSNDqkocwtP333bUZX2EuWzYlOo9td398nRHnkbOI
+	 w5/cr+yyYHAhM2jOKG3RhFbzJcZjdXXYoCJX4w1kAQT1AfjgFYAeFiZLcECwC9cYZSYiK
+	 KuLfhzxh5yiEan71A1ZykTEkdWFqFKDMU/tV4e05ER4rPaxWWdiGqRkGh2abDSPnXBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798627399;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=RvJEbXls/hzaHGPCgEyTjbkUHuret3OBnBy02M2lu6g=;
-	b=EgsKerGvXevRcsFEgoY+BEAuKZtwEYopnBMAcjzL7f3XVKqwElL+n7+T02f39tdAPVlm
-	 Uy3LuZAmzkAGyjGK7uRQJTEsscGu3iOzBDHT8i+Od1mGq7q+xATyFP2xgfwnLIPmTh29H
-	 NxEN1Sx4zAgw06sTIDsHR13Iab6cNJXsj7XqUAdiUCKv2L6O9OcPgwxhnyUefjzWOc5PJ
-	 qRYaFu1nnGhau/kWhVmK+BXX3E/Lrsz2YxuyHvZH7m6w5Ky+WZbLVKeuFoVMJ3JMMH98+
-	 suT6CNBIjTU4AVvUePhhyohVPBJRqqLprtKkIhj6UdMrpxSoRIgsRL4JElcthQoUE/g==
+	bh=9zfghZ9cZoiaRsdXMn35wMmdksIKYUH7tG4PyUCun00=;
+	b=jfELOvQhjVs1rr34BX+MFBodBwkW48ERZARpnxy/otjvLfU3DL062irOICmw/4Ffsb2b
+	 WJBNBfw2lqCr+12GzGlpJhKzi3803stwaUQGr+2Y0M2s6eNgnkajGgy/3gW+dFrxZj5sY
+	 +VfnSV7znLeBYVGuPpQJx5XfXZvvKcb3p6KpsLVhAxn4NFLDJVfnB2bN5s1Vuo5ZSwt3o
+	 IfoFv3NqoWtRJh+9NShZHjRJoRWggYn+TpgvhVItZ0ODO8ij6m2uuGNXEf4A8vEauGZDb
+	 vG0/fF36yArkEfxBffoeI8NkRD0ZQYfIQ7gqkM2KVFwVwL5shLNOGgiiCUzMxlKeR9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=di4qt+7Z;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GhgBDWhi;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA251606A69A
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 10:43:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA251606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A396606A698
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 10:43:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A396606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=di4qt+7Z
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c59a3761303so1074106366b.3
-        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 02:43:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GhgBDWhi
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso11534345a12.1
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 02:43:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798627397; x=1799232197; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798627398; x=1799232198; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RvJEbXls/hzaHGPCgEyTjbkUHuret3OBnBy02M2lu6g=;
-        b=di4qt+7ZqhK9MOaLBu4zNrR183HiG6FEc+P/Mf7GTUwlHlc7ozz6cJFWR7TxWnUZ20
-         H1oBYg/C3Oqi5PHIH1Avp+aodiIU/yg74fw4Rstiw0Xoia7h2DPps14FXqSL3EQAmM+H
-         3j89qzS79KRIBaX1FJoUrRp4OkPo/NXlVNkAfBIhmUGg+umuvOWb94GFSfJOe6IBcMJB
-         XljKuzHqH15/CvMXpPdOw4RGq92azc0dzwUDMt+l6pHOm+SLEhxufU/gY1BAKVwRjXz3
-         gzkFJhIFl9gewO9yigh8wEUOC9z3Pg3+ZWEuXiyPqZNcxyd9U1andpVWUP95yyJC2ogk
-         TWUQ==
+        bh=9zfghZ9cZoiaRsdXMn35wMmdksIKYUH7tG4PyUCun00=;
+        b=GhgBDWhiznF/peD7ZXcagK77pADtqbvHdKbzmMabPQXhD6xW6msi2nJj2IbXjXNVZA
+         a1M/ic/1Q+1BDFJFkWaQeGDPg5XGl9BcOtRnbV0N8K4bkMZgQ28AMypkBp65Z6UEBAGG
+         p/bDhZ/PM8kYaufp7YSR1RoSmjOqduYGQJuQq8HjgF13WsyAYSCz775zG1Iwh3nHh67H
+         mfHCn8FemRIWqCR1jZoY/+BRQqCLTKKO7V0le+TeBEkz3zmlOjlHtZiPO2E3novfPK9B
+         /oh4chM6b3VOXnhCv5I5pCtLMPtZ9bld1WnwKdxxuAetQ65UcWywdZ0CV9YVLiagE/i1
+         T3pg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627397; x=1799232197;
+        d=1e100.net; s=20260707; t=1798627398; x=1799232198;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RvJEbXls/hzaHGPCgEyTjbkUHuret3OBnBy02M2lu6g=;
-        b=rU6buQtfTaCSagjr4uDOb0dSy2aX2PIAXyHYUzV4DmKe2bG6Nz97qrC8ybsYruJqLW
-         osTYQzHtZsByoIsOtNlP8uYhJyJ9aRtwZL5KhOrNnB2qfXw7/JMt9ncmVCPOzLgl8Nus
-         x0a2z9VObGD3wGWw668tFGdRY/SjkxIwAjlB2loM9Ch3m59pajIaXDoWo5ZJBJ1K10uE
-         wtPXLQfJxG7Cxhg0oD7tA5J7DASFh02BHEvyu3Zze31x17WkcBfUJv79CeXxFjcDnn9k
-         CbkgtzTd7HrSkCn52a3V9HUnaOwx8e1+9EoP2CXWX06g7eBVjCmmdn8V6pQ4X3Irl3vk
-         LivQ==
-X-Forwarded-Encrypted: i=1; AL+hErEG0hOEwrFQbz4BnudexC3me2RaWxTzz9wAIOAZ3rX0+kneYJjtqqHMvoSIvUHEx6sw6LedUpuu6Qqg@vger.kernel.org
-X-Gm-Message-State: AB4q+uFa34zDZ993pv3pHcTF2PbVxz0u4Tm+tx+eb8c18zWXeSaUe6L6
-	9byOAjZ3lDnoVtBniD2Qw0Vjm4N6Gj/pjp2gwMALJ9e+fJ0U7pxX0s5Yikbu+75tNRkxKyLz7T+
-	LnOiC4zE=
-X-Gm-Gg: AZFdTZdBnSOHHWKFQSr37EMsGyzfxsNgz2sqnwi+Jap57TEkiQPfybt68TO0R+m7Xlv
-	jJ5znxzGxfS9QfDAelR0pnBOapjNK3uTI7xd3jhzZ8sWobLbiv+lCi2ycNtQWCDKB0t4CPnQR+J
-	SomdYr/VZY4BdMdEFedZE5NDpjumDuP3q3iEk/B1dQ/DQhYDeflDEa7lqs9XWtCUgkzDBsIKYbC
-	CZHIEOQuw1UYqq99QnkP8XS1Tg4v2ki40j0b4i9AKRa3PGuNgptj3YKuVYa2MBugcdnjrk4B17s
-	3HlE7WapzDjrVV8yR53C6Trq4ibqtq3UXMMWWh0feoHpXAALFr3IAfSo/RiAt/kh3Gjww7Umob2
-	QMkr/ADxAD1hAIrNN73IWERvI63Wcddiu+RUcv3T846kw1U7gW3U7jSRLkDnh8IZ82wcsivJDjE
-	SxSrfDFZLlUgq8zBMkQw0d0KaMuDVey/kXSwS1lHXNGa0NVDc+5+4KS5/b4ohebSjcJFRz7tBoh
-	KdbowMALZDLyAbiiOWBuyqgXx2PmpEvSathg9m6zGbtFJf2dGmMdr0hRGy9mWHejZ/PDybtu3Sn
-	r4XfMKl190O0nSRueIGTHhhIOMEVdIUKg7Ys8plw4qGfbmxukIcWjP/iCn0mLofvvV9VAkMMVh1
-	jRuMPDxG3+f2jOe1kNQWR7svyLqsotrB5cOKN0eY=
-X-Received: by 2002:a17:907:a289:b0:c55:8349:bceb with SMTP id a640c23a62f3a-c59ea7d4545mr1478040466b.12.1798627397366;
+        bh=9zfghZ9cZoiaRsdXMn35wMmdksIKYUH7tG4PyUCun00=;
+        b=mQA1/UtlPg+fIfOx+dexD5UwteZDeUICa35k5xlrolhSMRcmtnQcOJVh7UwKXE/7ZW
+         RLaAEp2rPvM6Cawh5hydGWPYEyhLfqJEfFL44DxEleBNfIxW2NZ0oukdtj4Iap1HSeXK
+         2CGa4Q0H0UGarpJJv8j/zzioqE5I/sNgjYgkGTwTiOB73YllrTkCvoszrBFKrnbwyMHG
+         o/r6Sb2liqddY9YqjiPRK9Tch+Qlahz83TWMLVLNFrUf2WHBS77ajNA1dJ4vW269/P+C
+         SbX01fgJK5z++prt6I7eeaVas/xpNe7Zj3LHaVcDFXCNjLmu8XXSiDnWp9BTKAJOZIp6
+         3XMg==
+X-Forwarded-Encrypted: i=1; AL+hErF96UniEQ0gJfOI9mM9bXyZqAV/73G7Yqx0TTboaQ62kZjHb0Vuojr5h+vs890gX2kSKkKdQ7Ok/rP2@vger.kernel.org
+X-Gm-Message-State: AB4q+uGv4c2GbOHFqXKAMSRS8XwysByksP22CEKH5dFEluqWitfQ2l+p
+	LzxQq6GXAYqrhpPA2JAoLlap84ahf1S5/an1JIkmqr6OIFAkLCBaybkaAWRzCJZtWPg=
+X-Gm-Gg: AZFdTZcAL3J/yIKm+lSHdG/aoTxmNDnlONstHwXIQqz2fNh6qZdGveZpkWlicU1IW9D
+	ZTXmsodVL+X1iD/N/rkbggnHSs5jukAW7fkR5NReYdRm3KiI1ZBaKLI7KTiXd2Lk8csE0NLPrCw
+	rq2f1i+bYNyYFHRbc4mVcmTZPk1hmBA18I6EOCUkiy4aPrKLGsj18nWYmOvdOP0oFqbAcNC5stq
+	w0EA41q+JrZPczZXI1aECn838w5sKVh5XffbzadBxJbg9CSJ8kxvWn7towfpzvMkZZroKOCGB4L
+	RSqlLQyLX9cZuZMP/6dd7hmsP4+YiUsZdV+ljSKQHX7TddfCW8GWf2aRclir8uIcodXZcG4YGVa
+	ycYoOc/L/p/6LcJWQYWbMPZYO5NlPid1LFXUN8FI4dt95Z9FSYbkQIYs/SWqs9BHqnNNedMeRHr
+	rT6EpR9PKLqyHyd2Z50+4FcEIF4t7Rl9jDVRFr8S3K0Lr+evgrD/WfHOA3zHILf5ylH38HCdiOy
+	CYoSvR37HEembyM4Go3DzMqOBmGQ5x3TpqCNR5cm9phzaQlGGvk4pAEB/yyEdqBOHxm6CGIUZfZ
+	fTZ5pExnHZ66w7RaCY0U3yutXcSu3lheXVzfaoFZ6WFwuI6pKpG8wE/QbGV+gceGEEr9vI4PFAN
+	pu42S+Y+AxiDG7tdFv4QUKn3rIZAtSAj76o1UFnI=
+X-Received: by 2002:a17:907:8694:b0:c59:e8cb:8680 with SMTP id a640c23a62f3a-c59e8cb8944mr1515874166b.7.1798627397908;
         Wed, 30 Dec 2026 02:43:17 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376ddsm939430466b.55.2026.12.30.02.43.16
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376ddsm939430466b.55.2026.12.30.02.43.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 30 Dec 2026 02:43:17 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Wed, 30 Dec 2026 10:43:10 +0000
-Subject: [PATCH v2 05/15] scsi: ufs: core: allow more host quirks
+Date: Wed, 30 Dec 2026 10:43:11 +0000
+Subject: [PATCH v2 06/15] scsi: ufs: core: add UFSHCD_QUIRK_SET_IID_TO_ONE
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-blazer-ufs-v2-5-e7a333deffb9@linaro.org>
+Message-Id: <20261230-blazer-ufs-v2-6-e7a333deffb9@linaro.org>
 References: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
 In-Reply-To: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
@@ -112,301 +111,182 @@ Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com,
  google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-samsung-soc@vger.kernel.org
+ Konstantin Vyshetsky <vkon@google.com>
 X-Mailer: b4 0.15.2
 
-enum ufshcd_quirks currently uses 27 of the 32 bits in
-struct ufs_hba::quirks (reaching bit 28, with only bits 14, 17, and
-29-31 free), so adding three more host quirks reaches bit 31 and leaves
-only two unused bits.
+Some UFS host controllers mishandle requests whose UPIU has task tag,
+LUN, and initiator ID all zero. In MCQ mode, the initial NOP OUT on
+reserved tag 0 with LUN 0 hits this combination.
 
-Convert enum ufshcd_quirks entries from 1 << N to BIT_ULL(N), widen
-struct ufs_hba::quirks along with the quirk masks in ufs-exynos and
-ufs-qcom to u64, and update the dev_err() format string in
-ufshcd_print_host_state() to match.
+Add UFSHCD_QUIRK_SET_IID_TO_ONE so SCSI, query, NOP OUT, and task
+management UPIUs built by the core use initiator ID 1 instead of 0. On
+task management request UPIUs, update input_param3 alongside the basic
+header IID field when both are zero, as JESD220 requires both fields to
+indicate the same initiator ID and matches tasks by IID for QUERY TASK
+and ABORT TASK.
 
-Making this core change now avoids having to widen the bitmask once the
-remaining two bits are used as well.
+Also replace a zero initiator ID with 1 on raw BSG and RPMB UPIUs, and
+store the effective initiator ID in lrbp->iid so ufshcd_mcq_sq_cleanup()
+programs the matching IID into REG_SQCTI.
 
+Hosts that do not set the quirk continue using initiator ID 0 with no
+functional change.
+
+Co-developed-by: Konstantin Vyshetsky <vkon@google.com>
+Signed-off-by: Konstantin Vyshetsky <vkon@google.com>
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-samsung-soc@vger.kernel.org
----
- drivers/ufs/core/ufshcd.c     |  2 +-
- drivers/ufs/host/ufs-exynos.h |  2 +-
- drivers/ufs/host/ufs-qcom.h   |  2 +-
- include/ufs/ufshcd.h          | 57 ++++++++++++++++++++++---------------------
- 4 files changed, 32 insertions(+), 31 deletions(-)
+ drivers/ufs/core/ufshcd-priv.h |  5 +++++
+ drivers/ufs/core/ufshcd.c      | 27 ++++++++++++++++++++++-----
+ include/ufs/ufshcd.h           |  8 ++++++++
+ 3 files changed, 35 insertions(+), 5 deletions(-)
 
+diff --git a/drivers/ufs/core/ufshcd-priv.h b/drivers/ufs/core/ufshcd-priv.h
+index f94084f7c118..764d762a74a4 100644
+--- a/drivers/ufs/core/ufshcd-priv.h
++++ b/drivers/ufs/core/ufshcd-priv.h
+@@ -482,6 +482,11 @@ static inline void ufshcd_mcq_update_cq_head(struct ufs_hw_queue *q)
+ 	writel(q->cq_head_slot * sizeof(struct cq_entry), q->mcq_cq_head);
+ }
+ 
++static inline u8 ufshcd_upiu_iid(const struct ufs_hba *hba)
++{
++	return hba->quirks & UFSHCD_QUIRK_SET_IID_TO_ONE ? 1 : 0;
++}
++
+ static inline struct cq_entry *ufshcd_mcq_cur_cqe(struct ufs_hw_queue *q)
+ {
+ 	struct cq_entry *cqe = q->cqe_base_addr;
 diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index 24a2b8f14ccf..e228fa2f7a03 100644
+index e228fa2f7a03..8a145c14a08e 100644
 --- a/drivers/ufs/core/ufshcd.c
 +++ b/drivers/ufs/core/ufshcd.c
-@@ -693,7 +693,7 @@ static void ufshcd_print_host_state(struct ufs_hba *hba)
- 		hba->eh_flags, hba->req_abort_count);
- 	dev_err(hba->dev, "hba->ufs_version=0x%x, Host capabilities=0x%x, caps=0x%x\n",
- 		hba->ufs_version, hba->capabilities, hba->caps);
--	dev_err(hba->dev, "quirks=0x%x, dev. quirks=0x%x\n", hba->quirks,
-+	dev_err(hba->dev, "quirks=0x%llx, dev. quirks=0x%x\n", hba->quirks,
- 		hba->dev_quirks);
- 	if (sdev_ufs)
- 		dev_err(hba->dev, "UFS dev info: %.8s %.16s rev %.4s\n",
-diff --git a/drivers/ufs/host/ufs-exynos.h b/drivers/ufs/host/ufs-exynos.h
-index abe7e472759e..2e2c2b435c52 100644
---- a/drivers/ufs/host/ufs-exynos.h
-+++ b/drivers/ufs/host/ufs-exynos.h
-@@ -179,7 +179,7 @@ struct exynos_ufs_uic_attr {
- struct exynos_ufs_drv_data {
- 	const struct ufs_hba_variant_ops *vops;
- 	struct exynos_ufs_uic_attr *uic_attr;
--	unsigned int quirks;
-+	u64 quirks;
- 	unsigned int opts;
- 	u32 iocc_mask;
- 	/* SoC's specific operations */
-diff --git a/drivers/ufs/host/ufs-qcom.h b/drivers/ufs/host/ufs-qcom.h
-index d2647695abe3..b8e663c2a4cd 100644
---- a/drivers/ufs/host/ufs-qcom.h
-+++ b/drivers/ufs/host/ufs-qcom.h
-@@ -368,7 +368,7 @@ struct ufs_qcom_host {
- };
+@@ -2840,10 +2840,12 @@ ufshcd_prepare_req_desc_hdr(struct ufs_hba *hba, struct ufshcd_lrb *lrbp,
+ /**
+  * ufshcd_prepare_utp_scsi_cmd_upiu() - fills the utp_transfer_req_desc,
+  * for scsi commands
++ * @hba: per adapter instance
+  * @cmd: SCSI command
+  * @upiu_flags: flags
+  */
+-static void ufshcd_prepare_utp_scsi_cmd_upiu(struct scsi_cmnd *cmd,
++static void ufshcd_prepare_utp_scsi_cmd_upiu(struct ufs_hba *hba,
++					     struct scsi_cmnd *cmd,
+ 					     u8 upiu_flags)
+ {
+ 	struct ufshcd_lrb *lrbp = scsi_cmd_priv(cmd);
+@@ -2856,6 +2858,7 @@ static void ufshcd_prepare_utp_scsi_cmd_upiu(struct scsi_cmnd *cmd,
+ 		.flags = upiu_flags,
+ 		.lun = lrbp->lun,
+ 		.task_tag = tag,
++		.iid = ufshcd_upiu_iid(hba),
+ 		.command_set_type = UPIU_COMMAND_SET_TYPE_SCSI,
+ 	};
  
- struct ufs_qcom_drvdata {
--	enum ufshcd_quirks quirks;
-+	u64 quirks;
- 	bool no_phy_retention;
- 	const struct ufs_hba_variant_ops *vops;
- };
+@@ -2890,6 +2893,7 @@ static void ufshcd_prepare_utp_query_req_upiu(struct ufs_hba *hba,
+ 		.flags = upiu_flags,
+ 		.lun = lrbp->lun,
+ 		.task_tag = tag,
++		.iid = ufshcd_upiu_iid(hba),
+ 		.query_function = query->request.query_func,
+ 		/* Data segment length only need for WRITE_DESC */
+ 		.data_segment_length =
+@@ -2908,7 +2912,8 @@ static void ufshcd_prepare_utp_query_req_upiu(struct ufs_hba *hba,
+ 		memcpy(ucd_req_ptr + 1, query->descriptor, len);
+ }
+ 
+-static inline void ufshcd_prepare_utp_nop_upiu(struct scsi_cmnd *cmd)
++static inline void ufshcd_prepare_utp_nop_upiu(struct ufs_hba *hba,
++					       struct scsi_cmnd *cmd)
+ {
+ 	struct ufshcd_lrb *lrbp = scsi_cmd_priv(cmd);
+ 	struct utp_upiu_req *ucd_req_ptr = lrbp->ucd_req_ptr;
+@@ -2919,6 +2924,7 @@ static inline void ufshcd_prepare_utp_nop_upiu(struct scsi_cmnd *cmd)
+ 	ucd_req_ptr->header = (struct utp_upiu_header){
+ 		.transaction_code = UPIU_TRANSACTION_NOP_OUT,
+ 		.task_tag = tag,
++		.iid = ufshcd_upiu_iid(hba),
+ 	};
+ }
+ 
+@@ -2942,7 +2948,7 @@ static int ufshcd_compose_devman_upiu(struct ufs_hba *hba,
+ 	if (hba->dev_cmd.type == DEV_CMD_TYPE_QUERY)
+ 		ufshcd_prepare_utp_query_req_upiu(hba, cmd, upiu_flags);
+ 	else if (hba->dev_cmd.type == DEV_CMD_TYPE_NOP)
+-		ufshcd_prepare_utp_nop_upiu(cmd);
++		ufshcd_prepare_utp_nop_upiu(hba, cmd);
+ 	else
+ 		ret = -EINVAL;
+ 
+@@ -2968,7 +2974,7 @@ static void ufshcd_comp_scsi_upiu(struct ufs_hba *hba, struct scsi_cmnd *cmd)
+ 				    cmd->sc_data_direction, 0);
+ 	if (ioprio_class == IOPRIO_CLASS_RT)
+ 		upiu_flags |= UPIU_CMD_FLAGS_CP;
+-	ufshcd_prepare_utp_scsi_cmd_upiu(cmd, upiu_flags);
++	ufshcd_prepare_utp_scsi_cmd_upiu(hba, cmd, upiu_flags);
+ }
+ 
+ static void ufshcd_init_lrb(struct ufs_hba *hba, struct scsi_cmnd *cmd)
+@@ -3014,7 +3020,7 @@ static void __ufshcd_setup_cmd(struct ufs_hba *hba, struct scsi_cmnd *cmd,
+ 	memset(lrbp->ucd_req_ptr, 0, sizeof(*lrbp->ucd_req_ptr));
+ 
+ 	lrbp->lun = lun;
+-	lrbp->iid = 0;
++	lrbp->iid = ufshcd_upiu_iid(hba);
+ 	ufshcd_prepare_lrbp_crypto(ufshcd_is_scsi_cmd(cmd) ?
+ 				   scsi_cmd_to_rq(cmd) : NULL, lrbp);
+ }
+@@ -7645,6 +7651,13 @@ static int __ufshcd_issue_tm_cmd(struct ufs_hba *hba,
+ 	task_tag = req->tag;
+ 	hba->tmf_rqs[req->tag] = req;
+ 	treq->upiu_req.req_header.task_tag = task_tag;
++	if (!treq->upiu_req.req_header.iid) {
++		u8 iid = ufshcd_upiu_iid(hba);
++
++		treq->upiu_req.req_header.iid = iid;
++		if (!treq->upiu_req.input_param3)
++			treq->upiu_req.input_param3 = cpu_to_be32(iid);
++	}
+ 
+ 	memcpy(hba->utmrdl_base_addr + task_tag, treq, sizeof(*treq));
+ 	ufshcd_vops_setup_task_mgmt(hba, task_tag, tm_function);
+@@ -7780,6 +7793,8 @@ static int ufshcd_issue_devman_upiu_cmd(struct ufs_hba *hba,
+ 
+ 	/* update the task tag in the request upiu */
+ 	req_upiu->header.task_tag = tag;
++	if (!req_upiu->header.iid)
++		req_upiu->header.iid = ufshcd_upiu_iid(hba);
+ 	lrbp->iid = req_upiu->header.iid;
+ 
+ 	/* just copy the upiu request as it is */
+@@ -7944,6 +7959,8 @@ int ufshcd_advanced_rpmb_req_handler(struct ufs_hba *hba, struct utp_upiu_req *r
+ 
+ 	/* update the task tag */
+ 	req_upiu->header.task_tag = tag;
++	if (!req_upiu->header.iid)
++		req_upiu->header.iid = ufshcd_upiu_iid(hba);
+ 	lrbp->iid = req_upiu->header.iid;
+ 
+ 	/* copy the UPIU(contains CDB) request as it is */
 diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
-index 41431b4c690e..b5327dc1d021 100644
+index b5327dc1d021..63b79ebd1ea1 100644
 --- a/include/ufs/ufshcd.h
 +++ b/include/ufs/ufshcd.h
-@@ -13,6 +13,7 @@
- #define _UFSHCD_H
- 
- #include <linux/bitfield.h>
-+#include <linux/bits.h>
- #include <linux/blk-crypto-profile.h>
- #include <linux/blk-mq.h>
- #include <linux/devfreq.h>
-@@ -653,13 +654,13 @@ enum ufshcd_pmc_policy {
- 
- enum ufshcd_quirks {
- 	/* Interrupt aggregation support is broken */
--	UFSHCD_QUIRK_BROKEN_INTR_AGGR			= 1 << 0,
-+	UFSHCD_QUIRK_BROKEN_INTR_AGGR			= BIT_ULL(0),
- 
- 	/*
- 	 * delay before each dme command is required as the unipro
- 	 * layer has shown instabilities
- 	 */
--	UFSHCD_QUIRK_DELAY_BEFORE_DME_CMDS		= 1 << 1,
-+	UFSHCD_QUIRK_DELAY_BEFORE_DME_CMDS		= BIT_ULL(1),
- 
- 	/*
- 	 * If UFS host controller is having issue in processing LCC (Line
-@@ -668,21 +669,21 @@ enum ufshcd_quirks {
- 	 * the LCC transmission on UFS device (by clearing TX_LCC_ENABLE
- 	 * attribute of device to 0).
- 	 */
--	UFSHCD_QUIRK_BROKEN_LCC				= 1 << 2,
-+	UFSHCD_QUIRK_BROKEN_LCC				= BIT_ULL(2),
- 
- 	/*
- 	 * The attribute PA_RXHSUNTERMCAP specifies whether or not the
- 	 * inbound Link supports unterminated line in HS mode. Setting this
- 	 * attribute to 1 fixes moving to HS gear.
- 	 */
--	UFSHCD_QUIRK_BROKEN_PA_RXHSUNTERMCAP		= 1 << 3,
-+	UFSHCD_QUIRK_BROKEN_PA_RXHSUNTERMCAP		= BIT_ULL(3),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller only allows
- 	 * accessing the peer dme attributes in AUTO mode (FAST AUTO or
- 	 * SLOW AUTO).
- 	 */
--	UFSHCD_QUIRK_DME_PEER_ACCESS_AUTO_MODE		= 1 << 4,
-+	UFSHCD_QUIRK_DME_PEER_ACCESS_AUTO_MODE		= BIT_ULL(4),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller doesn't
-@@ -690,77 +691,77 @@ enum ufshcd_quirks {
- 	 * is enabled, standard UFS host driver will call the vendor specific
- 	 * ops (get_ufs_hci_version) to get the correct version.
- 	 */
--	UFSHCD_QUIRK_BROKEN_UFS_HCI_VERSION		= 1 << 5,
-+	UFSHCD_QUIRK_BROKEN_UFS_HCI_VERSION		= BIT_ULL(5),
- 
- 	/*
- 	 * Clear handling for transfer/task request list is just opposite.
- 	 */
--	UFSHCI_QUIRK_BROKEN_REQ_LIST_CLR		= 1 << 6,
-+	UFSHCI_QUIRK_BROKEN_REQ_LIST_CLR		= BIT_ULL(6),
- 
- 	/*
- 	 * This quirk needs to be enabled if host controller doesn't allow
- 	 * that the interrupt aggregation timer and counter are reset by s/w.
- 	 */
--	UFSHCI_QUIRK_SKIP_RESET_INTR_AGGR		= 1 << 7,
-+	UFSHCI_QUIRK_SKIP_RESET_INTR_AGGR		= BIT_ULL(7),
- 
- 	/*
- 	 * This quirks needs to be enabled if host controller cannot be
- 	 * enabled via HCE register.
- 	 */
--	UFSHCI_QUIRK_BROKEN_HCE				= 1 << 8,
-+	UFSHCI_QUIRK_BROKEN_HCE				= BIT_ULL(8),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller regards
- 	 * resolution of the values of PRDTO and PRDTL in UTRD as byte.
- 	 */
--	UFSHCD_QUIRK_PRDT_BYTE_GRAN			= 1 << 9,
-+	UFSHCD_QUIRK_PRDT_BYTE_GRAN			= BIT_ULL(9),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller reports
- 	 * OCS FATAL ERROR with device error through sense data
- 	 */
--	UFSHCD_QUIRK_BROKEN_OCS_FATAL_ERROR		= 1 << 10,
-+	UFSHCD_QUIRK_BROKEN_OCS_FATAL_ERROR		= BIT_ULL(10),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller has
- 	 * auto-hibernate capability but it doesn't work.
- 	 */
--	UFSHCD_QUIRK_BROKEN_AUTO_HIBERN8		= 1 << 11,
-+	UFSHCD_QUIRK_BROKEN_AUTO_HIBERN8		= BIT_ULL(11),
- 
- 	/*
- 	 * This quirk needs to disable manual flush for write booster
- 	 */
--	UFSHCI_QUIRK_SKIP_MANUAL_WB_FLUSH_CTRL		= 1 << 12,
-+	UFSHCI_QUIRK_SKIP_MANUAL_WB_FLUSH_CTRL		= BIT_ULL(12),
- 
- 	/*
- 	 * This quirk needs to disable unipro timeout values
- 	 * before power mode change
- 	 */
--	UFSHCD_QUIRK_SKIP_DEF_UNIPRO_TIMEOUT_SETTING = 1 << 13,
-+	UFSHCD_QUIRK_SKIP_DEF_UNIPRO_TIMEOUT_SETTING	= BIT_ULL(13),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller does not
- 	 * support UIC command
- 	 */
--	UFSHCD_QUIRK_BROKEN_UIC_CMD			= 1 << 15,
-+	UFSHCD_QUIRK_BROKEN_UIC_CMD			= BIT_ULL(15),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller cannot
- 	 * support physical host configuration.
- 	 */
--	UFSHCD_QUIRK_SKIP_PH_CONFIGURATION		= 1 << 16,
-+	UFSHCD_QUIRK_SKIP_PH_CONFIGURATION		= BIT_ULL(16),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller has
- 	 * auto-hibernate capability but it's FASTAUTO only.
- 	 */
--	UFSHCD_QUIRK_HIBERN_FASTAUTO			= 1 << 18,
-+	UFSHCD_QUIRK_HIBERN_FASTAUTO			= BIT_ULL(18),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller needs
- 	 * to reinit the device after switching to maximum gear.
- 	 */
--	UFSHCD_QUIRK_REINIT_AFTER_MAX_GEAR_SWITCH       = 1 << 19,
-+	UFSHCD_QUIRK_REINIT_AFTER_MAX_GEAR_SWITCH	= BIT_ULL(19),
- 
- 	/*
- 	 * Some host raises interrupt (per queue) in addition to
-@@ -768,13 +769,13 @@ enum ufshcd_quirks {
- 	 * Enabling this quirk disables CQES and IAGES and uses per-queue
- 	 * interrupts.
- 	 */
--	UFSHCD_QUIRK_MCQ_BROKEN_INTR			= 1 << 20,
-+	UFSHCD_QUIRK_MCQ_BROKEN_INTR			= BIT_ULL(20),
- 
- 	/*
- 	 * Some host does not implement SQ Run Time Command (SQRTC) register
- 	 * thus need this quirk to skip related flow.
- 	 */
--	UFSHCD_QUIRK_MCQ_BROKEN_RTC			= 1 << 21,
-+	UFSHCD_QUIRK_MCQ_BROKEN_RTC			= BIT_ULL(21),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller supports inline
-@@ -783,14 +784,14 @@ enum ufshcd_quirks {
- 	 * enabled, the standard code won't initialize the blk_crypto_profile;
- 	 * ufs_hba_variant_ops::init() must do it instead.
- 	 */
--	UFSHCD_QUIRK_CUSTOM_CRYPTO_PROFILE		= 1 << 22,
-+	UFSHCD_QUIRK_CUSTOM_CRYPTO_PROFILE		= BIT_ULL(22),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller supports inline
- 	 * encryption but does not support the CRYPTO_GENERAL_ENABLE bit, i.e.
- 	 * host controller initialization fails if that bit is set.
- 	 */
--	UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE		= 1 << 23,
-+	UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE		= BIT_ULL(23),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller driver copies
-@@ -798,7 +799,7 @@ enum ufshcd_quirks {
- 	 * and therefore the PRDT should be zeroized after each request (as per
- 	 * the standard best practice for managing keys).
- 	 */
--	UFSHCD_QUIRK_KEYS_IN_PRDT			= 1 << 24,
-+	UFSHCD_QUIRK_KEYS_IN_PRDT			= BIT_ULL(24),
- 
- 	/*
- 	 * This quirk indicates that the controller reports the value 1 (not
-@@ -806,27 +807,27 @@ enum ufshcd_quirks {
- 	 * Controller Capabilities register although it supports the legacy
- 	 * single doorbell mode.
- 	 */
--	UFSHCD_QUIRK_BROKEN_LSDBS_CAP			= 1 << 25,
-+	UFSHCD_QUIRK_BROKEN_LSDBS_CAP			= BIT_ULL(25),
- 
- 	/*
- 	 * This quirk indicates that DME_LINKSTARTUP should not be issued a 2nd
- 	 * time (refer link_startup_again) after the 1st time was successful,
- 	 * because it causes link startup to become unreliable.
- 	 */
--	UFSHCD_QUIRK_PERFORM_LINK_STARTUP_ONCE		= 1 << 26,
-+	UFSHCD_QUIRK_PERFORM_LINK_STARTUP_ONCE		= BIT_ULL(26),
- 
- 	/*
- 	 * On some platforms, the VCC regulator has a slow ramp-up time. Add a
- 	 * delay after enabling VCC to ensure it's stable.
- 	 */
--	UFSHCD_QUIRK_VCC_ON_DELAY			= 1 << 27,
-+	UFSHCD_QUIRK_VCC_ON_DELAY			= BIT_ULL(27),
- 
- 	/*
- 	 * This quirk indicates that Host supports TX Equalization Training
- 	 * (EQTR) using Adapt L0L1L2L3 length which is larger than what is
+@@ -828,6 +828,14 @@ enum ufshcd_quirks {
  	 * allowed by M-PHY spec ver 6.0.
  	 */
--	UFSHCD_QUIRK_EXTENDED_TX_EQTR_ADAPT_LENGTH_L0L1L2L3	= 1 << 28,
-+	UFSHCD_QUIRK_EXTENDED_TX_EQTR_ADAPT_LENGTH_L0L1L2L3	= BIT_ULL(28),
+ 	UFSHCD_QUIRK_EXTENDED_TX_EQTR_ADAPT_LENGTH_L0L1L2L3	= BIT_ULL(28),
++
++	/*
++	 * This quirk indicates that the host controller mishandles requests
++	 * whose UPIU has task tag, LUN, and initiator ID all zero, so
++	 * initiator ID 1 is used when the UPIU initiator ID would otherwise
++	 * be zero.
++	 */
++	UFSHCD_QUIRK_SET_IID_TO_ONE			= BIT_ULL(29),
  };
  
  enum ufshcd_caps {
-@@ -1171,7 +1172,7 @@ struct ufs_hba {
- 	bool is_irq_enabled;
- 	enum ufs_ref_clk_freq dev_ref_clk_freq;
- 
--	unsigned int quirks;	/* Deviations from standard UFSHCI spec. */
-+	u64 quirks;	/* Deviations from standard UFSHCI spec. */
- 
- 	/* Device deviations from standard UFS device spec. */
- 	unsigned int dev_quirks;
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
