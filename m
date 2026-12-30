@@ -1,44 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.126.93.59
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798601722;
-	b=RgjPH0GUlHL1SCZq7Y4qimNkLCLkFlquHBgFmSAv5Wd/gNCPxWMCr3WmE03AVqik8pLj
-	 2yGWhbnsILSIqNph4Ewx6qwhAkNu9JsLntyxae+R5OQv5iGOrZUM1wjl3MECIhP7STj/O
-	 Z51cyN7lK/tr4ESMS9gHFZrvZpxvFPNufVMNf64J/j1e2oIA3TCRXy2j8rOGK2/CjIkxL
-	 Zd08AdiEGUrAve8b6vV62gkaQagsURvOzBW/Mqd+j9K2yN9pnSWiIbJ3U1BmJ7qhAlSwB
-	 D6xviO8t6oiu+/aGUGrap0BBRgaYSCaUAf2VzTXbM/PvQ7DxFycF8C6/jFIsGgdt4fQ==
+	t=1798602390;
+	b=xah9YwLUXzuvE9kRE9xmknjVH2DB4ldou/jOJ3SlYWqC/cFQ++e3/WZvEnlHnZR2WHW3
+	 uMXiIiByVC5bM1ix1S3rizPvSnYFaXUwjjSImErWlU8PuCAPOr+X1SSUADjf4HhMvRGVc
+	 q/10Y1p2KjLE/csXK3RtLmU9WSwL7dvnWA2wY/FYVt73YvC+X14nbFvWld/MgAuNkVZX7
+	 wMIPIO32yN9WnlcVC9UOqDelj7e4kgUUm0YS9hM52o9Z2STCagKQuGSBMUzFdFnkJgWcD
+	 r/667dHUTLeXnU9q8N2m/ckEbb2J5upiS53mUmgGfvh4O2Nc4dYGE9F+NYl8xegzglg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798601722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798602390;
 	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=ujFHUmPtbwQ5T6/3M17DihLb0HDQGqX1mg2BsDWgFXI=;
-	b=omx2OeXE9F0v8puGL/jbTOPjByHBPDjhRE3e+N4/wVJMgjXcXt56/e64WpQ8M9DPZ5dt
-	 8pXxAWmdckX3wXJgvtUXXtzr+9fuK/w8WCYW689Dqn69s4Hjj5vF5useRc8sRzvOAN0S+
-	 v9Z+b9750ojNRhTKhFXGeTlIiFHIm2e+5k4kpg1y0A9GqC/Qx478F9NsxFA9hbyHOknZI
-	 URwEQs/PF0ij+6tmexdcV23q/xxfw2UnuHYIWkafgE1NvozJXLY6HRm2on+lTfI9HdxCQ
-	 I3JJPuYyv9QfCOIbvjZoQqF1wPS+OAprqD7Nh4bzvMI2ImszLGwxEbrA0wOC2kv6ujQ==
+	bh=VVZtTBN3xBNKg9P0B5uHRIDvCuagQNuFb+XvTqQcfNw=;
+	b=2doywhsqXxpdLfDsrGTF8AO3H2i6NopuKmzpFR2hCR/1VBREeX8goIqSmCVVzr5yjVJh
+	 1RPflQjKwekX6Hn6gx2ROV9k8lZtdQviauIBaHFUwbFvF3Dvl4sznvTTRPh1tWQ/BgxgQ
+	 hG9P8nBKrICuZ73bvoff+X+2/rkNAXxEhJllGkWZQLKTDcEQ7wj6J1fKHom2oZxLqPlib
+	 VnsIIbxYhLsagdzjdiAA7Uy6Be5UEd7xCChxYjk8tB2mDIGnOkXSngo/Cz81NYjq9kRzX
+	 faW68dKS1/oBUn7WU2/O+Em26OSx6L03BPWdErZa3EbWPn0BqEtBR4VCW7rL7R8T7zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rock-chips.com;
 	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LCxA5aOL;
-	arc=none smtp.remote-ip=156.224.83.170
-Received: from mail-m83170.xmail.ntesmail.com (mail-m83170.xmail.ntesmail.com [156.224.83.170])
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=jCURPy0Q;
+	arc=none smtp.remote-ip=103.126.93.59
+Received: from mail-m9359.xmail.ntesmail.com (mail-m9359.xmail.ntesmail.com [103.126.93.59])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CF9A606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 03:35:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CF9A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9079D606A335
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 03:46:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9079D606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LCxA5aOL
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72aebd62c;
-	Wed, 30 Dec 2026 11:35:09 +0800 (GMT+08:00)
-Message-ID: <25e71205-00ae-457a-9ea5-6de4672f47c1@rock-chips.com>
-Date: Wed, 30 Dec 2026 11:35:09 +0800
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=jCURPy0Q
+Received: from [172.16.12.74] (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72af2250c;
+	Wed, 30 Dec 2026 11:46:17 +0800 (GMT+08:00)
+Message-ID: <0550ca11-6118-4ec4-b5b6-9cb7aecffa4a@rock-chips.com>
+Date: Wed, 30 Dec 2026 11:46:17 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -50,6 +50,7 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH 2/6] phy: rockchip: samsung-hdptx: Manage the PHY supplies
+From: Damon Ding <damon.ding@rock-chips.com>
 To: Alexey Charkov <alchark@flipper.net>
 Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
  <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>,
@@ -68,111 +69,128 @@ References: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
  <20261224-rk3576-hdmi-supplies-v1-2-de2670cf7eb9@flipper.net>
  <7a019787-b853-4906-b12e-d3b2f44de0f4@rock-chips.com>
  <CAKTNdwF75OXU5xPn1cceN67GEMjbSYztPy9tJXTkqAmiS_Q+Bw@mail.gmail.com>
+ <25e71205-00ae-457a-9ea5-6de4672f47c1@rock-chips.com>
 Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <CAKTNdwF75OXU5xPn1cceN67GEMjbSYztPy9tJXTkqAmiS_Q+Bw@mail.gmail.com>
+In-Reply-To: <25e71205-00ae-457a-9ea5-6de4672f47c1@rock-chips.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2c504183703a8kunm3aca317c5356f
+X-HM-Tid: 0aa2c50e49d103a8kunm81c585d354aba
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTRkZVkNKTUxIGklNGkwfSlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5KVUpLS1VKQktCWQY+
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQk1DQlZNTk0eTU1MGU
+	xIT01WFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUpLSEtNT01VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=LCxA5aOLNb9Yvhvk1xP64hsUPUiJxuHxhhmaoVXPQo1UMcD0GyXJIRJyLsi9p8ZzICgwcfg9+vYgiEmg/moixwlKiN7jRL4CW/JsnolEu1dzqaCnPZLwhf1LEkKEv0Ujwg3Q/RYUBJr3ypWxuJVpVFiD33T1FZm1dpy08af67iM=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=ujFHUmPtbwQ5T6/3M17DihLb0HDQGqX1mg2BsDWgFXI=;
+	b=jCURPy0QIFaMxiWUm0mXLipuuvqiMT52InaB7YsFOkpc6jpRHBrz+9Q2eUVcCqRxw+mk9e1TRQgwTSqH/BtyCE1MO0CXEGbjAL5VaF5KsJx2US3H9UGX7Dgi2cHXFOI0MxqR1DW+CB6ZuPA8fgT5cr6nZjMKBt8Pw/FO8DBa57I=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=VVZtTBN3xBNKg9P0B5uHRIDvCuagQNuFb+XvTqQcfNw=;
 	h=date:mime-version:subject:message-id:from;
 
-Hi Alexey,
-
-On 12/29/2026 5:54 PM, Alexey Charkov wrote:
-> Hi Damon,
+On 12/30/2026 11:35 AM, Damon Ding wrote:
+> Hi Alexey,
 > 
-> On Tue, Dec 29, 2026 at 1:36 PM Damon Ding <damon.ding@rock-chips.com> wrote:
+> On 12/29/2026 5:54 PM, Alexey Charkov wrote:
+>> Hi Damon,
 >>
->> Hi Alexey,
+>> On Tue, Dec 29, 2026 at 1:36 PM Damon Ding <damon.ding@rock-chips.com> 
+>> wrote:
+>>>
+>>> Hi Alexey,
+>>>
+>>> On 12/24/2026 9:06 PM, Alexey Charkov wrote:
+>>>> The PHY supplies have so far only stayed on because boards mark them as
+>>>> always-on or boot-on, or because the regulator driver failed to report
+>>>> them as enabled. Once a supply rail is reported correctly and nothing
+>>>> holds it, the unused regulator cleanup switches it off, even while the
+>>>> PHY drives a display. On RK3576 EVB1 this cuts the PHY's 0.75V rail
+>>>> under an active HDMI link: the display loses its signal for good, and
+>>>> the system locks up once the display gets switched off.
+>>>>
+>>>> Get the supplies at probe, and keep them enabled while the PHY is in
+>>>> use, i.e. runtime resumed along with its clocks. Besides the PHY core,
+>>>> the clock framework resumes the PHY around its callbacks, so this also
+>>>> covers the PLL being used as a clock regardless of the PHY ops,
+>>>> including rate changes on an unprepared clock.
+>>>>
+>>>> Additionally keep the supplies enabled while the PHY is initialized, 
+>>>> for
+>>>> consumers which depend on them even while the PHY sits idle, such as 
+>>>> the
+>>>> HDMI controller, without keeping the PHY clocks running for them.
+>>>>
+>>>> Signed-off-by: Alexey Charkov <alchark@flipper.net>
+>>>> ---
+>>>>    drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 47 ++++++++++ 
+>>>> ++++++++++++-
+>>>>    1 file changed, 46 insertions(+), 1 deletion(-)
+>>>>
+>>>> diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/ 
+>>>> drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+>>>> index 515646f9cb64..dbfa7e8e53c9 100644
+>>>> --- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+>>>> +++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+> 
+> [skip]
+> 
+>>>> @@ -2557,6 +2597,11 @@ static int rk_hdptx_phy_probe(struct 
+>>>> platform_device *pdev)
+>>>>        if (ret)
+>>>>                return dev_err_probe(dev, ret, "Failed to get 
+>>>> resets\n");
+>>>>
+>>>> +     ret = devm_regulator_bulk_get_const(dev, 
+>>>> ARRAY_SIZE(rk_hdptx_phy_supplies),
+>>>> +                                         rk_hdptx_phy_supplies, 
+>>>> &hdptx->supplies);
+>>>> +     if (ret)
+>>>> +             return dev_err_probe(dev, ret, "Failed to get 
+>>>> supplies\n");
+>>>> +
+>>>
+>>> I'd prefer to enable the supplies at probe time, not in runtime ops or
+>>> phy_init/exit. The HDPTX PHY PLL can be used as a VOP clock source even
+>>> when HDMI is not enabled.
 >>
->> On 12/24/2026 9:06 PM, Alexey Charkov wrote:
->>> The PHY supplies have so far only stayed on because boards mark them as
->>> always-on or boot-on, or because the regulator driver failed to report
->>> them as enabled. Once a supply rail is reported correctly and nothing
->>> holds it, the unused regulator cleanup switches it off, even while the
->>> PHY drives a display. On RK3576 EVB1 this cuts the PHY's 0.75V rail
->>> under an active HDMI link: the display loses its signal for good, and
->>> the system locks up once the display gets switched off.
->>>
->>> Get the supplies at probe, and keep them enabled while the PHY is in
->>> use, i.e. runtime resumed along with its clocks. Besides the PHY core,
->>> the clock framework resumes the PHY around its callbacks, so this also
->>> covers the PLL being used as a clock regardless of the PHY ops,
->>> including rate changes on an unprepared clock.
->>>
->>> Additionally keep the supplies enabled while the PHY is initialized, for
->>> consumers which depend on them even while the PHY sits idle, such as the
->>> HDMI controller, without keeping the PHY clocks running for them.
->>>
->>> Signed-off-by: Alexey Charkov <alchark@flipper.net>
->>> ---
->>>    drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 47 ++++++++++++++++++++++-
->>>    1 file changed, 46 insertions(+), 1 deletion(-)
->>>
->>> diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
->>> index 515646f9cb64..dbfa7e8e53c9 100644
->>> --- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
->>> +++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+>> That's interesting. I presumed the HDMI PHY PLL is tightly coupled to
+>> the rest of the HDMI pipeline. Would it also work for driving the VOP
+>> pixel clock while outputting via DP, with HDMI either disabled or
+>> driving a TMDS display with a system PLL as its dclk source?
 
-[skip]
+HDMI TMDS mode cannot use the system PLL as its dclk source by design.
 
->>> @@ -2557,6 +2597,11 @@ static int rk_hdptx_phy_probe(struct platform_device *pdev)
->>>        if (ret)
->>>                return dev_err_probe(dev, ret, "Failed to get resets\n");
->>>
->>> +     ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(rk_hdptx_phy_supplies),
->>> +                                         rk_hdptx_phy_supplies, &hdptx->supplies);
->>> +     if (ret)
->>> +             return dev_err_probe(dev, ret, "Failed to get supplies\n");
->>> +
 >>
->> I'd prefer to enable the supplies at probe time, not in runtime ops or
->> phy_init/exit. The HDPTX PHY PLL can be used as a VOP clock source even
->> when HDMI is not enabled.
+>> None of the existing boards enable this scenario. If it's potentially
+>> workable I'd love to give it a try, as that would open up some much
+>> needed flexibility for DP (especially once we get to the MST support
+>> enablement).
+>>
 > 
-> That's interesting. I presumed the HDMI PHY PLL is tightly coupled to
-> the rest of the HDMI pipeline. Would it also work for driving the VOP
-> pixel clock while outputting via DP, with HDMI either disabled or
-> driving a TMDS display with a system PLL as its dclk source?
+> Yes, it can work as VOP clock source for RK3576 and RK3588.
 > 
-> None of the existing boards enable this scenario. If it's potentially
-> workable I'd love to give it a try, as that would open up some much
-> needed flexibility for DP (especially once we get to the MST support
-> enablement).
+> I have tested DP display on VP1 with my RK3576 board using the new
+> patch[0]. The DT config is as below:
+> 
+> &vop {
+>      assigned-clocks = <&cru DCLK_VP1>;
+>      assigned-clock-parents = <&hdptxphy>;
+>      status = "okay";
+> };
+> 
+> &hdptxphy {
+>      status = "okay";
+> };
+> 
+> And the clk tree topology:
+> 
+> xin24m
+>    -> clk_phy_ref_src
+>      -> clk_hdmiphy_pixel0
+>        -> dclk_vp1
+> 
+> Best regards,
+> Damon
+> 
+> [0] https://lore.kernel.org/all/20261230032150.316565-1-damon.ding@rock- 
+> chips.com/
+> 
 > 
 
-Yes, it can work as VOP clock source for RK3576 and RK3588.
-
-I have tested DP display on VP1 with my RK3576 board using the new
-patch[0]. The DT config is as below:
-
-&vop {
-	assigned-clocks = <&cru DCLK_VP1>;
-	assigned-clock-parents = <&hdptxphy>;
-	status = "okay";
-};
-
-&hdptxphy {
-	status = "okay";
-};
-
-And the clk tree topology:
-
-xin24m
-   -> clk_phy_ref_src
-     -> clk_hdmiphy_pixel0
-       -> dclk_vp1
-
-Best regards,
-Damon
-
-[0] 
-https://lore.kernel.org/all/20261230032150.316565-1-damon.ding@rock-chips.com/
