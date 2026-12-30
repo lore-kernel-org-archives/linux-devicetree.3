@@ -1,121 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798612390;
-	b=QyMer6XS0uuNoXNKxbgJDdI7Um4ndNzE1Tfkba7kG4JoYSKl+GAe0ehNiuYLtRuv5wYK
-	 EMlq784L61THpfit7t/r0uJyJ3H63ea4ygnxslt+JdAei+mvuS09APnubEDT1rmFCXXZD
-	 vZ0IdFeOA+XxdzglMMB1Wp/kDtl9PHFHWXtga0jkNLhZ5OAPBdHVrfnzjAyW4A5ppW8oN
-	 twKAx1NUMYVqvNc5o+GuwCbK4MyWpv9XMZ07Bes5Mq01+YuHKsusNJNTPrmImNOXjIHN9
-	 As5Vs9zMAZPlqBNZYbMNlWQz1dh+rPr/5OTwMnEml1vwl+LRxs7juXKCnaA0GhkPyuA==
+	t=1798612426;
+	b=roTc3fQMqSIELG8tpgcZM8gxxc53aoF5amT1BtH7WYl+X03kPulwh/lC0PjFTTnhs8cC
+	 l+Pkzpl4wSXTaMCO3+FstjBg938FNHhduFEV3d1bD2JG3a5cgSPnvYuKbz3v5tqbH+STT
+	 LdhhtW6ZZ9uQwJ4VUmHUfT7K47GPiyn/Usim5cjfX4aXzeyfbfNSzHlP2J9NclcFlsfNK
+	 VKKos+Pea5BeA3f210QTYbdvOx51+Uo8//7fvoeW7nI249Nuoj+Jv4o5WYvRKRhFjROgT
+	 4rf4CyQ40O3CHe1H1bm97GU7i4Lq6Sf3zHViBPYYP8ZFgVr08/Y8elnQkb/z3plLuCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798612390;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=a7N679vjMU324xNf2GbGXCpeQhw+RthFAW3m7AIuvjE=;
-	b=KSs9jazLl5h0md3mf8P9jI9XCDnZqGMrOjXBZfWKUkzemUHrnIg/fTK2BaS7aEXYmIGa
-	 K5RgYONGv6yfuSehncKdhA8lqjcceWAbGPDB3pXXFZh97v9ng1DUB6daE08meDaUpSGR6
-	 ehjpUnVuAsAqVgnrhjEwTAsMnyPbaDS4UI8My7osdZNPS0Y3RqHnV8E1D/Uv+DXwX9aWK
-	 nOIiMBosEPcLCnLJPfZK7hMJOZQRKzOUKqnxSL8ZrKIh4v43RYzO7wcyJ4UUjReQAfvmQ
-	 1+I9aGYx0+pq/nTBpSKwxpVYk4Ncq0iuLPuX77mZF8ihbmHeo9FUmnmvoyQXPob7AJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798612426;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/K2malcq4Zp+vhY83ktJb5e9JyrLB/Qx08y9akbRhtQ=;
+	b=eWP5ZOp1SfZXbBJBgMk5J+Kl8u/RSfUBg162dSsf+BNRq5676/cgK2D13NglO7PeJadG
+	 v+f6p8+nrqYrLukY4yhcJwW0seSHw+5ZSeeDeQq9yPY2WEHo7OsrVYzgl6EDKgHA3UqDj
+	 ZtXX9Ogtojz1DMtxUVkiuqnueCAIYjuGDWPADp3EUanMxRFa664hxRPPIgz89O/fd1aju
+	 izvBeVEFYHwkSP58ilaypHhvWgGTJVEX+einTt5dfPLoEdrNM8G+HJcmr7rHKAXC89NrZ
+	 PP4EP83Z81qZGIYk+UbdhfhB4HNWc/mA7cyxojadn6+UrSqObbNNBIzy0lYHAzWHIdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k6S7OLiC;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=c1+FXfb2;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6v8ikKm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4620606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4620606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B012606A31F;
+	Wed, 30 Dec 2026 06:33:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k6S7OLiC;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=c1+FXfb2
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTNbTpw1366849
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:33:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=a7N679vjMU3
-	24xNf2GbGXCpeQhw+RthFAW3m7AIuvjE=; b=k6S7OLiC3kyXfmdX44psXv6S8ax
-	2zKl4jJi3PO4VWtlsA4f0jGGpZdotP+UT9LgWuxnb8h7uRraQnjx7e7pbMZUuQhl
-	XVoN466U8kmGnsxr/23jssLxIz6NkP2UJUT9Cj09ffAmN8q8oicFohKEOBZJSsQF
-	mxLa7CfoiOwx8E7ycirbwMCRnbcaJIRey/pjqKS1K9c+Ry6BiKsmNgk4DC4Q6fLm
-	LCS2+0LnSmq+oB9zJ18zpFZke+LH6mh0Rg9Ufi+x78l8BMdfq2pHL3c/RnSP5Ay2
-	BP2LUnJtPQOKDZIjHXCSdUr1zNOo01dVHs7qYAoNlK48G9s/eiwMGkfMvQA==
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvf89jaxr-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:33:08 +0000 (GMT)
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce1ba3fb3d7so4000929a12.0
-        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 22:33:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798612388; x=1799217188; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=a7N679vjMU324xNf2GbGXCpeQhw+RthFAW3m7AIuvjE=;
-        b=c1+FXfb2e05wvWYyK/1RXdgBYJDt60Zgt0j7cxqobGDA8n+gZI467JDYxBugNv9mXH
-         mFBUpX/wPTZ2kHZQwYoJG0wis0zO6rceTTuKieInTZRO2ydyeT+gp3btHm9EMtTzU242
-         XEUUhjfk0Oxvo7LgWRD2hSD194+zXhSNlggPIQa2LNjhID3JF0bybO5JmBQCLnahVrYR
-         vBV/DDldsQPlNoCNeTyikd2Qx3jav09MnKW55ySQYCPjEPWqf8NBW1XW5pCWPxDawKyx
-         BZ4hxzHs2eQbeHHij6lIL9D9FqLuPuhprPoY8DPetyyYJY80tD6+OwRvj9f+Jy6b0e+C
-         F4GQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798612388; x=1799217188;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a7N679vjMU324xNf2GbGXCpeQhw+RthFAW3m7AIuvjE=;
-        b=h6QbQLKdQCoDJP2Qhb7pojkXzcGw4ma4UU26AAGDTP32EpEwzxlQzKvFDiDtLyx9hM
-         PL9iMwo+NW0PhqE202PJB2ghfbmiuqGOU07RQXJMXj4JlmsQ0x31sgiPw31q2w0IIIXR
-         seKO2ipmamfLOm5wlPhHsf2FnIoXw4lqA12ESzsndIc1+aQjzpoB9+6p5Nq/sbkU9q5y
-         SvMakACTZxz2ITZczCNMxrlbbAVbwnjaW0PnnpHN8Zrx8qLMehZY6mXtXPohDgtPYm5z
-         67PpaZL+fHn78vST+14JcIyIkKMjpjl5dvaTREP2pSB5TGmg0aedl1fcLJqyI2ma0AmL
-         w3aA==
-X-Forwarded-Encrypted: i=1; AL+hErHC0HVzsGLT94d9O3by7kHPPoXQiuFtsywtIB6QuXKQqwb8/TiAkMBw/StxlBWVM4HHXO821WcUuMgA@vger.kernel.org
-X-Gm-Message-State: AB4q+uFpi/p1TynR3SjwUPDBLMHaX4P3vorYbtzQzf8r65+zTf8sMKFp
-	cL3xOaXKAHZ3FoWpKe+6enpbTCwh8CFy8S+P1kjguW99zaZgUpjb1HZUBPHbqvmxO297q16z1St
-	cY4lkBm55dsiUtfE2oWUPz0z+OvA7jyriSId23nmlGQZQOr4D0GOJzBZVaTHpQGFI
-X-Gm-Gg: AZFdTZd/5FZHEC9v5x1jtrH8hg0QSAk+LMCuCTL86UO91octg9mnAOkBHrhbW3Mt9yZ
-	EdfVFIqQNMc32VtN6cVBkK5NuEtQ42T18FWlkDt51wpVKUNvtk7Hhl8ss8w7WYnowhXpZuTJ2hV
-	61sIMllGIXGzzuJKt9mOX4ZwLqLOQBGWJlZPbvG040WddDajcUqNHqdBaAxmkv9FF7LJOWJgKhs
-	+VCJizlimmEoeQnAuAPYkx6VzCHrSsmV5SAuEJe7Yq+Hm1WO61+7NA2fTumTWB3UukKR5wpex9w
-	xYHozjG/AGc56JY4swRQAj6KR8XklI+Q+BAo4KOyL3/eX8cOERdzjDR2ZqdvuQtgMlJBl9zWwXG
-	i5mlkru7SjHhqFsyQRWDR7K8zdV6e65BMGtPHFurX73tiySn5ZsaUULUHuKA0VTnV0s9GdK+6fC
-	LKwHMFAXCaOH8Mjo7ydRA=
-X-Received: by 2002:a05:6a20:a105:b0:42f:772d:ebb2 with SMTP id adf61e73a8af0-430dd31dffcmr23536950637.13.1798612387736;
-        Tue, 29 Dec 2026 22:33:07 -0800 (PST)
-X-Received: by 2002:a05:6a20:a105:b0:42f:772d:ebb2 with SMTP id adf61e73a8af0-430dd31dffcmr23536931637.13.1798612387228;
-        Tue, 29 Dec 2026 22:33:07 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc6csm23037014a12.23.2026.12.29.22.33.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:33:06 -0800 (PST)
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Dmitry Baryshkov <lumag@kernel.org>, devicetree@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH RFC v3 2/2] arm64: dts: qcom: nord: Add DTs for "AD" SKUs
-Date: Wed, 30 Dec 2026 14:32:46 +0800
-Message-ID: <20261230063246.2151156-3-shengchao.guo@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230063246.2151156-1-shengchao.guo@oss.qualcomm.com>
-References: <20261230063246.2151156-1-shengchao.guo@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6v8ikKm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C3E51F000DA;
+	Wed, 30 Dec 2026 06:33:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798612425;
+	bh=/K2malcq4Zp+vhY83ktJb5e9JyrLB/Qx08y9akbRhtQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=g6v8ikKm8w252HAdk5nXbtng9De+Ld/79QN1k001yrCLW2BB21lGRTe6aURQZkl+N
+	 3RAqYOPXKaDIl5OVPxAAmc5Ps5ucJkgRWUbX0sPRZndXh3wbnVwOANgd1TDNCoYqjQ
+	 rfQMTIv/qv5Ay1S4XHIslFG+HitTeBkNjOf9RY0VpdEpD8zKBThcbnOXkWogKV3rVn
+	 JxtL8ZEYTgKLdVC8gE6E1FUVJgdtN/PLg+oDLvzULvJEeX/nthbatKdpgPL9K31fDo
+	 5s5z7WGDdF7SuScbceRjyQICS7szvIfaW4SIYPVLi5TgmuDJYW14dKBDzC9Sxqf6GF
+	 5Ku1dfYV5z0EQ==
+Message-ID: <sashiko-outbox-292365@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 08/25] drm/msm/dcp: Add HFI VirtIO transport
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
+Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261230-jshekhar-dcp-v4-v5-8-a036104d5bbf@oss.qualcomm.com>
+References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
+ <20261230-jshekhar-dcp-v4-v5-8-a036104d5bbf@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -125,223 +61,530 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNSBTYWx0ZWRfX0zLJIDnn6nxZ
- Kil20ndgKYLVSdChAvUkOcOlRNSEysCQSfoxzrRoebnfkOItatZTovZmcMHvprMq56n89+J5+9y
- W2udhSueCRh8i5sDHFBVK9QXEryB78qtwEcBUpFDLa8GXH/8XJ3m7DqhqmZJyCQkRzj0QkCYEGv
- FnCYIbavKGbRUxdnBXZZonCf0sKi9cV2CQGx7PZgiLZk4WO8amO4hUQOxcV/ET0v9ZL1QJadHPu
- FIBcZCsWRtOZeKaGHK31gNip9LAZTuNoF9HJmgVJRX40y9RGjbZlXsoMvjyUp9uW9LnZuQnWkk4
- tuY2MBhOswFSFEyS8GRSUe/wBxYOcr0E/pZX90niwS/AWZ9+932JYsLmplCJbpatpBSXLUE/my1
- P6PMIqJHTV0pV/uyE20afKSsK85d8FAqWQHP0p0d1TuknTh8zJLV9sG3lQXZpbhR+GGSma41vr/
- XUCTv9yAMZtYtkSM4mA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNSBTYWx0ZWRfX3BDjt1caxwJ7
- xIanyHrF+kmE19PBCoSQ0doEufws21nQqaRO5ujPyEzqGWectlQUywSzkR4ViOs/ctWMT4WrsLZ
- KmdnE62ciJTo5eSmZMdoCu+ddw0GMgY=
-X-Proofpoint-GUID: KHQM5nza-8yek-UYsAKKWWzDbNJ9rbnb
-X-Proofpoint-ORIG-GUID: KHQM5nza-8yek-UYsAKKWWzDbNJ9rbnb
-X-Authority-Analysis: v=2.4 cv=LPzz05W9 c=1 sm=1 tr=0 ts=6b34a5a4 cx=c_pps
- a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=yzENNbaWJlfnLhQGrngA:9 a=_Vgx9l1VpLgwpw_dHYaR:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 phishscore=0 bulkscore=0 adultscore=0
- malwarescore=0 lowpriorityscore=0 spamscore=0 impostorscore=0
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612300025
+Date: Wed, 30 Dec 2026 06:33:45 +0000
 
-Nord "AD" SKUs, such as QAM8797P-AD and IQ10800MD-AD, have NSP2/3 fused
-off. Booting them with the full feature DTB results in crashes when the
-kernel tries to bring up the fused-off remoteprocs and the NSP2/3
-CoreSight nodes. Both RRD and Ride boards are shipped with AD parts.
+Thank you for your contribution! Sashiko AI review found 17 potential
+issues to consider:
+- [Medium] drm/msm/dcp: dcp_hfi_prepost_resp_bufs() fails init on rings
+  under 64 entries
+- [Medium] drm/msm/dcp: UAF race between cmd buffer alloc and
+  dcp_hfi_stop()/deinit()
+- [Medium] drm/msm/dcp: dcp_hfi_resp_work() ignores shutdown_in_progress
+  in drain loop
+- [Medium] drm/msm/dcp: unordered vq and shutdown updates in
+  dcp_hfi_restore_queues()
+- [Medium] drm/msm/dcp: per-response kmemdup() churn and OOM drop in
+  dcp_hfi_resp_work()
+- [Medium] drm/msm/dcp: open-coded 30-40ms polling loop in
+  _dcp_hfi_buf_alloc()
+- [Medium] drm/msm/dcp: broken virtqueue interrupt suppression in HFI
+  callbacks/drain
+- [Medium] drm/msm/dcp: unbounded repost retry on broken resp_vq and
+  spurious notify
+- [Medium] drm/msm/dcp: completed TX descriptors only reclaimed in
+  dcp_hfi_cmd_callback()
+- [Low] drm/msm/dcp: dcp_hfi_send_sync_on_vq() ignores completion on
+  timeout race
+- [Low] drm/msm/dcp: triplicated packet packing, dead vq arg, and unused
+  buf->comp
+- [Low] drm/msm/dcp: TOCTOU shutdown_in_progress check in
+  dcp_hfi_cmd_callback()
+- [Low] drm/msm/dcp: dcp_hfi_pending_add() masks errno and
+  pending_find() erases
+- [Low] drm/msm/dcp: unratelimited hex dump and error logs in
+  dcp_hfi_resp_work()
+- [Low] drm/msm/dcp: O(N^2) packet unpacking in dcp_hfi_resp_work()
+- [Low] drm/msm/dcp: transport shutdown misreported as -ENOMEM in HFI
+  send paths
+- [Low] drm/msm/dcp: redundant xa_init() after xa_destroy() in
+  dcp_hfi_cancel_pending()
+--
 
-Add nord-sku-ad.dtsi, which disables the nodes describing the fused-off
-hardware: the CDSP2/3 remoteprocs and their SMP2P nodes, and the NSP2/3
-TPDA, funnel and static TPDM nodes. Add nord-sku-ad-<board>.dts for
-nord-ride, nord-ride-embedded and nord-rrd, which includes the board
-DTS and nord-sku-ad.dtsi. Add labels for the CDSP2/3 SMP2P nodes in
-nord.dtsi, so that they can be disabled by reference.
+commit 4ab404c4ef9d8422d40c12aa984e8d6d045d0f23
+Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-The AD board DTS files override the root compatible and model inherited
-from the full-feature board DTS. Otherwise the full-feature and AD DTBs
-of a board are indistinguishable by compatible, and a loader selecting
-a DTB by compatible, like systemd-stub with .dtbauto sections, may boot
-an AD board with the full-feature DTB, or the other way around.
+drm/msm/dcp: Add HFI VirtIO transport
 
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/Makefile             | 11 ++++
- .../dts/qcom/nord-sku-ad-ride-embedded.dts    | 12 +++++
- arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts | 12 +++++
- arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts  | 12 +++++
- arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi     | 52 +++++++++++++++++++
- arch/arm64/boot/dts/qcom/nord.dtsi            |  4 +-
- 6 files changed, 101 insertions(+), 2 deletions(-)
- create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad-ride-embedded.dts
- create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts
- create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts
- create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi
+This commit adds the HFI VirtIO transport layer for DCP, managing DMA
+command and response buffer pools, virtqueue callbacks, and synchronous
+and asynchronous command submission and teardown.
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 238f75831f78..29d43dcbcc72 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -218,6 +218,17 @@ dtb-$(CONFIG_ARCH_QCOM)	+= nord-rrd.dtb
- nord-rrd-el2-dtbs	:= nord-rrd.dtb nord-el2.dtbo
- dtb-$(CONFIG_ARCH_QCOM)	+= nord-rrd-el2.dtb
- 
-+dtb-$(CONFIG_ARCH_QCOM)	+= nord-sku-ad-ride.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= nord-sku-ad-ride-embedded.dtb
-+
-+nord-sku-ad-ride-embedded-el2-dtbs	:= nord-sku-ad-ride-embedded.dtb nord-el2.dtbo
-+dtb-$(CONFIG_ARCH_QCOM)	+= nord-sku-ad-ride-embedded-el2.dtb
-+
-+dtb-$(CONFIG_ARCH_QCOM)	+= nord-sku-ad-rrd.dtb
-+
-+nord-sku-ad-rrd-el2-dtbs	:= nord-sku-ad-rrd.dtb nord-el2.dtbo
-+dtb-$(CONFIG_ARCH_QCOM)	+= nord-sku-ad-rrd-el2.dtb
-+
- dtb-$(CONFIG_ARCH_QCOM)	+= purwa-iot-evk.dtb
- 
- purwa-iot-evk-edp-dtbs	:= purwa-iot-evk.dtb purwa-iot-evk-edp.dtbo
-diff --git a/arch/arm64/boot/dts/qcom/nord-sku-ad-ride-embedded.dts b/arch/arm64/boot/dts/qcom/nord-sku-ad-ride-embedded.dts
-new file mode 100644
-index 000000000000..67aacce71bee
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/nord-sku-ad-ride-embedded.dts
-@@ -0,0 +1,12 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+#include "nord-ride-embedded.dts"
-+#include "nord-sku-ad.dtsi"
-+
-+/ {
-+	model = "Qualcomm Technologies, Inc. SA8797P SKU-AD Ride";
-+	compatible = "qcom,sa8797p-sku-ad-ride-embedded", "qcom,nord";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts b/arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts
-new file mode 100644
-index 000000000000..471ce9cb14ed
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts
-@@ -0,0 +1,12 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+#include "nord-ride.dts"
-+#include "nord-sku-ad.dtsi"
-+
-+/ {
-+	model = "Qualcomm Technologies, Inc. SA8797P SKU-AD Ride";
-+	compatible = "qcom,sa8797p-sku-ad-ride", "qcom,nord";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts b/arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts
-new file mode 100644
-index 000000000000..95ae22d6e0fe
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts
-@@ -0,0 +1,12 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+#include "nord-rrd.dts"
-+#include "nord-sku-ad.dtsi"
-+
-+/ {
-+	model = "Qualcomm Technologies, Inc. IQ10 SKU-AD RRD";
-+	compatible = "qcom,iq10-sku-ad-rrd", "qcom,nord";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi b/arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi
-new file mode 100644
-index 000000000000..7c3e976bc14e
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi
-@@ -0,0 +1,52 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+&nsp2_funnel {
-+	status = "disabled";
-+};
-+
-+&nsp2_tpda {
-+	status = "disabled";
-+};
-+
-+&nsp2_tpdm0 {
-+	status = "disabled";
-+};
-+
-+&nsp2_tpdm1 {
-+	status = "disabled";
-+};
-+
-+&nsp3_funnel {
-+	status = "disabled";
-+};
-+
-+&nsp3_tpda {
-+	status = "disabled";
-+};
-+
-+&nsp3_tpdm0 {
-+	status = "disabled";
-+};
-+
-+&nsp3_tpdm1 {
-+	status = "disabled";
-+};
-+
-+&remoteproc_cdsp2 {
-+	status = "disabled";
-+};
-+
-+&remoteproc_cdsp3 {
-+	status = "disabled";
-+};
-+
-+&smp2p_cdsp2 {
-+	status = "disabled";
-+};
-+
-+&smp2p_cdsp3 {
-+	status = "disabled";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
-index 3d40ba850956..27a1cea55356 100644
---- a/arch/arm64/boot/dts/qcom/nord.dtsi
-+++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-@@ -1013,7 +1013,7 @@ smp2p_cdsp1_in: slave-kernel {
- 		};
- 	};
- 
--	smp2p-cdsp2 {
-+	smp2p_cdsp2: smp2p-cdsp2 {
- 		compatible = "qcom,smp2p";
- 		interrupts-extended = <&ipcc0 IPCC_MPROC_NSP2
- 					      IPCC_MPROC_SIGNAL_SMP2P
-@@ -1035,7 +1035,7 @@ smp2p_cdsp2_in: slave-kernel {
- 		};
- 	};
- 
--	smp2p-cdsp3 {
-+	smp2p_cdsp3: smp2p-cdsp3 {
- 		compatible = "qcom,smp2p";
- 		interrupts-extended = <&ipcc0 IPCC_MPROC_NSP3
- 					      IPCC_MPROC_SIGNAL_SMP2P
--- 
-2.43.0
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_core.c b/drivers/gpu/drm/msm=
+/dcp/dcp_hfi_core.c
+> new file mode 100644
+> index 0000000000000..5f5e7ef4ece36
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_core.c
+> @@ -0,0 +1,899 @@
 
+[ ... ]
+
+> +	if (atomic_read(&hfi->shutdown_in_progress)) {
+> +		dev_dbg(hfi->dev,
+> +			"HFI shutdown in progress =E2=80=94 refusing %s buffer allocation\n",
+> +			pool_name);
+> +		return NULL;
+> +	}
+
+[Severity: Low]
+Should _dcp_hfi_buf_alloc() and dcp_hfi_buf_alloc_atomic() distinguish
+transport shutdown from pool exhaustion?
+
+Because both return NULL in either case, dcp_hfi_send_sync_on_vq(),
+dcp_hfi_send_no_wait_flags(), and dcp_hfi_send_no_wait_atomic_flags()
+report -ENOMEM and log misleading TX pool exhaustion errors during
+teardown, whereas dcp_hfi_send_cmd_async() and dcp_hfi_stop() return
+-ENODEV.  Returning ERR_PTR(-ENODEV) vs ERR_PTR(-ENOMEM) would keep
+error reporting consistent.
+
+> +
+> +	for (retry =3D 0; retry <=3D DCP_HFI_BUF_ALLOC_RETRIES; retry++) {
+> +		if (atomic_read(&hfi->shutdown_in_progress))
+> +			return NULL;
+> +
+> +		spin_lock_irqsave(lock, flags);
+> +		if (!list_empty(free_list)) {
+> +			buf =3D list_first_entry(free_list,
+> +					       struct dcp_hfi_buf, node);
+> +			list_del(&buf->node);
+> +		}
+> +		spin_unlock_irqrestore(lock, flags);
+
+[Severity: Medium]
+Can a sender holding a checked-out command buffer hit a use-after-free
+when dcp_hfi_stop() and dcp_hfi_deinit() tear down the pools?
+
+Both _dcp_hfi_buf_alloc() and dcp_hfi_buf_alloc_atomic() check
+shutdown_in_progress before taking cmd_lock, and neither records an
+active borrower count.  dcp_hfi_stop() sets shutdown_in_progress under
+cmd_lock and returns without waiting for checked-out buffers to come
+back before dcp_hfi_deinit() frees the DMA pools:
+
+CPU0                              CPU1
+dcp_hfi_send_sync()
+  _dcp_hfi_buf_alloc()
+    shutdown_in_progress =3D=3D 0
+                                  dcp_hfi_stop()
+                                    lock(&hfi->cmd_lock)
+                                    shutdown_in_progress =3D 1
+                                    unlock(&hfi->cmd_lock)
+    lock(&hfi->cmd_lock)
+    pop buf from cmd_free_list
+    unlock(&hfi->cmd_lock)
+                                  dcp_hfi_deinit()
+                                    dma_free_coherent(buf->data)
+  hfi_create_header(buf->data)    <-- use-after-free
+
+Even without the TOCTOU, a sender that pops a buffer just before
+dcp_hfi_stop() can still write into freed DMA memory during device
+unbind, or submit a stale pre-suspend packet after
+dcp_hfi_restore_queues() clears shutdown_in_progress.  Checking
+shutdown_in_progress under cmd_lock and draining checked-out command
+buffers in dcp_hfi_stop() would close this window.
+
+> +
+> +		if (buf)
+> +			return buf;
+> +
+> +		if (retry < DCP_HFI_BUF_ALLOC_RETRIES)
+> +			usleep_range(DCP_HFI_BUF_ALLOC_SLEEP_US_MIN,
+> +				     DCP_HFI_BUF_ALLOC_SLEEP_US_MAX);
+> +	}
+
+[Severity: Medium]
+Can this open-coded polling loop stall display threads for 30-40 ms per
+retry even when TX buffers are freed microseconds later?
+
+Neither dcp_hfi_cmd_callback(), dcp_hfi_buf_free(), nor dcp_hfi_stop()
+wakes threads sleeping in usleep_range(30000, 40000).  Transient
+exhaustion of the 64-entry TX pool therefore drops multiple frames on
+60-120 Hz displays and delays shutdown detection.  Replacing the polling
+loop with a wait_queue_head_t and wait_event_timeout() woken on buffer
+return and shutdown would avoid these stalls.
+
+[ ... ]
+
+> +struct dcp_hfi_buf *dcp_hfi_buf_alloc_atomic(struct dcp_hfi *hfi)
+> +{
+> +	struct dcp_hfi_buf *buf =3D NULL;
+> +	unsigned long flags;
+> +
+> +	if (atomic_read(&hfi->shutdown_in_progress))
+> +		return NULL;
+> +
+> +	spin_lock_irqsave(&hfi->cmd_lock, flags);
+> +	if (!list_empty(&hfi->cmd_free_list)) {
+> +		buf =3D list_first_entry(&hfi->cmd_free_list,
+> +				       struct dcp_hfi_buf, node);
+> +		list_del(&buf->node);
+> +	}
+> +	spin_unlock_irqrestore(&hfi->cmd_lock, flags);
+> +
+> +	return buf;
+> +}
+
+[Severity: Medium]
+Can atomic callers fail with -ENOMEM or -ENOSPC even when completed TX
+buffers are already waiting in cmd_vq?
+
+virtqueue_get_buf() on cmd_vq is only called from dcp_hfi_cmd_callback()
+in IRQ context, never in dcp_hfi_buf_alloc_atomic(), _dcp_hfi_buf_alloc(),
+or dcp_hfi_send_cmd_async().  When an IRQ-disabled caller such as
+dcp_crtc_vblank() runs while cmd_free_list is empty, dcp_hfi_cmd_callback()
+cannot run on that CPU to reclaim completed descriptors, dropping the
+command.  Reclaiming used buffers from cmd_vq under cmd_lock when the
+free list is empty or on -ENOSPC would prevent these spurious failures.
+
+> +
+> +/* Multi-packet headers register each response completion before submiss=
+ion. */
+> +int dcp_hfi_pending_add(struct dcp_hfi *hfi,
+> +			struct dcp_hfi_completion *comp)
+> +{
+> +	unsigned long flags;
+> +	int ret;
+> +
+> +	spin_lock_irqsave(&hfi->pending_lock, flags);
+> +	ret =3D xa_insert(&hfi->pending_xa, comp->packet_id, comp, GFP_ATOMIC);
+> +	spin_unlock_irqrestore(&hfi->pending_lock, flags);
+> +
+> +	if (ret < 0) {
+> +		dev_err_ratelimited(hfi->dev,
+> +				    "HFI pending XArray full or collision at pkt_id=3D%u: %d\n",
+> +			comp->packet_id, ret);
+> +		return -EBUSY;
+> +	}
+> +	return 0;
+> +}
+> +
+> +struct dcp_hfi_completion *dcp_hfi_pending_find(struct dcp_hfi *hfi,
+> +						u32 packet_id)
+> +{
+> +	unsigned long flags;
+> +	struct dcp_hfi_completion *comp;
+> +
+> +	spin_lock_irqsave(&hfi->pending_lock, flags);
+> +	comp =3D xa_erase(&hfi->pending_xa, packet_id);
+> +	spin_unlock_irqrestore(&hfi->pending_lock, flags);
+> +	return comp;
+> +}
+
+[Severity: Low]
+Should dcp_hfi_pending_add() return ret instead of overwriting -ENOMEM
+from xa_insert() with -EBUSY?
+
+Also, dcp_hfi_pending_find() destructively removes the entry with
+xa_erase(), and every caller uses it only for removal.  Naming it
+dcp_hfi_pending_remove() or dcp_hfi_pending_erase() would match what it
+actually does.
+
+[ ... ]
+
+> +	xa_destroy(&hfi->pending_xa);
+> +	xa_init(&hfi->pending_xa);
+> +	spin_unlock_irqrestore(&hfi->pending_lock, flags);
+
+[Severity: Low]
+Is the xa_init() call after xa_destroy() needed?
+
+xa_destroy() already resets the XArray to empty and leaves it reusable,
+while xa_init() re-initializes the embedded xa_lock spinlock in place
+from a second call site, assigning a duplicate lockdep class key across
+suspend/resume cycles.
+
+[ ... ]
+
+> +void dcp_hfi_cmd_callback(struct virtqueue *vq)
+> +{
+> +	struct dcp_drv *drv =3D vq->vdev->priv;
+> +	struct dcp_hfi *hfi =3D drv ? drv->hfi : NULL;
+> +
+> +	struct dcp_hfi_buf *buf;
+> +	unsigned int len;
+> +	unsigned long flags;
+> +
+> +	if (!hfi)
+> +		return;
+> +
+> +	if (atomic_read(&hfi->shutdown_in_progress))
+> +		return;
+> +
+> +	spin_lock_irqsave(&hfi->cmd_lock, flags);
+
+[Severity: Low]
+Should dcp_hfi_cmd_callback() re-check shutdown_in_progress after
+acquiring cmd_lock?
+
+Because the check happens before locking, a callback that reads 0 can
+block on cmd_lock while dcp_hfi_stop() sets shutdown_in_progress =3D 1
+and returns, then touch cmd_vq and re-enable callbacks concurrently with
+virtio_reset_device().
+
+> +	virtqueue_disable_cb(vq);
+> +	do {
+> +		while ((buf =3D virtqueue_get_buf(vq, &len)) !=3D NULL)
+> +			_dcp_hfi_buf_free_locked(buf, &hfi->cmd_free_list);
+> +	} while (!virtqueue_enable_cb(vq));
+> +	spin_unlock_irqrestore(&hfi->cmd_lock, flags);
+> +}
+
+[Severity: Medium]
+Does calling virtqueue_disable_cb() outside the drain loop defeat
+interrupt suppression on retry iterations?
+
+virtqueue_enable_cb() re-enables callbacks before polling, so when it
+returns false, interrupts remain enabled for every subsequent pass.  The
+same pattern appears in dcp_hfi_resp_work() (where the retry pass also
+drops resp_drain_lock with local IRQs enabled while unpacking packets),
+and dcp_hfi_resp_callback() schedules resp_work without disabling RX
+callbacks, allowing bursty responses to trigger spurious interrupts and
+redundant schedule_work() wakeups.
+
+[ ... ]
+
+> +			resp_data =3D kmemdup(buf->data, len, GFP_KERNEL);
+> +			if (!resp_data)
+> +				goto repost;
+
+[Severity: Medium]
+Can this per-response kmemdup() stall or silently drop HFI responses
+under memory pressure?
+
+Every firmware response and high-frequency display event allocates up to
+4 KiB with GFP_KERNEL and frees it before returning; under memory
+pressure, direct reclaim stalls the single response worker, and an OOM
+failure drops the response without logging or waking pending
+dcp_hfi_send_sync() waiters, leading to multi-second timeouts.  Because
+resp_work never runs concurrently with itself and resp_data does not
+escape the function, a single pre-allocated DCP_HFI_BUF_SIZE scratch
+buffer on struct dcp_hfi avoids both the allocator churn and OOM drops.
+
+[ ... ]
+
+> +			if (rc) {
+> +				dev_warn_ratelimited(hfi->dev,
+> +						     "HFI resp: invalid header (rc=3D%d) len=3D%u\n",
+> +					     rc, len);
+> +				print_hex_dump(KERN_WARNING, "HFI resp raw: ",
+> +					       DUMP_PREFIX_OFFSET, 16, 4,
+> +					       resp_data, min_t(u32, len, 64), false);
+> +				goto free_response;
+> +			}
+
+[Severity: Low]
+Can repeated malformed responses or error packets flood the kernel log?
+
+print_hex_dump() runs unconditionally on every invalid header, bypassing
+the preceding dev_warn_ratelimited().  Inside the per-packet loop below,
+HFI_RX_FLAGS_SYSTEM_ERROR and HFI_RX_FLAGS_DEVICE_ERROR also use
+unratelimited dev_err() (up to 127 messages per 4 KiB buffer), and the
+length check above logs "short buffer" even when len exceeds
+DCP_HFI_BUF_SIZE.
+
+> +
+> +			for (pkt_num =3D 1; pkt_num <=3D hdr_info.num_packets; pkt_num++) {
+> +				memset(&pkt_info, 0, sizeof(pkt_info));
+> +				rc =3D hfi_unpacker_get_packet_info(&hdl, pkt_num,
+> +								  &pkt_info);
+
+[Severity: Low]
+Is this packet loop O(N^2) on multi-packet HFI responses?
+
+Each call to hfi_unpacker_get_packet_info() re-runs
+hfi_sanitize_cmd_buff() over all packets and then walks from packet 1 to
+pkt_num via hfi_packet_at().  Sanitizing the buffer once before the loop
+and advancing a packet pointer sequentially would make unpacking linear.
+
+[ ... ]
+
+> +repost:
+> +			spin_lock_irqsave(&hfi->resp_drain_lock, drain_flags);
+> +			dcp_hfi_buf_init_sg(buf, DCP_HFI_BUF_SIZE);
+> +			if (virtqueue_add_inbuf_premapped(vq, &buf->sg, 1, buf,
+> +							  NULL, GFP_ATOMIC)) {
+> +				list_add_tail(&buf->node, &hfi->resp_repost_list);
+> +				if (!atomic_read(&hfi->shutdown_in_progress))
+> +					schedule_delayed_work(&hfi->resp_repost_work,
+> +							      msecs_to_jiffies(20));
+> +			}
+> +		}
+> +
+> +		if (virtqueue_kick_prepare(vq))
+> +			virtqueue_notify(vq);
+> +		if (virtqueue_enable_cb(vq))
+> +			break;
+> +	}
+
+[Severity: Medium]
+Can dcp_hfi_resp_work() keep reposting buffers, ringing the doorbell,
+and looping after dcp_hfi_stop() sets shutdown_in_progress?
+
+shutdown_in_progress is only checked once at function entry, and the
+for (;;) loop has no per-invocation budget.  Because dcp_hfi_stop()
+blocks in cancel_work_sync(&hfi->resp_work) before virtio_reset_device()
+stops the firmware, continuous firmware events can keep
+virtqueue_enable_cb() returning false and stall teardown.  Re-checking
+shutdown_in_progress under resp_drain_lock before reposting or
+re-enabling callbacks, and bounding the number of buffers processed per
+invocation, would prevent this.
+
+[ ... ]
+
+> +static int dcp_hfi_send_sync_on_vq(struct dcp_hfi *hfi,
+> +				   struct virtqueue *vq __maybe_unused,
+> +				   u32 cmd,
+
+[Severity: Low]
+Can the dead vq parameter and the duplicated single-packet packing code
+be cleaned up?
+
+dcp_hfi_send_sync_on_vq() is always passed NULL for vq, and the same
+~30-line header and packet setup is repeated verbatim in
+dcp_hfi_send_sync_on_vq(), dcp_hfi_send_no_wait_flags(), and
+dcp_hfi_send_no_wait_atomic_flags().  Also, struct dcp_hfi_buf.comp in
+dcp_hfi.h is never read and holds a dangling pointer to a stack-local
+completion until TX reclamation.
+
+[ ... ]
+
+> +	if (!wait_for_completion_timeout(&comp.done, msecs_to_jiffies(timeout_m=
+s))) {
+> +		dev_err(hfi->dev,
+> +			"HFI cmd=3D0x%x buf_type=3D%s object_id=3D%u timed out after %ums (pk=
+t_id=3D%u)\n",
+> +			cmd, dcp_hfi_cmd_buff_type_name(cmd_type), object_id,
+> +			timeout_ms, packet_id);
+> +		dcp_hfi_pending_find(hfi, packet_id);
+> +		return -ETIMEDOUT;
+> +	}
+> +
+> +	return comp.status;
+
+[Severity: Low]
+Can dcp_hfi_send_sync_on_vq() return a false -ETIMEDOUT when the
+response arrives right as the timeout expires?
+
+Both dcp_hfi_complete_pending() and dcp_hfi_cancel_pending() erase
+packet_id and store comp.status under pending_lock.  If that runs
+between wait_for_completion_timeout() returning 0 and
+dcp_hfi_pending_find() locking pending_lock, dcp_hfi_pending_find()
+returns NULL, meaning comp.status is already valid; checking its return
+value before logging an error and returning -ETIMEDOUT avoids masking
+the real status.
+
+[ ... ]
+
+> +static int dcp_hfi_prepost_resp_bufs(struct dcp_hfi *hfi)
+> +{
+> +	int i, ret;
+> +
+> +	for (i =3D 0; i < DCP_HFI_RESP_POOL_SIZE; i++) {
+> +		struct dcp_hfi_buf *buf =3D &hfi->resp_pool[i];
+> +
+> +		dcp_hfi_buf_init_sg(buf, DCP_HFI_BUF_SIZE);
+> +
+> +		ret =3D virtqueue_add_inbuf_premapped(hfi->resp_vq, &buf->sg, 1,
+> +						    buf, NULL, GFP_KERNEL);
+> +		if (ret) {
+> +			dev_warn(hfi->dev,
+> +				 "resp_vq full at buf %d/%d: %d\n",
+> +				 i, DCP_HFI_RESP_POOL_SIZE, ret);
+> +			break;
+> +		}
+> +	}
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Does dcp_hfi_prepost_resp_bufs() fail probe and resume whenever resp_vq
+has fewer than 64 descriptors?
+
+Under virtio-mmio, the device can advertise a ring smaller than
+DCP_HFI_RESP_POOL_SIZE (64), or vring_create_virtqueue() can reduce it.
+When the ring fills, this loop breaks with ret =3D=3D -ENOSPC and propagates
+it, causing both dcp_hfi_init() and dcp_hfi_restore_queues() to abort.
+Bounding the loop with min_t(unsigned int, DCP_HFI_RESP_POOL_SIZE,
+virtqueue_get_vring_size(hfi->resp_vq)) would avoid failing on valid
+smaller rings.
+
+[ ... ]
+
+> +	list_for_each_entry_safe(buf, tmp, &hfi->resp_repost_list, node) {
+> +		dcp_hfi_buf_init_sg(buf, DCP_HFI_BUF_SIZE);
+> +		if (virtqueue_add_inbuf_premapped(hfi->resp_vq, &buf->sg, 1,
+> +						  buf, NULL, GFP_ATOMIC)) {
+> +			retry =3D true;
+> +			break;
+> +		}
+> +		list_del_init(&buf->node);
+> +	}
+> +	if (virtqueue_kick_prepare(hfi->resp_vq))
+> +		virtqueue_notify(hfi->resp_vq);
+> +	spin_unlock_irqrestore(&hfi->resp_drain_lock, flags);
+> +	if (retry && !atomic_read(&hfi->shutdown_in_progress))
+> +		schedule_delayed_work(&hfi->resp_repost_work, msecs_to_jiffies(20));
+
+[Severity: Medium]
+Will dcp_hfi_resp_repost_work() reschedule forever at 50 Hz if resp_vq
+becomes broken?
+
+virtqueue_add_inbuf_premapped() returns -EIO permanently once
+vq->broken is set, yet both dcp_hfi_resp_work() and
+dcp_hfi_resp_repost_work() treat -EIO like transient -ENOSPC and keep
+rescheduling every 20 ms until shutdown.  In addition, when the first
+repost fails and zero buffers are added, calling virtqueue_kick_prepare()
+and virtqueue_notify() unconditionally still rings the MMIO doorbell
+when VIRTIO_RING_F_EVENT_IDX is not negotiated.
+
+[ ... ]
+
+> +int dcp_hfi_restore_queues(struct dcp_hfi *hfi, struct virtqueue *cmd_vq,
+> +			   struct virtqueue *resp_vq)
+> +{
+> +	struct dcp_hfi_buf *buf;
+> +	int i, ret;
+> +
+> +	hfi->cmd_vq =3D cmd_vq;
+> +	hfi->resp_vq =3D resp_vq;
+> +
+> +	INIT_LIST_HEAD(&hfi->resp_repost_list);
+> +	for (i =3D 0; i < DCP_HFI_RESP_POOL_SIZE; i++) {
+> +		buf =3D &hfi->resp_pool[i];
+> +		INIT_LIST_HEAD(&buf->node);
+> +	}
+> +
+> +	ret =3D dcp_hfi_prepost_resp_bufs(hfi);
+> +	if (ret)
+> +		return ret;
+> +
+> +	atomic_set(&hfi->shutdown_in_progress, 0);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can concurrent TX or RX paths observe shutdown_in_progress =3D=3D 0 with a
+stale or NULL virtqueue pointer during resume?
+
+dcp_hfi_restore_queues() updates cmd_vq, resp_vq, and resp_repost_list
+without cmd_lock or resp_drain_lock, then clears shutdown_in_progress
+with a relaxed atomic_set().  On weakly-ordered ARM64, a concurrent
+dcp_hfi_send_cmd_async() or dcp_hfi_resp_work() (which also loads
+hfi->resp_vq before checking shutdown_in_progress or taking
+resp_drain_lock) can race with restore:
+
+CPU0                              CPU1
+dcp_hfi_restore_queues()          dcp_hfi_send_cmd_async()
+  hfi->cmd_vq =3D cmd_vq              lock(&hfi->cmd_lock)
+  ...                               shutdown_in_progress =3D=3D 0
+  atomic_set(..., 0)                virtqueue_add_outbuf(hfi->cmd_vq)
+                                      <-- sees stale NULL cmd_vq
+
+Updating cmd_vq under cmd_lock, updating resp_vq and resp_repost_list
+under resp_drain_lock, clearing shutdown_in_progress under those locks,
+and loading hfi->resp_vq inside resp_drain_lock in dcp_hfi_resp_work()
+would order these updates safely.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-jshekhar-d=
+cp-v4-v5-0-a036104d5bbf@oss.qualcomm.com?part=3D8
