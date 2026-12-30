@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798626922;
-	b=ZbpgCAGSvTMUM+KQN+w9pYGTjngnH3vfcaxx1qBsevYnmzYeW1ZF3mnffX6vqRkN3Yrx
-	 hXhAP67UmwV7taetOUI70hnkcfAORlXt1aDfzLz5SJ409mW6iRgu67AkQj/5QBENvy9kw
-	 vd4YlL0GpOOV8jbVYG7/osDbPy3/3+17eOHs2bNU9CROH2bajWgTTn/byxoNuhvKUVfuV
-	 RyHT8/vagF4H+MZem0m5so0m5wBNvgCJJ/+XHLFct0whUicL+6RGzDjLDMNLOxIAXD3OI
-	 zBzgyrN1xv7bELmY5ykiD/f1oLsVkfEyn98CaZPgvSmv+RZIl7e000JI09SkcCbsuEA==
+	t=1798626988;
+	b=KkuQjpc1Iw3pqvm5QvEYNTmUZxWcyfSvzsZ6+ggHsW1k3J12Ooxggs+vfF+kYrZodvZv
+	 hqTtKEEsbN6rr4pOdb00zSkGbaPJntZvW/znj3OQhji1WxMWO51EYNOEZ8+k6yc6LxHLc
+	 KPL28vqaBiL47xE0quszTE6QL71JMGok4oozaHsXr2WRk00tZGivSJ++6S3d6zI2Nalbw
+	 HIgrOnW5EYpeo9a8WOsUzf5Vqtwxc4U0yL/p8B6NSh+cpcnELZvOM3z4oH+YAjf0ZOFQP
+	 I/lJuLO6b07b6uG6kqvSx+eeJ64EoH24mbgyuO8UYhX03slRxUH3DZxFSb045IliQsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798626922;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MdScEtPMbSnJF9qNMr4+nuNE6ARkziH1W3DFYKWWO7Y=;
-	b=kt/mmY4dDDC3MaF3N7dnGOLEz/NOonzodR4Y1gMII/IG+4fyvS97jNVLTNR9gJYAZHJa
-	 cmkfL97JpBc4kG944nAeEjjYEHHlSuSvjZ7dA1R2xxToahqPhiyReOl27nM2dxdyFG+AM
-	 cLk93Zc3BlOSD4tBi9bZ8/Vy+OTkAslpePfkplB4OPciustztBERq4FfnMh/C1KrnQ1Yv
-	 FSN9TyqZSGtCIZ2NdeknYThCmGRhSOqfGo0yMJTCUlLL15F8tEyL6n/o2SUE4qkS33E2b
-	 PKvWcrgAvK5yB34Z/QqjQAt6KlE5392UN6DWwJ330X77hWl7IVRKCqwT84FvUxaexUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798626988;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=g1evsv55whFbi0jhy01PZuz8aPatspoeAUkGKCgBp5E=;
+	b=3EWIDlX8uG9qYlFg1PLDHvYBkili4FdkCT9D/xf6sSLsBkYXkQirD8jaUN2eg1PXni0/
+	 ovr6pxLerj9n5D6Z3HlQNFSc2IJctDQpGdIAMR4Xg/SWIxzmEQG5AIB4F47Q/fchPV485
+	 BoyjK3TjVuHlDbTJn/R+atzQ7D+V1R/6/pF3XUqGRnPzqSDZmkZocMgdu05zQIskR+vnN
+	 olxp0nelMLpt/3tHEhUzCULx+4/aeGCY+vsu3v14T8HYvaVP7nfhyvJhkFLeBw3QZBbZe
+	 cvqxi/DB4buAXiLomyeYuThqIkcEEjfHdgFlGQsxQAKGTcfb4PwURvwTQ1FK0hnSP2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9XBOalm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvfbRLgR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE23606A686;
-	Wed, 30 Dec 2026 10:35:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12FC9606A31F;
+	Wed, 30 Dec 2026 10:36:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9XBOalm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C30011F000DD;
-	Wed, 30 Dec 2026 10:35:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvfbRLgR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A409C1F000DB;
+	Wed, 30 Dec 2026 10:36:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798626921;
-	bh=MdScEtPMbSnJF9qNMr4+nuNE6ARkziH1W3DFYKWWO7Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=g9XBOalmpN4DQmKrqz7swm6SdPcXUnmfWJ0bor1zhC6ysv6HHzbItRRJEWYQrC4kh
-	 FVmpN+tb1DMkcyXlzsvBKpHiwEgpD7dj7r26m8FxlNVWjTE5GoPV3G3Kq8qya0PSC2
-	 KfW/kXMeeVp/IofiDDtUDOaXxFyjWObWrkcEERUsW3jQuPN2FppbA8sNWicmuPYklK
-	 RlwUIVtVNd0LrSaDRuABrg/B8oGyW1UBvO4At4NEFKATCGvZAW8gytMPkgANTFJbB8
-	 MV3BF48MOrI2Qet1mL52sgD2qM2Uwl0KRTzbuCaIMcjm1Jr4IVMhgZzIMaZBpY5xZz
-	 liTdYkaZ5MRwg==
-Date: Wed, 30 Dec 2026 11:35:17 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Suraj Sonawane <surajsonawane0215@gmail.com>
-Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>
-Subject: Re: [PATCH 3/3] media: i2c: Add SmartSens SC2336 image sensor driver
-Message-ID: <20261230-delightful-roadrunner-from-valhalla-a03ba4@quoll>
-References: <20261228191001.19030-1-surajsonawane0215@gmail.com>
- <20261228191001.19030-4-surajsonawane0215@gmail.com>
+	s=k20260515; t=1798626987;
+	bh=g1evsv55whFbi0jhy01PZuz8aPatspoeAUkGKCgBp5E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IvfbRLgRbuUIDJX/Da9Xmov/Ya9z4po7AAff9Yt422Vh74q+cNudPLyiXYCzyZZDf
+	 aN2j93+u53lU4aJ4BEXaAdcOXdeGWAs0MMwflVUFU/JdMOvATxMwgh9BTL/0M7u1g9
+	 jgNIbFuxboy3r/oN/IsuSRdAbhTOfQIcXnqqw3ukUCbcfV62dAZtrfe+hiWjRqWppz
+	 766SlFNgpqC/yDrS8evrZyk+4b4Xn00m88w0UzVekNZUchYYH/IhcgpMrGY462lB4F
+	 R5n/JZ63bCRnQ3aYPm2EztO6wbyD0o9uPOsC4RDVBYgjNAHwW88KnpVtLUQZISH+oZ
+	 w34xPEdvwLIig==
+Message-ID: <sashiko-outbox-292702@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/5] arm64: dts: qcom: add Radxa DragonStation 6
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xilin Wu" <sophon@radxa.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261230-b4-ps786-dts-v1-4-75d7b44a4204@radxa.com>
+References: <20261230-b4-ps786-dts-v1-0-75d7b44a4204@radxa.com>
+ <20261230-b4-ps786-dts-v1-4-75d7b44a4204@radxa.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,31 +60,203 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261228191001.19030-4-surajsonawane0215@gmail.com>
+Date: Wed, 30 Dec 2026 10:36:27 +0000
 
-On Tue, Dec 29, 2026 at 12:40:01AM +0530, Suraj Sonawane wrote:
-> Add a V4L2 subdevice driver for the SmartSens SC2336, a 2 megapixel
-> CMOS image sensor with a 2-lane MIPI CSI-2 interface.
-> 
-> The driver supports:
->  - 1920x1080 at 30 fps, 10-bit RAW Bayer (SBGGR10)
->  - 2 data lanes at 405 Mbps per lane, from a 24 MHz input clock
->  - exposure, analogue gain, digital gain and vertical blanking controls
->  - horizontal and vertical flip
->  - test pattern
->  - runtime PM with optional reset and powerdown GPIOs
-> 
-> The driver is based on the Rockchip BSP sc2336 driver. Starting from a
-> version of that driver ported to and tested on an i.MX8MM board, rework
-> it for current mainline APIs, using the CCI register helpers, the subdev
-> active state and the enable_streams and disable_streams operations. The
-> register settings are unchanged from the Rockchip driver.
-> 
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] arm64: dts: qcom: unreferenced boot-on GPIO regulators disabled
+  30s after boot
+- [Medium] arm64: dts: qcom: duplicate vcc_3v3_ekey supply on pcie4 and
+  wlan-connector
+- [Medium] arm64: dts: qcom: missing pinctrl assignment on uart2 in
+  DragonStation 6
+- [Low] arm64: dts: qcom: wrong LED function on user-led3 and deprecated
+  label usage
+- [Low] arm64: dts: qcom: usb_2 child hub@3 marks other root-hub ports
+  unused and fixed
+--
 
-Feedback from Sashiko looks reasonable, please address it.
+commit feaea5354e6fb9e994529b316291c48b13692949
+Author: Songjun Li <lisongjun@radxa.com>
 
-Best regards,
-Krzysztof
+arm64: dts: qcom: add Radxa DragonStation 6
 
+This commit adds the devicetree and Makefile entries for the Radxa
+DragonStation 6 board, pairing the RC786 carrier with the rCore-Q8280
+module.
+
+> diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragonstation-6.dts =
+b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragonstation-6.dts
+> new file mode 100644
+> index 0000000000000..2fb641bd0cdc3
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragonstation-6.dts
+> @@ -0,0 +1,1454 @@
+
+[ ... ]
+
+> +		user-led2 {
+> +			label =3D "carrier:blue:status";
+> +			color =3D <LED_COLOR_ID_BLUE>;
+> +			function =3D LED_FUNCTION_STATUS;
+> +			gpios =3D <&tlmm 115 GPIO_ACTIVE_HIGH>;
+> +			linux,default-trigger =3D "heartbeat";
+> +		};
+> +
+> +		user-led3 {
+> +			label =3D "carrier:green:power";
+> +			color =3D <LED_COLOR_ID_GREEN>;
+> +			function =3D LED_FUNCTION_STATUS;
+> +			gpios =3D <&tlmm 158 GPIO_ACTIVE_HIGH>;
+> +			linux,default-trigger =3D "default-on";
+> +		};
+
+[Severity: Low]
+Should user-led3 use LED_FUNCTION_POWER instead of LED_FUNCTION_STATUS,
+and can the deprecated label property be dropped from both user-led2 and
+user-led3?
+
+When label is present, led_parse_fwnode_props() returns early and ignores
+both color and function, which also masks the wrong function on user-led3.
+
+[ ... ]
+
+> +	phy0_dvdd_0v8: regulator-phy0-dvdd-0v8 {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "phy0_dvdd_0v8";
+> +		regulator-min-microvolt =3D <800000>;
+> +		regulator-max-microvolt =3D <800000>;
+> +		vin-supply =3D <&vcc_3v3>;
+> +		gpio =3D <&tlmm 182 GPIO_ACTIVE_HIGH>;
+> +		enable-active-high;
+> +		/* The enable input has a 1 ms RC filter */
+> +		startup-delay-us =3D <3000>;
+> +		pinctrl-0 =3D <&phy0_dvdd_en>;
+> +		pinctrl-names =3D "default";
+> +		regulator-boot-on;
+> +	};
+> +
+> +	phy1_dvdd_0v8: regulator-phy1-dvdd-0v8 {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "phy1_dvdd_0v8";
+> +		regulator-min-microvolt =3D <800000>;
+> +		regulator-max-microvolt =3D <800000>;
+> +		vin-supply =3D <&vcc_3v3>;
+> +		gpio =3D <&tlmm 181 GPIO_ACTIVE_HIGH>;
+> +		enable-active-high;
+> +		/* The enable input has a 1 ms RC filter */
+> +		startup-delay-us =3D <3000>;
+> +		pinctrl-0 =3D <&phy1_dvdd_en>;
+> +		pinctrl-names =3D "default";
+> +		regulator-boot-on;
+> +	};
+
+[ ... ]
+
+> +	vcc_1v8: regulator-vcc-1v8 {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "vcc_1v8";
+> +		regulator-min-microvolt =3D <1800000>;
+> +		regulator-max-microvolt =3D <1800000>;
+> +		vin-supply =3D <&vcc_1v8a>;
+> +		gpio =3D <&tlmm 161 GPIO_ACTIVE_HIGH>;
+> +		enable-active-high;
+> +		/* Longer delay for I2C pull-up to stabilize */
+> +		startup-delay-us =3D <50000>;
+> +		pinctrl-0 =3D <&vcc_1v8_reg_en>;
+> +		pinctrl-names =3D "default";
+> +		regulator-boot-on;
+> +	};
+> +
+> +	vcc_1v8a: regulator-vcc-1v8a {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "vcc_1v8a";
+> +		regulator-min-microvolt =3D <1800000>;
+> +		regulator-max-microvolt =3D <1800000>;
+> +		gpio =3D <&pmc8280c_gpios 4 GPIO_ACTIVE_HIGH>;
+> +		enable-active-high;
+> +		regulator-boot-on;
+> +		startup-delay-us =3D <1000>;
+> +		pinctrl-0 =3D <&eth_phy_pwr_en>;
+> +		pinctrl-names =3D "default";
+> +	};
+
+[Severity: High]
+Will regulator_late_cleanup() disable phy0_dvdd_0v8, phy1_dvdd_0v8,
+vcc_1v8, and vcc_1v8a 30 seconds after boot?
+
+None of phy0_dvdd_0v8, phy1_dvdd_0v8, or vcc_1v8 has a DT consumer, and
+vcc_1v8a is only referenced as vin-supply of vcc_1v8.  Because all four
+set regulator-boot-on without regulator-always-on, their use_count stays
+zero and regulator_late_cleanup() drives their enable GPIOs low, cutting
+carrier 1.8 V (including I2C pull-ups) and Ethernet PHY power.  Adding
+regulator-always-on (or connecting their consumers) would keep them
+enabled.
+
+[ ... ]
+
+> +/* J18 E-KEY */
+> +&pcie4 {
+> +	vddpe-3v3-supply =3D <&vcc_3v3_ekey>;
+> +	pinctrl-0 =3D <&pcie4_default>;
+> +	pinctrl-names =3D "default";
+> +	status =3D "okay";
+> +};
+
+[Severity: Medium]
+Should vddpe-3v3-supply be removed from pcie4 since wlan-connector
+already claims vcc_3v3_ekey via vpcie3v3-supply?
+
+With both properties set, qcom_pcie_init_2_7_0() enables vcc_3v3_ekey
+before pci_pwrctrl_power_on_devices() runs pwrseq-pcie-m2 and holds its
+own enable reference until host deinit.  That bypasses M.2 E-key power
+sequencing and prevents pwrseq-pcie-m2 from powering the rail off while
+the host bridge remains initialized.
+
+[ ... ]
+
+> +/* E-key Bluetooth */
+> +&uart2 {
+> +	uart-has-rtscts;
+> +	status =3D "okay";
+> +
+> +	port {
+> +		uart2_ep: endpoint {
+> +			remote-endpoint =3D <&wlan_uart_ep>;
+> +		};
+> +	};
+> +};
+
+[Severity: Medium]
+Is uart2 missing pinctrl-0 =3D <&qup_uart2_default> and
+pinctrl-names =3D "default"?
+
+Neither sc8280xp.dtsi nor sc8280xp-radxa-rcore-q8280.dtsi assigns
+pinctrl to uart2.  Without it, the kernel never muxes gpio121 through
+gpio124 to the qup2 function, breaking UART2 and hardware RTS/CTS for
+M.2 E-key Bluetooth unless firmware pre-configured those pins.
+
+[ ... ]
+
+> +&usb_2 {
+> +	status =3D "okay";
+> +	#address-cells =3D <1>;
+> +	#size-cells =3D <0>;
+> +
+> +	usb_hub_m2: hub@3 {
+> +		compatible =3D "usb1a86,8091";
+> +		reg =3D <3>;
+
+[Severity: Low]
+Does describing only hub@3 under usb_2 cause the other enabled root-hub
+ports to be reported as unused and fixed?
+
+Once any child with a reg property exists under the HCD node,
+usb_of_get_connect_type() defaults every other undescribed port to
+USB_PORT_NOT_USED instead of USB_PORT_CONNECT_TYPE_UNKNOWN.
+set_usb_port_removable() then marks external devices attached to the
+remaining HS and SS ports on usb_2 as DEVICE_FIXED in sysfs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-b4-ps786-d=
+ts-v1-0-75d7b44a4204@radxa.com?part=3D4
