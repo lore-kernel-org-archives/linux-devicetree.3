@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660980;
-	b=xxjy2t+n9LtK1bOcMnDJQVj0H+QILHvzUrYJolKFUu4/78oIVMdvSY6+bOWDbBkDd57o
-	 QMVvRmvLgmXgNKKLF4nlQTfkheykoD+TjB3CmAVX8SfXwTWZDS9+1Krxss/oNq8YwdAnu
-	 jbegOb+eLOevkdqYTDoXDMRpDj8L1Pf5Vas1CvA7Q+OREunUKh4DiDz1BJvUNV6LahRdS
-	 H9KNPB/iJeuwieosmF56wpzvx85v5on4BzV3Nm18gLBaEfotoe2iSxHSqZUFXbhSEAGUW
-	 kw5BCmHoCOKG74CV0ZyE2IqQKwZWTOIZ8ss1HcN8CyrAAV8m64z14vXyQlU4lyK8XJw==
+	t=1798661012;
+	b=rM3I5FzbskPBAf/TKWflHSmp4r0L21OxK9cOwYwI4kSytyxo4BQ0ff2WY1uxq1ltezpV
+	 qbUqCukmmVhWWamUMu8hs8xh/G14HeCUP5NvRQZXX1zjHXyemO8UDfKVFlwnPNdvJCRw/
+	 yHvN4yqjCbCr66NvFboA08Qcc9QAZuK7CsZVAINCRCcK3RZs1mRuQ/nM3hrLIIegdYwX1
+	 fIFZId1BeBo3B/1rKI7W/5Dx19c9j7CbISep0JUy6BzjggMHGlg9Ik6/qVzmBPlxBnyLx
+	 qTWu67gkJee8pJRfPN1+1TTK2ka3156wNEkut7PK5HZhGePfZV/ZlXy9VdEgSM4aK9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660980;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pbU+Ui8I1UPnfMmc5CIL6zA92tV32QfxDxuk5N/sCqM=;
-	b=P21adB4ieXPcqH6Mb1dwANXUHboN2yE2dM0w9lPgwS834VfOXyokIFfRzL7TnV9V2l18
-	 ApQOfXk/Xot6fz5ELEJPrBkUjnWN3ERs9SFNl8Iawqx8k1fBW3LfHtJSCu1S2iRxYv5pF
-	 +n62lkQjueAc6M3eOEdYnqI/jih6exb0o//39HIxJqoPWtU0fyanaXy0728LNOr6eTHmK
-	 HvnlQb73O8x5x7XmONYS3Y6wmenEtxROegqSmfRshUvuj2m/DNDsLz82DQ8lL0pugtLqO
-	 cccB153pUt/JKnzuN4pSaZdTJU2rt1cMvGMCXa9jznN2/7nzGJHblh8L+D9Ck3ziHbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661012;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PloVCtjMi6ron4nZmSUalQ0BSZ19wQpqQzH+wN7mZRU=;
+	b=xNExd1swvXZX1zzW/209jLSHaxs/SYUbjRtM2SelDocjwgrEa77/At/ZViyUiaBQ2xvQ
+	 CCryv97mGy3+reNo+CSFZS+NQPyZEBdgFIdgvHYtnKWSiGtLvnE2z60f+izPUp7bNETO9
+	 AD17lCV2NscQmbdEEB3uXgmvcghPj+YBnZlSxSGTX6FDd4aDtCknpO7Ki+oqz8PdDDUNi
+	 7RVlzFM3HcpquVNz8N/0yShU8DZWseo9Xmi/PMAZBPB65o+xMWhSP/Cg/d+uwo4T4FQxK
+	 2ucL5qIvI3MWprgg6Pnf3ZJaxYRmz/YKbnoMiQ2vsCsQSVW2QCgCDMMXY8g74+3dVDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWC30+uq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=szelinsky.de;
+	spf=pass smtp.mailfrom=szelinsky.de;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=SjU6XSIl;
+	arc=none smtp.remote-ip=85.214.127.56
+Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14724606A31F;
-	Wed, 30 Dec 2026 20:02:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDE0606A31F;
+	Wed, 30 Dec 2026 20:03:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEDE0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWC30+uq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 583D01F000DA;
-	Wed, 30 Dec 2026 20:02:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660979;
-	bh=pbU+Ui8I1UPnfMmc5CIL6zA92tV32QfxDxuk5N/sCqM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WWC30+uqxL0otjgvbtGrGngg50t4gC1Lfcy2DrWHBeOg5f1aZWLr/wF7BygMKnDGV
-	 qVror+eI+WDjskIKe2bDjxFS4OgwoJUY92g09fG3DP3Q0UvkhCVBmGDHQhHCbXbEhI
-	 iDY4Z9llKsi1esLsHVYog6dk5a6pbq66e0AFiuFdTKgiiD0R1nFUzmT+dBVag6IpWO
-	 SaCYAHtYZs1Wp9n8dYmOojFCyiX5kM+EfF7qQfb40Rqm56FoIANFauVgIBGdAReloG
-	 JE+u/PCwa45EsYnpc9H5HbbXwBddejI2ckKKLscfYXCTfv4HwRK7OKjWmNS8fX7CeM
-	 IUHQVl0OzUakg==
-Message-ID: <sashiko-outbox-293264@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/4] drm/panel: Add Samsung S6E3FA3/S6E3FA5 panel driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vladlen Grachev" <webholt@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230-op3t-panel-v1-2-86800fa5ea80@gmail.com>
-References: <20261230-op3t-panel-v1-0-86800fa5ea80@gmail.com>
- <20261230-op3t-panel-v1-2-86800fa5ea80@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=SjU6XSIl
+Received: from localhost (localhost [127.0.0.1])
+	by szelinsky.de (Postfix) with ESMTP id 45DB9E831F1;
+	Wed, 30 Dec 2026 21:03:29 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
+	s=mail; t=1798661009;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=PloVCtjMi6ron4nZmSUalQ0BSZ19wQpqQzH+wN7mZRU=;
+	b=SjU6XSIlEu86puBnfFshC/pk9034kYA2ldf4fB+oi4XBYjZwmSkhZQ4fVblC3kTgahXoYT
+	hDJ9WtSNoDA9gfdYdXMgjF4EHeMd9EflRtVZvyTIwPR6viTldNQgqKyMa32oXjS+97PRho
+	jyYkw21T3HLW08MO6RLs/q1YSdo5XZMIWXKC2nlutGEYUyQtFlz4V6HA/dmuT0IMZTctbZ
+	TISpuvujMXDz3et3X7xp63iBLB47o1o+QedVq++MUEJQq3+Z9Rp28OINJDYX53iaZ1p6a9
+	k4iBtlNps0w4ZFgSRWC2lKNnN4+vRZNx8Vu1am88eymucTjLqxtH1/wZnSAhng==
+X-Virus-Scanned: Debian amavis at szelinsky.de
+Received: from szelinsky.de ([127.0.0.1])
+ by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
+ id O3XN8bHmelSh; Wed, 30 Dec 2026 21:03:29 +0100 (CET)
+Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
+	by szelinsky.de (Postfix) with ESMTPSA;
+	Wed, 30 Dec 2026 21:03:28 +0100 (CET)
+From: Carlo Szelinsky <github@szelinsky.de>
+To: Lee Jones <lee@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Manuel Stocker <mensi@mensi.ch>,
+	Bevan Weiss <bevan.weiss@gmail.com>,
+	Markus Stockhausen <markus.stockhausen@gmx.de>,
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	mfd@lists.linux.dev,
+	linux-watchdog@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/5] Add the Hasivo switch management MCU
+Date: Wed, 30 Dec 2026 21:03:03 +0100
+Message-ID: <20261230200308.1903379-1-github@szelinsky.de>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,239 +84,94 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 20:02:58 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] drm/panel: s6e3fa5_bl_update_status() misuses
-  backlight_is_blank()
-- [Medium] drm/panel: s6e3fa5_probe() backlight sysfs races with DSI
-  attach/detach
-- [Medium] drm/panel: s6e3fa5_probe() drives enable_gpio high before
-  power-on
-- [Medium] drm/panel: unsynchronized dsi->mode_flags and transfers in
-  s6e3fa5
-- [Low] drm/panel: s6e3fa5_bl_update_status() skips LPM restore on error
-- [Low] drm/panel: s6e3fa5_probe() sets video-mode DSI flags in command
-  mode
---
+Many Hasivo Ethernet switches with a Realtek RTL930x or RTL931x SoC have
+a small STCmicro STC8 microcontroller on the I2C bus. It runs Hasivo
+firmware. The MCU resets the board unless the host pings it every few
+seconds. It also reads the board temperatures and drives the fan.
 
-commit c5bdb22ce29f8910e9a2ddb1833d549de7755171
-Author: Vladlen Grachev <webholt@gmail.com>
+OpenWrt supports these switches and has carried drivers for this MCU
+since mid-2026. This series brings them upstream:
 
-drm/panel: Add Samsung S6E3FA3/S6E3FA5 panel driver
+  1-2: the vendor prefix and the DT binding
+  3:   an entry in simple-mfd-i2c with the watchdog and sensor cells
+  4:   the watchdog driver
+  5:   the hwmon driver for the temperatures and the fan
 
-This commit adds a MIPI DSI panel driver for the Samsung S6E3FA3 and
-S6E3FA5 1080x1920 AMOLED command-mode panels used in the OnePlus 3 and
-OnePlus 3T, along with its Kconfig, Makefile, and MAINTAINERS entries.
+The PoE LEDs on these boards are driven by a second MCU at a different
+address. I am sending its driver today as a separate RFC series, which
+depends on this one.
 
-Link: https://github.com/msm8916-mainline/linux-mdss-dsi-panel-driver-gener=
-ator
-Link: https://github.com/OnePlusOSS/android_kernel_oneplus_msm8996/blob/3a7=
-c7509843471485bb2585d7bc555cec5bf9770/arch/arm64/boot/dts/15811_PVT2/dsi-pa=
-nel-samsung_s6e3fa3_1080p_cmd.dtsi
-Link: https://github.com/OnePlusOSS/android_kernel_oneplus_msm8996/blob/3a7=
-c7509843471485bb2585d7bc555cec5bf9770/arch/arm64/boot/dts/15811_PVT2/dsi-pa=
-nel-samsung_s6e3fa5_1080p_cmd.dtsi
+Some points for review:
 
-> diff --git a/drivers/gpu/drm/panel/panel-samsung-s6e3fa5.c b/drivers/gpu/=
-drm/panel/panel-samsung-s6e3fa5.c
-> new file mode 100644
-> index 0000000000000..6f0029bb94d5a
-> --- /dev/null
-> +++ b/drivers/gpu/drm/panel/panel-samsung-s6e3fa5.c
-> @@ -0,0 +1,325 @@
+- The MCU is a generic STC8 part with Hasivo firmware, and it has no
+  part number of its own. So each board gets its own compatible. I
+  tested on the S1300WP-8XGT-4S+, so the other boards use its
+  compatible as fallback. I am happy to use different names.
 
-[ ... ]
+- Some boards, for example the F1100WP-4SX-4XGT, have a single MCU
+  that is the watchdog and also drives the PoE LEDs. That is a third
+  kind of device. Neither this series nor the PoE LED series covers
+  it, and it can get its own compatible later.
 
-> +static int s6e3fa5_on(struct s6e3fa5 *ctx)
-> +{
-> +	struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D ctx->dsi };
-> +
-> +	ctx->dsi->mode_flags |=3D MIPI_DSI_MODE_LPM;
-> +
-> +	mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 20);
-> +	ctx->desc->init(&dsi_ctx);
-> +	mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 96);
-> +
-> +	return dsi_ctx.accum_err;
-> +}
-> +
-> +static int s6e3fa5_off(struct s6e3fa5 *ctx)
-> +{
-> +	struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D ctx->dsi };
-> +
-> +	ctx->dsi->mode_flags &=3D ~MIPI_DSI_MODE_LPM;
-> +
-> +	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 40);
-> +	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 160);
-> +
-> +	return dsi_ctx.accum_err;
-> +}
+- The binding has no child nodes, because the functions have no
+  resources to describe.
 
-[Severity: Medium]
-Can concurrent backlight updates race with s6e3fa5_on() and s6e3fa5_off()
-on dsi->mode_flags and DSI transfers?
+- The MCU cannot report whether it is armed, and its reset time is set
+  in the firmware and not known exactly. Patch 4 explains how the
+  driver handles this.
 
-drm_panel_prepare() and drm_panel_unprepare() hold panel->follower_lock,
-whereas sysfs brightness writes enter s6e3fa5_bl_update_status() under
-bd->ops_lock and bd->update_lock.  Because s6e3fa5_create_backlight()
-leaves props.power at BACKLIGHT_POWER_ON, backlight_is_blank() is false
-during the initial prepare:
+- The fan can only be on or off, or left to the MCU. So the hwmon
+  driver offers only the manual and automatic modes, and pwm1 is 0 or
+  255.
 
-CPU0                             CPU1
-drm_panel_prepare()
-  s6e3fa5_on()
-    dsi->mode_flags |=3D LPM
-    mipi_dsi_msleep(..., 20)
-                                 brightness_store()
-                                   s6e3fa5_bl_update_status()
-                                     dsi->mode_flags &=3D ~LPM  <-- data ra=
-ce
-                                     mipi_dsi_dcs_set_display_brightness()
-    ctx->desc->init()  <-- sent in HS mode, interleaved with brightness
+The patches touch MFD, watchdog and hwmon, plus the DT bindings. If
+the acks come in, it may be easiest for Lee to take all five through
+the MFD tree.
 
-mipi_dsi_device_transfer() reads dsi->mode_flags locklessly on every
-transfer, so this can send init or shutdown commands in the wrong LP/HS
-mode or interleave brightness writes with test-key sequences and power-off.
-Serializing prepare, unprepare, and backlight updates with a shared mutex
-(and checking panel prepared state) would prevent the race.
+Manuel Stocker co-developed the watchdog driver and found the 2 second
+ping interval of the stock firmware. Bevan Weiss wrote the first
+OpenWrt driver for the Hasivo MCUs, which this work started from.
 
-[ ... ]
+Testing: tested on a Hasivo S1300WP-8XGT-4S+. The board keeps running
+while user space pings the watchdog, a magic close disarms it, and the
+board resets when the pings stop. The temperatures read correctly, and
+the fan follows the manual and automatic modes. I also tested both
+drivers in QEMU, with a fake I2C bus that logs every access. There the
+watchdog sends the same commands as the OpenWrt driver and pings every
+2 seconds. Unbinding the drivers disarms the watchdog and gives the fan
+back to the MCU.
 
-> +static int s6e3fa5_bl_update_status(struct backlight_device *bl)
-> +{
-> +	struct mipi_dsi_device *dsi =3D bl_get_data(bl);
-> +	u16 brightness =3D backlight_get_brightness(bl);
-> +	int ret;
-> +
-> +	/*
-> +	 * The DSI link may be off while the backlight is blanked. The
-> +	 * brightness is sent again when the panel is enabled.
-> +	 */
-> +	if (backlight_is_blank(bl))
-> +		return 0;
+Carlo Szelinsky (5):
+  dt-bindings: vendor-prefixes: Add Hasivo
+  dt-bindings: mfd: Add Hasivo switch management MCU
+  mfd: simple-mfd-i2c: Add Hasivo switch management MCU
+  watchdog: Add Hasivo switch management MCU watchdog
+  hwmon: Add driver for the Hasivo switch management MCU
 
-[Severity: Medium]
-Is backlight_is_blank() the right check here?
+ .../mfd/hasivo,s1300wp-8xgt-4s-plus-mcu.yaml  |  58 +++
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ Documentation/hwmon/hasivo-mcu-hwmon.rst      |  55 +++
+ Documentation/hwmon/index.rst                 |   1 +
+ .../watchdog/watchdog-parameters.rst          |  12 +
+ MAINTAINERS                                   |   8 +
+ drivers/hwmon/Kconfig                         |  11 +
+ drivers/hwmon/Makefile                        |   1 +
+ drivers/hwmon/hasivo-mcu-hwmon.c              | 390 ++++++++++++++++++
+ drivers/mfd/Kconfig                           |  12 +
+ drivers/mfd/simple-mfd-i2c.c                  |  11 +
+ drivers/watchdog/Kconfig                      |  19 +
+ drivers/watchdog/Makefile                     |   1 +
+ drivers/watchdog/hasivo_mcu_wdt.c             | 212 ++++++++++
+ 14 files changed, 793 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/mfd/hasivo,s1300wp-8xgt-4s-plus-mcu.yaml
+ create mode 100644 Documentation/hwmon/hasivo-mcu-hwmon.rst
+ create mode 100644 drivers/hwmon/hasivo-mcu-hwmon.c
+ create mode 100644 drivers/watchdog/hasivo_mcu_wdt.c
 
-When userspace blanks the backlight via sysfs bl_power or
-drm_panel_disable() calls backlight_disable(), returning early drops the
-brightness 0 write; because s6e3fa5_panel_funcs has no .disable callback,
-drm_panel_disable() leaves the panel lit.
 
-Conversely, s6e3fa5_create_backlight() leaves props.power at
-BACKLIGHT_POWER_ON (0) and props.state at 0, so backlight_is_blank() is
-false before the first enable (or after a failed prepare when
-drm_panel_enable() still runs), allowing brightness writes to send DSI
-transfers to a powered-off panel.  Checking !ctx->panel.prepared instead
-(as sofef00_panel_bl_update_status() does in panel-samsung-sofef00.c)
-handles both cases.
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+-- 
+2.43.0
 
-> +	dsi->mode_flags &=3D ~MIPI_DSI_MODE_LPM;
-> +
-> +	ret =3D mipi_dsi_dcs_set_display_brightness(dsi, brightness);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	dsi->mode_flags |=3D MIPI_DSI_MODE_LPM;
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should MIPI_DSI_MODE_LPM still be restored in dsi->mode_flags when
-mipi_dsi_dcs_set_display_brightness() fails?  Also,
-mipi_dsi_dcs_set_display_brightness() is deprecated in favor of
-mipi_dsi_dcs_set_display_brightness_multi().
-
-[ ... ]
-
-> +	ctx->enable_gpio =3D devm_gpiod_get(dev, "enable", GPIOD_OUT_HIGH);
-> +	if (IS_ERR(ctx->enable_gpio))
-> +		return dev_err_probe(dev, PTR_ERR(ctx->enable_gpio),
-> +				     "Failed to get enable-gpios\n");
-> +
-> +	ctx->reset_gpio =3D devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
-> +	if (IS_ERR(ctx->reset_gpio))
-> +		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
-> +				     "Failed to get reset-gpios\n");
-
-[Severity: Medium]
-Should enable_gpio be requested with GPIOD_OUT_LOW instead of
-GPIOD_OUT_HIGH?
-
-The binding defines enable-gpios as active-high, and probe asserts
-reset_gpio right below while vddio and vdda are still off.  Requesting
-enable_gpio high drives it before regulators are enabled and leaves it
-asserted if probe defers or fails, or while the panel sits unprepared.
-
-Also, s6e3fa5_power_off() calls regulator_bulk_disable() before
-deasserting enable_gpio instead of reversing s6e3fa5_prepare()'s power-on
-order.
-
-[ ... ]
-
-> +	dsi->lanes =3D 4;
-> +	dsi->format =3D MIPI_DSI_FMT_RGB888;
-> +	dsi->mode_flags =3D MIPI_DSI_MODE_VIDEO_BURST | MIPI_DSI_MODE_VIDEO_HSE=
- |
-> +			  MIPI_DSI_MODE_NO_EOT_PACKET |
-> +			  MIPI_DSI_CLOCK_NON_CONTINUOUS;
-
-[Severity: Low]
-Should MIPI_DSI_MODE_VIDEO_BURST and MIPI_DSI_MODE_VIDEO_HSE be dropped
-here?  This is a command-mode panel with MIPI_DSI_MODE_VIDEO unset, and
-DSI host drivers that check MIPI_DSI_MODE_VIDEO_BURST without gating on
-MIPI_DSI_MODE_VIDEO (such as dsi_phy_init() in
-drivers/gpu/drm/stm/dw_mipi_dsi-stm.c) will miscalculate the lane PLL
-clock.
-
-[ ... ]
-
-> +	ctx->panel.backlight =3D s6e3fa5_create_backlight(dsi);
-> +	if (IS_ERR(ctx->panel.backlight))
-> +		return dev_err_probe(dev, PTR_ERR(ctx->panel.backlight),
-> +				     "Failed to create backlight\n");
-> +
-> +	ret =3D devm_drm_panel_add(dev, &ctx->panel);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D devm_mipi_dsi_attach(dev, dsi);
-> +	if (ret < 0)
-> +		return dev_err_probe(dev, ret, "Failed to attach to DSI host\n");
-
-[Severity: Medium]
-Can backlight sysfs writes race with devm_mipi_dsi_attach() during probe
-and devm_mipi_dsi_detach() during teardown?
-
-s6e3fa5_create_backlight() publishes the backlight sysfs attributes with
-props.power set to BACKLIGHT_POWER_ON before devm_mipi_dsi_attach() runs,
-and mipi_dsi_device_transfer() does not check dsi->attached:
-
-CPU0                             CPU1
-s6e3fa5_probe()
-  s6e3fa5_create_backlight()
-                                 brightness_store()
-                                   s6e3fa5_bl_update_status()
-                                     dsi->mode_flags &=3D ~LPM  <-- data ra=
-ce
-                                     ops->transfer()  <-- before attach
-  devm_mipi_dsi_attach()
-    dsi_host_attach()
-      ... =3D dsi->mode_flags
-
-On unbind or probe failure, devres also runs devm_mipi_dsi_detach() before
-unregistering the backlight, allowing sysfs writes to call ops->transfer()
-on an already-detached DSI device.  Guarding s6e3fa5_bl_update_status() on
-!ctx->panel.prepared avoids both windows while keeping backlight
-registration before devm_drm_panel_add().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-op3t-panel=
--v1-0-86800fa5ea80@gmail.com?part=3D2
