@@ -1,108 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622758;
-	b=nEjfhyC9lFVRe1f9DAyRebTpeMa9H6HXf6KwBOK9ddScL6uKaaVv2kz2UTHSFFl3juU5
-	 11zqgxgQ6fSlMIFTRaMSHtiLYmfdLPq+ql6w2AVzaYsYRn/PiYymro+Dw89iPtzSN6SCz
-	 TVQWBMNMoGYxjh17eFmnHh8FEV3gXUYFQxr2S7b897sgXNhDBrXWWqOABYlv6IwTzIxLd
-	 ypeqB6qy4bZjiMbCQ9FiTZv7Dp2FaYvbFeE/u5ciowb4hrP78eePhb8tUV56xRBaXdxxS
-	 QI6D95Sm7sex9/lGtB+gZYuMtNn15rpOurGjNmq8xtI+8onmEdLlWOSAV3QX5uKjmBA==
+	t=1798622800;
+	b=yCztH+1+AQJyajyi4f9hfCxFzpPSsVc/N8/079J7lpoousmjb9USxnhQsijylan3B3jr
+	 XYLNoaLeA6ltWHdcJ8ond5oJAbhXKxTjG+LAg/tszdoJm8TNPwURI8wLukxS3WLOJQ4U3
+	 RXHUf6c5xfQ0GmVJ/uFGauczePSWr6k3/v7NVX/qTIZyPAX7Sa+9p2FCCY6WF7hX95s9I
+	 b3z3ufqjMUdQruVJuTsyM2nr8Q4YMIHMHdadi31JfvhydCv963Qdq1405lQss0O4Hai00
+	 2BjZC1y/6WSS3CbVThYeHbNlQ1owgpJ9vQIASoWChC5+Ex7iUAVecjRZBiFaTflFiLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622758;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GiT6HHf1+2keULIptM2Ik/BaBfTTZZ+5/ewQiyeSOfk=;
-	b=odOplpQerG1hsf9EcwYbV42NtYjjJ6yIKRgVQonZ3xzm3QXKJUGwKM+bKAgAv6M0E5vc
-	 DDgdgDFFK2GM7oGschyGWEhFUZK9Gc7MUY83SKS5Z/P8sW+AjChgskxlDB0/YGnoVu7mf
-	 1St8JTJN83qitxsrWkIqcI8n5rpTB0ux+ST7QzTuEE8oiT3Q66HnUpzljI3dIlBnxqwnT
-	 Yku2oSQL5XBQaRRk/LF8PWBE3C14dM3ADWA5PDBwLDFPUOMgvVYkgzkWPLgdqmuPiyT4L
-	 DPfdkqqoHZfCQsY9Ho+JD5IOKUQ3dMhT5imYx3Qz+es0VeC1LrKyccTiq3oDmNOTX9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622800;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=c4LmC1HvHypS7wOqe3+sqaw1805M5y1U2p1uT6RzhCA=;
+	b=JSMEkDA98hD94DVG4K6exzL4n+4Lc7Ru3EsP2vj+za+lI8UPozRDPWw2qMsIn56aYyiG
+	 rXNQpCR220beTBvaxVO6xOFxCiqOowLkK1wzYwwwkp2eNV8e9t9P0+YYZKKqehuUQfmm2
+	 wDhtUbw//7EwtTC/7K1BUpR1hFiA9K5rZD81COMnzBG3VSCJ4NPhC3J2z6iVp6EB8ycNI
+	 B3Y4QEwaUttsb2AFi0Ol64FdrVu5pqMundBeWseqePWu5pLEUOQS7H+ul83sbox0+WtKN
+	 lipgTlCBQT1iwBkB/j8cHaz4yfn9u/YMue5f+639GW3DcII8ZHBPHVWZ7/ZRTqCCBsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WMOmyxlB;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=daP1LuIs;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I8ucOx/4";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BCBB606A335
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:25:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BCBB606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A695B606A68A
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:26:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WMOmyxlB;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=daP1LuIs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798622757;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GiT6HHf1+2keULIptM2Ik/BaBfTTZZ+5/ewQiyeSOfk=;
-	b=WMOmyxlBotkrxaurBwL3pY2d9/+Ex3MRPSHkqPInHoXSn3a4O5Q8FWQ06BrFlsjhnszSgd
-	/lGvUmWQlaT2iGrwosjAq+Kdy7XfKFx7a6baeBV7a5YrIwYpMpIsHPLzEIqhNZCWw/30X7
-	JT+9+Cy+ltmIa0Xcq9Y2A273z5Ijh3A=
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com
- [209.85.210.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-54-YlzOUdihPy6En-irxvtNXQ-1; Wed, 30 Dec 2026 09:25:55 +0000
-X-MC-Unique: YlzOUdihPy6En-irxvtNXQ-1
-X-Mimecast-MFC-AGG-ID: YlzOUdihPy6En-irxvtNXQ_1798622754
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e2f375c5ecso5614749b3a.3
-        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 01:25:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798622754; x=1799227554; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GiT6HHf1+2keULIptM2Ik/BaBfTTZZ+5/ewQiyeSOfk=;
-        b=daP1LuIs5O+Lw3BZCWUTspMt2a2nUX0A3BD/2kYlxWETkj/5NOTAUAyiBtmZ6uqtVC
-         Mox1xxtqyw1sicmn3Wjn9EvKSUBIL1vRpd+eGx3WERxsQ5IKTjP/uilFQao2VwO/17Bl
-         /iWFt7CP/X0tv8+UM3sZlcIbYr0pjih3oSu6KaVb6cdFG7yJFbrlX7wbqoFIXyhuD1r6
-         SsysDDUuR80RKih3aIGeA4mPmvrSDYtx/sBdwjsvUtCzyHj4aPRw2swb5ShxXVFisK6W
-         DRRrGbgMe0L0Kxqp+jLpAz8ihvyDxEcJDIBJrpHFNJGd3YWnO5kg2UgYke5JNXkvOtuJ
-         /LYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798622754; x=1799227554;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GiT6HHf1+2keULIptM2Ik/BaBfTTZZ+5/ewQiyeSOfk=;
-        b=0cKAGIHatSWbQ+hQFFAixxbTnJc6g0V2KpTYHxvI2WeLkKljqMQWVCCBL2yxq5BeLG
-         cGnoraOs2yIAZQPbb27XUW8XuzVW/uarM1upBA0EkC32nFP75259c6ogAGBue9JpMfgJ
-         vWlUn/rmaeyq/BvpPwoPTzsZkxU7tLDjg7Q0cqlKs2yxRn9y1p6FjYgGPU3t5djvbY5v
-         MOBvzj/hMyJN/n+xi/XHtUmYeqEGXcva8ENJbE6pnhP5PMawXxHADk7Eg+y1Z0qerNMV
-         IqiIMaOCawzD4hL0Wh4geQpmepu2wjKSCOGuT/WrgETnYL7bEs0yXhyb0mlCmPzo1GcP
-         zTUw==
-X-Forwarded-Encrypted: i=1; AL+hErHMNhD8Ipz6F2YqKE4movWhMK1LOJgD/BjHYKNqYRa+106FT6Vc4MOd6WCR0b+5g9bCgXfX2zy+F1RY@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFjmivm8u5kowUT7MILqZ607cKOn8yP3LyDd7Ds5xYwMmTLEZx
-	yqCQNChZKjpMd9LItxrjfZVRBIs6FJtQf5sGLu3e/DIbH2QC5CBSBlUaASUNj6MqXqYYQis3252
-	Nu3M4wHqIoYUkdlROcG68/PzDbfLoyr86rUAeWhy7HgHrwQrtvsb7L/RMtcP1lmw=
-X-Gm-Gg: AZFdTZdWeX3P0UQ5a9d3MwPCRjYoP5PLxMZhGFcvMUlk0YVeTRMorgbhoI30Q7XsFsy
-	b5PBScSi/y6c3qeNnRqS3nHGhVBMpLPhmxQUu67Huk98vqYcP3EEfWbmBH5J8/TvqE5ykgf4a5M
-	PIIyRfFiDo+CGeU30K6tE/8lYX5mcwFYv/gZcbDgXgOD2nbsTIUdLR/QIv9TdhvJSe30zzT9YLT
-	+P6Tj9aaEVmwheM2AWID+c5HKKy5P6ChRdnQTGPnz+bYGhHsqC/oyiSKMcUhjiqi0YFJU22pOo5
-	/Scfvl/gctORUPll/zpOffKxEQ5G/l3XjmpQVdNa1Ab58lYMEMkGYczQKTkywVNGoDX+XReU5ai
-	S5fp1gSwdcWEq7hU5tUJ888zVGHSGhw+fGSZr4eclI++vQYaVzGUh+vseY4NMmeE36GgnswDBnR
-	FByCkmsV/GHji8wOJnb60hBCPNKSXVsbIxT4qxxFw1HpsyheBU9n5RfJc=
-X-Received: by 2002:a05:6a00:801a:b0:8f2:406f:9a91 with SMTP id d2e1a72fcca58-8f274d87c41mr19572896b3a.33.1798622754260;
-        Wed, 30 Dec 2026 01:25:54 -0800 (PST)
-X-Received: by 2002:a05:6a00:801a:b0:8f2:406f:9a91 with SMTP id d2e1a72fcca58-8f274d87c41mr19572887b3a.33.1798622753770;
-        Wed, 30 Dec 2026 01:25:53 -0800 (PST)
-Received: from ?IPV6:2401:4900:1cc5:c01a:49d5:9548:e34f:8f57? ([2401:4900:1cc5:c01a:49d5:9548:e34f:8f57])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fd41sm23818708b3a.50.2026.12.30.01.25.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 01:25:53 -0800 (PST)
-Message-ID: <f4d1b9f8-cbb5-42d4-9444-4fb8f51de998@redhat.com>
-Date: Wed, 30 Dec 2026 14:55:43 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8ucOx/4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F3271F000DE;
+	Wed, 30 Dec 2026 09:26:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798622800;
+	bh=c4LmC1HvHypS7wOqe3+sqaw1805M5y1U2p1uT6RzhCA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=I8ucOx/4ckECeCHgDQ2M0qQvfSg8tX/42B2Je+P1l863VLFGeiqMhmHqEZ7NNtB+I
+	 hqzNBcomt8qxydDArhfzDngpHgrkJ3zE8LHn6392Rm6DmkRPz47Gr6FZaxOuk7khMv
+	 du5CGCN959fGqgEw+Smc8qPqJBSMZUGtIRR4flGYeEgQNi13eVa0YGed5Up2+WsYla
+	 3aNVv6zjtcigEcn3oHRWQ3IKlp4FbAYsH30/ub6IjPMijWSkpzLXpf+HNuYiu+xXbt
+	 yl9oN54+ryiYXDRrkzWhYdS0hF+8Ry7IsBJALi8hr7SKlKafnJZCCEu9wpKzXDQ11R
+	 a2TuwpuM4Tjhw==
+Message-ID: <sashiko-outbox-292590@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v2 3/5] powerpc/perf: Register a DTS-based PMU with
+ the perf subsystem and expose events
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shivani Nittor" <shivani@linux.ibm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261230091413.516195-4-shivani@linux.ibm.com>
+References: <20261230091413.516195-1-shivani@linux.ibm.com>
+ <20261230091413.516195-4-shivani@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -112,243 +61,191 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 8/8] selftests/liveupdate: check handover revival,
- sequence and memory stats
-To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>
-Cc: Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
- Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- "H. Peter Anvin" <hpa@zytor.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, x86@kernel.org,
- liveupdate@lists.linux.dev, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
- sashiko-bot@kernel.org
-References: <cover.1798561164.git.chris@chrisdown.name>
- <7cbfd56fd2dc29b37778acb3338fc5a4cb944e1e.1798561164.git.chris@chrisdown.name>
-Content-Language: en-US
-From: Mukesh Pilaniya <mpilaniy@redhat.com>
-In-Reply-To: <7cbfd56fd2dc29b37778acb3338fc5a4cb944e1e.1798561164.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Wed, 30 Dec 2026 09:26:39 +0000
 
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] powerpc/perf: init_dts_pmu() omits PPC_FEATURE2_EBB
+  advertisement
+- [Medium] powerpc/perf: init_dts_pmu() ignores status =3D "disabled" on
+  PMU nodes
+- [Medium] powerpc/perf: dts_pmu hardcodes ISA 3.1 format attrs and
+  60-bit validation
+- [Medium] powerpc/perf: init_dts_pmu() drops POWER10 DD1 and POWER9
+  DD2.x errata
+- [Low] powerpc/perf: undocumented debug sysfs attribute dt/nr_pmc in
+  dts_pmu
+- [Low] powerpc/perf: inaccurate pmu-name comment and unused ctrl-regs
+  SPR values
+--
 
+commit 0e5dd0cffef533bb9c28035afb874b151d42b967
+Author: Shivani Nittor <shivani@linux.ibm.com>
 
-On 29/12/26 9:50 pm, Chris Down wrote:
-> Extend the handover stats test to cover the new files. On the first
-> boot, kho/incoming/state should be none, liveupdate_num 0, and both KHO
-> sizes 0. After the kexec, the handover should be revived and
-> liveupdate_num should be 1.
-> 
-> restored_size should grow by at least a page each time a memfd is
-> retrieved or dropped. The memfd in the unclaimed session is retrieved
-> last, once everything else is done.
-> 
-> Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+powerpc/perf: Register a DTS-based PMU with the perf subsystem and expose e=
+vents
 
-> ---
->  .../selftests/liveupdate/luo_handover_stats.c | 78 ++++++++++++++++---
->  1 file changed, 69 insertions(+), 9 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/liveupdate/luo_handover_stats.c b/tools/testing/selftests/liveupdate/luo_handover_stats.c
-> index 4c23ad0c140d..8e6ca20448b8 100644
-> --- a/tools/testing/selftests/liveupdate/luo_handover_stats.c
-> +++ b/tools/testing/selftests/liveupdate/luo_handover_stats.c
-> @@ -10,6 +10,7 @@
->  #include <libliveupdate.h>
->  
->  #define LUO_DIR "/sys/kernel/liveupdate/"
-> +#define KHO_INCOMING_DIR "/sys/kernel/kho/incoming/"
->  
->  #define SESSION_CLAIMED "stats-claimed"
->  #define SESSION_UNCLAIMED "stats-unclaimed"
-> @@ -34,13 +35,13 @@ static struct {
->  	unsigned long long files;
->  } before_open;
->  
-> -static void read_luo(const char *name, char *buf, size_t len)
-> +static void read_sysfs(const char *dir, const char *name, char *buf, size_t len)
->  {
->  	char path[128];
->  	ssize_t n;
->  	int fd;
->  
-> -	snprintf(path, sizeof(path), LUO_DIR "%s", name);
-> +	snprintf(path, sizeof(path), "%s%s", dir, name);
->  	fd = open(path, O_RDONLY);
->  	if (fd < 0)
->  		fail_exit("open %s", path);
-> @@ -60,6 +61,11 @@ static void read_luo(const char *name, char *buf, size_t len)
->  		buf[n - 1] = '\0';
->  }
->  
-> +static void read_luo(const char *name, char *buf, size_t len)
+This commit adds a device-tree-driven PMU driver for 64-bit Book3S PowerPC
+that parses counters, control registers, and events from /pmus/pmu and
+registers the PMU ahead of the built-in drivers.
+
+> diff --git a/arch/powerpc/perf/dts_pmu.c b/arch/powerpc/perf/dts_pmu.c
+> new file mode 100644
+> index 0000000000000..7595baffbcae9
+> --- /dev/null
+> +++ b/arch/powerpc/perf/dts_pmu.c
+
+[ ... ]
+
+> +PMU_FORMAT_ATTR(event, "config:0-59");
+> +PMU_FORMAT_ATTR(thresh_cmp, "config1:0-17");
+> +
+> +static struct attribute *pmu_dts_format_attrs[] =3D {
+> +	&format_attr_event.attr,
+> +	&format_attr_thresh_cmp.attr,
+> +	NULL,
+> +};
+
+[Severity: Medium]
+Does pmu_dts_format_attrs drop the standard PowerPC format qualifiers and
+hardcode ISA 3.1 bit ranges?
+
+Built-in POWER9/10/12 drivers expose qualifiers such as pmcxsel, mark,
+combine, unit, pmc, cache_sel, thresh_sel, thresh_start, thresh_stop, and
+sdar_mode under /sys/bus/event_source/devices/cpu/format/.  Userspace perf
+event strings using those qualifiers break when dts_pmu replaces them.
+
+On POWER9 (!CPU_FTR_ARCH_31), init_dts_pmu() also removes thresh_cmp
+instead of exposing config:40-49, and leaves format/event as config:0-59
+rather than config:0-51.
+
+Likewise, parse_events() checks code >> 60 on POWER9, so DT events with
+bits 52-59 set are exposed in sysfs even though is_event_valid() in
+isa207-common.c rejects them with -EINVAL against p9_EVENT_VALID_MASK.
+
+[ ... ]
+
+> +static ssize_t nr_pmc_show(struct device *dev,
+> +			   struct device_attribute *attr, char *buf)
 > +{
-> +	read_sysfs(LUO_DIR, name, buf, len);
+> +	return sysfs_emit(buf, "%u\n", pmu_dts_nr_pmc);
 > +}
 > +
->  static void expect_state(const char *state, const char *expected)
->  {
->  	if (strcmp(state, expected))
-> @@ -67,13 +73,13 @@ static void expect_state(const char *state, const char *expected)
->  				   expected);
->  }
->  
-> -static unsigned long long read_number(const char *name)
-> +static unsigned long long read_number(const char *dir, const char *name)
->  {
->  	unsigned long long val = 0;
->  	char buf[32];
->  	char *p;
->  
-> -	read_luo(name, buf, sizeof(buf));
-> +	read_sysfs(dir, name, buf, sizeof(buf));
->  	for (p = buf; *p >= '0' && *p <= '9'; p++) {
->  		if (val > (ULLONG_MAX - (*p - '0')) / 10)
->  			break;
-> @@ -81,19 +87,45 @@ static unsigned long long read_number(const char *name)
->  	}
->  	if (p == buf || *p)
->  		ksft_exit_fail_msg("%s%s reads '%s', not a 64-bit unsigned number\n",
-> -				   LUO_DIR, name, buf);
-> +				   dir, name, buf);
->  	return val;
->  }
->  
->  static void expect_count(const char *name, unsigned long long expected)
->  {
-> -	unsigned long long val = read_number(name);
-> +	unsigned long long val = read_number(LUO_DIR, name);
->  
->  	if (val != expected)
->  		ksft_exit_fail_msg("%s is %llu, expected %llu\n", name, val,
->  				   expected);
->  }
->  
-> +static void expect_kho_state(const char *expected)
-> +{
-> +	char state[16];
+> +static DEVICE_ATTR_RO(nr_pmc);
 > +
-> +	read_sysfs(KHO_INCOMING_DIR, "state", state, sizeof(state));
-> +	if (strcmp(state, expected))
-> +		ksft_exit_fail_msg("kho/incoming/state is '%s', expected '%s'\n",
-> +				   state, expected);
-> +}
+> +static struct attribute *pmu_dts_dt_attrs[] =3D {
+> +	&dev_attr_nr_pmc.attr,
+> +	NULL,
+> +};
 > +
-> +static unsigned long long kho_size(const char *name)
-> +{
-> +	return read_number(KHO_INCOMING_DIR, name);
-> +}
-> +
-> +static unsigned long long expect_more_restored(unsigned long long prev)
-> +{
-> +	unsigned long long restored = kho_size("restored_size");
-> +
-> +	if (restored < prev + getpagesize() ||
-> +	    restored > kho_size("preserved_size"))
-> +		ksft_exit_fail_msg("restored_size went from %llu to %llu\n",
-> +				   prev, restored);
-> +	return restored;
-> +}
-> +
->  static void expect_counts(unsigned long long retrieved,
->  			  unsigned long long dropped)
->  {
-> @@ -118,8 +150,8 @@ static void read_before_open(void)
->  	}
->  
->  	read_luo("incoming/state", before_open.state, sizeof(before_open.state));
-> -	before_open.sessions = read_number("incoming/sessions/count");
-> -	before_open.files = read_number("incoming/files/count");
-> +	before_open.sessions = read_number(LUO_DIR, "incoming/sessions/count");
-> +	before_open.files = read_number(LUO_DIR, "incoming/files/count");
->  }
->  
->  static void expect_before_open(const char *state, unsigned long long sessions,
-> @@ -145,6 +177,10 @@ static void run_stage_1(int luo_fd)
->  
->  	ksft_print_msg("[STAGE 1] Checking state on a cold boot...\n");
->  	expect_before_open("none", 0, 0);
-> +	expect_count("incoming/liveupdate_num", 0);
-> +	expect_kho_state("none");
-> +	if (kho_size("preserved_size") || kho_size("restored_size"))
-> +		ksft_exit_fail_msg("KHO sizes aren't 0 on a cold boot\n");
->  
->  	create_state_file(luo_fd, STATE_SESSION_NAME, STATE_MEMFD_TOKEN, 2);
->  
-> @@ -178,11 +214,16 @@ static void run_stage_1(int luo_fd)
->  
->  static void run_stage_2(int luo_fd, int state_session_fd)
->  {
-> -	int claimed_fd, err, mfd, stage;
-> +	int claimed_fd, unclaimed_fd, err, mfd, stage;
-> +	unsigned long long restored;
->  
->  	ksft_print_msg("[STAGE 2] Checking state before and after the first open...\n");
->  	expect_before_open("pending", 3, 4);
->  	expect_counts(0, 0);
-> +	expect_count("incoming/liveupdate_num", 1);
-> +	expect_kho_state("revived");
-> +	if (!kho_size("preserved_size"))
-> +		ksft_exit_fail_msg("kho/incoming/preserved_size is 0\n");
->  
->  	restore_and_read_stage(state_session_fd, STATE_MEMFD_TOKEN, &stage);
->  	if (stage != 2)
-> @@ -197,6 +238,7 @@ static void run_stage_2(int luo_fd, int state_session_fd)
->  	if (claimed_fd < 0)
->  		fail_exit("luo_retrieve_session for '%s'", SESSION_CLAIMED);
->  
-> +	restored = kho_size("restored_size");
->  	mfd = restore_and_verify_memfd(claimed_fd, MFD_RETRIEVED_TOKEN,
->  				       MFD_RETRIEVED_DATA);
->  	if (mfd < 0)
-> @@ -204,6 +246,7 @@ static void run_stage_2(int luo_fd, int state_session_fd)
->  			  MFD_RETRIEVED_TOKEN);
->  	close(mfd);
->  	expect_counts(2, 0);
-> +	restored = expect_more_restored(restored);
->  
->  	mfd = restore_and_verify_memfd(claimed_fd, MFD_RETRIEVED_TOKEN,
->  				       MFD_RETRIEVED_DATA);
-> @@ -225,6 +268,7 @@ static void run_stage_2(int luo_fd, int state_session_fd)
->  	close(claimed_fd);
->  
->  	expect_counts(2, 1);
-> +	expect_more_restored(restored);
->  
->  	ksft_print_msg("[STAGE 2] Finishing the state session...\n");
->  	if (luo_session_finish(state_session_fd) < 0)
-> @@ -233,6 +277,22 @@ static void run_stage_2(int luo_fd, int state_session_fd)
->  
->  	/* Finishing the state session must not drop anything. */
->  	expect_counts(2, 1);
-> +	restored = kho_size("restored_size");
-> +
-> +	ksft_print_msg("[STAGE 2] Retrieving the memfd in '%s'...\n",
-> +		       SESSION_UNCLAIMED);
-> +	unclaimed_fd = luo_retrieve_session(luo_fd, SESSION_UNCLAIMED);
-> +	if (unclaimed_fd < 0)
-> +		fail_exit("luo_retrieve_session for '%s'", SESSION_UNCLAIMED);
-> +	mfd = restore_and_verify_memfd(unclaimed_fd, MFD_UNCLAIMED_TOKEN,
-> +				       MFD_UNCLAIMED_DATA);
-> +	if (mfd < 0)
-> +		fail_exit("restore_and_verify_memfd for token %#x",
-> +			  MFD_UNCLAIMED_TOKEN);
-> +	close(mfd);
-> +	close(unclaimed_fd);
-> +	expect_counts(3, 1);
-> +	expect_more_restored(restored);
->  
->  	ksft_print_msg("\n--- HANDOVER STATS TEST PASSED ---\n");
->  }
+> +static struct attribute_group pmu_dts_dt_group =3D {
+> +	.name =3D "dt",
+> +	.attrs =3D pmu_dts_dt_attrs,
+> +};
 
--- 
-Regards,
-Mukesh Pilaniya
+[Severity: Low]
+Should dt/nr_pmc be exposed as a sysfs attribute without ABI documentation?
 
+The commit message describes nr_pmc as a debug attribute, but adding it to
+pmu_dts_attr_groups creates a permanent sysfs ABI at
+/sys/bus/event_source/devices/cpu/dt/nr_pmc without an entry under
+Documentation/ABI/testing/.  If it is only for debugging, debugfs would be
+more appropriate.
+
+[ ... ]
+
+> +	/*
+> +	 * register_power_pmu() always registers the PMU with perf as "cpu";
+> +	 * pmu-name is only used to identify this PMU in the kernel log.
+> +	 */
+> +	if (!of_property_read_string(np, "pmu-name", &str))
+> +		strscpy(pmu_dts_name, str, sizeof(pmu_dts_name));
+
+[Severity: Low]
+Is this comment accurate about pmu-name only being used in the kernel log?
+
+Because dts_pmu sets PPMU_ARCH_207S, register_power_pmu() attaches
+pmu_caps_groups, and pmu_name_show() in arch/powerpc/perf/core-book3s.c
+exposes ppmu->name to userspace at
+/sys/bus/event_source/devices/cpu/caps/pmu_name.
+
+Also, parse_ctrl_regs() stores parsed SPR numbers into mmcr_regs_sprs[]
+and tracks mmcr_count, but those SPR numbers are never used to program any
+MMCR SPRs and mmcr_count is never read outside parse_ctrl_regs().
+
+[ ... ]
+
+> +	np =3D of_find_node_by_path("/pmus/pmu");
+> +	if (!np) {
+> +		pr_debug("no /pmus/pmu node\n");
+> +		return -ENODEV;
+> +	}
+> +
+> +	if (!of_device_is_compatible(np, "ibm,power-pmu") ||
+> +	    !cpu_has_feature(CPU_FTR_ARCH_300)) {
+> +		of_node_put(np);
+> +		return -ENODEV;
+> +	}
+
+[Severity: Medium]
+Should init_dts_pmu() check of_device_is_available(np) before binding?
+
+Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml allows
+status =3D "disabled" on /pmus/pmu.  Because init_ppc64_pmu() calls
+init_dts_pmu() before the built-in PMU drivers, ignoring a disabled status
+prevents falling back to the built-in drivers.
+
+The child lookup loop below in init_dts_pmu() also uses
+for_each_child_of_node() without checking of_device_is_available(child),
+unlike parse_events().
+
+[ ... ]
+
+> +	/* POWER9: no ISA 3.1 registers and no config1 */
+> +	if (!cpu_has_feature(CPU_FTR_ARCH_31)) {
+> +		dts_pmu.flags &=3D ~(PPMU_ARCH_31 | PPMU_P10 |
+> +				   PPMU_HAS_ATTR_CONFIG1);
+> +		pmu_dts_format_attrs[1] =3D NULL;
+> +	}
+
+[Severity: Medium]
+Does init_dts_pmu() drop the POWER10 DD1 and POWER9 DD2.x silicon errata
+workarounds when it preempts the built-in PMU drivers?
+
+On POWER10 DD1, init_power10_pmu() sets PPMU_P10_DD1 so siar_valid() in
+core-book3s.c does not require SIER_SIAR_VALID.  Without it,
+record_and_restart() silently drops marked samples requesting
+PERF_SAMPLE_IP.
+
+On POWER9 Nimbus DD2.1 and DD2.2, init_power9_pmu() also installs
+p9_dd21_bl_ev or p9_dd22_bl_ev into blacklist_ev, whereas dts_pmu leaves
+blacklist_ev unset and allows broken errata events.
+
+[ ... ]
+
+> +	ret =3D register_power_pmu(&dts_pmu);
+> +	if (ret) {
+> +		pmu_dts_free_events();
+> +		return ret;
+> +	}
+> +
+> +	PERF_REG_EXTENDED_MASK =3D cpu_has_feature(CPU_FTR_ARCH_31) ?
+> +		PERF_REG_PMU_MASK_31 : PERF_REG_PMU_MASK_300;
+> +
+> +	return 0;
+> +}
+
+[Severity: High]
+Does init_dts_pmu() omit setting PPC_FEATURE2_EBB in
+cur_cpu_spec->cpu_user_features2?
+
+On Book3S 64-bit PowerPC, feat_enable_ebb() in
+arch/powerpc/kernel/dt_cpu_ftrs.c leaves PPC_FEATURE2_EBB to the PMU init
+code, and every built-in ISA 2.07+ driver sets it after
+register_power_pmu() succeeds.  Because init_ppc64_pmu() returns early on
+init_dts_pmu() success, userspace probing AT_HWCAP2 will treat EBB as
+unsupported whenever /pmus/pmu is used.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230091413.5161=
+95-1-shivani@linux.ibm.com?part=3D3
