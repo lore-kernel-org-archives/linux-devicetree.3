@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798614063;
-	b=Jo2rA30IQR2hqdsFTjAXfyLre96grSYgCZ2aHoUCsseRCJQcfPdpuM0FRbf4+Wfh5Br2
-	 r9MAmLDvOIXM86Ij+Yz/9sKH+XYUAmjS2X2blFq8Nw7nGD2lrf2n1g9aXnMtC2OQ6jnGf
-	 bpvJ0WFsciseu3DCgJpn2beZ0fupQ8XmLa4sZ7qnxpuiphO2EBTdH5+Q5yUdFttdzOFJ/
-	 tPIXili7BqR09UHdgIPgZ6Z2mr0s2d2SxIJUg+mcujGSBEG7lu7KgjF2+Irh+G+Y1W3Am
-	 yeC+3ooIiDraoQTSM5ijBgMINIGCiWddGJF8BsvkgdbjhCk9Oj1Dlw6LQLXhr3tSxAg==
+	t=1798614077;
+	b=EfhDL6+mDt0kVvrE/8U2j+Ddgb1nUObGZcDC6BMKgtrTu3XeR6gHrvBZv6wn+BZdQBJo
+	 mpSuna3dlHpUv7kj+ICfkJr2VdiTQP2V5hobeh9FthWM/HmLPJp3GtN5Tgu0KY0wlVY4Y
+	 qooSififQ/cRS1BWNbDOqA6nv6lpYkXp55/kT9tgLj+PsN3iTway10Czf9Rzo4tWDB1d5
+	 NndrVoK4KWZHsnip8ae/SaBsE1RiONf1qW0LaYVR2vXmwf+dfskq684tX5Qa8Bx4RW7q1
+	 2CDhJ1n4D7/hAEYzpWWitthT2mpPT7JisJqkm5TZ/yuaOnpsu5w9dxCFUkHSddYN9gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798614063;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lHfiZ+3wgMFddOhcQ4DMMwof6hc9zIvbWonaff+gyx4=;
-	b=cJkmOYSXXLlWGoH7tN0vW0EaJ/hpSqznLIiZAmwJg0X9sWOIV2kIn79E+Z/Koy73SepP
-	 LHh1deLqWe4IFi9tkbrKhcPIfE7gdTuZpmafwnpni1HtPyNnCDUp9r5Wr/UlZlCRRoZe/
-	 lkxdbZngSdZhcw1WLBs5EQk6f/zDycu5nXDpyvfnKLSvWnlKV1Bxcb/17aXUA+Zk3OXf8
-	 ComE24xkoGLIPm5GKnots5pAyXN0UeTM3alePV3uqOAuAZJ5vyXX/VqXhgeexJFXIRQQ0
-	 fHfvrWtpSGjnnFuOnuPtE9KifCn6GYMZqGgFgFoXd24V585s2paiMvYMqsS8N04KeAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614077;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=zPPSq6TztMTzmxCxn4eKTxy9Xs4t7QfMtbTWWTMOG5Y=;
+	b=iK7e/zqc1miYkVjMboR83wzK+GwxCdV3nNvsGxynN2NQgH42xPP9cFeyZynndWs4LGc+
+	 SHm9bbl4SM2V1bdH83aCwhj6ly2ehLJ7N76y9rTFqdwIXOi4x2fJytOZ99m5VZGYSR7CH
+	 KrnqeN0MKiiDTQSUmvc2TR4Dq39UWBLfl7QGHFtu8CljUHxlpPtlcyBR0H4Y6ZWKCZPWh
+	 VsGWY8ZYP/0xc7yQyeasnEMkWd4OP0xXQQAPkCZcmKmOVtJ1adzWdQTYtRFmei4XzMzgK
+	 A4Ean41cuHtz1hzoV1zEvqzQhexKudDQg5GC6hz+4Cc6trot1bOvQ/5qwXCGsBI2vfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UErcbmUA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=sifive.com;
+	spf=pass smtp.mailfrom=sifive.com;
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=N509XDbG;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A6C606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 07:01:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBA9606A31F
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 07:01:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BBA9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UErcbmUA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C0BC1F000DA;
-	Wed, 30 Dec 2026 07:01:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798614062;
-	bh=lHfiZ+3wgMFddOhcQ4DMMwof6hc9zIvbWonaff+gyx4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UErcbmUAt3EwWrtKsJI9w3XRAzEah50g+/jUX6W5S3ZLmcFiP4xAQMg+dkOmDC4Uz
-	 cE4HBOSP0Jh7arJ0SjCSiJxNMUU0G/gXr3maEL+uIKptFTlY5/o6K3QiEWaEsJ3IkL
-	 ASMPwHiwcSeIcMl2kRTi0r7O51ptbj1chYX759CBYk7L5ig/92ZdLxdu4kkMLbxBLw
-	 2iquAJ0D4O7mHieavmwDWzLj4EzQ7I+CPMOh9gs/DUYciO57FhEGeTYGeuAmD075U9
-	 XuxpxprfAtuT3vXNz0SoI/0C/or+JRCyKDgmbZkBDDI0M1kOlfWE3cGyrtuwgSdN22
-	 7L4MgcE0quD8w==
-Message-ID: <sashiko-outbox-292403@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] drm/panel: Add driver for Novatek NT37802
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230-jshekhar-nt37802-v3-2-4dd8e67520a8@oss.qualcomm.com>
-References: <20261230-jshekhar-nt37802-v3-0-4dd8e67520a8@oss.qualcomm.com>
- <20261230-jshekhar-nt37802-v3-2-4dd8e67520a8@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=N509XDbG
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3bc6a363646so1502223a91.0
+        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 23:01:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sifive.com; s=google; t=1798614076; x=1799218876; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zPPSq6TztMTzmxCxn4eKTxy9Xs4t7QfMtbTWWTMOG5Y=;
+        b=N509XDbGPlBR7cZ1nM8o9eSfsuW9ylkJXO68Z1FO+jQFExJqIojs6vpXyNZMTo7y32
+         J8Ja5p6umm54lQWWScMFfXjlTVZYxOtSc5kbRhrKjB6ncta8ycNnygzz7nUm7Ia1LZ7A
+         aM4uS/0PHwfHRjGc84se2idrsT6Z0yWHo3xyG1xSzEb2Wl1FUZr8J3y8Lk5lNHdt/X30
+         FiP+31SVNbu0NPE5JW+8JhoMJUNBz4sOoasKczOvgigYbY2965ADtLI8xjZIrJQIOJ9G
+         14o1j5x2f1IwSaHT4dKfAq/zc4hgYO0UPsHqpy/XQQBf6srZl753/a4c8D6NElUnmJEv
+         nlHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798614076; x=1799218876;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zPPSq6TztMTzmxCxn4eKTxy9Xs4t7QfMtbTWWTMOG5Y=;
+        b=NyDOBY/nOoJ9s0DEmXaCAFeS3SXqzMWecTa20IoCcAD1MBgE2jDfcN0T4uxS9FewGC
+         Xi1Mn0rj7nu7+T2l76eQrJaqw/2IFyqxQBdN6xLpVTmBGDAP5en42fhIbOrsC7ML2fVT
+         p8RvtEbQfv1je/Wtv6/iN3tTzAsuVk4caRdTYDWche5x6bX4RJqy0Byh24bh62+T1vqJ
+         XvUdwpDgA/oDWH1Bx+UunCi1M4UHzZFetY52OIEYncaAzmSbBhM8cqdvCzgjHdpnbfmV
+         VEBRgGvNyZun3vaLC4dXx0MSfkECDzVTole3uR2cDfLguj/H+hMnGxs4ZuA2oxBOARck
+         MgqA==
+X-Forwarded-Encrypted: i=1; AL+hErHjcB6uezZUHDrrPAY7hAz1McuBCb2GziajeY/fklzwltU4XKKODgO0iMF1sSHqFzYBKUNbqXh7M4V7@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOhyHv9lTLlrf40Wm0naJmeNQ7lS/i/gMtMmA21bkHluTsnTHA
+	+keYNXd3SMGGRHahZJawVEuT1xYaB63VsLISRzMMN3aey0Rq88vToz5uxHoWHM4LSUI=
+X-Gm-Gg: AZFdTZftQrXblEg+1AtpySzIpEON0Q0pKOt/0D6vtiuzgwzH197IrQXrtx4BrKLvEtj
+	sne+e7s5i1RSMFG8ye9TG0YOW2C5AFhstA+HPMy+xMHD2z+99I/ZGC877XIE64TTa9NoOSFwDJq
+	wQHrpwBqnW78VhJ5AtNOrfVShTmJK7+oYRoNRD/7PHSIc4Vq+swIAMiul9OpspHCSwr6u+wDtZm
+	DDeUqMENN6LwCwNHnRCa9UzKrAM+2qzMAwQRGyPfpx3BXrwLEKmc2pc9UQ9uB9+7wRMM2AP9Ptu
+	y5fNpFObyVoA6QAQKacGqidwDGRgaiephJTIkhXz21da4Tr1cMBWGVj4LXNA/NM+ZRXCtoO/+XM
+	PUbIph7BtMUbPi2lol+qwpXKydq21ysYb96IdSBIIZirUTGvz6VyVN2B8LOuQ8lsky87yKVDuGx
+	BCZyaNPo6YKTNupTH6fHQrl/O0vc9wgPxP+n9SMfEKocMXMFFjoZijuLKJNsSE20HdwFGd4OKGk
+	UXYeQQrH9O97na7K8p4O441LlJaCiEmhYQmio4NBzRGZk9mVfB8G7kGj2IZN1+CYPGeeUewhkx3
+	NPsNziSeGMRTdWuIGXbZVVB6lcSqXAYNtnLkiU3GdMGpmILkE2Md0w/OY2KVKR4FHzPOrQ==
+X-Received: by 2002:a17:90b:1b02:b0:3ac:a521:95e with SMTP id 98e67ed59e1d1-3bbbb7c3b32mr20871525a91.47.1798614076327;
+        Tue, 29 Dec 2026 23:01:16 -0800 (PST)
+Received: from plin-1878 ([136.226.240.189])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc453f585dsm25843384a91.7.2026.12.29.23.01.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 23:01:15 -0800 (PST)
+Date: Wed, 30 Dec 2026 15:01:09 +0800
+From: Yu-Chien Peter Lin <peter.lin@sifive.com>
+To: Conor Dooley <conor@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	pjw@kernel.org, samuel.holland@sifive.com, palmer@dabbelt.com,
+	aou@eecs.berkeley.edu, alex@ghiti.fr, jim.shu@sifive.com,
+	zong.li@sifive.com, greentime.hu@sifive.com,
+	robin.randhawa@sifive.com, raymond.mao@riscstar.com,
+	anup@brainfault.org
+Subject: Re: [PATCH] dt-bindings: access-controllers: Add SiFive WorldGuard
+ Checker
+Message-ID: <azSsNbJNmT/1pWiF@plin-1878>
+References: <20261209104031.190581-1-peter.lin@sifive.com>
+ <20261221-inescapable-bipedal-boar-af7c92@quoll>
+ <20261221-surreal-rewash-154b2d5272ba@spud>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,291 +105,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 07:01:02 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221-surreal-rewash-154b2d5272ba@spud>
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] drm/panel: nt37802: DSC bpc mismatch between init cmd 0x91
-  and init_dsc()
-- [Medium] drm/panel: nt37802: NULL ctx->supplies deref when
-  CONFIG_REGULATOR=3Dn
-- [Medium] drm/panel: nt37802: asymmetric display-on/off in prepare()
-  and disable()
-- [Medium] drm/panel: nt37802: state desync on DSI errors in disable()
-  and unprepare()
-- [Medium] drm/panel: nt37802: unsynchronized mode_flags and DSI xfer in
-  backlight ops
-- [Medium] drm/panel: nt37802: request reset GPIO with GPIOD_OUT_HIGH in
-  probe
-- [Medium] drm/panel: nt37802: clear MIPI_DSI_MODE_LPM after
-  novatek_nt37802_prepare()
-- [Low] drm/panel: nt37802: use mipi_dsi_dcs_write_seq_multi() for init
-  commands
---
+Hi Conor,
 
-commit c48a5052c257ed9e61fe468dbf23f3c7de4b80d7
-Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+On Mon, Dec 21, 2026 at 07:12:43PM +0000, Conor Dooley wrote:
+> On Mon, Dec 21, 2026 at 11:37:23AM +0100, Krzysztof Kozlowski wrote:
+> > On Wed, Dec 09, 2026 at 06:40:31PM +0800, Yu-Chien Peter Lin wrote:
+> > > Add binding for the SiFive wgChecker, a programmable access controller
+> > > integrated in the interconnect fabric of RISC-V Worlds-capable SoCs.
+> > > 
+> > > At this initial stage, the binding is designed for M-mode firmware
+> > > to configure wgChecker partitions during platform initialization.
+> > > Linux typically runs as an untrusted World and does not require a
+> > > wgChecker driver; instead, it operates within the constraints enforced
+> > > by firmware-configured partitions.
+> > > 
+> > > wgChecker acts as an access-controllers provider, with consumers
+> > > (protected devices) referencing it via the standard access-controllers
+> > > phandle to declare their access requirements.
+> > > 
+> > > Link: https://github.com/riscvarchive/security/blob/main/papers/worldguard%20proposal.pdf
+> > > Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
+> > > ---
+> > > Note: This patch is split from the RISC-V Worlds and SiFive WorldGuard DT
+> > > bindings series v3 [1]. It is submitted separately so that the pending
+> > > RV-Worlds ISA DT bindings do not block the review and integration of this
+> > > SiFive wgChecker binding.
+> > 
+> > Also, you did not respond to existing feedback, so anyway dropping from
+> > DT patchwork.
+> 
+> Some of my feedback from the original iteration about duplication of the
+> reg property has not been implemented. Dunno if that's specifically what
+> you're talking about, but figured it was worth calling out.
 
-drm/panel: Add driver for Novatek NT37802
+Thanks for calling that out. To your earlier feedback [1]:
 
-This commit adds a DRM panel driver for the Novatek NT37802 1440x3200@120Hz
-AMOLED DSI command-mode panel with DSC 1.2 compression, reset GPIO handling,
-and DCS brightness control.
+1. sifive,wg-region is not a 1:1 copy of a consumer's reg. It covers
+   sub-ranges (e.g., DRAM splits for static TEEs or APLIC root/child
+   domains) as well as multiple adjacent MMIO peripherals. Following [1],
+   it stays in 4-cell sifive,wg-region instead of partition reg.
 
-> diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
-> index 40d186d41eae7..c140cbf3fc5b2 100644
-> --- a/drivers/gpu/drm/panel/Kconfig
-> +++ b/drivers/gpu/drm/panel/Kconfig
-> @@ -826,6 +826,21 @@ config DRM_PANEL_NOVATEK_NT37801
->  	  NT37810) AMOLED DSI Video Mode LCD panel module with 1440x3200
->  	  resolution.
-> =20
-> +config DRM_PANEL_NOVATEK_NT37802
-> +	tristate "Novatek NT37802 AMOLED DSI command-mode panel"
-> +	depends on OF
-> +	depends on DRM_MIPI_DSI
-> +	depends on GPIOLIB
-> +	depends on BACKLIGHT_CLASS_DEVICE
+2. Updating my earlier reply to [1]: wgChecker is meant to be programmed
+   once at boot-time and locked until reset, so runtime reconfiguration
+   via S-mode ecalls is not a goal. In v2, #access-controller-cells
+   becomes 0 (consumers just reference <&wgc>), and #address-cells,
+   #size-cells, and partition reg are replaced with named child nodes
+   (^partition-[a-z0-9-]+$).
 
-[Severity: Medium]
-Can this trigger a NULL pointer dereference when CONFIG_REGULATOR is
-disabled?
+[1] https://lore.kernel.org/all/20260728-sash-reenter-a46eb414288d@spud/
 
-Without depends on REGULATOR here, devm_regulator_bulk_get_const() in
-novatek_nt37802_probe() compiles to a stub that returns 0 without setting
-ctx->supplies, leaving it NULL.  novatek_nt37802_set_supply_voltages()
-then immediately indexes ctx->supplies[NT37802_SUPPLY_VDDIO].consumer, and
-novatek_nt37802_enable_supplies() and novatek_nt37802_disable_supplies()
-do the same.  Adding depends on REGULATOR (or embedding the
-regulator_bulk_data array inline) avoids this.
+Regards,
+Peter Lin
 
-> diff --git a/drivers/gpu/drm/panel/panel-novatek-nt37802.c b/drivers/gpu/=
-drm/panel/panel-novatek-nt37802.c
-> new file mode 100644
-> index 0000000000000..632520f04ffad
-> --- /dev/null
-> +++ b/drivers/gpu/drm/panel/panel-novatek-nt37802.c
-> @@ -0,0 +1,544 @@
+> 
+> Cheers,
+> COnor.
 
-[ ... ]
 
-> +struct nt37802_cmd {
-> +	u8 len;
-> +	u8 data[32];
-> +};
-> +
-> +#define NT37802_CMD(...) \
-> +	{ .len =3D sizeof((u8[]){ __VA_ARGS__ }), .data =3D { __VA_ARGS__ } }
-
-[Severity: Low]
-Can nt37802_init_cmds[] and novatek_nt37802_write_init() use
-mipi_dsi_dcs_write_seq_multi() instead of a custom fixed-width command
-table?
-
-Padding every entry of struct nt37802_cmd to 33 bytes uses over 4 KB of
-.rodata for mostly short commands, and novatek_nt37802_write_init() sets
-up a separate mipi_dsi_multi_context instead of sharing the caller's
-dsi_ctx in novatek_nt37802_prepare().  Standard helpers such as
-mipi_dsi_dcs_set_column_address_multi(),
-mipi_dsi_dcs_set_page_address_multi(), and
-mipi_dsi_dcs_set_tear_on_multi() can also replace the raw 0x2a, 0x2b, and
-0x35 commands, matching panel-novatek-nt37801.c.
-
-[ ... ]
-
-> +	NT37802_CMD(0x90, 0x03, 0x43),
-> +	NT37802_CMD(0x91, 0xab, 0xa8, 0x00, 0x14, 0xc2, 0x00, 0x02,
-> +		    0x68, 0x02, 0x2e, 0x00, 0x0a, 0x05, 0x0e, 0x03, 0xd1, 0x10, 0xf0),
-
-[Severity: Medium]
-Does command 0x91 mismatch dsc->bits_per_component =3D 8 in
-novatek_nt37802_init_dsc()?
-
-In sibling Novatek DSC drivers, the first byte of 0x91 encodes
-(bits_per_component << 4) | line_buf_depth: 8-bpc panels such as
-panel-novatek-nt37801.c write 0x89, 0x28, while 10-bpc DSC 1.2
-panel-novatek-nt36536.c writes 0xab, 0xa8 with bits_per_component =3D 10.
-Here 0x91 programs 10 bpc and line_buf_depth 11, while the DSI host
-derives line_buf_depth 9 and 8-bpc RC/QP tables from
-dsc->bits_per_component =3D 8 when packing the PPS packet, which can cause
-DSC decode corruption or garbled output.
-
-[ ... ]
-
-> +static int novatek_nt37802_prepare(struct drm_panel *panel)
-> +{
-> +	struct novatek_nt37802 *ctx =3D to_novatek_nt37802(panel);
-> +	struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D ctx->dsi };
-> +	struct drm_dsc_picture_parameter_set pps;
-> +	int ret;
-> +
-> +	if (ctx->prepared)
-> +		return 0;
-> +
-> +	ret =3D novatek_nt37802_enable_supplies(ctx);
-> +	if (ret)
-> +		return ret;
-> +
-> +	novatek_nt37802_reset(ctx);
-> +	ctx->dsi->mode_flags |=3D MIPI_DSI_MODE_LPM;
-
-[Severity: Medium]
-Should MIPI_DSI_MODE_LPM be cleared before novatek_nt37802_prepare()
-returns?
-
-Neither novatek_nt37802_prepare() nor novatek_nt37802_bl_update_status()
-clears MIPI_DSI_MODE_LPM, so mipi_dsi_device_transfer() keeps tagging
-runtime DCS brightness updates with MIPI_DSI_MSG_USE_LPM while the panel
-is active.  Other Novatek command-mode panel drivers (such as
-panel-novatek-nt37801.c) send DCS brightness updates in HS mode; sending
-them in LP mode can fail or stall backlight updates.
-
-[ ... ]
-
-> +	mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 120);
-> +	mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 120);
-
-[ ... ]
-
-> +static int novatek_nt37802_enable(struct drm_panel *panel)
-> +{
-> +	struct novatek_nt37802 *ctx =3D to_novatek_nt37802(panel);
-> +
-> +	if (!ctx->prepared)
-> +		return -EPERM;
-> +
-> +	if (ctx->enabled)
-> +		return 0;
-> +
-> +	ctx->enabled =3D true;
-> +	return 0;
-> +}
-> +
-> +static int novatek_nt37802_disable(struct drm_panel *panel)
-> +{
-> +	struct novatek_nt37802 *ctx =3D to_novatek_nt37802(panel);
-> +	struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D ctx->dsi };
-> +
-> +	if (!ctx->enabled)
-> +		return 0;
-> +
-> +	/* The off sequence sends display-off in HS mode, then waits 10 ms. */
-> +	ctx->dsi->mode_flags &=3D ~MIPI_DSI_MODE_LPM;
-> +	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 10);
-> +
-> +	ctx->enabled =3D false;
-> +	return dsi_ctx.accum_err;
-> +}
-
-[Severity: Medium]
-What happens if drm_panel_disable() is followed by drm_panel_enable()
-without an intervening unprepare()/prepare() cycle?
-
-novatek_nt37802_prepare() sends MIPI_DCS_SET_DISPLAY_ON, while
-novatek_nt37802_disable() sends MIPI_DCS_SET_DISPLAY_OFF and
-novatek_nt37802_enable() sends no DSI commands at all, leaving the panel
-blank on re-enable.  Conversely, calling unprepare() directly after
-prepare() enters sleep mode without sending SET_DISPLAY_OFF.  Either pair
-SET_DISPLAY_ON with SET_DISPLAY_OFF in enable()/disable(), or omit
-enable()/disable() and send both SET_DISPLAY_OFF and ENTER_SLEEP_MODE in
-unprepare().
-
-> +
-> +static int novatek_nt37802_unprepare(struct drm_panel *panel)
-> +{
-> +	struct novatek_nt37802 *ctx =3D to_novatek_nt37802(panel);
-> +	struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D ctx->dsi };
-> +
-> +	if (!ctx->prepared)
-> +		return 0;
-> +
-> +	ctx->dsi->mode_flags &=3D ~MIPI_DSI_MODE_LPM;
-> +	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 120);
-> +
-> +	/* Assert the active-low reset after the downstream sleep delay. */
-> +	novatek_nt37802_set_reset(ctx, 1);
-> +	ctx->prepared =3D false;
-> +	novatek_nt37802_disable_supplies(ctx);
-> +
-> +	return dsi_ctx.accum_err;
-> +}
-
-[Severity: Medium]
-Can returning dsi_ctx.accum_err after tearing down the panel permanently
-wedge the display?
-
-If mipi_dsi_dcs_enter_sleep_mode_multi() fails, novatek_nt37802_unprepare()
-still asserts reset, disables all supplies, and clears ctx->prepared, but
-returning a negative error causes drm_panel_unprepare() to leave
-panel->prepared true.  The next drm_panel_prepare() then returns early
-without re-enabling the panel, and novatek_nt37802_enable() fails with
--EPERM.
-
-novatek_nt37802_disable() has the same mismatch when it clears
-ctx->enabled and returns a negative error after drm_panel_disable() has
-already disabled the backlight, leaving panel->enabled true so later
-drm_panel_enable() calls are skipped.  Since drm_panel already tracks
-prepared and enabled state, ctx->prepared and ctx->enabled can be removed
-and unprepare()/disable() can return 0 after teardown.
-
-[ ... ]
-
-> +static int novatek_nt37802_bl_update_status(struct backlight_device *bl)
-> +{
-> +	struct mipi_dsi_device *dsi =3D bl_get_data(bl);
-> +
-> +	return mipi_dsi_dcs_set_display_brightness_large(dsi,
-> +							backlight_get_brightness(bl));
-> +}
-
-[Severity: Medium]
-Can sysfs brightness writes race with panel lifecycle callbacks and send
-DSI transfers while the panel is unprepared or initializing?
-
-backlight_device_set_brightness() holds bd->ops_lock rather than
-panel->follower_lock, while prepare(), disable(), and unprepare() modify
-ctx->dsi->mode_flags and run multi-command sequences under
-panel->follower_lock:
-
-CPU0 (modeset)                    CPU1 (sysfs backlight)
-novatek_nt37802_prepare()         backlight_device_set_brightness()
-  dsi->mode_flags |=3D LPM            novatek_nt37802_bl_update_status()
-  novatek_nt37802_write_init()        ...
-    send 0x6f, 0x20                     mipi_dsi_device_transfer()
-                                          read dsi->mode_flags  <-- data ra=
-ce
-                                          send 0x51  <-- splits 0x6f prefix
-    send 0xc1, 0x3f, 0xfd, 0xff
-
-Because prepare_prev_first is true, the DSI host is already powered during
-prepare() and unprepare(), so a concurrent brightness write can race on
-dsi->mode_flags and inject a 0x51 command between a 0x6f offset prefix and
-its target register write.
-
-In addition, novatek_nt37802_bl_update_status() does not check whether the
-panel is prepared/enabled before transferring, so sysfs writes while the
-panel is unprepared (or between devm_backlight_device_register() and
-mipi_dsi_attach(), or after mipi_dsi_detach()) can fail with -EINVAL or
-access an unpowered DSI host.
-
-[ ... ]
-
-> +	ctx->reset_gpio =3D devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
-
-[Severity: Medium]
-Should the reset GPIO be requested with GPIOD_OUT_HIGH instead of
-GPIOD_OUT_LOW?
-
-The reset line is active-low (asserted with logical 1 in
-novatek_nt37802_unprepare() and on prepare() errors), so GPIOD_OUT_LOW
-deasserts reset (physically HIGH) while all four supplies are still off
-and throughout the initial supply ramp, risking back-powering the IO ring
-through ESD diodes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-jshekhar-n=
-t37802-v3-0-4dd8e67520a8@oss.qualcomm.com?part=3D2
