@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627920;
-	b=GuhfbJeKPsuoli4QPPA3wM2m+ceRBbPxaAvy0XHvqQ1cFeSVMQrs/2YyIP2s/wgtCK2c
-	 U9TlfEmFRc2HFdlpmZpKUNPA6TvQGkMjYApHCPlJYwABmSFFpFYtQPURraIpnhQJI5Tru
-	 +DyOuT4uJ9B+VyCmbKVwkevI55pwgpywpM9ZrMOLNxfPkqFHdqJtIYp1zC3X91d+OuWJ5
-	 BNnNlbxX29k6AkecLwEz8VDgXKk6mKfrRNbOjeWQl27KGS2tY/96mSE4tSuw4tETd6pqS
-	 4yUsiJkOrcIOtMu+NydgwK/MA9kUOzFcrkWufpAJ2FHIQ8ouZ16PmS5RIzwWxv8AnoQ==
+	t=1798628029;
+	b=oKtqsp1Wp0vvaqNKI6sHbS8drrRzbOeN2FSyZTiGx8r2GNUKCTAnNej5FA/5wCXVRjyq
+	 olaLP9X9Ijf871JYBIah8oFw+iF22JPSU9WIUIk9mNLLkX0u6gQ015aD+m1+UAlO7ZlsH
+	 xHoE3bGLoqqclZW9pXWV87bykyWbYIb6bsF4kM42pLnN0JfQam95beYvmz078VqBhrC9C
+	 sZOZdxvF5SlpQebTIGgNN62p81Da8YOgqnnoQ2hlF9cD407XO1oJfvVkpB/HSVputmxeN
+	 wDjKijvWHJkX3IQMWpNgtl03RAswHw9lvUOehUbVZV1O1dzVQieBW1kSXwOF81Bzpmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627920;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JyAttDB4fvQLZr+/KnZmGf0+LrkDdWPOOAmGzfpAx+0=;
-	b=nADaeH9khlX2ZmMt/At+sjtrcoIAQHuj+6dQyMVSifEiEZnLU1jTZN/lAD3P2enr6iQA
-	 nNP8OPl/adQZqPjgk7vPEO2JwOcRl3BJCEaRWkiPLeIHwimLh6K+5GROd2Mi3Orj5gwL0
-	 EvdWCXe5subb177Ah8HNx68PTv7F6nT2yOjIdIZSHpG2UKVt+GCOsOfjuyFBjed4zC1Kj
-	 Vr0OuV62YkKFVhSVbuf2Whrc9T3+NEiJoLUAMgKRZWBRCXcUHFEPkwDp0Eu3znztV9/y+
-	 1cw2O5YfHQ//g0qOqUUTOoukgGB01vDtYbfCWQTqdR8kUNiVWx/1Q+2biKizcpEFtqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798628029;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=SGrWdJYAsASjVaPRdULgOrYKW2ZYccKt46LdMKaw8x0=;
+	b=L0U6zsu4rdr1MOOheCvAfSIj3nA/G+6Z9T65XGAW4Np1iQKdQq16+1o08+zinpQB9pJk
+	 7vw9xXhRpPWodTctdLNk9zAr+dSuDvg4AE3WYa1F26fShp8TZBelOkBF9qsxtT2PAveHL
+	 EQCkKonM/19jtrHf1TigXnqni4YK2ZRaIwU/BbCU8Z32/229XixzKOm/FxBOTRzkU72fM
+	 dTsUIjQwsB+6G19yoFV13O0keRDzTKpDkckYxkb8SZvUfx3f0HYXHdN+fM79O3wSS8fhc
+	 CAXvfgCR4NX9Ac3TEQFDF2kP61UhrsROQaWURRa981T2/UzHE6y+w3Z0OxmVlf979LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UbTcpqnE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRTZYxmP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE2C606A31F;
-	Wed, 30 Dec 2026 10:51:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172E9606A31F;
+	Wed, 30 Dec 2026 10:53:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UbTcpqnE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B9DD1F000D9;
-	Wed, 30 Dec 2026 10:51:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRTZYxmP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 740271F000D9;
+	Wed, 30 Dec 2026 10:53:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798627919;
-	bh=JyAttDB4fvQLZr+/KnZmGf0+LrkDdWPOOAmGzfpAx+0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UbTcpqnEDv/9ztJI8hW9H+RxtOlG0mdWC+HHtHGCSmvLJ8KxMtF7wgkaJJ6b/BYjz
-	 9GpHOho/R6DqgimJyQlf4ceX/FLWbIPgI77m/zF90aWCT+IcDXgv0sNaCIEfQTSvjr
-	 pzCj7Bh80t1TWTIlDtffyTGyorcfFpKyhRegXGTWZ2kOmXDwRKJ5FYMx9duJ7Np2TE
-	 jcA1dls1sGv7qtRXR4KhmPRQlI7dRq7C+a4IqVRZEm0BNILfC2mOZnvnXzZaR/WziW
-	 zmWy5m11niyprYlhS81qC1ylTKFosjny7xsJeOerFEUBYD2d1lDOEnvn2iaB/JMRik
-	 qMVaMG6laOzSg==
-Date: Wed, 30 Dec 2026 11:51:54 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: James Reilly <jreilly1821@gmail.com>
-Cc: andersson@kernel.org, bod@kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, mchehab@kernel.org, 
-	vladimir.zapolskiy@linaro.org, loic.poulain@oss.qualcomm.com, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, linux-media@vger.kernel.org, 
-	devicetree@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: sc8280xp: Require nominal level
- for CAMSS
-Message-ID: <20261230-curvy-proficient-gorilla-baa9eb@quoll>
-References: <20261229192320.30-1-jreilly1821@gmail.com>
- <20261229192320.30-3-jreilly1821@gmail.com>
+	s=k20260515; t=1798628028;
+	bh=SGrWdJYAsASjVaPRdULgOrYKW2ZYccKt46LdMKaw8x0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LRTZYxmPLombZMS66QZLP0LRpHDy1ZBsjO0BdaQwRCZZqPY4YZasIOgmudz9nfLfA
+	 fqXz+1/ocQe51Yy+2StBVdDQFGuaS7LCVMarv4nHaoXWr0w1fmAPyD318tp3qW890p
+	 VEd75kCudVTDANesOl3Yp3m8CDSZcNLxx54YSiilAxvgsVgwp7tSenj0F2SybNOd04
+	 JH/VFxe5GH0hKlGbGT8sbOewSmLEyu8HmcdBbvcRnshsn8qPH218shIIAvoE3gCd6U
+	 tM7s3qR3d6t+j9mqCi7EAMkPsn+kyfYuUEOziWKjii+x0UytYU5zddXA0pgXDfXKdN
+	 AsO408BtvNLCQ==
+Message-ID: <sashiko-outbox-292719@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 07/15] scsi: ufs: core: add
+ UFSHCD_QUIRK_AH8_BREAKS_DME
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
+Cc: google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261230-blazer-ufs-v2-7-e7a333deffb9@linaro.org>
+References: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
+ <20261230-blazer-ufs-v2-7-e7a333deffb9@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,24 +61,72 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261229192320.30-3-jreilly1821@gmail.com>
+Date: Wed, 30 Dec 2026 10:53:48 +0000
 
-On Tue, Dec 29, 2026 at 07:23:20PM +0000, James Reilly wrote:
-> The camss node requires no performance level for its power domains, so
-> the camera does not raise MMCX. On a ThinkPad X13s running 7.3.11 or
-> next-20261229, the first capture after boot then hard resets the machine
-> and nothing is logged.
-> 
-> Require the nominal level. Capture then works. With SVS L1 instead, the
-> pipeline fails to power up with -5.
-> 
-> The problem was found, and this patch written, with an AI assistant
-> (OpenCode with Claude Sonnet 5.6).
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] scsi: ufs: local IRQ disable in ufshcd_dispatch_uic_cmd()
+  leaves AH8 DME race
+--
 
-This does not belong to commit msg, but changelog.
+commit 515c95dc951234a1776d23871b347e4bef07287e
+Author: Bart Van Assche <bvanassche@google.com>
 
-Best regards,
-Krzysztof
+scsi: ufs: core: add UFSHCD_QUIRK_AH8_BREAKS_DME
 
+This commit adds UFSHCD_QUIRK_AH8_BREAKS_DME and extracts the UIC
+command register writes in ufshcd_dispatch_uic_cmd() into
+ufshcd_write_uic_cmd(), wrapping them in scoped_guard(irqsave) when the
+quirk is set.
+
+> diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+> index 8a145c14a08ef..cb4c114ae8b05 100644
+> --- a/drivers/ufs/core/ufshcd.c
+> +++ b/drivers/ufs/core/ufshcd.c
+
+[ ... ]
+
+> @@ -2609,16 +2624,14 @@ ufshcd_dispatch_uic_cmd(struct ufs_hba *hba, stru=
+ct uic_command *uic_cmd)
+> =20
+>  	hba->active_uic_cmd =3D uic_cmd;
+> =20
+> -	/* Write Args */
+> -	ufshcd_writel(hba, uic_cmd->argument1, REG_UIC_COMMAND_ARG_1);
+> -	ufshcd_writel(hba, uic_cmd->argument2, REG_UIC_COMMAND_ARG_2);
+> -	ufshcd_writel(hba, uic_cmd->argument3, REG_UIC_COMMAND_ARG_3);
+> -
+>  	ufshcd_add_uic_command_trace(hba, uic_cmd, UFS_CMD_SEND);
+> =20
+> -	/* Write UIC Cmd */
+> -	ufshcd_writel(hba, uic_cmd->command & COMMAND_OPCODE_MASK,
+> -		      REG_UIC_COMMAND);
+> +	if (hba->quirks & UFSHCD_QUIRK_AH8_BREAKS_DME) {
+> +		scoped_guard(irqsave)
+> +			ufshcd_write_uic_cmd(hba, uic_cmd);
+> +	} else {
+> +		ufshcd_write_uic_cmd(hba, uic_cmd);
+> +	}
+>  }
+
+[Severity: Medium]
+Does wrapping ufshcd_write_uic_cmd() in scoped_guard(irqsave) actually
+prevent Auto-Hibern8 from breaking the UIC command?
+
+scoped_guard(irqsave) only masks interrupts on the local CPU.  It does
+not disable or pause the hardware timer in REG_AUTO_HIBERNATE_IDLE_TIMER,
+nor does it synchronize with concurrent UFS IRQ handlers or
+ufshcd_auto_hibern8_update() running on other CPUs.
+
+While __ufshcd_send_uic_cmd() polls ufshcd_ready_for_uic_cmd() and
+ufshcd_dispatch_uic_cmd() traces the command, the hardware timer keeps
+counting down.  It can still expire between the argument writes and
+REG_UIC_COMMAND, especially with a short sysfs auto_hibern8_store() timer.
+
+When that happens, the DME command can still fail or time out.  Disabling
+Auto-Hibern8 in hardware around the command via hba->ahit_mutex and
+hba->ahit_disable_depth would close the race instead of only narrowing it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-blazer-ufs=
+-v2-0-e7a333deffb9@linaro.org?part=3D7
