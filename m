@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798640027;
-	b=XOKDCHximIXplqsfOJ3cNRxcJcyWD2QbxVnUChfE5Rxc0c+pc+icfqyzw9v6CABDzayg
-	 hJAirnnjg6f2qGIeyVf72gc3fjwIl9Ql/b+bcXZQwf6axGU+nOLRsQPj1EZbMhq4F+FCE
-	 IXULvIQeFjEg+ntjSOQIa5hAjPDvCuvk0BU9MdvHWpZb+I+0IWWi0SOFrEePKBdyzFZT8
-	 w0fBBWNwy01vgUUoKwWsXP0woovOnysTJhfquUuDYCtCX0TX3RjejR6VrTzP8X8O8cSfp
-	 xx5L7jf2acqrvrqL5CkepYYP8Jp2NXJL6idyuSEVj6WFyltUJ/mW6dVTv7TdnJ0Amsg==
+	t=1798640094;
+	b=Ak3aTaggMXfkuVGo23aVmEasZdbOboV05x9vLoIzgbv7JkSpfABKQreJqtUECMjZasvy
+	 uYIJkyKBrAQuIVR3gDrIsd+4xjdLvgICUCQQv2H0/E2RBwDgeKgNHUkBwZjWAilpzhfyu
+	 hVIFpjKjbYTpJHwfm7p4Z8bGWoJvmgnVB7J544LHdtMTCpnTpjKfbqmsk6jWyMfA9PWim
+	 r1HuYG52PmF3sTSEVHS//r6++bP4IGVzuj+OZpLea50NkLqBvXgHk2ohVs/jtqywMWOCj
+	 YUtK9GsCeg8CpNEHLFWce03pnmuYVpgasYfUMpGDRv5xPfQrwKbVB5BD4F4errxUyZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798640027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798640094;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=eblDOPlnV/yeY22jUiu8vk8X5nQYFgqmgtjMXaM0aoM=;
-	b=tU8l3+7apZ6Dc3FeaslDj/DuDJ6ADb71NtSbTLt7c+kKqWwj9+oV53gdBa8ls8pbQgO1
-	 O3FE2GsK0owTNg01SG2nUSGSZV3e5YtfF118WBaHRw8uwm8m8/3roDrZbrUfPxHlP3kZy
-	 v7hj3EfwsNwY21SwsrDknqqiw3BYlGs1i/ONL/DnEzYYOR2VIUFkUlzvro27kA27XwI8Q
-	 Y0s3tyxQ4SwVMp+0IT4WGo2Nbhm48tJH2Zjr/qjVGigbk+x+fsrrJ1TR9J2CWkjcLVAx2
-	 7EplOhP4DownPDXELy8k6EBiFo2/twWj1bwfILXSEzMLXbsuxeSEkwFhtst1L+e71rQ==
+	bh=D881Gbu0dcHXkWGN3YEjSBpsSX7CzW93ygAmy50zOEM=;
+	b=ZYbI0IWDsx/+Y2iMl+NndjyhGbRzHt1s6a92nel2qLfcMwCWoc/4+LndDsmz91wCpTdd
+	 t3CAlxDTAeq0rWuuAzhGP0vTOIE07faukMp0qCoLD3VUtY0Gj5R16I8fLyfDW+IeG9N/0
+	 CpiIisr6IH1EScsdu4Z5k1+oQ37MY8KUku+kTlPwI9VQvnCUj7sjyJ9/4txclD1LxY53t
+	 TKZhxxAhENOus+sAH5/8i40AfFeiqM7iuzwqAy8UfiZo9PijZxZHaLq9NqL/XGkvVCnGY
+	 wWb3Ln03q7CNo6GamtkblIpKOFCmRVpUS0wwCdOyg/78Ym/siW3fyUKfZ2DFwY0ZQrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Itt888wG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnJoEVPi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0DA4606A31F;
-	Wed, 30 Dec 2026 14:13:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6177F606A31F;
+	Wed, 30 Dec 2026 14:14:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Itt888wG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DF7A1F000DA;
-	Wed, 30 Dec 2026 14:13:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnJoEVPi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 002CE1F000DB;
+	Wed, 30 Dec 2026 14:14:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798640027;
-	bh=eblDOPlnV/yeY22jUiu8vk8X5nQYFgqmgtjMXaM0aoM=;
+	s=k20260515; t=1798640094;
+	bh=D881Gbu0dcHXkWGN3YEjSBpsSX7CzW93ygAmy50zOEM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Itt888wG5M0Bi+UkPC4lCQE81dmWmfT8DEatccKLvzEE+HClz2DMyya3kPBI7+CD+
-	 yZmw72/4YpITS47aDgjufkHGdvbDkxIv9Odtu2qNhj8gnQRLoPXGDOvnoqhH9R42UD
-	 3KCUaYn/BAxNjDObgX+c/WwWsjfd/2jXqmTMZTVhZWhGqljxaSqXr0dWwJLVlDHM8B
-	 T4Zsbc0gVQk7/UuUOXCgNeVcYhGgf3OZN6C1xHwuCwcRx29yGQOH9z3ixjNQktxrj2
-	 7ETGdLRmxYvGkKXuCMISjGXyFLGgpAmKr1Tjulkq8MDGVyzxF3Tuj+Wgf0NOm+1iI5
-	 6XEP1PhqqGckA==
-Message-ID: <sashiko-outbox-292918@kernel.org>
+	b=SnJoEVPi3fuUUo7eAIisAsUdPfZWOELMO2+o5ZqJBjptNAvJfhGF4SRMq5l8DivrC
+	 a3gJTe0P7xAnsnc6K8x5EnCj+6+3YEDazb1h/n4J8NZMqgbA1bGeVgyOfyyDH1Vjq/
+	 HQ72tlaaTmc1wFnLVZ6T9641hBplFUf7sfmfh7akSyI8O3Cisjnw2glspJ7nGm/mgO
+	 BYmwHFvMBtGFo6e6z6JXYh+HlcT4XXClTWT3gWL1q44h3P4vvEul0o5Q4dFJLgaU9H
+	 ZegYUawVXByWlfzTLjjhok+5Cf1zKd1L3IMhnDoXKDqgPrC+bDnEuV2gxnYpry4+xC
+	 2bnUl7KmPoTKw==
+Message-ID: <sashiko-outbox-292919@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] arm64: dts: qcom: sm8250-xiaomi-pipa: add ov13b10
- camera node
+Subject: Re: [PATCH 2/3] media: i2c: ov13b10: add OF match support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Illia Novikov" <illania22@gmail.com>
 Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261230140407.72041-4-illania22@gmail.com>
+In-Reply-To: <20261230140407.72041-3-illania22@gmail.com>
 References: <20261230140407.72041-1-illania22@gmail.com>
- <20261230140407.72041-4-illania22@gmail.com>
+ <20261230140407.72041-3-illania22@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,90 +60,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 14:13:46 +0000
+Date: Wed, 30 Dec 2026 14:14:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: missing assigned-clocks for
-  CAM_CC_MCLK0_CLK on camera_wide
-- [Low] arm64: dts: qcom: deprecated non-generic fixed regulator node
-  name
-- [Low] arm64: dts: qcom: redundant camcc status okay override
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] media: ov13b10: CONFIG_OF guard and of_match_ptr() break ACPI
+  PRP0001 matching
 --
 
-commit 68a114e6d3dc425af5627248b04cad101ea80e4b
+commit 79922fe51421a872f951ff7c070ab783b2520f22
 Author: Illia Novikov <illania22@gmail.com>
 
-arm64: dts: qcom: sm8250-xiaomi-pipa: add ov13b10 camera node
+media: i2c: ov13b10: add OF match support
 
-This commit adds the rear OV13B10 camera sensor node, its analog power
-regulator, pinctrl state, and CAMSS/CCI wiring to the Xiaomi Pad 6 device
-tree.
+This commit adds an OF match table for the OV13B10 sensor driver and hooks
+it into ov13b10_i2c_driver.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts b/arch/arm64=
-/boot/dts/qcom/sm8250-xiaomi-pipa.dts
-> index f11e4e244dffd..96f49a2b4ac7d 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts
-> +++ b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts
-
-[ ... ]
-
-> @@ -79,6 +80,17 @@ bl_vddneg_5p5: bl-vddneg-regulator {
->  		regulator-boot-on;
->  	};
+> diff --git a/drivers/media/i2c/ov13b10.c b/drivers/media/i2c/ov13b10.c
+> index 242a958341267..c25c5be9aa6ae 100644
+> --- a/drivers/media/i2c/ov13b10.c
+> +++ b/drivers/media/i2c/ov13b10.c
+> @@ -1706,11 +1706,20 @@ static const struct acpi_device_id ov13b10_acpi_i=
+ds[] =3D {
+>  MODULE_DEVICE_TABLE(acpi, ov13b10_acpi_ids);
+>  #endif
 > =20
-> +	camera_wide_vana: camera-wide-vana-regulator {
-> +		compatible =3D "regulator-fixed";
-
-[Severity: Low]
-Should this node use a generic regulator-* name instead of
-camera-wide-vana-regulator?  The fixed-regulator binding
-(Documentation/devicetree/bindings/regulator/fixed-regulator.yaml)
-deprecates node names not starting with "regulator".
-
-[ ... ]
-
-> @@ -401,6 +420,62 @@ vreg_l11c_3p0: ldo11 {
->  	};
->  };
-> =20
-> +&camcc {
-> +	status =3D "okay";
+> +#ifdef CONFIG_OF
+> +static const struct of_device_id ov13b10_of_match[] =3D {
+> +	{ .compatible  =3D "ovti,ov13b10" },
+> +	{ /* sentinel */}
 > +};
-
-[Severity: Low]
-Is this &camcc override needed?  camcc (clock-controller@ad00000) is not
-marked disabled in sm8250.dtsi, so it is already enabled by default and
-this node is a no-op.
-
-[ ... ]
-
-> +&cci0_i2c0 {
-> +	camera_wide: camera@10 {
-> +		compatible =3D "ovti,ov13b10";
-> +		reg =3D <0x10>;
+> +MODULE_DEVICE_TABLE(of, ov13b10_of_match);
+> +#endif
 > +
-> +		avdd-supply =3D <&camera_wide_vana>;
-> +		dvdd-supply =3D <&vreg_l3c_1p2>;
-> +		dovdd-supply =3D <&vreg_l1c_1p8>;
-> +
-> +		clocks =3D <&camcc CAM_CC_MCLK0_CLK>;
-> +		clock-frequency =3D <19200000>;
+>  static struct i2c_driver ov13b10_i2c_driver =3D {
+>  	.driver =3D {
+>  		.name =3D "ov13b10",
+>  		.pm =3D pm_ptr(&ov13b10_pm_ops),
+>  		.acpi_match_table =3D ACPI_PTR(ov13b10_acpi_ids),
+> +		.of_match_table =3D of_match_ptr(ov13b10_of_match),
 
 [Severity: Medium]
-Can ov13b10 probe fail with -EINVAL here because CAM_CC_MCLK0_CLK is never
-programmed to 19.2 MHz?
+Does guarding ov13b10_of_match with CONFIG_OF and using of_match_ptr() break
+ACPI PRP0001 matching?
 
-ov13b10_get_pm_resources() requests the clock via
-devm_v4l2_sensor_clk_get(), which skips clk_set_rate() for device tree
-nodes, ignoring clock-frequency.  It then requires clk_get_rate() to match
-OV13B10_EXT_CLK (19.2 MHz) and fails probe with -EINVAL otherwise.
+When CONFIG_ACPI is enabled without CONFIG_OF, of_match_ptr() expands to NU=
+LL
+and the OF modalias table is compiled out.  acpi_driver_match_device() still
+uses drv->of_match_table to match PRP0001 devices against DT compatible
+strings, so the sensor will not probe or autoload via PRP0001 on those buil=
+ds.
 
-cam_cc_mclk0_clk_src is a multi-rate shared RCG whose boot rate reflects
-whatever firmware or a prior boot left configured.  Adding
-assigned-clocks =3D <&camcc CAM_CC_MCLK0_CLK> and
-assigned-clock-rates =3D <19200000> guarantees 19.2 MHz before probe runs.
+Defining ov13b10_of_match unconditionally, assigning
+.of_match_table =3D ov13b10_of_match directly, and explicitly including
+linux/mod_devicetable.h avoids this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230140407.7204=
-1-1-illania22@gmail.com?part=3D3
+1-1-illania22@gmail.com?part=3D2
