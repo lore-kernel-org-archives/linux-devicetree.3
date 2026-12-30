@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627066;
-	b=rusW0AYzZadhczxv0yuNjS+SLJ4oR3E0vsxvMIb2bW7Xa2/jNZx8O5ZQ2/ZiqwiKKAl/
-	 sNd2LUS5knbQUu/jIdKUVqZyaQSz0h5G+iZKUwnWgsCU1I2hiRrD94Fio/AWZI7VcFr3X
-	 Ki2kTNYQtm+R/SWagO3M6t7SAHO8vxWB/0SN2J1rd/dzdZiCCMElqOKmfyEReov18YSn3
-	 UQaOK/1H41ocG1mDnUuHc2fHTAgAL6fS3csnrKsyefW83uQB3Sqzacf26xeubCIUElWBK
-	 RUYJIV3XWwQiulQC3ZStoPlwGGdSjfqhf6/BXrYsccZgoHaOZkuXe4ekEv7JPNPQqNA==
+	t=1798627222;
+	b=L4O6hwnjGKk4yE0BTerZDeSGzJqVRx1LnGUFiXMmKx1Fn2O8NwlJpHBAMDy+n8ORdyCG
+	 62Na56tl3CCpRjIo9TXPbWL3b+TtkNtlpm1XP3349LnZ4jLISyTS5x/ziG3yM0NFA/1jD
+	 37OoXkSVTPt96Lswh1sK3YPQBZOygPAwOfCzQ5UfSllLQ8VLPn259fkU1YI+n7vSmRr2Z
+	 Y8/JhLsJsMnokz6+VV/B4f+B1I8uqVTSihHix4i4h8TfQfyY28OIyQe2vnsAH4K4hU5HO
+	 Dh1nZXBt0YWGJVJt59FpW1/SGg+cVhsTeiqWgRcskT+hWeYiocbPHvxIeZIqwPZiuow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798627222;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bOjnC9ph1oauyxQ39UnbOOsibSEAjmHBQsgZOa1iR9A=;
-	b=JAxba3+t2sVWr+oelaRkb8CW3OEFdKUG5MgHkHrAL0qJdiWz32Vo3FZLr+mBuIaapTLw
-	 RHRaqz6ilO80CYHMBTnmxyF3MOQkLXToeWtW+STINmkEK8Ups22f6mFBijhkRLuKTxqoc
-	 hrGkLIlAzr04YpAYSoV+sxiPryJO0SbCbvtGqY4eC1vgiIPzylPJ/9y7BvwIAWNFBnRFW
-	 1/ss5sK1D2ODIOyMzH6vN+YpplHD1w9nztaG3VhljPVYZ50q7D9fXH0e+VfhkhDNofcW7
-	 gD/syDNcQYRg3HbmwdO9zk4TRiABFeou9M+T+g3jW8x2OYAQCaBoFzw5+sJSs5LcGYA==
+	bh=47gcWjQmb5dxqT0mpmK8rhCjndJr37eP2VPcea5kcGg=;
+	b=yRFuf9gQVt3P7OvCsNUo6tv1sr59NolgRk+M66eGQQf50yZg7EdUmVHSCJ5FfucGPagD
+	 eFrANngQZShkyuDT57balBi9J9rJuhfbB2bjJyOS2WbDVUXIS+MA+OwhTC6XgEW9jXgES
+	 HehJPoKcQW7GIP7nbKBVuv9CSjH0uvv2OY3j9GFWRn9D+vA9Xvj0ld096aOeJ9HYtdwV5
+	 kph8qaXoWJQVXKShkcXXVgOOy9IHpU1yyHKdJplZY1APex6p1b8/PUivV5jozC9Xz6kAM
+	 Jl7EEttAqWLWhOBhpowy8rQrLDJa2rlebyGFEtEbiDY42OeoPi0gWmv4llrX8FVHddA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPmOSN81;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aT6vushM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319B0606A31F;
-	Wed, 30 Dec 2026 10:37:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B75F606A31F;
+	Wed, 30 Dec 2026 10:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPmOSN81
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3DC1F000D9;
-	Wed, 30 Dec 2026 10:37:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aT6vushM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DA931F000D9;
+	Wed, 30 Dec 2026 10:40:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798627065;
-	bh=bOjnC9ph1oauyxQ39UnbOOsibSEAjmHBQsgZOa1iR9A=;
+	s=k20260515; t=1798627222;
+	bh=47gcWjQmb5dxqT0mpmK8rhCjndJr37eP2VPcea5kcGg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KPmOSN81xVb+3Xf13M/4YblNMI+lTu0XFFIksJkUN00twX/G95FMCrKaHIBINJwQb
-	 EArPRFSm1GhQznrz0tyGHlnggJlq3V8MSpq+kjAUhLkisEABB4vCq6LrgeFMuIyZ+v
-	 LrHDgHufjwGW6rt+vExWUONtjcdZ/1i3N7McoOZkY8Nr1rgI4H41IMY01/kSu5FVh9
-	 DHJ3WvWuv7edohWDI2Fyc3I9kEzENTN63zKSfS8RdJBmrjNDNEiuIUokcLzfsZo/T/
-	 tEu1gRJKrEliVu8yLLmEdY8C40Aqjc5pTst9uI7BIOqGPWYHQFfy4VHhFj3tGhTN6L
-	 ud+68GFY4Px+Q==
-Date: Wed, 30 Dec 2026 11:37:41 +0100
+	b=aT6vushM6WAp+0d7eYqxEXuRHZgXpozEvBiuXJTFlqz4syaBP2A9rEDYLJvaZM5Je
+	 d+uwS0tF/w+XMgpGwtu7d14eB7PGzQ14/ylOGNJAQ4cWBAtIp/BvU8mcU3qgCBYofO
+	 0AOQRyt5oDm8Hur24fC2N+R9BdgSsvA1XfmktQXNJZJUtu7UYHomBEamQCz6Ijzkxg
+	 pq2LCSDPyUHaIyNfBCIos2bIDXdRmW38cuzZ6vtJy6vLhMyoT+N5yJFeRQqFRHYycv
+	 m/y8rWbiMMPovepAJaGb3DYUR/4kdI90Ug7Jjj5x1gzks13lwRHO+dVuOFzV21AY7E
+	 wYtQ6xrzu6OVg==
+Date: Wed, 30 Dec 2026 11:40:17 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Carlo Caione <ccaione@baylibre.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, devicetree@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
-	Kevin Hilman <khilman@baylibre.com>, Mark Brown <broonie@kernel.org>, 
-	Jiebing Chen <jiebing.chen@amlogic.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org, Takashi Iwai <tiwai@suse.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Conor Dooley <conor+dt@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, linux-sound@vger.kernel.org
-Subject: Re: [PATCH 3/4] ASoC: dt-bindings: amlogic,axg-spdifout: Add S7
- SPDIF output
-Message-ID: <20261230-nocturnal-adder-of-shopping-fcd969@quoll>
-References: <20261229-upstream-s7-audio-asoc-v1-0-b92dba53f52e@baylibre.com>
- <20261229-upstream-s7-audio-asoc-v1-3-b92dba53f52e@baylibre.com>
+Cc: devicetree@vger.kernel.org, Jiebing Chen <jiebing.chen@amlogic.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Jian Hu <jian.hu@amlogic.com>, linux-arm-kernel@lists.infradead.org, 
+	Conor Dooley <conor+dt@kernel.org>, Rob Herring <robh@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-amlogic@lists.infradead.org, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Chuan Liu <chuan.liu@amlogic.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Brian Masney <bmasney+clk@redhat.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, linux-clk@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: clock: meson: Add S7 audio clock
+ controller
+Message-ID: <20261230-wandering-proud-scorpion-be5a79@quoll>
+References: <20261229-s7-audio-clk-v1-0-3e46e97f5e82@baylibre.com>
+ <20261229-s7-audio-clk-v1-1-3e46e97f5e82@baylibre.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,20 +66,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261229-upstream-s7-audio-asoc-v1-3-b92dba53f52e@baylibre.com>
+In-Reply-To: <20261229-s7-audio-clk-v1-1-3e46e97f5e82@baylibre.com>
 
 
-On Tue, 29 Dec 2026 12:46:51 +0100, Carlo Caione wrote:
-> The S7 SPDIF output enables its channels in a different field than the
-> AXG one. With the AXG settings it outputs silence, so it can't use the
-> AXG compatible, not even as a fallback.
+On Tue, 29 Dec 2026 12:44:04 +0100, Carlo Caione wrote:
+> The S7 audio clock controller derives from the S4 one, but it has no
+> PDM, eARC RX or audio top clock selection, so it can't use the S4
+> compatible.
 > 
-> Add a compatible for it. Like on G12A and SM1, it takes a reset.
+> Add a compatible for it. Like on S4, the controller sits in a power
+> domain and provides resets.
 > 
 > Signed-off-by: Carlo Caione <ccaione@baylibre.com>
 > ---
->  Documentation/devicetree/bindings/sound/amlogic,axg-spdifout.yaml | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+>  Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml | 3 +++
+>  1 file changed, 3 insertions(+)
 > 
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
