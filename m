@@ -1,90 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627404;
-	b=NZJ1sTXi9CV/rBgMH13ndrQndSw9zJuwCNsz6SbMjXPa3Xj/IyJWLJR254GUfDyPFjrB
-	 8woPwUCDROzrHlRhgxKc0/9jfsOnJt8iFsdyDVXCDz9Hou0uDKcBXCQ/RmS09C3QpCsm8
-	 OOJKRXRlwbvzFpALFm5G88dn3DC2qAIRpYbsg6fTSn3is2EQbAF6hfAwGIq9vICdq35Wv
-	 mtyeraTigYsi7c0OaXAWZ/S0fO2mHP4HehUiDW0Jj9kh9Pc4GY3YCanWB+Bxm6IWLkXR5
-	 Q1UqQsTfXgoXKnT3LIxu2qwovlTZg5cu8BYqX25vqCNam8yKEbbilL5CRQnWPjK0ZPQ==
+	t=1798627570;
+	b=x5VSTjPp7zz1/TN9wTDUZ4Am1qw1pCeH2QurLerAZY6eRZp60A4PnaC4RxPoCHFxeIMk
+	 3iu5StLCOe87/3nDM/kQY5MUuqgk8hEJeqtLjAL2OpORoXSihHR2zZo7IsQi2PQBEQ1zw
+	 6N2einUOGhOhdL/Fkc/qI6J/RBwc5kcUfYSbKaJuZWpn/hKBrJMqC8J4y++QsyuQXrGTS
+	 /CQ8rVR8fLbWra/g1AJSZDzMY/XuLsxMsD9UBaIUNyA/OGs5oRvSFvhl4gSIXoqkmVGQe
+	 beG6+QB17vM3A9TXNDQTl6b953cTb2zSm1rNhUbR+oOjfgNHAPyW0+CrhawMkQ52FZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798627570;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=aLFEs54rY8aS9Q09l4f+zyuSHQ8G8NxIxq114sTNVS8=;
-	b=4M45uA0pZYqmK6HJ1kqBc4xbfQdKVJmi1l7UNvPTU08J+Bp5ouYug7C0CTcAv8eZy5xa
-	 hhi48TuOxWn/6Tx0/jBXpIVF3P1WTwNv+hT+tqSq/z/tKd4UPZFon/kHRnmAl2sgX34Vi
-	 PRXwI2xNNkJq2dch/aXCt/BJgSYTly6JuGHATMKMJ8Sr2bYcvC9K7bGNQn7mfxI8ntLVQ
-	 92njLtGkw2DDPeGfvjW8ChEVaYpYtTFFqsC+RikwUR8UcUtkOwK67VrTFGwClRnq7rHJ1
-	 1gbBnzQy8LnULaWLc8V2JjdTvQOGLcnWv4MEql2C97OZLJ+rZo2EpwUi/d5Ay+kJtgg==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=cNHw3Lig1VgZdMOVeM2VSyWgmVTsdBe21KyBaCeGItY=;
+	b=EJBZ0q7DQrlzRRV9mKW3sJWQRXGxksgJOOqMhjOnvXcKvZ37ARgc+Wy6a44Da035ATZb
+	 GB0OaHjN1CD6YKJC2Kq40UnujHFc5LFbdJ9FVp/FS+kjK8JmG1LiqmyyjXZs6mK5a5u27
+	 QwYf7IwwMrGR7WPJg+LXJTHXrSbURH9Eg+OQJ9bEqnD4HvZpQVeKKAMUhcHiBuiUzgpwR
+	 gxJ/2V1XydtpNS3VfNM31UZa7ONeh6xbk/ivFErqHm1/zgXnNByTSRWYJrRxADUjY9Eke
+	 je6nv4F+BIgP4kkkKpPZqIncP16PdSaGztD7BzO40DPlouNC0Uj3WCsewnDfDRWRyiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JLQlCGJ9;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fLZ0MBsT;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3F6606A691
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 10:43:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD3F6606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0F33606A682
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 10:46:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0F33606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JLQlCGJ9
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5a81651150so156026066b.1
-        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 02:43:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fLZ0MBsT
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6d2903075dbso5910065a12.3
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 02:46:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798627402; x=1799232202; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aLFEs54rY8aS9Q09l4f+zyuSHQ8G8NxIxq114sTNVS8=;
-        b=JLQlCGJ9Xp8RytBqoWyLU1GoOJF6h4bVA0N8c9/fJ5iC6fqK8/l1cmmPWAmHOZBLWF
-         SVWTiUqdUqKlEy42UVC/eCPw0BRa+9y2JT38CVghu6iJ0CD03MlOmD9geYxC43haCrA5
-         9B/3AjwQJKOdgLHF+q6dL2Mb8rcZfHLgzqtNe+sq8Vk6qksbrLL6ilZKn77Z3amXv0tR
-         gghXeZ8bjSkqYHV/nxx/e2e92Dc//BaE0E7Sj7PccN0Bh51EUkgNOVFXX88B1QRrf0Ew
-         MGae5Ghbq0qMHzLsQi9io4hejcCUVeDY1oijVH3/G1FMUMo0hPbMElhbjPqum7fB7NVG
-         Y7nQ==
+        d=linaro.org; s=google; t=1798627568; x=1799232368; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=cNHw3Lig1VgZdMOVeM2VSyWgmVTsdBe21KyBaCeGItY=;
+        b=fLZ0MBsTqK/eQ4GKC5Yti0u9nVHB7UmAmRXL8zdqHzK9TDbk9WkcEspn7YE+ja6P+g
+         MToACiXy2j7QEOJr9d2DWuz5w8F+xsEWzCWP7FkRJi4Zi3rFOaiOkGoENhKTWy87J8/L
+         YVs2qwkDfJRsmWThgB4usgazxcZrhvWbnl4zEl5qzzyy2W1N1OvzMjFL//UeYcVeZpuC
+         cpv2CGAcg54gl9Z+CFY6aqDAz1IrDbBLiyIClfaWniePCYg8a8OP5JH95dnhOvFM1rIO
+         mwuf3oqcBC7O0ZuaG/NoPuXbZOwWzYW58J4SM8vvhclQC9LuVISgaUb70I+SHTlY/X5z
+         SJgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627402; x=1799232202;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aLFEs54rY8aS9Q09l4f+zyuSHQ8G8NxIxq114sTNVS8=;
-        b=h4lMpqlWy8JiHfiP0HTjZBgwqtzNNLwaFyrS3IFSw35yJl9+IPaHq6krIJru2HSXoi
-         FO38SsK1xJ6q8OMdixpp9ul8KXfJGwUqjCnzNvTgLDr+f/OkJcJicmT9aFX8LB+rbpQs
-         YiHzxEiiv83GOandBocXHekm+MRz7HIcxjn0sgzvufz++/1FyuieSjQYIZPbjUhhn/wm
-         /pq8AP2XUeOHP/tRDLfbsJv4DCMPWaVSuY8Ts7ZPGY2nLKpcZa10xCYCTRna+8d9zJaC
-         CL0/R30uqbuwh6d6AFEpgLbAtfzGNgh792vAqvRxURIrvS1NafSv4JWp2WqJD2BNDiup
-         mXyA==
-X-Forwarded-Encrypted: i=1; AL+hErEJC3iD/CF+ZCK0O74wBWSicroWZxrp4wkC9R6z3xkZkbMjow+cPfN5kVU6p13+rm+jyk7pMQ2039im@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvSVu/Uy5gsuXwvxMuCs9RZSDO3RM8RufpZyL7pYuUGx5GY4hv
-	0gWvPXMq0UNrDcGMJDiM6fjiNMuLjWcJ4WoQ9zruxu0jDb6rvX03VC4nB1ovsGkFXzWlebet391
-	1+6Fdpmo=
-X-Gm-Gg: AZFdTZfi+y+Vnnlj/RtdcS4HfoD/gkTb0Y/1VryiclP27CIymOJ2Jsgv29ftdQbD2W/
-	Q1jK4tv5mN170y6rBnDg7Q0bjHgCLN7rtq9sLLXrJmaAo0/+tLlb/aaGxU2KyOIy7V6xSwekLcu
-	AFUtszxClbLztHXUpL6uq1nfj/BeUOYrHQ/Tu1hfgO0FZUSx8GJcU3AjcI+IyvC5UF6fY+SuIQp
-	3LsB/ndmH+CKDKLn7NVIHUV91tsdgm5uqVPanDqJencNAFqJxQF/KfzXLqixtJju0oTRtoSw3sr
-	QFgo0ylXqHLhqsvUODYOdQhcL/Wuj4GTNxmGsdSa7gjzzuBmkxqw3fcrXQg0hF1LsnbCYT2xMXO
-	kz2u8fHglFgElb8pYzAPmJsfZ4N84/G6Kx4j17VCdVKerf9cxDCxSn7BXLJ+PlDKBCha3AqD/f/
-	kW3DKp6XA9nLX7x+u7/vqX9UO3Omogck7/nwHGqR+rAJq0G4cKYAEK13OIZheNTnyOkfpjxSV0G
-	7d49qR3XAH9h+JYMDuoTKbhF8eLq8LaKpCtCPeJgY3jHJP27ZcIYIeUOwVbeWW+FRkTAFdU6CEF
-	/jVLMhP63rQX8OSCAWdyUeEOT5w9LjjUdlColpEYj4YZtkBz3ihBlbhQf8uhXgvNqCXMlS6OM/U
-	W4NVXaASa3uIRsGL5u2QMnu2VKNFlBJf3U6EdPbE=
-X-Received: by 2002:a17:906:c10b:b0:c55:ce7f:e2f7 with SMTP id a640c23a62f3a-c59ea7ef541mr1582266966b.13.1798627402204;
-        Wed, 30 Dec 2026 02:43:22 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798627568; x=1799232368;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cNHw3Lig1VgZdMOVeM2VSyWgmVTsdBe21KyBaCeGItY=;
+        b=AYbRWaMi75ZpAV2dR+8d7bVGZFnMPtEVsQWxwMrd3pXNYyVWulibvsdyyoNyCF4482
+         5ZOgKDBRdQdDdSHZzdUoCUAQC5Wq+U5/GKOEuDKYnDHl8p/pWypPZirFAaxAXVshO3zZ
+         y3LR8NtNTkMeyJu4ppipjKw//FjsrfqXN2s70oOEIUiEyrxSCAnF6qmCAnmvlFvVhkEm
+         rjr4OqCLsqtbP5Oc9F97H43Q8KC5xTEjPwZFg3vt2pws7lBHsXSVUibvOePlEdfDLBZI
+         b85tbZGqn2xotrS1/iw9q/ukJPYqoOKqIAEsvy1fJ7RcsxQgOiTdS/hQ7+uw6maxdXTa
+         XxDg==
+X-Forwarded-Encrypted: i=1; AL+hErGrSQkRM3fiYzyQP9K1uAu+m9WqRPxUSxAsHickieTBSxJycZtQJz1pGlajPx+EdmdIOsv/7glCVqcf@vger.kernel.org
+X-Gm-Message-State: AB4q+uEaEEgfHB0ZXRZAtCkDpX4Q6bb6+sGZxS0sVJnhynjYK+Xf4XVV
+	q9KrgMUrIGjV4D8xCuvK4F6qgy7BxiCWXfIsQ8CwSipi7G9hOpe+hoMDLw3KLisDai4=
+X-Gm-Gg: AZFdTZfCZGPN9vL6XVEBIQBKNdP9LiQDtLr7D4eOqTrea6c1c1TiNvL1venzntajqCh
+	88zSQVg16IywWu5+n0mRrpAt3BErUWw9JwamFXQcjZwqKOpS0ldZgxKqWXUpP6ss2GlHROQxIl2
+	mZGjqPvtah17zf7KB2Z6jGGvN4aF/bhJzMJJ0zuy2xyvWkAe3mu0bxvqvcnsDaGe4EoqFXDwaAo
+	JhAfKAhg6POZpxKd5XhurzXIRKDjmBk6UJwtn00EiFJGD63F+SBr7xYu6Baf7WJVDeonTeWUJB/
+	r8awXuHeUpWumbCr+brD1yDskrUP52RYm3LPn81S05TqoUBv5dSejuYWL0hbov0M0LcWANT/HpS
+	kfDdZed9O4V44CyyTpE9e5mEgfRcpyi4B3n4Vcd4k6u8K9DfCiIYd1SsxjfoOi2Yp9Eg/dJb4bS
+	Xp+FTziJa6iU6YlIs2M516r3/ZIPtnNy4h778Z8K69IHdPmhX6UpT3pM2c1JWdzHukjB5WH+exI
+	fzIWjLXwThvCh3NLodThjORsvKS0/ZYajBOH+HCApDyRDGDnoBNyal+Yc5NDcjRl1LW7cglYANF
+	hOe/QGDAC4wRlAnmY/Vq/WOotZ1UcVvIpLStl2hBT0MTXqfZnNM3w5lYXo3TNDmU/iJFIQdeuNO
+	9Ry2Ctx1FF/7jVyLf80lyWfzvzOYMcJqMLH4ugbw=
+X-Received: by 2002:a05:6402:2750:b0:6d4:8a7d:ab6f with SMTP id 4fb4d7f45d1cf-6d48a7dad02mr10158415a12.26.1798627567752;
+        Wed, 30 Dec 2026 02:46:07 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376ddsm939430466b.55.2026.12.30.02.43.21
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d124ad6e32sm8043189a12.7.2026.12.30.02.46.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 02:43:21 -0800 (PST)
+        Wed, 30 Dec 2026 02:46:07 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Wed, 30 Dec 2026 10:43:20 +0000
-Subject: [PATCH v2 15/15] scsi: ufs: dwc-google: enable AH8 controller
- power gating
+Subject: [PATCH v10 0/9] pmdomain: samsung: add support for Google GS101
+Date: Wed, 30 Dec 2026 10:46:01 +0000
+Message-Id: <20261230-gs101-pd-v10-0-634993bf6c3e@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -96,69 +94,197 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-blazer-ufs-v2-15-e7a333deffb9@linaro.org>
-References: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
-In-Reply-To: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
-To: Alim Akhtar <alim.akhtar@samsung.com>, 
- Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
- Stanley Jhu <stanleyjhu@google.com>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+X-B4-Tracking: v=1; b=H4sIAOngNGsC/2XPS2oDMQwG4KsErztFkh8ad9V7lC780CSGkgkzZ
+ WgJuXudQBoHbwwS/n5JZ7XKUmRVb7uzWmQra5mPtUB42al0CMe9DCXXhiIgiwA47Fes7ykP2eT
+ kOTOE0aj6/bTIVH5uWR+ftT6U9Xtefm/RG1679xD3CNlwgGGCFCEBSuD4/lWOYZlf52Wvrikbt
+ dI3kqrUkwkuRwqT9p3UjcR2pq6Sowb2rL0T7qS5SwdIYyNNlSkKx2yDAQedtA9JYBtpq5Qsxqc
+ cLQfXSfeQ+km6KscUvdUJA5PuJLeyvZOrBD1xYu9sDLaTYyOxvXOskgxa0sZBxP5O/y+RqJ3pr
+ 9tSkExOtFh6kpfL5Q8+q54rcgIAAA==
+X-Change-ID: 20251001-gs101-pd-d4dc97d70a84
+To: Ulf Hansson <ulfh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, 
  Peter Griffin <peter.griffin@linaro.org>, 
  Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
- google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+ Alexey Klimov <alexey.klimov@linaro.org>, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-pm@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.15.2
 
-Enable host controller power gating during Auto-Hibern8 on Tensor G5 by
-setting LP_AH8_POWER_GATING_EN in REG_BUSTHRTL.
+Hi,
 
-Because controller power gating in Hibern8 loses submission queue
-runtime state, Auto-Hibern8 must stay disabled while stopping a
-submission queue to abort a command. UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT
-is already set.
+This series adds support for the power domains on Google GS101.
 
-Keep LP_POWER_GATING_EN cleared, as controller power gating during
-software-initiated Hibern8 can cause controller register reads to time
-out on the interconnect.
+There are a few differences compared to SoCs already supported by this
+driver:
+* direct MMIO register access via plain ioremap() / readl() / writel()
+  does not necessarily work (on GS101, PMU register writes require Arm
+  SMCCC calls). Instead, the regmap created by the PMU driver must be
+  used.
+* DTZPC: an SMC call needs to be made before and after power domain
+  off/on, to inform the EL3 firmware of the request.
+* power domains can be fed by a regulator rail and therefore regulator
+  control is implemented.
 
-Keep M-PHY power gating (MPHY_CBULPH8) cleared as well. M-PHY power
-gating discards bootloader CDR gain settings and this driver does not
-redo M-PHY initialization yet, so enabling it can stall subsequent power
-mode changes on host reset or error recovery.
+Merge plan:
+The SoC-level DT bindings (google,gs101-dtzpc and google,gs101-pmu)
+have been split into the companion series "dt-bindings: soc: google:
+add GS101 DTZPC and PMU power-domain bindings" [1] for the Samsung SoC
+tree, while this series contains only the pmdomain binding and driver
+changes. Both series can be merged independently in any order without
+an immutable branch. Applying only this series introduces no build or
+dt_binding_check warnings and leaves existing GS101 behavior unchanged.
+Only the follow-up GS101 DTS update adding the DTZPC and power-domain
+nodes depends on both series having landed.
 
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+[1] https://lore.kernel.org/r/20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org
+
+Tested on Pixel 6 (oriole) with draft GS101 DTZPC and power-domain DTS
+at v9 and v10: all 21 domains probe, hsi1/hsi2 are marked always-on via
+EL3 -ENOENT, 16 unused domains power off cleanly, and power-off timeout
+rollback was verified on eh and mfc. Runtime domain-supply switching
+(including -EPROBE_DEFER on S2MPG10 ldo31m) and unbind/rebind teardown
+across powered-on, powered-off, and subdomain domains were also verified
+on oriole. Note that the power-on and power-off failure rollback in
+patch 7 also applies to failure paths on existing exynos4210-pd and
+exynos5433-pd domains.
+
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/ufs/host/ufs-dwc-google.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Changes in v10:
+- collect Krzysztof's Reviewed-by / Acked-by tags
+- move "pmdomain: samsung: use dev_err() instead of pr_err()" before
+  "pmdomain: samsung: convert to using regmap" so the regmap patch uses
+  dev_err() directly (Krzysztof)
+- patch 8: drop custom supply_enabled tracking in favor of standard
+  reference-counted regulator_enable() / regulator_disable() handling
+  (Krzysztof), keep supply untouched when exynos_pd_power_off() finds
+  hardware already off, release supply with a warning if power-on
+  rollback fails to restore off, and check
+  pd->pd.status == GENPD_STATE_ON on remove
+- Link to v9: https://patch.msgid.link/20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org
 
-diff --git a/drivers/ufs/host/ufs-dwc-google.c b/drivers/ufs/host/ufs-dwc-google.c
-index bba31304ff62..c91279a1b07f 100644
---- a/drivers/ufs/host/ufs-dwc-google.c
-+++ b/drivers/ufs/host/ufs-dwc-google.c
-@@ -432,8 +432,14 @@ static int ufs_dwc_google_link_startup_post(struct ufs_hba *hba)
- 	if (ret)
- 		return ret;
- 
-+	/*
-+	 * Power gate the controller in Auto-Hibern8 only. Power gating during
-+	 * software-initiated Hibern8 can cause controller register reads to
-+	 * time out on the interconnect.
-+	 */
- 	val = ufshcd_readl(hba, REG_BUSTHRTL);
--	val &= ~(LP_AH8_POWER_GATING_EN | LP_POWER_GATING_EN);
-+	val |= LP_AH8_POWER_GATING_EN;
-+	val &= ~LP_POWER_GATING_EN;
- 	ufshcd_writel(hba, val, REG_BUSTHRTL);
- 
- 	/*
+Changes in v9:
+- split SoC bindings (google,gs101-dtzpc, google,gs101-pmu) into a
+  separate series for the Samsung SoC tree (Krzysztof)
+- rebase onto linux-next (incorporating devm_kzalloc_obj, of_node_put,
+  and pm_genpd_remove probe error path fixes)
+- update Ulf's email address to ulfh@kernel.org
+- collect Peter's Reviewed-by from v7 on patches 1, 3, and 5
+- drop Marek's Tested-by on patches 2 and 6/9 and Peter's Reviewed-by
+  on patches 2, 6, 7, 8, and 9 due to substantial changes
+- split parent-PMU regmap support (patch 6) from the google,gs101-pd
+  match entry (patch 9) so google,gs101-pd is only exposed after
+  remove, parent regmap, DTZPC SMC, and domain-supply are all in place
+- patch 1: clarify samsung,dtzpc in hardware/firmware terms (Krzysztof)
+  and split google,gs101-pd into its own example block
+- patch 2: fix PTR_ERR(pd->regmap) typo (Krzysztof), avoid reading
+  reg_config.reg_stride inside its own initializer, drop silent
+  dev_err_ptr_probe() for -ENOMEM, fix unsigned timeout underflow and
+  off-by-one, break early on regmap_read() errors, guard resource_size()
+  against underflow and clamp max_register against 64-bit truncation,
+  include <linux/ioport.h>, and document why
+  regmap_read_poll_timeout{,_atomic}() and readx_poll_timeout_atomic()
+  are avoided (Marek, Ulf: regmap_read() can sleep on non-fast_io
+  regmaps and readx_poll_timeout_atomic() cannot inspect regmap_read()'s
+  error return)
+- patch 4: new patch implementing a platform driver remove callback so
+  unbinding a parent (such as exynos-pmu) tears down runtime PM,
+  subdomain links, OF provider, and genpd cleanly
+- patch 6: select MFD_SYSCON, validate parent platform device, and check
+  resource containment and u32 offset range
+- patch 7: read power status before probing DTZPC SMC and before
+  EXYNOS_GET_IN_PD_DOWN in exynos_pd_power_off() so powered-off domains
+  are not poked or marked ALWAYS_ON, handle SMCCC_RET_NOT_SUPPORTED and
+  positive SMC return values, document the 32-bit EL3 errno truncation
+  and HWACG DTZPC PCLK handling, verify 32-bit room at smc_offset in
+  the DTZPC resource, log unexpected probe SMC errors, split power-on
+  and power-off paths around exynos_pd_set_power(), and restore
+  hardware state before EL3 rollback on failure (including failure
+  paths on existing exynos4210-pd and exynos5433-pd domains)
+- patch 8: parse the DTZPC resource before enabling domain-supply and
+  enable domain-supply before the probe SMC when the domain is already
+  on at boot to balance regulator enable/disable, still drop an active
+  supply vote when exynos_pd_power_off() finds hardware already off,
+  keep supply enabled if power-on rollback fails to restore off, power
+  off non-always-on domains before releasing their supply on remove,
+  and log regulator enable/disable errors
+- patch 9: wire up gs101_cfg and the google,gs101-pd match entry once
+  all prerequisite infrastructure is in place
+- Link to v8: https://lore.kernel.org/r/20260318-gs101-pd-v8-0-241523460b10@linaro.org
 
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+Changes in v8:
+- correct use of ranges (patches 4 && 7) (Rob)
+- add missing \n in some of the new log messages (patches 5 && 10)
+- Link to v7: https://lore.kernel.org/r/20260306-gs101-pd-v7-0-03f7c7965ba5@linaro.org
+
+Changes in v7:
+- really be consistent with quoting (Krzysztof, patch 4)
+- drop invalid tested-by tag (Krzysztof, patch 3 & 4)
+- Link to v6: https://lore.kernel.org/r/20260305-gs101-pd-v6-0-8cb953c1a723@linaro.org
+
+Changes in v6:
+- collect tags
+- patch 4: update commit message footer to clarify that while
+  old/existing DT are now incomplete, they'll be updated once binding
+  is accepted.
+- Link to v5: https://lore.kernel.org/r/20260205-gs101-pd-v5-0-ede49cdb57a6@linaro.org
+
+Changes in v5:
+- add domain-supply to binding (patch 2)
+- Link to v4: https://lore.kernel.org/r/20260128-gs101-pd-v4-0-cbe7bd5a4060@linaro.org
+
+Changes in v4:
+- drop unneeded or already merged patches
+- drop patch "pmdomain: samsung: convert to regmap_read_poll_timeout()"
+  as Marek reported issues on some platforms
+- rebase
+- DTZPC related changes
+- Link to v3: https://lore.kernel.org/r/20251016-gs101-pd-v3-0-7b30797396e7@linaro.org
+
+Changes in v3:
+- use additionalProperties, not unevaluatedProperties in patch 2
+- fix path in $id in patch 2 (Rob)
+- drop comment around 'select' in patch 2 (Rob)
+- collect tags
+- Link to v2: https://lore.kernel.org/r/20251009-gs101-pd-v2-0-3f4a6db2af39@linaro.org
+
+Changes in v2:
+- Krzysztof:
+  - move google,gs101-pmu binding into separate file
+  - mark devm_kstrdup_const() patch as fix
+  - use bool for need_early_sync_state
+  - merge patches 8 and 10 from v1 series into one patch
+- collect tags
+- Link to v1: https://lore.kernel.org/r/20251006-gs101-pd-v1-0-f0cb0c01ea7b@linaro.org
+
+---
+André Draszik (9):
+      dt-bindings: power: samsung: add google,gs101-pd
+      pmdomain: samsung: use dev_err() instead of pr_err()
+      pmdomain: samsung: convert to using regmap
+      pmdomain: samsung: don't hard-code offset for registers to 0 and 4
+      pmdomain: samsung: implement remove callback
+      pmdomain: samsung: allow obtaining regmap from parent PMU
+      pmdomain: samsung: implement SMC to save / restore TZ config
+      pmdomain: samsung: implement domain-supply regulator
+      pmdomain: samsung: add support for google,gs101-pd
+
+ .../devicetree/bindings/power/pd-samsung.yaml      |  37 +-
+ drivers/pmdomain/samsung/Kconfig                   |   2 +
+ drivers/pmdomain/samsung/exynos-pm-domains.c       | 464 +++++++++++++++++++--
+ 3 files changed, 463 insertions(+), 40 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20251001-gs101-pd-d4dc97d70a84
+
+Best regards,
+--  
+André Draszik <andre.draszik@linaro.org>
 
