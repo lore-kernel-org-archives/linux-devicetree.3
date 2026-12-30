@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647626;
-	b=cElb0n8X+4OWKaP4sp/Vw14rv9C45uXMPIkw8cCcKw+3p5h/EUC379a5kc292OPkhyxl
-	 iuz97iTv4bTGqAbItTbK7VDb+glYhfJzC7ILs0T1hXb0E68JyxbE+z4KLWUzuPhkTn+tx
-	 jnD9gIA1nKVywAFbyiht8d0vqmpgwa+unjC0gw3iK1Ee1sdcpH7ix4zAEV/Cj/dXTEyL/
-	 u44KAmnoQQiZ7Yc5PpIso0QXQvv9GlkRQSYXpX6p5BrjeWo+PoRmzFcKWvpJT2hrFx3QV
-	 KswPq+NYqpUq4k/fTX3RKZTE3wbMN5lYF/1kmHBBC0QJmpSSYqlVf2DVjgH+oeewdbw==
+	t=1798647906;
+	b=TcWcYSPWoscL6NC6gGUAyffOJibqx0jymaRfl7thdUWuZ68E2NvpAnw4nMOsyoGEuodf
+	 d/WWhR0GL716FcSd4T1NWy1/NvG3sssRtg3nJEutE4jwthna+NVGCBy6OTx57TBjmchQy
+	 IV4ZX+avSam0nHkDpdNs9Luw3PIUsVbcdQz9PpZBM8xMemUUIAnsVLYJ5QxTW1vsDp9CK
+	 WDnr3Tq8Y/F5RP6a5eSR8Q0yfSpKvliSdGsxQDJ2axMfEk/CSKCtNhnDXrpjRat0jZCcO
+	 9VyfxzV20BDFbRgXtLI0yDv6shpCz3Y7caKlKL2KedGUlcW2pPs/Lp6poMHf4TnqiaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647906;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ouSbnpJWhiHMEkVyFHFP973zbg0Orxbv5FxvIvpcbO4=;
-	b=vhVnB6a9zJNTmqIITphEvW7XPEgyHowb4dnktZkYtalrZbMERLaVxQqwr/7PimRfNpCz
-	 t/ozr+2iDagWx5IJERizpf/Wta07l0bGmxpDtjD/w3jvWEqBRIExcdx4tG27Rt9DgsmDr
-	 Eci3a3l0Sw7TeBbN6hWPg3hG+klsz46wjHdl1K3S95Gyw/EtNOfttQDn5tyvfNf1QJhhh
-	 zuz6VaEb1Y4FeulluMOCwM4CiX0te8sM2m/Lf7Mnigi+EH1Klo/2hkh8hMEfUfRQdikOI
-	 fESdneHmkbJlyCAuBuUOS/tsVElhVnlrgzsrgCqbZcy8ITFsQJQ8vO+edAoOywwaInA==
+	bh=I/Giw2GN5OGAcK0HjIO5BoledEsgaWYZY60TuhdV6HU=;
+	b=Cbhz5yLM+tLcq+blSYxlX06GmRV0qO1/bS87Fu6l6qIqctBLRjMDIU1nGRpxd/4SdEtg
+	 C1fNsUtpNHd4rymcORJQfuuHppHC6YxR9VqnyG6x4lu+eMpRfGkcMjngKrMbcY+S2uL/S
+	 bb36kXw7elYRWOLWEKvNEQ++YSWDfglSPHuvuKWZRK2JQlwOSirwltyrt9UXoJEhXlo2F
+	 cSMMUf9HXLVT6k4GUjBBOrFERcM1dcdUVVA7XdFvGWfh9zkxaVyb/EHa/4mIBt5janu6e
+	 m/CtiA4FhUTq17llilszBriLam11X7bnj9rBYbKZV3WJPWa4dtYFkIxr0PnbpglDVMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WASmjr3t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9c5BzHf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F37606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 16:20:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA83606A31F
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 16:25:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WASmjr3t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1A7F1F000D9;
-	Wed, 30 Dec 2026 16:20:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9c5BzHf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95ABB1F000D9;
+	Wed, 30 Dec 2026 16:25:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798647626;
-	bh=ouSbnpJWhiHMEkVyFHFP973zbg0Orxbv5FxvIvpcbO4=;
+	s=k20260515; t=1798647905;
+	bh=I/Giw2GN5OGAcK0HjIO5BoledEsgaWYZY60TuhdV6HU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WASmjr3tRCHnc6wG7Ww2S5e0D4bqtdDLWMA3Pl2uAdDq7dDFfqcQX+xcX1AAxQweh
-	 YKGvSaf2AICsxu3/fM7FFCSwBvyWi3pUY7BR7M3PwS/2whCQwtCMML+Mf9DiA0ep1I
-	 PIkKUODjroXZBqtxAR/Eyo/wRkMRhXVInFNespSawn4yolrwpPLRXmOn5OJVE8khUg
-	 ZUGu0HyQ27K9kt/96VarTtkaCbRGsHOfMXFjlZPdVfOWLqFFvvz0zNlUefccfBlW7L
-	 gUzNNRSKMmL9aCOaPy8Ct9tjF85+Uq2jlxHZ541WFqoTIM3oSaWF8vpZSYFaYRMwUt
-	 97a9GFfnMSpAg==
-Message-ID: <sashiko-outbox-293059@kernel.org>
+	b=R9c5BzHficFPVc3gBOA55BsRaq0aY1PjM2k8rKaDiTLOqc6pM/sA1l/eNSzxtQdLF
+	 QUwfVGNYK7bqlMkYzoyJX4DHvZFWKw4FjXT5nMPWsBtCMn9l4hlfi7A2VRJOEJVxhG
+	 KUPKuGNzXLFRQ00TZ7BR+9W1GM0h9UHc1BhpiWkaPcmlPVM1OZDFY5ubIi0dG5C6J2
+	 Dl7V8IS3DfDL4MtkvhtxrTeD125rKNoTwe/24pVseVJ9N7bgOsfaLLYV/Cu7MXreF1
+	 AFAoMKQI+KJ+dC+murRfL9JdpodoJdN60DRMco9iNgwPplMGtAhZ083WgsbybFbyI8
+	 zzN+yZ7RPRs8g==
+Message-ID: <sashiko-outbox-293063@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] media: i2c: Add OmniVision OV12A10 image sensor
- driver
+Subject: Re: [PATCH v5 1/3] dt-bindings: display: vop2: require the output
+ interface id in port endpoints
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Franco Biasin" <franconbiasin@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261230160959.4030891-3-franconbiasin@gmail.com>
-References: <20261230160959.4030891-1-franconbiasin@gmail.com>
- <20261230160959.4030891-3-franconbiasin@gmail.com>
+To: "Brad Fitzpatrick" <brad@danga.com>, devicetree@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261230-bradfitz-vop2-endpoint-interface-id-v5-1-b5e00755bbb9@danga.com>
+References: <20261230-bradfitz-vop2-endpoint-interface-id-v5-0-b5e00755bbb9@danga.com>
+ <20261230-bradfitz-vop2-endpoint-interface-id-v5-1-b5e00755bbb9@danga.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,98 +61,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 16:20:25 +0000
+Date: Wed, 30 Dec 2026 16:25:05 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] media: ov12a10: transient exposure clamp in ov12a10_set_fmt()
+- [Low] dt-bindings: display: vop2: missing upper bound on endpoint reg
 --
 
-commit 3fd5fcd7964b488603b70b124a6477862583dc5e
-Author: Franco Biasin <franconbiasin@gmail.com>
+commit 26a315a6ca99c8ee4441526c9c70b36a3805a1f9
+Author: Brad Fitzpatrick <brad@danga.com>
 
-media: i2c: Add OmniVision OV12A10 image sensor driver
+dt-bindings: display: vop2: require the output interface id in port endpoin=
+ts
 
-This commit adds a V4L2 subdevice driver for the OmniVision OV12A10
-12-megapixel CSI-2 image sensor, supporting five modes with CCI register
-helpers, active subdev state, and runtime PM.
+This patch adds an endpoint subschema under VOP2 video ports requiring a reg
+property with a minimum value of 1 to match the ROCKCHIP_VOP2_EP_* output
+interface IDs.
 
-> diff --git a/drivers/media/i2c/ov12a10.c b/drivers/media/i2c/ov12a10.c
-> new file mode 100644
-> index 0000000000000..11213825f25d4
-> --- /dev/null
-> +++ b/drivers/media/i2c/ov12a10.c
+> diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchip-=
+vop2.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop=
+2.yaml
+> index 93da1fb9adc47..0ad3a7ba79425 100644
+> --- a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.ya=
+ml
+> +++ b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.ya=
+ml
+> @@ -112,6 +112,19 @@ properties:
+>          $ref: /schemas/graph.yaml#/properties/port
+>          description: Output endpoint of VP0/1/2/3.
+> =20
+> +        patternProperties:
+> +          "^endpoint(@[0-9a-f]+)?$":
+> +            $ref: /schemas/graph.yaml#/properties/endpoint
+> +            description: |
+> +              The reg value is the VOP2 output interface id, one of the
+> +              ROCKCHIP_VOP2_EP_* defines from
+> +              dt-bindings/soc/rockchip,vop2.h.
+> +            properties:
+> +              reg:
+> +                minimum: 1
+> +            required:
+> +              - reg
 
-[ ... ]
+[Severity: Low]
+Should reg also have an upper bound such as maximum: 11?
 
-> +static int ov12a10_set_ctrl_limits(struct ov12a10 *ov, const struct ov12=
-a10_mode *mode)
-> +{
-> +	u32 hblank =3D OV12A10_HTS - mode->width;
-> +	u32 exp_max;
-> +	int ret;
-> +
-> +	ret =3D __v4l2_ctrl_modify_range(ov->hblank, hblank, hblank, 1, hblank);
-> +	if (ret)
-> +		return ret;
-> +	ret =3D __v4l2_ctrl_modify_range(ov->vblank, mode->vts_min - mode->heig=
-ht,
-> +				       OV12A10_VTS_MAX - mode->height, 1,
-> +				       mode->vts - mode->height);
-> +	if (ret)
-> +		return ret;
-> +
-> +	exp_max =3D mode->height + ov->vblank->cur.val - OV12A10_EXPOSURE_MARGI=
-N;
-> +	return __v4l2_ctrl_modify_range(ov->exposure, OV12A10_EXPOSURE_MIN,
-> +					exp_max, 1, exp_max);
-> +}
-> +
-> +static int ov12a10_set_fmt(struct v4l2_subdev *sd, const struct v4l2_sub=
-dev_client_info *ci,
-> +			   struct v4l2_subdev_state *state,
-> +			   struct v4l2_subdev_format *fmt)
-> +{
-
-[ ... ]
-
-> +	/*
-> +	 * The limits are set even if vblank keeps its value, as s_ctrl() does
-> +	 * not run then and the exposure range must follow the new height.
-> +	 */
-> +	ret =3D ov12a10_set_ctrl_limits(ov, mode);
-> +	if (!ret)
-> +		ret =3D __v4l2_ctrl_s_ctrl(ov->vblank, mode->vts - mode->height);
-> +	if (ret) {
-> +		/*
-> +		 * A register write failed. The control it was for kept its
-> +		 * value, which fits the old mode, so put the old format and
-> +		 * limits back.
-> +		 */
-> +		*format =3D old_format;
-> +		*crop =3D old_crop;
-> +		ov12a10_set_ctrl_limits(ov, ov12a10_find_mode(old_format.width,
-> +							      old_format.height));
-> +	}
-
-[Severity: Medium]
-Can calling ov12a10_set_ctrl_limits() before __v4l2_ctrl_s_ctrl() on
-ov->vblank transiently clamp and clobber ov->exposure?
-
-Switching from 4096x3072 (vblank 274, exposure 3338) to 2048x1536 (vblank
-range 154..31223, default 1810) leaves ov->vblank->cur.val at 274 during
-__v4l2_ctrl_modify_range().  ov12a10_set_ctrl_limits() then computes
-exp_max =3D 1536 + 274 - 8 =3D 1802 and clamps ov->exposure down to 1802.
-
-__v4l2_ctrl_s_ctrl(ov->vblank, 1810) then widens the exposure range back
-to 4..3338, but ov->exposure remains clobbered at 1802 even though 3338 is
-valid in both modes.  If that vblank write fails, the rollback also leaves
-ov->exposure at the clamped value.
-
-Updating the vblank range, setting vblank via __v4l2_ctrl_s_ctrl(), and
-then updating the exposure range would avoid evaluating exposure against a
-mismatched height and vblank.
+include/dt-bindings/soc/rockchip,vop2.h only defines interface IDs 1 through
+11.  Without a maximum (or per-SoC constraints in allOf), an out-of-range
+endpoint reg still passes dtbs_check and hits the default branch in
+rk3568_set_intf_mux(), leaving the interface mux unprogrammed at runtime.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230160959.4030=
-891-1-franconbiasin@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-bradfitz-v=
+op2-endpoint-interface-id-v5-0-b5e00755bbb9@danga.com?part=3D1
