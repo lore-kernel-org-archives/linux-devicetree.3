@@ -1,88 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798631836;
-	b=RJ5UNriTlbvdNkIKcpluw4IrpGrUabARBFzDkQIVP2gHN1OU5aI8s4tl3n+DEiunmnYP
-	 NtLY9HakjQXFt7gPK7MPAxezXN+7va1f3Ku1Ga4zwy6sqXjHgsFiK5kDkcW4g8Iqngf1q
-	 N6OcfMKODHerWBcautTvpj1wXvjjWcvlJo4m449G0SVL78KVqk1wDP8gHF8qz3b7fy0Fo
-	 Jzsl4rnjmfe+93gZhX4G8uZhFxQUzcecV70M0em9zFCZogcnZUBCtcavoCBj0Mlb0+vyw
-	 fQohi6A203X/f4V9VWNsZneAW9o1tL2NP3Pu6qYQ6cgiiGuT+1lDYYGyGK8ECKxFhkg==
+	t=1798631886;
+	b=djAyBfSmWs6L4t6I2AsY7rZuqUh443LFIcybZm2PW+jNb+B5zbL2B+1DlVJul/qRAGNc
+	 Nz4uN/d6pepj5b1iV/qFSVInYOwtnVyyM6u86cDIZ/2iIuYB7Akod0ZI756rvCBJajPTH
+	 RXWHrIpz4aCE4e5AOqysbeSdw6jkpXYMeOFZStduG5MN7mKGENxGYuzqV0TUO15j+8EBK
+	 zgXV160xE2H/dfxMXO0+TmDj4DkBxfHCF5qTRcSof+FTdqXaLqQvO6uwxLOcIVFzkq77y
+	 nEmfTpJakA7tvT23a2UO2YJIY4uFcX4SivFT/qQVEjJ+aqpqf7ZigHJF7O3sAr2zqIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798631836;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-MTK;
-	bh=F7UqbCTjGj/VXJ8Vp4rsFtvCHffvDnDsarLsugUeI6Q=;
-	b=vRpsK/gAJXKmcESoh28lB9JZRjJmelJQ5Vhqg9zCXSUmDoHNvcz/SBn3GKKI5oYL3UhB
-	 wx7r++qTL2pYmdIp6CvwPS3oEZYBo7TI56oD17qMdr5zoMATd8zjLeDOXLKc760ij18vz
-	 ZhMHRkznJ3ZddSu3pasbFx9quiEZBbmKZ5nlHwhp3jxEW+39w2cikDy4OHR2EkJ/qA+hN
-	 czAZHs4t/Fr0dov+fF3PA5v/yjj7Bazdk2i9T9dCdjNvs4Xm3W5Df/BxnOGehqk2pTYXZ
-	 NY4mHd2JCcp6BCU6lEU2P7L9aNWb/o02Z2i5m/WBcsc4oHHteDERh9UpM5hGenXQK8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798631886;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=BUbvGlGrAsD+w4B0hahqwHgGfZfP36z+zM9/kYY4KGo=;
+	b=jDOHiJwmDxdwzibeY8aAb11iYd9aiLJdmoxjvwPs3J/DMZ2X7ErBAqZc0ODZBGxopX7c
+	 e1wGBUPoT5bQMvBubcgESnk5oS0EsKO95VN1JwKgWvWUO+Z1kXSlxC3FDm8Xaq4fZSp0M
+	 TwdwrVkM4PTOC80F2em+kGynPHoEAfMg3fRJyCayiGbKf9QMgly8iEqPOgNEGsbIHklEB
+	 vp5bZ3aSyAyy2uPyiBAToCn33FGcxzttjri16ScnK0gyAjqEgJYwZoch/ROQQZXrZl0+z
+	 qcAevhxLnODHPL2vXoBHRbSMsTjxW2ocJ6HSm7p/v39fGNjiFEG8vbKsr7Mso5iPaOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=INPR9dm+;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AfgzaQlC;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C43F606A31F;
-	Wed, 30 Dec 2026 11:57:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C43F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E31606A31F
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 11:58:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58E31606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=INPR9dm+
-X-UUID: 2004e4fc044811f2b9cf3d4034dccee2-20261230
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=F7UqbCTjGj/VXJ8Vp4rsFtvCHffvDnDsarLsugUeI6Q=;
-	b=INPR9dm+e7SuEUYK0k+1nUlt4F+M6KjpSc97EcKhQIzt290Wt53DXQSIMIHRCWwpZY0JmNJ85BwJ5ppfrZKuhwxiNTyd7+6KLKzEKUsQ0HvgiXgn8FfiTT/A4VB1BNKUhp16hbA2QqvFMM5mFgLKk64DnlnGy6ZXh/4dJYs4IV8=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:3f282bcc-c760-44ea-b599-1ec4aa815865,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:456827de-c40d-4159-b241-ccb970fac637,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|160|836|865|888|898,TC:-5,Cont
-	ent:0|15|50|99,EDM:-3,IP:nil,URL:99|1,File:130|132|133,RT:0,Bulk:nil,QS:ni
-	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
-	0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 2004e4fc044811f2b9cf3d4034dccee2-20261230
-Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw01.mediatek.com
-	(envelope-from <peter.wang@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 811889199; Wed, 30 Dec 2026 19:57:02 +0800
-Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 30 Dec 2026 19:57:01 +0800
-Received: from [10.233.130.16] (10.233.130.16) by mtkmbs11n2.mediatek.inc
- (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Wed, 30 Dec 2026 19:57:00 +0800
-Message-ID: <e0374d88f10d8a26fd2f70dacbb227dd7d1ecf98.camel@mediatek.com>
-Subject: Re: [PATCH] arm64: dts: mediatek: mt8195: Set UFS lane count
-From: Peter Wang <peter.wang@mediatek.com>
-To: Pin-Chien Chuang <1a2b3c4d5e17@gmail.com>, Matthias Brugger
-	<matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>
-CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Rice Lee <ot_riceyj.lee@mediatek.com>,
-	Macpaul Lin <macpaul.lin@mediatek.com>, Eric Lin <ht.lin@mediatek.com>,
-	"Martin K. Petersen" <mkp@kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-mediatek@lists.infradead.org>, Geert Uytterhoeven
-	<geert+renesas@glider.be>, Koichiro Den <den@valinux.co.jp>
-Date: Wed, 30 Dec 2026 19:57:00 +0800
-In-Reply-To: <20261225164938.890426-1-1a2b3c4d5e17@gmail.com>
-References: <20261225164938.890426-1-1a2b3c4d5e17@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AfgzaQlC
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b2382bf051so3694679b3a.3
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 03:58:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798631885; x=1799236685; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BUbvGlGrAsD+w4B0hahqwHgGfZfP36z+zM9/kYY4KGo=;
+        b=AfgzaQlCRxUNXi486dZHrxb0UvX6dOsYmWy/EjPPs08RKl3/Tnx4xTtq6Ju2VSOHyL
+         TbO7uTxER7R4EIBGSv573eDDUIV8BphBXZXuv1tvbhAz9JPxae4H5o2D2qePKIskYafO
+         jrDZDn3WD2/3kr+dx++j8PARJdDbsZ+2dB6HnHbrcTN+IPOA0o7msdrmLsZGEP6Z8fqp
+         FPOlZMpFt455BZVso1EF+F//3BGM5BNLpEDrKPSE35j2FkPNHxl0QOT6J8rrxwsbDCsh
+         THz6X67ncQgRMXzPC8dksMIFXFQ5JijqHCftiGiulHubiz0QCr3nITlxjQ3QLiNwdQlP
+         6jDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798631885; x=1799236685;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BUbvGlGrAsD+w4B0hahqwHgGfZfP36z+zM9/kYY4KGo=;
+        b=STfBFZJ0xKdrzAG/edvP83i/XRR/g7Uh4Z4im0w/4EVUAyHZmv7tdzaecHl9qfMc1W
+         vpdWC7lGWWvJlqoAq+dWEgruXVbWzz7dgNIrORsuhOOaaOU5UKXpCeM5Swl9HmGauCCH
+         Fg/BBmeIeOt2fnVPy4dL/oTN3ORfAXcxH4O85wWn5vAOs6HL9EFviF0yWcuOTWTzhmZ3
+         bgkg2GIiMExns/TK/U/2V7qFkBcV8MCJ3ritFt/ESOqQXjLj7dicc9uCbu6dGsq0kGt4
+         n3kViOjpc+VBzwhQPn4TxXxRytN/Qq0EJSn7rK1qZDsvUi1TUDou4Vt43mYvLOQVxE2U
+         BeFA==
+X-Forwarded-Encrypted: i=1; AL+hErHkc/+fqDG9jiUR35qKxDJ1/I5mn2mOJjWF9juZlaoJ4fAFEymZf7CM9ctopSntuA5Md4NZYlatPCC6@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5A0zGE6Tz0HDKC5CxkvJWbc3w+wug6fosIxsfr4Pr8tviVm4Q
+	KYf+uGmEkte8NWPQsQnkb7kJSVmbwNHSb+7znNFhiTYKI5wvAkxCYE3a
+X-Gm-Gg: AZFdTZdwCLp7hHxJiIBWNrZZPtjwDGVpfU+Zf6FLfKWxEOM/zPneJ7BMIXdThpf9qki
+	lkbOrnsWfckZnllz1hxmf7FbCkwqNoTGc/Nqwic1bJtLy/64n0/NbR2fR7pdWu5ANWXAZHC/rOf
+	85twhS3pha43YguEZ3lnYyexDErOwg3dHiEM2usmOx62O+moOBdhq265yidsyo+OwoY2TsxAXge
+	pQ+8okky+1/6ybCrRSmWrTrToEOpn4VAxBOQ4ZvhEr6F1lVy7yqVx2w+HlNGNqW4ZrONYiYO4iY
+	iUsIA7aDfyLIfMs1Ecvx73N01uTVf50a4ytD83t1JC+eR6ppv0DcOYHW4BYlTxq4zztKyEz/Hk1
+	u9tEkSmQ2QPHSdzyVGmmKE7RvxI1ImNEPSbRhu6mQSNkXiZXOfgRX8Iz9vDpFxEsirgMWuMw+lq
+	vfWTScF8RQB4jwFBbNcM2yzJuXW4mNo+dap7OgYF00YMj/z0AROfuhSLlcNPKTJynqa8lMBV4QO
+	AY4+iQbmsOYusMK/ybk5tpRuZYkLtaH0yifopUJ+a+Hb9dUokZjlCUxM36KsyfXDB8MXCN1A/3a
+	R8TYbevzwCBcqGK9Klm5JdOEDar05xj+z7GbK/dED0tMHXOT
+X-Received: by 2002:a05:6a00:94f2:b0:8f2:2bc5:3ec9 with SMTP id d2e1a72fcca58-8f274c64f74mr21946645b3a.15.1798631884527;
+        Wed, 30 Dec 2026 03:58:04 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246098215sm24789645b3a.8.2026.12.30.03.58.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 03:58:04 -0800 (PST)
+Date: Wed, 30 Dec 2026 19:57:27 +0800
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Shuwei Wu <shuwei.wu@mailbox.org>, Inochi Amaoto <inochiama@gmail.com>, 
+	Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Chen Wang <chen.wang@linux.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
+	sophgo@lists.linux.dev, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org
+Subject: Re: [PATCH 2/7] dt-bindings: media: Add Sophgo SG2000 MIPI CSI-2
+ receiver
+Message-ID: <azTwk1M-XmHQinjb@inochi.infowork>
+References: <20261228-sg2000-camera-v1-0-f5e7c5b5377e@mailbox.org>
+ <20261228-sg2000-camera-v1-2-f5e7c5b5377e@mailbox.org>
+ <azG7gB-h3DXsCGtY@inochi.infowork>
+ <DNY1KJN3AJ3Q.BZDSK6204H@mailbox.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,45 +107,287 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MTK: N
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNY1KJN3AJ3Q.BZDSK6204H@mailbox.org>
 
-On Sat, 2026-12-26 at 00:49 +0800, Pin-Chien Chuang wrote:
-> Since commit e72323f3b09f ("scsi: ufs: core: Configure only active
-> lanes
-> during link"), the UFS host controller fails to probe, so an ADLINK
-> LEC-MTK-I1200 (MT8195) can no longer mount its root file system:
->=20
-> =C2=A0=C2=A0=C2=A0 ufshcd-mtk 11270000.ufshci: Tx lane mismatch [config,r=
-eported]
-> [2,1]
-> =C2=A0=C2=A0=C2=A0 ufshcd-mtk 11270000.ufshci: link startup failed -67
-> =C2=A0=C2=A0=C2=A0 ufshcd-mtk 11270000.ufshci: error -ENOLINK: Initializa=
-tion failed
-> with error -67
-> =C2=A0=C2=A0=C2=A0 ufshcd-mtk 11270000.ufshci: probe failed -67
->=20
-> The SoC has one UFS lane per direction. MediaTek's factsheet for the
-> MT8395 (Genio 1200) lists the storage interface as "UFS 2.1, 1-lane"
-> [1].
-> Without lanes-per-direction, the UFS platform driver defaults to two
-> lanes. That had no effect until the core started to compare the
-> configured with the connected lanes.
->=20
-> Set lanes-per-direction to 1. R-Car S4 had the same problem [2] and
-> got
-> the same fix in commit 8dc2615d5702 ("arm64: dts: renesas: r8a779f0:
-> Set
-> UFS lane count").
->=20
-> Fixes: a28f98103890 ("scsi: arm64: dts: mediatek: mt8195: Add UFSHCI
-> node")
-> Link: https://www.mediatek.com/hubfs/Factsheet-Genio-1200.pdf=C2=A0 [1]
-> Link:
-> https://lore.kernel.org/20260911073058.253000-1-den@valinux.co.jp=C2=A0
-> [2]
-> Cc: stable@vger.kernel.org=C2=A0# 7.2+
-> Signed-off-by: Pin-Chien Chuang <1a2b3c4d5e17@gmail.com>
-> ---
+On Wed, Dec 30, 2026 at 07:47:43PM +0800, Shuwei Wu wrote:
+> Hi Inochi,
+> 
+> On Mon Dec 28, 2026 at 9:32 AM CST, Inochi Amaoto wrote:
+> > On Mon, Dec 28, 2026 at 09:24:57AM +0800, Shuwei Wu wrote:
+> >> Add Devicetree binding for the Sophgo SG2000 dual-MAC MIPI CSI-2
+> >> receiver sharing a six-lane D-PHY.
+> >> 
+> >> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
+> >> ---
+> >>  .../bindings/media/sophgo,sg2000-csi2.yaml         | 220 +++++++++++++++++++++
+> >>  1 file changed, 220 insertions(+)
+> >> 
+> >> diff --git a/Documentation/devicetree/bindings/media/sophgo,sg2000-csi2.yaml b/Documentation/devicetree/bindings/media/sophgo,sg2000-csi2.yaml
+> >> new file mode 100644
+> >> index 000000000000..ad99a71934d1
+> >> --- /dev/null
+> >> +++ b/Documentation/devicetree/bindings/media/sophgo,sg2000-csi2.yaml
+> >> @@ -0,0 +1,220 @@
+> >> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> >> +%YAML 1.2
+> >> +---
+> >> +$id: http://devicetree.org/schemas/media/sophgo,sg2000-csi2.yaml#
+> >> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> >> +
+> >> +title: Sophgo SG2000 MIPI CSI-2 receiver
+> >> +
+> >> +maintainers:
+> >> +  - Shuwei Wu <shuwei.wu@mailbox.org>
+> >> +
+> >> +description:
+> >> +  MIPI CSI-2 receiver for Sophgo SG2000 SoCs with two MACs sharing a
+> >> +  six-lane D-PHY. It operates either in unified 1C4D mode on MAC 0 or
+> >> +  in split 1C2D+1C2D mode across MAC 0 and MAC 1.
+> >> +
+> >> +properties:
+> >> +  compatible:
+> >> +    const: sophgo,sg2000-csi2
+> >> +
+> >> +  reg:
+> >> +    maxItems: 3
+> >> +
+> >> +  reg-names:
+> >> +    items:
+> >> +      - const: mac0
+> >> +      - const: mac1
+> >> +      - const: dphy
+> >
+> >
+> > NAK on this design.
+> >
+> > The mac and the the phy must be spilt into separated devices.
+> >
+> > IIRC the mac can be also seperated. Using the same device abstraction
+> > of the vendor code is discouraged. This will make the binding and
+> > the driver unmaintainable for newer devices.
+> 
+> Thanks for pointing this out.
+> 
+> I will seperate them in the next version.
+> 
 
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Before you do something further, I want to ensure whether you understand
+the vendor codew fully? or just rewrite them with LLM? 
 
+Even for me, I  can hardly understand the vendor code because of limited
+documents. If you just do the rewrite with LLM without any document.
+Please stop doing this and try to submit the thing you can ensure. 
+
+My LLM scan told me that there are multiple behavior can not be ensured,
+especially in the CSI device. So I am very curious about how do you
+write this driver.
+
+Regards,
+Inochi
+
+> >
+> > Regards,
+> > Inochi
+> >
+> >> +
+> >> +  clocks:
+> >> +    maxItems: 7
+> >> +
+> >> +  clock-names:
+> >> +    items:
+> >> +      - const: sys
+> >> +      - const: be
+> >> +      - const: mac0
+> >> +      - const: mac1
+> >> +      - const: rx0
+> >> +      - const: rx1
+> >> +      - const: cfg
+> >> +
+> >> +  resets:
+> >> +    maxItems: 2
+> >> +
+> >> +  reset-names:
+> >> +    items:
+> >> +      - const: vip
+> >> +      - const: cam0
+> >> +
+> >> +  sophgo,vip-syscon:
+> >> +    $ref: /schemas/types.yaml#/definitions/phandle
+> >> +    description:
+> >> +      VIP system controller providing the per-MAC reset controls.
+> >> +
+> >> +  ports:
+> >> +    $ref: /schemas/graph.yaml#/properties/ports
+> >> +
+> >> +    properties:
+> >> +      port@0:
+> >> +        $ref: /schemas/graph.yaml#/$defs/port-base
+> >> +        unevaluatedProperties: false
+> >> +        description: MIPI CSI-2 input port for MAC 0.
+> >> +
+> >> +        properties:
+> >> +          endpoint:
+> >> +            $ref: video-interfaces.yaml#
+> >> +            unevaluatedProperties: false
+> >> +
+> >> +            properties:
+> >> +              bus-type:
+> >> +                const: 4 # MEDIA_BUS_TYPE_CSI2_DPHY
+> >> +
+> >> +              clock-lanes:
+> >> +                maximum: 5
+> >> +
+> >> +              data-lanes:
+> >> +                oneOf:
+> >> +                  - minItems: 1
+> >> +                    maxItems: 2
+> >> +                  - minItems: 4
+> >> +                    maxItems: 4
+> >> +                items:
+> >> +                  maximum: 5
+> >> +
+> >> +              lane-polarities:
+> >> +                oneOf:
+> >> +                  - minItems: 2
+> >> +                    maxItems: 3
+> >> +                  - minItems: 5
+> >> +                    maxItems: 5
+> >> +
+> >> +            required:
+> >> +              - clock-lanes
+> >> +              - data-lanes
+> >> +
+> >> +      port@1:
+> >> +        $ref: /schemas/graph.yaml#/$defs/port-base
+> >> +        unevaluatedProperties: false
+> >> +        description: MIPI CSI-2 input port for MAC 1.
+> >> +
+> >> +        properties:
+> >> +          endpoint:
+> >> +            $ref: video-interfaces.yaml#
+> >> +            unevaluatedProperties: false
+> >> +
+> >> +            properties:
+> >> +              bus-type:
+> >> +                const: 4 # MEDIA_BUS_TYPE_CSI2_DPHY
+> >> +
+> >> +              clock-lanes:
+> >> +                minimum: 3
+> >> +                maximum: 5
+> >> +
+> >> +              data-lanes:
+> >> +                minItems: 1
+> >> +                maxItems: 2
+> >> +                items:
+> >> +                  minimum: 3
+> >> +                  maximum: 5
+> >> +
+> >> +              lane-polarities:
+> >> +                minItems: 2
+> >> +                maxItems: 3
+> >> +
+> >> +            required:
+> >> +              - clock-lanes
+> >> +              - data-lanes
+> >> +
+> >> +      port@2:
+> >> +        $ref: /schemas/graph.yaml#/properties/port
+> >> +        description: Video output from MAC 0 to ISP.
+> >> +
+> >> +      port@3:
+> >> +        $ref: /schemas/graph.yaml#/properties/port
+> >> +        description: Video output from MAC 1 to ISP.
+> >> +
+> >> +    required:
+> >> +      - port@2
+> >> +      - port@3
+> >> +
+> >> +required:
+> >> +  - compatible
+> >> +  - reg
+> >> +  - reg-names
+> >> +  - clocks
+> >> +  - clock-names
+> >> +  - resets
+> >> +  - reset-names
+> >> +  - sophgo,vip-syscon
+> >> +  - ports
+> >> +
+> >> +additionalProperties: false
+> >> +
+> >> +examples:
+> >> +  - |
+> >> +    #include <dt-bindings/clock/sophgo,cv1800.h>
+> >> +    #include <dt-bindings/media/video-interfaces.h>
+> >> +
+> >> +    csi@a0c2000 {
+> >> +        compatible = "sophgo,sg2000-csi2";
+> >> +        reg = <0x0a0c2000 0x1000>,
+> >> +              <0x0a0c4000 0x1000>,
+> >> +              <0x0a0d0000 0x1000>;
+> >> +        reg-names = "mac0", "mac1", "dphy";
+> >> +        clocks = <&clk CLK_SRC_VIP_SYS_2>,
+> >> +                 <&clk CLK_CSI_BE_VIP>,
+> >> +                 <&clk CLK_CSI_MAC0_VIP>,
+> >> +                 <&clk CLK_CSI_MAC1_VIP>,
+> >> +                 <&clk CLK_CSI0_RX_VIP>,
+> >> +                 <&clk CLK_CSI1_RX_VIP>,
+> >> +                 <&clk CLK_CFG_REG_VIP>;
+> >> +        clock-names = "sys", "be", "mac0", "mac1", "rx0", "rx1", "cfg";
+> >> +        resets = <&rst 6>, <&rst 99>;
+> >> +        reset-names = "vip", "cam0";
+> >> +        sophgo,vip-syscon = <&vip_sys>;
+> >> +
+> >> +        ports {
+> >> +            #address-cells = <1>;
+> >> +            #size-cells = <0>;
+> >> +
+> >> +            port@0 {
+> >> +                reg = <0>;
+> >> +
+> >> +                endpoint {
+> >> +                    bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
+> >> +                    clock-lanes = <2>;
+> >> +                    data-lanes = <0 1>;
+> >> +                    remote-endpoint = <&sensor0_out>;
+> >> +                };
+> >> +            };
+> >> +
+> >> +            port@1 {
+> >> +                reg = <1>;
+> >> +
+> >> +                endpoint {
+> >> +                    bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
+> >> +                    clock-lanes = <5>;
+> >> +                    data-lanes = <3 4>;
+> >> +                    remote-endpoint = <&sensor1_out>;
+> >> +                };
+> >> +            };
+> >> +
+> >> +            port@2 {
+> >> +                reg = <2>;
+> >> +
+> >> +                endpoint {
+> >> +                    remote-endpoint = <&isp_in0>;
+> >> +                };
+> >> +            };
+> >> +
+> >> +            port@3 {
+> >> +                reg = <3>;
+> >> +
+> >> +                endpoint {
+> >> +                    remote-endpoint = <&isp_in1>;
+> >> +                };
+> >> +            };
+> >> +        };
+> >> +    };
+> >> 
+> >> -- 
+> >> 2.55.0
+> >> 
+> 
+> -- 
+> Best regards,
+> Shuwei Wu
