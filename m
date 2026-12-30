@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798661123;
-	b=5qdDC+8pVva0HFbyKUClNWTfTB4qw6itBhAI1Aa7RglN7zgVeIpeU4WfNEm1xZ/3XOn9
-	 suAaAh39G/94R3lhb9X1URNfRQWOWF4bQZZy/R/8c00iiqYktLacu5jDi0JLYBqW34wyY
-	 OH1gQf8zb+pYixYE/yVjfRPXJu/614qhGK8cm7qzMBaIuyi55lKlDx7+FV/fc7MTA3b/g
-	 1nPaM3FZOy3gLZt3v7q3tCZOe87bt6/40H+TIQpA4L/TBSxLMsYp9fcwRt/lddzP1Zu9B
-	 7544rEd03bF/e5oFtZArwXS07Ie6if2pK+qWaepSGNlVGiZKR6cPsoLzVObZm4lwlow==
+	t=1798661121;
+	b=4LTD9fs2iok9LXLP4pMoUspoCfELin4whGblzypWmaceUR9MyTNH3TvwrAWc3qeZWXoD
+	 o80n++5O/qASYKzQwH2gMAGIPPBL8tcyc9Ed+/NHeL7S1JUQ9qpQkjBG3Mj5LFiTfMsAW
+	 WLxiijfRA+ZcUQszlL8Kyk+vr7oo49hsZB3t809MRkTClF47gm5hcuDTWA6kqyRSSFN5L
+	 CzLRzHS+8OIlCZqvMyB/l/AtlNM4rY62I3UyOTTt/1mh8sA+teJJdh4cod66oL/dq0yeT
+	 7QxTj/fj/76qudanYX23jWTbmUuMPN6AyXGOkUK3DomKg4+V9Qs9cFATNQEYf8/cO8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661121;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=WzxrB8/SRAKGMQKAUAhptyjvlI3/3B6kIJaIbGbm27c=;
-	b=RxGFpUL1u0TE+dDBXKmpk2qxg++w5YpwFrSKAMZEUUa0/0i1LUD0CZnUDus3RLPuluk2
-	 6IYLxOXwVDHLWAFoPWuix+0I1OQdeTB6zrn0Dsx8BhqqcOMhoXAak38sM0ZPzq3pzgfoH
-	 wObdQeJXzf94ZMNcpsqVk31I2E7ROCDMsHRm0sw2Y1L/iftd0FStrwe283jb+HyISMjCX
-	 6F1J41Edo6qR1buJM6jh6czVj2emdIQtBt6uYde7afDYWi3SM0lKXXqgKKfPE+if2Pz1T
-	 mjHa920MNmrXZAAwaPH++K6b/Nxzjaqz+mfGT5NHi5xQq1AOsiRLmZQ71TimVqJnsyA==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=3xVhFy4FVrwqkxsjI5UFru8uPy7VNrWjW9ip1RbaX9k=;
+	b=TwsLNn+aiGUzysAeA8IikpA7WqME7A0iNm2YVJ4xBlIUs3WIeMlhP+oUJ+G0UUSon01w
+	 BTyI1537yKHcHhNC9HlajbPATYNCK9hfE4WE47CUVNhyNAEZQJd2cvLisiUvJ5gUNtnfM
+	 EbUTKt43UabiV9Nngm5iWHDTOBqHGLaEITMBFnKR6uHMvW5gCtDE8gRAvE4miX+y845ok
+	 M6p4Fa+aGNcqX081cJBw+QycDcsvr9HvJeURgmmj07WhZ9SSvXf3/izGlYIjaXxSpwOW5
+	 ueEbrXgMZXPCZADJn9D0SNY/dm71dd0psq4qgEfEsoNZng282On6OgXDRUUl2MledOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=szelinsky.de;
 	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=HOEM1DBZ;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=Z0XjmcED;
 	arc=none smtp.remote-ip=85.214.127.56
 Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E11606A6AA;
-	Wed, 30 Dec 2026 20:05:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30E11606A6AA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D972606A697;
+	Wed, 30 Dec 2026 20:05:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D972606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=HOEM1DBZ
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=Z0XjmcED
 Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id 40AF9E835A5;
-	Wed, 30 Dec 2026 21:05:20 +0100 (CET)
+	by szelinsky.de (Postfix) with ESMTP id 97211E83343;
+	Wed, 30 Dec 2026 21:05:18 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1798661120;
+	s=mail; t=1798661118;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WzxrB8/SRAKGMQKAUAhptyjvlI3/3B6kIJaIbGbm27c=;
-	b=HOEM1DBZKehIyWdshS3Uo1FQYTZ3S4HcOmuQ+Sj7fF0P26GV05BdmxIfEdWb8YguictGqu
-	T6CD+wmyV5nCNi0os/BQ/9drUjaT08GFzSpebv6Ws8HnhOrRyPE83SiuMLnMYTfSOsucLL
-	5oXChgDn1255xevfVYERN6G6pSt/3ZX0DSEf9iufvKWu00xzP4jG6xp96ZHPiLDa2s2CNG
-	9Er5z5rsfj8UYu5ocTOxVaZVXuwnH+kRCUw2MdjiaL5M7W0d/ZeVmKibomMkBkqcvgS3HJ
-	q24Rl8tYfcWymnzjOZgVpLtPqRngYLtnaKsQ0E1HG5Z5NtFwYliSF5A1eIrGwQ==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=3xVhFy4FVrwqkxsjI5UFru8uPy7VNrWjW9ip1RbaX9k=;
+	b=Z0XjmcED5LEnHTNz05raneBcF395uX/JBHiiSuVwJzqGjw3TNjEIVy1pXnlh0kyBVsH4Ni
+	8lyppdRd5TNboMipPHPE+m9d3K7tfCN4zxIVKuS87GJY8RBFMobQvQI/0cCJsgQWijDNSa
+	dg3Wd0LcTtZOZ1cLl2t6fiVMMm619S+59m2Z5PnYXHPBBZzYdLyYbE3LS6ojI+sz635svN
+	Zql8uYI4J3ORJMbI/EH6lsex7ODvVZnxXWtyjBcQlTyv3DiW1Nl0YfEpcu5qzv6JExyglM
+	VZMi91SIYOQWfY5NGahJIt9v10XBsMt5i02I6jG55LtoWr1lMGa2RE2Ofzj3Tw==
 X-Virus-Scanned: Debian amavis at szelinsky.de
 Received: from szelinsky.de ([127.0.0.1])
  by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id s2oIxj0aSI3q; Wed, 30 Dec 2026 21:05:20 +0100 (CET)
+ id GiQjx78Kywl2; Wed, 30 Dec 2026 21:05:18 +0100 (CET)
 Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
 	by szelinsky.de (Postfix) with ESMTPSA;
-	Wed, 30 Dec 2026 21:05:19 +0100 (CET)
+	Wed, 30 Dec 2026 21:05:18 +0100 (CET)
 From: Carlo Szelinsky <github@szelinsky.de>
 To: Lee Jones <lee@kernel.org>,
 	Pavel Machek <pavel@kernel.org>,
@@ -70,12 +69,10 @@ Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
 	linux-leds@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 2/3] dt-bindings: leds: Add Hasivo switch PoE LED MCU
-Date: Wed, 30 Dec 2026 21:05:08 +0100
-Message-ID: <20261230200509.1903881-3-github@szelinsky.de>
+Subject: [RFC PATCH 0/3] Add the Hasivo switch PoE LED MCU
+Date: Wed, 30 Dec 2026 21:05:06 +0100
+Message-ID: <20261230200509.1903881-1-github@szelinsky.de>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230200509.1903881-1-github@szelinsky.de>
-References: <20261230200509.1903881-1-github@szelinsky.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,146 +84,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Many Hasivo switches with PoE have an STCmicro STC8 microcontroller on
-the I2C bus that drives the PoE LEDs. It runs Hasivo firmware, and it is
-a different device from the management MCU, which is the watchdog.
+Many Hasivo Ethernet switches with PoE have a small STCmicro STC8
+microcontroller on the I2C bus that drives the PoE LEDs of up to eight
+ports. It is a separate MCU at I2C address 0x4d, not the management
+MCU at 0x6f that is the watchdog. This series adds a binding and a
+driver for it.
 
-The MCU has no part number of its own. So each board gets its own
-compatible. The other boards use the S1300WP-8XGT-4S+ compatible as
-fallback. If the firmware on one board ever turns out to differ, that
-board can then be handled on its own without changing its device tree.
+This is an RFC because it depends on the series "Add the Hasivo switch
+management MCU", which I sent today. That series adds the hasivo vendor
+prefix. I would like to hear early whether this approach is fine.
 
-Each LED is a child node. Its reg is the index of the PoE port, starting
-at 0. Which register and bit belong to a port is fixed by the firmware
-and the same on all known boards, so it is left to the driver.
+  1: an LED_FUNCTION_POE define, as no function fits PoE LEDs yet
+  2: the DT binding
+  3: the LED driver
 
-Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
----
- .../hasivo,s1300wp-8xgt-4s-plus-led-mcu.yaml  | 97 +++++++++++++++++++
- MAINTAINERS                                   |  6 ++
- 2 files changed, 103 insertions(+)
+The MCU has two registers with four LEDs each, and a write only takes
+effect with bit 6 set. OpenWrt drives these LEDs with register-bit-led
+nodes on top of a generic MFD, and the device tree tells the MFD to add
+that bit. That puts the firmware protocol into the device tree, so this
+series uses a small LED driver instead.
+
+Some points for review:
+
+- As for the management MCU, each board gets its own compatible. The
+  other boards use the S1300WP-8XGT-4S+ compatible as fallback.
+
+- Each LED node has the index of its PoE port as reg. The mapping to a
+  register and a bit is fixed by the firmware and the same on all known
+  boards, so it is left to the driver.
+
+- The LEDs are meant to show the PoE state of each port, through the
+  "pse" LED trigger that my PSE LED series adds:
+  https://lore.kernel.org/r/20261227225624.445682-1-github@szelinsky.de
+
+Bevan Weiss found the register layout and the extra bit, and wrote the
+OpenWrt support this work started from.
+
+Testing: tested on a Hasivo S1300WP-8XGT-4S+, where each PoE LED turns
+on and off as set. I also compared the driver with the OpenWrt setup in
+QEMU, using a fake I2C bus that logs every access. Both write the same
+bytes for each LED change. The only difference is that this driver sets
+each LED to its default-state at probe, which is off unless the device
+tree says otherwise.
+
+Carlo Szelinsky (3):
+  dt-bindings: leds: Add LED_FUNCTION_POE
+  dt-bindings: leds: Add Hasivo switch PoE LED MCU
+  leds: hasivo-mcu: Add Hasivo switch PoE LED MCU driver
+
+ .../hasivo,s1300wp-8xgt-4s-plus-led-mcu.yaml  |  97 +++++++++++
+ MAINTAINERS                                   |   7 +
+ drivers/leds/Kconfig                          |  14 ++
+ drivers/leds/Makefile                         |   1 +
+ drivers/leds/leds-hasivo-mcu.c                | 154 ++++++++++++++++++
+ include/dt-bindings/leds/common.h             |   1 +
+ 6 files changed, 274 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/leds/hasivo,s1300wp-8xgt-4s-plus-led-mcu.yaml
+ create mode 100644 drivers/leds/leds-hasivo-mcu.c
 
-diff --git a/Documentation/devicetree/bindings/leds/hasivo,s1300wp-8xgt-4s-plus-led-mcu.yaml b/Documentation/devicetree/bindings/leds/hasivo,s1300wp-8xgt-4s-plus-led-mcu.yaml
-new file mode 100644
-index 000000000000..e0d4efe78393
---- /dev/null
-+++ b/Documentation/devicetree/bindings/leds/hasivo,s1300wp-8xgt-4s-plus-led-mcu.yaml
-@@ -0,0 +1,97 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/leds/hasivo,s1300wp-8xgt-4s-plus-led-mcu.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Hasivo switch PoE LED MCU
-+
-+maintainers:
-+  - Carlo Szelinsky <github@szelinsky.de>
-+
-+description: |
-+  Many Hasivo Ethernet switches with PoE have a small STCmicro STC8
-+  microcontroller on the I2C bus of the main SoC, which drives the PoE
-+  LEDs of up to eight ports. It runs Hasivo firmware, which has no public
-+  documentation. It is a different device from the management MCU, which
-+  is the watchdog.
-+
-+  Each board has its own compatible, so a board can be handled
-+  differently later if its firmware turns out to differ. The other
-+  boards use the S1300WP-8XGT-4S+ compatible as fallback.
-+
-+properties:
-+  compatible:
-+    oneOf:
-+      - const: hasivo,s1300wp-8xgt-4s-plus-led-mcu
-+      - items:
-+          - enum:
-+              - hasivo,s1100wp-8gt-2s-plus-led-mcu
-+              - hasivo,s1100wp-8gt-se-led-mcu
-+              - hasivo,s1100wp-8xgt-se-led-mcu
-+              - hasivo,s1300wp-8gt-2s-plus-led-mcu
-+              - hasivo,s600wp-5gt-2s-plus-led-mcu
-+              - hasivo,s600wp-5gt-2sx-se-led-mcu
-+          - const: hasivo,s1300wp-8xgt-4s-plus-led-mcu
-+
-+  reg:
-+    maxItems: 1
-+
-+  "#address-cells":
-+    const: 1
-+
-+  "#size-cells":
-+    const: 0
-+
-+patternProperties:
-+  "^led@[0-7]$":
-+    type: object
-+    $ref: common.yaml#
-+    unevaluatedProperties: false
-+
-+    properties:
-+      reg:
-+        description: Index of the LED, 0 for the first PoE port.
-+        maximum: 7
-+
-+    required:
-+      - reg
-+
-+required:
-+  - compatible
-+  - reg
-+  - "#address-cells"
-+  - "#size-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/leds/common.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        led-controller@4d {
-+            compatible = "hasivo,s600wp-5gt-2s-plus-led-mcu",
-+                         "hasivo,s1300wp-8xgt-4s-plus-led-mcu";
-+            reg = <0x4d>;
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+
-+            led@0 {
-+                reg = <0>;
-+                color = <LED_COLOR_ID_ORANGE>;
-+                function = LED_FUNCTION_POE;
-+                function-enumerator = <1>;
-+            };
-+
-+            led@1 {
-+                reg = <1>;
-+                color = <LED_COLOR_ID_ORANGE>;
-+                function = LED_FUNCTION_POE;
-+                function-enumerator = <2>;
-+            };
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index e47fb4f276bc..104b6da24b69 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -11951,6 +11951,12 @@ F:	Documentation/hwmon/hasivo-mcu-hwmon.rst
- F:	drivers/hwmon/hasivo-mcu-hwmon.c
- F:	drivers/watchdog/hasivo_mcu_wdt.c
- 
-+HASIVO SWITCH POE LED MCU
-+M:	Carlo Szelinsky <github@szelinsky.de>
-+L:	linux-leds@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/leds/hasivo,s1300wp-8xgt-4s-plus-led-mcu.yaml
-+
- HDPVR USB VIDEO ENCODER DRIVER
- M:	Hans Verkuil <hverkuil@kernel.org>
- L:	linux-media@vger.kernel.org
+
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+prerequisite-patch-id: cc98f1c07b2fe943fa8031f507696bd34fc9623e
+prerequisite-patch-id: bf495752cb3c000e54f4bd85530cf218cc07d616
+prerequisite-patch-id: 905d0221025275898ef4217e7c948600e46e38e6
+prerequisite-patch-id: 1af26dd49e3c2d02b9a79a5a5a8ebd25510b89b1
+prerequisite-patch-id: 04d987be300f6e21a0e1996b6e4682508c628a39
 -- 
 2.43.0
 
