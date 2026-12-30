@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619630;
-	b=4bq9nLhEdMPUIOxvTIbgvs75+U47WTDTo+KVCPs7+yY8eiH6BXljnUy12ymNcrHzDJFu
-	 pCbjRDz+ijqRFoUmsfh8+2KBgcbD30cE9F00xAwu5coReWC8PZfjztn9lGB68KPYgolDs
-	 43k14mBNOYIDpdsA2YiY5KH5LrWiMOWhNLm6l4h1ZtCnRmCvtltTDSiExkHJZKGmhijgN
-	 e7Cbb9UwFSAlZf5/tR9l6wEJMUYtb1WcY8KLjyEO58jZr/MmC09E+lk72ElFgdZ7NsOEX
-	 vlJjs44YnkiSYoMWq1PHaQAWw5dvuVDiXnPSiNkIBZUVVegxANMiiz5ypKVGKWCDfaQ==
+	t=1798619782;
+	b=GMdkFWw+Z8fwDT2pdLSbX5v/0QXipwmIl8p0IYZCzIgwmP7zQSBqX8H+OnmeCuwDUAnD
+	 Fer001H8muMoDdBlv4UI7olE5CYkK6f1GDu0fYuRINywTaSTBbH2OQgsDhYmyaU2NqzWg
+	 pIvAYNAA+idgjFdecmW78K1sOPbpnUcm1Urisolly+iyIyNBAuRxNwEk+LHnSL565hUMw
+	 dbdEctj2cGywiFEGr8WnImU56aA+EaCAnrgKYI4v+ocz065myjcSaWgFU3FPIhyRXuep5
+	 hauaZmYM3Rp9H8O1cTcDvqVx1Xh7T2DTO8HDAafg5Kb0devqyyGTbn3v2FYXlY6TaQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619630;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kJw3u1wXu+Akiee4AhvdcJkvyVeymG2HiS+wgrOXc5k=;
-	b=ljzQ0q3vn4tlNL5JR8++lNfBUEDLeQ2Eaic4LetVLB/NAuBG53523ql5SblRwC8rwq5P
-	 oHp+qQs/DVVQD38UGBLTxU98rdR6GnIYojvk16CqAh227Hsaj5vypsu6v7/eSLLt2gK58
-	 5ecgCi3u05Ih+Y+2aq7KC9l6eOFuqdBqv4jxQT4VTrLpwa/9+Cccv2/w8vnSJcvvrdO0O
-	 fnTcunCnyq3Z/Y0qNhVpTrdssYbDc2U7NQjUMYjVl8vmcrSiHi1JX4zzoJIFyrNzXp81M
-	 cxMmd0sTGJ++jGCoPuHUWkfp0i9Mh0q1LypTvJxTWQU72TSTH1i3AbD2xqVYolYCiHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619782;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=pXYMFibydCHFezy6JGQb8iZ/HpfZtg/RPDArSaO8mmw=;
+	b=UW42ZE0GTugoCYQGEPl1jWUFTP3bLzkX/U5pSp3fMOBOoPlDQhzT0fxXcDfHdyMxgNHP
+	 8UweggOAFKaXgLAXipBOkUGwt60iyEUq99EDXFizTpYhHdazNvmg7cxTNAqtWXx0VdANL
+	 P6Z0d1PbXGx+q4Ms7QVY/KTanc4f3qMiVDczFkrbD0+TqbQBFACBuJNNIEJBbhj2FusdP
+	 Roc7My/mMnTUEvxnmzRjL0Ue0QmVSCO1M2D6pFVFRJ2XeMX/lhYtsZm5dWGp8Mbdce+OQ
+	 J7bqNzEA/6PdombrQ+2S75nrvHkbea730AXHVKpj5LwteTPOfp+YNL4ascZumw5otOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnQxd7PG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLWkZll1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66EFF606A335
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 08:33:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25AAD606A31F
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 08:36:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnQxd7PG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9E7F1F000D9;
-	Wed, 30 Dec 2026 08:33:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLWkZll1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8281D1F000DA;
+	Wed, 30 Dec 2026 08:36:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798619630;
-	bh=kJw3u1wXu+Akiee4AhvdcJkvyVeymG2HiS+wgrOXc5k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MnQxd7PGXqdHr9decYAaG+ybAJbAKfHax6VogU1X/+lL7lsBINDfcWszC6xY9Cr1m
-	 rA08DMRi2sbSNBpkq0dKwEPoJNGu2UQ6apUtt1Z8Zqp71R4rhSSaYxjW1CpuDRMMgO
-	 5TmnFqirdWQL/30MGe6O9UEo7PGY7b9xSBMBZarYgTiC1DbIgKZ/4s8l5xnG43+Bxy
-	 gF+MoEe04lwpoZ2PdilkmYV6KamOnk/1GbTm5aUFNO3blRsjm6hkdHFOTRfQc/7nhs
-	 /wAktzq7hp/swX6xr7JYI5nms4ESX2wCAuhBcmX3h57D8e+wiUeShxubyofCXUCast
-	 ErMf/TRWRnNew==
-Date: Wed, 30 Dec 2026 09:33:46 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Brad Fitzpatrick <brad@danga.com>
-Cc: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
-	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Damon Ding <damon.ding@rock-chips.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org, 
-	linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v4 1/3] dt-bindings: display: vop2: require the output
- interface id in port endpoints
-Message-ID: <20261230-new-sympathetic-frog-b5ddc3@quoll>
-References: <20261229-bradfitz-vop2-endpoint-interface-id-v4-0-6810e8ddb453@danga.com>
- <20261229-bradfitz-vop2-endpoint-interface-id-v4-1-6810e8ddb453@danga.com>
+	s=k20260515; t=1798619781;
+	bh=pXYMFibydCHFezy6JGQb8iZ/HpfZtg/RPDArSaO8mmw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oLWkZll1d33RMXr3vGcMZnsDqJEE+SHVFlIR3n9eLSSqa6WfAby8iPmu3LBG9fX2N
+	 pBbTgm69p+RimkNLQosVAyRJWWj2H3uBNYVLELcfy+aPBI71OzajQsIk20RdHqYsR9
+	 wUQdV0oH59co3o1TUoWrVscbfywQyZ6EAvxTm5XBum51/Cf7ZBI32ZdwUdeTcfIHv8
+	 1LRutAjmKKqKcXL+yN8zoZOcGfSgi1bs1op5+SA99PmWbvIZiaDOb5VAchi191Ai0/
+	 koHtipH2SnUiPmA/sgOvXdR/7npIme0SK3D6dlU6eLWzj6nki4Maz2fb+LrEQj7mbR
+	 NiBGhmzE1uq3Q==
+Message-ID: <sashiko-outbox-292493@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 10/12] iio: gyro: bmg160: move trigger setup into a
+ helper
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jun Yan" <jerrysteve1101@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261230082334.1664618-11-jerrysteve1101@gmail.com>
+References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
+ <20261230082334.1664618-11-jerrysteve1101@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,55 +61,96 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261229-bradfitz-vop2-endpoint-interface-id-v4-1-6810e8ddb453@danga.com>
+Date: Wed, 30 Dec 2026 08:36:21 +0000
 
-On Tue, Dec 29, 2026 at 05:46:47PM +0000, Brad Fitzpatrick wrote:
-> The reg of an endpoint under a VOP2 video port is the output interface
-> id (ROCKCHIP_VOP2_EP_* from include/dt-bindings/soc/rockchip,vop2.h),
-> not an endpoint index. rockchip_drm_encoder_set_crtc_endpoint_id()
-> parses it to decide which interface mux to program, and id 0 is not a
-> valid interface.
-> 
-> The NanoPi R3S (RK3566) dts ships its HDMI port disabled with no
-> endpoints, so I wired it up myself and got the vp0 endpoint wrong:
-> reg = <0> instead of the interface id. It had passed dtbs_check, but at
-> runtime the interface mux was never programmed and instead I was left
-> debugging a mysterious port mux done timeouts and flip_done warnings
-> that look like a VOP2 timing bug.
-> 
-> I verified dtbs_check still passes on the 130 in-tree arm64 dtbs with
-> a vop2.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] iio: bmg160: bmg160_trigger_probe() splits error cleanup with
+  caller
+--
 
-This does not belong to commit msg. It's obvious that you need to test
-the binding, no need to write it.
+commit c57f802e4b6d7ef4e1e04fe7964282ab4f5187e2
+Author: Jun Yan <jerrysteve1101@gmail.com>
 
-> 
-> Signed-off-by: Brad Fitzpatrick <brad@danga.com>
-> ---
->  .../devicetree/bindings/display/rockchip/rockchip-vop2.yaml | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml
-> index 93da1fb9adc47..21a2b1248232a 100644
-> --- a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml
-> +++ b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.yaml
-> @@ -112,6 +112,19 @@ properties:
->          $ref: /schemas/graph.yaml#/properties/port
->          description: Output endpoint of VP0/1/2/3.
->  
-> +        patternProperties:
-> +          "^endpoint(@[0-9a-f]+)?$":
-> +            $ref: /schemas/graph.yaml#/properties/endpoint
-> +            description: |
-> +              Connection to one of the VOP2 output interfaces. The reg
-> +              value is the interface id, one of the ROCKCHIP_VOP2_EP_*
-> +              defines from dt-bindings/soc/rockchip,vop2.h.
+iio: gyro: bmg160: move trigger setup into a helper
 
-Unfortunately this feels wrong. The endpoing address rather defines
-hardware port on this device side, not the remote.
+This commit extracts the IRQ request and IIO trigger allocation and
+registration from bmg160_core_probe() into a new bmg160_trigger_probe()
+helper and removes the unused irq field from struct bmg160_data.
 
-Best regards,
-Krzysztof
+> diff --git a/drivers/iio/gyro/bmg160_core.c b/drivers/iio/gyro/bmg160_cor=
+e.c
+> index b007f46d3fd62..aa9966a0c946b 100644
+> --- a/drivers/iio/gyro/bmg160_core.c
+> +++ b/drivers/iio/gyro/bmg160_core.c
 
+[ ... ]
+
+> @@ -1062,6 +1061,57 @@ static const struct iio_buffer_setup_ops bmg160_bu=
+ffer_setup_ops =3D {
+>  	.postdisable =3D bmg160_buffer_postdisable,
+>  };
+> =20
+> +static int bmg160_trigger_probe(struct bmg160_data *data, int irq)
+> +{
+
+[ ... ]
+
+> +	data->motion_trig =3D devm_iio_trigger_alloc(dev,
+> +						   "%s-any-motion-dev%d",
+> +						   indio_dev->name,
+> +						   iio_device_id(indio_dev));
+> +	if (!data->motion_trig) {
+> +		data->dready_trig =3D NULL;
+> +		return -ENOMEM;
+> +	}
+> +
+> +	data->dready_trig->ops =3D &bmg160_trigger_ops;
+> +	iio_trigger_set_drvdata(data->dready_trig, indio_dev);
+> +	ret =3D iio_trigger_register(data->dready_trig);
+> +	if (ret) {
+> +		data->dready_trig =3D NULL;
+> +		data->motion_trig =3D NULL;
+> +		return ret;
+> +	}
+> +
+> +	data->motion_trig->ops =3D &bmg160_trigger_ops;
+> +	iio_trigger_set_drvdata(data->motion_trig, indio_dev);
+> +	ret =3D iio_trigger_register(data->motion_trig);
+> +	if (ret) {
+> +		data->motion_trig =3D NULL;
+> +		return ret;
+> +	}
+> +
+> +	return 0;
+> +}
+
+[ ... ]
+
+> +	if (irq > 0) {
+> +		ret =3D bmg160_trigger_probe(data, irq);
+>  		if (ret) {
+> -			data->motion_trig =3D NULL;
+> +			dev_err(dev, "Error probing trigger\n");
+>  			goto err_trigger_unregister;
+>  		}
+>  	}
+
+[Severity: Low]
+Should bmg160_trigger_probe() unregister data->dready_trig itself when
+registering data->motion_trig fails, instead of splitting cleanup with
+bmg160_core_probe()?
+
+Because bmg160_core_probe() jumps to err_trigger_unregister on any
+error, the helper must clear unregistered pointers on earlier failure
+paths.  A future error path that misses this would pass an unregistered
+trigger to iio_trigger_unregister().
+
+Calling iio_trigger_unregister(data->dready_trig) inside
+bmg160_trigger_probe() when motion_trig registration fails would drop
+all four NULL assignments and let bmg160_core_probe() return ret
+directly.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230082334.1664=
+618-1-jerrysteve1101@gmail.com?part=3D10
