@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798628642;
-	b=wd57IQxM/ehj4udPly2G9A8cj+X0rQJgz/tr9Uee3pSff/WAKKHGoGsBIoJ6oscoRonx
-	 ofjowA2NOsguWmf1ic4mFHk2ZVqvNvB45H1GU9/cd4hTT5xCnO4vzbq04/gN0Hs/pyhu2
-	 HNXJFJo4lQZI64xK+hNTVS2qhbhQ1t51uWSeWSNJmaCG3I6vyaLPmfTpFUQeCXT6qa7f5
-	 Wyde9qRo+iVhlQ2lWTWkPNtAVSWQtHOfs91qv+a0KJ8ROEgvj9qjIcgoe2zYNm40B2fOb
-	 kOFn/mQPNF2POrYX5Y+ryBi0TSAZB7m7zEP667xeiTgqrkiAbnaj2dKE71jFIZwZyTg==
+	t=1798628732;
+	b=YDhcbNv6odG33MQQ/vA7pplhGeLa5pvhSd+bkynPgftCs1RirT4kPgKlGNkRfZpga0VT
+	 wAWSj1MSoMfvLlUlJAUqxBgCMKYMjeFUbJL00z7Z1eRLqJSVXz+66zIggfYUMZNwZCv+u
+	 62ca3Yghep9KR4OzKqK2PEy5/NCYixg2bLBmWQn2bGZDDqDxX/Frvi0vy4rKPcsYmt+Re
+	 LQeQl5zIEioYujD7f4WEUaMwMkZImr5LhrRzDPXe12I2eVbbAe++s8J5pTlpXXs1udcgK
+	 rvP3fDO6OKvERPVE2Zb2xqUESVkmg5W21s8SFytciw/cFPqQdDxgJwCEuHuUE24Z8aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798628642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798628732;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=f0c+ALYK+zs/L0fMRUFw2MgmD1trvffbPuo7lZsJpIM=;
-	b=hVRyVC24Sk1xWSBO8JdofyPKX5cIoTl6VV/5SxWZvrR9DhBRly6Lha2bwLfA5HS4CF5I
-	 vycd2UkPpVtM+4svK2EZH0IjKQWsk8Uk5XLARxVIuM7lqyZnza8H9RxdRrUun2DBVcmF8
-	 aOSEuzCpKo8zTpztQJyOCEpS1B+dIHSa673mFVLJORhPS7zbJWfeo99CGtgeX70zwd3PW
-	 ZEurQHQTJqp9GlGXiuBtYfLcnAbepKx0rzEVsE0Nn/Tad+kHmVTpCAGd+wbf+3v4oG+sJ
-	 M0FMRCYHGNzS+B4o2N6ZJM0wmUqq61xxtHR5xJDUxfPzis9/XkxKhAiKbMAo53ooHVw==
+	bh=+V1elU4raqwlNm/dUuSnB2B9vi2f2YInwm26k1t4KPk=;
+	b=YkLHQmUKvr0Km7FAlJM2xUfLM21coNPwPDsihud8m0Yz/2zeFTyPrBEq/+dEUsVFHHHJ
+	 CK+GYZjDJ6L+CKq9+9a8ApFCI6rZqoW5yeI4asDW91H4reTT5lVfq8uRjpy6IUtY5cAZ2
+	 EsTVC6wdVQxjT2lTvXwQ0eSiRtT6g3WjlQTJefAg09+Z/D7qoPx6Ku58UtyYF6pKskuWE
+	 tjkBeBgZJNU8QfUHzSKNjARc8PFscXO0jD7BKiIuX+ay2fOJMLYpb5708i5+vvVoQSlG+
+	 Oet0diQ6oUzoXEEM1MS39rSKdlUSCfkX+Nb8bJ+upK5bNLKdcuLz7BHDdAn+ShMmK2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CP1ZNCSl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLysSygf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F68606A31F;
-	Wed, 30 Dec 2026 11:04:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF03606A31F;
+	Wed, 30 Dec 2026 11:05:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CP1ZNCSl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E965B1F000D9;
-	Wed, 30 Dec 2026 11:04:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLysSygf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 281F51F000D9;
+	Wed, 30 Dec 2026 11:05:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798628642;
-	bh=f0c+ALYK+zs/L0fMRUFw2MgmD1trvffbPuo7lZsJpIM=;
+	s=k20260515; t=1798628731;
+	bh=+V1elU4raqwlNm/dUuSnB2B9vi2f2YInwm26k1t4KPk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CP1ZNCSlUF9EB2eC5tvmMy0tdttzINs88csEsi2+YhTc6cs8PsGl7Hp0BTC5nsrrK
-	 VojfUPdj7Obd/tCuD8JUc7Nu02ElTinDIL/+S6CSPyfcjM/9hrhdmalT7wt847E4ae
-	 6qyfQ12tcR2vUvSVWpPzZbiHeGzwIn58TWBC7xcYJFENUGyMhdP0ibafmAHwG/jIQK
-	 GVXZjBZg32d6aQ5eiffMMgaKvrxBQp8lqZyEmFQONYzrODuw9OZK3TSec82wayK6Ng
-	 zynUVDjbWopapW0FjRFbhUoEtt2DBZEQQgY5gf/RErUwhXuZ8cDYNLKHG9dqA/kfDb
-	 Gjq2Nb5JlU40g==
-Message-ID: <sashiko-outbox-292741@kernel.org>
+	b=VLysSygfUOr5I+eRQ2R5WnRZCSyUc8s64/OHDEOlr/7GhhidU0O4SLvRPUq3luGP3
+	 aX57ooPmJRx27fYzy3JkEW97NOQyr65s8/3rTp9syug4JY1DO3HeSeWZTJ9pGmWcqR
+	 WNFx+fGbSDuqY+RHBzwBD8zmjTFiE3uqBZf1ODv5gFCV4Co+CzzDlou3uix+1wqNjZ
+	 t2xoGLkLR1V/GH6KIv0n+JoQa8XLVSYr3oC/N2m1VVemQQ5yWdY6EndiWN1B4wqiLw
+	 Hr0O31z9umiEWqUGr5DDCyvbEYzbypRUnWmTzMsKUXKI7KTVlL65p30mrcG0Ak9N2y
+	 hjuX8zroP2H6Q==
+Message-ID: <sashiko-outbox-292744@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 14/15] scsi: ufs: dwc-google: enable per-queue MCQ
- IRQs
+Subject: Re: [PATCH 2/3] dt-bindings: PCI: Add Phytium PS PCIe ECAM
+ compatible
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
-Cc: google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230-blazer-ufs-v2-14-e7a333deffb9@linaro.org>
-References: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
- <20261230-blazer-ufs-v2-14-e7a333deffb9@linaro.org>
+To: "Cui Chao" <cuichao1753@phytium.com.cn>
+Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <3172c83cf30478b9a79a879129765906d4105f3f.1798627369.git.cuichao1753@phytium.com.cn>
+References: <cover.1798627369.git.cuichao1753@phytium.com.cn>
+ <3172c83cf30478b9a79a879129765906d4105f3f.1798627369.git.cuichao1753@phytium.com.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,79 +61,105 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 11:04:01 +0000
+Date: Wed, 30 Dec 2026 11:05:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: ufs: dwc-google: cpuhp cleanup skipped after
-  ufshcd_wl_shutdown()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: PCI: invalid pci-host-ecam-generic fallback for
+  shared domains
+- [Medium] dt-bindings: PCI: requiring linux,pci-domain and overriding
+  its uniqueness
+- [Low] dt-bindings: PCI: phytium,ps-pcie-ecam uses generic family name
+  instead of SoC
 --
 
-commit 57c13f7470b729e2bef087fb7beb6a192ebf5311
-Author: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+commit e059d74fbaa90352eebcf51ed1d6074a05c57dfc
+Author: Cui Chao <cuichao1753@phytium.com.cn>
 
-scsi: ufs: dwc-google: enable per-queue MCQ IRQs
+dt-bindings: PCI: Add Phytium PS PCIe ECAM compatible
 
-This commit adds per-queue MCQ completion interrupt support for Tensor G5,
-requesting one interrupt per non-poll hardware queue and using a CPU
-hotplug callback to maintain per-queue IRQ affinity.
+This commit adds the "phytium,ps-pcie-ecam" compatible string with a
+"pci-host-ecam-generic" fallback to the generic PCI host controller binding,
+and requires bus-range and a shareable linux,pci-domain for it.
 
-> diff --git a/drivers/ufs/host/ufs-dwc-google.c b/drivers/ufs/host/ufs-dwc=
--google.c
-> index 0bca8346eb406..bba31304ff62b 100644
-> --- a/drivers/ufs/host/ufs-dwc-google.c
-> +++ b/drivers/ufs/host/ufs-dwc-google.c
+> diff --git a/Documentation/devicetree/bindings/pci/host-generic-pci.yaml =
+b/Documentation/devicetree/bindings/pci/host-generic-pci.yaml
+> index 420d551e9af97..30211d37b8635 100644
+> --- a/Documentation/devicetree/bindings/pci/host-generic-pci.yaml
+> +++ b/Documentation/devicetree/bindings/pci/host-generic-pci.yaml
+> @@ -38,6 +38,15 @@ properties:
+>      description: Depends on the layout of configuration space (CAM vs EC=
+AM
+>        respectively). May also have more specific compatibles.
+>      oneOf:
+> +      - description: |
+> +          Phytium PS PCIe host controller with firmware-initialized
+> +          ECAM configuration space.
+> +
+> +          Multiple PS host bridges may share a PCI domain when their
+> +          bus, ECAM, I/O and memory ranges are disjoint.
+> +        items:
+> +          - const: phytium,ps-pcie-ecam
+
+[Severity: Low]
+Should this compatible name a specific SoC model instead of the generic
+Phytium PS family?  writing-bindings.rst recommends SoC-specific compatibles
+rather than device-family names so future PS-family SoCs with different PCIe
+quirks or errata can be distinguished without breaking the DT ABI.
+
+> +          - const: pci-host-ecam-generic
+
+[Severity: Medium]
+Can a kernel binding via the pci-host-ecam-generic fallback actually probe
+multiple host bridges that share a linux,pci-domain?
+
+pci_host_common_probe() leaves bridge->domain_nr unset, so
+pci_register_host_bridge() calls of_pci_bus_find_domain_nr().  It allocates
+linux,pci-domain exclusively from pci_domain_nr_static_ida, so any second h=
+ost
+bridge sharing that domain fails to probe with -ENOSPC.
+
+Listing pci-host-ecam-generic as a fallback violates the writing-bindings.r=
+st
+rule against fallbacks that cannot operate correctly on a conforming DT.
 
 [ ... ]
 
-> @@ -241,7 +330,17 @@ static int ufs_dwc_google_init(struct ufs_hba *hba)
->  static void ufs_dwc_google_exit(struct ufs_hba *hba)
->  {
->  	struct ufs_dwc_google_host *host =3D ufshcd_get_variant(hba);
-> +	unsigned int i;
-> +
-> +	if (host->cpuhp_registered) {
-> +		cpuhp_state_remove_instance_nocalls(ufs_dwc_google_cpuhp_state,
-> +						    &host->cpuhp_node);
-> +		host->cpuhp_registered =3D false;
-> +		for (i =3D 0; i < host->nr_cq_irqs; i++)
-> +			free_cpumask_var(host->cq_irqs[i].affinity);
-> +	}
+> @@ -121,6 +130,21 @@ required:
 > =20
-> +	ufs_dwc_google_enable_cq_irqs(host, false);
->  	gpiod_set_value_cansleep(host->reset, 1);
->  }
+>  allOf:
+>    - $ref: /schemas/pci/pci-host-bridge.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: phytium,ps-pcie-ecam
+> +    then:
+> +      required:
+> +        - linux,pci-domain
+> +        - bus-range
+> +      properties:
+> +        linux,pci-domain:
+> +          description:
+> +            The fixed PCI domain for this host bridge. Multiple PS host
+> +            bridges may use the same value if their bus ranges do not ov=
+erlap.
 
 [Severity: Medium]
-Can host->cpuhp_node remain on the global CPU hotplug list after devres
-frees host?
+Should a vendor compatible make the optional Linux-specific linux,pci-domain
+property required and override its uniqueness semantics?
 
-During system shutdown or reboot, device_shutdown() runs
-ufshcd_wl_shutdown() on the child SCSI WLUN, which clears hba->is_powered.
-If the platform device is then unbound or the module is unloaded before
-the system halts, ufshcd_hba_exit() skips ufshcd_vops_exit():
+Because the Phytium PS controller uses standard ECAM with no hardware quirk,
+this compatible only encodes a Linux domain-numbering policy, rejects valid
+single-bridge or non-Linux DTs that omit linux,pci-domain, and contradicts =
+the
+common uniqueness contract from pci-host-bridge.yaml.
 
-CPU0 (shutdown)               CPU1 (unbind / rmmod)
-device_shutdown()
-  ufshcd_wl_shutdown()
-    hba->is_powered =3D false
-  device_unlock(...)
-                              __device_release_driver()
-                                ufshcd_remove() -> ufshcd_hba_exit()
-                                  /* !hba->is_powered: skips vops->exit */
-                                devres_release_all()
-                                  kfree(host)  <-- cpuhp_node still linked
-
-A subsequent CPU online transition hits a use-after-free on host and
-host->cq_irqs in ufs_dwc_google_cpu_online(), module unload triggers
-WARN(!hlist_empty(&sp->list)) in __cpuhp_remove_state_cpuslocked(), and
-the affinity cpumasks leak under CONFIG_CPUMASK_OFFSTACK=3Dy.
-
-Registering a devm_add_action_or_reset() callback in
-ufs_dwc_google_init_cq_irq_affinity() to remove host->cpuhp_node and free
-the affinity cpumasks would ensure teardown runs before devres frees host
-regardless of hba->is_powered.
+If shared PCI domains across disjoint host bridges should be supported in D=
+T,
+that belongs in the generic pci-host-bridge binding and OF PCI core rather
+than a vendor-specific conditional.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-blazer-ufs=
--v2-0-e7a333deffb9@linaro.org?part=3D14
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798627369.gi=
+t.cuichao1753@phytium.com.cn?part=3D2
