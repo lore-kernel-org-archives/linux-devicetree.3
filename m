@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798627401;
-	b=1BVvKbvFVWwDSjP7yuh06kvCMmw0DDG3z3EPU8AMqMYDDljGF7Xq4Bhj8tNOKSN4lqq5
-	 6oX0GsSzONHKUArWiXzklz36mg4XVLF5LVsRJXolnl3NvqDwGFjxEGGzzDuY5Gbw9GCOQ
-	 l/bL3sr/oxJheRsuseXkhoJpkx0wEM/RVnMM9mVAFhB8GFI/8oWLjHBEmjcoc30UvYYfT
-	 7LBa5WgKNVjti922dZYQvVEAnhWz7thlnHn/LZgsANKbBVILzPD+nS9eAMlPa91QKWXmF
-	 4gnjKVQXarcePUuWfo77nfKSMAVZhM4HlZn06EmkUOZM6ucZ3ytHNjMWNtttizU1Lww==
+	b=O3SHmw2d0CVFcPodSVG1T6Qi9d6b7ZlVhXjuGm64LJAKv/x7NYPRhiVfsQO/GtNj9K2E
+	 d0lMxWgdRjAh28siMXdzNCZMIfN7GdaVjToJgsKJm6iPbcb/Z6GVy7FjRBI1Nnr+wQ7Uo
+	 5aRS6JUi48rLYZB9VYwD7IxTgHkQOhcRKo2raEbK3RNMBobqvjzRsHtLn7CncLeGFshDO
+	 p2iiz5tkW628Gp8dCpb8PRPkf+KsjfqJqcSyEWBYRYOw05Gr18uzBLKTy/7gmm7rMcqZH
+	 mT6cvCn+f/kPTOO2RkBDaaU9KWpYpWKGiWMkdTGNY297YwGNjCjtlm8C3BYiwmsIYew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798627401;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=6raYZ9ijf5bgjAtsua60xQ+9YK9xtSF0oNxe3Iw/ZfU=;
-	b=RbWLICjiY3E13f1e98O4MZWQ2f8V0h1m2jwHjdDebpd7HGUYdf7+Our5g9EzqoJifOaM
-	 xLjZ9ZGBJG/OmE0BllfjOJ+RcQB+gZdylQYgsvW63v6wYevDQfMLe932xyIQTityURwpJ
-	 I9k6yWAECwrCBm4YQaj1bquvGK8Alb8qtSh1+AhqrQancAjSHPn+QJjg48+bQ/yByBo7D
-	 Ezrzgiv190ptOOkGI5dcSwst19GVdFQF8jFQDaeiJ3GjkUWhsXtvdJ04rRC0QF1d31W1M
-	 GU4CIY1/hXenS3z8UcocQ64Sa+bPcyN0dUGcaUqcu9ib24XgSTS7pTc7XAQSyIZZgPA==
+	bh=Akzm0BW1UKBzpff3HE25BGZyoT3MRLG16r62bD0mfS0=;
+	b=m2+qyTNd/EvJMKEYTu4t//zlHG/eAJGtLkIt4dDEYRmQ1Gu1RFL2AMCWI7MFI9VtQm3L
+	 5o2GffL/pOBNWr5Xt/re8PpKSCft4zyYuqv2ptiV0XsLN7L9UuRL/4liZX4Uh+cANa8bL
+	 Md+X2AUQ9cVySfOVO0i2qzuI+F3cBo7blFejmbsGZqsnT96xiPUbOQvaeCJXcSlIt/v/6
+	 6060iAwsUN5wk1PD4nreA7OmvBicks/9ZOkcrnEcxOwU+oHTakvFk6m4m3uSWtPau4loQ
+	 pW/hRd+3hwrKbUurOC/KF6qlkRCVzG+tE0Jbc90IhSKTB5Y3YwFYYWEmoFC38zyVOKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="wtY/vF5Z";
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QwQiounx;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841DF606A6A6
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 10:43:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 841DF606A6A6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2C5606A692
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 10:43:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F2C5606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wtY/vF5Z
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c521de65d01so945517666b.1
-        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 02:43:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QwQiounx
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5a82078eb6so153398766b.2
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 02:43:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798627399; x=1799232199; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798627400; x=1799232200; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6raYZ9ijf5bgjAtsua60xQ+9YK9xtSF0oNxe3Iw/ZfU=;
-        b=wtY/vF5ZJZSTLzbqnnGg2KcFVrU7uXpMfpd1hu4Eqe5gsvvJYHsXVcnWA9MdKw+swF
-         fmprQopRKT6c9pPUuJEZZn38uCQYULqaO8SKlKMQOkuyQnpBtAkU7iQMOYM8t3vXCaaZ
-         PEbECYd53WYJ20DdjloEs7OUGobh6xQr+88O2DLQLdAf8gGYn2BkBjACPgJ+u6Kk+UVv
-         7JGNqdMmvO8W3izpLEqJPWhMzzenx6A8+uuMogEnvMEOswt8cCAO+aatG3HUlCXXCdot
-         auyIvxa8KwwE/LkPtaDxme/fnt/jpJr2lzK9Oej4owc3mJRD54yzONLYmROvMOm999Yc
-         G1gw==
+        bh=Akzm0BW1UKBzpff3HE25BGZyoT3MRLG16r62bD0mfS0=;
+        b=QwQiounx/kPTtyVMtvmX7SMY8w6N3gLBrg5wfViUCgxlWlVTG+33g0dWpXxbJkIPIU
+         7WNQWaFSJniwi8D2QQRvQf5X5fzHhUrRuAmXm8f6/vo1qgoZm7V7cEAyHVKhaZLPCsk+
+         KUWTyd+A1n0tYSO1gUphSjMZpc4o9An3C09IdGATV2n8NatFMmMrMEIRY65irAjgH29A
+         cD1FdTRC9RYogRj7mM4znqTb/y81hh5PwgDOGU0p9ouFRLD/+cdMEk+ELD6MfU1iRgsO
+         OsBxWz9EK2YBE5ki2vU5YrvrF+3XultbHPhZixTxQvmR9hra5X9UGRW9jDnqvtI624Ih
+         x2Eg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627399; x=1799232199;
+        d=1e100.net; s=20260707; t=1798627400; x=1799232200;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6raYZ9ijf5bgjAtsua60xQ+9YK9xtSF0oNxe3Iw/ZfU=;
-        b=ZzbWZEaNLccsSLYf3lxwPsKDbk2HCbWVC388PRiS3ek2rf3k4SmSe6qGY6LlzGXknQ
-         jfg4cbyreecT8SsqwtqrJzSSb/W6hetqowYC8huBhK6xKTwAU11iiyioUTIJqMvveWXS
-         UEW5y5kGd92hNt2yB1zbCc317AYRSB//Y8MZZ824gjGZMLzRnuzKOZSduko8aQ56ZJJs
-         ooqa2LwHN24egQ+l9+5Yc5PQHeFGVXiVmojeJzGunUM3hIc39jb76sFBL+CBhdAXgIqu
-         BgHrAw51wYXzKs51DpgpEcc4u5RZTiZgD1vVthoynePh3Y5loFXwlJOktttc/mtu7/gS
-         Ourg==
-X-Forwarded-Encrypted: i=1; AL+hErHUqrCTNSshu6v/yhyP3CEUA1hoxpkut/8T0dLAp6upC4aAAUoe0dxRx1mG5nKnONKkNEjcOAd4Nv4W@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6D5I7B1sAgx0WIxc/kndIauVVlIN14K8i2GCWUbNo7ujMJ3oI
-	txKOIsTkS62s6MKjJo9D8Uvese+hGYpxlwu/0z37r0m8blQzXwXerK5s1ytcshIdC0I=
-X-Gm-Gg: AZFdTZchw31xDW264V02aHUdfBS7c+Y5hLufK3NJD/QzuFsPXrS6n2JieaskXAhMCs+
-	JeyyhibET77qtRe3/ds4/75m1QHvulk3Q0GTlCaA6Pc2F89D9fxK8vKqK4DNtE8PDa8Jh/FbSQq
-	wvZ8xkMb2cNbjZv3SUmrKk41PRFenCs26PjPQEWnHCEzXKeISuaZOFV15Pym8dvB43fxOazt+bz
-	WXyVA2tfTdSfWZz0yirIn8GgfDzdbLyMwYAdDGq61R4KLLQ9zddzZALo7yfytCNJUAqFGqaAt8g
-	/f9EhgUtPGB0Y+dSfGnvXxBxHSj26frm/tvg01jBADS+ZqcL/sglnTmMHyLikNP+oXwyggY4wrk
-	d8qYPo+avxpRmS+4EfvsCcJ7NClwcNYxL5t4yH8m9FmON6/FTZQXJvgAVtwjRQIJyFgf0i8gQy6
-	KtXrc7ijl5z4mCVMoZ/LB2iPyCEEkAzdd+l4Ysghfs33fnDeSUpJIbiB8loja3mzamyEkoaD9y2
-	GXuPDU/sBJF1Q6yiGmUHiRyXItk9dVG+3pC54Yuy7uTtmn8lkQs2V8LnIagmz5hInat8e3x3TRa
-	zfgY3D1Iqw/oopZ97jwGPIrpcp0o1wN5IIAHHD3kb/tSLDW1QdGuedv0i7xVzUOg9+34drKDvi1
-	N8GIjie9BKSFUcn5FKBk1j7AQyms0Ba0cW0bt66Y=
-X-Received: by 2002:a17:907:3f09:b0:c55:8a3a:6410 with SMTP id a640c23a62f3a-c59ea804366mr1292126866b.12.1798627398854;
-        Wed, 30 Dec 2026 02:43:18 -0800 (PST)
+        bh=Akzm0BW1UKBzpff3HE25BGZyoT3MRLG16r62bD0mfS0=;
+        b=TRa0OunQwSYige8dh1sN/WkXCvmKQnrHJYTbcyz7f2fmvzZ8SnJfAgkh8+yLLDCcc4
+         FjgBKT+a/j7+529Ex15BLbJv9082ZKrCcxpivHGFryhWrFbWa+ZKflItJG1gqC1xxe/j
+         bWKNpkP5+9TTExPnU5XAFdzP9159K9iXGzZEVc35zsBVlAocQ48xmqlUIzTN2hRGH4jJ
+         C0rH5e+Gek+KHY+oIlD83yGILZNFR7PWcPuNnfrd8eY/A5Hy0cqiss5u/ZWbUF/WLCIW
+         2Mmb3DYetbcLTQahZQSTF7oejjx9m4BJ7yYfRYvkJjbtgYyU/wPnCVlBE/Xqx9qtOhg0
+         fJvg==
+X-Forwarded-Encrypted: i=1; AL+hErGxiA5AIK3tLA2MT/PZFP6MQvkM4UkxZMjoj9lv2ZNEWzIG86NSj5hs0zS4+9ndSZW8N9uKZTHMVq0b@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+0UuMliYhZiardac4kEk4rFmhDlprOKKHpkAaASm4h7fUikLi
+	gcY5nmdtQKKYYBM7/Jao925edp0sSTqe7Bgd/YZjcx2UNy3i+4ZJRlKhRgOjyDwBNjKIbvQpjMx
+	clBIpz9Q=
+X-Gm-Gg: AZFdTZeWI/QxfEq7clq3OjZ3rUf1gWuev4RCaeGWRrp3VPfrOW70mphC7+bh3gM2gnp
+	Zs1KhQODfxgqTEGzRhDPrR4vgLbfKH7GpV9XiUdBhD2frwPyR5Kh5y8up225BSTFcpFBDDyNOqG
+	jkFx7zcXOSf1Q4UYJuAgq+034OEpChpwAfscEAWa6p9vhOBezwTycvH9u9Zl7iPPVu1fT7CD9M7
+	kSSwTqqghYFImixOd2kn1fhfAR77Yt5/2tTCKmwJxJTRPs6ihO4ppAievlA0n/5IOU0Vgveo2aF
+	u891QHV3/tfQ5wr/G4moYHwCVRIg8N07wCanBk1+wsWsExZHMzsHcdhxdR85214vJYAIvEVJ5nC
+	afa4QhOF+KX+TQHOfUsIxX/BWRnn1ViGb5JEwgQXxJdKSfg3u5kBNr6ce9j/ydooO1R31eAj7UG
+	CI1QtrVG/ISRxun+VZGclrDsvov9qIZBPRq0Vs7p2PZ0oT9UNv8HGH4pvvE/tLBFwNqlMuLLLVn
+	K1hRA1MXF4t1Aq83y9qusxd70kPJuhf/1tdp1dm+UUHz4C2ni8D5kSeQ6bZa+9ssg409GrsOdNf
+	E7kKRf8D2TE3mlYrU7tqNOli0VdetkpgK6YoD4UfVOtTQ9a55z0F//hJ6ZvQ/vF5A3Q30/Rx6/C
+	K6INIVovYBzN7zqORK53rMhJqMGqaOuiLpwB6Yi4=
+X-Received: by 2002:a17:907:3f28:b0:c59:6a25:f94 with SMTP id a640c23a62f3a-c59ea7f8814mr1590206566b.13.1798627399834;
+        Wed, 30 Dec 2026 02:43:19 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376ddsm939430466b.55.2026.12.30.02.43.18
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376ddsm939430466b.55.2026.12.30.02.43.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 02:43:18 -0800 (PST)
+        Wed, 30 Dec 2026 02:43:19 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Wed, 30 Dec 2026 10:43:13 +0000
-Subject: [PATCH v2 08/15] scsi: ufs: core: add
- UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT
+Date: Wed, 30 Dec 2026 10:43:15 +0000
+Subject: [PATCH v2 10/15] scsi: ufs: dwc: export CPort connection setup
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-blazer-ufs-v2-8-e7a333deffb9@linaro.org>
+Message-Id: <20261230-blazer-ufs-v2-10-e7a333deffb9@linaro.org>
 References: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
 In-Reply-To: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
@@ -111,314 +111,128 @@ To: Alim Akhtar <alim.akhtar@samsung.com>,
 Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
  google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- Konstantin Vyshetsky <vkon@google.com>
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 
-On some controllers, aborting a command in a submission queue does not
-work while the link is in Auto-Hibern8:
+ufshcd_dwc_connection_setup() is currently static, so external glue
+drivers can only reach it through ufshcd_dwc_link_startup_notify().
+ufshcd_dwc_connection_setup() also hardcodes an invalid host N_DeviceID
+(0) while setting the device's T_PeerDeviceID to 1, the device's own
+N_DeviceID.
 
- * A submission queue cleanup does not complete while the controller
-   idles in Hibern8, so ufshcd_mcq_sq_cleanup() times out.
- * According to the controller vendor's errata, the controller loses the
-   contents of the submission queue runtime registers (SQRTC, SQCTI and
-   SQRTS) in Hibern8 with power gating. It may then not execute the
-   cleanup, or SQRTS may report a wrong result.
+The upcoming Google Tensor G5 UFS glue driver runs the DesignWare UFS
+4.0 host controller with a valid host N_DeviceID (0) and the device's
+T_PeerDeviceID set to the host's ID (0). Without direct access to
+ufshcd_dwc_connection_setup(), that driver would have to duplicate the
+CPort attribute setup.
 
-The controller only enters Auto-Hibern8 without outstanding commands,
-so this affects the abort of a command that the controller has
-completed in the meantime. Disabling Auto-Hibern8 is not enough, as
-that does not bring the link out of Hibern8.
-
-Add UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT, modeled on Konstantin Vyshetsky's
-out-of-tree workaround. With the quirk set, disable Auto-Hibern8 and
-read a local UniPro attribute before stopping a submission queue in
-ufshcd_mcq_sq_cleanup() and ufshcd_mcq_sqe_search() so the controller
-exits Hibern8 to process the UIC command, then re-enable Auto-Hibern8
-once the queue restarts. Propagate link wake-up failures so callers do
-not touch SQ runtime registers while still in Hibern8.
-
-Use hba->ahit_mutex and hba->ahit_disable_depth so nested disablers
-work, sysfs idle-timer updates take effect afterwards, and
-ufshcd_configure_auto_hibern8() cannot re-enable Auto-Hibern8 while an
-abort holds it off. Hold hba->ahit_mutex across disabling the controller
-and waiting for HCE to clear in ufshcd_hba_stop(), setting
-hba->ahit_skip_restore before unlocking so probe-time aborts or an
-in-flight abort finishing across a host reset cannot re-arm
-Auto-Hibern8 before ufshcd_configure_auto_hibern8() clears the flag.
+Export ufshcd_dwc_connection_setup() and parameterize local
+N_DEVICEID_VALID and peer T_PEERDEVICEID. Update the existing caller to
+keep programming the same attributes as before.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
-Cc: Konstantin Vyshetsky <vkon@google.com>
----
- drivers/ufs/core/ufs-mcq.c | 76 ++++++++++++++++++++++++++++++++++++++++++++++
- drivers/ufs/core/ufshcd.c  | 43 ++++++++++++++++++--------
- include/ufs/ufshcd.h       | 32 ++++++++++++++++---
- 3 files changed, 134 insertions(+), 17 deletions(-)
+ drivers/ufs/host/ufshcd-dwc.c | 54 +++++++++++++++++++++++++------------------
+ drivers/ufs/host/ufshcd-dwc.h |  1 +
+ 2 files changed, 32 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/ufs/core/ufs-mcq.c b/drivers/ufs/core/ufs-mcq.c
-index 7b9cf420a6b9..4ab4fd1de9ae 100644
---- a/drivers/ufs/core/ufs-mcq.c
-+++ b/drivers/ufs/core/ufs-mcq.c
-@@ -15,7 +15,11 @@
- #include <linux/delay.h>
- #include <scsi/scsi_cmnd.h>
- #include <linux/bitfield.h>
-+#include <linux/cleanup.h>
-+#include <linux/compiler.h>
- #include <linux/iopoll.h>
-+#include <linux/mutex.h>
-+#include <ufs/unipro.h>
- 
- #define MAX_QUEUE_SUP GENMASK(7, 0)
- #define QCFGPTR GENMASK(23, 16)
-@@ -567,6 +571,64 @@ static enum utp_ocs ufshcd_mcq_poll_ocs(struct ufs_hba *hba,
- 	return lrbp->utr_descriptor_ptr->header.ocs;
+diff --git a/drivers/ufs/host/ufshcd-dwc.c b/drivers/ufs/host/ufshcd-dwc.c
+index fa6ef641e4c1..26c66da3a076 100644
+--- a/drivers/ufs/host/ufshcd-dwc.c
++++ b/drivers/ufs/host/ufshcd-dwc.c
+@@ -125,9 +125,29 @@ static int ufshcd_dwc_link_is_up(struct ufs_hba *hba)
+ 	return 1;
  }
  
-+static void ufshcd_mcq_ah8_enable(struct ufs_hba *hba)
++static int ufshcd_dwc_setup_cport(struct ufs_hba *hba, u8 peer,
++				  u32 dev_id, u32 dev_id_valid, u32 peer_dev_id)
 +{
-+	if (!(hba->quirks & UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT) ||
-+	    !ufshcd_is_auto_hibern8_supported(hba))
-+		return;
++	const struct ufshcd_dme_attr_val attrs[] = {
++		{ UIC_ARG_MIB(T_CONNECTIONSTATE), 0, peer },
++		{ UIC_ARG_MIB(N_DEVICEID), dev_id, peer },
++		{ UIC_ARG_MIB(N_DEVICEID_VALID), dev_id_valid, peer },
++		{ UIC_ARG_MIB(T_PEERDEVICEID), peer_dev_id, peer },
++		{ UIC_ARG_MIB(T_PEERCPORTID), 0, peer },
++		{ UIC_ARG_MIB(T_TRAFFICCLASS), 0, peer },
++		{ UIC_ARG_MIB(T_CPORTFLAGS), 0x6, peer },
++		{ UIC_ARG_MIB(T_CPORTMODE), 1, peer },
++		{ UIC_ARG_MIB(T_CONNECTIONSTATE), 1, peer },
++	};
 +
-+	guard(mutex)(&hba->ahit_mutex);
-+	if (!--hba->ahit_disable_depth) {
-+		bool skip = hba->ahit_skip_restore;
-+
-+		hba->ahit_skip_restore = false;
-+		if (!skip && ufshcd_is_link_active(hba))
-+			ufshcd_writel(hba, READ_ONCE(hba->ahit),
-+				      REG_AUTO_HIBERNATE_IDLE_TIMER);
-+	}
-+}
-+
-+/*
-+ * On affected controllers, aborting a command in a submission queue does not
-+ * work while the link is in Auto-Hibern8. Disable Auto-Hibern8 and bring the
-+ * link out of Hibern8.
-+ */
-+static int ufshcd_mcq_ah8_disable(struct ufs_hba *hba)
-+{
-+	int ret;
-+
-+	if (!(hba->quirks & UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT) ||
-+	    !ufshcd_is_auto_hibern8_supported(hba))
-+		return 0;
-+
-+	scoped_guard(mutex, &hba->ahit_mutex) {
-+		if (!ufshcd_is_link_active(hba))
-+			return -EIO;
-+		if (!hba->ahit_disable_depth++) {
-+			u32 ahit = ufshcd_readl(hba,
-+						REG_AUTO_HIBERNATE_IDLE_TIMER);
-+
-+			hba->ahit_skip_restore =
-+				!FIELD_GET(UFSHCI_AHIBERN8_TIMER_MASK, ahit);
-+			if (!hba->ahit_skip_restore)
-+				ufshcd_writel(hba, 0,
-+					      REG_AUTO_HIBERNATE_IDLE_TIMER);
-+		}
-+	}
-+
-+	/*
-+	 * Disabling Auto-Hibern8 does not bring the link out of Hibern8, but
-+	 * the controller does that to process a UIC command.
-+	 */
-+	ret = ufshcd_dme_get(hba, UIC_ARG_MIB(PA_TACTIVATE), NULL);
-+	if (ret) {
-+		ufshcd_mcq_ah8_enable(hba);
-+		return ret < 0 ? ret : -EIO;
-+	}
-+
-+	return 0;
++	return ufshcd_dwc_dme_set_attrs(hba, attrs, ARRAY_SIZE(attrs));
 +}
 +
  /**
-  * ufshcd_mcq_sq_cleanup - Clean up submission queue resources
-  * associated with the pending command.
-@@ -599,10 +661,15 @@ int ufshcd_mcq_sq_cleanup(struct ufs_hba *hba, int task_tag)
- 
- 	guard(mutex)(&hwq->sq_mutex);
- 
-+	err = ufshcd_mcq_ah8_disable(hba);
-+	if (err)
-+		return err;
-+
- 	/* stop the SQ fetching before working on it */
- 	err = ufshcd_mcq_sq_stop(hba, hwq);
- 	if (err) {
- 		ufshcd_mcq_sq_start(hba, hwq);
-+		ufshcd_mcq_ah8_enable(hba);
- 		return err;
- 	}
- 
-@@ -648,6 +715,8 @@ int ufshcd_mcq_sq_cleanup(struct ufs_hba *hba, int task_tag)
- 	if (ufshcd_mcq_sq_start(hba, hwq))
- 		err = -ETIMEDOUT;
- 
-+	ufshcd_mcq_ah8_enable(hba);
-+
- 	return err;
- }
- 
-@@ -697,6 +766,12 @@ static int ufshcd_mcq_sqe_search(struct ufs_hba *hba,
- 
- 	mutex_lock(&hwq->sq_mutex);
- 
-+	ret = ufshcd_mcq_ah8_disable(hba);
-+	if (ret) {
-+		mutex_unlock(&hwq->sq_mutex);
-+		return ret;
-+	}
-+
- 	ret = ufshcd_mcq_sq_stop(hba, hwq);
- 	if (ret)
- 		goto out;
-@@ -725,6 +800,7 @@ static int ufshcd_mcq_sqe_search(struct ufs_hba *hba,
- out:
- 	if (ufshcd_mcq_sq_start(hba, hwq) && !ret)
- 		ret = -ETIMEDOUT;
-+	ufshcd_mcq_ah8_enable(hba);
- 	mutex_unlock(&hwq->sq_mutex);
- 	return ret;
- }
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index cb4c114ae8b0..6779a5c99295 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -4784,12 +4784,28 @@ int ufshcd_uic_hibern8_exit(struct ufs_hba *hba)
- }
- EXPORT_SYMBOL_GPL(ufshcd_uic_hibern8_exit);
- 
-+static void __ufshcd_configure_auto_hibern8(struct ufs_hba *hba)
-+{
-+	lockdep_assert_held(&hba->ahit_mutex);
-+
-+	if (!ufshcd_is_auto_hibern8_supported(hba))
-+		return;
-+
-+	hba->ahit_skip_restore = false;
-+	if (hba->ahit_disable_depth)
-+		return;
-+
-+	ufshcd_writel(hba, READ_ONCE(hba->ahit),
-+		      REG_AUTO_HIBERNATE_IDLE_TIMER);
-+}
-+
- static void ufshcd_configure_auto_hibern8(struct ufs_hba *hba)
+  * ufshcd_dwc_connection_setup() - configure unipro attributes.
+  * @hba: pointer to drivers private data
++ * @host_id_valid: mark local N_DeviceID valid and set peer T_PeerDeviceID to
++ *                 the host's N_DeviceID (0) instead of the device's (1)
+  *
+  * This function configures both the local side (host) and the peer side
+  * (device) unipro attributes to establish the connection to application/
+@@ -138,31 +158,19 @@ static int ufshcd_dwc_link_is_up(struct ufs_hba *hba)
+  *
+  * Return: 0 on success non-zero value on failure.
+  */
+-static int ufshcd_dwc_connection_setup(struct ufs_hba *hba)
++int ufshcd_dwc_connection_setup(struct ufs_hba *hba, bool host_id_valid)
  {
- 	if (!ufshcd_is_auto_hibern8_supported(hba))
- 		return;
- 
--	ufshcd_writel(hba, hba->ahit, REG_AUTO_HIBERNATE_IDLE_TIMER);
-+	guard(mutex)(&hba->ahit_mutex);
-+	__ufshcd_configure_auto_hibern8(hba);
- }
- 
- void ufshcd_auto_hibern8_update(struct ufs_hba *hba, u32 ahit)
-@@ -4805,16 +4821,14 @@ void ufshcd_auto_hibern8_update(struct ufs_hba *hba, u32 ahit)
- 			return;
- 		ufshcd_hold(hba);
- 		/*
--		 * Serialize with the host driver's AHIT control. Skip the
--		 * register write while the driver has AHIT forced off; the
--		 * driver programs hba->ahit back when it re-enables it.
-+		 * Serialize with core and host-driver AHIT control. Skip the
-+		 * register write while any path has AHIT forced off, as the
-+		 * last disabler programs hba->ahit back when it re-enables it.
- 		 * Mutex is taken here (not across the rpm calls above) so it
--		 * never blocks a resume that the driver's path may need.
-+		 * never blocks a resume that a disabler path may need.
- 		 */
--		mutex_lock(&hba->ahit_mutex);
--		if (!hba->ahit_disable_depth)
--			ufshcd_configure_auto_hibern8(hba);
--		mutex_unlock(&hba->ahit_mutex);
-+		scoped_guard(mutex, &hba->ahit_mutex)
-+			__ufshcd_configure_auto_hibern8(hba);
- 		ufshcd_release(hba);
- 		ufshcd_rpm_put_sync(hba);
- 	}
-@@ -5200,10 +5214,13 @@ void ufshcd_hba_stop(struct ufs_hba *hba)
- 	int err;
- 
- 	ufshcd_disable_irq(hba);
--	ufshcd_writel(hba, CONTROLLER_DISABLE,  REG_CONTROLLER_ENABLE);
--	err = ufshcd_wait_for_register(hba, REG_CONTROLLER_ENABLE,
--					CONTROLLER_ENABLE, CONTROLLER_DISABLE,
--					10, 1);
-+	scoped_guard(mutex, &hba->ahit_mutex) {
-+		ufshcd_writel(hba, CONTROLLER_DISABLE, REG_CONTROLLER_ENABLE);
-+		err = ufshcd_wait_for_register(hba, REG_CONTROLLER_ENABLE,
-+					       CONTROLLER_ENABLE,
-+					       CONTROLLER_DISABLE, 10, 1);
-+		hba->ahit_skip_restore = true;
-+	}
- 	ufshcd_enable_irq(hba);
- 	if (err)
- 		dev_err(hba->dev, "%s: Controller disable failed\n", __func__);
-diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
-index e10f671811cd..2dd315bb00f6 100644
---- a/include/ufs/ufshcd.h
-+++ b/include/ufs/ufshcd.h
-@@ -843,6 +843,16 @@ enum ufshcd_quirks {
- 	 * interruption, so write them with local interrupts disabled.
- 	 */
- 	UFSHCD_QUIRK_AH8_BREAKS_DME			= BIT_ULL(30),
+-	static const struct ufshcd_dme_attr_val setup_attrs[] = {
+-		{ UIC_ARG_MIB(T_CONNECTIONSTATE), 0, DME_LOCAL },
+-		{ UIC_ARG_MIB(N_DEVICEID), 0, DME_LOCAL },
+-		{ UIC_ARG_MIB(N_DEVICEID_VALID), 0, DME_LOCAL },
+-		{ UIC_ARG_MIB(T_PEERDEVICEID), 1, DME_LOCAL },
+-		{ UIC_ARG_MIB(T_PEERCPORTID), 0, DME_LOCAL },
+-		{ UIC_ARG_MIB(T_TRAFFICCLASS), 0, DME_LOCAL },
+-		{ UIC_ARG_MIB(T_CPORTFLAGS), 0x6, DME_LOCAL },
+-		{ UIC_ARG_MIB(T_CPORTMODE), 1, DME_LOCAL },
+-		{ UIC_ARG_MIB(T_CONNECTIONSTATE), 1, DME_LOCAL },
+-		{ UIC_ARG_MIB(T_CONNECTIONSTATE), 0, DME_PEER },
+-		{ UIC_ARG_MIB(N_DEVICEID), 1, DME_PEER },
+-		{ UIC_ARG_MIB(N_DEVICEID_VALID), 1, DME_PEER },
+-		{ UIC_ARG_MIB(T_PEERDEVICEID), 1, DME_PEER },
+-		{ UIC_ARG_MIB(T_PEERCPORTID), 0, DME_PEER },
+-		{ UIC_ARG_MIB(T_TRAFFICCLASS), 0, DME_PEER },
+-		{ UIC_ARG_MIB(T_CPORTFLAGS), 0x6, DME_PEER },
+-		{ UIC_ARG_MIB(T_CPORTMODE), 1, DME_PEER },
+-		{ UIC_ARG_MIB(T_CONNECTIONSTATE), 1, DME_PEER }
+-	};
++	int ret;
 +
-+	/*
-+	 * Aborting a command in a submission queue does not work while the
-+	 * link is in Auto-Hibern8: a submission queue cleanup does not
-+	 * complete while the controller idles in Hibern8, and the submission
-+	 * queue runtime registers (SQRTC, SQCTI, SQRTS) can lose their
-+	 * contents in Hibern8 with power gating. Disable Auto-Hibern8 and
-+	 * bring the link out of Hibern8 while a submission queue is stopped.
-+	 */
-+	UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT		= BIT_ULL(31),
++	ret = ufshcd_dwc_setup_cport(hba, DME_LOCAL,
++				     0, host_id_valid ? 1 : 0, 1);
++	if (ret)
++		return ret;
+ 
+-	return ufshcd_dwc_dme_set_attrs(hba, setup_attrs, ARRAY_SIZE(setup_attrs));
++	return ufshcd_dwc_setup_cport(hba, DME_PEER,
++				      1, 1, host_id_valid ? 0 : 1);
+ }
++EXPORT_SYMBOL_GPL(ufshcd_dwc_connection_setup);
+ 
+ /**
+  * ufshcd_dwc_link_startup_notify() - program clock divider.
+@@ -191,7 +199,7 @@ int ufshcd_dwc_link_startup_notify(struct ufs_hba *hba,
+ 			goto out;
+ 		}
+ 
+-		err = ufshcd_dwc_connection_setup(hba);
++		err = ufshcd_dwc_connection_setup(hba, false);
+ 		if (err)
+ 			dev_err(hba->dev, "Connection setup failed (%d)\n",
+ 									err);
+diff --git a/drivers/ufs/host/ufshcd-dwc.h b/drivers/ufs/host/ufshcd-dwc.h
+index 708206814900..7d45660d051c 100644
+--- a/drivers/ufs/host/ufshcd-dwc.h
++++ b/drivers/ufs/host/ufshcd-dwc.h
+@@ -82,6 +82,7 @@ struct ufs_dwc_phy_pair_data {
+ 	u32 value;
  };
  
- enum ufshcd_caps {
-@@ -1001,6 +1011,11 @@ enum ufshcd_mcq_opr {
-  * @pm_lvl_min: minimum supported power management level.
-  * @pm_op_in_progress: whether or not a PM operation is in progress.
-  * @ahit: value of Auto-Hibernate Idle Timer register.
-+ * @ahit_mutex: serializes AHIT access across core, sysfs, and host drivers.
-+ * @ahit_disable_depth: nesting count of paths that have AHIT forced off.
-+ * @ahit_skip_restore: skip restoring AHIT when the last disabler exits,
-+ *	set when AHIT was disabled in hardware or in ufshcd_hba_stop(), and
-+ *	cleared by __ufshcd_configure_auto_hibern8() or the last disabler.
-  * @outstanding_tasks: Bits representing outstanding task requests
-  * @outstanding_lock: Protects @outstanding_reqs.
-  * @outstanding_reqs: Bits representing outstanding transfer requests
-@@ -1158,14 +1173,23 @@ struct ufs_hba {
- 
- 	/* Auto-Hibernate Idle Timer register value */
- 	u32 ahit;
--	/* Serializes AHIT register access between sysfs and the host driver */
-+	/* Serializes AHIT access across core, sysfs, and host drivers */
- 	struct mutex ahit_mutex;
- 	/*
--	 * Nesting count of host-driver paths that have AHIT forced off.
--	 * Non-zero blocks sysfs AHIT writes; AHIT is reprogrammed only when
--	 * the last disabler drops it back to zero. Guarded by ahit_mutex.
-+	 * Nesting count of paths that have AHIT forced off. Non-zero blocks
-+	 * AHIT writes from sysfs and ufshcd_configure_auto_hibern8(). AHIT is
-+	 * reprogrammed only when the last disabler drops it back to zero.
-+	 * Guarded by ahit_mutex.
- 	 */
- 	int ahit_disable_depth;
-+	/*
-+	 * Set when the first disabler observed AHIT disabled in hardware or
-+	 * when ufshcd_hba_stop() disables the controller, so releasing the
-+	 * last disable does not arm AHIT early. Cleared by
-+	 * __ufshcd_configure_auto_hibern8() or when the last disabler exits.
-+	 * Guarded by ahit_mutex.
-+	 */
-+	bool ahit_skip_restore;
- 
- 	unsigned long outstanding_tasks;
- 	spinlock_t outstanding_lock;
++int ufshcd_dwc_connection_setup(struct ufs_hba *hba, bool host_id_valid);
+ int ufshcd_dwc_link_startup_notify(struct ufs_hba *hba,
+ 					enum ufs_notify_change_status status);
+ int ufshcd_dwc_dme_set_attrs(struct ufs_hba *hba,
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
