@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620104;
-	b=KxQXD5ILd8D7oUj+HpbVV3dhNSFxBooiBZPkMdEuoR0bGxUAcWIym0Xe6E+v3irHTWSK
-	 SN7rKkNhJUibX0w8Uq/60duuwSuA0HSsLsIf65FUtarPcpSt8kGuAOZXs7XYpbetW2yRc
-	 YrOdJQB6LWbR5OvNzJSC85AMH7I/y+XzNn93EQLy1kzVoq0LFCGx5yKskeoxumPR6dUZJ
-	 1ZQoznGpJLnY0Arju93hQL4JeeDEFDWf1kinbtZazzaTouFAvD9cQPfTPQTZdOtT64kkO
-	 RLpHFUFmHh+AUM0dnL/QsYmMt0Park14jaeGBbbVK5NmLPJxoeTe6HNpmKT3kLl0PTA==
+	t=1798620171;
+	b=cN/rglj3OJ/Nv5mRtVkmSzTE2IwpNy7kIR633DncJW3g34fZV0Gx380t489UBplA+6i/
+	 wMYMjFkwydtqnl8L16iXiaFA9CWi5cUC9nCy0cgSIpGJqyic8vn2axdUpxLpT9EBsoWa1
+	 NOD1VyWlyFrc7W8kCMt3jdbQihd7JzPWvtplO1pIpdE/5/ZsEW49zIxBpSEFNDz1FLGXn
+	 11oWGAIieu141u5zGNiK9tKF2DMPNeQNq0BmoEMJj1oHHT+oRsLbt75UCCuMLu2GMBx3z
+	 7TesTtXkpn+jin+H4LuA0Y0m0fANNzSPNpkFSqmp+392ogJT/coBUoW8qo5dcZzoElA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620171;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7RfiCbg4kUAE0MNUrORVzgCbUOaPxWGNEQVoCovpH/U=;
-	b=pB6zrNFtqxiQzLZfPELdEN7Um+Univ4mN2X5U/ubBFTh25B/r+TXWR3beurgTcgn2bWE
-	 piXy19QuP3cKj/fayFxO9LVwWRL/dkQQML3Lp3ecEaQjAPlcxW7udxgu5b63AcAI6Ye9E
-	 Beq1ujRHHicGI9pdQfRe4rMhGnLTSIfwijMlydECKDWAGJseNBbDbkfdSJxm5pHmvOFja
-	 icW9EnGCLWNdV/ILzgkasctkxs0NSZsp8/McwxXVh51dNu4w5qs+vswjtmuw3gNxyxz7z
-	 Lh7geeht5ElgnPYLfv4qKOa8LkaOAADf5wop04wWI/6i/9XrqJUc736Qukbqk4RYsEg==
+	bh=7QPde1f+6u80QokKqpPN9rRMpdRgwoe+18XTrbHeRnc=;
+	b=uyJtZIZn7Ka2Zzo6qFoT65+O0zZsaKvsN+AqM0DqfCkjINoEBE53kYYJxAjdY2ru8kJW
+	 HDUvcYx02OXcSyjXLomcE97R9QgZsZhCERspwMui3msJydhx0OH1UeKbMZGKGToqaOcDr
+	 fdF5Gn2z3e1pvjJ3srvmIZaydPclcxvRs/v7iv3ptYAynYYSLJHAFEFB6nr0bL7SYsc9Z
+	 jYL011wgUw7yJy0fRCVyCTKelRaN9D4YhpOpidHgO3McrvsCYA4S1AUzTuMVZK8kuURdi
+	 3QUui9z4mSAAdHCIkxN0sKZcyD15OYi5ZfR34GgYij6mdX+tkIXOVuk77VgchvL9ZYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMka7ptq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+Epd8Hq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3849E606A682;
-	Wed, 30 Dec 2026 08:41:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A56606A682;
+	Wed, 30 Dec 2026 08:42:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMka7ptq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFF7D1F000D9;
-	Wed, 30 Dec 2026 08:41:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+Epd8Hq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A33E1F000DA;
+	Wed, 30 Dec 2026 08:42:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798620103;
-	bh=7RfiCbg4kUAE0MNUrORVzgCbUOaPxWGNEQVoCovpH/U=;
+	s=k20260515; t=1798620170;
+	bh=7QPde1f+6u80QokKqpPN9rRMpdRgwoe+18XTrbHeRnc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nMka7ptqV0tS6jVBcCaaUR+biYBMGWN9ZDBoEP+tQ5i6W92vLzmt54NK9Bs4eRwn7
-	 ttnuA/zKRITNuEC3Uf/3AyZ/KBn1LKS+S9gM3Ml8kECROl79xFhdblC9axieY2kXdc
-	 0EZaRyLMxdv7UX6e/7ON1VoAiEGk6NPD3rLxb1G6vwWtM1CbEVlzgmT12Q8u68EjcH
-	 baiJHODeiVMaUHKTdFDUEc34UYxJbcBSCIoevXHPy5tOjJShLz8cDg7E6Gp8tn0iJs
-	 zw07QnZcIbHtA9b7JV1SSbgwlW+PQCCRGSL70iODKtgbv5v7ruB7OBJgBBriHE+6Q7
-	 xBkz9BdIgUNWg==
-Date: Wed, 30 Dec 2026 09:41:38 +0100
+	b=m+Epd8HqIaNcLF1qzEWMPDXkcu5dqr8fqiFafDxYar6C5Eq0U5eKHypWsWny6OHgF
+	 Qc91CfDoshonwROnqr4/RynX1zMgq3KAYaHICUlImm06UqTvN5M2w7d6uwZ6dJYorL
+	 aC+3HpgUO4MF+UDjr20lIvnJ2aIzv/txAu4Kzt9dpLVaFjFQVNXwqO1r2pjin9TQhJ
+	 ZQrINgQzFdVdznJZJ4QUT7RsVZQv0zG0k1vkMtkGCK+TbWzyVpkhEAbsq7VOAC/uQn
+	 J794j/QwmFGNhBE6vM/UHQ9S2QEMXoTv0+KFQCUUIM7vgwVhHjhCe2GDiEZIHlgoVZ
+	 eZLD+GKU6tlEQ==
+Date: Wed, 30 Dec 2026 09:42:45 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Cheng Li <cheng.li@amlogic.com>
-Cc: robh@kernel.org, dri-devel@lists.freedesktop.org, conor+dt@kernel.org, 
-	maarten.lankhorst@linux.intel.com, airlied@gmail.com, linux-kernel@vger.kernel.org, 
-	jbrunet@baylibre.com, tzimmermann@suse.de, vkoul@kernel.org, neil.armstrong@linaro.org, 
-	devicetree@vger.kernel.org, linux-phy@lists.infradead.org, mripard@kernel.org, 
-	martin.blumenstingl@googlemail.com, krzk+dt@kernel.org, mani@kernel.org, simona@ffwll.ch, 
-	khilman@baylibre.com, linux-arm-kernel@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org
-Subject: Re: [PATCH v3 3/6] dt-bindings: display: meson-vpu: Add the CVBS DAC
- properties
-Message-ID: <20261230-colorful-crab-of-fury-fef936@quoll>
-References: <20261229-cvbs-community-v3-0-04e920cf14ea@amlogic.com>
- <20261229-cvbs-community-v3-3-04e920cf14ea@amlogic.com>
+To: "H. Nikolaus Schaller" <hns@goldelico.com>
+Cc: Paul Cercueil <paul@crapouillou.net>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, letux-kernel@openphoenux.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: clock: fix indentation of constants
+ for ingenic,jz4780-cgu
+Message-ID: <20261230-hog-of-imminent-camouflage-1790fa@quoll>
+References: <cover.1798553152.git.hns@goldelico.com>
+ <daa62f1765709db5826339c5a4fc431192235aad.1798553152.git.hns@goldelico.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,29 +63,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261229-cvbs-community-v3-3-04e920cf14ea@amlogic.com>
+In-Reply-To: <daa62f1765709db5826339c5a4fc431192235aad.1798553152.git.hns@goldelico.com>
 
+On Tue, Dec 29, 2026 at 03:05:52PM +0100, H. Nikolaus Schaller wrote:
+> https://elixir.bootlin.com/linux/v7.4-rc4/source/include/dt-bindings/clock/ingenic,jz4780-cgu.h
+> 
+> and
+> 
+> https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/include/dt-bindings/clock/ingenic,jz4780-cgu.h?h=v7.4-rc4
 
-On Tue, 29 Dec 2026 08:50:36 +0000, Cheng Li wrote:
-> From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-> 
-> The CVBS DAC converts the digital video signal to the (analog) composite
-> video baseband signal (CVBS). This DAC is part of the HHI registers.
-> Add the phy and phy-names property to describe the relation between the
-> VPU (which outputs the digital signal) and the CVBS DAC.
-> 
-> Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-> Signed-off-by: Cheng Li <cheng.li@amlogic.com>
-> ---
->  .../devicetree/bindings/display/amlogic,meson-vpu.yaml        | 11 +++++++++++
->  1 file changed, 11 insertions(+)
-> 
-
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Please drop external references. Just explain briefly - one sentence, 10
+words - what is being fixed here. Trivial change like this should not
+have 15 lines of text.
 
 Best regards,
 Krzysztof
-
-
-
 
