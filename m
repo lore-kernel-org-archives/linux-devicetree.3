@@ -1,122 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798649569;
-	b=l1fkH1RVgsoKthPhHAbWE3itnCz0fSostAsRKls4gXN42ZZC8HsOXridwunYbB1qo6KP
-	 aTpBI/YqgLcj/Ob+NMCd7L3MUeFDcWbEJ9ZyHU6YldiryrOIAS/IlLRP3JY87Mik8oFvx
-	 gd57wBNTRF0xB/XQixQcWTZsxmN3mZPK2vRAUSoPrfqt7A9VhfimjuS8im2FnOoiBSpZ5
-	 Ya2IAQG8i16+CECvY5wV3kCBRcGe15qaSVNhi2wXNWCe9nnWLuh4WLX1g15IOlv9kUMyI
-	 8alr2h4buynbcMM16WjHg8v8iCoBsxjzSgF5etroXPT72kr5WbKUsnQxXWj1l/PI7Tg==
+	t=1798649572;
+	b=QHA2w2MapRbmwwnm17SooWOXvLqaz1pgxLgHakJkOGvkJ8oD+KWttQhUwKT4t86UAM6G
+	 Kwo0KIFSSX5l10tFWmignxH9nyw6WsuJHWHDOz8W87NGCeWyEguSPWyRwyBO+8NEGaBWh
+	 Q5lzOPe0SlG65AMNxoFwRJzq8XKVs/FnBwIB9dkOXUo1+n4YxRvVNqD+xiCfJJm9AaLRN
+	 AzJFIvhnGuG8kZmys+3rCu9cGjKuCKONwyf4hFpaCb6eERXlfH/CWrX8E6o0IZcPU2hSH
+	 Znq/UYkZ2isbKKrScbn1PfWaYbr48kuFd9v05cdIwki8A7ZiXPSk5CLbzHnD0syVsvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798649569;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=UXX/Bc/bJGuBx9VWYXiyhM0a+e4+OCliYBEUGFx5joE=;
-	b=aSqUqYUei9/iORNTCd8b2a2fo/0D/BYwAA6M/ebAVv2v/3/8afDXYm2uL1fZkphKnO76
-	 pKRVYbOGBEey5pENZocHdsvbZi+IIf1jJ/JX+NH14eOcXaGWxZ9867XyF/HUxAf3tOTT/
-	 WHDL2bpLljeKbNFYk2Kl+DWwZShfvbVNc0Vs745ImUWEcDp8+hp4alCyB6gLgaCFLjNRi
-	 0C1pdvGPVow0MS885B+a6lqS01qHh3rLNQI4kVQTpHZOrObzfUP3xPJz2CLrwSUzPa1bx
-	 8xNMqZ//COZHvYSfBjnU2yTuKSeCi5IxUuLVJN4MwCXdD1RRcUPLyeyMZ8MEJFFTV3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798649572;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6dr7+0UuTS307wg0prnnXHWBYD41FlGOhwlGRB2+i1s=;
+	b=w2vm4IXZfTiRPEr4C3b/+djVSp7ilSJ6Wg3IvX4g+KABGbJkulIj+vNt3ql43VN5MpXu
+	 jjEB3syT9eBgAiQXXmD92Ug8h/zYmYiBQ7Uo5HGxOuid3Xy9/nIc2DtiyTwrzdQg/S6SB
+	 z36QDDUF+wwxgpGnnVyYLQnHiY7zDcwWZfijJuKxik/9uueI4lCUB7c0flS9G6UAaDA3E
+	 3rIUEhJeYQcljkr28Akgpp04bp3TkqzzCSSEzKeVgUvB88SSNtcjCJ2URrm9AUSyRr5ym
+	 KzlvflExvMk7u7dYbSJX8k3a/828FHtZJ6a+k/WpakeoI4UhOIRUgFY8IzigH63fWkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qkr048uc;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Es18W+ke;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVV3JbTa;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B56D5606A683
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 16:52:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B56D5606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 618F2606A686
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 16:52:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 618F2606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qkr048uc;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Es18W+ke
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUGqKPB473864
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 16:52:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=UXX/Bc/bJGuBx9VWYXiyhM0a+e4+OCliYBE
-	UGFx5joE=; b=Qkr048uczpDYbD5WA/fp9QeVQvrXaAoejTccWgQcyycoQnuJAP/
-	PEUYTCXN109H81zm5wB0gg+hzWdnA09iO3LUSvdnwJGIkeM5GJI8wP3kWDZps33/
-	kMBwlHN2tow/OhlAGIFl2m5PKcsuuH9B6KGTBr8meu/cvusgkT9r9cCCz2Io938s
-	Vj8OQfLCZG8sHXFPSgQVvGCCgs0Fj8fg/u2z7GWjzjIlA8T0H7kVkjHwm56C0zpO
-	iUWLwsNCalvhRpu0p9iouKxlyV3OWsZa078omnbKFB5oInjTCfaJLJSQfwCYkgOE
-	bHW4rwWpamxRLpVusNTewRWUvlF2AHiU0Dg==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjevud5a-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 16:52:47 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e18bcbd9d7so5719802b3a.0
-        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 08:52:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVV3JbTa
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso52766425e9.3
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 08:52:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798649567; x=1799254367; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798649570; x=1799254370; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UXX/Bc/bJGuBx9VWYXiyhM0a+e4+OCliYBEUGFx5joE=;
-        b=Es18W+keZwZ9TR/AN+MIswM7Eha+5EES+5+mHB7VaV9pD7Wpeo9U3SHjkkMfNZ2/BY
-         Es7ia6tBe/yapkXOt3Kc7HnQ7MTiALDN4pkLBPGEAQhbCPuJWbJEk0OaTvwrPWloO3qP
-         3viIBUjoWi04X+IpTbjZMPfFjv/ZiWF+TkhksI1iX3nTLZmmuUzc8K3D1YpMnB5tj546
-         Cq3lg+sDlO5UzD6B63cpbRoWy6x5r2BqyIzJ2dB/GMmbUVHZ6ZIOm6+vbspigAYHBrdz
-         LWFWUdZk2/kM053yiIEOrUcqzCOoOrjWrqqzHjGix9JHB/hzAukmBNO6UX2UIwZPwPEE
-         WeSg==
+        bh=6dr7+0UuTS307wg0prnnXHWBYD41FlGOhwlGRB2+i1s=;
+        b=GVV3JbTaa5WR30+xQUoAcQEt3nPrJ+4Gcv5w15+LFNBChH32mSXFFofyFDsle+0JcE
+         3AsSesBqvETvoh5qS3HVmoP+Dt9da7zMJo8OqGjyuCp1QU7ND3oKShQtAXlIxdka8EvB
+         R2AagPUN/3COkqGznUbg81gIUkiu1v++gwBjiIOmcTz8AnoI+2tbM7ichygEgI1rbt52
+         8MvsxjXjkA+/B4VJ3qLE88jj7pYjQMFnhfjL5OV7B798uZ5RD0HXyywjFk42gUPVBWbB
+         uULTnq3qUip3aiVpP8R9ss/Q8GA9W5vKP/eA7MZtsDHqAtQOFPttbMuAaS1Ca2CiYoIC
+         fLjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798649567; x=1799254367;
+        d=1e100.net; s=20260707; t=1798649570; x=1799254370;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UXX/Bc/bJGuBx9VWYXiyhM0a+e4+OCliYBEUGFx5joE=;
-        b=UFmCS/spjoWpIaE/npjVKKTD92txNouS8ltr3k+SCWTvYCxwgALtWxYjU4mN0WbcP6
-         Jcbo3WutBth8dvtKy3Amo/OSeii987kW1f1Afl88t2zXgscbvizgBmnshjSEsnowufun
-         KChosfHRGxDd4S6VJhbnxH7ShVng7BivLX7u26qh/og1IizYopetyiVw0b5VtN9LrGYJ
-         x9uZpGZGDkt9ckjNMi47rcHhnqBixT3KoIQJzFLmWpd8cFVU7mw4u1+knV5t+kJqADft
-         Ysw9wfH+psniqzmIYZaiBryGjd7Bkeu5X08kyGJSkjakmD68+4anO9A4t6CBhwjyLJDS
-         437A==
-X-Gm-Message-State: AB4q+uGWqE1FJ+1XDhHXg1z084nfw5Mz7hao6cmPqBY8Q2TaDCaxGxrF
-	DqobN6Gi9djxFdcc0wQZLAvzbOTCXBqlvd2QBo6MOZzsQAiBc0zhC7+dyhvm5Zx1T9GI8/LyeVv
-	WWl/zTbLNkjX8ic+V3GlOVQeOL5+aSfv2d1CSCqqduXqLOOTO9v8G/zgmsu+DE3gsi9TgiHh3u5
-	7i8g==
-X-Gm-Gg: AZFdTZdLHVoIvJy01iqihZ85sEhOwi/9pFDLAf8eBt9by+6d4PKyAchMA7YyITDeiHp
-	lee8UfcE+0Z6LeUUeNzTzjjreonodrINiCaBk+SOkf3SxsOQ2EGSUdhLpdGJaKXVYXCpyg5P4U6
-	SB/bYy7ogwAP4CBWjeBbEzIS5KslcA1T1SJabrNXtMMTYPkJM3wk0lq8X/wCrHN4f3yiDf+M9+y
-	exHj92Sy/ewtK9wpl8EoJbELObX2EKPk094+n/8/79JPW0Nmijji4SEvnYTf2B2OiAJKMrqE3Ud
-	k7UQhIY6OEsiEuDIchNy1X9BnlVKfjdnaYYNnZP/86QNXdjv/Gri5rZXBDCiXSSSFO9pn8fYE+a
-	qopsuvTMYbIvEIEw4PITpsxmQzNpE3B1f8pbIGDKc2ALv9gBxWhwvk3/cRfIxLxHpVqtdPWZPaG
-	Rbp1mSqCIdEv5gWYsjqM75TwrCzKk5KBcPruEaxFUnRfFHx/b5Je/bjQ7CXJOkFKcziAXrQLOwn
-	ro=
-X-Received: by 2002:a05:6a00:600b:b0:8f2:39ff:820f with SMTP id d2e1a72fcca58-8f274d806e0mr19891865b3a.15.1798649567177;
-        Wed, 30 Dec 2026 08:52:47 -0800 (PST)
-X-Received: by 2002:a05:6a00:600b:b0:8f2:39ff:820f with SMTP id d2e1a72fcca58-8f274d806e0mr19891851b3a.15.1798649566682;
-        Wed, 30 Dec 2026 08:52:46 -0800 (PST)
-Received: from hu-rsargar-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623aa64sm24854615b3a.10.2026.12.30.08.52.41
+        bh=6dr7+0UuTS307wg0prnnXHWBYD41FlGOhwlGRB2+i1s=;
+        b=HPG7+oL25yhwoj3NPF9gm80tzaMd1v1pMkPnM2cQD9qnxYeHDx0qGJTlUPJHV6RSvQ
+         pv4D+f4NaKcu/LayfUU4fyY74YIcOr8pgxeUId95wUZZE56kFryCl/CSk3riNv/GTfip
+         y34RUejRIlisBHYVIt649DRRVwN+ZOxeSkChyt8Jcq/3TNMGTycAw8pARZEtOBw6m1M+
+         xIHYUQq9T4EpRRfEBTqG4LYlAMpyH5ac7eZJ4HmHXEW4YbdwR4NTeuiGap5nUYymmG3B
+         bWL45+6QT7SSXROEZ3CaWyTesgL04mGi4bEzqBCaQhVw21AOn4wpKJ0PD6sGrvpHHWTw
+         pKDw==
+X-Forwarded-Encrypted: i=1; AL+hErFhl1HkMDL1edXJ/tu7fpcx3C/+uswAwmTW/CHzJ4PcxdqG6alTbE8S5KSWmXZ087C1ZpMjXlTL1Ydv@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMQLjd+q1MlawUB49SvYkNRFgfDZwU+de66FbB0KK/F5clN7Zl
+	OdONfdCP5SJJv2cf35+Iqi1sM254l0XtJIR92pP1mFWJ2VjpBEMKr3Mh
+X-Gm-Gg: AZFdTZc9oDAibs3ax8zDQAOTT5VDejx4W4TNqPjeInbGrTRNq3j5V4s7M8eA8snZuhu
+	juytIg4ovLxqxdhezEXOkcWHffx4KC3yRqbzkyESRr5GP3d3bRX3pucoqF6tzjAxyWIDzWmCdfx
+	3xNRumXfOhM7eB8ioNFedkiiqLrL8hbq1I8B5QBxxINvuoKvjTBVxXCzXEKmq1U8R7zGb4hdQI9
+	5tg5N6N28XE0+Z9nvpoP6fHn05bX1hNApDfg0/CabhYSkH19SaZyU30C58dG6QLx2AozH8I7Jrl
+	wJY5ZCPaCyv6Z3M801uOHS7BcRqJ+TSo0c7nFS5I4wNh2ZIOBPidtUAZKvZ+GwM+glV+NL93pee
+	P/PMhNow67Nq0RJq37iLJqGSjj2UvQY7Ikk7v4tJfRnlIcH+hAKn22qyboO3abKetXfd0etVbqQ
+	mUFOtqt8CP07xIKIsxKg4hSYVyyNDby9DXxml9Kgwe/a5kQMKVQ1j2CaUu4rm0wAadOc9z9IXsa
+	BWqgKn3p15VA/+Go2JaVrql3cF/pW+36qDXD1L09ELorDpfEHARHuHqu43mo05Ik1R2GJA6GO17
+	Q9hdnxn1jx+GtnJndBm3X+PW6/CsbMETDveh4ARHjtiv7yerL5ao23BlaC8ChsYQbrFWs2BLe9/
+	GoyZpqA06Tgcd9tq+W3i0CQUWhoRNOWqRdTR3qzsOgdTG2VGt1OJyoN9Y9ctY8gtkIINnDo+/f0
+	Nw3drQbF68ploZ
+X-Received: by 2002:a05:600c:3492:b0:4a2:677:ad8e with SMTP id 5b1f17b1804b1-4bdcf8e56famr428273415e9.34.1798649569630;
+        Wed, 30 Dec 2026 08:52:49 -0800 (PST)
+Received: from bojack.localdomain ([185.2.144.28])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm496283455e9.0.2026.12.30.08.52.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 08:52:46 -0800 (PST)
-From: Ram Sargar <ram.sargar@oss.qualcomm.com>
-To: devicetree@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
-        linux-arm-msm@vger.kernel.org
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Jassi Brar <jassisinghbrar@gmail.com>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>,
-        Komal Bajaj <komal.bajaj@oss.qualcomm.com>, mfd@lists.linux.dev,
-        linux-kernel@vger.kernel.org
-Subject: [PATCH 0/8] Add RTSS IPC Device Tree groundwork for Lemans and Monaco Qualcomm SoCs
-Date: Wed, 30 Dec 2026 22:22:31 +0530
-Message-Id: <20261230165239.3626774-1-ram.sargar@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+        Wed, 30 Dec 2026 08:52:49 -0800 (PST)
+From: Stefano Radaelli <stefano.radaelli21@gmail.com>
+X-Google-Original-From: Stefano Radaelli <stefano.r@variscite.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Cc: pierluigi.p@variscite.com,
+	Stefano Radaelli <stefano.r@variscite.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Joseph Guo <qijian.guo@nxp.com>,
+	Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Josua Mayer <josua@solid-run.com>,
+	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>,
+	Maud Spierings <maudspierings@gocontroll.com>,
+	Benjamin Hahn <B.Hahn@phytec.de>,
+	Mehmet Fide <mehmet.fide@screeningeagle.com>,
+	Markus Niebel <Markus.Niebel@ew.tq-group.com>,
+	Shawn Guo <shawnguo@kernel.org>
+Subject: [PATCH v1 0/3] arm64: dts: Add Variscite DART-MX952 and Sonata support
+Date: Wed, 30 Dec 2026 17:51:46 +0100
+Message-ID: <cover.1798555375.git.stefano.r@variscite.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -127,87 +118,41 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NSBTYWx0ZWRfX/WB/IK0s6jKk
- QGrFKP0hJwuRASRCbcVpSMMgVE8pOldxJ4SsceLwSmHIoIh+IsVyIjtBUmYCTi8SSCa8mkCBvWu
- 0BYqf88mlPT9ekZD6vSTRzW6cujvFIs=
-X-Proofpoint-ORIG-GUID: 4YYMqNn5h87Hr71iF9rUDHWCsPrTnwiZ
-X-Proofpoint-GUID: 4YYMqNn5h87Hr71iF9rUDHWCsPrTnwiZ
-X-Authority-Analysis: v=2.4 cv=d/9gWhjE c=1 sm=1 tr=0 ts=6b3536df cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=SY4-wZqyWy8tLEPKpYEA:9
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NSBTYWx0ZWRfX/S/9UY+FeN5T
- 9PFisVPGEfdZsfKJKpVrZOd7lcj7DQWjDFimuXicZFsm66XLRwjiheYnmlAIVovDL5Dq/gjJGI5
- djCfAo/DANJCm6Gf79zYri6TtPIzlQj7DMr5IUrAxkcYZyiVgnnx4iczfgYNjnQe2Kj6KTXYHUX
- AkrLfV89b+IE19QcmLDpL0+KGiLR/Q45DGKWJiMYm3qMu82XrSUbv8cvbsC0ZVSJ4XSt7BVEGBV
- ZxVFcDUDCoV51RpHT/B6rXzIzMsMQeTyCNBrmrBpoi5gLocJpjCIJ0yIe26KFYycpqCXftOBEtv
- bsytRyJySfYeMqDJvbJ431RJM+i5zvlgCpCoPmU2ruQGPLDfYXucwBWML2ntsO4xAWTt4IhkLgL
- jhb0coCEitlAUHixQy0nDUHIPeMoLGbjHU80NEM060xspnT1gkuIJCSgekF10X1N02dIsV7G+mn
- w3t4LdKsOeD+XAO02iw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_04,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 adultscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0
- priorityscore=1501 phishscore=0 impostorscore=0 clxscore=1011 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300065
 
-This series adds the foundational Device Tree hardware
-descriptions for RTSS IPC support on Qualcomm Lemans and
-Monaco platforms.
+Hi all,
 
-Both platforms provide dedicated inter-processor communication
-hardware resources, including subsystem-specific IPCC instances,
-APSS Shared Memory Interrupt Notification Unit registers, and
-TCSR request/response registers used for milestone communication
-between the HLOS and RTSS subsystems.
+This series adds device tree support for the Variscite DART-MX952 SoM on
+the Sonata carrier board. The common DTSI describes the hardware on the
+SoM, and the Sonata DTS describes the carrier wiring and peripherals.
+The series also adds a Sonata variant for the Cortex-M7.
 
-The series introduces:
+Patch 3 uses the remoteproc binding and driver updates for
+memory-region-names (ebb21cc5d1c0 and 8396089f91fa). Both Sonata DTBs
+build with W=1 on the base below with those prerequisites applied.
 
-  - A Device Tree binding for the Qualcomm APSS Shared
-    Memory Interrupt Notification Unit.
+Thanks for reviewing, and happy New Year!
 
-  - RTSS Cores related IPCC client IDs used to identify
-    communication endpoints within the SoC.
+Stefano Radaelli (3):
+  dt-bindings: arm: fsl: add Variscite DART-MX952 Boards
+  arm64: dts: freescale: Add support for Variscite DART-MX952
+  arm64: dts: imx952-var-dart: Add support for Variscite Sonata board
 
-  - The RTSS IPCC Compute L1 protocol hardware instances
-    (ipcc1-ipcc4) on each platform.
+ .../devicetree/bindings/arm/fsl.yaml          |   6 +
+ arch/arm64/boot/dts/freescale/Makefile        |   3 +
+ .../dts/freescale/imx952-var-dart-m7.dtsi     |  68 +++
+ .../freescale/imx952-var-dart-sonata-m7.dts   |  71 +++
+ .../dts/freescale/imx952-var-dart-sonata.dts  | 467 ++++++++++++++++++
+ .../boot/dts/freescale/imx952-var-dart.dtsi   | 337 +++++++++++++
+ 6 files changed, 952 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/freescale/imx952-var-dart-m7.dtsi
+ create mode 100644 arch/arm64/boot/dts/freescale/imx952-var-dart-sonata-m7.dts
+ create mode 100644 arch/arm64/boot/dts/freescale/imx952-var-dart-sonata.dts
+ create mode 100644 arch/arm64/boot/dts/freescale/imx952-var-dart.dtsi
 
-  - An extended TCSR syscon register range to describe
-    the additional request/response registers.
 
-  - Device Tree nodes describing the APSS Shared Memory
-    Interrupt Notification Unit on both platforms.
-
-These changes extend the SoC-level hardware descriptions
-for inter-processor communication between RTSS and HLOS.
-
-Boot-tested on lemans and monaco hardware with all the
-patches applied, no regressions observed.
-
-The series is limited to Device Tree bindings, hardware
-definitions, and SoC-level descriptions, establishing the
-hardware description for RTSS support in upstream Linux.
-
-Ram Sargar (8):
-  dt-bindings: mfd: Add qcom,apsshm-shared-intu binding
-  dt-bindings: mailbox: qcom-ipcc: Add RTSS client IDs
-  arm64: dts: qcom: lemans: Add ipcc1-ipcc4 mailbox instances
-  arm64: dts: qcom: lemans: Extend TCSR register range
-  arm64: dts: qcom: lemans: Add APSS shared interrupt unit
-  arm64: dts: qcom: monaco: Add ipcc1-ipcc4 mailbox instances
-  arm64: dts: qcom: monaco: Extend TCSR register range
-  arm64: dts: qcom: monaco: Add APSS shared interrupt unit
-
- .../bindings/mfd/qcom,apsshm-shared-intu.yaml | 38 ++++++++++++++++
- arch/arm64/boot/dts/qcom/lemans.dtsi          | 43 ++++++++++++++++++-
- arch/arm64/boot/dts/qcom/monaco.dtsi          | 43 ++++++++++++++++++-
- include/dt-bindings/mailbox/qcom-ipcc.h       |  4 ++
- 4 files changed, 126 insertions(+), 2 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/mfd/qcom,apsshm-shared-intu.yaml
-
+base-commit: bb478272f99552bec6527344074eaa6811bdda1c
+prerequisite-patch-id: 143f641804a1dbce61e7b35f686e07709b133544
+prerequisite-patch-id: 05af0abb0c658f1a502d11505e71c2110d26c414
 -- 
-2.34.1
+2.47.3
 
