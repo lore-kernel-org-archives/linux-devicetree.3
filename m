@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619107;
-	b=Wa7Y9H2+Y4OUeVD/L8AyCVbOG7+dqS1EzZQ/HvneinjlBBlm56noCGv8z1Qx5THBv1EF
-	 o/HI1yJQX1JTHQoZ5Yjdl89hNod+Q4K+uQyUmU0ynf6piigvjdVV+G90TN0y52M0d5OWw
-	 mjxDalkKHf4sSbgArVmUtWDwft5tsfsqgwJhb5YDpr9UwbcTvQrY8tCOKSTd2LPF8lyr+
-	 IVexfw+1GO44NmCGIMQeYIT1kSOMOkgURNZ2C2o3ehTItV7CecGjNv7tuH0e5nlip/jTt
-	 6ChtO8Ysry6qVjxqbmjoQ9FJ56jGRmDrI8IR5WQGPqG8NeIIBT8zNhwhofm1hCG4PUA==
+	t=1798619112;
+	b=x8q0x47jAoZGLUfeu2eL9cn8Fwg2lGsB20Q8jw4aBYZNHxnNQZgySzh8d0x24W1+oUcm
+	 v0VbiWngPxeA/JS74tm7NNLRdtsG4ms4FQwClGSXsSIJbsSNlkZtSGSpHPF3sPthSvxbp
+	 Z924GTL4NDl6PDhuuLbV6wS4nm+YI+XmOhT5gKxrsyRJA1++R/9I4544jwn5Za/WSlFVO
+	 nWaxnVHNIDcD0mpxXVvPKORv/nnvpIfCAygIs1xMjr3LVUYb2xaLo9yH+cX1UT2F6kbq9
+	 OnISegAzOAVFXH98lXxFDWRfpQUKgXSIyoOditZQS4NJHMJz6b7O8U4llY6FxYg74Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619112;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Yoosd5XRKcnNUKvyH50QjLQ+DTO+3XtY+CH9Iy+lrAw=;
-	b=z6Hb1exmcu6yj+rUh71b2YM/CNWbQosqbAeTc/GDGUzgzPAwTjljN6BvxyzI5VngkGR4
-	 N0+Q5iTtubfzwrFlw1LMCKVs+wDCv5SotwvcmN6kiBLlMEP3pjwOKrs0ToRIEMxbTBiM7
-	 WoNq2wSjhOh6G9G1v1d58jdqpclTkmohLSH0NjpHSNpFnjBIWTEhc1Cotx/yk2gXgPl8B
-	 VsiiHLPeNlBht5eQWIeDAggts60CqqSND6garn8weYj2w1p9gfiOnle1J3CjMEoN7yZGx
-	 0pWonJyFIDAGJQ10DSRd47zpFBniqvw2t+wPcEoLpGGi7qbj3wV3fl//NdxHZyakhDQ==
+	bh=AwX3RGlWtO/8zqNVrdBbrPhnGpMOveV9mwrVtN8okfA=;
+	b=AmMosZcIiY0glHEclo1pyado/xKzcsCcx1qMHnuzMWlb+vUyO/UviqttmZjg92aPx1cx
+	 2cPhZj88ITs08ymKMmDWkXD2gATOqnF4Ru1Z8Tpk78Zya3fKAzji3eu658VKExM3QRKHN
+	 EcSmx9xfzraf+eeehL06TaraDL8QyxfSwONAO+Ihtnsy/wDrfnpMYH5a3ts9JHa1Qqav9
+	 SIgRzPv1+9+dOjhQWhg0VOFGOWqVkO7W6hBuMcnpov5EOOEHwnsBKShnlltXlLWVOGaaP
+	 yDUS5OFZQu3DgFD7JleL6NV2YrwUL4yKuOKEoord5dbfplP0TQ7SrVzzoeH1gBd9mmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u4PNmdr7;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="EH97L/68";
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C5D606A687
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 08:25:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3C5D606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927ED606A685
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 08:25:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 927ED606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u4PNmdr7
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f715e64388so42038325ad.0
-        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 00:25:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EH97L/68
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f71330bc20so60115335ad.0
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 00:25:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798619106; x=1799223906; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798619111; x=1799223911; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Yoosd5XRKcnNUKvyH50QjLQ+DTO+3XtY+CH9Iy+lrAw=;
-        b=u4PNmdr7R0h6A/y0T3S5+Z12ibBGClG4QzOJfOynrePGqidaUq7itX0QC1OPKkQ5/9
-         25HuAk4z5JtIAzVca+Cv8BCACcySzLyd6InBuBkfh0Jv2JL7UBcQkMMciZZvLhCP4uZE
-         SRrnvQJb/5KUICCAHNuTzH/8YpDEMizt+Ja1pjPEBPAfYpKl6Y1hBkzYRv8UEy/TMV/1
-         Hb5Vj6s1DnsKr0u/tH8YjKAhPzD7I28ZTQVmIMh35nJt1bpNWmEqWy0ArSHMDTKnUmDc
-         7SZlH7XSgBaT7Tbh837Xw/jme13Iq/8REDo9k7a875gJhyS4P/+MumxTAuLi0xAze8wa
-         AaDw==
+        bh=AwX3RGlWtO/8zqNVrdBbrPhnGpMOveV9mwrVtN8okfA=;
+        b=EH97L/68OmdMcgOcmq8bWpVTEGDrDTInnSjTGTBvCW8ssl3j8tVbQb6yvHMxcti4gW
+         UqBonKDzVzaY2ULdhcKz2bMhnAcE4pqX6kC+EbEf6NZ9Fhkm91aZaT9tsYKNGiTu+T0Q
+         21GIIcbAl+o8irGjYDzjtldMmAyK75bHgYBziX9zq49lEheLvMGwQTYeVrEYaiLPfjuT
+         /MN42bU854vGVk4jI6/HdF3yQ5tbMuWQ/xxqziOQlafMwd2WsYVTSNga27NscvSoKC+B
+         mED6f6pqoB366C4BCMHRLPtC46oR08nuhiveIOaGYJSEG950uAXaeb2AxzieoD5owZbz
+         CYoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798619106; x=1799223906;
+        d=1e100.net; s=20260707; t=1798619111; x=1799223911;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Yoosd5XRKcnNUKvyH50QjLQ+DTO+3XtY+CH9Iy+lrAw=;
-        b=MoOBbgwywrmeZ8DuaE6HPg5v3UtqWCn4hSYjc+i7RXzs7C2KJSn55SejWbKzl+MQr/
-         JWgrpGfPD6PcTKDsBWlqGHM2lQ+j9oxjQgQFSVdMnBSxiD6UpzIf1lxvet2Gsx9sT2Iu
-         LvNRvxPz9nxX5EFIYvWA6VlUR0nAW8w6oUZrlhYOdBZ3AJR3Kjo/4SOuP1xr6fxWlZnu
-         0GDDOKM94T9FD2RJPBPmTg816mP7SicmYZlZaiGSDMF8vIMFt1NLJtCi57xayUjzLuJg
-         +oi0ZUIgu11TMkOfn17g1djLtiXiq3mvLizO0hX0eCnqm4V7EvgBjfhd2Z84ZdXHlxjo
-         OzXQ==
-X-Forwarded-Encrypted: i=1; AL+hErFIcgC8m90kZgxNUiqI8rlnTedx0+p2vVfIVedte13xl8zJWaj3SMO3VyT64GqqhGLzGQcOumNCdEAv@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGBEt0CPTyihqvEGHWc459fWmRzKXSq1yaPUyBWUmLittiRYIK
-	KpXXw54DVeGgLzEcJfzYKiiOIv7f/wraK+qPHK4tGwhUdEm9pYLlA+FN
-X-Gm-Gg: AZFdTZewY67CzA7HiWy06aimqBSRmkgYugGmjwKlwtr+olZD0foyOsPelgUTXI7ngpC
-	PVCr+29hItxIMfiS3zf39zJxZBpNa2c8L1rcLWnp8BttXA4dWBXhC76p89b7MLTcdg1m/noQ4bb
-	hzptBgPMLq/voE28PAiFbxeJWgcVoqF4MKyyylLxFQR9BPyPhhtpoWguDUDCMkemXI/hy6/aKM1
-	WZEASG+9U8eRw1hyHd4kZqVfeyPBM6vCkkI6FXQhHRYIy5doiFfjyJHTyc0APzFgLpNiCw3UOLU
-	00TdUfVW5L71czV6WFZgyO2ywG29qfEZIv7nnnO5xNKccW3srQigro5bkAOFKP7/3EH5P8dtRAG
-	DvN5oeHvb0FgegxJe84uTK+AFc45wM1mPMDsXX5SO4CoUeoL+Ff2/9lWiMKiOq80TG5zXmRns1+
-	l0hPZlgBFTyjb5cYmpi12k9E8NGeDMgQo7Z6OSNfy282EAgCEHUnIjLiOP/t6m87JGPUDVNn1E6
-	BhKdqAMqm56mHHdacJ6O7PKPQSxIQP7hwGC698ZKDRxy8jpACsb7QcOBpufABWuz6fJS7ZOI8sC
-	ZebnZWfGoapDyZL1Y6gq4XJ0lUT+rb+y9zwY0mSkk4EsKNAuGaNJFpJR+XjmsHsNUCJ2LZRuN3H
-	oeD1fqCD91FFmIsDfTPiSEw==
-X-Received: by 2002:a17:902:e5c3:b0:2f7:3c06:465e with SMTP id d9443c01a7336-2f7722eac7amr203251775ad.44.1798619105946;
-        Wed, 30 Dec 2026 00:25:05 -0800 (PST)
+        bh=AwX3RGlWtO/8zqNVrdBbrPhnGpMOveV9mwrVtN8okfA=;
+        b=NeNyAjbiG7LAwKB/+DOrNm2xsfqzizjLBsw96djtIBjQZ8FrRI0Pyd/zW1/LllopuC
+         egrUN36lzGNFQCj0nw6/2TWaifQucXxiKYm5sI2nPJMl1JoxLzsX+Y86/FivLYH8s1Sf
+         9DE/WeodyKqw5rFxAKebkDMn7oKgLLLigEyQcNb6ENpzRDEuBCjca0xvhtsH9z3KHkWN
+         cNj19KlkTtSS4+1nHCmzBaOY4Orh5Nz6ipzOwDVi2iiDby9sV729UQXe30bHeU2PbQza
+         d6vY6BU4xjy//Rh1sM1/u0QDjbkjv3yH5myosM6juNCSaUtK36CPn+521Y/O5D9fH6qb
+         uGCg==
+X-Forwarded-Encrypted: i=1; AL+hErHG5b1B7dqdneusJYv51KjoktG1dd2fsgcQxcqEv5pa4YRw6hl9wIvV4WqYjHBTKSd+VSILDCC3YO1d@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFDW9flCejRnqWUi9UwN611AammZEIpnwwKhyCic84d61Msaoj
+	q5+q2HEaCDitBDTGmAjHPff2EBbnhpNjXcpzlKDefBlticelwItTUKIZ
+X-Gm-Gg: AZFdTZcqzaaHI741A1TVg+vBJoTvRzbwRZ/sMUUlzvxvB+pO3RRNiBq7/vrdzJYWmeH
+	V25VodKYbvrpEtAv2seQrkz3Q1UCkUgfIW+0/eSsF4DUMM/7HrGNDEUYf+Dec8yXkR9jCy1HJud
+	79leqYSDWurSHF3/DhqVl8VrHv/kCGu37nFFvuMI3jSd8LP6l+TLMYEDsrMTItIr8aW3n2B3u1X
+	0nuxdJv7DsnciI9mSDiekhFtScY95CqOV755B6NCO6ZG8yIzt4jUez8M0shBKpJjraJ9Kdjjjsz
+	vbJv3LjpO7++TSwI3Sh0x9/1Gqt+aq2i2BlA5wFOfUXZkyRgo5XsmrOIaIlZ+WGKgI7PUrhPx7H
+	oRQKFgvs/NfRxza0aANQS5+6fBH1UFRx5fJxxPBuX46TlhsHqxP51H4kUmvK/Y2t9Pszq2EKLEM
+	SHeHq7OGU8b/YlbGjKjhGyzYXlhJamnY3G9X5ZvzYEy0oCvT/QAK6vd32/f70EZIupwIaoKAATb
+	gFnt43ifByzySBlR5SGzbh+NV+cYrEs8LMYlDalKla7FsYvS8/cxEXHZATLNdqOBn9gNXqLyVls
+	9jf1Vzf+m7k+76m5pNVc8Q0QqPy9uHkxWy+9R6CqVIYZUOOiBgrkvx/RZIRXi1bFSiZCMfqcqeJ
+	tM3YT4XPsyP3jvL9/KPs1Lg==
+X-Received: by 2002:a17:902:fc85:b0:2ef:cf8a:622f with SMTP id d9443c01a7336-2f7722ff482mr251905865ad.17.1798619110866;
+        Wed, 30 Dec 2026 00:25:10 -0800 (PST)
 Received: from arch.localdomain ([152.175.35.207])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a1a9c691sm213826705ad.28.2026.12.30.00.25.01
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a1a9c691sm213826705ad.28.2026.12.30.00.25.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 00:25:05 -0800 (PST)
+        Wed, 30 Dec 2026 00:25:10 -0800 (PST)
 From: Jun Yan <jerrysteve1101@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>,
 	David Lechner <dlechner@baylibre.com>,
@@ -91,9 +91,9 @@ Cc: linux-iio@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jun Yan <jerrysteve1101@gmail.com>
-Subject: [PATCH 10/12] iio: gyro: bmg160: move trigger setup into a helper
-Date: Wed, 30 Dec 2026 16:23:31 +0800
-Message-ID: <20261230082334.1664618-11-jerrysteve1101@gmail.com>
+Subject: [PATCH 11/12] iio: gyro: bmg160: add INT1/INT2 interrupt pin support
+Date: Wed, 30 Dec 2026 16:23:32 +0800
+Message-ID: <20261230082334.1664618-12-jerrysteve1101@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
 References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
@@ -108,141 +108,227 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The trigger allocation and registration are currently inlined in
-bmg160_core_probe(), while the interrupt setup code is about to grow
-with trigger type parsing, interrupt pin selection and output mode
-configuration.  Move the trigger setup into a dedicated helper to keep
-bmg160_core_probe() focused on device initialization.
+The BMG160 can route its interrupt sources to INT1 or INT2, and boards
+may wire either pin.  The driver only configured and mapped INT1, so a
+board using INT2 would not receive interrupts.
+
+Select the wired pin through interrupt-names, defaulting to INT1, and
+configure and map the matching pin.
 
 Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
 ---
- drivers/iio/gyro/bmg160_core.c | 91 ++++++++++++++++++++--------------
- 1 file changed, 54 insertions(+), 37 deletions(-)
+ drivers/iio/gyro/bmg160_core.c | 127 +++++++++++++++++++++++++++------
+ 1 file changed, 107 insertions(+), 20 deletions(-)
 
 diff --git a/drivers/iio/gyro/bmg160_core.c b/drivers/iio/gyro/bmg160_core.c
-index 4246042606a8..cb2c9393aa46 100644
+index cb2c9393aa46..8686d748b1e4 100644
 --- a/drivers/iio/gyro/bmg160_core.c
 +++ b/drivers/iio/gyro/bmg160_core.c
-@@ -104,7 +104,6 @@ struct bmg160_data {
+@@ -10,6 +10,7 @@
+ #include <linux/slab.h>
+ #include <linux/pm.h>
+ #include <linux/pm_runtime.h>
++#include <linux/property.h>
+ #include <linux/iio/iio.h>
+ #include <linux/iio/sysfs.h>
+ #include <linux/iio/buffer.h>
+@@ -46,10 +47,14 @@
+ #define BMG160_GYRO_RESET_VAL		0xb6
+ 
+ #define BMG160_REG_INT_MAP_0		0x17
+-#define BMG160_INT_MAP_0_BIT_ANY	BIT(1)
++#define BMG160_INT_MAP_0_BIT_INT1_ANY	BIT(1)
+ 
+ #define BMG160_REG_INT_MAP_1		0x18
+-#define BMG160_INT_MAP_1_BIT_NEW_DATA	BIT(0)
++#define BMG160_INT_MAP_1_BIT_INT1_NEW_DATA	BIT(0)
++#define BMG160_INT_MAP_1_BIT_INT2_NEW_DATA	BIT(7)
++
++#define BMG160_REG_INT_MAP_2		0x19
++#define BMG160_INT_MAP_2_BIT_INT2_ANY	BIT(1)
+ 
+ #define BMG160_REG_INT_RST_LATCH	0x21
+ #define BMG160_INT_MODE_LATCH_RESET	0x80
+@@ -60,7 +65,10 @@
+ #define BMG160_DATA_ENABLE_INT		BIT(7)
+ 
+ #define BMG160_REG_INT_EN_1		0x16
+-#define BMG160_INT1_BIT_OD		BIT(1)
++#define BMG160_INT1_LVL			BIT(0)
++#define BMG160_INT1_OD			BIT(1)
++#define BMG160_INT2_LVL			BIT(2)
++#define BMG160_INT2_OD			BIT(3)
+ 
+ #define BMG160_REG_XOUT_L		0x02
+ #define BMG160_AXIS_TO_REG(axis)	(BMG160_REG_XOUT_L + (axis * 2))
+@@ -88,6 +96,16 @@
+ 
+ #define BMG160_AUTO_SUSPEND_DELAY_MS	2000
+ 
++enum bmg160_int_pin {
++	BMG160_PIN_INT1,
++	BMG160_PIN_INT2,
++};
++
++static const char * const bmg160_int_pin_names[] = {
++	[BMG160_PIN_INT1] = "INT1",
++	[BMG160_PIN_INT2] = "INT2",
++};
++
+ struct bmg160_data {
+ 	struct regmap *regmap;
+ 	struct iio_trigger *dready_trig;
+@@ -104,6 +122,7 @@ struct bmg160_data {
  	int slope_thres;
  	bool dready_trigger_on;
  	bool motion_trigger_on;
--	int irq;
++	enum bmg160_int_pin int_pin;
  };
  
  enum bmg160_axis {
-@@ -1059,6 +1058,57 @@ static const struct iio_buffer_setup_ops bmg160_buffer_setup_ops = {
+@@ -292,14 +311,6 @@ static int bmg160_chip_init(struct bmg160_data *data)
+ 	}
+ 	data->slope_thres = val;
+ 
+-	/* Set default interrupt mode */
+-	ret = regmap_clear_bits(data->regmap, BMG160_REG_INT_EN_1,
+-				BMG160_INT1_BIT_OD);
+-	if (ret < 0) {
+-		dev_err(dev, "Error updating bits in reg_int_en_1\n");
+-		return ret;
+-	}
+-
+ 	ret = regmap_write(data->regmap, BMG160_REG_INT_RST_LATCH,
+ 			   BMG160_INT_MODE_LATCH_INT |
+ 			   BMG160_INT_MODE_LATCH_RESET);
+@@ -337,14 +348,21 @@ static int bmg160_setup_any_motion_interrupt(struct bmg160_data *data,
+ 					     bool status)
+ {
+ 	struct device *dev = regmap_get_device(data->regmap);
++	unsigned int reg, mask;
+ 	int ret;
+ 
+-	/* Enable/Disable INT_MAP0 mapping */
+-	ret = regmap_update_bits(data->regmap, BMG160_REG_INT_MAP_0,
+-				 BMG160_INT_MAP_0_BIT_ANY,
+-				 (status ? BMG160_INT_MAP_0_BIT_ANY : 0));
++	if (data->int_pin == BMG160_PIN_INT2) {
++		reg = BMG160_REG_INT_MAP_2;
++		mask = BMG160_INT_MAP_2_BIT_INT2_ANY;
++	} else {
++		reg = BMG160_REG_INT_MAP_0;
++		mask = BMG160_INT_MAP_0_BIT_INT1_ANY;
++	}
++
++	/* Enable/Disable any-motion interrupt mapping */
++	ret = regmap_update_bits(data->regmap, reg, mask, status ? mask : 0);
+ 	if (ret < 0) {
+-		dev_err(dev, "Error updating bits reg_int_map0\n");
++		dev_err(dev, "Error updating any-motion interrupt mapping\n");
+ 		return ret;
+ 	}
+ 
+@@ -401,14 +419,18 @@ static int bmg160_setup_new_data_interrupt(struct bmg160_data *data,
+ 					   bool status)
+ {
+ 	struct device *dev = regmap_get_device(data->regmap);
++	unsigned int mask;
+ 	int ret;
+ 
+-	/* Enable/Disable INT_MAP1 mapping */
++	mask = data->int_pin == BMG160_PIN_INT2 ?
++	       BMG160_INT_MAP_1_BIT_INT2_NEW_DATA :
++	       BMG160_INT_MAP_1_BIT_INT1_NEW_DATA;
++
++	/* Enable/Disable new-data interrupt mapping */
+ 	ret = regmap_update_bits(data->regmap, BMG160_REG_INT_MAP_1,
+-				 BMG160_INT_MAP_1_BIT_NEW_DATA,
+-				 (status ? BMG160_INT_MAP_1_BIT_NEW_DATA : 0));
++				 mask, status ? mask : 0);
+ 	if (ret < 0) {
+-		dev_err(dev, "Error updating bits in reg_int_map1\n");
++		dev_err(dev, "Error updating new-data interrupt mapping\n");
+ 		return ret;
+ 	}
+ 
+@@ -1058,12 +1080,77 @@ static const struct iio_buffer_setup_ops bmg160_buffer_setup_ops = {
  	.postdisable = bmg160_buffer_postdisable,
  };
  
-+static int bmg160_trigger_probe(struct bmg160_data *data, int irq)
++static int bmg160_get_irq(struct device *dev, int irq,
++			  enum bmg160_int_pin *pin)
 +{
-+	struct device *dev = regmap_get_device(data->regmap);
-+	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-+	int ret;
++	int pin_irq;
 +
-+	ret = devm_request_threaded_irq(dev, irq,
-+					bmg160_data_rdy_trig_poll,
-+					bmg160_event_handler,
-+					IRQF_TRIGGER_RISING,
-+					"bmg160_event",
-+					indio_dev);
-+	if (ret)
-+		return ret;
++	*pin = BMG160_PIN_INT1;
 +
-+	data->dready_trig = devm_iio_trigger_alloc(dev,
-+						   "%s-dev%d",
-+						   indio_dev->name,
-+						   iio_device_id(indio_dev));
-+	if (!data->dready_trig)
-+		return -ENOMEM;
++	/*
++	 * Prefer INT1, then INT2.  Without interrupt-names, keep the bus
++	 * IRQ and default to INT1.
++	 */
++	pin_irq = fwnode_irq_get_byname(dev_fwnode(dev), "INT1");
++	if (pin_irq == -EPROBE_DEFER)
++		return pin_irq;
++	if (pin_irq > 0)
++		return pin_irq;
 +
-+	data->motion_trig = devm_iio_trigger_alloc(dev,
-+						   "%s-any-motion-dev%d",
-+						   indio_dev->name,
-+						   iio_device_id(indio_dev));
-+	if (!data->motion_trig) {
-+		data->dready_trig = NULL;
-+		return -ENOMEM;
++	pin_irq = fwnode_irq_get_byname(dev_fwnode(dev), "INT2");
++	if (pin_irq == -EPROBE_DEFER)
++		return pin_irq;
++	if (pin_irq > 0) {
++		*pin = BMG160_PIN_INT2;
++		return pin_irq;
 +	}
 +
-+	data->dready_trig->ops = &bmg160_trigger_ops;
-+	iio_trigger_set_drvdata(data->dready_trig, indio_dev);
-+	ret = iio_trigger_register(data->dready_trig);
-+	if (ret) {
-+		data->dready_trig = NULL;
-+		data->motion_trig = NULL;
-+		return ret;
-+	}
-+
-+	data->motion_trig->ops = &bmg160_trigger_ops;
-+	iio_trigger_set_drvdata(data->motion_trig, indio_dev);
-+	ret = iio_trigger_register(data->motion_trig);
-+	if (ret) {
-+		data->motion_trig = NULL;
-+		return ret;
-+	}
-+
-+	return 0;
++	return irq;
 +}
 +
- int bmg160_core_probe(struct device *dev, struct regmap *regmap, int irq,
- 		      const char *name)
++static int bmg160_config_int_pin(struct bmg160_data *data,
++				 bool irq_active_high, bool irq_open_drain)
++{
++	struct device *dev = regmap_get_device(data->regmap);
++	unsigned int lvl, od, mask, val;
++	int ret;
++
++	dev_dbg(dev, "using interrupt pin %s\n",
++		bmg160_int_pin_names[data->int_pin]);
++
++	if (data->int_pin == BMG160_PIN_INT2) {
++		lvl = BMG160_INT2_LVL;
++		od = BMG160_INT2_OD;
++	} else {
++		lvl = BMG160_INT1_LVL;
++		od = BMG160_INT1_OD;
++	}
++
++	mask = lvl | od;
++	val = (irq_active_high ? lvl : 0) | (irq_open_drain ? od : 0);
++
++	ret = regmap_update_bits(data->regmap, BMG160_REG_INT_EN_1,
++				 mask, val);
++	if (ret < 0)
++		dev_err(dev, "Error updating bits in reg_int_en_1\n");
++
++	return ret;
++}
++
+ static int bmg160_trigger_probe(struct bmg160_data *data, int irq)
  {
-@@ -1073,7 +1123,6 @@ int bmg160_core_probe(struct device *dev, struct regmap *regmap, int irq,
+ 	struct device *dev = regmap_get_device(data->regmap);
+ 	struct iio_dev *indio_dev = dev_get_drvdata(dev);
+ 	int ret;
  
- 	data = iio_priv(indio_dev);
- 	dev_set_drvdata(dev, indio_dev);
--	data->irq = irq;
- 	data->regmap = regmap;
- 
- 	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
-@@ -1098,42 +1147,10 @@ int bmg160_core_probe(struct device *dev, struct regmap *regmap, int irq,
- 	indio_dev->modes = INDIO_DIRECT_MODE;
- 	indio_dev->info = &bmg160_info;
- 
--	if (data->irq > 0) {
--		ret = devm_request_threaded_irq(dev,
--						data->irq,
--						bmg160_data_rdy_trig_poll,
--						bmg160_event_handler,
--						IRQF_TRIGGER_RISING,
--						"bmg160_event",
--						indio_dev);
--		if (ret)
--			return ret;
--
--		data->dready_trig = devm_iio_trigger_alloc(dev,
--							   "%s-dev%d",
--							   indio_dev->name,
--							   iio_device_id(indio_dev));
--		if (!data->dready_trig)
--			return -ENOMEM;
--
--		data->motion_trig = devm_iio_trigger_alloc(dev,
--							  "%s-any-motion-dev%d",
--							  indio_dev->name,
--							  iio_device_id(indio_dev));
--		if (!data->motion_trig)
--			return -ENOMEM;
--
--		data->dready_trig->ops = &bmg160_trigger_ops;
--		iio_trigger_set_drvdata(data->dready_trig, indio_dev);
--		ret = iio_trigger_register(data->dready_trig);
--		if (ret)
--			return ret;
--
--		data->motion_trig->ops = &bmg160_trigger_ops;
--		iio_trigger_set_drvdata(data->motion_trig, indio_dev);
--		ret = iio_trigger_register(data->motion_trig);
-+	if (irq > 0) {
-+		ret = bmg160_trigger_probe(data, irq);
- 		if (ret) {
--			data->motion_trig = NULL;
-+			dev_err(dev, "Error probing trigger\n");
- 			goto err_trigger_unregister;
- 		}
- 	}
++	irq = bmg160_get_irq(dev, irq, &data->int_pin);
++	if (irq < 0)
++		return irq;
++
++	ret = bmg160_config_int_pin(data, true, false);
++	if (ret < 0)
++		return ret;
++
+ 	ret = devm_request_threaded_irq(dev, irq,
+ 					bmg160_data_rdy_trig_poll,
+ 					bmg160_event_handler,
 -- 
 2.56.1
 
