@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656506;
-	b=w0/Hq5+BfSjFbo+pjhBZw9BOsN6Lt3dfb/CbYT9sCts1n3PbodzfQjBTYdZxKSEo1znJ
-	 FDkNPzeNRPGrGd8GWxvXFM863c55qK8AZ/5Akfgq+B0O1vKiP3iXhfAeFtxYQ3JvKV6U0
-	 IZq4hfylcj6S51ricUOldT0Oq7S35Tiho0sY8GF4jeIRSvQp5y8qCtyXEh5oJGFNEt74G
-	 G0fW7veUqD6z3WYLFSgcQ8COWmk/7f/m9rEHuFvy6URifk8jZncKISMVwr97LVKd4gl6I
-	 dI4U5yfkVjQa+rRP6pWffGu2gWjxEVn1cANWF0bzluETMwg5f8ADya3/JTFFud8YXSA==
+	t=1798656808;
+	b=yaaZsYEkKnPzx+SHnn88P2dTT4oJrs2cPNPhB5z/GrKeDBD41vRyRQ6S4jXGJwrFxuZW
+	 TVM/xpWSrsaQFKggZ8CTdUwyvT/iXaxmMg1W1NNV8Zaqh9op4BHyTW4//xulm2Ya93w0X
+	 /1mCjDZGLENliQa5pYo52P22sWulXqo3Yp7nGbuCbqD1YJPUgCtdVfVOh1m+jjZUWsvdA
+	 3Z/dh5sWk5pwqlO1JYb4Bpg0nbfocq4nFE29L7QQom8uRdU92NuXiZTaNIM1PegLNzRQQ
+	 R4douzw/HvM0z1/0NIRbx4SeK7QxAUycdhGqSjhE6WpA64WTLjgyPVJF+7uTNC0Y64A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656506;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/hg52OwByj5V+h9tnJrZHtazBOCoHxRTSYYOn24di74=;
-	b=if3gOC5GU8M0+FLIAHaZLdVgVRdyosbKckOm1ZwlISfNlFxe5kG/OnAxUbfcI35ziVn/
-	 sdt9n+g5Y+Mi3Pzm7u/67bKHLKTl4qWYbGSGx19OTjwD4oAq6FBFIt/L/iJ4uIH9NmbER
-	 hmPyAUxY2uu5ZUR2eMko6j8tm0SADMQTphTLGA0VcAKpMJxjmLHY4AQRAk8rfzgimifE/
-	 YT7y/uXsntxYs5vkgSRbL655FI1fV3uQGN4P5nU1KsYzqqg/oIKqQ0reitBqTfCNCrqIA
-	 jecSFPk9gh83fFEXnzbYiapZUxxRsvM7zNhcAoZnSfkA68FlKrlFqZDqxRlnqjZyJ7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656808;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=KuV2CJ36B36gF6YsKiz2gwotlpuBaJqVTexupjMCfWQ=;
+	b=1EN1ygljGLpQLZx6GT3PAdCOPc9B+P6j6I1sbutmXleRSIlc94nLMLh4dh/zIvrlZPul
+	 5RoU3vV3q9BTatZ21yaQ2zYfE8vXnh8pyZdCQPUxi/HOfxQAufpekEccO/AdKyI9nVA1J
+	 an9Wn7+IgajL0/FnR1aFQ0qzphb//U88WjgUYOz0z2eLcRgyfTna3MG7mzcbMoQTfd7vK
+	 6fMvC2ZWlyIvCxsLlA9FYDpYx5eIVW5/mL6hS2vHGLlHHP3Ohdbl+Kdbfy8hD4BE5tU1f
+	 ytCgQ/9GvuBzNqZx8RAl7esRlmUH0XTt5DDrjLr6TAdU6OXW4KeZLrwLfoisbsLjtsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXaCeKlZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHrC8pJC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA2FC606A31F;
-	Wed, 30 Dec 2026 18:48:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A08606A31F;
+	Wed, 30 Dec 2026 18:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXaCeKlZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7ECF1F000DB;
-	Wed, 30 Dec 2026 18:48:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHrC8pJC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 589861F000DA;
+	Wed, 30 Dec 2026 18:53:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798656505;
-	bh=/hg52OwByj5V+h9tnJrZHtazBOCoHxRTSYYOn24di74=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=SXaCeKlZXye4EYS78Jh/ilS+t4ZJIIc/ctiENPOSrqPw9BTeoBiOtr3+4dfaVjy0P
-	 Ziu8MVE208Ke+D58OImAQsF/0Qp6Mfm2t9VksoCnChIDw6s8/C2vJALPl2epAHfcp0
-	 DkAHOmfAU9mfmzLXye3tt9eVPYZEmOQnhu+4E/+3CMUva3yStUPJ9aZQA4bSyO+ny5
-	 /qyQ+KahPWIkiBWXbqX9ZlJZ2xjf87iUfsc5cgdGFKW8Ye7dQRMATXY9JcgmOCqHrh
-	 TaXyw5PddcbLDP3OueLzHeL3u+gHhuaHy9fRvYuvM+vPLOxoQHxHvdZDMuZ7BvF3J1
-	 f/7Qozz7nsf6w==
-Date: Wed, 30 Dec 2026 18:48:16 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux@analog.com, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Arnd
- Bergmann <arnd@arndb.de>
-Subject: Re: [PATCH v3 9/9] iio: adc: ad7793: add firmware support
-Message-ID: <20261230184816.09802916@jic23-hlaptop>
-In-Reply-To: <20261216-iio-adi-legacy-platdata-v3-9-4c998810324f@analog.com>
-References: <20261216-iio-adi-legacy-platdata-v3-0-4c998810324f@analog.com>
-	<20261216-iio-adi-legacy-platdata-v3-9-4c998810324f@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798656808;
+	bh=KuV2CJ36B36gF6YsKiz2gwotlpuBaJqVTexupjMCfWQ=;
+	h=From:To:Cc:Subject:Date;
+	b=MHrC8pJCoLILQszR/CAYEx//j4E9pkTWMloEB1tnoft/T/yXKEh8niWSXbrpmZeNZ
+	 WzWvqE5KHZtB2nZPctPJYT+ADCjdqrzp7p24GbFmSYYemEoaYsIKjUCppGkFNrTunL
+	 xx35MgG2oeH3ZbAmJ6HcarVBQRjn5A5SUVRpWDtjpXh9+zrGm2iIk249K11M3VSWuN
+	 kcR/J131m8cQy3achzYc98oVFqXh9pwzaxqjbHRKxNdR+FALhVjUjsCQlFFsjUM9F5
+	 gZiVXxqGQlZRPSjwEN0F+m1LoJOanrdM1mTUb0U5oO+RPMMCIlp0y7JpN7ms1hG8o/
+	 XwTezDJHmg2cA==
+From: Pasha Tatashin <tatashin@kernel.org>
+To: akpm@linux-foundation.org,
+	baoquan.he@linux.dev,
+	pratyush@kernel.org,
+	robh@kernel.org,
+	rppt@kernel.org,
+	saravanak@kernel.org,
+	tatashin@kernel.org
+Cc: devicetree@vger.kernel.org,
+	graf@amazon.com,
+	kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	liveupdate@lists.linux.dev
+Subject: [PATCH v2 0/3] kho: fix FDT property access and stale handover data
+Date: Wed, 30 Dec 2026 13:53:22 -0500
+Message-ID: <20261230185325.3308678-1-tatashin@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,36 +66,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 12:01:52 +0000
-Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
+A couple more fixes from working on kho-ro series...
 
-> The driver refuses to probe without platform data, which no one can
-> provide anymore. That means the driver can not be used at all on a
-> modern system.
->=20
-> Get the configuration from firmware properties instead, following the
-> binding:
->=20
-> - The reference is REFIN (REFIN1) if refin-supply is present, REFIN2 if
->   refin2-supply is present, and the internal 1.17 V reference otherwise.
->   Parts without an internal reference need refin-supply.
-> - An external clock on the CLK pin is used if given. A 128 kHz clock
->   is divided by 2 internally.
-> - The input buffer stays enabled (as it is at power-up) unless
->   adi,low-source-impedance is set, and unipolar coding is used unless
->   bipolar is set.
-> - The bias voltage generator and the excitation current sources get
->   their own properties.
->=20
-> Also add an OF match table.
->=20
-> Acked-by: Arnd Bergmann <arnd@arndb.de>
-> Signed-off-by: Nuno S=C3=A1 <nuno.sa@analog.com>
-Looks good to me, so just that spi question on the binding to resolve.
+FDT properties need only be four-byte aligned. With
+CONFIG_UBSAN_ALIGNMENT=y, a regular kexec exposed misaligned 64-bit
+loads in kho_retrieve_subtree(). With reserve_mem=, the same problem
+showed up in memblock. The first two patches use get_unaligned() for
+these reads.
 
-Thanks,
+The last patch fixes a separate issue with successive kexecs. A
+kernel built without kho support can reuse the memory described by
+inherited /chosen properties, then pass those properties to the next
+kernel. Remove the stale properties when copying the device tree,
+even when the current kernel cannot provide a new handover.
 
-Jonathan
+The x86-64 QEMU tests covered kexec with and without reserve_mem=.
+Host tests using libfdt also checked that the outgoing device tree
+drops stale properties with kho both enabled and disabled.
+
+No need to backport these to stable, so no Fixes.
+
+Changes in v2:
+- Patch 3: check IS_ENABLED(CONFIG_KEXEC_HANDOVER) in a separate if
+  statement before checking the handover fields (Mike Rapoport).
+- Collect Chris Down's Reviewed-by and Tested-by tags on all three
+  patches (kept on patch 3 since splitting the if does not change
+  behavior).
+
+v1: https://lore.kernel.org/all/20261224222938.811248-1-tatashin@kernel.org
+
+Pasha Tatashin (3):
+  kho: read 64-bit subtree properties with get_unaligned()
+  mm/memblock: use get_unaligned() for kho memory reservations
+  of: kexec: remove stale kho properties even without kho support
+
+ drivers/of/kexec.c           |  5 +++--
+ kernel/liveupdate/kho_core.c |  6 +++---
+ mm/memblock.c                | 16 ++++++++++------
+ 3 files changed, 16 insertions(+), 11 deletions(-)
+
+
+base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
