@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798625739;
-	b=M8txQiaiugP/+bOeP9yInH1XdfKB5HO7RIfIZ2MVZIEETcmsz+AAv51SMKqwT+IdNZ9r
-	 9VuPEFimzwdCWWDk3P8a11JPrtb/IHNQ0YYdHmPJuSClLk0Dx+c7czCfuE6WRIaa49n75
-	 9QpUZZx4lrQZb3J5DEyKMvdG5wXUk0BLAKVdOOa8bGfclZBt2TUL1MlFGTFVPUWVx7E2B
-	 1Ra87avhxXXruiyTdeUakKrIrw4HS19zF3m7Lq9GNwy9F/C17mo68Mwdej0zwsnEkhqpX
-	 CA8BfU+FrR5ArtP5I+Z3OUCUfggt5+H9N3eKHBQs0FQN+m9aELURFL8pHx0Ctr8TcZw==
+	t=1798625958;
+	b=cxdM/StPqMgItvmA7piStVR0dSu7Ot+QWOd3yTtDh4yllja4rMPXsnvXchNWS5xfQgEi
+	 SdYYh4o6yxc+qxxREZG/Q1uPF7b3XgL53vVByIeWiuzxevFZDnf9umzxgXzFRDSvfymWW
+	 ahxBCTPZXH79IGNv/8IotWgk3cSZjGFqwPN80kunvJZA0WSZSzvPO2sYN9dbbjF7f8Lrc
+	 3GkdOPOsvKimzvY9iaa4Z8Scq4xSBmDiHtVsAp1jarSibnoOTFbVROC5mm9OvAJdbL/az
+	 HWJwqVvGE/DH8OZN9lUblcYOMWTmg3es30OZi19jWmOJ8H4oEw0GdSJPBug+uxbAgGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798625739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798625958;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8ygDJlR8LmKH7Ir4t22m4Jv4SXWPEi4siQpXnsz4Fa8=;
-	b=QbxZE3Q6SYmSXiyKMMMyxE9t9iw8ha6FG4OqqKzdrtj9BS4wjA5Ued7nwZ9FJniJTo10
-	 +KLngvqcsamtVy1owO5W5h65kLto8H1kWVzDQZ4kHIJHRW1t49cU4Ivfm2DOb5/upRNHO
-	 yJHRBvgQ8nW6cI94rtM/olru1up1PefiPK5Jeh0YOLN5H2dst2O7Rc6SCE9O/eXEbycDp
-	 dXAne6XQ5fF9TSPXuhsPwoGWxfZONOApLYB2M9UQOk1rCOmEu6Xt4cmHeKFVWnugiTcgm
-	 v73uVYyoH1WF6dVpCQLEVGDoUzYgdSEc65mh6adYmFNkUfGOcPAUqW8/ngxD7moaCPA==
+	bh=gBQpAndv5PavbPmxnfX/DVFoFxeT5i2bxKViulusxZM=;
+	b=EH9CKUyhyLSrmvzTS9+hq6P27i3X/IsDZisvTtdlbq2wby/q4+0oeZd8G2efTwgZ99dn
+	 X9A618fG20+Z3U6G4uKqiXY1u9eguwVfKYJyLaQveFUhUuyt0jkFrNE6Wb6C0HbU5Diz6
+	 V5TJYnF17wW8KqfRalcwVecaxebEf6UnaImmftzvOl4TTKDXCMChKvSLzOK7sRl/fhAh9
+	 vAIGBISZo704im5uVJqaDSO12Fa/WOzJiLQVzqXxpWHX3iekF1/h+fDcIB/6v1QN3XGkI
+	 6Vh9egLawXRDAF/y8e2Zuu/fFj1JCBzbmP7QzraeF26ctKTUJY4jHG9knPl6ixA9C6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgwoiIEm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZ+kZSri;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ABB5606A698;
-	Wed, 30 Dec 2026 10:15:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 221FB606A31F;
+	Wed, 30 Dec 2026 10:19:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgwoiIEm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1C4A1F000DA;
-	Wed, 30 Dec 2026 10:15:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZ+kZSri
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9221D1F000D9;
+	Wed, 30 Dec 2026 10:19:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798625739;
-	bh=8ygDJlR8LmKH7Ir4t22m4Jv4SXWPEi4siQpXnsz4Fa8=;
+	s=k20260515; t=1798625957;
+	bh=gBQpAndv5PavbPmxnfX/DVFoFxeT5i2bxKViulusxZM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lgwoiIEm+M61RjIvd7kwK6LLXEnYsxHSP60j345wjW/mDKnMk7/7v0BnLknhmABRV
-	 9+BIbWfMxOCrOjQe9+4dTpbQvhqn9YlDv6hJpPaJIopCWQ3nFuXqijXvW49DxviJLw
-	 GmmYHlI3yei9TsW0p38iT5VWl8sG9Xe/HeNISHtiCXMh3DwhPGjlWsrQiUw9NMx578
-	 ZyMaab+beJ1C5cI/e9JOAhIDUmf7eefNSamMm7shJcfmrfoow4L2vJEwLuYNmGQuEN
-	 1QwitO9yYJmEy3+W1sLpvnS3PYCm73BIya65xPg/vKf81Yk4PGsNb3zgbmWLkbskV7
-	 3HTrLfr7liudQ==
-Date: Wed, 30 Dec 2026 11:15:34 +0100
+	b=WZ+kZSriBZQGgE2WH5QF1nZX+mjMx19/1eejXuUsKc4cjxz8uI4aHbuT3H154SUdT
+	 5o1jpwfwB5H33tWSVfr/lzq0QpRW036nrVjQ1V+Gqm7x8exBAabfF2CkeekO8Mr1BO
+	 R9WZQl8LmBgXdTv8PwIxnOmGDCYEUKKy/rk59ySwdhGbjeIzT9y6AmxeytU5rfK2zg
+	 yc40M3fYWG7nTjT4qReRtiULTxh6NU4L4EjuwobI8SEWWekVJdRrQyt4LI6uM5tGAg
+	 tqYmGjR+hnhpeozTYv2o6aKi+rGdvMqwJ7ofduWQxZxXm0DzJVKTgAIiVrV5sC3V2V
+	 8CFTjuggnWnZg==
+Date: Wed, 30 Dec 2026 11:19:13 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Karthik S <karthik.s@oss.qualcomm.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	linux-gpio@vger.kernel.org, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	Linus Walleij <linusw@kernel.org>, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: pinctrl: qcom: add QCS615 LPASS LPI
- pin controller
-Message-ID: <20261230-powerful-logical-cormorant-98efdc@quoll>
-References: <20261230064720.2583405-1-karthik.s@oss.qualcomm.com>
- <20261230064720.2583405-2-karthik.s@oss.qualcomm.com>
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jayant Shekhar <jshekhar@oss.qualcomm.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: display: panel: Add Novatek NT37802
+Message-ID: <20261230-delightful-lemon-bonobo-fd31f7@quoll>
+References: <20261230-jshekhar-nt37802-v3-0-4dd8e67520a8@oss.qualcomm.com>
+ <20261230-jshekhar-nt37802-v3-1-4dd8e67520a8@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,29 +64,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261230064720.2583405-2-karthik.s@oss.qualcomm.com>
+In-Reply-To: <20261230-jshekhar-nt37802-v3-1-4dd8e67520a8@oss.qualcomm.com>
 
+On Wed, Dec 30, 2026 at 12:15:30PM +0530, Jayant Shekhar wrote:
+>    reg:
+>      maxItems: 1
+>      description: DSI virtual channel
+>  
+> +  exvdd-supply: true
 
-On Wed, 30 Dec 2026 12:17:19 +0530, Karthik S wrote:
-> Add bindings for the pin controller in the QCS615 Low Power Audio
-> SubSystem (LPASS) Low Power Island (LPI).
-> 
-> The LPASS LPI TLMM is a dedicated pin controller for audio pins on
-> QCS615 which supports 32 GPIOs (gpio0-gpio31) with functions including
-> i2s1, dmic1, dmic2 and spkr_i2s_mclk_a.
-> 
-> Signed-off-by: Karthik S <karthik.s@oss.qualcomm.com>
-> ---
->  .../qcom,qcs615-lpass-lpi-pinctrl.yaml        | 114 ++++++++++++++++++
->  1 file changed, 114 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/pinctrl/qcom,qcs615-lpass-lpi-pinctrl.yaml
-> 
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+As you explained in v2, EXT_VDD is not a supply, but input pin.
 
 Best regards,
 Krzysztof
-
-
-
 
