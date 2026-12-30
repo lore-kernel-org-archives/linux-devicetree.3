@@ -1,52 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798642663;
-	b=3Insge5ABF4j4HJVwqPnplDLENbn79qlN1fzYCc2IC432M8h5t2gY1doecFwkUslV2Zp
-	 2BFdJJ0znYa/CKZJAQZRO2sPB7qVXgUEbbRsl8N9IEPYgOfghk87y515zpKXuD1f1ZLeM
-	 KwYHDWWhb69dyAP9ZYLO5egUcl5TgRtUIWopxmmyEmN/6U9N56+Tti1gGAH+RJBKFMvZO
-	 1YTB4op4BH+ceaSDd8BVy+BvQ7Bz+nExADQb9p6BY14ERbb9suYAEMubbG3v///nGyOmS
-	 3iQjgMhOAi79oI+tNHKgTuX7GoyYb+mkaspBumx2MVVf4/vQG5rW6E9nO77C+BK6t7g==
+	t=1798643134;
+	b=cELMeZrt9VeJhyq/WmPru2tXaRmGI9EIsHvHZAhRTk/ypZwlkgRLuhlv0WM6wqKLZQUm
+	 JJ4oK0xm45JJa4H+FOb1nrXRBbthcEj8Lq1eZJRxbVyyIyXFoeGNsiF8SU5tkYZgV0/Lk
+	 gGkQMXPDUwuXvZSmWXnNhUd5dBvGunTAmer71iXhtgTqCFIF86ROpTCL0axuk9ZjPNf9D
+	 Zom4jJodhCv9kaRWW6VRdzBvYdjZ4XSDpFXVodmAQ+5AdgJ3IMombzMAyZX4Ue7CcffJd
+	 E0sI3fhoJ2kWWVSLKUPC2FYZxTIOEVWjVW16kt2prX4e8A79sssC3ke0UTvByP7yIUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798642663;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=0/dXJIz0n5/eqE1OO0C3bZ1YARwwcO5BvPa5LoBXId0=;
-	b=A2P3sOzrqdWGf4kvOjBVrDed+PmuTMBZRZOVwqN5txcX94W5QJGuVraiAk6Sfs3U44G/
-	 C0M3+E+mUiVKgDkGkX92/Bx0XVwwhQWHcmyoIUvOoNOvkMQOq3Hwh29Swz0UF8egRVxvu
-	 RDokFY5BFRKE2BkilB00TuWcK5JBOlAZmRcznLVBbCLCcLFSRbce/T+D7v/hlcbgJNk4a
-	 TcWf84Tt5QPXL27fBUksUKC1OvzgqS8XqwAKWFEj5iKm10ocdgUc9lcewXzDiYVr9Inpo
-	 0FU5U/8ZwluY5gHsPe9T0mP8IfDrmcDsjxFLmUyXGboTbjiSNFm4vyHiy3JAe2BXG1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643134;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=t180oPWXgqALC3JceXpRwxH/tu97U/DX0k3LhmeORW8=;
+	b=OuPb5Xco6R56wTCNPLvLfHOwoI4Iebcw1yADx6ZJvtl6QPBlYpj7r7ASyuUO9CR5mu0A
+	 jBKE99dQIWYiQlCzYXB5BVuR7mJDNiZE3Ay6PNVVWMIRKc/54MX+UqZQ/AK6av9iDgrQl
+	 w/4swg5eeOThHs2mTz6JwwZ9L7kKAdnu64Qb7sypoimzD2Nqm8/rB8uhT9XPYHFVSR0/m
+	 PLY6itUpVHY1ynDkwNJ89KjVbISMqjDU8vLU+Z8msgMWMONbJFsDlUWTzuLCyVpAWAcpn
+	 9YLyXPDE1ICek1lndtnh1tSnaeE01JVHtetx9ukTU20c8oByp6Y0783eDiB4NMOt4Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=LWoLt5VD;
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wyxber+k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F18606A683;
-	Wed, 30 Dec 2026 14:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01F18606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2FA6606A31F;
+	Wed, 30 Dec 2026 15:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=LWoLt5VD
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1A75B10CE93;
-	Wed, 30 Dec 2026 15:57:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1798642657;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=0/dXJIz0n5/eqE1OO0C3bZ1YARwwcO5BvPa5LoBXId0=;
-	b=LWoLt5VDDZ1HObYoiTo3VKs16a3OOdL8x0+zl3rCJ/xoEqHrfFlLGcTfcVEc31lkGQR9oO
-	UYtDVRB5zWWNCbmdkyN7dGb4vpS60DkFoiSD2AeWHLLVljjiNx7loXcyV+oZafz347ldw6
-	aYwOllYqmKypmLkbRN0yF6WQMZJTVnRuHitEBBlec7W+8N9o3mL5KdwExb/Fy0OURTLT4G
-	5TfSiFkygoIZehWwBJTgVP+bWeQvW+gyP+GcOXVmTl/HZQfaf4lAnKX/Bc7vSRTNzGG4Yl
-	l/78S2N14SMqABUGfuYPnXe+wOuI7gHV+gKwKJAQFL8CBkvSMxINYMxFDwY1hw==
-Message-ID: <7c5d1290-f651-49a8-afa0-87698cc7286c@nabladev.com>
-Date: Wed, 30 Dec 2026 15:57:35 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wyxber+k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78821F000DA;
+	Wed, 30 Dec 2026 15:05:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798643134;
+	bh=t180oPWXgqALC3JceXpRwxH/tu97U/DX0k3LhmeORW8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Wyxber+kO4hSaB0rDAezQf5ijXraKpbXaK632qAw98FBDlYjv9i/nyTlsUQKtQKff
+	 7gZYAIaRQTQiAZ6XCL5/KMEeB9ZsqVOgQEtEmcDS3pvQ4QnPF9SrI5CLX61ZiLEPYp
+	 VPUFgBOV1DDiL0E+5ehsKdItBADes/aEoRpo8vMeiB2e5yvYp4/hwq1Z7HmrKhSls8
+	 O8t6HxRQDVX44jp2s/bKXP73plwE9kgEuw0zwcYiwpn5U2agRtfo/VcamOE4/Yy5Qj
+	 LkcS9MiI0umHg4lOw0fqmIcLYJECKI+hndnLLJCh+GAibxXJTlz6hOaqI0A+ApuzBw
+	 NgGUPacqJbwRA==
+Message-ID: <sashiko-outbox-292966@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] kho: bump the compatible string for the bootmem
+ rename
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Seke Kazuru" <kazuruuni@gmail.com>, "Mike Rapoport" <rppt@kernel.org>, "Pasha
+ Tatashin" <tatashin@kernel.org>, "Pratyush Yadav" <pratyush@kernel.org>
+Cc: "Rob Herring" <robh@kernel.org>, "Saravana Kannan" <saravanak@kernel.org>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, liveupdate@lists.linux.dev, devicetree@vger.kernel.org, linux-mm@kvack.org, "Chen
+ Pei" <cp0613@linux.alibaba.com>, conor+dt@kernel.org
+In-Reply-To: <20261229150506.1644-2-kazuruuni@gmail.com>
+References: <20261229150506.1644-1-kazuruuni@gmail.com>
+ <20261229150506.1644-2-kazuruuni@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -56,80 +64,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Marek Vasut <marex@nabladev.com>
-Subject: Re: [net-next,PATCH 2/2] enetc: Make eMDIO MDC rate configurable from
- DT
-To: Vladimir Oltean <vladimir.oltean@nxp.com>, Wei Fang <wei.fang@nxp.com>
-Cc: "Frank Li (OSS)" <frank.li@oss.nxp.com>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Clark Wang <xiaoning.wang@nxp.com>,
- Claudiu Manoil <claudiu.manoil@nxp.com>, Conor Dooley <conor+dt@kernel.org>,
- Eric Dumazet <edumazet@kernel.org>, Frank Li <frank.li@nxp.com>,
- Jakub Kicinski <kuba@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
- "UNGLinuxDriver@microchip.com" <UNGLinuxDriver@microchip.com>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
- "imx@lists.linux.dev" <imx@lists.linux.dev>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>
-References: <20261016193344.115518-1-marex@nabladev.com>
- <20261016193344.115518-2-marex@nabladev.com> <atKDNdxl0w65s8yQ@SMW015318>
- <DB9PR04MB933217F7ADCB6223A44DACA7889A2@DB9PR04MB9332.eurprd04.prod.outlook.com>
- <661412ff-3942-4d1c-be6f-1ef6c54620fd@nabladev.com>
- <AS4PR04MB933821150913BDCF35C4827F88982@AS4PR04MB9338.eurprd04.prod.outlook.com>
- <fe920b05-6d89-4dc1-83d3-0664fbc2e00c@nabladev.com>
- <AS4PR04MB93389CB9849950CFD78411DE88672@AS4PR04MB9338.eurprd04.prod.outlook.com>
- <ucqfjqsvvnxp7csa53lsbtxxeti4n53wdrybzuemargqkt556y@amr6rfv5oq4f>
-Content-Language: en-US
-In-Reply-To: <ucqfjqsvvnxp7csa53lsbtxxeti4n53wdrybzuemargqkt556y@amr6rfv5oq4f>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Wed, 30 Dec 2026 15:05:33 +0000
 
-On 10/21/26 5:15 PM, Vladimir Oltean wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] kho: bumping KHO_FDT_COMPATIBLE to kho-v5 breaks v7.4 and x86
+  handovers
+--
 
-Hello everyone,
+commit 1f27673393b9f75ea6e781d9cb78bd71876ac9f0
+Author: Seke Kazuru <kazuruuni@gmail.com>
 
-I apologize for my late reply.
+kho: bump the compatible string for the bootmem rename
 
-> On Tue, Oct 20, 2026 at 10:43:12AM +0300, Wei Fang wrote:
->>>>>> For ENETC device, we already have a 'ref' clock in the enetc node, so
->>>>>> devm_clk_get(dev, NULL) may get the 'ref' clock rather than the system
->>>>>> clock of NETC.
->>>>> Shouldn't the clock be described in the MDIO DT node ?
->>>>
->>>> The enetc_mdio_read_* and enetc_mdio_write_* interfaces are not only
->>>> used by EMDIO devices, the ENETCs and NETC switches also use them.
->>>> NETC switches and ENETCs can access external PHYs or internal PCS/Serdes
->>>> through their own port MDIO registers, instead of through EMDIO devices.
->>>>
->>>> Your first patch only modified the EMDIO binding-doc, not the ENETC and
->>>> switch binding-doc.
->>> So I need to patch also
->>> Documentation/devicetree/bindings/net/dsa/mscc,ocelot.yaml ? Any other
->>> binding document ?
->>>
->>
->> fsl,enetc.yaml and nxp,netc-switch.yaml.
->>
->> However, once again, I don't highly recommend adding a clocks property to
->> the DTS to obtain the MDC source clock frequency. My reasons are as follows:
->>
->> 1. The MDC source clock is the NETC system clock, which is a fixed configuration
->> with a fixed frequency for each SoC, hardcode the rate in driver is simpler.
-> 
-> In the RCW project (https://github.com/nxp-qoriq/rcw), we have for LS1028A:
-> - R_SQPP_0x85bb/rcw_800_sdboot.rcw and R_SQPP_0x85bb/rcw_800_emmcboot.rcw:
->    set CGA_PLL2_RAT=8, giving 800 / 3 = 266.67 MHz.
-> - R_SQPP_0x85bb/rcw_1500_gpu700.rcw: sets CGA_PLL2_RAT=14, giving 1400 / 3 =
->    466.67 MHz.
-> 
-> Apart from these, yes, the other RCWs do set CGA_PLL2_RAT=12, giving 400 MHz.
-> But the statement in general is false.
+This commit bumps KHO_FDT_COMPATIBLE from "kho-v4" to "kho-v5" and updates
+the outdated "kho-v3" comments in include/linux/kho/abi/kexec_handover.h.
 
-I have now submitted a V2 patchset, I hope it is a bit better than this.
+> diff --git a/include/linux/kho/abi/kexec_handover.h b/include/linux/kho/a=
+bi/kexec_handover.h
+> index 2f4fb9c639421..6f12f5037ea5d 100644
+> --- a/include/linux/kho/abi/kexec_handover.h
+> +++ b/include/linux/kho/abi/kexec_handover.h
+[ ... ]
+> @@ -90,7 +90,7 @@
+>   */
+> =20
+>  /* The compatible string for the KHO FDT root node. */
+> -#define KHO_FDT_COMPATIBLE "kho-v4"
+> +#define KHO_FDT_COMPATIBLE "kho-v5"
+> =20
+>  /* The FDT property for the preserved memory map. */
+>  #define KHO_FDT_MEMORY_MAP_PROP_NAME "preserved-memory-map"
+
+[Severity: High]
+Does bumping KHO_FDT_COMPATIBLE to "kho-v5" break kexec handovers between
+v7.4 and v7.5 on all architectures, as well as v7.3 and v7.5 on x86_64?
+
+v7.4 already shipped with commit 8ebd2eb87f50 ("kho: rename KHO scratch to
+KHO bootmem") using "kho-v4", and the KHO FDT layout did not change.
+kho_populate() requires an exact match from fdt_node_check_compatible(), so
+v7.5 rejects valid "kho-v4" FDTs from v7.4 (and vice versa) and skips KHO.
+
+On x86_64, metadata is passed via SETUP_KEXEC_KHO (struct kho_data), whose
+binary layout was unchanged by 8ebd2eb87f50 ("kho: rename KHO scratch to
+KHO bootmem"), so v7.3 <-> v7.5 handovers are also broken by this bump.
+Backporting this via the Fixes tag would similarly break v7.4.0 <-> v7.4.y.
+
+On Device Tree platforms, early_init_dt_check_kho() in drivers/of/fdt.c
+returns early before kho_populate() when "linux,kho-bootmem" (or
+"linux,kho-scratch" on v7.3) is absent, so KHO_FDT_COMPATIBLE is never
+checked on direct v7.3 <-> v7.5 handovers anyway.
+
+Keeping KHO_FDT_COMPATIBLE at "kho-v4" preserves wire-compatible handovers,
+while the stale "kho-v3" comments left by commit 0349ff288705 ("kho: add
+support for linked-block serialization") can simply be updated to "kho-v4".
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229150506.1644=
+-1-kazuruuni@gmail.com?part=3D1
