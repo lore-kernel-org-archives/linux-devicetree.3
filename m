@@ -1,57 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647906;
-	b=TcWcYSPWoscL6NC6gGUAyffOJibqx0jymaRfl7thdUWuZ68E2NvpAnw4nMOsyoGEuodf
-	 d/WWhR0GL716FcSd4T1NWy1/NvG3sssRtg3nJEutE4jwthna+NVGCBy6OTx57TBjmchQy
-	 IV4ZX+avSam0nHkDpdNs9Luw3PIUsVbcdQz9PpZBM8xMemUUIAnsVLYJ5QxTW1vsDp9CK
-	 WDnr3Tq8Y/F5RP6a5eSR8Q0yfSpKvliSdGsxQDJ2axMfEk/CSKCtNhnDXrpjRat0jZCcO
-	 9VyfxzV20BDFbRgXtLI0yDv6shpCz3Y7caKlKL2KedGUlcW2pPs/Lp6poMHf4TnqiaQ==
+	t=1798648777;
+	b=DiO0aCcH00ZV2v5xkEi50DkQyV9c+lWB0FP3qjLlBfCXR90QEvICRGJGqHY9Lxj1Vvh/
+	 igT3BykNboLlC6eo7EVckP/YQ7iAI8NOAJG22n+lELO77cDkv24J5d3bu6fRJ6KQ54NaL
+	 y6osGfmvQ70Y/NFir0TED4iZAXBxA5W5lK8DJOwZzxbWPT0fd5Ce0/0nd2EeS2iciZcU9
+	 htVbm0csnmlI9AUH2uhkVRB9t7ybS7m5FcZcu/RhKWlLqvrItEy20I3+Ti42UWDdfj64Q
+	 QhryTxqlJdLerro0aZePGHrDK6l2avTu0KxTnNMPXn4YNmZPjplw8FSs1P7XEcXO1+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647906;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=I/Giw2GN5OGAcK0HjIO5BoledEsgaWYZY60TuhdV6HU=;
-	b=Cbhz5yLM+tLcq+blSYxlX06GmRV0qO1/bS87Fu6l6qIqctBLRjMDIU1nGRpxd/4SdEtg
-	 C1fNsUtpNHd4rymcORJQfuuHppHC6YxR9VqnyG6x4lu+eMpRfGkcMjngKrMbcY+S2uL/S
-	 bb36kXw7elYRWOLWEKvNEQ++YSWDfglSPHuvuKWZRK2JQlwOSirwltyrt9UXoJEhXlo2F
-	 cSMMUf9HXLVT6k4GUjBBOrFERcM1dcdUVVA7XdFvGWfh9zkxaVyb/EHa/4mIBt5janu6e
-	 m/CtiA4FhUTq17llilszBriLam11X7bnj9rBYbKZV3WJPWa4dtYFkIxr0PnbpglDVMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648777;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=A5UNmocZfKP/fcT4sqXTX42qkzu9iqwMzpeQ3WWk71E=;
+	b=QQvawrJPltlBrU7JUmqWG1dJbq3VEgqg94ln8u0pjOrggYmUcacqcAjV4vnxX3NIOi9D
+	 JcfeogRQyhtQ2hB7DlJVg7X9BqKj54lo3AjuUHPwE2/W1b65rbtE9WMHDrPE16YpYEmho
+	 ofEy58BBw21lYdRojppGIu5XoMyKMc9MUVDGG6iLv1swWDLcRlog3t6DwBVsAHw6Xm5/J
+	 gusFOnSW6t7k3BPONu16wjkCEJlkOH/CbIdoUNEYuE/bXGV129eTCkU3IUAzl0Y6aCIDV
+	 CYIGMXRPOdgP7FR2CgEyHISbMIBWRd0vpAUUfTDee/d7AzhpgR3TrTJhpY9H0wAS5kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9c5BzHf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=c0r3201t;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA83606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 16:25:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D84606A31F;
+	Wed, 30 Dec 2026 16:39:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44D84606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9c5BzHf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95ABB1F000D9;
-	Wed, 30 Dec 2026 16:25:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798647905;
-	bh=I/Giw2GN5OGAcK0HjIO5BoledEsgaWYZY60TuhdV6HU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R9c5BzHficFPVc3gBOA55BsRaq0aY1PjM2k8rKaDiTLOqc6pM/sA1l/eNSzxtQdLF
-	 QUwfVGNYK7bqlMkYzoyJX4DHvZFWKw4FjXT5nMPWsBtCMn9l4hlfi7A2VRJOEJVxhG
-	 KUPKuGNzXLFRQ00TZ7BR+9W1GM0h9UHc1BhpiWkaPcmlPVM1OZDFY5ubIi0dG5C6J2
-	 Dl7V8IS3DfDL4MtkvhtxrTeD125rKNoTwe/24pVseVJ9N7bgOsfaLLYV/Cu7MXreF1
-	 AFAoMKQI+KJ+dC+murRfL9JdpodoJdN60DRMco9iNgwPplMGtAhZ083WgsbybFbyI8
-	 zzN+yZ7RPRs8g==
-Message-ID: <sashiko-outbox-293063@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/3] dt-bindings: display: vop2: require the output
- interface id in port endpoints
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Brad Fitzpatrick" <brad@danga.com>, devicetree@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230-bradfitz-vop2-endpoint-interface-id-v5-1-b5e00755bbb9@danga.com>
-References: <20261230-bradfitz-vop2-endpoint-interface-id-v5-0-b5e00755bbb9@danga.com>
- <20261230-bradfitz-vop2-endpoint-interface-id-v5-1-b5e00755bbb9@danga.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=c0r3201t
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6021010C6BA;
+	Wed, 30 Dec 2026 17:39:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1798648771;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=A5UNmocZfKP/fcT4sqXTX42qkzu9iqwMzpeQ3WWk71E=;
+	b=c0r3201t1OPdWPC+peTu1YjTvhkgzIlSiJZCL6anJTl8ZKENDF3CePufmPx8jv7IcQaYhD
+	hMgofI9qXqYqrANx2PlrZ7z0WEcz8PlfA2khWTNZ5cAjNDbl1otGrWT4P3SaAKzNp1AzBS
+	Nj3LTqAgmH+BofSkZEJ5IMT4vmaXFq/iheeAFVOLd/ewouYrZ/5tYVEDPCLV/qu+EpDt2D
+	tMHbNi+m1J9VWgWQBKPolj8zSWwbCfX3+68JbBZqBqsLCY5VfyWCURxXk2YYJqB/fdnBDP
+	zS0wkIcpWf0/mO293Shun0onHx5R+ejrQdGp7pNs33zdk5rlH2QemWNCOvwN7A==
+Message-ID: <c146c8d1-12d0-43f6-a903-5c1e573898f8@nabladev.com>
+Date: Wed, 30 Dec 2026 17:39:26 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,56 +56,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 16:25:05 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [net-next,PATCH v2 1/3] dt-bindings: net: dsa: Document optional
+ MDIO clock
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: netdev@vger.kernel.org, "Christophe Leroy (CS GROUP)"
+ <chleroy@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Clark Wang <xiaoning.wang@nxp.com>, Claudiu Manoil <claudiu.manoil@nxp.com>,
+ Conor Dooley <conor+dt@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+ Frank Li <Frank.Li@nxp.com>, Jakub Kicinski <kuba@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, UNGLinuxDriver@microchip.com,
+ Vladimir Oltean <olteanv@gmail.com>, Wei Fang <wei.fang@nxp.com>,
+ devicetree@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org
+References: <20261230145707.213850-1-marex@nabladev.com>
+ <113e9340-f8ca-44fd-b437-87e74b9380d5@lunn.ch>
+Content-Language: en-US
+From: Marek Vasut <marex@nabladev.com>
+In-Reply-To: <113e9340-f8ca-44fd-b437-87e74b9380d5@lunn.ch>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: display: vop2: missing upper bound on endpoint reg
---
+On 12/30/26 5:05 PM, Andrew Lunn wrote:
+>> +  clocks:
+>> +    items:
+>> +      - description: MDIO reference clock.
+>> +
+>> +  clock-names:
+>> +    items:
+>> +      - const: ref
+>> +
+>> +  clock-frequency:
+>> +    description: MDIO MDC output frequency.
+>> +
+> 
+> mdio.yaml has:
+> 
+>    clock-frequency:
+>      description:
+>        Desired MDIO bus clock frequency in Hz. Values greater than IEEE 802.3
+>        defined 2.5MHz should only be used when all devices on the bus support
+>        the given clock speed.
+> 
+> Why is that not sufficient?
 
-commit 26a315a6ca99c8ee4441526c9c70b36a3805a1f9
-Author: Brad Fitzpatrick <brad@danga.com>
+It is, I missed that.
 
-dt-bindings: display: vop2: require the output interface id in port endpoin=
-ts
+> Maybe add clocks and clock-names to mdio.yaml? They are generic
+> properties which other MDIO bus drivers might need in the future.
+I will do so in V3.
 
-This patch adds an endpoint subschema under VOP2 video ports requiring a reg
-property with a minimum value of 1 to match the ROCKCHIP_VOP2_EP_* output
-interface IDs.
-
-> diff --git a/Documentation/devicetree/bindings/display/rockchip/rockchip-=
-vop2.yaml b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop=
-2.yaml
-> index 93da1fb9adc47..0ad3a7ba79425 100644
-> --- a/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.ya=
-ml
-> +++ b/Documentation/devicetree/bindings/display/rockchip/rockchip-vop2.ya=
-ml
-> @@ -112,6 +112,19 @@ properties:
->          $ref: /schemas/graph.yaml#/properties/port
->          description: Output endpoint of VP0/1/2/3.
-> =20
-> +        patternProperties:
-> +          "^endpoint(@[0-9a-f]+)?$":
-> +            $ref: /schemas/graph.yaml#/properties/endpoint
-> +            description: |
-> +              The reg value is the VOP2 output interface id, one of the
-> +              ROCKCHIP_VOP2_EP_* defines from
-> +              dt-bindings/soc/rockchip,vop2.h.
-> +            properties:
-> +              reg:
-> +                minimum: 1
-> +            required:
-> +              - reg
-
-[Severity: Low]
-Should reg also have an upper bound such as maximum: 11?
-
-include/dt-bindings/soc/rockchip,vop2.h only defines interface IDs 1 through
-11.  Without a maximum (or per-SoC constraints in allOf), an out-of-range
-endpoint reg still passes dtbs_check and hits the default branch in
-rk3568_set_intf_mux(), leaving the interface mux unprogrammed at runtime.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-bradfitz-v=
-op2-endpoint-interface-id-v5-0-b5e00755bbb9@danga.com?part=3D1
+Thank you !
