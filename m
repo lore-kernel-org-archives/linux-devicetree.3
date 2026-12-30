@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798629491;
-	b=n60fuXq+8Fa//79afpwp3MKCUESxXgVeFm59ZkL5+BmVNd3Rr243Eous9Egmm4zdRluF
-	 QyjJES5cknH0rMUV0649rbvefhvpsq+qVZqqSgWgZa3aY5Wsj8yv3G+SUWGlyF9E6s8t9
-	 b1o/3gZQiTfO/oNbUJRccvshZBM5xpdsY5m30yQIuhmdC1fsFisk4a26HjF0/+VS4diZ1
-	 CbvyqeX+CtQnoweDo78xrIt5GX2263XVg3Cyu2+DuE6E2qh3Z3mVqj7jzqbrGu6rH+6hq
-	 QkoaQepvKNGfqoTZI5KWF43TFH4j+NCaAvZuwef+HSgAD17vS8PQQFl/L3qsjANmaWg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798629491;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iNB4sE+pLDynVwiO+o0CpN7nh5gRYoyKfHIyAIgswZ0=;
-	b=RdtdNP8CXe67IY/9tJjt3QVTQPVN2TMZE3vpR6c+CswKrw1tHaTG9CWYAi+aKKZjzjY9
-	 xU2NRFgzlXYuYoPJLxotjNsFC07cNRe02RZ7LHkIYPrxvavJ4/VF12GtIr0I84Dt4wNjv
-	 FQbTzDvoqvYRQolVmzIdj5IeB/TSsCTcMXU9Q1oDKhyOAj/02k3QGx4kvbHhdEZuJiAIW
-	 HqJNEtmBDFvLYyktYkwNIOyDKBA7tEqgubGhNedRUUholy1G+62x632+FY98m0XRiskAB
-	 d7nhpbONyRwvqCcBPAW3wWICKB88xpOw6jP+icC3Gfqx54bgp0kqgopBC7D1G3ejK1g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xzf2tRoT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.214.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798629542;
+	b=Tdb69Fdbsfw6gUsJtA0ZLwL2i06miAf/pcV9FLvtZjI/GS93Bm1B7sebEAnQltjqrlte
+	 PzaqXqww1BckqhNLpClanohQ5rp5iy8CNHK0NhaU8pZJW5kRvHn+Qhb85cuC9ElAS4Q8n
+	 33ul43IzIzEDdHYAEtxtS5qg+cmDsA3qrNoapSxXw5Un5BhEZNa/QrpIbFqCH2RfmtU1+
+	 igN7AnC2UbBDNcbq7ukCXJFS0r3QlBtoun+BgMzYLbMToUOSxn+ZQA9RQXRNPT9Qpq2yZ
+	 4JcslU4fJK9z3i3Xqw+ErmlCNvvUJ6I43MpiF6Kypw9wMBs+lbwyVWBzSVcwr4zM5Fg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798629542;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=HBxwiKKQWrbLie5gz/5YpPMkBwdt1HJZOI2vWX/rW08=;
+	b=KWYak5yTrgiHV942RXfYpOMeg2FpU+M0uq61HSY2kk9JrI9HeGXGuU3z4FxEmujbrH6T
+	 iUb+lnOaKFpx801dXdu8C6p3KzcIn3LtW4r3qmOocPyCNb9h+zzIBdWqrVV+fedjTdhHa
+	 zeeLfheKsA+jk0iCAlC3xuxms0q+WBozb0epM/jfjiy3fnxH1oyMX4KumpUknacacgrO0
+	 /NZIZMgzkkfN3tVMPlcGmuEHuAfstHrMB1hTwfqRw0ok3fuvgU/0kB091jTeCVgAd7q4v
+	 3uqmqAW2sYAx72b2gIc4Bmett1HeimamRdKyh5ZA6f/a7vJemQAU0xrUIMjtZ+C/NXg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OtjFgvbW;
+	arc=fail smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 515B0606A31F;
-	Wed, 30 Dec 2026 11:18:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A30606A335
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 11:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93A30606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xzf2tRoT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD4791F000D9;
-	Wed, 30 Dec 2026 11:18:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798629490;
-	bh=iNB4sE+pLDynVwiO+o0CpN7nh5gRYoyKfHIyAIgswZ0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Xzf2tRoT5UIyyIkEXg4DhNBAIG05RygVdwSSjvAHVvTo6MvrB9vGi3XcvAHxLJ0Hv
-	 pTZiMemU2AEUiYC4yXWlDZcHaM5UfnFExRFqOerEmH0A0ZjuWTIL38VKS5PHV9jX7J
-	 k7LduXgqRj9U8Z9SQfIjeF9krdAMOVHzrxEC3I+SmLSAJ5z9NRN2ZVIiD+70glX8CI
-	 2kRAvJ786kTgrYrkTpYUrZcumn6dD7vN2wcN+N9DIOmz0EidaNBr3K9TtsycILwceo
-	 IH84o6wmL5r99aq5PikhjSGOfqcGEKtotW5QpeY7nOuxMKtD6Dr9ddq0ipf4M7/1gx
-	 EyByDzU6DrHkw==
-Message-ID: <sashiko-outbox-292749@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] PCI: ecam: Allow reusing PCI domains for Phytium
- host bridges
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cui Chao" <cuichao1753@phytium.com.cn>
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <6baf20d11c3d2bd92bc41ad5504290997f814949.1798627369.git.cuichao1753@phytium.com.cn>
-References: <cover.1798627369.git.cuichao1753@phytium.com.cn>
- <6baf20d11c3d2bd92bc41ad5504290997f814949.1798627369.git.cuichao1753@phytium.com.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OtjFgvbW
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f776e574d7so69279885ad.2
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 03:19:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798629541; cv=none;
+        d=google.com; s=arc-20260327;
+        b=N2LgP9I3SFkj9CEltGU8cu7C3xCBX4yGsOxRxvwDETuOXlyG/O+kWfzbQSRIqb7Ncd
+         h6KfcOMf+BWQ8ranRBbzQ5GQn0XKnE8duzdbGU5dsfAIddMG6q1MqIYNTuY2aVHJziNO
+         8VkWxFRhk/kzXWD1n1zPJv4Yrcz4H79wrgydXgbBsajhpvKVwQxEBM6iSK7TmpYtKSxn
+         +gyjDs85fcz1E5AelBu9dFpQ2pVnO/WrRXslLRySVyTEAkFdTObztbg2mmlLHjIKhmQj
+         yPvCm3nuAxyxTLoi5OhqCRYiEZ7eRDJpZlAyWDipq3vEoRi9y2pTSnI6vo6PutpmxweP
+         PLxw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=HBxwiKKQWrbLie5gz/5YpPMkBwdt1HJZOI2vWX/rW08=;
+        fh=ImBAtSFJx4p7+1tGaFN+HDOFTxeG4nuwV38qmIH1trc=;
+        b=mGEK23Q5QXJb4fDIQ9+jfZOmbipdehGTHqX9AaibTmNJsGgjfZ4qlA2XNDOQawMamh
+         cAJNDxLQmyQcVASgrIDinkmjzhoxaVeC7AJj/ttg3XyN8/pdRmK24pGU6H//2c2oN/Io
+         3J/gyFnWJAzmp7ED/8hKsTfiH/Zsv9NBwUSedYOPFL0wjkyeQJL+KpdzaKj0+5u2wSOV
+         HoZ3KTevC+XNpSY4Nfchx6Syuk+PJJOmXLUeVLy/zVPOBK9csfdj9h0weYfBHMID0KAg
+         EJFyq7dTPTUCqgTZsHmBV6nbGj50UA7bNOWul1Z+jNsT6LsgTPhXcqnh/m4jLHNMLHdk
+         rZ/Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798629541; x=1799234341; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HBxwiKKQWrbLie5gz/5YpPMkBwdt1HJZOI2vWX/rW08=;
+        b=OtjFgvbWavdCEE+R1nlqjqY40krBQNfTHIwbF3F9UdYeqFSFpsMF6IoE1ejeXly6jQ
+         sGXb1pnhiGTPdauqO8fIoCqwe+zs2f/dIwQv+PVszTsTtp0Nqp9yroN+IUPWyJoW4p5O
+         wKfLNdLk6K29Ec2W87k/xJC4SkbR0ziRDoa+W5jHbFkTrV7Z9EzZzp0ZaBmUdORuvWJh
+         xmkfL5ZtNu99aa3Zq62hD4VGLRTDWM327mD95Q1CeIfeKd217OFenILIXYx1uFeZCz5A
+         as3oOhOP6DOk9f0SYyegChc+dHpPS2mSedcFNysw2nMgD9FR4KRT0RR1mxIObFTZ1up+
+         JXfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798629541; x=1799234341;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=HBxwiKKQWrbLie5gz/5YpPMkBwdt1HJZOI2vWX/rW08=;
+        b=oulKcNU3+ITPjg0VR7KYFEb4K+zfGd2rLU7qTXe1a3h9nmWkpI06YiX5RP0PEsnYBH
+         D+miuuzcx8WtF3flUA3KKTTWhMh2nieE0as8kCqU84WBf2cUZWPkQh9ovDnQVP0d52D2
+         /I28LmNsAmaxVavkz7XtJ0tFuII571Ylsdwe3tKN/Rz55b4aVjBTX8VWAt9Z+TG48A+h
+         nMxWrY7LwzI8xLInqR+E1JMSSYNDg/F1hDkNxSH9VF9b/qo0dseCanOAyH+BLHwSVicg
+         QBv+BZgx6I4TAm7qQWeeVrkxzggz8l4VAHjtMdStpWxvsGZYgBS2s+RdHU2G9EpgZA0k
+         URDQ==
+X-Gm-Message-State: AB4q+uFQKmlc/P0YVBtnfDsSX63PHn3LZZNWKEQraMTMP8/O0L+DRcx/
+	1zsSz+4xpBTTtQ9zfoo9EBZmOyFThn7btvV72ltf7kmzEnohTd+biL8TPT4DGOzPYz2ONw0C8fY
+	6woqYcQPN9KaZVDDsYUgu8v1oRXnFVcU=
+X-Gm-Gg: AZFdTZcEpmlvh0WdypkJdpN+zVZGIk32BxOVHy33qV3toSJIV/IRa2kWRu/6fLYEFCv
+	D1/n0gKy5AsbHcQzWXdmsgdU4oNlTf4vew5A+lr0sF7bs1rtg0CIgxcdPJ5MfD5TNmFofX+lBlL
+	j3z7AI7/u3O5u9OysPgIQtGym7NzupKBTfXXUAndeIuUX1cS0HmOuMDwImnlYMfF5tE+VWjQT1h
+	ZuPA3hIbwu5fqUGPwk5RDNxq+RGmQ+GaYjJ2aDIpiO2njI1+4wtxiVz2IMXdO+KJGdqlhIGcGwJ
+	Lq3+6bE/EelLGPpo02C8kVhy0kyz54ciy8XWrzqj8d6KMaiZNatk5o7SaUbJ/fqvOEsNRGR8yv6
+	tSx996H6Z0TcU2loeMLRqe1HhZ/rm60hwvvF6QzIHIaDCAT7DKK5n7XXB8IKTNiAJG/UFPMuhxM
+	gDl2nMcV5LtjjoDGogXmJsf6qxlhvyVz6k/hZH2kR2MfTTPcSaON0SBP+SBETZtbVFVS4gK2psp
+	TEuKMepkC6QjsPA52s=
+X-Received: by 2002:a17:903:3d10:b0:2f3:fe85:1a0 with SMTP id
+ d9443c01a7336-2f772127770mr234956035ad.27.1798629540841; Wed, 30 Dec 2026
+ 03:19:00 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,113 +104,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 11:18:10 +0000
+References: <20261230095312.164558-1-phucduc.bui@gmail.com>
+ <20261230095312.164558-3-phucduc.bui@gmail.com> <sashiko-outbox-292666@kernel.org>
+In-Reply-To: <sashiko-outbox-292666@kernel.org>
+From: Bui Duc Phuc <phucduc.bui@gmail.com>
+Date: Wed, 30 Dec 2026 18:18:48 +0700
+X-Gm-Features: Aa3M54riKWZYkvBnu8OQXfjm-nQQCYnJzlollvISkVzcncZvPpE-jPY7Y7ZioxA
+Message-ID: <CAABR9nEgetFz3zSRcQriwisoR9TpG3O+7R=fX-N+d4tkFEL+Pg@mail.gmail.com>
+Subject: Re: [PATCH 2/2] ASoC: codecs: es8328: Allow arbitrary SYSCLK in
+ consumer mode
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, 
+	conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] PCI: ecam: setting bridge->domain_nr causes unbalanced
-  ida_free()
-- [Medium] PCI: ecam: setting bridge->domain_nr bypasses DT domain
-  reservation
-- [Medium] PCI: ecam: missing bus-range validation for shared PCI
-  domains
-- [Low] PCI: ecam: bridge->domain_nr set when
-  CONFIG_PCI_DOMAINS_GENERIC=3Dn
---
+> [Severity: Low]
+> Should the Fixes tag cite ae884ae78a23 ("ASoC: es8328: Let device auto detect
+> ratios in slave mode") instead of 45749c918129 ("ASoC: es8328: Support more
+> sample rates")?
 
-commit 6866862e7ba45a8422b004abcc19f8b1a1aa46ef
-Author: Cui Chao <cuichao1753@phytium.com.cn>
 
-PCI: ecam: Allow reusing PCI domains for Phytium host bridges
+The Fixes tag is wrong, I will correct it to ae884ae78a23 in v2.
 
-This commit adds pci_domain_reuse_ecam_bus_ops for the phytium,ps-pcie-ecam
-compatible so multiple DT host bridges can share a linux,pci-domain value by
-assigning bridge->domain_nr directly in the ECAM init callback.
 
-> diff --git a/drivers/pci/ecam.c b/drivers/pci/ecam.c
-> index a9b3bce2492f0..bca3ded8e8a47 100644
-> --- a/drivers/pci/ecam.c
-> +++ b/drivers/pci/ecam.c
+>
+> [Severity: Medium]
+> Can es8328_set_sysclk() check es8328->provider before es8328_set_dai_fmt()
+> has set it?
+>
+> es8328->provider starts as false in es8328_probe().  During card init,
+> snd_soc_card_init_pcm_runtime() runs snd_soc_link_init() before
+> snd_soc_runtime_set_dai_fmt(), so simple_init_dai() calls
+> es8328_set_sysclk() while es8328->provider is still false.
+>
+> An unsupported provider-mode sysclk then succeeds instead of returning
+> -EINVAL, clears sysclk_constraints, and only fails later in
+> es8328_hw_params() with "No MCLK configured".  Switching from provider to
+> consumer mode also fails if set_sysclk() runs before set_dai_fmt().
+>
+> Storing the requested frequency and validating or updating the constraints in
+> both es8328_set_sysclk() and es8328_set_dai_fmt() would avoid depending on
+> callback order.
 
-[ ... ]
+About the ordering, the sequence is:
 
-> @@ -221,6 +223,36 @@ const struct pci_ecam_ops pci_generic_cam_ops =3D {
->  };
->  EXPORT_SYMBOL_GPL(pci_generic_cam_ops);
-> =20
-> +static int pci_domain_reuse_ecam_init(struct pci_config_window *cfg)
-> +{
-> +	struct pci_host_bridge *bridge;
-> +	int domain;
-> +
-> +	bridge =3D platform_get_drvdata(to_platform_device(cfg->parent));
-> +	if (!bridge)
-> +		return -ENODEV;
-> +
-> +	domain =3D of_get_pci_domain_nr(cfg->parent->of_node);
-> +	if (domain < 0)
-> +		return domain;
-> +
-> +	bridge->domain_nr =3D domain;
+1. Card bind: set_sysclk() may run before set_dai_fmt(), while
+   provider is still false. For an unsupported rate, the new code only
+   sets two pointers in the driver data to NULL, which they already
+   are after probe. It writes no register. The only difference is the
+   return value.
 
-[Severity: High]
-Does setting bridge->domain_nr here cause an unbalanced ida_free() when the
-host bridge is released?
+2. Still during bind, set_dai_fmt() sets provider to its final value.
 
-drivers/pci/probe.c:pci_release_host_bridge_dev() {
-	...
-	/* Host bridges only have domain_nr set in the emulation case */
-	if (bridge->domain_nr !=3D PCI_DOMAIN_NR_NOT_SET)
-		pci_bus_release_emul_domain_nr(bridge->domain_nr);
-	...
-}
+3. On each playback or capture, when mclk-fs is set, set_sysclk() is
+   called again with the rate for that stream. provider is valid at
+   this point, so an unsupported rate returns -EINVAL in provider
+   mode.
 
-When a phytium,ps-pcie-ecam host bridge is unbound, removed, or fails probe
-after pci_domain_reuse_ecam_init(), pci_release_host_bridge_dev() frees
-bridge->domain_nr from pci_domain_nr_dynamic_ida.  If
-of_pci_reserve_static_domain_nr() never ran, that ID is not allocated and
-ida_free() triggers WARN(1); if it did run, releasing one bridge clears the
-static reservation while sibling bridges still use that domain.
+4. es8328_hw_params() then writes MCLKDIV2 and the ratio to the
+   registers.
 
-[Severity: Medium]
-Can bypassing of_pci_bus_find_domain_nr() leave Phytium's static DT domains
-unreserved and allow domain collisions?
+If mclk-fs is not set, step 3 does not happen. This is the case you
+describe: hw_params() finds no constraints in provider mode, prints
+"No MCLK configured" and returns -EINVAL before it writes any
+register.
 
-Because bridge->domain_nr is no longer PCI_DOMAIN_NR_NOT_SET,
-pci_register_host_bridge() skips pci_bus_find_domain_nr() ->
-of_pci_bus_find_domain_nr(), which is the only caller of
-of_pci_reserve_static_domain_nr().
+So for an unsupported rate in provider mode, the error is now reported
+when the stream is configured instead of at card bind, but the codec
+is never programmed with a wrong ratio.
 
-On a system where only phytium,ps-pcie-ecam bridges have probed, an emulated
-bridge calling pci_bus_find_emul_domain_nr() (such as hv_pci_probe()) can be
-assigned the same domain number.  Skipping pci_domain_nr_static_ida also
-allows a non-Phytium DT host bridge to claim the same linux,pci-domain.
-
-[Severity: Medium]
-Should pci_domain_reuse_ecam_init() reject missing or overlapping bus-range
-windows before allowing domain reuse?
-
-If a phytium,ps-pcie-ecam DT node omits bus-range,
-devm_of_pci_get_host_bridge_resources() defaults bridge->windows to
-[bus 00-ff], and pci_ecam_create() only truncates cfg->busr without updating
-bridge->windows.
-
-pci_register_host_bridge() only checks for an existing root bus at the
-starting bus number via pci_find_bus() and discards the return value of
-pci_bus_insert_busn_res().  Partially overlapping bridges in the same domain
-therefore still register with bus->busn_res.parent left NULL, breaking glob=
-al
-(domain, bus) uniqueness.
-
-[Severity: Low]
-Is setting bridge->domain_nr safe when CONFIG_PCI_DOMAINS_GENERIC is
-disabled?
-
-CONFIG_PCI_HOST_GENERIC only depends on OF, and pci_register_host_bridge()
-only uses bridge->domain_nr under CONFIG_PCI_DOMAINS_GENERIC.  When
-CONFIG_PCI_DOMAINS=3Dy without CONFIG_PCI_DOMAINS_GENERIC, the assignment is
-ignored during registration but still freed on teardown.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798627369.gi=
-t.cuichao1753@phytium.com.cn?part=3D3
+At bind time the clock role is not known yet, so returning an error
+there would also reject valid consumer mode setups. I would therefore
+keep the code as it is.
