@@ -1,58 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617389;
-	b=GnDjo1Qdyrx8zBC/1Hng2+raiMBH5mEcCVNrgjpCnM4nhEvWANTWJUJMBJEWXc0AojC3
-	 T6VhBEeQDwJEB9wgIF6NWKe6gO4e2QiJgQJklthZzw80sL8+oyxVpVrolyixMwGsgafwX
-	 v/T7CSCRSgg0GndnqSUs+bRwp2VJffHQOKZkXNDsnI6IICLeJNVcGBlZB6UGi7R43P0qR
-	 myPzoVP+C1dQq8s2unYX8PxzCVSFbT9e4qha/zknxABhVSuXVTtJbIXE40VZS/Jj4r2rx
-	 aGNbJptPBr3KZEOfKAMoSgZhJJWgXwzPSiFkDJWGKGeZ6RCckb5GL3AwfwrBX86NMMg==
+	t=1798617607;
+	b=g2SMMta62ELYVrMUSNwMRztc+37WIaVdcCtEQtgUuMTtdBBHh8l5MBSdSPyJfqTz5p8L
+	 PHnculspu4GaHRYhXPv1vjvn6cIoSY/vr0aXdrxvUFDoYh2kI+lAsA8Mqs8QYDcfmUe6N
+	 5MRKPsByifJ7rtKj2tShQ97uE2AYdnmwwCOiu58Pk+p1Ooyf9cQyYvirOEoMO/vrlQ0q5
+	 0KIxKKd6/HWdNCY7myIetD181SsISH3Hwv1g30VxKe9mjTK07cXu6lIr4wbPxp7YQAMEn
+	 fVL1q0D8BYs3i6qR4J44E7MdZtLRvzWsf5OD8v7uak1aiq3KMQHly6+iYq1sOy7YOKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617389;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=v52+60jnPOAf2rKm5As6+MvEs93+lm6LBh71xTf3QDQ=;
-	b=sgkFloTh4K64QOsZn8oH7wRu59/eiKdrvAxKA/05HhNV4waqShmNjR3QJ3Jjar8fBXhg
-	 8J3zuQqe7m69SAFPRsiKBrDDqSYeSa65mDwcX8HwiXn4OtlOJSSPWsSDiVCNC0ZyPXEfD
-	 r5Xq429u6IfxiAuSPC1DpWksHaKw5FJTxTXPgcnkW2Rn2iobar88u8UO24UEMhTJPifkx
-	 aPuSHVdhtIuq5oDW4YrOQ94HFaOwOiBX4eVdyM0bgyLdUSWdeJ2C9A3IM+fmfC3NBfmEq
-	 3VwxYd/nc3saITcUJCy56+jkEoejDGnbWpZuaSJpuRlPQ1O2LEVRHz5wLrh/Bjb5jow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617607;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=Q1jS8B9hIzMyaJijzBj2BytkMssYj6nMbNZX3Y1SX5A=;
+	b=MyByJ2O4Q35MwQTwGZ4muai2zapHpnJZE5S231N7IkORXsYP0LF6BMbCCwyRxbyWJ2L5
+	 Re7e4uIAhYe0yytP3CJfkZV0A3hK4VkvIYq7xM+lEUh5TJK0GuC/ySmQplIW6xvD63brl
+	 bF6E6H3PLjf0Uae2sHvFnIlFwHcIClwSKHbhkcD2uS/qzFTdURc+30+/S35eHa3SM3HMG
+	 HmR2TLsn09aC/hFdACZJwOxvE7uqJIQIhSgFhrwe0Uih6mfUk7DoV9Jg/Jbh1oTDRotdM
+	 afIaKSz4SyakQzPLW7j6z55cZExQNqFrt2DioCU+QnsCSQWvcyd005MFnp9/8M+jZag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiKtvZlz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=18.194.254.142
+Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7FAC606A335;
-	Wed, 30 Dec 2026 07:56:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiKtvZlz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 158471F000DA;
-	Wed, 30 Dec 2026 07:56:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798617389;
-	bh=v52+60jnPOAf2rKm5As6+MvEs93+lm6LBh71xTf3QDQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eiKtvZlzP9ZnK6c2wJEOVFkYhpwRyvFX9OI4XYCvJquFSCwEVKo/iziMTmypPYb4n
-	 iG8pU5hQJbfe/L8djBB8tY92YuRkWvAOWJQhp1qBrrJCCPvCMIJh1EF/E94F+89MVH
-	 dS5i2vRJ3DJHQQUS7i8SmKGgfpQWwNbB4hCEFCrAHQHpsmHIwtGwjh0zhT7UG8qtk3
-	 y1SC9UacF+774kne7+EhTC8cIv+Q0+vH4NJzL9x0ieZaFyXQoMDJQ6rnv9LCtHi76W
-	 9d+2Kp9DeGSxF0fjNJycqGpnGsvB0f7lOGM83NmJrAE5pJyDxPDLQzQ1Qmigx6En4z
-	 AzJ9p016U4sHw==
-Date: Wed, 30 Dec 2026 08:56:24 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yaozhong Li <yaozhonguwl@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Joseph Chen <chenjh@rock-chips.com>, 
-	Chris Zhong <zyw@rock-chips.com>, Zhang Qing <zhangqing@rock-chips.com>, 
-	Sebastian Reichel <sebastian.reichel@collabora.com>, mfd@lists.linux.dev, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 1/3] dt-bindings: mfd: rk8xx: add board level power
- hold GPIOs
-Message-ID: <20261230-reliable-pistachio-cricket-4bc59d@quoll>
-References: <20261229070025.647-1-yaozhonguwl@gmail.com>
- <20261229070025.647-2-yaozhonguwl@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54977606A31F;
+	Wed, 30 Dec 2026 08:00:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54977606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpip3t1798617589t291a2a0c
+X-QQ-Originating-IP: DuU3fLPx+wzKllZIhTB+eXeNEGs2Imbk5SO1y1QLdlo=
+Received: from [192.168.30.32] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 30 Dec 2026 15:59:43 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 3707282159416491039
+EX-QQ-RecipientCnt: 14
+From: Xilin Wu <sophon@radxa.com>
+Subject: [PATCH 0/2] phy: qcom: Keep the SC8280XP PCIe QREF supply enabled
+ while in use
+Date: Wed, 30 Dec 2026 15:59:42 +0800
+Message-Id: <20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,43 +55,77 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261229070025.647-2-yaozhonguwl@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQqDQAyE4VeRnBtYUxDxVaSHNZ228aDbTSuC+
+ O6u7fEbmH8jRzY4ddVGGYu5zVNBfalIX3F6gu1eTBKkqeUa2LWVNqyJkxr4nfFggQ4SIbGRSOW
+ YymjrL9rf/vbvMEI/Z4n2/QCtugwudgAAAA==
+X-Change-ID: 20261230-sc8280xp-pcie-qref-2ecb2ae2a62a
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, dragon@radxa.com, Xilin Wu <sophon@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1285; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=tukgXbWhxL2eKqMtNzOG5PtshPMY8+te3lJnYdzTn1k=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNkmOz8c5zXh1GS4fch05m4Zzi9blvKYzI6doylc+XKdW
+ vW8jT+aOkpZGMS4GGTFFFkU4hnmslfmXnsqVqoHM4eVCWQIAxenAEzEPpCRYXnzl0lTryY26T6+
+ d3Wn1JVAw96eHZNqO74WNV5bGaIWto/hf9lNLfep+xkN1LdEnI5w7M5aXjHv42T2y4Vb3v57ezJ
+ fjwEA
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: OBlwWD/GWDEoPPYq8meeGtJa9ZuaJvmPOCAoJnPfrpRJtlDJZRXnq2mw
+	Qp1cVFKEgdTnwAsrPTQndiJUImaKs0HzHcYekbdvRB6jPmUaGPVT1k5sTcXyLOf1gIjk1TE
+	1S42lrh1tE8OjcumM4+knpvTyMzP8tqh8wBCWBjiRvzDK3brIhqiE9KV0U7EB1BL7akTPzd
+	05kJ3Ptumwsym2W5DBngB28/+98iD+6SOcFFXJCv/xPzuFzIvFPQE2fu72kMwESBjm3cop/
+	TKe9+lCjWyXtfGu2ujP9mB+1X5FWaUCXYflYc3EsaF2//87Xud5PkRK8HGvuEn64/fa5bm+
+	cdQKNqAu+nil58xXGOxcu/pyJUvQ92nb24kD55aa6RvN3MrBqMe3mByuYIbxiTQjouhqtkv
+	ZSSSMpMoCmXloeVM17TcWiVlSgCdbeTcSjMduyL3Fr2LJwoGAzrb9KMj+N9zdfxvSdec60i
+	VFRPGZX6Wp4TUA/+suWgo7TSgJyLehyLjWbp0EzY3ir54P6G25/pMEZev44o1OUS4Jlis0O
+	ljcbOdlECNQtgySDZAGIAE9wCdRs4E3XUbc+9FhLBsscCY3tDIqbjfTv1kWE4kgKjLAV/G+
+	eKwIDTnQHp68B1GM68Yt/pJX9EeovCuRe9pp3pQ+ZcRqvT1+Goh8IxKfRUybl7WhcWm03S8
+	2cdxbkYaz6z1czUc8VGaBFjYY4M3NUMyWlVncKPnilH0B9Dj1Vq6p6NUhbLB8EfC5mxCKgv
+	dweVz6iSOkNkdS4uMvM02gY0z1LxXrNCSIjB4kOpaWXtjEblVzTXRJ8K+GTp78q90hXSZ4X
+	L1wlZPsEl+X/QTt3t+Rqv8n6CQz9HAU0LfN0xWQJx0l/TjP1LqEbZsRmqmFugPLDmfkh5La
+	Zs78/hdD8wbsKwQjTzcVCDQ+A61GlM8pijHvXns++d0V82CpQMTBS/xHvR+0Z+tyo5c+s92
+	Dcdk2smUlr201QZlKGkd04rfBVikBNL57mdl+zqp1D4Cs3UuSE0cF6P1j3IndNsDD3rE=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 
-On Tue, Dec 29, 2026 at 03:00:23PM +0800, Yaozhong Li wrote:
-> Some boards route "power hold" lines from the SoC into the board's power
-> circuitry. Those lines have to be held asserted while the system is
-> running and released before the PMIC shutdown request is written,
-> otherwise the rails can drop and come back up instead of staying off.
-> 
-> Add power-hold-gpios to describe those lines and power-hold-delay-ms for
-> the settle time. The driver reads them for every RK8xx variant that is
-> the system power controller, so define them once, in a schema shared by
-> the seven RK8xx bindings, and reference it from each. The bindings
-> switch to unevaluatedProperties: false so that the shared properties are
-> allowed, except rk817, which keeps additionalProperties: false and lists
-> the two properties: it also references dai-common, of which it only
-> allows a subset.
-> 
-> The GPIO array is bounded at two entries. Firefly's vendor kernel
-> handles exactly two such lines, pmic,hold-gpio and pmic,stby-gpio, and
-> its board files use one or both of them with an RK808 or an RK818.
-> The delay applies once after the last GPIO is released, so limit it to
-> a single value even on boards with two GPIOs.
-> 
-> The lines are released from the PMIC's power-off path, so they are only
-> meaningful when the PMIC is the system power controller. Require that.
-> A board adding these lines is expected to switch to the generic
-> system-power-controller property at the same time, so the deprecated
-> rockchip,system-power-controller spelling is not accepted here.
-> 
-> Claude Code and OpenAI Codex assisted with this patch.
+On SC8280XP, the PCIe reference clock circuitry shares VREG_L9D with
+the USB0 PHYs on the boards covered by this series. If USB0 shuts down
+first during reboot, the regulator can turn off while PCIe links are
+still in ASPM L1.2. A link that cannot exit L1.2 can cause a completion
+timeout followed by a fatal SError.
 
-This belongs to the changelog, not commit msg.
+Use the existing three-supply regulator list for the SC8280XP PCIe
+PHYs and describe VREG_L9D as their vdda-qref supply. The binding
+already allows this property.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
+Xilin Wu (2):
+      phy: qcom: qmp-pcie: Add QREF supply for SC8280XP PHYs
+      arm64: dts: qcom: sc8280xp: Describe PCIe PHY QREF supply
+
+ arch/arm64/boot/dts/qcom/sc8280xp-crd.dts                  |  3 +++
+ arch/arm64/boot/dts/qcom/sc8280xp-huawei-gaokun3.dts       |  2 ++
+ arch/arm64/boot/dts/qcom/sc8280xp-lenovo-thinkpad-x13s.dts |  3 +++
+ arch/arm64/boot/dts/qcom/sc8280xp-microsoft-arcata.dts     |  3 +++
+ arch/arm64/boot/dts/qcom/sc8280xp-microsoft-blackrock.dts  |  2 ++
+ drivers/phy/qualcomm/phy-qcom-qmp-pcie.c                   | 12 ++++++------
+ 6 files changed, 19 insertions(+), 6 deletions(-)
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20261230-sc8280xp-pcie-qref-2ecb2ae2a62a
 
 Best regards,
-Krzysztof
+--  
+Xilin Wu <sophon@radxa.com>
 
