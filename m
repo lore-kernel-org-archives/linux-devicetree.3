@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798611208;
-	b=KYronHHTYgtvjCNXT6GMhQK1ubkWD50/3TkB+ETaxGy81/CstM8mVIwp+OMuxu5nC4k4
-	 5ShqoYHSJxYvuj3gitOnLQgIZ6Acu7Drl7ApGObIdUVV+0Y3arxnEKFlv9RXzBheENshy
-	 DL2M29cQRW7Urj9xoDyTkNKFwbI3ujcERvUcUojjgBsIr+raokDI9iJO8TysRYpTc5X11
-	 207B4tlHplB7RAvJW0HGLMUWBI/eiadbJUz488kYzkyhfKxb0zCqAIa689jscjlAfukv1
-	 MSunpv9tbtrHg+/+lvi1A+bbSNuNojd3Pued2iausgWt2oOVpZU1VDz+ylBuIw2SyJA==
+	t=1798611220;
+	b=bpco3fdT3NO0eftOHinZzcEOWbLUKnJszT6+LCj4D1R7IxyDIJNS7qmtzPTMaO4CAHqH
+	 zwlASj7vqutaZNsikV7q/UbUotaoohvIWb57fhrfjR4kCDI+ze9PPfkn4UlzePvVmvv/3
+	 NQo5lX69icew7EY9NJib4PYj2FyfAAzWB1Uau6sxNwkfO7YCCoyrsYq0M6whEGEOEy8II
+	 QQfCX7xBXSh0AWy/qbE9s6R5BA67nnlnIlLJJSMZbOZ7PsyDGnFs0Cc3OWP97SsB8dUj5
+	 WZInXTwPVmFcOB5PdVZf8C0npkVjCupqvnjErG/QZZAY4W1Uf0d8wm5E4bfK5i0mXjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798611208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798611220;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=xYiUIdUXdSaIcimT2ZqWaYjwgRFtvIGB4MUXWgBpqu0=;
-	b=rYdD1TKrEhSjWYKUABA0/L0s9qinhSOXBotbL/jRGXz3PWDIesCfWyT/4zwe/JLbJ1eS
-	 Cxlx+BjxASO0XZuh4BRkow0q5tTRlur+rPsqaVlcw3+gnkmDHCxtXnmqwWgCbFzZgFQBL
-	 lJZGndIrhoGsJLJZzLr2WrOjAXDOEA+crvC7v0LFDpRoKZKxWn2GJdjLHXaYoaLP0qbb3
-	 BugiB7/go0pj17UpUbyNZyAtmokOHSfhqQSJalrr7gI7pXVuMnocMlkaOU2n4qTuQYcXM
-	 jKrDj0FPm8rEPCMUE/uf7kfanJhZCGY/U8Cxp0brd60u2mp6Cv4E9Oi9u3AG9I2YRbg==
+	bh=GQ+tqbTxIQfuiA1MSg3ZdAr8bHlC7+KPjcxNXCcsvLI=;
+	b=cACvnSgLNc4zcqVL8PaktYd3L6Gn6lbGF3EYAa5x8/v1PfQXV0fEZbMT5cWQr31Tc2BT
+	 cfIcV410r7HkDequC730NmdZCTCzVfsKNLqh4bGmNb3SmIc/wGwP5off5Z1BlwJnPrHma
+	 /4/vwi8lY/yMfMOtbXHcEZKbniOj8fY80lNOmv6jppxSrR+Ft665qSHW3DB9+wb1U3LNa
+	 YwWgw+PGchkQniQmXMxKnLOJLHzcO8AKR5AH3ttkfMqkmKDpcBmh1PdFFLRNAogEd/n3d
+	 ZjhSybKcdZOzzaqhryXhDhbvh6PeELtYJc8hIdYCno5fztkmzo01PMAiizIdKuKSyTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fz7TS4ci;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KFEBDsLo;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SJOPlaow;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KQUKIX4Q;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9623606A682
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:13:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9623606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A038606A683
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:13:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A038606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fz7TS4ci;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KFEBDsLo
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU2Z1LG925510
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:13:27 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SJOPlaow;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KQUKIX4Q
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTNbT483092522
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:13:38 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	xYiUIdUXdSaIcimT2ZqWaYjwgRFtvIGB4MUXWgBpqu0=; b=fz7TS4ciR9GS+hgi
-	2fow1H59E2Bc5tw9qc6a9VSy7COVotArXvIHCdiWtGP1IxlJyA4O+oXHCdEx5vLV
-	v5ykPJ6YreOoX2cCcfvBubNoZGhtjoh9znwfmhzmIWhtL3hsrlFKZlT8E14MCKCP
-	9HXy+3jt7lJvZIvYsAoW8DHSD7ITmdervJo8YVCZBEASSB09tzo2oGJztKZSY1Rl
-	Be9QRQOctE8td+I+TY0+ot9VWydSGJHRHjZQnahCzc6aPFnFRdjdSucXabxJ/mF9
-	CxjFVna12DVMh4L6tKC5vGB3t6lnL7t1z3lKn5VbQSshYDeV9mFcrOPQKhFSE5/1
-	voQpkQ==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvsa40ke4-1
+	GQ+tqbTxIQfuiA1MSg3ZdAr8bHlC7+KPjcxNXCcsvLI=; b=SJOPlaowZYuZvXmu
+	4ZKJM+4ekFLbWV2hPm7ZtsU1lt63eGHBehsdzzSHrTLpI0kkHRRCHRZuSxtKzYLu
+	cksLS6ddBngJUpgbOC7GrOkPS7jM/NS5WUvUe/YD33fsHp1oKZQBTy46aoqMJFuq
+	MLGSdeyxy/cF0YOv98QN7dvKQxVoW++d5FkTbANLT6g9jlddDAlOBhZslwy9PIs6
+	fbhgAXw+f2R5B/g7d4MyvFzYLnEh9zGjTsrqsQJBSa3seG2bjGQ4oMr9SUb4yh0i
+	XW//Ha/kJD8OAt3iIuoXk2HqpnxLCeya/6W/eQB72uhRe6eRmELZ4w/ehpv3Iy9O
+	773KcA==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvmawh8tq-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:13:26 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b49dd1e77cso6028864a91.0
-        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 22:13:26 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:13:38 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b9c903836aso5410257a91.1
+        for <devicetree@vger.kernel.org>; Tue, 29 Dec 2026 22:13:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798611206; x=1799216006; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798611217; x=1799216017; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xYiUIdUXdSaIcimT2ZqWaYjwgRFtvIGB4MUXWgBpqu0=;
-        b=KFEBDsLobNTzSAzi6thMVAvGvGhJzEfZoQ93jS5NxyRHGY0GaKln/JEqTIHieOezrv
-         uH5xsDNeo8W2AGT62ksb3DoCqly/9/u7DZglL9rWom6ci7mLTqnHWB5QBMa3tE83Ez2w
-         A9wzQGkk0vsU3FPlraymzYV32vOqFDjzsYdLGEyeIQZP+OX84p1gcx3uhfpsJeoA2vhY
-         qHljyah0/f31EBSMvjYYwUmIR0X2dHC2kuRsIVfU2krfmmYzFdMCprvehEpPpY2EQFug
-         mtkrC83m4qK/MhHdArIERJ7vaJYUAjqH0TjokGnehN+h+RjZ7SsbvHJyv5k/cpz1KTG3
-         vYTg==
+        bh=GQ+tqbTxIQfuiA1MSg3ZdAr8bHlC7+KPjcxNXCcsvLI=;
+        b=KQUKIX4QGa/XFTh5HoztUKN9qszIxoWTcUf/UTqg6CSqbr2es/2huBRuCMyrHiiIQk
+         6aiZEVd2Ea4zzVb2Bbij4Aq2v3oeitythVA/5OQrV3tG6DV+A9+XfHtWwE3rfnjQvl8n
+         M75xNOkMr9unFpigAPTwFBlpnwRy7hKvgmqekL4dNC9pGCapj9AuVPxxGA3lOyYMUHQW
+         6Wiq5fEowHbP8ysrUFLWKwSKf3shuoOCH1QjBjoDiCa/6beYRxV+ymhPeOxHeMyl0a9W
+         lZFMsUvIOV3h3uH+kITBdEsBof0Jiqc71Ec8b/EljdroNO+f98SZUozeSVP/PLdtQbUD
+         oW5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798611206; x=1799216006;
+        d=1e100.net; s=20260707; t=1798611217; x=1799216017;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xYiUIdUXdSaIcimT2ZqWaYjwgRFtvIGB4MUXWgBpqu0=;
-        b=GG9P/XDI/X4W3DpIo8Qyrs+vqAhByvV1zcQbGUtoE9QYyj6u1A+zmR2ME+eVBFwpWi
-         DNNip1I7BrK6Zf8MVvNBumskFtaFKLS1lmu9SJSRLkNyvM5jn70nkvU+JSduYcir2APB
-         0inqEXQKALXp6X+O2N3fZEFzXJNSMrnkbC+6VU6ZGe71lL2VyfatN8Q+7FOY4He4jkU+
-         YLNigDZkqckqbi9M7InssUpSBMOgNpa6AL8O5C3x8s24CtIbYeK6dq1jxSqDDk8/a6SD
-         Ku0E09+IhAF/JU6dF7tthBSpnYYVQ1DXzAuAu1wyHyEA0yzglFOq08ILyn1WvEPBNRRz
-         HvNQ==
-X-Forwarded-Encrypted: i=1; AL+hErFwYEGuKRzgifzB1T8gpu2dl7GeuIxToU8W5xffZKZ5yDIfRN2irEgEFhAMdnqDi3Xp5S+2QgRp44UA@vger.kernel.org
-X-Gm-Message-State: AB4q+uHtnxpu6ToNnBjgK7rTQ08cem8Y5hUBqJAeHQzRz3GKUx9giLnz
-	QYB8MTz/kJvTRHrDqUFZs6BmCKTpWmWL4GVlnrcsn0oTP29HshM07wc3Qj2ILIgkZRzr+HbNOlD
-	+mGDUqiN3fcEmpyxE8tZH7PvgcskxAtsG5KGrwoGQYm86vdQngske7Oxgz6Gz0Dtj
-X-Gm-Gg: AZFdTZd+Q/JugBJcow9DwndI3irPnZHi6lv4jtziwRwT4L626zfHZZMMMwryVkqP7/Q
-	/yzTgO94KM4pEWpg00OrV66ZC5TM0uw/ngx+/wOfLVVCOKz5zjM7lPfXkFD7PQsA+MofbP2BwPg
-	k0o5uJVETSCgMWZ7TBhau925u9lzTqxzSlDWLShyBvv7Ufu8ppYUZeCAkQVK9LZkAmEJt7C3Fvc
-	UKUox6/YwyuyEUMiIZ/l7Iwjd/LpKo4jqRj8iohc79WjWFxTKnqXySuCV66u41FlNkJPwu9AB3f
-	3McEYWE/cJUzePtMglOfQ6hKiNVATyrcCz3vFz2t8HLo7sHttXS2VuWY+CFOJfGjFjMUp68FJTB
-	I6GRw8Sp/dDt5pviGNsq8lv+UINB4Simc5s9zBYduIzcRtMZh9zF3+Rx6iIYQUonEVxQJNeSqKv
-	Fg/PCQYa+l7k1+ZghJVZg=
-X-Received: by 2002:a17:90b:17ca:b0:3b9:53f8:d4d1 with SMTP id 98e67ed59e1d1-3bbbb491063mr18831571a91.40.1798611205465;
-        Tue, 29 Dec 2026 22:13:25 -0800 (PST)
-X-Received: by 2002:a17:90b:17ca:b0:3b9:53f8:d4d1 with SMTP id 98e67ed59e1d1-3bbbb491063mr18831535a91.40.1798611204860;
-        Tue, 29 Dec 2026 22:13:24 -0800 (PST)
+        bh=GQ+tqbTxIQfuiA1MSg3ZdAr8bHlC7+KPjcxNXCcsvLI=;
+        b=BsU2J0w7bYldrfqxtzvZrlAuEUyzywsJSXWs16ukq9LlT1vLqSCa3iGmOT8QXkjEAc
+         WKeTgBFrO9mcH1P2jc5z1CANzHHDPk0UCkB50Fpw49GNVPmtgRQ8BK4j3eWCf9HJrrfX
+         UKCCNoou0jDrt4JWsSZCzjEUEuei5hJnZaVTx+4uBXIkfCYPlT1E9zH3+Ao/NveQUGzN
+         8ktUYVqFAfA6DI3HmJTkhk8YSFC8NlRA37qyNWz2BL2Pt4VtKIeoQOUJG59fcuss/9jx
+         dj7uuWnaREnbRnS/3l4lPixzCajavomH5KdV4aeuarZkLLWbBcJWGv4ArJC7k3e1ETEC
+         Dm3w==
+X-Forwarded-Encrypted: i=1; AL+hErHmXHj3C59HQeIbd9vytpBht1dLh6Mk1Umg1mhPy+HZpUXQpNhWaGbVqzzcDtLMMY9Ly3zFFbP6zuqZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAzpFAMom4D7WvUeUJlxoEkloFxK0pC8op09XFhGDIuqAl+z2Y
+	+BUeNvrClGm4X3G2Cum+4EoKoUAR0W9ljbxs4gF6KhB+rioc0CKhWXIZ+BHXeH8USSvfT/1hH4M
+	Ht+k1J/7JsrvTJwLkKUZvewKqPUoKgGbXcmoxuw+pKlqjyzgK7AT7Gdq77KeRdqi0
+X-Gm-Gg: AZFdTZdMxoTx0EA5xUtD9BDJW7+bR7zLX65+pP9rrxFUB0nJAsRXH1XlBkOjaAC/zZX
+	c4L1oE31+WsOOs4oOiA7McHBy9GmNca/d9jDtLS7xYWHQFNqE07GdyTTA516F8xYIao5u3kBu+k
+	XBOBRQwPUpZm0E3v8El4ZiLKxO3yo8Rz8/B4OoxHr3Hoal5VWBDo+YDNNbk1BqLZuRHeBfscD0r
+	7o1MKfxVMFb+DngwQxvadK5RJpLEANL1DgLBSI94EAjymN001mZ17wEbX5Zc1PV1hQ59QXmwDhs
+	iRHdS0eNtkwOrTPb6fMTRXxhDdzjkCZOdPeNsj4TLRRnxM1sAN/+10/0dduASikJDUiiblEyxs2
+	Ya4bdOxZFl1HqyDM4XH8yqIoWLrn8GdPOMSeY2EodG3IMZYwg6nJyyXV1lFbwLDZHMPKJOGXpyG
+	dJj8LR6r28LOwMonszwvU=
+X-Received: by 2002:a17:90b:3f87:b0:3bb:8751:43db with SMTP id 98e67ed59e1d1-3bbbaead3bdmr14063224a91.2.1798611216529;
+        Tue, 29 Dec 2026 22:13:36 -0800 (PST)
+X-Received: by 2002:a17:90b:3f87:b0:3bb:8751:43db with SMTP id 98e67ed59e1d1-3bbbaead3bdmr14063186a91.2.1798611215810;
+        Tue, 29 Dec 2026 22:13:35 -0800 (PST)
 Received: from hu-jshekhar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm53063060a91.8.2026.12.29.22.13.14
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm53063060a91.8.2026.12.29.22.13.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:13:24 -0800 (PST)
+        Tue, 29 Dec 2026 22:13:35 -0800 (PST)
 From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Date: Wed, 30 Dec 2026 11:42:37 +0530
-Subject: [PATCH v5 03/25] dt-bindings: display: msm: Add Qualcomm DCP
+Date: Wed, 30 Dec 2026 11:42:38 +0530
+Subject: [PATCH v5 04/25] drm/msm/dcp: Add HFI packet helpers
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-jshekhar-dcp-v4-v5-3-a036104d5bbf@oss.qualcomm.com>
+Message-Id: <20261230-jshekhar-dcp-v4-v5-4-a036104d5bbf@oss.qualcomm.com>
 References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
 In-Reply-To: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
 To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
@@ -154,337 +154,1040 @@ Cc: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
         linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
         iommu@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798611161; l=9431;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798611161; l=34871;
  i=jayant.shekhar@oss.qualcomm.com; s=20260925; h=from:subject:message-id;
- bh=dno1k0T+IDHvkZfK8Vqn+nR4/l4XBefGd8bdMpf8wv4=;
- b=oeGzI9hVNbZMHl0M/AEjxRMAAe+1Jcvqs0CMpPnt/SlcMbOFGfvseNKgNtxmhtX+7NlyNZlbc
- iZp1AtOIgtlBzutWla+m7rFkJ1Oxd+/6qFCDdx3bhcm1cyYvsCELjur
+ bh=M3QPz5cCErLxdnKXlVkRv+ywxfdyYBRw5nmi8C6Av34=;
+ b=4remvm6EUVn4lBmYoZxulnerV5SlSflrGeC6kaiaMqZEcu4sVjHBJ56N7k7+YrBkFmLH+Mt2G
+ xcrfBfEZRADDpzKnHRlLH5hJ4pLQXTIyqcY188yq63nKJnTQrtN5XWf
 X-Developer-Key: i=jayant.shekhar@oss.qualcomm.com; a=ed25519;
  pk=saYTwtCCpug4b0Hz0jHFoATgDtdhFVicwMzDJo2z5ZE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfX3jjveGHPpmPO
- FjttWvUa7VsWGut1JAw6NrUrJvvs38BoPE1rJGUNO9hdMWT5SlnI9Lzqhu6863F3faPUm73QDB+
- u0L5BJ5bMZwJed+6RvEPF4nET8p65/DyndUUL09YCgC0ymdCPqhtU/I5l6RDw7xdt5VK5fbVl31
- KNDmrsPv6JSqL07/hU3IuzCjoUzG6E38eyJu2WRVOFzQrnM9/uaV9WO27SbWnmVcca4h9PBQS6a
- B0yzwgFyfuX9wljX6rXldEf47kY7YMgv7xqvxRnT8RXthXF3+ruz2UFMiDHnP1UIs0D2se9fU4o
- uncTtmxj+OVqLSy7l68sPw1eJO7cEPuTIDLGKtKBpLovhnxj9bp2mAg2U2FwmVE20Kmq9mdC0GT
- nXSPvsWmedKLOTpkjtWQ7Crknv+JpZwCcTyyPSfCf0KwzJ7IOMu4Q+sL+rmhtKSqHEsWrA5gYkT
- adikAmfcSFNzoFFq5yg==
-X-Proofpoint-ORIG-GUID: 0FDFCFE0vGOF3u_nTLUdMWg6czsWQg16
-X-Authority-Analysis: v=2.4 cv=GN2dgeNK c=1 sm=1 tr=0 ts=6b34a106 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-GUID: 0t3_Vfc3QkKKxpOZbFqFGw669XJknpD-
+X-Proofpoint-ORIG-GUID: 0t3_Vfc3QkKKxpOZbFqFGw669XJknpD-
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfX3QBJm/nxEtf1
+ rd9ysLvjT38UmgydHqp3g85SyVMQUI8Amns3k7ArMH3nLVm05lOf1Dxl4b46pygjLiRhoT94kLi
+ nV+bqdzTsgksvDpULJF9l7vWvbfAEgY=
+X-Authority-Analysis: v=2.4 cv=I+/w19gg c=1 sm=1 tr=0 ts=6b34a112 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=dB6R64YwfYTWQ7mHNssA:9 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22 a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfX+IVzXYWMSxWy
- aZ2fNBzdb2Zj1ij4ATiB6NSyktJRD5qdxoGEAKHtlq7lD7Ey1Ia3s8idxaAWmZHFUH6oHrO4jSN
- 12XhuSeQdLc7XzsKcX70FKhio7WmdQU=
-X-Proofpoint-GUID: 0FDFCFE0vGOF3u_nTLUdMWg6czsWQg16
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=wDQiAsBsKEeCgsny5A0A:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfXx2ymFX9d4IxD
+ FnOTMs0c4j46Fe3JWt6xVWu6wssX6vc3g7r3qXnqJFEcRR62y5/VAUwkbhA+kdcQdntZ8sQS+xi
+ p68HXFE1a3+3+McHoln/iZuXu6uRU9bScp61iSlt8DtiO/mvOfrqBb2ohc6dRYTb5HD74MxSEE/
+ x5Zothmt8TSESVZdOED9C0UeBDANU0qEofct+UnYgnddgnHqH/+H8zgFkW+96zbuGTRxTW/mSvA
+ ZI+3KsvTOcndp52Iwtg4kLELy4juGtnoRw7omNxNqd8+1BTNPeNWhVL7SUL5DiXsLQXAkaXX5WS
+ tlkLGRZliHiJnobXsoFY+OqzYXLgmzoAZYfY90+443OFecERcuYTrMNnhrHccKPt0EOuZv8wJmY
+ pLXalSRa4zPHDyTXtCcWincNez2YJQJyLXr8TcwEOmpjSP8UIcwMESqS3ctCGUp5Nf2iELLnLLK
+ HUoS0uh2m8gm/rHf0iA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 clxscore=1015 spamscore=0 phishscore=0
- impostorscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300024
+ bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0 phishscore=0
+ lowpriorityscore=0 impostorscore=0 adultscore=0 priorityscore=1501
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612300024
 
-Add a binding for the Qualcomm DCP VirtIO display function.
-Document the framebuffer IOMMU context, DCP INTF output graph, DSI host
-indices, and connections to the external display chain. Firmware-owned
-display resources and internal paths are discovered at runtime.
+Define the HFI packet formats and serialization helpers required to
+communicate with DCP firmware. Without common packing and unpacking
+rules, the transport and display command layers cannot exchange
+commands reliably.
+
+Implement packet creation, property packing and unpacking, and
+shared HFI parsing utilities for the DCP transport and command
+implementations.
 
 Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 ---
- .../bindings/display/msm/qcom,dcp-power.yaml       |  96 +++++++++++
- .../devicetree/bindings/display/msm/qcom,dcp.yaml  | 177 +++++++++++++++++++++
- 2 files changed, 273 insertions(+)
+ drivers/gpu/drm/msm/Kconfig                        |  25 +++
+ drivers/gpu/drm/msm/Makefile                       |   6 +
+ drivers/gpu/drm/msm/dcp/hfi/hfi_defs_common.h      | 182 +++++++++++++++++++++
+ .../gpu/drm/msm/dcp/hfi/hfi_pack_unpack_common.h   |  79 +++++++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_packer.c           | 106 ++++++++++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_packer.h           |  65 ++++++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_packet.h           |  76 +++++++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.c         | 157 ++++++++++++++++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.h         |  77 +++++++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_utils.c            |  62 +++++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_utils.h            |  56 +++++++
+ 11 files changed, 891 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml b/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml
+diff --git a/drivers/gpu/drm/msm/Kconfig b/drivers/gpu/drm/msm/Kconfig
+index ed1c4775d1e9..4d678a8074fc 100644
+--- a/drivers/gpu/drm/msm/Kconfig
++++ b/drivers/gpu/drm/msm/Kconfig
+@@ -114,6 +114,31 @@ config DRM_MSM_DPU
+ 	  the MSM DRM driver. It is the display controller found in devices
+ 	  using e.g. SDM845 and newer platforms.
+ 
++config DRM_MSM_DCP
++	bool "Enable DCP firmware-delegated display support in MSM DRM driver"
++	depends on DRM_MSM
++	depends on VIRTIO_MMIO=y && QCOM_IPCC=y
++	select DRM_MSM_KMS
++	select DRM_BRIDGE_CONNECTOR
++	select DRM_MIPI_DSI
++	select DRM_DISPLAY_DSC_HELPER
++	default y
++	help
++	  Compile in support for the DCP (Display Coprocessor) firmware-delegated
++	  display architecture in the MSM DRM driver.
++
++	  DCP is used on Hawi (qcom,hawi) SoC where all display hardware is
++	  owned by a separate Display Coprocessor firmware. The host AP
++	  communicates with DCP via two interfaces:
++	    - IPCC SMP2P mailbox: power notifications and response wakeups
++	    - HFI over VirtIO MMIO: display command/response exchange
++
++	  DPU and bridge nodes in the Device Tree are topology-only (no
++	  compatible string, no reg). The driver detects them by node name
++	  prefix using of_node_name_prefix().
++
++	  If unsure, say N.
++
+ config DRM_MSM_DP
+ 	bool "Enable DisplayPort support in MSM DRM driver"
+ 	depends on DRM_MSM
+diff --git a/drivers/gpu/drm/msm/Makefile b/drivers/gpu/drm/msm/Makefile
+index 042fd8fd3f57..0aab3ace261a 100644
+--- a/drivers/gpu/drm/msm/Makefile
++++ b/drivers/gpu/drm/msm/Makefile
+@@ -4,6 +4,7 @@ ccflags-y += -I $(obj)/generated
+ ccflags-y += -I $(src)/disp/dpu1
+ ccflags-$(CONFIG_DRM_MSM_DSI) += -I $(src)/dsi
+ ccflags-$(CONFIG_DRM_MSM_DP) += -I $(src)/dp
++ccflags-$(CONFIG_DRM_MSM_DCP) += -I $(src)/dcp
+ 
+ adreno-y := \
+ 	adreno/adreno_device.o \
+@@ -72,6 +73,11 @@ msm-display-$(CONFIG_DRM_MSM_MDP5) += \
+ 	disp/mdp5/mdp5_plane.o \
+ 	disp/mdp5/mdp5_smp.o \
+ 
++msm-display-$(CONFIG_DRM_MSM_DCP) += \
++	dcp/hfi/hfi_packer.o \
++	dcp/hfi/hfi_unpacker.o \
++	dcp/hfi/hfi_utils.o
++
+ msm-display-$(CONFIG_DRM_MSM_DPU) += \
+ 	disp/dpu1/dpu_core_perf.o \
+ 	disp/dpu1/dpu_crtc.o \
+diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_common.h b/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_common.h
 new file mode 100644
-index 000000000000..4d827d39c711
+index 000000000000..8e58a50f600c
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml
-@@ -0,0 +1,96 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/display/msm/qcom,dcp-power.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_common.h
+@@ -0,0 +1,182 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
 +
-+title: Qualcomm Display Co-Processor (DCP) host interface
++#ifndef __H_HFI_DEFS_COMMON_H__
++#define __H_HFI_DEFS_COMMON_H__
 +
-+maintainers:
-+  - Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
++#include <linux/bits.h>
 +
-+description: |
-+  The Qualcomm Display Co-Processor (DCP) is a firmware-controlled display
-+  subsystem. Its host interface comprises a VirtIO-MMIO register window and an
-+  IPCC mailbox channel with an interrupt for notification signaling.
++/* Boolean property values. */
++#define HFI_FALSE		0
++#define HFI_TRUE		1
 +
-+properties:
-+  compatible:
-+    const: qcom,dcp-power
++#define HFI_MAX_PLANES  4 /* Maximum number of planes supported */
 +
-+  '#address-cells':
-+    const: 2
++#define HFI_MAX_COLOR_COMPONENTS  3 /* Maximum number of color components supported */
++#define HFI_DHDR_PAYLOAD_MAX_SIZE 32 /* Maximum dynamic HDR payload size */
 +
-+  '#size-cells':
-+    const: 2
++/* Color-format class is encoded in bits 31:24. */
++enum hfi_color_formats {
++	/* Interleaved RGB */
++	HFI_COLOR_FORMAT_INTERLEAVED_RGB_MIN        = 0x01000000,
++	HFI_COLOR_FORMAT_RGB565                     = 0x01000001,
++	HFI_COLOR_FORMAT_RGB888                     = 0x01000002,
++	HFI_COLOR_FORMAT_ARGB8888                   = 0x01000003,
++	HFI_COLOR_FORMAT_RGBA8888                   = 0x01000004,
++	HFI_COLOR_FORMAT_XRGB8888                   = 0x01000005,
++	HFI_COLOR_FORMAT_RGBX8888                   = 0x01000006,
++	HFI_COLOR_FORMAT_ARGB1555                   = 0x01000007,
++	HFI_COLOR_FORMAT_RGBA5551                   = 0x01000008,
++	HFI_COLOR_FORMAT_XRGB1555                   = 0x01000009,
++	HFI_COLOR_FORMAT_RGBX5551                   = 0x0100000a,
++	HFI_COLOR_FORMAT_ARGB4444                   = 0x0100000b,
++	HFI_COLOR_FORMAT_RGBA4444                   = 0x0100000c,
++	HFI_COLOR_FORMAT_RGBX4444                   = 0x0100000d,
++	HFI_COLOR_FORMAT_XRGB4444                   = 0x0100000e,
++	HFI_COLOR_FORMAT_ARGB2_10_10_10             = 0x0100000f,
++	HFI_COLOR_FORMAT_XRGB2_10_10_10             = 0x01000010,
++	HFI_COLOR_FORMAT_RGBA10_10_10_2             = 0x01000011,
++	HFI_COLOR_FORMAT_RGBX10_10_10_2             = 0x01000012,
++	HFI_COLOR_FORMAT_ARGB_FP_16                 = 0x01000013,
++	HFI_COLOR_FORMAT_RGBA_FP_16                 = 0x01000014,
++	HFI_COLOR_FORMAT_RGBA8888_TILED             = 0x01000015,
++	HFI_COLOR_FORMAT_RGBX8888_TILED             = 0x01000016,
++	HFI_COLOR_FORMAT_RGBA10_10_10_2_TILED       = 0x01000017,
++	HFI_COLOR_FORMAT_RGBX10_10_10_2_TILED       = 0x01000018,
++	HFI_COLOR_FORMAT_RGB888_BYPASS              = 0x01000019,
++	HFI_COLOR_FORMAT_INTERLEAVED_RGB_MAX        = 0x01ffffff,
++	/* Interleaved BGR */
++	HFI_COLOR_FORMAT_INTERLEAVED_BGR_MIN        = 0x02000000,
++	HFI_COLOR_FORMAT_BGR565                     = 0x02000001,
++	HFI_COLOR_FORMAT_BGR888                     = 0x02000002,
++	HFI_COLOR_FORMAT_ABGR8888                   = 0x02000003,
++	HFI_COLOR_FORMAT_BGRA8888                   = 0x02000004,
++	HFI_COLOR_FORMAT_BGRX8888                   = 0x02000005,
++	HFI_COLOR_FORMAT_XBGR8888                   = 0x02000006,
++	HFI_COLOR_FORMAT_ABGR1555                   = 0x02000007,
++	HFI_COLOR_FORMAT_BGRA5551                   = 0x02000008,
++	HFI_COLOR_FORMAT_XBGR1555                   = 0x02000009,
++	HFI_COLOR_FORMAT_BGRX5551                   = 0x0200000a,
++	HFI_COLOR_FORMAT_ABGR4444                   = 0x0200000b,
++	HFI_COLOR_FORMAT_BGRA4444                   = 0x0200000c,
++	HFI_COLOR_FORMAT_BGRX4444                   = 0x0200000d,
++	HFI_COLOR_FORMAT_XBGR4444                   = 0x0200000e,
++	HFI_COLOR_FORMAT_ABGR2_10_10_10             = 0x0200000f,
++	HFI_COLOR_FORMAT_XBGR2_10_10_10             = 0x02000010,
++	HFI_COLOR_FORMAT_BGRA10_10_10_2             = 0x02000011,
++	HFI_COLOR_FORMAT_BGRX10_10_10_2             = 0x02000012,
++	HFI_COLOR_FORMAT_ABGR16_FP_16               = 0x02000013,
++	HFI_COLOR_FORMAT_BGRA16_FP_16               = 0x02000014,
++	HFI_COLOR_FORMAT_INTERLEAVED_BGR_MAX        = 0x02ffffff,
++	/* Compressed RGBA UBWC 3.0/ 4.x / 5.0 Lossless */
++	HFI_COLOR_FORMAT_RGBA_UBWC_LOSSLESS_MIN     = 0x03000000,
++	HFI_COLOR_FORMAT_UBWC_RGBA8888              = 0x03000001,
++	HFI_COLOR_FORMAT_UBWC_RGBA10_10_10_2        = 0x03000002,
++	HFI_COLOR_FORMAT_UBWC_RGBA16_16_16_16_F     = 0x03000003,
++	HFI_COLOR_FORMAT_UBWC_RGB565                = 0x03000004,
++	HFI_COLOR_FORMAT_UBWC_RGBX8888              = 0x03000005,
++	HFI_COLOR_FORMAT_UBWC_RGBX10_10_10_2        = 0x03000006,
++	HFI_COLOR_FORMAT_RGBA_UBWC_LOSSLESS_MAX     = 0x03ffffff,
++	/* Compressed RGBA UBWC 5.0 Lossy */
++	HFI_COLOR_FORMAT_RGBA_UBWC_LOSSY_MIN        = 0x04000000,
++	HFI_COLOR_FORMAT_UBWC_RGBA8888_L_8_5        = 0x04000001,
++	HFI_COLOR_FORMAT_UBWC_RGBA8888_L_2_1        = 0x04000002,
++	HFI_COLOR_FORMAT_RGBA_UBWC_LOSSY_MAX        = 0x04ffffff,
++	/* Linear / Uncompressed YUV420 / FSC */
++	HFI_COLOR_FORMAT_LINEAR_MIN                 = 0x05000000,
++	HFI_COLOR_FORMAT_YU12                       = 0x05000001,
++	HFI_COLOR_FORMAT_YV12                       = 0x05000002,
++	HFI_COLOR_FORMAT_NV12                       = 0x05000003,
++	HFI_COLOR_FORMAT_NV21                       = 0x05000004,
++	HFI_COLOR_FORMAT_P010                       = 0x05000005,
++	HFI_COLOR_FORMAT_YUYV                       = 0x05000006,
++	HFI_COLOR_FORMAT_YVYU                       = 0x05000007,
++	HFI_COLOR_FORMAT_UYVY                       = 0x05000008,
++	HFI_COLOR_FORMAT_VYUY                       = 0x05000009,
++	HFI_COLOR_FORMAT_FSC_R                      = 0x0500000a,
++	HFI_COLOR_FORMAT_FSC_G                      = 0x0500000b,
++	HFI_COLOR_FORMAT_FSC_B                      = 0x0500000c,
++	HFI_COLOR_FORMAT_FSC_ALPHA                  = 0x0500000d,
++	HFI_COLOR_FORMAT_P210                       = 0x0500000e,
++	HFI_COLOR_FORMAT_Y10                        = 0x0500000f,
++	HFI_COLOR_FORMAT_A10                        = 0x05000010,
++	HFI_COLOR_FORMAT_Y10_MSB_ALIGN              = 0x05000011,
++	HFI_COLOR_FORMAT_A10_MSB_ALIGN              = 0x05000012,
++	HFI_COLOR_FORMAT_Y8                         = 0x05000013,
++	HFI_COLOR_FORMAT_LINEAR_MAX                 = 0x05ffffff,
++	/* Compressed UBWC 3.0 / 4.x / 5.0 Lossless / FSC */
++	HFI_COLOR_FORMAT_UBWC_LOSSLESS_MIN          = 0x06000000,
++	HFI_COLOR_FORMAT_UBWC_NV12                  = 0x06000001,
++	HFI_COLOR_FORMAT_UBWC_NV12_INTERLACE        = 0x06000002,
++	HFI_COLOR_FORMAT_UBWC_TP10                  = 0x06000003,
++	HFI_COLOR_FORMAT_UBWC_P010                  = 0x06000004,
++	HFI_COLOR_FORMAT_UBWC_FSC_R                 = 0x06000005,
++	HFI_COLOR_FORMAT_UBWC_FSC_G                 = 0x06000006,
++	HFI_COLOR_FORMAT_UBWC_FSC_B                 = 0x06000007,
++	HFI_COLOR_FORMAT_UBWC_FSC_ALPHA             = 0x06000008,
++	HFI_COLOR_FORMAT_UBWC_FSC_R_4R              = 0x06000009,
++	HFI_COLOR_FORMAT_UBWC_FSC_G_4R              = 0x0600000a,
++	HFI_COLOR_FORMAT_UBWC_FSC_B_4R              = 0x0600000b,
++	HFI_COLOR_FORMAT_UBWC_FSC_ALPHA_4R          = 0x0600000c,
++	HFI_COLOR_FORMAT_UBWC_ABGR_NV12_4R_4Y       = 0x0600000d,
++	HFI_COLOR_FORMAT_UBWC_P210                  = 0x0600000e,
++	HFI_COLOR_FORMAT_UBWC_Y10                   = 0x0600000f,
++	HFI_COLOR_FORMAT_UBWC_A10                   = 0x06000010,
 +
-+  ranges: true
++	HFI_COLOR_FORMAT_UBWC_LOSSLESS_MAX          = 0x06ffffff,
++	/* Compressed UBWC 3.0 / 4.x / 5.0 Lossy */
++	HFI_COLOR_FORMAT_UBWC_LOSSY_MIN             = 0x07000000,
++	HFI_COLOR_FORMAT_UBWC_NV12_LOSSY            = 0x07000001,
++	HFI_COLOR_FORMAT_UBWC_TP10_LOSSY            = 0x07000002,
++	HFI_COLOR_FORMAT_UBWC_LOSSY_MAX             = 0x07ffffff,
++};
 +
-+  mboxes:
-+    maxItems: 1
++/* Shared HFI buffer descriptor. */
++struct hfi_buff {
++	u32 addr_l;
++	u32 addr_h;
++	u32 size;
++	u32 version;
++	u32 flags;
++};
 +
-+  interrupts:
-+    maxItems: 1
-+    description: IPCC notification interrupt.
++/* Multi-plane HFI buffer descriptor. */
++struct hfi_plane_buff {
++	u32 addr_l[HFI_MAX_PLANES];
++	u32 addr_h[HFI_MAX_PLANES];
++	u32 size;
++	u32 version;
++	u32 flags;
++	u32 format;
++};
 +
-+patternProperties:
-+  '^virtio@[0-9a-f]+$':
-+    type: object
-+    allOf:
-+      - $ref: /schemas/virtio/mmio.yaml#
-+    properties:
-+      display-subsystem:
-+        $ref: /schemas/display/msm/qcom,dcp.yaml#
++/* 64-bit HFI property value. */
++struct hfi_prop_u64 {
++	u32 val_lo;
++	u32 val_hi;
++};
 +
-+    required:
-+      - iommus
-+      - iommu-ranges
-+      - dma-coherent
-+      - display-subsystem
++#define HFI_BUFF_FEATURE_ENABLE         BIT(0)
++#define HFI_BUFF_FEATURE_BROADCAST      BIT(1)
++#define HFI_BUFF_FEATURE_HW_BLK_IDX_0   BIT(2)
++#define HFI_BUFF_FEATURE_HW_BLK_IDX_1   BIT(3)
++#define HFI_BUFF_FEATURE_HW_BLK_IDX_2   BIT(4)
++#define HFI_BUFF_FEATURE_HW_BLK_IDX_3   BIT(5)
++#define HFI_BUFF_3D_LUT_MODE_A          BIT(16)
++#define HFI_BUFF_3D_LUT_MODE_B          BIT(17)
++/* Buffer descriptor visible to the DPU. */
++struct hfi_buff_dpu {
++	u32 flags;
++	u32 iova;
++	u32 len;
++};
 +
-+required:
-+  - compatible
-+  - '#address-cells'
-+  - '#size-cells'
-+  - mboxes
-+  - interrupts
++/* HFI subsystem identifiers. */
++enum hfi_subsystem_type {
++	HFI_SUBSYSTEM_TYPE_LSR = 0,
++	HFI_SUBSYSTEM_TYPE_GMU = 1
++};
 +
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    dcp-power {
-+        compatible = "qcom,dcp-power";
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        mboxes = <&ipcc 13 5>;
-+        interrupt-parent = <&ipcc>;
-+        interrupts = <13 5 IRQ_TYPE_EDGE_RISING>;
-+
-+        virtio@9be8000 {
-+            compatible = "virtio,mmio";
-+            reg = <0x0 0x09be8000 0x0 0x1000>;
-+            interrupt-parent = <&intc>;
-+            interrupts = <GIC_ESPI 956 IRQ_TYPE_LEVEL_HIGH>;
-+            iommus = <&apps_smmu 0x15a3 0x0>;
-+            iommu-ranges = <0x0 0x84000000 0x0 0x04000000>;
-+            dma-coherent;
-+
-+            display-subsystem {
-+                compatible = "virtio,device34";
-+                iommus = <&apps_smmu 0x400 0x2>;
-+
-+                #address-cells = <1>;
-+                #size-cells = <0>;
-+
-+                ports {
-+                    #address-cells = <1>;
-+                    #size-cells = <0>;
-+                };
-+            };
-+        };
-+    };
-diff --git a/Documentation/devicetree/bindings/display/msm/qcom,dcp.yaml b/Documentation/devicetree/bindings/display/msm/qcom,dcp.yaml
++#endif /* __H_HFI_DEFS_COMMON_H__ */
+diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_pack_unpack_common.h b/drivers/gpu/drm/msm/dcp/hfi/hfi_pack_unpack_common.h
 new file mode 100644
-index 000000000000..a67c03ac29f5
+index 000000000000..b767e6ee8e40
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/display/msm/qcom,dcp.yaml
-@@ -0,0 +1,177 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/display/msm/qcom,dcp.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_pack_unpack_common.h
+@@ -0,0 +1,79 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
 +
-+title: Qualcomm Display Co-Processor (DCP)
++#ifndef __H_HFI_PACK_UNPACK_COMMON_H__
++#define __H_HFI_PACK_UNPACK_COMMON_H__
 +
-+maintainers:
-+  - Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
++#include <linux/string.h>
++#include <linux/kernel.h>
++#include <linux/errno.h>
++#include "hfi_packet.h"
 +
-+description: |
-+  The Qualcomm Display Co-Processor (DCP) contains a firmware-controlled
-+  display subsystem. This VirtIO function describes its display interfaces:
-+  INTF output ports connect to attached panels or DSI hosts, and interface
-+  child nodes describe the protocol-specific interface, such as DSI.
++/* Header size field width. */
++#define HFI_HEADER_SIZE_MAX                                   0x00ffffff
++/* Packet size field width. */
++#define HFI_PACKET_SIZE_MAX                                   0x000fffff
 +
-+allOf:
-+  - $ref: /schemas/virtio/virtio-device.yaml#
++#define HFI_HEADER_CMD_BUFF_TYPE_START_BIT                                   24
++#define HFI_PACKET_PAYLOAD_TYPE_START_BIT                                21
 +
-+properties:
-+  compatible:
-+    const: virtio,device34
++#define GET_HEADER_SIZE(data)           \
++	((data) & ((1 << HFI_HEADER_CMD_BUFF_TYPE_START_BIT) - 1))
++#define GET_HEADER_CMD_BUFF_TYPE(data)         \
++	((data) >> HFI_HEADER_CMD_BUFF_TYPE_START_BIT)
++#define GET_PACKET_SIZE(data)           \
++	((data) & ((1 << HFI_PACKET_PAYLOAD_TYPE_START_BIT) - 1))
++#define GET_PACKET_PAYLOAD_TYPE(data)   \
++	((data) >> HFI_PACKET_PAYLOAD_TYPE_START_BIT)
 +
-+  iommus:
-+    maxItems: 1
-+    description:
-+      SMMU context used by DCP firmware to access GEM framebuffers. This
-+      is separate from the HFI transport context specified by the
-+      iommus property on the parent DCP transport node.
-+      The child context is used for framebuffer DMA performed by DCP
-+      firmware, while the parent context is used for VirtIO transport and HFI
-+      queue buffers. These contexts represent distinct firmware-visible DMA
-+      address spaces and must not be used interchangeably.
++static inline struct hfi_packet *hfi_packet_first(struct hfi_header *hdr)
++{
++	return (struct hfi_packet *)((u8 *)hdr + sizeof(*hdr));
++}
 +
-+  "#address-cells":
-+    const: 1
++static inline struct hfi_packet *hfi_packet_append(struct hfi_header *hdr)
++{
++	return (struct hfi_packet *)((u8 *)hdr +
++		GET_HEADER_SIZE(hdr->cmd_buff_info));
++}
 +
-+  "#size-cells":
-+    const: 0
++static inline struct hfi_packet *hfi_packet_next(struct hfi_packet *packet)
++{
++	return (struct hfi_packet *)((u8 *)packet +
++		GET_PACKET_SIZE(packet->payload_info));
++}
 +
-+  ports:
-+    $ref: /schemas/graph.yaml#/properties/ports
-+    description: |
-+      DPU INTF output-only ports. The port number matches the firmware INTF
-+      index. The corresponding interface@N child has a reg value matching
-+      the port number; its protocol-specific child describes the display
-+      interface. For a directly attached panel, the graph endpoint connects
-+      to the panel. For a DSI bridge, it connects to the input endpoint of the
-+      nested DSI host; the DSI host's output endpoint connects to the DSI
-+      bridge. Each INTF index is represented by one interface node, avoiding
-+      duplicate reg values when different interface protocols are used.
-+      Unused INTF ports are omitted.
-+    unevaluatedProperties: false
-+    patternProperties:
-+      "^port@[0-9a-f]+$":
-+        $ref: /schemas/graph.yaml#/$defs/port-base
-+        unevaluatedProperties: false
-+        properties:
-+          endpoint:
-+            $ref: /schemas/graph.yaml#/$defs/endpoint-base
-+            unevaluatedProperties: false
-+            required:
-+              - remote-endpoint
++/* Shared command-buffer handle. */
++struct hfi_cmd_buff_hdl {
++	void *cmd_buffer;
++	u32 size;
++};
 +
-+patternProperties:
-+  "^interface@[0-9a-f]+$":
-+    type: object
-+    properties:
-+      "#address-cells":
-+        const: 1
-+      "#size-cells":
-+        const: 0
-+      reg:
-+        maxItems: 1
-+        description: DCP INTF index matching the output port.
-+    patternProperties:
-+      "^dsi@[0-9a-f]+$":
-+        type: object
-+        allOf:
-+          - $ref: /schemas/display/dsi-controller.yaml#
-+        properties:
-+          reg:
-+            maxItems: 1
-+            description: DSI host index.
-+          ports:
-+            $ref: /schemas/graph.yaml#/properties/ports
-+            description: |
-+              DSI host graph ports used when a DSI peripheral is an external
-+              DRM bridge. Port 0 connects to the DCP INTF endpoint, and port 1
-+              connects to the DSI bridge input. Directly attached panels can
-+              continue to use the panel child node and DCP INTF graph.
-+            unevaluatedProperties: false
-+            patternProperties:
-+              "^port@[0-9a-f]+$":
-+                $ref: /schemas/graph.yaml#/$defs/port-base
-+                unevaluatedProperties: false
-+                properties:
-+                  endpoint:
-+                    $ref: /schemas/graph.yaml#/$defs/endpoint-base
-+                    unevaluatedProperties: false
-+                    required:
-+                      - remote-endpoint
-+            required:
-+              - port@0
-+              - port@1
-+        required:
-+          - reg
-+          - "#address-cells"
-+          - "#size-cells"
-+        unevaluatedProperties: false
-+    required:
-+      - reg
-+      - "#address-cells"
-+      - "#size-cells"
-+    unevaluatedProperties: false
++/* Packed HFI property key/value entry. */
++struct hfi_kv_info {
++	u32 key;
++	void *value_ptr;
++};
 +
-+required:
-+  - compatible
-+  - iommus
-+  - "#address-cells"
-+  - "#size-cells"
-+  - ports
++/* HFI header fields. */
++struct hfi_header_info {
++	u32 num_packets;
++	enum hfi_cmd_buff_type cmd_buff_type;
++	u32 object_id;
++	u32 header_id;
++};
 +
-+unevaluatedProperties: false
++/* HFI packet fields. */
++struct hfi_packet_info {
++	u32 cmd;
++	u32 id;
++	u32 flags;
++	u32 packet_id;
++	enum hfi_packet_payload_type payload_type;
++	u32 payload_size;
++	void *payload_ptr;
++};
 +
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
++#endif /* __H_HFI_PACK_UNPACK_COMMON_H__ */
+diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_packer.c b/drivers/gpu/drm/msm/dcp/hfi/hfi_packer.c
+new file mode 100644
+index 000000000000..291af4716544
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_packer.c
+@@ -0,0 +1,106 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
 +
-+    display-subsystem {
-+        compatible = "virtio,device34";
-+        iommus = <&apps_smmu 0x400 0x2>;
++#include "hfi_packer.h"
 +
-+        #address-cells = <1>;
-+        #size-cells = <0>;
++static int hfi_validate_cmd_buff_size(struct hfi_header *hdr,
++				      u32 allocated_size, u32 bytes_to_add)
++{
++	u32 bytes_used;
 +
-+        ports {
-+            #address-cells = <1>;
-+            #size-cells = <0>;
++	if (allocated_size < sizeof(struct hfi_header))
++		return -EINVAL;
 +
-+            port@1 {
-+                reg = <1>;
-+                dcp_intf1_out: endpoint {
-+                    remote-endpoint = <&panel_dcp_in>;
-+                };
-+            };
-+        };
++	bytes_used = GET_HEADER_SIZE(hdr->cmd_buff_info);
++	if (bytes_used < sizeof(*hdr) || bytes_used > allocated_size ||
++	    bytes_to_add > allocated_size - bytes_used ||
++	    bytes_used + bytes_to_add > HFI_HEADER_SIZE_MAX)
++		return -EINVAL;
 +
-+        interface@1 {
-+            reg = <1>;
-+            #address-cells = <1>;
-+            #size-cells = <0>;
++	return 0;
++}
 +
-+            dsi@0 {
-+                reg = <0>;
-+                #address-cells = <1>;
-+                #size-cells = <0>;
++u32 hfi_get_header_size(struct hfi_cmd_buff_hdl *cmd_buf_hdl)
++{
++	struct hfi_header *hdr = cmd_buf_hdl->cmd_buffer;
 +
-+                panel@0 {
-+                    compatible = "novatek,nt37801";
-+                    reg = <0>;
++	return GET_HEADER_SIZE(hdr->cmd_buff_info);
++}
 +
-+                    vddio-supply = <&vreg_l12b_1p8>;
-+                    vci-supply = <&vreg_l13b_3p0>;
-+                    vdd-supply = <&display_panel_vdd>;
-+                    reset-gpios = <&tlmm 210 GPIO_ACTIVE_LOW>;
++int hfi_create_header(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
++		      struct hfi_header_info *header_info)
++{
++	struct hfi_header *hdr;
 +
-+                    port {
-+                        panel_dcp_in: endpoint {
-+                            remote-endpoint = <&dcp_intf1_out>;
-+                        };
-+                    };
-+                };
-+            };
-+        };
-+    };
++	if (!cmd_buf_hdl || !cmd_buf_hdl->cmd_buffer || !header_info)
++		return -EINVAL;
++
++	hdr = cmd_buf_hdl->cmd_buffer;
++	if (cmd_buf_hdl->size < sizeof(*hdr))
++		return -EINVAL;
++
++	memset(hdr, 0, sizeof(*hdr));
++	hdr->cmd_buff_info = (header_info->cmd_buff_type <<
++		HFI_HEADER_CMD_BUFF_TYPE_START_BIT) | sizeof(*hdr);
++	hdr->object_id = header_info->object_id;
++	hdr->header_id = header_info->header_id;
++
++	return 0;
++}
++
++static int hfi_create_packet(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
++			     struct hfi_packet_info *packet_info,
++			     const void *payload, u32 payload_size)
++{
++	struct hfi_header *hdr;
++	struct hfi_packet *pkt_hdr;
++	u32 pkt_size;
++	int ret;
++
++	if (!cmd_buf_hdl || !cmd_buf_hdl->cmd_buffer || !packet_info ||
++	    (payload_size && !payload))
++		return -EINVAL;
++
++	if (payload_size > HFI_PACKET_SIZE_MAX - sizeof(struct hfi_packet))
++		return -EINVAL;
++
++	hdr = cmd_buf_hdl->cmd_buffer;
++	pkt_size = sizeof(*pkt_hdr) + payload_size;
++	ret = hfi_validate_cmd_buff_size(hdr, cmd_buf_hdl->size, pkt_size);
++	if (ret)
++		return ret;
++
++	pkt_hdr = hfi_packet_append(hdr);
++	memset(pkt_hdr, 0, sizeof(*pkt_hdr));
++	pkt_hdr->payload_info = (packet_info->payload_type <<
++		HFI_PACKET_PAYLOAD_TYPE_START_BIT) | pkt_size;
++	pkt_hdr->cmd = packet_info->cmd;
++	pkt_hdr->flags = packet_info->flags;
++	pkt_hdr->id = packet_info->id;
++	pkt_hdr->packet_id = packet_info->packet_id;
++	if (payload_size)
++		memcpy(pkt_hdr + 1, payload, payload_size);
++
++	hdr->cmd_buff_info += pkt_size;
++	hdr->num_packets++;
++
++	return 0;
++}
++
++int hfi_create_full_packet(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
++			   struct hfi_packet_info *packet_info)
++{
++	if (!packet_info)
++		return -EINVAL;
++
++	return hfi_create_packet(cmd_buf_hdl, packet_info,
++		packet_info->payload_ptr, packet_info->payload_size);
++}
++
++int hfi_create_packet_header(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
++			     struct hfi_packet_info *packet_info)
++{
++	return hfi_create_packet(cmd_buf_hdl, packet_info, NULL, 0);
++}
+diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_packer.h b/drivers/gpu/drm/msm/dcp/hfi/hfi_packer.h
+new file mode 100644
+index 000000000000..460c11c72416
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_packer.h
+@@ -0,0 +1,65 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __H_HFI_PACKER_H__
++#define __H_HFI_PACKER_H__
++
++#ifdef __cplusplus
++extern "C" {
++#endif /* __cplusplus */
++
++#include <linux/kernel.h>
++#include <linux/string.h>
++
++#include "hfi_pack_unpack_common.h"
++
++/* Pack a property ID, version, and size into one key. */
++#define HFI_PACK_KEY(property_id, version, dsize) \
++	((property_id) | ((version) << 20) | ((dsize) << 24))
++
++/* Pack a version-zero property and return its serialized word count. */
++#define HFI_PACK(payload, property_id, ...) \
++({ \
++	const u32 __hfi_values[] = { __VA_ARGS__ }; \
++	u32 *__hfi_payload = (payload); \
++	u32 __hfi_count = ARRAY_SIZE(__hfi_values); \
++\
++	*__hfi_payload++ = HFI_PACK_KEY(property_id, 0, __hfi_count); \
++	memcpy(__hfi_payload, __hfi_values, sizeof(__hfi_values)); \
++	__hfi_count + 1; \
++})
++
++/* Pack a property with an explicitly selected protocol version. */
++#define HFI_PACK_VERSION(payload, property_id, version, ...) \
++({ \
++	const u32 __hfi_values[] = { __VA_ARGS__ }; \
++	u32 *__hfi_payload = (payload); \
++	u32 __hfi_count = ARRAY_SIZE(__hfi_values); \
++\
++	*__hfi_payload++ = HFI_PACK_KEY(property_id, version, __hfi_count); \
++	memcpy(__hfi_payload, __hfi_values, sizeof(__hfi_values)); \
++	__hfi_count + 1; \
++})
++
++/** hfi_get_header_size() - Return the bytes used by an HFI header. */
++u32 hfi_get_header_size(struct hfi_cmd_buff_hdl *cmd_buf_hdl);
++
++/** hfi_create_header() - Initialize an HFI command header. */
++int hfi_create_header(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
++		      struct hfi_header_info *header_info);
++
++/** hfi_create_full_packet() - Append a packet and its payload. */
++int hfi_create_full_packet(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
++			   struct hfi_packet_info *packet_info);
++
++/** hfi_create_packet_header() - Append a packet without a payload. */
++int hfi_create_packet_header(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
++			     struct hfi_packet_info *packet_info);
++
++#ifdef __cplusplus
++}
++#endif /* __cplusplus */
++
++#endif /* __H_HFI_PACKER_H__ */
+diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_packet.h b/drivers/gpu/drm/msm/dcp/hfi/hfi_packet.h
+new file mode 100644
+index 000000000000..80c6b2b64cfd
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_packet.h
+@@ -0,0 +1,76 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __H_HFI_PACKET_H__
++#define __H_HFI_PACKET_H__
++
++#include "hfi_defs_common.h"
++
++/* HFI header: size [23:0], command-buffer type [31:24]. */
++struct hfi_header {
++	u32 cmd_buff_info;
++	u16 device_id;
++	u16 object_id;
++	u32 timestamp_hi;
++	u32 timestamp_lo;
++	u32 header_id;
++	u32 reserved[2];
++	u32 num_packets;
++};
++
++/* HFI packet: size [20:0], payload type [31:21]. */
++struct hfi_packet {
++	u32 payload_info;
++	u32 cmd;
++	u32 flags;
++	u32 id;
++	u32 packet_id;
++	u32 reserved[3];
++};
++
++/* Command-buffer flags stored in object_id[15:8]. */
++enum hfi_cmd_buff_flag {
++	HFI_CMD_BUFF_FLAG_NONE    = 0x00,
++	HFI_CMD_BUFF_FLAG_ASYNC   = 0x01,
++	HFI_CMD_BUFF_FLAG_NO_WAIT = 0x02,
++};
++
++/* Packet payload encodings. */
++enum hfi_packet_payload_type {
++	HFI_PAYLOAD_NONE                = 0x0,
++	HFI_PAYLOAD_U32                 = 0x1,
++	HFI_PAYLOAD_U32_ARRAY           = 0x2,
++	HFI_PAYLOAD_U64                 = 0x3,
++	HFI_PAYLOAD_U64_ARRAY           = 0x4,
++	HFI_PAYLOAD_BLOB                = 0x5,
++};
++
++/* Command-buffer groups encoded in command headers. */
++enum hfi_cmd_buff_type {
++	HFI_CMD_BUFF_SYSTEM          = 0x1,
++	HFI_CMD_BUFF_DEVICE          = 0x2,
++	HFI_CMD_BUFF_DISPLAY         = 0x3,
++	HFI_CMD_BUFF_DEBUG           = 0x4,
++	HFI_CMD_BUFF_VIRTUALIZATION  = 0x5,
++};
++
++/* Host-to-firmware packet flags. */
++enum hfi_packet_tx_flags {
++	HFI_TX_FLAGS_NONE              = 0x0,
++	HFI_TX_FLAGS_INTR_REQUIRED     = 0x1,
++	HFI_TX_FLAGS_RESPONSE_REQUIRED = 0x2,
++	HFI_TX_FLAGS_NON_DISCARDABLE   = 0x4,
++};
++
++/* Firmware-to-host packet flags. */
++enum hfi_packet_rx_flags {
++	HFI_RX_FLAGS_NONE               = 0x0,
++	HFI_RX_FLAGS_SUCCESS            = 0x1,
++	HFI_RX_FLAGS_INFORMATION        = 0x2,
++	HFI_RX_FLAGS_DEVICE_ERROR       = 0x4,
++	HFI_RX_FLAGS_SYSTEM_ERROR       = 0x8,
++};
++
++#endif /* __H_HFI_PACKET_H__ */
+diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.c b/drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.c
+new file mode 100644
+index 000000000000..e5b1a1c48b01
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.c
+@@ -0,0 +1,157 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include "hfi_unpacker.h"
++
++static int hfi_sanitize_cmd_buff(struct hfi_header *hdr)
++{
++	struct hfi_packet *packet;
++	u32 packet_size, total_pkt_size = sizeof(*hdr);
++	u32 hdr_size = GET_HEADER_SIZE(hdr->cmd_buff_info);
++	int i;
++
++	if (hdr_size < sizeof(*hdr) + sizeof(*packet) || !hdr->num_packets)
++		return -EINVAL;
++
++	packet = hfi_packet_first(hdr);
++	for (i = 0; i < hdr->num_packets; i++) {
++		if (total_pkt_size > hdr_size - sizeof(*packet))
++			return -EINVAL;
++
++		packet_size = GET_PACKET_SIZE(packet->payload_info);
++		if (packet_size < sizeof(*packet) ||
++		    packet_size > hdr_size - total_pkt_size)
++			return -EINVAL;
++
++		total_pkt_size += packet_size;
++		packet = hfi_packet_next(packet);
++	}
++
++	return hdr_size == total_pkt_size ? 0 : -EINVAL;
++}
++
++static struct hfi_packet *hfi_packet_at(struct hfi_header *hdr, u32 packet_num)
++{
++	struct hfi_packet *packet = hfi_packet_first(hdr);
++
++	while (--packet_num)
++		packet = hfi_packet_next(packet);
++
++	return packet;
++}
++
++int hfi_unpacker_get_header_info(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
++				 struct hfi_header_info *header_info)
++{
++	struct hfi_header *hdr;
++	u32 hdr_size;
++
++	if (!cmd_buf_hdl || !cmd_buf_hdl->cmd_buffer || !header_info)
++		return -EINVAL;
++
++	hdr = cmd_buf_hdl->cmd_buffer;
++	hdr_size = GET_HEADER_SIZE(hdr->cmd_buff_info);
++	if (hdr_size < sizeof(*hdr) || hdr_size > cmd_buf_hdl->size)
++		return -EINVAL;
++
++	header_info->num_packets = hdr->num_packets;
++	header_info->cmd_buff_type = GET_HEADER_CMD_BUFF_TYPE(hdr->cmd_buff_info);
++	header_info->object_id = hdr->object_id;
++	header_info->header_id = hdr->header_id;
++
++	return 0;
++}
++
++int hfi_unpacker_get_packet_info(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
++				 u32 packet_num,
++				 struct hfi_packet_info *packet_info)
++{
++	struct hfi_header *hdr;
++	struct hfi_packet *packet;
++	u32 packet_size;
++
++	if (!cmd_buf_hdl || !cmd_buf_hdl->cmd_buffer || !packet_info ||
++	    !packet_num)
++		return -EINVAL;
++
++	hdr = cmd_buf_hdl->cmd_buffer;
++	if (GET_HEADER_SIZE(hdr->cmd_buff_info) > cmd_buf_hdl->size ||
++	    packet_num > hdr->num_packets || hfi_sanitize_cmd_buff(hdr))
++		return -EINVAL;
++
++	packet = hfi_packet_at(hdr, packet_num);
++	packet_size = GET_PACKET_SIZE(packet->payload_info);
++	packet_info->cmd = packet->cmd;
++	packet_info->flags = packet->flags;
++	packet_info->id = packet->id;
++	packet_info->packet_id = packet->packet_id;
++	packet_info->payload_type = GET_PACKET_PAYLOAD_TYPE(packet->payload_info);
++	packet_info->payload_size = packet_size - sizeof(*packet);
++	packet_info->payload_ptr = packet_info->payload_size ?
++		(void *)(packet + 1) : NULL;
++
++	return 0;
++}
++
++int hfi_unpacker_get_kv_pairs_count(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
++				    struct hfi_packet_info *packet_info,
++				    u32 kv_payload_offset, u32 *num_props)
++{
++	if (!cmd_buf_hdl || !cmd_buf_hdl->cmd_buffer || !packet_info ||
++	    !packet_info->payload_ptr || !num_props ||
++	    kv_payload_offset > packet_info->payload_size ||
++	    !IS_ALIGNED(kv_payload_offset, sizeof(u32)) ||
++	    packet_info->payload_size - kv_payload_offset < sizeof(u32))
++		return -EINVAL;
++
++	*num_props = *(u32 *)((u8 *)packet_info->payload_ptr + kv_payload_offset);
++
++	return 0;
++}
++
++int hfi_unpacker_get_kv_pairs(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
++			      struct hfi_packet_info *packet_info,
++			      u32 kv_payload_offset, u32 num_props,
++			      struct hfi_kv_info *kv_pairs)
++{
++	u32 *kv_pairs_counter_idx, *kv_pairs_key;
++	u32 value_size, consumed;
++	int i;
++
++	if (!cmd_buf_hdl || !cmd_buf_hdl->cmd_buffer || !packet_info ||
++	    !packet_info->payload_ptr || !kv_pairs ||
++	    kv_payload_offset > packet_info->payload_size ||
++	    !IS_ALIGNED(kv_payload_offset, sizeof(u32)) ||
++	    packet_info->payload_size - kv_payload_offset < sizeof(u32))
++		return -EINVAL;
++
++	kv_pairs_counter_idx = (u32 *)((u8 *)packet_info->payload_ptr +
++		kv_payload_offset);
++	if (*kv_pairs_counter_idx != num_props)
++		return -EINVAL;
++
++	consumed = sizeof(u32);
++	for (i = 0; i < num_props; i++) {
++		u32 remaining;
++
++		if (consumed > packet_info->payload_size - kv_payload_offset ||
++		    packet_info->payload_size - kv_payload_offset - consumed <
++		    sizeof(u32))
++			return -EINVAL;
++
++		kv_pairs_key = (u32 *)((u8 *)kv_pairs_counter_idx + consumed);
++		value_size = (*kv_pairs_key & 0xff000000) >> 24;
++		remaining = packet_info->payload_size - kv_payload_offset -
++			consumed - sizeof(u32);
++		if (value_size > remaining / sizeof(u32))
++			return -EINVAL;
++
++		kv_pairs[i].key = *kv_pairs_key;
++		kv_pairs[i].value_ptr = kv_pairs_key + 1;
++		consumed += sizeof(u32) * (1 + value_size);
++	}
++
++	return 0;
++}
+diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.h b/drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.h
+new file mode 100644
+index 000000000000..9f893d4ad47c
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.h
+@@ -0,0 +1,77 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __H_HFI_UNPACKER_H__
++#define __H_HFI_UNPACKER_H__
++
++#ifdef __cplusplus
++extern "C" {
++#endif /* __cplusplus */
++
++#include "hfi_pack_unpack_common.h"
++
++/* Extract the property ID, version, and value size from a key. */
++#define HFI_UNPACK_KEY(key, property_id, version, size) \
++	do { \
++		typeof(key) __key = (key); \
++		(property_id) = __key & 0x000fffff; \
++		(version) = (__key & 0x00f00000) >> 20; \
++		(size) = (__key & 0xff000000) >> 24; \
++	} while (0)
++
++/**
++ * hfi_unpacker_get_header_info() - Parse the command-buffer header.
++ * @cmd_buf_hdl: Command buffer to inspect.
++ * @header_info: Receives the decoded header information.
++ *
++ * Return: 0 on success, or a negative errno.
++ */
++int hfi_unpacker_get_header_info(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
++				 struct hfi_header_info *header_info);
++
++/**
++ * hfi_unpacker_get_packet_info() - Parse one packet in a command buffer.
++ * @cmd_buf_hdl: Command buffer to inspect.
++ * @packet_num: One-based packet index.
++ * @packet_info: Receives the decoded packet information.
++ *
++ * Return: 0 on success, or a negative errno.
++ */
++int hfi_unpacker_get_packet_info(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
++				 u32 packet_num, struct hfi_packet_info *packet_info);
++
++/**
++ * hfi_unpacker_get_kv_pairs_count() - Count properties in a packet payload.
++ * @cmd_buf_hdl: Command buffer to inspect.
++ * @packet_info: Packet information returned by hfi_unpacker_get_packet_info().
++ * @kv_payload_offset: Byte offset where key/value pairs begin.
++ * @num_props: Receives the property count.
++ *
++ * Return: 0 on success, or a negative errno.
++ */
++int hfi_unpacker_get_kv_pairs_count(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
++				    struct hfi_packet_info *packet_info,
++				    u32 kv_payload_offset, u32 *num_props);
++
++/**
++ * hfi_unpacker_get_kv_pairs() - Decode properties from a packet payload.
++ * @cmd_buf_hdl: Command buffer to inspect.
++ * @packet_info: Packet information returned by hfi_unpacker_get_packet_info().
++ * @kv_payload_offset: Byte offset where key/value pairs begin.
++ * @num_props: Number of properties to decode.
++ * @kv_pairs: Receives the decoded property entries.
++ *
++ * Return: 0 on success, or a negative errno.
++ */
++int hfi_unpacker_get_kv_pairs(struct hfi_cmd_buff_hdl *cmd_buf_hdl,
++			      struct hfi_packet_info *packet_info,
++			      u32 kv_payload_offset, u32 num_props,
++			      struct hfi_kv_info *kv_pairs);
++
++#ifdef __cplusplus
++}
++#endif /* __cplusplus */
++
++#endif /* __H_HFI_UNPACKER_H__ */
+diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_utils.c b/drivers/gpu/drm/msm/dcp/hfi/hfi_utils.c
+new file mode 100644
+index 000000000000..71e720ffe3f0
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_utils.c
+@@ -0,0 +1,62 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include <linux/errno.h>
++#include <linux/types.h>
++
++#include "hfi_utils.h"
++
++int hfi_util_kv_parser_init(struct hfi_util_kv_parser *kv_parser,
++			    u32 bytes, u32 *payload)
++{
++	if (!kv_parser || !payload || bytes > HFI_UTIL_MAX_ALLOC)
++		return -EINVAL;
++
++	if (bytes % sizeof(u32))
++		return -EINVAL;
++
++	kv_parser->max_index  = bytes / sizeof(u32);
++	kv_parser->cur_offset = 0;
++	kv_parser->payload    = payload;
++
++	return 0;
++}
++
++int hfi_util_kv_parser_get_next(struct hfi_util_kv_parser *kv_parser,
++				u32 move, u32 *hfi_prop,
++				u32 **payload, u32 *max_words)
++{
++	if (!kv_parser || !payload || !hfi_prop || !max_words)
++		return -EINVAL;
++
++	if (kv_parser->cur_offset > kv_parser->max_index ||
++	    move > kv_parser->max_index - kv_parser->cur_offset)
++		return -EINVAL;
++
++	kv_parser->cur_offset += move;
++	*hfi_prop  = 0;
++	*payload   = NULL;
++	*max_words = 0;
++
++	/* End of payload is a valid result. */
++	if (kv_parser->cur_offset == kv_parser->max_index)
++		return 0;
++
++	if (kv_parser->cur_offset > kv_parser->max_index)
++		return -EINVAL;
++
++	if ((kv_parser->max_index - kv_parser->cur_offset) < 2)
++		return -EINVAL;
++
++	*hfi_prop  = kv_parser->payload[kv_parser->cur_offset++];
++	*payload   = &kv_parser->payload[kv_parser->cur_offset];
++	*max_words = kv_parser->max_index - kv_parser->cur_offset;
++	if (HFI_PROP_SZ(*hfi_prop) && HFI_PROP_SZ(*hfi_prop) > *max_words)
++		return -EINVAL;
++	if (HFI_PROP_SZ(*hfi_prop))
++		*max_words = HFI_PROP_SZ(*hfi_prop);
++
++	return 0;
++}
+diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_utils.h b/drivers/gpu/drm/msm/dcp/hfi/hfi_utils.h
+new file mode 100644
+index 000000000000..61fdc483ad47
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_utils.h
+@@ -0,0 +1,56 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef _HFI_UTILS_H_
++#define _HFI_UTILS_H_
++
++#include <linux/types.h>
++
++#define HFI_UTIL_MAX_ALLOC   4096
++#define HFI_PROP_ID(val)    ((val) & 0xfffff)
++#define HFI_PROP_SZ(val)    ((val) >> 24)
++#define HFI_VAL_L32(val)    ((val) & 0xffffffff)
++#define HFI_VAL_H32(val)    ((val) >> 32)
++
++/* Encode the major and minor feature versions in a property ID. */
++#define HFI_UTIL_PACK_VERSION(major, minor, prop_id) \
++	(((prop_id) & ~(0xf0f000)) | (((minor) & 0xf) << 20) | (((major) & 0xf) << 12))
++
++/**
++ * struct hfi_util_kv_parser - State for iterating key/value properties.
++ * @max_index: Number of u32 words available in @payload.
++ * @cur_offset: Current u32 offset.
++ * @payload: Property payload buffer.
++ */
++struct hfi_util_kv_parser {
++	u32 max_index;
++	u32 cur_offset;
++	u32 *payload;
++};
++
++/**
++ * hfi_util_kv_parser_init() - Initialize a key/value parser.
++ * @kv_parser: Parser state to initialize.
++ * @bytes: Payload size in bytes; must be u32-aligned.
++ * @payload: u32 payload buffer to parse.
++ *
++ * Return: 0 on success, or a negative errno.
++ */
++int hfi_util_kv_parser_init(struct hfi_util_kv_parser *kv_parser, u32 bytes, u32 *payload);
++
++/**
++ * hfi_util_kv_parser_get_next() - Read the next property from the payload.
++ * @kv_parser: Parser state, updated in place.
++ * @move: Number of u32 words occupied by the previous value.
++ * @hfi_prop: Receives the packed property key, or zero at end of input.
++ * @payload: Receives the property value pointer, or NULL at end of input.
++ * @max_words: Receives the available value length in u32 words.
++ *
++ * Return: 0 on success or end of input, or a negative errno.
++ */
++int hfi_util_kv_parser_get_next(struct hfi_util_kv_parser *kv_parser, u32 move,
++				u32 *hfi_prop, u32 **payload, u32 *max_words);
++
++#endif /* _HFI_UTILS_H_ */
 
 -- 
 2.43.0
