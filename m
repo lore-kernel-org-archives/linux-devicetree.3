@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798668546;
-	b=t3NNDhLL3FYcPgrCdTJPxmwlOHFbOmtxMMrJe5IDlFmWovFbl5djstgQ8WgQPVpZfvBT
-	 RcVhePjjtxQ79GkmxegKJO2Qjb6BKz3Cp1hIwRyh86gUNuiBMYTwM4nCx2hUD7tInZ6TC
-	 1kd0oXvT3r5PNAr8xvyDqdnr3FwgAKLPY8dsLaDb4kEaV8seWl2BEjvNS3du6uvcRqoH8
-	 z61wbAl8IX4LkrvGLgf3/T2MiJLBh+VJQPaSfj3B+buhZVCp9PADHboUzbt1INPpRdPIL
-	 6d3yJ5LnnLZrIoa1so+k7iwT2XD4dRVkfSW5Xatb4g8Lvf+5Qpjd6dX9djNBTsZKiHQ==
+	t=1798669500;
+	b=EPt9We5U4dVcHyI/R00uQrZyYBZmZvgdNKsY1of4R8/1arKcQlP8ELkSkwAaDCmMqULP
+	 y3FTP1FryXD9BSWu7+jwdqFqZLX0HIaj+wWdHi01f0jGheRXEMcmsVKY3D8p4VF9i+PRs
+	 88eS3D0g+4vkdmFcB7exwLE+MzMvY11lDiKXghHSPTqFrTQjkP1NN951AYatf/XgQvi4P
+	 q5dDB2TVBVD8yDMCRa6v4JJ9/MiBai1Sqosat3x9e4dAaE8flT3tWEaUzr4WIr9OCgwwS
+	 WqRHyQFzIP3ypmke3qPjqxm2qpxaJ0lfRJxYx3MAmUAStBCsQAjFcfaK4SSO5VTQOyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798668546;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=smMG3IwwP1vYsT1NWJAYey8r/3o5MHSorUESu4UBGhE=;
-	b=YyEedwR3rnw5KbGjWt21qSahLre1GHDB6ZZS4C8CBnprklg4Nn13sp4Bz94HNyry8FHR
-	 7xv2abk5heM62KTlmBTwDxnu2/40MmxlopYha6itq1sqOCy+ozWPEg869ffKquRoZ7UBW
-	 FQrZ7dAWWMvZMw36werIBh2a1coMU77xk4YWnz0PpaQur+U2A3LCEUVA1ff3sYUBrOAZw
-	 o4YkL69rEM5Ivehj3kmsgnvLvX+1HHgoC33xT/jIoj2/2KlPz6Cv3U/DX/IIiKI9qrGWQ
-	 4swFsU3VTnJ/3KqTUZYNNrKq2U9YuQfWgJfiG2wVoyTNVzki766Gl/YMw56iTvWp29w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798669500;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
+	 X-QCInternal:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=+yE8LMjRGFnGzAgzQFqafaInfiusqOsBomgvOjbSemE=;
+	b=GlEqXCsBcyJUKpBI1cAhVXyLPz8YykcfVpn77WFdbO5mGRjdYWO7aPSucPW4nXzjLpqg
+	 5dle0559d+cl2SCSWQXVeajB9KLmrNoEnFViXNkJDoqdkybhTkY9k/wp4zjSQdyEJXInW
+	 emfL2DNaAtueMHy2RyoRi0TuSDfWCI18BNJSQe7xs2Hb6l9i6D5V6xJH5BGPqu++h7K/5
+	 u28626cQfJeUYJXNwPYirRuD7wOa45toTvaa6cJEpkaZQWdEv1ZRvGLfNht2M2Ibv+0xZ
+	 KbvXsPBE+b9o23tIREoEYHW4LWQ/9ioYveWzX9JDJmeno6XHRRCRx/fenGWWCzdb31A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NF6To3Ff;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OuJAo7y5;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2223606A31F;
-	Wed, 30 Dec 2026 22:09:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E21606A31F;
+	Wed, 30 Dec 2026 22:24:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0E21606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NF6To3Ff
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 498A01F000DA;
-	Wed, 30 Dec 2026 22:09:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798668545;
-	bh=smMG3IwwP1vYsT1NWJAYey8r/3o5MHSorUESu4UBGhE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NF6To3FfLwNy9RQ8i18MlSVcEB0B3CqVhCrs50vqg/lYPBFyDUKr5RlU+MP/jdQPz
-	 hxk6GEj0M3TC3ahXFc3tAUjqTelAX3xshw/gs3pGlUbFtuvBiV7L842Efa7mIeffG+
-	 CRHDRurRWT5iTuB28vyCgxie1wuexEA5Yvit+7/4lYPkEBZQSKoqc5iaQmbIYXESzm
-	 QecmM6Z0EW+8rZpbbPptbnQ5N/xFL4wyJbQ0sFBFHTpl+UY+EmzzhSXJ1UfWag2VIY
-	 q4fqY5X410cD1c5bgRYYR7nLv5tgtHnPl8UGaXoXEqjsM8yFzEwMK+nabUMn/moTqv
-	 edbJ4m0AyEAOg==
-Message-ID: <sashiko-outbox-293352@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: dts: imx8mn: Split RTC pin control on ifm VHIP4
- EvalBoard v2
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marek Vasut" <marex@nabladev.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261230215920.352695-1-marex@nabladev.com>
-References: <20261230215920.352695-1-marex@nabladev.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OuJAo7y5
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUIuK773100357;
+	Wed, 30 Dec 2026 22:24:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=+yE8LMjRGFnGzAgzQFqafaInfiusqOsBomg
+	vOjbSemE=; b=OuJAo7y5IYyvJ6BhX6ywAvif+1SgtE4oNCGtPwQVpo82dbI4J3Q
+	Eh2iMmG1BysFXBKuESiscj0EIq6bF8k/T0nvCfHNVHY5yzKZjL/uvHw5mAEc28Sy
+	76qNBu8P0FZFVHk01lefIyJwFbJA4wCjSkx4WdcvmTyVxHC0fMTkogBkAhig9GsL
+	BSb3TH4DpXiDKx7kbwbmk63VDwRhDCznmNCa8HMDn4fVIElMnPRehikAoXtrM7zs
+	MqNPD7C95ENg2MFUD4ZnCgQ0IJKKrWPDfFYFhinvs1/PRqVxnpT/PBbWahOgsgHl
+	RSSfHSh9YJhuBYvglXwvNZzbWavo/J2Qmfg==
+Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvsa431j3-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 30 Dec 2026 22:24:56 +0000 (GMT)
+Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUMOrEe1204352;
+	Wed, 30 Dec 2026 22:24:53 GMT
+Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-pkumpatl-hyd.qualcomm.com [10.147.245.204])
+	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BUMOrmM1204328
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 30 Dec 2026 22:24:53 +0000 (GMT)
+Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 3914174)
+	id 29749658; Thu, 31 Dec 2026 03:54:53 +0530 (+0530)
+From: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org,
+        Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+Subject: [PATCH v3 0/4] arm64: dts: qcom: add audio support for Hawi and Maili
+Date: Thu, 31 Dec 2026 03:54:46 +0530
+Message-Id: <20261230222450.4076164-1-prasad.kumpatla@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,73 +82,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 22:09:04 +0000
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA4NyBTYWx0ZWRfX7HJjlN4IoJY+
+ oO1t00jJ0lYKbozHMPeEpm27HGkIkrZrmZTFLZhvEHD3W1yQv5HUcYT5i3jMr9Mw1TgtwaMiZBp
+ 4hZMnEnQIf+1N/iFCKFjdLg5GcZLAXJxN2C5uwzK99qf0Z6xnhWclEpZqoN+B8xLnYCf7C2jAsF
+ lLqo+9IAYykqAEnkGUMn3QSGjpalDvSotpe6pCDBueFPNcva+ujBJ6j/l2irLly975yPOPhx3Qr
+ UKs/yhWSgPs2h7eZn4j5GD5yx1f9QiBl40wR73Bjv4e5qV8Gc+36Oz5pmxZxPKxyc56p+sKPYOx
+ nNQuv7bgsG9tLm3BUx0c3K0uMItZhrXgNRH0B7p02qmc0s+9LsjvsIDt+H8UaswguUvws1OGGnM
+ jnI+Cb2oM8d7YbgLnf4zxxAqz0ceP6nJgW8WVtp2/onlr8U+LkV/GDniQcg/Y4VvOwhhGqNI4S5
+ yWitAtr43M76n597/RA==
+X-Proofpoint-ORIG-GUID: oJAA13GFpBzrC9EuJjKii-fG6jMaqLgo
+X-Authority-Analysis: v=2.4 cv=GN2dgeNK c=1 sm=1 tr=0 ts=6b3584b8 cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=lArhWu4-aZR_V23EwyQA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA4NyBTYWx0ZWRfX77UFIHAFitk+
+ lhWGDRJNcG/d8fr3clyNhbnBVyMEfLbhzt2bXmv6jDqzO/Ol7IyE441Jwk3EwOhulSCuFsZPiTR
+ XQmJSII7s/udlsz+o50svgo5X2pxT0w=
+X-Proofpoint-GUID: oJAA13GFpBzrC9EuJjKii-fG6jMaqLgo
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-30_04,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 clxscore=1015 spamscore=0 phishscore=0
+ impostorscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300087
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: imx8mn: internal pull-down 0x116 on active-low
-  RTC_nIRQ
---
+Add LPASS audio subsystem nodes for Hawi and Maili and enable playback
+and capture on the MTP boards.
 
-commit 074b410ff62df6cbd28f40fd46ba314fd1c9905d
-Author: Marek Vasut <marex@nabladev.com>
+The series wires up the ADSP GPR audio services, LPASS RX/TX/VA macro
+codecs, SoundWire controllers, VA CSR clock provider, LPI TLMM pin
+states, WCD9395 codec and WSA8855 speaker amplifier.
 
-arm64: dts: imx8mn: Split RTC pin control on ifm VHIP4 EvalBoard v2
+Changes in v3:
+  - Addressed Sashiko review comments.
+  - Routed TX SoundWire wake IRQs through PDC.
+  - Renamed LPASS VA CSR nodes to clock-controller@7ee0000.
+  - Sorted LPASS nodes by unit address.
+  - Link to v2: https://lore.kernel.org/all/20261214222601.1920473-1-prasad.kumpatla@oss.qualcomm.com/
 
-This patch moves the RTC_nIRQ pin control entry out of pinctrl_i2c1_gpio
-into a dedicated pinctrl_rtc node and assigns it as the default pinctrl
-state on hw_rtc.
+Changes in v2:
+  - Rebased as four DTS patches after the dependency patches landed.
+  - Addressed v1 review comments around node ordering, blank lines,
+    TLMM GPIO ordering and redundant speaker status.
+  - Folded DTS line wrapping cleanup to keep checkpatch --strict clean.
+  - Added Reviewed-by and Tested-by tags on the Hawi LPASS patch.
+  - Link to v1: https://lore.kernel.org/r/20260923084627.748920-1-prasad.kumpatla@oss.qualcomm.com
 
-> diff --git a/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-v2.dts =
-b/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-v2.dts
-> index 0fcffd168f6ac..85bfcaa6a54fd 100644
-> --- a/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-v2.dts
-> +++ b/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-v2.dts
-> @@ -81,6 +81,11 @@ can0: can@0 {
->  	};
->  };
-> =20
-> +&hw_rtc {
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&pinctrl_rtc>;
-> +};
-> +
->  &i2c1 {
->  	scl-gpios =3D <&gpio2 6 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
->  	sda-gpios =3D <&gpio2 7 GPIO_ACTIVE_HIGH>;
-> @@ -160,8 +165,6 @@ pinctrl_i2c1_gpio: i2c1-gpio-grp {
->  		fsl,pins =3D <
->  			MX8MN_IOMUXC_SD1_DATA4_GPIO2_IO6		0x56
->  			MX8MN_IOMUXC_SD1_DATA5_GPIO2_IO7		0xd6
-> -			/* RTC_nIRQ */
-> -			MX8MN_IOMUXC_SPDIF_EXT_CLK_GPIO5_IO5		0x116
->  		>;
->  	};
-> =20
-> @@ -206,6 +209,12 @@ MX8MN_IOMUXC_I2C2_SDA_GPIO5_IO17		0x1d6
->  		>;
->  	};
-> =20
-> +	pinctrl_rtc: rtc-grp {
-> +		fsl,pins =3D <
-> +			MX8MN_IOMUXC_SPDIF_EXT_CLK_GPIO5_IO5		0x116
-> +		>;
-> +	};
+Prasad Kumpatla (4):
+  arm64: dts: qcom: hawi: add LPASS audio subsystem nodes
+  arm64: dts: qcom: hawi-mtp: enable audio playback and capture
+  arm64: dts: qcom: maili: add LPASS audio subsystem nodes
+  arm64: dts: qcom: maili-mtp: enable audio playback and capture
 
-[Severity: Medium]
-Should MX8MN_IOMUXC_SPDIF_EXT_CLK_GPIO5_IO5 in pinctrl_rtc use a pull-up
-or pull-disabled configuration instead of 0x116?
+ arch/arm64/boot/dts/qcom/hawi-mtp.dts  | 205 ++++++++++++++++
+ arch/arm64/boot/dts/qcom/hawi.dtsi     | 312 +++++++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/maili-mtp.dts | 205 ++++++++++++++++
+ arch/arm64/boot/dts/qcom/maili.dtsi    | 312 +++++++++++++++++++++++++
+ 4 files changed, 1034 insertions(+)
 
-On i.MX8MN, pad setting 0x116 enables the internal pull-down (bit 8 set,
-bit 6 clear).  The RV-3028 interrupt pin (RTC_nIRQ) is active-low, and
-other active-low interrupt pins on this board such as pinctrl_pmic use
-0x1d6 (internal pull-up with Schmitt trigger).
+-- 
+2.34.1
 
-Previously this entry lived in pinctrl_i2c1_gpio, which is only used for
-i2c1 bus recovery.  Binding pinctrl_rtc as the default state on hw_rtc now
-applies the internal pull-down on every boot, either pulling RTC_nIRQ low
-or fighting an external pull-up resistor and causing leakage current.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230215920.3526=
-95-1-marex@nabladev.com?part=3D1
