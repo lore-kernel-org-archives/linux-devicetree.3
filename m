@@ -1,64 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798657692;
-	b=Fy73XYghuFM5zpY8YVmKKhDdr2gtI/7qetf0YIb9jioCE4HlktDXJ/bRAdQ3ufdrMw0B
-	 HxUq7IEH4UBCbhhfY0kD7iXjRwl4XNhk5VYQ1LzAcpL8aBQuaUlN4yi6oEZrFusBSfkuy
-	 /dF7/CebwqJc122ydWfE7cu7kvBqotiZCNmxpv4msFj0CnkM+1z7Gq/Mg1w4wFLp/qj1a
-	 Xq9ciMyOTFRrlLDPveNzOpCjcV3VS2dQfBVx9OhCsGkK0MXlj3cixqYmmnXljnXRpvxQR
-	 o4BG5Z0Qx7Tl82QlkvMQXIMPU35P1M0CFK09cDbMdj9pCrGA3JMtE2cx/U7rcnA3z5g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798657692;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GC5adERVAL97gsToX88kPA42XYQQTshRZk/nPEg7jmo=;
-	b=xsdFv98Y7x0Q5dajsiNY2jOPfN47mZvvUSLE3P1cfs+58TKjsk762sV44u22LPrTZmbq
-	 iOmNyXbi+a0/a1R84hUJcPnuP8/IiT+Z+CORCNqEoF1p0V4L5FWs95+vhpmEwjez6HCDA
-	 9nCb1l3vVX4r1ZTsSura9GKebDDXk8aUdXF5Xna+9/q4g8qsBGPEJmYPthuJZ6GqlZKuZ
-	 6TXDyQRT9Yr2qhD7u4USUx1f+mdUe0NCQdtOgtT6bWvSLMKLwpIY6QLKbg7uAxthe0NFa
-	 LcuXz6Ha2vHagWU9PYPB+p/LsLLiguOPyTvjBSOt39ZpjfHdxObKgDEjLPAShp9emSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XBgp057k;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798657701;
+	b=zDkxgo+drVLEq06IykRhB3aS91fO2R57wyi4KJ3quTP7kw37SXVfr1H5eVD8LO6y7b6L
+	 /dmcj2Zhqwx4VCCQ2QDoIIbtxB4NZkm5y5sa143hulaJx+gZcUw3qS5gV9TOouLg7uDHb
+	 4WC9MREJIDVaw15rw/t6pu0UhhqcrfX+1wzmv44rlo1uwqsNh6qfqpFpzUNL8Ht0vA4S/
+	 8m12exd9RFYhokJrTYXVcTRSMRsvAwheTieEEBIz0THIO2eVQrgS6IZvpvxaJP8eOxy6F
+	 K5kSQGkee72ferNfmXskiFdb9LjrZHnTqIMArDrBrIQZGfiuaSu7gVERCK98w87E6OQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798657701;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=jqqWxg/0F/OlLY8ZW6vs0VnUVEkhHfBeBHNfO2KF5jU=;
+	b=qKAX2KYncS382hUgt6Ip2ndAFYrTjeqfD0JW1JJuDqf/POD6F2bwelui1KFhfn1+Aifu
+	 /mJQxTbFEdao5ompAC7++NrWiINzF4pYXKsEaES1UFuXY/WWSIY6PTf0PYhBtBSJEEcLd
+	 KygrZrs887UcIILTTlh8xGPwwDjAM1NWoojvrs2WGOw+VIZCjo86XdZjS6biMtmlBcMCt
+	 /4X6o6f53dOra91wMWbZbv0gKKr0kXwEVBBD5CQlc66TnVpYSmGPrI6Cy4OIgmO+u9bAp
+	 9qchNBwTpVsyABB83OG0rr1uY/kTSCwfD1hE6PzoPXE2LYG9H0P1Jw5K+KHxajwz2VA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=dtDaNmsz;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=nNqZnJQr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC961606A31F;
-	Wed, 30 Dec 2026 19:08:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF61606A31F
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 19:08:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFF61606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XBgp057k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C661D1F000DA;
-	Wed, 30 Dec 2026 19:08:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798657692;
-	bh=GC5adERVAL97gsToX88kPA42XYQQTshRZk/nPEg7jmo=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=XBgp057k1meDNJRKOQNg3QcBlFUBfTrF946P/K/AjNWJVURPCtXV0WgzQsHcX+RIV
-	 gZ7aAtNMVEg5xOYSQstGst852pnzBv+spb0aWfgwwLWUv1Q5h/7OLHjvaOXcEh2CVe
-	 RH3YVZF23wAZaKmcajP0PqYB6u+GD7J1+ToEtbW5+7Qw/zm29szPnmjbhXqhOely4s
-	 Wvdeg3FRcgcCEfH8xHP2rcp0szWacrhRSrHACiRGRf51RYAveQi2uLS3UADwS+pcEZ
-	 7O6XvET0JP0b38SH4bMf9j9glW1hqdsJI5fUFJri0cgF1l4mqEQubpsp2rhTZIdp/2
-	 K9BOnJl0kkMbA==
-Date: Wed, 30 Dec 2026 19:08:04 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Matti Vaittinen <mazziesaccount@gmail.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 3/4] iio: accel: kx022a: support per-chip ODR mapping
- and watermark callbacks
-Message-ID: <20261230190804.56211f9a@jic23-hlaptop>
-In-Reply-To: <BbfmyHzpYLkNFCNcmXNd2CtRZDHkOz-o9ab6_GXv-HOuf_wRDON9OJNqSpPP2JC-eMe1E23W8fLLnGSqCU74TL7Eux23b7bI48CAwjjpM2M=@protonmail.com>
-References: <20261217-6768-kx022-v1-0-490d0ccd4c57@protonmail.com>
-	<20261217-6768-kx022-v1-3-490d0ccd4c57@protonmail.com>
-	<6b5117b8-80e5-4bd4-bcd2-0208fc512320@gmail.com>
-	<_g6GcnIpCTqvBRFmtg8UiA7C8UnoubPGk2IJa8ndiw4MbJ9PobvDNUuwNj_joxdiA069oewXwMG4v_oFrJs6uxfJQAcP8x_z8em2wes7vkk=@protonmail.com>
-	<c9a0c4e1-fddc-4d8d-b6c8-889ea0570de3@gmail.com>
-	<BbfmyHzpYLkNFCNcmXNd2CtRZDHkOz-o9ab6_GXv-HOuf_wRDON9OJNqSpPP2JC-eMe1E23W8fLLnGSqCU74TL7Eux23b7bI48CAwjjpM2M=@protonmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=dtDaNmsz;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=nNqZnJQr
+Received: from pps.filterd (m0380145.ppops.net [127.0.0.1])
+	by m0380145.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BUGJa3Y4086923;
+	Wed, 30 Dec 2026 13:07:30 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=jqqWxg/0F/OlLY8ZW6vs0VnUVEkhHfBeBHNfO2KF5
+	jU=; b=dtDaNmszYaILfqQS6GzkXloKP0bFW9oT76sqi3u2AbYpy1RAM9ES7Tvnc
+	67meSC1UvD+YRIiDLv6p/qWzqfbuQkE74aEifokcvkOQlJKOr+pFEzaKSK76buMA
+	MvZo25sqQxi9bsamV5q2SSH6RdTL7r5z7SVJ6/NZMUqUEyKa6UVHZ54gyYb4fpnj
+	Fjk2BBLMbg9Uw8v78PJUc0ALBs9xHMO0KikP/QehlsiHmWp1YyN6DPg3JodGrced
+	JdVuYrcjgBduxGHocRMen37bonQ2RFkuWQGHGz+5KAL7vz6Smyq13RqmvjxFKR4E
+	2G96pMW/tys/F1zVBNVtiMVItYFhQ==
+Received: from co1pr03cu002.outbound.protection.outlook.com (mail-westus2azon11010059.outbound.protection.outlook.com [52.101.46.59])
+	by m0380145.ppops.net (PPS) with ESMTPS id 4jvwbe2rpp-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 30 Dec 2026 13:07:30 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GZfqlKVrkBnoa5Td2wRi2fl+REqXmaluka9EUaxgaPleFw9gpF9LTWE2J6Z8KZv7KrZndmXrc0oke+ybCVCfgl9LhsWh7DmjK65THmgDG9fXQwEYIAjhsV5I76d99RR9VgX23R3WYLUL5JsKY+4PmNojLYSWSSO62LJjyqJvVAJ6G+Xael7rYsYpin1CC0zua1mje+zdpTmQED7zCwcsXarq1Zs7bGlsAXRdpZC89l4i1vcXoLe5hJFc07rMTQqiq/SdFORjQcGo6H4kp68IH0dp+w6ut19vwzYow9/V2nFSPQh8jCaL9kkEDwiLC2gZCtsojp5UwzPoutLoGfgENw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jqqWxg/0F/OlLY8ZW6vs0VnUVEkhHfBeBHNfO2KF5jU=;
+ b=cWJuvxcVXx7xvcumdqTXziPvjCKoKG9eKerkwyBWMNmagPnqN5uy9eV3M52ACo6Z0gfTFJOOmgBSTkYqNIKluDBuevbyfzhxRpH4NggvwBYt4986vwiQStnwEz56NJeBF/jEF3sBJUWudXxTeQMl1vm2St4eFqyRMJi9b/wwFdgsAdSCwbCiEUqIMZ6JUnA/YvAPPMuGd5ftlS4LZObIEQv3WGuUwCl3WqHaGRwPW0VOCvkGJnQYHNXzEajq4SMVmlDqa62R+jFkZeT37tKQ5kxA2ldr1XkaNratjpBeQwI37gKoGkToHSIpwbFpWCjB6ceye/SwhDRkZXpfTgREWA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.23.194) smtp.rcpttodomain=kernel.org smtp.mailfrom=ti.com; dmarc=pass
+ (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
+ (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jqqWxg/0F/OlLY8ZW6vs0VnUVEkhHfBeBHNfO2KF5jU=;
+ b=nNqZnJQrz2u2BJHDMGkZMbYbRdDzgMw+w3Ij2ocPvijObPJJwfhUyE9ytp9Rp2UkaAIBUdB20xT92HFM5xYoJfktEAWINvzLp7xnmU6JsIqIbFXJlJkKfkZ9GqsOXEXqqkbpSfSMOhzXQkXQWsWZpr579f1RtBWKFFldiwReQA4=
+Received: from CH0PR03CA0190.namprd03.prod.outlook.com (2603:10b6:610:e4::15)
+ by DS4PPF5E3A27BDE.namprd10.prod.outlook.com (2603:10b6:f:fc00::d20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Wed, 30 Dec
+ 2026 19:07:25 +0000
+Received: from DS4PEPF000001C1.namprd21.prod.outlook.com
+ (2603:10b6:610:e4:cafe::22) by CH0PR03CA0190.outlook.office365.com
+ (2603:10b6:610:e4::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend
+ Transport; Wed, 30 Dec 2026 19:07:25 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
+Received: from lewvzet200.ext.ti.com (198.47.23.194) by
+ DS4PEPF000001C1.mail.protection.outlook.com (10.167.23.167) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.804.1 via Frontend Transport; Wed, 30 Dec 2026 19:07:25 +0000
+Received: from DLEE204.ent.ti.com (157.170.170.84) by lewvzet200.ext.ti.com
+ (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 30 Dec
+ 2026 13:07:07 -0600
+Received: from DLEE208.ent.ti.com (157.170.170.97) by DLEE204.ent.ti.com
+ (157.170.170.84) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 30 Dec
+ 2026 13:07:07 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE208.ent.ti.com
+ (157.170.170.97) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Wed, 30 Dec 2026 13:07:07 -0600
+Received: from [10.24.50.21] (santhoshkumark.dhcp.ti.com [10.24.50.21])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BUJ700E3174697;
+	Wed, 30 Dec 2026 13:07:01 -0600
+Message-ID: <b7379e37-ed4e-421e-b458-4a849314324b@ti.com>
+Date: Thu, 31 Dec 2026 00:37:00 +0530
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,129 +133,146 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 03/19] spi: parse spi-max-post-config-frequency-hz
+ into post_config_max_speed_hz
+To: <sashiko-reviews@lists.linux.dev>, <broonie@kernel.org>, <robh@kernel.org>,
+        <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+        <miquel.raynal@bootlin.com>, <richard@nod.at>, <vigneshr@ti.com>,
+        <pratyush@kernel.org>, <mwalle@kernel.org>,
+        <takahiro.kuwano@infineon.com>, <grmoore@opensource.altera.com>,
+        <marex@denx.de>, <computersforpeace@gmail.com>
+CC: <devicetree@vger.kernel.org>, <linux-mtd@lists.infradead.org>,
+        <praneeth@ti.com>, <sebin.francis@ti.com>, <u-kumar1@ti.com>,
+        <srikanth.boyapally@amd.com>, <m-shah@ti.com>, <s-k6@ti.com>
+References: <20261222203126.648930-1-s-k6@ti.com>
+ <20261222203126.648930-4-s-k6@ti.com> <sashiko-outbox-284956@kernel.org>
+Content-Language: en-US
+From: Santhosh Kumar K <s-k6@ti.com>
+In-Reply-To: <sashiko-outbox-284956@kernel.org>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
-
-On Mon, 21 Dec 2026 10:21:00 +0000
-Roman Vivchar <rva333@protonmail.com> wrote:
-
-> On Monday, December 21st, 2026 at 9:40 AM, Matti Vaittinen <mazziesaccount@gmail.com> wrote:
-> 
-> > Hi Roman,
-> > 
-> > On 20/12/2026 14:24, Roman Vivchar wrote:  
-> > > Hi Matti,
-> > >
-> > > On Friday, December 18th, 2026 at 11:11 AM, Matti Vaittinen <mazziesaccount@gmail.com> wrote:
-> > >  
-> > >> On 17/12/2026 15:31, Roman Vivchar via B4 Relay wrote:  
-> > >>> From: Roman Vivchar <rva333@protonmail.com>
-> > >>>
-> > >>> Prepare driver for supporting other accelerometers that use different
-> > >>> output data rate encoding, fewer G-range entries, and a bigger FIFO
-> > >>> watermark.
-> > >>>
-> > >>> Add per-chip ODR register value mapping, FIFO watermark configuration
-> > >>> callback to kx022a_chip_info struct and bump stored watermark to u16.
-> > >>> Also, add bounds check in the kx022a_reg2scale() function.
-> > >>>
-> > >>> No functional change for existing chips.
-> > >>>
-> > >>> Signed-off-by: Roman Vivchar <rva333@protonmail.com>  
-> > ).  
-> > >  
-> > >> If all the ODRs can't be supported (for power-mode/resolution related
-> > >> reasons), then we might either initialize the unavailable ODRs to -1 in
-> > >> ODR table, and do direct indexing with check that the ODR is not -1. (We
-> > >> need to keep the max ODR index check though, to see we aren't accessing
-> > >> out of bounds). Or, we could add a sensor specific odr_check() function,
-> > >> which can validate the ODR before calling this one. Such an odr_check()
-> > >> could then be the proper place to ensure the correct power-mode for
-> > >> requested ODR.  
-> > >
-> > > I'm not sure if odr_check() is a good idea. With high-power mode
-> > > implemented, it should be simple write to CNTL1 in the __kx022a_write_raw()
-> > > function.
-> > >
-> > > Also, since kx120 seems to be the only chip with high ODRs, do you prefer
-> > > per-chip field like 'val >= data->chip_info->hires_odr_threshold' or
-> > > 'val >= KX120_HIRES_ODR_THRESHOLD'?  
-> > 
-> > Sorry for a very brief comment. I am out of the office, avoiding the
-> > computer, and further reviews from me will probably get delayed to early
-> > January. :)  
-> 
-> It's fine.
-> 
-> > I'd prefer the per-chip field as I know some of the other ICs do also
-> > have higher ODRs supported (as stated in the comment for KX022A - but
-> > ones I've worked with have had a smaller FIFO, meaning that using high
-> > rates would have caused heavy traffic on I2C/SPI bus. Now that the logic
-> > gets added to the driver, supporting higher ODRs on other variants
-> > becomes a low hanging fruit and it may make sense to support them for
-> > some specific use-cases.
-> > 
-> > Regarding the logic, I am unsure how should the decision about
-> > "low-power" Vs. "performance" -mode be done? Should it be in-driver or
-> > do you think it needs a per application (userspace) or per board
-> > (devicetree) control (or all)? Perhaps some more experienced (than me)
-> > peeps in IIO can suggest a known good approach?  
-> 
-> I guess in-driver would fit better here. Userspace only needs to ask for
-> specific ODR. For example, on low ODR (in case of kx120 it's < 400 Hz)
-> it keeps low-power mode, on threshold (>= 400 Hz) it switches into high
-> power mode. Seems to work fine here.
-> 
-> static int __kx022a_write_raw()
-> {
-> 	struct kx022a_data *data = iio_priv(idev);
-> 	int ret, n;
-> 
-> 	switch (mask) {
-> 	case IIO_CHAN_INFO_SAMP_FREQ:
-> ...
-> 		if (data->chip_info->hires_odr_threshold) {
-> 			u32 res = val >= data->chip_info->hires_odr_threshold ?
-> 				  KX022A_MASK_RES : 0;
-> 
-> 			ret = regmap_update_bits(data->regmap,
-> 						 data->chip_info->cntl,
-> 						 KX022A_MASK_RES, res);
-> 			if (ret)
-> 				goto unlock_out;
-> 		}
-> 
-> 		ret = regmap_update_bits(data->regmap,
-> 					 data->chip_info->odcntl,
-> 					 KX022A_MASK_ODR, n);
-> 		if (ret == 0)
-> 			data->odr_ns = data->chip_info->odrs[n];
-> 
-> unlock_out:
-> 		kx022a_turn_on_unlock(data);
-> 		return ret;
-> 	case IIO_CHAN_INFO_SCALE:
-> ...
-> 	default:
-> 		return -EINVAL;
-> 	}
-> }
-> 
-> Let me know if this works.
-
-Yes :)
-
-This is very much the preferred route to controlling power modes
-by using the simple decision on data rate to drive them.
-It is a usecase specific thing so would be inappropriate
-to do it in firmware.
-
-Thanks
-
-Jonathan
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PEPF000001C1:EE_|DS4PPF5E3A27BDE:EE_
+X-MS-Office365-Filtering-Correlation-Id: 96affe31-f019-4472-7710-08df66a823dc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|82310400026|261223233116899003|36860700016|23010399003|1800799024|4143699003|56012099006|261009223027099003|921020|22082099003|18002099003|261102123227099003|261022105027099003|261028144727099003|261021121427099003|261026121527099003|261026140227099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	XIM3OVyNxKpFEwSCBGhkJ/mT8kvL82ByhqXOTsISKmswsC5w0Beh87+Tpw9We//mgl1czrS/9nhwbXSQSbdynldwgBNnZqy2ESFOH06TuR3FE11tdJ8sM2dGcSXy/WxfgQ5lSYv/kfQp06OuF77r2vS7oE7xOjgEUAdDGWBYlbPbwo0vBclZdtcUznZyjybBhj9rP1FkixrVKqIXwtGb/RrghoAHSH1gHKh4qx/69pMK1VtSgErG995VhojxFsv45EcxcoH3dV1j6JHAkIcMyFP/pHig9pTV6cDrIjgfCaXyNqpJWvQKoUtDJH8t4/Y0e0wbIuYanFDL0aK2qUtRdTGMroAvMmd1V8URPUwPxehcUDKK+hHVmz5wKsdZV65qH7K5hfIeneLcSTYf11C/I9TIH8eLAgTyNXlS2863ZoFJVrLTqb8MY0ZxxC3SoMIjYdlpSicneqKqjuTaMRrnn4N2YMtPqOiyY03HEX+2rIOD1uyCOsM1AYkO+W8xw4ViVdV3XZt1yRISiBLhntebm4vugMZbXrMnXI3c+UEpl6NjlM8IcmmIYNN9F8uOLdI6GAhHwNpOAMdNTN1rEV0RCRYjXE18/s7tnM0ZIySxlK0CefZLXSF0jpN6kC9OIKgSBg5UACA5YwRsX7F8/P/hj+Q0vcZtmZvoWZXHs8TgPrjpzeOvGHnlFfVQchQwQ0Hu2s0Zk9EAXsgvBusQmZbtOzEEN5bZjpCFkrklz8vyP2BplmtrGDteHGq2ZCQD3d6y
+X-Forefront-Antispam-Report:
+	CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(261223233116899003)(36860700016)(23010399003)(1800799024)(4143699003)(56012099006)(261009223027099003)(921020)(22082099003)(18002099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	8s70oBpwglPa7+yLp1pB/mxSmUTO7URHW66UppoJ8SCx5LuhGlavLpF9AS8TxXmeaJH4cbNURpOsPrWrSdNr3MtWbESn5nuld+TC+XDlPjEnpt5ZQyAkU0qiIftu6grID9jJdOdvPaQ6WcTZabo4V2eHkPq1vvcFht+DpQkKy+8/3ZVYG2w2kLn9UCCsL+WoVbzxd7TKvRt1UQ9QEm2Y/TmZF/+WlWCJZIIO+eKLOYj/JBRJrJTj32Mph2B85g6GWrdJMxHxE6eR0A+vFFdU1iey5UCiukPAow9NbBy4Nli6KwwSGzh1ESPlRXZzt0bf1d52a1u7RV5WOEKuVTyntND7riss4goJbxDJWO7ofjmbN5jUrgIAdv3p3+jkLcZJaWxRrcNF+zT1ElB/z/FbzRVs6icGMZD2WbLqhtJSQKX+PYq23o0tjFDAuqDL0mvY
+X-Exchange-RoutingPolicyChecked:
+	Y2kPPZxS6EbZr/IdEMoY/1iwY3CC1XLy5GXaECibHj3peuq1B4rn8V+kKuOiJfiQSk5+K0pRR906e9Sh3XXBys/SzNZb9Mp9w3x+OSL54mlB6n/0epQBgZmlZOcGbf1+fBgWuKJ4D4dsKKp25dK3QfStnhrmPZrE02LLwwVVcbxLeOF1Lx5POPxWjeW72J3d6YMiN79FyY6WHnuq/VrBbBGtUFwX9rPU9yTf1qsRKMb4vXJyPftrLIFz+BiDXm02d19LTl9KdVb3vgpbiEiB7oaCishBtL3kx7jcaqm2tQ3kYq599JmUMtN6CwfXg3/ZIhFb+ia+zLCSahM2SemtxA==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 19:07:25.1084
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 96affe31-f019-4472-7710-08df66a823dc
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DS4PEPF000001C1.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PPF5E3A27BDE
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3NCBTYWx0ZWRfX2GaJCsXJ+woc
+ w+wNfkMZOZjTbDlCYTIHv5hNOohSNo96PCSNo8wmN+obF197RajkwMCRwIk0dmGGZAv739cxPzq
+ q34+JNlKEgFHgC++hN5hVjKcoM+uqV8duj0s7q/CrshIWNkGxpw4UZn6btcVyjDMeZyD4IBofKN
+ Cf4e15EHOdYX9oez9iLhX5VbODJwiiLl6Id2J6kkATBGzmTsqiXlZtgznhfhpZMWl0v/RZE/2JP
+ FhooM2iWP5oJ+mFhDcWBHz9Iwt2Nn9QeuwinvVNs50HcLnBRPL3K8UxHQwo8vU5ixrWBA26LAMC
+ i1KOADRIjC+JV+Dx6qLhSFVVteCTTghkHjubP4EpugsF6Nmlpd8ACOobnJ1Ium0BZky0cIs5wvO
+ HiaQdZLK58as/+gyf9wjqdDG8q6pCUXs4Glu1zOs0UsqfGNCW84azMkAWGVBd6xmnY+TsRvQS7j
+ F+ELenSQddUBvYGGqAg==
+X-Authority-Analysis: v=2.4 cv=brfZl0ai c=1 sm=1 tr=0 ts=6b355672 cx=c_pps
+ a=4QxnTjFVIeqV5CvpKlqXuw==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Z8NIEmU8O1QQgoT56wFK:22 a=gO1vWkAQAl3rybz1DQOp:22 a=VwQbUJbxAAAA:8
+ a=sozttTNsAAAA:8 a=lG5EHn35Cznn4z9eRK8A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: iHCPoj21pRavtKiX-lRlpm9xhihDmGs3
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3NCBTYWx0ZWRfXw+KFwINlwozA
+ I1knPXR9OryOnda5ob9aWiaGfrRqcPz6YiWMRgwSiSqS6tF3EzTWNiJq1y9K6qiwh8lFWnRZ7mA
+ oyVVd0IiyxMCZnD0Pg4SJLQEUby3e/s=
+X-Proofpoint-GUID: iHCPoj21pRavtKiX-lRlpm9xhihDmGs3
+X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=12011
+ signatures=596817
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 suspectscore=0 spamscore=0 adultscore=0 bulkscore=0
+ clxscore=1011 priorityscore=1501 impostorscore=0 lowpriorityscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612300074
 
 
+
+On 23/12/26 02:13, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] spi: __spi_setup() accepts post-config speed when max_speed_hz
+>    is zero
+> --
 > 
-> Best regards,
-> Roman
+> commit ee66dcbd578838b496b0022ccef978c83af73599
+> Author: Santhosh Kumar K <s-k6@ti.com>
+> 
+> spi: parse spi-max-post-config-frequency-hz into post_config_max_speed_hz
+> 
+> This commit adds post_config_max_speed_hz to struct spi_device, parses it
+> from the spi-max-post-config-frequency-hz property in __spi_add_device(),
+> and caps and validates it during initial __spi_setup().
+> 
+>> diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
+>> index 198cd81715239..17704bf7a8ecc 100644
+>> --- a/drivers/spi/spi.c
+>> +++ b/drivers/spi/spi.c
+> 
+> [ ... ]
+> 
+>> @@ -4432,6 +4434,20 @@ static int __spi_setup(struct spi_device *spi, bool initial_setup)
+>>   	     spi->max_speed_hz > spi->controller->max_speed_hz))
+>>   		spi->max_speed_hz = spi->controller->max_speed_hz;
+>>   
+>> +	if (initial_setup && spi->post_config_max_speed_hz) {
+>> +		spi->post_config_max_speed_hz =
+>> +			min_not_zero(spi->post_config_max_speed_hz,
+>> +				     spi->controller->max_speed_hz);
+>> +
+>> +		/* A post-config rate is only meaningful above the base rate */
+>> +		if (spi->post_config_max_speed_hz <= spi->max_speed_hz) {
+>> +			dev_warn(&spi->dev,
+>> +				 "setup: post-config speed %u Hz not above max speed %u Hz, ignoring\n",
+>> +				 spi->post_config_max_speed_hz, spi->max_speed_hz);
+>> +			spi->post_config_max_speed_hz = 0;
+>> +		}
+>> +	}
+>> +
+>>   	mutex_lock(&spi->controller->io_mutex);
+>>   
+>>   	if (spi->controller->setup) {
+> 
+> [Severity: Low]
+> Can this leave spi->post_config_max_speed_hz set when no base
+> spi->max_speed_hz is configured?
+> 
+> When spi-max-frequency is absent (leaving spi->max_speed_hz == 0) on a
+> controller that leaves controller->max_speed_hz == 0, min_not_zero()
+> preserves spi->post_config_max_speed_hz and the <= 0 check does not fire.
+
+v13 will ignore the property when max_speed_hz is zero.
+
+> 
+> Also, because this runs before spi->controller->setup(), controllers that
+> set spi->max_speed_hz inside ->setup() (such as mtk_nor_setup()) can raise
+> spi->max_speed_hz at or above spi->post_config_max_speed_hz, leaving it
+> non-zero despite not exceeding max_speed_hz.
+
+And will move the check after spi->controller->setup().
+
+Regards,
+Santhosh.
 
