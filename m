@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798640094;
-	b=Ak3aTaggMXfkuVGo23aVmEasZdbOboV05x9vLoIzgbv7JkSpfABKQreJqtUECMjZasvy
-	 uYIJkyKBrAQuIVR3gDrIsd+4xjdLvgICUCQQv2H0/E2RBwDgeKgNHUkBwZjWAilpzhfyu
-	 hVIFpjKjbYTpJHwfm7p4Z8bGWoJvmgnVB7J544LHdtMTCpnTpjKfbqmsk6jWyMfA9PWim
-	 r1HuYG52PmF3sTSEVHS//r6++bP4IGVzuj+OZpLea50NkLqBvXgHk2ohVs/jtqywMWOCj
-	 YUtK9GsCeg8CpNEHLFWce03pnmuYVpgasYfUMpGDRv5xPfQrwKbVB5BD4F4errxUyZg==
+	t=1798640100;
+	b=Z85YisJ9EBCpEguNSOVwDcqrTems9WUFzGxaU9XpPiNmAiIB9F//NurGu+1BWeLwKgpD
+	 8eb1uqbHS2kocoSizVaG4+XRjOBwHJTC5zchpihgCOB94zRnnV7n6yR4E4iEgtNY8bWWH
+	 PnCCpyVYAYqkrur3wytRl1+wZ9pKmMn9F08SQRz14i1NMlyLuyedDA25GLAF2SxpUWI0Q
+	 ZBQuBxyRpS9+yDMT08ZmamKDfInyQpMrok20G2/MJjjPXLEWFrWu0N3vmb8BiVDo6gGxT
+	 kQbuMenlJBU0HXkFI/nY6F4hRywwrzDiHvZYNZ3tde/Cg+lczEq7BgsynbJjcOQYBTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798640094;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=D881Gbu0dcHXkWGN3YEjSBpsSX7CzW93ygAmy50zOEM=;
-	b=ZYbI0IWDsx/+Y2iMl+NndjyhGbRzHt1s6a92nel2qLfcMwCWoc/4+LndDsmz91wCpTdd
-	 t3CAlxDTAeq0rWuuAzhGP0vTOIE07faukMp0qCoLD3VUtY0Gj5R16I8fLyfDW+IeG9N/0
-	 CpiIisr6IH1EScsdu4Z5k1+oQ37MY8KUku+kTlPwI9VQvnCUj7sjyJ9/4txclD1LxY53t
-	 TKZhxxAhENOus+sAH5/8i40AfFeiqM7iuzwqAy8UfiZo9PijZxZHaLq9NqL/XGkvVCnGY
-	 wWb3Ln03q7CNo6GamtkblIpKOFCmRVpUS0wwCdOyg/78Ym/siW3fyUKfZ2DFwY0ZQrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798640100;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RJGZmiT1qVU7eNuwqK20+yL0tKHqXI1AePh0MDyuGTk=;
+	b=L9/r226i+jRCVFBW7qdjYXqWSRXsWfZGaXt65mrA6YWF/SPO/ZFU/ZbdHudTyY/ONeko
+	 8y/V1exeEUkiry1SeemBeCHQ/KoEd12VCijik/MHAsXH3de1AItu/pbv7pTSNh+dlgnaS
+	 VHqqL/nuyLl9aiaPe+1NeHTfsoKUwsBxHfsSgxSP0ip6gVUSAoePHbweMABMKuyIsZEz5
+	 rTyJdgUMBDm1mFoxpyoqJOts16RynYaimBcsenc/jtiKWCBsStaND7hfw/ZdOS31uYUUD
+	 exiSyp/H5TnfGOX+wKR+8yLXgGB8QTrjDTMWvG5vYAvFvHSAWRMHayjrlDNQa8Z40JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnJoEVPi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JtgLiXTq;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6177F606A31F;
-	Wed, 30 Dec 2026 14:14:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C013F606A685
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 14:14:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C013F606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnJoEVPi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 002CE1F000DB;
-	Wed, 30 Dec 2026 14:14:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798640094;
-	bh=D881Gbu0dcHXkWGN3YEjSBpsSX7CzW93ygAmy50zOEM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SnJoEVPi3fuUUo7eAIisAsUdPfZWOELMO2+o5ZqJBjptNAvJfhGF4SRMq5l8DivrC
-	 a3gJTe0P7xAnsnc6K8x5EnCj+6+3YEDazb1h/n4J8NZMqgbA1bGeVgyOfyyDH1Vjq/
-	 HQ72tlaaTmc1wFnLVZ6T9641hBplFUf7sfmfh7akSyI8O3Cisjnw2glspJ7nGm/mgO
-	 BYmwHFvMBtGFo6e6z6JXYh+HlcT4XXClTWT3gWL1q44h3P4vvEul0o5Q4dFJLgaU9H
-	 ZegYUawVXByWlfzTLjjhok+5Cf1zKd1L3IMhnDoXKDqgPrC+bDnEuV2gxnYpry4+xC
-	 2bnUl7KmPoTKw==
-Message-ID: <sashiko-outbox-292919@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] media: i2c: ov13b10: add OF match support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Illia Novikov" <illania22@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261230140407.72041-3-illania22@gmail.com>
-References: <20261230140407.72041-1-illania22@gmail.com>
- <20261230140407.72041-3-illania22@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JtgLiXTq
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b7839816d1so10110032c88.1
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 06:14:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798640099; x=1799244899; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RJGZmiT1qVU7eNuwqK20+yL0tKHqXI1AePh0MDyuGTk=;
+        b=JtgLiXTqi7zo+/7MwRVfijTH8fQ2nHWj9O575ScI8IClFmMu5v8TQfG1W403q3y/FN
+         U1eMB+5ZLPNqiEk5/9h+S4GVafI2JgEouWC26GxsEztNcX141A90LJfPz2bM2jzuU9oN
+         IJIEwWmZSRrMY4d6CDL7W+3aBjgwSGA/z+T33+d7E/EQjPo/4nHjt6ObLLjZTa9PtWk4
+         ltG/xZslmkea1em8ZMu+hSXPwArCF2QZwCX8VIMJrWL6kVJ/A3tIU0xivhS7+MhQvaRr
+         5gzIA7VPoZSeI4nFuvNHyW3/6jcvMlffazqYWAx1oK0Y5fzPScsRP7w8TmBfQICrT4rq
+         TINw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798640099; x=1799244899;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RJGZmiT1qVU7eNuwqK20+yL0tKHqXI1AePh0MDyuGTk=;
+        b=L2XF1LdXCZP8Ggs9zRnQxzUiqfMV5SFFk2qXAoin5D4yN7EakPVTXdMTXT05aKCy5m
+         I3WqbIw8dgh4q1FcLwNyaheICjhf80iNHq4Y9AubwuMyDMg7pAn2+ExIK9Mypq6FqNl3
+         M0X2Cv22/fN/u0qs/OzPpYb5oh9+Uy3qcQZ8DzlLvViSWl+g9zIFz/beA7f1G7cD5fPa
+         lAyxtqQBoSK661xqvSaoGkWD27W/9AysO3MHpiaFfFah58/aUZmYbdIOXth9j/evdeGf
+         ck0wbHCCpvI4utHAlWoS5h2v+d54q2Hlv85lkmJhRTy5KXcunCzGoN5wQ0/u4fzRQ7FX
+         7dgg==
+X-Forwarded-Encrypted: i=1; AL+hErH5MWzAB2T6SFIHcGNvL7yaCMtPywqUMqF0fpZhIP3CqsgruZth3L84Iul60WTaDcs7trLtAqCFFKUN@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXV5jNsVu+5CsyQsApO3mxrGlc2qzgCmEqIsitTK3JEurgETD3
+	ZYHZY8XlA+EdvuLzXLNQMCXFxgqjm9MhEpqBCiCMwW5aw8G1emOJDCbA
+X-Gm-Gg: AZFdTZddlPPciIxYXV1Q74v0c1B88KSO6ohM/k1FWLLQftV/IbXs7S3NTPIFqQJ1qZe
+	KCx3dlwK61oO8UmMhDcq2DKL5EAVof51M5A6tW8Tb5ANheYpj+dz5w/i/ruV2i0ThtOwGoxIlZp
+	GXJQ9IVHl/ARtP3zyIlN3831UE8X3XEqy0ZxzsYmLIPbM5LhZcDmDESClx4oYWeHFBhRx6NGzql
+	Uhq4jKx5Y5U/zkVVC7RQ22LZLOmlxi4986fjmQ0H+BOrF4eZZ/75G8iEySniXejt9Ml1RTLcSdw
+	SBMUOpAdz9TrRff4AICUGor6r6n5KGLdgtBTestbDwbxZa8JRGyDDxvLQQ7qIKtSnqjboyogWeI
+	9SoxhueFlU/hkUPYuU4FVmoYB4s/yP0J+bOFfLH+s2iIsbKs6MmMNZHimVaB6VV93mLAMi1OE9g
+	LNM7/dRI1SII1253SXMU8CoP7WnhYmIloIx3eK1zDjWDhqfjSzvf7QWxerXFf6Oqn2lO+Nzss+G
+	i2Lzsm9YRfwQjO6ai10B0Kf+U9KA8SjnT6i8R36hzNEpejR8yRlu2/hXWNLZPcObJalmNyPyNLJ
+	QA6+da8ZApIdOkBeHwmECdyhUNhm+rukm53cmFvSdQ8l9Hf+PrPPw55oOaI=
+X-Received: by 2002:a05:7300:d70b:b0:38a:6aa7:1523 with SMTP id 5a478bee46e88-38b278d06afmr40136706eec.8.1798640098616;
+        Wed, 30 Dec 2026 06:14:58 -0800 (PST)
+Received: from predatorphn1671 ([124.123.83.182])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm87911856eec.15.2026.12.30.06.14.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 06:14:58 -0800 (PST)
+From: Mathesh Velayudan <123v.mathesh@gmail.com>
+To: mchehab@kernel.org,
+	sakari.ailus@linux.intel.com,
+	dan.scally@ideasonboard.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: git@apitzsch.eu,
+	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mathesh Velayudan <123v.mathesh@gmail.com>
+Subject: [PATCH v3 0/5] media: Add DW9800W VCM and OV13855/OV13358 sensor support
+Date: Wed, 30 Dec 2026 19:43:58 +0530
+Message-ID: <20261230141404.155589-1-123v.mathesh@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,61 +103,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 14:14:53 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] media: ov13b10: CONFIG_OF guard and of_match_ptr() break ACPI
-  PRP0001 matching
---
+This series adds support for the Dongwoon DW9800W VCM controller and
+the OmniVision OV13855 (color Bayer) and OV13358 (monochrome) CMOS
+image sensors.
 
-commit 79922fe51421a872f951ff7c070ab783b2520f22
-Author: Illia Novikov <illania22@gmail.com>
+Tested on the 10or G (Qualcomm MSM8953).
 
-media: i2c: ov13b10: add OF match support
+Changes in v3:
+- Split the dongwoon,dw9800k dongwoon,sac-mode constraint into its own
+  patch and move default: 4 into the else branch (Krzysztof Kozlowski,
+  Sashiko).
+- Pick up Reviewed-by from Krzysztof Kozlowski for ovti,ov13855.yaml.
+- ov13855: default register 0x3820 to unflipped (0xa8).
+- ov13855: preserve bits [6:2] in ov13855_enable_test_pattern().
+- ov13855: use OV13855_EXPOSURE_DEFAULT in __v4l2_ctrl_modify_range().
+- ov13855: check pm_runtime_get_if_in_use() == 0 for !CONFIG_PM.
+- ov13855: return 0 from ov13855_disable_streams() after
+  pm_runtime_put().
 
-This commit adds an OF match table for the OV13B10 sensor driver and hooks
-it into ov13b10_i2c_driver.
+Changes in v2:
+- Merge OV13358 into ovti,ov13855.yaml and ov13855.c using OF match data.
+- Factor common sensor init registers and drop unverified secondary modes.
+- Migrate ov13855 to V4L2 CCI, active state, enable/disable_streams,
+  4-arg set_fmt, DEFINE_RUNTIME_DEV_PM_OPS, and endpoint validation.
+- Fix ovti,ov13855.yaml binding check issues (drop clock-frequency,
+  use powerdown-gpios, fix example bus node and 1-based data-lanes).
+- Update DW9800W description/comment and mask dongwoon,sac-mode to 2 bits.
 
-> diff --git a/drivers/media/i2c/ov13b10.c b/drivers/media/i2c/ov13b10.c
-> index 242a958341267..c25c5be9aa6ae 100644
-> --- a/drivers/media/i2c/ov13b10.c
-> +++ b/drivers/media/i2c/ov13b10.c
-> @@ -1706,11 +1706,20 @@ static const struct acpi_device_id ov13b10_acpi_i=
-ds[] =3D {
->  MODULE_DEVICE_TABLE(acpi, ov13b10_acpi_ids);
->  #endif
-> =20
-> +#ifdef CONFIG_OF
-> +static const struct of_device_id ov13b10_of_match[] =3D {
-> +	{ .compatible  =3D "ovti,ov13b10" },
-> +	{ /* sentinel */}
-> +};
-> +MODULE_DEVICE_TABLE(of, ov13b10_of_match);
-> +#endif
-> +
->  static struct i2c_driver ov13b10_i2c_driver =3D {
->  	.driver =3D {
->  		.name =3D "ov13b10",
->  		.pm =3D pm_ptr(&ov13b10_pm_ops),
->  		.acpi_match_table =3D ACPI_PTR(ov13b10_acpi_ids),
-> +		.of_match_table =3D of_match_ptr(ov13b10_of_match),
+Link: https://lore.kernel.org/all/20261229142530.553993-1-123v.mathesh@gmail.com/ [v2]
+Link: https://lore.kernel.org/all/20261229091725.345469-1-123v.mathesh@gmail.com/ [v1]
 
-[Severity: Medium]
-Does guarding ov13b10_of_match with CONFIG_OF and using of_match_ptr() break
-ACPI PRP0001 matching?
+Mathesh Velayudan (5):
+  dt-bindings: media: dongwoon,dw9719: Constrain sac-mode for DW9800K
+  dt-bindings: media: dongwoon,dw9719: Add DW9800W
+  media: i2c: dw9719: Add support for DW9800W
+  dt-bindings: media: Add OmniVision OV13855 and OV13358 sensors
+  media: i2c: ov13855: Add OmniVision OV13855 and OV13358 sensor driver
 
-When CONFIG_ACPI is enabled without CONFIG_OF, of_match_ptr() expands to NU=
-LL
-and the OF modalias table is compiled out.  acpi_driver_match_device() still
-uses drv->of_match_table to match PRP0001 devices against DT compatible
-strings, so the sensor will not probe or autoload via PRP0001 on those buil=
-ds.
+ .../bindings/media/i2c/dongwoon,dw9719.yaml   |   33 +-
+ .../bindings/media/i2c/ovti,ov13855.yaml      |  127 ++
+ drivers/media/i2c/Kconfig                     |   11 +
+ drivers/media/i2c/Makefile                    |    1 +
+ drivers/media/i2c/dw9719.c                    |   17 +
+ drivers/media/i2c/ov13855.c                   | 1049 +++++++++++++++++
+ 6 files changed, 1233 insertions(+), 5 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov13855.yaml
+ create mode 100644 drivers/media/i2c/ov13855.c
 
-Defining ov13b10_of_match unconditionally, assigning
-.of_match_table =3D ov13b10_of_match directly, and explicitly including
-linux/mod_devicetable.h avoids this.
+-- 
+2.56.1
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230140407.7204=
-1-1-illania22@gmail.com?part=3D2
