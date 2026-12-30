@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624067;
-	b=nkTHr17IssvrOUq4kJpS/QliNwdOHQjbhphxrmuhBlE5dkKR2VB1vRL5kSlWi8cu41dy
-	 4z9QWnWfTg9BFHHIeAkmJHXDQJe5C3G7UySwtixfLPz07s3aGvIOBpgJP9hUUra3PAeci
-	 vVetvySpTOZGi3wAstStBo1pVg1zNwYb4FBDQjsuBQUXpzG+aZFrdDDZXTXbrvXDUxk9v
-	 meIvznYOHw7EGrpVf4QztvS48lYkFVAaToO4FU/lpwR+QskeyFmCUOolW32WR1s8/c+nT
-	 hpA49RgmksP574oUICK/mM//sm0d21l+uwdpr6KYBYH2pSVEjKFmCFobLP4K3iVNTvA==
+	t=1798624274;
+	b=U4d2w7TBhaYYz8AlF65nYXfTwzmhdM42BnFGgUmc/ostFFJHYp0RWn85y4dnooXyDipX
+	 1qCy+R/Ivcorsg+l/LN8eoM987hzvYmVe9HLvqQ/1MTyDhP/SUzMmqu2l/ikchjomtZXm
+	 zKwU9T7xWDB82oJ+38VZjfoXVi7EUABywVea3shatNcn6HXZetbD6/obbvucq4aZRY/8z
+	 dZv08dh2qzJm+Eko2ggyjc/9JRfz/UzejwBP/XhFKo7rEhZE+1ToVoC8ZepklKxVw/p8P
+	 /a4yPopRei63FcOAxLPzXT+mGF1Gr0TC6cq2AphxjYbyL5xuElwxwjcO4YWw6U1otQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624067;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1g/NR0MBjXGtAUOlg/PJSunTv5A0ORhY3cCqCVt+Xeg=;
-	b=X2VZzCyvmd+EwQpekIIx4ElPX85MSOgavfO5HGCAPAYA4IOvRzynhluy5qjNH4AjGZu5
-	 7HRHnd83WxTf6fGgPSf9NdqaOjLVnRbx91vt7GEZdSbgtJDkz+uX4T6mfmB3MWK5dYBMY
-	 664vd/YgchqRceg3eApqWXVWuGIEomxq1WP2X2f3AOSUA2gtU5iIZBDUd+5kA3uKcWBtQ
-	 75mP1c9UpV6Qk0rJp3U8MxneGsCApK0/RnxgjcAKhNf4j4Xh1Z/gJtCR3xRLANwKW02nN
-	 D/9SYQS99U5x/K3LIcm02XxPmp1u9pYM9nwo9J+itxP9plmpumvs4hA0KtradYEYWcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624274;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-MIME-Autoconverted:
+	 Content-Type;
+	bh=KBaoAd3WbMMXztCo6VxHn0tdoJE5iWzX7kff4vKSbxM=;
+	b=mHEj1jVtvXPxW7KQQAmmPG+T8kJ2dRtEzRpVMjkp7jUODwva2ymsI3eKS2MbpHk08Ubx
+	 KXerJexMuQFRJu81zKWko89SAuftt4+i8dm6qLGLCo8A7LG253R7uRD4iS2e25azn5h8K
+	 DplXoU7FuB6tFCVVq9akR/uFZuveQybz4pL7L9dhggzETApaC/ljhvXL4MSM9/m0VnMk2
+	 wegKc/ZVfwsOnxaX9FH+bOuEe4Y5YkmiZcwe4pjGyQJYqbNriG5UMwoo3+MFlv4iMODdL
+	 U/vIy/6GXvWZr/LnsET9R6cgLdcaD0jtXeCiSY5kZwJp6E55GIljIobopfiaDJgAvMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DSi16wjR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=jakkapong.dev;
+	spf=fail smtp.mailfrom=jakkapong.dev;
+	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=GvYGvKNe;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=nFh+JTXs;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9844606A69A
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:47:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98205606A684
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:51:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98205606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DSi16wjR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 183E11F000D9;
-	Wed, 30 Dec 2026 09:47:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798624067;
-	bh=1g/NR0MBjXGtAUOlg/PJSunTv5A0ORhY3cCqCVt+Xeg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DSi16wjRkqX2lYMuPM9y/TykmGj/7uoc7NB3YZnEXhP9bd4PmQ3ElIPzSOzcqoKxP
-	 3tYlPB0lYIAB33gcvK2W3QVR7v+4afykbN16XjbQGj+8SG3qkBncKZau6egjwqQsNs
-	 6YK1sQW1mVSVApd8LJrUlkxuSJ8x0EFr7HrGZNSABeL45HfHrWqk9nXDLICfDNbLIV
-	 8tJaJnekgMeI1Odj7nkmRrEWNF9dGKWZ2ntEPqAiVT/CWVSeKps9TzbEO7H2U9z9dU
-	 VwZboIoBB8+h75DqEq6/QVD68un7grzQSpkLhFMMZMq+XFtCCH44wQkFAWPHY41tE1
-	 cjXGBY3ERtsgg==
-Message-ID: <sashiko-outbox-292637@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/5] dt-bindings: net: bluetooth: Add Amlogic w165s1-bt
- binding
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ye He" <ye.he@amlogic.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230-bt-aml-w165s1-full-v1-4-1d9da20034c4@amlogic.com>
-References: <20261230-bt-aml-w165s1-full-v1-0-1d9da20034c4@amlogic.com>
- <20261230-bt-aml-w165s1-full-v1-4-1d9da20034c4@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail1 header.b=GvYGvKNe;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=nFh+JTXs
+DKIM-Signature: a=rsa-sha256; b=GvYGvKNenu4zCY0o2+Vu+0b7JSCA06OhchxA/rNt1rvZ1480mr60jM214HPZ07HSw4H/moAvXlOuYqp1eiWyYYfsPaJhFWtNiIbkvXDkx0qe005h2xFkaGFS/bK2QBZU6sXRB7Vz9pFuTdNSL1tOVb71wtvTMUDJbamWbcBwEDYI31PlSexL8tqGC0lKGwHUk6zn8Af7skWqpx+ti6R2Iy3lFigupqIKJMk52RqkzJUd0q8z9eFSYK/9/M3IZzlDyYrE72CKb/43b9SVjNt6r0Zzrh+tyDezP8LP6ey1F2hQfY+vqqsXO37cya8LVecCStNMkv0aX5KUXrSEoOXCHA==; s=purelymail1; c=relaxed/simple; d=jakkapong.dev; v=1; bh=CGcRWVS4zxx3ePkc7P8NM0WsqsK5FxvRtIfPKHMd+Hw=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=nFh+JTXssb7qS4AchQvf3IG3gpML2ea3ddDbn/mhGC8y8aXBS7q3aTw9+eH9MCqmcW1dwCrpWWFWRgL+ce+kS9TZyvJELzaJ4VMhVPL1rhJJx5HXwGyey7ahHIxBLirldB4kl2s9ETxfKF/AyWdmp9DVlDESGIVnzAb1Dhqf2dDrcBiTu72PWhEiq335UiZmD++U79GGIGVBENLEJVoP7G/NKMFUinXunL7EO+4dTe6n5PFB1EhBFmdDr9uuFunH0WF4/gx1VwS7ge32puBEYrqarRBc+1wMj7kJTe/Tp6jGrYO3Lg2NucxTK79s1RWgG+KW9xXHXDZIGU6M28fBFg==; s=purelymail1; c=relaxed/simple; d=purelymail.com; v=1; bh=CGcRWVS4zxx3ePkc7P8NM0WsqsK5FxvRtIfPKHMd+Hw=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1845159:69071:null:purelymail
+X-Pm-Original-To: devicetree@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -2069572735;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Wed, 30 Dec 2026 09:50:48 +0000 (UTC)
+From: Jakkapong Saksrisuwan <me@jakkapong.dev>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Jakkapong Saksrisuwan <me@jakkapong.dev>
+Subject: [PATCH v2 0/2] iio: magnetometer: Add Bosch BMM350 driver
+Date: Wed, 30 Dec 2026 16:50:33 +0700
+Message-ID: <20261230095035.33492-1-me@jakkapong.dev>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,29 +68,54 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:47:46 +0000
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: net: bluetooth: redundant word binding in patch
-  subject
---
+Add a driver for the Bosch BMM350 three-axis magnetometer on I2C, and
+add the part to the existing BMC150 magnetometer binding.
 
-commit 3011edcab99664582b317eed13c51cc788b9e617
-Author: Ye He <ye.he@amlogic.com>
+Direct reads of X, Y and Z at a fixed 100 Hz with two-sample averaging.
+Compensation uses the Bosch SensorAPI v1.10.0 fixed-point arithmetic.
 
-dt-bindings: net: bluetooth: Add Amlogic w165s1-bt binding
+Tested on a Raspberry Pi 4 (5.10, compatibility build of the driver) with
+a DFRobot SEN0619: probe, reads, suspend and resume callbacks, remove and
+re-probe. For the same raw samples and OTP words the output is identical
+to the Bosch SensorAPI, on all three axes. Not tested: current
+kernel, DT supplies, I3C.
 
-This commit adds the amlogic,w165s1-bt compatible string to the Amlogic
-Bluetooth device tree binding schema.
+Changes in v2:
+ - Patch 1: add to bosch,bmc150_magn.yaml instead of a new file, and add
+   an I3C example (Krzysztof).
+ - Patch 2:
+   - Renamed masks, ODR table, regmap_bulk_read() for the OTP, no chip
+     ID check, no DMA-safe buffer, inlined small read helpers,
+     dev_get_drvdata() and pm_sleep_ptr() for PM, SPDX line alone for
+     the license (Jonathan).
+   - Range check in the Q16 division, length check in the regmap bus
+     read (sashiko).
+ - PMU_CMD_UPD_OAE is not needed: the ODR and averaging are written once
+   at probe, with the chip in suspend mode, and apply when it enters
+   normal mode. The command is only for changing them in normal mode.
+ - Restoring the configuration after a power loss on resume is left for
+   a later patch.
 
-> dt-bindings: net: bluetooth: Add Amlogic w165s1-bt binding
+v1: https://lore.kernel.org/r/cover.1797947225.git.me@jakkapong.dev
 
-[Severity: Low]
-The dt-bindings: prefix already states that this patch updates a binding,
-so the trailing word "binding" is redundant and can be dropped (e.g.
-"dt-bindings: net: bluetooth: Add Amlogic w165s1-bt").
+Jakkapong Saksrisuwan (2):
+  dt-bindings: iio: magnetometer: bosch,bmc150: Add BMM350
+  iio: magnetometer: Add Bosch BMM350 driver
 
+ .../iio/magnetometer/bosch,bmc150_magn.yaml   |  24 +-
+ MAINTAINERS                                   |   5 +
+ drivers/iio/magnetometer/Kconfig              |  11 +
+ drivers/iio/magnetometer/Makefile             |   1 +
+ drivers/iio/magnetometer/bmm350.c             | 902 ++++++++++++++++++
+ 5 files changed, 942 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/iio/magnetometer/bmm350.c
+
+
+base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-bt-aml-w16=
-5s1-full-v1-0-1d9da20034c4@amlogic.com?part=3D4
+2.47.3
+
