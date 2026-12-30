@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622800;
-	b=yCztH+1+AQJyajyi4f9hfCxFzpPSsVc/N8/079J7lpoousmjb9USxnhQsijylan3B3jr
-	 XYLNoaLeA6ltWHdcJ8ond5oJAbhXKxTjG+LAg/tszdoJm8TNPwURI8wLukxS3WLOJQ4U3
-	 RXHUf6c5xfQ0GmVJ/uFGauczePSWr6k3/v7NVX/qTIZyPAX7Sa+9p2FCCY6WF7hX95s9I
-	 b3z3ufqjMUdQruVJuTsyM2nr8Q4YMIHMHdadi31JfvhydCv963Qdq1405lQss0O4Hai00
-	 2BjZC1y/6WSS3CbVThYeHbNlQ1owgpJ9vQIASoWChC5+Ex7iUAVecjRZBiFaTflFiLg==
+	t=1798622844;
+	b=V/GrL882cDFIuE/mcKX2sTyLz2Ema3JWo7FV5x1Vq3Nho4UE2XAa9IGDJPjKsT44yOp3
+	 2T8YhJHugoHasE4i8aa40yiatYU4KUpbrG4zNYJdZoW8UBnHF6rutBah+4zoxwfGbiOyi
+	 lYUZFhZTl/IA1kcSgqPoxXXuAoigHiXlsTGJdO0MHkZQJCOWK1pGCoK7EU9L5aNAaKOHj
+	 YZ4GYoYvakELHmZjWM+dV4draGzTN0b31D1pkitNtZV13unygmv3EKcY/JPhh42m9Z+N0
+	 vRk19OW+8U9zGhpRqfgkbW84jdttXxLFcLsslXy9buoCDTds+waD5pauIuvvXKntKpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622844;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=c4LmC1HvHypS7wOqe3+sqaw1805M5y1U2p1uT6RzhCA=;
-	b=JSMEkDA98hD94DVG4K6exzL4n+4Lc7Ru3EsP2vj+za+lI8UPozRDPWw2qMsIn56aYyiG
-	 rXNQpCR220beTBvaxVO6xOFxCiqOowLkK1wzYwwwkp2eNV8e9t9P0+YYZKKqehuUQfmm2
-	 wDhtUbw//7EwtTC/7K1BUpR1hFiA9K5rZD81COMnzBG3VSCJ4NPhC3J2z6iVp6EB8ycNI
-	 B3Y4QEwaUttsb2AFi0Ol64FdrVu5pqMundBeWseqePWu5pLEUOQS7H+ul83sbox0+WtKN
-	 lipgTlCBQT1iwBkB/j8cHaz4yfn9u/YMue5f+639GW3DcII8ZHBPHVWZ7/ZRTqCCBsQ==
+	bh=FIWMVB3cld1SiPS5wAMEcMb1fIy4M9o+X57pczU8dww=;
+	b=KU0qM7fyLpRLMbGz5+bbw9NEM6sJbS4A16l9moq5xdT0yRZ0UiqnOCCVwCHU/8jo7+YY
+	 r3u+3ZubzNsNFWzE8qwUuhnKmpbgF5x+7DDN/NDmC42rffyRx31IDmEM5HdLU4wq2pqW/
+	 pmyI2L76ykL4cu591nYutQ+zqEYWt6aSMa23KiesgVuqGjTx82g1UB+pk6n8NUul6sRjD
+	 wNm+o7izyq/Aw58cGkLWYuBYIOI0m3qQGJBAAe1nXDVUTfs1d5UM5uM6NklAjIITstMGC
+	 OuAAC+Apq2JBZRuVVIzVT7+sfYjm6AjF13VAC0JL2ryrYW6G6+7331NjgC8eauS1vcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I8ucOx/4";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l+z4mJ/m";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A695B606A68A
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:26:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB488606A685
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:27:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8ucOx/4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F3271F000DE;
-	Wed, 30 Dec 2026 09:26:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+z4mJ/m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 903711F000D9;
+	Wed, 30 Dec 2026 09:27:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798622800;
-	bh=c4LmC1HvHypS7wOqe3+sqaw1805M5y1U2p1uT6RzhCA=;
+	s=k20260515; t=1798622843;
+	bh=FIWMVB3cld1SiPS5wAMEcMb1fIy4M9o+X57pczU8dww=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I8ucOx/4ckECeCHgDQ2M0qQvfSg8tX/42B2Je+P1l863VLFGeiqMhmHqEZ7NNtB+I
-	 hqzNBcomt8qxydDArhfzDngpHgrkJ3zE8LHn6392Rm6DmkRPz47Gr6FZaxOuk7khMv
-	 du5CGCN959fGqgEw+Smc8qPqJBSMZUGtIRR4flGYeEgQNi13eVa0YGed5Up2+WsYla
-	 3aNVv6zjtcigEcn3oHRWQ3IKlp4FbAYsH30/ub6IjPMijWSkpzLXpf+HNuYiu+xXbt
-	 yl9oN54+ryiYXDRrkzWhYdS0hF+8Ry7IsBJALi8hr7SKlKafnJZCCEu9wpKzXDQ11R
-	 a2TuwpuM4Tjhw==
-Message-ID: <sashiko-outbox-292590@kernel.org>
+	b=l+z4mJ/metrGY4q90wd+uEoBA/yFJI6l/u/gmc04Tk7mIkLC5B8wV0+Nly5m7YrW9
+	 Y5ghMWmOUgWTjX8IxDOCpysc+2XPouyEvagYsOl6F0AxtcZquYAP0WleLZfmDb6ZCz
+	 2MQBIvHkhcixi7Hr4ydMO6b5RIwtC51G2aaPLlaEgqcRf2an7U+pzwzncNII9BPV1S
+	 uciOnwYNvOghwL8Q+haFQTjsSTPKVWUMNVsxkQkEgfj2VnKRe1C6c5Kt2qKi79UFq5
+	 jZRdGC2G+h0oS5t7E6LcU6/fqdf3FiScYj9RLMd92O9kBBmRpK6HEIHV2G7xK2EMzv
+	 CnEvV0V3SwiBw==
+Message-ID: <sashiko-outbox-292594@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 3/5] powerpc/perf: Register a DTS-based PMU with
- the perf subsystem and expose events
+Subject: Re: [RFC PATCH v2 1/5] dt-bindings: perf: Describe IBM Power PMU
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shivani Nittor" <shivani@linux.ibm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230091413.516195-4-shivani@linux.ibm.com>
+In-Reply-To: <20261230091413.516195-2-shivani@linux.ibm.com>
 References: <20261230091413.516195-1-shivani@linux.ibm.com>
- <20261230091413.516195-4-shivani@linux.ibm.com>
+ <20261230091413.516195-2-shivani@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,191 +60,264 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:26:39 +0000
+Date: Wed, 30 Dec 2026 09:27:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [High] powerpc/perf: init_dts_pmu() omits PPC_FEATURE2_EBB
-  advertisement
-- [Medium] powerpc/perf: init_dts_pmu() ignores status =3D "disabled" on
-  PMU nodes
-- [Medium] powerpc/perf: dts_pmu hardcodes ISA 3.1 format attrs and
-  60-bit validation
-- [Medium] powerpc/perf: init_dts_pmu() drops POWER10 DD1 and POWER9
-  DD2.x errata
-- [Low] powerpc/perf: undocumented debug sysfs attribute dt/nr_pmc in
-  dts_pmu
-- [Low] powerpc/perf: inaccurate pmu-name comment and unused ctrl-regs
-  SPR values
+- [Medium] dt-bindings: perf: encode Linux perf internals and /pmus/pmu
+  path in DT ABI
+- [Medium] dt-bindings: perf: generic ibm,power-pmu compatible despite
+  ISA 3.1 variants
+- [Medium] dt-bindings: perf: unprefixed colliding properties and mixed
+  event-code types
+- [Medium] dt-bindings: perf: grouping constraint mask/value typed as
+  uint32 not uint64
+- [Low] dt-bindings: perf: redefine core DT status property on PMU and
+  event nodes
+- [Low] dt-bindings: perf: invalid child node naming rules break dtc
+  strict checks
+- [Low] dt-bindings: perf: use items lists for fixed two-entry bit-range
+  properties
+- [Low] dt-bindings: perf: inconsistent DT types and missing 60-bit
+  bound for events
+- [Low] dt-bindings: perf: required unused ibm,length and contradictory
+  PMCx ibm,mmcr
+- [Low] dt-bindings: perf: missing schema constraints and inaccurate
+  status wording
 --
 
-commit 0e5dd0cffef533bb9c28035afb874b151d42b967
+commit 5d66064acace44a213a08028a8366a949a33cc70
 Author: Shivani Nittor <shivani@linux.ibm.com>
 
-powerpc/perf: Register a DTS-based PMU with the perf subsystem and expose e=
-vents
+dt-bindings: perf: Describe IBM Power PMU
 
-This commit adds a device-tree-driven PMU driver for 64-bit Book3S PowerPC
-that parses counters, control registers, and events from /pmus/pmu and
-registers the PMU ahead of the built-in drivers.
+This commit adds a Devicetree binding schema for IBM Power CPU Performance
+Monitoring Units, describing counter definitions, control registers, event
+code formats, named events, and scheduling constraints.
 
-> diff --git a/arch/powerpc/perf/dts_pmu.c b/arch/powerpc/perf/dts_pmu.c
+> diff --git a/Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml b/=
+Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml
 > new file mode 100644
-> index 0000000000000..7595baffbcae9
+> index 0000000000000..7159c1dc405fa
 > --- /dev/null
-> +++ b/arch/powerpc/perf/dts_pmu.c
+> +++ b/Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml
+> @@ -0,0 +1,670 @@
 
 [ ... ]
 
-> +PMU_FORMAT_ATTR(event, "config:0-59");
-> +PMU_FORMAT_ATTR(thresh_cmp, "config1:0-17");
-> +
-> +static struct attribute *pmu_dts_format_attrs[] =3D {
-> +	&format_attr_event.attr,
-> +	&format_attr_thresh_cmp.attr,
-> +	NULL,
-> +};
+> +  The PMU node is the "pmu" child of a "pmus" container, so its path is
+> +  /pmus/pmu. The driver looks it up by this exact path, which is why the=
+ node
+> +  has no unit address and no "reg" property. The container is a pure gro=
+uping
+> +  node and is not covered by this schema.
 
 [Severity: Medium]
-Does pmu_dts_format_attrs drop the standard PowerPC format qualifiers and
-hardcode ISA 3.1 bit ranges?
+Does this binding tie the Devicetree ABI to Linux powerpc perf internals
+instead of describing the hardware?  Mandating an undocumented /pmus/pmu
+path because the Linux driver looks it up by path goes against
+Documentation/devicetree/bindings/writing-bindings.rst, which expects
+compatible-based discovery and OS-independent hardware descriptions.
 
-Built-in POWER9/10/12 drivers expose qualifiers such as pmcxsel, mark,
-combine, unit, pmc, cache_sel, thresh_sel, thresh_start, thresh_stop, and
-sdar_mode under /sys/bus/event_source/devices/cpu/format/.  Userspace perf
-event strings using those qualifiers break when dts_pmu replaces them.
-
-On POWER9 (!CPU_FTR_ARCH_31), init_dts_pmu() also removes thresh_cmp
-instead of exposing config:40-49, and leaves format/event as config:0-59
-rather than config:0-51.
-
-Likewise, parse_events() checks code >> 60 on POWER9, so DT events with
-bits 52-59 set are exposed in sysfs even though is_event_valid() in
-isa207-common.c rejects them with -EINVAL against p9_EVENT_VALID_MASK.
+The same coupling shows up in constraints (for example constraints/nc and
+constraint-field-base, which serialize Linux's internal bit-packed
+add_fields/test_adder constraint layout and custom ibm,constraint-type
+values), ctrl-reg@0..4 reg indices used as driver array indices instead of
+SPR addresses, perf_event_attr config:0-59/config1 layouts, hardcoded
+driver caps, and numerous unused informational properties.  Locking these
+software details into the DT ABI will make future kernel changes fragile.
 
 [ ... ]
 
-> +static ssize_t nr_pmc_show(struct device *dev,
-> +			   struct device_attribute *attr, char *buf)
-> +{
-> +	return sysfs_emit(buf, "%u\n", pmu_dts_nr_pmc);
-> +}
-> +
-> +static DEVICE_ATTR_RO(nr_pmc);
-> +
-> +static struct attribute *pmu_dts_dt_attrs[] =3D {
-> +	&dev_attr_nr_pmc.attr,
-> +	NULL,
-> +};
-> +
-> +static struct attribute_group pmu_dts_dt_group =3D {
-> +	.name =3D "dt",
-> +	.attrs =3D pmu_dts_dt_attrs,
-> +};
+> +  Some properties specific to this binding carry the "ibm," vendor prefi=
+x.
+> +  Property names use hyphens.
+
+[Severity: Medium]
+Should all binding-specific properties carry the "ibm," vendor prefix?
+Currently only seven properties use it while roughly thirty custom
+properties omit it, causing name and type collisions with existing in-tree
+bindings: platform is a string here vs an object in sound bindings, mode is
+a string vs uint32 in input bindings, threshold is an object vs uint32 in
+touchscreen bindings, and bits uses <first last> vs <offset size> in nvmem
+bindings.
+
+In addition, valid-events uses uint64 while event-code uses a 1-to-2-cell
+uint32-array for the same 64-bit event-code concept, naming is inconsistent
+across require-pmc, require-cache-selector-zero, and requires-ebb, and
+group-constraint-mask, group-constraint-value, and alternatives/supported
+omit required description fields.
+
+[ ... ]
+
+> +  compatible:
+> +    const: ibm,power-pmu
+
+[Severity: Medium]
+Should compatible use processor-specific strings (such as ibm,power9-pmu
+and ibm,power10-pmu) instead of the single generic ibm,power-pmu paired
+with custom pmu-name, pmu-version, and platform properties?
+
+Multiple properties already change semantics between pre-ISA 3.1 and
+ISA 3.1 hardware (thresh-cmp switches between the event code and config1,
+cache-group vs l2l3-group, and ibm,constraint-type 6 for radix scope), so
+a generic family compatible cannot distinguish those hardware variants in
+DT.
+
+> +  status:
+> +    enum: [okay, disabled]
 
 [Severity: Low]
-Should dt/nr_pmc be exposed as a sysfs attribute without ABI documentation?
+Can both status definitions (here and under events) be dropped?  dt-schema
+already defines status globally for every node with all standard Devicetree
+values (okay, disabled, reserved, fail, fail-sss), so redefining it
+unnecessarily restricts standard values.
 
-The commit message describes nr_pmc as a debug attribute, but adding it to
-pmu_dts_attr_groups creates a permanent sysfs ABI at
-/sys/bus/event_source/devices/cpu/dt/nr_pmc without an entry under
-Documentation/ABI/testing/.  If it is only for debugging, debugfs would be
-more appropriate.
+The description on events/*/status also states that an event whose status
+is not "okay" is not exposed, which conflicts with the standard
+default-okay rule when status is omitted and with of_device_is_available().
 
 [ ... ]
 
-> +	/*
-> +	 * register_power_pmu() always registers the PMU with perf as "cpu";
-> +	 * pmu-name is only used to identify this PMU in the kernel log.
-> +	 */
-> +	if (!of_property_read_string(np, "pmu-name", &str))
-> +		strscpy(pmu_dts_name, str, sizeof(pmu_dts_name));
+> +      PMCx:
+> +        type: object
+> +        description:
+> +          The counter select field. It is not written to a control regis=
+ter,
+> +          so it has no target properties. The driver takes the counter n=
+umber
+> +          from the built-in layout, bits 16 to 19 of the event code, and=
+ warns
+> +          if this node describes something else.
+> +        properties:
+> +          bits:
+> +            $ref: '#/$defs/event-bits'
+> +          ibm,length:
+> +            $ref: '#/$defs/event-length'
+> +          ibm,mmcr:
+> +            $ref: '#/$defs/ctrl-reg-index'
+> +        required:
+> +          - bits
+> +          - ibm,length
+> +          - ibm,mmcr
+> +        additionalProperties: false
 
 [Severity: Low]
-Is this comment accurate about pmu-name only being used in the kernel log?
+Why does PMCx require ibm,mmcr when the description states it is not
+written to a control register?  Requiring it forces DTS files to supply a
+dummy control-register index that is ignored.
 
-Because dts_pmu sets PPMU_ARCH_207S, register_power_pmu() attaches
-pmu_caps_groups, and pmu_name_show() in arch/powerpc/perf/core-book3s.c
-exposes ppmu->name to userspace at
-/sys/bus/event_source/devices/cpu/caps/pmu_name.
+Similarly, ibm,length is required on both PMCx and every $defs/event-field
+even though $defs/event-length documents that it duplicates last - first + 1
+from bits and is not read, leaving contradictory values accepted by the
+schema.
 
-Also, parse_ctrl_regs() stores parsed SPR numbers into mmcr_regs_sprs[]
-and tracks mmcr_count, but those SPR numbers are never used to program any
-MMCR SPRs and mmcr_count is never read outside parse_ctrl_regs().
+> +    patternProperties:
+> +      '^(?!PMCx$)[A-Za-z0-9_]+$':
+> +        $ref: '#/$defs/event-field'
+> +    required:
+> +      - PMCx
+
+[Severity: Low]
+Will the child node naming rules under event-code-format and events break
+standard DT naming and trigger dtc node_name_chars_strict warnings?
+
+event-code-format requires uppercase PMCx and forbids hyphens while
+allowing underscores, and events allows uppercase letters, underscores, and
+dots in its patternProperties.  scripts/dtc/checks.c rejects underscores
+and dots under node_name_chars_strict, and dts-coding-style.rst specifies
+lowercase letters, digits, and hyphens for node names.
 
 [ ... ]
 
-> +	np =3D of_find_node_by_path("/pmus/pmu");
-> +	if (!np) {
-> +		pr_debug("no /pmus/pmu node\n");
-> +		return -ENODEV;
-> +	}
-> +
-> +	if (!of_device_is_compatible(np, "ibm,power-pmu") ||
-> +	    !cpu_has_feature(CPU_FTR_ARCH_300)) {
-> +		of_node_put(np);
-> +		return -ENODEV;
-> +	}
+> +        properties:
+> +          group-constraint-mask:
+> +            $ref: /schemas/types.yaml#/definitions/uint32
+> +          group-constraint-value:
+> +            $ref: /schemas/types.yaml#/definitions/uint32
+> +        additionalProperties: false
 
 [Severity: Medium]
-Should init_dts_pmu() check of_device_is_available(np) before binding?
+Should group-constraint-mask and group-constraint-value use uint64 instead
+of uint32?  In arch/powerpc/perf/isa207-common.h, CNST_CACHE_PMC4_MASK and
+CNST_CACHE_PMC4_VAL use bit 54 (1ull << 54), and every other
+constraint-mask property in this schema is uint64, so real Power PMU group
+constraints cannot be encoded as uint32 without failing validation or
+truncating.
 
-Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml allows
-status =3D "disabled" on /pmus/pmu.  Because init_ppc64_pmu() calls
-init_dts_pmu() before the built-in PMU drivers, ignoring a disabled status
-prevents falling back to the built-in drivers.
-
-The child lookup loop below in init_dts_pmu() also uses
-for_each_child_of_node() without checking of_device_is_available(child),
-unlike parse_events().
-
-[ ... ]
-
-> +	/* POWER9: no ISA 3.1 registers and no config1 */
-> +	if (!cpu_has_feature(CPU_FTR_ARCH_31)) {
-> +		dts_pmu.flags &=3D ~(PPMU_ARCH_31 | PPMU_P10 |
-> +				   PPMU_HAS_ATTR_CONFIG1);
-> +		pmu_dts_format_attrs[1] =3D NULL;
-> +	}
-
-[Severity: Medium]
-Does init_dts_pmu() drop the POWER10 DD1 and POWER9 DD2.x silicon errata
-workarounds when it preempts the built-in PMU drivers?
-
-On POWER10 DD1, init_power10_pmu() sets PPMU_P10_DD1 so siar_valid() in
-core-book3s.c does not require SIER_SIAR_VALID.  Without it,
-record_and_restart() silently drops marked samples requesting
-PERF_SAMPLE_IP.
-
-On POWER9 Nimbus DD2.1 and DD2.2, init_power9_pmu() also installs
-p9_dd21_bl_ev or p9_dd22_bl_ev into blacklist_ev, whereas dts_pmu leaves
-blacklist_ev unset and allows broken errata events.
+Both properties, along with constraints/alternatives/supported, are also
+missing the description field expected on custom properties.
 
 [ ... ]
 
-> +	ret =3D register_power_pmu(&dts_pmu);
-> +	if (ret) {
-> +		pmu_dts_free_events();
-> +		return ret;
-> +	}
-> +
-> +	PERF_REG_EXTENDED_MASK =3D cpu_has_feature(CPU_FTR_ARCH_31) ?
-> +		PERF_REG_PMU_MASK_31 : PERF_REG_PMU_MASK_300;
-> +
-> +	return 0;
-> +}
+> +          event-code:
+> +            $ref: /schemas/types.yaml#/definitions/uint32-array
+> +            minItems: 1
+> +            maxItems: 2
+> +            description:
+> +              Event code. One cell gives a 32-bit code. Two cells give a
+> +              64-bit code as <high low>. The code must fit in bits 0 to =
+59,
+> +              the width of config:0-59, or the event is skipped.
 
-[Severity: High]
-Does init_dts_pmu() omit setting PPC_FEATURE2_EBB in
-cur_cpu_spec->cpu_user_features2?
+[Severity: Low]
+Can event-code and restricted-counter-*/valid-events use a consistent DT
+type and enforce the 60-bit bound in the schema?
 
-On Book3S 64-bit PowerPC, feat_enable_ebb() in
-arch/powerpc/kernel/dt_cpu_ftrs.c leaves PPC_FEATURE2_EBB to the PMU init
-code, and every built-in ISA 2.07+ driver sets it after
-register_power_pmu() succeeds.  Because init_ppc64_pmu() returns early on
-init_dts_pmu() success, userspace probing AT_HWCAP2 will treat EBB as
-unsupported whenever /pmus/pmu is used.
+valid-events is a scalar uint64 (despite its plural name) while event-code
+is a 1-to-2-cell uint32-array, so /bits/ 64 values fail validation on
+event-code and single-cell values fail on valid-events.  Neither property
+constrains bits 60 to 63 even though the description says event codes must
+fit in bits 0 to 59.
+
+[ ... ]
+
+> +  event-bits:
+> +    $ref: /schemas/types.yaml#/definitions/uint32-array
+> +    minItems: 2
+> +    maxItems: 2
+> +    items:
+> +      maximum: 63
+> +    description:
+> +      Inclusive bit range of the field in the event code, as <first last>
+> +      with first not greater than last. This is the property that define=
+s the
+> +      position and width of the field. If it disagrees with ibm,length, =
+bits is
+> +      the one that is used.
+
+[Severity: Low]
+Could event-bits and ibm,target-fields use a two-element items list with a
+per-entry description and maximum: 63 for the first and last bit, instead
+of minItems/maxItems with a scalar items schema and prose explaining the
+positional tuple?
+
+[ ... ]
+
+> +      - if:
+> +          properties:
+> +            ibm,mmcr:
+> +              const: 4
+> +          required: ["ibm,mmcr"]
+> +        then:
+> +          properties:
+> +            ibm,target-field-base: false
+> +            ibm,target-field-shift: false
+
+[Severity: Low]
+Should this conditional also require ibm,target-fields when ibm,mmcr is 4?
+The description states that MMCRA fields always use ibm,target-fields, but
+without required: ["ibm,target-fields"] here a field omitting it passes
+validation and silently defaults to bit 0.
+
+A few other schema constraints are also missing compared to the documented
+rules: constraints/cache needs a dependency requiring cache-selector-mask
+when require-cache-selector-zero is present, counters allows gaps between
+pmc1 and pmcN, ctrl-regs permits zero ctrl-reg@N children even though setup
+fails without any, and ctrl-reg@N/reg does not constrain its value to 0..4.
+Also, events/*/status states that events whose status is not "okay" are not
+exposed, whereas omitting status defaults to okay in DT.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230091413.5161=
-95-1-shivani@linux.ibm.com?part=3D3
+95-1-shivani@linux.ibm.com?part=3D1
