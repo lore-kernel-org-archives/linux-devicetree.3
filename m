@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798616836;
-	b=QESwvy2GjgwLS70SqrH7OBv8s2ifF6kHSWF6FECRSVAmaiZZvzjOPc3PRE3DXA/GfLfC
-	 AchSMUBa9M/5Jso2lf1IclfhZomOn96wzXfjiFga7isKHo/eLQhSpViN0NqdDb3DFZaxk
-	 D5xNMzV1jsSL8ZlF6FjCV57UTsd2AYQU08qwWoWgJgIEZxIVrhr4BuW3YXJ8GxYCLMgji
-	 CIpQmcAZkkZjqV6k1hcVe9AYHk789KA8TdoOxhfFIpRzC5HYrWaVG6tbgkJPNjIGyVgpY
-	 R2+/Ma66JCPnp4FCtssHgSyFAnV9ZCF5jJGFSkukG9DhGaw2jr/jmL/5NJ4Kf/yMIug==
+	t=1798617352;
+	b=2E2EdP2M2VIvUH3htytnd8rQAm6zYJrqbJziY8tTTZmrcGp7knvy7Mr+4MC2AjkwrAec
+	 J2/UZnlDfNO7fRFLBGAmRfoYFGn4lczdjgdOyhjP7pXDVr9e3UhbcsObybTSyeetNFwLJ
+	 kwfFma6S1NDF766boGXDArv9KKE4i3zZIFMTw8oUvXZYXbDE+wBsFlwvbLoL1qvNFbF/9
+	 GyF642Tb2gUctEFkDYdiAk8SjdVZ40lGv9UfpBFqfMm/0ahSa3N19ehM4hGkyGm+nR3pM
+	 oUFJhNBdfMuCxRq3QwGz7CUVloa5t9Gkhg3GWDSzi6JcBTVpBRO2PATVXxkPzQM8fsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798616836;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=U/u7Oyml2u5hZ7bxdsJJifNYfspTPrHLyaoEp9f89g8=;
-	b=tf5eRl5P58DyVkfpZWJJ2buc1LP0PEt/oRwCemST5Uym/GDBcfuNvsdsDqgmVJ+c9W4i
-	 pbgGuoKqSUL1suMtW5EuuFJhTcLm7yTuE+161NMY/KNyZ4VnriB5TleQ/0vmUYa5jydIp
-	 w6BmHOqvntjbWkj8pyfl0x4cKoLLggDry/uLGLZlXauIP+yr9FN7+VIrq0ykte2KCV6p2
-	 8zdt/F5rBQ5yIcMMRd8N5NAooCkc2dsE8+29smRUXIZWRars9gAqdu4NAfs88XyAvSJ4/
-	 qduOaCy73BzC50y+cpEacXhmEdOdq1vb7t+EyrGt+UhLlD8tKNuJuLIdoX0FA3NkygQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617352;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WGGJh9OZwASt7eMU7UbXV2XfhY3ti3Fm/aDBM1qhJL8=;
+	b=atUPg4bUQ7wwCerlNpFbynmNE7+kfUwy+l4dX7nm3uwcnnQarxSVxYalxC7AcXsir0To
+	 Hvi450rFnt6G11Xqoc+STXOi4t2yo93l5GfkTuFYiwImxC/pvlG1yQ/nMApQMDlsVszD8
+	 fs6iuEq6vFfttPPHjk4xHL6p4Uoe7mV/Jgndm/aS0zFuZmTQrevQFZ6ymLicoj4FF2HzN
+	 Qd2Bl+wp75bnLQRL7wJ2wDcPVTA1mg6dcxHkOt81bMs0N1u6BPHR3JhxaFC8M8xceLTgn
+	 ZVGEdJijWv7H6aso684IoOqPM9ZOLFHEiMOsn9bEwwXX9ZHWNAeu0JSDQy5gYc/P7rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONXZN3+G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzkvAWYT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913DA606A31F;
-	Wed, 30 Dec 2026 07:47:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 054A7606A31F
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 07:55:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONXZN3+G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB58C1F000DB;
-	Wed, 30 Dec 2026 07:47:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzkvAWYT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827B41F000D9;
+	Wed, 30 Dec 2026 07:55:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798616836;
-	bh=U/u7Oyml2u5hZ7bxdsJJifNYfspTPrHLyaoEp9f89g8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ONXZN3+Gq/IfWa8GlLpcHVMwQeygYOv9e1ENMyz+EC2C7afrL7CROh1FyihBXRBtL
-	 EcCuwdQdITTMqjqbC4a4GCg1OHrZ/KMadOgPn8YHWUaBuo8OtGKWCBJmrY+Pka2zxL
-	 0JK2Zl0iHFtyjg8QhMPNeiFvcagxuuhLok7xwyiLU4kyteng9bMxpMX1wD5+WDt/Yb
-	 KRnIeZAZi32ssHwK/w5t1Z/HnlLi09hPY6x2XtCGitgVxkg9t2eX/PSWHqlHunNSRm
-	 JeS/mEvrmZuX9iiB3CndRmz+YfgaldsyJaqHGXaCZDKDW8YNQEgmwzsz4vUGnnnfB5
-	 LboNOkrpPl8eQ==
-Date: Wed, 30 Dec 2026 08:47:13 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
-	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, devicetree@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Guru Das Srinagesh <linux@gurudas.dev>, 
-	=?utf-8?B?TG/Dr2M=?= Minier <loic.minier@oss.qualcomm.com>, Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, Lee Jones <lee@kernel.org>
-Subject: Re: [PATCH v10 8/8] dt-bindings: mfd: pm8008: Make vdd-l1-l2-supply
- conditional on LDO1/LDO2 use
-Message-ID: <20261230-first-infrared-octopus-fb4fda@quoll>
-References: <20261229-pm8010_i2c_support-v10-0-8aa52effc7c0@oss.qualcomm.com>
- <20261229-pm8010_i2c_support-v10-8-8aa52effc7c0@oss.qualcomm.com>
+	s=k20260515; t=1798617351;
+	bh=WGGJh9OZwASt7eMU7UbXV2XfhY3ti3Fm/aDBM1qhJL8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nzkvAWYTSpBybapJ9e6AYAen3hZAMuH3vahFzc0rUurM+bhUZt2aqz+kXbq27HiXU
+	 bD4a9hR+Z0PldG6sjzjy6ISFpk5nMyESUoRdgljamlD5aaFAXCarzTKP/JpwAYhtED
+	 ChGBN0wSJ7DNrQvKIeLWwe5dID8HAfgVWzD6BPEwqqq87vObC3vwZlsPHpKgDLbkuk
+	 wmMjt2ey3ZQUg+krxLjLA8l6kiX4Bxu1QhOJensqBVE2cPBKG4Um69NKWCCB+qBkLf
+	 yordj4C0SjS3dA0/q31OI0RGYpoagF4AoYMO5XkhQZFYrSmm+JJgEvRWO9aSoCDSXB
+	 mvrn/vObWZK8Q==
+Message-ID: <sashiko-outbox-292446@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/2] EDAC/riscv-reri: Add RISC-V RERI error bank
+ driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: lianfeng.ouyang <lianfeng.ouyang@starfivetech.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261230073909.3459-3-lianfeng.ouyang@starfivetech.com>
+References: <20261230073909.3459-1-lianfeng.ouyang@starfivetech.com>
+ <20261230073909.3459-3-lianfeng.ouyang@starfivetech.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,37 +61,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261229-pm8010_i2c_support-v10-8-8aa52effc7c0@oss.qualcomm.com>
+Date: Wed, 30 Dec 2026 07:55:51 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] edac/riscv-reri: riscv_reri_probe() ignores DT clocks and
+  resets
+--
 
-On Tue, 29 Dec 2026 18:11:32 +0530, Kamal Wadhwa wrote:
-> Some PM8010 designs don't use LDO1/LDO2 at all and tie VIN_1_2 to
-> ground instead of to a real rail, so there's nothing sensible to put
-> in vdd-l1-l2-supply. Right now it's in the top-level required: list
-> unconditionally, so dtbs_check rejects a node that correctly leaves
-> it out.
->=20
-> Only require vdd-l1-l2-supply when the regulators node actually
-> declares ldo1 or ldo2. Boards that use neither can now omit both the
-> LDO nodes and the supply; boards that use either still have to supply
-> it, so all existing in-tree users keep passing dtbs_check unchanged.
->=20
-> Cc: Lo=C3=AFc Minier <loic.minier@oss.qualcomm.com>
-> Signed-off-by: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/mfd/qcom,pm8008.yaml | 15 ++++++++++++=
-++-
->  1 file changed, 14 insertions(+), 1 deletion(-)
->=20
+commit 133f715fabaa7543948855b44d43658049b9898a
+Author: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+EDAC/riscv-reri: Add RISC-V RERI error bank driver
 
-Best regards,
-Krzysztof
+This commit adds an EDAC device driver for error banks implementing the
+RISC-V RAS Error-record Register Interface (RERI), binding to the
+"riscv,reri" compatible with optional interrupts and debugfs error
+injection.
 
+> diff --git a/drivers/edac/riscv_reri_edac.c b/drivers/edac/riscv_reri_eda=
+c.c
+> new file mode 100644
+> index 0000000000000..30be686a190c9
+> --- /dev/null
+> +++ b/drivers/edac/riscv_reri_edac.c
 
+[ ... ]
 
+> +static int riscv_reri_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev =3D &pdev->dev;
+> +	struct edac_device_ctl_info *edac_dev;
+> +	char edac_name[EDAC_DEVICE_NAME_LEN];
+> +	struct riscv_reri_device *reri;
+> +	struct edac_device_block *block;
+> +	const char *hi_name, *lo_name, *bank_name;
+> +	int high_irq, low_irq, count, ret;
+> +	void __iomem *base;
+> +	unsigned int i;
+> +
+> +	base =3D devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(base))
+> +		return PTR_ERR(base);
+> +
+> +	ret =3D of_property_read_string(dev->of_node, "label", &bank_name);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to read label\n");
+> +
+> +	count =3D riscv_reri_count_records(dev, base);
+> +	if (count < 0)
+> +		return count;
 
+[Severity: Medium]
+Should riscv_reri_probe() enable optional DT clocks and deassert optional
+resets before riscv_reri_count_records() reads RERI_BANK_INFO?
+
+The driver binds to the generic "riscv,reri" compatible, whose binding
+declares optional clocks and resets without requiring always-on clocks or
+pre-deasserted resets.  If firmware leaves either inactive, reading
+RERI_BANK_INFO during probe can bus-fault or hang.
+
+Even if the clock is enabled at boot, clk_disable_unused() will gate it
+whenever the provider does not set CLK_IS_CRITICAL or CLK_IGNORE_UNUSED,
+leaving riscv_reri_check() polling an unclocked bank.
+
+Using devm_clk_get_optional_enabled() and deasserting an optional reset
+without re-asserting it on unbind preserves error recording across unbind:
+on a CLK_IS_CRITICAL clock enable_count drops from 2 to 1 without gating
+hardware, and an already-deasserted reset is left untouched.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230073909.3459=
+-1-lianfeng.ouyang@starfivetech.com?part=3D2
