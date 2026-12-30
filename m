@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.120.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643524;
-	b=NVkkHvCNjXo05RtgGg42QKLfVMBPDFH8tEPdO0sG3auKmEz77ednfgBTrpulWVezYmh7
-	 qSgUtM1wg+ZcjZZBkZcFliGFmBtZpzU2AAeB/ACLHlaqp2qPpIlHwHIzrLO0CHqFFrE/i
-	 JK44JRtJW4biGKNeDcxOQOa+Q24WdPRqChBqkXC/wWdYc1AKc1hr+apbWaciCUas9PGvc
-	 YqxLAGG24qL0sxvAe7P7vLxKT225d0uOMe12j5te727/UuwpYI5ZMiI8C4iPcZF6Lr9FC
-	 +bVfVvETrgAyzV1oil7NIPpAv2doqSL5SS1nOgOfX/xPRjbCtLoaJBrw4X0V6QSM/Hg==
+	t=1798643645;
+	b=mY1qyuBoroNtBcV7wDuwo3WoPAbIt29kwRqx5/RZqjN+XLXjVBHCz5t20f8qAyCLaxRG
+	 30JpRIYa0I6w578WNEYYSX6HMD/KW/aD7R/7+Osg4OfYGekmjZXAsecB1+pWlZ2uQ61pv
+	 v9jib2+sHd+SmYgkSqYHYzbnSQ4MC+EeYqHlBpbzi+J/oPqqmKc9kl5jZhiMXN85aEYSK
+	 T1y7D87Ts98Mg8gtyNFqAjmC/bvMoE1sZMrxdZSf82k4OpuJSOUPN6z2o1HN26taTgl1g
+	 gYRMrPKURe5JgIgXvwdWbaI39KhevHy6aVXoXflxbcet22o16WeIUCyvbWt+LNSKOyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643524;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LN/lCHQwAe7Ya/1df0Rr56Nw2xhTWbNdc2Kd5d/YQEw=;
-	b=bn0Vxie3xt+JB1x8nRiPuhzQyebiidJfB6dtXiviB4RjMc/ypaPbrH8W9dvZo5/nPlkJ
-	 BmdBukeJJQdCgnl+ZSOIe5vOghMPbUUkHMKEvlzXXxeYxgBp1FkAXZWlgrKKCY2kLdN6/
-	 CKGF34vKIc22bWDL6ZyEtctQsH66GrtvR1DYSMBUlXuVEgcCFW/ED325DQHYNB+2Kxi0e
-	 HNSKqhhHQTEL+kofkgr23FoRHXfb6OTiIOFgHaOovOngUDxBy8Wt+GDG64z6t27dPtq3G
-	 igXzrZ3HInae9JQJDryo3x6mfhvglKGbPFpOf0Cl6SP97fNIqI1S6lgwGcKlVII0sPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643645;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=XKONiuwVnRRu+F9xtRzZhvIDqbgL4iDxfKozc89gOAE=;
+	b=KAEDft3F9TqyMhePhMNYYAap8b8SupAcCcPoPfhiDiKJuEGV2Y6Fo2raxmiWtrxlxxTE
+	 EWufMi8jZE+qYlBwZoduwXVydHSH2mFjzvg9xYXCw0KOzJzuTEH4uqykX4CrumwNWPudt
+	 w0FuenOwH8s/yGx1olOw+tk24EDB093qCM5aOcl760dcMs7M5kEFoYzKsS4FQF+WhKYr3
+	 toe7q6J6+BwU1Cef4BJDXsKQkAobgVi1wyMGC6OS1SPx/RAUaYCG1F7Fb9asg0BK36RM3
+	 7pw9bkyPfUSuj5li2gjfinfC3XCum3kCN8DL9MKoh9iBEQytJeV1bvQqaPlzqVhbgbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tlbpIu46;
-	arc=none smtp.remote-ip=209.85.222.52
-Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com [209.85.222.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=erikinkinen.fi;
+	spf=pass smtp.mailfrom=erikinkinen.fi;
+	arc=none smtp.remote-ip=172.234.120.78
+Received: from mail.erikinkinen.fi (mail.erikinkinen.fi [172.234.120.78])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F51606A683
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 15:12:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30F51606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tlbpIu46
-Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-9a35c189ec1so4037237241.0
-        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 07:12:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798643523; x=1799248323; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LN/lCHQwAe7Ya/1df0Rr56Nw2xhTWbNdc2Kd5d/YQEw=;
-        b=tlbpIu46EoxInrAHgMDSyfaKf40RYPJpTfwAWps35C9vo5pjau44yZDxMPSAnwGwjT
-         uRm7HZegykIO5YYK5XxVpiULuQlxFiZ5sabB9SuP0sJ3HBLlKOb1hsEzBC+915iW9ond
-         NYqJlaBxX6wfueKa10ZEh53TBqAHwL2x0Gq5sEeclfEnEyoK2xPVe29H4mOaSp9YWEGA
-         Z3JQom4Q8BzCPpjpUYPNGVFdFv6uTFaLXxSjTgcVweSaK9SXU6IaHnu86rwKPYz8cmuu
-         8gG9R6b0f1u+r3zAhe1+ZGd8pSz+rUhES6AakfDm7ACjuaUCLVwZn7w/rXQqbjV1ZdSd
-         gKiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798643523; x=1799248323;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LN/lCHQwAe7Ya/1df0Rr56Nw2xhTWbNdc2Kd5d/YQEw=;
-        b=H7Asl0KNmDc1xtyIgxGIxMDP6WtCTgmbviertL9S94OSvLTQ1etWWbIJ/1NHQWxq/3
-         h7FmD3xZKhCKN6m5EQA2kPhpRKZLee++tarKvx05ACksGgbTOBFK8gG12yC/P8snYZA+
-         H6ZFq/t/JVBielLUQWyCLYafJBw28iQM5u8BOqKVaZQ9ZdQBLOtDtY07DCZGQtZgpS53
-         cxJ3lDtLMyWgrKW7ncmKuPh4AvMhczeo/11dR63VrXyiZEJkIR1wFvIwhTKZfLlVZi5d
-         VI7u2QYl28+xGhdj1hd75PquWLRQxV2yKQOD5Y7hBIrlH1rXdGtIEXeF+dWwkobfbhMQ
-         dKQA==
-X-Forwarded-Encrypted: i=1; AL+hErEVidSMPgrUbL+DZH1u20CAIm8Y2jhAx1XSJEohYpKnrn1AeY3UBcqD74vOQDd1tE3O2IvKIVd+8N+K@vger.kernel.org
-X-Gm-Message-State: AB4q+uFoNqVdTayeJ13wrSDyTfx4mufF3AAr40L5VwK4YhUHLZ+8O7Ae
-	1Axd8XITps7yFxieTszUy6Twl0xbdcTh062z0nlKqX43DczbS6OAMtSD
-X-Gm-Gg: AZFdTZfN3sWdJQZTn9Ui6h6NboxHIVtUs4lpyJuku+nrAKMk2cftQL4zAIONyPy+AW5
-	OH+1Jhe2zt2NMtPDY8ZnEJ7xyY7Fn7MbuJ4F8txQec4DXjiGikPAJ93igI1odtWOt2nHBu9DU+A
-	TV/410QG41Wv6PGKz6hNAeBXMRHPf/RBxzOkNuHkwHhjsk/RXCzXy9MzcamZjs5ujH06sa8w2n9
-	3aCEx6C7YzZTxYyJlvSr85nsD0f7l1aL9yw9DZq9ULQjb3sy9w059BZlRuUKIrYesvZsRDE43vt
-	A9xXL1Qlt6NpbBTVSwr0Iuja6Ombddu3oKS5GK0vnrm+eeB6YlMrCa0vNTt6OikNRMW9XwbfeKt
-	U/DMQX+pkf1kFLJwzMmbUroDBI1lzqsfTVmwskX+1+n5sZzOhf87bpSG4+VOKfoPX89v40r+XQP
-	BJnQzA6WeabuvdcZ45hON0IGNdrC7f0rN33gxjnpXPf58SicZMHyJDw36/2sFeMGO3NBMLnTmy9
-	XeLEIoq7kHL26jXcTVfuMvyZtfOiCKR0dlON6gcxzPJ5OnDDdTM0WLNyAazRE8DG/cYQylpcdGm
-	tlW/MDadVhhKmmrdAkfs9yZIygEOBLux6/OBGD/SlqB+HQuJlDADAZwgg+M/ZvJ1mXgSxNROR2D
-	p07u9jjnxJssL7dO/PsgM1xG4O2nsQmDfEp3MY11DT2KJ+L+bZ7U=
-X-Received: by 2002:a05:6102:3912:b0:7dd:7b87:2140 with SMTP id ada2fe7eead31-7ddc010e2c9mr8308127137.37.1798643523062;
-        Wed, 30 Dec 2026 07:12:03 -0800 (PST)
-Received: from localhost.localdomain ([2600:4040:203c:a500:398d:593f:430:db23])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9249faef6c8sm221010476d6.2.2026.12.30.07.12.02
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 07:12:02 -0800 (PST)
-From: Pengfei Zhang <zhangfeionline@gmail.com>
-To: Rob Herring <robh@kernel.org>
-Cc: Saravana Kannan <saravanak@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2200606A31F;
+	Wed, 30 Dec 2026 15:14:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2200606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=erikinkinen.fi
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=erikinkinen.fi
+Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 8FC7B20076;
+	Wed, 30 Dec 2026 15:14:02 +0000 (UTC)
+From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Lee Jones <lee@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	ChiYuan Huang <cy_huang@richtek.com>,
+	Andy Shevchenko <andy.shevchenko@gmail.com>,
+	ChiaEn Wu <chiaen_wu@richtek.com>,
+	mfd@lists.linux.dev,
 	devicetree@vger.kernel.org,
-	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	zhangpengfei16@xiaomi.com
-Subject: Re: [PATCH 2/2] of: Drop the bin_attribute from struct property
-Date: Wed, 30 Dec 2026 10:12:01 -0500
-Message-ID: <20261230151201.75107-1-zhangfeionline@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261229225313.GA3522784-robh@kernel.org>
-References: <20261227145312.71222-1-zhangfeionline@gmail.com> <20261227145312.71222-3-zhangfeionline@gmail.com> <20261229225313.GA3522784-robh@kernel.org>
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 0/2] mfd: mt6370: Allow boards without indicator LEDs
+Date: Wed, 30 Dec 2026 17:13:51 +0200
+Message-ID: <20261230151352.19935-1-erik.inkinen@erikinkinen.fi>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <l_QN1-_Peus6Q8ZQVCQeEjqrAfyrKgFEbjDtI29JMvL2OZYnybtf7Y2WX3nySqtw0LVFdCVtAULRI2Z0OCX4eYIthWQ444nz2CCsqzp305o=@protonmail.com>
+References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi> <l_QN1-_Peus6Q8ZQVCQeEjqrAfyrKgFEbjDtI29JMvL2OZYnybtf7Y2WX3nySqtw0LVFdCVtAULRI2Z0OCX4eYIthWQ444nz2CCsqzp305o=@protonmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,32 +65,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review. I am sending a v2 right after this mail.
+Dear Roman,
 
-On Tue, Dec 29, 2026 at 04:53:13PM -0600, Rob Herring wrote:
-> I'd like to get rid of all users of 'name' and make them store it
-> themselves if they need it [...]
-> We also store 'name' as a property. We could probably just get rid
-> of that
+Thank you for reviewing the series. I included the Devicetree
+maintainers and mailing list in Cc. Could you please clarify which
+recipients you would expect in To for the binding patch?
 
-That would save a good deal more. It touches many users, so I would
-keep it out of this series, but I can look at it afterwards.
+> Are you sure the chip is physically present on the board?
 
-> It has never been clear to me when we would ever need more than one
-> try...
+Yes. On the Volla Phone, register 0x00 at I2C address 0x34 returned
+0xe6 on five consecutive reads. The upper nibble identifies the MT6370.
+I verified that flash channel 1 drives the rear LED on both phones.
+On the Volla Phone X, I also tried all four indicator outputs. None
+produced any visible light.
 
-The loop over the names is gone in v2. I left safe_name() itself as it
-is for the nodes.
+I should have been clearer about "downstream". I reproduced the probe
+failure on both phones and tested the same driver change as patch 2/2
+on both. The kernels were based on v7.4-rc7 for the Volla Phone and
+next-20261218 for the Volla Phone X, with out-of-tree board support.
+I tested the standalone series in User-Mode Linux (UML) with a
+simulated I2C adapter. I had no board with indicator LEDs fitted.
 
-> And we should probably modify the node names rather than modifying
-> property names.
+> Perhaps, add mt6370.dtsi like most PMICs do, include it in your board,
+> [...]
 
-Agreed. v2 has a new first patch that creates the files with the names
-of the properties, and only nodes are renamed.
+I agree that a separate check for each unused function would not scale.
+I tried adding an indicator node with status = "disabled" and no LED
+children to both board DTBs. That cleared the missing-indicator error
+with the existing binding.
 
-One case is left: a property is added at run time to a node that
-already has a child node of that name. Renaming the child then would
-change a path that may be in use, so I print a warning and create no
-file for the property. I compiled the 4369 devicetree sources in
-mainline and found no property with the name of a child node, except
-for the one that the unittest has on purpose. Is that fine with you?
+In UML with CONFIG_SYSFS=y, the unmodified MFD core skipped the
+disabled indicator and the flash driver bound successfully.
+
+I did find one exception. With CONFIG_SYSFS=n, CONFIG_OF_KOBJ is also
+off, so the kernel drops disabled nodes when unflattening the tree.
+In that configuration the MFD core registered the indicator device
+and the RGB driver failed to probe, just as when the node was absent.
+
+Both phones use CONFIG_SYSFS=y, so a shared mt6370.dtsi with the
+indicator disabled by default looks sufficient for these boards.
+
+Would the MFD and Devicetree maintainers prefer the shared .dtsi
+approach, leaving the CONFIG_OF_KOBJ=n case to be addressed separately?
+
+Best regards,
+Erik Inkinen
