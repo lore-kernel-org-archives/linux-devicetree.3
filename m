@@ -1,116 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624438;
-	b=4pYSuQcUuYfGP7L6ixi3ASe0rbOjnmb6gfx/f1Eqkb8PPZkr8qwrhcneCA+CSl2TjfLv
-	 qXkC6xf7umpepRYM3nYupwkyRY8lxmt6cv1/D2cidVwq2LD3G06pzHJYG2oPd1NoJUNp0
-	 AHwO5R5ij+nadoyH+hwtpH+tsb2qV0NHat/FtNmQ31rsKKy/eopmji62ltGqpNL5BFyr7
-	 bOZGzc2m/2FDfNxbaDCSSJrwMd9aGmSnnV53kD4I+IyJZajzkOOtkxXCm5h1fnwl1J8ev
-	 +VoIip4LSJGoYU8XrfvG01DLUsQKGbNUmcHpKLz+BhMfxECaMkiZ9EyQz+Phf8AUkkg==
+	t=1798624544;
+	b=0q8MkDsQwxJsmvQ2m0L3SZJo7Krlt2vQlATr90KhZIysX/b+8P/P3zSIUhVunV3O2wXd
+	 4J8IT4rcBAcQQ3C+F/EIhPl0Qe8blVOR/j9IVjcumKOHy9Agd0fwjLipBfHPOvys1HDIQ
+	 zExk2u4/3nbHyNglnl0UaxY29B9p2PvO/tw2WzWvwVRFKJZUUVgZY8i5yEmSY0S0uehZj
+	 IRTjsia+hAbPS3D9rZOhp+obvKSuOHWm8EY+EjuGOZLr8JWegAQKRPOgohkwLaVy0OVyw
+	 sEgqqlsHlu2huRKOgO9zMZByJcdfq+LvDo39Nbcva2yChR5w4aqW7JbIZlno/YgiuXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624544;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UFI2FCNz3/OUUYdNi78KpI03W5/ZsojwTumlWb4jMac=;
-	b=j/w5TdNbhxAYWrvWYrCwVdgo6dUFehG3HWzXPpOLBh4ND+KQb6vdN7DnSDO78GP6jlbM
-	 xRaUWnz8gM2DQqhC/VglhEa7bjc1lGrL9MKH1cpXDYIWKdz1uyAuoqdkGpoyhYbQiz+8N
-	 6n0ErFmF8GVAPfYcksnLltCES8tVq4IgfYh7SO9ZOKfVs6gvGekhsG4XR2Ey33eGUionz
-	 33NPM0XwPdUnBT9BbnE8KdNDdvjDPHq2DwvliWr4kCQ0FnVmKvDodsdot/+n4no/jFzGo
-	 OhGuk57TkDxqkO5gNCXSPomCsTOtYw7yYO2PNHUSrOdGG+pI973KXHfc9jV32PTtmXQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=AFCAHt1dFrN+LZfr8t6Ga0ZUMyrlUmXXsiOisz+t8A8=;
+	b=czvakSGJHvSrMLQVLqPN5TEtvvCDAmK/hm/p/iGOHVHTLOCxdqCWaHY53cRD2xh4QHnG
+	 t2TNnpHz/B7YjQHel5n5uHOY61SUReckJeQIPAATkG9V6cARs2Yqyuipe2Qjz2n9Raxh6
+	 5F3jcRgC6Jv801kAx6oNqCKHUNmaEQjkJCFkbzAxinCne5ciOrll05zYvFQ7kza1ItIuI
+	 cgYi7FFCXq0//VHNbwnz0PRiZTFKKMZaJ4pplmlQ8RSzREIoDPwJgLDBRcumqGjfjUNQ/
+	 I2VriAH/PvVqXcK11ttvbl+JhZ4lSW+x8aeG6PtDOOYrh4ktJ1twqeHdLjQDQiGZyoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uzHeSR9L;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WoJK5L2E;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74987606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:53:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74987606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D8E5606A682
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:55:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D8E5606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uzHeSR9L
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f29820c39fso2155433b3a.0
-        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 01:53:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WoJK5L2E
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so3944329a12.1
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 01:55:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798624438; x=1799229238; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UFI2FCNz3/OUUYdNi78KpI03W5/ZsojwTumlWb4jMac=;
-        b=uzHeSR9LQpMiJPzgVXWESAX8DRHKnZYPEB8m/szAkKXmP1V2JLEFebRZfxZbb0ZaQf
-         O7gF+FdqiFCGiDCiyNvT0XIjDIozVOqJJKTaUO26xOYjXizuIa+2kW1uBxEhYVyXwoTn
-         z2uV7I1mSd2+dzj7qH+hyBTkJEns0mwEXtWobe1sLWRXWyl1OeM/j+lzi4ZnjheHlJXZ
-         Jb9LsdpPpLz7g8RtsTIxRIPTk5bo3V6UkdF5ZQLvu8mVFb+ijGsNuraSN7/JP3xjKXyq
-         GrTffDAUVOQVrz1FV1vMZ0OPPszMNZzqyGhrcati4pkVZTaPy3vWekCQ2HSTCyzZMw/Y
-         Lb/g==
+        d=gmail.com; s=20260707; t=1798624543; x=1799229343; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AFCAHt1dFrN+LZfr8t6Ga0ZUMyrlUmXXsiOisz+t8A8=;
+        b=WoJK5L2EQkYTTlpAXSa3lHOO2WOHBlsrFFumS0pbzya9rPZvpYQ1AXMRwcy9AnlE7t
+         a4DNqWCDqzAaHRlurYIin+yQclM/7ygujlvjsyMwojtrnS4ge/2dug79sv1LAb4g72qt
+         7Sgu72Iyf5plMdt9WnwJQ5BdK2fEN3w6zkPitovPC+ZfwguqoZWhAKDdfs16uDTGwlPR
+         hVcMzmcHHF6iTxSzB/gZlzRm613UKyDrQhwPdbPQvcNDSO3uIUkUFU4FJUXdQjucqFF2
+         uI1IGori33Fn5ENEPZf478qBFFSr6yNCjLyCpN8rIl9ZBZ23mbs8M5rz3Na2t53HghPv
+         JPiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798624438; x=1799229238;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UFI2FCNz3/OUUYdNi78KpI03W5/ZsojwTumlWb4jMac=;
-        b=QG2pVMBf0wDpj5jwAp9AO2ukceNmlRMne4tCb3MKrp0kMKVyNbScdD139YyhnTBex+
-         Hi3ilBbSVg1yCJ3UWD/P4H3xo8JxiK0swgE37owCL6i+Yamk3A6ZdXSFGpsLGyQks15G
-         T44WvqAYJy8lTEp5Q5uZREgcvdscP3ae0yvv+7FtRjZNG/In+fJ1Nj5schPkqMe0zMeo
-         eUE9nC0IxxPwN1HblEJEYWJtJ4/lJPfGik0ubBl4mdcUNO4RW2mx7e4n5jW0ghGZL2ce
-         m+JkjLSYK2d5ugX4xHsSpcloK7kY0ZGVuiaO2G8A/bXmOZDptytN7X7T/RdiZ7xgzSQu
-         0+nQ==
-X-Forwarded-Encrypted: i=1; AL+hErHG5VnDNx4yRgwF1vVY+fU1u8osWXoFeX07rLzsuoJAGDnmFmpm0Rn27bTssySKV8SJKTVr013tXVyj@vger.kernel.org
-X-Gm-Message-State: AB4q+uHhXywphNYJycOOWqoyc+rucHewOQ8hvxiyOOP9A5eJEwjwyUZk
-	X4MAsKu7/zAxqYL0DT5peYbkqpdmbkOenQ/x/nRVCa+TOdPjoKgvrpVc
-X-Gm-Gg: AZFdTZefs6N3RnT/HvzCP7hX2pGxvHJPdVAIp0rstqBQ1VTioUd+UVqPc57A3Q9D0Jj
-	NSJCK7Q9ooTvS2fcsfo7rrTcOxs95pfhzAork/SzWSREKgYpiJMY7wiPglCz//vayaztNG/Yrwj
-	TfGsBg3HTHUzFf3Ht/ixQD6YAsoTN+xhhFF5FzFq4+FxGNACzkZDgBAVydgxcZNy0m6kynW/X4h
-	e6FfkEoarK/E92QTEXrR0WzT5I9B9TB1lOTSDhkr1v042b9Vd1rTcg8vq7XU/F16cgkJ3TZm/mx
-	szbVtiFtlgBEcXlr/bdwMnE8JKQo4Pz3D9b867BdBJyWL2EHnSwnUsOa2hlYfEa6LSHPPeo8KnX
-	lEpT4/KYn7wJqBmupp1IOylDJ/yAhT1KJCj0rIZzhg+DUWkeW2cf1asWi598cDPsXj0sGB4fkzi
-	HJ0Mrk7vwNxuTeTeRcHz5H7oPgJumtoFgoyIADNTgmQIPEgIqmqm8qLMjBODuhepWKpNqBV3aAD
-	mJ2gWX+GowDCxAvn3c1WMm3/7v5Fen33+ObYxEXmjjDMtIMCXZeGMxs+Mg7SSj+4C5DZ97HxXr0
-	xv0lUyOH4c67A7nQ8nyy6LqrMmM7Vn0LUpOeFO2FuKJZT3a/26h6fAZO3RRyM/1P5QdaZl4vOBd
-	s0qqCxzTAQweOn/4+DhqYhaqQdskemtnnFdXwWhpv5iPX7LxLaY3xD1jJZfHXypGbl0mPIrbKLv
-	Iog4HCisruNz4=
-X-Received: by 2002:a05:6a00:181b:b0:8f2:50bc:d27c with SMTP id d2e1a72fcca58-8f274daf8e5mr20904612b3a.54.1798624437638;
-        Wed, 30 Dec 2026 01:53:57 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b276sm24167047b3a.20.2026.12.30.01.53.53
+        d=1e100.net; s=20260707; t=1798624543; x=1799229343;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AFCAHt1dFrN+LZfr8t6Ga0ZUMyrlUmXXsiOisz+t8A8=;
+        b=f+Nv344i2653U+BZzYu8eXDTz4YrZDx8MBjdVyf4vqQlnSMp8jKy3S0zW8IVb1axuZ
+         S9k+Itt9h8ni6RwsAz7R354d1gyAT/I66W4/t5VHyPGOdlCumXAQblFHejXP55gu98AT
+         t5WJ2+L3yBF12/reTOd3jRAVefxuMXdeubQy6RzW9REhpxL/fDteRJUvJlMPFKYbi4YZ
+         +de0Be/rwVCxD0/g7ABGG431x14R6VBMNa1jVGOb7x3aqRmUq5ivbO/sOcFMhy9WWblM
+         MFmg67FJxdHJTBEAs4c10s5JkF4B26fAbsMS/rNKQ+x348M7OeWnNU9un3B4EBDt2179
+         nB5A==
+X-Forwarded-Encrypted: i=1; AL+hErGWQSjGsTmrnsSmINZfRLE800OP5lovZf1aE9iJC4Tu8KPj8MHY8jfjdZv9RFO3YCidNBYYwYE4WeZW@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUDdcJ/UG2lTf+3FM36wBANu7AZ38K1f8C0Ri6wwiYsrCxd7SF
+	B6XvNN5Vc0BoMIVNxfGRTsFxJQ/KcUMrLvCTE/lTf2tHVzFlV/PvNwZPDBjOqg==
+X-Gm-Gg: AZFdTZefxCUKrTUSKvTfY7QEPulZOQdN8LNa1AvgDGvh1a4WioGuK5pcaTiqwGdOcAp
+	3MLH77thWBLdDngq0VwWUTzQNKjcVbTv5z8PfXXZ9jKH1QiWXv8d/miGbO4MobrTH1ng2aXytb9
+	650LzQhL1/lfJSfkHETpCBkGXQP9NGKtj8slS/4aRH+jAJmwMFXuOdIstXKWBVYnEWb3SWpkRf3
+	xuSFT1mJN0IIWlJLwO+M9FmzuhpTROXG54SMDk2ZVTGt/fSOp8YP+cqrvSjVYDfWhj26WJffZx7
+	lgAvp+61TTFS//I0o7x5J9TcwtYCG6YaRBAuF+MWVZ4M4pO5Fi0/G5QfMldtOPAEu0kSR64Rify
+	MQY/lBJ4N0H0MZa5fr5K/dht85ltuPt0bYtGcOaMgR8dWgOL1+C75b1D4vDcbnvARGVYw6SudhA
+	jCMYwEDX/3qYeAZczgTmcEnQXhLsjA4cvm7SMZqUvLLSnr9E6fb/baQ6PlB9Ob1RPIVJEG5gDKi
+	h0EZZQmc2qV3MMH1TgZ1LyylvEyIhQ+kyPMX+8kQbHFbQfVED83qB3BmUVsUOlodB0UaFF4cmUb
+	i9pnfILscgKUTRaXiUkVVgqt2hiWGRruDmTWy/bwRK9Ez/OtqjiN+igwkbI89Kjx1Avp4dFI7E+
+	hRdZ2nC0JY1VdJw4R6nJYi4b/l01l3JRRKXA0tJdHBPDhHr4=
+X-Received: by 2002:a05:6a20:7f93:b0:42d:bae9:af with SMTP id adf61e73a8af0-430dd91b63cmr22670876637.60.1798624543488;
+        Wed, 30 Dec 2026 01:55:43 -0800 (PST)
+Received: from fyhsueh.. (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d12a258sm23676408a12.8.2026.12.30.01.55.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:53:57 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Hsieh Hung-En <hungen3108@gmail.com>,
-	Bob Hui <bg9oxa@163.com>,
-	Binbin Zhou <zhoubinbin@loongson.cn>,
-	Chancel Liu <chancel.liu@nxp.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Romain Perier <romain.perier@collabora.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	John Keeping <john@keeping.me.uk>,
+        Wed, 30 Dec 2026 01:55:43 -0800 (PST)
+From: Feng-Yi Hsueh <fyhsueh4linux@gmail.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
 	devicetree@vger.kernel.org,
+	ychuang3@nuvoton.com,
+	schung@nuvoton.com,
 	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-sound@vger.kernel.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 2/2] ASoC: codecs: es8328: Allow arbitrary SYSCLK in consumer mode
-Date: Wed, 30 Dec 2026 16:53:12 +0700
-Message-ID: <20261230095312.164558-3-phucduc.bui@gmail.com>
+	linux-kernel@vger.kernel.org,
+	u.kleine-koenig@baylibre.com
+Subject: [PATCH v3 0/2] Input: Add Nuvoton MA35D1 keypad controller support
+Date: Wed, 30 Dec 2026 17:55:35 +0800
+Message-ID: <20261230095537.99535-1-fyhsueh4linux@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230095312.164558-1-phucduc.bui@gmail.com>
-References: <20261230095312.164558-1-phucduc.bui@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -122,39 +105,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+Hi Dmitry,
 
-es8328_set_sysclk() currently rejects frequencies outside the predefined
-MCLK ratio tables regardless of clock role. In consumer mode, BCLK and
-LRCLK come from the CPU DAI, so predefined SYSCLK constraints are not
-needed.
+This series adds Device Tree bindings and an input driver for
+the Nuvoton MA35D1 hardware matrix keypad controller.
 
-Allow arbitrary frequencies in consumer mode by clearing sysclk_constraints
-and mclk_ratios, while continuing to return -EINVAL in provider mode.
+The controller supports up to eight rows and eight columns,
+hardware key scanning, programmable debounce, and interrupts
+for key press and release events.
 
-Fixes: 45749c918129 ("ASoC: es8328: Support more sample rates")
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
----
- sound/soc/codecs/es8328.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+The driver manages the peripheral clock during device open,
+close, and system suspend and resume.
 
-diff --git a/sound/soc/codecs/es8328.c b/sound/soc/codecs/es8328.c
-index 5a0fd72bd00a..74ae1eeb2783 100644
---- a/sound/soc/codecs/es8328.c
-+++ b/sound/soc/codecs/es8328.c
-@@ -599,7 +599,11 @@ static int es8328_set_sysclk(struct snd_soc_dai *codec_dai,
- 		es8328->mclk_ratios = ratios_12288;
- 		break;
- 	default:
--		return -EINVAL;
-+		if (es8328->provider)
-+			return -EINVAL;
-+		es8328->sysclk_constraints = NULL;
-+		es8328->mclk_ratios = NULL;
-+		break;
- 	}
- 
- 	es8328->mclkdiv2 = mclkdiv2;
+This revision addresses the review comments from Dmitry Torokhov
+and adds support for the optional reset control described in the
+Device Tree binding.
+
+Thanks to Dmitry Torokhov for the review and Conor Dooley for
+the DT binding acknowledgement.
+
+Changes in v3:
+  - Fix the stray space before the tabs in the Makefile.
+  - Document why the running flag is needed when clock
+    enable fails during resume.
+  - Remove the redundant running check from the enable path.
+  - Drop ma35d1_keypad_release_keys() and rely on the input
+    core for key release handling.
+  - Use for_each_set_bit() to iterate over pending key events.
+  - Use devm_kzalloc_obj() to allocate the private data.
+  - Acquire and deassert the optional reset control using
+    devm_reset_control_get_optional_exclusive_deasserted().
+  - Clarify the scan timing and debounce intervals.
+  - Collect Conor Dooley's Acked-by for the DT binding.
+
+Changes in v2:
+  - Add optional resets and reference input.yaml.
+  - Fix interrupt, clock, and keymap formatting.
+  - Use guard(mutex) in suspend and resume callbacks.
+  - Rename error variables from ret to error and explicitly
+    return 0 on successful resume.
+  - Remove the unnecessary linux/mod_devicetable.h include.
+
+Link to v2:
+https://lore.kernel.org/all/20261113084852.32727-1-fyhsueh4linux@gmail.com/
+
+Link to v1:
+https://lore.kernel.org/all/20261110111419.89535-1-fyhsueh4linux@gmail.com/
+
+Thanks,
+Feng-Yi
+
+Feng-Yi Hsueh (2):
+  dt-bindings: input: Add Nuvoton MA35D1 keypad controller
+  Input: keyboard: Add Nuvoton MA35D1 keypad driver
+
+ .../bindings/input/nuvoton,ma35d1-keypad.yaml |  75 ++++
+ drivers/input/keyboard/Kconfig                |  11 +
+ drivers/input/keyboard/Makefile               |   1 +
+ drivers/input/keyboard/ma35d1_keypad.c        | 391 ++++++++++++++++++
+ 4 files changed, 478 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/input/nuvoton,ma35d1-keypad.yaml
+ create mode 100644 drivers/input/keyboard/ma35d1_keypad.c
+
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 -- 
 2.43.0
 
