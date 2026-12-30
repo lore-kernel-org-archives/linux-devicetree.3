@@ -1,115 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624431;
-	b=JYUElbhqGr8w+Pm70lcexqTdrggS7llkBHnzwLW7cPc78GHcUGzBUlN8uosHGfs3Z03o
-	 2/WoXWbiI8Ryr5GgmFvvRjDK9lcHc27A9XYOx2+yRo997hJbgfciJJT6NQoG/wkndl16i
-	 8E3pQuvVzkKt6k3jY6XExMK8jtOtMfpyt5a1sjgg1IXMPPRtCdsCDuA4xXI2663b8F6YC
-	 sQYJhN+Uz5nVAmigk2+sBRXFpFFfr9seu2bFwg2jukfYRYi1pW/9wC0m/Ewhdrhfuvq1X
-	 enbCEsUkHjCTgBE6ZtmAQAd8WoVyltbsGp5SYvCHJEkXcvgyWkJbq63CS3MRnzkbFbA==
+	t=1798624435;
+	b=vO9GZ0l84pn8KOnA5RWpjEJZN5y/R2YVMb3OzJAQmQ7oc/z/eXZF+W9i3sI4HBG6kEg8
+	 hf/isb4JYwjOMjYkNHth9F0GECWkq3yzaxrmg5HJXdWOEhxZJbhNtRFAS6+JEt+6rnP5C
+	 0TO6SSq6kJy4FfllndWEelNRbCvdi/hF9IriQuScQ+3SV/FCI+kFR4ZT151RIa17flXiR
+	 YHmNW/Z2l1Z/9pwZofgKC/5Lu/V4tirkhFR6R3Vo93BYwDZ6vp8pu+T5VKJR5Ibenr4se
+	 2gXWNNgCQWqSUHafALXUZXbDzumKyE1qn6SMu8ownKygGo/A+CYT+4ggMYQzF+w1RxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624431;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bkk8W1rfct6+vdIMJXs7zziFwwvrnd6MgzkuDbHxq+0=;
-	b=ULoEwLHKRX0Ydnnr0DjKyrVj3Hgi7eK3R8rsj0XuMFUvaSsNUPcFlxuuG3wH09XIO7oA
-	 6yDnbVQZaCO6K7qgqvtqPAmgwue6ioY8qpv/MtJMDJ1d9PRMPT/ftaVDMDO82C4imMteN
-	 gXpXFw1FV7c4BSlhUKDwyYICffBWfMtvZ8TsTytJ+BUm+i1v963Jds4fGy1O1RJQUfryL
-	 hS3VYYiQbz9gG2wVJGA2hnkpelsYOOEJgfBVjhnvEMR/JuCV2OBA5kPSmAAiOuM/I9zMK
-	 EANHpu5uIMlef/SAj7Hde/SIz1FKVOaPTL8fLq3yjwK5Q/2Y+Dna8by5vlVJYz4qATQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624435;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9iW4pmmCAPrilKIPLsujv2JVFiJ1jd0lYXq4SgAi35U=;
+	b=H+J2Fws3j/Zeoee0+QepGu40Y5JKrcIRd2THZxmQdLNwZSJxOMeLs69kKx5iUkd/U9YZ
+	 vG/2I+mQ/LNEf0LJjCeuFwUNkHGcWHHIpRgToBsYyXMKseZruA9rRQ1ceo49swlD6S28o
+	 oBZ1sct4FxkcONW61JwSdSn5Jdg237Jv/avGMo5d04bBW6GuEsVNpERBDjYKFPxKUWDrI
+	 6vvuvzfhMpoHLJiUsQZOkb0eKTduLepzaMp+3JMVhHxYw/ph8V0vpQRY6IJHBWOMPYZrf
+	 OZQJcu9ci0N11kKi60+Pwf6SXFQ1tar9EB8MD9iSaL5UPCikXko1RiN0WpWyuUszFzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ufc2hKt9;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZl7lJJ0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6753E606A31F
-	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:53:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6753E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 642C6606A31F
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 09:53:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ufc2hKt9
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f71743cfafso41360855ad.1
-        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 01:53:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798624431; x=1799229231; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bkk8W1rfct6+vdIMJXs7zziFwwvrnd6MgzkuDbHxq+0=;
-        b=Ufc2hKt903jgvw0QOL9/opF4l2PGY+cubRK0EfRXk7Lz6Q0DwavO+oLOOPPpRtQxv5
-         P01x9bdmXwXhAYuPslyVIAt7Kq9e3wfJFteMkiTfRN7kO6weShu2CFBcG0MAnkAlGM72
-         oKftR3tyEqNy9tOV+Z1CtaFtUyGUFsUGjnvp9ye1o9vGDV1wK8d93wV2dvwez57o2aM9
-         tm/kgxQ6evUGGb3o6Vw2L27lSpi4Y/4qKL8VzNek7UsFJZMevZCUuXhQBir9+R3BG5Y2
-         rTaaWqZ8HKOcBrycKLc2x/PwJMm+yKxci1+Q/k3xD6PtPE3fjKEUZL89luksll0g89C/
-         2kwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798624431; x=1799229231;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bkk8W1rfct6+vdIMJXs7zziFwwvrnd6MgzkuDbHxq+0=;
-        b=oK2Sft25zF6sVEk/d9+XIrMcUAc/5XrXHv4kMj4Q1TfxfWx3n+Ijmpj95XTX7jMgaS
-         kNT0CVhMCYCZ/W0ZSv9aWAPwNoc5k/ULTKqlNpLzfxGU/0dF4AU8+073hpNerw6jXpEq
-         Kwj/45pnoiRUZ5+tF2z+/y4P4v8Fskr6YIpFAmqTIY14tfBG1McPBOGyoguEjKTIsqOU
-         2gUpr9M16QGXr2jSTfCZ9J/Eekd1wxK3KQQA8FWY3QUao8pRjm/rMhnyA0gR33wIOdGT
-         iMzvulHuTIy/IYlccnsSpII9aR3XScT7OoVjdT6DrcJrF4zahjB9w1Q1AqIfyuVkCReV
-         VoDg==
-X-Forwarded-Encrypted: i=1; AL+hErGDn0FaVL7oS507e9Ku9P/3HaKEPPlk+A2N+ZjeLt0rCdcwtZWvdAHpuEGPw3OPP3EoiYv/doE607b4@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEUXxR3W9+9vQuG0HoUIek0jJek3+WRMDVHqevGVanKs+k/PJD
-	krFZgftm3miZeta1Phu1u2N/cAAVtITA9PjxMqJbL9zE7x0xeIplWGk8
-X-Gm-Gg: AZFdTZeZeKFIlJuVTwxxF6/Zg7ak+nqY+WqSs7r/ccKrb/QROqyoJl1/+P/0tV6rbOy
-	RwXNPbxIW9rbfAqDBtpUFEkCLCkAo7M7mQFJ9+qhbfAV+k/98W5bHre6xIfVtzeyI//QQGW/VhP
-	FATzi1DD7Ob2RyofGMPuZw0hfJLSls73GoUDl6YTyhVm7ATdAmlvPkaMqx3B6qotzrFKiUkCyPw
-	mGudQTiHIjcy0gUFbUsJa9PklMDc5iFx7fSRNx7JkMgV9NlXRptEIdM/k206gSCeWDK4+K1INk1
-	0XwkdvSQEx1Ej+rppgvBN4qX3xHE/9emnVgbdbfj+2xPHCC5RO5nqdpavhK02RaJFjpRqQULGf0
-	Cy5Z0zInyEqa6tx/SJkqntB1I08AAK9udC/v3ogPkXyqrAT4LNMbZB9Xa7FJ6pyM/G9olpDirFX
-	kA1JnKWxECaWGfuxX6Tup3f8rwcc5viIXSAs1LxybmCKn2eV8m5rd7DylS24Ieu+IiiKwZ3NGFz
-	3qBfRBrVynVLrlVjla1VMdXW67uS8a0Z9Csbh+AOnC6NrkIYQLkYgxyjbo0pGBSCihc29Aj2/0w
-	RGBXuM/SJ3zIwSD9GI4jAgyrXWFFsL2ervU1fhkrko24ebWvdyimTA5hQD/5W6tJ02Ujuy38LnB
-	DDkzuGMXkNVALODS62HvVp6oMzthY+1D2gnAVeiHBYMtQnKGpHoigJbcFHv6v6xVKug==
-X-Received: by 2002:a17:903:98f:b0:2f7:20ac:dc77 with SMTP id d9443c01a7336-2f7722fee26mr222961465ad.50.1798624430702;
-        Wed, 30 Dec 2026 01:53:50 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b276sm24167047b3a.20.2026.12.30.01.53.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:53:50 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Hsieh Hung-En <hungen3108@gmail.com>,
-	Bob Hui <bg9oxa@163.com>,
-	Binbin Zhou <zhoubinbin@loongson.cn>,
-	Chancel Liu <chancel.liu@nxp.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Romain Perier <romain.perier@collabora.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	John Keeping <john@keeping.me.uk>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-sound@vger.kernel.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 1/2] arm64: dts: rockchip: Remove fixed MCLK frequency from Sige5
-Date: Wed, 30 Dec 2026 16:53:11 +0700
-Message-ID: <20261230095312.164558-2-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230095312.164558-1-phucduc.bui@gmail.com>
-References: <20261230095312.164558-1-phucduc.bui@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZl7lJJ0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 186931F000DD;
+	Wed, 30 Dec 2026 09:53:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798624435;
+	bh=9iW4pmmCAPrilKIPLsujv2JVFiJ1jd0lYXq4SgAi35U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NZl7lJJ0pLQS7c2hAVz5YLcxs0QwoOrWQhl7BqLePbgWXWOdhn8Sgq2i1WnWGaIwC
+	 y/ay28uPelX9u/2yyL2i4x4lTB6jzlw0D98aiZWllSsHVHnYH2zKddITpfsIAyDtnI
+	 hlWFIi0e33CQ7sX93of4Xou0Pc+MZ4Y4msLuLGa0I9SAgq4TP+NOsYeyOFgpYKwoV9
+	 c3M4yRHNqby8MCLXqAMUb8qKlehblOreU+/K+vkZuHRPwF/6IjWDtLyLwaA4TxZMna
+	 5+orBWntG5hUF4MfOfNoLGQlp2om6wVwdyCFnbgon8BjXC5jfw4akl8JEWHmZwqhMg
+	 wHT0tPe7IdGpQ==
+Message-ID: <sashiko-outbox-292646@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/5] Bluetooth: hci_aml: move TCI operation parameters
+ into device data
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ye He" <ye.he@amlogic.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261230-bt-aml-w165s1-full-v1-1-1d9da20034c4@amlogic.com>
+References: <20261230-bt-aml-w165s1-full-v1-0-1d9da20034c4@amlogic.com>
+ <20261230-bt-aml-w165s1-full-v1-1-1d9da20034c4@amlogic.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -119,42 +61,50 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 09:53:54 +0000
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] Bluetooth: hci_aml: duplicated tci_data lookup chain across five
+  helpers
+--
 
-The ES8388 MCLK on the Sige5 board is connected directly to the
-SAI1_MCLK_M0 output, rather than to an external crystal or oscillator.
-Its frequency can therefore be adjusted by the SAI1 controller
-depending on the audio sample rate.
+commit 32136e55e12fe2ed716d64fd93b88d49219a1a49
+Author: Ye He <ye.he@amlogic.com>
 
-Currently, the device tree specifies system-clock-frequency as
-12.288 MHz, which causes simple-card-utils to treat the clock as
-fixed. Combined with mclk-fs = <256>, this adds a PCM constraint
-that only allows a sample rate of 48 kHz.
+Bluetooth: hci_aml: move TCI operation parameters into device data
 
-Remove the system-clock-frequency property to avoid treating MCLK
-as fixed and allow the clock frequency to be configured according
-to the requested sample rate.
+This commit moves hardcoded TCI register addresses and operation parameters
+into a per-device struct aml_tci_data referenced from struct aml_device_dat=
+a.
 
-Fixes: f4a9c9fbf02c ("arm64: dts: rockchip: Add analog audio on RK3576 Sige5")
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
----
- arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/drivers/bluetooth/hci_aml.c b/drivers/bluetooth/hci_aml.c
+> index 13c3a5811768e..235913a14f643 100644
+> --- a/drivers/bluetooth/hci_aml.c
+> +++ b/drivers/bluetooth/hci_aml.c
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts b/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts
-index c5b2f22402f5..4308e6e712b6 100644
---- a/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts
-@@ -82,7 +82,6 @@ simple-audio-card,cpu {
- 
- 		simple-audio-card,codec {
- 			sound-dai = <&es8388>;
--			system-clock-frequency = <12288000>;
- 		};
- 	};
- 
--- 
-2.43.0
+[ ... ]
 
+> @@ -169,18 +170,26 @@ static int aml_send_tci_cmd(struct hci_dev *hdev, u=
+16 op_code, u32 op_addr,
+>  static int aml_update_chip_baudrate(struct hci_dev *hdev, u32 baud)
+>  {
+>  	u32 value;
+> +	struct hci_uart *hu =3D hci_get_drvdata(hdev);
+> +	struct aml_serdev *amldev =3D serdev_device_get_drvdata(hu->serdev);
+> +	const struct aml_device_data *data =3D amldev->aml_dev_data;
+> +	const struct aml_tci_data *tci_data =3D data->tci_data;
+
+[Severity: Low]
+Can this four-line tci_data lookup chain be moved into a small helper (or
+passed down from aml_setup()) instead of repeating it across
+aml_update_chip_baudrate(), aml_start_chip(), aml_send_firmware_segment(),
+aml_download_firmware(), and aml_config_rf()?
+
+All five helpers are called only from aml_setup(), which already has amldev,
+and aml_send_firmware_segment() runs this lookup on every 248-byte firmware
+segment.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-bt-aml-w16=
+5s1-full-v1-0-1d9da20034c4@amlogic.com?part=3D1
