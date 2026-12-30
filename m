@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644469;
-	b=u42dIUW5R7WOgpeUbqvLfBfqJ6Ij3UPU+eulRkpF7nYa1ii9IF8X/dzyt+jD0/B5sxwJ
-	 MUsCZNp3038GSCMv4OPN+bEqnqPadAJTVHUsbx4KNtYQ2T5Rfysfup5q4nbjjl0l6W/b2
-	 SsXbfuH1gWIwVr+XfG0ErW/FJjKE5/w0F4T26OxvPQz/xRHx08TVLX00+HzJGy2FitHvV
-	 qXSO5AfsyE4Ffqd97AQvmGDI1ua9oj9vl6OXKAy3eax7khoHlQRStJFYAiuBqgcmJlwb9
-	 5DnqP4A2tWbnKbh4Cre7DmTCrJUj0qDoFImI3/1QOPzOWaO7EezzYAK6AHzeDIrua2Q==
+	t=1798644914;
+	b=41I5P/z0Mmfn90yMuXW7noZMS6R5bDAvBgwvXqg3mZQbXgD1yFhZ1aXAJ2YQyfML26wj
+	 6/jk2547J9jBUVkfNjzzQsR7V2x8t/XjR9mNE9ObOAALj07dPyf9v/rBGy0JJ9yguY5eq
+	 /dW+PTvQWBoCYRVUBIxvvQDCRc6flOY0zhHcDuBgHIQezAR8Qh4/Lu33N0e5i0o5yA5bJ
+	 FA5mPFfhTgSOsvJi7Evpl4HfsQas6Y5PMtEx9wj8HpQFzEn2R+XTdy+TRPp15kgxYfbd3
+	 AGL7eMRtKY9pEbNA1PHOYdyY1PHRsUbfLB6Yl4sHPCMXQLCx/Qnjn/3HKmGcdK5Kfcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644469;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644914;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=H4tcE1YIBGPGyuQdrQi6q8ZiXr4pHXv/nkOVrDPoing=;
-	b=COSmPsYFcaKZUgMsbPT/oglPCJSXVehbLfAy4Qi0/n+pcMrwYx7CNVTrvePviRmFyk/Q
-	 D8HsjI5dS6bFaiTgFyVIIsq91jLXO/16RLAIkDu0kQ4pfjRcPElmiQuqRto2S9kbQSHSi
-	 J2p+DxfRD0pftaX3/w3hZKf+fiwLXd8/amW9CWuyQxewhO+4LWWtC9Wut9IKmgKKs3QjS
-	 f+xmfe43FSoRLRH0Yi9BbT1FfiWwYAa+lPBlupEMOfseK1mtGKwcaP2lDaSPEWf2YA4DP
-	 KL2HnQnzQ9oK4chd+2B1VHLKlhtRhgLL4O/YmN2tsduDAseTrdYZSzJu/DE0IBPO+EQ==
+	bh=r/nVWyo7ugMJa4iZKEcTRZfnjHQJn1ZewCKcjxKzh5o=;
+	b=4AdEQ2g2NsRNFbz1yfbG2zr56PirmxgXiUpSWPSUNFBq8xNqX/4imjUxrjpjD/SS0mBj
+	 XwkxOMAyDjLvT4q/d+UBZT5Dy1z+O7JFEreJTvdk+fwJ4bTWkILs54DSpujwCailxe5qR
+	 49tAiyCIlpbiq6Kk0blnKnDiHuyCcH9OSbptJadmROomwEBVvabPOLKZyYacZhZtJf21g
+	 Yh+iXgQ8rZMRnc7w61DnpDcnxGe7GBopWA1/EW9zMLpJ+ukNvJK0cKTLDx0W6lZbc4mUh
+	 wHYzDqpe3ntPn6g9+FmViDxcOaYtT9Vdf1b/P8ImmdlnI9CaDGm2keacvEVAlry9HhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=DV39KmF1;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Osaz4qk0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D72606A31F;
-	Wed, 30 Dec 2026 15:27:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D72606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA3D606A31F;
+	Wed, 30 Dec 2026 15:35:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=DV39KmF1
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=H4tcE1YIBGPGyuQdrQi6q8ZiXr4pHXv/nkOVrDPoing=; t=1798644468; x=1799854068; 
-	b=DV39KmF1HeHOXzir6Tyqo0SsILpAJFXxtaLnx4JZVP1+iGxAqzyJCV5/L/nXRiasTaSgcIlO+Ys
-	UML92U4ulEsa8oN5+59DlHE45bipBdOddnhmZwmPAY+Src+5rHNgU+3oAWRMhisuW2zqQTxZi76XB
-	tnkoUByWT1oNz2zLNKxpEEqk8JTFzuwC7njnBDzyNEN5GOneOAMWBGix2BD1TnMTecp74TgP6UyUI
-	pbrgpjZ5+9tuBzAddKQaVRS3e/sBy0CSiVaoQhzN66txAwmNNor9zGu3AVgsIAsBk8TWg1TMGZCNq
-	2Um9vLjbutGIMf5bj8cUBaFSbsU1F8oRmC6w==;
-Date: Wed, 30 Dec 2026 16:27:35 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Luka Panio <lukapanio@gmail.com>
-Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
- pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
- mitltlatltl@gmail.com, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/6] dt-bindings: leds: backlight: Add Awinic AW99703
- backlight
-Message-ID: <20261230162735.60e64877@kemnade.info>
-In-Reply-To: <20261228173021.55758-1-lukapanio@gmail.com>
-References: <20261205105528.33771db4@kemnade.info>
-	<20261228173021.55758-1-lukapanio@gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Osaz4qk0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 941641F000DE;
+	Wed, 30 Dec 2026 15:35:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798644914;
+	bh=r/nVWyo7ugMJa4iZKEcTRZfnjHQJn1ZewCKcjxKzh5o=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Osaz4qk0B5No0B+lSQM+KjtfpIcVEWpDGmtUFKr3ynrQa8zL4l1Q1MhALgCfIZLt7
+	 UXWDxm3mVayL6yGzP3yd5xv4NKwdqDU3pnpzUJ3l17QRwo8cGYTvh+a3WuyYrgY541
+	 WBqNjuqBNSb+Ub5tIW0/Qxjk6xFMjdLe+lVffztwEU6rhb1iMrbCvcjfY+0pPklOS6
+	 JvhL3X0NSFL0gbSY98GfhY6QS8YTS0Us0LmZeprzQaD/5KFFEF11H//sESpiq9hYcY
+	 RYhyAaxI7NcbqOGeE9lnkGwrpRfhYPqtOUt7WjYS7fqfJKZj3JBrghaSs0zufoH5OT
+	 s7Awk3PAIS03A==
+Date: Wed, 30 Dec 2026 07:35:12 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Marek Vasut <marex@nabladev.com>
+Cc: netdev@vger.kernel.org, "Christophe Leroy (CS GROUP)"
+ <chleroy@kernel.org>, "David S. Miller" <davem@davemloft.net>, Andrew Lunn
+ <andrew@lunn.ch>, Clark Wang <xiaoning.wang@nxp.com>, Claudiu Manoil
+ <claudiu.manoil@nxp.com>, Conor Dooley <conor+dt@kernel.org>, Eric Dumazet
+ <edumazet@kernel.org>, Frank Li <Frank.Li@nxp.com>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
+ <robh@kernel.org>, UNGLinuxDriver@microchip.com, Vladimir Oltean
+ <olteanv@gmail.com>, Wei Fang <wei.fang@nxp.com>,
+ devicetree@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org
+Subject: Re: [net-next,PATCH v2 1/3] dt-bindings: net: dsa: Document
+ optional MDIO clock
+Message-ID: <20261230073512.5be05b96@kernel.org>
+In-Reply-To: <20261230145707.213850-1-marex@nabladev.com>
+References: <20261230145707.213850-1-marex@nabladev.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,35 +70,22 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Mon, 28 Dec 2026 18:30:21 +0100
-Luka Panio <lukapanio@gmail.com> wrote:
+On Wed, 30 Dec 2026 15:56:59 +0100 Marek Vasut wrote:
+> Document optional MDIO reference clock and clock-frequency property
+> which allows configuring of the MDIO bus MDC clock from DT.
 
-> On Sat, 5 Dec 2026 10:55:28 +0100, Andreas Kemnade wrote:
-> >> +  awinic,pwm-input:
-> >> +    description:
-> >> +      The PWM input pin is connected and its duty cycle is combined with the
-> >> +      brightness set over I2C.
-> >> +    type: boolean
-> >> +  
-> > Hmm, shouln't this be a type object and a phandle for a pwm intput.
-> > But no idea what is a sane way to translate brightness input into pwm
-> > duty cycle and brightness register setting.
-> > The driver can just ignore that for now.  
-> 
-> Neither the Nexphone nor the Kobo uses the PWM input, so
-> for v3 I can drop the property and the driver will keep the PWM input
-> disabled, if you prefer that? If a board needs it later, it can be added as a proper
-> "pwms" phandle together with a way to split the brightness between the
-> two.
-> 
-Quoting writing-bindings.rst:
-- DO attempt to make bindings complete even if a driver doesn't support some
-  features. For example, if a device has an interrupt, then include the
-  'interrupts' property even if the driver is only polled mode.
+tree's closed, unfortunately, and a cover letter please.
 
-so as long as we know how to describe it, then add it. So I would
-say a pwms phandle now in the bindings, but the code does not need to do
-anything now. We cannot test it now anyways.
+## Form letter - net-next-closed
 
-Regards,
-Andreas
+net-next pull request for v7.5 has already been merged, and therefore
+the net-next tree is closed for new drivers, features, code refactoring
+and optimizations. We are currently accepting bug fixes only.
+
+Please repost when net-next reopens after January 4th.
+
+See: https://www.kernel.org/doc/html/next/process/maintainer-netdev.html#development-cycle
+-- 
+pw-bot: defer
+pv-bot: closed
+
