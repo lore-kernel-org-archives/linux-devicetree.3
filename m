@@ -1,59 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.120.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643645;
-	b=mY1qyuBoroNtBcV7wDuwo3WoPAbIt29kwRqx5/RZqjN+XLXjVBHCz5t20f8qAyCLaxRG
-	 30JpRIYa0I6w578WNEYYSX6HMD/KW/aD7R/7+Osg4OfYGekmjZXAsecB1+pWlZ2uQ61pv
-	 v9jib2+sHd+SmYgkSqYHYzbnSQ4MC+EeYqHlBpbzi+J/oPqqmKc9kl5jZhiMXN85aEYSK
-	 T1y7D87Ts98Mg8gtyNFqAjmC/bvMoE1sZMrxdZSf82k4OpuJSOUPN6z2o1HN26taTgl1g
-	 gYRMrPKURe5JgIgXvwdWbaI39KhevHy6aVXoXflxbcet22o16WeIUCyvbWt+LNSKOyQ==
+	t=1798643900;
+	b=PsGyFPC0Tuv2n/ykl4/R822GV+ndYJDS26cGCsrjtjjslm2WZZXxd1vDaMpxFePo/Ib1
+	 wl8jG5Bvcz2OBnzjzMLmuhzTxo385ypaQ26iOjtuPzkQ9F/z4HpIGdJkl6FadnQO+IrWa
+	 O8Wiy+VYBc6EIsi4FO0Sy1bDPueEaqBZtXUB5pn6d4txPyKtOMpc/SQcUXLx7fdZZ0SRQ
+	 KZIDPd9JgRwF6bX+H5REbvXsqTLofy9qpGaSqW39XacSwdaGtvg/eX7kNHgIou78TkLuc
+	 ECEtFRT8hFzKSMz9WbracKeLS96/S+pvFPoDIJ5NxpnkUIaZSVoZNMKlnooUhPLVTgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643645;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XKONiuwVnRRu+F9xtRzZhvIDqbgL4iDxfKozc89gOAE=;
-	b=KAEDft3F9TqyMhePhMNYYAap8b8SupAcCcPoPfhiDiKJuEGV2Y6Fo2raxmiWtrxlxxTE
-	 EWufMi8jZE+qYlBwZoduwXVydHSH2mFjzvg9xYXCw0KOzJzuTEH4uqykX4CrumwNWPudt
-	 w0FuenOwH8s/yGx1olOw+tk24EDB093qCM5aOcl760dcMs7M5kEFoYzKsS4FQF+WhKYr3
-	 toe7q6J6+BwU1Cef4BJDXsKQkAobgVi1wyMGC6OS1SPx/RAUaYCG1F7Fb9asg0BK36RM3
-	 7pw9bkyPfUSuj5li2gjfinfC3XCum3kCN8DL9MKoh9iBEQytJeV1bvQqaPlzqVhbgbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643900;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6O/SXQNtWB4+i4s/XsNJt2cPjJYZheUJ0DCrvwaMkWo=;
+	b=rlpG0TpCXwtWkq/MS7c8Csj1XSekSyj6zna4BCp+CYQu+rVlnOL8aZLMgDcGsKPF8WB1
+	 XdCm3FLfJu2Kcm+VwgAMRySYBx9hF/JQSBn79vHJ3C9iR5fQ+JTTWRDltbXhrVh5W2Odo
+	 vt2XwWavIkSkSkUJ0JWoEC+7gfbce/C/XUqPeco9Oj9fc2ARZRUyzzCYAww4hb97mhteN
+	 QyakB0qoP+DjdRqa8eAW6KPiINQXps8diABeeswyLqTXlBjgQ8hMjbmwFm47RDsV5a4Vo
+	 djRdD5qhfYwuBzl33WcfelFoha0J7qpwAspuvXgPDkwYzg26dVXfSFRXgH/+pE6F/ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=erikinkinen.fi;
-	spf=pass smtp.mailfrom=erikinkinen.fi;
-	arc=none smtp.remote-ip=172.234.120.78
-Received: from mail.erikinkinen.fi (mail.erikinkinen.fi [172.234.120.78])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZm7xLZ9;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2200606A31F;
-	Wed, 30 Dec 2026 15:14:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2200606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=erikinkinen.fi
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=erikinkinen.fi
-Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 8FC7B20076;
-	Wed, 30 Dec 2026 15:14:02 +0000 (UTC)
-From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Lee Jones <lee@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	ChiYuan Huang <cy_huang@richtek.com>,
-	Andy Shevchenko <andy.shevchenko@gmail.com>,
-	ChiaEn Wu <chiaen_wu@richtek.com>,
-	mfd@lists.linux.dev,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9455606A684
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 15:18:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9455606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZm7xLZ9
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-952e8420bdbso751409885a.2
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 07:18:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798643898; x=1799248698; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6O/SXQNtWB4+i4s/XsNJt2cPjJYZheUJ0DCrvwaMkWo=;
+        b=qZm7xLZ9WEflorT7lGhSBJRsZ5b5bl1Ck2uM93oCZ5DF6O3oClAovwpc4aTp0RtYkg
+         m7fBwUh8APsJXI4ItHmWn1vh4hWzwdn+g1CRIEt7IqHJ5f8gFTs0bMmF79LUt/NYQke8
+         SU1TKYkSKFdGSUtoK0eHVXCssj6kEFPgok0bNpsFSRPkzCjcNkdf0DO2Ma+5wnkqbjiV
+         rxLfbJ7J1rbZBHk7i818L/tZCAXDAHz0qCVStjTxH3a1pBpuAB+Rdq/NtdT8TxwcRBbN
+         yy7sNVe5MGJlSnjdazX179pV11PXaZndXcaJd2Hg0eK6vSNh98ABJ431pvbqDY1qwB08
+         6gaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798643898; x=1799248698;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6O/SXQNtWB4+i4s/XsNJt2cPjJYZheUJ0DCrvwaMkWo=;
+        b=bT3eTP39YlsBjboPBxsvBA+tst9ET36JBy4HSb2F7oh4MJSbHQbCSHqazIfUU999Ji
+         ujhNWN9QM8wTY+nDntOxH25q88TNqBJXjUvhwoGJmfSfmgV9qMWPYONns9PyrYNC2xmM
+         YrtkyNWtHcRknV5NzxDr6ExEFrQVGSfZR0nR8krJ7K+bAN19Lwg1eoEY0ASMkzJL26FK
+         1AfsvzELstK3PR0s+wie9lfIsLkLKM0tQry7lXBZbctI92y9CE1jXf2C/o9TjgyeGS8t
+         ou7DsulfM2zUwjNGRnose+qASEJs4aygZoE+QsVCMrYMkEixGcvgrvLjhKpIvQ/2WVpF
+         mBwA==
+X-Forwarded-Encrypted: i=1; AL+hErEGtJmMtPO0lto1AMCWVTOK0UYLVpemSR6a0Rwjtb23dGb1LowcO+/PGIyWrnd0MK4Y9UqYHG6//wNi@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8HD4Eg8LT5JWH2SpT2BXmBxsMWmcu1zKyBJrIzAhYMTJOFirZ
+	Ww9Vg1gf8HzdfwE+hrBjGlUd1UP2DQdqi1THyL2EEZ4pbioo7Q84RmCIo8e0HBYqy+A=
+X-Gm-Gg: AZFdTZd6dNW8s49v6x1xTQcQvtXQcbikjk1x9gDRbqO1KRMM+fIqnh2bo4AGzZGJg1V
+	uZhVrzZqSlOhvp+/3RSLNDbYnl8E88B5b3/EDWmqS1Nc8/yASCnZT14rPtHmmRzcsmaOOWEJZ6r
+	7pDCidDwpwn3eaQ5c14xb/bGAGK1P2GIw98YietW4liZFWF9JBunNP4LnZCRhk4XP+AwZT3t8aA
+	OgDvwDV7ZPdY+CbJiaZD3npPHfewy4FE7UNwWTdcjd13XGnlwZXyjNtrQJvml0fGRgx/1oPIwqf
+	8h+Sp5/z+iWFkXoE310+Nz651sNj43YG6KxhjEGZ7jw74b0ZTtaRNF5JojqJ7+WTteIG/ULBby9
+	Bo8SCO16fpNzUKbgokqUkXWs+No60USfO9wDudQCRbz730RxrEcU7bmLdPSCUQkxfWhcV6cdQA1
+	vQq7O8AeznkSEdeAveupMbelCIB/NLe899Gu80pYFoanVme39AxmKHq0vlAGzEABA/Rg77gh0ds
+	SbSg/vByQYOyjNkxrR4C0KnsJ/FjDUM5ggUTALMVIhAoWW6L0EMhDvVYhIe0wnCxLbpyzJUzZ69
+	Ye3sDHCaxbIy8U1ccnJZSsJ+Ra/0Tu3iPJo9uLIOIhSRxHkzehpH7cObF+uFzSGOECrsApIz7Ik
+	/zxk8cbtQl4T3dMkcsx9nMxfedv0u9YXjxBiN07fuT1+yfEX+Py8=
+X-Received: by 2002:a05:620a:a70c:b0:955:66ef:178a with SMTP id af79cd13be357-9562d088731mr3705409585a.74.1798643898498;
+        Wed, 30 Dec 2026 07:18:18 -0800 (PST)
+Received: from localhost.localdomain ([2600:4040:203c:a500:398d:593f:430:db23])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-95323cac1a0sm2442645785a.37.2026.12.30.07.18.17
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 07:18:18 -0800 (PST)
+From: "Pengfei Zhang (Xiaomi)" <zhangfeionline@gmail.com>
+To: Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Johan Hovold <johan@kernel.org>,
 	devicetree@vger.kernel.org,
+	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 0/2] mfd: mt6370: Allow boards without indicator LEDs
-Date: Wed, 30 Dec 2026 17:13:51 +0200
-Message-ID: <20261230151352.19935-1-erik.inkinen@erikinkinen.fi>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <l_QN1-_Peus6Q8ZQVCQeEjqrAfyrKgFEbjDtI29JMvL2OZYnybtf7Y2WX3nySqtw0LVFdCVtAULRI2Z0OCX4eYIthWQ444nz2CCsqzp305o=@protonmail.com>
-References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi> <l_QN1-_Peus6Q8ZQVCQeEjqrAfyrKgFEbjDtI29JMvL2OZYnybtf7Y2WX3nySqtw0LVFdCVtAULRI2Z0OCX4eYIthWQ444nz2CCsqzp305o=@protonmail.com>
+	zhangpengfei16@xiaomi.com
+Subject: [PATCH v2 0/3] of: Drop the bin_attribute from struct property
+Date: Wed, 30 Dec 2026 10:18:13 -0500
+Message-ID: <20261230151816.77175-1-zhangfeionline@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,48 +104,142 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Dear Roman,
+struct property embeds a struct bin_attribute for the file that the
+property has in /sys/firmware/devicetree. That is 72 of the 112 bytes
+of a property on 64-bit, for every property of every node, in memory
+that is allocated at boot and never freed. The attribute says nothing
+that the property does not say itself: name, length, value.
 
-Thank you for reviewing the series. I included the Devicetree
-maintainers and mailing list in Cc. Could you please clarify which
-recipients you would expect in To for the binding patch?
+Two things stood in the way of removing it. The file of a property
+could have another name than the property, which had to be kept for
+the removal of the file. And sysfs has no file without an attribute.
 
-> Are you sure the chip is physically present on the board?
+Patch 1 creates the files with the names of the properties only, so
+that only nodes are renamed, which Rob Herring suggested for v1. A
+property whose name is taken has no file then. Patch 2 adds a read-only
+binary file to sysfs that is described by a pointer of its owner, with
+one read function per kobj_type. Patch 3 uses it for the properties and
+drops the bin_attribute.
 
-Yes. On the Volla Phone, register 0x00 at I2C address 0x34 returned
-0xe6 on five consecutive reads. The upper nibble identifies the MT6370.
-I verified that flash channel 1 drives the rear LED on both phones.
-On the Volla Phone X, I also tried all four indicator outputs. None
-produced any visible light.
+Why a new kind of file in sysfs for one user: because that user has
+tens of thousands of files, where the others have a handful per object,
+and a smaller bin_attribute would still be one per file. The changelog
+of patch 2 has the alternatives that were looked at.
 
-I should have been clearer about "downstream". I reproduced the probe
-failure on both phones and tested the same driver change as patch 2/2
-on both. The kernels were based on v7.4-rc7 for the Volla Phone and
-next-20261218 for the Volla Phone X, with out-of-tree board support.
-I tested the standalone series in User-Mode Linux (UML) with a
-simulated I2C adapter. I had no board with indicator LEDs fitted.
+What changes for user space, from patch 1: a property whose name is
+taken in sysfs was "name#1" there and has no file now. That happens
+when a property is added to a node which has a child node of that name,
+and when a node has two properties of one name. A warning says so, as
+one did for the renaming. A child node that is attached to a node with
+a property of its name is "name#1", as before. Everything else is the
+same: names, modes, sizes and contents of the files, checked for the
+17659 files of the fourth tree below, which is the one that the
+changelogs quote.
 
-> Perhaps, add mt6370.dtsi like most PMICs do, include it in your board,
-> [...]
+Memory saved, measured on arm64 (QEMU virt, defconfig without modules,
+Debian 13) with the devicetree of a device hung below the one of the
+machine. It is what is reserved at boot for the unflattened tree plus
+the pages of the kmalloc-8 to kmalloc-64 caches, where the names of the
+files were, with and without the series; the same difference for a boot
+without the tree of the device is subtracted. Properties are counted as
+the kernel has them, with the name that it adds to every node:
 
-I agree that a separate check for each unused function would not scale.
-I tried adding an indicator node with status = "disabled" and no LED
-children to both board DTBs. That cleared the missing-indicator error
-with the existing binding.
+  devicetree                         nodes  properties     saved
+  OnePlus, SM8850                     5732       38111  3492 KiB
+  Samsung Galaxy S23 Ultra (SM8550)   5340       32538  2912 KiB
+  OnePlus, SM8750                     4101       19823  1708 KiB
+  OnePlus 12R (SM8550)                3591       17351  1488 KiB
+  Google Pixel 9 (Tensor G4)          2320       16891  1460 KiB
+  Google Pixel 8 Pro (Tensor G3)      2255       16341  1408 KiB
 
-In UML with CONFIG_SYSFS=y, the unmodified MFD core skipped the
-disabled indicator and the flash driver bound successfully.
+The table is the one of v1; v2 allocates the same. The OnePlus 12R was
+measured again with v2, three boots: 1492 to 1516 KiB, of which
+1216 KiB are from patch 3 and the rest, the copies of the names, from
+patch 1.
 
-I did find one exception. With CONFIG_SYSFS=n, CONFIG_OF_KOBJ is also
-off, so the kernel drops disabled nodes when unflattening the tree.
-In that configuration the MFD core registered the indicator device
-and the RGB driver failed to probe, just as when the node was absent.
+The trees are built from the sources that the vendors publish, base
+tree plus the overlay of the device. The two biggest ones needed
+MAX_FDT_SIZE raised to boot under QEMU, which doubles the size of a
+tree that it is given. Systems that boot with ACPI have no such files
+and gain nothing.
 
-Both phones use CONFIG_SYSFS=y, so a shared mt6370.dtsi with the
-indicator disabled by default looks sufficient for these boards.
+This is on top of "of: Fixes for the sysfs side of the devicetree" [1],
+of which patches 2 to 6 are in dt/linus, and of v2 of its patch 1 [2].
+The base is mainline: patch 2 does not apply to v7.4-rc1, which
+dt/linus is based on. Patch 2 is for sysfs, patches 1 and 3 are for the
+devicetree. Patch 1 does not need the other two. If the new sysfs
+interface is acceptable, it may be easiest to take all three through
+the devicetree tree with an Ack for patch 2. I will rebase and resend
+after v7.5-rc1 if that helps.
 
-Would the MFD and Devicetree maintainers prefer the shared .dtsi
-approach, leaving the CONFIG_OF_KOBJ=n case to be addressed separately?
+An RFC, "of: Create the sysfs files of properties on demand", goes
+further and creates the files only when they are looked up. This series
+does not depend on it.
 
-Best regards,
-Erik Inkinen
+[1] https://lore.kernel.org/r/20261227145155.70808-1-zhangfeionline@gmail.com
+[2] https://lore.kernel.org/r/20261229165648.82167-1-zhangfeionline@gmail.com
+
+Tested on arm64 under QEMU:
+- each patch builds without warnings (W=1) for arm64, also without
+  CONFIG_OF_DYNAMIC and without CONFIG_SYSFS, for powerpc
+  (pseries_le_defconfig) and for sparc64; checkpatch --strict; sparse
+- the OF unittest passes (471 tests) after patch 1 and after patch 3
+- a test module (not part of this) changes properties and nodes on
+  request; a script compares what user space sees after each step with
+  the kernel without the series: the only differences are the files
+  "name#1" of properties, which are not there
+- after patch 1 and after patch 3: a property is added, updated and
+  removed while a child node has its name; the creation of the file of
+  a property fails (fail-nth), a child node gets the name and the
+  property is removed; a node is attached with two properties of one
+  name and either is removed first. The directory of the child node
+  stays, the file of the first of the two properties stays until that
+  one is removed, and nothing is reported but the taken names and
+  the failed creation.
+- the same module changing a node in a loop while readers list and read
+  it, with KASAN, lockdep, DEBUG_ATOMIC_SLEEP and kmemleak: 5.3 million
+  changes in 5 minutes after patch 1, 6.1 million after patch 3, no
+  reports
+- failslab: every allocation in turn failed (fail-nth) while a property
+  is added, updated and removed, also with the name taken; then 10 % of
+  all allocations of readers failed at random. Only -ENOMEM comes back,
+  no oops, no leak, and afterwards the tree in sysfs is complete.
+
+Changes in v2:
+- new patch 1: the files of properties are not renamed (Rob Herring).
+  A property whose name is taken has no file.
+- patch 2: the lockdep class of the files is in struct
+  sysfs_priv_bin_ops, so that users do not share one; the kernel-doc
+  of @read described the arguments wrongly. Both from the Sashiko
+  review [3]. sysfs_remove_priv_bin_file() returns nothing.
+- patch 3: the file is removed by the name of the property; the search
+  for the name it was created with, OF_SAFE_NAME_TRIES and the
+  __GFP_NOFAIL allocation are gone
+- tested again
+
+v1: https://lore.kernel.org/r/20261227145312.71222-1-zhangfeionline@gmail.com
+[3] https://lore.kernel.org/r/sashiko-outbox-289622@kernel.org
+
+Pengfei Zhang (Xiaomi) (3):
+  of: Do not rename the sysfs files of properties
+  sysfs: add private binary files
+  of: Drop the bin_attribute from struct property
+
+ drivers/of/kobj.c       |  48 +++++++++---------
+ fs/sysfs/file.c         | 107 +++++++++++++++++++++++++++++++++++++---
+ include/linux/kobject.h |   1 +
+ include/linux/of.h      |   3 --
+ include/linux/sysfs.h   |  38 ++++++++++++++
+ 5 files changed, 165 insertions(+), 32 deletions(-)
+
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+prerequisite-patch-id: c51fe04776d0f37bfc12ceeca43ce6da52b6748b
+prerequisite-patch-id: cfc2630693833d1c794d9b07cd2a4eb389faa89d
+prerequisite-patch-id: 5df4a3b5026a9cb9e14cd940b9443a8ab5a54f43
+prerequisite-patch-id: 9429236fad3685406fdf44346f74bf1e76dc91c8
+prerequisite-patch-id: 90d3d333ac77dfa5a71e9f1a81da72031d7ba2cb
+prerequisite-patch-id: 4990847871e38b4bb44d01da1b80ba50b5bf1e6a
+-- 
+2.47.3
+
