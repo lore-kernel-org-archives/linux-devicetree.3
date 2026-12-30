@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798598299;
-	b=NVQpbM1Egj0IcWAc6cAAGb9AxkT8ve9x/gtyfC2AsT5KOBYNAEE2ShO5QQmPe+jsVv29
-	 I3LN2kuW21uyBUU25INWAcA+qthEPQkIX73YEXLGv0mXBI3Vj9WNG25rrV+07hSFMlMEh
-	 StrfFKN/j72685vR+dpy/DRRMV71ofZVwKIQPLLrDr0+Rnn+ejC43J0Oj7fefYGOAjcl6
-	 /BA+2t+k52/bsm5bBaDamHtOZ9BZPrbEI5mXg78Tyddng1jGjPqqqx+xGvzPu+zN1Ez+D
-	 okwGXRk0yWxy9rW+TfjN7WwM53Yd0QK1vWDEr5tLHT8+r0tAE/wxkxGuuu+f7SGt52g==
+	t=1798598298;
+	b=sPK30Z5DHaKudGU2IyamFRJI4v01eldXmzysMXTXBPw0d79Su81VBpFJ7uJGjvZyvsi8
+	 VqhlgJLd0ttvzJF+vvg+R5GXvFTpJJLh08NdDhDY7FlzHETNNfs1HdSN+lx5f653HB4cF
+	 6/JcP/oGnx65xE+sF0YNz9wJhBlu1Rvoal/e90UaT6Mv6yqd4uBFm6FyrZefBrQE2IsP+
+	 huczxe3SYu12d9q98b6yjzkWn77YB3EMk6Zv6cqxGQO65WOEN8LYooOXJJWN4gNlOUSa/
+	 Bwar2THsMSOelF82VkdOXGEOp7cTtO5bCeX1ZqEj/gZYJFpwHHxSt+ogP5O8C4vxaZg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798598299;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=e2b/9xU2rgljomuV+akKPT1LW7haJF1jdcez4PAE+9Y=;
-	b=dlCduVdhYBManpi8EB+LhF10GJmBV1jCvwXQYvmzu9+jA9QVe/J+rFxExxp2Sy/mDAPN
-	 jyw/TNusssiAnfiqS71PG8DSocQBQKsYo3WvROgiD39Ya4RcUKIHL4U5vWF+PhlIn3Ptb
-	 6HTtl9qATV4mhnXjwad86Rc7BZwLPevvBfPR5wUcy+sNleuOzuGVC/e0JYrmCY1r9U3Rj
-	 qK7omlLCjnpWDHDFNWbg9fFr60tIdb+vdRH3Us+JC1cw+3ODfee+Qkb1fRxd+RuykPNad
-	 7oPBJXosT0Hr+C3w3kvalDyCTxWM44m8oG1c+mFabKsk4g6QO/FJoS0RmC7+BiO7BYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798598298;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=jvmTwdZnPRqCklpDPYAPb5+krINx22r1DpYYcDAc/g0=;
+	b=1fBHAtKKyv68brufoRGlrcow+rIKM6iGiPiFAY/uz8p4z7eui9KFnRPkrDUM5SiTveNG
+	 mDmPNoOuUsNVssJPO9eyCydwBTtIUcVNlx9sQxiWbheP1fpwZ+uu4NwBfGA3ghUW3GbSM
+	 MJQ+j6X5Wb3t38a9MeEUzeK/at3r6sy9tt+GMbKC3/wb0yqh4hMSx/LcR2+MJzrU2ckAT
+	 E4G2nTM2LzHQNVOilPFMIP4NJsYNKRa3gMp//LE5rJSS/1qFxXlzxveChWXEE+VOVXTro
+	 1/tjhZy9Rkm5ZlggLIrhBtW51wxsnCPVNLV3AkZD8FThMAjand4+riSCNVfCqrsFykQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1sKaJ56;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJ72kLXd;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8624606A683;
-	Wed, 30 Dec 2026 02:38:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A572B606A68B;
+	Wed, 30 Dec 2026 02:38:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1sKaJ56
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJ72kLXd
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798598299;
-	b=A3IwlTHpq65TkH2ffIenIUnWI+FBy+OvqKslpKXNTUBZqIt0aYoSgSezpaj7yUKNdg9y
-	 Uj1/WpSiy8niR0LWnPPZyMY0Bd4NbBmeCRvDjaOea2MQPNUxiNh+A0GJqq8ePXwlwvA14
-	 t6y72uRrYj+EAehmhD8X3tqqu44ElNCjEK8Vn+HiLa8iJocc5dXt52kQDzXwJvoljxlnd
-	 89dNIQ+KyS1jwhxBkXEQZl3xj+YAIMkmWctWJjvsUfjQfMbmYcjc8wgyQk++xiTwIYWHA
-	 sWdfdzcxose9/tAyliYMElKRC8pSftutpM3uT5zzwrFXKThsJBQRVtR0BkDZn3qPrFg==
+	t=1798598298;
+	b=ZLjf7LFruFWzznE5hxhwY6W5LFl8wHQ1s0Qt2MgqQr3IBzx/u7PCYbl/lIqR3k977Wm1
+	 M534Z8bq1k5Z3tUTx/GZs2UtD0am6yWdeHeJsKQhrpIJnEsYl0RIZFhPW9uNRPTWrnUh6
+	 5hkDhStAhoSjdF/5hJd8lVFGP3k1ykUUE7Cwm6tEM2nBWzcwz1zUGxsmzdBT6GVB9SWXU
+	 qUgoUJ36gWvWs82SzYKUJMGVdfd87ZoGKulbizEHbxBIigwbBpTSh7vkW3cGA/JbAYvvc
+	 b4/8rt3xUDSq8qlXaqCh8qQZskBLRa0rhyTT76mIsxWGpoIANmyO3zNzcsEDfr1sG/Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798598299;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=e2b/9xU2rgljomuV+akKPT1LW7haJF1jdcez4PAE+9Y=;
-	b=ODfOoZvD2GzNEqAJsSfH1JAzhSK92Y4d9NHDxxpjRu9bziX3uyDP/CRkd75pT0zazLMx
-	 J8k11DeGrYU8fcFQKQw6x7TdvRySXz93EQgjs1/8wSQjs2jn+Zhnb/d00kVXFxa4PquyO
-	 La6zcqsMUdgiHajKqEfY2jMIDg0MBflyV9RMMdAcqS2j5tlxP1WVUEiNTf09HRrhIPE1o
-	 56EKw8PdzGXEMzIyKo5GsbeQZwUYmNGLxVPWHflFCMVMe532q1rhnW04jQM5qz7IqSytb
-	 gC8wZvVpNo4R6fOoKY2Vanuu0QZKFjXFDGb4uKIYRPTi13u2lZzUg9KeSC85qAcIErg==
+	c=relaxed/relaxed; t=1798598298;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=jvmTwdZnPRqCklpDPYAPb5+krINx22r1DpYYcDAc/g0=;
+	b=2XqE5HjIpgO6rxvo22ReztUMFII7NskUtsd1L9NPIzIrUGZDdBihgerAdKbqDYVp42pt
+	 diw95EfJtFjOY+sAimrEvQk7dxGhtcen8FoIz46qKaVql+3zoqtBJyzfxPE5g7lfXh2Ck
+	 kojFdY+bjp/nsN+nirjN/JXWdCs2FMGBnitVQlRmMFUhjPtYk92KbI/o5x8UJyy4XUvDD
+	 ySR5acy/BfSAzTldLnWCpkoWs1CFjRxc+sK92OjpORL49e3YhMyD3GPB3hrD1YzAj3GCd
+	 1wuAXxcrPh3NKtY1yp8Hn336P8Vq7UEJLqz0uftWiGJz20bsEJRo6HAY1oPdc2GFPDg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3F80B1F000DE;
-	Wed, 30 Dec 2026 02:38:18 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D5DD11F000DA;
+	Wed, 30 Dec 2026 02:38:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798598299;
-	bh=e2b/9xU2rgljomuV+akKPT1LW7haJF1jdcez4PAE+9Y=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=U1sKaJ56uhPc7ljRsXyP3qD/Tb8H8p1soW/+2+FEqBjHZXuXpCHK36FzGoCJs3Mnb
-	 d5Sdzo4d04S9oHGlKDj8ipkbzjFLafrWUWMSLbUGp78TRgawn1+1G87e+9Ww3xm1xP
-	 TdySOAF5VkYbAHx0IlfiDKuhHT4NWSGGqSzHsmC4DN4KMKeX6BfKPxexhsCfxh3aKU
-	 pZKLk/zvEyoRYJ21mixJSP0vwrqyGZNeHVSh58n4+IR6QhOCKU3j/K/knt5JljTGL0
-	 f7T1hk34V8QLeQ0E/R37beF5uAwWUPcRuS+eHC+sgWiqgl/2ywleyHRxwkXYq7JKv/
-	 MQjXzHUw5t+hg==
+	s=k20260515; t=1798598298;
+	bh=jvmTwdZnPRqCklpDPYAPb5+krINx22r1DpYYcDAc/g0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JJ72kLXdb3ohmqaXzzfZY+rjFepl3uJTwunrsmqg6IRGPe/H9s3mSn3yY1/K+//kp
+	 jqq88O12dNEgt57xNeKFi+pCFbyU2CCXd2RlLwodeAp/elzoRE9B6sELMh0u5Z2XWD
+	 zHDic+HSB5Emy/qbEcwtvDtPxYBosPv0MlouuGaV0Om0AFabQEc5SqtIBVyAB8rXeq
+	 aTMEmbUvr4s0RV8Q9Um3AkPnwaEzWCgobbW5L28JHJ5k4/StxKWDvwFD/ic42YlzY7
+	 ktXdfLHTjxCxUtjo7Maj+NnilywcvSPDbdXtkBm8OYAAdl8j3VrIWzUa/xiKPpr99I
+	 LqiysI1EPn+sQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BFEE25897E;
+	by lkml.kernel.org (Postfix) with ESMTP id 328F558955;
 	Wed, 30 Dec 2026 02:38:17 +0000 (UTC)
 From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
-Date: Wed, 30 Dec 2026 10:38:35 +0800
-Subject: [PATCH v5 2/3] iio: adc: add NXP PCF8591 driver
+Subject: [PATCH v5 0/3] iio: adc: add NXP PCF8591 driver
+Date: Wed, 30 Dec 2026 10:38:33 +0800
+Message-Id: <20261230-iio-pcf8591-v1-v5-0-e28a37bc427b@qq.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,465 +84,105 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-iio-pcf8591-v1-v5-2-e28a37bc427b@qq.com>
-References: <20261230-iio-pcf8591-v1-v5-0-e28a37bc427b@qq.com>
-In-Reply-To: <20261230-iio-pcf8591-v1-v5-0-e28a37bc427b@qq.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NQQrCMBAF0KtI1kYykzRtXHkPcZGMo0bQaqNFk
+ d7dtIJURGE2H/778xCJm8hJzCcP0XAbU6yPORTTiaCdP25ZxnXOAhVaQAAZYy1PtKkKB7IFCQE
+ rZ6hEX7DI6NTwJt6GweXqldM17Jku/Urf2MV0qZv78LGFvvdzPJ+SDuyaSs0WnFqczzOqD6Jfb
+ vG/xWwrpY3FEk0o/YfVY4tfVmfLHgjYWmVM+LBmZFF9WZNtERhIea2A3Nt2XfcEfzmhf28BAAA
+ =
+X-Change-ID: 20261211-iio-pcf8591-v1-1b2894c72a5e
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor.dooley@microchip.com>, 
  Guenter Roeck <linux@roeck-us.net>, Aurelien Jarno <aurelien@aurel32.net>, 
  Maxwell Doose <maxwell@maxwelld.cc>, Joshua Crofts <crofts@kernel.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
  Miao Tianzhong <3514767322@qq.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798598317; l=13037;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798598317; l=3443;
  i=3514767322@qq.com; s=default; h=from:subject:message-id;
- bh=txqOPpWtHXFdcAm1SrHSGb6vINPTj2UT0uHClM7yILg=;
- b=9wGhQDITnSAIldnLZazqAuCQkhhnIDumrK7h8sHs1yizUB4u6+5fqgJmCQL6VbDfE6A5VFG+t
- /wH50cgA2IZD01kWzilE8e56YbcbjH2nJkzw+tbHkxHMXvqD3OkV43I
+ bh=WnxaLCdGQZPvkHKNsc0TRi4Aiag/BSFND+kmLNGJdMg=;
+ b=UqH9aVyE7eRf/ZnT0V4UavN8oq3QAZWIN3Xvome4DD1DEVJwsjQn2jiI2+Tl8zD+SLtApIRfy
+ dbCVxY697ZVBEvEFSlAsIp3KzKgv/3NlB2iNvm7P8451rygChDQKC4g
 X-Developer-Key: i=3514767322@qq.com; a=ed25519;
  pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
 X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
  auth_id=1791
 X-Original-From: Miao Tianzhong <3514767322@qq.com>
 Reply-To: 3514767322@qq.com
-Content-Transfer-Encoding: 7bit
 
-From: Miao Tianzhong <3514767322@qq.com>
+The NXP PCF8591 is an 8-bit A/D and D/A converter with four analog inputs
+(single-ended or differential), one analog output, VDD and VREF supplies,
+and an optional external clock input. It is currently supported by the
+hwmon driver; since it is primarily an A/D converter with a single D/A
+output, this series adds an IIO driver and devicetree binding and marks
+the hwmon driver as deprecated.
 
-The PCF8591 is currently supported by the hwmon driver, although it is
-an A/D converter with a single D/A output. Add an IIO driver for it, so
-that the support can move to the IIO subsystem.
+The chip is still used on embedded boards for simple analog sensors
+(thermistors, light sensors, potentiometers); its DAC output is useful
+for setpoints and control signals.
 
-The driver is based on the old hwmon driver, which is referenced in the
-file header together with its copyright.
+Patch 1 adds the binding, patch 2 the driver, and patch 3 deprecates the
+hwmon driver and makes it depend on PCF8591_ADC = n.
 
-The driver exposes all input configurations as channels: the four
-single-ended inputs and the differential pairs AIN0-AIN1, AIN0-AIN3,
-AIN1-AIN3 and AIN2-AIN3. The analog output is exposed as an output
-voltage channel; its powerdown state is available as an attribute.
+I tested the driver on an Orange Pi Zero 2 (Allwinner H616) with a
+PCF8591 on i2c3, including sysfs reads, DAC writes and a basic loopback
+check. Thanks to Aurelien Jarno for confirming the direction.
 
-The reference voltage is taken from vref-supply; if it is not available
-(for example when the device is instantiated from sysfs), only raw
-values are exposed. The vdd supply is required and enabled before the
-optional external clock input.
+Changes in v5:
+- Enable vdd-supply before the optional external clock input, so the clock
+  is not driven into an unpowered chip and devres disables the clock
+  before the supply.
+- Replace the verbose control byte comment with a define for the AINC bit.
+- Link to v4: https://patch.msgid.link/20261220-iio-pcf8591-v1-v4-0-5be1c0a301c9@qq.com
 
-The module is named pcf8591-adc so that it does not conflict with the
-existing hwmon module, which is marked as deprecated in a following
-patch.
+Changes in v4:
+- The hwmon driver depends on PCF8591_ADC = n, so SENSORS_PCF8591 is also
+  excluded when the IIO driver is built as a module.
+- The binding documents the one-cell channel mapping used by the driver:
+  channels 0-3 single-ended, 4-7 differential, 8 output.
+- The optional external clock input is enabled by the driver.
+- The driver requires vdd-supply and falls back to raw values when
+  vref-supply is not available (e.g. for manually instantiated devices);
+  the binding requires both supplies for devicetree.
+- Link to v3: https://patch.msgid.link/20261212-iio-pcf8591-v1-v3-0-ea1c1e66044b@qq.com
 
-Signed-off-by: Miao Tianzhong <3514767322@qq.com>
+Changes in v3:
+- The binding uses the #io-channel-cells property name and documents the
+  channel mapping through it.
+- Guenter's Acked-by is on the hwmon deprecation patch.
+- The header keeps only the copyright reference to the original driver.
+- Link to v2: https://patch.msgid.link/20261211-iio-pcf8591-v1-v2-0-803462724b7a@qq.com
+
+Changes in v2:
+- The binding describes the supplies, the optional clock and the channel
+  cells.
+- The hwmon deprecation patch was added with the Kconfig dependency.
+- The driver drops unneeded includes, adds a guard() scope, returns
+  -ERANGE for out-of-range DAC values, and keeps only the copyright
+  reference to the original driver.
+- Link to v1: https://patch.msgid.link/20261211-iio-pcf8591-v1-v1-0-916dc73e6190@qq.com
+
 ---
- drivers/iio/adc/Kconfig       |  10 ++
- drivers/iio/adc/Makefile      |   1 +
- drivers/iio/adc/pcf8591-adc.c | 364 ++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 375 insertions(+)
+Miao Tianzhong (3):
+      dt-bindings: iio: adc: add NXP PCF8591
+      iio: adc: add NXP PCF8591 driver
+      hwmon: (pcf8591) deprecate the driver
 
-diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-index a802d8ee4dd9..3ac74385ac74 100644
---- a/drivers/iio/adc/Kconfig
-+++ b/drivers/iio/adc/Kconfig
-@@ -1391,6 +1391,16 @@ config PALMAS_GPADC
- 	  is used in smartphones and tablets and supports a 16 channel
- 	  general purpose ADC.
- 
-+config PCF8591_ADC
-+	tristate "NXP PCF8591 8-bit ADC/DAC driver"
-+	depends on I2C
-+	help
-+	  Say yes here to build support for the NXP (formerly Philips)
-+	  PCF8591 4-channel 8-bit ADC and 1-channel 8-bit DAC over I2C.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called pcf8591-adc.
-+
- config QCOM_VADC_COMMON
- 	tristate
- 
-diff --git a/drivers/iio/adc/Makefile b/drivers/iio/adc/Makefile
-index 9e82c21dbd37..99fa4521ffb4 100644
---- a/drivers/iio/adc/Makefile
-+++ b/drivers/iio/adc/Makefile
-@@ -120,6 +120,7 @@ obj-$(CONFIG_NXP_SAR_ADC) += nxp-sar-adc.o
- obj-$(CONFIG_PAC1921) += pac1921.o
- obj-$(CONFIG_PAC1934) += pac1934.o
- obj-$(CONFIG_PALMAS_GPADC) += palmas_gpadc.o
-+obj-$(CONFIG_PCF8591_ADC) += pcf8591-adc.o
- obj-$(CONFIG_QCOM_PM8XXX_XOADC) += qcom-pm8xxx-xoadc.o
- obj-$(CONFIG_QCOM_SPMI_ADC5) += qcom-spmi-adc5.o
- obj-$(CONFIG_QCOM_SPMI_ADC5_GEN3) += qcom-spmi-adc5-gen3.o
-diff --git a/drivers/iio/adc/pcf8591-adc.c b/drivers/iio/adc/pcf8591-adc.c
-new file mode 100644
-index 000000000000..b39aca3fd235
---- /dev/null
-+++ b/drivers/iio/adc/pcf8591-adc.c
-@@ -0,0 +1,364 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * NXP PCF8591 8-bit A/D and D/A converter IIO driver
-+ *
-+ * Based on drivers/hwmon/pcf8591.c:
-+ * Copyright (C) 2001-2004 Aurelien Jarno <aurelien@aurel32.net>
-+ *
-+ * Datasheet: https://www.nxp.com/docs/en/data-sheet/PCF8591.pdf
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/cleanup.h>
-+#include <linux/clk.h>
-+#include <linux/dev_printk.h>
-+#include <linux/err.h>
-+#include <linux/i2c.h>
-+#include <linux/kstrtox.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/sysfs.h>
-+#include <linux/types.h>
-+#include <linux/units.h>
-+
-+#include <linux/iio/iio.h>
-+
-+#define PCF8591_ADC_RESOLUTION		8
-+
-+#define PCF8591_CONTROL_AOEF		BIT(6)
-+#define PCF8591_CONTROL_AIP_MASK	GENMASK(5, 4)
-+/* Autoincrement flag (not used, kept clear) */
-+#define PCF8591_CONTROL_AINC		BIT(2)
-+#define PCF8591_CONTROL_AICH_MASK	GENMASK(1, 0)
-+#define PCF8591_CONTROL_MUX_MASK	(PCF8591_CONTROL_AIP_MASK | \
-+					 PCF8591_CONTROL_AICH_MASK)
-+
-+/* Analog input programming modes */
-+#define PCF8591_AIP_4_SINGLE		0
-+#define PCF8591_AIP_3_DIFF		1
-+#define PCF8591_AIP_MIXED		2
-+#define PCF8591_AIP_2_DIFF		3
-+
-+/* Combined AIP and AICH fields selecting one input configuration */
-+#define PCF8591_MUX(_aip, _aich) \
-+	(FIELD_PREP_CONST(PCF8591_CONTROL_AIP_MASK, _aip) | (_aich))
-+
-+struct pcf8591_state {
-+	struct i2c_client *client;
-+	struct mutex lock;	/* protects control/aout and I2C transfers */
-+	int vref_mv;
-+	u8 control;
-+	u8 aout;
-+};
-+
-+static int pcf8591_read_adc(struct pcf8591_state *st,
-+			    const struct iio_chan_spec *chan, int *val)
-+{
-+	u8 control;
-+	int ret;
-+
-+	guard(mutex)(&st->lock);
-+
-+	control = (st->control & ~PCF8591_CONTROL_MUX_MASK) | chan->address;
-+	if (control != st->control) {
-+		ret = i2c_smbus_write_byte(st->client, control);
-+		if (ret)
-+			return ret;
-+
-+		st->control = control;
-+	}
-+
-+	/*
-+	 * The first byte read is the result of the previous conversion
-+	 * cycle; the second one belongs to the channel selected above.
-+	 */
-+	ret = i2c_smbus_read_byte(st->client);
-+	if (ret < 0)
-+		return ret;
-+	ret = i2c_smbus_read_byte(st->client);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (chan->differential)
-+		*val = sign_extend32(ret, PCF8591_ADC_RESOLUTION - 1);
-+	else
-+		*val = ret;
-+
-+	return 0;
-+}
-+
-+static int pcf8591_read_raw(struct iio_dev *indio_dev,
-+			    const struct iio_chan_spec *chan, int *val,
-+			    int *val2, long mask)
-+{
-+	struct pcf8591_state *st = iio_priv(indio_dev);
-+	int ret;
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_RAW: {
-+		if (chan->output) {
-+			guard(mutex)(&st->lock);
-+
-+			*val = st->aout;
-+			return IIO_VAL_INT;
-+		}
-+
-+		ret = pcf8591_read_adc(st, chan, val);
-+		if (ret)
-+			return ret;
-+
-+		return IIO_VAL_INT;
-+	}
-+	case IIO_CHAN_INFO_SCALE:
-+		*val = st->vref_mv;
-+		*val2 = PCF8591_ADC_RESOLUTION;
-+		return IIO_VAL_FRACTIONAL_LOG2;
-+
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int pcf8591_write_raw(struct iio_dev *indio_dev,
-+			     const struct iio_chan_spec *chan, int val,
-+			     int val2, long mask)
-+{
-+	struct pcf8591_state *st = iio_priv(indio_dev);
-+	int ret;
-+
-+	if (mask != IIO_CHAN_INFO_RAW || !chan->output)
-+		return -EINVAL;
-+
-+	if (val < 0 || val > U8_MAX || val2 != 0)
-+		return -ERANGE;
-+
-+	guard(mutex)(&st->lock);
-+
-+	ret = i2c_smbus_write_byte_data(st->client, st->control, val);
-+	if (ret)
-+		return ret;
-+
-+	st->aout = val;
-+	return 0;
-+}
-+
-+static ssize_t pcf8591_dac_powerdown_show(struct iio_dev *indio_dev,
-+					  uintptr_t private,
-+					  const struct iio_chan_spec *chan,
-+					  char *buf)
-+{
-+	struct pcf8591_state *st = iio_priv(indio_dev);
-+	bool powerdown;
-+
-+	scoped_guard(mutex, &st->lock)
-+		powerdown = !(st->control & PCF8591_CONTROL_AOEF);
-+
-+	return sysfs_emit(buf, "%d\n", powerdown);
-+}
-+
-+static ssize_t pcf8591_dac_powerdown_store(struct iio_dev *indio_dev,
-+					   uintptr_t private,
-+					   const struct iio_chan_spec *chan,
-+					   const char *buf, size_t len)
-+{
-+	struct pcf8591_state *st = iio_priv(indio_dev);
-+	bool powerdown;
-+	u8 control;
-+	int ret;
-+
-+	ret = kstrtobool(buf, &powerdown);
-+	if (ret)
-+		return ret;
-+
-+	guard(mutex)(&st->lock);
-+
-+	if (powerdown)
-+		control = st->control & ~PCF8591_CONTROL_AOEF;
-+	else
-+		control = st->control | PCF8591_CONTROL_AOEF;
-+
-+	ret = i2c_smbus_write_byte_data(st->client, control, st->aout);
-+	if (ret)
-+		return ret;
-+
-+	st->control = control;
-+
-+	return len;
-+}
-+
-+static const struct iio_chan_spec_ext_info pcf8591_dac_ext_info[] = {
-+	{
-+		.name = "powerdown",
-+		.read = pcf8591_dac_powerdown_show,
-+		.write = pcf8591_dac_powerdown_store,
-+		.shared = IIO_SEPARATE,
-+	},
-+	{ }
-+};
-+
-+#define PCF8591_CHAN_SE(_chan, _mux, _shared) {			\
-+	.type = IIO_VOLTAGE,						\
-+	.indexed = 1,							\
-+	.channel = (_chan),						\
-+	.address = (_mux),						\
-+	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),			\
-+	.info_mask_shared_by_type = (_shared),				\
-+	.datasheet_name = "AIN" #_chan,					\
-+}
-+
-+#define PCF8591_CHAN_DIFF(_chan, _chan2, _mux, _shared) {		\
-+	.type = IIO_VOLTAGE,						\
-+	.differential = 1,						\
-+	.indexed = 1,							\
-+	.channel = (_chan),						\
-+	.channel2 = (_chan2),						\
-+	.address = (_mux),						\
-+	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),			\
-+	.info_mask_shared_by_type = (_shared),				\
-+	.datasheet_name = "AIN" #_chan "-AIN" #_chan2,			\
-+}
-+
-+#define PCF8591_CHAN_DAC(_shared) {					\
-+	.type = IIO_VOLTAGE,						\
-+	.indexed = 1,							\
-+	.output = 1,							\
-+	.channel = 0,							\
-+	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),			\
-+	.info_mask_shared_by_type = (_shared),				\
-+	.ext_info = pcf8591_dac_ext_info,				\
-+	.datasheet_name = "AOUT",					\
-+}
-+
-+static const struct iio_chan_spec pcf8591_channels[] = {
-+	PCF8591_CHAN_SE(0, PCF8591_MUX(PCF8591_AIP_4_SINGLE, 0), 0),
-+	PCF8591_CHAN_SE(1, PCF8591_MUX(PCF8591_AIP_4_SINGLE, 1), 0),
-+	PCF8591_CHAN_SE(2, PCF8591_MUX(PCF8591_AIP_4_SINGLE, 2), 0),
-+	PCF8591_CHAN_SE(3, PCF8591_MUX(PCF8591_AIP_4_SINGLE, 3), 0),
-+	PCF8591_CHAN_DIFF(0, 1, PCF8591_MUX(PCF8591_AIP_2_DIFF, 0), 0),
-+	PCF8591_CHAN_DIFF(0, 3, PCF8591_MUX(PCF8591_AIP_3_DIFF, 0), 0),
-+	PCF8591_CHAN_DIFF(1, 3, PCF8591_MUX(PCF8591_AIP_3_DIFF, 1), 0),
-+	PCF8591_CHAN_DIFF(2, 3, PCF8591_MUX(PCF8591_AIP_3_DIFF, 2), 0),
-+	PCF8591_CHAN_DAC(0),
-+};
-+
-+static const struct iio_chan_spec pcf8591_channels_with_scale[] = {
-+	PCF8591_CHAN_SE(0, PCF8591_MUX(PCF8591_AIP_4_SINGLE, 0),
-+			BIT(IIO_CHAN_INFO_SCALE)),
-+	PCF8591_CHAN_SE(1, PCF8591_MUX(PCF8591_AIP_4_SINGLE, 1),
-+			BIT(IIO_CHAN_INFO_SCALE)),
-+	PCF8591_CHAN_SE(2, PCF8591_MUX(PCF8591_AIP_4_SINGLE, 2),
-+			BIT(IIO_CHAN_INFO_SCALE)),
-+	PCF8591_CHAN_SE(3, PCF8591_MUX(PCF8591_AIP_4_SINGLE, 3),
-+			BIT(IIO_CHAN_INFO_SCALE)),
-+	PCF8591_CHAN_DIFF(0, 1, PCF8591_MUX(PCF8591_AIP_2_DIFF, 0),
-+			  BIT(IIO_CHAN_INFO_SCALE)),
-+	PCF8591_CHAN_DIFF(0, 3, PCF8591_MUX(PCF8591_AIP_3_DIFF, 0),
-+			  BIT(IIO_CHAN_INFO_SCALE)),
-+	PCF8591_CHAN_DIFF(1, 3, PCF8591_MUX(PCF8591_AIP_3_DIFF, 1),
-+			  BIT(IIO_CHAN_INFO_SCALE)),
-+	PCF8591_CHAN_DIFF(2, 3, PCF8591_MUX(PCF8591_AIP_3_DIFF, 2),
-+			  BIT(IIO_CHAN_INFO_SCALE)),
-+	PCF8591_CHAN_DAC(BIT(IIO_CHAN_INFO_SCALE)),
-+};
-+
-+static const struct iio_info pcf8591_info = {
-+	.read_raw = pcf8591_read_raw,
-+	.write_raw = pcf8591_write_raw,
-+};
-+
-+static int pcf8591_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct iio_dev *indio_dev;
-+	struct pcf8591_state *st;
-+	int ret;
-+
-+	if (!i2c_check_functionality(client->adapter,
-+				     I2C_FUNC_SMBUS_BYTE |
-+				     I2C_FUNC_SMBUS_BYTE_DATA))
-+		return -EOPNOTSUPP;
-+
-+	indio_dev = devm_iio_device_alloc(dev, sizeof(*st));
-+	if (!indio_dev)
-+		return -ENOMEM;
-+
-+	st = iio_priv(indio_dev);
-+	st->client = client;
-+
-+	ret = devm_mutex_init(dev, &st->lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_regulator_get_enable(dev, "vdd");
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to enable vdd supply\n");
-+
-+	ret = PTR_ERR_OR_ZERO(devm_clk_get_optional_enabled(dev, NULL));
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to enable clock\n");
-+
-+	/*
-+	 * Older DT files and manually instantiated devices do not provide
-+	 * vref-supply; fall back to raw values for them.
-+	 */
-+	ret = devm_regulator_get_enable_read_voltage(dev, "vref");
-+	if (ret < 0 && ret != -ENODEV)
-+		return dev_err_probe(dev, ret, "failed to get vref voltage\n");
-+
-+	if (ret >= 0) {
-+		st->vref_mv = ret / (MICRO / MILLI);
-+		if (!st->vref_mv)
-+			return dev_err_probe(dev, -EINVAL, "invalid vref voltage\n");
-+		indio_dev->channels = pcf8591_channels_with_scale;
-+		indio_dev->num_channels = ARRAY_SIZE(pcf8591_channels_with_scale);
-+	} else {
-+		indio_dev->channels = pcf8591_channels;
-+		indio_dev->num_channels = ARRAY_SIZE(pcf8591_channels);
-+	}
-+
-+	indio_dev->name = "pcf8591";
-+	indio_dev->modes = INDIO_DIRECT_MODE;
-+	indio_dev->info = &pcf8591_info;
-+
-+	/*
-+	 * Enable the analog output with an initial value of 0 and select
-+	 * single-ended channel 0.
-+	 */
-+	st->control = PCF8591_CONTROL_AOEF | PCF8591_MUX(PCF8591_AIP_4_SINGLE, 0);
-+	st->aout = 0;
-+
-+	ret = i2c_smbus_write_byte_data(client, st->control, st->aout);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to initialize chip\n");
-+
-+	return devm_iio_device_register(dev, indio_dev);
-+}
-+
-+static const struct of_device_id pcf8591_of_match[] = {
-+	{ .compatible = "nxp,pcf8591" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, pcf8591_of_match);
-+
-+static const struct i2c_device_id pcf8591_id[] = {
-+	{ .name = "pcf8591" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, pcf8591_id);
-+
-+static struct i2c_driver pcf8591_driver = {
-+	.driver = {
-+		.name = "pcf8591-adc",
-+		.of_match_table = pcf8591_of_match,
-+	},
-+	.probe = pcf8591_probe,
-+	.id_table = pcf8591_id,
-+};
-+module_i2c_driver(pcf8591_driver);
-+
-+MODULE_AUTHOR("Miao Tianzhong <3514767322@qq.com>");
-+MODULE_DESCRIPTION("NXP PCF8591 8-bit ADC/DAC IIO driver");
-+MODULE_LICENSE("GPL");
+ .../devicetree/bindings/iio/adc/nxp,pcf8591.yaml   |  63 ++++
+ Documentation/hwmon/pcf8591.rst                    |   6 +
+ drivers/hwmon/Kconfig                              |   8 +-
+ drivers/iio/adc/Kconfig                            |  10 +
+ drivers/iio/adc/Makefile                           |   1 +
+ drivers/iio/adc/pcf8591-adc.c                      | 364 +++++++++++++++++++++
+ 6 files changed, 450 insertions(+), 2 deletions(-)
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261211-iio-pcf8591-v1-1b2894c72a5e
 
--- 
-2.98.0
+Best regards,
+--  
+Miao Tianzhong <3514767322@qq.com>
 
 
