@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798628029;
-	b=oKtqsp1Wp0vvaqNKI6sHbS8drrRzbOeN2FSyZTiGx8r2GNUKCTAnNej5FA/5wCXVRjyq
-	 olaLP9X9Ijf871JYBIah8oFw+iF22JPSU9WIUIk9mNLLkX0u6gQ015aD+m1+UAlO7ZlsH
-	 xHoE3bGLoqqclZW9pXWV87bykyWbYIb6bsF4kM42pLnN0JfQam95beYvmz078VqBhrC9C
-	 sZOZdxvF5SlpQebTIGgNN62p81Da8YOgqnnoQ2hlF9cD407XO1oJfvVkpB/HSVputmxeN
-	 wDjKijvWHJkX3IQMWpNgtl03RAswHw9lvUOehUbVZV1O1dzVQieBW1kSXwOF81Bzpmw==
+	b=xHdfy5EOgE5pZFipVFzLXUbRC2Iut5IGFDa1+YH0MaS1e6Qz7wMKht7Z9RcE2VO8fGKn
+	 L5ZOXtfWrs1QzZlQOswnba028ZbQqZa51e515seirQOrpITL9C6RY9yFi6LYFkLgZUULC
+	 YENbYIzOmPP/g02ONIg5TW5z+JBKQTpfgPf9qP3eep0xR0R5/UH/Ya8UYp7yypYMw4t55
+	 Z1LIH7Z4cqh4+uy+vmmimn+yLGTpXKFW/UXUFULLfI5NS9pxSA9RX2t2AbHaVq68RMstn
+	 kP8ORUVzWNt4dOFTWSJQDRvJyRqdHV7JnISsAEZV+sGx+qWPEvIuPLaVL4pVikMDPSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798628029;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SGrWdJYAsASjVaPRdULgOrYKW2ZYccKt46LdMKaw8x0=;
-	b=L0U6zsu4rdr1MOOheCvAfSIj3nA/G+6Z9T65XGAW4Np1iQKdQq16+1o08+zinpQB9pJk
-	 7vw9xXhRpPWodTctdLNk9zAr+dSuDvg4AE3WYa1F26fShp8TZBelOkBF9qsxtT2PAveHL
-	 EQCkKonM/19jtrHf1TigXnqni4YK2ZRaIwU/BbCU8Z32/229XixzKOm/FxBOTRzkU72fM
-	 dTsUIjQwsB+6G19yoFV13O0keRDzTKpDkckYxkb8SZvUfx3f0HYXHdN+fM79O3wSS8fhc
-	 CAXvfgCR4NX9Ac3TEQFDF2kP61UhrsROQaWURRa981T2/UzHE6y+w3Z0OxmVlf979LQ==
+	bh=NrLziCfgZ5SqCrEvi0RhkmV3arNTiV6+7hDFAu2pvMY=;
+	b=glzflRAdWKoMbHxbnDxXuZ4SecTFIeJzeyR0+ZlBWZI4B5rRwjyV0owVdb1cMqdrjfhB
+	 nx47t6wjF0oit/A9n5mivEZRk9GtzkeCrHKXuXHG4kzk3B4L5exFdUQEUbkKFXgj8YtF7
+	 fHlD8wCcC5nR2rO5nb4Fp2GlAxJ/JT13wxnOpf5VUkwiY3EhT2EZTyow0w4epcFcJdfj3
+	 fDAW0yD09/aEs6mPTlmPdicwqmGC/1n+OIfMeD/qmPvd4pHdWRxWyLOAx4jdx0XoKKTcn
+	 i0pQCpT1xzm1VwSgkVSugQvCBjRQKY8gitmWrZGn/SqmOx5hiWI2F+PMPJkoc3MXAfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRTZYxmP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ba/XHCCt";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172E9606A31F;
-	Wed, 30 Dec 2026 10:53:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC9B606A686
+	for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 10:53:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRTZYxmP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 740271F000D9;
-	Wed, 30 Dec 2026 10:53:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba/XHCCt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36F071F000DA;
+	Wed, 30 Dec 2026 10:53:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798628028;
-	bh=SGrWdJYAsASjVaPRdULgOrYKW2ZYccKt46LdMKaw8x0=;
+	s=k20260515; t=1798628029;
+	bh=NrLziCfgZ5SqCrEvi0RhkmV3arNTiV6+7hDFAu2pvMY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LRTZYxmPLombZMS66QZLP0LRpHDy1ZBsjO0BdaQwRCZZqPY4YZasIOgmudz9nfLfA
-	 fqXz+1/ocQe51Yy+2StBVdDQFGuaS7LCVMarv4nHaoXWr0w1fmAPyD318tp3qW890p
-	 VEd75kCudVTDANesOl3Yp3m8CDSZcNLxx54YSiilAxvgsVgwp7tSenj0F2SybNOd04
-	 JH/VFxe5GH0hKlGbGT8sbOewSmLEyu8HmcdBbvcRnshsn8qPH218shIIAvoE3gCd6U
-	 tM7s3qR3d6t+j9mqCi7EAMkPsn+kyfYuUEOziWKjii+x0UytYU5zddXA0pgXDfXKdN
-	 AsO408BtvNLCQ==
-Message-ID: <sashiko-outbox-292719@kernel.org>
+	b=Ba/XHCCtMaA/doQ59PE3YCblmmDgVqj36PkA3tKYVM2/pQ9CUas5gp+1XOkYW1ELb
+	 Zv5HcdIP87bOzFzQi94xV8JfiOPRbtcG/EplUrt2kB/ITyj1/EGtMBSdsmR8XKDz/x
+	 LfUARdytDz/vn0nAE3EErdtaxIT1VUUhZ/215b1Bz08VhylxC3proD0ETCN19tX8W0
+	 3N4HscrynZ2hOiwcluUt1jZOf3CIq3e9RdS2TGy+/PbnGFKYtocwclCzoOTtCAlQwA
+	 8AoZks1cV5CMSPZXzXSsxxyRONmhWxq5+mSx66n1FSGUpF6gPw1j0isB9p6dcw0cOC
+	 hQm05Y7gVVIOQ==
+Message-ID: <sashiko-outbox-292720@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 07/15] scsi: ufs: core: add
- UFSHCD_QUIRK_AH8_BREAKS_DME
+Subject: Re: [PATCH v10 6/9] pmdomain: samsung: allow obtaining regmap from
+ parent PMU
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
-Cc: google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230-blazer-ufs-v2-7-e7a333deffb9@linaro.org>
-References: <20261230-blazer-ufs-v2-0-e7a333deffb9@linaro.org>
- <20261230-blazer-ufs-v2-7-e7a333deffb9@linaro.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261230-gs101-pd-v10-6-634993bf6c3e@linaro.org>
+References: <20261230-gs101-pd-v10-0-634993bf6c3e@linaro.org>
+ <20261230-gs101-pd-v10-6-634993bf6c3e@linaro.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -65,68 +65,40 @@ Date: Wed, 30 Dec 2026 10:53:48 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] scsi: ufs: local IRQ disable in ufshcd_dispatch_uic_cmd()
-  leaves AH8 DME race
+- [Low] pmdomain: samsung: select MFD_SYSCON without HAS_IOMEM
+  dependency
 --
 
-commit 515c95dc951234a1776d23871b347e4bef07287e
-Author: Bart Van Assche <bvanassche@google.com>
+commit af91d4900a299dc6cf557c2351d85c93a8c90fa9
+Author: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
 
-scsi: ufs: core: add UFSHCD_QUIRK_AH8_BREAKS_DME
+pmdomain: samsung: allow obtaining regmap from parent PMU
 
-This commit adds UFSHCD_QUIRK_AH8_BREAKS_DME and extracts the UIC
-command register writes in ufshcd_dispatch_uic_cmd() into
-ufshcd_write_uic_cmd(), wrapping them in scoped_guard(irqsave) when the
-quirk is set.
+This commit adds a use_parent_regmap flag to the Exynos PM domain match
+data so the driver can obtain a regmap from the parent PMU syscon node
+instead of mapping MMIO directly, and selects MFD_SYSCON in Kconfig.
 
-> diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-> index 8a145c14a08ef..cb4c114ae8b05 100644
-> --- a/drivers/ufs/core/ufshcd.c
-> +++ b/drivers/ufs/core/ufshcd.c
+> diff --git a/drivers/pmdomain/samsung/Kconfig b/drivers/pmdomain/samsung/=
+Kconfig
+> index f7f21953ccae7..fa22b1d8d5e0d 100644
+> --- a/drivers/pmdomain/samsung/Kconfig
+> +++ b/drivers/pmdomain/samsung/Kconfig
+> @@ -4,6 +4,7 @@ if SOC_SAMSUNG
+>  config EXYNOS_PM_DOMAINS
+>  	bool "Exynos PM domains" if COMPILE_TEST
+>  	depends on (ARCH_EXYNOS && PM_GENERIC_DOMAINS) || COMPILE_TEST
+> +	select MFD_SYSCON
 
-[ ... ]
+[Severity: Low]
+Can selecting MFD_SYSCON here cause an unmet direct dependency on HAS_IOMEM?
 
-> @@ -2609,16 +2624,14 @@ ufshcd_dispatch_uic_cmd(struct ufs_hba *hba, stru=
-ct uic_command *uic_cmd)
-> =20
->  	hba->active_uic_cmd =3D uic_cmd;
-> =20
-> -	/* Write Args */
-> -	ufshcd_writel(hba, uic_cmd->argument1, REG_UIC_COMMAND_ARG_1);
-> -	ufshcd_writel(hba, uic_cmd->argument2, REG_UIC_COMMAND_ARG_2);
-> -	ufshcd_writel(hba, uic_cmd->argument3, REG_UIC_COMMAND_ARG_3);
-> -
->  	ufshcd_add_uic_command_trace(hba, uic_cmd, UFS_CMD_SEND);
-> =20
-> -	/* Write UIC Cmd */
-> -	ufshcd_writel(hba, uic_cmd->command & COMMAND_OPCODE_MASK,
-> -		      REG_UIC_COMMAND);
-> +	if (hba->quirks & UFSHCD_QUIRK_AH8_BREAKS_DME) {
-> +		scoped_guard(irqsave)
-> +			ufshcd_write_uic_cmd(hba, uic_cmd);
-> +	} else {
-> +		ufshcd_write_uic_cmd(hba, uic_cmd);
-> +	}
->  }
+MFD_SYSCON is under "if HAS_IOMEM" in drivers/mfd/Kconfig, while neither
+SOC_SAMSUNG nor EXYNOS_PM_DOMAINS depends on HAS_IOMEM.  On ARCH=3Dum with
+NO_IOMEM=3Dy and COMPILE_TEST=3Dy, this triggers an unmet dependency warning
+(breaking KCONFIG_WERROR=3Dy builds) and lacks devm_ioremap() support.
 
-[Severity: Medium]
-Does wrapping ufshcd_write_uic_cmd() in scoped_guard(irqsave) actually
-prevent Auto-Hibern8 from breaking the UIC command?
-
-scoped_guard(irqsave) only masks interrupts on the local CPU.  It does
-not disable or pause the hardware timer in REG_AUTO_HIBERNATE_IDLE_TIMER,
-nor does it synchronize with concurrent UFS IRQ handlers or
-ufshcd_auto_hibern8_update() running on other CPUs.
-
-While __ufshcd_send_uic_cmd() polls ufshcd_ready_for_uic_cmd() and
-ufshcd_dispatch_uic_cmd() traces the command, the hardware timer keeps
-counting down.  It can still expire between the argument writes and
-REG_UIC_COMMAND, especially with a short sysfs auto_hibern8_store() timer.
-
-When that happens, the DME command can still fail or time out.  Disabling
-Auto-Hibern8 in hardware around the command via hba->ahit_mutex and
-hba->ahit_disable_depth would close the race instead of only narrowing it.
+Adding "depends on HAS_IOMEM" to EXYNOS_PM_DOMAINS would avoid this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-blazer-ufs=
--v2-0-e7a333deffb9@linaro.org?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-gs101-pd-v=
+10-0-634993bf6c3e@linaro.org?part=3D6
