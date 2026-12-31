@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798726632;
-	b=u0zwC2ULhg6e0AXIvesxRtSjzH0Z2ZFxnjrm+JjZQNJiORbkcZjDgdhBNAcvWLnxF5zN
-	 ItTZp828ALx98BbFalZaSwhb8dQ37uuZkQJOLVY/jsGXHSw1KAdrqf+IQvep85pB7D1pM
-	 B/uGp0BwA5Eep10RmonvoiiR5Z1kQi/1xIvFKM3yLqSRxqS0Z9tTFZHviHwp4lcH9qUlF
-	 RtMJMd7dEIZlkIPvr2dW41ula4fSu3bhNq0eYVeqw8LQ0jfWiF79lTMPzjMZI3e7b4aL7
-	 utdCH8w70eHsrJ0wX2bO634EFqf3c+azsfHxGRv3lLNlR9Am64zKSeFd02YPya0/4Jg==
+	b=T7FAQSFPtEdG2p8VSnbn7/PE2nqjL0byykZKmyLZsc7hPItssTB7Fg0VepwPWPtpKuM4
+	 mAF/M+y2cN2HYqzSFuicVJRYXrlSXlK36Ynia6jWixdmif/sN4hKoBWlR8olYUBHhDB0u
+	 DbE1Ry6ygTDWkB80lTF6BuVzE0QfeGJccvwCkXgmXk+v5aATQR6RE4mlcP5+/T2UTT65o
+	 0+W+1fFeAHGTul7G3Qj3ueHetuHyp+PnqR0nq+KduC3TeU4iG4fScTOLMDGhKKtq/Lsp4
+	 RnV3yfT57CsWUM2Mxj5JYSHrRTPN/BHn9NummulnZSz8rhKz/NUYKA4IBrncxzAZfnw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798726632;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=U7LpiFtLVDzqbDlvojPjrZxqujr1REaHyR9ei9zn1p8=;
-	b=BbWW+iuMA4lmmEAFLdO/8QXL0mMigeNQRsZHDCVllyT+eHSnv5FLI+vp/SWH8sgzs4Fy
-	 vYXizaVd/wffeggMgrwcS3giLruhpEkDo7+2ZcBKVFy3nVKC51LVnJ+HWHfwzPPTjrd+T
-	 cuI1tpvPtvfGCC4Ezo9xHWw4jka5SbnV8HrRHqVD2O8NsGrVKnFkKRkkBCBU5SW3XFjUi
-	 ja6MbG4VcMtxS2hH9uDfkYuCsADkgaOwTrhdzyBG7o9TCE6hiTg3osDNnURMe4WnmtYQq
-	 j/Ss/gOTpNr5NibRFtlDR5wlUHy2JWKK0L9XaKgRpWsppIgwYBsFhk7dTsFKY8tiWJA==
+	bh=bIrHro9QGXFYuhtB7wqlmJcJqfVL1HNjOiyu3TV5oF8=;
+	b=H5cfQa+5dybGkiFQXVDSt4tAATD2b8+1Zl/Pv3dzpggxZPERe9UVEC5FS7QRbvMYi5kg
+	 eFVMDqIVR5YqVMaiTFQDT3FCXO86jBTAeJ2UtiTvCVuKINmEWrJ6d/2qmE7kqItyLkmyy
+	 fbzCH4FdIYzn/ZXtpZo6lUtinLFhDEBJK2tfbIDzbDnHm1rJnyuuYqFt+E6RJz5hC4s5g
+	 m4MBaJVXvZfaToR/fjfaCy5/a7W4E8Yoq8sEAD7cO23DAUTtD0kIKuf4fK8wBWRbVqkLA
+	 lwtlvX1b5Z/0PZ/ogtEGM4E0mDeVNYjlE+bwCBsP2OQL3PsSo0QyFbvU6U0xj2U1RDA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WYveRCm/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nRw/77oJ";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F069D606A685;
-	Thu, 31 Dec 2026 14:17:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61128606A68A;
+	Thu, 31 Dec 2026 14:17:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYveRCm/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRw/77oJ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798726631;
-	b=G2oFIV+fBdjKdvj/WyJeV35TkBbmqXDiXUuXelb8LF4X936Sb0iLq5ZGAGVNCje4iH6F
-	 X5ifZ9hpBMgYiASJiHatQmT2yp6SodTJ90BaDPxQDDnVJdLA9LRF35IJ5646bBkOBovWf
-	 VqUU/737yUbZ5GY9nd+931sBwPXS16on3EwAkMhWLs9cxLjLsqgtfw9geJ+SXDa8nXCQx
-	 w8ki+Xv1EkismLpEPFDWUoVwMXjegrijgK2pUmJyvu8czOfj6PKK1fkF0pe2mfFnmpEhy
-	 mJ+y4rPgFjaex349kEHoghqtg/ikaFONK+UW0wjs7XdLLDAuxhskT1XjgtRVz4YUvBg==
+	b=jKOZehjQlS/OScAVAq7csvlULL2XWe8glNMuxrSlUUD7CGd9BZsDXQa0miKqKYpBbeR4
+	 ZqoeG9WyCE+/rrBZ/MI77zlDEJIzSxLyO3Urt6jkGOFmh2PudyhSarOYDQcQKpAvl/Tb0
+	 dV+cgCyiivXkkZbx/gooLpoSVXzqguQ3ipHFtL3NSgvfJvu83JqzltwZRHZofGiZzzTDE
+	 mqSm8HdD4Yke4aI4vzgLKQJDDWpYZNJgbb1yFTFhBMT1VVtFI/x1dPRyszJIhbFgHpTFq
+	 paRZ6+zAmgKdA1jiY1M9OZ5mmQ9ITqLbVHdgyC8ujYddIysLiOMOuoMscivHeJzxOfA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798726631;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=U7LpiFtLVDzqbDlvojPjrZxqujr1REaHyR9ei9zn1p8=;
-	b=IBSXseAeXIFrR4wt5zCUmGv27b6Ho+BmbH64Gw61cQ0+rt+0n0dp75kA8aBZHmz1rXZh
-	 iAVxmS4GckV+PIE7DBk6H3SbDDDvQZD9T10WIefjfZpIGmMUQiumY7tGHf+4FGwSEyJwW
-	 3QQYwIzy7KFzNM8CuGX1VXO/Md9/o3ba5+UqKOKesdXz5hG8pOvV2BKgQ+y6O9UkigIjE
-	 faCVGqOPXKOezLDRIx/g/UrwxqG8TR1EcEK3QXhK5CXhd8+PGdzlaGxX+N4M+vXncVMEl
-	 2ekU1MT2HFE8CLS27k1rXRKmWijc6xRW/OTczr82pHlcpfk+BBACM++JhxdJmomy98Q==
+	bh=bIrHro9QGXFYuhtB7wqlmJcJqfVL1HNjOiyu3TV5oF8=;
+	b=LbzrqdtbEYjNmwgFxIjq98Ay5uRiC3/bXEMMr8IQmm3vLX3BItTyo2P+izDKUhUZn/JD
+	 Z1dv6yl9aOf/1IRzEYgdy32PkGYm99eDU+zxYhb8t8bLUJLz4WbSXmx0N8B2RK+bpCYy1
+	 hV4JGbkCGwbyjN7QfETGSSaQ4JoUIxezARr0KGg+0JskchZwRe6E8SQ1t5mFjQCHwTvwN
+	 Gdzl/6IxONSM37KbH+lhYOauONDSOHOTH1Fekl29LeUDHW/uYw1KfR4GzvFFIPK2Qf9Ib
+	 tjQjOM+JE0ERskbJp/3b6DGX/QVI8WipaAYJ2zw6WoiwE4IaB2czQ2VGwY37gHX+TMQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CA4901F000DA;
-	Thu, 31 Dec 2026 14:17:10 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7145D1F000DC;
+	Thu, 31 Dec 2026 14:17:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798726631;
-	bh=U7LpiFtLVDzqbDlvojPjrZxqujr1REaHyR9ei9zn1p8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=WYveRCm/8rzu8tzNogXXilvpBwsvkt73+3aQ5iuLMjszHvntQ5rP1m7uUCAzHNZs7
-	 arJxa7MkUBdVBmASppEN1f9J6f+8c+IoyR4Gi0+xSAw4umzjsLNpJBsunOY3TeW8Kr
-	 sHo5O6iHz3MsnbO8+KguuO476fOYNq2SZLLu/1QdFlu2qD7DeDeKVcnv3zS2wha7Or
-	 6dJgf8zVXNbWnT0i77drujdlFUdRywuJOc+Q0NuyX3s6ZyHqiaYG0h13RTWqLwfLr4
-	 R/Je4ZX/n8iWvBTMAqd9/WIzMbP8dxzK7ravqxr7suM8gKaacAu74FdEY0F5g0SmAQ
-	 f/+EmSBEd9IgA==
+	bh=bIrHro9QGXFYuhtB7wqlmJcJqfVL1HNjOiyu3TV5oF8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=nRw/77oJSOn0abtlMMFQ63zd8ZILd5u0ESjyka5pCqNzLxsNRhWwyQq2yKIiBsaSC
+	 TtS+/3y7Z1KZyA/Z1pO2ee1xci6FiQBCACK+tlSE9GDfpm8g5PjP6ERN5lV1zyBQDR
+	 IJI9E5zivE53bvofjujkh2R3LpVsV2tSpc99HeoPFR+PLHjp2+esFCxIkttNcQMTiR
+	 Ft5WVMNy/jj8+SOV0cd9LzcbGow0MUyWQS1riRriT50sTwntRE8rEcqFVVigc+O1kZ
+	 Wux/dwOePQHWFpjFILLxuEFof3sHDL3HEJs+lnapHIUBb78cNop/cNJ3d7wICqXAE0
+	 8R5ZxXaVHVaAA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2A49F58EB8;
+	by lkml.kernel.org (Postfix) with ESMTP id F32B058E97;
 	Thu, 31 Dec 2026 14:17:10 +0000 (UTC)
 From: Yuanjiang Li via B4 Relay <devnull+yuanjiang.li.amlogic.com@kernel.org>
-Subject: [PATCH 0/2] Add support for Amlogic W165X1 family
-Date: Thu, 31 Dec 2026 22:16:24 +0800
-Message-Id: <20261231-amlogic-w165x1-v1-0-547e6d36a35c@amlogic.com>
+Date: Thu, 31 Dec 2026 22:16:25 +0800
+Subject: [PATCH 1/2] dt-bindings: net: wireless: Add Amlogic W165X1 Wi-Fi
+ family
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,10 +85,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIALhjNmsC/x3MQQqAIBBA0avErBMaowm6SrQIHWugNBRKkO6et
- HyL/wskjsIJpqZA5FuSBF+BbQNmX/3GSmw16E4T6h7Veh5hE6MepCGj0ma0IzkmawhqdEV2kv/
- hvLzvB043cpVgAAAA
-X-Change-ID: 20261231-amlogic-w165x1-2c7d76fe6dc6
+Message-Id: <20261231-amlogic-w165x1-v1-1-547e6d36a35c@amlogic.com>
+References: <20261231-amlogic-w165x1-v1-0-547e6d36a35c@amlogic.com>
+In-Reply-To: <20261231-amlogic-w165x1-v1-0-547e6d36a35c@amlogic.com>
 To: Xianwei Zhao <xianwei.zhao@amlogic.com>, 
  Johannes Berg <johannes@sipsolutions.net>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -96,11 +95,11 @@ To: Xianwei Zhao <xianwei.zhao@amlogic.com>,
 Cc: linux-wireless@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Yuanjiang Li <yuanjiang.li@amlogic.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798726626; l=2573;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798726626; l=2959;
  i=yuanjiang.li@amlogic.com; s=20261231; h=from:subject:message-id;
- bh=oxnpWn4mzhpXkXG029nyWAMAAyCit05dc9CAMYBNZfI=;
- b=X3RStwHkeOCqINztR/ZawNBOpTRjWCve3sq19VIeqZJTlRihIGhBQ39ElSKZjIbO02aucN/+A
- IcLDKubfLLBAd93/T1P7d0KNu46HjIlf/mwRcPUA958YUq+Wd0Cz+fH
+ bh=apMQij8K5un10C5PBWrKBJOm/Xs2Bs4iY/JObZc1J04=;
+ b=QAClpxbzbnBuNHNTPkMmCxzMWDFKNldffKRWjyor3nhrIKbR0Zax3ML79LRAenAtZkyq9xKcv
+ ZVCWnZrz2x5A8Qoq7XoYXnXazc2hfOk+DK7jy4XaP0453mq4NbEjVUh
 X-Developer-Key: i=yuanjiang.li@amlogic.com; a=ed25519;
  pk=ufEk4kD2Osp5lVLYZEa4mcIHqsisXGf23J0wOuS4bdg=
 X-Endpoint-Received: by B4 Relay for yuanjiang.li@amlogic.com/20261231 with
@@ -108,54 +107,101 @@ X-Endpoint-Received: by B4 Relay for yuanjiang.li@amlogic.com/20261231 with
 X-Original-From: Yuanjiang Li <yuanjiang.li@amlogic.com>
 Reply-To: yuanjiang.li@amlogic.com
 
-Add the driver and dt-binding document for Amlogic W165X1 family chipset.
+From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 
+Add DT binding for Amlogic W165S1 and W165U1 Wi-Fi devices,
+supporting SDIO and USB interfaces respectively.
+
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
 Signed-off-by: Yuanjiang Li <yuanjiang.li@amlogic.com>
 ---
-Xianwei Zhao (1):
-      dt-bindings: net: wireless: Add Amlogic W165X1 Wi-Fi family
+ .../bindings/net/wireless/amlogic,w165s1-wifi.yaml | 76 ++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
 
-Yuanjiang Li (1):
-      wifi: amlogic: Add Amlogic W165X1 driver
+diff --git a/Documentation/devicetree/bindings/net/wireless/amlogic,w165s1-wifi.yaml b/Documentation/devicetree/bindings/net/wireless/amlogic,w165s1-wifi.yaml
+new file mode 100644
+index 000000000000..6b8d10e6714f
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/wireless/amlogic,w165s1-wifi.yaml
+@@ -0,0 +1,76 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++# Copyright (C) 2026 Amlogic, Inc. All rights reserved.
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/wireless/amlogic,w165s1-wifi.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Amlogic W165S1/W165U1 family softmac wireless devices
++
++maintainers:
++  - Yuanjiang Li <yuanjiang.li@amlogic.com>
++  - Xianwei Zhao <xianwei.zhao@amlogic.com>
++
++description:
++  Amlogic W165S1/W165U1 is an integrated Wi-Fi and Bluetooth combo chip
++  featuring dual-band (2.4 GHz and 5 GHz) wireless connectivity and a 1T1R
++  configuration. It supports IEEE 802.11a/b/g/n/ac/ax and Bluetooth 5.4.
++  The W165S1 variant uses an SDIO interface, while the W165U1 variant uses
++  a USB interface.
++
++allOf:
++  - $ref: /schemas/net/wireless/wireless-controller.yaml#
++
++properties:
++  compatible:
++    enum:
++      - amlogic,w165s1-wifi
++      - amlogic,w165u1-wifi
++
++  reg:
++    description: SDIO function number for the device (for most cases
++      this will be 7) or usb port number.
++
++  clocks:
++    items:
++      - description: External Low Power Clock input (32.768KHz)
++
++  clock-names:
++    items:
++      - const: lpo
++
++  firmware-name:
++    maxItems: 1
++    description: This is the firmware name, which can be used to identify the
++      corresponding firmware path and related configuration names.
++
++  board-type:
++    maxItems: 1
++    $ref: /schemas/types.yaml#/definitions/string
++    description: Different boards may have different configuration parameters,
++      so separate configuration files are required for each board. The configuration
++      files will be stored in a separate directory for each board.
++
++required:
++  - compatible
++  - reg
++  - firmware-name
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    mmc@70000 {
++        compatible = "amlogic,meson-gx-mmc";
++        reg = <0x70000 0x2000>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        wifi@7 {
++            compatible = "amlogic,w165s1-wifi";
++            reg = <7>;
++            clocks = <&xtal_32k>;
++            clock-names = "lpo";
++            firmware-name = "w165s1_wifi";
++        };
++    };
 
- .../bindings/net/wireless/amlogic,w165s1-wifi.yaml |   76 ++
- MAINTAINERS                                        |    8 +
- drivers/net/wireless/Kconfig                       |    1 +
- drivers/net/wireless/Makefile                      |    1 +
- drivers/net/wireless/amlogic/Kconfig               |   17 +
- drivers/net/wireless/amlogic/Makefile              |    3 +
- drivers/net/wireless/amlogic/w165x1/Kconfig        |   32 +
- drivers/net/wireless/amlogic/w165x1/Makefile       |    9 +
- drivers/net/wireless/amlogic/w165x1/aml.h          |  299 +++++
- drivers/net/wireless/amlogic/w165x1/cali.c         |  990 ++++++++++++++
- drivers/net/wireless/amlogic/w165x1/cmdevt.c       | 1357 ++++++++++++++++++++
- drivers/net/wireless/amlogic/w165x1/cmdevt.h       |  467 +++++++
- drivers/net/wireless/amlogic/w165x1/efuse.c        |  313 +++++
- drivers/net/wireless/amlogic/w165x1/fw.h           | 1183 +++++++++++++++++
- drivers/net/wireless/amlogic/w165x1/fw_load.c      |  358 ++++++
- drivers/net/wireless/amlogic/w165x1/hif.h          |  340 +++++
- drivers/net/wireless/amlogic/w165x1/init.c         |  630 +++++++++
- drivers/net/wireless/amlogic/w165x1/irq.c          |   82 ++
- drivers/net/wireless/amlogic/w165x1/mac.c          |  471 +++++++
- drivers/net/wireless/amlogic/w165x1/mac.h          |  139 ++
- drivers/net/wireless/amlogic/w165x1/msg.c          |  157 +++
- drivers/net/wireless/amlogic/w165x1/msg.h          |  122 ++
- drivers/net/wireless/amlogic/w165x1/rx.c           |  357 +++++
- drivers/net/wireless/amlogic/w165x1/rx.h           |   32 +
- drivers/net/wireless/amlogic/w165x1/sdio.c         | 1030 +++++++++++++++
- drivers/net/wireless/amlogic/w165x1/sdio.h         |   81 ++
- drivers/net/wireless/amlogic/w165x1/tx.c           | 1154 +++++++++++++++++
- drivers/net/wireless/amlogic/w165x1/tx.h           |  117 ++
- drivers/net/wireless/amlogic/w165x1/tx_mpdu.c      |  233 ++++
- drivers/net/wireless/amlogic/w165x1/usb.c          |  970 ++++++++++++++
- drivers/net/wireless/amlogic/w165x1/usb.h          |   77 ++
- 31 files changed, 11106 insertions(+)
----
-base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
-change-id: 20261231-amlogic-w165x1-2c7d76fe6dc6
-
-Best regards,
 -- 
-Yuanjiang Li <yuanjiang.li@amlogic.com>
+2.50.1
 
 
