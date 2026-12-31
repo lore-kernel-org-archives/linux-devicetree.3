@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712165;
-	b=Tfqzd8t+BGYQRHGDmtdnaS9/d4sHkJP6aFWyM7iz1gqIkFc7Xcby08fDGsxJIgobZKUr
-	 4BnDaq/zeWbkIRCddNQxm+zpd70vJpFr469BScDTuuqLO1aT/bLWw/ZbPIYfm4vNoy682
-	 hbOWUyhhnf6AaN3oap4PZGPUF2Pz9kFxKYFKI3AjyzU5HNMs9F49Glr8WtlK9ImtztkLk
-	 DTirLkJ3II/xs9lavMcbEVuAF2rcvzO13+tkXq91xSHXP5sfqRDEK9QifFI8fWYK2PI7V
-	 A5NNEGABi17W/1T0lEaBFUKrs7LuI7AwYBZSxmtCNDF2lfCTOE5OoG6dt8l7r5SWzVw==
+	t=1798712507;
+	b=DEBV9rdbLIKhsHWbkicsYvmlUg7EMT0x5yEZTgMRF6b+YVaeQKTrClKHSVNLrtMoIQtO
+	 WUGlEq5LFwAPzgLTUcWP/FmvDvEruH4OCKtGQmXTAwsNIwtgTVmzOtCMXwYKAhb7WBUb+
+	 LkF6ln0QN4Rqmps9xesD/MDcoIzrFjXypFJhWoP/MKoJJ9FOIrBX9ka0h1fpO6HHEbCCZ
+	 QDD8ZAdWE03nityGEuWc3B5E/voV16ThkYPws1uq5W5CIHY+MNArGlsS6EC7d0H0cBZTE
+	 QDIV4vnZxePWiq2oDGot+9a1zkD0ThAxNpCtahWEljZFMTF0jlJI1GhGeNA+SLFtxvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798712507;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oi2o6MPDdHcpN1C0sjzdJ2bMMc+bDGdG3yiZMK+eB6E=;
-	b=Juw+rrrrTuIsGrL9vlqJAAeYLA+aK9W78aARLBKI/mPKk3RzCiY9vk+TIam6Awow8M/Z
-	 O90ECbIp5MbP07NGb2p4aS2NyONLy2cJlEFmocVa4zgLYnQiNtFmVJbqllKRCeOwUd/Cd
-	 YTSysKsMgkaglepeQlKo/5QXduW0EBaMjE4b8Oo0Asy3mS/r3SF6lJSyiyvbDJ64Oresi
-	 Ne7D3mbblN6t22WF+26Quj1kbJRS89sQpoQ5ocPcI5JtXCotAnQx2J23Pdcozj0Vmss3+
-	 WrLCZMT3bXa/3IkM+TMHB0K5wShXQnuAnrQGzKxLqOr08GoDZ7oQkSEzXohf7BvPALA==
+	bh=sdqZhhesrB7TAg89/zmMWN4HiP5+QlSajXcvueiFOaM=;
+	b=3mqW5hP90kjWRBftT+hFOZyZm27P25etSWikmXyGu1mzLIm4HNfNV0s5Bu3rD5ZtrMbp
+	 FOa7jm0WBBHcqGka2P39RibQbY54h5c9iRvu5eNywnaG9hp7beMbVDoH+arA25QNNqNIC
+	 qC3rRkFOwvw9B0wXhPhPBk1cdDc4RxwqDak+7EftD32si2WQz9E0p3JZh4WKPMTAPDOLn
+	 SjM83cEBDnun2uLp/hxi9qb+Hu3aoh0JKHhilSfSLP4P11i5jWO4V1ox0MMtcCt1EOQIt
+	 RkzWhlHcCSttb/SDbEPYcDd6dIjNqpXCaieENY0O5jq1iC0phBi4FRAFWxlEwq4SqsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfF6GFBf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8pEzTMp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8676606A31F;
-	Thu, 31 Dec 2026 10:16:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB23D606A31F;
+	Thu, 31 Dec 2026 10:21:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfF6GFBf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8F01F000DB;
-	Thu, 31 Dec 2026 10:16:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8pEzTMp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A09F11F000DB;
+	Thu, 31 Dec 2026 10:21:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798712165;
-	bh=oi2o6MPDdHcpN1C0sjzdJ2bMMc+bDGdG3yiZMK+eB6E=;
+	s=k20260515; t=1798712507;
+	bh=sdqZhhesrB7TAg89/zmMWN4HiP5+QlSajXcvueiFOaM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LfF6GFBfplgIYXrvmB7VQ49Q8vTPuyvetj4tRdbW/n5SIOJNkjMRN5irP5jXRwc/q
-	 Azehc2IvNA3UExPpCxFLsjFuqH8yR2UgA3ffEHv7WMk2ba6szHKANAAC2cYUG9EJ5g
-	 vpDAqDmRXi6SlC4arcZH8cqD0mwchHPx9i4lSe4NvWb1YTWcqaozLLdZ1hpi2Q2Fij
-	 advPNNfS6ouCXIBneA+WMmL4iqXeQ+kd+EmrwRb0JqYALa5iPaBcRGTiESnoEq57vP
-	 f+4Bs3nyD9n7IHdZ/NO8I2yUbVOKqmp7QXQVqCfiMVxxQ0HP3S8kyHfGA5kBOmcUmx
-	 TKO5rI+Z8Ch9w==
-Date: Thu, 31 Dec 2026 11:16:01 +0100
+	b=Q8pEzTMpPoBPM17zwhqlN18tXruWyNOnWCpAjvdR0VxaHtJQAzjCXaxvmHzw1lR/j
+	 JGDRs/s0MWVdU88XFRqRn+6AjJMdqi6lvRXnoD4lrHkLip4bclCBmTce1LxAqhCCHf
+	 ogexz2/1sbSNPHv3xV4LrV6rjtl6GCpJAwhIJkLeFZn1CygTPwVlrQduy4vMJ8PVjm
+	 WIpGOWxmK6CjSi32iSYjV5bSRYTOafnRpUOztHa7mnDSjr+LHXQKZuvBjs8tKa7fmU
+	 bkj8BpeMQYWK7ZzF+RailyMm8pizPbKKtuD+YcRmY+9nkoDP9z4YyWMBXODZJ3YqrT
+	 r+IFEL26yGD0A==
+Date: Thu, 31 Dec 2026 11:21:43 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jun Yan <jerrysteve1101@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 08/12] dt-bindings: iio: gyroscope: bosch,bmg160:
- document interrupt-names
-Message-ID: <20261231-vegan-calm-pegasus-a5f87b@quoll>
-References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
- <20261230082334.1664618-9-jerrysteve1101@gmail.com>
+To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, ChiYuan Huang <cy_huang@richtek.com>, 
+	Andy Shevchenko <andy.shevchenko@gmail.com>, ChiaEn Wu <chiaen_wu@richtek.com>, mfd@lists.linux.dev, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 1/2] dt-bindings: mfd: mediatek: Make the MT6370
+ indicator optional
+Message-ID: <20261231-brown-cougar-of-painting-02cafd@quoll>
+References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
+ <393d7461b7cdc2d3d85d5c48e870bc937ab79643.1798619643.git.erik.inkinen@erikinkinen.fi>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,42 +65,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261230082334.1664618-9-jerrysteve1101@gmail.com>
+In-Reply-To: <393d7461b7cdc2d3d85d5c48e870bc937ab79643.1798619643.git.erik.inkinen@erikinkinen.fi>
 
-On Wed, Dec 30, 2026 at 04:23:29PM +0800, Jun Yan wrote:
-> The BMG160 routes its interrupt sources to either INT1 or INT2, and
-> boards may wire either pin.  Without interrupt-names the driver cannot
-> identify the wired pin when only INT2 is described.
+On Wed, Dec 30, 2026 at 10:44:38AM +0200, Erik Inkinen wrote:
+> The Volla Phone and Volla Phone X use the MT6370 flashlight outputs
+> but have no LEDs connected to the indicator outputs. Requiring an
+> indicator node makes both device trees fail validation.
 > 
-> Document interrupt-names with the INT1 and INT2 values so the wired pin
-> can be selected.
-> 
-> Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
-> ---
->  .../bindings/iio/gyroscope/bosch,bmg160.yaml          | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/iio/gyroscope/bosch,bmg160.yaml b/Documentation/devicetree/bindings/iio/gyroscope/bosch,bmg160.yaml
-> index e298443de933..d044ba06f0ba 100644
-> --- a/Documentation/devicetree/bindings/iio/gyroscope/bosch,bmg160.yaml
-> +++ b/Documentation/devicetree/bindings/iio/gyroscope/bosch,bmg160.yaml
-> @@ -38,7 +38,16 @@ properties:
->      description:
->        Should be configured with type IRQ_TYPE_EDGE_RISING or
->        IRQ_TYPE_EDGE_FALLING.
-> -      If two interrupts are provided, expected order is INT1 and INT2.
-> +      Without interrupt-names, the first interrupt is assumed to be INT1
-> +      and the second (if present) INT2.
-> +
-> +  interrupt-names:
-> +    minItems: 1
-> +    maxItems: 2
-> +    items:
-> +      enum:
-> +        - INT1
-> +        - INT2
+> Allow boards to omit the indicator node. Keep the existing constraints
+> on the node when present and leave the flashlight requirement intact.
 
-Same comment as first patch.
+The indicator device is still there, so I would expect node to be still
+present, so driver can probe and shut itself down.
 
 Best regards,
 Krzysztof
