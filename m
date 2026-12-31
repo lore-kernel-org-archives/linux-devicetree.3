@@ -1,75 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798731695;
-	b=fyp3kGEfLfgJm2blOag3ReKAJ1YO7gFBT5L9RdsfBNTOQUk6dpAeUuDxgPlo2ijyIr7H
-	 AJEL5THwJnbOLguOaAnlVZo5SlIv2AU+Y4L1Gj1eGnSII8BN49rpZDjbIEnVjPhi8NrfC
-	 Ilc5ZWnxedg2zQBDMxGvWYMap+7Hi3m/4V/XO6aFlCBFYapf3nXsNVrWy1Ty0C/sc7T/R
-	 U0gZgPuUkYIUfAVgBLp9lYeks8P6ZE1Ofog+ujXUZNdn3M0waW+aSKyLbqZx44tmmFBzU
-	 fOP3UfN4s1zAKr9U2vuCxxw30m4FHuB/RxICa/p+4Aei7qPQoFMrOdlKvHiGAYj2RNA==
+	t=1798731937;
+	b=bzKrFUUuLvK7gRoBTNBjgAEw5zAfTobJzZIz6/a0Uolf1G6N8WrnNYz9qfyvXt54KjQi
+	 WHAGTAgxp66//eHqKtK3+9NBKKxvWV/3m/6oUb22t3Ts76AiPr7Plr8Z7yZ7rjOp0UXnV
+	 v+0FFWqIRXVbhaqI3xsRvZFxc5oisJ+zzN+py2NRF8EK4X57v/YD6rqYIKNjHLxPWo/L/
+	 BW8NmYK1MbyZR/xGklP47raaGGqcJxtek2Vx/kUkYXIccgwbDOzuOYMauELxlfkaRqYOX
+	 pjAtwO4c86D6t7rLK+Dsne9ZWh91m5kt63df8oM5+5JSjgjecFZv2r+L8Djjdi56qew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798731695;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=k2c1mL9l7nRRrjIgRnQeGBaIG70UyLBqCpnOz27hsJE=;
-	b=VbgwjLOdm9Ub1g8NktFo1wGZAQzc5C6F0aUL2i7rnlEU3GqbPvsFgh4REzC1+TLUjsUd
-	 DdOQucpSDv61nuGUHdtqnWbLzXKsI3fx47mhrGO5RpHN8MDZ/cZoq1zW7aVtri7Sc3Jxy
-	 hifSqYc09CWxLbAENCC2why8+Ni1+6BwA9gmCXfrvlphhenbazasZS+P5evA//gZoPSj6
-	 K/ARsUmrjvij99z40TlpzbMVnajtKHXQcHSf6O2WetYU2y8vEH/9VhobcGBH229UW1Xer
-	 ZZ7VF3VOEHEezJnUwLM++gljuGHxe24K7517RQGOyyAGm77MHESjM1wV1ouuKaabveA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798731937;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ZwCiSqgqlxptiCFXbTR2sPsvQzBPH5BIWJIpANlSnxg=;
+	b=q3SGJK7WC8mcpreYCJFHj6gUEZ/D/VbilCMkyG0Qwq7Hs4kx9MfTD6vJAaSqtLFO/A6B
+	 e0n56feraSXnDV73STXlH+qtX+wDkiy9tv8YS0k2ZVctincos9lk0SiajUHB1GMVSdrVQ
+	 zNywkribwMonw9civV+mTNUIZvzuuNhBp+OeY/731ujnKTpRgmw/2piEcjbbopjB5gET1
+	 defhGTxLLzfCz2EIj6v3OthzQoE7X5r4BL1xmF9ibFbzQjjUG+VxfR89Vs3hQEPyYp3gP
+	 1N0hhKe4hLy8Cp+q9gAGrW0TXdrbBE2wm3dTwCfas0aGdzhLltV3OpCPoSXc8qtTmnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=yTiqJHM4;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=CzuX6nBc;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B013606A31F;
-	Thu, 31 Dec 2026 15:41:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B013606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7912F606A31F;
+	Thu, 31 Dec 2026 15:45:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7912F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=yTiqJHM4
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=k2c1mL9l7nRRrjIgRnQeGBaIG70UyLBqCpnOz27hsJE=; t=1798731694; x=1799941294; 
-	b=yTiqJHM4NC44EeNvaUBwjP7ZH7frzR2XDgJHtoh0m+YXHag1w//ev/wL65KYKzsyNb4T4HrMXs/
-	pdn8PR6nyILpKmidkDTb+WEr4tpDL4PWmlB+Dec+t5I75uAioLUoajctUD0DgWO5w+aoF9RpMgg9e
-	9UpUns3FM0c8MYcGHylEmcJgNOeqQzXtDpAQfW6YjPf0cEP0MsRWHF1Ei3n8JsuwIgZGUt59g6O8N
-	MEmWoCCNzte6KSKqp56m/t+mCkkCZZoKYlcJ8v4jHGO4TIbnbzNLzAS+TP9hDiEZGxJslGvDeEnd7
-	tEIDIneF+/ZgcJLVRiPNLZ98e2sv09lcnVbg==;
-Date: Thu, 31 Dec 2026 16:41:06 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang
- <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann
- <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Andrzej Hajda
- <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, Laurent Pinchart
- <Laurent.pinchart@ideasonboard.com>, Jonas Karlman <jonas@kwiboo.se>,
- Jernej Skrabec <jernej.skrabec@gmail.com>, Luca Ceresoli
- <luca.ceresoli@bootlin.com>, Marek Vasut <marex@denx.de>, Aaro Koskinen
- <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>, Roger Quadros
- <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, hns@goldelico.com,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 01/11] dt-bindings: display: panel: Add panel for
- Epson Moverio BT-200
-Message-ID: <20261231164106.3834a9ca@kemnade.info>
-In-Reply-To: <39d05f3b-1954-4a32-beda-38bf04841e67@kernel.org>
-References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
-	<20261228-b2-panel-via-bridge-v2-1-d33db8c0c0b5@kemnade.info>
-	<20261229-hairy-blue-seagull-af8556@quoll>
-	<20261229104013.1f715b7b@kemnade.info>
-	<39d05f3b-1954-4a32-beda-38bf04841e67@kernel.org>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=CzuX6nBc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=ZwCiSqgqlxptiCFXbTR2sPsvQzBPH5BIWJIpANlSnxg=; b=CzuX6nBcw2I5YSDPbfzOPqUqin
+	NmJMAsG3W/xsWiDe3HtqnTZrZqDZhDJMPa0SiAp4Gj1PwVl0lKzH8vGBweSbuVNIHxf6HChV3YMCu
+	TG3rLCyuxesBttuzplUydKmjs2QM9Kog1BOYMNbR4axmvVH5zYxLmhczfuEXllM67cyU=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xjIKu-007k1B-Pf; Thu, 31 Dec 2026 16:45:04 +0100
+Date: Thu, 31 Dec 2026 16:45:04 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Peter Yin <peteryin.openbmc@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] ARM: dts: aspeed: baliisland: add Facebook
+ Baliisland BMC
+Message-ID: <c650bef6-7eb7-452e-bf89-4ddcc40de6b5@lunn.ch>
+References: <20261231141254.3381544-1-peteryin.openbmc@gmail.com>
+ <20261231141254.3381544-3-peteryin.openbmc@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -79,48 +71,26 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231141254.3381544-3-peteryin.openbmc@gmail.com>
 
-On Tue, 29 Dec 2026 14:01:00 +0100
-Krzysztof Kozlowski <krzk@kernel.org> wrote:
-
-> On 29/12/2026 10:40, Andreas Kemnade wrote:
-> > On Tue, 29 Dec 2026 09:23:38 +0100
-> > Krzysztof Kozlowski <krzk@kernel.org> wrote:
-> >   
-> >> On Mon, Dec 28, 2026 at 12:09:54PM +0100, Andreas Kemnade wrote:  
-> >>> The Epson Moverio BT200 has two DPI panels with SPI control
-> >>> input in its glasses. The chip is unknown and not feasible to
-> >>> non-destructively find out more, so just add a more generic
-> >>> compatible.
-> >>>
-> >>> Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
-> >>> ---
-> >>>  .../bindings/display/panel/epson,panel-bt200.yaml  | 52 ++++++++++++++++++++++
-> >>>  1 file changed, 52 insertions(+)
-> >>>     
-> >>
-> >> Feedback from Sashiko looks reasonable and I do not see it being
-> >> responded to. Dropping from DT Patchwork.
-> >>  
-> > What do you expect? A new patch series within hours? A mail "I will change it"
-> > within hours? I will send mails if I think something is questionable. and
-> > include changes done in the cover letter?  
+On Thu, Dec 31, 2026 at 10:12:54PM +0800, Peter Yin wrote:
+> Add initial device tree for Meta (Facebook) Baliisland BMC based on
+> ASPEED AST2600, including I2C topology, GPIO expanders, IPMI SSIF,
+> MCTP over I2C, fan board, PDB, and linking board devices.
 > 
-> Sorry, it was just a template answer, of which indeed the "do not see
-> ... " is not applicable. Goal was just to let you know the status in DT
-> patchwork.
-> 
-Looking at MAINTAINERS, I see you are not only DT Maintainer, but also
-for reset-gpio: So regarding shared gpio usage here, my plan was to defer
-that problem (drop patch 9( and after
-https://lore.kernel.org/lkml/eb0dd38d-b3b4-4131-bf40-7045c8b447c2@gmail.com/
-is in, make reset-gpio use gpiolb of quirks (not needed for my usecase but
-for backwards compatible with broken DT, see
-4d6d0a4639a335df10598e6a4373299bc3f167c0) and convert the bridge driver to
-use a reset controller rather than direct GPIO to avoid any side effects
-of enabling HAVE_SHARED_GPIOS. Do you agree with that idea?
+> mac0 uses phy-mode = "rgmii-rxid" because U-Boot configures the
+> AST2600 MAC1 TX clock delay in SCU340 and ftgmac100 does not override
+> it, so only the RX internal delay is enabled on the RTL8211F PHY to
+> avoid double TX delay.
 
-Regards,
-Andreas
+It does not matter what the bootloader does. DT describes
+hardware. Does the PCB have delays?
+
+https://elixir.bootlin.com/linux/v6.15/source/Documentation/devicetree/bindings/net/ethernet-controller.yaml#L287
+
+From what i understand, OpenBMC have sorted out this mess if you use
+their version of uboot.
+
+	Andrew
