@@ -1,57 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798720945;
-	b=BOHH1+THJl9BHQHkdZsFb29Up6Y2fg/Wl7ZgUuYRhK8Nz749A7dhfFQGGfWgQ1NtwehQ
-	 0t2gAowrCCIagJuxDaQVDwWvkmq8M1xIxOC/e7hcdpEt/048gsS21fZtDazQxz108d5MQ
-	 1MdnQiEwpHRMjUTDQe9zOiLTqgy4TVMwxmxGz14+enxNr/VxMteD06xz8m1f6RzC/hkOy
-	 PZBnOQn1Hzld1O0bSNOrgVKmy2IBY/QHwm5tuZT3qHFRpMI+z7IFkNJX2n6u2W7HDtkZH
-	 jonfVEvKemXZf4CKidOifsEls8rBS50U0h/WLEPPeca92f9sQQbwV3dKuLyjMnJN2jg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798720945;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=F+9WsMoOQrAY8hY56M6CtzhTDj8yXM/C5ig9L8bW78k=;
-	b=nNyNXTmZ0LAF/z+xxrl9HnrCTPveBmlujwIJwCZjQ97XdOSy4EgR88hs6UnBcTWi9PE5
-	 77uv/2ejPlzZf0Jcsbiua3cXV1rtC7FZH/1+cYl1j/PsfPn2IDhhV+Mgjlo9cNjLTwQ0R
-	 Bl3o5TlPFUFc9BjGzolUeKKopUGCVEmYwqEL5oSWUxvpU6yzocnyK4kmoxVnOKUK1mSo6
-	 r7zMAU/tfz3lcaSfEC8gMIJJAgxw5E7d/Dj1cETHJbnUFIoBZnYjvQRsrQk1ImX+nE1A3
-	 iMpnz9M8DeoVJQulNPs1uLGMEIUuWFOFPDjnOO9MAMZlVcWn6vj2L/JGbFGfe/XZnAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzN4V0+t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.186.127
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798721090;
+	b=autjz/a7afLuEdY04DHd4EC1jTcCx/vVSBh80xQePsnuTNMq5a9eY2U93rmTrKvm6Jpi
+	 IjZwtLGMblLWq0H0oIQCIh9PRdAxv8HGjgW/Xhu30/ebJ4xLKwHxdGauDhMY0XzRf6san
+	 ueNJ5pQ0wxGm0DaqXC1WRNKYH4L+/rFcS4oePWp/HHQjStkJpC/bYK1Gc5pHDGP/Rhp7r
+	 TO3CLu0rVWAt2T/jOjbvCpHXfHMdr/0GD4Da1bssp3c3ZCRY3bfAn8vRLi0Yghr2LIlHP
+	 DSBd3miY/GkqlKAwrZrTtVOYxpj8x06Zhkt2U4Z2r/jCC0yCjOcEBv5PwVhJ1Eqg1nA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798721090;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
+	 Authentication-Results-Original:Received:DKIM-Signature:
+	 Authentication-Results-Original:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-EOPAttributedMessage:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=VNSHmieX+y2egjBYcagGRtA/x2/iCTMwHcRuHcjxKdI=;
+	b=38P1BKrjm2hhN8Cp9OkInmd5K7aeEaQGOyKfHo1x/lUyVHcnpd3WAJqNWT4e6jiVH2C6
+	 bRBYUgZ4efkVBECa3u892JyU8YIbosv07hEUWN/LfRx9pBn7ntOHlOme4u/unzI4PVgpH
+	 19mUgRYWbuNWjgeioBK/+c+hd3u+pMDMwdbeO4TCIDIWzJgqEPNuss1UUHY1Oq72pMNMw
+	 jdWIuazEGR69Fu8VSsszsPCIwPfqyoTqbrk0fOwH5ipqr+K+JEGCYMDj29hscDP556YAi
+	 bGkoyCSlsVZk8uUys+RMttuTpTcSCmXa9zN7ohX3oHyoF+6zErY2JRfMKPz2qvWacmA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cern.ch;
+	spf=pass smtp.mailfrom=cern.ch;
+	dkim=pass header.d=cern.ch header.i=@cern.ch header.a=rsa-sha256 header.s=selector1 header.b=XSua8TVQ;
+	dkim=pass header.d=cern.ch header.i=@cern.ch header.a=rsa-sha256 header.s=selector1 header.b=XSua8TVQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.186.127
+Received: from ZRAP278CU002.outbound.protection.outlook.com (mail-switzerlandnorthazon11020127.outbound.protection.outlook.com [52.101.186.127])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84495606A31F;
-	Thu, 31 Dec 2026 12:42:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1111A606A31F;
+	Thu, 31 Dec 2026 12:44:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1111A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cern.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cern.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzN4V0+t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C7981F000DB;
-	Thu, 31 Dec 2026 12:42:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798720945;
-	bh=F+9WsMoOQrAY8hY56M6CtzhTDj8yXM/C5ig9L8bW78k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FzN4V0+tVxezblY5W5kywqPH1g8GvcTC2bsmreQTpnFtrxFyAgWieF6tqs8/Wy5qj
-	 rgUQX+UHHMGOVkmnZEK+L6evu8cFv4NsPiRz5a2lhC1luiJDCOE1Tp1NvgiZImz5OQ
-	 O/HyApHJCjKTz79aBEPUGYyXs06oP2Obs4+pgz9ljzWxQC0VyqrLwOLlbdY5+fW3xk
-	 wkIyfplaX0AbhIGOcrZgd44Sm0gqbC2ivICFv688ltwneZcjKCEXatT/oE7y5TeUbo
-	 GWS892JQA2copPWHmqEpXvBpdgE75lThI3Zm2VnnKszkJIryBhmhb0SqL4HoJtRcxh
-	 jwOeiOSzxeRbQ==
-Message-ID: <sashiko-outbox-293931@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 3/4] mmc: sdhci-msm: Add Device tree parsing logic
- for DLL settings
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Monish Chunara" <monish.chunara@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231-sdhci_dll_presets-v8-3-e74ed06bbc97@oss.qualcomm.com>
-References: <20261231-sdhci_dll_presets-v8-0-e74ed06bbc97@oss.qualcomm.com>
- <20261231-sdhci_dll_presets-v8-3-e74ed06bbc97@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=cern.ch header.i=@cern.ch header.a=rsa-sha256 header.s=selector1 header.b=XSua8TVQ;
+	dkim=pass (1024-bit key) header.d=cern.ch header.i=@cern.ch header.a=rsa-sha256 header.s=selector1 header.b=XSua8TVQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=eMdPlBBNBeezcO93r7eql4naMRUybwSYufc9orDycEuvBpl0Cqrs81HSJ7Q+EHQ/ymQWRW4Zz5o734yXAQ6VmWj8v0Y4CuSfeqoc2T+6USHb4oOR6TaEQ9xC2oylgKarHfvWrb65IvDdeBYbLggwUsI0iG6587e1l4RHFTd6uAW+ovb3mMq9/k9l/VaciKy92CAWwMZtZ1BQaQ78CY++0vAqbRXS9ct/kf0lGXSGx7XF3ZlhtPzVJAKfUWFHvuVUG2joP2K5iTi1tjjVGdzK1wDcnYV/+Z/M3dOwJNDvhQ3k2hLzf5lhn5FH2WC6l6/lAu77ujvbeItPFUr6BnkqUw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VNSHmieX+y2egjBYcagGRtA/x2/iCTMwHcRuHcjxKdI=;
+ b=KsEomIiaqXWbOCtvX4T5a5UX4R4tcuUglevxqrNml+0ckNOsJLAvDnbPFl1PnSWUk9UyHU3VGfsEydz8Qfc+DMZhzosxlusii18Jt+/RVS+guOFLPp44YIDzzzX2EUQrNXly3sTGRJk7qs9H1/1ZVYJMck/nysHZwyh50aaoimyV7Z9EzAbx2ldcQeT7XsfPb12CuVb9MjY/OrTHJweNgnXjAAyzppVF9t1M5o9gjmDHK/R79uqVMvp0IlB9YSWzdsY1iM4Vh5baX0K5NtNCEnSDa7yAgHpqyjexKJoC4RgNzk1a8qQ8Xm4e7PaBInyyGy+tLQH/y4bqeNqaQ2Ksgw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 20.208.138.155) smtp.rcpttodomain=kernel.org smtp.mailfrom=cern.ch;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=cern.ch;
+ dkim=pass (signature was verified) header.d=cern.ch; arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cern.ch; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VNSHmieX+y2egjBYcagGRtA/x2/iCTMwHcRuHcjxKdI=;
+ b=XSua8TVQZvSdEjrvfJQU+ADf07EAoCB7jkjZ0iF0Q+wdOu5qSWvnEMHprMrjfHvvSy1VsvCyZwcEfA22TnXABQ5U2SUKAeZcMepatam7NLYKXQ9NjgENTxQQzXwwXbKoKtKXROtr4zabZW2I+wLnVA0+Hof5bJrh82NBV8D4VWg=
+Received: from AS4P195CA0017.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:5d6::8)
+ by ZR0P278MB1721.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:a4::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Thu, 31 Dec
+ 2026 12:44:45 +0000
+Received: from AM2PEPF00070CF9.eurprd02.prod.outlook.com
+ (2603:10a6:20b:5d6:cafe::54) by AS4P195CA0017.outlook.office365.com
+ (2603:10a6:20b:5d6::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Thu, 31
+ Dec 2026 12:44:45 +0000
+X-MS-Exchange-Authentication-Results: spf=pass (sender IP is 20.208.138.155)
+ smtp.mailfrom=cern.ch; dkim=pass (signature was verified)
+ header.d=cern.ch;dmarc=pass action=none header.from=cern.ch;
+Received-SPF: Pass (protection.outlook.com: domain of cern.ch designates
+ 20.208.138.155 as permitted sender) receiver=protection.outlook.com;
+ client-ip=20.208.138.155; helo=mx3.crn.activeguard.cloud; pr=C
+Received: from mx3.crn.activeguard.cloud (20.208.138.155) by
+ AM2PEPF00070CF9.mail.protection.outlook.com (10.167.242.11) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.804.2
+ via Frontend Transport; Thu, 31 Dec 2026 12:44:43 +0000
+Authentication-Results-Original: auth.opendkim.xorlab.com;	dkim=pass (1024-bit
+ key; unprotected) header.d=cern.ch header.i=@cern.ch header.a=rsa-sha256
+ header.s=selector1 header.b=XSua8TVQ
+Received: from ZR1P278CU001.outbound.protection.outlook.com (mail-switzerlandnorthazlp17012050.outbound.protection.outlook.com [40.93.85.50])
+	by mx3.crn.activeguard.cloud (Postfix) with ESMTPS id 2A1B182B7D;
+	Thu, 31 Dec 2026 13:44:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cern.ch; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VNSHmieX+y2egjBYcagGRtA/x2/iCTMwHcRuHcjxKdI=;
+ b=XSua8TVQZvSdEjrvfJQU+ADf07EAoCB7jkjZ0iF0Q+wdOu5qSWvnEMHprMrjfHvvSy1VsvCyZwcEfA22TnXABQ5U2SUKAeZcMepatam7NLYKXQ9NjgENTxQQzXwwXbKoKtKXROtr4zabZW2I+wLnVA0+Hof5bJrh82NBV8D4VWg=
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=cern.ch;
+Received: from GVAP278MB917105.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:710:10a::17) by ZR5P278MB2020.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:910:ad::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Thu, 31 Dec
+ 2026 12:44:41 +0000
+Received: from GVAP278MB917105.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::901:b4ee:ebca:d11c]) by GVAP278MB917105.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::901:b4ee:ebca:d11c%4]) with mapi id 15.21.0779.008; Thu, 31 Dec 2026
+ 12:44:41 +0000
+Message-ID: <344277f0-a60b-4e8a-9a89-f7d9a9bd7dc7@cern.ch>
+Date: Thu, 31 Dec 2026 09:44:32 -0300
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: qcom: x1e80100-medion-sprchrgd-14-s1: Enable
+ PWM backlight
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ggo@tuxedocomputers.com
+References: <20261130-arm64-for-7-5-v1-1-c67eb7f42a47@cern.ch>
+ <axNG73XE-r2u8bY7@zenbook>
+Content-Language: en-US
+From: Fernando Monticelli <Fernando.Monticelli@cern.ch>
+In-Reply-To: <axNG73XE-r2u8bY7@zenbook>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SCYP152CA0034.LAMP152.PROD.OUTLOOK.COM
+ (2603:10d6:300:143::26) To GVAP278MB917105.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:710:10a::17)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,95 +144,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 12:42:24 +0000
+X-MS-TrafficTypeDiagnostic:
+	GVAP278MB917105:EE_|ZR5P278MB2020:EE_|AM2PEPF00070CF9:EE_|ZR0P278MB1721:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4ad0eee7-f94f-4c0c-7e17-08df673bd84a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|366016|23010399003|786006|10070799003|261223233116899003|7416014|376014|19092799006|1800799024|11063799006|4143699003|56012099006|22082099003|18002099003|261021123027099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info-Original:
+ SqXZLIvmrgFSU0VgHFNlxIU5BXArlV0wyPHeR0sjOaoFPinWZ3eZw1bd41uxYkT+vQo4v9uKv431JLZoR8SbCfPMYA4eLORbRZ4SJwcIaYtvVK5a+SwGLv092X0MdQyqcazwBTuZFa6QX69+vsS/8lDXkR/90TEK5LkUnggU2FCrVCyzNGVhe9oM4I5j6DSCNTmNNFSahmg7hcsQux/TXXYXtf/ATgv2YhCY1Sswxwnmy359jzyirWIpUkWSQG/f8OIaWupzubzEYmUlfznjeoOaMbaGPDo4cLI1uRwP9D3rvXAW7blPFlbsaFWhjkkl+rS+wZIbhDqKXj3XCx6aaTVDe3QJ367CU946LXOlutknTAwQCZPT+fpal/zl8e9flbrOnZH71eXCaBqZSQcMG2ngToTwRS6EAk8Z2KN/+QvIT0XGp4AUVDDB0fBxL83lGVrkPCvbVWtGqIfN6xNV2zWL8AtnMrgP97rJ4oxA9w1ynJPeOEw49wxI1/DQHKOex1j+mCQrtNCe0J7xr7lZSEbEBSkE11+mJVnAhdmrsZ5KZx6exS0Hn7HBH5wDspLtirkIZ8VS7Aat0SglJSDPrt4/YfqFooedYssFvmGuuJM5jge0+BynGYo/PPOvGdHHTW36D1A8fkfjj6UTCVZLXGgT/Bx2VzjlY0zNmXp087M=
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:GVAP278MB917105.CHEP278.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(786006)(10070799003)(261223233116899003)(7416014)(376014)(19092799006)(1800799024)(11063799006)(4143699003)(56012099006)(22082099003)(18002099003)(261021123027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
+X-Exchange-RoutingPolicyChecked:
+ dbx0lyl63LqD1G+/8q3apRN78lbOfZ+IJQi7QK4Z6PYSj9r4MOMfHsMOVWz8J5bt3K0pIzlDbpkaoofYXzwACLawnsJZ5ml3mF0jN7tuhj3mqta1UxXKVN7nizaPTs1bK6PJQ9h8nPKFWRG+Fug/A1uYeP/yeU+yTNAvQ3/kSzW+4vqh/1PgG0iAku0xgpUuhRdD+0TvUK2eFX3j5UjMLf8k8nCAsPxUYvZwbDVJd5qcYsiE6Rqql4DQn7YLx59xVLDK3L8zI8t9K+2Q4YWdlCWnyYOLaQEAA7CFz0DXxC5wb1yc0K/QLzBdfkQF9Y6NnhJBYsVhSHO4gbcpIqP8yg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR5P278MB2020
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ AM2PEPF00070CF9.eurprd02.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	f42f3b87-6bfc-4980-21cd-08df673bd69c
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|19092799006|1800799024|35042699022|7416014|14060799003|786006|376014|261223233116899003|82310400026|22082099003|18002099003|10067099003|261026121527099003|261021123027099003|4143699003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	b25u1rQuxYX+MWn0T0iIX5pWpwtK/M4ldheOR4ff4fz7XQEFSxAqg8nYW0tFP1prgBCfHyvV5cZ8KoA3pALEefCpsUSIHKw/w0FOmuKVhIqn/mE0QtWofOZtA4akAIR0RuskBDta1GCsqIBrrXTNFlydiz4XDybUEhVrZbdXqGDRahkj5smxdEf22DjaZFZIcSUiePEBhxbSIoDez79hxUvobSG+walZe91TKpmNDBAShYxwFOZkwMTYB1OU0mhDIDUUeum16zw1/FjuMsUO7wQUox8ZR2PWYPuMvoFF05k+CpNpuWDOHGmhy6O0OKlhDEoJMQDajynzXVF0qnosv0Ujcc4JtmRIYX3gB0eA7nkZwU83vkQJ3IhQc3FxuR+P0oQW56Su27/4PDIucYXt6DtG2psMUgy1bPDl+PCcFzh8GJOWMYWrRqa17DUtzEfe1Og9v386GX3aVoYP4v84VtM7wI01xrpZ8m1847iahoBe+SjMu/k8blIlppl4FriF4LfWE1btqwmThLe35/IXa261GLIzNI62+P3RK7DUrhXbVkkVW8pQW2KlMuoB9EBeexRv/u2VL4/Umpk5SgQCNVUwPh77isyP42TAA/xVMpK2+vijzQyjoKjtlWi9Qv3ZfA4bXMveTT09ebOcg7Vrojn6aW64yJyqHDAv8FISYJijzYZJuD9QTGesj//HB2QtICzsqQFE1jL4hiXPJJaO3g==
+X-Forefront-Antispam-Report:
+	CIP:20.208.138.155;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:mx3.crn.activeguard.cloud;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(19092799006)(1800799024)(35042699022)(7416014)(14060799003)(786006)(376014)(261223233116899003)(82310400026)(22082099003)(18002099003)(10067099003)(261026121527099003)(261021123027099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	VXa6iIG69xvl9cv3Bci/ueGEVca1aqiVxqxEPMhhH+FgcLCq9NuMMLqMW3PDaOi33q8CjYULgwY8Gu7T4DJbDDA6G3P5e9l6Tq84R23MOIR6XV2w8i2SLp7Ty/ooTOmkt5PtXlEOsN1DASRvh5V9mfDL67zjigO0ESMQuLVmvO5s/DjUc3K+12AW8LYiW6ydIez4xfy3SzZPClLwx2rF5Xigl1Vah/bx1P2aWk7BYCF9//tts1SPcGdadUF4E2TMdiQvX2FTtxaRmpjnOrDzQ74XARTN2l/BR89D9QsQ0E72j8ge2nbL75VYpQznwUAayTBiE5wSZCoijzsM8doX9Y5E9GntAH2+ZLHcd81jg/fSILKrC8G+ajqvJjmJVEP1eNGlkI880r1N5Y5Kqpq+Q4F/OCdhi/9dxYGMe1lCl9WLgqOlc/ox4vgpJyLB8hit
+X-OriginatorOrg: cern.ch
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 12:44:43.8530
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4ad0eee7-f94f-4c0c-7e17-08df673bd84a
+X-MS-Exchange-CrossTenant-Id: c80d3499-4a40-4a8c-986e-abce017d6b19
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=c80d3499-4a40-4a8c-986e-abce017d6b19;Ip=[20.208.138.155];Helo=[mx3.crn.activeguard.cloud]
+X-MS-Exchange-CrossTenant-AuthSource:
+	AM2PEPF00070CF9.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR0P278MB1721
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mmc: sdhci-msm: subobject OOB write in
-  sdhci_msm_dt_parse_dll_info()
---
+Thanks Bjorn,
 
-commit d2187cfdfdf36087582c09bf035b2e3d022ba917
-Author: Sachin Gupta <quic_sachgupt@quicinc.com>
+Sorry for the delay!. I hadn't seen Sérgio's patch.
 
-mmc: sdhci-msm: Add Device tree parsing logic for DLL settings
+I tested the merged version (d23b4f82786d, pm8550 gpio8 / func1) on my 
+Medion SPRCHRGD 14 S1 (X1E78100, BIOS 1.04, panel CSOT MNE007ZA3-2,
+same EDID as in that thread), and it works here.
+In fact brightness follows the requested level normally (not inverted).
 
-This commit adds Device Tree parsing for the optional qcom,dll-presets
-property in sdhci_msm_probe() to populate per-mode DLL register presets
-for controllers with the artanis DLL.
+For the record, on this unit the panel PWM can also be reached on pm8550 
+gpio9 through the DTEST1 line (qcom,dtest = <0 0>, <0 0>, <0 0>,<1 1> 
+and function "dtest1"),
+which is what my patch used; gpio9 with func1 does not work. Since 
+gpio8/func1 works, I don't think an incremental change is needed for the 
+routing. Please drop my patch.
 
-> diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.c
-> index 364786d95661a..3e7bca2635169 100644
-> --- a/drivers/mmc/host/sdhci-msm.c
-> +++ b/drivers/mmc/host/sdhci-msm.c
-> @@ -277,6 +277,15 @@ struct sdhci_msm_variant_info {
->  	const struct sdhci_msm_offset *offset;
->  };
-> =20
-> +/* DLL registers which needs be programmed with dll-presets. */
-> +struct sdhci_msm_dll {
-> +	u32 dll_config;
-> +	u32 dll_config_2;
-> +	u32 dll_config_3;
-> +	u32 dll_usr_ctl;
-> +	u32 ddr_config;
-> +};
-> +
->  struct sdhci_msm_host {
->  	struct platform_device *pdev;
->  	void __iomem *core_mem;	/* MSM SDCC mapped address */
-> @@ -285,6 +294,7 @@ struct sdhci_msm_host {
->  	struct clk *xo_clk;	/* TCXO clk needed for FLL feature of cm_dll*/
->  	/* core, iface, cal and sleep clocks */
->  	struct clk_bulk_data bulk_clks[4];
-> +	struct sdhci_msm_dll dll[2];
->  #ifdef CONFIG_MMC_CRYPTO
->  	struct qcom_ice *ice;
->  #endif
+Thanks, and happy holidays!
 
-[ ... ]
+   Cheers,
+      Fer
 
-> @@ -2654,6 +2665,23 @@ static int sdhci_msm_gcc_reset(struct device *dev,=
- struct sdhci_host *host)
->  	return ret;
->  }
-> =20
-> +#define DLL_SIZE 10
-> +static int sdhci_msm_dt_parse_dll_info(struct device *dev, struct sdhci_=
-msm_host *msm_host)
-> +{
-> +	u32 *dll_table =3D &msm_host->dll[0].dll_config;
-> +	int ret;
-> +
-> +	msm_host->artanis_dll =3D false;
-> +
-> +	ret =3D of_property_read_variable_u32_array(dev->of_node,
-> +						  "qcom,dll-presets",
-> +						  dll_table, DLL_SIZE, DLL_SIZE);
-> +	if (ret =3D=3D DLL_SIZE)
-> +		msm_host->artanis_dll =3D true;
-> +
-> +	return ret;
-> +}
-
-[Severity: Low]
-Can passing &msm_host->dll[0].dll_config to
-of_property_read_variable_u32_array() trigger a subobject out-of-bounds
-write?
-
-dll_table points to a single 4-byte u32 member, yet 10 u32 values are
-written through it across msm_host->dll[0] and msm_host->dll[1].  Writing
-past a scalar member violates C subobject-bounds rules and risks
--Warray-bounds warnings or miscompilation under CONFIG_LTO_CLANG.
-
-It also couples the layout of struct sdhci_msm_dll to the hardcoded
-DLL_SIZE with no compile-time check, so changing the struct later could
-silently overwrite adjacent fields of struct sdhci_msm_host.
-
-Reading the values into a local u32 array and assigning each named field
-of msm_host->dll[0] and msm_host->dll[1] explicitly would avoid both
-issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-sdhci_dll_=
-presets-v8-0-e74ed06bbc97@oss.qualcomm.com?part=3D3
