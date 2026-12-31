@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798705976;
-	b=rXENEgVriBHAvSBlNnpqmxMPDbd2Kpgj/+YsCN3XPvMMHd65BF7EJtPp546VjQyRAMaq
-	 0wxI2MAk8JfBCSOUqm8xVuCDAK4CG6XFhSdg4q0Ln3Ucahjzos68uG1PoINdFdt/JYf96
-	 onxRRm+jZG5D79hSxOgcB8wHFHbc/cL+X5KlYz7vE7UkHoOCx1JV2BaJnoKU7dqrkvuIG
-	 5YBdpQ8E4w8mmT94/MZheT6GDfbME/z+8r9V8m4s/0ExPhNIOLXryoijHY9dxRCZoveTR
-	 zOUtCjm9A3LhcixCOyyDjSjm7o4jf0uYFct1qSqli8wASeERP7TVSDQjzYOhZ2apGsA==
+	t=1798706135;
+	b=4SAiE/IavSoD96un0HPIWhbOf/VfpLnA9UyHLIeNaJQg30L8cr1QWvYnJYBrPFR7w52Y
+	 xwvKQq2QrEuUHJpyDJEMhLfk8F8o0IP00BVuRSSppWDKSYBL4f5AJDYy0k79yCXDbOXHH
+	 Y9ayh4LE+M+RFdgXKiGBLOTectPpFBwwiw0phrEjB3WLpEQIQNPd/KrDvT9RgPhFVyPHq
+	 8L3PjwKuFl/S56MuygYeFJ+tzEKLPbB6NTJI8P8ojFndG5tgd05z55W1TOIS3qdqrxAcy
+	 ltsZ2JM1TONSiEAMHUD5lW6eYwsYR5PvM0CsYv1yGnDDfsivyWo2KN3jE+nsF4ptLcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705976;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OpW8EKXTpLIXWEXMuArZYY1q/8zcVt6/dbECtlJBbCY=;
-	b=21Kpv7VzAhKf/4l5micII8upHh9PSqxx7Ia92puF0k8vYwoZatRvT85VWeUESmpzj9zB
-	 7qeRQd3MzGG+lNpLTmVpbO0EOaFpe+vSaSdkSwCxcjNfWNC4HRNhZivTjESoLEK9c1UuW
-	 XDwRb3gjGrXZlApbjSAoyA/OKFmu1tnMS91ETkId/udw6HhJ+WuKO8Pj8Do5jP2LGZujU
-	 pzsoNMo4dIeD3CQswwwJh4vNuWYecydlPv7MEE0B94S9cWzJii1k6UE0qpdp4Kvp3ZQDE
-	 JCFo0Y0LiZcgpyMHifFMl191pwOwrIyOXQLQ7c/k+APoV9ybVk1TLpF2DY9uzvZl7Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798706135;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ffNC0YnCgvDTJJYI1hKi2l5lN0fhrhJIlou7XIiyuSU=;
+	b=t2bLhgG2jsyYDh3x/3O3zdy712zHsYdnx3y1m7GFSGnsL+XRtPBhKeDmpwHD/M4uPgTd
+	 znjVfqps8My+FgnaiYmfM5tlxxO2ATj0LUnzdzi+JNSem47sGn5PxxSrNibDrs/3NGUoM
+	 fZuQCAx5N5wPxXT1a/+/AUi7Q5rLyWroBEibiaTYErk+SisSZYJhBvj68YdaIubSxTD3U
+	 GQtW+DUrfBFe1ZYySM72DC18jqPONsjD0GBBn1I/ywkff3ZVgyc2xUjFMCbh1NGGG12Sa
+	 DzhEVuOmw2DvUZSyHrCzc9BeDTI+9xD1lHLJlHpW1OlW60FG+XPsWsFHJAD+P5P6utQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBTYBNMt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfMMvRgm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822A6606A31F;
-	Thu, 31 Dec 2026 08:32:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEAF6606A6A2;
+	Thu, 31 Dec 2026 08:35:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBTYBNMt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 516B41F000DA;
-	Thu, 31 Dec 2026 08:32:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfMMvRgm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A0431F000E7;
+	Thu, 31 Dec 2026 08:35:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798705976;
-	bh=OpW8EKXTpLIXWEXMuArZYY1q/8zcVt6/dbECtlJBbCY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oBTYBNMtyDgUXVN8+c8fAIvNYjjt13IAEFVsf51NmR6xFw9wAQ/Qo1v0MmIvDI2yv
-	 iRbk1y9vOKPNLBrhDUYb2+VQ9pTECc/cfhJuPgNfzKlbuYuF6bfKyiNQIVPmsui86M
-	 WqeUl3cr/QcAvvk989PmZrgoahe8HZhc5ZhDUivrMjy0fAsMoI9BAHI3g1pNXcJoPA
-	 Few41s8KRQT9lJ480hTAL+iqm5vOYJhHEiq0Ee53HrlSxxPsM5BNtxHWIPJfLaTrKe
-	 zHeGLoEGD30ronYj1h6hdwwn18bsEMMDHIXf0VAPFhxWC/07q7YGCqcQwy2bBe+Cb3
-	 vmyIdqwRWYk+g==
-Date: Thu, 31 Dec 2026 09:32:51 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Changhuang Liang <changhuang.liang@starfivetech.com>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol <mailhol@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Bjorn Andersson <andersson@kernel.org>, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-can@vger.kernel.org
-Subject: Re: [PATCH v1 2/3] dt-bindings: can: Add Fraunhofer IPMS CAN-CTRL
-Message-ID: <20261231-romantic-merry-alligator-b8f19b@quoll>
-References: <20261230021014.449129-1-changhuang.liang@starfivetech.com>
- <20261230021014.449129-3-changhuang.liang@starfivetech.com>
+	s=k20260515; t=1798706135;
+	bh=ffNC0YnCgvDTJJYI1hKi2l5lN0fhrhJIlou7XIiyuSU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VfMMvRgmdtka6HYZ1JzGyMD6va24KwjlXJjWlsauPbzpJ4PCJQ2m9EfOa3KjyNK9l
+	 ISMRVIQXGxVQUwR+kKo7i/DQGinPeIVqGa1GeTqFrTW/MVUgxdpa3HuQE52UQVLfke
+	 MhOL8WIqVTmw9Hg3l1Sqo4NFk3w/YlXynbwlJ2KZOSA3wUjhKUQC4NVx6iRf/RA9Zt
+	 0jgJYi5pfBecAqg+ECaO5p5kMASdzrpBbJFvsBgqEGQT8FeVYvkcmHkrCnEj+z2XCS
+	 5lEzKAop7u16s2IUslbIAyuULTS+WC8NGFpCs8kEpimGS2BFgbpl6cePrWxtocRyid
+	 3RMCi+59dctgw==
+Message-ID: <sashiko-outbox-293738@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10 2/4] rtc: pcf8525: Add NXP PCF8525 RTC driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shiv Prakash Gupta" <shivprakash.gupta@nxp.com>, linux-rtc@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261231082247.1969688-3-shivprakash.gupta@nxp.com>
+References: <20261231082247.1969688-1-shivprakash.gupta@nxp.com>
+ <20261231082247.1969688-3-shivprakash.gupta@nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,70 +60,79 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261230021014.449129-3-changhuang.liang@starfivetech.com>
+Date: Thu, 31 Dec 2026 08:35:35 +0000
 
-On Tue, Dec 29, 2026 at 06:10:13PM -0800, Changhuang Liang wrote:
-> Add the device tree binding for the CAN-CTRL IP core of Fraunhofer
-> IPMS, a CAN controller for classical CAN, CAN FD and CAN XL.
-> 
-> The IP core is used by the StarFive JHB100 SoC, which gets a compatible
-> of its own without a fallback to the generic one, as its integration
-> differs from the plain IP core:
-> 
-> - CAN XL is not enabled, so the controller only supports classical CAN
->   and CAN FD.
-> 
-> - A register of a system controller selects whether the controller
->   accepts CAN FD frames, which is described by the starfive,syscon
->   property.
-> 
-> - The RAM size of the receive buffer is smaller than the IP core expects.
-> 
-> Signed-off-by: Changhuang Liang <changhuang.liang@starfivetech.com>
-> ---
->  .../devicetree/bindings/net/can/ipms,can.yaml | 84 +++++++++++++++++++
->  1 file changed, 84 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/can/ipms,can.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/net/can/ipms,can.yaml b/Documentation/devicetree/bindings/net/can/ipms,can.yaml
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] rtc: pcf8525: pcf8525_set_time() restarts already-stopped
+  clock on error
+--
+
+commit 30f17cce841d4388df25406e090a8e0f5984b62a
+Author: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+
+rtc: pcf8525: Add NXP PCF8525 RTC driver
+
+This commit adds a driver for the NXP PCF8525 I2C RTC with calendar,
+alarm, backup power switchover, aging offset, and timestamp capture
+support, and exports rtc_time64_add_offset() from the RTC core.
+
+> diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
 > new file mode 100644
-> index 000000000000..b06f187e3efa
+> index 0000000000000..1123a13f40ff8
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/can/ipms,can.yaml
-> @@ -0,0 +1,84 @@
-> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/can/ipms,can.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +++ b/drivers/rtc/rtc-pcf8525.c
+
+[ ... ]
+
+> +static int pcf8525_set_time(struct device *dev, struct rtc_time *tm)
+> +{
+
+[ ... ]
+
+> +	ret =3D regmap_set_bits(pcf8525->regmap, PCF8525_REG_CTRL1,
+> +			      PCF8525_CTRL1_STOP);
+> +	if (ret) {
+> +		pcf8525_restart_clock(dev, pcf8525);
+> +		return ret;
+> +	}
 > +
-> +title: IPMS CAN controller
+> +	ret =3D regmap_write(pcf8525->regmap, PCF8525_REG_RESET,
+> +			   PCF8525_RESET_CPR_CMD);
+> +	if (!ret) {
+> +		buf[0] =3D 0;
+> +		buf[1] =3D bin2bcd(tm->tm_sec);
+> +		buf[2] =3D bin2bcd(tm->tm_min);
+> +		buf[3] =3D bin2bcd(tm->tm_hour);
+> +		buf[4] =3D bin2bcd(tm->tm_mday);
+> +		buf[5] =3D normalized.tm_wday;
+> +		buf[6] =3D bin2bcd(tm->tm_mon + 1);
+> +		buf[7] =3D bin2bcd(tm->tm_year - 100);
 > +
-> +maintainers:
-> +  - Changhuang Liang <changhuang.liang@starfivetech.com>
+> +		ret =3D regmap_bulk_write(pcf8525->regmap, PCF8525_REG_100THS,
+> +					buf, sizeof(buf));
+> +		pcf8525->calendar_uncertain =3D ret !=3D 0;
+> +	}
 > +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - starfive,jhb100-can
-> +      - ipms,can
+> +	ret2 =3D pcf8525_restart_clock(dev, pcf8525);
 
-IP blocks cannot be used alone, so if starfive,jhb100-can is not
-compatible with ipms one, then you need:
+[Severity: Medium]
+Can pcf8525_set_time() clear a pre-existing PCF8525_CTRL1_STOP bit on
+error and resume a stale clock?
 
-oneOf:
-  - enum
-      - starfive,jhb100-can
-  - items:
-      - {}
-      - const: fraunhoffer,can
+If the RTC enters pcf8525_set_time() already stopped with OSF clear
+(e.g. after a prior write whose restart failed) and the STOP or CPR
+write fails, pcf8525_restart_clock() still clears PCF8525_CTRL1_STOP
+without updating the calendar.
 
-Also, "can" is way too generic, which would be fine if you guarantee
-that IPMS will not ever make any revision of existing can or even a
-different can block.
+Because pcf8525_read_calendar() relies on PCF8525_CTRL1_STOP to set
+RTC_VL_DATA_INVALID when OSF and calendar_uncertain are clear, later
+pcf8525_read_time() calls will accept the stale time as valid instead
+of returning -EINVAL.
 
-Best regards,
-Krzysztof
+Reading PCF8525_REG_CTRL1 first and only restarting the clock when the
+calendar write succeeded or STOP was originally clear would avoid this.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231082247.1969=
+688-1-shivprakash.gupta@nxp.com?part=3D2
