@@ -1,47 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702301;
-	b=fmp2in2XCRVrs2Z7c7AgQ4+Lw/Cr98ERGt0I5GqTgbSnBH4YEw897D8x/AkJbe2BAlWm
-	 b5db1MI8XiEWWxhvFK3tano5t5L4WqtnAEt6zDpdn8fTPml5Et9zJqHCzeGkTJYhwF30f
-	 XSC/5pSS4voTxEPNLn3uEOzjxro86ciIQwwFjAu3LAIsyhE6DvzYamwSUr7tvcuCWIOeE
-	 vuLKlllYl0125RB5wbU7HpAXw0q0VwA7+se+BXVy167Rsb5w88sK6ttlAwvG1P2HmBO30
-	 DfwEFV5pq/lmbM8hJHbhiFtfCZiB9V85iSTUcPtIuJtE5iouiR2IF+MgYJvMBLLpHgg==
+	t=1798702404;
+	b=b/9UPb6ttcxrJEEjVO6TPmwPuZd7lIuSKxIudjs8rYn0tqj13rQRuu+dcOJSI8j+8N3J
+	 /jrE3jeoUwBmJrfI1GFKWF4zpGW5i6ZqxH5MjVKTy1ZSkY4nqTqdyIW2rxNlbe2nnZWE7
+	 eBGfAAl4dg6FQMKSeHl4yRiS9tGBt50tMV4IDRo4buDLMNASHQ8HRnOM9WkUgvOHxzbUO
+	 jA/oDJr90gRIYyo762GAb6asFEk4Az1Hs2WUYkwp0WuEpR77vILADGZy8xF5KB4nE8Ox5
+	 Q77CytPYvBXklZJKjJtjArC2F4T39LUR1KolTiyGJ7I/8mrsz2UCDJJSbYSZAGPCDow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702301;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=g93nHv98sSOsdpcVLypWObvdMSAo2LJWTTOB0qgmd9k=;
-	b=Hves7zh/Qf8Lfs0eaPxT1CAYRni/uTuzmOwvOJ/7EOZZzZjpCCIQZEQMmYGa4dcocfI7
-	 Bevhb0ccxQ6W3uumUueUnGgnO5YFCIpWhGQM+YX51HmjP7qgARLxMXUzePjA4PSwMe3K3
-	 h5dWQPvNxBae20kVQsysGFZH6u7rqhI41S7W/SO1Hlbtmx7LSCq0ZgW+VO80gYxLnltLc
-	 6N/jKaXcsRBRLu7bTp3V/O+oYQydokPhENqQCrk1tgQVO32i4vysclPOHCpBKZfw/x28C
-	 7kmAsjf/QM3ezHUApMJCP11j+VXnkWvnmPZFjHaf81W1jM/shojpXpjQTydkhlqtWYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702404;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ezSjy4a/FWvfy3WMILSDpE/FvHtZw6l0lHuqRQMJ3Os=;
+	b=Tu5ZSDQFYKK8d6oimegkMQBp1TRXLOF4EOLiUxkSn/CuuytfkPlZRMn/naf5x5AL2yDD
+	 fZmjEKvQTiExRnTEZEL8d70tsELm9LoYJ4Ar5qv2DzHBoWmuCo+auVYhbNNkMNaiJy7FL
+	 25TYoghR74/8tmJt0rDZs//AP+3LSP6JCKWTUGeT4iYi4nNHmbtreHoziWltmGNW8Kdar
+	 lUrSKlnf6wUEIRcJZGh8hpb8jVurgokmkEgqpg3gzh59Nxu8fln/RwSKKarUF5Omm6YOQ
+	 VzVI8VMQYFlGDIl2/HKEZVzxUmrWS4HQbM2IU9XcG5VuX9H0HzxwwJZRsqeVNdtWyQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fptD1bM8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWlxL9wy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F74D606A31F;
-	Thu, 31 Dec 2026 07:31:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78064606A31F;
+	Thu, 31 Dec 2026 07:33:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fptD1bM8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15CF51F000DA;
-	Thu, 31 Dec 2026 07:31:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWlxL9wy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3D81F000DA;
+	Thu, 31 Dec 2026 07:33:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798702301;
-	bh=g93nHv98sSOsdpcVLypWObvdMSAo2LJWTTOB0qgmd9k=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fptD1bM8nmeoN1gsQFQPG/6VTJeU/lJSS64GpxoDRXwdSIaxX+h+Gfm1hxFrPk/FI
-	 6XJbRVYxmPpuKoBp+RJoehDLDVZ7aRVhMlbtKWSlFMood5TlN5YE6P6HbGklvelYiT
-	 Kgoymq3sztcgDy4LQ7UofPJzSjjPDga0UX9D5YRrNQd6QOqS6p2BZm4dwB/Lzb3GKz
-	 AscibWPewU+oEewFMs/vNDv5w4DTX6CurJ9D28HNxWT1xsA/jt23S9O/22s7cPhLSQ
-	 jWsl9tUjECHVi0rpWCCXgShCm/HxSo7a6USb4dFvwJl1BEbWDnpCvVC5pg9Y32wcey
-	 InxlXsxDozlIw==
-Message-ID: <ee6101a3-29fc-4d31-bac8-cd7743875d5e@kernel.org>
-Date: Thu, 31 Dec 2026 08:31:33 +0100
+	s=k20260515; t=1798702404;
+	bh=ezSjy4a/FWvfy3WMILSDpE/FvHtZw6l0lHuqRQMJ3Os=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DWlxL9wyGIFI1ER52M6R+A30PDRGFrymBZ29lemg3/T8o1XXe/h4zjx9+PuPf0GZL
+	 6Tk8+ahQIxYxnMPzkKeAuYG1os1qix8151p2LqRCLuAcCfQld7QawgzbPY822RVZ3N
+	 ZRG80TZFJ12RR5YwQEwXobz6xNovKCUpFDWrgEAZ7tu+4usc/ffNJKlq7v0sPagTga
+	 j4mEaHvWdMg02RVaai6gEFiqz6seqhSrc9IGtr4hex/J9EGq1dJxWHgngrPKNKNB4M
+	 NXOtRapeox9xoWV7vqekgWtMVI5BRyKSdY6iisj7rizVC1XYExltEghNc9q37R7wQT
+	 yE9Ix2Bnvrs4g==
+Date: Thu, 31 Dec 2026 08:33:20 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Ye He <ye.he@amlogic.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>, 
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 4/5] dt-bindings: net: bluetooth: Add Amlogic w165s1-bt
+ binding
+Message-ID: <20261231-neon-upbeat-bandicoot-a1dd4e@quoll>
+References: <20261230-bt-aml-w165s1-full-v1-0-1d9da20034c4@amlogic.com>
+ <20261230-bt-aml-w165s1-full-v1-4-1d9da20034c4@amlogic.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,70 +60,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 2/5] dt-bindings: perf: Add Power10 PMU example
-To: Shivani Nittor <shivani@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
-Cc: devicetree@vger.kernel.org, mpe@ellerman.id.au, npiggin@gmail.com,
- maddy@linux.ibm.com, chleroy@kernel.org, ritesh.list@gmail.com,
- sshegde@linux.ibm.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linux-kernel@vger.kernel.org, atrajeev@linux.ibm.com
-References: <20261230091413.516195-1-shivani@linux.ibm.com>
- <20261230091413.516195-3-shivani@linux.ibm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261230091413.516195-3-shivani@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261230-bt-aml-w165s1-full-v1-4-1d9da20034c4@amlogic.com>
 
-On 30/12/2026 10:14, Shivani Nittor wrote:
-> Add a Device Tree example to the IBM Power PMU binding to
-> illustrate how PMU information can be described for a Power10
-> processor.
+On Wed, Dec 30, 2026 at 05:43:56PM +0800, Ye He wrote:
+> Add the Bluetooth device binding for the Amlogic w165s1-bt
+> wireless chip under the Amlogic Bluetooth bindings.
+> 
+> Signed-off-by: Ye He <ye.he@amlogic.com>
+> ---
 
-Since when this is a separate commit?
+A nit, subject: drop second/last, redundant "bindings". The
+"dt-bindings" prefix is already stating that these are bindings.
+See also:
+https://elixir.bootlin.com/linux/v7.1-rc7/source/Documentation/devicetree/bindings/submitting-patches.rst#L23
+
+>  Documentation/devicetree/bindings/net/bluetooth/amlogic,w155s2-bt.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/net/bluetooth/amlogic,w155s2-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/amlogic,w155s2-bt.yaml
+> index 6fd7557039d22eb3dbd2efd3b5ca5c59aef55d32..39f5f09adc2061f24a22d51e7a45b490d38a5445 100644
+> --- a/Documentation/devicetree/bindings/net/bluetooth/amlogic,w155s2-bt.yaml
+> +++ b/Documentation/devicetree/bindings/net/bluetooth/amlogic,w155s2-bt.yaml
+> @@ -26,6 +26,7 @@ properties:
+>        - enum:
+>            - amlogic,w155s2-bt
+>            - amlogic,w265s2-bt
+> +          - amlogic,w165s1-bt
+
+Why random order?
+
+>  
+>    clocks:
 
 Best regards,
 Krzysztof
+
