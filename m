@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739344;
-	b=g2fFgr/sFvijNv0qT+/kYsmYthNrwdB+GLkuypumX63ORcqKcW8S2vUWMGgL9cr61OtN
-	 aL9jcyEFJ6MQfj7w55pB29Twfo20pTcBvK/cR1s5iZyvqoLsQEd+UxOHBu/6PmA5+wpGw
-	 5ZTp48OCm7PH49rPgUbpu0yMN6cqgJ1aVfCvtA3UgzkRDgRnCmDQrpejFptIjPnZegpt0
-	 YZObMLN+jAe8sBaSrOd56rtT27cffC2jdS3J8UALwNNAMX3wlW5zOeDIlT5ZEvdEbIncp
-	 y4GjQ+vMroOuWFlNNa/dAKllf00breWGcjhJjQzP/g3QAKYhisv/bkgrb8DJaV4Rhfw==
+	t=1798739715;
+	b=XWn0fxXlMaK9U5Ithw7ehBu+S9JhPugZodDlWDGZ81WX3J9YWSTP3FxjqZ/KAFCgStOx
+	 g22DXFkjV6Acw2+4C/E7IPnJSLyrj2lC3A4eMGFprcQ2PUn+ERTESdM4MDs0vW7GFsb2w
+	 3btO4TqtRaXTb7NTsaXApsNkTVkNFNN2UQNkILjIFr5qnXjASvr7iqaRu1EDFYnMGZxEy
+	 KdKF9ri+tSZA9bf07EVTJoHzpie41rnCnOrswG6jqPaXrolm775aKmpup/kKdwkl2AM5q
+	 N0z0aYQRt8a8SVlm1Y96cu7UChQeeBePq3p9Kkcim5Zyw6Qw6Grj5cuhxMcBGDioC9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739344;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tNjGcH/nZSElRpeDp+bZhDc5C9kpufXIXa5XCRmR9tI=;
-	b=AD61m0kNZ/E4XgAjslqN/sTQDCwfd5TNtbdosuWtDN8dZTiupv7tbe5Mq4K/71KhZH6f
-	 KKFWnyqzd9cHCPtZyIj4BSrqTZvs+VVlM3qkG0TQyJx2kc7nkmB2QrNiTadydqSoGIXOm
-	 2G8+ndQ1y6dv66dFP8VA+FwCauL1DwAhcPvG4AGpL+IJFXX26u3ksQzckX52J9XrBbWvR
-	 lx5m2+Nd9+dKMNc4pRYeVMUIPIXxA76fpNJc5jPf7mMXExwOmzOMp0JSq7MgyKnJMQJyV
-	 ieBQRYsH3SEMGQ2u7Qv6cyKCBUsnnC9NHorLvnl7nfBhqMs8YasbIMoIS8Oc6n5Je4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739715;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=j5TAPd34tHhqBfOMllpk++BVhPV0oS04DcrIVVn2Qoo=;
+	b=ui/uORVHHLNf3FMZaBW8hA8uMZSV93qoG/q82qmOiuJn4FzYO6/AQuv1RKJ59q0XmpNh
+	 BEe9WkskoEE0IiAEtllIjS99KK/wBMDOVc4h06mDETzJN7u+CfjHNdmiIid+3h6YgCp7Y
+	 NO54IaSxaqsZDS72olZ6gSk/EOy7QKjnizEKb7KOET4Xb13nY0gqAxx3hCHb5DVAmUOE+
+	 RDRpIjdQfL9O6iOJyR12jMbsDPx45aRQNlcWfMvh9B/mfd84fovem/fVWQ7u4IJjZX94W
+	 /NJPAwUsdxnhbn4eyPpDXGDn5SZ7+tMjqZKnFt+2gqEA8GxDdD2R00tKjWCKINrfF0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O08lFNoP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gFVKEW1D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196E3606A686;
-	Thu, 31 Dec 2026 17:49:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA14606A690
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 17:55:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O08lFNoP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C4C1F000D1;
-	Thu, 31 Dec 2026 17:49:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gFVKEW1D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBA1E1F000D1;
+	Thu, 31 Dec 2026 17:55:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798739344;
-	bh=tNjGcH/nZSElRpeDp+bZhDc5C9kpufXIXa5XCRmR9tI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=O08lFNoPWwvz2GBhfjWukzVE5SIw76QwUzRMyjuOVEEqBx0/mI7SSlJru5MEe6UpX
-	 Yo9F6nVWwqfUFuqWJ2/SFwDk2f5NHt2a7ynFw8XVfkt3fmmTWIDKQCCN+98NK1sC8A
-	 8GSPTK+egIyBzGzBWjrQPqGaUymgVPWvzg6geYilooJ0cC8d03b9SIAEfL18jBszEQ
-	 G5fG/IyIqkgoJhV6hUxSreIkJJmagsgLK1A+rErTO2rj6bDJLyOo1DF88OzAyPyT+9
-	 vCevuPWMhFb1LtXSr3wvmBmI00ofRBauYyVJfnNEmnwljinLyTKcEITXehpH0feNpu
-	 htRhndE14+rQQ==
-Date: Thu, 31 Dec 2026 11:48:59 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Florian Lohoff <f@zz.de>
-Cc: linux-gpio@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Linus Walleij <linusw@kernel.org>, linux-mips@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: gpio: cavium,octeon-3860: add
- cavium,octeon-7890-gpio
-Message-ID: <179873933882.546729.1295003716512692602.robh@kernel.org>
-References: <20261231155618.2201289-1-f@zz.de>
- <20261231155618.2201289-2-f@zz.de>
+	s=k20260515; t=1798739714;
+	bh=j5TAPd34tHhqBfOMllpk++BVhPV0oS04DcrIVVn2Qoo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gFVKEW1DWnYoK3jjeJyMKTSZidxB3KrVduIQBqW/xbfj81prb87/bwjayZYrRA6QO
+	 kNqeztjMoHr9KgZBmvrXbm3ZkuJtCo7Mu0MPpii+f03Iy9BHKfp1USuXUmO6mtOvNS
+	 dv1FWMpPCM6cUbE9UU2dBSb1DL+ASfT5Pi9RP4NRDjpivcT35DA+yawOP7kDle5GQ2
+	 +q0kiiw4SApk6sHI3NcqANry9RM/ETvzoAsssWN2bddVfg5M58nhCHhU/vmcNqkgmW
+	 vndZPdpn+zWL3pkI4odUW4jjtlUKGlmNI8drWlGyG6zz0W8yg4Ur4YFtXlBd9geNQ4
+	 cDhHAMYKLZaJg==
+Message-ID: <sashiko-outbox-294145@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 5/5] arm64: dts: microchip: ev23x71a: enable eMMC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Robert Marko" <robert.marko@sartura.hr>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261231174601.1011498-6-robert.marko@sartura.hr>
+References: <20261231174601.1011498-1-robert.marko@sartura.hr>
+ <20261231174601.1011498-6-robert.marko@sartura.hr>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,22 +60,50 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231155618.2201289-2-f@zz.de>
+Date: Thu, 31 Dec 2026 17:55:12 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: microchip: disable-wp used on eMMC-only sdmmc0 node
+--
 
-On Thu, 31 Dec 2026 16:56:15 +0100, Florian Lohoff wrote:
-> CN73xx, CN78xx and CNF75xx boot firmware describes the GPIO controller
-> as cavium,octeon-7890-gpio. The configuration registers are laid out
-> differently than on cavium,octeon-3860-gpio, so it needs its own
-> compatible string. The properties are the same.
-> 
-> Signed-off-by: Florian Lohoff <f@zz.de>
-> ---
->  .../devicetree/bindings/gpio/cavium,octeon-3860-gpio.yaml     | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
+commit 82ea8c11b6f7b60ed37e65618fefbd87bf9fc59c
+Author: Robert Marko <robert.marko@sartura.hr>
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+arm64: dts: microchip: ev23x71a: enable eMMC
 
+This commit enables the SDMMC0 controller on the Microchip EV23X71A board f=
+or
+the on-board non-removable eMMC.
+
+> diff --git a/arch/arm64/boot/dts/microchip/lan9696-ev23x71a.dts b/arch/ar=
+m64/boot/dts/microchip/lan9696-ev23x71a.dts
+> index a7b4be16c9eeb..e55e312db877c 100644
+> --- a/arch/arm64/boot/dts/microchip/lan9696-ev23x71a.dts
+> +++ b/arch/arm64/boot/dts/microchip/lan9696-ev23x71a.dts
+> @@ -476,6 +476,18 @@ flash@0 {
+>  	};
+>  };
+> =20
+> +&sdmmc0 {
+> +	pinctrl-0 =3D <&emmc_sd_pins>;
+> +	pinctrl-names =3D "default";
+> +	bus-width =3D <8>;
+> +	mmc-ddr-1_8v;
+> +	non-removable;
+> +	no-sd;
+> +	no-sdio;
+> +	disable-wp;
+
+[Severity: Low]
+Should disable-wp be dropped from this eMMC-only node?
+
+Documentation/devicetree/bindings/mmc/mmc-controller-common.yaml specifies
+that disable-wp is not used in combination with eMMC or SDIO.  In the MMC
+core, disable-wp only sets MMC_CAP2_NO_WRITE_PROTECT, which is checked sole=
+ly
+in mmc_sd_get_ro() for SD cards and has no effect when no-sd is set.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231174601.1011=
+498-1-robert.marko@sartura.hr?part=3D5
