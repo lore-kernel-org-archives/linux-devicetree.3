@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798738359;
-	b=LMHw5ALPpFf5Wxv9aKpClx+b55ZST9onKC5Y3BSU22Fw/OX/DhBq3WRW9nka2BdIQzmf
-	 KxTkM3f4rvut2+HRA6RVMeTgI07JuKCz1SZf1BGQks6t+vmT8QgGe+QvaILxvvwrYYlv4
-	 CrgKoTIhr70ckclN9cSoDntsyI09IvWiw+Kjk+cF/XH32X7E2b/MhFJgB83utO3KOywGK
-	 L7fRElg7D4qbk8QIH8gP+ccSNzt6ZolhqxIx5CokKelOekKItZkye4X2zLtp98QPg6crD
-	 AgvTpd7mYvIzNViLHCWKLn8lET9C2NQtf5Ftl2yVjOYBhZ2SbyaV1y0WdOPyOnZ/wsg==
+	t=1798738525;
+	b=LR9rjJn+d5Fo860D0+QNlYHunfhjGg7uXQQ6ajCz06KxRDYP7YZAKw4gboqHabcEWU90
+	 FYWhv9Cz8Q2+UumaFWNX9yyFk2uugIBCr/n/ZwbeLwp+nKNlt+2h7QDJpGsfkTwtzJZ9b
+	 mhYXVP+/vedAhY4+qXf2ljeaEh7tX2kfbguESxqwTCJhXi02QWfh4OiSGPzhBYd68qGXl
+	 WIfvBLyI8Exz2ni1zk2Va+QCf64jEoXu0xj5xLR9oix4kXN/UiaACPpEHeWBsCOB3WLPb
+	 Pw3pDJbQUdIPT+xCnGOrL2fzhxZ0vvbOCmBMCKK9NZzP5//1UeRp8+hQ7VKrfOiJzbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798738359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798738525;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=32OMUgHUDCvrNH0N5YNTGCz7YH51E7sLJhBhoPOnEBc=;
-	b=VwdANY4TczGLsQKPfmwnygERqZaGvCHJqxNej+RjGpbikM8nqDq/1FR2QZKOjZSm2oNO
-	 GaXuS4vsx0q1Xm5oIYbThcEIIapErBymvJqBiTnhlKCgq1i+mR3/wK0ckQeQfEO7PQDju
-	 pfUe3q+ehgg8aZmuQ+jT+NgCvPnmS5xN1bBGK4s8V2NNLm507kXk/iRil/pse+7lOtCcb
-	 nvzRofL3RFDm8orHwWrQ6fbuTxOYwB+kDNlV7GGYDdtdhf9KJL9XauJgKyeX/Yii8B6Hv
-	 bbcKYZ4U15yRkYMTtzpFhyQbL6I+XETJ1gOXUj4h3E7EivKdsvys1+giuOai51V7IAA==
+	bh=01mW6J8d2MxoYrvNN3PN+VAkqd5/O9eoo4lEblpmuHc=;
+	b=ZQqPU2RKbNIxZl8VqjF0Zc8do3gJ5HJbiQrORZVvVnQvtIkuZDESSCcwZr/sOGLq74xy
+	 bqOfJbDT0vijiI0TBCJxuiMkBhBziEOhI7sdLPptlDDrtelz/AAdIFfAAuwpfi3nDNRNG
+	 pfsjQZMD3i4gFvcOuHzZkGhgQ5IE6yXN6NzIdl1i8SiinHfbx5Py7Dp0NJHfHXDdF8ZRN
+	 fIyuUc7ospKCWcOVcycvsWVz8BwkDHCAHX6m8hSEKa6KmKoLK/G+XRI3h8WpsELKgmuRn
+	 0OroVoK907C5q7Q8oxdYmw6pxXYIm7lDCDDdJHEjVZgCV8rLARbSBDImSOkAyvHyBpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nh02ErSa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jgNFEn/a";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC9FA606A31F;
-	Thu, 31 Dec 2026 17:32:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E121C606A31F;
+	Thu, 31 Dec 2026 17:35:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nh02ErSa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA5CA1F000C4;
-	Thu, 31 Dec 2026 17:32:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jgNFEn/a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 926BA1F000C4;
+	Thu, 31 Dec 2026 17:35:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798738359;
-	bh=32OMUgHUDCvrNH0N5YNTGCz7YH51E7sLJhBhoPOnEBc=;
+	s=k20260515; t=1798738524;
+	bh=01mW6J8d2MxoYrvNN3PN+VAkqd5/O9eoo4lEblpmuHc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Nh02ErSaQex1+fFF6l2XJFRRMwYybzdt7xnng3ppBmAXgkTgu2kW5x7PQgLSoXMtK
-	 0LNvHvvIHQs+saazQjxxR3a8XX8/sfHWkEl9Ie7KBOfiTEs84gQjLtlENQ7qpdYryq
-	 g3TYngNFGQnq/OWsciEvb2ETFWo286Wc0C5BC3Z4hETOzUijTQ8cSpFlSSrXHcEv7h
-	 QBH8+t7MWzELNBwINMc7QFVfbg2GpmcvCOka1sonKDrfL/W199rQYbcclAM8CQtmQ/
-	 A452uBejuUvXdqzsCwJ8h0+wDXHmmEVBsvF+KqsSmG8ZgiGMZ7Q/B8DUVpKI3c3ayz
-	 1z1GfKQP+UNcA==
-Date: Thu, 31 Dec 2026 11:32:35 -0600
+	b=jgNFEn/ageHe5v+qyGJ81hpEmbaI+Js6YHVagBfcfiz9OUZ4/cHHhVNIX+g/WP392
+	 loiV7F8rNCQsA53tQe7jdt52FegNGsaLYj8tH/fbbij4RXrL5PuqzLhZk8n8934EvG
+	 snWUGGvow2L3g+jdKgQY/92m+iWq1h4a5qzxo2mBs5Wxkgp2dkmoTQMoXaPL3L1Zk3
+	 5sB19tLFRiI4mu0B1RTpZfDyxs3sBJfra82LNP5VaxHuwSQK2Yg+0pt7WS3RcFI7fB
+	 3q8DWsHz6qdJ/M70yhuqBCLa7gt/2k33jxLDMV5j+Br3eOUVTV6jPzczIxTGl/dWvR
+	 z9CP1BgtzcSZA==
+Date: Thu, 31 Dec 2026 11:35:17 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Yating Zhou <tingsyscl@icloud.com>
-Cc: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Matthias Kaehlcke <mka@chromium.org>, linux-kernel@vger.kernel.org,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>, linux-usb@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, Wei Xu <xuwei5@hisilicon.com>,
-	devicetree@vger.kernel.org,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+To: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-msm@vger.kernel.org, Linus Walleij <linusw@kernel.org>,
+	linux-gpio@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Michal Simek <michal.simek@amd.com>,
-	Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH 2/7] dt-bindings: usb: microchip,usb5744: add USB5734
-Message-ID: <179873835488.519443.11491509014688878665.robh@kernel.org>
-References: <20261231100313.16933-1-tingsyscl@icloud.com>
- <20261231100313.16933-3-tingsyscl@icloud.com>
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Yadu M G <yadu.mg@oss.qualcomm.com>
+Subject: Re: [PATCH 1/2] dt-bindings: pinctrl: qcom: seca: add gp_mn function
+Message-ID: <179873851695.523938.5238102101582811948.robh@kernel.org>
+References: <20261231-seca_gp_mn-v1-0-f180b71d9bf8@oss.qualcomm.com>
+ <20261231-seca_gp_mn-v1-1-f180b71d9bf8@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,21 +63,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261231100313.16933-3-tingsyscl@icloud.com>
+In-Reply-To: <20261231-seca_gp_mn-v1-1-f180b71d9bf8@oss.qualcomm.com>
 
 
-On Thu, 31 Dec 2026 02:03:08 -0800, Yating Zhou wrote:
-> Microchip USB5734 is a 4-port SuperSpeed/Hi-Speed USB 3.1 Gen 1 hub in
-> the same SmartHub family as USB5744, using USB IDs 0424:2734 (USB 2.0)
-> and 0424:5734 (USB 3.0) with dual 3.3V/1.2V supplies and reset control.
+On Thu, 31 Dec 2026 15:39:13 +0530, Pankaj Patil wrote:
+> Add the gp_mn pin mux function to the Seca TLMM function enum. This
+> exposes the GP M/N divider clock output and is used on gpio35.
 > 
-> Document the usb424,2734 and usb424,5734 compatibles.
-> 
-> Signed-off-by: Yating Zhou <tingsyscl@icloud.com>
+> Signed-off-by: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
 > ---
->  .../bindings/usb/microchip,usb5744.yaml         | 17 +++++++++--------
->  1 file changed, 9 insertions(+), 8 deletions(-)
+>  Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
