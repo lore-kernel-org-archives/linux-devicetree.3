@@ -1,37 +1,37 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798708268;
-	b=kUKv7oM6Og0ugcAqmD35HxBfa3P54ONYpAZr3dHrehIMSMmv260gbL5Cg11oaQjJ+hl0
-	 yTPt4RoDuUM6kto5hEXljKr9Dv6FB8OKrJUgh4GTe0L1+MHPwC9pdsmOIZ/BwJjFX/i2j
-	 LZy87QwU0PyfhX879db8pQ5jYFVBF3ATEYN1UB2rZzcTzKk0Hsab9PpZ/MPDSPXGrLmUO
-	 +2A++xoBraFKtuszMhAzeBgawDkd4FMhm4Rdmu4aChJJb+l4qWU1ninL/PoMSBB3iE85K
-	 lDBVuHsYr5z+jDacPTTbqDVIp/Y/BcDC95Z+bM7x0QPPi/8diaUh5KzGWMYBqwQGMuA==
+	b=fizFk2SVS14dy33v1lGm3SJGd8Cf/tIlz84stS7UR4B9e7cY5pER+/dFpPgik6SSF4+t
+	 whX98efamlTCI+hjSOmaJD+/wOfdhDTYXiHTfuZJMKiHMokacT+Su6P8xUBiFubeTYslY
+	 ybklorqW3Nts1KlvpO3FVd6i223YMRmHeprIJND5GVXA1/g26scEg0gmA1eVk3movuUz7
+	 zvHsYYvsMlM+SPO5nE9jHVcE/VOjO6BTt7nP6zaXDa7sg76XZY7t9CMsabodHFRL9Zjtb
+	 sG02iqxXgfnXQgF09jMpH5UwusZyoOkuCdV/vTb3HhDkvEseQuEV5ll3AllogxDCLQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798708268;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DhVfVJOsapZvu9vrYvY2TmIJX0gkSLh09zo7qm+h5Qs=;
-	b=ShV4w7VawOfSODnKr6h0Siuy9LXV5w0Vol5ubSQUOcTtge8OVnnwsbjytw3gd1OQgwOe
-	 Iem/b+3t2CcWi9/s42tzOefZVieNJF5k6nijcIRO+F7teDQH+bRdO0TvRrmcGlQlJQDD6
-	 iXUlo/v2yEtSa9nGRsIa0hjOGkIFx31tITYfa3yNMEoRuUZMZeDAk0r0Q11OVKLm+2+jS
-	 r4T4ADDX1qucKRCx+YkLkac9SjVMCf2g04LcrnR2KTC3ru/CYbw90HGvQjMnAhUPczM81
-	 R+e9tDgw8vi3RKy30By5PvN3BGMyJtwbnavvlRtPNPhCQMLpOl9kymeu9d01fxkIh3g==
+	bh=g+IptD74HGEZyciuIca4bGgvVF5vamyMA6Vx932AHa4=;
+	b=0GR+yWKpO+5g3VnIpC7QMsm/AtK+nEFu/hMAMITaEWjc8/+kAYRWvM+50iyPyonGAXVa
+	 sjBMVVCNNbRcVxYi0PaU5VoCHz/0FFu/AuUJUTd0AQ1lu9BjUegT9t6ikCT5Je8wt2rVU
+	 WbRSPpiIjsxUvDDAFbG4jlCeg4sSongjkJaI2grb2dr51+mOqsGHfEd3fvlGvPoKrtTHj
+	 vPpvmdB7AW2OmlYx/xh1bKqzqvSv5TFsk7DbSaO12useFA+6c95YGigt/UQPldpuh3dh4
+	 w5vXKcLJnNOjoM1mGJ13OT3LIV9KNp2ICBllkYfiqjHEaWZShQ7KKAfWuyEgS2mjFzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=motor-comm.com;
 	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.148
-Received: from out28-148.mail.aliyun.com (out28-148.mail.aliyun.com [115.124.28.148])
+	arc=none smtp.remote-ip=115.124.28.53
+Received: from out28-53.mail.aliyun.com (out28-53.mail.aliyun.com [115.124.28.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A04606A687;
-	Thu, 31 Dec 2026 09:11:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06A04606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D9BE606A689;
+	Thu, 31 Dec 2026 09:11:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D9BE606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06738371|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.04611-0.00409288-0.949797;FP=6944744947035153589|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033071069091;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kaHQPYq_1798708256;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kaHQPYq_1798708256 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06713446|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0844309-0.00110973-0.914459;FP=18374517962589097522|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kaHQPZq_1798708257;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kaHQPZq_1798708257 cluster:ay29)
           by smtp.aliyun-inc.com;
           Thu, 31 Dec 2026 17:10:57 +0800
 From: Kyle Switch <kyle.switch@motor-comm.com>
@@ -53,9 +53,9 @@ To: andrew+netdev@lunn.ch,
 Cc: ming.xu@motor-comm.com,
 	xiaolin.xu@motor-comm.com,
 	jianmin.wang@motor-comm.com
-Subject: [RFC net-next  1/4] dt-bindings: net: Document Motorcomm YT8824 PHY package
-Date: Thu, 31 Dec 2026 17:10:47 +0800
-Message-Id: <20261231091050.539312-2-kyle.switch@motor-comm.com>
+Subject: [RFC net-next  2/4] net: phy: add genphy_c45_pma_test_mode() helper
+Date: Thu, 31 Dec 2026 17:10:48 +0800
+Message-Id: <20261231091050.539312-3-kyle.switch@motor-comm.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261231091050.539312-1-kyle.switch@motor-comm.com>
 References: <20261231091050.539312-1-kyle.switch@motor-comm.com>
@@ -70,166 +70,140 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-describing the Motorcomm YT8824, a PHY package containing four PHYs,
-built on top of ethernet-phy-package.yaml.
+Add an exported helper to program the 10GBASE-T PMA test mode control
+register (1.132). Bits 15:13 select Normal or Test Mode 1..7, and bits
+12:10 select the dual-tone pair used in Test Mode 4.
 
-The binding introduces a new vendor property, motorcomm,package-mode,
-to describe whether the package operates in internal or external mode.
-This is new DT ABI.
+The helper takes a single @test_mode argument into which the mode and
+frequency selectors are OR'ed, so both fields are written in one
+read-modify-write. Test Mode 4 requires a valid frequency selector;
+missing or reserved encodings (000, 011, 111) return -EINVAL. Other
+modes leave bits 12:10 unchanged.
 
-The binding also specifies that the package reg property gives the
-address of the shared top extended register block, which is different
-from the usual ethernet-phy-package.yaml convention where reg is the
-first member PHY's address.
+Add the pre-shifted MDIO_PMA_10GBT_TESTMODE_* and
+MDIO_PMA_10GBT_TESTFREQ_* defines to the uAPI header accordingly.
 
-In addition, add a new M: entry for Kyle Switch to the existing
-MOTORCOMM PHY DRIVER section in MAINTAINERS, and list the new binding
-in that section's F: entries. Note that this makes Kyle a maintainer
-of all existing Motorcomm PHY code (drivers/net/phy/motorcomm.c and
-motorcomm,yt8xxx.yaml), not only the new binding.
-
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
 ---
- .../bindings/net/motorcomm,yt8824.yaml        | 113 ++++++++++++++++++
- MAINTAINERS                                   |   2 +
- 2 files changed, 115 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+ drivers/net/phy/phy-c45.c | 54 +++++++++++++++++++++++++++++++++++++++
+ include/linux/phy.h       |  1 +
+ include/uapi/linux/mdio.h | 19 ++++++++++++++
+ 3 files changed, 74 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-new file mode 100644
-index 000000000000..688cc945b198
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-@@ -0,0 +1,113 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/motorcomm,yt8824.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: MotorComm YT8824 Ethernet PHY
-+
-+maintainers:
-+  - Kyle Switch <kyle.switch@motor-comm.com>
-+
-+description:
-+  Motorcomm YT8824 Ethernet PHY is a PHY package of 4 PHYs.
-+
-+$ref: ethernet-phy-package.yaml#
-+
-+properties:
-+  compatible:
-+    enum:
-+      - motorcomm,yt8824-package
-+
-+  reg:
-+    description:
-+      The absolute MDIO address of the YT8824 shared top extended
-+      register block.
-+      For internal mode, this is fixed at 9;
-+      For 10g-qxgmii mode, it is the base MDIO address of the four
-+      member PHYs plus 4, where base is typically 0x0.
-+      Note that this is NOT the reg of the first member PHY.
-+
-+  motorcomm,package-mode:
-+    description: |
-+      PHY package can be configured in 2 modes:
-+      - internal: YT8824 is embedded in the switch, using
-+        an internal interface to the MAC. The member PHYs are
-+        fixed at MDIO addresses 4..7 and the shared top
-+        extended register block is at address 9.
-+      - 10g-qxgmii: YT8824 is a standalone external PHY,
-+        connected via 10G QXGMII. The member PHYs start at
-+        the base MDIO address and the shared top extended
-+        register block is at base + 4.
-+    $ref: /schemas/types.yaml#/definitions/string
-+    enum: [ internal, 10g-qxgmii ]
-+
-+required:
-+  - compatible
-+  - reg
-+  - motorcomm,package-mode
-+
-+allOf:
-+  - if:
-+      properties:
-+        motorcomm,package-mode:
-+          const: internal
-+    then:
-+      properties:
-+        reg:
-+          const: 9
-+      patternProperties:
-+        "^ethernet-phy@[a-f0-9]+$":
-+          properties:
-+            reg:
-+              minimum: 4
-+              maximum: 7
-+
-+  - if:
-+      properties:
-+        motorcomm,package-mode:
-+          const: 10g-qxgmii
-+    then:
-+      properties:
-+        reg:
-+          minimum: 4
-+          maximum: 31
-+      patternProperties:
-+        "^ethernet-phy@[0-9a-f]+$":
-+          properties:
-+            reg:
-+              maximum: 30
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    mdio {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        ethernet-phy-package@9 {
-+            compatible = "motorcomm,yt8824-package";
-+            reg = <9>;
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+
-+            motorcomm,package-mode = "internal";
-+
-+            ethernet-phy@4 {
-+                reg = <4>;
-+            };
-+
-+            ethernet-phy@5 {
-+                reg = <5>;
-+            };
-+
-+            ethernet-phy@6 {
-+                reg = <6>;
-+            };
-+
-+            ethernet-phy@7 {
-+                reg = <7>;
-+            };
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 764482f6cd23..6c8ee91cbbc1 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -19016,8 +19016,10 @@ F:	drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
+diff --git a/drivers/net/phy/phy-c45.c b/drivers/net/phy/phy-c45.c
+index 828af4c4e9d4..0693ea343b8b 100644
+--- a/drivers/net/phy/phy-c45.c
++++ b/drivers/net/phy/phy-c45.c
+@@ -1444,6 +1444,60 @@ int genphy_c45_fast_retrain(struct phy_device *phydev, bool enable)
+ }
+ EXPORT_SYMBOL_GPL(genphy_c45_fast_retrain);
  
- MOTORCOMM PHY DRIVER
- M:	Frank <Frank.Sae@motor-comm.com>
-+M:	Kyle Switch <kyle.switch@motor-comm.com>
- L:	netdev@vger.kernel.org
- S:	Maintained
-+F:	Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
- F:	Documentation/devicetree/bindings/net/motorcomm,yt8xxx.yaml
- F:	drivers/net/phy/motorcomm.c
++/**
++ * genphy_c45_pma_test_mode - configure the 10GBASE-T PMA test mode
++ * @phydev: target phy_device struct
++ * @test_mode: test mode selector, optionally OR'ed with a transmitter
++ *             test frequency selector
++ *
++ * Program register 1.132. Bits 15:13 select Normal or one of Test Mode
++ * 1..7; bits 12:10 select the dual-tone pair transmitted in Test Mode 4.
++ *
++ * @test_mode must be one of the MDIO_PMA_10GBT_TESTMODE_* values. For
++ * modes other than Test Mode 4, bits 12:10 are left unchanged. Test
++ * Mode 4 requires a valid frequency selector to be OR'ed in, using one
++ * of MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_1..5; the reserved encodings
++ * 000, 011 and 111 are rejected.
++ *
++ * Return: 0 on success, -EINVAL for an invalid mode or frequency
++ * selector, or a negative error code on register access failure.
++ */
++int genphy_c45_pma_test_mode(struct phy_device *phydev, u16 test_mode)
++{
++	u16 mode = test_mode & MDIO_PMA_10GBT_TESTMODE_MASK;
++	u16 freq = test_mode & MDIO_PMA_10GBT_TESTFREQ_MASK;
++	u16 mask = MDIO_PMA_10GBT_TESTMODE_MASK;
++	u16 val;
++
++	/* Reject bits outside the two supported fields. */
++	if (test_mode & ~(MDIO_PMA_10GBT_TESTMODE_MASK |
++			  MDIO_PMA_10GBT_TESTFREQ_MASK))
++		return -EINVAL;
++
++	if (mode == MDIO_PMA_10GBT_TESTMODE_4) {
++		/* Validate that freq is a legal dual-tone encoding */
++		switch (freq) {
++		case MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_1:
++		case MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_2:
++		case MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_3:
++		case MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_4:
++		case MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_5:
++			mask |= MDIO_PMA_10GBT_TESTFREQ_MASK;
++			break;
++		default:
++			return -EINVAL;
++		}
++	} else if (freq) {
++		return -EINVAL;
++	}
++
++	val = mode | freq;
++
++	return phy_modify_mmd(phydev, MDIO_MMD_PMAPMD, MDIO_PMA_10GBT_TESTMODE,
++			      mask, val);
++}
++EXPORT_SYMBOL_GPL(genphy_c45_pma_test_mode);
++
+ /**
+  * genphy_c45_plca_get_cfg - get PLCA configuration from standard registers
+  * @phydev: target phy_device struct
+diff --git a/include/linux/phy.h b/include/linux/phy.h
+index f1b1ad1dd82f..7b401169ebe1 100644
+--- a/include/linux/phy.h
++++ b/include/linux/phy.h
+@@ -2368,6 +2368,7 @@ int genphy_c45_loopback(struct phy_device *phydev, bool enable, int speed);
+ int genphy_c45_pma_resume(struct phy_device *phydev);
+ int genphy_c45_pma_suspend(struct phy_device *phydev);
+ int genphy_c45_fast_retrain(struct phy_device *phydev, bool enable);
++int genphy_c45_pma_test_mode(struct phy_device *phydev, u16 test_mode);
+ int genphy_c45_plca_get_cfg(struct phy_device *phydev,
+ 			    struct phy_plca_cfg *plca_cfg);
+ int genphy_c45_plca_set_cfg(struct phy_device *phydev,
+diff --git a/include/uapi/linux/mdio.h b/include/uapi/linux/mdio.h
+index 2806f60ed105..eea7b2ed6217 100644
+--- a/include/uapi/linux/mdio.h
++++ b/include/uapi/linux/mdio.h
+@@ -63,6 +63,7 @@
+ /* Media-dependent registers. */
+ #define MDIO_PMA_10GBT_SWAPPOL	130	/* 10GBASE-T pair swap & polarity */
+ #define MDIO_PMA_10GBT_TXPWR	131	/* 10GBASE-T TX power control */
++#define MDIO_PMA_10GBT_TESTMODE 132 /* Test mode control */
+ #define MDIO_PMA_10GBT_SNR	133	/* 10GBASE-T SNR margin, lane A.
+ 					 * Lanes B-D are numbered 134-136. */
+ #define MDIO_PMA_10GBR_FSRT_CSR	147	/* 10GBASE-R fast retrain status and control */
+@@ -320,6 +321,24 @@
+ /* PMA 10GBASE-R Fast Retrain status and control register. */
+ #define MDIO_PMA_10GBR_FSRT_ENABLE	0x0001	/* Fast retrain enable */
+ 
++/* PMA 10GBASE-T test mode register */
++#define MDIO_PMA_10GBT_TESTMODE_MASK	0xE000	/* Test mode control */
++#define MDIO_PMA_10GBT_TESTMODE_NORMAL	0x0000	/* Normal */
++#define MDIO_PMA_10GBT_TESTMODE_1	0x2000	/* Test Mode 1 */
++#define MDIO_PMA_10GBT_TESTMODE_2	0x4000	/* Test Mode 2 */
++#define MDIO_PMA_10GBT_TESTMODE_3	0x6000	/* Test Mode 3 */
++#define MDIO_PMA_10GBT_TESTMODE_4	0x8000	/* Test Mode 4 */
++#define MDIO_PMA_10GBT_TESTMODE_5	0xA000	/* Test Mode 5 */
++#define MDIO_PMA_10GBT_TESTMODE_6	0xC000	/* Test Mode 6 */
++#define MDIO_PMA_10GBT_TESTMODE_7	0xE000	/* Test Mode 7 */
++/* PMA 10GBASE-T Transmitter test frequencies (valid in Test Mode 4) */
++#define MDIO_PMA_10GBT_TESTFREQ_MASK		0x1C00
++#define MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_1	0x0400	/* 001: 47 / 53   */
++#define MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_2	0x0800	/* 010: 101 / 103 */
++#define MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_3	0x1000	/* 100: 179 / 181 */
++#define MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_4	0x1400	/* 101: 277 / 281 */
++#define MDIO_PMA_10GBT_TESTFREQ_DUAL_TONE_5	0x1800	/* 110: 397 / 401 */
++
+ /* PCS 10GBASE-R/-T status register 1. */
+ #define MDIO_PCS_10GBRT_STAT1_BLKLK	0x0001	/* Block lock attained */
  
 -- 
 2.25.1
