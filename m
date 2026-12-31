@@ -1,51 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.47.186.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798701552;
-	b=q2y4a2kRUPKzPVDkPxg2Al2bew0QA3zvAdlagB9ERBDVmHp1WHfmDNplcyrxsq9YvZvv
-	 JTfpYgiCM922TlwvtTFMKftc9m7rbZW1cKsp3oT4lUjV5qkLzxRGpS7nCx1ZxDo1tGZ5d
-	 89Yse/U/Yf7sEKvR68rfzdQ3bj3NjLpBF3ii687wZR6lQdjZXRpi2yoPpIjZO2Z1djejC
-	 WxBKYK8auwjYmpygaCQOyYhmuJ4uts4JgqKO6ry9irADTf44Exj95Or6WvjpfVFzJKhJi
-	 yOLyw2mFjkTEdQa9XnLWFc7wLdCSOURC9y3TmTnrW5GqTj4VM1HruPAZSEMSSSqU4HQ==
+	t=1798702277;
+	b=Era7TscaR6Y6FTG8vEsRxVtfYc468RUUwILxsK8vWqMEqmY+/VwSkvLr6ycyOqwSygNF
+	 bGehMGzJ+2BfdF8LBeOIT0oPBGpzld823FcwpnmYyl6a2nhQK6/rFKwFOgk+/Vnt1YWkx
+	 ceDQ2qwLBR+rYwHl8wt4kkyLWdHwVLORNAN84U2Ln8kpoLA3xmMk6w9EDy6uFPCLL069+
+	 BESMaKdPPP+7IRBHG0WaSLbkvovnsdyHoaoePKmjTALkXhIo65Cf9NgBKgMLgf+VXxfwx
+	 OaPwUtAEezER9yPXmkafw0t4sagwRBGUK56/xMf8DHH8ZmMzoyXxNH9Z1d/BJAJ2/eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798701552;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=zdMNytPL4EBQ9sYeLfADQ2m1RMWQ0+Q7JjftH0X3b8o=;
-	b=xF4JnNcWGmXc3nNIu2HDCYtQzXvKkgWNGrBPMfZuNqSPWIJIWm/UeuCM8w+SN9RnLIep
-	 gV/TpWOS5KGrL8XD072gQGV0nK4RCiwUfEHf0oSOf+4QLrSScpDMemI+qKYlWK1oaEMsW
-	 zoZi9pHHkSx2tSzRcHeOQcGISO/RkELG8bEF99DsLCrwfQ1ARMUzinuK830gVaAG+sukW
-	 MOYsRVlfgGImfykntfl/vC+OPct5MeJHfr2Veh2wuUhIypfV8oatqEll98ZT8Ku2tUByw
-	 3jhTUTAUbwihlOQtWOV8gsff2TEv5xH7Xy0q0TDZ1Qnz3Doz1uBlECFLzqDn/Ht+l3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702277;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pL5UNhLh12IN5SaAjgzhjXcqQtSfW8H/WxtTeyN7Gaw=;
+	b=QRoNMD3rcrgmbhWpAFZ7R5zlF8Xk6qv7y/sLF5flNtl7EXQSfk6nQu01CuzocY0u3CbK
+	 eDvUX6O+Z8XifgPlabsaEcnInKLSaQ+6muVAMqHSwTpMRHj/++MxQLqPqRbv+n1NrEf2l
+	 152/wlfecMAzToEgARtrLCx7Z6Gv1QA7ab3aUBb8EY+yYCo82WB1lgZBBX1AZWwjXvEwf
+	 Wtu/Qt2XZweKd6PX0+QWi87qD4yKl/RpK9VWXnXjb6tD8ADHJPK7z2MFjBhttDGHeBm8o
+	 57peLx5Jr3q+jxy/FKSnpNOvk8+W+sMJIp08WgbcfSpelRCW+9PHLwY6VG+2fcmK5UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=krgm.moe;
-	spf=pass smtp.mailfrom=krgm.moe;
-	arc=none smtp.remote-ip=103.47.186.116
-Received: from krgm.moe (krgm.moe [103.47.186.116])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 008DB606A31F;
-	Thu, 31 Dec 2026 07:19:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 008DB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krgm.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krgm.moe
-Received: from yuno-loong.localnet (unknown [114.242.206.180])
-	by krgm.moe (Postfix) with ESMTPSA id 9E038818;
-	Thu, 31 Dec 2026 12:49:00 +0530 (IST)
-From: SignKirigami <prcups@krgm.moe>
-To: Dra <oss@bydra.dev>
-Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Taniya Das <taniya.das@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 2/4] clk: qcom: Add the Netrani global clock controller
-Date: Thu, 31 Dec 2026 15:17:35 +0800
-Message-ID: <PDcCgJmQT1ax11KuwxKjiQ@krgm.moe>
-In-Reply-To: <20261231021840.36523-1-oss@bydra.dev>
-References:
- <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe>
- <20261230-netrani-clock-v3-v4-2-d9c833c70099@krgm.moe>
- <20261231021840.36523-1-oss@bydra.dev>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3e2MweO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA15F606A31F;
+	Thu, 31 Dec 2026 07:31:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3e2MweO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 416F11F000DB;
+	Thu, 31 Dec 2026 07:31:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798702277;
+	bh=pL5UNhLh12IN5SaAjgzhjXcqQtSfW8H/WxtTeyN7Gaw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Q3e2MweO1OXAHrfHL8KN6jmhO3QHm6gDRktzfsPBtGxzjtB7/i4zQrS+Xx5c7xKWb
+	 Gz8fEFZhzYuFVHzTNzEUNMempBl9P90FWGllWXw0J+lQ/SZEWQ+8dZ8lXJCtnx+Hzl
+	 l62HqKt0iO2ZF+B5IMWpPke4IFt4d9dvtW9Ql6QY7i06eIu1gHO8xKvhhokcohfFzq
+	 Q/RMyKxVkwEbjd4bT8OQKX4eEGqGTGmJKsKgUe/lQMDpsiAiFGT2jfxkGpbdwivCZV
+	 lTQCB8AJbV1jdXJVO/SJnlbtrcSyGpAyN1fcs1+ts+CxpqvldMBcje2Hd3B2ZaAlQ2
+	 fg+aVapdqUvXg==
+Message-ID: <8371cc49-10fe-4376-832a-da9d1f8148a3@kernel.org>
+Date: Thu, 31 Dec 2026 08:31:08 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -55,72 +51,171 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 1/5] dt-bindings: perf: Describe IBM Power PMU
+To: Shivani Nittor <shivani@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
+Cc: devicetree@vger.kernel.org, mpe@ellerman.id.au, npiggin@gmail.com,
+ maddy@linux.ibm.com, chleroy@kernel.org, ritesh.list@gmail.com,
+ sshegde@linux.ibm.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linux-kernel@vger.kernel.org, atrajeev@linux.ibm.com
+References: <20261230091413.516195-1-shivani@linux.ibm.com>
+ <20261230091413.516195-2-shivani@linux.ibm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261230091413.516195-2-shivani@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 2026=E5=B9=B412=E6=9C=8831=E6=97=A5=E6=98=9F=E6=9C=9F=E5=9B=9B =E4=B8=AD=
-=E5=9B=BD=E6=A0=87=E5=87=86=E6=97=B6=E9=97=B4 10:18:38=EF=BC=8CDra wrote=EF=
-=BC=9A
-> Hi SignKirigami,
->=20
-> > +static struct gdsc gcc_pcie_0_gdsc =3D {
-> > +	.gdscr =3D 0x7b004,
->=20
-> Should this GDSC use .collapse_ctrl =3D 0x62128 and
-> .collapse_mask =3D BIT(0)?
->=20
-> Motorola's Parrot DT enables gcc_pcie_0_gdsc [1] with a separate
-> collapse vote at 0x162128, bit 0 [2]. The GCC base is 0x100000.
-> With VOTABLE alone, gdsc_update_collapse_bit() still updates
-> SW_COLLAPSE at 0x7b004.
->=20
-> Commit 7e77a3926529 ("clk: qcom: gcc-sm8550: use collapse-voting for
-> PCIe GDSCs") addressed a similar case where firmware could leave a
-> vote in place. I see gcc-sm4450.c also uses the GDSCR directly.
-> Do you know which register the firmware uses on Netrani?
->=20
-The Motorola Parrot DT configures gcc_pcie_0_gdsc with=20
-qcom,collapse-vote =3D <&gcc_apcs_gdsc_vote_ctrl 0>, which is GCC=20
-offset 0x62128 bit 0. I tested this on portov and observed that the
-GDSC only powers down when both GDSCR.SW_COLLAPSE (0x7b004 bit
-0) and the APCS vote (0x62128 bit 0) are set. With the APCS vote clear,
-toggling SW_COLLAPSE alone does not collapse the GDSC.
+On 30/12/2026 10:14, Shivani Nittor wrote:
+> Add a Device Tree binding to describe the Performance Monitoring
+> Unit (PMU) of IBM Power processors.
+> 
+> The binding defines the PMU properties required by the DTS-based
+> PowerPC perf driver to discover PMU capabilities, event encodings,
+> control register mappings and event scheduling constraints from
+> the device tree.
+> 
+> The binding describes the following:
+> 
+> - PMU identification properties, including compatible, pmu-name,
+>   pmu-version and ibm,nr-pmc.
+> 
+> - Programmable counter configuration, including counter count,
+>   width and base address.
+> 
+> - Control register definitions and their corresponding SPR
+>   numbers.
+> 
+> - Event code format fields and their mappings to MMCR registers,
+>   including per-counter field placement.
+> 
+> - PMU event descriptions with support for 32-bit and 64-bit
+>   event codes.
+> 
+> - Event scheduling constraints covering counter restrictions,
+>   sampling, threshold, cache, privilege and other PMU-specific
+>   capabilities.
+> 
+> This binding provides a standardized representation of Power
+> PMU hardware characteristics and enables the driver to obtain
+> PMU descriptions from the device tree rather than relying
+> entirely on hard-coded architecture-specific tables.
+> 
+> Signed-off-by: Shivani Nittor <shivani@linux.ibm.com>
+> ---
+>  .../bindings/perf/ibm,power-pmu.yaml          | 670 ++++++++++++++++++
+>  1 file changed, 670 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml b/Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml
+> new file mode 100644
+> index 000000000000..7159c1dc405f
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml
+> @@ -0,0 +1,670 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/perf/ibm,power-pmu.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: IBM Power CPU Performance Monitoring Unit
+> +
+> +maintainers:
+> +  - Madhavan Srinivasan <maddy@linux.ibm.com>
+> +
+> +description: |
+> +  Describes the CPU Performance Monitoring Unit (PMU) of an IBM Power
+> +  processor as data, so that the powerpc perf driver (pmu_dts) can build its
+> +  event list, event-encoding rules and scheduling constraints from the device
+> +  tree instead of from hard-coded tables.
+> +
+> +  The PMU node is the "pmu" child of a "pmus" container, so its path is
+> +  /pmus/pmu. The driver looks it up by this exact path, which is why the node
+> +  has no unit address and no "reg" property. The container is a pure grouping
+> +  node and is not covered by this schema.
+> +
+> +  Terminology used below:
+> +    - "event code" is the raw 64-bit value a user passes as config to perf.
+> +    - "control register" is one of the MMCR registers programmed from the
+> +      event code. The index of a control register (the "reg" of its
+> +      ctrl-reg@N node) is the index used by the driver for its per-register
+> +      values: 0 = MMCR0, 1 = MMCR1, 2 = MMCR2, 3 = MMCR3, 4 = MMCRA.
+> +    - "constraint" is a (mask, value) pair that the perf core uses to decide
+> +      whether a group of events can be scheduled on the counters together.
+> +
+> +  event-code-format describes how fields of the event code are copied into
+> +  control registers. A field is placed in one of two ways:
+> +    - at a fixed position, with ibm,target-fields = <first last>, or
+> +    - at a per-counter position, with ibm,target-field-base and
+> +      ibm,target-field-shift. The destination bit offset for counter N (1-based)
+> +      is ibm,target-field-base - N * ibm,target-field-shift.
+> +  Fields are programmed for counters 1 to 4 only. Counters 5 and 6 are
+> +  restricted to a single event each in constraints/pmc-constraints and are
+> +  not programmed through event-code-format.
+> +
+> +  Some properties specific to this binding carry the "ibm," vendor prefix.
+> +  Property names use hyphens.
+> +
+> +properties:
+> +  $nodename:
+> +    const: pmu
+> +
+> +  compatible:
+> +    const: ibm,power-pmu
+> +
+> +  status:
+> +    enum: [okay, disabled]
 
-I'll fold the following into the next revision:
+So you sent us pure slop.
 
-    .collapse_ctrl =3D 0x62128,
-    .collapse_mask =3D BIT(0),
-> On the two register questions from Sashiko, Parrot [3] has the same
-> asymmetry as v4. The SE5 dividers are at 0x2774c and 0x28744, and
-> the QSPI0 halt registers at 0x27744 and 0x28748.
->=20
-> Parrot also uses BRANCH_HALT for all five CLKREF_EN clocks, while
-> gcc-sm4450.c uses BRANCH_HALT_DELAY at the same offsets. Have you
-> observed bit 31 change on disable with v4 on portov?
->=20
-I did observe bit 31 change on disable with v4 on portov:
-gcc_pcie_0_clkref_en and gcc_ufs_pad_clkref_en both toggle bit 31
-1 -> 0 -> 1 across enable/disable and complete without warnings.
-gcc_eusb3_0_clkref_en was already enabled by the PHY and reads bit 31 as
-0. I left the active UFS/USB clkrefs untouched. I'll keep BRANCH_HALT
-for the CLKREF_EN clocks.
-> The static frequency rows selected by all 28 clock sources that use
-> tables match Parrot, as do all 27 reset mappings. I compared the
-> sources with help from Claude Code and Codex.
->=20
-> I haven't performed any hardware testing.
->=20
-> [1] https://github.com/MotorolaMobilityLLC/kernel-devicetree/blob/64a11ce=
-2c479de36e0fb0a4bc036cfd2780cd182/qcom/parrot.dtsi#L2693-L2699
-> [2] https://github.com/MotorolaMobilityLLC/kernel-devicetree/blob/64a11ce=
-2c479de36e0fb0a4bc036cfd2780cd182/qcom/diwali-gdsc.dtsi#L129-L149
-> [3] https://github.com/MotorolaMobilityLLC/kernel-msm/blob/b51ed36a9427c9=
-8d59eec120854b9c68611fdefe/drivers/clk/qcom/gcc-parrot.c
->=20
-> Thanks,
-> Dra
->=20
-Best Regards,
-SignKirigami
+NAK
+
+Please start from scratch from tutorials or DTS101 slides...
 
 
+Best regards,
+Krzysztof
