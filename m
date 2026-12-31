@@ -1,84 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798705385;
-	b=P/VyMgC/GzThCtMqNa3XKyBq9J9VqhX8eeQkHVzTJm+oxGIezugQlV4pGR9cHN1w2bw0
-	 VOdAaRN0hjEJtV10FGi5F2JR7oF9Hz9nj4qs/GTv0tnSpKIzef/2A2mViD7Gv3RjAV8wB
-	 5EjxSms7/UUzkYgPK/t7TMOatwFPTxeTUT26+HndpW5bJvRwnP+vlgq2JimJ47XUq70dF
-	 GWWYpvICGI1s20X44nnxwySEg9P9k1FMxzUiz3sFil97dmzzbxY2/MuBuOnbrtq4lMrIz
-	 rEvwphTcWDIOs8K3u6yAFASZSh2ByGED0ENA/WYR8YFO1edAlkX+AV4xaQJF7Rcw7DA==
+	t=1798705386;
+	b=c2bA/r6c7hPh2X7XHI/G30M64fJuheJxVBg5/jAML3hkPLQJalMtcU5cN8g2c3q/Ujqd
+	 EYfPJVb+/ehXzUcNUrRdSPPLHPYqV0bWT71V7Z0TiKfwUWsKpl86eclz2vBUPlAnrO8we
+	 oIzgvl1HdoszKocdRMxfl6RqV1djemrPsN4x92zf+C+YLZ7wrHrT+5XKOEkRWXMbvXPOQ
+	 B2W+8BajxK7JpDbC3jOQ/Ey8tTRD8pZYolQ3XEDQgiBYIPHjJC7P5Ll04SoV2ovsulNPe
+	 5TionlL/0C1VADBFZEXBSp1RsvbC64URSxCfzQ1IOIVYWomENVFB+K7Al/sIM5mfkYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705386;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=sgEwZkNQUzaMv9AbuLCENPInzN6HPnbOsD5IrXEAXXM=;
-	b=QLC1FoRqIQGZKhKTGh5rDZj/8Kk/K0d0rg4suGhQL3UCj/dHjygCOS2d94UCqUOtqM3L
-	 Ltbj62Jx0P2liBrYVhF6ogNcCSNELCOrTQQHDGy0ntFN7EYad/utteRvRkuwPPedoc3HR
-	 BR/SgVT7Q6j6b/GzFy90cTsSNt0+TtRd0A21rbFkdUdNTvibwq5fof5VNozg0k4ZvLXAZ
-	 UFwZZNFrI4fj4HEcgVgxBNJJj+xjWLpxNs+r+Hpv1gqfkK/KD2mwEm1aOrXxsQEOjJE/j
-	 kpi9Ic+ZV0uoAI3U8p7WvVdelKFdswc0fYtojbFI3EGEPza8+WU+omwm+W3YDD+cCTg==
+	bh=7M3te2aJofi6UksUqIJqobOxHcrsguylwFDgLgpprLc=;
+	b=rTvwX+kFGXGZMegu4YWNGp7d5mY+weKgAm5SwF9PgjEaFGWgYrdUfYvd4TZDD9CmwALH
+	 YoixDPR0JR6RKD2syxe5f+XkB7h8P5fiujHHz+zqcH1tASqkrTomr3dXyI/0rclR/Mco8
+	 U9pDTL9Tl0YlcTulpydLf9nFw3+5XUeOKSCy1EOLiIuIxgLlJ/Zy4Nv5KnJyv/Llkeq5n
+	 swFrEft70OSfO4L5pdp94yPMp/wJwauuAKiCe60GKmUmHTCEq+B1cX2E7/689BrSQ1uAM
+	 3LbrJBnYq1WIMAHT2/LYhJb/yoxdnxpGKhJDB/6k6airS+Hul6YEq1dxpaHgkX+2JZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nxp.com;
 	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=sWZtlcnR;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=fBAOQ10p;
 	arc=none smtp.remote-ip=92.121.32.54
 Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6198606A683;
-	Thu, 31 Dec 2026 08:23:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6198606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B02606A697;
+	Thu, 31 Dec 2026 08:23:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B02606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=sWZtlcnR
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=fBAOQ10p
 Received: from localhost (localhost [127.0.0.1])
-	by inva129.nxp.com (Postfix) with ESMTP id 220706000094;
-	Thu, 31 Dec 2026 09:23:03 +0100 (CET)
+	by inva129.nxp.com (Postfix) with ESMTP id 775AE600009A;
+	Thu, 31 Dec 2026 09:23:04 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
 Received: from inva129.nxp.com ([127.0.0.1])
  by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cf6d2dTe28tR; Thu, 31 Dec 2026 09:23:01 +0100 (CET)
+ id Bwx1sJxwKgHi; Thu, 31 Dec 2026 09:23:03 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva129.nxp.com (Postfix) with ESMTP id E17756000092;
-	Thu, 31 Dec 2026 09:23:00 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com E17756000092
+	by inva129.nxp.com (Postfix) with ESMTP id D4E17600008C;
+	Thu, 31 Dec 2026 09:23:02 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com D4E17600008C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1798705381;
-	bh=sgEwZkNQUzaMv9AbuLCENPInzN6HPnbOsD5IrXEAXXM=;
+	s=nselector2; t=1798705383;
+	bh=7M3te2aJofi6UksUqIJqobOxHcrsguylwFDgLgpprLc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=sWZtlcnRvbAExd9MstHaKRxnKHI09uAWweg0KTMM4I7KLtxCH7vD1Lnv5/RIutaQ0
-	 4Xes+93PmT59ur6sh9EoJO/n4Qek+4CKZ4romF72djfJHEpnVuKCJB4cpEEGNvQ3bk
-	 zCU4aHPK/L3RZ5Zv7kDj2+zXqTaWnR3txzFIgs28D8/yYz7DE0csVq3VzEdsUSiHMw
-	 2dcM57CuV/IxKiJvEyqURrtZD98slpYcdhBsoqULSrTR3SkW8+Irzuve9XgUCOqZk9
-	 wEEdbybqb2B4d+uGu+DMi/dy9Hppix/45/CwqcC6sH7hOeX8Io1Mep0e9aymaQSvUq
-	 x1DMA6UXmI3Cw==
+	b=fBAOQ10pHtXdWBdP+iTq6HYE8pqvpilpzPpMBED4hJNxHfXDpMCl6ib1sYHeBZL7H
+	 Zf81M4fSq7EvJHj26rMgvP1ojOVq/CSexSoDXIKerHbr1z8GzoSkiANkM0Wd/CKnMH
+	 amwxZia+gOf4Hoo0sS8PvQ7i+6YFGRsoyIHCJlYSpqlTWgQkAqES6nZ6YF5yuQk2Xl
+	 0soZ3zYViIhLAeR45Z+XkPjLAoI23ck531KS50Ola93KiZy0jcuDaiSclXgeqAKyxZ
+	 ZEkUi2wb8e6g9poqeUwsoUJ7lc+TzkvBrSgn6UeadLM/YYKllgO3kLy+bjPlFWvlpL
+	 19igDsapC5nZQ==
 Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 8D1A118000B5;
-	Thu, 31 Dec 2026 16:22:57 +0800 (+08)
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 2204A18000B3;
+	Thu, 31 Dec 2026 16:22:59 +0800 (+08)
 From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-To: linux-kernel@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	alexandre.belloni@bootlin.com,
-	krzk+dt@kernel.org,
+To: andi.shyti@kernel.org,
 	robh@kernel.org,
+	krzk+dt@kernel.org,
 	conor+dt@kernel.org,
-	linux@roeck-us.net,
-	wim@linux-watchdog.org
+	peda@lysator.liu.se,
+	linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
 Cc: vikash.bansal@nxp.com,
 	priyanka.jain@nxp.com,
-	lakshay.piplani@nxp.com,
 	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Subject: [PATCH v10 2/4] rtc: pcf8525: Add NXP PCF8525 RTC driver
-Date: Thu, 31 Dec 2026 13:52:45 +0530
-Message-Id: <20261231082247.1969688-3-shivprakash.gupta@nxp.com>
+Subject: [PATCH v6 2/2] i2c: mux: Add NXP PCA9641 I2C bus master arbiter driver
+Date: Thu, 31 Dec 2026 13:52:53 +0530
+Message-Id: <20261231082253.1969712-3-shivprakash.gupta@nxp.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261231082247.1969688-1-shivprakash.gupta@nxp.com>
-References: <20261231082247.1969688-1-shivprakash.gupta@nxp.com>
+In-Reply-To: <20261231082253.1969712-1-shivprakash.gupta@nxp.com>
+References: <20261231082253.1969712-1-shivprakash.gupta@nxp.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,1322 +86,674 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Support the PCF8525 calendar, alarm, backup switching and aging
-adjustment. Serialize chip access during OTP refresh, retry clock
-restart and reject stopped or potentially incomplete calendars.
+Add a driver for the NXP PCA9641 2-to-1 I2C bus master arbiter.
 
-Expose the first external event and last calendar write through
-timestamp0 and last_set_time. Share the RTC core start-year mapping
-so the driver does not have to inspect private RTC offset fields.
+The PCA9641 allows two upstream I2C masters to share a single downstream
+slave bus using a lock/grant protocol: a master asserts LOCK_REQ, waits
+for LOCK_GRANT, sets BUS_CONNECT to close the switch, performs
+transactions, then clears LOCK_REQ to release the bus.
 
-Compare distances from the mapped start to avoid treating a negative
-upper bound as a large unsigned value for intervals ending before
-1970. Use the same conversion for calendar and captured timestamps.
+The driver supports interrupt-assisted arbitration when INT0/INT1 is
+connected to a GPIO. The interrupt is requested as an exclusive threaded
+oneshot IRQ, and the grant source is unmasked in select_chan() only when
+the bus is not granted immediately. The IRQ thread only wakes the waiter,
+which always re-reads LOCK_GRANT; a level-triggered line stays masked
+until the grant source is masked. Polling mode is used when no usable
+interrupt is configured.
 
-Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+The VDD supply is enabled and the optional shared RESET line is
+deasserted before the arbiter is accessed. Ownership is released on
+removal and shutdown.
+
 Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
 ---
- .../ABI/testing/sysfs-class-rtc-pcf8525       |   19 +
- MAINTAINERS                                   |    2 +
- drivers/rtc/Kconfig                           |   12 +
- drivers/rtc/Makefile                          |    1 +
- drivers/rtc/interface.c                       |   41 +-
- drivers/rtc/rtc-pcf8525.c                     | 1138 +++++++++++++++++
- include/linux/rtc.h                           |    1 +
- 7 files changed, 1201 insertions(+), 13 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-class-rtc-pcf8525
- create mode 100644 drivers/rtc/rtc-pcf8525.c
+ MAINTAINERS                         |   1 +
+ drivers/i2c/muxes/Kconfig           |  15 +
+ drivers/i2c/muxes/Makefile          |   1 +
+ drivers/i2c/muxes/i2c-mux-pca9641.c | 584 ++++++++++++++++++++++++++++
+ 4 files changed, 601 insertions(+)
+ create mode 100644 drivers/i2c/muxes/i2c-mux-pca9641.c
 
-diff --git a/Documentation/ABI/testing/sysfs-class-rtc-pcf8525 b/Documentation/ABI/testing/sysfs-class-rtc-pcf8525
-new file mode 100644
-index 000000000000..6e6c567df9f2
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-class-rtc-pcf8525
-@@ -0,0 +1,19 @@
-+What:		/sys/class/rtc/rtcX/timestamp0
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	linux-rtc@vger.kernel.org
-+Description:
-+		(RW) Time of the first event on the TS input since the last
-+		clear, in seconds since the epoch. Empty if no event was
-+		captured. Writing any value clears it.
-+
-+What:		/sys/class/rtc/rtcX/last_set_time
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	linux-rtc@vger.kernel.org
-+Description:
-+		(RO) Time of the last calendar write, in seconds since the
-+		epoch. Empty if none was recorded.
-+		A failed calendar transfer can leave a partial date. Reads
-+		return EIO until a successful calendar write during this
-+		driver instance.
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 276440289d84..391e9e645090 100644
+index 58a872444701..1e83dc5bebed 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -20311,7 +20311,9 @@ M:	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
- M:	Lakshay Piplani <lakshay.piplani@nxp.com>
- L:	linux-rtc@vger.kernel.org
+@@ -20567,6 +20567,7 @@ M:	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+ L:	linux-i2c@vger.kernel.org
  S:	Maintained
-+F:	Documentation/ABI/testing/sysfs-class-rtc-pcf8525
- F:	Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
-+F:	drivers/rtc/rtc-pcf8525.c
+ F:	Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml
++F:	drivers/i2c/muxes/i2c-mux-pca9641.c
  
  NXP PF5300/PF5301/PF5302 PMIC REGULATOR DEVICE DRIVER
  M:	Woodrow Douglass <wdouglass@carnegierobotics.com>
-diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 73ec9230edfd..848bcde41f2a 100644
---- a/drivers/rtc/Kconfig
-+++ b/drivers/rtc/Kconfig
-@@ -523,6 +523,18 @@ config RTC_DRV_PCF8523
- 	  This driver can also be built as a module. If so, the module
- 	  will be called rtc-pcf8523.
+diff --git a/drivers/i2c/muxes/Kconfig b/drivers/i2c/muxes/Kconfig
+index 6d2f66810cdc..57d2ae8b30f7 100644
+--- a/drivers/i2c/muxes/Kconfig
++++ b/drivers/i2c/muxes/Kconfig
+@@ -64,6 +64,21 @@ config I2C_MUX_PCA9541
+ 	  This driver can also be built as a module.  If so, the module
+ 	  will be called i2c-mux-pca9541.
  
-+config RTC_DRV_PCF8525
-+	tristate "NXP PCF8525"
-+	select REGMAP_I2C
++config I2C_MUX_PCA9641
++	tristate "NXP PCA9641 I2C Master Arbiter"
 +	help
-+	  If you say yes here you get support for the NXP PCF8525 RTC chip.
-+	  The PCF8525 is an I2C real-time clock with alarm, external timestamp
-+	  capture and recording of the last calendar write, crystal aging offset
-+	  correction, and backup power switchover.
++	  If you say yes here you get support for the NXP PCA9641
++	  2-to-1 I2C bus master arbiter.
 +
-+	  This driver can also be built as a module. If so, the module
-+	  will be called rtc-pcf8525.
++	  The PCA9641 arbitrates between two upstream I2C masters competing
++	  for a single downstream slave bus using a lock/grant ownership
++	  model. The driver waits for ownership by polling or, when an
++	  interrupt line is described and usable, by using the INT0/INT1
++	  output. Atomic I2C transfers are not supported.
 +
- config RTC_DRV_PCF85363
- 	tristate "NXP PCF85363"
- 	select REGMAP_I2C
-diff --git a/drivers/rtc/Makefile b/drivers/rtc/Makefile
-index 46f1a0fc2416..08e0d36d7cb9 100644
---- a/drivers/rtc/Makefile
-+++ b/drivers/rtc/Makefile
-@@ -132,6 +132,7 @@ obj-$(CONFIG_RTC_DRV_PCF2123)	+= rtc-pcf2123.o
- obj-$(CONFIG_RTC_DRV_PCF2127)	+= rtc-pcf2127.o
- obj-$(CONFIG_RTC_DRV_PCF85063)	+= rtc-pcf85063.o
- obj-$(CONFIG_RTC_DRV_PCF8523)	+= rtc-pcf8523.o
-+obj-$(CONFIG_RTC_DRV_PCF8525)	+= rtc-pcf8525.o
- obj-$(CONFIG_RTC_DRV_PCF85363)	+= rtc-pcf85363.o
- obj-$(CONFIG_RTC_DRV_PCF8563)	+= rtc-pcf8563.o
- obj-$(CONFIG_RTC_DRV_PCF8583)	+= rtc-pcf8583.o
-diff --git a/drivers/rtc/interface.c b/drivers/rtc/interface.c
-index 96626f8068f9..f0291ad70ca1 100644
---- a/drivers/rtc/interface.c
-+++ b/drivers/rtc/interface.c
-@@ -20,27 +20,42 @@
- static int rtc_timer_enqueue(struct rtc_device *rtc, struct rtc_timer *timer);
- static void rtc_timer_remove(struct rtc_device *rtc, struct rtc_timer *timer);
- 
--static void rtc_add_offset(struct rtc_device *rtc, struct rtc_time *tm)
-+/**
-+ * rtc_time64_add_offset - Map a hardware timestamp into the RTC's date range
-+ * @rtc: Registered RTC device
-+ * @secs: Timestamp in the original hardware range
-+ *
-+ * Return: Seconds since the epoch after applying the start-year mapping.
-+ */
-+time64_t rtc_time64_add_offset(struct rtc_device *rtc, time64_t secs)
- {
--	time64_t secs;
--
- 	if (!rtc->offset_secs)
--		return;
--
--	secs = rtc_tm_to_time64(tm);
-+		return secs;
- 
- 	/*
--	 * Since the reading time values from RTC device are always in the RTC
--	 * original valid range, but we need to skip the overlapped region
--	 * between expanded range and original range, which is no need to add
--	 * the offset.
-+	 * Leave overlapping dates unchanged. Compare non-negative distances
-+	 * to avoid promoting a negative range endpoint to an unsigned time.
- 	 */
- 	if ((rtc->start_secs > rtc->range_min && secs >= rtc->start_secs) ||
--	    (rtc->start_secs < rtc->range_min &&
--	     secs <= (rtc->start_secs + rtc->range_max - rtc->range_min)))
-+	    (rtc->start_secs < rtc->range_min && secs >= rtc->start_secs &&
-+	     (timeu64_t)secs - rtc->start_secs <= rtc->range_max - rtc->range_min))
-+		return secs;
++	  This driver can also be built as a module.  If so, the module
++	  will be called i2c-mux-pca9641.
 +
-+	return secs + rtc->offset_secs;
-+}
-+EXPORT_SYMBOL_GPL(rtc_time64_add_offset);
-+
-+static void rtc_add_offset(struct rtc_device *rtc, struct rtc_time *tm)
-+{
-+	time64_t secs, adjusted;
-+
-+	if (!rtc->offset_secs)
- 		return;
- 
--	rtc_time64_to_tm(secs + rtc->offset_secs, tm);
-+	secs = rtc_tm_to_time64(tm);
-+	adjusted = rtc_time64_add_offset(rtc, secs);
-+	if (adjusted != secs)
-+		rtc_time64_to_tm(adjusted, tm);
- }
- 
- static void rtc_subtract_offset(struct rtc_device *rtc, struct rtc_time *tm)
-diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
+ config I2C_MUX_PCA954x
+ 	tristate "NXP PCA954x/PCA984x and Maxim MAX735x/MAX736x I2C Mux/switches"
+ 	depends on GPIOLIB || COMPILE_TEST
+diff --git a/drivers/i2c/muxes/Makefile b/drivers/i2c/muxes/Makefile
+index 4b24f49515a7..a50df4013224 100644
+--- a/drivers/i2c/muxes/Makefile
++++ b/drivers/i2c/muxes/Makefile
+@@ -12,6 +12,7 @@ obj-$(CONFIG_I2C_MUX_LTC4306)	+= i2c-mux-ltc4306.o
+ obj-$(CONFIG_I2C_MUX_MLXCPLD)	+= i2c-mux-mlxcpld.o
+ obj-$(CONFIG_I2C_MUX_MULE)	+= i2c-mux-mule.o
+ obj-$(CONFIG_I2C_MUX_PCA9541)	+= i2c-mux-pca9541.o
++obj-$(CONFIG_I2C_MUX_PCA9641)	+= i2c-mux-pca9641.o
+ obj-$(CONFIG_I2C_MUX_PCA954x)	+= i2c-mux-pca954x.o
+ obj-$(CONFIG_I2C_MUX_PINCTRL)	+= i2c-mux-pinctrl.o
+ obj-$(CONFIG_I2C_MUX_REG)	+= i2c-mux-reg.o
+diff --git a/drivers/i2c/muxes/i2c-mux-pca9641.c b/drivers/i2c/muxes/i2c-mux-pca9641.c
 new file mode 100644
-index 000000000000..1123a13f40ff
+index 000000000000..446269a35c21
 --- /dev/null
-+++ b/drivers/rtc/rtc-pcf8525.c
-@@ -0,0 +1,1138 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* NXP PCF8525 RTC driver */
-+/* Datasheet: https://www.nxp.com/docs/en/data-sheet/PCF8525.pdf */
++++ b/drivers/i2c/muxes/i2c-mux-pca9641.c
+@@ -0,0 +1,584 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * I2C bus master arbiter driver for the NXP PCA9641
++ *
++ * Copyright (C) 2026 Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
++ * Based on i2c-mux-pca9541.c by Guenter Roeck <linux@roeck-us.net>
++ *
++ * Datasheet: https://www.nxp.com/docs/en/data-sheet/PCA9641.pdf
++ */
 +
-+#include <linux/bcd.h>
-+#include <linux/bitfield.h>
++#include <linux/atomic.h>
 +#include <linux/bitops.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
 +#include <linux/delay.h>
 +#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/errno.h>
++#include <linux/gpio/consumer.h>
 +#include <linux/i2c.h>
++#include <linux/i2c-mux.h>
 +#include <linux/interrupt.h>
-+#include <linux/limits.h>
-+#include <linux/lockdep.h>
-+#include <linux/math.h>
++#include <linux/irq.h>
++#include <linux/jiffies.h>
++#include <linux/ktime.h>
 +#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/pm_wakeirq.h>
-+#include <linux/pm_wakeup.h>
-+#include <linux/property.h>
-+#include <linux/regmap.h>
-+#include <linux/rtc.h>
-+#include <linux/sysfs.h>
-+#include <linux/types.h>
-+#include <linux/uaccess.h>
++#include <linux/preempt.h>
++#include <linux/regulator/consumer.h>
++#include <linux/wait.h>
++#include <linux/workqueue.h>
 +
-+#define PCF8525_REG_CTRL1		0x00
-+#define PCF8525_REG_CTRL2		0x01
-+#define PCF8525_REG_CTRL3		0x02
-+#define PCF8525_REG_CTRL4		0x03
-+#define PCF8525_REG_CTRL5		0x04
-+#define PCF8525_REG_RESET		0x05
++#define PCA9641_ID		0x00
++#define PCA9641_CONTR		0x01
++#define PCA9641_RT		0x03
++#define PCA9641_INT_STATUS	0x04
++#define PCA9641_INT_MSK		0x05
 +
-+#define PCF8525_REG_100THS		0x06
-+#define PCF8525_REG_SECONDS		0x07
++#define PCA9641_CTL_LOCK_REQ	BIT(0)
++#define PCA9641_CTL_LOCK_GRANT	BIT(1)
++#define PCA9641_CTL_BUS_CONNECT	BIT(2)
 +
-+#define PCF8525_REG_ALM_SEC		0x0E
++#define PCA9641_INTS_BUS_LOST	BIT(1)
++#define PCA9641_INTS_LOCK_GRANT	BIT(2)
++#define PCA9641_INTS_ARB	(PCA9641_INTS_BUS_LOST | PCA9641_INTS_LOCK_GRANT)
++#define PCA9641_MSK_ALL		GENMASK(6, 0)
++#define PCA9641_MSK_GRANT_ONLY	(PCA9641_MSK_ALL & ~PCA9641_INTS_LOCK_GRANT)
 +
-+#define PCF8525_REG_CLKOUT		0x15
++#define PCA9641_ID_MAGIC	0x38
++#define PCA9641_POLL_US		1000
++#define PCA9641_IRQ_CHECK_MS	50
++#define PCA9641_RECOVERY_MIN_MS	100
++#define PCA9641_RECOVERY_MAX_MS	30000
 +
-+#define PCF8525_REG_TS_CTL1		0x16
-+#define PCF8525_REG_TS1_SEC		0x17
-+#define PCF8525_REG_TS2_SEC		0x1E
-+
-+#define PCF8525_REG_AGING_OFFSET_HI	0x26
-+
-+#define PCF8525_REG_INTA_MASK1		0x28
-+#define PCF8525_REG_INTA_MASK2		0x29
-+
-+#define PCF8525_REG_TEMP		0x2E
-+
-+#define PCF8525_CTRL1_STOP		BIT(5)
-+#define PCF8525_CTRL1_12_24		BIT(2)
-+
-+#define PCF8525_CTRL2_MSF		BIT(7)
-+#define PCF8525_CTRL2_WDTF		BIT(5)
-+#define PCF8525_CTRL2_AF		BIT(4)
-+#define PCF8525_CTRL2_AIE		BIT(1)
-+#define PCF8525_CTRL2_W0C_FLAGS		(PCF8525_CTRL2_MSF | \
-+					 PCF8525_CTRL2_WDTF | \
-+					 PCF8525_CTRL2_AF)
-+
-+#define PCF8525_CTRL3_PWRMNG_MASK	GENMASK(6, 5)
-+#define PCF8525_CTRL3_BF		BIT(3)
-+
-+#define PCF8525_PWRMNG_STANDARD		0
-+#define PCF8525_PWRMNG_DIRECT		1
-+#define PCF8525_PWRMNG_DISABLED		2
-+
-+#define PCF8525_CTRL4_TSF		BIT(7)
-+
-+#define PCF8525_CTRL5_TSIE		BIT(7)
-+#define PCF8525_CTRL5_XTL_TYP		BIT(0)
-+
-+#define PCF8525_CLKOUT_OTPR		BIT(4)
-+
-+#define PCF8525_TS_CTL1_TSM		BIT(7)
-+#define PCF8525_TS_CTL1_TSOFF		BIT(6)
-+
-+#define PCF8525_SC_OSF			BIT(7)
-+#define PCF8525_MN_VLF			BIT(7)
-+
-+#define PCF8525_ALM_AE			BIT(7)
-+#define PCF8525_ALM_AE_YEAR		BIT(7)
-+#define PCF8525_ALM_AE_MONTH		BIT(6)
-+
-+#define PCF8525_RESET_CPR_CMD		0xA4
-+
-+/* A set bit in the INTx_MASKy registers masks the interrupt source. */
-+#define PCF8525_MASK1_AIE		BIT(2)
-+#define PCF8525_MASK1_ALL		GENMASK(5, 0)
-+#define PCF8525_MASK2_TSIE		BIT(3)
-+
-+#define PCF8525_AGING_STEP_NUM		298L
-+#define PCF8525_AGING_STEP_DEN		10L
-+
-+#define PCF8525_IRQ_MAX_PASSES		16
-+#define PCF8525_CAL_READ_LEN		7
-+#define PCF8525_CAL_WRITE_LEN		8
-+#define PCF8525_OTP_REFRESH_MS		100
-+
-+struct pcf8525 {
-+	struct rtc_device *rtc;
-+	struct regmap *regmap;
-+	struct mutex io_lock;	/* serializes chip I/O and the TS1 cache */
-+	time64_t ts;
-+	bool ts_valid;
-+	bool irq_enabled;
-+	bool irq_reporting;
-+	bool otp_pending;
-+	bool calendar_uncertain;
-+	int irq_inta;
++enum pca9641_irq_state {
++	PCA9641_POLL,
++	PCA9641_IDLE,
++	PCA9641_ARMED,
++	PCA9641_FIRED,
++	PCA9641_LATE,
 +};
 +
-+static const struct regmap_config pcf8525_regmap_cfg = {
-+	.reg_bits = 8,
-+	.val_bits = 8,
-+	.max_register = PCF8525_REG_TEMP,
-+	.disable_locking = true,
++struct pca9641 {
++	struct i2c_client *client;
++	wait_queue_head_t wait;
++	struct delayed_work recovery_work;
++	atomic_t irq_state;
++	unsigned int recovery_ms;
++	bool irq_level;
++	bool irq_requested;
++	bool stopping;
++	bool selected;
++	bool release_pending;
++	bool irq_cleanup_pending;
 +};
 +
-+/* Write 1 to preserve W0C flags outside the requested mask. */
-+static int pcf8525_update_ctrl2(struct pcf8525 *pcf8525, unsigned int mask,
-+				unsigned int val)
++/* The mux core holds the parent adapter lock around select and deselect. */
++static int pca9641_reg_write(struct i2c_client *client, u8 reg, u8 val)
 +{
-+	lockdep_assert_held(&pcf8525->io_lock);
++	union i2c_smbus_data data = { .byte = val };
 +
-+	return regmap_update_bits(pcf8525->regmap, PCF8525_REG_CTRL2,
-+				  mask | PCF8525_CTRL2_W0C_FLAGS,
-+				  val | (PCF8525_CTRL2_W0C_FLAGS & ~mask));
++	return __i2c_smbus_xfer(client->adapter, client->addr, client->flags,
++				I2C_SMBUS_WRITE, reg, I2C_SMBUS_BYTE_DATA,
++				&data);
 +}
 +
-+static int pcf8525_configure_crystal(struct device *dev,
-+				     struct pcf8525 *pcf8525)
++static int pca9641_reg_read(struct i2c_client *client, u8 reg)
 +{
-+	u32 val;
-+
-+	lockdep_assert_held(&pcf8525->io_lock);
-+
-+	if (device_property_read_u32(dev, "nxp,xtal-type", &val)) {
-+		val = 1;
-+	} else if (val != 1 && val != 2) {
-+		dev_warn(dev, "unsupported nxp,xtal-type %u, using 1\n", val);
-+		val = 1;
-+	}
-+
-+	return regmap_assign_bits(pcf8525->regmap, PCF8525_REG_CTRL5,
-+				  PCF8525_CTRL5_XTL_TYP, val == 2);
-+}
-+
-+static int pcf8525_otp_refresh(struct pcf8525 *pcf8525)
-+{
-+	unsigned int val;
++	union i2c_smbus_data data;
 +	int ret;
 +
-+	lockdep_assert_held(&pcf8525->io_lock);
-+
-+	ret = regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CLKOUT,
-+				PCF8525_CLKOUT_OTPR);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_set_bits(pcf8525->regmap, PCF8525_REG_CLKOUT,
-+			      PCF8525_CLKOUT_OTPR);
-+	msleep(PCF8525_OTP_REFRESH_MS);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read(pcf8525->regmap, PCF8525_REG_CLKOUT, &val);
-+	if (ret)
-+		return ret;
-+
-+	if (!(val & PCF8525_CLKOUT_OTPR))
-+		return -ETIMEDOUT;
-+
-+	return 0;
++	ret = __i2c_smbus_xfer(client->adapter, client->addr, client->flags,
++			       I2C_SMBUS_READ, reg, I2C_SMBUS_BYTE_DATA,
++			       &data);
++	return ret ?: data.byte;
 +}
 +
-+static int pcf8525_rtc_read_offset(struct device *dev, long *offset)
++/* No atomic transfers: the arbiter can wait for an external master. */
++static bool pca9641_cannot_sleep(void)
 +{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+	u8 buf[2];
-+	s16 raw;
++	return irqs_disabled() ||
++	       (IS_ENABLED(CONFIG_PREEMPT_COUNT) && !preemptible());
++}
++
++/* Retain failure state because the mux core may discard deselect errors. */
++static int pca9641_release_bus(struct pca9641 *data, bool retry)
++{
++	struct i2c_client *client = data->client;
 +	int ret;
 +
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	ret = regmap_bulk_read(pcf8525->regmap, PCF8525_REG_AGING_OFFSET_HI,
-+			       buf, sizeof(buf));
++	ret = pca9641_reg_write(client, PCA9641_CONTR, 0);
++	if (ret && retry)
++		ret = pca9641_reg_write(client, PCA9641_CONTR, 0);
++	data->release_pending = !!ret;
 +	if (ret)
-+		return ret;
-+
-+	raw = (s16)((buf[0] << 8) | buf[1]);
-+	*offset = DIV_ROUND_CLOSEST((long)raw * PCF8525_AGING_STEP_NUM,
-+				    PCF8525_AGING_STEP_DEN);
-+
-+	return 0;
-+}
-+
-+static int pcf8525_rtc_set_offset(struct device *dev, long offset)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+	long min_ppb, max_ppb, raw;
-+	u8 buf[2];
-+
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	min_ppb = DIV_ROUND_CLOSEST(S16_MIN * PCF8525_AGING_STEP_NUM,
-+				    PCF8525_AGING_STEP_DEN);
-+	max_ppb = DIV_ROUND_CLOSEST(S16_MAX * PCF8525_AGING_STEP_NUM,
-+				    PCF8525_AGING_STEP_DEN);
-+	if (offset < min_ppb || offset > max_ppb)
-+		return -ERANGE;
-+
-+	raw = DIV_ROUND_CLOSEST(offset * PCF8525_AGING_STEP_DEN,
-+				PCF8525_AGING_STEP_NUM);
-+	if (raw < S16_MIN || raw > S16_MAX)
-+		return -ERANGE;
-+
-+	buf[0] = (raw >> 8) & 0xff;
-+	buf[1] = raw & 0xff;
-+
-+	/* The new correction takes effect once the low byte is written. */
-+	return regmap_bulk_write(pcf8525->regmap, PCF8525_REG_AGING_OFFSET_HI,
-+				 buf, sizeof(buf));
-+}
-+
-+static int pcf8525_decode_time(const u8 *buf, bool calendar, struct rtc_time *tm)
-+{
-+	u8 month = buf[calendar ? 5 : 4] & 0x1f;
-+	u8 year = buf[calendar ? 6 : 5];
-+	u8 hour = buf[2] & 0x3f;
-+	u8 sec = buf[0] & 0x7f;
-+	u8 min = buf[1] & 0x7f;
-+	u8 day = buf[3] & 0x3f;
-+
-+	if (!bcd_is_valid(sec) || !bcd_is_valid(min) || !bcd_is_valid(hour) ||
-+	    !bcd_is_valid(day) || !bcd_is_valid(month) || !bcd_is_valid(year))
-+		return -EINVAL;
-+
-+	tm->tm_sec = bcd2bin(sec);
-+	tm->tm_min = bcd2bin(min);
-+	tm->tm_hour = bcd2bin(hour);
-+	tm->tm_mday = bcd2bin(day);
-+	if (calendar)
-+		tm->tm_wday = buf[4] & 0x07;
-+	tm->tm_mon = bcd2bin(month) - 1;
-+	tm->tm_year = bcd2bin(year) + 100;
-+
-+	return rtc_valid_tm(tm);
-+}
-+
-+static int pcf8525_read_calendar(struct pcf8525 *pcf8525, u8 *buf,
-+				 unsigned int *flags)
-+{
-+	unsigned int ctrl1;
-+	int ret;
-+
-+	lockdep_assert_held(&pcf8525->io_lock);
-+
-+	ret = regmap_read(pcf8525->regmap, PCF8525_REG_CTRL1, &ctrl1);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_bulk_read(pcf8525->regmap, PCF8525_REG_SECONDS, buf,
-+			       PCF8525_CAL_READ_LEN);
-+	if (ret)
-+		return ret;
-+
-+	*flags = 0;
-+	if (pcf8525->calendar_uncertain || (ctrl1 & PCF8525_CTRL1_STOP) ||
-+	    (buf[0] & PCF8525_SC_OSF))
-+		*flags |= RTC_VL_DATA_INVALID;
-+	if (buf[1] & PCF8525_MN_VLF)
-+		*flags |= RTC_VL_ACCURACY_LOW;
-+
-+	return 0;
-+}
-+
-+static int pcf8525_read_time(struct device *dev, struct rtc_time *tm)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+	u8 buf[PCF8525_CAL_READ_LEN];
-+	unsigned int flags;
-+	int ret;
-+
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	ret = pcf8525_read_calendar(pcf8525, buf, &flags);
-+	if (ret)
-+		return ret;
-+	if (flags & RTC_VL_DATA_INVALID)
-+		return -EINVAL;
-+
-+	if (flags & RTC_VL_ACCURACY_LOW)
-+		dev_warn_ratelimited(dev, "VLF set: clock integrity not guaranteed\n");
-+
-+	ret = pcf8525_decode_time(buf, true, tm);
-+	if (!ret && tm->tm_wday == 7)
-+		rtc_time64_to_tm(rtc_tm_to_time64(tm), tm);
-+
++		dev_err_ratelimited(&client->dev,
++				    "Failed to release bus: %d\n", ret);
 +	return ret;
 +}
 +
-+static int pcf8525_restart_clock(struct device *dev, struct pcf8525 *pcf8525)
++static int pca9641_mask_irqs(struct pca9641 *data)
 +{
++	struct i2c_client *client = data->client;
 +	int ret;
 +
-+	lockdep_assert_held(&pcf8525->io_lock);
-+
-+	ret = regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL1,
-+				PCF8525_CTRL1_STOP);
-+	if (ret)
-+		ret = regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL1,
-+					PCF8525_CTRL1_STOP);
-+	if (ret)
-+		dev_err_ratelimited(dev, "failed to restart RTC: %d\n", ret);
-+
-+	return ret;
-+}
-+
-+static int pcf8525_set_time(struct device *dev, struct rtc_time *tm)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+	u8 old_time[PCF8525_CAL_READ_LEN];
-+	u8 buf[PCF8525_CAL_WRITE_LEN];
-+	struct rtc_time normalized;
-+	int ret, ret2;
-+
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	rtc_time64_to_tm(rtc_tm_to_time64(tm), &normalized);
-+
-+	/* Clearing OSF requires an OTP refresh after the calendar write. */
-+	ret = regmap_bulk_read(pcf8525->regmap, PCF8525_REG_SECONDS,
-+			       old_time, sizeof(old_time));
++	data->irq_cleanup_pending = true;
++	ret = pca9641_reg_write(client, PCA9641_INT_MSK, PCA9641_MSK_ALL);
 +	if (ret)
 +		return ret;
 +
-+	if (old_time[0] & PCF8525_SC_OSF)
-+		pcf8525->otp_pending = true;
-+
-+	ret = regmap_set_bits(pcf8525->regmap, PCF8525_REG_CTRL1,
-+			      PCF8525_CTRL1_STOP);
-+	if (ret) {
-+		pcf8525_restart_clock(dev, pcf8525);
-+		return ret;
-+	}
-+
-+	ret = regmap_write(pcf8525->regmap, PCF8525_REG_RESET,
-+			   PCF8525_RESET_CPR_CMD);
-+	if (!ret) {
-+		buf[0] = 0;
-+		buf[1] = bin2bcd(tm->tm_sec);
-+		buf[2] = bin2bcd(tm->tm_min);
-+		buf[3] = bin2bcd(tm->tm_hour);
-+		buf[4] = bin2bcd(tm->tm_mday);
-+		buf[5] = normalized.tm_wday;
-+		buf[6] = bin2bcd(tm->tm_mon + 1);
-+		buf[7] = bin2bcd(tm->tm_year - 100);
-+
-+		ret = regmap_bulk_write(pcf8525->regmap, PCF8525_REG_100THS,
-+					buf, sizeof(buf));
-+		pcf8525->calendar_uncertain = ret != 0;
-+	}
-+
-+	ret2 = pcf8525_restart_clock(dev, pcf8525);
-+
-+	/* The write cleared OSF, so refresh the OTP even if STOP failed. */
-+	if (!ret && pcf8525->otp_pending) {
-+		int otp_ret = pcf8525_otp_refresh(pcf8525);
-+
-+		if (!otp_ret)
-+			pcf8525->otp_pending = false;
-+		if (!ret2)
-+			ret2 = otp_ret;
-+	}
-+
-+	if (ret)
-+		return ret;
-+
-+	return ret2;
-+}
-+
-+static int pcf8525_rtc_ioctl(struct device *dev, unsigned int cmd,
-+			     unsigned long arg)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+	u8 status[PCF8525_CAL_READ_LEN];
-+	unsigned int flags, val;
-+	int ret;
-+
-+	switch (cmd) {
-+	case RTC_VL_READ:
-+		scoped_guard(mutex, &pcf8525->io_lock) {
-+			ret = pcf8525_read_calendar(pcf8525, status, &flags);
-+			if (ret)
-+				return ret;
-+
-+			ret = regmap_read(pcf8525->regmap, PCF8525_REG_CTRL3, &val);
-+			if (ret)
-+				return ret;
-+
-+			if (val & PCF8525_CTRL3_BF)
-+				flags |= RTC_VL_BACKUP_SWITCH;
-+		}
-+
-+		return put_user(flags, (unsigned int __user *)arg);
-+	case RTC_VL_CLR:
-+		scoped_guard(mutex, &pcf8525->io_lock)
-+			ret = regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL3,
-+						PCF8525_CTRL3_BF);
-+		return ret;
-+	default:
-+		return -ENOIOCTLCMD;
-+	}
-+}
-+
-+static int pcf8525_param_get(struct device *dev, struct rtc_param *param)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+	unsigned int val;
-+	int ret;
-+
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	if (param->param != RTC_PARAM_BACKUP_SWITCH_MODE)
-+		return -EINVAL;
-+
-+	ret = regmap_read(pcf8525->regmap, PCF8525_REG_CTRL3, &val);
-+	if (ret)
-+		return ret;
-+
-+	switch (FIELD_GET(PCF8525_CTRL3_PWRMNG_MASK, val)) {
-+	case PCF8525_PWRMNG_STANDARD:
-+		param->uvalue = RTC_BSM_LEVEL;
-+		break;
-+	case PCF8525_PWRMNG_DIRECT:
-+		param->uvalue = RTC_BSM_DIRECT;
-+		break;
-+	default:
-+		param->uvalue = RTC_BSM_DISABLED;
-+		break;
-+	}
-+
-+	return 0;
-+}
-+
-+static int pcf8525_param_set(struct device *dev, struct rtc_param *param)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+	unsigned int mode;
-+
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	if (param->param != RTC_PARAM_BACKUP_SWITCH_MODE)
-+		return -EINVAL;
-+
-+	switch (param->uvalue) {
-+	case RTC_BSM_LEVEL:
-+		mode = PCF8525_PWRMNG_STANDARD;
-+		break;
-+	case RTC_BSM_DIRECT:
-+		mode = PCF8525_PWRMNG_DIRECT;
-+		break;
-+	case RTC_BSM_DISABLED:
-+		mode = PCF8525_PWRMNG_DISABLED;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	/* BF is write-0-to-clear, so write 1 to keep a pending flag. */
-+	return regmap_update_bits(pcf8525->regmap, PCF8525_REG_CTRL3,
-+				  PCF8525_CTRL3_PWRMNG_MASK | PCF8525_CTRL3_BF,
-+				  FIELD_PREP(PCF8525_CTRL3_PWRMNG_MASK, mode) |
-+				  PCF8525_CTRL3_BF);
-+}
-+
-+static int pcf8525_read_alarm(struct device *dev, struct rtc_wkalrm *alrm)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+	struct rtc_time *tm = &alrm->time;
-+	unsigned int ctrl2;
-+	int i, ret;
-+	u8 buf[7];
-+
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	ret = regmap_read(pcf8525->regmap, PCF8525_REG_CTRL2, &ctrl2);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_bulk_read(pcf8525->regmap, PCF8525_REG_ALM_SEC, buf,
-+			       sizeof(buf));
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; i < 4; i++) {
-+		if (!(buf[i] & PCF8525_ALM_AE) && !bcd_is_valid(buf[i]))
-+			return -EINVAL;
-+	}
-+	if (!(buf[5] & PCF8525_ALM_AE_MONTH) && !bcd_is_valid(buf[5] & 0x1f))
-+		return -EINVAL;
-+	if (!(buf[5] & PCF8525_ALM_AE_YEAR) && !bcd_is_valid(buf[6]))
-+		return -EINVAL;
-+
-+	alrm->enabled = !!(ctrl2 & PCF8525_CTRL2_AIE);
-+	alrm->pending = !!(ctrl2 & PCF8525_CTRL2_AF);
-+
-+	/* Fields with the enable bit cleared are matched; the rest stay -1. */
-+	if (!(buf[0] & PCF8525_ALM_AE))
-+		tm->tm_sec = bcd2bin(buf[0] & 0x7f);
-+	if (!(buf[1] & PCF8525_ALM_AE))
-+		tm->tm_min = bcd2bin(buf[1] & 0x7f);
-+	if (!(buf[2] & PCF8525_ALM_AE))
-+		tm->tm_hour = bcd2bin(buf[2] & 0x3f);
-+	if (!(buf[3] & PCF8525_ALM_AE))
-+		tm->tm_mday = bcd2bin(buf[3] & 0x3f);
-+	if (!(buf[5] & PCF8525_ALM_AE_MONTH))
-+		tm->tm_mon = bcd2bin(buf[5] & 0x1f) - 1;
-+	if (!(buf[5] & PCF8525_ALM_AE_YEAR))
-+		tm->tm_year = bcd2bin(buf[6]) + 100;
-+
-+	return 0;
-+}
-+
-+static int pcf8525_alarm_irq_enable(struct device *dev, unsigned int enable)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	return pcf8525_update_ctrl2(pcf8525, PCF8525_CTRL2_AIE,
-+				    enable ? PCF8525_CTRL2_AIE : 0);
-+}
-+
-+static int pcf8525_set_alarm(struct device *dev, struct rtc_wkalrm *alrm)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+	struct rtc_time *tm = &alrm->time;
-+	u8 buf[7];
-+	int ret;
-+
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	/* Keep the alarm disabled while the registers are being rewritten. */
-+	ret = pcf8525_update_ctrl2(pcf8525, PCF8525_CTRL2_AIE, 0);
-+	if (ret)
-+		return ret;
-+
-+	buf[0] = bin2bcd(tm->tm_sec);
-+	buf[1] = bin2bcd(tm->tm_min);
-+	buf[2] = bin2bcd(tm->tm_hour);
-+	buf[3] = bin2bcd(tm->tm_mday);
-+	buf[4] = PCF8525_ALM_AE;
-+	buf[5] = bin2bcd(tm->tm_mon + 1);
-+	buf[6] = bin2bcd(tm->tm_year - 100);
-+
-+	ret = regmap_bulk_write(pcf8525->regmap, PCF8525_REG_ALM_SEC, buf,
-+				sizeof(buf));
-+	if (ret)
-+		return ret;
-+
-+	ret = pcf8525_update_ctrl2(pcf8525, PCF8525_CTRL2_AF, 0);
-+	if (ret)
-+		return ret;
-+
-+	return pcf8525_update_ctrl2(pcf8525, PCF8525_CTRL2_AIE,
-+				    alrm->enabled ? PCF8525_CTRL2_AIE : 0);
-+}
-+
-+static int pcf8525_ts_read(struct pcf8525 *pcf8525, unsigned int reg,
-+			   time64_t *ts, bool *valid)
-+{
-+	struct rtc_time tm = { };
-+	u8 buf[6];
-+	int ret;
-+
-+	lockdep_assert_held(&pcf8525->io_lock);
-+
-+	*valid = false;
-+
-+	ret = regmap_bulk_read(pcf8525->regmap, reg, buf, sizeof(buf));
-+	if (ret)
-+		return ret;
-+
-+	/* The timestamps read as all zero until they have been captured. */
-+	if (!(buf[3] & 0x3f) && !(buf[4] & 0x1f))
-+		return 0;
-+
-+	if (pcf8525_decode_time(buf, false, &tm))
-+		return 0;
-+
-+	*ts = rtc_tm_to_time64(&tm);
-+	*valid = true;
-+
-+	return 0;
-+}
-+
-+static ssize_t timestamp0_show(struct device *dev,
-+			       struct device_attribute *attr, char *buf)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev->parent);
-+	unsigned int ctrl4;
-+	time64_t ts = 0;
-+	bool valid;
-+	int ret;
-+
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	if (pcf8525->irq_enabled) {
-+		if (!pcf8525->ts_valid)
-+			return 0;
-+
-+		ts = pcf8525->ts;
-+	} else {
-+		ret = regmap_read(pcf8525->regmap, PCF8525_REG_CTRL4, &ctrl4);
-+		if (ret)
-+			return ret;
-+
-+		if (!(ctrl4 & PCF8525_CTRL4_TSF))
-+			return 0;
-+
-+		ret = pcf8525_ts_read(pcf8525, PCF8525_REG_TS1_SEC, &ts,
-+				      &valid);
-+		if (ret)
-+			return ret;
-+		if (!valid)
-+			return 0;
-+	}
-+
-+	return sysfs_emit(buf, "%lld\n",
-+			  (long long)rtc_time64_add_offset(pcf8525->rtc, ts));
-+}
-+
-+static ssize_t timestamp0_store(struct device *dev,
-+				struct device_attribute *attr,
-+				const char *buf, size_t count)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev->parent);
-+	int ret;
-+
-+	/* Clear TSF only; the CTS command would also clear TS2. */
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	ret = regmap_write(pcf8525->regmap, PCF8525_REG_CTRL4, 0);
-+	if (ret)
-+		return ret;
-+
-+	pcf8525->ts_valid = false;
-+
-+	return count;
-+}
-+
-+static ssize_t last_set_time_show(struct device *dev,
-+				  struct device_attribute *attr, char *buf)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev->parent);
-+	time64_t ts = 0;
-+	bool valid;
-+	int ret;
-+
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	if (pcf8525->calendar_uncertain)
-+		return -EIO;
-+
-+	/* TS2 holds the time of the last calendar write. */
-+	ret = pcf8525_ts_read(pcf8525, PCF8525_REG_TS2_SEC, &ts, &valid);
-+	if (ret)
-+		return ret;
-+	if (!valid)
-+		return 0;
-+
-+	return sysfs_emit(buf, "%lld\n",
-+			  (long long)rtc_time64_add_offset(pcf8525->rtc, ts));
-+}
-+
-+static DEVICE_ATTR_RW(timestamp0);
-+static DEVICE_ATTR_RO(last_set_time);
-+
-+static struct attribute *pcf8525_attrs[] = {
-+	&dev_attr_timestamp0.attr,
-+	&dev_attr_last_set_time.attr,
-+	NULL
-+};
-+
-+static const struct attribute_group pcf8525_attr_group = {
-+	.attrs = pcf8525_attrs,
-+};
-+
-+static int pcf8525_handle_ts(struct device *dev, struct pcf8525 *pcf8525)
-+{
-+	unsigned int ctrl4;
-+	time64_t ts = 0;
-+	bool valid;
-+	int ret;
-+
-+	lockdep_assert_held(&pcf8525->io_lock);
-+
-+	ret = regmap_read(pcf8525->regmap, PCF8525_REG_CTRL4, &ctrl4);
-+	if (ret)
-+		return ret;
-+
-+	/* User space may have acknowledged the flag while we waited. */
-+	if (!(ctrl4 & PCF8525_CTRL4_TSF))
-+		return 0;
-+
-+	/* Read TS1 before clearing TSF, which re-arms the capture. */
-+	ret = pcf8525_ts_read(pcf8525, PCF8525_REG_TS1_SEC, &ts, &valid);
-+	if (ret)
-+		return ret;
-+	if (!valid)
-+		dev_warn_ratelimited(dev, "unusable timestamp\n");
-+
-+	if (valid && !pcf8525->ts_valid) {
-+		pcf8525->ts = ts;
-+		pcf8525->ts_valid = true;
-+	}
-+
-+	/* Invalid timestamp data must not leave the level-low INTA stuck. */
-+	return regmap_write(pcf8525->regmap, PCF8525_REG_CTRL4, 0);
-+}
-+
-+static int pcf8525_service_inta(struct device *dev, struct pcf8525 *pcf8525,
-+				bool report_alarm, bool *handled,
-+				unsigned int *alarms)
-+{
-+	unsigned int ctrl2, ctrl4;
-+	int i, ret;
-+
-+	lockdep_assert_held(&pcf8525->io_lock);
-+
-+	*handled = false;
-+
-+	/* Flags can be set again while INTA is low, so re-read until clean. */
-+	for (i = 0; i < PCF8525_IRQ_MAX_PASSES; i++) {
-+		ret = regmap_read(pcf8525->regmap, PCF8525_REG_CTRL2, &ctrl2);
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_read(pcf8525->regmap, PCF8525_REG_CTRL4, &ctrl4);
-+		if (ret)
-+			return ret;
-+
-+		if (!(ctrl2 & (PCF8525_CTRL2_AF | PCF8525_CTRL2_MSF)) &&
-+		    !(ctrl4 & PCF8525_CTRL4_TSF))
-+			return 0;
-+
-+		if (ctrl4 & PCF8525_CTRL4_TSF) {
-+			ret = pcf8525_handle_ts(dev, pcf8525);
-+			if (ret)
-+				return ret;
-+
-+			*handled = true;
-+		}
-+
-+		if (ctrl2 & PCF8525_CTRL2_AF) {
-+			ret = pcf8525_update_ctrl2(pcf8525, PCF8525_CTRL2_AF, 0);
-+			if (ret)
-+				return ret;
-+
-+			/* Report only enabled alarms, never stale ones. */
-+			if (report_alarm && (ctrl2 & PCF8525_CTRL2_AIE))
-+				(*alarms)++;
-+
-+			*handled = true;
-+		}
-+
-+		if (ctrl2 & PCF8525_CTRL2_MSF) {
-+			ret = pcf8525_update_ctrl2(pcf8525, PCF8525_CTRL2_MSF, 0);
-+			if (ret)
-+				return ret;
-+
-+			*handled = true;
-+		}
-+	}
-+
-+	return -EBUSY;
-+}
-+
-+static irqreturn_t pcf8525_irq(int irq, void *data)
-+{
-+	struct device *dev = data;
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+	unsigned int alarms = 0;
-+	bool handled;
-+	int ret;
-+
-+	scoped_guard(mutex, &pcf8525->io_lock)
-+		ret = pcf8525_service_inta(dev, pcf8525, pcf8525->irq_reporting,
-+					   &handled, &alarms);
-+
-+	if (alarms)
-+		rtc_update_irq(pcf8525->rtc, alarms, RTC_IRQF | RTC_AF);
-+
-+	if (ret)
-+		dev_err_ratelimited(dev, "failed to service INTA: %d\n", ret);
-+
-+	return handled ? IRQ_HANDLED : IRQ_NONE;
-+}
-+
-+static const struct rtc_class_ops pcf8525_rtc_ops = {
-+	.ioctl = pcf8525_rtc_ioctl,
-+	.read_time = pcf8525_read_time,
-+	.set_time = pcf8525_set_time,
-+	.read_alarm = pcf8525_read_alarm,
-+	.set_alarm = pcf8525_set_alarm,
-+	.alarm_irq_enable = pcf8525_alarm_irq_enable,
-+	.read_offset = pcf8525_rtc_read_offset,
-+	.set_offset = pcf8525_rtc_set_offset,
-+	.param_get = pcf8525_param_get,
-+	.param_set = pcf8525_param_set,
-+};
-+
-+static int pcf8525_get_inta_irq(struct i2c_client *client)
-+{
-+	struct fwnode_handle *fwnode = dev_fwnode(&client->dev);
-+	int index;
-+
-+	/* Legacy firmware without interrupt-names uses the first IRQ as INTA. */
-+	if (!fwnode_property_present(fwnode, "interrupt-names"))
-+		return client->irq;
-+
-+	index = fwnode_property_match_string(fwnode, "interrupt-names", "inta");
-+	if (index == -ENODATA)
-+		return 0;
-+	if (index < 0)
-+		return index;
-+
-+	return fwnode_irq_get(fwnode, index);
-+}
-+
-+static int pcf8525_mask_irqs_inta(struct pcf8525 *pcf8525)
-+{
-+	int ret;
-+
-+	lockdep_assert_held(&pcf8525->io_lock);
-+
-+	ret = regmap_set_bits(pcf8525->regmap, PCF8525_REG_INTA_MASK1,
-+			      PCF8525_MASK1_ALL);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_set_bits(pcf8525->regmap, PCF8525_REG_INTA_MASK2,
-+			       PCF8525_MASK2_TSIE);
-+}
-+
-+static void pcf8525_mask_inta(void *data)
-+{
-+	struct pcf8525 *pcf8525 = data;
-+
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	pcf8525_mask_irqs_inta(pcf8525);
-+}
-+
-+static void pcf8525_quiesce_inta(void *data)
-+{
-+	struct pcf8525 *pcf8525 = data;
-+
-+	if (pcf8525->irq_inta > 0)
-+		disable_irq(pcf8525->irq_inta);
-+
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	pcf8525->irq_reporting = false;
-+	pcf8525_mask_irqs_inta(pcf8525);
-+}
-+
-+static int pcf8525_unmask_irqs_inta(struct pcf8525 *pcf8525, bool timestamp)
-+{
-+	int ret;
-+
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	ret = regmap_update_bits(pcf8525->regmap, PCF8525_REG_INTA_MASK1,
-+				 PCF8525_MASK1_ALL,
-+				 PCF8525_MASK1_ALL & ~PCF8525_MASK1_AIE);
-+	if (ret)
-+		return ret;
-+
-+	if (!timestamp)
-+		return 0;
-+
-+	ret = regmap_clear_bits(pcf8525->regmap, PCF8525_REG_INTA_MASK2,
-+				PCF8525_MASK2_TSIE);
++	ret = pca9641_reg_write(client, PCA9641_INT_STATUS, PCA9641_INTS_ARB);
 +	if (!ret)
-+		pcf8525->irq_reporting = true;
-+
++		data->irq_cleanup_pending = false;
 +	return ret;
 +}
 +
-+static int pcf8525_setup_inta(struct i2c_client *client,
-+			      struct pcf8525 *pcf8525, int irq)
++/*
++ * Keep trying to release the peer, but back off on persistent faults.
++ * All accesses to the pending flags and delay hold the parent bus lock.
++ */
++static void pca9641_schedule_recovery(struct pca9641 *data)
 +{
-+	struct device *dev = &client->dev;
-+	unsigned int alarms = 0;
-+	bool handled;
-+	int ret;
++	if (!data->release_pending && !data->irq_cleanup_pending) {
++		if (data->recovery_ms != PCA9641_RECOVERY_MIN_MS) {
++			cancel_delayed_work(&data->recovery_work);
++			data->recovery_ms = PCA9641_RECOVERY_MIN_MS;
++		}
++		return;
++	}
 +
-+	/* INTA is still masked, so drain stale flags without reporting them. */
-+	scoped_guard(mutex, &pcf8525->io_lock)
-+		ret = pcf8525_service_inta(dev, pcf8525, false, &handled, &alarms);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to drain pending INTA\n");
-+
-+	ret = devm_request_threaded_irq(dev, irq, NULL, pcf8525_irq,
-+					IRQF_ONESHOT, dev_name(dev), dev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to request INTA IRQ\n");
-+
-+	pcf8525->irq_enabled = true;
-+
-+	ret = devm_add_action_or_reset(dev, pcf8525_mask_inta, pcf8525);
-+	if (ret)
-+		return ret;
-+
-+	/* The I2C core already set up wakeup for wakeup-source devices. */
-+	if (client->flags & I2C_CLIENT_WAKE)
-+		return 0;
-+
-+	return devm_pm_set_wake_irq(dev, irq);
++	if (queue_delayed_work(system_freezable_wq, &data->recovery_work,
++			       msecs_to_jiffies(data->recovery_ms)))
++		data->recovery_ms = min(data->recovery_ms * 2,
++					(unsigned int)PCA9641_RECOVERY_MAX_MS);
 +}
 +
-+static int pcf8525_setup_wakeup_only(struct device *dev,
-+				     struct pcf8525 *pcf8525)
++static void pca9641_recovery_work(struct work_struct *work)
 +{
++	struct pca9641 *data = container_of(to_delayed_work(work),
++					   struct pca9641, recovery_work);
++	struct i2c_client *client = data->client;
 +	int ret;
 +
-+	ret = devm_add_action_or_reset(dev, pcf8525_mask_inta, pcf8525);
-+	if (ret)
-+		return ret;
++	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
++	if (data->stopping)
++		goto unlock;
 +
-+	guard(mutex)(&pcf8525->io_lock);
-+
-+	return pcf8525_update_ctrl2(pcf8525, PCF8525_CTRL2_AF, 0);
++	if (data->irq_cleanup_pending) {
++		ret = pca9641_mask_irqs(data);
++		if (ret)
++			dev_err_ratelimited(&client->dev,
++					    "Failed to mask/clear IRQ: %d\n", ret);
++	}
++	if (data->release_pending)
++		pca9641_release_bus(data, false);
++	pca9641_schedule_recovery(data);
++unlock:
++	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
 +}
 +
-+static int pcf8525_init_wakeup(struct i2c_client *client, int irq, bool wakeup)
++/*
++ * Gate grant interrupts at the chip. The thread wakes the parent-locked
++ * selector without touching I2C. For level IRQs, keep the oneshot mask
++ * until the selector has attempted to quiesce the sticky source.
++ */
++static irqreturn_t pca9641_irq_thread(int irq, void *dev_id)
 +{
-+	struct device *dev = &client->dev;
-+	struct fwnode_handle *fwnode = dev_fwnode(dev);
-+	int index, wakeirq;
++	struct pca9641 *data = dev_id;
++	int state;
 +
-+	if ((client->flags & I2C_CLIENT_WAKE) && irq <= 0 && client->irq > 0 &&
-+	    fwnode_property_present(fwnode, "interrupt-names")) {
-+		index = fwnode_property_match_string(fwnode,
-+						     "interrupt-names", "intb");
-+		if (index < 0 && index != -ENODATA)
-+			return index;
-+
-+		if (index == 0) {
-+			index = fwnode_property_match_string(fwnode,
-+							     "interrupt-names",
-+							     "wakeup");
-+			if (index < 0 && index != -ENODATA)
-+				return index;
-+
-+			wakeirq = 0;
-+			if (index >= 0) {
-+				wakeirq = fwnode_irq_get(fwnode, index);
-+				if (wakeirq < 0)
-+					return wakeirq;
-+			}
-+
-+			if (!wakeirq || wakeirq == client->irq)
-+				dev_pm_clear_wake_irq(dev);
++	state = atomic_cmpxchg(&data->irq_state, PCA9641_ARMED, PCA9641_FIRED);
++	if (state == PCA9641_ARMED) {
++		wake_up(&data->wait);
++		if (data->irq_level)
++			wait_event(data->wait,
++				   atomic_read(&data->irq_state) != PCA9641_FIRED);
++	} else if (data->irq_level) {
++		/*
++		 * One IRQ can race disarming. Repeated idle levels have no
++		 * waiter to silence them, so fall back until the next probe.
++		 */
++		if (state == PCA9641_IDLE) {
++			atomic_cmpxchg(&data->irq_state, PCA9641_IDLE, PCA9641_LATE);
++		} else if (state == PCA9641_LATE &&
++			   atomic_cmpxchg(&data->irq_state, PCA9641_LATE,
++					  PCA9641_POLL) == PCA9641_LATE) {
++			disable_irq_nosync(irq);
++			dev_warn(&data->client->dev, "Repeated idle IRQs, using polling\n");
 +		}
 +	}
 +
-+	if ((irq > 0 || wakeup) && !device_can_wakeup(dev))
-+		return devm_device_init_wakeup(dev);
++	return IRQ_HANDLED;
++}
++
++/* The IRQ thread can switch to polling concurrently with select. */
++static bool pca9641_arm_irq(struct pca9641 *data)
++{
++	int state = atomic_read(&data->irq_state);
++
++	do {
++		if (state == PCA9641_POLL)
++			return false;
++	} while (!atomic_try_cmpxchg(&data->irq_state, &state, PCA9641_ARMED));
++
++	return true;
++}
++
++/* A wakeup only asks us to sample CONTR again. */
++static int pca9641_wait_grant(struct pca9641 *data, ktime_t deadline,
++			      bool irq_armed)
++{
++	unsigned long wait;
++	s64 remaining;
++	int ctrl;
++
++	for (;;) {
++		ctrl = pca9641_reg_read(data->client, PCA9641_CONTR);
++		if (ctrl < 0)
++			return ctrl;
++		if (ctrl & PCA9641_CTL_LOCK_GRANT)
++			return 0;
++
++		remaining = ktime_us_delta(deadline, ktime_get());
++		if (remaining <= 0)
++			return -ETIMEDOUT;
++
++		if (!irq_armed) {
++			usleep_range(PCA9641_POLL_US, PCA9641_POLL_US + 500);
++			continue;
++		}
++
++		/* A grant signalled during the read satisfies this immediately. */
++		wait = usecs_to_jiffies(min_t(s64, remaining,
++					      PCA9641_IRQ_CHECK_MS * 1000));
++		if (!wait_event_timeout(data->wait,
++					atomic_read(&data->irq_state) == PCA9641_FIRED,
++					max(1UL, wait)))
++			continue;
++
++		/* A spurious level wake leaves the thread masked until cleanup. */
++		if (data->irq_level)
++			irq_armed = false;
++		else
++			atomic_set(&data->irq_state, PCA9641_ARMED);
++	}
++}
++
++static int pca9641_select_chan(struct i2c_mux_core *muxc, u32 chan)
++{
++	struct pca9641 *data = i2c_mux_priv(muxc);
++	struct i2c_client *client = data->client;
++	int ret, cleanup_ret, ctrl;
++	bool irq_armed = false;
++	ktime_t deadline;
++
++	/* Deselect may run even when select fails; neither may sleep here. */
++	if (pca9641_cannot_sleep())
++		return -EOPNOTSUPP;
++
++	if (data->stopping)
++		return -ESHUTDOWN;
++
++	data->selected = false;
++	if (data->release_pending) {
++		ret = pca9641_release_bus(data, true);
++		if (ret) {
++			pca9641_schedule_recovery(data);
++			return ret;
++		}
++	}
++
++	if (data->irq_cleanup_pending) {
++		ret = pca9641_mask_irqs(data);
++		if (ret) {
++			pca9641_schedule_recovery(data);
++			return ret;
++		}
++	}
++	pca9641_schedule_recovery(data);
++
++	/* RT=0 disables the reserve timer; release explicitly after STOP. */
++	ret = pca9641_reg_write(client, PCA9641_RT, 0);
++	if (ret)
++		return ret;
++
++	deadline = ktime_add_ms(ktime_get(),
++				jiffies_to_msecs(max(1, client->adapter->timeout)));
++	/* Clear optional disconnect, priority and initialization controls. */
++	data->release_pending = true;
++	ret = pca9641_reg_write(client, PCA9641_CONTR, PCA9641_CTL_LOCK_REQ);
++	if (ret)
++		goto release;
++
++	ctrl = pca9641_reg_read(client, PCA9641_CONTR);
++	if (ctrl < 0) {
++		ret = ctrl;
++		goto release;
++	}
++
++	/* An uncontended request needs neither IRQ setup nor IRQ cleanup. */
++	if (!(ctrl & PCA9641_CTL_LOCK_GRANT)) {
++		if (ktime_compare(ktime_get(), deadline) >= 0) {
++			ret = -ETIMEDOUT;
++			goto release;
++		}
++
++		irq_armed = pca9641_arm_irq(data);
++		if (irq_armed) {
++			/* Clear a stale grant. The wait loop rechecks CONTR. */
++			ret = pca9641_reg_write(client, PCA9641_INT_STATUS,
++						PCA9641_INTS_ARB);
++			if (!ret) {
++				data->irq_cleanup_pending = true;
++				ret = pca9641_reg_write(client, PCA9641_INT_MSK,
++							PCA9641_MSK_GRANT_ONLY);
++			}
++		}
++
++		if (!ret)
++			ret = pca9641_wait_grant(data, deadline, irq_armed);
++	}
++
++	if (irq_armed) {
++		cleanup_ret = pca9641_mask_irqs(data);
++		/* Retry a transient fault before unmasking a level IRQ. */
++		if (cleanup_ret && data->irq_level)
++			cleanup_ret = pca9641_mask_irqs(data);
++
++		/* Always release the oneshot thread, even on an I2C fault. */
++		atomic_set(&data->irq_state, PCA9641_IDLE);
++		wake_up(&data->wait);
++		if (cleanup_ret) {
++			dev_err_ratelimited(&client->dev,
++					    "Failed to mask/clear IRQ: %d\n", cleanup_ret);
++			if (!ret)
++				ret = cleanup_ret;
++		}
++	}
++	if (ret)
++		goto release;
++
++	ret = pca9641_reg_write(client, PCA9641_CONTR,
++				PCA9641_CTL_LOCK_REQ | PCA9641_CTL_BUS_CONNECT);
++	if (ret)
++		goto release;
++
++	ctrl = pca9641_reg_read(client, PCA9641_CONTR);
++	if (ctrl < 0) {
++		ret = ctrl;
++		goto release;
++	}
++	if ((ctrl & (PCA9641_CTL_LOCK_REQ | PCA9641_CTL_LOCK_GRANT |
++		     PCA9641_CTL_BUS_CONNECT)) !=
++	    (PCA9641_CTL_LOCK_REQ | PCA9641_CTL_LOCK_GRANT |
++	     PCA9641_CTL_BUS_CONNECT)) {
++		ret = -EIO;
++		goto release;
++	}
++
++	data->selected = true;
++	return 0;
++
++release:
++	if (data->release_pending)
++		pca9641_release_bus(data, true);
++	pca9641_schedule_recovery(data);
++	return ret;
++}
++
++static int pca9641_release_chan(struct i2c_mux_core *muxc, u32 chan)
++{
++	struct pca9641 *data = i2c_mux_priv(muxc);
++	int ret;
++
++	if (pca9641_cannot_sleep())
++		return -EOPNOTSUPP;
++
++	/* The mux core calls deselect even after a failed select. */
++	if (!data->selected)
++		return 0;
++
++	data->selected = false;
++	ret = pca9641_release_bus(data, true);
++	pca9641_schedule_recovery(data);
++	return ret;
++}
++
++/* Serialize shutdown with live child adapters and queued recovery. */
++static void pca9641_cleanup(struct pca9641 *data)
++{
++	struct i2c_client *client = data->client;
++	int ret;
++
++	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
++	if (data->stopping) {
++		i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
++		return;
++	}
++	data->stopping = true;
++
++	ret = pca9641_mask_irqs(data);
++	if (ret)
++		ret = pca9641_mask_irqs(data);
++	if (ret)
++		dev_warn(&client->dev, "Failed to mask/clear IRQ: %d\n", ret);
++	pca9641_release_bus(data, true);
++	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
++
++	/* A worker waiting for this lock will see stopping and exit. */
++	cancel_delayed_work_sync(&data->recovery_work);
++	if (data->irq_requested) {
++		devm_free_irq(&client->dev, client->irq, data);
++		data->irq_requested = false;
++	}
++}
++
++static int pca9641_request_irq(struct pca9641 *data)
++{
++	struct i2c_client *client = data->client;
++	unsigned long flags = IRQF_ONESHOT;
++	unsigned int type;
++	int ret;
++
++	if (client->irq <= 0)
++		return 0;
++
++	type = irq_get_trigger_type(client->irq);
++	if (type != IRQ_TYPE_LEVEL_LOW && type != IRQ_TYPE_EDGE_FALLING) {
++		dev_warn(&client->dev, "Unsupported IRQ trigger, using polling\n");
++		return 0;
++	}
++
++	data->irq_level = type == IRQ_TYPE_LEVEL_LOW;
++	if (data->irq_level)
++		flags |= IRQF_NO_AUTOEN;
++	atomic_set(&data->irq_state, PCA9641_IDLE);
++	ret = devm_request_threaded_irq(&client->dev, client->irq, NULL,
++					pca9641_irq_thread, flags,
++					dev_name(&client->dev), data);
++	if (ret) {
++		atomic_set(&data->irq_state, PCA9641_POLL);
++		if (ret == -EPROBE_DEFER)
++			return ret;
++		dev_warn(&client->dev, "Failed to request IRQ (%d), polling instead\n",
++			 ret);
++	} else {
++		data->irq_requested = true;
++		if (data->irq_level) {
++			irq_set_status_flags(client->irq, IRQ_DISABLE_UNLAZY);
++			enable_irq(client->irq);
++		}
++	}
 +
 +	return 0;
 +}
 +
-+static int pcf8525_probe(struct i2c_client *client)
++static int pca9641_probe(struct i2c_client *client)
 +{
++	struct i2c_adapter *adap = client->adapter;
 +	struct device *dev = &client->dev;
-+	size_t max_read, max_write;
-+	struct pcf8525 *pcf8525;
-+	int irq, ret;
-+	bool wakeup;
++	struct i2c_mux_core *muxc;
++	struct gpio_desc *reset;
++	int id, ret, release_ret;
++	struct pca9641 *data;
 +
-+	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C) &&
-+	    !i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_I2C_BLOCK))
-+		return dev_err_probe(dev, -EOPNOTSUPP,
-+				     "adapter lacks multi-byte I2C transfers\n");
++	if (!i2c_check_functionality(adap, I2C_FUNC_SMBUS_BYTE_DATA))
++		return -EOPNOTSUPP;
 +
-+	pcf8525 = devm_kzalloc_obj(dev, *pcf8525);
-+	if (!pcf8525)
++	ret = devm_regulator_get_enable(dev, "vdd");
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to enable VDD\n");
++
++	/* RESET affects both masters. Deassert it without pulsing it. */
++	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
++	if (IS_ERR(reset))
++		return dev_err_probe(dev, PTR_ERR(reset), "Failed to deassert RESET\n");
++
++	/* tREC;STA is 155 us after power-on and 90 us after RESET. */
++	usleep_range(155, 250);
++
++	id = i2c_smbus_read_byte_data(client, PCA9641_ID);
++	if (id < 0)
++		return dev_err_probe(dev, id, "Failed to read ID\n");
++	if (id != PCA9641_ID_MAGIC)
++		return dev_err_probe(dev, -ENODEV, "Unexpected ID 0x%02x\n", id);
++
++	muxc = i2c_mux_alloc(adap, dev, 1, sizeof(*data),
++			     I2C_MUX_ARBITRATOR, pca9641_select_chan,
++			     pca9641_release_chan);
++	if (!muxc)
 +		return -ENOMEM;
 +
-+	wakeup = device_property_read_bool(dev, "wakeup-source") ||
-+		 (client->flags & I2C_CLIENT_WAKE);
++	data = i2c_mux_priv(muxc);
++	data->client = client;
++	atomic_set(&data->irq_state, PCA9641_POLL);
++	data->recovery_ms = PCA9641_RECOVERY_MIN_MS;
++	init_waitqueue_head(&data->wait);
++	INIT_DELAYED_WORK(&data->recovery_work, pca9641_recovery_work);
++	i2c_set_clientdata(client, muxc);
 +
-+	ret = devm_mutex_init(dev, &pcf8525->io_lock);
-+	if (ret)
-+		return ret;
-+
-+	pcf8525->regmap = devm_regmap_init_i2c(client, &pcf8525_regmap_cfg);
-+	if (IS_ERR(pcf8525->regmap))
-+		return dev_err_probe(dev, PTR_ERR(pcf8525->regmap),
-+				     "failed to init regmap\n");
-+
-+	max_read = regmap_get_raw_read_max(pcf8525->regmap);
-+	max_write = regmap_get_raw_write_max(pcf8525->regmap);
-+	if ((max_read && max_read < PCF8525_CAL_READ_LEN) ||
-+	    (max_write && max_write < PCF8525_CAL_WRITE_LEN))
-+		return dev_err_probe(dev, -EOPNOTSUPP,
-+				     "adapter transfers are too short\n");
-+
-+	i2c_set_clientdata(client, pcf8525);
-+
-+	irq = pcf8525_get_inta_irq(client);
-+	if (irq < 0)
-+		return dev_err_probe(dev, irq, "failed to get INTA IRQ\n");
-+	pcf8525->irq_inta = irq;
-+
-+	/* Isolate stale and unused INTA sources before enabling timestamps. */
-+	if (irq > 0 || wakeup) {
-+		scoped_guard(mutex, &pcf8525->io_lock)
-+			ret = pcf8525_mask_irqs_inta(pcf8525);
-+		if (ret)
-+			return ret;
++	i2c_lock_bus(adap, I2C_LOCK_SEGMENT);
++	ret = pca9641_mask_irqs(data);
++	release_ret = pca9641_release_bus(data, true);
++	if (!ret)
++		ret = release_ret;
++	if (!ret)
++		ret = pca9641_reg_write(client, PCA9641_RT, 0);
++	i2c_unlock_bus(adap, I2C_LOCK_SEGMENT);
++	if (ret) {
++		pca9641_cleanup(data);
++		return dev_err_probe(dev, ret, "Failed to initialize arbiter\n");
 +	}
 +
-+	pcf8525->rtc = devm_rtc_allocate_device(dev);
-+	if (IS_ERR(pcf8525->rtc))
-+		return dev_err_probe(dev, PTR_ERR(pcf8525->rtc),
-+				     "failed to allocate RTC device\n");
++	ret = pca9641_request_irq(data);
++	if (ret)
++		return ret;
 +
-+	pcf8525->rtc->ops = &pcf8525_rtc_ops;
-+	pcf8525->rtc->range_min = RTC_TIMESTAMP_BEGIN_2000;
-+	pcf8525->rtc->range_max = RTC_TIMESTAMP_END_2099;
-+
-+	if (irq <= 0)
-+		clear_bit(RTC_FEATURE_UPDATE_INTERRUPT,
-+			  pcf8525->rtc->features);
-+	set_bit(RTC_FEATURE_BACKUP_SWITCH_MODE, pcf8525->rtc->features);
-+	if (irq <= 0 && !wakeup)
-+		clear_bit(RTC_FEATURE_ALARM, pcf8525->rtc->features);
-+	else if (irq <= 0)
-+		set_bit(RTC_FEATURE_ALARM_WAKEUP_ONLY, pcf8525->rtc->features);
-+
-+	scoped_guard(mutex, &pcf8525->io_lock) {
-+		ret = regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL1,
-+					PCF8525_CTRL1_12_24);
-+		if (ret)
-+			return ret;
-+
-+		ret = pcf8525_configure_crystal(dev, pcf8525);
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_update_bits(pcf8525->regmap, PCF8525_REG_TS_CTL1,
-+					 PCF8525_TS_CTL1_TSM | PCF8525_TS_CTL1_TSOFF,
-+					 PCF8525_TS_CTL1_TSM);
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_assign_bits(pcf8525->regmap, PCF8525_REG_CTRL5,
-+					 PCF8525_CTRL5_TSIE, irq > 0);
-+		if (ret)
-+			return ret;
++	ret = i2c_mux_add_adapter(muxc, 0, 0);
++	if (ret) {
++		pca9641_cleanup(data);
++		return ret;
 +	}
-+
-+	ret = rtc_add_group(pcf8525->rtc, &pcf8525_attr_group);
-+	if (ret)
-+		return ret;
-+
-+	/* Wakeup must be set up before registering so wakealarm is exposed. */
-+	ret = pcf8525_init_wakeup(client, irq, wakeup);
-+	if (ret)
-+		return ret;
-+
-+	if (irq > 0) {
-+		ret = pcf8525_setup_inta(client, pcf8525, irq);
-+		if (ret)
-+			return ret;
-+	} else if (wakeup) {
-+		ret = pcf8525_setup_wakeup_only(dev, pcf8525);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = devm_rtc_register_device(pcf8525->rtc);
-+	if (ret)
-+		return ret;
-+
-+	if (irq > 0 || wakeup) {
-+		ret = devm_add_action_or_reset(dev, pcf8525_quiesce_inta, pcf8525);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	/* Keep INTA masked until the RTC core has finished registering. */
-+	if (irq > 0)
-+		ret = pcf8525_unmask_irqs_inta(pcf8525, true);
-+	else if (wakeup)
-+		ret = pcf8525_unmask_irqs_inta(pcf8525, false);
-+	if (ret)
-+		return ret;
 +
 +	return 0;
 +}
 +
-+static const struct of_device_id pcf8525_of_match[] = {
-+	{ .compatible = "nxp,pcf8525" },
++static void pca9641_remove(struct i2c_client *client)
++{
++	struct i2c_mux_core *muxc = i2c_get_clientdata(client);
++	struct pca9641 *data = i2c_mux_priv(muxc);
++
++	i2c_mux_del_adapters(muxc);
++	pca9641_cleanup(data);
++}
++
++static void pca9641_shutdown(struct i2c_client *client)
++{
++	struct i2c_mux_core *muxc = i2c_get_clientdata(client);
++
++	pca9641_cleanup(i2c_mux_priv(muxc));
++}
++
++static const struct i2c_device_id pca9641_id[] = {
++	{ .name = "pca9641" },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(of, pcf8525_of_match);
++MODULE_DEVICE_TABLE(i2c, pca9641_id);
 +
-+static const struct i2c_device_id pcf8525_i2c_id[] = {
-+	{ .name = "pcf8525" },
++static const struct of_device_id pca9641_of_match[] = {
++	{ .compatible = "nxp,pca9641" },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(i2c, pcf8525_i2c_id);
++MODULE_DEVICE_TABLE(of, pca9641_of_match);
 +
-+static struct i2c_driver pcf8525_driver = {
++static struct i2c_driver pca9641_driver = {
 +	.driver = {
-+		.name = "rtc-pcf8525",
-+		.of_match_table = pcf8525_of_match,
++		.name = "pca9641",
++		.of_match_table = pca9641_of_match,
 +	},
-+	.probe = pcf8525_probe,
-+	.id_table = pcf8525_i2c_id,
++	.probe = pca9641_probe,
++	.remove = pca9641_remove,
++	.shutdown = pca9641_shutdown,
++	.id_table = pca9641_id,
 +};
-+module_i2c_driver(pcf8525_driver);
++module_i2c_driver(pca9641_driver);
 +
-+MODULE_AUTHOR("Lakshay Piplani <lakshay.piplani@nxp.com>");
 +MODULE_AUTHOR("Shiv Prakash Gupta <shivprakash.gupta@nxp.com>");
-+MODULE_DESCRIPTION("NXP PCF8525 RTC driver");
++MODULE_DESCRIPTION("NXP PCA9641 I2C bus master arbiter driver");
 +MODULE_LICENSE("GPL");
-diff --git a/include/linux/rtc.h b/include/linux/rtc.h
-index 169d93520dbd..4ec0da0e115f 100644
---- a/include/linux/rtc.h
-+++ b/include/linux/rtc.h
-@@ -189,6 +189,7 @@ extern struct rtc_device *devm_rtc_device_register(struct device *dev,
- struct rtc_device *devm_rtc_allocate_device(struct device *dev);
- int __devm_rtc_register_device(struct module *owner, struct rtc_device *rtc);
- 
-+time64_t rtc_time64_add_offset(struct rtc_device *rtc, time64_t secs);
- extern int rtc_read_time(struct rtc_device *rtc, struct rtc_time *tm);
- extern int rtc_set_time(struct rtc_device *rtc, struct rtc_time *tm);
- int __rtc_read_alarm(struct rtc_device *rtc, struct rtc_wkalrm *alarm);
 -- 
 2.34.1
 
