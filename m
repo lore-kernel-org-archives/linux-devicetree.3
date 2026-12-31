@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798706919;
-	b=tsZQcr4HpTFa0a5E8VZM8VE0w2VPNJga/4fYk1zRZwl7CZ0YdAP6gH0XaNK6plUXvCb9
-	 x61DoU98Zrlv34vNlVkYJBB5xepLEkrTSQ43uCm1KVNRVzFuXot/2QhbcjT/tw7dnEWRp
-	 yF544IHsJOcv+hIwg8eyvaSPcYVKpKXcm6WOTSmROBTfyyFpQGRoYgV1O8IaxIkYoIe2y
-	 EkCYn6fkMLsoKnxN8RNAEySkJaWxGFfr++5cGWPrB1vKceTq85LV+Cv+mRKbzgWi8AQjJ
-	 BfyI0eeDAS+XXPN/r0lwvZXUt1YDpM+CZF0rNow0UQUXGn2TYqFpTUFx1EjRioQ32rg==
+	t=1798706920;
+	b=WBbgtMFKLzDmhsfZdHOqVBLny7rHdz64vM1mIVgyNjTEwdwfKJCss0bQhOBx/m+ApvVi
+	 32Af3iqcrOwalClpm+2UALAx1qAIoj9gtteiLXwyH+f66VUbM/xV/0piy3cAMSaRU8Wc5
+	 hxVZxzToLe+kx+V0DOhnGjKZdYyNrxTC4zA1Fcj2dx9hyI2rjJPevmg2BJqM/KDeQkEaP
+	 LRFGRcIHDACOTeUstXe+4MhfQlPQEkAlUVj+Hero6f78ksUnQpRIREZXtaKcHtg3tOTf/
+	 knPqknsq/h8jUrJ9K95FyRr5NMRXuXvAyrzEoT5kYLCiuEh6cna1zDuDdevfXNyYFYw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706919;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=CXMZlaEr95bam8ZqOIxKP6dyH/gKkCNxTZt8sb+cQY4=;
-	b=mLMlHRzHUzY1WBIlFOc6D/nwE4+20SOfFNwnGdPDaqrKvWQqUT21cuziDJSg7bZyE1Ly
-	 qkR0mm+1bVP8Jji3zCFovnKzj8iI5ELJ1apG+LCAYt5h8gWd26JabKDdArJdcfv8zcQ8T
-	 IyklsADMXyJqQm/pf2BM572fKephX3E/CxqeNEhz+yhNvlxYI6tpixLGWZQ6t4tx+wtHZ
-	 6YnHbdSFa1JZofzLTE0veuc4cFXU6ybiBNEFW1kX/KEeHyP3NHLuUUcwbLAuMgnMFKNvk
-	 sXgisqvWRjbp4FsnLimtPsB5wDZuktFb66396eQxRZ2YfzvuuKZ2dg8sa1UwH89dEgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798706920;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=faqSJHmib2Q/GzNTndIz54aQylUQDAU7ZDyOVUkf3IY=;
+	b=pyhuaGje8hTsh0YiHCRDS9Ae+FusyLwbBtZQQd3wrokjiq9vd4MzsGyC7Vb20RW5rrl8
+	 6C1JBjxWhronnrqz/OseOnqmimjUWnINZyA68uhcdXsylAGJtDAnabzRieDTiXjr1Fym0
+	 OPrrzMh2GtpZ9zPosTi6lkZML0YrfVa6Cc2ul9PXpBkeK2xLQ546UG6t1+fjWwrOsev4g
+	 SvNr7P3ysly9YeOaqF6ikaiPU8YrlI2qpsAzMhdoteLCr5OTpY2cFpkqmAkgzCAPQnUKv
+	 4cOU+GD8ujvb9Nq/p4BU4+MjXuzeuqsDDwMSgXhDuvAwYLLaEIlPeX8L+unOK+UWMLA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWcyDBTv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hz7SO45R;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B57A7606A683;
-	Thu, 31 Dec 2026 08:48:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F2EE606A693;
+	Thu, 31 Dec 2026 08:48:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWcyDBTv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hz7SO45R
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798706919;
-	b=zsZweh4kr3EEyvNUFV05X7eBum56vhrDQKTj8X/1bXkPpcYaiczlASvEfyPADNcBE9yo
-	 cXGtpk8qVQly15Aj2XYza+unK597vZRgMf4ZimEi7oXbhhkYY0EzLFRHjFRSU36an0h2D
-	 Eo9qw5leKnJ9D9pN/iroaHCcetJNrI5hdcls9iVIg+Ui2pDlrMEY8MOwlT2+chD/hjTfl
-	 UOGhMIOZfHVrB/lmA22RNLFKzaS6LtxQdZJlMbvHe9obz61PfZ4qgm6UxYisOnq43jpY4
-	 Y6IwWwKRjrXugDFohogLmvhhOGVU8Bf6j1S+DZ17Po/fBNqrac9by+hSRtrgxvLmifQ==
+	b=pfERVo8pqqBiHhBcdSB+CJ//1MzO6lTTnN3XWwFFpTRdxpVIbWz3V209D8p0b5sV76tR
+	 RB9R9z4Y3GpWpgtho35ZBtxGNUslSV1Z9hFAbnnjP6sVs+d5i8dMobR7w9BgBG/wRNEfm
+	 2uuavp942HCky8MXYDrm2gn+3RtLL5y0PkS0PU41Dso4U/fjR+3v7qkKsiM9YBtDaWtai
+	 1YAPtTUGCLpTDabl2oRxcBBK96wnnKQwdezXHHWd8p989Q3NBpWRgSzCTUoP+GrXQmyiX
+	 SgJobCg6VBLyxP8816sAJ2e3wImK8vGcHqDT3hVhf77ad2zUJ8d8lA2Iq9dmtj69pZg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798706919;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=CXMZlaEr95bam8ZqOIxKP6dyH/gKkCNxTZt8sb+cQY4=;
-	b=P4qvzf8bMQDs6iC8YmHenT9had9uDFGU4lwsDdckseBXl6FQlqkmyk1B04zqZAAbISvy
-	 mcZ97kWHVp2ike6spm0VWGYpWZeYuYm/5lowCaOrKNEPLt62YCTwblcKOlnl2HiPqymj0
-	 V1LrrJjvy0WvrD2Jtj48XAKJUF4K9IXghh9fEyo32y31n/NjQQCOsjLisWY+G56yfmSlI
-	 xMueR++PCzWwnefxLmNn4lDyV17JnbskjIJcuYWKmeR9C3mezZdla8xzzGA+oyuCwcMmS
-	 Q8lueT8HojPFCLMcRz0sfIdOmf89tNYPcoxDKqN6pwIAovorAEVC7z6YXV69t0SCopQ==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=faqSJHmib2Q/GzNTndIz54aQylUQDAU7ZDyOVUkf3IY=;
+	b=NnD/DfBOfR4O+OweZ2u8ZlDlE8TOpVf9L7C8hoFFq79tn8cAtD9LlRmhwqU2oM1JxteF
+	 s8opdttqM9Myyrbujk8iWbO3z24eo4S8a7FeX8ej8sfea6ouA/i8vFTQIhHvsYQQbomI5
+	 2ySYHzha8evwbx7WD6FVSDZuRpwYKxMbh71YGv1ex4qgxwStN8brUaopovcH65jJGmaem
+	 5hfG+0+YteW0XEZ2V1vfDvCMF8phs6Iemlz3CNQXe/QsnP3hdYzc65rEr+82I4CQb1wq6
+	 4P4wksqoSP4V2AMmqAwUPwzLfEeZlUekiws/c+IhL1GuxSWLhKmAqqh/qRzKUMCLIJg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BF0541F000DA;
-	Thu, 31 Dec 2026 08:48:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 662511F008B3;
+	Thu, 31 Dec 2026 08:48:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798706919;
-	bh=CXMZlaEr95bam8ZqOIxKP6dyH/gKkCNxTZt8sb+cQY4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=EWcyDBTvkfeActuUTP4GIHMI489oorSbG8t7lnd/9QCgz2GtciqNWoOhfjrauLNjE
-	 C6BUUCr2hCusfbvCA+/FnifWRtktcTeSUwwq36cmje4/jSjEoH/00yGdQiEBcfx6nU
-	 idsT3wO45EPYSAdQHTbnGfZZZZN9t1qZgVKd+HeHg0Tp9z/Zf/K1ncaZzg8wi77H1Z
-	 tjx/l26XynoqeF55LgrN1XaWmAFzW7b58j1vcibicNykS61iu47lyENBrg1fjbochR
-	 0dcAPFLhcjPeD/v7WyzGA8CJUGNFNa/YyBOgNFdDU/HAIANmnr9QkJsTgW+mtJ1SvO
-	 Diq5mc9O8hS/A==
+	bh=faqSJHmib2Q/GzNTndIz54aQylUQDAU7ZDyOVUkf3IY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hz7SO45RTiVC4OEOYKdII252CTpJGEP4k6sGIWLBh0uLNKFwSNlcVd+gTFVyg8lOj
+	 HWRpQiLPFb2FtPaFZBGRNfuzv3EwDVgiGQ9Q/EopXrSY2CKSJKBEvLJKFYhFaUWVtr
+	 svo/UsSdB7gWXzmnHi8CNvi2/PZzYUqUENnZmq/7uxhDrLCQDYoLPAmQlU/MWnRXEd
+	 QiBANhm0eHywoplyL0bFErQdzh6Pni7Q/ug2e8TdnyA8lQE82+jrWF9Lb/QA8rAYeN
+	 IcQl7f1rN4n5QUqgSxdhnmckR7GfLaYSkTnDHTM/hLA4JZah+Yk1ZBLoFWTTqTFr71
+	 Z4GxEhhM5g6cg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1A82E58DF4;
+	by lkml.kernel.org (Postfix) with ESMTP id E694A58DFC;
 	Thu, 31 Dec 2026 08:48:38 +0000 (UTC)
 From: Long Zhao via B4 Relay <devnull+longzhao.ambarella.com@kernel.org>
-Subject: [PATCH 0/3] pinctrl: ambarella: CV75 SDIO IOMUX support
-Date: Thu, 31 Dec 2026 16:48:27 +0800
-Message-Id: <20261231-b4-cv75-mmc-pinctrl-v1-0-0584847679f4@ambarella.com>
+Date: Thu, 31 Dec 2026 16:48:30 +0800
+Subject: [PATCH 3/3] arm64: dts: ambarella: cv75: add the SDIO IOMUX window
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,11 +83,9 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIANwWNmsC/yXMQQqDMBBA0avIrDtgok1Jr1JcxHHUKZpKoiKId
- zfa5Vv8v0PkIBzhne0QeJUoP5+gHhlQ73zHKE0y6FwbpQuFdYm0vp44joSTeJrDgM6SNcZY2zq
- GVE6BW9nu66f6Oy71l2m+VnAcJ7HCfhF3AAAA
-X-Change-ID: 20261231-b4-cv75-mmc-pinctrl-a9c966699fae
+Message-Id: <20261231-b4-cv75-mmc-pinctrl-v1-3-0584847679f4@ambarella.com>
+References: <20261231-b4-cv75-mmc-pinctrl-v1-0-0584847679f4@ambarella.com>
+In-Reply-To: <20261231-b4-cv75-mmc-pinctrl-v1-0-0584847679f4@ambarella.com>
 To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
@@ -97,54 +94,46 @@ Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
  Long Zhao <longzhao@ambarella.com>, Long Zhao <zl020895@163.com>, 
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798706916; l=1548;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798706916; l=929;
  i=longzhao@ambarella.com; s=20260730; h=from:subject:message-id;
- bh=s/Eoc4rJ9cFtLoJdaiZKmf0LpUy++3McYIe+Jco22Cw=;
- b=VIywYA2P7UuZULWMeeAhnZaD5M+yqdx/u9HK6W1gm+wz/fuQKhiB+XYrVf3QkwKYw0/9ceM5W
- wP5rZqy/yIIB0Av2J+Pbc94+Mf/7RXH6+seXi67krxeUh5brrzpwS1X
+ bh=8oKu6DbDfvR5KOTs0vlc/mGL8d4fp0Jd0wbQ6tOmME0=;
+ b=fzbtbfgZLB3yj0TxfvdDd6VU0iJyQZCWY5bBB+x8RqkoE2Ro1sAFlcQd5sxytJ8cYGm3q1wyf
+ kVyya3+sMnjAqcgicDBF4QPKcYRpYvKxBw8mMN7BDqvGCY8G6LmCYMa
 X-Developer-Key: i=longzhao@ambarella.com; a=ed25519;
  pk=/xGhPTOX0/eYsyTWzyjjgAIW1Z/YD+IlnOnvcdRozow=
 X-Endpoint-Received: by B4 Relay for longzhao@ambarella.com/20260730 with
  auth_id=903
 X-Original-From: Long Zhao <longzhao@ambarella.com>
 Reply-To: longzhao@ambarella.com
+Content-Transfer-Encoding: 7bit
 
-The CV75 pin controller has a second IOMUX block at 0xe4011000 for the
-SD/MMC pins. The block is write-only and only the SD pins are behind
-it, so it is a second register window of the same pin controller
-rather than a separate device.
+From: Long Zhao <longzhao@ambarella.com>
 
-Patch 1 extends the binding with the optional second window and names
-both windows. Patch 2 teaches the driver to keep a shadow of the
-write-only block and to route the SD pins there. Patch 3 describes the
-window in cv75.dtsi.
-
-The main IOMUX window stays the first entry, so a controller without
-an SDIO IOMUX block keeps validating and working with a single
-"iomux" window.
-
-Verified with checkpatch, dt_binding_check, and a COMPILE_TEST arm64
-build of drivers/pinctrl/.
+The pin controller also owns the SDIO IOMUX block at 0xe4011000.
+Describe it as the second register window so the SD pin groups are
+programmed in the right block.
 
 Signed-off-by: Long Zhao <longzhao@ambarella.com>
 ---
-Long Zhao (3):
-      dt-bindings: pinctrl: ambarella: add CV75 SDIO IOMUX registers
-      pinctrl: ambarella: add SDIO IOMUX support for CV75
-      arm64: dts: ambarella: cv75: add the SDIO IOMUX window
+ arch/arm64/boot/dts/ambarella/cv75.dtsi | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- .../bindings/pinctrl/ambarella,cv75-pinctrl.yaml   | 17 ++++-
- arch/arm64/boot/dts/ambarella/cv75.dtsi            |  3 +-
- drivers/pinctrl/pinctrl-ambarella-cv75.c           |  6 ++
- drivers/pinctrl/pinctrl-ambarella.c                | 88 ++++++++++++++++++----
- drivers/pinctrl/pinctrl-ambarella.h                |  7 ++
- 5 files changed, 103 insertions(+), 18 deletions(-)
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261231-b4-cv75-mmc-pinctrl-a9c966699fae
+diff --git a/arch/arm64/boot/dts/ambarella/cv75.dtsi b/arch/arm64/boot/dts/ambarella/cv75.dtsi
+index c36b6af48237..0222d2e031f5 100644
+--- a/arch/arm64/boot/dts/ambarella/cv75.dtsi
++++ b/arch/arm64/boot/dts/ambarella/cv75.dtsi
+@@ -87,7 +87,8 @@ uart0: serial@e4000000 {
+ 
+ 			pinctrl: pinctrl@e4010000 {
+ 				compatible = "ambarella,cv75-pinctrl";
+-				reg = <0xe4010000 0x1000>;
++				reg = <0xe4010000 0x1000>, <0xe4011000 0x1000>;
++				reg-names = "iomux", "sdio-iomux";
+ 				ambarella,drive-strength-syscon = <&rct>;
+ 				ambarella,pull-syscon = <&s_scratchpad_syscon>;
+ 
 
-Best regards,
---  
-Long Zhao <longzhao@ambarella.com>
+-- 
+2.34.1
 
 
