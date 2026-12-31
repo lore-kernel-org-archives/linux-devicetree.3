@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798710407;
-	b=llSIw4wGX9CtWZJ/Hhg44BeiXeojGRTyHFwLC4zF5C/le/zvYJr5adDE4zW/z/Fam3hC
-	 vQJKjpD/uhklYR8FNGKh3NnXA4rCbYpcngDFWhHVNeNtyE7Nfq9LF5XkVgbtTycCKdI7X
-	 mIMfrZCOE43EruPlP/pyPMQ+rqP/qc1+LYob9Y6hOnDOKan88RvpVb4pWjTEHjRKCMhQU
-	 aNjdTHzrIgGHTpT9YQ4Vr88DgUxUpEGUVvtC1s3U7WEFnz066HPyKVemxjKWXHQKOaK+C
-	 QvuOpXOfCnO+mbXIsiiaHdX38FLd6inX+CJhJf4QYCdpYy6OXjxDNOT6OpOSXAl5w6w==
+	t=1798710454;
+	b=VuN9zBTiSeHD8DBgGUrUMGAAbMKPxvSI09qxDi2FyiLV0ImYTXNdRw9h+rdTl9EiehFO
+	 DOv7NM9e4t4xluoPbRRJPAtQftQuPYT4ABzD+MbA7qfXdT0U1fTnJLmkrMSxbmgmQlr/o
+	 VZ/ZTrq1lvWyr8WG3X5v9keO1mDCgWUPyA5VEcUWkFqjQdBmx8hFWb2HTfGRrHWikLQsh
+	 HJDrL5bd5TikEbUSzIRQ3jm+xL+Vww7n2bSyJQ/LhmW6NhxWaIJUGX8KxxoaAAI2a4yyK
+	 nFOfeiynYWxJcRCsZTT6aOsNZPSjeCNcrA+/0DUWFc5HLMd+Q71+fgT3M4PBkNvkz4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798710407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710454;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=q725CfvRfE1fOtFTpsr+0aboJGe0PYKqwSvMCEIC/ls=;
-	b=Gt3Kez82MZG+wzGPa635dNrrm4Z6sQKaQTlqysiBsOyd+hFRpuCxRg2psOSc4j7SJLYf
-	 bqWPx4rxqpq53yermYUYZOukTeL7uwDxR/0X1uFNK6puDLJigUZWTzaNC2vGuMTjVp1/9
-	 NQbqZ14ogX9scbJPyEhcnKyNecGJEjUrAWcNXYWK/9EcBZnXDmdzFFLwcRWH/BZbm8bcZ
-	 KfHZAode9N8QaDg3+GJXFEA4apGFUaUU9YctS4xlrE51nm+MsZJDJqjtPs+S6muI+Rsj9
-	 zlUB9KnvY7pbdFs9vFEeWTYQJVKnnM229+jMst9ap1isIo426iIR49iqLx8pQx7zclw==
+	bh=UmBmsyhXhpQnpaQfW+hJ6gAaX9I73JNPCzw/SQnMVBo=;
+	b=BTFfDgwdPzrtuaZMpwPEK954V5s+kUQ/q78dupnTT51yLUKDTPrqiQGglhg9X2dsyAE1
+	 7aMw+Cj8kBuwqbxgMW+6tp9g7MTORhsfId9CCM9EWj+olgfKOtISSlR/2bXUvjNDKQv15
+	 wzYqOQV8jsrfORKUzfIUpA7Xd9bNhiB4nwReQUpag7YeGlUF0DKz9qlL3IiDpqqqFO3vl
+	 JoS9g7PaI+lTmUxaxUTvjiOKzVNX9SldNaVYyK+3msgd+9DmxXwexL14VX4y9trK7Jrmi
+	 3eqL7R5fFXhfEZCOY9Bg83sPZG7+O2kz47xTvdyfv9jUtq5/ZN+PrAjYYe8KPf4/1bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxIVzOom;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Gz/j11sX";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE3A606A31F;
-	Thu, 31 Dec 2026 09:46:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C9F606A31F;
+	Thu, 31 Dec 2026 09:47:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxIVzOom
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F4611F000DA;
-	Thu, 31 Dec 2026 09:46:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gz/j11sX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 725EA1F000DB;
+	Thu, 31 Dec 2026 09:47:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798710406;
-	bh=q725CfvRfE1fOtFTpsr+0aboJGe0PYKqwSvMCEIC/ls=;
+	s=k20260515; t=1798710453;
+	bh=UmBmsyhXhpQnpaQfW+hJ6gAaX9I73JNPCzw/SQnMVBo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CxIVzOom6akHJHr99SrXNyn+IOQAWG+1zFJ5C3Fs0VNsupdYWNfObklo0nakBYvnx
-	 iIDVmh0rjiY5ZOU/NYwTIWqj0LrCm8aEaHdtdkQshxYW7T1QS9ZPzu0NR8G9YUE/Sc
-	 pg6DOM+1XYeyaplQlWf6I8GPdCr7ul6dWg8NDNjunWom0UHZzyg6VHwkJFLx7njNEd
-	 lIax3gHuQ+POihwcU419JCy8BYr+UVHTMbAhAqERZksjjBpdi4/dR8e2j0HZq99TkD
-	 PhZmhdqqqqNdyp5cUKYoIJi5V2E//qsRPQeVkYQEGIYN4cGkCTRBCvTLcJOiA4Ch6Z
-	 LcjHwj4XSH/Cg==
-Message-ID: <sashiko-outbox-293802@kernel.org>
+	b=Gz/j11sXuMYWmuzrdOj84Nv8yGVNjJnqUYVsMOKWRimSculDCCRKThMJyZHFuOUi+
+	 lMudiJ1m6RNDkvmSa+VX4sCZf8VnUm5x20PAcfbhf4BwsvN2Ucl2uIegrurp+kCea1
+	 6RBhXA2W0xHvnF/lCLczMRlnMMzVW+iyWxAT/1ZutSOlplbG6XvRCXh/3CnjC8g79b
+	 q6VSwBxvHXjK6FAlzNvMccoZNBM652S9bypPdN0fFEIrfD8paeTb+pFWlVW6RDBk2k
+	 CCs4EUuEz+/9GDjS3r2PUyW+OImzHqZ3MjBu9VE0CBwO8IwROernWrsLpr367Ya5eu
+	 OLxREnFrDm24w==
+Message-ID: <sashiko-outbox-293805@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 01/10] dt-bindings: iio: adc: Add "qcom,adc5-gen4"
- property for ADC channels
+Subject: Re: [PATCH v5 07/13] phy: qualcomm: qcom-uniphy-pcie-usb3-28lp:
+ Assert reset on clock enable failure
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jishnu Prakash" <jishnu.prakash@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231-pmic5_gen4_adc-v3-1-e0a9dd66e52a@oss.qualcomm.com>
-References: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
- <20261231-pmic5_gen4_adc-v3-1-e0a9dd66e52a@oss.qualcomm.com>
+To: "George Moussalem" <george.moussalem@outlook.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-usb@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261231-ipq5018-usb3-v5-7-487dc1ef1241@outlook.com>
+References: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
+ <20261231-ipq5018-usb3-v5-7-487dc1ef1241@outlook.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,64 +61,33 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 09:46:46 +0000
+Date: Thu, 31 Dec 2026 09:47:33 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: iio: adc: non-extensible boolean ABI for
-  qcom,adc5-gen4
+- [Low] phy: qualcomm: missing Fixes trailer for commit 74badb8b0b14
 --
 
-commit 05d20ced79aa870e0fbeb4ebfcaff692b20ca36a
-Author: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+commit 2219d66ea3059675c98273a54fe617576166596c
+Author: George Moussalem <george.moussalem@outlook.com>
 
-dt-bindings: iio: adc: Add "qcom,adc5-gen4" property for ADC channels
-
-This commit adds the boolean qcom,adc5-gen4 channel property to the
-qcom,spmi-adc5-gen3 binding so channels on secondary PMICs with Gen4
-ADC peripherals can be marked when the master PMIC has a Gen3 ADC.
-
-> diff --git a/Documentation/devicetree/bindings/iio/adc/qcom,spmi-adc5-gen=
-3.yaml b/Documentation/devicetree/bindings/iio/adc/qcom,spmi-adc5-gen3.yaml
-> index 149f4af8f4b8b..baa1e5d76e1f8 100644
-> --- a/Documentation/devicetree/bindings/iio/adc/qcom,spmi-adc5-gen3.yaml
-> +++ b/Documentation/devicetree/bindings/iio/adc/qcom,spmi-adc5-gen3.yaml
-> @@ -83,6 +83,15 @@ patternProperties:
->            This property indicates ADC_TM monitoring is done on this chan=
-nel.
->          type: boolean
-> =20
-> +      qcom,adc5-gen4:
-> +        description:
-> +          Indicates channel is of type ADC5 Gen4. This is needed in case=
-s where
-> +          the master PMIC has a Gen3 ADC peripheral, but some of the oth=
-er PMICs
-> +          it communicates with have Gen4 ADC peripherals, so channels of=
- those
-> +          PMICs need to be marked as Gen4 to ensure their conversions are
-> +          handled correctly.
-> +        type: boolean
+> phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Assert reset on clock enable f=
+ailure
+>
+> When the PHY fails the enable clocks, it leaves the PHY out of reset.
+> Fix this by asserting the reset before returning the error.
+>
+> Tested-by: Stanislaw Pal <kuncy7@gmail.com>
+> Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.co=
+m>
+> Signed-off-by: George Moussalem <george.moussalem@outlook.com>
 
 [Severity: Low]
-Should qcom,adc5-gen4 be an optional per-channel compatible (or a single
-non-boolean generation property) instead of a boolean flag?
+This fixes an error-path bug in qcom_uniphy_pcie_power_on() that has been
+present since the driver was introduced.  Should this include:
 
-Encoding the ADC generation as a boolean creates a non-extensible DT ABI:
-later in this series, commit "dt-bindings: iio: adc: Add support for QCOM
-PMIC5 Gen4 ADC" already has to add a second boolean (qcom,adc5-gen3) with
-mutual-exclusion rules, and any future generation would add more.
-
-In commit "iio: adc: qcom-spmi-adc5-gen3: Add support for QCOM PMIC5 Gen4
-ADC", this flag selects a full Gen4 descriptor (channel table, decimation,
-prescaling, and 16-bit scaling), which goes against writing-bindings.rst
-guidance not to replace a specific compatible with ad-hoc properties.
-
-The description also does not clarify that every channel on a Gen4 secondary
-PMIC needs the property; omitting it silently falls back to Gen3 14-bit
-scaling in qcom_vadc7_scale_hw_calib_therm(), returning -EINVAL for codes
->=3D 0x4000 or inaccurate readings.
+  Fixes: 74badb8b0b14 ("phy: qcom: Introduce PCIe UNIPHY 28LP driver")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-pmic5_gen4=
-_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-ipq5018-us=
+b3-v5-0-487dc1ef1241@outlook.com?part=3D7
