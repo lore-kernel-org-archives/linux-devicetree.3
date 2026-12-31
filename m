@@ -1,172 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=60.244.123.138
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798682905;
-	b=SEPgHYTq5jb09HbEu1nuwkUavy4a7UEqn0XsSFO7xSbRNDZ5i2HlSNsbxk3+FjkMet6I
-	 mBN9FH4MNeIPQvRAASWPSiZRMDk7sn8J3NEw/q84vfAc+kYrZaHNR1MjzK6u5y/2ZJpAw
-	 qMMbMQWMhyxsSmzA0ZuwNSezzDbDNKx7GOCuzswcEs5cQzIFcUNi3oEkYBcrED5iqamZ/
-	 m40DVU2NVzgmRI94SbPAU+8KqDy6h68smhTyJgekvHstEZmBfCQMylml9J+zW1sFmw4nV
-	 AKsEjWWlOxyaRZIpfQfJzb8c4NEAhSzYoqnjmhiGVO2YR4VT/qKTddZQr6q+1+TIWJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682905;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MTK;
-	bh=18rWdOXOQzR7WwLeKS2pzZIecwNz8E2OLv/DX9Tc68s=;
-	b=5ZDWpPjIotFY1CsI98OszuwY38xiY37Vpz+yu3QVfjWRoF4uJInhZr9c/S0qjWe+pUAx
-	 pGMUKVoxNnVMXeOkKgseZI5dHWVb7BeWjVzL8XTEqhH8lJwimU4TfBn7Yy5yIcMgC7CH8
-	 h/oygBN7aNvawNaS/fhzm+BFkiqSA0vMamA4il5KsBSX2GT0r5ShxNHDBR5/yhGcqP7z+
-	 OTMGPd8Gi98sdPcS5aYmbSBxffm8mgcQP6Qe8aR7MXZjTOlzzn2K5c0MA+tZT74HpeABT
-	 0CnRy5ndowxILv3ILm9dcS1EpRwYI6eUA5M6AyELFYcN5pF/D83kqglKEgPLhnhsuJw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=hhHisF46;
-	dkim=pass header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=V6GSAirc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798683106;
+	b=uz5p4YoDzzujR0aX0NgKtnqJoFKTU4FdErKvfG5LkAXgOqTv/yKDGDi3r+S/XfRSME9g
+	 dmUyFZ7KYMX/NvrtahG8oHpNi2NqSLB/5eOjBBl0qelMF0QHsgGflDLHyNBjvuoth83zR
+	 E+ddcUUP3PdiU59a27PQYwjISbFqZ5cwVws6rFyYyp3g/7Tvpikwm7U9U3KAXLX7KMNWJ
+	 dsmSN2mSN/CeGeNib+CeM/oD1cT+p685BY5OGnTmBP/KfxQfEROK7ZWelbxFdtAvHYqHH
+	 xvwaGvw6hQ8Q9GmHAoA4aRY5r9VVngHpLPTwBQEU5GFLs1rUSktn3rxkuRngt9nQuRw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683106;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=VtqjE9anxmH008LGz+5D0s4y9w0Y3qspM2b1wxDUFIk=;
+	b=JgTSZkRtWXCx8AmuBhmcU4ANTcHaEFj3f517e4ZbwWZzyffheO0zOX/yKB9X817+iv2e
+	 gX2BP3zuk1pznPvidE2D26LxTsxZhTPRt2ESFlGYmmH66GczCcSpL7WaVIt3FRszRHuur
+	 LRO+nPId9NkYaNOIzfcwx6zZBuQLPeQLJivJdybzJZTjQQXtD6cVvfsoTnnMuB+ZXTKyW
+	 s8mE86dbF6/pECxslBb/gnwpED4m3cAcsAdriCtsNLlL9k5p37KVTScu4v4eFhDfD1H9g
+	 hKYd5POyi65Y+v6EWWOpNgLpH3eJAUYLp1ys4UGmHdJz84YG7X/528tqXKBsamimMbA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.145
+Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8323606A31F
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 02:08:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8323606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=hhHisF46;
-	dkim=pass (1024-bit key, unprotected) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=V6GSAirc
-X-UUID: 0b2af7e804bf11f2b9cf3d4034dccee2-20261231
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:CC:To:From; bh=18rWdOXOQzR7WwLeKS2pzZIecwNz8E2OLv/DX9Tc68s=;
-	b=hhHisF46CpWMETmNft8QmXwHiTcz1uPD95jWkxFF+PVV0LJJ2YqXLKWsu5CFsSm9z2TRENerDwM9iSJHfamqTIc/Jrvh10Jwbqy6xHZwlADnsgXO0dd9XE4ixoDKoue9NCx45XSN3YZjsc9fazeeeB2eY8HhWR+8zaxXZqkcrKo=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:57991032-b73d-4d29-8497-bfbb9e407896,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:6a70713d-76a0-4503-bdfe-7d56f3d6b30c,B
-	ulkID:nil,BulkQuantity:0,SF:80|83|102|110|111|160|836|865|888|898,TC:-5,Co
-	ntent:0|15|51|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil
-	,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 0b2af7e804bf11f2b9cf3d4034dccee2-20261231
-Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw01.mediatek.com
-	(envelope-from <congcong.yao@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1622771851; Thu, 31 Dec 2026 10:08:17 +0800
-Received: from mtkmbs10n1.mediatek.inc (172.21.101.34) by
- mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 31 Dec 2026 10:08:16 +0800
-Received: from SG2PR04CU009.outbound.protection.outlook.com (172.21.101.237)
- by mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Thu, 31 Dec 2026 10:08:16 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qas4tbiD7cXuB/npwezV6bXjSykhorXq/N5WJjfAyMfQrwhK838iKOTULMhUocG/nBB8H0lJA1YwJFRuSP0ADnQTaD2+piJ5rLNInHowVa9NNPvhziYDtk3EM6RcrpI191UM7j2hJ8XiVajHcNOybUM/4pQAdr9DynB7NewUylQktyPSm21XiTtZ1Ee1uRRPsqy7cqHG4+dTTy/8z9TGnrXT7rAIoducAZDndnr1dHHWZtBoWyytq/dLnFABTe3A2eSLh8Hx79yhIQhuatPMj4Yh+YGyROcjj7seiW9G5RsO7LnWUQ9ndOZDU2wSbGa14QPhXuOSjdqVzR4OvQ6Otg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=18rWdOXOQzR7WwLeKS2pzZIecwNz8E2OLv/DX9Tc68s=;
- b=lNnOSfyPMNq7ZP6fomN0VtwYpd752kQLxEizEqe87p0pni8g6skTxQi1hUOZ2VXuUjfscuEr23mX7dtuda8NAkcjnVLo5liFg6w6odKqu/+b9QeN4RsvsUsDOIYew8m985eBKyPcdO08uVWBf+wMINRZNKeqDeN4oeClvmYsIH0RVQEELWHaheqPbK90Vnebc63Qs5jCW3ExtwbKxGWQ4tWyTCngQN+vV/+hQZhXabjWOlq/SGXqt3IfGOt78rLZzvePjxskF2biWJZSFU20PnN+abtrjkbTfOqr+CUmOKRG6vLW5+JPXLwEv3OOhfEcc8U+gUp3gjYqCAh5ulYt0g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
- dkim=pass header.d=mediatek.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=18rWdOXOQzR7WwLeKS2pzZIecwNz8E2OLv/DX9Tc68s=;
- b=V6GSAircaPfGOJf1dFx30YdNJu9SJgGqzPX5zRjtt1zOie6+iHa8Xu/i/IzoiDWneBQXgpgNOhvgy/Fo5NYNK+hieI8UT7O4/zlnypJwlUePvYkaUWxGG/Zg52h+EE2idtvOVMj+6c5UUxVV/EG1S6Y9x4Pea1AT+nlMdiS5yuw=
-Received: from KL1PR03MB7826.apcprd03.prod.outlook.com (2603:1096:820:f2::11)
- by KUYPR03MB10584.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 31 Dec
- 2026 02:08:14 +0000
-Received: from KL1PR03MB7826.apcprd03.prod.outlook.com
- ([fe80::aad3:42af:9023:583e]) by KL1PR03MB7826.apcprd03.prod.outlook.com
- ([fe80::aad3:42af:9023:583e%3]) with mapi id 15.21.0779.008; Thu, 31 Dec 2026
- 02:08:14 +0000
-From: =?utf-8?B?Q29uZ2NvbmcgWWFvICjlp5rogarogaop?= <Congcong.Yao@mediatek.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
-CC: "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"robh@kernel.org" <robh@kernel.org>, "conor+dt@kernel.org"
-	<conor+dt@kernel.org>
-Subject: Re: [PATCH v2] memory: mtk-smi: Use contiguous MT8189 IDs for OSTD
-Thread-Topic: [PATCH v2] memory: mtk-smi: Use contiguous MT8189 IDs for OSTD
-Thread-Index: AQHdmMvKNqOeVloick6gTdvlj2k6fQ==
-Date: Thu, 31 Dec 2026 02:08:14 +0000
-Message-ID: c9c3b1cf6ca4416bb4b948ced0f1de35ded03c9e.camel@mediatek.com
-Accept-Language: zh-CN, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-traffictypediagnostic: KL1PR03MB7826:EE_|KUYPR03MB10584:EE_
-x-ms-publictraffictype: Email
-client-request-id: 25fa6120-b50a-4272-bb0f-5de2accada68
-request-id: 90368a34-4b02-461f-d606-08df66e2ed75
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|376014|1800799024|366016|261223233116899003|18002099003|10067099003|261028144727099003|261102123227099003|261009223027099003|261022105027099003|261026140227099003|261026121527099003|261021121427099003|11063799006|56012099006;
-x-microsoft-antispam-message-info: RA965Mn0P2Z13lOOpo2km0Qiq/JZHyfd1jabURpZ+guMii2EnV0XlxYAaXb3rSge6WUr6HYFoORSzrVgIqfBP2ofYZACSjh9jBTitp0LzE6qjEnqkDb//ULLudIEGWaSYrnsMTfXVXo2FMOGS4wXXJkkbIId012hdeziI/cCNLgREcWa0ZPeYk81HT1SBnmwkvNOUTJ1rfJvPUs4vmdZjlKNhztgAFfHwVIpRUsuwNDl5rUP2JYEPG5yCm7uL20zQ49CeCNLnll4P1/3LKwpS0RwmhVg8j/opEWRqPlWM9P2CC4QdE9bhE47r3VvMeB40YUSbQM6vveED0lsKGQzQonAAdMUcuXqW+8YMK5TfIwAK8j9e3JGr6gVCrWbGSVWaBUqWxLOxvb1N+92Kpr8SL3M5aXyyumsTMyvvX8O5+/Ot82058kZ1xAw0HrShJOA1tXM2viHGxeVTeGqGOvWjuhm5FZRst6pa0ALWTkPMrEzjSl86lcdZlisITF5nEdrtKDgyRpk6jK92JqVb18/vV+6kyKA+e6dYn8BnrCCDjQuAKXczC+H67OcSBjNYgbMgIR+9UNkbD0QwWvhgF/9p5Zj7W5iAr8SrzLos0puTD3WZNDwnOwcFSfzZ1RrlENp/I33Tc7sGzWgPf+BV6g4fGgczaO1CWqTnoVvYBqP+/k=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(261223233116899003)(18002099003)(10067099003)(261028144727099003)(261102123227099003)(261009223027099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021121427099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?ZXFaK2RBekFxRU9SOGx6OWlvY2VQVTIvRGFPQkVISXo4bnhQTDQ2ZUo0bG1W?=
- =?utf-8?B?QUNlZFRtdjYzY1p2ZCs2NWdzWnp6bE9BSTd1cWllNkEwQzZmUnErNzF6SE5v?=
- =?utf-8?B?NVJ2R2ZpTDRnTmU2cytEVEhBR0grSXQ2bVZQbVlvcDgwbWtTSmtDSUxLQWVS?=
- =?utf-8?B?amxJbUp3cTVacXZFRHdWNTNMRWJPZVI4RlZLN0ltWFhKMGRVZlpKTStTWEJG?=
- =?utf-8?B?eHpIbFFwNG1yZmRpNUgrK0lHL3BNQWJxL2tueGo0bm5JaUdyN1lJNVlaY1dF?=
- =?utf-8?B?U0grUXV2aWxqbXdwNDVnSzc2M2c5TUJZWjlaUytyV3FNYm02cFFBMndjTi96?=
- =?utf-8?B?eEk2Z0R2TTQ3RFNnVzlINVlNdk9IcjA5Y0p6VGk3N0R3YTN5b3h0eHA0QjlG?=
- =?utf-8?B?eXNpZ2R0QUlxd0VqZUcxR3grTEpjNmppYnJPQjI3N04zNys3bUxZMlJkalcy?=
- =?utf-8?B?M25XZERCZUNtWTVzVFhCSjVFTjFUUVNwR01WMnI5NVM3Ym1wMFBxWkJmV0x6?=
- =?utf-8?B?YTBQeUQ4TnE1VEN6a3pPV0JJTlhFQ2VDbkJ3N0U3VlJpbVRaMmZQbHVOVlFD?=
- =?utf-8?B?UGJudi9HazBmdk5XS0FtV2VuTzFneW9QNWx3Z2ZteWVZajV3Mzh5cWtMS2N0?=
- =?utf-8?B?c3VCb2M5K1NuWmNIeENMTjJHUFA4d3o1SmVMTFRHYXd2UjZYV1grdm9hODNr?=
- =?utf-8?B?Y3d3N2thSnhNSFVPNUsvcldNWndwc2RZaUJnaERsck45elRTSnhwVjUzZ3hH?=
- =?utf-8?B?SHNhUy9Ed3RKU3Y0VENqeVlDakc2ZW1xbWJxUlRiRGljMDFrTnVPc0xEQlVO?=
- =?utf-8?B?SWZBQ0VwbnRoVFNxcXNjTUFwUXNyM0p5ekI0L21teXJscG9XWmZaWGtVc1JX?=
- =?utf-8?B?bGNsQ0lwcDJhSVNMeFVpZVA4aEEvWmNVS2NCL01ON0FSeTZOU0QzZDUxa1Jj?=
- =?utf-8?B?K1FoYTgrK01xdkVkQ0s5MXRTbFNNYUNWOFdDSlNsM2lzSWgvZXlDZnJxcXdN?=
- =?utf-8?B?TVRhRHErblpLeVJON2ZraWIwR3UxcE1NeS9GSmtkUzF3ZzBCL3dTNGpmUzZY?=
- =?utf-8?B?L2xCbVE3TWhoVnR0eWwwaGUyeWZ2VE0yeGllQ0I5RnNvSTByeHV4R293SUNo?=
- =?utf-8?B?bDJnUVVPeXNQRzdrVGtFRU12b3UyRXVCNDFzek1GeGlIZ2F5ZzFQdFdqcXdZ?=
- =?utf-8?B?N2RrRTNVeGoxTnE1Wktzckc3ejBqTUNDYm5wYUJZWmVxTytOY2xyNUJYUzFw?=
- =?utf-8?B?OUdDdHoyWDA3TzB4QTFKUmo5bjhXMjluOURDR0x2Z2F4OXNwU3FTOExJbmZv?=
- =?utf-8?B?NjRUcTJIVmRaR21mOUV1VVhmZlhkRXV2c05Za1Z6aUlHNGtqZnc0TzdPaHZy?=
- =?utf-8?B?djkxL0FpYXV2a0ZSenJPZGkyMFNsL3BvQUJQVElQRi9aZU8rbW0wMkZ4a3Bj?=
- =?utf-8?B?SmVWa0ZUMWNjc2J3eVdVclR2OWNkaEkxdFJtaDQ3bEJhb1NTWmtwWnAvWmE3?=
- =?utf-8?B?WG0wd0NTY2tFdXhvYlJhWEJXc0JzUnl5M3hlQ2l1MmoxU2hncUdHcGVLaFlj?=
- =?utf-8?B?TGNjS2lPY3BIdlA4NE1KMHc4eFRsUWdVYjlzUHZnbUZGQmw3bTcwWDgxckQ5?=
- =?utf-8?B?VE91b01VOWRidFlHZ0gzKzVLM2M0TDlVUzk4anJrOFBZUTVSL2dZZ3RkOGwv?=
- =?utf-8?B?UEtYMzFzYTM1SWJmbWxUL2h2S2lBc0tpandNRE9sbGNteXJHaGJpSDZsbU5P?=
- =?utf-8?B?R2txSHZ6TDAvN3BMc09HMVpjaUdCcVRCVFJkRWpYbnA0Q1BWNjY2VFpkK2JI?=
- =?utf-8?B?QlBSNHZGNUF4Ui9lV3JmTjkwbTMrM2J4dXZqdEZ3L3lXNHZxYjhnYlhUVVFX?=
- =?utf-8?B?UDRHMkRRSWY1YnpvVGVlQ2ovNXpMRXNmVXhCMitCRy9WUDVxaFVvL0VheG5J?=
- =?utf-8?B?Z3lwSmxPR1pUZWkvemJLUnRKaXFIZ1ozck9EVzVkOUxFY3VmdEFEYVNQYUZs?=
- =?utf-8?B?eWRRVE1MQjVudFUrT0QySFpiUFpMVW1RL2FQQWN2N09tMW5PUlZlVlJtdmt4?=
- =?utf-8?B?UE90SE9yV3R0M3dDTG1JdEhJSzJtdlVBMmt6VWJOeUgxNjRnSTdENUhKTFBY?=
- =?utf-8?B?RjVRRWdXWkxLSHo2RExDM0YxS0k1eHN1eVpGc1lxdThtUjVSWkJxNTR0b0Zt?=
- =?utf-8?B?d2FGLzlEbmlKVWtZcEdtYTJ6bFkzQ2Q2ejI1S1NhN1pFWVQxMzdSTEJuaWFH?=
- =?utf-8?B?cHpWRkJMWjVnT1FJTXFqTzNKVmFsYVB1SjdENEg2YVYyMmNUQmJiZnl1RXBs?=
- =?utf-8?B?d2I0LzU0cDJjTHRXZ2Q4YzByZTJkV3VXWTZjd2taVzBJQXROaCtTdz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17741606A685;
+	Thu, 31 Dec 2026 02:11:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17741606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436261|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0788029-0.0017642-0.919433;FP=16857417854063520947|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.ka27rpL_1798683088;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.ka27rpL_1798683088 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 31 Dec 2026 10:11:34 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew@lunn.ch,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mmyangfl@gmail.com,
+	horms@kernel.org,
+	linux@armlinux.org.uk,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	david.laight.linux@gmail.com,
+	ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com,
+	wei.zhang@gl-inet.com,
+	sijia.huang@gl-inet.com,
+	robh@kernel.org,
+	willemb@google.com,
+	mail@tioan.org
+Subject: [RFC v22 net-next 0/5] net: dsa: motorcomm: add support yt922x driver
+Date: Thu, 31 Dec 2026 10:11:23 +0800
+Message-Id: <20261231021128.399744-1-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -176,100 +70,179 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: OxgXk/Zvvhw3eluFS5zd9Hmbjg6wVg4u8j58/KIz1ktAGQlDSJRHoEcRkgZNATARQ/D7uzW6DPihvudCxPrNeYRYNhWQOIxDZun0qrfB/tt4eRdJcqiWNfx+D50FRWgNngFqlaz9M8vj2RhmuPhGngsWnHE3eP5yP+IovIoQ5yAhBxPH6CXiR9CgkVL6uiYEbHGNJNEIZ/2SWUP2w5CG80NGoK7AgCDOsMhIsfoUc+QDZSGeuzy1f3OzgW15o+Shfgi4OvwK62iH/gEaZWxENfn5wUnvNdbXG0CkcAejQQqPMDMFOQuMqIhvgLL9l46vISdyOY0RW3mI8c+V1i0Njg==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7826.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 90368a34-4b02-461f-d606-08df66e2ed75
-X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 02:08:14.2333
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: VVi3+ir4t/B7oC04+9QEAQedZel+e2U3Go02y45dveoSkikXcy5eaL44At10yHU1Qy8CNbkiteFP833h+9Lz/iI3VYZZIoScm/4b/cRC0AE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUYPR03MB10584
-X-MTK: N
+Content-Transfer-Encoding: 8bit
 
-T24g5LqMLCAyMDI2LTEyLTI5IGF0IDA5OjM3ICswMDAwLCBzYXNoaWtvLWJvdEBrZXJuZWwub3Jn
-IHdyb3RlOgo+IFRoYW5rIHlvdSBmb3IgeW91ciBjb250cmlidXRpb24hIFNhc2hpa28gQUkgcmV2
-aWV3IGZvdW5kIDIgcG90ZW50aWFsCj4gaXNzdWVzIHRvIGNvbnNpZGVyOgo+IC0gW01lZGl1bV0g
-ZHQtYmluZGluZ3M6IG1lbW9yeTogbXQ4MTg5OiByZW5hbWluZyBTTUlfTCpfSUQgYnJlYWtzIERU
-Cj4gwqAgc291cmNlIGNvbXBhdGliaWxpdHkKPiAtIFtNZWRpdW1dIG1lbW9yeTogbXRrLXNtaTog
-dW5zaXplZCBNVDgxODkgb3N0ZCB0YWJsZSBjYXVzZXMgT09CIHJlYWQKPiDCoCBmb3IgbGFyYmlk
-IDEzLi4zMQo+IC0tCj4gCj4gY29tbWl0IDM0ZTg1MjE4NTFjZjJmYTA5MTJlNTNkZGE4ZWZkYTgz
-ZWY2NzMxMTIKPiBBdXRob3I6IENvbmdjb25nIFlhbyA8Y29uZ2NvbmcueWFvQG1lZGlhdGVrLmNv
-bT4KPiAKPiBtZW1vcnk6IG10ay1zbWk6IFVzZSBjb250aWd1b3VzIE1UODE4OSBJRHMgZm9yIE9T
-VEQKPiAKPiBUaGlzIGNvbW1pdCBwcmVmaXhlcyB0aGUgTVQ4MTg5IFNNSSBMQVJCIElEIG1hY3Jv
-cyBpbiB0aGUgbWVtb3J5IHBvcnQKPiBEVAo+IGJpbmRpbmcgaGVhZGVyIGFuZCByZWluZGV4ZXMg
-bXRrX3NtaV9sYXJiX210ODE4OV9vc3RkIHRvIHVzZSB0aG9zZQo+IGNvbnRpZ3VvdXMKPiBJRHMg
-aW5zdGVhZCBvZiBwaHlzaWNhbCBMQVJCIG51bWJlcnMuCj4gCj4gPiBkaWZmIC0tZ2l0IGEvZHJp
-dmVycy9tZW1vcnkvbXRrLXNtaS5jIGIvZHJpdmVycy9tZW1vcnkvbXRrLXNtaS5jCj4gPiBpbmRl
-eCA1YjNjNmVjYjI3YWU2Li5hYjhlODRhYTNlMDk4IDEwMDY0NAo+ID4gLS0tIGEvZHJpdmVycy9t
-ZW1vcnkvbXRrLXNtaS5jCj4gPiArKysgYi9kcml2ZXJzL21lbW9yeS9tdGstc21pLmMKPiAKPiBb
-IC4uLiBdCj4gCj4gPiBAQCAtNDIzLDI3ICs0MjQsMzAgQEAgc3RhdGljIGNvbnN0IHU4Cj4gPiBt
-dGtfc21pX2xhcmJfbXQ4MTg4X29zdGRbXVtTTUlfTEFSQl9QT1JUX05SX01BWF0gPSB7Cj4gPiDC
-oH07Cj4gPiDCoAo+ID4gwqBzdGF0aWMgY29uc3QgdTggbXRrX3NtaV9sYXJiX210ODE4OV9vc3Rk
-W11bU01JX0xBUkJfUE9SVF9OUl9NQVhdID0KPiA+IHsKPiA+IC0JWzBdID0gezB4OCwgMHgyMCwg
-MHgyMCwgMHgyMCwgMHgyMCwgMHgyMCwgMHgxMCx9LAo+IAo+IFsgLi4uIF0KPiAKPiA+IC0JWzIw
-XSA9IHsweDcsIDB4NywgMHgzLCAweDMsIDB4MSwgMHgxLH0sCj4gPiArCVtNVDgxODlfU01JX0ww
-X0lEXSA9IHsweDgsIDB4MjAsIDB4MjAsIDB4MjAsIDB4MjAsIDB4MjAsCj4gPiAweDEwLH0sCj4g
-Cj4gWyAuLi4gXQo+IAo+ID4gKwlbTVQ4MTg5X1NNSV9MMjBfSURdID0gezB4NywgMHg3LCAweDMs
-IDB4MywgMHgxLCAweDEsfSwKPiA+IMKgfTsKPiAKPiBbU2V2ZXJpdHk6IE1lZGl1bV0KPiBDYW4g
-c2hyaW5raW5nIG10a19zbWlfbGFyYl9tdDgxODlfb3N0ZFtdIGNhdXNlIGFuIG91dC1vZi1ib3Vu
-ZHMgcmVhZAo+IGluCj4gbXRrX3NtaV9sYXJiX2NvbmZpZ19wb3J0X2dlbjJfZ2VuZXJhbCgpPwo+
-IAo+IFJlaW5kZXhpbmcgdG8gTVQ4MTg5X1NNSV9MMF9JRC4uTVQ4MTg5X1NNSV9MMjBfSUQgKDAu
-LjEyKSBzaHJpbmtzIHRoZQo+IHVuc2l6ZWQKPiBmaXJzdCBkaW1lbnNpb24gZnJvbSAyMSByb3dz
-IHRvIDEzLCB3aGlsZSBtdGtfc21pX2xhcmJfcHJvYmUoKSBhbmQKPiB0aGUgRFQKPiBiaW5kaW5n
-IGFsbG93IG1lZGlhdGVrLGxhcmItaWQgdmFsdWVzIHVwIHRvIE1US19MQVJCX05SX01BWCAtIDEg
-KDMxKS4KPiAKPiBtdGtfc21pX2xhcmJfY29uZmlnX3BvcnRfZ2VuMl9nZW5lcmFsKCkgaW5kZXhl
-cyBvc3RkW2xhcmItPmxhcmJpZF0KPiB3aXRob3V0IGEKPiByb3ctY291bnQgY2hlY2ssIHNvIGEg
-RFRCIHN1cHBseWluZyBhIGxhcmItaWQgaW4gMTMuLjMxIHJlYWRzIHBhc3QKPiBtdGtfc21pX2xh
-cmJfbXQ4MTg5X29zdGQgaW50byBhZGphY2VudCAucm9kYXRhIGFuZCB3cml0ZXMgdGhvc2UgYnl0
-ZXMKPiB0bwo+IFNNSV9MQVJCX09TVERMX1BPUlR4KCkuwqAgU2l6aW5nIHRoZSB0YWJsZSB0byBb
-TVRLX0xBUkJfTlJfTUFYXSAoYXMKPiBkb25lIGZvcgo+IG10a19zbWlfbGFyYl9jbGFtcF9wb3J0
-X210ODE4OCkgb3IgYm91bmRzLWNoZWNraW5nIGxhcmItPmxhcmJpZAo+IGFnYWluc3QgdGhlCj4g
-dGFibGUgc2l6ZSB3b3VsZCBhdm9pZCB0aGlzLgoKRm9yIG5vdywgdGhlIERUUyBzaG91bGQgZW5z
-dXJlIHRoZSBMQVJCIElEcyBhcmUgdmFsaWQuCgo+IAo+ID4gZGlmZiAtLWdpdCBhL2luY2x1ZGUv
-ZHQtYmluZGluZ3MvbWVtb3J5L21lZGlhdGVrLG10ODE4OS1tZW1vcnktCj4gPiBwb3J0LmggYi9p
-bmNsdWRlL2R0LWJpbmRpbmdzL21lbW9yeS9tZWRpYXRlayxtdDgxODktbWVtb3J5LXBvcnQuaAo+
-ID4gaW5kZXggODQ5ZmVhZDNkMGY3Mi4uYjEyOGE1MTQ4ZTE0OSAxMDA2NDQKPiA+IC0tLSBhL2lu
-Y2x1ZGUvZHQtYmluZGluZ3MvbWVtb3J5L21lZGlhdGVrLG10ODE4OS1tZW1vcnktcG9ydC5oCj4g
-PiArKysgYi9pbmNsdWRlL2R0LWJpbmRpbmdzL21lbW9yeS9tZWRpYXRlayxtdDgxODktbWVtb3J5
-LXBvcnQuaAo+ID4gQEAgLTgsMTkgKzgsMTkgQEAKPiA+IMKgCj4gPiDCoCNpbmNsdWRlIDxkdC1i
-aW5kaW5ncy9tZW1vcnkvbXRrLW1lbW9yeS1wb3J0Lmg+Cj4gPiDCoAo+ID4gLSNkZWZpbmUgU01J
-X0wwX0lECQkoMCkKPiA+IC0jZGVmaW5lIFNNSV9MMV9JRAkJKDEpCj4gPiAtI2RlZmluZSBTTUlf
-TDJfSUQJCSgyKQo+ID4gLSNkZWZpbmUgU01JX0w0X0lECQkoMykKPiA+IC0jZGVmaW5lIFNNSV9M
-N19JRAkJKDQpCj4gPiAtI2RlZmluZSBTTUlfTDlfSUQJCSg1KQo+ID4gLSNkZWZpbmUgU01JX0wx
-MV9JRAkJKDYpCj4gPiAtI2RlZmluZSBTTUlfTDEzX0lECQkoNykKPiA+IC0jZGVmaW5lIFNNSV9M
-MTRfSUQJCSg4KQo+ID4gLSNkZWZpbmUgU01JX0wxNl9JRAkJKDkpCj4gPiAtI2RlZmluZSBTTUlf
-TDE3X0lECQkoMTApCj4gPiAtI2RlZmluZSBTTUlfTDE5X0lECQkoMTEpCj4gPiAtI2RlZmluZSBT
-TUlfTDIwX0lECQkoMTIpCj4gPiArI2RlZmluZSBNVDgxODlfU01JX0wwX0lECQkoMCkKPiA+ICsj
-ZGVmaW5lIE1UODE4OV9TTUlfTDFfSUQJCSgxKQo+ID4gKyNkZWZpbmUgTVQ4MTg5X1NNSV9MMl9J
-RAkJKDIpCj4gPiArI2RlZmluZSBNVDgxODlfU01JX0w0X0lECQkoMykKPiA+ICsjZGVmaW5lIE1U
-ODE4OV9TTUlfTDdfSUQJCSg0KQo+ID4gKyNkZWZpbmUgTVQ4MTg5X1NNSV9MOV9JRAkJKDUpCj4g
-PiArI2RlZmluZSBNVDgxODlfU01JX0wxMV9JRAkJKDYpCj4gPiArI2RlZmluZSBNVDgxODlfU01J
-X0wxM19JRAkJKDcpCj4gPiArI2RlZmluZSBNVDgxODlfU01JX0wxNF9JRAkJKDgpCj4gPiArI2Rl
-ZmluZSBNVDgxODlfU01JX0wxNl9JRAkJKDkpCj4gPiArI2RlZmluZSBNVDgxODlfU01JX0wxN19J
-RAkJKDEwKQo+ID4gKyNkZWZpbmUgTVQ4MTg5X1NNSV9MMTlfSUQJCSgxMSkKPiA+ICsjZGVmaW5l
-IE1UODE4OV9TTUlfTDIwX0lECQkoMTIpCj4gCj4gW1NldmVyaXR5OiBNZWRpdW1dCj4gRG9lcyBy
-ZW5hbWluZyBTTUlfTDBfSUQuLlNNSV9MMjBfSUQgd2l0aG91dCBjb21wYXRpYmlsaXR5IGFsaWFz
-ZXMKPiBicmVhayBEVAo+IHNvdXJjZSBjb21wYXRpYmlsaXR5Pwo+IAo+IENvbW1pdCA4MTJkZjU0
-NWUzZTQgKCJkdC1iaW5kaW5nczogbWVkaWF0ZWs6IG10ODE4OTogQWRkIGJpbmRpbmdzIGZvcgo+
-IE1NICYKPiBBUFUgJiBJTkZSQSBJT01NVSIpIHB1Ymxpc2hlZCBTTUlfTDBfSUQuLlNNSV9MMjBf
-SUQsIGFuZCBNZWRpYVRlayBEVFMKPiBmaWxlcwo+IGNvbnN1bWUgdGhvc2UgbmFtZXMgZGlyZWN0
-bHkgKGZvciBleGFtcGxlLCBtZWRpYXRlayxsYXJiLWlkID0KPiA8U01JX0w0X0lEPiBpbgo+IG10
-ODE4OC5kdHNpKS7CoCBSZW1vdmluZyB0aGUgb2xkIG5hbWVzIGJyZWFrcyBjb21waWxhdGlvbiBm
-b3IgYW55Cj4gZXh0ZXJuYWwgb3IKPiBwZW5kaW5nIE1UODE4OSBEVFMgcmVmZXJlbmNpbmcgdGhl
-bS4KPiAKPiBUaGlzIGFsc28gYnVuZGxlcyBhbiBpbmNsdWRlL2R0LWJpbmRpbmdzLyBjaGFuZ2Ug
-aW50byBhIGRyaXZlciBmaXgsCj4gYW5kCj4gcHJlZml4aW5nIFNNSV9MKl9JRCBkb2VzIG5vdCBt
-YWtlIHRoZSBoZWFkZXIgc2FmZSB0byBpbmNsdWRlCj4gYWxvbmdzaWRlIG90aGVyCj4gTWVkaWFU
-ZWsgbWVtb3J5IHBvcnQgaGVhZGVycyBiZWNhdXNlIElGUl9JT01NVV9QT1JUX1BDSUVfMCBzdGls
-bAo+IGNvbGxpZGVzCj4gd2l0aCBtZWRpYXRlayxtdDgxODgtbWVtb3J5LXBvcnQuaC7CoCBVc2lu
-ZyBkcml2ZXItbG9jYWwgaW5kaWNlcyBvcgo+IGtlZXBpbmcKPiBTTUlfTCpfSUQgYWxpYXNlcyBp
-biBhIHNlcGFyYXRlIGR0LWJpbmRpbmdzIHBhdGNoIHdvdWxkIGF2b2lkCj4gYnJlYWtpbmcKPiBj
-b25zdW1lcnMuCgpUaGUgc2VwYXJhdGUgRFQgYmluZGluZyBwYXRjaCBhZGRzIHRoZSBNVDgxODlf
-IHByZWZpeCB0byBhbGwgTEFSQiBhbmQKcG9ydCBtYWNyb3MsIGluY2x1ZGluZyBJRlJfSU9NTVVf
-UE9SVF9QQ0lFXzAuIEkgdmVyaWZpZWQgdGhhdCB0aGUKTVQ4MTg4IGFuZCBNVDgxODkgaGVhZGVy
-cyBjYW4gYmUgaW5jbHVkZWQgaW4gZWl0aGVyIG9yZGVyLiBUaGUgbnVtZXJpYwpJRHMgYXJlIHVu
-Y2hhbmdlZC4KVGhlcmUgaXMgbm8gTVQ4MTg5IERUUyBpbi10cmVlIHlldCwgYW5kIHRoZSB1cGNv
-bWluZyBNVDgxODkgRFRTCnN1Ym1pc3Npb24gd2lsbCB1c2UgdGhlIG5ldyBwcmVmaXhlZCBuYW1l
-cy4gCgo+IAoK
+This patchset mainly adds support for the yt922x series to the dsa driver.
+Currently, only the yt9224 in the yt922x series is supported, and the
+corresponding tag handling for yt922x is added.
+
+At the same time, it optimizes the max ports boundary check in the
+existing code, and initializes the dsa switch based on the chipid.
+
+changes in v22:
+patch1:
+1. Modify commit message information.
+patch3:
+1. Add yt9224_phy4: phy@4 to the YT9224 mdio node to fix the missing
+   PHY node and avoid the label collision.
+patch5:
+1. Add force_op operation in pcs_config() to make the software
+   configuration take effect
+
+changes in v21:
+patch1:
+1. Modify commit message information.
+patch3:
+1. Fix DTS error: duplicate definition of sw_phy4 and missing
+newline at end of file warning
+patch5:
+1. Optimize MTU configuration interface: calculate MTU only for CPU port
+and apply to all ports.
+
+changes in v20:
+Patch1:
+1. Remove the yt92xx_series_lookup() interface and add series_mode
+   defined in yt921x_info to locate the yt92xx_series information.
+2. Adjust the macro layout by moving YT921X_AGEING_TIME_UNIT to
+   the FDB definition location.
+3. Add a max_ports range check.
+patch2:
+1. Remove unuse max_ports check.
+patch3:
+1. merge YT922X to motorcomm,yt921x.yaml.
+patch5:
+1. Modify the MTU configuration process: because it is a global
+   configuration, only configure the CPU port, and it is not a
+   multiple of 1024-configure it to the smallest integer multiple
+   rounded up. For values less than 2048, configure to 2048.
+   For values greater than 9K, return unsupported.
+2. Change yt921x_needs_extmode_check() to an inline function.
+3. Add autonegotiation completion check when getting PCS link
+   status.
+4. Add exception handling logic instead of returning directly
+   when yt922x_sds_phyaddr_get() fails.
+
+changes in v19:
+1. Move mdio-reset to before the chipid detect operation in patch1.
+2. Add mdiobus_free operation if max_portscheck fails in patch2.
+3. Add yt921x_mbus_int_cleanup if mbus init fails or the driver exits in
+patch6.
+4. Add teardown interface in patch6.
+5. Add MTU configuration interface in patch6.
+
+changes in v18:
+This series adds yt9224 driver support and includes several fixes and
+cleanups for the yt92xx driver.
+
+Patch 1 updates the commit message, improves the chip lookup series
+failure logging to print the failure reason instead of a potentially
+stale chip id, aligns the data types of ageing_time_max/ageing_time_min
+with dsa_switch, and removes the YT92XX_MODE_YT922X definition (to be
+re-added when the yt922x driver is introduced).
+
+Patch 2 updates the commit message and adds max_port check logic.
+
+Patch 3 updates the commit message.
+
+Patch 4 adds the yt9224 driver dts.
+
+Patch 5 improves the format comments for the YT9224 tag.
+
+Patch 6 improves the commit message, adds BX100 handling, and adds
+some code comments.
+
+changes in v17:
+1) Rebase.
+
+changes in v16:
+1) Add missing break in switch case to prevent fall-through in
+   yt922x_port_config()
+
+changes in v15:
+1) Revert the use of GENMASK_U16() to replace GENMASK(), so as to
+   facilitate adaptation to scenarios with more ports in the future.
+2) Group functions with the same functionality together in mdio_bus.c.
+3) Remove meaningless code comments.
+4) Renaming parameters in yt922x_pcs_get_state().
+5) Add neg_mode and advertising handle.
+
+changes in v14:
+1) Replace the goto-based skip_extmode_check path with an early
+   conditional in yt921x_chip_detect().
+
+changes in v13:
+1) Fix a compilation error in patch1 only.
+   The change is limited to the yt92xx_register_switch function:
+   - Replace yt921x_priv with dsa_to_yt921x_priv
+   - Replace to_device with yt921x_priv_to_device
+
+changes in v12:
+1) Rebase the code.
+2) Delete origin patch4 and patch5 about MIB init and remove operation.
+3) Optimize error message logging.
+4) Add documents about yt922x tag.
+
+changes in v11:
+1) Initialize ctrl variable inside yt922x_port_up().
+2) Update maitainer for new file.
+
+changes in v10:
+1) Rebase the code.
+
+changes in v9:
+patch 1: 1) Add a dev_err() when chipid mismatch.
+patch 3: 1) Using GENMASK_U* to replace GENMASK
+
+changes in v8:
+patch 1: 1) Add a lock operation to acquire the chip ID during the probe()
+         stage.
+         2) Remove meaningless changes.
+patch 3: Modify the changelog description.
+patch 6: 1) Remove sds_init() in this patch.
+         2) Code refactoring, including yt922x_sds_phyaddr_get() and
+            yt921x_needs_extmode_check()
+         3) In yt921x_intif_ext_write() and yt921x_intif_ext_read(),
+            add a boundary check for phyaddr. The reason is that the
+            phyaddr of the top ext register is 9, so max_ports should
+            be used for the check to include it.
+         4) In the yt922x driver, added initialization of yt921x_port
+            for exporting priv.
+
+changes in v7:
+patch 1: Fix the series_lookup() redundancy issue.
+         Fix the dsa->priv initialization and the code style issue.
+patch 6: Move psc definition to yt921x_port
+         Fix psc_get_state() and an_restart().
+         Use the existing yt921x driver interface for the duplicated
+         logic for chip_reset().
+         Move the yt922x_cpu_port_set() to chip_setup_dsa() to align
+         with yt921x function.
+
+Kyle Switch (5):
+  net: dsa: motorcomm: initialize dsa_switch based on chipid
+  net: dsa: motorcomm: use max_ports in series for port bounds checking
+  dt-bindings: net: dsa: motorcomm: add YT9224 support to yt921x schema
+  net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
+  net: dsa: motorcomm: Add support for Motorcomm YT922x
+
+ .../bindings/net/dsa/motorcomm,yt921x.yaml    | 117 ++-
+ MAINTAINERS                                   |   4 +-
+ drivers/net/dsa/motorcomm/Kconfig             |   7 +-
+ drivers/net/dsa/motorcomm/Makefile            |   1 +
+ drivers/net/dsa/motorcomm/chip.c              | 675 +++++++++++++++++-
+ drivers/net/dsa/motorcomm/chip.h              | 129 +++-
+ drivers/net/dsa/motorcomm/mdio_bus.c          |  41 +-
+ drivers/net/dsa/motorcomm/mdio_bus.h          |   4 +
+ drivers/net/dsa/motorcomm/pcs-922x.c          | 336 +++++++++
+ drivers/net/dsa/motorcomm/pcs.h               |   1 +
+ include/net/dsa.h                             |   2 +
+ net/dsa/Kconfig                               |   6 +
+ net/dsa/Makefile                              |   1 +
+ net/dsa/tag_yt922x.c                          | 128 ++++
+ 14 files changed, 1413 insertions(+), 39 deletions(-)
+ create mode 100644 drivers/net/dsa/motorcomm/pcs-922x.c
+ create mode 100644 net/dsa/tag_yt922x.c
+
+-- 
+2.25.1
+
