@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702772;
-	b=2KnjJbgPrAp2kWpXclDhnuXIoMkaDx2qJ7RCnJE9o3HN3yl6IV5Xl7pqAqKLfsya8uV+
-	 LWrOUkAa91lqhDL5u21Z3EdEAHdwicNygL2WjdwTPtzyfRaGqjy/vhnxjxZ4Ef2K7ooip
-	 1HfMmRaPo8N3pLPBlZYYh4aZjEQSMxE9HJR3V3wPIpZBLvmuaawSQF1H1GEaws4jAevNT
-	 QivVns6MCrbUB0L9F5uOESUjjIGuga8cDksLFaNYzGH7bLemnJJsTzWgSUG1HkiBxMI7a
-	 WiBy/SIZC3nc64Kyvbh1t1DI7XZcH7GSgUccds1iWhLM2Ulx0im/ekKWMarlSEpMIpw==
+	t=1798703270;
+	b=cdG8Yy5VRx/2vtxKSWH6km1ailptefUcGa1LFLfFHdEPLIA9W3JpRWsEaxcO0c+Q7Urd
+	 P0BK0WR6HviYW8L3K1CDkZYNTe/XRCQehWud02PYmP06N2Klwv3BlJB4GiYUs5Wo7KUgn
+	 kZ0upE+OptVSJwtD1Mn+jED7OC4AWyO6i5FuxQKT/gGRU8gtCM9na/BHMm1FU72fPBmkk
+	 /U6UrjqKKu/UBvs+NlJLSQTmzprN3UNf6+HNJtJ+idHWPYPh2sIk1ym0fd0UMsSn1Wjaz
+	 PBb3Q+iRgqECBk1FNPZjyUlbxaWOfsz0YS26Hq1bXZLBHbu+bzRjubd4WzErFomcN9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798703270;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=y4EMzqJLRazLRCK9NmZjn7pNWr4FCGuRURM45nxdv7I=;
-	b=0F41olRsxOarfnxCl6cPeCZ04ar//wNuJ5P/xbNtncM773GCjSHlbGzZ0srkxuq+qNod
-	 W31qAmH4XSW/V1nXRp0A1+oItaMQ0lKv7Qvt10Iqo1ItzyTlpEDhL88NPsLBs+y9fhwL0
-	 14vdyLBlOPQa6FG6Lm1d07Qu/GZTaCKKc9ibeR8lKJRkgxgx+0nCfhV4vRD/zWpGj2nta
-	 9hX5JxQ70XSLfC0HDC0oPzw3LZ+PCEXCSgxqcry6C1VgJFWh3xOmBHEsBJGwacBUo/T3E
-	 TqoG07haeHVZzPDaea8qLs80qIEIx9w3XXaEuTle3tgmzoy+vnzxbzgtSW98P/G+0nA==
+	bh=kjUGrx3nxWA52vazBH21fjQttFoEdIjRKfzzri65PCE=;
+	b=Rw3ZlJ9DqCURnXG5VwenXXd6VfGMcQABVtM95h/FIiUj7HkP6NVlveoY4WdHUG4/8am4
+	 MoG6pH5JpV4yvSnCQDk3FeDY9jIg5DNTGbJmN4Arckry9b8Mf1KGOmxX+mjQYBkBFa+Qf
+	 gruQux1B1DsI8z28OB2Rmjl/2qL3NTd9Cq+ZCGSADkSTXIKT6xct2iah65ua8HAur29w/
+	 0Sy5TueeRL1JomwTq3DX2Xu2qYV2MFYuV0owyhMFlZzdMzOgHuM6HQzvSc21GEHCCHFuh
+	 hA1VPYA/sf7Dxt2+CNhlLsILDBEOTc3whb4yK92CZODPL5HQNovG5V/FoBR6Kq3LhJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MdcRBN/f";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdvqWxMJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B915A606A31F;
-	Thu, 31 Dec 2026 07:39:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB45C606A31F;
+	Thu, 31 Dec 2026 07:47:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdcRBN/f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 419D41F000DB;
-	Thu, 31 Dec 2026 07:39:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdvqWxMJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 108691F000DA;
+	Thu, 31 Dec 2026 07:47:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798702772;
-	bh=y4EMzqJLRazLRCK9NmZjn7pNWr4FCGuRURM45nxdv7I=;
+	s=k20260515; t=1798703270;
+	bh=kjUGrx3nxWA52vazBH21fjQttFoEdIjRKfzzri65PCE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MdcRBN/fiiVAAS+BgHdyr6WZ+f4WyZV6ZOsZRZ5ToPMCYWMcy0Pi9+WI/QkEhtSXE
-	 SMSwhcZxITOu5U3aRut7nqe/E8r+WPlOAkDQtN2Wf1iXfEhXW5rhOZrX3xUJ4xsZXz
-	 JCmXGx3r0KwuIKg4NCaDjZA7WS0CHPiWGKdvZzcKLDfSjaXmq966cg1Ou2xCFgKan8
-	 Tm/17JwkyCwHdoV1xmTIB+xk8+tDLovZFNvze9zsrToivy17R854ExtJ4cOoD4Qg/K
-	 B3k4gV/1k4kImsRylRZjefbtyEWAnljIj8zck/guwI7VLt1nkDwDvjsJFRuZHuhfRg
-	 w7fFAQ6NnS4gQ==
-Date: Thu, 31 Dec 2026 08:39:28 +0100
+	b=AdvqWxMJq/E5mawlGWRhNueLXbbsljY5wkKsqM0zEjZPQuyb8e1hKa1T9WxDAD00k
+	 HD2Zy7fF/Wc4jyKmSPMsjyeI2EycvJGiztaSb6UfnQ9H9DA4y7ZtXbZn2patOQhEie
+	 295S2qJ0UqusMZTUbHGz3ehYH4REF16qT7Jo9iHftHn6jshplgzszoLwflTyjM89z4
+	 ajcSYEzLLVtThoim4tE7VVsRfPKH+hvHGI+MggY/eiXyZnWS4JdeJZROiRbefY49c0
+	 OJby9zzpgw4in4ADjtfJpSrDRTop88e0uFY9T3FKBEbLXJJCFqPhBwif8V3hksiGCY
+	 dzUK39G0r0DJQ==
+Date: Thu, 31 Dec 2026 08:47:45 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Harpreet Saini <sainiharpreet29@yahoo.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v8 1/2] dt-bindings: input: Add PixArt PAJ7620 gesture
- sensor
-Message-ID: <20261231-tasteful-wombat-from-eldorado-2c5b5b@quoll>
-References: <20261230-paj7620-v8-0-49d10781b37f@yahoo.com>
- <20261230-paj7620-v8-1-49d10781b37f@yahoo.com>
+To: Josema <jomadeto@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-amlogic@lists.infradead.org
+Subject: Re: [PATCH v5 1/3] dt-bindings: vendor-prefixes: add Magicsee
+Message-ID: <20261231-smiling-happy-dormouse-2ffa9c@quoll>
+References: <20261230-magicsee-c400-plus-v5-0-6e6472dd33ee@gmail.com>
+ <20261230-magicsee-c400-plus-v5-1-6e6472dd33ee@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,25 +63,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261230-paj7620-v8-1-49d10781b37f@yahoo.com>
+In-Reply-To: <20261230-magicsee-c400-plus-v5-1-6e6472dd33ee@gmail.com>
 
-On Wed, Dec 30, 2026 at 03:16:16PM -0500, Harpreet Saini wrote:
-> Add Device Tree bindings for Pixart PAJ7620 gesture sensor.
-> The sensor supports 9 hand gestures via I2C interface.
+On Wed, Dec 30, 2026 at 09:23:28AM +0100, Josema wrote:
+> Add vendor prefix for Magicsee Technology Co., Ltd., manufacturer of
+> the Magicsee C400 Plus TV box.
 > 
-> The GPIO controller properties are included to describe the
-> hardware's ability to repurpose SPI pins as GPIOs when the
-> sensor is used in I2C mode.
-> 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Signed-off-by: Harpreet Saini <sainiharpreet29@yahoo.com>
-> ---
->  .../devicetree/bindings/input/pixart,paj7620.yaml  | 92 ++++++++++++++++++++++
->  .../devicetree/bindings/vendor-prefixes.yaml       |  2 +
->  2 files changed, 94 insertions(+)
-> 
+> Signed-off-by: Josema <jomadeto@gmail.com>
 
-Feedback from Sashiko looks reasonable, please address it.
+We do not take anonymous patches. Please sign with full name or get your
+identity known.
+
+Also, how did it reach v5? Where is any changelog?
 
 Best regards,
 Krzysztof
