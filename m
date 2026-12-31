@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798693691;
-	b=1bmBo1CGqgLCxksvcFSJUwpmgofmd9GTBRM+QKZJmWhEaDHrpXNJK3Idr2lseYWr+J4l
-	 OY0V+DpR/1K3n3xRlfXvAqQN6oUyU0NgwRhMcDmHW7GIoxRCZd2gi2MvXutdUI+CpgYmc
-	 9r52P54JbMTulnUJelQwsAwixTJZhtVQvtIDKToiTp4zbMmTIYB/UEw2yDq5fjvciDf/u
-	 zvDbivwLDt1Nf+RRioE/ZdyB5pLaf7NTER0FhOZKWJ/+xsVC5qa2R7mrou1lB1Em/sdFd
-	 Bp5lsMbF6tbHjaD3Ovech+MTw+i/M0y8nrSUCkIIJwBObDqX1/ezEIcgcf4K+W39fYQ==
+	t=1798693938;
+	b=BMjNyZ4xK7sHm2pN+8hanX4rfOvB4vA14oBgZAN3eTCWXOLm2Sp1JcY2Y9KASSquIW5B
+	 CGX/aES6FnQFIT+vtF4tIiMWbx7vSShGkgy2qA6S9ggnUI3GgyFeLqh8Lj2oTHSu397Ky
+	 0DE2NDJL/1YME9ax+teORPaxjoc3JQ277sLcGooU1qPsmE8hEaAyda5iaZN7UPQ7ggysd
+	 asMR+5noCc7zDK/EAFqRUPfmZCjQe/ffwL7nimz1FCj8qciTWpsZrF30U+F40GVoIGkGn
+	 ZoPaCSif18HToDHU3SpINo2owqLpOoZXL3/VwzN9TM7Y8nFA/8B7eSd3QD9RobwCapA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798693691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798693938;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/a6FD+becsnW67VUEo5x5B1k7YNd7KJI1YBxugyTJGg=;
-	b=LqPDEpJ7GF9OHL3u4QqdYfD/eeM/cfICO0r3awuqi+cDRRRjdENKSOi9yDv+aGUfM2zP
-	 NeJvsJ65Q7IAJ6/gMjtlKqdshS9RQs4XCRNPt7Fohxyh3s0TMQPGaG4hdMiy5ghRX5h0z
-	 kj13AaMIzwBHIp0c5I0dpoYnVEmg/BgZ0N/2ASCH71bw2cw2uDAzZqNydwWgGzeVt4TL+
-	 A7UVbxtUt5xHDzUN5+tfHZ3xrZ9LrMIxMVcMVbd37A9I4SzsM61BzdCQ3YuTcQ0aVRboh
-	 FoO2fLWSt2pRUZTVPlkdL2Fw4SzRupuHBWMlZpks//aUmBWZ4So1tDprA4wg0mneESQ==
+	bh=YHrUflzCtNlPxL3CaRWVMqclHDRg/hOLAEyXuBqtOtA=;
+	b=PbLRbweMgWcRkAtyVxX1NDnJKd7jvPDOiJKOD//MbiXPY4/Ar4Tz6lhI7q1xsMjaurGZ
+	 xYg1/FUNHWBTDAtdz3mHEMLqr5DBMEOVvKzSesHcBdGYj5VBkXcyWgGjV3XvKYLhdfk3j
+	 veeTxe2tzI7UIHGT4U2BC48XkAIrC6I9VwxcNxXjIlz0Fr6YzzebUhHH6pvMtDeut2Jqx
+	 qHuyit9yNGUwiRVkNFAhNeiyVZjZ5RvFE+Qd/+dxdbCeE71HdjCWgxjslGiXWNFX1BrzS
+	 4yuwHE5VppigzBrF8WETHevQxL+rY33vhcpTP5sJvNQD8hcxoVpeHhU4AKedyR1V7Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NO3AX1Dy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U35zGOcz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E035B606A684;
-	Thu, 31 Dec 2026 05:08:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77854606A31F;
+	Thu, 31 Dec 2026 05:12:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NO3AX1Dy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4771D1F000DA;
-	Thu, 31 Dec 2026 05:08:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U35zGOcz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4A731F000DA;
+	Thu, 31 Dec 2026 05:12:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798693690;
-	bh=/a6FD+becsnW67VUEo5x5B1k7YNd7KJI1YBxugyTJGg=;
+	s=k20260515; t=1798693938;
+	bh=YHrUflzCtNlPxL3CaRWVMqclHDRg/hOLAEyXuBqtOtA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NO3AX1DyFu3HjuRoWrGFLYhRC4r7E9ke4+uXNR4rreOxvQq4fw1lhIXQIPQSXBR8S
-	 N0Nw7o29NkiAaQxCFq4o0qaHrquSRcLnT1wAYQViR7pYbAwhZrPSGMdz4QENcDN9Nt
-	 RPIK8a5boDAcb+WXgdn5Nhf59oqnquCw2y5La7/k62wAf3Vkb8pN25dCJxRdtBkz8R
-	 U0LALTEAO7wkFRCInai96S3tIlZb8+2Ofs3mGfDEAE/14ZEhm01wjwteaisH5bZ7Tp
-	 s4OvhEZ5deQ0bbvtOXnx+rN3raIDzKZa6zDonxzTpKGHq5nZfoZw33PSkDivguCtNN
-	 2F67+MDebnW9g==
-Message-ID: <sashiko-outbox-293603@kernel.org>
+	b=U35zGOczI6nwh12whaXLlyAmYGe2LGbUe3nv6nV3U8YfTFPMbRfkoHvkboOwSGaOb
+	 7Y5KTsK4a3p/EDjOUZ5AIb7gGwv5bjoCUbFo2lbHhuuUHI4CalUtN3T05O47Snij+W
+	 odO4R0+6FpIr3EwGDDEC/Qfxug0EI7pgWHVWg4ooV/LGxZxMx0wwOwkuYrzEIAtB4V
+	 iiDn8VMq4rc4PCBPBAAzk/89pLgv1W/pkTbV0dyyQRB3QcB+5m93R1yiVmCnkAwvdk
+	 VTwWoqCjZKXJ3FLMlNO8ehlG+7RhKWcVmvt1ZcsAggHUssd2kkrHdHerbfP4csKQPF
+	 I1mUG9/IMnRgg==
+Message-ID: <sashiko-outbox-293606@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/10] drm/msm/adreno: Add support for Adreno a735 GPU
+Subject: Re: [PATCH 09/10] arm64: dts: qcom: nord-rrd: Enable Adreno a735
+ GPU
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Akhil P Oommen" <akhilpo@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231-nord-gpu-2-v1-5-e21650131973@oss.qualcomm.com>
+In-Reply-To: <20261231-nord-gpu-2-v1-9-e21650131973@oss.qualcomm.com>
 References: <20261231-nord-gpu-2-v1-0-e21650131973@oss.qualcomm.com>
- <20261231-nord-gpu-2-v1-5-e21650131973@oss.qualcomm.com>
+ <20261231-nord-gpu-2-v1-9-e21650131973@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,93 +61,80 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 05:08:09 +0000
+Date: Thu, 31 Dec 2026 05:12:17 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/msm/adreno: a735 uses primary LLCC slices instead of
-  little GPU slices
-- [Medium] drm/msm: shared static msm_devfreq_profile mutated across
-  multiple GPUs
+- [Medium] drm/msm/adreno: secondary a735 GPU uses primary LLCC slices
+- [Medium] drm/msm: shared mutable msm_devfreq_profile across multiple
+  GPUs
 --
 
-commit df38b13ff63d923dc3b860041e0d5df9138075f1
+commit b1810b39ee51bae00142fae3fa35700791c4622c
 Author: Shivam Rawat <shivrawa@qti.qualcomm.com>
 
-drm/msm/adreno: Add support for Adreno a735 GPU
+arm64: dts: qcom: nord-rrd: Enable Adreno a735 GPU
 
-This commit adds the catalog entry, HWCG register list, GBIF CX setup,
-and adreno_is_a735() helper for the secondary Adreno a735 GPU on Qualcomm
-Nord.
+This commit enables the secondary Adreno 735 GPU (gpu_1) and its GMU
+(gmu_1) on the Nord RRD board and sets the zap shader firmware path.
 
-> diff --git a/drivers/gpu/drm/msm/adreno/a7xx_catalog.c b/drivers/gpu/drm/=
-msm/adreno/a7xx_catalog.c
-> index 9465ffa3dd12e..87cf60c40f527 100644
-> --- a/drivers/gpu/drm/msm/adreno/a7xx_catalog.c
-> +++ b/drivers/gpu/drm/msm/adreno/a7xx_catalog.c
-
+> diff --git a/arch/arm64/boot/dts/qcom/nord-rrd.dts b/arch/arm64/boot/dts/=
+qcom/nord-rrd.dts
+> index b496fadee1233..86b9792483690 100644
+> --- a/arch/arm64/boot/dts/qcom/nord-rrd.dts
+> +++ b/arch/arm64/boot/dts/qcom/nord-rrd.dts
 [ ... ]
-
-> @@ -486,6 +544,43 @@ static const struct adreno_info a7xx_gpus[] =3D {
->  			},
->  		},
->  		.preempt_record_size =3D 3572 * SZ_1K,
-> +	}, {
-> +		.chip_ids =3D ADRENO_CHIP_IDS(0x43030e01), /* "C314v1" */
-> +		.family =3D ADRENO_7XX_GEN2,
+> @@ -634,6 +638,14 @@ &gpu_0_zap_shader {
+>  	firmware-name =3D "qcom/nord/gen71300_zap.mbn";
+>  };
+> =20
+> +&gpu_1 {
+> +	status =3D "okay";
+> +};
 
 [Severity: Medium]
-Can the shared static msm_devfreq_profile in msm_gpu_devfreq.c cause the
-two Nord GPUs to interfere with each other's devfreq state?
+Does enabling gpu_1 cause the secondary a735 GPU to use the primary
+GPU's LLCC slices instead of its own?
 
-msm_devfreq_init() passes &msm_devfreq_profile to devm_devfreq_add_device(),
-which stores the pointer directly in devfreq->profile.  With a753 and a735
-both active, writing 0 to polling_interval via sysfs on one GPU zeroes the
-shared polling_ms and cancels only that GPU's delayed work:
+a6xx_llc_slices_init() unconditionally requests LLCC_GPU and LLCC_GPUHTW
+without checking ADRENO_QUIRK_SECONDARY_GPU, even though nord_data[] in
+drivers/soc/qcom/llcc-qcom.c defines dedicated LLCC_GPU_LITTLE (SCID 9)
+and LLCC_GPUHTW_LITTLE (SCID 14) slices.
 
-CPU0 (GPU0 sysfs)                  CPU1 (GPU1 devfreq_wq)
-devfreq_update_interval(..., 0)
-  profile->polling_ms =3D 0
-  cancel_delayed_work(&gpu0->work)
-                                   devfreq_monitor()
-                                     queue_delayed_work(...,
-                                       msecs_to_jiffies(0))  <-- spins
-
-GPU1's monitor stays scheduled and re-queues itself with a 0-jiffy delay on
-devfreq_wq.  Updating polling_interval or timer on one GPU also races with
-the sibling without holding its devfreq->lock and can desynchronize
-df->profile->timer from the sibling's work type.
-
-Embedding a struct devfreq_dev_profile in struct msm_gpu_devfreq would give
-each GPU its own copy.
-
-[ ... ]
-
-> +		.quirks =3D ADRENO_QUIRK_HAS_CACHED_COHERENT |
-> +			  ADRENO_QUIRK_HAS_HW_APRIV |
-> +			  ADRENO_QUIRK_PREEMPTION |
-> +			  ADRENO_QUIRK_IFPC |
-> +			  ADRENO_QUIRK_SECONDARY_GPU,
+When gpu_1 powers on, a7xx_llc_activate() programs its GBIF with SCID 12
+(LLCC_GPU), so both GPUs contend on gpu_0's 2048 KB slice while
+LLCC_GPU_LITTLE and LLCC_GPUHTW_LITTLE remain unused and inactive.
+a6xx_llc_slices_init() should pick the _LITTLE slices for secondary GPUs.
 
 [Severity: Medium]
-Does a735 end up activating the primary GPU's LLCC slices instead of the
-Nord little GPU slices?
+Can enabling a second Adreno GPU cause gpu_0 and gpu_1 to race on and
+corrupt the shared static msm_devfreq_profile?
 
-In drivers/soc/qcom/llcc-qcom.c, nord_data defines dedicated
-LLCC_GPU_LITTLE (SCID 9) and LLCC_GPUHTW_LITTLE (SCID 14) slices without
-activate_on_init, while a6xx_llc_slices_init() unconditionally requests
-LLCC_GPU and LLCC_GPUHTW.
+msm_devfreq_init() in drivers/gpu/drm/msm/msm_gpu_devfreq.c passes the
+same file-scope static msm_devfreq_profile pointer to
+devm_devfreq_add_device() for both GPUs, and devfreq stores that pointer
+verbatim in devfreq->profile.
 
-On resume, a7xx_llc_activate() then programs the primary SCID 12 into
-REG_A6XX_GBIF_SCACHE_CNTL0/1, causing cache contention with a753 while
-leaving SCID 9 unused, and leaves the secondary SMMU's hardware table walk
-slice unactivated.
+CPU0 (gpu_0 sysfs write)          CPU1 (gpu_1 devfreq)
+devfreq_update_interval()         devfreq_monitor()
+  mutex_lock(&gpu0_df->lock)        mutex_lock(&gpu1_df->lock)
+  profile->polling_ms =3D new_delay   read profile->polling_ms  <-- data ra=
+ce
+  mutex_unlock(&gpu0_df->lock)      mutex_unlock(&gpu1_df->lock)
 
-Because a6xx_gpu_init() calls a6xx_llc_slices_init() before
-adreno_gpu_init() populates adreno_gpu->info, passing config->info into
-a6xx_llc_slices_init() would let it select the little slices when
-ADRENO_QUIRK_SECONDARY_GPU is set.
+Writing /sys/class/devfreq/<gpu0>/polling_interval mutates
+profile->polling_ms under only gpu_0's lock, racing with gpu_1 and
+altering or zeroing gpu_1's polling_ms without updating its delayed work,
+which can silently disable or desynchronize DVFS on gpu_1.
+
+Similarly, writing /sys/class/devfreq/<gpu0>/timer mutates profile->timer
+under only gpu_0's lock, leaving gpu_1's work item mismatched and causing
+later writes to gpu_1's timer attribute to short-circuit without
+restarting its governor.
+
+Giving each GPU its own struct devfreq_dev_profile in struct
+msm_gpu_devfreq would avoid sharing mutable state between instances.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-nord-gpu-2=
--v1-0-e21650131973@oss.qualcomm.com?part=3D5
+-v1-0-e21650131973@oss.qualcomm.com?part=3D9
