@@ -1,62 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798735191;
-	b=BZBVr1yiBYzeTVO/80xnlmgD70w2Cu2GMVTxVl4EYquy/m7LTh3zUu43lSsuPytfI1Zt
-	 IxbaQTAvE5pJvmqtWg8fd7Vim8Jkzohf2liLIMyCdBYsB1RIn4pOJwhVyfilyIqaiJ4pZ
-	 yC+c1a3XT5lpICEdviqijz3AsN2myo2O7dxTieTBof/f/cazY7j7pV3IRHSk0+VQEisgQ
-	 T1ZSvLiz3qXo7lQebVXglQMvWboUbpmsmaMiCsWOsQHoTF7exeXPe7EeH7xhW9bXgHoAR
-	 UR4BSAAm33hqq1RJ5TpXKt9hV95mNkDWDeZUgtpgvn3mdnMtxHWFVBrFC3bdd47k6wg==
+	t=1798735268;
+	b=sFJPWvEJcNaZG9cyuM+Tk88rj9wjrweEViaGj1k3Isqzx4Jt1VevjOf1hk6Wu3LK3Lh6
+	 FH2rFPp2wM9qMsjGRMAFxylmsZpHb3fvluoPyWTPKWk7M+EBKK5jZvYvWx3aaztnHYMm6
+	 oUluooPMaxjLeICbcWRdKQ1MW2SzQClJ+BBa5Nh5T4cVhF1Tr00ceCeDxrNrGO8KdCPWq
+	 ZhbQ5EfNrX2cIKl3ZkItDlAJEXCYKo+xX82Gp99OnEmBzs+d+qcclGHSKlQpwKFTxA1Ck
+	 FFVz3NE8tbi3tesQvLmsKQMFqnbkZ1aPtNK+NwNlN/NiFs+MqNPvD1XdJf/OOPEctTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798735191;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rRN1/oISdP7ULdOhKzYvraD8wYRNt/68vgsFjlY50Lw=;
-	b=zhQ0NDglx7eXdx43L6CpwRcRvG2h3axZ1g6kLBlPW8rSFbog81QXeLa8Ycab7A5GogtE
-	 YVtXkzjS4jYzTufregu1prVUMzHROqftOIwgm7s6y+fpxLiZOPAUS55T8LszqqZM6KGWb
-	 VXVTrmHCO2mWu9STzs5svcOB1OPGZOQ8jvFRZGLyVFloAKf1SqJ46mgpWpneFk4TRTYGD
-	 kKq0YAk1zPaKcbRDHJ4Z8zXOmHKkKbc8l0oH5rBk5nn/b5uXqBZ5M3Weh+JAV2205ro06
-	 pSlqzqSZGpmI2UrA7QfFTLyw35Jt1xu5Sk/zJMpiibBlsYzDasLLndAngygD0KJDxXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798735268;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=fmu6bmMvSdi5y6ud0aZp+BqvPkDNcC48ZN/4BAZF3eg=;
+	b=HOew+5B0EAFr5qkwE5SoBaZrmwPvdkJD/fzn8SU+k27yZz0JC4qmYjnqS97Dy67Nknqk
+	 aKkPAcnuMcgy932cdVpkWv28CllgsBCGTtEYWV+PgZMoOj2qLx2PU6qrhjn308la2w+yj
+	 e9fn5NDEjl27kWUt6NRSwX3uUqqLzknD2ftksOzHQ+SFQblyV0NnaAjVwGbvuO822Bpzi
+	 cqY9ftPW8n11NGsgQGsi6bjN0/jsdBnoQ5VsbENU9xzz5Ihuo+qnE7WbddkulcxezuwqG
+	 n6XYo+TNUJ3H4VWqFuErLRpDuTyCHC3EqG4B4A85yCZZr/pwZM6eW4027ZpdLM2FUow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1cHbpou;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDYn20uT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15FA8606A31F;
-	Thu, 31 Dec 2026 16:39:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B09A606A31F
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 16:41:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1cHbpou
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214461F000C4;
-	Thu, 31 Dec 2026 16:39:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDYn20uT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D823A1F000CA;
+	Thu, 31 Dec 2026 16:41:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798735190;
-	bh=rRN1/oISdP7ULdOhKzYvraD8wYRNt/68vgsFjlY50Lw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=J1cHbpouoZF5Mf0mRZ9fwuHm/DPldaex9/6cp/f1wWx+QnadsPP2E+o4O3jue4K/C
-	 bhkr4sudqU7IaD9/ASp15WdrlXs9kNcZ5fud9xJDZqLNjpmcSJO52IWz4gA6UBBinG
-	 L/rDNshJ4bU7WbQVuIHZxorHtlVBNgUwf/YGQqsqfHy83Hct7hBWb2GJ/8mqwEpnLp
-	 BImX9F4eAvTC7oIwU1mRRWjSy0+7wZXjoTva4X9x5Wrt6cRjRVQLCSow2VEWU08Eb1
-	 24XSR4aSs3o9X4dhv/9gANQW1FJ4kmiiV12F6bDj1tybnifRzcjWXcayjA99e3SuQk
-	 YNSK8Cswf7K1w==
-Date: Thu, 31 Dec 2026 16:39:40 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Jun Yan <jerrysteve1101@gmail.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Linus Walleij <linusw@kernel.org>
-Subject: Re: [PATCH 02/12] dt-bindings: iio: accel: bosch,bmi088: document
- drive-open-drain
-Message-ID: <20261231163940.6c7100ef@jic23-hlaptop>
-In-Reply-To: <20261231-vigorous-puzzling-serpent-9abb8a@quoll>
-References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
-	<20261230082334.1664618-3-jerrysteve1101@gmail.com>
-	<20261231-vigorous-puzzling-serpent-9abb8a@quoll>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798735267;
+	bh=fmu6bmMvSdi5y6ud0aZp+BqvPkDNcC48ZN/4BAZF3eg=;
+	h=From:Date:Subject:To:Cc;
+	b=XDYn20uTaRsR7coG6igsNbFqW5ZE8R06xiS+4dg/wpd35/KRsDQmPzA+0UvOXV489
+	 HgpzVnOAV5mIUTE0wQXswlroH0OqCRGMyZQ65R7wyAxRQ64qhH+AigtnBe3QRyCucD
+	 Z+seZPpGNVOnOY2nFRIaarADxikbrdmk2niSAP63wKY2TKn4iVUjXsN73IqNQJSP/S
+	 cxNa0xUl7JXgP8xF9vs8iafFvs59IGU9gjO3CJdXog009cBWlGx7119I+3aDTTdT7S
+	 dGtL6BnkvpXWOnxJPJ2YzDP7njQH0VNjwXIkDbzImj2Ny/qv3xHwkOKAxpQYTWJb6+
+	 IEuqNTkXxGxaA==
+From: Mark Brown <broonie@kernel.org>
+Date: Thu, 31 Dec 2026 16:38:22 +0000
+Subject: [PATCH] arm64: dts: amlogic: gxl: Fix and disable the CPU PMU
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,39 +52,99 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261231-arm64-amlogic-pmu-v1-1-a3c1fec00ebc@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAGFNmsC/yXMQQ6DIBBA0auYWXcSQDS0V2lcIJ3SMaIG1JgY7
+ y7V5Vv8v0OiyJTgVewQaeXE45AhHwW4nx08IX+yQQlVS1UKtDHUGm3oR88Op7CgfUqtpamUMBX
+ kbor05e16vpvbaWk7cvN/BMdxAvc2XZh1AAAA
+X-Change-ID: 20261230-arm64-amlogic-pmu-a91441852085
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ =?utf-8?q?Andreas_F=C3=A4rber?= <afaerber@suse.de>, 
+ Carlo Caione <carlo@endlessm.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, Mark Brown <broonie@kernel.org>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3251; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=LFXRPuiOoO1u+Ic45FLmRPtSDTO0dwkuCZi5HRBMrjs=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLNWufy+4WnyX349WrGxnnNDDGrVmW0swSE2h7bPkH7l
+ WtLzer8jlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEwkP4fhD9+iklYurrv59SHz
+ Rf8FHruROe3J2shLz/enhfMY7aswX8jwz0DxX3sU5w/tWAvrj7bq8f4mLietpSat+WcvE1RxyUW
+ BAQA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 31 Dec 2026 11:15:17 +0100
-Krzysztof Kozlowski <krzk@kernel.org> wrote:
+meson-gx.dtsi describes one PMU overflow interrupt per CPU, on SPIs 137,
+138, 153 and 154. That does not match GXL, which combines the overflow
+interrupts of all four CPUs into SPI 137.  Downstream kernels for the
+board describe the PMU like this[1].
 
-> On Wed, Dec 30, 2026 at 04:23:23PM +0800, Jun Yan wrote:
-> > The BMI088 accelerometer interrupt pins can be configured as open-drain
-> > outputs through the OD bits in the INT1/INT2_IO_CONF registers.  Boards
-> > that use open-drain interrupt lines need a way to describe this in the
-> > device tree, so document the drive-open-drain property.  
-> 
-> This looks like repeating same issue as other IIO devices - device
-> allows independent configuration but property sets both at the same
-> time. This property form pinctrl is for specific pins, so using it for
-> entire device feels inappropriate. Not sure how to solve it yet, though.
+As we route SPI 137 to CPU0 an overflow on any other CPU interrupts
+CPU0, meaning the event is lost.  Further, since the interrupt is level
+triggered and nothing clears it CPU0 takes it repeatedly until the core
+disables it. This was seen when attempting to sample cycles on CPU1 of
+an AML-S905X-CC (Le Potato).  It also causes KVM guests to
+intermittently lose counter overflows, depending on which CPU they run
+on, which can be reproduced with kvm-unit-tests.
 
-Maybe we just use the bits of pinctl we want and have a pair of child nodes
-I'm not even remotely experienced with the pin control bindings but
-I think it would be something like;
+The PMU driver does not support this configuration, and both Mark
+Rutland[2] and Marc Zyngier[3] have raised substantial concerns with the
+idea of attempting to do so.  The Amlogic kernel has some code to allow
+the driver to run on these platforms which seems to demonstrate the
+concerns Mark and Marc raised[4].
 
-    int0-pins {
-        pins {
- 	    driver-open-drain;
-	}
-    int1-pins {
-        pins {
-            drive-open-drain;
-        }
-    }
-+CC Linus W
+Update the GXL DT to describe the actual hardware configuration, but
+also mark the node as disabled given the issues with software support
+and note the issue.  The PMU driver would probe with only CPU0, but this
+seems more likely to confuse userspace than to be helpful.
 
-> Best regards,
-> Krzysztof
-> 
+GXM includes meson-gxl.dtsi so it gets the same changes.  Downstream
+kernels show one combined interrupt per cluster there[5], with SPI 137
+covering the same four CPUs as for GXL, so it is also affected and
+currently the second cluster is not described accurately.
+
+Link: https://github.com/khadas/linux/blob/d71236547be9b86d527de0f62c2092ec032fd0fa/arch/arm64/boot/dts/amlogic/mesongxl.dtsi#L123 [1]
+Link: https://lore.kernel.org/r/20190121172325.GD47506@lakrids.cambridge.arm.com [2]
+Link: https://lore.kernel.org/r/8735pcq63o.wl-maz@kernel.org [3]
+Link: https://github.com/LineageOS/android_kernel_amlogic_linux-4.9/commit/4e32d573ace2611df25b59d0045833baac3e5708 [4]
+Link: https://github.com/khadas/linux/blob/d71236547be9b86d527de0f62c2092ec032fd0fa/arch/arm64/boot/dts/amlogic/mesongxm.dtsi#L245-L257 [5]
+Fixes: 15abee8ab055 ("ARM64: dts: amlogic: Add basic support for Amlogic S905X")
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+ arch/arm64/boot/dts/amlogic/meson-gxl.dtsi | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi b/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi
+index f257fe3860f7..b58a5ef1ad2c 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi
+@@ -13,6 +13,15 @@
+ / {
+ 	compatible = "amlogic,meson-gxl";
+ 
++	/*
++	 * The overflow interrupts of all four CPUs are combined into one SPI,
++	 * which the PMU driver does not support.
++	 */
++	arm-pmu {
++		interrupts = <GIC_SPI 137 IRQ_TYPE_LEVEL_HIGH>;
++		status = "disabled";
++	};
++
+ 	soc {
+ 		usb: usb@d0078080 {
+ 			compatible = "amlogic,meson-gxl-usb-ctrl";
+
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+change-id: 20261230-arm64-amlogic-pmu-a91441852085
+
+Best regards,
+--  
+Mark Brown <broonie@kernel.org>
 
