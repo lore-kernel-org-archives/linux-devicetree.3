@@ -1,52 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798719134;
-	b=zl+PWrPYjF++NzsBF4eWPgvikKYi0Lw8BwsVDYP0khDILpPRi7qqKdZjwSSjDK63qt1H
-	 Ap8WYYfmXwsr8vNILTqcVK966ig7sBJY12vBNltDcW2dRjdfcNf6zOLMImUoHhRplrIUy
-	 Awg5kYO0awhb7Jjy5MJ8x2K2yBoGmGPccEQtgnGyoySyMV1yns/x5zV4clKpF37HILzvD
-	 zTGjsX1VUGA7L+YsXqrsW6HsJudAslrhE16a2afw7wXXiYN1M6ASmG/mXR3ackxleUsvS
-	 rhPWZOJWaqhv1O/b3sl3TwsVqxkFEA2bRJgEBdnXw37kZyBKOqQDJonzOOLmrSelfHg==
+	t=1798719354;
+	b=KsQ2lXDYYa+OM1YjVe53OvBFyXMT0krKT4TAU//x8NQcEwnfKpGDVr0R+xGwjNoKO3LS
+	 J2bu0BEhgGtHSXpDunG2ap9HIkrDlPmdXeRQKEtJUWoR2CCw4p8SySqXwyGAsvEhX8slU
+	 kTdrT20JFBEoQUXz9gRqlp+uJQhXku1MQwhlmU9Kw1SdKko7yJZVAHRcsTL4iFHEchDpF
+	 TCS2GqD8HcNZDzUQ3sgzCiUMgKXL/ZT1j9W7sLoxECT3nUDmLWHbBDJosdKc2H2NpvvTJ
+	 ZQ3md/Nrlkd/0B4BzzDzKJ8BMGDx7+GCcC0AuinT/I1cqJ/wvx9h1dEsNCyHMLGm7Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798719134;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Message-Id:References:In-Reply-To:Subject:Cc:To:From:
-	 Date;
-	bh=FuU9JyY7sWM7EA98xtkjgDipzx+EQW4voNLcjQ08HB8=;
-	b=XHw76O2fzekX1KwTbkRvV4kf5S+xvjMIYS5LWtkpngLlqu7gRSXC+VmNniCp9TM0Dfcg
-	 2kMhu0RA0pK+KUVnORFhmLfKdDEWhaC18Ju4fKC0JW+TsEhtJOGtBakRF3iVo3OzYFnhl
-	 xwbfEphYBkk0Dwl4AP8kRn14iHcuqT6ihshy2DhamL1l4G6EE+OedBYVK3nvFACQ7Rr5e
-	 S3jLF36JlrMkIeLxp6pljeMxFFlttFjoXesIm2aOYdKQFGJNlYQL7Z2tzS5wUZdOYiZAq
-	 5dgkxOWGhm4k29UuGlxffhhNRVDlPvc1Gn2/myrwwejdXCSU1duw22puliZmbT/+UMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798719354;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=F7NRvI+wzosopmiZTxYRt/4ps3NX9vRzRTjaBOWQ+ag=;
+	b=FRJ1wXlpAg7d7W3ZShwzZLgmLgKuQXMsoKpYbL+gVNYLjPEwlvkgE8KoIlIyzsK//PUs
+	 HKd23EgcEa62C1yzeNzvxIVVSHMejCnsZLcA2143NZRdiwAwPxm+jHuKo9nbltlnPI1Vc
+	 63hwsiSzcyYFZCN7IUwb8EMrY3OkuJdRF4dJ/QYgPVtawOkX71R4kXuGV5HJgGWYtTIot
+	 WQ+QMGnU3XZ5hq4Lx+pIgSPscZwlyreux9oe4W9h63GrcPdLnPLwl+ZTDDFaNeGv8dB3T
+	 Nns5bCN1/7Z+lM2iW78PzorpHgTWelqSOAb9h/6wbhYbi6NR/7aYLeKcXD9eYEfnS3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KDWDNmvb;
-	arc=none smtp.remote-ip=91.218.175.175
-Received: from out-175.mta0.migadu.com (out-175.mta0.migadu.com [91.218.175.175])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2CnDtdf;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50596606A683
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 12:12:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50596606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB857606A684
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 12:15:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB857606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KDWDNmvb
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=S36vQ9R8gMMhp8DhrrCR1aITsOlDmWIXJCvY7KC9wto=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798719131; v=1; x=1799323931;
- b=KDWDNmvbxhznti2bKopU4y0puJe5XM04mNb/Kwsgj0ouXRTKXXuHx7EEodomfDpzjFVzIus+
- 7+woxszObTqph8sDOYlrDgumUH5+LodD7MaEzD9q0SXrR1XotQFfzf5sea5bL/4J8K6a1Vt0Fql
- YpChidK4g6PtYow6OFliPuco=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id cd5afcd3bfb078a9;
-	Thu, 31 Dec 2026 12:12:10 +0000
-X-Mizu-Trace-ID: cd5afcd3bfb078a9
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2CnDtdf
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f16b07fb09so2340354f8f.3
+        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 04:15:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798719352; x=1799324152; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=F7NRvI+wzosopmiZTxYRt/4ps3NX9vRzRTjaBOWQ+ag=;
+        b=d2CnDtdfYQXhZA1I/hn/S+IXxoK0S7MVboT/sPMrTCW40p2Y8ixLaskxDB+zT/oKnP
+         T1VtbIdJZIh2jWsAT3S9PNUYOiddBG6+CEUn+ciktwHCAzK07GpDsdZQnp8A6PPXtPR6
+         TB/a8Hj5RI13LnEOA96mMexF2/qAESma3OJwvyZmLutE+H6N8U0/Nob5mBCHBP6izEG3
+         nOkO3u/EJ6s9ZxWxqAKzGa67E0kFxHnTnyN4QymVOvrhJ4Ik+Pu3lEoBboMAdIvHI8If
+         aNEQrTny+rRmjyyfHUvqsruDx5HGKxpcD+FsDrXzl2dVhYLgVZPex1N71u5q+OrWktZW
+         fx7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798719352; x=1799324152;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=F7NRvI+wzosopmiZTxYRt/4ps3NX9vRzRTjaBOWQ+ag=;
+        b=Ru/rh83kuav3o3dPmUtMUMPJ497gSUh5q4VUrYfnbqYhULiS/wmjpv7ohKl1T1xY7k
+         KhfKpZU6GIJQ7qwsixKG0yvTEE+lSSs0Nh2wfosKPdBnLx8lAdEADHHgUBr2tv7qgpaO
+         xlNCa+e7s9otyhWZO6Qm0NwSxO1h4MOT/JtC546cVZU9XCZlp/+TtyE2upT1gFHccJT7
+         FPMOpVqMcvv8MC/tGSqevbWSfGP9TkgToqHLDTr2u8/mjX/CQ4Xl8sOTsOgQ8ujb7Uhv
+         BPY6MTHlqGh9qf0/Emc8TWFpnBydoBLxzfMTvf4T8sw317T3EtE0xSHUhlRjlnA/hrLP
+         mtTQ==
+X-Forwarded-Encrypted: i=1; AL+hErG5xg0+A7Qt9yAAAMSTWGd2YKDJDsyhOiAvALMkIB5CWViwXBXWLGotTjq1d2mksBTwticI7Y6gJ496@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrgfZgLFaxT5eOzaG4l9CL9wFu391BrXY5MyXGMATmq4+jWwDv
+	V/YOsGrpQdjkLdPfJ+jxqt5dRp6B8h3cGe2o000tZ+BFZq48e5JeGY2f
+X-Gm-Gg: AZFdTZeAZJoCAMYwKOpK2l0J1pp/PY1J6dVtn2wlcW+6kOJjKB4YOF1UsLm1WRP8Lzn
+	jwDAUmLh/AOyRC9A6tle6RCB568BSk9S6fG8UvwUNwDwtq7JZ0kbcPZcX94slm7U5kz2SfwYic8
+	FPxhfUW2mgcEP8UZuloXzOaWjtGPalEzmUBE7x8i/NvDx0Ic+Q+Kg0myqd1qKxtEwIghzpSPIYJ
+	eh3HTZU085zl2ShRSK7wj2/FIYg7v9BiTBLMOhZp8KYcRgPJpbeG8udSvrpFzBHXq0VXGgxVns9
+	VBe38b7EPdVwspjknQl7ZvDIdMQSpwbWG1zquNvTNnRNpxfKMbdJKxcVTv0wpPFCaIxdjHL9ETb
+	8gBQ2jyGF5LKSLyQDyQSC4wFxW6fj9LIJ4Ht4FvCDBT6e8/dnIc7Ash9OfxeMpDq/q4mWnseey9
+	mabu+G7TWz7uaiypznwuEuFoMEEdfl3NjqxAmIQ5RVhsZ5A1jYk8old2KnD0rcqTnLKBhtSx/4z
+	0SfPjL1LQQOfohgMwV3Iz785C/B55NNg2oGvP3ddvuzVabZywU3MF0qxR9odehqXbBqIMkhhSGO
+	h3mxkTkMryra66a1ehtPr+bjlB1tZRu5+tz9DYSV8gSxRJFLFJ5Vv11lhQZMZd/D4txnAX2+3/w
+	Y/IY0R0yFQkE=
+X-Received: by 2002:a5d:588d:0:b0:4ee:1de7:eb66 with SMTP id ffacd0b85a97d-4f1729534edmr12782841f8f.27.1798719351719;
+        Thu, 31 Dec 2026 04:15:51 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134464036sm56857192f8f.10.2026.12.31.04.15.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 04:15:51 -0800 (PST)
+Date: Thu, 31 Dec 2026 12:15:50 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Pasha Tatashin <tatashin@kernel.org>
+Cc: akpm@linux-foundation.org, baoquan.he@linux.dev, pratyush@kernel.org,
+ robh@kernel.org, rppt@kernel.org, saravanak@kernel.org,
+ devicetree@vger.kernel.org, graf@amazon.com, kexec@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ liveupdate@lists.linux.dev
+Subject: Re: [PATCH v2 0/3] kho: fix FDT property access and stale handover
+ data
+Message-ID: <20261231121550.357f8641@pumpkin>
+In-Reply-To: <20261230185325.3308678-1-tatashin@kernel.org>
+References: <20261230185325.3308678-1-tatashin@kernel.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -55,47 +102,30 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=utf-8
-Message-Id: <DNYWPT3VFLL2.1G0R82MILJ4OC@alps1.migadu.com>
-References: <20261231-gay-responsible-gecko-1bf6ff@quoll>
-In-Reply-To: <20261231-gay-responsible-gecko-1bf6ff@quoll>
-Subject: Re: [PATCH 1/3] dt-bindings: spmi: Describe an SPMI bus on GPIOs
-Cc: <sboyd@kernel.org>, <abelvesa@kernel.org>, <robh@kernel.org>,
- <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>
-To: "Krzysztof Kozlowski" <krzk@kernel.org>, "Trijal Saha"
- <trijalsaha2012@gmail.com>
-From: "Luka Gejak" <luka.gejak@linux.dev>
-Date: Thu, 31 Dec 2026 12:12:10 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Krzysztof,
+On Wed, 30 Dec 2026 13:53:22 -0500
+Pasha Tatashin <tatashin@kernel.org> wrote:
 
-On 12/31/2026 12:21 PM, Krzysztof Kozlowski wrote:
-> On Wed, Dec 30, 2026 at 09:13:23PM -0500, Trijal Saha wrote:
-> > On some Google Pixel phones, the host talks to the clock buffer of the
-> > cellular modem over an SPMI bus that is wired to GPIOs. Add a binding
-> > for such a bus.
-> >=20
-> > The host cannot detect other masters, so the bus must not be shared
-> > during a transfer.
-> >=20
-> > Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
-> > Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
-> > Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
-> > ---
-> >  .../devicetree/bindings/spmi/spmi-gpio.yaml   | 76 +++++++++++++++++++
-> >  1 file changed, 76 insertions(+)
-> >  create mode 100644 Documentation/devicetree/bindings/spmi/spmi-gpio.ya=
-ml
->=20
-> Feedback from Sashiko looks reasonable, please address it.
->=20
+> A couple more fixes from working on kho-ro series...
+> 
+> FDT properties need only be four-byte aligned. With
+> CONFIG_UBSAN_ALIGNMENT=y, a regular kexec exposed misaligned 64-bit
+> loads in kho_retrieve_subtree(). With reserve_mem=, the same problem
+> showed up in memblock. The first two patches use get_unaligned() for
+> these reads.
 
-I addressed all six comments in v2, which I just sent. The GPIO
-binding now uses the common SPMI schema. I also adjusted the bus
-timing and made the driver stop on the first GPIO error.
+Can you use a type that has 4-byte alignment for the relevant pointers?
 
-Best regards,
-Luka Gejak
+This generates two 32bit loads on sparc64.
+
+typedef long l4 __attribute__((aligned(4)));
+long a(void *p)
+{
+    l4 *lp = p;
+    return *lp;
+}
+
+David
