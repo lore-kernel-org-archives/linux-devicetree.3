@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798711257;
-	b=RXKMqOXq253KYMMxpZN7unHlLAlQyz+O8Ng8oNkTYLyRrIF2uNW7cFTEn7RMiHsdomeN
-	 nEu6rNBvkw1un3wWtgqrBLEwguapjZPlWqGbGzpqvrHwSM+ayrZV7iXWh0ERG1PLKHR7m
-	 H0rv4d8KDeFgp+BXLjCKyANtG8JP00sNwKPBEgx4f8wqNI6AzSAVCsW2j1nxkefonDpIJ
-	 Aeup3t0I+brVUDrXUtbsqtZg6IHxRRDNyyiNSZ5lBJekd9M1dcTjhff2wUszLYF2ju6Wl
-	 nkPtj62048R4RY14hLoVKV5a9gXpDU0B//pNjX6fTulQdkaaB2hqStb1zuI7qBm1JpA==
+	t=1798711272;
+	b=oQiSC+jIkQL+YDGQrJlX0ZSlRiRpBOukvZD0nhWg6kaS+SFPF1pme10a9SUnOGBo3RqZ
+	 KvQqKiCPWtJ2yQ9b3ljgCku28a/SSFxeNSloSVUP5rizR/39e8zrV9bEC09YuOqTK81rf
+	 TEqTjiUX6xnz7hYzTHbuTdqSYpsH4NhYb/yOkJWH0EuWL3FiYeRo57c5WQzrf8xUMMU5r
+	 wc/gsD0bcWziWgKUVz0EMHJ3RHoHyiNgfqmuSd6X72keneGs76W6ILaoKHZQj8vyw5PIS
+	 13X89DpaYiHbIUG98/GkOXhmg+3c8qccN4ktaFtmuuFBZr03cYCZfKI9fCON8cZJF+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798711257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798711272;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=BRgrkFe5iCgR6HWKRpfxDZvOEDN8itiOJVz2rpj3ivk=;
-	b=W1+3/tfk7ShhuFv7aUn/eKRn+ORPnsvlilbU3FYxTAwQ3IyGGtNfw3eA7IM8z8SEpECj
-	 ACDUIa6Ph76sFNbbH9K33oJ9G4WUvI5hymN6kCLbYMRx5YGSBULhEKEkpLMVpk1isyRj+
-	 I81MyIkC53VYhtVsFydxgidTo6PHMhrD1xLzqsell8pStkkJljWh6YrjJ8rPcGPv+VnUZ
-	 7NCD6MCGaEkW8sQCPj8aQ7Ru64VYEYvhN4etVE++jr/DOm1GatkbZO44IY8LBpPYUCQLg
-	 XsvxU84piyR7pUxSvxun/pBRJNzdvc+HUHlvK5YdfEQnikzcB9HLvw74oNAaZ69vKRw==
+	bh=D5enPQj5wAwW5KIp182hNpFhV6SEIzHziZcXJ83xqDA=;
+	b=oqan2g2ZoXgUCFs1RzGfzbXKqLib5HPdDZEOJ83t+M4NCdQGpRwjpAnA2H/pcOfTcQOk
+	 LZAtkDcBeMGxf6rHsW3D6SH/iyTntFdUGv8Hdf6t5dU4cIOuBaKwCEuHP2OywZexULyk7
+	 kHbdBg7ycpbhy1NJF3Lrb2ig/rKcQ59xOO5mqWJGyzCKnmKGNnGGSBYljJqjUlCZglVDj
+	 ROQd4wgb/AZOZSI2jH8SMtX0ORBEmnBcFpWoTV7GycvHUjTMeJnU5/kwbdP245EJgxDSa
+	 3+serqY8HBxoM+RhJ2VHYAXtaN2FBsfduVeOemo22C6TYhudGb4sy7na6/h3SMULfzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHFxzGyf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LK/mT5RC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F405C606A31F;
-	Thu, 31 Dec 2026 10:00:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 766D2606A31F;
+	Thu, 31 Dec 2026 10:01:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BHFxzGyf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65FEB1F000DA;
-	Thu, 31 Dec 2026 10:00:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LK/mT5RC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21F001F000DA;
+	Thu, 31 Dec 2026 10:01:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798711256;
-	bh=BRgrkFe5iCgR6HWKRpfxDZvOEDN8itiOJVz2rpj3ivk=;
+	s=k20260515; t=1798711272;
+	bh=D5enPQj5wAwW5KIp182hNpFhV6SEIzHziZcXJ83xqDA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BHFxzGyfP0o8ilQruXgbLFRXu/6qd0IpclJKUnGxq73FJBuT2BeNComMiU4jxsQpk
-	 asceKOnuW0MkBIvUmFG8UJQDFFNixGO5Bbjk+vdaGyd0nJj5t6e1SQNquGzVl+QW5Y
-	 pgI12aZM2HWqvRZIN7QavqbxHcTW7sL97exnzPQOVn8XTIPYJtdItJ8PALgS4sIUXY
-	 EoGLtypxJO7MFkYVzDTVYTYcrYnKVeQMkyVx019FWgQClMIylppFmOwf7D8mOZd42N
-	 HK8I63dWRZjOyXV6+efvCZDkP+xuEl0M987IYcandwzVI56eAJCIMUJ1pKxPrzjEYT
-	 9Bk+o7IG3iTBg==
-Message-ID: <sashiko-outbox-293839@kernel.org>
+	b=LK/mT5RCD6yxGyfXuOfRwn8iOSb+aprMaUC/5bCwLZ4WW+kZxKN0zS+Pzpy0EvlA7
+	 ODyhpPiFDO04W2sWnHo9A/VJEV0sdlvUUESQidA8xRZM1BbxD1PpCKStDIONkhMYT5
+	 G96l5wwT/a4epAa8kK6Pdgjcmaz1gDY/oPbacxDPppUlq6BGAVzqsgMhD9PUV2eEww
+	 9h/cE3i+XPT1uiKuKrcKr75SZ3deTw98van7SmAyusLTfbhLzuXDr8gzHM6YRmUcma
+	 /oYa5PYMJ15NRoKARAIlopWEjc8VRcMHOcsJLRDnUHQI95eZiJz5Hso7R6jmG/RszV
+	 hd8GlgGxFuqmg==
+Message-ID: <sashiko-outbox-293840@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/7] arm64: dts: qcom: sm8750: Add ADC support for
- SM8750 boards
+Subject: Re: [PATCH 4/7] arm64: dts: qcom: glymur: Add ADC support for
+ Glymur boards
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jishnu Prakash" <jishnu.prakash@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231-gen4_adc_dt-v1-3-0e0a9903e8cd@oss.qualcomm.com>
+In-Reply-To: <20261231-gen4_adc_dt-v1-4-0e0a9903e8cd@oss.qualcomm.com>
 References: <20261231-gen4_adc_dt-v1-0-0e0a9903e8cd@oss.qualcomm.com>
- <20261231-gen4_adc_dt-v1-3-0e0a9903e8cd@oss.qualcomm.com>
+ <20261231-gen4_adc_dt-v1-4-0e0a9903e8cd@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,137 +61,154 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 10:00:56 +0000
+Date: Thu, 31 Dec 2026 10:01:11 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] arm64: dts: qcom: undocumented and unimplemented
-  qcom,adc5-gen4 property
-- [Low] arm64: dts: qcom: SID 5 ADC labels pm8550vs_f_* mismatch
-  pm8550ve_f node
-- [Low] arm64: dts: qcom: board-specific AMUX thermistors in shared
-  sm8750-pmics.dtsi
+- [Medium] arm64: dts: qcom: glymur-crd: pmh0110_h_e0 ADC channels
+  exposed on SiP board
+- [Medium] arm64: dts: qcom: glymur: temp-alarm io-channels defer probe
+  without gen4 ADC
+- [Low] arm64: dts: qcom: glymur: PMIC ADC nodes duplicated in CRD files
+  not PMIC dtsi
 --
 
-commit 85764fc576787de93bd264063a29bdf2572ca6e3
+commit 1dccdfc8c20bf5d8d94cf633e637de3818f2e92c
 Author: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 
-arm64: dts: qcom: sm8750: Add ADC support for SM8750 boards
+arm64: dts: qcom: glymur: Add ADC support for Glymur boards
 
-This commit adds ADC channel nodes under pmk8550_vadc for the PMICs on
-SM8750 platforms, defines thermal zones for the thermistor channels, and
-wires the die temperature ADC channels to the PMIC temp-alarm nodes.
+This commit adds PMK8850 VADC channels for the board PMICs, an xo-thermal
+zone, and temp_alarm io-channels bindings across the Glymur, Kalambo, and
+Mahua CRD devicetrees.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm8750-pmics.dtsi b/arch/arm64/boot=
-/dts/qcom/sm8750-pmics.dtsi
-> index 6eb8d78937c3f..a2af84a796e52 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8750-pmics.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sm8750-pmics.dtsi
-
-[ ... ]
-
-> @@ -87,6 +216,223 @@ trip1 {
->  	};
+> diff --git a/arch/arm64/boot/dts/qcom/glymur-crd.dts b/arch/arm64/boot/dt=
+s/qcom/glymur-crd.dts
+> index 439838e8a27ef..78bff09ab7346 100644
+> --- a/arch/arm64/boot/dts/qcom/glymur-crd.dts
+> +++ b/arch/arm64/boot/dts/qcom/glymur-crd.dts
+> @@ -12,3 +12,35 @@ / {
+>  	model =3D "Qualcomm Technologies, Inc. Glymur CRD";
+>  	compatible =3D "qcom,glymur-crd", "qcom,glymur";
 >  };
-> =20
-> +&pmk8550_vadc {
-
-[ ... ]
-
-> +	channel@144 {
-> +		reg =3D <ADC5_GEN3_AMUX1_THM_100K_PU(1)>;
-> +		label =3D "pm8550_skin_therm";
-> +		qcom,ratiometric;
-> +		qcom,hw-settle-time =3D <200>;
-> +		qcom,pre-scaling =3D <1 1>;
-> +		qcom,adc-tm;
+> +
+> +&pmcx0102_d_e0_temp_alarm {
+> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 3)>;
+> +	io-channel-names =3D "thermal";
+> +};
+> +
+> +&pmk8850_vadc {
+> +	channel@300 {
+> +		reg =3D <ADC5_GEN4_OFFSET_REF(0, 3)>;
+> +		label =3D "pmcx0102_d_e0_offset_ref";
 > +	};
+> +
+> +	channel@301 {
+> +		reg =3D <ADC5_GEN4_1P25VREF(0, 3)>;
+> +		label =3D "pmcx0102_d_e0_vref_1p25";
+> +	};
+> +
+> +	channel@303 {
+> +		reg =3D <ADC5_GEN4_DIE_TEMP(0, 3)>;
+> +		label =3D "pmcx0102_d_e0_die_temp";
+> +	};
+> +
+> +	channel@38e {
+> +		reg =3D <ADC5_GEN4_VPH_PWR(0, 3)>;
+> +		label =3D "pmcx0102_d_e0_vph_pwr";
+> +	};
+> +};
+> +
+> +&pmh0110_h_e0_temp_alarm {
+> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 7)>;
+> +	io-channel-names =3D "thermal";
+> +};
 
 [Severity: Low]
-Should these board-specific AMUX thermistor channels (channel@144 through
-channel@148 and channel@747) and their thermal zones live in board .dts
-files rather than the shared sm8750-pmics.dtsi?
+Should these PMIC-internal VADC channels and temp_alarm io-channels live in
+the shared power-grid DTSI layer (glymur-cob.dtsi, glymur-sip.dtsi,
+mahua.dtsi) instead of the CRD board files?
 
-qcom,spmi-vadc-common.yaml notes that thermistor wiring and schematic labels
-on generic AMUX pins vary across boards.  Placing them and their qcom,adc-tm
-flags here forces other SM8750 boards with different layouts to inherit
-wrong labels and consume 7 of the 15 ADC TM slots unless overridden.
+That layer already owns the PMIC topology and deletes absent PMICs.  Keeping
+these definitions in glymur-crd.dtsi and the individual *-crd.dts files
+duplicates the pmcx0102_d_e0 block in glymur-sip-crd.dts and
+pmh0110_h_e0_temp_alarm across kalambo-crd.dts and mahua-crd.dts, while
+leaving non-CRD boards such as glymur-qcb, mahua-qcb, and the OEM laptops
+without PMIC ADC support.
+
+> diff --git a/arch/arm64/boot/dts/qcom/glymur-crd.dtsi b/arch/arm64/boot/d=
+ts/qcom/glymur-crd.dtsi
+> index 5960980a67dc2..bf9a35ed97d8e 100644
+> --- a/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
+
+[ ... ]
+
+> @@ -688,6 +708,21 @@ &pcie6_port0 {
+>  	wake-gpios =3D <&tlmm 151 GPIO_ACTIVE_LOW>;
+>  };
+> =20
+> +&pmcx0102_c_e0_temp_alarm {
+> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 2)>;
+> +	io-channel-names =3D "thermal";
+> +};
+
+[Severity: Medium]
+Does adding io-channels to the PMIC temp_alarm nodes break their probe when
+no driver matches qcom,spmi-adc5-gen4?
+
+pmk8850_vadc uses compatible =3D "qcom,spmi-adc5-gen4", which has no matchi=
+ng
+driver in the tree.  When qpnp_tm_probe() calls devm_iio_channel_get() for
+"thermal", __fwnode_iio_channel_get() finds no bound device on iio_bus_type
+and returns -EPROBE_DEFER.
+
+qpnp_tm_probe() propagates -EPROBE_DEFER before registering the thermal zone
+or requesting the over-temperature alarm IRQ, so all PMIC temp_alarm devices
+on these four CRD boards regress from working stage-based monitoring to
+permanently deferred probe.
+
+[ ... ]
+
+> +&pmk8850_vadc {
 
 [ ... ]
 
 > +	channel@700 {
 > +		reg =3D <ADC5_GEN4_OFFSET_REF(0, 7)>;
-> +		label =3D "pmih0108_offset_ref";
-> +		qcom,pre-scaling =3D <1 1>;
-> +		qcom,adc5-gen4;
+> +		label =3D "pmh0110_h_e0_offset_ref";
 > +	};
 > +
 > +	channel@701 {
 > +		reg =3D <ADC5_GEN4_1P25VREF(0, 7)>;
-> +		label =3D "pmih0108_vref_1p25";
-> +		qcom,pre-scaling =3D <1 1>;
-> +		qcom,adc5-gen4;
-> +	};
-> +
-> +	channel@747 {
-> +		reg =3D <ADC5_GEN4_AMUX4_THM_100K_PU(0, 7)>;
-> +		label =3D "pmih0108_usb_therm";
-> +		qcom,ratiometric;
-> +		qcom,hw-settle-time =3D <200>;
-> +		qcom,pre-scaling =3D <1 1>;
-> +		qcom,adc-tm;
-> +		qcom,adc5-gen4;
+> +		label =3D "pmh0110_h_e0_vref_1p25";
 > +	};
 > +
 > +	channel@703 {
 > +		reg =3D <ADC5_GEN4_DIE_TEMP(0, 7)>;
-> +		label =3D "pmih0108_die_temp";
-> +		qcom,pre-scaling =3D <1 1>;
-> +		qcom,adc5-gen4;
+> +		label =3D "pmh0110_h_e0_die_temp";
+> +	};
+> +
+> +	channel@78e {
+> +		reg =3D <ADC5_GEN4_VPH_PWR(0, 7)>;
+> +		label =3D "pmh0110_h_e0_vph_pwr";
 > +	};
 
 [Severity: Medium]
-Is qcom,adc5-gen4 supported by the DT binding or the ADC5 Gen3 driver?
+Does placing channel@700 through channel@78e in glymur-crd.dtsi expose four
+pmh0110_h_e0 ADC channels on glymur-sip-crd?
 
-pmk8550_vadc uses compatible =3D "qcom,spmi-adc5-gen3", whose schema
-qcom,spmi-adc5-gen3.yaml sets unevaluatedProperties: false on channel nodes
-without defining qcom,adc5-gen4, causing dtbs_check to fail on all four
-PMIH0108 channels.
+glymur-sip-crd.dts includes glymur-sip.dtsi, which deletes &pmh0110_h_e0
+because that PMIC is not populated on SiP designs, and then includes
+glymur-crd.dtsi without deleting these channels.  Unlike
+pmh0110_h_e0_temp_alarm, which is only added in the CoB board files, these
+VADC channels remain in glymur-sip-crd.dtb and cause IIO reads to attempt
+conversions against a non-existent PMIC.
 
-In drivers/iio/adc/qcom-spmi-adc5-gen3.c, adc5_gen3_get_fw_channel_data()
-never reads qcom,adc5-gen4, so the driver silently converts these PMIH0108
-Gen4 channels using Gen3 parameters instead of the Gen4 handling described
-in the commit message.
-
-> +	channel@500 {
-> +		reg =3D <ADC5_GEN3_REF_GND(5)>;
-> +		label =3D "pm8550vs_f_offset_ref";
-> +		qcom,pre-scaling =3D <1 1>;
-> +	};
-> +
-> +	channel@501 {
-> +		reg =3D <ADC5_GEN3_1P25VREF(5)>;
-> +		label =3D "pm8550vs_f_vref_1p25";
-> +		qcom,pre-scaling =3D <1 1>;
-> +	};
-> +
-> +	channel@503 {
-> +		reg =3D <ADC5_GEN3_DIE_TEMP(5)>;
-> +		label =3D "pm8550vs_f_die_temp";
-> +		qcom,pre-scaling =3D <1 1>;
-> +	};
-
-[Severity: Low]
-Should these SID 5 channel labels use pm8550ve_f_* instead of pm8550vs_f_*?
-
-Later in this file SID 5 is defined as pm8550ve_f (qcom,pm8550ve) with
-thermal zone pm8550ve-f-thermal, and both sm8750-mtp.dts and sm8750-qrd.dts
-declare qcom,pmic-id =3D "f" as qcom,pm8550ve-rpmh-regulators.
-
-Because adc5_gen3_read_label() exposes these labels directly in IIO sysfs,
-either the labels should be pm8550ve_f_* or the SID 5 PMIC and regulator
-nodes should be reconciled if SID 5 is actually a PM8550VS.
+Moving these four channel nodes into the CoB board files (or deleting them =
+in
+glymur-sip-crd.dts) would keep them aligned with pmh0110_h_e0_temp_alarm.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-gen4_adc_d=
-t-v1-0-0e0a9903e8cd@oss.qualcomm.com?part=3D3
+t-v1-0-0e0a9903e8cd@oss.qualcomm.com?part=3D4
