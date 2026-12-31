@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798703281;
-	b=g6n9b24Amyj7QJs6zCoKzIORm8qEPkjUM+BOGi1IVL1/WLdToFlK/z8FHXIPPwjGMoqG
-	 jdzFdAeh2A8x05ByitwBCkoM0O1LODAoc9rVyjNJdWuPywRDxoLCcdRFQmpgN6/2e3NnS
-	 dttnSU7I4ZfxkRpuNvDXRj+dt+JwBXVkhdcXt5+1pPSkFlTfA1FmGlOqTtRJFaqK6EooE
-	 b+rQuvsSkfP1BThhzoqZap+NFT/zKPsi2DtL43yThbN5AbZtgolpXcCjsAh4o5rcQmmki
-	 SCxmn5F3vwayCpoLWMuHQohStZrAUXs2z4Cwf1UD5hIASpaQ75v67eNPHPlC3XhR0bQ==
+	t=1798703407;
+	b=QLZb+DbHPcmVQIujraE00TAiJDDCwqpPm0EPj+H15UUkF2dZW22K1wZpgBQ2eZkldpRK
+	 xoa1X9oEcHfFFPJd4os3NjbZSQXtQClKEX27Dr4FCj7PSngLeX2QXAqoZGH1mj+D14wJt
+	 UT5+KQoO//Y3/QGFUbDmIGrSB1mNJjBZKRdm2oiYAHA9Nc3ayDp5yDiGaW7FqeWSPVlw9
+	 obT8GCpdOlePwr89y1t5/dYaDFayho0QOeGpEP1x53xfnvsHFWxj2QlWm/vB0phDW3RdA
+	 /H+E5eNVjaVj1KmYlBpJ3y4sWH0OGAsXNp+c0eMkoqUWQ4+RwSHb17Hm4HengvRTCQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798703281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798703407;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Uz+4rVpBonAUYAin20QFtD/tOtxcZHCSUsZAM7BCX8w=;
-	b=b/pDIY4mdS/3ygW4+5aXff429DW9wjGMnUohU8to8AF9fEzYlylMSMaCSteTykapVFhU
-	 f4vwaV76B03wejIO4eASPtj6cg8QiZxbh1BcnHTJOVxkuoy0l7hpJl13AouoWiwRTsQuD
-	 XAWea2bcBq5drZ0Ng6JiJK8mUxzeQK/U0QGvu4OalFq5xR/7ZTBYz8mFuHpnm46HLXBYg
-	 KYigG4HauuS40s6SJ4nxLqEVg+GsOijesiUz11oGVnQsYKEiIH3l+1ErC345UA69JUc94
-	 ZJuDiABsXbygChiNnck61+oRdSO3mO4WJ7VVW83CWeuzYATfWQVzvIZF50b5lkkKJIQ==
+	bh=/L6ZPDpnRHCPDlwjLHjUO7yX1R0s/FMv2OSdffLZMHU=;
+	b=KI/ZIwc5hYMbRHW8SnhbJOOvvaQHSLz7QFV20o5OHEmMsdQeOO50R/BBTuwFmmxOEEyG
+	 HVi7lmR5xpZoEo3nojq91ws+0ClCWT1qqXkooHNX8nrHwDUKehCNCX+tO2aK1jM/T6FMT
+	 AU+ExuOa+bYwmHQnS8kfTYYipAmd17ycgytUleX6VtsUfrU/FD8X1ch7sD0iDiWMHSbI8
+	 yP57rp3ARn5FzIZDWWetO1STEH69XuWQ///tbNgi9d4B1nEftykbsB/loi3h4yPY53ts5
+	 C99SaWrMGcmL0MGrv0mIvlKh4gWhfa8EWUcjug7GEb4SePhWOLLzNvKfue26DEqDwmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRsGZpoe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIDPSRiD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BCB3606A683;
-	Thu, 31 Dec 2026 07:48:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C07606A31F;
+	Thu, 31 Dec 2026 07:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRsGZpoe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 378C81F000DA;
-	Thu, 31 Dec 2026 07:47:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIDPSRiD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F06A1F000DA;
+	Thu, 31 Dec 2026 07:50:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798703280;
-	bh=Uz+4rVpBonAUYAin20QFtD/tOtxcZHCSUsZAM7BCX8w=;
+	s=k20260515; t=1798703406;
+	bh=/L6ZPDpnRHCPDlwjLHjUO7yX1R0s/FMv2OSdffLZMHU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HRsGZpoeMFpxC0FaRDYwk5wjVNW27MHeQbxp/7S7nphqlat2desQ195OhcaxKvlbK
-	 vpK6JMv+FRlV/SPDciWMdr82H65HS/q4m+Ia4ZMhyfLBVdB2KJsot69nePiIBJivxF
-	 U/NCvru+bS8RRkI7M32wScnlqve2dKldYqmOgwMUhfjaNpq54gA+H9pz7HNQc/yJLR
-	 na0RWEu+/bqN/0KrgInEfsHYMqooBsTpb04GEiyUiIddOSSY7Uprs0rXARqRSaSXbL
-	 A5jFWTUvG59cTxRLD5qE56bcxhrlw9DbfOlLycXv2yorJOsYA3mLXHNluxC7DFnJSd
-	 EX8lFATexS6fg==
-Date: Thu, 31 Dec 2026 08:47:56 +0100
+	b=oIDPSRiDL73MCjTqhdi0pzLmqT1qpkcbyw2Z/SdbvNmUZE/VQfrcAz1v0z8e04UrQ
+	 jr5MiZipJ7SaDtwH4fWHCRytH3Ux+htzbvrTNpmlB4C0pPW4C+P0m43Tb+EnWOf2nN
+	 VCkM2ITTP/mS1ENuPZiws5NIQtXqUOqTnXMGqhd9B52BqlRGR+KnJGOpfRUpGtnaHV
+	 La2LjXK6X11HkxD7LOpaVUjlOPnPt56+dcj7xvgn9ONnqmKxCRoBCBIRP1KOVDzNu4
+	 5/T5sJExwIe1Crliu4ovoVnNuKPABCmpF9M+nBRsRu08m0MKBruZq9AHxsW41ioCZI
+	 9PH/Ki+DwLSOg==
+Date: Thu, 31 Dec 2026 08:50:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Josema <jomadeto@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org
-Subject: Re: [PATCH v5 2/3] dt-bindings: arm: amlogic: add Magicsee C400 Plus
-Message-ID: <20261231-black-pigeon-of-enrichment-6eca67@quoll>
-References: <20261230-magicsee-c400-plus-v5-0-6e6472dd33ee@gmail.com>
- <20261230-magicsee-c400-plus-v5-2-6e6472dd33ee@gmail.com>
+To: Jian Hu <jian.hu@amlogic.com>
+Cc: Jerome Brunet <jbrunet+clk@baylibre.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Conor Dooley <conor+dt@kernel.org>, Haojian Zhuang <haojian.zhuang@gmail.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, linux-clk@vger.kernel.org, 
+	Michael Turquette <mturquette@linaro.org>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Brian Masney <bmasney+clk@redhat.com>, linux-amlogic@lists.infradead.org, Arnd Bergmann <arnd@arndb.de>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, linux-arm-kernel@lists.infradead.org, 
+	Rob Herring <rob.herring@calxeda.com>, Stephen Boyd <sboyd@kernel.org>, devicetree@vger.kernel.org, 
+	Kevin Hilman <khilman@baylibre.com>, Carlo Caione <ccaione@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, James Hogan <jhogan@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Michael Turquette <mturquette@baylibre.com>, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFT v5 05/16] dt-bindings: clock: amlogic: Add PLL
+ pre-divider clock IDs
+Message-ID: <20261231-elated-taupe-impala-941c36@quoll>
+References: <20261230-meson_refactor_n-v5-0-d2400c9284d9@amlogic.com>
+ <20261230-meson_refactor_n-v5-5-d2400c9284d9@amlogic.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,16 +69,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261230-magicsee-c400-plus-v5-2-6e6472dd33ee@gmail.com>
+In-Reply-To: <20261230-meson_refactor_n-v5-5-d2400c9284d9@amlogic.com>
 
-On Wed, Dec 30, 2026 at 09:23:29AM +0100, Josema wrote:
-> Add the board compatible for the Magicsee C400 Plus, an Amlogic S912
-> (GXM) based TV box.
+
+On Wed, 30 Dec 2026 20:15:44 +0800, Jian Hu wrote:
+> Add clock IDs for the PLL pre-divider clocks. These IDs are
+> required for the subsequent conversion of the PLL pre-divider
+> into a standalone divider clock following the PLL framework refactoring.
 > 
-> Signed-off-by: Josema <jomadeto@gmail.com>
+> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+> ---
+>  include/dt-bindings/clock/amlogic,a1-pll-clkc.h | 2 ++
+>  include/dt-bindings/clock/amlogic,c3-pll-clkc.h | 3 +++
+>  include/dt-bindings/clock/amlogic,s4-pll-clkc.h | 4 ++++
+>  include/dt-bindings/clock/amlogic,s7-pll-clkc.h | 1 +
+>  include/dt-bindings/clock/amlogic,t7-pll-clkc.h | 6 ++++++
+>  include/dt-bindings/clock/axg-clkc.h            | 5 +++++
+>  include/dt-bindings/clock/g12a-clkc.h           | 8 ++++++++
+>  include/dt-bindings/clock/gxbb-clkc.h           | 4 ++++
+>  include/dt-bindings/clock/meson8-ddr-clkc.h     | 1 +
+>  include/dt-bindings/clock/meson8b-clkc.h        | 4 ++++
+>  10 files changed, 38 insertions(+)
+> 
 
-Same problem.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
