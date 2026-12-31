@@ -1,107 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739176;
-	b=bnFvWQGLDbMKUGBgCPmghAB7otwD8WQSUXkaJ6HtsMfOf4ybRej0sd+8NUPJnfVpVLT3
-	 NeQ/6TTzynt1aNRL/rVhZsQe0ejXkMnwPNU0mu8ZvselYpCiDqsJkz8wdRoGSuQdaepgv
-	 sVON5ce9i/XJ6pDPLEHk6UbRpR56aNm7ASPv7CIVs+j4mrVy6vWrosnOFL5XzDac8UPrg
-	 Ykj3AhfztnCpBjPE/LRSMGVo/LK+AbctpQQoSwcGpWDjR4S2w8vMi4F9fOZfqvw3XOTMB
-	 wbi70RyvE9Q8ou2PT3EHGDGRM63gyBaQjEn22Vp2a9z9BXoMSqQN3O2L4DeJxl42bQg==
+	t=1798739228;
+	b=jST8ccqxgnqpPEkXygTGpX93HbCTwlus1Aw1LON+rRaKwSjSXnRz4Pm5xSfi8VTMVFSn
+	 LOr8rVNqjfyDUI/qmxhxU9J2z1Zmx90DNJfnV3BMoWIF14QHQF8ncwvTUXtD/6/IEsBBX
+	 iSZVri+turFqebEWj5ll7QDtE1R3skvtOBSqnc58CIywglVOaPURATIjjRwmVN7jp8V3F
+	 B6vmsHQGng7fwngH8SfWWvwol5wR+RY27oUpi24NwGBj6bf7l0gkb1+vABoSCONLjnP/L
+	 dqU45pUDrce9k+ZGB2Cpkhe/jafj9iNy0+xh9caUloSt+dwu0p9A7aRP5dq+xPirPHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739176;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1J+aEh3wjskMgsnxLGJziBa1+fTB7knva1ol1Y/pknE=;
-	b=n+Oe8OmLBB6TYcSlLvf2PizrXCbPCkMW121kkpETHIHk+HApggdZ3SAthjkCCpB51VpX
-	 zfhzdVM9coMvmoCXAPSIG1hlh+5Rr89MeG/GlDu7u/WxcgIGCR7bFXPB7ngfMGPiYCDy6
-	 OjLFscXH6sYXPTFXw+hjqiastL+RwPVhHMEk8nvRJfdPgRscITxyJ6PFNyUaheg3Z5XNt
-	 ypuugEsufvnz1VyEbO5thnt7nHKyojBy5CXQVFaHeSDLvYDzpKDIAARWSgOekzZQ1eukS
-	 0ngfyj4UqrPqyVYdCjWlZ6m+HGokeAGOWctN1KHSYLKOdvC4EKobcvQLBEBWbcenzBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739228;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VDzIIZktRqdrDqPKur8H2R3ORvpIOT4xlDKxKo7s3aw=;
+	b=w/tN5ztknAaAanfRKYWgTgI1kQbaYy7jN/ih9/mGTMkdCiuOsMmQas5v8aqqfG03X0Yn
+	 fllgqMp7OThZjtlG5u66yx18Us6k99uyx3iv1IlijwpPtDjsaZQyW2N1IxD/CSxgLl/UG
+	 XYCpZnUbfbGRpRTlUXMTpvoVUorK2qUyv+hzgYNX3VAgvuku/KtFXykfdjdJxQs/VXOph
+	 mrDZfW7w762lf6md1s7de6Nua4mPjeQGZSHs7CCcMc6tvOOS44R9TYGvpnfoRwqsYikvf
+	 lEXHADoStraj+OaIyqrc3U2VCAUv9dRk6sT3FpOTrtFmY3Ufb4rJC9rZr2ANsctIs3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sartura.hr;
-	spf=pass smtp.mailfrom=sartura.hr;
-	dkim=pass header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=sw19mJow;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X6UlAVRT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A55606A684
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 17:46:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07A55606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sartura.hr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sartura.hr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70277606A31F;
+	Thu, 31 Dec 2026 17:47:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=sw19mJow
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so57149705e9.0
-        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 09:46:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sartura.hr; s=sartura; t=1798739174; x=1799343974; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1J+aEh3wjskMgsnxLGJziBa1+fTB7knva1ol1Y/pknE=;
-        b=sw19mJowzyCMnJE6SV6Kuannw7cd0pTjK62C6M/DupVZWpv7hkCGfsGbFoq2V7xFDP
-         7Vxq5682tap/w6IzXo5IRiWz9Tk5z2KweyMBZM6R20MaGp/BbKKUsHpKbJvm+ajoNwIq
-         sgKF4hOEUrZP7RJ0BJ3lqiyzMUPCRfTx4sYU3P8eK8gtQn4kx4Hsn74QaVLUe6dMUGvw
-         yZm2GiYmbBbOmC1zrZgw2k3ZpTfBMGsmhLvYAH3z4pAKu+TNLmMrMGPQBLopPp4JIi8A
-         jYmfvnRqVNBItNyGus16OZpzmJmYjH07sAb4YW4jfuHjwn/lkqctlfhNN/uxsuYzGgI6
-         iOug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798739174; x=1799343974;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1J+aEh3wjskMgsnxLGJziBa1+fTB7knva1ol1Y/pknE=;
-        b=LZBRhVJxp+d5CdSpzS4p+ZNtB/CFAg+hy+9wWXATnJF2ZzBRVlcs6yHZQzsMtH5O8/
-         YlXbEWpszSM5gqS3r8XEL89LqcbPPbcVzRUoU4nECCl2FKuWuqL/fQjBuy2p9aG2vFVf
-         V+9SixVY1qAze4gfa+qGEBOa6omu66X9pa14yan0c2eKuVnPRR2F7FWoRDO2WJxUshlU
-         Ac4p70WGnnI2NlBe96dET/eblfjEXbO6dQAla1e230lJ2pL7ObGXUZw7WFSMkgGh+303
-         zoWOobid6oLor/ZYDP4ja0BulF9QvkCE2qC4z4TThckkJqmc0M0EHRvnLktoKDDFW3sn
-         DcOQ==
-X-Forwarded-Encrypted: i=1; AL+hErFieWJgbbWKengnQEp5ADrp2cpNVAokGEFeIeq7YYnRbi+kapFkjobmPubt8XW06RK4mmJ9MXYW8RSt@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMrhIfLKSuQ0CKxrCi3leCnEeXUxDZjY5hzzDRw1uDg0xxt/Id
-	whqdvQpCdAAqXuwRwj1lOOCxXKAd3ctrtRdxmE+AvYcBNbW72uuhlK5dav+IWr3ucC4=
-X-Gm-Gg: AZFdTZeH6v9Bbtn1tZ9hFsRiWS+JUC1hJfFEJ9RrByAIgpv2JBAjeQshiS3uAd73tLn
-	1TcO0Kh68clrGWxZ91g/x+FeMz3/KNsg5SBnn7DT7VGbYroXZ2vKTLTD7e33hldM08ez1fz89r6
-	YoqFqH9xbxJ+99E1eaOX0TJnmHCJoZ82G7thAVXbU43rv3yEji18uQ6LxMBL9WSn+4XC/ds/U48
-	Em6tAWzpH7aWpe5TEqP6kVZsm4p8H0vSMSQC1vJkKOtbg+Mki0NbBJHSGuyve52ONcTspgkYN0e
-	4Du8neCxC6uP0rh1RYBzE5sEJyT9eWmA4YE7UwWAzz7qIXbwj6hmi9+VHX1UPiMZm/50xY9nJri
-	XQ3rHMGlbz9dJKoi+SzGYkDHui9odgm6Hq3jxazOiVszy8BX4D+Z+epCZpjLXAoxk2hiTN271aY
-	JqoLwSQnr9F444CJlzF3zrMnzY0VwWJtyToy0unbp1XW/0Cy77LcNt7PT03R0c0BDdfk7LDTO6H
-	xG6SbBHhVc9bCX4QtC+FJMBHUmW03WWRsxwH8k8MtA4M5CTd8W41dccSXTPB8ByY9OtLCOc5JZY
-	0KruonpEhC0LEJOEzCSVoIT7D1sniy10rUfz6j/W7YRecYi0QI8y+ztaCY63EobN3LaHcgHrPw4
-	8nXOSTO0LYiQP5BKGLLJpRgB4AV+EIcjopyVpujVXn9jDYunSBC5qUca88TPm5tDOByS+eorI5t
-	yDTk8R8Z4B4Sfz69yoHssYziQ+RM3T8YI1+b0T/A0qdPn5
-X-Received: by 2002:a05:600c:1d22:b0:4bd:ccd3:7281 with SMTP id 5b1f17b1804b1-4bdcf8d9ddfmr481525995e9.28.1798739174521;
-        Thu, 31 Dec 2026 09:46:14 -0800 (PST)
-Received: from threadripper-fedora-workstation (d-zg2-125.globalnet.hr. [213.149.37.125])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm954853875e9.5.2026.12.31.09.46.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 09:46:14 -0800 (PST)
-From: Robert Marko <robert.marko@sartura.hr>
-To: ulfh@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	nicolas.ferre@microchip.com,
-	alexandre.belloni@bootlin.com,
-	claudiu.beznea@tuxon.dev,
-	aubin.constans@microchip.com,
-	ehristev@kernel.org,
-	adrian.hunter@intel.com,
-	linux-mmc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: luka.perkov@sartura.hr,
-	Robert Marko <robert.marko@sartura.hr>
-Subject: [PATCH v3 5/5] arm64: dts: microchip: ev23x71a: enable eMMC
-Date: Thu, 31 Dec 2026 18:45:10 +0100
-Message-ID: <20261231174601.1011498-6-robert.marko@sartura.hr>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231174601.1011498-1-robert.marko@sartura.hr>
-References: <20261231174601.1011498-1-robert.marko@sartura.hr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X6UlAVRT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A65661F000CA;
+	Thu, 31 Dec 2026 17:47:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798739228;
+	bh=VDzIIZktRqdrDqPKur8H2R3ORvpIOT4xlDKxKo7s3aw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=X6UlAVRTvup6NJ7CDFYt8Oj73EMw22o+P7SBNRKS/D3BAKz3Z14IM+dkfTisgwnuY
+	 diiCaX4ubS15tpuLt5+NHFkAi0F0dG5xcVYd43fZgsYKPbJrZWtEdrSoY2FtETZSLV
+	 1Y4jHWTuV2ToBFefuQfryxQ4zL0Slo/cRKcJc6peR8kQ+Q7MyBOT3AlDBlwkt7vBzV
+	 9KNSQLs+quqzgRbCnYzOJzC1TeP9W++wFQZkAkfzmma6Hsvqlmuh+QRNd7tbGgwqhV
+	 QFy0ey5xMlWheAGYY1F3SQjwtdhhFQgVbnKMiOmQTvk/TRu9zeFtwmOsJ195FhL0lD
+	 xtsABY++mp0Ng==
+Date: Thu, 31 Dec 2026 11:47:01 -0600
+From: Rob Herring <robh@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Bruce Tsao <bruce.tsao@analog.com>, devicetree@vger.kernel.org,
+	conor+dt@kernel.org
+Subject: Re: [PATCH v3 2/9] dt-bindings: iio: dac: adi,ad5758: add AD5413
+Message-ID: <20261231174701.GA539161-robh@kernel.org>
+References: <20261231-ad5413-upstream-v3-0-cdb880ce3280@analog.com>
+ <20261231-ad5413-upstream-v3-2-cdb880ce3280@analog.com>
+ <sashiko-outbox-294025@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,48 +58,93 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-294025@kernel.org>
 
-Enable the non-removable eMMC connected to SDMMC0.
+On Thu, Dec 31, 2026 at 02:53:55PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] dt-bindings: iio: dac: unwieldy per-compatible conditionals for
+>   adi,ad5413
+> --
+> 
+> commit 1d9dc4a92d6b6dcdcdd532a082d98e63c460e493
+> Author: Bruce Tsao <bruce.tsao@analog.com>
+> 
+> dt-bindings: iio: dac: adi,ad5758: add AD5413
+> 
+> This commit adds the AD5413 DAC to the AD5758 devicetree binding, introduces
+> adi,ch-func and per-compatible schema conditionals, and documents the
+> interrupts, ldac-gpios, refin-supply, and reset-gpios properties.
+> 
+> Link: https://lore.kernel.org/r/20261128235457.525425a5@jic23-hlaptop
+> 
+> > diff --git a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+> > index a9b040ac3dee1..dbf08e3939582 100644
+> > --- a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+> > +++ b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+> 
+> [ ... ]
+> 
+> > @@ -119,19 +151,36 @@ allOf:
+> >    - $ref: /schemas/spi/spi-peripheral-props.yaml#
+> >    - if:
+> >        properties:
+> > -        adi,dc-dc-mode:
+> > -          enum: [1, 3]
+> > +        compatible:
+> > +          contains:
+> > +            const: adi,ad5413
+> >      then:
+> >        properties:
+> > +        adi,dc-dc-mode: false
+> > +        adi,dc-dc-ilim-microamp: false
+> >          adi,range-microvolt: false
+> > +        adi,range-microamp: false
+> >        required:
+> > -        - adi,range-microamp
+> > +        - adi,ch-func
+> >      else:
+> >        properties:
+> > -        adi,range-microamp: false
+> > +        adi,ch-func: false
+> >        required:
+> > -        - adi,range-microvolt
+> > +        - adi,dc-dc-mode
+> > +  - if:
+> > +      properties:
+> > +        adi,ch-func:
+> > +          const: 1
+> > +      required:
+> > +        - adi,ch-func
+> > +    then:
+> > +      required:
+> > +        - avss-supply
+> >    - if:
+> > +      properties:
+> > +        compatible:
+> > +          contains:
+> > +            const: adi,ad5758
+> >        anyOf:
+> >          - properties:
+> >              adi,dc-dc-mode:
+> 
+> [Severity: Low]
+> Should adi,ad5413 be documented in a separate binding file (adi,ad5413.yaml)
+> instead of sharing adi,ad5758.yaml?
+> 
+> Five of the six vendor properties are mutually exclusive between the two
+> parts, leaving only adi,slew-time-us shared.  Combining them expands allOf
+> into five interlocking if/then blocks to disallow properties per compatible
+> and split the avss-supply and adi,dc-dc-mode rules.
+> 
+> A single schema also forces reset-gpios to document opposite logical polarity
+> conventions depending on compatible.  Splitting adi,ad5413 into its own
+> schema avoids these conditionals while keeping both devices in
+> drivers/iio/dac/ad5758.c, matching other IIO DAC bindings such as
+> adi,ad3530r.yaml / adi,ad5710r.yaml and adi,ltc2664.yaml / adi,ltc2672.yaml.
 
-Signed-off-by: Robert Marko <robert.marko@sartura.hr>
-Reviewed-by: Aubin Constans <aubin.constans@microchip.com>
-Reviewed-by: Claudiu Beznea <claudiu.beznea@tuxon.dev>
----
-Changes in v3:
-* Add no-sd and no-sdio to skip SD and SDIO probing on the eMMC bus.
-* Add Reviewed-by tags from Aubin Constans and Claudiu Beznea.
+Given the diff is pretty hard to read, I'm inclined to agree.
 
-Changes in v2:
-* Remove the unnecessary maximum-frequency property.
-* Expand the commit description.
-
- arch/arm64/boot/dts/microchip/lan9696-ev23x71a.dts | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/microchip/lan9696-ev23x71a.dts b/arch/arm64/boot/dts/microchip/lan9696-ev23x71a.dts
-index c0ed3013e877b..134770a49eec3 100644
---- a/arch/arm64/boot/dts/microchip/lan9696-ev23x71a.dts
-+++ b/arch/arm64/boot/dts/microchip/lan9696-ev23x71a.dts
-@@ -476,6 +476,18 @@ flash@0 {
- 	};
- };
- 
-+&sdmmc0 {
-+	pinctrl-0 = <&emmc_sd_pins>;
-+	pinctrl-names = "default";
-+	bus-width = <8>;
-+	mmc-ddr-1_8v;
-+	non-removable;
-+	no-sd;
-+	no-sdio;
-+	disable-wp;
-+	status = "okay";
-+};
-+
- &serdes {
- 	status = "okay";
- };
--- 
-2.98.0
-
+Rob
