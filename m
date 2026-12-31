@@ -1,57 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798727235;
-	b=QTQRcUb2HBVg+uU3VkxLaXJdX8rf2aRqtEgKmkmhOMbgnNwCOv0L8G0Zzh8YM8MCz6MB
-	 C2T6MqXgwWYEzzvpnz/ZynnuYISicRp4tOEVThTyKzLCT2GnL8xRc3E0ImXD0M1oA6tjK
-	 u08bAsiIYkdslIZdp7EyYCDwMydrZUiY4r754/GJjoVNnggBJoDjCeN+n6n4kg+tOkYGe
-	 9WoqfLdT+5UmHr7BJbCT/G1NTMQ4OFl393luYXAm5yC6rEh8vuW0vwrpllhWRFffq8/EG
-	 DnQjvQTGhl0MrQhyDWXByU1tLKIySKhG0zqWcw/ujOSMvBJ1trjPc/QF5BPUI7Pi3xw==
+	t=1798728092;
+	b=3pcMxw85Wn3u/IBErwACuyzG07diO5r8zq4R4XDgWl8baRO5QqPzBakd0bbJSHgQvjCK
+	 NxFUwD7cAsv3XW2mBW7D8EamPI9UVVfrwaoPK1qAQzhIZLymkW2n+oX6tXZbyBjDySVpY
+	 u7U2ElavSXCPqt7/bGiQzb9fO7gxR+EGQJXmaNgBD/fRQEAwe0AbYxnMXxjbXRzDEiODT
+	 wTEtVu0h5++NW7gz2wAckEs5tzJZiqzWl5cCef6yOF3em4APcHQQnhhl7F9BlVhFTmRtL
+	 iYUsn3NZd7VELA4bQxomoqYDoyeQcIQsDxsJIbmDigkcZHnp9YWs1bfHtiR4U95xPyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798727235;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WWgujF1F/1rzK9QRk4DD+wY/BQQBMFKgTv/xQL7EdV0=;
-	b=sV/I0RI01NyDunj36ec1lQegZmUcmUenPWSwwJDif2rnWNWdykGEdMOFjklYGzqlVQOd
-	 BRktk0TUT4wXE/J+6pIobB/bI/0r4YXwyun7/Ifk3APnZJIjHcIKaLz4AJhyGcJQ1nS3R
-	 idAHrXeUcY+MIM+NBBmGyU42qVN+xXjL7R4xO4HL5GfCeRMDk/KmIMeBqfKZYklLOHQcy
-	 AnQkx1KU987eUBl3HSi5nxx1UX/XG5ZwAV7B2UdvUVLHF1tbSIRRe7SK4fvOX2oO0xYCB
-	 628oEmc/o6HvqpcPHTC3WWH9QK0bJAzupIHqptkIP93sTvt8/XSEeJb37abaaqi8uRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728092;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=uNnTwnvfGGDY7EZWJ6jGmd7Yo8+8GdRztiLyX9f1/cY=;
+	b=byfaKYTGm1mmbTlPpTPYYQDxW+2wWz18kxDV5q1ceL5HitwJkkqCByyRvJeGAtfJT0U8
+	 y3ciFzOraG1xPtvNQ+knTsZ1GrfxP/bk+SUV1v8mmLayfl02APG/FrMHPwC6HbRq4PHq4
+	 b9Am9tOfLs2Daq+kEc37MHG8ntyF62CiZs5D7+tqBW8NqOHZhaNi/9TmjTAhJbAtlYYNa
+	 oDl5JBtcGqskfw4hA+zWRrEYcioubyrnPMlxHctDakklu8daf9ff8tAOaETdN1/Mz18c+
+	 b2YHROAIAwhRPfZidSm1aDkGjfYq3WbSmrxP6sYGHbH6m2Ry78IgIHhEWvQMkeh50/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eO64tiul;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YTyEX7gt;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D1D606A31F
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 14:27:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77831606A31F
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 14:41:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77831606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eO64tiul
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A4E21F000DB;
-	Thu, 31 Dec 2026 14:27:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798727235;
-	bh=WWgujF1F/1rzK9QRk4DD+wY/BQQBMFKgTv/xQL7EdV0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eO64tiul3BV4QB//SgorN609OIfCHvp2uwVEgR7aZMA+YWWTuPFrw/w6Rjt5tuWQR
-	 oIznU6HEzrKQCbKH6mVGxe8y5bGycXy+Eb+9IJ8FDxnFLv73iwBg0qopDjTUx+phrS
-	 sDybmlHAYyn+pyUKImB1sbVBBuWMQ7TeVhowTcd+ri7vq3TVksFOKeeaGjxkWv8Yfs
-	 CjJAtQ1gjCvUL3cfjfjPd73RiUGDnyWl0phDKDDTbaWlA1iED9uAYF7VtgR9VqARLK
-	 tADVqwazoElnJ8RyOxA4pL5H49rF4MUdQWlfxkRGKXTmzAGK3xTsmrY8/egK2broOK
-	 LmyWIklgzSG0g==
-Message-ID: <sashiko-outbox-294010@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] ARM: dts: aspeed: baliisland: add Facebook
- Baliisland BMC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peter Yin" <peteryin.openbmc@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231141254.3381544-3-peteryin.openbmc@gmail.com>
-References: <20261231141254.3381544-1-peteryin.openbmc@gmail.com>
- <20261231141254.3381544-3-peteryin.openbmc@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YTyEX7gt
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f16f23042fso2051424f8f.0
+        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 06:41:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798728091; x=1799332891; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uNnTwnvfGGDY7EZWJ6jGmd7Yo8+8GdRztiLyX9f1/cY=;
+        b=YTyEX7gtVYi8FUZoXiWmrA08GrwjXMqbqvr+XQJywfb2vbzQIQXpASnmk54fU0m/rF
+         OHdlXQoBgA4pjSQ18YzSV/oV879+PJukQvzP5pizxFwyOaiU3et1or68ne4TH+ardl8P
+         SY6jKvaSVD/rgEjKV8GF2I5F6iezT4Vo60Iwnb5uLU9BE0Zk9SwPK0LbEkx5EW+pBtGu
+         +Sy6PnxEnetLE4RXc4Bf5eBY05RrmUmy3pdvvSPvtw5wMj/x5USls/kS+vpJE5oxKYJv
+         6JpziObuJulPAR//vWYzNdFOuArI3lHFgc6hR1ejaV6O9PQJTRkcsnqsNhB/GcOuykFd
+         X92A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798728091; x=1799332891;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uNnTwnvfGGDY7EZWJ6jGmd7Yo8+8GdRztiLyX9f1/cY=;
+        b=E2TPMMmTWRc8WH/5QQu6kRm0ZG7FBfR0Pt+vtStNr8ErUEP4LVt7ngqqoodvooUsjC
+         O9hbL1O9FHGl02V6svg47YoBWLBaPmLtrgflIR3WE9i18agUKG9JX4e/U/9mit9DUeeu
+         59O5JvuX7KHRKT20TgeiKVZt4yzPDPNG/mC3/VtOA//iMcTNUYsz26ugs59T+82WKsUE
+         GV+Q5GfTIxYO7lGe8VPPTL6Pk9m7c0kQsg3Q0pb2PcIF6PCnuGme+QIv87OKpPnOrrTg
+         FHMzc1cAf4Icz03xSSRpHv0/BA27FMaZVqwmPfUh+Lm2DKIcNB/Z/x4/NfAAZQMWE6hq
+         J9hg==
+X-Forwarded-Encrypted: i=1; AL+hErHXUPKaNh101OrSvplRAImxd8jtyin/rxl+Vbw4IbZFWNE5m1CM5h+Cc+vBUDB1LY0m9JEKpaM28BnX@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdTKqC7b2yIRdIBAy5SqCaSGisHMr13S2/UmRwtFvsf4O7PtM3
+	vpAB2Xh0WcnNq8mMe5Mwp5bwMECGM9u5+LJNyS3snjFZznhpWvzsn3Ay
+X-Gm-Gg: AZFdTZdfwnaT1EO+yVvWyz03otuBLotwbqzy9nVy1iyN3MWL9LClQLuar89TEVgguEe
+	yRJ0jdSb9tFVfbfvLuzblyqzNaAxO8dqEbXhbyic7bwfJuopEXc2dP5v0DDJ5sPkpiIDjUrnTac
+	5v6BYA+WKHlfWnPyDDwGFM4BNNeV1MLy/n3jMqsMxLSRyHqFkJd7KzO6w0EqA0EgE4GiPb2DeUy
+	szyC8snduV2rT0PsTGL9YbQUwNf0QVupxZoVH9/CZmLwIXzQW5amEO+a86kIzaA//jd2zx3i00n
+	FOYOtm891fC4CJy/WAsywmlw6C27JCUpt09NCuZhWxJfdDKqT3rW3jySgenjTvhBbtU1eSOikXx
+	0t83DwOgkndoRTWwfdKNZMs5JuxjAXCW1lZO3ceTzVZL/mukm45IuvSQQTZpxZQ23z4kBzZ+RHd
+	UMyzMW5rNUFwGVUQ1XGzVA94IAV7834aD23eAJZUw2WnRttvnsp5kovyLq24+g8yLnxiwa1/Gh0
+	Hfy390uSNr5dUKFlmFaqz1+0Fz8rTijiag6sNUYfwBIXcsdX2gICf/hx5VI+jm50p4c1PlTRezp
+	05VGNoDbC3oTIgkKtz17BHP1nwx5SH+o4FYxfDcdeJ2Kem1CUeJm5wjdGRNuRDV7mS+YgTQFiQu
+	3nhYoNK52t5bfMLGNO1Ow2lTBy/b+NyITMUtOcHWxDaIPpfVXd0/kOw==
+X-Received: by 2002:a5d:5f47:0:b0:4ef:f30f:28ed with SMTP id ffacd0b85a97d-4f00e1e60femr46161494f8f.53.1798728090747;
+        Thu, 31 Dec 2026 06:41:30 -0800 (PST)
+Received: from jp-linux.Home ([2001:8a0:f59c:a900:3d08:6abd:3676:d81c])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm75844127f8f.58.2026.12.31.06.41.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 06:41:30 -0800 (PST)
+From: =?UTF-8?q?Jo=C3=A3o=20Peixoto?= <joaopeixotooficial@gmail.com>
+To: amirreza.zarrabi@oss.qualcomm.com
+Cc: jenswi@kernel.org,
+	sumit.garg@kernel.org,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	rahul@summations.net,
+	anup@brainfault.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	marouene.boubakri@oss.nxp.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	op-tee@lists.trustedfirmware.org,
+	linux-riscv@lists.infradead.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH RFC v3 4/9] tee: optee: add RPMI shared-memory and parameter support
+Date: Thu, 31 Dec 2026 14:41:22 +0000
+Message-ID: <T8-RPMI-review-p4-5f932228c0c3@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261012-rpmi-tee-service-grp-dev-v3-4-975b574667e2@oss.qualcomm.com>
+References: <20261012-rpmi-tee-service-grp-dev-v3-4-975b574667e2@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,147 +114,24 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 14:27:14 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ARM: dts: aspeed: baliisland: i2c-mux-idle-disconnect breaks
-  MCTP on i2c4
-- [Medium] ARM: dts: aspeed: baliisland: mac0 uses rgmii-rxid for U-Boot
-  SCU340 delay
---
+Hi Amirreza,
 
-commit 7c948161900ae478de0b2e5aa701ef00570e81ec
-Author: Peter Yin <peteryin.openbmc@gmail.com>
+> +	rc = ida_alloc_min(&optee->rpmi.nonce_ida, 1, GFP_KERNEL);
 
-ARM: dts: aspeed: baliisland: add Facebook Baliisland BMC
+An IDA hands out the lowest free ID, and the nonce is freed when the
+parcel is reclaimed. So a new parcel can get the nonce that was just
+freed. If the firmware reuses the parcel ID too (I don't know its
+policy), the old and the new parcel have the same global_id.
 
-This commit adds the initial device tree for the Facebook Baliisland
-AST2600 BMC, describing its network interface, I2C topology, GPIO
-expanders, MCTP over I2C channels, and FRU/sensor devices.
+The changelog says the reuse is on purpose, but this is the collision in
+the spec text Jens quoted on v2, where he asked for a new nonce with each
+parcel. Would a counter that skips 0 do? I think ida_destroy() and the
+branches that keep the nonce could then go.
 
-> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-baliisland.dts =
-b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-baliisland.dts
-> new file mode 100644
-> index 0000000000000..a8ce201c67b22
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-baliisland.dts
-> @@ -0,0 +1,1245 @@
+I only read the code, I haven't built or run anything.
 
-[ ... ]
-
-> +&mac0 {
-> +	status =3D "okay";
-> +	pinctrl-names =3D "default";
-> +	/*
-> +	 * AST2600 MAC1 TX clock delay is configured in SCU340 by U-Boot
-> +	 * and left untouched by ftgmac100, so enable only the RX internal
-> +	 * delay on the RTL8211F PHY to avoid double TX delay.
-> +	 */
-> +	phy-mode =3D "rgmii-rxid";
-> +	phy-handle =3D <&ethphy0>;
-> +	pinctrl-0 =3D <&pinctrl_rgmii1_default>;
-> +};
-
-[Severity: Medium]
-As reported by Andrew Lunn on v1 [1], should mac0 use phy-mode =3D "rgmii-i=
-d"
-instead of "rgmii-rxid"?
-
-Per Documentation/devicetree/bindings/net/ethernet-controller.yaml, phy-mode
-describes PCB trace delays: "rgmii-rxid" means the PCB adds the TX delay,
-while "rgmii-id" applies when the PCB adds neither, regardless of whether t=
-he
-MAC or PHY inserts the delay.
-
-Because rtl8211f_config_rgmii_delay() disables the PHY TX internal delay for
-"rgmii-rxid", Ethernet TX will break if U-Boot stops programming SCU340 or =
-if
-ftgmac100 starts managing AST2600 clock delays.  Using "rgmii-id" here and
-clearing the U-Boot SCU340 TX delay avoids encoding bootloader state in DT.
-
-[ ... ]
-
-> +/* I2C5, MCIO Buses */
-> +&i2c4 {
-> +	status =3D "okay";
-> +	bus-frequency =3D <400000>;
-> +	multi-master;
-> +
-> +	mctp@10 {
-> +		compatible =3D "mctp-i2c-controller";
-> +		reg =3D <(0x10 | I2C_OWN_SLAVE_ADDRESS)>;
-> +	};
-> +
-> +	i2c-mux@70 {
-> +		compatible =3D "nxp,pca9548";
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <0>;
-> +		reg =3D <0x70>;
-> +		vdd-supply =3D <&standby_power_regulator>;
-> +		i2c-mux-idle-disconnect;
-
-[ ... ]
-
-> +		/* i2c41 */
-> +		i2c_mcio_c0_south1: i2c@1 {
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <0>;
-> +			reg =3D <1>;
-> +			mctp-controller;
-> +
-> +			/* CX8_0 Board FRU */
-> +			eeprom@50 {
-> +				compatible =3D "atmel,24c128";
-> +				reg =3D <0x50>;
-> +			};
-> +		};
-
-[ ... ]
-
-> +	i2c-mux@75 {
-> +		compatible =3D "nxp,pca9548";
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <0>;
-> +		reg =3D <0x75>;
-> +		vdd-supply =3D <&standby_power_regulator>;
-> +		i2c-mux-idle-disconnect;
-> +
-> +		/* i2c50 */
-> +		i2c_mcio_c1_south0: i2c@0 {
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <0>;
-> +			reg =3D <0>;
-> +			mctp-controller;
-> +
-> +			/* CX8_2 Board FRU */
-> +			eeprom@50 {
-> +				compatible =3D "atmel,24c128";
-> +				reg =3D <0x50>;
-> +			};
-> +		};
-
-[Severity: High]
-Does i2c-mux-idle-disconnect on i2c-mux@70 and i2c-mux@75 break MCTP over I=
-2C
-on i2c4?
-
-When mctp_i2c_xmit() starts a flow, it keeps the I2C segment locked so the
-mux stays selected for the endpoint's response to mctp@10.  However,
-__i2c_mux_master_xfer() calls muxc->deselect() as soon as __i2c_transfer()
-returns, causing pca954x_deselect_mux() to disconnect all channels.
-
-This isolates all four mctp-controller channels (i2c_mcio_c0_south1,
-i2c_mcio_c0_south7, i2c_mcio_c1_south0, and i2c_mcio_c1_south6) before the
-CX8 endpoints can reply, so MCTP transactions time out.
-
-Note that simply dropping i2c-mux-idle-disconnect on both sibling muxes
-without addressing channel isolation can leave channels connected on both
-muxes at once and cause 0x50 address collisions between their eeprom@50
-devices.
-
-[1] https://lore.kernel.org/r/546834d9-25dc-4ed6-a0ae-2d679e5fa050@lunn.ch
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231141254.3381=
-544-1-peteryin.openbmc@gmail.com?part=3D2
+Thanks,
+João
