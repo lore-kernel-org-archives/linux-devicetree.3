@@ -1,102 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798741379;
-	b=RcxTgw+Gd0a++wnyXgUwgZL5e0xCEPWlEEIsXDXy0jAv08ecmn0VQ/0weOcSKbZ4+NOU
-	 ZwFyKkYGPbJERRAD6tBf0XCeTYMeUBI6E5atv5/mJ4tvBowlmBTVguOxWLkdQfvQXfXkD
-	 VVEhx6a7RQdTUmMBVstLfQOdwcFPoa+GQGhTriyEKyEB2rxbjPh/glGOJSp9ccMLPK2qd
-	 mnPhFOMeQYXQmsLu/bIQXqMYQo9f2NFayc+B4zqGy5N9stO8NFmvjHBbVCvswtX42ToAE
-	 oDJlD5rWFvL6aLD1hsBMScds5Qub15bvAvrAh7xFCwLvjSpRTX20CG/ElPV7vmkxNAA==
+	t=1798743157;
+	b=vA+n60qXVRLBPnq4/M4P1DneK5YJhTp+7MKTW2s5eKOKF0I6iFkGuWFtuCFU2cWBtHRt
+	 /76z6MkZy67rmQHv2URcPl441wthYTArMpWL16FM/SyjOsOGkGjstAVzZ3QAYQcHBIWtr
+	 EyP+CNlwAYB5UixvzuWWQVIt4uagSF36FUy2T4X+KSsZUBRofzhD+XJkt1xthBPSx4L6E
+	 0kohEMeCtJFrDWOS0cWUfIv9kT/xXIwrhcxFgo7zesCWTGmsvSWp5Yl5/BT4h9mkWkhur
+	 VfEucFbqyK3gCKg1uBN/vpXFeFnC28dJ263QQ5rfX89auTthqpzLul7gdJjbsAiR40g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798741379;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/+vP++sp2rgAJnTgp+matLmUwbf46iZqxw3wZMeoW3w=;
-	b=VqWmkhHCxkJJYuaVk01x2HRBAmQdArCt6kiotHC0bzv0oVzM7nDyMqj6E+btNjgfOrF9
-	 g074+LT3Lb0XgnRvC8JLA87TyFoXxjwJHhW1ZbDiaMSi63K2J72XwssnkDG5dEijhJ3BI
-	 eb+RB5IFam0LT7wobmMtba9VlfEedBwgiML0JWZdrBXepWQyoE4zNm1VIFt3NAmmWi0Aa
-	 L3e/8//EVMciVCqWIBfs+FnBvUVdoRPKSkgduciH7TlW4ovaifmSoY52BtdIL19QPWdZl
-	 ItMIRg1hBquDYT0RUYKYL+T7mZcRBSzmGwxokeJk7HtHAEFxq3ctx3Y0V6HphLvNZqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743157;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OSDH33r+uV9gf+L/FEM+OV12Fi/RH+JIwFJszPqYHaQ=;
+	b=I/TCatprLKs5I4tjjboO9Kq6REmPbosYC+/8pGphGg2PQBIfrNq4eOY784PRRtIEUJTN
+	 sneuTwHXU2PT6AFuxdUK7HBAUCwjkb0vvHmWXaJr5H4w7to7rOMs61gzDh61hz8y+n9fW
+	 AyLcIbuh1jJpJh6wMnE8UkTr1aCn9odn4QwhFA+cGAbZJ5qdURSKu6Vv0C22+A5+YnmbW
+	 ZW2Mq58HJnHuS4vboJNPuvL9p/gAqW8/qJbs06Wjpfet2vHz/L3gA3fn4EJaW0LGvGMFB
+	 rVOj955nYx2vQBJ1wJe1+u026KGc7MySYNGj3k4uy43IhMGgi0K9efLkMPbEpxKGZ2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axBheCIs;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL3JK+HK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14292606A686
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 18:22:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14292606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8317D606A31F;
+	Thu, 31 Dec 2026 18:52:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axBheCIs
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b6202bd026so2747047c88.0
-        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 10:22:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798741377; x=1799346177; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/+vP++sp2rgAJnTgp+matLmUwbf46iZqxw3wZMeoW3w=;
-        b=axBheCIsYsncDbuvYsPsxEj874HHvKjooAwA7DsItY2ei+1iGAtVlMksDe6CGal2WW
-         8bqxOfTx42czNyrK8uhZ/fd430G/R3NSfscy0+Rbslb/rY9hw2o4eLlJ8McSrFXOhfRx
-         Ruz+YQCNYb1N/lD1B8DoRw8jhy9Yfvz/QFWrnr53Qo/WpZFtqjM0H3Qo+egVPB7fuD9q
-         BXtcJKD9HvYKqgXc+/AmEIimRYjDAUVqpYA/SWbvQKjbaH2IathyHuDiC3cBjPV7Nrxu
-         M1oCrmlfAdA9uETOicZNxETnx2i7UDt3SxwKC5Vbvk06VQeJucv86tY9Tp2zAvIuhLOQ
-         2h5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798741377; x=1799346177;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/+vP++sp2rgAJnTgp+matLmUwbf46iZqxw3wZMeoW3w=;
-        b=JXsYOeo9Aq1lMpg4Dj3yBwfo9cDPuE/IHXVRHo01nGBG853POYJgFvqIsln/F+3z9F
-         BQHe8kppqHCXj2YZn6DgdYTM9eKq45Ea3cDxhdyLDgYU3T336LQjTwxBK8vleueocDJA
-         l83lwRUrC4hpXPgWEGHCdcU1DsMylFlk5d6sNCO4T1K1KTBDpV/m9aqE7EceABuTsvrl
-         c/OyEsm8ankqV5L1osMBKlBTQvsZL/dHN4iR6oQSmHiBOW/MkarkHp2y1KclvtsjW7ZK
-         REWcjgTGQullqCHNO8Y8mvomjVrABKhj+7iIkIEQyyQEwCkoJCOIQXibgJYhNJdHue2X
-         B4uw==
-X-Forwarded-Encrypted: i=1; AL+hErGY3INWO0lpD39mzUnarjfz25dUjgXLHCanbpetVu6+bTDwGr0zHx/ESn93gyWHei2YRcXrWbT5tYA8@vger.kernel.org
-X-Gm-Message-State: AB4q+uFl4pym+Xrywd3tRZG3/n2HLNO7wMTRy9OfKS0BbRIWT18G6OIb
-	d0zxgeYDzBoHDR4cTFnG0KzENwKN5Y1LOBHge+l//SQU4lXhX7DR041y
-X-Gm-Gg: AZFdTZcT0g3/hx1DhUbb0Lu6YE6zvFa9sLDBtjxdTLgZiYCxVgB38gjgwDEWkLGwYOC
-	HXCG2A0w52TFTobpqssyLTMhyqvPA4+K364optWkhDSRFpTFvtZUSJd53nMtKMVFvG45Ye4C8nE
-	BlQ1WFwgwHMVXC3cABOuAYktsktueF69n7qsMGPz9kXP9BOQifJWquMpDD3ROAbG0Tv9A4DwMro
-	9fU/WHwa6IoHlqMCMhLejZvYZESwvjW2bsRuKltm7wKdD8tMiVExYq/aXVGud3f7qEmuP9CBLlO
-	pgMmCji5gHR4R4Cphv7qFaSW8tPUAuzd0CPy3bOLaPROlUXFyL8SAbgLkkduCfVHHKWACollj1K
-	BPaJ48PjUueRke5+kMGj9siRBVV5AVs6H5jFF8dWQG0+jGZVGov/eWwwpXOkzaxquEGIvBPoOYO
-	lcihP9h+Lp4QC9i9vujF6H4wApXWZuZPCiBszgSDU3/WHDgfMafJceX3UIhakTAQrntn0VTWYJ7
-	YI4re0kdg0c341D/KWADAU4dVmG/CUnZb51AMO+fsECo24dj+0ax3eiea9NoX45pBaYyVBiSdjw
-	5vFiOJo+0ujVxzGR0Ylm/C+bgIGV1gjPy1T25d1Giz5F6n0kPn1rWAtPSTIQj9DHIU7RUmvzeYD
-	Qt6urWbMlcAuCqZN6aUkFMIda06ltWVI3Sw==
-X-Received: by 2002:a05:701b:4243:20b0:1c4:c124:eaac with SMTP id a92af1059eb24-1c9bc60f089mr33847247c88.15.1798741377004;
-        Thu, 31 Dec 2026 10:22:57 -0800 (PST)
-Received: from theseus.tailc17344.ts.net ([2803:9800:98cd:8e7c:65b3:7295:2197:5836])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm109287368c88.1.2026.12.31.10.22.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 10:22:56 -0800 (PST)
-From: Franco Biasin <franconbiasin@gmail.com>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Hikmah Gumelar <hikmahgumelar@gmail.com>,
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-	linux-media@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Franco Biasin <franconbiasin@gmail.com>
-Subject: [PATCH v4 2/2] media: i2c: Add OmniVision OV12A10 image sensor driver
-Date: Thu, 31 Dec 2026 15:22:31 -0300
-Message-ID: <20261231182231.675655-3-franconbiasin@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261231182231.675655-1-franconbiasin@gmail.com>
-References: <20261231182231.675655-1-franconbiasin@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mL3JK+HK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9D111F000C4;
+	Thu, 31 Dec 2026 18:52:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798743157;
+	bh=OSDH33r+uV9gf+L/FEM+OV12Fi/RH+JIwFJszPqYHaQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=mL3JK+HKcsbnMhS+GRS173fKuX3qXNtMV6J2oqiNMF6T129gkymMG0K8ctqIlASO/
+	 jO+vWsze2anN752a+s7Ho2hP2/Q9IHIFjM2nFYuKR+Qs9bd+kaOFsBQMX2qO3FWsu3
+	 zVrQQrPYIoXWUK+OSfymhpTTBoGAveEE3Auot5g3YxP97BqHd0qQRXqddCMF0wdXGF
+	 EyDljLE6mjFEerSrAREAGhGwsDB3koIhaSZsHIGM0ApRazNv/wt5GFA3hM2HntFAPB
+	 ZOgSS2v5WSWBWa68ScsKzwnIhwqg3gq86VEzPKPrLo7e2971lqmjsKPui15L1hHkK7
+	 jK8aO9HpyDfhQ==
+Date: Thu, 31 Dec 2026 18:52:21 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Olivier Moysan <olivier.moysan@foss.st.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Stephen Boyd
+ <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
+ <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sumit
+ Semwal <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Arnaud
+ Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam Girdwood"
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav Kysela"
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+ <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+Subject: Re: [PATCH v3 02/12] iio: adc: stm32-mdf: add core registration
+Message-ID: <20261231185221.62291b3b@jic23-hlaptop>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-2-62589170d6fd@foss.st.com>
+References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
+	<20261215-upstream_mdf_v2-v3-2-62589170d6fd@foss.st.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,879 +75,279 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Add a V4L2 subdevice driver for the OmniVision OV12A10, a 12 megapixel
-image sensor with a 4-lane MIPI CSI-2 interface.
+On Tue, 15 Dec 2026 18:38:07 +0100
+Olivier Moysan <olivier.moysan@foss.st.com> wrote:
 
-The driver supports five modes, all with 10-bit Bayer (SBGGR10) output
-over 4 lanes at a 560 MHz link frequency, from a 24 MHz input clock:
+> The STM32 multifunction digital filter (MDF) shares its register bank,
+> kernel clock and power resources between serial interfaces and digital
+> filters. Add a core driver to manage these common resources on STM32MP2.
+> 
+> Check the number of filter actually supported from identification
+> registers.
+> 
+> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+Seems like this is going to remain in flux whilst dt bindings settle down.
+So just a quick review for stuff that jumped out at me.
 
-  - 4096x3072, full resolution, 30 fps
-  - 4096x2304, 16:9 crop, 30 fps
-  - 2048x1536, 2x2 binned, 30 fps by default, up to 60 fps
-  - 1920x1080, 2x2 binned, 90 fps
-  - 1280x720, 2x2 binned, 120 fps
+Thanks,
 
-All modes share the same 108 MHz pixel clock and 1064 clocks per line,
-so the frame rate is set by the frame length alone. Each mode has a
-default frame length and the shortest one the vendor stack uses with
-its settings, which bounds the vertical blanking control.
+Jonathan
 
-It exposes exposure, analogue gain, vertical blanking and test pattern
-controls, and read-only horizontal blanking, pixel rate and link
-frequency, plus the orientation and rotation from firmware. The test
-patterns are the sensor's eight colour bars, plain or darkening towards
-the left or the top. The selection API reports the 4112x3088 pixel
-array, the 4096x3072 active area and the part of the array each mode
-reads out. It uses the CCI register helpers, the subdev active state
-and runtime PM. The XSHUTDOWN and PWDNB pads are driven by the optional
-reset and powerdown GPIOs.
+> diff --git a/drivers/iio/adc/stm32-mdf-core.c b/drivers/iio/adc/stm32-mdf-core.c
+> new file mode 100644
+> index 000000000000..3a66a86f0aef
+> --- /dev/null
+> +++ b/drivers/iio/adc/stm32-mdf-core.c
 
-The register settings come from the vendor camera stack of the Xiaomi
-Mi A2 Lite. The frame timing matches OmniVision's reference driver in
-Xiaomi's Redmi 6 kernel sources.
+> +#include <linux/types.h>
 
-Tested on a Xiaomi Mi A2 Lite (MSM8953) with qcom-camss and the
-libcamera simple pipeline handler, on a v7.1-based kernel: the sensor
-probes, every mode streams at its nominal frame rate (2048x1536 also at
-60 fps), the crop rectangles match the captured images, and 20
-consecutive capture sessions power the sensor up and down cleanly. Raw
-captures of a red and a blue screen and of the colour bar patterns
-confirm the BGGR order. The Mi A2 Lite ties PWDNB high, so the powerdown
-GPIO path is untested. On media/next the driver is build-tested only.
+> +
+> +/*
 
-Signed-off-by: Franco Biasin <franconbiasin@gmail.com>
----
- MAINTAINERS                 |   1 +
- drivers/media/i2c/Kconfig   |  10 +
- drivers/media/i2c/Makefile  |   1 +
- drivers/media/i2c/ov12a10.c | 771 ++++++++++++++++++++++++++++++++++++
- 4 files changed, 783 insertions(+)
- create mode 100644 drivers/media/i2c/ov12a10.c
+Smells like kernel doc so why not
+/** ?
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 21cde5f4f49d..2e069b728ee6 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20694,6 +20694,7 @@ M:	Franco Biasin <franconbiasin@gmail.com>
- L:	linux-media@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
-+F:	drivers/media/i2c/ov12a10.c
- 
- OMNIVISION OV13858 SENSOR DRIVER
- M:	Sakari Ailus <sakari.ailus@linux.intel.com>
-diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
-index 25fca08fcaab..6ddb6378ac91 100644
---- a/drivers/media/i2c/Kconfig
-+++ b/drivers/media/i2c/Kconfig
-@@ -538,6 +538,16 @@ config VIDEO_OV08X40
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called ov08x40.
- 
-+config VIDEO_OV12A10
-+	tristate "OmniVision OV12A10 sensor support"
-+	select V4L2_CCI_I2C
-+	help
-+	  This is a Video4Linux2 sensor driver for the OmniVision
-+	  OV12A10 camera.
-+
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called ov12a10.
-+
- config VIDEO_OV13858
- 	tristate "OmniVision OV13858 sensor support"
- 	help
-diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
-index 338b67feb189..de4fbfe566da 100644
---- a/drivers/media/i2c/Makefile
-+++ b/drivers/media/i2c/Makefile
-@@ -100,6 +100,7 @@ obj-$(CONFIG_VIDEO_OV02E10) += ov02e10.o
- obj-$(CONFIG_VIDEO_OV05C10) += ov05c10.o
- obj-$(CONFIG_VIDEO_OV08D10) += ov08d10.o
- obj-$(CONFIG_VIDEO_OV08X40) += ov08x40.o
-+obj-$(CONFIG_VIDEO_OV12A10) += ov12a10.o
- obj-$(CONFIG_VIDEO_OV13858) += ov13858.o
- obj-$(CONFIG_VIDEO_OV13B10) += ov13b10.o
- obj-$(CONFIG_VIDEO_OV2640) += ov2640.o
-diff --git a/drivers/media/i2c/ov12a10.c b/drivers/media/i2c/ov12a10.c
-new file mode 100644
-index 000000000000..17eb4027e794
---- /dev/null
-+++ b/drivers/media/i2c/ov12a10.c
-@@ -0,0 +1,771 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * OmniVision OV12A10 camera sensor driver
-+ *
-+ * Copyright (C) 2026 Franco Biasin <franconbiasin@gmail.com>
-+ *
-+ * Structure follows the ov2735 driver. Register values were read from the
-+ * vendor camera stack of the Xiaomi Mi A2 Lite.
-+ */
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/regulator/consumer.h>
-+
-+#include <media/v4l2-cci.h>
-+#include <media/v4l2-ctrls.h>
-+#include <media/v4l2-device.h>
-+#include <media/v4l2-fwnode.h>
-+#include <media/v4l2-subdev.h>
-+
-+#define OV12A10_XCLK_FREQ		24000000
-+#define OV12A10_LINK_FREQ		560000000ULL	/* 448 Mpx/s out * 10 bpp / 4 lanes / 2 */
-+#define OV12A10_LANES			4
-+#define OV12A10_PIXEL_RATE		432000000ULL	/* 108 MHz pclk, 4 pixels per clock */
-+#define OV12A10_HTS			4256		/* 1064 clocks * 4 */
-+#define OV12A10_MBUS_CODE		MEDIA_BUS_FMT_SBGGR10_1X10
-+
-+#define OV12A10_REG_MODE_SELECT		CCI_REG8(0x0100)
-+#define OV12A10_REG_SOFT_RESET		CCI_REG8(0x0103)
-+#define OV12A10_REG_CHIP_ID		CCI_REG24(0x300a)
-+#define OV12A10_CHIP_ID			0x561241
-+#define OV12A10_REG_EXPOSURE		CCI_REG24(0x3500)	/* 1/16 line */
-+#define OV12A10_EXPOSURE_MIN		4
-+#define OV12A10_EXPOSURE_MARGIN		8
-+#define OV12A10_REG_GAIN		CCI_REG16(0x3508)	/* 128 = 1x */
-+#define OV12A10_GAIN_MIN		0x80
-+#define OV12A10_GAIN_MAX		0x7c0
-+#define OV12A10_REG_VTS			CCI_REG16(0x380e)
-+#define OV12A10_VTS_MAX			0x7ff7
-+#define OV12A10_REG_TEST_PATTERN	CCI_REG8(0x4503)
-+#define OV12A10_TEST_PATTERN_ENABLE	BIT(7)
-+
-+static const struct cci_reg_sequence ov12a10_common_regs[] = {
-+	{ CCI_REG8(0x0302), 0x46 }, { CCI_REG8(0x0303), 0x00 }, { CCI_REG8(0x0304), 0x00 },
-+	{ CCI_REG8(0x0305), 0x01 }, { CCI_REG8(0x030b), 0x06 }, { CCI_REG8(0x030c), 0x02 },
-+	{ CCI_REG8(0x030d), 0x88 }, { CCI_REG8(0x030e), 0x02 }, { CCI_REG8(0x0312), 0x11 },
-+	{ CCI_REG8(0x0313), 0x05 }, { CCI_REG8(0x3002), 0x21 }, { CCI_REG8(0x3012), 0x40 },
-+	{ CCI_REG8(0x3013), 0x72 }, { CCI_REG8(0x3016), 0x72 }, { CCI_REG8(0x301b), 0xd0 },
-+	{ CCI_REG8(0x301d), 0xf0 }, { CCI_REG8(0x301f), 0xd0 }, { CCI_REG8(0x3021), 0x23 },
-+	{ CCI_REG8(0x3022), 0x01 }, { CCI_REG8(0x3106), 0x15 }, { CCI_REG8(0x3107), 0x23 },
-+	{ CCI_REG8(0x3505), 0x83 }, { CCI_REG8(0x3600), 0x43 }, { CCI_REG8(0x3611), 0x8a },
-+	{ CCI_REG8(0x3613), 0x97 }, { CCI_REG8(0x3620), 0x80 }, { CCI_REG8(0x3624), 0x2c },
-+	{ CCI_REG8(0x3625), 0xa0 }, { CCI_REG8(0x3626), 0x00 }, { CCI_REG8(0x3631), 0x00 },
-+	{ CCI_REG8(0x3632), 0x01 }, { CCI_REG8(0x3641), 0x80 }, { CCI_REG8(0x3644), 0x78 },
-+	{ CCI_REG8(0x3645), 0xa7 }, { CCI_REG8(0x364e), 0x44 }, { CCI_REG8(0x364f), 0x44 },
-+	{ CCI_REG8(0x3650), 0x11 }, { CCI_REG8(0x3654), 0x00 }, { CCI_REG8(0x3657), 0x31 },
-+	{ CCI_REG8(0x3659), 0x0c }, { CCI_REG8(0x365f), 0x07 }, { CCI_REG8(0x3661), 0x17 },
-+	{ CCI_REG8(0x3662), 0x17 }, { CCI_REG8(0x3663), 0x17 }, { CCI_REG8(0x3664), 0x17 },
-+	{ CCI_REG8(0x3680), 0x00 }, { CCI_REG8(0x3765), 0x20 }, { CCI_REG8(0x3767), 0x00 },
-+	{ CCI_REG8(0x37a1), 0x3e }, { CCI_REG8(0x37a8), 0x4d }, { CCI_REG8(0x37ab), 0x2c },
-+	{ CCI_REG8(0x37d8), 0x03 }, { CCI_REG8(0x37e0), 0x00 }, { CCI_REG8(0x37e1), 0x0a },
-+	{ CCI_REG8(0x37e2), 0x14 }, { CCI_REG8(0x37e5), 0x03 }, { CCI_REG8(0x380c), 0x04 },
-+	{ CCI_REG8(0x380d), 0x28 }, { CCI_REG8(0x3815), 0x01 }, { CCI_REG8(0x3817), 0x01 },
-+	{ CCI_REG8(0x3821), 0x00 }, { CCI_REG8(0x3822), 0x81 }, { CCI_REG8(0x3823), 0x18 },
-+	{ CCI_REG8(0x3826), 0x00 }, { CCI_REG8(0x3827), 0x00 }, { CCI_REG8(0x3829), 0x03 },
-+	{ CCI_REG8(0x3832), 0x08 }, { CCI_REG8(0x3833), 0x30 }, { CCI_REG8(0x3c80), 0x00 },
-+	{ CCI_REG8(0x3c87), 0x01 }, { CCI_REG8(0x3c8c), 0x1a }, { CCI_REG8(0x3c8d), 0x68 },
-+	{ CCI_REG8(0x3c97), 0x02 }, { CCI_REG8(0x3cc0), 0x40 }, { CCI_REG8(0x3cc1), 0x54 },
-+	{ CCI_REG8(0x3cc2), 0x34 }, { CCI_REG8(0x3cc3), 0x04 }, { CCI_REG8(0x3cc4), 0x00 },
-+	{ CCI_REG8(0x3cc5), 0x00 }, { CCI_REG8(0x3cc6), 0x00 }, { CCI_REG8(0x3cc7), 0x00 },
-+	{ CCI_REG8(0x3cc8), 0x00 }, { CCI_REG8(0x3cc9), 0x00 }, { CCI_REG8(0x3d8c), 0x73 },
-+	{ CCI_REG8(0x3d8d), 0xc0 }, { CCI_REG8(0x4001), 0x2b }, { CCI_REG8(0x4008), 0x02 },
-+	{ CCI_REG8(0x4011), 0xff }, { CCI_REG8(0x4013), 0x08 }, { CCI_REG8(0x4014), 0x08 },
-+	{ CCI_REG8(0x4015), 0x08 }, { CCI_REG8(0x4017), 0x08 }, { CCI_REG8(0x401a), 0x58 },
-+	{ CCI_REG8(0x405e), 0x20 }, { CCI_REG8(0x4503), 0x00 }, { CCI_REG8(0x450a), 0x04 },
-+	{ CCI_REG8(0x4601), 0x30 }, { CCI_REG8(0x4800), 0x00 }, { CCI_REG8(0x481f), 0x30 },
-+	{ CCI_REG8(0x4837), 0x0e }, { CCI_REG8(0x483c), 0x0f }, { CCI_REG8(0x484b), 0x01 },
-+	{ CCI_REG8(0x4d00), 0x05 }, { CCI_REG8(0x4d01), 0x19 }, { CCI_REG8(0x4d02), 0xfd },
-+	{ CCI_REG8(0x4d03), 0xd1 }, { CCI_REG8(0x4d04), 0xff }, { CCI_REG8(0x4d05), 0xff },
-+	{ CCI_REG8(0x5000), 0x09 }, { CCI_REG8(0x5001), 0x42 }, { CCI_REG8(0x5005), 0x00 },
-+	{ CCI_REG8(0x5081), 0x04 }, { CCI_REG8(0x5180), 0x00 }, { CCI_REG8(0x5181), 0x10 },
-+	{ CCI_REG8(0x5182), 0x02 }, { CCI_REG8(0x5183), 0x0f }, { CCI_REG8(0x5185), 0x6c },
-+	{ CCI_REG8(0x5200), 0x03 }, { CCI_REG8(0x520b), 0x07 }, { CCI_REG8(0x520c), 0x0f },
-+};
-+
-+static const struct cci_reg_sequence ov12a10_4096x3072_regs[] = {
-+	{ CCI_REG8(0x3642), 0x12 }, { CCI_REG8(0x3666), 0x08 }, { CCI_REG8(0x366b), 0x20 },
-+	{ CCI_REG8(0x366c), 0xa4 }, { CCI_REG8(0x366d), 0x20 }, { CCI_REG8(0x366e), 0xa4 },
-+	{ CCI_REG8(0x3714), 0x24 }, { CCI_REG8(0x371a), 0x3e }, { CCI_REG8(0x3737), 0x04 },
-+	{ CCI_REG8(0x3739), 0x12 }, { CCI_REG8(0x37c2), 0x04 }, { CCI_REG8(0x37d9), 0x0c },
-+	{ CCI_REG8(0x37e3), 0x04 }, { CCI_REG8(0x37e4), 0x2a }, { CCI_REG8(0x37e6), 0x04 },
-+	{ CCI_REG8(0x3800), 0x00 }, { CCI_REG8(0x3801), 0x00 }, { CCI_REG8(0x3802), 0x00 },
-+	{ CCI_REG8(0x3803), 0x00 }, { CCI_REG8(0x3804), 0x10 }, { CCI_REG8(0x3805), 0x0f },
-+	{ CCI_REG8(0x3806), 0x0c }, { CCI_REG8(0x3807), 0x0f }, { CCI_REG8(0x3808), 0x10 },
-+	{ CCI_REG8(0x3809), 0x00 }, { CCI_REG8(0x380a), 0x0c }, { CCI_REG8(0x380b), 0x00 },
-+	{ CCI_REG8(0x3810), 0x00 }, { CCI_REG8(0x3811), 0x0a }, { CCI_REG8(0x3813), 0x08 },
-+	{ CCI_REG8(0x3814), 0x01 }, { CCI_REG8(0x3816), 0x01 }, { CCI_REG8(0x3820), 0xa8 },
-+	{ CCI_REG8(0x4009), 0x0f }, { CCI_REG8(0x4050), 0x04 }, { CCI_REG8(0x4051), 0x0b },
-+	{ CCI_REG8(0x4501), 0x00 }, { CCI_REG8(0x5002), 0x45 },
-+};
-+
-+static const struct cci_reg_sequence ov12a10_4096x2304_regs[] = {
-+	{ CCI_REG8(0x3642), 0x12 }, { CCI_REG8(0x3666), 0x08 }, { CCI_REG8(0x366b), 0x20 },
-+	{ CCI_REG8(0x366c), 0xa4 }, { CCI_REG8(0x366d), 0x20 }, { CCI_REG8(0x366e), 0xa4 },
-+	{ CCI_REG8(0x3714), 0x24 }, { CCI_REG8(0x371a), 0x3e }, { CCI_REG8(0x3737), 0x04 },
-+	{ CCI_REG8(0x3739), 0x12 }, { CCI_REG8(0x37c2), 0x04 }, { CCI_REG8(0x37d9), 0x0c },
-+	{ CCI_REG8(0x37e3), 0x04 }, { CCI_REG8(0x37e4), 0x2a }, { CCI_REG8(0x37e6), 0x04 },
-+	{ CCI_REG8(0x3800), 0x00 }, { CCI_REG8(0x3801), 0x00 }, { CCI_REG8(0x3802), 0x01 },
-+	{ CCI_REG8(0x3803), 0x78 }, { CCI_REG8(0x3804), 0x10 }, { CCI_REG8(0x3805), 0x0f },
-+	{ CCI_REG8(0x3806), 0x0a }, { CCI_REG8(0x3807), 0x97 }, { CCI_REG8(0x3808), 0x10 },
-+	{ CCI_REG8(0x3809), 0x00 }, { CCI_REG8(0x380a), 0x09 }, { CCI_REG8(0x380b), 0x00 },
-+	{ CCI_REG8(0x3810), 0x00 }, { CCI_REG8(0x3811), 0x0a }, { CCI_REG8(0x3813), 0x10 },
-+	{ CCI_REG8(0x3814), 0x01 }, { CCI_REG8(0x3816), 0x01 }, { CCI_REG8(0x3820), 0xa8 },
-+	{ CCI_REG8(0x4009), 0x0f }, { CCI_REG8(0x4050), 0x04 }, { CCI_REG8(0x4051), 0x0b },
-+	{ CCI_REG8(0x4501), 0x00 }, { CCI_REG8(0x5002), 0x45 },
-+};
-+
-+static const struct cci_reg_sequence ov12a10_2048x1536_regs[] = {
-+	{ CCI_REG8(0x3642), 0x10 }, { CCI_REG8(0x3666), 0x08 }, { CCI_REG8(0x366b), 0x20 },
-+	{ CCI_REG8(0x366c), 0xa4 }, { CCI_REG8(0x366d), 0x20 }, { CCI_REG8(0x366e), 0xa4 },
-+	{ CCI_REG8(0x3714), 0x28 }, { CCI_REG8(0x371a), 0x3e }, { CCI_REG8(0x3737), 0x08 },
-+	{ CCI_REG8(0x3739), 0x20 }, { CCI_REG8(0x37c2), 0x14 }, { CCI_REG8(0x37d9), 0x0c },
-+	{ CCI_REG8(0x37e3), 0x08 }, { CCI_REG8(0x37e4), 0x36 }, { CCI_REG8(0x37e6), 0x08 },
-+	{ CCI_REG8(0x3800), 0x00 }, { CCI_REG8(0x3801), 0x00 }, { CCI_REG8(0x3802), 0x00 },
-+	{ CCI_REG8(0x3803), 0x00 }, { CCI_REG8(0x3804), 0x10 }, { CCI_REG8(0x3805), 0x1f },
-+	{ CCI_REG8(0x3806), 0x0c }, { CCI_REG8(0x3807), 0x0f }, { CCI_REG8(0x3808), 0x08 },
-+	{ CCI_REG8(0x3809), 0x00 }, { CCI_REG8(0x380a), 0x06 }, { CCI_REG8(0x380b), 0x00 },
-+	{ CCI_REG8(0x3810), 0x00 }, { CCI_REG8(0x3811), 0x04 }, { CCI_REG8(0x3813), 0x04 },
-+	{ CCI_REG8(0x3814), 0x03 }, { CCI_REG8(0x3816), 0x03 }, { CCI_REG8(0x3820), 0xab },
-+	{ CCI_REG8(0x4009), 0x0d }, { CCI_REG8(0x4050), 0x04 }, { CCI_REG8(0x4051), 0x0b },
-+	{ CCI_REG8(0x4501), 0x00 }, { CCI_REG8(0x5002), 0x45 },
-+};
-+
-+static const struct cci_reg_sequence ov12a10_1920x1080_regs[] = {
-+	{ CCI_REG8(0x3642), 0x10 }, { CCI_REG8(0x3666), 0x00 }, { CCI_REG8(0x366b), 0xa4 },
-+	{ CCI_REG8(0x366c), 0x20 }, { CCI_REG8(0x366d), 0xa4 }, { CCI_REG8(0x366e), 0x20 },
-+	{ CCI_REG8(0x3714), 0x28 }, { CCI_REG8(0x371a), 0x3e }, { CCI_REG8(0x3737), 0x08 },
-+	{ CCI_REG8(0x3739), 0x20 }, { CCI_REG8(0x37c2), 0x14 }, { CCI_REG8(0x37d9), 0x0c },
-+	{ CCI_REG8(0x37e3), 0x08 }, { CCI_REG8(0x37e4), 0x36 }, { CCI_REG8(0x37e6), 0x08 },
-+	{ CCI_REG8(0x3800), 0x00 }, { CCI_REG8(0x3801), 0x00 }, { CCI_REG8(0x3802), 0x02 },
-+	{ CCI_REG8(0x3803), 0x48 }, { CCI_REG8(0x3804), 0x0f }, { CCI_REG8(0x3805), 0xff },
-+	{ CCI_REG8(0x3806), 0x0a }, { CCI_REG8(0x3807), 0xc7 }, { CCI_REG8(0x3808), 0x07 },
-+	{ CCI_REG8(0x3809), 0x80 }, { CCI_REG8(0x380a), 0x04 }, { CCI_REG8(0x380b), 0x38 },
-+	{ CCI_REG8(0x3810), 0x00 }, { CCI_REG8(0x3811), 0x44 }, { CCI_REG8(0x3813), 0x04 },
-+	{ CCI_REG8(0x3814), 0x03 }, { CCI_REG8(0x3816), 0x03 }, { CCI_REG8(0x3820), 0xab },
-+	{ CCI_REG8(0x4009), 0x0d }, { CCI_REG8(0x4050), 0x04 }, { CCI_REG8(0x4051), 0x0b },
-+	{ CCI_REG8(0x4501), 0x00 }, { CCI_REG8(0x5002), 0x45 },
-+};
-+
-+static const struct cci_reg_sequence ov12a10_1280x720_regs[] = {
-+	{ CCI_REG8(0x3642), 0x10 }, { CCI_REG8(0x3666), 0x00 }, { CCI_REG8(0x366b), 0xa4 },
-+	{ CCI_REG8(0x366c), 0x20 }, { CCI_REG8(0x366d), 0xa4 }, { CCI_REG8(0x366e), 0x20 },
-+	{ CCI_REG8(0x3714), 0x28 }, { CCI_REG8(0x371a), 0x3e }, { CCI_REG8(0x3737), 0x08 },
-+	{ CCI_REG8(0x3739), 0x20 }, { CCI_REG8(0x37c2), 0x14 }, { CCI_REG8(0x37d9), 0x0c },
-+	{ CCI_REG8(0x37e3), 0x08 }, { CCI_REG8(0x37e4), 0x36 }, { CCI_REG8(0x37e6), 0x08 },
-+	{ CCI_REG8(0x3800), 0x00 }, { CCI_REG8(0x3801), 0x00 }, { CCI_REG8(0x3802), 0x03 },
-+	{ CCI_REG8(0x3803), 0x68 }, { CCI_REG8(0x3804), 0x0f }, { CCI_REG8(0x3805), 0xff },
-+	{ CCI_REG8(0x3806), 0x09 }, { CCI_REG8(0x3807), 0x27 }, { CCI_REG8(0x3808), 0x05 },
-+	{ CCI_REG8(0x3809), 0x00 }, { CCI_REG8(0x380a), 0x02 }, { CCI_REG8(0x380b), 0xd0 },
-+	{ CCI_REG8(0x3810), 0x01 }, { CCI_REG8(0x3811), 0x84 }, { CCI_REG8(0x3813), 0x08 },
-+	{ CCI_REG8(0x3814), 0x03 }, { CCI_REG8(0x3816), 0x03 }, { CCI_REG8(0x3820), 0xab },
-+	{ CCI_REG8(0x4009), 0x0d }, { CCI_REG8(0x4050), 0x04 }, { CCI_REG8(0x4051), 0x0b },
-+	{ CCI_REG8(0x4501), 0x00 }, { CCI_REG8(0x5002), 0x45 },
-+};
-+
-+/*
-+ * vts is the default frame length, vts_min the shortest one the vendor stack
-+ * uses with these settings. crop is the part of the pixel array that is read
-+ * out, before binning.
-+ */
-+struct ov12a10_mode {
-+	u32 width;
-+	u32 height;
-+	u32 vts;
-+	u32 vts_min;
-+	struct v4l2_rect crop;
-+	const struct cci_reg_sequence *regs;
-+	unsigned int num_regs;
-+};
-+
-+static const struct ov12a10_mode ov12a10_modes[] = {
-+	{	/* 30 fps */
-+		.width = 4096, .height = 3072, .vts = 3346, .vts_min = 3346,
-+		.crop = { 10, 8, 4096, 3072 },
-+		.regs = ov12a10_4096x3072_regs,
-+		.num_regs = ARRAY_SIZE(ov12a10_4096x3072_regs),
-+	}, {	/* 30 fps, 16:9 */
-+		.width = 4096, .height = 2304, .vts = 3346, .vts_min = 3346,
-+		.crop = { 10, 392, 4096, 2304 },
-+		.regs = ov12a10_4096x2304_regs,
-+		.num_regs = ARRAY_SIZE(ov12a10_4096x2304_regs),
-+	}, {	/* 2x2 binned, 30 fps, up to 60 */
-+		.width = 2048, .height = 1536, .vts = 3346, .vts_min = 1690,
-+		.crop = { 8, 8, 4096, 3072 },
-+		.regs = ov12a10_2048x1536_regs,
-+		.num_regs = ARRAY_SIZE(ov12a10_2048x1536_regs),
-+	}, {	/* 2x2 binned, 90 fps */
-+		.width = 1920, .height = 1080, .vts = 1128, .vts_min = 1128,
-+		.crop = { 136, 592, 3840, 2160 },
-+		.regs = ov12a10_1920x1080_regs,
-+		.num_regs = ARRAY_SIZE(ov12a10_1920x1080_regs),
-+	}, {	/* 2x2 binned, 120 fps */
-+		.width = 1280, .height = 720, .vts = 844, .vts_min = 844,
-+		.crop = { 776, 888, 2560, 1440 },
-+		.regs = ov12a10_1280x720_regs,
-+		.num_regs = ARRAY_SIZE(ov12a10_1280x720_regs),
-+	},
-+};
-+
-+static const s64 ov12a10_link_freqs[] = { OV12A10_LINK_FREQ };
-+
-+/* Power-up order: DOVDD must be up before DVDD. Powered off in reverse. */
-+static const char * const ov12a10_supply_names[] = { "avdd", "dovdd", "dvdd" };
-+
-+static const struct v4l2_rect ov12a10_native = { 0, 0, 4112, 3088 };
-+static const struct v4l2_rect ov12a10_active = { 8, 8, 4096, 3072 };
-+
-+struct ov12a10 {
-+	struct device *dev;
-+	struct regmap *cci;
-+	struct v4l2_subdev sd;
-+	struct media_pad pad;
-+	struct clk *xclk;
-+	struct gpio_desc *reset;
-+	struct gpio_desc *powerdown;
-+	struct regulator_bulk_data supplies[ARRAY_SIZE(ov12a10_supply_names)];
-+	struct v4l2_ctrl_handler ctrls;
-+	struct v4l2_ctrl *exposure;
-+	struct v4l2_ctrl *hblank;
-+	struct v4l2_ctrl *vblank;
-+};
-+
-+static inline struct ov12a10 *to_ov12a10(struct v4l2_subdev *sd)
-+{
-+	return container_of(sd, struct ov12a10, sd);
-+}
-+
-+static const struct ov12a10_mode *ov12a10_find_mode(u32 width, u32 height)
-+{
-+	return v4l2_find_nearest_size(ov12a10_modes, ARRAY_SIZE(ov12a10_modes),
-+				      width, height, width, height);
-+}
-+
-+static const char * const ov12a10_test_pattern_menu[] = {
-+	"Disabled",
-+	"Color Bars",
-+	"Color Bars, Darker to the Left",
-+	"Color Bars, Darker to the Top",
-+};
-+
-+/* Bits 1:0 select the pattern; 0 and 1 give the same plain colour bars */
-+static const u8 ov12a10_test_pattern_val[] = {
-+	0,
-+	OV12A10_TEST_PATTERN_ENABLE,
-+	OV12A10_TEST_PATTERN_ENABLE | 2,
-+	OV12A10_TEST_PATTERN_ENABLE | 3,
-+};
-+
-+static int ov12a10_set_ctrl(struct v4l2_ctrl *ctrl)
-+{
-+	struct ov12a10 *ov = container_of(ctrl->handler, struct ov12a10, ctrls);
-+	struct v4l2_subdev_state *state = v4l2_subdev_get_locked_active_state(&ov->sd);
-+	const struct v4l2_mbus_framefmt *fmt = v4l2_subdev_state_get_format(state, 0);
-+	int ret = 0;
-+
-+	if (ctrl->id == V4L2_CID_VBLANK) {
-+		s64 max = fmt->height + ctrl->val - OV12A10_EXPOSURE_MARGIN;
-+
-+		ret = __v4l2_ctrl_modify_range(ov->exposure, OV12A10_EXPOSURE_MIN,
-+					       max, 1, max);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	if (!pm_runtime_get_if_in_use(ov->dev))
-+		return 0;
-+
-+	switch (ctrl->id) {
-+	case V4L2_CID_EXPOSURE:
-+		cci_write(ov->cci, OV12A10_REG_EXPOSURE, ctrl->val << 4, &ret);
-+		break;
-+	case V4L2_CID_ANALOGUE_GAIN:
-+		cci_write(ov->cci, OV12A10_REG_GAIN, ctrl->val, &ret);
-+		break;
-+	case V4L2_CID_VBLANK:
-+		cci_write(ov->cci, OV12A10_REG_VTS, fmt->height + ctrl->val, &ret);
-+		break;
-+	case V4L2_CID_TEST_PATTERN:
-+		cci_write(ov->cci, OV12A10_REG_TEST_PATTERN,
-+			  ov12a10_test_pattern_val[ctrl->val], &ret);
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		break;
-+	}
-+
-+	pm_runtime_put(ov->dev);
-+	return ret;
-+}
-+
-+static const struct v4l2_ctrl_ops ov12a10_ctrl_ops = { .s_ctrl = ov12a10_set_ctrl };
-+
-+static int ov12a10_init_controls(struct ov12a10 *ov)
-+{
-+	const struct ov12a10_mode *mode = &ov12a10_modes[0];
-+	struct v4l2_ctrl_handler *hdl = &ov->ctrls;
-+	struct v4l2_fwnode_device_properties props;
-+	struct v4l2_ctrl *link;
-+	u32 vblank = mode->vts - mode->height;
-+	u32 vblank_min = mode->vts_min - mode->height;
-+	u32 hblank = OV12A10_HTS - mode->width;
-+	u32 exp = mode->vts - OV12A10_EXPOSURE_MARGIN;
-+	int ret;
-+
-+	v4l2_ctrl_handler_init(hdl, 10);
-+
-+	v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_PIXEL_RATE, OV12A10_PIXEL_RATE,
-+			  OV12A10_PIXEL_RATE, 1, OV12A10_PIXEL_RATE);
-+	link = v4l2_ctrl_new_int_menu(hdl, NULL, V4L2_CID_LINK_FREQ, 0, 0,
-+				      ov12a10_link_freqs);
-+	if (link)
-+		link->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+	ov->hblank = v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_HBLANK,
-+				       hblank, hblank, 1, hblank);
-+	if (ov->hblank)
-+		ov->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+	ov->vblank = v4l2_ctrl_new_std(hdl, &ov12a10_ctrl_ops, V4L2_CID_VBLANK,
-+				       vblank_min, OV12A10_VTS_MAX - mode->height, 1, vblank);
-+	ov->exposure = v4l2_ctrl_new_std(hdl, &ov12a10_ctrl_ops, V4L2_CID_EXPOSURE,
-+					 OV12A10_EXPOSURE_MIN, exp, 1, exp);
-+	v4l2_ctrl_new_std(hdl, &ov12a10_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
-+			  OV12A10_GAIN_MIN, OV12A10_GAIN_MAX, 1, OV12A10_GAIN_MIN);
-+	v4l2_ctrl_new_std_menu_items(hdl, &ov12a10_ctrl_ops, V4L2_CID_TEST_PATTERN,
-+				     ARRAY_SIZE(ov12a10_test_pattern_menu) - 1, 0, 0,
-+				     ov12a10_test_pattern_menu);
-+
-+	ret = v4l2_fwnode_device_parse(ov->dev, &props);
-+	if (!ret)
-+		ret = v4l2_ctrl_new_fwnode_properties(hdl, &ov12a10_ctrl_ops, &props);
-+	if (!ret)
-+		ret = hdl->error;
-+	if (ret) {
-+		v4l2_ctrl_handler_free(hdl);
-+		return dev_err_probe(ov->dev, ret, "failed to init controls\n");
-+	}
-+
-+	ov->sd.ctrl_handler = hdl;
-+	return 0;
-+}
-+
-+static int ov12a10_enable_streams(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
-+				  u32 pad, u64 streams_mask)
-+{
-+	const struct v4l2_mbus_framefmt *fmt = v4l2_subdev_state_get_format(state, 0);
-+	const struct ov12a10_mode *mode = ov12a10_find_mode(fmt->width, fmt->height);
-+	struct ov12a10 *ov = to_ov12a10(sd);
-+	int ret;
-+
-+	ret = pm_runtime_resume_and_get(ov->dev);
-+	if (ret)
-+		return ret;
-+
-+	cci_write(ov->cci, OV12A10_REG_SOFT_RESET, 1, &ret);
-+	fsleep(5 * USEC_PER_MSEC);
-+	cci_multi_reg_write(ov->cci, ov12a10_common_regs,
-+			    ARRAY_SIZE(ov12a10_common_regs), &ret);
-+	cci_multi_reg_write(ov->cci, mode->regs, mode->num_regs, &ret);
-+	if (!ret)
-+		ret = __v4l2_ctrl_handler_setup(sd->ctrl_handler);
-+	cci_write(ov->cci, OV12A10_REG_MODE_SELECT, 1, &ret);
-+	if (ret) {
-+		dev_err(ov->dev, "failed to start streaming: %d\n", ret);
-+		pm_runtime_put(ov->dev);
-+	}
-+
-+	return ret;
-+}
-+
-+static int ov12a10_disable_streams(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
-+				   u32 pad, u64 streams_mask)
-+{
-+	struct ov12a10 *ov = to_ov12a10(sd);
-+	int ret = cci_write(ov->cci, OV12A10_REG_MODE_SELECT, 0, NULL);
-+
-+	if (ret)
-+		dev_err(ov->dev, "failed to stop streaming: %d\n", ret);
-+	pm_runtime_put(ov->dev);
-+	return 0;
-+}
-+
-+static int ov12a10_enum_mbus_code(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
-+				  struct v4l2_subdev_mbus_code_enum *code)
-+{
-+	if (code->index)
-+		return -EINVAL;
-+	code->code = OV12A10_MBUS_CODE;
-+	return 0;
-+}
-+
-+static int ov12a10_enum_frame_size(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
-+				   struct v4l2_subdev_frame_size_enum *fse)
-+{
-+	if (fse->index >= ARRAY_SIZE(ov12a10_modes) || fse->code != OV12A10_MBUS_CODE)
-+		return -EINVAL;
-+	fse->min_width = ov12a10_modes[fse->index].width;
-+	fse->max_width = ov12a10_modes[fse->index].width;
-+	fse->min_height = ov12a10_modes[fse->index].height;
-+	fse->max_height = ov12a10_modes[fse->index].height;
-+	return 0;
-+}
-+
-+/*
-+ * Set the blanking limits for a mode, then vblank, then the exposure range.
-+ * The exposure range is set last, from the final vblank, so that exposure is
-+ * never checked against the new height with the old vblank, a frame length
-+ * that neither mode has, and clamped below a value valid in both.
-+ */
-+static int ov12a10_set_ctrl_limits(struct ov12a10 *ov, const struct ov12a10_mode *mode,
-+				   u32 vblank)
-+{
-+	u32 hblank = OV12A10_HTS - mode->width;
-+	u32 exp_max;
-+	int ret;
-+
-+	ret = __v4l2_ctrl_modify_range(ov->hblank, hblank, hblank, 1, hblank);
-+	if (ret)
-+		return ret;
-+	ret = __v4l2_ctrl_modify_range(ov->vblank, mode->vts_min - mode->height,
-+				       OV12A10_VTS_MAX - mode->height, 1,
-+				       mode->vts - mode->height);
-+	if (ret)
-+		return ret;
-+	ret = __v4l2_ctrl_s_ctrl(ov->vblank, vblank);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * s_ctrl() does not run if vblank kept its value, so set the exposure
-+	 * range here as well, as it must follow the new height.
-+	 */
-+	exp_max = mode->height + ov->vblank->cur.val - OV12A10_EXPOSURE_MARGIN;
-+	return __v4l2_ctrl_modify_range(ov->exposure, OV12A10_EXPOSURE_MIN,
-+					exp_max, 1, exp_max);
-+}
-+
-+static int ov12a10_set_fmt(struct v4l2_subdev *sd, const struct v4l2_subdev_client_info *ci,
-+			   struct v4l2_subdev_state *state,
-+			   struct v4l2_subdev_format *fmt)
-+{
-+	const struct ov12a10_mode *mode = ov12a10_find_mode(fmt->format.width,
-+							    fmt->format.height);
-+	struct v4l2_mbus_framefmt *format = v4l2_subdev_state_get_format(state, 0);
-+	struct v4l2_rect *crop = v4l2_subdev_state_get_crop(state, 0);
-+	struct ov12a10 *ov = to_ov12a10(sd);
-+	struct v4l2_mbus_framefmt old_format = *format;
-+	struct v4l2_rect old_crop = *crop;
-+	u32 old_vblank = ov->vblank->cur.val;
-+	int ret;
-+
-+	if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE && v4l2_subdev_is_streaming(sd))
-+		return -EBUSY;
-+
-+	fmt->format.code = OV12A10_MBUS_CODE;
-+	fmt->format.width = mode->width;
-+	fmt->format.height = mode->height;
-+	fmt->format.field = V4L2_FIELD_NONE;
-+	fmt->format.colorspace = V4L2_COLORSPACE_RAW;
-+	fmt->format.ycbcr_enc = V4L2_YCBCR_ENC_601;
-+	fmt->format.quantization = V4L2_QUANTIZATION_FULL_RANGE;
-+	fmt->format.xfer_func = V4L2_XFER_FUNC_NONE;
-+	*format = fmt->format;
-+	*crop = mode->crop;
-+
-+	if (fmt->which != V4L2_SUBDEV_FORMAT_ACTIVE)
-+		return 0;
-+
-+	ret = ov12a10_set_ctrl_limits(ov, mode, mode->vts - mode->height);
-+	if (ret) {
-+		/*
-+		 * A register write failed. The control it was for kept its
-+		 * value, which fits the old mode, so put the old format,
-+		 * limits and vblank back.
-+		 */
-+		*format = old_format;
-+		*crop = old_crop;
-+		ov12a10_set_ctrl_limits(ov, ov12a10_find_mode(old_format.width,
-+							      old_format.height),
-+					old_vblank);
-+	}
-+
-+	return ret;
-+}
-+
-+static int ov12a10_get_selection(struct v4l2_subdev *sd, const struct v4l2_subdev_client_info *ci,
-+				 struct v4l2_subdev_state *state,
-+				 struct v4l2_subdev_selection *sel)
-+{
-+	switch (sel->target) {
-+	case V4L2_SEL_TGT_CROP:
-+		sel->r = *v4l2_subdev_state_get_crop(state, 0);
-+		return 0;
-+	case V4L2_SEL_TGT_CROP_DEFAULT:
-+		sel->r = ov12a10_active;
-+		return 0;
-+	case V4L2_SEL_TGT_CROP_BOUNDS:
-+	case V4L2_SEL_TGT_NATIVE_SIZE:
-+		sel->r = ov12a10_native;
-+		return 0;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int ov12a10_init_state(struct v4l2_subdev *sd, struct v4l2_subdev_state *state)
-+{
-+	struct v4l2_subdev_format fmt = {
-+		.which = V4L2_SUBDEV_FORMAT_TRY,
-+		.format = { .width = 4096, .height = 3072 },
-+	};
-+
-+	return ov12a10_set_fmt(sd, NULL, state, &fmt);
-+}
-+
-+static const struct v4l2_subdev_video_ops ov12a10_video_ops = {
-+	.s_stream = v4l2_subdev_s_stream_helper,
-+};
-+
-+static const struct v4l2_subdev_pad_ops ov12a10_pad_ops = {
-+	.enum_mbus_code = ov12a10_enum_mbus_code,
-+	.enum_frame_size = ov12a10_enum_frame_size,
-+	.get_fmt = v4l2_subdev_get_fmt,
-+	.set_fmt = ov12a10_set_fmt,
-+	.get_selection = ov12a10_get_selection,
-+	.enable_streams = ov12a10_enable_streams,
-+	.disable_streams = ov12a10_disable_streams,
-+};
-+
-+static const struct v4l2_subdev_ops ov12a10_subdev_ops = {
-+	.video = &ov12a10_video_ops,
-+	.pad = &ov12a10_pad_ops,
-+};
-+
-+static const struct v4l2_subdev_internal_ops ov12a10_internal_ops = {
-+	.init_state = ov12a10_init_state,
-+};
-+
-+static int ov12a10_power_on(struct device *dev)
-+{
-+	struct ov12a10 *ov = to_ov12a10(dev_get_drvdata(dev));
-+	unsigned int i;
-+	int ret;
-+
-+	gpiod_set_value_cansleep(ov->powerdown, 1);
-+	gpiod_set_value_cansleep(ov->reset, 1);
-+	fsleep(1 * USEC_PER_MSEC);
-+
-+	/* regulator_bulk_enable() does not keep the order, so go one by one */
-+	for (i = 0; i < ARRAY_SIZE(ov->supplies); i++) {
-+		ret = regulator_enable(ov->supplies[i].consumer);
-+		if (ret)
-+			goto err_supplies;
-+		fsleep(1 * USEC_PER_MSEC);
-+	}
-+
-+	ret = clk_prepare_enable(ov->xclk);
-+	if (ret)
-+		goto err_supplies;
-+	fsleep(1 * USEC_PER_MSEC);
-+
-+	gpiod_set_value_cansleep(ov->powerdown, 0);
-+	gpiod_set_value_cansleep(ov->reset, 0);
-+	fsleep(20 * USEC_PER_MSEC);
-+	return 0;
-+
-+err_supplies:
-+	while (i--)
-+		regulator_disable(ov->supplies[i].consumer);
-+	return ret;
-+}
-+
-+static int ov12a10_power_off(struct device *dev)
-+{
-+	struct ov12a10 *ov = to_ov12a10(dev_get_drvdata(dev));
-+	unsigned int i = ARRAY_SIZE(ov->supplies);
-+
-+	gpiod_set_value_cansleep(ov->reset, 1);
-+	gpiod_set_value_cansleep(ov->powerdown, 1);
-+	clk_disable_unprepare(ov->xclk);
-+	while (i--)
-+		regulator_disable(ov->supplies[i].consumer);
-+	return 0;
-+}
-+
-+static int ov12a10_check_endpoint(struct ov12a10 *ov)
-+{
-+	struct v4l2_fwnode_endpoint cfg = { .bus_type = V4L2_MBUS_CSI2_DPHY };
-+	struct fwnode_handle *ep;
-+	unsigned long bitmap;
-+	int ret;
-+
-+	ep = fwnode_graph_get_next_endpoint(dev_fwnode(ov->dev), NULL);
-+	if (!ep)
-+		return dev_err_probe(ov->dev, -ENXIO, "no endpoint\n");
-+	ret = v4l2_fwnode_endpoint_alloc_parse(ep, &cfg);
-+	fwnode_handle_put(ep);
-+	if (ret)
-+		return dev_err_probe(ov->dev, ret, "bad endpoint\n");
-+
-+	if (cfg.bus.mipi_csi2.num_data_lanes != OV12A10_LANES)
-+		ret = dev_err_probe(ov->dev, -EINVAL, "only 4 data lanes supported\n");
-+	else
-+		ret = v4l2_link_freq_to_bitmap(ov->dev, cfg.link_frequencies,
-+					       cfg.nr_of_link_frequencies,
-+					       ov12a10_link_freqs,
-+					       ARRAY_SIZE(ov12a10_link_freqs), &bitmap);
-+	v4l2_fwnode_endpoint_free(&cfg);
-+	return ret;
-+}
-+
-+static int ov12a10_identify(struct ov12a10 *ov)
-+{
-+	u64 id;
-+	int ret = cci_read(ov->cci, OV12A10_REG_CHIP_ID, &id, NULL);
-+
-+	if (ret)
-+		return dev_err_probe(ov->dev, ret, "failed to read chip id\n");
-+	if (id != OV12A10_CHIP_ID)
-+		return dev_err_probe(ov->dev, -ENODEV, "unexpected chip id 0x%06llx\n", id);
-+	dev_dbg(ov->dev, "found OV12A10, chip id 0x%06llx\n", id);
-+	return 0;
-+}
-+
-+static int ov12a10_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct ov12a10 *ov;
-+	unsigned long rate;
-+	unsigned int i;
-+	int ret;
-+
-+	ov = devm_kzalloc(dev, sizeof(*ov), GFP_KERNEL);
-+	if (!ov)
-+		return -ENOMEM;
-+	ov->dev = dev;
-+
-+	v4l2_i2c_subdev_init(&ov->sd, client, &ov12a10_subdev_ops);
-+	ov->sd.internal_ops = &ov12a10_internal_ops;
-+
-+	ov->cci = devm_cci_regmap_init_i2c(client, 16);
-+	if (IS_ERR(ov->cci))
-+		return dev_err_probe(dev, PTR_ERR(ov->cci), "failed to init CCI\n");
-+
-+	ov->xclk = devm_v4l2_sensor_clk_get(dev, NULL);
-+	if (IS_ERR(ov->xclk))
-+		return dev_err_probe(dev, PTR_ERR(ov->xclk), "failed to get clock\n");
-+	rate = clk_get_rate(ov->xclk);
-+	if (rate != OV12A10_XCLK_FREQ)
-+		return dev_err_probe(dev, -EINVAL, "unsupported clock rate %lu\n", rate);
-+
-+	for (i = 0; i < ARRAY_SIZE(ov->supplies); i++)
-+		ov->supplies[i].supply = ov12a10_supply_names[i];
-+	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(ov->supplies), ov->supplies);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to get supplies\n");
-+
-+	ov->reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
-+	if (IS_ERR(ov->reset))
-+		return dev_err_probe(dev, PTR_ERR(ov->reset), "failed to get reset gpio\n");
-+	ov->powerdown = devm_gpiod_get_optional(dev, "powerdown", GPIOD_OUT_HIGH);
-+	if (IS_ERR(ov->powerdown))
-+		return dev_err_probe(dev, PTR_ERR(ov->powerdown),
-+				     "failed to get powerdown gpio\n");
-+
-+	ret = ov12a10_check_endpoint(ov);
-+	if (ret)
-+		return ret;
-+
-+	ret = ov12a10_power_on(dev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to power on\n");
-+
-+	ret = ov12a10_identify(ov);
-+	if (ret)
-+		goto err_power;
-+
-+	ret = ov12a10_init_controls(ov);
-+	if (ret)
-+		goto err_power;
-+
-+	ov->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
-+	ov->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
-+	ov->pad.flags = MEDIA_PAD_FL_SOURCE;
-+	ret = media_entity_pads_init(&ov->sd.entity, 1, &ov->pad);
-+	if (ret)
-+		goto err_ctrls;
-+
-+	ov->sd.state_lock = ov->ctrls.lock;
-+	ret = v4l2_subdev_init_finalize(&ov->sd);
-+	if (ret)
-+		goto err_entity;
-+
-+	/* Hold a reference so the sensor cannot be suspended until probe ends */
-+	pm_runtime_set_active(dev);
-+	pm_runtime_get_noresume(dev);
-+	pm_runtime_enable(dev);
-+
-+	ret = v4l2_async_register_subdev_sensor(&ov->sd);
-+	if (ret) {
-+		dev_err_probe(dev, ret, "failed to register subdev\n");
-+		goto err_pm;
-+	}
-+
-+	pm_runtime_put(dev);
-+	return 0;
-+
-+err_pm:
-+	pm_runtime_disable(dev);
-+	pm_runtime_set_suspended(dev);
-+	pm_runtime_put_noidle(dev);
-+	v4l2_subdev_cleanup(&ov->sd);
-+err_entity:
-+	media_entity_cleanup(&ov->sd.entity);
-+err_ctrls:
-+	v4l2_ctrl_handler_free(&ov->ctrls);
-+err_power:
-+	ov12a10_power_off(dev);
-+	return ret;
-+}
-+
-+static void ov12a10_remove(struct i2c_client *client)
-+{
-+	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-+	struct ov12a10 *ov = to_ov12a10(sd);
-+
-+	v4l2_async_unregister_subdev(sd);
-+	v4l2_subdev_cleanup(sd);
-+	media_entity_cleanup(&sd->entity);
-+	v4l2_ctrl_handler_free(&ov->ctrls);
-+	pm_runtime_disable(ov->dev);
-+	if (!pm_runtime_status_suspended(ov->dev))
-+		ov12a10_power_off(ov->dev);
-+	pm_runtime_set_suspended(ov->dev);
-+}
-+
-+static const struct dev_pm_ops ov12a10_pm_ops = {
-+	RUNTIME_PM_OPS(ov12a10_power_off, ov12a10_power_on, NULL)
-+};
-+
-+static const struct of_device_id ov12a10_of_match[] = {
-+	{ .compatible = "ovti,ov12a10" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, ov12a10_of_match);
-+
-+static struct i2c_driver ov12a10_driver = {
-+	.driver = {
-+		.name = "ov12a10",
-+		.pm = pm_ptr(&ov12a10_pm_ops),
-+		.of_match_table = ov12a10_of_match,
-+	},
-+	.probe = ov12a10_probe,
-+	.remove = ov12a10_remove,
-+};
-+module_i2c_driver(ov12a10_driver);
-+
-+MODULE_AUTHOR("Franco Biasin <franconbiasin@gmail.com>");
-+MODULE_DESCRIPTION("OmniVision OV12A10 camera sensor driver");
-+MODULE_LICENSE("GPL");
--- 
-2.56.1
+Then the scripts will shout at you if you is documenting something new.
+
+> + * struct stm32_mdf_priv - STM32 MDF private data
+> + * @mdf: mdf common data
+> + * @dev: MDF core device
+> + * @regmap: regmap for register read/write
+> + * @kclk: mdf kernel clock handle
+> + * @kclk_rate_hz: kernel clock rate at probe, in Hz
+> + * @n_active_ch: number of active channels
+> + * @state_lock: serialize channel startup and shutdown
+> + * @lock: lock to manage common resources
+> + */
+> +struct stm32_mdf_priv {
+> +	struct stm32_mdf mdf;
+> +	struct device *dev;
+> +	struct regmap *regmap;
+> +	struct clk *kclk;
+> +	unsigned long kclk_rate_hz;
+> +	int n_active_ch;
+> +	struct mutex state_lock; /* Protect channel startup and shutdown */
+> +	spinlock_t lock; /* Manage common resources race conditions */
+> +};
+
+> +/**
+> + * stm32_mdf_core_start_mdf() - Start the MDF clock generator
+> + * @mdf: MDF instance
+> + *
+> + * Enable the MDF clocks on first active channel. The kernel clock rate is made exclusive while
+> + * channels are active.
+> + *
+> + * Return: 0 on success, or a negative error code on failure.
+> + */
+> +int stm32_mdf_core_start_mdf(struct stm32_mdf *mdf)
+> +{
+> +	struct stm32_mdf_priv *priv = to_stm32_mdf_priv(mdf);
+> +	struct device *dev = priv->dev;
+> +	unsigned int val;
+> +	int ret;
+> +
+> +	guard(mutex)(&priv->state_lock);
+
+See cleanup.h. Mixing stuff form there with gotos is not a good plan.
+This is probably fine in practice, but Linus has made it very clear he
+considers mixing the two to be bad practice.  In this case, just do
+it the old fashioned way.
+
+> +	if (++priv->n_active_ch == 1) {
+> +		ret = pm_runtime_resume_and_get(dev);
+> +		if (ret < 0)
+> +			goto err;
+> +
+> +		/* Enable PROCDIV and CCKDIV clock dividers */
+> +		ret = regmap_set_bits(priv->regmap, MDF_CKGCR_REG, MDF_CKG_CKGDEN);
+> +		if (ret < 0)
+> +			goto pm_put;
+> +
+> +		/* Read the live CKGACTIVE bit without changing the cached configuration. */
+> +		ret = regmap_read_bypassed(priv->regmap, MDF_CKGCR_REG, &val);
+> +		if (ret)
+> +			goto disable_ckg;
+> +		if (!(val & MDF_CKG_ACTIVE)) {
+> +			ret = -EINVAL;
+> +			dev_err(dev, "MDF clock not active\n");
+> +			goto disable_ckg;
+> +		}
+> +
+> +		ret = clk_rate_exclusive_get(priv->kclk);
+> +		if (ret)
+> +			goto disable_ckg;
+> +	}
+> +
+> +	return 0;
+> +
+> +disable_ckg:
+> +	regmap_clear_bits(priv->regmap, MDF_CKGCR_REG, MDF_CKG_CKGDEN);
+> +pm_put:
+> +	pm_runtime_put_sync(dev);
+> +err:
+> +	priv->n_active_ch--;
+> +
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_start_mdf, "stm32-mdf-adc");
+
+> +static int stm32_mdf_core_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct stm32_mdf_priv *priv;
+> +	void __iomem *base;
+> +	int ret;
+> +
+> +	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
+
+devm_kzalloc_obj() is now used tree wide for this sort of thing.
+
+> +	if (!priv)
+> +		return -ENOMEM;
+> +	priv->dev = dev;
+> +	mutex_init(&priv->state_lock);
+
+devm_mutex_init() appropriate?  Small gain in debugging but if it is easy to
+do it's a nice to have.
+
+> +	spin_lock_init(&priv->lock);
+> +
+> +	base = devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(base))
+> +		return PTR_ERR(base);
+> +
+> +	priv->kclk = devm_clk_get(dev, NULL);
+> +	if (IS_ERR(priv->kclk))
+> +		return dev_err_probe(dev, PTR_ERR(priv->kclk), "Failed to get kernel clock\n");
+> +	priv->mdf.kclk = priv->kclk;
+
+Perhaps a comment to justify the two copies?
+
+> +
+> +	ret = stm32_mdf_core_reset(dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	priv->regmap = stm32_mdf_regmap_init(dev, priv->kclk, base, &stm32_mdf_regmap_cfg);
+> +	if (IS_ERR(priv->regmap))
+> +		return dev_err_probe(dev, PTR_ERR(priv->regmap), "Regmap init error\n");
+> +
+> +	ret = stm32_mdf_core_identification(pdev, priv);
+> +	if (ret)
+> +		return ret;
+> +
+> +	priv->kclk_rate_hz = clk_get_rate(priv->kclk);
+> +
+> +	INIT_LIST_HEAD(&priv->mdf.filter_list);
+> +
+> +	platform_set_drvdata(pdev, &priv->mdf);
+> +
+> +	pm_runtime_get_noresume(dev);
+
+Why do we need this? If we exit with device set_active() and no reference held
+I think the core turns us off anyway (it definitely does when autosuspend is
+in use, but I think it was more general last time I checked).
+
+Is it just so we can balance with the calls in remove, or do we need
+an elevated reference count for some reason?  Could something else trigger
+a suspend otherwise?
+
+> +	pm_runtime_set_active(dev);
+> +	pm_runtime_enable(dev);
+> +
+> +	ret = of_platform_populate(dev_of_node(dev), NULL, NULL, dev);
+> +	if (ret)
+> +		goto pm_put;
+> +
+> +	pm_runtime_put(dev);
+> +
+> +	return 0;
+> +
+> +pm_put:
+> +	pm_runtime_disable(dev);
+> +	pm_runtime_set_suspended(dev);
+> +	pm_runtime_put_noidle(dev);
+> +
+> +	return ret;
+> +}
+> +
+> +static void stm32_mdf_core_remove(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +
+> +	pm_runtime_get_sync(dev);
+> +	of_platform_depopulate(dev);
+> +	pm_runtime_disable(dev);
+> +	pm_runtime_set_suspended(dev);
+
+I'm curious that we claim it's suspended, but nothing in here current
+turns anything off.  Maybe that's in later patches?  
+
+> +	pm_runtime_put_noidle(dev);
+> +}
+> +
+> +static int stm32_mdf_core_suspend(struct device *dev)
+> +{
+> +	struct stm32_mdf *mdf = dev_get_drvdata(dev);
+> +	struct stm32_mdf_priv *priv = to_stm32_mdf_priv(mdf);
+> +	int ret;
+> +
+> +	ret = pm_runtime_force_suspend(dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = pinctrl_pm_select_sleep_state(dev);
+
+Could we do this after the regcache calls?
+if possible I'd prefer to see the suspend and resume being mirror images
+of each other.  Until that cache_only() in theory writes can still occur
+and I have no idea if that is safe in sleep state.  So I'd kind of
+expect flipping to cache only to be before this anyway. 
+
+> +	if (ret) {
+> +		pm_runtime_force_resume(dev);
+> +		return ret;
+> +	}
+> +
+> +	regcache_cache_only(priv->regmap, true);
+> +	regcache_mark_dirty(priv->regmap);
+> +
+> +	/* Leave the clock prepared for the lifetime of the core regmap. */
+> +	return 0;
+> +}
+> +
+> +static int stm32_mdf_core_resume(struct device *dev)
+> +{
+> +	struct stm32_mdf *mdf = dev_get_drvdata(dev);
+> +	struct stm32_mdf_priv *priv = to_stm32_mdf_priv(mdf);
+> +	int ret;
+> +
+> +	ret = pinctrl_pm_select_default_state(dev);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to set pins default state: %d\n", ret);
+> +		goto out_runtime;
+> +	}
+> +
+> +	regcache_cache_only(priv->regmap, false);
+> +	ret = regcache_sync(priv->regmap);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to sync cache: %d\n", ret);
+> +		goto err_cache;
+> +	}
+> +
+> +	return pm_runtime_force_resume(dev);
+> +
+> +err_cache:
+> +	regcache_cache_only(priv->regmap, true);
+> +	regcache_mark_dirty(priv->regmap);
+> +	pinctrl_pm_select_sleep_state(dev);
+> +out_runtime:
+> +	pm_runtime_force_resume(dev);
+> +
+> +	return ret;
+> +}
+
 
