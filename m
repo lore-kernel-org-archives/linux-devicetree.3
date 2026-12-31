@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798710172;
-	b=RM3P+Hqd/7W0JY/xSYynl53ieTJDMCWE//e3wyb0DTq0P0pN4cq4LjMAXUFKmd4Gc+5P
-	 Wjq5IB1HhoY93CtgAI9kNjCffbXCTkf9rMwhsw1VhzEMyl0LuaJ5JvealvfHT1VFf2gkr
-	 KQboiQPGzBTSYEyMmyunA1UcEDc8MSxAmZE6fi54SzmxohG6jvYU+cgH6m9yEhgXflnCL
-	 3Ygx++kVl7ECHSTQ9afNtVOJP8cD1Ejfv6QSidI8MLz4gpQ7Sl27sz6DF6ceKCj5Cm9bF
-	 JgdWCNH78rO93mA4k96w4M3US6JKnlseU+iLQdBS/J8FTed2TcvmS5dpq5CfRyzcFlQ==
+	t=1798710177;
+	b=rjU10ezzXt6e8q9wJ6HxFFxnBGcr1I8RcXV7Z89AlOiiMkT4jkYD8/rykXvUDydEZVsC
+	 C9ZUyf7syFXBeF2hFgkW48hNkPsOPWViAul9teh/vSpDevRusVQyk3HySq2/e0PiRY2aa
+	 bp9oz7sRrlNo8IfZGkOOSdwCmOP+KJMTdqKX5pVeayqpvAm34IKUxVNZD+0L6ao0wev7y
+	 tLcX5zzkk11zCnCo6neQAYQzYaGlPZknGIKT2lBCogkeHTt07pggDHW77DyyJDC0iZzC6
+	 R3WwwlrCm5IvMZME/497lqVubK9ONBvr5HIgkitebQ5f6fW4pGKBciu//Ot8Oh/wpgA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798710172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710177;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LIB28jeVyc9W+g4UxozvPRVkQQDBt4rg9HR5dSE1ytM=;
-	b=gBehKjoi1QRyf1aQgg7NO8FDbq5PX+JKq+4qN/rPUo37jccUK7T2FYAOCQUcweWPz7lt
-	 neccuDAFTJkZiUQ1XzoKqKIXIqRpiOJLCm/K88UcJi8TIRVxTU5kbip8GIa8VTYSYGdZN
-	 nBJJuxRsT6REe33IhgH1bJutUmvN27J4AiGQwLeiHdLSehidj+y7M+uZQUpMlyjsgZdUi
-	 RDRloOvB1v5qqlIx4i0xawGoDozjRkHzqrkE1fcdpG82gaCayPLG3/0JVIVO2UZAAsc5D
-	 oWFrp+utu4fusru9WRat8JcBPe87/Apu2eg3tNemWEKl86AHkjWqNNWUgBP8TiTor9g==
+	bh=9YBhkwxw+9x6iMNUnGhMqglMHSH7L8n+47+295VwbnY=;
+	b=dk4tgcajRm6vXnyV5gVtMoX8tHOolz5N/CXWozWI7nI+pkpSBsBjJYVv+WwPq7SzkD15
+	 VHzPBEtQpwYUVLQyqEZqlTcqOMXhyhAHvWqtBRJQjYG2IThT7nArn44cke7mIFxr4DDHb
+	 q2sIi18heV7pezawm6Boexn3Lazca3edJzuO/5Zv9e1n2R5khP0vOAtUnYQUFkKYaCq53
+	 4QnYK2jpIrxn8CJ22KYOpTh6HSAgV9VmDOFlzDc9SCfpytsX7V70fi35v39ZLOwKSDIT5
+	 z+EQrtY10UKOS0uvC8WCFXq/Ctj6jLLdeRpVJx8u7QtmvVwyFcxLDl6efJ4kdU7iTYA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSocrAmk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MU2zPps5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F1AD606A687;
-	Thu, 31 Dec 2026 09:42:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A67A60A260B;
+	Thu, 31 Dec 2026 09:42:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSocrAmk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MU2zPps5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798710172;
-	b=MlP/SmdDKbmiBxy88qZJV29pczOynVnzavsgNk2mLphHu8+bTp5yoR/5saorLYzUgIxA
-	 z4r4TfLOmRzajb5G/0mF8Ea5YzG+U0ucy/Gt2r/Mq4i6sEcFO6gwqdF31SPnH3+ohv6WN
-	 SjphN4R9E+G05qzIVwVZLfvqJcuHgPhjR+m3LMn+aqDGInUvVGvdTrMHcGVIF3TikcCzj
-	 iHYxZzjW++tTxFXoJjIUoPtciY8Np8OYjv4HzNUCbg0FvG3k6XIZjx+nlc4mcumnZz2Or
-	 nDQWtKfgYjFSBBwRUq2pP4wGW3qPrJHbg0Yr1/TPhy/mFxciyuWDL6TQ1xnvvajZYmw==
+	t=1798710177;
+	b=TI3VAd27gt443+GQjBwaUrUVkFj9CflB9mKp70kdeJof5c2n2W8NwBlkaWBa2yXc0cEg
+	 b54rH2SU+vYVyY1MPlXx7OhVg7b0rHXWIItgh/O5DP/lqlRlDsLX4UHWFoB2sUcRVFRe6
+	 XLdoHrqI+rNdGT937Nj06J3zuNcSBizU9ukHFQ7cgevtB5JM9r7loilbi8LA48i5G4mF5
+	 7ITxmkUMXx1pp7OfL1PwYRNAaXOGkpRC6k7fJdQyGuYjF9oBAjgRSu58nimNI12Qq29qQ
+	 lovP5GkVUPAnC6Kh2E98GgxOfIjdbWVbyhqh7f984xdUD6+NM05dUVtk/g83D0seHcw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798710172;
+	c=relaxed/relaxed; t=1798710177;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LIB28jeVyc9W+g4UxozvPRVkQQDBt4rg9HR5dSE1ytM=;
-	b=wPRvAn9jHo6i4SSNvqpJylDnRWaOPDEL4HFiEBHbJDZU1niF8/x2czTd0pDrPIJHcByy
-	 vMzGio7EEWN/UfdYabQfIw8WDUjeMmKm0TqVUC843vpNf1yf25rRCM4eHe8o+io6gujtS
-	 GvloUzjzqs/qtrtQH+7QbaKdKSiyTprWKHgEc6WALwG2KZsDJ+0Rgfe4rVIF6HEmXhLAJ
-	 kdGolnREfPMUJwrOw0LMfi52xCQGqo6VvnJlYva5ZVqhATenR/ciTwBHQdkPUh/X+evlC
-	 6IHPeJTlkQc4h51HEa6P4qOvg98wG52/qYo+5UhlC1f/xCdS2xPT55W0UMCtRek18EA==
+	bh=9YBhkwxw+9x6iMNUnGhMqglMHSH7L8n+47+295VwbnY=;
+	b=DXjvVR5jl5Ua08iU1JO1sFQRLATljl1VBkrnvgGNy6ITs60S6w22mDlSJ7H8H7mIQIEj
+	 jTT2lPTY5bYHguhi7stq9lfZzJRlqZGxE78HHAnMDhOi33NH8L2dH/IfozDU32ge1lKXw
+	 pjOzpX3mF8LDRRTfQ22gAqAQiIHVi9YpWi3HRXHZDV56FL1e2OWRL5wRswtwF5TRjq1OX
+	 GoT2B9GmH3aazLayJ32wQB4EAnZQqZ2+KMvHfmufy43XZS1j2T0s18TTwOQJJ0yx6LptA
+	 xTykp0NGVDag0OdbDQT6NU7llhssxXl1yquOJNk1oUFSg1XpvSR0vrxj3XwvDtgI8KQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8B7D71F000DD;
-	Thu, 31 Dec 2026 09:42:51 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 374991F00AED;
+	Thu, 31 Dec 2026 09:42:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798710172;
-	bh=LIB28jeVyc9W+g4UxozvPRVkQQDBt4rg9HR5dSE1ytM=;
+	s=k20260515; t=1798710177;
+	bh=9YBhkwxw+9x6iMNUnGhMqglMHSH7L8n+47+295VwbnY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kSocrAmk1SuTkJRfKZ/aZDtgM7DD1A2LvjslCMzeVhBaukhL3sln8sVdOAsMroVeK
-	 e20CKBE4bUlNQC5tX9DPfEAjV4HISi8cSzJUDfT76RjqJWESn8d//5GKqk/6rYIV9H
-	 rpHJNaRpNdvn79GVh5jljn56VsBTVklGM5QouRJPXP5iaGyrRCsuqCX9xFwunL/G//
-	 9L4yBxjuNJRFYNAGKv8jOOsc2yx0yQfZeb2s1eBr+CSNVncOegKk1dfgHqLiS4t08I
-	 6cMn4x7MBC6FJX6YR0wR/S+BesbBrbgjWUgC744Mj3t6UX2nY599hT3J1t+EKpwxKI
-	 eDYQVVjD3yC5A==
+	b=MU2zPps5YZQmfJMKPF+dKi8i0lxM6qFp4ydTYTQMn9kUBckZxrHKxAQd1mDkyK0fs
+	 T9Ipj+DHa1E7hAsVsjZzAcUA6KtK5Tj4PYwecoE+w0kaZMYvzz6Q8TUVYzPN2JQhWA
+	 mGGxEtXbgM7HU018oWymQ6+4X6ObGdsFJ+iYlxs+UlIo22jScJy80g0Flz+cn3n0F/
+	 +0pfP8vc3Vxx6c2xD0stGiMN+z334K4d1Ao+kDLJP6eOPxIvhU670tMGMt9YM7BN9b
+	 OnkRPotZcIixssXW1LrtG9nVUcibv+HNhyQYEY09h9ly6yJsP6mKlid03QoaSz9R/q
+	 Pd4uHXAHkoRpw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1885D58E29;
-	Thu, 31 Dec 2026 09:42:51 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id B636E58E4D;
+	Thu, 31 Dec 2026 09:42:53 +0000 (UTC)
 From: George Moussalem via B4 Relay <devnull+george.moussalem.outlook.com@kernel.org>
-Date: Thu, 31 Dec 2026 13:42:43 +0400
-Subject: [PATCH v5 03/13] phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Remove
- unused of_device.h header file
+Date: Thu, 31 Dec 2026 13:42:53 +0400
+Subject: [PATCH v5 13/13] arm64: dts: qcom: ipq5018-rdp432-c2: Enable USB
+ Super-Speed PHY
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-ipq5018-usb3-v5-3-487dc1ef1241@outlook.com>
+Message-Id: <20261231-ipq5018-usb3-v5-13-487dc1ef1241@outlook.com>
 References: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
 In-Reply-To: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -102,15 +102,15 @@ To: Vinod Koul <vkoul@kernel.org>,
  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
  devicetree@vger.kernel.org, linux-usb@vger.kernel.org, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
  Stanislaw Pal <kuncy7@gmail.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
  George Moussalem <george.moussalem@outlook.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798710168; l=1009;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798710168; l=1184;
  i=george.moussalem@outlook.com; s=20250321; h=from:subject:message-id;
- bh=dDUkFeVD6PRJ4JJSnyXC+jGdxj3QpNoMtvDiQdWpkyE=;
- b=TDFA6SA30/ASy8dLZ1sgJErGDnx2bLreQYQYRVYlNVyDhO8fcoFDPZBGhG3KrfM11NlT0h55X
- XWZ+XYPenEhD5L2sj7lAWOVFXtf5TuvENGsbUOMKOvBcroLuOwoPleN
+ bh=CrKnifkZDurS6OkzeK5u09Yd4qMJeuhJLDI3X4Pls5M=;
+ b=VqD06/BTf+srmC7/zCljb3oMkJp6mWImwrCRKz6RkIUi/1FQGW2/UZPgL4qKAV4s2jJOEfnKI
+ FZjD+GRrHmLBcBybYNSKJcWOX7BDxFG6s6ReVhHozZHNP5ZGl63Wk+K
 X-Developer-Key: i=george.moussalem@outlook.com; a=ed25519;
  pk=/PuRTSI9iYiHwcc6Nrde8qF4ZDhJBlUgpHdhsIjnqIk=
 X-Endpoint-Received: by B4 Relay for george.moussalem@outlook.com/20250321
@@ -121,29 +121,47 @@ Content-Transfer-Encoding: 7bit
 
 From: George Moussalem <george.moussalem@outlook.com>
 
-Drop the unused of_device.h header file as the of_device_get_match_data
-declaration was moved to of.h in below commit:
-commit 82174a0a9c5c ("of: Move of_device_get_match_data() declaration")
+Add the 5V supply regulator and enable USB Super-Speed PHY support.
 
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Tested-by: Stanislaw Pal <kuncy7@gmail.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 Signed-off-by: George Moussalem <george.moussalem@outlook.com>
 ---
- drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c | 1 -
- 1 file changed, 1 deletion(-)
+ arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dts | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c b/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
-index 7f3500318dd4..5f1470a8b9cf 100644
---- a/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
-+++ b/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
-@@ -10,7 +10,6 @@
- #include <linux/io.h>
- #include <linux/mfd/syscon.h>
- #include <linux/module.h>
--#include <linux/of_device.h>
- #include <linux/of.h>
- #include <linux/phy/phy.h>
- #include <linux/platform_device.h>
+diff --git a/arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dts b/arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dts
+index 1c1006ec50ca..451a07031d63 100644
+--- a/arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dts
++++ b/arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dts
+@@ -22,6 +22,14 @@ aliases {
+ 	chosen {
+ 		stdout-path = "serial0:115200n8";
+ 	};
++
++	regulator_fixed_5p0: regulator-s0500 {
++		compatible = "regulator-fixed";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		regulator-name = "fixed_5p0";
++		gpios = <&tlmm 24 GPIO_ACTIVE_LOW>;
++	};
+ };
+ 
+ &blsp1_uart1 {
+@@ -129,6 +137,12 @@ &usbphy0 {
+ 	status = "okay";
+ };
+ 
++&usbphy1 {
++	vdd-supply = <&regulator_fixed_5p0>;
++
++	status = "okay";
++};
++
+ &xo_board_clk {
+ 	clock-div = <4>;
+ 	clock-mult = <1>;
 
 -- 
 2.53.0
