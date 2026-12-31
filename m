@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798679773;
-	b=0ru3KjQjcF0bvpoGDJc4GMrVp8WJgBzjroHDBOW95bQEhT8hZ3klWPpzP6a0xe6HnopQ
-	 hB7d+RprR4uF2poDgyqLiLMz+LagptQRRGpMawpYepT7Nz6KzzSqQcNFNaNxMtEfr59+y
-	 XwNSOJKZp87YKaduII9zdmat9RVLlYBUXdRqV/n7TQk0lyWaAY9yX8v8t0sVObM+fGN/K
-	 cLrvkpyOOW0w2IxvUvv6RtsCNa29YwInHWp4whUype+LKe/hIXq2dGsRnQu5sYTmOX904
-	 VAzCwZoBkWXk/NxnIfZQjZrVPl4g5/xFzJKCrj+g15cZidVkh/k9N3N6gzTZCJV3nCQ==
+	t=1798681725;
+	b=pmHLZG7vAjr/wu0OTmcwEARZ+nn0phc6Qvam3S3YQZBsYOnTv0QGQC3FiZNusO7MbZxf
+	 jYVVvl6VOSiwB6ijQwoLkK//BsGWE7tdsA1qeQryyJdkJyg/1Q05gUhJHCz2aknRXG5wz
+	 0n+EZYAcUzbTw2MDCMh+6H2wbUT+3aKOO/2Y4YBL2jTFt9Aj5m8qMSavUrym51GYJcpTU
+	 gwC8rDhItt6u8xElB96SwE36QX2vXtaHtDO93IxOVg/atzdJZOFAHEQW3G+UAvYps/OE2
+	 d0wpdSvlVBUOpJXXP7QOcluLVZDmhr87wfZj+oPIeu4GsRZ4LbapdpwI3CLbImbM15g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798679773;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Yah2gXC+KMwvaViJ0qkpke5IY1rFyTCnyk0FqwVjGZg=;
-	b=NkyGy61ammTpAZNZapIDcXCwyoroDqq9DRR2Ztr3Rb4qpMxF7v++CfVXTsNzZZoRUgcr
-	 lz/QoMwx5+ONb/oq+MCWLe2K+7AWYYrh6pV4zrC42619dUD+Yw2XTHTEDvYoOdZBBN3xg
-	 LxKPUnfU/ItGvtiKHrpfkOJdZEGt+aMB7Z0c6L8H6GcqeG54Cktb6wtGHFZy9vv5OmgwK
-	 StBlYlQYpI9SpBmkvIGrpFUK8U89Zij8/MoZd/P13JGPpTr0Nn+mJKK3WgDAqaziQZyIE
-	 CuNrFV1XnsBwy9/44ZvbWeq/KrAASObXivMBZ9bxioKcsRBJJQ04qQt6KRQO42TYhqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798681725;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PCsI2X+LgFOWIXCjIZ47lplmL48zNxv351pFGWCgVPE=;
+	b=KW/af/m/cAeUhDHRos22qU19vK8s2z1fVv0G/K1sKMyzZXeYj2GIrYlfDEGM55If2Nko
+	 +OJcHtdwlN50Z+jXCCdTTLifGcg/SnZSKt2V1L6NaZa4fSqTJ3nxUP1OJSvLxxsOpZ4tz
+	 NzRk13bnNepiwkejqSnnXbLr2n/FVB3hdhbxd72tSylHu9ItgsFsYUpCUGdxy0AJ+iu/E
+	 YIx0IcnjkNo7OpBoQSa2dVwffQb7nhNfYjBjvljOlR/b6puQ3IQV/IXowQb9WKd4uscSj
+	 arh0+NOI0QeQEguOv2jxsLomeJknW+1skMwztyIGkPVV8m23+5ckU4ZZiZ1Z6kIvkYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QKfCGFr3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=seznam.cz;
+	spf=pass smtp.mailfrom=seznam.cz;
+	dkim=fail reason="signature verification failed" header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=FlUKGU7b;
+	arc=none smtp.remote-ip=77.75.78.210
+Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2020606A684;
-	Thu, 31 Dec 2026 01:16:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B2F606A31F;
+	Thu, 31 Dec 2026 01:48:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B2F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seznam.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seznam.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QKfCGFr3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ED621F000DA;
-	Thu, 31 Dec 2026 01:16:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798679773;
-	bh=Yah2gXC+KMwvaViJ0qkpke5IY1rFyTCnyk0FqwVjGZg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QKfCGFr3XXLyTw7qR8ptdpHC3PtGDbFkP3Bxlxz5go4xdlcqvFkbuT8vHvVtp6dNN
-	 4lxNhUVKFSez5i0KulZiGn+x46mW+0GaTR86rBABpbMe/v1vUolojg0g2+awz/Q1gZ
-	 /Y8sJwh0W5r7Cvb3Itbol77JF/6FgzNW5MLlkIbh8fwRA44z+79TcVI0xU+DfVvumz
-	 y9L/9+qI1FELrMQK3CDzKsIcvkk25etknPeFTEcJYrx5cF11YWDckgZMFlXfqsuWtg
-	 PGSLNro9gwL5LbIk/0aOgLKr3Dm3L6mqsRD+b6s2ShxeXCCWA0YRIzcuZiRoy3OkP5
-	 DlqkC0CENRkzQ==
-Message-ID: <sashiko-outbox-293456@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] arm64: dts: qcom: sm8750-lenovo-elden: add board
- power and UFS
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
-Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231010714.1304880-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261231010714.1304880-1-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=FlUKGU7b
+Received: from email.seznam.cz
+	by smtpc-mxd-6bbcf5698-nhqn5
+	(smtpc-mxd-6bbcf5698-nhqn5 [2a02:598:64:8a00::1000:a12])
+	id 05570139d501faaf098bffbb;
+	Thu, 31 Dec 2026 02:48:23 +0100 (CET)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=seznam.cz; s=szn1;
+	t=1798681703; bh=Lz0mUkdqFmvC62ZSm5asxsNsgd2cXYhbE6o4Gi8d3bA=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	b=FlUKGU7bfwb8UoZa0TTB1xflYqkcFJJpYgLdPyFQ8IFzxbUGAY21AaNxzhLVdnCG1
+	 gBlWce9QecrIFU5mtkcUgrI+nunVrWw/jri3dF6S+oyIPNp6G7kYvt8pVSqx8Bw6CK
+	 mDJK9ztOWfjS3KFZeaLk02CN2CQKCBORJBVOKkZj6N7HnkEk09WZR0K5qW4gfMbVjj
+	 FITXjgajwwA/tx/Lof3T7rnFsvWCOi4o0E2t8W+3L9NAWwa4ZBYzaq8wA6+2kTNkYk
+	 Bv+nSCIy0vpqh7hmHn6UVsgQx/1k6Yez+nbXeoDmUSEY3r2ZdkI3T//zvss/nrPXVr
+	 0wmluIOZC/KNg==
+Received: from [127.0.1.1] (nat-118b.starnet.cz [109.164.49.118])
+	by smtpd-relay-5dfd47847-m8lsd (szn-email-smtpd/2.1.9) with ESMTPSA
+	id ae4bb44d-eba8-4ed1-b198-95c1515548d3;
+	Thu, 31 Dec 2026 02:48:18 +0100
+From: =?UTF-8?q?Miroslav=20Mr=C3=A1z?= <mraz.miro@seznam.cz>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: =?UTF-8?q?Miroslav=20Mr=C3=A1z?= <mraz.miro@seznam.cz>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Erikas Bitovtas <erikas99876@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH] arm64: dts: qcom: sm7125-samsung-a52q: Reserve hypervisor memory
+Date: Thu, 31 Dec 2026 02:48:16 +0100
+Message-ID: <20261231014816.267301-1-mraz.miro@seznam.cz>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,107 +76,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 01:16:12 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: missing vdd-s4-supply on regulators-3 for
-  smps4
-- [Medium] arm64: dts: qcom: active pmih0108_eusb2_repeater lacks
-  supplies
-- [Low] arm64: dts: qcom: non-empty chosen node contradicts commit
-  message
---
+The Samsung hypervisor owns the memory from 0xb0200000 to 0xb1800000, but
+Linux uses it as normal RAM. Executing code from it hangs the CPU and
+freezes the phone: 3 of 3 test runs froze without the reservation, none
+of 20 with it.
 
-commit 818addf263165a9806a822756ebac67ec53319a0
-Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Reserve the range.
 
-arm64: dts: qcom: sm8750-lenovo-elden: add board power and UFS
+Fixes: e3738a846e67 ("arm64: dts: qcom: sm7125-samsung: add initial device tree")
+Signed-off-by: Miroslav Mráz <mraz.miro@seznam.cz>
+---
+AI assistants helped with this patch (GPT-6.3 Astra, Claude Opus 5.6).
 
-This commit adds the PMIC includes, apps_rsc RPMh regulator banks,
-vph_pwr, a chosen node for ABL, and the UFS host controller and PHY to
-sm8750-lenovo-elden.dts.
+Tested on v7.3-rc5 with our own A52 device tree, on the upstream one only
+compile tested. The A72 probably needs this too, I have none to test.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm6=
-4/boot/dts/qcom/sm8750-lenovo-elden.dts
-> index 73f4452f46120..bdff3573b112c 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-> +++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-> @@ -6,13 +6,27 @@
->  /dts-v1/;
-> =20
->  #include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
->  #include "sm8750.dtsi"
-> +#include "pm8550.dtsi"
-> +#define PMK8550VE_SID 8
-> +#include "pm8550ve.dtsi"
-> +#include "pmih0108.dtsi"
+ arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-[Severity: Medium]
-Should pmih0108_eusb2_repeater have its vdd18-supply and vdd3-supply
-properties configured, or be disabled until USB is wired up?
+diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+index ecba5be81..e97cf037f 100644
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+@@ -15,6 +15,14 @@ / {
+ 	qcom,board-id = <0x22 0x6>;
+ };
+ 
++&reserved_memory {
++	/* Owned by the Samsung hypervisor, executing from it hangs the CPU */
++	memory@b0200000 {
++		reg = <0x0 0xb0200000 0x0 0x1600000>;
++		no-map;
++	};
++};
++
+ &rmtfs_mem {
+ 	reg = <0x0 0xf4f00000 0x0 0x202000>;
+ };
 
-pmih0108.dtsi leaves pmih0108_eusb2_repeater enabled without supplies, so
-eusb2_repeater_probe() -> eusb2_repeater_init_vregs() falls back to dummy
-regulators and logs missing-supply warnings for both vdd18 and vdd3 on
-boot.
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.53.0
 
-> +#include "pmk8550.dtsi"
-> +#include "sm8750-pmics.dtsi"
-> =20
->  / {
->  	model =3D "Lenovo Legion Y700 Gen4";
->  	compatible =3D "lenovo,elden", "qcom,sm8750";
->  	chassis-type =3D "tablet";
-> =20
-> +	/* ABL requires the chosen node to be present to boot. */
-> +	chosen {
-> +		#address-cells =3D <2>;
-> +		#size-cells =3D <2>;
-> +		ranges;
-> +	};
 
-[Severity: Low]
-The commit message says an empty chosen node is added for ABL, so are
-#address-cells, #size-cells, and ranges needed here without any child
-nodes?
-
-Other Qualcomm boards that only need an empty node for the bootloader use
-"chosen {};".  If ABL expects these properties for a runtime-injected
-child node, mentioning that in the commit message would keep it aligned
-with the diff.
-
-[ ... ]
-
-> +	regulators-3 {
-> +		compatible =3D "qcom,pm8550ve-rpmh-regulators";
-> +
-> +		vdd-l1-supply =3D <&vreg_s1d_0p97>;
-> +		vdd-l2-supply =3D <&vreg_s3g_1p8>;
-> +		vdd-l3-supply =3D <&vreg_s7i_1p2>;
-> +		vdd-s1-supply =3D <&vph_pwr>;
-> +		vdd-s3-supply =3D <&vph_pwr>;
-> +
-> +		qcom,pmic-id =3D "g";
-
-[ ... ]
-
-> +		vreg_s4g_0p75: smps4 {
-> +			regulator-name =3D "vreg_s4g_0p75";
-> +			regulator-min-microvolt =3D <300000>;
-> +			regulator-max-microvolt =3D <900000>;
-> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +		};
-
-[Severity: Medium]
-Is vdd-s4-supply =3D <&vph_pwr> missing from regulators-3?
-
-pm8550ve_vreg_data in qcom-rpmh-regulator.c maps smps4 to parent supply
-"vdd-s4".  Without vdd-s4-supply, regulator_resolve_supply() fails to
-link vreg_s4g_0p75 to vph_pwr and falls back to the dummy regulator (or
-defers probe when full constraints are not enabled).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231010714.1304=
-880-1-xiaqinghuan@mail.ustc.edu.cn?part=3D1
