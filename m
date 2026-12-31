@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.79.94
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798711272;
-	b=oQiSC+jIkQL+YDGQrJlX0ZSlRiRpBOukvZD0nhWg6kaS+SFPF1pme10a9SUnOGBo3RqZ
-	 KvQqKiCPWtJ2yQ9b3ljgCku28a/SSFxeNSloSVUP5rizR/39e8zrV9bEC09YuOqTK81rf
-	 TEqTjiUX6xnz7hYzTHbuTdqSYpsH4NhYb/yOkJWH0EuWL3FiYeRo57c5WQzrf8xUMMU5r
-	 wc/gsD0bcWziWgKUVz0EMHJ3RHoHyiNgfqmuSd6X72keneGs76W6ILaoKHZQj8vyw5PIS
-	 13X89DpaYiHbIUG98/GkOXhmg+3c8qccN4ktaFtmuuFBZr03cYCZfKI9fCON8cZJF+g==
+	t=1798711408;
+	b=sEiwUuei4HAsitkirlfaSQ/DNBxrFpIAPp+JMVsq06jy236e+uhvRkgo4gG7u3S+9+NY
+	 XLji3/bTjrFAo8NnwLHgUDImrvGBYcEc1DKeVDclxN08jaIhOGuD8qcJ8PHAxgBK6Q3S2
+	 7l3j9WgCy3YzBWrgBWNswmDjLp95dPssuJ2937mLHWHBnniWTh0FvyVY36cQiH2tjElLS
+	 6Zt9ZPe6gGDh6kkQkUR/CUKryVK7GJkcXgUu2F97bBlyrttYQU1k3k7xv/L1EJnLDI1Zt
+	 Jgl74vOTM0iHT0u8H6H7sxB+oLiMaJwLiuWD3Kh8OVklm0uDvANR6DG58k3xDF4ec+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798711272;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=D5enPQj5wAwW5KIp182hNpFhV6SEIzHziZcXJ83xqDA=;
-	b=oqan2g2ZoXgUCFs1RzGfzbXKqLib5HPdDZEOJ83t+M4NCdQGpRwjpAnA2H/pcOfTcQOk
-	 LZAtkDcBeMGxf6rHsW3D6SH/iyTntFdUGv8Hdf6t5dU4cIOuBaKwCEuHP2OywZexULyk7
-	 kHbdBg7ycpbhy1NJF3Lrb2ig/rKcQ59xOO5mqWJGyzCKnmKGNnGGSBYljJqjUlCZglVDj
-	 ROQd4wgb/AZOZSI2jH8SMtX0ORBEmnBcFpWoTV7GycvHUjTMeJnU5/kwbdP245EJgxDSa
-	 3+serqY8HBxoM+RhJ2VHYAXtaN2FBsfduVeOemo22C6TYhudGb4sy7na6/h3SMULfzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798711408;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=xgls1Bzrn6RDLa9advsz9Yq5ZVGmd7YOKuL+tMkhn6A=;
+	b=MMqw/afg74ahoAWaJ+S3e+7uuXNXvDo/jrY+sl79ZoiaEFQvfv4TbU8Of3SP4SM/4PX0
+	 046o7Lf0Q/BZP3ZtLugtTnj0y9S0okpVbM5g/c99TUlud9c5ooeidl8KEYT9t4kLlzOmJ
+	 hQV0hPTmWT7uizG38QYr3IhHU0Ww7I+eBrpYR9Itk6Kc7Mvi/hOnGUtTTt8C5b3JbDuxv
+	 1p4l8yiuE+X9WAQHGuu3ZUVH51rYwgTzxBfuQ4IfFk2RRV8EpESZIj+XMU/z5IW9Ek2bb
+	 PyOBmLlZD3Ddh+mfdzsfi6i02i+5ztUiMkzBrNwI9/kcqMAFL3XDtAgRn45iEB3W5QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LK/mT5RC";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b="cDwH/otQ";
+	arc=none smtp.remote-ip=57.103.79.94
+Received: from outbound.st.icloud.com (st-2005f-snip4-1.eps.apple.com [57.103.79.94])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 766D2606A31F;
-	Thu, 31 Dec 2026 10:01:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8E0606A683
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 10:03:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A8E0606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LK/mT5RC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21F001F000DA;
-	Thu, 31 Dec 2026 10:01:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798711272;
-	bh=D5enPQj5wAwW5KIp182hNpFhV6SEIzHziZcXJ83xqDA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LK/mT5RCD6yxGyfXuOfRwn8iOSb+aprMaUC/5bCwLZ4WW+kZxKN0zS+Pzpy0EvlA7
-	 ODyhpPiFDO04W2sWnHo9A/VJEV0sdlvUUESQidA8xRZM1BbxD1PpCKStDIONkhMYT5
-	 G96l5wwT/a4epAa8kK6Pdgjcmaz1gDY/oPbacxDPppUlq6BGAVzqsgMhD9PUV2eEww
-	 9h/cE3i+XPT1uiKuKrcKr75SZ3deTw98van7SmAyusLTfbhLzuXDr8gzHM6YRmUcma
-	 /oYa5PYMJ15NRoKARAIlopWEjc8VRcMHOcsJLRDnUHQI95eZiJz5Hso7R6jmG/RszV
-	 hd8GlgGxFuqmg==
-Message-ID: <sashiko-outbox-293840@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/7] arm64: dts: qcom: glymur: Add ADC support for
- Glymur boards
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jishnu Prakash" <jishnu.prakash@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231-gen4_adc_dt-v1-4-0e0a9903e8cd@oss.qualcomm.com>
-References: <20261231-gen4_adc_dt-v1-0-0e0a9903e8cd@oss.qualcomm.com>
- <20261231-gen4_adc_dt-v1-4-0e0a9903e8cd@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=cDwH/otQ
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPS id 457DF1800567;
+	Thu, 31 Dec 2026 10:03:22 +0000 (UTC)
+X-ICL-RepId: 01a2cb8d-de9e-7e40-a30a-24cc06aa2735
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798711406; x=1830247406; bh=xgls1Bzrn6RDLa9advsz9Yq5ZVGmd7YOKuL+tMkhn6A=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=cDwH/otQhtN5ZCAF9p90PLEXzTd0HndHWc7ySjHCQsX6swH/XmHBgBG65NSVpqXYy+jJJANAbC/9nwbrPZgmgE73lBKLNcTC79wCid0RcvcDiW/YOrqa3/FoIxFsFO+ETqqC3wckPRIlNPPmDELAjIZebIzAfdp0xw3qNAep6SmEXaxWBE6RBWEPREMf2UseE/Ocw66eAFcfWwc9TeP2VBNHOPgUG2reNykwKYfzjl1OySZW7bqszdXto+IPUegxVo0QO86XQpOf+3yCGtXLwQU2UpU6BHNxp/YHkJArY4IxJqLpv4PfcdGLlVpyZ7ApfopeklFkm1rDDMZpi6z/LQ==
+Received: from localhost.localdomain (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPSA id B5A04180023A;
+	Thu, 31 Dec 2026 10:03:19 +0000 (UTC)
+From: Yating Zhou <tingsyscl@icloud.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Wei Xu <xuwei5@hisilicon.com>
+Cc: Michal Simek <michal.simek@amd.com>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	linux-usb@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Yating Zhou <tingsyscl@icloud.com>
+Subject: [PATCH 0/7] usb: support HiKey960 USB hub, HS switch, and Type-C VBUS
+Date: Thu, 31 Dec 2026 02:03:06 -0800
+Message-ID: <20261231100313.16933-1-tingsyscl@icloud.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,154 +72,107 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 10:01:11 +0000
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: irJD0VrfcttJiqQ0WXCSALdXzpq_3ies
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfXxoSqlZlXoj9w
+ BnffKC4ElXAazGqm7auI+C0S1Amya8LE6tZvY2fJrjo2lLLz0+SmGeS0PttEG9i/MPu2SEomu13
+ hfMjfy+VzfiUuknbeINTe9knIgGa0Fs=
+X-Authority-Info-Out: v=2.4 cv=LMfz05W9 c=1 sm=1 tr=0 ts=6b36286c
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=0u88_lx4zrEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=EYaFdmsEC1CjpenOt5ir:22
+ a=DQNyVv6Damu5ko3fWwIu:22 a=nYnzan7ut0zmmFjXVcYA:9
+X-Proofpoint-ORIG-GUID: irJD0VrfcttJiqQ0WXCSALdXzpq_3ies
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX8a+rY1vnrYbq
+ 5f4pudcB/SZobE0Q5JVfhLUEdv/AYkx4XEMn0M7AErr1HDq9F7GKUdV9ni6Pi1axG8qA7NLRJJQ
+ c28QisVYog1CnxxmMnJS864UDqZ95Z8fIQoIBZkk7rBL6zQY8F0qJj31RbVGcMDEV7fXv74BAZk
+ qskEVqc8fp5JsnbnHh1+B100AS3Tpyz20xVRUFT2WWAiVKIDVZat3On4xmTkmZWQZg9oWVRC+DL
+ 4tXZxscoCgcK8emp77cB0IpiWxdRSl/CuxA35uSrM0fVHCGzCXRMn86poTAD1fmGCs7lWq8EXlb
+ 06MOctvrSjLNll982itS9vYHB771G5NOkzi367GBMLLiQS2z88TIqzU2Jhol/8=
+X-JNJ: AAAAAAABe0Mm9TX+t02Tx68rYOraXQMtweMlwSFtMmxrKtkoaz+62LHLz3hoQO/Vi6MvHw
+ wWg+GJYiuHvdnR+116ec1p67xdB0Gv1+H4GMcTq3bKBe33grdUupECSIj0ACcYm7iEf85S
+ NZ1dhDgPc3jGjJvLFlOExCCVnGPsGB0k+nfU0+ML6/17NyHTeokjwYz0Bu7uubc5IJo0M0
+ HDI1jlGs4iy65knZkI+xkOkLabWPVN02kALFBgNhPC/p+pjXtG4scCKzhtDNuIR5Zh2vxJ
+ +KPlNDLFrruJqM3Y61VVT9H5EEvNUVSiuLFikU/wlZ12qmCxyanklMUYYR4FgV2EJUfbED
+ b/RP7OBn8IDkatFIdiyb5BKJSdNGaGsL347I3xA8BNLhRNBVS0zLF6Snuq5SEfJelW5voQ
+ iMROcbMd6cNlklx7wWY3yd7bttTRdSUl0E+ZOK297/ktZZGYtV3bcKjXACXRw1lcrkW+nV
+ VzNJSz7cTitjnDiLNhNZuxPVcpipcPDqjXaVLCXp5I4nAcIlWBz3t1rQ7oUyq4FU/oAlII
+ rxmcxUi3IvBf4c3zY78MkbouFrWJIWE1zR/3UuEsPLnnWtx5yoION0XrYU8G2cQ055A+im
+ hHoVgHVNvi5OWdEdNOVpG+7FKFxM30DmfqlSckIFodilWn90b/6A30GSeSL85Pd8Euad0I
+ g05+RHT2xbIk4kpcYzSU2yujvdS+YuRf/YVnhrNNm1+412ZKAjHfDJkZMwHIht+nLxz2gQ
+ isj17bXByscqSLoiehlWccStvjcOorcmfqEaYuxD8CKqPep4xiKP4pmTRRS+nKl8iS3i9G
+ VEFfPjkI1hA8kj8I/Ckx0R/0K7+ouEBwzZLjiiWQadOVHi9Ogot5qDU5RxS1oPatz8Xx8P
+ XM6fDrp/i8n/9eoxuMlz00/pDV99CmQUjk5ezPtpAdFh9ckDMAN3URa8FcX4tZzATzBOr6
+ RaBnmhExbVGWDXVJmEmP40dL1a/XScVU481UnQIa/zgkg+ApkIoiEYE+IVNQi/yHdNZ/Fs
+ eNXeSrviBUc2/yUnnIZVZ/IFdJhuTihqSPGoInK3YO8K9CPvuSdVDFK07mtiYR13cp97/7
+ QeTK8QUbCRCErtNgN0AcqVQpm93oqOa/5AlYuFOtDfr2l1z5UssN1JPSnl6/ggsv/9r8sJ
+ rrtQKjtn5APBU22qo757u6EifrI5fvbPpDj7q9hgUJjSVqsULM+NReVm+gV6AslApYj7QB
+ KvIaClCeutnl4Vx2FW4AIDlIRCp6updJ4JsSmxcyKzIjjex6IhICTrBxmMfdwpjoeOEw0r
+ Ggc6lrSihp21+peeyPag/cnNIDf/pUUA4UzPBFtMwRV8Z4FLEXdpY=
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: glymur-crd: pmh0110_h_e0 ADC channels
-  exposed on SiP board
-- [Medium] arm64: dts: qcom: glymur: temp-alarm io-channels defer probe
-  without gen4 ADC
-- [Low] arm64: dts: qcom: glymur: PMIC ADC nodes duplicated in CRD files
-  not PMIC dtsi
---
+HiKey960 connects its single DWC3 controller through three discrete board
+components (HiKey960 rev A schematics, sheets 17-18):
 
-commit 1dccdfc8c20bf5d8d94cf633e637de3818f2e92c
-Author: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+  1. U1701 (HPA00615DRVR): Type-C 5V VBUS switch enabled by
+     GPIO_202_VBUS_TYPEC, feeding J1701 and RT1711H VBUS.
+  2. U1702 (onsemi FSUSB30): 2:1 USB 2.0 High-Speed D+/D- analog switch
+     controlled by GPIO_206_USBSW_SEL (0 = Type-C J1701 HSD1, 1 = onboard
+     USB5734 hub HSD2). SuperSpeed lanes go directly to USB5734.
+  3. U1803 (Microchip USB5734): 4-port USB 3.0/2.0 hub powered by U1802
+     (3.3V LDO, GPIO_046_HUB_VDD33_EN) and U1801 (always-on 1.2V LDO).
 
-arm64: dts: qcom: glymur: Add ADC support for Glymur boards
+The legacy out-of-tree "hisilicon,usbhub" driver (hisi_hikey_usb.c) was
+removed in commit 9bcb5dbf0d02 because it combined these three separate
+devices into a single synthetic DT node without an upstream binding.
 
-This commit adds PMK8850 VADC channels for the board PMICs, an xo-thermal
-zone, and temp_alarm io-channels bindings across the Glymur, Kalambo, and
-Mahua CRD devicetrees.
+This series replaces it by describing the actual hardware using standard
+subsystems:
 
-> diff --git a/arch/arm64/boot/dts/qcom/glymur-crd.dts b/arch/arm64/boot/dt=
-s/qcom/glymur-crd.dts
-> index 439838e8a27ef..78bff09ab7346 100644
-> --- a/arch/arm64/boot/dts/qcom/glymur-crd.dts
-> +++ b/arch/arm64/boot/dts/qcom/glymur-crd.dts
-> @@ -12,3 +12,35 @@ / {
->  	model =3D "Qualcomm Technologies, Inc. Glymur CRD";
->  	compatible =3D "qcom,glymur-crd", "qcom,glymur";
->  };
-> +
-> +&pmcx0102_d_e0_temp_alarm {
-> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 3)>;
-> +	io-channel-names =3D "thermal";
-> +};
-> +
-> +&pmk8850_vadc {
-> +	channel@300 {
-> +		reg =3D <ADC5_GEN4_OFFSET_REF(0, 3)>;
-> +		label =3D "pmcx0102_d_e0_offset_ref";
-> +	};
-> +
-> +	channel@301 {
-> +		reg =3D <ADC5_GEN4_1P25VREF(0, 3)>;
-> +		label =3D "pmcx0102_d_e0_vref_1p25";
-> +	};
-> +
-> +	channel@303 {
-> +		reg =3D <ADC5_GEN4_DIE_TEMP(0, 3)>;
-> +		label =3D "pmcx0102_d_e0_die_temp";
-> +	};
-> +
-> +	channel@38e {
-> +		reg =3D <ADC5_GEN4_VPH_PWR(0, 3)>;
-> +		label =3D "pmcx0102_d_e0_vph_pwr";
-> +	};
-> +};
-> +
-> +&pmh0110_h_e0_temp_alarm {
-> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 7)>;
-> +	io-channel-names =3D "thermal";
-> +};
+  - Patch 1 limits dwc3_setup_role_switch() to populate only a direct
+    "connector" child node so onboard-usb-dev can manage hardwired peer
+    hubs under a dual-role dwc3 controller.
+  - Patches 2-3 add Microchip USB5734 (0424:2734 / 0424:5734) support to
+    microchip,usb5744.yaml and onboard_usb_dev.
+  - Patches 4-5 add a DT binding and generic synchronous usb_role_switch
+    relay driver for GPIO-controlled 2:1 USB 2.0 HS switches.
+  - Patches 6-7 wire the regulators, USB5734 hub, FSUSB30 switch, and
+    RT1711H vbus-supply in hi3660-hikey960.dts and enable the switch
+    driver in arm64 defconfig.
 
-[Severity: Low]
-Should these PMIC-internal VADC channels and temp_alarm io-channels live in
-the shared power-grid DTSI layer (glymur-cob.dtsi, glymur-sip.dtsi,
-mahua.dtsi) instead of the CRD board files?
+Tested on my HiKey960 running Linux 7.4:
+  - Both USB 2.0 (0424:2734) and USB 3.0 (0424:5734) hubs enumerate and
+    bind to a single onboard-usb-dev platform device, with downstream USB
+    Ethernet (asix) working.
+  - Role switches via sysfs (none -> device -> none and none -> host ->
+    none) switch GPIO_206 cleanly, power USB5734 off in device mode and
+    back on in host/none mode, and re-enumerate downstream devices with
+    no kernel warnings.
+  - Verified with checkpatch.pl --strict, dt_binding_check, CHECK_DTBS=y
+    on hi3660-hikey960.dtb, and W=1 compilation.
 
-That layer already owns the PMIC topology and deletes absent PMICs.  Keeping
-these definitions in glymur-crd.dtsi and the individual *-crd.dts files
-duplicates the pmcx0102_d_e0 block in glymur-sip-crd.dts and
-pmh0110_h_e0_temp_alarm across kalambo-crd.dts and mahua-crd.dts, while
-leaving non-CRD boards such as glymur-qcb, mahua-qcb, and the OEM laptops
-without PMIC ADC support.
+Yating Zhou (7):
+  usb: dwc3: drd: only populate connector child node
+  dt-bindings: usb: microchip,usb5744: add USB5734
+  usb: misc: onboard_usb_dev: add Microchip USB5734 support
+  dt-bindings: usb: add GPIO-controlled 2:1 USB HS switch
+  usb: roles: add GPIO-controlled 2:1 USB HS switch driver
+  arm64: dts: hisilicon: hi3660-hikey960: add USB hub and HS switch
+  arm64: defconfig: enable USB_ROLES_GPIO_HS_SWITCH
 
-> diff --git a/arch/arm64/boot/dts/qcom/glymur-crd.dtsi b/arch/arm64/boot/d=
-ts/qcom/glymur-crd.dtsi
-> index 5960980a67dc2..bf9a35ed97d8e 100644
-> --- a/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
+ .../bindings/usb/gpio-usb-hs-switch.yaml      | 122 +++++++++++
+ .../bindings/usb/microchip,usb5744.yaml       |  17 +-
+ .../boot/dts/hisilicon/hi3660-hikey960.dts    |  98 +++++++--
+ arch/arm64/configs/defconfig                  |   1 +
+ drivers/usb/dwc3/drd.c                        |  41 +++-
+ drivers/usb/misc/onboard_usb_dev.c            |   2 +
+ drivers/usb/misc/onboard_usb_dev.h            |  10 +
+ drivers/usb/roles/Kconfig                     |  12 ++
+ drivers/usb/roles/Makefile                    |   1 +
+ drivers/usb/roles/gpio-usb-hs-switch.c        | 204 ++++++++++++++++++
+ 10 files changed, 476 insertions(+), 32 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/usb/gpio-usb-hs-switch.yaml
+ create mode 100644 drivers/usb/roles/gpio-usb-hs-switch.c
 
-[ ... ]
+-- 
+2.47.3
 
-> @@ -688,6 +708,21 @@ &pcie6_port0 {
->  	wake-gpios =3D <&tlmm 151 GPIO_ACTIVE_LOW>;
->  };
-> =20
-> +&pmcx0102_c_e0_temp_alarm {
-> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 2)>;
-> +	io-channel-names =3D "thermal";
-> +};
-
-[Severity: Medium]
-Does adding io-channels to the PMIC temp_alarm nodes break their probe when
-no driver matches qcom,spmi-adc5-gen4?
-
-pmk8850_vadc uses compatible =3D "qcom,spmi-adc5-gen4", which has no matchi=
-ng
-driver in the tree.  When qpnp_tm_probe() calls devm_iio_channel_get() for
-"thermal", __fwnode_iio_channel_get() finds no bound device on iio_bus_type
-and returns -EPROBE_DEFER.
-
-qpnp_tm_probe() propagates -EPROBE_DEFER before registering the thermal zone
-or requesting the over-temperature alarm IRQ, so all PMIC temp_alarm devices
-on these four CRD boards regress from working stage-based monitoring to
-permanently deferred probe.
-
-[ ... ]
-
-> +&pmk8850_vadc {
-
-[ ... ]
-
-> +	channel@700 {
-> +		reg =3D <ADC5_GEN4_OFFSET_REF(0, 7)>;
-> +		label =3D "pmh0110_h_e0_offset_ref";
-> +	};
-> +
-> +	channel@701 {
-> +		reg =3D <ADC5_GEN4_1P25VREF(0, 7)>;
-> +		label =3D "pmh0110_h_e0_vref_1p25";
-> +	};
-> +
-> +	channel@703 {
-> +		reg =3D <ADC5_GEN4_DIE_TEMP(0, 7)>;
-> +		label =3D "pmh0110_h_e0_die_temp";
-> +	};
-> +
-> +	channel@78e {
-> +		reg =3D <ADC5_GEN4_VPH_PWR(0, 7)>;
-> +		label =3D "pmh0110_h_e0_vph_pwr";
-> +	};
-
-[Severity: Medium]
-Does placing channel@700 through channel@78e in glymur-crd.dtsi expose four
-pmh0110_h_e0 ADC channels on glymur-sip-crd?
-
-glymur-sip-crd.dts includes glymur-sip.dtsi, which deletes &pmh0110_h_e0
-because that PMIC is not populated on SiP designs, and then includes
-glymur-crd.dtsi without deleting these channels.  Unlike
-pmh0110_h_e0_temp_alarm, which is only added in the CoB board files, these
-VADC channels remain in glymur-sip-crd.dtb and cause IIO reads to attempt
-conversions against a non-existent PMIC.
-
-Moving these four channel nodes into the CoB board files (or deleting them =
-in
-glymur-sip-crd.dts) would keep them aligned with pmh0110_h_e0_temp_alarm.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-gen4_adc_d=
-t-v1-0-0e0a9903e8cd@oss.qualcomm.com?part=3D4
