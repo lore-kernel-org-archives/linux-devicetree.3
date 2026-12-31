@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798691900;
-	b=t/SjKKTXZFDVAvbWz6VA16zlrE9ka2o3+Khla+tjd5ptNTvhB1AxbNZP+iPywltjVTQx
-	 ktAr6ZIkQAYi+zNbGnl8Zq3+Fadp7en+YDwXdlCH043e5f3U9y+NbGW74rmPfzDki7Iey
-	 MgcQ8R4UR+dJAjI8eLOccL1d2qt88stwUUtY5AKozj31LV5cKDPF4Sk7jSh8NaShncxfX
-	 w85e4GGRsNGfzTMj/LrUnz9mxyoaqMCUV72EX3xAA9GrBV8RVVCnh07AkJi/KUyPROPbC
-	 BqU9z9ZcuE3fGBwIiaYkCCVIbh+W/jIciqEICsEC+SjoaZ7o6/WoNP4iJ99Uimv74gg==
+	t=1798692153;
+	b=Fg68e08E4TNJminm/mmHCmqNqGx9Go2JCMA1U6qQOGqq7UOyiVnM1OHjuOzjVVtyUDv/
+	 IA/q05vTbcuygrIhghbjCWbFUB6z+hwJKR65F7JcgwdsYhkd4SqmtEIuORU5arZX8p79v
+	 6WON5Vs1Pdbr2UVVTrDXxLooO+ge0DyusHzCK0FIyHyKGQN3kLsRi8RKFoxbcE1sGMPDF
+	 Bnoi5MdJSk0TMJMtLs5EKmEXQGeEC4W8UL45g0s61jrmaYUC+mEjTenDZ/ehj/cedRVDl
+	 +C4m7XGGw46BDQ2cJzawTCR/ELif5gMvUOPa5659QxFq8gY4PFpBroDktSI2ihdcdkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798691900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798692153;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=azMlMWmJ+Sio+b3aIahVazMIQGZMuX3Y6WzsWRGC0Kw=;
-	b=EvAwh/y6Moi1ML16D054udbJLsJjPaXriQmqJ+wUy2o6OMr1nYftY52nPaodUOk7D0C8
-	 FxU2/Thl2m3s/sxMwjgLzfyssNThDQMZ1mE+VJ1r9SjHtZK0u1cZUozZQBnXkjdnxuaJL
-	 miJsRwjMwIyJXjYBfZPyB4aE6AkPcyNqMLF83IeM+fcIVcW2PnVDgiueaBk8R5iKYdmy/
-	 cvJqAOG1Ro0iBMIcAATuVfFf0Nf154glX+Byp83MA903i2UsqQvANYBNTRzOfHWAJZKTD
-	 1tuKIJevabO+j5G98f+MtRIMDP0a/9rWFTw+PtT9vz7gV4MjNWQpPwLmKPuxa79HRiw==
+	bh=jFwsqzDQEKNQK3fRowTNT+1RBl+zxJ257HoZCdbvk+w=;
+	b=PI7dk2tRFHN+aLE9UjPUeFRETv2fERwJHzEVry+cMDbLoPMIGfSmBldaPupQoBKHcEeU
+	 QDYdlRo/ShdhQUyueuY1Y+m+23OzNG07M4MPPLJH4ZvA0WBY05dM6lyeJKhrOXnhdLCub
+	 ozYiLf/n8aqHCgvId+lCCljHUsfXbZyDOYKy32foLu4K66m4zTQ73pHawjsxNBb7+K+Kz
+	 jHiFbsV94vR5/01bY1JiJykPsTig3gRh1Tg5Pg9ZMUY4mjzSWKQYjGBahK5v6x5J6KQZC
+	 ibES3USK2qQx47Nq/bTKA2ab+9esHbpe00wm0/DXLsUdqzaDET64ti7Gt91sLNCm1Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyLtXQvJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b9+/38wT";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34BFB606A31F
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 04:38:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6682606A683
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 04:42:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyLtXQvJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F276B1F000DA;
-	Thu, 31 Dec 2026 04:38:18 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9+/38wT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56FD21F000DD;
+	Thu, 31 Dec 2026 04:42:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798691899;
-	bh=azMlMWmJ+Sio+b3aIahVazMIQGZMuX3Y6WzsWRGC0Kw=;
+	s=k20260515; t=1798692153;
+	bh=jFwsqzDQEKNQK3fRowTNT+1RBl+zxJ257HoZCdbvk+w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SyLtXQvJiLG3Cdbd5ztuq5jZj1lWxKJIe4/ZTSHlxqKPKxOK9ZtueNRVG1Sj+b93D
-	 cphMFzhINtUK6b3wfc6+L6MtY7iEgZ9mlAt/4eVetfjsBahKy2GMLLNYpBG2g4CBWh
-	 XUR9VxfbYLY0h1VHIaMY9Pic6Sga9FwuR06yx8ztG6mO+qPLdMFWcO4WPDOKs2zlaV
-	 OIhHOPguYux06CMrHyw/PMfJkH/sHuUd4iFC6onIw/p5LVNKcmxJYDeWpXMzooUY5p
-	 yn3Ixy7itMji+2Qlf93uKhVLvyr1wgfaXb7o/QOILgo9/gTw70/De4+oIA+cX3n3Qz
-	 e+pJSCYiD7e+g==
-Message-ID: <sashiko-outbox-293582@kernel.org>
+	b=b9+/38wTnowC6Lp4l/KVG5nqrGea+Jg6tBnSZ1UzJFnmbnbwO1U/4KFlZ3VGE3zZn
+	 SOW8qepi8GpUnLfIirsmopt4dG8AtXhdmix/gqPrgP8FL8EOHaJKUFVNlP4UIsAwgL
+	 ebzEYKcsJL8LJLFpuK3BcDy0voSIc/Y0933j5Bo8qWjbIs5KgxUu0xBaL85SLI9/oq
+	 8gOfdv+CNuutoXUx7tT0Lzp2wEw0cLT9q2rIyRJodHP4WZICdOH8N4PqfnQroWq2ub
+	 MS3j5AfPYD8obErYSwHeRyp64Nt+A3cJyhM/ktDSK6ngS0pxm8bwJn4ic7w9DfTcqN
+	 7Ry0k3/s9I2sg==
+Message-ID: <sashiko-outbox-293585@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 03/19] spi: parse spi-max-post-config-frequency-hz
- into post_config_max_speed_hz
+Subject: Re: [PATCH v13 12/19] spi: cadence-quadspi: enable PHY for direct
+ reads
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Santhosh Kumar K" <s-k6@ti.com>, broonie@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, miquel.raynal@bootlin.com, richard@nod.at, vigneshr@ti.com, pratyush@kernel.org, mwalle@kernel.org, takahiro.kuwano@infineon.com, marex@denx.de, computersforpeace@gmail.com
 Cc: devicetree@vger.kernel.org, linux-mtd@lists.infradead.org, praneeth@ti.com, sebin.francis@ti.com, u-kumar1@ti.com, srikanth.boyapally@amd.com, m-shah@ti.com
-In-Reply-To: <20261231042344.2052320-4-s-k6@ti.com>
+In-Reply-To: <20261231042344.2052320-13-s-k6@ti.com>
 References: <20261231042344.2052320-1-s-k6@ti.com>
- <20261231042344.2052320-4-s-k6@ti.com>
+ <20261231042344.2052320-13-s-k6@ti.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,67 +61,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 04:38:18 +0000
+Date: Thu, 31 Dec 2026 04:42:31 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] spi: __spi_setup() clamps post_config_max_speed_hz before
-  warning check
+- [Medium] spi: cadence-quadspi: PHY direct reads omit K3 UDMA 64 KiB
+  and buf alignment
 --
 
-commit bb9c1fd7ae373fd915d3e6c42f5091447634c4b8
+commit 53d881dc35ac0f3bf6ad58bf91a35fc0d13468e0
 Author: Santhosh Kumar K <s-k6@ti.com>
 
-spi: parse spi-max-post-config-frequency-hz into post_config_max_speed_hz
+spi: cadence-quadspi: enable PHY for direct reads
 
-This commit adds post_config_max_speed_hz to struct spi_device, reads it fr=
-om
-the spi-max-post-config-frequency-hz property in __spi_add_device(), and ca=
-ps
-and validates it during initial setup in __spi_setup().
+This commit adds PHY-assisted direct-mode DMA reads to the Cadence QSPI
+driver, toggling PHY read configuration around eligible transfers and
+falling back to the base clock rate when PHY cannot be used.
 
-> diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
-> index 198cd81715239..179b51c80f83f 100644
-> --- a/drivers/spi/spi.c
-> +++ b/drivers/spi/spi.c
+> diff --git a/drivers/spi/spi-cadence-quadspi.c b/drivers/spi/spi-cadence-=
+quadspi.c
+> index 9a32384ffd888..787224d1ee88b 100644
+> --- a/drivers/spi/spi-cadence-quadspi.c
+> +++ b/drivers/spi/spi-cadence-quadspi.c
 
 [ ... ]
 
-> @@ -4444,6 +4446,21 @@ static int __spi_setup(struct spi_device *spi, boo=
-l initial_setup)
->  		}
->  	}
+> @@ -1598,14 +1720,47 @@ static int cqspi_direct_read_dma(struct cqspi_fla=
+sh_pdata *f_pdata, u_char *buf,
+>  	return ret;
+>  }
 > =20
-> +	if (initial_setup && spi->post_config_max_speed_hz) {
-> +		spi->post_config_max_speed_hz =3D
-> +			min_not_zero(spi->post_config_max_speed_hz,
-> +				     spi->controller->max_speed_hz);
+> +static bool cqspi_use_direct_read(const struct cqspi_st *cqspi, loff_t f=
+rom,
+> +				  size_t len)
+> +{
+> +	return (cqspi->use_direct_mode && ((from + len) <=3D cqspi->ahb_size)) =
+||
+> +	       (cqspi->ddata && cqspi->ddata->quirks & CQSPI_NO_INDIRECT_MODE);
+> +}
 > +
-> +		/* A post-config rate is only meaningful above the base rate */
-> +		if (!spi->max_speed_hz ||
-> +		    spi->post_config_max_speed_hz <=3D spi->max_speed_hz) {
-> +			dev_warn(&spi->dev,
-> +				 "setup: post-config speed %u Hz ignored, max speed %u Hz is unset o=
-r not below it\n",
-> +				 spi->post_config_max_speed_hz, spi->max_speed_hz);
-> +			spi->post_config_max_speed_hz =3D 0;
-> +		}
-> +	}
+> +/* PHY reads need a direct-mode DMA transfer with 16-byte aligned bounds=
+ */
+> +static bool cqspi_phy_read_possible(const struct cqspi_st *cqspi, loff_t=
+ from,
+> +				    size_t len)
+> +{
+> +	return cqspi_use_direct_read(cqspi, from, len) && cqspi->rx_chan &&
+> +	       len >=3D CQSPI_PHY_MIN_DIRECT_READ_LEN &&
+> +	       IS_ALIGNED(from, 16) && IS_ALIGNED(from + len, 16);
+> +}
 
-[Severity: Low]
-Can clamping spi->post_config_max_speed_hz before the <=3D spi->max_speed_hz
-check emit a misleading dev_warn() on valid firmware configurations?
+[Severity: Medium]
+Can a PHY direct read of 64 KiB or more, or into an unaligned destination
+buffer, break the 16-byte alignment and 32-byte minimum-length constraints
+once K3 UDMA splits the transfer?
 
-Earlier in __spi_setup(), spi->max_speed_hz is silently clamped to
-spi->controller->max_speed_hz.  On a 50 MHz controller with a valid DT
-setting spi-max-frequency to 50 MHz and spi-max-post-config-frequency-hz
-to 166 MHz, min_not_zero() overwrites post_config_max_speed_hz with 50 MHz.
+cqspi_mem_ops has no adjust_op_size or dirmap_read, so mtdchar_read() ->
+spi_nor_read() passes len >=3D SZ_64K directly to dmaengine_prep_dma_memcpy=
+().
+udma_prep_dma_memcpy() then calls udma_get_tr_counters(len, __ffs(src | des=
+t),
+...), which clamps alignment to at most 8 bytes (or 1 byte if buf is odd):
 
-The <=3D spi->max_speed_hz check then fires dev_warn() reporting the clamped
-50 MHz value as if the firmware rates were misordered.  Checking the
-unclamped value before warning would still zero post_config_max_speed_hz
-when capped by the controller, without a spurious warning.
+drivers/dma/ti/k3-udma.c:udma_get_tr_counters() {
+	...
+	if (align_to > 3)
+		align_to =3D 3;
+
+realign:
+	*tr0_cnt0 =3D SZ_64K - BIT(align_to);
+	...
+	*tr0_cnt1 =3D len / *tr0_cnt0;
+	*tr1_cnt0 =3D len % *tr0_cnt0;
+}
+
+A 64 KiB aligned read becomes a 65528-byte TR ending at src + 0xfff8 and an
+8-byte trailing TR (or 65535 bytes plus a 1-byte odd-offset TR when buf is
+odd-aligned).  On DMA_TYPE_UDMA SoCs using ti,am654-ospi (such as AM654 and
+J721E), udma_prep_dma_memcpy() also sets CPPI5_TR_CSF_EOL_ICNT0 on both TRs.
+
+Those TRs violate the 16-byte alignment and CQSPI_PHY_MIN_DIRECT_READ_LEN
+requirements for OSPI PHY direct reads, risking corrupted flash reads or bus
+stalls.  Should PHY direct reads be capped or split into 16-byte aligned
+chunks below SZ_64K with destination buffer alignment checked?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231042344.2052=
-320-1-s-k6@ti.com?part=3D3
+320-1-s-k6@ti.com?part=3D12
