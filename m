@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798726522;
-	b=QU+froD2BxZH/KdARzeVy75eVhUofFTOi5yIqHKiai5WNd5rOT3x/QzDoZxU5s2b8cRP
-	 Ja4AM7EZOx7/mhv+7d2UhDJWhYBfCblhjWNz9W753pjSMjUjPW2vtTcMgVRxI4mEfv2JW
-	 3bB42sNL/Ap+j7TLEEYomq/2FgQZ1GI2OkQwiSF6yM/3EYncrnR2Bo5IYtJINv9kCESEq
-	 6NNaLQxUFd5CHAZQMERdgqPbcH/KfhHbMbOfRVD438/NeZV8vdCudo5JW72oSOsqEDoN+
-	 PC+qvbwKtiDSVhlr6Cm18nYcFNrkNAtwDP8UstzJI6XV93RCV3DB2U5mFMzLI1BNaKw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798726522;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jZaBMneG2RUstzMh5CWMDQEvOQaNieYoHNnYHYljO4s=;
-	b=GzzYGUSqosNYsDUos8h5BdMES5uq2/N5N8y4kZGXuR41V1CfClqwRTPqObs9SBl/wDyk
-	 WaL83scPxU1tXMkMpbrZJSF61IWtTWsKHsaL2An8r7HZfgw8LbN4Bja8wObEXgKyy1YKx
-	 5Azr0FBzx+v1b+qfkyghEAGm9RAUsdJ8bpATheFcCBkDKyBBvvRBvIGVArl3bwvZRSTxt
-	 aiE5+QmazjfxqVpjTl7xaZ8Ae+yAKH/vjHanYNA0Nh1UeS6hmz8vkTWciBESePJUmwg9m
-	 iiHPqAYhEa5A2i0p3AEhYqSqzwtKDRpvC8HDxLmb3VnRhT1+nwAr5K7IZX9fQVqnErA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=WR8I4hCL;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798726632;
+	b=u0zwC2ULhg6e0AXIvesxRtSjzH0Z2ZFxnjrm+JjZQNJiORbkcZjDgdhBNAcvWLnxF5zN
+	 ItTZp828ALx98BbFalZaSwhb8dQ37uuZkQJOLVY/jsGXHSw1KAdrqf+IQvep85pB7D1pM
+	 B/uGp0BwA5Eep10RmonvoiiR5Z1kQi/1xIvFKM3yLqSRxqS0Z9tTFZHviHwp4lcH9qUlF
+	 RtMJMd7dEIZlkIPvr2dW41ula4fSu3bhNq0eYVeqw8LQ0jfWiF79lTMPzjMZI3e7b4aL7
+	 utdCH8w70eHsrJ0wX2bO634EFqf3c+azsfHxGRv3lLNlR9Am64zKSeFd02YPya0/4Jg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798726632;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=U7LpiFtLVDzqbDlvojPjrZxqujr1REaHyR9ei9zn1p8=;
+	b=BbWW+iuMA4lmmEAFLdO/8QXL0mMigeNQRsZHDCVllyT+eHSnv5FLI+vp/SWH8sgzs4Fy
+	 vYXizaVd/wffeggMgrwcS3giLruhpEkDo7+2ZcBKVFy3nVKC51LVnJ+HWHfwzPPTjrd+T
+	 cuI1tpvPtvfGCC4Ezo9xHWw4jka5SbnV8HrRHqVD2O8NsGrVKnFkKRkkBCBU5SW3XFjUi
+	 ja6MbG4VcMtxS2hH9uDfkYuCsADkgaOwTrhdzyBG7o9TCE6hiTg3osDNnURMe4WnmtYQq
+	 j/Ss/gOTpNr5NibRFtlDR5wlUHy2JWKK0L9XaKgRpWsppIgwYBsFhk7dTsFKY8tiWJA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WYveRCm/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C12B6606A683;
-	Thu, 31 Dec 2026 14:15:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C12B6606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F069D606A685;
+	Thu, 31 Dec 2026 14:17:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=WR8I4hCL
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=jZaBMneG2RUstzMh5CWMDQEvOQaNieYoHNnYHYljO4s=; t=1798726521; x=1799936121; 
-	b=WR8I4hCLpy3BITrlbt7qYKDSin0jq9nue3/AzDWpX8N9NmnfwQLC3Z//4mK9kzk3l4MNuenpIm0
-	6qH7CVoaaqZHxLE7Ghy2q5bwI35UCmxid4SoxdJy6NKnJETocM156pza6qMCkFdGGfLebYBR6+KXJ
-	D0dxTmxbYMOz7xAbb23RR6axxF3Jyw7TVtD/fKRnIC62w2lo1dQDW5UQTz2ricPR7vt2clTQm4Ti6
-	+cKBYxDxBx4GSHts0C17KkrNDY4WPu2Iv8t8TRgHeze5tCEu2LgTPVVLx4OiGeYgUPjc4SO40uOG9
-	asT2QojRZ1Pbae5f028B3mzaoiL0yIV/M2/A==;
-Date: Thu, 31 Dec 2026 15:15:09 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Carson White <carsonwhite060@gmail.com>, khilman@baylibre.com,
- aaro.koskinen@iki.fi, andy@kernel.org, bavishimithil@gmail.com,
- conor+dt@kernel.org, devicetree@vger.kernel.org, dlechner@baylibre.com,
- krzk+dt@kernel.org, linux-iio@vger.kernel.org, linux-omap@vger.kernel.org,
- nuno.sa@analog.com, robh@kernel.org, rogerq@kernel.org, tony@atomide.com
-Subject: Re: [RFC PATCH 0/3] iio: adc: twl6030-gpadc: Provide voltage for
- the Galaxy Tab 2 ALS
-Message-ID: <20261231151509.6215461e@kemnade.info>
-In-Reply-To: <20261231122428.697126dd@jic23-hlaptop>
-References: <20261231031457.56-1-carsonwhite060@gmail.com>
-	<20261231122428.697126dd@jic23-hlaptop>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYveRCm/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798726631;
+	b=G2oFIV+fBdjKdvj/WyJeV35TkBbmqXDiXUuXelb8LF4X936Sb0iLq5ZGAGVNCje4iH6F
+	 X5ifZ9hpBMgYiASJiHatQmT2yp6SodTJ90BaDPxQDDnVJdLA9LRF35IJ5646bBkOBovWf
+	 VqUU/737yUbZ5GY9nd+931sBwPXS16on3EwAkMhWLs9cxLjLsqgtfw9geJ+SXDa8nXCQx
+	 w8ki+Xv1EkismLpEPFDWUoVwMXjegrijgK2pUmJyvu8czOfj6PKK1fkF0pe2mfFnmpEhy
+	 mJ+y4rPgFjaex349kEHoghqtg/ikaFONK+UW0wjs7XdLLDAuxhskT1XjgtRVz4YUvBg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798726631;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=U7LpiFtLVDzqbDlvojPjrZxqujr1REaHyR9ei9zn1p8=;
+	b=IBSXseAeXIFrR4wt5zCUmGv27b6Ho+BmbH64Gw61cQ0+rt+0n0dp75kA8aBZHmz1rXZh
+	 iAVxmS4GckV+PIE7DBk6H3SbDDDvQZD9T10WIefjfZpIGmMUQiumY7tGHf+4FGwSEyJwW
+	 3QQYwIzy7KFzNM8CuGX1VXO/Md9/o3ba5+UqKOKesdXz5hG8pOvV2BKgQ+y6O9UkigIjE
+	 faCVGqOPXKOezLDRIx/g/UrwxqG8TR1EcEK3QXhK5CXhd8+PGdzlaGxX+N4M+vXncVMEl
+	 2ekU1MT2HFE8CLS27k1rXRKmWijc6xRW/OTczr82pHlcpfk+BBACM++JhxdJmomy98Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id CA4901F000DA;
+	Thu, 31 Dec 2026 14:17:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798726631;
+	bh=U7LpiFtLVDzqbDlvojPjrZxqujr1REaHyR9ei9zn1p8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=WYveRCm/8rzu8tzNogXXilvpBwsvkt73+3aQ5iuLMjszHvntQ5rP1m7uUCAzHNZs7
+	 arJxa7MkUBdVBmASppEN1f9J6f+8c+IoyR4Gi0+xSAw4umzjsLNpJBsunOY3TeW8Kr
+	 sHo5O6iHz3MsnbO8+KguuO476fOYNq2SZLLu/1QdFlu2qD7DeDeKVcnv3zS2wha7Or
+	 6dJgf8zVXNbWnT0i77drujdlFUdRywuJOc+Q0NuyX3s6ZyHqiaYG0h13RTWqLwfLr4
+	 R/Je4ZX/n8iWvBTMAqd9/WIzMbP8dxzK7ravqxr7suM8gKaacAu74FdEY0F5g0SmAQ
+	 f/+EmSBEd9IgA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2A49F58EB8;
+	Thu, 31 Dec 2026 14:17:10 +0000 (UTC)
+From: Yuanjiang Li via B4 Relay <devnull+yuanjiang.li.amlogic.com@kernel.org>
+Subject: [PATCH 0/2] Add support for Amlogic W165X1 family
+Date: Thu, 31 Dec 2026 22:16:24 +0800
+Message-Id: <20261231-amlogic-w165x1-v1-0-547e6d36a35c@amlogic.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,45 +83,79 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALhjNmsC/x3MQQqAIBBA0avErBMaowm6SrQIHWugNBRKkO6et
+ HyL/wskjsIJpqZA5FuSBF+BbQNmX/3GSmw16E4T6h7Veh5hE6MepCGj0ma0IzkmawhqdEV2kv/
+ hvLzvB043cpVgAAAA
+X-Change-ID: 20261231-amlogic-w165x1-2c7d76fe6dc6
+To: Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-wireless@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Yuanjiang Li <yuanjiang.li@amlogic.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798726626; l=2573;
+ i=yuanjiang.li@amlogic.com; s=20261231; h=from:subject:message-id;
+ bh=oxnpWn4mzhpXkXG029nyWAMAAyCit05dc9CAMYBNZfI=;
+ b=X3RStwHkeOCqINztR/ZawNBOpTRjWCve3sq19VIeqZJTlRihIGhBQ39ElSKZjIbO02aucN/+A
+ IcLDKubfLLBAd93/T1P7d0KNu46HjIlf/mwRcPUA958YUq+Wd0Cz+fH
+X-Developer-Key: i=yuanjiang.li@amlogic.com; a=ed25519;
+ pk=ufEk4kD2Osp5lVLYZEa4mcIHqsisXGf23J0wOuS4bdg=
+X-Endpoint-Received: by B4 Relay for yuanjiang.li@amlogic.com/20261231 with
+ auth_id=2061
+X-Original-From: Yuanjiang Li <yuanjiang.li@amlogic.com>
+Reply-To: yuanjiang.li@amlogic.com
 
-On Thu, 31 Dec 2026 12:24:28 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
-[...]
-> If it's an external temperature sensor that should be defined for
-> other dt and the channel should always be voltage.
-> 
-> So my immediate assumption would be this is a simple bug and we should
-> just change the channel type, but perhaps I'm missing something.
-> 
-That is also my opinion here, given the fact that there are just a few
-device trees in the kernel using it. There is a similar issue with the
-twl6030 btw. But there I must check. 
+Add the driver and dt-binding document for Amlogic W165X1 family chipset.
 
-> 
-> > 
-> > Patch 1 documents the selector, patch 2 adds it to the ADC driver
-> > and patch 3 switches the two tablets. Please take the driver before
-> > the DTS change. Old firmware retains the original raw-only route.
-> > An old driver cannot resolve the new selector.
-> > 
-> > I have no tablet for hardware testing. I traced the firmware and
-> > driver paths with Coevon. In a separate QEMU test on x86_64 and
-> > i386 I used the actual ADC conversion, rescale and lux routines,
-> > with simulated register reads, trim data and completion. The new
-> > route converted code 2048 to 624 mV, 26 mA and 398 lux. The old
-> > raw reading remained 2048. These are software test values.  
-> I'm curious to how the old route gave anything at all. Would have
-> expected an error return.
-> 
-> Ah well, mysterious.
-> 
-Added that snippet to a system with a twl6032:
-[    7.672943] iio-rescale current-sense-shunt: source channel is not supported
-[    7.672943] iio-rescale current-sense-shunt: probe with driver iio-rescale failed with error -22
+Signed-off-by: Yuanjiang Li <yuanjiang.li@amlogic.com>
+---
+Xianwei Zhao (1):
+      dt-bindings: net: wireless: Add Amlogic W165X1 Wi-Fi family
 
-I guess it just flipped through during testing.
+Yuanjiang Li (1):
+      wifi: amlogic: Add Amlogic W165X1 driver
 
-Regards,
-Andreas
+ .../bindings/net/wireless/amlogic,w165s1-wifi.yaml |   76 ++
+ MAINTAINERS                                        |    8 +
+ drivers/net/wireless/Kconfig                       |    1 +
+ drivers/net/wireless/Makefile                      |    1 +
+ drivers/net/wireless/amlogic/Kconfig               |   17 +
+ drivers/net/wireless/amlogic/Makefile              |    3 +
+ drivers/net/wireless/amlogic/w165x1/Kconfig        |   32 +
+ drivers/net/wireless/amlogic/w165x1/Makefile       |    9 +
+ drivers/net/wireless/amlogic/w165x1/aml.h          |  299 +++++
+ drivers/net/wireless/amlogic/w165x1/cali.c         |  990 ++++++++++++++
+ drivers/net/wireless/amlogic/w165x1/cmdevt.c       | 1357 ++++++++++++++++++++
+ drivers/net/wireless/amlogic/w165x1/cmdevt.h       |  467 +++++++
+ drivers/net/wireless/amlogic/w165x1/efuse.c        |  313 +++++
+ drivers/net/wireless/amlogic/w165x1/fw.h           | 1183 +++++++++++++++++
+ drivers/net/wireless/amlogic/w165x1/fw_load.c      |  358 ++++++
+ drivers/net/wireless/amlogic/w165x1/hif.h          |  340 +++++
+ drivers/net/wireless/amlogic/w165x1/init.c         |  630 +++++++++
+ drivers/net/wireless/amlogic/w165x1/irq.c          |   82 ++
+ drivers/net/wireless/amlogic/w165x1/mac.c          |  471 +++++++
+ drivers/net/wireless/amlogic/w165x1/mac.h          |  139 ++
+ drivers/net/wireless/amlogic/w165x1/msg.c          |  157 +++
+ drivers/net/wireless/amlogic/w165x1/msg.h          |  122 ++
+ drivers/net/wireless/amlogic/w165x1/rx.c           |  357 +++++
+ drivers/net/wireless/amlogic/w165x1/rx.h           |   32 +
+ drivers/net/wireless/amlogic/w165x1/sdio.c         | 1030 +++++++++++++++
+ drivers/net/wireless/amlogic/w165x1/sdio.h         |   81 ++
+ drivers/net/wireless/amlogic/w165x1/tx.c           | 1154 +++++++++++++++++
+ drivers/net/wireless/amlogic/w165x1/tx.h           |  117 ++
+ drivers/net/wireless/amlogic/w165x1/tx_mpdu.c      |  233 ++++
+ drivers/net/wireless/amlogic/w165x1/usb.c          |  970 ++++++++++++++
+ drivers/net/wireless/amlogic/w165x1/usb.h          |   77 ++
+ 31 files changed, 11106 insertions(+)
+---
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+change-id: 20261231-amlogic-w165x1-2c7d76fe6dc6
+
+Best regards,
+-- 
+Yuanjiang Li <yuanjiang.li@amlogic.com>
+
+
