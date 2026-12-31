@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798700493;
-	b=cKHsKRde+VxPyfe7eQFSndpgHC7H2HErNHeoj2DBrMQT5lqjWco70oXG5pL/RWEwrM91
-	 T58kRfcO5JfNrKzeCh4mRZRY40OQmE1dvRi7nA/KnXDvpg6BmLxq5Y39dGKNPXZJS+bFj
-	 +KhpDzR0VQy8yRkI7WAHfALTxdFCdqEsGwkb0P2KiMRX1+g2fJMrMUmMxz6yXZAIH7Ey5
-	 E/vsSvSgZAyI3cD5wSrSkhFks6+sr0ox4oeQoYPJOp0ZMWLvsTrUkWC5lZbNPxf6BpkCu
-	 kPgsBjnq7hzl538JwE/YWi04rT6s4IOPOC8B/Qd4M3qxz3CIWY8HcfMPrXUpgsQlmNA==
+	t=1798701474;
+	b=O/hViUp46ATCK/muK8FPb4foji3IvEbPDgDi5j+3vkBcaYhXXYrvVHCGCP3PVGeUFMnQ
+	 x+6B0a7c6a313ZGApQDSTEOb13+vOfjh1VxkHOd9oTmqQ2QsEBUq+S7/DTu+vJFGfXGJ6
+	 k9itU3UIocylu0vW1XJgoR/xyjhrlp0+crIpUy82LyNOaovdjtISIf3SIZq9M6ZaeJ+/F
+	 IrMAtM4+nQoE9eVB3LVTVOovZch5hIAk41JdT4qOLOItumX8MOPsU66Tt0ZLRlbSaCOhL
+	 9T4wgUgz+VVSUHX8EFfbW2NUTE3sjUxSG6xp94LNudFqbPyWMn66+aD/B+a2NTHQM6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798700493;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4BTfxxwytAQd6rLtvjxqu7+s8IX8VOw9CxAs9E+vze0=;
-	b=5imGPDpi7YZZFSNDUekkrh3o6+iKIqtlq35cK2I5rWTmDiAHx5SA2BW945YucZMbtdtT
-	 xf8CemzUoHbFb46m8SJq0QD/FzY40pCxonJQ7XCezSFOaueKPb6pgZnmhne7yQjcM71dP
-	 gB2f1A9vqZzorPl9VIVbQsUc89BNZK6nhRJCaPHkbvZ2Lvt3/R0r2QlnXTpkQuTRFZqEz
-	 LNVkdJJrh55lS5vALR+LoVFwi94lkDXoEhJKjKf69mASuBAjjI+SSSbfHsiyLLp0tbWud
-	 Cw1zKCqOGeklTCqcz88glG9ldChbB1Xu1mFdAWhSJiFFZ+4eGqSv2Q1xSY6WaPJzgXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798701474;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
+	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:
+	 References:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=Cpq4Ti0dwn2O/Irz3qnBjeT3JZt4zT4C8t2QS/nrL/8=;
+	b=R6bxhK7DrgpcwaWMzHC7AAZHieOLj2u9ZgZhaRpYpfH2uBoI0Yt06+4vduyGTSFbQ8fd
+	 e6+FclaqF22L/LpuNfNt57K6pWsATzVQ/jGzNnf/MbLn1iaVFiDNnws1MH/YSLC7TtmHd
+	 d3fSPTBhhQvb3fJEXP6go8z4O2DkewszuelGDARA5rSaI9gQOTfErcqqdLFH1zzwXzC1A
+	 xyr8s2rYKjDZODxoh06Ctv7XIj96szEryuqV2p709KPIchbZxSTxGk3qMwMxIGMyPXOkg
+	 znm43klxyFHITQSbrezoCGn40F/86p+wJ7wAzVuyh6Fu9+lfnmKOSEl5kVa02yoz3Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gX2DT4xo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC04C606A31F;
-	Thu, 31 Dec 2026 07:01:33 +0000 (UTC)
+	dmarc=pass header.from=eswincomputing.com;
+	spf=pass smtp.mailfrom=eswincomputing.com;
+	dkim=fail reason="signature verification failed" header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b=FbOhM4+Z;
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5BEED606A31F;
+	Thu, 31 Dec 2026 07:17:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BEED606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eswincomputing.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eswincomputing.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gX2DT4xo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A92B1F000DA;
-	Thu, 31 Dec 2026 07:01:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798700493;
-	bh=4BTfxxwytAQd6rLtvjxqu7+s8IX8VOw9CxAs9E+vze0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gX2DT4xo3aZvTnSfJP88ZKUNkOuBzzX5s5uFWr0gTE0MBXSbdqW9FLPo+0r7HTl2s
-	 eLk3p4QAcyL/HPqlFuY9hyEp4m21bUDcFyFz9jFC9mSFlRZ2B9i07qcZ13yL3Syz3S
-	 CD97qh7h2DSugOH4c9jYPuyD/64D4Fb4GmBMIcAMaEIDy1X9lZGNwZdcqK3GtpJ5Bz
-	 s75iskWgeYmr/CfkZu824WTFbp1bNhu/b9QG9AF3wZvSuiUlwv5Zog9VyWeFLWcOUb
-	 rF6L6fHF40EXh6vqUwPJAskujEYzjCt8AGZV6j65NWas6R6z69YA++FAthofrhvhj2
-	 iApcm94x20Tng==
-Message-ID: <sashiko-outbox-293655@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/5] arm64: dts: qcom: add the Radxa rCore-Q8280
- module
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xilin Wu" <sophon@radxa.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231-b4-ps786-dts-v2-3-c78590cc480e@radxa.com>
-References: <20261231-b4-ps786-dts-v2-0-c78590cc480e@radxa.com>
- <20261231-b4-ps786-dts-v2-3-c78590cc480e@radxa.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b=FbOhM4+Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=eswincomputing.com; s=dkim; h=Received:Date:From:To:Cc:Subject:
+	In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID; bh=7Us5iKImQl+kOEYcncm6Mph0ePwcc5mu1yW/
+	DQ0J9AM=; b=FbOhM4+ZkmUgZC+cmVd4sXwKS7bIfFgfjsPLVpEp/h6eHlejYFiQ
+	3O6fSJAiDU9V20GCwsTQLQcYsAGte0sXaS5jHAmzzNo0VV6bCXFdLKeg9EwRAvmJ
+	KrMMu1Os5oRVicj1eJjE2SbLclx3WnjAnT2087NqqeTMhkwMgy2aVUk=
+Received: from dongxuyang$eswincomputing.com ( [10.12.112.113] ) by
+ ajax-webmail-app2 (Coremail) ; Thu, 31 Dec 2026 15:17:29 +0800 (GMT+08:00)
+Date: Thu, 31 Dec 2026 15:17:29 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: "Xuyang Dong" <dongxuyang@eswincomputing.com>
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	ben-linux@fluff.org, p.zabel@pengutronix.de,
+	linux-pwm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, ben.dooks@codethink.co.uk,
+	ningyu@eswincomputing.com, linmin@eswincomputing.com,
+	xuxiang@eswincomputing.com, wangguosheng@eswincomputing.com,
+	pinkesh.vaghela@einfochips.com
+Subject: Re: Re: [PATCH v15 8/8] pwm: dwc: Add of/platform support
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2024.2-cmXT6 build
+ 20241203(6b039d88) Copyright (c) 2002-2026 www.mailtech.cn
+ mispb-72143050-eaf5-4703-89e0-86624513b4ce-eswincomputing.com
+In-Reply-To: <azIo0EsAe6b4MRYQ@monoceros>
+References: <20261225094204.281-1-dongxuyang@eswincomputing.com>
+ <20261225094419.420-1-dongxuyang@eswincomputing.com>
+ <azIo0EsAe6b4MRYQ@monoceros>
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,109 +72,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 07:01:33 +0000
+Message-ID: <4de3bd72.d3d.1a2caf5ff8e.Coremail.dongxuyang@eswincomputing.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:TQJkCgDXkhyJATZro+wGAA--.3329W
+X-CM-SenderInfo: pgrqw5xx1d0w46hv4xpqfrz1xxwl0woofrz/1tbiAgESAms1MrUfw
+	wABsX
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: shared PHY NLDO rails allow DRMS LPM with
-  non-voting PHYs
-- [Medium] arm64: dts: qcom: vreg_l3d lacks regulator-always-on despite
-  feeding VDDPX_9
---
-
-commit 37d97a4bbba71379271bcc8a9c5a61c152242491
-Author: Songjun Li <lisongjun@radxa.com>
-
-arm64: dts: qcom: add the Radxa rCore-Q8280 module
-
-This commit adds the base devicetree include for the Radxa rCore-Q8280
-SC8280XP system-on-module, describing its PMIC regulators, thermistors,
-EEPROM, debug UART, GPU, USB/PCIe PHY supplies, and remote processors.
-
-> diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi b/a=
-rch/arm64/boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi
-> new file mode 100644
-> index 0000000000000..bb4ef132f4b36
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi
-
-[ ... ]
-
-> +		vreg_l3d: ldo3 {
-> +			regulator-name =3D "vreg_l3d";
-> +			regulator-min-microvolt =3D <1200000>;
-> +			regulator-max-microvolt =3D <1200000>;
-> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +			/*
-> +			 * Also feeds VDDPX_9. In LPM the OCP limit is only 60-90 mA
-> +			 * and it trips during suspend, which resets the board.
-> +			 */
-> +			regulator-allowed-modes =3D <RPMH_REGULATOR_MODE_HPM>;
-> +		};
-
-[Severity: Medium]
-Should vreg_l3d also have regulator-always-on?
-
-In commit "arm64: dts: qcom: add Radxa DragonStation 6", ufs_mem_hc is the
-sole DT consumer of vreg_l3d for a removable UFS module.  Because
-ufshcd_parse_regulator_info() leaves always_on false for vccq, a deferred
-probe or missing UFS module reaches ufshcd_disable_vreg() and disables it.
-
-Without regulator-always-on, _regulator_disable() drops the RPMh enable vote
-and powers down VDDPX_9, which can reset or hang the SoC.  Adding
-regulator-always-on, as done for vreg_l9d, keeps consumers from turning the
-rail off.
-
-> +
-> +		vreg_l4d: ldo4 {
-> +			regulator-name =3D "vreg_l4d";
-> +			regulator-min-microvolt =3D <1200000>;
-> +			regulator-max-microvolt =3D <1200000>;
-> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +			regulator-allow-set-load;
-> +			regulator-allowed-modes =3D <RPMH_REGULATOR_MODE_LPM
-> +						   RPMH_REGULATOR_MODE_HPM>;
-> +		};
-
-[ ... ]
-
-> +		vreg_l9d: ldo9 {
-> +			regulator-name =3D "vreg_l9d";
-> +			regulator-min-microvolt =3D <912000>;
-> +			regulator-max-microvolt =3D <912000>;
-> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +			regulator-allow-set-load;
-> +			regulator-allowed-modes =3D <RPMH_REGULATOR_MODE_LPM
-> +						   RPMH_REGULATOR_MODE_HPM>;
-> +			/*
-> +			 * Left on by the firmware for the PCIe PHY QREF and the USB0
-> +			 * PHYs. Turning it off when a deferred PCIe PHY drops the only
-> +			 * vote hangs the SoC, so keep it on.
-> +			 */
-> +			regulator-always-on;
-> +		};
-
-[Severity: Medium]
-Can enabling DRMS LPM switching on vreg_l9d, vreg_l4d, vreg_l1b, vreg_l4b,
-and vreg_l8d drop active PHY rails into LPM?
-
-These PM8350 NLDOs use pmic5_nldo with hpm_min_load_uA =3D 30000, so
-rpmh_regulator_vrm_get_optimum_mode() selects LPM whenever drms_uA_update()
-sums less than 30000 uA.  Neither phy-qcom-qmp-pcie.c nor
-phy-qcom-snps-femto-v2.c votes regulator load, so those PHYs contribute 0 u=
-A.
-
-Meanwhile, the USB QMP PHY drivers vote 21800 uA on vdda-phy and 36000 uA on
-vdda-pll.  Enabling usb_0_qmpphy triggers drms_uA_update() with 21800 uA on
-vreg_l9d and switches it to LPM while up to five PCIe PHYs and usb_0_hsphy
-are active; the same happens on vreg_l1b, vreg_l4b, and vreg_l8d.
-
-On vreg_l4d, disabling the last USB QMP PHY drops the sum to 0 uA and puts
-the rail in LPM while PCIe PHY PLLs are running.  Running active PHY rails =
-in
-LPM risks voltage droop, link instability, or an OCP trip; omitting
-regulator-allow-set-load and RPMH_REGULATOR_MODE_LPM keeps them in HPM.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-b4-ps786-d=
-ts-v2-0-c78590cc480e@radxa.com?part=3D3
+PiAKPiB0aGlzIHBhdGNoIGhpdHMgYW4gaW50ZXJzZWN0aW9uIG9mIGFyZWFzIHRoYXQgSSBjYXJl
+IGZvci4gT25lIGlzIFBXTSwKPiB0aGUgb3RoZXIgaXMgbW9kX2RldmljZXRhYmxlLmguCj4gCj4g
+QXMgSSdtIHN1cmUgdGhhdCBJIG1pc3MgdGhlIG1vZF9kZXZpY2V0YWJsZS5oIG9uZSB3aGVuIEkg
+ZG8gdGhlIFBXTQo+IHJldmlldyBJIHRha2UgdGhlIGVhc3kgcm91dGUgYW5kIGZvciBub3cgb25s
+eSByZXBseSBhYm91dCB0aGF0IG9uZQo+IHRvcGljLiBPcnRob2dvbmFsIHRvIHRoYXQgSSBrZWVw
+IHlvdXIgc2VyaWVzIG9uIG15IHJhZGFyIGZvciBQV00sIHNvIG5vCj4gbmVlZCB0byByZXNlbmQg
+eWV0IGp1c3QgdG8gYWRkcmVzcyB0aGUgY29tbWVudCBpbiB0aGlzIG1haWwuCj4gCj4gT24gRnJp
+LCBEZWMgMjUsIDIwMjYgYXQgMDU6NDQ6MTlQTSArMDgwMCwgZG9uZ3h1eWFuZ0Blc3dpbmNvbXB1
+dGluZy5jb20gd3JvdGU6Cj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9wd20vcHdtLWR3Yy1vZi5j
+IGIvZHJpdmVycy9wd20vcHdtLWR3Yy1vZi5jCj4gPiBuZXcgZmlsZSBtb2RlIDEwMDY0NAo+ID4g
+aW5kZXggMDAwMDAwMDAwMDAwMC4uZWI2NzNkYTc1MDNhNwo+ID4gLS0tIC9kZXYvbnVsbAo+ID4g
+KysrIGIvZHJpdmVycy9wd20vcHdtLWR3Yy1vZi5jCj4gPiBAQCAtMCwwICsxLDI3NCBAQAo+ID4g
+Wy4uLl0KPiA+ICsjaW5jbHVkZSA8bGludXgvY2xrLmg+Cj4gPiArI2luY2x1ZGUgPGxpbnV4L2Vy
+ci5oPgo+ID4gKyNpbmNsdWRlIDxsaW51eC9tb2RfZGV2aWNldGFibGUuaD4KPiA+ICsjaW5jbHVk
+ZSA8bGludXgvbW9kdWxlLmg+Cj4gPiArI2luY2x1ZGUgPGxpbnV4L3BsYXRmb3JtX2RldmljZS5o
+Pgo+IAo+IDxsaW51eC9wbGF0Zm9ybV9kZXZpY2UuaD4gYWxyZWFkeSBwcm92aWRlcyBvZl9kZXZp
+Y2VfaWQsIHNvIHBsZWFzZSBkb24ndAo+IGluY2x1ZGUgPGxpbnV4L21vZF9kZXZpY2V0YWJsZS5o
+PiB3aGljaCBnaXZlcyB5b3UgbW9yZSBzdHVmZiB0aGF0IHlvdQo+IGRvbid0IG5lZWQgKGFuZCB0
+aHVzIGludHJvZHVjZXMgdW5uZWVkZWQgYnVpbGQgZGVwZW5kZW5jaWVzKS4gQWxzbyBJJ20KPiB3
+b3JraW5nIG9uIHJlbW92aW5nIHRoYXQgaGVhZGVyLCBzbyBJIGFwcHJlY2lhdGUgaWYgbm8gbmV3
+IGluY2x1ZGVzIGFyZQo+IGFkZGVkLgo+IAoKSGkgVXdlLAoKQWdyZWVkLCB3aWxsIGRyb3AgPGxp
+bnV4L21vZF9kZXZpY2V0YWJsZS5oPiBpbiB0aGUgbmV4dCB2ZXJzaW9uLgoKPiBbLi4uXQo+ID4g
+K3N0YXRpYyBjb25zdCBzdHJ1Y3QgZGV2X3BtX29wcyBkd2NfcHdtX3BtX29wcyA9IHsKPiA+ICsJ
+UlVOVElNRV9QTV9PUFMoZHdjX3B3bV9ydW50aW1lX3N1c3BlbmQsIGR3Y19wd21fcnVudGltZV9y
+ZXN1bWUsIE5VTEwpCj4gPiArCVNZU1RFTV9TTEVFUF9QTV9PUFMocG1fcnVudGltZV9mb3JjZV9z
+dXNwZW5kLCBwbV9ydW50aW1lX2ZvcmNlX3Jlc3VtZSkKPiA+ICt9Owo+IAo+IFRoaXMgaXMgZXF1
+aXZhbGVudCB0bwo+IAo+IAlzdGF0aWMgREVGSU5FX1JVTlRJTUVfREVWX1BNX09QUyhkd2NfcHdt
+X3BtX29wcywgZHdjX3B3bV9ydW50aW1lX3N1c3BlbmQsIGR3Y19wd21fcnVudGltZV9yZXN1bWUs
+IE5VTEwpOwo+IAo+IHdoaWNoIEFGQUlLIHNob3VsZCBiZSB1c2VkIGluc3RlYWQuCj4gCgpBZ3Jl
+ZWQsIHdpbGwgdXNlIERFRklORV9SVU5USU1FX0RFVl9QTV9PUFMoKSBpbiB0aGUgbmV4dCB2ZXJz
+aW9uLgoKQmVzdCByZWdhcmRzLApYdXlhbmcgRG9uZwo=
