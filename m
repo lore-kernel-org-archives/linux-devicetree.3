@@ -1,70 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.77.241
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798711453;
-	b=R2vYbibEbNR+fR4SovRpangb0SicRcGCFnKd0boP/Vjb9tXPE1rhYsink84JiynkOIpL
-	 iubRMs1edI9hhA7NXCG1Bdi96IhDainK6398+Fz6uG1wQvOMpxkRNZjXI1XV6Mi1rIBdF
-	 Wq039PGykwcHfOC7UvWktqyx3sdlTzhwugW8x7s9puXrYzPglsLwVrXBLN4Gca7O/RCTE
-	 67fsVG1smfa50e9xU9AP69MB+z69KUdLpOZDq/mFXMZdiyEgkRQLBsEEEMlBZcVOc0T54
-	 9PUhq9hjrit5bZK8EFNeaYEJATKq6JytV1/bAdn1/JmjQstb97wV6t4kDF34uN5Qcrg==
+	t=1798711454;
+	b=n5D55krT2BelWaekHzbRDHx3w/QgEJVqeyjek8IiHQyC6HFlNFTYTqlRMpQN0WVauDX0
+	 FITVwj7gODXWOJx3/d3RpgZlz4fhU5S6fnwdNmXRHbPBXlrluy7vDIICTMraNNi8JEgnq
+	 Iizn5IDRXHhlCY0O3ZnsHWTYl+WWTXltpeV/vK3vyVvJ+3sutSamhXSENczTetjlhAVb5
+	 bXWwg9cozwoIjzljWbO1esHZLfNj+rkVw+3EFSdQ3p8Q9sxdi7ay+t2v1D/fktpz8VH1u
+	 lewXSj3We3ePnp3nq4azmR92i0eAAcKJBTKVTV1ih9lLafzqcXm8hiv3a2b5PATdVgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798711453;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=qUbSrp2zS0YaIoqX9WaNuo33CfdXVmw20lMwwZLZzfc=;
-	b=YsFw47JqXTPz0afWFVQ8n8grz+Yfmh9+JXsptr7i403uBJQeb9blf9iRY/+9WKMccUF3
-	 K1HAmeAC42k65llcBUfSyhrpXxbPojxywVNRVBYJUOOwcOUuEcRkmS98fSVS1HG96YnXd
-	 HHpbB4VlRH33qzI1+ireKfq4/eeheFzPBbudEY6YD0IR4n2M/jOv6jGw8e4qHYaNqfmX5
-	 P/zXuLBPtGJ6mR9EkSot7/n+XoLi4f3jiVkwnI9EdygSHvJ4dZgeERfr1R1k/kg/Ym2VC
-	 52d9oeeE5QwD85jmgwS6iD41Degh6i6mZ4pgNOhxzQlpBdBJmxk8sSsUaUD0vY1MFyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798711454;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NSPr6v/WyZd3EhMNB3nLv1MOUwQFzmV/H70BsOIDdIM=;
+	b=GMp+3rXwZpyGMXKPxsWOkfS8l9aFpIQcYY5wC8R+JPPGYDsgtqffD9IE4enVUBroy4mk
+	 ee/Vs/lPkN8eYX37dRwO7SCHru4UftQzyADxE5ozT/UuZwuV9aMyGNSmLAd6JvWevxqyS
+	 vmFhrXnLkj4G2AQzOtZC4CSk75/xS8sI7nLiXgBNNlToDLjk5VSlQgJhiEr4Wg5WQY5xI
+	 hw1I/w1FLVkAChcxuabTQ4aTXgCslLk7NpjkO6mdaG0B82gbuDovdjcw9oNg+56xGVtHS
+	 1GJZHStoQYkf/WBODdSkWNbLZfnKf8wHYcifsayXbwuIDf67Al7OKuiawwfL9FdsNEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=IiQAe4Yz;
-	arc=none smtp.remote-ip=57.103.77.241
-Received: from outbound.st.icloud.com (st-2003g-snip4-11.eps.apple.com [57.103.77.241])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SwJZ5IR4;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3072D606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A09EA606A691
 	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 10:04:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3072D606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A09EA606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=IiQAe4Yz
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPS id 4A92A1800206;
-	Thu, 31 Dec 2026 10:04:11 +0000 (UTC)
-X-ICL-RepId: 01a2cb8e-9e7e-7b89-a1ab-941e864a8a02
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798711452; x=1830247452; bh=qUbSrp2zS0YaIoqX9WaNuo33CfdXVmw20lMwwZLZzfc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=IiQAe4YzxXtJZROiZQldPf+RfMCgFLU88TRXKNdlEjjJds1+b2rIY48eF+OJwdQq2d4L3bCYr08cX3PJxjmn7fHZ5xbZJhs/s2gfuPIZ6nDOO+2vRJPlPcRM1LjFw/GzYLTvh1X+iGcBQ4L+cod0AUeqZbapzEjgcC2CYn2lhEC6GEUxZDB/LqzX8JYkcb/fkMprwjYElUrpb16ug2TdXvO8tYz1wIyIY9407uZ4eh+4qTb9wHuR07P0MCQWggBWBqgmrdqX24qfhRl1hQPXlJ/NhWw2BNCKWKw0pIk5dIIaf4Nwx3gU5H1RvYRh3KmJAr0isRcrOr3PHyMl0nwFNw==
-Received: from localhost.localdomain (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPSA id 8333418002EF;
-	Thu, 31 Dec 2026 10:04:09 +0000 (UTC)
-From: Yating Zhou <tingsyscl@icloud.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Matthias Kaehlcke <mka@chromium.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Wei Xu <xuwei5@hisilicon.com>
-Cc: Michal Simek <michal.simek@amd.com>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	linux-usb@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Yating Zhou <tingsyscl@icloud.com>
-Subject: [PATCH 3/7] usb: misc: onboard_usb_dev: add Microchip USB5734 support
-Date: Thu, 31 Dec 2026 02:03:09 -0800
-Message-ID: <20261231100313.16933-4-tingsyscl@icloud.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261231100313.16933-1-tingsyscl@icloud.com>
-References: <20261231100313.16933-1-tingsyscl@icloud.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SwJZ5IR4
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c4d28f75d62so996682166b.0
+        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 02:04:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798711452; x=1799316252; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NSPr6v/WyZd3EhMNB3nLv1MOUwQFzmV/H70BsOIDdIM=;
+        b=SwJZ5IR4JnU+Ty8Hh1EHoahlKCkzN6PHG1esKrpzGJW7TK61wTqGxirDSe3+CQlvxP
+         Mln1pq7lI0dllxqRtrrDAPBcNP/F6Kw4DSP/H7RKBtnrquh0m3A8bbKMIG98RhfYp2Fp
+         8REFBvNsVBJW8hCkcqWcj7mAOJShAAJNiQ+TYgLhUctk/OJm2W/XaetRiS4ttUAfKYZ9
+         XPNJvnHcW1mjyWu3xUTmUhgNzKcrCtHdevF4qtV+M25FweGfDFSLgAYFuzOD9OwGxyr9
+         bvXCX5A2EtIERIud9qDSqY5/MfCuoJ310Q8fJvQuK+LGtIqBhoyuTh+z3w/yyslnyGRw
+         qxsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798711452; x=1799316252;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NSPr6v/WyZd3EhMNB3nLv1MOUwQFzmV/H70BsOIDdIM=;
+        b=FNOMVrmKolOL92B3Q3BI5mhMpnQgGCXRHdnEBufat+nqhp5euESQoXW8BEaRvmzgAA
+         6kyiSk18cXvy69ZFHOQH2MEPzMHe6A5KxNq0tHKp5rZe32fZoMZ9WwerZYu4ZvCU/zdU
+         gAfaFrt5lQg+2X7vY1EP2j4VcpXTrF17BI/A3ZWU7wGEvo78sJT1t31eh7jtf+awvpuk
+         Jxcn3Sd5b9umUpi4y2AKXLmWNWenrdaJJOtW3nVAUKw18fErLk3Mtif39A4Kny0nefTt
+         +k67SNH9K9xrrI+0A7aaKtZHW9kXU7zQ5bevWsndBuQTwVon3RUcvyCD4olnxqKHfpUl
+         Z31w==
+X-Forwarded-Encrypted: i=1; AL+hErE42xseCJOQXlOe9lHKzzoDWio9xG5/GqNaMeMf40i1G3FRT+zsJga34iOMsGemKfbSg7Wo0RLdKNL8@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7vx+qr5jDpd5xOfG4bV8W7BcRY0BOaxiyAZ8hHEymFzoT+GXF
+	mLurTo47RUugTl7ewzpiTUN8ST1Y9bn+jDCbN7K2pFlIPEU7FME6mU0f
+X-Gm-Gg: AZFdTZe3LIXlTI1LLe+1HxMdxNkRn9lnaWynBtMMaEc2n+UB5MwkBeFb4kkRxX9ZEKo
+	2gqt25Jb27rfMSte681kLKrPO+qZDvD/4IRFi7JML7buBz/Deu+jN5r51aiH/uyORvFMC2kdmaC
+	/7mQmeZwgCB6zcdilPN0aqKmF4bX9lSCqXCwp+/Oik7Nsr+S+J1Dj6hGj5BQLfimu4tNiNWHsWJ
+	+TrD4mbZQ8EZ2r94b166UfdjCbEWzvbg/QN3gmoP4OdLEGoDfPR1LYjT04p7BTStHED4Y7N8+yp
+	HVDdHoyDOwjw27Q2Mjdw/pscaOQIePGBGIJwob4hRZwFYPSWv1Mo+/0/2nYMb7xu+Pc7SodLjkd
+	8pdAI7eC1tAyBsxHQ1AzrYP2t+bN11U/76+sc0CdLjzCfV7FtH0F82iW5yov8crLzKKtp0KgbFs
+	4Y/k/b9KpGcFDuhu9GaS/y+SLHIV7SFT6Z9f1+ddK09O0L8SmOdGuAu0WEnKIWUpuu1QiJx+UvO
+	crRaa9/aoUsblbxQdMVSPgn/D6bI1xF53O4Fgt4vwTcA06+WF6kLUVL4UI3GOdwQog6e1tz9QlR
+	cTgrHYr/6Pw71oXb+WYAHHxJ/ygaqqex1nCBaewzlgZPZsj3a5gEsW0=
+X-Received: by 2002:a05:6938:e08b:20b0:c5a:7e4f:8d7d with SMTP id a640c23a62f3a-c5a7e4f8e8amr293902566b.3.1798711451823;
+        Thu, 31 Dec 2026 02:04:11 -0800 (PST)
+Received: from [192.168.0.68] ([79.133.247.80])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f57c5sm1038501166b.47.2026.12.31.02.04.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 02:04:11 -0800 (PST)
+Message-ID: <91ab3261-d3f7-47c5-ad64-fba09b3e0348@gmail.com>
+Date: Thu, 31 Dec 2026 12:04:10 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,90 +90,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: qcom: sm7125-samsung-a52q: Reserve hypervisor
+ memory
+To: =?UTF-8?Q?Miroslav_Mr=C3=A1z?= <mraz.miro@seznam.cz>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20261231014816.267301-1-mraz.miro@seznam.cz>
+From: Erikas Bitovtas <erikas99876@gmail.com>
+Content-Language: en-US
+In-Reply-To: <20261231014816.267301-1-mraz.miro@seznam.cz>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX2YlQvPGd1vYm
- VXVBPFMhMJSoPa3/dNQ2WxS8TQqdRvjQUPts+dEWXcMzHJE0iUETqMZp4sFmwcVMnuz8RhG3vnl
- hnFwWPRdZF5R3eFFdCZoUj9Be3SfmA4Cw6kL0izMZ3XdNQocmmPocmopmw1k7+NVM7urAQSNsHr
- BQwImYuqQoLL2efFwFZ0h1olQLnxDrEYF7X2Xq4FishNM2QibsLGbe7qSjb9vcrttkDmM/6NLJm
- LyN4K3hQXBU92YitVqhYDf8lb1l3XF6IowK+nDVq4E3tM4CxcO70Pqdr4MPMn248ntmNhK8chzJ
- aIxh8Gyu69YltHGaqWChLfrBjoOa7hSJeARhZavHk2X5LCGpYkIgvH3j2U64yk=
-X-Proofpoint-GUID: prUOPE1A6LLOeB7DJZhoHdbzPYrq3C1d
-X-Authority-Info-Out: v=2.4 cv=UfrE26SN c=1 sm=1 tr=0 ts=6b36289b
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=0u88_lx4zrEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=HxOO8S7qDNDRVQTpMkN7:22
- a=xMDwETJtoVPTnyRVXtnQ:22 a=v3ZZPjhaAAAA:8 a=2m4CjBSkJvaieI3prE0A:9
-X-Proofpoint-ORIG-GUID: prUOPE1A6LLOeB7DJZhoHdbzPYrq3C1d
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX+TRPNjyGiDUH
- 7B/WE/9uD+lzDjqqrQV6gOjixFTuD8SDUwycAcPhPWTpnrAkYcO9oRyBqFrLupAYeyQJFJ09IpE
- n2B79Yef6FUM96CqVh52yIsWbcvL00k=
-X-JNJ: AAAAAAABWZUHH2rpcaOfRKqvw3StJYWJ8R/nnwzfikrzyyIw0ZJpAa6XOrKFoeYfUST1yG
- KKZ4bqR1PzsBMFbsRMHwewlu+AFnnuLystQmROUZPK0cE1YLaBNXE0yWbb9RJrQDnLMru/
- OYHb0tZkRs91nYvuYdsT++Mgh1W8ioKppvTIW/1UJULpASa+U44Y3+i+4td8SVFqEgZI5V
- UJatIV4noDDdRcwTn9JNK+NLHfwYahwIE5IENDq1o5X7+7WEvCdrad/1A/3MJgDnMegDCX
- AQYrHiZFH56lVKe92jLVxMXvuZh3M97c/dUg2Br5D9AgKNLReVk8cVjjTvrgLEB4qxStpt
- K+uBRksSIq7tR8TLfXjhyycjwQPfI9SFV0dNQv4lbLPWTUaeYOkL6s7QruTs5U4rNO4bxf
- iJW+bRvRrXe1z3EFRJEsk3HWpd1twI0m92Uy5prG78nbs9R2E7c/Tbth/SnGhk7eX5gyi+
- C9pre38I0u3U3oXZlkG99Q3mO/oL9ZLNqKCXUdCmP+xxcoTHe3ZSRzP4RaHIq8iMZrk07W
- niGv04dDXDsIjCW9HXIKwY4PicSCQGWpjBb6MiICBxOT+f6/YwyoNHNC0Ld+A3uYDUQfIn
- Jy87E+uG5tkgb/V3HFatbxsjJ+OhnOm+CFymipb+vDfufSOswriFc5+GZo+8p7eG1Ctcb+
- cmzJXS5zbuLK6cYgjgOULk4ZLEXTYeZap2iAt3vaXeTQs7hV40H5Ix3XRqGgIVufzFseBI
- CZ6huipDIOhpPMKZd+pvtdf05szpy+gXWd7Vm3dGxOMqeOyDS3akIEBuIi+RV7f1jG1wTK
- yU6B1O7W/2LFDfKxf5tS+Jc48ahuPoP+Zdi34MahpDD7kXp0yUrZagsjTDxHXpKsN+kk/8
- oj03Vt+U/x/La4ghZC8wg8gQQS6v2cmLtbGTUub/OojkVs1urb7ijVyybj/cCKWZromFJL
- EA==
 
-Add OF and USB device IDs for the Microchip USB5734 4-port USB 3.0/2.0
-hub (0424:2734 and 0424:5734), used as an onboard hub on boards such as
-HiKey960.
 
-Signed-off-by: Yating Zhou <tingsyscl@icloud.com>
----
- drivers/usb/misc/onboard_usb_dev.c |  2 ++
- drivers/usb/misc/onboard_usb_dev.h | 10 ++++++++++
- 2 files changed, 12 insertions(+)
 
-diff --git a/drivers/usb/misc/onboard_usb_dev.c b/drivers/usb/misc/onboard_usb_dev.c
-index b43d9d41d..c061d418e 100644
---- a/drivers/usb/misc/onboard_usb_dev.c
-+++ b/drivers/usb/misc/onboard_usb_dev.c
-@@ -670,6 +670,8 @@ static const struct usb_device_id onboard_dev_id_table[] = {
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2422) }, /* USB2422 USB 2.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2514) }, /* USB2514B USB 2.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2517) }, /* USB2517 USB 2.0 HUB */
-+	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2734) }, /* USB5734 USB 2.0 HUB */
-+	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x5734) }, /* USB5734 USB 3.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2744) }, /* USB5744 USB 2.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x5744) }, /* USB5744 USB 3.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_PARADE, 0x5511) }, /* PS5511 USB 3.2 */
-diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onboard_usb_dev.h
-index e425a94e1..86afc047c 100644
---- a/drivers/usb/misc/onboard_usb_dev.h
-+++ b/drivers/usb/misc/onboard_usb_dev.h
-@@ -30,6 +30,14 @@ static const struct onboard_dev_pdata microchip_usb2514_data = {
- 	.is_hub = true,
- };
- 
-+static const struct onboard_dev_pdata microchip_usb5734_data = {
-+	.reset_us = 5,
-+	.power_on_delay_us = 10000,
-+	.num_supplies = 2,
-+	.supply_names = { "vdd", "vdd2" },
-+	.is_hub = true,
-+};
-+
- static const struct onboard_dev_pdata microchip_usb5744_data = {
- 	.reset_us = 0,
- 	.power_on_delay_us = 10000,
-@@ -140,6 +148,8 @@ static const struct of_device_id onboard_dev_match[] = {
- 	{ .compatible = "usb424,2422", .data = &microchip_usb424_data, },
- 	{ .compatible = "usb424,2514", .data = &microchip_usb2514_data, },
- 	{ .compatible = "usb424,2517", .data = &microchip_usb424_data, },
-+	{ .compatible = "usb424,2734", .data = &microchip_usb5734_data, },
-+	{ .compatible = "usb424,5734", .data = &microchip_usb5734_data, },
- 	{ .compatible = "usb424,2744", .data = &microchip_usb5744_data, },
- 	{ .compatible = "usb424,5744", .data = &microchip_usb5744_data, },
- 	{ .compatible = "usb451,8025", .data = &ti_tusb8020b_data, },
--- 
-2.47.3
+On 12/31/26 03:48, Miroslav Mráz wrote:
 
+> Tested on v7.3-rc5 with our own A52 device tree, on the upstream one only
+> compile tested. The A72 probably needs this too, I have none to test.
+> 
+I can confirm this is happening on Samsung Galaxy A72 as well. I have a
+patch for it in our sm7125-mainline fork:
+https://github.com/sm7125-mainline/linux/commit/991a66fa5b356c84e35dfe19ae9fdc099678fa23
+I was going to submit it after the merge window, but oh well.
+>  arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+> index ecba5be81..e97cf037f 100644
+> --- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+> +++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+> @@ -15,6 +15,14 @@ / {
+>  	qcom,board-id = <0x22 0x6>;
+>  };
+>  
+> +&reserved_memory {
+> +	/* Owned by the Samsung hypervisor, executing from it hangs the CPU */
+> +	memory@b0200000 {
+> +		reg = <0x0 0xb0200000 0x0 0x1600000>;
+> +		no-map;
+> +	};
+> +};
+> +
+Could you move this to sm7125-samsung-common.dtsi instead, and then
+reserve more memory (0x2000000)? That should fix it on A72.
+Also, since you're fixing a bug, you should Cc: stable@vger.kernel.org.
+
+Erikas
