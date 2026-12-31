@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798743237;
-	b=2AxQ+jQRYN2CEcUDXXjLgiVWN6B+HU8q9Vi2FLZ3VzlBo3zWiMnB4i6kAPZ8RRrUevH2
-	 gUFwmkNh2zex+scuJLtnNirCGJzj/5rgd7DLW4ExWTpD8wauKF+k8vaiFYGORVtZdhdo9
-	 lk4gCCKrMe6u4C57rwFgrBRRO74hTkmH+Nfd7QUxBIu6/rcKpM32xJvuvtbr0gp4APVxE
-	 +hO1VbSxbCdF6uIz6p5CodKE/5lkJqpamzMK8rUurFdpj5A8wU33pWfxYkJ49kgsRkfQY
-	 MPgR2edbNxsp3ETGJMmJJ+Gp0H11V3wVBXT9VqW4a9iax7pmPt15A/yeGVUjiwASyrQ==
+	t=1798743625;
+	b=g77SkB8AsDLLnp1PRSoIlvisqvO12siklR2SHVJm0j7KtKR2a7jEo33ZeJVZuQFSkVtf
+	 VYgJyOuPw7jRVCIG79M9IbzjyFwWyLedBR6gqrGrBAiMC3gOTf5BdeJHzMKyKpyNpNHPa
+	 Kz1/1RDojdKXySI2UYEfSSduUgZEJOzE8uA1rv6+5GivTyIAyYvyLCIlEAsJIlL2tSPVp
+	 n6j3IPlD6RYbnt2oOEXmCm0t2r/f5CVMDyDn40M+TAa0TEn6e94uwca9j7q2y74rk1h6v
+	 AI3pTMlxG2mhI9VXVkqKO2P5GXtDQkYdgwXrN84e5HMPgF3GXaQVaeLR4gjbcrFEjzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798743237;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tZVEWSjyD1JMiJcl4ZOXmuo/dTdK2K5Ot7mFj9C8TRU=;
-	b=xb+CHMhg1IbAtwou3DqbmoyQ3OxrMFU23E1DS87TyNj3qc04AaIKIkFNKoq4NM+cy3/2
-	 lG7etBxTv7d/eevfz5fLIAKuZdgz2QMxPQs3yChH27yIcN5U+P1fXdf2cNz+so9oFygzS
-	 MAxApx2m9YvrgWb6UZVC0mYbfjZ56KMJcm9RCZpgCl+LyBeTKk5T+hPOzf9ftBkk9z5eg
-	 AY8s8cdyN/FpwebP+SDux8lO+3tLtkEc8KV3omiIIYa8AwcRx3iuV9igtB9GJ6tCVsLRh
-	 9rLNFqLAS03Q0dTeCuMPHHzkx8hWUIGjghX15lFvpqTwGDmM3nf8A9CkjWPaoxi7vDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743625;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QOjg/xM/y636RyIevPtZz3n8mgotrJf1IsbW2EdP+OM=;
+	b=mMVl1b2fUrCux5lPnT0awEsipIw2qASYaDSdDMlTRQo808zIYsvzsl89sgbXQI1rIw9e
+	 xu6ej1nNZGmWJGMbK3Ztlt4W9Zg9ZRnrCCctjkYNgKu3Z4x1GCmsr3qbuzZZhDWYpGV9Q
+	 Qtk1QAkSfujNLbjLA14Cj0gBKmZFaQPgsusO1EX0FbZEd8YQ9O7y86lrdjfTXVfy8Er7O
+	 Ecx6cyL22CDQ3e/MYyJwNTdzXzRUrIOrJFX02veqYqCW2SO1amrqXkU4TRVWGMn/wAZuo
+	 dLybs8BA5pm3SFC9ZWpTZYrynNCkcH4Pov11S9tP2YvK4H2mM4oPOmHomB/kC3jYwjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuO0E6nz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgnyfEx0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8684A606A31F;
-	Thu, 31 Dec 2026 18:53:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06892606A31F;
+	Thu, 31 Dec 2026 19:00:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuO0E6nz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFB2B1F000CA;
-	Thu, 31 Dec 2026 18:53:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgnyfEx0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26BE61F000CA;
+	Thu, 31 Dec 2026 19:00:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798743237;
-	bh=tZVEWSjyD1JMiJcl4ZOXmuo/dTdK2K5Ot7mFj9C8TRU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TuO0E6nzZ5PcKANdrmg/c0zDefyPtp/OHeY1B0BCN1TK+KGL8TDFBEz1neA6gt3+J
-	 1GzJMnPMubb+5MDcl4SVGdenIATPqIV2iUBgflSJL04sc/1xufHmxXtmYXD8VfWCM6
-	 7AF/qgjf0gynUEbPDa7A6gTj9UibJBThf5hgZbW+3MO+mb60ws76GZB9T6Ofd0PNVo
-	 ppc6BUEje5gHuzWbFKUTcur4vETHpmlYCQCNyyGqTC5lb99SnDH+51yXP287sZ0g0n
-	 U10gxI6u2OcfJKX5Vuv/Wz8KkQHX7S3nu9wMIXdzV+jIeVyYjrZQd4/JuDNOlkv4q9
-	 ku13H1NOOEYXg==
-Message-ID: <sashiko-outbox-294161@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] of: kexec: remove stale kho properties even
- without kho support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pasha Tatashin" <tatashin@kernel.org>, akpm@linux-foundation.org, baoquan.he@linux.dev, pratyush@kernel.org, robh@kernel.org, rppt@kernel.org, saravanak@kernel.org
-Cc: devicetree@vger.kernel.org, graf@amazon.com, kexec@lists.infradead.org, linux-mm@kvack.org, liveupdate@lists.linux.dev, conor+dt@kernel.org
-In-Reply-To: <20261230185325.3308678-4-tatashin@kernel.org>
-References: <20261230185325.3308678-1-tatashin@kernel.org>
- <20261230185325.3308678-4-tatashin@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798743624;
+	bh=QOjg/xM/y636RyIevPtZz3n8mgotrJf1IsbW2EdP+OM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=DgnyfEx01NUjLJXdi6kTOzC0sG1kfaDFxpbMJmJOpT4/XRU5mPIz0bSwrQwgbDg8q
+	 FiFxQH5S7s9uswNAzXq57Utw3Lsj/soGUGsHzv3XyN+9SDmdsQAGmaGLoHnT83xzqf
+	 9T27V7Ijor5lPFEE0mTUg0xbnA82IRrLgV5lh2+8zsebNveshuhHvH4GikQmqXfu/5
+	 ahWnzC8gYTXeV/ToqfTg53cHrujXoMmlYpIOXpChRL6uU1urLx1NN7CtcxUI09NhgM
+	 usi9OcUokPmPdtnPSiF+sCtBWF2jcGgsvEpcqwAeJND+I3kv0yXzc3rZVvH/jYa+gv
+	 y2ERDUQoPvx2g==
+Date: Thu, 31 Dec 2026 11:00:23 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Conley Lee <conleylee@foxmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ devicetree@vger.kernel.org, Corentin Labbe <clabbe.montjoie@gmail.com>
+Subject: Re: [PATCH] net: sun4i-emac: add TX DMA support
+Message-ID: <20261231110023.06772667@kernel.org>
+In-Reply-To: <tencent_32965FD37C812A1B82C7C4BB70816129C706@qq.com>
+References: <tencent_32965FD37C812A1B82C7C4BB70816129C706@qq.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,39 +64,14 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 18:53:56 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] of: kexec: missing Fixes trailer for commit 274cdcb1c004 in
-  kho_add_chosen()
---
+On Tue, 29 Dec 2026 18:32:07 +0800 Conley Lee wrote:
+> Add TX DMA support to the Allwinner sun4i EMAC driver and enable the
+> RX/TX dedicated DMA channels in the sun4i-a10 device tree.
 
-commit 0fdd47877b669da6baf8a87443b007132fbd77d5
-Author: Pasha Tatashin <tatashin@kernel.org>
-
-> of: kexec: remove stale kho properties even without kho support
->
-> A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
-> properties in /chosen and can reuse the memory they describe. On the
-> next kexec it copies its boot FDT, but the code that removes those
-> properties is compiled out. A third kernel with kho enabled can then
-> try to revive state at addresses that no longer belong to the handover.
->
-> Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
-> new properties only when the current kernel supplies a handover.
->
-> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> Reviewed-by: Chris Down <chris@chrisdown.name>
-> Tested-by: Chris Down <chris@chrisdown.name>
-
-[Severity: Low]
-This looks like a bug fix for kho_add_chosen(), which was introduced with
-the #ifdef CONFIG_KEXEC_HANDOVER guard around the fdt_delprop() calls.
-Should this include:
-
-  Fixes: 274cdcb1c004 ("arm64: add KHO support")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230185325.3308=
-678-1-tatashin@kernel.org?part=3D3
+net-next is closed. And this submission needs to be chopped up into 
+multiple patches. Please do that and try again in ~a week.
+-- 
+pw-bot: defer
