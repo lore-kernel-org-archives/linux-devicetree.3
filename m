@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798736111;
-	b=rkJxEi2ijwoQwlzWjd153/XZvHvDfq+UDzj6aCbxgOUoRLJ/sKptyIbQxmxFDPO5XXeK
-	 gaWjfqbvdkQmOVEGDArjN7NB4z/6zde5d4n2xHH/TyjIilOD8c4jzkQ/ra2ZzfsxMgpTi
-	 dWOAorUiFVNPLYKMHbJZ542hiY92meEq4NdOpWGTEUgumMO4GL+H1Zw8n3w9Ju4xYnVln
-	 z+JzKNCcCvEpTGNHnNm2N9lvIbP5fRSaKisBC0m0GxmG8eft4IMfhB2ipkjLogeJWSRaR
-	 IS9e2D2lwnm7E+Z94pOJo0ujvQdGEPuEszvdFZzY8ByZj52d4zDhq9EX2duooe4E+9g==
+	t=1798736506;
+	b=o5PSr6AqrXm68CdwKPCZhzKB5paL5dBGnbONR1PbZMkbwfbuGrucedtR7CPe+hZ8GV+Z
+	 hYlO69E3wW8nbumRRUxwBG+LeVg6gXPJnMPn6RXFJr01xJ5pkQ2mRDapsOFDvO5JeyDyE
+	 /xJQS/CuoH5WJknHnHmFj2ppOnqmkbAEckfjg337pb75Ijpq1UhdbDBsKfJUbBQuT/iNm
+	 y7j/PeKO2yLdLCQbaL7ykni4hlsYOtrYjNnkIIFAbN13rbltzmLslrkHEFMY8wmqSQtIL
+	 ++W35ByNlCPK318ZXjCB8DzdpQjL0r2Ku+A/8ZlsTkGjfyh87gtXSzZRt1HWKwRALqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798736111;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Mf5EnEoEt4DZboBOxyKVswHsYCqrUzsOmOeMVCj0Bs8=;
-	b=dmxT4SPRx6LZO5o0XMa2mEVXHnTjEvuASCxEb5Pw4GGZ6M7czyy8aRUQZcYq0nB+jz36
-	 x/c9tJST8QmFnrgq3i7w9066/Wz75Bc1QCZZqKZwvn62uPYed2mWkVNwOlm0viEB3kdE4
-	 AHiFkcPjImFWAt6JMRpXh3vl2t3kDwbrRXGv5HFYdnhZrm8AdRpjiPxX5m4TItYN1ahbd
-	 gy+mk49sd7R8wdk8nEov3WyPodpU7JqC4lsX+NoVQR3/66eDd/K2dmSTiCgFxsj1iRQRY
-	 OJSPleHqgnkT5LMgZXWQz1ZvL9htP0Y5lZcDe9Yt9O4DX72cHCu2LoFwEbkUUX46W8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798736506;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qXdsym4+7dZyWyBykUK8u3mwBJdZbyCOpgf3dZ9F11E=;
+	b=DX5eYa2gmToNZtia2DgKuTL+bjYWbvYlKbr3NH7w7gi7UwZ7iAg0TiMLwQDDvv+LBgD9
+	 rbwQ7Wko9O7AFqmuD4pAraUIC7GiSMVaruoDYweKuGux4NYsLJ2hW+OJCsKp5844w1VPb
+	 0bkusV6GX1XV0JdD8O74E3Dc/OOjdb9LFL8tW6SPgpin9n1ZS17d6tqRfSeyewrpWznM9
+	 YbsoejQl9rhYKD0re5Dkwp6bxyetR2mxdxSRocQ0k96KKl6STd528GSIKoUwE+IC2BRwc
+	 C1dKSt/1Kpjy1nx19Cx+cwDJ3TOotXQ+8L+q+kKx8n09OIN3lVzqOS0R1SE8WO6RMTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFzGxLUw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgGrTCEY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E46606A31F
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 16:55:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B92B2606A31F;
+	Thu, 31 Dec 2026 17:01:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFzGxLUw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40EE41F000C4;
-	Thu, 31 Dec 2026 16:55:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgGrTCEY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 597A51F000C4;
+	Thu, 31 Dec 2026 17:01:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798736110;
-	bh=Mf5EnEoEt4DZboBOxyKVswHsYCqrUzsOmOeMVCj0Bs8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EFzGxLUwRms3AmYwM7pAZ8PUHHrX5OdM9yk9w8ld/OIAft5m+sFtFhPRgZws5/Mhi
-	 /I6ZFYLqOnsvhf/1xvuY2maYhny4BPLBD+9d/qMtQDO7ZHo3V1OO16B32XNd27DY3d
-	 sZXyllAm1pZnrTatT8e6c9GbNQnO+wDsl1N0po4nmwunqHQ6GqXTJZR9lBkAKNFrqB
-	 4jUimLmB0B0k3XJB1LIquQw6ulrwKQ5n+mYmkQ89isuPRLYlEayhV+/x2V1WVHecUo
-	 voSAx/U1XCuLAtyveUXMqisRdj6jpqtkyHHAFrDe5WyqVwcQVLfvH4YlhBA06P4/0C
-	 784tTVrchl5Qg==
-Message-ID: <sashiko-outbox-294104@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] media: i2c: Add OmniVision OV12A10 image sensor
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Franco Biasin" <franconbiasin@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261231163418.609454-3-franconbiasin@gmail.com>
-References: <20261231163418.609454-1-franconbiasin@gmail.com>
- <20261231163418.609454-3-franconbiasin@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798736506;
+	bh=qXdsym4+7dZyWyBykUK8u3mwBJdZbyCOpgf3dZ9F11E=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=QgGrTCEY1OfR0XwLzSPQRsNEXjqb8PWeZFm3D8UEawGsvQdbAGltTbqrk6YZu3qc4
+	 y0kSVlGeappfhT+Cfe0R+meOsBFd9RoX+27pHjYBz62sCxR9wbZUJM174eT0CtRN+W
+	 ALMD6NSbHrsho3wdDt9SnKHyrIj4AiEsgJFfvk7m8HZPJKMMbUFaVbJatzjt5hMKBo
+	 7Nx5dJGbSQP7iJY4A5BvgTS3V0+d4UrfPr8lZrKngGlL7x+enhYmmfPnO+G13VCsYU
+	 2Kw8DVSTbb5K4B9+HLPGkCoksLJR8LKbIM6dleZO42KC2NGQsZ2LkBm2meETFliq38
+	 I14AWFQr5hSig==
+Date: Thu, 31 Dec 2026 17:01:36 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Jun Yan <jerrysteve1101@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 04/12] iio: accel: bmi088: add data-ready trigger
+ support
+Message-ID: <20261231170136.662abe0a@jic23-hlaptop>
+In-Reply-To: <20261230082334.1664618-5-jerrysteve1101@gmail.com>
+References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
+	<20261230082334.1664618-5-jerrysteve1101@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,124 +64,289 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 16:55:09 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] media: ov12a10: transient exposure clamp in ov12a10_set_fmt()
-- [Medium] media: ov12a10: system sleep PM ops via
-  DEFINE_RUNTIME_DEV_PM_OPS
---
+On Wed, 30 Dec 2026 16:23:25 +0800
+Jun Yan <jerrysteve1101@gmail.com> wrote:
 
-commit 44e0329dbfe1f86d691f2607af5d8e96d88c6ad1
-Author: Franco Biasin <franconbiasin@gmail.com>
+> The BMI088 accelerometer driver only supported direct sysfs reads,
+> which prevents using the sensor with a triggered IIO buffer.  Add a
+> data-ready trigger and a triggered buffer so samples can be captured at
+> the sensor output data rate.
+> 
+> The data-ready interrupt is mapped to INT1 and the pin is configured as
+> an active-high push-pull output.
+> 
+> Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+Hi Jun,
 
-media: i2c: Add OmniVision OV12A10 image sensor driver
+This is looking like fairly dated code. Are you working against an old
+tree and forward porting to upstream?  Please check you are following
+latest upstream conventions and interfaces.
 
-This commit adds a V4L2 subdevice driver for the OmniVision OV12A10 12MP
-MIPI CSI-2 image sensor, supporting five 10-bit Bayer modes, exposure,
-gain, blanking and test pattern controls, CCI register access, and runtime
-PM.
+Various comments inline.
 
-> diff --git a/drivers/media/i2c/ov12a10.c b/drivers/media/i2c/ov12a10.c
-> new file mode 100644
-> index 0000000000000..11213825f25d4
-> --- /dev/null
-> +++ b/drivers/media/i2c/ov12a10.c
+Thanks,
 
-[ ... ]
+Jonathan
 
-> +static int ov12a10_set_ctrl_limits(struct ov12a10 *ov, const struct ov12=
-a10_mode *mode)
+> ---
+>  drivers/iio/accel/bmi088-accel-core.c | 174 +++++++++++++++++++++++++-
+>  1 file changed, 173 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/iio/accel/bmi088-accel-core.c b/drivers/iio/accel/bmi088-accel-core.c
+> index 995eaba4784a..ea4c4acc5eed 100644
+> --- a/drivers/iio/accel/bmi088-accel-core.c
+> +++ b/drivers/iio/accel/bmi088-accel-core.c
+> @@ -11,7 +11,11 @@
+>  #include <linux/bitfield.h>
+>  #include <linux/delay.h>
+>  #include <linux/iio/iio.h>
+> +#include <linux/iio/buffer.h>
+>  #include <linux/iio/sysfs.h>
+> +#include <linux/iio/trigger.h>
+> +#include <linux/iio/trigger_consumer.h>
+> +#include <linux/iio/triggered_buffer.h>
+>  #include <linux/interrupt.h>
+>  #include <linux/module.h>
+>  #include <linux/pm.h>
+> @@ -126,6 +130,12 @@ struct bmi088_accel_data {
+>  	struct regmap *regmap;
+>  	const struct bmi088_accel_chip_info *chip_info;
+>  	u8 buffer[2] __aligned(IIO_DMA_MINALIGN); /* shared DMA safe buffer */
+> +	struct {
+> +		__le16 chans[3];
+> +		aligned_s64 timestamp;
+> +	} scan;
+> +	struct iio_trigger *dready_trig;
+> +	bool dready_trigger_on;
+
+Look at the line above what you just added and make sure you understand
+what the __aligned(IIO_DMA_MINALIGN) is there todo.
+This breaks that.  You might never see the problem on a particular platform
+but it leads to really odd data corruption on platforms where it does
+matter.
+
+>  };
+>  
+>  static const struct regmap_range bmi088_volatile_ranges[] = {
+> @@ -443,6 +453,12 @@ static int bmi088_accel_write_raw(struct iio_dev *indio_dev,
+>  	.info_mask_shared_by_type_available = BIT(IIO_CHAN_INFO_SAMP_FREQ) | \
+>  				BIT(IIO_CHAN_INFO_SCALE), \
+>  	.scan_index = AXIS_##_axis, \
+> +	.scan_type = { \
+> +		.sign = 's', \
+> +		.realbits = 16, \
+> +		.storagebits = 16, \
+> +		.endianness = IIO_LE, \
+> +	}, \
+>  }
+>  
+>  static const struct iio_chan_spec bmi088_accel_channels[] = {
+> @@ -494,6 +510,133 @@ static const unsigned long bmi088_accel_scan_masks[] = {
+>  	0
+>  };
+>  
+> +static int bmi088_accel_set_new_data_irq(struct bmi088_accel_data *data,
+> +					 bool status)
 > +{
-> +	u32 hblank =3D OV12A10_HTS - mode->width;
-> +	u32 exp_max;
-> +	int ret;
-> +
-> +	ret =3D __v4l2_ctrl_modify_range(ov->hblank, hblank, hblank, 1, hblank);
-> +	if (ret)
-> +		return ret;
-> +	ret =3D __v4l2_ctrl_modify_range(ov->vblank, mode->vts_min - mode->heig=
-ht,
-> +				       OV12A10_VTS_MAX - mode->height, 1,
-> +				       mode->vts - mode->height);
-> +	if (ret)
-> +		return ret;
-> +
-> +	exp_max =3D mode->height + ov->vblank->cur.val - OV12A10_EXPOSURE_MARGI=
-N;
-> +	return __v4l2_ctrl_modify_range(ov->exposure, OV12A10_EXPOSURE_MIN,
-> +					exp_max, 1, exp_max);
+> +	return regmap_update_bits(data->regmap, BMI088_ACCEL_REG_INT_MAP_DATA,
+> +				  BMI088_ACCEL_INT_MAP_DATA_BIT_INT1_DRDY,
+> +				  status ?
+> +				  BMI088_ACCEL_INT_MAP_DATA_BIT_INT1_DRDY : 0);
+
+regmap_assign_bits()
+
+though if following suggestion below, I'd just use regmap_set_bits() and regmap_clear_bits()
+in the two separate paths that will result.
+
 > +}
 
-[ ... ]
+> +
+> +static int bmi088_accel_data_rdy_trigger_set_state(struct iio_trigger *trig,
+> +						   bool state)
+> +{
+> +	struct iio_dev *indio_dev = iio_trigger_get_drvdata(trig);
+> +	struct bmi088_accel_data *data = iio_priv(indio_dev);
+> +	struct device *dev = regmap_get_device(data->regmap);
+> +	int ret;
+> +
+> +	if (state) {
 
-> +	/*
-> +	 * The limits are set even if vblank keeps its value, as s_ctrl() does
-> +	 * not run then and the exposure range must follow the new height.
-> +	 */
-> +	ret =3D ov12a10_set_ctrl_limits(ov, mode);
-> +	if (!ret)
-> +		ret =3D __v4l2_ctrl_s_ctrl(ov->vblank, mode->vts - mode->height);
-> +	if (ret) {
-> +		/*
-> +		 * A register write failed. The control it was for kept its
-> +		 * value, which fits the old mode, so put the old format and
-> +		 * limits back.
-> +		 */
-> +		*format =3D old_format;
-> +		*crop =3D old_crop;
-> +		ov12a10_set_ctrl_limits(ov, ov12a10_find_mode(old_format.width,
-> +							      old_format.height));
+This suffers from normal problem of these set state that it mixes
+up too many things.  I'd just have a pair of helpers, one each
+for turning it on and off.  You'll repeat about 2 lines of code
+but loose a bunch of conditional stuff.
+
+> +		ret = pm_runtime_resume_and_get(dev);
+> +		if (ret)
+> +			return ret;
 > +	}
+> +
+> +	ret = bmi088_accel_set_new_data_irq(data, state);
+> +	if (ret) {
+> +		if (state) {
+> +			pm_runtime_mark_last_busy(dev);
 
-[Severity: Medium]
-Can calling ov12a10_set_ctrl_limits() before __v4l2_ctrl_s_ctrl(ov->vblank,
-...) transiently clamp and clobber ov->exposure?
+Look at an up to date tree. You'll find this pattern is no longer there...
 
-__v4l2_ctrl_modify_range() preserves ov->vblank->cur.val whenever the
-previous mode's vblank still fits in the new range.  When switching from
-4096x3072 (vblank 274, exposure 3338) to 2048x1536 (vblank range 154..31223,
-default 1810), ov->vblank->cur.val stays at 274, so exp_max is computed as
-1536 + 274 - 8 =3D 1802 and ov->exposure is clamped down to 1802.
+> +			pm_runtime_put_autosuspend(dev);
+> +		}
+> +		return ret;
+> +	}
+> +
+> +	data->dready_trigger_on = state;
+> +
+> +	if (!state) {
+> +		pm_runtime_mark_last_busy(dev);
+> +		pm_runtime_put_autosuspend(dev);
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct iio_trigger_ops bmi088_accel_trigger_ops = {
+> +	.set_trigger_state = bmi088_accel_data_rdy_trigger_set_state,
+> +};
+> +
+> +static irqreturn_t bmi088_accel_data_rdy_trig_poll(int irq, void *private)
+> +{
+> +	struct iio_dev *indio_dev = private;
+> +	struct bmi088_accel_data *data = iio_priv(indio_dev);
+> +
+> +	if (data->dready_trigger_on)
+> +		iio_trigger_poll(data->dready_trig);
 
-The subsequent __v4l2_ctrl_s_ctrl(ov->vblank, 1810) then widens the exposure
-range back to 4..3338, leaving ov->exposure permanently clobbered at 1802
-even though 3338 is valid in both modes.  If that __v4l2_ctrl_s_ctrl() call
-fails, the rollback also leaves the clobbered exposure value behind.
+Why would we see an interrupt if the trigger isn't on? If it is race
+conditions on the edges then this won't help beyond narrowing those
+races.
 
-Updating the hblank and vblank ranges, setting ov->vblank via
-__v4l2_ctrl_s_ctrl() first, and then updating ov->exposure's range against
-the new vblank avoids the mismatch.
+> +
+> +	return IRQ_HANDLED;
+> +}
+> +
+> +static int bmi088_accel_trigger_probe(struct bmi088_accel_data *data,
+> +				      struct iio_dev *indio_dev, int irq)
+> +{
+> +	struct device *dev = regmap_get_device(data->regmap);
+> +	int ret;
+> +
+> +	ret = bmi088_accel_config_irq(data);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_request_irq(dev, irq,
+> +			       bmi088_accel_data_rdy_trig_poll,
+> +			       IRQF_TRIGGER_RISING,
 
-[ ... ]
+Why are you forcing it to be TRIGGER_RISING?
 
-> +static DEFINE_RUNTIME_DEV_PM_OPS(ov12a10_pm_ops, ov12a10_power_off, ov12=
-a10_power_on, NULL);
+> +			       "bmi088_accel_event",
+> +			       indio_dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	data->dready_trig = devm_iio_trigger_alloc(dev,
+> +						   "%s-dev%d",
+> +						   indio_dev->name,
+> +						   iio_device_id(indio_dev));
 
-[Severity: Medium]
-Should ov12a10_pm_ops use RUNTIME_PM_OPS() instead of
-DEFINE_RUNTIME_DEV_PM_OPS() to avoid installing system sleep callbacks?
+wrap to 80 chars, so multiple parameters per line.
 
-DEFINE_RUNTIME_DEV_PM_OPS() wires pm_runtime_force_suspend() and
-pm_runtime_force_resume() as system sleep handlers, whereas
-Documentation/driver-api/media/camera-sensor.rst states that bridge drivers
-coordinate stopping and restarting streaming across suspend/resume and
-camera sensor drivers should not implement system PM handlers.
+> +	if (!data->dready_trig)
+> +		return -ENOMEM;
+> +
+> +	data->dready_trig->dev.parent = dev;
+> +	data->dready_trig->ops = &bmi088_accel_trigger_ops;
+> +	iio_trigger_set_drvdata(data->dready_trig, indio_dev);
+> +	ret = iio_trigger_register(data->dready_trig);
+> +	if (ret)
+> +		return ret;
+> +
+> +	indio_dev->trig = iio_trigger_get(data->dready_trig);
+> +
 
-With bridges that do not stop streaming on suspend (such as qcom-camss),
-pm_runtime_force_suspend() powers off the streaming sensor and wipes its
-register state, while pm_runtime_force_resume() only runs
-ov12a10_power_on(), leaving the sensor in uninitialized standby with
-v4l2_subdev_is_streaming() still true.
+Check the current tree. How this is done has changed.  There are a few instances
+of this pattern left because the final conversion patch set is under review.
 
-With bridges that do call disable_streams() and enable_streams() in system
-PM callbacks, if the I2C sensor suspends before the bridge,
-pm_runtime_force_suspend() powers it off and disables runtime PM first, so
-disable_streams() writes over I2C to a powered-off sensor and
-enable_streams() on resume runs before pm_runtime_force_resume() with
-runtime PM disabled.
+> +	return 0;
+> +}
+> +
+>  static int bmi088_accel_chip_init(struct bmi088_accel_data *data, enum bmi_device_type type)
+>  {
+>  	struct device *dev = regmap_get_device(data->regmap);
+> @@ -579,14 +722,38 @@ int bmi088_accel_core_probe(struct device *dev, struct regmap *regmap,
+>  	pm_runtime_use_autosuspend(dev);
+>  	pm_runtime_put(dev);
+>  
+> +	if (irq > 0) {
+> +		ret = bmi088_accel_trigger_probe(data, indio_dev, irq);
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231163418.6094=
-54-1-franconbiasin@gmail.com?part=3D2
+Bunch of devm calls in here. Cleanup of those will run out of order with the cleanup of
+stuff before this point.  All fixed if you take everything over to devm.
+There are probably not bugs here but it wastes time reasoning about things that
+are avoided by ensuring simple remove that is reverse of probe ordering.
+
+> +		if (ret)
+> +			goto err_pm_cleanup;
+> +	}
+> +
+> +	ret = iio_triggered_buffer_setup(indio_dev,
+> +					 iio_pollfunc_store_time,
+> +					 bmi088_accel_trigger_handler,
+> +					 NULL);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to setup triggered buffer\n");
+return dev_err_probe() will be appropriate after making other suggested changes.
+
+> +		goto err_trigger_unregister;
+> +	}
+> +
+>  	ret = iio_device_register(indio_dev);
+>  	if (ret) {
+>  		dev_err(dev, "Unable to register iio device\n");
+> -		goto err_pm_cleanup;
+> +		goto err_buffer_cleanup;
+>  	}
+>  
+>  	return 0;
+>  
+> +err_buffer_cleanup:
+All this stuff goes away if you follow the devm cleanup suggestion that
+needs to preceded this and use devm calls in this new code.
+
+> +	iio_triggered_buffer_cleanup(indio_dev);
+> +err_trigger_unregister:
+> +	if (indio_dev->trig) {
+> +		iio_trigger_put(indio_dev->trig);
+> +		indio_dev->trig = NULL;
+
+Why set it to NULL?  Probably because you shouldn't be setting it in the first place.
+Take a look at the current upstream kernel tree. How this is done has changed this
+cycle.
+
+> +	}
+> +	if (data->dready_trig)
+> +		iio_trigger_unregister(data->dready_trig);
+>  err_pm_cleanup:
+>  	pm_runtime_dont_use_autosuspend(dev);
+>  	pm_runtime_disable(dev);
+> @@ -602,6 +769,11 @@ void bmi088_accel_core_remove(struct device *dev)
+>  
+>  	iio_device_unregister(indio_dev);
+>  
+> +	iio_triggered_buffer_cleanup(indio_dev);
+> +
+> +	if (data->dready_trig)
+> +		iio_trigger_unregister(data->dready_trig);
+
+Having made the devm changes I suggest in the previous this all get simpler.
+Don't add new stuff to remove() functions in IIO drivers. There is almost
+always a cleaner solution!
+
+> +
+>  	pm_runtime_disable(dev);
+>  	pm_runtime_set_suspended(dev);
+>  	bmi088_accel_power_down(data);
+
