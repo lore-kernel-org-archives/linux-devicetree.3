@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798719701;
-	b=t0/coOLO4aEE0HBQ9aEsWssoRJA9Lvda2iMNekoUKhbEZjdseqt+vLY5GsbriFEXh48k
-	 pDvlTViVKdNiux16c5BcMWd6U0HROCTXKpsLBAFsQjwSBs2x2J8ANJemiSJQQXizaUS8s
-	 X5RnTZ9v3Gwm4SGU4lzTM7mVCguwcPn+bt51Us2dzfzt40AZt6foQ+mYmP8LmR9dQgp/5
-	 Q8yNaoqfZfegL4+IXfx9TgiMxK23P/o5KwgXE3tcFsqkDlS9cGIFiTnyU8ivK1lJ78Kd+
-	 sdd87Iq9x4qWP3yVJGFbooH0ynDwmA5aOW9m+ps4z8V1cDcTEwaf08++shBWnz8iqSg==
+	t=1798719879;
+	b=r4TmnjXOol8DfkWbmcZ6k+6GHWFfyQtcm/YP/5jzQqtNsOhtJxpUQxuIvWBgWk3WI4Wk
+	 aeL4y/lAy/GMFGjI41u2X0DpAgjqF100jNK5/8HHOp5xw2I3pmjp6vJRkEvtwiZJB0t4v
+	 l0KVlsW1d/IHqAqdr15h2nFv+NcRHeDZbhQbxWvdm32Sq4I8iagDzK9KXps0AlM99kez0
+	 RkvSfgL0tVoXBm7IqmPKN9eLr6HYGdq9TaKrTO7bbrgQ652NFfQLgb2f+QwBvRvTQIJJH
+	 do+aDRV41hnMIyIPwFJFvw2cBU3KoqZ7x+eY+aiO5VxPhgqwgrO5Ym3aIeBChulDJmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798719701;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uFNu6S/xLnqpKftDHAP72uqVgK00cORRx2NHkQ8GbbI=;
-	b=SKMGleYCf+zsDI/j/KwGLQA/qHZRc6Ar/WgFwJg8F2xPnLzh8Y5xihJ1JW7Fgm51JLBz
-	 O2fsC1bXqtM0T8fod/3FSzPsxSzALgUp1TEIYFZAYsQ4JWmrftm/rjSnubzSHHSLPKFMW
-	 xPLi3w/1vyw/ZdgehVqmnOqOTQssV5Im0En1inB/s6hi5IB0dcbZgx6Wi1l6GJEwtRrM6
-	 fFmJyRuytP+CTs+fPyJjL6zouXqnuBN58gmgQWdxYaznYnz/Lj8GL8JdkmfjFL/u37Gac
-	 X5R41J1zeGSIh+E+a1O4yiJC/2Iya0sUIppxC77LfUJy8xIC8CLaAtenJEm0N/2BjUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798719879;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qZEqjez8eRmDXY0cxGsjo9n2XF1e0p9zaDTCGSa4jS4=;
+	b=Y47KACdDvbmHdSZLxTPCol+L7udEaGccNlaCetFTN31HToEenIelQ51NfT+HLsGU0FxM
+	 6SuVcPpQOBt73UxD0bxVIfiulMkKS86Fs5BFNOSA87mL+Q3Uif7A/0eqKKxRU2v3ienzQ
+	 +QFSwH0Nv+p16NzIYhghyq19NUUxv5dzBy5I6o7kw7gxcobi/9bM2EZhp5q/jvFb61tKX
+	 l3z8EC3oDRsOxzRrt2GluaZ8Vu4U9tkuDExKc22tpDpsj/9tLQsqsEVlmQ/DY0O2ycUrr
+	 9bbAVv1HwNugLkt4FDQh6vA+ZluBNH2AV8JDBXREr2M911bFy1pbsSFawI1IjjIaI9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UCVzSEEi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJYE4Ylh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB42606A31F;
-	Thu, 31 Dec 2026 12:21:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E574A606A31F;
+	Thu, 31 Dec 2026 12:24:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UCVzSEEi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9C671F000DB;
-	Thu, 31 Dec 2026 12:21:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJYE4Ylh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C61DB1F000DB;
+	Thu, 31 Dec 2026 12:24:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798719701;
-	bh=uFNu6S/xLnqpKftDHAP72uqVgK00cORRx2NHkQ8GbbI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UCVzSEEiomHWTocAHU3q5c1+gJ1DUQsTY6iNCtqGsMxUVJO0Q/Y4MjXYLfEeCHlh/
-	 Ydf4Q9KIwqoX6GeavlSjFmj9oaP+/pusp8ejg6B+VGtEbhDCt22ilSO3864Rl77yac
-	 E0sn+kQVygXeuB6gjCxXRyy63xmZi9WtraDgveKHE39aNrQlgYBwhIrU+sh6pz0xzL
-	 ttZ7pxNHQrymciESBI6kvGL8589J9LWb+qdqLSnj2vAFeFKAXeDSaGBwMYnUHIp+PD
-	 I1gSIAJlMps0A9oXvLU7ojB8A2VV7rOlVpggL6wPw89taOfpuxumXh+MDDPqEV2MEf
-	 qVcsJcQ9g/w2A==
-Message-ID: <sashiko-outbox-293918@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] spmi: Add a GPIO bus controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Luka Gejak" <luka.gejak@linux.dev>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231120937.36072-4-luka.gejak@linux.dev>
-References: <20261231120937.36072-1-luka.gejak@linux.dev>
- <20261231120937.36072-4-luka.gejak@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798719878;
+	bh=qZEqjez8eRmDXY0cxGsjo9n2XF1e0p9zaDTCGSa4jS4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=RJYE4YlhRih/tvT+rDk+czID9wcWqwzmDRNTxKrt9IQWPcBKuO6QKJtam9mVj0iNA
+	 YROhNj0p7z7ifLTTERA93juwIwS/VspifPyC5FEAAD4uHzFtRUEkojaRg9h2FDhF/6
+	 TT2U2E2JlYQIH0Vh2SUmstS5+uVqoqPwzP8K3frUNOlrFM3/vo8v9Ew9CaDop8VXne
+	 ALV55yX2k3pIfeHmJbGHSuuIOx9FG9x2wSjh0KW8F21XCZPOJATWOaFBconv3SpUHV
+	 C9jOml24U3RMPE0UdekyR9J6XbHIn4UiLFU7G6SQx5e/B0nQXsekFp29nAXosELEIy
+	 A6+UcqasEpFOA==
+Date: Thu, 31 Dec 2026 12:24:28 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Carson White <carsonwhite060@gmail.com>
+Cc: andreas@kemnade.info, khilman@baylibre.com, aaro.koskinen@iki.fi,
+ andy@kernel.org, bavishimithil@gmail.com, conor+dt@kernel.org,
+ devicetree@vger.kernel.org, dlechner@baylibre.com, krzk+dt@kernel.org,
+ linux-iio@vger.kernel.org, linux-omap@vger.kernel.org, nuno.sa@analog.com,
+ robh@kernel.org, rogerq@kernel.org, tony@atomide.com
+Subject: Re: [RFC PATCH 0/3] iio: adc: twl6030-gpadc: Provide voltage for
+ the Galaxy Tab 2 ALS
+Message-ID: <20261231122428.697126dd@jic23-hlaptop>
+In-Reply-To: <20261231031457.56-1-carsonwhite060@gmail.com>
+References: <20261231031457.56-1-carsonwhite060@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,81 +63,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 12:21:40 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] spmi: reversed 16-bit address byte order in spmi_gpio_start()
-- [Medium] spmi: SDATA released before SCLK falling edge in
-  spmi_gpio_bus_park()
---
+On Thu, 31 Dec 2026 12:14:53 +0900
+Carson White <carsonwhite060@gmail.com> wrote:
 
-commit ee5ceecd1b0d3abdb6e008b0cb85781cc8392f02
-Author: Trijal Saha <trijalsaha2012@gmail.com>
+> The Galaxy Tab 2 7.0 and 10.1 connect GP2AP002 ALSOUT to TWL6032
+> input 4 through a 24 ohm shunt. The channel selected by the current
+> DT exposes only raw temperature codes. The shunt needs either a
+> processed value or a raw value with scale or offset information.
+> rescale_configure_channel() therefore returns -EINVAL.
+> 
+> I would appreciate feedback on how to represent the dual use of
+> input 4. This RFC appends logical selector 15 for calibrated voltage
+> while keeping selector 4 and in_temp4_raw intact. Both select the
+> same physical input. Is this preferable to describing the pin mode
+> in the firmware?
 
-spmi: Add a GPIO bus controller
+In what senses is is dual use? Is there any temperature specific
+circuitry or is the assumption that it is wired to an external temperature
+sensor?
 
-This commit adds a GPIO-based bitbanging SPMI bus controller supporting
-short, extended, and extended long register reads and writes.
+If it's an external temperature sensor that should be defined for
+other dt and the channel should always be voltage.
 
-> diff --git a/drivers/spmi/spmi-gpio.c b/drivers/spmi/spmi-gpio.c
-> new file mode 100644
-> index 0000000000000..44ce79a662d50
-> --- /dev/null
-> +++ b/drivers/spmi/spmi-gpio.c
-> @@ -0,0 +1,364 @@
+So my immediate assumption would be this is a simple bug and we should
+just change the channel type, but perhaps I'm missing something.
 
-[ ... ]
 
-> +static void spmi_gpio_bus_park(struct spmi_gpio *bus)
-> +{
-> +	spmi_gpio_clk(bus, 1);
-> +	spmi_gpio_data(bus, 0);
-> +	spmi_gpio_delay(bus);
-> +	if (!bus->error)
-> +		bus->error =3D gpiod_direction_input(bus->sdata);
-> +	spmi_gpio_clk(bus, 0);
-> +	spmi_gpio_delay(bus);
-> +}
 
-[Severity: Medium]
-Does spmi_gpio_bus_park() release SDATA too early?
 
-Per the MIPI SPMI bus park cycle specification, the transmitter must hold
-SDATA driven low across the falling edge of SCLK and release it on or after
-that edge.  Releasing SDATA while SCLK is still high leaves it floating
-across the falling edge, risking intermittent bus-park or transfer failures.
 
-Moving gpiod_direction_input(bus->sdata) after spmi_gpio_clk(bus, 0) and
-before spmi_gpio_delay(bus) keeps SDATA driven low across the falling edge
-while still releasing it a full clock phase before the slave drives the bus.
+> 
+> Patch 1 documents the selector, patch 2 adds it to the ADC driver
+> and patch 3 switches the two tablets. Please take the driver before
+> the DTS change. Old firmware retains the original raw-only route.
+> An old driver cannot resolve the new selector.
+> 
+> I have no tablet for hardware testing. I traced the firmware and
+> driver paths with Coevon. In a separate QEMU test on x86_64 and
+> i386 I used the actual ADC conversion, rescale and lux routines,
+> with simulated register reads, trim data and completion. The new
+> route converted code 2048 to 624 mV, 26 mA and 398 lux. The old
+> raw reading remained 2048. These are software test values.
+I'm curious to how the old route gave anything at all. Would have
+expected an error return.
 
-[ ... ]
+Ah well, mysterious.
 
-> +static int spmi_gpio_start(struct spmi_gpio *bus, u8 opcode, u8 sid, u16=
- addr,
-> +			   size_t len)
-> +{
+Jonathan
 
-[ ... ]
+> 
+> Both board trees compiled. The binding passed dt-doc-validate and
+> the two DTBs passed the targeted dt-validate check. Codex assisted
+> with the changes, harness, test runs and patch descriptions.
+> 
+> Carson White (3):
+>   dt-bindings: iio: adc: ti,twl6030-gpadc: Describe input 4 voltage
+>   iio: adc: twl6030-gpadc: Expose TWL6032 input 4 voltage
+>   ARM: dts: ti: omap: espresso-common: Use voltage for ALSOUT
+> 
+> base-commit: a999f037d999464714494a93d3c784a0b8014c43
+> 
 
-> +	if (opcode =3D=3D SPMI_CMD_EXT_READL || opcode =3D=3D SPMI_CMD_EXT_WRIT=
-EL)
-> +		spmi_gpio_send_frame(bus, addr >> 8, SPMI_GPIO_DATA_BITS);
-> +	if (opcode !=3D SPMI_CMD_READ && opcode !=3D SPMI_CMD_WRITE)
-> +		spmi_gpio_send_frame(bus, addr & 0xff, SPMI_GPIO_DATA_BITS);
-
-[Severity: High]
-Is the 16-bit address byte order reversed here for extended long commands?
-
-In MIPI SPMI, Extended Register Read Long (SPMI_CMD_EXT_READL) and Extended
-Register Write Long (SPMI_CMD_EXT_WRITEL) send the least-significant address
-byte (addr & 0xff) first, followed by the upper byte (addr >> 8).  Sending
-addr >> 8 first accesses the byte-swapped register on the slave.
-
-Swapping the two checks so addr & 0xff is sent before addr >> 8 restores
-the expected wire order.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231120937.3607=
-2-2-luka.gejak@linux.dev?part=3D3
