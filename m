@@ -1,105 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798750336;
-	b=RT+GsJrS2PvshZkWmIIhSQcds7doMU6uFquVU/2m5bGf4LhCt5wIQWq4UBR96nTQKdOF
-	 4IdANUHgL6wCTW9DCOnPkM7c0P6W1aIZHKO8rOqHDx0amz3N1xdsDDPvDY2qmajCFPYGC
-	 TIl5Lqxvdf1vSpQyYy+bzT+wfua52eQ/YY+Gd/U4EJ4OGHRpIwuV7ygqEzEt0bp+FLhLb
-	 Xa6t/gc596IUwYto+EZrHCWISULdYONMbve29WElxjMGRLlgjx9Vxlelz484WrKXNEQLZ
-	 89TkUEfkmEsgVAN9ZvwZh7/pW8Tl39O5VtOK9tQk/3/F3dRRw6ZZHCaJBwvdcAHi1yA==
+	t=1798754595;
+	b=ebtTxGst6JGbtwCwb51bnHijNn8UnDmicb7EBLahvwmcwdT81FNIByQ26xfDvk7PCVL2
+	 8/qXsGgoKUnzffBDrvcMfCGsFmhXjIpd1jKZTJG+TH6oZbrSpx0PHPtIxRWjhEycC0QEr
+	 jsMhWFIXIim2wC8a46PHqSqm0X+U2HrnU1Xpuy/syg+UgTIB31lwbhyZDByyadCX+0bYL
+	 M8VpYt9cIbNZzu3Zf8qanuVUqTeeltPqXxmciwpZonOW9Dyzsv+a0tbQXL3692Et9Vnzd
+	 OKUTTkNnBZMqFsL5Ov2KhZQBogow0gBDD/RnuGjGm8z/z4FKEknlwZaHbLneTIqLl0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798750336;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9BXiz4GbpdOEKFAvj6XF5YK4CvaYRQ73v9S3cxslMj8=;
-	b=RODVgdVGytYa1uE6IZO5lH3yl7OLpaHAwXM9DCis3N1M1APnn15W3iHlMHJ6tBkcTRVi
-	 xoY/sZQ8mwawxKg4ko45A9JQfjeauOCP9iwlC0iaUBDr2J15vZoPQmaTzxs3Jn2ArBpAe
-	 1FWDxqp2/OAdOJeziouvcxfedWnssL07eTPapDwaQ17/c1UwWUHDRjIEuWC9Ylv12L2V/
-	 yiENsJCqnYoTRD1Az+fXauWD9vVyDzx5giaKZVLyjmBM8KXuvsy7qy8c9fXnIepY92ln4
-	 iSELm35apd4Y4jN0Lz7jk7Pf+DcgL2ulSTYpbgkI4JDGl5NqFuXqUgWpCFyrxq74mnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798754595;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
+	b=0oWeiqXdXjVDUmx84Lt/AwlpVlAz06TeXK4gu4K8fUS1yil8Ue4CcLn9rDE3rURMyuG6
+	 lO6U8mfX+CuK8wFwhfTSUnVZUHOAWJ7vOLaWhdtODYVECHKa6DdpaXedv0agwims556yb
+	 QOAWt3r0JiRIvO5KSCRmLR2+dDjCzyfimoBke6fll62bY6FpF1hM/Fw5eUG0ODWVnSosP
+	 mSH//p2FloXlDg0hT6fq0Atcxk+esPSHa9UudQUfjds8Nwef8BUbqJOolnJER67hLt9Qh
+	 UVtanG7v6u4/3QBTVk0ZwXfFaqnj+MfD//wEJ34sOY7slhJhovGZRxLmygbqUP9pW6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sartura.hr;
-	spf=pass smtp.mailfrom=sartura.hr;
-	dkim=pass header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=S7LViLhI;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4425606A683
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 20:52:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4425606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sartura.hr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sartura.hr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C930B606A31F;
+	Thu, 31 Dec 2026 22:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C930B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=S7LViLhI
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efce145bdbso4960008f8f.0
-        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 12:52:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sartura.hr; s=sartura; t=1798750334; x=1799355134; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9BXiz4GbpdOEKFAvj6XF5YK4CvaYRQ73v9S3cxslMj8=;
-        b=S7LViLhI9OIDcqlv82y4KOKqLg+mu50BHXXj12JOdoprIn0q4ABAtz2lA2+nCbcas2
-         bP0YrjDbFdvXfCVCZdk3aX3KmCm27+YNtFBeHvzRIVqJWK2AZWLBxPmR7zIGzIPiv9KI
-         du4BmhA+FvYpAdvnnWkmQkwDq0rgRE6WMGBAPl3ZMFGUf43B55bniKBIH5RGniw8ns5f
-         VaXPkBlIiecj8fNOiSubOXzBYdQ15XJyNtcTSWUfjlyxtWXXI7QauF7u29Zi4UkUwKFi
-         SMizPbe+JCZmLEx1zX+KDK20cvl/5BG0nBeFd9dJY6NFHeUerC9B2vIJGyt+IhbTSBq+
-         VmuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798750334; x=1799355134;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9BXiz4GbpdOEKFAvj6XF5YK4CvaYRQ73v9S3cxslMj8=;
-        b=CuNSImhQN/ar8VR42qk2W6nrXUklLjoorIU0ELheSXzNtw+x/ZzvMkvPHUgzAKRc0A
-         zZfqpphUvKM7oTJ47gh42cPwyB2db43pDQ8mMHjQk07NcVDhN1oMvc8nKom3Cc53I3x0
-         4J80WbUyuvf147rGkPsdWhZ6p7b68rX6RxgU7sVsy867wvMijQc34xAr6T2co2F/Spwu
-         pQr4WNC8IaCV1Da6WjsVZEZ6xIeNyosjz2S8adeu298MbehWCWvy1o8gudfirk9mPg5/
-         478yiyoqEOC3tarOHV0W0OK9XH0eeyKiR1wN6gvtIykLgWM30zoFrzpG0TPgA0chrsvP
-         b52w==
-X-Forwarded-Encrypted: i=1; AL+hErG0xFYaqbmDi9VnasNA0+IxELxgJN7tW0ETe2TJQ6kO8u9nscbF7mkZUQvACvO2Y2iWDwf6DZPQpRWu@vger.kernel.org
-X-Gm-Message-State: AB4q+uEb3zrZ+YCJwU+2ZHBqqboyYTi02YgTUu9ps3CqxT3KjzxynIxX
-	C2f97N16efOcYqxU2egHccHHke34IG7rhuMnt1wWWVVRCVrnsBfDE80RZFeRzqGQtWA=
-X-Gm-Gg: AZFdTZeo8mCHZsTJvmFSukLFZz885l82qH2JZlP9B1gLKukaua8Qe4VFRfvBbNkaH4m
-	dd512lynE8p+xnnIgaNzRfypd57oIq0RhYezsSQpT1hpwfck3CboYGwp3lYlK5bRNhvAg8DG97p
-	34Z1jXp8QS6QCNX5CrH6SNbJSxdKMGTcDZTKxJ7loaFc0dAGwXUpuwkqghjccBJL0LxJRc8FQU3
-	CrIObQQIeNV2gVGsgBbEqbK8G4wuFFzrtAYFiOXUJ7Yc8d34Hn5sUuATsn77aLr4jxLLSyTEOqX
-	+4lLIu0m44tOliKCuQ6O72F80KFFJM9ad4jnXujSL8FjYKcBFq8+beAgEOf+XztWZq2y+/14Z6O
-	IH2bBhCMpM8PhhiiTyou1hBNfYrecDPmJxt0CIuT1Yvim9CDWia5e5WxyuNznaq3gzJWTiHriWL
-	uJZID7+yG3uPdECbAf4XTYStWbQ4foyOqOrlB3agMW7IjQkJZrgHQxCFIVOrM9NYMsAlNyl4OiS
-	C18vDKIKgGOTWMFWQnlue9IaWZH2Ak02elAFShBfwxX6cTKrmBbi8le/YgQtMlZZpzkMdC6XJxh
-	vXimdD7C775MsvQ6gPzyvLqpyTZ86yvj/sjFrp4EScYgOlS6RtCd2VifGht4H5ZjdvyRb4Z51Tc
-	z+oaCb5MwfqEDxfHo14If4lPQjQ+xGRaMPAww8mbCz/RrrZy2GjvFht9IkxaMAtLNHmMevrtLym
-	7mfElb9YZbSq/kAPAiT5kUlcrebUsHxApXZzRTErZI
-X-Received: by 2002:a05:6000:184a:b0:4ef:df65:eddd with SMTP id ffacd0b85a97d-4f005ffb968mr50230269f8f.28.1798750333716;
-        Thu, 31 Dec 2026 12:52:13 -0800 (PST)
-Received: from threadripper-fedora-workstation (d-zg2-125.globalnet.hr. [213.149.37.125])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm70883289f8f.6.2026.12.31.12.52.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:52:13 -0800 (PST)
-From: Robert Marko <robert.marko@sartura.hr>
-X-Google-Original-From: Robert Marko <robimarko@gmail.com>
-To: ulfh@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	nicolas.ferre@microchip.com,
-	alexandre.belloni@bootlin.com,
-	claudiu.beznea@tuxon.dev,
-	adrian.hunter@intel.com,
-	aubin.constans@microchip.com,
-	ehristev@kernel.org,
-	linux-mmc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: luka.perkov@sartura.hr,
-	Robert Marko <robert.marko@sartura.hr>
-Subject: [PATCH v4 0/4] mmc: sdhci-of-at91: add LAN969x support
-Date: Thu, 31 Dec 2026 21:51:14 +0100
-Message-ID: <20261231205203.1472700-1-robimarko@gmail.com>
-X-Mailer: git-send-email 2.98.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798754594; x=1830290594;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
+  b=TkI+KTMwsC25O76/1866jQ1Zxh44in5+RuHMuw+lHrUHnh7TgJfXgMfy
+   8yhz/ZHC3G983CCyEIcWdH6N2KCGEqr/RlddflcS1eWDZDl5XS2kdYL07
+   TcCWG35obWvGT8lwY9uZMZ7CdMCTEOaRAU8aUZ/Vus7VjzuVcSnMmrQ24
+   3yqDXQGMC1c7wmcgr9pSOtgVfLklncqKTF2Aza5YhA/qgnsN+qN9k5DZV
+   X5B6d0wpoIoXQ+ov3xvNFIQ1TopAccMtLOP6p2ZtyDDI7joph4sBZ966Z
+   tVDceI7E/73D+LfVC6f+CJx24P5+ClppoxKUUBe2Hy3dGXe9wEOO7iYL2
+   w==;
+X-CSE-ConnectionGUID: xWi3BCBETBS7DU8hnj6/NQ==
+X-CSE-MsgGUID: x3YNgS1LQyWAiMp5cMr+QA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7695280"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7695280"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 14:03:13 -0800
+X-CSE-ConnectionGUID: BGq9n7RkRnyVnU8W251qTg==
+X-CSE-MsgGUID: /GyhaX+UQ/q7NyaCQIg3Qg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="17756690"
+Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
+  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 14:03:10 -0800
+Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjOEl-000000002Wd-2UuD;
+	Thu, 31 Dec 2026 22:03:07 +0000
+Date: Fri, 1 Jan 2027 06:02:37 +0800
+From: kernel test robot <lkp@intel.com>
+To: Karthik S <karthik.s@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin
+ controller driver
+Message-ID: <20270101055206.2g7J5yJl-lkp@intel.com>
+References: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,78 +89,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 
-From: Robert Marko <robert.marko@sartura.hr>
+Hi Karthik,
 
-This series adds support for both SDMMC controllers on Microchip LAN969x
-SoCs and enables the onboard eMMC on the EV23X71A evaluation board.
+kernel test robot noticed the following build errors:
 
-In v3 the driver kept GCLK running during runtime suspend. Sashiko
-pointed out that probe error handling could still gate GCLK. Forcing
-a deferred probe after enabling the clocks reproduced the reset timeout
-on the next probe. Unbinding and rebinding the driver worked. In that
-case the SDHCI core already resets the controller on removal.
+[auto build test ERROR on next-20261229]
+[also build test ERROR on linus/master]
+[cannot apply to brgl/gpio/for-next v7.4 v7.4-rc7 v7.4-rc6 v7.4]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Stop SDCLK before a full reset and reset the controller before gating
-GCLK on runtime suspend or probe failure. This follows the workarounds
-for similar SAMA7G5 issues in DS80001016K, sections 21.1 and 21.3.
-LAN969x can then use the existing runtime clock management.
+url:    https://github.com/intel-lab-lkp/linux/commits/Karthik-S/dt-bindings-pinctrl-qcom-add-QCS615-LPASS-LPI-pin-controller/20261230-121719
+base:   next-20261229
+patch link:    https://lore.kernel.org/r/20261230064720.2583405-3-karthik.s%40oss.qualcomm.com
+patch subject: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
+config: loongarch-allmodconfig (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project d741ce75768c1989872c791779fc91ab8fbb500a)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/reproduce)
 
-Describe both controllers using the fabric clock for the bus interface and
-their respective generated clocks for the controller core. Use clock rates
-suitable for the supported SD and eMMC modes, including 8-bit eMMC DDR on
-the EV23X71A.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101055206.2g7J5yJl-lkp@intel.com/
 
-Tested on LAN969x hardware with an 8-bit eMMC operating in DDR mode.
+All errors (new ones prefixed by >>):
 
-Changes in v4:
-* Drop the preparatory patch for conditional runtime clock gating.
-* Stop SDCLK before full resets on LAN969x.
-* Reset the host before gating GCLK on runtime suspend and probe failure.
-* Drop disable-wp from the EV23X71A eMMC node.
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:178:32: error: static declaration of 'lpi_pinctrl_pm_ops' follows non-static declaration; behavior is undefined
+     178 | static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
+         |                                ^
+   drivers/pinctrl/qcom/pinctrl-lpass-lpi.h:149:32: note: previous declaration is here
+     149 | extern const struct dev_pm_ops lpi_pinctrl_pm_ops;
+         |                                ^
+   1 error generated.
 
-Link to v3:
-https://lore.kernel.org/all/20261231174601.1011498-1-robert.marko@sartura.hr/
 
-Changes in v3:
-* Replace the preparatory clock management patch with Claudiu Beznea's
-  implementation.
-* Adapt LAN969x support to the new clock management implementation.
-* Drop the SAM9X60 fallback from the binding and both SDMMC nodes.
-  Sashiko flagged that older kernels would gate the LAN969x clocks.
-* Drop the EV23X71A QSPI patch, which has already been merged.
-* Add no-sd and no-sdio properties to the eMMC node.
-* Drop leading zeros from the SDMMC register sizes.
-* Collect Reviewed-by tags.
-* Rebase onto next-20261229.
+vim +/lpi_pinctrl_pm_ops +178 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
 
-Link to v2:
-https://lore.kernel.org/all/20260907132617.1198548-1-robert.marko@sartura.hr/
-
-Changes in v2:
-* Add driver support for the LAN969x SDMMC controller.
-* Add a preparatory option for controllers that must keep clocks enabled.
-* Restore capabilities and presets without unbalancing clock enable counts.
-* Use the fabric clock for the SDMMC bus interface clock.
-* Configure SDMMC1 with an exact 50 MHz generated clock.
-* Keep the SDMMC nodes ordered by unit address.
-* Remove the unnecessary maximum-frequency property.
-* Retain Conor Dooley's Acked-by on the binding patch.
-* Rebase onto next-20260904.
-
-Robert Marko (4):
-  dt-bindings: mmc: atmel,sama5d2-sdhci: add LAN969x compatible
-  mmc: sdhci-of-at91: add LAN969x support
-  arm64: dts: microchip: lan969x: add SDMMC nodes
-  arm64: dts: microchip: ev23x71a: enable eMMC
-
- .../bindings/mmc/atmel,sama5d2-sdhci.yaml     |  1 +
- arch/arm64/boot/dts/microchip/lan9691.dtsi    | 22 ++++++++++++++
- .../boot/dts/microchip/lan9696-ev23x71a.dts   | 11 +++++++
- drivers/mmc/host/sdhci-of-at91.c              | 29 +++++++++++++++++++
- 4 files changed, 63 insertions(+)
+   177	
+ > 178	static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
+   179		RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+   180	};
+   181	
 
 -- 
-2.98.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
