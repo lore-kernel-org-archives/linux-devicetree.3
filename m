@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798706920;
-	b=qZ4/D451Am34WnftEDQYoc4h49RIvAIWAcyp8uAVTLT+mZlcp+b+8PQAP0ir8ohMqhPZ
-	 IgT1qZg2pfTQ2D4vP5IfgdCF4tMeUy0tVGMTfYkWXGLjA8PGx7NIcIMIB4VzXTWyDoum4
-	 WZyf67hAgRiU3i5lVaI8g8oFtttqkNI53rjWqRb03144lGNPgoC4OTVqILAUoKeoMWGH+
-	 ue2vFOJ7p3zOaD3KhnPmfFaq51KQCntzrdnIQIMgunxjwaiT4T9UOAL6wZ0DRnDqFT+EK
-	 K+KIeG+IgoubtlXbrlGUirnQ8mvfnlqBnWe3JmUTZw9dCuA6fbR82zSFDxFdHSzTuIg==
+	t=1798706919;
+	b=xBfWUOTuGqrlGs25f4Qj/BE9nKp0drAGlXNGG21glE/J9vKTiiVJ+VGukOyA48x14PUS
+	 mBcdDFYHHDY48wn32dE/SoV/299ixL0DWNUrj3xBtE41ZxEc5T08xIEqMvglzNZzWcjcU
+	 ZHit4gf4v1wk0c/3HZBdY7iD3ooJ4MKUKhz2TZC2O/bnF8xR6rcJtMvc9PS01fHfefxV1
+	 9e/coUjtsmW84f+BWin/7ZgVb+U+gqPNlfPvHai6K0srQC8xEmorRBdxvePTGjweujJoO
+	 0c3sAyFnilJs+C8Ovh3bRX+LWDecAE6SI3cugpvkpXsmgtFxgiycTVtpzvW0M4jRXrQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798706919;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=R7KJcHWtbRUkD5aMwpHtECanzfLxI2LkJq1jnlExOyg=;
-	b=LOcFPXdR/QTvgQ8Qa1ENK9fY6cpQ5FWH7vA63L8kHQQ/MjKxOyq5jTOkrXIeaQ2etL/9
-	 3MW/IW8YrZ5ygYiOb6NG7x+Zs3V4LaHPb2w6dTORl0fBx3OyRYEQorYF3D92QdAWy0uL9
-	 NaZd/cgo1VpnrxUT4TzgPcjDIo668UbB6Jl9GkRaJkCPA//esIoMWPXCkfzFufP8EI/kY
-	 t+E8boxNEuDjyJNxE6FkTs9U+PODdjPiChZnrcY1KAWMiRhuwptNmsgYH8TLtjbAHz9Rs
-	 R1Peu9QGtp9rJgbhbhK6bgxvotScz58hLJzCcwMXxSjKkXDuClyaYUPNb3r/lqfAraw==
+	bh=VpdO+PtgykqfpCjpbKps4mZwzODUOi2wALfaYJsaIP8=;
+	b=pyf1SYltZnj5PnMbgV/muqk55dx8JGERW4l00Qh0jnZDdt/uQGLiDZxDbnP39gAk5g43
+	 vP8WWcbZybp80M4KkBgWlUo9OJyZvzc13ONNyk10x0P6a8GxfqQuwMpLs3RCeigPvn7ts
+	 TPDVrxgNcL8exhNovrgfkEK9L5E8KDvwkZhx5j3l0wRGr3YiNyGl8yz2iDIT8LP2wMZtm
+	 vEAjoFafT5C7/A2rZXAXBzV183+MfjJ9nu6eb3jeU5IFT1EtmpDv3sWOAV6wiNcAFEpOK
+	 Yi6CKQTZ3FI9tmO7PMqQO3Co0MFXEqXZti6poiWWvS2AVWZyPi5PCQ8tIHDxK+Sg9OA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIEPvpmB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h228/k7W";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B95E606A69E;
-	Thu, 31 Dec 2026 08:48:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D877D606A685;
+	Thu, 31 Dec 2026 08:48:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIEPvpmB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h228/k7W
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798706920;
-	b=l2TjN5VYRYJm304bV3GPjukuczoPFQ7hjCzlTSbYTVNWRZlR9Efickd9eCh0mhS/AZGa
-	 c8trc1OYmrAQ4R3UJtiOlrABNH443/ekYHByPQpbZLAArbemcRx/3lBm59FA6m8qsdnxC
-	 dIFYrJDThndCK9OaLBDyDaHTFtVhfpfHo9MVD5P47m1K2f9EIEiujwApNFMwlvHt78Pss
-	 l/ACukeRD+Iv7GCBhF88AXurTSWtouOcdV4VrGQPFKWQgn+QXnQbaqNt/9rkPMgB+EHsr
-	 S5WASNOm4WNvJ9/RIQXPMw/wL3Ax78lVGN+9NVa3ZytSVjVNWJ/z2hoDdo+vmCNKtkQ==
+	t=1798706919;
+	b=TQmf4rQzmpcue7fRnZOw1a1WRSBZxoTQ6CEO0FYK6b1+FbGXx51Qo3hjDA3iX9wI2g5e
+	 RhVf7aTzG4bLm/4ou6x76KKEU6d/oaVwXWYmBeXd8KhcQN5EkQ6IW4icOVGPfnvi7LBAO
+	 VAsp2S+srYpOwETz0VDHh85bdKBkEQmU9yFJGp1o5SzXGgvF8sX3lFuizSsddjmyWm57o
+	 o4bETb3lX8xBcOLrx2jf2hsnh2BUZXP75V3A31ojR9shmHYx6dTtPp4GPjKpNXQlNmxOC
+	 qZjPZydhlEygU+3V5SBQEVkxM6i0tszGRHMYPusYldeNI430i6MKwxohhLLY+SrPQTA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798706920;
+	c=relaxed/relaxed; t=1798706919;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=R7KJcHWtbRUkD5aMwpHtECanzfLxI2LkJq1jnlExOyg=;
-	b=1+dR5QAa/IdRkJtvUi/Sh3EOAbTdI9RLSO9KK8vleVGpZ5errF6GbNOgBQ9TN7E4luS/
-	 k0PakXK87r2h302MvYj0DeGRvs8lcprmRyZBToudbMdYC8BN6Zl3DIapdtgLdJ/TCxaIC
-	 UxGbV8gYN7a0dV2cONL92kS5pWRtAK4gp77O89F4fmaPD11v8vUJpPp4BXAeFr1NJsMCl
-	 VR+YPRz8rtsPZybXgGf9epFlWE889BzmZnPKZiGDmM3D37T6XWRK4BuJvCv0v8ZOjhewj
-	 83fN6F/FZGCMt0wF3XDS5r0VI0H4S4gZcUehxphAyoDmiST8zdb9IXCJh3aW6gHzH6Q==
+	bh=VpdO+PtgykqfpCjpbKps4mZwzODUOi2wALfaYJsaIP8=;
+	b=0rZ1/Afsk6UE3q5B7bTSo4UeosmyAAnN4XeZS1FaFFWNiYs68oTK6WF7HNQM7kuVwV7g
+	 CYta/FBkai/6ReagtOVhV9dRV5p7K4f5LiUmfZkpBgtSvSI3GOzxi390a0MBUi3nsTtzX
+	 Yek/w4++Tcl7i/h6A8h9D45h9am5wvu4ncl4Cc6ZXzOqLkiYlKkY0TROw9+iGyQ3nK60l
+	 1/IypOR28+zxXXNgkiktiYYu+yTeYRZamNvW7hJw0SZQvebLtaGcx4iPS0iBQExJr+pcx
+	 NX3jf4P26juF4kXhMxuAkWzjoXe2AkR3rDowjt2bg1bQAvxPVmdv1nEdmfX298+1WKQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 29C1A1F000DD;
-	Thu, 31 Dec 2026 08:48:39 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DDAC11F000DC;
+	Thu, 31 Dec 2026 08:48:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798706920;
-	bh=R7KJcHWtbRUkD5aMwpHtECanzfLxI2LkJq1jnlExOyg=;
+	s=k20260515; t=1798706919;
+	bh=VpdO+PtgykqfpCjpbKps4mZwzODUOi2wALfaYJsaIP8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZIEPvpmBpblzYl0eu7KK7XoD6WQtCxyeykD8/I++7BpoWVwZOx3xqeB38flcus4jI
-	 gAd0vZZfpHujm18aJbLwsmMeDRO2qrwx06RUxGLe/LnWUxmoigpUux0zW4KSsCoKRf
-	 bqUQQSxrZyh4L0I1MPPIHV+LClX9a98X4V9Y4GHCaPBQ+Jt2J/e5dFwbNHQ2Cpmgs3
-	 pHIBv+ZwD7UUaPSZB8b/XjukSMBsYhS5d1hpAi6MBc7X9XcsvIzfWCtWIueKJHnXYv
-	 uJ5gXS4Rez3zBuPFzCJwehndwCaKLigDomMzMjvi2rsJN83yPQ4lhdr0A1xTNsQdFq
-	 CFo5I6hYkADdg==
+	b=h228/k7WvMBJWL0Zj//ztdXWyjO3mHDYfFmInNnjMU6b99DcmGfl2RJZpjvCnOE06
+	 jh6PcGI63ZH8WLHeM8XXBM6XpCQA/bJ5k5mljGgNsYvVJ/THEzc14shSOdbsAwUPS2
+	 CEcHztQCL07UpWUUmgK/Z9rxPKOb21dDw/cqYB7acBJr5x/n1LBIHDPKhtCDkRFH2f
+	 I0ZHYRuJwiufq9pDTs6CsYcqpu557jFrDQSCBZB9BNLoePN3PtyWFHibI8ZsoVYvxx
+	 Y+mVylXNnKUX/lkkTvQtn8uSWtKRpPEsDCQB30e9CTfdJeco4QdBOS8UeguELeAL0X
+	 Sha3PheaX6ELw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A941D58DF8;
+	by lkml.kernel.org (Postfix) with ESMTP id 69A9858DEA;
 	Thu, 31 Dec 2026 08:48:38 +0000 (UTC)
 From: Long Zhao via B4 Relay <devnull+longzhao.ambarella.com@kernel.org>
-Date: Thu, 31 Dec 2026 16:48:29 +0800
-Subject: [PATCH 2/3] pinctrl: ambarella: add SDIO IOMUX support for CV75
+Date: Thu, 31 Dec 2026 16:48:28 +0800
+Subject: [PATCH 1/3] dt-bindings: pinctrl: ambarella: add CV75 SDIO IOMUX
+ registers
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-b4-cv75-mmc-pinctrl-v1-2-0584847679f4@ambarella.com>
+Message-Id: <20261231-b4-cv75-mmc-pinctrl-v1-1-0584847679f4@ambarella.com>
 References: <20261231-b4-cv75-mmc-pinctrl-v1-0-0584847679f4@ambarella.com>
 In-Reply-To: <20261231-b4-cv75-mmc-pinctrl-v1-0-0584847679f4@ambarella.com>
 To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -94,11 +95,11 @@ Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
  Long Zhao <longzhao@ambarella.com>, Long Zhao <zl020895@163.com>, 
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798706916; l=7048;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798706916; l=1741;
  i=longzhao@ambarella.com; s=20260730; h=from:subject:message-id;
- bh=f85ig168R0C2fGsB8uZLna2ZQ0t49VPVhBUbIAPhTIQ=;
- b=8AaCJt0Ti7+p29UZMi/oBfF8NmLvpqffwUBP6reSuDDq0yisjuE7PZp8g7IR6dgwwC65oTIfN
- vhZOgFKkOtLCkyoHDsNgeSLO/3CsYrT5LDeKm+iXH4Cg8PUbRhE5JzS
+ bh=AsWQeoiqDKPgvlpAC7zP4aBZOYNsCIUZ2G+kM2ZtJmo=;
+ b=gtEIIpCiPC37UjR4qVNG0lJzvEoVvUFmcBNK8bl7MpGnLPSZ2vt2zl0HEWd1cKDLkwewEzcAc
+ ntzzGsRLJN6CO5pnEkltSiNoRzlT//xpeGLN7Ajoxs/wIcPmt8TFjOD
 X-Developer-Key: i=longzhao@ambarella.com; a=ed25519;
  pk=/xGhPTOX0/eYsyTWzyjjgAIW1Z/YD+IlnOnvcdRozow=
 X-Endpoint-Received: by B4 Relay for longzhao@ambarella.com/20260730 with
@@ -109,219 +110,53 @@ Content-Transfer-Encoding: 7bit
 
 From: Long Zhao <longzhao@ambarella.com>
 
-CV75 routes the SD/MMC pins through a dedicated SDIO IOMUX block
-instead of the main IOMUX block. The layout is the same three
-bit-planes per bank plus a commit register, but the block is
-write-only, so its content cannot be read back.
+CV75 routes the SD/MMC pins through a separate SDIO IOMUX block at
+0xe4011000. The block is write-only and only the SD pins are behind
+it, so it is a second register window of the same pin controller.
 
-Keep a shadow of the block and update it on every mux change. Pins
-that fall into an SDIO IOMUX range are written there, everything else
-still goes to the main block, and the commit register of whichever
-block was touched is pulsed.
+Extend reg to two windows and add reg-names. The second window is
+optional, so existing device trees keep validating and working.
 
 Signed-off-by: Long Zhao <longzhao@ambarella.com>
 ---
- drivers/pinctrl/pinctrl-ambarella-cv75.c |  6 +++
- drivers/pinctrl/pinctrl-ambarella.c      | 88 +++++++++++++++++++++++++++-----
- drivers/pinctrl/pinctrl-ambarella.h      |  7 +++
- 3 files changed, 87 insertions(+), 14 deletions(-)
+ .../bindings/pinctrl/ambarella,cv75-pinctrl.yaml        | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/pinctrl/pinctrl-ambarella-cv75.c b/drivers/pinctrl/pinctrl-ambarella-cv75.c
-index eb25fd94ece8..44c9af2b06ad 100644
---- a/drivers/pinctrl/pinctrl-ambarella-cv75.c
-+++ b/drivers/pinctrl/pinctrl-ambarella-cv75.c
-@@ -561,6 +561,10 @@ static const struct pinfunction cv75_pin_functions[] = {
- 	CV75_FUNCTION(hsync1),
- };
+diff --git a/Documentation/devicetree/bindings/pinctrl/ambarella,cv75-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/ambarella,cv75-pinctrl.yaml
+index ee464a0f80d9..6e8706cde100 100644
+--- a/Documentation/devicetree/bindings/pinctrl/ambarella,cv75-pinctrl.yaml
++++ b/Documentation/devicetree/bindings/pinctrl/ambarella,cv75-pinctrl.yaml
+@@ -23,8 +23,18 @@ properties:
+     const: ambarella,cv75-pinctrl
  
-+static const struct amb_pin_range cv75_sdio_iomux_ranges[] = {
-+	{ .start = 0, .end = 17 },
-+};
+   reg:
+-    maxItems: 1
+-    description: IOMUX registers
++    minItems: 1
++    maxItems: 2
++    description: |
++      IOMUX registers, optionally followed by the SDIO IOMUX registers.
 +
- const struct amb_pinctrl_data ambarella_cv75_pinctrl_data = {
- 	.groups = cv75_pin_groups,
- 	.functions = cv75_pin_functions,
-@@ -568,6 +572,8 @@ const struct amb_pinctrl_data ambarella_cv75_pinctrl_data = {
- 	.nfunctions = ARRAY_SIZE(cv75_pin_functions),
- 	.nr_banks = 3,
- 	.npins = 96,
-+	.sdio_iomux_ranges = cv75_sdio_iomux_ranges,
-+	.sdio_iomux_nranges = ARRAY_SIZE(cv75_sdio_iomux_ranges),
- 	.ds0 = {
- 		0x314, 0x320, 0x32c,
- 	},
-diff --git a/drivers/pinctrl/pinctrl-ambarella.c b/drivers/pinctrl/pinctrl-ambarella.c
-index 75d3cc2c6fdf..3c3dc483633a 100644
---- a/drivers/pinctrl/pinctrl-ambarella.c
-+++ b/drivers/pinctrl/pinctrl-ambarella.c
-@@ -41,6 +41,8 @@
- struct amb_pinctrl {
- 	struct pinctrl_desc desc;
- 	void __iomem *iomux_base;
-+	void __iomem *sdio_iomux_base;
-+	u32 sdio_iomux_shadow[AMBA_MAX_BANKS][3];
- 	struct regmap *ds_regmap;
- 	struct regmap *pull_regmap;
- 	const struct amb_pinctrl_data *data;
-@@ -60,25 +62,68 @@ static const struct pinctrl_ops amb_pctrl_ops = {
- 	.dt_free_map		= pinconf_generic_dt_free_map,
- };
++  reg-names:
++    minItems: 1
++    maxItems: 2
++    items:
++      enum:
++        - iomux
++        - sdio-iomux
  
--static void amb_iomux_commit(struct amb_pinctrl *ipc)
-+static void amb_iomux_commit(void __iomem *base)
- {
--	writel(0x1, ipc->iomux_base + IOMUX_CTRL_SET);
--	writel(0x0, ipc->iomux_base + IOMUX_CTRL_SET);
-+	writel(0x1, base + IOMUX_CTRL_SET);
-+	writel(0x0, base + IOMUX_CTRL_SET);
- }
+   ambarella,drive-strength-syscon:
+     $ref: /schemas/types.yaml#/definitions/phandle
+@@ -224,7 +234,8 @@ examples:
+   - |
+     pinctrl: pinctrl@e4010000 {
+         compatible = "ambarella,cv75-pinctrl";
+-        reg = <0xe4010000 0x1000>;
++        reg = <0xe4010000 0x1000>, <0xe4011000 0x1000>;
++        reg-names = "iomux", "sdio-iomux";
+         ambarella,drive-strength-syscon = <&rct>;
+         ambarella,pull-syscon = <&scratchpad>;
  
--static void amb_pinmux_set_altfunc(struct amb_pinctrl *ipc, u32 bank,
--				   u32 offset, u32 altfunc)
-+static bool amb_sdio_iomux_pin(const struct amb_pinctrl *ipc, unsigned int pin)
- {
-+	const struct amb_pinctrl_data *data = ipc->data;
-+
-+	if (!ipc->sdio_iomux_base)
-+		return false;
-+
-+	for (unsigned int i = 0; i < data->sdio_iomux_nranges; i++) {
-+		const struct amb_pin_range *range = &data->sdio_iomux_ranges[i];
-+
-+		if (pin >= range->start && pin <= range->end)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+/*
-+ * Returns true when the pin lives in the SDIO IOMUX block, so the caller
-+ * knows which block to commit.
-+ */
-+static bool amb_pinmux_set_altfunc(struct amb_pinctrl *ipc, unsigned int pin,
-+				   u32 altfunc)
-+{
-+	unsigned int bank = PINID_TO_BANK(pin);
-+	unsigned int offset = PINID_TO_OFFSET(pin);
-+	void __iomem *base;
-+	bool sdio;
-+
- 	if (bank >= ipc->data->nr_banks)
--		return;
-+		return false;
-+
-+	sdio = amb_sdio_iomux_pin(ipc, pin);
-+	base = sdio ? ipc->sdio_iomux_base : ipc->iomux_base;
- 
- 	for (unsigned int i = 0; i < 3; i++) {
- 		unsigned long data;
- 
--		data = readl_relaxed(ipc->iomux_base + IOMUX_REG(bank, i));
-+		/*
-+		 * The SDIO IOMUX block is write-only, so its content is
-+		 * tracked in a shadow. The main block can be read back.
-+		 */
-+		if (sdio)
-+			data = ipc->sdio_iomux_shadow[bank][i];
-+		else
-+			data = readl_relaxed(base + IOMUX_REG(bank, i));
-+
- 		__assign_bit(offset, &data, altfunc & BIT(i));
--		writel_relaxed(data, ipc->iomux_base + IOMUX_REG(bank, i));
-+
-+		if (sdio)
-+			ipc->sdio_iomux_shadow[bank][i] = (u32)data;
-+
-+		writel_relaxed(data, base + IOMUX_REG(bank, i));
- 	}
-+
-+	return sdio;
- }
- 
- static int amb_pinmux_set_mux(struct pinctrl_dev *pctldev,
-@@ -86,8 +131,10 @@ static int amb_pinmux_set_mux(struct pinctrl_dev *pctldev,
- {
- 	struct amb_pinctrl *ipc = pinctrl_dev_get_drvdata(pctldev);
- 	struct group_desc *grp;
--	const u8 *alts;
-+	bool need_main = false;
-+	bool need_sdio = false;
- 	unsigned long flags;
-+	const u8 *alts;
- 
- 	(void)selector;
- 
-@@ -101,10 +148,15 @@ static int amb_pinmux_set_mux(struct pinctrl_dev *pctldev,
- 	for (unsigned int i = 0; i < grp->grp.npins; i++) {
- 		unsigned int pin = grp->grp.pins[i];
- 
--		amb_pinmux_set_altfunc(ipc, PINID_TO_BANK(pin),
--				       PINID_TO_OFFSET(pin), alts[i]);
-+		if (amb_pinmux_set_altfunc(ipc, pin, alts[i]))
-+			need_sdio = true;
-+		else
-+			need_main = true;
- 	}
--	amb_iomux_commit(ipc);
-+	if (need_main)
-+		amb_iomux_commit(ipc->iomux_base);
-+	if (need_sdio)
-+		amb_iomux_commit(ipc->sdio_iomux_base);
- 	spin_unlock_irqrestore(&ipc->lock, flags);
- 
- 	return 0;
-@@ -124,8 +176,10 @@ static int amb_pinmux_gpio_request_enable(struct pinctrl_dev *pctldev,
- 		return -EINVAL;
- 
- 	spin_lock_irqsave(&ipc->lock, flags);
--	amb_pinmux_set_altfunc(ipc, PINID_TO_BANK(pin), PINID_TO_OFFSET(pin), 0);
--	amb_iomux_commit(ipc);
-+	if (amb_pinmux_set_altfunc(ipc, pin, 0))
-+		amb_iomux_commit(ipc->sdio_iomux_base);
-+	else
-+		amb_iomux_commit(ipc->iomux_base);
- 	spin_unlock_irqrestore(&ipc->lock, flags);
- 
- 	return 0;
-@@ -481,6 +535,12 @@ static int amb_pinctrl_probe(struct platform_device *pdev)
- 	if (IS_ERR(ipc->iomux_base))
- 		return PTR_ERR(ipc->iomux_base);
- 
-+	if (platform_get_resource(pdev, IORESOURCE_MEM, 1)) {
-+		ipc->sdio_iomux_base = devm_platform_ioremap_resource(pdev, 1);
-+		if (IS_ERR(ipc->sdio_iomux_base))
-+			return PTR_ERR(ipc->sdio_iomux_base);
-+	}
-+
- 	ipc->ds_regmap = syscon_regmap_lookup_by_phandle(dev_of_node(dev),
- 					"ambarella,drive-strength-syscon");
- 	if (IS_ERR(ipc->ds_regmap))
-diff --git a/drivers/pinctrl/pinctrl-ambarella.h b/drivers/pinctrl/pinctrl-ambarella.h
-index 37e9c420662c..893255cbd9f4 100644
---- a/drivers/pinctrl/pinctrl-ambarella.h
-+++ b/drivers/pinctrl/pinctrl-ambarella.h
-@@ -20,13 +20,20 @@ struct amb_pinmux_group {
- 	const u8 *alts;
- };
- 
-+struct amb_pin_range {
-+	unsigned int start;
-+	unsigned int end;
-+};
-+
- struct amb_pinctrl_data {
- 	const struct amb_pinmux_group *groups;
- 	const struct pinfunction *functions;
-+	const struct amb_pin_range *sdio_iomux_ranges;
- 	unsigned int ngroups;
- 	unsigned int nfunctions;
- 	unsigned int nr_banks;
- 	unsigned int npins;
-+	unsigned int sdio_iomux_nranges;
- 	unsigned int ds0[AMBA_MAX_BANKS];
- 	unsigned int ds1[AMBA_MAX_BANKS];
- 	unsigned int ds2[AMBA_MAX_BANKS];
 
 -- 
 2.34.1
