@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798732990;
-	b=n5+I3jvOc5aEVdfzI2sswcPyhfvpd6lN5K6VJG616YF0Ym36OzljzfgYLXByD43BAh7j
-	 l/DNT4teNbzEaJO6v0l5rhHBAp3YLfu1AxS8fvRdtZLUjhC1/IjITU82vTZK2hbUqJ3Zy
-	 HB4/bVz6gFQ32lsYljdNJgjPt6wyOymEOpOFPJP/+Hoge/pSCZdlnHdqJ2L77OfFrizdm
-	 AwQrxGW1BIUCjpgek+AzQGQhh/ln29gj3YorsEXRcG9fRpIISb0LEujU1FLsxE4bS6FXY
-	 1JP1RQZ5J5XGDVGaGCsPkwnX41G5Wdqy+oBA5aMThQrildnTA42xk8gkof5wMdChlTQ==
+	t=1798732991;
+	b=D4VPlYo4JCOT844sOlP9x8n9vO+XRVbmtFeVOMXn3ECN94gG5m6kRPyavOEsGGfahbok
+	 enFgAXTVXWZ8tgdjtpSS90wnRpL0ygyKddYxZBdvRQWCk5+6W/VWTlzvMaZ+tC8L1NI9x
+	 cm/PHtUnqo1IBbnNiI3sUS6ejbfdcuhjU3jpP2/esL/Ppup/nVPSE4ezt/EBj0t/WLPGT
+	 zAcUTzLYU8dgbRwi8DqhKHnDVHUhSXvPixmGByhb1qk0PR6zGV+6JZ4pSJrMYiAFD6elt
+	 r+4eo/dp+CMpeOo/iYEMeSEdm5mZd8l6lqC4A7ToabT5a1FhVNbavqofykNoAnfWnWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798732990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798732991;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2TRGGqdAg2RIoRpbQ2tX64iOA6VYstR62jIXOnk1NJw=;
-	b=R2YNPQW5eLxxfOKmFDxtNIA8Jga88AzB8D8J9svlQmnEBaNBRpwwi1j0pB51LqbOeLDk
-	 XNPt8S9tZcK7jtQ97YU1NV1zPCVxp/StmRaPV8Yp5AHJ6X2ygK9RS18zzJEJpN4NOC4Nw
-	 TC+3NB+N72XSBfl8o56TfkITtGup6F3PS02L/j1SSN2iFcfYuY3bPAajMKjHXODpq2ZEb
-	 A3l/vTd/qQ1ylAcUMZ57Cm+AzJoHq+j6jNrX2tE1mSKtmghpuPrPEpq7n6I5TVOadrSXV
-	 beWoBAHhtG1G8fkjUFkEkrsFvdIu0H8CRfwR6MGtJRwI7f6Xo8XU80OMXvtA5oBMrjw==
+	bh=sveh33jyx7FKcAnHk0UH0apdggQ9oZLvCyOPRr259OE=;
+	b=HrBMBemb8eQnoaAFbsWnUrY73aJ/CCZJby789fz7vhlg45kscJLMbfrnTZDuSaqWHLvG
+	 fUsKrikzlRvtX9BKhjyGREAunt7aIb84CKiJd+0rS3JYJZFXEH+m/AzAHwiksSQF0Dbid
+	 2RD/FVbIAjVeKzh3AfUUWuNrXwYNfFROYAPjGUsZ/iZaVEcgB87w5g01WiFE8LAo6PwOI
+	 hkJwmSOr3u8avm8fcMJNhAi0CRdL38XHZ0AKHOYROYztRFoNgJgPsCla13EnfdwlVDwPu
+	 rlKCzvmNx+amXtULoSbjwSp1SUdTce/+kC1NB9lU/Iu5UD0Vo/0xvYWeh2crjCyffqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="VZjIx/k0";
-	arc=none smtp.remote-ip=91.218.175.44
-Received: from out-44.mta0.migadu.com (out-44.mta0.migadu.com [91.218.175.44])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bqwn1Qpx;
+	arc=none smtp.remote-ip=91.218.175.49
+Received: from out-49.mta0.migadu.com (out-49.mta0.migadu.com [91.218.175.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40784606A684
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 16:03:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40784606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C310C606A31F
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 16:03:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C310C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VZjIx/k0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bqwn1Qpx
 X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=2TRGGqdAg2RIoRpbQ2tX64iOA6VYstR62jIXOnk1NJw=;
+DKIM-Signature: a=rsa-sha256; bh=ulm/L6zAIXH2a1LD5Oeg3kbUZ+6nE9e3xXeMqGX4R1s=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798732987; v=1; x=1799337787;
- b=VZjIx/k0XK8AR9F71in1o2f89kaqnhshY/E/8JQb4f/hKw8fHyDrHUmLFaoi8NdqtqgjC8hx
- gEtPiMWEEdNw5OuzVfXVFCIGbvN56oh2fP9mZrBENRNuueeSZMuVNAIDVFJe0cxO8y8YCZNciUa
- qIXLRrTleUvCOP73voBrAKN0=
+ t=1798732989; v=1; x=1799337789;
+ b=bqwn1QpxW48zf07VcwRt1mifFoyIcq76AaNoT9SbjQT2TX9nMr7YejqmztQGJaGektXmSbPM
+ 7G9ZSkeGKI2fxijyHXvktgBQHxPN8elnvmPYuE0d1fuDRIjBypv8SquiiasvRkl6S41P1ExAl4L
+ LL347x1CsI0WXsKCuXwdg0vg=
 X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2910d13c2dd730c0;
-	Thu, 31 Dec 2026 16:03:07 +0000
-X-Mizu-Trace-ID: 2910d13c2dd730c0
+Received: by smtp.migadu.com with ESMTPS id 5fe2c9315ce892f9;
+	Thu, 31 Dec 2026 16:03:08 +0000
+X-Mizu-Trace-ID: 5fe2c9315ce892f9
 X-Migadu-Flow: FLOW_OUT
 From: Luka Gejak <luka.gejak@linux.dev>
 To: sashiko-reviews@lists.linux.dev
@@ -68,11 +68,11 @@ Cc: Luka Gejak <luka.gejak@linux.dev>,
 	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/4] dt-bindings: power: Describe the Exynos modem PMU
-Date: Thu, 31 Dec 2026 17:03:04 +0100
-Message-ID: <20261231160304.127365-1-luka.gejak@linux.dev>
-In-Reply-To: <sashiko-outbox-293497@kernel.org>
-References: <20261231021553.365721-1-trijalsaha2012@gmail.com> <20261231021553.365721-3-trijalsaha2012@gmail.com> <sashiko-outbox-293497@kernel.org>
+Subject: Re: [PATCH 3/4] power: sequencing: Add support for the Exynos Modems 5300 and 5400
+Date: Thu, 31 Dec 2026 17:03:07 +0100
+Message-ID: <20261231160307.127415-1-luka.gejak@linux.dev>
+In-Reply-To: <sashiko-outbox-293496@kernel.org>
+References: <20261231021553.365721-1-trijalsaha2012@gmail.com> <20261231021553.365721-4-trijalsaha2012@gmail.com> <sashiko-outbox-293496@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,23 +85,65 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On December 31, 2026 2:31:29 AM GMT+00:00, <sashiko-bot@kernel.org> wrote:
+On December 31, 2026 2:28:14 AM GMT+00:00, <sashiko-bot@kernel.org> wrote:
 
 [ ... ]
 
-> Should pmic-reset-gpios use GPIO_ACTIVE_LOW in the example and define
-> logical assert/deassert semantics in its description?
+> Does struct pwrseq_s5300_ctx need a mutex to serialize the pwrseq, reset,
+> and shutdown paths?
 
-Yes, I think we should describe PM_WRST_N the same way as the other
-two resets. I'd keep the detail about the warm reset though, since
-we assert PM_WRST_N before releasing CP_WRST_N and leave it asserted
-until the next power cycle.
+The locks are separate, but I don't see how the reset in the example
+can run during normal shutdown. The WWAN driver is in a separate
+series, so the ordering isn't obvious here. During crash recovery it
+issues both resets from boot_work. Its shutdown callback runs before
+the PMU's and starts by disabling that work.
 
-The example and the driver agree on the levels at the pin today, so
-changing just the flag would invert them. To keep the same sequence
-with GPIO_ACTIVE_LOW we need to request the GPIO with GPIOD_OUT_HIGH
-at probe and invert the four values we write to it. We'd also need
-to update the board files to match.
+	disable_delayed_work_sync(&sm->boot_work);
+
+So by the time we start writing to the clock buffer, any reset from
+that work has finished and the work can't be queued again.
+
+[ ... ]
+
+> Should pwrseq_s5300_power_off() also clear ctx->dump_gpio to 0?
+
+After a dump we power cycle the modem and clear AP2CP_DUMP_NOTI
+before turning it back on. You're right that we leave it high while
+we wait for the modem and PMIC to turn off. Those two sleeps add up
+to 80 ms.
+
+I'd like to check how long the bootloader needs the signal. If we
+can clear it as soon as we assert reset, we can move that write into
+pwrseq_s5300_power_off() before we drop CP_PWR_ON.
+
+[ ... ]
+
+> Can pwrseq_s5300_reset() run either reset sequence while the modem is
+> unpowered?
+
+The boards we have all keep VSYS on, but the modem itself can be off
+when we request a power cycle. If an earlier attempt left it off, we
+need to be able to try again, so checking ctx->powered before the
+switch would break recovery.
+
+For a dump the WWAN driver only requests the warm reset once it has
+a reference to the link and has read the firmware table. I don't see
+a path there that normally asks for a dump with the modem off.
+
+[ ... ]
+
+> Does returning early when !ctx->powered leave the battery-powered clock
+> buffer out of low-power mode at shutdown?
+
+Yes, we can skip the writes that put the S5910 into low power mode.
+Disabling the PCIe target clears ctx->powered, but the S5910 still
+runs off the battery. If the modem stays off until shutdown we return
+here without doing those writes.
+
+I think we should track separately whether the S5910 still needs
+those writes. If we can still reach it over SPMI with CP_PWR_ON low,
+we can keep the one second delay in the shutdown path and avoid
+adding it to every power cycle.
 
 Best regards,
 Luka Gejak
