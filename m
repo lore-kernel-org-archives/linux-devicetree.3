@@ -1,54 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739228;
-	b=jST8ccqxgnqpPEkXygTGpX93HbCTwlus1Aw1LON+rRaKwSjSXnRz4Pm5xSfi8VTMVFSn
-	 LOr8rVNqjfyDUI/qmxhxU9J2z1Zmx90DNJfnV3BMoWIF14QHQF8ncwvTUXtD/6/IEsBBX
-	 iSZVri+turFqebEWj5ll7QDtE1R3skvtOBSqnc58CIywglVOaPURATIjjRwmVN7jp8V3F
-	 B6vmsHQGng7fwngH8SfWWvwol5wR+RY27oUpi24NwGBj6bf7l0gkb1+vABoSCONLjnP/L
-	 dqU45pUDrce9k+ZGB2Cpkhe/jafj9iNy0+xh9caUloSt+dwu0p9A7aRP5dq+xPirPHQ==
+	t=1798739344;
+	b=g2fFgr/sFvijNv0qT+/kYsmYthNrwdB+GLkuypumX63ORcqKcW8S2vUWMGgL9cr61OtN
+	 aL9jcyEFJ6MQfj7w55pB29Twfo20pTcBvK/cR1s5iZyvqoLsQEd+UxOHBu/6PmA5+wpGw
+	 5ZTp48OCm7PH49rPgUbpu0yMN6cqgJ1aVfCvtA3UgzkRDgRnCmDQrpejFptIjPnZegpt0
+	 YZObMLN+jAe8sBaSrOd56rtT27cffC2jdS3J8UALwNNAMX3wlW5zOeDIlT5ZEvdEbIncp
+	 y4GjQ+vMroOuWFlNNa/dAKllf00breWGcjhJjQzP/g3QAKYhisv/bkgrb8DJaV4Rhfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739344;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VDzIIZktRqdrDqPKur8H2R3ORvpIOT4xlDKxKo7s3aw=;
-	b=w/tN5ztknAaAanfRKYWgTgI1kQbaYy7jN/ih9/mGTMkdCiuOsMmQas5v8aqqfG03X0Yn
-	 fllgqMp7OThZjtlG5u66yx18Us6k99uyx3iv1IlijwpPtDjsaZQyW2N1IxD/CSxgLl/UG
-	 XYCpZnUbfbGRpRTlUXMTpvoVUorK2qUyv+hzgYNX3VAgvuku/KtFXykfdjdJxQs/VXOph
-	 mrDZfW7w762lf6md1s7de6Nua4mPjeQGZSHs7CCcMc6tvOOS44R9TYGvpnfoRwqsYikvf
-	 lEXHADoStraj+OaIyqrc3U2VCAUv9dRk6sT3FpOTrtFmY3Ufb4rJC9rZr2ANsctIs3g==
+	bh=tNjGcH/nZSElRpeDp+bZhDc5C9kpufXIXa5XCRmR9tI=;
+	b=AD61m0kNZ/E4XgAjslqN/sTQDCwfd5TNtbdosuWtDN8dZTiupv7tbe5Mq4K/71KhZH6f
+	 KKFWnyqzd9cHCPtZyIj4BSrqTZvs+VVlM3qkG0TQyJx2kc7nkmB2QrNiTadydqSoGIXOm
+	 2G8+ndQ1y6dv66dFP8VA+FwCauL1DwAhcPvG4AGpL+IJFXX26u3ksQzckX52J9XrBbWvR
+	 lx5m2+Nd9+dKMNc4pRYeVMUIPIXxA76fpNJc5jPf7mMXExwOmzOMp0JSq7MgyKnJMQJyV
+	 ieBQRYsH3SEMGQ2u7Qv6cyKCBUsnnC9NHorLvnl7nfBhqMs8YasbIMoIS8Oc6n5Je4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X6UlAVRT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O08lFNoP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70277606A31F;
-	Thu, 31 Dec 2026 17:47:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196E3606A686;
+	Thu, 31 Dec 2026 17:49:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X6UlAVRT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A65661F000CA;
-	Thu, 31 Dec 2026 17:47:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O08lFNoP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C4C1F000D1;
+	Thu, 31 Dec 2026 17:49:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798739228;
-	bh=VDzIIZktRqdrDqPKur8H2R3ORvpIOT4xlDKxKo7s3aw=;
+	s=k20260515; t=1798739344;
+	bh=tNjGcH/nZSElRpeDp+bZhDc5C9kpufXIXa5XCRmR9tI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=X6UlAVRTvup6NJ7CDFYt8Oj73EMw22o+P7SBNRKS/D3BAKz3Z14IM+dkfTisgwnuY
-	 diiCaX4ubS15tpuLt5+NHFkAi0F0dG5xcVYd43fZgsYKPbJrZWtEdrSoY2FtETZSLV
-	 1Y4jHWTuV2ToBFefuQfryxQ4zL0Slo/cRKcJc6peR8kQ+Q7MyBOT3AlDBlwkt7vBzV
-	 9KNSQLs+quqzgRbCnYzOJzC1TeP9W++wFQZkAkfzmma6Hsvqlmuh+QRNd7tbGgwqhV
-	 QFy0ey5xMlWheAGYY1F3SQjwtdhhFQgVbnKMiOmQTvk/TRu9zeFtwmOsJ195FhL0lD
-	 xtsABY++mp0Ng==
-Date: Thu, 31 Dec 2026 11:47:01 -0600
-From: Rob Herring <robh@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Bruce Tsao <bruce.tsao@analog.com>, devicetree@vger.kernel.org,
-	conor+dt@kernel.org
-Subject: Re: [PATCH v3 2/9] dt-bindings: iio: dac: adi,ad5758: add AD5413
-Message-ID: <20261231174701.GA539161-robh@kernel.org>
-References: <20261231-ad5413-upstream-v3-0-cdb880ce3280@analog.com>
- <20261231-ad5413-upstream-v3-2-cdb880ce3280@analog.com>
- <sashiko-outbox-294025@kernel.org>
+	b=O08lFNoPWwvz2GBhfjWukzVE5SIw76QwUzRMyjuOVEEqBx0/mI7SSlJru5MEe6UpX
+	 Yo9F6nVWwqfUFuqWJ2/SFwDk2f5NHt2a7ynFw8XVfkt3fmmTWIDKQCCN+98NK1sC8A
+	 8GSPTK+egIyBzGzBWjrQPqGaUymgVPWvzg6geYilooJ0cC8d03b9SIAEfL18jBszEQ
+	 G5fG/IyIqkgoJhV6hUxSreIkJJmagsgLK1A+rErTO2rj6bDJLyOo1DF88OzAyPyT+9
+	 vCevuPWMhFb1LtXSr3wvmBmI00ofRBauYyVJfnNEmnwljinLyTKcEITXehpH0feNpu
+	 htRhndE14+rQQ==
+Date: Thu, 31 Dec 2026 11:48:59 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Florian Lohoff <f@zz.de>
+Cc: linux-gpio@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Linus Walleij <linusw@kernel.org>, linux-mips@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: gpio: cavium,octeon-3860: add
+ cavium,octeon-7890-gpio
+Message-ID: <179873933882.546729.1295003716512692602.robh@kernel.org>
+References: <20261231155618.2201289-1-f@zz.de>
+ <20261231155618.2201289-2-f@zz.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,91 +64,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-294025@kernel.org>
+In-Reply-To: <20261231155618.2201289-2-f@zz.de>
 
-On Thu, Dec 31, 2026 at 02:53:55PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] dt-bindings: iio: dac: unwieldy per-compatible conditionals for
->   adi,ad5413
-> --
-> 
-> commit 1d9dc4a92d6b6dcdcdd532a082d98e63c460e493
-> Author: Bruce Tsao <bruce.tsao@analog.com>
-> 
-> dt-bindings: iio: dac: adi,ad5758: add AD5413
-> 
-> This commit adds the AD5413 DAC to the AD5758 devicetree binding, introduces
-> adi,ch-func and per-compatible schema conditionals, and documents the
-> interrupts, ldac-gpios, refin-supply, and reset-gpios properties.
-> 
-> Link: https://lore.kernel.org/r/20261128235457.525425a5@jic23-hlaptop
-> 
-> > diff --git a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
-> > index a9b040ac3dee1..dbf08e3939582 100644
-> > --- a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
-> > +++ b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
-> 
-> [ ... ]
-> 
-> > @@ -119,19 +151,36 @@ allOf:
-> >    - $ref: /schemas/spi/spi-peripheral-props.yaml#
-> >    - if:
-> >        properties:
-> > -        adi,dc-dc-mode:
-> > -          enum: [1, 3]
-> > +        compatible:
-> > +          contains:
-> > +            const: adi,ad5413
-> >      then:
-> >        properties:
-> > +        adi,dc-dc-mode: false
-> > +        adi,dc-dc-ilim-microamp: false
-> >          adi,range-microvolt: false
-> > +        adi,range-microamp: false
-> >        required:
-> > -        - adi,range-microamp
-> > +        - adi,ch-func
-> >      else:
-> >        properties:
-> > -        adi,range-microamp: false
-> > +        adi,ch-func: false
-> >        required:
-> > -        - adi,range-microvolt
-> > +        - adi,dc-dc-mode
-> > +  - if:
-> > +      properties:
-> > +        adi,ch-func:
-> > +          const: 1
-> > +      required:
-> > +        - adi,ch-func
-> > +    then:
-> > +      required:
-> > +        - avss-supply
-> >    - if:
-> > +      properties:
-> > +        compatible:
-> > +          contains:
-> > +            const: adi,ad5758
-> >        anyOf:
-> >          - properties:
-> >              adi,dc-dc-mode:
-> 
-> [Severity: Low]
-> Should adi,ad5413 be documented in a separate binding file (adi,ad5413.yaml)
-> instead of sharing adi,ad5758.yaml?
-> 
-> Five of the six vendor properties are mutually exclusive between the two
-> parts, leaving only adi,slew-time-us shared.  Combining them expands allOf
-> into five interlocking if/then blocks to disallow properties per compatible
-> and split the avss-supply and adi,dc-dc-mode rules.
-> 
-> A single schema also forces reset-gpios to document opposite logical polarity
-> conventions depending on compatible.  Splitting adi,ad5413 into its own
-> schema avoids these conditionals while keeping both devices in
-> drivers/iio/dac/ad5758.c, matching other IIO DAC bindings such as
-> adi,ad3530r.yaml / adi,ad5710r.yaml and adi,ltc2664.yaml / adi,ltc2672.yaml.
 
-Given the diff is pretty hard to read, I'm inclined to agree.
+On Thu, 31 Dec 2026 16:56:15 +0100, Florian Lohoff wrote:
+> CN73xx, CN78xx and CNF75xx boot firmware describes the GPIO controller
+> as cavium,octeon-7890-gpio. The configuration registers are laid out
+> differently than on cavium,octeon-3860-gpio, so it needs its own
+> compatible string. The properties are the same.
+> 
+> Signed-off-by: Florian Lohoff <f@zz.de>
+> ---
+>  .../devicetree/bindings/gpio/cavium,octeon-3860-gpio.yaml     | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
 
-Rob
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+
