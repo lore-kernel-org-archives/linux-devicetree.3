@@ -1,56 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.165
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798677027;
-	b=c6Pwq1o0GgqOXDAvoySrqfz87RhOB4yH5zjDPt/xG/tiksJHF/MRAq4GEp6hNx/Agfhm
-	 iKjj2q8ub1uVkAMxEXtK04pbU9o1Wpbamf6EjN0LXeuh6Q5w3LtqVX5mPX78ojuUkNcqH
-	 1hM/1GH+f0uNUyeY5kH566awIxKTqlUQTfWhP/qTorNxjaLtFRcNT4XIvuXKPSvKqANsj
-	 zc55PJtUwz3UIuOgo4S6DSym/YnTF6q7l+4ThqV7WT5i7kY8JEcc2qITP+nvahwUTS8pO
-	 D//NnS//pWND9h0Yt+056A4MBwd8xlo45JLrwnqoc2enPaF/9RNqd/eky0lTug/59bg==
+	t=1798678413;
+	b=mGpRHOjyJ5JYLQ2PK2bK0qYIDFS42PEnHwAScSRilKA4uD7cFBE5gPS0SgxZFoefD/WR
+	 WMpxBVZ7ZExshf1/ORIAFT04kOze/dfygm+cJwY6LwPNEcwtayTX0Zq4Kdy/tvwiynR3n
+	 J5GgPozqOd0O7jMHxRwWtUh+2gbZvUbpjj+BItrTvpnsJmZypu31Yu85b/1UCm3yhqNpD
+	 uzNf/r7qLjELeEeSDrGym2yL8HiMbDcM+t9Wqh7PoSltXCxYrDNr+uTH3cpZZIDvwDm85
+	 74QsowX7064DL46KYVL1ehWtqwKcQCZ/eVXr5gC9ZhX8YJXMLpFkGEU+5xWXI/Cllqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798677027;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vMbBsunhXFK/vPYK6ytf2T43pxijHK5OXej0BkBDy3g=;
-	b=KM4E5dX+YuIOjh8F9d+bMwtDfxyb39P8/jWcQDlSsaw49M/qeEpmbzjLcb7bcP7Je+2j
-	 SykMd96ESXITV8UEGvraMtMlQCcAI7NVYtG91bKX9zsxP5+cTebLi592v9C5tqq/RneRk
-	 8wVNsZquPjH29HAq6AbfKAra0Nm3PhVnJriWeyiS/LbjOtEyhe+cQUiThW/pP2aKfbXrk
-	 cX1q7SwdgpGAb6S5P//ownnv3IVpPY8H6WScN1GjSiFnLxyVObeyo0+VTs2ISLxmLq7gt
-	 fUkVJWI+MWUKIBvyu9kINrVBtGoOeXZmJueikwuY3d17cGnRIgGkbG6BDp0SvpstGxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798678413;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vL9eGOJSVIc+QoFneV1eR9umHHPzgKtWj7pL8ieDWQQ=;
+	b=bAbtUDUvRJXZXX3vlAO5l4GtdbJz83GEmwjbX8FW2QjDxaGbmm2xQB/wy9n6T874mwHS
+	 O+ZC5aFNZywOJOy/YK4QP+zjGnOReGiu4YQTPIixHaUlGABWDxR6s4YhY46722pZkpx1o
+	 vjM+3187wXi6b3GnCxxN6c/EQ+DAXYN2DSLRWnYLcojvB8W9+nRgl2pccdF5s0UZ5WtTg
+	 nz+hjUV4CSYotFHp+NOck4fMHCt/2uKxcNNEdYPHG3pQ2YULcVmqB91OLOzCZ1m8tnCRq
+	 iIuYxqc+loid8+hFH8MNVx46OBnS0wsGJzjzIMRe70fD52bNH98x8UinUsnJKG29CUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lC57whHC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ya.ru;
+	spf=pass smtp.mailfrom=ya.ru;
+	dkim=pass header.d=ya.ru header.i=@ya.ru header.a=rsa-sha256 header.s=mail header.b=aUvUg24l;
+	arc=none smtp.remote-ip=51.250.60.165
+Received: from forward105d.mail.yandex.net (forward105d.mail.yandex.net [51.250.60.165])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2593606A31F;
-	Thu, 31 Dec 2026 00:30:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED877606A31F
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 00:53:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED877606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ya.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ya.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lC57whHC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 371C21F000DB;
-	Thu, 31 Dec 2026 00:30:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798677027;
-	bh=vMbBsunhXFK/vPYK6ytf2T43pxijHK5OXej0BkBDy3g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lC57whHCgZIuguMslYDHqikGLlu53PITYMTfkiQYpLcUu2hOH3sRHDN9kn77zGqly
-	 f43WvdRTXqoSoyek215fz32UAs5MDvvyH/03UW3RGuhhKkub7KLSKlpxs54HmDzvxv
-	 lC1VSkVlAvZjnIBu+bcafLmdc98+kgnaRLNBzXgXRtlqih5/avEGFUYAT7uzv5fTU4
-	 gFRQtyonObn1pMVTb5VBYgsjlw7wo8EJJvdoZV3kVHl1ZtnlaxFIfo/patGFJ6BW1n
-	 iWWipUqOFiaTsQVXmUrzqUkUGprPBgH7YVOVF61hGn8aElKUPC723Vugi7QPVV99Xv
-	 SZx3D8nS/fMDg==
-Message-ID: <sashiko-outbox-293421@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/3] arm64: dts: qcom: nord: Add GPU and GMU nodes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Akhil P Oommen" <akhilpo@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231-nord-gpu1-v3-1-85d21872d466@oss.qualcomm.com>
-References: <20261231-nord-gpu1-v3-0-85d21872d466@oss.qualcomm.com>
- <20261231-nord-gpu1-v3-1-85d21872d466@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=ya.ru header.i=@ya.ru header.a=rsa-sha256 header.s=mail header.b=aUvUg24l
+Received: from mail-nwsmtp-smtp-production-main-74 (mail-nwsmtp-smtp-production-main-74.yp-c.yandex.net)
+	by forward105d.mail.yandex.net (postfix) with ESMTPS id 0A765100030;
+	Thu, 31 Dec 2026 03:53:21 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-74 with ESMTPSA id HrbOEmFWNuQ0-r48xmZtt;
+	Thu, 31 Dec 2026 03:53:20 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ya.ru; s=mail;
+	t=1798678400; bh=vL9eGOJSVIc+QoFneV1eR9umHHPzgKtWj7pL8ieDWQQ=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=aUvUg24laPHG9SOhL9d0QmfmtYoOVwvbOpWp8Ysi9B7qzbRrWvoeTDyiZKRAhqO7e
+	 GG35W96/rPgqZsCDGXKnPFMxuBwfDNi14EQjdjIJdrbWfIA61tlBhGlCxJQsdDRPij
+	 jAOUhrLmCKJdD4AlhTKJyprD92wNmtMyGYRDC2nY=
+Authentication-Results: mail-nwsmtp-smtp-production-main-74; dkim=pass header.i=@ya.ru
+From: Artem Plotnikov <gmnie@ya.ru>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	Kaison Deng <dkx@t-chip.com.cn>,
+	Igor Velkov <iav@iav.lv>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	Artem Plotnikov <gmnie@ya.ru>
+Subject: [PATCH] arm64: dts: rockchip: Enable the NPU on ROC-RK3588-RT
+Date: Thu, 31 Dec 2026 03:53:16 +0300
+Message-ID: <20261231005316.934-1-gmnie@ya.ru>
+X-Mailer: git-send-email 2.55.0.windows.5
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,89 +71,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 00:30:26 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: qcom: nord: gmu_0 memnoc wired to GPUCC instead of
-  NWGCC
-- [Medium] arm64: dts: qcom: nord: gmu_opp_table_0 500 MHz mismatches
-  gpucc-nord
---
+Add the RK8602 NPU buck regulator on i2c1 (reg 0x42), wire it to the
+NPU power domain, and enable all three NPU cores and their IOMMUs on
+the Firefly ROC-RK3588-RT.
 
-commit 2067c73fece39c2204fd82922d86418fed8cffe7
-Author: Shivam Rawat <shivrawa@qti.qualcomm.com>
+Tested on Firefly ROC-RK3588-RT v1.0 with the rocket driver and Mesa
+Teflon (MobileNet V1).
 
-arm64: dts: qcom: nord: Add GPU and GMU nodes
+Suggested-by: Igor Velkov <iav@iav.lv>
+Signed-off-by: Artem Plotnikov <gmnie@ya.ru>
+---
+ .../arm64/boot/dts/rockchip/rk3588-roc-rt.dts | 56 +++++++++++++++++++
+ 1 file changed, 56 insertions(+)
 
-This commit adds the Adreno 753 GPU and GMU nodes to nord.dtsi and wires up
-their clocks, power domains, interconnects, and OPP tables in
-nord-embedded.dtsi.
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-roc-rt.dts b/arch/arm64/boot/dts/rockchip/rk3588-roc-rt.dts
+index 02d532c..f2e637d 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-roc-rt.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3588-roc-rt.dts
+@@ -422,6 +422,28 @@
+ 	};
+ };
+ 
++&i2c1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&i2c1m2_xfer>;
++	status = "okay";
++
++	vdd_npu_s0: regulator@42 {
++		compatible = "rockchip,rk8602";
++		reg = <0x42>;
++		fcs,suspend-voltage-selector = <1>;
++		regulator-name = "vdd_npu_s0";
++		regulator-boot-on;
++		regulator-min-microvolt = <550000>;
++		regulator-max-microvolt = <950000>;
++		regulator-ramp-delay = <2300>;
++		vin-supply = <&vcc5v0_sys>;
++
++		regulator-state-mem {
++			regulator-off-in-suspend;
++		};
++	};
++};
++
+ &i2c3 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&i2c3m0_xfer>;
+@@ -572,6 +594,10 @@
+ 	domain-supply = <&vdd_gpu_s0>;
+ };
+ 
++&pd_npu {
++	domain-supply = <&vdd_npu_s0>;
++};
++
+ &pinctrl {
+ 	audio {
+ 		hp_detect: headphone-detect {
+@@ -667,6 +693,36 @@
+ 	status = "okay";
+ };
+ 
++&rknn_core_0 {
++	npu-supply = <&vdd_npu_s0>;
++	sram-supply = <&vdd_npu_s0>;
++	status = "okay";
++};
++
++&rknn_core_1 {
++	npu-supply = <&vdd_npu_s0>;
++	sram-supply = <&vdd_npu_s0>;
++	status = "okay";
++};
++
++&rknn_core_2 {
++	npu-supply = <&vdd_npu_s0>;
++	sram-supply = <&vdd_npu_s0>;
++	status = "okay";
++};
++
++&rknn_mmu_0 {
++	status = "okay";
++};
++
++&rknn_mmu_1 {
++	status = "okay";
++};
++
++&rknn_mmu_2 {
++	status = "okay";
++};
++
+ &saradc {
+ 	vref-supply = <&vcc_1v8_s0>;
+ 	status = "okay";
+-- 
+2.53.0
 
-> diff --git a/arch/arm64/boot/dts/qcom/nord-embedded.dtsi b/arch/arm64/boo=
-t/dts/qcom/nord-embedded.dtsi
-> index bedbdac1dbde6..e364af8780f7c 100644
-> --- a/arch/arm64/boot/dts/qcom/nord-embedded.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/nord-embedded.dtsi
-> @@ -76,6 +76,85 @@ &crypto {
->  	status =3D "okay";
->  };
-> =20
-> +&gmu_0 {
-> +	clocks =3D <&gpucc GPU_CC_AHB_CLK>,
-> +		 <&gpucc GPU_CC_CX_GMU_CLK>,
-> +		 <&gpucc GPU_CC_CXO_CLK>,
-> +		 <&nwgcc NW_GCC_HSCNOC_GPU_AXI_CLK>,
-> +		 <&gpucc GPU_CC_MEMNOC_GFX_CLK>,
-> +		 <&gpucc GPU_CC_HUB_CX_INT_CLK>;
-> +	clock-names =3D "ahb",
-> +		      "gmu",
-> +		      "cxo",
-> +		      "axi",
-> +		      "memnoc",
-> +		      "hub";
-
-[Severity: High]
-Should the memnoc clock be wired to <&nwgcc NW_GCC_GPU_HSCNOC_GFX_CLK>
-instead of <&gpucc GPU_CC_MEMNOC_GFX_CLK>?
-
-Other Qualcomm SoC device trees wire the GMU memnoc clock to the GCC/NoC-si=
-de
-clock rather than GPU_CC_MEMNOC_GFX_CLK.
-
-In drivers/clk/qcom/nwgcc-nord.c, nw_gcc_gpu_hscnoc_gfx_clk is not critical
-or CLK_IGNORE_UNUSED and has no DT consumer.  clk_disable_unused() will gate
-it off and a6xx_gmu_resume() will never enable it, breaking GPU and GMU
-memory transactions across HSCNOC.
-
-[ ... ]
-
-> +	gmu_opp_table_0: opp-table {
-> +		compatible =3D "operating-points-v2";
-> +
-> +		opp-500000000 {
-> +			opp-hz =3D /bits/ 64 <500000000>;
-> +			opp-level =3D <RPMH_REGULATOR_LEVEL_SVS>;
-> +		};
-> +
-> +		opp-625000000 {
-> +			opp-hz =3D /bits/ 64 <625000000>;
-> +			opp-level =3D <RPMH_REGULATOR_LEVEL_SVS_L1>;
-> +		};
-> +	};
-
-[Severity: Medium]
-Does opp-500000000 match the Nord GMU clock plan?
-
-In drivers/clk/qcom/gpucc-nord.c, ftbl_gpu_cc_gmu_clk_src only defines
-416666667 Hz and 625000000 Hz.  At boot, a6xx_gmu_resume() sets the core
-clock to 416666667 Hz while a6xx_hfi_send_perf_table() sends 500 MHz at SVS
-and 625 MHz at SVS_L1 from this table to the GMU firmware.
-
-If the firmware expects the gpucc-nord.c clock plan, advertising 500 MHz at
-SVS can fail perf-table validation or cause a frequency/voltage mismatch;
-otherwise, gpucc-nord.c is missing the 500 MHz entry.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-nord-gpu1-=
-v3-0-85d21872d466@oss.qualcomm.com?part=3D1
