@@ -1,155 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798696066;
-	b=tSdxaqjEOFULkRGlo8xDEvz0SgHsi3KCxm1vG0ipHb3H4xDOQ/k4s1MO95rjTkq6v3/5
-	 H7Ei+S+MLMRip9Q9AtE1Q0uIbKCerjfS9ydGeGd3hzvAtDsclq2GAZ3sp+p1AUy9LX0HZ
-	 j+a9EOIC3o/PaHTL+bBaqUrKhB6F5XpxlT8KzMscCHtMMr1cRTO/g+xkf+Ze6Ss5sZvFz
-	 832w5nWBcZyxhqzywLBZDhVG6j5JsEA1CkVJ8oWvtFBApUGt/ETb7L6HRw37eMgYodyyl
-	 fVvTt/mqrSGf6KAv1gO70NTIAOJp+N/O7dX0aw4YGfB2l/ghaaWDT9Z6bOoG5a0nqqQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798696066;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=a8UIgmdh0jITNWcUL8X6Vd1OvlCIiEjwgzTwTZ0zRQY=;
-	b=1HNEqQBlvQqqkgltIGFQ5QE5f8PtzVqvMCYF15PhuM3jzN3pmkOb7qqgO9yRclAKe99x
-	 /ein3wIdOnuIP/ra+LtnUaQl8zMCxwP2u8OUvJatJY/r0GdX8fPnqvS/tzY5zLG4OElT9
-	 UQUD4VrI/O9I+fIHPY9g/s1GwBuqoAnv+nH7MV3+qAcTeywnDdLArK4r0w9axnUA28yCl
-	 C3/yNrN/Y8URQS0Fxqoj14f5b5fJLTxrFE8bfMa2INgzsA3J0Ilyn4YwdL2gqTfMZ4a10
-	 Wob/AOPaOHoS4TdFIuBSYDLhuwroG7TaJQSlYetiT1/OwBPONemwu8+LToWQijM6T6A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=HuYc0JU4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.4
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010004.outbound.protection.outlook.com [52.101.69.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798698838;
+	b=UII+VQ3eRNoc943aO80JwyRbnlRpjBa3F85iN3gfQ22XNfsTtuL6yc1CXRVU8xAGEh3K
+	 MklEsQt8RcSZeq3IrODhuMXHDclqOHd4nQLrJwYZD1hofa10BOKr7q7TvLgz6c92It+Sh
+	 Vp/lyZjW9mTt1T9p3ih4iRk5hAII82jjiPir1dhfcJDg3OWT6cymUx4d5VE2IU/kRQ0RU
+	 BVp9udGtWNnz9aoXFgRH/vG98McemlHXwKHA4BnepW4Lf7WFJP3k7uJw91ZYnQncXY3+P
+	 2xYrdWsP7JTJnrRFQ5Ah/TxJC7YlanAKu26Q2VtVddV+ATytkdGbzDAgKg/Zal7kQtg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798698838;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Bdk2vIlEMuyumtezg6FZpx4Mv/SMPEsuTHNowfxE+qM=;
+	b=ELovB5efYUV+avQmTeSOGK/SprywCXXImkBRl56A8KWLZzQ8ZBBwi2vMtEHOxioM5Y5g
+	 sZy3R7ECje+EPc5WPSeg7PeN+Qtfz1SX1OjYyYMRHN0rDWyTo222WefY+7KTijqIPsp53
+	 h9ecvbDFhtuPBmOtaUQArGzADyDkEKE61JzPZZRu26OHh80Lvzvru8s2CHm7HC3sxWOpt
+	 7Ngt/oKx3KSapMg/M4otFYmVj0HFAxXXlIoOWiOb5S1T96FggNK4godIP/N/RIObHgDtZ
+	 x3/eE7gl7hA70neg1PJ51NaNU+zZKziNvRTZeP4AOAS/LUaB6TXGwFEnvAirFs6zaow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BCovOHIi;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F0E606A31F;
-	Thu, 31 Dec 2026 05:47:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F0E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55616606A683;
+	Thu, 31 Dec 2026 06:33:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55616606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=HuYc0JU4
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IHaB6EP1xAu1PUXTnU9wp9h5kE9aQek45XfM6OVIoP/PmFnkuaocXH20/q+DpibwdCDdizDAMgIp728Vd+u25SxgdMCYhWQvgUlcShwoz+W6PJcw/O4jTMxp8Q0w7QGjKq8DPFGqjI0IkmM2emhvRJxGILNWGoaBuVX6axMi8b7JWDELaZMv3+phWffrvsJkr8h4JaGcpf24BE/vrVxonsihE2LRnnB8ZgxeeiYcWPcOCTdwYeKwpECYTzHC2h+p8sE+50La0y4GaKxVoDs/ObcHNpCTzyCoxaEJj1t68OUGByMlqQYKrkoEXCtC+ZvxcJBu7rnMxvftH53Bz+aKeg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=a8UIgmdh0jITNWcUL8X6Vd1OvlCIiEjwgzTwTZ0zRQY=;
- b=rvuPv1lBuDsODDbnQuEoEK5Il0pDVyg76NCyJ42ZFLk77fjx/effMwApaexb8YezBedEuUin5kjsv3YsrmpnKCGF1JdgH6ZChkd0f1hR9SMPcQ7WK37LhptBTJyr7pUx3Zf7XLbjlL3aWENKJYzv2FlRp18qeO6MDQPxzudszyw+l0PfFt8ja+7LfF4bhPyoUGQJVsKnZilXxf8OrLKmpR2ffMxkc9f2TOJ9aSyqJs/mDEZYTHWtEfhxnloCbz1+SJ2ZpN3G7JAefzC15Cxbg4tCnERHseeUkwuW1xqqie1ICW4wUFMif4ovApkiDOSqV+K+0v1ytphQJDbPDq44lg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=a8UIgmdh0jITNWcUL8X6Vd1OvlCIiEjwgzTwTZ0zRQY=;
- b=HuYc0JU4bAraYNwVZbGvmJ8ySdk0zmTjbGnxjUyEAgYEDxCCEo2HKzMdoScsOVRGDVuyqopzU7rlbx0Jtg1jf6TxbAgq9wkyuMOVokaMiFW1dpaHkZqBZCZaWjqwUM0ZiTy/ccdBKjw+wzzFokIB/4xTIJSCpIF7+tpPrfGSKjMj9tpIz65L0Dx9ZH4XQfOO/0pUs1XOaD+GSIEqiRLszQXX8zCLAf008YNgiGvdiQgUMCON2IY5Nf+hpYUrNs0mGzEnQfLVQ7ajlQMWRXPTL3OVxD3mAB6TfUowFxLg2N3DvAyLoPLfT6aDKEC/V1N6G5mn+lph1Gt434q8vcR3Gw==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by PA4PR04MB7549.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 31 Dec
- 2026 05:47:42 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%5]) with mapi id 15.21.0779.008; Thu, 31 Dec 2026
- 05:47:41 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: Marek Vasut <marex@nabladev.com>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>
-CC: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "David S. Miller"
-	<davem@davemloft.net>, Andrew Lunn <andrew@lunn.ch>, Clark Wang
-	<xiaoning.wang@nxp.com>, Claudiu Manoil <claudiu.manoil@nxp.com>, Conor
- Dooley <conor+dt@kernel.org>, Eric Dumazet <edumazet@kernel.org>, Frank Li
-	<frank.li@nxp.com>, Jakub Kicinski <kuba@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
-	<robh@kernel.org>, "UNGLinuxDriver@microchip.com"
-	<UNGLinuxDriver@microchip.com>, Vladimir Oltean <olteanv@gmail.com>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linuxppc-dev@lists.ozlabs.org"
-	<linuxppc-dev@lists.ozlabs.org>
-Subject: RE: [net-next,PATCH v2 1/3] dt-bindings: net: dsa: Document optional
- MDIO clock
-Thread-Topic: [net-next,PATCH v2 1/3] dt-bindings: net: dsa: Document optional
- MDIO clock
-Thread-Index: AQHdmG4TrjB1wFBZckyU9ExRlmFzRLd2YS5ggAAirQCAAB83YA==
-Date: Thu, 31 Dec 2026 05:47:41 +0000
-Message-ID:
- <AS4PR04MB9338E0F167D516D069F25781882FA@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261230145707.213850-1-marex@nabladev.com>
- <AS4PR04MB93384A0C5F99B7495CD6A80B882FA@AS4PR04MB9338.eurprd04.prod.outlook.com>
- <f1bc7217-3cef-4f9f-9c42-1f0cb90fdf97@nabladev.com>
-In-Reply-To: <f1bc7217-3cef-4f9f-9c42-1f0cb90fdf97@nabladev.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|PA4PR04MB7549:EE_
-x-ms-publictraffictype: Email
-client-request-id: 8311fcee-cac0-4de4-b1aa-2238a431a309
-request-id: aac9d03d-1817-4afb-3dd0-08df670195f6
-x-ms-office365-filtering-correlation-id: aac9d03d-1817-4afb-3dd0-08df670195f6
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|7416014|23010399003|19092799006|261223233116899003|366016|1800799024|11063799006|56012099006|4143699003|38070700021|22082099003|18002099003|261026121527099003|261022075727099003|10067099003;
-x-microsoft-antispam-message-info:
- vB5u6g115xbkfoCx/YKvPjhaG7h8OO+SVCkaxHiyek4OKXA9Q3qTq8/W9nap2dQj58CmDbQHJho8qWc410jeN1G1cqbACJyFIxqdPDVxigM2GL8+IYmOCWAFXzj3Xky2Ompg8OJnzB5AuKQ+2FL+t4iCVCveDAXY9KQLv1CEHIiccuUtjj6HhG9tKMG98qmJ4c7+HcH2pc3DvzOA7Ba2m1FeMhJxm+EIS4BHSwgSZv9VKkVmxq61mMANiVpfo0hjpzQit37aLi068irIQr+Ma1dR87cU696KKwzf6/wSLNnIxPDwiijGlSCunYWdvSGzkyBVOdrHa9PTZN4lvL+NeZ03KC6Syfpzv7YT9dSXpoihTxgivhfhkidcn046GDWqmNUcc3SvfUz2U/Zd7cbDaJ11iWiTNbha5Y6UvTkROf8aJ+j/luipNdA/mm6neaXu23P6+ilkS7JgyRDT3FHzeY6sEKueDVSkA0WYMyHVP3+MwPDMbk6U4JVjbo4m1NZO6s+sKzbg8OjqyRgZd9wzRADOesGm2LsNUOoTnQg6uukx+pfWsrGCyTsbUDS112KsD+Ivb/ENB6AovsGl/Q1fO+2xG/zm+k5OSOOIe4ywZxHAd33UZEi8eMM3yCeEha3tCpMrbwNYSdkNquzGfQKjG8SUIN30fDvkNzedIHrfoSOLCwJsT9Z3yhmKnllgThdVU8R11A35XF0dmivQCGMEqzzGAwLWlLPiRN5QTZw26aI=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(19092799006)(261223233116899003)(366016)(1800799024)(11063799006)(56012099006)(4143699003)(38070700021)(22082099003)(18002099003)(261026121527099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?OaYwAc5d0R/7N9I33gydehpQz3jl1EpkEBrr5FxxGksk1eaaNKo79n65Lwlq?=
- =?us-ascii?Q?PobGLqqb1VlKu6+V9+Od5yikSZebnw4KJoNoxtnViqaZCCmtaxQan36gEEmp?=
- =?us-ascii?Q?r/DPzKUhNCLvbxLC6DCxoPzE/eXCewBwnL9Of8LxwZ1vI9C8vBVJ8g0j9C//?=
- =?us-ascii?Q?CyPlPyV6Q6XAD6L7aikzRrhXlfJohwzOzZ4DJsQWj3v97ABDfKxYJ0/Hk3oF?=
- =?us-ascii?Q?Pqb1JSLCYvGyKRpw5NWAcHm0nd/XxWSyDF+jONdaZPiPsYoMOUL0t00ElPj5?=
- =?us-ascii?Q?+vVbGL0pEnPjX7YE3dBwfdlKMXrQa/DkWnUs6dK12ei4kP3OyzUtaTZKa/It?=
- =?us-ascii?Q?t2IJc+2GYH+hbDm+xA8coNEsiBXVehN8WjPYc1LvJ1eAxFYNyjnG6puKi5hg?=
- =?us-ascii?Q?5QrbtucDqC/uitTL7cF4UdHAfOaUa9hapc9Xp3VIqVSjDG1OVg6E/CfxsBGu?=
- =?us-ascii?Q?+5AHul41lb6nvaR1nrrLDpE6YTKFlU2V3mYeRuuVAv1rbgGi+YLqfyHfbeOf?=
- =?us-ascii?Q?LpmBWmtFyk5gJfwjHAV8CJ4HGv14XSE6VtXc4cbE7uzO/UpWKjgl7lreJ4FZ?=
- =?us-ascii?Q?XjTTmU6/KEvF9HUwcXdG8tytlRO3uYQGc5o8SKa4chqUgaHrKlKY87KGOt2z?=
- =?us-ascii?Q?ZgTNMV/UKijOHzDSRKx0Xl1Cm51V0MPWOf+9iAvxOriv5rRAJAW/ft2BSGiw?=
- =?us-ascii?Q?vwvBOwLlMtH/EH/Fn2BaOKamJUl0pHfsO5adndB/7eviNQMvOvnOlX1dqvaV?=
- =?us-ascii?Q?GJ8DBj8HK+gq9HVp2fmmU4jTOrEpTCVemVsyX7s5WLg5YSOOfpVKdhTk9ZhY?=
- =?us-ascii?Q?EZsQXqNMtXxvhwRLyy42foJCJecuuFX3cesIdvVsfddiidwjZUa7T6AQVjFe?=
- =?us-ascii?Q?4sO1wuAtf4rMVG3MlwTo4CG6dw6Rr/xQrCJcYDHUy+hvIDWOu+x6wA9j6iS3?=
- =?us-ascii?Q?uBSfnjMzxYGJaAtp/Zi8gNx3hFmaFZBXtcPeFWz304QKK5qtnB2EPBGHbhqb?=
- =?us-ascii?Q?V2nT8vgfCkqYOaHoAfZjXzbRKHJnqg6iAzIl9+91s3eW/2y5ChE7HPP5oF+/?=
- =?us-ascii?Q?CL7FWaFO/s4JFlsibSXXXfMeOtwim/UcNRbTeJv8cZVx4PG7K1iM+Vuvj6Zi?=
- =?us-ascii?Q?OsdDq5uW0lb37R7bsNkPRMMIztQNmxfAjag45fNMlgYSOuy802pwuTyr1c7W?=
- =?us-ascii?Q?cMC9lFwJ9m5nBrnnaVKXMx/5zL8xOpZMX7+Yih5RjwhjzW7jkg9E4kTOEgyB?=
- =?us-ascii?Q?3nYd1NinJ6TtURp0xUF4DJTu1gPAxN+QsGyPezLjr7vxHfNund90lpLuKhYu?=
- =?us-ascii?Q?JITXTC+Q/LR6rUDXWMNk0HC+ocPz//+bEQPKgevn4mEyv9cvqmDu7acKbVuf?=
- =?us-ascii?Q?7N5B67BzqKCEN1yn2WGxiIV1SJ+sZWejuCpwCBJbYXKdySlEj+MztkHUvwya?=
- =?us-ascii?Q?QGBEnNDdRXS+aN1KC2Kn5UH6gvhUQjIC2AU+9VJaG6+nDcZA4Sg5+lX8cnA4?=
- =?us-ascii?Q?/NhcRI6gUC/HFgf7SuWZyL2tcmeCNe7ebcMdSNHPDPRb+09UOHbI2/JwS7aO?=
- =?us-ascii?Q?rhI6yZYW8xh8HlbSgWbmhDXihOklrYXpTVoIBOqyJIhkUKPs6DpxBFsyZs3x?=
- =?us-ascii?Q?Ynbl1EBZwry900M1nFHZYaxzCfos4q2QmOy4ZAqpgvB9X0ROp8oF4WSekIyM?=
- =?us-ascii?Q?FQobXMmc9bNPcx2uleJA3tls0Zuuxaf9BexpUUKWvAYpaTjX?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BCovOHIi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798698837; x=1830234837;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Bdk2vIlEMuyumtezg6FZpx4Mv/SMPEsuTHNowfxE+qM=;
+  b=BCovOHIibHspYwqtYWlGfslhijMYNixZHBgjC6tug+xRX7Uaq2kSsEwh
+   zjEhU0DiSKv+ijJEp93L5OqtHx+2whFr5p4tU0DxGd9kJZru8qjDUYxUC
+   P1Yq/Kjghor92fDj2wYlwwFgk5mz8uKmIJTtI416IHAorT2lKay+PWdw2
+   qoPgTmpsZHeqU6VilT+Ea08kWeeQLV/X38Pur51H/QTbfdiBy+nIOsHxv
+   LiwQ0Fgdk1E6wMMyA8nnhCid3pVA8dZ/+05ElZVqVG3++5ggqzmW7heTg
+   l4lFz2AUzk7Stsm6txQhdHzZ8Y1w8E2c+jR1HvQae3pVGoHitwE55xVnO
+   w==;
+X-CSE-ConnectionGUID: 2AxvpUknSHubXVviK25z1A==
+X-CSE-MsgGUID: IxAudwDaQCiJ80W1LZiXRw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7579478"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7579478"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 22:33:57 -0800
+X-CSE-ConnectionGUID: JlLcLtSiQ+SrLZrH7nFaRQ==
+X-CSE-MsgGUID: 5vHn3EB6SSCySKEYQazVkw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="21010833"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa007.jf.intel.com with ESMTP; 30 Dec 2026 22:33:53 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xj9jT-000000000JP-301N;
+	Thu, 31 Dec 2026 06:33:51 +0000
+Date: Thu, 31 Dec 2026 07:33:11 +0100
+From: kernel test robot <lkp@intel.com>
+To: Karthik S <karthik.s@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin
+ controller driver
+Message-ID: <20261231072404.5g4B5tN9-lkp@intel.com>
+References: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -159,50 +89,297 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: aac9d03d-1817-4afb-3dd0-08df670195f6
-X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 05:47:41.7718
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: M7SfbOJ81BFwEJ0D98g35Rp7Ke1s+Sw1T2cu87xm9DFDixMyyepJrqLz4qy9SPwIUpXQKYLVAzWrGG2oF4vF+w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB7549
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 
-> On 12/31/26 2:59 AM, Wei Fang wrote:
-> >> +  clocks:
-> >> +    items:
-> >> +      - description: MDIO reference clock.
-> >> +
-> >> +  clock-names:
-> >> +    items:
-> >> +      - const: ref
-> >
-> > We already have a 'ref' clock name in ethernet-port node. So, the
-> > name is a duplicate. See below
-> >           clocks:
-> >              items:
-> >                - description: MAC transmit/receive reference clock.
-> >
-> >            clock-names:
-> >              items:
-> >                - const: ref
-> >
-> > I would like to designate this clock as the NETC system clock-which,
-> > in fact, is what it actually is-rather than as an MDIO reference clock,
-> > given that it serves other purposes as well.
-> >
-> > I already have some local patches that adds this support; however,
-> > since I have other patches currently under review, I haven't been able
-> > to send them for review yet. If you would like to implement this suppor=
-t
-> > yourself, you are welcome to refer to my patches.
-> Would it be possible to do what Andrew suggested -- add the clock into
-> mdio.yaml itself ?
+Hi Karthik,
 
-Yes, that is a good idea which is a generic solution, and other drivers can
-reuse it.
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on next-20261229]
+[also build test ERROR on linus/master]
+[cannot apply to brgl/gpio/for-next v7.4 v7.4-rc7 v7.4-rc6 v7.4]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Karthik-S/dt-bindings-pinctrl-qcom-add-QCS615-LPASS-LPI-pin-controller/20261230-121719
+base:   next-20261229
+patch link:    https://lore.kernel.org/r/20261230064720.2583405-3-karthik.s%40oss.qualcomm.com
+patch subject: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
+config: riscv-randconfig-r2310-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231072404.5g4B5tN9-lkp@intel.com/config)
+compiler: riscv32-linux-gcc (GCC) 8.5.0
+sparse: v0.6.5-rc1-508-g28d5bf99
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231072404.5g4B5tN9-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231072404.5g4B5tN9-lkp@intel.com/
+
+All error/warnings (new ones prefixed by >>):
+
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:178:32: error: static declaration of 'lpi_pinctrl_pm_ops' follows non-static declaration
+    static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
+                                   ^~~~~~~~~~~~~~~~~~
+   In file included from drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:13:
+   drivers/pinctrl/qcom/pinctrl-lpass-lpi.h:149:32: note: previous declaration of 'lpi_pinctrl_pm_ops' was here
+    extern const struct dev_pm_ops lpi_pinctrl_pm_ops;
+                                   ^~~~~~~~~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:62:12: warning: 'gpio31_pins' defined but not used [-Wunused-variable]
+    static int gpio31_pins[] = { 31 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:61:12: warning: 'gpio30_pins' defined but not used [-Wunused-variable]
+    static int gpio30_pins[] = { 30 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:60:12: warning: 'gpio25_pins' defined but not used [-Wunused-variable]
+    static int gpio25_pins[] = { 25 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:59:12: warning: 'gpio24_pins' defined but not used [-Wunused-variable]
+    static int gpio24_pins[] = { 24 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:58:12: warning: 'gpio23_pins' defined but not used [-Wunused-variable]
+    static int gpio23_pins[] = { 23 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:57:12: warning: 'gpio22_pins' defined but not used [-Wunused-variable]
+    static int gpio22_pins[] = { 22 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:56:12: warning: 'gpio21_pins' defined but not used [-Wunused-variable]
+    static int gpio21_pins[] = { 21 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:55:12: warning: 'gpio20_pins' defined but not used [-Wunused-variable]
+    static int gpio20_pins[] = { 20 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:54:12: warning: 'gpio18_pins' defined but not used [-Wunused-variable]
+    static int gpio18_pins[] = { 18 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:53:12: warning: 'gpio17_pins' defined but not used [-Wunused-variable]
+    static int gpio17_pins[] = { 17 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:52:12: warning: 'gpio16_pins' defined but not used [-Wunused-variable]
+    static int gpio16_pins[] = { 16 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:51:12: warning: 'gpio15_pins' defined but not used [-Wunused-variable]
+    static int gpio15_pins[] = { 15 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:50:12: warning: 'gpio14_pins' defined but not used [-Wunused-variable]
+    static int gpio14_pins[] = { 14 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:49:12: warning: 'gpio13_pins' defined but not used [-Wunused-variable]
+    static int gpio13_pins[] = { 13 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:48:12: warning: 'gpio12_pins' defined but not used [-Wunused-variable]
+    static int gpio12_pins[] = { 12 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:47:12: warning: 'gpio7_pins' defined but not used [-Wunused-variable]
+    static int gpio7_pins[] = { 7 };
+               ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:46:12: warning: 'gpio6_pins' defined but not used [-Wunused-variable]
+    static int gpio6_pins[] = { 6 };
+               ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:45:12: warning: 'gpio5_pins' defined but not used [-Wunused-variable]
+    static int gpio5_pins[] = { 5 };
+               ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:44:12: warning: 'gpio4_pins' defined but not used [-Wunused-variable]
+    static int gpio4_pins[] = { 4 };
+               ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:43:12: warning: 'gpio3_pins' defined but not used [-Wunused-variable]
+    static int gpio3_pins[] = { 3 };
+               ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:42:12: warning: 'gpio2_pins' defined but not used [-Wunused-variable]
+    static int gpio2_pins[] = { 2 };
+               ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:41:12: warning: 'gpio1_pins' defined but not used [-Wunused-variable]
+    static int gpio1_pins[] = { 1 };
+               ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:40:12: warning: 'gpio0_pins' defined but not used [-Wunused-variable]
+    static int gpio0_pins[] = { 0 };
+               ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:39:12: warning: 'gpio29_pins' defined but not used [-Wunused-variable]
+    static int gpio29_pins[] = { 29 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:38:12: warning: 'gpio28_pins' defined but not used [-Wunused-variable]
+    static int gpio28_pins[] = { 28 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:37:12: warning: 'gpio27_pins' defined but not used [-Wunused-variable]
+    static int gpio27_pins[] = { 27 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:36:12: warning: 'gpio26_pins' defined but not used [-Wunused-variable]
+    static int gpio26_pins[] = { 26 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:35:12: warning: 'gpio19_pins' defined but not used [-Wunused-variable]
+    static int gpio19_pins[] = { 19 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:34:12: warning: 'gpio11_pins' defined but not used [-Wunused-variable]
+    static int gpio11_pins[] = { 11 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:33:12: warning: 'gpio10_pins' defined but not used [-Wunused-variable]
+    static int gpio10_pins[] = { 10 };
+               ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:32:12: warning: 'gpio9_pins' defined but not used [-Wunused-variable]
+    static int gpio9_pins[] = { 9 };
+               ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:31:12: warning: 'gpio8_pins' defined but not used [-Wunused-variable]
+    static int gpio8_pins[] = { 8 };
+               ^~~~~~~~~~
 
 
+vim +/lpi_pinctrl_pm_ops +178 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
+
+    30	
+  > 31	static int gpio8_pins[] = { 8 };
+  > 32	static int gpio9_pins[] = { 9 };
+  > 33	static int gpio10_pins[] = { 10 };
+  > 34	static int gpio11_pins[] = { 11 };
+  > 35	static int gpio19_pins[] = { 19 };
+  > 36	static int gpio26_pins[] = { 26 };
+  > 37	static int gpio27_pins[] = { 27 };
+  > 38	static int gpio28_pins[] = { 28 };
+  > 39	static int gpio29_pins[] = { 29 };
+  > 40	static int gpio0_pins[] = { 0 };
+  > 41	static int gpio1_pins[] = { 1 };
+  > 42	static int gpio2_pins[] = { 2 };
+  > 43	static int gpio3_pins[] = { 3 };
+  > 44	static int gpio4_pins[] = { 4 };
+  > 45	static int gpio5_pins[] = { 5 };
+  > 46	static int gpio6_pins[] = { 6 };
+  > 47	static int gpio7_pins[] = { 7 };
+  > 48	static int gpio12_pins[] = { 12 };
+  > 49	static int gpio13_pins[] = { 13 };
+  > 50	static int gpio14_pins[] = { 14 };
+  > 51	static int gpio15_pins[] = { 15 };
+  > 52	static int gpio16_pins[] = { 16 };
+  > 53	static int gpio17_pins[] = { 17 };
+  > 54	static int gpio18_pins[] = { 18 };
+  > 55	static int gpio20_pins[] = { 20 };
+  > 56	static int gpio21_pins[] = { 21 };
+  > 57	static int gpio22_pins[] = { 22 };
+  > 58	static int gpio23_pins[] = { 23 };
+  > 59	static int gpio24_pins[] = { 24 };
+  > 60	static int gpio25_pins[] = { 25 };
+  > 61	static int gpio30_pins[] = { 30 };
+  > 62	static int gpio31_pins[] = { 31 };
+    63	
+    64	static const struct pinctrl_pin_desc qcs615_lpi_pins[] = {
+    65		PINCTRL_PIN(0,  "gpio0"),
+    66		PINCTRL_PIN(1,  "gpio1"),
+    67		PINCTRL_PIN(2,  "gpio2"),
+    68		PINCTRL_PIN(3,  "gpio3"),
+    69		PINCTRL_PIN(4,  "gpio4"),
+    70		PINCTRL_PIN(5,  "gpio5"),
+    71		PINCTRL_PIN(6,  "gpio6"),
+    72		PINCTRL_PIN(7,  "gpio7"),
+    73		PINCTRL_PIN(8,  "gpio8"),
+    74		PINCTRL_PIN(9,  "gpio9"),
+    75		PINCTRL_PIN(10, "gpio10"),
+    76		PINCTRL_PIN(11, "gpio11"),
+    77		PINCTRL_PIN(12, "gpio12"),
+    78		PINCTRL_PIN(13, "gpio13"),
+    79		PINCTRL_PIN(14, "gpio14"),
+    80		PINCTRL_PIN(15, "gpio15"),
+    81		PINCTRL_PIN(16, "gpio16"),
+    82		PINCTRL_PIN(17, "gpio17"),
+    83		PINCTRL_PIN(18, "gpio18"),
+    84		PINCTRL_PIN(19, "gpio19"),
+    85		PINCTRL_PIN(20, "gpio20"),
+    86		PINCTRL_PIN(21, "gpio21"),
+    87		PINCTRL_PIN(22, "gpio22"),
+    88		PINCTRL_PIN(23, "gpio23"),
+    89		PINCTRL_PIN(24, "gpio24"),
+    90		PINCTRL_PIN(25, "gpio25"),
+    91		PINCTRL_PIN(26, "gpio26"),
+    92		PINCTRL_PIN(27, "gpio27"),
+    93		PINCTRL_PIN(28, "gpio28"),
+    94		PINCTRL_PIN(29, "gpio29"),
+    95		PINCTRL_PIN(30, "gpio30"),
+    96		PINCTRL_PIN(31, "gpio31"),
+    97	};
+    98	
+    99	static const char * const i2s1_clk_groups[] = { "gpio8" };
+   100	static const char * const i2s1_ws_groups[] = { "gpio9" };
+   101	static const char * const i2s1_data_groups[] = { "gpio10", "gpio11" };
+   102	static const char * const spkr_i2s_mclk_a_groups[] = { "gpio19" };
+   103	static const char * const i2s2_clk_groups[] = { "gpio23" };
+   104	static const char * const i2s2_ws_groups[] = { "gpio24" };
+   105	static const char * const i2s2_data_groups[] = { "gpio25", "gpio26", "gpio27", "gpio28" };
+   106	static const char * const dmic1_clk_groups[] = { "gpio26" };
+   107	static const char * const dmic1_data_groups[] = { "gpio27" };
+   108	static const char * const dmic2_clk_groups[] = { "gpio28" };
+   109	static const char * const dmic2_data_groups[] = { "gpio29" };
+   110	
+   111	static const struct lpi_pingroup qcs615_groups[] = {
+   112		LPI_PINGROUP(0,  LPI_NO_SLEW, _, _, _, _),
+   113		LPI_PINGROUP(1,  LPI_NO_SLEW, _, _, _, _),
+   114		LPI_PINGROUP(2,  LPI_NO_SLEW, _, _, _, _),
+   115		LPI_PINGROUP(3,  LPI_NO_SLEW, _, _, _, _),
+   116		LPI_PINGROUP(4,  LPI_NO_SLEW, _, _, _, _),
+   117		LPI_PINGROUP(5,  LPI_NO_SLEW, _, _, _, _),
+   118		LPI_PINGROUP(6,  LPI_NO_SLEW, _, _, _, _),
+   119		LPI_PINGROUP(7,  LPI_NO_SLEW, _, _, _, _),
+   120		LPI_PINGROUP(8,  LPI_NO_SLEW, _, _, i2s1_clk, _),
+   121		LPI_PINGROUP(9,  LPI_NO_SLEW, _, _, i2s1_ws, _),
+   122		LPI_PINGROUP(10, LPI_NO_SLEW, _, _, _, i2s1_data),
+   123		LPI_PINGROUP(11, LPI_NO_SLEW, _, i2s1_data, _, _),
+   124		LPI_PINGROUP(12, LPI_NO_SLEW, _, _, _, _),
+   125		LPI_PINGROUP(13, LPI_NO_SLEW, _, _, _, _),
+   126		LPI_PINGROUP(14, LPI_NO_SLEW, _, _, _, _),
+   127		LPI_PINGROUP(15, LPI_NO_SLEW, _, _, _, _),
+   128		LPI_PINGROUP(16, LPI_NO_SLEW, _, _, _, _),
+   129		LPI_PINGROUP(17, LPI_NO_SLEW, _, _, _, _),
+   130		LPI_PINGROUP(18, LPI_NO_SLEW, _, _, _, _),
+   131		LPI_PINGROUP(19, LPI_NO_SLEW, spkr_i2s_mclk_a, _, _, _),
+   132		LPI_PINGROUP(20, LPI_NO_SLEW, _, _, _, _),
+   133		LPI_PINGROUP(21, LPI_NO_SLEW, _, _, _, _),
+   134		LPI_PINGROUP(22, LPI_NO_SLEW, _, _, _, _),
+   135		LPI_PINGROUP(23, LPI_NO_SLEW, _, _, i2s2_clk, _),
+   136		LPI_PINGROUP(24, LPI_NO_SLEW, i2s2_ws, _, _, _),
+   137		LPI_PINGROUP(25, LPI_NO_SLEW, i2s2_data, _, _, _),
+   138		LPI_PINGROUP(26, LPI_NO_SLEW, dmic1_clk, i2s2_data, _, _),
+   139		LPI_PINGROUP(27, LPI_NO_SLEW, dmic1_data, i2s2_data, _, _),
+   140		LPI_PINGROUP(28, LPI_NO_SLEW, dmic2_clk, i2s2_data, _, _),
+   141		LPI_PINGROUP(29, LPI_NO_SLEW, dmic2_data, _, _, _),
+   142		LPI_PINGROUP(30, LPI_NO_SLEW, _, _, _, _),
+   143		LPI_PINGROUP(31, LPI_NO_SLEW, _, _, _, _),
+   144	};
+   145	
+   146	static const struct lpi_function qcs615_functions[] = {
+   147		LPI_FUNCTION(i2s1_clk),
+   148		LPI_FUNCTION(i2s1_ws),
+   149		LPI_FUNCTION(i2s1_data),
+   150		LPI_FUNCTION(spkr_i2s_mclk_a),
+   151		LPI_FUNCTION(i2s2_clk),
+   152		LPI_FUNCTION(i2s2_ws),
+   153		LPI_FUNCTION(i2s2_data),
+   154		LPI_FUNCTION(dmic1_clk),
+   155		LPI_FUNCTION(dmic1_data),
+   156		LPI_FUNCTION(dmic2_clk),
+   157		LPI_FUNCTION(dmic2_data),
+   158	};
+   159	
+   160	static const struct lpi_pinctrl_variant_data qcs615_lpi_data = {
+   161		.pins = qcs615_lpi_pins,
+   162		.npins = ARRAY_SIZE(qcs615_lpi_pins),
+   163		.groups = qcs615_groups,
+   164		.ngroups = ARRAY_SIZE(qcs615_groups),
+   165		.functions = qcs615_functions,
+   166		.nfunctions = ARRAY_SIZE(qcs615_functions),
+   167	};
+   168	
+   169	static const struct of_device_id lpi_pinctrl_of_match[] = {
+   170		{
+   171			.compatible = "qcom,qcs615-lpass-lpi-pinctrl",
+   172			.data = &qcs615_lpi_data,
+   173		},
+   174		{ }
+   175	};
+   176	MODULE_DEVICE_TABLE(of, lpi_pinctrl_of_match);
+   177	
+ > 178	static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
+   179		RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+   180	};
+   181	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
