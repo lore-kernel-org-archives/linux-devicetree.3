@@ -1,85 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798754595;
-	b=ebtTxGst6JGbtwCwb51bnHijNn8UnDmicb7EBLahvwmcwdT81FNIByQ26xfDvk7PCVL2
-	 8/qXsGgoKUnzffBDrvcMfCGsFmhXjIpd1jKZTJG+TH6oZbrSpx0PHPtIxRWjhEycC0QEr
-	 jsMhWFIXIim2wC8a46PHqSqm0X+U2HrnU1Xpuy/syg+UgTIB31lwbhyZDByyadCX+0bYL
-	 M8VpYt9cIbNZzu3Zf8qanuVUqTeeltPqXxmciwpZonOW9Dyzsv+a0tbQXL3692Et9Vnzd
-	 OKUTTkNnBZMqFsL5Ov2KhZQBogow0gBDD/RnuGjGm8z/z4FKEknlwZaHbLneTIqLl0g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798754595;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
-	b=0oWeiqXdXjVDUmx84Lt/AwlpVlAz06TeXK4gu4K8fUS1yil8Ue4CcLn9rDE3rURMyuG6
-	 lO6U8mfX+CuK8wFwhfTSUnVZUHOAWJ7vOLaWhdtODYVECHKa6DdpaXedv0agwims556yb
-	 QOAWt3r0JiRIvO5KSCRmLR2+dDjCzyfimoBke6fll62bY6FpF1hM/Fw5eUG0ODWVnSosP
-	 mSH//p2FloXlDg0hT6fq0Atcxk+esPSHa9UudQUfjds8Nwef8BUbqJOolnJER67hLt9Qh
-	 UVtanG7v6u4/3QBTVk0ZwXfFaqnj+MfD//wEJ34sOY7slhJhovGZRxLmygbqUP9pW6w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798760760;
+	b=2ncLOuO7qJuvGN35T5cLUIRhEVOKP9y7RO+uTiDwYG75xpprS5sfJGdidB45gbmQiwsj
+	 NYD0jNmvy+exnmZrW2kTVFjWTrYnZVZI6GCspE6vnLn+DLG105fz3DpXou4WK3cHKRh2n
+	 MpTV0vBwBj0D48iZDcvVfNxUR0WR2kCDS2atbVMW2LpsAbpelL+Iae66BZVxRaaS/6hiS
+	 I6yWhR38HQOTPZGRkCESWQb8HdXTt8GJziYHoAlIvsOyeiOxksfydVWC6CrSId5dg+aVz
+	 D/F7z0r5TUreT/rfOqOZg8xdibS+IdLo1EmA6D2cWEhiRujEJPiCGFuB4w56+OgdaQA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798760760;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=HjmdfOGr1I+JlhIcrggZPw/anrdHPfLApNpP6bfuw3M=;
+	b=rkI5VzAYDEAx0LFYkDItHNdxup46TvkwsiEbDfN/7ZdRV2VdQwhezPmi9lA1/49CyNcR
+	 aHbHWJR/zQzEjRh7FmidE3TpdwJGANa5WmqQKuFILRNXiiKGJf6iK/UfLagJRUVzF6c7c
+	 WjYoWSnbsAE3h3VMlVW/EJm5zIhDiXEMjHjnSka/wMbY7lWkXb4iJEO/ZdatT38H9s1Z2
+	 yNDQY2NZRhuODfvSNE/84oBZdh2WMnPhLzVJs9OxbdcGBdBAJTLeycqQTXZolVaWETm6A
+	 98S4K7bz90RqnrMw6sjBP36ybuSWsXinZB3PiiGFQpPWNTO3EJMXG31QMTmfH+4X7+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcGZToff;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C930B606A31F;
-	Thu, 31 Dec 2026 22:03:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C930B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 289FE606A31F;
+	Thu, 31 Dec 2026 23:46:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798754594; x=1830290594;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
-  b=TkI+KTMwsC25O76/1866jQ1Zxh44in5+RuHMuw+lHrUHnh7TgJfXgMfy
-   8yhz/ZHC3G983CCyEIcWdH6N2KCGEqr/RlddflcS1eWDZDl5XS2kdYL07
-   TcCWG35obWvGT8lwY9uZMZ7CdMCTEOaRAU8aUZ/Vus7VjzuVcSnMmrQ24
-   3yqDXQGMC1c7wmcgr9pSOtgVfLklncqKTF2Aza5YhA/qgnsN+qN9k5DZV
-   X5B6d0wpoIoXQ+ov3xvNFIQ1TopAccMtLOP6p2ZtyDDI7joph4sBZ966Z
-   tVDceI7E/73D+LfVC6f+CJx24P5+ClppoxKUUBe2Hy3dGXe9wEOO7iYL2
-   w==;
-X-CSE-ConnectionGUID: xWi3BCBETBS7DU8hnj6/NQ==
-X-CSE-MsgGUID: x3YNgS1LQyWAiMp5cMr+QA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7695280"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7695280"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 14:03:13 -0800
-X-CSE-ConnectionGUID: BGq9n7RkRnyVnU8W251qTg==
-X-CSE-MsgGUID: /GyhaX+UQ/q7NyaCQIg3Qg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="17756690"
-Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
-  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 14:03:10 -0800
-Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjOEl-000000002Wd-2UuD;
-	Thu, 31 Dec 2026 22:03:07 +0000
-Date: Fri, 1 Jan 2027 06:02:37 +0800
-From: kernel test robot <lkp@intel.com>
-To: Karthik S <karthik.s@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin
- controller driver
-Message-ID: <20270101055206.2g7J5yJl-lkp@intel.com>
-References: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcGZToff
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798760760;
+	b=NmKLHUH2zA7UZWKUhS3PK62OwC+oVLH4102Pgp3GebhGt5EdoC03Gf0G1HHYVYi9iis9
+	 /jBInJ1pmpBoHs21jm3mhPg46xWBSoU5SGIz2ZlA4yYCqDP3qeh2fsRBhDS8eIWaMKNEd
+	 MXzfhiw/Nv2/dM1Rs3YdLdnJb73w9gKyu6UL3rhY5XNimCfJGXaS8BVtEbeU87gLxVTwe
+	 8OIOF7PNOwIYDOPxxIlV9ScXchlIoExeD/5IrbGSHBTCYISSFeYZJAzR1XJAlHqgcW1Co
+	 9u54zKKAOt95eIxSeHMQLylhJheFh5xl4nAK6jLRkruBQ7p0by192bXj9emKMUWcsPg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798760760;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=HjmdfOGr1I+JlhIcrggZPw/anrdHPfLApNpP6bfuw3M=;
+	b=PjQH54aUsdMVlzWOUT7yYmyJTRAiAqGv+ycyWX3jOdWKLnXngNyEBwsa3Aopa/a2Vsxy
+	 6emanvA2E+p0ShLpzujKzT76HLv3sONR2LJnNoBPrIBHsBVDR9ijmRSMFi9HXyrmUD8zM
+	 Z8FCKHYj8WJSiJHs5fXgimsx8fUcT7G9oWQLFnV81LVMbqFsOnRRZAE5D93qpyhl2Fbdt
+	 0e9k6GDDStPjq6crmtom6zXkHSd9hLdqxcdxNVrh2X7me+8TZpUCxvxJzBFNpagykgFSZ
+	 es0l5u6mxIIRdZJ3ikekztYgsLXML11VGno0aELZDgK8b5nwCWzsfMKrbDlKrLqO6/A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 77A721F000C4;
+	Thu, 31 Dec 2026 23:45:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798760759;
+	bh=HjmdfOGr1I+JlhIcrggZPw/anrdHPfLApNpP6bfuw3M=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=EcGZTofftomAUzR5MXmNmjBgTVijb/wYKjTN8Cl7PKGiSyLQoBBZwmkm10iuxdFAv
+	 VubZzxzFNoSHfC+w8duj+TKuQOHxeHvHlvgAWw42awUBTIlXOUzbAfvDlFTQmkxkSv
+	 xkTOAKMDVdP40N/qqQ3Ovul3DZxHksyr39NkygqKWO4Gj8lUainR7pC84/4RKFKRVF
+	 zd/UQHMyqzpn78Z505jYTXVJhx2D3A/tsmkZLCpq7JGGM37diBsrRvpUOkq4PJxZeS
+	 aImIN30I4j7jTzEmjeF1bruoSTsyUC9/mZsg7hwZG4WqBI8LkqG0GlD7G3pB2hyhEq
+	 Gy6jhi+laU7jQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C9BD054F36;
+	Thu, 31 Dec 2026 23:45:58 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Subject: [PATCH 0/3] arm64: dts: qcom: Fill missing NFC compatibles
+Date: Fri, 01 Jan 2027 00:45:49 +0100
+Message-Id: <20270101-full-compatible-v1-0-346f70ac4091@ixit.cz>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,53 +83,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrDVphRJXEYtqp4zUT1pEIu6uW
+ H6L9y4I6AkD1MkFHg8KtMwRIk1AD2rukZGJhoxnJRdcMLs7x/QyrWqjziGrDEpphckLJSFWq0d
+ L53ds2t9h70bU27uB+34AdQEWRHMAAAA=
+X-Change-ID: 20270101-full-compatible-8de66f1d45a6
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Jami Kettunen <jami.kettunen@somainline.org>, 
+ Casey Connolly <casey.connolly@linaro.org>, 
+ Marijn Suijten <marijn.suijten@somainline.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=685; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=u0u6HnlOO3MXoy4zmdhlzWDlwmafHpyVwKavYxyya3Q=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrNuk1XTPNaXlT6JxZ5+4dM3OJkvGvTZwhl99VK
+ TfpiasLkyuJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCazbpNQAKCRBgAj/E00kg
+ cvG2EACzILH5Nzc0URqxGNNl3AUbIuUeS8j9IwV5xSehlsUx5w5jjRWOTlZLII+ar+kETtyfgUB
+ DxEVYGAjt6V4mN5f2MgamjOkI6KpJrRK3Vv6aPYaOrp0b6Lw4xbCobreUps5/siEWuYUl2/sT8d
+ wDuKnvDb3rmlmcPH1p1qL6WfrNOwLZgHx0LVVoL8j/ziKQmzjq+Cc/oWNMvWgpfgP/ZtnGUh5Mw
+ eJdBWKP4c0zpuGCbUjTupxXlKIKk12xYkS9gnUSsSPfFCOok3zY2wndZ0X87KyQYMsJLjRC8CB6
+ nRlLqMXAmkOeSbox6Q5ERxWfaevZcsquglM5DTaQYTq7yWBbdCyGx1DDVjhaRdoR0liilGCbaUV
+ PojQe0vabk8KiNmi6q+8aTepT9ooHD61fFzoNEovZdWRD9V/CChk4cWVQBUpIQ6mEhdrdTzN3NH
+ F9iePXRFsy0nqVU3frlaDbzrrNjVG8YPfnTj21ghtmiAS7NcV2J82+ysMj4igQJNs9ljKkWsYiz
+ UvR3Gs5ep5Nu1WNG1L7jFl+vyV3Np3XWQItLuTVBUACiq1KM7SH1mRGiwnUgxQVR/t57bwxIGtr
+ QWwD2uPJI4Wb/NjWWqTrao0xE9Uz0AoioMN2Y1KF9SC8w1IYS8Do9VTMcFxheaggxFMJezB1KQ6
+ OUn1CNfVOxLygbA==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
 
-Hi Karthik,
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+David Heidelberg (3):
+      arm64: dts: qcom: msm8998-oneplus: Complete NFC compatible
+      arm64: dts: qcom: sm8250-sony-xperia: NFC uses PN557
+      arm64: dts: qcom: sm8150-kumano: Complete NFC compatible
 
-kernel test robot noticed the following build errors:
+ arch/arm64/boot/dts/qcom/msm8998-oneplus-common.dtsi    | 3 ++-
+ arch/arm64/boot/dts/qcom/sm8150-sony-xperia-kumano.dtsi | 3 ++-
+ arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo.dtsi    | 3 ++-
+ 3 files changed, 6 insertions(+), 3 deletions(-)
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20270101-full-compatible-8de66f1d45a6
 
-[auto build test ERROR on next-20261229]
-[also build test ERROR on linus/master]
-[cannot apply to brgl/gpio/for-next v7.4 v7.4-rc7 v7.4-rc6 v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Karthik-S/dt-bindings-pinctrl-qcom-add-QCS615-LPASS-LPI-pin-controller/20261230-121719
-base:   next-20261229
-patch link:    https://lore.kernel.org/r/20261230064720.2583405-3-karthik.s%40oss.qualcomm.com
-patch subject: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
-config: loongarch-allmodconfig (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project d741ce75768c1989872c791779fc91ab8fbb500a)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101055206.2g7J5yJl-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:178:32: error: static declaration of 'lpi_pinctrl_pm_ops' follows non-static declaration; behavior is undefined
-     178 | static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
-         |                                ^
-   drivers/pinctrl/qcom/pinctrl-lpass-lpi.h:149:32: note: previous declaration is here
-     149 | extern const struct dev_pm_ops lpi_pinctrl_pm_ops;
-         |                                ^
-   1 error generated.
+Best regards,
+--  
+David Heidelberg <david@ixit.cz>
 
 
-vim +/lpi_pinctrl_pm_ops +178 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
-
-   177	
- > 178	static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
-   179		RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
-   180	};
-   181	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
