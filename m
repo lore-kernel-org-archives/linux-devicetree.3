@@ -1,78 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798732991;
-	b=D4VPlYo4JCOT844sOlP9x8n9vO+XRVbmtFeVOMXn3ECN94gG5m6kRPyavOEsGGfahbok
-	 enFgAXTVXWZ8tgdjtpSS90wnRpL0ygyKddYxZBdvRQWCk5+6W/VWTlzvMaZ+tC8L1NI9x
-	 cm/PHtUnqo1IBbnNiI3sUS6ejbfdcuhjU3jpP2/esL/Ppup/nVPSE4ezt/EBj0t/WLPGT
-	 zAcUTzLYU8dgbRwi8DqhKHnDVHUhSXvPixmGByhb1qk0PR6zGV+6JZ4pSJrMYiAFD6elt
-	 r+4eo/dp+CMpeOo/iYEMeSEdm5mZd8l6lqC4A7ToabT5a1FhVNbavqofykNoAnfWnWg==
+	t=1798733041;
+	b=dUrDfF76v9YLHkuMXWTcFBVOr82KwIJWxv89EBg8Y3RaBr8E5W8DRBjo8+oVrvgqQ+ml
+	 VDexnmyz5yEsOSxPGkRYtNOu3Qbg2Y0Wm5zwSHjh7Up0n0LnKyI3/c+P0EgKSKSSyg6rP
+	 jYiTz0armRGAzh2Sw6x/frgQEMvOerBUv/3NYYpFkvRdnGXjLnyVkUpDJHgkk4PkpRoo4
+	 jP6nuHsoe24ypb8Xr8OkMHFPH0u4dbbKCCTgNZK3yPth4wunynGT+SD/OtuNAYggFBRHZ
+	 VTG/r+iuKyLbflzclpTwgkzQuiYQOPXRghSa2NMn5qXz7lW0ijxrhptuNJgyIecjBOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798732991;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sveh33jyx7FKcAnHk0UH0apdggQ9oZLvCyOPRr259OE=;
-	b=HrBMBemb8eQnoaAFbsWnUrY73aJ/CCZJby789fz7vhlg45kscJLMbfrnTZDuSaqWHLvG
-	 fUsKrikzlRvtX9BKhjyGREAunt7aIb84CKiJd+0rS3JYJZFXEH+m/AzAHwiksSQF0Dbid
-	 2RD/FVbIAjVeKzh3AfUUWuNrXwYNfFROYAPjGUsZ/iZaVEcgB87w5g01WiFE8LAo6PwOI
-	 hkJwmSOr3u8avm8fcMJNhAi0CRdL38XHZ0AKHOYROYztRFoNgJgPsCla13EnfdwlVDwPu
-	 rlKCzvmNx+amXtULoSbjwSp1SUdTce/+kC1NB9lU/Iu5UD0Vo/0xvYWeh2crjCyffqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798733041;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=O22K9RQpHWy+D0sWH0DjwRPdeWrboBixdP+61JrFlLE=;
+	b=Y3HioWGmSNEmXMyp6HpnFlB+0vrVf8c6wENH5paYsABdHyXYvKw1eGlkH13EllWV4uJc
+	 dT3bsi1sPMvhmaoSMQUuYx+fLAKomxCXxB6YamomQA2DylWaIuJNtBoLKW65O3vUHD6gr
+	 G/Dgxll9DDckYPwLtsXJG6kN349GMc0TUlK05onaGYPWYwVudHBO2rc+6KkIxJZ6Glseg
+	 7ieNerwQqj0cu2G3GUHGZIX36yeKQ05SgU+oAIE4wBDp/q6U0riDT/bTjXUrK3yqI2KxK
+	 xXQoDdjg0eETXXiZaAoZXDcKb9NlkNqafgfKZ4VDt/ZMBP2hdqAfQYn/bYpm1ngrVuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bqwn1Qpx;
-	arc=none smtp.remote-ip=91.218.175.49
-Received: from out-49.mta0.migadu.com (out-49.mta0.migadu.com [91.218.175.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNrcyZHh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C310C606A31F
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 16:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C310C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5459C606A31F;
+	Thu, 31 Dec 2026 16:04:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bqwn1Qpx
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ulm/L6zAIXH2a1LD5Oeg3kbUZ+6nE9e3xXeMqGX4R1s=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798732989; v=1; x=1799337789;
- b=bqwn1QpxW48zf07VcwRt1mifFoyIcq76AaNoT9SbjQT2TX9nMr7YejqmztQGJaGektXmSbPM
- 7G9ZSkeGKI2fxijyHXvktgBQHxPN8elnvmPYuE0d1fuDRIjBypv8SquiiasvRkl6S41P1ExAl4L
- LL347x1CsI0WXsKCuXwdg0vg=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5fe2c9315ce892f9;
-	Thu, 31 Dec 2026 16:03:08 +0000
-X-Mizu-Trace-ID: 5fe2c9315ce892f9
-X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
-To: sashiko-reviews@lists.linux.dev
-Cc: Luka Gejak <luka.gejak@linux.dev>,
-	Trijal Saha <trijalsaha2012@gmail.com>,
-	brgl@kernel.org,
-	krzk@kernel.org,
-	s.nawrocki@samsung.com,
-	cw00.choi@samsung.com,
-	peter.griffin@linaro.org,
-	alim.akhtar@samsung.com,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	robh@kernel.org,
-	conor+dt@kernel.org,
-	p.zabel@pengutronix.de,
-	linux-pm@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/4] power: sequencing: Add support for the Exynos Modems 5300 and 5400
-Date: Thu, 31 Dec 2026 17:03:07 +0100
-Message-ID: <20261231160307.127415-1-luka.gejak@linux.dev>
-In-Reply-To: <sashiko-outbox-293496@kernel.org>
-References: <20261231021553.365721-1-trijalsaha2012@gmail.com> <20261231021553.365721-4-trijalsaha2012@gmail.com> <sashiko-outbox-293496@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNrcyZHh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A3D61F000CA;
+	Thu, 31 Dec 2026 16:04:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798733041;
+	bh=O22K9RQpHWy+D0sWH0DjwRPdeWrboBixdP+61JrFlLE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fNrcyZHhFYjlJuj+5iQocqeUSIASPeZW5qP7F/qDzzD457mnRE25Eidb8BQScS+QO
+	 jrnS2ucJRk/LiTs4sKxfvSRep2Sg97O0jJRe1KPXOLXX3IKS4LYVh+z4jzbg62l8Cx
+	 Rj56mq4IJ3Tzl17ImP84rQkOlf+WuO7CQNsmslOkxOIgJ/H0abEgjLs0l7XHBhCXot
+	 idZqlKtnSd0EO680iEF8BIBoONTw0Yc8h2tHnB78tFYZqPdedWp1pI6ZaU4HxoaaSp
+	 vKtJehgvPGXfbk524/tMhSudjdOto0jurREPyjdGGDlt0kWU+Uv+nuA7BPWj5siQzL
+	 z0GGs14Y+pcCQ==
+Subject: Re: [PATCH v1 2/3] dt-bindings: can: Add Fraunhofer IPMS CAN-CTRL
+From: netdev-bot+sashiko@kernel.org
+To: changhuang.liang@starfivetech.com
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ mkl@pengutronix.de, mailhol@kernel.org, neil.armstrong@linaro.org,
+ andersson@kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-can@vger.kernel.org, kuba@kernel.org
+Date: Thu, 31 Dec 2026 16:03:59 +0000
+Message-ID: <179873303982.3130.5905551641214419592@kernel.org>
+In-Reply-To: <20261230021014.449129-3-changhuang.liang@starfivetech.com>
+References: <20261230021014.449129-3-changhuang.liang@starfivetech.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,68 +63,129 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-On December 31, 2026 2:28:14 AM GMT+00:00, <sashiko-bot@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-[ ... ]
+Low priority / nit picks for your consideration:
 
-> Does struct pwrseq_s5300_ctx need a mutex to serialize the pwrseq, reset,
-> and shutdown paths?
+- [Low] dt-bindings: can: ipms,can.yaml omits JHB100 CAN timer clock
 
-The locks are separate, but I don't see how the reset in the example
-can run during normal shutdown. The WWAN driver is in a separate
-series, so the ordering isn't obvious here. During crash recovery it
-issues both resets from boot_work. Its shutdown callback runs before
-the PMU's and starts by disabling that work.
+--
 
-	disable_delayed_work_sync(&sm->boot_work);
+> diff --git a/Documentation/devicetree/bindings/net/can/ipms,can.yaml b/Documentation/devicetree/bindings/net/can/ipms,can.yaml
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/can/ipms,can.yaml
+> @@ -0,0 +1,84 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/can/ipms,can.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: IPMS CAN controller
+> +
+> +maintainers:
+> +  - Changhuang Liang <changhuang.liang@starfivetech.com>
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - starfive,jhb100-can
+> +      - ipms,can
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    items:
+> +      - description: CAN protocol clock
+> +      - description: host interface clock
+> +
+> +  clock-names:
+> +    items:
+> +      - const: can
+> +      - const: host
+> +
+> +  resets:
+> +    maxItems: 1
+> +
+> +  starfive,syscon:
+> +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> +    items:
+> +      - items:
+> +          - description: phandle to the system controller
+> +          - description: offset of the control register of this CAN controller
+> +    description:
+> +      Phandle to the system controller and the offset of the register which
+> +      drives the can_fd_enable input of the CAN controller. While this input
+> +      is set, the controller supports CAN FD in addition to classical CAN,
+> +      otherwise it only supports classical CAN.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - clocks
+> +  - clock-names
+> +  - resets
+> +
+> +allOf:
+> +  - $ref: can-controller.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: starfive,jhb100-can
+> +    then:
+> +      required:
+> +        - starfive,syscon
+> +    else:
+> +      properties:
+> +        starfive,syscon: false
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    can@11bc4000 {
+> +        compatible = "starfive,jhb100-can";
+> +        reg = <0x11bc4000 0x2000>;
+> +        interrupts = <143>;
+> +        clocks = <&per2crg 4>, <&per2crg 62>;
+> +        clock-names = "can", "host";
+> +        resets = <&per2crg 3>;
+> +        starfive,syscon = <&per2_syscon 0x50>;
+> +    };
+> +...
 
-So by the time we start writing to the clock buffer, any reset from
-that work has finished and the work can't be queued again.
+[Severity: Low]
+Is the CAN timer clock missing from this list?
 
-[ ... ]
+include/dt-bindings/clock/starfive,jhb100-crg.h defines three PER2CRG
+clocks for each CAN instance on JHB100. For CAN0 these are
+JHB100_PER2CLK_CAN0_CORE_DIV (4), JHB100_PER2CLK_CAN0_TIMER (6) and
+JHB100_PER2CLK_MAIN_ICG_EN_CAN0 (62), with 5, 7 and 63 being the
+equivalents for CAN1. The binding only describes can and host, and the
+example only references clocks 4 and 62, so the timer clock does not
+appear anywhere.
 
-> Should pwrseq_s5300_power_off() also clear ctx->dump_gpio to 0?
+Since clocks and clock-names are fixed two-entry lists, a JHB100 device
+tree that describes the timer clock would fail schema validation. The
+binding should describe the hardware rather than only the clocks the
+initial driver requests. Adding the clock later, for example for
+hardware timestamping, would mean extending an established ABI while
+device trees without it are already in use.
 
-After a dump we power cycle the modem and clear AP2CP_DUMP_NOTI
-before turning it back on. You're right that we leave it high while
-we wait for the modem and PMIC to turn off. Those two sleeps add up
-to 80 ms.
+Is JHB100_PER2CLK_CAN0_TIMER / JHB100_PER2CLK_CAN1_TIMER wired to this
+controller? If so, can it be added to clocks and clock-names now, with
+per-compatible constraints if the generic ipms,can does not have it? If
+it is not connected to the controller, could you say so in the commit
+message or in the binding?
 
-I'd like to check how long the bootloader needs the signal. If we
-can clear it as soon as we assert reset, we can move that write into
-pwrseq_s5300_power_off() before we drop CP_PWR_ON.
-
-[ ... ]
-
-> Can pwrseq_s5300_reset() run either reset sequence while the modem is
-> unpowered?
-
-The boards we have all keep VSYS on, but the modem itself can be off
-when we request a power cycle. If an earlier attempt left it off, we
-need to be able to try again, so checking ctx->powered before the
-switch would break recovery.
-
-For a dump the WWAN driver only requests the warm reset once it has
-a reference to the link and has read the firmware table. I don't see
-a path there that normally asks for a dump with the modem off.
-
-[ ... ]
-
-> Does returning early when !ctx->powered leave the battery-powered clock
-> buffer out of low-power mode at shutdown?
-
-Yes, we can skip the writes that put the S5910 into low power mode.
-Disabling the PCIe target clears ctx->powered, but the S5910 still
-runs off the battery. If the modem stays off until shutdown we return
-here without doing those writes.
-
-I think we should track separately whether the S5910 still needs
-those writes. If we can still reach it over SPMI with CP_PWR_ON low,
-we can keep the one second delay in the shutdown path and avoid
-adding it to every power cycle.
-
-Best regards,
-Luka Gejak
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230021014.449129-1-changhuang.liang%40starfivetech.com
