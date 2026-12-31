@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798686917;
-	b=0dI239lPX0T4laBYa6ktEtYeNP5w78b4AT7KwR2AI6w114a243tf2+i5BpP/M78cnLxD
-	 hhiOaE4W6xvo/g3i4Wk8RZ4pUCOk3IQFYxoua7AYnEUS9X98Ktrm7qZ2C0+0hGF09ndIf
-	 dYBGW+KQ3HQZF4nloeQDLDJ2em+YBEEHKJpC/bSJJ4edFrQxc1JwZh1QRwRrtZ+13vcOM
-	 /cbc79yy7sPIWD+zgm3zPcx0p0Qq9g2NfdF6w3YQWzz6XrDoojBchvVV4Qfluh/+WmdI0
-	 jROJhGjEesZBAAG1i757a+iYtRfkPeosdfzGQSfY/J0FeRLHZdFuYV3dNcrVVRJj+Pg==
+	t=1798686939;
+	b=igexHJYq4zhd9snJAzo+jBnB3yXDazsmBQr5Nt7nerID/lhEt6UQMBItCGml1gZDz639
+	 mOW9F6f0MKbvOb2o7r2THV2JvdVIrd81HgZaPeN8v4yJt5GQ85uqTEkEiKQCD328pvaq9
+	 CkqCkSWTagWvkkNbbHFgvgtz3CR8DemYzjJgU7b8UmhqOFRk5HVlfR+al+qd6jj7IBzTr
+	 FFhjIkDjK2JfXwHcUq8yqcQuQjB8FENC+uiqLxN4FqKcBFkJGy8y5B9KdLKNzluwHVba7
+	 KfR9DFKEXsnPdzA8r5mBuX0vARFN0r+a5gDBeODgTayTvtyR/x1lnzfZFhwDrvH5f8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798686917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798686939;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xA3myBOawiGMNyiMZ6yWgp6OEjq525nZGR6ipgEmloA=;
-	b=u1g3y2XKTYYMXKuwxnOnX93lWdHl71QdHf1Ij7JA6NtKj7aEGPQ5JohYxivu4JBRE7y3
-	 BYZkjekjx/QWQESMnWbtljaaKfcq/Oq40a2vALQbYBLKU0735PzREIC5NRCC0oZIbUA5E
-	 jSwdOFc6H13ckyb1JhUD75LGBj71tbE7fZ1z6uDVy77KmylPd8ISNC0fxV/CAyw5Fw391
-	 o1ak60jKPZTNWTCU2LyXCSqPbczmv5z6WjvVyaBdmOfIm0cUqEt5lnD7ldyPZXOWLuWlT
-	 HixqVzBKdVgjSxFlLyoQUorJZAtCztRaXHEh1SjH/OlCHPw6Cx9stiSpzylTJWQV1rg==
+	bh=mNXD9pK7C7o4AGeFh7zoWT9GdgXsHzRPwd4nscir374=;
+	b=5KGqatBIlhJi2ourGz96t0Idic+EECUZKo3bBOu9QDiTGPAjwk94rVPlZ3QIquUmFwjP
+	 YxH1XZDXbrBtss/9TFKY15x1Va8Y5RwAjBFIKZsrZvCarknbePVn4nYAScGo/x1kd6pIy
+	 Ii/0yGZVZOFByJU1ppKDic9/xH0HsA9W9pn2vwYWCVUD8mKolK9GtEI4xdyzDK4ZvoReq
+	 AR6UR9S7RpYdlSjPgxOr9ZOJOEu+V/3151DN3HsfCuUJIA7R7xYWOO3RF6t7ESULDe3EF
+	 6ydW5Ui+zEnLu9viCONV7E1OIaP3KsgGHOhKI9pcxbbmPqbCXsPxnqDoKLm3n5SWh1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fLETU/d/";
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oalqQrUl;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868BF606A683
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 03:15:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 868BF606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEED5606A693
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 03:15:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEED5606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fLETU/d/
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8f2f4266d5dso339508b3a.2
-        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 19:15:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oalqQrUl
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f720af013eso50521675ad.2
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 19:15:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798686917; x=1799291717; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798686938; x=1799291738; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xA3myBOawiGMNyiMZ6yWgp6OEjq525nZGR6ipgEmloA=;
-        b=fLETU/d/GNtyxBJ42hZItZGiBZmwPFIFIEy/K0psWT+AGxD8KFK9ZECnOxlgiI38K3
-         jm2es4mWed+uAYL6eOXS6o4MwMAkKX/VrTjF0hDr2+wjij4xKhrddZVAArAzDH5cg+cj
-         l9J0yVjdSuWXKMFwlAZxXAHgZ91Z++VR8weXFceosIn86KW6UNymxeUSjeWwXelfrpDr
-         zPsFOyGaG+G/T82u1aAwzG7A7Hjgueps9w1Lol6m5pBjojTNftby25nHEjreqOsysc1P
-         oGlZ31rVCxjMraDNXhAoVMdfn+ViQowc4rHkMZTp7YYn7cwRI061QiCQddYqKuuEVU1H
-         dQNA==
+        bh=mNXD9pK7C7o4AGeFh7zoWT9GdgXsHzRPwd4nscir374=;
+        b=oalqQrUlV1we17KFYHANzrv5gLnwWWxskPY+D5NMxhI9/qVrigfKFXHFemhcwhBuuu
+         2L4FNFgJ9Xk9h5bVRbkUneHljhlwaG81z3+igbZCuRwjcXpCwiy+FEtPTysf+OQNG9i9
+         KMlBxq/+/Apt8wkyfkjhILANSV2JDM4m34TkGJwjniYt5tXTCQVTAT88gYBv8CH4WFrv
+         lj2Iy54K48L7J8jePiYOV+hLh1KNMJC534vO0kK51nKSbbndgxmWsJyHZRoQbvVG9ZQV
+         CrROXM/BtshIoPZF8jnE21yvBvheuy2IpXMx/ord9psW+d9pU6ISDkzYkuyPKgLPpZ4v
+         YVwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798686917; x=1799291717;
+        d=1e100.net; s=20260707; t=1798686938; x=1799291738;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xA3myBOawiGMNyiMZ6yWgp6OEjq525nZGR6ipgEmloA=;
-        b=0ahxC/tUmQumLPuxv/xo3IqGydR7NcFat6bk/67ygGhWFFTCAU9+XBZoT3FNSKYDMb
-         4mggihGMi+GxDISc3PpxEbZK7ZZDTj5VfBCF/RS/Zfhn0Q2ZojjxE0rYJAdeD6+cS80s
-         4tWv1YpSzysxrds2XknVB6R0O/07Rdpz9bOielfT1SCYezJH4+ZC0g/+Kk7wxX0f1SQR
-         5N5r+lTdz0brEkym656t0Ey41inkIeuYAoUkyFWD6EklzUZR0UWNTzCRrUlO1+X8rvLA
-         fp0cG4REhWmtcQQjLASbT/IkzfdupCagBofXawaH99ZeM0vfJCD6erIDxHbteYZewwXh
-         Ltkw==
-X-Forwarded-Encrypted: i=1; AL+hErG5+P/7j/IAZpE+fehuTsW8F/ksf2tjB/pcNDXRvOcSx894Sa4jcFYLypAW/clu6zE3YEAu9gTZxVem@vger.kernel.org
-X-Gm-Message-State: AB4q+uHyCBasLigjtCjAZ56khujtgJZPBYmJhSIvSGlsOGmAryU8TtVd
-	wvtS8EhIw1KEfz+h0ZqFfRtVKbBlK6NBCz6wAgWMPHub6KS1h2v4pBbf
-X-Gm-Gg: AZFdTZfb7VvfA/zkvOUH+o3ZrpEL15K5J5vw1w9xwXKy692M/43wxIoyqOnQBkAprkH
-	R5XUwA16yMEFoCw+X31DrmZCrKao91VLhqcweWEzXU8UNXUqAExLVxpwGeKxzs+yFookv0yB/Hc
-	Wb3CRtuSPB5cYS1natmovvj2+qZoYsdn0wQmzeAgfH5g1dc3yUayXnWMvsQVeyt1EsjKKnqNrAQ
-	mOXgxz1q96N+YPN1zolAL4opeMZ5hE5Isbp23neJ3mvG6F+++vh2lbeY9NTbIWCDQbQ0x2VDPWX
-	esU+oyo/gUBzDc05CNxfNDXRysngbTh+a7EuJGBVTmu2OfUW20ekBPXHiNwz/1aK3dDKtqwowBv
-	okUcw9I/o9tus4GaDJvJ5ax+d3JzGAvyTZ/wXiB6r/21cSfMqLF6uvQP1oz8aECEwjCUrie9sgJ
-	BSeRkNW47UNWTA5DLoC6eV59/jYUhhhCJQQuWZ/f9xcHw4x85lL7IvgaCyFpLr5XG+h4SDEGeZc
-	g0HSXuCUUDQ4efEu/QKCGURmfBGTfxWnGvw0CVIiv4XAbGDhAM4gtC2o85DddgVQAPP46H2cpa4
-	KeujoG/p97Twd6tThkvbqSwheHxr0CJYX+JGmERyejMV/40EPAX9Sn12UMxdOnw1QcoyDyj1E6F
-	Un9p2Y3F1qq5ldWqNqKHJ8icF04stkHhsbFVGT6ameYhSDyGBYzCK+MyGpFkDHgx1fA4cy0lyEn
-	U=
-X-Received: by 2002:a05:6a00:3693:b0:8f2:4149:ce5e with SMTP id d2e1a72fcca58-8f274d74b6bmr21880208b3a.32.1798686917003;
-        Wed, 30 Dec 2026 19:15:17 -0800 (PST)
+        bh=mNXD9pK7C7o4AGeFh7zoWT9GdgXsHzRPwd4nscir374=;
+        b=Ldv54kn3kwHR/R5YnSGUCIfBlKAzvWX/f8ow1fni3y8+Xfb/Iul/6BcG9Yl+OhPznX
+         swt9mFTFikYH46V3Q8gFF4BrhlzqMaXWfR48+MSi4lrdBxdyJ0nJDELfddfQWAC5MAOf
+         uxfFwzo67avU7MpssX0G6dhL6DJnBQXXptUvK6LM/hBTC0/7CbAtuI8PuB+tkytOE3MF
+         CBxhzbfK8LB1MfrQRgtJVAzBxaMalkuZ88pYHe+EKHWUMt9uWycQs0jZaKnJsRu5/ppg
+         eZBkvCzNfCe7oplAzYEzK1Ud4D8iVp+UsvwPrs54rnxWZaqg1gKyiBNEJeC+5WnX1pxV
+         lA3g==
+X-Forwarded-Encrypted: i=1; AL+hErH5GyQ0tfG62EUg26CJTiAuETxL58/dRhoHbPQVpZ20Nw4GfzH80kfxM2Jg15jABc/4gVm1IChXrjSR@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/mGHgYGTEjunfLlh9oKYsU21MQyxpgFgtDoPTI3a5LOouTnMh
+	r4TqlaQtqNd+kqCwhqdw6vnEfn+jUrr/kErcVnRG1Ex5vw7QynTBE8HJ
+X-Gm-Gg: AZFdTZcfc25lkGGd6vgNUZqYxo+IcvwDDeO0Fj2tg9Em9CDgQJ1Cr7qRssyazJ+heLH
+	AOKu05r8bXYhNWKjNQ7/nRk8mq9fenmfc4OjD2wyY+WRwbGHsgCsq3ei/N8JuJoEA5a5KICH8QZ
+	rH+4VhildG9SPttytfx0p7nBg0tFSvvm7TyAuPBZUyMfk9RH9TwwTRdkG7x2/t0a+pZkejZOTXV
+	NUGhHyDxYBvIIfjRD43OhRAZimcp1yt/d6e7mWPmwrSYENOXWIaLUKnE71byGLtF52YlRkbkMTD
+	rhLFKQNzCSIYLc0ZsnpZhjBEkrBF6sFkSZsk76ccRw2SdnduXvufhcFBpjLC9uu0kUPljpyIq2Y
+	fhT/y6M5kd6vMHJU3WzwsWkJARHqzA67M1UFN1sCPP97aINs10Coe+nGzYzwlUwpqaLRmY3Hkwl
+	bbyPnRRrez8CYzDGgyYqf1B1oFoAsTeRZaMq7l4De0Z7P1MzgLy5+nk+rmD4Xm9ME4xbKcTuZl5
+	rDMSTgeDYpsejDQWSO5molvySFClg4vn13xFqDMvBad0i9wDxl3S3ayMsft63khopnMFV9oKAG4
+	aPXGDNMDHWZwHw0G4cQ+qJz9ocn9OtA/H3Xn31egxdH82wir9U8P9xWFciNOkv0Fsr+5IE/yz0U
+	FV2mBg8KQGhD1BH1Kh87+LTzT1+3/ptX7QWwfvFSbRcA6iyNMSnKeuX+43jHNgfxZB2RAdSTIqu
+	k=
+X-Received: by 2002:a17:902:e545:b0:2f7:4a19:f48e with SMTP id d9443c01a7336-2f77215fcd0mr218896835ad.56.1798686938125;
+        Wed, 30 Dec 2026 19:15:38 -0800 (PST)
 Received: from LAPTOP-OTIGOKOF ([103.172.183.78])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623aa64sm25561267b3a.10.2026.12.30.19.15.11
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623aa64sm25561267b3a.10.2026.12.30.19.15.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 19:15:16 -0800 (PST)
+        Wed, 30 Dec 2026 19:15:37 -0800 (PST)
 From: Carson White <carsonwhite060@gmail.com>
 To: jic23@kernel.org,
 	andreas@kemnade.info,
@@ -97,9 +97,9 @@ Cc: aaro.koskinen@iki.fi,
 	robh@kernel.org,
 	rogerq@kernel.org,
 	tony@atomide.com
-Subject: [RFC PATCH 1/3] dt-bindings: iio: adc: ti,twl6030-gpadc: Describe input 4 voltage
-Date: Thu, 31 Dec 2026 12:14:54 +0900
-Message-ID: <20261231031457.56-2-carsonwhite060@gmail.com>
+Subject: [RFC PATCH 2/3] iio: adc: twl6030-gpadc: Expose TWL6032 input 4 voltage
+Date: Thu, 31 Dec 2026 12:14:55 +0900
+Message-ID: <20261231031457.56-3-carsonwhite060@gmail.com>
 X-Mailer: git-send-email 2.54.0.windows.1
 In-Reply-To: <20261231031457.56-1-carsonwhite060@gmail.com>
 References: <20261231031457.56-1-carsonwhite060@gmail.com>
@@ -114,29 +114,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-TWL6032 input 4 can also measure a general-purpose analog voltage.
-Describe an additional logical selector for its calibrated voltage
-so consumers can request millivolts without changing the meaning of
-the existing raw temperature selector.
+Input 4 on the TWL6032 is calibrated for voltage measurements but
+is exposed only as a raw temperature channel. A current-sense
+shunt cannot derive a current from that raw code alone.
+
+Append a processed voltage channel for the same physical input.
+Use the existing conversion and calibration path and leave all
+earlier IIO channel indices intact.
+
+Count logical IIO channels separately from physical calibration
+entries. The voltage channel reuses the calibration for input 4.
 
 Signed-off-by: Carson White <carsonwhite060@gmail.com>
 ---
- .../devicetree/bindings/iio/adc/ti,twl6030-gpadc.yaml        | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/iio/adc/twl6030-gpadc.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/iio/adc/ti,twl6030-gpadc.yaml b/Documentation/devicetree/bindings/iio/adc/ti,twl6030-gpadc.yaml
-index e779a8986..4f9aa8293 100644
---- a/Documentation/devicetree/bindings/iio/adc/ti,twl6030-gpadc.yaml
-+++ b/Documentation/devicetree/bindings/iio/adc/ti,twl6030-gpadc.yaml
-@@ -25,6 +25,11 @@ properties:
+diff --git a/drivers/iio/adc/twl6030-gpadc.c b/drivers/iio/adc/twl6030-gpadc.c
+index 59f064c4b..86aa83c16 100644
+--- a/drivers/iio/adc/twl6030-gpadc.c
++++ b/drivers/iio/adc/twl6030-gpadc.c
+@@ -104,7 +104,8 @@ struct twl6030_gpadc_data;
  
-   "#io-channel-cells":
-     const: 1
-+    description: |
-+      The cell selects a logical ADC channel. On the TWL6032, selector 4
-+      provides the raw temperature reading for input 4 and selector 15
-+      provides the calibrated voltage for the same input when used as a
-+      general-purpose analog input.
+ /**
+  * struct twl6030_gpadc_platform_data - platform specific data
+- * @nchannels:		number of GPADC channels
++ * @nchannels:		number of physical channels in the calibration table
++ * @num_iio_channels:	number of channels exposed to IIO consumers
+  * @iio_channels:	iio channels
+  * @ideal:		pointer to calibration parameters
+  * @start_conversion:	pointer to ADC start conversion function
+@@ -114,6 +115,7 @@ struct twl6030_gpadc_data;
+  */
+ struct twl6030_gpadc_platform_data {
+ 	const int nchannels;
++	unsigned int num_iio_channels;
+ 	const struct iio_chan_spec *iio_channels;
+ 	const struct twl6030_ideal_code *ideal;
+ 	int (*start_conversion)(int channel);
+@@ -841,6 +843,7 @@ static const struct iio_chan_spec twl6032_gpadc_iio_channels[] = {
+ 	TWL6030_GPADC_CHAN(14, IIO_VOLTAGE, IIO_CHAN_INFO_PROCESSED),
+ 	TWL6030_GPADC_CHAN(17, IIO_VOLTAGE, IIO_CHAN_INFO_RAW),
+ 	TWL6030_GPADC_CHAN(18, IIO_VOLTAGE, IIO_CHAN_INFO_PROCESSED),
++	[15] = TWL6030_GPADC_CHAN(4, IIO_VOLTAGE, IIO_CHAN_INFO_PROCESSED),
+ };
  
- required:
-   - compatible
+ static const struct iio_info twl6030_gpadc_iio_info = {
+@@ -849,6 +852,7 @@ static const struct iio_info twl6030_gpadc_iio_info = {
+ 
+ static const struct twl6030_gpadc_platform_data twl6030_pdata = {
+ 	.iio_channels = twl6030_gpadc_iio_channels,
++	.num_iio_channels = ARRAY_SIZE(twl6030_gpadc_iio_channels),
+ 	.nchannels = TWL6030_GPADC_USED_CHANNELS,
+ 	.ideal = twl6030_ideal,
+ 	.start_conversion = twl6030_start_conversion,
+@@ -858,6 +862,7 @@ static const struct twl6030_gpadc_platform_data twl6030_pdata = {
+ 
+ static const struct twl6030_gpadc_platform_data twl6032_pdata = {
+ 	.iio_channels = twl6032_gpadc_iio_channels,
++	.num_iio_channels = ARRAY_SIZE(twl6032_gpadc_iio_channels),
+ 	.nchannels = TWL6032_GPADC_USED_CHANNELS,
+ 	.ideal = twl6032_ideal,
+ 	.start_conversion = twl6032_start_conversion,
+@@ -961,7 +966,7 @@ static int twl6030_gpadc_probe(struct platform_device *pdev)
+ 	indio_dev->info = &twl6030_gpadc_iio_info;
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
+ 	indio_dev->channels = pdata->iio_channels;
+-	indio_dev->num_channels = pdata->nchannels;
++	indio_dev->num_channels = pdata->num_iio_channels;
+ 
+ 	return devm_iio_device_register(dev, indio_dev);
+ }
