@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683214;
-	b=e2ltj3xMPDlDRhxI3iIOpLppInmvfOt9Qi6vA9/AIlAMWRSg+yXfV2camfN5TzwwxXkv
-	 W7ILsa5O6FcYhVMQPNC5vYQ2evSzCXmd8MzttOpkjAU8KEnbV7hM0EgQrv/w3t7O0t6yU
-	 QDKpqTwgs2SQpojkhiEi2vhLDiiBDf/3q3L6WcUVxqvz4wfphyU7Z5HNYntzfsSVtWNT7
-	 ZX8uuXuNi7TEZQD3YylKX3Q1z2e4Wv8UAQhODO5Ry8s3rshtHchsmF8y48Z9CwMst5Nm+
-	 9aujCVDCeUQi192lAVc+cJVlcAlEY6cM7i49XiSN9BftAtEcNTL8tBP3EZDtvcCQ1QA==
+	t=1798683216;
+	b=40hRFQg0BSceoti3Fr+EOBd9WUYR7Qa8LmRCJ5g46sjTQxOhZLaGnRS4iz3XKK8QgY/i
+	 KsBAc4Ql+C9g6Mde2ld/Y5qotFx+NE7XeJSlbnjm+dqI3Ti312Kv3SQutv5H592D5eKqq
+	 OLP4VX6wBJbVYCJuFp/kfMdnRj55SwjDiM45H5qFfoEjAx6ly6U3xS4wo7sBfwjjMgvXR
+	 gx8ZlGTkamflybJK4yS+OFVQy6APMtRe8KAlhBKjJvLBPoCy79LNqULmBDZQdvD7mVh1d
+	 oX0UxQOXKeqAYp73QWyAv0HPj32whIsJDsI48gCtbjGf2EyilUICIrQcB99XpjiObig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683216;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=K53Y0cl3LhdrIZL0CBH7qrumirCyLPRiu1kUw2Mj4kc=;
-	b=kFzF2e5z+YPwz7GfEHU35MzNQZATSAMP+em7KyiTADy6/ATkf9k+DcB2EVqYndK4WP5+
-	 gX3GiIi68PrEq95JLcRO3gC9BrUba6UerGa00iLushGnXrmhHG3q2dfx39ksmsTf6Jj4W
-	 j3g7WvcURvjiwsF5n9pKibnuXgQK3/760WXn+XyoeopxYGsb8z4smoNEObVMiaocMIdbm
-	 hkJ+oGGIbL1TkFLAVuQQCpt7LHil35NcQbpyKliUszBvuUHtO0tYR5QYE0tnB5criZX+t
-	 B4KHTYxPUBOheCPFY89AzMzHveASUDMa9rQWR3ThvP9Yja1zjwSBwSxhCFy5UdWzWCA==
+	bh=Bepez/R0EbOb1IrcaK7stzYobRvLoZngRozDwbxNTb8=;
+	b=C/10KLaP4I+ZD9B6YjEZPLfBe/KAm2PYLdagbcxuAM5ljV+N2To6Ewm6Jdm7cFgs9Etd
+	 Tw0NEYIIvjqg8ZYk29uL9NA2VICedffQIo6+p/qqvua4kjiqplDCLrrMn90PYhYffTBWU
+	 utl9mW1xzNk36DS0RnZXhU2pynUkv1amczZVPOd05IqGJjTFemUhaxq8t2DWpFoCuaXCS
+	 f1YKboJlOWyTXfyz6xDCToHd5KFry5MgR7iKWYT8/ri9oCYjfb6XE2fe9A2hJI8R+8TGe
+	 eltjMrpwgxxpu97G6x1d3PECaGJjJYt2YDqd/Ki5RE3KVpzD+fwJERu4bSouCW7H5RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MtbIe81I;
-	arc=none smtp.remote-ip=209.85.222.179
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DEEoMIju;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064CA606A69F
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 02:13:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 064CA606A69F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D63A606A6B0
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 02:13:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D63A606A6B0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MtbIe81I
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-95302c86c24so963749485a.0
-        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 18:13:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DEEoMIju
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94bc68130cfso792706885a.2
+        for <devicetree@vger.kernel.org>; Wed, 30 Dec 2026 18:13:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798683212; x=1799288012; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798683213; x=1799288013; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=K53Y0cl3LhdrIZL0CBH7qrumirCyLPRiu1kUw2Mj4kc=;
-        b=MtbIe81IQ3SJOqGwy958kqaAFh5AHLxAunDZLCd2JZK6qBTlkTO+0fRSANl+k1cjH/
-         5YOaQfDqAxehLiMa4NS4wFcWZrrxUV4lmv18y6k8GTWUwDpwspNLmqNrL6OJfPgW3Gf9
-         D2SfrTfnqhV16tCw9/UFtV4PcvfN5gLVjV9R/8U97/dd8vSne2mBv8yYnhjzjWcQfHf0
-         OFh+u67ZHMq0kV4nYkT4HqJHRlyTPxz6t5QYgM9C7q7j5xI01vF03Jogxphhqctll2CP
-         wfAGTzRM2cHhPMQN9ODotKTDuJ19d6FrVIIt6wMWoq5ekV/9v22h3nYFsxvhcKMVY3S5
-         CGxA==
+        bh=Bepez/R0EbOb1IrcaK7stzYobRvLoZngRozDwbxNTb8=;
+        b=DEEoMIjux0hWm2LfZXK5EvNm6uHLsvxHgM4oqjb1O2XTC4bjVSZGR9YdaoZz+/cjYO
+         T5X2kQmgT2MTwGjExPUkS8SFiI+gLlfDoFks+iSbLicEIdOf1rbM5Y/kdct65vFNd0Tt
+         sgX3rOQUv/ykzF6cukIRWAogbgtxorwETYo1/PycqkWPPR/WiP96wYdYFaYfkOihOrdg
+         2ECCDwYb02rVf17gz0aSkRKUXI3cxO4uP9Y/mQekgxQb0bdTvAofL/Fab28+WQgGlHQk
+         FTw5yl+5Qq5kkRlEguOOO2yctB6aKmIGAWtLMudBqYxvE2PQzTjXhngRItymxR891WK8
+         fnvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798683212; x=1799288012;
+        d=1e100.net; s=20260707; t=1798683213; x=1799288013;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K53Y0cl3LhdrIZL0CBH7qrumirCyLPRiu1kUw2Mj4kc=;
-        b=yne7U4OgKJO6YnokKFzJfMlA4nFPbThpd3w3LAIU0ah2P+/jZhj71NPpA7tu+R2qVU
-         vt/raZa8YiOkmUS0Ag+a5TgdVGeubEMVz/h+x1MOXpQ1dY9QP/qutHuB7zXw90xgXw2R
-         eQqRj8KfNwDNMLfghXf+ZkttP9MeUevck0nVMwSGDxtzkw2TdJjKUj1Q4XWfCrrd88rI
-         UFzMQuEaYO2ylsBWOgVW8s5chfan4PntyjwhlLpqgf4blG0EXvWHXdWmIFb+OR0j57ro
-         SLWdYAHEhKJ4EukzEKcp6eUENjxiEs1IH/iFuqmZER14xxmw0eay/HzBaFcsWzsvtw4c
-         /3hg==
-X-Forwarded-Encrypted: i=1; AL+hErFmp4K+RyTQFR51psiQhDFyI2BYjzUd9uqrt5LT20gp3nx//8t+25LJrkAVpPyORaZGRL6kfaAkbdsq@vger.kernel.org
-X-Gm-Message-State: AB4q+uFyH1tdXIFiOdhM4t2cWO/PGPtNS9uiOSwoSI2VFCqmS+It41s2
-	NWgMSWgxRvUH7nZLeWH8yAiKfFBzUNGVydQagly41P8+xiFM5TWmRu8W
-X-Gm-Gg: AZFdTZf6Ekbzw10/xszrYWBxo1xtEWHzxrvniDOu2f2UjThqb1RW0391H9CakvPhqb9
-	xoQQomlUQgkuLoGeN6Qf1PTdhe3bjph3nVKgZEIjElK+Nde25a/1i7MgYAWoLU+FR9MIVAl3UCa
-	awPxKhisYCliItKjzW8iA/7itJhKpSP7NNUZ45frlj5aMhPi9nx+/MNlBWCCfeiydpv0MP5tIuM
-	utNPD0kaEDJbMvnCUPBX8wfQhErX/cA1bsfeZ3xYI9WGDuysnZTA5gzsPrf6gt2DFfV2fc8jkbP
-	iFqpuIuxkPe4VQwNtAdIiED41h+jsxC8/pNr2DDybubFWGhVaJ50FCXLN+tH0omYy4bAhVTkN5Z
-	JJS7EsDwImwG55dRRWdl6SjaCxgQRG2IDy29QPOy439k2Ct81Ph03/MwPt4FeM2su7hqYr7zWwD
-	p9sSxBDmC4ktcSdpN3kqbQ0QZ/Ip6GHAHRfgm3O5tDKfXqG+TKTrQnPSuiA8gpgabNgUEAM3LQy
-	kz0EYi+LGuyigKmxKzgGhRGeUpm9vZvokr7qefzIjhUeojAmUMMwwI3OA5q8YAOQaWCkONPidGr
-	Wqz63Te5+Fd1kP5x6kGfABJztDE3eRbcb2Ig/lZaEBqogWICBmVak/8WOur9A2U6GP/tJCKaEJl
-	Td9EuNboVbSq4Qkg+ILMopk273yDB6VEZaItzENFdQZck5/RcgkunMLdOeMUn
-X-Received: by 2002:a05:620a:44c8:b0:94f:2cf:74f1 with SMTP id af79cd13be357-9562bf0c712mr5155738985a.25.1798683211921;
-        Wed, 30 Dec 2026 18:13:31 -0800 (PST)
+        bh=Bepez/R0EbOb1IrcaK7stzYobRvLoZngRozDwbxNTb8=;
+        b=dc1i0U5e9b3kJSSEXfjvlKFCF/xklVDSenjNmGALBicNM1Oc1npE1HeVH9JmQUSdbP
+         HI7QrJlawjHEx6t21BLcOurJkAuMqPLbho2ukiMFs6ylkcTSKWe1ozDeTU+MrA9894W2
+         qzaP1WjQHcrCv1MWsUaZ3be4lX1tZ96ej7peP4yemyuuQqnqcvlXGQAR7uis1TT5bDLm
+         jj+R/zL1gOKlSaXEpa3Urm9FLfnavGi1K2DDhFXr5shabYvIj3VVhS0ZIKYUmXf+tMCe
+         EB3V8PtN/QaWPsucn8kin+UhW/6sElK8NVd0tTfwKiG+iHQL6CLh/IxxLEe6boRihFFA
+         XWSg==
+X-Forwarded-Encrypted: i=1; AL+hErHctbW+dYP2e8vTVrCHR4jtJrA9qtMgj6mzJgD9Br+J0pmZw7nwcU2Lg7e8RPt/jix4i6qZJV5NU8Iz@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWheBOtxJPmT5BjFUFGX4F79Jtb64HnfBr7Z81WWJwIcCFz9G8
+	/ZaQmDihcKGr41/+Ory7+vEH7G+VXmjRHa9pc3GABi23i2a4lhR1p6ApNdq2JMMUzbk=
+X-Gm-Gg: AZFdTZeLALPoL++KGqUg+zBU8P5DuS7CAMl5zELDmtHgl77eyBI4EEzL2WMXDWIjF/+
+	tkj2o26Kppuwx+QTONGVlOOE4WnKBIU5Pc80wolNtOmV0P6elE/SrwFwZe037cLB2pREI/l/YRm
+	aT5DGLE6CwkZO5TOAZo7YuvFjFtI+IgtRVMPAht+ouNL9c41ALZ2LBghM89qGa9mcXOtzBCoqRY
+	eMql555Dq5Mmnh20/eWTeIhTdQfSLKeWtWICeznHuTrIDlOA6ktZLoOIiFOC8e0ZkiXY48qPfe4
+	+OSayesVHEgGDqrTez6x3t0QLw7nWmAzX583JxwkmwoZUnBb/f76o6LEWftxdYjMveTRua7v3Y2
+	cMUMYoiliBH5Rj2jMg9nWRUoyNmZ3MmsJtVt4A5oc64YzgjeXuHOC8Ukt9Pav+w8YQUz0yVJpqs
+	kIlocW4E0SjXn8GASniOIHkO6X66G1mbPeB+XXfIvBhCkI4/tcvz4hz7Knz9HONkmqFSv/ah2dd
+	0vcpCkJaejBnDJzaxDOr9U8rbmK9sTQDw3zJ9d91o2uA9pZvuc2U71wUb89Z+kS0ubHJpz5hNO3
+	DwcuOWRSOsv5bcaVVcy631u64VEytUTAw3u3AbVTVt/ucF0B6nfVgIKTYbJ11eTynnz+Gy8W5gl
+	cX/dvGWXVnmjsJVzyvqPT2WkdIycuJbeNZ9MQATmc3NTUqS8nFt5jlCA5DytRDDBbaHcjDducyD
+	r6cP5EOA==
+X-Received: by 2002:a05:620a:7018:b0:94a:6de0:5f9c with SMTP id af79cd13be357-9562d656d43mr5424282485a.80.1798683213040;
+        Wed, 30 Dec 2026 18:13:33 -0800 (PST)
 Received: from cachyos-mpg-x870e ([142.188.21.115])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42b27csm2681632085a.20.2026.12.30.18.13.30
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42b27csm2681632085a.20.2026.12.30.18.13.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 18:13:31 -0800 (PST)
+        Wed, 30 Dec 2026 18:13:32 -0800 (PST)
 From: Trijal Saha <trijalsaha2012@gmail.com>
 To: sboyd@kernel.org,
 	abelvesa@kernel.org
@@ -88,9 +89,9 @@ Cc: robh@kernel.org,
 	luka.gejak@linux.dev,
 	linux-kernel@vger.kernel.org,
 	devicetree@vger.kernel.org
-Subject: [PATCH 2/3] spmi: Add a GPIO bus controller
-Date: Wed, 30 Dec 2026 21:13:24 -0500
-Message-ID: <20261231021325.365078-3-trijalsaha2012@gmail.com>
+Subject: [PATCH 3/3] MAINTAINERS: Add an entry for the SPMI GPIO bus driver
+Date: Wed, 30 Dec 2026 21:13:25 -0500
+Message-ID: <20261231021325.365078-4-trijalsaha2012@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261231021325.365078-1-trijalsaha2012@gmail.com>
 References: <20261231021325.365078-1-trijalsaha2012@gmail.com>
@@ -105,438 +106,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On some Google Pixel phones, the clock buffer of the modem is on an SPMI
-bus that the host can only reach through GPIOs. Add a controller that
-supports short, extended and extended long register reads and writes.
+Add an entry for the driver of the SPMI bus on GPIOs and its binding.
 
-The controller does not detect other masters. The modem uses the same
-bus once it runs, so the caller has to keep it in reset during a
-transfer. Release both lines even if a transfer fails.
-
-Tested-by: Arjun Talekar <arjun22talekar@gmail.com> # Google Pixel 8, Tensor G3 (gs301)
 Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
 ---
- drivers/spmi/Kconfig     |  16 ++
- drivers/spmi/Makefile    |   1 +
- drivers/spmi/spmi-gpio.c | 368 +++++++++++++++++++++++++++++++++++++++
- 3 files changed, 385 insertions(+)
- create mode 100644 drivers/spmi/spmi-gpio.c
+ MAINTAINERS | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/spmi/Kconfig b/drivers/spmi/Kconfig
-index a80cf4047b86..6a320e1f35d6 100644
---- a/drivers/spmi/Kconfig
-+++ b/drivers/spmi/Kconfig
-@@ -19,6 +19,22 @@ config SPMI_APPLE
- 	  SPMI controller present on many Apple SoCs, including the
- 	  t8103 (M1) and t600x (M1 Pro/Max).
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 9e46e382292d..2636dc946e66 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -26888,6 +26888,14 @@ F:	include/linux/spi/
+ F:	include/uapi/linux/spi/
+ F:	tools/spi/
  
-+config SPMI_GPIO
-+	tristate "GPIO-based bitbanging SPMI bus"
-+	depends on GPIOLIB || COMPILE_TEST
-+	help
-+	  Say Y here to support an SPMI bus whose clock and data lines are
-+	  GPIOs. The host does not check for other masters, so it needs the
-+	  bus for itself during a transfer. On phones that share the bus with
-+	  a modem, the modem is held in reset for that.
-+
-+	  The controller supports short, extended and extended long register
-+	  commands. It does not implement the separate Register 0 Write
-+	  command.
-+
-+	  This driver can also be built as a module. If so, the module will be
-+	  called spmi-gpio.
-+
- config SPMI_HISI3670
- 	tristate "Hisilicon 3670 SPMI Controller"
- 	select IRQ_DOMAIN_HIERARCHY
-diff --git a/drivers/spmi/Makefile b/drivers/spmi/Makefile
-index 38ac635645ba..9006a8c6db51 100644
---- a/drivers/spmi/Makefile
-+++ b/drivers/spmi/Makefile
-@@ -5,6 +5,7 @@
- obj-$(CONFIG_SPMI)	+= spmi.o spmi-devres.o
- 
- obj-$(CONFIG_SPMI_APPLE)	+= spmi-apple-controller.o
-+obj-$(CONFIG_SPMI_GPIO)		+= spmi-gpio.o
- obj-$(CONFIG_SPMI_HISI3670)	+= hisi-spmi-controller.o
- obj-$(CONFIG_SPMI_MSM_PMIC_ARB)	+= spmi-pmic-arb.o
- obj-$(CONFIG_SPMI_MTK_PMIF)	+= spmi-mtk-pmif.o
-diff --git a/drivers/spmi/spmi-gpio.c b/drivers/spmi/spmi-gpio.c
-new file mode 100644
-index 000000000000..e720bb051efd
---- /dev/null
-+++ b/drivers/spmi/spmi-gpio.c
-@@ -0,0 +1,368 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * SPMI bus on GPIOs
-+ *
-+ * Copyright (C) 2026 Trijal Saha <trijalsaha2012@gmail.com>
-+ * Copyright (C) 2026 Luka Gejak <luka.gejak@linux.dev>
-+ */
-+
-+#include <linux/bitops.h>
-+#include <linux/delay.h>
-+#include <linux/device-id/of.h>
-+#include <linux/err.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/platform_device.h>
-+#include <linux/spmi.h>
-+#include <linux/types.h>
-+
-+/* Per phase of the clock */
-+#define SPMI_GPIO_DELAY_US	10
-+
-+#define SPMI_GPIO_CMD_BITS	12
-+#define SPMI_GPIO_DATA_BITS	8
-+
-+#define SPMI_GPIO_ARB_HOLD_PHASES	5
-+#define SPMI_GPIO_ARB_INPUT_CLOCKS	4
-+
-+struct spmi_gpio {
-+	struct mutex		lock;	/* one transfer at a time */
-+	struct gpio_desc	*sclk;
-+	struct gpio_desc	*sdata;
-+	int			error;
-+};
-+
-+/* Remember the first error of a transfer */
-+static void spmi_gpio_check(struct spmi_gpio *bus, int ret)
-+{
-+	if (ret < 0 && !bus->error)
-+		bus->error = ret;
-+}
-+
-+static void spmi_gpio_clk(struct spmi_gpio *bus, bool value)
-+{
-+	spmi_gpio_check(bus, gpiod_set_value_cansleep(bus->sclk, value));
-+}
-+
-+static void spmi_gpio_data(struct spmi_gpio *bus, bool value)
-+{
-+	spmi_gpio_check(bus, gpiod_set_value_cansleep(bus->sdata, value));
-+}
-+
-+static bool spmi_gpio_sample(struct spmi_gpio *bus)
-+{
-+	int ret = gpiod_get_value_cansleep(bus->sdata);
-+
-+	spmi_gpio_check(bus, ret);
-+	return ret > 0;
-+}
-+
-+static void spmi_gpio_delay(void)
-+{
-+	udelay(SPMI_GPIO_DELAY_US);
-+}
-+
-+static bool spmi_gpio_parity_bit(u32 data)
-+{
-+	return !(hweight32(data) & 1);
-+}
-+
-+static void spmi_gpio_send(struct spmi_gpio *bus, u32 data, u32 num_bits)
-+{
-+	unsigned int mask = BIT(num_bits);
-+
-+	spmi_gpio_clk(bus, 0);
-+	while (mask >>= 1) {
-+		spmi_gpio_clk(bus, 1);
-+		spmi_gpio_data(bus, !!(data & mask));
-+		spmi_gpio_delay();
-+		spmi_gpio_clk(bus, 0);
-+		spmi_gpio_delay();
-+	}
-+}
-+
-+static void spmi_gpio_send_frame(struct spmi_gpio *bus, u32 data, u8 num_bits)
-+{
-+	spmi_gpio_send(bus, data << 1 | spmi_gpio_parity_bit(data),
-+		       num_bits + 1);
-+}
-+
-+static void spmi_gpio_send_cmd_frame(struct spmi_gpio *bus, u8 sid, u8 cmd)
-+{
-+	spmi_gpio_send_frame(bus, (sid & 0xf) << 8 | cmd, SPMI_GPIO_CMD_BITS);
-+}
-+
-+/* Returns false if the parity is wrong */
-+static bool spmi_gpio_recv_frame(struct spmi_gpio *bus, u8 *payload)
-+{
-+	u32 num_bits = SPMI_GPIO_DATA_BITS + 1;
-+	u32 data = 0;
-+	bool parity;
-+
-+	spmi_gpio_clk(bus, 0);
-+	while (num_bits--) {
-+		spmi_gpio_clk(bus, 1);
-+		data <<= 1;
-+		data |= spmi_gpio_sample(bus);
-+		spmi_gpio_delay();
-+		spmi_gpio_clk(bus, 0);
-+		spmi_gpio_delay();
-+	}
-+
-+	parity = data & 0x1;
-+	data >>= 1;
-+	*payload = data;
-+
-+	return parity == spmi_gpio_parity_bit(data);
-+}
-+
-+/* Sequence start condition */
-+static void spmi_gpio_ssc(struct spmi_gpio *bus)
-+{
-+	spmi_gpio_check(bus, gpiod_direction_output(bus->sdata, 0));
-+	spmi_gpio_clk(bus, 0);
-+	spmi_gpio_data(bus, 1);
-+	spmi_gpio_delay();
-+	spmi_gpio_data(bus, 0);
-+	spmi_gpio_delay();
-+}
-+
-+static void spmi_gpio_bus_park(struct spmi_gpio *bus)
-+{
-+	spmi_gpio_clk(bus, 1);
-+	spmi_gpio_data(bus, 0);
-+	spmi_gpio_delay();
-+	spmi_gpio_check(bus, gpiod_direction_input(bus->sdata));
-+	spmi_gpio_clk(bus, 0);
-+	spmi_gpio_delay();
-+}
-+
-+/* The slave parks the bus after it has driven it, so leave SDATA released */
-+static void spmi_gpio_slave_park(struct spmi_gpio *bus)
-+{
-+	spmi_gpio_clk(bus, 1);
-+	spmi_gpio_delay();
-+	spmi_gpio_clk(bus, 0);
-+	spmi_gpio_delay();
-+}
-+
-+/* Returns true if the slave acknowledged */
-+static bool spmi_gpio_recv_ack(struct spmi_gpio *bus)
-+{
-+	bool bit;
-+
-+	spmi_gpio_bus_park(bus);
-+	spmi_gpio_clk(bus, 1);
-+	spmi_gpio_delay();
-+	spmi_gpio_clk(bus, 0);
-+	bit = spmi_gpio_sample(bus);
-+	spmi_gpio_delay();
-+	spmi_gpio_slave_park(bus);
-+
-+	return bit;
-+}
-+
-+static void spmi_gpio_arbitrate(struct spmi_gpio *bus)
-+{
-+	int i;
-+
-+	udelay(2 * SPMI_GPIO_DELAY_US);
-+
-+	spmi_gpio_data(bus, 1);
-+	for (i = 0; i < SPMI_GPIO_ARB_HOLD_PHASES; i++)
-+		spmi_gpio_delay();
-+
-+	spmi_gpio_clk(bus, 1);
-+	spmi_gpio_delay();
-+	spmi_gpio_clk(bus, 0);
-+	spmi_gpio_delay();
-+
-+	spmi_gpio_clk(bus, 1);
-+	spmi_gpio_data(bus, 0);
-+	spmi_gpio_delay();
-+	spmi_gpio_clk(bus, 0);
-+	spmi_gpio_delay();
-+
-+	spmi_gpio_clk(bus, 1);
-+	spmi_gpio_data(bus, 1);
-+	spmi_gpio_delay();
-+	spmi_gpio_clk(bus, 0);
-+	spmi_gpio_delay();
-+
-+	/* Release SDATA for the priority level. */
-+	spmi_gpio_clk(bus, 1);
-+	spmi_gpio_data(bus, 0);
-+	spmi_gpio_check(bus, gpiod_direction_input(bus->sdata));
-+	spmi_gpio_delay();
-+	spmi_gpio_clk(bus, 0);
-+	spmi_gpio_delay();
-+
-+	for (i = 0; i < SPMI_GPIO_ARB_INPUT_CLOCKS; i++) {
-+		spmi_gpio_clk(bus, 1);
-+		spmi_gpio_delay();
-+		spmi_gpio_clk(bus, 0);
-+		spmi_gpio_delay();
-+	}
-+
-+	spmi_gpio_clk(bus, 1);
-+	spmi_gpio_check(bus, gpiod_direction_output(bus->sdata, 1));
-+	spmi_gpio_delay();
-+	spmi_gpio_clk(bus, 0);
-+	spmi_gpio_delay();
-+
-+	spmi_gpio_data(bus, 0);
-+}
-+
-+static void spmi_gpio_bus_claim(struct spmi_gpio *bus)
-+{
-+	spmi_gpio_check(bus, gpiod_direction_output(bus->sclk, 0));
-+	spmi_gpio_check(bus, gpiod_direction_output(bus->sdata, 0));
-+}
-+
-+static void spmi_gpio_bus_release(struct spmi_gpio *bus)
-+{
-+	spmi_gpio_check(bus, gpiod_direction_input(bus->sclk));
-+	spmi_gpio_check(bus, gpiod_direction_input(bus->sdata));
-+}
-+
-+/* Sends everything before the data, the SPMI core has checked the length */
-+static int spmi_gpio_start(struct spmi_gpio *bus, u8 opcode, u8 sid, u16 addr,
-+			   size_t len)
-+{
-+	u8 cmd;
-+
-+	switch (opcode) {
-+	case SPMI_CMD_READ:
-+	case SPMI_CMD_WRITE:
-+		cmd = opcode | addr;
-+		break;
-+	case SPMI_CMD_EXT_READ:
-+	case SPMI_CMD_EXT_WRITE:
-+	case SPMI_CMD_EXT_READL:
-+	case SPMI_CMD_EXT_WRITEL:
-+		cmd = opcode | (len - 1);
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+
-+	/* Go on after an error from here on, so that both lines are released */
-+	bus->error = 0;
-+	spmi_gpio_bus_claim(bus);
-+	if (bus->error) {
-+		spmi_gpio_bus_release(bus);
-+		return bus->error;
-+	}
-+
-+	spmi_gpio_arbitrate(bus);
-+	spmi_gpio_ssc(bus);
-+	spmi_gpio_send_cmd_frame(bus, sid, cmd);
-+
-+	if (opcode == SPMI_CMD_EXT_READL || opcode == SPMI_CMD_EXT_WRITEL)
-+		spmi_gpio_send_frame(bus, addr >> 8, SPMI_GPIO_DATA_BITS);
-+	if (opcode != SPMI_CMD_READ && opcode != SPMI_CMD_WRITE)
-+		spmi_gpio_send_frame(bus, addr & 0xff, SPMI_GPIO_DATA_BITS);
-+
-+	return 0;
-+}
-+
-+static int spmi_gpio_write_cmd(struct spmi_controller *ctrl, u8 opcode,
-+			       u8 sid, u16 addr, const u8 *buf, size_t len)
-+{
-+	struct spmi_gpio *bus = spmi_controller_get_drvdata(ctrl);
-+	size_t i;
-+	bool ack;
-+	int ret;
-+
-+	guard(mutex)(&bus->lock);
-+
-+	ret = spmi_gpio_start(bus, opcode, sid, addr, len);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; i < len; i++)
-+		spmi_gpio_send_frame(bus, buf[i], SPMI_GPIO_DATA_BITS);
-+	ack = spmi_gpio_recv_ack(bus);
-+	spmi_gpio_bus_release(bus);
-+
-+	return bus->error ?: (ack ? 0 : -EIO);
-+}
-+
-+static int spmi_gpio_read_cmd(struct spmi_controller *ctrl, u8 opcode, u8 sid,
-+			      u16 addr, u8 *buf, size_t len)
-+{
-+	struct spmi_gpio *bus = spmi_controller_get_drvdata(ctrl);
-+	size_t i;
-+	int ret;
-+
-+	guard(mutex)(&bus->lock);
-+
-+	ret = spmi_gpio_start(bus, opcode, sid, addr, len);
-+	if (ret)
-+		return ret;
-+
-+	/* The slave sends all of the data, even after a parity error */
-+	spmi_gpio_bus_park(bus);
-+	for (i = 0; i < len; i++) {
-+		if (!spmi_gpio_recv_frame(bus, &buf[i]))
-+			ret = -EIO;
-+	}
-+	spmi_gpio_slave_park(bus);
-+	spmi_gpio_bus_release(bus);
-+
-+	return bus->error ?: ret;
-+}
-+
-+static int spmi_gpio_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct spmi_controller *ctrl;
-+	struct spmi_gpio *bus;
-+	int ret;
-+
-+	ctrl = devm_spmi_controller_alloc(dev, sizeof(*bus));
-+	if (IS_ERR(ctrl))
-+		return PTR_ERR(ctrl);
-+
-+	bus = spmi_controller_get_drvdata(ctrl);
-+
-+	ret = devm_mutex_init(dev, &bus->lock);
-+	if (ret)
-+		return ret;
-+
-+	/* The lines are only driven during a transfer */
-+	bus->sclk = devm_gpiod_get(dev, "sclk", GPIOD_IN);
-+	if (IS_ERR(bus->sclk))
-+		return dev_err_probe(dev, PTR_ERR(bus->sclk), "no sclk GPIO\n");
-+
-+	bus->sdata = devm_gpiod_get(dev, "sdata", GPIOD_IN);
-+	if (IS_ERR(bus->sdata))
-+		return dev_err_probe(dev, PTR_ERR(bus->sdata),
-+				     "no sdata GPIO\n");
-+
-+	ctrl->read_cmd = spmi_gpio_read_cmd;
-+	ctrl->write_cmd = spmi_gpio_write_cmd;
-+
-+	return devm_spmi_controller_add(dev, ctrl);
-+}
-+
-+static const struct of_device_id spmi_gpio_of_match[] = {
-+	{ .compatible = "spmi-gpio" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, spmi_gpio_of_match);
-+
-+static struct platform_driver spmi_gpio_driver = {
-+	.probe = spmi_gpio_probe,
-+	.driver = {
-+		.name = "spmi-gpio",
-+		.of_match_table = spmi_gpio_of_match,
-+	},
-+};
-+module_platform_driver(spmi_gpio_driver);
-+
-+MODULE_AUTHOR("Trijal Saha <trijalsaha2012@gmail.com>");
-+MODULE_AUTHOR("Luka Gejak <luka.gejak@linux.dev>");
-+MODULE_DESCRIPTION("SPMI bus on GPIOs");
-+MODULE_LICENSE("GPL");
++SPMI GPIO BUS DRIVER
++M:	Luka Gejak <luka.gejak@linux.dev>
++M:	Trijal Saha <trijalsaha2012@gmail.com>
++L:	linux-kernel@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/spmi/spmi-gpio.yaml
++F:	drivers/spmi/spmi-gpio.c
++
+ SPMI SUBSYSTEM
+ M:	Stephen Boyd <sboyd@kernel.org>
+ M:	Abel Vesa <abelvesa@kernel.org>
 -- 
 2.98.0
 
