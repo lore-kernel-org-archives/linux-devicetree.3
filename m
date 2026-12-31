@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683948;
-	b=4S9M8UW5ciUcbqWRuughmtbzStnwpguhaVeKTUIHUb9hSUoHp130y9WiluNN9SBY69uH
-	 tEbjsv7h6i4PMWlySZ+86yhHtB+wrZDOA1JoRaj0Zk+rXOBjWOYPzAitYOpOlehFJUvLc
-	 CuaRWwRV5FqvcfsH6nTfqkdDHBdsSdp55deF1ectGgCQ7nRLxXy9orwud6iTj288tBeIC
-	 /icftyYWlRrvnWgMUdeCt4LGBOaTds/mOMC2w4NOt59/A34uELduk0GaZj8BGm+h4y2/O
-	 fPbVCvnb1yZKm+WYpwDB4IsYfuQ0kYyH/bX8ri6LkocG0SH7Rdd2fUPwhnJaFK5rQEg==
+	t=1798684096;
+	b=c/lBNsugOx2yn/KrYSyOmHJcbnk+uUhJ3oCMBfSnRYuyxWEB8I32PrEjoXVG1mVvenqi
+	 O1ZKiCdjQ1Py3GL1WpMo81AGO8FF7Letva8RvXO9zn63StBSkgnzAZCPKLmSxM+MmJ7qE
+	 W6p3gS3yCrjbm5ad5ykQB5W5iSTXxUzjLnII9b7nE8H3ulmLT+qutcUiAXdBpyQSRF4oW
+	 Zw5TTfMgS92/pHOFeSplZ0OfScq9/ZZoV8GpO47HrMiSzOQ9eSs/6hjvnEiynQrx7AJvM
+	 oEgbMd29isUu0IxgEfYO0yjwdBWpW6d+2jUabCMFzRxEOLYu86ccfdA7o6rMCgrEPkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798684096;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=oscJhRZmb+1BDgJHc1s8up9Cra5oqyqKvRmCCtnvty0=;
-	b=o+f2SXJUVe64H8NWNgczAq1B+LROI9/Mh0pQG3ViSu7maoISgyL3sNvBdXXTMTvedIq6
-	 omIXtx4LbSgPREukAcfT3hnuqCE/YV5r6f+6tILCsEy/VNTYzsMRWC5oBFoXaUU+pjUsk
-	 RtAHnztvyXb0azrL94iTw/6cUYnj7nFYjCSl3rNPcbnvAGiqtBEBG8sYvl+oIKOM2o2sV
-	 bSJDoc/f3Dv+Hfgq8mKztU7X03nc1v3NsESrtMMphraYaMFLpW7HXzAhTXgAtIn+lYo50
-	 GCnn5Ru3NW+YG1V6IEZMsCLkir48RvnrWgIQ8+BkL6AWIBgsAN/eWm42jecpCOlgnQg==
+	bh=1qUsmgMazF3vwi5eA78sCR9liCjqvmodyWYoxkPI8DU=;
+	b=acCp4z5Z0dqyVlpP+EhwYNrhM3HVKyP4jsWjFpw4evblKo4VDFlrF8NpUrQzNlU12nB+
+	 nhCk7IcfTjfiLuqD+5o4xoOILBGgbrIAAhe7/B9jFd3Yw2uGJpLsb9c7TtPdmTk7dY1IX
+	 X7ZcSBxFYp3+VS7AWF3rxO8RSnZK/MRKN9Rw+slU0IDwxT86hOIHdvDKPdCuQu/C1ycMw
+	 Sv/bXIacuMe68GG6wj8+cvo6j+tFU1T4xV9Sxvdg2p4WyGzF3P3KdlFiH0QKpmD6qejOG
+	 paTrTBy2LVy4N/I2lP8xEPPv5FNGuQA6aQxQvMv2pq17Cp/hUCROWds63l9Yho/k/FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UNM4HC5Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nut/ZExJ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4F90606A31F
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 02:25:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12AF606A31F;
+	Thu, 31 Dec 2026 02:28:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UNM4HC5Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 314671F000DB;
-	Thu, 31 Dec 2026 02:25:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nut/ZExJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 600231F000DA;
+	Thu, 31 Dec 2026 02:28:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798683948;
-	bh=oscJhRZmb+1BDgJHc1s8up9Cra5oqyqKvRmCCtnvty0=;
+	s=k20260515; t=1798684095;
+	bh=1qUsmgMazF3vwi5eA78sCR9liCjqvmodyWYoxkPI8DU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UNM4HC5ZQg3/vbXN4NMrgIEBo8IGZy1+D7ji+z37qUM/Rd4EJF9+ykpdjI/XNeE5v
-	 Z5+y4tXtz6K84mKZ8KCdRrUQSVFhqB+mkvbhk40FfGqPZfPCMkm3MgRzdPHrPl9V+U
-	 wdHaUXHvd7ffnozLtNZbIoXykpT/58nQOUyLRZi/54IHAs8PN+OLtxUn1WPhm55Rxt
-	 X6LCWCwRqHevAg7a5DGx24ZXFxlC+qy8V9KraZ7Ss0wygugZ5rFL4i2VemR5hm4FQd
-	 ZzeamGpwCB4d7FubYcuPmyHfKDmuNywxZ6+9H2noXuDyFLv6W83sA3ygccLVNL0tQO
-	 M8ktIGuUIOjWg==
-Message-ID: <sashiko-outbox-293494@kernel.org>
+	b=nut/ZExJQ/rtS74aE26uujrIJvIyGiNRGUgxAVjD4YLLE5H2WOHEdOlI/td2qdNiE
+	 c+hv6xBnghxI4UJjNtOSySIUr81GdRc8ot1uzBVD9Ug6/jHhzp8E4mVwbLN0CWFR96
+	 sg6vxP8ZENKLs+6A7MJodh17g8VUYG6JE/mIoyXdHduTy+vB25mHulm93UP6ZPnQV0
+	 OlelJwT4hqe0eQDcrlyHqFL/VDzGDWZfuqTD2v8cF4vjkYYhqq+3I//3IDBLjxL2+4
+	 /AKf/guhDR8Vagf5kQLoJ08jWKOLzOOjZn6urPV7yFxdwvBT36+vRSewExC4TYf8UZ
+	 nLA8XXKAEOP6g==
+Message-ID: <sashiko-outbox-293496@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] spmi: Add a GPIO bus controller
+Subject: Re: [PATCH 3/4] power: sequencing: Add support for the Exynos
+ Modems 5300 and 5400
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Trijal Saha" <trijalsaha2012@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231021325.365078-3-trijalsaha2012@gmail.com>
-References: <20261231021325.365078-1-trijalsaha2012@gmail.com>
- <20261231021325.365078-3-trijalsaha2012@gmail.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261231021553.365721-4-trijalsaha2012@gmail.com>
+References: <20261231021553.365721-1-trijalsaha2012@gmail.com>
+ <20261231021553.365721-4-trijalsaha2012@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,137 +61,213 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 02:25:47 +0000
+Date: Thu, 31 Dec 2026 02:28:14 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] spmi: spmi_gpio_recv_frame() samples SDATA immediately on
-  rising SCLK edge
-- [Medium] spmi: missing SDATA low delay before SSC rising edge in
-  spmi_gpio_ssc()
-- [Medium] spmi: spmi_gpio_arbitrate() releases SDATA to input before
-  delay
-- [Low] spmi: bitbanging continues after GPIO error in spmi-gpio
-  transfers
+- [Medium] power: sequencing: S5910 clock buffer skips low-power mode at
+  shutdown
+- [Medium] power: sequencing: missing mutex across pwrseq, reset, and
+  shutdown
+- [Medium] power: sequencing: unchecked device_link status in
+  pwrseq_s5300_get_regmap()
+- [Low] power: sequencing: pwrseq_s5300_reset() lacks VSYS and powered
+  checks
+- [Low] power: sequencing: dump_gpio stays asserted high in
+  pwrseq_s5300_power_off()
 --
 
-commit cb8edc7c4d735660132799e55328c2083c850db3
+commit 8ec49068c5a5c122b9f906a93b65c76e4455d9de
 Author: Trijal Saha <trijalsaha2012@gmail.com>
 
-spmi: Add a GPIO bus controller
+power: sequencing: Add support for the Exynos Modems 5300 and 5400
 
-This patch adds a GPIO-based bitbanging SPMI bus controller driver
-supporting short, extended, and extended long register reads and writes.
+This commit adds a power sequencing and reset controller driver for the
+Samsung Exynos 5300 and 5400 modems, handling PCIe power-up sequencing,
+power-cycle and crash-dump resets, and SPMI clock buffer configuration.
 
-> diff --git a/drivers/spmi/spmi-gpio.c b/drivers/spmi/spmi-gpio.c
+> diff --git a/drivers/power/sequencing/pwrseq-samsung-s5300.c b/drivers/po=
+wer/sequencing/pwrseq-samsung-s5300.c
 > new file mode 100644
-> index 0000000000000..e720bb051efda
+> index 0000000000000..68526c7819c80
 > --- /dev/null
-> +++ b/drivers/spmi/spmi-gpio.c
-> @@ -0,0 +1,368 @@
+> +++ b/drivers/power/sequencing/pwrseq-samsung-s5300.c
 
 [ ... ]
 
-> +/* Returns false if the parity is wrong */
-> +static bool spmi_gpio_recv_frame(struct spmi_gpio *bus, u8 *payload)
+> +struct pwrseq_s5300_ctx {
+> +	const struct pwrseq_s5300_pdata *pdata;
+> +	struct reset_controller_dev rcdev;
+> +	struct device_node *of_node;
+> +	struct regulator *vsys;
+> +	struct gpio_desc *power_gpio;
+> +	struct gpio_desc *reset_gpio;
+> +	struct gpio_desc *warm_reset_gpio;
+> +	struct gpio_desc *pmic_reset_gpio;
+> +	struct gpio_desc *dump_gpio;
+> +	struct regmap *clkbuf;
+> +	bool powered;
+> +};
+
+[Severity: Medium]
+Does struct pwrseq_s5300_ctx need a mutex to serialize the pwrseq, reset,
+and shutdown paths?
+
+The three entry points hold disjoint locks: pwrseq_s5300_pcie_enable() and
+pwrseq_s5300_pcie_disable() run under pwrseq->state_lock,
+pwrseq_s5300_reset() runs under rstc->srcu with no mutual exclusion across
+exclusive resets or different reset IDs, and pwrseq_s5300_shutdown() runs
+under device_lock(&pdev->dev).
+
+Because the power and clock buffer sequences sleep for hundreds of
+milliseconds, concurrent callers can race on ctx->powered, interleave GPIO
+transitions, or drive the SPMI bus while the modem is running:
+
+CPU0                              CPU1
+pwrseq_s5300_shutdown()
+  gpiod_set_value_cansleep(reset, 1)
+  pwrseq_s5300_clkbuf_write_seq()
+    regmap_write(0x215, 0x0f)
+    fsleep(USEC_PER_SEC)
+                                  pwrseq_s5300_reset()
+                                    pwrseq_s5300_power_cycle()
+                                      ...
+                                      gpiod_set_value_cansleep(reset, 0)
+                                      ctx->powered =3D true
+    regmap_write(0x20e, 0x04)     <-- SPMI contention with running modem
+
+Adding a mutex to struct pwrseq_s5300_ctx and taking it across the pwrseq
+callbacks, pwrseq_s5300_reset(), and pwrseq_s5300_shutdown() would prevent
+these races.
+
+[ ... ]
+
+> +static int pwrseq_s5300_power_off(struct pwrseq_s5300_ctx *ctx)
 > +{
-> +	u32 num_bits =3D SPMI_GPIO_DATA_BITS + 1;
-> +	u32 data =3D 0;
-> +	bool parity;
+> +	int ret, err;
 > +
-> +	spmi_gpio_clk(bus, 0);
-> +	while (num_bits--) {
-> +		spmi_gpio_clk(bus, 1);
-> +		data <<=3D 1;
-> +		data |=3D spmi_gpio_sample(bus);
-> +		spmi_gpio_delay();
-> +		spmi_gpio_clk(bus, 0);
-> +		spmi_gpio_delay();
-> +	}
-
-[Severity: Medium]
-Should spmi_gpio_recv_frame() sample SDATA after spmi_gpio_delay() and
-spmi_gpio_clk(bus, 0) instead of right after raising SCLK?
-
-In SPMI, the slave drives each bit on the rising edge of SCLK and the
-receiver samples on the falling edge after a half-clock setup period, as
-spmi_gpio_recv_ack() does.  Sampling immediately after raising SCLK leaves
-no setup time and risks reading the previous bit or a mid-transition level,
-causing spurious -EIO parity errors or silent read data corruption.
-
-[ ... ]
-
-> +	spmi_gpio_clk(bus, 1);
-> +	spmi_gpio_data(bus, 1);
-> +	spmi_gpio_delay();
-> +	spmi_gpio_clk(bus, 0);
-> +	spmi_gpio_delay();
+> +	ret =3D gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+> +	err =3D gpiod_set_value_cansleep(ctx->warm_reset_gpio, 1);
+> +	ret =3D ret ?: err;
+> +	err =3D gpiod_set_value_cansleep(ctx->power_gpio, 0);
+> +	ret =3D ret ?: err;
+> +	msleep(MODEM_OFF_MS);
+> +	err =3D gpiod_set_value_cansleep(ctx->pmic_reset_gpio, 0);
+> +	msleep(PMIC_OFF_MS);
+> +	ctx->powered =3D false;
 > +
-> +	/* Release SDATA for the priority level. */
-> +	spmi_gpio_clk(bus, 1);
-> +	spmi_gpio_data(bus, 0);
-> +	spmi_gpio_check(bus, gpiod_direction_input(bus->sdata));
-> +	spmi_gpio_delay();
-> +	spmi_gpio_clk(bus, 0);
-> +	spmi_gpio_delay();
-
-[Severity: Medium]
-Does releasing SDATA to input before spmi_gpio_delay() leave the bus holder
-undischarged?
-
-SDATA was just driven high on the previous clock, so switching it to input
-immediately after spmi_gpio_data(bus, 0) can tri-state the pin before the
-line discharges below V_IL.  The bus holder can then snap SDATA back high
-during the priority clocks and corrupt arbitration.  Putting
-spmi_gpio_delay() before gpiod_direction_input(), or calling
-spmi_gpio_bus_park(), would keep SDATA driven low for the half-clock phase
-first.
-
-[ ... ]
-
-> +	spmi_gpio_clk(bus, 1);
-> +	spmi_gpio_check(bus, gpiod_direction_output(bus->sdata, 1));
-> +	spmi_gpio_delay();
-> +	spmi_gpio_clk(bus, 0);
-> +	spmi_gpio_delay();
-> +
-> +	spmi_gpio_data(bus, 0);
+> +	return ret ?: err;
 > +}
 
-[Severity: Medium]
-Is a spmi_gpio_delay() needed after lowering SDATA here before the sequence
-start condition?
+[Severity: Low]
+Should pwrseq_s5300_power_off() also clear ctx->dump_gpio to 0?
 
-spmi_gpio_start() calls spmi_gpio_ssc() immediately after
-spmi_gpio_arbitrate(), and spmi_gpio_ssc() drives SDATA high again with no
-intervening delay.  On fast MMIO GPIOs this leaves only a brief low glitch
-on SDATA that bus capacitance or a slave glitch filter can swallow, causing
-the slave to miss the SSC rising edge and fail the transfer.
+pwrseq_s5300_dump_reset() drives active-high ctx->dump_gpio high and only
+pwrseq_s5300_power_cycle() clears it.  Powering off via
+pwrseq_s5300_pcie_disable() or pwrseq_s5300_shutdown() after a dump reset
+leaves the pin driven physically high into an unpowered modem.
 
 [ ... ]
 
-> +	/* Go on after an error from here on, so that both lines are released */
-> +	bus->error =3D 0;
-> +	spmi_gpio_bus_claim(bus);
-> +	if (bus->error) {
-> +		spmi_gpio_bus_release(bus);
-> +		return bus->error;
-> +	}
+> +static int pwrseq_s5300_reset(struct reset_controller_dev *rcdev,
+> +			      unsigned long id)
+> +{
+> +	struct pwrseq_s5300_ctx *ctx =3D
+> +		container_of(rcdev, struct pwrseq_s5300_ctx, rcdev);
 > +
-> +	spmi_gpio_arbitrate(bus);
-> +	spmi_gpio_ssc(bus);
-> +	spmi_gpio_send_cmd_frame(bus, sid, cmd);
+> +	switch (id) {
+> +	case PWRSEQ_S5300_RESET_POWER:
+> +		return pwrseq_s5300_power_cycle(ctx);
+> +	case PWRSEQ_S5300_RESET_DUMP:
+> +		return pwrseq_s5300_dump_reset(ctx);
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
 
 [Severity: Low]
-Could transfers bail out to spmi_gpio_bus_release() once bus->error is set
-rather than continuing to bitbang the rest of the frame?
+Can pwrseq_s5300_reset() run either reset sequence while the modem is
+unpowered?
 
-After spmi_gpio_bus_claim(), bus->error is not checked again until the end
-of spmi_gpio_write_cmd() or spmi_gpio_read_cmd().  A mid-transfer GPIO
-failure on a 16-byte extended write still runs hundreds of failing GPIO
-calls and over 3 ms of udelay() while holding bus->lock, which can amplify
-timeouts on sleeping GPIO expanders.
+PWRSEQ_S5300_RESET_POWER calls pwrseq_s5300_power_cycle() without checking
+whether ctx->vsys has been enabled via the pwrseq unit, which leaves
+ctx->powered set to true while the supply is off.
+
+PWRSEQ_S5300_RESET_DUMP calls pwrseq_s5300_dump_reset() without checking
+ctx->powered, driving dump_gpio and active-low warm_reset_gpio physically
+high into a powered-off modem and returning 0.
+
+[ ... ]
+
+> +	/* The device has no driver of its own, so depend on that of the bus */
+> +	link =3D device_link_add(dev, sdev->ctrl->dev.parent,
+> +			       DL_FLAG_AUTOREMOVE_CONSUMER);
+> +	if (!link)
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	return regmap;
+
+[Severity: Medium]
+Can device_link_add() return a non-NULL link while sdev->ctrl->dev.parent
+is unbinding or already unbound?
+
+When the supplier is in DL_DEV_UNBINDING or DL_DEV_NO_DRIVER,
+device_link_init_status() sets link->status to DL_STATE_SUPPLIER_UNBIND or
+DL_STATE_DORMANT and device_link_add() still succeeds:
+
+CPU0                              CPU1
+pwrseq_s5300_probe()
+  pwrseq_s5300_get_regmap()
+    spmi_find_device_by_of_node()
+                                  __device_release_driver(ctrl->parent)
+                                    device_links_busy() // no link yet
+                                    dev->links.status =3D DL_DEV_UNBINDING
+    device_link_add()
+      link->status =3D
+        DL_STATE_SUPPLIER_UNBIND
+  return 0
+  device_links_driver_bound()
+    WARN_ON(...)                  <-- activates link to unbinding ctrl
+
+Returning 0 from probe triggers WARN_ON splats in
+device_links_driver_bound() and device_links_driver_cleanup(), and leaves
+ctx->clkbuf pointing at an unbound SPMI controller where later
+pwrseq_s5300_clkbuf_write() calls can hit a use-after-free.
+
+[ ... ]
+
+> +static void pwrseq_s5300_shutdown(struct platform_device *pdev)
+> +{
+> +	struct pwrseq_s5300_ctx *ctx =3D platform_get_drvdata(pdev);
+> +	const struct reg_sequence *seq =3D pwrseq_s5300_clkbuf_off_seq;
+> +	size_t num_regs =3D ARRAY_SIZE(pwrseq_s5300_clkbuf_off_seq);
+> +	int ret;
+> +
+> +	if (!ctx->powered)
+> +		return;
+> +
+> +	ret =3D gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+> +	if (ret) {
+> +		dev_warn(&pdev->dev, "Failed to assert reset: %d\n", ret);
+> +	} else {
+> +		msleep(CLKBUF_RESET_MS);
+> +		pwrseq_s5300_clkbuf_write_seq(ctx, "shutdown", seq, num_regs);
+> +	}
+
+[Severity: Medium]
+Does returning early when !ctx->powered leave the battery-powered clock
+buffer out of low-power mode at shutdown?
+
+If the modem is powered off before platform shutdown (for example via
+slot_pwrctrl_power_off() -> pwrseq_disable() -> pwrseq_s5300_pcie_disable()
+-> pwrseq_s5300_power_off()), ctx->powered is cleared without running
+pwrseq_s5300_clkbuf_off_seq.  The same happens if pwrseq_s5300_power_cycle()
+fails after clkbuf_on_seq and jumps to power_off.
+
+When pwrseq_s5300_shutdown() runs afterwards, it exits early and skips
+pwrseq_s5300_clkbuf_off_seq, leaving the clock buffer drawing battery power
+while the device is off.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231021325.3650=
-78-1-trijalsaha2012@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231021553.3657=
+21-1-trijalsaha2012@gmail.com?part=3D3
