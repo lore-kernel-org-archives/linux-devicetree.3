@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798710587;
-	b=V0OIVpVW+mP91ftEdl0HB4yY5/ckZlE+IJ15dSXTrq9JA6BtBIAwcSuYd7Iko1VaeLfc
-	 V3qUK4xn9jkduc7ey9oR0FvQN1XtU6eEgfRncpHT+UNp8163aAR5U/BKcy44QUGKF6lBE
-	 FG66dcT3wi0qq+TJrk6Wqig1GlddcI5ehrvoi/cGAJbw7KrnfWA9huz5Kabaf1IXbZGOQ
-	 eup7R5LqlHYFKceSv5Zxj4ygNnUq/gNAllamZbdPs5mcjYNxx+JBHyNF/SdDsVjTP9psV
-	 70JKGNDIXmhxp18nfQYo8HKaDYKA+R7d5J5tsWYJUIsYX1KtoSX1CcQVvikIQGtqp2g==
+	t=1798710650;
+	b=loXJrLEQ8OGpMR4DqoXJFnDh5J4VP5geMwz+8hw7zjGnaTXLPmJwjWusQkWtfaiXc6wZ
+	 F1ifI8PZcA8RyV04rMqXy/hS5IrxLeSsArDVqbOrcC95lcXA8oHSywjNiQp+wgCwWhGre
+	 zAB0jL5jt9b9+3I1YVWfBZvS2doR2WN6MR1WoXp4S/qDAX0ZdkN14O3I8WHwb8b87YbPn
+	 8uE/okcIO2wvp5BrnVzo2PGDfJ60pRky5sLil+gK04bz/7m3nWqUXsO7PmJDGj6bVrmKk
+	 e30iKbxtmBD3OUR0HnsDwPswIfLGOW7T8AR3a3V+qQekWBIsdNyqG1k2WZT4rU4Jt0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798710587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710650;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XzS/noHsdPJx3yWlcVhfzuorGkvgGyrzgIde8i51zp4=;
-	b=RAn2INAAkbjSjPFcXsK+bZnoTdwvrluaQUwwvJ/qE6RdV3pr+PLerRCu9+MUB8mDllht
-	 mwZNEdD5H3+3K/efPgNesvybEQ4QReu/qZ0JwfH79rvAM1d6V5XN2EwM3RRF8Xq8AuHM7
-	 ZEpZCZygT8uNHQb03wvJliJsq8dMJ/54zkzHm0DTYc9ee6Q4IEQR8fHxMITQ2lZJrWLu0
-	 i7V8zjtXLb/IXlPo9xFwGyWCGoC16tCNsa6z5BmS3QQRLv0611L83tgtAImKAMPcmgNZ1
-	 k0oETUiE4L1jAY/qrTA6B3ZY7XBNS/7JOlZNatu8hES3xLnoEALFlArz+5qavVktoSg==
+	bh=s+dwZWNZTBI2BUM+rwHCjoKt9HwiTIwusKF/IgGF+mc=;
+	b=ABYwrEu1DC37W9o/+3S0Fe/5/KkzGAIwvw/fH7VSGNaBPuBT4hLjjDXrF+JgxQlY96pB
+	 INHjZ7MMQnAxamqndIba7F7oBTA//QH5PTqxx8AyHVp2dOL+pZUO9qX4d2odnB92rIAK+
+	 P2OJ1itP48AkuphVb/oKLlc/cQZ9D8K7ab3Cxjo+lz8Xo+t0/eP4PzeTCydkfo82sXAgI
+	 RFlo671zHUm1zepk2rXe1MixZTiy5jsaCps9gfr5UbFftBWFxh7xJlZky4Iq4RCQf7kjB
+	 20VkpTwWJDVWxDU0Pdc5GV+iRq3FnNs5ROS57FEzFa/lHfaNA7N5kBjVitBj4Y4/89w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CFYY5Luw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XGBxbs/o";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC581606A31F;
-	Thu, 31 Dec 2026 09:49:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0E81606A683;
+	Thu, 31 Dec 2026 09:50:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CFYY5Luw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 546CD1F000DB;
-	Thu, 31 Dec 2026 09:49:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGBxbs/o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28D551F000DA;
+	Thu, 31 Dec 2026 09:50:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798710587;
-	bh=XzS/noHsdPJx3yWlcVhfzuorGkvgGyrzgIde8i51zp4=;
+	s=k20260515; t=1798710649;
+	bh=s+dwZWNZTBI2BUM+rwHCjoKt9HwiTIwusKF/IgGF+mc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CFYY5LuwCOjca7CnHxrEacHAYOi84MR9AYegoVtCEjH97E9zxjZjtVjp7hmKZybnr
-	 qd0a7JDGW7/rjMNrtRm/YXdb3ulo9NZJpiBrl3bskL92E/rvy83mYb4S7sm6mHpf6j
-	 ZKHppnD3iH0Qv9s791+OUAfHkIqi5zF6EHAwf+YiO5cZhDkCOnCMQka+Nb5WZRxAnu
-	 O8E3yLbXEYj6fyBprbwjM+Ilbvq8Chc5yFr0fw6sYPy2EdwhhJ8UCvWIyrkYmq0n19
-	 s0av9qXKsHDPafkgpja2CoxcAwXodRsDwEctrfFicZxcYs6a8ZDhU4DzGlGzjNnqOs
-	 orTMoYWAZjXYQ==
-Message-ID: <sashiko-outbox-293811@kernel.org>
+	b=XGBxbs/ox2/MM2e7AXK1UKIuVEIYPjsRHwIpiVfL08YXxVDHhMoBSrPgGaRDQQXqB
+	 1UuCNnXTG5P2P23dG8uFNaK6AkrOAMaG+yAcEApXwmpbay/DneehuoRJQ7sttdTVBD
+	 UH2pCcJh2WYzDyd/inBSeV4woYMP09ro/Vm2OApH1Qd6ItCQxvcaSLx89w3Potxg/L
+	 cwOk/dJpfKswouE/mcHL6ixii2aTgkzM0AVKfSM9AEgByRAn6MVtnrr2eVA2ydkCNw
+	 95zQJMjxg07epNoKUI/dvkmG0JmOQJGuWh10K55ll8jyDWs593ur65GYJ2FqHNX4u6
+	 0Ep9ai9NX38hw==
+Message-ID: <sashiko-outbox-293812@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 06/10] iio: adc: qcom-spmi-adc5-gen3: Add support for
- QCOM PMIC5 Gen4 ADC
+Subject: Re: [PATCH v5 08/13] phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Add
+ support for USB3 PHY on IPQ5018
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jishnu Prakash" <jishnu.prakash@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231-pmic5_gen4_adc-v3-6-e0a9dd66e52a@oss.qualcomm.com>
-References: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
- <20261231-pmic5_gen4_adc-v3-6-e0a9dd66e52a@oss.qualcomm.com>
+To: "George Moussalem" <george.moussalem@outlook.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-usb@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261231-ipq5018-usb3-v5-8-487dc1ef1241@outlook.com>
+References: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
+ <20261231-ipq5018-usb3-v5-8-487dc1ef1241@outlook.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,79 +61,85 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 09:49:46 +0000
+Date: Thu, 31 Dec 2026 09:50:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] iio: adc: Gen4 DIV20 voltage channels typed as IIO_TEMP
-- [Low] iio: adc: Gen4 default decimation 340 contradicts DT binding
-  default 1360
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] phy: qcom: qcom_uniphy_usb_mux_select() called after PHY
+  registration
 --
 
-commit de8850140e8ee5a4f8ff467c6ef79be6c6d4c684
-Author: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+commit dc4c314f7f32414e278a63778a6cec045c301505
+Author: George Moussalem <george.moussalem@outlook.com>
 
-iio: adc: qcom-spmi-adc5-gen3: Add support for QCOM PMIC5 Gen4 ADC
+phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Add support for USB3 PHY on IPQ5=
+018
 
-This commit adds PMIC5 Gen4 ADC channel definitions, per-channel data
-selection via the "qcom,adc5-gen4" DT property, 16-bit ratiometric raw
-code handling, and extended SID and bus-index encoding for PMIC arbiter
-v8.
+This commit adds IPQ5018 USB3 PHY support to the Qualcomm 28nm LP UNIPHY
+driver, including the USB3 register initialization sequence, power on/off
+ops, regulator and TCSR USB mux handling, and a 250MHz PIPE clock. It also
+replaces the local qcom_uniphy_type enum with standard PHY_TYPE_* macros.
 
-> diff --git a/drivers/iio/adc/qcom-spmi-adc5-gen3.c b/drivers/iio/adc/qcom=
--spmi-adc5-gen3.c
-> index ce21d8215b269..24937648776ae 100644
-> --- a/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-> +++ b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
+> diff --git a/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c b/driv=
+ers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
+> index 49cfc8fbfa67f..a5e750430dafa 100644
+> --- a/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
+> +++ b/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
 
 [ ... ]
 
-> @@ -433,6 +439,27 @@ static const struct adc5_channels adc5_gen3_chans_pm=
-ic[ADC5_MAX_CHANNEL] =3D {
->  					SCALE_HW_CALIB_THERM_100K_PU_PM7)
->  };
+> @@ -305,6 +428,18 @@ static int qcom_uniphy_pcie_usb3_probe(struct platfo=
+rm_device *pdev)
+>  	if (IS_ERR(phy_provider))
+>  		return PTR_ERR(phy_provider);
 > =20
-> +static const struct adc5_channels adc5_gen4_chans_pmic[ADC5_MAX_CHANNEL]=
- =3D {
-> +	[ADC5_GEN4_OFFSET_REF]		=3D ADC5_CHAN_VOLT(0, SCALE_HW_CALIB_DEFAULT)
-> +	[ADC5_GEN4_1P25VREF]		=3D ADC5_CHAN_VOLT(0, SCALE_HW_CALIB_DEFAULT)
-> +	[ADC5_GEN4_VPH_PWR]		=3D ADC5_CHAN_VOLT(1, SCALE_HW_CALIB_DEFAULT)
-> +	[ADC5_GEN4_VBAT_SNS_QBG]	=3D ADC5_CHAN_VOLT(1, SCALE_HW_CALIB_DEFAULT)
-> +	[ADC5_GEN4_USB_SNS_DIV20]	=3D ADC5_CHAN_TEMP(4, SCALE_HW_CALIB_DEFAULT)
-> +	[ADC5_GEN4_VIN_DIV20_MUX]	=3D ADC5_CHAN_TEMP(4, SCALE_HW_CALIB_DEFAULT)
+> +	/*
+> +	 * Select USB mux before the controller comes out of reset. Selecting it
+> +	 * later in .power_on leaves the SuperSpeed pads muxed away while the
+> +	 * controller resets, and the SS link training remains in Rx.Detect
+> +	 */
+> +	if (PHY_IS_USB3(phy)) {
+> +		ret =3D qcom_uniphy_usb_mux_select(phy, true);
+> +		if (ret)
+> +			return dev_err_probe(&pdev->dev, ret,
+> +					     "failed to select usb mux\n");
+> +	}
+> +
+>  	return 0;
+>  }
 
 [Severity: Medium]
-Should ADC5_GEN4_USB_SNS_DIV20 and ADC5_GEN4_VIN_DIV20_MUX use
-ADC5_CHAN_VOLT instead of ADC5_CHAN_TEMP?
+Should qcom_uniphy_usb_mux_select() run before phy_pipe_clk_register() and
+devm_of_phy_provider_register()?
 
-Both are 1:20 voltage-divider channels scaled to microvolts by
-SCALE_HW_CALIB_DEFAULT.  Registering them as IIO_TEMP exposes microvolt
-readings under in_temp*_input instead of in_voltage*_input.
+Publishing the pipe clock and PHY providers before setting TCSR_USB_MUX_SEL
+lets a concurrently probing consumer such as dwc3_qcom_probe() resolve them
+and deassert controller reset while the SuperSpeed pads are still muxed
+away, leaving SS link training stuck in Rx.Detect.
 
-[ ... ]
+In addition, if a consumer acquires generic_phy in that window and
+qcom_uniphy_usb_mux_select() fails, probe teardown frees struct qcom_uniphy
+without waiting for consumer references to drop, since phy_get() only holds
+a reference on generic_phy->dev and a stateless device link:
 
-> @@ -448,15 +475,30 @@ static const struct adc5_data adc5_gen3_data_pmic =
-=3D {
->  			     16000, 32000, 64000, 128000 },
->  };
-> =20
-> +static const struct adc5_data adc5_gen4_data_pmic =3D {
-> +	.full_scale_code_volt =3D 0x70e4,
-> +	.full_scale_code_raw =3D 0xffff,
-> +	.default_decimation =3D ADC5_GEN4_DECIMATION_DEFAULT,
-> +	.adc_chans =3D adc5_gen4_chans_pmic,
-> +	.info =3D &adc5_gen3_info,
-> +	.decimation =3D (unsigned int [ADC5_DECIMATION_SAMPLES_MAX])
-> +			   { 85, 340, 1360 },
+CPU0                                    CPU1
+qcom_uniphy_pcie_usb3_probe()
+  devm_of_phy_provider_register(...)
+                                        dwc3_qcom_probe()
+                                          phy_get(...)
+  qcom_uniphy_usb_mux_select(...) fails
+  devres_release_all()
+    phy_destroy(generic_phy)
+    kfree(phy)
+                                        phy_power_on(generic_phy)
+                                          qcom_uniphy_usb3_power_on()
+                                            regulator_enable(phy->vreg)
+                                              <-- use-after-free
 
-[Severity: Low]
-Should adc5_gen4_data_pmic use a default decimation of 340
-(ADC5_GEN4_DECIMATION_DEFAULT =3D 1) when the DT binding specifies 1360?
-
-Documentation/devicetree/bindings/iio/adc/qcom,spmi-adc5-gen3.yaml
-unconditionally documents default: 1360 for qcom,decimation, and the
-commit message does not mention changing the default for Gen4 channels.
+Moving qcom_uniphy_usb_mux_select() ahead of phy_pipe_clk_register() and
+devm_of_phy_provider_register() avoids both the mux race and the
+use-after-free.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-pmic5_gen4=
-_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com?part=3D6
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-ipq5018-us=
+b3-v5-0-487dc1ef1241@outlook.com?part=3D8
