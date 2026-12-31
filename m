@@ -1,113 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798709940;
-	b=Fz5daj+wU6r2MfljZSho2BrS74rC4nnOXRr2C/THJCqnKuaImoJvFdGFsIuSV+Ty/QSy
-	 ljCrO2ZZEccAI7p6mk4isWGgd8UQSv3FxwgloI+gG4r8njaRF8oSxnkiEQ+2ZYljt1aQs
-	 jNctuxgtjm4cZ2l7wNUNm3+vDciDz9ggdqmcDOO1xJsHLPwX98ju/W/EKtvxjqyV4JViz
-	 LI2knLWmDQNSFg/kMvHU70yRggeBDG4gIpxXR2rNAJSbanwVRYQtrDHlmayuHjDJ1da4n
-	 utZSf7NVMMMin9qQ+CAsWHKza3AySRotK7HT0cLMCLhsMJY+Vc8ckhhCM0HmdASVU5Q==
+	t=1798709948;
+	b=BbTTP8vZJbLWNg1QyoJVW//E0dtwfaNDcwQAR9Anwhkzrnzy7wr40RO5E7Srx0uEGMad
+	 ElJYK/WfVqa6u4G8QtHjsowLjxAOoj1ha7Oeu+a76Bg7uwgcdjfg/7Kg2O3xTq1Tkh+FK
+	 w3VHt8KCfIhg5jWU7Mv7QEoiqpe4Zp3pk68u9iADNKgc0vI1RPdInUowcqXUjkx5tHcel
+	 A2AL/MFsXK4kO//x+7mIQ/Jk0J7Vbn7AQa4WPIHY3gmAry/8ZxwYXyOyRd15V1D0hR9/b
+	 6DVBj2/lVHlABeLkdYpdHSYYB/K8NZ9IQ/KoOE3v7YoV/Umvh36FJs/gCLMNYDXegjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798709940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798709948;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=9sSIUs2BrApA4oFrlg/3XH5ExWRYAnamFwKRUp8AWH0=;
-	b=Mt/0Bz0TSJ0Oo1SDMpowzhkOa8jFVsMJOISsmrGiul5B6e6PiDrRoV46A2v08/xMqu3l
-	 xX+HTUuGLOVDGkgOmodWaDc7Sxf7jGNkwPGrIr9bE8iCzqTuOBE5PQJlDiLkn2O+o/RwN
-	 wjOZoc3xFCMnLceS8zmT62pql7+MqJ9x7pLes6SZq62gNT6e6iYMpFUJuBakc5PLbfPeq
-	 7VvXVAisRWNoELM1DRJqyG1IIrou0jJnMBdNTbJzRPF++5ayaswVSbmXd4lWF0sYaNnqR
-	 e2oCCxFuuDW5BhhwprNoxiU+YDilLkqO9EJkwc0hlqndb/escvt8iMWh2BdSNk+xyVA==
+	bh=bs0uvoL9qxEh/yauHQp9V2eQnoUB+vidpV3xDVTsA/k=;
+	b=fXwtXuDHdhPvLqWRX6qQO0IE8BxpJn9YzZbSYB/AH9a5yIqGOYCLnSit0QgzdGJTuq4o
+	 Z2jovT5aSKf/sctIGc3A01LT+6JBmyhbN9qmYz1JJMsM7CVHN49D9uqvYlLOF27UNzsD2
+	 SEHfxq/EIAT5jT+VlbedtzJ7+soS1tEvLrpnXrCRVKcS5KInSuD0Rw4gnUUOLTFCyXBPn
+	 1+QuliN0osObOwMwxx1uRUwUiz5iQaglCw19akRSMw1sZvY30IRVmJTs16hbCd70puxAr
+	 ie8q4n4wjTZridfKq01YA1qMXSpr2L4oKGtYdPG5fduJOCsmOmA1Lym7ofqKepLgy5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f6r9FL60;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Km9SxJHv;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KQayC8dg;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Whx09Mu7;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EBE606A686
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 09:39:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76EBE606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9502C606A685
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 09:39:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9502C606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f6r9FL60;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Km9SxJHv
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV9V7vI494361
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 09:39:00 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KQayC8dg;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Whx09Mu7
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV9VRSk1762908
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 09:39:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	9sSIUs2BrApA4oFrlg/3XH5ExWRYAnamFwKRUp8AWH0=; b=f6r9FL60c7sZezua
-	6ZwH1IzFlAYjuDdXF3qNazOAPLiKGP0rt5OHiZsCsjTDRfkmx1RnImn5Rh5f93Et
-	j+KRdtAsr2xmvHiNokSTMK5R7mJip+WZ1nTST4BrriwNfrjfDQxrlCCq0Nem1hdq
-	S6nxyVv9lW2dgDEWoy3dXXlofp2Hd/PekWyuyFgEiyYiaIuhxJ9BV3W+QVoi8DOr
-	5qt7SkQX6WMymIzn/IddUErNpTF3X7Pg57E3gbfc5x0gYRTr+dCY5q60mvdnq5dO
-	EwWzlzBK3ppHh5LUWFdCrNFM4I8Ys8ia9p2G8JcXq0HzQwyDBkxK/KyDdJSBiX6j
-	Elwh7w==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jwe7grwbs-1
+	bs0uvoL9qxEh/yauHQp9V2eQnoUB+vidpV3xDVTsA/k=; b=KQayC8dgttoKTq68
+	8sbUycZ2goB705xkbFUgtN08tY+ohdsdDMWX/7xop4r2GSeUtAYi8Pjh97vvJQvk
+	5QwIpJ/52hv94OKwNaE56PYpYLr7hLNbzBROfBngkUW8HPNlctY2J6DTeB/fNW14
+	Esbci/XYpwjZ7ullTrHJbiZsx9wlY365YuTqF3pH8yGyrheWhXOeekzNr8kn7wzU
+	C32AEsvirjK8PWMSjCfjrvwpqyAo0IRT4IAYt2U4JYAI/v+ZijsuRa2EX9cwzIwk
+	UDtnyUD0v6JvMc1JZQcPka7SVdMUb9pWNzpE9aZ+lKSU+nUqIGCkm250EyMUUqs/
+	HQ2vZA==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jwcbfh47j-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 09:38:59 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b9c4f48a79so8165030a91.2
-        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 01:38:59 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 09:39:06 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdb86c39250so4825346a12.2
+        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 01:39:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798709939; x=1799314739; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798709946; x=1799314746; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9sSIUs2BrApA4oFrlg/3XH5ExWRYAnamFwKRUp8AWH0=;
-        b=Km9SxJHvZ5BHlKyZRaOrRXR6Db7ONISERZ2BW9PpnVlHmKI3y2zXRyzcYyda0gypYo
-         RWmcKOSY+hEdj1y0DWvG4PMgKjbTxuuHpTSJHYla+NAWk0F2Sb58IciL/7mtZnvO4Y9g
-         7UQMayThFgnum6dKtg6P+fh986iOWKMvZ32+GRIOUoxjKjfsa1c6vSzuTCBpfYgjI7MG
-         EU3MHUYPlRFWZCzDnXBHJ4w3eET69J57bmMYJyf/Sy+EHHJLJU/vY2j2zSDdt+8cyTaI
-         QtnZKdV4KmlCMU8/71PhynVI1jz+e6mKTWB4PiV3QkOl0pVR/SRmtc+jg3S//EZDBTw4
-         c3Og==
+        bh=bs0uvoL9qxEh/yauHQp9V2eQnoUB+vidpV3xDVTsA/k=;
+        b=Whx09Mu7MDs/T2OKGPiwoPRFtLYUDwWPRZ3kfrOTBYqRG8S7R7qFKbrz1lYvwGuFrU
+         CaOjtCPJB1oOMW8W6SqAKUoNlRMxCqgg+UFv+fMv6GtV/jey42KeXewK2eH5ddkjICB8
+         eZYpTQxLR4X73vRANPQtItzb/BOtINHnhewUkTEk7wATG+PJJY0qb5foeSg7JUm4DpGD
+         3A9V9g2UH5+B7e2BhSF3ouTPJwXqUKf9iIq5ePV12iPZ5i/orOiSKnQT6zFbck8a1VpP
+         djQ8Oaal9TG8E9zg2t4F2/IdiHIRZtVS+fiiKfUDez98rIAdJR4w8BY/YCWVTgOTscrR
+         sang==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798709939; x=1799314739;
+        d=1e100.net; s=20260707; t=1798709946; x=1799314746;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9sSIUs2BrApA4oFrlg/3XH5ExWRYAnamFwKRUp8AWH0=;
-        b=nCJolvQ9uePSJpB9i2V3ZRhEDp+lL00IIPyULCsWA5EjwVgoxcl/8rz+6p4BvTGW3x
-         2S592J/AaMVFY5R18xLaK4n3SaSo+/88YgGgZ2skmPIjguJVemYwiaVwGQCSZmZLRduz
-         2s1JCP/vqRhVoQ6G8cGnPCFAUiz0LENrT0BVHqnKVdwQBGNKtopR24oPqBoRZkykJXjX
-         t/foHXI7OfLJBgbZVpZjU4fFaj2y/wAJccTP9NJ+zS6bpHR/NdnVzepdN7LIKa1FajB4
-         xCP/RSb6qzcVXm/MGE/+95bH1lUCWsDU82roWCRcv7EpDdL/FSFhdffRVDgxtCjlw/1r
-         KzZA==
-X-Forwarded-Encrypted: i=1; AL+hErHOJ1bfw6jm6xIgq3F/KM+3u6CdfkbL+g6DPXKBlvD9zkmvMJh7vF5aT9kYBsRrdb+uN716zI5YxadX@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6G0YllidiMKPkj1QmiJqlmQU19zyAjciHMd4iyceteyPyG09e
-	RmUgsfyRKZSt/QLDO1hozn2bWz0OOnDPPnn549FtxiKj0v9SULd4QqGBH1SXrTGhAAXM9pRSDGi
-	V8fOT8dkrvMuTU1v8XH0xlKkv/Tby18IoL/4eEhlsakRwkOCMBhcDs7Kk2m53bUqG
-X-Gm-Gg: AZFdTZeYah+s/ZBLdvH/uPxKG7rJsAdpD2ol3IqlsEs8zsYU9Gc5R1LZp5StAXlwRmT
-	1tfWYH20e1JMYK1dm08vgfc0syBx3fegzLRiyt/k+747k2gyLVw0f1ct/Osk4w67xRg5a4ONtx1
-	8g533RTwFqkBPZp7+hps58cpHFqByABeioHDvaCg5I8qKvUP6my4l1WvHi+Ymlq08AbXJX9HeNN
-	07T2Kbp9eaevvjAWxpIgKz+6sa+i2X8nD5982Cx35LpkkfyL8OOTWafjhE4hktclHPutW5sGdWv
-	fbCzw/V3ZTKPJ1WMPHhgojXR8q5Ql/YOPInMWLvRiMQxiE9h87I2Bz4/T9u9s63Ih4QPNWzXNQL
-	D+WiAbT61v4bOse7f14/acpFRToW8ODEdDV/oSzXmlwIBP+GoEs2EkLkPjqK3phKpXKGC1Hx1Lu
-	1Ue3c=
-X-Received: by 2002:a17:90a:608f:b0:3bc:4d10:fbdf with SMTP id 98e67ed59e1d1-3bc4d10fce2mr8684487a91.8.1798709939085;
-        Thu, 31 Dec 2026 01:38:59 -0800 (PST)
-X-Received: by 2002:a17:90a:608f:b0:3bc:4d10:fbdf with SMTP id 98e67ed59e1d1-3bc4d10fce2mr8684460a91.8.1798709938465;
-        Thu, 31 Dec 2026 01:38:58 -0800 (PST)
+        bh=bs0uvoL9qxEh/yauHQp9V2eQnoUB+vidpV3xDVTsA/k=;
+        b=otMR3oz3vY5JPO7E/OiVCJ4ffMWyekyw861+JTZYmdLeElFewXykTWp4oceahfIMik
+         ynqJ37euU+7zmsnVHC9fbH6spSszPiny08hyrME8BNlTgkmIKfNZRohOHHrbAnN3gfSa
+         BDs6M/v4aQKgx7K/uCj/XG8lGpNCaUa6LbvKCgLrDvIeFerl+EoE90WAnUGtikHY9z3I
+         Vmm9026geG3xz5ivN7/KyjOW7jsxAVfh5eVl67zty++LbVgPo0fVLXmq6uS0KWNJrO87
+         NlqRsdMgRSqQ1Pw6vuKDjSjNO0fdaJxImdhZawMqyy3PytwnRVtSreg1x53qVIAbK1Ef
+         zEbQ==
+X-Forwarded-Encrypted: i=1; AL+hErEs0kOQUvSrWsxE85Dw47aes/xIuFuuRHeQaqnWGxM8Y74Q/dXLF3cEFPZU3q1o02qHxoMBRHE6PFKO@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5cvoEtp21HyworHXbw5A2sGLD+ws2rC9dW8hGN/Mv3YcP9U65
+	nMk7zMMQG5OiN47Sm/EUcYMYnMM2aosdQH3rYDRm5lQBv08SQr5hRYBouI15KSxXvxEss2bMdK6
+	1ZHEc2IL/ZYtBUWhYq9zPophBnrJqj0pLKJEQjZQtmrxSHVHqR42dfPXc3Kgv42Aa
+X-Gm-Gg: AZFdTZeeuqCSfnX8RA/JGOAE+UXc6X3ZJa/MZwVW/ulVpFACOI3+BYgsry7ckV45Yd2
+	HcdSpEURsd1WE1JDQNXLMDg7a79IvPUVl6qqE4ieIVGUvTZniR390SQev4Tbp5CML+FZ3vDk3hQ
+	E1LfVWzwZ0E0pXAZ5yQmbWx4Uz4PzCyBGe40FXbAXfaw9wIVuFIrzAr/4aoVGM6yFRI8hPJshbO
+	rUJ6GGhrSON+PeZy6xm8nGM3+pakg98iD3GgZFewyuREzZNnV9cRMrgsUcz5JRS6gTwI0RE6jK9
+	SditAtWNVUOQOfMrDYRsJlqitimS05zgefYj9L4WTaADvmkYgmPwxFqhn0WM9Il6wh5hSjtUpqP
+	2lP5FauzpXRdPC/a4t+oP/6YPzAcEH4FoX5b46xvvSK1tsDWdnDCB+EOMsLtVJNNjyRpW/ZY9kR
+	Vc2kU=
+X-Received: by 2002:a17:90b:2807:b0:3b9:c50c:d7bf with SMTP id 98e67ed59e1d1-3bbbb0e7e82mr20778469a91.14.1798709946051;
+        Thu, 31 Dec 2026 01:39:06 -0800 (PST)
+X-Received: by 2002:a17:90b:2807:b0:3b9:c50c:d7bf with SMTP id 98e67ed59e1d1-3bbbb0e7e82mr20778449a91.14.1798709945501;
+        Thu, 31 Dec 2026 01:39:05 -0800 (PST)
 Received: from [10.213.109.130] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc7d6f20afsm24041395a91.6.2026.12.31.01.38.51
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc7d6f20afsm24041395a91.6.2026.12.31.01.38.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 01:38:58 -0800 (PST)
+        Thu, 31 Dec 2026 01:39:05 -0800 (PST)
 From: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Date: Thu, 31 Dec 2026 15:07:38 +0530
-Subject: [PATCH v3 08/10] iio: adc: qcom-spmi-adc5-gen3: Remove Gen3
- virtual channel macros
+Date: Thu, 31 Dec 2026 15:07:39 +0530
+Subject: [PATCH v3 09/10] dt-bindings: iio: adc: Add support for QCOM PMIC5
+ Gen4 ADC
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-pmic5_gen4_adc-v3-8-e0a9dd66e52a@oss.qualcomm.com>
+Message-Id: <20261231-pmic5_gen4_adc-v3-9-e0a9dd66e52a@oss.qualcomm.com>
 References: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
 In-Reply-To: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
 To: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
@@ -139,73 +139,121 @@ Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
         Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
         Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798709874; l=1334;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798709874; l=2717;
  i=jishnu.prakash@oss.qualcomm.com; s=20251014; h=from:subject:message-id;
- bh=Jl2m+axQ4qeIr5QhuC3w+W2HyNEwsn/BIkkk/jEDfvk=;
- b=tpAOogm2Uf9hwfjBncqeuthMUI2YtWc9ZkKZ7vqR9CoQNQISmiPkTDvrINZZNHHZuRwSE4UqH
- 3/sdlMS5tyGDL8/yfZFg6IsI0S+8ZxACovRcLX3cWqnmen1Sx4NyCgN
+ bh=T2EnCyCYHKduIypc4TrVpzAgZHp4BiGeR/r1P9QK8ls=;
+ b=fmfigDzbDnGc7smHPEHzMy2/CAtFQS01/ndPdFnNTGSh7xqWLjeCHXYE7sXunzsOsHmKOAcfW
+ DEL3Cx9q4KbCKuCfPXFRd+TSrDFCHrDnCweAXuKlX2PFnWykTawHCeI
 X-Developer-Key: i=jishnu.prakash@oss.qualcomm.com; a=ed25519;
  pk=g89pXdLVwRjdTeQ+uX1QzvBO346E3hQAc1N7fcTXgmk=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOCBTYWx0ZWRfX8j+D7xNrj9iu
- qwS4Ju89pwzSFdryN3vtEwIo5u0yuPyjUURLX6Gpf4R0cbTWn2o+6YTwxOx2p6ZpFkXpqJ7V/vu
- LT8KKEhaRZV5tLx6Ze80R5pSuH4nJSQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOCBTYWx0ZWRfX3/Rppj8KBjJY
- 4Q67+xdSmW1NB4uWCQwFzGHK3cFOV7t1IDvEf3UZw0fV4wsoJeCmKmVbMR4iCvvxCsQM0BvdHkg
- LCs1Z2zO7hrQrvWWTuSg2uaKRrlwmIAYrQWmCdW8mBCBa80700IGQMNELW/9mzWOJDVEhfHpI29
- cgTA65qxnmfal+TRNx32EFmsrHnC9CkbBInvedk0bPY6NUa5e8rlhQ+KW7MDurW1cJ0zdiV426D
- 2ME+RNFFIO/GKQCRUzr2Hr93+akyeusvhyCwzwsb4gqVVy3fsHphUq/OmLeToLJIC79F5Fn7s5M
- j1b4VKERRGEGoAuiXQTi0xOBQ1OxavxxjFeacvtRJVoUThTyD54cCt5jzPEYOoLVw4r20dMJ+Dm
- 9tI38bymWFUUmJl/9Nd94Y2uIJOHX3LFG7RfgYizEsdciJb15U3tFUMV9j+epop3OXPoFp64y+I
- jeYlut1/XQbAQtBKoeA==
-X-Authority-Analysis: v=2.4 cv=d4hgWhjE c=1 sm=1 tr=0 ts=6b3622b3 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-GUID: CS1VHNt9bPMYqczidKRgu4owsxr6iegs
+X-Authority-Analysis: v=2.4 cv=RrRQvymK c=1 sm=1 tr=0 ts=6b3622ba cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=YNQv7Wq190UJ8kr6mkwA:9 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-GUID: UzKMpAWMkd9UQ7H39v2rx1id_eQfv1b_
-X-Proofpoint-ORIG-GUID: UzKMpAWMkd9UQ7H39v2rx1id_eQfv1b_
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=r-B89w4kQ6UFD_XIchQA:9 a=QEXdDO2ut3YA:10
+ a=x9snwWr2DeNwDh03kgHS:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOCBTYWx0ZWRfXyAiHUyIpMhxr
+ JepkflUW4jq+mL5eHgxoN0PYkyDWHnPlHG1XwKGobQ6zv5Mn5dpgKn6QUoMy1QU4Gf+ZXmOvacd
+ v+wq2Uy2T/4WA7vRecm7ni9ilF0uis4=
+X-Proofpoint-ORIG-GUID: CS1VHNt9bPMYqczidKRgu4owsxr6iegs
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOCBTYWx0ZWRfX23+TbpxKZy96
+ iwTiWvFaQvfTAjLDOWRILqovQgNjeD+yxyf0AyeCt5gpyBKNJwE+YeZ1FjDn+FviyqmBIRN87QT
+ 43oTzHbBWu2QkfqCSmA+OcxJT6xhOEsYdK1sHE8HYvBhRCYAMK7ryrd3KNnbBevij+oukOLwi/T
+ 2KgPuEb8ye6/F6PmOcMlIEvj/H9fe5eRzUZOHcxsE+ye0qngOzblfSky5SFr+UZ0PhUcAhoIbVz
+ kYFxbHcSFyV8AEcU8N+9/ln1LCb20yumXqJEvNGbXc5j6U/WO0rTorr7hJLGZfxnqvELTgO9+xH
+ ebrLVrPHcwdrdJDdflnYmH0bTIyZFdtLHKPe7cly2PP1ZEoixu8LepcXuo9CfS0j4RGp9zsyaDP
+ RMVTK4V8I7BMX9O2HiV3ClTiFLuKGhjwCFb3Iw386GZaqERZ3kSoI8QxWC6goyUUKcyBl48Yz3H
+ e98BtkgtpvOXZJ5q4Uw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-31_03,2026-12-30_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 impostorscore=0 bulkscore=0 phishscore=0
- adultscore=0 suspectscore=0 priorityscore=1501 spamscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612310038
+ priorityscore=1501 adultscore=0 bulkscore=0 impostorscore=0
+ lowpriorityscore=0 suspectscore=0 spamscore=0 phishscore=0 malwarescore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612310038
 
-Now that the Gen3 virtual channel macros have been replaced with Gen4
-macros in both main IIO ADC driver and auxiliary ADC_TM driver, remove
-the Gen3 macros as they are no longer used.
+At present, support is present for Gen4 ADC channels under a master PMIC
+with Gen3 ADC. Add a compatible string "qcom,spmi-adc5-gen4" to support a
+master PMIC with Gen4 ADC. ADC channels under such a device can be
+considered to be of type Gen4 ADC by default.
+
+To support any exceptions (Gen3 ADC channels under a Gen4 master), add the
+"qcom,adc5-gen3" ADC channel property, analogous to "qcom,adc5-gen4", to
+indicate that a channel is of type Gen3 ADC.
+
+Add constraints to ensure that "qcom,adc5-gen4" and "qcom,adc5-gen3"
+channel properties are only valid if the top-level compatible string is
+of the opposite type. A channel without either of these properties can be
+assumed to be of the same type indicated by the master PMIC's compatible
+string.
 
 Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 ---
- include/linux/iio/adc/qcom-adc5-gen3-common.h | 5 -----
- 1 file changed, 5 deletions(-)
+ .../bindings/iio/adc/qcom,spmi-adc5-gen3.yaml      | 39 +++++++++++++++++++++-
+ 1 file changed, 38 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/iio/adc/qcom-adc5-gen3-common.h b/include/linux/iio/adc/qcom-adc5-gen3-common.h
-index d3f37d41e03b..ecfc6784a45a 100644
---- a/include/linux/iio/adc/qcom-adc5-gen3-common.h
-+++ b/include/linux/iio/adc/qcom-adc5-gen3-common.h
-@@ -40,7 +40,6 @@
- #define ADC5_GEN3_CONV_ERR_CLR_REQ		BIT(0)
+diff --git a/Documentation/devicetree/bindings/iio/adc/qcom,spmi-adc5-gen3.yaml b/Documentation/devicetree/bindings/iio/adc/qcom,spmi-adc5-gen3.yaml
+index baa1e5d76e1f..cb161a234a54 100644
+--- a/Documentation/devicetree/bindings/iio/adc/qcom,spmi-adc5-gen3.yaml
++++ b/Documentation/devicetree/bindings/iio/adc/qcom,spmi-adc5-gen3.yaml
+@@ -21,9 +21,14 @@ description: |
+   All boards using a particular (SOC + master PMIC) combination will have the
+   same number of ADC SDAMs supported on that PMIC.
  
- #define ADC5_GEN3_SID				0x4f
--#define ADC5_GEN3_SID_MASK			GENMASK(3, 0)
- #define ADC5_GEN4_SID_MASK			GENMASK(4, 0)
- #define ADC5_GEN4_BUS_INDEX_MASK		GENMASK(6, 5)
++  PMIC5 Gen4 ADC is similar to Gen3 ADC, with some differences such as
++  improved ratiometric conversion resolution.
++
+ properties:
+   compatible:
+-    const: qcom,spmi-adc5-gen3
++    enum:
++      - qcom,spmi-adc5-gen3
++      - qcom,spmi-adc5-gen4
  
-@@ -78,10 +77,6 @@
- #define ADC5_GEN3_CONV_REQ			0xe5
- #define ADC5_GEN3_CONV_REQ_REQ			BIT(0)
+   reg:
+     items:
+@@ -92,6 +97,38 @@ patternProperties:
+           handled correctly.
+         type: boolean
  
--#define ADC5_GEN3_VIRTUAL_SID_MASK		GENMASK(15, 8)
--#define ADC5_GEN3_CHANNEL_MASK			GENMASK(7, 0)
--#define ADC5_GEN3_V_CHAN(x)		\
--	(FIELD_PREP(ADC5_GEN3_VIRTUAL_SID_MASK, (x).sid) | (x).channel)
- #define ADC5_GEN4_V_CHAN_BUS_INDEX_MASK		GENMASK(14, 13)
- #define ADC5_GEN4_V_CHAN_SID_MASK		GENMASK(12, 8)
- #define ADC5_GEN4_V_CHAN_CHANNEL_MASK		GENMASK(7, 0)
++      qcom,adc5-gen3:
++        description:
++          Indicates channel is of type ADC5 Gen3. This is needed in cases where
++          the master PMIC has a Gen4 ADC peripheral, but some of the other PMICs
++          under it have Gen3 ADC peripherals.
++        type: boolean
++
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,spmi-adc5-gen4
++
++    then:
++      patternProperties:
++        "^channel@[0-9a-f]+$":
++          properties:
++            qcom,adc5-gen4: false
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,spmi-adc5-gen3
++
++    then:
++      patternProperties:
++        "^channel@[0-9a-f]+$":
++          properties:
++            qcom,adc5-gen3: false
++
+ required:
+   - compatible
+   - reg
 
 -- 
 2.43.0
