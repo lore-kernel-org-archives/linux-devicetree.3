@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798726176;
-	b=QEeIF6HaUb8RbIKEQpD0Bx6SznjWsQ24uCGEmszEgKaVKdd7IjSAmqbUxmfAce2FGNFW
-	 z70fJnX548Y4g8fHXX0puk5Ite+YOraK5pifd1se8VhdSETtvk8fymV098nff3BuowUHC
-	 EGPzss5K9SHh1bYYKFpLVSDtmKH6Np7T+7REMjdoIZYuFCwgQOFQjD2iUlLlmBwKfpFEf
-	 mpx1Z+3jOwhWn00carakxzIC06VctoR3mPzixXja49PqMUTWKqpzq9FGTp2fUaqz+hy5J
-	 cXfmbhon0oydF/BYJJAZoCjpM4mNzlyWgud/1y97vXsJrPm03m33EdFpIY5IuvHAFHQ==
+	t=1798726234;
+	b=qNDpTgZU8+OBLiHopodUXqwln3XHQYbAglkB2cAIYRJQXtE+MNapjaUXJWt7LuFEXL0N
+	 VrF0FXxUAeoJIMP+kmdTZVZtQuG2hSF1bafbm/PullP2jdezWLnGOzLloW+0XZUJkks3f
+	 GMJeAkTarKqGatygSQ8Efw+1yJGbV2WITG2812++HhFWnhLZW97NWuMMU0lq8Z6eJl2C7
+	 VlxnxLWS+CZ4w9ieijRL7nXtAyZjZPDKgCENyLuVm0Wn4dj6jwUvaYAdEqJHIXtFAQROM
+	 YZEWVQZfMYi7V0ozFcrzPwEVP1l+ZoLmDDRDDQ+dK6qUI723mJTl4ZfyWmOStDajryg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798726176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798726234;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nbPIEcPVHJ+XLZ6HHm4fkVfLotNFeEvJq+dLCuezrBs=;
-	b=5GOMgzUmXC2VnTr37NCmxfFQzejlM2BumDPTAIfo72/1zQthcBln6JOg+eLmaJk2E/C+
-	 5oqqRDjIYaO35mfX35KJSeWS2T5E1Fnhy2LB3N/XgYuT/K5SY8BH6n+dW1apdq7b7vejd
-	 UcRdgkG5MpucNK6xdcK5UAehCWQbEguvRbHHbPBBkfRtMIde7X3iS51e/zE3kKrxMNyCU
-	 MjJJHP3qsqRApPIcPXUkNWa7w7iFJ4v/+6DY7UKPq5ZbVFJVGcLBdgnM39Z0GeT7DxNgG
-	 xcxzaZUjOycqlUbPFHmlw+FZhlcY0np8mwXg8GEhT43j1vuqjBQlXNMVegQa7OfHMLw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0zEMhi3TWWfrV9Rmtsbc0SotgHNKyKzqJisle4mvUw0=;
+	b=nS5ayXmO1OoJftG0rN3Sc0v82fWf/zjREDl3JDy8wSSZwSyB73cwWeV1FxrLKIQWGZTm
+	 H/w6w5OStU+oiwf310/QtVmnsU72H0Ser4riQ+8kPfVWilTjeb6sr9jEkFheBnh9O8tz+
+	 +LQK94vXvEQEXUybjGyCoKJ4qPBxrzscyG756GBmT2KZsHi3RZwMNc46kvjYwCvIRKDZc
+	 sCavrGHoKc4ghp2NZy9DcZ13vUbhb25D43F7z0DrKAWLEueKw04xk+h5mchh7TmAxX5jv
+	 6xUzuETWi1Q2UzmSLnxZoDI+ht6PKnQCBsy4bbJsqiVKQZqgKCCACLEDW58ksvhj21g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmzlgQAH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hi57F6xo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E233C606A31F;
-	Thu, 31 Dec 2026 14:09:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42389606A31F;
+	Thu, 31 Dec 2026 14:10:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmzlgQAH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F5611F000DB;
-	Thu, 31 Dec 2026 14:09:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hi57F6xo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6272A1F000DC;
+	Thu, 31 Dec 2026 14:10:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798726175;
-	bh=nbPIEcPVHJ+XLZ6HHm4fkVfLotNFeEvJq+dLCuezrBs=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jmzlgQAHm6+Qp8hIQQU8XKMzQM3zRQcEFz2vCt/9qlmmNt0OU+5qFLnSVDMtF2gJS
-	 RtOyhy/DhK/4a1WerRHUv7pnIcl+GkuQX8t2U2yaCdE7IGwsH2QPi7RJxf/6zIra1d
-	 TLqc5ldeUgQ03g+XkaxZ636okPYXZZKjh6qtVFJjREx9VdPt4bNGq4MEnjZKLIXy9N
-	 /tI//YMZQZ2A+vXepQK/Ga8a+diUlYLQpfayZyra/3MmqMPUXcw0P7lQWnX0VhKcAW
-	 NwxUKzNJ1ycqdnOh+5R203HKmt0mUMQjIywwPfqBAJcAOVbk0TdVJMMbN/REWIeo0p
-	 QLsKv+laT2Nrg==
-Date: Thu, 31 Dec 2026 14:09:27 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jakkapong Saksrisuwan <me@jakkapong.dev>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] iio: magnetometer: Add Bosch BMM350 driver
-Message-ID: <20261231140927.253cbd6a@jic23-hlaptop>
-In-Reply-To: <20261230095035.33492-1-me@jakkapong.dev>
-References: <20261230095035.33492-1-me@jakkapong.dev>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798726234;
+	bh=0zEMhi3TWWfrV9Rmtsbc0SotgHNKyKzqJisle4mvUw0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hi57F6xo6HZhbjHx/cnC5JLrDGoQNXOMtI+k1aaAB/CKyw7V3h2i+caGD/GGf8EXB
+	 2coU0130MPF6Atc736vvIV14yZODntJmWWtGdfo+in4bcyb2HZwnrBe1SzbvMgTKqr
+	 5sU8kKohOYox+GT2LXJqfarDI0zhAZMzxzhXgx/J+Ji315clbN+YZK/yNB9vKNjSp1
+	 C5nvv69LPGW2LhA0+yB0M5y5V61EK3ip4HnOsRyiMPA0w5CIaKgD/gpAARCkd5Tfhe
+	 qoyOBu9HGGOI8y+t9CDjBfECscTU50bIppPBDC3W2gXZjL9NHoiOeTywWSw1H2xEQH
+	 1Bn9eT+Qyd7Ng==
+Date: Thu, 31 Dec 2026 08:10:28 -0600
+From: Rob Herring <robh@kernel.org>
+To: Pasha Tatashin <tatashin@kernel.org>
+Cc: akpm@linux-foundation.org, baoquan.he@linux.dev, pratyush@kernel.org,
+	rppt@kernel.org, saravanak@kernel.org, devicetree@vger.kernel.org,
+	graf@amazon.com, kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	liveupdate@lists.linux.dev
+Subject: Re: [PATCH v2 1/3] kho: read 64-bit subtree properties with
+ get_unaligned()
+Message-ID: <20261231141028.GA358042-robh@kernel.org>
+References: <20261230185325.3308678-1-tatashin@kernel.org>
+ <20261230185325.3308678-2-tatashin@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,78 +61,25 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230185325.3308678-2-tatashin@kernel.org>
 
-On Wed, 30 Dec 2026 16:50:33 +0700
-Jakkapong Saksrisuwan <me@jakkapong.dev> wrote:
-
-> Add a driver for the Bosch BMM350 three-axis magnetometer on I2C, and
-> add the part to the existing BMC150 magnetometer binding.
+On Wed, Dec 30, 2026 at 01:53:23PM -0500, Pasha Tatashin wrote:
+> The FDT guarantees only four-byte alignment for property values. The
+> preserved-data and blob-size properties each have a 12-byte header
+> and an eight-byte value. Their values are 20 bytes apart, so one is
+> always misaligned for a u64 load.
 > 
-> Direct reads of X, Y and Z at a fixed 100 Hz with two-sample averaging.
-> Compensation uses the Bosch SensorAPI v1.10.0 fixed-point arithmetic.
+> A regular kexec with CONFIG_UBSAN_ALIGNMENT=y reports a misaligned
+> load in kho_retrieve_subtree(). The same access can fault on machines
+> that require naturally aligned loads.
 > 
-> Tested on a Raspberry Pi 4 (5.10, compatibility build of the driver) with
-> a DFRobot SEN0619: probe, reads, suspend and resume callbacks, remove and
-> re-probe. For the same raw samples and OTP words the output is identical
-> to the Bosch SensorAPI, on all three axes. Not tested: current
-> kernel, DT supplies, I3C.
-> 
-> Changes in v2:
->  - Patch 1: add to bosch,bmc150_magn.yaml instead of a new file, and add
->    an I3C example (Krzysztof).
->  - Patch 2:
->    - Renamed masks, ODR table, regmap_bulk_read() for the OTP, no chip
->      ID check, no DMA-safe buffer, inlined small read helpers,
+> Use get_unaligned() to read both properties and to compare the saved
+> address in kho_remove_subtree().
 
-Ah. That wasn't my intent. It can still be useful to do an ID check, just
-don't error out on failure to match. Typically we do dev_info(dev, "Unknown chip id\n")
-or something like that but then carry on.
+Sigh. Perhaps I should have pushed back harder on letting this be LE 
+instead of BE like standard DT. Then all the standard access functions 
+which deal with alignment and endianness would just work.
 
->      dev_get_drvdata() and pm_sleep_ptr() for PM, SPDX line alone for
->      the license (Jonathan).
->    - Range check in the Q16 division, length check in the regmap bus
->      read (sashiko).
->  - PMU_CMD_UPD_OAE is not needed: the ODR and averaging are written once
->    at probe, with the chip in suspend mode, and apply when it enters
->    normal mode. The command is only for changing them in normal mode.
->  - Restoring the configuration after a power loss on resume is left for
->    a later patch.
-
-https://sashiko.dev/#/patchset/20261230095035.33492-1-me%40jakkapong.dev
-
-Has some feedback. Some of it is roll back from error which is only
-necessary if a repeat of what ever action got us to the error will not
-correct it.
-
-The one about committing staging registers looks interesting but I didn't
-dive into the datasheet to check it.
-
-
-I'm not bothered by the power management one.
-
-Anyhow, please take a look.
-
-thanks,
-
-Jonathan
-
-> 
-> v1: https://lore.kernel.org/r/cover.1797947225.git.me@jakkapong.dev
-> 
-> Jakkapong Saksrisuwan (2):
->   dt-bindings: iio: magnetometer: bosch,bmc150: Add BMM350
->   iio: magnetometer: Add Bosch BMM350 driver
-> 
->  .../iio/magnetometer/bosch,bmc150_magn.yaml   |  24 +-
->  MAINTAINERS                                   |   5 +
->  drivers/iio/magnetometer/Kconfig              |  11 +
->  drivers/iio/magnetometer/Makefile             |   1 +
->  drivers/iio/magnetometer/bmm350.c             | 902 ++++++++++++++++++
->  5 files changed, 942 insertions(+), 1 deletion(-)
->  create mode 100644 drivers/iio/magnetometer/bmm350.c
-> 
-> 
-> base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
-
+Rob
