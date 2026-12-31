@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.120.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798761104;
-	b=hWSMYiqzbJM88Ds75WTX1NLFVquHta8o9EoKgdLrYj9j5Axzmhg3bkE+5HE9dAl/5mad
-	 GDhvHF6SC88TwTUMo6eCCfLyZGrsrjBWiavNXO7MNTdRXiHDsFmmUJNWAEx8Dw2QwhyoY
-	 GrN/l8JJNv25HVU9uir8WCKNcthWOuufHdcK2sB8PbVRk2JfZD6CzVPBDpUBuazSPc0P9
-	 09SZbo0Hfl5lGwwDXZnJEAXTdROQe83RRRszrWTsW76pP6M6psge5CP0DVw2uOllG56mx
-	 jJ9zd7h4ni3TXzZf3NZ7QlMFmAecPnBgRWEodDGszieY6RIF1WYXqt+LS6ctn1non4A==
+	t=1798761199;
+	b=3mjiMhXYY5vZNI5fJ4lTCtFm0ER6DHlVRcmhNWrzl11D+n7aL+oFUEaCwZzzVCYWcZR4
+	 WKYmEPMFavL7DNFkbwWRoIdKb4WFo7oQOgQ9vzHphIxgO0k+oJ9QpsEfeTFSdjNIsf148
+	 i8efwCVaDIrFWUrxBKXz20CenJlnuB/eDgriHp8oiXgC9TRob0s6LaHJLgT46WH4ENsu7
+	 X8DMMNIlZNlicGqYUzYKhi79TlA/uF8wwaGNhEWkxp9a0Y+seOswFDDXXaAXHPr1KaNKj
+	 HgmJz6f61eP+8C0pkNcJFwj2o1XmJU2OB9kvfK7td8dImVTjNPDJr4gIS2DsiETzW1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798761104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798761199;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PQs3jm+Vy1/EII3sCvuEj8MMrHc/3bznCc/FxxW7CgM=;
-	b=Fcvs+SmtBg4setnqWafPVHE233yCBbc5eP3YDQTPwT9MmJUXk1wAxjuzP2vX0lWEiYes
-	 x+8VFjwHDkS5m7PI3UNrjloZss+rSHJJ+nKQf0snDHjtTrJqhrptH04O+I3QgbvazxPE8
-	 94e40igWwcbuVZmTHhISPTJoMbslLtXL7vCtVmpd/O5I6KxbB2U/gQU6RZut0/ilh56ds
-	 SGE4fWCMIVGgsqKGT7ta4Kzg16KEDwlMOt650twyQl7CnZxMJjNXmFt9NX4Knt0p/Sh41
-	 LBbS+YEXqb7x8Rd7T5nosjTayWf9A7qFgcA7wj088RCbLs6+Dqs73ds/bduI/V2v+IA==
+	bh=Jr94VcpxGmn7+7HPv5Q0si/gjKGWp+L0OdBT/7C4qZw=;
+	b=4Ux2i73zwqoUSr8h95DY14gL1CVIq3qJm539ezmF/353IfbqAngV+B7GVDyJV7tQrMon
+	 6pYpU4tzqzGKSbk5rRW6r8TIgT7f4hGQD0A3uBCETdUPd0/RynE2CqcM6u942GJpaUIZG
+	 Jmi2W2Mq7VNkjTQDS9xacs1RAC6GbpyPn/ihyxBrNAIKTOFzbzpGiPSDckRbxwYfKRx56
+	 w6eJHYsT9WzDdHaRoIox9w1ZL+47vqFJe1+U8uzF+IrsrGI0iMnKpjjtiWLErpfUTGVJp
+	 x9+Qcrc5AXcx7nlNjwPczHib0Fk8IWYrvlrFCD6mo9wrWLhXcHGafXaUniZyBNRNS2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=erikinkinen.fi;
 	spf=pass smtp.mailfrom=erikinkinen.fi;
@@ -24,31 +24,32 @@ Received: from mail.erikinkinen.fi (mail.erikinkinen.fi [172.234.120.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2D2606A685;
-	Thu, 31 Dec 2026 23:51:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C2D2606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9114606A698;
+	Thu, 31 Dec 2026 23:53:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9114606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=erikinkinen.fi
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=erikinkinen.fi
 Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id B75E520221;
-	Thu, 31 Dec 2026 23:51:40 +0000 (UTC)
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 1F95020225;
+	Thu, 31 Dec 2026 23:53:17 +0000 (UTC)
 From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-To: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Conor Dooley <conor+dt@kernel.org>,
+To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Roman Vivchar <rva333@protonmail.com>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Arseniy Velikanov <me@adomerle.pw>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Sean Wang <sean.wang@mediatek.com>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH 2/2] arm64: dts: mediatek: Add Volla Phone 22
-Date: Fri,  1 Jan 2027 01:51:28 +0200
-Message-ID: <20261231-mt6768-initial-v1-2-fa7d7b7e6a12@erikinkinen.fi>
+Subject: [PATCH 1/8] dt-bindings: arm: mediatek: Add Volla Phone X23 and Tablet
+Date: Fri,  1 Jan 2027 01:53:01 +0200
+Message-ID: <20261231-mt6789-initial-v1-1-285a59087049@erikinkinen.fi>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231-mt6768-initial-v1-0-fa7d7b7e6a12@erikinkinen.fi>
-References: <20261231-mt6768-initial-v1-0-fa7d7b7e6a12@erikinkinen.fi>
+In-Reply-To: <20261231-mt6789-initial-v1-0-285a59087049@erikinkinen.fi>
+References: <20261231-mt6789-initial-v1-0-285a59087049@erikinkinen.fi>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,81 +61,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use the MT6768 description for the MT6769Z-based Volla Phone 22. Enable
-UART0 for the serial console.
+The Volla Phone X23 and the Gigaset GX4 Pro share the same ODM design.
+List both models before the MT6789 SoC compatible.
 
-Reserve 384 KiB for Arm Trusted Firmware. The bootloader supplies
-the RAM banks and the remaining reservations, which depend on the
-firmware version.
-
-The stock firmware stalls when Linux enters the shared PSCI CPU sleep
-state. Disable that state on this board and retain architectural idle.
+The Volla Tablet uses the MT8781 variant of the MT6789. List MT8781
+first and retain MT6789 as the fallback.
 
 Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 ---
- arch/arm64/boot/dts/mediatek/Makefile         |  1 +
- .../dts/mediatek/mt6769-volla-mimameid.dts    | 43 +++++++++++++++++++
- 2 files changed, 44 insertions(+)
- create mode 100644 arch/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dts
+ Documentation/devicetree/bindings/arm/mediatek.yaml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/mediatek/Makefile b/arch/arm64/boot/dts/mediatek/Makefile
-index 4fe50c95321f..713b403d55a4 100644
---- a/arch/arm64/boot/dts/mediatek/Makefile
-+++ b/arch/arm64/boot/dts/mediatek/Makefile
-@@ -2,6 +2,7 @@
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt2712-evb.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6755-evb.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6768-xiaomi-merlin.dtb
-+dtb-$(CONFIG_ARCH_MEDIATEK) += mt6769-volla-mimameid.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6779-evb.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-evb.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-sony-xperia-m5.dtb
-diff --git a/arch/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dts b/arch/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dts
-new file mode 100644
-index 000000000000..a44f74752045
---- /dev/null
-+++ b/arch/arm64/boot/dts/mediatek/mt6769-volla-mimameid.dts
-@@ -0,0 +1,43 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* Copyright (c) 2026 Erik Inkinen <erik.inkinen@erikinkinen.fi> */
-+
-+/dts-v1/;
-+
-+#include "mt6768.dtsi"
-+
-+/ {
-+	model = "Volla Phone 22";
-+	compatible = "volla,mimameid", "gigaset,gs5",
-+		     "mediatek,mt6769", "mediatek,mt6768";
-+	chassis-type = "handset";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	memory@40000000 {
-+		device_type = "memory";
-+		reg = <0 0x40000000 0 0>;
-+	};
-+
-+	reserved-memory {
-+		ranges;
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+
-+		/* 384 KiB for Arm Trusted Firmware. */
-+		secmon@4ce00000 {
-+			reg = <0 0x4ce00000 0 0x60000>;
-+			no-map;
-+		};
-+	};
-+};
-+
-+&cpu_sleep {
-+	/* The firmware stalls when entering this state through PSCI alone. */
-+	status = "disabled";
-+};
-+
-+&uart0 {
-+	status = "okay";
-+};
+diff --git a/Documentation/devicetree/bindings/arm/mediatek.yaml b/Documentation/devicetree/bindings/arm/mediatek.yaml
+index 26f096587631..b3d170a78430 100644
+--- a/Documentation/devicetree/bindings/arm/mediatek.yaml
++++ b/Documentation/devicetree/bindings/arm/mediatek.yaml
+@@ -62,6 +62,14 @@ properties:
+           - enum:
+               - mediatek,mt6779-evb
+           - const: mediatek,mt6779
++      - items:
++          - const: volla,mimir
++          - const: mediatek,mt8781
++          - const: mediatek,mt6789
++      - items:
++          - const: volla,vidofnir
++          - const: gigaset,gx4-pro
++          - const: mediatek,mt6789
+       - items:
+           - enum:
+               - mediatek,mt6795-evb
