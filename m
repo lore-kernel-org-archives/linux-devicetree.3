@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702277;
-	b=Era7TscaR6Y6FTG8vEsRxVtfYc468RUUwILxsK8vWqMEqmY+/VwSkvLr6ycyOqwSygNF
-	 bGehMGzJ+2BfdF8LBeOIT0oPBGpzld823FcwpnmYyl6a2nhQK6/rFKwFOgk+/Vnt1YWkx
-	 ceDQ2qwLBR+rYwHl8wt4kkyLWdHwVLORNAN84U2Ln8kpoLA3xmMk6w9EDy6uFPCLL069+
-	 BESMaKdPPP+7IRBHG0WaSLbkvovnsdyHoaoePKmjTALkXhIo65Cf9NgBKgMLgf+VXxfwx
-	 OaPwUtAEezER9yPXmkafw0t4sagwRBGUK56/xMf8DHH8ZmMzoyXxNH9Z1d/BJAJ2/eA==
+	t=1798702301;
+	b=fmp2in2XCRVrs2Z7c7AgQ4+Lw/Cr98ERGt0I5GqTgbSnBH4YEw897D8x/AkJbe2BAlWm
+	 b5db1MI8XiEWWxhvFK3tano5t5L4WqtnAEt6zDpdn8fTPml5Et9zJqHCzeGkTJYhwF30f
+	 XSC/5pSS4voTxEPNLn3uEOzjxro86ciIQwwFjAu3LAIsyhE6DvzYamwSUr7tvcuCWIOeE
+	 vuLKlllYl0125RB5wbU7HpAXw0q0VwA7+se+BXVy167Rsb5w88sK6ttlAwvG1P2HmBO30
+	 DfwEFV5pq/lmbM8hJHbhiFtfCZiB9V85iSTUcPtIuJtE5iouiR2IF+MgYJvMBLLpHgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702301;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=pL5UNhLh12IN5SaAjgzhjXcqQtSfW8H/WxtTeyN7Gaw=;
-	b=QRoNMD3rcrgmbhWpAFZ7R5zlF8Xk6qv7y/sLF5flNtl7EXQSfk6nQu01CuzocY0u3CbK
-	 eDvUX6O+Z8XifgPlabsaEcnInKLSaQ+6muVAMqHSwTpMRHj/++MxQLqPqRbv+n1NrEf2l
-	 152/wlfecMAzToEgARtrLCx7Z6Gv1QA7ab3aUBb8EY+yYCo82WB1lgZBBX1AZWwjXvEwf
-	 Wtu/Qt2XZweKd6PX0+QWi87qD4yKl/RpK9VWXnXjb6tD8ADHJPK7z2MFjBhttDGHeBm8o
-	 57peLx5Jr3q+jxy/FKSnpNOvk8+W+sMJIp08WgbcfSpelRCW+9PHLwY6VG+2fcmK5UQ==
+	bh=g93nHv98sSOsdpcVLypWObvdMSAo2LJWTTOB0qgmd9k=;
+	b=Hves7zh/Qf8Lfs0eaPxT1CAYRni/uTuzmOwvOJ/7EOZZzZjpCCIQZEQMmYGa4dcocfI7
+	 Bevhb0ccxQ6W3uumUueUnGgnO5YFCIpWhGQM+YX51HmjP7qgARLxMXUzePjA4PSwMe3K3
+	 h5dWQPvNxBae20kVQsysGFZH6u7rqhI41S7W/SO1Hlbtmx7LSCq0ZgW+VO80gYxLnltLc
+	 6N/jKaXcsRBRLu7bTp3V/O+oYQydokPhENqQCrk1tgQVO32i4vysclPOHCpBKZfw/x28C
+	 7kmAsjf/QM3ezHUApMJCP11j+VXnkWvnmPZFjHaf81W1jM/shojpXpjQTydkhlqtWYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3e2MweO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fptD1bM8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA15F606A31F;
-	Thu, 31 Dec 2026 07:31:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F74D606A31F;
+	Thu, 31 Dec 2026 07:31:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3e2MweO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 416F11F000DB;
-	Thu, 31 Dec 2026 07:31:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fptD1bM8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15CF51F000DA;
+	Thu, 31 Dec 2026 07:31:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798702277;
-	bh=pL5UNhLh12IN5SaAjgzhjXcqQtSfW8H/WxtTeyN7Gaw=;
+	s=k20260515; t=1798702301;
+	bh=g93nHv98sSOsdpcVLypWObvdMSAo2LJWTTOB0qgmd9k=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Q3e2MweO1OXAHrfHL8KN6jmhO3QHm6gDRktzfsPBtGxzjtB7/i4zQrS+Xx5c7xKWb
-	 Gz8fEFZhzYuFVHzTNzEUNMempBl9P90FWGllWXw0J+lQ/SZEWQ+8dZ8lXJCtnx+Hzl
-	 l62HqKt0iO2ZF+B5IMWpPke4IFt4d9dvtW9Ql6QY7i06eIu1gHO8xKvhhokcohfFzq
-	 Q/RMyKxVkwEbjd4bT8OQKX4eEGqGTGmJKsKgUe/lQMDpsiAiFGT2jfxkGpbdwivCZV
-	 lTQCB8AJbV1jdXJVO/SJnlbtrcSyGpAyN1fcs1+ts+CxpqvldMBcje2Hd3B2ZaAlQ2
-	 fg+aVapdqUvXg==
-Message-ID: <8371cc49-10fe-4376-832a-da9d1f8148a3@kernel.org>
-Date: Thu, 31 Dec 2026 08:31:08 +0100
+	b=fptD1bM8nmeoN1gsQFQPG/6VTJeU/lJSS64GpxoDRXwdSIaxX+h+Gfm1hxFrPk/FI
+	 6XJbRVYxmPpuKoBp+RJoehDLDVZ7aRVhMlbtKWSlFMood5TlN5YE6P6HbGklvelYiT
+	 Kgoymq3sztcgDy4LQ7UofPJzSjjPDga0UX9D5YRrNQd6QOqS6p2BZm4dwB/Lzb3GKz
+	 AscibWPewU+oEewFMs/vNDv5w4DTX6CurJ9D28HNxWT1xsA/jt23S9O/22s7cPhLSQ
+	 jWsl9tUjECHVi0rpWCCXgShCm/HxSo7a6USb4dFvwJl1BEbWDnpCvVC5pg9Y32wcey
+	 InxlXsxDozlIw==
+Message-ID: <ee6101a3-29fc-4d31-bac8-cd7743875d5e@kernel.org>
+Date: Thu, 31 Dec 2026 08:31:33 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,14 +52,14 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 1/5] dt-bindings: perf: Describe IBM Power PMU
+Subject: Re: [RFC PATCH v2 2/5] dt-bindings: perf: Add Power10 PMU example
 To: Shivani Nittor <shivani@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
 Cc: devicetree@vger.kernel.org, mpe@ellerman.id.au, npiggin@gmail.com,
  maddy@linux.ibm.com, chleroy@kernel.org, ritesh.list@gmail.com,
  sshegde@linux.ibm.com, robh@kernel.org, krzk+dt@kernel.org,
  conor+dt@kernel.org, linux-kernel@vger.kernel.org, atrajeev@linux.ibm.com
 References: <20261230091413.516195-1-shivani@linux.ibm.com>
- <20261230091413.516195-2-shivani@linux.ibm.com>
+ <20261230091413.516195-3-shivani@linux.ibm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -105,117 +105,16 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261230091413.516195-2-shivani@linux.ibm.com>
+In-Reply-To: <20261230091413.516195-3-shivani@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 30/12/2026 10:14, Shivani Nittor wrote:
-> Add a Device Tree binding to describe the Performance Monitoring
-> Unit (PMU) of IBM Power processors.
-> 
-> The binding defines the PMU properties required by the DTS-based
-> PowerPC perf driver to discover PMU capabilities, event encodings,
-> control register mappings and event scheduling constraints from
-> the device tree.
-> 
-> The binding describes the following:
-> 
-> - PMU identification properties, including compatible, pmu-name,
->   pmu-version and ibm,nr-pmc.
-> 
-> - Programmable counter configuration, including counter count,
->   width and base address.
-> 
-> - Control register definitions and their corresponding SPR
->   numbers.
-> 
-> - Event code format fields and their mappings to MMCR registers,
->   including per-counter field placement.
-> 
-> - PMU event descriptions with support for 32-bit and 64-bit
->   event codes.
-> 
-> - Event scheduling constraints covering counter restrictions,
->   sampling, threshold, cache, privilege and other PMU-specific
->   capabilities.
-> 
-> This binding provides a standardized representation of Power
-> PMU hardware characteristics and enables the driver to obtain
-> PMU descriptions from the device tree rather than relying
-> entirely on hard-coded architecture-specific tables.
-> 
-> Signed-off-by: Shivani Nittor <shivani@linux.ibm.com>
-> ---
->  .../bindings/perf/ibm,power-pmu.yaml          | 670 ++++++++++++++++++
->  1 file changed, 670 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml b/Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml
-> new file mode 100644
-> index 000000000000..7159c1dc405f
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml
-> @@ -0,0 +1,670 @@
-> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/perf/ibm,power-pmu.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: IBM Power CPU Performance Monitoring Unit
-> +
-> +maintainers:
-> +  - Madhavan Srinivasan <maddy@linux.ibm.com>
-> +
-> +description: |
-> +  Describes the CPU Performance Monitoring Unit (PMU) of an IBM Power
-> +  processor as data, so that the powerpc perf driver (pmu_dts) can build its
-> +  event list, event-encoding rules and scheduling constraints from the device
-> +  tree instead of from hard-coded tables.
-> +
-> +  The PMU node is the "pmu" child of a "pmus" container, so its path is
-> +  /pmus/pmu. The driver looks it up by this exact path, which is why the node
-> +  has no unit address and no "reg" property. The container is a pure grouping
-> +  node and is not covered by this schema.
-> +
-> +  Terminology used below:
-> +    - "event code" is the raw 64-bit value a user passes as config to perf.
-> +    - "control register" is one of the MMCR registers programmed from the
-> +      event code. The index of a control register (the "reg" of its
-> +      ctrl-reg@N node) is the index used by the driver for its per-register
-> +      values: 0 = MMCR0, 1 = MMCR1, 2 = MMCR2, 3 = MMCR3, 4 = MMCRA.
-> +    - "constraint" is a (mask, value) pair that the perf core uses to decide
-> +      whether a group of events can be scheduled on the counters together.
-> +
-> +  event-code-format describes how fields of the event code are copied into
-> +  control registers. A field is placed in one of two ways:
-> +    - at a fixed position, with ibm,target-fields = <first last>, or
-> +    - at a per-counter position, with ibm,target-field-base and
-> +      ibm,target-field-shift. The destination bit offset for counter N (1-based)
-> +      is ibm,target-field-base - N * ibm,target-field-shift.
-> +  Fields are programmed for counters 1 to 4 only. Counters 5 and 6 are
-> +  restricted to a single event each in constraints/pmc-constraints and are
-> +  not programmed through event-code-format.
-> +
-> +  Some properties specific to this binding carry the "ibm," vendor prefix.
-> +  Property names use hyphens.
-> +
-> +properties:
-> +  $nodename:
-> +    const: pmu
-> +
-> +  compatible:
-> +    const: ibm,power-pmu
-> +
-> +  status:
-> +    enum: [okay, disabled]
+> Add a Device Tree example to the IBM Power PMU binding to
+> illustrate how PMU information can be described for a Power10
+> processor.
 
-So you sent us pure slop.
-
-NAK
-
-Please start from scratch from tutorials or DTS101 slides...
-
+Since when this is a separate commit?
 
 Best regards,
 Krzysztof
