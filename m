@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.19.206
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798699527;
-	b=dyulhfRQAxhVFxn2Bsxqexye8og+X85i9tgWgbsKkOgx/fX11Qudy7tB0IBFwGj40xet
-	 TOrA6YxT1J53C2sw4+7j5sfCHayvIOdY01N3uMq/VMBL2Jfj+doKaULL5XUN/kyX2fh/p
-	 kR8lWrtL/D360TSsQS6/lFcZnM/uFcVOb9uQoa9aVSeJBINW6mFrRd9TQZgrY/8fJueXh
-	 W/h1UYGGyPw1dEy+ZZAVqSSFdKmtD2N4GTS1PAQyTGt17p+uvZkaVKRpOFMh+HcAzIjhC
-	 QGX+N6FBt45eSKOm0YK3Y7MajQtFkZTNraAzEGDpKTeRUQbEJk4mUnNPpWx8O9EU1Uw==
+	t=1798699539;
+	b=X8mxFWDHGBTZlBu0GdGRFD7jaYE9cP1Fy9+pPHNrr+f70XpKmlkyk8bG5DVWvPbnBftZ
+	 zj9ESU4ADrEZ+9M40sxHyFpNmEJnryZxdhvZnXi/LTX0lSE96sGloKHUnPNzsno1h6ZhW
+	 4Ls9HrAzNxxdUqQ6q8PyvOTJ8XUHtntzhrdp7lTPWD63DedvLwEirMxRXhu43xNIPcZmf
+	 FMFCh0eVgYjfbSxFNZNLW3FYq8H+aZ0vI2C2L5PGL4H7p0Pp0M73K98Y7gPmLwyvY4AXT
+	 VqPtFB8iNF4+U8qnE63LYOAodTQRx54UiRwpj/0HxN9W//H4wJkeux3dFDvtLOlXi6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798699527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798699539;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
 	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=NdYANcv5u8mtI7lf991XiAlYkBqm4aHGf5iMRMjQ+iY=;
-	b=VkYzzVMyegEoItECajhX4ZiifPVyatul7UwtNh5oAJtIuOJ1204iC/uTj2UZa40HZU2q
-	 kjmuiMStYnoEASRfYM3HTm+B2998BFsaffZuiZ+0EY61H+PAUjQH1MGYGhhqbiLDFZBUP
-	 NPdyb3kZJ6J2jD/ntUlkb90ANwnelLnadOcDA2U1qw87NGJuF4BChx2uFEXGj85Xybk/2
-	 FheRbiwbCGAJo4F9wVEox49mRxsOpcjNJzSPjt54iMiDifRZ50gdriUG3GgAXY/eisUT8
-	 FLOst5jA9pWnxcfO2JwlNStBAsjPwrbUwis1EAvbnfFkx6hlzJkgYa5i2j30OJJyl2g==
+	bh=YuuwrcTQnw61igqBlCbw0ifgdHFCfS6eoX1YYr3oZ+Y=;
+	b=HcWG57GvxoHYj2YGEwSnPoRJZOrVlWroSz/pZGT9JQ1zF+6k/Df+U9W7ePG9pPGiZVN4
+	 WB/J0AsYzpXGOwHl7b/3UDlV2nAWwMHWOdh+jIBzh6LSUmuiTkZbaNAFRJUqCW9e2bl4E
+	 YYS4Uec2NDwbVzHL6GGrleApy8ancc+Uzq50gjLAO492a5tN7lrgnURnTc4Q+ViYU1AOg
+	 2z8Ce5X08hpK39L2j9TgpRtpIYRF6D+nOkLMO/na541kpa8DJx36bVpqfWbswUQTiXwZp
+	 15II9fTxuTmRvUdatvYtiNmrkbPf+yuGXOm53FB8RsPpt4gCo6jMi2iv+oALOAqv5lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=radxa.com;
 	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.243.244.52
-Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	arc=none smtp.remote-ip=54.207.19.206
+Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BC5606A686
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 06:45:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4BC5606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D38B3606A6A2
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 06:45:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D38B3606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip4t1798699511t601b6437
-X-QQ-Originating-IP: NVvCIxiJKZHGAt+FagO23JUgywqPAobALX3+Pc37t40=
+X-QQ-mid: zesmtpip4t1798699507te171fd94
+X-QQ-Originating-IP: cTKObMJJo1Z1K4/qLurPAytvIbTROMhPtBrodViKAqo=
 Received: from [192.168.30.32] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 31 Dec 2026 14:45:08 +0800 (CST)
+	id ; Thu, 31 Dec 2026 14:45:04 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 101764300259043
+X-BIZMAIL-ID: 5502848879638182459
 EX-QQ-RecipientCnt: 25
 From: Xilin Wu <sophon@radxa.com>
-Date: Thu, 31 Dec 2026 14:44:33 +0800
-Subject: [PATCH v2 4/5] arm64: dts: qcom: add Radxa DragonStation 6
+Date: Thu, 31 Dec 2026 14:44:32 +0800
+Subject: [PATCH v2 3/5] arm64: dts: qcom: add the Radxa rCore-Q8280 module
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-b4-ps786-dts-v2-4-c78590cc480e@radxa.com>
+Message-Id: <20261231-b4-ps786-dts-v2-3-c78590cc480e@radxa.com>
 References: <20261231-b4-ps786-dts-v2-0-c78590cc480e@radxa.com>
 In-Reply-To: <20261231-b4-ps786-dts-v2-0-c78590cc480e@radxa.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -75,54 +75,48 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
  Songjun Li <lisongjun@radxa.com>, Stephen Chen <stephen@radxa.com>, 
  dragon@radxa.com, Xilin Wu <sophon@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=34141; i=sophon@radxa.com;
- h=from:subject:message-id; bh=1NDLTBrsJm26NDEKl4iWZDbtLdQnQDscy2VQJK1Xty8=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNmmP59onE63/mHZ8D8mYVZgaVCcS+cPFo88p1Re49pfs
- lsKm7d3lLIwiHExyIopsijEM8xlr8y99lSsVA9mDisTyBAGLk4BmIhQJCPDvsKuG8fCGKsT152p
- 0khkT3/eGj3VXlOjrXHJ3tl3AiOYGP5nNgRMVRe4OitNs+/5zhOHPh2eHjxxyYPIK1M0g9zXi0j
- xAQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=18600; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=KgjVt2Aao+YcpP6u6wFYQpJwpopSGJTNXs4e7qwAZRQ=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNmmP58YpPmXcgQ4frFITbi4+/bypPlTnqd9XCF3U/PPC
+ 9XXH7+JdJSyMIhxMciKKbIoxDPMZa/MvfZUrFQPZg4rE8gQBi5OAZiIyhxGhu0LBStbu+YFOvxf
+ xMwkJbaoeuGslrqSioebAhnknggqfGRkuHb3fKDz40/PH0yStOQ90SdwxOXNjbWxTaHiK+2XT/k
+ pxAUA
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: NhvpCzAv3WKA33+oirJUt5mmIuHQ09iIdJZgH5c6zKWio1CdVoZZq5Lt
-	H4AiU3/VFIkHNlBnCOTrrAbeAWa13bT4t8uJtZ409ktkwGf0q2AcElk6jTBqnHpLHFYwW2M
-	ZRdZH0qRb/M2SE+CFBOacF0wxUVfzor4vUYX4VbeqmR+u5uB9JtcdvIpSJiFGKcr/5tAIk4
-	0/vY5NW37+znOvP7maEVMtfsY4P4BDBhOjNzuc624i5q1NC9i4MVCKVjmdXC4YcLqNwJ8KR
-	2+ff6N08HpGvbQRhq4HAYGLN3BHdxzywCKF+xoXqNx3B0pLt7C9w3qgl6ME12S0NXr/3rUt
-	VtE5JjEJ/aSaaqi3XUe84z/YxbCMRM0Lg8PEYMGiFQeyuezFdQ1Dr/qlvSo5l55kQewDAU7
-	73saYVb7GdicsCxeqbtPpYOKn/NzUQqY36cOGvAIE20kgFi8ic9h5v97krEnYWVQBcjciQz
-	pbnVqgdkcv7sX4vMs1fYw56iHTVZuL3ACmA3Kp51apn8p1bQEp8699JzAXrYaXXBqhNGOh8
-	2F9M2Wg/TyH28RQL4gjKQDcdpE8I0tPy6zagJbZqH301tlUIdN3LmMqBb84dXk8pkQDnNTV
-	3Q5JqaJ+JXMQsiXwrCZis+48q7x2MoHygzZhypfbw/lUczrS8rYtSm/WxbU6tyTDCm+sHA8
-	wjosZhr5K6ojuuGXF6gKafygejmZDnzknNQjM+ZQWzXSaZ1gdAZWgisu1u7RC4TNXt3eIWq
-	mrGexeV02+wlQCT7Ad7P2YJp9fPjtCjpngZTLY5sjebSnYrk0rDwbkAEkSgKaYgB8/BR6UQ
-	4CWscO38MO5sfhi6A91PMO+J/rO6+Ed2lCFtvdKpYefEIQQOnv1TwBJUBOND8nJ1WqJdodR
-	oJphrOyrW7LGnbX88FPlhvJGl+tw8wYQAcdD7co4MCTXzqvN90+o4EUHPvLS38vh5igv4p3
-	lxtjMyK6ZoGlWnaTcpLqmgxrKX3Gu8v9DUYkapbaShFtZMUwqcqxtuiR6n2JDCCVY1+9VyW
-	Tt4VTdjFQrHeY5Jc9P0S1VXwKJU/fPRTERmAp8DwHjj6WQsK/d
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-XMAILINFO: MABkn+BX1UZ4P7yeLH49Vc2S/lTG0nxjdmNMlC0K4xMtZsCTrT3Oss83
+	21EiWoZqepPjyPL5FG/IzWtUnkH3z3LPdMgBdLo9bQc2aMQKUDKvDFl3EF43MkdA7ZCjFVW
+	iYpIknqjPemhen514aZvrabLWbZEj0iYMmAdaRo5JxF2fizNDB0Wfh6DO1NLj1/Px3Exjo0
+	e4aCE5bAVnz/TUIyc/T8H75xmECHvdSgGgnNicPqgAq9jw+wvApNE7EXiN/ajSb8a41wRxW
+	FUsV6m13GxBYsMPoX8HlQJnAXS982/Y3hKdNluQ2Cu6AqWZz1wqo0GuSq/NqUycTRDrAtnQ
+	i9vaBJnZnoJ0FHLTBreXPEsCZAVltZfZo1wevysDRwxpJ5yWUWggTLjhpkOFUtz9xDRKyR+
+	ZlTdN1Csbj9NU7eeOhGx2pXfPTfOOef5rFtZCvFpt1U/sDc0A1jqRyl8MABsOvReXxAdXAn
+	jzA/7WmJMFZ+2YdKtWEeH4sRpSz3JRJOsIq0MbrJh+0eg8ywwSFu1Z7TwUVqIYpDwfR25I8
+	IoncJooT6E1YpiagOSYNzYRwzwbmuWqqM7w4cfGZw84cp0eIrG8evRq/mHwSwvlC6VHT99g
+	m1uZbh7ewyOh7Cbs2JUy8yE2io/fXflWVYFp8QNJwbKGYZ4CcJduZ3PdpCLLS0rv8Gw8wRV
+	RavFCIlCmmq9aPXP9F4fXl0urWOKnQepbDtbRld8zkcnGT1DBoyKk2F/anfZ9yjmF9KeTVP
+	o/xEzGUyb2ZJx6Dbs1GYFOXEVUAfvAegQF5ZzxXNz6BUQvsS7GmwhmZlPWBTPa2xkukUAR1
+	lX7jQ1Xy15/9WKYdn91DDA+34ZKKX+wKLvyUfEKsF/698jxoJms2u74c33i7pTAYprB+Ta8
+	MFYsjpeRQ/G1OYOkiMG3eFGxSHxKppz7BMKhUN8uTXfuuhr5MdQWzLboKxfyHITlVpz8m5v
+	+o5XKZZ1CrGiyYFXI+sYN+tWpLrtEDXBvZmK7LqRn9WeralA1nUJeAgdZchjoul77zoovLE
+	qzVX1gXuZWibHuK0Knj56Xc+IjhNhrnM6yhwhOXQ==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
 X-QQ-RECHKSPAM: 0
 
 From: Songjun Li <lisongjun@radxa.com>
 
-The Radxa DragonStation 6 pairs the a carrier with the rCore-Q8280 module.
-Two TC9563 PCIe switches provide four of the six M.2 M-key sockets.
-The other two sockets connect directly to the SoC. Both switch modules
-share a switched 3.3 V supply. Each module generates its own 0.9 V and
-1.8 V rails.
+The Radxa rCore-Q8280 is an SC8280XP system-on-module. Describe the PMIC
+supplies, debug UART, EEPROM, thermistors, GPU and remote processors
+shared by its carrier boards.
 
-Describe the PCIe topology, M.2 E-key socket, removable UFS module, USB
-ports, DisplayPort outputs and DP-to-HDMI bridge. Include the carrier
-EEPROM, RTC, fan controller, LEDs, button and beeper.
+Describe how the PMIC RTC stores its offset in UEFI but leave it disabled
+by default. The carrier has a dedicated RTC.
 
-Keep the shared 1.8 V I/O supply for both Ethernet PHYs on. Keep
-their core supplies on as well to avoid powering the I/O pins while
-the cores are unpowered.
-
-The USB 3 Type-A port connects directly to the multiport controller.
-The USB 2 Type-A port and the E-key socket share a CH334 hub. Describe
-both connectors so the USB core can identify the removable ports.
+Describe the Gen2 video firmware and its reserved memory but leave Iris
+disabled. With this firmware the driver fails to initialize the codec and
+triggers a watchdog timeout. The required patches to fix it are not in
+upstream yet.
 
 Signed-off-by: Songjun Li <lisongjun@radxa.com>
 Co-developed-by: Stephen Chen <stephen@radxa.com>
@@ -130,706 +124,410 @@ Signed-off-by: Stephen Chen <stephen@radxa.com>
 Co-developed-by: Xilin Wu <sophon@radxa.com>
 Signed-off-by: Xilin Wu <sophon@radxa.com>
 ---
- arch/arm64/boot/dts/qcom/Makefile                  |    2 +
- .../dts/qcom/sc8280xp-radxa-dragonstation-6.dts    | 1502 ++++++++++++++++++++
- 2 files changed, 1504 insertions(+)
+ .../boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi  | 717 +++++++++++++++++++++
+ 1 file changed, 717 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 61659615615e..4c9ed31e1d90 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -390,6 +390,8 @@ sc8280xp-microsoft-arcata-el2-dtbs	:= sc8280xp-microsoft-arcata.dtb sc8280xp-el2
- dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-microsoft-arcata.dtb sc8280xp-microsoft-arcata-el2.dtb
- sc8280xp-microsoft-blackrock-el2-dtbs	:= sc8280xp-microsoft-blackrock.dtb sc8280xp-el2.dtbo
- dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-microsoft-blackrock.dtb sc8280xp-microsoft-blackrock-el2.dtb
-+sc8280xp-radxa-dragonstation-6-el2-dtbs	:= sc8280xp-radxa-dragonstation-6.dtb sc8280xp-el2.dtbo
-+dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-radxa-dragonstation-6.dtb sc8280xp-radxa-dragonstation-6-el2.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sda660-inforce-ifc6560.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sdm450-lenovo-tbx605f.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sdm450-motorola-ali.dtb
-diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragonstation-6.dts b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragonstation-6.dts
+diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi
 new file mode 100644
-index 000000000000..494886c72162
+index 000000000000..bb4ef132f4b3
 --- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragonstation-6.dts
-@@ -0,0 +1,1502 @@
++++ b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi
+@@ -0,0 +1,717 @@
 +// SPDX-License-Identifier: BSD-3-Clause
 +/*
 + * Copyright (c) 2026 Radxa Computer (Shenzhen) Co., Ltd.
 + */
 +
-+/dts-v1/;
-+
-+#include <dt-bindings/input/input.h>
++#include <dt-bindings/gpio/gpio.h>
 +#include <dt-bindings/leds/common.h>
-+#include "sc8280xp-radxa-rcore-q8280.dtsi"
++#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
++
++#include "sc8280xp.dtsi"
++#include "sc8280xp-pmics.dtsi"
++
++/delete-node/ &pil_video_mem;
++/delete-node/ &pil_nsp1_mem;
++/delete-node/ &remoteproc_nsp1;
 +
 +/ {
-+	model = "Radxa DragonStation 6";
-+	compatible = "radxa,dragonstation-6", "radxa,rcore-q8280", "qcom,sc8280xp";
-+	chassis-type = "embedded";
-+
 +	aliases {
-+		i2c8 = &i2c8;
-+		i2c9 = &i2c9;
-+		i2c18 = &i2c18;
-+		i2c21 = &i2c21;
-+		serial1 = &uart2;
-+	};
-+
-+	beeper {
-+		compatible = "pwm-beeper";
-+		pwms = <&beeper_pwm 0 500000 0>;
-+		amp-supply = <&vcc_3v3>;
-+		beeper-hz = <2000>;
-+	};
-+
-+	/* USB1 */
-+	connector-0 {
-+		compatible = "usb-a-connector";
-+		vbus-supply = <&vdd_usb3>;
-+
-+		port {
-+			usb3_type_a: endpoint {
-+				remote-endpoint = <&usb_2_port1>;
-+			};
-+		};
-+	};
-+
-+	/* J8 */
-+	connector-1 {
-+		compatible = "usb-a-connector";
-+		vbus-supply = <&vdd_usb2>;
-+
-+		port {
-+			usb2_type_a: endpoint {
-+				remote-endpoint = <&usb_hub_port1>;
-+			};
-+		};
-+	};
-+
-+	gpio_keys: gpio-keys {
-+		compatible = "gpio-keys";
-+		pinctrl-0 = <&user_button_default>;
-+		pinctrl-names = "default";
-+
-+		user-button {
-+			label = "User Button";
-+			gpios = <&tlmm 114 GPIO_ACTIVE_LOW>;
-+			linux,code = <KEY_PROG1>;
-+			debounce-interval = <20>;
-+		};
-+	};
-+
-+	hdmi-bridge {
-+		compatible = "chrontel,ch7218a";
-+		vdd-supply = <&vcc_5v_s>;
-+		pinctrl-0 = <&dp_hpd_default>;
-+		pinctrl-names = "default";
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+
-+				hdmi_bridge_dp_in: endpoint {
-+					remote-endpoint = <&mdss0_dp2_out>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+
-+				hdmi_bridge_frl_out: endpoint {
-+					remote-endpoint = <&hdmi_con>;
-+				};
-+			};
-+		};
-+	};
-+
-+	hdmi-connector {
-+		compatible = "hdmi-connector";
-+		type = "a";
-+
-+		port {
-+			hdmi_con: endpoint {
-+				remote-endpoint = <&hdmi_bridge_frl_out>;
-+			};
-+		};
++		i2c12 = &i2c12;
++		serial0 = &uart17;
 +	};
 +
 +	leds {
-+		pinctrl-0 = <&user_led>, <&carrier_led_default>;
++		compatible = "gpio-leds";
++		pinctrl-0 = <&user_led>;
++		pinctrl-names = "default";
 +
-+		led-1 {
++		led-0 {
 +			color = <LED_COLOR_ID_BLUE>;
 +			function = LED_FUNCTION_STATUS;
-+			function-enumerator = <2>;
-+			gpios = <&tlmm 115 GPIO_ACTIVE_HIGH>;
++			function-enumerator = <1>;
++			gpios = <&tlmm 4 GPIO_ACTIVE_HIGH>;
 +			linux,default-trigger = "heartbeat";
 +		};
-+
-+		led-2 {
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_POWER;
-+			gpios = <&tlmm 158 GPIO_ACTIVE_HIGH>;
-+			linux,default-trigger = "default-on";
-+		};
 +	};
 +
-+	/* J27 M-key */
-+	nvme0-connector {
-+		compatible = "pcie-m2-m-connector";
-+		vpcie3v3-supply = <&vcc_nvme_3v3_duo2>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+
-+				nvme0_pcie_ep: endpoint {
-+					remote-endpoint = <&pcie2b_ep>;
-+				};
-+			};
-+		};
-+	};
-+
-+	/* J28 M-key */
-+	nvme1-connector {
-+		compatible = "pcie-m2-m-connector";
-+		vpcie3v3-supply = <&vcc_nvme_3v3_duo1>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+
-+				nvme1_pcie_ep: endpoint {
-+					remote-endpoint = <&qps615_1_dsp1_ep>;
-+				};
-+			};
-+		};
-+	};
-+
-+	/* J29 M-key */
-+	nvme2-connector {
-+		compatible = "pcie-m2-m-connector";
-+		vpcie3v3-supply = <&vcc_nvme_3v3_duo2>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+
-+				nvme2_pcie_ep: endpoint {
-+					remote-endpoint = <&pcie3b_ep>;
-+				};
-+			};
-+		};
-+	};
-+
-+	/* J30 M-key */
-+	nvme3-connector {
-+		compatible = "pcie-m2-m-connector";
-+		vpcie3v3-supply = <&vcc_nvme_3v3_duo1>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+
-+				nvme3_pcie_ep: endpoint {
-+					remote-endpoint = <&qps615_2_dsp1_ep>;
-+				};
-+			};
-+		};
-+	};
-+
-+	/* J31 M-key */
-+	nvme4-connector {
-+		compatible = "pcie-m2-m-connector";
-+		vpcie3v3-supply = <&vcc_nvme4_3v3>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+
-+				nvme4_pcie_ep: endpoint {
-+					remote-endpoint = <&qps615_2_dsp2_ep>;
-+				};
-+			};
-+		};
-+	};
-+
-+	/* J32 M-key */
-+	nvme5-connector {
-+		compatible = "pcie-m2-m-connector";
-+		vpcie3v3-supply = <&vcc_nvme5_3v3>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+
-+				nvme5_pcie_ep: endpoint {
-+					remote-endpoint = <&qps615_1_dsp2_ep>;
-+				};
-+			};
-+		};
-+	};
-+
-+	pmic-glink {
-+		compatible = "qcom,sc8280xp-pmic-glink", "qcom,pmic-glink";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		orientation-gpios = <&tlmm 166 GPIO_ACTIVE_HIGH>,
-+				    <&tlmm 49 GPIO_ACTIVE_HIGH>;
-+
-+		connector@0 {
-+			compatible = "usb-c-connector";
-+			reg = <0>;
-+			power-role = "dual";
-+			data-role = "dual";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					pmic_glink_con0_hs: endpoint {
-+						remote-endpoint = <&usb_0_dwc3_hs>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					pmic_glink_con0_ss: endpoint {
-+						remote-endpoint = <&usb_0_qmpphy_out>;
-+					};
-+				};
-+
-+				port@2 {
-+					reg = <2>;
-+
-+					pmic_glink_con0_sbu: endpoint {
-+						remote-endpoint = <&usb0_sbu_mux>;
-+					};
-+				};
-+			};
-+		};
-+
-+		connector@1 {
-+			compatible = "usb-c-connector";
-+			reg = <1>;
-+			power-role = "dual";
-+			data-role = "dual";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					pmic_glink_con1_hs: endpoint {
-+						remote-endpoint = <&usb_1_dwc3_hs>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					pmic_glink_con1_ss: endpoint {
-+						remote-endpoint = <&usb_1_qmpphy_out>;
-+					};
-+				};
-+
-+				port@2 {
-+					reg = <2>;
-+
-+					pmic_glink_con1_sbu: endpoint {
-+						remote-endpoint = <&usb1_sbu_mux>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+
-+	beeper_pwm: pwm {
-+		compatible = "pwm-gpio";
-+		gpios = <&tlmm 174 GPIO_ACTIVE_HIGH>;
-+		#pwm-cells = <3>;
-+		pinctrl-0 = <&beeper_default>;
-+		pinctrl-names = "default";
-+	};
-+
-+	dc_in_19v: regulator-dc-in-19v {
++	vph_pwr: regulator-vph-pwr {
 +		compatible = "regulator-fixed";
-+		regulator-name = "dc_in_19v";
-+		regulator-min-microvolt = <19000000>;
-+		regulator-max-microvolt = <19000000>;
++		regulator-name = "vph_pwr";
++		regulator-min-microvolt = <4200000>;
++		regulator-max-microvolt = <4200000>;
 +		regulator-always-on;
 +	};
 +
-+	/* Both PHYs share the always-on 1.8 V I/O supply. */
-+	phy0_dvdd_0v8: regulator-phy0-dvdd-0v8 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "phy0_dvdd_0v8";
-+		regulator-min-microvolt = <800000>;
-+		regulator-max-microvolt = <800000>;
-+		vin-supply = <&vcc_3v3>;
-+		gpio = <&tlmm 182 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		/* The enable input has a 1 ms RC filter */
-+		startup-delay-us = <3000>;
-+		pinctrl-0 = <&phy0_dvdd_en>;
-+		pinctrl-names = "default";
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
++	reserved-memory {
++		linux,cma {
++			compatible = "shared-dma-pool";
++			size = <0x0 0x8000000>;
++			reusable;
++			linux,cma-default;
++		};
 +
-+	phy1_dvdd_0v8: regulator-phy1-dvdd-0v8 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "phy1_dvdd_0v8";
-+		regulator-min-microvolt = <800000>;
-+		regulator-max-microvolt = <800000>;
-+		vin-supply = <&vcc_3v3>;
-+		gpio = <&tlmm 181 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		/* The enable input has a 1 ms RC filter */
-+		startup-delay-us = <3000>;
-+		pinctrl-0 = <&phy1_dvdd_en>;
-+		pinctrl-names = "default";
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	qps615_1_vcc_1v8: regulator-qps615-1-vcc-1v8 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "qps615_1_vcc_1v8";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		vin-supply = <&vcc_qps615_3v3>;
-+	};
-+
-+	qps615_1_vdd_0p9: regulator-qps615-1-vdd-0p9 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "qps615_1_vdd_0p9";
-+		regulator-min-microvolt = <900000>;
-+		regulator-max-microvolt = <900000>;
-+		vin-supply = <&vcc_qps615_3v3>;
-+	};
-+
-+	qps615_2_vcc_1v8: regulator-qps615-2-vcc-1v8 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "qps615_2_vcc_1v8";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		vin-supply = <&vcc_qps615_3v3>;
-+	};
-+
-+	qps615_2_vdd_0p9: regulator-qps615-2-vdd-0p9 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "qps615_2_vdd_0p9";
-+		regulator-min-microvolt = <900000>;
-+		regulator-max-microvolt = <900000>;
-+		vin-supply = <&vcc_qps615_3v3>;
-+	};
-+
-+	/* I/O supply for both Ethernet PHYs. */
-+	vcc_1v8: regulator-vcc-1v8 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_1v8";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		vin-supply = <&vcc_1v8a>;
-+		gpio = <&tlmm 161 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		startup-delay-us = <50000>;
-+		pinctrl-0 = <&vcc_1v8_reg_en>;
-+		pinctrl-names = "default";
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vcc_1v8a: regulator-vcc-1v8a {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_1v8a";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		gpio = <&pmc8280c_gpios 4 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		regulator-boot-on;
-+		startup-delay-us = <1000>;
-+		pinctrl-0 = <&eth_phy_pwr_en>;
-+		pinctrl-names = "default";
-+	};
-+
-+	vcc_3v3: regulator-vcc-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_3v3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		regulator-always-on;
-+	};
-+
-+	vcc_3v3_ekey: regulator-vcc-3v3-ekey {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_3v3_ekey";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&pmr735a_gpios 1 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		startup-delay-us = <3000>;
-+		pinctrl-0 = <&hastings_reg_en>;
-+		pinctrl-names = "default";
-+		regulator-boot-on;
-+	};
-+
-+	vcc_5v_s: regulator-vcc-5v-s {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_5v_s";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		gpio = <&tlmm 159 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		startup-delay-us = <250000>;
-+		off-on-delay-us = <150000>;
-+		pinctrl-0 = <&vcc_5v_s_reg_en>;
-+		pinctrl-names = "default";
-+	};
-+
-+	vcc_12v: regulator-vcc-12v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_12v";
-+		regulator-min-microvolt = <12000000>;
-+		regulator-max-microvolt = <12000000>;
-+		regulator-always-on;
-+		vin-supply = <&dc_in_19v>;
-+	};
-+
-+	vcc_nvme4_3v3: regulator-vcc-nvme4-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_nvme4_3v3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&tlmm 201 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		startup-delay-us = <3000>;
-+		pinctrl-0 = <&nvme4_reg_en>;
-+		pinctrl-names = "default";
-+		regulator-boot-on;
-+		vin-supply = <&vcc_3v3>;
-+	};
-+
-+	vcc_nvme5_3v3: regulator-vcc-nvme5-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_nvme5_3v3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&tlmm 135 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		startup-delay-us = <3000>;
-+		pinctrl-0 = <&nvme5_reg_en>;
-+		pinctrl-names = "default";
-+		regulator-boot-on;
-+		vin-supply = <&vcc_3v3>;
-+	};
-+
-+	vcc_nvme_3v3_duo1: regulator-vcc-nvme-3v3-duo1 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_nvme_3v3_duo1";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&tlmm 213 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		startup-delay-us = <3000>;
-+		pinctrl-0 = <&nvme1_reg_en>;
-+		pinctrl-names = "default";
-+		vin-supply = <&dc_in_19v>;
-+	};
-+
-+	vcc_nvme_3v3_duo2: regulator-vcc-nvme-3v3-duo2 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_nvme_3v3_duo2";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&tlmm 212 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		startup-delay-us = <3000>;
-+		pinctrl-0 = <&nvme2_reg_en>;
-+		pinctrl-names = "default";
-+		vin-supply = <&dc_in_19v>;
-+	};
-+
-+	/*
-+	 * Load switch U5 feeding both QPS615 modules. Each module derives
-+	 * its 0.9 V core and then its 1.8 V I/O rail from this supply, so
-+	 * the delay also covers their ramps.
-+	 */
-+	vcc_qps615_3v3: regulator-vcc-qps615-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_qps615_3v3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&tlmm 202 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		startup-delay-us = <10000>;
-+		pinctrl-0 = <&qps615_3v3_en>;
-+		pinctrl-names = "default";
-+		vin-supply = <&vcc_3v3>;
-+		regulator-boot-on;
-+	};
-+
-+	/* This regulator is part of the removable UFS module on J17. */
-+	vcc_ufs: regulator-vcc-ufs {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc_ufs";
-+		regulator-min-microvolt = <2480000>;
-+		regulator-max-microvolt = <2480000>;
-+		vin-supply = <&vreg_l7d>;
-+	};
-+
-+	vdd_usb2: regulator-vdd-usb2 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vdd_usb2";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		gpio = <&pmc8280c_gpios 5 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		startup-delay-us = <700>;
-+		pinctrl-0 = <&usb2_reg_en>;
-+		pinctrl-names = "default";
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vdd_usb3: regulator-vdd-usb3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vdd_usb3";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		gpio = <&pmc8280c_gpios 6 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		startup-delay-us = <700>;
-+		pinctrl-0 = <&usb3_reg_en>;
-+		pinctrl-names = "default";
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	/* Enabled whenever its input is, the enable GPIO is not fitted */
-+	vdd12: regulator-vdd12 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vdd12";
-+		regulator-min-microvolt = <1200000>;
-+		regulator-max-microvolt = <1200000>;
-+		vin-supply = <&vcc_5v_s>;
-+	};
-+
-+	usb0-sbu-mux {
-+		compatible = "pericom,pi3usb102", "gpio-sbu-mux";
-+		enable-gpios = <&tlmm 101 GPIO_ACTIVE_LOW>;
-+		select-gpios = <&tlmm 164 GPIO_ACTIVE_HIGH>;
-+		pinctrl-0 = <&usb0_sbu_default>;
-+		pinctrl-names = "default";
-+		mode-switch;
-+		orientation-switch;
-+
-+		port {
-+			usb0_sbu_mux: endpoint {
-+				remote-endpoint = <&pmic_glink_con0_sbu>;
-+			};
++		pil_video_mem: video-region@8c600000 {
++			reg = <0 0x8c600000 0 0x700000>;
++			no-map;
 +		};
 +	};
 +
-+	usb1-sbu-mux {
-+		compatible = "pericom,pi3usb102", "gpio-sbu-mux";
-+		enable-gpios = <&tlmm 48 GPIO_ACTIVE_LOW>;
-+		select-gpios = <&tlmm 47 GPIO_ACTIVE_HIGH>;
-+		pinctrl-0 = <&usb1_sbu_default>;
-+		pinctrl-names = "default";
-+		mode-switch;
-+		orientation-switch;
++	thermal-zones {
++		eeprom-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 2>;
++		};
 +
-+		port {
-+			usb1_sbu_mux: endpoint {
-+				remote-endpoint = <&pmic_glink_con1_sbu>;
++		led-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 6>;
++		};
++
++		left-edge-2-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 7>;
++		};
++
++		left-edge-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 5>;
++		};
++
++		pmc8280c-thermal {
++			cooling-maps {
++				map0 {
++					trip = <&pmc8280c_throttle>;
++					/* Limit CPU4-7 to 2496 MHz. */
++					cooling-device = <&cpu4 5 5>,
++							 <&cpu5 5 5>,
++							 <&cpu6 5 5>,
++							 <&cpu7 5 5>;
++				};
++			};
++
++			trips {
++				pmc8280c_throttle: trip0 {
++				};
 +			};
 +		};
-+	};
 +
-+	wlan-connector {
-+		compatible = "pcie-m2-e-connector";
-+		vpcie3v3-supply = <&vcc_3v3_ekey>;
-+		vpcie1v8-supply = <&vreg_s10b>;
-+		w-disable1-gpios = <&tlmm 134 GPIO_ACTIVE_LOW>;
-+		w-disable2-gpios = <&tlmm 133 GPIO_ACTIVE_LOW>;
-+		uart-wake-gpios = <&tlmm 130 GPIO_ACTIVE_LOW>;
-+		pinctrl-0 = <&wcn_wlan_bt_en>;
-+		pinctrl-names = "default";
++		smb2351-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 3>;
++		};
 +
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
++		top-left-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 0>;
++		};
 +
-+			/* PCIe interface for Wi-Fi */
-+			port@0 {
-+				reg = <0>;
-+
-+				wlan_pcie_ep: endpoint {
-+					remote-endpoint = <&pcie4_ep>;
-+				};
-+			};
-+
-+			/* USB interface for BT */
-+			port@2 {
-+				reg = <2>;
-+
-+				wlan_usb_ep: endpoint {
-+					remote-endpoint = <&usb_hub_m2_ep>;
-+				};
-+			};
-+
-+			/* UART interface for BT */
-+			port@3 {
-+				reg = <3>;
-+
-+				wlan_uart_ep: endpoint {
-+					remote-endpoint = <&uart2_ep>;
-+				};
-+			};
++		top-right-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 1>;
 +		};
 +	};
 +};
 +
-+/* U14 QPS615 Module PCIe Switch */
-+&i2c8 {
-+	pinctrl-0 = <&qup_i2c8_data_clk>;
-+	pinctrl-names = "default";
++&apps_rsc {
++	regulators-0 {
++		compatible = "qcom,pm8350-rpmh-regulators";
++		qcom,pmic-id = "b";
++		vdd-l1-l4-supply = <&vreg_s12b>;
++		vdd-l2-l7-supply = <&vreg_bob>;
++		vdd-l3-l5-supply = <&vreg_s11b>;
++		vdd-l6-l9-l10-supply = <&vreg_s12b>;
++		vdd-l8-supply = <&vreg_s12b>;
++
++		vreg_l1b: ldo1 {
++			regulator-name = "vreg_l1b";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3b: ldo3 {
++			regulator-name = "vreg_l3b";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-boot-on;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l4b: ldo4 {
++			regulator-name = "vreg_l4b";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l6b: ldo6 {
++			regulator-name = "vreg_l6b";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <880000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-boot-on;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s10b: smps10 {
++			regulator-name = "vreg_s10b";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++			regulator-always-on;
++		};
++
++		vreg_s11b: smps11 {
++			regulator-name = "vreg_s11b";
++			regulator-min-microvolt = <1272000>;
++			regulator-max-microvolt = <1272000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++		};
++
++		vreg_s12b: smps12 {
++			regulator-name = "vreg_s12b";
++			regulator-min-microvolt = <984000>;
++			regulator-max-microvolt = <984000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++		};
++	};
++
++	regulators-1 {
++		compatible = "qcom,pm8350c-rpmh-regulators";
++		qcom,pmic-id = "c";
++		vdd-bob-supply = <&vph_pwr>;
++		vdd-l1-l12-supply = <&vreg_s1c>;
++		vdd-l2-l8-supply = <&vreg_s1c>;
++		vdd-l3-l4-l5-l7-l13-supply = <&vreg_bob>;
++		vdd-l6-l9-l11-supply = <&vreg_bob>;
++		vdd-l10-supply = <&vreg_s11b>;
++
++		vreg_bob: bob {
++			regulator-name = "vreg_bob";
++			regulator-min-microvolt = <3008000>;
++			regulator-max-microvolt = <3960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++			regulator-always-on;
++		};
++
++		vreg_l1c: ldo1 {
++			regulator-name = "vreg_l1c";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l6c: ldo6 {
++			regulator-name = "vreg_l6c";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <2960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l8c: ldo8 {
++			regulator-name = "vreg_l8c";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l9c: ldo9 {
++			regulator-name = "vreg_l9c";
++			regulator-min-microvolt = <2960000>;
++			regulator-max-microvolt = <2960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l12c: ldo12 {
++			regulator-name = "vreg_l12c";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l13c: ldo13 {
++			regulator-name = "vreg_l13c";
++			regulator-min-microvolt = <3072000>;
++			regulator-max-microvolt = <3072000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s1c: smps1 {
++			regulator-name = "vreg_s1c";
++			regulator-min-microvolt = <1888000>;
++			regulator-max-microvolt = <1888000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++		};
++	};
++
++	regulators-2 {
++		compatible = "qcom,pm8350-rpmh-regulators";
++		qcom,pmic-id = "d";
++		vdd-l1-l4-supply = <&vreg_s11b>;
++		vdd-l2-l7-supply = <&vreg_bob>;
++		vdd-l3-l5-supply = <&vreg_s11b>;
++		vdd-l6-l9-l10-supply = <&vreg_s12b>;
++		vdd-l8-supply = <&vreg_s12b>;
++
++		vreg_l2d: ldo2 {
++			regulator-name = "vreg_l2d";
++			regulator-min-microvolt = <3072000>;
++			regulator-max-microvolt = <3072000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3d: ldo3 {
++			regulator-name = "vreg_l3d";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			/*
++			 * Also feeds VDDPX_9. In LPM the OCP limit is only 60-90 mA
++			 * and it trips during suspend, which resets the board.
++			 */
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l4d: ldo4 {
++			regulator-name = "vreg_l4d";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l6d: ldo6 {
++			regulator-name = "vreg_l6d";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <880000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l7d: ldo7 {
++			regulator-name = "vreg_l7d";
++			regulator-min-microvolt = <3072000>;
++			regulator-max-microvolt = <3072000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l8d: ldo8 {
++			regulator-name = "vreg_l8d";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l9d: ldo9 {
++			regulator-name = "vreg_l9d";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++			/*
++			 * Left on by the firmware for the PCIe PHY QREF and the USB0
++			 * PHYs. Turning it off when a deferred PCIe PHY drops the only
++			 * vote hangs the SoC, so keep it on.
++			 */
++			regulator-always-on;
++		};
++
++		vreg_l10d: ldo10 {
++			regulator-name = "vreg_l10d";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++};
++
++&dispcc0 {
 +	status = "okay";
 +};
 +
-+&i2c9 {
-+	pinctrl-0 = <&qup_i2c9_data_clk>;
++&gpi_dma0 {
++	dma-channel-mask = <0x3f>;
++	status = "okay";
++};
++
++&gpi_dma1 {
++	dma-channel-mask = <0x3f>;
++	status = "okay";
++};
++
++&gpi_dma2 {
++	dma-channel-mask = <0x3f>;
++	status = "okay";
++};
++
++&gpu {
++	status = "okay";
++};
++
++&gpu_zap_shader {
++	/* Reuse firmware from x13s as the SoC is unfused */
++	firmware-name = "qcom/sc8280xp/LENOVO/21BX/qcdxkmsuc8280.mbn";
++};
++
++&i2c12 {
++	clock-frequency = <400000>;
++	pinctrl-0 = <&qup_i2c12_data_clk>;
 +	pinctrl-names = "default";
 +	status = "okay";
 +
@@ -838,822 +536,319 @@ index 000000000000..494886c72162
 +		reg = <0x50>;
 +		pagesize = <16>;
 +		vcc-supply = <&vreg_s10b>;
-+		wp-gpios = <&tlmm 65 GPIO_ACTIVE_LOW>;
++		wp-gpios = <&tlmm 3 GPIO_ACTIVE_LOW>;
 +		read-only;
-+	};
 +
-+	rtc@68 {
-+		compatible = "st,m41t11";
-+		reg = <0x68>;
-+	};
-+};
++		nvmem-layout {
++			compatible = "fixed-layout";
++			#address-cells = <1>;
++			#size-cells = <1>;
 +
-+&i2c18 {
-+	pinctrl-0 = <&qup_i2c18_data_clk>;
-+	pinctrl-names = "default";
-+	status = "okay";
++			mac_addr0: mac-address@9e {
++				reg = <0x9e 0x6>;
++			};
 +
-+	emc2303: fan-controller@2c {
-+		compatible = "microchip,emc2303", "microchip,emc2305";
-+		reg = <0x2c>;
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		#pwm-cells = <3>;
-+
-+		cpu_fan: fan@0 {
-+			reg = <0>;
-+			pwms = <&emc2303 26000 0 1>;
-+			#cooling-cells = <2>;
-+		};
-+
-+		ssd_fan: fan@1 {
-+			reg = <1>;
-+			pwms = <&emc2303 26000 0 1>;
-+			#cooling-cells = <2>;
-+		};
-+
-+		ssd_fan2: fan@2 {
-+			reg = <2>;
-+			pwms = <&emc2303 26000 0 1>;
-+			#cooling-cells = <2>;
++			mac_addr1: mac-address@a4 {
++				reg = <0xa4 0x6>;
++			};
 +		};
 +	};
 +};
 +
-+/* U13 QPS615 Module PCIe Switch */
-+&i2c21 {
-+	pinctrl-0 = <&qup_i2c21_data_clk>;
-+	pinctrl-names = "default";
++&iris {
++	firmware-name = "qcom/vpu/vpu20_p4_gen2_s6.mbn";
++	memory-region = <&pil_video_mem>;
++};
++
++&lpass_tlmm {
 +	status = "okay";
-+};
-+
-+&mdss0 {
-+	status = "okay";
-+};
-+
-+&mdss0_dp0 {
-+	sound-name-prefix = "DisplayPort0";
-+	status = "okay";
-+};
-+
-+&mdss0_dp0_out {
-+	data-lanes = <0 1 2 3>;
-+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-+	remote-endpoint = <&usb_0_qmpphy_dp_in>;
-+};
-+
-+&mdss0_dp1 {
-+	sound-name-prefix = "DisplayPort1";
-+	status = "okay";
-+};
-+
-+&mdss0_dp1_out {
-+	data-lanes = <0 1 2 3>;
-+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-+	remote-endpoint = <&usb_1_qmpphy_dp_in>;
-+};
-+
-+&mdss0_dp2 {
-+	sound-name-prefix = "DisplayPort2";
-+	status = "okay";
-+};
-+
-+&mdss0_dp2_out {
-+	data-lanes = <0 1 2 3>;
-+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-+	remote-endpoint = <&hdmi_bridge_dp_in>;
 +};
 +
 +&mdss0_dp2_phy {
-+	status = "okay";
-+};
-+
-+/* U14 QPS615 Module */
-+&pcie2a {
-+	num-lanes = <2>;
-+	pinctrl-0 = <&pcie2a_default>;
-+	pinctrl-names = "default";
-+	status = "okay";
++	vdda-phy-supply = <&vreg_l3b>;
++	vdda-pll-supply = <&vreg_l6b>;
 +};
 +
 +&pcie2a_phy {
-+	status = "okay";
-+};
-+
-+&pcie2a_port0 {
-+	reset-gpios = <&tlmm 143 GPIO_ACTIVE_LOW>;
-+	wake-gpios = <&tlmm 145 GPIO_ACTIVE_LOW>;
-+
-+	pcie@0,0 {
-+		compatible = "pci1179,0623";
-+		reg = <0x10000 0x0 0x0 0x0 0x0>;
-+		#address-cells = <3>;
-+		#size-cells = <2>;
-+		device_type = "pci";
-+		ranges;
-+		bus-range = <0x2 0xff>;
-+		/*
-+		 * The Ethernet RX FIFOs overflow while this link exits L1.1/L1.2
-+		 * unless the link partner honors PAUSE frames.
-+		 */
-+		aspm-no-l1ss;
-+		vddc-supply = <&qps615_2_vdd_0p9>;
-+		vdd18-supply = <&qps615_2_vcc_1v8>;
-+		vdd09-supply = <&qps615_2_vdd_0p9>;
-+		vddio1-supply = <&qps615_2_vcc_1v8>;
-+		vddio2-supply = <&qps615_2_vcc_1v8>;
-+		vddio18-supply = <&qps615_2_vcc_1v8>;
-+		i2c-parent = <&i2c8 0x77>;
-+		resx-gpios = <&tlmm 131 GPIO_ACTIVE_LOW>;
-+		pinctrl-0 = <&tc9563_2_resx_n>;
-+		pinctrl-names = "default";
-+
-+		pcie@1,0 {
-+			compatible = "pciclass,0604";
-+			reg = <0x20800 0x0 0x0 0x0 0x0>;
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+			device_type = "pci";
-+			ranges;
-+			bus-range = <0x3 0xff>;
-+			status = "okay";
-+
-+			port {
-+				qps615_2_dsp1_ep: endpoint {
-+					remote-endpoint = <&nvme3_pcie_ep>;
-+				};
-+			};
-+		};
-+
-+		pcie@2,0 {
-+			compatible = "pciclass,0604";
-+			reg = <0x21000 0x0 0x0 0x0 0x0>;
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+			device_type = "pci";
-+			ranges;
-+			bus-range = <0x4 0xff>;
-+			status = "okay";
-+
-+			port {
-+				qps615_2_dsp2_ep: endpoint {
-+					remote-endpoint = <&nvme4_pcie_ep>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+/* J27 M-KEY */
-+&pcie2b {
-+	pinctrl-0 = <&pcie2b_default>;
-+	pinctrl-names = "default";
-+	status = "okay";
++	vdda-phy-supply = <&vreg_l6d>;
++	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
 +};
 +
 +&pcie2b_phy {
-+	status = "okay";
-+};
-+
-+&pcie2b_port0 {
-+	compatible = "pciclass,0604";
-+	reset-gpios = <&tlmm 147 GPIO_ACTIVE_LOW>;
-+	wake-gpios = <&tlmm 146 GPIO_ACTIVE_LOW>;
-+
-+	port {
-+		pcie2b_ep: endpoint {
-+			remote-endpoint = <&nvme0_pcie_ep>;
-+		};
-+	};
-+};
-+
-+/* U13 QPS615 Module */
-+&pcie3a {
-+	num-lanes = <2>;
-+	pinctrl-0 = <&pcie3a_default>;
-+	pinctrl-names = "default";
-+	status = "okay";
++	vdda-phy-supply = <&vreg_l6d>;
++	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
 +};
 +
 +&pcie3a_phy {
-+	status = "okay";
-+};
-+
-+&pcie3a_port0 {
-+	reset-gpios = <&tlmm 151 GPIO_ACTIVE_LOW>;
-+	wake-gpios = <&tlmm 148 GPIO_ACTIVE_LOW>;
-+
-+	pcie@0,0 {
-+		compatible = "pci1179,0623";
-+		reg = <0x10000 0x0 0x0 0x0 0x0>;
-+		#address-cells = <3>;
-+		#size-cells = <2>;
-+		device_type = "pci";
-+		ranges;
-+		bus-range = <0x2 0xff>;
-+		/*
-+		 * The Ethernet RX FIFOs overflow while this link exits L1.1/L1.2
-+		 * unless the link partner honors PAUSE frames.
-+		 */
-+		aspm-no-l1ss;
-+		vddc-supply = <&qps615_1_vdd_0p9>;
-+		vdd18-supply = <&qps615_1_vcc_1v8>;
-+		vdd09-supply = <&qps615_1_vdd_0p9>;
-+		vddio1-supply = <&qps615_1_vcc_1v8>;
-+		vddio2-supply = <&qps615_1_vcc_1v8>;
-+		vddio18-supply = <&qps615_1_vcc_1v8>;
-+		i2c-parent = <&i2c21 0x77>;
-+		resx-gpios = <&tlmm 108 GPIO_ACTIVE_LOW>;
-+		pinctrl-0 = <&tc9563_resx_n>;
-+		pinctrl-names = "default";
-+
-+		pcie@1,0 {
-+			compatible = "pciclass,0604";
-+			reg = <0x20800 0x0 0x0 0x0 0x0>;
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+			device_type = "pci";
-+			ranges;
-+			bus-range = <0x3 0xff>;
-+			status = "okay";
-+
-+			port {
-+				qps615_1_dsp1_ep: endpoint {
-+					remote-endpoint = <&nvme1_pcie_ep>;
-+				};
-+			};
-+		};
-+
-+		pcie@2,0 {
-+			compatible = "pciclass,0604";
-+			reg = <0x21000 0x0 0x0 0x0 0x0>;
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+			device_type = "pci";
-+			ranges;
-+			bus-range = <0x4 0xff>;
-+			status = "okay";
-+
-+			port {
-+				qps615_1_dsp2_ep: endpoint {
-+					remote-endpoint = <&nvme5_pcie_ep>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+/* J29 M-KEY */
-+&pcie3b {
-+	pinctrl-0 = <&pcie3b_default>;
-+	pinctrl-names = "default";
-+	status = "okay";
++	vdda-phy-supply = <&vreg_l6d>;
++	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
 +};
 +
 +&pcie3b_phy {
-+	status = "okay";
-+};
-+
-+&pcie3b_port0 {
-+	compatible = "pciclass,0604";
-+	reset-gpios = <&tlmm 153 GPIO_ACTIVE_LOW>;
-+	wake-gpios = <&tlmm 149 GPIO_ACTIVE_LOW>;
-+
-+	port {
-+		pcie3b_ep: endpoint {
-+			remote-endpoint = <&nvme2_pcie_ep>;
-+		};
-+	};
-+};
-+
-+/* J18 E-KEY */
-+&pcie4 {
-+	pinctrl-0 = <&pcie4_default>;
-+	pinctrl-names = "default";
-+	status = "okay";
++	vdda-phy-supply = <&vreg_l6d>;
++	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
 +};
 +
 +&pcie4_phy {
++	vdda-phy-supply = <&vreg_l6d>;
++	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
++};
++
++&pmk8280_adc_tm {
++	status = "okay";
++
++	sys-therm@0 {
++		reg = <0>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM1_100K_PU(1)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@1 {
++		reg = <1>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM2_100K_PU(1)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@2 {
++		reg = <2>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM3_100K_PU(1)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@3 {
++		reg = <3>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM4_100K_PU(1)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@5 {
++		reg = <5>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM2_100K_PU(3)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@6 {
++		reg = <6>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM3_100K_PU(3)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@7 {
++		reg = <7>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM4_100K_PU(3)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++};
++
++&pmk8280_pon_pwrkey {
 +	status = "okay";
 +};
 +
-+&pcie4_port0 {
-+	compatible = "pciclass,0604";
-+	reset-gpios = <&tlmm 141 GPIO_ACTIVE_LOW>;
-+	wake-gpios = <&tlmm 139 GPIO_ACTIVE_LOW>;
++/* Disabled by default in favor of the dedicated carrier RTC. */
++&pmk8280_rtc {
++	qcom,uefi-rtc-info;
++};
 +
-+	port {
-+		pcie4_ep: endpoint {
-+			remote-endpoint = <&wlan_pcie_ep>;
-+		};
++&pmk8280_vadc {
++	channel@144 {
++		reg = <PM8350_ADC7_AMUX_THM1_100K_PU(1)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm1";
++	};
++
++	channel@145 {
++		reg = <PM8350_ADC7_AMUX_THM2_100K_PU(1)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm2";
++	};
++
++	channel@146 {
++		reg = <PM8350_ADC7_AMUX_THM3_100K_PU(1)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm3";
++	};
++
++	channel@147 {
++		reg = <PM8350_ADC7_AMUX_THM4_100K_PU(1)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm4";
++	};
++
++	channel@345 {
++		reg = <PM8350_ADC7_AMUX_THM2_100K_PU(3)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm6";
++	};
++
++	channel@346 {
++		reg = <PM8350_ADC7_AMUX_THM3_100K_PU(3)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm7";
++	};
++
++	channel@347 {
++		reg = <PM8350_ADC7_AMUX_THM4_100K_PU(3)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm8";
 +	};
 +};
 +
-+&pmc8280c_gpios {
-+	eth_phy_pwr_en: eth-phy-pwr-en-state {
-+		pins = "gpio4";
-+		function = "normal";
-+	};
-+
-+	usb2_reg_en: usb2-reg-en-state {
-+		pins = "gpio5";
-+		function = "normal";
-+	};
-+
-+	usb3_reg_en: usb3-reg-en-state {
-+		pins = "gpio6";
-+		function = "normal";
-+	};
++&qup0 {
++	firmware-name = "qcom/sc8280xp/qupv3fw.elf";
++	status = "okay";
 +};
 +
-+&pmr735a_gpios {
-+	hastings_reg_en: hastings-reg-en-state {
-+		pins = "gpio1";
-+		function = "normal";
-+	};
++&qup1 {
++	firmware-name = "qcom/sc8280xp/qupv3fw.elf";
++	status = "okay";
 +};
 +
-+&qup_i2c8_data_clk {
++&qup2 {
++	firmware-name = "qcom/sc8280xp/qupv3fw.elf";
++	status = "okay";
++};
++
++&qup_i2c12_data_clk {
 +	drive-strength = <2>;
 +	bias-disable;
 +};
 +
-+&qup_i2c9_data_clk {
-+	drive-strength = <2>;
-+	bias-disable;
++&remoteproc_adsp {
++	/* Radxa rCore-Q8280 currently reuses the validated Dragon Q8B ADSP firmware. */
++	firmware-name = "qcom/sc8280xp/radxa/dragon-q8b/qcadsp8280.mbn";
++	status = "okay";
 +};
 +
-+&qup_i2c18_data_clk {
-+	drive-strength = <2>;
-+	bias-disable;
++&remoteproc_nsp0 {
++	firmware-name = "qcom/sc8280xp/qccdsp8280.mbn";
++	status = "okay";
 +};
 +
-+&qup_i2c21_data_clk {
-+	drive-strength = <2>;
-+	bias-disable;
-+};
-+
-+&sound {
-+	compatible = "qcom,sc8280xp-sndcard";
-+	model = "SC8280XP-Radxa-DragonStation-6";
-+
-+	dp0-dai-link {
-+		link-name = "DP0 Playback";
-+
-+		codec {
-+			sound-dai = <&mdss0_dp0>;
-+		};
-+
-+		cpu {
-+			sound-dai = <&q6apmbedai DISPLAY_PORT_RX_0>;
-+		};
-+
-+		platform {
-+			sound-dai = <&q6apm>;
-+		};
-+	};
-+
-+	dp1-dai-link {
-+		link-name = "DP1 Playback";
-+
-+		codec {
-+			sound-dai = <&mdss0_dp1>;
-+		};
-+
-+		cpu {
-+			sound-dai = <&q6apmbedai DISPLAY_PORT_RX_1>;
-+		};
-+
-+		platform {
-+			sound-dai = <&q6apm>;
-+		};
-+	};
-+
-+	dp2-dai-link {
-+		link-name = "DP2 Playback";
-+
-+		codec {
-+			sound-dai = <&mdss0_dp2>;
-+		};
-+
-+		cpu {
-+			sound-dai = <&q6apmbedai DISPLAY_PORT_RX_2>;
-+		};
-+
-+		platform {
-+			sound-dai = <&q6apm>;
-+		};
-+	};
++&rxmacro {
++	status = "okay";
 +};
 +
 +&tlmm {
-+	beeper_default: beeper-default-state {
-+		pins = "gpio174";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
++	gpio-reserved-ranges = <74 6>, /* QSPI Flash */
++			       <125 5>; /* SPI (TPM) */
 +
-+	carrier_led_default: carrier-led-default-state {
-+		pins = "gpio115", "gpio158";
++	user_led: user-led-state {
++		pins = "gpio4";
 +		function = "gpio";
 +		bias-pull-up;
 +	};
-+
-+	dp_hpd_default: dp-hpd-default-state {
-+		pins = "gpio2";
-+		function = "edp_hot";
-+		bias-disable;
-+	};
-+
-+	nvme1_reg_en: nvme1-reg-en-state {
-+		pins = "gpio213";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	nvme2_reg_en: nvme2-reg-en-state {
-+		pins = "gpio212";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	nvme4_reg_en: nvme4-reg-en-state {
-+		pins = "gpio201";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	nvme5_reg_en: nvme5-reg-en-state {
-+		pins = "gpio135";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	pcie2a_default: pcie2a-default-state {
-+		clkreq-n-pins {
-+			pins = "gpio142";
-+			function = "pcie2a_clkreq";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+
-+		perst-n-pins {
-+			pins = "gpio143";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-disable;
-+		};
-+
-+		wake-n-pins {
-+			pins = "gpio145";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+	};
-+
-+	pcie2b_default: pcie2b-default-state {
-+		clkreq-n-pins {
-+			pins = "gpio144";
-+			function = "pcie2b_clkreq";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+
-+		perst-n-pins {
-+			pins = "gpio147";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-disable;
-+		};
-+
-+		wake-n-pins {
-+			pins = "gpio146";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+	};
-+
-+	pcie3a_default: pcie3a-default-state {
-+		clkreq-n-pins {
-+			pins = "gpio150";
-+			function = "pcie3a_clkreq";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+
-+		perst-n-pins {
-+			pins = "gpio151";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-disable;
-+		};
-+
-+		wake-n-pins {
-+			pins = "gpio148";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+	};
-+
-+	pcie3b_default: pcie3b-default-state {
-+		clkreq-n-pins {
-+			pins = "gpio152";
-+			function = "pcie3b_clkreq";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+
-+		perst-n-pins {
-+			pins = "gpio153";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-down;
-+		};
-+
-+		wake-n-pins {
-+			pins = "gpio149";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+	};
-+
-+	pcie4_default: pcie4-default-state {
-+		clkreq-n-pins {
-+			pins = "gpio140";
-+			function = "pcie4_clkreq";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+
-+		perst-n-pins {
-+			pins = "gpio141";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-disable;
-+		};
-+
-+		wake-n-pins {
-+			pins = "gpio139";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-up;
-+		};
-+	};
-+
-+	phy0_dvdd_en: phy0-dvdd-en-state {
-+		pins = "gpio182";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	phy1_dvdd_en: phy1-dvdd-en-state {
-+		pins = "gpio181";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	qps615_3v3_en: qps615-3v3-en-state {
-+		pins = "gpio202";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	tc9563_2_resx_n: tc9563-2-resx-state {
-+		pins = "gpio131";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	tc9563_resx_n: tc9563-resx-state {
-+		pins = "gpio108";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	usb0_sbu_default: usb0-sbu-state {
-+		oe-n-pins {
-+			pins = "gpio101";
-+			function = "gpio";
-+			bias-disable;
-+			drive-strength = <16>;
-+			output-high;
-+		};
-+
-+		sel-pins {
-+			pins = "gpio164";
-+			function = "gpio";
-+			bias-disable;
-+			drive-strength = <16>;
-+		};
-+	};
-+
-+	usb1_sbu_default: usb1-sbu-state {
-+		oe-n-pins {
-+			pins = "gpio48";
-+			function = "gpio";
-+			bias-disable;
-+			drive-strength = <16>;
-+			output-high;
-+		};
-+
-+		sel-pins {
-+			pins = "gpio47";
-+			function = "gpio";
-+			bias-disable;
-+			drive-strength = <16>;
-+		};
-+	};
-+
-+	user_button_default: user-button-default-state {
-+		pins = "gpio114";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-pull-up;
-+	};
-+
-+	vcc_1v8_reg_en: vcc-1v8-reg-en-state {
-+		pins = "gpio161";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	vcc_5v_s_reg_en: vcc-5v-s-reg-en-state {
-+		pins = "gpio159";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+
-+	wcn_wlan_bt_en: wcn-wlan-en-state {
-+		pins = "gpio133", "gpio134";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
 +};
 +
-+/* E-key Bluetooth */
-+&uart2 {
-+	pinctrl-0 = <&qup_uart2_default>;
-+	pinctrl-names = "default";
-+	uart-has-rtscts;
-+	status = "okay";
-+
-+	port {
-+		uart2_ep: endpoint {
-+			remote-endpoint = <&wlan_uart_ep>;
-+		};
-+	};
-+};
-+
-+&ufs_mem_hc {
-+	reset-gpios = <&tlmm 228 GPIO_ACTIVE_LOW>;
-+	vcc-supply = <&vcc_ufs>;
-+	vcc-max-microamp = <1100000>;
-+	vccq-supply = <&vreg_l3d>;
-+	vccq-max-microamp = <1200000>;
++&uart17 {
++	compatible = "qcom,geni-debug-uart";
 +	status = "okay";
 +};
 +
 +&ufs_mem_phy {
-+	status = "okay";
++	vdda-phy-supply = <&vreg_l6b>;
++	vdda-pll-supply = <&vreg_l3b>;
 +};
 +
 +&usb_0 {
-+	status = "okay";
-+};
-+
-+&usb_0_dwc3_hs {
-+	remote-endpoint = <&pmic_glink_con0_hs>;
++	dr_mode = "otg";
++	usb-role-switch;
 +};
 +
 +&usb_0_hsphy {
-+	status = "okay";
++	vdda-pll-supply = <&vreg_l9d>;
++	vdda18-supply = <&vreg_l1c>;
++	vdda33-supply = <&vreg_l7d>;
 +};
 +
 +&usb_0_qmpphy {
-+	mode-switch;
-+	orientation-switch;
-+	status = "okay";
-+};
-+
-+&usb_0_qmpphy_dp_in {
-+	remote-endpoint = <&mdss0_dp0_out>;
-+};
-+
-+&usb_0_qmpphy_out {
-+	remote-endpoint = <&pmic_glink_con0_ss>;
++	vdda-phy-supply = <&vreg_l9d>;
++	vdda-pll-supply = <&vreg_l4d>;
 +};
 +
 +&usb_1 {
-+	status = "okay";
-+};
-+
-+&usb_1_dwc3_hs {
-+	remote-endpoint = <&pmic_glink_con1_hs>;
++	dr_mode = "otg";
++	usb-role-switch;
 +};
 +
 +&usb_1_hsphy {
-+	status = "okay";
++	vdda-pll-supply = <&vreg_l4b>;
++	vdda18-supply = <&vreg_l1c>;
++	vdda33-supply = <&vreg_l13c>;
 +};
 +
 +&usb_1_qmpphy {
-+	mode-switch;
-+	orientation-switch;
-+	status = "okay";
-+};
-+
-+&usb_1_qmpphy_dp_in {
-+	remote-endpoint = <&mdss0_dp1_out>;
-+};
-+
-+&usb_1_qmpphy_out {
-+	remote-endpoint = <&pmic_glink_con1_ss>;
-+};
-+
-+&usb_2 {
-+	status = "okay";
-+	#address-cells = <1>;
-+	#size-cells = <0>;
-+
-+	hub@3 {
-+		compatible = "usb1a86,8091";
-+		reg = <3>;
-+		v5-supply = <&vdd_usb2>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@1 {
-+				reg = <1>;
-+
-+				usb_hub_port1: endpoint {
-+					remote-endpoint = <&usb2_type_a>;
-+				};
-+			};
-+
-+			port@2 {
-+				reg = <2>;
-+
-+				usb_hub_m2_ep: endpoint {
-+					remote-endpoint = <&wlan_usb_ep>;
-+				};
-+			};
-+		};
-+	};
-+
-+	ports {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		port@1 {
-+			reg = <1>;
-+
-+			usb_2_port1: endpoint {
-+				remote-endpoint = <&usb3_type_a>;
-+			};
-+		};
-+	};
++	vdda-phy-supply = <&vreg_l4b>;
++	vdda-pll-supply = <&vreg_l3b>;
 +};
 +
 +&usb_2_hsphy0 {
-+	status = "okay";
++	vdda-pll-supply = <&vreg_l1b>;
++	vdda18-supply = <&vreg_l1c>;
++	vdda33-supply = <&vreg_l7d>;
 +};
 +
 +&usb_2_hsphy1 {
-+	status = "okay";
++	vdda-pll-supply = <&vreg_l8d>;
++	vdda18-supply = <&vreg_l1c>;
++	vdda33-supply = <&vreg_l7d>;
 +};
 +
 +&usb_2_hsphy2 {
-+	status = "okay";
++	vdda-pll-supply = <&vreg_l10d>;
++	vdda18-supply = <&vreg_l8c>;
++	vdda33-supply = <&vreg_l2d>;
 +};
 +
 +&usb_2_hsphy3 {
-+	status = "okay";
++	vdda-pll-supply = <&vreg_l10d>;
++	vdda18-supply = <&vreg_l8c>;
++	vdda33-supply = <&vreg_l2d>;
 +};
 +
 +&usb_2_qmpphy0 {
-+	status = "okay";
++	vdda-phy-supply = <&vreg_l1b>;
++	vdda-pll-supply = <&vreg_l4d>;
 +};
 +
 +&usb_2_qmpphy1 {
++	vdda-phy-supply = <&vreg_l8d>;
++	vdda-pll-supply = <&vreg_l4d>;
++};
++
++&vamacro {
++	vdd-micb-supply = <&vreg_s10b>;
++	qcom,dmic-sample-rate = <4800000>;
 +	status = "okay";
++};
++
++&xo_board_clk {
++	clock-frequency = <38400000>;
 +};
 
 -- 
