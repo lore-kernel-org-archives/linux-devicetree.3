@@ -1,100 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798723246;
-	b=CH0tvUrKkH3cAoic1RxjRkb9JtT8G4Q9hsXTNEx3vpXI8R95O6rVnUTnhfrTJoh3ROEt
-	 JsN2Fxy8M4UBRniAVQZrGa5+Cg2/UcPjP3ueB0LkqF2OmwyK+6mYpuIixjWn/lrnkF/57
-	 Pne9RKjNPYA46vXYKKfYTdRybrMXv3H1tzOYp914eWzzG5uIjvF5LgDFTJXQC9GvhiQrX
-	 /MhM3b7e+QARMYInkToNtY13gC6f9/H79PySjYHbrtgYOMSBDUYZQjvbirrUvGb6UlMgP
-	 KNB/sxq+3KobAnuZM6DRWORXPiZBhexmDN6JcvnbtAaSOlpNi5dt+t5hV11iu2THhIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798723246;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=qpmR3H8i1c1Y1Lp6XFMTiWkp8qWHswvSifqf85TozD0=;
-	b=LpcE3Y0JlptycrRaI4jZRI0Fbs8RF5VHSQ6KEuoO7WVsXGdiqQqWwaowucBWYRYvixdZ
-	 TDNY1i22xpZZLoLQnXhVfuL9qpT9gWrPhQKy9bnEFTwqxjkpYx3oWzE0XKVC5dojwVDTU
-	 uxcUJPPVloAHeyk8gT9U1nTiUJstAnSS69RTC9d/ZRAdd9Ka2wX9wSnVQ5HPs3B9cbuok
-	 msOsPH/8yJ07R1+kWDxup1G+68PJph5zDYoQrgV+EW4bK/r3c3Hqjx+/asGnwU1tvR/wh
-	 FlPpOzUqZHONGODOovM6O1arzmb3uuqr6TrRV9wltlGCY+2BEsHM6z/TEbQnrpX4AWA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zMGJeh08;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798723952;
+	b=g5EPKupC0cyaMzSqUtCxRAUMXlEl7feiaPovRyQNcYDaXNQX9g0910z+jaPdaw5q8+4M
+	 QLd3CE261WXh6x5Ur/jKI+Xr3YHeNwfc5GL7iAIrLpJsG5kfhqRoI/rPk20SWnJB4wxV8
+	 brfGLJcOeAc+gh1BlO/EEjBHN1OqGmKyDXRwvN4O4T/i06VcasB9qscAH8sPn5mNTE/L4
+	 6YESaXvlACamE6UmfS9Ah1HQMQrq5c1X8b6d1PcOGT8AFsst49tcaydx73dA2uG8MziOL
+	 OwvTOLZGK6Zx6SjzCk8/NL7c746wMha4x2UFwJJKVpPuW+78WKdE21CnKgKG9z2AaYg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798723952;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4TTrQbTS4b2bNmd9CAMABDqrvcUjOYKZht/HQp7YyFA=;
+	b=VJwAxv5q/r586/LOfOm0Ze2fTt6gsOAalkbu4t9T2HXqe4+Xx2eFjTSTUfRSs3FllNOe
+	 ee5cgX9qRlSCEDVIqfAlM/Vp7cfb60vopzQN/NvT/PssKdtOatIc+fLaCi5R277mARHDT
+	 JTc4dxQF3/JwX3budvV2sIMHYIac2dbbcs01Wg0DNrYgW9UZsHtcO8Xnjm8Ca4IqH9va5
+	 lfSM7OOklSu5hfeybryncXJRvDrkbsULvw9eg/uuDMD5KKpUueiKvLNg7hp/yhG/h3EAQ
+	 F+j5bOkhnoiLf8xCCzT9K/LiLGyVCiuJ5fJSMA/d8dplzoVvOMTKtVusSbPAaF80cmw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXsTUoAt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AEF0606A31F
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 13:20:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AEF0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7920A606A31F;
+	Thu, 31 Dec 2026 13:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zMGJeh08
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94b0361b7cfso766591885a.3
-        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 05:20:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798723245; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Frs4RRDihRYcnFK/LYFGaHE0IQAd4sU5J2SYsRygCL0TqqgRMdiidC0vPw2XeTs5IL
-         pvSeGOiWxExMk0lW2Bh4ZeOZm1ZpygAkIU1o2WAf03wG8twWzA/5WEX8+/JUfmAbYXiM
-         ZZhz7CF1IvNXA4M16T0EF5i674oc7grSWc+n4j5WSIYEt/CTtUm1qa9TEV7sTzrYK+XY
-         2fd9Uhq66EK8u0+Yje4fknEiNDobjkubYkqUX/dD+pRB87IAZlcr3KbMF9iDvHu79CCo
-         i21gbtV8M+sFAptZtTcc93NGnedeKMpIUtqVZo0zljE8qxPTllAKLnphD6dp0GUzrlwe
-         Vzhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=qpmR3H8i1c1Y1Lp6XFMTiWkp8qWHswvSifqf85TozD0=;
-        fh=iSrx/LI/aX1cRJarEc1AUBJwWFUPJdoYwcd1uSjFj7Q=;
-        b=Ld5/iR34GPUsyl3MSObnhh9XqlU+Mjhv9GcmTM8H0lK2NWMXGLpM6fYcJS54lmQeuc
-         2RE/SFqEyqEuAVemsxRc89z9ZMrTAgLjlAMDYAtaBAvXcZuf+V7xIGQjFdwOmzXsBtTr
-         p36HHTIRUlXUQOeLvhVJJ/UUZXsO9uZjDj6cNZnl0kqkSMVLqPjNt1ioQ8hM2q4cw1+b
-         /RQ1R0J2KNNyMXfrElHCKou0c20nmhE1ltJVP2+tF1l5gvyY49CL8U/RDu/J1oB2TYcZ
-         1X+LtrcMZD6pnqYO7HBNsZ4Q3GXbsKpXveBQzYRAViMMK+GZwvlpLra/DRQ4xl2E9qxw
-         galA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798723245; x=1799328045; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qpmR3H8i1c1Y1Lp6XFMTiWkp8qWHswvSifqf85TozD0=;
-        b=zMGJeh08EpQRqcfkWbzNfS6UgspQGNkr8VT6BA9YzZJgHx7wnW7dvmIjGobucnrv/K
-         1SViS9wsjQ2x0NxAUUrN0BzjnCOUa7WJgWnJp2HeExhdQLqMAKteBfljY9kR5oNis5XB
-         i7De8VniZOyTkOwf8xZ5cQvXBvNvC95VYs6/q28ZPgKX2BEmOj56TE3AoyU4QN+vokno
-         UV7Hmr0q+HDSuC5H4/PTniqQ3nqQu4TjGuLeCGyrYktqFuVzjufICbIBuOXVuEKhjdVs
-         tM2xRuQ9NHyfNcACbv916QUvUA3qcXh6oSzMmrSO0UjmswTm7bUTIOsjHt9dgEK3R2GR
-         LbRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798723245; x=1799328045;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qpmR3H8i1c1Y1Lp6XFMTiWkp8qWHswvSifqf85TozD0=;
-        b=tqMYQdYwJ3yXlyVaKqyQJbV7ypatT2TShK9cYF5fPkBHHEokBLjFjvOBGtDAF+5njB
-         PzBcM1huI2GqSNqjsIPZ4L2EwrlJXpHN66jZI0elJ2ckZadsSjW+2P3bK4bLVOjnpVu6
-         WUKx6Zl352wdRmIfhvcetxlDnmPhwJdrckpohesGpbl2A1LD1AozdmZhR90n+RiwE7wp
-         y4sZjDUx773HTdQMn8q1GiK97msn7J9uKdZ7MJf7Y2KSuaDuYMcuj+EAfV9q9aJp50la
-         B1Hr4Qb8TFgqY7+7QovXrSDwi6SeaK2YFpcdem7PCmoj5GYOduN7vIuUD+6EyMKhyJXt
-         ikPA==
-X-Forwarded-Encrypted: i=1; AL+hErFmoXKJiIvFmQVKIiS74gKqWEP3pTGwpN4wCkhBYvRJNsx4Odt/GPTenQf0TztYVEA2Jz/eLJACj+Co@vger.kernel.org
-X-Gm-Message-State: AB4q+uE329ngaTqhIy/5Us62ZHWOKYgVScirqK9AbDor6XOBWiLgZGnd
-	7oT5mSVuQ8KhKrr9re4exgQZbpLya3EU3pn6MhwoQkNuHrK88HaB51jnIuICdR/m3mJQQqc2W4Z
-	w1DaE5wb99d5TDFPIl7bvgjgYbaDiQ3g=
-X-Gm-Gg: AZFdTZfXmzeKzIG5hcqXPG5AUBLYaNdY8NiuEeh1P560Qakn/HTJ/Zb13ox7Y2vlzpq
-	/1KLMCgLlwskGA8XiWEyxy1SCgIopb0erBAu0tYUjDzhx+A/28jwhTgkfH4qBO2J4N3kjfBrbby
-	q0MB26JG+IarGDilnyQanueJmVK6YIGwacFnuER8qCNZJqzC1d3QFAyPKMV/2cMotqFcufoWAP0
-	INUo8v8+fK6smgvk3X42clrQfIrLy+ObR4RHum7hW6A4YvAdU35ClqHD7G54HFstwWhg3WOm642
-	T17YiisgNK6FTDtkZFTScuFkLS9ePkdJqmbU33nvwMIlS33PPK095jo47yLySGvD0PnkXXF/7t7
-	jdf8GfOD6j8FUF5VEXKjVKU2pqLoToxxyHriosObLk1ZbQ/VuMRSDj9ze9fpMXLc+vdKhmunMH1
-	cDyxg2sPcB4qrBqoaqzrdQXWym0z3uou+pzV539d22QWVqIxkk43bV7Xz3okbmQnj1NLmJ+qLx
-X-Received: by 2002:ac8:5f4d:0:b0:560:21ec:18f4 with SMTP id
- d75a77b69052e-5608f524bddmr463835181cf.57.1798723245201; Thu, 31 Dec 2026
- 05:20:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXsTUoAt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827D01F000DA;
+	Thu, 31 Dec 2026 13:32:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798723952;
+	bh=4TTrQbTS4b2bNmd9CAMABDqrvcUjOYKZht/HQp7YyFA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gXsTUoAty7ekXytI3YNl0hx+hc8Ca7DPSujhc4D62IA2qJmRS+7y5eFsy15SS/2Um
+	 stSeo0jgx6QUCqO6MFC31aYZUDDkosvHeJqTql0/PvxVnjqp3Z27vyk6RIq6rAnbCn
+	 C+NvUeq1ICf3xDiBWcmHEmAVZN66RzQ2VJjpjMIio5k+JrT18RrHGZ3HfmNE8Uio36
+	 XV6G+cwads3Cpc20KbIfwZZtj3EW1TMRC6B1x0kD0xCvdtkgublDirzXWrLbS3YC21
+	 dst5Z8Ybx/naaY86yfFgk+wisVoVjF4UoIta5tt6PXa2wKz2Ad+FFpjAtGHQKTBVAG
+	 XcbKdmPJ8tAyQ==
+Date: Thu, 31 Dec 2026 13:32:28 +0000
+From: Sudeep Holla <sudeep.holla@kernel.org>
+To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 0/5] firmware/irqchip: Add FF-A DT interrupt support for
+ donated NS SGIs
+Message-ID: <20261231-satisfied-whale-of-enhancement-ab5d65@sudeepholla>
+References: <20260412-b4-ffa_ns_sgi_gicv3-v1-0-af61243eb405@kernel.org>
+ <86cxzr1coz.wl-maz@kernel.org>
+ <fee6a6d9-1d28-4531-ab1a-94a95ac8b065@oss.qualcomm.com>
+ <20261208-premium-faithful-dog-13ecbb@sudeepholla>
+ <20261208-tested-amorphous-lemur-bbef60@sudeepholla>
+ <db016d2b-dc77-4a73-b6e4-7f1901da1864@oss.qualcomm.com>
+ <95835b6a-1445-4b94-a6c9-622d80bcdaf9@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,123 +66,84 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261231031457.56-1-carsonwhite060@gmail.com> <20261231122428.697126dd@jic23-hlaptop>
-In-Reply-To: <20261231122428.697126dd@jic23-hlaptop>
-From: Carson White <carsonwhite060@gmail.com>
-Date: Thu, 31 Dec 2026 22:20:33 +0900
-X-Gm-Features: Aa3M54pPzoQfOoca5Wwo3Mv_jNCxdsX2vBtcu-CY15397P6RsXe65x0ANOo2T_g
-Message-ID: <CAMrKeeGofNgistm-QXtPBEhigW2LwZ-RKMo9G4r9zK4rHb4UfQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/3] iio: adc: twl6030-gpadc: Provide voltage for the
- Galaxy Tab 2 ALS
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: andreas@kemnade.info, khilman@baylibre.com, aaro.koskinen@iki.fi, 
-	andy@kernel.org, bavishimithil@gmail.com, conor+dt@kernel.org, 
-	devicetree@vger.kernel.org, dlechner@baylibre.com, krzk+dt@kernel.org, 
-	linux-iio@vger.kernel.org, linux-omap@vger.kernel.org, nuno.sa@analog.com, 
-	robh@kernel.org, rogerq@kernel.org, tony@atomide.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <95835b6a-1445-4b94-a6c9-622d80bcdaf9@oss.qualcomm.com>
 
-Hi Jonathan and Andreas,
-
-> I'm curious to how the old route gave anything at all. Would have
-> expected an error return.
-
-You're right. I read the ADC directly with iio_read_channel_raw()
-before setting up the shunt. With a simulated ADC code of 2048 and
-zero trim, that read returned 2048. rescale_configure_channel() then
-returned -EINVAL as expected. The old path never produced a lux
-reading. Sorry for the ambiguity in the cover letter.
-
-> Is there any temperature specific
-> circuitry or is the assumption that it is wired to an external temperature
-> sensor?
-
-By "dual use" I meant the external wiring. The TWL6032 calibration
-table describes input 4 as external temperature / general purpose.
-It uses the same trim as input 5 and the driver does no conversion
-to degrees. TI's public block diagram [1] shows GPADC_IN4, but I
-don't have the full data sheet (SWCS057) to check for a bias circuit.
-
-The only in-tree TWL6032 input 4 consumer I found was the ALS shunt
-in omap4-samsung-espresso-common.dtsi. I agree that a board using an
-external thermistor should describe that separately in DT.
-
-I tried changing just the TWL6032 channel 4 entry to IIO_VOLTAGE
-with IIO_CHAN_INFO_PROCESSED. Changing the type alone would still
-leave the shunt without a scale, offset or processed value. With
-selector 4 unchanged, the shunt configured successfully in QEMU on
-x86_64 and the same code gave 624 mV, 26 mA and 398 lux. I haven't
-tested this on a tablet.
-
-I'd drop selector 15 and the binding and DTS changes. My remaining
-concern is that this would replace in_temp4_raw with
-in_voltage4_input. Does anyone know of userspace relying on the old
-attribute?
-
-[1] https://www.ti.com/lit/ds/symlink/twl6032.pdf#page=3
-
-Thanks,
-Carson White
-
-
-On Thu, 31 Dec 2026 12:24:28 +0000, Jonathan Cameron <jic23@kernel.org> wrote:
-> On Thu, 31 Dec 2026 12:14:53 +0900
-> Carson White <carsonwhite060@gmail.com> wrote:
->
-> > The Galaxy Tab 2 7.0 and 10.1 connect GP2AP002 ALSOUT to TWL6032
-> > input 4 through a 24 ohm shunt. The channel selected by the current
-> > DT exposes only raw temperature codes. The shunt needs either a
-> > processed value or a raw value with scale or offset information.
-> > rescale_configure_channel() therefore returns -EINVAL.
+On Thu, Dec 17, 2026 at 01:13:41PM +0530, Kuldeep Singh wrote:
+> >>>> I would like to reinitiate this discussion on supporting FFA
+> >>>> notification atleast on the Qualcomm platforms where this feature is
+> >>>> prerequisite for multiple upcoming features like qcomtee doorbell etc.
+> >>>>
+> >>>>>
+> >>>>> I haven't looked at this in any detail, but these are the additional
+> >>>>> issues someone needs to address:
+> >>>>>
+> >>>>> - The GIC(v3) is dead, long live the GIC(v5)! SGIs don't exist in the
+> >>>>>   brave new world, so FFA needs to find new ways to signal interrupts.
+> >>>>
+> >>>> There are atleast few Qualcomm platforms which are implementing GIC v3.
+> >>>>
+> >>>>>
+> >>>>> - FFA doesn't necessarily live in secure world, and could be
+> >>>>>   implemented by a hypervisor. In the context of a single security
+> >>>>>   domain machine (that's what a VM is), the guest *owns* all SGIs. So
+> >>>>>   there is absolutely nothing to donate, and this doesn't work. FFA
+> >>>>>   also needs fixing here.
+> >>>>>
+> >>>>> - All of the above should work with the other firmware description
+> >>>>>   (Avoid Critical Periodic Interrupts). But maybe FFA is not a thing
+> >>>>>   on these machines? If not, it should be made explicit.
+> >>>>>
+> >>>>> Overall, it only indicates that FFA should behave as a device, and
+> >>>>> use interrupts that are valid for a device.
+> >>>> Any recommendation to proceed?
+> >>>> I am willing to pursue this effort further.
+> >>>>
+> >>>
+> >>> I did post GICv3 DT part[1] and ACPI needs to be addressed as well which is
+> >>> in progress.
+> >>>
+> >>
+> >> Sorry, my bad I pointed back to the same thread, I assumed it was much older
+> >> thread.
+> >>
+> > 
+> > Thanks for following up. As there was no communication on this series so
+> > I thought the thread became abandoned ;)
+> > It's better if you can continue.
 > >
-> > I would appreciate feedback on how to represent the dual use of
-> > input 4. This RFC appends logical selector 15 for calibrated voltage
-> > while keeping selector 4 and in_temp4_raw intact. Both select the
-> > same physical input. Is this preferable to describing the pin mode
-> > in the firmware?
->
-> In what senses is is dual use? Is there any temperature specific
-> circuitry or is the assumption that it is wired to an external temperature
-> sensor?
->
-> If it's an external temperature sensor that should be defined for
-> other dt and the channel should always be voltage.
->
-> So my immediate assumption would be this is a simple bug and we should
-> just change the channel type, but perhaps I'm missing something.
->
->
->
->
->
-> >
-> > Patch 1 documents the selector, patch 2 adds it to the ADC driver
-> > and patch 3 switches the two tablets. Please take the driver before
-> > the DTS change. Old firmware retains the original raw-only route.
-> > An old driver cannot resolve the new selector.
-> >
-> > I have no tablet for hardware testing. I traced the firmware and
-> > driver paths with Coevon. In a separate QEMU test on x86_64 and
-> > i386 I used the actual ADC conversion, rescale and lux routines,
-> > with simulated register reads, trim data and completion. The new
-> > route converted code 2048 to 624 mV, 26 mA and 398 lux. The old
-> > raw reading remained 2048. These are software test values.
-> I'm curious to how the old route gave anything at all. Would have
-> expected an error return.
->
-> Ah well, mysterious.
->
-> Jonathan
->
-> >
-> > Both board trees compiled. The binding passed dt-doc-validate and
-> > the two DTBs passed the targeted dt-validate check. Codex assisted
-> > with the changes, harness, test runs and patch descriptions.
-> >
-> > Carson White (3):
-> >   dt-bindings: iio: adc: ti,twl6030-gpadc: Describe input 4 voltage
-> >   iio: adc: twl6030-gpadc: Expose TWL6032 input 4 voltage
-> >   ARM: dts: ti: omap: espresso-common: Use voltage for ALSOUT
-> >
-> > base-commit: a999f037d999464714494a93d3c784a0b8014c43
-> >
+
+It is not abandoned, it is still incomplete to merge.
+
+> > For the series, seems Marc argument is to have generic infra to signal
+> > interrupt rather than focusing mainly on Gic v3 based SGI donation.
+> > 
+
+Yes.
+
+> > Instead of SGI donation, a target with a reserved interrupt number(be
+> > SGI or PPI) be read by arm-ffa driver and can do
+> > platform_get_irq_optional + devm_request_irq?
+> > 
+
+No, the SGI donation must be handled at the GIC so that GIC is aware of
+such IRQ and sets up the domains so that any consumer pointed to it from
+the firmware(DT or ACPI) can use it.
+
+> > This makes more generic across Gic v5 and Gic v3 both?
+> > Or do you have other plans in mind?
+> > 
+> 
+
+GICv5 may need to multiplex the only one SW PPI it supports, so need more
+work there.
+
+> Sudeep, do you have more suggestions here?
+> 
+
+Sorry, seem to have missed the last 2 emails.
+
+-- 
+Regards,
+Sudeep
