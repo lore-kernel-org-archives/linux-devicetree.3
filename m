@@ -1,80 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798705386;
-	b=c2bA/r6c7hPh2X7XHI/G30M64fJuheJxVBg5/jAML3hkPLQJalMtcU5cN8g2c3q/Ujqd
-	 EYfPJVb+/ehXzUcNUrRdSPPLHPYqV0bWT71V7Z0TiKfwUWsKpl86eclz2vBUPlAnrO8we
-	 oIzgvl1HdoszKocdRMxfl6RqV1djemrPsN4x92zf+C+YLZ7wrHrT+5XKOEkRWXMbvXPOQ
-	 B2W+8BajxK7JpDbC3jOQ/Ey8tTRD8pZYolQ3XEDQgiBYIPHjJC7P5Ll04SoV2ovsulNPe
-	 5TionlL/0C1VADBFZEXBSp1RsvbC64URSxCfzQ1IOIVYWomENVFB+K7Al/sIM5mfkYA==
+	t=1798705384;
+	b=wu8EeP+P/6DwtCDi7SwwhxACFMQmgDC5ZRly7zdhwEXQgI76i9s3PmwdSQf2H8yCzg2T
+	 duVa/LpwCFSIP5PYBe1ve3eCf/b6Jqyt23JPiw1zg3YMvqin2/fQ/lnp4Age3AYCCZcL2
+	 UlkSQIhwdtdghuUUlwiYti7JhnvY/b5tjGiKZNkYOJ8+PWd6MUJ4WPTMUJpWu5FEED1L9
+	 tZTcBNrMteLSfui9witr1jjBnpbWwjMi1+LnCfFvjXujzrF3bVAp+DEVDY4cbP34kiET7
+	 vJlQ/DMuh9nNDN8R4vyXqtuvU0muGaVVi0mb0gDg+E8nC8RFfKB1Ld5oRTengg2+3nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705384;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7M3te2aJofi6UksUqIJqobOxHcrsguylwFDgLgpprLc=;
-	b=rTvwX+kFGXGZMegu4YWNGp7d5mY+weKgAm5SwF9PgjEaFGWgYrdUfYvd4TZDD9CmwALH
-	 YoixDPR0JR6RKD2syxe5f+XkB7h8P5fiujHHz+zqcH1tASqkrTomr3dXyI/0rclR/Mco8
-	 U9pDTL9Tl0YlcTulpydLf9nFw3+5XUeOKSCy1EOLiIuIxgLlJ/Zy4Nv5KnJyv/Llkeq5n
-	 swFrEft70OSfO4L5pdp94yPMp/wJwauuAKiCe60GKmUmHTCEq+B1cX2E7/689BrSQ1uAM
-	 3LbrJBnYq1WIMAHT2/LYhJb/yoxdnxpGKhJDB/6k6airS+Hul6YEq1dxpaHgkX+2JZg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6EVXoF6aAGlHdX8S/GAkowPDOGmsrSTyWfSATP3TL9s=;
+	b=C/Wd04BX/kGVka2vUpHWgS5X9KZFH6M1YrnHnGaDmmN1N3or4KuHJVvBTplOjJNih2qO
+	 y7jpZy3bhoJNuzvh8iYxxucoDRainXhk1vtZ5lcl4/SEcf9BYb8BA6wmjLSpV9Ww91HMh
+	 VAQDDRX8mkTCYt8NrQs1DpAQVcLKCnWdqTWHsqxkQwLpxTRzdaK0ggvU5of8zx1H+7Vrw
+	 NVLLK/NyJDcjgdIeP3oj6NcS3GSMAiwv42w3irxmzreaq638C11QjCVdSMPfGnSWTQeAj
+	 +IsKIbXd/riI3i7+TRN6eOSv2v/ofzy3PzXSkewxclqwR/ZVacAPBO1Q8Ip8hWUfyJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nxp.com;
 	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=fBAOQ10p;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=KEjLB257;
 	arc=none smtp.remote-ip=92.121.32.54
 Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B02606A697;
-	Thu, 31 Dec 2026 08:23:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B02606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD56F606A31F;
+	Thu, 31 Dec 2026 08:23:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD56F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=fBAOQ10p
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=KEjLB257
 Received: from localhost (localhost [127.0.0.1])
-	by inva129.nxp.com (Postfix) with ESMTP id 775AE600009A;
-	Thu, 31 Dec 2026 09:23:04 +0100 (CET)
+	by inva129.nxp.com (Postfix) with ESMTP id 44D116000087;
+	Thu, 31 Dec 2026 09:22:56 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
 Received: from inva129.nxp.com ([127.0.0.1])
  by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Bwx1sJxwKgHi; Thu, 31 Dec 2026 09:23:03 +0100 (CET)
+ id Wj7kfEWnVEuX; Thu, 31 Dec 2026 09:22:55 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva129.nxp.com (Postfix) with ESMTP id D4E17600008C;
-	Thu, 31 Dec 2026 09:23:02 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com D4E17600008C
+	by inva129.nxp.com (Postfix) with ESMTP id 1C3B4600008E;
+	Thu, 31 Dec 2026 09:22:55 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 1C3B4600008E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1798705383;
-	bh=7M3te2aJofi6UksUqIJqobOxHcrsguylwFDgLgpprLc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=fBAOQ10pHtXdWBdP+iTq6HYE8pqvpilpzPpMBED4hJNxHfXDpMCl6ib1sYHeBZL7H
-	 Zf81M4fSq7EvJHj26rMgvP1ojOVq/CSexSoDXIKerHbr1z8GzoSkiANkM0Wd/CKnMH
-	 amwxZia+gOf4Hoo0sS8PvQ7i+6YFGRsoyIHCJlYSpqlTWgQkAqES6nZ6YF5yuQk2Xl
-	 0soZ3zYViIhLAeR45Z+XkPjLAoI23ck531KS50Ola93KiZy0jcuDaiSclXgeqAKyxZ
-	 ZEkUi2wb8e6g9poqeUwsoUJ7lc+TzkvBrSgn6UeadLM/YYKllgO3kLy+bjPlFWvlpL
-	 19igDsapC5nZQ==
+	s=nselector2; t=1798705375;
+	bh=6EVXoF6aAGlHdX8S/GAkowPDOGmsrSTyWfSATP3TL9s=;
+	h=From:To:Cc:Subject:Date:From;
+	b=KEjLB257mmqJoSwmOytltJ0qMN8yLN3nldkboWuBTA48ZN0+hi53Zw6jstcPwnSja
+	 O3LMR5bP+G1l8uU+W4d186Yv7zxwan3zPYXcd117M0hfjkVeyxCM6xxkCgqG5J7/Gb
+	 Lcr6CCR0dvtjYZ6wMUx5dIOxyUB5evSCeMva4mOOKQh6RfzkZDaRtEdBkcQee8QJzC
+	 s2022lb66+o9jwuTPo/+XLAkj6CsGWrJ8ooW7THXYaa+idb1kuY4NiR7u+x9QbGphs
+	 KfAziYdj2XrjeaC1OFUM6jUnXGE7y4nutb7BYTE3wMYftsZfjvPgk6spFiAfuwcFS4
+	 Zsi+5QeB3+jPQ==
 Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 2204A18000B3;
-	Thu, 31 Dec 2026 16:22:59 +0800 (+08)
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id B90E218000AD;
+	Thu, 31 Dec 2026 16:22:51 +0800 (+08)
 From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-To: andi.shyti@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	peda@lysator.liu.se,
-	linux-i2c@vger.kernel.org,
+To: linux-kernel@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
+	alexandre.belloni@bootlin.com,
+	krzk+dt@kernel.org,
+	robh@kernel.org,
+	conor+dt@kernel.org,
+	linux@roeck-us.net,
+	wim@linux-watchdog.org
 Cc: vikash.bansal@nxp.com,
 	priyanka.jain@nxp.com,
+	lakshay.piplani@nxp.com,
 	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Subject: [PATCH v6 2/2] i2c: mux: Add NXP PCA9641 I2C bus master arbiter driver
-Date: Thu, 31 Dec 2026 13:52:53 +0530
-Message-Id: <20261231082253.1969712-3-shivprakash.gupta@nxp.com>
+Subject: [PATCH v10 0/4] rtc: Add NXP PCF8525 RTC support
+Date: Thu, 31 Dec 2026 13:52:43 +0530
+Message-Id: <20261231082247.1969688-1-shivprakash.gupta@nxp.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261231082253.1969712-1-shivprakash.gupta@nxp.com>
-References: <20261231082253.1969712-1-shivprakash.gupta@nxp.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -86,674 +88,241 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a driver for the NXP PCA9641 2-to-1 I2C bus master arbiter.
+The PCF8525 is an NXP I2C real-time clock using an external
+32.768-kHz crystal. It provides alarms, external timestamp capture,
+recording of the last calendar write, backup battery switch-over,
+a hardware watchdog timer, and an on-chip temperature sensor.
 
-The PCA9641 allows two upstream I2C masters to share a single downstream
-slave bus using a lock/grant protocol: a master asserts LOCK_REQ, waits
-for LOCK_GRANT, sets BUS_CONNECT to close the switch, performs
-transactions, then clears LOCK_REQ to release the bus.
+The series adds the binding, RTC driver, alarm-only watchdog and
+auxiliary hwmon driver. The RTC patch shares the calendar start-year
+mapping with timestamp reads. SENSORS_PCF8525 selects the sensor.
 
-The driver supports interrupt-assisted arbitration when INT0/INT1 is
-connected to a GPIO. The interrupt is requested as an exclusive threaded
-oneshot IRQ, and the grant source is unmasked in select_chan() only when
-the bus is not granted immediately. The IRQ thread only wakes the waiter,
-which always re-reads LOCK_GRANT; a level-triggered line stays masked
-until the grant source is masked. Polling mode is used when no usable
-interrupt is configured.
+Generative AI coding assistants were used during review and
+cleanup: code layout, comment wording, declaration ordering and
+test preparation for the RTC, watchdog and hwmon patches. All
+changes were reviewed by the submitters. The series was checked
+with checkpatch --strict, W=1, sparse and dt_binding_check, and the
+RTC, alarm, timestamp, watchdog and backup switching functions were
+tested on an i.MX93 FRDM board.
 
-The VDD supply is enabled and the optional shared RESET line is
-deasserted before the arbiter is accessed. Ownership is released on
-removal and shutdown.
+Changes in v10:
+- Require interrupt-names whenever interrupts or interrupts-extended is
+  present, match the interrupt count to interrupt-names, and move
+  timeout-sec before nxp,xtal-type in the binding.
+- Return the final status of the STOP restart retry from set_time, and
+  log a failed restart.
+- Read the full calendar in RTC_VL_READ so that OSF and VLF are taken
+  from one consistent transfer.
+- On watchdog restore, keep INTB masked until the counter has been
+  reloaded and WDTF cleared, so a stale expiry does not fire on resume.
+  Re-mask INTB if unmasking fails.
+- Register the watchdog after the RTC device and INTA are set up.
+- Restore the previous CLKOUT pin setting if watchdog initialization
+  fails.
+- Treat the calendar as invalid while STOP is set, and report it as
+  RTC_VL_DATA_INVALID.
+- Derive the weekday from the date when setting the time instead of
+  using the caller supplied value.
+- Select crystal model 1 when nxp,xtal-type is absent, as documented in
+  the binding.
+- Share the start-year mapping between calendar and timestamp reads
+  and handle date ranges ending before 1970.
+- Check BCD digits and reject a potentially incomplete calendar after
+  a failed transfer until the next successful write or driver removal.
+- Move the temperature sensor to drivers/hwmon as an auxiliary driver
+  using the RTC I/O mutex. Document its sysfs interface.
 
-Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
----
- MAINTAINERS                         |   1 +
- drivers/i2c/muxes/Kconfig           |  15 +
- drivers/i2c/muxes/Makefile          |   1 +
- drivers/i2c/muxes/i2c-mux-pca9641.c | 584 ++++++++++++++++++++++++++++
- 4 files changed, 601 insertions(+)
- create mode 100644 drivers/i2c/muxes/i2c-mux-pca9641.c
+Changes in v9:
+- Drop the binding condition that required INTA with wakeup-source.
+- Document the initial watchdog timeout-sec in the binding.
+- Serialize all register accesses with one driver mutex, so that the
+  chip is not accessed during the OTP refresh. Retry a failed refresh.
+- Disable the regmap internal lock and debugfs, as the driver mutex
+  covers every access.
+- Report the oscillator stop and low voltage flags in RTC_VL_READ.
+- Fix the wakeup setup for wakeup-source and I2C_CLIENT_WAKE clients,
+  and do not use INTB as the RTC wake IRQ.
+- Require an adapter that supports multi-byte I2C transfers long
+  enough for the calendar registers.
+- Propagate errors from the named INTA and INTB interrupt lookups.
+- Rename timestamp1 to last_set_time and document the sysfs attributes.
+- Use signed arithmetic for the timestamp start-year offset.
+- Do not clear the timestamp flag on an I2C error, and report invalid
+  timestamp data separately from I2C errors.
+- Try to restart the clock if setting STOP fails, retry clearing STOP
+  once, and keep a valid timestamp if acknowledging the timestamp flag
+  fails.
+- Resolve INTB only when CONFIG_WATCHDOG is enabled.
+- Disable INTB across suspend and keep an active watchdog running if
+  the resume fails.
+- Clamp update_interval and fix its name in the Kconfig help.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 58a872444701..1e83dc5bebed 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20567,6 +20567,7 @@ M:	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
- L:	linux-i2c@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml
-+F:	drivers/i2c/muxes/i2c-mux-pca9641.c
- 
- NXP PF5300/PF5301/PF5302 PMIC REGULATOR DEVICE DRIVER
- M:	Woodrow Douglass <wdouglass@carnegierobotics.com>
-diff --git a/drivers/i2c/muxes/Kconfig b/drivers/i2c/muxes/Kconfig
-index 6d2f66810cdc..57d2ae8b30f7 100644
---- a/drivers/i2c/muxes/Kconfig
-+++ b/drivers/i2c/muxes/Kconfig
-@@ -64,6 +64,21 @@ config I2C_MUX_PCA9541
- 	  This driver can also be built as a module.  If so, the module
- 	  will be called i2c-mux-pca9541.
- 
-+config I2C_MUX_PCA9641
-+	tristate "NXP PCA9641 I2C Master Arbiter"
-+	help
-+	  If you say yes here you get support for the NXP PCA9641
-+	  2-to-1 I2C bus master arbiter.
-+
-+	  The PCA9641 arbitrates between two upstream I2C masters competing
-+	  for a single downstream slave bus using a lock/grant ownership
-+	  model. The driver waits for ownership by polling or, when an
-+	  interrupt line is described and usable, by using the INT0/INT1
-+	  output. Atomic I2C transfers are not supported.
-+
-+	  This driver can also be built as a module.  If so, the module
-+	  will be called i2c-mux-pca9641.
-+
- config I2C_MUX_PCA954x
- 	tristate "NXP PCA954x/PCA984x and Maxim MAX735x/MAX736x I2C Mux/switches"
- 	depends on GPIOLIB || COMPILE_TEST
-diff --git a/drivers/i2c/muxes/Makefile b/drivers/i2c/muxes/Makefile
-index 4b24f49515a7..a50df4013224 100644
---- a/drivers/i2c/muxes/Makefile
-+++ b/drivers/i2c/muxes/Makefile
-@@ -12,6 +12,7 @@ obj-$(CONFIG_I2C_MUX_LTC4306)	+= i2c-mux-ltc4306.o
- obj-$(CONFIG_I2C_MUX_MLXCPLD)	+= i2c-mux-mlxcpld.o
- obj-$(CONFIG_I2C_MUX_MULE)	+= i2c-mux-mule.o
- obj-$(CONFIG_I2C_MUX_PCA9541)	+= i2c-mux-pca9541.o
-+obj-$(CONFIG_I2C_MUX_PCA9641)	+= i2c-mux-pca9641.o
- obj-$(CONFIG_I2C_MUX_PCA954x)	+= i2c-mux-pca954x.o
- obj-$(CONFIG_I2C_MUX_PINCTRL)	+= i2c-mux-pinctrl.o
- obj-$(CONFIG_I2C_MUX_REG)	+= i2c-mux-reg.o
-diff --git a/drivers/i2c/muxes/i2c-mux-pca9641.c b/drivers/i2c/muxes/i2c-mux-pca9641.c
-new file mode 100644
-index 000000000000..446269a35c21
---- /dev/null
-+++ b/drivers/i2c/muxes/i2c-mux-pca9641.c
-@@ -0,0 +1,584 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * I2C bus master arbiter driver for the NXP PCA9641
-+ *
-+ * Copyright (C) 2026 Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-+ * Based on i2c-mux-pca9541.c by Guenter Roeck <linux@roeck-us.net>
-+ *
-+ * Datasheet: https://www.nxp.com/docs/en/data-sheet/PCA9641.pdf
-+ */
-+
-+#include <linux/atomic.h>
-+#include <linux/bitops.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/i2c.h>
-+#include <linux/i2c-mux.h>
-+#include <linux/interrupt.h>
-+#include <linux/irq.h>
-+#include <linux/jiffies.h>
-+#include <linux/ktime.h>
-+#include <linux/module.h>
-+#include <linux/preempt.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/wait.h>
-+#include <linux/workqueue.h>
-+
-+#define PCA9641_ID		0x00
-+#define PCA9641_CONTR		0x01
-+#define PCA9641_RT		0x03
-+#define PCA9641_INT_STATUS	0x04
-+#define PCA9641_INT_MSK		0x05
-+
-+#define PCA9641_CTL_LOCK_REQ	BIT(0)
-+#define PCA9641_CTL_LOCK_GRANT	BIT(1)
-+#define PCA9641_CTL_BUS_CONNECT	BIT(2)
-+
-+#define PCA9641_INTS_BUS_LOST	BIT(1)
-+#define PCA9641_INTS_LOCK_GRANT	BIT(2)
-+#define PCA9641_INTS_ARB	(PCA9641_INTS_BUS_LOST | PCA9641_INTS_LOCK_GRANT)
-+#define PCA9641_MSK_ALL		GENMASK(6, 0)
-+#define PCA9641_MSK_GRANT_ONLY	(PCA9641_MSK_ALL & ~PCA9641_INTS_LOCK_GRANT)
-+
-+#define PCA9641_ID_MAGIC	0x38
-+#define PCA9641_POLL_US		1000
-+#define PCA9641_IRQ_CHECK_MS	50
-+#define PCA9641_RECOVERY_MIN_MS	100
-+#define PCA9641_RECOVERY_MAX_MS	30000
-+
-+enum pca9641_irq_state {
-+	PCA9641_POLL,
-+	PCA9641_IDLE,
-+	PCA9641_ARMED,
-+	PCA9641_FIRED,
-+	PCA9641_LATE,
-+};
-+
-+struct pca9641 {
-+	struct i2c_client *client;
-+	wait_queue_head_t wait;
-+	struct delayed_work recovery_work;
-+	atomic_t irq_state;
-+	unsigned int recovery_ms;
-+	bool irq_level;
-+	bool irq_requested;
-+	bool stopping;
-+	bool selected;
-+	bool release_pending;
-+	bool irq_cleanup_pending;
-+};
-+
-+/* The mux core holds the parent adapter lock around select and deselect. */
-+static int pca9641_reg_write(struct i2c_client *client, u8 reg, u8 val)
-+{
-+	union i2c_smbus_data data = { .byte = val };
-+
-+	return __i2c_smbus_xfer(client->adapter, client->addr, client->flags,
-+				I2C_SMBUS_WRITE, reg, I2C_SMBUS_BYTE_DATA,
-+				&data);
-+}
-+
-+static int pca9641_reg_read(struct i2c_client *client, u8 reg)
-+{
-+	union i2c_smbus_data data;
-+	int ret;
-+
-+	ret = __i2c_smbus_xfer(client->adapter, client->addr, client->flags,
-+			       I2C_SMBUS_READ, reg, I2C_SMBUS_BYTE_DATA,
-+			       &data);
-+	return ret ?: data.byte;
-+}
-+
-+/* No atomic transfers: the arbiter can wait for an external master. */
-+static bool pca9641_cannot_sleep(void)
-+{
-+	return irqs_disabled() ||
-+	       (IS_ENABLED(CONFIG_PREEMPT_COUNT) && !preemptible());
-+}
-+
-+/* Retain failure state because the mux core may discard deselect errors. */
-+static int pca9641_release_bus(struct pca9641 *data, bool retry)
-+{
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	ret = pca9641_reg_write(client, PCA9641_CONTR, 0);
-+	if (ret && retry)
-+		ret = pca9641_reg_write(client, PCA9641_CONTR, 0);
-+	data->release_pending = !!ret;
-+	if (ret)
-+		dev_err_ratelimited(&client->dev,
-+				    "Failed to release bus: %d\n", ret);
-+	return ret;
-+}
-+
-+static int pca9641_mask_irqs(struct pca9641 *data)
-+{
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	data->irq_cleanup_pending = true;
-+	ret = pca9641_reg_write(client, PCA9641_INT_MSK, PCA9641_MSK_ALL);
-+	if (ret)
-+		return ret;
-+
-+	ret = pca9641_reg_write(client, PCA9641_INT_STATUS, PCA9641_INTS_ARB);
-+	if (!ret)
-+		data->irq_cleanup_pending = false;
-+	return ret;
-+}
-+
-+/*
-+ * Keep trying to release the peer, but back off on persistent faults.
-+ * All accesses to the pending flags and delay hold the parent bus lock.
-+ */
-+static void pca9641_schedule_recovery(struct pca9641 *data)
-+{
-+	if (!data->release_pending && !data->irq_cleanup_pending) {
-+		if (data->recovery_ms != PCA9641_RECOVERY_MIN_MS) {
-+			cancel_delayed_work(&data->recovery_work);
-+			data->recovery_ms = PCA9641_RECOVERY_MIN_MS;
-+		}
-+		return;
-+	}
-+
-+	if (queue_delayed_work(system_freezable_wq, &data->recovery_work,
-+			       msecs_to_jiffies(data->recovery_ms)))
-+		data->recovery_ms = min(data->recovery_ms * 2,
-+					(unsigned int)PCA9641_RECOVERY_MAX_MS);
-+}
-+
-+static void pca9641_recovery_work(struct work_struct *work)
-+{
-+	struct pca9641 *data = container_of(to_delayed_work(work),
-+					   struct pca9641, recovery_work);
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+	if (data->stopping)
-+		goto unlock;
-+
-+	if (data->irq_cleanup_pending) {
-+		ret = pca9641_mask_irqs(data);
-+		if (ret)
-+			dev_err_ratelimited(&client->dev,
-+					    "Failed to mask/clear IRQ: %d\n", ret);
-+	}
-+	if (data->release_pending)
-+		pca9641_release_bus(data, false);
-+	pca9641_schedule_recovery(data);
-+unlock:
-+	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+}
-+
-+/*
-+ * Gate grant interrupts at the chip. The thread wakes the parent-locked
-+ * selector without touching I2C. For level IRQs, keep the oneshot mask
-+ * until the selector has attempted to quiesce the sticky source.
-+ */
-+static irqreturn_t pca9641_irq_thread(int irq, void *dev_id)
-+{
-+	struct pca9641 *data = dev_id;
-+	int state;
-+
-+	state = atomic_cmpxchg(&data->irq_state, PCA9641_ARMED, PCA9641_FIRED);
-+	if (state == PCA9641_ARMED) {
-+		wake_up(&data->wait);
-+		if (data->irq_level)
-+			wait_event(data->wait,
-+				   atomic_read(&data->irq_state) != PCA9641_FIRED);
-+	} else if (data->irq_level) {
-+		/*
-+		 * One IRQ can race disarming. Repeated idle levels have no
-+		 * waiter to silence them, so fall back until the next probe.
-+		 */
-+		if (state == PCA9641_IDLE) {
-+			atomic_cmpxchg(&data->irq_state, PCA9641_IDLE, PCA9641_LATE);
-+		} else if (state == PCA9641_LATE &&
-+			   atomic_cmpxchg(&data->irq_state, PCA9641_LATE,
-+					  PCA9641_POLL) == PCA9641_LATE) {
-+			disable_irq_nosync(irq);
-+			dev_warn(&data->client->dev, "Repeated idle IRQs, using polling\n");
-+		}
-+	}
-+
-+	return IRQ_HANDLED;
-+}
-+
-+/* The IRQ thread can switch to polling concurrently with select. */
-+static bool pca9641_arm_irq(struct pca9641 *data)
-+{
-+	int state = atomic_read(&data->irq_state);
-+
-+	do {
-+		if (state == PCA9641_POLL)
-+			return false;
-+	} while (!atomic_try_cmpxchg(&data->irq_state, &state, PCA9641_ARMED));
-+
-+	return true;
-+}
-+
-+/* A wakeup only asks us to sample CONTR again. */
-+static int pca9641_wait_grant(struct pca9641 *data, ktime_t deadline,
-+			      bool irq_armed)
-+{
-+	unsigned long wait;
-+	s64 remaining;
-+	int ctrl;
-+
-+	for (;;) {
-+		ctrl = pca9641_reg_read(data->client, PCA9641_CONTR);
-+		if (ctrl < 0)
-+			return ctrl;
-+		if (ctrl & PCA9641_CTL_LOCK_GRANT)
-+			return 0;
-+
-+		remaining = ktime_us_delta(deadline, ktime_get());
-+		if (remaining <= 0)
-+			return -ETIMEDOUT;
-+
-+		if (!irq_armed) {
-+			usleep_range(PCA9641_POLL_US, PCA9641_POLL_US + 500);
-+			continue;
-+		}
-+
-+		/* A grant signalled during the read satisfies this immediately. */
-+		wait = usecs_to_jiffies(min_t(s64, remaining,
-+					      PCA9641_IRQ_CHECK_MS * 1000));
-+		if (!wait_event_timeout(data->wait,
-+					atomic_read(&data->irq_state) == PCA9641_FIRED,
-+					max(1UL, wait)))
-+			continue;
-+
-+		/* A spurious level wake leaves the thread masked until cleanup. */
-+		if (data->irq_level)
-+			irq_armed = false;
-+		else
-+			atomic_set(&data->irq_state, PCA9641_ARMED);
-+	}
-+}
-+
-+static int pca9641_select_chan(struct i2c_mux_core *muxc, u32 chan)
-+{
-+	struct pca9641 *data = i2c_mux_priv(muxc);
-+	struct i2c_client *client = data->client;
-+	int ret, cleanup_ret, ctrl;
-+	bool irq_armed = false;
-+	ktime_t deadline;
-+
-+	/* Deselect may run even when select fails; neither may sleep here. */
-+	if (pca9641_cannot_sleep())
-+		return -EOPNOTSUPP;
-+
-+	if (data->stopping)
-+		return -ESHUTDOWN;
-+
-+	data->selected = false;
-+	if (data->release_pending) {
-+		ret = pca9641_release_bus(data, true);
-+		if (ret) {
-+			pca9641_schedule_recovery(data);
-+			return ret;
-+		}
-+	}
-+
-+	if (data->irq_cleanup_pending) {
-+		ret = pca9641_mask_irqs(data);
-+		if (ret) {
-+			pca9641_schedule_recovery(data);
-+			return ret;
-+		}
-+	}
-+	pca9641_schedule_recovery(data);
-+
-+	/* RT=0 disables the reserve timer; release explicitly after STOP. */
-+	ret = pca9641_reg_write(client, PCA9641_RT, 0);
-+	if (ret)
-+		return ret;
-+
-+	deadline = ktime_add_ms(ktime_get(),
-+				jiffies_to_msecs(max(1, client->adapter->timeout)));
-+	/* Clear optional disconnect, priority and initialization controls. */
-+	data->release_pending = true;
-+	ret = pca9641_reg_write(client, PCA9641_CONTR, PCA9641_CTL_LOCK_REQ);
-+	if (ret)
-+		goto release;
-+
-+	ctrl = pca9641_reg_read(client, PCA9641_CONTR);
-+	if (ctrl < 0) {
-+		ret = ctrl;
-+		goto release;
-+	}
-+
-+	/* An uncontended request needs neither IRQ setup nor IRQ cleanup. */
-+	if (!(ctrl & PCA9641_CTL_LOCK_GRANT)) {
-+		if (ktime_compare(ktime_get(), deadline) >= 0) {
-+			ret = -ETIMEDOUT;
-+			goto release;
-+		}
-+
-+		irq_armed = pca9641_arm_irq(data);
-+		if (irq_armed) {
-+			/* Clear a stale grant. The wait loop rechecks CONTR. */
-+			ret = pca9641_reg_write(client, PCA9641_INT_STATUS,
-+						PCA9641_INTS_ARB);
-+			if (!ret) {
-+				data->irq_cleanup_pending = true;
-+				ret = pca9641_reg_write(client, PCA9641_INT_MSK,
-+							PCA9641_MSK_GRANT_ONLY);
-+			}
-+		}
-+
-+		if (!ret)
-+			ret = pca9641_wait_grant(data, deadline, irq_armed);
-+	}
-+
-+	if (irq_armed) {
-+		cleanup_ret = pca9641_mask_irqs(data);
-+		/* Retry a transient fault before unmasking a level IRQ. */
-+		if (cleanup_ret && data->irq_level)
-+			cleanup_ret = pca9641_mask_irqs(data);
-+
-+		/* Always release the oneshot thread, even on an I2C fault. */
-+		atomic_set(&data->irq_state, PCA9641_IDLE);
-+		wake_up(&data->wait);
-+		if (cleanup_ret) {
-+			dev_err_ratelimited(&client->dev,
-+					    "Failed to mask/clear IRQ: %d\n", cleanup_ret);
-+			if (!ret)
-+				ret = cleanup_ret;
-+		}
-+	}
-+	if (ret)
-+		goto release;
-+
-+	ret = pca9641_reg_write(client, PCA9641_CONTR,
-+				PCA9641_CTL_LOCK_REQ | PCA9641_CTL_BUS_CONNECT);
-+	if (ret)
-+		goto release;
-+
-+	ctrl = pca9641_reg_read(client, PCA9641_CONTR);
-+	if (ctrl < 0) {
-+		ret = ctrl;
-+		goto release;
-+	}
-+	if ((ctrl & (PCA9641_CTL_LOCK_REQ | PCA9641_CTL_LOCK_GRANT |
-+		     PCA9641_CTL_BUS_CONNECT)) !=
-+	    (PCA9641_CTL_LOCK_REQ | PCA9641_CTL_LOCK_GRANT |
-+	     PCA9641_CTL_BUS_CONNECT)) {
-+		ret = -EIO;
-+		goto release;
-+	}
-+
-+	data->selected = true;
-+	return 0;
-+
-+release:
-+	if (data->release_pending)
-+		pca9641_release_bus(data, true);
-+	pca9641_schedule_recovery(data);
-+	return ret;
-+}
-+
-+static int pca9641_release_chan(struct i2c_mux_core *muxc, u32 chan)
-+{
-+	struct pca9641 *data = i2c_mux_priv(muxc);
-+	int ret;
-+
-+	if (pca9641_cannot_sleep())
-+		return -EOPNOTSUPP;
-+
-+	/* The mux core calls deselect even after a failed select. */
-+	if (!data->selected)
-+		return 0;
-+
-+	data->selected = false;
-+	ret = pca9641_release_bus(data, true);
-+	pca9641_schedule_recovery(data);
-+	return ret;
-+}
-+
-+/* Serialize shutdown with live child adapters and queued recovery. */
-+static void pca9641_cleanup(struct pca9641 *data)
-+{
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+	if (data->stopping) {
-+		i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+		return;
-+	}
-+	data->stopping = true;
-+
-+	ret = pca9641_mask_irqs(data);
-+	if (ret)
-+		ret = pca9641_mask_irqs(data);
-+	if (ret)
-+		dev_warn(&client->dev, "Failed to mask/clear IRQ: %d\n", ret);
-+	pca9641_release_bus(data, true);
-+	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+
-+	/* A worker waiting for this lock will see stopping and exit. */
-+	cancel_delayed_work_sync(&data->recovery_work);
-+	if (data->irq_requested) {
-+		devm_free_irq(&client->dev, client->irq, data);
-+		data->irq_requested = false;
-+	}
-+}
-+
-+static int pca9641_request_irq(struct pca9641 *data)
-+{
-+	struct i2c_client *client = data->client;
-+	unsigned long flags = IRQF_ONESHOT;
-+	unsigned int type;
-+	int ret;
-+
-+	if (client->irq <= 0)
-+		return 0;
-+
-+	type = irq_get_trigger_type(client->irq);
-+	if (type != IRQ_TYPE_LEVEL_LOW && type != IRQ_TYPE_EDGE_FALLING) {
-+		dev_warn(&client->dev, "Unsupported IRQ trigger, using polling\n");
-+		return 0;
-+	}
-+
-+	data->irq_level = type == IRQ_TYPE_LEVEL_LOW;
-+	if (data->irq_level)
-+		flags |= IRQF_NO_AUTOEN;
-+	atomic_set(&data->irq_state, PCA9641_IDLE);
-+	ret = devm_request_threaded_irq(&client->dev, client->irq, NULL,
-+					pca9641_irq_thread, flags,
-+					dev_name(&client->dev), data);
-+	if (ret) {
-+		atomic_set(&data->irq_state, PCA9641_POLL);
-+		if (ret == -EPROBE_DEFER)
-+			return ret;
-+		dev_warn(&client->dev, "Failed to request IRQ (%d), polling instead\n",
-+			 ret);
-+	} else {
-+		data->irq_requested = true;
-+		if (data->irq_level) {
-+			irq_set_status_flags(client->irq, IRQ_DISABLE_UNLAZY);
-+			enable_irq(client->irq);
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static int pca9641_probe(struct i2c_client *client)
-+{
-+	struct i2c_adapter *adap = client->adapter;
-+	struct device *dev = &client->dev;
-+	struct i2c_mux_core *muxc;
-+	struct gpio_desc *reset;
-+	int id, ret, release_ret;
-+	struct pca9641 *data;
-+
-+	if (!i2c_check_functionality(adap, I2C_FUNC_SMBUS_BYTE_DATA))
-+		return -EOPNOTSUPP;
-+
-+	ret = devm_regulator_get_enable(dev, "vdd");
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to enable VDD\n");
-+
-+	/* RESET affects both masters. Deassert it without pulsing it. */
-+	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
-+	if (IS_ERR(reset))
-+		return dev_err_probe(dev, PTR_ERR(reset), "Failed to deassert RESET\n");
-+
-+	/* tREC;STA is 155 us after power-on and 90 us after RESET. */
-+	usleep_range(155, 250);
-+
-+	id = i2c_smbus_read_byte_data(client, PCA9641_ID);
-+	if (id < 0)
-+		return dev_err_probe(dev, id, "Failed to read ID\n");
-+	if (id != PCA9641_ID_MAGIC)
-+		return dev_err_probe(dev, -ENODEV, "Unexpected ID 0x%02x\n", id);
-+
-+	muxc = i2c_mux_alloc(adap, dev, 1, sizeof(*data),
-+			     I2C_MUX_ARBITRATOR, pca9641_select_chan,
-+			     pca9641_release_chan);
-+	if (!muxc)
-+		return -ENOMEM;
-+
-+	data = i2c_mux_priv(muxc);
-+	data->client = client;
-+	atomic_set(&data->irq_state, PCA9641_POLL);
-+	data->recovery_ms = PCA9641_RECOVERY_MIN_MS;
-+	init_waitqueue_head(&data->wait);
-+	INIT_DELAYED_WORK(&data->recovery_work, pca9641_recovery_work);
-+	i2c_set_clientdata(client, muxc);
-+
-+	i2c_lock_bus(adap, I2C_LOCK_SEGMENT);
-+	ret = pca9641_mask_irqs(data);
-+	release_ret = pca9641_release_bus(data, true);
-+	if (!ret)
-+		ret = release_ret;
-+	if (!ret)
-+		ret = pca9641_reg_write(client, PCA9641_RT, 0);
-+	i2c_unlock_bus(adap, I2C_LOCK_SEGMENT);
-+	if (ret) {
-+		pca9641_cleanup(data);
-+		return dev_err_probe(dev, ret, "Failed to initialize arbiter\n");
-+	}
-+
-+	ret = pca9641_request_irq(data);
-+	if (ret)
-+		return ret;
-+
-+	ret = i2c_mux_add_adapter(muxc, 0, 0);
-+	if (ret) {
-+		pca9641_cleanup(data);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static void pca9641_remove(struct i2c_client *client)
-+{
-+	struct i2c_mux_core *muxc = i2c_get_clientdata(client);
-+	struct pca9641 *data = i2c_mux_priv(muxc);
-+
-+	i2c_mux_del_adapters(muxc);
-+	pca9641_cleanup(data);
-+}
-+
-+static void pca9641_shutdown(struct i2c_client *client)
-+{
-+	struct i2c_mux_core *muxc = i2c_get_clientdata(client);
-+
-+	pca9641_cleanup(i2c_mux_priv(muxc));
-+}
-+
-+static const struct i2c_device_id pca9641_id[] = {
-+	{ .name = "pca9641" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, pca9641_id);
-+
-+static const struct of_device_id pca9641_of_match[] = {
-+	{ .compatible = "nxp,pca9641" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, pca9641_of_match);
-+
-+static struct i2c_driver pca9641_driver = {
-+	.driver = {
-+		.name = "pca9641",
-+		.of_match_table = pca9641_of_match,
-+	},
-+	.probe = pca9641_probe,
-+	.remove = pca9641_remove,
-+	.shutdown = pca9641_shutdown,
-+	.id_table = pca9641_id,
-+};
-+module_i2c_driver(pca9641_driver);
-+
-+MODULE_AUTHOR("Shiv Prakash Gupta <shivprakash.gupta@nxp.com>");
-+MODULE_DESCRIPTION("NXP PCA9641 I2C bus master arbiter driver");
-+MODULE_LICENSE("GPL");
+Changes in v8:
+- Move the allOf block in the binding after the required properties and
+  before unevaluatedProperties.
+- Simplify the interrupt-names schema while still allowing a single
+  inta or intb entry, or both in the order inta, intb.
+- Drop the start-year and wakeup-source property declarations, as both
+  are already provided by rtc.yaml.
+- Use unevaluatedProperties instead of additionalProperties in the
+  binding.
+- No functional changes to the RTC, watchdog and hwmon patches.
+
+Changes in v7:
+- Keep the INTA sources masked while stale interrupt flags are drained
+  and the threaded IRQ is requested, and unmask them only after the RTC
+  core has completed device registration.
+- Do not report stale alarm flags to the RTC core during probe, and call
+  rtc_update_irq() only when the alarm interrupt enable bit is set.
+- Drop the unneeded linux/mod_devicetable.h include and rely on
+  linux/i2c.h for the I2C and OF device ID definitions.
+- Wait a fixed 100 ms after the OTP refresh sequence and verify the OTPR
+  bit with a single read, instead of polling it every millisecond.
+- Keep RTC_FEATURE_UPDATE_INTERRUPT when INTA is available so RTC_UIE
+  uses the RTC core's alarm-backed timer path; clear it when no INTA
+  IRQ is available.
+
+Changes in v6:
+- Set up the INTA IRQ or wakeup-only interrupt path before registering
+  the RTC device, so stale interrupt state is drained and the final IRQ
+  mode is established before RTC userspace interfaces are exposed.
+- Treat -EOVERFLOW from the optional unnamed second interrupt lookup as
+  an absent INTB, allowing Device Tree nodes with a single unnamed INTA
+  interrupt to probe successfully.
+
+Changes in v5:
+- Remove the reset-source property and its example entry from the
+  binding; watchdog expiry is reported through INTB as an alarm-only
+  watchdog.
+- Remove the quartz-load-femtofarads property, as the crystal load
+  capacitance is fixed and Control_5 bit 1 is reserved. Allow a single
+  named inta or intb interrupt, or both in the order inta, intb, and
+  use level-low interrupts in the example.
+- Reject wakeup-source in the binding when only the intb interrupt is
+  described, as the wakeup line is INTA.
+- Program and read back the month and year alarm fields using the
+  Rev. 3.0 alarm enable bit positions, and keep the alarm interrupt
+  disabled while the alarm is rewritten.
+- Use one helper for the CTRL2 write-0-to-clear flags.
+- Mask the unused INTA sources and drain stale TSF/AF/MSF flags before
+  unmasking INTA, failing probe if the drain fails. The runtime
+  handler uses the same bounded drain and no longer claims an event
+  whose acknowledge failed.
+- Propagate I2C errors from the Timestamp1 read; only an invalid or
+  empty timestamp is acknowledged so INTA cannot stay stuck low.
+- Refresh the OTP after setting the time clears the oscillator-stop
+  flag, even if clearing STOP fails.
+- When interrupt-names is present, do not take INTA from the first
+  interrupt if only INTB is named.
+- Use RTC_FEATURE_ALARM_WAKEUP_ONLY when only wakeup is wired, and do
+  not repeat the wakeup setup the I2C core already did.
+- Set up wakeup before registering the RTC so that wakealarm is exposed
+  without a wakeup-source property.
+- Apply the start-year offset to the sysfs timestamps, make timestamp1
+  read-only, and clear just TSF on a timestamp0 write instead of
+  issuing the CTS command.
+- Rate-limit the VLF and interrupt warnings, and use devm_mutex_init(),
+  guard(mutex) and the regmap bit helpers.
+- Register the watchdog only when the INTB interrupt is described,
+  advertise WDIOF_ALARMONLY and clear WDTF in the handler.
+- Mask all INTB sources before touching watchdog state, start from a
+  stopped counter with the 1/4 Hz source, clear a stale WDTF and
+  switch the nINTB pin last; on start, load the counter before
+  enabling WD_CD and unmasking INTB, undoing it on error.
+- Keep the watchdog counter and WD_CD across suspend and only mask the
+  INTB route, re-arming on resume. On teardown leave the INTB route
+  intact if the watchdog is still running (nowayout).
+- Clear TEMP_RD_EN to enable the digital temperature readout, and drop
+  the cleanup action since the bit only gates the readout register.
+- Select the closest supported update_interval instead of failing with
+  -EINVAL.
+
+Changes in v4:
+- Rework timestamp handling to serialize sysfs clear and IRQ
+  processing, read Timestamp1 before clearing TSF, and restore TSM
+  after the CTS command.
+- Correct Timestamp2 handling to report the last calendar write
+  instead of treating it as a second external timestamp capture.
+- Rework the INTA threaded IRQ handler to drain pending AF/MSF/TSF
+  events and re-read status registers, avoiding missed events on an
+  edge-triggered IRQ.
+- Preserve all CTRL2 Write-0-to-Clear status flags, including WDTF,
+  across register read-modify-write operations.
+- Rework watchdog support to use nINTB as the watchdog output without
+  a Linux watchdog IRQ or pretimeout notification; remove unsupported
+  pretimeout handling and write-only watchdog-value read.
+- Establish a known watchdog state at probe, clear stale WDTF before
+  enabling the watchdog output, and report the hardware-achieved
+  timeout.
+- Fix RTC feature and time-setting handling, including
+  update-interrupt capability reporting and writing the
+  hundredths-of-a-second register when setting the calendar.
+- Improve interrupt/wakeup and device-managed cleanup ordering so
+  hardware interrupt sources are safely masked on probe failure and
+  driver removal.
+- Rework hwmon registration and power-management handling so the
+  temperature readout is enabled before exposure to userspace and
+  cleanly disabled on failure, suspend, and removal.
+
+Changes in v3:
+- patch 2: protect the Write-0-to-Clear (W0C) status flags in the
+  CTRL2/CTRL3 read-modify-write cycles so concurrently asserted
+  interrupt events are not silently cleared
+- patch 2: replace the timestamp spinlock with a mutex and re-read
+  CTRL4 under it, closing the TOCTOU race between the threaded IRQ
+  handler and the sysfs timestamp store
+- patch 3: configure the nINTB/CLKOUT pin (CLKOE=0) before requesting
+  the watchdog IRQ to avoid a spurious interrupt storm
+- patch 3: add suspend/resume PM ops to stop and re-ping the watchdog
+  across system sleep
+- patch 3: add WDIOF_PRETIMEOUT so the watchdog core attaches a
+  pretimeout governor
+- patch 3: re-mask INTA/INTB interrupts on driver unbind via devm
+  cleanup actions
+- patch 4: enable TEMP_RD_EN before registering the hwmon device and
+  add a devm cleanup to disable it on unbind
+
+Changes in v2:
+- Fix include: use <linux/pm_wakeirq.h> instead of <pm_wakeup.h>
+- Add spinlock_t ts_lock to protect ts[]/ts_valid[] from IRQ/sysfs race
+- Fix W0C ordering: clear AF/TSF flags before acting on alarm/timestamp
+  events
+- Use dev_pm_set_wake_irq() for suspend wakeup wiring
+- Clear stale WDTF before unmasking watchdog interrupt on INTB to prevent
+  boot loop when battery-backed flag persists across resets
+- Add watchdog_notify_pretimeout() call in INTB IRQ handler
+- Set WDOG_HW_RUNNING if bootloader left watchdog running at probe time
+- Register hwmon device first, then enable PCF8525_CTRL5_TEMP_RD_EN only
+  after successful registration
+
+Shiv Prakash Gupta (4):
+  dt-bindings: rtc: Add NXP PCF8525 RTC
+  rtc: pcf8525: Add NXP PCF8525 RTC driver
+  rtc: pcf8525: Add watchdog support
+  hwmon: Add NXP PCF8525 temperature sensor support
+
+ .../ABI/testing/sysfs-class-rtc-pcf8525       |   19 +
+ .../devicetree/bindings/rtc/nxp,pcf8525.yaml  |   96 +
+ Documentation/hwmon/index.rst                 |    1 +
+ Documentation/hwmon/pcf8525.rst               |   27 +
+ MAINTAINERS                                   |   12 +
+ drivers/hwmon/Kconfig                         |   12 +
+ drivers/hwmon/Makefile                        |    1 +
+ drivers/hwmon/pcf8525.c                       |  182 ++
+ drivers/rtc/Kconfig                           |   14 +
+ drivers/rtc/Makefile                          |    1 +
+ drivers/rtc/interface.c                       |   41 +-
+ drivers/rtc/rtc-pcf8525.c                     | 1602 +++++++++++++++++
+ include/linux/platform_data/pcf8525.h         |   22 +
+ include/linux/rtc.h                           |    1 +
+ 14 files changed, 2018 insertions(+), 13 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-class-rtc-pcf8525
+ create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
+ create mode 100644 Documentation/hwmon/pcf8525.rst
+ create mode 100644 drivers/hwmon/pcf8525.c
+ create mode 100644 drivers/rtc/rtc-pcf8525.c
+ create mode 100644 include/linux/platform_data/pcf8525.h
+
 -- 
 2.34.1
 
