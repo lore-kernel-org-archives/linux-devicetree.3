@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798733300;
-	b=OWuXpN9bwknSuzAq8E8UltdfWnc4c9FOsFRJYQ+fRNJ2GKnplPm/tYgMB/VWm6wFsP14
-	 l/M7HyxR1ShyEnsAjn3YumRpsXiaKbbGJnCFmB/ZCVATeGvwzCSNd66NmqhKnvHUTe+4r
-	 fBQbnrII2mIYlNDYY9lpXmMBN7WfaycaFgcXGFm+FWlP9VF3kzZ+fph9KmiHDkPtFGhDa
-	 acBr+K4AO4KqdWQ69caUQRMsK8Umh8Ieck6ACNgwMC3Nei259JdNOGRV3FUAhhclsSDe2
-	 qPq0+D0olxuMz0LIEkr7dv/I/oc2qYMry6Y96mFaHS3DwOTCpJ9ulTkjq80v34qfc7Q==
+	t=1798733596;
+	b=FEyv/arVaPrJBITvmtnK7vM2K8KiVfLbYdDxwK6KPFXFeAqePjp2ue7Ta3BGrvOh+094
+	 /yyH/y284f6pP0ukcAlaMPr6p76t3bJFPlOf8c/bTW8e+Vh5Ahtb/OWXeStMBEOVtxcgE
+	 cIH6wiBCeZaFTBkJA5e615XMX7RkcGytCDuna86DV8MN7am3TBAI55Bzee5ZRjU1jCYl5
+	 6NOEfygJWWeOq7oyuY27/oADlHOb1BFRO1OUcmyW53wny7DGCJT6ts/d+Fm/Z7EeH0m0p
+	 s+VsKoSkKHHMuMYslJXbVbUh4F+/Z2jaBBmRqn4SW/CWYbVmBRYiw7wSg27/OG5QjyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798733300;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=GzLM24YAv88zvW9+9IM8fathb2wb5lVIlJaQ0u0XGGE=;
-	b=k4J0VOtwG5uG+0Nd1BATHWnrlxFFRG5HdMKV8QMYd7ovzBmDCfLb2PTwyCcP4/ev4wcN
-	 GbiJO7GP/tQOeJvIkARU2AMCh0jBur6CilQBp35IPCmu9kYxHNeKANXaPsF4vGw5NDk3U
-	 2tq26hcsel435ClUzAxUCLbKrHWAG4uqey9jV785eqwEhgJROnZBI3Dm7kreqSZ2Ny9ps
-	 Gqwu7D0B5uoY0njhhD/LPtOQswEOCnInh3Vvn5Dy5MEhKCU9goBLE0yR9SPnLcDgKxvg0
-	 eggQgkk045wOanL2m7CVSAzK/XdLr36m/BsN51cYuUk0QtumE55kUh9Sj18iTlBzRxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798733596;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ElrU0+8X6Wg6gClIpKDsJ77EvugemuBbK4v7Itb4Qt8=;
+	b=KrPWynvksUmHl9SEWPgemqkgBzahVvjZXzvy3I3bHRlKPKdLLKTrljnugMuuKw91pwbm
+	 LPNmhR5SkQAoUzl5tGzC47aj9pyi01KRxbe0hylW00MRpWJNvwjaqX8KUjZdS8rsVWfoe
+	 v/nHmqt2q2y6QYaBeHGh1TjCGhrYrkHgaJx2s29PG+c5KoWIbYF3WFeKKSFCsj224M4u6
+	 HOq+nAgSvVbOU5fR5AbNtUP+pOFBmf8TdPrAg1BfBQW07EHHsfcpCcHYI+PJXkyrulmMh
+	 H+IGnjimYj5qFcaqJZJ0FqtXqS+1oHgoz6JbWhb67IDYfD4d+RqwLoGAnJsXzQqBy1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GpJokjH4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/ie5bcp";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04932606A31F;
-	Thu, 31 Dec 2026 16:08:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4438606A31F;
+	Thu, 31 Dec 2026 16:13:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GpJokjH4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A387F1F000C4;
-	Thu, 31 Dec 2026 16:08:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/ie5bcp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2DF11F000C4;
+	Thu, 31 Dec 2026 16:13:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798733299;
-	bh=GzLM24YAv88zvW9+9IM8fathb2wb5lVIlJaQ0u0XGGE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GpJokjH4BqK+34sRdNbXX/Q5ld6Cv0uXG0t9M2b1vmjpITTRwWn/XCa4L2euTXHtt
-	 GCTVG9Fre4cphIyeu8vrmt7VVG5CdelqQZs/E6uwCaeUyy8wJZ8sZsI0Cgd2x7j/9X
-	 FezfDMXuDn7VRzOnWojkebboMmYHnWtwzmHTazO823Hioysf454ThfAzvs/H7D16hw
-	 j8PJfZ9SqNPJc7UWjUgeWjd/hDuSkpCgOI0JbEqZ345s0903Y+HFZ6SlN1XtzZMABU
-	 BHdrK55WsKUit4DfbXXI7GMC00HAPBbm7PZm0P/3ZbYGCbg8A4gLe/N5uJNaEpyqDP
-	 OrLlHr+7lADCw==
-Message-ID: <sashiko-outbox-294088@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] MIPS: octeon: enable the temperature sensor on
- NIC225E
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Florian Lohoff" <f@zz.de>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231155618.2201289-4-f@zz.de>
-References: <20261231155618.2201289-1-f@zz.de>
- <20261231155618.2201289-4-f@zz.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798733595;
+	bh=ElrU0+8X6Wg6gClIpKDsJ77EvugemuBbK4v7Itb4Qt8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=U/ie5bcpmWftsxF08eSUaENc6egyTc+67IskFHfyc1SgyNBs9/r5nfWne72lTW34u
+	 PdNryDzJNJpJMOFOuPXnKBxHrfEOsch8FLY85TsnRflYbdjMeMDyUa+6qcxIjJEPXa
+	 A145iV9D8IlfNHUp8TKuYNaXcbIcYfZwFZCc9AHc/An7AiUWXaP5pqPLb+NTWr2Vv6
+	 PkN96DdVe4SFCcWbm2jUuNupr3CpNO+U6AfRhzCNxQIKfIwRVvUDe6PSox5OPdykg7
+	 W8fCBYcRT2tH/Fi1c7aNsLZlJyrKLMbQoEDArfNI/FzePo9UMYR75OOo59aFMYy+lC
+	 Bd2PgXsudDg3w==
+Date: Thu, 31 Dec 2026 10:13:11 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+Cc: linux@roeck-us.net, wim@linux-watchdog.org, devicetree@vger.kernel.org,
+	conor+dt@kernel.org, krzk+dt@kernel.org, linux-rtc@vger.kernel.org,
+	priyanka.jain@nxp.com, linux-hwmon@vger.kernel.org,
+	lakshay.piplani@nxp.com, linux-kernel@vger.kernel.org,
+	alexandre.belloni@bootlin.com, linux-watchdog@vger.kernel.org,
+	vikash.bansal@nxp.com
+Subject: Re: [PATCH v10 1/4] dt-bindings: rtc: Add NXP PCF8525 RTC
+Message-ID: <179873359067.450686.1992407985808532226.robh@kernel.org>
+References: <20261231082247.1969688-1-shivprakash.gupta@nxp.com>
+ <20261231082247.1969688-2-shivprakash.gupta@nxp.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,104 +61,27 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 16:08:19 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231082247.1969688-2-shivprakash.gupta@nxp.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mips: octeon: unconditional GPIO 9 switch breaks host SMBus
-  access
-- [Low] mips: octeon: unconditional DT IRQ stripping in
-  octeon_nic225e_init()
-- [Low] mips: octeon: raw GPIO 9 CSR write bypasses gpio-octeon and
-  gpiolib
---
 
-commit 98aae5f6c4c206f7a2daac92b6a4dfdceb94469a
-Author: Florian Lohoff <f@zz.de>
+On Thu, 31 Dec 2026 13:52:44 +0530, Shiv Prakash Gupta wrote:
+> Add a Devicetree binding for the NXP PCF8525 I2C RTC. Describe the
+> optional INTA interrupt used for RTC alarm and timestamp events, and
+> the INTB interrupt used by the watchdog.
+> 
+> Add properties to select the temperature-compensation crystal model
+> and the initial watchdog timeout.
+> 
+> Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+> Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+> ---
+>  .../devicetree/bindings/rtc/nxp,pcf8525.yaml  | 96 +++++++++++++++++++
+>  MAINTAINERS                                   |  7 ++
+>  2 files changed, 103 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
+> 
 
-MIPS: octeon: enable the temperature sensor on NIC225E
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-This commit adds an arch_initcall for cavium,nic225e boards that drives GPI=
-O 9
-high to switch the SA56004 temperature sensor to the local TWSI bus and str=
-ips
-the sensor's interrupt properties from the device tree.
-
-> diff --git a/arch/mips/cavium-octeon/setup.c b/arch/mips/cavium-octeon/se=
-tup.c
-> index d6f571e9143c8..425e459169d52 100644
-> --- a/arch/mips/cavium-octeon/setup.c
-> +++ b/arch/mips/cavium-octeon/setup.c
-> @@ -1216,6 +1216,38 @@ void __init device_tree_init(void)
->  	init_octeon_system_type();
->  }
-> =20
-> +/* GPIO 9 switches the sensor between host SMBus (0) and local TWSI (1) =
-*/
-> +#define NIC225E_TEMP_SWITCH_GPIO 9
-> +#define NIC225E_TEMP_SWITCH_CFG CVMX_ADD_IO_SEG(0x0001070000000948ull)
-
-[Severity: Low]
-Should GPIO 9 be claimed through gpiolib instead of hardcoding its raw
-CSR address here?
-
-With commit "gpio: octeon: add CN73xx, CN78xx and CNF75xx support",
-gpio-octeon owns this register block and exposes all 32 lines, leaving
-line 9 unclaimed.  Userspace via /dev/gpiochip* or another driver can
-clear GPIO 9 without -EBUSY and disconnect the sensor while lm90 is bound.
-
-> +
-> +static int __init octeon_nic225e_init(void)
-> +{
-> +	static const char * const props[] =3D { "interrupts", "interrupt-parent=
-" };
-> +	union cvmx_gpio_bit_cfgx cfg =3D { .s.tx_oe =3D 1 };
-> +	struct device_node *np;
-> +	int i;
-> +
-> +	if (!of_machine_is_compatible("cavium,nic225e"))
-> +		return 0;
-> +
-> +	cvmx_write_csr(CVMX_GPIO_TX_SET, 1ull << NIC225E_TEMP_SWITCH_GPIO);
-> +	cvmx_write_csr(NIC225E_TEMP_SWITCH_CFG, cfg.u64);
-
-[Severity: Medium]
-Can switching GPIO 9 unconditionally at boot break host-side thermal
-monitoring and VPD access on existing cavium,nic225e deployments?
-
-U-Boot leaves GPIO 9 low so the PCIe host and chassis BMC can read the
-SA56004 sensor and VPD EEPROM over SMBus.  Taking exclusive ownership of
-the mux in arch_initcall() cuts off host and BMC access on every boot,
-even when CONFIG_SENSORS_LM90 or CONFIG_I2C_OCTEON is disabled.
-
-Should this be gated behind an opt-in mechanism such as a boot parameter?
-
-> +
-> +	/* No GPIO irqchip on CN73xx, so the sensor would defer forever */
-> +	np =3D of_find_compatible_node(NULL, NULL, "nxp,sa56004");
-> +	if (!np)
-> +		return 0;
-> +	for (i =3D 0; i < ARRAY_SIZE(props); i++) {
-> +		struct property *prop =3D of_find_property(np, props[i], NULL);
-> +
-> +		if (prop)
-> +			of_remove_property(np, prop);
-> +	}
-
-[Severity: Low]
-Will unconditionally removing interrupts and interrupt-parent from the
-first nxp,sa56004 node silently mask valid sensor interrupts in the
-future?
-
-If cavium,octeon-7890-gpio irqchip support is later added in
-octeon-irq.c, or if a firmware DT routes the sensor to a supported
-interrupt controller, this quirk will still strip the properties.  It
-also misses interrupts-extended and any additional matching nodes.
-
-Checking whether interrupt-parent is cavium,octeon-7890-gpio (or whether
-irq_find_host() returns NULL) before removing the properties would avoid
-breaking future irqchip support.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231155618.2201=
-289-1-f@zz.de?part=3D3
