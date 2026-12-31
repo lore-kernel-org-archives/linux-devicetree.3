@@ -1,47 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798717140;
-	b=nCwiZ/nTxyqnNEV6edSESOUxy9EB/nLZzajmch5jnqIq1aqx9FqBctPHOgD7xcW/ymuO
-	 QuF/WrlsesyAUqmeHOi3lLii4I1ei5Ky94xsDRkIJT0BbqBCioSjPebsoNhZjmdk0mkQ9
-	 Ie09Xa47wMkmM7feuC8R09n0gNmEJBPD06yLayLWSrdG5lskg0gj1U2m1y0niHnuarSRt
-	 /2WXLZ9Wx83pOGS2E47l6kd/sKhAwXPkojq91N0q9LYvBkFcK3ZwBSWTwjZSFgtxnMA3W
-	 kJRVbwYA1qDRHbWCYYwQTbp8hjQqR3IUhvsjb+t36oY17a5e4z8l63omfQSBEWTGyEg==
+	t=1798717225;
+	b=R8q5KkyctyqSCvb+HtwSYtwTIy/phBsCqCKJNGe/+orzdQJYHu3iXvyp8y28pWjxHmi5
+	 6ZK8Klon3aGHV1OYX6bPB6TOtAWtCMI4usGqnSwJvynGKuxbwWSbT86BpZhaZxM79T67x
+	 hdEVdEMCVhtAJ7cSYFlnHZ8uisYxoOo/4q8A7gIsLRhNoXY8tXtxhtE/O1YKqQiOdakBL
+	 aUEAkwwloi7UXkWa+CImsEPz8WWV8neLwoBssRSM+RLXICRtc91QZF7RJ5kbx0fpTF4TS
+	 wuWjvDLRyw0J3bkIY3WBHamvCOrk3yO9mRPNSbDlyErM29c3mq7BDGUMZZq38jGlxBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798717140;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8LNwBhGMDRYWnboGbuYmGJoqFPxgqZ8C/0jr8zfsWag=;
-	b=b1m0P8FSz4pStuFNjd9nLSf5dzns3P1jl8e1yb3xshDs/oycCWaK+ITcpa1mPxAtpe/E
-	 y31nYkKGFVyoQ0Ws7pzMYZhxRaLGdnX6zWj4ODIQsr0rgEzIN2azdgzfKoXM9R5B8pqO1
-	 i0TX9kjGuXBNsSPIh0LG5k/Hg74cK9yFoQCTHOrt9RnzABxlKEQKgUEh8npWSD0app7IH
-	 mHBSdZaB2/++mK+W1J/2affbDoMLyEv8ZBoPNCQMy465vzKKU1BNkWM0UbQtePVTXIcDJ
-	 xS6kXsmah8Nvi5kQSEz3XQ2bbdQihARDBegaaK08ewNlzbhC7/QcYCwKQdu+IZthDtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798717225;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=+2A5aCM3tEpY1dPigam4cpe7UEz1ntPJEUDwarV5mkI=;
+	b=VZn45OWUkGnr+zXAJNCCRmYaSvYjTvfQHFpNj24HTxvjbTQfFJZJJMjQhAct7vCxTtoA
+	 QK1SntRa2xWRnEereD3KtHNVS07jf9kCKLJVn8vN9edcHGIiKufbq/Gi6cOnD2DOlWoin
+	 iFzJdT98uo0lUnMem8V+h1yAmbWxYtw3oWfbkUbdv2SKwo/AlvJRGOWpeaIT8RA6esIYv
+	 zLDfBNRbZsZLpcZ46dWjqkI+jp1BpUess4uxObH+NrFGEfI2dckKKYPzdjO2G6fIybYlR
+	 jlEU/9BHYX6LyKUy5dO3il5Z42SoDk4uCeinv1f0b88Srb+FkjuQw4oNGS2SwjV2xhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKwhv1kJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="Mgj/jkdi";
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DCB1606A31F;
-	Thu, 31 Dec 2026 11:39:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 037EE606A689
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 11:40:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 037EE606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKwhv1kJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87F721F000DB;
-	Thu, 31 Dec 2026 11:38:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798717140;
-	bh=8LNwBhGMDRYWnboGbuYmGJoqFPxgqZ8C/0jr8zfsWag=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iKwhv1kJCjS5QRX8CKrHpD5mOtrAkqc3IkKlCB/8qnzYf3yoTgvccNABRsKxe7gNs
-	 9sE/lZq3Dhu+UOniy8FUmEfnNx+34dXDW1q12SkiECk8jaXV0BU92HOPCHs4Ct98eG
-	 jBJa6tn60mFQo34AETW1EH9BQAHOasx7LeWHbYwrCcgAd1h3TcobSf+oKSUYMXqPu3
-	 LKtjdadcdiGTDQJuWfT6dOpqmUu4cQ2i1uI5KE9biLA474O7N4i6XzcL9JQ6EQFR9B
-	 xHCXahZrwCnAsOf9aoygEceaEF8OVQpmIgSG5GsKEXN7kUg0WSeMWXySVGyk55LoT8
-	 R7GP454nCdQmw==
-Message-ID: <b25aeae4-b587-4d54-ae7f-67f3659dc7a6@kernel.org>
-Date: Thu, 31 Dec 2026 11:38:55 +0000
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Mgj/jkdi
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bf48982fa0so3542095e9.0
+        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 03:40:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798717223; x=1799322023; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+2A5aCM3tEpY1dPigam4cpe7UEz1ntPJEUDwarV5mkI=;
+        b=Mgj/jkdiTNYRNjxBJsSle87D+3EMdxEUmlF+k8Sk1fqylgrfVdoY8Sy3VvuG0OdXyI
+         PonBeUlJjmJMPZ5pgnyegW6KGtMZ7zn2RbDohoILQUS73Lp0sFaidvALy1CXLGZTGUpx
+         IkOLwdC97pfQ1+8MsN1Lqt3vtxspznw1WWLVdqIwOd/c2/XPsn4nrxyE2aYzEr5E5QYm
+         dxjS/v9Mvjd3LGmimO1/YcIkAs9XzEVBUV7HLzy2MDjU624uVJRgn57l2M+zBFQQd36E
+         WgPrVVSUYdVcSQf0Ka6ZM0yo+bgP5R8uyzOYgYQhEI0nmCQrpA8BF1P7g5+HBUCnH+LJ
+         ORNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798717223; x=1799322023;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+2A5aCM3tEpY1dPigam4cpe7UEz1ntPJEUDwarV5mkI=;
+        b=kD3shCdS/VcHezY9xKwCSPaxFDWzb7D6wOqJIetz8bZVdFxIl09vElw5uC0lOTEYEI
+         L5+V9AN45+vODCuSwi1io5mpEpQsKaNfjiCB5V0cWyGSUzvYoK7sGY1p5sPSlX/opwNg
+         n1wwQGPUt6Ga7HOhEXK0sxzd7fBBH3LtwSiIbtbX5Ks+YkZvrYPL2NLAwMC13navD5+U
+         93ZauphxB71nfzWgpIgiDenjmbaMDSaJQE/w1NoWGlGQgCX9KxpoFmppL9M2QtU5o+z4
+         glnZsiYud87aeyCTBVgute5+N2znCNf5rtyYETgPjMREdL9+6BoKS/YxuRRNU5vDc5IH
+         X5IQ==
+X-Forwarded-Encrypted: i=1; AL+hErETTC7Cv3ig+SoVTfQDHL4/1lJcFJ6sXTRPYfIn0+Og4kRUU011CCS87/bjEwLQyf8PW0miBuBu/2P4@vger.kernel.org
+X-Gm-Message-State: AB4q+uFawPCCLpC0TsAi8XBJOEKaNbC2sUA95II1ttKRHI+U9otKbSQR
+	C9jrQgJMnwth6IPw5Phf9Fh58q5YhxWt0jCetAXxXqRYu4sBDyrUq/gyhigaqqsyueI=
+X-Gm-Gg: AZFdTZe+jWPLf+l26X923y6+25NrPDFUVFeXZ0C/LMQG9wJxlCEu6LtPbn6BPwqIJb1
+	4S4rHhNpvzR9eKs9jMif47xI16HLc8OFFQ6aenXURPMF2BH0CvILuxOiZwUDPHqOdO+8MBblViN
+	GC3ZyG8ubInVPqwn3MgdarZPj5Nbc5WWUEJ7fHRV/siafbqVC7WYXx1OHPJZkxxQGuUNPSzeZ92
+	YivOm8pYLRSdEesIngYV3iMQZIJGn4Rza7mwOT8RxwwsCplZsJNfoqFuiOEqa8eHUCoNF4ocDRa
+	xZ05vs6pwRPtlBPcUEWTuO1kfm/5zWZoufNL8pZIrqNQzLSKmfkIMk62hoK6J0V0GHrfBFq3ztk
+	p0B4EugGqh4299Q0+W2UEpoqYX/muPcoq+9wR2XML7vi2OWJEh1/QEUeashTmrUqyQikdKojyHh
+	5X0Du+pWJHzDGgxG89EtlW5f6CIOO/4k3WGsDlhbUUBpQoxmrJsRV+5+/bXUJzNWT69Gyjjjbes
+	Af06Fc1a27u8swNJaGLSxNC5QnMyg7EwQd6ITyRMgFDMKAu0hkfBWaO/6ojlThxnVpd8hwooQEA
+	2Ogs9PlXIAiQx1JJ2Py1S0L54ScA2y9cHz/OmOxUKmZH1KFwZr3WklRzVsD8
+X-Received: by 2002:a05:600c:3489:b0:4bd:99cb:5dbc with SMTP id 5b1f17b1804b1-4bdcf85be6dmr455258255e9.4.1798717223341;
+        Thu, 31 Dec 2026 03:40:23 -0800 (PST)
+Received: from [192.168.0.167] ([51.37.66.79])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm1097558945e9.3.2026.12.31.03.40.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 03:40:22 -0800 (PST)
+Message-ID: <89992d68-53a5-40c9-a2bd-2bc57e9d9963@linaro.org>
+Date: Thu, 31 Dec 2026 11:40:21 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,7 +91,8 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/9] media: qcom: camss: vfe-4.1: Add support for ds write
+Subject: Re: [PATCH 6/9] media: qcom: camss: vfe-vbif: Add support for
+ settings for vbif
 To: muzafferkadir@mainlining.org, Loic Poulain
  <loic.poulain@oss.qualcomm.com>, Robert Foss <rfoss@kernel.org>,
  Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -66,66 +106,21 @@ Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
  phone-devel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
 References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
- <rzh8eRQwWpIfVeBsSMD1P1wUd1nuIu4GohZpqxnh8gBhBo4xYnbgMqwPN9c0UAljCbKTF6SiHnB_XiAMcONQAQ==@protonmail.internalid>
- <20261222-msm8952-camss-support-v1-5-a709c141d393@mainlining.org>
-From: Bryan O'Donoghue <bod@kernel.org>
+ <-aFlW6-YZzG98WaK8a8ZLDVaAggt1RP3UrKg2_GkC6pZ8eLSDKzdq5Q5aYNicMgeQ_5IVOmwW1MqKY7cGLwreA==@protonmail.internalid>
+ <20261222-msm8952-camss-support-v1-6-a709c141d393@mainlining.org>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <20261222-msm8952-camss-support-v1-5-a709c141d393@mainlining.org>
+In-Reply-To: <20261222-msm8952-camss-support-v1-6-a709c141d393@mainlining.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 22/12/2026 08:16, Muzaffer Kadir via B4 Relay wrote:
 > From: Muzaffer Kadir<muzafferkadir@mainlining.org>
 > 
-> Vendor kernel does Danger/Safe write on vfe's.
+> VBIF settings are different on MSM8939 and MSM8952. Convert
+> VBIF settings to be specified by soc specific vfe resources struct.
 > 
 > Signed-off-by: Muzaffer Kadir<muzafferkadir@mainlining.org>
+> ---
 
-This requires more information - Danger/Safe writes means close to 
-nothing as you read this patch.
-
----
-bod
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
