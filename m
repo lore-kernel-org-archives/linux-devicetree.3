@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798711538;
-	b=IrbAzbWAw6R1IsP0OV+6k87gWlg9hhMq1dgbdtGEUUtBGvd63PolEvAOAqJXXxehRvDD
-	 RYDBah/Pv4oJJGIpT5VduW/WR83t8IQwNJpUw1EK6Z1lurVWB+FKUh4sTRMYfoerZ0dsh
-	 Z6+cX2Qplq0Co+vV/JgH2So2sDFNGFcZBf2viZ8D6uUvp2jZn2kiwpO4OpxB4WVGu010+
-	 r1yuqB3rT/5gRbgv9GdfeQNrQ+GZZ7lfVLMzFR6MtR9CQsqzx/ZI0Wz4LdJibtK3kb6WV
-	 ltszO4RLgaUf8apOsbJfoqM3u9i0L+XIbM6r4jX9VW/4r7SVWWPojN0cIC5Uz3+KNnQ==
+	t=1798711879;
+	b=Y9TXZ0HZ7sNEMvGO+rp2MKscUUNIdY7d+1m433PJEx954dugDnD468PNXwDnClyX3HN6
+	 7upCZWqEnebRb79a56mq5C8gvAqLjfE/iQu1vsa05hAYTc64rrzaLalRDD9wChOHdnp2q
+	 0OPS+y1be0iI9IOperF3sOYw++ZKj4OzK/Vy0/xuclVu+sODDOWJoBEU8Fud5uLtikZ4V
+	 tcju1/8BKSedhX+YgBBq2UFrDGY2uumMV/vt/i+H6wDERi8CXoOerwaI6cNZZP4+7Hnni
+	 aTXJKwz0EIBTg5g83frzXF7E4tzTB/+T3rYCZjaYg8UiK8xiJ4M2DKmiqy8K2Wx7wwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798711538;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pDzI0+lkK9aDfWhMNalmGHkx5L8qv2xNsdCN7lAYWrY=;
-	b=sy+MMLsIqP74kQhgz7sau7gmucBlkZvpzpO1jvGbKnR30V2KiwXAAJHUBU+Ch879ob3a
-	 9ilwqeUa0ya56knMHClA43oGzCd4XWoMLLQe/l8uzzff1/Bf45Issh8geSt6v2mCJ7acf
-	 nn5IGsZhz70boA8Ck+TuMsJqdFKZ9vJnU3IzYhliUUk7WO96YBYXsKMo4dHI5UojFiLEG
-	 dQz+Ot1rNx8n/D/NDOwCYK8D2LOdbI5UEiYGH1CIagdPBM7rB3NhR28x/WqzbGD2TJ6vQ
-	 Sn1U1xG5p1TK7cYkX1PWLlbuHwz9Q1qAZGYAIozn542IdPrehaQ6PzTY2wkr+jTqTcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798711879;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=qytoidfkvzNKvwA1KiXMk5d8xmEhujF0AVU6SZaeAoc=;
+	b=IPtFwTgBgDKZg8E1WaquEyCusjj6y0hmQwpWagBSOWIyGcmW505QXZNbretAMQ5iysUJ
+	 WKhAXTP9DsuHUx820aMYp4uAhp9GRu7izgjcyE5X5l/oN4HzOppfE9v2D2qNlhLiWEqpV
+	 dhKG2ir4/ai8ge6f+Vjty8gtjo8lvDFC10nqizSIU04snKYP+uGJuVPw5/Ubj2fFIRlhf
+	 hybF+c+yxypFyXP6GUUX6VhWMel8VZfLqEzaEwSbRkvIC0lzyc7t/cqkcsq8wS05wSz7g
+	 WKBz3Z8sg4yz+hINfOfVF3vktJPtEDeINq1pZrUYfigzcaJ/nSzaAcy3MTYUG6oPmOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ14aopK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lHBg7BRr;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RR5JEOwU;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F344606A31F;
-	Thu, 31 Dec 2026 10:05:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 917D6606A683
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 10:11:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 917D6606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ14aopK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E920A1F000DA;
-	Thu, 31 Dec 2026 10:05:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798711538;
-	bh=pDzI0+lkK9aDfWhMNalmGHkx5L8qv2xNsdCN7lAYWrY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gQ14aopK4M773s4oDDobNUN9J7rQ5Z7eDkQGPGmRT9QLMzmYQZ0j77jlYNz/ZPnSd
-	 h76s0sViP+z+SN08NXcw624z7lowjBfbMEGWZ03KmtLNdjEeTw3bLtXs+3UeZBu7fA
-	 Ust3ncMe8eEp55Y5jFBIMCDhXImf5x+8a/+pDjdhVp8ANWefRjy66n1dLN8XoZb1gH
-	 mgsXHYPJjfgQ8ay/yk7kJmUN+7ivHCwkrKXRieRGHZt4uOAcd5oL0SbEV9b9CekoVN
-	 kUvWRG+UG5yc07kHQuii+JoI7eqJQy/aWF51Nk9rABCqexY8PI69H8O038RFYegUM9
-	 U5DlFFnV6G5ug==
-Message-ID: <sashiko-outbox-293850@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/7] arm64: dts: qcom: kaanapali: Add ADC support for
- Kaanapali boards
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jishnu Prakash" <jishnu.prakash@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231-gen4_adc_dt-v1-5-0e0a9903e8cd@oss.qualcomm.com>
-References: <20261231-gen4_adc_dt-v1-0-0e0a9903e8cd@oss.qualcomm.com>
- <20261231-gen4_adc_dt-v1-5-0e0a9903e8cd@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lHBg7BRr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RR5JEOwU
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV9VMaA3303067
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 10:11:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=qytoidfkvzNKvwA1KiXMk5
+	d8xmEhujF0AVU6SZaeAoc=; b=lHBg7BRrZpzVb8F3wsCHA+7lwN7c7BPyl9UOuc
+	Z0VhKWhUOtf2d2mMa/HlJF8KzuDVTIvrCht9AcVIZDs+flANULIEeyDKbYs4jyw2
+	xVJd1CZvmvtGrSrFxt5yjjSyVDrQriGtgVF4nqWc93KHXUy3dWvKPcbPRhgaGExC
+	YahUf0MdVIG5Tf2GypFOWGCWlhp3kRMd/sEO9sFsIt/yZbphI5xnzPa8gN6Wh6po
+	8v/iSN22xEi2uz47Gt52JZNyGK2xiU0OSembDmjl1qzceFbDxMt4faCKrQ5mvBzl
+	z3E7RFVoBEbhN/8zaTTzN96SH5MrKz77s3ioHoFXsntlx0MQ==
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvmawn4yn-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 10:11:17 +0000 (GMT)
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cd5fd34fee0so5143955a12.3
+        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 02:11:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798711876; x=1799316676; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qytoidfkvzNKvwA1KiXMk5d8xmEhujF0AVU6SZaeAoc=;
+        b=RR5JEOwUUetLTlprX36fUoN7IPq1MxPF0IebJocMi3/Ip7Vd3YBdDNxynsOCs7rSyu
+         kMVund0hwnmzheN87PMhrRRRg4vyveVULbtRBcBxQLOYlUWdC5j0iUU2NqdFon6HAC/A
+         iiGx7+rUQ9/mwto8jInOVYncGvRQpsz7HIELAEL630lCoagG59Z/PsmFI8rBhGrC8k7h
+         AHXmfZ/WdsZXljNdKZdydxFeXAxjKrRIn+nu53UPnKynGw427Lcgt6OtaXBkU9uFOhct
+         lJi0t6MVL/kXAZ3A8OinbYZ4TP92NV1ibHqQ9yynMDYPG8RQ5Z1ly67wC0PyZyG+tbOm
+         GbbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798711876; x=1799316676;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qytoidfkvzNKvwA1KiXMk5d8xmEhujF0AVU6SZaeAoc=;
+        b=QCI7Tj3j5sTQIQsg7IpjRVtIlL+YcEvPOC8k0lYR/r3t0RlVbc15MDIaYePcCon3UO
+         evcBIkQMCPflXPCvHjk8k88nzOxSUogvcGgXxI/5pOKX/tS7gh1Vnw8Ew0xRn/jS2LQh
+         FAox4RktF9zZF1vqI3jFoFcqL4M3vGRwY+OGRSseET+9oqeJz8N3yAQ+QiOVMetCjBOt
+         a92XX5cHsfhnSMCXWZpe3fyVX6wzduV4eZw19u62P0/xGvXDynMxGc4gx6FZysOMORNi
+         VuFPkWu8QWzJUNgKgY6hVoD/e8ucJ+S1IIF5Jpf7BbFjCvUmACrL49jccGZu5v1vX4td
+         ChsA==
+X-Forwarded-Encrypted: i=1; AL+hErH0NBrm0SjBytEFa5/l1ZSysCUvyfOWutUh73ZN9R2MsYxgKP55L5Efufey0NgdjJkxj2Hozr3+6VYZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdvLs1G5sd6iE1G0nWTAKnF+kbsBFhRkWEyKQUMHJ6T7m5dVxL
+	xTxqUV88koucEfUN5pTYkSmA3hSeLKMF0B9Kmdrj6OGzKYPyWCz+MGk/Y0tPQ9VK0kL3geELzOI
+	Y1VgxF+TBg8Uh7+E7am/DhSrIR+VpqBP9TW+04fPfM0+mxPEkupt+RNWFiKrG29CO
+X-Gm-Gg: AZFdTZcHRzwsJGOjJmaR5cHV8NmHAgjST/0CoYOMjJxz1E4q7ucdno8I7M+9RwmhxBT
+	pxKakuqe6PIZ78ZxdJ4ScCpB7pC42eJawKeMPU5t7d4d9418O/n50xn02vo5nThoEL5EO4vc5La
+	iHW9Dl8i5mVl/W3zoR1d0ExI/IODpln1u8eO/cKwwTMEmoRKtfE0Tx024Q024Im9O6rea0/Gk50
+	VIXvB6SSzOpsmR1agw2doNrinNr5j1OmUAErm8mVV/VVVBE4cxIZRB7Ahto///9IBo/7KD8Ya8z
+	EGhdwc7KMA18CahGvnlwrPuUAZPiM3EF6l8gUz41GNYvmviFpaYWo7AOK4YiUkXqOhEHbpCnwf9
+	JncpwNO3Y/XliehldJR7bd1YJKANDQp99jVVxpfaF5ovFjNR/xsZ48dYe6qQQDWnhCulI/Db8QR
+	Q/CVyrkPhT8wQ8aJue6WfF567ETwO5w3UahvIMSdU7LI58qCRjcv5hK2laHmPNo8ngO6DuFrtDq
+	5MUSoU=
+X-Received: by 2002:a05:6a20:3d1d:b0:42e:cbae:856c with SMTP id adf61e73a8af0-430dd51e47amr25164349637.32.1798711876428;
+        Thu, 31 Dec 2026 02:11:16 -0800 (PST)
+X-Received: by 2002:a05:6a20:3d1d:b0:42e:cbae:856c with SMTP id adf61e73a8af0-430dd51e47amr25164331637.32.1798711875912;
+        Thu, 31 Dec 2026 02:11:15 -0800 (PST)
+Received: from hu-pankpati-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4a0a998f2sm5416370a12.16.2026.12.31.02.11.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 02:11:15 -0800 (PST)
+From: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+Subject: [PATCH 0/2] pinctrl: qcom: Add gp_mn pin function for Seca TLMM
+Date: Thu, 31 Dec 2026 15:39:12 +0530
+Message-Id: <20261231-seca_gp_mn-v1-0-f180b71d9bf8@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,126 +116,79 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 10:05:37 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMgpNmsC/yXMQQqAIBBA0avErBNUqEVXiRC1qSbIxKkIortnt
+ XyL/y9gTIQMTXFBwoOY1pChygL8ZMOIgvps0FLXSispGL01YzRLENL2FWrpVGUd5CAmHOj8Zm3
+ 3m3c3o9/eA9z3A/V4xhNuAAAA
+X-Change-ID: 20261210-seca_gp_mn-0ad5e20b15ab
+To: Bartosz Golaszewski <brgl@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Yadu M G <yadu.mg@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
+        devicetree@vger.kernel.org,
+        Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798711872; l=858;
+ i=pankaj.patil@oss.qualcomm.com; s=20251121; h=from:subject:message-id;
+ bh=yuAT/S+VOlzvMVWNOC42pE8Pb4sd4QHJWUgRS4fsDig=;
+ b=1DmFzfpLRTgf9iaBLCSZXq0ifkZHzutJK0MJv4wyAovOWm3g9vH9tjRl0UH8VNRL2VIacgtVI
+ EVWG+SLRt2VDNQ7iMGnGQSNEtjm0ZnB4TnvNoX08/JbaGuOTytDRSry
+X-Developer-Key: i=pankaj.patil@oss.qualcomm.com; a=ed25519;
+ pk=pWpEq/tlX6TaKH1UQolvxjRD+Vdib/sEkb8bH8AL6gc=
+X-Proofpoint-GUID: Od0sfZiq_ElNRoxWYTPeU42r-mucrhO0
+X-Proofpoint-ORIG-GUID: Od0sfZiq_ElNRoxWYTPeU42r-mucrhO0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDA0MCBTYWx0ZWRfXyAqtuc1/9GrL
+ HA5yVJU0LIAlo8tezo8vEC4NWNlz9SBxxNmBBgOqJgWQNtTaDrO14AD0kt9/v2TeRHvHE/tkLuf
+ poZlgP018sAt7A5q+KRIf4EKOwnj/w0=
+X-Authority-Analysis: v=2.4 cv=I+/w19gg c=1 sm=1 tr=0 ts=6b362a45 cx=c_pps
+ a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=zYtkD4FSmprNS6VERUAA:9 a=QEXdDO2ut3YA:10
+ a=3WC7DwWrALyhR5TkjVHa:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDA0MCBTYWx0ZWRfX4ZZvG3h9E82m
+ fYERQ+W35xjhDipOt4+LlaxxzioLj/sK7RsOVRSjpBlbufHaoJzefA3PqDzLvlQGV3xGQkkTHPl
+ dyr/A1BCzEoLoQqFyZ2Q7TsrcMxtZU8WcYErM8J2sybWpsBicUBBC5ld9QgorWWhVifX+9z9ncb
+ jsj1MO9EFOy3uWU9PJFXyBkBYnuwteYr9FTCEO25bJZDZCTIPfOoEmd1Z4ZocFou4xTPwsNSOZc
+ q9zhFgpyCDGeoJN5BW2VPkaZggPCsdf9yNCQd1zvsDoON4AXYV66vV4xOnWuPB5JK/PoOmj8Yxf
+ MT9dgqiZnpRqYzEmM/vMh5wONVG5Oj3Izujpkiz7VTG6Hd8o8fWGTuGpzbcx9CV9e/BYTMVXVRi
+ ilNwREUq94yIQ1QLd3jib2SasWxPAje3/67V3ic/l0LHlrm49EqL4IVgd7gZ5GJBb4RwuM6byIx
+ h5E+fOSXb1mVq85C9KQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_03,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0 phishscore=0
+ lowpriorityscore=0 impostorscore=0 adultscore=0 priorityscore=1501
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612310040
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] arm64: dts: qcom: temp-alarm io-channels cause permanent
-  -EPROBE_DEFER
-- [Low] arm64: dts: qcom: duplicate 372 ADC/thermal lines across MTP and
-  QRD dts
-- [Low] arm64: dts: qcom: kaanapali: missing high-Z pinctrl for pmih0108
-  wls_therm
---
+The TLMM on Seca can route the GP M/N clock generator output to a GPIO
+through one of the pin's alternate mux functions. Describe the function
+so the clock output can be muxed
 
-commit 14b96e7cfa01f70e60a15f7b7c74834f1be2782e
-Author: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Add the gp_mn mux function to gpio35 and mux selector 2 of the Seca TLMM
+pinctrl driver and bindings.
 
-arm64: dts: qcom: kaanapali: Add ADC support for Kaanapali boards
+Signed-off-by: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+---
+Pankaj Patil (2):
+      dt-bindings: pinctrl: qcom: seca: add gp_mn function
+      pinctrl: qcom: seca: Add gp_mn mux function
 
-This commit adds PMK8850 ADC channel definitions, thermistor thermal zones,
-a PMIC GPIO pinctrl state, and temp-alarm io-channels properties to the
-Kaanapali MTP and QRD board devicetrees.
+ Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml | 2 +-
+ drivers/pinctrl/qcom/pinctrl-seca.c                           | 8 +++++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20261210-seca_gp_mn-0ad5e20b15ab
 
-> diff --git a/arch/arm64/boot/dts/qcom/kaanapali-mtp.dts b/arch/arm64/boot=
-/dts/qcom/kaanapali-mtp.dts
-> index c70cd39bcb75d..ce68f314db9f2 100644
-> --- a/arch/arm64/boot/dts/qcom/kaanapali-mtp.dts
-> +++ b/arch/arm64/boot/dts/qcom/kaanapali-mtp.dts
+Best regards,
+--  
+Pankaj Patil <pankaj.patil@oss.qualcomm.com>
 
-[ ... ]
-
-> @@ -1059,6 +1215,11 @@ led@3 {
->  	};
->  };
-> =20
-> +&pmh0101_temp_alarm {
-> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 1)>;
-> +	io-channel-names =3D "thermal";
-> +};
-> +
-
-[Severity: High]
-Does adding io-channels to the six PMIC temp-alarm nodes cause all of them
-to defer probe indefinitely on both Kaanapali MTP and QRD?
-
-In arch/arm64/boot/dts/qcom/pmk8850.dtsi, pmk8850_vadc uses
-compatible =3D "qcom,spmi-adc5-gen4", which has no matching driver in the
-tree (drivers/iio/adc/qcom-spmi-adc5-gen3.c only matches
-"qcom,spmi-adc5-gen3").  Before this patch, qpnp_tm_probe() in
-drivers/thermal/qcom/qcom-spmi-temp-alarm.c received -ENODEV from
-devm_iio_channel_get() and fell back to stage-only monitoring.
-
-With io-channels present, __fwnode_iio_channel_get() in
-drivers/iio/inkern.c finds no IIO device bound to pmk8850_vadc and
-unconditionally returns -EPROBE_DEFER, which qpnp_tm_probe() propagates.
-This regression prevents all six PMIC temp-alarm devices from probing,
-leaving their over-temperature IRQs and thermal zones unregistered.
-
-[ ... ]
-
-> @@ -1107,6 +1273,212 @@ sde_disp0_rst_1p8_active: sde-disp0-rst-1p8-activ=
-e-state {
->  	};
->  };
-
-[ ... ]
-
-> +&pmk8850_vadc {
-> +	pinctrl-0 =3D <&pa_2_therm_gpio3>;
-> +	pinctrl-names =3D "default";
-
-[ ... ]
-
-> +	channel@274d {
-> +		reg =3D <ADC5_GEN4_AMUX4_GPIO_100K_PU(1, 7)>;
-> +		label =3D "pmih0108_wls_therm";
-> +		qcom,ratiometric;
-> +		qcom,hw-settle-time =3D <200>;
-> +		qcom,adc-tm;
-> +	};
-
-[Severity: Low]
-Should pmk8850_vadc also reference a bias-high-impedance pinctrl state on
-pmih0108_e1_gpios for channel@274d (pmih0108_wls_therm) on both Kaanapali
-MTP and QRD?
-
-pmk8850_vadc configures pa_2_therm_gpio3 with bias-high-impedance on
-pmh0101_gpios for channel@149, but omits an equivalent pinctrl state for
-the GPIO-muxed ADC5_GEN4_AMUX4_GPIO_100K_PU(1, 7) channel on
-pmih0108_e1_gpios.  In drivers/pinctrl/qcom/pinctrl-spmi-gpio.c,
-pmic_gpio_config_set() clears PMIC_GPIO_REG_EN_CTL only when
-PIN_CONFIG_BIAS_HIGH_IMPEDANCE is applied, so omitting it leaves the pad
-unclaimed and in whatever state firmware or reset left it in, which can
-load the 100K thermistor divider and skew wls-thermal readings if the
-digital pad is enabled.
-
-> diff --git a/arch/arm64/boot/dts/qcom/kaanapali-qrd.dts b/arch/arm64/boot=
-/dts/qcom/kaanapali-qrd.dts
-> index f6b02223f4dfb..46f51a60a1c64 100644
-> --- a/arch/arm64/boot/dts/qcom/kaanapali-qrd.dts
-> +++ b/arch/arm64/boot/dts/qcom/kaanapali-qrd.dts
-
-[ ... ]
-
-> @@ -81,6 +83,152 @@ key-volume-up {
->  		};
->  	};
-> =20
-> +	thermal-zones {
-> +		xo-thermal {
-> +			thermal-sensors =3D <&pmk8850_vadc ADC5_GEN4_AMUX1_THM_100K_PU(0, 0)>;
-
-[Severity: Low]
-Could the shared ADC channels, thermal zones, pinctrl state, and temp-alarm
-overrides be factored into a common dtsi included by both kaanapali-mtp.dts
-and kaanapali-qrd.dts?
-
-Both boards already include the same eight PMIC dtsi files, and all 372
-lines added to kaanapali-qrd.dts are duplicated verbatim from
-kaanapali-mtp.dts, which makes future channel or thermal trip updates easy
-to let drift between the two boards.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-gen4_adc_d=
-t-v1-0-0e0a9903e8cd@oss.qualcomm.com?part=3D5
