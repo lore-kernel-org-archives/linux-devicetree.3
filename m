@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798707234;
-	b=28UnkTPmyo8wfHq8m4rEMbHQ99rPyTUo1BNBPDmuSI/ikefhwr6uN5sSVCJLkme4JxXq
-	 sk8pORY02hrufYTEz+vChwVDNKWgrXh9a++ry8db5brkyQmKX2Y06scxxwbnoaw68PsMt
-	 7u45edh5Beuw8M/SaMST2z/Qr+1CqaRE6OKjCNtJ/XQpVOy2EfkV4xDvNaiN3Nzj0TuyI
-	 MJcbM58zQM73Zmuy4ZsIcCQhIDxCkeaD8kYCM8PPvxotugZnLATzLdtOjJzmmcXEClpGZ
-	 C5xdw6eCi0/T3x3B5DMG4EYKaaONWnKR1BAnfPkWl4BMGCCukmLmDpD6t6nkx6V/KBQ==
+	t=1798707265;
+	b=ujaSzhebmPxhZRxEZtaITiFaaZBYRNLSqslo4Xj9eZwg+rmq5nXhltXH3LUWT/2Ckhia
+	 Li8DvQj9RWVHm0qbnTe9TjWQ8IyFO4Fpvsl0qW4QoXoy72OXDaRr/HxrPbVyvv0ejI7rl
+	 3/iwCMFaI4UiXVXX8DJgYc4P27tZ2yMHJ6YV6fbk5/Ep0887s8Wz9MyoT+ChDQM2kPx8k
+	 Mh0X6AxdAzEm6VaPCzUZuo9gGx6zIxcKuDrKpqiIhYjqKMrOZo/9YHQQo8KMskRCDotIx
+	 uCShhsKLoF74yE5M1y662ziOpSuwS946mPT7em8vtp2gziRrnf65m7vuPCSBvFSaqhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798707234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798707265;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VWlgUqpYbeMWfEeKDJv/xOM+IfjNyIESjVZMJxmXo+E=;
-	b=0rlxgS+ARxA27znA+31VwyW6yuXYcd2/Aq5Q7Fx8AhiuFTQdYH6Hkgp+r53KpAsb3N71
-	 948HarwX+enBDn3BGWWI+T3KCatpep+TiOt12NxPmWqbeuhN6K22PLqPIu2H4kg97aykG
-	 V3XCgO1nmouJCSjclG7axBwIg+VT78P+VQG8pSjkWtI16dIp/wIPHZUntcOzETrxMlBfM
-	 bRrpIRjtr5c46lDH316LvlGX5yRPmr+I4Eid2/zjejedR6VtbJzyBluRTGsD0tQThq69q
-	 itm+p7s/awUq8OaFWxlLeFHhHstb0X+A7Kbx701d+2/v7WdNsXgwA1lKdg8UJ5EJJKQ==
+	bh=VhMvxEDJ+A3fTNERWhwFrt+Go3y+HOprcBC6A+4A/30=;
+	b=vlWLomZBu+39gdVgf40/L+Mi8LWHrK/H5cRmLFYaLjKxg4NStoc3bbOEXBnGzQeT9yOH
+	 Ckw/FBpkTyPOqsqXFXdnZgk8j9/LI50LaqJr3LzHo7kmFFwOWaTQ2yuOnWD3hU+7e6KQz
+	 yflMm5765r0wFOHV8nqR4qherCIwQyD56myHoLiNXJy4oFyMvX87wJrPGDRnRWPopxyCH
+	 uX/1/rA5o6liHlJdg9Sw7L1f2s3OalcV7gBx8NwhHgc1q7V7o/CAh4z9JyD2ZjVgkGiDl
+	 PWurlMv+wl4h7btaG5OpTIQLdjMYgkxt4aFlltW+Kei98xyrxMu0g56y6rcmlpMdmcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=caftxhPR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLmHjlZv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E870606A31F
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 08:53:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFBF6606A31F
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 08:54:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=caftxhPR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC9351F000DA;
-	Thu, 31 Dec 2026 08:53:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLmHjlZv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95F641F000E7;
+	Thu, 31 Dec 2026 08:54:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798707234;
-	bh=VWlgUqpYbeMWfEeKDJv/xOM+IfjNyIESjVZMJxmXo+E=;
+	s=k20260515; t=1798707264;
+	bh=VhMvxEDJ+A3fTNERWhwFrt+Go3y+HOprcBC6A+4A/30=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=caftxhPRUECvsGSA/sJVLyqv7fzgCocmoSkBY5Gp+DttBeHPo+DYPQTnidnQ3hRh+
-	 5OfGAaHL6UdxsBiVEA6jBBCyay7SE6NGkLt1/ikVhVbtJsPhjV2EbpHZVLaDYRhOSa
-	 Se2dna7sfx2Yr/5TAfg15ax2uftzB1VnBT+19JmRH4n0AzuVcSeB8YHGmdypBtJSOl
-	 RmCvqFreNcb6khh6N2A+o7PD8BaAcg86tRYK2Toym3ilaYBxXESrPe9AYWukl4HpP7
-	 HwLaY8SDSBtO2X6e2bS/zW2DhLArwUfh9gWTb4TfX3RH6VpK5EvIQY2OEgxggNkAn/
-	 dn9fWD2LIgVcQ==
-Message-ID: <sashiko-outbox-293761@kernel.org>
+	b=CLmHjlZv41PkDVE6z0vl8uNjuwDtlABNQuSC2SWQVyLHLpF0LONDpyE36XJA4kr7j
+	 B9dSPMq4UcZcnuVZjlDqwqi9hHeF8sCdNfRwE8vqbec6cUvHwwTkAJ8kbahhzOj/OC
+	 0tllUJOfD4Dkrdud7TNthQ6S9KQwyaNlMFmBTIeILeARmvvve9WeLOjZcqTRvC+syM
+	 rDoNWjRNBj16/L+dnU51Grf9CFe9Tj9SrA2M14ZZximM9yHEOWgKC1cEx+pvAvczBD
+	 C6SfiNXJpUkDkcWXSTsFRiEVpVD7Hp6el/kHPU0NNK7tWkcgKsp/oVNlYTmHiS08pR
+	 KFFNRbXB1m5/g==
+Message-ID: <sashiko-outbox-293762@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v1 1/2] dt-bindings: soc: renesas: Describe the MFIS
- write protection lock
+Subject: Re: [RFC PATCH v1 2/2] soc: renesas: rcar-mfis: Serialize protected
+ V4H doorbells
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Duc Viet Le" <levietduc0712@gmail.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261231084155.39401-2-levietduc0712@gmail.com>
+In-Reply-To: <20261231084155.39401-3-levietduc0712@gmail.com>
 References: <20261231084155.39401-1-levietduc0712@gmail.com>
- <20261231084155.39401-2-levietduc0712@gmail.com>
+ <20261231084155.39401-3-levietduc0712@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,99 +61,125 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 08:53:53 +0000
+Date: Thu, 31 Dec 2026 08:54:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] dt-bindings: mfis: forbidding #hwlock-cells encodes driver
-  limit in DT ABI
-- [Low] dt-bindings: soc: renesas: write-protect-lock restricted only to
-  R-Car V4H
+- [High] soc: renesas: rcar-mfis: missing final retry in mfis_doorbell()
+  loop
+- [Medium] soc: renesas: rcar-mfis: TOCTOU in
+  mfis_mb_send_sync_sleepable()
+- [Low] soc: renesas: rcar-mfis: 1 ms poll floor in
+  mfis_mb_send_sync_sleepable()
 --
 
-commit c1ba9c70f92d9ce0cb01177f7c0da74d648a68fa
+commit cb12470c1c152ac786f59dbe11f36eb0d5659415
 Author: Duc Viet Le <levietduc0712@gmail.com>
 
-dt-bindings: soc: renesas: Describe the MFIS write protection lock
+soc: renesas: rcar-mfis: Serialize protected V4H doorbells
 
-This commit adds the renesas,write-protect-lock property to the Renesas
-MFIS binding to identify a hardware lock reserved for serializing
-MFISWACNTR writes on R-Car V4H, and makes #hwlock-cells mutually
-exclusive with it.
+This commit adds a protected doorbell mode for R-Car V4H MFIS channel 0
+that serializes register accesses with a shared hardware lock and uses a
+sleepable synchronous TX path.
 
-> diff --git a/Documentation/devicetree/bindings/soc/renesas/renesas,r8a780=
-00-mfis.yaml b/Documentation/devicetree/bindings/soc/renesas/renesas,r8a780=
-00-mfis.yaml
-> index 72b9fa67d1f7b..5406ab8146645 100644
-> --- a/Documentation/devicetree/bindings/soc/renesas/renesas,r8a78000-mfis=
-.yaml
-> +++ b/Documentation/devicetree/bindings/soc/renesas/renesas,r8a78000-mfis=
-.yaml
-> @@ -59,7 +59,29 @@ properties:
->        of the SoC. The second cell may specify flags as described in the =
-file
->        <dt-bindings/soc/renesas,r8a78000-mfis.h>.
-> =20
-> +  renesas,write-protect-lock:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    maximum: 63
-> +    description:
-> +      Index of the MFIS hardware lock reserved by the platform for all
-> +      writes authorized through the same MFISWACNTR register. All writers
-> +      must use this lock, including when acknowledging a doorbell.
-> +      Releasing any lock in the bank also uses MFISWACNTR, so the bank
-> +      cannot provide independent locks to other clients in this mode.
+> diff --git a/drivers/soc/renesas/rcar-mfis.c b/drivers/soc/renesas/rcar-m=
+fis.c
+> index 821032d141d1b..f8af9324ae7d8 100644
+> --- a/drivers/soc/renesas/rcar-mfis.c
+> +++ b/drivers/soc/renesas/rcar-mfis.c
+
+[ ... ]
+
+> @@ -135,12 +152,172 @@ static const struct hwspinlock_ops rcar_mfis_hwsp_=
+ops =3D {
+
+[ ... ]
+
+> +static int mfis_doorbell(struct mfis_priv *priv, struct mfis_chan_priv *=
+cp, u32 value)
+> +{
+> +	ktime_t deadline;
+> +	int ret;
 > +
->  allOf:
-> +  - if:
-> +      required:
-> +        - renesas,write-protect-lock
-> +    then:
-> +      properties:
-> +        compatible:
-> +          const: renesas,r8a779g0-mfis
+> +	guard(mutex)(&priv->writer);
+> +	deadline =3D ktime_add_ms(ktime_get(), MFIS_V4H_LOCK_TIMEOUT_MS);
+> +	do {
+> +		ret =3D mfis_try_doorbell(priv, cp->reg, value);
+> +		if (ret !=3D -EAGAIN)
+> +			break;
+> +		usleep_range(10, 20);
+> +	} while (ktime_compare(ktime_get(), deadline) < 0);
+> +
+> +	if (ret =3D=3D -EAGAIN) {
+> +		/* TX posted nothing. RX still owes the peer an ACK. */
+> +		if (value)
+> +			return -ETIMEDOUT;
+> +		ret =3D -ETIMEDOUT;
+> +	}
+> +
+> +	if (ret) {
+> +		WRITE_ONCE(priv->failed, true);
+> +		dev_err(priv->dev, "MFIS protected write failed at %#x (%d)\n",
+> +			cp->reg, ret);
+> +	}
+> +	return ret;
+> +}
+
+[Severity: High]
+Can this loop return a spurious -ETIMEDOUT after a single contention
+probe?
+
+If the first mfis_try_doorbell() hits contention and scheduling delays
+wakeup from usleep_range(10, 20) past the 2 ms deadline, the loop exits
+without retrying.  On RX, that latches priv->failed and masks the IRQ via
+disable_irq_nosync(), wedging the mailbox until reload or reboot.
+
+Checking deadline expiry before calling mfis_try_doorbell(), as
+poll_timeout_us() does, guarantees a final attempt after waking and avoids
+sleeping past the deadline.
+
+[ ... ]
+
+> +static int mfis_mb_send_sync_sleepable(struct mbox_chan *chan, void *dat=
+a)
+> +{
+
+[ ... ]
+
+> +		ret =3D read_poll_timeout(mfis_read, val,
+> +					!(val & BIT(0)) || !mfis_writer_ready(priv),
+> +					1000, MFIS_V4H_TX_TIMEOUT_US, false,
+> +					&priv->mbox_reg, cp->reg);
 
 [Severity: Low]
-Should renesas,write-protect-lock be restricted only to
-renesas,r8a779g0-mfis?
+Does passing a 1000 us sleep interval here force a 251-1000 us floor on
+nearly every TX doorbell?
 
-The next allOf block in this binding and mfis_mfd_of_match in
-drivers/soc/renesas/rcar-mfis.c treat R-Car V4M (renesas,r8a779h0-mfis)
-as identical Gen4 MFIS hardware, and R-Car V4M also has Cortex-R52
-real-time cores alongside its AP cores.
+The peer cannot acquire priv->wp_lock to clear IIR until AP releases it
+just before this poll, so the first read almost always misses.
+poll_timeout_us() then sleeps for 251-1000 us while holding priv->tx_lock,
+limiting throughput even when the peer clears IIR in tens of microseconds.
 
-All four compatibles in this schema also share the same MFISWACNTR
-write-authorization sequence and 64-lock bank in rcar-mfis.c, so pinning
-the property to renesas,r8a779g0-mfis will reject valid R-Car V4M and
-R-Car X5H descriptions during dtbs_check.
+A shorter initial interval or progressive backoff would avoid this latency
+floor.
 
-> +        "#hwlock-cells": false
-> +    else:
-> +      required:
-> +        - "#hwlock-cells"
+> +		if (!mfis_writer_ready(priv))
+> +			return -EIO;
+> +
+> +		return ret ? -ETIME : 0;
 
 [Severity: Medium]
-Should the binding forbid #hwlock-cells when renesas,write-protect-lock
-is present?
+Could mfis_mb_send_sync_sleepable() return 0 here while IIR bit 0 is still
+set?
 
-In hardware, acquiring an MFIS lock in rcar_mfis_hwsp_trylock() only
-reads MFISLCKRn without touching MFISWACNTR, and releasing another lock
-only writes 0 through MFISWACNTR while holding the write-protect lock.
-The remaining 63 locks stay usable in hardware.
+mfis_writer_ready() reads MFISWPCNTR live without latching priv->failed.
+If MFISWPCNTR bit 0 transiently reads as 1 during read_poll_timeout()
+while val & BIT(0) is still set, the poll exits with ret =3D=3D 0, and if it
+clears before this re-check, the caller gets 0 on an unacknowledged TX.
 
-Declining to expose the hwspinlock bank is a Linux driver and
-hwspinlock_ops.unlock constraint, not a hardware limit, so encoding
-"#hwlock-cells": false bakes an OS driver choice into the DT ABI.
-
-It also conflicts with arch/arm64/boot/dts/renesas/r8a779g0.dtsi, which
-sets #hwlock-cells =3D <1> on the base mfis node.  Board DTS files must
-then delete #hwlock-cells to pass dtbs_check, and DT overlays cannot
-enable renesas,write-protect-lock at all since they cannot delete it.
-
-Keeping #hwlock-cells allowed (or required as before) describes the
-hardware accurately while still letting the driver skip registering the
-hwspinlock bank in protected mode.
+Checking (!ret && (val & BIT(0))) alongside !mfis_writer_ready(priv)
+closes this window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231084155.3940=
-1-1-levietduc0712@gmail.com?part=3D1
+1-1-levietduc0712@gmail.com?part=3D2
