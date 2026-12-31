@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798704857;
-	b=S3HbPUdN7A2MgZG81cgCRmHTT7evNuSX54Lmn9YxsCVu0DDn4BE1hvNZwOa0QOX50xAa
-	 U12nhEvX+s/1/qba2C9Y1oKVfI/vho5HbrEe82W0oaZD0NYkBlo7d9ecE+r0PC//VzbHl
-	 ezhKupf8op+2nvpjI5p7VfKHUqayAHXL01DVf6AqTFdF1zzh8Ovp7gDcVswdyL1At3+qM
-	 0KtAT0GzaAShDnfjKYMnvvKCkTZS1wI6wRJYgyjsYND8d3Hj2W3Ex7HW4LVfqVstQeBd8
-	 uWm4+JfTtBMXGjJxjMkgA577fySgIdMehwMr8Bd8fsnoj6OaoO+mQraw+uiMdVeKRFg==
+	t=1798704858;
+	b=sq6bgK1o2qY2sjjF9bBDj0lnAJcAgsO3ktEil3r5hUUJO+KVYimL7stzoIh6VaQCdRn5
+	 3n/MTXN2I2vovVUCdtdWLCKVF6/H5xDhoMznj11ou5dWuLN3CeEvvFpbUAySwu9aBusMs
+	 bmpzGMs5PHHJiW7Bkt8gRVXyjmbt4P67a7ZzRMJQkbUoI85rytbxnA34Z8m8krAqkgxFd
+	 fjJfxP8/oGxjuUkqO6Hyw8xHugorXiYrkvfeNuWMNJNBCTvz2QOlMVjGC6RG5zPjnZDxx
+	 cPGP0ebEp0z3Lm7Eccf2xXD8Jix0em9vnT1pU41ifmEcgkn3Iiuy6Qc/5lQZabXNo9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798704857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798704858;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=hzz+z+IrQsqIkCSppz+GHyEqeEzRMDGbHPCkDuqYVVM=;
-	b=1ojEnV7fhf/s6GoRNbI5l/6qfieu1Ldkp31RZq9m9uZVrbt7JEjsTYQIygQxgb619XqG
-	 GGPyQv8r1kGwl79z0XTdSY348j6O5cwVD23fRvhHqOy++fNK+ENa5JS/hf8FLFs02KowS
-	 SAsVCZTNV9Xcslsi50fkAU/0hLOw2nPWsPypIjAsriLQKLCtcdr8TWpj2p+m5iLydJ6mj
-	 UHd94WJQK/uq6dSfTBC8CXsTKk9Lkvroi6VKSV6qMNu9h5CODf+72N1r/N+IU3lBBydVZ
-	 C1jKp71bJzxZ/d/p9UOkDLag2Prr2/ZIoG55NHwVmqndSvPfa0xhgazeVk6gfGiOYAQ==
+	bh=0EN9a/HE9vYH8NH8t3nklZOOyKMntHJ8TWuTghcisVs=;
+	b=wvHgZyPqQgAXXl7p9AinpS2Bxg0/UyvxzCO65u7R6Kyscz0tDgAH6sH/k98VmAAEoV2H
+	 4+gy+x0OHSgePg5uq0LcsP8iROhpRKtJKU3cjVU8p4Yt2R2FdccT4LAR/+xF+dvqU1imk
+	 D8Npp6EHTHnRKEhy7mNYDw/2Wnumnwnesq3dX23KiHtxFxzNrKc6TBRUOceG/GO0IvJcU
+	 7Wr5xYoZnXTruQS7cBzK033DFZubKcPd9gcToccfdJJ0T+YQxIEmH9JRZh68sdBbZFKKE
+	 mpKpWz7j4mAxk5ZofZPu8/YqQj2LchQkEFuoaH7cZtIFBI8g24jCeicfD6F99ziRuxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fairphone.com;
 	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=wDr1vRzb;
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=zWbiws20;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63548606A6A4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 148AD606A6B7
 	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 08:14:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63548606A6A4
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 148AD606A6B7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=wDr1vRzb
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso8512801a12.3
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=zWbiws20
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso8195051a12.1
         for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 00:14:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=fairphone.com; s=fair; t=1798704856; x=1799309656; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hzz+z+IrQsqIkCSppz+GHyEqeEzRMDGbHPCkDuqYVVM=;
-        b=wDr1vRzbD66yRCz086HNxG6+ArO59Sncp+cfbZCWaRt6zs+dB1qui/RiHgjfDCgZ8q
-         gqWeA3tmFwPXhh/dfeJ1Go0KtKqobjGI80djaahLHLlByEGgfhKkEGAN/uAaK/qNf8Em
-         FhC7AnISrg/oDBUeiKqZ8J7MVtSJCGQDpG3kxv0FtncvbC6g7rhcr3hx2LIiYuXCvhhL
-         iBqIMoAJrPzmopAnans/cnQ4Q2LEhym+36OegqQ5jwASAjrltV/LgTxpZkIRzAwBU0d/
-         xvudRlIyCq6mJkixAX2A4uGSMfx1CK3JcUdomxlSxrayhh6PA5Y9YI93PbjWBBAbavKy
-         7mWQ==
+        bh=0EN9a/HE9vYH8NH8t3nklZOOyKMntHJ8TWuTghcisVs=;
+        b=zWbiws208bUhniO2wf5+43VL+x2IrDxhIgkLE3N5qqd1SDSqIqjqyVjfA4fidkaXaN
+         zn0EfEvhJFWXAnvubf/b6/8RWwcyTut6hh4+N3S47EVetJwRsaAx4+lkqNQjDPaq9Vxb
+         zEAUthQ+8ga7xDItaTk+Qn+QThvhS+w4ES0pSFAniw+Wd6mCqvUm99FtpARIEVBs/uTC
+         pTucyOuWqkik/RCEMZ8Sb2UMFdAo7gfZi827sf3888HUOG+Vzz/ybkLi6NArWc/2Tema
+         7xiBjrQtuTKowHujbaqAmek1AbZVzTIBoa//PLoQ0loU1rrK0i0rI0TylfDQ/K4PYhaQ
+         dptA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798704856; x=1799309656;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hzz+z+IrQsqIkCSppz+GHyEqeEzRMDGbHPCkDuqYVVM=;
-        b=j27A3bFcJhttVpMjVoQUCA6Nb9tNL2joTm02krSEsJyTokeAaAaJFYlunu2mML6DZn
-         AQzu8z8aeSnBK3Fsy/F80bvwOHP0ntLTOuT7quPA/H1XOdOBgij1ZiZ/mBtXqt1mJqH4
-         J0HmnVjbNGw5OLzxLIC53jJ0gXDRJO7y/1cMV3VG5cnvrO3v3eIyoDm/wrO63MbxBV1s
-         QTsIjLAhdZw/lBonAvEv6ddKEu6qi9h+dUX59+xqoE4/6IaJCj23ZOVXnVZk+Wr857qj
-         2fCJqwUtiYpvzl+HrpqrKUIRtlFnNamNiqkCsyx3yingg/LNuIrvCfcC7FxF51uRgcD5
-         xETQ==
-X-Forwarded-Encrypted: i=1; AL+hErHH10w3SxYhjd4ir68js4TfdW8b/hGHPZyLiBTDhmr3iaSCJs/UFEkHXOXmwuOBh3Zu6kUp1IJAQSuY@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuY5Ld1cAh8VsBBcc5JscgKEfh+AUV5MRfJRmGalCjRI2DctSA
-	KPPbVtDh4NpURA2iLVHkW8TJYwirgw42/fSmIincyrcpaOyezeqorB6UTpcUfmTMACU=
-X-Gm-Gg: AZFdTZfTz0h4wPBH291JUtVoVxwoHXN1gqBDbBPp3ZrH+B8UTBDMgdmUmvkPSz4XkvR
-	KV6nm3sldrvMhyZ8hPROLHImN8FPumh+Zs+7UWRU4PP4L8tW3PpEaiI23BIbQDlT7slPeEiSclR
-	d1Rhp0v6vjc+Dt24a3Ax/yAsU+hf6Cns0+VRRYufhPWlAxykq8sg9DIY08MUvQvjzoOJh1DVEAn
-	R1mHVw4Wq70aIM1N1CLyYLw2t7m1rlAdN3A/7bcMQtB4dyWKD+Db8jutvFp4WE7iy9hP7kvL7vp
-	2XrFqOeIZs5EB1f6Fc7e7BBL6TowU41J5zZfwZhPL8njC9gJVvlwpZonEAYzVrds8pfAIT/oHIb
-	qy9azhg6cAzEaOxLh2wWiS5+FwN3oQO6mQIFe18Iqo5ugZJEOa8Qhq7N2eARWLeIacAD7l4RBF5
-	2yiFwWJKghKVfWjkKXH6M3ME2jq1w39na4jRMeHgdOa7/7ScAylHZ9oAaUdAfmckGU8g8JqsnQQ
-	ytEwteL3CVloEjacj/B+kUA/y92INZh42Ml/05ACjAC7aCzC9GCywZgw9niiTXnlTsX5M/zSBeq
-	L0TRh8qgkM1J3xn5gvPn2ShUJM1URun07HW1HF+fBvdX/AvTTau0DGIfxGFiUUjONP+SHx6TDv6
-	heTR4Xj2cxMQVrLw+e7z91x0YHQVCE4yP4IcCkN8vBNTUe98p/p2uhoAlex2Pm6Gs9yN4MFAxWi
-	dW0GC9tboOa/SUbkGL
-X-Received: by 2002:a05:6402:4513:b0:6ca:743e:f29b with SMTP id 4fb4d7f45d1cf-6d30083af83mr15501425a12.36.1798704855044;
-        Thu, 31 Dec 2026 00:14:15 -0800 (PST)
+        bh=0EN9a/HE9vYH8NH8t3nklZOOyKMntHJ8TWuTghcisVs=;
+        b=b8c7FRlKaA66hkq9VTn8Nii6ajK0//Yd4xt2idqNnzBTx7s2VWTShsNL8BDCFJUjSv
+         C3SJx4mZKfM1j2uxelAxy+CcYGEbtxWvxtByefRK9fgdYt9OfuyWCrfv8cHyPO5A5uIW
+         EvOLchUFrTp17I5mUE/1P+du3PQqsLznqk33LTWyXmNNXLB1IB+jkZQSApa0MEL24eQQ
+         sES5Uf3NXqK5Jj1KJhgDoWRh9OlfPXeGBMSwU22DrS/Joa9GM2o0zUc5tLzBqjlqjuEa
+         ux2/8Rc186cvXSKDS4XIFaF/LlqwG26ooFjcV9qG74rHwNWesMoHpTKlc7LWjACIb+Fr
+         VteQ==
+X-Forwarded-Encrypted: i=1; AL+hErGGxWbYxaTebRGwyfiSxBGGzpfyPyPsjASfXoxcpjiQnAMkFbijil8lDlPbuTpwWTJAqqkcSmj0beTL@vger.kernel.org
+X-Gm-Message-State: AB4q+uGi0rP/L4se0JwTtSlG8F2HbQmPBd9s4KzOpmQkevbMAVNSG7nV
+	GEL9dGNIPNTD8UjpVlmtzCBo1qzzxE5dc9si38RiIdmU0seUKDhcNxEMh/m6o4mdc88=
+X-Gm-Gg: AZFdTZdVSWumHQ6HJScMn/I7WsE9FfZ8IDo7wIIEkELo+ZTa4IE9+kJPh4+AQqYpty4
+	Hsey/gJON+arIXV1id4IODZ7iCp5AEYdlm0JUDzBFm2GHbzdEsMuNXqbZzHIJZqyNFaRvQd/CSo
+	ThhOTqnDgXTWtahVx2l7IVA4hs+TLsvUVQc3PMjqpfjudaRkGEzOrUbJFAffFLtbSpFZ0tVXhRF
+	FVlmNNH+ZsVEeJstWDBbuHRsjDsi2lTpqs2Fwq0IyyToBJD3Hb8nRMr8xy6bhdakx63PO4NBEj7
+	4PQC/c0F38sVM1wXn9IdiTwvRzrNI3Mrbw09gQ/NsDBGcEUR5ABcBLNYoP4loFFMcNI6MGeH6cr
+	OhxcW7yVSfUF6ukFaK5oNW7yAVDpXK7DZX8+Sok+45RWvjfHoQq7T/HkTbi3jM8/BfehUhZRDcz
+	1C/OOWtp3Z0vC1zCfm1V78f4Iw1z3TUJOzmTT0d4r6L0B6EZBMaMkr+DDptWLi/B8rUviWddNOl
+	J5PoYKn6Xk6W2l6cRjJOkPJzZwG+GbVX7Co+ri3x8wuqxJsJOPF6lDRJhgJz7hUX97SfxRNGktA
+	zIPf9Sy+SWHXSgrvY75hLmJzjznoH41YkZVgjyAluWd3yp6c370wYxL69LutoJ33vYkC+Oug0l6
+	jIkVNdasTowTnt7/CcIP8uo29iWl2jORSnM1QFcCWz/M9f0dDjCEmhtz+ibLksnjUYtu4vsA=
+X-Received: by 2002:a05:6402:1952:b0:6bc:a904:b397 with SMTP id 4fb4d7f45d1cf-6d2fce4bc05mr14898305a12.1.1798704856578;
+        Thu, 31 Dec 2026 00:14:16 -0800 (PST)
 Received: from [192.168.178.182] (2001-1c00-e691-6100-6de1-3f75-7d2d-c7a9.cable.dynamic.v6.ziggo.nl. [2001:1c00:e691:6100:6de1:3f75:7d2d:c7a9])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm7944469a12.22.2026.12.31.00.14.13
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm7944469a12.22.2026.12.31.00.14.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 00:14:14 -0800 (PST)
+        Thu, 31 Dec 2026 00:14:16 -0800 (PST)
 From: Luca Weiss <luca.weiss@fairphone.com>
-Date: Thu, 31 Dec 2026 09:14:04 +0100
-Subject: [PATCH v3 6/8] arm64: dts: qcom: sm7225-fairphone-fp4: Add
+Date: Thu, 31 Dec 2026 09:14:05 +0100
+Subject: [PATCH v3 7/8] arm64: dts: qcom: qcm6490-fairphone-fp5: Add
  Pixelworks PX8618 bridge
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -97,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-px8618-v3-6-6d62359c07c0@fairphone.com>
+Message-Id: <20261231-px8618-v3-7-6d62359c07c0@fairphone.com>
 References: <20261231-px8618-v3-0-6d62359c07c0@fairphone.com>
 In-Reply-To: <20261231-px8618-v3-0-6d62359c07c0@fairphone.com>
 To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -119,11 +118,11 @@ Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
  linux-kernel@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>, 
  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798704844; l=3933;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798704844; l=4079;
  i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
- bh=C3Kie5wWhm3m6SRQ13kLrASzwBHuBTX58cRK9dQ2bdA=;
- b=Je3GWUjHno0+fYLBKUgaaRVRNFfFI+fsnW9XwuObBAOCyvB8WbHkH0H1DQILTX8Z1xljxioAF
- 26bzL33+RdQCgkwQbdi9vD+L22qZYjXoWKytlRCrEDbNEFU+8h58A7X
+ bh=deygcbgXuGIwKu4TcnGXEg4MULjxmuBhsDvF+nEaAZc=;
+ b=zxTkgctcmka1Pu9UYhHQp3mp6mmiyIoD8I+u/1wweU5islF2bTy8V+nsdMEk/VpnGd6CgGWd/
+ nOiVbg74H25D69x94xgxIDNNlVkrdEkcvcYm2eqAres6XiH6W7U0imd
 X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
  pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 
@@ -134,23 +133,23 @@ and the display panel.
 Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
 ---
- arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts | 104 +++++++++++++++++++++-
- 1 file changed, 101 insertions(+), 3 deletions(-)
+ arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts | 103 ++++++++++++++++++++-
+ 1 file changed, 100 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts b/arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts
-index 49b67f6ab889..96312586379a 100644
---- a/arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts
-+++ b/arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts
-@@ -58,6 +58,7 @@ framebuffer0: framebuffer@a0000000 {
- 			height = <2340>;
- 			stride = <(1080 * 4)>;
- 			format = "a8r8g8b8";
+diff --git a/arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts b/arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts
+index 2758f1f57ac0..dfc6081cf0b9 100644
+--- a/arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts
++++ b/arch/arm64/boot/dts/qcom/qcm6490-fairphone-fp5.dts
+@@ -51,6 +51,7 @@ framebuffer {
+ 			clocks = <&gcc GCC_DISP_HF_AXI_CLK>;
+ 			vci-supply = <&vreg_oled_vci>;
+ 			dvdd-supply = <&vreg_oled_dvdd>;
 +			bridge-supply = <&vreg_px8618_1p8>;
  		};
  	};
  
-@@ -81,6 +82,23 @@ lcdb_dummy: regulator-lcdb-dummy {
- 		regulator-max-microvolt = <5500000>;
+@@ -180,6 +181,23 @@ vreg_oled_vci: regulator-oled-vci {
+ 		regulator-boot-on;
  	};
  
 +	vreg_px8618_1p8: regulator-px8618-1p8 {
@@ -159,7 +158,7 @@ index 49b67f6ab889..96312586379a 100644
 +		regulator-min-microvolt = <1800000>;
 +		regulator-max-microvolt = <1800000>;
 +
-+		gpio = <&tlmm 10 GPIO_ACTIVE_HIGH>;
++		gpio = <&tlmm 42 GPIO_ACTIVE_HIGH>;
 +		enable-active-high;
 +
 +		vin-supply = <&vreg_bob>;
@@ -170,14 +169,14 @@ index 49b67f6ab889..96312586379a 100644
 +		pinctrl-names = "default";
 +	};
 +
- 	vph_pwr: regulator-vph-pwr {
+ 	vreg_usb_redrive_1v8: regulator-usb-redrive-1v8 {
  		compatible = "regulator-fixed";
- 
-@@ -816,7 +834,45 @@ vreg_l7p: ldo7 {
+ 		regulator-name = "USB_REDRIVE_1V8";
+@@ -885,7 +903,44 @@ vreg_l7p: ldo7 {
  		};
  	};
  
--	/* PX8618 @ 26 */
+-	/* Pixelworks @ 26 */
 +	bridge@26 {
 +		compatible = "pixelworks,px8618";
 +		reg = <0x26>;
@@ -186,9 +185,9 @@ index 49b67f6ab889..96312586379a 100644
 +		assigned-clocks = <&pmk8350_clkdiv1 1>;
 +		assigned-clock-rates = <19200000>;
 +
-+		reset-gpios = <&tlmm 28 GPIO_ACTIVE_LOW>;
-+		wakeup-gpios = <&tlmm 49 GPIO_ACTIVE_HIGH>;
-+		ready-gpios = <&tlmm 8 GPIO_ACTIVE_HIGH>;
++		reset-gpios = <&tlmm 40 GPIO_ACTIVE_LOW>;
++		wakeup-gpios = <&tlmm 43 GPIO_ACTIVE_HIGH>;
++		ready-gpios = <&tlmm 47 GPIO_ACTIVE_HIGH>;
 +
 +		vdd-supply = <&vreg_px8618_1p8>;
 +
@@ -216,11 +215,10 @@ index 49b67f6ab889..96312586379a 100644
 +			};
 +		};
 +	};
-+
- 	/* SMB1395 PMIC @ 34 */
- 	/* awinic,aw8695 @ 5a */
- };
-@@ -848,7 +904,7 @@ panel@0 {
+ 
+ 	typec-mux@42 {
+ 		compatible = "ocs,ocp96011", "fcs,fsa4480";
+@@ -1035,7 +1090,7 @@ panel@0 {
  
  		port {
  			panel_in: endpoint {
@@ -229,7 +227,7 @@ index 49b67f6ab889..96312586379a 100644
  			};
  		};
  	};
-@@ -856,7 +912,7 @@ panel_in: endpoint {
+@@ -1043,7 +1098,7 @@ panel_in: endpoint {
  
  &mdss_dsi0_out {
  	data-lanes = <0 1 2 3>;
@@ -237,8 +235,8 @@ index 49b67f6ab889..96312586379a 100644
 +	remote-endpoint = <&px8618_bridge_in>;
  };
  
- &mdss_dsi0_phy {
-@@ -1103,6 +1159,25 @@ xo-therm@0 {
+ &mdss_dsi_phy {
+@@ -1175,6 +1230,25 @@ wide-rfc-therm@4 {
  	};
  };
  
@@ -251,48 +249,48 @@ index 49b67f6ab889..96312586379a 100644
 +
 +&pmk8350_gpios {
 +	px8618_xin_default: px8618-xin-default-state {
-+		pins = "gpio1";
-+		function = PMIC_GPIO_FUNC_FUNC1;
++		pins = "gpio3";
++		function = PMIC_GPIO_FUNC_FUNC2;
 +		power-source = <0>;
 +		drive-push-pull;
-+		bias-disable;
++		bias-pull-down;
 +		output-low;
 +		qcom,drive-strength = <PMIC_GPIO_STRENGTH_HIGH>;
 +	};
 +};
 +
- &pmk8350_pon {
- 	status = "disabled";
- };
-@@ -1231,6 +1306,29 @@ platform {
- &tlmm {
- 	gpio-reserved-ranges = <13 4>, <56 2>;
+ &pm8350c_gpios {
+ 	pm8008_reset_n_default: pm8008-reset-n-default-state {
+ 		pins = "gpio3";
+@@ -1462,6 +1536,29 @@ qup_uart7_sleep_rx: qup-uart7-sleep-rx-state {
+ 		bias-pull-up;
+ 	};
  
 +	px8618_default: px8618-default-state {
-+		ready-wakeup-pins {
-+			pins = "gpio8", "gpio49";
++		reset-pins {
++			pins = "gpio40";
++			function = "gpio";
++			drive-strength = <2>;
++			bias-disable;
++		};
++
++		wakeup-ready-pins {
++			pins = "gpio43", "gpio47";
 +			function = "gpio";
 +			drive-strength = <2>;
 +			bias-pull-down;
 +		};
-+
-+		reset-pins {
-+			pins = "gpio28";
-+			function = "gpio";
-+			drive-strength = <8>;
-+			bias-disable;
-+		};
 +	};
 +
 +	px8618_1p8_en_default: px8618-1p8-en-default-state {
-+		pins = "gpio10";
++		pins = "gpio42";
 +		function = "gpio";
 +		drive-strength = <8>;
 +		bias-disable;
 +	};
 +
- 	qup_uart1_sleep_cts: qup-uart1-sleep-cts-state {
- 		pins = "gpio61";
+ 	disp_reset_n_active: disp-reset-n-active-state {
+ 		pins = "gpio44";
  		function = "gpio";
 
 -- 
