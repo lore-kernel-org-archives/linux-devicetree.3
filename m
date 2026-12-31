@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706135;
-	b=4SAiE/IavSoD96un0HPIWhbOf/VfpLnA9UyHLIeNaJQg30L8cr1QWvYnJYBrPFR7w52Y
-	 xwvKQq2QrEuUHJpyDJEMhLfk8F8o0IP00BVuRSSppWDKSYBL4f5AJDYy0k79yCXDbOXHH
-	 Y9ayh4LE+M+RFdgXKiGBLOTectPpFBwwiw0phrEjB3WLpEQIQNPd/KrDvT9RgPhFVyPHq
-	 8L3PjwKuFl/S56MuygYeFJ+tzEKLPbB6NTJI8P8ojFndG5tgd05z55W1TOIS3qdqrxAcy
-	 ltsZ2JM1TONSiEAMHUD5lW6eYwsYR5PvM0CsYv1yGnDDfsivyWo2KN3jE+nsF4ptLcA==
+	t=1798706141;
+	b=TuFs0V01wxUgJjbzTwbfipTNgJQiV0zbBn5WcthTIpn4JPS/e7rFNaYt8M1uH0wlJCm5
+	 Oy1taeKfHwUZgWk/i51DR4kGVHo6l8rcg/nB0keFnICmH6bhkIvz4AhtgOJ91EF5nmZ1B
+	 WGl34xO8KBJM27gYMvKB79uEhpgxROhur9gpZWIwSWik9iEfC4CbsPntVru1A6gKjfL9U
+	 xNNVzox0+NpCBzLQkqFMDOW5gMMyTv+o0AOVRKZLBT/XbaH4Kja/1mI6oqUS/o6nuxPkv
+	 hIpa3D7SZvkmUogJGNbrww3xWLFDLMuPfX5GtRWdX5ak93foiQwomN4OzGtD7XTZu4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706135;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ffNC0YnCgvDTJJYI1hKi2l5lN0fhrhJIlou7XIiyuSU=;
-	b=t2bLhgG2jsyYDh3x/3O3zdy712zHsYdnx3y1m7GFSGnsL+XRtPBhKeDmpwHD/M4uPgTd
-	 znjVfqps8My+FgnaiYmfM5tlxxO2ATj0LUnzdzi+JNSem47sGn5PxxSrNibDrs/3NGUoM
-	 fZuQCAx5N5wPxXT1a/+/AUi7Q5rLyWroBEibiaTYErk+SisSZYJhBvj68YdaIubSxTD3U
-	 GQtW+DUrfBFe1ZYySM72DC18jqPONsjD0GBBn1I/ywkff3ZVgyc2xUjFMCbh1NGGG12Sa
-	 DzhEVuOmw2DvUZSyHrCzc9BeDTI+9xD1lHLJlHpW1OlW60FG+XPsWsFHJAD+P5P6utQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798706141;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=YPCSmBsVFgnkKZW2+C8oomS8P4c+dpNdM65WqKlRuIE=;
+	b=n9NaG8gOMcKcdC8BVta6hzF45FyMJDeVPXKrJ54WxNYcNlVeT6O/aDkReVvwKJHrRGWJ
+	 2+9Hhtv0/oB0k3PFTgYUOB+rtkg5JLeE/pja/D5NJxyQhgKzQE+5afslGgkkHA9wdg7T8
+	 hLpIzEmAXuqy7fg7VLI+72I5ES9UYhCW3a9yuKSi3K1U7+jRpnHh7+JhvDKrggTrlFD1p
+	 ucq/CEY9oa1p5CWCkDjAgu03CSwUPuKo3ZNGAXVvhQGbABN9JpfXz9Tyy1dwmVJSQ5kmq
+	 UJPy6ILdnnIlV6+k7A1yV9oBvA7+hMfp9Qxi97bYSSV84a2eJY9phAKaKXOgm9lQ4+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfMMvRgm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWePgVmN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEAF6606A6A2;
-	Thu, 31 Dec 2026 08:35:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9D9606A31F;
+	Thu, 31 Dec 2026 08:35:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfMMvRgm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A0431F000E7;
-	Thu, 31 Dec 2026 08:35:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWePgVmN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 749201F000DC;
+	Thu, 31 Dec 2026 08:35:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798706135;
-	bh=ffNC0YnCgvDTJJYI1hKi2l5lN0fhrhJIlou7XIiyuSU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VfMMvRgmdtka6HYZ1JzGyMD6va24KwjlXJjWlsauPbzpJ4PCJQ2m9EfOa3KjyNK9l
-	 ISMRVIQXGxVQUwR+kKo7i/DQGinPeIVqGa1GeTqFrTW/MVUgxdpa3HuQE52UQVLfke
-	 MhOL8WIqVTmw9Hg3l1Sqo4NFk3w/YlXynbwlJ2KZOSA3wUjhKUQC4NVx6iRf/RA9Zt
-	 0jgJYi5pfBecAqg+ECaO5p5kMASdzrpBbJFvsBgqEGQT8FeVYvkcmHkrCnEj+z2XCS
-	 5lEzKAop7u16s2IUslbIAyuULTS+WC8NGFpCs8kEpimGS2BFgbpl6cePrWxtocRyid
-	 3RMCi+59dctgw==
-Message-ID: <sashiko-outbox-293738@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 2/4] rtc: pcf8525: Add NXP PCF8525 RTC driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shiv Prakash Gupta" <shivprakash.gupta@nxp.com>, linux-rtc@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, "Alexandre Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261231082247.1969688-3-shivprakash.gupta@nxp.com>
-References: <20261231082247.1969688-1-shivprakash.gupta@nxp.com>
- <20261231082247.1969688-3-shivprakash.gupta@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798706141;
+	bh=YPCSmBsVFgnkKZW2+C8oomS8P4c+dpNdM65WqKlRuIE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gWePgVmN0h+N1RNwODMv4KLw5P5LnJNJ4hMLJFJFm4B1ulfyqclBbGq93Y9kZe9RN
+	 7ixGb4vIBgy5PgJjG0yGPv76mgO+XoZF7nIph9RjOuTsyTmOmNrVfR3VC1DJuuyeQV
+	 Wo3P8T2LEtg3rCb9OfANUG1jAxA3tj1UNtJr/8ZqWg9QyTP7O7nvfKA+u2e1ZQDFl/
+	 C70Ur8D1glqUlSILHZuDIQndIxHpyncCRz7YN8LvJc49+H4KmVIbYbrhiTQTpgNXQL
+	 gCTl/oV2MtS/zisun0lELZHwgSRT1wFkUdU9GdVknYDDB6h7Xj2cZmVXg5yw0CBRW/
+	 pzCcktKF0cHQQ==
+Date: Thu, 31 Dec 2026 09:35:37 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Karthik S <karthik.s@oss.qualcomm.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>, 
+	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-arm-msm@vger.kernel.org, 
+	linux-sound@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v1 1/2] PENDING: dt-bindings: sound: qcom,sm8250: add
+ Talos Lyra EVK sound card
+Message-ID: <20261231-zealous-zippy-coucal-e4f20f@quoll>
+References: <20261230064553.2583087-1-karthik.s@oss.qualcomm.com>
+ <20261230064553.2583087-2-karthik.s@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,79 +61,19 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 08:35:35 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261230064553.2583087-2-karthik.s@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] rtc: pcf8525: pcf8525_set_time() restarts already-stopped
-  clock on error
---
+On Wed, Dec 30, 2026 at 12:15:52PM +0530, Karthik S wrote:
+> Add compatible string for the Talos Lyra EVK sound card to the
+> qcom,sm8250 sound card bindings.
 
-commit 30f17cce841d4388df25406e090a8e0f5984b62a
-Author: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+v1 and pending? What's this in such case:
+https://lore.kernel.org/linux-devicetree/20261117110848.465407-1-karthik.s@oss.qualcomm.com/
+? And that one was sent two or three times already, so I am asking: how
+many times this is going to be sent?
 
-rtc: pcf8525: Add NXP PCF8525 RTC driver
+Best regards,
+Krzysztof
 
-This commit adds a driver for the NXP PCF8525 I2C RTC with calendar,
-alarm, backup power switchover, aging offset, and timestamp capture
-support, and exports rtc_time64_add_offset() from the RTC core.
-
-> diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
-> new file mode 100644
-> index 0000000000000..1123a13f40ff8
-> --- /dev/null
-> +++ b/drivers/rtc/rtc-pcf8525.c
-
-[ ... ]
-
-> +static int pcf8525_set_time(struct device *dev, struct rtc_time *tm)
-> +{
-
-[ ... ]
-
-> +	ret =3D regmap_set_bits(pcf8525->regmap, PCF8525_REG_CTRL1,
-> +			      PCF8525_CTRL1_STOP);
-> +	if (ret) {
-> +		pcf8525_restart_clock(dev, pcf8525);
-> +		return ret;
-> +	}
-> +
-> +	ret =3D regmap_write(pcf8525->regmap, PCF8525_REG_RESET,
-> +			   PCF8525_RESET_CPR_CMD);
-> +	if (!ret) {
-> +		buf[0] =3D 0;
-> +		buf[1] =3D bin2bcd(tm->tm_sec);
-> +		buf[2] =3D bin2bcd(tm->tm_min);
-> +		buf[3] =3D bin2bcd(tm->tm_hour);
-> +		buf[4] =3D bin2bcd(tm->tm_mday);
-> +		buf[5] =3D normalized.tm_wday;
-> +		buf[6] =3D bin2bcd(tm->tm_mon + 1);
-> +		buf[7] =3D bin2bcd(tm->tm_year - 100);
-> +
-> +		ret =3D regmap_bulk_write(pcf8525->regmap, PCF8525_REG_100THS,
-> +					buf, sizeof(buf));
-> +		pcf8525->calendar_uncertain =3D ret !=3D 0;
-> +	}
-> +
-> +	ret2 =3D pcf8525_restart_clock(dev, pcf8525);
-
-[Severity: Medium]
-Can pcf8525_set_time() clear a pre-existing PCF8525_CTRL1_STOP bit on
-error and resume a stale clock?
-
-If the RTC enters pcf8525_set_time() already stopped with OSF clear
-(e.g. after a prior write whose restart failed) and the STOP or CPR
-write fails, pcf8525_restart_clock() still clears PCF8525_CTRL1_STOP
-without updating the calendar.
-
-Because pcf8525_read_calendar() relies on PCF8525_CTRL1_STOP to set
-RTC_VL_DATA_INVALID when OSF and calendar_uncertain are clear, later
-pcf8525_read_time() calls will accept the stale time as valid instead
-of returning -EINVAL.
-
-Reading PCF8525_REG_CTRL1 first and only restarting the clock when the
-calendar write succeeded or STOP was originally clear would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231082247.1969=
-688-1-shivprakash.gupta@nxp.com?part=3D2
