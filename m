@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739942;
-	b=RVhiGNPEDi4rk3zhd64nTn5ZpKIiGanI6ECuvZVNYu8XiEzkw16Z5qEJrie5dKsoBZPt
-	 tslIOTxUY4EyOU3QOO+drGFNHhhb0XRqxWwmiz6V9NxMCG3iVak1OlrWCl772txshXbnb
-	 FlZ0R2fPlw5uRYCF+DzJUmD3JGLhCz/fR1ZAdDjqRBB5cO4AkiXyXGVo6v7at8BgIJaC7
-	 Krln4q8Lj+U3GibwgurGv15S8w8zjugpoPCcmWpS3kDTiVxWaGl1SPNGDXmGMKwuVLWOc
-	 ukfMJFeFnx+RWDvPF7R84SrH7ulmSHPpcqLkcDoycwhZhe+esGcqlKLGNApyrfuHaog==
+	t=1798740041;
+	b=kNxYR3+k8eYkMfaMKqMjPum2/jyD3AZNsBu7DJwrhbPHFvyubefpm9EThARhzdVo59KC
+	 ASj+KnQIOpazwsoOapwWlNhZNV2/efjuPfSI3bp+9ioo5jSGLDtDgkYOjU3F30hAIBQqX
+	 nhZGGZ/f1Tmj5GYDYKbZczGln+dgrKfMyMLBLB/ufmCGSXh9EVT5jgwyA3Dni/Wx9/VsZ
+	 8zGlLlVhrgMkZQtJJY5grdIeuQhL8/wmbJYBxBR5nqnr82GW0LiOLpuYRHWHkiN9wtNaf
+	 KWcaJealkHNQrAhsGaOiHSLoa5KEJlA4AHnYIRyXtalcTYbs+tRmTLLwitYOoV0y1aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739942;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7vbASZyaYPwfmnCJiRcIWtjfpoPFaiSzB2UDCe5bve8=;
-	b=hG5DH/mLD9NO2sy0F5SvmmNMfknRCK2bLaRx3vS83/FLt0qKDnoS+qYRZ+unoT30hZpI
-	 1klgsSIFRjwEScfjo3goXX4TPqj75GPxeYC0pBENy/R5xlDeHuF1He6WG+BtB+fR3DU+C
-	 eeimYrwEA2pJUC9K3YQJFlk1FXqEP8FkAdiCKy6MuzJwwx34iHJARvBpy0dUQ4Ds9igba
-	 y3JW6rbWU4JXdRJIn3zcj3EihTb9ked+fVBlwqs0BP9Gp0pYtv1g9mzWPWVMqzp+8Di9T
-	 LxxOJanWykrNMntMEjqfAZ89oida8vzIvn477WlAp8LsKQEPqRHAR2ttfBfKTPfOasA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798740041;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=FIOpidkWLUP0mA9A8rhnwnfbAkYS/l2NzgtU5xyEG1M=;
+	b=PAz3dOk8jCMravzr0NYZwemycmFVN241WIgiwu76BI2QSqeZgigp6sxZvD8Z6gYKMfKE
+	 VYmqUOuagyYx1jqlnguQTBbD2o7SnZkD0WMxNwqymbYrKHMzc7dmUN75P3va2ayXxPEam
+	 M2D3S+d/oVgk7dD781Ex4OE4mZdZSLnh15XRO+tAHtCbf4jIIsaeRIkH2zDHfw6aJ4I3f
+	 sXvxcI0Wc7S5j0eWlTXApSo77PmqO7Pfg+RBWi0nu7o7D2BboFlT8Ub7dlebO2Z7uDQZX
+	 xHmmbzZw61YxvSU4RVc3yK75k/ZkDfz0XFaNjoIG7UXeynFMQpoFVX60iDpIcOUOpaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QVH/SEkt";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WpIFnk8X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13746606A31F;
-	Thu, 31 Dec 2026 17:59:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF90606A31F
+	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 18:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVH/SEkt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E6921F000C4;
-	Thu, 31 Dec 2026 17:58:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WpIFnk8X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DB8B1F000C4;
+	Thu, 31 Dec 2026 18:00:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798739941;
-	bh=7vbASZyaYPwfmnCJiRcIWtjfpoPFaiSzB2UDCe5bve8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=QVH/SEkt91nH8BW6+2ubzSuvKzXadatGwGVNuEvofDsW7V/NR23zn0s+M7EpFco18
-	 nOgPCILGMD10+KdJbQw4K45ejVBAzDKyDUY3qjTid/B3kAl9gvucG2K2y73phP2irI
-	 JJ8bQrRJZ+hT8sqHNMojerIT6KZ51v/rNi52H7abmL4tEeB0SETSb7wqukbBvTZIC1
-	 3eDsoA/UFKp57p+uZi63T/GDtiA6hfzyCR+nr2T56zxWSJevcNz6IWskwR/tgXD06K
-	 pQfOzGPGgPatCrNxdhYrJHF5mywveAX4F4IZLqBe1xNsdYuzWj544DWqScVa15tmgK
-	 NF9F1/omFWStw==
-Date: Thu, 31 Dec 2026 17:58:51 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Marcelo Schmitt <marcelo.schmitt@analog.com>
-Cc: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux@analog.com>,
- <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
- <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>
-Subject: Re: [PATCH v4 1/5] iio: backend: Add calibration source interface
-Message-ID: <20261231175851.587f50c2@jic23-hlaptop>
-In-Reply-To: <c4c04ecb7ff46754a5265b0f74dc2b72ac363cd3.1798572990.git.marcelo.schmitt@analog.com>
-References: <cover.1798572990.git.marcelo.schmitt@analog.com>
-	<c4c04ecb7ff46754a5265b0f74dc2b72ac363cd3.1798572990.git.marcelo.schmitt@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798740041;
+	bh=FIOpidkWLUP0mA9A8rhnwnfbAkYS/l2NzgtU5xyEG1M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WpIFnk8X2rjWR/1dbPKWNEVzntmiK7QrYYuN92v7sASyPHlWS/T2zSi9aGyBf7Td6
+	 +z+I++YD88Sm7A+2p3bXQVeeO062eDr9rCfpFw7tkOL2Ft2hYsAXoPjlll2aF6Pozi
+	 FsCYA2QiemgCigoCrpKJ913UTNlzvn3LbLsuZAgF4n/ui6kOiCxhzxN96LmIP/z6Fg
+	 Mb5MHvVAvfHfuWX2gd8FvnHYe5DBjly239sLuSULqyiQNgbaQoGHgdCYpO7AvaLhWN
+	 dyrDqbJDMd3ddbvCKRWFUQQO5qyOCuDMpdlnuz+/ln3TBWSfNc6BBcrz5vCh6jeS7z
+	 7b3Pr2hjMC9UQ==
+Message-ID: <sashiko-outbox-294149@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/5] mmc: sdhci-of-at91: add LAN969x support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Robert Marko" <robert.marko@sartura.hr>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261231174601.1011498-4-robert.marko@sartura.hr>
+References: <20261231174601.1011498-1-robert.marko@sartura.hr>
+ <20261231174601.1011498-4-robert.marko@sartura.hr>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,148 +60,59 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Thu, 31 Dec 2026 18:00:40 +0000
 
-On Tue, 29 Dec 2026 16:43:20 -0300
-Marcelo Schmitt <marcelo.schmitt@analog.com> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mmc: sdhci-of-at91: unbind and probe error still gate LAN969x
+  gck
+--
 
-> Some ADC front-ends group and send data from a single channel over a
-> configurable number of LVDS serial lanes and may also need to perform a
-> data frame calibration before capture can start. During a channel interface
-> calibration, the front-end device driver usually requests the channel
-> status multiple times to find out the optimal calibration point.
-> 
-> However, the backend channel status interface doesn't provide which
-> specific serial lane or data frame flagged errors when they occur. The lack
-> of error source information prevents proper calibration of channels
-> comprised of multiple serial lanes.
-> 
-> Instead, the backend may have a separate error source mask configuration to
-> restrict which digital interface source will have its errors reported
-> through iio_backend_chan_status(). With that, each serial lane can be
-> calibrated independently, enabling multiple lane LVDS channels to be
-> properly calibrated and supported.
-> 
-> Add a backend operation for selecting the calibration source (data lane or
-> data frame) so that device drivers can perform the calibration of both the
-> data frame and data lanes. Backends are expected to report every error
-> source when IIO_BACKEND_CALIB_SOURCE_NONE is selected.
-> 
-> Signed-off-by: Marcelo Schmitt <marcelo.schmitt@analog.com>
+commit d28812745cee3a2389ad261ac8891adf91bad987
+Author: Robert Marko <robert.marko@sartura.hr>
 
-Like normal for backend stuff I want some review from those more familiar
-with it that I am!  Nuno for example.
+mmc: sdhci-of-at91: add LAN969x support
 
-Some sashiko feedback below and some stuff on ordering of the binding to deal
-with as well.  Lots on the final patch that I haven't looked into.
+This commit adds LAN969x SoC data and a DT match entry to the AT91 SDHCI
+driver, using the SAM9X60 clock layout while keeping clocks enabled across
+runtime suspend.
 
-Jonathan
-
-
-> ---
-> No changes in v4.
-> 
->  drivers/iio/industrialio-backend.c | 28 ++++++++++++++++++++++++++++
->  include/linux/iio/backend.h        | 22 ++++++++++++++++++++++
->  2 files changed, 50 insertions(+)
-> 
-> diff --git a/drivers/iio/industrialio-backend.c b/drivers/iio/industrialio-backend.c
-> index 7cc227818618..aaf11cceb145 100644
-> --- a/drivers/iio/industrialio-backend.c
-> +++ b/drivers/iio/industrialio-backend.c
-> @@ -869,6 +869,34 @@ int iio_backend_interface_data_align(struct iio_backend *back, u32 timeout_us)
->  }
->  EXPORT_SYMBOL_NS_GPL(iio_backend_interface_data_align, "IIO_BACKEND");
->  
-> +/**
-> + * iio_backend_calibration_source_set - Select the monitored error source.
-> + * @back: Backend device
-> + * @source: Error source to monitor.
-> + * @lane: Data lane to monitor. Only meaningful for when
-> + *	  @source == IIO_BACKEND_CALIB_SOURCE_DATA_LANE.
-> + *
-> + * Some ADC front-ends group and send data from a single channel over a
-> + * configurable number of LVDS serial lanes and may also need to perform a data
-> + * frame calibration before capture can start. However, the backend channel
-> + * status interface doesn't provide which specific serial lane or data frame has
-> + * flagged errors when they occur. Instead, the backend may have an error mask
-> + * setting to restrict which digital interface source may have errors reported
-> + * through iio_backend_chan_status(). This is useful for channels that are made
-> + * out of multiple physical data lanes so that each data lane can be calibrated
-> + * individually.
-> + *
-> + * RETURNS:
-> + * 0 on success, negative error number on failure.
-> + */
-> +int iio_backend_calibration_source_set(struct iio_backend *back,
-> +				       enum iio_backend_calib_source source,
-> +				       unsigned int lane)
-> +{
-> +	return iio_backend_op_call(back, calibration_source_set, source, lane);
-> +}
-> +EXPORT_SYMBOL_NS_GPL(iio_backend_calibration_source_set, "IIO_BACKEND");
-> +
->  /**
->   * iio_backend_num_lanes_set - Number of lanes enabled.
->   * @back: Backend device
-> diff --git a/include/linux/iio/backend.h b/include/linux/iio/backend.h
-> index 93d5f2073cc3..5a59bc1025da 100644
-> --- a/include/linux/iio/backend.h
-> +++ b/include/linux/iio/backend.h
-> @@ -76,6 +76,20 @@ enum iio_backend_interface_type {
->  	IIO_BACKEND_INTERFACE_MAX
+> diff --git a/drivers/mmc/host/sdhci-of-at91.c b/drivers/mmc/host/sdhci-of=
+-at91.c
+> index c0e73deed3d96..f7cb10edc616e 100644
+> --- a/drivers/mmc/host/sdhci-of-at91.c
+> +++ b/drivers/mmc/host/sdhci-of-at91.c
+> @@ -160,9 +160,22 @@ static const struct sdhci_at91_soc_data soc_data_sam=
+9x60 =3D {
+>  	.pm_runtime_disable_clks =3D true,
 >  };
->  
-> +/**
-> + * enum iio_backend_calib_source - Digital interface error source
-> + * @IIO_BACKEND_CALIB_SOURCE_NONE: Report every error source.
-> + * @IIO_BACKEND_CALIB_SOURCE_DATA_LANE: Report errors of a single data lane.
-> + * @IIO_BACKEND_CALIB_SOURCE_FRAME: Report errors of the frame signal.
-> + * @IIO_BACKEND_CALIB_SOURCE_MAX: Number of error sources.
-> + */
-> +enum iio_backend_calib_source {
-> +	IIO_BACKEND_CALIB_SOURCE_NONE,
-> +	IIO_BACKEND_CALIB_SOURCE_DATA_LANE,
-> +	IIO_BACKEND_CALIB_SOURCE_FRAME,
-> +	IIO_BACKEND_CALIB_SOURCE_MAX
+> =20
+> +static const struct sdhci_at91_soc_data soc_data_lan969x =3D {
+> +	.pdata =3D &sdhci_sama5d2_pdata,
+> +	.baseclk_is_generated_internally =3D true,
+> +	/*
+> +	 * Gating the clocks can prevent subsequent software resets,
+> +	 * similar to the SAMA7G5 "GCLK cannot be stopped" erratum
+> +	 * (DS80001016).
+> +	 */
+> +	.pm_runtime_disable_clks =3D false,
 
-Sashiko calls out that you aren't using this MAX value and perhaps should be.
-Either use it or drop it ;)
-https://sashiko.dev/#/patchset/cover.1798572990.git.marcelo.schmitt%40analog.com
+[Severity: Medium]
+As reported by Adrian Hunter on v2 [1], does keeping clocks enabled only
+during runtime suspend still leave driver unbind/rebind and deferred probe
+broken on LAN969x?
 
-> +};
-> +
->  enum iio_backend_filter_type {
->  	IIO_BACKEND_FILTER_TYPE_DISABLED,
->  	IIO_BACKEND_FILTER_TYPE_SINC1,
-> @@ -132,6 +146,8 @@ enum iio_backend_capabilities {
->   * @debugfs_reg_access: Read or write register value of backend.
->   * @filter_type_set: Set filter type.
->   * @interface_data_align: Perform the data alignment process.
-> + * @calibration_source_set: Select the error source monitored during
-> + *			    interface calibration.
->   * @num_lanes_set: Set the number of lanes enabled.
->   * @crc_enable: Enable direction-specific CRC handling.
->   * @crc_disable: Disable direction-specific CRC handling.
-> @@ -190,6 +206,9 @@ struct iio_backend_ops {
->  	int (*filter_type_set)(struct iio_backend *back,
->  			       enum iio_backend_filter_type type);
->  	int (*interface_data_align)(struct iio_backend *back, u32 timeout_us);
-> +	int (*calibration_source_set)(struct iio_backend *back,
-> +				      enum iio_backend_calib_source source,
-> +				      unsigned int lane);
->  	int (*num_lanes_set)(struct iio_backend *back, unsigned int num_lanes);
->  	int (*crc_enable)(struct iio_backend *back);
->  	int (*crc_disable)(struct iio_backend *back);
-> @@ -240,6 +259,9 @@ int devm_iio_backend_request_buffer(struct device *dev,
->  int iio_backend_filter_type_set(struct iio_backend *back,
->  				enum iio_backend_filter_type type);
->  int iio_backend_interface_data_align(struct iio_backend *back, u32 timeout_us);
-> +int iio_backend_calibration_source_set(struct iio_backend *back,
-> +				       enum iio_backend_calib_source source,
-> +				       unsigned int lane);
->  int iio_backend_num_lanes_set(struct iio_backend *back, unsigned int num_lanes);
->  int iio_backend_crc_enable(struct iio_backend *back);
->  int iio_backend_crc_disable(struct iio_backend *back);
+pm_runtime_disable_clks is only checked in the runtime PM callbacks.
+sdhci_at91_remove() and the clocks_disable_unprepare error path in
+sdhci_at91_probe() (e.g. if mmc_of_parse() returns -EPROBE_DEFER) still
+unconditionally call clk_disable_unprepare() on gck.
 
+Because the LAN969x SDMMC generic clocks in drivers/clk/clk-lan966x.c are
+not marked CLK_IS_CRITICAL, that stops gck in hardware, so a later rebind
+or reprobe hits the same reset failure until SoC reset.
+
+[1] https://lore.kernel.org/r/2d7a6e8b-029a-4b9e-b7d4-8b7e96ea6aa0@intel.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231174601.1011=
+498-1-robert.marko@sartura.hr?part=3D3
