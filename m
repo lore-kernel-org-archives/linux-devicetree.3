@@ -1,85 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798708142;
-	b=helfJprKoJ3BA9RByzE+A+hnA9JxwvicPMvsTmgZigNcncJOncSBdifneL6X0gmmV4wy
-	 hhprw+xz1O1R2k0d8Zw/KhuOfVGEjgGaTvwo+2KL+tDn4qi2/59YN1EiJrQML9SiFkzIw
-	 8UdhOX7n0WVHNYbPM1UzVJD61yfJT/I6F4qwfLR/iKzHnVxYCMpxjVPlHxJGa9BFaAjdB
-	 4WDeqSInmFT/WJ1hqvvc3rXxUWpTtqwXdxM21LblNyeeu3JhSe3UFIMTnbyXVsdGBIfUV
-	 EvvFdooDP8+t585g5sL+g82ts9bLaDX3mNDPatzK2+ik/35eNIYZUhIJ/OO+VJFR0Tw==
+	t=1798708267;
+	b=x5plLECWUpjK3BCk+gUxlTSl9brOyd0ntWEW4UsnXwe2+r1St6IkjfXZe/rd3AnGqSEJ
+	 dhSxT+XxSVHeRqi5sPSDMbuDqGXZPHPrP0wPTXbgkLHZcXQ6r/n1D3ossGHcqN9L2yeSR
+	 SC8lmSgOueFS7iGJVvBRXOF//aRTUR/LZdj1neAQJHrabBhTOES9pFTUBokIUXrPOrbAW
+	 pu11uFtR1BbdCZAX5bpKpjmQPurIIjkGhYyfYwdekyylzobJ3jRidC2Fi5P/CfEd1Hr7H
+	 mt0OjFTWuR0IszuHI3LVXUVe+zKPpNIqQqndNcpbytGbCe1rcsjoJpqiv7imOjPl+1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798708142;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lXHhst9US8D+UNfZ6+oni3r/YeofzCJk5CUzpI/YrsA=;
-	b=Xd7+2HCIcbHbpJ/gsK4IMAQp47ows9aeYVaDTcddovi0pl79nyZPqo+UpzswkKc1BDiD
-	 uZ5HSUZWgoaaxF2dH6CWmH9m2aPNr0SvITsDuTUVY2aeEygJ+CVMW1/LmKBnLmy7WbQkK
-	 lrXQzjOh/eZaebi6KWa+UN3CQD3TGYUV9exlFNG5AbeDlDNuIyQPzXJpXXB6TOGFc0Gqd
-	 y+8wxc271QN0WV1xt4iA04rGxOEXrPnPg8rsKF1Kb6BnMOgxUVlt47XvrioClluw+WrY1
-	 2RUfdvPHE89AFNdhXOIz81p1M4VO7AZ2U7YZwpcl9sj5R+jKxYWEkPwtdVm76HbuW1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708267;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=dq0ZYoM7U+G4cOFpcgJO5CyrXjZzvekjYze9uda/nUw=;
+	b=NzmQcWjjUHhV8yMN4GCtdUXWhWyQREiRb1OL7hGm5vychJ4ot/M/ILWpcEl/1at2UWBu
+	 noTeGVQQsHVykrU2h2rYZAHwBQxj5ImUgJnfwtW9GsyM43MGn3rKBlfESFGEnG/hWqJlq
+	 oDrwocWmjJtJQZ/46hB/C+ZBSmSSGTVhVWT+BxFpAw6idLtU92fLk24uL0cWeLd1NR3Uo
+	 Q7whSwhVXASAmxC9KXSfiW+5henGQ3WAHsjDt6UY3QFoM5W8NWEHR3+lQAFxbXQ/JuUb9
+	 iI4MXW3+SxEaORhZLfactKUbwwXiMAvrTzHZwr8AzmJpczPl6GP5HDvRXI+atZqUnUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fvX4Vaia;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.75
+Received: from out28-75.mail.aliyun.com (out28-75.mail.aliyun.com [115.124.28.75])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3133606A31F;
-	Thu, 31 Dec 2026 09:09:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3133606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fvX4Vaia
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798708142; x=1830244142;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=lXHhst9US8D+UNfZ6+oni3r/YeofzCJk5CUzpI/YrsA=;
-  b=fvX4VaiaR6qTYdOIO84fGDnb6cA82sbjVJR/EY4sPTHLmK8FcZmVrRi8
-   oS5OAKaHNNhUNATkGmffujYk6Mhpg7g9S634xHHbz2j2RsPeO+ekiL5kH
-   F3BdGZZGXk27XfCgH8K+ZmrBK0ju7n5Zyxj10Vjw4LWfUoSAVuxq0Cw9d
-   2NwxF7H8qa8irLkeZlIkP2brimzQgEOclIZAw7TH5cDm2KeuHm/ZHwIPW
-   JFWSBvcZ0bqwliZbYWaKzJeihCSLEfYSN6othu1zzI+wev+VYtuHPhegy
-   0dn0sMePh8ngHrtS251WRwlvXX28Or2f2R9aKcYWR6Rs3XS8oW8XfGLmc
-   Q==;
-X-CSE-ConnectionGUID: VJ36snaoQliBgR0gMCz+xA==
-X-CSE-MsgGUID: S0APXo65SxSY1bWtNoHUlA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7618498"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7618498"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 01:09:02 -0800
-X-CSE-ConnectionGUID: 05z+vOVgS6CDqVeOCfjm3A==
-X-CSE-MsgGUID: wVCHVuh/RGKOAzGPQtJizw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="18044493"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa001.fm.intel.com with ESMTP; 31 Dec 2026 01:08:58 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjC9Y-000000000Mx-1TAt;
-	Thu, 31 Dec 2026 09:08:56 +0000
-Date: Thu, 31 Dec 2026 10:08:09 +0100
-From: kernel test robot <lkp@intel.com>
-To: Karthik S <karthik.s@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED77606A686;
+	Thu, 31 Dec 2026 09:11:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ED77606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06712908|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.306198-0.00148837-0.692313;FP=16767309023564881650|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kaHQPTY_1798708250;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kaHQPTY_1798708250 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 31 Dec 2026 17:10:56 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	linux@armlinux.org.uk,
+	Frank.Sae@motor-comm.com,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin
- controller driver
-Message-ID: <20261231100040.vh7os4vb-lkp@intel.com>
-References: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
+Cc: ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com
+Subject: [RFC net-next  0/4] net: phy: Add driver for Motorcomm Quad 2.5GbE phy
+Date: Thu, 31 Dec 2026 17:10:46 +0800
+Message-Id: <20261231091050.539312-1-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,172 +65,217 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Karthik,
+This patchset mainly implements the phy8824 driver. The phy8824 is
+an Ethernet PHY that provides one 10G SerDes output to four 2.5G ports.
+The driver mainly covers two application scenarios:
+ 1. external PHY8824
+ 2. PHY8824 embedded in a switch.
+The patchset mainly consists of three parts:
+ 1. the DTS for the phy8824
+ 2. a generic template testmode configuration api.
+ 3. the phy8824 functional functions.
 
-kernel test robot noticed the following build warnings:
+changes in v32
+1) Fix the issue where read_poll_timeout holds the bus continuously,
+   blocking reads/writes from other devices
+2) Fix the error/exception branch handling logic for power down/up.
 
-[auto build test WARNING on next-20261229]
-[also build test WARNING on linus/master]
-[cannot apply to brgl/gpio/for-next v7.4 v7.4-rc7 v7.4-rc6 v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+changes in v31
+1) Modify the check range of the reg property in the DTS.
+2) Remove the reserved DUAL_TONE definition.
+3) Modify parameter check logic to require dual_tone for
+   TESTMODE4 only.
+4) Update the kernel-doc comments for the yt8824_soft_reset().
+5) Add helper phy_package_get_base_addr() in phylib.h.
+6) Use phy_package_get_base_addr() to identify the index of the UTPs.
+7) Fix YT8824 sibling port probe returning 1 by normalizing
+   the positive package_validated value back to 0.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Karthik-S/dt-bindings-pinctrl-qcom-add-QCS615-LPASS-LPI-pin-controller/20261230-121719
-base:   next-20261229
-patch link:    https://lore.kernel.org/r/20261230064720.2583405-3-karthik.s%40oss.qualcomm.com
-patch subject: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
-config: loongarch-allyesconfig (https://download.01.org/0day-ci/archive/20261231/20261231100040.vh7os4vb-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231100040.vh7os4vb-lkp@intel.com/reproduce)
+changes in v30
+1) Modify the dts reg validity check in patch1.
+2) Add pma testmode4 dual selection in patch2.
+3) Move the share register to the yt8824_config_utp_top_ext_init_paged
+   interface to avoid repeated configuration in patch3.
+4) Modify the code comments to keep them consistent with the code.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231100040.vh7os4vb-lkp@intel.com/
+changes in v29
+1) Add allOf/if-then constraints to the binding so reg is validated against
+   motorcomm,package-mode, instead of only being described in prose.
+2) Optimize the commit message for patch1.
+3) Remove GENMASK() in uapi/linux/mdio.h and replace it with plain hex.
+4) Rename genphy_c45_template_testmode() to genphy_c45_pma_test_mode().
+5) Modify the PHY8824 register layout.
+6) Add utp_shared_initialized to track whether the UTP shared register
+   initialization has completed.
+7) Add package_validated to indicate whether package initialization has
+   actually completed.
 
-All warnings (new ones prefixed by >>):
+changes in v28:
+1) Rebase.
 
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:31:12: warning: unused variable 'gpio8_pins' [-Wunused-variable]
-      31 | static int gpio8_pins[] = { 8 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:32:12: warning: unused variable 'gpio9_pins' [-Wunused-variable]
-      32 | static int gpio9_pins[] = { 9 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:33:12: warning: unused variable 'gpio10_pins' [-Wunused-variable]
-      33 | static int gpio10_pins[] = { 10 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:34:12: warning: unused variable 'gpio11_pins' [-Wunused-variable]
-      34 | static int gpio11_pins[] = { 11 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:35:12: warning: unused variable 'gpio19_pins' [-Wunused-variable]
-      35 | static int gpio19_pins[] = { 19 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:36:12: warning: unused variable 'gpio26_pins' [-Wunused-variable]
-      36 | static int gpio26_pins[] = { 26 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:37:12: warning: unused variable 'gpio27_pins' [-Wunused-variable]
-      37 | static int gpio27_pins[] = { 27 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:38:12: warning: unused variable 'gpio28_pins' [-Wunused-variable]
-      38 | static int gpio28_pins[] = { 28 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:39:12: warning: unused variable 'gpio29_pins' [-Wunused-variable]
-      39 | static int gpio29_pins[] = { 29 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:40:12: warning: unused variable 'gpio0_pins' [-Wunused-variable]
-      40 | static int gpio0_pins[] = { 0 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:41:12: warning: unused variable 'gpio1_pins' [-Wunused-variable]
-      41 | static int gpio1_pins[] = { 1 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:42:12: warning: unused variable 'gpio2_pins' [-Wunused-variable]
-      42 | static int gpio2_pins[] = { 2 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:43:12: warning: unused variable 'gpio3_pins' [-Wunused-variable]
-      43 | static int gpio3_pins[] = { 3 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:44:12: warning: unused variable 'gpio4_pins' [-Wunused-variable]
-      44 | static int gpio4_pins[] = { 4 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:45:12: warning: unused variable 'gpio5_pins' [-Wunused-variable]
-      45 | static int gpio5_pins[] = { 5 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:46:12: warning: unused variable 'gpio6_pins' [-Wunused-variable]
-      46 | static int gpio6_pins[] = { 6 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:47:12: warning: unused variable 'gpio7_pins' [-Wunused-variable]
-      47 | static int gpio7_pins[] = { 7 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:48:12: warning: unused variable 'gpio12_pins' [-Wunused-variable]
-      48 | static int gpio12_pins[] = { 12 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:49:12: warning: unused variable 'gpio13_pins' [-Wunused-variable]
-      49 | static int gpio13_pins[] = { 13 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:50:12: warning: unused variable 'gpio14_pins' [-Wunused-variable]
-      50 | static int gpio14_pins[] = { 14 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:51:12: warning: unused variable 'gpio15_pins' [-Wunused-variable]
-      51 | static int gpio15_pins[] = { 15 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:52:12: warning: unused variable 'gpio16_pins' [-Wunused-variable]
-      52 | static int gpio16_pins[] = { 16 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:53:12: warning: unused variable 'gpio17_pins' [-Wunused-variable]
-      53 | static int gpio17_pins[] = { 17 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:54:12: warning: unused variable 'gpio18_pins' [-Wunused-variable]
-      54 | static int gpio18_pins[] = { 18 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:55:12: warning: unused variable 'gpio20_pins' [-Wunused-variable]
-      55 | static int gpio20_pins[] = { 20 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:56:12: warning: unused variable 'gpio21_pins' [-Wunused-variable]
-      56 | static int gpio21_pins[] = { 21 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:57:12: warning: unused variable 'gpio22_pins' [-Wunused-variable]
-      57 | static int gpio22_pins[] = { 22 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:58:12: warning: unused variable 'gpio23_pins' [-Wunused-variable]
-      58 | static int gpio23_pins[] = { 23 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:59:12: warning: unused variable 'gpio24_pins' [-Wunused-variable]
-      59 | static int gpio24_pins[] = { 24 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:60:12: warning: unused variable 'gpio25_pins' [-Wunused-variable]
-      60 | static int gpio25_pins[] = { 25 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:61:12: warning: unused variable 'gpio30_pins' [-Wunused-variable]
-      61 | static int gpio30_pins[] = { 30 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:62:12: warning: unused variable 'gpio31_pins' [-Wunused-variable]
-      62 | static int gpio31_pins[] = { 31 };
-         |            ^~~~~~~~~~~
-   32 warnings generated.
+changes in v27:
+1) Remove unuse macros and "," after yt8824_read_page() and
+   yt8824_write_page().
+2) Modify the function description for yt8824_restore_working_status()
+   and yt8824_config_init().
+3) Add UTP power up operation after init success in yt8824_config_init().
+4) Set sds_initialized to 1 in resume.
+
+changes in v26:
+1) Rebase
+
+changes in v25:
+1) Correct the naming of some register name macro definitions used for
+phy8824 initialization to follow the conventional naming style.
+
+No functional change.
+
+changes in v24:
+1) Fix the typo during sds init.
+2) Add priv->sds_initialized to indicate whether the SDS extended
+registers shared by the four channels have been initialized.
+
+changes in v23:
+1) Remove meaningless comments in driver.
+2) Using #define to replace magic numbers during PHY8824 init.
+
+changes in v22:
+1) Using motorcomm,package-mode to replace phy-mode in DTS.
+2) The corresponding parsing has also been updated, using
+   "motorcomm,package-mode".
+
+changes in v21:
+patch 1: 1) Add maintainer for motorcomm,yt8824.yaml.
+    2) Using 10g-qxgmii instead of usxgmii.
+patch 3: 1) Change the usxgmii space to serdes space.
+         2) Add lock operation during phy-package init in probe()
+         3) Add check for whether auto-negotiation is enabled
+         when updating the link status in read_status().
+
+changes in v20:
+patch 1: Add phy-mode description in properties in motorcomm,yt8824.yaml
+
+changes in v19:
+patch 2: Replace the int type with the u16 type for test_mode.
+patch 3: 1) Merge yt8824_utp_normal_test_mode_paged() and
+         yt8824_utp_invalid_test_mode_paged() into 
+         yt8824_utp_set_template_test_mode().
+  2) Add a fatal error return when phy-mode is missing in
+         the DTS.
+
+changes in v18:
+1. Split the template_testmode() into a small patch 
+   and optimize the implementation.
+2. Optimize the definition and initialization of 
+   interface_mode by adopting the existing approach.
+
+changes in v17:
+patch 1: Remove redundant description.
+         Use phy-mode instead of motorcomm,interface to describe the
+         interface.
+         Add the required checks.
+patch 2: Use phy-mode to get interface mode.
+         Need return after init configuration is done to avoid falling
+         into the error path.
+
+changes in v16:
+1. Add DTS documentation.
+2. Fix redundant initialization.
+
+changes in v14:
+1. Refactor the error return path to preserve and return the initial error,
+   rather than letting later errors mask it.
+
+changes in v13:
+1. Fix the lock release issue on the error path to prevent potential
+   deadlock or resource leak.
+2. Add a func yt8824_restore_defaults() to restore configuration on
+   the error path,ensuring the hardware/device is left in a known
+   good state upon failure.
+
+changes in v12:
+1. Refactor the yt8824_read_status() function to ensure proper state
+   synchronization between hardware registers and the phy_device structure.
+
+changes in v11:
+1. Clean build_clang warning.
+
+changes in v10:
+1. Within the interface that swaps to the USXGMII reg space,the lock
+   include shared_lock and mdio mutex must remain held throughout 
+   the entire operation and should only be released after all steps
+   have completed.
+2. Improve the template interface in phy-c45.c
+3. Fix the handling of some failure paths.
+
+changes in v9:
+1. Add shared_lock mutex prevents UTPs from interfering with each other 
+   due to swapping reg space.
+
+change in v8:
+1. Clean up format warning.
+2. Fix exception handling code logic based on Sashiko/Gemini.
+3. Remove interrupt/handle function
+
+changes in v7:
+1. Refactor the using of mdio lock
+  In all cases of swapping to the USXGMII side interface, lock the MDIO bus
+  at the beginning, switch to the UTP address space after the operation is
+  completed, and then release the lock.The purpose of doing this is to
+  ensure that it will not affect other UTPs operating in the UTP address
+  space.
+2. Rename YT8824_RSSR_FIBER_SPACE to YT8824_RSSR_USXGMII_SPACE.
+
+changes in v6:
+1. Add  test mode helper in phy-c45.c
+2. Refactor the using of swapping paged for utp and fiber
+
+changes in v5:
+1. Fix diffs issue which caused by unexpected whitespace.
+2. Fix "exceeding 80 columns" warning.
+
+changes in v4:
+1. Remove motorcomm,yt8xxx.yaml, will update in other patch thread
+2. Fix locking issue. Since every interface requires switching of space, 
+   the bus is already locked during the space switching process in
+   phy_select_page(), other operations within the interface cannot 
+   be locked again before unlock in phy_restore_page().
+3. Fix warning log identified during the inspection process using
+   checkpatch.pl.
+4. Fix the way of using common api in phy_package.c
 
 
-vim +/gpio8_pins +31 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
+changes in v3:
+1. Using common apis defined in phy_package.c to handle shared top
+extend register space.
+2. Add dts demo in motorcomm,yt8xxx.yaml.
+3. Fix unnecessary redundant judgments.
+4. Fix BMCR registers operation using magic number.
+5. Rename function based on its approximate functionality.
 
-    30	
-  > 31	static int gpio8_pins[] = { 8 };
-  > 32	static int gpio9_pins[] = { 9 };
-  > 33	static int gpio10_pins[] = { 10 };
-  > 34	static int gpio11_pins[] = { 11 };
-  > 35	static int gpio19_pins[] = { 19 };
-  > 36	static int gpio26_pins[] = { 26 };
-  > 37	static int gpio27_pins[] = { 27 };
-  > 38	static int gpio28_pins[] = { 28 };
-  > 39	static int gpio29_pins[] = { 29 };
-  > 40	static int gpio0_pins[] = { 0 };
-  > 41	static int gpio1_pins[] = { 1 };
-  > 42	static int gpio2_pins[] = { 2 };
-  > 43	static int gpio3_pins[] = { 3 };
-  > 44	static int gpio4_pins[] = { 4 };
-  > 45	static int gpio5_pins[] = { 5 };
-  > 46	static int gpio6_pins[] = { 6 };
-  > 47	static int gpio7_pins[] = { 7 };
-  > 48	static int gpio12_pins[] = { 12 };
-  > 49	static int gpio13_pins[] = { 13 };
-  > 50	static int gpio14_pins[] = { 14 };
-  > 51	static int gpio15_pins[] = { 15 };
-  > 52	static int gpio16_pins[] = { 16 };
-  > 53	static int gpio17_pins[] = { 17 };
-  > 54	static int gpio18_pins[] = { 18 };
-  > 55	static int gpio20_pins[] = { 20 };
-  > 56	static int gpio21_pins[] = { 21 };
-  > 57	static int gpio22_pins[] = { 22 };
-  > 58	static int gpio23_pins[] = { 23 };
-  > 59	static int gpio24_pins[] = { 24 };
-  > 60	static int gpio25_pins[] = { 25 };
-  > 61	static int gpio30_pins[] = { 30 };
-  > 62	static int gpio31_pins[] = { 31 };
-    63	
+changes in v2:
+1. Remove duplicate code and replace it with existing api.
+
+Kyle Switch (4):
+  dt-bindings: net: Document Motorcomm YT8824 PHY package
+  net: phy: add genphy_c45_pma_test_mode() helper
+  net: phy: add phy_package_get_base_addr() helper
+  net: phy: Add driver for Motorcomm Quad 2.5GbE phy
+
+ .../bindings/net/motorcomm,yt8824.yaml        |  113 +
+ MAINTAINERS                                   |    2 +
+ drivers/net/phy/Kconfig                       |    4 +-
+ drivers/net/phy/motorcomm.c                   | 2233 ++++++++++++++++-
+ drivers/net/phy/phy-c45.c                     |   54 +
+ drivers/net/phy/phy_package.c                 |    6 +
+ drivers/net/phy/phylib.h                      |    1 +
+ include/linux/phy.h                           |    1 +
+ include/uapi/linux/mdio.h                     |   19 +
+ 9 files changed, 2430 insertions(+), 3 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.25.1
+
