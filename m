@@ -1,110 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728261;
-	b=NRTA8L0f2Ug7h91r2mqUzfzXb51q27gbGrwTFFUmr1J+QgtI5y4XZywsteF3hiKEMT+n
-	 q2mgtI0ACJ/xF7ptdIxuO0f1jAQ73Il0oDxIrDfxDW7A0wHZrK+qW0ryUveYHFI5zACUh
-	 zYTwxYz6krLIc8z7YapfcadKiyVgJ+JPlFJdoPz4jK2H4RJVBh3vML8tLeRDQ/l1ik5KB
-	 jY0GJU279TeorVaIT0T/GIMt4UrKmwaeQyDmWSisIravjkE45eUqK9XNtJGSnjHCeTmZv
-	 C1AQ6TawxrgrzUw3h7GPPR1krj2By6oOvvbTH18OPSvvRVgqqJwNqJtbXfmfN200SGQ==
+	t=1798728308;
+	b=AhHemq8vbTc4snBXHAxmYIXkojHRbo5GSdTW8mrdB8j9Eipc+Y1Di3f0UbIVXRJO6ojI
+	 EZU5p0jXeDasbJOygtF22NQVVGE7y9qxW/VHr93hirXYxCp2984fPis1QdlSCJaBRdGgt
+	 adazEHpiAZ82pSIDVS3B/VEOOYAlLL+TiHoom/2EyhFwRLW8pBPyd1nZWjosgntKjXc/g
+	 OuCIz70rcS7P8kWOsqvEUWiEGmAJrbxGUilkcLL2/Bg2qnfLfl+s/gYuzx79D2eWRM2jE
+	 1iMiKa/HZYFwe0kODW/SrlH4MsXihqswyVOWl7hnBM0PLOFKgL8qptfVfzjmnHCdNbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728261;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Qy/eAm9jT+IINy9Db+UCVAs4G+Td1cN+WUWNrOE/Ejg=;
-	b=xI5lK+k/8plcALOpNnnsP3S4Edwh35nBSJkDvD9TNDNIj15/HrPlYq8/aIqbZ8iVfBQR
-	 BjO9rVlhwTqPl3FvPi8Wpe2PmLhXWiqjkE9Dvzy47GNxYyvG9GpDPOu9CJ7JCBIPN6STN
-	 LmcI9Vz7W4pZRnopYykZTsnURq2u2ylPCkaQ7RcDyr4+60casN8d8seYD2Be8RRweuOQX
-	 4WeGaTbMOeIyGegAYgdr6fEkboW6jYVbQ1PtagGKoBFXGllK2hUm6OpEpREs3cm6wjPXJ
-	 siw1/hu7ixxKKkP1J9lcdVMqFgZrf/Q6gefZ0tach5noXaVcnIKTEDLuOpxMiyhR4KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728308;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xfFie8iuAKOmiBTN9aRhsZ2smZ5bMfq2HYeNQ6LeleU=;
+	b=WiSEieI8NMaeUtWbP14c1+CZ8riLnwE9AdGctheErvZHKrBNZchB3jRM2kv+R22ShiXY
+	 R4xZgpRYrSyOFaFHDqUXexvqtKc75Eype5RH+CZPGwkhU6U2VGtOWWbW0gPwbJlfe/6f3
+	 jv4d4vvF3i4mpTkg6oYRx/Q9v1Q9/11d6Bc9Y13SMqjmOXsuK7EXxskqpZxEkjVg1LkN2
+	 dUGBSAok3qExlkA2meXt3qqcp589lyjPYnWDXG7cquNi31Ye+2kmQR2nOwULb8qRoT7Z2
+	 x0A+wL55P/jbzP9MfI1AY4qQ0Tc+7nbjCMbToPLHfWQconHfLOT36RjE8pYPhhcezIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qG2y/GMT";
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ZPSyp+lz;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64CD4606A684
-	for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 14:44:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64CD4606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC671606A683;
+	Thu, 31 Dec 2026 14:45:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC671606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qG2y/GMT
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so58472495e9.0
-        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 06:44:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798728260; x=1799333060; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Qy/eAm9jT+IINy9Db+UCVAs4G+Td1cN+WUWNrOE/Ejg=;
-        b=qG2y/GMTduQjzhoqsT72lmcIbE1yqobo6Ajghm6lL1hxdv2inzBN3ZAzkgrmh03q0d
-         ybZaxlLVZjx6Nk/+cvcM0E91B5kd8FivqCoBJFaqkwV7DLLpDiLcapjAqE8IvktKlIih
-         S785TmsWw7n6XE/cHGVxTAWoBr+c3i69YtF85hxEW9os2+j6NV0oxlgrZfC//nTDwv39
-         WgxSGOqA/Wyi85vVcI5oGFHHmRIZsWFLUghgIzQddNVl7vomS+bRt8BPR5RZetDaB0BX
-         WStCB338ViO/PBu04FEhW62xd/4MsTq8o+QidDgtptyf1R/lMrF9B8h1KA9u/M63bBtI
-         R3IQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798728260; x=1799333060;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Qy/eAm9jT+IINy9Db+UCVAs4G+Td1cN+WUWNrOE/Ejg=;
-        b=haQg8MrFmiX9Jn75EONNHc7rqYbiga8I/FygK2figJhiEElD7E3ZPt1yan1x8WMFBi
-         gx5JpSVKwEiWcozTi+7G3l/GhhSjBFZjz25OuBDAgqsQ0uda+q2ln9ghTht+libXancD
-         PxkSTHg3UsysjO22C5uvVTTfgDmFYhEEaIGSfgWDBBRu1W2K5ZaLCAL27Zo0KquR3e/e
-         Q3OrgNhvOxEVR8AH0N77nIMcndK0UDKsm4C9O2aM3hUg7c+vCK08yTAohqZvP/+nXYwi
-         qmA2xE/IlE+UHCuYM8lU6iTnXnZwxOg0u3tsWg1qJ2bM8OA3uFU+sViYUmOpOPM+dGTf
-         gKVw==
-X-Forwarded-Encrypted: i=1; AL+hErHlWAWSSUpbqzhtIs85GUAoyqSTQcvNvxk+W3cn2LY20hvLzJYBjKsPdlXsSMEnRxw3Tzrz5k1tLKMd@vger.kernel.org
-X-Gm-Message-State: AB4q+uE31CKhWQ5bPKGmojLdGJVcxzzngPnAruXYDKLPK45MjzcNK9pB
-	ZutAm0GaZJHu72nrjcFl2ns55V6dMu3wXTcUXErvwUyHaT2V9FeFOdqd
-X-Gm-Gg: AZFdTZe2v8kY7wc74VYKHugX7edpWvIPGSOil/q3GZ7jqhS/VKygpg5Yjyoz6lUh2Lu
-	nklx3s4Ot7nWdhDeN4ilUnVBLu4wSEmiF6Fw6x1jfFSAF98/n6eWlBW/szkJufV3LpVDWjsHsYI
-	9KKh6LTTqSSR6YAQysCVk0+ah89efcmrqnkxGzi4nMMQNPy68p2ECzLfSU8mUrP0Ged0nGj+OMW
-	Jhwh6Wv7BiOFRw2CDj89AwbPhCZ/nIcqOJ3BQM3qNkKQnnLadq5rSLqNjkpmS3DlD8y7cIEcqA7
-	269pXMoPt2sJePi+hjeild2vsZRPhGuSDNpkYvFS8f89MYRF5JP+sJUA0F339hqU3LVwVXaMrdx
-	dU4+I4JxDFQRmOSv6g1kJ/hqsjYT9mQrXN5OmTbt+1TjFdN2sqtnbnhqUrJo9KyIGJCdu3ZK5DO
-	fJ9j2MeF92icb4IweBYHxTL+wbyjJo6FBwO+dGQ44wySWNhhdQTy3MAUniW5h9uEHHtbeccBUod
-	XaCcZxzxMySEtoydQsUGUTxwF+cAxuf0R0dguE8hWwaavC8ma/VOPw3rESSZLp1zZlaf7qwitFC
-	Y1mPhmW7YJDW8c+dvGd5Lwqc4L5RB3h7PTJbbBFNNDHmMc7pzy4t5/qpNDbXmEzDNPP3v8rr4iQ
-	1HDnJNsx9cYRur3J2I8v72eWqJ92CRhvnIsGax8cehIbvou+gkeNZ+A==
-X-Received: by 2002:a05:600c:34c3:b0:4bd:bf05:dc7e with SMTP id 5b1f17b1804b1-4bdcf85b852mr462694885e9.2.1798728259676;
-        Thu, 31 Dec 2026 06:44:19 -0800 (PST)
-Received: from jp-linux.Home ([2001:8a0:f59c:a900:3d08:6abd:3676:d81c])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d788e9sm688759985e9.5.2026.12.31.06.44.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 06:44:19 -0800 (PST)
-From: =?UTF-8?q?Jo=C3=A3o=20Peixoto?= <joaopeixotooficial@gmail.com>
-To: amirreza.zarrabi@oss.qualcomm.com
-Cc: jenswi@kernel.org,
-	sumit.garg@kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	rahul@summations.net,
-	anup@brainfault.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	marouene.boubakri@oss.nxp.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	op-tee@lists.trustedfirmware.org,
-	linux-riscv@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH RFC v3 8/9] tee: optee: bind RPMI services and negotiate backend capabilities
-Date: Thu, 31 Dec 2026 14:44:10 +0000
-Message-ID: <T8-RPMI-review-p8-3c0f0da2458f@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261012-rpmi-tee-service-grp-dev-v3-8-975b574667e2@oss.qualcomm.com>
-References: <20261012-rpmi-tee-service-grp-dev-v3-8-975b574667e2@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ZPSyp+lz
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=xfFie8iuAKOmiBTN9aRhsZ2smZ5bMfq2HYeNQ6LeleU=; t=1798728307; x=1799937907; 
+	b=ZPSyp+lzCUf/iYqJ/2wqTQFk7/bTwsW13qlPCP2OY2BX/guoSkfgSDOd18vrI3xUyPGzDnPv4x7
+	mak+OnEADMeybvvwttsRKPgILsvKtvXKg3IPTIT5mqq86dRgkwT2n4v5vniyrY2tehow7KdWVHXSO
+	wAradfqs47icucfBcIT608+Ozl144WEiBh4VbFE0Pj/j5/dexOx7CTfMf+a6cXaPnhfFIqzXhB1lq
+	dkOtvZUEdb3lk7oNvyT+5LCEXsF6irM9YMSB0k4DdB4RzpiBYorl0+JYCEUHrP54MqMy9v996YThP
+	lMjJ4DvZQpgOrYEecjp46RXg+J0NPkt+W5pA==;
+Date: Thu, 31 Dec 2026 15:44:54 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: luka177 <lukapanio@gmail.com>
+Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
+ pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
+ mitltlatltl@gmail.com, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/6] backlight: aw99706: Add Awinic AW99703 support
+Message-ID: <20261231154454.3e407530@kemnade.info>
+In-Reply-To: <20261228172735.55206-1-lukapanio@gmail.com>
+References: <20261205131601.37d78f97@kemnade.info>
+	<20261207194548.065fdfaf@kemnade.info>
+	<20261228172735.55206-1-lukapanio@gmail.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,28 +67,29 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Amirreza,
+On Mon, 28 Dec 2026 18:27:35 +0100
+luka177 <lukapanio@gmail.com> wrote:
 
-> +	rpmi_tee_dev_set_drvdata(rdev, optee);
+> On Mon, 7 Dec 2026 19:45:48 +0100, Andreas Kemnade wrote:
+> > So the initial state problem is already part of the existing driver.
+> > I have sent a fix.
+> > PM extensions can wait for later.
+> >
+> > So this all is a
+> > Tested-by: Andreas Kemnade <andreas@kemnade.info>  
+> 
+> Thanks a lot for testing on the Kobo, and for the fix.
+> 
+> Your fix is based on top of this series, so unless you or Lee prefer
+> otherwise I will carry it in v3, with your
+> authorship ofc. 
 
-I can't find rpmi_tee_dev_set_drvdata() or rpmi_tee_dev_get_drvdata() in
-this series, in transport v2 (the one the cover letter links) or in
-mainline f69035c81d74. Do they come with a newer transport version?
+Yes, do it.
+I did not notice that dependency. In case Lee opts for a separate AW99703
+driver, I will resend it. based on the original aw99706 driver.
 
-> +static struct rpmi_tee_driver optee_rpmi_driver = {
-> +	.name = DRIVER_NAME "-rpmi",
-> +	.probe = optee_rpmi_probe,
-> +	.remove = optee_rpmi_remove,
-
-There is no .shutdown here, in struct rpmi_tee_driver, in
-rpmi_tee_bus_type or in the transport's platform driver, and 9/9 doesn't
-add one. What should stop the async notifications and the signal bus
-before a kexec?
-
-I only read the code and haven't built it.
-
-Thanks,
-João
+Regards,
+Andreas
