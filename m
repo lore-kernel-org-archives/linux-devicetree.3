@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798714275;
-	b=TXrUA6ucQ14p9+8txNbdutz97ziUrfWOIDoxnrBXhtFFeGxiv91S3THiL0tctO189/xb
-	 +oYDV985iqFpqbLRB6JRQKPUXd77xE4Zxz/7JeAAj+YDTIcWdVAZKp981rD/LWm5RaKms
-	 EZ2lTKlHRahJriHEFv6bv0OiO16DmUH19cTJCX6BQ6DgYB6KNDoDcEG/ceDkw7KyAhoTX
-	 T8kmBIxN3S0Zix0ZfME3h2mAMWDgLR95jK8uMaw3dYCTM8a9m+DKvKJQ8ywT3PD9qwiz0
-	 7b0cikvhdSngmEINBMQmGmeV0DFH6bgNwZkJqeDV/poPWZIcCvMmCDXQiW+CeL0A20Q==
+	t=1798714348;
+	b=UP08FARpnGSMkp5eLpT39IaoxIdVBUDigD30k29DrAExFiCQE+EaD656CHqe3KIn6eXN
+	 xPIHq66ufAgfhQDAgfp6IeDLlRyQXPo94RWgZ9sknf+9VBT3+qsvWlLtuN5Hh+bPU24S1
+	 myN153r1ngTce/7swIGh7T2ekffBhA7u6FcEYUibbhSGiCZFBGuw60jBykcR2DEV7Dl+d
+	 EIXg4rVdZGWeqMZJJ5Uw9OGIqBNdK8FxPDgQJnnp/jzHJznGKsucxm5MhANWMUu1ZT7ud
+	 ilR/BwMBcyTUlz1Nz//OAQYAbYbm2mgD7kNliiCaQOn+qhG9rH6Nd1r7Dpb7XofInMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798714275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798714348;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VAQ97vyM0H2qzkK8St5ri/YNn0b/aGnvbrwhOThxUuw=;
-	b=Fuz08LORMJ3NowUek99+/HTlNiXRgIRZbu5mdhiCxgKi9UHjXp2KNmiPy6hGKao8SkLn
-	 qR+KxYpg6yFyd3sFaIbHVhFNlzMCJuKT/gAqygTQtokrnZw1Wt7YWe7rgnWwVvWtNEML+
-	 J6/n8AZFVL8uDn56q9Y1SwmDJ1L/5jO7bhmk8FjJdb4M+poVhatF3Ji28aqzTcTB0cITU
-	 8TT07+XaqOYznC3afZp/JAORBhDz7Ze6ju66e8LeUbhJNYnRtBUuZ6XnK7/1n2K/V879a
-	 +D2m3AOubn0BUfA9NDWgDd/Gmd8BvNMCiTxMV6sRFSGfHFuVVSlCd2EMt6C50n960iQ==
+	bh=19wdxLg1jpAfTEgFBp/J0HcH6ijrahrarnNmqbwZC1I=;
+	b=zOniZvSy8tYwIDsp7Rsk0FB9kslHxtaV7GKAf0QfGJk2nZYXXpeBT6BGNlfXlrPHOJeh
+	 p0r6ADqg8E7nj2MLJI0laf8zmcDjYeOaFZ7AhpEr5OenNm2jRCa9rtBKWCyNh8JSlB6kU
+	 mmzKj1BMy8J/lTIaCtFv8YJzbRJKLOZEJ7xG+Vy+8aPq78UTswzwbo+OzF6NvzKdFjXBs
+	 A/qlcjOnmTTQ99v+rHjD/T64Ij4bj2p3q76w8MyB2qXTVNx7F4XBMQdUWz1gn0DJngGQV
+	 XryaX5nqMYwCk62KBrz/7pOZKJ45MAvcI8frhd1AAUb+C5SkC9TxcyaOQCBrFrx6bnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oba+3vgv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieYdITJC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3594A606A31F;
-	Thu, 31 Dec 2026 10:51:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A12606A31F;
+	Thu, 31 Dec 2026 10:52:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oba+3vgv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFA8A1F000DA;
-	Thu, 31 Dec 2026 10:51:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieYdITJC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1EC1F000DA;
+	Thu, 31 Dec 2026 10:52:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798714275;
-	bh=VAQ97vyM0H2qzkK8St5ri/YNn0b/aGnvbrwhOThxUuw=;
+	s=k20260515; t=1798714348;
+	bh=19wdxLg1jpAfTEgFBp/J0HcH6ijrahrarnNmqbwZC1I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Oba+3vgvpFLb43vUDhpWCH7eSl1rkMT7gpGFd0q5HdEY9G+eWLXAOwztw8HXVOOrl
-	 A45Jqk4Lw0jeYL8F7z2WhGJf7cwRWcRxiwBHW4jYQAiX2lG8BNZDtKQz5d5IDB7YYz
-	 bM/yuziReG4alwlpTjZlXWrSFtCRdYav3eVj/LFKai8LLUxNOAVUjm0CUSP1CtZMOv
-	 XlSs76gqf/BkhbGSoNwuJgy8olNot2m7cIGHrXXJEP4AgqIApMqrClqoabnksNpliz
-	 BhU7OjFvxke352oBliKl/qb3hugbVT//EirUn4u54PH5sEKvd7MZMXwZRGD/6NdFVI
-	 WuyAM1RoT0kog==
-Message-ID: <sashiko-outbox-293866@kernel.org>
+	b=ieYdITJCIoHxfMZFeNOpT5wk7RH3d+OsC1VhKux61vclHVzC8IJtJUt0vlNUfPQuH
+	 FCjebXdUrLpSliDQWPUTNUhVDzFGelpsgXc9vMuwWLMd61dzkubWidBiAtsfqp9hB9
+	 1Dt3NavLvQ8XhcMOJUjIbur3qo3l5ySEbRPE/Iihbb2TMbVLHNSty6ZpSMChjg5AIC
+	 tGp09Byr+1gUua8EiIFg9dYPPvyF92Tubbibc87kPKFd965BYsfGXiemzmTSeS4v1E
+	 ziCMSQfP7Fa97vLFgvZclwpHSlXjWtG8quI8BQ+uBds3CJuiQ8kOjKrUOWsc2JWkE9
+	 FOmW78GMO9qVw==
+Message-ID: <sashiko-outbox-293868@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/6] dt-bindings: thermal: thermal-zones: add
- hardware-binning trip properties
+Subject: Re: [PATCH v5 2/6] thermal: add hardware-binning trip-point
+ filtering support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Gaurav Kohli" <gaurav.kohli@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231-thermal_bin-v5-1-215c58f5d3ec@oss.qualcomm.com>
+In-Reply-To: <20261231-thermal_bin-v5-2-215c58f5d3ec@oss.qualcomm.com>
 References: <20261231-thermal_bin-v5-0-215c58f5d3ec@oss.qualcomm.com>
- <20261231-thermal_bin-v5-1-215c58f5d3ec@oss.qualcomm.com>
+ <20261231-thermal_bin-v5-2-215c58f5d3ec@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,109 +61,133 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 10:51:14 +0000
+Date: Thu, 31 Dec 2026 10:52:27 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] dt-bindings: thermal: contradictory trip validity rules for
-  thermal-hw-bin
-- [Low] dt-bindings: thermal: minItems 2 contradicts one-or-more hw-bin
-  description
-- [Low] dt-bindings: thermal: uint32-matrix syntax conflicts with flat
-  cell prose
+- [Medium] thermal: silent fallback and unenforced hw-bin pairing in
+  thermal_of.c
+- [Low] MAINTAINERS: redundant hardware-binning.rst entry under THERMAL
 --
 
-commit 670fb6b2760ce9a9d71347d1888269e5b4531d52
+commit ed48b921ca6237d34d535b7265e2b05246e1e067
 Author: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
 
-dt-bindings: thermal: thermal-zones: add hardware-binning trip properties
+thermal: add hardware-binning trip-point filtering support
 
-This commit adds the optional temperature-bin-millicelsius and
-thermal-hw-bin properties to thermal zone trip nodes so trip temperatures
-can be selected from SoC hardware-revision fuses.
+This commit adds thermal OF support for parsing the thermal-hw-bin and
+temperature-bin-millicelsius device tree properties to select per-SKU trip
+temperatures or filter trips during thermal zone registration.
 
-> diff --git a/Documentation/devicetree/bindings/thermal/thermal-zones.yaml=
- b/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
-> index 72e419124f982..4b8737cd6e872 100644
-> --- a/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
-> +++ b/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
-> @@ -152,6 +152,70 @@ patternProperties:
->                  situation where the trip gets constantly triggered soon =
-after
->                  cooling action is removed.
-> =20
-> +            temperature-bin-millicelsius:
-> +              minItems: 2
-> +              maxItems: 32
-
-[ ... ]
-
-> +            thermal-hw-bin:
-> +              $ref: /schemas/types.yaml#/definitions/uint32-matrix
-> +              minItems: 2
-> +              maxItems: 32
-> +              description: |
-
-[ ... ]
-
-> +                Only the mask format and the matching rule are shared wi=
-th
-> +                the opp-supported-hw property in the OPP framework; this
-> +                property selects a temperature entry and does not make t=
-he
-> +                trip valid or invalid.  The platform thermal driver
-> +                provides N 32-bit values describing the hardware it is
-> +                running on, in a platform-specific format.
-> +                Each trip node may provide one or more groups of N 32-bit
-> +                mask values.
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 89e33ec33fda7..05082e2512bee 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -28486,6 +28486,7 @@ F:	Documentation/ABI/testing/sysfs-class-thermal
+>  F:	Documentation/admin-guide/thermal/
+>  F:	Documentation/devicetree/bindings/thermal/
+>  F:	Documentation/driver-api/thermal/
+> +F:	Documentation/driver-api/thermal/hardware-binning.rst
 
 [Severity: Low]
-Does minItems: 2 on temperature-bin-millicelsius and thermal-hw-bin
-contradict "one or more groups" here and in the commit message?
+F: Documentation/driver-api/thermal/ above already covers every file in
+that directory, so this new entry is redundant.
 
-Because both properties enforce minItems: 2, dtbs_check rejects a trip
-node with a single hardware-bin group (such as overriding a fallback
-temperature for one SKU).  Should minItems be relaxed to 1 on both
-properties, or should the description and commit message require at least
-two groups?
+> diff --git a/drivers/thermal/thermal_of.c b/drivers/thermal/thermal_of.c
+> index 9e96fb1b033e9..8ed0d5654559d 100644
+> --- a/drivers/thermal/thermal_of.c
+> +++ b/drivers/thermal/thermal_of.c
 
+[ ... ]
+
+> +static int thermal_of_trip_read_temperature(struct device_node *np,
+> +					    const struct thermal_hw_bin_info *hw,
+> +					    int hw_index, unsigned int ngroups,
+> +					    s32 *temp)
+> +{
+> +	int count_temp;
+> +	u32 utmp;
+> +	s32 t;
 > +
-> +                The total number of 32-bit cells must be a multiple of N.
-> +                Each contiguous group of N cells forms a sub-group.  A
-
-[Severity: Low]
-Is this flat cell-stream description consistent with the uint32-matrix
-schema type?
-
-Describing a flat sequence of contiguous 32-bit cells implies that
-thermal-hw-bin =3D <0x1 0x2>; is valid for N=3D1 with two bins, whereas
-uint32-matrix requires each sub-group to be a separate bracketed tuple
-(such as <0x1>, <0x2>).  Encoding all cells in one bracketed list
-produces a 1x2 matrix and fails dtbs_check against minItems: 2 (and inner
-maxItems: 4 when there are more than four cells).  Should the description
-state that each sub-group must be its own bracketed matrix entry?
+> +	count_temp =3D of_property_count_elems_of_size(np,
+> +						     "temperature-bin-millicelsius",
+> +						     sizeof(u32));
+> +
+> +	/* A matched hardware bin takes precedence over the plain property. */
+> +	if (hw && hw_index >=3D 0 && count_temp >=3D 0) {
+> +		if (count_temp !=3D (int)ngroups) {
+> +			pr_err("%pOF: temperature-bin-millicelsius count %d does not match th=
+ermal-hw-bin group count %u\n",
+> +			       np, count_temp, ngroups);
+> +			return -EINVAL;
+> +		}
+> +
+> +		if (of_property_read_u32_index(np, "temperature-bin-millicelsius",
+> +					       hw_index, &utmp))
+> +			return -EINVAL;
+> +		*temp =3D (s32)utmp;
+> +
+> +		return 0;
+> +	}
+> +
+> +	/* No bin selected: use the plain property, which is the fallback. */
+> +	if (!of_property_read_s32(np, "temperature", &t)) {
+> +		*temp =3D t;
+> +		return 0;
+> +	}
 
 [ ... ]
 
-> +                If no sub-group matches, the trip uses 'temperature' when
-> +                present, otherwise it is not used.  If no hardware-versi=
-on
-> +                information is available, the trip uses 'temperature' wh=
-en
-> +                present, otherwise the first entry of
-> +                'temperature-bin-millicelsius'.
+>  static int thermal_of_populate_trip(struct device_node *np,
+> -				    struct thermal_trip *trip)
+> +				    struct thermal_trip *trip,
+> +				    const struct thermal_hw_bin_info *hw)
+>  {
+> +	unsigned int ngroups;
+> +	int hw_index;
+>  	u32 hysteresis;
+>  	s32 temperature;
+>  	int ret;
+> =20
+> -	ret =3D of_property_read_s32(np, "temperature", &temperature);
+> -	if (ret < 0) {
+> -		pr_err("missing temperature property\n");
+> +	ret =3D thermal_of_get_hw_bin_index(np, hw, &hw_index, &ngroups);
+> +	if (ret < 0)
+>  		return ret;
+> +	if (ret > 0 && of_property_present(np, "temperature") &&
+> +	    of_property_present(np, "temperature-bin-millicelsius")) {
+> +		/* No group matched: keep the trip at its fallback temperature. */
+> +		hw_index =3D -1;
+> +		ret =3D 0;
+>  	}
+> +	if (ret > 0) {
+> +		pr_debug("%pOF: trip skipped: no thermal-hw-bin match\n", np);
+> +		return ret;
+> +	}
 
-[Severity: Low]
-How does "otherwise it is not used" reconcile with the earlier statement
-that thermal-hw-bin "does not make the trip valid or invalid"?
+[Severity: Medium]
+Can a malformed or unpaired temperature-bin-millicelsius property silently
+fall back to temperature here instead of failing with -EINVAL?
 
-Because the schema makes temperature optional when
-temperature-bin-millicelsius is present, a trip with no matching
-thermal-hw-bin sub-group and no fallback temperature is unused, which
-matches the commit message ("hardware revisions for which a trip point is
-valid").  Should the earlier sentence be updated to reflect that a trip
-without a fallback temperature is unused when no sub-group matches?
+of_property_count_elems_of_size() returns -EINVAL for an absent or
+unaligned property and -ENODATA for an empty one.  Gating the matched-bin
+branch on count_temp >=3D 0 lets a malformed property fall through to the
+plain temperature fallback and return 0 without an error.
+
+thermal-zones.yaml and hardware-binning.rst require thermal-hw-bin and
+temperature-bin-millicelsius to be paired, but unpaired properties are
+not rejected: thermal-hw-bin alone skips the trip on mismatch, and
+temperature-bin-millicelsius alone is ignored if temperature is present.
+
+Resetting hw_index =3D -1 on a non-matching fallback in
+thermal_of_populate_trip() also bypasses the count_temp !=3D ngroups and
+format checks.
+
+Documentation/driver-api/thermal/hardware-binning.rst also contradicts
+its own pairing rule in the Platform driver API section by phrasing
+temperature-bin-millicelsius as optional alongside thermal-hw-bin.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-thermal_bi=
-n-v5-0-215c58f5d3ec@oss.qualcomm.com?part=3D1
+n-v5-0-215c58f5d3ec@oss.qualcomm.com?part=3D2
