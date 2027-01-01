@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798799217;
-	b=OuGW23yhcHHiAmlP4h2cyS51vonn4gSZd3GAkYCZkb1cNGxLLkoqas+dzvNKvs2qifLz
-	 vOyY7mey+l8bEHAidONqHsvUikfW9KD7HbW9qUpqhWvvlm/ZLxKG9pxFbTdevUfkkkq+b
-	 d5wnXYGHCds68iWmPkFldGFW5kgh/zBlFmj8FtPGAFQazDci2Uq6+fn1r2cxUn134Lhb3
-	 z4kFb+kYt5PXT1CisfqHBp1+9sPofHkZQ+I8MkiWqi7L6KzuKqq9zIUhADdXYxeT89tet
-	 5REfJBeYlzzR2+qWa8NdEX0HrDce6WjxkT2Cp1kNloq6NDeUGA0ISTpl/wzwBCtRjWg==
+	t=1798800072;
+	b=RX+TUwpFzGPxVe7Jiqq3T1+GXTsCXxDm9ZTVKxd9lI/X+/2msKzwSt8PnvRrBSh8/8MP
+	 MQLkwOHv699iFZBFbl1E0UN9bP0V7BppJs59SzTaGnSboDgWGHD4ippskZagoJOQagA/2
+	 MRTQmJC9Za1EszKgwn8krHAiFAybo/hj58xZBDGFEDsrhz0R8tR+iM4sD6XROdAAPdQTV
+	 MfpRZrgnVHmjQFws/9+AgkTLPhiaTyiPEuSohiP34MyVPVnryR1we6p73k3sLI8pLKk0C
+	 tQ6Uyqgcqjsbp74S3M/mNid6z2iwWhNXAMz2vVTZuHIVZrEQwvlZzQLHMjQpA65wD6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798799217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798800072;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=huRNUBcaDyaaN1sO3C2Jww0u/HlJm9nNs1Iy6vO7ytM=;
-	b=PoOMAMR6A3/U+iCzLH1a+HuasZIAdkAyG8hYznSH5BDBK7I/WqGFs0MJFQuhVsFSZM1A
-	 JxgLtBWIKgWUDKlkao14HTo+7AwiXH/+CK2kgG2N3XX/+BMN0PznVkoloQ4KEI6knn+px
-	 O4niB4b6K/i59tTk2vJ1BJxiniw+z7rf51JEv8u4pOYli/THBGd7tyEVCosq+zPXqbiZU
-	 rNLtH4DJH8sSQrY2mrEBiNPFoyvhHX+lfj0Q0TLRS9JGdie64BQfB+4jbvWdmeGxDnSTW
-	 gcFO9eMfNdcliw1NDiHtXAsj0PHa/sh4N6eA75AkPIaOkbI5q+0dE+754qXYmO+u1Tg==
+	bh=5aoJK/hkoCbHgUUeXAdplYGFj9oD/s0x55miETKRhu4=;
+	b=FqBgsqxktOXPUcPwE/UFaqsFOAPAXm8+AxzKOUx7XPS7bTvbcOZEpoRIyQ2x0mfEr+TS
+	 vKLJzgrZKNeG0o3T+2lAB0dpUklGy3Ucm6/OKC02ri/kPyfYnk2YOGZwYWEEHkOa55Wgo
+	 iEncbecB+pm7WmfLx0Ue8Liamw/UsYOp4HCKaYqsYAKoLij3DEZIY6ZXWB5OKq7Ujkaru
+	 tnyeQOF7KbE+xxJWYx2Y0/QeOkdK0EF95RatRiSxWw24hcg+2UAZPQCCB8c5u7fzJOz3z
+	 bwX0UALI+lenHRV3TKY+MOWx/Zna1OIKCiBlimd0slKKlEH97gVzHmYAcJULLSHysNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=protonmail.com;
 	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=bxfBip1z;
-	arc=none smtp.remote-ip=185.70.43.101
-Received: from mail-43101.protonmail.ch (mail-43101.protonmail.ch [185.70.43.101])
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=koAg5Cfj;
+	arc=none smtp.remote-ip=109.224.244.116
+Received: from mail-244116.protonmail.ch (mail-244116.protonmail.ch [109.224.244.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0095606A31F
-	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 10:26:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0095606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0492E606A683
+	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 10:41:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0492E606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=bxfBip1z
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=koAg5Cfj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798799214; x=1799058414;
-	bh=huRNUBcaDyaaN1sO3C2Jww0u/HlJm9nNs1Iy6vO7ytM=;
+	s=protonmail3; t=1798800068; x=1799059268;
+	bh=5aoJK/hkoCbHgUUeXAdplYGFj9oD/s0x55miETKRhu4=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=bxfBip1zUmlphNXU1kMg3jC6lvW3B69ByI9rqFwZdFXsxDvfVYkgveOmraQBTboX/
-	 rDgyHnvVbOpQTSeuNupPFp4F50XKW7jNVIyPflerCTh8pN7dwEaeK82kBD36I5U/GZ
-	 Dw6KDtpaGDI0jZwApareCUoI9Ir3cZQV7bw7Jpd9Z4Ujk2GNQCiGuJWiiJlkERBnAP
-	 6umye7u3sJ6PxGduj8iLBLrvIQst+nDFrePc1eIWdd8/H62VhofqHUOeTusrefKaFw
-	 Gc5IBe7L80n8ipblGCkUKTRww49pfOA9chMUc5VT6pqZmruv4Qp4+LHz8P+5P3lRLQ
-	 2cq66bfbuUdUQ==
-Date: Fri, 01 Jan 2027 10:26:49 +0000
+	b=koAg5CfjM/S9i2AA9fINvjJD9nYI2Ddu9pq+HNZYMwPprKMej/zPFMjfssRJzeX0s
+	 IE0gkIWNPSI1lsg9RbC5qz1z9yOAcyeRBHFcTJ9sTaf+vb4t8UsXppsoqod6KsXxKj
+	 Lg5zaNmCLMLYrADGH58elxx4Am01UrP35Jk9Wp+XxxifznWqQ3idYnawYMqz6LnWgR
+	 bAwcx4NxzuVbIWAph/vrHNQlIFz4qhuyO2fobhw0kNdJnyVwEJJpFrLGcljtwGqlxu
+	 StI2FUaFTQNEkrgT/gHIOwB3HivESm1JdccKi+RgWM6uQV0rniQ25llsu2iIVworrk
+	 MAdoToUdDHTKQ==
+Date: Fri, 01 Jan 2027 10:41:05 +0000
 To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 From: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Matthias Brugger <matthias.bgg@gmail.com>, Sean Wang <sean.wang@mediatek.com>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 1/2] dt-bindings: arm: mediatek: Add Volla Phone 22
-Message-ID: <6_xSoSEs9Dn9rhFk_z_nnqitDh76xYh25czXjSQLL_kX4C4MHcoFFrskA062un1P4vI4DW0MCojKS0f2km7QivzbvJZbRYTQQNQToHC670o=@protonmail.com>
-In-Reply-To: <20261231-mt6768-initial-v1-1-fa7d7b7e6a12@erikinkinen.fi>
-References: <20261231-mt6768-initial-v1-0-fa7d7b7e6a12@erikinkinen.fi> <20261231-mt6768-initial-v1-1-fa7d7b7e6a12@erikinkinen.fi>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Matthias Brugger <matthias.bgg@gmail.com>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 08/10] arm64: dts: mediatek: Add initial MT6763 support
+Message-ID: <TsuUkYD15lGDv-oYWyWDI7qrPWImPQuuX6TmPakZUd5bRwvZkqKg9Z_OHTcIYoH36UEcfC1v51tUAE7ZQLN0hrIk1JMFmVaknM8uxJedh-8=@protonmail.com>
+In-Reply-To: <20261231-mt6763-initial-v1-8-5511d03af302@erikinkinen.fi>
+References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi> <20261231-mt6763-initial-v1-8-5511d03af302@erikinkinen.fi>
 Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: b739a4d5c58ef134ec4dd62612cfe80e3b930935
+X-Pm-Message-ID: 9c3bb0abe0104574ed9f1921d0e33628d796e8a6
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,39 +67,64 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Friday, January 1st, 2027 at 2:52 AM, Erik Inkinen <erik.inkinen@erikink=
+On Friday, January 1st, 2027 at 1:47 AM, Erik Inkinen <erik.inkinen@erikink=
 inen.fi> wrote:
 
-> The Volla Phone 22 and the Gigaset GS5 share the same ODM design. List
-> both models before the SoC compatibles.
+> MediaTek's MT6763 family spans five CPU speed bins. The faster
+> Cortex-A53 cluster runs at up to 2002 MHz on MT6763, 2340 MHz on
+> MT6763T and 2496 MHz on MT6763TT. The memory controller supports
+> LPDDR3, LPDDR4 and LPDDR4X. Both Volla phones pair the MT6763V with
+> 4 GiB of RAM. The Volla Phone uses dual-channel LPDDR4X, while the
+> Volla Phone X uses single-channel LPDDR3.
+>
+> Describe the two clusters of four Cortex-A53 CPUs, PSCI, GICv3 and the
+> two SYSIRQ polarity banks. Add the architected timer, system timer,
+> watchdog and both application UARTs. Leave the UARTs disabled for boards
+> to select.
 >=20
-> Use the MT6769 compatible for the MT6769Z and retain MT6768 as the
-> common platform fallback.
+> Describe the private 32 KiB instruction and data caches and the 512 KiB
+> unified L2 shared by the four cores in each cluster. The sizes, line
+> lengths and set counts come from CCSIDR_EL1 on the Volla Phone. Both
+> clusters use PPI 7 for the Cortex-A53 performance monitors.
+>=20
+> The MT6763 UPower tables scale capacity in proportion to clock frequency
+> on both clusters. Use the same capacity per MHz for all eight cores and
+> let CPUFreq account for the different maximum frequencies. Fit the
+> per-core dynamic power entries to P =3D C * f * V^2, excluding leakage
+> and cluster power. This gives coefficients of 79 and 95 for the first
+> and second clusters respectively across all five speed bins.
 
-Is separate compatible really needed? mt6769 is essentially mt6768 with
-exactly the same peripherals and register map. They're mostly using
-different speedbins, and this can be handled using efuse parsing, because
-otherwise we'll end up with mt6769t, mt6769z, mt6769i, mt6769j and so on.
+Nit: maybe say 'vendor/downstream UPower tables' because there's also
+userspace program called UPower.
 
 > Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 > ---
->  Documentation/devicetree/bindings/arm/mediatek.yaml | 5 +++++
->  1 file changed, 5 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/arm/mediatek.yaml b/Docume=
-ntation/devicetree/bindings/arm/mediatek.yaml
-> index 37189fb177c7..c1560eb0685a 100644
-> --- a/Documentation/devicetree/bindings/arm/mediatek.yaml
-> +++ b/Documentation/devicetree/bindings/arm/mediatek.yaml
-> @@ -58,6 +58,11 @@ properties:
->            - enum:
->                - mediatek,mt6765-evb
->            - const: mediatek,mt6765
-> +      - items:
-> +          - const: volla,mimameid
-> +          - const: gigaset,gs5
 
-If I'm not mistaken, this phone has 'rephone' codename.
+...
+
+> +
+> +=09=09cpu-map {
+> +=09=09=09cluster0 {
+> +=09=09=09=09core0 {
+> +=09=09=09=09=09cpu =3D <&cpu0>;
+> +=09=09=09=09};
+> +
+> +=09=09=09=09core1 {
+> +=09=09=09=09=09cpu =3D <&cpu1>;
+> +=09=09=09=09};
+> +
+> +=09=09=09=09core2 {
+> +=09=09=09=09=09cpu =3D <&cpu2>;
+> +=09=09=09=09};
+> +
+> +=09=09=09=09core3 {
+> +=09=09=09=09=09cpu =3D <&cpu3>;
+> +=09=09=09=09};
+> +=09=09=09};
+> +
+> +=09=09=09cluster1_map: cluster1 {
+
+Why is there a label here?
 
 Best regards,
 Roman
