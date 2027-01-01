@@ -1,71 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798798319;
-	b=klW5N0Jbcl+OoJ+/lFIyBO+UBCsfEYWEA+yK/NKePXd0eqRF7Paa2CyJ4rzUAmdxucq5
-	 25ultuW3FpzAHhm/RtaEz5wbZGUUB3GJ3egFoEyDn51FWMT+J8U0hlrc4G3pLm7vjyC6g
-	 GU18Kpt1RQ+sEBpflGZ74Lpuc7dO6Kop7aRshw9KJwo0ki0fliDhTuiqAm9UMDJkrTgJW
-	 PvLAitgIrDqubxtRhArF7WFt33VZzZqS184Z+6cKz+I+qcsM4nz/dWehZSsEkMNKFQooc
-	 rIj3HxvnfL8ahgX/kkauLPqT2V6LnqADjhDVDcDg7XP9cMGKJa2+33EVUYvwHnVL7LQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798798319;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=j1V8fXCCmNDN5cKscsQct+T4V7tFf/n/dUzOYeKIkBk=;
-	b=sbg8Oxr3RY4sAvgdYjIRp/7m7VVqXap2IIgkQWya4jeBmlhBhbt+ieIBK/a244QgbbE7
-	 6+5I7/pvwKJGLGUwjlJM07Pucsh18QeQ4n0+MhzpKcjDhiECnYgb7exfSFM5Atxw08uz3
-	 cU9G8veThOWTFO3AkLcO7o6gY/TPcCYAaRcy0iKmsvT0LP+1mBqc0BicXd00N/Alzxuxs
-	 9qEqgBYHUtGC7BTZ0IIz2dHqcqbD5r7CuUP2KAW+ldD2IjXmRRxRkz0yPIJHLJCGPtVlY
-	 zsWBYjQ64aJD3W1rwKt7zHhnOfp8z54/++N9s8fFl3l+2Ok3ZhYD4dAtLh8LwGYubJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pACiNJ8e;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DEE08606A683;
-	Fri,  1 Jan 2027 10:11:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEE08606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798798480;
+	b=XPa8Ymrydo2aI/I4OYE4WwxpNp0qdPBRjuyJ9AJV+Z0AdhMgLs4c+lWLU2bRyu230wvJ
+	 W4P9JgO6MPfAAdFGvc5lsKwge4zoueAOpGM9e0zR95RWiJ+ntI3LJdecnqER1+8+AjIDK
+	 da+3KGY7/VIacbtIqCLkp5V7fqFrENqiRkYgxCN0cVjnoN6trp0sGS/D3S/xUXTvwVxrt
+	 hp0VZe/SmGysI8xMmVTMc+cImQtyvzdpY1khhCXj/+sCALznim7RstvdE+o0K3VsIpxRZ
+	 LVmW+SwB9CkgQb0aXhc+UQEuusVREGxgWF+8el6rm8QgcreB8xlvYG4TVgJuGiUGiCA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798798480;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jC87hc9qluQMxjD04KMbfPzesa3ADoatAtV+b6NZSTo=;
+	b=ERR39lX03pyWJMMEyJkjBa9jGTjWBY6QU4sb/frr7zjMLCp4ADHI5DTdRSGpS1M2MkQc
+	 yXZG8PQULIijbZGcEwSTAoxTxYrDWvP3yvrFbzhYWr+lrDofY2QE0KSlbWZhWFV8s3a8M
+	 lMjycAdz84PqqXk0ewWtiM4540Tw6ENJoYYoBsshMY9UMoEtAyvlNUIu+5P8DQwoWx0h2
+	 MwxSRExN0d+wsoRicrrpJd9LlsdllFYqH2s6lADLhvfKAm2RdmgqaryyLP7wTXPO3Gsp0
+	 QJBiveUx0f83CohnNFmS/ZLdkg82NDS0hjx3OLsRQhLUpoZMH7gB9jL1tuongKNmKtw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHmVOrb1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9C3B606A690;
+	Fri,  1 Jan 2027 10:14:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pACiNJ8e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=j1V8fXCCmNDN5cKscsQct+T4V7tFf/n/dU
-	zOYeKIkBk=; b=pACiNJ8ezdWBVT+PJN/zZTRbkWimmkBKygYj761SgUdASOv1Hb
-	FUlo7WQDL8WSQeQSc7tuSbHZwH+QPP7Qtf+i8R7a4wXwtWJ1NKGDZxY4QEUvGyvC
-	EefWi6VyZGhcafRe7N+LHwuPIR4rGAq0/FJ2bBo8n+poBI3azejqcvKkY=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.188.54])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgBH0ETaezdrYIu5AQ--.522S2;
-	Fri, 01 Jan 2027 18:11:38 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: lukapanio@gmail.com
-Cc: lee@kernel.org,
-	danielt@kernel.org,
-	jingoohan1@gmail.com,
-	pavel@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	deller@gmx.de,
-	griffin@kroah.com,
-	junjie.cao@linux.dev,
-	mitltlatltl@gmail.com,
-	andreas@kemnade.info,
-	dri-devel@lists.freedesktop.org,
-	linux-leds@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-fbdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/6] backlight: aw99706: Enable the chip before reading its ID
-Date: Fri,  1 Jan 2027 18:11:11 +0800
-Message-ID: <20270101101134.2728054-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205005118.884885-4-lukapanio@gmail.com>
-References: <20261205005118.884885-1-lukapanio@gmail.com> <20261205005118.884885-4-lukapanio@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHmVOrb1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798798479;
+	b=A9zaJMeHGKiORFLI6hnL4UTxnrthEuOTE/Q+PSqr7vxrcVyLDdZIX147a69qdrned6J8
+	 gn1OwmHKpwUg0nf6dw9oUatpEy3+jB6r9gV1X/73HhbRj4Byd1wNmGRLZXKlfMC1TCXWc
+	 8VbJsvgNqiGw1r2WvODx3aUb3H5AAQtRTU97DZoKMWfsabtJ5HJLaMaJk7CNmbNA0efTP
+	 qDUnqzWysy33jKZ5W3sL7+u2gU2qMgNUpFIdf5C8qoAPhdAG+Q1DSW0SBGUvhAUDv8TC8
+	 fAcLSyR21Fhjs/dJDqmUDL2gwAqqJ+8lYmPe2sB6l28nyEowcr850S9de3EW+LUY0kA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798798479;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jC87hc9qluQMxjD04KMbfPzesa3ADoatAtV+b6NZSTo=;
+	b=k9CZHV1XyzrVY58kHdkWQixu2QQEwHMLNiHPy3+BS3ZvJA/rELiV0vyrl+sJI3HY9s9o
+	 DMsE0vM7xi56CPNqUaFNxM7x+XzVCalfL382EGn0LojuIc59p8/cJytteuESEtuuHiiyR
+	 vKeJneSKjUkA5P6A6vfRMenxI5FwDdzMzrjgu6MVTNv0Io7VThzaEjHmJmpnIjSEjkQT0
+	 O7napwBmve9Uz1ncDztAAy0dVQZJ8z8EaFo5HZDueimwoj+5QlKIFTxTtLLnvct4Iq3r8
+	 WIdJk9TwH5lOi/TW2fRuNL8v4oDXg+0B8xby3tFNqgg8dpaueVics1kAOLdU38J6Tew==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 439371F000D2;
+	Fri,  1 Jan 2027 10:14:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798798479;
+	bh=jC87hc9qluQMxjD04KMbfPzesa3ADoatAtV+b6NZSTo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=XHmVOrb1Bk9JzTwOXVN2LPSp2DDFk9ZDZTM4AX6bAAUC9futRCiKgssNM/7BKqEaS
+	 RgpPu0zc/g1UotouQJM8tHu8T1SFwyZyZIykKWCTI4F+Kk+BCnUwBzHCf3OknvqdZo
+	 mr5mrfMYy30fg5SfeBMlu+fcHA9EHiUwXeWxYvwJ0mPdcMfw8lCNg/BGz08nr2tH/o
+	 acLnpApjJN+UofNBJa0VB7UpEPB00ewRW9eKTQMyIiW4l3zMBpo1dqm5J9zB3k+A0r
+	 R/6vYtTJh4tEXpKFkokWN0EHDHGtO9eeEaWDpHGJ70nxwHxtwLK7aR7TLS7jL8dH+B
+	 oh/HXK04nwQhA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BE22B5505E;
+	Fri,  1 Jan 2027 10:14:38 +0000 (UTC)
+From: Albert Wong via B4 Relay <devnull+nanami.yosoro.hk@kernel.org>
+Date: Fri, 01 Jan 2027 18:14:25 +0800
+Subject: [PATCH 3/3] riscv: dts: canaan: k230: Add SAR ADC node
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,34 +82,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgBH0ETaezdrYIu5AQ--.522S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYL7k0a2IF6F4UM7kC6x804xWl14x267AK
-	xVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j
-	6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gc
-	CE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxI
-	r21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87
-	Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIE
-	c7CjxVA2Y2ka0xkIwI1lc2xSY4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxAqzxv26xkF7I
-	0En4kS14v26r4a6rW5MxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
-	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8ZVWrXwCIc40Y0x0EwI
-	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWx
-	JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcV
-	C2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU87Ef5UUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARESB2s1lCiQ9gApso
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-k230-adc-v1-v1-3-44bda47fdd35@yosoro.hk>
+References: <20270101-k230-adc-v1-v1-0-44bda47fdd35@yosoro.hk>
+In-Reply-To: <20270101-k230-adc-v1-v1-0-44bda47fdd35@yosoro.hk>
+To: Albert Wong <nanami@yosoro.hk>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Conor Dooley <conor@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798798472; l=968;
+ i=nanami@yosoro.hk; h=from:subject:message-id;
+ bh=PXHi3RMJkfuMuKxLoddXpkbJ753KIKKLhfdkJAagTeM=;
+ b=tWlBKqxa4eqgHhWBpnWcXXS5aKKK858O8V+P384fqdTHRjH2BZonZSrHaXAnw61rh/Xa05tZa
+ UmlYYUPiO/eAzZDFrwwCSkWhPDiga2NI9aWsJ9/+sju8+pBE25Irk+Q
+X-Developer-Key: i=nanami@yosoro.hk; a=ed25519;
+ pk=547Q2jsqEWm9bjQGtAn/OBVUeMr6sXvlFoaDP8VMPnc=
+X-Endpoint-Received: by B4 Relay for nanami@yosoro.hk/default with
+ auth_id=1742
+X-Original-From: Albert Wong <nanami@yosoro.hk>
+Reply-To: nanami@yosoro.hk
+Content-Transfer-Encoding: 7bit
 
-> +	ret = aw99706_chip_id_read(aw);
-> +	if (ret != AW99706_ID) {
+From: Albert Wong <nanami@yosoro.hk>
 
-The old code also reports a failed read as an unknown chip ID.
-In a host test with regmap_read() stubbed, probe returned -ENODEV
-both for -EIO and for a successful read of 0x00.
+Add the low-speed SAR ADC node (adc@9140d000) to the Canaan Kendryte
+K230 SoC Device Tree.
 
-Since you're moving this check and adding err_power_off, could
-you handle ret < 0 first and jump there with ret unchanged?
-That would preserve the I2C error and still deassert HWEN.
+Signed-off-by: Albert Wong <nanami@yosoro.hk>
+---
+ arch/riscv/boot/dts/canaan/k230.dtsi | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Assisted-by: pi coding agent (LLM) for analysis, host testing and drafting
+diff --git a/arch/riscv/boot/dts/canaan/k230.dtsi b/arch/riscv/boot/dts/canaan/k230.dtsi
+index 6dcb628a9..ba82f3c98 100644
+--- a/arch/riscv/boot/dts/canaan/k230.dtsi
++++ b/arch/riscv/boot/dts/canaan/k230.dtsi
+@@ -163,5 +163,19 @@ uart4: serial@91404000 {
+ 			resets = <&rst RST_UART4>;
+ 			status = "disabled";
+ 		};
++
++		adc: adc@9140d000 {
++			compatible = "canaan,k230-adc";
++			reg = <0x0 0x9140d000 0x0 0x1000>;
++			clocks = <&sysclk K230_LS_ADC_APB_GATE>,
++				 <&sysclk K230_LS_ADC_RATE>;
++			clock-names = "apb", "adc";
++			resets = <&rst RST_ADC_APB>,
++				 <&rst RST_ADC>;
++			reset-names = "apb", "adc";
++			#io-channel-cells = <1>;
++
++			status = "disabled";
++		};
+ 	};
+ };
+
+-- 
+2.56.1
+
 
