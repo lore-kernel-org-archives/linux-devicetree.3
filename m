@@ -1,107 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798777907;
-	b=wVqyhxpNGnIgBa3pAJvGTXpyYHB8vvC+PTJ/PquyTfis4AExBY5k++YVRjRoFn5+qv9b
-	 GYV2fYjbOZdidLdAoivxOP+L9ybkuGtGflf7BD+6STjIrNP1oudIsUEq+EU07N+QFPD/b
-	 Nz1DNsCA6DUbEwHhljTf7knv3tAKDhOjog+4rGbJVaigXwPZxcYWwU4+yapd15n8j8RbR
-	 CHFcqoEImNEZuT0kEX450hw9ihYGzUBOu47o4Z6fLGRHEuGVlTzKRhefpNtdbFd5Lr5+O
-	 NNGUciyVyxT6KG5+QHdqYAFcM0YCImopbdoob4STNi/sZJ53vcDkpJUYmvq5gKTIcxA==
+	t=1798778896;
+	b=3XrlrWUx61Mv49vgvNEw1boDRcXGzNk/cg9mAcQU/qhzzUOrUo2T5gVM/cSdmDNY4wXB
+	 AgvmhqfaITs+5s3reWLGqZXC1I9x+d41GaElDIIMO8UQCRF2ZzIL7qxQj2Kn7YV0cTzGO
+	 gf/Bs7GA2X+E8QF9SLu4eQnBJnoEow34Nf991I+7DcefKVTtkUCi/f5kfSJfb8JBLp15S
+	 BR1ah7zcgYSD6O8dX+OMFmYfE6Pye4EpICrU0StfVkjwA9jYjGwiwNa8aOkwY+8HAipD7
+	 pQSCzbNofdNVn7chS8AwP1Ei0EBtC4QjO9oGuzQjmAICD8G5k4oTcsuzFYRFd+rSClA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798777907;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TlRrDi/ZBWSFlJbIKYRNsm85TzJLW/STSzK+yepbXog=;
-	b=ctsKErUiZyMBA1Ya9nR0jKCszMs7oPWJG4gyc8QiJvtm2HxVljCDoYTD28tYA4L+1+Ll
-	 mc90P+cMrSw7F+cv/79F9UC+ZPCStZcucJDN50gNBDaNpjlI2hUGSsEJeEPwovgsWc8XC
-	 9dKzNz6rbwS+BDhVgd0FEcGh2vHE5JwD7wX+BSE0NKlqCWF1Ubo5SLf9BhYHOaqoq4Ook
-	 6qgRNPfgS+Knm1Gj/Y2kIDs8BgeKGp4Z/pNaAkJE/ExpFjcrH8PpfURWeSB6WLXoo7ief
-	 26xvPyvlHiFIE6K5ziUZBDWBEK7FqIvLYn0bsN48J8Xl53G+puY6rZwTDNtBOHHT5FQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798778896;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Virus-Scanned:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Feedback-ID:X-SES-Outgoing;
+	bh=cEIoOD5MQLdt+lh4RYjTz3ps68hanZXFkWvZCnavDiY=;
+	b=vQ+QXnRAzct0nEsfAFEX5cm0vtAKgTP7SJ+Qj4xub0lOlpkhbA2+bLLORiRTNTcsitFr
+	 bE5NcMTeJSdm+ovMF/zErEqHA8eNH5ddpDzfODRQkpUB4szcV/hy/7ZZKrR6Hwh3KDtRz
+	 gLZ9sNW92RKU2FOjymZoiPc/pjoeDvSyZ0/wzQC42ItjCPkYg4PzFy8eQhbdSs0MN9vUw
+	 nE+Z9NRYwIqjSk/Lnafr/6gP5tfv+rvUq1kp8+4Damgo9DA3IoPon2ugVDDkwyepTp3jb
+	 NeQfp7Q4EpWxy5jkebnW1zR0r65lh3Uo6gCvuCKsh/F827m2YqVuSFbwTDQk5DnfYpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HXXZwyi1;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="KQPN/21X";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=retsim.com;
+	spf=pass smtp.mailfrom=us-west-2.amazonses.com;
+	dkim=pass header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=mC6ceaP1;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=rBpKksxJ;
+	arc=none smtp.remote-ip=54.240.27.34
+Received: from a27-34.smtp-out.us-west-2.amazonses.com (a27-34.smtp-out.us-west-2.amazonses.com [54.240.27.34])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72212606A31F
-	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 04:31:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72212606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 514C3606A31F;
+	Fri,  1 Jan 2027 04:48:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 514C3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=retsim.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=us-west-2.amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HXXZwyi1;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=KQPN/21X
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798777905;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TlRrDi/ZBWSFlJbIKYRNsm85TzJLW/STSzK+yepbXog=;
-	b=HXXZwyi14D4i4CsyV52ootqkiX4U64Akpfzm87H38AIzt9Ep08tpzVEAS13HVN/q7f0xRM
-	pExibNzFTk9mXK5qgkqW3svkxuXIgWfKWrLKsZ41Z7Oyo1iScnbpSyLCG/h/tVLPy5q+Eb
-	xKoFPeo9I+M7MRaMOLrUsae8Uxr2+KA=
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com
- [209.85.214.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-355-4XCAFFM6N7WAMYpPIyUcqQ-1; Fri, 1 Jan 2027 04:31:43 +0000
-X-MC-Unique: 4XCAFFM6N7WAMYpPIyUcqQ-1
-X-Mimecast-MFC-AGG-ID: 4XCAFFM6N7WAMYpPIyUcqQ_1798777903
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f7779e3249so78773415ad.1
-        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 20:31:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798777902; x=1799382702; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TlRrDi/ZBWSFlJbIKYRNsm85TzJLW/STSzK+yepbXog=;
-        b=KQPN/21X+Ws5Y7sDXue7GDaX8mZ7PuO6cRFFV5u3HCG9cJGd89cf6idlaTbJ3JBYk7
-         jA5ieN/ZfGpRjEufKEyCHIXNGuTyKAuRXuPtNHKNQtdj/gv/kuLkjTF3mbGC4PTE8Btj
-         ASwPHgSo/bvRVRw9ZyTLFAI7XWOk/QL010VrQJ/AwPyw6Ld/F7bvWYjR1XfKD3g0p0Xx
-         WP+caheExSOrw1cwBiXDcCcOu1kHf6d2IIfbYyY/kM3miyoFIzxkab/QRUfUPUiEzDYc
-         Gh3k1gVjfwK1GegGOBz1KL9eExEcoVMIkxsVhyYZ5Pz/8Cd3Ykr6NdtqAJQucTR5ZWPo
-         u8ag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798777902; x=1799382702;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TlRrDi/ZBWSFlJbIKYRNsm85TzJLW/STSzK+yepbXog=;
-        b=flBG/6mbqI4wxaNjJnxdsyfvPTxE6CcdtY7IwIya+8aiQmZ0slX9nR7d5bc+XgLCCI
-         ikW5+t54U0biezfau+G0mssnh2bDlDmL+q8Cv8n8w6EkffQEtkti50S/TiuXERsd8L9E
-         FQQDaGq8KQOmG+Oz51e2MsKhlCKujDrKJ0spciD/T55QRNJM0l0Pra8HVonhnC2bRLxn
-         TH8Bt6xfRs5MQmjxq8AwD1dT+EAX5z07xi71UMutKaBCDyF2kXqCX8FCytdxw+TtFMUM
-         9VCmTBm3CIiR2hBM2KYSCQU/3OCQhvFr/b9Qkr515aV6h/lma1x3ltF4N25BL6ZMGb/2
-         omuA==
-X-Gm-Message-State: AB4q+uHREUv4IZS9yONqWw41WGeMXaZNZKBrgBpiOVA3llmUe90AAAeL
-	TlDjyikUD/g7ofRibStcIRYaJjSezSCve+eDARqm3S8jopTRNtda4iADoXu+TMf5dvo+KR8eNEj
-	gDArphxWYpXcdkVaMey1l6ax3D7D3wd/gEIXYRF1Q/vYpDGlzuzUYiCMZn76GIg4=
-X-Gm-Gg: AZFdTZdmZaW1ECN3fk6zrhzzGecNHNT8avK7QJYNACt4ajONYeBRMCH6vK6MG4W7sbh
-	24Cvy8mLSUmxCBpZqA2Y9FUCJzh2oeZOyjEoviCVjDesqrbqEUkuLkUcfXAkHuqYxB8TKRrs9cZ
-	1UtLfOHb/1x868yxU5upjpmBkFFoUafZleNAkVk9ry0he36XiZvlM0IOKSyyXXyv2C6es9ImLsW
-	DxIrRgAIQFXgLm6xf3wVQ4G3d7kFJMllU4s6VjInyOUvh/y0/NVmDRbLXef/OxFsvaP8oDCAmFT
-	FZQGQahulHMSMmyT4dD/8ea0Ot0iPV343A2M1nHOt1/MUtv0h2kXX+EShI0AVeHcXu1X5fpL8Uh
-	pnTxWGbVHOXNHZqx+GZ2YsZ0BeHgrV1GCXqgDtNMDoerkKCNS1UZgEp3QNgaF+dCXgPD8qgH9ST
-	6pJc3JS0Qypr2fyC57EMUEBoj2a+joUJjpNsM0MLWFkzX3WP8Z0k3NAA==
-X-Received: by 2002:a17:90b:4a12:b0:3b9:c457:2c98 with SMTP id 98e67ed59e1d1-3bbbaeb5609mr23949400a91.5.1798777902321;
-        Thu, 31 Dec 2026 20:31:42 -0800 (PST)
-X-Received: by 2002:a17:90b:4a12:b0:3b9:c457:2c98 with SMTP id 98e67ed59e1d1-3bbbaeb5609mr23949380a91.5.1798777901815;
-        Thu, 31 Dec 2026 20:31:41 -0800 (PST)
-Received: from ?IPV6:2401:4900:1cc5:c01a:a412:b717:4b37:5af0? ([2401:4900:1cc5:c01a:a412:b717:4b37:5af0])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bd26279561sm2931960a91.11.2026.12.31.20.31.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 20:31:41 -0800 (PST)
-Message-ID: <d22cd967-3b61-48a2-a406-fe9a3a7e365f@redhat.com>
-Date: Fri, 1 Jan 2027 10:01:30 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=mC6ceaP1;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=rBpKksxJ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=abaygg6onarqet2uti4t4yyiczbpngnf; d=retsim.com; t=1798778895;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=x+8OmYa3nrKyMKnEHkbuhfs7c83a4C5W3XOja189vnM=;
+	b=mC6ceaP1T3S3FO+N8Y/NHrRFTgzqtwA6NjBLVGe1wk71j6O5A4lURa7nNgGr8Zvc
+	mBwkcJ5hZYMOCixfza9kBBtH8AG8pHbm89U0xXzfcJnxfrjNESz1zB3AkYvoO3SGshe
+	bEuEhAZpjDmzXiKjoul9nox1UNzWAgZGUAC8BNXI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798778895;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:Feedback-ID;
+	bh=x+8OmYa3nrKyMKnEHkbuhfs7c83a4C5W3XOja189vnM=;
+	b=rBpKksxJlCuQU1XUCZAh8kK/Aghd72rn0d0X77jT84dBnzfn+k4DfAyt3fbC8ggP
+	RP85V2uDXS2snVDHs+GrGd/x1ZMBq/gO0nVgtjB7kiomAUsKMlqnEKoW84zKvoAv/Gn
+	ZvDui768uuEHHHsvGfS1taYRWM+oOV6zPiCu55bg=
+X-Virus-Scanned: Debian amavis at 
+From: Lewis Lakerink <lewis@retsim.com>
+To: Kyrie Wu <kyrie.wu@mediatek.com>
+Cc: Lewis Lakerink <lewis@retsim.com>, 
+	Tiffany Lin <tiffany.lin@mediatek.com>, 
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>, 
+	Yunfei Dong <yunfei.dong@mediatek.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+	Ricardo Ribalda <ribalda@chromium.org>, Kees Cook <kees@kernel.org>, 
+	Hans Verkuil <hverkuil+cisco@kernel.org>, 
+	Fei Shao <fshao@chromium.org>, Haoxiang Li <haoxiang_li2024@163.com>, 
+	Chen-Yu Tsai <wenst@chromium.org>, 
+	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>, 
+	Tomasz Figa <tfiga@chromium.org>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, 
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+	Qianfeng Rong <rongqianfeng@vivo.com>, 
+	Irui Wang <irui.wang@mediatek.com>, 
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
+	Fan Wu <fanwu01@zju.edu.cn>, linux-media@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>
+Subject: Re: [PATCH v11 02/14] media: mediatek: vcodec: add driver to support vcp
+Date: Fri, 1 Jan 2027 04:48:15 +0000
+Message-ID: <010101a2cf93bccb-62873422-b9de-4fa3-bff7-42dbf75fe44c-000000@us-west-2.amazonses.com>
+X-Mailer: git-send-email 2.53.0.697.g625c4fb2daa
+In-Reply-To: <20261219093423.2468448-3-kyrie.wu@mediatek.com>
+References: <20261219093423.2468448-1-kyrie.wu@mediatek.com> <20261219093423.2468448-3-kyrie.wu@mediatek.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,95 +94,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] kho: read 64-bit subtree properties with
- get_unaligned()
-To: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org,
- baoquan.he@linux.dev, pratyush@kernel.org, robh@kernel.org, rppt@kernel.org,
- saravanak@kernel.org
-Cc: devicetree@vger.kernel.org, graf@amazon.com, kexec@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, liveupdate@lists.linux.dev
-References: <20261230185325.3308678-1-tatashin@kernel.org>
- <20261230185325.3308678-2-tatashin@kernel.org>
-Content-Language: en-US
-From: Mukesh Pilaniya <mpilaniy@redhat.com>
-In-Reply-To: <20261230185325.3308678-2-tatashin@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Feedback-ID: ::1.us-west-2.jZ+gdeR9TqNTaB6Dq50UPG8S0IjuYZETsFsi7SlhF6Q=:AmazonSES
+X-SES-Outgoing: 2027.01.01-54.240.27.34
 
-Hi Pasha,
+On Sat, 19 Dec 2026 17:34:11 +0800, Kyrie Wu wrote:
+> +wait_ack:
+> +	/* wait for VCP's ACK */
+> +	ret = wait_event_interruptible_timeout(*msg_wq, *msg_signaled,
+> +					       msecs_to_jiffies(IPI_TIMEOUT_MS));
+> +	if (!ret) {
+> +		vcp->ipi_id_ack[id] = VCODEC_IPI_MSG_STATUS_FAIL;
+> +		dev_err(&fw->pdev->dev, "wait ipi ack timeout! %d %d\n", ret, vcp->ipi_id_ack[id]);
+> +	} else if (ret == -ERESTARTSYS) {
+> +		if (retry_cnt++ < 5)
+> +			goto wait_ack;
 
-On 31/12/26 12:23 am, Pasha Tatashin wrote:
-> The FDT guarantees only four-byte alignment for property values. The
-> preserved-data and blob-size properties each have a 12-byte header
-> and an eight-byte value. Their values are 20 bytes apart, so one is
-> always misaligned for a u64 load.
-> 
-> A regular kexec with CONFIG_UBSAN_ALIGNMENT=y reports a misaligned
-> load in kho_retrieve_subtree(). The same access can fault on machines
-> that require naturally aligned loads.
-> 
-> Use get_unaligned() to read both properties and to compare the saved
-> address in kho_remove_subtree().
-> 
-> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> Reviewed-by: Chris Down <chris@chrisdown.name>
-> Tested-by: Chris Down <chris@chrisdown.name>
-> ---
->  kernel/liveupdate/kho_core.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-> index 055e0fa3e604..0c7dd2e9dbb9 100644
-> --- a/kernel/liveupdate/kho_core.c
-> +++ b/kernel/liveupdate/kho_core.c
-> @@ -1176,7 +1176,7 @@ void kho_remove_subtree(void *blob)
->  		if (!val || len != sizeof(phys_addr_t))
->  			continue;
->  
-> -		if ((phys_addr_t)*val == target_phys) {
-> +		if ((phys_addr_t)get_unaligned(val) == target_phys) {
-This fix for the reader makes sense to me for old FDTs already in
-memory, and AFAICT it's the only thing that can help there.
+Hi Kyrie,
 
-What I wasn't sure about - unless I'm misreading kho_add_subtree() -
-is that the writer still creates that same 20-byte stride. So a new
-kernel writing this layout to an old kernel that doesn't have the
-reader fix would still hit the misaligned load on the old side, IIUC.
+Sashiko reported a problem with this wait on v11, and I can confirm that
+it happens on real hardware:
 
-I know a producer-only fix can't help already-persisted state, but
-FWIW keeping your consumer fix and also making the writer emit a
-small dummy property in between (or otherwise ensure 8-byte alignment
-for the second value) would give us coverage for new->old as well;
-otherwise please note the limitation for updates.
+https://lore.kernel.org/all/sashiko-outbox-279296@kernel.org/
 
-If there's history for why we keep the layout as-is, please let me
-know and I'm happy to drop this.
+If the calling process has a signal pending,
+wait_event_interruptible_timeout() returns -ERESTARTSYS immediately. The
+signal stays pending, so every retry fails the same way and the driver
+gives up without waiting for the ack.
 
-Thanks for the series.
->  			fdt_del_node(root_fdt, off);
->  			kho_debugfs_blob_remove(&kho_out.dbg, blob);
->  			break;
-> @@ -1717,7 +1717,7 @@ int kho_retrieve_subtree(const char *name, phys_addr_t *phys, size_t *size)
->  	if (!val || len != sizeof(*val))
->  		return -EINVAL;
->  
-> -	*phys = (phys_addr_t)*val;
-> +	*phys = (phys_addr_t)get_unaligned(val);
->  
->  	val = fdt_getprop(fdt, offset, KHO_SUB_TREE_SIZE_PROP_NAME, &len);
->  	if (!val || len != sizeof(*val)) {
-> @@ -1727,7 +1727,7 @@ int kho_retrieve_subtree(const char *name, phys_addr_t *phys, size_t *size)
->  	}
->  
->  	if (size)
-> -		*size = (size_t)*val;
-> +		*size = (size_t)get_unaligned(val);
->  
->  	return 0;
->  }
+I ran into this by killing ffmpeg while it was encoding. The deinit
+message is sent from the dying process, so the instance gets freed while
+the VCP can still reply. That happened on 18 out of 18 kills with
+SIGKILL, and the late ack after the last one caused an oops in
+vpu_enc_ipi_handler() as the next encode was starting.
 
--- 
-Regards,
-Mukesh Pilaniya
+Could you change the ack wait back to wait_event_timeout()? That's what
+v1 to v5 used. I think it was changed in v6 because Sashiko commented on
+v5 that the checks for negative return values were dead code, but those
+checks can just be dropped instead.
 
+I made that change locally and kept the 100 ms timeout. I also made the
+IPI handlers ignore acks for instances that are gone. With both, I
+killed ffmpeg 20 times while encoding and 20 times while decoding, with
+no lost acks, timeouts or crashes. I didn't try killing a decode without
+the wait change, so I've only seen this with the encoder, but decoding
+uses the same function.
+
+All of this was on a Lenovo Chromebook Plus 14 (MT8196) running v7.4
+with the cabochon/linux rauru-7.3 patches and some local ones. They
+include v10 of this series and Irui Wang's v8 encoder series. I haven't
+run v11, but this part is the same there.
+
+An ack that arrives after the timeout could still hit a freed instance,
+so the handlers need a fix as well. Your "harden stateless decoder
+handling" series already has one for the decoder, and Juntao Hu has
+posted checks for the encoder and decoder handlers:
+
+https://lore.kernel.org/linux-media/20261209192802.65789-1-hujt25@mail2.sysu.edu.cn/
+
+Thanks,
+Lewis
