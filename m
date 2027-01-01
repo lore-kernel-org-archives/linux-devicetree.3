@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798836780;
-	b=acb2m90ZH5XTYvMfp/s+w9MFKGPX16JsUJkJR4YRN42cPNvdz2y+SccurGXRmN9SxSUe
-	 Vs88tChv+dYIu3SVexj9xWdu/J5tqO36F1n7XXuBI1adbBNwb9N7ZGGDnfJyBrBnHEAjX
-	 sHucPtS8VulU8c89K0W27TL64ej2mUPQDIdGe7eJrV4Ajdve847AXwi9WqhYXDHgKOf50
-	 Fii9Obk+/UHvkNPq5kEq5T+cuseiLBJCPLO8U2f8unTvoAEgyzvfg6Y4P3rTAUQYyX6L5
-	 bRnq4I1c1CUXHxEtKr30yOo74CMFNqt8By7SYmWMdxlqOz2tJ6JgwC2RMQmkO+jqLkw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798836780;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=UUBQwq/SfSy9thagoPlPNZkwoU/zbQowI11OaxPITe8=;
-	b=oumrsj8S/xz+Pm9AovRoK5yunx9MRkFPg+EyAB25mx6o1QFavlxineUlZkKd0+RtgDcU
-	 vEbgbMnQsKGAXsN4+j3OFnTSdTV6gk/H1S6rDpUNwpeYHoHPp6JmslpRi2ErxWhPYqWFk
-	 SOWyM5bMhvTiaD6kgL3GV5lC7Wby0b36WQ7NTJkL/RBegkzFWUV+PI4eDX22HnpQANbCA
-	 T3kWBUrrE4snmW2j2buAW5z70dfsmj7uS1GGJR4KswxnzghqBWgUqdo58/Kl4bUtOtFXs
-	 WrEIXH/uS1Fscao9q0i5UeSIOrh16JbPRdy+tTMUyQOX/NhhkwOhtUYAGk+DjzQx53Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OA0OuBGP;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798841167;
+	b=M9khvOmbOtqu4R3O9Z1FQrAu+DAt/mErxnkASZqZH/a4y/Lkge7cieEMceBEoOsnVG1V
+	 bBoROpLTDQcnFfIpK9+4wDg5N53WWiAUInhgaF+smmEFE5Vsj26gx0QxcPyIDw6JqmH59
+	 EVP653lPX6ysHks10nFMxkKQxptScNprqzFmCTflT8IsndOYQQo8C8kGwTu12HX2mB4Xj
+	 kh4MiNY+vCC1blRscuWkq9yYwxpSB0KlzEn2gKXs5M4FsoS8Oa0fujvxC1M1mS2pGVX8Q
+	 xOHEI8z3JAsqkZvlZH8mLrayNSm4CeSKAoZrbiOU2nk2CnbLaI1lMiFNzNcew4n9ZtA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798841167;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=fmopvl8dFv9+obvh/JLnj/X4Xmiv443ZVpUwknLaW74=;
+	b=QlfSE+9RMCRNH6xOfHvTNpN/8cxb3Xx1Z+DqtNBn2XTbJCeBhf3VPJ+ygNcCf51Nxp2p
+	 fUYhiELfBK2g9uAeaUMsJ/wzU6J9bitcJ0ah3bWwMWN0ZEZKQVpALZe375dwm6kZIQSxZ
+	 vpLYaSETXD3vnxYk6GLfIHhFZJPAp07me1kwJIq9r2YXmWIDq4aB7qLLo1/N5oX9+lfva
+	 bgv7vTlzn76aAXij6QhDNKxcNDXjVpZ8PnunCKHBfP/6ec+nbrkDCHLbQXnS/D8zT+kDc
+	 Q/OG6Ve6741Y5uJCsS0yku3OqHa7CMw4rflzc8VTdNx9p7Ph5W5Z2jU0jGInsYjqPZg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYAXwPaW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22181606A31F;
-	Fri,  1 Jan 2027 20:52:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22181606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE13606A31F;
+	Fri,  1 Jan 2027 22:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OA0OuBGP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798836778; x=1830372778;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=UUBQwq/SfSy9thagoPlPNZkwoU/zbQowI11OaxPITe8=;
-  b=OA0OuBGPukyo9gZVYWzrNNt4Gqe+mNQyz1kZ/3DeWQWNm4J6acHq+ZGU
-   bmxoLUyppZ6h0o5SFGKeS3MYtSIMs3BsUtZobMovBjskL9igWkjdlOWC6
-   cXKiW55YazlvlVxJCDgCUE6IW+B0Vq4x2kd2dIwJRLFW6xrmhsIIsfVnQ
-   NTAfWtx8i40klDIJxAswmiim61Yvl+Tu5/5tRVW3yVLISAtLVi6MeaxoC
-   NRfS/315lN5USf07vomPYDaBV2o2uWPHODCwnrCZAZS9mmB/jbzoTqlfW
-   UrNB6a2YMAjY5xBsbiOEGUi0DGUTXCI5RyWmcuXXnRest0nSzbv4wWaU+
-   g==;
-X-CSE-ConnectionGUID: 3pfhcTFuTKabN14UmDiswA==
-X-CSE-MsgGUID: xvBhOjeZSAyO0N7FqIEUuA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7689259"
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7689259"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 12:52:58 -0800
-X-CSE-ConnectionGUID: RjjznBDYThaVP/kTR4dTlQ==
-X-CSE-MsgGUID: OJcaCJOsQMyidXoSbIs2BA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="21168331"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 01 Jan 2027 12:52:54 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjjcJ-00000000123-1D7X;
-	Fri, 01 Jan 2027 20:52:51 +0000
-Date: Fri, 1 Jan 2027 21:52:20 +0100
-From: kernel test robot <lkp@intel.com>
-To: Conley Lee <conleylee@foxmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev, devicetree@vger.kernel.org,
-	Corentin Labbe <clabbe.montjoie@gmail.com>
-Subject: Re: [PATCH] net: sun4i-emac: add TX DMA support
-Message-ID: <20270101214943.MHWZLF5I-lkp@intel.com>
-References: <tencent_32965FD37C812A1B82C7C4BB70816129C706@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYAXwPaW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798841167;
+	b=pStMd3WVFngHbGUrzZ9zvafNnS4ODhH77L7gm0DnLbH+911zQew0np0CqneybzN968q+
+	 4nsSEh4o2PgmC0dCLbd/taQB3NLzfI5YVuLzjeNdp3XUqX+rw6DaA1DDvrKU+dH6uuDfn
+	 x+Da8uRYzzl+qxbfnRF/cx1WKbe4Z3e+VofZphsLZqE3/K6mx3CV+6VN+e47NVsiiinNJ
+	 vdPbC+WfjCyZyOESHNMEkxKAl5u9vE4vSUMacoQrRmQUxJh6SZveUEXPmW4okOmeH20aD
+	 HWVGiX1gOcSduZVPP1Q0h8qq5Cuu0w5wAF1EgRwiEvGsMF//kqVzXjd0i0nhSo9CQkg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798841167;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=fmopvl8dFv9+obvh/JLnj/X4Xmiv443ZVpUwknLaW74=;
+	b=LPgerJD+pEGijwF0lYA7EyfHbcVRTOLFD0uF0ZxMlQfGhfxV3tErgnmXXJejw2HwCZ4J
+	 KmPRaM+7Z5AfZk0dM3IOfIBREP6SoOUerRCCpccncT/ksuzKQ/DyVzXcZOgbJcuwUs/ZJ
+	 p7MNwnAy+Q72+PMAHoPRSDhBUUhun37/Z4OZoSO+gRe7Gq8V4ZybZNidu6BxB92jad53b
+	 bllK50HVWgS9h9TPhMdgTKhBKdFWnaNn19HN5My1WTrtCPEWIBKTInmfQrYd1+TbMH4L2
+	 U7Kdj6QkpzQnQhJ5YSPsjW52lrRHrCaf09hBNop6rK+3JilCX9ST3xl5BemDX58InFA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AFDC11F000C4;
+	Fri,  1 Jan 2027 22:06:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798841167;
+	bh=fmopvl8dFv9+obvh/JLnj/X4Xmiv443ZVpUwknLaW74=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=eYAXwPaWpXFWk0OdmMRMgyubmGhHCmPhDV/CkbAyWOgXP65HwXB6WUiYxW2+v8zXq
+	 lioeH/W+j37u25FR0TbN92+3/ATB5Ba8Iho3HFpfhUBKjYX9avVQW9X9BfUJal+t/R
+	 pWJuNyANASkKtz5Sh37zsxF3NXfa0Hnnuvy+6a2W+PV8nv4h0nZpzO+tDfhngc6R2n
+	 QPVi7ba/1N9Q1mZ4DE16IaVOFwQoIZm3/x3yVGlRm3d6cI33609o44HfwutiLHf6aN
+	 peDFoZEGzBFeb2c93v/HQtTaKF2/kLRd0CiuooRUm85Z/bIl0q9SJWqK8ufnEilFyX
+	 bgy7sLYWhtQcA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0F1F159341;
+	Fri,  1 Jan 2027 22:06:06 +0000 (UTC)
+From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
+Subject: [PATCH v7 0/2] watchdog: gpio: Support reset-enable GPIOs
+Date: Fri, 01 Jan 2027 22:04:55 +0000
+Message-Id: <20270101-gpio-wdt-enable-gpios-v7-0-9c1e3c7b6673@wizle.tech>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,57 +83,148 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_32965FD37C812A1B82C7C4BB70816129C706@qq.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAcjOGsC/43OyU7DMBQF0F+pssbI89AV/4FYeHhujKqkik1Sq
+ PLvOGETFEXg3bX9zruPJsOQIDfn06MZYEw59V0N6unU+NZ2F0Ap1NxQTCWhhKDLLfVoCgVBZ90
+ V1pxRxJhw6onWHDd19jZATPfVfX37yfnDvYMvC7b8cDYDcoPtfLtcTbb4NvQX1MG9LO9tyqUfP
+ tdiI1mcvzqMBGEknYhRiCgcDi9T+rrCc4G6Yikx0n8xtDIESwpEknrEjmFbhh0xrDIOAhbRaGu
+ 43zF8y4gjhldGSx48E0xawneM2DBUHTGiMsFYHA3RFJTeMXLLmCNGVkZZFpxQihrFfjHzPH8DW
+ jQMt1ACAAA=
+X-Change-ID: 20261211-gpio-wdt-enable-gpios-f00142c18840
+To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Robert Marko <robert.marko@sartura.hr>
+Cc: linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Anatoliy Oleinikov <admin@wizle.tech>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798841164; l=5819;
+ i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
+ bh=tqmKi8BJfF2rWdFqBXTurJbbbeVVk17PzQ939JrIzVc=;
+ b=JNesIyC6KddnfF2UV27fvfBl9Ur5SR+7RoLNScJjArlB29kJaOeD453cL+NfMZMr5fVopkE6j
+ P4fEUqo3FU9B+GnF1LhDdOxBGxA5N+cK5iHgwCn0EFip+Lj0jJPsUF1
+X-Developer-Key: i=admin@wizle.tech; a=ed25519;
+ pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
+X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
+ auth_id=1720
+X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
+Reply-To: admin@wizle.tech
 
-Hi Conley,
+Some boards gate the reset output of a GPIO-fed watchdog with GPIOs: the
+watchdog resets the system only while those lines are asserted. They must
+stay deasserted until the watchdog is fed, which rules out a gpio-hog.
 
-kernel test robot noticed the following build warnings:
+This series adds reset-enable-gpios to linux,wdt-gpio. The driver asserts
+them once the watchdog is fed and deasserts them before it stops. An
+enable GPIO was proposed for this binding in 2015 [1], without a
+follow-up.
 
-[auto build test WARNING on sunxi/sunxi/for-next]
-[also build test WARNING on v7.4]
-[cannot apply to net-next/main net/main linus/master next-20261229]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+The board that needs it is the TP-Link SG2218 switch (RTL8382M): its
+TPV706 resets the board only while two active-low lines are asserted. The
+OpenWrt support for the board carries these patches [2].
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Conley-Lee/net-sun4i-emac-add-TX-DMA-support/20261229-183207
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git sunxi/for-next
-patch link:    https://lore.kernel.org/r/tencent_32965FD37C812A1B82C7C4BB70816129C706%40qq.com
-patch subject: [PATCH] net: sun4i-emac: add TX DMA support
-config: arm-defconfig (https://download.01.org/0day-ci/archive/20270101/20270101214943.MHWZLF5I-lkp@intel.com/config)
-compiler: clang version 20.1.8 (https://github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101214943.MHWZLF5I-lkp@intel.com/reproduce)
+v4 was tested on the SG2218, on a 6.18 backport: booting, rebooting,
+unbinding the driver and a kernel panic with always-running, and opening
+and closing the device without it (including a 1 s timeout where only
+user space feeds the watchdog).
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101214943.MHWZLF5I-lkp@intel.com/
+[1] https://patchwork.ozlabs.org/patch/501465/
+[2] https://github.com/openwrt/openwrt/pull/27401
 
-All warnings (new ones prefixed by >>):
+Changes in v7:
+- If stop() cannot deassert all reset-enable lines, leave the next feed to
+  the worker of the core. The direct feed of v6 ignored the minimum
+  interval between two feeds (Sashiko)
+- Let stop() do nothing if the watchdog is already stopped, as the reboot
+  notifier may race with closing the device (Sashiko)
+- If the registration fails, deassert the reset-enable lines if they were
+  asserted, and also disable a watchdog that user space has started
+  (Sashiko)
+- Add the Reviewed-by of Krzysztof Kozlowski to patch 1, given for v5 and
+  missed in v6
+- Link to v6: https://lore.kernel.org/linux-watchdog/20261229-gpio-wdt-enable-gpios-v6-0-7a3db5772973@wizle.tech/
 
->> drivers/net/ethernet/allwinner/sun4i-emac.c:1240:26: warning: unused variable 'db' [-Wunused-variable]
-    1240 |         struct emac_board_info *db = netdev_priv(ndev);
-         |                                 ^~
-   1 warning generated.
+Changes in v6:
+- If stop() cannot deassert all reset-enable lines, log the error, feed
+  the watchdog, set WDOG_HW_RUNNING and return 0 instead of the error.
+  watchdog_stop() clears WDOG_HW_RUNNING before it calls stop(), and
+  clears WDOG_ACTIVE and updates its worker only if stop() returns 0, so
+  with v5 the core fed the watchdog only until its timeout expired, and
+  the system was reset. Found in the review of the OpenWrt backport [2]
+- Link to v5: https://lore.kernel.org/linux-watchdog/20261227-gpio-wdt-enable-gpios-v5-0-d9a0f9182e78@wizle.tech/
+
+Changes in v5:
+- Rename enable-gpios to reset-enable-gpios, as its meaning differs from
+  the common enable-gpios, and drop the change to
+  gpio-consumer-common.yaml (Rob Herring)
+- Drop the Assisted-by trailers (Guenter Roeck)
+- If start() cannot assert all reset-enable lines, deassert those already
+  asserted, disable the watchdog and leave it stopped. Set WDOG_HW_RUNNING
+  only in probe(), so that a failed start() does not leave it set
+  (Sashiko, Guenter Roeck)
+- If stop() cannot deassert all reset-enable lines, let the next ping
+  assert all of them again (Sashiko, Guenter Roeck)
+- Check the errors of the GPIO calls that feed the watchdog: a failed feed
+  is returned from start(), ping() and probe(), does not assert the
+  reset-enable lines and does not flip the saved level (Sashiko, Guenter
+  Roeck)
+- Disable a watchdog started in probe() if its registration fails
+- Mark a watchdog taken over from the bootloader as running, once its GPIO
+  is an output; otherwise ping() would skip it
+- Link to v4: https://lore.kernel.org/linux-watchdog/20261215-gpio-wdt-enable-gpios-v4-0-864dc3536a14@wizle.tech/
+
+Changes in v4:
+- gpio_wdt: assert the enable lines in start(), after the first feed,
+  so a watchdog that user space starts is armed even when the core does
+  not ping it, as with a timeout of 1 s (Sashiko)
+- gpio_wdt: keep enabling a watchdog that runs from probe on with the
+  first ping of the core, as its registration may be deferred; with
+  handle_boot_enabled=0 that happens when user space opens it
+- gpio_wdt: track the enable state, so that pings stop driving the
+  lines once they are asserted (Sashiko)
+- gpio_wdt: get the enable lines as they are for an always-running
+  watchdog (Sashiko)
+- Tested again on the SG2218 on a 6.18 backport: with always-running,
+  and with a test devicetree that leaves only user space to feed the
+  watchdog, with a timeout of 1 s
+- Link to v3: https://patch.msgid.link/20261213-gpio-wdt-enable-gpios-v3-0-bed05f98a94c@wizle.tech
+
+Changes in v3:
+- gpio_wdt: enable the watchdog from the pings of the core only, so not
+  before the core feeds it, e.g. ahead of a deferred registration
+- gpio_wdt: serialise the operations with a lock, and neither feed nor
+  enable the watchdog after a stop, which the reboot notifier runs
+  without the lock of the core
+- gpio_wdt: keep the enable state of a watchdog taken over from the
+  bootloader
+- gpio_wdt: fail stop() if the enable lines cannot be deasserted
+- Tested on a 6.18 backport on the SG2218, with and without
+  always-running; taking over a running watchdog is build-tested only,
+  6.18 has no such path
+- Link to v2: https://patch.msgid.link/20261211-gpio-wdt-enable-gpios-v2-0-1062e1611115@wizle.tech
+
+Changes in v2:
+- dt-bindings: allow two enable-gpios for linux,wdt-gpio in the common
+  GPIO consumer schema, which allows one, and use them in the example
+- Link to v1: https://patch.msgid.link/20261211-gpio-wdt-enable-gpios-v1-0-6b5ff55f5b0d@wizle.tech
+
+---
+Anatoliy Oleinikov (2):
+      dt-bindings: watchdog: gpio: Describe reset-enable GPIOs
+      watchdog: gpio: Support reset-enable GPIOs
+
+ .../bindings/watchdog/linux,wdt-gpio.yaml          |   9 ++
+ drivers/watchdog/gpio_wdt.c                        | 180 +++++++++++++++++++--
+ 2 files changed, 173 insertions(+), 16 deletions(-)
+---
+base-commit: 679a863b3e2f20e25e510d628fc27b610d618517
+change-id: 20261211-gpio-wdt-enable-gpios-f00142c18840
+
+Best regards,
+--  
+Anatoliy Oleinikov <admin@wizle.tech>
 
 
-vim +/db +1240 drivers/net/ethernet/allwinner/sun4i-emac.c
-
-492205050d77bc Stefan Roese 2013-05-30  1236  
-492205050d77bc Stefan Roese 2013-05-30  1237  static int emac_resume(struct platform_device *dev)
-492205050d77bc Stefan Roese 2013-05-30  1238  {
-492205050d77bc Stefan Roese 2013-05-30  1239  	struct net_device *ndev = platform_get_drvdata(dev);
-492205050d77bc Stefan Roese 2013-05-30 @1240  	struct emac_board_info *db = netdev_priv(ndev);
-492205050d77bc Stefan Roese 2013-05-30  1241  
-492205050d77bc Stefan Roese 2013-05-30  1242  	emac_init_device(ndev);
-492205050d77bc Stefan Roese 2013-05-30  1243  	netif_device_attach(ndev);
-492205050d77bc Stefan Roese 2013-05-30  1244  
-492205050d77bc Stefan Roese 2013-05-30  1245  	return 0;
-492205050d77bc Stefan Roese 2013-05-30  1246  }
-492205050d77bc Stefan Roese 2013-05-30  1247  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
