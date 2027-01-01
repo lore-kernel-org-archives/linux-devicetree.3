@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798788176;
-	b=q5mMaihwh1/x8bEA1mkfe5IVUIr5owWi7TD+xTCosorCEBHu7MqAtYRbpqClR/uGKGDy
-	 Ggq+GWsKtQyS8ENngqFqjReBdaYUrcWMv7/KD15VhXXrOju7Wvdnpd5vynUBTPTmxynwy
-	 H061yaOGyWFWTpJzA+rg24dzyy0MbsIotP8aTtRGf3QK6vjYS9TyejIoYfjkuYqZh3JdU
-	 yoGeSy3SmrT1BqRW+SMI4a0zFxPjhkaRM4Rtb0AwZBhlp8/ELwaGw0wVbq9cPybhrLYTk
-	 ZKVpT9Mv3SwL7Fr2aAYmh5rFl1l0CqHtrMZ10C+w55DfaDY2bMiDohTwySgoTz9H1Jg==
+	t=1798788689;
+	b=pt2yzjPP6wcvROMr46lTJ4ALP6j79hXD1WleCh+ZTDTcbvi9WkBeLKtmWMM6o8ZpnLPc
+	 7Nfmn1Bs7tmlzN3EsLUt+7bpnjGBbqTrBp29FhU8f0nyAcNKRk4KIhKyRc3eYb9F1SqHn
+	 qnWuzquG5itKUy2se67jk8S6zI8XthcdJCgspxMasoCq6jvWViedEnNOj8r/0AxE6bCDV
+	 1PalKFnme7hQulnpGj41oFGRyYM8JFr4Nsy+fXpJq8qDZMhg31KlmmWWDPqSPHTIpIhjE
+	 a6UPCF5YVKD/y5XLa7c9UlwgK/Su4LTFKjndKmhGt9wzJXJG6yLe6sNTQNaH3rCo2Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798788176;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nf6fXqrJ+H8OlT/Nxlzna9/yNfnRK+pjmpYFlDLtoDc=;
-	b=Xx+A+1CJ4h/3PMZw1eW2ZxGfHRGImms2+lxgC4eVZFm6NKiBo9bVvo4zjamieeWT/uWD
-	 Fhmmy9TeY7K8P8nnZzREseNFVgMR5S1WyWRP1RFxeogr57hat4j6fmaFk6WmwtupD6WOU
-	 v0HirYub/Hp9m5Ip6pWQQrps22bYJZniRxQzlwqzh+szLSnX3hjToellG0G0puI8g7z1J
-	 IHUXZiokG1mfZq0dOwj3GtnhnEjjnFLJWrj9eoZX5LaXIhpb//03MV3XLfHEAcGLgD4wV
-	 kinOqJjZ/Wih8BTe6SHQV1q62UZQ0zqncqYJXZVVvg1aeh7WhqOWt0d9/EdNA2zjZcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798788689;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AzYc1cb7DgYITMxZ0b+m+fXwgzHzwF/gxwohgPrrC6U=;
+	b=buposWLDfSnmCrQ9BtjEv2KQ/elvhxpxpIOJhQAGS3zfMrzWJiUY6WSdB588C5FpgKsp
+	 ksPg4wpLq7TMjH586gabtawCVwWrChxIrKHXNKwO7TrhodA6XiDbzvUG9jSRrNPHikl0B
+	 BmeKJNCfAJCXfqh4H58mVkF3GVUx0heBzYNLWQIjJcpcWgjDxl3RCiotal3KOUCVEedMg
+	 JLxDU2suO05wA8ZTnW131JbYh7ueUtl3cq0KyC0IWlg55urOJRdMteqKxXC38WYY3t29E
+	 OJJ4HwqKUMAjogMGwnTehKTLDpj3Mf99SZBQFitoVwWIXQmsz8QDmgw9RpNfqWRYriA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRod7QRe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="COS8/cXy";
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13007606A31F;
-	Fri,  1 Jan 2027 07:22:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE4F606A31F
+	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 07:31:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BE4F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRod7QRe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E6221F000CA;
-	Fri,  1 Jan 2027 07:22:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798788175;
-	bh=nf6fXqrJ+H8OlT/Nxlzna9/yNfnRK+pjmpYFlDLtoDc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QRod7QRe8jXuepzlkDHm7fh0VTEnEiJFbGfwPaQghlRx7mqhCbgzrm1CWMdcZ8EMy
-	 gwDFTAk/0cdbId987uf7iT3TJPV+mVC+vQaO9riFlT+WA6HvTvypeJ0nEY66CrEViY
-	 SD6vgnU1cUMMkJesMEEFx+ZV7XLKgZLBhZca++Scbwwy5fPj0LXyXSlyK0sQojoK+/
-	 /70LKqp6qfyPSaE+A9WvjUPVp8kg9/TdkK5t66Heq0Is8JQ6l5nsrSoGTd5aocireM
-	 ZkAfkE1HaioT7Eh27N4MHFDEJEL2vgW6laW5IYF1LKqGeZrL66QoTtuhb7owvSje4M
-	 uFFW2pzz2epvQ==
-Message-ID: <sashiko-outbox-294544@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 2/2] input: misc: Add PixArt PAJ7620 gesture sensor
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Harpreet Saini" <sainiharpreet29@yahoo.com>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20270101-paj7620-v9-2-9fa842085045@yahoo.com>
-References: <20270101-paj7620-v9-0-9fa842085045@yahoo.com>
- <20270101-paj7620-v9-2-9fa842085045@yahoo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=COS8/cXy
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso3599256a12.2
+        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 23:31:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798788688; x=1799393488; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AzYc1cb7DgYITMxZ0b+m+fXwgzHzwF/gxwohgPrrC6U=;
+        b=COS8/cXyvB3cxawp2oa9j9bH+SWRaBpCX12ckychTYf6Jb/6OZMvvw6J1js2kmJcpN
+         ovR+1Vf5VpQaKdRuSdmZj0PBXlKMJ4wpaB5tR1IIsa8T4IXWadBm9KONcTbSYPxyJp1h
+         l2IRwpxjuje2pbIIMSLyFSj19xLdcGwBxAHx2IUmWNtFrVEgflDs5wJvT33cGQThweDP
+         oBlHhW6GFMZrbJydvln8XH4j1ATuWlkxpg7LUxyXqdu1xE8EnN4joENOJc3T5393mcj0
+         XLwKhLpsM49cjQhHTe1b1m4vG/ti7C4QsUJrEpsmoyWCF7siRL/H5tcVaixJ/kN8tH9g
+         gAEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798788688; x=1799393488;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AzYc1cb7DgYITMxZ0b+m+fXwgzHzwF/gxwohgPrrC6U=;
+        b=0uQrnkD3urB2anr8XKhW7iTziZNO3DlLCbmslpnib7N2a+qjzFnH4ZOA7a6YBs2gu4
+         0eBogD+8jOAlHqAgUz+EsQOnCau0P2gGqobvIKIdaPlj9wsqZn7d0OOt6zjZmkX3YgvW
+         Z5Z3DnkUlChdZslSo8sjdfyyw301rkuejZs2vd1qaMD7Ljut2FiQDje2JLBguk+PuoVX
+         MShKSiCeuJSm04388Hq7/QTFY2D4ZAyrnxVwCBwKt/JYENQLrU4AL2GD57DV/egDMHVF
+         p9IU0J/yJtIG87IhNlyAyIo9F6rMqjriOcFHoNtj+I2O4HTq/ESX1y6gPJ9a8KkqDyi5
+         RgCw==
+X-Forwarded-Encrypted: i=1; AL+hErFjHVjDqKZbqGvSRY+gCfPlBccNmZhVE9Cx+e4TV//4sPqAq47RAFWN/GOzN2aQdfS8XdSiXsf8qcPs@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfeHoZ8zvO94M1aieshPqB7HojREX/RtWZ/s219j1ElvwejQDO
+	jI7X1wB8UCd/C68J0bP/MTH+eR5Kc0xqYUAVh08Aghu0NlMRsXKgL6N8
+X-Gm-Gg: AZFdTZepB2X8bUKUllvx+GPbbz/mNJCCUZlUifGhBkQ7a63zWTIxPRC9UzRivIWUE7q
+	8koSPcSRN7BJgWHgheDlp0Pi4MvU7UBVOn9kKOS4dBuGXnQ5AwGqhNGQkuVDa3kXGlUwDV+AB6X
+	7QEcw0/3pG9i1XTZZnu7VPfx94uM/DGgtZaHjbFl4aWF3XPBTbylRjqlqDJeIFWEuQtgC5ObfET
+	vHz9N8ByDxMk96qspAYGhjNtS3YzgAUwdAPnYAD150J+OBc3d++SWcweiM2F4eaD1uJhD71kdpg
+	LY4wUjaSA0vaevWB3ecUUBBahYCzdTFqK03XbFtLyIxmy7pVQZDH0jduOCDRo4KuOLQsgrZpPPv
+	o4Smr8EgKVA1ONKo6aGuNv6E/0DHbyYRqLp87l0/gMqBtq7RQF8e/PTp7mlXnX9v0ofo0FDyzhS
+	CJfvNQMUrxlM+LRs1HZfcMUql/WpNyzreTmC1oMVlOdptULpDd9s5BZv1JZGPzppLUKEHIPG7d0
+	gwdFIeWfRstX3jHYDeupDhoj0RiMX+5ov4XwpuKoa8h76AAMbHN46kPs6+Ua154qrzLyiFlp9ov
+	NzAqL/CC0g/DLwzYF9P80dm3VI4kFj8GmcSSJd6XsQ/mgtk7Mxa0sgdr5EPLnW/JOXc0UN8h12V
+	FdMCROg==
+X-Received: by 2002:a05:6a20:7343:b0:42b:ed72:4302 with SMTP id adf61e73a8af0-430dce390f0mr27448609637.30.1798788688137;
+        Thu, 31 Dec 2026 23:31:28 -0800 (PST)
+Received: from DESKTOP-IMM9V9V.tail754a39.ts.net ([183.234.199.43])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce465f05a12sm13244522a12.26.2026.12.31.23.31.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 23:31:27 -0800 (PST)
+From: Yutao Zheng <its.ithaix@gmail.com>
+X-Google-Original-From: Yutao Zheng <its.IthaiX@gmail.com>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	John Clark <inindev@gmail.com>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	Yutao Zheng <its.IthaiX@gmail.com>
+Subject: [PATCH] arm64: dts: rockchip: Fix SD supplies on NanoPi M5
+Date: Fri,  1 Jan 2027 15:31:14 +0800
+Message-ID: <20270101073114.362096-1-its.IthaiX@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,127 +102,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 07:22:54 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] input: paj7620: edge IRQ can wedge in paj7620_irq_thread()
-  without draining
-- [Medium] input: paj7620: enabling sensor IRQs before enable_irq() can
-  wedge edge IRQ
---
+The microSD card slot is powered by the GPIO-controlled vcc3v3_sd_s0 rail
+(MICROSD1 pin 4, VDD, switched via Q5620 from vcc_3v3_s3), while the
+SoC's VCCIO1 domain for SDMMC0 (pin 2A8, VCCIO1_VCC) is supplied by
+RK806S-5 PLDO5 (vccio_sd_s0, pin 65), which can switch between 1.8 V
+and 3.3 V.
 
-commit ee97f8b6d38a92873885c10b0b6e1792894c6e7a
-Author: Harpreet Saini <sainiharpreet29@yahoo.com>
+The controller node currently uses the unswitched vcc_3v3_s3 as vmmc
+and the fixed 3.3 V card rail as vqmmc. This prevents the MMC core from
+switching signalling voltage for UHS-I cards: on a NanoPi M5 with an
+SDR104 card, the kernel logs "Skipping voltage switch" and falls back
+to high-speed mode at 50 MHz (3.30 V).
 
-input: misc: Add PixArt PAJ7620 gesture sensor driver
+Connect vmmc-supply to vcc3v3_sd_s0 and vqmmc-supply to vccio_sd_s0 as
+wired in the NanoPi M5 LP4X 2411 schematic (pages 8, 14 and 16). With
+this change, the card trains in UHS-I SDR104 mode at 198 MHz (1.80 V).
 
-This commit adds an I2C input driver for the PixArt PAJ7620 gesture sensor,
-reporting nine hand gestures as input key events with power-down on close
-and system sleep PM support.
+Fixes: 96cbdfdd3ac2 ("arm64: dts: rockchip: Add FriendlyElec NanoPi M5 support")
+Assisted-by: Codex:GPT-6
+Signed-off-by: Yutao Zheng <its.IthaiX@gmail.com>
+---
+Tested on NanoPi M5 via temporary kexec using the same pure-mainline
+7.4.0+ Image built from 84298131257d (parent 4282ca8931bb), changing
+only these two supply properties in the DTB.
 
-> diff --git a/drivers/input/misc/paj7620.c b/drivers/input/misc/paj7620.c
-> new file mode 100644
-> index 0000000000000..5ae0198df52ad
-> --- /dev/null
-> +++ b/drivers/input/misc/paj7620.c
-> @@ -0,0 +1,427 @@
+Before (4282ca8931bb DTB):
+  dmesg:
+    [    6.496954] mmc0: Skipping voltage switch
+    [    6.960394] mmc_host mmc0: Bus speed = 50000000Hz (req 50000000Hz, actual 50000000HZ div = 0)
+    [    6.960578] mmc0: new high speed SDXC card at address aaaa
+  /sys/kernel/debug/mmc0/ios:
+    actual clock:   50000000 Hz
+    timing spec:    2 (sd high-speed)
+    signal voltage: 0 (3.30 V)
+  /sys/kernel/debug/regulator/regulator_summary:
+    vcc_3v3_s3 -> 2a310000.mmc-vmmc (3300mV)
+    vcc3v3_sd_s0 -> 2a310000.mmc-vqmmc (3300mV)
+    vccio_sd_s0: 3000mV (0 consumers)
 
-[ ... ]
+After (84298131257d DTB):
+  dmesg:
+    [    2.394210] mmc_host mmc0: Bus speed = 198000000Hz (req 200000000Hz, actual 198000000HZ div = 0)
+    [    2.434864] dwmmc_rockchip 2a310000.mmc: Successfully tuned phase to 78
+    [    2.434874] mmc0: new UHS-I speed SDR104 SDXC card at address aaaa
+  /sys/kernel/debug/mmc0/ios:
+    actual clock:   198000000 Hz
+    timing spec:    6 (sd uhs SDR104)
+    signal voltage: 1 (1.80 V)
+  /sys/kernel/debug/regulator/regulator_summary:
+    vcc3v3_sd_s0 -> 2a310000.mmc-vmmc (3300mV)
+    vccio_sd_s0 -> 2a310000.mmc-vqmmc (1800mV)
 
-> +static irqreturn_t paj7620_irq_thread(int irq, void *ptr)
-> +{
-> +	struct paj7620_data *data =3D ptr;
-> +	unsigned int g1, g2;
-> +	int error;
-> +
-> +	error =3D regmap_write(data->regmap, PAJ7620_REG_BANK_SEL, 0x00);
-> +	if (error)
-> +		return IRQ_NONE;
-> +
-> +	error =3D regmap_read(data->regmap, PAJ7620_REG_GES_RESULT1, &g1);
-> +	if (error)
-> +		return IRQ_NONE;
-> +
-> +	error =3D regmap_read(data->regmap, PAJ7620_REG_GES_RESULT2, &g2);
-> +	if (error)
-> +		return IRQ_NONE;
-> +
-> +	if (g1 || g2)
-> +		paj7620_report_keys(data, (g2 << 8) | g1);
-> +
-> +	return IRQ_HANDLED;
-> +}
+Three 16 MiB write/fsync/reread SHA256 checks passed on /dev/mmcblk0p9
+in both boots (tainted=0). Signal voltages are from kernel debugfs, not
+an external meter. W=1 build of rk3576-nanopi-m5.dtb had no warnings.
 
-[Severity: Medium]
-Can paj7620_irq_thread() leave the edge-triggered INT line wedged low?
+ arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-GES_RESULT1 and GES_RESULT2 are read in separate I2C transfers without
-draining until both read zero. If GES_RESULT2 is non-zero (such as a Wave
-gesture), INT stays low after GES_RESULT1 is read; if a new gesture latches
-in GES_RESULT1 before GES_RESULT2 is read, INT never returns high.
+diff --git a/arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts b/arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts
+index c6474b5b955a..9496c9bc19d4 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts
+@@ -964,8 +964,8 @@ &sdmmc {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&sdmmc0_clk>, <&sdmmc0_cmd>, <&sdmmc0_det>, <&sdmmc0_bus4>;
+ 	sd-uhs-sdr104;
+-	vmmc-supply = <&vcc_3v3_s3>;
+-	vqmmc-supply = <&vcc3v3_sd_s0>;
++	vmmc-supply = <&vcc3v3_sd_s0>;
++	vqmmc-supply = <&vccio_sd_s0>;
+ 	status = "okay";
+ };
+ 
+-- 
+2.53.0
 
-Once INT stays low, no further falling-edge interrupts fire until the device
-is reopened or resumed. A transient I2C error returning IRQ_NONE without
-clearing the other result register can similarly leave INT stuck low.
-
-Looping until both result registers read zero would ensure INT de-asserts
-before returning.
-
-[ ... ]
-
-> +	error =3D regmap_multi_reg_write(data->regmap, init_gesture_array,
-> +				       ARRAY_SIZE(init_gesture_array));
-> +	if (error) {
-> +		dev_err(&data->client->dev,
-> +			"Gesture register write failed (%d)\n", error);
-> +		goto err_power_off;
-> +	}
-> +
-> +	/* Clear any stale latched gesture flags so edge-triggered IRQs fire */
-> +	error =3D regmap_read(data->regmap, PAJ7620_REG_GES_RESULT1, &dummy);
-> +	if (error)
-> +		goto err_power_off;
-> +
-> +	error =3D regmap_read(data->regmap, PAJ7620_REG_GES_RESULT2, &dummy);
-> +	if (error)
-> +		goto err_power_off;
-> +
-> +	return 0;
-> +
-> +err_power_off:
-> +	paj7620_power_off(data);
-> +	return error;
-> +}
-> +
-> +static int paj7620_input_open(struct input_dev *idev)
-> +{
-> +	struct paj7620_data *data =3D input_get_drvdata(idev);
-> +	int error;
-> +
-> +	error =3D paj7620_power_on(data);
-> +	if (error)
-> +		return error;
-> +
-> +	data->powered =3D true;
-> +	enable_irq(data->client->irq);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can enabling sensor interrupts before enable_irq() wedge the edge IRQ on
-open or resume?
-
-init_gesture_array enables INT_EN1 and INT_EN2 before paj7620_power_on()
-clears the result registers, while client->irq is still disabled (or
-unstarted on first open due to IRQF_NO_AUTOEN). If a gesture latches before
-enable_irq(), INT is already low when edge detection is armed and wedges.
-
-paj7620_resume() has the same ordering. Clearing GES_RESULT1 and GES_RESULT2
-while INT_EN1 and INT_EN2 are zero, calling enable_irq(), and then enabling
-INT_EN1 and INT_EN2 would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-paj7620-v9=
--0-9fa842085045@yahoo.com?part=3D2
