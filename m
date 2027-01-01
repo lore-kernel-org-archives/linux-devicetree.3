@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798769516;
-	b=edaiBLGaadx8HykzbXMyvrPl8TIYCkvv5HFSCEcA8jt6ghUFKC3tGbqfI8hkM86TuYfN
-	 bcEMtNBWu3sPPEGgFSNTqKdzGDjzOaHTYxux9GZU01R6C0mkPkbmfiFMHvHPmXBGtx4HJ
-	 yj0Lfgt7Y3FKeXPWiZNlwbg6RIprdzIMQxiPPYq5lIiI+ERolSjOJuCw9V3oZ610CTspd
-	 d3eEt2mqXMQA9m1WtzGZbcSHUscf0O3X1TEV7h0ogpL/mbxIHKFry+WADBIxi0ssZ2eQD
-	 7szG2k/t5vhEy/VViYjI9TKASTDmKAr6s0ydoRteLQeKL9e0gCLjK2XkBxHeR75LCpA==
+	t=1798772912;
+	b=CawiyOoS0MDQCd/cmRu4VaZCfCrIxzrXtlCYiw5q8o+734CtYmZ2QMwdsIPj3AR9SfMP
+	 qddkXtWDpnSsz/E64p7XhH1JwoiCx0E7DZAV/dVbg1A5iWjm6qMZeBF0yA7oZe6YS0T9C
+	 3KCFhcESHhsHGglGc7ZSb1iUGeCRyklCo5aGSVfby//3LMwtjnHP+UXM2COQlNi0M9K3H
+	 pALabI3yf/jGmetAPKYCiaLuxBy31jePWudGdEkTihlUXfBmj4VKNCpMVyVO1dIxVRHOH
+	 tTTHpK9t4P0U79kMi5y3M95U4JPhP5NGXOwXuxNJ5vmgLmyWw51ZMtuEwzDb8XHGjag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798769516;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tKP+E7KOi0WAS1vmDg2mvR82Upa/enhqMl4vUGZc+3M=;
-	b=CulkEHs27G5CLB0tLey9VeBWC4lRos85FhRQt0IPy+sAIWGI9SgblkWo7y9EaRuKa15L
-	 QdWYUbObWk6d/OeETu3PDzcx4Lduv+rWCtdXaaASqaH9YW5fnBsxgRwUg/Atn/r1QkwH1
-	 ZjO3m8CnAFGY7RaQYj5U18E6sNMhWhjUCJNF6JWzOLiUmiBMKXPG2VLmi0fFrGb/fknW6
-	 PssNCesJ4o3/Av5N9qDHjiifUqpr/ubNoCCd2TWl7xRw9Tsv1vBG1HyqCSGoxdA+Ab8RP
-	 x7zUh2oCqxRAutfC7ljEDWWcQJNPWE0jiV+6CU+2qk7Qs5M9EUiFzaiRQ/EcQgV5EuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798772912;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=76xgNoe1z6o0MEKw603pkzqI4Jx7+1/hBWOQzQbMtL8=;
+	b=YsnOonfb5me/fNv1v6gjaXkyeL/tsNMpJC3VNfWOrQO+SlD+zFjvku+4hJ9SSx5TH1f1
+	 k6ZEndvZHUOx/PAW+ck2W1rF60Gn8QVphn2VVvQLqmQ0r9l20cJCTOGh5Z5y62ir9Woc4
+	 a4YYo+09hLR9wF8AkRCVu+zV1j1Kg8IdRPogkfSxVPF+HlQGniluSRa/AEPuYAFiAfjOz
+	 WKKzWdeU3bOZzPf8c/3YCdMhq0SvzABD8RjiUUXGzQ+hN2KbqsoKlaD+wtRErs4On/SPM
+	 jIU8paWSwVVraEVqIrYyXqv8L3D+4ry8iyjyxT+k8y7gWEeU8WjYtXc5UCI5c9uAUGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCV9TXpq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVEgVVI7;
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F51D606A685
-	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 02:11:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D0E6606A683
+	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 03:08:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D0E6606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCV9TXpq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 208641F000C4;
-	Fri,  1 Jan 2027 02:11:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798769516;
-	bh=tKP+E7KOi0WAS1vmDg2mvR82Upa/enhqMl4vUGZc+3M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fCV9TXpqrgOSUSzpJcsWVsoe0QVsCderLwtYCfHBqTb4IWypdBV80oZ4sTdnZ70+i
-	 GMy4ashnI3yPJQsCycfzxzZznQHTaRmg3Ww02uKcp1/mxMHSGn8FMsMYzS0pXN4oyq
-	 t0n9brCExCGu711KbcYftJnqKennYlFfWF0p6lWBfHBFS3y26/WrNAqZtcsy7iXVKl
-	 yQWPLH/dwpfMdz5Hy33zBk1bkIHhnlPYotNTwudyUTBnBn1SCbmjwMUge2kNrPivPr
-	 aCq8hZlEYMzrH8LBu2AUU8nJK0KjrN0gD/nP9Q8hVa4FgBv3my4zIUoFK31i1OOP1y
-	 nBg8UNYckhomw==
-Message-ID: <sashiko-outbox-294458@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC v22 net-next 5/5] net: dsa: motorcomm: Add support for
- Motorcomm YT922x
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kyle Switch" <kyle.switch@motor-comm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231021128.399744-6-kyle.switch@motor-comm.com>
-References: <20261231021128.399744-1-kyle.switch@motor-comm.com>
- <20261231021128.399744-6-kyle.switch@motor-comm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVEgVVI7
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6d02bc3dc44so2090994a12.0
+        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 19:08:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798772909; x=1799377709; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=76xgNoe1z6o0MEKw603pkzqI4Jx7+1/hBWOQzQbMtL8=;
+        b=IVEgVVI7KqJHYoacUe1OkNu6Wyc5KnXi9X21gtp17Cr9cPP0Q/H+kl7HengzVy0ydc
+         oPdjh/9NVKF/xPUzYMHSUDcz86g7kgmXV6okXyZPVXfAs7y/HpKoi+SRnZ6nt7tzLo65
+         gdC27EHJcqBqF0x90Sp7Z5Ef0V3VTIZi4NfgbbGg/qby/cFneazK/c3n+n2YVUgEPs9y
+         WZYUSLb2BvCW7Wv6VbwskiB9NINy5MkAZN2s+nAQ0jf7Hv8gnZpkNBlXO/4RhudYK6nj
+         8NeNXIhDnkLGbuWJB17+UEk9OlUPGz65CNAN5L1AXUUDjdkO6j1WCu//wZ8aq5T/Dt+t
+         EDtw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798772909; x=1799377709;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=76xgNoe1z6o0MEKw603pkzqI4Jx7+1/hBWOQzQbMtL8=;
+        b=RckwsgwiCUV6VgKSnHq/iry0Py6ldS7HTJo+jEyx8pFGjB/QLq6SHbIYTwzPDQeSRU
+         nb/XSws9v9xIQvR/CBsMSob9mLv+pWnxEEHNEgkl5WLWl5hz6jn9gmp8py7gTtrVESsT
+         w1HUF4XojotXUsnn9Pu/tgIv8G0yAiXhhCL9IOTY/qYUqyKXG6DQ8OayJsgGBM5N9LH3
+         xV3wexrpcTqX0CBKtyxM1TEUR7mexo5V/9WVluu+dbDMEDsAxhyjPlZHCGry+Vvfu00p
+         BtfKFnlrk2OgjC2u6nu1/EBcafaRoUBaDHGQ//SJd7Rfgv+3mZtW+j5JRnh9y3ZK8ANQ
+         4FhA==
+X-Forwarded-Encrypted: i=1; AL+hErE/1ij9DGv9d/Bx+YwGbjg/KALpDivcpOlKxSMPpAY4fUqLS3YAw+sxe4xqKkRIrHULZvhq2QLNQjnr@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPIpWNVyYFW63jQcJzoR4y9cC5oTrnCn++IZPif2F5Mj3PP7ER
+	Y+dWo6yvs5k2RnAbbKfCX3kRLD9VkiKIfynkjm7XeB+clmG9i6v5btBN
+X-Gm-Gg: AZFdTZfrgTtCfVlprKJyKPWYxN/7HCXlQc46mtL9q8fbw2j/BlwelvJCNJvkD0gCLqh
+	iNsgoBDygFppHSxRRgPpJs2oSGZtScWO1ekWagIjgb1u/RYi37HTXkySHSZ0desnb2UOD9D8Fsf
+	VFN3hAhZH0nm0p56Wr4hvCQ7Cn/s2LfL5lg2dv77fcEaMj+x4qrZGq4dRsNlBPuyLWnSLyjfmkw
+	1TGQz5t+h3gNuWJrwlXDb7BlM9j55BXMpClAe7skboDn9Q65CZ1jAygXSKnYY31y5aWdXuTr2Ir
+	7J71xrseeZoCV7w/6krzCd4lgkldjsBL6F8ro1epiNSTIk45iDlAMP4TkJOG7guI3B7pkTEf+GP
+	4GR8CvYTydE9ToQW1rYbRyORUoCPb8APPDssI1G5Nr3mhxJIyu8PKclONzJ/T+QsL+U0/lgGjnn
+	K/q4B1mnR4kQ2+o84cK7/0Qf7mKhflAX3u5xbWXtmOzGxJjI0PivQyovfWbUsRHs4kSCnTpbgpy
+	iltqyTjt2BLkG1O5MkQg+UPxjVmynTd+DOCms1MxQRsU7tbZyAhN/9gmUxzb34+7U6T4JTHXu2b
+	WHIo5CTR9Km4kPaVIhszJQpqYPATL3iLGBnTZeS+2zQf2nYb51iJhsc=
+X-Received: by 2002:a05:6402:190b:b0:6ba:be00:b9b2 with SMTP id 4fb4d7f45d1cf-6d2ff301e0fmr16798897a12.10.1798772908470;
+        Thu, 31 Dec 2026 19:08:28 -0800 (PST)
+Received: from [127.0.1.1] ([195.155.170.199])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d36e358512sm8866636a12.13.2026.12.31.19.08.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 19:08:26 -0800 (PST)
+From: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+Subject: [PATCH v6 0/2] iio: proximity: add Imagis ISG5320A (Samsung Galaxy
+ XCover5)
+Date: Fri, 01 Jan 2027 06:08:22 +0300
+Message-Id: <20270101-isg5320a-v6-0-1b6733222110@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,148 +92,163 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 02:11:55 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02OQY7CMAxFr4KyJshOm7RlxT0QCzcxbRClKCnVj
+ FDvPgksJt596b/n/xaRg+cojru3CLz66OdHCma/E3akx8DSu5SFAmUQlZI+DrpSQNIwY0eOyAC
+ IVH8Gvvqfj+p8+eb46m9sl8znxjXMk1zGwFQoscGmSnfAVlddayTKhZy/j6+Y9pyGifz9YOcpC
+ 0Yflzn8fsaudX70lSjQ/7vWWoKkru9b3VQWTF048q5VFyDWBagT6Fhb6AGVM7oEt237A2jjrfE
+ sAQAA
+X-Change-ID: 20261122-isg5320a-6ee19adaa600
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Joshua Crofts <crofts@kernel.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
+X-Mailer: b4 0.16.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] net: dsa: yt922x_pcs_config() leaks priv->reg_lock on FORCE_OP
-  error
-- [Medium] net: dsa: motorcomm: missing pcs_inband_caps in
-  yt922x_phylink_pcs_ops
-- [Low] net: dsa: motorcomm: PCS EXT regs in chip.h SMI list and
-  is_extmode_check()
---
+This series adds an IIO driver and its DT binding for the Imagis
+ISG5320A capacitive SAR/grip proximity sensor (I2C), as fitted on the
+Samsung Galaxy XCover5 (SM-G525F, Exynos850).
 
-commit 9d61dcb70a654dfe1cee48f2827609b02ac98aa3
-Author: Kyle Switch <kyle.switch@motor-comm.com>
+Andy asked on v1 why this is a brand new driver: mainline has no driver
+for this chip or its register map. The two Imagis drivers in the tree,
+drivers/input/touchscreen/imagis.c (IST30xx touchscreen controllers)
+and drivers/input/misc/isa1200.c (a haptic driver), are for unrelated
+devices, and the SAR drivers in drivers/iio/proximity are for chips
+from other vendors (Semtech, Awinic, TYHX).
 
-net: dsa: motorcomm: Add support for Motorcomm YT922x
+v4 reworks the driver along the v3 reviews from Jonathan Cameron and
+Joshua Crofts and the v2 review from Andy Shevchenko, which v3 had not
+addressed, and fixes the two Sashiko AI findings on v3:
 
-This patch adds basic DSA switch and SerDes PCS support for the Motorcomm
-YT9224 switch to the yt921x driver.
+- Reads much less like a vendor driver: the per-line vendor references,
+  the init-table read-back check, the CHIPID read and the dev_info()
+  noise are gone, constant write sequences use regmap_multi_reg_write(),
+  and the 16-bit registers use get_unaligned_be16().
+- The init table was checked against the values read back after a soft
+  reset (one unit): 29 of the 150 entries repeat them. Two are dropped.
+  The other 27 are next to a register that the table changes and stay,
+  because the register layout is not documented.
+- The binding now requires vdd-supply, so Krzysztof's Reviewed-by on
+  v3 1/2 is dropped. The driver uses devm_regulator_get_enable()
+  instead of the _optional variant and always applies the power-on
+  delay.
+- Power management is simpler: no disable_irq(), no wakeup support for
+  now (DEFINE_RUNTIME_DEV_PM_OPS), devm_pm_runtime_set_active_enabled(),
+  no shutdown(), and the chip is put back to sleep if probe fails after
+  starting it.
 
-> diff --git a/drivers/net/dsa/motorcomm/chip.h b/drivers/net/dsa/motorcomm=
-/chip.h
-> index 519dfd627e28e..0e45773a46351 100644
-> --- a/drivers/net/dsa/motorcomm/chip.h
-> +++ b/drivers/net/dsa/motorcomm/chip.h
+Per-patch details are below each patch's "---" line.
 
-[ ... ]
+v3: https://lore.kernel.org/r/20261117173333.1853986-1-tadilhusrev@gmail.com
 
-> @@ -452,6 +454,102 @@ enum yt921x_fdb_entry_status {
+Tested on one Samsung Galaxy XCover5 (SM-G525F, Exynos850) as a module
+on a v7.4-rc3 based tree (7.4.0-rc3-00023-gdcb8b91fb779+), this exact
+code for probe/bind, runtime suspend/resume, raw reads and threshold
+events: with the thresholds at 300 (rising) / 150 (falling), gripping
+the lower-left of the back swung in_proximity0_raw from a ~4 baseline
+to ~13000 and back, and iio_event_monitor reported the matching
+proximity threshold rising-on-grip and falling-on-release events, the
+chip's GPIO interrupt count tracking them one for one. The chip can
+occasionally need a calibration retry at resume, which the driver
+handles; it stayed calibrated through the grip run. The runtime-PM-only
+behaviour across a system-sleep (s2idle) cycle was checked on the
+device with grip events enabled: the chip is left as it is and keeps
+its interrupt armed over suspend/resume, and runtime PM resyncs on
+resume. Deep (mem/S3) suspend was not tested.
 
-[ ... ]
+Build-tested on arm64 with W=1 (no warnings); dt_binding_check passes
+for the binding. checkpatch.pl --strict reports one warning on each
+patch, the reminder to check MAINTAINERS for the new file.
 
-> +/* CTRL: force op to make soft configuration effective */
-> +#define YT922X_PORTn_CTRL(port)		(0x80080 + 4 * (port))
+Based on v7.4-rc1.
 
-[ ... ]
+Tool usage
+----------
+This series was developed during XCover5 mainline bring-up with the
+help of an AI coding assistant (Claude Code, Anthropic), which drafted
+the IIO driver from the Samsung vendor driver's register map, reworked
+it for v4 along the reviews, and drafted these changelogs. I reviewed
+every line and take full responsibility for the contribution. Review
+comments are welcome and I will answer them myself.
 
-> +#define YT922X_PORT_SDS		0x400
-> +#define  YT922X_SERDES_MODE_M			GENMASK(6, 4)
-> +#define   YT922X_SERDES_MODE(x)				FIELD_PREP(YT922X_SERDES_MODE_M, (x))
-> +#define YT922X_SERDES_MODE_SGMII	YT922X_SERDES_MODE(0)
-> +#define YT922X_SERDES_MODE_REVSGMII	YT922X_SERDES_MODE(1)
-> +#define YT922X_SERDES_MODE_1000BASEX	YT922X_SERDES_MODE(2)
-> +#define YT922X_SERDES_MODE_100BASEX	YT922X_SERDES_MODE(3)
-> +#define YT922X_SERDES_MODE_2500BASEX	YT922X_SERDES_MODE(4)
-> +#define YT922X_SERDES_MODE_USXGMII	YT922X_SERDES_MODE(6)
-> +
-> +#define YT922X_PCS_LINK_CTRL		0x11
-> +#define YT922X_PCS_LINK_STATUS		BIT(10)
-> +#define YT922X_PCS_AN_COMPLETE		BIT(11)
-> +
-> +#define YT922X_PCS_WRITE_PROTECT    0x4be
-> +#define YT922X_PORTn_ISOLATION(port)	(0x180d80 + 0x4 * (port))
+---
+Changes in v6:
+- IRQ: request with IRQF_NO_AUTOEN and use enable_irq()/disable_irq()
+  to bracket event delivery. events_on() unmasks the line after seeding
+  the close/far state and enabling the chip interrupt; events_off() and
+  the teardown action mask it with disable_irq() (which also drains an
+  in-flight handler), replacing the synchronize_irq() that v5 used.
+  This closes the window between devm_request_threaded_irq() and
+  iio_device_register() where a latched or spurious interrupt could
+  push events before they are enabled.
+- events_on(): read IRQSRC before IRQSTS so the INT line is released
+  first; replace PM_RUNTIME_ACQUIRE_AUTOSUSPEND() with an explicit
+  pm_runtime_resume_and_get() whose reference is held until
+  events_off(), and add an error-unwind path that drops it.
+- events_off_action() (teardown): disable_irq() before the chip
+  interrupt disable, so no handler can fire against the autosuspended
+  chip.
+- read_sample(): return the computed value through an output parameter
+  instead of caching cdc/base in the private struct. Both halves of the
+  sample must be valid (neither 0x0000 nor 0xFFFF) or the function
+  returns -EAGAIN, so a sentinel or a mixed-cycle pair is never
+  returned.
+- Drop struct members cdc and base, lockdep_assert_held() calls and
+  <linux/lockdep.h>.
+- Binding 2/2: unchanged from v5; carry Krzysztof's Reviewed-by.
+- Link to v5: https://patch.msgid.link/20261214-isg5320a-v5-0-de5c0b012d65@gmail.com
 
-[ ... ]
+Changes in v5:
+- PM: runtime PM only. Replace DEFINE_RUNTIME_DEV_PM_OPS() (which also
+  put the chip to sleep on system suspend) with a dev_pm_ops that has
+  RUNTIME_PM_OPS() alone, so system sleep leaves the chip as it is, as
+  the vendor does, and an enabled grip event can still wake the system.
+- probe: reject a missing or zero IRQ (client->irq <= 0) before
+  powering and calibrating the chip, so a device instantiated through
+  the i2c_device_id table cannot pass irq 0 to
+  devm_request_threaded_irq().
+- read_irq_status(): read IRQSRC first so acknowledging the interrupt
+  (releasing the INT line) is not gated on anything else, and drop the
+  unrelated sample read; read_raw() reads the sample on demand.
+- events_off(): on an IRQFUNC-disable error keep ev_enabled and the
+  runtime PM reference so a retry is not short-circuited, and
+  synchronize_irq() before dropping the reference so a handler latched
+  just before the disable cannot run against an autosuspended chip.
+- events_off_action() (unbind): always drop the runtime PM reference,
+  even if the disable write fails, so it stays balanced.
+- initialize()/read_sample(): use __be16 buffers with be16_to_cpu()
+  instead of u8 buffers with get_unaligned_be16(); drop
+  <linux/unaligned.h>.
+- mode_normal(): scope the retry counter to the for loop.
+- Add a MAINTAINERS entry for the driver and its binding.
+- binding: collect Krzysztof Kozlowski's Reviewed-by (v4 1/2); the
+  binding is otherwise unchanged from v4.
+- Link to v4: https://patch.msgid.link/20261205-isg5320a-v4-0-a9bb8573c064@gmail.com
 
-> @@ -586,4 +687,9 @@ static inline u32 ethaddr_lo2_to_u32(const unsigned c=
-har *addr)
->  	return (addr[4] << 8) | addr[5];
->  }
-> =20
-> +static inline bool is_extmode_check(u32 major)
-> +{
-> +	return (major =3D=3D YT9224_MAJOR) ? false : true;
-> +}
-> +
->  #endif
+---
+Adil Hüsrev Tepe (2):
+      dt-bindings: iio: proximity: add Imagis ISG5320A
+      iio: proximity: add Imagis ISG5320A SAR sensor driver
 
-[Severity: Low]
-As reported by David Yang on v19 [1], YT922X_PORT_SDS,
-YT922X_PCS_LINK_CTRL, and YT922X_PCS_WRITE_PROTECT are MDIO/extended PCS
-registers used only in pcs-922x.c, yet they are still mixed into the SMI
-switch register list in chip.h between YT922X_PORTn_CTRL and
-YT922X_PORTn_ISOLATION.  Should these move out of the SMI register list
-into pcs-922x.c or a PCS header?
+ .../bindings/iio/proximity/imagis,isg5320a.yaml    |  54 ++
+ MAINTAINERS                                        |   7 +
+ drivers/iio/proximity/Kconfig                      |  11 +
+ drivers/iio/proximity/Makefile                     |   1 +
+ drivers/iio/proximity/isg5320a.c                   | 806 +++++++++++++++++++++
+ 5 files changed, 879 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261122-isg5320a-6ee19adaa600
 
-Also, is_extmode_check() still has only one caller in yt921x_chip_detect()
-and could be open-coded there instead of living in chip.h.
+Best regards,
+--  
+Adil Hüsrev Tepe <tadilhusrev@gmail.com>
 
-[ ... ]
-
-> diff --git a/drivers/net/dsa/motorcomm/pcs-922x.c b/drivers/net/dsa/motor=
-comm/pcs-922x.c
-> new file mode 100644
-> index 0000000000000..904e6c54c87f0
-> --- /dev/null
-> +++ b/drivers/net/dsa/motorcomm/pcs-922x.c
-
-[ ... ]
-
-> +static int yt922x_pcs_config(struct phylink_pcs *pcs, unsigned int neg_m=
-ode,
-> +			     phy_interface_t interface,
-> +			     const unsigned long *advertising,
-> +			     bool permit_pause_to_mac)
-> +{
-
-[ ... ]
-
-> +	mutex_lock(&priv->reg_lock);
-
-[ ... ]
-
-> +	/* force op */
-> +	res =3D yt921x_reg_read(priv, YT922X_PORTn_CTRL(port), &port_ctrl);
-> +	if (res)
-> +		return res;
-> +	port_ctrl |=3D YT922X_PORT_FORCE_OP;
-> +	res =3D yt921x_reg_write(priv, YT922X_PORTn_CTRL(port), port_ctrl);
-> +	if (res)
-> +		return res;
-
-[Severity: High]
-Do these error returns leak priv->reg_lock?  Both paths return res directly
-instead of jumping to err, leaving priv->reg_lock held after an SMI read or
-write failure and deadlocking the next register access or PCS poll.
-
-[ ... ]
-
-> +const struct phylink_pcs_ops yt922x_phylink_pcs_ops =3D {
-> +	.pcs_get_state =3D yt922x_pcs_get_state,
-> +	.pcs_config =3D yt922x_pcs_config,
-> +	.pcs_an_restart =3D yt922x_pcs_an_restart,
-> +	.pcs_enable =3D yt922x_pcs_enable,
-> +	.pcs_disable =3D yt922x_pcs_disable,
-> +};
-
-[Severity: Medium]
-Should yt922x_phylink_pcs_ops implement .pcs_inband_caps?  Because it is
-omitted, phylink_inband_caps() returns 0 and
-phylink_validate_pcs_inband_autoneg() permissively accepts ethtool requests
-enabling autonegotiation on a PHY-less 100BASE-FX optical SFP port instead
-of rejecting them with -EINVAL, leaving ethtool reporting autonegotiation
-enabled on a link that does not support it.
-
-Returning LINK_INBAND_DISABLE for PHY_INTERFACE_MODE_100BASEX and
-LINK_INBAND_DISABLE | LINK_INBAND_ENABLE for the other SerDes modes, as
-yt921x_phylink_pcs_inband_caps() does in pcs-921x.c, would enforce this.
-
-[1] https://lore.kernel.org/r/CAAXyoMMfKRzMz51xUNWRCPBmhGKzsPm+Vk36mue6sJJY=
-A8Zbeg@mail.gmail.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231021128.3997=
-44-1-kyle.switch@motor-comm.com?part=3D5
