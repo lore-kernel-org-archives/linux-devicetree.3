@@ -1,85 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.240
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798804512;
-	b=bdlFs1dsXgoK+jz0pRHUjiTBNi46NjmB6nwBpwa6M//ziSACoswEtj+X9wkLdYNF2ZVp
-	 9E4ZoUhHQYSPUBjfaj0h8Dtccui+T8vI0Un4zlZho1o2G6JBc8qurWa5i+QZaE/vChMTx
-	 8hgt7kzBRjJmc1iZS8Z7utOGSShTyHrr6qCmCuagnO7BYVOd8/O1WbBWrMRQGMZQmdIu2
-	 snDUnfIdbWKW/zUwRHANGhYJQWwmyn0ZQ3T+A1jooBUrGeAIJXa57SCJBlPIlUN1cxVle
-	 oOIBgwvFSusm/8QhCsKoMkbx6ykvkMXWBIFNipiZU5/hkDvWSUwz0kbDW+Skbah5PRA==
+	t=1798809457;
+	b=ajJe7TRpEWemL9DPjczYTXpJPpJ6Qny4PcxIeXhffOFxcfs/4YQ5a6oTdjMGpDQ/6XXR
+	 hfW6L+187u6D29gW3bqWeKT+oREy8M9H/3SNrxFxXi/UTOaUfTIyE9hCHrtd5jW4TXroP
+	 n0g+zK8xDjmA+s38Mxfw/uR+bzB0DJSy1mMEV5B9jSMzAeE6kw9pE8jDtopTnPqeN8C7m
+	 gyDSd7svIMXBpqmXcb2PgwLklr4TpK8eRkRjwI/ACXS+UEQKQjHNYf22WQF7lX4zX/o/D
+	 Jo4dG74vxrZlAHacTj5FXWv5yjzsf/5rt57uQCsGJtdQG5494w1cQ/Mv1clDCTM/UKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798804512;
-	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Authenticated-Id;
-	bh=M3GHBH8Or2ipqwdSHBs+ranrfv8ycaKgnKwFSqTX7iY=;
-	b=0mmAUGwfALtHjg8YLBNMgBdQSzRneeSc3VAFUUeWxFcRxioGtznrgosy0D9zs6h5eyfZ
-	 1PvhSqjSZA+vTGEwa1F2bsWabfkiwqRJZ4AEAiIX/uLUDsEwpFid7PwkGRhIy42Hlljvp
-	 Lii7vKI2i830QcTmF8/yB7mw5OVlu81ru1IYq0XO9a8u6B0HfWBSHrF4oFDNgLDlNZVy0
-	 H8gPWoI7yYzd2aYZVIVDtR0GaZtixlmLQPBDikb6nX3HwG++DQDTP8UKzH82LQaGLTSGz
-	 gAlg9IaRV3F9OSft/j+t92iia+hAqDFvd6PGr4qglwE0bZFYyt3ibHg8ZA/Ft2mOrsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798809457;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=T8ZiAreUcUlhHKRUU4jaIgXd97BStWttFDzNijosZLY=;
+	b=QlOy9lQDnDzNqvHPJBqAeKXbaZhyJeL/IxvyjGe8Cu1PkRmVxLjeTBcZ/97f10blmpA0
+	 1v4UTGjFBRnMM839CZqmz16zxg4xjsdy/Vgz+ArFTHsirHMpVItF03pSedBC+hyUkbv2K
+	 XYNNvjtn12fEHvgQvDB3Mo2HlzY3+4kH/kNSLo4VAF7if5nXMARxJUGSnjRwQzFn46aJ1
+	 zUnVjzeq/slFwZWOxdUTuHQxQYmxcP0Cq6PHH8pZ3E1util6GxvNaAe0qWmeFRL7CGFsq
+	 8fRHvztebEWAc4Jxp3vY7dXN+E7bQEjY8dL+Kycf+CTW9XtPnhxEq9au1CWhhx9QO3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bydra.dev;
-	spf=pass smtp.mailfrom=bydra.dev;
-	dkim=pass header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=JvXFqmKe;
-	arc=none smtp.remote-ip=136.175.108.240
-Received: from mail-108-mta240.mxroute.com (mail-108-mta240.mxroute.com [136.175.108.240])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBNQj2V+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B3D4606A683
-	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 11:55:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B3D4606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bydra.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bydra.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78EA0606A685
+	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 13:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=JvXFqmKe
-Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
- (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta240.mxroute.com (ZoneMTA) with ESMTPSA id 1a2d11a7a3c000b42b.00b
- for <devicetree@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Fri, 01 Jan 2027 11:55:03 +0000
-X-Zone-Loop: 6a4093bd00ee7f8bea3a16d71130d8d1942adbc21922
-Received: by filter007.mxroute.com (Postfix) id 4k12L913rPzWZgj;
-	Fri, 01 Jan 2027 11:54:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bydra.dev;
-	s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
-	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=M3GHBH8Or2ipqwdSHBs+ranrfv8ycaKgnKwFSqTX7iY=; b=JvXFqm
-	KesekEbyTzy526ONzRZigi+QQWaXfQA/haCysUb/SoRdi2Efbb5UIHn9/MQI/ieAWy6winMLx8Adr
-	x5CLuxf009VQCILmcs/nKh0zrEDtUeovG7KeF+OhvJ2DYbwRW4t5Q2IdY4i5FyyDFiOlSQenMpdTR
-	Y4MGMw22262Y7fB131kacFtzskIHqe9UIiRsCnM+Z+APnp9okvpFAZgFG9jm9BjfxHlJqf9ZacfTr
-	FFlYUwf1FyWTJ8gPoSlI0c36KRILSAWdS5L0pNrydzcmPzYBX6MOqiUyLRqCKrWJIB+loam+jjiOO
-	9i4DZxXjV3YyS+2iGox2s8FhKrSg==;
-Received: from submission.mxroute.com
-	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <oss@bydra.dev>)
-	id 1xjbDg-0000000EP67-3Jwo;
-	Fri, 01 Jan 2027 12:54:53 +0100
-From: Dra <oss@bydra.dev>
-To: SignKirigami <prcups@krgm.moe>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 4/4] clk: qcom: rpmh: Add Netrani clock resources
-Date: Fri,  1 Jan 2027 22:54:41 +1100
-Message-ID: <20270101115442.37233-1-oss@bydra.dev>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261230-netrani-clock-v3-v4-4-d9c833c70099@krgm.moe>
-References: <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe> <20261230-netrani-clock-v3-v4-4-d9c833c70099@krgm.moe>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBNQj2V+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47AA61F000D4
+	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 13:17:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798809457;
+	bh=T8ZiAreUcUlhHKRUU4jaIgXd97BStWttFDzNijosZLY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=HBNQj2V+PEegrJad9eEh2k2k93knkhrj0dI55iiXUIc7EY9WyZVIMeIU+TKLiNmPz
+	 daxOakXv8eEIhdvFtOeoDKsBg9H6T+CU22NCC6GnersQwqX7wglFDXijpIv6n181EQ
+	 5U9tSxg8FPoEHQUvOlqga5WQ6MYvo/vbqtjAPtjHXZ4v6DE3q17IpX6Hg/+9m08BdZ
+	 VAa2sTzk9UoGi8/M/ZDIZm25KhGejHcU2q2qouZhbFIU/953zBSLBuKRNhd+HnjAmi
+	 qBU6ZaqByxWVKZyOvpe52WcwxZ83tKCmfvwaccX0YFYx+Bkgg9aUr2KgCF1N4J/asl
+	 qWpvdjlC89cdA==
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5552e47aa3so1148239966b.3
+        for <devicetree@vger.kernel.org>; Fri, 01 Jan 2027 05:17:37 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFX9nX/7vHiX3Fd1UPRXUjeygzqSj1evoYLgrkDi2yb4POc53DcLjprt8KAzrXbdu80zauiuIVVULVH@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5xf6zMgjo4m5NvFpE+S6WvbK/S+h2Wpv7dfOKkZArc4wkn9IY
+	UQ6w5VzkriqOqxge27mB/1s2AnaEw2trm3i/zohE5Lb22WUR4FE41rnj3KOgBwy228cmEgWhrfw
+	KMGcfJ5dLmqbcltpHzD7Z4jSVYRVu5M0=
+X-Received: by 2002:a17:907:948e:b0:c56:8583:6322 with SMTP id
+ a640c23a62f3a-c59ea943240mr2040215466b.39.1798809454933; Fri, 01 Jan 2027
+ 05:17:34 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,25 +59,291 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: oss@bydra.dev
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-5-ruanjinjie@huawei.com> <300fb448-88cb-48c3-b058-41fd7ef48d9e@huawei.com>
+In-Reply-To: <300fb448-88cb-48c3-b058-41fd7ef48d9e@huawei.com>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Fri, 1 Jan 2027 21:17:23 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H5t3cZZeNPdoBtFQLxX1RV1SuWbqtU3bRTki-s2OQQAtg@mail.gmail.com>
+X-Gm-Features: Aa3M54r9HMWYpZgINnHnj9Hh1gBdjnP0qT9Sm0PBh9Qpet_u1Mt261tIUySPD6E
+Message-ID: <CAAhV-H5t3cZZeNPdoBtFQLxX1RV1SuWbqtU3bRTki-s2OQQAtg@mail.gmail.com>
+Subject: Re: [PATCH v9 04/11] LoongArch: kexec_file: Load the other segments
+ with common helpers
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
+	kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
+	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com, 
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, 
+	hpa@zytor.com, robh@kernel.org, saravanak@kernel.org, 
+	akpm@linux-foundation.org, baoquan.he@linux.dev, rppt@kernel.org, 
+	pasha.tatashin@soleen.com, pratyush@kernel.org, ben@cressey.dev, 
+	leitao@debian.org, mpilaniy@redhat.com, yeoreum.yun@arm.com, 
+	coiby.xu@gmail.com, Yeking@red54.com, prudo@redhat.com, 
+	bradley.morgan@linux.dev, sourabhjain@linux.ibm.com, blum@kernel.org, 
+	hbathini@linux.ibm.com, qirui.001@bytedance.com, hui.wang@canonical.com, 
+	sohammetha01@gmail.com, guoren@kernel.org, gaohan@iscas.ac.cn, 
+	ionut.nechita@windriver.com, vishal.l.verma@intel.com, seanjc@google.com, 
+	ardb@kernel.org, arnd@arndb.de, tzimmermann@suse.de, kas@kernel.org, 
+	rick.p.edgecombe@intel.com, mhklinux@outlook.com, piliu@redhat.com, 
+	shradhagupta@linux.microsoft.com, thuth@redhat.com, ebiggers@kernel.org, 
+	me@linux.beauty, mclapinski@google.com, graf@amazon.com, 
+	tangyouling@kylinos.cn, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, kexec@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi SignKirigami,
+Hi, Jinjie,
 
-> +static struct clk_hw *netrani_rpmh_clocks[] = {
+Just some bikesheedings.
 
-All 13 populated entries match Motorola's parrot_rpmh_clocks[] [1],
-including the clock IDs, resources, dividers and active-only variants.
-In particular, LN_BB_CLK2 uses lnbclka2 divided by 4 and LN_BB_CLK3
-uses lnbclka3 divided by 2.
+On Mon, Dec 14, 2026 at 4:02=E2=80=AFPM Jinjie Ruan <ruanjinjie@huawei.com>=
+ wrote:
+>
+>
+>
+> =E5=9C=A8 2026/11/27 18:09, Jinjie Ruan =E5=86=99=E9=81=93:
+> > Use the common segment helpers to load the elf core header and the init=
+rd
+> > instead of open coding them. The initrd and the command line come from
+> > the image.
+> >
+> > Cc: Huacai Chen <chenhuacai@kernel.org>
+> > Cc: Andrew Morton <akpm@linux-foundation.org>
+> > Cc: Baoquan He <baoquan.he@linux.dev>
+> > Cc: Mike Rapoport <rppt@kernel.org>
+> > Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> > ---
+>
+> Hi Huacai, Xuerui,
+>
+> Do you agree with this rework? As Mike pointed out, your acked-by and
+> reviewed-by are very much needed.
+>
+> Thanks,
+> Jinjie
+>
+>
+> >  arch/loongarch/include/asm/kexec.h         |  3 +-
+> >  arch/loongarch/kernel/kexec_efi.c          |  3 +-
+> >  arch/loongarch/kernel/kexec_elf.c          |  3 +-
+> >  arch/loongarch/kernel/machine_kexec_file.c | 71 +++++++---------------
+> >  4 files changed, 25 insertions(+), 55 deletions(-)
+> >
+> > diff --git a/arch/loongarch/include/asm/kexec.h b/arch/loongarch/includ=
+e/asm/kexec.h
+> > index 6be136e9f0a0..b000e97c95f6 100644
+> > --- a/arch/loongarch/include/asm/kexec.h
+> > +++ b/arch/loongarch/include/asm/kexec.h
+> > @@ -51,8 +51,7 @@ int arch_kimage_file_post_load_cleanup(struct kimage =
+*image);
+> >  #define arch_kimage_file_post_load_cleanup arch_kimage_file_post_load_=
+cleanup
+> >
+> >  extern int load_other_segments(struct kimage *image,
+> > -             unsigned long kernel_load_addr, unsigned long kernel_size=
+,
+> > -             char *initrd, unsigned long initrd_len, char *cmdline, un=
+signed long cmdline_len);
+> > +             unsigned long kernel_load_addr, unsigned long kernel_size=
+);
+> >  #endif
+> >
+> >  typedef void (*do_kexec_t)(unsigned long efi_boot,
+> > diff --git a/arch/loongarch/kernel/kexec_efi.c b/arch/loongarch/kernel/=
+kexec_efi.c
+> > index 28a1d0420ba3..4824c47907ac 100644
+> > --- a/arch/loongarch/kernel/kexec_efi.c
+> > +++ b/arch/loongarch/kernel/kexec_efi.c
+> > @@ -77,8 +77,7 @@ static void *efi_kexec_load(struct kimage *image,
+> >               /* Try to load additional data */
+> >               kernel_segment =3D &image->segment[kernel_segment_number]=
+;
+> >               ret =3D load_other_segments(image, kernel_segment->mem,
+> > -                                       kernel_segment->memsz, initrd,
+> > -                                       initrd_len, cmdline, cmdline_le=
+n);
+> > +                                       kernel_segment->memsz);
+This can be put in one line because no 80 chars limit now.
 
-The additions to clk-rpmh.c are unchanged from v3. It looks like
-Konrad's Reviewed-by [2] got dropped in the resend.
+> >               if (!ret)
+> >                       break;
+> >
+> > diff --git a/arch/loongarch/kernel/kexec_elf.c b/arch/loongarch/kernel/=
+kexec_elf.c
+> > index 1b6b64744c7f..6fda49de330f 100644
+> > --- a/arch/loongarch/kernel/kexec_elf.c
+> > +++ b/arch/loongarch/kernel/kexec_elf.c
+> > @@ -83,8 +83,7 @@ static void *elf_kexec_load(struct kimage *image,
+> >
+> >       /* Load additional data */
+> >       kernel_segment =3D &image->segment[kernel_segment_number];
+> > -     ret =3D load_other_segments(image, kernel_segment->mem, kernel_se=
+gment->memsz,
+> > -                               initrd, initrd_len, cmdline, cmdline_le=
+n);
+> > +     ret =3D load_other_segments(image, kernel_segment->mem, kernel_se=
+gment->memsz);
+> >       if (ret < 0)
+> >               goto out;
+> >
+> > diff --git a/arch/loongarch/kernel/machine_kexec_file.c b/arch/loongarc=
+h/kernel/machine_kexec_file.c
+> > index f16d9ab14726..00940f20b45e 100644
+> > --- a/arch/loongarch/kernel/machine_kexec_file.c
+> > +++ b/arch/loongarch/kernel/machine_kexec_file.c
+> > @@ -115,19 +115,20 @@ static void cmdline_add_elfcorehdr(struct kimage =
+*image, unsigned long *cmdline_
+> >   * locations, this function will undo changes to the image and return =
+non zero.
+> >   */
+> >  int load_other_segments(struct kimage *image,
+> > -                     unsigned long kernel_load_addr, unsigned long ker=
+nel_size,
+> > -                     char *initrd, unsigned long initrd_len, char *cmd=
+line, unsigned long cmdline_len)
+> > +                     unsigned long kernel_load_addr, unsigned long ker=
+nel_size)
+> >  {
+> > -     int ret =3D 0;
+> > +     struct kexec_buf kbuf =3D {
+> > +             .image =3D image,
+> > +             /* Don't allocate anything below the kernel */
+> > +             .buf_min =3D kernel_load_addr + kernel_size,
+> > +             .buf_max =3D ULONG_MAX,
+> > +     };
+> >       unsigned long cmdline_tmplen =3D 0;
+> >       unsigned long initrd_load_addr =3D 0;
+> >       unsigned long orig_segments =3D image->nr_segments;
+> > +     char *cmdline =3D image->cmdline_buf;
+> >       char *modified_cmdline =3D NULL;
+> > -     struct kexec_buf kbuf =3D {};
+> > -
+> > -     kbuf.image =3D image;
+> > -     /* Don't allocate anything below the kernel */
+> > -     kbuf.buf_min =3D kernel_load_addr + kernel_size;
+> > +     int ret =3D 0;
+Just my own preference, I want to declare variables from simple to
+complex, so I want to keep ret at the beginning and kbuf at the end.
 
-I compared the sources with help from Claude Code and Codex.
+I know there is a "reverse fir tree" style, but I don't like it ...
 
-[1] https://github.com/MotorolaMobilityLLC/kernel-msm/blob/b51ed36a9427c98d59eec120854b9c68611fdefe/drivers/clk/qcom/clk-rpmh.c#L876-L895
-[2] https://lore.kernel.org/all/59c63049-8996-4b07-b3b9-928c810f928c@oss.qualcomm.com/
+> >
+> >       modified_cmdline =3D kzalloc(COMMAND_LINE_SIZE, GFP_KERNEL);
+> >       if (!modified_cmdline)
+> > @@ -140,79 +141,51 @@ int load_other_segments(struct kimage *image,
+> >  #ifdef CONFIG_CRASH_DUMP
+> >       /* Load elf core header */
+> >       if (image->type =3D=3D KEXEC_TYPE_CRASH) {
+> > -             void *headers;
+> > -             unsigned long headers_sz;
+> > -
+> > -             ret =3D crash_prepare_headers(true, &headers, &headers_sz=
+, NULL);
+> > -             if (ret < 0) {
+> > -                     pr_err("Preparing elf core header failed\n");
+> > +             ret =3D kexec_prepare_elf_core_header(image, true, NULL);
+> > +             if (ret)
+> >                       goto out_err;
+> > -             }
+> >
+> > -             kbuf.buffer =3D headers;
+> > -             kbuf.bufsz =3D headers_sz;
+> > -             kbuf.mem =3D KEXEC_BUF_MEM_UNKNOWN;
+> > -             kbuf.memsz =3D headers_sz;
+> >               kbuf.buf_align =3D SZ_64K; /* largest supported page size=
+ */
+> > -             kbuf.buf_max =3D ULONG_MAX;
+> >               kbuf.top_down =3D true;
+> > +             kbuf.memsz =3D image->elf_headers_sz;
+> >
+> > -             ret =3D kexec_add_buffer(&kbuf);
+> > -             if (ret < 0) {
+> > -                     vfree(headers);
+> > +             ret =3D kexec_add_elf_core_header(image, &kbuf);
+> > +             if (ret)
+> >                       goto out_err;
+> > -             }
+> > -
+> > -             if (unlikely(image->elf_headers))
+> > -                     vfree(image->elf_headers);
+> > -
+> > -             image->elf_headers =3D headers;
+> > -             image->elf_load_addr =3D kbuf.mem;
+> > -             image->elf_headers_sz =3D headers_sz;
+> > -
+> > -             kexec_dprintk("Loaded elf core header at 0x%lx bufsz=3D0x=
+%lx memsz=3D0x%lx\n",
+> > -                           image->elf_load_addr, kbuf.bufsz, kbuf.mems=
+z);
+> >
+> >               /* Add the mem=3Dsize@start parameter to the command line=
+ */
+> >               cmdline_add_mem(&cmdline_tmplen, modified_cmdline);
+> >
+> >               /* Add the elfcorehdr=3Dsize@start parameter to the comma=
+nd line */
+> > -             cmdline_add_elfcorehdr(image, &cmdline_tmplen, modified_c=
+mdline, headers_sz);
+> > +             cmdline_add_elfcorehdr(image, &cmdline_tmplen, modified_c=
+mdline,
+> > +                                    image->elf_headers_sz);
+The same, this can be put in one line.
 
-Thanks,
-Dra
+
+Huacai
+
+> >       }
+> >  #endif
+> >
+> >       /* Load initrd */
+> > -     if (initrd) {
+> > -             kbuf.buffer =3D initrd;
+> > -             kbuf.bufsz =3D initrd_len;
+> > -             kbuf.mem =3D KEXEC_BUF_MEM_UNKNOWN;
+> > -             kbuf.memsz =3D initrd_len;
+> > +     if (image->initrd_buf) {
+> >               kbuf.buf_align =3D 0;
+> >               /* within 1GB-aligned window of up to 32GB in size */
+> >               kbuf.buf_max =3D round_down(kernel_load_addr, SZ_1G) + (u=
+nsigned long)SZ_1G * 32;
+> >               kbuf.top_down =3D false;
+> >
+> > -             ret =3D kexec_add_buffer(&kbuf);
+> > -             if (ret < 0)
+> > +             ret =3D kexec_add_initrd(image, &kbuf);
+> > +             if (ret)
+> >                       goto out_err;
+> >               initrd_load_addr =3D kbuf.mem;
+> >
+> > -             kexec_dprintk("Loaded initrd at 0x%lx bufsz=3D0x%lx memsz=
+=3D0x%lx\n",
+> > -                           initrd_load_addr, kbuf.bufsz, kbuf.memsz);
+> > -
+> >               /* Add the initrd=3Dstart,size parameter to the command l=
+ine */
+> >               cmdline_add_initrd(image, &cmdline_tmplen, modified_cmdli=
+ne, initrd_load_addr);
+> >       }
+> >
+> > -     if (cmdline_len + cmdline_tmplen > COMMAND_LINE_SIZE) {
+> > +     if (image->cmdline_buf_len + cmdline_tmplen > COMMAND_LINE_SIZE) =
+{
+> >               pr_err("Appending command line exceeds COMMAND_LINE_SIZE\=
+n");
+> >               ret =3D -EINVAL;
+> >               goto out_err;
+> >       }
+> >
+> > -     memcpy(modified_cmdline + cmdline_tmplen, cmdline, cmdline_len);
+> > -     cmdline =3D modified_cmdline;
+> > -     image->arch.cmdline_ptr =3D (unsigned long)cmdline;
+> > +     memcpy(modified_cmdline + cmdline_tmplen, cmdline, image->cmdline=
+_buf_len);
+> > +     image->arch.cmdline_ptr =3D (unsigned long)modified_cmdline;
+> >
+> >       return 0;
+> >
+>
