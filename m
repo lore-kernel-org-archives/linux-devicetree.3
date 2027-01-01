@@ -1,78 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798818108;
-	b=Xs2/40yf+gjChDnuNxIA0c7b/3s4GiRTXm1mxirAZXvr9PVK/uiapV2I+a5V/9qnHxzT
-	 KGIkmtCXXbxvm6lafWRV1INrHkrJ7KqMEpAR29/oTv2bgvd3GsX48BKrBANTZDRPU+o8H
-	 Md4O5of6Q5U+fFFyjaH/9DGHuh/N+5nR5x0YJojpSGt1RXzgQQakIt6rG7sh6SQTtRZyr
-	 A58XNbPri4eVM0ZlZcVeQ0nQ7nZ3afDHxMbLofaLUoRbZLIMg9oaw34xscb6aBDquHOYo
-	 Tz030lzY3JqxCnXJDTD4WYsfQbbw5SDKS/b+HDwLodywoDQBDPqGKlSR3XCBlsNW3uA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818108;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EJs8K1uG6NWSZCRL412sFEQPlKsohRMSUhfaXp2FIwY=;
-	b=cI0fr3XYcaVn1mP/CTVrgx2Im9JsYHsUmI0XmbiNuIAiZ8jeWvtEKBXepSqCHhzJJxEK
-	 q8e3MaxL6AQmj0OLK+t35s13X6ebieBfcsAlAaCeepPQTLmlHWgM1cKmwplPWaMz1avxx
-	 +9vmMHKvnOH8c/4YdCorOK6JLCIR2opM7RNaoaRs17hpO8xyM+XvsT23S88jo7KwHE/dd
-	 fRpjlhG7J1JqlmGEJQvNPIvy8U6J3uG8v2pZPpt+hoOOvM8BcuXEBiFIxRmGOPeISGXPy
-	 Q+mziXY906HYg7Jx0gkYYSeKzYLg0grJtH2cyKQgi7qXx5DMCcF0mP/xr8PxK+L908Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3qVaLXI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798818432;
+	b=FPzA0tZoRY/+fTbZ3GptLCcgGAvpot88O10Nf9CoGRMi2+xxHXe3JalTxjmdMF7DvY26
+	 9sEDhHTYwgiXxvnGY50qCYJUmuEIt38xnkp3u1a4ejxJs8XWg/Pg5mJDa8DU1qJ869IvV
+	 O8WxD8SkENTY0p4qlcyB+3CWRMOCiDWnGgAgnotoz5IemkQHMlNeh+HX3hlHlndVDz3VH
+	 00miKs6gZ5prGKBaAGz7GWQuYz9cJOEznvYxMr0IUwbvwCBRdG4mZpn4KhBmGut76NsLy
+	 91NC0vz+E4nd+7RvN9J2YKCf9blAWsCYdjw54U7tFgZxynl2q0mQQ9FUiMLduZmL6Mw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818432;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ufqC3K5B8adOslpqH5nYQ5DSFpQ0GWVt3OcPMX0oNDA=;
+	b=Ee5fpXRkCrpR/apa4em9HL3U3vTyrFnVWvQ2gURmwt7b6IYAVBTpEYrDSWRNLsT+taGg
+	 lEkl+Fgc20jqCUcgaxbx8fs+MNIKi6/1EzA4KhfFcsemOWVKRbAxIxdEKduMR8eCOGcyE
+	 YsHLhsCssplJBJSWL7PGPJSUm6I8hHfGywyfu85b6k4fUQjyfdwO8RdV6oCzACbhW8qgE
+	 LyMP8UU/Y86cFvq1PL3NSXqyWsierosGEFT34b0s5VIs4eM5kQW/QHxlDbe7gkrjwhu29
+	 6e41Lt57mGGMZXktVsGeMIGSiqxphz24XIGyfq53FPWU+/teXk5PxHRE8bVXbJ1dTBg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlMc8AkC;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D24AF606A31F;
-	Fri,  1 Jan 2027 15:41:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC4C606A31F;
+	Fri,  1 Jan 2027 15:47:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3qVaLXI
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798818108;
-	b=MzuPWUOX9AfiO9Zwek3Lp/WW8pj87UJDuWL0iun7nQ+sRZDpSJR1VueEj+mkWL8RgUMh
-	 NIxYKfATer5zCkVCnUyaHYiDKKYSqipqEzMHmWZJKRH37ekO+lRuk0zL1JdSylcDLatfP
-	 uJ3KlDtRauKrL04o7l0XEo6BLert3l3UdB3oAVONyVqbtTCoxK9LJBQ5WaEks6dkE/kZU
-	 AAms90WsTpOMJ2q5v4+AAhSY3ODmJPNekRr4R4Fxy3MMYnbZnTFeNnErDaWh+HPT1TGHs
-	 DwhYMSrNuoa7omA3/lZTOkO9tSCiFk5gpxIJcXeTKznASxqrD5IkKRojlMsRCMM1aqw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798818108;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EJs8K1uG6NWSZCRL412sFEQPlKsohRMSUhfaXp2FIwY=;
-	b=r/KleBMVUuG8yroEbMgfcPKnbFBiHYWGwwHpABxivIPyx1jtMmUQNNMTQhFyH0gb7Xe7
-	 riWNDyN29MqUDbT3L+Ol+BVf+iKyGeaZdJXmaR7OB33lDDGZ/RcK1r2/jbWop5xT9Reot
-	 Fb/7TYLB+4S36Z/atCGalam1gaZ+9egAPalcp34n0w8LZ7GiLlJtjJDhUwZyjMys9g5MO
-	 m2WIXwJVYRIlHLycOB055ZOh17frXE4out57byXUqXs/OMmCJ24bFJ7O9QqXxOun/L7+i
-	 5ENEhZrnivAOrNR/j1nR45xrUhJIOTYR9lGo0Zu5NlEZ+bw71EfRIKj/PERONaM8MnA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C92BE1F000C4;
-	Fri,  1 Jan 2027 15:41:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlMc8AkC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C8E31F000C4;
+	Fri,  1 Jan 2027 15:47:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798818108;
-	bh=EJs8K1uG6NWSZCRL412sFEQPlKsohRMSUhfaXp2FIwY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=d3qVaLXI6h7kJ2Pn7xCWx9SDzgdnS2ll5Y027aKPwj4sf8G+HljqgArUKZy9nkV2r
-	 YNgd0nMody3u7GBwvoYh5WuNQF8nJj6kuzBXQyJQ6KERPfwz9MCtythuEl1agH623Y
-	 MUKRIceoK/rdruoS8oH6ga3ZsERLsLN1zVvnk1xZeIddQYBPByZ/cTGTGJAL1Ol12x
-	 6gH9EAi7xCsKnXOd8ih72n9289ypOXg3lmSdYlFPKdOAPC/jK6EdU1dqy6SHrcDSwk
-	 PEc2hvyapVPzHcLOvWF0rG1eI1d1plnuF91zvQXGVkR38opDC6PrVWQLEmheLFwhSG
-	 /3gwP1BbjR4ig==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 26749550CB;
-	Fri,  1 Jan 2027 15:41:47 +0000 (UTC)
-From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Fri, 01 Jan 2027 23:41:45 +0800
-Subject: [PATCH] riscv: dts: spacemit: k3: Fix the GPIO register range
+	s=k20260515; t=1798818431;
+	bh=ufqC3K5B8adOslpqH5nYQ5DSFpQ0GWVt3OcPMX0oNDA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JlMc8AkCIDbP1Wd0v4JVIZgcPU+bTVdYgUj3+R/Rvb2PSA3b6ieSg7jYQ0P2+kODL
+	 j7eGaZ3MtUsgGZSkCsKV8OSwt6f9lmaqiZDBenHQ4hCsa9NjZzS94CnRtyDo9B+W24
+	 s6Q9F57MjMhls8YMe2PtV4EhvpWtCZ5Z7ixxeRle6LANOdNGCAan8K7eGySgztf1KG
+	 dzEl4fJUn5uVr22H90medG64LXtLcRFxsNkPKhfoOZdZRj0pA0+r9KeO7JSZ/xHErL
+	 iXowhjbhW41aYxAth6nFfIzYByQCeYGZEHtDyGsCkOYGy0Ewdwk7+iLR2sdRj1H7AD
+	 cmSD/0Ag7pG3g==
+Date: Fri, 1 Jan 2027 15:47:00 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org>
+Cc: bruce.tsao@analog.com, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
+ Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner
+ <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ linux@analog.com, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 9/9] iio: dac: ad5758: add support for AD5413
+Message-ID: <20270101154700.58ffe425@jic23-hlaptop>
+In-Reply-To: <20261231-ad5413-upstream-v3-9-cdb880ce3280@analog.com>
+References: <20261231-ad5413-upstream-v3-0-cdb880ce3280@analog.com>
+	<20261231-ad5413-upstream-v3-9-cdb880ce3280@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,70 +65,84 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-spacemit-k3-gpio-reg-v1-1-cf20c53e24c0@iscas.ac.cn>
-X-B4-Tracking: v=1; b=H4sIADjJN2sC/x3MTQqAIBBA4avErBtQ+6OuEi3EJhsiE40IxLsnL
- b/FewkiBaYIU5Ug0MORL1cg6wrMrp0l5LUYlFCDkEJi9NrQyTceDVrPFway2HZakhHdqsYeSuo
- Dbfz+23nJ+QOFvkU5ZgAAAA==
-X-Change-ID: 20270101-spacemit-k3-gpio-reg-45a1ec05d296
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Yixun Lan <dlan@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Cc: Han Gao <rabenda.cn@gmail.com>, devicetree@vger.kernel.org, 
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Han Gao <gaohan@iscas.ac.cn>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798818105; l=1382;
- i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=tEcHp7HFr1KXC2iClM46kalJvfeWBP1ElyJ+HHNv09Q=;
- b=2nsJAriAGmuXub3DrPHmiDgf/6LsQuhuqXWp26mje3EhdB6KZkeu3kIxbCeMT/71WBkhcuzrz
- 1C6/s6h8vc0AhntxsackdclzhBWwOwQYGU5+RhS2+edZEt7Mm3MQeky
-X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
- pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
-X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
- auth_id=1262
-X-Original-From: Han Gao <gaohan@iscas.ac.cn>
-Reply-To: gaohan@iscas.ac.cn
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-From: Han Gao <gaohan@iscas.ac.cn>
+On Thu, 31 Dec 2026 22:45:45 +0800
+Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org> wrote:
 
-The GPIO controller occupies 0x800 bytes, but reg covers only 0x100 and
-leaves out bank 3 at offset 0x100.
+> From: Bruce Tsao <bruce.tsao@analog.com>
+> 
+> The AD5413 is a single-channel, 14-bit current and voltage output DAC
+> with the register map and the SPI protocol of the AD5758. The
+> differences handled here:
+> 
+> - 14-bit resolution; the DAC code is left-justified in the 16-bit
+>   register field.
+> - No dc-to-dc converter. The output function is selected with
+>   adi,ch-func and each function has one range, +/-10.5 V or 0 mA to
+>   24 mA.
+> - The SPI CRC is enabled after reset and is kept enabled, so every
+>   frame carries a CRC-8. The AD5758 keeps the CRC disabled as before.
+> - The reset line is handled through the reset controller framework,
+>   with the software reset as fallback. The reset control is requested
+>   before the supplies are enabled, so that a probe deferral does not
+>   switch the supplies on and off.
+> - The DAC input register is written before the output is enabled, with
+>   the code for 0 V or 0 mA. The data sheet asks for this write in the
+>   power-up sequence; without it the output on the evaluation board was
+>   -10.69 V or 25.72 mA until the first write from user space. The slew
+>   rate control is enabled after this write. The data sheet lists the
+>   slew rate in the step before it; in that order the write itself is
+>   slewed, and with adi,slew-time-us set the output went to -10.4 V at
+>   probe and took half the slew time to reach 0 V on the evaluation
+>   board. The AD5758 sequence is not changed.
+> 
+> The parsing of adi,slew-time-us moves into a helper, as the property
+> applies to both devices. The helper now fails the probe when the
+> property is present but cannot be read, instead of silently using the
+> default. This also applies to the AD5758.
+> 
+> The slew rate step of the AD5413 counts LSBs of the 16-bit register,
+> as on the AD5758, so the full scale used for the slew time is the same
+> for both devices. Measured on the evaluation board: with 16 s
+> requested, half the range takes 8 s.
+> 
+> A failing ad5758_init() is now reported with dev_err_probe(), so that a
+> probe deferral is not logged as an error.
+> 
+> Signed-off-by: Bruce Tsao <bruce.tsao@analog.com>
 
-Fixes: 20b779268642 ("riscv: dts: spacemit: k3: add GPIO support")
-Link: https://github.com/spacemit-com/docs-chip/blob/ac1d1b2c32f9aa82131684c261f76d834a5ca408/en/key_stone/k3/k3_docs/k3_usermanual/06_address_map.md#L96-L97
-Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
----
-Boot-tested on K3 CoM260 IFX and Pico-ITX.
+There is one new (I think) sashiko comment that I'll be looking for
+a response to.
 
-K1 fix: https://lore.kernel.org/r/20261219-fix-k1-gpio-reg-9addt5p1-v1-1-26595e1fa49a@gmail.com
----
- arch/riscv/boot/dts/spacemit/k3.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+One trivial thing below.  I guess I don't mind that much about
+that given it's just 1 case of it, but generally all cleaning up like
+that should be in different patches to adding new stuff.
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-index e89d2cc5ca8cc28a77e0024ea24bcc536e6a3188..596530ade346a78a68c861a5c37e235f6a16fb68 100644
---- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-@@ -910,7 +910,7 @@ i2c6: i2c@d4018800 {
- 
- 		gpio: gpio@d4019000 {
- 			compatible = "spacemit,k3-gpio";
--			reg = <0x0 0xd4019000 0x0 0x100>;
-+			reg = <0x0 0xd4019000 0x0 0x800>;
- 			clocks = <&syscon_apbc CLK_APBC_GPIO>,
- 				 <&syscon_apbc CLK_APBC_GPIO_BUS>;
- 			clock-names = "core", "bus";
-
----
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20270101-spacemit-k3-gpio-reg-45a1ec05d296
-
-Best regards,
--- 
-Han Gao <gaohan@iscas.ac.cn>
+> diff --git a/drivers/iio/dac/ad5758.c b/drivers/iio/dac/ad5758.c
+> index 7fb416f2875e..207b7d625d7d 100644
+> --- a/drivers/iio/dac/ad5758.c
+> +++ b/drivers/iio/dac/ad5758.c
 
 
+
+> @@ -934,10 +1069,8 @@ static int ad5758_probe(struct spi_device *spi)
+>  		DO_ONCE_SLEEPABLE(crc8_populate_msb, ad5758_crc8_table, 0x07);
+>  
+>  	ret = ad5758_init(st);
+> -	if (ret < 0) {
+> -		dev_err(&spi->dev, "AD5758 init failed\n");
+> -		return ret;
+> -	}
+> +	if (ret < 0)
+> +		return dev_err_probe(&spi->dev, ret, "AD5758 init failed\n");
+
+That's not related to the new device being added so precursor patch preferred.
+
+>  
+>  	return devm_iio_device_register(&st->spi->dev, indio_dev);
+>  }
+> @@ -949,13 +1082,33 @@ static const struct ad5758_chip_info ad5758_chip_info = {
+>  	.has_crc = false,
+>  };
