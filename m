@@ -1,67 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798828044;
-	b=irCS5l3moBHHKZAEtDWp++2pY1ZaXc0nvjRFc8hKZPtGHltrYkGx038Vmp6ppgQkm33o
-	 NmAMluz3aAUc4wQSYYb+3Id8QfLN7HyyJ8srcCEj0uWkcfn6wdFJESA+XFir6PbeT7Pwa
-	 L6cT6lWTzdyGcJyHabaabiDRZraR8DQbh/r7qiKyiQ3YoVvdEVOF20PiqXKMa511ltxng
-	 O8q03G6T/as5Ux6PMry2hqolamo8vPOKOSt91jzetOTC90AsBoRmraltLHfFODFgOMond
-	 rmQv7ha9tVjFv/FM+vF5ZN6eMPk9WtV9DCm+4Cjtcg32B35c3AXmUfKuUH4YDTVQHzg==
+	t=1798829108;
+	b=UdiwfeXICoyHj9nVJD7dtEuAER4Cn1w0OGM6ezeo4j5E9nAI5w6ZCKTHwt3WNRkCmAEH
+	 4DVYtvsKp6w2t2fVdKtarrl+u1C5wN7qfUvDZLHeZdZIG5wxCgvMUi1OAsWlc17jZWEYp
+	 b/tyJktphlvo+ewD6LGWxVjsRJcsOUwYMwr7XxnchGYJ3V5oHbjq4i0WxbWHCzy36k2LB
+	 s93r0MYcBNdonQep6xkXLPQvrU8XstU6vBo2Vf+Ax8NZC1ibkLtkpgwLluWJsYuyA6T6m
+	 pyn/1PRnCPdnIwnISnZB0r51WHdzghwtH4FGLtte+wqjafRRuE+ktRFOECRdbo2VjSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798828044;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=v0Pzsdgj7dKTXhl6R6iRsH7KlD4p9cnZtJBRC8zSevQ=;
-	b=1OHFKOu8WuEs2Yp3NBvrJajkRh8lRDQpgOBio0C4oVf8alF8bWbg8Y6UROmVVr3QN2mI
-	 oyWvY5vF4aRj2Z8DI9iJUz8yBGIzMHCeXJ5im/3s96iNrHfiF+ffbeodovNe2/Cmo7U77
-	 bR7xWM+cKebVLzBgHext2rgbeacmspvJdLTX6iJSmIzKpyYlz/qMQR+5cq6/O07F3f1+j
-	 cehh3gJkg0Osazpfd/2p68BriGB7a7iKUU2LvA12NPCiNAJ6ktUMEShnmEXJikS4Ofqak
-	 H7/wnjPrhYl0P9S7ElPC9B94U5uwdwjahePgiyWDFDdCzgQyw5SVhEffbEJqx9q9Vqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798829108;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DycyFoFcuOUvkJO5rH93uduWlZj2RPVWPdonpofEewc=;
+	b=SYyu3CghTjizWdqxIl0L+geD1kvYDWpRK3X5MDEfgtkqGkxe9lNa+mkGiBhWc8+oiXLw
+	 v3XeZi9mgYTssxkV0147eVwSQosS63sxn2RkhMo0qCDmy9kXeexFcFZFLCL2x4sqGt7Eb
+	 91CMak3+oCYEQvQEwfEBW29dOkhyR1rG5aYCSgapmI/b9ze0g+LAQ7dgD0CrvYQQxwzN1
+	 pUhkAN7+KcmguCReQfezBmYcQyY2FDlQLKfE60htKaNG6so5801mU7RpNYCHDRpJoJdaW
+	 qWT3CwW3X15IRu56P8Zw4ER+iQbD5yiWvhXsLB6L/tTHtgE6xBezXOO28b1vTWxH7MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=none smtp.mailfrom=master.debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.master header.b=kR3ISTu8;
-	arc=none smtp.remote-ip=82.195.75.110
-Received: from master.debian.org (master.debian.org [82.195.75.110])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gsue3cqN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2450606A697
-	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 18:27:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2450606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=master.debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 445AF606A31F
+	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 18:45:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.master header.b=kR3ISTu8
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.master; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	In-Reply-To:References; bh=v0Pzsdgj7dKTXhl6R6iRsH7KlD4p9cnZtJBRC8zSevQ=; b=kR
-	3ISTu8RvOjVlO5j7dYYu6DRs+PlH1HOqqQi/DQIHhWAnzLXFG7rxQCH9CWbmaNSRHeb3CCeZ9ejdy
-	ze3vR/r4cTZzinvl4zbo0tnjP3n8sLWsLULC+9+EhsNj4MkqwAJiMG8R69M805DaxVAkJK6ID1uYO
-	spWqX5d/qkuZcLnzrFJsoKlOv0yK91tjhYajAyLYwuf8yZYFsDsjCY15RC1A8C0NmqfVuf2kTZtQI
-	2g2/Z6gYffJb+Bd33tz0ZQQNbAg3es5gMqRciGBzZBq6e9l2+MNl7wYMN6jkmeK5SuSPfYdmP8um+
-	tkST1Clo3O3mZ0d5rK8g8KQPYW19UlCA==;
-Received: from ukleinek by master.debian.org with local (Exim 4.96)
-	(envelope-from <ukleinek@master.debian.org>)
-	id 1xjhLG-000BkH-1z;
-	Fri, 01 Jan 2027 18:27:06 +0000
-From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@debian.org>
-To: Florian Fainelli <florian.fainelli@broadcom.com>,
-	Peter Robinson <pbrobinson@gmail.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Gregor Herburger <gregor.herburger@linutronix.de>,
-	devicetree@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] arm64: dts: broadcom: bcm2712-rpi-5: Add LEDs
-Date: Fri,  1 Jan 2027 19:26:54 +0100
-Message-ID: <20270101182655.2855295-2-ukleinek@debian.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gsue3cqN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A67731F000C4;
+	Fri,  1 Jan 2027 18:45:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798829107;
+	bh=DycyFoFcuOUvkJO5rH93uduWlZj2RPVWPdonpofEewc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Gsue3cqNDRNuol+zwq9J6aPyHDIf6VQTYDotsmHCRplHUrZ4uRvvPM2JZud16943P
+	 YioJPOrJCQ7Ahl6jEqnAVLH9cQDuexb+LOnTDiZsru/SDDAYJw71+2bBBeBSUYrUnH
+	 j2Afd0FLKgYxWQBe00BqWrZfeqLGr1JKPdaYKIlD3s0MqFs9btZzzcbggx9LmY1LqE
+	 V315vYmlS4l6fKeMPekyJntJ6RILq59Mszwb+uCEWVMG6DZKXKmtMuMn9CqC/KiL4l
+	 Yl0eYvL+yXkb2F8ZHDf15hTuKveEAb/m9nNzjJY6RIr5CIZFEGEK3hsdKcZcMLjdUW
+	 vpt538jXkFjOw==
+Message-ID: <sashiko-outbox-294922@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] arm64: dts: broadcom: bcm2712-rpi-5: Add LEDs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VXdlIEtsZWluZS1Lw7ZuaWc=?= <ukleinek@debian.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20270101182655.2855295-2-ukleinek@debian.org>
+References: <20270101182655.2855295-2-ukleinek@debian.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,56 +59,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1479; i=ukleinek@debian.org; h=from:subject; bh=2s1BUKwEGfqkJx0972yUHYTwW8+1ntAidPR7f+7GXPY=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrN+/vP/eVAwYdN+CSAm17biCeZ3+5xmGCM6Y+3 OuTmVDYEUyJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCazfv7wAKCRCPgPtYfRL+ Tke9B/9wfVfcuvj1FXt6BgY7Ib207StBY9ezQcEV0Pg90UHnIlfM47DKTbh1QaEH89ihY/8LiSA ev0vrH7GzLhyCzrwgoDIncOFIurffcJYJNYRftB2G0KNtwA63y1EWO+rxFUpe4xfAoheoVp2Gh9 nL9Wje8GQPNDzERHPL4zNiHNdoFau2Y0ReAz8+atC0+TejNUSlFDSEvXW4E+48oCmUJM2nLRVDM rzwKZSqDa9HlnkPmYdhmHFSEztFN2SzFvdew67Iujad10FFAtHes6+2s3RfMRbocF1R+AmP3AUI HAAJO1mx13oGehZ/M60a17WQq5qncnQO6vkBPHj/47XZyLKu
-X-Developer-Key: i=ukleinek@debian.org; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
-Content-Transfer-Encoding: 8bit
+Date: Fri, 01 Jan 2027 18:45:07 +0000
 
-The rpi5 boards has two LEDs controlled by GPIO, labelled PWR and STAT
-respectively. Create a gpio-leds device for them.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] arm64: dts: broadcom: rp1_gpio in base dtsi couples led-stat
+  probe to RP1
+- [Medium] arm64: dts: broadcom: mmc0 LED trigger without mmc0 alias is
+  nondeterministic
+- [Low] arm64: dts: broadcom: deprecated label property used on new RPi5
+  LED nodes
+- [Low] arm64: dts: broadcom: led-stat lacks pinctrl-0 for aon_gpio9
+  without ranges
+--
 
-Signed-off-by: Uwe Kleine-König <ukleinek@debian.org>
----
-Hello,
+commit 74d40691566ef0df7cb067ad07e4583b2f7e8228
+Author: Uwe Kleine-K=C3=B6nig <ukleinek@debian.org>
 
-I'm a bit irritated because the vendor tree[1] claims that the GPIO for
-the STAT LED (called ACT there for legacy reasons) uses GPIO_ACTIVE_LOW,
-too. But I need GPIO_ACTIVE_HIGH to have it work as expected. The vendor
-dtb has some override that I might not understand completely?!
+arm64: dts: broadcom: bcm2712-rpi-5: Add LEDs
 
-Best regards
-Uwe
+This commit adds a gpio-leds node with PWR and STAT LEDs to the Raspberry Pi
+5 base devicetree.
 
-[1] https://github.com/raspberrypi/linux/blob/664804e82bca22c2e318d8b626e5d2b235e73466/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts#L23
- .../boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi   | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+> diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi b/arc=
+h/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+> index d81498fd57dbd..6bd3da1a11b8e 100644
+> --- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+> +++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+> @@ -71,6 +71,21 @@ power: power {
+>  		};
+>  	};
+> =20
+> +	leds {
+> +		compatible =3D "gpio-leds";
+> +
+> +		led-pwr {
+> +			label =3D "PWR";
 
-diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
-index d81498fd57db..6bd3da1a11b8 100644
---- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
-+++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
-@@ -71,6 +71,21 @@ power: power {
- 		};
- 	};
- 
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led-pwr {
-+			label = "PWR";
-+			gpios =  <&rp1_gpio 44 GPIO_ACTIVE_LOW>;
-+		};
-+
-+		led-stat {
-+			label = "STAT";
-+			gpios = <&gio_aon 9 GPIO_ACTIVE_HIGH>;
-+			linux,default-trigger = "mmc0";
-+		};
-+	};
-+
- 	sd_io_1v8_reg: sd-io-1v8-reg {
- 		compatible = "regulator-gpio";
- 		regulator-name = "vdd-sd-io";
--- 
-2.53.0
+[Severity: Low]
+Should these new LED nodes use color and function instead of the deprecated
+label property?
 
+Documentation/devicetree/bindings/leds/common.yaml deprecates label in
+favor of color and function (LED_COLOR_ID_* and LED_FUNCTION_*).
+led_compose_name() uses label verbatim, locking in non-standard
+/sys/class/leds/PWR and /sys/class/leds/STAT sysfs ABI names.
+
+> +			gpios =3D  <&rp1_gpio 44 GPIO_ACTIVE_LOW>;
+> +		};
+
+[Severity: Medium]
+Should led-pwr live in bcm2712-rpi-5-b.dts in its own gpio-leds node
+rather than here?
+
+rp1_gpio is defined in rp1-common.dtsi (included only by
+bcm2712-rpi-5-b.dts), so referencing &rp1_gpio here breaks the separation
+between SoC and RP1 peripherals documented in bcm2712-rpi-5-b.dts.
+
+Putting led-pwr and the SoC-attached led-stat under one gpio-leds node
+also couples their probes: in gpio_leds_create(), -EPROBE_DEFER from
+devm_fwnode_gpiod_get() on any child aborts the entire device.
+
+With default arm64 defconfig (CONFIG_LEDS_GPIO=3Dy, CONFIG_PCIE_BRCMSTB=3Dm,
+CONFIG_MISC_RP1=3Dm), led-stat cannot register until PCIe and the RP1
+driver probe, or at all if RP1 is disabled.
+
+> +
+> +		led-stat {
+> +			label =3D "STAT";
+> +			gpios =3D <&gio_aon 9 GPIO_ACTIVE_HIGH>;
+
+[Severity: Low]
+Does led-stat need a pinctrl-0 state to mux aon_gpio9 as GPIO?
+
+gio_aon in bcm2712.dtsi has no gpio-ranges property, so
+gpiochip_generic_request() returns early without calling into pinctrl_aon.
+Because aon_gpio9 has alternate functions such as uart1 and aon_pwm,
+toggling gio_aon 9 silently fails if firmware leaves it on another mode.
+
+Adding pinctrl-names and pinctrl-0 selecting function =3D "gpio", as other
+GPIOs in this file do, avoids relying on bootloader pinmux state.
+
+> +			linux,default-trigger =3D "mmc0";
+> +		};
+> +	};
+
+[Severity: Medium]
+Can the mmc0 default trigger bind to the wrong MMC controller without an
+mmc0 alias?
+
+Both sdio1 (SD card) and sdio2 (onboard WiFi) are enabled, and no mmc0
+alias is defined.  Without one, mmc_alloc_host() assigns indices in probe
+order and mmc_add_host() names the LED trigger from that index.
+
+Because sdio1 and sdio2 have different regulator and pinctrl dependencies,
+sdio2 can probe first and claim mmc0, making led-stat blink on WiFi
+traffic instead of SD card activity.
+
+Adding mmc0 =3D &sdio1; to the aliases node would pin mmc0 to the SD card
+slot.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101182655.2855=
+295-2-ukleinek@debian.org?part=3D1
