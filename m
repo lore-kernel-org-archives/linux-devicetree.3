@@ -1,61 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818432;
-	b=FPzA0tZoRY/+fTbZ3GptLCcgGAvpot88O10Nf9CoGRMi2+xxHXe3JalTxjmdMF7DvY26
-	 9sEDhHTYwgiXxvnGY50qCYJUmuEIt38xnkp3u1a4ejxJs8XWg/Pg5mJDa8DU1qJ869IvV
-	 O8WxD8SkENTY0p4qlcyB+3CWRMOCiDWnGgAgnotoz5IemkQHMlNeh+HX3hlHlndVDz3VH
-	 00miKs6gZ5prGKBaAGz7GWQuYz9cJOEznvYxMr0IUwbvwCBRdG4mZpn4KhBmGut76NsLy
-	 91NC0vz+E4nd+7RvN9J2YKCf9blAWsCYdjw54U7tFgZxynl2q0mQQ9FUiMLduZmL6Mw==
+	t=1798818704;
+	b=PCxryQ5MKnvIzRNzd/4yltP1HuURI+M4WWVOqeHSt+dj8pF+VU98i+Uue6b1JckVR9P+
+	 3iV2r+fQbpAYV59XZ1xV9U6S5VqYtI2VttMdHWUBtASmRD07CQjUU9UiG4KeE8TEqToHs
+	 nclCudBe10TIfSVhC2qrPNswrlUN2IjHjKx6lBfUD2dOQyyZyEwfnlr0ybVGk9dqgyx/U
+	 HEouzuK3KgR7HYqw5BHVDJC4Uq87iKxvh26/6iu3BVzusdTy0mLpoCccM+2LNcgv4Irk1
+	 5R7lYvGSV3ynOCo12OctQM0+Snmf54++cz8Q9omISVGsBFhRiCD8gEaF3u/yOmJVlAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818432;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ufqC3K5B8adOslpqH5nYQ5DSFpQ0GWVt3OcPMX0oNDA=;
-	b=Ee5fpXRkCrpR/apa4em9HL3U3vTyrFnVWvQ2gURmwt7b6IYAVBTpEYrDSWRNLsT+taGg
-	 lEkl+Fgc20jqCUcgaxbx8fs+MNIKi6/1EzA4KhfFcsemOWVKRbAxIxdEKduMR8eCOGcyE
-	 YsHLhsCssplJBJSWL7PGPJSUm6I8hHfGywyfu85b6k4fUQjyfdwO8RdV6oCzACbhW8qgE
-	 LyMP8UU/Y86cFvq1PL3NSXqyWsierosGEFT34b0s5VIs4eM5kQW/QHxlDbe7gkrjwhu29
-	 6e41Lt57mGGMZXktVsGeMIGSiqxphz24XIGyfq53FPWU+/teXk5PxHRE8bVXbJ1dTBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818704;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=mFE6mlvnmZ8RhowOJ1hzbHtBKIgfz/EJ9FD1HBDDOqA=;
+	b=zyHML65w+9rMEAW39ue2932iJW4ozmC6JYatffF3sARyrdt4ac6fLkhh0z5VuRtYuOtr
+	 pIyvcclChkk4qjslzQ+J7ECr+y4ope/INoBgFXzJS5TUCDTCiEXqHlhFw6g8O4J/ccolv
+	 r2veaZHAtMk+yUQ2JRPoshNIivHCDkoDL5Ibqwu7ZT0i8f9PcIruDhvJWdrHwcwQhbdle
+	 cmF2YpAhq2jMoPCc8Nav5Vj2hbAoJkQg0iXsL0VKO2te4JLtd+itSth73ojeuaPCrCrGb
+	 DfUBNgFcMXviwqN8mFEj5MrePQSTPh0JSPqWA22xmiBQcUZnnRnTGN8CVUkMfLyJ/0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlMc8AkC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=i5PeN4Ee;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC4C606A31F;
-	Fri,  1 Jan 2027 15:47:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB98B606A31F;
+	Fri,  1 Jan 2027 15:51:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB98B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlMc8AkC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C8E31F000C4;
-	Fri,  1 Jan 2027 15:47:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798818431;
-	bh=ufqC3K5B8adOslpqH5nYQ5DSFpQ0GWVt3OcPMX0oNDA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JlMc8AkCIDbP1Wd0v4JVIZgcPU+bTVdYgUj3+R/Rvb2PSA3b6ieSg7jYQ0P2+kODL
-	 j7eGaZ3MtUsgGZSkCsKV8OSwt6f9lmaqiZDBenHQ4hCsa9NjZzS94CnRtyDo9B+W24
-	 s6Q9F57MjMhls8YMe2PtV4EhvpWtCZ5Z7ixxeRle6LANOdNGCAan8K7eGySgztf1KG
-	 dzEl4fJUn5uVr22H90medG64LXtLcRFxsNkPKhfoOZdZRj0pA0+r9KeO7JSZ/xHErL
-	 iXowhjbhW41aYxAth6nFfIzYByQCeYGZEHtDyGsCkOYGy0Ewdwk7+iLR2sdRj1H7AD
-	 cmSD/0Ag7pG3g==
-Date: Fri, 1 Jan 2027 15:47:00 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org>
-Cc: bruce.tsao@analog.com, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
- Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner
- <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- linux@analog.com, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 9/9] iio: dac: ad5758: add support for AD5413
-Message-ID: <20270101154700.58ffe425@jic23-hlaptop>
-In-Reply-To: <20261231-ad5413-upstream-v3-9-cdb880ce3280@analog.com>
-References: <20261231-ad5413-upstream-v3-0-cdb880ce3280@analog.com>
-	<20261231-ad5413-upstream-v3-9-cdb880ce3280@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=i5PeN4Ee
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CA75B102138;
+	Fri, 01 Jan 2027 16:51:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1798818697;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=mFE6mlvnmZ8RhowOJ1hzbHtBKIgfz/EJ9FD1HBDDOqA=;
+	b=i5PeN4Een0HwmCLccNjGoOBHrTFPT6h/HEtimSTuzD3Rb1OuXjyzJoA6/w7qnJ2WunBl5i
+	RQdn9X9yCwi5js/PcR1Zp0ENRnctSZXaFuTJLJCm9HvmkhDiZhakhBbQ28mIZObRHWacZl
+	EJvnAiTn/pgyqTBc6xFzFnZFNhw1CMJbtg/8TgqxffLp6tAk/JJzpsEQepg1ihJ1qQ16Jh
+	ZBCQdCCS7RJKD6dOx6zyXKH25ZVPCCBAJT/jFNnNJbASrSTLsKZ+9Qmi7KdLkQhV7Mn+y1
+	raY/E1+IQdC2g+TigXY9MNlQHjn7T7T+kD9qwrQpZyUhUBRpug1PcPwL1ZgLlQ==
+Message-ID: <f2a319dd-2abc-484c-95e6-7bd990c16f8c@nabladev.com>
+Date: Fri, 1 Jan 2027 16:49:10 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,84 +56,51 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 1/2] dt-bindings: arm: fsl: Document Data Modul i.MX95
+ eDM SBC
+To: Frank.Li@oss.nxp.com, linux-arm-kernel@lists.infradead.org
+Cc: Frank Li <Frank.Li@nxp.com>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Aswath Govindraju <a-govindraju@ti.com>, Conor Dooley <conor+dt@kernel.org>,
+ Fabio Estevam <festevam@gmail.com>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Marc Kleine-Budde <mkl@pengutronix.de>,
+ Rob Herring <robh@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+ devicetree@vger.kernel.org, imx@lists.linux.dev, linux-can@vger.kernel.org,
+ linux-kernel@vger.kernel.org, =?UTF-8?B?QsO2cmdlIFN0csO8bXBmZWw=?=
+ <BStruempfel@data-modul.com>
+References: <20261114001844.30606-1-marex@nabladev.com>
+ <179512483160.1917481.11561106751476748634.b4-ty@b4>
+Content-Language: en-US
+From: Marek Vasut <marex@nabladev.com>
+In-Reply-To: <179512483160.1917481.11561106751476748634.b4-ty@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, 31 Dec 2026 22:45:45 +0800
-Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org> wrote:
+On 11/19/26 10:48 PM, Frank.Li@oss.nxp.com wrote:
 
-> From: Bruce Tsao <bruce.tsao@analog.com>
+Hello Frank,
+
+> On Sat, 14 Nov 2026 01:18:25 +0100, Marek Vasut wrote:
+>> Document Data Modul i.MX95 eDM SBC board. This is an evaluation
+>> board for various custom display units. Currently supported are
+>> serial console, ethernet, eMMC, SD, SPI NOR, USB host and PCIe.
 > 
-> The AD5413 is a single-channel, 14-bit current and voltage output DAC
-> with the register map and the SPI protocol of the AD5758. The
-> differences handled here:
+> Applied, thanks!
 > 
-> - 14-bit resolution; the DAC code is left-justified in the 16-bit
->   register field.
-> - No dc-to-dc converter. The output function is selected with
->   adi,ch-func and each function has one range, +/-10.5 V or 0 mA to
->   24 mA.
-> - The SPI CRC is enabled after reset and is kept enabled, so every
->   frame carries a CRC-8. The AD5758 keeps the CRC disabled as before.
-> - The reset line is handled through the reset controller framework,
->   with the software reset as fallback. The reset control is requested
->   before the supplies are enabled, so that a probe deferral does not
->   switch the supplies on and off.
-> - The DAC input register is written before the output is enabled, with
->   the code for 0 V or 0 mA. The data sheet asks for this write in the
->   power-up sequence; without it the output on the evaluation board was
->   -10.69 V or 25.72 mA until the first write from user space. The slew
->   rate control is enabled after this write. The data sheet lists the
->   slew rate in the step before it; in that order the write itself is
->   slewed, and with adi,slew-time-us set the output went to -10.4 V at
->   probe and took half the slew time to reach 0 V on the evaluation
->   board. The AD5758 sequence is not changed.
+> [1/2] dt-bindings: arm: fsl: Document Data Modul i.MX95 eDM SBC
+>        commit: cf999fbdafefe98a1959f60e6dd5b047c1fe9714
+
+This commit does not seem to exist anywhere ?
+
+> [2/2] arm64: dts: imx95: Add support for Data Modul i.MX95 eDM SBC
+>        (no commit info)
 > 
-> The parsing of adi,slew-time-us moves into a helper, as the property
-> applies to both devices. The helper now fails the probe when the
-> property is present but cannot be read, instead of silently using the
-> default. This also applies to the AD5758.
-> 
-> The slew rate step of the AD5413 counts LSBs of the 16-bit register,
-> as on the AD5758, so the full scale used for the slew time is the same
-> for both devices. Measured on the evaluation board: with 16 s
-> requested, half the range takes 8 s.
-> 
-> A failing ad5758_init() is now reported with dev_err_probe(), so that a
-> probe deferral is not logged as an error.
-> 
-> Signed-off-by: Bruce Tsao <bruce.tsao@analog.com>
+> Fix typo Modul
 
-There is one new (I think) sashiko comment that I'll be looking for
-a response to.
+The name of the company is Data Modul , this is NOT a typo.
 
-One trivial thing below.  I guess I don't mind that much about
-that given it's just 1 case of it, but generally all cleaning up like
-that should be in different patches to adding new stuff.
+https://www.data-modul.com
 
-> diff --git a/drivers/iio/dac/ad5758.c b/drivers/iio/dac/ad5758.c
-> index 7fb416f2875e..207b7d625d7d 100644
-> --- a/drivers/iio/dac/ad5758.c
-> +++ b/drivers/iio/dac/ad5758.c
-
-
-
-> @@ -934,10 +1069,8 @@ static int ad5758_probe(struct spi_device *spi)
->  		DO_ONCE_SLEEPABLE(crc8_populate_msb, ad5758_crc8_table, 0x07);
->  
->  	ret = ad5758_init(st);
-> -	if (ret < 0) {
-> -		dev_err(&spi->dev, "AD5758 init failed\n");
-> -		return ret;
-> -	}
-> +	if (ret < 0)
-> +		return dev_err_probe(&spi->dev, ret, "AD5758 init failed\n");
-
-That's not related to the new device being added so precursor patch preferred.
-
->  
->  	return devm_iio_device_register(&st->spi->dev, indio_dev);
->  }
-> @@ -949,13 +1082,33 @@ static const struct ad5758_chip_info ad5758_chip_info = {
->  	.has_crc = false,
->  };
+Can this still be corrected ?
