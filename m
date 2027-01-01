@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798811194;
-	b=uCPZcn4QzKqvCAWN6B3lJ6KHOM+0aA1oFtTBmzScGWOPi8Ytl9wl+hHejYMgoMMAmX1Q
-	 KsXXK22LVVKicqY3nrWstCoSka0Kj8pg5xVsoN6fZPleTY9DoLYPpELM3KclvMVyXYPAV
-	 2UqhT57z9Ob7zQWtUetIVfzmU8/qZwhd0LB8xVK2Y+RbRhWbt4ooJV6Z7tMOTVU4eegL5
-	 m0hSo72uIm+x+tEwBQT0cSyfhBNfVyLArGo92nVqV8joFYoOGQ10/+eNMVo9BDsXCjqV7
-	 6yZyjzWYXWWQfUPQEL4ShPi2PF5Wg3FfgWQl4akNZ4q2YVe3KvpPpya844mNwRGbrWw==
+	t=1798812091;
+	b=GN00K7DHtIm3BH79++EpOISeIybAuDOzCct02ev6gex8OafUHc2/G0M0hJVFWLwY1Z8r
+	 +aEs0IFuTIcOsS9eRFpg4GK59DSATblhDD9QS299Sg3OjttQryVgGVLzsuXFB055g5fPg
+	 Kw2LR0x6WaOnNRczYL82Al1tNGfzoA12oTauVbyKdzaqm17lEvleJl6RDlfpTUeMGnvFJ
+	 RAAoQAriH5zoOblVtWOaRmElvbDkiCnzhjtObRBriyA1SYJk0hSfbc5eeJ2r9wGjU4ldY
+	 4rsfbNRgUYSdHZCzVX8gPeqJK/LvOXLqgLJwU1+mz19iCPnYMAf6tLRUoDvWPH429hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798811194;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=PdGcrCJiu+cGwfeBjPDrCUW17jPc1NSIF9oe9LE/bGo=;
-	b=pxFueogzmyXqKJh8H3BnJ0MwSW53Nzjz8RXVZmmKWvdmuzFJUag+tiqI2LlXZFcrUQzZ
-	 Bcu+2x3HjEhVinbmFNsvORsHkiSyRRHS9OYzpJ7czj/9RHObHFqbg3j0O9lhU8w8BJ5rP
-	 VV7pvqElvHagUqJefpuSThzM0M76Ewv21oFn+zliQwDUoeQsgQcxAJL0k/R8iVgEYFz9f
-	 OztxY6ysLZhOljy/C9f7ZPV2vS989o/2TuRpVkyk93uCHzyW6bfpNc6o9jC3cWBVrZiWo
-	 crNu/zPeXCLqkqVO6UGDeLJPMyOdWQEz4N3j6/7eIMOO7wBGXVh7vyS4mCsyomGBRCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798812091;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=XDZVWkLBJKNXKcUVGBlqsn2Mc6GCMFNaB0YFGMXVDqw=;
+	b=iBtxWWEJHvIx7i9f6WPu2O5dz7kKJ3V27sHsNp3V8fvO3n1P1PmaubDJeiT12bdal1Do
+	 IbeFelanln2/L/zBVVbW+j7rK8DgJG0XxEFqvPnjy6S5J/9YxEpW/kEfYiwQXxb3ieT84
+	 5fs1PHj/IAVTULTtH9xJD9r7bfyLAN1R8mZVDeXfzH9IKrZtbknBVrQz9cjbm0ebGZii/
+	 V3Bd0VHk7BPy0iD3vperrq0SuL3b/+4PIVQXpJOjLDVzAOL9JIXkNTd/bsPICQ0Hev7zn
+	 P+drVZpJ1BhpcIX+CtktmlQVS4d7D7MvE+cmccwsG9DG6UauolBI9XiU4HdnIhLmBlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=edEkj67w;
-	arc=none smtp.remote-ip=185.70.43.22
-Received: from mail-4322.protonmail.ch (mail-4322.protonmail.ch [185.70.43.22])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcpD7LDE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE44606A31F;
-	Fri,  1 Jan 2027 13:46:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CE44606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9567606A31F;
+	Fri,  1 Jan 2027 14:01:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=edEkj67w
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798811190; x=1799070390;
-	bh=PdGcrCJiu+cGwfeBjPDrCUW17jPc1NSIF9oe9LE/bGo=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=edEkj67wEOjMT884Bq0UWlkiMP/zhYruL++idXgIJM+rpUUGLyIp9fOe4lgDyGVi5
-	 g7RxX6gt/Rhpek+S2lHT+F6OVB5YBcoIKd4uOdx7VSz5yt8FW6b6vvWZSzfaTy+QXx
-	 pkp+DM9+EshJ3ZV1I850bsbJzqaQrRN/cTMekebr57l0HarYF48k9b8TOPd7mrpZfc
-	 WidBwNSev7H2SMGIdmF6Fwz4ff4tZFUQPQ2p2XfqEdB5Yb7+VqA0YtwMTLN4n8FDQG
-	 g5iyeGdTG85/eFAveg+ryw2IOvXjZINDVKeGXew7nlUFSEh5XKL1mTZs0dEb4GBvYM
-	 W6Yc3PXtvsdyg==
-Date: Fri, 01 Jan 2027 13:46:26 +0000
-To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Arseniy Velikanov <me@adomerle.pw>, Matthias Brugger <matthias.bgg@gmail.com>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 6/8] arm64: dts: mediatek: Add initial MT6789 support
-Message-ID: <TZrxrWZiL_if6vXWTchMe30c6i7zAkdTvfxeKrM8a5P4AgUNvdCadc6u-mqpocTy7qDptasHsc8EXgrKOCjJvElaCSXN0CCqRxvGEFuyMGc=@protonmail.com>
-In-Reply-To: <20261231-mt6789-initial-v1-6-285a59087049@erikinkinen.fi>
-References: <20261231-mt6789-initial-v1-0-285a59087049@erikinkinen.fi> <20261231-mt6789-initial-v1-6-285a59087049@erikinkinen.fi>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 2f9866e09ed3b8e5711dc6678cf0695747d3ae75
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcpD7LDE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BF941F000C4;
+	Fri,  1 Jan 2027 14:01:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798812091;
+	bh=XDZVWkLBJKNXKcUVGBlqsn2Mc6GCMFNaB0YFGMXVDqw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TcpD7LDEtKhHhCL8xPPtkYjLvfi3RG+/cz8Zw97NTGOw5DY1vQELMWYN37/2oCBTt
+	 xzONuhSl5bPlvXLB6M+E3ejZ3z9i1w3Xg5Tg4AciFG6ulTCKo4o9VF67N74UWrUd4Q
+	 u88zvlH03wSBZOYso6GrzLoFpSsmkQf2HDQJ/+8I0GhZULssAGyTwXfmMN6Px1WRd3
+	 09c/r2nTe2S0nSUNxnFPHAckyjsh0e4pvRCLWOwra8sIntMhNaxTGHV+PpmM/brT+P
+	 iBbG7PExK0Nj65pKg3jTykQq8IvM3M07C5V/KiOXT0a+0gC6UcmnS1CMc0c/04f5pj
+	 r7pcMTaTPfkeQ==
+Message-ID: <sashiko-outbox-294748@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/5] ASoC: max98927: add the DRE switch on the MAX98927
+ only
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Miguel Sobral Teixeira" <mest2011mest@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20270101134048.59477-5-mest2011mest@gmail.com>
+References: <20270101134048.59477-1-mest2011mest@gmail.com>
+ <20270101134048.59477-5-mest2011mest@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,141 +61,33 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 01 Jan 2027 14:01:30 +0000
 
-On Friday, January 1st, 2027 at 3:01 AM, Erik Inkinen <erik.inkinen@erikink=
-inen.fi> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ASoC: max98927: commit message misstates DRE Switch registration
+  order
+--
 
-...
+commit 0faccb1a10dcf890ec7d91d2569e9c0bb29f9184
+Author: Miguel Sobral Teixeira <mest2011mest@gmail.com>
 
-> diff --git a/arch/arm64/boot/dts/mediatek/mt6789.dtsi b/arch/arm64/boot/d=
-ts/mediatek/mt6789.dtsi
-> new file mode 100644
-> index 000000000000..96a5378586d1
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/mediatek/mt6789.dtsi
-> @@ -0,0 +1,434 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * MediaTek MT6789
+ASoC: max98927: add the DRE switch on the MAX98927 only
 
-What's the point of this comment?
+This commit moves the DRE Switch control out of max98927_snd_controls and
+registers it in max98927_probe() only for MAX98927 devices.
 
-> + * Copyright (c) 2025 Arseniy Velikanov <me@adomerle.pw>
-> + * Copyright (c) 2026 Erik Inkinen <erik.inkinen@erikinkinen.fi>
-> + */
-> +
-> +#include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +/ {
-> +=09#address-cells =3D <2>;
-> +=09#size-cells =3D <2>;
-> +=09interrupt-parent =3D <&gic>;
-> +
-> +=09clk13m: clock-13000000 {
-> +=09=09compatible =3D "fixed-factor-clock";
-> +=09=09#clock-cells =3D <0>;
-> +=09=09clocks =3D <&clk26m>;
-> +=09=09clock-div =3D <2>;
-> +=09=09clock-mult =3D <1>;
-> +=09};
-> +
-> +=09clk26m: clock-26000000 {
-> +=09=09compatible =3D "fixed-clock";
-> +=09=09#clock-cells =3D <0>;
-> +=09=09clock-frequency =3D <26000000>;
-> +=09};
-> +
-> +=09cpus {
-> +=09=09#address-cells =3D <1>;
-> +=09=09#size-cells =3D <0>;
-> +
-> +=09=09cpu0: cpu@0 {
-> +=09=09=09device_type =3D "cpu";
-> +=09=09=09compatible =3D "arm,cortex-a55";
-> +=09=09=09reg =3D <0x000>;
-> +=09=09=09enable-method =3D "psci";
-> +=09=09=09capacity-dmips-mhz =3D <383>;
+> On a MAX98927 the switch is now added after the other controls.
 
-No dynamic-power-coefficient?
+[Severity: Low]
+Isn't the DRE Switch actually added before the other controls?
 
-> +=09=09=09cpu-idle-states =3D <&cpuoff_l>, <&clusteroff_l>;
-> +=09=09=09i-cache-size =3D <32768>;
-> +=09=09=09i-cache-line-size =3D <64>;
-> +=09=09=09i-cache-sets =3D <128>;
-> +=09=09=09d-cache-size =3D <32768>;
-> +=09=09=09d-cache-line-size =3D <64>;
-> +=09=09=09d-cache-sets =3D <128>;
-> +=09=09=09next-level-cache =3D <&l2_0>;
-> +=09=09=09#cooling-cells =3D <2>;
-> +
-> +=09=09=09l2_0: l2-cache {
-> +=09=09=09=09compatible =3D "cache";
-> +=09=09=09=09cache-level =3D <2>;
-> +=09=09=09=09cache-size =3D <131072>;
-> +=09=09=09=09cache-line-size =3D <64>;
-> +=09=09=09=09cache-sets =3D <512>;
-> +=09=09=09=09cache-unified;
-> +=09=09=09=09next-level-cache =3D <&l3_0>;
-> +=09=09=09};
-> +=09=09};
+In snd_soc_component_probe(), component->driver->probe() runs before
+snd_soc_component_add_controls() registers component->driver->controls.
+Since max98927_probe() adds max98927_dre_controls while the remaining
+controls stay in soc_component_dev_max98927.controls, the switch is
+registered first on a MAX98927.
 
-...
-
-> +=09=09idle-states {
-> +=09=09=09entry-method =3D "psci";
-> +
-> +=09=09=09/* Idle requires the platform low-power firmware handoff. */
-> +=09=09=09clusteroff_b: cluster-off-b {
-> +=09=09=09=09compatible =3D "arm,idle-state";
-> +=09=09=09=09entry-latency-us =3D <100>;
-> +=09=09=09=09exit-latency-us =3D <250>;
-> +=09=09=09=09local-timer-stop;
-> +=09=09=09=09min-residency-us =3D <1900>;
-> +=09=09=09=09arm,psci-suspend-param =3D <0x01010102>;
-> +
-> +=09=09=09=09status =3D "disabled";
-> +=09=09=09};
-> +
-> +=09=09=09clusteroff_l: cluster-off-l {
-> +=09=09=09=09compatible =3D "arm,idle-state";
-> +=09=09=09=09entry-latency-us =3D <100>;
-> +=09=09=09=09exit-latency-us =3D <250>;
-> +=09=09=09=09local-timer-stop;
-> +=09=09=09=09min-residency-us =3D <2100>;
-> +=09=09=09=09arm,psci-suspend-param =3D <0x01010101>;
-> +
-> +=09=09=09=09status =3D "disabled";
-> +=09=09=09};
-> +
-> +=09=09=09cpuoff_b: cpu-off-b {
-> +=09=09=09=09compatible =3D "arm,idle-state";
-> +=09=09=09=09entry-latency-us =3D <50>;
-> +=09=09=09=09exit-latency-us =3D <100>;
-> +=09=09=09=09local-timer-stop;
-> +=09=09=09=09min-residency-us =3D <1400>;
-> +=09=09=09=09arm,psci-suspend-param =3D <0x00010002>;
-> +
-> +=09=09=09=09status =3D "disabled";
-> +=09=09=09};
-> +
-> +=09=09=09cpuoff_l: cpu-off-l {
-> +=09=09=09=09compatible =3D "arm,idle-state";
-> +=09=09=09=09entry-latency-us =3D <50>;
-> +=09=09=09=09exit-latency-us =3D <100>;
-> +=09=09=09=09local-timer-stop;
-> +=09=09=09=09min-residency-us =3D <1600>;
-> +=09=09=09=09arm,psci-suspend-param =3D <0x00010001>;
-> +
-> +=09=09=09=09status =3D "disabled";
-> +=09=09=09};
-> +=09=09};
-
-Were these idle states actually tested on any board? If they're disabled
-because stock firmware breaks with them, then drop, unless you're using
-proper TF-A and not stock blobs which barely work outside of their
-downstream.
-
-Best regards,
-Roman
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101134048.5947=
+7-1-mest2011mest@gmail.com?part=3D4
