@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798800280;
-	b=5r1xomdm+210LxWHzs8EqOry0E5a/lpBdZi2jNR92G7S/1lfHFyfIk4IXZAd3t/f9IcO
-	 38sSlVanbwlL88hUOinpu91AXeCrkMaKbZuxZPyCuAzhnhro+YxN5f1cD2E2WZ7IhK7mR
-	 7gBhjbkp1HdN64E1powvhRb0TORmXmhg2eMsvYvNluS5mq08UeKmmBhngUvITJmO78iOR
-	 WUDZ9jZBDbYUZBnhkJ5HKQBhDV4/ejR+GjY6QEMgs9FkeohDjRCtjA24iSpFgINp+QeS2
-	 qgCnxUfBZ5a27g02IlFM/rTCfhxC5UvZKHKmjKZzdRkMkI1mOFy5tt0HVM3LiP8bN+A==
+	t=1798800762;
+	b=mpN4/qGh/861ZpSEA7cKhM3vFS3qEb9o2Q+Nh52oh2uQHz6IYO2WSS04rSna01EU8nV/
+	 FYpWqCHBu+0UkZWEwrr4JOK/mbgGifLqvrHi52PrmRXgbmcYWS9uoMvDe0qg4utt3xxSN
+	 9ETFV/UwqSxwPMyZ37yrbzsir7bcq+JCBHPyD7xvFkBvOcqhj2fZarwaL9iWsbzRYztKk
+	 RI15jlz+kWeavWoqCYeSYZT04o8LLOy0F4UqG3yAzcwbC/8Wl7j3dMlFuXldSg2/3ygVC
+	 8KNUcDMoTikTTzMj7VW66pUJwBaHr4f1V841LP7eivSkOCJ7r+3RpZVsRjF4GY0cj1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798800280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798800762;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=pN3ZltXyabOfjA9lUCzDMQxEqHh9trhVTVBLci0Yam4=;
-	b=aPouo/CzaCezFcfp9UCEBGxJix1+GJpsdLglOr8xTWvnoIV9/3LScPCFX4geyCrfPkgo
-	 6aW7ZeUzKLqyu5mmEgkKiJgpb3JdeCs4tTfkXo+/FKcQXptn5ClZKJk62KI+zkqPd5qTk
-	 C92Dj1/eDjFnzZEKPaMO85NaEHylGuVyJQBFWp2YTE/kWU17frJFrNXxj69LvBkyrjzkB
-	 sN8NpLU82nqrQ1dstPxCvWp25sb1CjiRagdXQM/jMc8ZTPhcIEQBrKbBnyTl2/skNhIQg
-	 UjnIQeNL9gvlULQUCmWPCg+BeYpSe3FVMlK1yD0DQKbuC/7LuwpO7BYXDjpRkDDBiYg==
+	bh=h68Q3T0Zco2F02s8yD0yCQUK+8OLoGnp5oIqobtVACg=;
+	b=t9XegYbwoo4eY3inOHQDMwyanWgTBT/GtLdueZq3S686RRWXq1ydoFzqM0F8rasJsMjK
+	 SFhVjO97WtvGwcchN1mjX6PIMEuFNsMR2l3XPbFUTezJ1JFXRA/oEFsi4hD7xnUFSdvzM
+	 6nV7Ga/PQraDhAsjrSiS6Ey07Bnjj3jk0P126X/mnQCZb0P8VAtvPBlmh5Cmn+JGEjmXf
+	 IXHl9r12IMUjVCiYLxGN847NlKzcijvuhBfyatdJC8SxbYCbn3AaEpEGVnV++6sEvFVbX
+	 CE3HKm+e1iL/PNpEMdUQobDlB5FaSmLDGr/My23vZP20x8w6hgEQT2lH7NPquUqj9gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=protonmail.com;
 	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="cAc/Jjwc";
-	arc=none smtp.remote-ip=79.135.106.119
-Received: from mail-106119.protonmail.ch (mail-106119.protonmail.ch [79.135.106.119])
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="RH/sIZ14";
+	arc=none smtp.remote-ip=79.135.106.118
+Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CF64606A683
-	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 10:44:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CF64606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB388606A684
+	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 10:52:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB388606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cAc/Jjwc
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RH/sIZ14
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798800277; x=1799059477;
-	bh=pN3ZltXyabOfjA9lUCzDMQxEqHh9trhVTVBLci0Yam4=;
+	s=protonmail3; t=1798800759; x=1799059959;
+	bh=h68Q3T0Zco2F02s8yD0yCQUK+8OLoGnp5oIqobtVACg=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=cAc/JjwcAa4iJsLw+jmmUvE3ox0C0DI5oVTjKF5BNn1qjrE2CfaGW4yt5wmLozZh/
-	 4RHBNJo+ZTBhtQMLQuYmQuPzM4ePTfmZfhF8yalSjhJQcTtXT57tvcrlti5dWZvaC4
-	 Y2jJ9uvoYu2j2RXg6KHzcXFoSBKHcHbVZICdZPvhqBQsuTiUf5cosGy0JSDihW5qHs
-	 rN1fxnZ6CIC56JP6pGPY7o2ZL3UWTBufz+Hh3vOPivLTiQg3JbFNGk/os/DzXvIFfX
-	 Hrs70EDIFCLhXz/6EPZU1jotOsvxG6Z9gj9NdOL2pB+K98SwBxlL4wv3U5ewvV6SXc
-	 HX09h0D70o1Bg==
-Date: Fri, 01 Jan 2027 10:44:28 +0000
+	b=RH/sIZ14TZA+7umt95Qfot53xBcOLGval+XxPgCVvhk1TlwHMPC6h5VuKYB0ofYA8
+	 RVMvj0yMReE7VIb0T8F+1QMhcDb4FJZKXw2gLxE9376xnM5cl2W5vfAXcb8NQutkaz
+	 vEtD1HuyLNAsytZMZudIaEV78z8y1g5BLHuuXQcIxEVnK1jpRSvzdD4DPqmlbLMPGU
+	 vVzmkRKcvdpFe+UylHidqXgYscFXeqw7i29UQSc+2+7L+Yp9x8P7Q/qqJ6xugCCe/L
+	 kDj+yovli+1HFKgAqkqVeSWmKcyMgNPlG8U8PaXhyOzJ51T05pn2Aw03c11l0uzDM5
+	 s/3wReP3JQMIw==
+Date: Fri, 01 Jan 2027 10:52:34 +0000
 To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 From: Roman Vivchar <rva333@protonmail.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Guenter Roeck <linux@roeck-us.net>, Jiri Slaby <jirislaby@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, Sean Wang <sean.wang@mediatek.com>, Thomas Gleixner <tglx@kernel.org>, Wim Van Sebroeck <wim@linux-watchdog.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 00/10] arm64: mediatek: Initial MT6763 and Volla Phone support
-Message-ID: <6hP7cxdaGqn4ueQr8los38kypwxBIhDS77Mc9NCaHtRRIf45QUQM5ddq3EMe5IVWo9aYgmnNQlY1Mtjfa-GxAbjoTDArFDxT6yTV1doDwZo=@protonmail.com>
-In-Reply-To: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
-References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 06/10] dt-bindings: timer: mediatek: Add MT6763 system timer
+Message-ID: <IcWoDwlSK0cxkJtRpCLX7xAy9s7yOY3gGoEbPbNs-NnfrRpx94oGjUUMAVyZbB4i-lCGV2v-VCCjQR9MDUYiR9VgdsQb5XGq_wbEEMeK0d8=@protonmail.com>
+In-Reply-To: <20261231-mt6763-initial-v1-6-5511d03af302@erikinkinen.fi>
+References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi> <20261231-mt6763-initial-v1-6-5511d03af302@erikinkinen.fi>
 Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: ec6f3d1e585e1cc942fa494dd2c94bbd2707fe29
+X-Pm-Message-ID: badf2d3ad72eb31b57d9dd4d9a94ecb5e6dcd701
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,57 +70,32 @@ Content-Transfer-Encoding: quoted-printable
 On Friday, January 1st, 2027 at 1:46 AM, Erik Inkinen <erik.inkinen@erikink=
 inen.fi> wrote:
 
-> Dear Maintainers,
+> The 13 MHz system timer on MT6763 uses the same register layout as
+> MT6765. Document the SoC-specific compatible with the MT6765 fallback.
 >=20
-> Please consider this series for initial support for the MediaTek MT6763,
-> the Volla Phone (Yggdrasil) and the Volla Phone X (Yggdrasil X). The two
-> phones use the MT6763V. Each board reserves 256 KiB for Arm Trusted
-> Firmware.
+> Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+> ---
 >=20
-> Both boards require a bootloader that passes the RAM size and fixed
-> firmware reservations to Linux. The U-Boot revision in [1] imports
-> these from the stock bootloader (LK) and preserves no-map. Older
-> builds that supply only the RAM size can leave firmware memory
-> available for allocation.
-
-What kind of older builds?
-
-> The SoC description includes both Cortex-A53 clusters. On the original
-> Volla Phone, the first four CPUs came online with PSCI, but CPU_ON
-> stalled when starting the second cluster. The stock firmware needs an
-> additional cluster power-up operation. The Volla Phone X uses a different
-> firmware call for this operation. Both board descriptions initially
-> expose only the first cluster. Feedback on this restriction would be
-> particularly welcome.
-
-Consider using custom TF-A firmware to have proper PSCI.
-
-> Roman Vivchar reported related PSCI limitations on MT6768 [2]. SMP
-> startup worked there, but entering CPU idle caused RCU stalls and taking
-> a CPU offline required an additional SiP call to power down the core.
+> The MediaTek timer binding uses both -timer (MT8183) and -systimer
+> (MT8365) for system timers. I used the more common -timer suffix for
+> the MT6763 system timer at 0x10017000.
 >=20
-> The first two patches register the Volla and Gigaset vendor prefixes
-> used by several boards. The watchdog binding can go through the
-> watchdog tree. The MT6768 fallback lets the existing driver handle
-> all twelve subsystem resets on MT6763.
->=20
-> I tested both device trees on hardware using an earlier build of my
-> staging tree [3]. Both phones boot from eMMC with working displays,
-> touchscreens and USB networking. The staging kernel uses additional
-> firmware calls to bring all eight CPUs online. With the new CPU
-> description on the original phone, Linux reported a separate 512 KiB
-> L2 cache for each cluster. I also verified PMU overflow interrupts on
-> all eight CPUs.
->=20
-> On the original Volla Phone, I also tested dual-SIM operation, LTE data,
-> Wi-Fi, Bluetooth audio and both front and rear cameras. Incoming GSM
-> and VoLTE calls woke the phone from deep suspend, with two-way audio
-> after resume. The additional firmware calls and peripheral drivers are
-> outside the scope of this initial series.
+> MT6763 also has a general-purpose timer at 0x10008000. On MT6795,
+> -timer identifies the general-purpose timer and -systimer identifies
+> the system timer. Would you prefer that convention here?
 
-It would be great if you could mention the difference between Volla
-Phone and Volla Phone X. As far as I understand, the only difference
-is memory type?
+There are 3 types of timers:
+APXGPT (the oldest one with 6 timers inside)
+SYST (since mt676x)
+CPUXGPT (also named XGPT or CPUX, since mt6595)
+
+The -systimer on mt6795 is CPUXGPT timer. mt6763 (and almost every 67xx)
+has all 3 timer blocks, but in reality you need only SYST for cpuidle
+wakeups. APXGPT can't raise per-CPU interrupts and CPUXGPT is managed
+by secure firmware.
+
+-timer suffix is fine here.
+Reviewed-by: Roman Vivchar <rva333@protonmail.com>
 
 Best regards,
 Roman
