@@ -1,100 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798766974;
-	b=nuNGEz8+LkBfz76b/03+o4eYBa2tZ1yDaHWcziWbF4te8ndV9O13egccWvFVsQbLz40O
-	 p2rIKkFj681mcRJ0zTcSoVdIxzTneF/zfuh/Y9oKHBxR/5lDaLwM6i4Ie5G7HS1SUnDH+
-	 h4ngOEi4qOvkLZ7lhyOzEc1CvJjewAO3WkSGrXphfrwDACdpGdlU7kiAqz9pwtqCA7sKK
-	 wNy1TiKS+YnpKlVTn4q3UqsVMfAJJ9JwuQE7UIaJYYNgiM3VINc2QHiqzh/cSHh2ymUU1
-	 UEiuHUFRRJSyhu5QR04Gn9UJ3IdrlTMpMXPb5Gx0pBf+Z7dGq1ruzDAXMaXrDS0i5IQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798766974;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=SI73hJqZjcb26TkXuO19sFR5AA9byAvXuywD6yWonTo=;
-	b=dj+HSxY1iu2uLTexc29TOlPbTKH1l23CiiSrjGkb/Uk44k5sGYof1VafQMg8wMLoHrzd
-	 qAco/DqMj0JJW2i68FixRN3NbUoiduzsufDWIPj4LTjcV477pM9Fm7gaOj/3kHrnIgJHK
-	 00O7C5FQKJb5AXSGcTjAfIG7fRgVpyPgn0um4bvpSY0xI4hjy0oAPK9XkAlAUwprtb4vW
-	 JPXDj2etThKP4vSsCUM/Ci1diTpMQ6duhZCf9tk3Gwp0GtNSoJ/iZXNI5RfGKK0BvAqZb
-	 Yy7Yud0bafaSSBYbMuTBtdhwTFuHR22lAeVWwL7t7vceWsGSVgD2v8c+EhZxFu5+63A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fnw8GX06;
-	arc=fail smtp.remote-ip=209.85.208.175
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=150.107.74.76
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798767128;
+	b=yuwHd0xR1K5h9RUiRmlnTNM/EP49BkbIIDOJtq+0VHHhfuH0pWYEQsw9gyeC25o9LBZx
+	 WtDzThO9sZ/ccM3kduDhnnd58Lqsyj0eLNZdaVKS89MEOwTsSM0r60VHpydLo6cPlUeSB
+	 65cttsE1MekO1GG50v9d6mF2i9/iqNcm03IgahRtLBj8SA2UZjRVZQyCxqkb9IfATS1pK
+	 L18JPBRDt7TDLuR8lMNLn8La0v5Yxq6fokSumCaPFzHM/KO10lBO8+2F3R0XJPn2U52NN
+	 1AHTXl42vImmeYeKp7kxhkNPzuZme3eASAVcHaMUTPUdUApFi4MblO3FODiMXPjC/pg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798767128;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=zj3y21qf1aZVuX895BjXdQKDbM0AqAIGnyhc3nLQ8Ek=;
+	b=DM6GVy+rTpYEZIVDtODDTaVKrzFImx29leVqu01a/GgJbmpodPuAHoszgYiFLzxPQ5Ef
+	 03jFHcKQYY31TXJ9qbT4Xp7OwQzm39ht57m3t8pW+QDToB0X0Asqv4s2pf4bqED9VbSKZ
+	 NFOZcMnpH4tWH4GhTIpTwH2BiFLvTQSH8jKg4IMEANNzwTiYo8TBIGzkbJe79grUHd/1w
+	 WKYViJ297NyE6MJNyT4ng5FlvhLBVOjUbkChoy8TRni1qnO35iryzrWKmZUmo4SnJ7lfA
+	 CUfd/BWrU3S+QKoWn/0q2/L8n6QsD6rgXzs2wGP30RQMdIa9NwFTXRKXwxI4wYDMlDw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gibson.dropbear.id.au;
+	spf=pass smtp.mailfrom=gandalf.ozlabs.org;
+	dkim=pass header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=5A0is4gD;
+	arc=none smtp.remote-ip=150.107.74.76
+Received: from mail.ozlabs.org (gandalf.ozlabs.org [150.107.74.76])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CFD606A683
-	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 01:29:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95CFD606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D270F606A31F;
+	Fri,  1 Jan 2027 01:32:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D270F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gibson.dropbear.id.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gandalf.ozlabs.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fnw8GX06
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3c9992c6956so36645561fa.0
-        for <devicetree@vger.kernel.org>; Thu, 31 Dec 2026 17:29:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798766972; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YrnvOeTiy9Bblk7Uk5+T+Rs3zGr+14UjadbnuMpBhHPiaIurJavI0Be80SUYmCD7xk
-         9iqoVQ88Uqs0U/BqF0eGgu1r+9B9QRVeHB7C4Jo6uS1+bnDdlXKau0D2EBuHqjf7RuBp
-         XuLO9rWEIqmGkZ4Va105IXD5AEHDPCK8WsvSZnyOe/Nu7pH1bcZLwgupz3lvoi8o/nvo
-         oAThDbE1vPzf0Zu3Yp5h+tMcYxsbH7shleg7pdNAut33JcpoP2cLYz8whIqQRfbH/RBZ
-         0TvjHaV5ejl/8ugdACXPzp/ZIT14UaidNpwG2xIN/B6rOY7JXjhn+8MMRBwo3wqNL2xe
-         Iu+g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=SI73hJqZjcb26TkXuO19sFR5AA9byAvXuywD6yWonTo=;
-        fh=j5bFTDLFUw6njhmelgkQFmRaECAKCHqvlgwuc/3zPkk=;
-        b=DNwKoiJZ5vSs0Wq5OMwE4RjnfarxovW0Gl9LkV2aN+SLJ2x95B1LZxVfDmIXwjzym7
-         Ug0ZOnbGQJmLHbg2uO4FwhDBJBhVBLfp50jRdGq3RtT3HxtLXFpiGHIOJqzBBqQCi0+P
-         FDgeH2+89+mz5Fr31lZjStmT8N7FeP0h6vulMd12kJPegEqj7O2UcaegktupE5z3r4Xn
-         JP+qmJu1oMSN83tKabsow48PVRAV2KZlEgyNghHn7Dtl6zpxHsqytTEfZjoEoi1ncoYf
-         Sf/rWq5VvS7xGmqilYlqg1z1NPxwYkhzuAnCVb4/dWr4h1GHWgvO8+10pAKXZ3XstZFq
-         soAA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=5A0is4gD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798766972; x=1799371772; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SI73hJqZjcb26TkXuO19sFR5AA9byAvXuywD6yWonTo=;
-        b=Fnw8GX06y5DkGBK0jAkqqsJzxFEB96W65bW4W3mXNcTYy1k2yxFLzsYgEf+pL7LvFu
-         7/HJIR2lixrZoNE61wboPP1ZpejwS8SzECIq5DrFCfdN8CDDLUzKSWKB/kbR5XEYWTt9
-         IH+AmSZJL9fFDMqDmQTGrDfFj4geST7yXRTSiFbiUN/yCfkTXOPUHkFrpUAk1dxCWSQP
-         W8fHqpRSUZ7kMjRqXqN30v4D/hLzjPEapqEtz4uvm5+8hi3xGJVd6QiDLhhNsQY44P/d
-         sFf3edvs2wXOnc+cvAqg181AzwDHW/D1TgSHOrPTzfw1C2o3ml63mAl/8PMoxnk94Bmn
-         wnuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798766972; x=1799371772;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SI73hJqZjcb26TkXuO19sFR5AA9byAvXuywD6yWonTo=;
-        b=0icVU+7R7IlSbdyTbN0U47siHKDEce5KdzA+jr4nEA7fOr6LRnquGysrLvzGEGI1I6
-         wyGm94oC/TVln/ZqZgPhR5StBG4/J5Ah25IWK7zk5cv+Tjcm1beVqoUFI4O8V5o6MxtF
-         dxWjqNQogiPgpOE7nil5n1WSJW+xvfmfwzk3Kwtg+TD4x9E3YcP3R6CfVawhoH3gkcO1
-         0tgwwgdOEpPDcNWsmEDuSnwfSdkFd43xPzrN+hToBnrRarq9lduWQuY2dYbdcQiqKymL
-         E+1q/hFjLf5ckTtAdOfW/uXYU5QNfKxzt5CWZ2CQU+pbPqcLuOUn5N78wlXnSYN/rgrD
-         NaEA==
-X-Forwarded-Encrypted: i=1; AL+hErEwg85Ju/oCEJdHk7Yg0Eq+iR1N3BbV3MDBYtggopF93Clg20LMzovWG92VTJQML+Mni34X2aUsWmJ7@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNFbzMU6w3SCjE4Kv5GxzXzyxkpCuR0EPpzmUWlKII04er1m6G
-	Fcw9dOFqmzJ1cBdhT6+fIT4y8BW84YETUxkqtM1wi+Vaei7vI/xLqy64gicOZ2LLiy1j6DrlfHh
-	BGD0Ruc6dAm16m5CBCftPQIYTjUZ48Gg=
-X-Gm-Gg: AZFdTZc1Y/pbziCfZXhot9+GQ3rJtOY053ri41te+LEP8y7AgidOPtFuygKY2uuTj4p
-	uY6jgwnu58scqCMV6FNNQCbE7dCZmJaTYBVK84EJQmAM+vZ1cNLcZISFT7AkKelHdp4Gug9Ick4
-	hgsioO42gXWggIaYBp1NcNWMWEXpgjcy/oOq0gzw+bdjh74580y/doJWBK0CAr0LeAiTyk+kCrU
-	dv9tOsB0hFRXhz8ywFP2x5wdgMd21UJrCPKqhdFqSxubEGZNxBkkOei/wUo7xdaLSaOGWKzsl2h
-	Hu1rcvZ6a4cHpu/EuYUMpEWQAcSIyoU9zgafGf9yOtZtXSZfGEJEXZmwjtinqUw0RBFaY8w/FNO
-	qbaHV9mYH5cMdkEvq9EKs9FHB+CmbqEQzxy24cotH8wcdXl4XrzsHXlBK7RElefBPxugIWT5pVX
-	0ATVFuCMi4Ts49cOEcNi+PzPk5TMB78MNr5TNVLgDx5QSS8Uk/xhk5XQidhEaCtA==
-X-Received: by 2002:a2e:be9c:0:b0:3b0:2b04:e3ef with SMTP id
- 38308e7fff4ca-3c24ecf50d2mr55385181fa.0.1798766972291; Thu, 31 Dec 2026
- 17:29:32 -0800 (PST)
+	d=gibson.dropbear.id.au; s=202612; t=1798767116;
+	bh=zj3y21qf1aZVuX895BjXdQKDbM0AqAIGnyhc3nLQ8Ek=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=5A0is4gDnc8n9X/d/dnA8RXSRdpLiZBAfDdOyXk+lToh8JpwlGuVBOdGKxXhCNH92
+	 J3WyNz1RzunEK+zfcwdr/aP0eIcS+IMpNjlxZfmGtppTklbfgNN9uejSDHrhA1aqqS
+	 bx9BhwQFFWL50p3tt4MgmLJHI12tbDKE0pZUjtBXfnmo9btSpQB7jVRqdJGwn/eiMz
+	 o1K7LMrPMYuwnVKhCuWlJ/kIS4PF+ozpvNy8XBv7Nrgn4IBDQ2m46snKc+1XYuoPQy
+	 nyXg0IEetPhlV4IhSDZBVLUI5rb0FlVXo8GDDzChAuXT4FE2/jWaGr6IMKftcIBjVd
+	 /3cN/pdq2eg6g==
+Received: by gandalf.ozlabs.org (Postfix, from userid 1007)
+	id 4k0mWJ6Gv0z4w91; Fri, 01 Jan 2027 12:31:56 +1100 (AEDT)
+Date: Fri, 1 Jan 2027 12:31:48 +1100
+From: David Gibson <david@gibson.dropbear.id.au>
+To: Douglas Anderson <dianders@chromium.org>
+Cc: Devicetree-compiler@vger.kernel.org, Simon Glass <sjg@chromium.org>,
+	Conor Dooley <conor+dt@kernel.org>, Devicetree@vger.kernel.org,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Brian Norris <briannorris@chromium.org>,
+	David Laight <david.laight.linux@gmail.com>,
+	Julius Werner <jwerner@chromium.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Chen-Yu Tsai <wenst@chromium.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 1/8] libfdt: Check NUL byte before memcmp() in
+ fdt_find_string_len_()
+Message-ID: <azcB9XtnKZ2DlvO6@gractus.seuss>
+References: <20261204153756.1926794-1-dianders@chromium.org>
+ <20261204153756.1926794-2-dianders@chromium.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,39 +75,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230042634.107495-1-zichun.zhang.dev@gmail.com>
- <20261230042634.107495-3-zichun.zhang.dev@gmail.com> <20261231173744.4719672c@jic23-hlaptop>
-In-Reply-To: <20261231173744.4719672c@jic23-hlaptop>
-From: zichun zhang <zichun.zhang.dev@gmail.com>
-Date: Fri, 1 Jan 2027 09:29:19 +0800
-X-Gm-Features: Aa3M54pZGHBpc8wGVAOAwrS1-WUNjlgzxkcaIAVbK1jQZvxQgh4vhsHxkM99Bh8
-Message-ID: <CAHp7He6S0qwV6OfAej95x2fw9AWGx7ZEdLtHczad7Ej0YqDZBw@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] iio: imu: Add initial support for Bosch BMI423
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: jagathjog1996@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com, 
-	andy@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3x0vA0ihW6P5PC1H"
+Content-Disposition: inline
+In-Reply-To: <20261204153756.1926794-2-dianders@chromium.org>
 
-Hi Jonathan,
+--3x0vA0ihW6P5PC1H
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Thanks for the review!
+On Fri, Dec 04, 2026 at 07:36:38AM -0800, Douglas Anderson wrote:
+> In `fdt_find_string_len_()`, commit c954f9dd8357 ("libfdt: Speed up
+> fdt_find_string_len_() with memchr()") bounds `p` by `last =3D strtab +
+> tabsize - (slen + 1)`, so `p[slen]` is always within `strtab`.
+>=20
+> Check `p[slen] =3D=3D '\0'` before `memcmp(p, s, slen) =3D=3D 0` so that
+> candidate `s[0]` matches whose remaining length to `'\0'` is not `slen`
+> skip calling `memcmp()`. On a real 855-string (11,259-byte) Qualcomm
+> DTB `dt_strings` block, this cuts `memcmp()` calls during table
+> construction from ~187k to ~14k (~20% faster overall at `-O2`).
+>=20
+> Suggested-by: David Laight <david.laight.linux@gmail.com>
+> Assisted-by: Gemini:gemini-pro-prerelease
+> Signed-off-by: Douglas Anderson <dianders@chromium.org>
 
-> A couple of trivial things given you'll be doing a v3 for those headers
-> Joshua spotted.
+This makes sense independent of the rest of the series, merged.
 
-I'll add the missing headers Joshua pointed out and use unsigned int
-for the register values as suggested by Sashiko in v3.
 
-> Inconsistent spacing. I don't mind if you have a line here of not but
-> you don't on the one above and you do here. Pick one or the other.
+> ---
+>=20
+> Changes in v5:
+> - New follow-up patch checking p[slen] =3D=3D '\0' before memcmp() in
+>   fdt_find_string_len_() (David Laight)
+>=20
+>  libfdt/fdt.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/libfdt/fdt.c b/libfdt/fdt.c
+> index c7cedfba7815..403063787873 100644
+> --- a/libfdt/fdt.c
+> +++ b/libfdt/fdt.c
+> @@ -358,7 +358,7 @@ const char *fdt_find_string_len_(const char *strtab, =
+int tabsize, const char *s,
+> =20
+>  	last =3D strtab + tabsize - (slen + 1);
+>  	while (p <=3D last && (p =3D memchr(p, s[0], last - p + 1)) !=3D NULL) {
+> -		if (memcmp(p, s, slen) =3D=3D 0 && p[slen] =3D=3D '\0')
+> +		if (p[slen] =3D=3D '\0' && memcmp(p, s, slen) =3D=3D 0)
+>  			return p;
+>  		p++;
+>  	}
+> --=20
+> 2.56.1.987.g2ec0ab4260-goog
+>=20
+>=20
 
-I'll remove the extra blank lines for consistency.
+--=20
+David Gibson (he or they)	| I'll have my music baroque, and my code
+david AT gibson.dropbear.id.au	| minimalist, thank you, not the other way
+				| around.
+http://www.ozlabs.org/~dgibson
 
-> I'd do that unconditionally.  It adds a trivial sleep on error and who
-> knows where the error occurred it might need it anyway!
+--3x0vA0ihW6P5PC1H
+Content-Type: application/pgp-signature; name=signature.asc
 
-That makes sense. I'll make the delay unconditional.
+-----BEGIN PGP SIGNATURE-----
 
-Best regards,
-Zhang Zichun
+iQIzBAABCgAdFiEEO+dNsU4E3yXUXRK2zQJF27ox2GcFAms3AfUACgkQzQJF27ox
+2GeMuw//b6rRDNfeu7659/mZH3v7iY1kXd108HOen78RFmSPWDOuC9fYvN+i3JGQ
+cuYLvh04IonGHuC1pt9xXBASYHY+IPjkPcgSroWQN+ADsv/+BuVK5ptdevmh/Nx7
+xY/av7PM91GBZrBChlmYpAwgpqV9If+qo7iMUgRhCtiCjxbhgW9gQL5EfXAHsyiY
+c/he7/hUqfGb7viiZAlgas7zp+KS/UreEu6irIn2ROuOB7dtTWirnw711IBoLjWs
+LE/CAoeB9uPWn+KDa3pEniNokgpgCKD8ScieaDt//34XUNfUBq4EEVuR+T8iE4FS
+H0Rf4lg+yVBRuD/Ym/BivwIR39CuZ7uguLuGvkonLiTIulCvKFG8ofT+b5PjJ53/
+LSuEqfqiqLN4tcu1m3LzU0N9VLbL1sQuXXEbyc1+i8mA3DhZA3OvlSlbQyz+shsE
+O7NHXzb+jWKc/RLz+WXuaz76SvmaO6GTcKyvxZUSCpRLc9/uVxMjhJ6KJnRqAnNG
+AzpxOc61npzfbQlvWeKILXXIZM6Mz5gt6W9GFT1LRsPBBVdorRlif/N3fTf8FaGq
+g3wMlfzmGxm6kiuGRRmkRsYucumsWQjm0ynaKkjXsaoEmCZnR/nAXIHfICOKFDpO
+u3RTzHRFdliGY1pC7ZLRLBeFuGH9utQZ/AyrppnpqC5ptKYuFD4=
+=xm1q
+-----END PGP SIGNATURE-----
+
+--3x0vA0ihW6P5PC1H--
