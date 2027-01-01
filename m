@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798810181;
-	b=4OPeQJ0r4ez+f/5TxM7VnHJpvHguSOgSkdowXst8Q9Bm3p8ZSNbs2aAuwUOyJ8qCBNfD
-	 FOkOhXpUxqmLs0dDYcYgNXE2ATVTI+g6xWsX+bX2k+BQPolZnsGlGFlSjSdyk+wJy+nb9
-	 UX3k2wMWxD0f0Yfmx63/eokMHsq0q62bzjmes7/oAKapiCFT5l63b33PTdiWOdMg1dU/n
-	 sbQ9+nxUUbj4JP6DzhGS4qvVT5rpaNf61KoBIoHjGON0Nh84L7Jcy2v7yVSfniw0zgmFD
-	 wUWD74srCharoX3ZX9+rfxnLV5bDTwDPdkDbBX6HGhkfiimwE+6f3bkOH2XuJkdI2Og==
+	t=1798810866;
+	b=HZhyqza5DenhLHjlWgA0bl3kXfXrLkxWD0mhybU1F7Prh3Jli7h9MjMWqR/DpQ1m/tDu
+	 mvQT/aBE657UrdXi21eL3sQjMDXOd0CBYGFHGDjy9ZFyqjlbziLEudVOLJCOrBGCDkVY4
+	 xP1c3hInKqcRFFEorWnNYEB5dlH7B27mNmLUvLBMlL0mbOZBjzEJTjwva4KtAzy5BRy8U
+	 jKU5f6288A34OfrNqifumj0whjdwmRU0ofy0L3/ErDqe1b99bqLXy9Aw6uQIJY572ugPe
+	 +uf0hvdy8jx57oKWtCOIWuFGPhjEoQvuYjqkCNDmToJ8jg5o686v2ejiVt4htYnIuTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798810181;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Z1YjHqCnDrqzC5UDV77w68M4GZ3dxzkx4Zu595783Ys=;
-	b=Ey+lDOkTfEt/D/R1vG2ZSWpfggrqSNvmnfsGbeXPrRRhrlXoLs3qDh/5nxdqQEgRnrZm
-	 /pOTvYIy6P9Itb84D9XseA5bpYV/56MZJpyQSs8XgFXfuf8mhxHsuU9IjXi0X/etqpmKL
-	 l2XGy3Theaciw9MjhjUJEOrJzkBUENSEZeXG+se06KMmjuOd3FL/sq73AQI8OSefI5WZi
-	 mQ+HzWEgRWS1w9mg1tM+dcUquCe/CdA2AFPDXBeGOgQkXMdfHDN3kDTQ8QlChTmG5r1hV
-	 8mDcU5YAuTc6UZsipe8zN9PWz0BtVYXwL5aQ0CytyLCF/pPXnJMR8zMenRpGgwU7xOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798810866;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JLZKUzioy9bT11spCc+5NzpNt8bQzltNHrxgRw66Tbs=;
+	b=xkiGWTRhRp15qlGEJMinQc+0xsfeWGCZeGQnkaQBnikMYnouGZi1KC/LnteDrjVtu0ZC
+	 E8QKr10nxIRgnyX7R5hly2cu2/Q0hCbg2F+hN/HSaIcTzQABE2TBwAAAOzeli2rpOnRn4
+	 UIVTSm7YlqWVwq6x89pwrdVzmfDSUJK2OrUjPJuDj4h3fKCv2kxDDGzWVK0jhvVKbgjoQ
+	 550fG0L0YnsvTotctGSCpGs9bOqvhtsFPEAdWK70z4YMm854dqibsQlLjvpH5XQexA0d+
+	 UPg0XDwUE3jDVdkZFW+V/qZeEu5B8RC0o54RliJy9MdZeMV4wlRjvctx3ucnz5RU0Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=FR9Tefmh;
-	arc=none smtp.remote-ip=185.70.43.101
-Received: from mail-43101.protonmail.ch (mail-43101.protonmail.ch [185.70.43.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wECFAeS3;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65482606A684
-	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 13:29:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65482606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EBA8606A31F
+	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 13:41:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EBA8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=FR9Tefmh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798810177; x=1799069377;
-	bh=Z1YjHqCnDrqzC5UDV77w68M4GZ3dxzkx4Zu595783Ys=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=FR9TefmhRmLTIky27plrScOtoPiTYvZBtyf4SO5aQ2J+bhNbH88Bd2NIFykz+z5EE
-	 bg4h+RI52cfFHubT0SnXWtb2+Fwj3MYhzEhFosWr7jLZD1cHoA3VygAKHtMFDVCDx6
-	 njoHQ3GaQJj4zfIKTyJ2I8T5XdKORa3T94KMrChVSVJygMThSN06cXb88F/XBCfjni
-	 ug9WdXbQiTGpeYOqWdIyn4e8YMN+hd0Vi8IGkRqfcIJcnlRNtID0+nQVFW54fjtrqy
-	 uArLxMMRxIbTVqrDffBqto/M2WPdiWpgDx6KTP0wLo9/4O7m9JTAWNC2fGmDP9B2Zu
-	 Jz2WGRDI8hCZA==
-Date: Fri, 01 Jan 2027 13:29:32 +0000
-To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 5/7] watchdog: mediatek: Add MT6877 support
-Message-ID: <n3ZjZVwia6HTCauc14Kxw3d0KOssz0H0xIEPkzgi-wUTdgqG0g96F-gUCy16QONYb7Hco_7w1Fq3Byb7bMYBBVBVJFXXKO_GEuW_GavmFqA=@protonmail.com>
-In-Reply-To: <20261231-mt6877-initial-v1-5-f92ca163cf21@erikinkinen.fi>
-References: <20261231-mt6877-initial-v1-0-f92ca163cf21@erikinkinen.fi> <20261231-mt6877-initial-v1-5-f92ca163cf21@erikinkinen.fi>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 3a9eb065d90ae96318821684833ad824445020b6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wECFAeS3
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5ffcf1681so11691371c88.1
+        for <devicetree@vger.kernel.org>; Fri, 01 Jan 2027 05:41:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798810866; x=1799415666; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JLZKUzioy9bT11spCc+5NzpNt8bQzltNHrxgRw66Tbs=;
+        b=wECFAeS3AW8rboAc55+zC9bw80h0Tc3SrEeoz/rMRbfA4mlEtdilkdIVDgcz/IEKIW
+         3fT0BLTvgeyZW/PLcCqBp405qfi7UX9QJozCE31goWcz/rP4efCn9IG5WsGLWPyXjU+T
+         fgWRl6ltnTkN4Ns4QPIrLtOzka8jgMnvQeaXhpFbK6w3eOqoRxCkLMFpVo8YpJ+4Moug
+         zl4eCZrabCZWJ22j7sLEdxLyQfVeTYmHNaYDyChKMnrVL/WTIy9v1RJaD/HQqiC7hWIf
+         1yahfCh3Nm0OAXfsMYIsY6SgLLj+Oz/4m1LNWLB9UkqD0Rqymo/RO1jWn//dbwEfhnCI
+         0dAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798810866; x=1799415666;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JLZKUzioy9bT11spCc+5NzpNt8bQzltNHrxgRw66Tbs=;
+        b=NZXsmekBSE1oxlgN9vs4CZz6Pwp0obj/PDivVew3CxNuVUgwZu3OcUGJM+gZzhRqB4
+         25ovjBUhrrBNLEZMmkwhuD2Xgn6jA9+3qRiHqx3iHhBkL0EgDWqu5Zfp2TA4zIugeD08
+         sA52dGDwXEjS6CRUBVbTwS62EBRK63ij3BjLnN4vPx/8wDq0cixEq4wRM5eOoqGxZ/0o
+         2CcyPXxezVFJp689kXMksuWBy/pBlJBrRA37S2x07rIvo7Xaa9JzL9CAAQYSKUpHT635
+         /FcLvSC6avBj3glAu/rQw5Ow3wFmWvSD+0wmhQCMWskvyKGV0aCaB+Ol0Lwewy6k383X
+         0Azw==
+X-Forwarded-Encrypted: i=1; AL+hErFUU+4PUIO83pOHpdB+04YOnqoUXpUWHlow6g7gtd5Cz/zCH8wUwtalzaQTh4i/bZaRd0xxUXRCO7QB@vger.kernel.org
+X-Gm-Message-State: AB4q+uEG1Kyr6WVnNixofZCVQI62kdnhOoqr98PQQ3ECVOX3t+pl2Ry3
+	LfzT04dYQrh1k2uAavfMuITY52PY59FMhDgXQXpawRRl1fUKwDDbM8RA
+X-Gm-Gg: AZFdTZduyyuc+THdRtKHY3dCmoxBiMlVHMpwuYYCFqINyTstvlj68gxjJf0zg54RLVr
+	mcMPUvw7vRp9NjY3IfTeUcOI/pPEJRIK95voUOkgT6GthDYmtznu4aXKOx1sLh1fMlcVM8WngN6
+	R6CwrbWTK+SSztnDVeHOFyNr8+bwy+WBeRzBuvEqxDe0FQPRlWMIt7f6XNlOZJK6R5lay7x02Gm
+	oMS6WTJ2CGqEKHSl9j1VIFOBlfBrlcN1161LhNl6b7RAdZhlj+d3SJPvLDUFo4XGepq4CnBBqj/
+	DEMTA3nCUuWDf8o5uo4XQPjgwakCIp1loKdpfpU3QkKK1qS+rnf/nfIAWjOZoPQ4GGLpFokY+Z0
+	C+DFazsxwfFRDv8of9QxhPMvdOiSrXIOP1ofrrnwKKJwvjgvssMp8QtNB89jvA+IHuFIglqlhlw
+	W8XgeiubCsvbStW6v7njq+5EW/AgRB6tIZwYi7SjHX8j1l83vna0unxn57KjyyORkbU1tA0YsE0
+	N5F+vPyipjl0LiJrVMMk2TSgJ7Vj65WiR/R9KM8FqjwI4p6D5M+KCTnTHLGBFG8H++4p8AqWnBF
+	+sQmyFSTPQhy2zMmbq2vfjdjecaMTYhFqGX/qBAqJLYnQOYskiSbJ3bSbppvy0fyaQ3OxGz+kSs
+	XMTZVg5Qdxd0jH3n7bzU5GCfIeHYYlLMKAEM7WyFF1uYYNGWd6TJEQReD1CHkvZI=
+X-Received: by 2002:a05:701a:815f:20b0:147:a685:9125 with SMTP id a92af1059eb24-1c9b40ebf38mr27840822c88.2.1798810865521;
+        Fri, 01 Jan 2027 05:41:05 -0800 (PST)
+Received: from localhost.localdomain ([168.181.48.136])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm121986684c88.0.2027.01.01.05.41.02
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 01 Jan 2027 05:41:05 -0800 (PST)
+From: Miguel Sobral Teixeira <mest2011mest@gmail.com>
+To: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: Ryan Lee <ryans.lee@maximintegrated.com>,
+	Franco Ortiz <franqitto@gmail.com>,
+	Alexey Minnekhanov <alexeymin@minlexx.ru>,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Miguel Sobral Teixeira <mest2011mest@gmail.com>
+Subject: [PATCH 0/5] ASoC: max98927: add MAX98937 support
+Date: Fri,  1 Jan 2027 10:40:43 -0300
+Message-ID: <20270101134048.59477-1-mest2011mest@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,191 +105,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Friday, January 1st, 2027 at 2:58 AM, Erik Inkinen <erik.inkinen@erikink=
-inen.fi> wrote:
+The MAX98937 is the speaker amplifier of the Xiaomi Redmi Note 7. It has
+the register contents of the MAX98927, but many of them are at different
+addresses. This series adds it to the max98927 driver through a
+translated regmap, so it doesn't need a separate driver.
 
-> On MT6877 the connectivity reset is at offset 0x200, bit 12, and
-> the GPU reset is at offset 0x208, bit 2. A table of bit numbers
-> relative to WDT_SWSYSRST cannot describe both registers.
->=20
-> Allow a reset ID to select a register, bit and settling time. Keep
-> a pointer to the SoC data instead of copying each reset field into
-> the device. Preserve the existing single-register paths.
->=20
-> Replace the high byte with the write key on each banked update.
-> Flush the GPU write before waiting 10 us after each edge, as required
-> by the vendor GPU reset sequence.
->=20
-> Link: https://github.com/HelloVolla/android_kernel_modules_volla_mt6877/b=
-lob/27187a69f78f08421d3d1c65e5f1ec24b6ec4fd5/connectivity/conninfra/conn_dr=
-v/connv2/platform/mt6877/include/mt6877_consys_reg_offset.h#L56-L57
-> Link: https://github.com/HelloVolla/android_kernel_modules_volla_mt6877/b=
-lob/27187a69f78f08421d3d1c65e5f1ec24b6ec4fd5/connectivity/conninfra/conn_dr=
-v/connv2/platform/mt6877/mt6877_pos.c#L1478-L1484
-> Link: https://github.com/xiaomi-mediatek-devs/android_kernel_xiaomi_mt687=
-7/blob/e01b96d7bb9312eb87f88d0fba118c26a0fc3484/drivers/gpu/mediatek/gpufre=
-q/v1/mt6877/mtk_gpufreq_plat.c#L3880-L3894
-> Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-> ---
->  drivers/watchdog/mtk_wdt.c | 73 +++++++++++++++++++++++++++-----------
->  1 file changed, 52 insertions(+), 21 deletions(-)
->=20
-> diff --git a/drivers/watchdog/mtk_wdt.c b/drivers/watchdog/mtk_wdt.c
-> index 45d56e8b5ef0..191e6a4df9a8 100644
-> --- a/drivers/watchdog/mtk_wdt.c
-> +++ b/drivers/watchdog/mtk_wdt.c
-> @@ -14,6 +14,7 @@
->  #include <dt-bindings/reset/mediatek,mt6768-wdt.h>
->  #include <dt-bindings/reset/mediatek,mt6795-resets.h>
->  #include <dt-bindings/reset/mediatek,mt6797-wdt.h>
-> +#include <dt-bindings/reset/mediatek,mt6877-wdt.h>
->  #include <dt-bindings/reset/mediatek,mt8167-wdt.h>
->  #include <dt-bindings/reset/mt7986-resets.h>
->  #include <dt-bindings/reset/mt8183-resets.h>
-> @@ -63,6 +64,7 @@
->  #define WDT_SWRST_KEY=09=090x1209
->=20
->  #define WDT_SWSYSRST=09=090x18U
-> +#define WDT_SWSYS_RST_KEY_MASK=09GENMASK(31, 24)
->  #define WDT_SWSYS_RST_KEY=090x88000000
->=20
->  #define WDT_SWSYSRST_EN=09=090xfc
-> @@ -85,13 +87,18 @@ struct mtk_wdt_dev {
->  =09struct reset_controller_dev rcdev;
->  =09bool disable_wdt_extrst;
->  =09bool reset_by_toprgu;
-> -=09bool has_swsysrst_en;
-> -=09const u8 *toprgu_sw_rst_tb;
-> -=09int toprgu_sw_rst_num;
-> +=09const struct mtk_wdt_data *soc;
-> +};
-> +
-> +struct mtk_wdt_reset {
-> +=09u16 reg;
-> +=09u8 bit;
-> +=09u8 delay_us;
+Patch 1 adds the compatible to the binding.
+Patch 2 adds a chip type to the match tables, with no functional change.
+Patch 3 adds the MAX98937 register layout.
+Patch 4 keeps the "DRE Switch" control off the MAX98937, which has no
+DRE control register.
+Patch 5 holds the reset line for 1 ms, as Xiaomi's driver does.
 
-This belongs in the consumer driver.
+The series was first reviewed for the sdm660-mainline tree:
+https://github.com/sdm660-mainline/linux/pull/262
 
->  };
->=20
->  struct mtk_wdt_data {
->  =09const u8 *toprgu_sw_rst_tb;
-> +=09const struct mtk_wdt_reset *reset_map;
->  =09const int toprgu_sw_rst_num;
->  =09const bool has_swsysrst_en;
->  };
-> @@ -157,6 +164,16 @@ static const struct mtk_wdt_data mt6797_data =3D {
->  =09.toprgu_sw_rst_num =3D ARRAY_SIZE(mt6797_toprgu_sw_rst_tb),
->  };
->=20
-> +static const struct mtk_wdt_reset mt6877_resets[] =3D {
-> +=09[MT6877_TOPRGU_CONN_RST] =3D { .reg =3D 0x200, .bit =3D 12 },
-> +=09[MT6877_TOPRGU_MFG_RST] =3D { .reg =3D 0x208, .bit =3D 2, .delay_us =
-=3D 10 },
-> +};
+The device tree change for the phone is only in that tree for now. The
+mainline device tree of the Redmi Note 7 has no sound card yet.
 
-Perhaps take a look at infracfg or mmsys reset mapping? It looks better
-than this implementation.
+Testing:
 
-> +static const struct mtk_wdt_data mt6877_data =3D {
-> +=09.reset_map =3D mt6877_resets,
-> +=09.toprgu_sw_rst_num =3D ARRAY_SIZE(mt6877_resets),
-> +};
-> +
->  static const struct mtk_wdt_data mt7629_data =3D {
->  =09.toprgu_sw_rst_num =3D MT7629_TOPRGU_SW_RST_NUM,
->  };
-> @@ -242,34 +259,49 @@ static void toprgu_reset_sw_en_unlocked(struct mtk_=
-wdt_dev *data,
->  static int toprgu_reset_update(struct reset_controller_dev *rcdev,
->  =09=09=09       unsigned long id, bool assert)
->  {
-> -=09unsigned int tmp;
-> +=09struct mtk_wdt_dev *data =3D container_of(rcdev, struct mtk_wdt_dev, =
-rcdev);
-> +=09const struct mtk_wdt_data *soc =3D data->soc;
-> +=09unsigned int reg =3D WDT_SWSYSRST;
-> +=09unsigned int delay_us =3D 0;
->  =09unsigned long flags;
-> -=09struct mtk_wdt_dev *data =3D
-> -=09=09 container_of(rcdev, struct mtk_wdt_dev, rcdev);
-> -
-> -=09if (data->toprgu_sw_rst_tb) {
-> -=09=09if (id >=3D data->toprgu_sw_rst_num) {
-> -=09=09=09dev_err(rcdev->dev, "Invalid reset ID: %lu (>=3D%u)\n",
-> -=09=09=09=09id, data->toprgu_sw_rst_num);
-> -=09=09=09return -EINVAL;
-> -=09=09}
-> -=09=09id =3D data->toprgu_sw_rst_tb[id];
-> +=09u32 tmp;
-> +
-> +=09if ((soc->reset_map || soc->toprgu_sw_rst_tb) &&
-> +=09    id >=3D soc->toprgu_sw_rst_num)
-> +=09=09return -EINVAL;
-> +
-> +=09if (soc->reset_map) {
-> +=09=09const struct mtk_wdt_reset *rst =3D &soc->reset_map[id];
-> +
-> +=09=09reg =3D rst->reg;
-> +=09=09delay_us =3D rst->delay_us;
-> +=09=09id =3D rst->bit;
-> +=09} else if (soc->toprgu_sw_rst_tb) {
-> +=09=09id =3D soc->toprgu_sw_rst_tb[id];
->  =09}
->=20
->  =09spin_lock_irqsave(&data->lock, flags);
->=20
-> -=09if (assert && data->has_swsysrst_en)
-> +=09if (assert && soc->has_swsysrst_en)
->  =09=09toprgu_reset_sw_en_unlocked(data, id, true);
->=20
-> -=09tmp =3D readl(data->wdt_base + WDT_SWSYSRST);
-> +=09tmp =3D readl(data->wdt_base + reg);
-> +=09if (soc->reset_map)
-> +=09=09tmp &=3D ~WDT_SWSYS_RST_KEY_MASK;
->  =09if (assert)
->  =09=09tmp |=3D BIT(id);
->  =09else
->  =09=09tmp &=3D ~BIT(id);
->  =09tmp |=3D WDT_SWSYS_RST_KEY;
-> -=09writel(tmp, data->wdt_base + WDT_SWSYSRST);
-> +=09writel(tmp, data->wdt_base + reg);
-> +
-> +=09if (delay_us) {
-> +=09=09/* Flush the write before timing the reset edge. */
-> +=09=09readl(data->wdt_base + reg);
-> +=09=09udelay(delay_us);
-> +=09}
->=20
-> -=09if (!assert && data->has_swsysrst_en)
-> +=09if (!assert && soc->has_swsysrst_en)
->  =09=09toprgu_reset_sw_en_unlocked(data, id, false);
->=20
->  =09spin_unlock_irqrestore(&data->lock, flags);
-> @@ -599,9 +631,7 @@ static int mtk_wdt_probe(struct platform_device *pdev=
-)
->=20
->  =09wdt_data =3D of_device_get_match_data(dev);
->  =09if (wdt_data) {
-> -=09=09mtk_wdt->toprgu_sw_rst_num =3D wdt_data->toprgu_sw_rst_num;
-> -=09=09mtk_wdt->toprgu_sw_rst_tb =3D wdt_data->toprgu_sw_rst_tb;
-> -=09=09mtk_wdt->has_swsysrst_en =3D wdt_data->has_swsysrst_en;
-> +=09=09mtk_wdt->soc =3D wdt_data;
->=20
->  =09=09err =3D toprgu_register_reset_controller(pdev,
->  =09=09=09=09=09=09       wdt_data->toprgu_sw_rst_num);
-> @@ -657,6 +687,7 @@ static const struct of_device_id mtk_wdt_dt_ids[] =3D=
- {
->  =09{ .compatible =3D "mediatek,mt6795-wdt", .data =3D &mt6795_data },
->  =09{ .compatible =3D "mediatek,mt6797-wdt", .data =3D &mt6797_data },
->  =09{ .compatible =3D "mediatek,mt6833-wdt" },
-> +=09{ .compatible =3D "mediatek,mt6877-wdt", .data =3D &mt6877_data },
+- On a Redmi Note 7 with the sdm660-mainline 7.2.3 kernel, I loaded the
+  max98927 module built from this series before the rebase. The driver
+  binds and reads revision 0x43, the speaker plays, the volume controls
+  work, and "DRE Switch" is not listed.
+- Alexey Minnekhanov tested the same patches on an sdm660-mainline
+  branch based on 7.4.
+- On this base I only built it: max98927.o has no warnings with LLVM=1
+  W=1 after each of patches 2 to 5, and dt_binding_check passes.
+- I don't have a MAX98927, so that chip is untested. It should only see
+  the longer reset pulse and "DRE Switch" listed after the other
+  controls.
 
-Note that this will conflict with the other platform series you've sent.
+Current and voltage feedback for speaker protection is not wired up on
+the phone.
 
-Best regards,
-Roman
+Tool use: this series was written with the help of AI assistants.
+
+- Patches 1 and 3: Franco's original commits declared Claude Fable 5.2
+  in an Assisted-by tag.
+- Patches 2, 4 and 5, my changes to patches 1 and 3, the changelogs and
+  this cover letter: Claude Opus 5.5 and 5.6, through Claude Code. I
+  asked it to port the patches to this driver, address the review
+  comments in the pull request above, build and run the tests on my
+  phone, and rebase the series.
+
+I reviewed the patches and take responsibility for the series.
+
+Franco Ortiz (2):
+  ASoC: dt-bindings: maxim,max98925: add MAX98937
+  ASoC: max98927: add the MAX98937 register layout
+
+Miguel Sobral Teixeira (3):
+  ASoC: max98927: add the chip type to the match data
+  ASoC: max98927: add the DRE switch on the MAX98927 only
+  ASoC: max98927: hold the reset line for 1 ms
+
+ .../bindings/sound/maxim,max98925.yaml        |   4 +-
+ sound/soc/codecs/max98927.c                   | 136 ++++++++++++++++--
+ sound/soc/codecs/max98927.h                   |   7 +
+ 3 files changed, 138 insertions(+), 9 deletions(-)
+
+
+base-commit: d496a20e49f7b4fe3c376e9364d70e107600b9a4
+-- 
+2.43.0
+
