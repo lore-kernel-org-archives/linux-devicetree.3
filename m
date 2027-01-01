@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798810877;
-	b=M4sic7JUGVHOy/Ey9DPv7kQ4gWIwVh7QeqRxQXoSnQzPGvRUaz0iQIg5PKmgJlegUrPt
-	 TW8PEzFKAhOw2y4q5XubfPqPmotpHvkXZflbKo6bIZZcEPgQ6Jrf8FlIlw5JpZYpGqMrp
-	 fvt2V+4rYjnPyobkHhpFS4S7wWJNFNa7/FwLOSNEc+WKrv0lhVrqkI03J6PqdGbv6hUns
-	 Za1rDnWxaQE2nwXtUNZQn1RRJUEynjWqBhbN9xYMAEiKwTX3XQUEwRD6uc9Eub4HPyE2h
-	 VfItq3O14EByzCYYvK6C5WiYBTQ2tlY/zbxtPtWXl+OAWgwsPIrQyKad/uyviPDVM0A==
+	t=1798810880;
+	b=SXSV+lUtmX5UZWleYERKPSuUKbvFxinh4P8XAkvNnf6mkEhRuIGDJbLXcX7tKjaNjAzv
+	 vs0mt6EEFFOPJ6CFGoxoh0+tNggAENTVq/jhSNmlqeDc+GQfyJK6w3RYvGXDlquvMetnH
+	 fRWYgEoBGE7aVH2Lmm88U4MJEOZiB4SkCTWjh3htvow8vucDVwx+NHb8dUyFc0N0/79sJ
+	 TpRrJGlcPzaL+LdZEO7Y/4q9+H+6JmN+qlS+pCJJAi6qlNrE/TdaKDptt2eKPcj/m4lD0
+	 AN2xj8yrgkJMDo5Sg5mbt9Af3RY6lNeV5KDjuTKFG9dexxUdS/bVmOcEudge+em3QZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798810877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798810880;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iY1C673JT8euqa+EawrhCXm/ZKVE8FCXtOUAGTKAyHM=;
-	b=IiJ15Qk351CTHxKhY70Ws63bZPeHmDIhaAxnKgBoMZ1XoItU7rFTVulAUZPw6gyjSFlU
-	 bzzxci/tDqaVFCgcAghoQRWPKR4VgSZCkGP5vo2tQzkAMpcTIFh8k7XAoix+rHM/qjcAT
-	 YycKN0Z7myQTiEDXqUG5AVWfOSf+8v8PnLStsugUAE1w4VhQ+zwLZ7c0pDUu7H2zgcKI4
-	 C6Ka2a3VMWOO0215IL2g1AnRs3TOjamIkqmMeiQK3gnJrbHC7mGWUskL1cyT6hppYDC+X
-	 ooOr0wMYOQdHkXEp0PwwU8UvODIz3g2VUm2LtbYl8NGwpWlUzb2rUdQ3dV3e5WXxsVQ==
+	bh=YDCQ/sd7x6dvAFDGDiXB2I1XTQP1WNELAEq8jwjFJHs=;
+	b=i1Naam83A3iZ3uy5F35l8G82VIHK/y6MSljhz2u4N0Ka7Zb5f42uAaS0obiVuQ6b2ViO
+	 HDzXV2LoN39fQ6fSsbqghBIeHppxypT18rQEjKRSI3PRujTbRqBxQDmxq8W5G0yfJ5dkT
+	 q4Di8jFzt15eOD3Y+XA+4Rl/bHX89f6pcBqTxzH8ULrS39RW9qtfXxbKVqjB/ECN9mN/9
+	 gt9bG7e1vpVo7xItc3YXIup57emqc0bXRaF2CErODiLAZe8IZQSItBZDo9wyN2BYSbtkE
+	 Gl9xlwf0BD3gbsDWez46RZVKnfE0h+cV9lCz5n3oASBN6W8BaTpmDY/DZ99i+8Co+Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDFEYKeJ;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eniIkWZV;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11CC2606A683
-	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 13:41:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11CC2606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62965606A31F
+	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 13:41:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62965606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDFEYKeJ
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-387486ad5abso16719137eec.0
-        for <devicetree@vger.kernel.org>; Fri, 01 Jan 2027 05:41:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eniIkWZV
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1a2761c69fbso17770236c88.0
+        for <devicetree@vger.kernel.org>; Fri, 01 Jan 2027 05:41:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798810876; x=1799415676; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798810879; x=1799415679; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iY1C673JT8euqa+EawrhCXm/ZKVE8FCXtOUAGTKAyHM=;
-        b=XDFEYKeJp+Z3FVE5eL4awzmzyT5WUYcO6+t8GL/pOPkZ/uwjRf3hPhLRqsf1YFqASR
-         Wt3hGx1xhD8jUlzB3vbNj5MXaWNH/JQVdRpa1AEc4zJ1wvR8lUKlbfI27nvnehfMB7Ol
-         yj0ve2UTiDTqo2perCJpARZbnSVjEPovRnHDtgCPa45IC5OYbOf8sv8HYiHO4x4Tm1oM
-         NGT3rtV9m7ExE69pdQfa+AovvbdPmdDdIV/nrR3NV84NNUoQ1QAqt4nFwEGq6iRsUDix
-         7Eg5H6+Frq1C+50WwJZRV8tEYTLDp2GUfJvufG8Z8LCc5pkidXUR29XVPk+jHu1PxUBX
-         +9aQ==
+        bh=YDCQ/sd7x6dvAFDGDiXB2I1XTQP1WNELAEq8jwjFJHs=;
+        b=eniIkWZV5tNh+m0KM0TuB7zTMEo/F6UwLKGt1IyBiO2Qgq53OYTn1CU4mqV1djdnE2
+         ksdwUW2a5opjgs1D3mOt+ILMcVPP6mvOgrkw/13GA3jjrzO8pvwe7lPjTDURwGeVBBCk
+         qKOOBAgzW+KEWZ9BevRBRpgwcrLr+d/3QfM/uF8wmNEU/2VuhrsVkaVyLCnXcV9TdxkF
+         ejhsB4atwgQd8XkgFtHDRNohLmw45f+WM9R1omEE9Kp2DheOGypWMSoKD7oKRBCJbmiJ
+         BIWOdKsymT/b4TwdfgDQW2I6Xh8gxnWDoyg/ZwXdjMfefid67+sT0e3CD+hL3smvrrm6
+         hs2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798810876; x=1799415676;
+        d=1e100.net; s=20260707; t=1798810879; x=1799415679;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iY1C673JT8euqa+EawrhCXm/ZKVE8FCXtOUAGTKAyHM=;
-        b=bA4SeiwtTUFJODO8AE1HgGld63T9bw7FhoZfIpHz9Y1Lh7Hmir6Y19Ri2CGTewoX2u
-         /gWDb2Pd7pHxHY2mhzUesycYlTd0HViICvFQbPuvozs6ZIq2/QTjehSYDAgqz39zfQm2
-         U0AmXjE+tWXGp4ADAGki2M4UbV35h+i+mfxXSdzzYTWPm5A+RSEUmjG4vwASvhVO0nMj
-         KyAIo+us/geWpie+HURY6MsXLqnBXcrK1Ves+5+g4GrW9l+0U2f3lb7S9GRnEQ3D25EZ
-         r5en6ia0Ju5ZaArcwMoC/HhVdmjWy/1IP/BA1Fw7l0piBpFtPag0lYhqt4xvpcSA2zw5
-         S58A==
-X-Forwarded-Encrypted: i=1; AL+hErEbtWht+WGNvjc2oo8kIhWuIrGQjm4QOtVlzI8n+cSyrbZYUZGN2jDwv0KrDV/5uVt2zXj8g7c2A8ki@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVvGUL+5ojeuKt+NtNZAJLs8XHAS+59FIhcr0ZUsO752Es7JHf
-	aK2ifHHcXJBvbOyvmLU2pBKlqai/nkQSt5DTVvtbrqVPffenByQV5e0t
-X-Gm-Gg: AZFdTZc4mwKi7EF9x0LFA3r12XWe+GPBGFlSQVwt0/qdoDg2INVgbd3DQXepMrKGMr6
-	vAKqV5waSdSd7+8Zuey8YbBvWQpEo4xdK5RwSJj9cnss/4W23Ul2/IOw8xxBdjCEa+uSbt0FrjZ
-	iqdtdT0Iysnueu1salekGtusrq01PNGS6npIfiGlfDqFV+tSs2YzCe5y3Oq9CgDNDfI94zyF87b
-	js2m5RkoSJe2SCNT5/9RJ2QiXeBR92q8nL+mSE3cyED6rhCM+5NqzDXmdENB0mLCanqZj+z9a6w
-	e2wDreHi9AchXaSuoAe+c/aMv/OJBaTINTkpwgHgygNvgsINjOwTzyRgPSRa2b8W41NLbgZMq/v
-	VvnKcdrRlRD9Jc6cmWtVyu6nl7Fky2GrATqMSOLMIWPsIHkWaCmtRC0U3MEn0b1h8hZI7npqwDk
-	a0Thsx3vasGXBZ8L43nmWuucGITuZ5/1IY/Tf5w8aPk2P3BcQcKPsQ2jrHZ5xDI92w+OQpZ9QgI
-	aGq4UV+WAQ48rlw/kN60PqAA+lh1TrTwENZ+tlAD8QWK/p75E8yjKWLfDggwWyJEaGNUoaIIlSf
-	KnfcH+sBbYnrgwwP4YomLXLrmcVEN4lHvQhxfmUzhhWIWNsCLOFbOijk43PRlpqeX9QwT/iozNV
-	mcVCBN1bDtPT4OTudBmagPkUDR7nfqf7uAzpwv37L6EagGZ9+OBycAmMiem8Z7FI=
-X-Received: by 2002:a05:701a:6956:10b0:1c2:ea20:e51 with SMTP id a92af1059eb24-1c9b8376324mr31150835c88.8.1798810875969;
-        Fri, 01 Jan 2027 05:41:15 -0800 (PST)
+        bh=YDCQ/sd7x6dvAFDGDiXB2I1XTQP1WNELAEq8jwjFJHs=;
+        b=jNpGFOx+UtsyFKxT/0NJZT3SkcH2s6zMzrbLv+QfgivDvS1sUUpdRzAja+tiuWTqPr
+         /yzgKysdpfvixDBAWpw0yMotyr4cViO8bs5lFCfQAfFchX2E8/5Ejfem6fnAKgrY6gkT
+         NcMHoxM7ABTCqiV73xZxTJIfwS+hwEKiHkv2HMpRfwftmcoNU2Dy78xXYVlTHJCnBAhW
+         cT4781DCoKZJhqNG8Yu+9Lm7g+BNddmihqPQmTwanWbgruaz1vOvYu/YxV0Bxe7ffySk
+         qjgiShXpzehTv6P0/7e0NvH+F80Q+tE47zmUIZJ6CUVYT1OsQNNxIXvBVT9iZ/Buy7XM
+         b1Ww==
+X-Forwarded-Encrypted: i=1; AL+hErGKEDxFu9ebWyFMoYfT+Mj09gDgc8KFpzCot1GVk0qLylLA0DwXfXOnNnxGuMwXtSq3dsmCvShqxPwX@vger.kernel.org
+X-Gm-Message-State: AB4q+uGX6Wjt2Z+2x3HVgBAzB6XJV+iuVhfSUOpYe/eVAaipjFfWKFFt
+	AJjxoxvwHSIh83M+dw0PeV09k9ld2EomYqWNQHSpGXiajAuSjH9brk+d
+X-Gm-Gg: AZFdTZeHr5ydOIevxBMuMuQrUYeKBr/QjLC0/lDKVssNaZ9XpcP1TCr7mOizY2iiTJL
+	vVeO7ZHfSRDRBePhWj7QL6114I3ojSuR6IioCLBN/qidY9k9v1kFZfOiD6lTy4HjCjg1zseyu4y
+	8Cr+5pyAUWswR49yjiFxwprlegGZGJyY8FEieI+46tjxIVLrdSNLd+NSPNUv4o0AZSZNNPruUp5
+	N49qzWEkr39CA9g+Jl9ReZ9f4QNKxBnX4uhvs1FI+YHyqMQLwpa8nYIAE0diEEUPW/OPiwomKN/
+	YU+OpLy5eh6lDwNayPJaJ7gO0n0wHmezTEweGL4k26rAKOSA3U4RiRztqTNaZOHtHXkzWNwizi/
+	i1RspwhKi62H1lnUNJR5z6xm3c0TcUpY36/l/mKJCtmzfKRI3P/72jECy7nCRKuTCuqDEv7E1ei
+	KSk1m/AzsepgF6Z55pxdPah6aIYrH9wTZlMCzs0Z+lKe+I0RW9u8GjAbk+aGhc7RNvsWQIGLTO/
+	TSCQT4yypyhJ3A7gObo4n33pey8RLCkeYkfhQNsxZtfymmeSbvmbng1+LCOmXaM8u9+zxFgiqnF
+	9Dxiy6yHHnZpN4BqTjZUhayFUKByp6S5TVpKiLlvF7hW1PXb3sdIKxT7PcHC68Mv9mo7WJUCOHg
+	1Vo9rha7azrgtnuN0mlKBKqGPq8hJQlh0W+sRO3bEBcsECtm7H0ZH4gJj8ygE1IM=
+X-Received: by 2002:a05:701b:4591:20b0:1b5:d483:8351 with SMTP id a92af1059eb24-1c9b731b746mr31625797c88.14.1798810879411;
+        Fri, 01 Jan 2027 05:41:19 -0800 (PST)
 Received: from localhost.localdomain ([168.181.48.136])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm121986684c88.0.2027.01.01.05.41.12
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm121986684c88.0.2027.01.01.05.41.16
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 05:41:15 -0800 (PST)
+        Fri, 01 Jan 2027 05:41:19 -0800 (PST)
 From: Miguel Sobral Teixeira <mest2011mest@gmail.com>
 To: Mark Brown <broonie@kernel.org>,
 	Liam Girdwood <lgirdwood@gmail.com>,
@@ -93,9 +93,9 @@ Cc: Ryan Lee <ryans.lee@maximintegrated.com>,
 	linux-sound@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	Miguel Sobral Teixeira <mest2011mest@gmail.com>
-Subject: [PATCH 3/5] ASoC: max98927: add the MAX98937 register layout
-Date: Fri,  1 Jan 2027 10:40:46 -0300
-Message-ID: <20270101134048.59477-4-mest2011mest@gmail.com>
+Subject: [PATCH 4/5] ASoC: max98927: add the DRE switch on the MAX98927 only
+Date: Fri,  1 Jan 2027 10:40:47 -0300
+Message-ID: <20270101134048.59477-5-mest2011mest@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20270101134048.59477-1-mest2011mest@gmail.com>
 References: <20270101134048.59477-1-mest2011mest@gmail.com>
@@ -110,193 +110,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Franco Ortiz <franqitto@gmail.com>
+The MAX98937 has no DRE control register. Its translated regmap reads
+0 from MAX98927_R0039_DRE_CTRL and drops writes to it, so on a MAX98937
+the "DRE Switch" control was listed but did nothing.
 
-The Redmi Note 7 unit this was written on carries a MAX98937
-(revision 0x43) at 0x3a on blsp_i2c6 as its speaker amplifier. It has
-the MAX98927's register contents at different addresses: three status
-word registers are inserted at 0x20, the DRE control register is
-gone, and global enable, soft reset and revision moved to 0x0500,
-0x0501 and 0x0600.
+Move the switch out of the common controls and add it from the
+component probe only on a MAX98927, as max98090 does for the controls
+that only the MAX98091 has.
 
-Add a "maxim,max98937" compatible whose regmap translates the
-MAX98927 addresses the driver uses. The address map comes from the
-GPL-2.0 max98937 driver in Xiaomi's kernel source for this phone.
+On a MAX98927 the switch is now added after the other controls. ALSA
+restores saved controls by name, so the new order does not affect
+saved mixer state.
 
-Tested on a Redmi Note 7: playback through Primary MI2S. Current and
-voltage feedback (speaker protection) is not wired up yet.
-
-Signed-off-by: Franco Ortiz <franqitto@gmail.com>
-[Miguel: dropped the Assisted-by tag and the note about the binding,
- which an earlier patch adds; use the chip type from the previous
- patch instead of a bool, and add an I2C ID]
 Signed-off-by: Miguel Sobral Teixeira <mest2011mest@gmail.com>
 ---
- sound/soc/codecs/max98927.c | 105 ++++++++++++++++++++++++++++++++++--
- sound/soc/codecs/max98927.h |   2 +
- 2 files changed, 104 insertions(+), 3 deletions(-)
+ sound/soc/codecs/max98927.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
 diff --git a/sound/soc/codecs/max98927.c b/sound/soc/codecs/max98927.c
-index e3a841a43..03a7c5003 100644
+index 03a7c5003..71aeb1cd8 100644
 --- a/sound/soc/codecs/max98927.c
 +++ b/sound/soc/codecs/max98927.c
-@@ -811,6 +811,91 @@ static void max98927_slot_config(struct i2c_client *i2c,
- 		max98927->i_l_slot = 1;
- }
+@@ -613,14 +613,18 @@ static const struct snd_kcontrol_new max98927_snd_controls[] = {
+ 		   MAX98927_BROWNOUT_DSP_SHIFT, 1, 0),
+ 	SOC_SINGLE("Ramp Switch", MAX98927_R0037_AMP_DSP_CFG,
+ 		   MAX98927_AMP_DSP_CFG_RMP_SHIFT, 1, 0),
+-	SOC_SINGLE("DRE Switch", MAX98927_R0039_DRE_CTRL, MAX98927_DRE_EN_SHIFT,
+-		   1, 0),
+ 	SOC_SINGLE("Volume Location Switch", MAX98927_R0036_AMP_VOL_CTRL,
+ 		   MAX98927_AMP_VOL_SEL_SHIFT, 1, 0),
+ 	SOC_ENUM("Boost Output Voltage", max98927_boost_voltage),
+ 	SOC_ENUM("Current Limit", max98927_current_limit),
+ };
  
-+/*
-+ * MAX98937 is a close relative with the same register contents at different
-+ * addresses: three status word registers are inserted at 0x20, the DRE
-+ * control register is gone and the global enable, soft reset and revision
-+ * registers moved to 0x0500, 0x0501 and 0x0600. The driver keeps using
-+ * MAX98927 addresses and they are translated here.
-+ */
-+#define MAX98937_NO_REG		0xffff
-+#define MAX98937_REV_ID_REG	0x0600
-+
-+static unsigned int max98937_xlate(unsigned int reg)
-+{
-+	switch (reg) {
-+	case 0x0001 ... 0x001f:
-+		return reg;
-+	case 0x0020 ... 0x0028:
-+		return reg + 3;
-+	case 0x002b ... 0x002c:
-+		return reg + 1;
-+	case 0x002e ... 0x0038:
-+		return reg;
-+	case 0x003a ... 0x004e:
-+		return reg - 1;
-+	case 0x0051 ... 0x0055:
-+		return reg;
-+	case 0x005a ... 0x0061:
-+		return reg - 4;
-+	case 0x0072 ... 0x0081:
-+		return reg - 0x14;
-+	case 0x0082 ... 0x0087:
-+		return reg - 0xf;
-+	case MAX98927_R00FF_GLOBAL_SHDN:
-+		return 0x0500;
-+	case MAX98927_R0100_SOFT_RESET:
-+		return 0x0501;
-+	case MAX98927_R01FF_REV_ID:
-+		return MAX98937_REV_ID_REG;
-+	default:
-+		return MAX98937_NO_REG;
-+	}
-+}
-+
-+static int max98937_reg_read(void *context, unsigned int reg, unsigned int *val)
-+{
-+	struct max98927_priv *max98927 = context;
-+	unsigned int xreg = max98937_xlate(reg);
-+
-+	if (xreg == MAX98937_NO_REG) {
-+		*val = 0;
-+		return 0;
-+	}
-+
-+	return regmap_read(max98927->raw_regmap, xreg, val);
-+}
-+
-+static int max98937_reg_write(void *context, unsigned int reg, unsigned int val)
-+{
-+	struct max98927_priv *max98927 = context;
-+	unsigned int xreg = max98937_xlate(reg);
-+
-+	if (xreg == MAX98937_NO_REG)
-+		return 0;
-+
-+	return regmap_write(max98927->raw_regmap, xreg, val);
-+}
-+
-+static const struct regmap_config max98937_raw_regmap = {
-+	.reg_bits         = 16,
-+	.val_bits         = 8,
-+	.max_register     = MAX98937_REV_ID_REG,
-+	.cache_type       = REGCACHE_NONE,
++/* The MAX98937 has no DRE control register */
++static const struct snd_kcontrol_new max98927_dre_controls[] = {
++	SOC_SINGLE("DRE Switch", MAX98927_R0039_DRE_CTRL, MAX98927_DRE_EN_SHIFT,
++		   1, 0),
 +};
 +
-+/* No register defaults: the reset values are read from the chip. */
-+static const struct regmap_config max98937_regmap = {
-+	.reg_bits         = 16,
-+	.val_bits         = 8,
-+	.max_register     = MAX98927_R01FF_REV_ID,
-+	.readable_reg	  = max98927_readable_register,
-+	.volatile_reg	  = max98927_volatile_reg,
-+	.reg_read	  = max98937_reg_read,
-+	.reg_write	  = max98937_reg_write,
-+	.cache_type       = REGCACHE_RBTREE,
-+};
-+
- static int max98927_i2c_probe(struct i2c_client *i2c)
+ static const struct snd_soc_dapm_route max98927_audio_map[] = {
+ 	/* Plabyack */
+ 	{"DAI Sel Mux", "Left", "Amp Enable"},
+@@ -658,9 +662,18 @@ static struct snd_soc_dai_driver max98927_dai[] = {
+ static int max98927_probe(struct snd_soc_component *component)
  {
+ 	struct max98927_priv *max98927 = snd_soc_component_get_drvdata(component);
++	int ret;
  
-@@ -841,8 +926,19 @@ static int max98927_i2c_probe(struct i2c_client *i2c)
- 	}
+ 	max98927->component = component;
  
- 	/* regmap initialization */
--	max98927->regmap
--		= devm_regmap_init_i2c(i2c, &max98927_regmap);
-+	if (max98927->type == MAX98937) {
-+		max98927->raw_regmap =
-+			devm_regmap_init_i2c(i2c, &max98937_raw_regmap);
-+		if (IS_ERR(max98927->raw_regmap))
-+			return dev_err_probe(&i2c->dev,
-+					     PTR_ERR(max98927->raw_regmap),
-+					     "Failed to allocate raw regmap\n");
-+		max98927->regmap = devm_regmap_init(&i2c->dev, NULL, max98927,
-+						    &max98937_regmap);
-+	} else {
-+		max98927->regmap
-+			= devm_regmap_init_i2c(i2c, &max98927_regmap);
++	if (max98927->type == MAX98927) {
++		ret = snd_soc_add_component_controls(component,
++						     max98927_dre_controls,
++						     ARRAY_SIZE(max98927_dre_controls));
++		if (ret)
++			return ret;
 +	}
- 	if (IS_ERR(max98927->regmap)) {
- 		ret = PTR_ERR(max98927->regmap);
- 		dev_err(&i2c->dev,
-@@ -870,7 +966,8 @@ static int max98927_i2c_probe(struct i2c_client *i2c)
- 			"Failed to read: 0x%02X\n", MAX98927_R01FF_REV_ID);
- 		return ret;
- 	}
--	dev_info(&i2c->dev, "MAX98927 revisionID: 0x%02X\n", reg);
-+	dev_info(&i2c->dev, "%s revisionID: 0x%02X\n",
-+		 max98927->type == MAX98937 ? "MAX98937" : "MAX98927", reg);
- 
- 	/* voltage/current slot configuration */
- 	max98927_slot_config(i2c, max98927);
-@@ -895,6 +992,7 @@ static void max98927_i2c_remove(struct i2c_client *i2c)
- 
- static const struct i2c_device_id max98927_i2c_id[] = {
- 	{ .name = "max98927", .driver_data = MAX98927 },
-+	{ .name = "max98937", .driver_data = MAX98937 },
- 	{ }
- };
- 
-@@ -903,6 +1001,7 @@ MODULE_DEVICE_TABLE(i2c, max98927_i2c_id);
- #if defined(CONFIG_OF)
- static const struct of_device_id max98927_of_match[] = {
- 	{ .compatible = "maxim,max98927", .data = (void *)MAX98927 },
-+	{ .compatible = "maxim,max98937", .data = (void *)MAX98937 },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, max98927_of_match);
-diff --git a/sound/soc/codecs/max98927.h b/sound/soc/codecs/max98927.h
-index ca0f9d9f0..aaf1413df 100644
---- a/sound/soc/codecs/max98927.h
-+++ b/sound/soc/codecs/max98927.h
-@@ -253,10 +253,12 @@
- 
- enum max98927_type {
- 	MAX98927 = 1,
-+	MAX98937,
- };
- 
- struct max98927_priv {
- 	struct regmap *regmap;
-+	struct regmap *raw_regmap;
- 	enum max98927_type type;
- 	struct snd_soc_component *component;
- 	struct max98927_pdata *pdata;
++
+ 	/* Software Reset */
+ 	regmap_write(max98927->regmap, MAX98927_R0100_SOFT_RESET,
+ 		     MAX98927_SOFT_RESET);
 -- 
 2.43.0
 
