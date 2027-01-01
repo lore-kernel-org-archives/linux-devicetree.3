@@ -1,105 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798810884;
-	b=zAumCcMSQZz/e/LUyzzSYDujBcxNxjMVXkLeiaQW3UKx8muoCfUYCIOr9nF8eghV6L/S
-	 jxriMe+loNopB24Nq69UuneLrkANguycvcC4+ODbYP3nM84CbX7643/cp/QKwcWDgV7b3
-	 LjqCCydOGyMUFJY/BNu7GyjfnC8cTBg/zYeEo74TuSuSCHYz3TyWXMSPMvV8Of0zzm8kV
-	 VpIfXNWwgKp3GPTQE7FNNDyIIgdQBgWD8zQIeFAFBDNE37N6u2gMnWi8PFm1GjndrN/9b
-	 X5FLlMPx8//T/RKxwyGODOJp62AgSmEp5hg9DkQAfnMMrbyQ4tVKjout662zeSPbmBg==
+	t=1798810996;
+	b=vhD1tILH1M8Pkmx5qpKTeDZqwwpBfprccENhaz3Bw1xIf4nv0u+MvrZDNs4dLZJ9htV6
+	 fCmBSTeC1+jccMv/+4l3N/+8RkKxNu46J+YU/CbudsRzuEVaEU5VD9LE5LPLPBgmtROLd
+	 dIZPbmyduOJ4dR+ybctkV/sRagDsIO1YFu76BvjrKkVCop4dQ7nn8z1ADS7cBcUuX0EsJ
+	 M++FQn6Yi8bLYy/meY8DNX8NP/j6GqqYCH5KEC7CkxRMkRXYNwov6IQCgcgXKnxYMgm8U
+	 wUAJ+vgTAQD1pprwHyrvWg6CYc8txmPMiA4rgIvSKgXYdn5fqtZDrQX5gYtz/87MfWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798810884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798810996;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hpLVxRcq7Dcs4hxXdpKrsAQjjbOWwasAL8oszHsaWUI=;
-	b=1VIf373QJZUoC4h2cMjyiUZwVVJCxCuwNGONHTII18uOzPMVBbc1f/chiWnsxGeEj/8v
-	 pNHDxna7Xqv3qm0kBqHjGt6zLLUjB7psoDhHOFSFbikU0LNQ9z8lXy1gRyRf54G9U5+C4
-	 L/ZoT3YA19ugtYhGJBEtIyqLr6pCiNzLvcfTK3vnjSYGGBheGkagHufoi75yjtuWixG4L
-	 XBWBtWRzVVQmcv7ygTd2uEwXMLglzOimHKYfZVoiqKx6pcMlzXmbdEFmqP5rowPoqiWv/
-	 eXtlgtZFuPm6iCTcsgM8rgZb36NSA3tw2KbI/r29e/QtJ8B3oowFPnjAjkTOxKZOmUg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=hMdwdoSMbkE3zFEZPdBBFrJUn2ee325UQYAs9i8OsUg=;
+	b=mjgDm5Zn+ymGR3a4INgdhmdLBDkHTmFIvOwwzXDqdHBMNvry6a070B8zi+wN7q0roqW+
+	 TV5l+gVbaIceRTEYWreTJ1R4yKrdIIgorI2DzLm79Gi3m6nZkQTR2seJiim+b/ciTBExv
+	 6MK/y/2z/cWRMrk+M0e4sJNAWu5UPNovoRTBk1ld+FB9jrVw5JWXUinQH/fclNrIMWYjw
+	 B0zYVeEtKwj4oaxKFzUUP6wc64n1/XtqdGP/SZ6zkRBzHAjETE7rdDIX1wrUeFR5zwgTa
+	 jHZd4GoIQl+FklX2LuWob9KqJEOu3ZEhSTKVYPspndwEVTUCwq+MvxT+suoDcZtdN5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="jQGBU/yb";
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vErzt76y;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C94606A31F
-	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 13:41:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4C94606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A986606A31F
+	for <devicetree@vger.kernel.org>; Fri,  1 Jan 2027 13:43:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A986606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jQGBU/yb
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1a3c08d6928so10519565c88.0
-        for <devicetree@vger.kernel.org>; Fri, 01 Jan 2027 05:41:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vErzt76y
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38d03109f4cso2584436eec.0
+        for <devicetree@vger.kernel.org>; Fri, 01 Jan 2027 05:43:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798810883; x=1799415683; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hpLVxRcq7Dcs4hxXdpKrsAQjjbOWwasAL8oszHsaWUI=;
-        b=jQGBU/yby0/9mETDZ5WT4K12aCdlonrtc+g+MjvbzEjjWZfIcXtbaCxEbXATJ34qHU
-         6teHiNwYYIT2Mtp3vBMcFEZoF0Aes7Y7CvNsAyNjzjRrzoCS+0NIy7eE+N1zvx995rA5
-         B+z+rLuSZxk1AV14K9gfTOEqXd2STs+9qYpJ6U8RUnpmvKjY5wMpPzTu7+FtMjdgwlSU
-         egaWPwmLV1tlX7sWD7EqtE6s8X3y/USh+QHyfHgvxo/90kP3YCGl0GerWaanYXsndNcs
-         8+Ibd8ih4B+jxWJ8rGCTiLR7ahaC6hz8ZD27l33yC7x5EW490sB/dslTUNsX19Wq9NfM
-         Cr4A==
+        d=gmail.com; s=20260707; t=1798810995; x=1799415795; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hMdwdoSMbkE3zFEZPdBBFrJUn2ee325UQYAs9i8OsUg=;
+        b=vErzt76ye7Oui35SUSADtjSyjpzvT/MuimEhdlaQ5UFsJ6hxr/78I11IBigUc4WhYW
+         GMLLWU6u8CalSrZYrgRoiiQp1hNZ2QzLIEdktqRxPYKdhP6slaiWTPJ/6RPcjgA6+6Zi
+         aVCfPqpShHyoMkRmP/gl31tpm2XpQxwmxKlvc8Bicz2RjZmYw2Ofti0WCHDUAUI5lorg
+         PdTFn9ffpJayRZ/EGXE8nHhaIRgdf2+qQr0CtzHvHJyrariKJUC12yNyNxqWmwCnldCT
+         cKMzsg3hkoemHT+uhHUA66Ot+jq3vvJRY9MDKVkty0DNtZPHWlvPAUeZ40G5ypcTDzwJ
+         /POA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798810883; x=1799415683;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hpLVxRcq7Dcs4hxXdpKrsAQjjbOWwasAL8oszHsaWUI=;
-        b=yexwHvMYlQRlTB8EJTiaKNWFzRwZIH480Ym/H4SW8sSQGukC3+6EcNSBFXPedT2T9B
-         5kyGrPif/KX0f9uzzNWcqeol/J62zlAIJlJ6TT58HsQ83GzSDtZq9rlCKnGSyg9RvIDW
-         1BZFQtHZB2qcvqmjad3grGfV+n4jg384NHk5NjBRpDOWjZRNH8W+lRaaGjBB6tOov5PZ
-         n1rFNCtIE9KUI2Q1UGH7tDEAwkLnW/aj29xWAtMzZYIsSud07HQ6vGOQY7xE1FlE2se9
-         BLP6d5fyf4FQKGnZYwz6G/o84R85X2Z1qyxSMMYmzbd56mcIn46BweJLXa/+SoTqJXLl
-         P02w==
-X-Forwarded-Encrypted: i=1; AL+hErH9L2vArr9lgOmQuQieiSPOVhpPo0t8/83TCIr1BXaXkdw8B2Jt3394h1MqPEZLWKXi9YhkQUe8aiOw@vger.kernel.org
-X-Gm-Message-State: AB4q+uHS8O1XzVgJZSLynqGH6q/E67cvKKJ0JUOZTsO6Cswe7J3KSzSD
-	26coQ5lch9u3YPY8E/d8sKWnoHqgnOywOz6sZtFrQ0mcS8ZP1/a/eOHS
-X-Gm-Gg: AZFdTZfpYqz36MBGPRRNIs1HDgg2WEbYyd0Y2roJUM5Q0vaIprkYC63EmuFaNM3nSGM
-	HzYoQRCtOkTVAG/3VigqcgXehF55hnvLop804XhxlJEWmQ6OE601CGpAY2dkIk9eZ/LSV07l1Ul
-	gTKKkzYqNjzPwtTk8lCu7+5dB5dbqLe54fIqO5/JZ1cVlobpgqSwe47ACVUk3yzy95JkLQUGUcE
-	d1dzjH7ThytD47P8okgNYARRmNWjhaOVeM2RzriBPYLABOrxbhJAt/nVHxtpMOxkhCGa3CBapDn
-	JjJQMZqUTA2vYdk7ua11qi5n8pnWpP9ALnPSTj69Xfi40xEAPEwQ7CCM9+qcl/ppIXfZp54puoY
-	PD7ApALGYTEul022XnUlS3wGtTBt3xctfm7CTwKWNWknNF8ZxNC1qhWzJ3ANQx0JpSnR252Vqbe
-	be2NYSlNHH1YXJs7TC5oigUrPcQYh7L/b3UVC8yd1+Vg7ixMZFlceK1VAI+vqarSMJ2WHi5RkJ/
-	zyvn4eLaAigU6NuWy7yDt+IkejsJADSVdhkOZ+BLFt/c/6/CLPLebx1D8N+ad30ZwhuNeHCgM3h
-	lGRhttwcKKrng0vQrDkwbdiZkR4cHOjxEXVER7aO1X0eml5BKSvrXh2wKNKnHAulu8sAsVjC/dv
-	j1hnZu/unc6jqDpyjvdrSFp7SiX9wAbS1FbJqp9KRwrxRtSFw4aUHbHyR78w9Bl3o7LEyQtMNkS
-	AYRNgCWGHV
-X-Received: by 2002:a05:701a:cbd6:10b0:1b8:fd6c:9cf1 with SMTP id a92af1059eb24-1c9b5bfb285mr28277248c88.6.1798810882887;
-        Fri, 01 Jan 2027 05:41:22 -0800 (PST)
-Received: from localhost.localdomain ([168.181.48.136])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm121986684c88.0.2027.01.01.05.41.19
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 05:41:22 -0800 (PST)
-From: Miguel Sobral Teixeira <mest2011mest@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
+        d=1e100.net; s=20260707; t=1798810995; x=1799415795;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hMdwdoSMbkE3zFEZPdBBFrJUn2ee325UQYAs9i8OsUg=;
+        b=L/2NdxZShDG+YeI9dLk9FnUkBfVp+4HuMpCO8Bi5R6FvMvJEqTTS9kvuhwwjnKdgGb
+         VWHs7otfxJUz1250WrtMBEv1RYd4oD1z9/+nRNByTvPIzTaSujsHw/2o8rR0fh71I2Ml
+         kbA9INs3X2a6hamOJC7JVQPBcE2QYGhcdsRLTTmmHuAYOWNQYMOwfo2BGkZpU7y4lVbU
+         6/7vHJ9XfzusrqJslXzJH1jhAJwpitFCmpvD3DwLqKVX/JiiVzWbdTc2gX4zDFklHKem
+         F7QiZ/xHKXIMcBqxfr9B+z6WSP4DtpxthT+cUd2w/TVhhJyTaKql3ZswT0W1bkURSwtY
+         FyMw==
+X-Gm-Message-State: AB4q+uE0r7/9+X98jfzs1HM75lYNZxPqSBD9cJqw4upTfQIWSwE1zo6Q
+	A2OR7OV744x4UQyq+TjPUn/wx70QrxXbJDT9ry8OCexrzliJrY9bPdAkeBc+ja7+
+X-Gm-Gg: AZFdTZdb1rdmG37vMj/IK/ccEK6u9HU7kRxweHuWZ34uR87DhCnPfk8vj9aszJABXZr
+	WPD6pJ2Og+AJ+1Tjb0qC/S3MS+DPcRRVV9JU6vnC3qnkFL+WIX0yMEWnWB9GoUs1pOocszRzXxv
+	Deol2rnoSPOZUQx4LE6K2l3bkKPU5hDt2xd8nUAX5vesAdA012x2aoODGGGn2N0vIdw1gLaqTd2
+	zKNv4uKE4qODFrZCqxDVRSJntcXCwunubDSdoKh3TzVlaAsE2LAeqOrGkXzvURcuVnRYh0H07sZ
+	a7BgNNQIDSkX3+jBLBaCGJxZ0tQj9JL+c6FyBQKO4XDTgzGSIJJa/1GOaFsja1Yg3CvPLc3t6J5
+	PEgrImzl0+IysOnt0/f48sy1gb9C7Eu63PFoymaErLoftWfR7S6H9d8jqdHLSZ+mjonzZBj/xh4
+	IOOECxPqrm7msI28d5OIsvG1sf3F42O8u6SJexAuxdTMVQOHV1gmrUbidG4VmRqIdkMCmZ4HWDE
+	LmZFx86DrQVhlqro7waHCNtcNahjeZ2bNStZZt/NkKhBV9ukLVIcOzI0UdWdCq9Jf0O6Kx94SoX
+	371SpjzlXsynxKEa9gqqJbZhnfWsEa4y0nHwlX0DHEbkmMVQSyrzFAZYgzDX9R32r9VJyJ+UZH7
+	Hm3GAoVu9gmxKePwxiQ2PPCzG+JfgHpLagpubW+DTFtYKDHtvLSGKpzydsKtGRO7tIfAvcNnSJS
+	RUTjGr02rsIWJOTbYB0GeXRofG7WQzZxaRK3P8zWMWwRBro2A=
+X-Received: by 2002:a05:693c:a8cd:10b0:38d:3b1c:2c61 with SMTP id 5a478bee46e88-38d3b1c36b9mr21602183eec.32.1798810995060;
+        Fri, 01 Jan 2027 05:43:15 -0800 (PST)
+Received: from suraj-HP-Laptop-15s-fq2xxx.tailee6f87.ts.net ([2402:a00:163:2ce9:a125:ebdb:8813:f044])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d372e570esm67957928eec.21.2027.01.01.05.43.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 05:43:14 -0800 (PST)
+From: Suraj Sonawane <surajsonawane0215@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: devicetree@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: Ryan Lee <ryans.lee@maximintegrated.com>,
-	Franco Ortiz <franqitto@gmail.com>,
-	Alexey Minnekhanov <alexeymin@minlexx.ru>,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Miguel Sobral Teixeira <mest2011mest@gmail.com>
-Subject: [PATCH 5/5] ASoC: max98927: hold the reset line for 1 ms
-Date: Fri,  1 Jan 2027 10:40:48 -0300
-Message-ID: <20270101134048.59477-6-mest2011mest@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20270101134048.59477-1-mest2011mest@gmail.com>
-References: <20270101134048.59477-1-mest2011mest@gmail.com>
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	surajsonawane0215@gmail.com
+Subject: [PATCH v2 0/3] media: i2c: Add SmartSens SC2336 image sensor driver
+Date: Fri,  1 Jan 2027 19:12:34 +0530
+Message-Id: <20270101134237.167203-1-surajsonawane0215@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,40 +101,144 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver requests the reset GPIO asserted and releases it right
-away, so the pulse only lasts as long as the two GPIO calls. Xiaomi's
-GPL driver for the MAX98927 and MAX98937 keeps the line asserted for
-1 ms before releasing it. Do the same.
+This series adds support for the SmartSens SC2336, a 2 megapixel CMOS
+image sensor with a 10-bit RAW Bayer output over a 2-lane MIPI CSI-2
+interface.
 
-Tested on a MAX98937: the amplifier probes and plays with and without
-the delay.
+Patch 1 adds the SmartSens vendor prefix, patch 2 the devicetree
+binding and patch 3 the driver.
 
-Signed-off-by: Miguel Sobral Teixeira <mest2011mest@gmail.com>
----
- sound/soc/codecs/max98927.c | 3 +++
- 1 file changed, 3 insertions(+)
+The driver is based on the Rockchip BSP sc2336 driver. It supports
+1920x1080 at 30 fps with 2 lanes at 405 Mbps per lane, and exposes
+exposure, analogue and digital gain, vertical blanking, flip and test
+pattern controls.
 
-diff --git a/sound/soc/codecs/max98927.c b/sound/soc/codecs/max98927.c
-index 71aeb1cd8..4e60d969a 100644
---- a/sound/soc/codecs/max98927.c
-+++ b/sound/soc/codecs/max98927.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include <linux/acpi.h>
-+#include <linux/delay.h>
- #include <linux/i2c.h>
- #include <linux/module.h>
- #include <linux/regmap.h>
-@@ -967,6 +968,8 @@ static int max98927_i2c_probe(struct i2c_client *i2c)
- 	}
- 
- 	if (max98927->reset_gpio) {
-+		/* Hold the part in reset for 1 ms, as the vendor driver does */
-+		usleep_range(1000, 2000);
- 		gpiod_set_value_cansleep(max98927->reset_gpio, 0);
- 		/* Wait for i2c port to be ready */
- 		usleep_range(5000, 6000);
+Changes in v2:
+- binding: describe reset and powerdown as active low, drop redundant
+  link-frequencies property (Krzysztof)
+- MAINTAINERS: drop the git tree (Krzysztof)
+- driver: fix double power off in the probe error path (Sashiko)
+- driver: don't return an error from disable_streams (Sashiko)
+- driver: return -EBUSY from set_fmt while streaming (Sashiko)
+- driver: remove unused SC2336_REG_DIG_GAIN (Sashiko)
+
+v1: https://lore.kernel.org/linux-media/20261228191001.19030-1-surajsonawane0215@gmail.com/
+
+Testing:
+
+The driver was tested on an i.MX8MM custom board with an SC2336
+module, using the imx-mipi-csis and imx7-media-csi capture drivers.
+The test ran on a 6.18.2 kernel, with the driver adapted only for
+the older set_fmt signature and the devm_kzalloc() allocation call.
+
+Tests performed for v2:
+- Frame capture in BG10 format with v4l2-ctl at 30 fps
+- 3 repeated stream start/stop cycles with 2 s idle gaps between
+  captures to exercise runtime PM autosuspend and resume
+- VIDIOC_SUBDEV_S_FMT while streaming, verified to return -EBUSY
+  without interrupting the active 30 fps stream
+- v4l2-compliance -u /dev/v4l-subdev2 (45/45 passed, full log below)
+- dt_binding_check, arm64 W=1 build, and checkpatch.pl --strict
+  against media/next
+
+v4l2-compliance -u /dev/v4l-subdev2
+v4l2-compliance 1.28.1-5233, 64 bits, 64-bit time_t
+v4l2-compliance SHA: fc15e229d9d3 2024-07-23 19:22:15
+
+Compliance test for device /dev/v4l-subdev2:
+
+Driver Info:
+	Driver version   : 6.18.2
+	Capabilities     : 0x00000000
+	Client Capabilities: 0x0000000000000003
+streams interval-uses-which 
+Required ioctls:
+	test VIDIOC_SUDBEV_QUERYCAP: OK
+	test invalid ioctls: OK
+
+Allow for multiple opens:
+	test second /dev/v4l-subdev2 open: OK
+	test VIDIOC_SUBDEV_QUERYCAP: OK
+	test for unlimited opens: OK
+
+Debug ioctls:
+	test VIDIOC_LOG_STATUS: OK (Not Supported)
+
+Input ioctls:
+	test VIDIOC_G/S_TUNER/ENUM_FREQ_BANDS: OK (Not Supported)
+	test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+	test VIDIOC_S_HW_FREQ_SEEK: OK (Not Supported)
+	test VIDIOC_ENUMAUDIO: OK (Not Supported)
+	test VIDIOC_G/S/ENUMINPUT: OK (Not Supported)
+	test VIDIOC_G/S_AUDIO: OK (Not Supported)
+	Inputs: 0 Audio Inputs: 0 Tuners: 0
+
+Output ioctls:
+	test VIDIOC_G/S_MODULATOR: OK (Not Supported)
+	test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+	test VIDIOC_ENUMAUDOUT: OK (Not Supported)
+	test VIDIOC_G/S/ENUMOUTPUT: OK (Not Supported)
+	test VIDIOC_G/S_AUDOUT: OK (Not Supported)
+	Outputs: 0 Audio Outputs: 0 Modulators: 0
+
+Input/Output configuration ioctls:
+	test VIDIOC_ENUM/G/S/QUERY_STD: OK (Not Supported)
+	test VIDIOC_ENUM/G/S/QUERY_DV_TIMINGS: OK (Not Supported)
+	test VIDIOC_DV_TIMINGS_CAP: OK (Not Supported)
+	test VIDIOC_G/S_EDID: OK (Not Supported)
+
+Control ioctls:
+	test VIDIOC_QUERY_EXT_CTRL/QUERYMENU: OK
+	test VIDIOC_QUERYCTRL: OK
+	test VIDIOC_G/S_CTRL: OK
+	test VIDIOC_G/S/TRY_EXT_CTRLS: OK
+	test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: OK
+	test VIDIOC_G/S_JPEGCOMP: OK (Not Supported)
+	Standard Controls: 13 Private Controls: 0
+
+Format ioctls:
+	test VIDIOC_ENUM_FMT/FRAMESIZES/FRAMEINTERVALS: OK (Not Supported)
+	test VIDIOC_G/S_PARM: OK (Not Supported)
+	test VIDIOC_G_FBUF: OK (Not Supported)
+	test VIDIOC_G_FMT: OK (Not Supported)
+	test VIDIOC_TRY_FMT: OK (Not Supported)
+	test VIDIOC_S_FMT: OK (Not Supported)
+	test VIDIOC_G_SLICED_VBI_CAP: OK (Not Supported)
+	test Cropping: OK (Not Supported)
+	test Composing: OK (Not Supported)
+	test Scaling: OK (Not Supported)
+
+Codec ioctls:
+	test VIDIOC_(TRY_)ENCODER_CMD: OK (Not Supported)
+	test VIDIOC_G_ENC_INDEX: OK (Not Supported)
+	test VIDIOC_(TRY_)DECODER_CMD: OK (Not Supported)
+
+Buffer ioctls:
+	test VIDIOC_REQBUFS/CREATE_BUFS/QUERYBUF: OK (Not Supported)
+	test CREATE_BUFS maximum buffers: OK
+	test VIDIOC_REMOVE_BUFS: OK
+	test VIDIOC_EXPBUF: OK (Not Supported)
+	test Requests: OK (Not Supported)
+
+Total for device /dev/v4l-subdev2: 45, Succeeded: 45, Failed: 0, Warnings: 0
+
+Suraj Sonawane (3):
+  dt-bindings: vendor-prefixes: Add SmartSens Technology
+  dt-bindings: media: i2c: Add SmartSens SC2336 image sensor
+  media: i2c: Add SmartSens SC2336 image sensor driver
+
+ .../bindings/media/i2c/smartsens,sc2336.yaml  | 106 ++
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |   7 +
+ drivers/media/i2c/Kconfig                     |  10 +
+ drivers/media/i2c/Makefile                    |   1 +
+ drivers/media/i2c/sc2336.c                    | 908 ++++++++++++++++++
+ 6 files changed, 1034 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/smartsens,sc2336.yaml
+ create mode 100644 drivers/media/i2c/sc2336.c
+
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
-2.43.0
+2.34.1
 
