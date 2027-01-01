@@ -1,52 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818704;
-	b=PCxryQ5MKnvIzRNzd/4yltP1HuURI+M4WWVOqeHSt+dj8pF+VU98i+Uue6b1JckVR9P+
-	 3iV2r+fQbpAYV59XZ1xV9U6S5VqYtI2VttMdHWUBtASmRD07CQjUU9UiG4KeE8TEqToHs
-	 nclCudBe10TIfSVhC2qrPNswrlUN2IjHjKx6lBfUD2dOQyyZyEwfnlr0ybVGk9dqgyx/U
-	 HEouzuK3KgR7HYqw5BHVDJC4Uq87iKxvh26/6iu3BVzusdTy0mLpoCccM+2LNcgv4Irk1
-	 5R7lYvGSV3ynOCo12OctQM0+Snmf54++cz8Q9omISVGsBFhRiCD8gEaF3u/yOmJVlAA==
+	t=1798820942;
+	b=T1fSkBBLjErBBjylo7f2BPcL9SONyIhR/zbMhxruksdyZXPVegxUrBOAsvbQbT8YyGSf
+	 wbQJ96TJwdGb18/cFChF2bYx9ZGPQ1FTPAng3Y+60YSmSiq4qt8fmQCaqdsW7l+JEQ3y3
+	 keqHfSaOQSQQ+TiEN2SiSoAnLpw8jhyCPjZCd4+mg3QXrsmfhOLTQC7blIMOqlcAEz+/v
+	 Ib79jnloj+exI8uEyBe0H4yYbeCZDRm4pb4zoA6tMhOW9om9bFdUzsdDt5O1DDMs1+sMJ
+	 EVBrPxjB4pc6wLxFMET7SZ+Oagpb20pa52OevS9sZUQzMU5CWqZ36CXEgu9qpxhAAQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818704;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=mFE6mlvnmZ8RhowOJ1hzbHtBKIgfz/EJ9FD1HBDDOqA=;
-	b=zyHML65w+9rMEAW39ue2932iJW4ozmC6JYatffF3sARyrdt4ac6fLkhh0z5VuRtYuOtr
-	 pIyvcclChkk4qjslzQ+J7ECr+y4ope/INoBgFXzJS5TUCDTCiEXqHlhFw6g8O4J/ccolv
-	 r2veaZHAtMk+yUQ2JRPoshNIivHCDkoDL5Ibqwu7ZT0i8f9PcIruDhvJWdrHwcwQhbdle
-	 cmF2YpAhq2jMoPCc8Nav5Vj2hbAoJkQg0iXsL0VKO2te4JLtd+itSth73ojeuaPCrCrGb
-	 DfUBNgFcMXviwqN8mFEj5MrePQSTPh0JSPqWA22xmiBQcUZnnRnTGN8CVUkMfLyJ/0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798820942;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7M+dxJCjIazYanL/jYl0IMLpTix6LOHdbjqxRKyUUdg=;
+	b=Qt//vikGRMUPQ5h3OvIfBbj6BV5TwOZeD6SPUbENqnTprna0UyUJ9GK3FAoRAOr7gRWz
+	 mfXTDksDYg5r1iaeTOXhhkyQKQwFIYlFh8qR7706UsLtqvC/5xaQfc4NAV03hsG1oRqiC
+	 3Wn1I6y7jQAjmiKfAnSjJvt4gu/BxYjDX++BqZYjE6Dw7+3SE2/krUdPiHE0FQeQoVyEK
+	 QLjMvt4+b/3ieEgpuNPwWrKWDTFF1vAJLzDaJ60dCHVcwBPGBKTXw570djD2CMprt/h65
+	 TIWMY0LRnjLTyRbaDA4vrhYKMY+ixlCCKF5gXR5m6ExpAmpU1T6SIiEbf7Py7RQgc4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=i5PeN4Ee;
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5D1M0M5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB98B606A31F;
-	Fri,  1 Jan 2027 15:51:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB98B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBDEF606A684;
+	Fri,  1 Jan 2027 16:29:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=i5PeN4Ee
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CA75B102138;
-	Fri, 01 Jan 2027 16:51:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1798818697;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=mFE6mlvnmZ8RhowOJ1hzbHtBKIgfz/EJ9FD1HBDDOqA=;
-	b=i5PeN4Een0HwmCLccNjGoOBHrTFPT6h/HEtimSTuzD3Rb1OuXjyzJoA6/w7qnJ2WunBl5i
-	RQdn9X9yCwi5js/PcR1Zp0ENRnctSZXaFuTJLJCm9HvmkhDiZhakhBbQ28mIZObRHWacZl
-	EJvnAiTn/pgyqTBc6xFzFnZFNhw1CMJbtg/8TgqxffLp6tAk/JJzpsEQepg1ihJ1qQ16Jh
-	ZBCQdCCS7RJKD6dOx6zyXKH25ZVPCCBAJT/jFNnNJbASrSTLsKZ+9Qmi7KdLkQhV7Mn+y1
-	raY/E1+IQdC2g+TigXY9MNlQHjn7T7T+kD9qwrQpZyUhUBRpug1PcPwL1ZgLlQ==
-Message-ID: <f2a319dd-2abc-484c-95e6-7bd990c16f8c@nabladev.com>
-Date: Fri, 1 Jan 2027 16:49:10 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5D1M0M5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC01D1F000C4;
+	Fri,  1 Jan 2027 16:28:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798820942;
+	bh=7M+dxJCjIazYanL/jYl0IMLpTix6LOHdbjqxRKyUUdg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=j5D1M0M56vgLvwoif4Z1vWwe3fZ1oQGcWRttOxa3RjYOvCs/k3C0O8hTiTqhBVGei
+	 X/oU1TDSNIBet2azIrZzt219zNS4leuqf4au8pPW+YDQhNtvQlfZIaRXIzpEisHUf3
+	 31FpnSsJDeG0h4iS7drzjdHKOLn5jHf8kDZzu66svprJc82USR7c7yZCTpzp9ac/Gb
+	 RL5wegkHGdBwA+YigqUZttM4lH6yqe1tcvmqrFUyBKxlKIuZQCTPg0Rpdyy99Vg12j
+	 jbVF033x8qV/NhhF+QyH6FQHaCcEwK3nnCLAAoMLNad7oEcVM/3dpvVJ3tUoFE0/OG
+	 4ZGprNKnAu+WA==
+Date: Fri, 1 Jan 2027 16:28:52 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Adil =?UTF-8?B?SMO8c3Jldg==?= Tepe <tadilhusrev@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ phone-devel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>, Krzysztof
+ Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v6 1/2] dt-bindings: iio: proximity: add Imagis ISG5320A
+Message-ID: <20270101162852.008966cb@jic23-hlaptop>
+In-Reply-To: <20270101-isg5320a-v6-1-1b6733222110@gmail.com>
+References: <20270101-isg5320a-v6-0-1b6733222110@gmail.com>
+	<20270101-isg5320a-v6-1-1b6733222110@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -56,51 +65,107 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 1/2] dt-bindings: arm: fsl: Document Data Modul i.MX95
- eDM SBC
-To: Frank.Li@oss.nxp.com, linux-arm-kernel@lists.infradead.org
-Cc: Frank Li <Frank.Li@nxp.com>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- Aswath Govindraju <a-govindraju@ti.com>, Conor Dooley <conor+dt@kernel.org>,
- Fabio Estevam <festevam@gmail.com>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Marc Kleine-Budde <mkl@pengutronix.de>,
- Rob Herring <robh@kernel.org>, Vinod Koul <vkoul@kernel.org>,
- devicetree@vger.kernel.org, imx@lists.linux.dev, linux-can@vger.kernel.org,
- linux-kernel@vger.kernel.org, =?UTF-8?B?QsO2cmdlIFN0csO8bXBmZWw=?=
- <BStruempfel@data-modul.com>
-References: <20261114001844.30606-1-marex@nabladev.com>
- <179512483160.1917481.11561106751476748634.b4-ty@b4>
-Content-Language: en-US
-From: Marek Vasut <marex@nabladev.com>
-In-Reply-To: <179512483160.1917481.11561106751476748634.b4-ty@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On 11/19/26 10:48 PM, Frank.Li@oss.nxp.com wrote:
+On Fri, 01 Jan 2027 06:08:23 +0300
+Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com> wrote:
 
-Hello Frank,
+> Add a binding for the Imagis ISG5320A capacitive SAR/grip proximity
+> sensor (I2C), as fitted on the Samsung Galaxy XCover5.
+>=20
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Signed-off-by: Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com>
+> ---
+> v4:
+> - vdd-supply is now required; the chip does not work unpowered. On the
+>   XCover5 it is a PMIC LDO.
+> - Krzysztof's Reviewed-by on v3 is dropped because of this change.
 
-> On Sat, 14 Nov 2026 01:18:25 +0100, Marek Vasut wrote:
->> Document Data Modul i.MX95 eDM SBC board. This is an evaluation
->> board for various custom display units. Currently supported are
->> serial console, ethernet, eMMC, SD, SPI NOR, USB host and PCIe.
-> 
-> Applied, thanks!
-> 
-> [1/2] dt-bindings: arm: fsl: Document Data Modul i.MX95 eDM SBC
->        commit: cf999fbdafefe98a1959f60e6dd5b047c1fe9714
+It's not. However I'm not sure he'll care about that given the minor
+nature of the change.
+(note Sashiko had the Eagle eyes here not me ;)
 
-This commit does not seem to exist anywhere ?
 
-> [2/2] arm64: dts: imx95: Add support for Data Modul i.MX95 eDM SBC
->        (no commit info)
-> 
-> Fix typo Modul
+> - The example uses IRQ_TYPE_EDGE_FALLING: the chip pulls INT low on an
+>   event and releases it when IRQSRC is read, and the vendor kernel
+>   requests the interrupt as a falling edge.
+> - The example no longer sets wakeup-source. The property stays allowed
+>   as hardware description (the vendor kernel uses the INT line as a
+>   wake-up interrupt); the driver has no wakeup support yet.
+> - Drop the sentence about the phone from the description (Sashiko AI
+>   on v1).
+> ---
+>  .../bindings/iio/proximity/imagis,isg5320a.yaml    | 54 ++++++++++++++++=
+++++++
+>  1 file changed, 54 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/iio/proximity/imagis,isg53=
+20a.yaml b/Documentation/devicetree/bindings/iio/proximity/imagis,isg5320a.=
+yaml
+> new file mode 100644
+> index 00000000000..4671557ba58
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/proximity/imagis,isg5320a.yaml
+> @@ -0,0 +1,54 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/iio/proximity/imagis,isg5320a.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Imagis ISG5320A SAR proximity (grip) sensor
+> +
+> +maintainers:
+> +  - Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com>
+> +
+> +description:
+> +  Imagis ISG5320A capacitive SAR/grip proximity sensor, connected over I=
+2C.
+> +
+> +properties:
+> +  compatible:
+> +    const: imagis,isg5320a
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +    description: active-low data-ready / proximity interrupt
 
-The name of the company is Data Modul , this is NOT a typo.
+Sashiko also notes that you say active-low here but use an edge interrupt
+below.
 
-https://www.data-modul.com
+> +
+> +  vdd-supply: true
+> +
+> +  wakeup-source: true
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - vdd-supply
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    i2c {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        proximity@28 {
+> +            compatible =3D "imagis,isg5320a";
+> +            reg =3D <0x28>;
+> +            interrupt-parent =3D <&gpa2>;
+> +            interrupts =3D <0 IRQ_TYPE_EDGE_FALLING>;
+> +            vdd-supply =3D <&grip_vdd>;
+> +        };
+> +    };
+> +...
+>=20
 
-Can this still be corrected ?
