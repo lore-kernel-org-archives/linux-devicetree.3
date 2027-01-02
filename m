@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798890003;
-	b=rwp8tswhSdMUDipo5D94auufg6BQRtxEjxcrFst8hSLLEeu8IbjSMuDqzmWbSHDmFdq5
-	 evP72cUw57A6hTVuTp/3lh3qxQlCdSgBF6IdP/VIBR5s8vmiPjP0AjRXmArpPOsrejUlL
-	 /LMVSacr4OJOmP97CZi5tLAuJtD60Ppv1kaQYYymHmHTZgGMnYZi3eoEe5hNXGmEv7yNp
-	 xlBgA5awogpI+kOR9iyrMjwN1BT50nu486hp4qOu8D2xx1MTEV4J0fR6lx+4DSN+x/EJf
-	 GnVmCML8dADHxB4I4bp96RKoDODDd3PRhc7HM8P0U5c3Hhc1p12I2h2WkPcHsunUNzQ==
+	t=1798890401;
+	b=NHTXYr0GLoks92yXAVTifK4VRvQwVz6l8mB0jOVZ+ZWRNfsACaAMAI4uVYtMYtyP2Yhm
+	 9sRLHU3Y+tg+SDlHAJ7qwnbrSwpBb1bxZELlQjMdfd+r1l2V89+6+hJwJhln3F25CF1tg
+	 JUoUYH3oG+fxN5f51rBv3+3rk/pl3//35cPgLR+14lf4aWIY0qap0KsrVIJ6xaBdFOq9U
+	 pgBdVkQJo7XyIm3r6hAKT1vvROfS7n6pPOFSy3NLTbpJr+cswyPen0LWh+xmi74wLJ5wl
+	 8S4WFgfiskRTVFWdHGXJ7jiYScoQnQLYnbeT6qAbfMA/cS0XjwJc6Yuk+5mjgZxnmlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890003;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=MSl78Ztu7Z6BpfiPYzcHwnjw/hxfRRjQCoKZoHdCs1M=;
-	b=CtNf+819ikF8unCIU02yIk3j30HPai4od/rOLJ296AhdvT4d/qzboyjvrYazpleMq97u
-	 w32f66ZgDWugvkl9IcnumRAEw0uc7i4RpKigJ8ummQ9TikDSA0K7NMAwMpr4WdJXCsdSS
-	 xrQGv/SzNhnWaaiIxNfPiW7P4J6gvIQeYydqCfdeNbY4xE5lgmx2cb2aqO+CwVA9o4Oh9
-	 QLLkpGpTAZC5cd/35bqddh7GAsVHa9eaelQ3RSB97yvDArmw6Kx8m72xVyFRjksUW36l8
-	 JN039lF+AYllMgS4r/NEtapd8qXdG8+5pQsXVnZNsOQ53Y20zz9vZ5HiaA88MgQ7yeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798890401;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=I0hK0DAu1Y392W7j7HkLY+ItrrBwrF12MDjRdWA0tHU=;
+	b=iRcoP5gzR9cyhFTmSaRro0Lq9G1afSheoZ+15shnnEhLGqSNfku8HobhjN2ajx7cQA/n
+	 Xf2YzGzLAoPg4FKXiJzfD3kSBVPOkfQ0dimjO/z7R90WOmITgSYecl7rWEJg6qEiuKcEp
+	 XUHWfx+0wBpYyNe16roB6uv1jpCdat5Db+kJNgeNk4o1WrlyTy1osjoGXr/k+z0Uuc72d
+	 0jg3T1Q1if+/NE/xlaXl7Y4D94SDWSPpY93UDw82hfIECaJvWgekqKNd9HWXU+T+mYw+K
+	 7JkQ40DM32GDCvvwBeVZJTH8N1pVgVx/M3Z8POiUNQNUvp6QRpgHTNeAjCWTBOJXt2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+VK7jkO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pdx54hGs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 820B5606A31F;
-	Sat,  2 Jan 2027 11:40:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4F6606A683
+	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 11:46:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+VK7jkO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B48921F000C4;
-	Sat,  2 Jan 2027 11:40:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pdx54hGs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57591F000D0;
+	Sat,  2 Jan 2027 11:46:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798890003;
-	bh=MSl78Ztu7Z6BpfiPYzcHwnjw/hxfRRjQCoKZoHdCs1M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O+VK7jkOdqQkt82grS9uUCyfsGfRJq6fB7CGyeFw3ANQTWn0Gt1hgPe1NzyEZkQ9f
-	 mWMPX6cqj93r8ceM+aYIgFQtRiDKcbHo5at4C3q1PpTzXtZooPRiNCqOmtLR9RdWpp
-	 Nm//Ee2Q2zgBvV0w3HbMa/+ObXvIE2SbsHasZM0tu+UC432LBCZw7GrB7bTu7YgLm1
-	 bq+PyfGK0O4POfO9aCsMLHGiqtpZWE3VU/FRzqoi2oTdhiD27LWOQsjpotgY67R4D7
-	 TVNWk9EQ4BSzU7BEnhT+gi/vsl1wRZ8T+s7o05pGyJUxLTcWCDcCa9eeaHqyb2hmUF
-	 vwffkTGsigM3A==
-Message-ID: <sashiko-outbox-295356@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] drm/panel: novatek-nt36532: Add support for Xiaomi
- Pad 6 panel
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Illia Novikov" <illania22@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20270102112221.5509-3-illania22@gmail.com>
-References: <20270102112221.5509-1-illania22@gmail.com>
- <20270102112221.5509-3-illania22@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798890400;
+	bh=I0hK0DAu1Y392W7j7HkLY+ItrrBwrF12MDjRdWA0tHU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Pdx54hGsQ4QJyl37QcxPqA9IjVAfIHnvs0v9bJ8Tin21tbmIqdP7cpOGblmrEvHnq
+	 EWY7w1E8Qq2UdGtzj9R4mXHCcgeLfJ2PYSWGEBowJKdnVq0xobCeTXM1fSOlEaqLEs
+	 DX1wplThGu6Mv5pVLGcEXkqPg6QnDNQDZimArxaEOwh8pCxs8DjIiMTJQyTpu0zOAu
+	 TigT8BlTy14JnsmowdyJ9dKhBTmBUcxb+HtDZ+gAQ5GPP9nd6xPBd1rkyhvrsKmjMI
+	 26e9VJEoQ0g6xxocWFyC5EqXVhKnK6HDis8MAVmKkzoyLtAEEeUymRzcwqGfHST9LT
+	 lr7aJg2MYDhXg==
+Message-ID: <1717c249-0edc-4603-96c2-5f98ff800630@kernel.org>
+Date: Sat, 2 Jan 2027 12:46:35 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,262 +51,82 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 11:40:02 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 4/6] ARM: sunplus: enable SMP via PSCI on SP7021
+To: Andrew Gaylard <ag@ffroot.co.za>, Qin Jian <qinjian@cqplus1.com>,
+ Qin Jian <qinjian@sunmedia.com.cn>, soc@kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
+References: <20261229135107.209293-1-ag@ffroot.co.za>
+ <20261229135107.209293-5-ag@ffroot.co.za>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261229135107.209293-5-ag@ffroot.co.za>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] drm/panel: novatek-nt36532: non-constant static initializer for
-  csot_modes[]
-- [High] drm/panel: novatek-nt36532: contradictory reset GPIO polarity
-  in pipa_reset()
-- [Medium] drm/panel: novatek-nt36532: dangling ctx->connector in
-  nt36532_get_refresh()
-- [Medium] drm/panel: novatek-nt36532: data race on ctx->connector in
-  nt36532_get_refresh()
-- [Medium] drm/panel: novatek-nt36532: pipa_enable() resends LPM DCS/PPS
-  during video mode
-- [Low] drm/panel: novatek-nt36532: MIPI_DCS macros misused for
-  vendor-page registers
-- [Low] drm/panel: novatek-nt36532: partial OOM in nt36532_get_modes()
-  skips display_info
---
+On 29/12/2026 14:51, Andrew Gaylard wrote:
+> The SP7021 firmware implements PSCI 0.2 via SMC. Add the psci node
+> and enable-method = "psci" on each CPU node to allow the kernel to
+> bring up all four Cortex-A7 cores.
+> 
+> Verified by boot log: "psci: SMC Calling Convention v1.0" and
+> "smp: Brought up 1 node, 4 CPUs".
+> 
+> Acked-by: Qin Jian <qinjian@cqplus1.com>
+> Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
 
-commit 1fe91991ae2377067bb458b470e26fcfad658eed
-Author: Illia Novikov <illania22@gmail.com>
+Inconsistent subject.
 
-drm/panel: novatek-nt36532: Add support for Xiaomi Pad 6 panel
+Please use subject prefixes matching the subsystem. You can get them for
+example with `git log --oneline -- DIRECTORY_OR_FILE` on the directory
+your patch is touching. For bindings, the preferred subjects are
+explained here:
+https://www.kernel.org/doc/html/latest/devicetree/bindings/submitting-patches.html#i-for-patch-submitters
 
-This commit adds support for the Xiaomi Pad 6 dual-DSI NT36532 panel with
-120 Hz, 90 Hz, and 60 Hz modes, and extends struct panel_info with
-per-panel supplies, reset GPIO flags, and power callbacks.
-
-> diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36532.c b/drivers/gpu/=
-drm/panel/panel-novatek-nt36532.c
-> index 41d2721e0513f..e7b36ef628ad1 100644
-> --- a/drivers/gpu/drm/panel/panel-novatek-nt36532.c
-> +++ b/drivers/gpu/drm/panel/panel-novatek-nt36532.c
-
-[ ... ]
-
-> @@ -113,28 +125,71 @@ static int nt36532_unprepare(struct drm_panel *pane=
-l)
-[ ... ]
-> +static unsigned int nt36532_get_refresh(struct nt36532 *ctx)
-> +{
-> +	if (ctx->connector && ctx->connector->state &&
-> +	    ctx->connector->state->crtc && ctx->connector->state->crtc->state)
-> +		return drm_mode_vrefresh(&ctx->connector->state->crtc->state->mode);
-> +
-> +	return 120;
-> +}
-
-[Severity: Medium]
-Can ctx->connector become a dangling pointer here?
-
-nt36532_get_modes() caches the raw drm_connector pointer in ctx->connector
-with no reference and no detach callback to clear it.  On drm/msm,
-drm_bridge_connector_init() allocates the connector with drmm_kzalloc(),
-tying its lifetime to struct drm_device, while struct nt36532 lives with
-the child mipi_dsi_device.
-
-If the DRM component master unbinds and rebinds (via msm_drm_unbind() ->
-drm_dev_put()), the old drm_bridge_connector is freed while the panel
-remains bound.  If nt36532_enable() runs on the new DRM device before
-nt36532_get_modes() refreshes ctx->connector, nt36532_get_refresh()
-triggers a use-after-free.
-
-Additionally, on initial bringup before nt36532_get_modes() has run,
-ctx->connector is NULL and this silently falls back to 120 Hz even when a
-90 Hz mode is enabled, misprogramming the 0xb2/0xb3 scan-sync registers.
-
->  static int nt36532_get_modes(struct drm_panel *panel,
->  			     struct drm_connector *connector)
->  {
->  	struct nt36532 *ctx =3D to_nt36532(panel);
->  	const struct panel_info *panel_info =3D ctx->panel_info;
-> +	unsigned int i;
-> +	int count =3D 0;
-> +
-> +	ctx->connector =3D connector;
-
-[Severity: Medium]
-Is there a data race on ctx->connector between nt36532_get_modes() and
-nt36532_get_refresh()?
-
-nt36532_get_modes() writes ctx->connector under mode_config.mutex and
-connection_mutex, while a non-blocking atomic commit runs
-nt36532_enable() asynchronously from commit_work holding only
-panel->follower_lock:
-
-CPU0                              CPU1 (commit_work)
-drm_helper_probe_single_connector_modes()
-  nt36532_get_modes()             panel_bridge_atomic_enable()
-    ctx->connector =3D connector;     drm_panel_enable()
-                                      nt36532_enable()
-                                        nt36532_get_refresh()
-                                          if (ctx->connector && ...)
-                                            <-- data race
-
-With no shared lock or READ_ONCE()/WRITE_ONCE(), concurrent connector
-probing and DRM_MODE_ATOMIC_NONBLOCK commits race on ctx->connector, and
-if enable runs ahead of the initial store, nt36532_get_refresh() observes
-NULL and programs 120 Hz scan-sync registers instead of 90 Hz.
-
-> +	for (i =3D 0; i < panel_info->num_modes; i++) {
-> +		struct drm_display_mode *mode;
-> +
-> +		mode =3D drm_mode_duplicate(connector->dev,
-> +					  &panel_info->modes[i]);
-> +		if (!mode)
-> +			return count ? count : -ENOMEM;
-> +
-> +		if (!i)
-> +			mode->type |=3D DRM_MODE_TYPE_PREFERRED;
-> +		drm_mode_set_name(mode);
-> +		drm_mode_probed_add(connector, mode);
-> +		count++;
-> +	}
-> +
-> +	if (panel_info->modes[0].width_mm)
-> +		connector->display_info.width_mm =3D panel_info->modes[0].width_mm;
-> +	if (panel_info->modes[0].height_mm)
-> +		connector->display_info.height_mm =3D panel_info->modes[0].height_mm;
-
-[Severity: Low]
-If drm_mode_duplicate() fails after adding the first mode, does this early
-return skip setting connector->display_info.width_mm and height_mm?
-
-Breaking out of the loop on allocation failure (and returning -ENOMEM only
-when !count) would still populate the physical display dimensions whenever
-at least one mode is returned.
-
-[ ... ]
-
-> @@ -302,6 +357,10 @@ static const struct drm_display_mode csot_display_mo=
-de =3D {
->  	.height_mm =3D 177,
->  };
-> =20
-> +static const struct drm_display_mode csot_modes[] =3D {
-> +	csot_display_mode,
-> +};
-
-[Severity: High]
-Does this fail to compile under -std=3Dgnu11?
-
-csot_display_mode is a file-scope const struct variable, which is not a
-compile-time constant expression in C, so both GCC and Clang reject it as
-an initializer for the static array csot_modes[].  Folding the mode
-initializer directly into csot_modes[] (matching pipa_modes[]) fixes the
-build failure.
-
-[ ... ]
-
-> @@ -400,19 +460,389 @@ static int nt36532_probe(struct mipi_dsi_device *d=
-si)
-[ ... ]
-> +static int pipa_init_sequence(struct nt36532 *ctx)
-> +{
-[ ... ]
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xff, 0x23);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xfb, 0x01);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, MIPI_DCS_NOP, 0x80);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, MIPI_DCS_SOFT_RESET, 0x84);
-[ ... ]
-> +	mipi_dsi_dcs_set_pixel_format_multi(&dsi_ctx, 0xef);
-
-[Severity: Low]
-Should these vendor-page writes use raw hex register addresses instead of
-MIPI_DCS_* macros and mipi_dsi_dcs_set_pixel_format_multi()?
-
-On the NT36532, standard MIPI DCS opcodes only apply on user page
-0xff=3D0x10; pages 0x23, 0x25, and 0x26 are vendor register banks.  Calling
-mipi_dsi_dcs_set_pixel_format_multi() on page 0x23 also logs a misleading
-"Failed to set pixel format" error if the transfer fails, and
-csot_init_sequence() already uses raw hex addresses for vendor pages.
-
-[ ... ]
-
-> +static int pipa_enable(struct nt36532 *ctx)
-> +{
-> +	struct mipi_dsi_device *dsi =3D to_primary_dsi(ctx);
-> +	struct drm_dsc_picture_parameter_set pps;
-> +	struct mipi_dsi_multi_context dsi_ctx =3D { .dsi =3D dsi };
-> +	unsigned int refresh =3D nt36532_get_refresh(ctx);
-> +
-> +	mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
-> +	mipi_dsi_usleep_range(&dsi_ctx, 10000, 10100);
-> +
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xff, 0x10);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xfb, 0x01);
-> +	if (refresh =3D=3D 90) {
-> +		mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb3, 0x80);
-> +		mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb2, 0x00);
-> +	} else {
-> +		mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb3, 0x40);
-> +		mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb2, 0x91);
-> +	}
-> +	if (dsi_ctx.accum_err)
-> +		return dsi_ctx.accum_err;
-> +
-> +	drm_dsc_pps_payload_pack(&pps, &ctx->dsc);
-> +	mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
-> +	mipi_dsi_msleep(&dsi_ctx, 28);
-> +
-> +	return dsi_ctx.accum_err;
-> +}
-
-[Severity: Medium]
-Is it safe for pipa_enable() to resend SET_DISPLAY_ON, scan-sync
-registers, and a 128-byte LPM DSC PPS packet after video streaming has
-already started?
-
-pipa_init_sequence() already sends SET_DISPLAY_ON, the DSC PPS packet, and
-hardcoded 120/60 Hz 0xb3/0xb2 values during prepare().  By the time
-drm_panel_enable() calls pipa_enable(), encoder->atomic_enable() has
-started active HS video mode; on MSM DSI, LPM commands only transmit
-during BLLP at half the escape clock rate, where a 128-byte PPS packet
-risks command DMA timeouts (causing drm_panel_enable() to skip
-backlight_enable() and leave the display dark) or video glitches.
-
-Additionally, if nt36532_prepare() fails and powers the panel down,
-drm_panel_enable() does not check panel->prepared and still calls
-pipa_enable(), sending DSI commands to an unpowered panel.  Programming
-the refresh-dependent 0xb3/0xb2 registers in pipa_init_sequence() during
-prepare() avoids both problems.
-
-> +static void pipa_reset(struct nt36532 *ctx)
-> +{
-> +	msleep(120);
-> +
-> +	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
-> +	usleep_range(12000, 13000);
-> +	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-> +	usleep_range(12000, 13000);
-> +	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
-> +	usleep_range(12000, 13000);
-> +	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-> +	usleep_range(12000, 13000);
-> +	msleep(120);
-> +}
-
-[Severity: High]
-Does pipa_reset() contradict the reset GPIO polarity used by the rest of
-the driver?
-
-Documentation/devicetree/bindings/display/panel/novatek,nt36532.yaml
-defines reset-gpios as GPIO_ACTIVE_LOW, where logical 1 asserts reset and
-logical 0 deasserts it.  Both nt36532_unprepare() and the error path in
-nt36532_prepare() write logical 1 to assert reset before disabling the
-supplies, while nt36532_reset() ends with logical 0.
-
-Because pipa_reset() ends with logical 1 (and pipa_panel_info sets
-reset_gpio_flags =3D GPIOD_OUT_HIGH), one path is always inverted: under
-GPIO_ACTIVE_LOW the panel stays held in reset during pipa_init_sequence(),
-while under GPIO_ACTIVE_HIGH the power-off paths deassert reset right
-before cutting power.  Pulsing 1 -> 0 -> 1 -> 0 with GPIO_ACTIVE_LOW keeps
-prepare and unprepare consistent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102112221.5509=
--1-illania22@gmail.com?part=3D2
+Best regards,
+Krzysztof
