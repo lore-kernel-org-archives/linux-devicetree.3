@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798899105;
-	b=Qd92E7VP1HGGXrfpsSRZ/3q0rIYmjaCRRcsQsHxVnPgmy39JuGsba99FJpMuJuZIx5ul
-	 sbacCRUCGhNJjoJ8tn8lA+Wmf5Sw6FZuUv58/5aL5onii0iJ8M97YlTqV8PQ9cYE7+Apx
-	 /941zMk3UcwA2w/gxfoLz+5cYObhPRR6l6ljyywBW33dVbK7A7VuMjhS6qCM64Psed++W
-	 XMImvU4iFNZAZ4dO0u33ViHVh5lMRM1xaeEfQeXKIGS/es5QYh38VKy/WE4n/lWUnBWEG
-	 N/SShOpXxneBxZajwCbtDHeh7ZxkrXxxHqqGq4S417IhJbwIWhB66AzR/36rzCYZGkw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798899105;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=GAzzYBBo8DkQCzrNakTSOEd7Gw2UUpY9S91bUnaY3n0=;
-	b=MJH7hGq4+vRPt2hLxYRnmvmyWThORQwxcAJaQYBC9rzOyShCUwA/PQorBiwu223NbPv9
-	 WHcMULl2XWD28SFqbsdd9O8OLfnpn1h24gQlFa1JHVWYBmQesNyF6F+CYar5AP/U7Gmk6
-	 aO+H9AeTnd8k9Pl9S7eGLWkpKdOgpJuLq3LPL/gU/KIVuMcl8xXUuJrz2YNvEdm7u376t
-	 s25qwcVkF7OZa0SCDdAHeF7TRcskvgy8KuqjFiUMAf75uHHJyy6HBpCfjtrJ8sQt/UYBC
-	 KFlhXlge3ECuA3bC18QNT7pDvDiuQ4HAqrF6LLk6S0ujMr7+xk8P0NkaxoVYJc1tY2w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ceuhcuPb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
-Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798899234;
+	b=OSydRq8Lj3f6wZf2Z+SZ8kwvogmKXDhntlSC3gLcNGe8v+oOMKn/RkCKp1PWldbSkudm
+	 QdbkkRQ6iNn6Zobal0vZ2DTqupTD3mMcGJzl+K2nx0OzHaeBemWGuLus40w0Ud5CnEy/w
+	 hHgdmmH/AnQlv7lo2Z+FVbhS6ZVv1TImrgiZnj+XhnINmXpPPnW9vh4nvhBRMY3yYiwGr
+	 ixE80C/rsBQJrsmn4494l29jSi9aumN38S8J3Yyv/eCLl8DbWUk9GIcL8laur+C8Nhugo
+	 lgERVXeST3KgkoZHgAGuBMgNehArM0qwXcWu0f3PP/BNGveuQcPWNnq5Hhk3EgGT66g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798899234;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0zT/TqGKth8y/jMkB+qjwyNd0b+3Bnp3BAl/nCivrOQ=;
+	b=FAsz+ZBXIkwVT3i2UOD7yvmQdkcaUbhg1mNnoI9Fdu4tmeGC0ft9OheuHPyxIOP4i2kS
+	 njYRuOBQ5gthZLkMEOEOtj24Uj6EnLxFVaqTvaH+zP4dqRtfy836U6V5dLJwlIlNtURnd
+	 fO6WDgE+pRFR36oZNM06iNrF7JdkxuBCXoxyLsDr06qLpcp7lgAKEe+tNyxGCe5ultcG2
+	 A6mr7ibLifZb1YwFI6FYa7kSTVwY2pm4j0tf62psN5DTBJTgwNPHUisGrY0N6lCYNTypn
+	 KwjvD5dfsO/RY6byGfUoIPah0fbf8qsonQW96xjSQLdVS6eNWrG1WkHbjC9NR4Oarbw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izEWxYXi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E315606A688
-	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 14:11:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E315606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C695A606A31F;
+	Sat,  2 Jan 2027 14:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ceuhcuPb
-Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-732d3364b75so5248028eaf.3
-        for <devicetree@vger.kernel.org>; Sat, 02 Jan 2027 06:11:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798899104; cv=none;
-        d=google.com; s=arc-20260327;
-        b=J1gzuiaE/iBuN9pJgWMOJ2NB6X0cMBWuxajXSEXqMwP60/iM++b212ri1pm3CuxmxQ
-         igV9ui6KhQUkBNgacbw36SVjWdyyHn1BdLIonKSfHeR4eLBm9MMoPOjmFOSm7GugmMPN
-         qGrCsqgKgzpXVD3nOomZQntbKQcma3yGzWbl37FEw5OYkkCUjElH0GsfmYrNEiaBeKpt
-         i4gq6EEEVGFa/KznuuxO4CyxnE/Oj+OcW6joi+yIoAygND9YkPNLm0bDYsWdA5V2bvmE
-         qhwMmtt6LnuMp159NvNHGKe1sdJSFD/yqh+7j8ua4F4j2wQGwzGTNtOZVnUceKGqkZpu
-         Rvew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=GAzzYBBo8DkQCzrNakTSOEd7Gw2UUpY9S91bUnaY3n0=;
-        fh=H6l+PXg2txZsp2p9m6T14J0q0Bjw08rrkSzc9HwoRco=;
-        b=VY0JKsK6lDM6hcrmLg1euwTDqJNbRyi7r85UBgne1t3c3bPjF1q4SKT9h8jRRdMtA1
-         69aqdQZ3GfsfaI3WzZnZEhZzgaXz/Y7JZxEuAmJwaDk0uzhUmyrlHRRyGk5TgYYFlWVh
-         jLpZP47JIz3PrQFkYVKg37TO4FjV+7aSUEi82mTyigVV5y+xBlrb1S9s69WEZ0VhILBB
-         GQ1T8PogiSJnTxfXvBu96GuqRDZfEyiUUa4q6qr7UzhYZRudGUfwWSHl9o5nNRCsBGux
-         cmQ6YNtx/SKVJmYPl8HE5TQrKgGduRT1F4WVUiMw1eF4zr4wjkmBEnZw8Gl/xONzWmCT
-         9rsw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798899104; x=1799503904; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GAzzYBBo8DkQCzrNakTSOEd7Gw2UUpY9S91bUnaY3n0=;
-        b=ceuhcuPbFfZ2SCjCBo3JpIKsgwKK1Bp/DUT32cjoTkOK3nc0AohHBG1zAIcD6fcfsX
-         gjJuvFHw0jpTdGan1wN8cFOlhhuPE2BwWoAmadQh/5lhoOn6vX7+EASZWYr1G6o1EDdM
-         QuLivlBcNUGzK1dvMyU7r1K1rkYdJAAUey6AdQMR8NWk02XX1H5BYFlJHIATZGkDS4GQ
-         w3W9YEJTD00tm4+ZC0yUbdkzzQeW/VbOd26f+mp+88v5wE5GSuDfHlVgn90CoIX8Ng2N
-         EMYZNXb/QDTcet3F8C4TPRzgb+ltWr5gHvxXFh0TlKmksAVt6kQ18AkCOBn8OFxSxChx
-         PmDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798899104; x=1799503904;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=GAzzYBBo8DkQCzrNakTSOEd7Gw2UUpY9S91bUnaY3n0=;
-        b=YU9Ka4CDk87Eq8gOWny6IcfA7KWG+ryr8ACmsUmVEuEwzdc3teKOBWRFMQb0NhBTMX
-         gZdhup8XTYX9fjcIK5iV00/FEM6WBzJBep6TM9+/b3Yo+z8y0gRvRrbh7QonnLCsGtHu
-         E39SpMjPRM1V66XNZ9L8Rq3JSdLu9HF7GXy83JpCmtzvQM0freVRjTExUQELJt7UZ9EJ
-         axIvp0Y3ajw9qygGKjT62GWEvgHpRKQVzqCmKV7AdHIGhYIwIF+iAUeJA65RKKNJAici
-         J68BrgyOZK8H2JsGqhjQuSBl2fFvX0iosBpW6lLTLdX+51v/r59RcMV0KpijfAotXzhX
-         EZ2w==
-X-Forwarded-Encrypted: i=1; AL+hErEowckXJ6+LnzjyJOpQneTEhKP+jaTEJ9qmcGaOvSbXNUxlfY2OPmnsLY8GuMnL2+tA9K0Xn81+vPbT@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5I1UFClndnMX8R3/lrKGF870mGAB9/M0SLD0UGj1oTvOxC4m6
-	naf+5z8d2+RcE/YCtc5l8PW/pjPnvZCgJW+i+YFCGRXU87lBBldVGLrZmraMUFwYlsqzx+1ApVt
-	Yjrj1eYCV58FuPUG9eLmNs6oIrLnGFFg=
-X-Gm-Gg: AZFdTZd4wmm3sdbu8ys7Wt2V3nUiwIWbYQtmwN6rFNoLHIbWpvL4IbP1q10weSLrqc2
-	wD/U75wb0b3W/8ob3j1KorbPgXfuGMxe/cbGAgXRazkz+kYr4SQ41uqR0pDjlaE90JRmtaWuNlS
-	i1LknfiYF7yv9k3bWeK0QT+vtD4dDd8X7R/qo46pvF/KcB6Mc7UIi9gIISW9e158RYWxqeCZd4z
-	PLfX2E7a3fpc0HWIFSJQXkJRP+QzMAGqPL1f8xahQXdp2pU6csdAkzjInC4utm0hc/bo0XkUj/l
-	ipRr9E2yM+PPQf7pOraBl4NcQFasosbcfrjnHHkPzUevkghnnwv2Je3St+14DLbSOc5od1cJTM6
-	pEBM8wfq2RBvsqcrpuI/xa8L3n4R3jXh5klBp/QbpHEB9EHJ8jzsJCOySEGe63npdvX1Qm1nayx
-	Qz8ozMXvdS+YPO89pu20pkZashVmDmRaHnayCHwtpCEEo8C1DlVH1Z
-X-Received: by 2002:a05:6820:3385:20b0:71c:2198:c597 with SMTP id
- 006d021491bc7-73abd9df875mr20276342eaf.8.1798899104315; Sat, 02 Jan 2027
- 06:11:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izEWxYXi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5754B1F000C4;
+	Sat,  2 Jan 2027 14:13:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798899234;
+	bh=0zT/TqGKth8y/jMkB+qjwyNd0b+3Bnp3BAl/nCivrOQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=izEWxYXiFHwBs9pneUikP+48LWIkhY6da2o3CmqElYgfL6KKC2gt0dLMiFXVNlMK8
+	 O+JqMwlNU5iLMk6Kja5+6Vaw8X3o4OM45+wyKSJrTsPqxMuL7JLOQGwvR0bC9lZCJd
+	 y5z/j0n20T3PTWHe24lmBmC4kN6MPPQ8XkyLHx51FXngxUuybkspj3r/T4t/+cn05K
+	 8uU86gkcSrRYcx8U9JaiJJB49iGJe311IbOfl3zQRnWiqfDahXJq4ILbROHBtZmt6I
+	 BCy84rQz21PMzmMg0HmhRl7ax4up8nXw7k9o14J/9Nz18dtEWGR+RVSoZSrJ3txhX8
+	 WGwa6GfetQ8uA==
+Message-ID: <sashiko-outbox-295512@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 4/4] leds: rgb: Add driver for SPI driven WorldSemi
+ WS2812B LEDs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Utsav Balar" <utsavbalar1231@gmail.com>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20270102140204.c890994975fe298c@lapis-mainline>
+References: <20270102140204.027e74fabc082e1e@lapis-mainline>
+ <20270102140204.c890994975fe298c@lapis-mainline>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,49 +61,144 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224073316.285601-1-hjf3108@gmail.com> <20261224073316.285601-8-hjf3108@gmail.com>
- <852ba3c3-29cd-42d9-a321-bfca47e19426@broadcom.com>
-In-Reply-To: <852ba3c3-29cd-42d9-a321-bfca47e19426@broadcom.com>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Sat, 2 Jan 2027 22:11:08 +0800
-X-Gm-Features: Aa3M54p2U8INH3hYYLnAdpAQcoqk5VSDPN4WwSFpdwsU6ypWnVQBeYA_l7aQ9t8
-Message-ID: <CABOQOSVMYsEnfz6p_T9_46Mit==6x70o1HWvHJw8fFqmp3jWgg@mail.gmail.com>
-Subject: Re: [PATCH 7/7] ARM: dts: broadcom: bcm47622: Add PMC
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	William Zhang <william.zhang@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
-	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Guenter Roeck <linux@roeck-us.net>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, mfd@lists.linux.dev, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-pm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Sat, 02 Jan 2027 14:13:53 +0000
 
-On Wed, 30 Dec 2026 at 01:28, Florian Fainelli
-<florian.fainelli@broadcom.com> wrote:
->
->
->
-> On 12/23/2026 11:32 PM, Ho Jie Feng wrote:
-> > The BCM47622 has a PMC3 complex with the Power Management Bus.
-> >
-> > Add it with its own specific data.
-> >
-> > Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
->
-> OK, this one will have to go through the same tree as the binding, I
-> could take patches #1 and #7, or provide a tag for this one, which ever
-> way works best.
-Thanks for the review. I think the tag works best, since the binding
-it extends is only in Lee's MFD tree so far.
-> Acked-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
-I take this as an Acked-by: in v2.
-> --
-> Florian
->
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] leds: ws2812b_probe() does not check spi_max_transfer_size()
+  against buf_size
+- [Medium] leds: ws2812b_probe() does not validate SPI speed, mode, or
+  bits_per_word
+- [Medium] leds: ws2812b_probe() uses high-order contiguous kmalloc for
+  ddata->leds
+- [Medium] leds: ws2812b per-LED suspend/resume and unbind cause O(N^2)
+  SPI traffic
+- [Low] leds: ws2812b_probe() accepts empty chains and enables vdd
+  prematurely
+--
+
+commit a7926458a00520f9e2ac559c91d35871c6021e78
+Author: Utsav Balar <utsavbalar1231@gmail.com>
+
+leds: rgb: Add driver for SPI driven WorldSemi WS2812B LEDs
+
+This commit adds a multicolor LED driver for chained WorldSemi WS2812B
+(NeoPixel) RGB LEDs driven via an SPI controller's MOSI line.
+
+Link: https://lore.kernel.org/r/20221212045558.69602-4-gch981213@gmail.com
+
+> diff --git a/drivers/leds/rgb/leds-ws2812b.c b/drivers/leds/rgb/leds-ws28=
+12b.c
+> new file mode 100644
+> index 0000000000000..c32c020d74832
+> --- /dev/null
+> +++ b/drivers/leds/rgb/leds-ws2812b.c
+
+[ ... ]
+
+> +	led->mc_cdev.led_cdev.flags =3D LED_CORE_SUSPENDRESUME;
+> +	led->mc_cdev.led_cdev.brightness_set_blocking =3D ws2812b_set;
+
+[Severity: Medium]
+Can setting LED_CORE_SUSPENDRESUME on each LED cause O(N^2) SPI traffic on
+suspend and resume?
+
+led_classdev_suspend() and led_classdev_resume() run once per LED, and
+ws2812b_set() unconditionally transmits the full chain buffer. For a
+1024-LED chain (12,544 bytes, ~32 ms at 3.2 MHz), N full-chain writes take
+over 30 seconds on suspend and queue 1024 items onto the global ordered
+leds_wq on resume, starving all other blocking LEDs.
+
+The same fan-out happens in led_classdev_unregister() on unbind or probe
+rollback, because ws2812b_set() writes the full chain even when the LED's
+encoded words did not change. Implementing driver-level dev_pm_ops for a
+single chain transfer and skipping spi_write() in ws2812b_set() when
+led->wire[] is unchanged would avoid this.
+
+[ ... ]
+
+> +static int ws2812b_probe(struct spi_device *spi)
+
+[Severity: Medium]
+Should ws2812b_probe() validate spi->max_speed_hz, spi->mode, and
+spi->bits_per_word?
+
+The fixed 4-bit encoding in ws2812b_encode() and the 1024-bit reset
+sequence require a 3.0 to 3.2 MHz clock, MSB-first bit order, and
+continuous 8-bit transfers. __spi_setup() silently clamps spi->max_speed_hz
+to the controller maximum when it is 0 or exceeds what the controller
+supports, leaving slower controllers or non-DT instantiations outside the
+WS2812B timing window with no error.
+
+SPI_LSB_FIRST also reverses bit order inside each byte, and SPI_CS_WORD
+causes spi_split_transfers() to split transfers into 1-word chunks with
+pauses. Rejecting speeds outside 3.0 to 3.2 MHz, non-8 bits_per_word, and
+incompatible mode flags during probe would prevent silent wire-protocol
+corruption.
+
+[ ... ]
+
+> +	device_for_each_child_node_scoped(dev, node) {
+> +		if (!fwnode_property_read_u32(node, "reg", &cascade) && cascade < WS28=
+12B_MAX_LEDS)
+> +			num_leds =3D max(num_leds, cascade + 1);
+> +	}
+
+[Severity: Low]
+What happens when no child LED nodes are defined and num_leds stays 0?
+
+ws2812b_probe() never checks for an empty chain, so it allocates a
+reset-only buffer, enables the vdd regulator, transmits 256 zero bytes, and
+succeeds with zero registered LEDs while leaving vdd powered on. When child
+nodes exist with invalid reg properties, it also powers on vdd and runs
+spi_write() before ws2812b_register_led() rejects them.
+
+Validating child positions and rejecting num_leds =3D=3D 0 before enabling =
+vdd
+and issuing spi_write() would avoid powering hardware for an empty or
+invalid configuration.
+
+> +
+> +	ddata =3D devm_kzalloc_flex(dev, *ddata, leds, num_leds);
+
+[Severity: Medium]
+Can devm_kzalloc_flex() here turn into a high-order contiguous allocation
+that fails on fragmented systems?
+
+Each struct ws2812b_led embeds a full struct led_classdev_mc (~500 bytes on
+64-bit kernels), so num_leds up to WS2812B_MAX_LEDS (1024) requests a
+512 KB to 1 MB physically contiguous kmalloc block via devres, exceeding
+PAGE_ALLOC_COSTLY_ORDER starting around 65 LEDs and wasting memory on
+sparse chains.
+
+Unlike ddata->buf, ddata->leds[] is never passed to SPI DMA. Allocating
+struct ws2812b_led per child node with a small bitmap for duplicate
+position checks (or using kvcalloc()) would avoid high-order kmalloc stalls
+and -ENOMEM probe failures.
+
+[ ... ]
+
+> +	num_words =3D num_leds * WS2812B_NUM_COLORS + 2 * WS2812B_RESET_WORDS;
+> +	ddata->buf =3D devm_kcalloc(dev, num_words, sizeof(*ddata->buf), GFP_KE=
+RNEL);
+> +	if (!ddata->buf)
+> +		return -ENOMEM;
+> +	ddata->buf_size =3D num_words * sizeof(*ddata->buf);
+
+[Severity: Medium]
+Does ws2812b_probe() need to check that ddata->buf_size fits within
+spi_max_transfer_size(spi)?
+
+For up to 1024 LEDs, ddata->buf_size reaches 12,544 bytes. When a transfer
+exceeds the controller's limit, spi_split_transfers() silently splits it
+into multiple transfers instead of returning an error, introducing
+inter-transfer pauses that corrupt WS2812B bit timings or trigger the
+280 us reset latch mid-chain.
+
+Checking ddata->buf_size against spi_max_transfer_size(spi) and
+spi_max_message_size(spi) during probe would fail unsupported chain lengths
+explicitly instead of producing garbled LED output.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102140204.027e=
+74fabc082e1e@lapis-mainline?part=3D4
