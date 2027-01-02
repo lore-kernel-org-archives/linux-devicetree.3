@@ -1,47 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798890803;
-	b=F21NZi89ICtt5BoH9ZjEymplgCmzBozdoeLJFSoaVywCvAdS6jE0CGpvEXe2r/pOlFbt
-	 3nvaLVPyLQ61vKoc3YsVK77O0y1qmbELuD6UYhZcHH2oJ0tqUnoUkvoKDPyvjndxLZ6w7
-	 XtX90Q8BAfSe0aMPBCR+n8uRJxcppep+b7fs6zfFhmxmWmSLB2k8qlxuUGNaPUUJ5ScDZ
-	 PBYB/S115FtpiFEYzTLJ56l3Mbm4W//VTAHQ39ahBUoGWecO5wxKZYJ0g8H4+X9yQuuAJ
-	 VEuvupTzrVQRMP/PNd6xTqrNt7EuasSNtZUS1t/GTJWWzsv9am3XLY3TMfWEJCbHFwA==
+	t=1798891333;
+	b=x7JG6Lkf4mKDminYQK7HbYlvbr5ojYR1VtX7fGo6S41Zs9Kg6oMGy2ng/MdtRayuME55
+	 RRJ6oq9MMXiywI4ehXR3gWwEwK2AuIj8zDTuOgE5JnQr/QvRcG/yHPZ4GnqZzSvwFxDKL
+	 lw/wWA0FfAbNQVm0Uqvo2IdoImeNSbC2wQ+hwHRsF7DmzRpxWsvDasbpr9oYIfHDAws0r
+	 x7Og9Ze3ey/B9sLIKCZ8ML7t7im4GSWzZYr9lgEZWee4QYalIMb6teZ0isvGXk1PrpTgl
+	 Oa0R7AFxoJGz1guxM0bhuEqiwCPYD6JEk7WjrASTWORxpdxzOOsqWI02dXuvBbfwZ0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890803;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9ZFlN2/CdQxkPoxweKuBQ0El9yZD/AHfcYBza+0EL9o=;
-	b=U6dp9m7GpUXWSxJqXtkKvdjucCrt+ct7bvBVEI9xv9eokH4e7BoRDf0Xflt6Ga6ybdVp
-	 dzZ/m+gQKRRacO07IAVxzjIu5f8ZrTs9X1LKWxw7QkVfWLwXbjeRcZ8fBoDwg04AOwPGZ
-	 laKhW+G730+ZLHr2VVu9h9AHB7oyvJjibHuBkd9zTx/aSI3OZ7Vnp6zQuLtrpKICaUP9P
-	 KRGnn6Jjd/21RC9+fAFY9mVMTzrnpTVq1zRmqgBS45iBNUIy8bD9eUfyQSzvNevNkvAmu
-	 yjtUXTpY5JM0XU8eK+Ko9Zbz1CSx6ndKOFxvLyruYtHTHxczdf+By2Y3mMfqcoT4oNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798891333;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=IMuyLiZ6CmDkHf+w5AWJ2bU0JH350owINJI9NdV2yjc=;
+	b=uXooWt2mgo39CGrEItDpYWdx/wsj+4lxUcag6F2rVZVfOPt8yVMRHVRO+R+8eNcvbfGQ
+	 tG5BBqUdPT/70NHM0rQWR4Yff5x/1OYHyl8E/j0WiJK6Pw3zMb95iGaujhcxe0ZNt5ZtZ
+	 GixYQpY8Kt8PngvJQs4wJQosxVDHuk3MTV96N1wZO741LSMEY4l6zSWlnBrECpHhbvkqB
+	 OXlkv0AxFOaApQhZaaHtp4JpA1VT6/EUyjJjx7eD1fIM27/+/73m2hkfsIlVTWWpaNBoG
+	 S30EjhqQusQxwrkd7vozrY8D3zbnQZTsYD0e4EzcMUHv1xGFS/9pKjhe/+2uHdL362Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngzLtNNf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MnaVyFtC;
+	arc=none smtp.remote-ip=156.224.83.151
+Received: from mail-m83151.xmail.ntesmail.com (mail-m83151.xmail.ntesmail.com [156.224.83.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C162D606A31F
-	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 11:53:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF253606A683;
+	Sat,  2 Jan 2027 12:02:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF253606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngzLtNNf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B97D11F000C4;
-	Sat,  2 Jan 2027 11:53:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798890803;
-	bh=9ZFlN2/CdQxkPoxweKuBQ0El9yZD/AHfcYBza+0EL9o=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ngzLtNNfK0Bgl14647IKxKmtu9tBTXWPfpbwZTxMXK6ihIDLpIJzzmPlpdK1ZX1ZG
-	 /tzdc5z6UF7dxiYIWMipJvXRZlLSC3FYjCNIBh84PH2H+nqMwfKSboRb3Zro9kEooc
-	 YDO3S7lXIPZIhs8E/Xl06tlX7gVL8tpGMx85PlRZmnemxTGpajm1ZM2gZTjs1pHayn
-	 GYJ1iJ5WqdgE591vw7eu0FRol5Vvog55UOChx6pEhz6spxWGBGbstC4ZOs8TaKZnqt
-	 Sf/8CYxQpMxzLc95TRIu059eumVjQ0oa7lKknH+cGFXr4YKhc4AWfrum+HP7W/gAlg
-	 0VKLTTfhIAMug==
-Message-ID: <47d994b2-cc7b-46da-9321-bf78eb2cb243@kernel.org>
-Date: Sat, 2 Jan 2027 12:53:19 +0100
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=MnaVyFtC
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7300d1743;
+	Sat, 2 Jan 2027 20:01:59 +0800 (GMT+08:00)
+Message-ID: <0a2e78c1-f6ae-4c15-8890-f217461f09f2@rock-chips.com>
+Date: Sat, 2 Jan 2027 20:01:59 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,102 +49,140 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arch: arm64: freescale: imx93: libra: Update LED driver
-To: Christoph Stoidner <c.stoidner@phytec.de>,
- linux-arm-kernel@lists.infradead.org
-Cc: devicetree@vger.kernel.org
-References: <20261203171106.130070-1-c.stoidner@phytec.de>
-From: Krzysztof Kozlowski <krzk@kernel.org>
+Subject: Re: [PATCH v2 1/2] dt-bindings: phy: rockchip: usbdp: Reference
+ common PHY polarity properties
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Vinod Koul <vkoul@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, Sandy Huang <hjc@rock-chips.com>,
+ Zhang Yubing <yubing.zhang@rock-chips.com>,
+ Frank Wang <frank.wang@rock-chips.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20270102022628.832120-1-damon.ding@rock-chips.com>
+ <20270102022628.832120-2-damon.ding@rock-chips.com>
+ <20270102-rare-agile-mosquito-e3fe3d@quoll>
 Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261203171106.130070-1-c.stoidner@phytec.de>
-Content-Type: text/plain; charset=UTF-8
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <20270102-rare-agile-mosquito-e3fe3d@quoll>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa2d64730ba03a8kunmd7a0aefd2049c9
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSB5IVh4YGR8dGhpKHxlOGVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5KVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=MnaVyFtCXoN9GlhSudCenVTKN7rmbalibDjnQ1T0mh9iYRKznRhcu21keVelXqJEvYNBHBr/Mpf3CGnSvTZm21f6Ft/RFAjwAwAJJOmYo3o2EQFWHnnKG6weL4uhBYumUDJAczCzcNUilG1dWbIkxzyTQvdul4FjbLl48biQCJY=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=IMuyLiZ6CmDkHf+w5AWJ2bU0JH350owINJI9NdV2yjc=;
+	h=date:mime-version:subject:message-id:from;
 
-On 03/12/2026 18:11, Christoph Stoidner wrote:
-> The previous LED driver of the imx93 libra board is end of life and is
-> being replaced by the PCA9632. The new chip uses the same driver as the
-> previously one. Changing the compatible string to reflect the new chip.
+Hi Krzysztof,
+
+On 1/2/2027 5:56 PM, Krzysztof Kozlowski wrote:
+> On Sat, Jan 02, 2027 at 10:26:27AM +0800, Damon Ding wrote:
+>> Reference phy-common-props.yaml so boards can describe DisplayPort TX
+>> lane polarity using the generic tx-polarity and tx-polarity-names
+>> properties.
 > 
-> Cc: devicetree@vger.kernel.org
-
-Please drop the autogenerated scripts/get_maintainer.pl CC-entries from
-commit msg. There is no single need to store automated output of
-get_maintainers.pl in the git log. It can be easily re-created at any
-given time, thus its presence in the git history is redundant and
-obfuscates the log.
-
-If you need it for your own patch management purposes, keep it under the
---- separator.
-
-> Signed-off-by: Christoph Stoidner <c.stoidner@phytec.de>
-> ---
->  arch/arm64/boot/dts/freescale/imx93-phyflex-libra-rdk.dts | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> But why? What exactly in the hardware are you describing? Does your
+> hardware simply change the lanes instead?
 > 
 
-Please use subject prefixes matching the subsystem. You can get them for
-example with `git log --oneline -- DIRECTORY_OR_FILE` on the directory
-your patch is touching. For bindings, the preferred subjects are
-explained here:
-https://www.kernel.org/doc/html/latest/devicetree/bindings/submitting-patches.html#i-for-patch-submitters
+On this custom board, the routing from SoC TX to full-size DP connector
+is:
 
-Please use scripts/get_maintainers.pl to get a list of necessary people
-and lists to CC (and consider --no-git-fallback argument, so you will
-not CC people just because they made one commit years ago). It might
-happen, that command when run on an older kernel, gives you outdated
-entries. Therefore please be sure you base your patches on recent Linux
-kernel.
+SoC PHY TX       Full-size DP Connector
+Lane0 TX+   ->   Lane1 RX-
+Lane0 TX-   ->   Lane1 RX+
+Lane1 TX+   ->   Lane0 RX-
+Lane1 TX-   ->   Lane0 RX+
 
-Tools like b4 or scripts/get_maintainer.pl provide you proper list of
-people, so fix your workflow. Tools might also fail if you work on some
-ancient tree (don't, instead use mainline) or work on fork of kernel
-(don't, instead use mainline). Just use b4 and everything should be
-fine, although remember about `b4 prep --auto-to-cc` if you added new
-patches to the patchset.
+This design intentionally combines lane swap and P/N inversion to
+validate both features at the same time.
 
+>>
+>> Use unevaluatedProperties: false so properties from the referenced
+>> schema are accepted while unknown properties remain rejected, and
+>> update the example accordingly.
+> 
+> Don't paste LLM reasoning here.
+> 
+
+Will drop in v3.
+
+>>
+>> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+>>
+>> ---
+>>
+>> Changes in v2:
+>> - Replace the vendor-specific rockchip,dp-lane-polarity-inverse
+>>    property with the generic tx-polarity/tx-polarity-names properties
+>>    by referencing phy-common-props.yaml. (Sashiko)
+>> - Switch additionalProperties to unevaluatedProperties so properties
+>>    provided by the referenced schema are allowed while unknown
+>>    properties are still rejected.
+>> - Update the example to include phy.h and use
+>>    tx-polarity/tx-polarity-names.
+>> ---
+>>   .../devicetree/bindings/phy/phy-rockchip-usbdp.yaml       | 8 +++++++-
+>>   1 file changed, 7 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+>> index 89efaf005a7b..5595582b43b6 100644
+>> --- a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+>> +++ b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
+>> @@ -10,6 +10,9 @@ maintainers:
+>>     - Frank Wang <frank.wang@rock-chips.com>
+>>     - Zhang Yubing <yubing.zhang@rock-chips.com>
+>>   
+>> +allOf:
+>> +  - $ref: /schemas/phy/phy-common-props.yaml#
+>> +
+>>   properties:
+>>     compatible:
+>>       enum:
+>> @@ -147,11 +150,12 @@ required:
+>>     - reset-names
+>>     - "#phy-cells"
+>>   
+>> -additionalProperties: false
+>> +unevaluatedProperties: false
+> 
+> Your device does not allow rx polarity, so this should stay as was and
+> list only applicable properties with :true.
+> 
+
+Yes, will fix in the next version.
+
+>>   
+>>   examples:
+>>     - |
+>>       #include <dt-bindings/clock/rockchip,rk3588-cru.h>
+>> +    #include <dt-bindings/phy/phy.h>
+>>       #include <dt-bindings/reset/rockchip,rk3588-cru.h>
+>>   
+>>       usbdp_phy0: phy@fed80000 {
+>> @@ -173,4 +177,6 @@ examples:
+>>         rockchip,usb-grf = <&usb_grf>;
+>>         rockchip,usbdpphy-grf = <&usbdpphy0_grf>;
+>>         rockchip,vo-grf = <&vo0_grf>;
+>> +      tx-polarity = <PHY_POL_INVERT>;
+>> +      tx-polarity-names = "dp";
+>>       };
+>> -- 
+>> 2.34.1
+>>
+> 
+> 
 
 Best regards,
-Krzysztof
+Damon
+
