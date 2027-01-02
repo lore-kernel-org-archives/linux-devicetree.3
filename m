@@ -1,60 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798883777;
-	b=v8htVHMhzFlvDkdNSHWxmO8bGKut0Df4dsnd9QzzIet2oBqpwt988vR6TmSozkv+3wW7
-	 LHgQdsRLxxcvPYoehz9SoqEA8ITxcY/b6vJ/ZiCcf2A4wQTCDMAkNc+6l2AQygQDNMa1/
-	 mfEb++Jg0I9JNv1luUcGyewm7Pn9Or5OeD84ZjTEafQxNdiV5srfGYlEBcjr7Sb3YZV7t
-	 BGZEzleD0vCQPAL9wpGjcdDUcAhqfXvd8Qas/nV0JN7tm6HWpET4vpTnfEWsiwNZhknD6
-	 u3yJ4Jj6MT3d+Qk/zvUpaHD6wKbGL0MYRjk1PAQUmyREqVBBa+2B5oGwvE88XEbI8qQ==
+	t=1798883901;
+	b=uvEmyaaRpgsAEMm28VSNZj4F96tMXiM9oV7i3gt2f8a1G/BRK2c6u3jcV0VrDNTymE6a
+	 cCQGMxumF6IIAH3Xn/o2zEI4JBJqauzCXd5LVdQE/mFEjVnbwaULOyCngDOEVELoDzhur
+	 gQNO3LAiWBeWCleb5k4OLi5KMY51soNHogSFMkSU83w9Bu1012XfQQXqdK3CGgB/5Vqjx
+	 Z/hsyv6OpvtgIqLlCPBSs1aY1QfcK5SQEPEtQWb78CSs5hwiW6YMFIR06Kq8zC+6z1x3n
+	 SSh3p/MDVSfOOnmGyHgajJmVUx4PKxcyln9PF+YK/jbWKsDHTCiF7FzfpX6xeO+Q0kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798883777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798883901;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3Whc1ZMFKI7cpzU/tiUtcPHu2s5jaV9nP+EZiLPrS44=;
-	b=YdsBWU7iRU5FWQSEQnXNossx4aeKhBmLCxsJuu5TEuiYgCksNy89uqNiFtKI2E2sAjCQ
-	 VHQWHVotD/RiiMB1StnTlzqplYkE0jn0mloPtiHUAMi3laMsUcrwxsPGOJN1Vrh6ox9Ka
-	 nRTsmNGyuoBFkvW+dUl3/lT56KCJgqe5JWFISoHgU8dGW1u9HekpLo1kezDdEk8UdxGxL
-	 GNLJoLY3whU/VHXMjtQ15AD0nNp6twbBGLiknvaucZeWM7G8F1n3zwr5TsCQLHnNGLNgc
-	 khLYU5SHgRZgH6YMA1HTIBTmh0I6k71rbYNhHyZF/8HAgFGu5dtQUR3CMcfRmKc3RSQ==
+	bh=ODnjQMv1B/c7rx1FMq9aS+qRmdw31R14hDz4AUdrI7A=;
+	b=lRqpS3WCISZjrICOnE8T6kFroGlvEcnWCUtPwd/YJIY2TWYji4z4ayJRafx5VjkCXTYH
+	 Sxuxzx2tU4rCmgbkyg345qJwmbQa+oP5mPDZsnhI2vH0I0HR6cgPPX74mLT81uSluPIOj
+	 QW9FkhUMV/MfU4Qdx5tegHzPvLbMOv5nMczn0/XO0cDLYH2kL5yIR6Xt5ZJWzu1aSz7kQ
+	 0QzLVhin4S0fjdEGmG20Mkjy3MwMDvMkBI/Xve1Ocq1SXCB2VlVprwwPFcQ80mjn8DdCK
+	 FJ6lFWzW6xwGxp56sHUJsq6IAWjs9SkQSMMvCB/k8E+Jpg7/xNCOz7cEK4FIKJof3PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkGfIPp8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGWGfXDV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25FF7606A31F;
-	Sat,  2 Jan 2027 09:56:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9243F606A31F
+	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 09:58:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkGfIPp8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B9591F000C4;
-	Sat,  2 Jan 2027 09:56:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGWGfXDV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EED431F000CA;
+	Sat,  2 Jan 2027 09:58:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798883776;
-	bh=3Whc1ZMFKI7cpzU/tiUtcPHu2s5jaV9nP+EZiLPrS44=;
+	s=k20260515; t=1798883901;
+	bh=ODnjQMv1B/c7rx1FMq9aS+qRmdw31R14hDz4AUdrI7A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XkGfIPp8yqZRTv801UugEBU75UgTvR3ez9oGMzkVez8VhKsUMro2vckbZySt4SwIA
-	 jhAcm2s1p32f4WnXC/TPKMu0fVKpnGsdLv/xQZeEYQ0QXg2WzSZfUjqObJ4PDmzdYx
-	 jCkBFwqXjtUHAjdIVzIRJYBbf61qt0xfnbxyyoqnPs1Hle0t2Wy9oLATsVo5OCK9ZN
-	 W2G4JRDDjsXRYzqE1WCXX5flaO018GQrCj63LOhCpX1wyRSzm+1sCPWDQEvEfUY5W6
-	 Eq9TPggcZX33s00oDeJ5acqC2foxPL9t8GycMr/+nFsjtzq+tAUNho3V9Mh+ocUwk0
-	 YqEKIfXtxcHaQ==
-Date: Sat, 2 Jan 2027 10:56:12 +0100
+	b=iGWGfXDVxDowI9ufe8V00ZUYDq+nM5As6bAuACUfGbM8ndO/hrOmHDQdXhH//cRTk
+	 3mjUReWVBWPe0qyr+Penmmr7WfCTwDOcWeHbLTQOoNvZFG7fe1mltqXd2D0GnJFQb3
+	 3BiTQAP0vRvv1e7zynPOItE9VM+Vm69p7pkv8w2QnHL5OYWtblHeVvv5P7Zf2aetZs
+	 K01gOjoM9LGEbtvSzi0sS5jZhi7grgoxU7PGteU6PxcLUFp7dHu2yZLL1egLCTpWfx
+	 AlzJTgcaTkIvOg6TgLoGWr2nyOnxeh7H54ZTkMvCIV2Pf92g433BurXxvmgth9t5Sm
+	 OfNKiiniBYqGA==
+Date: Sat, 2 Jan 2027 10:58:16 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Damon Ding <damon.ding@rock-chips.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
-	Sandy Huang <hjc@rock-chips.com>, Zhang Yubing <yubing.zhang@rock-chips.com>, 
-	Frank Wang <frank.wang@rock-chips.com>, Sebastian Reichel <sebastian.reichel@collabora.com>, 
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: phy: rockchip: usbdp: Reference
- common PHY polarity properties
-Message-ID: <20270102-rare-agile-mosquito-e3fe3d@quoll>
-References: <20270102022628.832120-1-damon.ding@rock-chips.com>
- <20270102022628.832120-2-damon.ding@rock-chips.com>
+To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+Subject: Re: [PATCH 02/10] dt-bindings: vendor-prefixes: Add Gigaset
+Message-ID: <20270102-optimistic-perch-of-debate-14eef5@quoll>
+References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
+ <20261231-mt6763-initial-v1-2-5511d03af302@erikinkinen.fi>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,80 +59,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20270102022628.832120-2-damon.ding@rock-chips.com>
+In-Reply-To: <20261231-mt6763-initial-v1-2-5511d03af302@erikinkinen.fi>
 
-On Sat, Jan 02, 2027 at 10:26:27AM +0800, Damon Ding wrote:
-> Reference phy-common-props.yaml so boards can describe DisplayPort TX
-> lane polarity using the generic tx-polarity and tx-polarity-names
-> properties.
-
-But why? What exactly in the hardware are you describing? Does your
-hardware simply change the lanes instead?
-
+On Fri, Jan 01, 2027 at 01:45:54AM +0200, Erik Inkinen wrote:
+> Register the prefix for Gigaset smartphones, including the GS290 and
+> GX290.
 > 
-> Use unevaluatedProperties: false so properties from the referenced
-> schema are accepted while unknown properties remain rejected, and
-> update the example accordingly.
+> Link: https://www.gigaset.com/pro/hq_en/imprint/
 
-Don't paste LLM reasoning here.
+https://www.gigaset.com
 
-> 
-> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
-> 
-> ---
-> 
-> Changes in v2:
-> - Replace the vendor-specific rockchip,dp-lane-polarity-inverse
->   property with the generic tx-polarity/tx-polarity-names properties
->   by referencing phy-common-props.yaml. (Sashiko)
-> - Switch additionalProperties to unevaluatedProperties so properties
->   provided by the referenced schema are allowed while unknown
->   properties are still rejected.
-> - Update the example to include phy.h and use
->   tx-polarity/tx-polarity-names.
-> ---
->  .../devicetree/bindings/phy/phy-rockchip-usbdp.yaml       | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
-> index 89efaf005a7b..5595582b43b6 100644
-> --- a/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
-> +++ b/Documentation/devicetree/bindings/phy/phy-rockchip-usbdp.yaml
-> @@ -10,6 +10,9 @@ maintainers:
->    - Frank Wang <frank.wang@rock-chips.com>
->    - Zhang Yubing <yubing.zhang@rock-chips.com>
->  
-> +allOf:
-> +  - $ref: /schemas/phy/phy-common-props.yaml#
-> +
->  properties:
->    compatible:
->      enum:
-> @@ -147,11 +150,12 @@ required:
->    - reset-names
->    - "#phy-cells"
->  
-> -additionalProperties: false
-> +unevaluatedProperties: false
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Your device does not allow rx polarity, so this should stay as was and
-list only applicable properties with :true.
+Best regards,
+Krzysztof
 
->  
->  examples:
->    - |
->      #include <dt-bindings/clock/rockchip,rk3588-cru.h>
-> +    #include <dt-bindings/phy/phy.h>
->      #include <dt-bindings/reset/rockchip,rk3588-cru.h>
->  
->      usbdp_phy0: phy@fed80000 {
-> @@ -173,4 +177,6 @@ examples:
->        rockchip,usb-grf = <&usb_grf>;
->        rockchip,usbdpphy-grf = <&usbdpphy0_grf>;
->        rockchip,vo-grf = <&vo0_grf>;
-> +      tx-polarity = <PHY_POL_INVERT>;
-> +      tx-polarity-names = "dp";
->      };
-> -- 
-> 2.34.1
-> 
