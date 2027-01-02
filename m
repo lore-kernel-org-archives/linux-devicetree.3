@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798899528;
-	b=OEI4tpRPO1POEj/8O0kXTEpyeXefwcu8yarkH+8Hz6w+NuHSQjiVQ16RbygQx/JcSy/d
-	 ZPq/WZrMcZhEqIycncOrCjVzyMOOw84Ebt7xlwQRh5PKWaSfVwQkH3Qh1o2LgSlLB6xA7
-	 KXlT5fzARg1EayD841L9VUZydmbzgKzqPTQnnC54BSZ4t1eiXQfa/d6y/jlS2bPXQ29d4
-	 qDwyY0YWmkzpOjcX37/iPvq+mepmAW0vfS1AIxJav/CHmdQ/ax7Rw6x8uTyDfFAD7Xrno
-	 KDcZ716NGTzGAvksDrm6no3FsW4UzTM8keP+ldq8254ZN4WlD0HeQC8AYccOFyOXXPg==
+	t=1798899532;
+	b=TKoHSLCWXAboiISMyuzQkEq6m4mSKFte0slFQCuqY/3Bcj0o8W2bMBl+In+i/eV5TbHB
+	 CsU2YpUpWZi+pnjvtHOYc2yV6QQJEYQBDnbq0P1ys5O4Sedx2Bvg/mlF0LJfpLavB3dep
+	 zJKuAmLe1kVC/7P2RyrcVviLcbJVmS4+PlfJOkua/wurrxEtoYFIMuAbBkiaJhH0dzeVN
+	 PYcHQ4fSXKId66UxWlyj3A8gtmxM9jAHh1MV4RQ7F3rBd4xw503U5Ka6vXwigvcWNfS9l
+	 xqlXWJDJRuOnk2XacuUiYU8J1+pRM8H7w66mSjvArD38EDZhImmlVRVITEPhpUrI90w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798899528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798899532;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kFGRE4iJadftcY3pFVo8kyuMBVhn4nBdr8LBX5njxXU=;
-	b=MCXd9IIRIbVgmKUvGJJJdnjlNQud/A0b60XjFNG7IbqlGe4FM5pGvB6drZpxUReUROKF
-	 Y89CL8FULqCQ8/dazWSdrXWkX8P3paXwI9FCUrND5ENFSngejADvcWHZ2SAb9GSFS/p1p
-	 C9iEd379y9ldsmRioPNJSSHozdSob0u5JNh/6PkaO0+pq4Ohkf4e45MrDBwvqFiRJUgW9
-	 QxUkTZQaMrOKoVsQlGsppp15CCCLSunzpy4clr7go8LxEufHDJV9bb9VTyy1GHeA99Tdd
-	 TfXXYkMcECsPL4ztYz5wCPSL2VineHpp0Z2BytIYu/gnD35AiCkH6H2Lb4bCDHIsUdA==
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HcxN/jDNG9jaLzeNf2pBiJawKdhfoLh/XB9viJngiD0=;
+	b=bye6yEhrVaaijoq+Qk3FYmdFvsQQBrFCPJKOI3iyXzDhKihqsK1nDMaU96GKM2iU3x9q
+	 ISh/V/bHogUMrzvwS2ydujA8uL4KuErncDOaEwGuI5IlxvSCd2xIZlVidNpxDyPMbWf4h
+	 P5v6ki6JlNnD/4lPOADbKmLqno2DUUZ2ptqgmJqD6z6sD+V6P6JzFOWi9T37s6Gmivhhf
+	 kya0FUWN2IUiSSrISixMurVEt/40VDq8HQ5s40mxfvMIXpl9a1laqdKK2bHsgr7FCm597
+	 nUvrgX7wzyl9r6t8c5FJwBLD6iXGUeqM3IFjYH7PGPqyOyF/AVFj82uKIZZeKchhUnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FpiOq02G;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zWl7aFs8;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21734606A689
-	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 14:18:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21734606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2A8606A684
+	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 14:18:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA2A8606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FpiOq02G
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38431138772so11043991eec.1
-        for <devicetree@vger.kernel.org>; Sat, 02 Jan 2027 06:18:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zWl7aFs8
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38af265f23cso20942685eec.1
+        for <devicetree@vger.kernel.org>; Sat, 02 Jan 2027 06:18:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798899526; x=1799504326; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kFGRE4iJadftcY3pFVo8kyuMBVhn4nBdr8LBX5njxXU=;
-        b=FpiOq02GBMZO7nOlvxHcF1WrDkkfxXq3Ab9Uqfky/aaSk+DZSSd2OQenwpk+wL/rwq
-         QcCtKd8NoPJw1Up1L/M1bZOm7fp0XzwUFOfyRfKNzpQUQgdzEhRIC/kwlUuW+WeGktVY
-         2gOJ0HzDM42ufIPsVK3NR7u+DhGRzJCor1EtWBxbd31PJGCqK8J4kxI2QUo0zg7Kajdo
-         /alyhsqx9fV1NWegPtKISXIX5VPQTWTsKifQW0QrPhUSZv55cJmZfQfFxij37bE3eHDo
-         6sZrZgT7xxpzlvbXZJLvJQDAao8qYWtdk9OlVOKMo6dte3AFCP7lIV24c2zh9fSiaTdJ
-         4OPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798899526; x=1799504326;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798899531; x=1799504331; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kFGRE4iJadftcY3pFVo8kyuMBVhn4nBdr8LBX5njxXU=;
-        b=UKgZHFnN5mCyDkKJMw2K3okhSmXZWNyweeJTVINKqOk/3f6eE77HdaXI7+CVLepDWM
-         xppjruZ3q3QW4OkFGXoZdDZ9XAOqGLb2e8+MpNUmjBY6LnDFWYD9//6iMadSNtgBTs/e
-         btOwKVVbAUP0Ihpn2xfsfMoLg1NUG0TqbSrevH7OBP6aMpjJLXFyew1yYqyjEGaZ/lgc
-         pM/3nqq5S6cQ8TNlGcEWrjr/l7ITXRyGD401287fg95IAyX4KghJPJKj+kcX0zXhElHs
-         Xdk/ikv8AXYYaeBmY2CeCuhpGWcZ9UX65r/WaiOKqwV4xHKGo2ArcxURH0VuM6aVHZAw
-         iljw==
-X-Forwarded-Encrypted: i=1; AL+hErFiOL5yZ/TSy5gTGirQX2kB7QB83BurT42Hz9UFVuoZg8Ej31buTDLALaViwtJsSCXtaejdHCoL5FVO@vger.kernel.org
-X-Gm-Message-State: AB4q+uGCmwcLezPI8VHB/41VwUXqxsDZXQ0hZwa3TAx7/r7mWbEBDzgD
-	dgpgSYsaq63Dt74Cb9Bj5tgTk7tOQsCmdnUtwoNFD03r23DV6gp6KygR
-X-Gm-Gg: AZFdTZeHLPiX3ffEN3rf1ZrrsizdXP6Xn9q1MegdI3LbXV4lFxBj4WW7Pq7VKDNKqci
-	ywnB/dX08/jG0BkIw/7L1jZaxO4c6iSjH87y9x+jj9VAe2tzKet/oSvAGkVPqd4+6xV1Rp9xOs7
-	w3p4UuLYNrSOkrZ0D5hEihVOt1nk2114pABrQPhRWQgG7NMJAJCcViFVLLCWXBpNYCHxiR+udMj
-	dQJhly82BMGRyxGz10eF4lwcBAYN1ZPaM34t5zuWkifIwnT0YiLlJYDvZYRujbrrXmQE5e+KFxD
-	bI75AYU1WUHdxAt7920j8IpZ1jyx4H35eqrs3R9x5O+H5pkPdVMHB0qve56TRbljrUgFW0VEpGN
-	Be8EADP6Z03G2ln03+q2G0i9aibYcH9u19qqcsFbxmx3lzQGoOo3YnJ+KICZFn/urUvHexlOSu/
-	Fi09MWM30RaoHlbelaXOzJVN7EUWosjbx1uR8TglMwbNCyDTqTrznDt7X96LPsjHbAkwGUvyem/
-	C0ravvWp74aRoICcgLsGwz4kW5bkTv3tdVOiYUXRE0FyKVlJIFSHVlTOxip215gmcAWCI9t+l1B
-	WN0qh47qViA50L6CIaKjo5f2DphrirWcGclsM/NGgtLIKo2NIegpjvMplgciazf5B+r/sPCiMDY
-	Hz99zEM0HoEMarKkL4l9ibO4MmTIhmDYarVasPQ==
-X-Received: by 2002:a05:7300:541:b0:38a:b962:e631 with SMTP id 5a478bee46e88-38b2796e5c4mr50086769eec.28.1798899526236;
-        Sat, 02 Jan 2027 06:18:46 -0800 (PST)
+        bh=HcxN/jDNG9jaLzeNf2pBiJawKdhfoLh/XB9viJngiD0=;
+        b=zWl7aFs8owl3HbPzHP4+iX1XCEFYzvp+3G/cIO0CYKwguzFGF3xtxyQxRxLJTOFXu/
+         yVFo4VZZGYrfJ4iXAED8IULqZu0EqvXq8KEZPHPBKY7GfJrCgIC8mMcwS9Lb6YFZggBE
+         oEr45D8kNmPDgV6TUyqvimMxaSuSumcDhsT+5eVc3EujGxExd+CTcRSupI0vVJy2J3Lo
+         bMHAiafOqBBhPkADgw6vIsyq8/jWGSqEREbvmpEkJA8BI8uRrZoZxo523klJ/VxG0fKb
+         nb57PadtS+J7VqOUHzGpEbbJaRPSRxvOzHZ2hTdojJg8a4YIaOQRESFbKZyLquJB9mk3
+         CsBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798899531; x=1799504331;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HcxN/jDNG9jaLzeNf2pBiJawKdhfoLh/XB9viJngiD0=;
+        b=n+WSn6UEYxTGfSTWbhcKlW8Dzzr++gDXchVvlSUgShvNu/HTqE/k0OpVGSXsNbxz/Y
+         NkMBAhDyMB9o68JzCfv0p1OLLosDcG7wp/C9KK1w+p0b7gJdg+/paTUq9gn+WId6h9QJ
+         Wan7JciWPto9iXycOI7psBo4Rsjy6RYU3pfRXShT8hlLUs/+6V6Gqobx/Rat3wbFayXQ
+         B6aM81R5/hOPpRScUO8esZpEZJX4gBpLgUtxYtLHpJ1aBGJ0j1XFCxE0iak1/kIimcaq
+         XVa5lWdA4xDeglAJQZgP6a5qjfEIn+BKIXfDzg1IAew+D3E1OovOpfuafsp3H3jwm3Yn
+         aiHA==
+X-Forwarded-Encrypted: i=1; AL+hErHwZbpzoDwthxHS/99um3O9lNGX9ckyFJUu2ozb8RDQBMzHnRYW8saeQhpuOVbVJe27rTHfHgRHSdpx@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2wDXW8s3PXy7Is5dedBY6GYnjiMzQ2YaRIHKcYkxpbIGqivdW
+	TCKECDYEAtgrlhE92/SGpf5Ax0WrrIk15ySBuBoDkVXpOdWtlY9gs4v2
+X-Gm-Gg: AZFdTZdIISIO1bvLez7etpgPLVST6fpmiSE/b3ykVIARo8DGeXSkLvwJO7zBtcr4EiI
+	ZshaH/pXzzRcAKGtWFB+vppc7VgHYpCOEboyXuV+bHZ08ypAWbFVKxBVpTmRCGbaNzzj66rBAED
+	D5KmiU3l8QoOuhLQ3blddTYYp5Kr5oJ0szQjK8R8qbMXxO37H6cxxnE2ht4FMNd+Zx5w1nqiUFx
+	G0z3vJJcaHgrpp9KlxcO7G54uY1LOIzZBKSajhEan66DY6Msc2+DzyMnlBWsHRbA3o+oBhBIs9P
+	ANt8Yke0S0SDOmes/Q/UFywffK/bm4ao9mLVWTKGilm6MFPqK7LjBp26vmxaplLEoPLFH0AavNp
+	A39qqBidx52ZepzJJqhiOtwoT1zreqeIl/zYdu5LacZkTC30TR7ewfrDXf6PrBsFpHU9mPNETuh
+	V7+LrV7/KPN03Sk02Fg7FZ/bUs6Q2vej9VeJb4uStDBYx0uZ6vJsExdoseup60kSB6svUdBk6Ko
+	YwpJ9gc5dt+DzvFWcjLyLEpV3AoIelKLJvyzfHkcxQc31HIHlzTn/K+PTr6vX5laRyAlYulSEQ8
+	DIa2+sBgHKfD9mvYTk0Qz85av88MFmeY2CPp9T4EzcO2Zy6VeO0GCVzMxCUTX/BYNEpNYjGnWcU
+	civmVC71M6WOdessjmQ/7j36Tk3b2cFh5sa9O4tA=
+X-Received: by 2002:a05:7301:3e1b:b0:386:b429:fe0 with SMTP id 5a478bee46e88-38b18358707mr52031860eec.16.1798899530928;
+        Sat, 02 Jan 2027 06:18:50 -0800 (PST)
 Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm114719848eec.16.2027.01.02.06.18.41
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm114719848eec.16.2027.01.02.06.18.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 06:18:45 -0800 (PST)
+        Sat, 02 Jan 2027 06:18:50 -0800 (PST)
 From: Utsav Balar <utsavbalar1231@gmail.com>
 To: Mark Brown <broonie@kernel.org>,
 	Liam Girdwood <lgirdwood@gmail.com>,
@@ -91,9 +92,11 @@ Cc: Alexey Charkov <alchark@flipper.net>,
 	linux-usb@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH RFC 0/4] Silergy SY6862C power path switch and the FUSB302 sink path
-Date: Sat,  2 Jan 2027 19:48:34 +0530
-Message-ID: <20270102141828.7594e14f3b2b21b3@lapis-mainline>
+Subject: [PATCH RFC 1/4] regulator: dt-bindings: Add Silergy SY6862C
+Date: Sat,  2 Jan 2027 19:48:35 +0530
+Message-ID: <20270102141828.dd96a72d4a7d7316@lapis-mainline>
+In-Reply-To: <20270102141828.7594e14f3b2b21b3@lapis-mainline>
+References: <20270102141828.7594e14f3b2b21b3@lapis-mainline>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,86 +108,132 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello,
+The SY6862C is an I2C controlled power path switch for a USB Type-C port.
+It connects VBUS either to a 5 V supply or to the input of a charger, one
+at a time, protects both paths against over-voltage and over-current and
+passes the CC lines of the port controller through.
 
-The SY6862C sits between a USB Type-C connector, a 5 V supply and the input
-of a battery charger. One of two paths conducts at a time, from the 5 V
-supply out to VBUS or from VBUS in to the charger. The CC lines of the port
-controller run through it as well.
+The path from the 5 V supply is described by the node of the device and the
+path to the charger by a vchg node, so that a port controller can use both.
 
-I found no Linux driver for it. The registers are those of Silergy's
-SYV682x, for which the ChromiumOS EC firmware has a driver [1], so this one
-may fit those parts too. I can only test the SY6862C.
+The over-voltage limit of the charger path is an absolute voltage, while
+regulator-ov-protection-microvolt is an offset from the voltage of a
+regulator, so the chip has a property of its own.
 
-Patches 1 and 2 add it, with each path as a regulator. A port controller
-already takes the 5 V one as vbus-supply. I found nothing in the tree that
-switches a sink path through a regulator, so patches 3 and 4 add a
-vbus-sink-supply to the FUSB302. Without them, a dual role port does not
-charge any more once it has sourced, because turning the 5 V path off
-leaves both paths open. That is why I send them together, although they are
-for two trees.
-
-The sink path has to be switched when two ports share a charger input. With
-the path of an unused port left closed, its VBUS stayed up, held by the
-other port.
-
-This is RFC because I would like opinions on these:
-
-- Is a regulator the right thing for the sink path?
-
-- Does vbus-sink-supply belong to the port controller, next to vbus-supply,
-  or to the connector?
-
-- The node of the switch is the 5 V path and its vchg child is the other
-  one. Would two child nodes be better?
-
-- A board without a battery that runs from this path loses power if the
-  regulator core turns it off as unused before a source was found, 30
-  seconds after boot, or when TCPM turns it off in a port reset. I have not
-  tried to solve that here, and I have no such board. Is there a good way?
-
-Testing
-
-The board is a PamirAI Lapis One (RK3576). It has two ports, each with one
-of these switches and an FUSB302, both feeding one charger, and a battery.
-With next-20261229 and a source on both ports:
-
-- The sink path of each port stays closed from power-up until FUSB302 and
-  TCPM have taken it over, and the board runs from it.
-- With the FUSB302 of one port unbound, both paths of its switch are open.
-  Bound again, the port gets its contract back and the path is closed.
-- Unbinding and binding the switch leaves an open path open, and the other
-  port feeds the board through all of it.
-- The over-voltage limit from the devicetree is set.
-
-An earlier version of the driver, on v7.4, also turned the 5 V output of an
-empty port on and off ten times in a row, and VBUS followed each time.
-
-Not tested: a board without a battery, the 5 V output with this version, a
-contract above 5 V and enable-gpios. The driver does not use the interrupt
-of the switch, so faults are not reported.
-
-[1] https://chromium.googlesource.com/chromiumos/platform/ec/+/refs/heads/main/driver/ppc/syv682x.h
-
-Utsav Balar (4):
-  regulator: dt-bindings: Add Silergy SY6862C
-  regulator: Add Silergy SY6862C power path switch driver
-  dt-bindings: usb: fcs,fusb302: Add a supply for the sink path
-  usb: typec: fusb302: Switch the sink path
-
- .../bindings/regulator/silergy,sy6862c.yaml   |  85 +++++
- .../devicetree/bindings/usb/fcs,fusb302.yaml  |   4 +
- MAINTAINERS                                   |   6 +
- drivers/regulator/Kconfig                     |  11 +
- drivers/regulator/Makefile                    |   1 +
- drivers/regulator/sy6862c-regulator.c         | 330 ++++++++++++++++++
- drivers/usb/typec/tcpm/fusb302.c              |  47 ++-
- 7 files changed, 480 insertions(+), 4 deletions(-)
+Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
+---
+ .../bindings/regulator/silergy,sy6862c.yaml   | 85 +++++++++++++++++++
+ MAINTAINERS                                   |  5 ++
+ 2 files changed, 90 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/regulator/silergy,sy6862c.yaml
- create mode 100644 drivers/regulator/sy6862c-regulator.c
 
-
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+diff --git a/Documentation/devicetree/bindings/regulator/silergy,sy6862c.yaml b/Documentation/devicetree/bindings/regulator/silergy,sy6862c.yaml
+new file mode 100644
+index 000000000000..d2b3e157c62f
+--- /dev/null
++++ b/Documentation/devicetree/bindings/regulator/silergy,sy6862c.yaml
+@@ -0,0 +1,85 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/regulator/silergy,sy6862c.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Silergy SY6862C USB Type-C power path switch
++
++maintainers:
++  - Utsav Balar <utsavbalar1231@gmail.com>
++
++description:
++  The SY6862C has two power paths to the VBUS pin of a USB Type-C port, one
++  from a 5 V supply on V5V and one between VBUS and VCHG, which usually is the
++  input of a battery charger. Only one of them conducts at a time. The CC lines
++  of the port controller pass through the switch as well. The node describes
++  the path from V5V, its vchg node the path between VBUS and VCHG.
++
++allOf:
++  - $ref: regulator.yaml#
++
++properties:
++  compatible:
++    const: silergy,sy6862c
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++    description: ALERT output, asserted low on any latched fault.
++
++  enable-gpios:
++    maxItems: 1
++    description: EN input, on boards that do not tie it high.
++
++  vin-supply:
++    description: Supply on the V5V pin.
++
++  vchg:
++    type: object
++    $ref: regulator.yaml#
++    unevaluatedProperties: false
++    description:
++      The path between VBUS and VCHG. The switch powers up with it closed, so
++      that a board can start from VBUS without a battery.
++
++    properties:
++      silergy,ovp-microvolt:
++        description:
++          Voltage at which the path between VBUS and VCHG opens.
++        default: 6000000
++        enum: [6000000, 8400000, 11100000, 12100000,
++               14200000, 17900000, 21600000, 23700000]
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        regulator@40 {
++            compatible = "silergy,sy6862c";
++            reg = <0x40>;
++            enable-gpios = <&gpio3 12 GPIO_ACTIVE_HIGH>;
++            interrupt-parent = <&gpio3>;
++            interrupts = <11 IRQ_TYPE_LEVEL_LOW>;
++            regulator-name = "vbus5v0_typec";
++            vin-supply = <&vcc_sys>;
++
++            vchg {
++                regulator-name = "vchg_typec";
++                silergy,ovp-microvolt = <14200000>;
++            };
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0b3fecac6f3d..fe12794fe0d8 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -27761,6 +27761,11 @@ L:	dmaengine@vger.kernel.org
+ S:	Maintained
+ F:	drivers/dma/switchtec_dma.c
+ 
++SY6862C REGULATOR DRIVER
++M:	Utsav Balar <utsavbalar1231@gmail.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/regulator/silergy,sy6862c.yaml
++
+ SY8106A REGULATOR DRIVER
+ M:	Icenowy Zheng <icenowy@aosc.io>
+ S:	Maintained
 -- 
 2.98.0
 
