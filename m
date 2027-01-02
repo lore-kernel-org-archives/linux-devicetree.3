@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798878777;
-	b=4IB1Y+CRU2//lgx/OOphlyYVeGi0aimBMn6nlqTQ8qnKD7kd8EeZsJaFh80//fIf+BID
-	 i348gyNiyz3OwgAxVT6D1hQDHiZrH4I/1Xrr6Qh98uohFogSoow5YqlLgtDClcHQCMhut
-	 u+57ZUB+UZbs7HPumsy5QPOeMMv72fSFQnVF2dWb81DLh/Dhoxl1rg0zH1NUL/R1hdRec
-	 gg1VlHohS/RzcvNLsclwhksM1nAo6q7w+T/VURY5iyDS/t52l7q+8exmbWwAQ9F/BYgTu
-	 P0glPvxXXgbpzsZ1DGd1CecuGV8+Zr1qHaIZUogj+Gm2I4zLE6mSA62eruv+D8gFRYQ==
+	t=1798879350;
+	b=DHmdNUgQipsDn1ulTRwMxO10ijGdAqVOzT7hT4IjmCKuRd37/ahhDEZsGZM5zCXAVKm7
+	 eK0M/gSBW1J/YBXGY4KibGxuBg3JcaGHUPtiY+zLzM93jEll6nsLJEgqpcUCpMHxo1qLI
+	 TItmsgDj9K+/woG5jVSFUCLLtHOCRM+Jt4peEFncBuyI1Jyrj5o6uGUaWOEL+ShYFis2s
+	 5DU7Okr7w+jvhBloL+ep3dbp06Omgy7qrOZiosscff6pCv7KnO3ycD/fBka4hBJNmcrVe
+	 FdQOukkNVsvnW0F4IwLUV7dPJvYMpuVALDQSz2rcB1PH3BEyPlgMIXXTk9MjJt1Kipg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798878777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798879350;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=3NDlr145B0wGop2+FGGo05EN7TU7ZrepMTktqreETq4=;
-	b=3zEgtBa7Gznf488pMLJQmHRKUTer+ZQAxjyQRRAAoBdGLgN7Np9KeNdX1xuuKtizhhtW
-	 S3OeONu8+N9MpmswfMFpxV6WcZb8jWPP7WZCeHS0owMBWYMsu+UpiGtY/LWGZdehp7JLn
-	 no4JbBc8inlrsCechBixoaQmOnktWlciG+Y6Ymnba57vUPoXR0MIONKlTCn3uPSerxiLQ
-	 YPXGNSCq7UXSq3FwYzwojouaxgqQvdve1fqgd2EYYBfKFc4aWrv9hQgu5gH5ombj45rDv
-	 i4R4CGdSqWhOZuu9K37xiJ2UtZP6hRuAVvSTQLRrbN5zzYgAYp4OY8B81KImsXQfqLg==
+	bh=/DCc45/yT0iKYY3PAGgJN3PQknPvyN19B/BQ6tD6aS4=;
+	b=3PsrjpMvbooPODuRvYqnkK9UtAXiaR7V1DcsxPC0HC1yHFH4NR9IJ0AV/nKi/YS0eCKA
+	 yQ1c0MRH+mNnngDzZz292Ig61vinrI5zuhz7zkpgDeDpxXujiT0nFzOZKythlNnDULakv
+	 CHRxRL3Z0kNbVr0DKIZNwIgTZhkxecJHXEtm7amBhSRXyq6EhWl+O3alUatcEuzgTxk5X
+	 evP/BmNX9cX0/vl2NxwelSbaZYWhwmlb0zHEKdfvGdkrC5e+k3m2nEG7s2CNcgxzfxjaa
+	 6ok9ePdqDhjZjTfg58smGGFo0b1SKKSacZPok3SvQi/fr8j+YCGKxV79Y80UCnyps1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOJbzyxw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mqti+b8b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21B5606A684;
-	Sat,  2 Jan 2027 08:32:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE7F606A31F;
+	Sat,  2 Jan 2027 08:42:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOJbzyxw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B20281F000C4;
-	Sat,  2 Jan 2027 08:32:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mqti+b8b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2173B1F000C4;
+	Sat,  2 Jan 2027 08:42:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798878777;
-	bh=3NDlr145B0wGop2+FGGo05EN7TU7ZrepMTktqreETq4=;
+	s=k20260515; t=1798879350;
+	bh=/DCc45/yT0iKYY3PAGgJN3PQknPvyN19B/BQ6tD6aS4=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=LOJbzyxwzLJJ6NECbhTxfauadj6AJ+nxwn45/kEi0tBbLa0516q6xoh0WPXJlHwJZ
-	 kY+qF9NCM/Nmr+Be/nWUmXfPOYY6jHq8168EgpPfoHrSa1uuzd6vm+7/I+H4ZYV+jY
-	 OjhJFfyNbBVIUIUSZ1NdqEwv53OAgI04sMQxCzyObIDs77JwKtMzqOEUbbvm/rK3wF
-	 9jduLFXJt+xl6ao3U7mYpZ0dH+NvH0tAJXUg0pVJbcy1OVwYkMfyibgnPNs7TS0VAC
-	 K0y/EUHdxecQ9Olzw/hLCLV+KukKICXftxxhVZ3vSO9jNtDVS6iEh38Z8pidzS94Zv
-	 9UaNW2v7omAAA==
-Message-ID: <59188484-81c8-41ac-a2ba-a6967d93a11a@kernel.org>
-Date: Sat, 2 Jan 2027 09:32:49 +0100
+	b=Mqti+b8bbi29gJuCqKwuTupvO57SfsMgrW/LlNYh4BdKTfB3BY0xhgijv0F6nlPy0
+	 jdGwJcCCZVwjZCHbgCeNeNjyYfkxyfGQ1dYzFUrvRTAVYGl5bSdkeNE1nd5OGh4Yfw
+	 hPFeJeVKenZtoMRYJfMyjT+uGHc5rSdK2mjBLCUkQfvSnCxY5z+N9QU0e0nMHQw5UO
+	 j3dZcBhIpUR+IFffI+n+kPCK1LxY6/WRAwEMQzmCebu1L42Efh80d7dMPkJSFVJ6PN
+	 8qdGd5ZMe8Ou5IuZIvGthFObgj2dID6JtE2Y1PQggmwlGP6Sdv2OiIl5v5aHxyLqot
+	 CCUPCmOQ/5njw==
+Message-ID: <4cab71ac-4585-4b8d-85b8-7fde65487a98@kernel.org>
+Date: Sat, 2 Jan 2027 09:42:21 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,16 +52,21 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] gpio: octeon: add CN73xx, CN78xx and CNF75xx support
-To: Florian Lohoff <f@zz.de>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-gpio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-mips@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261231155618.2201289-1-f@zz.de>
- <20261231155618.2201289-3-f@zz.de>
+Subject: Re: [PATCH 4/7] dt-bindings: usb: add GPIO-controlled 2:1 USB HS
+ switch
+To: Yating Zhou <tingsyscl@icloud.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Matthias Kaehlcke <mka@chromium.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Wei Xu <xuwei5@hisilicon.com>
+Cc: Michal Simek <michal.simek@amd.com>,
+ Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+ linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261231100313.16933-1-tingsyscl@icloud.com>
+ <20261231100313.16933-5-tingsyscl@icloud.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -107,47 +112,21 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261231155618.2201289-3-f@zz.de>
+In-Reply-To: <20261231100313.16933-5-tingsyscl@icloud.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 31/12/2026 16:56, Florian Lohoff wrote:
-> @@ -98,6 +108,8 @@ static int octeon_gpio_probe(struct platform_device *pdev)
->  		return PTR_ERR(reg_base);
->  
->  	gpio->register_base = (u64)reg_base;
-> +	gpio->contiguous = device_is_compatible(&pdev->dev,
-> +						"cavium,octeon-7890-gpio");
+On 31/12/2026 11:03, Yating Zhou wrote:
+> Add DT bindings for GPIO-controlled 2:1 USB 2.0 High-Speed (D+/D-) analog
+> switches such as the onsemi FSUSB30, which multiplex a dual-role USB
+> controller between an external USB connector and an alternate USB path
+> while relaying USB role changes.
+> 
+> Signed-off-by: Yating Zhou <tingsyscl@icloud.com>
+> ---
 
-Use match data, instead of placing compatibles in multiple places.
-
->  	pdev->dev.platform_data = chip;
->  	chip->label = "octeon-gpio";
->  	chip->parent = &pdev->dev;
-> @@ -107,6 +119,9 @@ static int octeon_gpio_probe(struct platform_device *pdev)
->  	if (OCTEON_IS_MODEL(OCTEON_CN30XX) || OCTEON_IS_MODEL(OCTEON_CN31XX) ||
->  	    OCTEON_IS_MODEL(OCTEON_CN50XX))
->  		chip->ngpio = 24;
-> +	else if (OCTEON_IS_MODEL(OCTEON_CN73XX) ||
-> +		 OCTEON_IS_MODEL(OCTEON_CNF75XX))
-
-And you have model here as well, so does it imply continuous mode?
-
-> +		chip->ngpio = 32;
->  	else
->  		chip->ngpio = 20;
->  	chip->direction_input = octeon_gpio_dir_in;
-> @@ -125,6 +140,9 @@ static const struct of_device_id octeon_gpio_match[] = {
->  	{
->  		.compatible = "cavium,octeon-3860-gpio",
->  	},
-> +	{
-> +		.compatible = "cavium,octeon-7890-gpio",
-> +	},
->  	{ }
->  };
->  MODULE_DEVICE_TABLE(of, octeon_gpio_match);
-
+Looks like doing the same as:
+20261229032908.1239380-2-xiaqinghuan@mail.ustc.edu.cn
 
 Best regards,
 Krzysztof
