@@ -1,58 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798879897;
-	b=vowPmDMStOFYnU/Yub59wLMSG5WdCnwJ7ud/AvVsHk6ny6HDfKoN8DfbWYJ3Y6+aFSsq
-	 wxE3YcAwZTDeGyDUYb95a3Jo9oQQE9WUN9ixbOoE4CQwJeRTwvZBOQo+1L+K7b6TVQNFs
-	 p1Hl4F4nfjzqvLD2tvZxGpchx0TaY8WqYFTt+REsKc0Fe0u7p+GGDQdnQrTZ5lLGt4q3q
-	 5UBO8F8hVV1fCDwFKKdX3VPeEHwUImEQkeTizYv1r0VxWmc9M+K/yRSyyAEij7rx/vlBC
-	 xveZmoIDFnyKuVUh/oxGmA+njhJJD6H8MwYSVzy8XmTDPyNbMAVP8CSanclgGT9WuHA==
+	t=1798880269;
+	b=Z2NpCkjE/D4az/dMhRp0h8g0935ZebhEyBQXtdZUAjOoYsIr410pTjZuxTgvftuQyRne
+	 KQ1LWeWu8t82TTDuhmFNNLfz1QvClOR3A7CGbzQ/HoVbzrAZGWIhOnhb2/HqLle7VLDfa
+	 gTelFoOcqJTgwtAIzi/g8qgNapoDBx137q/FBDPv5SefUtY4SXZALTz8seZyHlLy2u7fW
+	 f1oeF0bJ4kRmyFVXg62YsV3IAKebA1IxPmU63HmJ+mS0aHOvodVfaHu8ym7sTRtQqiCra
+	 /F8TDyrjLZbfLFIP1T89gvSP8UyyJXrFAJinaezzh4R1Q5+1+4diusdXG/d2o/3jpDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798879897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798880269;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=j38zF5F4d069lKBTyRIiU76BnXR0mI1/aYQcQgQ8KLw=;
-	b=Pq1A95WHC6Qq51B4OUBkj6v1eAnhPpM942t/T9EBxYIHffp3qJicL1SkLjENE1uVxQZ7
-	 WZFtGHD6v9AfJoxkb8CvsLk+Vt1IcxZXZyi5zI2tMCnMG92FsV0m9FRVVy7k9hbdWPd7A
-	 PYhRNrRWCnSJVrY8pQKSMaunzcyoX7bNtSH2MbfGXKA0zlTeVnActYS6FckyzN0jrXyLL
-	 0vsjKg5iBqTIQv6IA+QXWSdaLWRoe1/iC1DPxzMh7Qn4RLrimmLM4o2c4tGm7e4bf4dMC
-	 pwbvzvUNKVQbieeTRoOAjX4mKbWpZ3+TEwynjWZazRCBh7UfuLSPgL9B9KWWEi/+rkg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xhNrgro8NPBlyfUk6wS34BPxV1/5SihD9mpsGcscyRc=;
+	b=khcG1XIA30pzDPRD/AKbPbPlF6ZJaHM9C+D7YTF30xazO+/7QItGYC091ry9Fx6kMLus
+	 Ig8rWQ2GRD4u1hHtFQeSnkdRUgRNMKosifR/NsctJFj1mYENfc3umaRrwLk9fBf4eD1Q2
+	 Nw8xOOLwskXaqWtu9lvf50ZL3MR0/OBU5UZZJhVKNuk6IZOuXcx7u5XjNahWc/13mcBVj
+	 4Z1oVHFoz2ZAeICVlaXJ23X+CWgMOcL+dyOPyDcR2xD4COmNLSeeE9Wt3U+YEAGDhBbTl
+	 D7G7qnKInQkhXacLyidzhOAa6SzFyxes/DHwjIBnTNBnRNheMs/rpsMbDcAQkvbbuPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irz6o9GR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lk5rGWzu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AFAA606A686;
-	Sat,  2 Jan 2027 08:51:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66F9606A31F;
+	Sat,  2 Jan 2027 08:57:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irz6o9GR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7205D1F000C4;
-	Sat,  2 Jan 2027 08:51:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lk5rGWzu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F38411F000C4;
+	Sat,  2 Jan 2027 08:57:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798879896;
-	bh=j38zF5F4d069lKBTyRIiU76BnXR0mI1/aYQcQgQ8KLw=;
+	s=k20260515; t=1798880269;
+	bh=xhNrgro8NPBlyfUk6wS34BPxV1/5SihD9mpsGcscyRc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=irz6o9GRcnkfhMCVNgkBMvGGgAsmc0ZANmzBEBC1n6hVFXiGsX4LqS8sv0roh2aZN
-	 +gedw5HgThPxMxKOGomLuCcJkFkWebTudUi+QMLLysOCa/EkpgbwwFKA1ZG7AesB17
-	 sYFMUnfvfkqDlwwkGwR+vSZL2PB+Gj+PdoIReVYnjn3LSgpbwrjYr0/mBSJ3stse/F
-	 nm9TaWG3DDPTnMV+mY/xRry1fgzQ9E5rxetC1aGf6fyAjJ4np4DV91qoifXwu+530v
-	 D8StTU/DaqPPsMUErzVBzjUa/sfw478gIBYHaNwvCWeuGE66Hhtp3ShwAYspyMFNR9
-	 93WWys4T3uOZg==
-Date: Sat, 2 Jan 2027 09:51:32 +0100
+	b=Lk5rGWzu0QR7dkYSKufUCW8ZsLpz7SVmYsNQ7XXbSawZZgiCBxbQZmRIs+vOp2qKA
+	 aeQrALHKcJIVYA5XnYX9mIF4hHKpP5ueEgIUzaARoTFqj+q6l4wG6fimlqc7nBt3mL
+	 LChzyON+nFG9hj2xWKVofxE89F2p5DECpQ8ZI/eiMTD/IBlkhXaJWCu4L58neYPDg8
+	 yOd6aNBOfVpmWVTWVPNrnvrDjXgUvaoNyJRkTdUzltXuyPUkiJst70ruIXQCaw1AQo
+	 0f78t7Bt/j3TjGeO9QKNC5oCAKH62cIdF/eWAaxe3tu3MDjn/Rz5iarzS7WPgI4kFj
+	 u8aNgD7HaaUbg==
+Date: Sat, 2 Jan 2027 09:57:44 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>, 
-	Alexey Klimov <alexey.klimov@linaro.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
-	linux-samsung-soc@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Rob Herring <robh@kernel.org>, Peter Griffin <peter.griffin@linaro.org>
-Subject: Re: [PATCH v10 1/3] dt-bindings: soc: google: add google,gs101-dtzpc
-Message-ID: <20270102-poised-spaniel-of-completion-db3f18@quoll>
-References: <20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org>
- <20261228-b4-gs101-pmu-bindings-v10-1-7147996543f4@linaro.org>
+To: Harpreet Saini <sainiharpreet29@yahoo.com>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v9 0/2] input: misc: Add PixArt PAJ7620 gesture sensor
+Message-ID: <20270102-screeching-flawless-griffin-f31d84@quoll>
+References: <20270101-paj7620-v9-0-9fa842085045@yahoo.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,31 +60,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261228-b4-gs101-pmu-bindings-v10-1-7147996543f4@linaro.org>
+In-Reply-To: <20270101-paj7620-v9-0-9fa842085045@yahoo.com>
 
+On Fri, Jan 01, 2027 at 01:58:35AM -0500, Harpreet Saini wrote:
+> This series adds support for the PixArt PAJ7620 hand gesture sensor.
+> The sensor is connected via I2C and supports 9 different gestures. 
+> The first patch adds the DT bindings, and the second patch adds the 
+> driver itself.
+> 
+> Changes in v9:
+>   - Removed spurious spi-peripheral-props.yaml reference and fixed
+>     property ordering and continuation indentation in pixart,paj7620.yaml
+>     (dropped Krzysztof Kozlowski's Reviewed-by tag due to binding update).
 
-On Mon, 28 Dec 2026 16:46:26 +0000, Andr=C3=A9 Draszik wrote:
-> The Exynos Distributed TrustZone Protection Control (D_TZPC) provides
-> an interface to the protection bits that are included in the TrustZone
-> design in a secure system. It configures each area of the memory as
-> secure or non-secure.
->=20
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-> Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-> ---
->  .../bindings/soc/google/google,gs101-dtzpc.yaml    | 42 ++++++++++++++++=
-++++++
->  MAINTAINERS                                        |  1 +
->  2 files changed, 43 insertions(+)
->=20
-
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Changes did not need dropping the tag, especially that I requested them.
 
 Best regards,
 Krzysztof
-
-
-
 
