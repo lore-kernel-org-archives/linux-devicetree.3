@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798883901;
-	b=uvEmyaaRpgsAEMm28VSNZj4F96tMXiM9oV7i3gt2f8a1G/BRK2c6u3jcV0VrDNTymE6a
-	 cCQGMxumF6IIAH3Xn/o2zEI4JBJqauzCXd5LVdQE/mFEjVnbwaULOyCngDOEVELoDzhur
-	 gQNO3LAiWBeWCleb5k4OLi5KMY51soNHogSFMkSU83w9Bu1012XfQQXqdK3CGgB/5Vqjx
-	 Z/hsyv6OpvtgIqLlCPBSs1aY1QfcK5SQEPEtQWb78CSs5hwiW6YMFIR06Kq8zC+6z1x3n
-	 SSh3p/MDVSfOOnmGyHgajJmVUx4PKxcyln9PF+YK/jbWKsDHTCiF7FzfpX6xeO+Q0kg==
+	t=1798884062;
+	b=PBMnrHjYYNeE7k0DyWzAflFA0v72xOKWUFVMwSP08DARWkoFQHg6/sC/dO0vZ3hXFzsF
+	 GzJbhlxkdfN9v54ymFP+MuilFyb435IrHd7eoGqrARNi2l6W0r0+xhrTS8E7Ehu6SPN5r
+	 0tau0L4TwpUyFsovE2V3SXNhocP9QMNhYNlrDn510LdTJ0TlGvxEV7TpHikNNeP4ALa4J
+	 TvgvIeeoc8p7VQ8A060j0JOHWwkEgQncT/XkihSf/VOaQjk5bU8YVDAWDAqa/BPaspmvY
+	 HUK3/ricjVOQS+8Kz8aMZ4mlPWXe7JUvslKR45wCu53tYm+D+SED84sfCb7Ty0QP32g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798883901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798884062;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ODnjQMv1B/c7rx1FMq9aS+qRmdw31R14hDz4AUdrI7A=;
-	b=lRqpS3WCISZjrICOnE8T6kFroGlvEcnWCUtPwd/YJIY2TWYji4z4ayJRafx5VjkCXTYH
-	 Sxuxzx2tU4rCmgbkyg345qJwmbQa+oP5mPDZsnhI2vH0I0HR6cgPPX74mLT81uSluPIOj
-	 QW9FkhUMV/MfU4Qdx5tegHzPvLbMOv5nMczn0/XO0cDLYH2kL5yIR6Xt5ZJWzu1aSz7kQ
-	 0QzLVhin4S0fjdEGmG20Mkjy3MwMDvMkBI/Xve1Ocq1SXCB2VlVprwwPFcQ80mjn8DdCK
-	 FJ6lFWzW6xwGxp56sHUJsq6IAWjs9SkQSMMvCB/k8E+Jpg7/xNCOz7cEK4FIKJof3PA==
+	bh=z112vPmBUaNzs82zu+NU65L2mpMuialzARY/rCWcr7A=;
+	b=5pi6UrKRFsGqtfYLuRwL5wkEwQdz+qzEI3H2b3AnlqCrhN09VhtQZto4rEY4Op+rFJJa
+	 WEc3uNYJ/j+Qva0C/M4WRyvg0popiGfLw4itKSmfXH30tEeS2SmujmdxrMAGSJyTCrVEF
+	 BBe8zTCUXEfUAocWJoO/wmsZDZnLVVydXdzNih7TGAInvGqNto6la7AJo8+hqJUss5rFj
+	 ST3hJWqpXXjxRgU+oV5ggNOaz2lJ24vWjgqRif0Jsi6WaDr0b7wNaY7MOc8amnxOa3lvZ
+	 YWMJ6eyAQpWBTXOL8sLCclJjPJga9dfROAEG5sxfpyKAw3OxNHelQEiAge8i42palXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGWGfXDV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acwADVnA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9243F606A31F
-	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 09:58:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D1C3606A684
+	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 10:01:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iGWGfXDV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EED431F000CA;
-	Sat,  2 Jan 2027 09:58:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acwADVnA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3ACE1F000D0;
+	Sat,  2 Jan 2027 10:01:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798883901;
-	bh=ODnjQMv1B/c7rx1FMq9aS+qRmdw31R14hDz4AUdrI7A=;
+	s=k20260515; t=1798884061;
+	bh=z112vPmBUaNzs82zu+NU65L2mpMuialzARY/rCWcr7A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iGWGfXDVxDowI9ufe8V00ZUYDq+nM5As6bAuACUfGbM8ndO/hrOmHDQdXhH//cRTk
-	 3mjUReWVBWPe0qyr+Penmmr7WfCTwDOcWeHbLTQOoNvZFG7fe1mltqXd2D0GnJFQb3
-	 3BiTQAP0vRvv1e7zynPOItE9VM+Vm69p7pkv8w2QnHL5OYWtblHeVvv5P7Zf2aetZs
-	 K01gOjoM9LGEbtvSzi0sS5jZhi7grgoxU7PGteU6PxcLUFp7dHu2yZLL1egLCTpWfx
-	 AlzJTgcaTkIvOg6TgLoGWr2nyOnxeh7H54ZTkMvCIV2Pf92g433BurXxvmgth9t5Sm
-	 OfNKiiniBYqGA==
-Date: Sat, 2 Jan 2027 10:58:16 +0100
+	b=acwADVnAMnEQiorjSY09ql0MjZYW8jGMVn2RbVCoTVPLZLY6LZRz2YG+/W6k7dq7n
+	 oreSLsqHIokdjfw3s/wcuoXNLsa73yPZK8DGnuzFY6OWOCPeI/20h1O0l/nUM9Kkrc
+	 D9Bc8LoFG3epvFjXqu/8xE4GvfRthA5aEFav+HLraSArOzUe/QwisP2tQ26jFuakTT
+	 ezIlGJMaRtE6gt6xVBR7zhUhkLFcxHW10P+Oxx8zo14CRyxoXKY87DC4ZO9n5PDRxs
+	 keN0UuqZHQYjSSVMkmdCl+LBqlev2Fhybt0EO0nMm3x07dR06KfvCcmbLh+f/uGs17
+	 kYxg5aYesGEdg==
+Date: Sat, 2 Jan 2027 11:00:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
-Subject: Re: [PATCH 02/10] dt-bindings: vendor-prefixes: Add Gigaset
-Message-ID: <20270102-optimistic-perch-of-debate-14eef5@quoll>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH 01/10] dt-bindings: vendor-prefixes: Add Volla Systeme
+ GmbH
+Message-ID: <20270102-chital-of-improbable-tempering-9db0f0@quoll>
 References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
- <20261231-mt6763-initial-v1-2-5511d03af302@erikinkinen.fi>
+ <20261231-mt6763-initial-v1-1-5511d03af302@erikinkinen.fi>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,18 +60,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261231-mt6763-initial-v1-2-5511d03af302@erikinkinen.fi>
+In-Reply-To: <20261231-mt6763-initial-v1-1-5511d03af302@erikinkinen.fi>
 
-On Fri, Jan 01, 2027 at 01:45:54AM +0200, Erik Inkinen wrote:
-> Register the prefix for Gigaset smartphones, including the GS290 and
-> GX290.
+
+On Fri, 01 Jan 2027 01:45:53 +0200, Erik Inkinen wrote:
+> Register the vendor prefix for phones and tablets from Volla Systeme
+> GmbH.
 > 
-> Link: https://www.gigaset.com/pro/hq_en/imprint/
-
-https://www.gigaset.com
+> Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+> ---
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
