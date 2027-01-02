@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798855594;
-	b=ofrKCpbO+km2OI07fV4TM+8uwTQT87m86dhzTairY26MNdpWbFsuZYHJjZphmxgTa80i
-	 heGH307ZC8nWcR/a/6ydE8Q/WuI1i7ct2NKq7KzCqcbC21wgD2MsI3eUS9UkQfnmHnkWn
-	 ZTvt22pw8yDuvF9Irvt/wHBryjIRzO+zldS3NmQ+i0KEYYDPymoa7dve1SrL6QMJ3dR9v
-	 SjBlRA/Sfp5sTaNa/7BMLPOjJ48YPgKZVQsaXlon/MqZiT3LXYmuveSR7/eaRpKLQQ7gZ
-	 BuIVJ6aEmpYwUFdlpesBtmLN6n/npYD92ZqHOvBf73Wcve1o2lfQWa6eqDpvHHFnVzA==
+	t=1798855596;
+	b=z2LnZxVzc+bTUeUatb3VQUB5V7AQeVr7AWI/c68vI94qJQqzxlkvudjm8jns16m3WLD+
+	 ZE7mTXL+GNY+uFmOjtEQk7lyfdgEDPSA+vqFgQqrZFaaWJyw0YqzTLewmUxYYF/vwKamp
+	 aeIg4e1r+bxksvMFJyGgAlDv7qIW/mzllh6OOux/ULN9AwNfHZlR4BBMGY17hAVW8hBIL
+	 XJafPNn85DlH1nMPT7sNixW2RhdIosAXXtj26iv3E8fqZwPYrsIidoc2kLgw9gPVkOQme
+	 St6RbI7a0pPgLw+DxKS1oec1wErObGuxjMaomaMuoOwj14t5vQkzmaO1XwRRB2UFZ3g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798855594;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=GTT8VYrHUJc28bn9GzoQs0uhfN9YIhiKhYGsPCr0qp8=;
-	b=2H6aNywFGaldJw7sfSocREzpOdGL24ISSrlkrwbR/QX/mzcIXRlxO8U7RK44VazRB1wv
-	 3ifHNzu9XRofqa+q32jUQ9gKtAvCuisFiXO0+bY1ySUuBGImFChS6Y2zCKgYK8XHnzAYJ
-	 wK7vEUbqJPSlcwbZzXOM4htr9LmkQZwvRaeXE3akf3lWF9ORpxYJWnUbmSnELjbV+WTpq
-	 WDoBDEVjoGwZ6dUdeYjmlNuH6Q/nhiDw5JI2rOJEnFQS/IATWvHCOdQtRCsvhPVlJjyzm
-	 rTpEttBAKX7KOwR8TOME0BP+CUDzxLkXAfnE/95hbTzvowNn7hKbEVkaKSpMWLj0D9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798855596;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vOG6j75ACHWcxewqzSbQIYQ1/lR1GCLptgMGlOmfQzg=;
+	b=ZkugaJFW+gmrcje4vxA4Uup8hY3JgDvYYHLNLk/W7hNnzPtDkBwEI35DCPmKbKShtCGr
+	 lxITHqbMj5H2mctHeh5y02m7voZ17pMIotOkM5FiUrep/NP66YSms17DxVgWj/nPw4mQL
+	 krPaTmBtMPad2sLTVzkUTyFqYruF7SLfORWEJpL51a4wykt+6KOF01xmzk0LJjk45FXLB
+	 uGmPof1FeWvHLgBP3bwleTelhOIoKsMBj8BMLt3W0SIb7zlOk8c7+DTFNoZG08ZdmhS3z
+	 rWlW+V/2rR2awCm5dW2cI3oVSL4XMGEJ6pUR/0wBi4i0PaLHmvK+eN0EQXTg5RySamQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExRAiQvE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hBV/2/wt";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA8F7606A31F;
-	Sat,  2 Jan 2027 02:06:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640C7606A69C;
+	Sat,  2 Jan 2027 02:06:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExRAiQvE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBV/2/wt
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798855594;
-	b=NZtJ3vbSYtVleMoZjmA/L7qtoe0+30FQOU7BfETca+VP3YQgLbPrXX8mwiG++jjGdPln
-	 uioj1CuuwPcA1t9UiWnf2AMFOGvyZOAfPZ2mRxbiVqve8ELx9FnqAhWRtDlCxwRf1Mtju
-	 3M9HO8788YbT65mazCIhnOEL7zpJdRbuuyTpl+DbS0DXxtQ5MRuhKPAPbxx04zrPNE6l4
-	 IUFrYBv4L9Si2N+A1NYFnPKxRfc+C/zTD7S8D6IUCoFkrADdjR+ZsERibtPE3B1JgEDz6
-	 uX7ySiRR8pM8n11gdhky/q52zCwxcTDvVoGsSrhooxqTWXiaLFejgzcpRE2I9X/IoTA==
+	t=1798855596;
+	b=MCjUVdgsMSKSYVtqnxVuwwkK+/91NxYNtwOwuKYWgjSXqZcte/Pei5iivKOcjfj6G0iQ
+	 3ip9ztOgxEpnKWO8i1LiUzvWvb5n/c3MyMyH5JMOlfVeY98fmsf9I/lgKBOPutrYxs1to
+	 +Dmnfl8z+aOtAyj9z232U66UfFuxytWV6ClB7jEkJQtGZrtD012lFAwAtYiKal2xyX3lE
+	 dXDTBTCWr3GuT70ci2BX/s+ieOdkN7k4W5EdC0BvPF4ZxklI8L0V8PcOvGpX/VQtmP1Av
+	 b/hHyg8aDa68pM7U4LSBGSOfKbeEgAH7AJysRNHqinEnY70pghG8rtYdcOG2xpc2CQw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798855594;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=GTT8VYrHUJc28bn9GzoQs0uhfN9YIhiKhYGsPCr0qp8=;
-	b=BR1dlm7qhm8n6Lfr9sqwo/gXN53ZAUpuypyQEfGr7jLtuENwyZUIKItNZePgHo0xeYiK
-	 wakL46LCVmsaWhCKB+idfVaPHsVdet7OGp7Xy8vk2bnthfS1L9ZFpC0Ej8z+/caoxkQzJ
-	 WUMSdiU0XSXck7PH1CeP4S+d8jhqyl+lyxiDISJTRpO1N4xFQ63+pTBoWdx5bnwQxR/GA
-	 6R6+SKmt7NorBXJvKFCWD9q4VV0Y2yeqyrV8YrFp/lfLjeYEkt3F5wQBOUwZbes9QQRof
-	 B+z3bGp7owIzW4GWZvmjQOgloA/SGWaAmF3fgFI1MqZH0rSuGL7Vv+uE8AEcpsnNa0w==
+	c=relaxed/relaxed; t=1798855596;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vOG6j75ACHWcxewqzSbQIYQ1/lR1GCLptgMGlOmfQzg=;
+	b=jiBesMzISQjHrbadyytUDEioAurhUDI0S3XpKuFowGQJtcevUfd5PRGo/cNq4DV30RgG
+	 tPSECOBFMU2KDBpiAvr5hywouuIaAuO05/s0XPV+ycFKebKHoTrlBAYl+fQ8fs43p++k+
+	 EweEa789Pjr/bAXd+LPBt2Le3sFBx0QmhoXzD/FGBAjmkgPQceSWE8hNBR7yQF8sg/tCh
+	 gNPy4ag5LkyBdVXdsZHemS6AB2krEjyKcNG+xrx9C7adgu5D008Tqj228zkNHIqBJp7+L
+	 3/gBs1oADs5iYFmaArneU1f7Ax3zY49w6QIhX1dx6BWFEkptXjbMT6t4PPd6DfoBcLQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 157B31F000C4;
-	Sat,  2 Jan 2027 02:06:34 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A3DA01F000EB;
+	Sat,  2 Jan 2027 02:06:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798855594;
-	bh=GTT8VYrHUJc28bn9GzoQs0uhfN9YIhiKhYGsPCr0qp8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=ExRAiQvElwizr+8tEZ7oDGjYZn2oCgx+qGgCdkI26XXy57/oh99aurxU0buoJqyYH
-	 EbWuRAZ7qJz939a0Zw8fy1teQAvdkhy3X5oNb4blYTjthIClPnOFfuMb4Shk1z8q7U
-	 3qD0mKemFzeiBVIeCZH6sygIb0YZmj5esPQL9g3XNwmRnG+w+hbhx48+KrqMcVuZP0
-	 RlGOhe24EOiQFSd0k4li4bzUzP0OC9cH5ly5Ozf6JkZqJ8Ao20ewCeHB5Va2X3bYUl
-	 rohRAiVCTo7dZO7m7ZPF6QwbB3/bkXYDPefZ32e0sVuCH+Jn+h4FlhOJfOaGWtWk6R
-	 IKBTzYNO5LGxg==
+	s=k20260515; t=1798855596;
+	bh=vOG6j75ACHWcxewqzSbQIYQ1/lR1GCLptgMGlOmfQzg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hBV/2/wtpmzTYFOpfPd8bNu7YNt/0K6mXHEv29OAjW6dJal2MLF1ZIsu53hoRjE5z
+	 6K0K51y0ovjnFuzzgZD+G7FYht7Jj69Le3zJowT4zuzJCeX2LwwlxT74kmnY/5AlSO
+	 0cY6s6eArVmdfUn6xPQqFY6G25vko3y2OXnhfTzRvJhnqPt1RiATjqcVmgLbciIVCi
+	 eEPUFPd936xRn2ggZSSguSwqwK+WiCWDAsGZWk9EqKBlRV698NahX15wrgxJbliJLM
+	 TJ/Hel3prBn6KUnVReHoCvegQolYh70wxtY9E32KqdnKFYm5idTnYHk/Dt+QpFsIDD
+	 DBCGGoh/nljgQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 67799593DE;
-	Sat,  2 Jan 2027 02:06:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2BAD3593E9;
+	Sat,  2 Jan 2027 02:06:35 +0000 (UTC)
 From: Liu Yufei via B4 Relay <devnull+lyf98405.gmail.com@kernel.org>
-Subject: [PATCH 0/4] ARM: hisi: Add initial HiSilicon Hi3516CV610 SoC and
- CRG support
-Date: Sat, 02 Jan 2027 10:06:31 +0800
-Message-Id: <20270102-b4-hi3516cv610-soc-v1-0-266fddf12163@gmail.com>
+Date: Sat, 02 Jan 2027 10:06:35 +0800
+Subject: [PATCH 4/4] ARM: dts: hisilicon: Add Hi3516CV610 SoC and DEMB
+ board
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAKdbOGsC/yWMQQ7CIBBFr9LM2kmAWpp4FeMChlHGBTVMbUya3
- l3Q5fv57+2gXIUVLsMOlTdRWUoDexqAcigPRkmNwRk3G2scxjNmGSfrafPWoC6EY7Ihkp9Smj0
- 08VX5Lp9f9Hr7s77jk2ntpf6IQRljDYVyn9KqcBxfixbsW4wAAAA=
-X-Change-ID: 20270102-b4-hi3516cv610-soc-3d1abc65dd76
+Message-Id: <20270102-b4-hi3516cv610-soc-v1-4-266fddf12163@gmail.com>
+References: <20270102-b4-hi3516cv610-soc-v1-0-266fddf12163@gmail.com>
+In-Reply-To: <20270102-b4-hi3516cv610-soc-v1-0-266fddf12163@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Wei Xu <xuwei5@hisilicon.com>, 
  Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -99,83 +96,185 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  Liu Yufei <lyf98405@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798855591; l=3159;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798855591; l=4646;
  i=lyf98405@gmail.com; s=20261028; h=from:subject:message-id;
- bh=w/CvyHtlMibMSggZbNkspq9n9hXfUiIPMBwb46cpcdw=;
- b=GuwShIjPpq48AjHQtnUkHqNqTIWcnFtLSGrNqHbmaVpDKCnBjJQ/2IOkE7o/MIIpxUjTLGBv8
- HLpNvMrKWyPDazTwqQ5SmPPrOxMb5GG8Ugc8CxtZBjhLuYgk4O7H8VG
+ bh=rniM9PZHbMleNmpUw2+QgVt2AcH3eiMdB6KIuhddytw=;
+ b=YK8/bxXeygb4zS0t+DBMHZ+9vjZG5NKKZaMFDZGDHtIVCl5i3h6QaQqwkWivVSWKkbSCqPqby
+ ZI4fRRIHZn3CXELHyIDiP05wLd1yyjjpjn0tEBLud57wGbV3k7/K0U0
 X-Developer-Key: i=lyf98405@gmail.com; a=ed25519;
  pk=lc+pS6pGKgsSIrWd9Plh5gs4dnZRQT6qkyv+hvAy7hs=
 X-Endpoint-Received: by B4 Relay for lyf98405@gmail.com/20261028 with
  auth_id=1873
 X-Original-From: Liu Yufei <lyf98405@gmail.com>
 Reply-To: lyf98405@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This series adds initial minimal support for the HiSilicon Hi3516CV610
-SoC (dual-core ARMv7 Cortex-A7) and its DEMB evaluation board, together
-with the Clock and Reset Generator (CRG) bindings and driver:
+From: Liu Yufei <lyf98405@gmail.com>
 
-  1. Document the Hi3516CV610 SoC and DEMB board compatibles.
-  2. Add Devicetree binding schema and clock/reset ID header for the
-     Hi3516CV610 CRG.
-  3. Add the Hi3516CV610 CRG clock and reset controller driver.
-  4. Add minimal SoC (.dtsi) and DEMB board (.dts) Devicetree files
-     enabling CPU0, GIC, ARM architected timer, CRG, pinmux, and PL011
-     UART0 console.
+Add initial minimal Device Tree support for the HiSilicon Hi3516CV610
+SoC and DEMB evaluation board, including CPU0, GIC, ARM architected
+timer, CRG clock/reset controller, pinmux, and PL011 UART0 console.
 
-Only CPU0 is enabled in this initial series; SMP bring-up for CPU1
-requires dedicated smp_ops (since the SoC does not use PSCI) and will be
-added in a follow-up series.
+Only CPU0 is enabled initially; SMP bring-up for CPU1 requires dedicated
+smp_ops and will be added in a follow-up series.
 
-Patches 2 and 3 supersede the earlier standalone clock v2 series [1] and
-are now submitted together with the minimal SoC/board Devicetree as
-requested during the Hi3516CV610 I2C review, so that the SoC DTS and
-clock bindings/driver can be reviewed together and the clock binding
-header can be shared across trees via an immutable tag if needed.
+The vendor U-Boot does not program CNTFRQ (booting without an explicit
+frequency fails with "arch_timer: frequency not available"), so
+clock-frequency = <24000000> is required in the architected timer node.
 
-Changes to the clock patches since standalone clk v2 [1]:
-- dt-bindings: drop the osc24m fixed-clock provider node and redundant
-  soc wrapper from the example (Conor Dooley, sashiko-bot).
-- dt-bindings: order #clock-cells before clocks in properties, required,
-  and example for dt-check-style --mode=strict.
-- clk driver: no code changes since clk v2.
-
-Tested on a HiSilicon Hi3516CV610 DEMB board booting Linux 7.3 via
-vendor U-Boot FIT image + BusyBox initramfs:
-- Boots cleanly to PL011 UART0 console (ttyAMA0) on Generic DT machine.
-- Verified CRG clock tree in /sys/kernel/debug/clk/clk_summary,
-  pinctrl-single probe, GIC/arch_timer/UART interrupts.
-- Verified dt_binding_check, dtbs_check, and W=1 dtb build with zero
-  warnings.
-
-Public TRM (SoC User Guide, currently in Chinese):
-https://gitcode.com/HiSpark/Hi3516CV610/tree/main/docs/zh-CN/overall-architecture
-
-[1] https://lore.kernel.org/all/20261217-b4-hi3516cv610-clk-v2-0-f51053c3d8b1@gmail.com/
-
+Signed-off-by: Liu Yufei <lyf98405@gmail.com>
 ---
-Liu Yufei (4):
-      dt-bindings: arm: hisilicon: Document Hi3516CV610 SoC and DEMB board
-      dt-bindings: clock: hisilicon: Add Hi3516CV610 CRG
-      clk: hisilicon: Add Hi3516CV610 CRG driver
-      ARM: dts: hisilicon: Add Hi3516CV610 SoC and DEMB board
+ arch/arm/boot/dts/hisilicon/Makefile             |  1 +
+ arch/arm/boot/dts/hisilicon/hi3516cv610-demb.dts | 30 ++++++++
+ arch/arm/boot/dts/hisilicon/hi3516cv610.dtsi     | 90 ++++++++++++++++++++++++
+ 3 files changed, 121 insertions(+)
 
- .../bindings/arm/hisilicon/hisilicon.yaml          |   5 +
- .../clock/hisilicon,hi3516cv610-clock.yaml         |  54 +++
- arch/arm/boot/dts/hisilicon/Makefile               |   1 +
- arch/arm/boot/dts/hisilicon/hi3516cv610-demb.dts   |  30 ++
- arch/arm/boot/dts/hisilicon/hi3516cv610.dtsi       |  90 ++++
- drivers/clk/hisilicon/Kconfig                      |  12 +
- drivers/clk/hisilicon/Makefile                     |   1 +
- drivers/clk/hisilicon/clk-hi3516cv610.c            | 458 +++++++++++++++++++++
- include/dt-bindings/clock/hi3516cv610-clock.h      |  84 ++++
- 9 files changed, 735 insertions(+)
----
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
-change-id: 20270102-b4-hi3516cv610-soc-3d1abc65dd76
+diff --git a/arch/arm/boot/dts/hisilicon/Makefile b/arch/arm/boot/dts/hisilicon/Makefile
+index 5ce0512c0..a65290e32 100644
+--- a/arch/arm/boot/dts/hisilicon/Makefile
++++ b/arch/arm/boot/dts/hisilicon/Makefile
+@@ -6,6 +6,7 @@ dtb-$(CONFIG_ARCH_HIP01) += \
+ dtb-$(CONFIG_ARCH_HIP04) += \
+ 	hip04-d01.dtb
+ dtb-$(CONFIG_ARCH_HISI) += \
++	hi3516cv610-demb.dtb \
+ 	hi3519-demb.dtb
+ dtb-$(CONFIG_ARCH_HIX5HD2) += \
+ 	hisi-x5hd2-dkb.dtb
+diff --git a/arch/arm/boot/dts/hisilicon/hi3516cv610-demb.dts b/arch/arm/boot/dts/hisilicon/hi3516cv610-demb.dts
+new file mode 100644
+index 000000000..f1ce4ddf1
+--- /dev/null
++++ b/arch/arm/boot/dts/hisilicon/hi3516cv610-demb.dts
+@@ -0,0 +1,30 @@
++// SPDX-License-Identifier: (GPL-2.0-or-later OR MIT)
++/*
++ * Device Tree for HiSilicon Hi3516CV610 DEMB Board
++ */
++
++/dts-v1/;
++
++#include "hi3516cv610.dtsi"
++
++/ {
++	model = "HiSilicon Hi3516CV610 DEMB Board";
++	compatible = "hisilicon,hi3516cv610-demb", "hisilicon,hi3516cv610";
++
++	aliases {
++		serial0 = &uart0;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++
++	memory@40000000 {
++		device_type = "memory";
++		reg = <0x40000000 0x08000000>;
++	};
++};
++
++&uart0 {
++	status = "okay";
++};
+diff --git a/arch/arm/boot/dts/hisilicon/hi3516cv610.dtsi b/arch/arm/boot/dts/hisilicon/hi3516cv610.dtsi
+new file mode 100644
+index 000000000..54611d8cf
+--- /dev/null
++++ b/arch/arm/boot/dts/hisilicon/hi3516cv610.dtsi
+@@ -0,0 +1,90 @@
++// SPDX-License-Identifier: (GPL-2.0-or-later OR MIT)
++/*
++ * Device Tree Include for HiSilicon Hi3516CV610 SoC
++ */
++
++#include <dt-bindings/clock/hi3516cv610-clock.h>
++#include <dt-bindings/interrupt-controller/arm-gic.h>
++
++/ {
++	#address-cells = <1>;
++	#size-cells = <1>;
++	interrupt-parent = <&gic>;
++
++	osc24m: clock-24m {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <24000000>;
++	};
++
++	cpus {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		cpu@0 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a7";
++			reg = <0>;
++			clocks = <&crg HI3516CV610_CPU_MUX>;
++		};
++	};
++
++	soc {
++		compatible = "simple-bus";
++		#address-cells = <1>;
++		#size-cells = <1>;
++		ranges;
++
++		crg: clock-controller@11010000 {
++			compatible = "hisilicon,hi3516cv610-clock";
++			reg = <0x11010000 0x5000>;
++			#clock-cells = <1>;
++			clocks = <&osc24m>;
++			#reset-cells = <1>;
++		};
++
++		uart0: serial@11040000 {
++			compatible = "arm,pl011", "arm,primecell";
++			reg = <0x11040000 0x1000>;
++			clocks = <&crg HI3516CV610_UART0_CLK>,
++				 <&crg HI3516CV610_UART0_CLK>;
++			clock-names = "uartclk", "apb_pclk";
++			interrupts = <GIC_SPI 10 IRQ_TYPE_LEVEL_HIGH>;
++			pinctrl-0 = <&uart0_pins>;
++			pinctrl-names = "default";
++			status = "disabled";
++		};
++
++		pmx1: pinmux@11130000 {
++			compatible = "pinconf-single";
++			reg = <0x11130000 0x6c>;
++			#pinctrl-cells = <1>;
++			pinctrl-single,function-mask = <0x0000000f>;
++			pinctrl-single,register-width = <32>;
++
++			uart0_pins: uart0-pins {
++				pinctrl-single,pins =
++					<0x58 0x1>, /* UART0_RXD */
++					<0x5c 0x1>; /* UART0_TXD */
++			};
++		};
++
++		gic: interrupt-controller@12401000 {
++			compatible = "arm,cortex-a7-gic";
++			reg = <0x12401000 0x1000>,
++			      <0x12402000 0x2000>;
++			#interrupt-cells = <3>;
++			interrupt-controller;
++		};
++	};
++
++	timer {
++		compatible = "arm,armv7-timer";
++		always-on;
++		clock-frequency = <24000000>;
++		interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_LOW)>,
++			     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_LOW)>,
++			     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_LOW)>,
++			     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_LOW)>;
++	};
++};
 
-Best regards,
---  
-Liu Yufei <lyf98405@gmail.com>
+-- 
+2.53.0
 
 
