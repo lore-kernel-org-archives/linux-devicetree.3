@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.60
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798896719;
-	b=ytXMD7sHgOpd6art50TbaPLut8IEntTsJQwnJjlopaxdmoQsHobXK09EjhwzCb/r9Rb1
-	 FBKufb4BpdqkGqZNoV0KWHqAi8dj5jloK9qhl5+oVW22OW9DRUdThgOlzS0y8Jz1wMp9K
-	 T0cImiKCFoIPE0Bo1YZfEfiEIV2Fivamtrzluj4GCK8568WrXF3qwMZ7iBNdPYK87XIrZ
-	 M1lUnFEjPIncODhHyTFYZxoc+vMSmkmAV8yZDnz6WqlpeCEYjvhpCChpnyNP366JQmEey
-	 pQW/VgAQlOVPr7llNPn7Opf9Q9Lyz5pocR8y7pPJD8qaLeDTX4V+5D1eq+t2OcMqXcg==
+	t=1798897246;
+	b=dHNK5+MZVFLE3OuiRoyc11wKvw/MWm+CofP3cVFLu2Hb2rqg86MmG8bjYcBofH3Jpnsa
+	 0Alzhc0/Pg6Dmf/k36LBavdZYATLkviLsEe/4+qdznIpVYMmt/FuahLD4+PPcnjz/OjB+
+	 HobSA7Fhef9sqksBpE55u3FeYvehlX75QsN6y2HYOcmAgFpzWe5HT5IGyirekJkMuXboQ
+	 O/4nOb2Fr69LZT10fnQBVwQSU8KN2fRnX3nYMmjnNO42nGylBUtj4nwqIWZL1T6aSrfsE
+	 7an0A1L8ay9YZ5x2wTbrZ4dOC7kX4a8P0U8Rxg3G0qkkVp+GUiKwhEBVl53VA+OF3ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798896719;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer:From:To:Cc:
-	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
-	 Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=3AMLjmtyULdKKn4wEMf/f1LAAQR66NDNE4MTZ7alCgw=;
-	b=syjdzNARbXXxLVQ3y3oCLK4UyezCqWiAyHYqR4oDisRw9pZZKDk91Zr3CfjMZrM17E0G
-	 iuRke59TCtscbdJBWMMXqgstE8U7tepOExStYYIHVTN6jr2JYUZnR0Z+w6PbAJFlJUN3K
-	 XNRintPDWWamYS9QI39UoSkmzj4b8ZkqfmlXLO/x0TRuxlz4OXO1FJfzwyJI4B/FWlqhp
-	 QLPj83e9AeKAdMAmtaRWsd5lz/RvRb3HPClyxHKtErmWps0M25Fis3CsQoE5uUfCHWvto
-	 lyBay03sJg8yKhMBc2TbHd8DxLOV+1JYHu6a8LjEhqwY7BQXrC/wDhZtQsG9BXswvZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798897246;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=SL3k+yHaFEpJzQmABq43RFblcLttr95mLZ1OOETymoI=;
+	b=FPFXJ4T9PwkSv4s8fLQA53oxDiRBeDoA4yqR4y/IfPQITQAqgtD1PQPO+munMcQBehM4
+	 sMLLwsltIpAAhtqNgdVcLaxuuqepEzYFaA3ZQyyt32Nqn7AvD29WACsH1jHpyKdN4BTI/
+	 XrtuFvd4pkjZbzF34vUVmZbybdUbagisva6zzsUwFiaB7X75emfXuMsY105LLoAupcsNW
+	 7bDQANIkP2tbVtf/cnMiJ97fhJdtahRRRrhoMaIWch635gWlONlCcu5cH1duojmYtODmk
+	 JCIR5RGwEb9UF8uFeAvymZRLSzQ6eV1v/aNhl3Twhdi64++sGv/Y5ec89F6H3QQhaIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fqwqf.xyz;
-	spf=pass smtp.mailfrom=send.fqwqf.xyz;
-	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=FSd+Ucsi;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=WHcEnm9K;
-	arc=none smtp.remote-ip=23.251.234.60
-Received: from e234-60.smtp-out.ap-northeast-1.amazonses.com (e234-60.smtp-out.ap-northeast-1.amazonses.com [23.251.234.60])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PqllUdvs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B28A606A683;
-	Sat,  2 Jan 2027 13:31:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B28A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22EA4606A683;
+	Sat,  2 Jan 2027 13:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=FSd+Ucsi;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=WHcEnm9K
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=fqwqf.xyz; t=1798896718;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=tGc9b36/I8tC4ylzn6EtjQUOWonKrUMonuswWJnNxrs=;
-	b=FSd+Ucsi0mEkf2YGEfcmPWQ7EGar0byFkhFioPcAUkneCIaEzaAYjyTbwflFeXo3
-	dTCD2iMB5+eVQ600JEDmmHmffS+b0Gh/IKCoKa4EAHlaLVIcZcWXSd5og9ZNeKHanI+
-	ozjeiQ4G5KRTiEGX4OaFiXT2MSXPQ42b5ObhZlyM=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798896718;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=tGc9b36/I8tC4ylzn6EtjQUOWonKrUMonuswWJnNxrs=;
-	b=WHcEnm9KW6mh9MRNS9mzWL2RWXvoFGucS10d7MuLE1Blqw1tt/XWuPFat7b6WtSV
-	Iq5aZ1pCzy+c6llQ3IbKUlwH+iX5VE1Tv5mgtCh65JkCczJ7TfIxTyYVoXCqRsrFsbG
-	CTaJ4LIlhXzXI7KlABWtdgYeN9MSAnOEEax47s1s=
-X-Mailer: git-send-email 2.53.0
-From: Jizhou Tong <fqwqf@fqwqf.xyz>
-To: andersson@kernel.org, konradybcio@kernel.org
-Cc: abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, linux-arm-msm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3] arm64: dts: qcom: microsoft-romulus13: Enable the
- touchscreen
-Message-ID: <010601a2d6998fec-7e7b58c7-e635-4d8d-9e0f-3299cd072b6d-000000@ap-northeast-1.amazonses.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PqllUdvs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B788B1F000C4;
+	Sat,  2 Jan 2027 13:40:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798897246;
+	bh=SL3k+yHaFEpJzQmABq43RFblcLttr95mLZ1OOETymoI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PqllUdvs8xIR0I3ljO/+7dhLAWugLQmkJJfow7qUQomDmu+Ro886u24x+VC6Rw24u
+	 JIng5tmWFaSjJN4hZRV/IrUfq/BDa+CSRh9ccoT15P2Ox4xLiuDoOzJWYRiU1OM7nP
+	 YIXyiXcmNLg4RGJ07c2NZ7UnBLFfKpNkjzB0SRY8oyPNqPTywxYh4fa9tL655gpr2M
+	 2yBdxFJQmZaK8AcwX1KFEWkFjtW6u1puLMrzwEj4/4hmnbY0XGtq4rqobPF86LvfW6
+	 nQfV2HvEt2L78CoGUB9sPFsxjYheeHTztJL6uBu7iBz0PZK4oIB4Dp7+g2pX/pHhMH
+	 N023RG3Kla3hQ==
+Message-ID: <sashiko-outbox-295477@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/3] dt-bindings: display: panel: novatek,nt36532:
+ Add Xiaomi Pad 6 panel
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Illia Novikov" <illania22@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20270102133037.6712-2-illania22@gmail.com>
+References: <20270102133037.6712-1-illania22@gmail.com>
+ <20270102133037.6712-2-illania22@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 2 Jan 2027 13:31:57 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,98 +61,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
-X-SES-Outgoing: 2027.01.02-23.251.234.60
+Date: Sat, 02 Jan 2027 13:40:45 +0000
 
-The 13.8-inch Surface Laptop 7 has a HID-over-I2C touchscreen at
-address 0x34 on QUP1 SE0. Its HID descriptor is at register 0 and
-its active-low interrupt is wired to GPIO38.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: nt36532: contradictory dvdd analogue rails and
+  topology names
+--
 
-Enable I2C8 at 400 kHz and =
-configure the interrupt pin with a pull-up
-so the I2C HID driver can =
-enumerate the touchscreen.
-Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
----
-Changes since v2:
-- Rebase and drop the cover letter. No change to the DTS =
-diff.
-  I could not find the node in Qualcomm for-next or linux-next.
+commit e4193b9c3b792cea497073d51798238648893a0e
+Author: Illia Novikov <illania22@gmail.com>
 
-Changes since v1:
-- Drop the reset-gpios binding change and GPIO31 reset =
-description.
-- Configure the GPIO38 interrupt pin with a pull-up.
+dt-bindings: display: panel: novatek,nt36532: Add Xiaomi Pad 6 panel
 
-v2: https://lore.kernel.org/all/010601a0f11b66f4-60579998-13bc-4174-93cc-c5=
-338145611e-000000@ap-northeast-1.amazonses.com/
-v1: https://lore.kernel.=
-org/all/010601a07a6500d7-57284739-a505-4dc0-b12e-f92177607374-000000@ap-nor=
-theast-1.amazonses.com/
+This commit adds the xiaomi,pipa-nt36532 compatible to the Novatek
+NT36532 panel binding and defines dvddbuck-supply and dvddldo-supply as
+required supplies for it.
 
-Touch and multitouch work on my 13.8-inch X Plus =
-machine with this
-wiring in a local tree. The device enumerates as =
-1FD2:3001. I compared
-the touchscreen wiring in both Romulus13 DTBs with =
-the live tree. Both
-Romulus15 DTBs were byte-identical to the unpatched =
-build.
+> diff --git a/Documentation/devicetree/bindings/display/panel/novatek,nt36=
+532.yaml b/Documentation/devicetree/bindings/display/panel/novatek,nt36532.=
+yaml
+> index c1ab793dd718d..4e56707e275a9 100644
+> --- a/Documentation/devicetree/bindings/display/panel/novatek,nt36532.yaml
+> +++ b/Documentation/devicetree/bindings/display/panel/novatek,nt36532.yaml
 
-With an arm64 configuration enabling ARCH_QCOM:
-  make -j1 ARCH=3Darm64 W=3D1 CHECK_DTBS=3Dy \
-    DT_SCHEMA_FILES=3D'input=
-/hid-over-i2c.yaml:pinctrl/qcom,x1e80100-tlmm.yaml' \
-    qcom/x1e80100-microsoft-romulus13.dtb \
-    qcom/x1e80100-microsoft-rom=
-ulus13-el2.dtb
+[ ... ]
 
-I used OpenAI Codex to rebase the patch, draft the message =
-and run
-the build and DT checks.
+> @@ -32,6 +42,12 @@ properties:
+>    vddio-supply:
+>      description: regulator that supplies the I/O voltage
+>=20
+> +  dvddbuck-supply:
+> +    description: regulator that supplies the 1.3V analogue buck rail
+> +
+> +  dvddldo-supply:
+> +    description: regulator that supplies the 1.3V analogue LDO rail
 
- .../dts/qcom/x1e80100-microsoft-romulus1=
-3.dts | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
+[Severity: Low]
+Are the dvddbuck-supply and dvddldo-supply names and analogue
+descriptions consistent with the hardware rails?
 
-diff --git a/arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus13.dts =
-b/arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus13.dts
-index eb7580dd9684692067f1e8000ca32930478c1178..39a5b3e1e02bca71e10118bf811=
-499f09292ac4f 100644
---- a/arch/arm64/boot/dts/qcom/x1e80100-microsoft-romu=
-lus13.dts
-+++ b/arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus13.dts
-@@ -11,3 +11,29 @@
- 	model =3D "Microsoft Surface Laptop 7 (13.8 inch)";
- 	compatible =3D "microsoft,romulus13", "qcom,x1e80100";
- };
-+
-+&i2c8 {
-+	clock-frequency =3D <400000>;
-+
-+	status =3D "okay";
-+
-+	touchscreen@34 {
-+		compatible =3D "hid-over-i2c";
-+		reg =3D <0x34>;
-+		hid-descr-addr =3D <0x0000>;
-+
-+		interrupt-parent =3D <&tlmm>;
-+		interrupts =3D <38 IRQ_TYPE_LEVEL_LOW>;
-+
-+		pinctrl-0 =3D =
-<&touchscreen_int_default>;
-+		pinctrl-names =3D "default";
-+	};
-+};
-+
-+&tlmm {
-+	touchscreen_int_default: touchscreen-int-default-state {
-+		pins =3D "gpio38";
-+		function =3D "gpio";
-+		bias-pull-up;
-+	};
-+};
+In sibling Novatek bindings (novatek,nt35950.yaml and
+novatek,nt37705.yaml), dvdd-supply denotes a digital voltage rail, while
+analog rails use names like avdd-supply or vci-supply.  Describing these
+dvdd-prefixed 1.3V rails as analogue contradicts that convention.
 
-base-commit: 98540d5e5c12be07ea1ea735db8e9f76a9eb5b51
+Encoding board regulator topology (buck and ldo) into supply names also
+locks board details into permanent devicetree ABI.  Unless the panel
+connector literally names those pins, supply names should reflect the
+panel pin names with accurate electrical domain descriptions.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102133037.6712=
+-1-illania22@gmail.com?part=3D1
