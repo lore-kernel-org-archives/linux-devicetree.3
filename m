@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798880305;
-	b=WxGW+aV8WSIPBtbLTIzNSDxBmFTcFvl/J7mHYrLw9aanhd6ZEqooVTmXpjL/jAj57Az3
-	 6YMg82uDKOjSClWvkl+O9lGxQnGV3vmKdCL8ZbF5nu5sZawDRLCHSFD+9dOB/DqP3WhJR
-	 F9ke+WGeWqb4fSbNtHjW2q5eCIWGwG9wALQhIq42o3BvOd4DPZu22gaBRq+dV9reFdeQi
-	 FCpYJXgV254KyJp6dwmpZMTYE52wvoHkRNp5LY9cHtB3Z1yEG7IsdCLCZhXRtmGsBl5Fu
-	 eHV6ujLtGw6s4My7ULC/J1m6syfuFQujLxxTp0fc2DenTZVRYzZ2V+lajlQan0fv9kg==
+	t=1798880431;
+	b=X4DrjxvgyQKHpufYO0C4M5THYJRe37OxD4vXyDzoCP49kbQNulPEJKVOOjRsgGhPZMmE
+	 3XpapEaXM78l3Ad/PFPlqzWq2agyCO4sUxwxOlFJRwq9Yfy36Ryyowb9/xCMeA+Z0y6Kp
+	 YtAc4Wx2ysquAaMF4YA46gJQkCUXbTWR2ifbYWdbg9Y5fY7prv6F+FFIUq/B/PIOUVrWC
+	 q/+PSbw/r5BmCHhpXfLsWa+3F5kesZdccQSrRzFncVUmFyRHCco4p/PCQYhm2fucMavTQ
+	 q3MtAK02JbwDWjlQdDxwz6LL/tWdV4YILJfaySW/ZHKjpq1g23BZVFyRX9vxteiR0cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798880305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798880431;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wEPnRVu0SkPDXcdvmuP6Rgi/nn7AXHHMz6rT/2i1ai0=;
-	b=yqA9wb+vPhkTBrpVssbXSM2QQTBRKU13YQwRb3vaTYCqIlKkiFW/RKjXpmjrH6NIUwkx
-	 O9vn7QMk7NcCv2KuIhyxSpB2DdfG+F3P06znp8V/o0XKtLmeiqjNjd7oZHgUWw2fc8gcH
-	 /1WE6fd46fhchLl0nCUfm2mE0sTQ40AzNpQH4tH52RJwYnUi4jGwSuHU0YG+eoQHqO17g
-	 mtV5EZeV52dW7r0lfkvDFFngNuUYCwrlhVUiCOZWmOzAQ9957zwvvc6Z26ck9dSf14iaH
-	 TsES6w1v/N6FJb6cN9UYobSWhViCb19YQTybit9gfIJNKD3HVNc9NERoQ5Xt1xpCwEw==
+	bh=Uvet4GcYfMGsxYXUjU52ufMg9D7pmzCdMfP8cW/b2Bg=;
+	b=n4+To70eaJbuCZqq7reYNARsRfgN6hCO8/3KqNjCqwUGrrCWen3K8eJmyhPt2iPoVklh
+	 vEAk3RhJbDqeU1iDueMiZgGVplM5IYZjx4kIQokWCovrvi93KQtTMZa8hlKLUHHwAbrah
+	 77ckTZ86nRnk2mFhFbjH7ABhUVLAPNuX/1F0BEh2WO+ycmH53ek2/+V6r3ObjM2pxXH5q
+	 exTEkKUxn4+auxV7Vnv5SEG58omDNubYhwMqRu7IfsY6IWC8rLLl7HFqpcMP2d0yYJ+uq
+	 +K4H+j21MnLLEwYXy+BJcK4+pXZP370CxUwVJFCnks0EkGm2oFbGO9eQPbvU5P7fo9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7L2y7Uh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOemDD0A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B91606A31F;
-	Sat,  2 Jan 2027 08:58:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D00606A684;
+	Sat,  2 Jan 2027 09:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7L2y7Uh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C5011F000C4;
-	Sat,  2 Jan 2027 08:58:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOemDD0A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 306151F000C4;
+	Sat,  2 Jan 2027 09:00:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798880304;
-	bh=wEPnRVu0SkPDXcdvmuP6Rgi/nn7AXHHMz6rT/2i1ai0=;
+	s=k20260515; t=1798880431;
+	bh=Uvet4GcYfMGsxYXUjU52ufMg9D7pmzCdMfP8cW/b2Bg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Y7L2y7Uhryr4EJvHtYax1YhPrt3bckKsS50o5mG32Em7QKqyMhVPszG/zGkGKhZSQ
-	 8U7c33aUqIyQFEBSGEX22R5sVyn7kzDPBQRP+fNe7auMxyFmUBdY+bU/56dxM/IGPF
-	 taYVD3R/W1n4mAjhObjEBnshncj/PHVt6nG/kxdYTLbQF+SMx2AYQDZnIcGdIyv0I6
-	 S+Qw8ik/Ud+CF+T+0Gxdf/kHrU3bHNIb61loMC+9Zw4yxP0+6E5nuuJTFL44bvhnx7
-	 llJkONtdZjzy2JMP/8q3EONjOsq8ztx6PO14L9hsYATuPaHaXDI+eUAV4p1H6VucWV
-	 l7qP9hy24j0nQ==
-Date: Sat, 2 Jan 2027 09:58:21 +0100
+	b=ZOemDD0AL3+V9i0pjnAP87c2QfYrsWVtRf26fOuqnvOK9zxWEHYIIZLllMBii9Mcv
+	 bp/dPrD9+z66aIHV2rO6Lu1Nr5BMyxoI5e3TOMNwjg8ClvIVwoaQHY3ypIpiVdlXIg
+	 dHVO8g5nFPqjSxAkOjToOg1wV7lN0USxV79WRA0ZBGrDMJhOkXkjYw2gmKOGoua5lt
+	 xECruKn7l1fH/nujLQkBtw6SBMqPIKQXjzYPTjFTHXdrBBI/WMBb0z1MOPqeHGDvE/
+	 +dbsgwT/hhtNNJh9j/HwULtCwWYiMuCctLABfZt+Nqyr8D49mOQXaIU8WTuFTOYTOU
+	 pDVujTXoV0qqA==
+Date: Sat, 2 Jan 2027 10:00:26 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Harpreet Saini <sainiharpreet29@yahoo.com>
-Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-input@vger.kernel.org
-Subject: Re: [PATCH v9 1/2] dt-bindings: input: Add PixArt PAJ7620 gesture
- sensor
-Message-ID: <20270102-handsome-parakeet-of-enhancement-620a1c@quoll>
-References: <20270101-paj7620-v9-0-9fa842085045@yahoo.com>
- <20270101-paj7620-v9-1-9fa842085045@yahoo.com>
+To: Monish Chunara <monish.chunara@oss.qualcomm.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-mmc@vger.kernel.org, devicetree@vger.kernel.org, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Sachin Gupta <quic_sachgupt@quicinc.com>, 
+	Ram Prakash Gupta <quic_rampraka@quicinc.com>
+Subject: Re: [PATCH v8 1/4] dt-bindings: mmc: Add dll-presets values for
+ HS400 and HS200 modes
+Message-ID: <20270102-sassy-vengeful-cicada-cc6c37@quoll>
+References: <20261231-sdhci_dll_presets-v8-0-e74ed06bbc97@oss.qualcomm.com>
+ <20261231-sdhci_dll_presets-v8-1-e74ed06bbc97@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,29 +65,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20270101-paj7620-v9-1-9fa842085045@yahoo.com>
+In-Reply-To: <20261231-sdhci_dll_presets-v8-1-e74ed06bbc97@oss.qualcomm.com>
 
+On Thu, Dec 31, 2026 at 06:05:08PM +0530, Monish Chunara wrote:
+> Document the 'dll-presets' property for MMC device tree bindings.
+> The 'dll-presets' property defines the DLL configurations for HS400
+> and HS200 modes.
+> 
+> QC SoCs can have 0 to 4 SDHCI instances, and each one may need
 
-On Fri, 01 Jan 2027 01:58:36 -0500, Harpreet Saini wrote:
-> Add Device Tree bindings for Pixart PAJ7620 gesture sensor.
-> The sensor supports 9 hand gestures via I2C interface.
-> 
-> The GPIO controller properties are included to describe the
-> hardware's ability to repurpose SPI pins as GPIOs when the
-> sensor is used in I2C mode.
-> 
-> Signed-off-by: Harpreet Saini <sainiharpreet29@yahoo.com>
-> ---
->  .../devicetree/bindings/input/pixart,paj7620.yaml  | 91 ++++++++++++++++++++++
->  .../devicetree/bindings/vendor-prefixes.yaml       |  2 +
->  2 files changed, 93 insertions(+)
-> 
+Qualcomm?
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> different tuning.
+
+As v7 has shown, not really true.
+
+Sorry, but review from v7 stays - I see no need for this property. I
+gave you already easy way to prove that is needed, so you had plenty of
+time to do that. No point in sending the same, you will just get
+annoyed:
+
+NAK
 
 Best regards,
 Krzysztof
-
-
-
 
