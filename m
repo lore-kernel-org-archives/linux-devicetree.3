@@ -1,87 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798895851;
-	b=LDJ+K5zU+bDYuGYuVZKt099bC1BYpIZpjoj25DibcxuLHC30s0cwNQRI5UAzPP5XU+Me
-	 c3q9uOYe0SsbDoIRRNZyVCXV3roUCkcCMmSpR6LwAqyE+r1kT7u6MOQxSakrsBEHXPzSX
-	 B706iGQKhYya4M2An+fbdhWNOTwkOCUKBD5aWGlbrdBdKMzFyPXkliYIZYFQHKS54A1mm
-	 LWpk8/AMqco/WZ5eWAIVRYpwaHkTaXM/u8rTgszrCqXYD/SDttcpxqRIDaRU+JdqYc/7O
-	 7w7BJZjkf7dZkYorAU3nFcWRtxVa15AI5DXicU8Hjxx+nqz9yC89LM+w4ws5APgG1Ag==
+	t=1798895885;
+	b=cmpf8iWHc0Ch5s4KBYu6011hvWxrR8mm2svkNh41UXR0erpE0ObKaNw2Z/meQr6dFm1r
+	 wshiZ6EvfYabEwlbJ74w0uqfzYcwPXhMdAByCefsMH/jz6BU952yEj4l9XY3/jp3sVj8T
+	 R7vkFSpmpAPMJeTKQZGDkMOdELnuZNamKDZUFv1aS9x0j96jHAuzK025qaKJwkmcUpat9
+	 zmY0lQK7T5l2UC4OUBezKrMqrVSCkwImSoqlvUnC4+FGdpdR9C1vzBba8Ilz1oPv+oD57
+	 vpVxxQUAbf4UFRzCpZM5DX7N5pLFc1OedhSbYW+4ILWmp5XbL8yINWTMW5jLo20exFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798895851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798895885;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=QyZ5+kNAqKWc/um0r7cDepgATWOqfPHJs9u+zg3TST8=;
-	b=20KP1ViVA2n5j77aS6Qa0aI0gZQLbl7foipjwsiE79wHyg+uvyQUGJLuriydQA3CGzcg
-	 ImTcoVAsHJENa9+3JiothV3t8e1lwz3UdUb4oM+OBYnyhMRvWdzWDUvvoszIPLfmfFCl2
-	 9brFV94YJlziODvaFC/YNPay24ai4p4eeDu1A9AABzbbyP9r5CogEW4OkcKKRk+VJLLyu
-	 pucgbd5oFpw+6HpMrA4zdBejaSGMipL+Dvz9BOhAG1FUVQ/lyW6bx4JHrBmbORoF+6kGd
-	 F1QMj0c0zcWl4OzURoTkCrK6iD9gXvqVulLmdFHVkNa7AufWuz0t4H5E69zKOjrw1sw==
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wjHYrWl7pXfPCGUUTH3rZ4UczlY7VNh91q4KTZrD+Sk=;
+	b=QgEIMHmz5+FljbtO64E9pXZ+HLj1E1jVKMMTvVglr46pQExWu7L812CqA5t7WogBEsUa
+	 Cdt7dUNCVTnOxD307qbrFEH+CgswyavZy8/4qp7rUFm95RJGULCMsy2wM0BoOG7j3Dqmz
+	 niILQ19QQDOP8regPftKD34bWKq+h3onyWdqqE9rxJ7A74AkX5lf/uq/EhmI23SgErVlY
+	 jBumZOu++HoU60BdYcij30Jv+WjXdRYKccUXhcZ21RVeAz3tfppSffLtCtDR2sBs5MFmk
+	 /LPpyzf578dr6cSHIkLHoxEo9jPyoRVo2WH8qgDMZsxua/iMbpkP7kMj8DOwEHtjg4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nJ9cKY0E;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uUonPcfr;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868F9606A683
-	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 13:17:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 868F9606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F314606A31F
+	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 13:18:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F314606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nJ9cKY0E
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c56ac34384bso156344166b.0
-        for <devicetree@vger.kernel.org>; Sat, 02 Jan 2027 05:17:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uUonPcfr
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1a3c08d6928so11240268c88.0
+        for <devicetree@vger.kernel.org>; Sat, 02 Jan 2027 05:18:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798895850; x=1799500650; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QyZ5+kNAqKWc/um0r7cDepgATWOqfPHJs9u+zg3TST8=;
-        b=nJ9cKY0EIP3XpjFGuX3Kf2RJYdlbmeikjyjUcsN4fCsLYxL7x/Ydqzz+gz3EPO3fHV
-         p1wz7DisomWTh4FehsFHNDbmP/P5pLabo0cTq21uyZKzrjYrWyY2g16qW9R+oUg+QEix
-         1qtsf6FKxNPEwiEfi1PQFrNX31iMA0wFtb4pWFkYrdvJAKtGAqwTyVvEoD8CYDg/SyNw
-         rWF/dmsaTwCFTahBQ8lqaU9Mul1iFfXntSYeShp1ZV3wo/2WaMrGIXagSMLojtcWeEU3
-         cdIpghbu/KcfMPFkggPjnSuubI584XMdTuEv7GNBWSHq4UUQAbrowlU1r939zxXTjlzR
-         idJw==
+        d=gmail.com; s=20260707; t=1798895885; x=1799500685; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wjHYrWl7pXfPCGUUTH3rZ4UczlY7VNh91q4KTZrD+Sk=;
+        b=uUonPcfrTYePiV7GU8IsmZ0Kb15pU9Yx9Ib2bu8GsllZ3fMS74MjvDYFWAJ4qia6s6
+         RFK1FPFH5np0+raAz5xukj2D4Hu6QQwXMU6spEoIhl48Ue4nTBaCtQ1OEQS86ziJsTZQ
+         JgWURFOW8Uzwrd7kf3fMLr28v1GUw2or1NU8eZkBNEU0GSVwCTo58HG5TP3badG2BjJG
+         0m3bri7AG/H1vW6UqTHEIsGQJX8JCwHSzDRNOHpyasDhHrSHs3AwJLdSvnfy4vrbVgQ8
+         ROhmmQ5sGong5VIKkDKK8s2t0jP/0g3CJJC1jna9J+mQfwbbNgolvGk4BTfuDYjlBcxJ
+         g7iQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798895850; x=1799500650;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798895885; x=1799500685;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QyZ5+kNAqKWc/um0r7cDepgATWOqfPHJs9u+zg3TST8=;
-        b=YlwWYUhTs8bC3NOgvaxnYJSdPUX70yj6QG/bLXl0A0/E2lHyInoVs33t/tFr73oskX
-         Cl9KqhtnaUrx1aO6A+T4kigRvQayDNGLK+x34nW/cXyulrq2SXFa7UH9bz6nEcUApVFz
-         SbaYUUCEbCyd1J/T94tswFe8VbeWW1UQAmYy0r+97ENDOW9nIenkTZhZoDDucGAOhVGe
-         OEQRhqrsQ0WJkavCOSR/ogpuF5wNhcTAHBruYxv5Z1Fz335ZCAtn9AyI1NQJBZp8M0iV
-         dLZi45Za34a02rxMm88XYSCkwnBkovVSpWVkyTcRQim8pd+f1vGTnpcphudsA8pvZykL
-         v5tg==
-X-Forwarded-Encrypted: i=1; AL+hErFfv5UyW0FPZQyqg5m3+PRC4VUgb19jiNYkaaOf03FIvr+TLPC1KV7ZzXuBOUL4OOlr5AGOhbIARQbj@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwJnS8wsgtgp5o7ZTBNcA2XIrNC8es5d3evwcwHC/RyrQBUlGg
-	QYQyPNptVwme/fBKiIBAaoUj2nR2M0vXQawvTrtcfBlXgvV91+a1DkLW
-X-Gm-Gg: AZFdTZc7PNILD2cEzuhFFpCBv0YPhBNwPRa2jwxs/ySWsbhlSsvd5/D+9mvI7QkEGik
-	S/yQ2oVlS6Hhn8i+yBQqkIw3AKe0ijR+j+Rm3lo0ZlmNfU7+lo+ZQBWFoigc9kkVZEDNyrnTIZL
-	KqmTkoBjsCyLwDGl0VNS6D8H2VIYJOkBxE3o3RaKlE45qihA6OPgm+vzyp11/z5/eD7jY+f0+om
-	LYXz+iW8J774qrHKFv00GkiC2OHeX7A+tJTXkHjK2zZ9eb+GqDM8oR1PZsk0dMu0DSX5pVC3bNk
-	k9SvzaEns94pF9vwPvg5XnOPweZCH4+PCnYizcpO8IlKdmkagsXnqpcOKtNwFZjsVOL/lj5ESEE
-	F6V/IyZyeWS4FEaWwbaui+XU6+eSOSSM58dv1UqxiVMMWiL7emoIGbjCRUUaZXw38ts2EHWIjlC
-	2Y5P3Ly7hJXmDOpF8MW+zflWSlAIjzDnT9K9O15l1zZ+QkoQsSIVqAMWRQLo7lFx2q01UvAyiDr
-	KgcLWMEVGBEY5mzBMWFaUWho7h3qYq4kwgmuIMFMgNFQxVWQ15BSUToZ1hHYqaK7VW931ey8N/b
-	7+RG1wnBeR1MljxkP+lCQ9z1EdFvH4qehoLNM7gQzg780GaV8gPIZhRlEgoqHdNBJcRNeOrmD6s
-	=
-X-Received: by 2002:a17:907:3f28:b0:c59:6a25:f94 with SMTP id a640c23a62f3a-c59ea7f8814mr2102807966b.13.1798895849630;
-        Sat, 02 Jan 2027 05:17:29 -0800 (PST)
-Received: from [192.168.0.68] ([79.133.247.80])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ebeasm1263560566b.78.2027.01.02.05.17.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 02 Jan 2027 05:17:29 -0800 (PST)
-Message-ID: <7e2f62b6-108a-4c10-afba-d6f97ce47b5d@gmail.com>
-Date: Sat, 2 Jan 2027 15:17:28 +0200
+        bh=wjHYrWl7pXfPCGUUTH3rZ4UczlY7VNh91q4KTZrD+Sk=;
+        b=ZXXAuBppuLcct68E4ya0KXG4SW4CRSWME9fmDS946EoacWsauC7zHCQdBLDsp76ZGW
+         0g5moGn6d+tjvMJx8278PWZJQ3/cALOAhga3lpztH2+kHEfz+iIoxdqSM5mLemVObymf
+         MwP1MNZhoWBS7Ac0WSP4Ej+YPayZU1QQm8oH9nGYm8dDtTxQEJO+IsviA7XRwwoiKTNd
+         UOQp1WtLkKXrf0lHAwhSdaBfG26Bp3incA0rHMcDkRX9F3Gv8szMhannUEhReoy2mOWh
+         PUl0YvFQ/10UT8r9dT/n/cQdZ3oaG4ZVTH4nDHtp/57cCWPdgakVR5YQm8j2lObsMhEQ
+         QvQQ==
+X-Forwarded-Encrypted: i=1; AL+hErH+GTE1hkV2yZ0/fdlHzp8Mz/ff/gWkVN6QJnWJvkTueBPY6oVbz4lZZX08FspDNVwfG5kBtqToMYsP@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjm1htxFSF+mA/eXfNLnMmgrsaPBptBHlhn303EINLSAUTqiGU
+	Oc5Hl5hIWooE04q/n/euglBvLKm/Lj9D7si9nHVj5IoeV7SdH6Thv7+M
+X-Gm-Gg: AZFdTZejq1fH96zfVKiplYiI5MGVAMNKFLfspo7Nlcl2tsUl70CdP/6Bf4BfUI0rHon
+	fQCOJv6S5GtoNDoBm3Ea2tB88TwiHemKc5i+vvfOaslEQ3Q+9PpVairrltcPA0AXKHkcU2ASNmC
+	aUCKyVlY1Vg+a/nD3BUk9xctrV4B3q8+5daF1yrnONtMD7k4wsS5gqh5D+TGYm3eQkbLzReqU+s
+	2ywLLGB76lZjr007y3aOPJFDOQ2zRahtm3CUiuVSI4eSJcJvvhfvgyD3Bdmee33AyG5ShQjWTyx
+	zjvI7kDbAtKea5nlqQOfkGlVG67Cj6xVVTx/t3mbpvkxAu2eiBGgv6T/GfSVazj45UOmy+frl2i
+	mfSA4U9gWO4CsfEybUXDJp48SdjTthGq3l5e6q3NcPvBRbAynmVYSB0eMV/6On+G0LFTEUEbM2J
+	ai2INsuOKzxFzk0rC1GWrVD7vPN8U96tfLVW6v5i+waOOvqZV9VbuHecIpePYv1DjcQyqVtzatN
+	XSodUHreGQ6Foa87xULifMGnUlFPnUcVhOh0WiFFw7AkuE4gQ4jAPPSQ0dsWgtQhyttrAwnGKpb
+	r9HF0Za1xCOM64S7XrX/nVoMRUATelbNcMQaa3CKX6lJkj09N5WhUG8eX+Pw2xhPNzIVc99i/PN
+	NaQyYG9aqa7wlpeG0
+X-Received: by 2002:a05:7022:785:b0:1ba:a4:a0a8 with SMTP id a92af1059eb24-1c9b7bc7f14mr59808221c88.27.1798895884462;
+        Sat, 02 Jan 2027 05:18:04 -0800 (PST)
+Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm139453099c88.8.2027.01.02.05.18.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 05:18:04 -0800 (PST)
+From: Utsav Balar <utsavbalar1231@gmail.com>
+To: Sebastian Reichel <sre@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Vincent Cloutier <vincent.cloutier@icloud.com>,
+	Yaohan Li <shunsheng1218@gmail.com>,
+	Wentao Liang <vulab@iscas.ac.cn>,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] power: supply: bq25890: add the Silergy SY6975
+Date: Sat,  2 Jan 2027 18:47:55 +0530
+Message-ID: <20270102131748.ced79cbb9093a02e@lapis-mainline>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,49 +101,37 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Erikas Bitovtas <erikas99876@gmail.com>
-Subject: Re: [PATCH] arm64: dts: qcom: sm7125-samsung-a52q: Reserve hypervisor
- memory
-To: =?UTF-8?Q?Miroslav_Mr=C3=A1z?= <mraz.miro@seznam.cz>
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org
-References: <20261231014816.267301-1-mraz.miro@seznam.cz>
- <91ab3261-d3f7-47c5-ad64-fba09b3e0348@gmail.com>
- <179879076334.1342122.7894853709323411489@seznam.cz>
-Content-Language: en-US
-In-Reply-To: <179879076334.1342122.7894853709323411489@seznam.cz>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+
+The SY6975 is a single-cell charger with the register map of the BQ25890.
+It reports part number 1, so the driver refuses to probe it.
+
+The SY6970 seems to report 1 as well (ESPHome's driver for it checks for
+that), so REG14 does not tell the two apart. I only have the SY6975, and
+an SY6970 would show up as SY6975 with this. If you would rather have ID 1
+accepted only with the silergy,sy6975 compatible, I can change that.
+
+I tested on a PamirAI Lapis One (RK3576) with next-20261229. Without these
+patches the probe fails with "Unknown chip ID 1". With them it succeeds,
+and the status, the charge and input limits and the ADC values of the
+driver match the registers of the chip. The battery voltage is within 6 mV
+of what the fuel gauge next to it measures. The input current limit can be
+set, and the input can be turned off and on with the HiZ bit.
+
+D+ and D- of the charger are not connected on this board, so the input type
+detection is not tested. Boost mode is not tested either, the OTG pin is
+not connected.
+
+Utsav Balar (2):
+  dt-bindings: power: supply: bq25890: Add Silergy SY6975
+  power: supply: bq25890: Add support for Silergy SY6975
+
+ .../devicetree/bindings/power/supply/bq25890.yaml     |  1 +
+ drivers/power/supply/bq25890_charger.c                | 11 ++++++++++-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
 
->> Could you move this to sm7125-samsung-common.dtsi instead, and then
->> reserve more memory (0x2000000)? That should fix it on A72.
-> 
-> Yes, I will move it in v2.
-> 
-> About the size: where does 0x2000000 come from? The comment in Samsung's
-> atoll-sec-common.dtsi, which both phones use, gives 0xb0200000 to
-> 0xb1800000. 
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+-- 
+2.98.0
 
-https://github.com/LineageOS/android_kernel_samsung_sm7125/blob/27e3ac7947d5b00296ae49abcb96ca5238690ad8/arch/arm64/boot/dts/samsung/atoll-sec-common.dtsi#L73
-Samsung maps 0x200000 in its kernel. I guess they did it to keep the
-memory mapped continuously? If I try to reserve either 0x160000 or
-0x200000 and launch Waydroid, it still crashes. Probably needs more
-memory reserved.
-This will probably be easier if you just cherry-pick the patch I sent
-and slap your SoB on it. With it applied I get no crashes.
-
-> 
->> Also, since you're fixing a bug, you should Cc: stable@vger.kernel.org.
-> 
-> The A52 and A72 files are not in v7.4, they are new in the current merge
-> window. So no stable kernel has the bug yet, and I think Fixes: is enough.
-> 
-
-Fair enough, apologies for confusion.
-
-Erikas
