@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798884936;
-	b=yjHTQ0IsPKV2uY4TPfYCGH1swULl0HpEdS+vC9okejK1oH9mU07s3+6uHTaWFCYUzeWN
-	 Q9WfP7GAPrgji71++h5e+0QywbW6YHBinJWsoCNguxSdgxGMkGkGMyAcosX/pD1thLn37
-	 PPIfYfKZoZouC8hgD3f+MfXv1OEOgUrzOgFW/U6p8W7qAzDA3aorQc+6hjtYHYHEKFF1y
-	 OrJ1tkHdj6hwq9zRwfZw1c+R0XpLDFcQ//Y468U7u9Du4XEpoM7mGXGQGYfWCzBzVHqKz
-	 VW7Lpp4OHodosi3Mo4V0FdN2N32QfAfDcLLoQeNqJL/wAtlA07+rFQSr8kNjgCj3dvg==
+	t=1798885442;
+	b=DRSD2rZuvbLJtz7FU8uhlK4yGY05xc//sx3/1wP8VNqI00gtrhWN4hnxPNVM3dPxaJi2
+	 ahsC9KA6lenvfnDzGYbabakKCHVNBrfoImNyr5376p+qz1Lpmb2Z0O2WzJ/uaP0xVo+c9
+	 WehCEHZ1oA0gefNyp7B7vES+2N5dv4tlYitYLOUafIP1sf/1NBbRW+QFQyNJc4CjJySid
+	 IbkUJ3WihHRWEtCSWlZ5LMXpHmRVpDxSDTWI4kQeX9wGezaFW0mNJSxsqVbrhFRPdQBn2
+	 FnqotNOYYq/GI/IxuvRh+QzXFoC0AYo4whqjqmwng+2CNhFzkAKyZpCM3CgkVpfw4Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798884936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798885442;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3Xs7Q3M5sXsSgEbgoqgzlXHqYkd/SPRe0lzJJsPEPb0=;
-	b=okk5PHilIJaCnoMtkQFjNKpfS6nedEmc9eKl7F32gNtO/YU6QaJqVJPR+uHwRp6st3LA
-	 DW4YSz/LS1g88XqPfVW1Lw+6FN67TDPjnzqi1VYbmdGugCxM1UrYREI2HhS9wKXK9RCE+
-	 nOgZN9vbvjKxM/cq3yA6DHVFRxv7iPatPJt1NEp95wneQQIMwPCrwqh0dJ7HEa/pvXiCV
-	 87K7WZ/3tes6aTX4HeNDsgNeHtENFlgdsG5ANcJ80Se84NRJug5ufVRA2wjIttq8+KsJv
-	 EwF2gXnVye8mqvfMdSre1N8RoPSJ9Dy5fGKt+ZmR2rySnTnAaRqHR86K4/kroxUzdYA==
+	bh=Z68UkE3s0QAmMgVNy/tSo8U9QTz6vEHMxx31EEC4SfY=;
+	b=ZwCGN8Gr0wuH0ZStEBo1ziXE0R5/WPG4+lGYC4LtuQyRJ4p1Q4tbThe1cPS9o/ND3S63
+	 NeGUTqS6rJhFKqpiMs+MOIyKR8e4+6xTehG8l35sx573WysGcBOSUlqzRIgcuEejzmxGz
+	 apdvX8ryeJQmBhTgg98Ax0Glje0w7Fl/hujr8KlBPmTjHDPTnu68XgUE/+HXLfqPa/ihh
+	 6lJocMFtCnpPX8Wmi0FgqJJuGNa7zVAfeBj8klLR8xHHhznIXPS1413M7P0pvi2gxucim
+	 L1MI0XHW4DZUJM5gvr/XO2W5YQyylSv8/VOYq0MzxVGB8goPdDw8l8raPdjWcyyW4vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGe+St29;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNLD+YOM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772E0606A31F;
-	Sat,  2 Jan 2027 10:15:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84F40606A31F;
+	Sat,  2 Jan 2027 10:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGe+St29
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C76381F000C4;
-	Sat,  2 Jan 2027 10:15:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNLD+YOM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C28B41F000CA;
+	Sat,  2 Jan 2027 10:24:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798884936;
-	bh=3Xs7Q3M5sXsSgEbgoqgzlXHqYkd/SPRe0lzJJsPEPb0=;
+	s=k20260515; t=1798885442;
+	bh=Z68UkE3s0QAmMgVNy/tSo8U9QTz6vEHMxx31EEC4SfY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kGe+St29eTnIGnFewXowjdm4a0JrwHHLN7gnh1+8mvAfYykkTTUvkfpeLuoBTCpqS
-	 gcmHZjYQHiTftgHEzBemLvthOIgnBINYEUB5wZlFO0LhPCtypalXsr0XS8GE7znHvB
-	 dGQjWHZgEuhnrhPFn5tDvFwgmTG660hGYnces9DplZ0sFwuOfHIdAof4Gop5RwPGEb
-	 WSlgkw66J+LQODJw7FQdzG/G7xg/Wqs+2+l1GWPtLj+SWmQpdo6wrkRgNzexWsmm/I
-	 KQqITEJIXosiIFONS1ZsC5nA9+4zXqvoVL0oTKhaZ2bHWnATj3rkApKfIwFAA6aqDs
-	 E+a7YYJZ6rVpw==
-Date: Sat, 2 Jan 2027 11:15:31 +0100
+	b=YNLD+YOM4FVpp46tclkfGTCooEB7VVSgA3j53KzFFR6JZevFaEJ1wG3QEtKcDUoEH
+	 BhXxzdkmv62EDFUGNpPh/10ux0QWu6wtftqrdlwKo7GKgQ3T4APyQchRJyJ9h1Oqn0
+	 uU11UQut87MFxxdQeb5Xl7aEz+9+kVjFjWZ5qvkfPLW1o1lqZ/xIsAIeIyebp5rSUW
+	 f8x7Cf1Mh35eJ4P2l0OrTMOdrvA4OeLzYfHsyhx5S/wzWMTPnJUmBNlbnOH+A7I2qj
+	 43lGX+i/hi03J86PP1qzcbhQoBYM1VJH4sCXsGgV23B/VwoYtJrXrng01Urx0KCiw9
+	 1NtEuHS0iqy/A==
+Date: Sat, 2 Jan 2027 11:23:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Miguel Sobral Teixeira <mest2011mest@gmail.com>
-Cc: devicetree@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
-	Alexey Minnekhanov <alexeymin@minlexx.ru>, Ryan Lee <ryans.lee@maximintegrated.com>, 
-	linux-sound@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Franco Ortiz <franqitto@gmail.com>, Takashi Iwai <tiwai@suse.com>
-Subject: Re: [PATCH 1/5] ASoC: dt-bindings: maxim,max98925: add MAX98937
-Message-ID: <20270102-demonic-cooperative-sloth-f97ed2@quoll>
-References: <20270101134048.59477-1-mest2011mest@gmail.com>
- <20270101134048.59477-2-mest2011mest@gmail.com>
+To: Liu Yufei <lyf98405@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Wei Xu <xuwei5@hisilicon.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 1/4] dt-bindings: arm: hisilicon: Document Hi3516CV610
+ SoC and DEMB board
+Message-ID: <20270102-hairy-furious-junglefowl-9bb85b@quoll>
+References: <20270102-b4-hi3516cv610-soc-v1-0-266fddf12163@gmail.com>
+ <20270102-b4-hi3516cv610-soc-v1-1-266fddf12163@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,33 +64,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20270101134048.59477-2-mest2011mest@gmail.com>
+In-Reply-To: <20270102-b4-hi3516cv610-soc-v1-1-266fddf12163@gmail.com>
 
-
-On Fri, 01 Jan 2027 10:40:44 -0300, Miguel Sobral Teixeira wrote:
-> From: Franco Ortiz <franqitto@gmail.com>
+On Sat, Jan 02, 2027 at 10:06:32AM +0800, Liu Yufei wrote:
+> Document the HiSilicon Hi3516CV610 SoC and Hi3516CV610 DEMB evaluation
+> board compatibles.
 > 
-> The MAX98937 is a close relative of the MAX98927. It has the same
-> register contents, but many of them are at different addresses, so it
-> is not compatible with the MAX98927.
-> 
-> It takes the same properties. Its PCM slot registers are at the same
-> addresses as on the MAX98927, so the 0-15 slot limits apply to it too.
-> 
-> Signed-off-by: Franco Ortiz <franqitto@gmail.com>
-> [Miguel: reworded the commit message, dropped the Assisted-by tag,
->  added the MAX98937 to the title and to the 0-15 slot limits]
-> Signed-off-by: Miguel Sobral Teixeira <mest2011mest@gmail.com>
+> Signed-off-by: Liu Yufei <lyf98405@gmail.com>
 > ---
->  Documentation/devicetree/bindings/sound/maxim,max98925.yaml | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
+>  Documentation/devicetree/bindings/arm/hisilicon/hisilicon.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Hisilicon was one of the platforms with highest number of dtbs_check
+warnings. Also many patches were stalled on the list, probably related
+to the former.
+
+Not sure if we want new platforms, until at least the number of warnings
+improve.
+
 
 Best regards,
 Krzysztof
-
-
-
 
