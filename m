@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798890401;
-	b=NHTXYr0GLoks92yXAVTifK4VRvQwVz6l8mB0jOVZ+ZWRNfsACaAMAI4uVYtMYtyP2Yhm
-	 9sRLHU3Y+tg+SDlHAJ7qwnbrSwpBb1bxZELlQjMdfd+r1l2V89+6+hJwJhln3F25CF1tg
-	 JUoUYH3oG+fxN5f51rBv3+3rk/pl3//35cPgLR+14lf4aWIY0qap0KsrVIJ6xaBdFOq9U
-	 pgBdVkQJo7XyIm3r6hAKT1vvROfS7n6pPOFSy3NLTbpJr+cswyPen0LWh+xmi74wLJ5wl
-	 8S4WFgfiskRTVFWdHGXJ7jiYScoQnQLYnbeT6qAbfMA/cS0XjwJc6Yuk+5mjgZxnmlg==
+	t=1798890484;
+	b=IJ/ieOj6QuQ9CpK5wzlq6wENueqh3EE2qPic64m56SvuGW/bpCwdpTNJQIVvVEu2X3ww
+	 Yu0eruNWSB2murpG3APlRWxK38pD33Sh3QyhLqHFQ86+AToKhmCvbEi5kzBF0mMTJxxV+
+	 a3/XpMsVlnrl6/M4azvGKFwWnPmS8k3CP8Kzce1lpTHFDQrgm8whq3TZ+wg3OQoAtuUua
+	 kBLwoXm0TNHUH01FjRkj/UMYNKqCGa7H91aruIGLPgSa5ED87LOPe8snlSxa55ubKYHYi
+	 3WRe/MB5HVlGlN300uchG1996a6JqtYN35FdOJ0NczHdPdHuF8SbM3W+Trjy5dieVLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798890484;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=I0hK0DAu1Y392W7j7HkLY+ItrrBwrF12MDjRdWA0tHU=;
-	b=iRcoP5gzR9cyhFTmSaRro0Lq9G1afSheoZ+15shnnEhLGqSNfku8HobhjN2ajx7cQA/n
-	 Xf2YzGzLAoPg4FKXiJzfD3kSBVPOkfQ0dimjO/z7R90WOmITgSYecl7rWEJg6qEiuKcEp
-	 XUHWfx+0wBpYyNe16roB6uv1jpCdat5Db+kJNgeNk4o1WrlyTy1osjoGXr/k+z0Uuc72d
-	 0jg3T1Q1if+/NE/xlaXl7Y4D94SDWSPpY93UDw82hfIECaJvWgekqKNd9HWXU+T+mYw+K
-	 7JkQ40DM32GDCvvwBeVZJTH8N1pVgVx/M3Z8POiUNQNUvp6QRpgHTNeAjCWTBOJXt2w==
+	bh=9JqCkucpyqY4o4yKOpzL03hjPnkn6lkvDlwK9QtSpsU=;
+	b=fOdaAtKiGLw9dUMTKIqmCFuV7MA+7MRrUJ4kRsrf6QMxLZFw3rpapy0DuXWQAgC840s+
+	 1xK/1oGDWll9SL/jh8D9X+faUD2DbsDw1xudy4hq1ZPrEM0bZP47esuAUwnJQSMCqaQIu
+	 ckH5FKgCKGGrtnu9AT4UYvN3JwBzRRJOOOOSWokYTxiUv8MximGQnkLBnb4yWBqL0TSfc
+	 uF7S1qGFluTF4lkzF312b8JaX5YsSU449MCkU2gWpBC8pc9rmgtim9dZT9SlDdEEfwy76
+	 CiwY5CBSh7/kri9a+CgqoewtiXEGWVu2AqCDBds+CiSMRcvHfYSZTpHzcf5DVk/ZEWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pdx54hGs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkhF1k7U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4F6606A683
-	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 11:46:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB81606A684
+	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 11:48:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pdx54hGs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57591F000D0;
-	Sat,  2 Jan 2027 11:46:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkhF1k7U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CA4E1F000D0;
+	Sat,  2 Jan 2027 11:47:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798890400;
-	bh=I0hK0DAu1Y392W7j7HkLY+ItrrBwrF12MDjRdWA0tHU=;
+	s=k20260515; t=1798890483;
+	bh=9JqCkucpyqY4o4yKOpzL03hjPnkn6lkvDlwK9QtSpsU=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Pdx54hGsQ4QJyl37QcxPqA9IjVAfIHnvs0v9bJ8Tin21tbmIqdP7cpOGblmrEvHnq
-	 EWY7w1E8Qq2UdGtzj9R4mXHCcgeLfJ2PYSWGEBowJKdnVq0xobCeTXM1fSOlEaqLEs
-	 DX1wplThGu6Mv5pVLGcEXkqPg6QnDNQDZimArxaEOwh8pCxs8DjIiMTJQyTpu0zOAu
-	 TigT8BlTy14JnsmowdyJ9dKhBTmBUcxb+HtDZ+gAQ5GPP9nd6xPBd1rkyhvrsKmjMI
-	 26e9VJEoQ0g6xxocWFyC5EqXVhKnK6HDis8MAVmKkzoyLtAEEeUymRzcwqGfHST9LT
-	 lr7aJg2MYDhXg==
-Message-ID: <1717c249-0edc-4603-96c2-5f98ff800630@kernel.org>
-Date: Sat, 2 Jan 2027 12:46:35 +0100
+	b=jkhF1k7UrT72xGEuSezTbSUE07d+kW9V0IUuQQzPJmiSfBRMob16dVVJtq7Hh9jvu
+	 ojjbl2ctcMDclmEq1vaGhupHZH5WXDW1esmcSO6vXDMrutu6AdUiQSv6ZuJHCkA44T
+	 AHM/KsQGaGbb11qfFI5Q2L/ISkzoOoHGE+RLVAR17WXQL8omaRoewtuNRh+6QdVXvX
+	 UOLZb836hzQK8ePWvNcMGYRr9gIeIamVCK5JRh/4KPhU+/UeHy2FYNXrXEl9wZc+jv
+	 5xEHMlFERhmfv/3oHdUgScJURVgVYW5c3BSTWbNAwixfk4RKZroc6LsSMhQzSZLUYO
+	 uvq8E0jQxcOpw==
+Message-ID: <3fbc9e8d-053e-44f8-812a-14b06e755e8b@kernel.org>
+Date: Sat, 2 Jan 2027 12:47:57 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,14 +52,15 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 4/6] ARM: sunplus: enable SMP via PSCI on SP7021
+Subject: Re: [PATCH v8 3/6] ARM: dts: sunplus: add PWM, watchdog and MMC nodes
+ to SP7021 DTSI
 To: Andrew Gaylard <ag@ffroot.co.za>, Qin Jian <qinjian@cqplus1.com>,
  Qin Jian <qinjian@sunmedia.com.cn>, soc@kernel.org
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
 References: <20261229135107.209293-1-ag@ffroot.co.za>
- <20261229135107.209293-5-ag@ffroot.co.za>
+ <20261229135107.209293-4-ag@ffroot.co.za>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -105,28 +106,36 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261229135107.209293-5-ag@ffroot.co.za>
+In-Reply-To: <20261229135107.209293-4-ag@ffroot.co.za>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 29/12/2026 14:51, Andrew Gaylard wrote:
-> The SP7021 firmware implements PSCI 0.2 via SMC. Add the psci node
-> and enable-method = "psci" on each CPU node to allow the kernel to
-> bring up all four Cortex-A7 cores.
+> Add device nodes for the peripherals that have upstream drivers:
+> - PWM controller
+> - Watchdog controller
+> - eMMC controller
 > 
-> Verified by boot log: "psci: SMC Calling Convention v1.0" and
-> "smp: Brought up 1 node, 4 CPUs".
+> Move the memory node from the DTS into the DTSI; this chip has the RAM
+> integrated and it's not possible to add external RAM.
 > 
-> Acked-by: Qin Jian <qinjian@cqplus1.com>
+> Remove three board-specific pinmux nodes that do not belong in the DTSI:
+> - emac_pins: Ethernet pinmux, unreferenced in any upstream board DTS.
+>   Will be defined in board DTS files that enable ethernet.
+> - emmc_pins: eMMC pinmux, moved to the LTPP3G2 board DTS.
+> - sdcard_pins: SD card pinmux; the SD driver is not yet implemented.
+> 
+> Move the gpio-leds node and its leds_pins pinmux, which are board
+> hardware, to the Demo V3 board DTS, and rename its LED node from
+> system-led to led-0, the node name the gpio-leds binding expects. Add
+> color and function (the LED is red), and keep its label, so that the
+> LED keeps its sysfs name system-led.
+> 
 > Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
+> ---
 
-Inconsistent subject.
-
-Please use subject prefixes matching the subsystem. You can get them for
-example with `git log --oneline -- DIRECTORY_OR_FILE` on the directory
-your patch is touching. For bindings, the preferred subjects are
-explained here:
-https://www.kernel.org/doc/html/latest/devicetree/bindings/submitting-patches.html#i-for-patch-submitters
+Why are you sending this to soc@? Was the address produced by
+get_maintainers.pl?
 
 Best regards,
 Krzysztof
