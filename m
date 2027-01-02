@@ -1,64 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.126.93.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.241
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798856817;
-	b=13MePtNPnG8SrMGShyUfBtURbmBYlIcduhftLZq3O4u8NE1d5f0Mq0H6fyViXwnz4Xct
-	 CAEEpRTbznbG9xMkXExusk17Sqn3Q6dmxdI8/OPsNOoEiezHZSKUxFsNlq9t6U+wtb83A
-	 nrFYBmwemKv3brWU7kqbzc1aYQDt/z/qyS+fUnwkr9sfYBRG9eByoyRgwOknhDHZfTUwP
-	 toQmK7vE4UZNmnBm2FIxcqiKnySRYDnuDvGb9wFvPrjfA6Xrcs8T7bsZkp/IOhPSeNwzz
-	 GeD+pND0ysV0bTEgs+4uEuR9uiIvEWjeHn08uy4d4miNWStUEjd5r8ySo28tlTdGrEA==
+	t=1798860425;
+	b=m3QG27baCKepgL4SWpbLf+92c348JbesTfFxC0BegZmCLTI0JTzPMksRoIian/44Pp9r
+	 UFuAve3I/eOKgLRlGwEdmoK4kky4/fxqK7STppkyOVZutkh/cHgNY+0bwNtquDYi6W/FN
+	 GNeQtvuiPklYkvla50OEDxLwyF+xyWlDYyfItBUiDyGoBEjpjyOFjMC9v+DAHh+cKWU9U
+	 9ExWNaB49jOJdV1oU1umtHvjGO/ghUxt0wZ//KeVVKeZrv0M9OMKaNDeLbh1e9pKGGBvv
+	 2wBs3tNRJCMxAqOME/91YXyPA/x/Z6e22OxtyYlxbYTQjoZZmyfzBDguMBVxzH1DQbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798856817;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=egm+e+nXppcy49M0qG4fUM9IrRpHpwEQc+sCRuy3xLM=;
-	b=qvx9/FRASh6oRxPaK1cjzQqe5YGnW47B2eyF0dgEuMDBEtrVaYANah2imprmvTSWcl2Z
-	 ROvKcdgaszsZr61q29E2hDzpnLfNBXcgOjlBHu25ydxNthlDYp31KugC+HsX7qaONlT17
-	 bDErUdIpDn8CO1DQ4GGgpucNwCL87/SJLqSZrJeljA4mSC7alqlyvlPUHbzM7j/I4ExAr
-	 r6UdNsU9t4TYmlDgZwKEhiIq53GWdakFXWrxy/JjSoc0j4NKVC9ctU2nBmukDXWB5oxoo
-	 1DyZor1c007DaOtDwltBomfYnVXK/zw8wKjYwn+fcQWr+Y/wd6y2BvnQx3ZpMMaeS+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798860425;
+	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-Authenticated-Id;
+	bh=lzlWn8u3HR24/wnPwjhWAxCFwMOj2m/OA3/SfcNaxBY=;
+	b=bfm4cUv7AbWlML3tcZBc9s5tnLpj80jGit2L5uhbSEBJpd59nEHUV9TFl6OE3nU8cBu+
+	 Bisp/4yB+i9YyglCV+C8yP5iDOyIxdLGWSAFv6M48yUOofxihJXS78EdctbcZTG0I4mCP
+	 wd9Bhr1cQgf4qekv4eYxwfL8XaPvktfzn5EtLSut0cJAC3CA4XpCCbKVdmfA854nqzWBj
+	 5OVMRevbFTk42o1SXPl1d1XpJ45O8oGJQjGlux4u+9x/FxF+CUSSqYqjwS71K2wVfSPlf
+	 J7CWM50d1OlVDdBgos8XcmQ1nc91oEBdF8VwHgR0FPt5ZGORWDVYdkF5Ii9RLQI7jJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=IZeHV5nw;
-	arc=none smtp.remote-ip=103.126.93.104
-Received: from mail-m93104.xmail.ntesmail.com (mail-m93104.xmail.ntesmail.com [103.126.93.104])
+	dmarc=pass header.from=bydra.dev;
+	spf=pass smtp.mailfrom=bydra.dev;
+	dkim=pass header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=e1ZqrQ9M;
+	arc=none smtp.remote-ip=136.175.108.241
+Received: from mail-108-mta241.mxroute.com (mail-108-mta241.mxroute.com [136.175.108.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962AF606A31F;
-	Sat,  2 Jan 2027 02:26:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 962AF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E125606A683
+	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 03:27:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E125606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bydra.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bydra.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=IZeHV5nw
-Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72fbd8d76;
-	Sat, 2 Jan 2027 10:26:43 +0800 (GMT+08:00)
-From: Damon Ding <damon.ding@rock-chips.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Sandy Huang <hjc@rock-chips.com>,
-	Zhang Yubing <yubing.zhang@rock-chips.com>,
-	Frank Wang <frank.wang@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	linux-phy@lists.infradead.org,
+	dkim=pass (2048-bit key, unprotected) header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=e1ZqrQ9M
+Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
+ (Authenticated sender: mN4UYu2MZsgR)
+ by mail-108-mta241.mxroute.com (ZoneMTA) with ESMTPSA id 1a2d46f9e2a000b42b.007
+ for <devicetree@vger.kernel.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Sat, 02 Jan 2027 03:26:54 +0000
+X-Zone-Loop: 6175d82cd36529fc0631c79304a3ed89dbe5e92bba5f
+Received: by filter007.mxroute.com (Postfix) id 4k1R1N3FrwzWZcJ;
+	Sat, 02 Jan 2027 03:26:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bydra.dev;
+	s=x; h=Content-Transfer-Encoding:MIME-Version:Date:Subject:Cc:To:From:Sender:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References;
+	bh=lzlWn8u3HR24/wnPwjhWAxCFwMOj2m/OA3/SfcNaxBY=; b=e1ZqrQ9M3EzTvH/yATF7Lf0sjw
+	RbQM1iSSZwtS7bWAzZ04mu6tbd+5fbvMBRWU1mC5BuF3fcwR/xx6VqrwYMLKoUL7z3re4HWeZxA5U
+	2E32czGSDaktLu667/HaWhHvJfLQ1X0OX9kHzYW3BFYL8ilT3AJ5VcPaZNF0eWXV7HnP0lV3H8AHA
+	xffIY7boxW0z2KB1qzBFNlDfdelocCJhQzIgMTlBoxWP6YuRil6/DYftrqoBJN7gO6ULgZBRd9q7Y
+	DVXHKGxmLCpDZROindkE94zuRx/2nBLMjjEJPNBFmVpsbItNDNNOpUdGW3NVScWLt9BtHfPopq02q
+	FJosw/tQ==;
+Received: from submission.mxroute.com
+	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <oss@bydra.dev>)
+	id 1xjplW-000000031mo-2xAC;
+	Sat, 02 Jan 2027 04:26:47 +0100
+From: Dra <oss@bydra.dev>
+To: Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
+	Oreoluwa Babatunde <quic_obabatun@quicinc.com>,
+	Wandun Chen <chenwandun1@gmail.com>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
 	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v2 0/2] Support lane polarity inversion for Rockchip USBDP PHY
-Date: Sat,  2 Jan 2027 10:26:26 +0800
-Message-Id: <20270102022628.832120-1-damon.ding@rock-chips.com>
-X-Mailer: git-send-email 2.34.1
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] of: reserved_mem: Reserve /memreserve/ entries before allocating memory
+Date: Sat,  2 Jan 2027 14:26:34 +1100
+Message-ID: <20270102032634.92576-1-oss@bydra.dev>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,74 +81,200 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2d43885bc03a8kunm9ac838281da4b3
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGh5CHlYfH0pLTUgaGU
-	oeSh5WFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUpLSEpKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=IZeHV5nwfK9FD+HUb49b1V1rEZvtxAUk9s4x0HT9J42otH3QvjBOA4U1Rd1fEJWRapDL7FnKvm8Ea6OyfYLWfZ/4NN5fOhOXO/79+1g79eWUCE0MdYSF9xU27dI9NbMBS+UtE7k/3yiAOsItA0JPh2C45J4o/W18q88IUfqeGZk=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=egm+e+nXppcy49M0qG4fUM9IrRpHpwEQc+sCRuy3xLM=;
-	h=date:mime-version:subject:message-id:from;
+X-Authenticated-Id: oss@bydra.dev
 
-Rebase after:
-https://lore.kernel.org/linux-phy/20261114-b4-rockchip-usbdp-cleanup-part3-v17-0-1af5f566408e@collabora.com/
+fdt_scan_reserved_mem() allocates memory for dynamically placed regions
+and for the reserved_mem array, but the /memreserve/ entries of the FDT
+header are only reserved after it returns. Until then memblock can hand
+out the memory they are meant to protect:
 
-Boards may route the USBDP PHY DisplayPort lanes with inverted polarity.
-Use the generic tx-polarity and tx-polarity-names properties from
-phy-common-props.yaml to describe this, and program the corresponding
-polarity inversion bit when configuring the DP PHY.
+- Since commit 8a6e02d0c00e ("of: reserved_mem: Restructure how the
+  reserved memory regions are processed") a dynamically placed region can
+  end up on top of an entry.
 
-Verified on the RK3576 IOTEST board with full-size DP connector, 1080p
-works fine. This board intentionally modifies the DP lane mux and polarity
-to test both features. Relevant DTS configuration:
+- Since commit aa05faf81583 ("of: reserved_mem: allocate and map the
+  reserved_mem array early") the array can, too. It is taken from the
+  lowest free memory. If an entry covers that, the kernel overwrites
+  memory protected by the entry while it fills the array.
 
-dp-con {
-  compatible = "dp-connector";
-  label = "DP OUT";
-  type = "full-size";
+Nothing is reported, as memblock_reserve() accepts the overlap.
 
-  port {
-    dp_con_in: endpoint {
-      remote-endpoint = <&dp_out_con>;
-    };
-  };
-};
+Reserve the entries before the first allocation, but still after the
+statically placed regions: memory that is already reserved can no longer
+be marked no-map, which is why the entries are scanned last since
+commit b41328187629 ("of: fdt: Scan /memreserve/ last").
 
-&dp {
-  pinctrl-0 = <&dpm0_pins>;
-  pinctrl-names = "default";
-  status = "okay";
-};
+If the init function of a statically placed region fails, the region is
+freed, together with any entry that it overlaps. Released kernels lose
+such an entry, because they run the init functions long after the
+entries are reserved. Since the second commit above, mainline runs them
+before that, so the entry survives. To keep that, reserve the entries
+again right after the region is freed, before anything else is allocated.
 
-&usbdp_phy {
-  rockchip,dp-lane-mux = <1 0>;
-  tx-polarity = <PHY_POL_INVERT>;
-  tx-polarity-names = "dp";
-  status = "okay";
-};
+The call at the end of early_init_fdt_scan_reserved_mem() stays for
+device trees without a usable /reserved-memory node.
 
-Changes in v2:
-- Address the Sashiko AI review comment that the custom
-  rockchip,dp-lane-polarity-inverse property duplicates the generic
-  tx-polarity/tx-polarity-names properties from phy-common-props.yaml:
-  drop the vendor property and use the generic ones instead. (Sashiko)
-- Reference phy-common-props.yaml from the USBDP PHY binding and use
-  unevaluatedProperties to keep rejecting unknown properties.
-- Parse the polarity with phy_get_manual_tx_polarity() and select
-  PHY_COMMON_PROPS in Kconfig.
+The same kind of problem was fixed for the elfcorehdr by
+commit 3e8ade58b71b ("arm64: kdump: Fix elfcorehdr overlap caused by
+reserved memory processing reorder").
 
-Damon Ding (2):
-  dt-bindings: phy: rockchip: usbdp: Reference common PHY polarity
-    properties
-  phy: rockchip: usbdp: Support DP lane polarity inversion
+Tested in QEMU on arm64, arm (with and without LPAE), riscv64 and MIPS
+Malta. The device trees put an entry where a dynamically placed region or
+the array would go, on top of no-map regions, and on top of static
+regions whose init function fails.
 
- .../devicetree/bindings/phy/phy-rockchip-usbdp.yaml      | 8 +++++++-
- drivers/phy/rockchip/Kconfig                             | 1 +
- drivers/phy/rockchip/phy-rockchip-usbdp.c                | 9 +++++++++
- 3 files changed, 17 insertions(+), 1 deletion(-)
+The problem was found, and the patch, its description and the tests were
+written, with an AI coding assistant (Claude Code).
 
--- 
-2.34.1
+Fixes: 8a6e02d0c00e ("of: reserved_mem: Restructure how the reserved memory regions are processed")
+Fixes: aa05faf81583 ("of: reserved_mem: allocate and map the reserved_mem array early")
+Signed-off-by: Dra <oss@bydra.dev>
+---
+Found by reading the code. Nothing was tested on hardware, and I know of
+no board that fails.
 
+From the source only, not run: fvp-base-revc.dts and rtsm_ve-aemv8a.dts
+have an entry for the first 64 KiB of RAM and a /reserved-memory node.
+With aa05faf81583 the array should be placed on top of that entry when
+the model is booted without UEFI. The EFI stub removes the entries.
+
+Not addressed here: a statically placed region whose init function fails
+still frees every other reservation that overlaps it, for example the
+elfcorehdr. Mainline does that today. This patch only restores the
+/memreserve/ entries.
+
+One intended change in behaviour: a dynamically placed region that would
+only fit on top of an entry now fails to allocate, as it did before
+8a6e02d0c00e.
+
+Related work in the same file that does not cover this case:
+- "reject static mapped regions overlapping existing reservations", v3
+  https://lore.kernel.org/all/20260920092852.614973-6-chenwandun1@gmail.com/
+- keep the reservation when node_init returns -EBUSY
+  https://lore.kernel.org/all/20261103162429.2053989-3-radhey.shyam.pandey@amd.com/
+  A new version of it may change the branch that the last hunk touches.
+  I will rebase if it goes in first.
+- an automated review of 18 August 2026 already named /memreserve/
+  entries under a failed region
+  https://lore.kernel.org/all/20260818094117.8D2471F000E9@smtp.kernel.org/
+
+Stable: aa05faf81583 is not in a release yet, so its half needs no
+backport if this lands before 7.5. The dynamic region case is also in
+6.12.y (since the backport 9a0fe62f93ed), 6.18.y, 7.3.y and 7.4. This
+patch does not apply there. I left out Cc: stable because no affected
+board is known. I can prepare backports if you want them.
+
+Based on mainline 4282ca8931bb.
+
+ drivers/of/fdt.c             | 36 +++++++++++++++++++++++-------------
+ drivers/of/of_private.h      |  1 +
+ drivers/of/of_reserved_mem.c | 14 ++++++++++++--
+ 3 files changed, 36 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/of/fdt.c b/drivers/of/fdt.c
+index a58efdc..ad61d45 100644
+--- a/drivers/of/fdt.c
++++ b/drivers/of/fdt.c
+@@ -485,26 +485,17 @@ static void __init fdt_reserve_elfcorehdr(void)
+ 		elfcorehdr_size >> 10, elfcorehdr_addr);
+ }
+ 
+-/**
+- * early_init_fdt_scan_reserved_mem() - create reserved memory regions
++/*
++ * fdt_reserve_memreserve() - reserve the /memreserve/ entries of the FDT header
+  *
+- * This function grabs memory from early allocator for device exclusive use
+- * defined in device tree structures. It should be called by arch specific code
+- * once the early allocator (i.e. memblock) has been fully activated.
++ * Reserving an entry again is harmless.
+  */
+-void __init early_init_fdt_scan_reserved_mem(void)
++void __init fdt_reserve_memreserve(void)
+ {
+ 	int n;
+ 	int res;
+ 	u64 base, size;
+ 
+-	if (!initial_boot_params)
+-		return;
+-
+-	fdt_reserve_elfcorehdr();
+-	fdt_scan_reserved_mem();
+-
+-	/* Process header /memreserve/ fields */
+ 	for (n = 0; ; n++) {
+ 		res = fdt_get_mem_rsv(initial_boot_params, n, &base, &size);
+ 		if (res) {
+@@ -517,6 +508,25 @@ void __init early_init_fdt_scan_reserved_mem(void)
+ 	}
+ }
+ 
++/**
++ * early_init_fdt_scan_reserved_mem() - create reserved memory regions
++ *
++ * This function grabs memory from early allocator for device exclusive use
++ * defined in device tree structures. It should be called by arch specific code
++ * once the early allocator (i.e. memblock) has been fully activated.
++ */
++void __init early_init_fdt_scan_reserved_mem(void)
++{
++	if (!initial_boot_params)
++		return;
++
++	fdt_reserve_elfcorehdr();
++	fdt_scan_reserved_mem();
++
++	/* fdt_scan_reserved_mem() may return before it gets to the entries */
++	fdt_reserve_memreserve();
++}
++
+ /**
+  * early_init_fdt_reserve_self() - reserve the memory used by the FDT blob
+  */
+diff --git a/drivers/of/of_private.h b/drivers/of/of_private.h
+index 895f868..5aa1533 100644
+--- a/drivers/of/of_private.h
++++ b/drivers/of/of_private.h
+@@ -185,6 +185,7 @@ static inline struct device_node *__of_get_dma_parent(const struct device_node *
+ #endif
+ 
+ int fdt_scan_reserved_mem(void);
++void fdt_reserve_memreserve(void);
+ 
+ bool of_fdt_device_is_available(const void *blob, unsigned long node);
+ 
+diff --git a/drivers/of/of_reserved_mem.c b/drivers/of/of_reserved_mem.c
+index a5cd8c2..b6fe1d5 100644
+--- a/drivers/of/of_reserved_mem.c
++++ b/drivers/of/of_reserved_mem.c
+@@ -430,6 +430,13 @@ int __init fdt_scan_reserved_mem(void)
+ 	if (!cnt)
+ 		return 0;
+ 
++	/*
++	 * Reserve the /memreserve/ entries before anything is allocated, but
++	 * after the static regions: a region that is already reserved cannot
++	 * be marked no-map anymore.
++	 */
++	fdt_reserve_memreserve();
++
+ 	array_bytes = array_size(cnt, sizeof(*array));
+ 	/*
+ 	 * Allocate bottom-up, as some architectures (e.g. Xtensa, C-SKY,
+@@ -590,10 +597,13 @@ static void __init fdt_init_reserved_mem_node(unsigned long node, const char *un
+ 		pr_info("node %s compatible matching fail\n", rmem->name);
+ 		rmem->name = NULL;
+ 
+-		if (nomap)
++		if (nomap) {
+ 			memblock_clear_nomap(rmem->base, rmem->size);
+-		else
++		} else {
+ 			memblock_phys_free(rmem->base, rmem->size);
++			/* Keep /memreserve/ entries that overlap the region */
++			fdt_reserve_memreserve();
++		}
+ 		return;
+ 	} else {
+ 		phys_addr_t end = rmem->base + rmem->size - 1;
