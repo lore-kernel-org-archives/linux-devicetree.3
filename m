@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798900442;
-	b=I33xyu6uYZjLVdpAZj9jgJI+sMFd1Lt6Ny3uv4hybcHlyPxCvvF9CFbuTEdi1vne7W3V
-	 e1+INdUoXHy7qnfFFrqH9a6TiGNcAmFYeO6iE/BBMM+7qHLnLLMNLCCNUwsDms3D4BDeE
-	 4VgZK1MN/nsSWpHgcopSPbNTU19Gs+5DKfJPrVBQbJsoF9dOq/C8KeSmNSgEub4Hg5/On
-	 N+SqWvnNnKgz9GFgR2qxNWtYL2hHv4dDoSjhwKKuiS2Yfq4NK+oEgAQ2cHWt2Oxi39zo4
-	 P2k2dfuSFXH2wveqid7h1p1r2u9NHco1ucEKgsvRzd+eXYqCVUJI1SOzP/l1mp+VlQw==
+	t=1798900445;
+	b=xoBRNPdQljepQpPLpNRiCkapybMWgvJAHgYumRVN0P0/WQGjxbzJ5VAK/CJVFh5l86x/
+	 OQAlc3ywtDOBILfNiwCwtCTyk2PBZ9T3+AMCMA0Mjf6sz2EwhxBHbMHFf4llTfPa6u2Qs
+	 hUypObnpDOJbRJuxDh7Ts6jIN9ZJL2sy9xYPwuPuXR5VFk5GF+16E3wAH2bUDMQR9jW/F
+	 B/ll3DBTCQC4p3UOZI/kdKRv9k3FFwl67xE2dkym7Wl7pqiyrfoVwo/bohQ0g30GqM5nV
+	 c2FLJmduU8HDtpVwn9Kdo5AYmBZ5fZdWwAoAyTVqpNg7TSDhZfybLWqjwz3TacQQgow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798900442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900445;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=hKqt32xAEMMFgya7nfrd2E7MDgGbdYpw9WrJnxXMr3A=;
-	b=lkrLK0lszLCqa8dsLyjhpqUiJTvyAIHxaynSfnMSBEZ9X8kcAnfBiX9fqhc7kL5pwMj5
-	 1YEG9BnQJ1BIWMvIjbYAFxm9itogfY0egh0Sqzgf4wxKgN5N0mrgxdupuc+JyZ76O2m1J
-	 QEolZlrcHsWM76vxyUHnYzYiwLnLiKIIMtSjxajLaaxhDFU6hslPzLoVwiI8nPpnSw+RT
-	 uhqTHdWHZH9dudq0+D6txIYpUt6CSSzhZYA/2VABPAnTsXOL+n02KazfmsXUtl2nqWL/9
-	 q42ye1aiuX2RIaVLwPT6dRlMOGbg8eJLzAe3QL5t2pffg5FwTipyhIUd4v63ePg/ZPA==
+	bh=lVRlgBMD5Uc23BeS4A1mYhxDcN/+A94Pj6S1WsIryk4=;
+	b=kr+6XiZ98+hLaiaO5J9nrb8IMOcshWV7OZ45G3nK/gRvCmiIE7tLNgrfnm9+z5tasvhl
+	 g4NMlUjwhmllTJudUI+Ulmu6lWT/Ed+j7sbpxtXFHOnjzSYtGYSH4bvVylmto0iM92ZL1
+	 q0dLH6QsYzYH5PDx22Zud5Ti1JKgJAfSF/Qx6ndf4u6AM8xSX7LI7YynKybwYzHBWvEhw
+	 6yMi1TDZU2TBoKhqbijFD3sMtith3UNh75kS6E/4mOgXJzHkZzMYQCJu4P2q83QJv+8Ot
+	 lOEgYNRZ5+K399nj8Q0idrpZp6XtcUOh9WdEF4y0CjKYUM3RMSQDcWHF7PIBDwxVA2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=awEXuMpQ;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="j2/NW76g";
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 660FF606A6A0
-	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 14:34:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 660FF606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1CD1606A690
+	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 14:34:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1CD1606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=awEXuMpQ
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so79774185e9.1
-        for <devicetree@vger.kernel.org>; Sat, 02 Jan 2027 06:34:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j2/NW76g
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bf5539cb79so918225e9.2
+        for <devicetree@vger.kernel.org>; Sat, 02 Jan 2027 06:34:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798900441; x=1799505241; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798900443; x=1799505243; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hKqt32xAEMMFgya7nfrd2E7MDgGbdYpw9WrJnxXMr3A=;
-        b=awEXuMpQY62UxLe9YOcjz9No6FmiRiIiVXoVx9cfSPBhixOZuGmUTDggg1k+7CVAYI
-         zqQv2kdG9qe5PWMR2OJO1YtN977dVpOk0fuWxTSZzivBhmdA04L2Laqj8WISJU/iis8d
-         Nqo1EcsOvRX/1lLX+c+5/a0NkdcwoEhc2ZKSArcpV8C7YdsVgcTzZHIE16Y7q+15FAZY
-         xVpAK8fo4ypxtLwYtvkK6oLn54RBpAwRV0eVXFIX3fX14EGzkvVCnGh1vhiCJubIeiQV
-         cxqfgNgSfyxAZtTAcbZX4VMU3ShbprzWu6cTIMo4lr0x+vVfe/fkDV1dV+udHfp+oy25
-         msjw==
+        bh=lVRlgBMD5Uc23BeS4A1mYhxDcN/+A94Pj6S1WsIryk4=;
+        b=j2/NW76gqjvvayLPQaikAL8U2yy6NONncxKSIwNH3wsglznAYsb+POMJeup4l/JK9j
+         DsFhCzQm5vaE4ye/yTuSFDW1SOSXMrN+B3bvNZoqyIABNHsZaCHHl2kOHKv1BhKjGE6R
+         047f2qsGbdz1rEnA7rFLDxHQSC3DlLcIEwcmhL5tK91I6eKkN6qDzq6Y7OWchsohmb3y
+         EtZifG1DKNUs+Q5bt3O4Ko0Up4g4/Mvna7QtkbCH4zruDOinl8oym/bTp3laPPSuhuxD
+         eABFfg3mzWUDDHgfE707QvZYv8FyOoZZiOPNnGi77ge3S6rIqsxrv5nKVNsBX/jr3LpF
+         yIqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798900441; x=1799505241;
+        d=1e100.net; s=20260707; t=1798900443; x=1799505243;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hKqt32xAEMMFgya7nfrd2E7MDgGbdYpw9WrJnxXMr3A=;
-        b=eeVu6R/CdtRwCtgVOIAWSCy8zX0vw2UrgH+gJDr5LruQbznDncZM2jaQayf72j+eQ8
-         5ZT1Gjy1s1Q1XnQQpE9xRSsZtv42COBygTQTy/aPRBj2FldfgHII/eCAZf8cXE1gLys0
-         6D28X9XJXP3eiGMucFjI4KVUUVGyNsOU/22ezsXqeYpTyz73yuKaDy46TENLZXlXH4/s
-         LsjYfZg3sSlEsND6ZAAXVGEU5Y8uMeHMJesLM0s9j3WywN3mrhXofHTseP9gE/TKfdI5
-         +9XdfbzGRLSkcupgDez3PIrcj3cxNyC1KEiJHIwOq6Oo8t7hjeZJy8Fspd8JXvioW261
-         hIjA==
-X-Gm-Message-State: AB4q+uHZMlcNoQDrOKWXnnJ9abpYDXzu0eYfG6Cwc4s/QdONzqhEj+Su
-	AxGZvZ04HAJBbA+w/MvD8xbaUS/uYS/6PaY7t4USVKRDptX9o43xslKt
-X-Gm-Gg: AZFdTZd62UABvBc2jQxvUhouqLbVZEIq5jMAAohJqcNTPzlUui8Fmeqvsh52mnm6vTU
-	Am+dVqi04hoysgbYBxGqwIH+BzFv/eFEls7Eb82m+Lt5u3oD7NFPgIa+3KKhIJoue+TxQrr5loM
-	tmzH5S5FZJnXDzw3lq1/z2+fX3xN9Ap8xZmN4zXFJXoMU4iEX1AcFtQoYQ95+lFMjCkYoNEZEOs
-	8DQZGHgOdP82SyxBnnqq08nIw0bTI/q4Qzi0LYlxk/P1RFtalc6Fd1QeMeLSMRGa9w4SuVW1zJB
-	ukt6KF4kydRrDrzEBNR5iA+KW9yPtexZoZSfxtUB+41ggVCisUUq4YH+QqgnN1RIw5PeJG4WX1U
-	nqe3XgA5mCKt+nyAKvlst7tFXDNNfHYsYE5hjnLqe1mbZ74/NKZE0eKB7Eb9BR9N0ap8FUvRjeh
-	kZgCGK4hQ5IrT6YIiP/JBOPtGI20qywaNIR6ccq68ljoySXbC0imalzeX0vboreXjN9gcCRLUOt
-	OP1yLizhHSKJwQ6rMfU1vUV37PAWTUh55cceN4Pi1XdpaTKeDqk4dbyM+z/vWtia0eBXyKGHuM2
-	pWO/bO7BOh3spgi2P0xkNY2dBftihNRVe0/vN0Xftd6VCFrxIHcMOnzdat7IGO+qdED5qA==
-X-Received: by 2002:a05:600c:4e55:b0:4bf:47ed:6fd2 with SMTP id 5b1f17b1804b1-4bf47ed7361mr113981635e9.14.1798900440809;
-        Sat, 02 Jan 2027 06:34:00 -0800 (PST)
+        bh=lVRlgBMD5Uc23BeS4A1mYhxDcN/+A94Pj6S1WsIryk4=;
+        b=t5ciNmES0XqbmAij5lVNkKDfEky8rp9XV+yFE6Rz0wPoxSzar+Z8PTp7DLOrNPWs5d
+         ePkr3fN8GiczbK7ItNjtg5kH07YeZNljerZ+TNi4sE3qRPhak33GQPSqD2tztl6/yaGB
+         QpeNWLLBR235H5OXn8SMBc6pWwBaU1yT+VXFAwVLvrvz8O5qSQiMe26SfLap0k5Ix0ou
+         iqw+f4jt2aFdJ/iqt5ttucMMP7fVRCzoXoVlnEVbflv1DwjcTxEdmNO5K9cTHlCPVCaP
+         Wjnn4NgdNTdHWhFPR3EYRzWOVTXJ1IlyXZk3dvONkwCzpL1XMYi4TjtwgcbZR023GPFO
+         DzXQ==
+X-Gm-Message-State: AB4q+uEcm1/DUk/KnlvLOrsStrPBKZua7pGGQDJuvcK2dwEH5zqNbfy/
+	KUhtTModdmKLDBL5ocY4dvAnv7FGgE3Di8dhK+ZZ7vFCNIWNMOaDskx/
+X-Gm-Gg: AZFdTZe4sYNoMZc1sdxN0lDLEpz+0XDXkAS230xyTY/gsK9g8jI4cKsicgriIouvcKf
+	5RhneWuH3W5mT3Y6M2bu0eM4mvv1Rba2yKmRDCdoIXbYj9+5LcUW7OfaIj8zGBe7099qpzsEfNs
+	QAX3H7CzrdtjHh31W2FO2L7q2fUQAInH2gTfCqEvcyZcJEtNiFPinqufTRC5qvMbRnnJsioBqUc
+	mf+YeUeLemyH9JmtvsRDp+Mwf0xAL3y1AEt/Zy+O5MWtC3oUphkB/MycbyGd2CsDuVR5OEL+4O5
+	/+HZFzHpbn6ZsfA5mwK4NNEAVH+HQqeny4e8z4OGyx1ccTskl2+OD5Co2ACEpB4eHv5QX/aPEC3
+	Nf9EYNDKrtyXJBmgZEE2+bwUEOgxqL15DFxJFlGLgCr4qXPUrI5hcemDeR2Vg1TxWNM1C33zRCY
+	mAJ7zDa2OxX5tUaLZ+AuQJyIlRyf2+qEzmn9pEIthwZwY053na2W9YaYDwa5wVJdBEJD0KOpYm5
+	hI6T1h1t3SIZCcB4CWcesDteT+E3kImJOnWfYycV/FNemi4l3twhwHLlCokREjHNvYGIHdeAZYx
+	GBLIGuYT8ZVPLKdeWcAurMP8Of9OHP7n3ysXWLcurqi0PyA1
+X-Received: by 2002:a05:600c:4ecc:b0:4bd:b9c9:557 with SMTP id 5b1f17b1804b1-4bdcf8d71damr535227145e9.23.1798900443070;
+        Sat, 02 Jan 2027 06:34:03 -0800 (PST)
 Received: from [127.0.1.1] ([79.117.201.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm916980685e9.7.2027.01.02.06.33.59
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm916980685e9.7.2027.01.02.06.34.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 06:34:00 -0800 (PST)
+        Sat, 02 Jan 2027 06:34:01 -0800 (PST)
 From: Jose Manuel Delgado <jomadeto@gmail.com>
-Date: Sat, 02 Jan 2027 15:33:46 +0100
-Subject: [PATCH v6 2/3] dt-bindings: arm: amlogic: add Magicsee C400 Plus
+Date: Sat, 02 Jan 2027 15:33:47 +0100
+Subject: [PATCH v6 3/3] arm64: dts: amlogic: add Magicsee C400 Plus
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-magicsee-c400-plus-v6-2-e090d6a74d53@gmail.com>
+Message-Id: <20270102-magicsee-c400-plus-v6-3-e090d6a74d53@gmail.com>
 References: <20270102-magicsee-c400-plus-v6-0-e090d6a74d53@gmail.com>
 In-Reply-To: <20270102-magicsee-c400-plus-v6-0-e090d6a74d53@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -105,34 +105,87 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
  Jose Manuel Delgado <jomadeto@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798900436; l=810;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798900436; l=2583;
  i=jomadeto@gmail.com; s=20270102; h=from:subject:message-id;
- bh=hjEsxWRj/UTGHTRC/lPd5MGF+sPA7bcRHFs26N3obY4=;
- b=jtZp4JUGLX8Fx8gra+8MP12LGNO7VnJdteW5jgd9DpoYdl9/99BqbZZacntggUnlkh7Vz1ap+
- G5C9ArArkfYBKxNsofGfXyDyKplykmo3cxVu8zLPXrlMciT+ZWS0lhv
+ bh=axfgBl7Yr3Ua3sgVZQXRLNGzsqtoARCLNUpNt5rDeG4=;
+ b=4lNfIMzgB/G7v356+SBsVNMwb6iDsNfM0w8JRO9N8qs78R8RqDgT9ddITymRaoC6Fwj8rj5/D
+ YbuWd/f9IkGDy/AwFsp3jKEpVp6oUbnlnjXoX8BvToUWP5EzI34ZfBH
 X-Developer-Key: i=jomadeto@gmail.com; a=ed25519;
  pk=6rbeOYZ5L5xTv+UcgGvzqAev1CQDmqqEb+7hwO9nPJ4=
 
-Add the board compatible for the Magicsee C400 Plus, an Amlogic S912
-(GXM) based TV box.
+Add device tree for the Magicsee C400 Plus, an Amlogic S912 (GXM)
+based TV box.
+
+- Ethernet uses the internal PHY in RMII mode.
+- The SD card detect GPIO is unreliable (electrical noise on the CD
+  signal), so broken-cd is used to poll for card presence instead
+  of relying on hotplug detection.
+- Bluetooth (QCA9377) is attached to UART_A with RTS/CTS.
 
 Signed-off-by: Jose Manuel Delgado <jomadeto@gmail.com>
 ---
- Documentation/devicetree/bindings/arm/amlogic.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/amlogic/Makefile               |  1 +
+ .../dts/amlogic/meson-gxm-magicsee-c400-plus.dts   | 40 ++++++++++++++++++++++
+ 2 files changed, 41 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/amlogic.yaml b/Documentation/devicetree/bindings/arm/amlogic.yaml
-index 3c732230bfa1..5e734be14b45 100644
---- a/Documentation/devicetree/bindings/arm/amlogic.yaml
-+++ b/Documentation/devicetree/bindings/arm/amlogic.yaml
-@@ -133,6 +133,7 @@ properties:
-               - khadas,vim2
-               - kingnovel,r-box-pro
-               - libretech,aml-s912-pc
-+              - magicsee,c400-plus
-               - minix,neo-u9h
-               - nexbox,a1
-               - oranth,tx9-pro
+diff --git a/arch/arm64/boot/dts/amlogic/Makefile b/arch/arm64/boot/dts/amlogic/Makefile
+index 369c435f03d8..18feee7a4d68 100644
+--- a/arch/arm64/boot/dts/amlogic/Makefile
++++ b/arch/arm64/boot/dts/amlogic/Makefile
+@@ -76,6 +76,7 @@ dtb-$(CONFIG_ARCH_MESON) += meson-gxlx-s905l-p271.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxlx-s905l-xiaomi-mibox4.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxm-gt1-ultimate.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxm-khadas-vim2.dtb
++dtb-$(CONFIG_ARCH_MESON) += meson-gxm-magicsee-c400-plus.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxm-mecool-kiii-pro.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxm-minix-neo-u9h.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxm-nexbox-a1.dtb
+diff --git a/arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts b/arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts
+new file mode 100644
+index 000000000000..bad9e112975d
+--- /dev/null
++++ b/arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts
+@@ -0,0 +1,40 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/dts-v1/;
++
++#include "meson-gxm.dtsi"
++#include "meson-gx-p23x-q20x.dtsi"
++#include <dt-bindings/gpio/gpio.h>
++
++/ {
++	compatible = "magicsee,c400-plus", "amlogic,s912", "amlogic,meson-gxm";
++	model = "Magicsee C400 Plus";
++};
++
++&ethmac {
++	phy-mode = "rmii";
++	phy-handle = <&internal_phy>;
++};
++
++&sd_emmc_b {
++	/delete-property/ cd-gpios;
++	/*
++	 * The card-detect GPIO is unreliable on this board (electrical noise
++	 * on the CD signal causes the card to be missed at boot), so poll for
++	 * card presence instead of relying on hotplug detection.
++	 */
++	broken-cd;
++};
++
++&uart_A {
++	status = "okay";
++	pinctrl-0 = <&uart_a_pins>, <&uart_a_cts_rts_pins>;
++	pinctrl-names = "default";
++	uart-has-rtscts;
++
++	bluetooth {
++		compatible = "qcom,qca9377-bt";
++		enable-gpios = <&gpio GPIOX_17 GPIO_ACTIVE_HIGH>;
++		max-speed = <2000000>;
++		clocks = <&wifi32k>;
++	};
++};
 
 -- 
 2.98.0
