@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798899234;
-	b=OSydRq8Lj3f6wZf2Z+SZ8kwvogmKXDhntlSC3gLcNGe8v+oOMKn/RkCKp1PWldbSkudm
-	 QdbkkRQ6iNn6Zobal0vZ2DTqupTD3mMcGJzl+K2nx0OzHaeBemWGuLus40w0Ud5CnEy/w
-	 hHgdmmH/AnQlv7lo2Z+FVbhS6ZVv1TImrgiZnj+XhnINmXpPPnW9vh4nvhBRMY3yYiwGr
-	 ixE80C/rsBQJrsmn4494l29jSi9aumN38S8J3Yyv/eCLl8DbWUk9GIcL8laur+C8Nhugo
-	 lgERVXeST3KgkoZHgAGuBMgNehArM0qwXcWu0f3PP/BNGveuQcPWNnq5Hhk3EgGT66g==
+	t=1798899528;
+	b=OEI4tpRPO1POEj/8O0kXTEpyeXefwcu8yarkH+8Hz6w+NuHSQjiVQ16RbygQx/JcSy/d
+	 ZPq/WZrMcZhEqIycncOrCjVzyMOOw84Ebt7xlwQRh5PKWaSfVwQkH3Qh1o2LgSlLB6xA7
+	 KXlT5fzARg1EayD841L9VUZydmbzgKzqPTQnnC54BSZ4t1eiXQfa/d6y/jlS2bPXQ29d4
+	 qDwyY0YWmkzpOjcX37/iPvq+mepmAW0vfS1AIxJav/CHmdQ/ax7Rw6x8uTyDfFAD7Xrno
+	 KDcZ716NGTzGAvksDrm6no3FsW4UzTM8keP+ldq8254ZN4WlD0HeQC8AYccOFyOXXPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798899234;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0zT/TqGKth8y/jMkB+qjwyNd0b+3Bnp3BAl/nCivrOQ=;
-	b=FAsz+ZBXIkwVT3i2UOD7yvmQdkcaUbhg1mNnoI9Fdu4tmeGC0ft9OheuHPyxIOP4i2kS
-	 njYRuOBQ5gthZLkMEOEOtj24Uj6EnLxFVaqTvaH+zP4dqRtfy836U6V5dLJwlIlNtURnd
-	 fO6WDgE+pRFR36oZNM06iNrF7JdkxuBCXoxyLsDr06qLpcp7lgAKEe+tNyxGCe5ultcG2
-	 A6mr7ibLifZb1YwFI6FYa7kSTVwY2pm4j0tf62psN5DTBJTgwNPHUisGrY0N6lCYNTypn
-	 KwjvD5dfsO/RY6byGfUoIPah0fbf8qsonQW96xjSQLdVS6eNWrG1WkHbjC9NR4Oarbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798899528;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kFGRE4iJadftcY3pFVo8kyuMBVhn4nBdr8LBX5njxXU=;
+	b=MCXd9IIRIbVgmKUvGJJJdnjlNQud/A0b60XjFNG7IbqlGe4FM5pGvB6drZpxUReUROKF
+	 Y89CL8FULqCQ8/dazWSdrXWkX8P3paXwI9FCUrND5ENFSngejADvcWHZ2SAb9GSFS/p1p
+	 C9iEd379y9ldsmRioPNJSSHozdSob0u5JNh/6PkaO0+pq4Ohkf4e45MrDBwvqFiRJUgW9
+	 QxUkTZQaMrOKoVsQlGsppp15CCCLSunzpy4clr7go8LxEufHDJV9bb9VTyy1GHeA99Tdd
+	 TfXXYkMcECsPL4ztYz5wCPSL2VineHpp0Z2BytIYu/gnD35AiCkH6H2Lb4bCDHIsUdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izEWxYXi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FpiOq02G;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C695A606A31F;
-	Sat,  2 Jan 2027 14:13:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21734606A689
+	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 14:18:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21734606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izEWxYXi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5754B1F000C4;
-	Sat,  2 Jan 2027 14:13:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798899234;
-	bh=0zT/TqGKth8y/jMkB+qjwyNd0b+3Bnp3BAl/nCivrOQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=izEWxYXiFHwBs9pneUikP+48LWIkhY6da2o3CmqElYgfL6KKC2gt0dLMiFXVNlMK8
-	 O+JqMwlNU5iLMk6Kja5+6Vaw8X3o4OM45+wyKSJrTsPqxMuL7JLOQGwvR0bC9lZCJd
-	 y5z/j0n20T3PTWHe24lmBmC4kN6MPPQ8XkyLHx51FXngxUuybkspj3r/T4t/+cn05K
-	 8uU86gkcSrRYcx8U9JaiJJB49iGJe311IbOfl3zQRnWiqfDahXJq4ILbROHBtZmt6I
-	 BCy84rQz21PMzmMg0HmhRl7ax4up8nXw7k9o14J/9Nz18dtEWGR+RVSoZSrJ3txhX8
-	 WGwa6GfetQ8uA==
-Message-ID: <sashiko-outbox-295512@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 4/4] leds: rgb: Add driver for SPI driven WorldSemi
- WS2812B LEDs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Utsav Balar" <utsavbalar1231@gmail.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20270102140204.c890994975fe298c@lapis-mainline>
-References: <20270102140204.027e74fabc082e1e@lapis-mainline>
- <20270102140204.c890994975fe298c@lapis-mainline>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FpiOq02G
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38431138772so11043991eec.1
+        for <devicetree@vger.kernel.org>; Sat, 02 Jan 2027 06:18:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798899526; x=1799504326; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kFGRE4iJadftcY3pFVo8kyuMBVhn4nBdr8LBX5njxXU=;
+        b=FpiOq02GBMZO7nOlvxHcF1WrDkkfxXq3Ab9Uqfky/aaSk+DZSSd2OQenwpk+wL/rwq
+         QcCtKd8NoPJw1Up1L/M1bZOm7fp0XzwUFOfyRfKNzpQUQgdzEhRIC/kwlUuW+WeGktVY
+         2gOJ0HzDM42ufIPsVK3NR7u+DhGRzJCor1EtWBxbd31PJGCqK8J4kxI2QUo0zg7Kajdo
+         /alyhsqx9fV1NWegPtKISXIX5VPQTWTsKifQW0QrPhUSZv55cJmZfQfFxij37bE3eHDo
+         6sZrZgT7xxpzlvbXZJLvJQDAao8qYWtdk9OlVOKMo6dte3AFCP7lIV24c2zh9fSiaTdJ
+         4OPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798899526; x=1799504326;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kFGRE4iJadftcY3pFVo8kyuMBVhn4nBdr8LBX5njxXU=;
+        b=UKgZHFnN5mCyDkKJMw2K3okhSmXZWNyweeJTVINKqOk/3f6eE77HdaXI7+CVLepDWM
+         xppjruZ3q3QW4OkFGXoZdDZ9XAOqGLb2e8+MpNUmjBY6LnDFWYD9//6iMadSNtgBTs/e
+         btOwKVVbAUP0Ihpn2xfsfMoLg1NUG0TqbSrevH7OBP6aMpjJLXFyew1yYqyjEGaZ/lgc
+         pM/3nqq5S6cQ8TNlGcEWrjr/l7ITXRyGD401287fg95IAyX4KghJPJKj+kcX0zXhElHs
+         Xdk/ikv8AXYYaeBmY2CeCuhpGWcZ9UX65r/WaiOKqwV4xHKGo2ArcxURH0VuM6aVHZAw
+         iljw==
+X-Forwarded-Encrypted: i=1; AL+hErFiOL5yZ/TSy5gTGirQX2kB7QB83BurT42Hz9UFVuoZg8Ej31buTDLALaViwtJsSCXtaejdHCoL5FVO@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCmwcLezPI8VHB/41VwUXqxsDZXQ0hZwa3TAx7/r7mWbEBDzgD
+	dgpgSYsaq63Dt74Cb9Bj5tgTk7tOQsCmdnUtwoNFD03r23DV6gp6KygR
+X-Gm-Gg: AZFdTZeHLPiX3ffEN3rf1ZrrsizdXP6Xn9q1MegdI3LbXV4lFxBj4WW7Pq7VKDNKqci
+	ywnB/dX08/jG0BkIw/7L1jZaxO4c6iSjH87y9x+jj9VAe2tzKet/oSvAGkVPqd4+6xV1Rp9xOs7
+	w3p4UuLYNrSOkrZ0D5hEihVOt1nk2114pABrQPhRWQgG7NMJAJCcViFVLLCWXBpNYCHxiR+udMj
+	dQJhly82BMGRyxGz10eF4lwcBAYN1ZPaM34t5zuWkifIwnT0YiLlJYDvZYRujbrrXmQE5e+KFxD
+	bI75AYU1WUHdxAt7920j8IpZ1jyx4H35eqrs3R9x5O+H5pkPdVMHB0qve56TRbljrUgFW0VEpGN
+	Be8EADP6Z03G2ln03+q2G0i9aibYcH9u19qqcsFbxmx3lzQGoOo3YnJ+KICZFn/urUvHexlOSu/
+	Fi09MWM30RaoHlbelaXOzJVN7EUWosjbx1uR8TglMwbNCyDTqTrznDt7X96LPsjHbAkwGUvyem/
+	C0ravvWp74aRoICcgLsGwz4kW5bkTv3tdVOiYUXRE0FyKVlJIFSHVlTOxip215gmcAWCI9t+l1B
+	WN0qh47qViA50L6CIaKjo5f2DphrirWcGclsM/NGgtLIKo2NIegpjvMplgciazf5B+r/sPCiMDY
+	Hz99zEM0HoEMarKkL4l9ibO4MmTIhmDYarVasPQ==
+X-Received: by 2002:a05:7300:541:b0:38a:b962:e631 with SMTP id 5a478bee46e88-38b2796e5c4mr50086769eec.28.1798899526236;
+        Sat, 02 Jan 2027 06:18:46 -0800 (PST)
+Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm114719848eec.16.2027.01.02.06.18.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 06:18:45 -0800 (PST)
+From: Utsav Balar <utsavbalar1231@gmail.com>
+To: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Badhri Jagan Sridharan <badhri@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Alexey Charkov <alchark@flipper.net>,
+	linux-usb@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH RFC 0/4] Silergy SY6862C power path switch and the FUSB302 sink path
+Date: Sat,  2 Jan 2027 19:48:34 +0530
+Message-ID: <20270102141828.7594e14f3b2b21b3@lapis-mainline>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,144 +103,88 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 14:13:53 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] leds: ws2812b_probe() does not check spi_max_transfer_size()
-  against buf_size
-- [Medium] leds: ws2812b_probe() does not validate SPI speed, mode, or
-  bits_per_word
-- [Medium] leds: ws2812b_probe() uses high-order contiguous kmalloc for
-  ddata->leds
-- [Medium] leds: ws2812b per-LED suspend/resume and unbind cause O(N^2)
-  SPI traffic
-- [Low] leds: ws2812b_probe() accepts empty chains and enables vdd
-  prematurely
---
+Hello,
 
-commit a7926458a00520f9e2ac559c91d35871c6021e78
-Author: Utsav Balar <utsavbalar1231@gmail.com>
+The SY6862C sits between a USB Type-C connector, a 5 V supply and the input
+of a battery charger. One of two paths conducts at a time, from the 5 V
+supply out to VBUS or from VBUS in to the charger. The CC lines of the port
+controller run through it as well.
 
-leds: rgb: Add driver for SPI driven WorldSemi WS2812B LEDs
+I found no Linux driver for it. The registers are those of Silergy's
+SYV682x, for which the ChromiumOS EC firmware has a driver [1], so this one
+may fit those parts too. I can only test the SY6862C.
 
-This commit adds a multicolor LED driver for chained WorldSemi WS2812B
-(NeoPixel) RGB LEDs driven via an SPI controller's MOSI line.
+Patches 1 and 2 add it, with each path as a regulator. A port controller
+already takes the 5 V one as vbus-supply. I found nothing in the tree that
+switches a sink path through a regulator, so patches 3 and 4 add a
+vbus-sink-supply to the FUSB302. Without them, a dual role port does not
+charge any more once it has sourced, because turning the 5 V path off
+leaves both paths open. That is why I send them together, although they are
+for two trees.
 
-Link: https://lore.kernel.org/r/20221212045558.69602-4-gch981213@gmail.com
+The sink path has to be switched when two ports share a charger input. With
+the path of an unused port left closed, its VBUS stayed up, held by the
+other port.
 
-> diff --git a/drivers/leds/rgb/leds-ws2812b.c b/drivers/leds/rgb/leds-ws28=
-12b.c
-> new file mode 100644
-> index 0000000000000..c32c020d74832
-> --- /dev/null
-> +++ b/drivers/leds/rgb/leds-ws2812b.c
+This is RFC because I would like opinions on these:
 
-[ ... ]
+- Is a regulator the right thing for the sink path?
 
-> +	led->mc_cdev.led_cdev.flags =3D LED_CORE_SUSPENDRESUME;
-> +	led->mc_cdev.led_cdev.brightness_set_blocking =3D ws2812b_set;
+- Does vbus-sink-supply belong to the port controller, next to vbus-supply,
+  or to the connector?
 
-[Severity: Medium]
-Can setting LED_CORE_SUSPENDRESUME on each LED cause O(N^2) SPI traffic on
-suspend and resume?
+- The node of the switch is the 5 V path and its vchg child is the other
+  one. Would two child nodes be better?
 
-led_classdev_suspend() and led_classdev_resume() run once per LED, and
-ws2812b_set() unconditionally transmits the full chain buffer. For a
-1024-LED chain (12,544 bytes, ~32 ms at 3.2 MHz), N full-chain writes take
-over 30 seconds on suspend and queue 1024 items onto the global ordered
-leds_wq on resume, starving all other blocking LEDs.
+- A board without a battery that runs from this path loses power if the
+  regulator core turns it off as unused before a source was found, 30
+  seconds after boot, or when TCPM turns it off in a port reset. I have not
+  tried to solve that here, and I have no such board. Is there a good way?
 
-The same fan-out happens in led_classdev_unregister() on unbind or probe
-rollback, because ws2812b_set() writes the full chain even when the LED's
-encoded words did not change. Implementing driver-level dev_pm_ops for a
-single chain transfer and skipping spi_write() in ws2812b_set() when
-led->wire[] is unchanged would avoid this.
+Testing
 
-[ ... ]
+The board is a PamirAI Lapis One (RK3576). It has two ports, each with one
+of these switches and an FUSB302, both feeding one charger, and a battery.
+With next-20261229 and a source on both ports:
 
-> +static int ws2812b_probe(struct spi_device *spi)
+- The sink path of each port stays closed from power-up until FUSB302 and
+  TCPM have taken it over, and the board runs from it.
+- With the FUSB302 of one port unbound, both paths of its switch are open.
+  Bound again, the port gets its contract back and the path is closed.
+- Unbinding and binding the switch leaves an open path open, and the other
+  port feeds the board through all of it.
+- The over-voltage limit from the devicetree is set.
 
-[Severity: Medium]
-Should ws2812b_probe() validate spi->max_speed_hz, spi->mode, and
-spi->bits_per_word?
+An earlier version of the driver, on v7.4, also turned the 5 V output of an
+empty port on and off ten times in a row, and VBUS followed each time.
 
-The fixed 4-bit encoding in ws2812b_encode() and the 1024-bit reset
-sequence require a 3.0 to 3.2 MHz clock, MSB-first bit order, and
-continuous 8-bit transfers. __spi_setup() silently clamps spi->max_speed_hz
-to the controller maximum when it is 0 or exceeds what the controller
-supports, leaving slower controllers or non-DT instantiations outside the
-WS2812B timing window with no error.
+Not tested: a board without a battery, the 5 V output with this version, a
+contract above 5 V and enable-gpios. The driver does not use the interrupt
+of the switch, so faults are not reported.
 
-SPI_LSB_FIRST also reverses bit order inside each byte, and SPI_CS_WORD
-causes spi_split_transfers() to split transfers into 1-word chunks with
-pauses. Rejecting speeds outside 3.0 to 3.2 MHz, non-8 bits_per_word, and
-incompatible mode flags during probe would prevent silent wire-protocol
-corruption.
+[1] https://chromium.googlesource.com/chromiumos/platform/ec/+/refs/heads/main/driver/ppc/syv682x.h
 
-[ ... ]
+Utsav Balar (4):
+  regulator: dt-bindings: Add Silergy SY6862C
+  regulator: Add Silergy SY6862C power path switch driver
+  dt-bindings: usb: fcs,fusb302: Add a supply for the sink path
+  usb: typec: fusb302: Switch the sink path
 
-> +	device_for_each_child_node_scoped(dev, node) {
-> +		if (!fwnode_property_read_u32(node, "reg", &cascade) && cascade < WS28=
-12B_MAX_LEDS)
-> +			num_leds =3D max(num_leds, cascade + 1);
-> +	}
+ .../bindings/regulator/silergy,sy6862c.yaml   |  85 +++++
+ .../devicetree/bindings/usb/fcs,fusb302.yaml  |   4 +
+ MAINTAINERS                                   |   6 +
+ drivers/regulator/Kconfig                     |  11 +
+ drivers/regulator/Makefile                    |   1 +
+ drivers/regulator/sy6862c-regulator.c         | 330 ++++++++++++++++++
+ drivers/usb/typec/tcpm/fusb302.c              |  47 ++-
+ 7 files changed, 480 insertions(+), 4 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/regulator/silergy,sy6862c.yaml
+ create mode 100644 drivers/regulator/sy6862c-regulator.c
 
-[Severity: Low]
-What happens when no child LED nodes are defined and num_leds stays 0?
 
-ws2812b_probe() never checks for an empty chain, so it allocates a
-reset-only buffer, enables the vdd regulator, transmits 256 zero bytes, and
-succeeds with zero registered LEDs while leaving vdd powered on. When child
-nodes exist with invalid reg properties, it also powers on vdd and runs
-spi_write() before ws2812b_register_led() rejects them.
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+-- 
+2.98.0
 
-Validating child positions and rejecting num_leds =3D=3D 0 before enabling =
-vdd
-and issuing spi_write() would avoid powering hardware for an empty or
-invalid configuration.
-
-> +
-> +	ddata =3D devm_kzalloc_flex(dev, *ddata, leds, num_leds);
-
-[Severity: Medium]
-Can devm_kzalloc_flex() here turn into a high-order contiguous allocation
-that fails on fragmented systems?
-
-Each struct ws2812b_led embeds a full struct led_classdev_mc (~500 bytes on
-64-bit kernels), so num_leds up to WS2812B_MAX_LEDS (1024) requests a
-512 KB to 1 MB physically contiguous kmalloc block via devres, exceeding
-PAGE_ALLOC_COSTLY_ORDER starting around 65 LEDs and wasting memory on
-sparse chains.
-
-Unlike ddata->buf, ddata->leds[] is never passed to SPI DMA. Allocating
-struct ws2812b_led per child node with a small bitmap for duplicate
-position checks (or using kvcalloc()) would avoid high-order kmalloc stalls
-and -ENOMEM probe failures.
-
-[ ... ]
-
-> +	num_words =3D num_leds * WS2812B_NUM_COLORS + 2 * WS2812B_RESET_WORDS;
-> +	ddata->buf =3D devm_kcalloc(dev, num_words, sizeof(*ddata->buf), GFP_KE=
-RNEL);
-> +	if (!ddata->buf)
-> +		return -ENOMEM;
-> +	ddata->buf_size =3D num_words * sizeof(*ddata->buf);
-
-[Severity: Medium]
-Does ws2812b_probe() need to check that ddata->buf_size fits within
-spi_max_transfer_size(spi)?
-
-For up to 1024 LEDs, ddata->buf_size reaches 12,544 bytes. When a transfer
-exceeds the controller's limit, spi_split_transfers() silently splits it
-into multiple transfers instead of returning an error, introducing
-inter-transfer pauses that corrupt WS2812B bit timings or trigger the
-280 us reset latch mid-chain.
-
-Checking ddata->buf_size against spi_max_transfer_size(spi) and
-spi_max_message_size(spi) during probe would fail unsupported chain lengths
-explicitly instead of producing garbled LED output.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102140204.027e=
-74fabc082e1e@lapis-mainline?part=3D4
