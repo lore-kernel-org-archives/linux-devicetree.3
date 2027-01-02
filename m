@@ -1,81 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798897429;
-	b=4bgMOeVx6zlKEX8vBhrFMvR9VQw6r3z2n7F64ItNfq7Az0qgzg4YrrpsOD8cWAzyscha
-	 piT301ENKDPZYjsiOqtqfJfUXdUXnYt+Cz5oN6eha5aKcl2FpOjh1bENypjRi/4AajFfX
-	 x/6LOHvvJZYulVoB+8FS0bltTgrGOM8DVHO8l0v1vw+Gh/oIcy4+C7wmfOZ2VCOzBTYag
-	 0jUR9BMLCaWXjeCgCL2DFFzieVFYe0vfGqqaJ6ofPZkTOhqjxlsLh2MOUAeplR9BvkmzA
-	 5/wE7j32Iq1oPYbKzFtv0m7msr0P6Mvg8LQ9uUUuGxn/9I7p3c38T79f4fmnAfDhx3w==
+	t=1798898543;
+	b=bfR4R2fotkn8TH0TdGSzrc/B6OBIx6W4Zqu5Zr8PYlNVYSBGU0oVZ82FQAqrrBDGW20T
+	 9PGvK1gMh/bW5gNy7lQmeubCDky0URR8c1YRX4viIYp9RDDe9te4ZEDLs/KgPC2Q9pyan
+	 a/XggZnFzNY8/0igS0IL0fVYedMIBuRNEH95dgTSqpv07XAjtZBM8lGDP7M0E7ZcF5kdo
+	 gQdAewB9tPPYqu9ArqWTyBcqbq/PppvnRFoST0eSHG2L8wCjWfQvkHfe0egJ3NNZVxYi3
+	 i0yWEvhHqOMqLhOpauQH1MfJ64DLb5KBxn4jIfGrUh/HFCvmIsHjhWzx14eEjZpjXLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798897429;
-	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Authenticated-Id;
-	bh=4SqrWaIHOZVL4sG6xHOomlXfuhAEqBI3vVYFUfVDz9o=;
-	b=Qar5Jp0d4o+dG+gwf2TxQtDbkkicWI4Sk+9rTCxH8CJD1qgDyJ3kKnlHa52c2d/ywmQO
-	 sP6s2JdJxPkXwCwjZCJak3H0jFntlCmteqmRc7O3RRyxvXKGzXM8JGKeHuLb/d/qyfCwD
-	 qdPpSgLhJ24Vzd7AhnYhpr99tqR2q+oP6Z3QrbcpyKJ6+eOgxEjLnqXtlLc6M7xuPH+ac
-	 dBLT/xHaEQEgTExtPDy19goL1lCD0vox5NDVUqao27utL9BjY8W0Pk1LuJtUIkvhqH+B/
-	 MIdMFSqGEzBnJ6wkq3fJFVBRZwtEgS9fHFhunvCwOKHaE5PLjdk6N/KxOAE7jJwZszQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798898543;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p6f7h5aqfBPcd6UQwQC1llKbj96bT7Oy8DFao89pM9A=;
+	b=1+fnN2IA6c8mAjrsWMpRPbuwCsEk65W+A2xLnp/kCmytyY0OudOYJE0ORk1GSyk+3lfF
+	 ZDKiW58AzMU68cUWu/z6gzVrOT4Mwdrz3IJ4G4o1aIHNX2IdpTY3Mq5dcd6zhXntbcQr/
+	 znsPF2pxMbkiFto9mtTThiOxaVBMNWbyo+jQVhAk9pfzchdf79hCwG+t/n8qvuJgUF0PB
+	 1dSyNM6oAnDRojCuM8asf71c8MWsE6E5uFQ2CtemnQo/Flakaw1z2l7U2QMEKSZhlq45+
+	 Qbewf7F+5AnQrtwh9ZOZ2zR31ik0mAwkVcXxekC4QjPE1/A1ou96/7sagYvSu8WszcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bydra.dev;
-	spf=pass smtp.mailfrom=bydra.dev;
-	dkim=pass header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=geVJ2qrY;
-	arc=none smtp.remote-ip=136.175.108.89
-Received: from mail-108-mta89.mxroute.com (mail-108-mta89.mxroute.com [136.175.108.89])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JU3cpbCC;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A172606A683
-	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 13:43:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A172606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bydra.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bydra.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B09C5606A685
+	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 14:02:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B09C5606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=geVJ2qrY
-Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
- (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta89.mxroute.com (ZoneMTA) with ESMTPSA id 1a2d6a4452a000b42b.009
- for <devicetree@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Sat, 02 Jan 2027 13:43:39 +0000
-X-Zone-Loop: 7dd87e3d230a23a6a581fbb2f78690dd475426cbaeee
-Received: by filter007.mxroute.com (Postfix) id 4k1hj625WRzWZgh;
-	Sat, 02 Jan 2027 13:43:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bydra.dev;
-	s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
-	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=4SqrWaIHOZVL4sG6xHOomlXfuhAEqBI3vVYFUfVDz9o=; b=geVJ2q
-	rYxMewROBUTdKfAsUbrl+c/B7h+9XXLt5GPgncQktguW3OVMrTu3VQM6m0Qf7u0onnACO+jXOpHuH
-	76yEmiD/cAYROc8zwKLGtIDS3CPcFbiiVUSYmvsD9CFYU9W7r2IxAEnCdMMoF+pMYAAFd4YTwe96v
-	9WdjI3UJtHM9vX7EnE/OB3PXtHlEr4IEuUDTFFSRW4iYnpoh1YoOw5Eg9lRchrwrmNtmrKcfQp3s8
-	Szr5CCIAT2VOO5yqnsrJZQ16BNai6uDHQyRjD1bkLRX/yDSP1ftXOfJk6Wzd4Pjteh2XoOU8Nr7Pv
-	YjypJPL3PfId/j0HLchlBtcx6DoQ==;
-Received: from submission.mxroute.com
-	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <oss@bydra.dev>)
-	id 1xjzOS-00000001lDu-2SvH;
-	Sat, 02 Jan 2027 14:43:37 +0100
-From: Dra <oss@bydra.dev>
-To: Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
-	Oreoluwa Babatunde <oreoluwa.babatunde@oss.qualcomm.com>,
-	Wandun Chen <chenwandun1@gmail.com>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JU3cpbCC
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38ab8092b33so14119089eec.1
+        for <devicetree@vger.kernel.org>; Sat, 02 Jan 2027 06:02:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798898542; x=1799503342; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p6f7h5aqfBPcd6UQwQC1llKbj96bT7Oy8DFao89pM9A=;
+        b=JU3cpbCCCdyWfs5f3ztzF/GsbJNT7kkjJlDNArFn7j3rAHbR7FAgDSqcsqoFbt2vcV
+         bMScZq85Bv9owoF4TLohQx2NCbzeqTQHVe9Zy8E+6c97O7DhrWsS1NBNGNdzEJ7tKi4H
+         8Pa63k+093vO3lgiOLhjHQgScSbBg3wS1PqkBBr1eVNWxrq4SgI7Tcb2esY0jJapVopH
+         hjQkGdiizofJtTg6sF4lShmWjCfzOVijuwjNshQfTcj2GZoq0XUNZibhgTxY0Ks+FWOT
+         PbQr5Xt9UQROblE9Ug1dAdqauI25/XOBfqBHCcs6yUyst7QNJJ1XYU9WOMOJkLomo92U
+         AgNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798898542; x=1799503342;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p6f7h5aqfBPcd6UQwQC1llKbj96bT7Oy8DFao89pM9A=;
+        b=gSvZavKSGrKWn0rthtMi/1BhbkNlL0LKeJtXepgnTpq0gS3mc3S1DOYgL4Su/3rDEA
+         6+j43TjWtIn4CObO5T8uQwQ2tPIiMM8LTysh5eIMnG7nim3fTRcYZk2OefDXcJdnsTzy
+         lsO4E7rb67Ew059m1nyeSwXFJ9nxMRqJAKNlKExGkhZOC4myqbOWy89vt/N+Gsvig1mf
+         Ec6gc2dQkzMQ0Q+BWkMCIbl/1Vi5bhHYGt4pk9QpIKz3YiBkozW8xDxl1HixwLrdKP93
+         ifX92kIIDE/kze/wTMML4rdRavNAFfX9RPeXGmOXp6Pn3KdEankDxmttKVKwJ7Sz8GoQ
+         zrTA==
+X-Forwarded-Encrypted: i=1; AL+hErFKlXSBrO8Vkd7QbXZ9jQ9v2i/yRg30gh65AU20zmIMWGhiTLX8BvlvqPj7GrIn99eOB2NCkOmyHyl0@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyryDxcWSWJlWtja4N8uGi2setQTq1doC6b24Wvo2BPad7EW04
+	cEX/zcIqEhaj2MIpOMLKlQ7tOqR7xUr0npoudidlmuUh89k89LFy+9rT
+X-Gm-Gg: AZFdTZcLPVGkH1i6N17kcON5i4I/cJeXU04NW6H683P5z/zOahzCjcsozblSbFdaSuD
+	hGKgu3p7qVU7CH2z2UX2ilJYa5fqMU1q9mgYICD7uSXPfy5RO+MSErcH2fFVm9AZ8qOKQEA+MkH
+	6vdXq9U72IkJFu8VAyDjmzScii7k5zz1CaUKibUah0kuckMjPRpI10949Jl0djV3GlNBKY0qwl0
+	XtE3s2dWK6dLKdbjlzcpgG5BBolCF/3tLaU321Q3WvvONYLPpV0CHzidogt/8sxnQ1ZrGVcDSR2
+	2EJa4hA5RtVDak2LBMEPTllcYkwqLEr5tVtbIZX3IZmR1pIYFbt7tIPDyrfxhUsl5AKrfEMoIAR
+	UbKb+ZrqiIJOSxVq6jULx1juVgm7I7o2sYAqRcLei1qHsa66rIDuflC9NHtK+qcPv0ABhuoRsDf
+	TN55yy6lWw8aC5Zc12IVUWIogU/NuJA7TgpedbfbQqTYVHUNSb7TBR9vWgPu8Rs8mCWHx3QwZR5
+	wbzk5uTyCm2rfZhDkBzm6tt3H2wIlR/lDAvJueBXu0ZLQPhlQKC5isx9ItfGUsVganmPKmYjeSt
+	jiAZH+QseK8w8bjGW5AcEo6rMlIV22CqVS4yZTv+qfTGVV/Of6Dgmkhr8Luk4lJrF5WdzMf1opF
+	hJfQDScvPzw6Tg/JP70wTUK/5Fz7unsPs7nTO+JE=
+X-Received: by 2002:a05:693c:69c1:b0:38d:9bc2:a9f2 with SMTP id 5a478bee46e88-38d9bc2b219mr5850760eec.4.1798898541595;
+        Sat, 02 Jan 2027 06:02:21 -0800 (PST)
+Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm93678492eec.23.2027.01.02.06.02.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 06:02:21 -0800 (PST)
+From: Utsav Balar <utsavbalar1231@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>
+Cc: Chuanhong Guo <gch981213@gmail.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Nam Tran <trannamatk@gmail.com>,
+	Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-leds@vger.kernel.org,
 	devicetree@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] of: reserved_mem: Reserve /memreserve/ entries before allocating memory
-Date: Sun,  3 Jan 2027 00:43:26 +1100
-Message-ID: <20270102134327.12614-1-oss@bydra.dev>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20270102032634.92576-1-oss@bydra.dev>
-References: <20270102032634.92576-1-oss@bydra.dev>
+Subject: [PATCH v5 0/4] leds: add driver for SPI driven WorldSemi WS2812B RGB LEDs
+Date: Sat,  2 Jan 2027 19:32:09 +0530
+Message-ID: <20270102140204.027e74fabc082e1e@lapis-mainline>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -86,62 +107,64 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: oss@bydra.dev
 
-Hi,
+Chuanhong Guo posted a driver for WS2812B LEDs on the MOSI line of an
+SPI controller in 2022, and it stopped at version 4. I need it for the
+eight LEDs of a PamirAI Lapis One (RK3576), and Chuanhong is fine with
+me picking the series up [1]. The WorldSemi vendor prefix patch is his,
+and my binding and driver are based on his.
 
-I found a setup that hits the reserved_mem array case of this patch
-(aa05faf81583) without a made-up device tree: kdump on powerpc. For
-Madhavan and linuxppc-dev, whom I am adding, the patch is here:
-https://lore.kernel.org/all/20270102032634.92576-1-oss@bydra.dev/
+The color-index property of v4 is gone. Chuanhong proposed to take the
+order of the colours from the compatible instead, and Krzysztof agreed
+as long as that does not lead to compatibles such as ws2812b-rgb.
+Chuanhong warns that many clones have no known maker or part name [1]. I
+only have parts with the original order. An optional property such as
+allwinner,pixel-format could be added later without a change for
+existing devicetrees.
 
-With kexec_file_load(), a ppc64 kdump kernel gets all memory from 0 to
-the end of the crash kernel area as usable memory
-(get_usable_memory_ranges()). Only a /memreserve/ entry keeps it away
-from the crashed kernel's memory below that area, and the entry starts
-at 64 KiB (setup_new_fdt_ppc64()). With 64 KiB pages, the default on
-Book3S 64, memblock skips the first page, so the reserved_mem array
-goes to 0x10000, the start of that memory. With 4 KiB pages it goes to
-0x8000, inside the first 64 KiB, which are backed up.
+v4 sent three SPI bits for each data bit, and then no clock rate meets
+the current WS2812B datasheet (V6.1), which wants a zero to be high for
+220 to 380 ns and a one to be low for at least 580 ns. Four bits, 1000
+and 1100, meet all its high and low times from 3.0 to 3.2 MHz. The older
+datasheet is missed by up to 67 ns on a one.
 
-QEMU powernv9 with its own skiboot, which creates seven reserved-memory
-regions, mainline f69035c81d74, crashkernel=256M, kdump kernel with
-memblock=debug (lines shortened):
+As Lee suggested, the driver has no remove() function (devres memory is
+aligned for DMA by now), and the encoding is drawn at its top. Pavel
+asked for the NeoPixel name, which is in the binding, Kconfig and that
+comment. Sebastian wanted the LEDs off by default, and they are off
+after probe. An SK6812 with its white channel needs its own compatible.
+Each update still sends the whole chain, as in v4. Chuanhong, tell me if
+you want to be listed in MAINTAINERS too.
 
-  memblock_alloc_try_nid_raw: 280 bytes ... fdt_scan_reserved_mem
-  __memblock_reserve: [0x0000000000010000-0x0000000000010117] ...
-  ...
-  __memblock_reserve: [0x0000000000010000-0x0000000007ffffff] ...
+The LEDs on that board are XL-3210RGBC-WS2812B from Xinglight. Their
+datasheet asks for a one of at least 900 ns, but going by the current of
+their supply at 18 clock rates they decide between a zero and a one at
+about 450 ns. At 3.19 MHz, with 313 and 626 ns, every colour of all
+eight LEDs works, so the binding has one clock range for both parts. I
+have not tested an original WorldSemi part.
 
-The first reservation is the array. The second is the /memreserve/
-entry, made afterwards by early_init_fdt_scan_reserved_mem().
+[1] https://lore.kernel.org/all/CAJsYDVJzviGJSJJ3cHT+yQcOKmaHDNA_A9ujAgjwSAW8K0Dd3g@mail.gmail.com/
 
-239 bytes of the crashed kernel's text, from do_IRQ+0xb0 on, had
-changed by the end of the boot. They would be wrong in the vmcore.
+Chuanhong Guo (1):
+  dt-bindings: vendor-prefixes: add an entry for WorldSemi
 
-With the patch, the array goes to 0x88f0000, inside the crash kernel
-area, and those bytes stay as they were.
+Utsav Balar (3):
+  dt-bindings: vendor-prefixes: Add Xinglight
+  dt-bindings: leds: Add worldsemi,ws2812b
+  leds: rgb: Add driver for SPI driven WorldSemi WS2812B LEDs
 
-v7.4 should not be affected, because its array is static during the
-scan. kexec-tools sets up the same layout for kexec_load(). I only read
-both, and ran nothing on real hardware. As with the patch, I used an AI
-coding assistant (Claude Code).
+ .../bindings/leds/worldsemi,ws2812b.yaml      | 111 +++++++++
+ .../devicetree/bindings/vendor-prefixes.yaml  |   4 +
+ MAINTAINERS                                   |   7 +
+ drivers/leds/rgb/Kconfig                      |  12 +
+ drivers/leds/rgb/Makefile                     |   1 +
+ drivers/leds/rgb/leds-ws2812b.c               | 220 ++++++++++++++++++
+ 6 files changed, 355 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/leds/worldsemi,ws2812b.yaml
+ create mode 100644 drivers/leds/rgb/leds-ws2812b.c
 
-One side effect that I missed: MIPS reserves its kernel image only
-after the scan, so memblock still sees it as free. On Malta the three
-/memreserve/ entries cover all memory below the kernel. With a
-/reserved-memory node added, the patch therefore moves the array from
-0x1000, inside an entry, to _text, and a dynamically placed region of
-64 KiB from 0x1040 to _text + 0x40. The first 1 KiB of the image is
-unused, which is enough for an array of 51 regions on a 32-bit kernel.
-With 60 regions the array overwrites kernel code, and the dynamic
-region lies on kernel code in any case. malta.dts has no
-/reserved-memory node, and I know of no affected board. Reserving the
-image before the scan avoids all of this. That belongs in the MIPS
-code, and I sent a patch for it:
-https://lore.kernel.org/all/20270102134009.49893-1-oss@bydra.dev/
 
-If you want this in the changelog, I can send a v2.
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+-- 
+2.98.0
 
-Thanks,
-Dra
