@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798888956;
-	b=fFPqXo6NJlXIcl+U7+JP3hsR4FBkH846OyZM11SgosIbxVjyKgFgglArOqzj1vH92MOf
-	 +eWC1Pf4BNO3C+mcD5owPwPhA6Fj6I+0/pvas3RSwWR9V1yL5OHRjyPlHtJvAyHRPa1Z3
-	 JTADM2yM6vyih9h+truPVDHnB5QM3O2eNXVRwJq6Nye6x+KNm3HJlLx0dQv4+J2now1Av
-	 z19jXUyMTg3HFz2rs/QsXIe5W7Q0Ba73yvmpWAxvfBJ85fiRycOPHTUfeTswH1bbkT0Jo
-	 /VQiARM46CWrBs7lOGgivNHEgNteFjHrnXkZrLHFpJ5fkbptkv7Oh/ViXgG7l12j/tg==
+	t=1798888958;
+	b=Ates5xMXPzS7W8hLLmc8AKq6zEvG1j8ZfJnQSvvDQ7O5DDoT9yZXZHT5pc7jEKN2ISgD
+	 BkYdMLzF1E8fGwdxo+HWiwXQ/aZLcwMQVMw5lzQwAjs4HPc9PM+TXzmvHy5eMQbK4sMBv
+	 GrnPAAg9foatI7Y7TnYTnVz+yAYnf5Jgf2pr7kmvQzAcD9a8QEhpGykTZDryb7syACE36
+	 83yborrr46W9mLW/I7M9V6Tje55hsT1GaEsekUvBveGhfknMMcH28JNGu6GF3Z9+EflkQ
+	 3rVvsMVhRd/zO1I3XwbiB1Kq6EA0nV7/yDnCHvVeZsHDZBKsA9TXNTAXsCt5q/UewYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798888956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798888958;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=y5u1F5Pga+n8MU3tPrfOufdYIDVxsji1Mz+HmrSyCTM=;
-	b=Wv0AgAoC4OXfHN8OvI3slUlV1eP6hYHRDAI2Pw2vZY5XQTygESfzxAMe0TlhPIxpMlDD
-	 vRZJE05r41SFYSK5LjnQpG/0XZTZeg6cAaV4HlzrZP/3IVkFohvisMGTuJXNMWzigWOoT
-	 +iapiLSFvqc/ur8+NhFaEyuALiNe2HunSgRZ/KC0OUl5Mu6NghStxGuIWrhcyj3Tpon/p
-	 MMmrIOLzzjV3S2wRMHiZD5v7oTDr2obSlcAhTJdlh3FD9ZYxd+0spJOrg2h+w4PjU+SBa
-	 AJlyp6XLBnw3qh8BycEkNsojvMzgYYokgdcJBTJ7HOrAUrkCncxR5HkDW6C+915YsBw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=d0hAM78VIOArMLNqKi0c4t8gqUYqbtXGmoXsA2nr01U=;
+	b=qVLizoM2V5h+pic/Xsw0t1zlrw77kCyUoGyVUB57rNFBg+z3gGo4t/NHE7B/CKnHRo6P
+	 6vjOa1BV35q3PD9DfhlXfRk6kUQlCVxjKWHIVmael0cHj9f0cC1leTRHQYGzXEsD/yhnK
+	 l8D6l1qZefulZ9xzEL7KcVWs1cJgKZhPz3p/EwJSe5NZtSwY2/Y6hffrE8pvcsTbYrQxW
+	 SKQ02eoDIm/A7rgdHLIz0vEJkrwIHIxyXQrhHpjzppYsWMut6lBePG/X9utWVYwel5RUi
+	 T8agn8LWTWf9iC1b5uIglAcWnVST0Xy9ZNesG3jhsE2nYqyg3dQeL9wL9W+m8QQo2ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVkEERbi;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cDKBDO7z;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD93606A684
-	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 11:22:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAD93606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B2C9606A68A
+	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 11:22:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B2C9606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVkEERbi
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bf4d6d11e4so6054815e9.2
-        for <devicetree@vger.kernel.org>; Sat, 02 Jan 2027 03:22:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cDKBDO7z
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bf49fea8a8so11963535e9.0
+        for <devicetree@vger.kernel.org>; Sat, 02 Jan 2027 03:22:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798888954; x=1799493754; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y5u1F5Pga+n8MU3tPrfOufdYIDVxsji1Mz+HmrSyCTM=;
-        b=rVkEERbiNRlVPxU1FyqGrpzxzManlDu0eWLTsOZKQIH+2xMTJxGnz8d07NnWAMefl4
-         +/TVpSUndGgEVdP60b3yp3LUstcHrRKZNeqdNC2ieO1iibYHlTw/Wuc63EEgP6e6pFlZ
-         ZauonTtPI0ZGQtqlF9/4Mmrt2q1FfN7xylCo0Zv97ygeJ/qRIAylwvzS1lJHKy9DGa39
-         lFXGU+lU0HGexPfnXsMVIMrMv29sSYIqp2lzoc2DqQkSp8n9+vAOjjr+I4xfGICET8SU
-         IF0pLVckHdfENbr31CC/suWTzAZnOK8G8loVbYZo3TJa66ajZS1kChlFfJwOxumDKZt6
-         3NSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798888954; x=1799493754;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798888957; x=1799493757; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=y5u1F5Pga+n8MU3tPrfOufdYIDVxsji1Mz+HmrSyCTM=;
-        b=zmEAaS1L0fwSfJDr/b6OkRPElnk3ZByntsOihYqLpKZFMOdJ+TZn84OYW2ivO+nAyi
-         Ev+wkVgfsfIeJN69EISIOh5BX53Ex9/K8NnpIbYifhDH8DpdaTXix6NeMzvT+ZXyHMa7
-         1kEmYRqOogNmCROzyxCI0j7P11OIcFjSddk6Xd+iWUmIBVyHQ37hWPeltYIuGc1cqLJu
-         Y4sIjzzH++MKwbvQUB4X4Sq22+m6JEz4sfCwcRxTwa6p1t6Udrff1X6HN6bCrqfC2l8/
-         ORUTnYod1SibsoYZT9AArS/SVZUYJlaAxR9LoMNWKNuPz6f0rf6mjj7oP4LoWvQBboOh
-         Ci6g==
-X-Forwarded-Encrypted: i=1; AL+hErH3X8CyJc5BDUOYGUcubIHkTDK6l9yH7zWBe/dq5smDKmTntUF0Ze4LWKcflLXrbHc4JZz8ybyUGkpc@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlwwRsV9tw1HD+i4tSJt3qjlmUyOwe0at3DKNYrLHvdKhQlUbQ
-	LBQVaMxjT+nSK4OgImqX9r7k08K/lxW55fsQIxbO4ClJp4P5PYBmfAaQ
-X-Gm-Gg: AZFdTZfqHGDDFiPTQqYlmRa41ZwnnI5AHLqiPA0wXnathn+N2eUCsE2Dn53eSIBYJrS
-	0/LY3XZ2RuCkafzRB3FbHkesqGwF5XXfHgR3TOzlwdN0t/6iQA99FiUmvwP6UgBfcPRqvI6npTR
-	ZLY34gdQcMr7qUlUyPOimYofur1SnWGsEXWC0aE9jSvuy2fm/pTA63YV0/qBhOKiT7Qp7uGQhag
-	0iBzvu4EoyY+cTs3VzXpqAOHo3SVLz02+iiO5ftQHP8jp8AKan0DUgtWeA6DtgiNiu4kH5ONk3C
-	E/L3Tba6iqkVSOvYvpJXx68jhw7CbGrJNpwLjnlinQ0Njm9GD5Ob2ws+ub/YnFYxwOfdbvYEjdr
-	LU9t/7XAzQvOi3/dIBCzkaFimNscHcrHavB5Nmbof7q/zJhhOkftaEBOZmctbKYLM/3nZWx4aId
-	vLWTEn24Qx+3dPhRi/a2TE+kfrm4t+VVZhsykP9szCoQVX1vDVllLoktWZg0AKviNDzQn2IVFX3
-	njye5u6FlLp8rEisUraNgP6lE5EqsjtncR3mNmYZ7sBbJBMjXShq+RWDtctzzDYP9ZV66GZAskB
-	ErKt2ThWwfcGVB+i5OjcqYTa67Oe7hZkbSY4K3STZSN6
-X-Received: by 2002:a05:600c:3e0b:b0:4bd:d16d:70c0 with SMTP id 5b1f17b1804b1-4bdd16d74d2mr551319135e9.1.1798888954109;
-        Sat, 02 Jan 2027 03:22:34 -0800 (PST)
+        bh=d0hAM78VIOArMLNqKi0c4t8gqUYqbtXGmoXsA2nr01U=;
+        b=cDKBDO7z48epG+HFgErbY6T+PNWxpcodaUFtkdlhmZRN2ElojgqYK9KoCGh5LK3zbq
+         4joCapUSXjPGirOpquyeKgdEIAU0O7JMBlihO+akZS4BAoQ3oD9TqvOFrBsHaphKexlx
+         mT+7QTEBfXp3z+ABkAou0RKXEteq2JFMxlISY9u2BkSvH9jxe7jQPLf8K/Zb2luJCvOF
+         j8N0jg9hZtd5SoYp4YHD33QqeptyYXoU5STn0pwG/oMbMpP4XzKsByebXPVxO6TFLA28
+         fVC9wyx9IedrMmCuHva7ZN+pLDEvSMYePka52PBvZ7XdGHRFYwpPTcZX1GS5ODq0qrkP
+         e/oA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798888957; x=1799493757;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d0hAM78VIOArMLNqKi0c4t8gqUYqbtXGmoXsA2nr01U=;
+        b=wQxJHpR50CIBWuUu0WAZUrVMO/zO5AaIuaGQz6Tx3eE6F17p9Y6KzCkfoISU3siMKc
+         iNBln4WsnemKNnCCEVCcWNXj5eR7yJp/odJi0UHtNzJzTzPHaYDTU1CENk/+GRl/vk/M
+         3+m/4Y39hoO8gL74r2+pr0vPh7jVFkYWXT+uI1uxiCYELo2JQP/2dKTeSpsWZf7udVX6
+         vvm614/6VxrZUsGmGzLq3Vo2yZv8LOQjCEBnb0EEZwf7YxBIlEhuegcooRE4PBWve4jB
+         E8b5dsXzp6YNzCtFltueCojZ3kPPBqlRcK7EAwyUDsXUm593kDin7YcvQmCfkXpPkUS5
+         j8HQ==
+X-Forwarded-Encrypted: i=1; AL+hErHYxvZ8ssN2dUTzUAIqFXqJ8w6lZPwEdx53biftKi9bkhvueD1tvo+8Z+dcUTRbdQyEX+bi1KJBHu58@vger.kernel.org
+X-Gm-Message-State: AB4q+uGYMBWlS07VcSo5vs4hCsXANIgl7O+BtxdFMLMN3xU8X0UwuzNK
+	1EE0SPm406aRUjG5586es0mlH/4zntGDQpke4No4lhevCE43UY0+fQHJ
+X-Gm-Gg: AZFdTZe3j84waC9sVFrdayDX9dNeqUIJcd5xZJqSJYl3FB90Igk/D08guzA4iPYbPty
+	aTiQanoZpr2MUqRNsooLUEUeqHUcaEYVaxJu3z31zcbQagSzRKYO0z+ABccPpF18i3z/I3d3z2O
+	RlHVF6myPNNrNh27ygcH/uworoCTmWhaturyCUDrmKomjygPamaX+sNY6JVbFBhQ5i4oFtuetbU
+	37alvX7gqI1l4uSLUR9lW5FJZ3gwQok05MYaZyLdAmNOOz7uNRxOy3R5NDATIQonJANRCjF022j
+	sV9RLrFLl8/MbNiK+sV7LBznSn+vGQZ1sMgvL6yICXlILNXpuaoXhSSBvcDtOkpGZU0ay5Abmgq
+	URj8tSIspakV37teiseaieXx1mQs+6mXMMJi4f2II5a6iMoQXd8oGOciPE3iVXnZse4qb3kNxCb
+	XLa3jEfzbeo2ZXRyXdDNpGq6XboYfnYgI25i1X/LXhewenyGn2GLjCOUyC0urHQfH8BpiTH/SVL
+	3nW27hHHK+w/z0QShp7xh+hIkARqMSTYnfBzVMsBQMCN+N4DlBfna5lTCxdW5py9SRP4tNWhlrf
+	YE4adqUhC43oMN0BDG14i57MeJQinqIxwD4h4Xmz4j59
+X-Received: by 2002:a05:600c:8b17:b0:4bd:7fd6:e23d with SMTP id 5b1f17b1804b1-4bdcf88fadamr566435435e9.4.1798888956598;
+        Sat, 02 Jan 2027 03:22:36 -0800 (PST)
 Received: from pipa ([109.166.136.56])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm1350394675e9.2.2027.01.02.03.22.32
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm1350394675e9.2.2027.01.02.03.22.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 03:22:33 -0800 (PST)
+        Sat, 02 Jan 2027 03:22:36 -0800 (PST)
 From: Illia Novikov <illania22@gmail.com>
 To: Junjie Cao <junjie.cao@linux.dev>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -96,10 +97,12 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	devicetree@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] Add Xiaomi Pad 6 display panel support
-Date: Sat,  2 Jan 2027 11:22:18 +0000
-Message-ID: <20270102112221.5509-1-illania22@gmail.com>
+Subject: [PATCH 1/3] dt-bindings: display: panel: novatek,nt36532: Add Xiaomi Pad 6 panel
+Date: Sat,  2 Jan 2027 11:22:19 +0000
+Message-ID: <20270102112221.5509-2-illania22@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20270102112221.5509-1-illania22@gmail.com>
+References: <20270102112221.5509-1-illania22@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,32 +114,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Enable the Xiaomi Pad 6 (sm8250-xiaomi-pipa) display panel.
+Add the xiaomi,pipa-nt36532 compatible for the Xiaomi Pad 6 panel. The
+panel uses an NT36532 controller and requires two additional 1.3 V analog
+supplies, dvddbuck and dvddldo, besides vddio.
 
-Patch 1 adds the xiaomi,pipa-nt36532 panel binding. Patch 2 adds support
-for the Xiaomi Pad 6 panel to the existing Novatek NT36532 driver,
-including its 120 Hz, 90 Hz and 60 Hz display modes. Patch 3 enables the
-Pipa display nodes and describes the panel supplies, pinctrl and DSI
-links.
+Signed-off-by: Illia Novikov <illania22@gmail.com>
+---
+ .../bindings/display/panel/novatek,nt36532.yaml  | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Pipa uses the existing SM8250 dual-DSI path, with DSI1 clocked from the
-DSI0 PHY PLLs via assigned-clock-parents.
-
-Based on earlier downstream Pipa display work by Luka Panio and Armandas
-Kvietkus (rmux).
-
-Illia Novikov (3):
-  dt-bindings: display: panel: novatek,nt36532: Add Xiaomi Pad 6 panel
-  drm/panel: novatek-nt36532: Add support for Xiaomi Pad 6 panel
-  arm64: dts: qcom: sm8250-xiaomi-pipa: enable display
-
- .../display/panel/novatek,nt36532.yaml        |  16 +
- .../boot/dts/qcom/sm8250-xiaomi-pipa.dts      | 122 +++++
- drivers/gpu/drm/panel/panel-novatek-nt36532.c | 468 +++++++++++++++++-
- 3 files changed, 587 insertions(+), 19 deletions(-)
-
-
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+diff --git a/Documentation/devicetree/bindings/display/panel/novatek,nt36532.yaml b/Documentation/devicetree/bindings/display/panel/novatek,nt36532.yaml
+index c1ab793dd..4e56707e2 100644
+--- a/Documentation/devicetree/bindings/display/panel/novatek,nt36532.yaml
++++ b/Documentation/devicetree/bindings/display/panel/novatek,nt36532.yaml
+@@ -14,12 +14,22 @@ description: |
+ 
+ allOf:
+   - $ref: panel-common-dual.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: xiaomi,pipa-nt36532
++    then:
++      required:
++        - dvddbuck-supply
++        - dvddldo-supply
+ 
+ properties:
+   compatible:
+     items:
+       - enum:
+           - csot,ppc100hb1-1
++          - xiaomi,pipa-nt36532
+       - const: novatek,nt36532
+ 
+   reg:
+@@ -32,6 +42,12 @@ properties:
+   vddio-supply:
+     description: regulator that supplies the I/O voltage
+ 
++  dvddbuck-supply:
++    description: regulator that supplies the 1.3V analogue buck rail
++
++  dvddldo-supply:
++    description: regulator that supplies the 1.3V analogue LDO rail
++
+   ports: true
+ 
+ required:
 -- 
 2.98.0
 
