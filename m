@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798884081;
-	b=i/8aZ0XRtJP/E85zVQt8cGtTlOnGWqg/JaSbgCrXR4oyKPoEs2awLMFofBGlYwVuc4Dp
-	 7AZK6IfEE1/JpxfkjhdGv0cJYRHVd/OjoRVEN3kBIrK+QUQFvi/LPhZQKBl8MMF8YiFUZ
-	 zhyM6WDq/BXKq9tOl1UGq0+7ijuX0KaDUAxaqpqfArNAaJr6+EcCPGxh4whlWF3J3puhD
-	 df60XjBO4eTXqD9RMhocFrZRBI1cFmjvj2Obj9xq7H4uw4qlcOOnJLX2xtLvRKDSUYIUi
-	 hH0qrkm8jp5Xx0yGg2O8OPGwXX8WYTWsVTBhbooFw2dfLyYjZ/21b4qOoLohFw7UxMw==
+	t=1798884120;
+	b=JMUEsoNYmtA2y6AfUn2ip4plzVxXCJgG20YdelbloF3HRMWLNFz/BSVitnpsCj0rPDPB
+	 Yl1gIEf8C0BuKNTx2Uyz0128n2a7ohcE2PRX7ibGTLrEKy9RCMuMq4Z36x9Y3iBymE2Om
+	 xSwuzKhvTGJeyw9L/1cn1s4+2BvISkjdSCfcbsbasOgpRYPIdWN3NffSGYCWyAQ5Czytv
+	 paaTTAQKOT5b+cIPDpOCiSSXSnViuYMAY353v7YFHg2EC17yQKvc8Q01nz0tkMM7w95H0
+	 PPMqKMl7Vlg/Spbr2prbkM+qKA/AxquGthPXwXj46JO0iaOfDzgCsLhKzeQNUFwRGCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798884081;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=acxNCqdpEgZFu1jp2T3LyH4ewEXdPUc9ewANeSZTlK4=;
-	b=Rtvqo4TE0wKF/v0sZB1OocfOtrUv/e1/mBjHSaNJ8H3L8VRdzgq29wubtza/fXJKJWSc
-	 GOjPic3SVJl5SMjMyc1jipknEEWmlti7OTxaDL/T398pQUHTq5VXquo56sEFWgpMiFtC5
-	 B9qjCXeDJDAlXFnqUZEcrqsYfmDfnnGnGMgawf+q6eu5/j7u7lucJibs/DTegtapoObm0
-	 HrWqzBvI2blWZuNXBclnesX4N/buVOfdNHCxyzUGZ8NKbOwHyYbWI19QjTW3gYRdvIhZy
-	 3zYQl0XqLpa198Faeo3iNQyGmpEktPU1uAnPpGYkCfXbmH7UflA6XGETX//ddMJLV7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798884120;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3ar45w+VEtlBZEjctg0Ly98zVpfMOuJO4i2QoFnWjf4=;
+	b=rKHBxkhRCNFtfM0y0C1LfH5I161N4xTwcAsd+zElVtD9SPWYetKxOEqC/sCPmXZge1E9
+	 3rAhBJZPAqnzF9nMmkUgRkzpPvctIwxhol+FoeBgQTs+chZs2PX29OLDH6/h2wyDAaUyz
+	 WvnI6lKbIGXyxFbw1m4C9oELtdAg03qFv0G30CvDXPhQOFMzrNWnVTgkPtKkrdxQNl1Z+
+	 ELoHdywoP5QoeSYPBREyesX3A6x9eDDPAW7ARx17ABaGqx5z2q7OunwtxF3vJeYRZ3Zk8
+	 vcgYig9jw89KnONIVZakfhW8GPgzom4T83aTe9DbW9iwm6x9iWRTcMxxeAYX4UhlMSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=am9iLLHK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LA1zxdjX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB30606A684;
-	Sat,  2 Jan 2027 10:01:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 378B6606A31F;
+	Sat,  2 Jan 2027 10:01:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=am9iLLHK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEEDE1F000D1;
-	Sat,  2 Jan 2027 10:01:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LA1zxdjX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 413F31F000C4;
+	Sat,  2 Jan 2027 10:01:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798884081;
-	bh=acxNCqdpEgZFu1jp2T3LyH4ewEXdPUc9ewANeSZTlK4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=am9iLLHKU7hWTH52KWap0GYSnhf/nFtiEfZxrjkNFcSek7m9pOESJ8CobOYCipABn
-	 Fodf1jFjxb/RNNonodIJEJunugCJmLTowwtELIuQtGYZysmEt9COGKZOTgb0S0xADf
-	 wGqdHmFrpe1HYXbt05mXDHpdu/cQ7198jZlyKL4DyPGNUrAdfZVrO5yoWk+sJy876J
-	 fqYJyBKpAjSTu2mXRb7a5RB5Qw/yEg6J69WiZLYJAPK/G4KTdtcu6mevUgySUouxXM
-	 q0RZfHbCRUcGWQ2RHY4YcCDxsH3plH2DUFYdalOqanaGn6+BX7TfoZCfnk78s0C4s/
-	 VSmILKKXqTYGQ==
-Date: Sat, 2 Jan 2027 11:01:17 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Matthias Brugger <matthias.bgg@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>
-Subject: Re: [PATCH 06/10] dt-bindings: timer: mediatek: Add MT6763 system
- timer
-Message-ID: <20270102-expensive-able-scallop-bf4bca@quoll>
-References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
- <20261231-mt6763-initial-v1-6-5511d03af302@erikinkinen.fi>
+	s=k20260515; t=1798884119;
+	bh=3ar45w+VEtlBZEjctg0Ly98zVpfMOuJO4i2QoFnWjf4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LA1zxdjX4uf/+09/bmjKiyq4kDEso3PIHwUloJ9iCESCZqxbjVj95djcCIGYt62ck
+	 FRcEfHumNJ10F0sKGvWEAQR1yhp76fDou7aRqORIG9H8BSAoEkRx9CvZeaoxyEOpRw
+	 OB3XeRlKrmjq32Du09Wyk5n0EhVrx6dKx3bJIPZMwt29OLaG1PYqud0hNO+xh6VIuT
+	 lDemdczGRQ1/+bvXtnQdg8NeU22zrlfLTl4w6obsP/0m/+V3s4cNAZo3YdVxStv/3O
+	 CDpMNO7xqaE5TKncakX36EmeFrJmDwml8kAi8TnPa1lh8fJZJcgCj8ZgFbIL2AxvX8
+	 qeKReYo04Unug==
+Message-ID: <sashiko-outbox-295295@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 5/6] ARM: dts: zte: Declare nodes to enable the
+ board's dwc2 controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?U3RlZmFuIETDtnNpbmdlcg==?= <stefandoesinger@gmail.com>
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, linux-phy@lists.infradead.org, linux-usb@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com, lee@kernel.org
+In-Reply-To: <20270102-zx29usb-v3-5-2faf7ef5fd8f@gmail.com>
+References: <20270102-zx29usb-v3-0-2faf7ef5fd8f@gmail.com>
+ <20270102-zx29usb-v3-5-2faf7ef5fd8f@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,35 +61,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261231-mt6763-initial-v1-6-5511d03af302@erikinkinen.fi>
+Date: Sat, 02 Jan 2027 10:01:58 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ARM: dts: zte: inverted otg and utmi clocks in usb@1500000
+--
 
-On Fri, 01 Jan 2027 01:45:58 +0200, Erik Inkinen wrote:
-> The 13 MHz system timer on MT6763 uses the same register layout as
-> MT6765. Document the SoC-specific compatible with the MT6765 fallback.
-> 
-> Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-> ---
-> 
-> The MediaTek timer binding uses both -timer (MT8183) and -systimer
-> (MT8365) for system timers. I used the more common -timer suffix for
-> the MT6763 system timer at 0x10017000.
-> 
-> MT6763 also has a general-purpose timer at 0x10008000. On MT6795,
-> -timer identifies the general-purpose timer and -systimer identifies
-> the system timer. Would you prefer that convention here?
-> 
->  Documentation/devicetree/bindings/timer/mediatek,timer.yaml | 1 +
->  1 file changed, 1 insertion(+)
-> 
+commit ab5bd5119f51dc95243a838e46e12fd677acd209
+Author: Stefan D=C3=B6singer <stefandoesinger@gmail.com>
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ARM: dts: zte: Declare nodes to enable the board's dwc2 controller
 
-Best regards,
-Krzysztof
+This commit adds the socsys syscon and dwc2 USB controller nodes to the
+zx297520v3 SoC device tree, and enables USB on the D-Link DWR-932M board.
 
+> diff --git a/arch/arm/boot/dts/zte/zx297520v3.dtsi b/arch/arm/boot/dts/zt=
+e/zx297520v3.dtsi
+> index ebac3cd137df4..16c6e0dfb0623 100644
+> --- a/arch/arm/boot/dts/zte/zx297520v3.dtsi
+> +++ b/arch/arm/boot/dts/zte/zx297520v3.dtsi
 
+[ ... ]
 
+> @@ -176,5 +185,21 @@ uart2: serial@140d000 {
+> =20
+>  			status =3D "disabled";
+>  		};
+> +
+> +		usb: usb@1500000 {
+> +			compatible =3D "zte,zx297520v3-usb", "snps,dwc2";
+> +			reg =3D <0x01500000 0x40000>;
+> +			interrupts =3D <GIC_SPI 41 IRQ_TYPE_LEVEL_HIGH>;
+> +			clocks =3D <&topcrm ZX297520V3_USB_WCLK>, <&topcrm ZX297520V3_USB_PCL=
+K>;
+> +			clock-names =3D "otg", "utmi";
 
+[Severity: Medium]
+Are the "otg" and "utmi" clocks swapped here?
+
+In drivers/clk/zte/clk-zx297520v3.c, ZX_CLK_USB_PCLK is the AHB bus clock
+for USB register access, while ZX_CLK_USB_WCLK is the 24 MHz functional
+clock.  The dwc2 binding and driver expect "otg" to be the bus clock and
+"utmi" to be the functional clock.
+
+Paths like dwc2_drd_role_sw_set() enable only the "otg" clock before
+accessing registers when ll_hw_enabled is false, which would leave the AHB
+bus clock gated.  Listing ZX297520V3_USB_PCLK as "otg" and
+ZX297520V3_USB_WCLK as "utmi" would match dwc2's expectations.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102-zx29usb-v3=
+-0-2faf7ef5fd8f@gmail.com?part=3D5
