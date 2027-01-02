@@ -1,49 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798906044;
-	b=RR2k4zkNu/+xEtW82wDki94ebM4g/jIRieX0TwpKszETmEUCujCKsELeGar6d6OmDcCy
-	 HsI1DJmnEQ7XOrbDqnizOXAz8naIL+kr7IGzcSadi589eeEp/h6p5i1uR8BcKBaIl6YzW
-	 0EYactxITDDJaue1z/TMn6tlCaL8UE7A5oojkYi7TZzbE44OlvVmtoRKwbDBMYT2uh82r
-	 75O53QfJDsgJEMBpQ/TyiCKQTEwG2DIHcyrDosasUv7UWcsHfdafwcoqfMexUNv4Ae56k
-	 PSQsOkN8vrfqqXaiARaChD3yzLe1XKJ/GUv0nxYsMyZMmy0nvjymvVCTLdLwuBNQRXA==
+	t=1798911628;
+	b=ZJlw3eyno5B8/bL/eNcGN179dh6DRa7fQ6hsD8ZbzKF2DnlNEwJaQ/FSsDgJMxRq7Gq4
+	 AQSmx9W3JaJIlvFpkDxYekYLy2038fe/6UMDhMO1CFoGzn3Y7AXwTlRm+thNF24mmIJum
+	 x616vZ2Dqe1I2OlWsPLcDegA9kjF5BkunSRmwP4UYow+AczQ0KzrNUQr3yl3H183S29T5
+	 bY8yCzuvVwosHchi3HY4hy60fL8GVDaKUZ+2Bxx6Oz12HQCBiGgCE6wC2no17CAiwa0GO
+	 5BRjL/s/tP5qqNaRSjqcN+W02VbU7N9DvnkFMzZIoFs+g/7jnC2yMbpfvQ7XvbdE8dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798906044;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:X-Mailer:References:
-	 In-Reply-To;
-	bh=E2g2572R6bOOSntYtKxAhcfSjTno+dHMA+zhOptl9vw=;
-	b=1BkUzjmin4MEWpADRhbX6fFbuoFfhxkJJPEmMOfgecQG8aQz3Pidc3XC3T5g3ocq15xY
-	 ufv9/xk40h5fKCigrJAO2jYlhX/MIOCAP5CtOk+pY8+WDGt/z5WwC82jAqaR3BgrJDfgq
-	 c7N3VD4L+UTPpcCNJxPEPRCSI+I2py+dg3ByXW1sQadYJY/67S+RshTGK2GmkTIDB+9j5
-	 rcw2z5s1O7Qir16RCkny0/GS96ODIR96Wi3blk3XcC8aqRO28QnT/ZSly2gWLpsJ7XxYl
-	 sn2VXJSO+uElgBhZe80Sc0P7Bbsk2cQrBGxn3fpFfO/VfCUfTD2OGtgynj6gjMyYOlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798911628;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zQmZUeCXVRhFtfOOvlMNu+IU3ErxENd+exZOczRAgrU=;
+	b=Un+u+WftAYwzHd5MQ+UkIPYVRqXtTlgszM/fwlpEQUOpawpeXrwGozUV8AOCFy57Rs+e
+	 tID5ll4v+aFw5+TGQjpUl6v9ud/Suw3FGY1b35aDIgOqS4Hjdfv6EaT/hFwT1azE+cmcS
+	 SUcb/ik4JuXozl2JwfQfGcOnAt4YoJ/69WqsG9VUf/Uuh1rgvuus1WPKBqZmvlZbrGrkB
+	 pvxkaD7HKAw2cyKo/uNjJxfrd8TileWt8x5KJevQaO8w562hMJlxMzQKHuz4NO55AvN9T
+	 /S8MUSSWLVKj9jEO2V35A9vRRhWVdwDPg9EArWed7wM9UM3jjxxF0OI1yIlX+ifzQHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jakkapong.dev;
-	spf=fail smtp.mailfrom=jakkapong.dev;
-	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail2 header.b=2YjHfqJs;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=S3uOT+YE;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=pass header.from=seznam.cz;
+	spf=pass smtp.mailfrom=seznam.cz;
+	dkim=fail reason="signature verification failed" header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=gaUJAqPl;
+	arc=none smtp.remote-ip=77.75.78.210
+Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B408606A31F
-	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 16:07:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B408606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF299606A31F;
+	Sat,  2 Jan 2027 17:40:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF299606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seznam.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seznam.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail2 header.b=2YjHfqJs;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=S3uOT+YE
-DKIM-Signature: a=rsa-sha256; b=2YjHfqJs4HgbjCRR6cbgs44DrDM1XkZ5qc3ws7WAAf0D+xs1goMiZj7SGX+qm1OeEGMs8a4nOI6tMlHpL/GY9LAvhIDKkPc6SHwr0Z5uZyLOwCxE5SO3Z8LoR1KZVHf/QeQgnkzq27NyXKB+h13RKfKQO77A/7KLMlFw+irPkNw/XX+hmloAZRcP9ES8mwjqgcYgsW8mTa+hZs49K1mTqu3ljHxM2gjPy+OxXWbZF5BGlWU7g2ez1FiEvZ8nwtGc5Umt6sCMvRarxkewfLjrRguD2/VUxpS1LQNzRbY5P4Y2KcUjbJosLuUnLBrS2I5O4eqvwZEO3AaFSOg3XwpTCA==; s=purelymail2; c=relaxed/simple; d=jakkapong.dev; v=1; bh=a48lEjRKLLEPMfYGNnVN1vLQ4gbIodAsEZO2ylegDJg=; h=Received:Date:Message-Id:Subject:From:To;
-DKIM-Signature: a=rsa-sha256; b=S3uOT+YEN+9JFGuhOV5O9t5/iOqxIwSYiSKXXWH9aqS3ojeLBX6DxnPzpRQ385rx8mqwZDIO2W+TiAW0zAPMsqpA20CGNJ0wX8Bt+UoQtmeg9fts+daeVS6gr1JdtOGbWb+wdpVBcbJ4K92nMRquY6xZGH2MmgcUVQSBMxZN/qJ1fvQHvFGrb3iFLh9PvxvqNCd5phelh+Se+1Py7RHXl9s4rXW5Omo8G1WRiEKF+VAWqRIbhkj1ocbdfkWB7+2brdZ72YWDX+W8EoA2AhGsL14TFL8aJyl7WBnLWsA46eup4BW8LTCrxfP8XOCtnoub4m/k7HsP8m7o6/trVPhSnQ==; s=purelymail2; c=relaxed/simple; d=purelymail.com; v=1; bh=a48lEjRKLLEPMfYGNnVN1vLQ4gbIodAsEZO2ylegDJg=; h=Feedback-ID:Received:Date:Message-Id:Subject:From:To;
-Feedback-ID: 1845159:69071:null:purelymail
-X-Pm-Original-To: devicetree@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 115590746;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 02 Jan 2027 16:06:53 +0000 (UTC)
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=gaUJAqPl
+Received: from email.seznam.cz
+	by smtpc-mxd-6bbcf5698-nhqn5
+	(smtpc-mxd-6bbcf5698-nhqn5 [2a02:598:64:8a00::1000:a12])
+	id 0939ca5cd96f31ca05e534de;
+	Sat, 02 Jan 2027 18:40:05 +0100 (CET)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=seznam.cz; s=szn1;
+	t=1798911605; bh=JFogCY6ISesno/zH6wpPgAloJ6PcB39+faKttlQy4Xw=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	b=gaUJAqPlhpKxd+2rQBHhCTVzyj2ah0pMQgVL9n1aZ6XgePnKswhP7b7yrwdf7j5zU
+	 lxcg/DVQtQYk8gyVJkWQBWwd30DuyCfPpf9PbVda36/i1pztdD7LlAsY5zXIEx7y3Z
+	 wLkxrJLI+tMThR/zDebLUcCWKGHKynbpkRh4SR09r0CXkYvhdR9Ckz8dy7T5d8QaQB
+	 zlEma7g+fLw86RSbW6FxZ6EIgfZyR2dXVvQE7x++uVbH5f/+W2xk1GYl8EJrYTi7Lf
+	 1a9WcrpL2ilgR9BMDkqA0ZEcb9kW5BMWQU92G5kZ1YpciqR1dnVtn8Z8HFeBrVohuz
+	 dfMJ27ANcCh0g==
+Received: from [127.0.1.1] (nat-118b.starnet.cz [109.164.49.118])
+	by smtpd-relay-5dfd47847-5hm4h (szn-email-smtpd/2.1.9) with ESMTPSA
+	id db49c610-caf5-430b-9b64-9fe6d924a0ad;
+	Sat, 02 Jan 2027 18:39:58 +0100
+From: =?UTF-8?q?Miroslav=20Mr=C3=A1z?= <mraz.miro@seznam.cz>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Erikas Bitovtas <erikas99876@gmail.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	=?UTF-8?q?Miroslav=20Mr=C3=A1z?= <mraz.miro@seznam.cz>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH v2] arm64: dts: qcom: sm7125-samsung: add extra memory regions
+Date: Sat,  2 Jan 2027 18:39:57 +0100
+Message-ID: <20270102173957.3891445-1-mraz.miro@seznam.cz>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,71 +75,106 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Sat, 02 Jan 2027 23:06:47 +0700
-Message-Id: <DO0QYJATQ6NK.9ZEVLB8HJR9P@jakkapong.dev>
-Subject: Re: [PATCH v2 2/2] iio: magnetometer: Add Bosch BMM350 driver
-From: "Jakkapong Saksrisuwan" <me@jakkapong.dev>
-To: "Jonathan Cameron" <jic23@kernel.org>, "Jakkapong Saksrisuwan"
- <me@jakkapong.dev>
-Cc: "David Lechner" <dlechner@baylibre.com>, =?utf-8?q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, <linux-iio@vger.kernel.org>,
- <devicetree@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261230095035.33492-1-me@jakkapong.dev>
- <20261230095035.33492-3-me@jakkapong.dev>
- <20261231141759.7107423c@jic23-hlaptop>
-In-Reply-To: <20261231141759.7107423c@jic23-hlaptop>
+Content-Transfer-Encoding: 8bit
 
-On Thu Dec 31, 2026 at 9:17 PM +07, Jonathan Cameron wrote:
-> On Wed, 30 Dec 2026 16:50:35 +0700
-> Jakkapong Saksrisuwan <me@jakkapong.dev> wrote:
->
->> Add a driver for the Bosch BMM350 three-axis magnetometer on I2C.
->>=20
->> I2C reads of this chip return two dummy bytes before the data, so the
->> registers are accessed through regmap with a small custom bus.
->>=20
->> The factory calibration is read from the OTP at probe and applied with t=
-he
->> same fixed-point arithmetic as the Bosch SensorAPI v1.10.0. Neither the =
-OTP
->> layout nor the arithmetic is in the datasheet, hence the dual
->> GPL-2.0-only OR BSD-3-Clause license and the Bosch copyright.
->>=20
->> This first version supports direct reads of the X, Y and Z axes at a fix=
-ed
->> 100 Hz output data rate with two-sample averaging.
->>=20
->> Datasheet: https://www.bosch-sensortec.com/media/boschsensortec/download=
-s/datasheets/bst-bmm350-ds001.pdf
->> Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
->
-> Just one question.  Why did you choose not to provide a temperature chann=
-el?
-> That can be useful data for checking calibration code etc is working as e=
-xpected.
->
-An oversight on my part. Can add one now that the rest is up to
-standard.
+From: Erikas Bitovtas <erikas99876@gmail.com>
 
-> Other than that, only thing I know of that is oustanding is the question =
-sashiko
-> raised about a commit register for ODR and averaging parameters.
->
-Can add normal mode configuration now, if the rest look ok. It's where
-the commit register is needed; to do "live" reconfiguration.
-On my todo list for v3: add access to temp, normal mode config for ODR
-frequency and sampling rate, non-blocking ID check with message on error.=
-=20
-I'll wait a bit if there's more comments coming in.=20
+The kernel attempts to write into one of these regions, which causes the
+hypervisor to crash, resulting in an RCU stall. Add extra memory regions
+from the vendor kernel to avoid crashes.
 
+Fixes: e3738a846e67 ("arm64: dts: qcom: sm7125-samsung: add initial device tree")
+Signed-off-by: Erikas Bitovtas <erikas99876@gmail.com>
+[Miroslav: dropped a question from the message, added Fixes]
+Signed-off-by: Miroslav Mráz <mraz.miro@seznam.cz>
+---
+v2: Take Erikas's patch instead of mine, as suggested. It also covers the A72.
 
---=20
-Best regards,
-Jakkapong Saksrisuwan
+Tested on a Galaxy A52 with the base commit below plus other patches for
+this phone. Running code from 4 GB of the remaining memory no longer
+hangs. Without a reservation it hung at 0xb0400000 in 3 of 3 runs (older
+kernel).
+
+The tests were run with the help of Claude Opus 5.6.
+
+v1: https://lore.kernel.org/r/20261231014816.267301-1-mraz.miro@seznam.cz/
+
+ .../boot/dts/qcom/sm7125-samsung-common.dtsi  | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
+index 8ad5d3947..14615d0f5 100644
+--- a/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-common.dtsi
+@@ -158,11 +158,41 @@ cont_splash_mem: memory@9c000000 {
+ 			no-map;
+ 		};
+ 
++		dfps_data_region@9d700000 {
++			reg = <0x0 0x9d700000 0x0 0x100000>;
++			no-map;
++		};
++
+ 		qseecom_region: memory@9e000000 {
+ 			reg = <0x0 0x9e000000 0x0 0x2000000>;
+ 			no-map;
+ 		};
+ 
++		kaslr_region@a0001000 {
++			reg = <0x0 0xa0001000 0x0 0x1000>;
++			no-map;
++		};
++
++		hdm_region@a1000000 {
++			reg = <0x0 0xa1000000 0x0 0x1000>;
++			no-map;
++		};
++
++		rkp_region@b0200000 {
++			reg = <0x0 0xb0200000 0x0 0x200000>;
++			no-map;
++		};
++
++		uh_heap_region@b0400000 {
++			reg = <0x0 0xb0400000 0x0 0x1800000>;
++			no-map;
++		};
++
++		ss_plog@b4400000 {
++			reg = <0x0 0xb4400000 0x0 0x200000>;
++			no-map;
++		};
++
+ 		pstore_mem: ramoops@b4600000 {
+ 			compatible = "ramoops";
+ 			reg = <0x0 0xb4600000 0x0 0x100000>;
+@@ -172,6 +202,21 @@ pstore_mem: ramoops@b4600000 {
+ 			pmsg-size = <0x40000>;
+ 		};
+ 
++		sec_debug_region@b4700000 {
++			reg = <0x0 0xb4700000 0x0 0x800000>;
++			no-map;
++		};
++
++		sec_debug_autocomment@b4f00000 {
++			reg = <0x0 0xb4f00000 0x0 0x1000>;
++			no-map;
++		};
++
++		modem_shared_mem_region@b5000000 {
++			reg = <0x0 0xb5000000 0x0 0x6000000>;
++			no-map;
++		};
++
+ 		rmtfs_mem: memory {
+ 			compatible = "qcom,rmtfs-mem";
+ 			qcom,use-guard-pages;
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+-- 
+2.53.0
+
 
