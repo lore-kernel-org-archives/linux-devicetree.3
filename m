@@ -1,105 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798898565;
-	b=H/n3wYb95dMO7gJrahbAauBVYYHwi/7PVzmvHKxUo8lL+n4+dp8DiN587PaxxrYjxebG
-	 WG8KlgZXeII3aSsP+UzLcyrpVGsuZXK0o9neni7PmKOolY6MDHZo3QBGeJe3/3VDjYIg8
-	 kDT818MgMMtxjU6YY1KIg6b0nw0tJK6tqsXPFY6oqkcUJ/vbVoo/mwO8ytlzXOeGxMYpL
-	 y6LNoX9U+lxjhNBMxkBXxevk/FeUWEeZHWoVQjjPXGeMJVh7KIAaRDjK3ub67nCQxY+yN
-	 yl+NCTYrkxigMfOcYrjlQ1jN5G0l22x0wrR+tBhCqY2qLH2pLpIs8s65EyIHlQaKMeA==
+	t=1798898679;
+	b=QOIVvnB+CE1DuB9ZH41XxYylSQDGJ4bImeokbudR785r9UTSZJjZYOdBHFgu9+tO4KAL
+	 1jvUifJPFwkIqW3y14rco8YFaa8btfG+VUQG6fKzXtxGwD1o5QLDDRnCuK1ipJs5MhhU2
+	 9ftRPqTOk5+vKunGkDKNXCblnJCQTwdb5ej872tz0rJhCb+WnImIiEni2VnJSOx7AnE18
+	 pLeL/orw1eW1tRVjPFzG8hFVlb4PXgxq74epqiXEF9GFV3EztYCAYmYmG6UzRZ4Q9El6m
+	 OXvSK3jF7FmECNp+LyiiGfX3iGHU7cdfno7xrd0WCB/3n8wu+gc5WaDmT4+hkCCLesQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798898565;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798898679;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Vje/xzVZKNoh/lIK+d2jI6CCEwO44jMug783/d+iLHY=;
-	b=p8C010Ajj6p2EDGLSnEGqY88GcNorSHxudlUWlr92MJ0EJHO46YXJqp+Gn2YGFDK2w9A
-	 AjRxeNPz/nYq816tnRPv1XzdQ8Ix0ATXA5E1SdgC/30TaJNcRv5WCZfVOhFSupItyxlpS
-	 H9cXMSlzAZnKBKab5acyE8vxqxgkxzkrgZrrn1K549edgmHPUDFLYN7txFeeX/+PJhycd
-	 1Eee+1//tS86x+gUPFuhYwGW+C+2SS21XQLC5Yoyih5hZ6jD8z+gVfrvlBQDpbRXTuluR
-	 7vJZ31XtlJwiDE7FPILE4ULfRP4LLQAxZhQzfNAJ8BlOighg7PjBcqQO0apOfrUjeiw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Rxa1mT2Y9FnspYb4HohitfVDJQKSXzLInTNeLwZlvIw=;
+	b=ThgqgnfqIyCtBrB4rYhM6MZlocgN63izfFwBsLFtzTErKHvjRMYLjs68hvtaWhcRWmI8
+	 JOofGL71najmV//7f+JDaLZBEP7vHKl56CQiUXHsO3IBFWEnQbdOIRB/qKZGyZBxOWAxb
+	 qCkVAgxB3nYphlfJzsMKZE/Qg7BWc1/UgZoL2lTEUZC7SLnPZxykNefmT7UPUsbiRA2pk
+	 Pfxt12usTQWa20gRg81zg1pTyiDbfOcjg0f/2+p3L/R1xier02Kk3f1msx50tpXZB0+Bv
+	 DpdfLA5HPTZWqn8KYiU4erjstBFEbwiNXXT0rHDpLRFFFNVjPde3o6xyebDIDLb68KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DbwuFgv3;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OLREzWBH;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3707606A689
-	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 14:02:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3707606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA7D606A683
+	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 14:04:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBA7D606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DbwuFgv3
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38af265f23cso20924821eec.1
-        for <devicetree@vger.kernel.org>; Sat, 02 Jan 2027 06:02:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OLREzWBH
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f8c4dee3ceso5679535ad.2
+        for <devicetree@vger.kernel.org>; Sat, 02 Jan 2027 06:04:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798898563; x=1799503363; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Vje/xzVZKNoh/lIK+d2jI6CCEwO44jMug783/d+iLHY=;
-        b=DbwuFgv3UJbpboTuyAvxyyO8Z31glQ9qL2QdiHt8LtAV9rRW5/S5N/9p7DOZWPuUno
-         W1yPKj78EEtLhTIeuw/oKYNFyqfj0gTsjjv8k7ulmiqFffw5VZjc7FYmLRdNhzB5PQP+
-         IA3DvyawH1QwYoXCsCyCInc0xsqPuLGhMrSNMEWzXYyntgxkVcKS2YHoaMeNsTmqGuQ4
-         JOVbdn2Ef7SJX3k3F0Z2161Qul6q2ZmO2+td5iZYDtJhb6bRUebtPZ3D4trGNr81tbWq
-         daU02YNzuhJVMZdMP7DkDbwXu2gQ+ztgyUkJ7pTdJUbW2AZMdxjhWJmv/Ua3wL+ZaL0y
-         6lmw==
+        d=gmail.com; s=20260707; t=1798898678; x=1799503478; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Rxa1mT2Y9FnspYb4HohitfVDJQKSXzLInTNeLwZlvIw=;
+        b=OLREzWBHYRPMCGL2g9ROi6FZtYbYHiAdFxvVm2LVvCm+ol0oZBG7m2tLeiVBFH9cBd
+         b62y4yu7qTYb4FahMkO+7f4MgIibVU2jE0lH/SOjjUKzFZGjeKWl8jSt3+WKKAt+bDt2
+         bd5/ICYot8Zbf6zqRFfjwZCAAUD26h/rKcaKa0d436Au3HjwsIFNelfSdnebiU84Q3Xg
+         Ss/Y2oxYjAcS/fcu+WVq85vKNxC/1cppahcitrxdpf5AY3m5preq7Q41vy+llA35X3OF
+         9DFQ4XG4dXFl9zyp7PFT5GKKSNKK4dJCmmDj0Ipng4sqVRBBgrUC8P7B+oY8BreHU0mJ
+         Y7Nw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798898563; x=1799503363;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Vje/xzVZKNoh/lIK+d2jI6CCEwO44jMug783/d+iLHY=;
-        b=QQ91rq3mBrY0CpXW0Kp3ga9X6S2617LY+dAKOV3rycQg6jABXIB+kvYZOowEpWpCtM
-         Gncr7oIY4Sbfej223JgFDauPc4KqTwxC87o1flzzv3065RM4Pvo3Wc5b6AE4ZPu06Ka6
-         rLB7EP66h1WTO90Pd0ZGpp5ifMpp02b3B1Fp51fJfSiZuKYBxipGKn55oG4+VasdN3eG
-         54ipWaqxRGgE1IjqgzhMhtj4Qpb3PVaw3CYt8NAhoEi+dsPM9bnZ5norA/bSMXPM4YHf
-         aeQEW45r89ekUu5loI6vBITMCQoJyXDxE9inhoqKmp2qfWqLgG+pROXBJcNEXu7pSV6p
-         5FEw==
-X-Forwarded-Encrypted: i=1; AL+hErEFBPqCzehVmykUIhG8whaz2p2TOgnZM3ue8j0PuE3Yofy26QPfkSCMSTYQtz9KfKmzjkpUObPvMNs2@vger.kernel.org
-X-Gm-Message-State: AB4q+uFhAzbUDZ5NtpZs3af75oTEbMlx+yuKEoK94w7nYZ1yvEsbKbiF
-	EUS/HcXhJElKjPinmmiwkdAZyeRwPzP6YEW6oVp5e8xPA6hJ+U1dCaEo
-X-Gm-Gg: AZFdTZfhQn35MVisSEODTCTDguTYXZRSY62iIbmQ/pkMwelzXQZWzDfHoQFm18NULrw
-	O1LnP5ynE9tZTA2i70jRUH2BY9LQo2YebqhfGThMvpxYDykvqTGUP9/HE3hL4ZKCRN5shpXOTM/
-	kIKmEaJTR7zFxyjqe11fKK5qRojHYFAfBhqn3JYwbl36yjxB8TjeBl7GPK2Dry30Najrv4ZpYdb
-	+45I7vSYQg6Dn557kkASHk0b2cGAoGwbzikJG5FZoALONfGRMdl/8Mr3GlON/luMIJnDSxFPUEl
-	zrr1KkbUqoPo2b+7UllidT0oFlN/FBokaqHGXDb/U75sK3qopg6DcaRCaqcSbITiCsCcUEZ24XA
-	rTuvKgzFzBBc7wXsliNmcpcr28n7J/QmIn+NERhKEpfdfV2G7CKGe6lAHYStrdMn2q+LNyhEKBL
-	Gnfx9rA7iHYodmZ9C3gpJ6TOE7BUC3XIm4BgMbHxONgepk8mFJdgcIOq1X2fm2OiHk4uSWQi4TN
-	3iLR4QKkUbeswrkX/wmG4beEfy/3BYKMPMyqEfLpC075RE9zL9F7TObgKdOH4gVDA2FKvWj8qdD
-	Zs3NhnVXxblWpojzeB8fQTO0Wgh96aiPETI4SIbj0ODUw+yU93nqLRWpq8nhnvzHJE60UYthLr/
-	wD0OFcCPux3mieK7F
-X-Received: by 2002:a05:7300:cb87:b0:38d:675e:4dab with SMTP id 5a478bee46e88-38d675e4e36mr22810691eec.27.1798898562771;
-        Sat, 02 Jan 2027 06:02:42 -0800 (PST)
-Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm93678492eec.23.2027.01.02.06.02.37
+        d=1e100.net; s=20260707; t=1798898678; x=1799503478;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Rxa1mT2Y9FnspYb4HohitfVDJQKSXzLInTNeLwZlvIw=;
+        b=zaI1GTumyDWoUsF1O90nNxUPigg084b8c8VGQklmlw3dcp7YEkgOpB2+013jdUZI+f
+         0xzsT3PlGWM4LLXUh/koDWfwbNsk3vGj9dtqhOkUS4mDIcg/QqGpTmHTtr0vuNLYTUGH
+         XXkUAge4dOITy0R44KaSGdABaXrc9cSGYLhGQIe5nHH0rav4qpzQb1tMLI9BE3eYGuWT
+         LVw3e+B7G4LyFAhEtLQBC9wdJGsYm+XesVTWJNSEEGMPcInTen7WzFGR00ZyqYra9QN8
+         vmmJ1SMTf/TH30T6Vsa1KW9F4hvP3tY4NTNWcepckiOc3x0xWNBtOUwJJiiOBjujLCPy
+         7U9g==
+X-Forwarded-Encrypted: i=1; AL+hErF54wIwRyi6mlsVp6zVB2DlykPlNNpny5GKIf9hKHTsenIexmOHfPpnitRIPzrY/crUb+mnqN0ZO6bY@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcP+3i5tF58UJt95hceD4w4zWjGhFshCDTa02FznE48SbDShkW
+	JeDO3KNzAfxGrd9IYU4BwUS1niIGvw0lBZC8vCh/amwkN6yS5WQUq9fv
+X-Gm-Gg: AZFdTZfwe3qknCK63VtRMppT05I2URYVFc4bJNysOmacLlLsFWdbOmrAIqJzv1G0fax
+	Rtm+FpOXGSaAHjBKMs4QO8q0P1IxZK5bQHOfTJ69GpLKW2WULGq6oa2dLzCviS4gMbn+5qn/sQ6
+	LS8tVyQnUjrutpoeO04Vfzsx7Xpc9bA0lDqhQ9S0tWPqs2jRNmWB+TeK+qWz3gXjuoOAWXebXpH
+	5jIXGWpr44aeoCgU+44JLrZz/E7FF7cqCEyP+t+fyWXzmXlwbigrNUv2R1RFfievTgxSRsMAX/o
+	F0xUP+x+gMNXvLt9BqbvMbUIEBjMeXqj+VJvPkNEx6lh7z27ev1EJ1jUXlV+GEObFuygok2NdV1
+	kHuBhexWJr/G0j+/76jSvFxj9vSHC2b7i0P0GRQkaPSfIGM0lSH3Obe5ZymRUOfilnXkssov7rZ
+	ToVaJTbFKDf+JSyy21JAnxh9AcnE9MaYWHvNdsYJ4u4rmTQgTpYLpC5DuofuQmDJO9Tr8CX8QPT
+	70pJwDOWRYAhj0ALDUdQtTx+YjzA4VIplk7HSwHGDIjmEEwW+z1CoySHKfzIIIZCl+BuVZhe8PO
+	sDEoBjGCljQ4idOeu+7Pz6Vwmi0fwDfP2adkoY+Bk6tW6VFRjEOSgDFSsGaInjlMI6KwLvndz+l
+	c8fiakZzFG+KUjk7lvk/SS4psYW6tMahd6Rgoiiy4z35jhwdP
+X-Received: by 2002:a17:902:e949:b0:2ed:1b26:2bf2 with SMTP id d9443c01a7336-2f77210b946mr260972935ad.3.1798898678004;
+        Sat, 02 Jan 2027 06:04:38 -0800 (PST)
+Received: from acemagic-m1.lan ([2401:7400:c804:b668:6336:cbd8:5c5c:5bf9])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm289341205ad.19.2027.01.02.06.04.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 06:02:42 -0800 (PST)
-From: Utsav Balar <utsavbalar1231@gmail.com>
+        Sat, 02 Jan 2027 06:04:37 -0800 (PST)
+From: Ho Jie Feng <hjf3108@gmail.com>
 To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>
-Cc: Chuanhong Guo <gch981213@gmail.com>,
-	Sebastian Reichel <sre@kernel.org>,
+	Linus Walleij <linusw@kernel.org>
+Cc: Ho Jie Feng <hjf3108@gmail.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Nam Tran <trannamatk@gmail.com>,
-	Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-leds@vger.kernel.org,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	mfd@lists.linux.dev,
 	devicetree@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 4/4] leds: rgb: Add driver for SPI driven WorldSemi WS2812B LEDs
-Date: Sat,  2 Jan 2027 19:32:13 +0530
-Message-ID: <20270102140204.c890994975fe298c@lapis-mainline>
-In-Reply-To: <20270102140204.027e74fabc082e1e@lapis-mainline>
-References: <20270102140204.027e74fabc082e1e@lapis-mainline>
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: [PATCH v2 0/7] Add BCM47622 support to the BCMBCA PMB drivers
+Date: Sat,  2 Jan 2027 22:03:55 +0800
+Message-ID: <20270102140417.1204477-1-hjf3108@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,306 +123,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A WS2812B, also known as NeoPixel, reads one bit from each pulse on its
-data line and tells a one from a zero by how long the line stays high.
-Generate these pulses on the MOSI line of an SPI controller, with four
-SPI bits for each data bit, 1100 for a one and 1000 for a zero, so that
-the high and low times fit the current WS2812B datasheet at a clock of
-3.0 to 3.2 MHz.
+The BCM47622 reaches its Power Management Bus through the same PMC3
+interface as the BCM6846.
 
-A part of a chain cannot be addressed on its own, so ws2812b_set()
-encodes the three colour bytes of one LED into a buffer that holds the
-whole chain and sends that buffer with spi_write(). The buffer starts and
-ends with 1024 zero bits, which keep the line low for longer than the
-280 us reset time, also when the controller leaves MOSI high while it is
-idle. The chain reaches to the highest position that the devicetree
-describes, and a position without an LED is sent as dark.
+Add support for it alongside existing BCM6846 support by specifying
+the BCM47622 specific data.
 
-Register one multicolor LED for each part. Its subleds are in the order
-red, green and blue, because led_mc_set_brightness(), which triggers use,
-copies the colour values by position. Green comes first only in the
-buffer.
+Tested on the ASUS RT-AX55 (BCM6755)
 
-This is based on the driver that Chuanhong Guo posted in 2022.
+Changes in v2:
+- pmdomain: use designated initializers for the BCM47622 power block
+  (Florian)
+- Collect tags from Rob and Florian
+- Link to v1: https://lore.kernel.org/r/20261224073316.285601-1-hjf3108@gmail.com
 
-Link: https://lore.kernel.org/r/20221212045558.69602-4-gch981213@gmail.com
-Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
----
- MAINTAINERS                     |   1 +
- drivers/leds/rgb/Kconfig        |  12 ++
- drivers/leds/rgb/Makefile       |   1 +
- drivers/leds/rgb/leds-ws2812b.c | 220 ++++++++++++++++++++++++++++++++
- 4 files changed, 234 insertions(+)
- create mode 100644 drivers/leds/rgb/leds-ws2812b.c
+Ho Jie Feng (7):
+  dt-bindings: mfd: brcm,bcm6846-pmc: Add BCM47622
+  mfd: bcmbca-pmb: Add BCM47622 support
+  pmdomain: bcm: bcmbca-pmb: Add BCM47622 support
+  reset: bcmbca-pmb: Add BCM47622 support
+  clk: bcm: bcmbca-pmb: Add BCM47622 support
+  hwmon: (bcm_pmb_pvtmon) Add BCM47622 support
+  ARM: dts: broadcom: bcm47622: Add PMC
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 7cf298e2522d..f57dcf6e37dd 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -31042,6 +31042,7 @@ M:	Utsav Balar <utsavbalar1231@gmail.com>
- L:	linux-leds@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/leds/worldsemi,ws2812b.yaml
-+F:	drivers/leds/rgb/leds-ws2812b.c
- 
- WWAN DRIVERS
- M:	Loic Poulain <loic.poulain@oss.qualcomm.com>
-diff --git a/drivers/leds/rgb/Kconfig b/drivers/leds/rgb/Kconfig
-index 309282ea7401..06ff63a7245d 100644
---- a/drivers/leds/rgb/Kconfig
-+++ b/drivers/leds/rgb/Kconfig
-@@ -151,4 +151,16 @@ config LEDS_MT6370_RGB
- 	  This driver can also be built as a module. If so, the module
- 	  will be called "leds-mt6370-rgb".
- 
-+config LEDS_WS2812B
-+	tristate "WorldSemi WS2812B (NeoPixel) RGB LEDs on SPI"
-+	depends on SPI
-+	help
-+	  This option enables support for WorldSemi WS2812B RGB LEDs, also
-+	  known as NeoPixel. The LEDs form a chain on one data line, which has
-+	  to be connected to the MOSI line of an SPI controller. The controller
-+	  has to send all bytes of a transfer without a pause.
-+
-+	  This driver can also be built as a module. If so, the module will be
-+	  called leds-ws2812b.
-+
- endif # LEDS_CLASS_MULTICOLOR
-diff --git a/drivers/leds/rgb/Makefile b/drivers/leds/rgb/Makefile
-index 0e35bf16d615..798df616705f 100644
---- a/drivers/leds/rgb/Makefile
-+++ b/drivers/leds/rgb/Makefile
-@@ -12,3 +12,4 @@ obj-$(CONFIG_LEDS_PWM_MULTICOLOR)	+= leds-pwm-multicolor.o
- obj-$(CONFIG_LEDS_QCOM_LPG)		+= leds-qcom-lpg.o
- obj-$(CONFIG_LEDS_S2M_RGB)		+= leds-s2m-rgb.o
- obj-$(CONFIG_LEDS_MT6370_RGB)		+= leds-mt6370-rgb.o
-+obj-$(CONFIG_LEDS_WS2812B)		+= leds-ws2812b.o
-diff --git a/drivers/leds/rgb/leds-ws2812b.c b/drivers/leds/rgb/leds-ws2812b.c
-new file mode 100644
-index 000000000000..c32c020d7483
---- /dev/null
-+++ b/drivers/leds/rgb/leds-ws2812b.c
-@@ -0,0 +1,220 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * WorldSemi WS2812B (NeoPixel) RGB LED driver using SPI
-+ *
-+ * Copyright 2022 Chuanhong Guo <gch981213@gmail.com>
-+ * Copyright (c) 2026 Utsav Balar
-+ *
-+ * The parts are chained on one data line and take one bit from each pulse on
-+ * it. A long pulse is a one and a short pulse is a zero. The MOSI line of an
-+ * SPI controller makes these pulses with four SPI bits for each data bit:
-+ *
-+ *   data bit   SPI bits   data line, at 3.2 MHz
-+ *
-+ *                          __
-+ *       0        1000     |  |______|    312 ns high, 937 ns low
-+ *                          ____
-+ *       1        1100     |    |____|    625 ns high, 625 ns low
-+ *
-+ * A part takes 24 bits, most significant bit first, and passes on what follows
-+ * to the next one. The chain takes over the new colors once the line stays low
-+ * for 280 us.
-+ */
-+
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/device-id/of.h>
-+#include <linux/device-id/spi.h>
-+#include <linux/led-class-multicolor.h>
-+#include <linux/leds.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/property.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/spi/spi.h>
-+
-+#include <asm/byteorder.h>
-+
-+#include <dt-bindings/leds/common.h>
-+
-+#define WS2812B_NUM_COLORS	3
-+#define WS2812B_MAX_LEDS	1024
-+
-+/*
-+ * 1024 zero bits hold the line low for at least 300 us. They are sent before
-+ * the colors too, because MOSI may idle high between two transfers.
-+ */
-+#define WS2812B_RESET_WORDS	32
-+
-+struct ws2812b_led {
-+	struct led_classdev_mc mc_cdev;
-+	struct mc_subled subled[WS2812B_NUM_COLORS];
-+	/* The part's words in the SPI buffer, one for each color */
-+	__be32 *wire;
-+};
-+
-+struct ws2812b {
-+	struct spi_device *spi;
-+	/* Protects buf, which all LEDs share */
-+	struct mutex lock;
-+	__be32 *buf;
-+	size_t buf_size;
-+	unsigned int num_leds;
-+	struct ws2812b_led leds[] __counted_by(num_leds);
-+};
-+
-+/* Triggers set the colors by position, which they take to be red, green, blue. */
-+static const unsigned int ws2812b_colors[WS2812B_NUM_COLORS] = {
-+	LED_COLOR_ID_RED, LED_COLOR_ID_GREEN, LED_COLOR_ID_BLUE,
-+};
-+
-+/* The word of each color on the wire, where green comes first */
-+static const unsigned int ws2812b_words[WS2812B_NUM_COLORS] = { 1, 0, 2 };
-+
-+static __be32 ws2812b_encode(u8 value)
-+{
-+	u32 wire = 0;
-+	int bit;
-+
-+	for (bit = 7; bit >= 0; bit--)
-+		wire = wire << 4 | (value & BIT(bit) ? 0xc : 0x8);
-+
-+	return cpu_to_be32(wire);
-+}
-+
-+/* A single part cannot be addressed, so send the colors of the whole chain. */
-+static int ws2812b_set(struct led_classdev *cdev, enum led_brightness brightness)
-+{
-+	struct led_classdev_mc *mc_cdev = lcdev_to_mccdev(cdev);
-+	struct ws2812b_led *led = container_of(mc_cdev, struct ws2812b_led, mc_cdev);
-+	struct ws2812b *ddata = dev_get_drvdata(cdev->dev->parent);
-+	unsigned int i;
-+
-+	guard(mutex)(&ddata->lock);
-+
-+	led_mc_calc_color_components(mc_cdev, brightness);
-+	for (i = 0; i < WS2812B_NUM_COLORS; i++)
-+		led->wire[ws2812b_words[i]] = ws2812b_encode(led->subled[i].brightness);
-+
-+	return spi_write(ddata->spi, ddata->buf, ddata->buf_size);
-+}
-+
-+static int ws2812b_register_led(struct ws2812b *ddata, struct fwnode_handle *node)
-+{
-+	struct led_init_data init_data = { .fwnode = node };
-+	struct device *dev = &ddata->spi->dev;
-+	struct ws2812b_led *led;
-+	unsigned int i;
-+	u32 cascade;
-+	int ret;
-+
-+	ret = fwnode_property_read_u32(node, "reg", &cascade);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "%pfwP: no position in the chain\n", node);
-+
-+	if (cascade >= ddata->num_leds || ddata->leds[cascade].wire)
-+		return dev_err_probe(dev, -EINVAL, "%pfwP: position %u is used twice or above %u\n",
-+				     node, cascade, WS2812B_MAX_LEDS - 1);
-+
-+	led = &ddata->leds[cascade];
-+	led->wire = &ddata->buf[WS2812B_RESET_WORDS + cascade * WS2812B_NUM_COLORS];
-+
-+	for (i = 0; i < WS2812B_NUM_COLORS; i++)
-+		led->subled[i].color_index = ws2812b_colors[i];
-+
-+	led->mc_cdev.subled_info = led->subled;
-+	led->mc_cdev.num_colors = WS2812B_NUM_COLORS;
-+	led->mc_cdev.led_cdev.flags = LED_CORE_SUSPENDRESUME;
-+	led->mc_cdev.led_cdev.brightness_set_blocking = ws2812b_set;
-+
-+	ret = devm_led_classdev_multicolor_register_ext(dev, &led->mc_cdev, &init_data);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "%pfwP: failed to register the LED\n", node);
-+
-+	return 0;
-+}
-+
-+static int ws2812b_probe(struct spi_device *spi)
-+{
-+	unsigned int num_leds = 0, num_words, i;
-+	struct device *dev = &spi->dev;
-+	struct ws2812b *ddata;
-+	u32 cascade;
-+	int ret;
-+
-+	/*
-+	 * The chain reaches to the highest position that is described, also with
-+	 * parts missing below it. ws2812b_register_led() reports bad positions.
-+	 */
-+	device_for_each_child_node_scoped(dev, node) {
-+		if (!fwnode_property_read_u32(node, "reg", &cascade) && cascade < WS2812B_MAX_LEDS)
-+			num_leds = max(num_leds, cascade + 1);
-+	}
-+
-+	ddata = devm_kzalloc_flex(dev, *ddata, leds, num_leds);
-+	if (!ddata)
-+		return -ENOMEM;
-+
-+	ddata->num_leds = num_leds;
-+	ddata->spi = spi;
-+	dev_set_drvdata(dev, ddata);
-+
-+	/* devres memory is aligned for DMA */
-+	num_words = num_leds * WS2812B_NUM_COLORS + 2 * WS2812B_RESET_WORDS;
-+	ddata->buf = devm_kcalloc(dev, num_words, sizeof(*ddata->buf), GFP_KERNEL);
-+	if (!ddata->buf)
-+		return -ENOMEM;
-+	ddata->buf_size = num_words * sizeof(*ddata->buf);
-+
-+	for (i = WS2812B_RESET_WORDS; i < num_words - WS2812B_RESET_WORDS; i++)
-+		ddata->buf[i] = ws2812b_encode(0);
-+
-+	ret = devm_mutex_init(dev, &ddata->lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_regulator_get_enable(dev, "vdd");
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to enable the vdd supply\n");
-+
-+	/* The parts keep their colors for as long as they have power. */
-+	ret = spi_write(spi, ddata->buf, ddata->buf_size);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to turn the chain off\n");
-+
-+	device_for_each_child_node_scoped(dev, node) {
-+		ret = ws2812b_register_led(ddata, node);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id ws2812b_of_match[] = {
-+	{ .compatible = "worldsemi,ws2812b" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, ws2812b_of_match);
-+
-+static const struct spi_device_id ws2812b_spi_id[] = {
-+	{ "ws2812b" },
-+	{ "xl-3210rgbc-ws2812b" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(spi, ws2812b_spi_id);
-+
-+static struct spi_driver ws2812b_driver = {
-+	.driver = {
-+		.name = "ws2812b",
-+		.of_match_table = ws2812b_of_match,
-+	},
-+	.probe = ws2812b_probe,
-+	.id_table = ws2812b_spi_id,
-+};
-+module_spi_driver(ws2812b_driver);
-+
-+MODULE_AUTHOR("Utsav Balar <utsavbalar1231@gmail.com>");
-+MODULE_DESCRIPTION("WorldSemi WS2812B LED driver using SPI");
-+MODULE_LICENSE("GPL");
+ .../bindings/mfd/brcm,bcm6846-pmc.yaml        | 35 ++++++---
+ Documentation/hwmon/bcm_pmb_pvtmon.rst        |  8 +-
+ MAINTAINERS                                   |  3 +
+ arch/arm/boot/dts/broadcom/bcm47622.dtsi      | 46 ++++++++++++
+ drivers/clk/bcm/Kconfig                       |  3 +-
+ drivers/clk/bcm/clk-bcmbca-pmb.c              | 37 ++++++++--
+ drivers/hwmon/Kconfig                         |  6 +-
+ drivers/hwmon/bcm_pmb_pvtmon.c                | 73 ++++++++++++++-----
+ drivers/mfd/Kconfig                           |  3 +-
+ drivers/mfd/bcmbca_pmc3_pmb.c                 | 38 +++++++++-
+ drivers/pmdomain/bcm/Kconfig                  |  5 +-
+ drivers/pmdomain/bcm/bcmbca-pmb.c             | 44 +++++++++--
+ drivers/reset/reset-bcmbca-pmb.c              | 24 ++++++
+ include/dt-bindings/clock/brcm,bcm47622-pmb.h |  8 ++
+ include/dt-bindings/power/brcm,bcm47622-pmb.h |  8 ++
+ include/dt-bindings/reset/brcm,bcm47622-pmb.h |  8 ++
+ 16 files changed, 299 insertions(+), 50 deletions(-)
+ create mode 100644 include/dt-bindings/clock/brcm,bcm47622-pmb.h
+ create mode 100644 include/dt-bindings/power/brcm,bcm47622-pmb.h
+ create mode 100644 include/dt-bindings/reset/brcm,bcm47622-pmb.h
+
+
+base-commit: 5a05cba5d4d4d5cd80e893bc0be7c36e3273c5b9
 -- 
 2.98.0
 
