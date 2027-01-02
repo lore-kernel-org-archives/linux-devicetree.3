@@ -1,109 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.60
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798896658;
-	b=GpMtnqtzjGAYkLPMbHZ1E3nLnRp2vVVDPe9ospBQuTrzmcOWjgJ87Y7II4ZnIowHheiO
-	 xLsS7/LUv9Ey+SBoYyLEHgh3GpXIPTjEpeoDIYGjMDBVE+xRdWs9fyZzvSDejqCp4HOhY
-	 D65QvIaVljJA/ict3u6eWP9CuGC7bHoBDlEAPaDS1NSOlz8PzJqGTZByuA2kfTJH41IlP
-	 Xh12SbddXDzbu4x+5eCCJbqLwvSYTOqycsXYSAF1ZldessPmloLShS9ARKZh8uJsrLm7R
-	 SojzJMU+w4ZqMdXJQtiUg/KZoQsqSBAFlM46aZNqo9EWP0l/uPPUUdfxgwON8cG6IUA==
+	t=1798896719;
+	b=ytXMD7sHgOpd6art50TbaPLut8IEntTsJQwnJjlopaxdmoQsHobXK09EjhwzCb/r9Rb1
+	 FBKufb4BpdqkGqZNoV0KWHqAi8dj5jloK9qhl5+oVW22OW9DRUdThgOlzS0y8Jz1wMp9K
+	 T0cImiKCFoIPE0Bo1YZfEfiEIV2Fivamtrzluj4GCK8568WrXF3qwMZ7iBNdPYK87XIrZ
+	 M1lUnFEjPIncODhHyTFYZxoc+vMSmkmAV8yZDnz6WqlpeCEYjvhpCChpnyNP366JQmEey
+	 pQW/VgAQlOVPr7llNPn7Opf9Q9Lyz5pocR8y7pPJD8qaLeDTX4V+5D1eq+t2OcMqXcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798896658;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=f7PexhRnQ6FXPoEc76ye19EOcd/8w9coxK374rz7u+k=;
-	b=CTZkIakTRh2XBNGT4tvpIR2xKse83sFDHt7wQWwdkSgjxJYeLZV3IovbOwjzs4efW5gh
-	 bSszR5XsP0+VGF/79j0h6qQ/nA+JyQoBSiLROEdKwQ08YoDMOgQFPAFzXVPiOznvae50c
-	 Z6D3KKPN8YczVFZfcZnBA7ETi+emgDQOMXbAMpel+MfS6QhTzVF058OOLYDJwVq5whd6f
-	 n5MJfLG+EfksOdV5cNtbsoa4xjImc5yjk+M3Xy9Ph4n8RgVca1vmDSxsyUK/37f5QHUAL
-	 ceDfofZ2j0ZMfRoyygh1Uxn1pqcTztX5QDPEs1p7Nz15jhZUUk1N9n/6vGz+Zd/A+mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798896719;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer:From:To:Cc:
+	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
+	 Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=3AMLjmtyULdKKn4wEMf/f1LAAQR66NDNE4MTZ7alCgw=;
+	b=syjdzNARbXXxLVQ3y3oCLK4UyezCqWiAyHYqR4oDisRw9pZZKDk91Zr3CfjMZrM17E0G
+	 iuRke59TCtscbdJBWMMXqgstE8U7tepOExStYYIHVTN6jr2JYUZnR0Z+w6PbAJFlJUN3K
+	 XNRintPDWWamYS9QI39UoSkmzj4b8ZkqfmlXLO/x0TRuxlz4OXO1FJfzwyJI4B/FWlqhp
+	 QLPj83e9AeKAdMAmtaRWsd5lz/RvRb3HPClyxHKtErmWps0M25Fis3CsQoE5uUfCHWvto
+	 lyBay03sJg8yKhMBc2TbHd8DxLOV+1JYHu6a8LjEhqwY7BQXrC/wDhZtQsG9BXswvZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jr5uYhHg;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dmarc=pass header.from=fqwqf.xyz;
+	spf=pass smtp.mailfrom=send.fqwqf.xyz;
+	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=FSd+Ucsi;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=WHcEnm9K;
+	arc=none smtp.remote-ip=23.251.234.60
+Received: from e234-60.smtp-out.ap-northeast-1.amazonses.com (e234-60.smtp-out.ap-northeast-1.amazonses.com [23.251.234.60])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 766DB606A688
-	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 13:30:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 766DB606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B28A606A683;
+	Sat,  2 Jan 2027 13:31:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B28A606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jr5uYhHg
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bf4602d727so19963995e9.0
-        for <devicetree@vger.kernel.org>; Sat, 02 Jan 2027 05:30:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798896656; x=1799501456; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=f7PexhRnQ6FXPoEc76ye19EOcd/8w9coxK374rz7u+k=;
-        b=Jr5uYhHgg5NAFjufzdzF//QNbVhJamaxzuKHuDlgtLKgFeBlx2jZTEFxSYDwbx5R2e
-         cMRu5eYOzac9eWP6Y1l2HZYISxNXgSFkmwglFcHg5SVyfh8lB92yAJHtMgakg6qCwsHm
-         88+JKfMCv7AjP+OmR/l/ZB6Hxa0apO/NsIUFDFPzvpblKz2WdL1QVAqYZuoeNsHhgzrd
-         foGLLV4phBo9YFCyNu2lWyd62PZOzvJEyDsbolAM8kdqLffWLFG7wZBqISgwxPX6BcVa
-         DQ4Sa3amHGiO2p/Xx312iICDjC5+854lrDj14lHVlGitfTkeWq+Nsq48Ya10hf8ObVSx
-         lO6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798896656; x=1799501456;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=f7PexhRnQ6FXPoEc76ye19EOcd/8w9coxK374rz7u+k=;
-        b=T72LWNrMyQbGD6QwmczhMgbEs9h3T6x7BHMBA0CUjQfNX+TQoAMc8MwMUmq8N5xYVW
-         XYdKOEgdcZI5ESFL4fBpOufrYpxWt0BSOwH+qpHm6qzPhBFc8Io3BMIptUTUecu5tloq
-         RnmHZbahBh2y+rJ2IA+Pvj/ii+09ApvK2lhiiJE6rOj113sj0JSPQcqIm9eCxXdzbgmz
-         +anTM/DAOxRNZLl65K/Azhiv76M7/tFZ+muCE7jN62hGNFub2C192Ize9AJBdQ3+6DBU
-         2q9eq716Vi1TpeQqU9tO/oDUhstW47UUMEXFbRoRNdnFnOfBS88VwWRJ1YnBKCvWlMuy
-         vTMA==
-X-Forwarded-Encrypted: i=1; AL+hErE20FN5Ty+sm8ZVXKNOXupSmylKTrtp8KHDcbDzcgbG7aOcHGOHLc3IS9ziuN8C5Q1Wkq3mzCRlLzZM@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHH8EIC4YL+WKXudd4MqEL+26BzbYUxuXlIjcrVbvErPEeop+w
-	SZhrGxWMCOcno1uVVXwB5gsPAVIXoGywMGlWCNiy97RokcOoHakhVkjn
-X-Gm-Gg: AZFdTZdk/4qBDgRG3S4mH4YlWHgSWA4p4bv5M6e0MNtvA0cLDPdao3aGUVYjzZp6u2F
-	qkI9pXaovfityds6KSKZ/ewsorBTYM8CzyagJ3TSw8kOhNH3d3ijnL9pIqbnqIidjcOWIjbmbAh
-	hlymAWOZzhd7tppKCpub4pRbi0Zl4MxuWMH6xFCfFoNmBxdB3ZHMJ9qVY+lradZXme+2CFR3FbD
-	Jf/NRikKPk2j8i220dDFxPKZdCC4jGQ8QO1LhYLmLRevJPA2ZpXHhA2BdDbWJT7IJzNIUZgqz/G
-	9QjlM8mGRpQ/YXz896j2e4naM+CW2CttP9NtsVjf6ttIST6P/iVW5Jlqg8nnBeqCmtlDoGkn3WC
-	26FMO1d6MuZubpdNCmtovf6iaSxyqgrFbGttmn8LCSfuiBv7twZcnrS8Q2/grEYAyGXnP7F66ML
-	lzldUmpmQi8Wm7kKbtziqCWx4VBDAQM/hrF97xaRuA0Ru0dTWX/ntXz582ivn/caZpxs1+97TXa
-	/EhMgrO3JBG8iftxft3S+bqYUSQOromjZJjM5A2nEEiIruZR5fMstPA5KGPDwCz9JATtazH0Fs+
-	+Ee5Cz092lbrXI3lszUvBfku3287+6JcRdXQ2cah5NwKD2CnkpnRYnaXwLhWOz5LMg==
-X-Received: by 2002:a05:600d:82f1:b0:4bf:3937:a9e with SMTP id 5b1f17b1804b1-4bf39370c50mr254803555e9.3.1798896655700;
-        Sat, 02 Jan 2027 05:30:55 -0800 (PST)
-Received: from pipa ([109.166.136.56])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm900657255e9.1.2027.01.02.05.30.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 05:30:55 -0800 (PST)
-From: Illia Novikov <illania22@gmail.com>
-To: Junjie Cao <junjie.cao@linux.dev>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Abel Vesa <abelvesa@kernel.org>,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Illia Novikov <illania22@gmail.com>
-Subject: [PATCH v2 3/3] arm64: dts: qcom: sm8250-xiaomi-pipa: enable display
-Date: Sat,  2 Jan 2027 13:30:37 +0000
-Message-ID: <20270102133037.6712-4-illania22@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20270102133037.6712-1-illania22@gmail.com>
-References: <20270102133037.6712-1-illania22@gmail.com>
+	dkim=pass (1024-bit key) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=FSd+Ucsi;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=WHcEnm9K
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=fqwqf.xyz; t=1798896718;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=tGc9b36/I8tC4ylzn6EtjQUOWonKrUMonuswWJnNxrs=;
+	b=FSd+Ucsi0mEkf2YGEfcmPWQ7EGar0byFkhFioPcAUkneCIaEzaAYjyTbwflFeXo3
+	dTCD2iMB5+eVQ600JEDmmHmffS+b0Gh/IKCoKa4EAHlaLVIcZcWXSd5og9ZNeKHanI+
+	ozjeiQ4G5KRTiEGX4OaFiXT2MSXPQ42b5ObhZlyM=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798896718;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=tGc9b36/I8tC4ylzn6EtjQUOWonKrUMonuswWJnNxrs=;
+	b=WHcEnm9KW6mh9MRNS9mzWL2RWXvoFGucS10d7MuLE1Blqw1tt/XWuPFat7b6WtSV
+	Iq5aZ1pCzy+c6llQ3IbKUlwH+iX5VE1Tv5mgtCh65JkCczJ7TfIxTyYVoXCqRsrFsbG
+	CTaJ4LIlhXzXI7KlABWtdgYeN9MSAnOEEax47s1s=
+X-Mailer: git-send-email 2.53.0
+From: Jizhou Tong <fqwqf@fqwqf.xyz>
+To: andersson@kernel.org, konradybcio@kernel.org
+Cc: abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, linux-arm-msm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3] arm64: dts: qcom: microsoft-romulus13: Enable the
+ touchscreen
+Message-ID: <010601a2d6998fec-7e7b58c7-e635-4d8d-9e0f-3299cd072b6d-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 2 Jan 2027 13:31:57 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -113,164 +69,98 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
+X-SES-Outgoing: 2027.01.02-23.251.234.60
 
-Describe the Pipa NT36532 panel supplies, dual-DSI master/slave
-controllers, panel endpoint graph and panel pinctrl. DSI1 is the bonded
-slave and uses the DSI0 PHY PLL clocks via assigned-clock-parents.
+The 13.8-inch Surface Laptop 7 has a HID-over-I2C touchscreen at
+address 0x34 on QUP1 SE0. Its HID descriptor is at register 0 and
+its active-low interrupt is wired to GPIO38.
 
-Based on earlier downstream pipa DTS work by Armandas Kvietkus (rmux).
-
-Signed-off-by: Illia Novikov <illania22@gmail.com>
+Enable I2C8 at 400 kHz and =
+configure the interrupt pin with a pull-up
+so the I2C HID driver can =
+enumerate the touchscreen.
+Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
 ---
- .../boot/dts/qcom/sm8250-xiaomi-pipa.dts      | 120 ++++++++++++++++++
- 1 file changed, 120 insertions(+)
+Changes since v2:
+- Rebase and drop the cover letter. No change to the DTS =
+diff.
+  I could not find the node in Qualcomm for-next or linux-next.
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts
-index f11e4e244..759326080 100644
---- a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts
-@@ -79,6 +79,26 @@ bl_vddneg_5p5: bl-vddneg-regulator {
- 		regulator-boot-on;
- 	};
- 
-+	display_panel_dvdd_buck: regulator-display-panel-dvdd-buck {
-+		compatible = "regulator-fixed";
-+		regulator-name = "display_panel_dvdd_buck";
-+		regulator-min-microvolt = <1300000>;
-+		regulator-max-microvolt = <1300000>;
-+		gpio = <&tlmm 36 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		regulator-boot-on;
-+	};
-+
-+	display_panel_dvdd_ldo: regulator-display-panel-dvdd-ldo {
-+		compatible = "regulator-fixed";
-+		regulator-name = "display_panel_dvdd_ldo";
-+		regulator-min-microvolt = <1300000>;
-+		regulator-max-microvolt = <1300000>;
-+		gpio = <&tlmm 13 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		regulator-boot-on;
-+	};
-+
- 	gpio_keys: gpio-keys {
- 		compatible = "gpio-keys";
- 
-@@ -447,6 +467,83 @@ backlight: backlight@11 {
- 	};
+Changes since v1:
+- Drop the reset-gpios binding change and GPIO31 reset =
+description.
+- Configure the GPIO38 interrupt pin with a pull-up.
+
+v2: https://lore.kernel.org/all/010601a0f11b66f4-60579998-13bc-4174-93cc-c5=
+338145611e-000000@ap-northeast-1.amazonses.com/
+v1: https://lore.kernel.=
+org/all/010601a07a6500d7-57284739-a505-4dc0-b12e-f92177607374-000000@ap-nor=
+theast-1.amazonses.com/
+
+Touch and multitouch work on my 13.8-inch X Plus =
+machine with this
+wiring in a local tree. The device enumerates as =
+1FD2:3001. I compared
+the touchscreen wiring in both Romulus13 DTBs with =
+the live tree. Both
+Romulus15 DTBs were byte-identical to the unpatched =
+build.
+
+With an arm64 configuration enabling ARCH_QCOM:
+  make -j1 ARCH=3Darm64 W=3D1 CHECK_DTBS=3Dy \
+    DT_SCHEMA_FILES=3D'input=
+/hid-over-i2c.yaml:pinctrl/qcom,x1e80100-tlmm.yaml' \
+    qcom/x1e80100-microsoft-romulus13.dtb \
+    qcom/x1e80100-microsoft-rom=
+ulus13-el2.dtb
+
+I used OpenAI Codex to rebase the patch, draft the message =
+and run
+the build and DT checks.
+
+ .../dts/qcom/x1e80100-microsoft-romulus1=
+3.dts | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus13.dts =
+b/arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus13.dts
+index eb7580dd9684692067f1e8000ca32930478c1178..39a5b3e1e02bca71e10118bf811=
+499f09292ac4f 100644
+--- a/arch/arm64/boot/dts/qcom/x1e80100-microsoft-romu=
+lus13.dts
++++ b/arch/arm64/boot/dts/qcom/x1e80100-microsoft-romulus13.dts
+@@ -11,3 +11,29 @@
+ 	model =3D "Microsoft Surface Laptop 7 (13.8 inch)";
+ 	compatible =3D "microsoft,romulus13", "qcom,x1e80100";
  };
- 
-+&mdss {
-+	status = "okay";
-+};
 +
-+&mdss_dsi0 {
-+	vdda-supply = <&vreg_l9a_1p2>;
-+	qcom,dual-dsi-mode;
-+	qcom,sync-dual-dsi;
-+	qcom,master-dsi;
-+	status = "okay";
++&i2c8 {
++	clock-frequency =3D <400000>;
 +
-+	panel: panel@0 {
-+		compatible = "xiaomi,pipa-nt36532", "novatek,nt36532";
-+		reg = <0>;
++	status =3D "okay";
 +
-+		vddio-supply = <&vreg_l14a_1p88>;
-+		dvddbuck-supply = <&display_panel_dvdd_buck>;
-+		dvddldo-supply = <&display_panel_dvdd_ldo>;
-+		reset-gpios = <&tlmm 75 GPIO_ACTIVE_LOW>;
-+		backlight = <&backlight>;
-+		pinctrl-0 = <&sde_dsi_active &sde_te_active_sleep>;
-+		pinctrl-1 = <&sde_dsi_sleep &sde_te_active_sleep>;
-+		pinctrl-names = "default", "sleep";
++	touchscreen@34 {
++		compatible =3D "hid-over-i2c";
++		reg =3D <0x34>;
++		hid-descr-addr =3D <0x0000>;
 +
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
++		interrupt-parent =3D <&tlmm>;
++		interrupts =3D <38 IRQ_TYPE_LEVEL_LOW>;
 +
-+			port@0 {
-+				reg = <0>;
-+
-+				panel_in_0: endpoint {
-+					remote-endpoint = <&mdss_dsi0_out>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+
-+				panel_in_1: endpoint {
-+					remote-endpoint = <&mdss_dsi1_out>;
-+				};
-+			};
-+		};
++		pinctrl-0 =3D =
+<&touchscreen_int_default>;
++		pinctrl-names =3D "default";
 +	};
 +};
 +
-+&mdss_dsi0_out {
-+	data-lanes = <0 1 2 3>;
-+	remote-endpoint = <&panel_in_0>;
-+};
-+
-+&mdss_dsi0_phy {
-+	vdds-supply = <&vreg_l5a_0p88>;
-+	status = "okay";
-+};
-+
-+&mdss_dsi1 {
-+	vdda-supply = <&vreg_l9a_1p2>;
-+	/* DSI1 is slave, so use DSI0 clocks */
-+	assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
-+				 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
-+	qcom,dual-dsi-mode;
-+	qcom,sync-dual-dsi;
-+	status = "okay";
-+};
-+
-+&mdss_dsi1_out {
-+	data-lanes = <0 1 2 3>;
-+	remote-endpoint = <&panel_in_1>;
-+};
-+
-+&mdss_dsi1_phy {
-+	vdds-supply = <&vreg_l5a_0p88>;
-+	status = "okay";
-+};
-+
- &pcie0 {
- 	status = "okay";
- };
-@@ -498,6 +595,29 @@ &slpi {
- 	status = "okay";
- };
- 
 +&tlmm {
-+	sde_dsi_active: sde-dsi-active-state {
-+		pins = "gpio75";
-+		function = "gpio";
-+		drive-strength = <8>;
-+		bias-disable;
-+	};
-+
-+	sde_dsi_sleep: sde-dsi-sleep-state {
-+		pins = "gpio75";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-pull-down;
-+	};
-+
-+	sde_te_active_sleep: sde-te-active-state {
-+		pins = "gpio66";
-+		function = "mdp_vsync";
-+		drive-strength = <2>;
-+		bias-pull-down;
++	touchscreen_int_default: touchscreen-int-default-state {
++		pins =3D "gpio38";
++		function =3D "gpio";
++		bias-pull-up;
 +	};
 +};
-+
- &usb_1 {
- 	status = "okay";
- };
--- 
-2.98.0
 
+base-commit: 98540d5e5c12be07ea1ea735db8e9f76a9eb5b51
