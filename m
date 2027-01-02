@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798890484;
-	b=IJ/ieOj6QuQ9CpK5wzlq6wENueqh3EE2qPic64m56SvuGW/bpCwdpTNJQIVvVEu2X3ww
-	 Yu0eruNWSB2murpG3APlRWxK38pD33Sh3QyhLqHFQ86+AToKhmCvbEi5kzBF0mMTJxxV+
-	 a3/XpMsVlnrl6/M4azvGKFwWnPmS8k3CP8Kzce1lpTHFDQrgm8whq3TZ+wg3OQoAtuUua
-	 kBLwoXm0TNHUH01FjRkj/UMYNKqCGa7H91aruIGLPgSa5ED87LOPe8snlSxa55ubKYHYi
-	 3WRe/MB5HVlGlN300uchG1996a6JqtYN35FdOJ0NczHdPdHuF8SbM3W+Trjy5dieVLQ==
+	t=1798890538;
+	b=kHsnN2D50wXMh9DAFU5xYmu1pw4Um4FhnCNNaqmVaXCh5bo/Kd31dtRxLBv1IWz/XDWS
+	 XG35It0Sdt/lDjQnu62kBju5G2z7GNDv71vNOIvInt4oQ7xI6iVvZwGxGlAjwLHzPnyw9
+	 xqy+CFOOMZvQj0VWkUSgE/dB0YJnhpON/3D1yHzcrCFrOlYhXvuXKiBljAx8p6UgaE+Df
+	 KiQUgbzMUOxET4OPZeeaMpGDaNADxOg0f+E6vfIxGGLeZ9Oj9QIJ2Y9VSGI2CBDSCM0pT
+	 x2CkF10CMVKdePcPik1fnsp16mbnEEDzu7+bGUgL76XCvMaEV31PM4QxgpVCqA1m7JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798890538;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=9JqCkucpyqY4o4yKOpzL03hjPnkn6lkvDlwK9QtSpsU=;
-	b=fOdaAtKiGLw9dUMTKIqmCFuV7MA+7MRrUJ4kRsrf6QMxLZFw3rpapy0DuXWQAgC840s+
-	 1xK/1oGDWll9SL/jh8D9X+faUD2DbsDw1xudy4hq1ZPrEM0bZP47esuAUwnJQSMCqaQIu
-	 ckH5FKgCKGGrtnu9AT4UYvN3JwBzRRJOOOOSWokYTxiUv8MximGQnkLBnb4yWBqL0TSfc
-	 uF7S1qGFluTF4lkzF312b8JaX5YsSU449MCkU2gWpBC8pc9rmgtim9dZT9SlDdEEfwy76
-	 CiwY5CBSh7/kri9a+CgqoewtiXEGWVu2AqCDBds+CiSMRcvHfYSZTpHzcf5DVk/ZEWA==
+	bh=unQieuWzDsauw9xtpPhUa25cyCKYvz5LqL7g+u5Ndjc=;
+	b=WeyKTaxhnClZe3+oMjZp3JyErgZDgXJ23a3p0l9mOZJjNopSd2Unnz9Xm7pdBl2s3jyi
+	 MMZGxRwPoU4cEpauGT0GIbqt1louPHWZ3gDY3o+rdfgiV0wrn7kubBbjSzbTpJmjUOxnI
+	 Kk/zi2w230Gx0eCb1wPAX7L6FSgwsFz0qAEcL3AumR99KNWno36jAxCbroTlRnpuPxaqC
+	 v4TLevgHhteU7k0RazJpxlUz3xyv1EGTPga4dGvKGMcd5h4s+kMrojP2JRFdOuGD9l1Qe
+	 8p40nJv/3U6Htn2LEmTG3/X6foNtYH0ais4SIBV7fFbxaHydGjJ9ESbfEPGuKXtv81Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkhF1k7U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXJgoqMe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB81606A684
-	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 11:48:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F50606A31F
+	for <devicetree@vger.kernel.org>; Sat,  2 Jan 2027 11:48:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkhF1k7U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CA4E1F000D0;
-	Sat,  2 Jan 2027 11:47:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lXJgoqMe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5A381F000C4;
+	Sat,  2 Jan 2027 11:48:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798890483;
-	bh=9JqCkucpyqY4o4yKOpzL03hjPnkn6lkvDlwK9QtSpsU=;
+	s=k20260515; t=1798890537;
+	bh=unQieuWzDsauw9xtpPhUa25cyCKYvz5LqL7g+u5Ndjc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jkhF1k7UrT72xGEuSezTbSUE07d+kW9V0IUuQQzPJmiSfBRMob16dVVJtq7Hh9jvu
-	 ojjbl2ctcMDclmEq1vaGhupHZH5WXDW1esmcSO6vXDMrutu6AdUiQSv6ZuJHCkA44T
-	 AHM/KsQGaGbb11qfFI5Q2L/ISkzoOoHGE+RLVAR17WXQL8omaRoewtuNRh+6QdVXvX
-	 UOLZb836hzQK8ePWvNcMGYRr9gIeIamVCK5JRh/4KPhU+/UeHy2FYNXrXEl9wZc+jv
-	 5xEHMlFERhmfv/3oHdUgScJURVgVYW5c3BSTWbNAwixfk4RKZroc6LsSMhQzSZLUYO
-	 uvq8E0jQxcOpw==
-Message-ID: <3fbc9e8d-053e-44f8-812a-14b06e755e8b@kernel.org>
-Date: Sat, 2 Jan 2027 12:47:57 +0100
+	b=lXJgoqMeRBvVzV94XEyPpgpj4cUEGzNdF8fcUJs4fJwjF0FS9T0FMhTI0xtihh/2V
+	 00fnLmqGfqSquK0pHofbCB1FQ44bQM5cAiraYeUoDQni7fIgs6vTdMARD1dk7rwJU+
+	 bxRbX4FLij4GHxVEOe1uZJi4EOBOd38ot4HEpJzG69v4x9vlFVsxJ5Cxp7fXAtATHr
+	 kBlcRdAQQ3wIm/09r8JbdadZPn1GOLM/C0zgOkReYP4o8CoQtdabmkNrM87nqsG8QP
+	 nuB1OspdcCEQoyCGZA4x1Ed3LEvKdzWVkVmuuHuJO9kuphOoQKN44M6PaSi+kGn24s
+	 +CbZ5iJzBYoSA==
+Message-ID: <f63aa22b-bef8-497f-8e47-0b177b336961@kernel.org>
+Date: Sat, 2 Jan 2027 12:48:50 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,17 +52,15 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 3/6] ARM: dts: sunplus: add PWM, watchdog and MMC nodes
- to SP7021 DTSI
+Subject: Re: [PATCH v7 0/6] ARM: sunplus: add Tibbo LTPP3G2 board support
+Content-Language: en-US
 To: Andrew Gaylard <ag@ffroot.co.za>, Qin Jian <qinjian@cqplus1.com>,
  Qin Jian <qinjian@sunmedia.com.cn>, soc@kernel.org
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
-References: <20261229135107.209293-1-ag@ffroot.co.za>
- <20261229135107.209293-4-ag@ffroot.co.za>
+References: <20261229130311.189856-1-ag@ffroot.co.za>
 From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
  xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
  cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
@@ -106,36 +104,20 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261229135107.209293-4-ag@ffroot.co.za>
+In-Reply-To: <20261229130311.189856-1-ag@ffroot.co.za>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 29/12/2026 14:51, Andrew Gaylard wrote:
-> Add device nodes for the peripherals that have upstream drivers:
-> - PWM controller
-> - Watchdog controller
-> - eMMC controller
+On 29/12/2026 14:03, Andrew Gaylard wrote:
+> The Tibbo LTPP3G2 is a board based on the Sunplus SP7021 SoC:
+> https://tibbo.com/store/tps/ltpp3g2.html
+> It is the platform that underpins Tibbo's industrial IoT products.
 > 
-> Move the memory node from the DTS into the DTSI; this chip has the RAM
-> integrated and it's not possible to add external RAM.
-> 
-> Remove three board-specific pinmux nodes that do not belong in the DTSI:
-> - emac_pins: Ethernet pinmux, unreferenced in any upstream board DTS.
->   Will be defined in board DTS files that enable ethernet.
-> - emmc_pins: eMMC pinmux, moved to the LTPP3G2 board DTS.
-> - sdcard_pins: SD card pinmux; the SD driver is not yet implemented.
-> 
-> Move the gpio-leds node and its leds_pins pinmux, which are board
-> hardware, to the Demo V3 board DTS, and rename its LED node from
-> system-led to led-0, the node name the gpio-leds binding expects. Add
-> color and function (the LED is red), and keep its label, so that the
-> LED keeps its sysfs name system-led.
-> 
-> Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
-> ---
+> This series adds board support:
 
-Why are you sending this to soc@? Was the address produced by
-get_maintainers.pl?
+You need to slow down, that's second series sent the same day. That
+would not be correct even during normal development cycle, but you sent
+it during merge window.
 
 Best regards,
 Krzysztof
