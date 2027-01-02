@@ -1,78 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798878743;
-	b=PALEYeIYsl85AsibiCGgidSxNCPRt09v3nJz7JQ1WJ6KZQk1i8/RdnmXlqZYB+NT1odg
-	 KR9M1hwdxOuBaYmYP3ZXIuATNl0d7RxsQ+ToC4K+SdfcH6H6S9YajkdHcoW+1jwAtsuZq
-	 7NOUtBzUTYEoUkl8Imz11WXmWwES/yuJldnO/f4r3SzwL95SSXrLGcbKJOmPFi1Z+q3A7
-	 GiHr+BVkvlVDYJbC7ETa5goi6okkmugB30J4HlvpDNqJXgjSaLBV4A8X3Gdypw+N4a5vP
-	 jMCDoiOjLo76ekxQD0mH6yI+FXaD79RFH+Y4a3cu/95tFPVavLKKEkQqWTS2pHcvJGQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798878743;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=v27eINQyrEin6J/b6XdZF/QYuop9fyJ3ELYWEexHpZ4=;
-	b=rPDp9xuw+3vNew+egprkztWbGyEqS1PADyX0x6zNX9CKgXuH+QAw1AxJMeKKNPPSj7Vd
-	 ooHH0Sj2mMh9TGe3If9Q2kF4V45w91lWvzf1YAA5ZbQ3H2nnHOhGb1AD5BW5db6jfPA9h
-	 eDMEMmKH5kHk1DHHzqk26HGMH4+LhuT+olt/7+JQN7Qm65WEvlA00NwQxByVk9vWr3rYO
-	 v+rK48VyF+w4v4ckDZdYraCzt6EYTT/FBLKwxSCaCBFtnL61Eu4iKg1pqLA+IUomV8lVg
-	 0UIZZrQ0hcR4ZQesSkR7B5yReKHzEaqT2K03AebEVr8dOPFcoAqbioeSivgWAhfoYrg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUiuxP5+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798878777;
+	b=4IB1Y+CRU2//lgx/OOphlyYVeGi0aimBMn6nlqTQ8qnKD7kd8EeZsJaFh80//fIf+BID
+	 i348gyNiyz3OwgAxVT6D1hQDHiZrH4I/1Xrr6Qh98uohFogSoow5YqlLgtDClcHQCMhut
+	 u+57ZUB+UZbs7HPumsy5QPOeMMv72fSFQnVF2dWb81DLh/Dhoxl1rg0zH1NUL/R1hdRec
+	 gg1VlHohS/RzcvNLsclwhksM1nAo6q7w+T/VURY5iyDS/t52l7q+8exmbWwAQ9F/BYgTu
+	 P0glPvxXXgbpzsZ1DGd1CecuGV8+Zr1qHaIZUogj+Gm2I4zLE6mSA62eruv+D8gFRYQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798878777;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3NDlr145B0wGop2+FGGo05EN7TU7ZrepMTktqreETq4=;
+	b=3zEgtBa7Gznf488pMLJQmHRKUTer+ZQAxjyQRRAAoBdGLgN7Np9KeNdX1xuuKtizhhtW
+	 S3OeONu8+N9MpmswfMFpxV6WcZb8jWPP7WZCeHS0owMBWYMsu+UpiGtY/LWGZdehp7JLn
+	 no4JbBc8inlrsCechBixoaQmOnktWlciG+Y6Ymnba57vUPoXR0MIONKlTCn3uPSerxiLQ
+	 YPXGNSCq7UXSq3FwYzwojouaxgqQvdve1fqgd2EYYBfKFc4aWrv9hQgu5gH5ombj45rDv
+	 i4R4CGdSqWhOZuu9K37xiJ2UtZP6hRuAVvSTQLRrbN5zzYgAYp4OY8B81KImsXQfqLg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOJbzyxw;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D84D8606A688;
-	Sat,  2 Jan 2027 08:32:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21B5606A684;
+	Sat,  2 Jan 2027 08:32:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUiuxP5+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798878743;
-	b=Q6DuLjI9JEv9aoSDYttFJ0QrD1+qe8fd3/hWL8XBiHkMGQbNIVORuCUWvSuz+PqGBBWc
-	 poNXIgffM6Y2P+GimAt4n9Jp102aQSOskf8WsGoQtj4kJmgwi3zk5u2qrJJcdatVg+oVd
-	 57ESUHnlmY78adyG1jgcaxWGAwmdLoK4DQcDcqFDwnThMNU0WbzzVYAaJURwz77if5y3n
-	 zzyQYvua7M/jtMDgwDhwMcWOsuCAW8P9zhTxZSQRJplPLzLhnp5K4Z6SicidZO2VeXnDs
-	 FTWLS/EFIfCngundkJbcXIzIW+kATTL2qhstOm7rTzEuZjTY5gAIGoBTGd1xHEns99g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798878743;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=v27eINQyrEin6J/b6XdZF/QYuop9fyJ3ELYWEexHpZ4=;
-	b=wylXPrEgX5HfxhPCSxmGEKiDrQ0Bn8B4bTFkpANQydJN6dKE6pgYKD0oBAKFgtqbTbdj
-	 yml6Laj15u56DMetP9MurzGMGxKdjomUUPGrR+vPbbYhuVupjobPp/zPcsVtc/AimxiU9
-	 W/0uG+AFYRX9Qs16lFRp9aO29ehTmrmwlDqG9/7Hkl/kqauW8MGho8SwOQebIMb1qtbS9
-	 irCGtk2bBqwlurOGYYeeMUnC1usRDl0yEDOCRbLwf0RPajL+X1OjSm7Oj8kFLtBgXF3sJ
-	 ajGSUSy2rCjGQ56ICAwNsme5Wv97CWWvNQo9oTpUuaSQ8zyD3/wj5+icT+z0xNm7m7Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EF56A1F000C4;
-	Sat,  2 Jan 2027 08:32:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOJbzyxw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B20281F000C4;
+	Sat,  2 Jan 2027 08:32:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798878743;
-	bh=v27eINQyrEin6J/b6XdZF/QYuop9fyJ3ELYWEexHpZ4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kUiuxP5+MEzHk3mqSeIK9omyrD784i9rxbI9C3sU87+OP6IetkO/C+n547+tJ3Rr7
-	 XE3QmQvO5yncJq074zuehGJj+2wqya/urS0czuW0KZhR7qD6/lhIdkYuzQn6BjhLAh
-	 s1WACKTikqyBIEbXsvXjl8M5bhPDbFslNmhHONO3a5CfAPXHcwvxgQ8MAfMWFYKMu4
-	 V7vAt4LIaLRkuYYbsIewZHSlBvmJK9cCFQSt1K4pDEzXcgq4ZJB+fe3O4w+kIPlFQk
-	 GqYKnTby0fCggd96h1SrXfnR6+k7EBi9e2cI6HzxAkdrVAOfS0L3jWeH8MZFxSP0md
-	 LND4HoeKSk39w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 514C8594E6;
-	Sat,  2 Jan 2027 08:32:22 +0000 (UTC)
-From: Joseph Morse via B4 Relay <devnull+still_.mailum.com@kernel.org>
-Date: Sat, 02 Jan 2027 03:32:20 -0500
-Subject: [PATCH v2] ASoC: dt-bindings: nxp,uda1334: convert to DT schema
+	s=k20260515; t=1798878777;
+	bh=3NDlr145B0wGop2+FGGo05EN7TU7ZrepMTktqreETq4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=LOJbzyxwzLJJ6NECbhTxfauadj6AJ+nxwn45/kEi0tBbLa0516q6xoh0WPXJlHwJZ
+	 kY+qF9NCM/Nmr+Be/nWUmXfPOYY6jHq8168EgpPfoHrSa1uuzd6vm+7/I+H4ZYV+jY
+	 OjhJFfyNbBVIUIUSZ1NdqEwv53OAgI04sMQxCzyObIDs77JwKtMzqOEUbbvm/rK3wF
+	 9jduLFXJt+xl6ao3U7mYpZ0dH+NvH0tAJXUg0pVJbcy1OVwYkMfyibgnPNs7TS0VAC
+	 K0y/EUHdxecQ9Olzw/hLCLV+KukKICXftxxhVZ3vSO9jNtDVS6iEh38Z8pidzS94Zv
+	 9UaNW2v7omAAA==
+Message-ID: <59188484-81c8-41ac-a2ba-a6967d93a11a@kernel.org>
+Date: Sat, 2 Jan 2027 09:32:49 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,135 +51,103 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-dt-yaml-uda1334-v2-1-1d7b1b089c2f@mailum.com>
-X-B4-Tracking: v=1; b=H4sIABO2OGsC/3WNQQ6CMBBFr0Jm7ZhOERFX3sOwaNpBJqFgWmgkh
- Ltb2bt8L/nvbxA5CEe4FxsEThJlGjPoUwG2N+OLUVxm0ErXipRGN+Nq/ICLM1SWF7RUXitbdTU
- 3BvLqHbiTz1F8tpl7ifMU1uMg0c/+byVCwqZyTMSWbto+vJFh8Wc7eWj3ff8CtCCJhK8AAAA=
-X-Change-ID: 20270102-dt-yaml-uda1334-c1365c5f7e9a
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Andra Danciu <andradanciu1997@gmail.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Joseph Morse <still_@mailum.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798878741; l=3106;
- i=still_@mailum.com; h=from:subject:message-id;
- bh=FpfZtfKCNLugridzJ061A88+Jr6hVbdwjTQqVqY++l0=;
- b=URK45b3F3H6LdrgboOOmEgEtSCTcXcbHls028YcTOWGBQ6HwT2q827H4xxKCE9oosA5/hHz5p
- PT46KRfygxxDkMArGtqQRxpxyg95nuF+/kpfdYzKbkVGiMCt8Xnf4yf
-X-Developer-Key: i=still_@mailum.com; a=ed25519;
- pk=d7bcGc+qnTDxWd1aJoR3V3NFdLQI+2CPCFcfY0+641o=
-X-Endpoint-Received: by B4 Relay for still_@mailum.com/default with
- auth_id=2077
-X-Original-From: Joseph Morse <still_@mailum.com>
-Reply-To: still_@mailum.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] gpio: octeon: add CN73xx, CN78xx and CNF75xx support
+To: Florian Lohoff <f@zz.de>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-gpio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-mips@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261231155618.2201289-1-f@zz.de>
+ <20261231155618.2201289-3-f@zz.de>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
+ cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
+ JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
+ gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
+ J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
+ NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
+ BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
+ vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
+ Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
+ TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
+ S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
+ FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
+ /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
+ s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
+ EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
+ rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
+ DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
+ IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
+ vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
+ oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
+ sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
+ vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
+ Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
+ BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
+ 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
+ f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
+ WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
+ XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
+ IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
+ YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
+ p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
+ GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
+ YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
+ vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
+ ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
+ QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
+ +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
+ wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
+ c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
+ K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
+ n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
+ qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
+In-Reply-To: <20261231155618.2201289-3-f@zz.de>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Joseph Morse <still_@mailum.com>
+On 31/12/2026 16:56, Florian Lohoff wrote:
+> @@ -98,6 +108,8 @@ static int octeon_gpio_probe(struct platform_device *pdev)
+>  		return PTR_ERR(reg_base);
+>  
+>  	gpio->register_base = (u64)reg_base;
+> +	gpio->contiguous = device_is_compatible(&pdev->dev,
+> +						"cavium,octeon-7890-gpio");
 
-Rewrite the UDA1334 audio CODEC binding from plain text to YAML schema
-so dt_binding_check can validate it automatically instead of relying on
-manual reading.
+Use match data, instead of placing compatibles in multiple places.
 
-Signed-off-by: Joseph Morse <still_@mailum.com>
----
-Changes in v2:
-- Use unevaluatedProperties: false instead of additionalProperties: false
-  so properties inherited via dai-common.yaml (such as sound-name-prefix)
-  are permitted.
-- Link to v1: https://lore.kernel.org/r/20270102-dt-yaml-uda1334-v1-1-95de11ec182c@mailum.com
----
- .../devicetree/bindings/sound/nxp,uda1334.yaml     | 49 ++++++++++++++++++++++
- .../devicetree/bindings/sound/uda1334.txt          | 17 --------
- 2 files changed, 49 insertions(+), 17 deletions(-)
+>  	pdev->dev.platform_data = chip;
+>  	chip->label = "octeon-gpio";
+>  	chip->parent = &pdev->dev;
+> @@ -107,6 +119,9 @@ static int octeon_gpio_probe(struct platform_device *pdev)
+>  	if (OCTEON_IS_MODEL(OCTEON_CN30XX) || OCTEON_IS_MODEL(OCTEON_CN31XX) ||
+>  	    OCTEON_IS_MODEL(OCTEON_CN50XX))
+>  		chip->ngpio = 24;
+> +	else if (OCTEON_IS_MODEL(OCTEON_CN73XX) ||
+> +		 OCTEON_IS_MODEL(OCTEON_CNF75XX))
 
-diff --git a/Documentation/devicetree/bindings/sound/nxp,uda1334.yaml b/Documentation/devicetree/bindings/sound/nxp,uda1334.yaml
-new file mode 100644
-index 0000000000000000000000000000000000000000..5f5556d13f73f49a10fe17e1602c921cc713251f
---- /dev/null
-+++ b/Documentation/devicetree/bindings/sound/nxp,uda1334.yaml
-@@ -0,0 +1,49 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/sound/nxp,uda1334.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: NXP UDA1334 Audio CODEC
-+
-+maintainers:
-+  - Andra Danciu <andradanciu1997@gmail.com>
-+
-+description:
-+  The NXP UDA1334 is a low-power audio DAC controlled via simple GPIO pins
-+  for mute and de-emphasis settings.
-+
-+properties:
-+  compatible:
-+    const: nxp,uda1334
-+
-+  nxp,mute-gpios:
-+    description: GPIO specifier for the MUTE pin.
-+    maxItems: 1
-+
-+  nxp,deemph-gpios:
-+    description: GPIO specifier for the De-emphasis pin.
-+    maxItems: 1
-+
-+  "#sound-dai-cells":
-+    const: 0
-+
-+required:
-+  - compatible
-+  - nxp,mute-gpios
-+  - nxp,deemph-gpios
-+
-+allOf:
-+  - $ref: dai-common.yaml#
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+
-+    audio-codec {
-+        compatible = "nxp,uda1334";
-+        nxp,mute-gpios = <&gpio1 8 GPIO_ACTIVE_LOW>;
-+        nxp,deemph-gpios = <&gpio3 3 GPIO_ACTIVE_LOW>;
-+    };
-diff --git a/Documentation/devicetree/bindings/sound/uda1334.txt b/Documentation/devicetree/bindings/sound/uda1334.txt
-deleted file mode 100644
-index f64071b25e8d271f764cd6c419bc21085ea3766c..0000000000000000000000000000000000000000
---- a/Documentation/devicetree/bindings/sound/uda1334.txt
-+++ /dev/null
-@@ -1,17 +0,0 @@
--UDA1334 audio CODEC
--
--This device uses simple GPIO pins for controlling codec settings.
--
--Required properties:
--
--  - compatible : "nxp,uda1334"
--  - nxp,mute-gpios: a GPIO spec for the MUTE pin.
--  - nxp,deemph-gpios: a GPIO spec for the De-emphasis pin
--
--Example:
--
--uda1334: audio-codec {
--	compatible = "nxp,uda1334";
--	nxp,mute-gpios = <&gpio1 8 GPIO_ACTIVE_LOW>;
--	nxp,deemph-gpios = <&gpio3 3 GPIO_ACTIVE_LOW>;
--};
+And you have model here as well, so does it imply continuous mode?
 
----
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-change-id: 20270102-dt-yaml-uda1334-c1365c5f7e9a
-
-Abra cadabra,
--- 
-Joseph Morse <still_@mailum.com>
+> +		chip->ngpio = 32;
+>  	else
+>  		chip->ngpio = 20;
+>  	chip->direction_input = octeon_gpio_dir_in;
+> @@ -125,6 +140,9 @@ static const struct of_device_id octeon_gpio_match[] = {
+>  	{
+>  		.compatible = "cavium,octeon-3860-gpio",
+>  	},
+> +	{
+> +		.compatible = "cavium,octeon-7890-gpio",
+> +	},
+>  	{ }
+>  };
+>  MODULE_DEVICE_TABLE(of, octeon_gpio_match);
 
 
+Best regards,
+Krzysztof
